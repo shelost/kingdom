@@ -408,6 +408,18 @@
 						]
 					},
 					{
+						"id": "prologue-wake-shadow",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "From the snow, a small boy stands black against the blinding sun in a blizzard, a white flower in his hand",
+						"prompt": "A PURE BACKLIT SILHOUETTE: the boy is completely BLACK against a blinding sun, face invisible, every feature lost in shadow. STRICT FIRST-PERSON POV: the camera IS the eyes of a man lying on his back in the snow, looking straight UP at the sky. ONLY ONE PERSON in the whole picture: the boy. NO face, NO head, NO hair, NO body of the viewer anywhere in frame, nothing in the bottom of the frame but snow and rock. Standing over the lens slightly right of centre, a small boy seen from below, looking down at the viewer, slightly bent forward; he is a child, slight, not towering. His WHOLE BODY is a dark SILHOUETTE: the low blinding sun sits directly behind him, so his head, shoulders, robe, sleeves and the hand holding the flower are one deep blue-black shape cut out of the glare, with no face, no features and no clothing colour readable at all; only a thin hairline of gold light traces the edge of his hair, headband ties and sleeves, and the one small pale white-blue five-petal flower in his lowered hand catches a glint. Blowing snow and spindrift stream across the backlit glare in front of him; a huge soft sunburst blooms around his outline and washes the sky to white. Around the frame edges, black crater-rim rocks and snow cornices lean into view, out of focus. The frame edges are soft and blurred, like eyes that have only just opened. THE BOY (the GARDENER) — only his silhouette shape is seen: a CHILD of about twelve, small and slight, the top of his head would reach a grown man's chest; small topknot under a cloth headband with loose strands at the temples and the ties lifting in the wind; an ordinary po with wide sleeves and a sash. No hat, no jougwan, no glow, no halo. PLACE: the summit of Mount Paektu at dawn: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale blinding cold sky, a low gold sun. Day register built on WHITE: high-key glare and paper-white sky, the one dark shape is the boy. Composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. No text. No watermark.  REMINDER: the boy's face and front are fully in deep shadow, NOT lit; the sun is directly BEHIND his head.",
+						"people": [
+							"sara"
+						],
+						"gallery": true,
+						"tempImage": "/temp/prologue-wake-shadow.jpg"
+					},
+					{
 						"id": "prologue-wake-below",
 						"ratio": 2,
 						"at": "Heaven sent down a man to the earth.",

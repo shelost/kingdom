@@ -36,15 +36,131 @@ function streamer(width: number, length: number, mat: THREE.Material, rise: numb
 	return m;
 }
 
+/** A turned shape from a (radius, height) profile, wider across than deep, with soft vertical folds strongest at the hem. */
+function lathe(profile: [number, number][], folds: number, depth: number, top: number, sides = 48): THREE.BufferGeometry {
+	const geo = new THREE.LatheGeometry(
+		profile.map(([r, y]) => new THREE.Vector2(r, y)),
+		sides
+	);
+	const p = geo.attributes.position;
+	for (let i = 0; i < p.count; i++) {
+		const x = p.getX(i);
+		const y = p.getY(i);
+		const z = p.getZ(i);
+		const a = Math.atan2(z, x);
+		const k = 1 + depth * Math.sin(a * folds + y * 4) * (1 - Math.min(1, y / top));
+		p.setXYZ(i, x * k * 1.16, y, z * k * 0.86);
+	}
+	geo.computeVertexNormals();
+	return geo;
+}
+
+/**
+ * The man in the chariot, after his portrait: a tall figure in a long pale robe with wide
+ * sleeves and a white sash, a thick fur stole round the neck and down the front, long
+ * dark-brown hair to the shoulder blades and a beard. Feet at the origin, facing +z.
+ */
+function figure(robe: THREE.Material, fur: THREE.Material, skin: THREE.Material, hairMat: THREE.Material): THREE.Group {
+	const g = new THREE.Group();
+	const body = lathe(
+		[
+			[0.001, 0],
+			[0.25, 0],
+			[0.24, 0.08],
+			[0.2, 0.28],
+			[0.15, 0.42],
+			[0.165, 0.52],
+			[0.19, 0.6],
+			[0.16, 0.655],
+			[0.07, 0.69],
+			[0.045, 0.71]
+		],
+		9,
+		0.07,
+		0.62
+	);
+	g.add(mesh(body, robe));
+	// the sash, tied in front
+	g.add(part(mesh(new THREE.TorusGeometry(0.152, 0.016, 8, 40).rotateX(Math.PI / 2).scale(1.16, 1, 0.86), robe), 0, 0.43, 0));
+	g.add(part(mesh(new THREE.SphereGeometry(0.03, 10, 8).scale(1.4, 1, 0.7), robe), 0, 0.43, 0.135));
+
+	// wide sleeves hanging forward to the rail, hands just out of them
+	for (const s of [-1, 1]) {
+		const sleeve = new THREE.Group();
+		const bell = lathe(
+			[
+				[0.05, 0],
+				[0.075, -0.12],
+				[0.11, -0.26],
+				[0.14, -0.36]
+			],
+			6,
+			0.08,
+			-1
+		);
+		sleeve.add(mesh(bell, robe));
+		sleeve.add(part(mesh(new THREE.SphereGeometry(0.035, 12, 10).scale(0.8, 1.1, 1), skin), 0, -0.34, 0.02));
+		sleeve.position.set(s * 0.2, 0.62, 0.02);
+		sleeve.rotation.set(-0.75, 0, s * 0.22);
+		g.add(sleeve);
+	}
+
+	// the fur stole: from the waist, up over each shoulder, round the back of the neck
+	const stole = new THREE.CatmullRomCurve3([
+		new THREE.Vector3(0.085, 0.3, 0.16),
+		new THREE.Vector3(0.1, 0.5, 0.17),
+		new THREE.Vector3(0.14, 0.64, 0.07),
+		new THREE.Vector3(0.1, 0.7, -0.07),
+		new THREE.Vector3(0, 0.715, -0.11),
+		new THREE.Vector3(-0.1, 0.7, -0.07),
+		new THREE.Vector3(-0.14, 0.64, 0.07),
+		new THREE.Vector3(-0.1, 0.5, 0.17),
+		new THREE.Vector3(-0.085, 0.3, 0.16)
+	]);
+	const tubular = 120;
+	const radial = 14;
+	const tube = new THREE.TubeGeometry(stole, tubular, 0.05, radial, false);
+	const tufts = noise2(17);
+	const tp = tube.attributes.position;
+	const tn = tube.attributes.normal;
+	for (let i = 0; i <= tubular; i++) {
+		for (let j = 0; j <= radial; j++) {
+			const v = i * (radial + 1) + j;
+			const puff = 0.012 + 0.03 * tufts(i * 0.45, (j % radial) * 0.9);
+			tp.setXYZ(v, tp.getX(v) + tn.getX(v) * puff, tp.getY(v) + tn.getY(v) * puff, tp.getZ(v) + tn.getZ(v) * puff);
+		}
+	}
+	tube.computeVertexNormals();
+	g.add(mesh(tube, fur));
+
+	// head, beard and hair
+	g.add(part(mesh(new THREE.CylinderGeometry(0.04, 0.048, 0.07, 12), skin), 0, 0.725, 0.005));
+	g.add(part(mesh(new THREE.SphereGeometry(0.082, 20, 16).scale(0.9, 1.12, 0.96), skin), 0, 0.8, 0.01));
+	g.add(part(mesh(new THREE.SphereGeometry(0.06, 14, 12).scale(1, 1.15, 0.7), hairMat), 0, 0.745, 0.05));
+	g.add(part(mesh(new THREE.SphereGeometry(0.09, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.6).scale(0.95, 1.1, 1), hairMat), 0, 0.805, -0.006));
+	const fall = new THREE.CylinderGeometry(0.085, 0.18, 0.32, 24, 6, true, Math.PI * 0.55, Math.PI * 0.9);
+	const fp = fall.attributes.position;
+	for (let i = 0; i < fp.count; i++) {
+		const y = fp.getY(i);
+		const a = Math.atan2(fp.getX(i), fp.getZ(i));
+		const wave = 1 + 0.08 * Math.sin(a * 11 + y * 9) * (0.5 - y / 0.32);
+		fp.setXYZ(i, fp.getX(i) * wave, y, fp.getZ(i) * wave);
+	}
+	fall.computeVertexNormals();
+	g.add(part(mesh(fall, hairMat), 0, 0.66, -0.03));
+	return g;
+}
+
 /** The chariot, a unit long, facing +z. Returns the parts that move. */
 function chariot() {
 	const root = new THREE.Group();
 	const lacquer = surface('#9e2a22', { rough: 0.32, metal: 0.05 });
 	const gold = surface('#d9a84a', { metal: 0.9, rough: 0.28 });
 	const wood = surface('#4a2e1e', { rough: 0.7 });
-	const robe = surface('#efe9dc', { rough: 0.85 });
-	const fur = surface('#e9e2d4', { rough: 1 });
-	const hairMat = surface('#0d0a0c', { rough: 0.45, side: THREE.DoubleSide });
+	const robe = new THREE.MeshPhysicalMaterial({ color: '#eef0ec', roughness: 0.62, sheen: 0.85, sheenRoughness: 0.45, sheenColor: new THREE.Color('#b8cde2'), side: THREE.DoubleSide });
+	const fur = surface('#f2ede3', { rough: 1 });
+	const skin = surface('#d6a586', { rough: 0.62 });
+	const hairMat = surface('#2b1e17', { rough: 0.5, side: THREE.DoubleSide });
 	const silk = surface('#b3271f', { rough: 0.55, side: THREE.DoubleSide });
 
 	// the car: a lacquered box with a gold-capped rail, a floor, and a pole with a dragon's head
@@ -73,31 +189,28 @@ function chariot() {
 		wheels.push(w);
 	}
 
-	// the rider, from behind: a big man in layered white, a fur stole, long loose black hair
-	const rider = new THREE.Group();
-	rider.add(part(mesh(new THREE.CylinderGeometry(0.14, 0.26, 0.62, 18), robe), 0, 0.3, 0));
-	rider.add(part(mesh(new THREE.SphereGeometry(0.18, 16, 12).scale(1.3, 0.62, 0.9), robe), 0, 0.6, 0));
-	rider.add(part(mesh(new THREE.TorusGeometry(0.15, 0.065, 10, 22).rotateX(Math.PI / 2).scale(1.25, 1, 1), fur), 0, 0.66, 0));
-	for (const x of [-1, 1]) {
-		const arm = mesh(new THREE.CylinderGeometry(0.055, 0.09, 0.44, 10), robe);
-		arm.position.set(x * 0.21, 0.46, 0.12);
-		arm.rotation.set(-0.9, 0, x * 0.25);
-		rider.add(arm);
-	}
-	rider.add(part(mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.08, 10), surface('#c99a7a', { rough: 0.7 })), 0, 0.71, 0.01));
-	rider.add(part(mesh(new THREE.SphereGeometry(0.105, 16, 12), hairMat), 0, 0.82, 0));
+	const rider = figure(robe, fur, skin, hairMat);
 	rider.position.set(0, 0.5, -0.1);
 	root.add(rider);
+	// long hair and the outer robe stream back in the wind of the fall
 	const hair: THREE.Mesh[] = [];
-	for (const [x, wdt] of [
-		[-0.07, 0.07],
-		[0, 0.09],
-		[0.07, 0.07]
+	for (const [x, wdt, len] of [
+		[-0.075, 0.05, 0.62],
+		[-0.035, 0.06, 0.78],
+		[0, 0.07, 0.86],
+		[0.035, 0.06, 0.76],
+		[0.075, 0.05, 0.6]
 	] as const) {
-		const lock = streamer(wdt, 0.8, hairMat, -0.12);
-		lock.position.set(x, 1.3, -0.19);
+		const lock = streamer(wdt, len, hairMat, -0.1);
+		lock.position.set(x, 1.27, -0.2);
 		root.add(lock);
 		hair.push(lock);
+	}
+	for (const x of [-0.1, 0.1]) {
+		const flap = streamer(0.2, 0.62, robe, -0.04);
+		flap.position.set(x, 1.04, -0.22);
+		root.add(flap);
+		hair.push(flap);
 	}
 
 	// the parasol of heaven: red silk on a pole, gold rim and tassels

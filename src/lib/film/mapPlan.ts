@@ -18,7 +18,9 @@ export type MapShow = {
 	opacity: number;
 	focus: MapFocus;
 	from: MapFocus;
-	arrows: 'draw' | 'hold' | false;
+	arrows: 'draw' | 'hold' | 'fade' | false;
+	/** 0…1 of the map leaving through a mist transition: the camera keeps diving and turning. */
+	dive: number;
 	k: number;
 	t: number;
 	/** Length of the shot in seconds. */
@@ -52,15 +54,16 @@ export function mapCamera(map: MapShow): MapCamera {
 	const dip = hop ? 1 + 0.9 * Math.sin(Math.PI * u) : 1;
 	const zoom = Math.exp(Math.log(a.zoom) + (Math.log(b.zoom) - Math.log(a.zoom)) * u) / dip;
 	const near = (z: number) => Math.min(1, Math.max(0, (z - 1) / 1.3));
-	const tilt = TILT_WIDE + (TILT_NEAR - TILT_WIDE) * near(zoom);
-	// a held shot still breathes: a slow push and a little turn
-	const drift = map.from === map.focus ? map.k : 0;
+	const dive = smooth(map.dive);
+	const tilt = TILT_WIDE + (TILT_NEAR - TILT_WIDE) * near(zoom) + 0.12 * dive;
+	// the breathing runs on the film clock, so one map shot hands the next the same camera
+	const breath = 1 + 0.035 * (1 - Math.cos(map.t * 0.11));
 	return {
 		x: a.x + (b.x - a.x) * u,
 		y: a.y + (b.y - a.y) * u,
-		zoom: zoom * (1 + 0.06 * drift),
+		zoom: zoom * breath * (1 + 1.8 * dive),
 		tilt,
-		turn: 0.07 * Math.sin(map.t * 0.03)
+		turn: 0.07 * Math.sin(map.t * 0.03) + 0.55 * dive
 	};
 }
 
@@ -214,14 +217,15 @@ export function paintCells(map: Pick<MapShow, 'paint' | 'k' | 'year' | 'lit'>, o
 			continue;
 		}
 		if (map.paint === 'rise') {
-			const year = -57 + 457 * easeInOut(map.k);
+			// runs past 400 so the last cells (joining by 400) finish their 36-year fade before the cut
+			const year = -57 + 493 * easeInOut(map.k);
 			if (c.realm) {
 				const q = smooth(progress(year, c.joins, c.joins + 36));
 				const to = bright(hex(REALM_COLOR[c.realm]), 1);
-				const from = c.statelet ? c.color : to;
+				// start from exactly what the `found` shot ended on, so the cut has no step
+				const [from, fromA, fromGroup]: [[number, number, number], number, number] = c.empire ? [hex(EMPIRE), 0.32, 1] : c.statelet ? [c.color, 0.78, own] : [to, 0, own];
 				const col: [number, number, number] = [0, 1, 2].map((k) => from[k] + (to[k] - from[k]) * q) as [number, number, number];
-				const a = c.statelet ? 0.72 + 0.28 * q : q;
-				set(c.i, col, a, -1, Math.sin(Math.PI * q) * 0.8, q > 0.5 ? REALMS.indexOf(c.realm) + 1 : own);
+				set(c.i, col, fromA + (1 - fromA) * q, -1, Math.sin(Math.PI * q) * 0.8, q > 0.5 ? REALMS.indexOf(c.realm) + 1 : fromGroup);
 				continue;
 			}
 			const fade = 1 - 0.75 * smooth(map.k);
@@ -232,9 +236,9 @@ export function paintCells(map: Pick<MapShow, 'paint' | 'k' | 'year' | 'lit'>, o
 		}
 		if (map.paint === 'realms') {
 			if (c.realm) {
-				const dim = map.lit && map.lit !== c.realm;
-				set(c.i, bright(hex(REALM_COLOR[c.realm]), dim ? 0 : 1), dim ? 0.38 : 1, -1, 0, REALMS.indexOf(c.realm) + 1);
-			} else set(c.i, c.color, c.statelet ? 0.16 : 0, -1, 0, own);
+				const dim = map.lit && map.lit !== c.realm ? smooth(progress(map.k, 0, 0.3)) : 0;
+				set(c.i, bright(hex(REALM_COLOR[c.realm]), 1 - dim), 1 - 0.62 * dim, -1, 0, REALMS.indexOf(c.realm) + 1);
+			} else set(c.i, c.color, c.statelet ? 0.78 * 0.25 : 0, -1, 0, own);
 			continue;
 		}
 		const who = holderAt(BORDER_SITES[c.i], map.year).polity;
@@ -251,8 +255,13 @@ export function mapGlow(map: MapShow): { x: number; y: number; r: number; color:
 		const f = FOCUS[map.focus];
 		return { x: f.x, y: f.y, r: 90, color: REALM_COLOR[map.lit], amount: 0.8 };
 	}
-	if (map.arrows) return { x: WANGGEOM[0], y: WANGGEOM[1], r: 70, color: '#ff9a4a', amount: 0.9 };
+	if (map.arrows) return { x: WANGGEOM[0], y: WANGGEOM[1], r: 70, color: '#ff9a4a', amount: 0.9 * arrowGlow(map) };
 	return { x: 0, y: 0, r: 1, color: '#000000', amount: 0 };
+}
+
+/** How bright the arrows and the fallen capital burn: full, or dimming over the start of a `fade` shot. */
+export function arrowGlow(map: Pick<MapShow, 'arrows' | 'k'>): number {
+	return map.arrows === 'fade' ? 1 - smooth(progress(map.k, 0, 0.35)) : 1;
 }
 
 /* ── refugee arrows ────────────────────────────────────────────── */
@@ -270,7 +279,7 @@ export const ARROWS: { to: Pt; bend: number }[] = [
 /** 0…1 drawn, per arrow. They leave one after another. */
 export function arrowReach(map: Pick<MapShow, 'arrows' | 'k'>, i: number): number {
 	if (!map.arrows) return 0;
-	if (map.arrows === 'hold') return 1;
+	if (map.arrows !== 'draw') return 1;
 	const start = 0.04 + i * 0.07;
 	return easeInOut(progress(map.k, start, start + 0.5));
 }

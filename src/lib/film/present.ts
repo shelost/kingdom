@@ -31,6 +31,8 @@ export type PlateShow = {
 	/** Film seconds, for the loops inside a shadow box. */
 	t: number;
 	opacity: number;
+	/** 1…0 as the picture pushes in out of a mist transition. */
+	push: number;
 };
 
 export type StageShow = {
@@ -63,6 +65,8 @@ export type Show = {
 	black: number;
 	memory: boolean;
 	blur: number;
+	/** The cloud bank of a mist transition: how thick, and how far it has drifted across (0…1). */
+	mist: { amount: number; u: number };
 	fx: Fx[];
 	cue: Cue | null;
 	label: string;
@@ -118,6 +122,7 @@ function opened(shot: Shot, u: number, reduce: boolean): number {
 	if (shot.enter === 'wake' || shot.enter === 'ink' || shot.enter === 'iris') return 1;
 	if (shot.enter === 'travel') return smooth(progress(u, 0.52, 0.96));
 	if (shot.enter === 'door') return smooth(progress(u, 0.5, 0.9));
+	if (shot.enter === 'mist') return smooth(progress(u, 0.4, 0.68));
 	return smooth(u);
 }
 
@@ -152,6 +157,7 @@ function mapOf(film: Film, tl: Timeline, shot: Shot, k: number, t: number, opaci
 		focus: 'wide' as const,
 		from: 'wide' as const,
 		arrows: false as const,
+		dive: 0,
 		k,
 		t,
 		secs: shot.t1 - shot.t0,
@@ -208,13 +214,15 @@ export function present(
 		black: 0,
 		memory: false,
 		blur: 0,
+		mist: { amount: 0, u: 0 },
 		fx: [],
 		cue: null,
 		label: ''
 	};
 	if (!shot || !scene) return empty;
 
-	const kOf = (s: Shot) => (reduce ? 0 : progress(t, s.t0, s.t1));
+	// out of a mist transition the picture's own clock starts once the cloud thins, so nothing plays unseen
+	const kOf = (s: Shot) => (reduce ? 0 : progress(t, s.enter === 'mist' ? s.t0 + s.tin * 0.45 : s.t0, s.t1));
 	const u = shot.tin > 0 ? progress(t, shot.t0, shot.t0 + shot.tin) : 1;
 	const into = layerOf(shot.visual);
 	const from = prev && u < 1 && !reduce && shot.enter !== 'cut' ? layerOf(prev.visual) : 'none';
@@ -256,15 +264,19 @@ export function present(
 		}
 	}
 
+	const misting = !reduce && shot.enter === 'mist' && u < 1;
 	const plates: PlateShow[] = [];
 	const prevPlate = from === 'plate' ? plateOf(prev) : null;
-	if (prevPlate && leaving > 0.01) plates.push({ key: `p-${prev!.i}`, ...prevPlate, k: 1, t, opacity: leaving });
+	// a still that is leaving keeps drifting at the same speed through the dissolve; a shadow box holds its last frame
+	const onward = (s: Shot) => (reduce ? 0 : (t - s.t0) / Math.max(0.01, s.t1 - s.t0));
+	if (prevPlate && leaving > 0.01) plates.push({ key: `p-${prev!.i}`, ...prevPlate, k: prevPlate.paper ? 1 : onward(prev!), t, opacity: leaving, push: 0 });
 	const curPlate = plateOf(shot);
-	if (curPlate && arriving > 0.01) plates.push({ key: `p-${shot.i}`, ...curPlate, k: kOf(shot), t, opacity: arriving });
+	const push = misting ? 1 - smooth(progress(u, 0.3, 1)) : 0;
+	if (curPlate && arriving > 0.01) plates.push({ key: `p-${shot.i}`, ...curPlate, k: kOf(shot), t, opacity: arriving, push });
 
 	let map: MapShow | null = null;
 	if (into === 'map') map = mapOf(film, tl, shot, reduce ? 1 : kOf(shot), t, from === 'map' ? 1 : arriving, true);
-	else if (from === 'map' && prev) map = mapOf(film, tl, prev, 1, t, leaving, true);
+	else if (from === 'map' && prev) map = { ...mapOf(film, tl, prev, 1, t, leaving, true), dive: misting ? progress(u, 0, 0.62) : 0 };
 	else {
 		const ahead = nextMap(tl, shot.i, t, MAP_KEEP);
 		let back = false;
@@ -312,6 +324,7 @@ export function present(
 		black,
 		memory: shot.memory,
 		blur,
+		mist: { amount: misting ? band(u, 0.04, 0.44, 0.6, 1) : 0, u: misting ? u : 0 },
 		fx,
 		cue,
 		label: mark?.label ?? '',

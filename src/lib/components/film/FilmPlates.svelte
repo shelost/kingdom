@@ -14,10 +14,25 @@
 			const pitch = 5 - 8 * k;
 			return `perspective(900px) translate3d(${-3 + 6 * k}%, ${2 - 4 * k}%, 0) rotateY(${yaw}deg) rotateX(${pitch}deg) scale(1.14)`;
 		}
+		if (move === 'punch') {
+			// lands close, eases back fast, then keeps creeping so it never settles dead
+			const back = 1 - (1 - Math.min(1, k / 0.35)) ** 3;
+			return `translate3d(0, 0, 0) scale(${1.26 - 0.18 * back + 0.04 * k})`;
+		}
 		const s = move === 'pull' ? 1.16 - 0.12 * k : move === 'still' ? 1.04 + 0.04 * k : 1.04 + 0.12 * k;
 		const x = move === 'left' ? -6 * k : move === 'right' ? -6 + 6 * k : 0;
 		const y = move === 'rise' ? 4 - 8 * k : 0;
 		return `translate3d(${x}%, ${y}%, 0) scale(${s})`;
+	}
+
+	/** Out of a mist transition: the picture arrives large and turned, and settles as the cloud clears. */
+	function pushIn(push: number): string {
+		return push > 0.001 ? `scale(${1 + 0.32 * push}) rotate(${-6 * push}deg)` : '';
+	}
+
+	function placed(plate: PlateShow): string | undefined {
+		const moved = [pushIn(plate.push), plate.paper ? '' : ken(plate.move, plate.k)].filter(Boolean).join(' ');
+		return moved || undefined;
 	}
 
 	function rate(spd: number, hold: boolean): Attachment<HTMLVideoElement> {
@@ -34,7 +49,7 @@
 	<div
 		class={['plate', { box: plate.paper }]}
 		style:opacity={plate.opacity}
-		style:transform={plate.paper ? undefined : ken(plate.move, plate.k)}
+		style:transform={placed(plate)}
 	>
 		{#if plate.paper}
 			<FilmPaper scene={plate.paper} t={plate.t} k={plate.k} />

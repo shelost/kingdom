@@ -35,7 +35,8 @@ export const TRANSITION_TIME: Record<Transition, number> = {
 	iris: 1.1,
 	fly: 2.6,
 	travel: 2.2,
-	door: 1.5
+	door: 1.5,
+	mist: 2.6
 };
 
 /** How much of an entrance plays before the scene's first words. */
@@ -48,7 +49,8 @@ const LEAD: Record<Transition, number> = {
 	iris: 0.7,
 	fly: 1,
 	travel: 1.2,
-	door: 1
+	door: 1,
+	mist: 1.3
 };
 
 /** A subtitle stays up until the next one, but not this much longer than its own reading time. */
@@ -82,7 +84,8 @@ function innerEnter(prev: Visual | undefined, prevSet: FilmSet | undefined, next
 	return 'fade';
 }
 
-const INNER_TIME: Partial<Record<Transition, number>> = { fly: 1.8, fade: 0.9 };
+/** A dissolve between two pictures in one scene is long enough to read as a camera moving on, not a slide change. */
+const INNER_TIME: Partial<Record<Transition, number>> = { fly: 1.8, fade: 1.3 };
 
 const spoken = (beat: Beat) => !!(beat.en || beat.ko);
 

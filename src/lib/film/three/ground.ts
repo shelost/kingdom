@@ -13,7 +13,7 @@ import { loadCosmos } from '$lib/cosmosLayer';
 import { fieldGeometry } from '$lib/components/diagrams/three/scenes/map/reliefMesh';
 import { toMapWorld } from '$lib/mapTerrain';
 import { heightAt, loadWorldDem, metresWindow, type ReliefField } from '$lib/worldRelief';
-import { arrowPoint, arrowReach, ARROWS, type MapShow } from '../mapPlan';
+import { arrowGlow, arrowPoint, arrowReach, ARROWS, type MapShow } from '../mapPlan';
 
 /** The sheet window the film flies over: the peninsula, Manchuria's edge and the straits. */
 export const FILM_BOX: SheetBox = { x: 0, y: 100, w: 720, h: 720 };
@@ -377,7 +377,7 @@ export function arrowLayer(g: Ground) {
 	mesh.frustumCulled = false;
 	mesh.renderOrder = 2;
 	const warm = new THREE.Color('#ffd9a0');
-	const put = (i: number, v: THREE.Vector3, glow: number) => {
+	const lay = (i: number, v: THREE.Vector3, glow: number) => {
 		pos[i * 3] = v.x;
 		pos[i * 3 + 1] = v.y;
 		pos[i * 3 + 2] = v.z;
@@ -390,6 +390,8 @@ export function arrowLayer(g: Ground) {
 		mesh,
 		update(map: MapShow, lift: number) {
 			const width = 0.05;
+			const dim = arrowGlow(map);
+			const put = (i: number, v: THREE.Vector3, glow: number) => lay(i, v, glow * dim);
 			for (let a = 0; a < ARROWS.length; a++) {
 				const reach = arrowReach(map, a);
 				const o = a * per;

@@ -4,6 +4,7 @@
 	import FilmFx from './FilmFx.svelte';
 	import FilmLine from './FilmLine.svelte';
 	import FilmMap from './FilmMap.svelte';
+	import FilmMist from './FilmMist.svelte';
 	import FilmPlates from './FilmPlates.svelte';
 	import FilmStage from './FilmStage.svelte';
 	import { poseInto, type SiteFrame } from '$lib/film/camera';
@@ -158,6 +159,9 @@
 			{/if}
 			<FilmPlates plates={show.plates} {speed} paused={!playing} />
 			<FilmFx fx={show.fx} time={t} />
+			{#if show.mist.amount > 0.002}
+				<FilmMist amount={show.mist.amount} u={show.mist.u} />
+			{/if}
 		</div>
 		<div class="black" style:opacity={show.black}></div>
 		<div class="ink" style:opacity={show.ink}></div>

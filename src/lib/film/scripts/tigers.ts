@@ -26,7 +26,7 @@ function cam(site: StageSiteId, view: string, year: number, hour: number, shot: 
 }
 
 /** The tilted relief. The camera eases on from wherever the last map shot left it. */
-function land(focus: MapFocus, paint: MapPaint = 'none', o: { lit?: Realm; arrows?: 'draw' | 'hold'; year?: number } = {}): Visual {
+function land(focus: MapFocus, paint: MapPaint = 'none', o: { lit?: Realm; arrows?: 'draw' | 'hold' | 'fade'; year?: number } = {}): Visual {
 	return { kind: 'peninsula', focus, paint, lit: o.lit, arrows: o.arrows, year: o.year };
 }
 
@@ -43,9 +43,19 @@ function gardener(en: string, ko: string, hold: number, visual?: Visual): Script
 	return { kind: 'line', look: 'field', en, ko, hold, visual };
 }
 
+/** The fallen man, through his own eyes: a thought, or (aloud) the few words he manages. Nobody names him either. */
+function him(en: string, ko: string, hold: number, visual?: Visual, aloud = false): ScriptBeat {
+	return { kind: 'line', look: aloud ? 'field' : 'thought', en, ko, hold, visual };
+}
+
+/** A real line from the story, in the speaker's own mouth. */
+function say(person: string, en: string, ko: string, visual?: Visual, fx?: Fx[], enter?: ScriptBeat['enter']): ScriptBeat {
+	return { kind: 'line', person, en, ko, visual, fx, enter };
+}
+
 /**
- * One of the three: the map zooms in under where it happened, the shadow box plays
- * while the line says who did it, and the name stands over the palace as it rises.
+ * One of the three: the map zooms in under where it happened, dives through cloud into
+ * the shadow box while the line says who did it, and the name stands over the palace as it rises.
  */
 function founding(
 	realm: Realm,
@@ -59,7 +69,7 @@ function founding(
 ): ScriptBeat[] {
 	return [
 		card(where[0], where[1], land(focus, 'realms', { lit: realm }), 2.8, fx, 'fade'),
-		card(who[0], who[1], paper(box), 4.6, undefined, 'fade'),
+		card(who[0], who[1], paper(box), 4.8, undefined, 'mist'),
 		title(name[0], name[1], palace, 4.8, fx)
 	];
 }
@@ -104,12 +114,14 @@ export const TIGERS: FilmScript = {
 			set: { kind: 'still' },
 			fx: [],
 			beats: [
-				gardener('There you are.', '왔구나.', 2.8, still('prologue-wake-below', 'push')),
+				{ ...him('W-where am I…?', '어, 어디지… 여기가…?', 3, still('prologue-wake-shadow', 'pull')), fx: [{ id: 'snow', amount: 0.5 }] },
+				gardener('There you are.', '왔구나.', 2.6, still('prologue-wake-below', 'push')),
 				gardener('Smell. Soul-Whole. The last one.', '맡아. 혼살이꽃. 맨 마지막이야.', 3.2, still('prologue-wake-crouch', 'push')),
-				card('', '', still('prologue-wake-smell', 'push'), 2.8, [{ id: 'scent', amount: 1.1, color: '#f0e2a8', at: [0.42, 0.5] }]),
+				card('', '', still('prologue-wake-smell', 'push'), 2.6, [{ id: 'scent', amount: 1.1, color: '#f0e2a8', at: [0.42, 0.5] }]),
 				gardener('Awake. Good.', '깨어났네. 됐다.', 2.6, still('prologue-wake-rise', 'rise')),
-				card('', '', still('prologue-wake-look', 'left'), 3.6, [{ id: 'snow', amount: 0.4 }]),
-				card('', '', still('prologue-wake-gone', 'push'), 3, [{ id: 'snow', amount: 0.3 }]),
+				{ ...him('……', '……', 3, still('prologue-wake-look', 'left')), fx: [{ id: 'snow', amount: 0.4 }] },
+				him('Thank you…', '고맙구나…', 2, undefined, true),
+				{ ...him('…Hm?', '…응?', 2.8, still('prologue-wake-gone', 'push'), true), fx: [{ id: 'snow', amount: 0.3 }] },
 				card(
 					'He fell in love with a woman and produced a son, who established the first kingdom.',
 					'그는 한 여인과 사랑에 빠져 아들을 낳았고, 그 아들이 첫 나라를 세웠다.',
@@ -169,7 +181,7 @@ export const TIGERS: FilmScript = {
 			set: { kind: 'still' },
 			fx: [],
 			beats: [
-				card('Eventually, three great kingdoms arose among them.', '마침내 그 가운데 세 큰 나라가 일어섰다.', land('wide', 'rise'), 7.2),
+				card('Eventually, three great kingdoms arose among them.', '마침내 그 가운데 세 큰 나라가 일어섰다.', land('wide', 'rise', { arrows: 'fade' }), 7.2),
 				...founding(
 					'goguryeo',
 					'north',
@@ -236,52 +248,126 @@ export const TIGERS: FilmScript = {
 				)
 			]
 		},
-		feeling('Love', '사랑', 'prologue-love', 'prologue-gal-love', [{ id: 'petals', amount: 1, color: '#e7a0b0' }, { id: 'scent', amount: 0.7, color: '#f0c0cc', at: [0.5, 0.4] }], 'fade'),
-		{
-			label: 'Revenge',
-			ko: '복수',
-			enter: 'flash',
-			set: { kind: 'still' },
-			fx: [{ id: 'embers', amount: 0.9, color: '#ff7a32' }],
-			beats: [
-				title('Revenge.', '복수.', still('prologue-revenge', 'push'), 2.5),
-				card('', '', cam('daeya', 'board', 642, 21, { dolly: 0.3, orbit: 7, fov: 48 }), 4.2, [{ id: 'embers', amount: 1.3 }], 'flash'),
-				card('', '', still('prologue-gal-revenge', 'pull'), 2.8)
-			]
-		},
-		feeling('Betrayal', '배신', 'prologue-betrayal', 'prologue-gal-betrayal', [
-			{ id: 'flicker', amount: 0.85 },
-			{ id: 'foxfire', amount: 0.7, at: [0.72, 0.62] }
-		]),
-		feeling('Greed', '탐욕', 'prologue-greed', 'prologue-gal-greed', [{ id: 'flicker', amount: 0.55 }, { id: 'embers', amount: 0.45, color: '#e7b15a', at: [0.5, 0.8] }]),
-		feeling('Loyalty', '충성', 'prologue-loyalty', 'prologue-gal-loyalty', [{ id: 'rain', amount: 0.55 }, { id: 'motes', amount: 0.35, color: '#e6c86a' }]),
-		{
-			label: 'Pride',
-			ko: '긍지',
-			enter: 'flash',
-			set: { kind: 'still' },
-			fx: [],
-			beats: [
-				title('Pride.', '긍지.', still('prologue-pride', 'rise'), 2.5),
-				card('', '', cam('chek', 'board', 642, 17, { dolly: 0.08, orbit: 24, rise: 0.14, fov: 42 }), 4.6, [{ id: 'wisps', amount: 0.4, color: '#e8c8c8' }], 'fade'),
-				card('', '', still('prologue-gal-pride', 'left'), 2.8)
-			]
-		},
-		{
-			label: 'Rage',
-			ko: '분노',
-			enter: 'flash',
-			set: { kind: 'still' },
-			fx: [
-				{ id: 'heartbeat', amount: 0.9 },
-				{ id: 'speed', amount: 0.55 }
+		feeling(
+			'Love',
+			'사랑',
+			'prologue-love',
+			[
+				{ id: 'petals', amount: 1, color: '#e7a0b0' },
+				{ id: 'scent', amount: 0.7, color: '#f0c0cc', at: [0.5, 0.4] },
+				{ id: 'motes', amount: 0.4, color: '#ffd2dc' }
 			],
-			beats: [
-				title('Rage.', '분노.', still('prologue-rage', 'push'), 2.4),
-				card('', '', still('prologue-gal-rage', 'left'), 2.6, undefined, 'flash'),
-				card('', '', still('prologue-gal-rage-never', 'rise'), 2.8, [{ id: 'embers', amount: 0.6 }], 'flash')
+			[
+				say('sunduk', 'I’ll do it no matter what. I just don’t know if I can.', '무슨 일이 있어도 할 걸세. 다만 해낼 수 있을지를 모르겠어.'),
+				say('yushin', 'Whether you do it well or badly — that is what “no matter what” means.', '잘하든, 못하든, 그게 “무조건”이라는 거니까요.', still('prologue-gal-love', 'orbit'))
+			],
+			'fade'
+		),
+		feeling(
+			'Revenge',
+			'복수',
+			'prologue-revenge',
+			[
+				{ id: 'embers', amount: 1.1, color: '#ff7a32' },
+				{ id: 'heartbeat', amount: 0.45 }
+			],
+			[
+				say('chunchu', 'I have no such thing as pride. I only have my goal…!', '저한테 자존심 같은 건 없습니다. 오직 목표만 있을 뿐이지요…!'),
+				say(
+					'chunchu',
+					'And whoever gets in my way will be ripped apart, straight into hell…!',
+					'그리고 그 길을 막는 자는 누구든, 갈가리 찢겨 곧장 지옥으로 갈 겁니다…!',
+					still('prologue-gal-revenge', 'punch'),
+					[{ id: 'speed', amount: 0.7, color: '#1a0806' }],
+					'flash'
+				)
 			]
-		},
+		),
+		feeling(
+			'Betrayal',
+			'배신',
+			'prologue-rage',
+			[
+				{ id: 'flicker', amount: 0.8 },
+				{ id: 'embers', amount: 0.8, color: '#f3e6b8', at: [0.5, 0.15] }
+			],
+			[
+				say('bidam', 'Princess Sungman, and the tyranny of Kim Chunchu — I stand against both.', '승만공주와, 김춘추의 횡포 — 둘 다 반대다.'),
+				say(
+					'bidam',
+					'We are rebels.',
+					'우리는 역적이오.',
+					still('prologue-gal-rage-never', 'punch'),
+					[
+						{ id: 'heartbeat', amount: 0.9 },
+						{ id: 'speed', amount: 0.6 }
+					],
+					'flash'
+				)
+			]
+		),
+		feeling(
+			'Greed',
+			'탐욕',
+			'prologue-greed',
+			[
+				{ id: 'flicker', amount: 0.55 },
+				{ id: 'embers', amount: 0.7, color: '#f0c060', at: [0.5, 0.8] },
+				{ id: 'motes', amount: 0.45, color: '#ffd98a' }
+			],
+			[say('euija', 'Two. I am in a mighty generous mood.', '둘. 맘이 후허구먼.', still('prologue-gal-greed', 'rise'))]
+		),
+		feeling(
+			'Loyalty',
+			'충성',
+			'prologue-loyalty',
+			[
+				{ id: 'rain', amount: 0.65 },
+				{ id: 'motes', amount: 0.35, color: '#e6c86a' }
+			],
+			[
+				say('gyebek', 'Men of Baekje —', '백제의 장병들이여 —'),
+				say('gyebek', 'If even death showed up early, we must be on time.', '죽음이 일찍 왔다면, 우리는 제시각인 겨.', still('prologue-gal-loyalty', 'push'))
+			]
+		),
+		feeling(
+			'Pride',
+			'긍지',
+			'prologue-pride',
+			[
+				{ id: 'wisps', amount: 0.5, color: '#e8b0a8' },
+				{ id: 'embers', amount: 0.7, color: '#ff5a3a' }
+			],
+			[
+				say(
+					'gesomun',
+					'I don’t want a crown. I want walls that hold and people who eat.',
+					'저는 왕관 필요 없습니다. 버티는 성벽, 배부른 겨레면 됩니다.',
+					still('prologue-gal-pride', 'orbit'),
+					[{ id: 'snow', amount: 0.5 }]
+				)
+			]
+		),
+		feeling(
+			'Rage',
+			'분노',
+			'scenes-daeya-gumil-face',
+			[
+				{ id: 'heartbeat', amount: 0.9 },
+				{ id: 'embers', amount: 1.2, color: '#ff8a3d', at: [0.5, 0.85] },
+				{ id: 'flicker', amount: 0.6 }
+			],
+			[
+				say(
+					'gumil',
+					'Why was I even born in this wretched country, to suffer like this!!',
+					'내는 와 이런 망할 나라에 태어나가 이 고생을 하고 있노!!',
+					still('scenes-daeya-granary-fire', 'punch'),
+					[{ id: 'speed', amount: 0.6, color: '#1a0806' }],
+					'flash'
+				)
+			]
+		),
 		{
 			label: 'The King for All',
 			ko: '왕검',
@@ -304,13 +390,14 @@ export const TIGERS: FilmScript = {
 	]
 };
 
-function feeling(en: string, ko: string, a: string, b: string, fx: Fx[], enter: CutScene['enter'] = 'flash'): CutScene {
+/** One of the seven: the word slams onto its first picture, then the people in it say their own lines. */
+function feeling(en: string, ko: string, open: string, fx: Fx[], lines: ScriptBeat[], enter: CutScene['enter'] = 'flash'): CutScene {
 	return {
 		label: en,
 		ko,
 		enter,
 		set: { kind: 'still' },
 		fx,
-		beats: [title(`${en}.`, `${ko}.`, still(a, 'push'), 2.6), card('', '', still(b, 'left'), 2.8)]
+		beats: [title(`${en}.`, `${ko}.`, still(open, 'punch'), 1.4), ...lines]
 	};
 }

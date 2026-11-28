@@ -27,8 +27,11 @@ export type FxId =
 /** One effect over the frame. `at` is the emitter, 0…1 across and down the frame. */
 export type Fx = { id: FxId; color?: string; at?: [number, number]; amount?: number };
 
-/** How the camera crosses a still. `orbit` tips the plate in perspective so it reads as a turning body. */
-export type PlateMove = 'push' | 'pull' | 'left' | 'right' | 'rise' | 'still' | 'orbit';
+/**
+ * How the camera crosses a still. `orbit` tips the plate in perspective so it reads as a turning body;
+ * `punch` lands close and eases back, for a hit.
+ */
+export type PlateMove = 'push' | 'pull' | 'left' | 'right' | 'rise' | 'still' | 'orbit' | 'punch';
 
 /** Where a peninsula shot looks. `wide` is the whole coast; the others close in. */
 export type MapFocus = 'wide' | 'north' | 'southeast' | 'southwest';
@@ -76,7 +79,8 @@ export type FilmSet =
 	| { kind: 'road'; step: string }
 	| { kind: 'still' };
 
-export type Transition = 'cut' | 'fade' | 'flash' | 'wake' | 'ink' | 'iris' | 'fly' | 'travel' | 'door';
+/** `mist`: the map dives and turns into a bank of cloud, and the next picture pushes in out of it. */
+export type Transition = 'cut' | 'fade' | 'flash' | 'wake' | 'ink' | 'iris' | 'fly' | 'travel' | 'door' | 'mist';
 
 /** What fills the frame for one stretch of the film. A still named only by `id` takes its art from the episode. */
 export type Visual =
@@ -86,8 +90,8 @@ export type Visual =
 	/** `site` and `hour` override the scene's set, so one scene can travel. */
 	| { kind: 'stage'; shot: StageShot; year?: number; site?: StageSiteId; hour?: number; people?: boolean }
 	| { kind: 'road'; step: string }
-	/** The tilted relief of the peninsula. `arrows` draw on `'draw'` and stay on `'hold'`. */
-	| { kind: 'peninsula'; year?: number; focus: MapFocus; paint?: MapPaint; lit?: Realm; arrows?: 'draw' | 'hold' }
+	/** The tilted relief of the peninsula. `arrows` draw on `'draw'`, stay on `'hold'` and dim away on `'fade'`. */
+	| { kind: 'peninsula'; year?: number; focus: MapFocus; paint?: MapPaint; lit?: Realm; arrows?: 'draw' | 'hold' | 'fade' }
 	/** Behind a chariot falling out of heaven, through the clouds, onto the white mountain. */
 	| { kind: 'descent' }
 	| { kind: 'black' };

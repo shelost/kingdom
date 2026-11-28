@@ -55,8 +55,17 @@
 		const p = byId.get(id);
 		if (!p) return null;
 		const name = speakerName(p, year, beat?.look, lang === 'ko' ? 'ko' : 'en');
-		return { name, color: colorOf(p), face: avatarOf(p, beat?.en, year, beat?.look) };
+		return { name, color: legible(colorOf(p)), face: avatarOf(p, beat?.en, year, beat?.look) };
 	});
+
+	/** Lifts a near-black character colour (Bidam's navy) toward white so it reads on the black bar. */
+	function legible(hex: string): string {
+		const m = /^#([0-9a-f]{6})$/i.exec(hex);
+		if (!m) return hex;
+		const n = parseInt(m[1], 16);
+		const lum = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+		return lum < 0.2 ? `color-mix(in oklab, ${hex}, white ${Math.min(60, Math.round((0.2 - lum) * 500))}%)` : hex;
+	}
 
 	let titleIn = $derived(cue ? smooth(progress(time, cue.t0, cue.t0 + 0.9)) : 0);
 </script>
@@ -69,7 +78,7 @@
 		<span class="rule" style:transform="scaleX({titleIn})"></span>
 	</div>
 {:else if cue && full}
-	<div class={['line', { spoken: !!who }]} bind:clientWidth={width}>
+	<div class={['line', { spoken: !!who, thought: beat?.look === 'thought' }]} bind:clientWidth={width}>
 		{#if who}
 			<div class="who" style:opacity={rise(0) * (1 - leave)}>
 				{#if who.face}<img src={who.face} alt="" style:border-color={who.color} />{/if}
@@ -115,6 +124,12 @@
 		margin-top: 0.15rem;
 		font-size: 0.88em;
 		opacity: 0.82;
+	}
+	/* the camera's own voice: a first-person thought, not a line anyone hears */
+	.thought p {
+		font-style: italic;
+		color: #e9e2cf;
+		letter-spacing: 0.02em;
 	}
 	.who {
 		display: flex;

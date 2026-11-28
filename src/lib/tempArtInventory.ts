@@ -3,6 +3,7 @@
  * Only files referenced by the chronicle (story / people / image-people).
  * Regenerate: `node scripts/sync-temp-deploy.mjs` (or sync-temp-art-inventory.mjs).
  */
+	['prologue-wake-shadow', '/temp/prologue-wake-shadow.jpg'],
 
 /** slot id → public URL (`/temp/{file}`) */
 export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
