@@ -792,10 +792,10 @@ export function reliefWindow(
 }
 
 /**
- * Living-world metres over a sheet box, `long` samples a side, smoothed once:
+ * Living-world metres over a sheet box, `long` samples a side, smoothed `passes` times:
  * the raw ground of `reliefWindow` without its exaggeration or parent taper.
  */
-export function metresWindow(d: CosmosData, dem: WorldDem, box: SheetBox, long: number): { nx: number; ny: number; m: Float32Array } {
+export function metresWindow(d: CosmosData, dem: WorldDem, box: SheetBox, long: number, passes = 1): { nx: number; ny: number; m: Float32Array } {
 	const nx = long;
 	const ny = long;
 	const land = landRaster(d, box, nx, ny);
@@ -808,7 +808,7 @@ export function metresWindow(d: CosmosData, dem: WorldDem, box: SheetBox, long: 
 			m[p] = livingMetres(dem, box.x + i * sx, box.y + j * sy, land[p] === 1);
 		}
 	}
-	smoothMetres(m, nx, ny, null, 1);
+	smoothMetres(m, nx, ny, null, passes);
 	return { nx, ny, m };
 }
 

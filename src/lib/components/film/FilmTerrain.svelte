@@ -106,7 +106,7 @@
 		}
 		if (r.descent) r.descent.group.visible = falling;
 		r.arrows.mesh.visible = !falling && !!m.arrows;
-		setLook(r.material, falling ? 'dusk' : 'night');
+		setLook(r.material, falling ? 'dawn' : 'night');
 		if (falling) {
 			u.uPaint.value = 0;
 			u.uGlow.value.w = 0;
@@ -141,7 +141,7 @@
 		background: radial-gradient(120% 90% at 50% 18%, #18213a 0%, #0a0e19 46%, #04060b 100%);
 	}
 	.terrain.sky {
-		background: #f2b88c;
+		background: #d9cfd2;
 	}
 	canvas {
 		display: block;

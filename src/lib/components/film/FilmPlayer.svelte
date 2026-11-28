@@ -355,8 +355,15 @@
 		white-space: nowrap;
 	}
 	@media (max-width: 700px) {
-		.clock {
-			display: none;
+		.bar {
+			flex-wrap: wrap;
+			justify-content: space-between;
+			row-gap: 0.15rem;
+			padding-top: 0.6rem;
+		}
+		.scrub {
+			order: -1;
+			flex: 0 0 100%;
 		}
 	}
 </style>

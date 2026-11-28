@@ -121,6 +121,14 @@ function opened(shot: Shot, u: number, reduce: boolean): number {
 	return smooth(u);
 }
 
+/** The lids over a wake: shut a long beat, a crack of light, a heavy blink, then open. */
+function lids(u: number): number {
+	if (u < 0.32) return 1;
+	if (u < 0.5) return 1 - 0.55 * smooth(progress(u, 0.32, 0.5));
+	if (u < 0.6) return 0.45 + 0.47 * smooth(progress(u, 0.5, 0.6));
+	return 0.92 * (1 - smooth(progress(u, 0.6, 1)));
+}
+
 function band(u: number, a: number, b: number, c: number, d: number): number {
 	return Math.min(smooth(progress(u, a, b)), 1 - smooth(progress(u, c, d)));
 }
@@ -270,7 +278,7 @@ export function present(
 	}
 
 	let flash = reduce ? 0 : shot.enter === 'flash' ? Math.sin(Math.min(1, u) * Math.PI) : shot.enter === 'door' ? band(u, 0.38, 0.5, 0.62, 0.86) : 0;
-	let blur = !reduce && shot.enter === 'wake' ? (1 - smooth(u)) * 14 : 0;
+	let blur = !reduce && shot.enter === 'wake' ? (1 - smooth(progress(u, 0.3, 1))) * 14 : 0;
 	let impact = false;
 	let shake: Pt = [0, 0];
 	let black = 0;
@@ -295,7 +303,7 @@ export function present(
 		plates,
 		stage,
 		map,
-		wake: !reduce && shot.enter === 'wake' ? 1 - smooth(u) : 0,
+		wake: !reduce && shot.enter === 'wake' ? lids(u) : 0,
 		ink: !reduce && shot.enter === 'ink' ? 1 - smooth(u) : 0,
 		iris: !reduce && shot.enter === 'iris' ? smooth(u) : 1,
 		flash,

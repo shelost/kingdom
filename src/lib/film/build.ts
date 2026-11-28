@@ -8,8 +8,9 @@
 import { displayArtOf } from '$lib/cueArt';
 import { isVisibleCue } from '$lib/editUi.svelte';
 import { nsfwAllowed } from '$lib/nsfwUi.svelte';
+import { slotById } from '$lib/slotIndex';
 import { stageOpening, stageSiteOf } from '$lib/stage/placeStage';
-import type { Entry } from '$lib/story';
+import type { Entry, ImageSlot } from '$lib/story';
 import { extractScenes, type RawScene, type RawStill } from './extract';
 import { FILM_SCRIPTS } from './scripts';
 import type { Beat, Film, FilmScene, FilmScript, FilmSet, PlateMove, SceneScript, ScriptBeat, Transition, Visual } from './types';
@@ -158,22 +159,29 @@ function autoEnter(prev: FilmScene | undefined, set: FilmSet, memory: boolean): 
 	return 'fade';
 }
 
+function visibleArt(slot: ImageSlot | undefined): string | undefined {
+	return slot && isVisibleCue(slot) && nsfwAllowed(slot) ? displayArtOf(slot) : undefined;
+}
+
 /** Art for every still the reader may see, by slot id. */
 function artById(entry: Entry): Map<string, string> {
 	const out = new Map<string, string>();
 	for (const slot of entry.images ?? []) {
-		if (!isVisibleCue(slot) || !nsfwAllowed(slot)) continue;
-		const src = displayArtOf(slot);
+		const src = visibleArt(slot);
 		if (src) out.set(slot.id, src);
 	}
 	return out;
 }
 
-/** Give id-only stills their art; a still the reader may not see leaves the previous picture up. */
+/**
+ * Give id-only stills their art; a still the reader may not see leaves the previous picture up.
+ * A script may name a gallery-only still, which the reading copy of the entry leaves out.
+ */
 function resolveStills(scenes: FilmScene[], art: Map<string, string>): FilmScene[] {
+	const lookup = (id: string) => art.get(id) ?? visibleArt(slotById(id)?.slot);
 	const fix = (v: Visual | undefined): Visual | undefined => {
 		if (!v || v.kind !== 'still' || v.src) return v;
-		const src = v.id ? art.get(v.id) : undefined;
+		const src = v.id ? lookup(v.id) : undefined;
 		return src ? { ...v, src } : undefined;
 	};
 	return scenes.map((s) => {

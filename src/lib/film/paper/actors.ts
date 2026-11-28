@@ -32,6 +32,8 @@ export type Who = {
 	build?: number;
 	/** A coat to the knee instead of jacket and trousers (kings wear it by default). */
 	robe?: boolean;
+	/** A second paper laid over the cutout: collar, sash and its tails, chima band, helm plume. */
+	trim?: string;
 };
 
 const THIGH = 13;
@@ -234,6 +236,25 @@ export function person(ctx: Ctx, x: number, y: number, s: number, who: Who = {})
 	}
 
 	ctx.fill();
+
+	if (who.trim) {
+		ctx.fillStyle = who.trim;
+		ctx.beginPath();
+		if (armour) {
+			strand(ctx, curve(up(0.4, -35.5), up(-2, -41), up(-9 - wind * 2, -42 + bounce), 8), 2.2, 0.6);
+			poly(ctx, [up(-6 * w, -4.5), up(6 * w, -4.5), up(6.3 * w, -1.8), up(-6.3 * w, -1.8)]);
+			if (who.shield) disc(ctx, off[0] + 1.5, off[1] - 2, 1.9);
+		} else if (skirt) {
+			strand(ctx, [up(-5 * w, -13.5), up(5 * w, -13.5)], 1.8);
+			strand(ctx, [up(2.5, -17.5), up(5.5 + flap, -5)], 1.3, 0.7);
+		} else {
+			const belt = robe ? -7 : -3;
+			strand(ctx, [up(-1.6, -19.8), up(4.6 * w, belt - 2)], 1.5);
+			poly(ctx, [up(-6 * w, belt - 1.6), up(6 * w, belt - 1.6), up(6.3 * w, belt + 1.2), up(-6.3 * w, belt + 1.2)]);
+			strand(ctx, [up(-5 * w, belt), up(-8 * w - flap * 2.5, belt + 11)], 1.4, 0.7);
+		}
+		ctx.fill();
+	}
 	ctx.restore();
 	return [x, y - 64 * s];
 }

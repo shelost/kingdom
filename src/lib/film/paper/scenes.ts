@@ -444,11 +444,21 @@ const refugees: PaperScene = {
 const TRIBE_FAR = peaks(141, 900, [{ x: 260, h: 380, w: 170 }, { x: 1740, h: 400, w: 170 }], 10);
 const TRIBE_MID = peaks(142, 960, [{ x: 640, h: 360, w: 160 }, { x: 1360, h: 380, w: 160 }], 10);
 const TRIBE_NEAR = peaks(143, 1100, [{ x: 1000, h: 470, w: 190 }], 10);
+/** The tribes' cloths: east, south, west, north, and the yellow centre on the near peak. */
+const TRIBE_CLOTH = ['#2f6fb5', '#c8302c', '#e8e2d0', '#6a6f8e', '#d9b13a'];
+/** When the beacon on the near peak takes, once the fifth chief has called. */
+const BEACON = [0.46, 0.62] as const;
 
+/** A chief on his peak between two spearmen, his tribe's banner behind; he calls with both arms in turn. */
 function chief(ctx: Ctx, line: Pt[], x: number, s: number, f: { t: number; k: number }, i: number): void {
 	const y = yAt(line, x) + 3;
-	banner(ctx, x + 26 * s, y, 120 * s, f.t + i, '#c8302c', 50 * s);
-	person(ctx, x, y, s, { cap: 'feather', lift: span(f.k, 0.08 + i * 0.13, 0.24 + i * 0.13), wind: 1.5 });
+	const trim = TRIBE_CLOTH[i];
+	banner(ctx, x + 30 * s, y, 132 * s, f.t + i, trim, 56 * s);
+	for (const side of [-1, 1] as const) {
+		const gx = x + side * 30 * s;
+		person(ctx, gx, yAt(line, gx) + 3, s * 0.82, { cap: 'feather', spear: true, dir: side === -1 ? 1 : -1, wind: 1, trim });
+	}
+	person(ctx, x, y, s, { cap: 'feather', robe: true, build: 1.15, lift: span(f.k, 0.04 + i * 0.08, 0.16 + i * 0.08), wind: 1.5, trim });
 }
 
 function mist(seed: number, y: number): (p: Path2D) => void {
@@ -473,8 +483,8 @@ const tribes: PaperScene = {
 			depth: 0.24,
 			cut: (p) => fillTo(p, TRIBE_FAR),
 			draw: (ctx, f) => {
-				chief(ctx, TRIBE_FAR, 260, 0.9, f, 0);
-				chief(ctx, TRIBE_FAR, 1740, 0.9, f, 1);
+				chief(ctx, TRIBE_FAR, 260, 1.1, f, 0);
+				chief(ctx, TRIBE_FAR, 1740, 1.1, f, 1);
 			}
 		},
 		{ depth: 0.36, color: '#e6b39c', rim: 0.3, move: (f) => [Math.sin(f.t * 0.1) * 60, 0], cut: mist(145, 760) },
@@ -482,12 +492,24 @@ const tribes: PaperScene = {
 			depth: 0.5,
 			cut: (p) => fillTo(p, TRIBE_MID),
 			draw: (ctx, f) => {
-				chief(ctx, TRIBE_MID, 640, 1.2, f, 2);
-				chief(ctx, TRIBE_MID, 1360, 1.2, f, 3);
+				chief(ctx, TRIBE_MID, 640, 1.5, f, 2);
+				chief(ctx, TRIBE_MID, 1360, 1.5, f, 3);
 			}
 		},
 		{ depth: 0.62, color: '#d49a86', rim: 0.3, move: (f) => [Math.sin(f.t * 0.12 + 2) * -70, 0], cut: mist(146, 860) },
-		{ depth: 0.76, cut: (p) => fillTo(p, TRIBE_NEAR), draw: (ctx, f) => chief(ctx, TRIBE_NEAR, 1000, 1.7, f, 4) },
+		{
+			depth: 0.76,
+			cut: (p) => fillTo(p, TRIBE_NEAR),
+			draw: (ctx, f) => {
+				const fire = span(f.k, ...BEACON);
+				const y = yAt(TRIBE_NEAR, 1000) + 3;
+				if (fire > 0.01) {
+					flames(ctx, 880, y, 240, 260, f.t, 148, fire);
+					sparks(ctx, f.t, Math.round(40 * fire), 149, 900, 1100, y - 60, 480);
+				}
+				chief(ctx, TRIBE_NEAR, 1000, 2.2, f, 4);
+			}
+		},
 		{ depth: 0.93, cut: (p) => fillTo(p, ridge(147, 1030, 28)) }
 	]
 };
@@ -495,7 +517,11 @@ const tribes: PaperScene = {
 /* ── Six elders in the southeastern plain ───────────────────────── */
 
 const ELDER_MOUND = peaks(151, 900, [{ x: 1000, h: 200, w: 440 }], 6);
-const ELDERS = [640, 760, 880, 1120, 1240, 1360];
+const ELDERS = [600, 730, 860, 1140, 1270, 1400];
+const PLAIN = ridge(153, 790, 40, 0.7);
+const CROWD = ridge(160, 960, 10, 0.5);
+const VILLAGERS = [140, 290, 430, 1570, 1710, 1860];
+const VILLAGE_CLOTH = ['#e8e2d0', '#8aa0b8', '#c9a46a'];
 
 const elders: PaperScene = {
 	sky: ['#0b1626', '#1f3550'],
@@ -512,36 +538,61 @@ const elders: PaperScene = {
 		{
 			depth: 0.28,
 			cut: (p) => {
-				fillTo(p, ridge(153, 790, 40, 0.7));
-				pine(p, 200, 800, 260, 154, 0.2);
-				birch(p, 330, 800, 220, 155);
-				pine(p, 1720, 800, 280, 156, -0.2);
-				birch(p, 1840, 800, 200, 157);
+				fillTo(p, PLAIN);
+				for (const [i, x] of [180, 420, 1560, 1800].entries()) {
+					for (let j = 0; j < 3; j++) hall(p, x + j * 46 - 46, yAt(PLAIN, x) + 6, 52 - j * 6, 38 + ((i + j) % 2) * 8);
+				}
+				pine(p, 300, 800, 260, 154, 0.2);
+				birch(p, 640, 795, 200, 155);
+				pine(p, 1700, 800, 280, 156, -0.2);
+				birch(p, 1360, 795, 190, 157);
 			}
 		},
 		{
 			depth: 0.55,
 			cut: (p) => fillTo(p, ELDER_MOUND),
 			draw: (ctx, f) => {
-				const s = 1.5;
-				ELDERS.forEach((x, i) => {
-					const dir = x < 1000 ? 1 : -1;
-					const y = yAt(ELDER_MOUND, x) + 3;
-					person(ctx, x, y, s, { cap: 'feather', torch: true, dir, wind: 1 });
-					const lit = span(f.k, 0.08 + i * 0.1, 0.18 + i * 0.1);
-					if (lit > 0.01) flames(ctx, x + dir * 22 * s - 8 * s, y - 70 * s, 16 * s, 34 * s, f.t, 160 + i, lit);
-				});
-				const egg = span(f.k, 0.72, 1);
+				const s = 1.8;
+				const egg = span(f.k, 0.42, 0.6);
+				const ey = yAt(ELDER_MOUND, 1000) - 16;
 				if (egg > 0.01) {
 					ctx.save();
+					ctx.strokeStyle = `rgba(255,240,190,${0.35 * egg})`;
+					ctx.lineWidth = 3;
+					ctx.beginPath();
+					for (let r = 0; r < 12; r++) {
+						const a = (r / 12) * Math.PI * 2 + f.t * 0.15;
+						ctx.moveTo(1000 + Math.cos(a) * 30, ey + Math.sin(a) * 30);
+						ctx.lineTo(1000 + Math.cos(a) * (60 + 140 * egg), ey + Math.sin(a) * (60 + 140 * egg));
+					}
+					ctx.stroke();
 					ctx.fillStyle = `rgba(255,244,200,${egg})`;
 					ctx.shadowColor = '#fff4c8';
-					ctx.shadowBlur = 40 * egg;
+					ctx.shadowBlur = 50 * egg;
 					ctx.beginPath();
-					disc(ctx, 1000, yAt(ELDER_MOUND, 1000) - 14, 10 + 4 * egg);
+					ctx.ellipse(1000, ey, 12 + 4 * egg, 16 + 5 * egg, 0, 0, Math.PI * 2);
 					ctx.fill();
 					ctx.restore();
 				}
+				ELDERS.forEach((x, i) => {
+					const dir = x < 1000 ? 1 : -1;
+					const y = yAt(ELDER_MOUND, x) + 3;
+					person(ctx, x, y, s, { cap: 'feather', robe: true, build: 1.1, torch: true, dir, wind: 1, trim: '#f4efe0' });
+					const lit = span(f.k, 0.04 + i * 0.06, 0.12 + i * 0.06);
+					if (lit > 0.01) flames(ctx, x + dir * 22 * s - 8 * s, y - 70 * s, 16 * s, 34 * s, f.t, 160 + i, lit);
+				});
+			}
+		},
+		{
+			depth: 0.76,
+			cut: (p) => fillTo(p, CROWD),
+			draw: (ctx, f) => {
+				const bow = span(f.k, 0.5, 0.68) * 0.75;
+				VILLAGERS.forEach((x, i) => {
+					const dir = x < 1000 ? 1 : -1;
+					const who: Who = i % 2 ? { skirt: true } : { load: i === 2 ? 'staff' : undefined };
+					person(ctx, x, yAt(CROWD, x) + 3, 2.3, { ...who, dir, bow, wind: 0.6, trim: VILLAGE_CLOTH[i % VILLAGE_CLOTH.length] });
+				});
 			}
 		},
 		{ depth: 0.9, cut: (p) => fillTo(p, ridge(158, 985, 20)), draw: (ctx, f) => reeds(ctx, -200, 2200, 985, f.t, 110, 159, 110) }
@@ -551,6 +602,19 @@ const elders: PaperScene = {
 /* ── Ten attendants down the southwestern coast ─────────────────── */
 
 const SHORE = ridge(171, 790, 14, 0.5);
+const HALL_AT = 1830;
+const ATTENDANTS: Who[] = [
+	{ cap: 'feather', robe: true, build: 1.15, trim: '#d9b13a' },
+	{ cap: 'feather', pack: true, trim: '#d9b13a' },
+	{ cap: 'knot', load: 'jige', build: 1.15, trim: '#c9a46a' },
+	{ skirt: true, load: 'head', trim: '#e8e2d0' },
+	{ cap: 'helm', spear: true, trim: '#d9b13a' },
+	{ cap: 'feather', load: 'staff', robe: true, trim: '#e8e2d0' },
+	{ skirt: true, load: 'child', trim: '#c9a46a' },
+	{ cap: 'knot', pack: true, trim: '#8aa0b8' },
+	{ cap: 'helm', spear: true, shield: true, trim: '#d9b13a' },
+	{ cap: 'feather', pack: true, trim: '#d9b13a' }
+];
 
 const attendants: PaperScene = {
 	sky: ['#f1c88c', '#9db0c4'],
@@ -569,8 +633,10 @@ const attendants: PaperScene = {
 		{
 			depth: 0.26,
 			draw: (ctx, f) => {
-				boat(ctx, 520, 690, 0.9, f.t, '#e8dcc2');
-				boat(ctx, 1250, 700, 0.7, f.t + 2, '#e8dcc2');
+				const come = ease(Math.min(1, f.k / 0.6));
+				boat(ctx, 220 + 300 * come, 690, 0.9, f.t, '#e9cf8a');
+				boat(ctx, 760 + 260 * come, 700, 0.7, f.t + 2, '#e8dcc2');
+				boat(ctx, -120 + 340 * come, 712, 0.6, f.t + 4, '#e9cf8a');
 				swell(ctx, 708, f.t, '#6f879f', 9, 100, -26);
 			}
 		},
@@ -585,13 +651,27 @@ const attendants: PaperScene = {
 			depth: 0.6,
 			color: '#5d6676',
 			cut: (p) => fillTo(p, SHORE),
-			draw: (ctx, f) =>
-				procession(ctx, lane(SHORE, -220, 1720), 10, f.t, {
-					s: 1.6,
-					speed: 30,
-					who: (i) => ({ cap: 'feather', pack: true, wind: 1 + (i % 2) }),
+			draw: (ctx, f) => {
+				const rise = span(f.k, 0.3, 0.62);
+				if (rise > 0.01) {
+					const y = yAt(SHORE, HALL_AT) + 4;
+					const p = new Path2D();
+					hall(p, HALL_AT, y, 260, 170, 2);
+					ctx.save();
+					ctx.translate(0, y);
+					ctx.scale(1, rise);
+					ctx.translate(0, -y);
+					ctx.fill(p);
+					ctx.restore();
+					if (rise > 0.6) for (const bx of [HALL_AT - 150, HALL_AT + 130]) banner(ctx, bx, yAt(SHORE, bx) + 3, 150 * rise, f.t + bx, '#d9b13a', 50);
+				}
+				procession(ctx, lane(SHORE, -220, HALL_AT - 150), 10, f.t, {
+					s: 1.9,
+					speed: 34,
+					who: (i) => ({ wind: 1 + (i % 2), ...ATTENDANTS[i % ATTENDANTS.length] }),
 					seed: 41
-				})
+				});
+			}
 		},
 		{
 			depth: 0.9,

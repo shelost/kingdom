@@ -62,7 +62,7 @@
 </script>
 
 {#if cue && full && title}
-	<div class="card" style:opacity={titleIn * (1 - leave)} style:filter="blur({(1 - titleIn) * 8 + leave * 6}px)">
+	<div class={['card', { small: beat?.small }]} style:opacity={titleIn * (1 - leave)} style:filter="blur({(1 - titleIn) * 8 + leave * 6}px)">
 		<span class="rule" style:transform="scaleX({titleIn})"></span>
 		<h2 style:letter-spacing="{0.02 + (1 - titleIn) * 0.32}em" style:transform="scale({1.05 - 0.05 * titleIn})">{full}</h2>
 		{#if sub}<p class="ko" lang="ko">{sub}</p>{/if}
@@ -156,6 +156,13 @@
 		font-size: clamp(2.6rem, 8.5vw, 6.4rem);
 		font-weight: 600;
 		line-height: 1.02;
+	}
+	.small h2 {
+		font-size: clamp(1.5rem, 4.4vw, 2.8rem);
+		font-weight: 500;
+	}
+	.small .rule {
+		display: none;
 	}
 	.card .ko {
 		margin: 0;

@@ -17,14 +17,18 @@ import { arrowPoint, arrowReach, ARROWS, type MapShow } from '../mapPlan';
 
 /** The sheet window the film flies over: the peninsula, Manchuria's edge and the straits. */
 export const FILM_BOX: SheetBox = { x: 0, y: 100, w: 720, h: 720 };
-/** Samples along each side of the window. */
-const LONG = 1200;
+/** Samples along each side of the window: a little finer than the DEM, no finer, so it never invents grain. */
+const LONG = 880;
+/** Box-filter passes over the window: the ranges keep their shape, the sampling ripple goes. */
+const SMOOTH = 4;
 /** Texels along each side of the cell texture. */
 const CELLS = 1024;
 /** World units per metre before the shot's own lift (about nine times true). */
 export const METRE = 9e-5;
 /** The sea floor sinks at this share of the land's scale. */
 const SEA = 0.25;
+/** The dawn haze: the descent's sky meets the ground's fog in this one colour, so the land melts into the air. */
+export const DAWN_HAZE = '#d9cfd2';
 
 export type Ground = {
 	field: ReliefField;
@@ -47,7 +51,7 @@ export function loadGround(): Promise<Ground> {
 		const was = fishEyeOf();
 		setFishEye('off');
 		try {
-			return build(metresWindow(data, dem, FILM_BOX, LONG));
+			return build(metresWindow(data, dem, FILM_BOX, LONG, SMOOTH));
 		} finally {
 			setFishEye(was);
 		}
@@ -194,6 +198,8 @@ uniform vec3 uFog;
 uniform vec2 uFogRange;
 uniform float uTime;
 uniform vec3 uHole;
+uniform vec2 uSnow;
+uniform float uForest;
 varying vec2 vUv;
 varying vec3 vWorld;
 
@@ -203,9 +209,9 @@ void main() {
 	vec2 sheet = uBox.xy + vec2(vUv.x, 1.0 - vUv.y) * uBox.zw;
 	if (distance(sheet, uHole.xy) < uHole.z) discard;
 	float m = metres(vUv);
-	float e = uTexel;
+	float e = uTexel * 2.0;
 	float span = 2.0 * e * uBox.z / 50.0;
-	float k = uMetre * uLift * 2.6;
+	float k = uMetre * uLift * 1.8;
 	float hx = max(metres(vUv + vec2(e, 0.0)), 0.0) - max(metres(vUv - vec2(e, 0.0)), 0.0);
 	float hz = max(metres(vUv - vec2(0.0, e)), 0.0) - max(metres(vUv + vec2(0.0, e)), 0.0);
 	vec3 n = normalize(vec3(-hx * k, span, -hz * k));
@@ -224,7 +230,8 @@ void main() {
 	vec3 high = mix(highN, highD, uDay);
 	vec3 g = mix(low, mid, smoothstep(0.0, 0.3, alt));
 	g = mix(g, high, smoothstep(0.3, 0.75, alt));
-	float snow = smoothstep(1650.0, 2250.0, m + (n.y - 1.0) * 900.0);
+	g = mix(g, vec3(0.14, 0.18, 0.15), uForest * 0.75 * smoothstep(80.0, 300.0, m) * (1.0 - smoothstep(700.0, 1200.0, m)));
+	float snow = smoothstep(uSnow.x, uSnow.y, m + (n.y - 1.0) * 900.0);
 	g = mix(g, mix(vec3(0.74, 0.8, 0.9), vec3(0.97, 0.97, 1.0), uDay), snow);
 	vec3 lit = g * (uAmb + uKey * diff * 1.5);
 
@@ -285,7 +292,7 @@ void main() {
 	gl_FragColor = vec4(col, 1.0);
 }`;
 
-export type GroundLook = 'night' | 'dusk';
+export type GroundLook = 'night' | 'dawn';
 
 /** The ground's material. `state` is the per-cell paint texture the scene refreshes each frame. */
 export function groundMaterial(g: Ground, state: THREE.DataTexture): THREE.ShaderMaterial {
@@ -311,12 +318,14 @@ export function groundMaterial(g: Ground, state: THREE.DataTexture): THREE.Shade
 			uFog: { value: new THREE.Color('#06080f') },
 			uFogRange: { value: new THREE.Vector2(14, 34) },
 			uTime: { value: 0 },
-			uHole: { value: new THREE.Vector3(0, 0, 0) }
+			uHole: { value: new THREE.Vector3(0, 0, 0) },
+			uSnow: { value: new THREE.Vector2(1650, 2250) },
+			uForest: { value: 0 }
 		}
 	});
 }
 
-/** Night over the map; a gold dusk under the falling chariot. */
+/** Night over the map; a snowy dawn under the falling chariot, its forests dark and its snow line low. */
 export function setLook(mat: THREE.ShaderMaterial, look: GroundLook): void {
 	const u = mat.uniforms;
 	if (look === 'night') {
@@ -325,12 +334,16 @@ export function setLook(mat: THREE.ShaderMaterial, look: GroundLook): void {
 		u.uKey.value.set('#9fb6dc');
 		u.uAmb.value.set('#2a3448');
 		u.uFog.value.set('#06080f');
+		u.uSnow.value.set(1650, 2250);
+		u.uForest.value = 0;
 	} else {
-		u.uDay.value = 0.85;
-		u.uLight.value.set(-0.75, 0.42, 0.3).normalize();
-		u.uKey.value.set('#ffd6a0');
-		u.uAmb.value.set('#55617e');
-		u.uFog.value.set('#d9b7a4');
+		u.uDay.value = 0.9;
+		u.uLight.value.set(-0.8, 0.42, 0.45).normalize();
+		u.uKey.value.set('#ffe0c0');
+		u.uAmb.value.set('#97a3bd');
+		u.uFog.value.set(DAWN_HAZE);
+		u.uSnow.value.set(850, 1450);
+		u.uForest.value = 1;
 	}
 }
 

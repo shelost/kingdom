@@ -305,8 +305,8 @@ const FALL: V3[] = [
 	[0, 0.01, 0.034]
 ];
 
-/** Heights above the crater of the three cloud decks the chariot punches through. */
-export const CLOUD_DECKS = [6.6, 3.9, 1.9];
+/** Heights above the crater of the cloud decks the chariot punches through; below them the range lies open. */
+export const CLOUD_DECKS = [7.6, 6.1];
 
 /** 0…1 along the fall, accelerating all the way down. */
 export function fallS(k: number): number {

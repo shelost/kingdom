@@ -106,6 +106,8 @@ export type Beat = {
 	enter?: Transition;
 	hold?: number;
 	fx?: Fx[];
+	/** A title set small and quiet, for an opening line rather than a name. */
+	small?: boolean;
 };
 
 /** A beat written by hand in a script: a card unless it names a speaker. */

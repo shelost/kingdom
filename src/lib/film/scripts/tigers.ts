@@ -1,6 +1,6 @@
 /**
- * Back When Tigers Smoked. The book's own sentences, staged: the lids open on
- * the smoking tiger, a chariot falls out of heaven onto the white mountain and
+ * Back When Tigers Smoked. The book's own sentences, staged: one quiet line on
+ * black, a chariot falls out of heaven onto the white mountain and
  * its rider wakes to a gardener holding out a flower, the old kingdom falls,
  * the small kingdoms ink themselves onto the peninsula one by one, and the
  * three great ones rise over them. The gods stay a hint and are not named; the
@@ -38,26 +38,29 @@ function title(en: string, ko: string, visual?: Visual, hold = 2.6, fx?: Fx[]): 
 	return { kind: 'title', en, ko, visual, hold, fx };
 }
 
-/** The gardener's lines, in the field between the living and the dead. */
+/** The gardener's lines, in the field between the living and the dead. Nobody names him. */
 function gardener(en: string, ko: string, hold: number, visual?: Visual): ScriptBeat {
-	return { kind: 'line', person: 'sara', look: 'field', en, ko, hold, visual };
+	return { kind: 'line', look: 'field', en, ko, hold, visual };
 }
 
-/** One of the three: the line zooms in, the name stands over the map, the palace rises, then the shadow box. */
+/**
+ * One of the three: the map zooms in under where it happened, the shadow box plays
+ * while the line says who did it, and the name stands over the palace as it rises.
+ */
 function founding(
 	realm: Realm,
 	focus: MapFocus,
-	line: [string, string],
+	where: [string, string],
+	who: [string, string],
 	name: [string, string],
 	palace: Visual,
 	box: PaperId,
 	fx: Fx[] = []
 ): ScriptBeat[] {
 	return [
-		card(line[0], line[1], land(focus, 'realms', { lit: realm }), 5.8, fx, 'fade'),
-		title(name[0], name[1]),
-		card('', '', palace, 6, fx, 'fade'),
-		card('', '', paper(box), 5.2, undefined, 'fade')
+		card(where[0], where[1], land(focus, 'realms', { lit: realm }), 2.8, fx, 'fade'),
+		card(who[0], who[1], paper(box), 4.6, undefined, 'fade'),
+		title(name[0], name[1], palace, 4.8, fx)
 	];
 }
 
@@ -70,17 +73,10 @@ export const TIGERS: FilmScript = {
 		{
 			label: 'Back when tigers smoked',
 			ko: '호랑이 담배 피우던 시절',
-			enter: 'wake',
+			enter: 'fade',
 			set: { kind: 'still' },
-			fx: [
-				{ id: 'fog', amount: 0.85 },
-				{ id: 'wisps', amount: 0.7, color: '#d9d3c7', at: [0.56, 0.58] }
-			],
-			beats: [
-				card('Back when tigers used to smoke...', '호랑이 담배 피우던 시절…', paper('tigers'), 6.4, [
-					{ id: 'embers', amount: 0.55, color: '#e7d7bf', at: [0.58, 0.62] }
-				])
-			]
+			fx: [],
+			beats: [{ ...title('Back when tigers used to smoke...', '호랑이 담배 피우던 시절…', BLACK, 3.4), small: true }]
 		},
 		{
 			label: 'Heaven',
@@ -96,10 +92,7 @@ export const TIGERS: FilmScript = {
 					'하늘이 사람 하나를 땅으로 내려보냈다.',
 					{ kind: 'descent' },
 					10.5,
-					[
-						{ id: 'speed', amount: 1.5, color: '#2a1c2c', at: [0.5, 0.5] },
-						{ id: 'motes', amount: 0.5, color: '#ffe2a0' }
-					],
+					[{ id: 'motes', amount: 0.35, color: '#ffe2a0' }],
 					'fade'
 				)
 			]
@@ -109,11 +102,14 @@ export const TIGERS: FilmScript = {
 			ko: '정원사',
 			enter: 'wake',
 			set: { kind: 'still' },
-			fx: [{ id: 'scent', amount: 0.9, color: '#f0e2a8', at: [0.5, 0.42] }],
+			fx: [],
 			beats: [
-				gardener('There you are.', '왔구나.', 2.4, { kind: 'still', src: '/temp/sunduk-wake-screen.jpg', move: 'push' }),
-				gardener('Smell. Soul-Whole. The last one.', '맡아. 혼살이꽃. 맨 마지막이야.', 3),
-				gardener('Awake. Good.', '깨어났네. 됐다.', 2.2),
+				gardener('There you are.', '왔구나.', 2.8, still('prologue-wake-below', 'push')),
+				gardener('Smell. Soul-Whole. The last one.', '맡아. 혼살이꽃. 맨 마지막이야.', 3.2, still('prologue-wake-crouch', 'push')),
+				card('', '', still('prologue-wake-smell', 'push'), 2.8, [{ id: 'scent', amount: 1.1, color: '#f0e2a8', at: [0.42, 0.5] }]),
+				gardener('Awake. Good.', '깨어났네. 됐다.', 2.6, still('prologue-wake-rise', 'rise')),
+				card('', '', still('prologue-wake-look', 'left'), 3.6, [{ id: 'snow', amount: 0.4 }]),
+				card('', '', still('prologue-wake-gone', 'push'), 3, [{ id: 'snow', amount: 0.3 }]),
 				card(
 					'He fell in love with a woman and produced a son, who established the first kingdom.',
 					'그는 한 여인과 사랑에 빠져 아들을 낳았고, 그 아들이 첫 나라를 세웠다.',
@@ -177,7 +173,8 @@ export const TIGERS: FilmScript = {
 				...founding(
 					'goguryeo',
 					'north',
-					['In the mountains of the north... Five Tribes came together to form the kingdom of Goguryeo.', '북쪽 산골에서는… 다섯 부족이 모여 고구려를 세웠다.'],
+					['In the mountains of the north...', '북쪽 산골에서는…'],
+					['Five Tribes came together to form the kingdom of Goguryeo.', '다섯 부족이 모여 고구려를 세웠다.'],
 					['Goguryeo', '고구려'],
 					cam('jolbon', 'mesa', -37, 17, { label: 'hall', dolly: -0.45, orbit: 34, rise: 0.12, fov: 44, build: true }, true),
 					'tribes',
@@ -186,7 +183,8 @@ export const TIGERS: FilmScript = {
 				...founding(
 					'silla',
 					'southeast',
-					['In the plains of the southeast... Six Elders elected a new leader to form the kingdom of Silla.', '동남쪽 들판에서는… 여섯 촌장이 새 지도자를 뽑아 신라를 세웠다.'],
+					['In the plains of the southeast...', '동남쪽 들판에서는…'],
+					['Six Elders elected a new leader to form the kingdom of Silla.', '여섯 촌장이 새 지도자를 뽑아 신라를 세웠다.'],
 					['Silla', '신라'],
 					cam('moon', 'board', 500, 21, { label: 'namdang', dolly: -0.45, orbit: 30, rise: 0.12, fov: 42, build: true }, true),
 					'elders',
@@ -195,7 +193,8 @@ export const TIGERS: FilmScript = {
 				...founding(
 					'baekje',
 					'southwest',
-					['In the coasts of the southwest... Ten Attendants migrated down to form the kingdom of Baekje.', '서남쪽 바닷가에서는… 열 신하가 남쪽으로 내려와 백제를 세웠다.'],
+					['In the coasts of the southwest...', '서남쪽 바닷가에서는…'],
+					['Ten Attendants migrated down to form the kingdom of Baekje.', '열 신하가 남쪽으로 내려와 백제를 세웠다.'],
 					['Baekje', '백제'],
 					cam('wirye', 'gate', 18, 6, { label: 'royal', dolly: -0.45, orbit: 30, rise: 0.12, fov: 44, build: true }, true),
 					'attendants',
