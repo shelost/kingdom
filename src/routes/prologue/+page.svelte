@@ -9,7 +9,7 @@
 	import { COLD_OPEN } from '$lib/prologue/coldOpen';
 	import { EMOTIONS, TALE, timeline, type Beat } from '$lib/prologue/script';
 	import { reading } from '$lib/reading.svelte';
-	import type { Film } from '$lib/film/types';
+	import type { Film, FilmScript } from '$lib/film/types';
 
 	type Cut = { Player: Component<{ film: Film; onclose: () => void }>; film: Film; secs: number };
 
@@ -31,19 +31,20 @@
 		shelved?: boolean;
 	};
 
-	/** The film of version 1: the script, the player and the 3D stage behind it load together, once. */
-	let kingdom: Promise<Cut> | null = null;
-	const loadKingdom = () =>
-		(kingdom ??= Promise.all([
-			import('$lib/components/film/FilmPlayer.svelte'),
-			import('$lib/film/scripts/kingdom'),
-			import('$lib/film/build'),
-			import('$lib/film/timeline')
-		]).then(([player, script, build, time]) => {
-			// the same year the reader's film of this episode is cut with
-			const film = build.filmOf(script.PAPER_KINGDOM, 'Back When Tigers Smoked', 600);
-			return { Player: player.default as Cut['Player'], film, secs: time.layout(film).duration };
-		}));
+	/** A film cut for the film player: its script, the player and the 3D stage behind it load together, once. */
+	function filmCut(script: () => Promise<FilmScript>): () => Promise<Cut> {
+		let cut: Promise<Cut> | null = null;
+		return () =>
+			(cut ??= Promise.all([import('$lib/components/film/FilmPlayer.svelte'), script(), import('$lib/film/build'), import('$lib/film/timeline')]).then(([player, directed, build, time]) => {
+				// the same year the reader's film of this episode is cut with
+				const film = build.filmOf(directed, 'Back When Tigers Smoked', 600);
+				return { Player: player.default as Cut['Player'], film, secs: time.layout(film).duration };
+			}));
+	}
+	/** The film of version 1, which the reader plays as the episode's film. */
+	const loadKingdom = filmCut(() => import('$lib/film/scripts/kingdom').then((m) => m.PAPER_KINGDOM));
+	/** The film the reader played before it. */
+	const loadFirst = filmCut(() => import('$lib/film/scripts/tigers').then((m) => m.TIGERS));
 
 	const VERSIONS: Version[] = [
 		{
@@ -74,6 +75,21 @@
 			captions: true,
 			shelved: true,
 			load: () => import('$lib/components/prologue/Diorama.svelte')
+		},
+		{
+			id: 'first',
+			en: 'The First Film',
+			ko: '첫 영화',
+			medium: { en: 'The film before version 1', ko: '1번 판본 이전의 영화' },
+			blurb: {
+				en: 'The film the reader played before the Paper Kingdom took its place: the painted waking, paper dioramas for the tale, and the map.',
+				ko: '종이 나라로 바뀌기 전에 읽기 화면에서 틀던 영화. 그림으로 그린 깨어남, 이야기를 펼치는 종이 디오라마, 그리고 지도.'
+			},
+			thumb: 'prologue-wake-shadow',
+			beats: TALE,
+			captions: true,
+			shelved: true,
+			film: loadFirst
 		},
 		{
 			id: 'manhwa',
@@ -194,6 +210,8 @@
 	<p class="shelf">
 		{ko ? '1번 판본의 첫 편집, 찢은 종이로 지은 극장도 남겨 두었다.' : 'The first cut of version 1, a theatre built from torn paper, is kept.'}
 		<button type="button" onclick={() => show('paper')}>{ko ? '종이 극장 보기' : 'Watch the Paper Theatre'}</button>
+		{ko ? '읽기 화면에서 처음 틀던 영화도 그대로 있다.' : 'So is the film the reader first played.'}
+		<button type="button" onclick={() => show('first')}>{ko ? '첫 영화 보기' : 'Watch the first film'}</button>
 	</p>
 
 	<section class="seven">

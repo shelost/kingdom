@@ -218,7 +218,7 @@ export function buildFilm(entry: Entry): Film {
 	const year = yearOf(entry);
 	const art = artById(entry);
 	const look = script?.look ?? 'watercolor';
-	if (script?.cut?.length) return { title: entry.title, year, look, scenes: resolveStills(cutFilm(script), art), casts: script.casts, live: script.live };
+	if (script?.cut?.length) return { title: entry.title, year, look, scenes: resolveStills(cutFilm(script), art), casts: script.casts, live: script.live, score: script.score };
 	const scenes: FilmScene[] = [];
 	let carry: Visual | undefined;
 	for (const raw of extractScenes(entry)) {

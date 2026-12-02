@@ -10,6 +10,7 @@
 	import EmotionNotes from '$lib/components/prologue/EmotionNotes.svelte';
 	import { EMOTION, type EmotionId } from '$lib/prologue/script';
 	import { setMuted, startScore, stopScore, strike } from '$lib/prologue/score';
+	import { isAudible, music, togglePause } from '$lib/music.svelte';
 	import { poseInto, type SiteFrame } from '$lib/film/camera';
 	import { buildFilm } from '$lib/film/build';
 	import { clipOf } from '$lib/film/clips';
@@ -137,6 +138,9 @@
 
 	onMount(() => {
 		reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// a film that carries its own score plays alone: the reader's soundtrack waits until it closes
+		const hushed = !!film.score && isAudible();
+		if (hushed) togglePause();
 		if (film.score) startScore();
 		const cool = warmStills(tl.shots.flatMap((s) => (s.visual.kind === 'still' && s.visual.src && !clipOf(s.visual.id) ? [s.visual.src] : [])));
 		// a handle for checking a cut from the console: where it is, where each scene starts, and a way to jump
@@ -210,6 +214,7 @@
 			cancelAnimationFrame(raf);
 			window.removeEventListener('keydown', onKey);
 			if (film.score) stopScore();
+			if (hushed && music.paused && !music.muted) togglePause();
 			cool();
 		};
 	});
