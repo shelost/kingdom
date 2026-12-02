@@ -199,9 +199,6 @@ export interface MapTribe {
 	band: 'north' | 'wa';
 }
 
-/** @deprecated use MapTribe */
-export type NorthernTribe = MapTribe;
-
 export const NORTHERN_TRIBES: MapTribe[] = [
 	{
 		id: 'xianbei',

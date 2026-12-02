@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -32,6 +33,10 @@ export default defineConfig({
 			'**/scripts/.cache/skip-chronicle-hmr'
 		]
 		}
+	},
+	test: {
+		// Only the app's own tests (not agent worktrees under .claude/).
+		include: ['src/**/*.test.ts']
 	},
 	define: {
 		'import.meta.env.VERCEL': JSON.stringify(process.env.VERCEL ?? '')

@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const DEFAULT_ENDPOINT = 'https://c8ddea43874d39279fccdbc60e6ac045.r2.cloudflarestorage.com';
 const DEFAULT_BUCKET = 'kingforall';
 
+/** @param {string} file @param {Record<string, string>} into */
 function readEnvFile(file, into) {
 	if (!fs.existsSync(file)) return;
 	for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
@@ -30,6 +31,7 @@ function readEnvFile(file, into) {
 }
 
 function loadEnv() {
+	/** @type {Record<string, string>} */
 	const bag = {};
 	const root = process.cwd();
 	readEnvFile(path.join(root, '.env'), bag);
@@ -48,7 +50,7 @@ function config() {
 		!key && 'R2_ACCESS_KEY_ID',
 		!secret && 'R2_SECRET_ACCESS_KEY',
 		!pub && 'R2_PUBLIC_BASE'
-	].filter(Boolean);
+	].filter(/** @param {string | false} k @returns {k is string} */ (k) => !!k);
 	return {
 		ready: missing.length === 0,
 		missing,
@@ -60,14 +62,17 @@ function config() {
 	};
 }
 
+/** @param {string | Buffer} data */
 function sha256(data) {
 	return crypto.createHash('sha256').update(data).digest('hex');
 }
 
+/** @param {string | Buffer} key @param {string} data */
 function hmac(key, data) {
 	return crypto.createHmac('sha256', key).update(data).digest();
 }
 
+/** @param {string} objectKey */
 function encodedKey(objectKey) {
 	return objectKey
 		.split('/')
@@ -117,7 +122,7 @@ async function putBytes(cfg, objectKey, body) {
 			'x-amz-date': amzDate,
 			authorization
 		},
-		body
+		body: new Uint8Array(body)
 	});
 	if (!res.ok) {
 		const text = await res.text();
@@ -132,7 +137,11 @@ export function r2Status() {
 	return { ready: cfg.ready, missing: cfg.missing };
 }
 
-/** Upload a file. Returns the public URL, or '' when R2 is not configured. */
+/**
+ * Upload a file. Returns the public URL, or '' when R2 is not configured.
+ * @param {string} objectKey
+ * @param {string} file
+ */
 export async function putFile(objectKey, file) {
 	const cfg = config();
 	if (!cfg.ready) return '';

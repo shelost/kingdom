@@ -1103,7 +1103,3 @@ export const MOVIE_SEQUENCES: MovieSequence[] = [
 		]
 	}
 ];
-
-export function sequenceOfSlot(slotId: string): MovieSequence | undefined {
-	return MOVIE_SEQUENCES.find((s) => s.shots.some((sh) => sh.id === slotId));
-}

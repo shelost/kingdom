@@ -64,10 +64,6 @@ export function posterAlts(id: string): string[] {
 	return catalog[catalogId(id)] ?? [];
 }
 
-export function posterPick(id: string): string | undefined {
-	return faceFile(id);
-}
-
 /**
  * Same-origin cover URL. Proxies R2 via `/api/cover-file`, with a local
  * `static/posters/alts` fallback when the object is not on the bucket yet.
@@ -114,18 +110,8 @@ export function episodeEnsembleSrc(eid: string): string | undefined {
 	return file ? `/posters/episodes/${dir}/${file}` : undefined;
 }
 
-export function episodeThumbAlts(eid: string): string[] {
-	return episodeThumbCatalog[eid] ?? [];
-}
-
 export function episodeThumbPick(eid: string): string | undefined {
 	return sessionEpisodeThumbs[eid] ?? savedEpisodeThumbs[eid] ?? episodeThumbCatalog[eid]?.[0];
-}
-
-/** Dedicated 2:1 list thumb. Separate from the 3:4 episode poster. */
-export function episodeThumbSrc(eid: string): string | undefined {
-	const file = episodeThumbPick(eid);
-	return file ? `/posters/episodes/${eid}/${file}` : undefined;
 }
 
 function defaultCoverFile(id: string): string | undefined {
@@ -202,9 +188,4 @@ export async function setCover(id: string, file: string): Promise<boolean> {
 	delete preview[id];
 	coverTick += 1;
 	return true;
-}
-
-/** Same write as setCover — title-page "poster" and volume cover are one pick. */
-export async function setPoster(id: string, file: string): Promise<boolean> {
-	return setCover(id, file);
 }

@@ -104,8 +104,9 @@
 	}
 
 	const stage: Attachment<HTMLDivElement> = (node) => {
-		const box = node.querySelector('.box');
-		if (!(box instanceof HTMLElement)) return;
+		const found = node.querySelector('.box');
+		if (!(found instanceof HTMLElement)) return;
+		const box = found;
 
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const fine = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -240,7 +241,7 @@
 							alt: ''
 						})}
 						onerror={(e) => {
-							e.currentTarget.style.display = 'none';
+							(e.currentTarget as HTMLElement).style.display = 'none';
 						}}
 					/>
 				{:else if mark}

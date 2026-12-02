@@ -65,11 +65,6 @@
 		return line.scene;
 	}
 
-	function isNote(line: { text: string; scene?: string }) {
-		const t = lineText(line).trim();
-		return t.length > 0 && /^[♪♩♫♬\s]+$/u.test(t);
-	}
-
 	function toggleOriginal() {
 		originalFor = showOriginal ? null : lyricsId;
 	}

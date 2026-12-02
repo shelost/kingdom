@@ -318,8 +318,6 @@ function corpus(): Packed {
 	return packed;
 }
 
-export type AskEpisode = PackedEpisode;
-
 /** The corpus's text folding and query tokens, for other indexes that rank against the same question. */
 export { norm as askNorm, tokens as askTokens, scoreHay as askScore };
 

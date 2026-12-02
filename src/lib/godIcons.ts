@@ -313,10 +313,6 @@ export function iconsOf(personId: string): WorldIcon[] {
 	return WORLD_ICONS.filter((i) => i.person === personId);
 }
 
-export function iconsWithArt(personId: string): WorldIcon[] {
-	return iconsOf(personId).filter((i) => !!i.src);
-}
-
 /** Kind label for wiki chips. */
 export function iconKindLabel(kind: WorldIconKind, lang: 'en' | 'ko' = 'en'): string {
 	const map: Record<WorldIconKind, { en: string; ko: string }> = {

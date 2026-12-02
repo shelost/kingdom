@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { page, navigating } from '$app/state';
-	import { resolve } from '$app/paths';
 	import { afterNavigate } from '$app/navigation';
 	import { untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
 	import { koChrome } from '$lib/uiLang';
-	import { MENU_SECTIONS, PILL_LINKS, isSiteLinkActive, type SiteLink } from '$lib/siteLinks';
+	import { MENU_SECTIONS, PILL_LINKS, isSiteLinkActive, siteHref, type SiteLink } from '$lib/siteLinks';
 
 	/**
 	 * `inline` keeps the pill in the flow (the chronicle's settings panel). Otherwise
@@ -22,7 +21,7 @@
 	let ko = $derived(koChrome());
 
 	function entry(link: SiteLink) {
-		const href = hrefWithNsfw(resolve(link.href), page.url);
+		const href = hrefWithNsfw(siteHref(link), page.url);
 		return {
 			href,
 			icon: link.icon,

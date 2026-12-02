@@ -58,16 +58,8 @@ export function lyricsForId(id: string | undefined | null): LyricTrack | null {
 	return BY_ID.get(id) ?? null;
 }
 
-export function lyricsForYoutubeId(youtubeId: string | undefined | null): LyricTrack | null {
-	return lyricsForId(youtubeId);
-}
-
 export function hasLyricsForId(id: string | undefined | null): boolean {
 	return !!lyricsForId(id);
-}
-
-export function hasLyricsForYoutubeId(youtubeId: string | undefined | null): boolean {
-	return hasLyricsForId(youtubeId);
 }
 
 /** Player clock → LRC clock. */
@@ -104,13 +96,6 @@ export function activeLyricIndex(
 		}
 	}
 	return ans;
-}
-
-export function youtubeIdOfScene(scene: {
-	audio: { kind: string; youtubeId?: string };
-}): string | null {
-	if (scene.audio.kind === 'youtube' && scene.audio.youtubeId) return scene.audio.youtubeId;
-	return null;
 }
 
 /** Lyrics lookup key: YouTube id, or local file stem (`mu_little_fall_of_rain`). */

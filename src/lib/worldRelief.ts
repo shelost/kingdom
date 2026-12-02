@@ -8,32 +8,7 @@
  * turned inside out (ranges become chasms); the Western Heavens lens is the Ocean
  * of Life with the flower fields rising out of it. No three.js here.
  */
-import {
-	DEAD_DISC,
-	EAST_MYTH_LANDS,
-	HALF_DISC,
-	LIVING_DISC,
-	PASSES_RANGE,
-	WORLD_DEM,
-	cosmosBase,
-	cosmosProject,
-	cosmosSplitOf,
-	discsAt,
-	fieldRivers,
-	inPangaea,
-	lensPoint,
-	meadow,
-	originDisc,
-	pondIsland,
-	PANGAEA_SUTURE,
-	pangaeaAt,
-	projectionVer,
-	scopeFrame,
-	unfishFast,
-	type CosmosLayout,
-	type CosmosScope,
-	type SheetBox
-} from '$lib/cosmos';
+import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { MAP_TERRAIN } from '$lib/mapTerrain';
 

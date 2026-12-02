@@ -104,8 +104,6 @@ export function detailAlpha(view: { w: number; h: number }, fit: SheetBox, scope
 	if (ratio <= near) return 1;
 	return (far - ratio) / (far - near);
 }
-
-export const showRealm = (scope: CosmosScope, span: number) => scope === 'samhan' || span < LOD.peninsula;
 export const showRiver = (scope: CosmosScope, span: number) => scope === 'samhan' || span < LOD.peninsula;
 /** Capitals arrive first; the rest of the towns wait until the view is closer. */
 export const showPlace = (scope: CosmosScope, span: number, capital: boolean) =>

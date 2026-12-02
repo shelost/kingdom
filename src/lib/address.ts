@@ -15,7 +15,7 @@
  * greys and italicises only the suffix.
  */
 
-import { byId, koreanOf, nameOf, type CareerOffice, type Person } from '$lib/people';
+import { koreanOf, nameOf, type CareerOffice, type Person } from '$lib/people';
 import { speakerName } from '$lib/chat';
 
 /** Single-syllable personal suffixes the renderer styles. */
@@ -174,28 +174,6 @@ export function addressOf(p: Person, year?: number | null): AddressForm {
 	return { given };
 }
 
-export function addressOfId(id: string, year?: number | null): AddressForm | null {
-	const p = byId.get(id);
-	return p ? addressOf(p, year) : null;
-}
-
-/** English vocative: "Councillor Bidam", "Yushin-rang", or bare given. */
-export function vocativeEn(p: Person, year?: number | null): string {
-	const a = addressOf(p, year);
-	if (a.titleEn) return `${a.titleEn} ${a.given}`;
-	if (a.suffix) return `${a.given}-${a.suffix.en}`;
-	return a.given;
-}
-
-/** Korean vocative: "상대등 비담", "유신랑", "비담공". */
-export function vocativeKo(p: Person, year?: number | null): string {
-	const a = addressOf(p, year);
-	const given = bareGiven(speakerName(p, year, null, 'ko'), 'ko');
-	if (a.titleKo) return `${a.titleKo} ${given}`;
-	if (a.suffix) return `${given}${a.suffix.ko}`;
-	return given;
-}
-
 /**
  * Wrap personal honorific suffixes so the dialogue CSS can grey them.
  * Safe on already-linked HTML: only text between tags is touched.
@@ -208,19 +186,6 @@ export function markHonorifics(html: string): string {
 		out = out.replace(KO_SUFFIX_RE, (m) => `<span class="hon">${m}</span>`);
 		return out;
 	});
-}
-
-/** Display helpers for docs / wiki. */
-export function formLabel(a: AddressForm, lang: 'en' | 'ko'): string {
-	if (lang === 'ko') {
-		const given = bareGiven(a.given, 'ko');
-		if (a.titleKo) return `${a.titleKo} ${given}`;
-		if (a.suffix) return `${given}${a.suffix.ko}`;
-		return given;
-	}
-	if (a.titleEn) return `${a.titleEn} ${a.given}`;
-	if (a.suffix) return `${a.given}-${a.suffix.en}`;
-	return a.given;
 }
 
 /** Re-export name helpers used by callers that already hold a Person. */

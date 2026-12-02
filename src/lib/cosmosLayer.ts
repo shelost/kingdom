@@ -6,69 +6,7 @@
  * waters meeting at the pavilion. One canvas over COSMOS_FRAME, repainted only when
  * the standing polities change.
  */
-import {
-	AFRICA_LANDS,
-	CIV_SPHERES,
-	COSMOS_FRAME,
-	COSMOS_LABELS,
-	DEAD_DISC,
-	DESERT_LANDS,
-	HALF_DISC,
-	LAND_ADDS,
-	LIVING_DISC,
-	MYTH_LABELS,
-	ONE_NAME,
-	SNOW_LANDS,
-	STEPPE_LANDS,
-	EAST_MIST_ARC,
-	EAST_MYTH_LANDS,
-	HIMALAYA_LANDS,
-	PASSES_RANGE,
-	BLACK_SEA_FILL,
-	CASPIAN_FILL,
-	PANGAEA_ISLANDS,
-	originDisc,
-	pangaeaAt,
-	pangaeaRing,
-	TEN_HELLS,
-	UNKNOWN_LANDS,
-	WATER_CUTS,
-	WEST_LANDS,
-	GULF_LAND,
-	TYRRHENIAN_LAND,
-	discsAt,
-	ANSEO_NAME,
-	PROTECTORATE_NAME,
-	REGION_COLOR,
-	SAMHAN_ISLES,
-	SAMHAN_POLITIES,
-	clipsFor,
-	cosmosProject,
-	cosmosSplitOf,
-	crossroads,
-	fishEye,
-	fishPathData,
-	fishScale,
-	hellAt,
-	fieldRivers,
-	layoutSpots,
-	lensPoint,
-	pondIsland,
-	lensTips,
-	meadow,
-	projectionVer,
-	regionOf,
-	sheetRing,
-	tangProtectorates,
-	viewDiscs,
-	type CosmosClip,
-	type CosmosLabel,
-	type CosmosLayout,
-	type CosmosRegion,
-	type CosmosScope,
-	type Disc,
-	type SheetBox
-} from '$lib/cosmos';
+import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
 import type { MapPalette } from '$lib/mapTerrain';
 import type { ReliefField } from '$lib/worldRelief';
 import {
@@ -270,7 +208,7 @@ export function labelsAt(
 					ko: c.ko,
 					standing: null,
 					mark: undefined,
-					xy: fishEye(c.label[0], c.label[1])
+					xy: fishEye(c.label![0], c.label![1])
 				}));
 			}
 		}

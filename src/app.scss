@@ -686,56 +686,6 @@ never left invisible when scripting or IntersectionObserver is unavailable. */
 	transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
-* Episodes list → episode ($lib/viewTransition, class set only for that move).
-* The story column gets its own layer: the list sinks back and dissolves, the
-* page chrome fades in, and the episode floats up into place.
-*/
-
-html.vt-episode-open [data-story-root] {
-	view-transition-name: episode;
-}
-
-html.vt-episode-open::view-transition-old(root) {
-	animation: vt-sink 0.42s cubic-bezier(0.4, 0, 0.9, 0.6) both;
-}
-
-html.vt-episode-open::view-transition-new(root) {
-	animation: vt-fade 0.55s 0.1s ease-out both;
-}
-
-html.vt-episode-open::view-transition-new(episode) {
-	animation: vt-float-up 1s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes vt-sink {
-	to {
-		opacity: 0;
-		transform: translateY(-10px) scale(0.985);
-	}
-}
-
-@keyframes vt-fade {
-	from {
-		opacity: 0;
-	}
-}
-
-@keyframes vt-float-up {
-	from {
-		opacity: 0;
-		transform: translateY(40px) scale(0.99);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html.vt-episode-open::view-transition-old(root),
-html.vt-episode-open::view-transition-new(root),
-html.vt-episode-open::view-transition-new(episode) {
-		animation: none !important;
-	}
-}
-
 /* Thin theme-following scrollbar */
 
 * {

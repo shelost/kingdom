@@ -84,11 +84,6 @@ export function splitName(hanja: string | undefined, korean?: string): { hanja?:
 	};
 }
 
-/** The hanja half of `splitName`. */
-export function spacedHanja(hanja: string, korean?: string): string {
-	return splitName(hanja, korean).hanja ?? hanja;
-}
-
 export interface FullName {
 	korean?: string;
 	hanja?: string;

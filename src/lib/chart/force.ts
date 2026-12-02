@@ -85,35 +85,3 @@ export function createRelationForceSimulation(
 			forceY<ForceNode>((d) => ERA_Y[d.era]).strength(0.065)
 		);
 }
-
-/** One-shot bake for static layouts / offline tooling. */
-export function runForceLayout(
-	people: {
-		id: string;
-		era: ChartEra;
-		kingdom: Person['kingdom'];
-		r: number;
-		x: number;
-		y: number;
-	}[],
-	links: { source: string; target: string }[],
-	ticks = 160
-): Map<string, { x: number; y: number }> {
-	const nodes: ForceNode[] = people.map((p) => ({
-		id: p.id,
-		era: p.era,
-		kingdom: p.kingdom,
-		r: p.r,
-		x: p.x,
-		y: p.y
-	}));
-
-	const simLinks: ForceLink[] = links.map((l) => ({ ...l }));
-	const sim = createRelationForceSimulation(nodes, simLinks).stop();
-
-	for (let i = 0; i < ticks; i++) sim.tick();
-
-	const out = new Map<string, { x: number; y: number }>();
-	for (const n of nodes) out.set(n.id, { x: n.x, y: n.y });
-	return out;
-}

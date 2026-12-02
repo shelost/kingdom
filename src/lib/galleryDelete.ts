@@ -1,6 +1,4 @@
-/** Client + API contract for permanent /images deletes. */
 
-export type GalleryDeleteKind = 'cue' | 'orphan';
 
 export type GalleryDeleteItem =
 	| { kind: 'cue'; slotId: string }

@@ -335,7 +335,7 @@ function paletteForRecording(): Palette {
 	if (recordingPalette) return recordingPalette;
 	const ground = new THREE.MeshStandardMaterial();
 	const noop = () => {};
-	recordingPalette = { ground, dispose: noop, lit: noop, setEnv: noop, flag: () => ground } as Palette;
+	recordingPalette = { ground, dispose: noop, lit: noop, setEnv: noop, flag: () => ground } as unknown as Palette;
 	return recordingPalette;
 }
 

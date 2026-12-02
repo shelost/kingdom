@@ -117,17 +117,24 @@
 		return rows.find((r) => entries.get(r.id)?.entry.title === title);
 	}
 
-	function thumbOf(row: Row): string | undefined {
+	function thumbOf(row: { id: string }): string | undefined {
 		const hit = entries.get(row.id);
 		return hit ? episodeThumbnail(hit.entry, hit.eid)?.src : undefined;
 	}
-	function readHref(row: Row): string {
+	function readHref(row: { id: string }): string {
 		const eid = entries.get(row.id)?.eid ?? '';
 		return hrefWithNsfw(`${resolve('/read')}?ep=${encodeURIComponent(queryIds.get(eid) ?? eid)}`, page.url);
 	}
 
 	/* ——— view state ——— */
 	type View = 'table' | 'grid' | 'story' | 'threads' | 'types';
+	const VIEW_CHIPS: [View, string, string][] = [
+		['table', 'table_rows', 'Table'],
+		['grid', 'grid_view', 'Grid'],
+		['story', 'auto_stories', 'Story'],
+		['threads', 'link', 'Threads'],
+		['types', 'compare_arrows', 'Types']
+	];
 	type Columns = 'scores' | 'stats' | 'all';
 	type Range = { id: number; key: string; min: number | null; max: number | null };
 
@@ -241,6 +248,14 @@
 		['aiHits', 'AI flags']
 	];
 </script>
+
+{#snippet viewChips()}
+	{#each VIEW_CHIPS as [id, icon, label] (id)}
+		<button type="button" class={{ chip: true, on: view === id }} onclick={() => setView(id)}>
+			<span class="material-symbols-outlined" aria-hidden="true">{icon}</span>{label}
+		</button>
+	{/each}
+{/snippet}
 
 <svelte:head>
 	<title>Dashboard · King for All</title>
@@ -362,21 +377,7 @@
 			</div>
 			<span class="spacer"></span>
 			<div class="chips" role="group" aria-label="View">
-				<button type="button" class={{ chip: true, on: view === 'table' }} onclick={() => setView('table')}>
-					<span class="material-symbols-outlined" aria-hidden="true">table_rows</span>Table
-				</button>
-				<button type="button" class={{ chip: true, on: view === 'grid' }} onclick={() => setView('grid')}>
-					<span class="material-symbols-outlined" aria-hidden="true">grid_view</span>Grid
-				</button>
-				<button type="button" class={{ chip: true, on: view === 'story' }} onclick={() => setView('story')}>
-					<span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Story
-				</button>
-				<button type="button" class={{ chip: true, on: view === 'threads' }} onclick={() => setView('threads')}>
-					<span class="material-symbols-outlined" aria-hidden="true">link</span>Threads
-				</button>
-				<button type="button" class={{ chip: true, on: view === 'types' }} onclick={() => setView('types')}>
-					<span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>Types
-				</button>
+				{@render viewChips()}
 			</div>
 		</div>
 		<div class="row">
@@ -423,21 +424,7 @@
 
 	{#if view === 'threads' || view === 'types'}
 		<div class="viewbar">
-			<button type="button" class={{ chip: true, on: view === 'table' }} onclick={() => setView('table')}>
-				<span class="material-symbols-outlined" aria-hidden="true">table_rows</span>Table
-			</button>
-			<button type="button" class={{ chip: true, on: view === 'grid' }} onclick={() => setView('grid')}>
-				<span class="material-symbols-outlined" aria-hidden="true">grid_view</span>Grid
-			</button>
-			<button type="button" class={{ chip: true, on: view === 'story' }} onclick={() => setView('story')}>
-				<span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Story
-			</button>
-			<button type="button" class={{ chip: true, on: view === 'threads' }} onclick={() => setView('threads')}>
-				<span class="material-symbols-outlined" aria-hidden="true">link</span>Threads
-			</button>
-			<button type="button" class={{ chip: true, on: view === 'types' }} onclick={() => setView('types')}>
-				<span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>Types
-			</button>
+			{@render viewChips()}
 		</div>
 		{#if view === 'threads'}
 			<CallbackView

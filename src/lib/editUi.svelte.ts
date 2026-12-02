@@ -35,14 +35,6 @@ export function applyEditFromUrl(url: URL) {
 	if (editUi.enabled !== on) editUi.enabled = on;
 }
 
-/** Keep `?edit=true` on an in-app href when the current URL already has it. */
-export function hrefWithEdit(href: string, current: URL): string {
-	if (!editQueryOn(current)) return href;
-	const next = new URL(href, current);
-	next.searchParams.set(EDIT_QUERY, 'true');
-	return `${next.pathname}${next.search}${next.hash}`;
-}
-
 /** `hidden` in story.json, unless this session already hid or reinstated it. */
 export function isHiddenCue(slot: { id: string; hidden?: boolean }): boolean {
 	return editUi.hiddenOverrides.get(slot.id) ?? !!slot.hidden;

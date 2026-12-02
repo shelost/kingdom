@@ -97,7 +97,3 @@ export function flagOf(badge: string): FlagId | null {
 	}
 	return TOKEN[raw] ?? null;
 }
-
-export function isFlagBadge(badge: string): boolean {
-	return flagOf(badge) != null;
-}

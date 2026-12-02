@@ -124,10 +124,6 @@ export function wallGeometry(
 	const nrm: number[] = [];
 	const col = rimColor ? ([] as number[]) : null;
 	const tint = (x: number, y: number): [number, number, number] => rimColor?.(x, y) ?? [0.45, 0.4, 0.34];
-	const top = (x: number, y: number): [number, number, number] => {
-		const [wx, wz] = toMapWorld(x, y);
-		return [wx, heightAt(f, x, y), wz];
-	};
 	if (f.inside) {
 		const discs = rimDiscs(f, layout);
 		for (const d of discs) {

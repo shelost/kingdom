@@ -22,6 +22,7 @@ import {
 	type VoiceLang
 } from '$lib/speech';
 import type { RequestHandler } from './$types';
+import { rateLimiter } from '$lib/server/rateLimit';
 
 /** Overridable so an OpenAI-compatible gateway (or a test stub) can stand in. */
 const ENDPOINT = env.OPENAI_TTS_ENDPOINT?.trim() || 'https://api.openai.com/v1/audio/speech';
@@ -73,23 +74,7 @@ function remember(key: string, clip: Clip) {
  * Cache misses only: a reader re-hearing a scene is free, but nobody gets to
  * drive our key as an open synthesis proxy either.
  */
-const FRESH_PER_WINDOW = 60;
-const WINDOW_MS = 60_000;
-const spent = new Map<string, { n: number; until: number }>();
-
-function overspending(who: string): boolean {
-	const now = Date.now();
-	const seen = spent.get(who);
-	if (!seen || now > seen.until) {
-		spent.set(who, { n: 1, until: now + WINDOW_MS });
-		if (spent.size > 5000) {
-			for (const [k, v] of spent) if (now > v.until) spent.delete(k);
-		}
-		return false;
-	}
-	seen.n += 1;
-	return seen.n > FRESH_PER_WINDOW;
-}
+const overspending = rateLimiter(60);
 
 /* ————— synthesis ————— */
 

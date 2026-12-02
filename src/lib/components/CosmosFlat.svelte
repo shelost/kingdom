@@ -39,7 +39,6 @@
 		type CosmosData
 	} from '$lib/cosmosLayer';
 	import {
-		LOD,
 		featherInset,
 		insetAlpha,
 		keepRoom,

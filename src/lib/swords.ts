@@ -217,11 +217,6 @@ export const SWORD_DEFS: SwordDef[] = [
 	}
 ];
 
-/** Stable id for a character’s blade profile — `sword-{personId}` when one exists, else via `owners`. */
-export function swordIdFor(personId: string): string {
-	return `sword-${personId}`;
-}
-
 export function toSwordPerson(s: SwordDef): Person {
 	const aliases = [
 		s.name,

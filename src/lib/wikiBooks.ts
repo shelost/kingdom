@@ -3,8 +3,8 @@
  * with a slightly different face ratio and thickness so the shelf reads as a set.
  */
 import { BOOK_RATIO } from '$lib/books';
-import { avatarOf, PROFILES } from '$lib/people';
-import { compareWikiEntries, filterProfiles, hasRealAvatar, shelfKind, type WikiKind } from '$lib/wiki';
+import { PROFILES } from '$lib/people';
+import { shelfKind, type WikiKind } from '$lib/wiki';
 
 export type WikiBookId = WikiKind | 'all';
 
@@ -58,36 +58,7 @@ export const WIKI_BOOKS: WikiBookSpec[] = [
 	book('event', 'Events', '사건', '#6e2b2b', 8.2, 0.7, 0.11, '戰', 'swords')
 ];
 
-const BY_ID = new Map(WIKI_BOOKS.map((b) => [b.id, b]));
-
-export function wikiBookOf(id: WikiBookId): WikiBookSpec {
-	return BY_ID.get(id) ?? WIKI_BOOKS[0]!;
-}
-
-/** Top-ranked real portrait / board for that kind; the collected volume stays cloth. */
-export function wikiBookCover(id: WikiBookId): string | undefined {
-	if (id === 'all') return undefined;
-	const hit = PROFILES.filter((p) => shelfKind(p) === id && hasRealAvatar(p)).sort(compareWikiEntries)[0];
-	return hit ? (avatarOf(hit) ?? undefined) : undefined;
-}
-
 export function wikiBookCount(id: WikiBookId): number {
 	if (id === 'all') return PROFILES.length;
 	return PROFILES.filter((p) => shelfKind(p) === id).length;
-}
-
-/** How many entries in this volume match the live search. */
-export function wikiBookMatchCount(id: WikiBookId, q: string): number {
-	return filterProfiles({
-		kind: id === 'all' ? 'all' : id,
-		sub: 'all',
-		kingdom: 'all',
-		tag: 'all',
-		story: 'all',
-		gender: 'all',
-		art: 'all',
-		hat: 'all',
-		myth: 'all',
-		q
-	}).length;
 }

@@ -95,7 +95,6 @@
 	let fitToken = $state(0);
 
 	let sim: Simulation<ForceNode, ForceLink> | null = null;
-	let simNodes: ForceNode[] = [];
 	const simById = new Map<string, ForceNode>();
 	const dragging = new Set<string>();
 
@@ -238,7 +237,6 @@
 	function stopSimulation() {
 		sim?.stop();
 		sim = null;
-		simNodes = [];
 		simById.clear();
 		dragging.clear();
 		nodes = [];
@@ -250,7 +248,6 @@
 		dragging.clear();
 
 		const { nextSim, nextLinks, flowNodes, nextEdges } = buildGraph(kingdom, era);
-		simNodes = nextSim;
 		simById.clear();
 		for (const n of nextSim) simById.set(n.id, n);
 

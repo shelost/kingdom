@@ -1220,7 +1220,7 @@ export const SCENES: Scene[] = [
 			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_3.jpg?v=1794205195211',
 			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_4.jpg?v=1794205195858',
 			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_5.jpg?v=1794205195857',
-			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_21.jpg?v=1794205195138',,
+			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_21.jpg?v=1794205195138',
 			'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/scene_gardener-homage_36.jpg?v=1794205195469'
 		],
 		frameMs: 3600,

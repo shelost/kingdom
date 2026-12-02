@@ -1,3 +1,5 @@
+import { resolve } from '$app/paths';
+
 /** The chronicle reader. `/` is the hub that leads into it and every other page. */
 export const READ_PATH = '/read';
 
@@ -80,4 +82,9 @@ export function isSiteLinkActive(link: { href: string }, path: string, resolved:
 /** Pages that carry the phone tab bar. The chronicle has its own drawer; tools stay bare. */
 export function hasTabBar(path: string): boolean {
 	return SITE_LINKS.some((link) => link.href !== READ_PATH && isSiteLinkActive(link, path, link.href));
+}
+
+/** A site link's href under the app's base path (the hrefs are all real routes). */
+export function siteHref(link: { href: string }): string {
+	return (resolve as (path: string) => string)(link.href);
 }

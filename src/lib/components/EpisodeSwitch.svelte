@@ -137,7 +137,7 @@
 		ctx?.add(() => {
 			const tl = gsap.timeline({
 				onComplete: () => {
-					const on = sheet.querySelector<HTMLElement>('[aria-selected="true"]');
+					const on = sheet?.querySelector<HTMLElement>('[aria-selected="true"]');
 					on?.scrollIntoView({ block: 'center' });
 					on?.focus({ preventScroll: true });
 				}

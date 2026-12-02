@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import { dev } from '$app/environment';
-import { env } from '$env/dynamic/private';
+import { FALL_THROUGH, providers } from '$lib/server/llm';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { RequestHandler } from './$types';
@@ -19,30 +19,6 @@ import {
 
 const FILE = path.resolve('src/lib/data/story.json');
 
-type Provider = { name: string; url: string; key: string; model: string };
-
-/** OpenAI first; OpenRouter (same wire format) when OpenAI is out of credit or refuses the key. */
-function providers(): Provider[] {
-	const list: Provider[] = [];
-	const openai = env.OPENAI_API_KEY?.trim();
-	if (openai)
-		list.push({
-			name: 'OpenAI',
-			url: env.OPENAI_REWRITE_ENDPOINT?.trim() || 'https://api.openai.com/v1/chat/completions',
-			key: openai,
-			model: env.OPENAI_REWRITE_MODEL?.trim() || 'gpt-4.1'
-		});
-	const openrouter = env.OPENROUTER_API_KEY?.trim();
-	if (openrouter)
-		list.push({
-			name: 'OpenRouter',
-			url: 'https://openrouter.ai/api/v1/chat/completions',
-			key: openrouter,
-			model: env.OPENROUTER_REWRITE_MODEL?.trim() || 'openai/gpt-4.1'
-		});
-	return list;
-}
-
 async function complete(messages: { role: string; content: string }[]): Promise<string> {
 	const list = providers();
 	if (!list.length) error(503, 'Set OPENAI_API_KEY or OPENROUTER_API_KEY');
@@ -58,7 +34,7 @@ async function complete(messages: { role: string; content: string }[]): Promise<
 			return data.choices?.[0]?.message?.content ?? '';
 		}
 		failures.push(`${p.name} ${res.status}: ${(await res.text()).slice(0, 160)}`);
-		if (![401, 402, 403, 429].includes(res.status)) break;
+		if (!FALL_THROUGH.includes(res.status)) break;
 	}
 	error(502, `Rewrite model failed. ${failures.join(' · ')}`);
 }

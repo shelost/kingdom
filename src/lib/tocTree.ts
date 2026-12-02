@@ -148,17 +148,6 @@ export function chapterHeadedBy(arcId: string, title: string): TocChapter | unde
 	return ARC_CHAPTERS[arcId]?.find((c) => c.titles[0] === title);
 }
 
-/** The Part this Arc sits in, walking back to the Arc that opened it. */
-export function partContext(
-	arcIndex: number
-): { label: string; title: string; korean?: string } | undefined {
-	for (let i = arcIndex; i >= 0; i--) {
-		const arc = arcs[i];
-		if (arc?.part && arc.partTitle) return { label: arc.part, title: arc.partTitle, korean: arc.partKorean };
-	}
-	return undefined;
-}
-
 export function spineLabel(arc: Arc, en: Entry, ko = false): string {
 	const c = chapterHeadedBy(arc.id, en.title);
 	if (ko) return c?.ko ?? en.subtitle ?? en.title;
@@ -244,34 +233,4 @@ export function chapterEpisodes(arc: Arc, en: Entry): TocEpisode[] {
 	const c = chapterHeadedBy(arc.id, en.title);
 	if (!c) return [];
 	return arc.entries.filter((e) => c.titles.includes(e.title)).map((e) => tocEpisode(arc, e));
-}
-
-/** Dev check: every Chapter title exists on its Arc, sits in one Chapter, and Chapters are contiguous. */
-export function assertTocNests(): string[] {
-	const problems: string[] = [];
-	const byId = new Map(arcs.map((a) => [a.id, a]));
-	for (const [arcId, list] of Object.entries(ARC_CHAPTERS)) {
-		const arc = byId.get(arcId);
-		if (!arc) {
-			problems.push(`arc ${arcId}`);
-			continue;
-		}
-		const order = arc.entries.map((e) => e.title);
-		const seen = new Set<string>();
-		for (const c of list) {
-			const idx = c.titles.map((t) => order.indexOf(t));
-			c.titles.forEach((t, i) => {
-				if (idx[i] < 0) problems.push(`${arcId} / ${c.label} / missing ${t}`);
-				if (seen.has(t)) problems.push(`${arcId} / ${t} in two chapters`);
-				seen.add(t);
-			});
-			for (let i = 1; i < idx.length; i++) {
-				if (idx[i] !== idx[i - 1] + 1) {
-					problems.push(`${arcId} / ${c.label} not contiguous`);
-					break;
-				}
-			}
-		}
-	}
-	return problems;
 }

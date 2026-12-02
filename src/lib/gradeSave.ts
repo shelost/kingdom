@@ -49,32 +49,6 @@ export function snapshotCueGrade(im: StoryCueImage, draft: GradeDraft, prev?: Im
 	});
 }
 
-export function snapshotBareGrade(slotId: string, draft: GradeDraft, prev?: ImageGrade): ImageGrade {
-	return enrichGrade({
-		id: slotId,
-		score: draft.score,
-		note: draft.note,
-		axes: Object.keys(draft.axes).length ? draft.axes : (prev?.axes ?? {}),
-		keep: '',
-		cut: '',
-		tags: prev?.tags ?? [],
-		tagsWorked: prev?.tagsWorked ?? [],
-		tagsFailed: prev?.tagsFailed ?? [],
-		src: prev?.src,
-		prompt: prev?.prompt,
-		alt: prev?.alt,
-		entryTitle: prev?.entryTitle,
-		chapterTitle: prev?.chapterTitle,
-		nsfw: prev?.nsfw,
-		people: prev?.people,
-		refs: prev?.refs,
-		layout: prev?.layout,
-		at: prev?.at,
-		source: draft.source ?? 'human',
-		gradedAt: new Date().toISOString()
-	});
-}
-
 export async function postGrade(grade: ImageGrade, fallback: ImageGradeStore): Promise<GradeSaveResult> {
 	try {
 		const res = await fetch(resolve('/api/grades'), {

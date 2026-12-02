@@ -3,13 +3,7 @@
  * Does not look at pixels; it scores whether the *call* encoded house doctrine.
  * Human scores on /grade remain the override.
  */
-import {
-	GRADE_AXES,
-	averageAxes,
-	type GradeAxes,
-	type GradeAxisId,
-	type ImageGrade
-} from '$lib/imageGrades';
+import { GRADE_AXES, averageAxes, type GradeAxes, type GradeAxisId } from '$lib/imageGrades';
 import { displayArtOf } from '$lib/cueArt';
 import { MOVIE_SEQUENCES, type MovieSequence } from '$lib/movieSequences';
 import type { ImageSlot } from '$lib/story';
@@ -203,21 +197,4 @@ export function selfGradeSequence(
 
 export function selfGradeAllSequences(slotsById: Map<string, ImageSlot>): SequenceSelfGrade[] {
 	return MOVIE_SEQUENCES.map((s) => selfGradeSequence(s, slotsById));
-}
-
-export function toImageGradePatch(self: SelfStillGrade, base?: Partial<ImageGrade>): ImageGrade {
-	return {
-		id: self.id,
-		score: self.score,
-		note: self.note,
-		axes: self.axes,
-		keep: '',
-		cut: '',
-		tags: [],
-		tagsWorked: [],
-		tagsFailed: [],
-		source: 'self',
-		gradedAt: new Date().toISOString(),
-		...base
-	};
 }

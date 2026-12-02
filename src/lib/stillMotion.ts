@@ -15,7 +15,7 @@
  */
 
 import type { Attachment } from 'svelte/attachments';
-import type { Emotion, ImageSlot, StillMotion, Weather } from '$lib/story';
+import type { ImageSlot, StillMotion, Weather } from '$lib/story';
 import { feather } from '$lib/feather';
 import { animating } from '$lib/motionUi.svelte';
 import { stillMood, type Mood } from '$lib/sceneMood';
@@ -136,8 +136,6 @@ const BY_MOOD: Record<Mood, StillMotion> = {
 export function slotMotion(slot: Pick<ImageSlot, 'id' | 'alt' | 'at' | 'nsfw' | 'motion'>): StillMotion {
 	return slot.motion ?? BY_MOOD[stillMood(slot)];
 }
-
-export const EMOTIONS: readonly Emotion[] = ['love', 'revenge', 'betrayal', 'greed', 'loyalty', 'pride', 'rage'];
 
 export function tintOf(motion: StillMotion): string {
 	return MOTIONS[motion].tint;

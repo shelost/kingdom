@@ -59,7 +59,7 @@ function pushChunk(chunks: Chunk[], kind: StorySearchKind, raw: string | undefin
 function walkBlocks(
 	blocks: Block[] | undefined,
 	onHeader: (block: Block) => void,
-	onText: (kind: StorySearchKind, text: string, nsfw?: boolean) => void
+	onText: (kind: StorySearchKind, text: string | undefined, nsfw?: boolean) => void
 ) {
 	for (const b of blocks ?? []) {
 		if (isSceneHeader(b)) onHeader(b);

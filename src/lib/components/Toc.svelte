@@ -15,10 +15,9 @@
 	import { libraryUi, setLibraryDetails, setLibraryType } from '$lib/libraryUi.svelte';
 	import { TOC_DURATION_MS, saveTocAnchor, loadTocAnchor, beginTocJump, endTocJump, tocUi, loadTocFloating, loadTocFlat, setTocFlat, tocOverlays } from '$lib/tocUi.svelte';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
 	import { posterSrc } from '$lib/posters.svelte';
-	import { READ_PATH, SITE_LINKS } from '$lib/siteLinks';
+	import { READ_PATH, SITE_LINKS, siteHref } from '$lib/siteLinks';
 	import { scriptUi } from '$lib/scriptUi.svelte';
 	import {
 		reading,
@@ -520,7 +519,7 @@
 			<div class="toc-site-links">
 				{#each SITE_LINKS as link (link.href)}
 					{#if link.href !== READ_PATH}
-						<a href={hrefWithNsfw(resolve(link.href), page.url)} tabindex={open ? 0 : -1}>
+						<a href={hrefWithNsfw(siteHref(link), page.url)} tabindex={open ? 0 : -1}>
 							<span class="material-symbols-outlined" aria-hidden="true">{link.icon}</span>
 							{link.label}
 						</a>

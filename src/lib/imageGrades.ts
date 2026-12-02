@@ -110,16 +110,12 @@ export function clampScore(n: number): number | null {
 	return i;
 }
 
-export function isGradeAxisId(value: string): value is GradeAxisId {
-	return GRADE_AXES.some((a) => a.id === value);
-}
-
 export function cleanAxes(raw: unknown): GradeAxes {
 	if (!raw || typeof raw !== 'object') return {};
 	const src = raw as Record<string, unknown>;
 	const out: GradeAxes = {};
 	for (const axis of GRADE_AXES) {
-		const score = clampScore(typeof src[axis.id] === 'number' ? src[axis.id] : Number(src[axis.id]));
+		const score = clampScore(Number(src[axis.id]));
 		if (score !== null) out[axis.id] = score;
 	}
 	return out;
@@ -145,18 +141,6 @@ export function writeLocalGrades(store: ImageGradeStore) {
 	} catch {
 		/* private mode */
 	}
-}
-
-/** High / low notes I should read before the next GenerateImage batch. */
-export function summarizeGrades(store: ImageGradeStore) {
-	const list = Object.values(store.grades);
-	const withNotes = list.filter((g) => g.note);
-	const highs = list.filter((g) => g.score >= 8).sort((a, b) => b.score - a.score);
-	const lows = list.filter((g) => g.score <= 5).sort((a, b) => a.score - b.score);
-	const avg = list.length
-		? Math.round((list.reduce((s, g) => s + g.score, 0) / list.length) * 10) / 10
-		: 0;
-	return { count: list.length, avg, highs, lows, withNotes };
 }
 
 export function cleanGrade(raw: unknown): ImageGrade | null {

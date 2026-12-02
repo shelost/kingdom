@@ -214,7 +214,6 @@
 	let isClan = $derived(entry.entity === 'clan');
 	let isSword = $derived(entry.entity === 'sword');
 	let isAnimal = $derived(entry.entity === 'animal');
-	let isFlower = $derived(entry.entity === 'flower');
 	let isInstrument = $derived(entry.entity === 'instrument');
 	let isClothing = $derived(entry.entity === 'clothing');
 	let isRelic = $derived(entry.entity === 'relic');

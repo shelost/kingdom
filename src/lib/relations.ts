@@ -210,13 +210,6 @@ export const RANK_SIZE: Record<1 | 2 | 3, number> = {
 	3: 20
 };
 
-/** Section header positions for each era band (near force y-centers). */
-export const ERA_SECTIONS: { era: ChartEra; x: number; y: number }[] = [
-	{ era: 'present', x: 40, y: 40 },
-	{ era: 'past', x: 40, y: 480 },
-	{ era: 'myth', x: 40, y: 860 }
-];
-
 /**
  * Important bonds. Each is a full profile (entity: 'relationship') so edges
  * can be opened in the same side panel as people.

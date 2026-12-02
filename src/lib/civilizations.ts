@@ -61,19 +61,6 @@ export const LAND_RINGS = {
 const NEAR = { en: LAND_RINGS.near.en, ko: LAND_RINGS.near.ko };
 const FAR = { en: LAND_RINGS.far.en, ko: LAND_RINGS.far.ko };
 
-/**
- * How living mouths describe the walk to 서천꽃밭. The Far Lands are stations on that
- * road; past them the map becomes myth (the three-way path, Mujangsung, three thousand li).
- */
-export const WEST_ROAD_ADVICE = {
-	en: 'Cross the Western Empire, around the Land of Air and the Land of Earth, through the Land of Fire and the Land of Water, until you come to the three-way path. Take the middle path. Confront Mujangsung. Then go three thousand li further.',
-	ko: '서쪽 제국을 건너, 바람의 땅과 대지의 땅을 돌아, 불의 땅과 물의 땅을 지나, 세갈래길에 이르러라. 가운데 길로 가라. 무장승을 만나고, 거기서 삼천 리를 더 가라.',
-	fork: {
-		en: 'Right is paradise. Left is hell. The middle road is Seocheon — the Western Flower Field.',
-		ko: '오른쪽은 극락, 왼쪽은 지옥, 가운데가 서천서역국 — 서천꽃밭 가는 길이다.'
-	}
-} as const;
-
 
 /**
  * Polity nation-pages that sit inside a civilization, in reading order.

@@ -1,5 +1,5 @@
-import { LIFE_ARCS, type LifeArcStep } from '$lib/lifeArcs';
-import { byId, type Person } from '$lib/people';
+import { type LifeArcStep } from '$lib/lifeArcs';
+import { type Person } from '$lib/people';
 import { episodeQueryId, episodes } from '$lib/reading.svelte';
 import { chapters, entryId } from '$lib/story';
 import { scenesForWikiEntry, type WikiScene } from '$lib/wikiScenes';
@@ -64,19 +64,4 @@ export function stillsForArc(personId: string, steps: LifeArcStep[]): ArcBeat[] 
 		const inEp = epId ? scenes.filter((s) => s.episodeId === epId) : [];
 		return { step, scene: take(inEp) };
 	});
-}
-
-export function turnsInEpisode(title: string): EpisodeTurn[] {
-	const out: EpisodeTurn[] = [];
-	for (const [id, def] of Object.entries(LIFE_ARCS)) {
-		const person = byId.get(id);
-		if (!person) continue;
-		for (let i = 0; i < def.steps.length; i++) {
-			const step = def.steps[i];
-			const next = def.steps[i + 1];
-			if (!step?.turn || step.episode !== title || !next) continue;
-			out.push({ person, from: step.title, to: next.title, turn: step.turn });
-		}
-	}
-	return out;
 }

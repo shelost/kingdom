@@ -38,8 +38,6 @@ export {
 
 export { isNsfwCueImage } from '$lib/nsfwCue';
 
-export type GalleryView = 'grid' | 'cues';
-
 export interface StoryImageRef {
 	/** Person / place id when known. */
 	id?: string;
@@ -427,23 +425,6 @@ export function flattenStoryImages(source: Chapter[] = chapters): StoryCueImage[
 	}
 
 	return list;
-}
-
-/** First cue with this slot id (story.json order). */
-export function findStoryCueBySlotId(slotId: string, source: Chapter[] = chapters): StoryCueImage | undefined {
-	if (!slotId) return undefined;
-	return flattenStoryImages(source).find((im) => im.slot.id === slotId);
-}
-
-/** Cue ids currently registered in story.json. */
-export function storyCueIds(source: Chapter[] = chapters): Set<string> {
-	const ids = new Set<string>();
-	for (const ch of source) {
-		for (const entry of ch.entries) {
-			for (const slot of entry.images ?? []) ids.add(slot.id);
-		}
-	}
-	return ids;
 }
 
 /**

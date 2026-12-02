@@ -118,9 +118,6 @@ export function projectionVer(): string {
 	return `${PROJECTION_BASE}+${fishEyeKind}`;
 }
 
-/** @deprecated Prefer `projectionVer()` — kept so older imports keep compiling. */
-export const PROJECTION_VER = PROJECTION_BASE;
-
 const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /**
@@ -584,11 +581,6 @@ export const HALF_DISC: Disc = {
 
 export type CosmosLayout = 'circles' | 'halves';
 
-export const COSMOS_LAYOUTS: { id: CosmosLayout; en: string; ko: string }[] = [
-	{ id: 'circles', en: 'Two circles', ko: '두 원' },
-	{ id: 'halves', en: 'Halves', ko: '반원' }
-];
-
 export type MythSpot =
 	| 'road'
 	| 'pavilion'
@@ -632,19 +624,6 @@ export function meadow(): { x: number; y: number; rx: number; ry: number } {
 	const { north, south } = lensTips();
 	const half = (south[1] - north[1]) / 2;
 	return { x, y, rx: 210, ry: half * 0.2 };
-}
-
-/**
- * @deprecated The Life River is gone — the whole Western Heavens (bar the flower
- * fields) is the Ocean of Life. Kept as a thin helper for label height.
- */
-export function riverOfLife(): { y: number; x0: number; x1: number } {
-	const { living, dead } = livePair();
-	const m = meadow();
-	const y = m.y + m.ry * 0.85;
-	const dy = y - living.y;
-	const run = Math.sqrt(Math.max(0, living.r ** 2 - dy * dy));
-	return { y, x0: living.x - run, x1: dead.x + run };
 }
 
 /** Where the roads meet the waters: the lens's east lip at the fields' height. */
@@ -995,10 +974,6 @@ export function viewDiscs(layout: CosmosLayout, split = cosmosSplit): Disc[] {
 	if (split < 0.04) return [originDisc(split)];
 	return [living, dead];
 }
-
-/** @deprecated Prefer `viewDiscs`; kept for call sites that want a single framing disc. */
-export const viewDisc = (layout: CosmosLayout): Disc =>
-	layout === 'halves' ? HALF_DISC : { x: (LIVING_DISC.x + DEAD_DISC.x) / 2, y: (LIVING_DISC.y + DEAD_DISC.y) / 2, r: (LIVING_DISC.r + DEAD_DISC.r) * 0.92 };
 
 /** Heaven hangs over the mountain at the head of the peninsula. */
 export const SKY_AT: LonLat = [128.08, 42.0];
@@ -1636,12 +1611,6 @@ export const DESERT_LANDS: LonLat[][] = [
 	]
 ];
 
-/**
- * @deprecated Forest biome removed — Africa south of the Sahara is ordinary land into the west.
- * Kept as an empty list so older imports compile.
- */
-export const JUNGLE_LANDS: LonLat[][] = [];
-
 /** Africa and the short run into the flower fields: mirrored, the way down into 지옥. No Atlantic west coast. */
 export const AFRICA_LANDS: LonLat[] = [
 	[WEST_LON, 32], [-12, 34], [-6, 35.8], [10, 37], [11, 33.4], [20, 31], [32, 31.4], [34.5, 28], [38, 21],
@@ -1693,25 +1662,6 @@ export const STEPPE_LANDS: LonLat[][] = [
 	[
 		[73, 36], [78, 36.5], [84, 36.5], [90, 36.8], [96, 37], [100, 36], [102, 33.5], [101, 30.5],
 		[98, 28], [94, 28], [88, 28.5], [82, 30], [77, 32], [74, 34]
-	]
-];
-
-/**
- * @deprecated Green East-Asia canopy removed — the sheet stays sand under Samhan / Hwa.
- * Kept empty so older imports compile.
- */
-export const EAST_FOREST_LANDS: LonLat[][] = [];
-
-/**
- * The Yellow River and Huai floodplain: Taihang on the west, Yanshan on the north,
- * the Shandong hills on the east, the Huai on the south. A hole in the east-forest
- * canopy so the plain stays the sand of the sheet.
- */
-export const NORTH_CHINA_PLAIN: LonLat[][] = [
-	[
-		[113.6, 40.2], [115.2, 40.4], [116.8, 40.15], [117.9, 39.5], [118.8, 38.6], [119.15, 37.4],
-		[118.4, 36.4], [118.9, 35.2], [119.6, 34.2], [118.4, 33.15], [116.2, 32.7], [114.2, 32.55],
-		[113.2, 33.4], [112.9, 35.2], [112.7, 37.4], [113.2, 39]
 	]
 ];
 

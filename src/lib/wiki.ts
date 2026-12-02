@@ -994,13 +994,6 @@ export function parentPlaceOf(p: Person): Person | undefined {
 	return parent;
 }
 
-/** Parent city profile for a place (`cityId`), when the parent is a fortress-city. */
-export function cityOf(p: Person): Person | undefined {
-	const parent = parentPlaceOf(p);
-	if (!parent || parent.placeKind !== 'city') return undefined;
-	return parent;
-}
-
 /** Non-city, non-room places that list this id as `cityId` (city or containing realm). */
 export function placesInCity(cityId: string): Person[] {
 	return PROFILES.filter(
@@ -1077,21 +1070,6 @@ export function familyOf(p: Person): FamilyLink[] {
 	return rows;
 }
 
-/** First sentence / truncated temperament line for the infobox. */
-export function natureSummary(text: string | undefined, max = 140): string {
-	if (!text) return '';
-	const first = text.split(/(?<=[.!?…])\s+/)[0] ?? text;
-	if (first.length <= max) return first;
-	return `${first.slice(0, max - 1).trimEnd()}…`;
-}
-
-/** Clan encyclopedia entry when `p.clan` is a clan entity id. */
-export function clanEntryOf(p: Person): Person | undefined {
-	if (!p.clan?.trim()) return undefined;
-	const c = byId.get(p.clan.trim());
-	return c && c.entity === 'clan' ? c : undefined;
-}
-
 /** All clan entity ids on a person (`clan` + `clans`). */
 export function clanIdsOf(p: Person): string[] {
 	const ids: string[] = [];
@@ -1150,16 +1128,6 @@ export function chronological(events: Person['events']): NonNullable<Person['eve
 	const dated = events.filter((e) => e.year != null).sort((a, b) => a.year! - b.year!);
 	let next = 0;
 	return events.map((e) => (e.year == null ? e : dated[next++]));
-}
-
-/** Compact event list for the infobox (full list stays in “more”). */
-export function compactEvents(
-	events: Person['events'],
-	limit = 4
-): { shown: NonNullable<Person['events']>; rest: number } {
-	if (!events?.length) return { shown: [], rest: 0 };
-	if (events.length <= limit) return { shown: events, rest: 0 };
-	return { shown: events.slice(0, limit), rest: events.length - limit };
 }
 
 export type WikiGenderFilter = 'all' | 'm' | 'f';
@@ -1380,7 +1348,6 @@ function buildStoryCastIndex(): Map<string, Set<string>> {
 }
 
 const STORY_CAST = buildStoryCastIndex();
-const EMPTY_STORY_CAST: ReadonlySet<string> = new Set();
 
 /** People, places and groups named inside an episode whose kinds include myth. */
 const MYTH_IDS: ReadonlySet<string> = (() => {
@@ -1426,11 +1393,6 @@ const EPISODE_COUNTS: Map<string, number> = (() => {
 
 export function episodeCount(id: string): number {
 	return EPISODE_COUNTS.get(id) ?? 0;
-}
-
-/** Person ids who appear in the named episode, or empty when unknown. */
-export function storyCastOf(title: string): ReadonlySet<string> {
-	return STORY_CAST.get(title) ?? EMPTY_STORY_CAST;
 }
 
 /**
@@ -1491,10 +1453,6 @@ export const STORY_FILTER_OPTIONS: StoryFilterOption[] = (() => {
 	}
 	return opts;
 })();
-
-export function storyFilterOptions(): StoryFilterOption[] {
-	return STORY_FILTER_OPTIONS;
-}
 
 function chartRankOf(p: Person): number {
 	return CHART_RANK.get(p.id) ?? 0;
@@ -2586,23 +2544,3 @@ export const WIKI_KINGDOMS = (
 ).filter(isWikiKingdomChip);
 
 export const WIKI_TOTAL = PROFILES.length;
-
-/**
- * Entry art for the wiki's drifting wall, most important first: portraits
- * (2:3, lit from below in the entry's colour) two to every place board (2:1).
- */
-export function wikiWallStills(count: number): { src: string; ratio: number; tint: string }[] {
-	const ranked = PROFILES.filter(hasRealAvatar).sort(compareWikiEntries);
-	const art = (kinds: WikiKind[], ratio: number) =>
-		ranked
-			.filter((p) => kinds.includes(kindOf(p)))
-			.map((p) => ({ src: avatarOf(p)!, ratio, tint: colorOf(p) }));
-	const faces = art(['character', 'god'], 2 / 3);
-	const boards = art(['place', 'city', 'room'], 2);
-	const out: { src: string; ratio: number; tint: string }[] = [];
-	for (let i = 0; out.length < count && (faces.length || boards.length); i++) {
-		const next = (i % 3 === 2 ? boards : faces).shift() ?? (faces.shift() || boards.shift());
-		if (next) out.push(next);
-	}
-	return out;
-}

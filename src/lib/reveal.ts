@@ -63,7 +63,7 @@ export function reveal(node: HTMLElement, param: RevealParam = 0) {
 		return {};
 	}
 
-	const { delay, y } = normalize(param);
+	const { delay, y } = normalize(param as Exclude<RevealParam, false>);
 
 	/* Short enough that a paragraph is readable by the time the eye lands on
 	   it — a long fade reads as "the page is broken" mid-scroll. */

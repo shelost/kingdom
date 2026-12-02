@@ -1,50 +1,15 @@
 import { error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { FALL_THROUGH, providers, type Provider } from '$lib/server/llm';
+import { rateLimiter } from '$lib/server/rateLimit';
 import { askFind, askLive, askSystem } from '$lib/server/askContext';
 import { buildTrace } from '$lib/server/askTrace';
 import type { RequestHandler } from './$types';
-
-type Provider = { name: string; url: string; key: string; model: string };
 type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
 
 /* The route is public and bills the server's key, so cap what one visitor can send. */
 const MAX_MESSAGES = 24;
 const MAX_CHARS = 4000;
-const ASKS_PER_MINUTE = 12;
-const askLog = new Map<string, { n: number; until: number }>();
-
-function tooMany(who: string): boolean {
-	const now = Date.now();
-	const seen = askLog.get(who);
-	if (!seen || now > seen.until) {
-		askLog.set(who, { n: 1, until: now + 60_000 });
-		if (askLog.size > 5000) for (const [k, v] of askLog) if (now > v.until) askLog.delete(k);
-		return false;
-	}
-	seen.n += 1;
-	return seen.n > ASKS_PER_MINUTE;
-}
-
-function providers(): Provider[] {
-	const list: Provider[] = [];
-	const openai = env.OPENAI_API_KEY?.trim();
-	if (openai)
-		list.push({
-			name: 'OpenAI',
-			url: env.OPENAI_REWRITE_ENDPOINT?.trim() || 'https://api.openai.com/v1/chat/completions',
-			key: openai,
-			model: env.OPENAI_REWRITE_MODEL?.trim() || 'gpt-4.1'
-		});
-	const openrouter = env.OPENROUTER_API_KEY?.trim();
-	if (openrouter)
-		list.push({
-			name: 'OpenRouter',
-			url: 'https://openrouter.ai/api/v1/chat/completions',
-			key: openrouter,
-			model: env.OPENROUTER_REWRITE_MODEL?.trim() || 'openai/gpt-4.1'
-		});
-	return list;
-}
+const tooMany = rateLimiter(12);
 
 const SSE = {
 	'content-type': 'text/event-stream; charset=utf-8',
@@ -75,7 +40,7 @@ async function openUpstream(
 		});
 		if (res.ok && res.body) return { body: res.body };
 		failures.push(`${p.name} ${res.status}`);
-		if (![401, 402, 403, 429].includes(res.status)) break;
+		if (!FALL_THROUGH.includes(res.status)) break;
 	}
 	return { error: `Ask failed. ${failures.join(' · ')}` };
 }

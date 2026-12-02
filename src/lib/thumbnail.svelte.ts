@@ -120,17 +120,6 @@ function notableStills(episodes: { entry: Entry; id: string }[], count: number):
 	return [...lead.slice(0, count), ...spread(thumbs, Math.max(0, count - lead.length))];
 }
 
-/** Up to `count` notable stills from one Part. */
-/** Up to `count` notable stills from one arc, for its title page. */
-export function arcStills(arcId: string, count: number): EpisodeThumbnail[] {
-	const arc = chapters.find((ch) => ch.id === arcId);
-	if (!arc) return [];
-	return notableStills(
-		arc.entries.map((entry) => ({ entry, id: entryId(arc.id, entry.title) })),
-		count
-	);
-}
-
 export function partStills(part: DirectoryPart, count: number): EpisodeThumbnail[] {
 	return notableStills(
 		part.arcs.flatMap((arc) => arc.episodes),

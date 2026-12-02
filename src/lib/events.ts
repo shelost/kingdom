@@ -664,36 +664,8 @@ export function sideLabel(id: SideId, lang: 'en' | 'ko' = 'en'): string {
 	return SIDE_SHORT[id];
 }
 
-export function victorLabel(battle: Battle): string {
-	if (!battle.victor?.length) return 'Unsettled';
-	return battle.victor.map((s) => sideLabel(s)).join(' & ');
-}
-
 export function involves(battle: Battle, side: SideId): boolean {
 	return battle.attackers.includes(side) || battle.defenders.includes(side) || battle.victor?.includes(side) === true;
-}
-
-const HAY = (battle: Battle) =>
-	[
-		battle.title,
-		battle.when,
-		battle.matchup,
-		battle.summary,
-		...battle.beats,
-		...battle.commanders.map((c) => c.name),
-		warOf(battle.war).title
-	]
-		.join(' ')
-		.toLowerCase();
-
-export function filterBattles(opts: { war?: WarId | 'all'; side?: SideId | 'all'; q?: string }): Battle[] {
-	const q = opts.q?.trim().toLowerCase() ?? '';
-	return BATTLES.filter((battle) => {
-		if (opts.war && opts.war !== 'all' && battle.war !== opts.war) return false;
-		if (opts.side && opts.side !== 'all' && !involves(battle, opts.side)) return false;
-		if (q && !HAY(battle).includes(q)) return false;
-		return true;
-	});
 }
 
 export type EventSection = { key: string; title: string; years: string; battles: Battle[] };

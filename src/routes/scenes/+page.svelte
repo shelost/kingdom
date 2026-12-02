@@ -146,8 +146,6 @@
 	let pendingPlayId: string | null = null;
 	/** Smooth-scroll destination. Panels we only pass must not start their own players. */
 	let scrollTargetId: string | null = null;
-	/** Scene the feed last measured as most visible. */
-	let visibleId: string | null = null;
 	let audioTimer: number | undefined;
 	let jumpTimer: number | undefined;
 
@@ -322,8 +320,6 @@
 					if (!best || ratio > best.ratio) best = { id, ratio };
 				}
 
-				if (best) visibleId = best.id;
-
 				if (!best || best.ratio < 0.55) {
 					const activeRatio = activeId ? (ratios.get(activeId) ?? 0) : 0;
 					if (!scrollTargetId && activeRatio < 0.45 && music.current) {
@@ -381,7 +377,6 @@
 				return;
 			}
 			const id = sceneInView();
-			visibleId = id;
 			if (!id || id === activeId) return;
 			const keep = isTransportPlaying();
 			activeId = id;

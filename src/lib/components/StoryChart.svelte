@@ -211,7 +211,7 @@
 					<strong>{activeRow.title}</strong>
 					<span class="tip-k">{activeRow.ko}{activeRow.year ? ` · ${activeRow.year}` : ''}</span>
 					<span class="tip-m">
-						{activeRow.stats.words.toLocaleString('en-US')} words
+						{(activeRow.stats.words ?? 0).toLocaleString('en-US')} words
 						· {activeRow.composite} score
 						· {activeRow.stats.speakers} speakers
 					</span>

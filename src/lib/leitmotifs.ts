@@ -139,7 +139,6 @@ const TAIKO_CELL: readonly PercNote[] = [
 	['taiko', 0.25],
 	['taiko', 0.25]
 ];
-const TAIKO_OST: readonly PercNote[] = [...TAIKO_CELL, ...TAIKO_CELL];
 
 /** Repeat a cell until it covers `beats` (melody, voice, or perc). */
 function tile<T extends MotifNote | PercNote>(cell: readonly T[], beats: number): T[] {
@@ -2776,23 +2775,9 @@ export const LEITMOTIFS: Record<string, Leitmotif> = {
 
 };
 
-export function leitmotifOf(id: string): Leitmotif | undefined {
-	return LEITMOTIFS[id];
-}
-
-/** True when this entry has a composed leitmotif. */
-export function hasLeitmotif(id: string): boolean {
-	return id in LEITMOTIFS;
-}
-
 /** Tone-references on a motif (empty when none). */
 export function tempsOf(motif: Leitmotif | undefined): readonly MotifTemp[] {
 	return motif?.temp ?? [];
-}
-
-/** True when this entry has one or more tone-references (metadata only). */
-export function hasTempTrack(id: string): boolean {
-	return tempsOf(LEITMOTIFS[id]).length > 0;
 }
 
 function parseYoutubeId(url: string | undefined): string | undefined {

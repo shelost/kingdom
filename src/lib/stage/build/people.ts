@@ -940,11 +940,6 @@ export function figureGeometry(role: Role, dress: Dress, o: { variant?: number; 
 	return g;
 }
 
-/** The kingdom cloth colour (banners and sails). */
-export function accentOf(dress: Dress): string {
-	return KITS[dress].accent;
-}
-
 /* ------------------------------------------------------------------ paths */
 
 export type Course = { cum: number[]; pts: P2[] };

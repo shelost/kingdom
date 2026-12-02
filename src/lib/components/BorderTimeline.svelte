@@ -34,7 +34,8 @@
 	}> | null>(null);
 	if (browser) {
 		import('@number-flow/svelte').then((m) => {
-			Flow = m.default;
+			/* The package still types it as a Svelte 4 class component. */
+			Flow = m.default as unknown as NonNullable<typeof Flow>;
 		});
 	}
 

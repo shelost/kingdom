@@ -549,18 +549,6 @@
 			y1: p.y + LABEL_BELOW
 		};
 	}
-	function hitsH(y: number, x1: number, x2: number, skip: Set<string>) {
-		const lo = Math.min(x1, x2);
-		const hi = Math.max(x1, x2);
-		for (const n of nodes) {
-			if (skip.has(n.key)) continue;
-			const p = at.get(n.key);
-			if (!p) continue;
-			const b = nodeBox(p);
-			if (b.y0 - 8 <= y && y <= b.y1 + 12 && b.x1 >= lo && b.x0 <= hi) return true;
-		}
-		return false;
-	}
 	function hitsV(x: number, y1: number, y2: number, skip: Set<string>) {
 		const lo = Math.min(y1, y2);
 		const hi = Math.max(y1, y2);
@@ -572,13 +560,6 @@
 			if (b.x0 <= x && x <= b.x1 && b.y1 >= lo && b.y0 <= hi) return true;
 		}
 		return false;
-	}
-	/** First clear horizontal under the labels, so the bus never cuts a face or name. */
-	function channel(y0: number, x1: number, x2: number, skip: Set<string>) {
-		for (let y = y0; y <= y0 + 160; y += 6) {
-			if (!hitsH(y, x1, x2, skip)) return y;
-		}
-		return y0 + 56;
 	}
 	function stemX(y1: number, y2: number, prefer: number, alts: number[], skip: Set<string>) {
 		for (const x of [prefer, ...alts]) {

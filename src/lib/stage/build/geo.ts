@@ -1,7 +1,6 @@
 /** Plan-space helpers for the stage builders. Plan points are [x, z] in metres, +z = south. */
 
 export type P2 = [number, number];
-export type P3 = [number, number, number];
 
 export function rng(seed: number): () => number {
 	let s = seed >>> 0 || 1;
@@ -119,17 +118,6 @@ export function centroid(pts: P2[]): P2 {
 		return [(b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2];
 	}
 	return [cx / (3 * a), cz / (3 * a)];
-}
-
-/** Signed area; positive when the ring runs clockwise on screen (x right, z down). */
-export function signedArea(pts: P2[]): number {
-	let a = 0;
-	for (let i = 0; i < pts.length; i++) {
-		const [x0, z0] = pts[i];
-		const [x1, z1] = pts[(i + 1) % pts.length];
-		a += x0 * z1 - x1 * z0;
-	}
-	return a / 2;
 }
 
 /** A polygon with a bounding box, for fast repeated containment tests. */

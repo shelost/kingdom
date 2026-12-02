@@ -34,18 +34,6 @@ function s(step: LifeArcStep): LifeArcStep {
 	return step;
 }
 
-export function formatLifeArc(def: LifeArcDef): string {
-	const chain = def.steps
-		.map((step, i) => {
-			const next = def.steps[i + 1];
-			if (!next || !step.turn) return step.title;
-			const where = step.episode ? ` · ${step.episode}` : '';
-			return `${step.title} → (${step.turn}${where})`;
-		})
-		.join(' → ');
-	return def.blurb ? `${def.blurb} ${chain}` : chain;
-}
-
 export const LIFE_ARCS: Record<string, LifeArcDef> = {
 	muryuk: arc('He dies so his sons can be from here.', '아들들이 여기 사람이 되도록, 그가 먼저 죽는다.', [
 		s({
