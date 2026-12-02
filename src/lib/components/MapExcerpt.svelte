@@ -12,7 +12,7 @@
 		type Place
 	} from '$lib/places';
 	import { KINGDOMS } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { formatYear } from '$lib/borders';
 	import { placeBanner } from '$lib/banners';
 	import { onceInView, prefersReducedMotion } from '$lib/inView';

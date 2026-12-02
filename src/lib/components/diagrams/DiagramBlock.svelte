@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Block } from '$lib/story';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { DIAGRAMS } from './registry';
 	import Material from '../Material.svelte';
 

@@ -9,7 +9,7 @@
 	import { storyImg } from '$lib/img';
 	import { DEFAULT_LIVES, LIVES_Y, layoutLives, livesAxis, parseWho, sameWho } from '$lib/lifeIntersects';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { untrack } from 'svelte';
 	import {
 		ARC_STRIP_W,

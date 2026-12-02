@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';
 	import { KINGDOMS, colorOf, type Person } from '$lib/people';
 	import { hash } from '$lib/tweet';

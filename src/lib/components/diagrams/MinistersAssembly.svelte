@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	export const CLAN_EN: Record<string, string> = {
 		사택: 'Satek',

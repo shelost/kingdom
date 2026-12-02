@@ -39,7 +39,7 @@
 	import { ordinalSuffix, realmColor, kingdomFrameOf, frameDigitNudge } from '$lib/names';
 	import { BATTLES, compareEventProfiles, eventShelf } from '$lib/events';
 	import EventsDocument from '$lib/components/EventsDocument.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import {
 		WIKI_KINDS,
 		WIKI_KINGDOMS,

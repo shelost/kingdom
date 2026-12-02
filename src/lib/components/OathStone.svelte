@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Block } from '$lib/story';
 	import { linkPeople } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { onceInView } from '$lib/inView';
 	import Material from './Material.svelte';
 	import RecordCite from './RecordCite.svelte';

@@ -2,7 +2,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import type { Block, ImageSlot, Sky } from '$lib/story';
 	import { linkPeople, byId } from '$lib/people';
-	import { reading, isKorean, leadLang } from '$lib/reading.svelte';
+	import { reading, isKorean, leadLang } from '$lib/readingState.svelte';
 	import { markHonorifics } from '$lib/address';
 	import { filterScriptNsfw } from '$lib/nsfwUi.svelte';
 	import { dialogueUi, type DialogueStyle } from '$lib/dialogueUi.svelte';

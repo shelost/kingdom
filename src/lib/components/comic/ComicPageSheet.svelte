@@ -2,7 +2,7 @@
 	import ComicSpeech from '$lib/components/comic/ComicSpeech.svelte';
 	import { comicArtOf } from '$lib/comicArt';
 	import { storyImg } from '$lib/img';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import type { ComicCaption, ComicLine, ComicPage } from '$lib/comic';
 
 	let {

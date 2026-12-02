@@ -9,7 +9,7 @@
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
 	import { episodePosterSrc } from '$lib/posters.svelte';
 	import CoverAlts from './CoverAlts.svelte';
-	import { EP_QUERY } from '$lib/reading.svelte';
+	import { EP_QUERY } from '$lib/readingState.svelte';
 	import { ui } from '$lib/uiLang';
 
 	let {

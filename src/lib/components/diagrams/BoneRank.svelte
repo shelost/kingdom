@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	const YELLOW = '#eab308';
 

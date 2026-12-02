@@ -30,7 +30,7 @@
 	import { collectHiddenWidgets } from '$lib/hiddenWidgets';
 	import { onceInView } from '$lib/inView';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { byId, nameOf } from '$lib/people';
 	import { plainText } from '$lib/speech';
 	import { compareRanks, rankOf, type Rank } from '$lib/ranks';

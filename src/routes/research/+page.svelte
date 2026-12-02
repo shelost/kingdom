@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import ResearchDiagram from '$lib/components/research/ResearchDiagram.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import {
 		COMPARE,
 		ELSEWHERE,

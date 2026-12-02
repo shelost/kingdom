@@ -5,7 +5,7 @@
 	 */
 	import { fly, slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { MOMAL_STATUS } from '$lib/momal';
 	import type { MomalTrace } from '$lib/momalTypes';
 	import MomalMark from '$lib/components/MomalMark.svelte';

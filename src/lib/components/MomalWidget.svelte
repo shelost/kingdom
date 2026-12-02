@@ -2,7 +2,7 @@
 	/** One inline card in a Momal answer, chosen by the widget's `type`. */
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { MOMAL_LAYERS, momalEpisodeHref } from '$lib/momal';

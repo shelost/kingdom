@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import { plateLines, type Block } from '$lib/story';
-	import { reading, leadLang } from '$lib/reading.svelte';
+	import { reading, leadLang } from '$lib/readingState.svelte';
 	import { jumpPlace } from '$lib/timeJump';
 
 	type Plate = Extract<Block, { kind: 'section' | 'story' | 'day' | 'scene' }>;

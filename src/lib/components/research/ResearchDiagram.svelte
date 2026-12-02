@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import type { DiagramId } from '$lib/research';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { hasWebGL } from '$lib/components/diagrams/three/kit.svelte';
 	import { BAEKJE_RANKS, BONES, RANK_COLOR as COLOR, SILLA_RANKS, baekjeColor, sillaColor } from '$lib/researchRanks';

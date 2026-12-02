@@ -13,7 +13,7 @@
  */
 
 import { browser } from '$app/environment';
-import { reading } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 import { collapse, plainText, speakable, speechQuery, type Voice, type VoiceLang } from '$lib/speech';
 import { instructionsFor, voiceFor } from '$lib/voices';
 

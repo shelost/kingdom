@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill, outlineShelves } from '$lib/outlines';
 	import { EPISODE_TOTAL } from '$lib/episodeDirectory';
-	import { plateTab, reading } from '$lib/reading.svelte';
+	import { plateTab, reading } from '$lib/readingState.svelte';
 
 	const shelves = outlineShelves();
 

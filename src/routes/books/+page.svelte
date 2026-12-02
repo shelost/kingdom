@@ -13,7 +13,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { editUi } from '$lib/editUi.svelte';
 	import { volumeOf, type BookMode, type BookSeries } from '$lib/books';
-	import { plateTab, reading } from '$lib/reading.svelte';
+	import { plateTab, reading } from '$lib/readingState.svelte';
 	import { ui } from '$lib/uiLang';
 
 	let hovered = $state<string | null>(null);

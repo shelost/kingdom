@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Block } from '$lib/story';
-	import { reading, plateTab } from '$lib/reading.svelte';
+	import { reading, plateTab } from '$lib/readingState.svelte';
 	import { onceInView } from '$lib/inView';
 	import { DIAGRAMS } from './diagrams/registry';
 	import BrushGlyphs from './BrushGlyphs.svelte';

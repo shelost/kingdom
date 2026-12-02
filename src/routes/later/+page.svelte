@@ -5,7 +5,7 @@
 	import { buildBeats } from '$lib/beats';
 	import { withRealImages } from '$lib/storyImages';
 	import { byId, colorOf } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { wikiIdQuery } from '$lib/lifeArcView';
 	import PersonLayer from '$lib/components/PersonLayer.svelte';
 	import { LATER_CAST, laterEntry } from '$lib/later/entry';

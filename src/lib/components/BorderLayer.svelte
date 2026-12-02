@@ -2,7 +2,7 @@
 	import { BORDER_SITES, borderLinesAt, holdingsAt, realmsAt, siteColor } from '$lib/borders';
 	import { polityBanner } from '$lib/banners';
 	import { MAP_OUTER, MAP_OUTER_BOX, MAP_SHEET_BOX, MAP_VIEW, MAP_VIEWBOX } from '$lib/places';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { worldAt } from '$lib/worldLayer.svelte';
 	import riversNe from '$lib/data/rivers-ne.json';
 

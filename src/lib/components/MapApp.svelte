@@ -6,7 +6,7 @@
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { MAP_SCENE } from '$lib/components/diagrams/three/scenes';
 	import type { Place, PlaceKind } from '$lib/places';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import MapDive from '$lib/components/MapDive.svelte';

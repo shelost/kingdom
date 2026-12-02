@@ -18,7 +18,7 @@
 	import { tick } from 'svelte';
 	import type { Block } from '$lib/story';
 	import { linkPeople, byId } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { recordBook, nationLabel, nationLabelKo, type Testimony } from '$lib/recordBooks';
 	import { onceInView, prefersReducedMotion } from '$lib/inView';
 	import RecordCite from './RecordCite.svelte';
