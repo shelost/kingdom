@@ -12534,6 +12534,168 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Five Precepts', 'Five Principles']
 	},
 	{
+		id: 'northsouth',
+		name: 'The North and the South',
+		korean: '남북',
+		hanja: '南北',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'other',
+		title: 'The older divide, long before 1945',
+		tagline: 'Two peoples on one peninsula, split by a Chinese wall in the middle, each sure the other is the barbarian.',
+		nature:
+			'RECORD: the Han commanderies of 108 BCE cut the peninsula’s story in two, and the Chinese histories already describe the north (Yemaek: Buyeo, Goguryeo) and the south (the Han peoples: Mahan, Jinhan, Byeonhan) as different in speech, dress and custom. INVENTION: the chronicle turns that into a quarrel the characters carry in their mouths, and counts the six courts by which side of the line they grew on. The contempt each side voices is the story’s, not a quotation.',
+		arc: 'The north says the south is soft: queens on the throne, painted boys at court, merchants with a seat at the table. The south says the north is a barracks: iron, horses, a king who never reads. Both charges are true of something, and neither is the whole of anyone. Every Samhan quarrel runs along this line, and Baekje, which has a foot on each side, feels it as a split inside itself. The unifier’s hardest task is not the war. It is making one people out of two that have mocked each other for seven hundred years.',
+		events: [
+			{ year: -108, label: 'The commanderies are planted in the middle. The line is drawn.' },
+			{ year: 313, label: 'The north pushes the last commandery out. The two peoples meet at last.' },
+			{ year: 632, label: 'A queen takes the southern throne. The north laughs.' },
+			{ year: 668, label: 'The north falls to a southern king. The south has its answer.' }
+		],
+		aliases: [
+			'North and South',
+			'The Divide',
+			'North–South divide',
+			'Yemaek and Han',
+			'남북',
+			'남북 분단',
+			'예맥과 한'
+		]
+	},
+	{
+		id: 'yemaek',
+		name: 'The Northerners (Yemaek)',
+		korean: '예맥',
+		hanja: '濊貊',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'other',
+		title: 'Buyeo, Goguryeo, Baekje',
+		tagline: 'The horse and bow peoples of the north, with a long memory of Buyeo.',
+		nature:
+			'RECORD: Yemaek is the Chinese name for the peoples of the Manchurian and northern-peninsula plains. Buyeo, Goguryeo and the Baekje royal house all trace their kings to Buyeo; Jumong is a Buyeo prince and Onjo is his son. LEGEND: the shared descent from Jumong. INVENTION: the group as one family with one temper.',
+		arc: 'Cold country, cavalry, iron. They keep the old sky religion and the old suspicion of anyone who farms and trades. They look south and see people who mind their hair, who sit women on thrones, who sell what the north would rather fight for. To a northerner the south is a place that has forgotten how to be hungry. The north’s own flaw is the one the south names: it knows one answer to every problem, and the answer has a blade.',
+		events: [
+			{ year: -37, label: 'Jumong founds Goguryeo at Jolbon, leaving Buyeo behind.' },
+			{ year: -18, label: 'Onjo founds Baekje at Wirye, among the southern Han.' }
+		],
+		aliases: ['Yemaek', 'Northerners', 'The Northerners', 'Ye-Maek', 'Yemaek peoples', '예맥', '북방', '북쪽 사람']
+	},
+	{
+		id: 'namhan',
+		name: 'The Southerners (Namhan)',
+		korean: '남한',
+		hanja: '南韓',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'other',
+		title: 'Silla, Gaya, Tamla',
+		tagline: 'The rice, iron and sea peoples of the south, who count wealth and good manners as armour.',
+		nature:
+			'RECORD: the Han peoples (Mahan, Jinhan, Byeonhan) lived south of the commanderies, in walled rice-farming and iron-trading chiefdoms. Silla grew out of Jinhan, Gaya out of Byeonhan, and Tamla is the island of Jeju. INVENTION: the group as one family with one temper, and the word Namhan as their self-name.',
+		arc: 'Rice, iron, ships. They trade with everyone, and have learned that a man who sells you your sword has opinions on how you use it. The south looks north and sees a people who think the world is a campaign: rough men with no letters, no courtesy and no sense of what a grain store is worth. To a southerner the north is a place that has never had to be civil. The south’s own flaw is the one the north names: it is easier to bribe, and it hides behind its women and its beautiful sons.',
+		events: [
+			{ year: -57, label: 'Silla is founded among the Jinhan, under a white horse and an egg.' },
+			{ year: 42, label: 'Gaya’s first king is born from a golden egg.' }
+		],
+		aliases: ['Namhan', 'Southerners', 'The Southerners', 'The Han peoples', 'Samhan peoples', '남한', '남방', '남쪽 사람', '한']
+	},
+	{
+		id: 'hansagun',
+		name: 'The Four Han Commanderies',
+		korean: '한사군',
+		hanja: '漢四郡',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'other',
+		born: -108,
+		died: 313,
+		title: 'The wall in the middle',
+		tagline: 'Four Chinese outposts that sat on the peninsula for four hundred years and cut it in two.',
+		nature:
+			'RECORD: in 108 BCE the Han court destroys Wiman Joseon and sets up Nakrang, Imdun, Jinbeon and Hyeondo. Two are gone within a generation; Nakrang lasts until Goguryeo takes it in 313. WHERE: scholars disagree on the exact ground, and the story follows the Nakrang-at-Pyongyang account. INVENTION: that the commanderies are the reason the north and south grew apart. The record shows only that they stood between them.',
+		arc: 'The hand on the table. Whoever lives north of it is Yemaek and whoever lives south is Han, and the commanderies are the thing neither can stand and both trade with. They bring bronze mirrors, iron, a calendar, a chancery. They leave when the north pushes them out, and the two peoples find themselves face to face with nothing between them but each other’s opinion.',
+		events: [
+			{ year: -108, label: 'Wiman Joseon falls. The four commanderies are set.' },
+			{ year: 313, label: 'Goguryeo takes Nakrang. The wall comes down.' }
+		],
+		aliases: [
+			'Four Han Commanderies',
+			'Han Commanderies',
+			'Hansagun',
+			'The commanderies',
+			'Nakrang commandery',
+			'한사군',
+			'漢四郡',
+			'낙랑',
+			'낙랑군'
+		]
+	},
+	{
+		id: 'threepairs',
+		name: 'The Three Pairs',
+		korean: '세 쌍',
+		hanja: '三雙',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'other',
+		title: 'Parent, sibling, child',
+		tagline: 'Each great kingdom has a lesser kin it cannot leave alone.',
+		nature:
+			'RECORD: Goguryeo grows out of Buyeo and takes it in 494. Silla swallows Gaya in 532 and 562. Baekje overshadows the island kingdom of Tamla from 476. INVENTION: that the three are one pattern, and that the pattern is family. Like the United States and Canada, Australia and New Zealand, Germany and Austria, Russia and Belarus: the larger power that loves the smaller and cannot stop correcting it.',
+		arc: 'Goguryeo has its parent, Buyeo, the old country it came from and put under its heel. Silla has its sibling, Gaya, near in blood and in bad temper, absorbed in pieces. Baekje has its child, Tamla, a tributary island that was always being asked to grow up. Each pair is tender and unequal in a different way, and each is the first thing its larger half would defend and the last it would admit to.',
+		events: [
+			{ year: 476, label: 'Tamla first sends tribute to Baekje.' },
+			{ year: 494, label: 'Buyeo gives itself up to Goguryeo.' },
+			{ year: 532, label: 'Geumgwan Gaya surrenders to Silla.' },
+			{ year: 562, label: 'Daegaya falls. The last of Gaya is gone.' }
+		],
+		aliases: [
+			'Three Pairs',
+			'Parent, sibling, child',
+			'Buyeo and Goguryeo',
+			'Gaya and Silla',
+			'Tamla and Baekje',
+			'세 쌍',
+			'부여와 고구려',
+			'가야와 신라',
+			'탐라와 백제'
+		]
+	},
+	{
+		id: 'baekjehinge',
+		name: 'Baekje, the Hinge',
+		korean: '백제, 경첩',
+		hanja: '百濟',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaBook: 'kfa',
+		kingdom: 'baekje',
+		title: 'A northern house on southern ground',
+		tagline: 'Buyeo blood in the palace, Mahan rice in the fields.',
+		nature:
+			'RECORD: the Baekje kings bear the Buyeo name and say they come from the north, while the land they rule is the old Mahan of the southwest. King Seong renames the country Nambuyeo in 538, South Buyeo, for exactly this reason. INVENTION: that the double heritage is a wound the court feels in every council.',
+		arc: 'The only kingdom that both sides can claim and neither can trust. Its kings are northerners by descent and sound like it when they are angry. Its people are southerners by habit and trade like it. When Goguryeo calls Baekje soft, the court hears a Buyeo prince being insulted. When Silla calls Baekje a bandit’s child, the court hears the south. The hinge is why Baekje can talk to both courts, and why neither will take its word.',
+		events: [
+			{ year: -18, label: 'Onjo, a Buyeo prince, founds Baekje among the Mahan.' },
+			{ year: 538, label: 'King Seong renames the country Nambuyeo, South Buyeo.' }
+		],
+		aliases: [
+			'Baekje the hinge',
+			'Baekje in the middle',
+			'Nambuyeo',
+			'South Buyeo',
+			'남부여',
+			'南扶餘',
+			'백제의 이중 유산'
+		]
+	},
+	{
 		id: 'kingforall',
 		name: 'The King for All',
 		korean: '삼한왕검',
