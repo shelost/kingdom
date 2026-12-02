@@ -7,7 +7,7 @@
 	import { CHUNCHU_DEER } from '$lib/data/comics/chunchu-deer';
 	import { COMICS, comicById } from '$lib/comic';
 	import { comicUi, setComicInk } from '$lib/comicUi.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

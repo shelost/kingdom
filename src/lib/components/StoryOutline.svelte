@@ -7,7 +7,7 @@
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
-	import { plateTab, reading } from '$lib/reading.svelte';
+	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
 
 	let { outline, maps = [] }: { outline: Outline; maps?: RenderedMap[] } = $props();

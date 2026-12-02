@@ -4,7 +4,7 @@
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { storyAsk, type AskThread } from '$lib/storyAsk.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { open, onclose, onpick }: { open: boolean; onclose: () => void; onpick: () => void } = $props();
 

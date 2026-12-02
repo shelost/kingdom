@@ -13,7 +13,7 @@
 	import { storyImg } from '$lib/img';
 	import { volumeCover } from '$lib/posters.svelte';
 	import { spineColor, spineInkOf } from '$lib/spine.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let {
 		volume,

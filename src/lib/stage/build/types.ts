@@ -154,7 +154,7 @@ export type Realm = {
 export type BuildOptions = { year: number; light: LightPreset };
 
 /** How a gallery lines its exhibits up. */
-export type GallerySort = 'category' | 'nation';
+export type GallerySort = 'category' | 'nation' | 'kind' | 'gender';
 
 /** One exhibit as the page describes it beside the stage. */
 export type GalleryItem = {
@@ -171,8 +171,18 @@ export type GalleryItem = {
 	/** Where it is kept, or which board it follows. */
 	where: string;
 	note: string;
+	/** A single one-of-a-kind relic, as against a kind of thing many people wore or carried. */
+	unique: boolean;
+	/** What that is called in this hall: a relic or a type, a character's own dress or a kind of dress. */
+	mark: { en: string; ko: string; seal?: string };
+	/** What to look for once it is brought forward. */
+	look?: string[];
+	/** Whose it is in the chronicle, and what it does there. */
+	story?: string;
 	/** Reference photo or board. */
 	board?: string;
+	/** Pieces it wears or carries that stand in another hall as the same models. */
+	wears?: { site: string; id: string; en: string; ko: string }[];
 	/** Its place in the walk through the hall under each sort, front row first. */
 	rank: Record<GallerySort, number>;
 };
@@ -187,15 +197,21 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[] };
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
 export type Gallery = {
 	items: GalleryItem[];
 	sort: GallerySort;
+	/** The sorts this hall offers. */
+	sorts: GallerySort[];
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
+	/** True while only the one-of-a-kind pieces stand. */
+	readonly only: boolean;
+	/** Show only the one-of-a-kind pieces (named people, single relics), or everything again. */
+	setOnly(on: boolean): void;
 	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
 	select(id: string | null): void;
 	/** The exhibit under a ray, if any. */

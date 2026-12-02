@@ -5,7 +5,7 @@
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { storyAsk } from '$lib/storyAsk.svelte';
-import { EP_QUERY } from '$lib/reading.svelte';
+import { EP_QUERY } from '$lib/readingState.svelte';
 import type { MomalLayer } from '$lib/momalTypes';
 
 export const MOMAL_PATH = resolve('/momal');

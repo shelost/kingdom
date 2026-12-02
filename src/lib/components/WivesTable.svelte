@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { byId, nameOf, koreanOf } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { WIVES } from '$lib/wives';
 
 	let ko = $derived(reading.lang === 'ko');

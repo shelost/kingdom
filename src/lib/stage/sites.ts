@@ -29,6 +29,7 @@ export type StageSiteId =
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
+	| 'attire'
 	| 'hallakgungi';
 
 export type StageSite = {
@@ -129,19 +130,19 @@ export const STAGE_SITES: StageSite[] = [
 		en: 'Moon Palace',
 		ko: '월성',
 		place: 'Wolseong, Gyeongju — crescent earthen palace-fortress',
-		years: 'Court from the 5th century; halls named through Unified Silla',
+		years: 'Wall of the 4th–5th century; halls named through Unified Silla',
 		refs: [
 			{ src: '/pl_moon_palace.png', caption: 'Chronicle board — moonlit court' },
-			{ src: '/pl_wolji.png', caption: 'Wolji / Donggung, east of the crescent' },
+			{ src: '/pl_wolji.png', caption: 'Wolji, east of the crescent' },
 			{ src: '/pl_radiance_fortress.png', caption: 'Radiance Fortress (Myeonghwalseong) on the hill east of the city' },
 			{ src: '/pl_ghost_bridge.png', caption: 'The Ghost Bridge (귀교) west of the crescent' }
 		],
 		facts: [
 			'The crescent is real: an earthen rampart, longer east–west than north–south, south wall against the bend of the Southern Stream (Namcheon, 남천). The stream is the natural moat. North, west, and east had dug moats.',
-			'Samguk Sagi gives the wall to Pasa in 101. Excavation (west wall, west gate) reads a 5th-century embankment, rebuilt in the 6th. Soji moves the court inside in 488. The year 101 is the annals’ claim, not the first soil the spade finds.',
-			'Outside the north wall, five pond-moats run west to east (1호 to 5호). After those were filled, a stone-lined moat was built along the east wall and the east end of the north wall. The 1979 dig of the east gate found one bay across the front and two bays deep, with that stone moat outside.',
-			'Jowonjeon is the main hall from Queen Jindeok’s 5th year (651), named in the manner of a Tang audience hall. Gangmujeon (677) and Sungnyejeon (698) are also in the middle-period notices. Their stones are not yet pinned to a published room plan, so the model places them as walled courts inside the surveyed rampart and marks them “placed”.',
-			'Munmu, 674: a pond and hills inside the palace. 679: the East Palace beside Wolji (Anapji), three islands, Imhaejeon on the bank. Tiles from the pond carry 679 and 680. That water sits east of the crescent, not inside it.',
+			'Samguk Sagi gives the wall to Pasa in 101. Excavation of the west wall (reported 2021) dates the start of building to the middle of the 4th century and the finish to the early 5th, some 250 years after the annals’ date. Under its base lay people given to the wall: a pair found in 2017 and a woman of about twenty in 2021. Soji moves the court inside in 488.',
+			'Outside the north wall a chain of dug pond-moats was in use from the 4th to the 7th century; their mud held wooden tablets, clay figurines, two wooden shields and a model boat. The stone-lined moats came in the 8th century, after unification. The 1979 dig of the east gate found one bay across the front and two bays deep, with that stone moat outside.',
+			'Jowonjeon is the main hall from Queen Jindeok’s 5th year (651), named in the manner of a Tang audience hall. Gangmujeon (677) and Sungnyejeon (698) are also in the middle-period notices. Their stones are not found. The dig in the middle of the crescent uncovered seventeen Unified Silla office buildings and more than fifty inkstones, but no audience hall, so the model places the named halls as walled courts inside the surveyed rampart and marks them “placed”.',
+			'Munmu, 674: a pond and hills inside the palace. 679: the East Palace by Wolji (Anapji), three islands, Imhaejeon on the bank. Tiles from the pond carry 679 and 680. That water sits east of the crescent, not inside it. In 2025 the heritage service announced that the crown prince’s palace proper lies east of the pond; the halls on the west bank, long shown as Donggung, are now read as the king’s own.',
 			'Woljeonggyo and Iljeonggyo cross Namcheon in Gyeongdeok’s reign (760) — later than the wall. The Joseon ice house on the modern park is not Silla and is left out.',
 			'Timber language: packed-earth yard, low stone stylobate, wooden columns, grey giwa. Not yellow-glazed roofs, not a Joseon palace copy. Early buildings here were post-in-ground and raised storehouses; foundation-stone halls spread from the 6th century.',
 			'Myeonghwalseong, the Radiance Fortress, rings the hill about 3.5 km east of the crescent: an earthen fort of 405, walled in stone in the 550s (a building stele of 551 was found on the wall). In 647 Bidam camps there and Yushin holds Wolseong across the field. The gate pavilion and torches follow the board.',
@@ -229,10 +230,10 @@ export const STAGE_SITES: StageSite[] = [
 		en: 'Daeya Fortress',
 		ko: '대야성',
 		place: 'Hapcheon — a stone ring on the hill above the Hwanggang',
-		years: 'Built 562; lost to Baekje 642',
+		years: 'Province seat from 565; lost to Baekje 642',
 		refs: [{ src: '/pl_daeya_fortress.png', caption: 'Chronicle board — the south gate' }],
 		facts: [
-			'Silla walls the hill at Hapcheon in 562, after Daegaya falls, and makes it the western door of the kingdom.',
+			'Daegaya falls in 562. In 565 the annals have Silla set up Daeya province at Hapcheon, and the walled hill becomes the western door of the kingdom.',
 			'In the eighth month of 642 Baekje’s general Yunchung lays siege. Inside, the clerk Geomil, whose wife the commander Kim Pumseok had taken, burns the granary. The fortress opens; Pumseok and his wife Gotaso, Kim Chunchu’s daughter, die.',
 			'The ring here follows the hilltop contour. The south gate is the board’s: an ochre dressed-stone block with one round arch, blue leaves and a single-storey pavilion, with Silla’s blue banners along the wall. The halls inside are placed.'
 		],
@@ -571,7 +572,7 @@ export const STAGE_SITES: StageSite[] = [
 		},
 		en: 'Crowns & Relics',
 		ko: '관·유물',
-		place: 'Open museum hall of crowns, caps, helmets and arms',
+		place: 'Open museum hall of crowns, caps, helmets, gold work, ritual bronze and arms',
 		years: 'Old Joseon through the Three Kingdoms',
 		refs: [
 			{ src: '/ref_crown_silla.jpg', caption: 'Silla: Cheonmachong gold crown (National Treasure 188)' },
@@ -584,18 +585,68 @@ export const STAGE_SITES: StageSite[] = [
 			{ src: '/obj_chiljido.png', caption: 'Baekje: the Seven-Branched Sword, dated 369' },
 			{ src: '/sw_bidam.png', caption: 'All Samhan: the ring-pommel sword' },
 			{ src: '/obj_jumong_bow.png', caption: 'Goguryeo: Jumong’s horn bow' },
-			{ src: '/obj_octogonal_bell.png', caption: 'Old Joseon: the eight-branched bronze bell' }
+			{ src: '/obj_octogonal_bell.png', caption: 'Old Joseon: the eight-branched bronze bell' },
+			{ src: '/obj_chunji_band.png', caption: 'Tamla: the Iron Headband of Chunji' }
 		],
 		facts: [
-			'Twenty-six pieces stand at true size, so they can be compared. The eight-branched bell fits in a hand at 12–14 cm. The Silla crown is 32.5 cm tall. The Seven-Branched Sword is 74.9 cm. Xue Rengui’s halberd is 2.34 m and stands taller than a man.',
-			'Each stand is draped in its nation’s silk: Silla blue, Baekje gold, Goguryeo red, Gaya purple, Buyeo white, Tang vermilion, Yamato plum. What all of Samhan shared, the ring-pommel sword, stands on black.',
-			'Sort the hall by category or by nation. Click any piece to bring its stand to the front; it lifts off its mount and turns while the panel tells you what it is. The arrow keys walk the hall, and Esc sets the piece down.',
-			'Gold is modelled as beaten sheet: fully metallic, faintly hammered, with wear in the hollows. Feathers are cut-out vanes on a quill, and the silk is a satin weave with a damask figure. Turn the Wind on and the spangles, feathers, ribbons and cloth hems move.',
-			'The Seven-Branched Sword follows the blade at Isonokami Shrine: rusted forged iron with no hilt, six branches leaving the blade in turn, and gold-wire characters on both faces (34 on the front, 27 on the back).',
+			'Forty-nine pieces stand at true size, so they can be compared. The Silla earrings are 8.7 cm and the eight-branched bell 12.3 cm; the Silla crown is 32.5 cm, the Baekje incense burner 61.8 cm and the Seven-Branched Sword 74.9 cm. Xue Rengui’s halberd is 2.34 m and stands taller than a man.',
+			'A vermilion 寶 seal on a caption marks a one-of-a-kind relic: a single surviving object such as the Seven-Branched Sword, or one hero’s own such as Jumong’s bow or the five swords of Yeon Gesomun. Captions without a seal are types, the caps, helmets and swords that many people wore or carried. The Relics button sinks the types under the floor and leaves the one-of-a-kind pieces standing.',
+			'Each stand is draped in its nation’s silk: Silla blue, Baekje gold, Goguryeo red, Gaya purple, Buyeo white, Old Joseon teal, Tamla orange, Tang vermilion, Yamato plum. What all of Samhan shared, the ring-pommel sword, stands on black. What belongs to no kingdom but to the myths (Haemosu’s crow cap and dragon sword, Jumong’s bow, the Iron Headband of Chunji) stands on sky celadon.',
+			'Sort the hall three ways: by category, by nation with the myths as a row of their own, or with the one-of-a-kind relics apart from the types. Helmets have a row to themselves: Silla’s riveted cone, Goguryeo’s horned helm, Baekje’s round bowl in iron and in black lacquer, Gaya’s tall cone, Tang’s flapped bowl and Yamato’s beaked ridge. Click any piece to bring its stand to the front; the camera goes to it, it lifts off its mount and turns, and the panel opens with what it is, what to look for, whose it is in the chronicle and what else its nation has in the hall. The arrow keys walk the hall, and Esc sets the piece down.',
+			'Gold is modelled as beaten sheet: fully metallic, faintly hammered, with wear in the hollows. Feathers are cut-out vanes on a quill, and the silk is a satin weave with a damask figure. Cast bronze carries its own chased relief and green patina, and pierced sheets are cut through. Flat pieces stand on a brass rail with nothing behind them. Turn the Wind on and it crosses the hall one way, in gusts: spangles, feathers, sword ribbons, the futou’s tails and the cloth hems move with it.',
+			'The Seven-Branched Sword keeps the measured outline of the blade at Isonokami Shrine, six branches leaving the blade in turn and gold characters on both faces (34 on the front, 27 on the back), but is shown as it was made in 369: bright iron, with the black lacquer hilt the chronicle gives it. The blade at the shrine has no hilt and is rusted dark.',
+			'Every ring pommel is sculpted, not drawn: the three-legged crow, the phoenix, the dragon, the heavenly horse, the lotus and Gaya’s twin fish each stand in the round inside a ring of two rolled rims with beads between. The three-ring sword carries its single ring outermost and the pair against the grip.',
+			'Whatever is worn or carried in the hall of armour and dress is one of these pieces, the same model and not a copy: the crown on Queen Sunduk, the crow cap and dragon sword on Haemosu, the twelve-string crown on Emperor Taizong, the five swords on Yeon Gesomun’s back. Each figure’s panel there links back to its pieces here.',
 			'Baekje ranks can be read off the caps. The king’s black silk cap carried gold flowers. Officials of the sixth rank and above wore a silver flower; the one shown has five buds, the most. Before Sabi, the Hanseong kings sent gilt-bronze caps with bird wings to the chiefs who held the provinces.'
 		],
 		eras: [{ year: 500, en: 'Crowns, caps & relics', ko: '관·관모·유물' }],
 		credit: 'Measures: Gyeongju National Museum (National Treasures 188 and 189, Treasures 617 and 618); Gongju National Museum (National Treasure 154); Buyeo National Museum (Neungsan-ri silver cap ornament, 20.3 cm); Leeum Museum of Art (National Treasure 138); Isonokami Shrine (Seven-Branched Sword, 74.9 cm); National Museum of Korea (National Treasures 143 and 146).'
+	},
+	{
+		id: 'attire',
+		ready: true,
+		flag: 'gallery',
+		group: 'kingdoms',
+		timeless: true,
+		basis: {
+			kind: 'mixed',
+			note: 'An open hall of mannequins at true height. The types follow tomb murals, clay figures, excavated armour and the dress notices in the Chinese and Korean histories; the named characters wear the chronicle’s own designs, and each caption says which is which. Click a figure to bring it forward.'
+		},
+		en: 'Armour & Dress',
+		ko: '갑옷·복식',
+		place: 'Open museum hall of dress and armour on mannequins, by nation and by character',
+		years: 'Old Joseon through the Three Kingdoms',
+		refs: [
+			{ src: '/ref_hanbok_goguryeo.png', caption: 'Goguryeo dress by rank and trade' },
+			{ src: '/ref_hanbok_silla.png', caption: 'Silla dress before and after 649' },
+			{ src: '/ref_hanbok_baekje_gaya.png', caption: 'Baekje and Gaya dress' },
+			{ src: '/ref_armor.png', caption: 'Armour of Gaya, Silla, Baekje and Goguryeo' },
+			{ src: '/ref_gaemamusa.png', caption: 'Goguryeo: the armoured horseman' },
+			{ src: '/research/goguryeo-susan-ri-lady.jpg', caption: 'Goguryeo: the lady of the Susan-ri mural' },
+			{ src: '/research/goguryeo-muyongchong-hunting.jpg', caption: 'Goguryeo: the Muyongchong hunt' },
+			{ src: '/research/gaya-iron-armor-helmet.jpg', caption: 'Gaya: plate cuirass and helmet' },
+			{ src: '/research/still-baekje-lacquer.jpg', caption: 'Baekje: the lacquered armour of 645' },
+			{ src: '/research/silla-yonggang-dong-attendant.jpg', caption: 'Silla: clay official in Tang dress, Yonggang-dong' },
+			{ src: '/research/abroad-yongtai-court-ladies.jpg', caption: 'Tang: court ladies, tomb of Princess Yongtai' },
+			{ src: '/research/abroad-takamatsuzuka-women.jpg', caption: 'Yamato: the women of Takamatsuzuka' }
+		],
+		facts: [
+			'A hundred and nine figures stand at true height on linen dress forms, from the boy Hallakgungi at 1.46 m to Seolmundae Halmang, the giant grandmother of Jeju, at 2.10 m. The forms are cut to a body: sloping shoulders, a chest and waist, arms bent at the elbow with hands, knees and calves, a head with a brow, nose and jaw. Each is dressed in layers the way the clothes go on: trousers or skirt, the coat with its collar band, the belt, armour laced over that, a monk’s kasaya over the left shoulder, and the cap, crown or helmet last. Court dress stands with the hands joined before the belt; soldiers and travellers stand with their arms down.',
+			'Nothing on a head or in a hand is modelled twice. Every crown, cap, helmet, sword, bow and halberd that is a relic is the piece from the hall of crowns and relics, and the panel of each figure links to it: Haemosu wears the crow-feather cap and carries the dragon sword at his belt, Kim Yushin the Four Tigers sword, King Gunchogo holds the Seven-Branched Sword, and the Heaven–Earth King wears the iron band on his brow.',
+			'Emperor Taizong stands twice: in the ochre-yellow robe and soft cap of every day, the colour no one else may wear, and in the gunmian of the Tang statute, the black robe and crimson skirt carrying the Twelve Ornaments under a crown of twelve bead strings. Wu Zetian stands as she was before she was empress, a consort of the second rank, red within and green over, with eight gold flower plaques in her hair.',
+			'Envoys stand as the scrolls painted them. The Tang scroll of envoys sets Silla, Baekje and Goguryeo side by side: Silla’s man with long loose hair under a small black cap, Baekje’s in green banded red, Goguryeo’s in red with two feathers in his cap. The Liang scroll adds the barefoot envoy of Wa, and the Samarkand mural two Goguryeo men with feathered caps and ring swords. The chronicle’s Tibetan and Persian envoys, who talk to Kim Chunchu in Chang’an in 648, stand with them.',
+			'Buyeo and Tamla have rows of their own: King Gumwa in red brocade and sable, as the record says Buyeo’s great men dressed abroad, his sons Deso in blue and Galsa in green, Lady Ye; the three divine men of Tamla in orange, yellow and red, the man of Juho in leather, an island woman in persimmon-dyed garot, and the Tamla shaman with her drum.',
+			'Monks wear the kasaya, the patched outer robe, over the left shoulder: Wonhyo in red with his staff, Uisang in blue, King Jinheung as the monk Beopun, and Dochim, who raised Baekje again in 660. The Goguryeo state shaman stands veiled in white with fan and bells.',
+			'The gods have three rows. Heaven: Hwanung, Haemosu and Yuhwa, the Heaven–Earth King, Sobyul, Samsin, the Rabbit King, the Lady of Wisdom and the rich man Sumyung, with the founders Dangun, the Bear Woman and Jumong. Waters, mountains and storms: Habek, the Dragon King, the goddess of Mount Gaya, the three guardian sisters, Seolmundae Halmang, and the Four Furies of wind, lightning, thunder and fire. The dead and the flower field: Yumla, Daebyul, Princess Bari, the messengers Kangrim and Haewonmek, the old pair at the river, Gusamsin, Mujangsung, and Sara and Hallakgungi of the Western Flower Field. No record describes how any of them dressed, so their dress is the chronicle’s, and each caption says so.',
+			'The common cut of all Samhan is a jacket or long coat closed across the front with a band of a second colour at collar, cuff and hem, over wide trousers for men and a pleated skirt for women. The murals show it closing to the left as often as to the right. Rank shows in the colour, the width of the sleeve and what is on the head.',
+			'Colour is rank. Silla’s law of 520: purple for ranks one to five, crimson six to nine, blue ten and eleven, yellow below. Baekje: purple with a silver flower for the first six ranks, crimson for seven to eleven, blue for twelve to sixteen. Goguryeo: a blue gauze cap for the highest, crimson next, two feathers in it. Tang: purple, crimson, green, blue.',
+			'Silla changes its dress inside the story. The men put on the Tang round-collared coat and futou in 649, a year after Kim Chunchu’s embassy; the women follow by royal order in 664. Both are here beside the older dress.',
+			'Armour is of two kinds. Lamellar is hundreds of small plates, round at the head and square at the foot, laced in rows with each row hanging outside the one above; long plates draw it in at the waist and a skirt of plates flares below. Goguryeo’s horsemen wear it from collar to ankle, and Silla, Baekje, Tang and Yamato all wear versions of it. Plate is a rigid shell of long riveted strips, and it is Gaya’s. Baekje’s armour from Gongsanseong is lamellar in lacquered hide, dated 645 in red characters on the plates.',
+			'A vermilion 人 seal on a caption marks a named person of the chronicle wearing the chronicle’s own design; captions without a seal are types reconstructed from murals, finds and the histories. Sort by category, by nation, by gender, or with the characters apart from the types, or show the characters alone.',
+			'Turn the Wind on: hems, great sleeves, sash ends, headbands, capes, shawls and helmet plumes move, all one way. Yeon Gesomun carries his five swords fanned across his back; walk round him.'
+		],
+		eras: [{ year: 600, en: 'Armour & dress', ko: '갑옷·복식' }],
+		credit: 'Sources: Samguk Sagi (Treatise on Dress; annals of Jindeok 3 and Munmu 4); Samguk Yusa 1–2; Book of Zhou 49; Book of Sui 81; Old Book of Tang 45 (carriages and dress), 83 and 199; Tang Huiyao 31; Records of the Three Kingdoms 30; Tang Liu Dian 16; Nihon Shoki 22. Murals: Anak 3, Deokheung-ri, Muyongchong, Ssangyeongchong, Susan-ri; Qianling tombs; Takamatsuzuka. Finds: Jjoksaem C10 and Yonggang-dong (Gyeongju), Gongsanseong (Gongju), Toerae-ri and Yangdong-ri (Gimhae), Jisan-dong 32 (Goryeong), the Ōta haniwa warrior (Tokyo National Museum).'
 	},
 	{
 		id: 'hallakgungi',

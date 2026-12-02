@@ -26,6 +26,7 @@
 		cast,
 		refocus = 0,
 		sort = 'category',
+		only = false,
 		selected = null,
 		inset,
 		onselect,
@@ -53,6 +54,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, the one brought forward, and the part of the canvas a panel covers. */
 		sort?: GallerySort;
+		/** Gallery sites: only the one-of-a-kind pieces stand. */
+		only?: boolean;
 		selected?: string | null;
 		inset?: StageInset;
 		onselect?: (id: string | null) => void;
@@ -94,6 +97,7 @@
 			{cast}
 			{refocus}
 			{sort}
+			{only}
 			{selected}
 			{inset}
 			{onselect}

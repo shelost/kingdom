@@ -1,0 +1,908 @@
+import * as THREE from 'three';
+import { at, box } from './kit';
+import { startSite, assemble } from './common';
+import type { BuildOptions, Gallery, GalleryItem, GallerySort, LabelStatus, SiteBuild, View } from './types';
+import { crownMaterials } from './crownModels';
+import { JUMONG_BOW, relicMaterials, type RelicMats } from './relicModels';
+import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothGeo, windify } from './relicSurface';
+
+/**
+ * An open-air museum hall. Every piece stands at true size on a stand draped in its nation's silk,
+ * one row to a terrace. The stands re-sort by category, by nation, or by whether a piece is one of a
+ * kind, and a picked piece comes to the front, lifts off its mount and turns under a spot.
+ *
+ * A hall is described by a `HallSpec`: its exhibits and how they group into rows under each sort.
+ */
+
+export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'myth';
+export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin';
+
+/**
+ * Silk per nation (aligned with KINGDOMS in src/lib/people.ts). Buyeo keeps its white; what all of
+ * Samhan shares stands on black; what belongs to no kingdom but to the myths stands on sky celadon.
+ */
+export const NATIONS: Record<Nation, { en: string; ko: string; silk: string; sheen: string }> = {
+	silla: { en: 'Silla', ko: '신라', silk: '#1f4c9e', sheen: '#7fb0ff' },
+	baekje: { en: 'Baekje', ko: '백제', silk: '#b8741a', sheen: '#ffd57e' },
+	goguryeo: { en: 'Goguryeo', ko: '고구려', silk: '#8d1217', sheen: '#f0646a' },
+	gaya: { en: 'Gaya', ko: '가야', silk: '#572da2', sheen: '#b99cff' },
+	buyeo: { en: 'Buyeo', ko: '부여', silk: '#e4decd', sheen: '#ffffff' },
+	samhan: { en: 'All Samhan', ko: '삼한 공통', silk: '#121216', sheen: '#7c7c92' },
+	tang: { en: 'Tang', ko: '당', silk: '#96391a', sheen: '#f39a62' },
+	yamato: { en: 'Yamato', ko: '왜', silk: '#952759', sheen: '#f58cbc' },
+	joseon: { en: 'Old Joseon', ko: '고조선', silk: '#15465f', sheen: '#66b2dc' },
+	tamla: { en: 'Tamla', ko: '탐라', silk: '#b34a16', sheen: '#fc9f5a' },
+	abroad: { en: 'Tibet & Persia', ko: '토번·파사', silk: '#1f6f78', sheen: '#7fe0e8' },
+	myth: { en: 'Myth & Legend', ko: '신화·전설', silk: '#5f9c8c', sheen: '#e2fff3' }
+};
+const NATION_ORDER = Object.keys(NATIONS) as Nation[];
+
+export type ExhibitSpec = {
+	id: string;
+	nation: Nation;
+	/** A key of the hall's `categories`. */
+	category: string;
+	mount: MountKind;
+	en: string;
+	ko: string;
+	status: LabelStatus;
+	date: string;
+	size: string;
+	where: string;
+	note: string;
+	/** What to look for once it is brought forward, one line each. */
+	look?: string[];
+	/** Whose it is in the chronicle, and what it does there. */
+	story?: string;
+	/** Correction from the model's units to true metres (every piece is shown at 1 : 1). */
+	scale?: number;
+	/** Height of the model's origin above its mount, metres. */
+	seat?: number;
+	/** A sword's height above the table on its cradles, if it needs more room under it. */
+	rest?: number;
+	/** Camera yaw when the piece is brought forward, radians from straight on. */
+	yaw?: number;
+	/** A single surviving object (or one person's own), not a kind of thing many people wore or carried. */
+	unique?: boolean;
+	/** Whose dress it is, for halls that sort by it. */
+	gender?: 'f' | 'm';
+	/** Ids of pieces in the hall named by `HallSpec.wears` that this one wears or carries, as the same models. */
+	wears?: string[];
+	board?: string;
+	make: (mats: RelicMats) => THREE.Group;
+};
+
+/** A row under the nation sort: one nation or several, or only some categories of them, with its own title if it needs one. */
+export type NationRow = Nation[] | { nations: Nation[]; categories?: string[]; en?: string; ko?: string };
+
+export type HallSpec = {
+	/** The site's name. */
+	id: string;
+	exhibits: ExhibitSpec[];
+	/** Rows under the category sort, in order. */
+	categories: Record<string, { en: string; ko: string }>;
+	/** Rows under the nation sort: each row holds one nation or several. */
+	nationRows: NationRow[];
+	/** Rows under the gender sort, for halls of dress: women's and men's, by category. */
+	genderRows?: { en: string; ko: string; gender: 'f' | 'm'; categories: string[] }[];
+	/** The hall whose pieces these exhibits wear, and how to name one of them. */
+	wears?: { site: string; find: (id: string) => { en: string; ko: string } };
+	/** Rows under the kind sort: the one-of-a-kind pieces apart from the types. */
+	kindRows: { en: string; ko: string; unique: boolean; categories: string[] }[];
+	/** How a one-of-a-kind piece and a type are named on captions and in the panel. */
+	marks: { unique: { en: string; ko: string; seal: string }; common: { en: string; ko: string } };
+	/** Row spacing front to back, the rise of each terrace step, and the terraces' width, metres. */
+	pitch?: number;
+	step?: number;
+	width?: number;
+	/** The whole-hall camera. */
+	board?: { pos: [number, number, number]; target: [number, number, number]; fov: number };
+};
+
+/* ------------------------------------------------------------------ stands */
+
+/** Table top width, depth and height by what stands on it. */
+const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
+	crown: { w: 0.56, d: 0.56, h: 0.9 },
+	cap: { w: 0.56, d: 0.56, h: 0.9 },
+	helm: { w: 0.56, d: 0.56, h: 0.9 },
+	bell: { w: 0.5, d: 0.5, h: 0.9 },
+	sword: { w: 1.04, d: 0.5, h: 0.9 },
+	bow: { w: 1.36, d: 0.56, h: 0.9 },
+	pole: { w: 0.6, d: 0.6, h: 0.26 },
+	easel: { w: 0.56, d: 0.5, h: 0.9 },
+	vessel: { w: 0.56, d: 0.56, h: 0.9 },
+	hang: { w: 0.46, d: 0.46, h: 0.9 },
+	rack: { w: 0.86, d: 0.5, h: 0.9 },
+	mannequin: { w: 0.8, d: 0.8, h: 0.2 }
+};
+
+const SLAB = 0.05;
+/** Swords lie on two cradles, point raised 20° to the right. */
+const SWORD_TILT = Math.PI * 0.11;
+const SWORD_REST = 0.2;
+/** Flat pieces stand upright on a brass rail, this far above the cloth. */
+const EASEL_FOOT = 0.05;
+/** How far above the table the earrings' pegs stand. */
+const HANG_H = 0.2;
+
+type StandMats = {
+	silk: THREE.Material;
+	trim: THREE.Material;
+	brass: THREE.Material;
+	stone: THREE.Material;
+	core: THREE.Material;
+};
+
+/** Text that shrinks until it fits. */
+function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, size: number, font: (px: number) => string): void {
+	let px = size;
+	g.font = font(px);
+	while (px > 12 && g.measureText(text).width > max) {
+		px -= 2;
+		g.font = font(px);
+	}
+	g.fillText(text, x, y);
+}
+
+/** The caption plate on a stand: a nation bar, the Korean and English names, and the nation and date. */
+function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasTexture {
+	const [c, g] = paintCanvas(768, 232);
+	const nation = NATIONS[ex.nation];
+	const grad = g.createLinearGradient(0, 0, 0, 232);
+	grad.addColorStop(0, '#1d1c1f');
+	grad.addColorStop(1, '#0d0d0f');
+	g.fillStyle = grad;
+	g.fillRect(0, 0, 768, 232);
+	g.strokeStyle = '#b89a5c';
+	g.lineWidth = 3;
+	g.strokeRect(9, 9, 750, 214);
+	g.fillStyle = ex.nation === 'samhan' ? '#8a8a96' : nation.silk;
+	g.fillRect(30, 32, 12, 168);
+	// a one-of-a-kind relic carries a vermilion seal (寶, treasure); a kind of thing many people wore carries none
+	const room = ex.unique ? 566 : 676;
+	if (ex.unique) {
+		g.fillStyle = '#b3261a';
+		g.beginPath();
+		g.roundRect(646, 36, 92, 92, 10);
+		g.fill();
+		g.strokeStyle = '#f3d9b0';
+		g.lineWidth = 3;
+		g.strokeRect(654, 44, 76, 76);
+		g.fillStyle = '#f8e6c4';
+		g.textAlign = 'center';
+		g.textBaseline = 'middle';
+		g.font = '700 58px "Songti SC", "Noto Serif KR", "Apple SD Gothic Neo", serif';
+		g.fillText(marks.unique.seal, 692, 84);
+		g.font = '600 19px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
+		g.fillStyle = '#e0a79c';
+		g.fillText(marks.unique.en.toUpperCase(), 692, 150);
+		g.textAlign = 'left';
+	}
+	g.textBaseline = 'alphabetic';
+	g.fillStyle = '#ecd08a';
+	fitText(g, ex.ko, 62, 92, room, 62, (px) => `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`);
+	g.fillStyle = '#e8e2d4';
+	fitText(g, ex.en, 62, 142, room, 32, (px) => `500 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
+	g.fillStyle = '#a39c8e';
+	fitText(g, `${nation.en} · ${ex.date}`, 62, 188, room, 24, (px) => `400 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
+	const tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.anisotropy = 8;
+	tex.userData.owned = true;
+	return tex;
+}
+
+/**
+ * One stand: a stone slab, a table under a draped silk cloth with a gold-thread border, the mount
+ * its piece needs, and a caption plate on the front of the top. Returns where the piece's origin sits.
+ */
+function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], seed: number, swordLength: number, fit: THREE.Vector3): { group: THREE.Group; mountY: number } {
+	const grp = new THREE.Group();
+	const { w, d, h } = STAND[ex.mount];
+	const brass = (geo: THREE.BufferGeometry, x: number, y: number, z: number): THREE.Mesh => {
+		const mesh = new THREE.Mesh(geo, m.brass);
+		mesh.position.set(x, y, z);
+		mesh.castShadow = true;
+		grp.add(mesh);
+		return mesh;
+	};
+
+	const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, SLAB, d + 0.12), m.stone);
+	slab.position.y = SLAB / 2;
+	slab.castShadow = true;
+	slab.receiveShadow = true;
+	grp.add(slab);
+	const core = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, h - SLAB - 0.01, d - 0.02), m.core);
+	core.position.y = SLAB + (h - SLAB - 0.01) / 2;
+	grp.add(core);
+
+	const { cloth, trim } = tableclothGeo(w / 2, d / 2, h - SLAB - 0.016, seed);
+	const silk = new THREE.Mesh(cloth, m.silk);
+	silk.position.y = h;
+	silk.castShadow = true;
+	silk.receiveShadow = true;
+	grp.add(silk);
+	const border = new THREE.Mesh(trim, m.trim);
+	border.position.y = h;
+	grp.add(border);
+
+	const deck = h + 0.001;
+	let mountY = deck;
+	if (ex.mount === 'crown') {
+		// a silk-covered head form: the band rests on its shoulder and the pendants hang clear
+		const colH = 0.3;
+		const col = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.102, colH, 48), m.silk);
+		col.position.y = deck + colH / 2;
+		col.castShadow = true;
+		col.receiveShadow = true;
+		grp.add(col);
+		const dome = new THREE.Mesh(new THREE.SphereGeometry(0.082, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.silk);
+		dome.scale.y = 0.42;
+		dome.position.y = deck + colH;
+		grp.add(dome);
+		brass(new THREE.CylinderGeometry(0.108, 0.112, 0.01, 48), 0, deck + 0.005, 0);
+		mountY = deck + colH;
+	} else if (ex.mount === 'cap') {
+		const riserH = 0.14;
+		const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.088, riserH, 40), m.silk);
+		riser.position.y = deck + riserH / 2;
+		riser.castShadow = true;
+		grp.add(riser);
+		const dome = new THREE.Mesh(new THREE.SphereGeometry(0.068, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.silk);
+		dome.scale.y = 0.7;
+		dome.position.y = deck + riserH;
+		grp.add(dome);
+		brass(new THREE.CylinderGeometry(0.094, 0.098, 0.01, 40), 0, deck + 0.005, 0);
+		mountY = deck + riserH;
+	} else if (ex.mount === 'helm') {
+		const postH = 0.3;
+		brass(new THREE.CylinderGeometry(0.07, 0.08, 0.012, 28), 0, deck + 0.006, 0);
+		brass(new THREE.CylinderGeometry(0.01, 0.013, postH, 16), 0, deck + postH / 2, 0);
+		const pad = new THREE.Mesh(new THREE.SphereGeometry(0.074, 24, 14), m.silk);
+		pad.scale.set(1, 0.72, 1);
+		pad.position.y = deck + postH;
+		grp.add(pad);
+		mountY = deck + postH - 0.03;
+	} else if (ex.mount === 'sword') {
+		// two forked posts under the blade, set a quarter of its length either side of the middle
+		const rest = ex.rest ?? SWORD_REST;
+		const off = swordLength * 0.24;
+		for (const s of [-1, 1]) {
+			const cx = s * off * Math.cos(SWORD_TILT);
+			const cy = deck + rest + s * off * Math.sin(SWORD_TILT) - 0.016;
+			brass(new THREE.CylinderGeometry(0.03, 0.036, 0.01, 18), cx, deck + 0.005, 0);
+			brass(new THREE.CylinderGeometry(0.006, 0.008, cy - deck - 0.016, 12), cx, deck + (cy - deck - 0.016) / 2, 0);
+			const fork = brass(new THREE.TorusGeometry(0.017, 0.0038, 8, 18, Math.PI), cx, cy, 0);
+			fork.rotation.z = Math.PI + SWORD_TILT;
+		}
+		mountY = deck + rest;
+	} else if (ex.mount === 'bow') {
+		// two forked posts under the limbs; the string hangs level below them
+		const top = deck + JUMONG_BOW.seat + JUMONG_BOW.restY - 0.026;
+		for (const s of [-1, 1]) {
+			const cx = s * JUMONG_BOW.restX;
+			brass(new THREE.CylinderGeometry(0.03, 0.036, 0.01, 18), cx, deck + 0.005, -0.03);
+			brass(new THREE.CylinderGeometry(0.006, 0.008, top - deck, 12), cx, deck + (top - deck) / 2, -0.03);
+			const arm = brass(new THREE.CylinderGeometry(0.0055, 0.0055, 0.036, 10), cx, top, -0.014);
+			arm.rotation.x = Math.PI / 2;
+			const fork = brass(new THREE.TorusGeometry(0.016, 0.0036, 8, 18, Math.PI), cx, top + 0.014, 0);
+			fork.rotation.z = Math.PI;
+			fork.rotation.y = Math.PI / 2;
+		}
+		mountY = deck + JUMONG_BOW.seat;
+	} else if (ex.mount === 'bell') {
+		brass(new THREE.CylinderGeometry(0.05, 0.058, 0.01, 24), 0, deck + 0.005, -0.014);
+		brass(new THREE.CylinderGeometry(0.0055, 0.007, 0.11, 12), 0, deck + 0.055, -0.014);
+		mountY = deck;
+	} else if (ex.mount === 'easel') {
+		// no board: the piece stands upright on a slim brass rail with a lip, steadied by one post and a clip behind it
+		const railW = Math.max(0.05, fit.x * 0.62);
+		const railY = deck + EASEL_FOOT;
+		const backZ = -fit.z / 2 - 0.007;
+		const rail = brass(new THREE.BoxGeometry(railW, 0.004, fit.z + 0.014), 0, railY - 0.002, 0);
+		rail.receiveShadow = true;
+		brass(new THREE.BoxGeometry(railW, 0.007, 0.0026), 0, railY + 0.0015, fit.z / 2 + 0.0058);
+		brass(new THREE.CylinderGeometry(0.0042, 0.0052, EASEL_FOOT + fit.y * 0.58, 12), 0, deck + (EASEL_FOOT + fit.y * 0.58) / 2, backZ);
+		brass(new THREE.CylinderGeometry(0.036, 0.042, 0.01, 24), 0, deck + 0.005, backZ);
+		for (const sx of [1, -1]) {
+			// two short arms from the post hold the edge of the piece
+			const arm = brass(new THREE.CylinderGeometry(0.0022, 0.0022, Math.min(0.05, fit.x * 0.3), 8), (sx * Math.min(0.05, fit.x * 0.3)) / 2, railY + fit.y * 0.56, backZ);
+			arm.rotation.z = Math.PI / 2;
+		}
+		mountY = deck;
+	} else if (ex.mount === 'vessel') {
+		// a low brass plinth a little wider than the foot
+		const r = THREE.MathUtils.clamp(Math.max(fit.x, fit.z) * 0.36 + 0.03, 0.07, 0.16);
+		brass(new THREE.CylinderGeometry(r, r + 0.008, 0.014, 48), 0, deck + 0.007, 0);
+		mountY = deck + 0.014;
+	} else if (ex.mount === 'hang') {
+		// a small gallows: the rings hang free on two pegs
+		const pegY = deck + HANG_H - 0.0146;
+		brass(new THREE.CylinderGeometry(0.05, 0.058, 0.01, 24), 0, deck + 0.005, -0.04);
+		brass(new THREE.CylinderGeometry(0.0055, 0.007, HANG_H + 0.01, 12), 0, deck + (HANG_H + 0.01) / 2, -0.04);
+		const bar = brass(new THREE.CylinderGeometry(0.004, 0.004, 0.11, 10), 0, pegY, -0.04);
+		bar.rotation.z = Math.PI / 2;
+		for (const sx of [1, -1]) {
+			const peg = brass(new THREE.CylinderGeometry(0.0016, 0.0016, 0.052, 8), sx * 0.034, pegY, -0.014);
+			peg.rotation.x = Math.PI / 2;
+			brass(new THREE.SphereGeometry(0.0026, 10, 8), sx * 0.034, pegY, 0.012);
+		}
+		mountY = deck + HANG_H;
+	} else if (ex.mount === 'rack') {
+		// the rack is the piece's own furniture; the table only carries it
+		mountY = deck;
+	} else if (ex.mount === 'mannequin') {
+		// a low dais with a brass floor plate under the figure's post
+		brass(new THREE.CylinderGeometry(0.21, 0.22, 0.012, 56), 0, deck + 0.006, 0);
+		mountY = deck + 0.012;
+	} else {
+		// a floor cup for the butt and a back post with two ring clamps for the shaft
+		brass(new THREE.CylinderGeometry(0.034, 0.042, 0.03, 24), 0, deck + 0.015, 0);
+		brass(new THREE.CylinderGeometry(0.011, 0.014, 1.2, 14), 0, deck + 0.6, -0.075);
+		brass(new THREE.CylinderGeometry(0.05, 0.06, 0.012, 20), 0, deck + 0.006, -0.075);
+		for (const y of [0.55, 1.16]) {
+			const clamp = brass(new THREE.TorusGeometry(0.0205, 0.0042, 8, 20), 0, deck + y, 0);
+			clamp.rotation.x = Math.PI / 2;
+			const arm = brass(new THREE.CylinderGeometry(0.005, 0.005, 0.06, 10), 0, deck + y, -0.045);
+			arm.rotation.x = Math.PI / 2;
+		}
+		mountY = deck + 0.012;
+	}
+
+	// the caption plate leans back on a brass wedge at the front of the top
+	const plateW = Math.min(0.26, w * 0.44);
+	const plateH = (plateW * 232) / 768;
+	const plate = new THREE.Group();
+	plate.position.set(ex.mount === 'bow' ? -w * 0.28 : ex.mount === 'rack' ? w * 0.26 : 0, deck + plateH * 0.3 + 0.004, d / 2 - 0.036);
+	plate.rotation.x = -1.02;
+	const back = new THREE.Mesh(new THREE.BoxGeometry(plateW + 0.012, plateH + 0.012, 0.006), m.brass);
+	back.castShadow = true;
+	plate.add(back);
+	const faceMat = new THREE.MeshStandardMaterial({ map: plaqueTexture(ex, marks), roughness: 0.42, metalness: 0.25 });
+	faceMat.userData.owned = true;
+	const face = new THREE.Mesh(new THREE.PlaneGeometry(plateW, plateH), faceMat);
+	face.position.z = 0.0036;
+	plate.add(face);
+	grp.add(plate);
+
+	return { group: grp, mountY };
+}
+
+/* ------------------------------------------------------------------ gallery */
+
+const GAP = 0.3;
+const GROUP_GAP = 0.56;
+/** Seconds a stand takes to glide to a new place. */
+const GLIDE = 1.25;
+/** How far a picked piece rises off its mount, metres. */
+const LIFT = 0.085;
+/** Where a stand waits, under the floor, while the hall hides it. */
+const SUNK = -4.5;
+
+type Unit = {
+	ex: ExhibitSpec;
+	group: THREE.Group;
+	pivot: THREE.Group;
+	/** The pivot's resting place inside the unit, and the piece's size. */
+	home: THREE.Vector3;
+	size: THREE.Vector3;
+	width: number;
+	/** Its place in the rows under the current sort. */
+	slot: THREE.Vector3;
+	from: THREE.Vector3;
+	to: THREE.Vector3;
+	t: number;
+	delay: number;
+	lift: number;
+	spin: number;
+	/** How far it rises when picked. */
+	rise: number;
+	/** Sunk under the floor while the hall shows only its one-of-a-kind pieces. */
+	gone: boolean;
+};
+
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
+	const EXHIBITS = cfg.exhibits;
+	const CATEGORIES = cfg.categories;
+	const CATEGORY_ORDER = Object.keys(CATEGORIES);
+	const rowCount = Math.max(CATEGORY_ORDER.length, cfg.nationRows.length, cfg.kindRows.length, cfg.genderRows?.length ?? 0);
+	const pitch = cfg.pitch ?? 1.7;
+	const step = cfg.step ?? 0.18;
+	const hallW = cfg.width ?? 12.6;
+	const ROW_Z = Array.from({ length: rowCount }, (_, i) => -i * pitch);
+	const ROW_Y = Array.from({ length: rowCount }, (_, i) => 0.06 + i * step);
+	/** Where a picked stand comes to: the open floor in front of the first row. */
+	const FRONT = new THREE.Vector3(0, ROW_Y[0], 2.2);
+
+	const g = {
+		height: () => 0,
+		color: () => '#dcd6cc',
+		cover: () => 0
+	};
+
+	const s = startSite(cfg.id, g, {
+		near: { minX: -20, maxX: 20, minZ: -20, maxZ: 14 },
+		cell: 2,
+		far: 56,
+		farCell: 8,
+		center: [0, -3.4],
+		seed: 3
+	});
+
+	const kit = surfaceKit();
+	const mats = relicMaterials(crownMaterials(kit), kit);
+
+	const silkByNation = {} as Record<Nation, THREE.MeshPhysicalMaterial>;
+	for (const key of NATION_ORDER) {
+		const spec = NATIONS[key];
+		// white and black silk carry less dye: a little glossier, and the black keeps a cool sheen
+		silkByNation[key] = silkMaterial(kit, spec.silk, spec.sheen, { roughness: key === 'samhan' ? 0.52 : 0.6, backed: true });
+	}
+	const stand: Omit<StandMats, 'silk'> = {
+		trim: windify(metalMaterial(kit, { color: '#f0c670', roughness: 0.5, bump: 0.5 }), true),
+		brass: metalMaterial(kit, { color: '#d9b572', roughness: 0.34, bump: 0.08 }),
+		stone: new THREE.MeshStandardMaterial({ color: '#ece6da', roughness: 0.5, metalness: 0, roughnessMap: kit.wornR }),
+		core: new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.95, metalness: 0 })
+	};
+	stand.stone.userData.owned = true;
+	stand.core.userData.owned = true;
+
+	// Open terraces, one row to a step, so every row is seen over the one in front
+	const BACK = ROW_Z[rowCount - 1] - 1.5;
+	box(s.b, 'stone', at(0, 0.03, (3.4 + BACK - 1.5) / 2), 0, 0, 0, hallW + 2.4, 0.06, 3.4 - (BACK - 1.5), { bevel: 0.03 });
+	for (let i = 1; i < ROW_Z.length; i++) {
+		const front = ROW_Z[i] + 0.82;
+		box(s.b, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, hallW, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
+	}
+
+	const group = new THREE.Group();
+	group.name = cfg.id;
+
+	// A soft gallery key and a cool rim over the studio reflections; the picked piece gets its own spot
+	const fill = new THREE.DirectionalLight('#fff3e2', 0.55);
+	fill.position.set(6, 10, 11);
+	group.add(fill);
+	const rim = new THREE.DirectionalLight('#dfe9f8', 0.4);
+	rim.position.set(-8, 7, -10);
+	group.add(rim);
+	const spot = new THREE.SpotLight('#fff0d8', 0, 7, 0.34, 0.7, 1.6);
+	spot.position.set(0, 4, 4);
+	group.add(spot, spot.target);
+
+	/* ------------------------------------------------------------ units */
+
+	const units: Unit[] = [];
+	const allUnits = units;
+	const proxies: THREE.Mesh[] = [];
+	const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
+	proxyMat.userData.owned = true;
+	const bounds = new THREE.Box3();
+
+	EXHIBITS.forEach((ex, i) => {
+		const piece = ex.make(mats);
+		piece.scale.setScalar(ex.scale ?? 1);
+
+		// a sword lies along its cradles, centred on its own length
+		let swordLength = 0;
+		if (ex.mount === 'sword') {
+			const local = bounds.setFromObject(piece);
+			swordLength = local.max.y - local.min.y;
+			const mid = (local.max.y + local.min.y) / 2;
+			piece.rotation.z = SWORD_TILT - Math.PI / 2;
+			piece.position.set(-mid * Math.cos(SWORD_TILT), -mid * Math.sin(SWORD_TILT), 0);
+		}
+
+		// a flat piece stands upright on its rail: centred, its foot on the brass
+		const fit = bounds.setFromObject(piece).getSize(new THREE.Vector3());
+		if (ex.mount === 'easel') piece.position.set(-(bounds.min.x + bounds.max.x) / 2, EASEL_FOOT - bounds.min.y, -(bounds.min.z + bounds.max.z) / 2);
+
+		const unit = new THREE.Group();
+		unit.name = `exhibit-${ex.id}`;
+		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation] }, cfg.marks, 11 + i * 7.3, swordLength, fit);
+		unit.add(standGroup);
+
+		// the piece hangs from a pivot at its own centre, so it can lift and turn in place
+		const holder = new THREE.Group();
+		holder.position.y = mountY + (ex.seat ?? 0);
+		holder.add(piece);
+		holder.updateMatrixWorld(true);
+		const pBox = new THREE.Box3().setFromObject(holder);
+		const home = pBox.getCenter(new THREE.Vector3());
+		const size = pBox.getSize(new THREE.Vector3());
+		const pivot = new THREE.Group();
+		pivot.rotation.order = 'YXZ';
+		pivot.position.copy(home);
+		holder.position.sub(home);
+		pivot.add(holder);
+		unit.add(pivot);
+
+		const { w, d } = STAND[ex.mount];
+		const top = pBox.max.y + 0.04;
+		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top, Math.max(d, size.z) + 0.06), proxyMat);
+		proxy.position.y = top / 2;
+		proxy.userData.exhibit = ex.id;
+		unit.add(proxy);
+		proxies.push(proxy);
+
+		group.add(unit);
+		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false });
+	});
+
+	/* ------------------------------------------------------------ rows */
+
+	const nationRank = (n: Nation) => NATION_ORDER.indexOf(n);
+	const categoryRank = (c: string) => CATEGORY_ORDER.indexOf(c);
+
+	type Row = { en: string; ko: string; units: Unit[] };
+	/** Every sort fills the same terraces; one with fewer groups leaves the back rows empty. */
+	const pad = (rows: Row[]): Row[] => {
+		while (rows.length < rowCount) rows.push({ en: '', ko: '', units: [] });
+		return rows;
+	};
+	function rowsFor(sort: GallerySort): Row[] {
+		return pad(groupsFor(sort));
+	}
+	/** Only the one-of-a-kind pieces (named people, single relics) stand while this is on. */
+	let only = false;
+	function groupsFor(sort: GallerySort): Row[] {
+		const units = only ? allUnits.filter((u) => u.ex.unique) : allUnits;
+		if (sort === 'category') {
+			return CATEGORY_ORDER.map((c) => ({
+				...CATEGORIES[c],
+				units: units.filter((u) => u.ex.category === c).sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation))
+			}));
+		}
+		if (sort === 'kind') {
+			return cfg.kindRows.map((row) => ({
+				en: row.en,
+				ko: row.ko,
+				units: units
+					.filter((u) => !!u.ex.unique === row.unique && row.categories.includes(u.ex.category))
+					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation))
+			}));
+		}
+		if (sort === 'gender' && cfg.genderRows) {
+			return cfg.genderRows.map((row) => ({
+				en: row.en,
+				ko: row.ko,
+				units: units
+					.filter((u) => (u.ex.gender ?? 'm') === row.gender && row.categories.includes(u.ex.category))
+					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation))
+			}));
+		}
+		return cfg.nationRows.map((spec) => {
+			const row = Array.isArray(spec) ? { nations: spec } : spec;
+			const mine = units.filter((u) => row.nations.includes(u.ex.nation) && (!row.categories || row.categories.includes(u.ex.category)));
+			// a row names only the nations that have something standing in it
+			const present = row.nations.filter((n) => mine.some((u) => u.ex.nation === n));
+			return {
+				en: row.en ?? present.map((n) => NATIONS[n].en).join(' · '),
+				ko: row.ko ?? present.map((n) => NATIONS[n].ko).join(' · '),
+				units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || categoryRank(a.ex.category) - categoryRank(b.ex.category))
+			};
+		});
+	}
+
+	// Row titles inlaid in the floor in front of each row; they fade out, change and fade back on a re-sort
+	const titleMat: THREE.MeshStandardMaterial[] = [];
+	const titleCanvas: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture }[] = [];
+	ROW_Z.forEach((z, r) => {
+		const [c, cg] = paintCanvas(2048, 128);
+		const tex = new THREE.CanvasTexture(c);
+		tex.colorSpace = THREE.SRGBColorSpace;
+		tex.anisotropy = 8;
+		tex.userData.owned = true;
+		const mat = new THREE.MeshStandardMaterial({ map: tex, color: '#ffffff', roughness: 0.45, metalness: 0.5, transparent: true, depthWrite: false, opacity: 1 });
+		mat.userData.owned = true;
+		const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2 / 16), mat);
+		plane.rotation.x = -Math.PI / 2;
+		plane.position.set(0, ROW_Y[r] + 0.004, z + 0.64);
+		plane.receiveShadow = true;
+		plane.renderOrder = 2;
+		group.add(plane);
+		titleMat.push(mat);
+		titleCanvas.push({ c, g: cg, tex });
+	});
+
+	function paintTitles(rows: { en: string; ko: string }[]): void {
+		rows.forEach((row, r) => {
+			const { g: cg, tex } = titleCanvas[r];
+			cg.clearRect(0, 0, 2048, 128);
+			cg.textBaseline = 'middle';
+			cg.textAlign = 'center';
+			cg.fillStyle = '#5b4a2c';
+			if (!row.en) {
+				tex.needsUpdate = true;
+				return;
+			}
+			const text = `${row.ko}   ·   ${row.en.toUpperCase()}`;
+			cg.font = '600 62px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif';
+			if ('letterSpacing' in cg) (cg as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '6px';
+			let px = 62;
+			while (px > 28 && cg.measureText(text).width > 1960) {
+				px -= 2;
+				cg.font = `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif`;
+			}
+			cg.fillText(text, 1024, 66);
+			// a hairline either side of the words
+			const half = cg.measureText(text).width / 2 + 40;
+			cg.fillRect(1024 - half - 240, 64, 240, 3);
+			cg.fillRect(1024 + half, 64, 240, 3);
+			tex.needsUpdate = true;
+		});
+	}
+
+	/* ------------------------------------------------------------ cameras */
+
+	const views: View[] = [
+		{ id: 'board', en: 'Gallery', ko: '전시실 전체', ...(cfg.board ?? { pos: [0, 4.5, 7.5], target: [0, 1.3, -3.9], fov: 42 }) },
+		...ROW_Z.map((z, r): View => ({ id: `row-${r}`, en: '', ko: '', pos: [0, 3, z + 5], target: [0, ROW_Y[r] + 1.1, z], fov: 38 }))
+	];
+
+	function frameRows(rows: { en: string; ko: string; units: Unit[] }[], widths: number[]): void {
+		rows.forEach((row, r) => {
+			const v = views[r + 1];
+			v.en = row.en;
+			v.ko = row.ko;
+			const tall = row.units.some((u) => u.ex.mount === 'pole' || u.ex.mount === 'mannequin');
+			// stand a little above the pieces and look along the row, not down on the cloths
+			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, 11.5);
+			const aimY = ROW_Y[r] + (tall ? 1.55 : 1.16);
+			v.pos = [0, aimY + dist * 0.17, ROW_Z[r] + dist * 0.985];
+			v.target = [0, aimY, ROW_Z[r]];
+		});
+	}
+
+	/* ------------------------------------------------------------ arrange, pick, select */
+
+	let sort: GallerySort = 'category';
+	let selected: Unit | null = null;
+	let moving = false;
+	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
+	let titlePhase = 2;
+	let nextTitles: { en: string; ko: string }[] | null = null;
+
+	function glide(u: Unit, to: THREE.Vector3, delay: number): void {
+		u.from.copy(u.group.position);
+		u.to.copy(to);
+		u.t = u.from.distanceToSquared(to) < 1e-6 ? 1 : 0;
+		u.delay = delay;
+		if (u.t < 1) moving = true;
+	}
+
+	function arrange(next: GallerySort, jump = false): void {
+		sort = next;
+		const rows = rowsFor(next);
+		const widths: number[] = [];
+		let order = 0;
+		rows.forEach((row, r) => {
+			const gaps = row.units.map((u, i) => (i === 0 ? 0 : (next === 'nation' && row.units[i - 1].ex.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && row.units[i - 1].ex.category !== u.ex.category) ? GROUP_GAP : GAP));
+			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
+			widths.push(total);
+			let x = -total / 2;
+			row.units.forEach((u, i) => {
+				x += gaps[i];
+				u.slot.set(x + u.width / 2, ROW_Y[r], ROW_Z[r]);
+				x += u.width;
+				// the piece brought forward keeps the front of the hall; only its empty place moves
+				if (u === selected) return;
+				if (jump) {
+					u.group.position.copy(u.slot);
+					u.from.copy(u.slot);
+					u.to.copy(u.slot);
+					u.t = 1;
+				} else glide(u, u.slot, order * 0.028);
+				order++;
+			});
+		});
+		// the rest sink under the floor where they stand, and come up again in their new places
+		const standing = new Set(rows.flatMap((row) => row.units));
+		for (const u of units) {
+			const gone = !standing.has(u);
+			if (gone && u === selected) selected = null;
+			if (!gone && u.gone) {
+				u.group.visible = true;
+				if (!jump) u.group.position.set(u.slot.x, SUNK, u.slot.z);
+			}
+			u.gone = gone;
+			if (!gone) continue;
+			u.slot.set(u.group.position.x, SUNK, u.group.position.z);
+			if (jump) {
+				u.group.position.copy(u.slot);
+				u.t = 1;
+				u.group.visible = false;
+			} else glide(u, u.slot, 0);
+		}
+		frameRows(rows, widths);
+		if (jump) {
+			paintTitles(rows);
+			titlePhase = 2;
+			for (const m of titleMat) m.opacity = 1;
+		} else {
+			nextTitles = rows;
+			// mid fade-in, turn round at the same opacity; mid fade-out, carry on
+			if (titlePhase >= 1) titlePhase = 2 - titlePhase;
+		}
+	}
+	arrange('category', true);
+
+	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
+	const sorts: GallerySort[] = cfg.genderRows ? ['category', 'nation', 'kind', 'gender'] : ['category', 'nation', 'kind'];
+	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category') };
+
+	const gallery: Gallery = {
+		items: EXHIBITS.map(
+			(ex): GalleryItem => ({
+				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id), kind: walks.kind.indexOf(ex.id), gender: walks.gender.indexOf(ex.id) },
+				id: ex.id,
+				en: ex.en,
+				ko: ex.ko,
+				nation: { id: ex.nation, en: NATIONS[ex.nation].en, ko: NATIONS[ex.nation].ko, color: NATIONS[ex.nation].silk },
+				category: { id: ex.category, en: CATEGORIES[ex.category].en, ko: CATEGORIES[ex.category].ko },
+				status: ex.status,
+				date: ex.date,
+				size: ex.size,
+				where: ex.where,
+				note: ex.note,
+				unique: !!ex.unique,
+				mark: ex.unique ? cfg.marks.unique : cfg.marks.common,
+				look: ex.look,
+				story: ex.story,
+				board: ex.board,
+				wears: cfg.wears && ex.wears?.length ? ex.wears.map((id) => ({ site: cfg.wears!.site, id, ...cfg.wears!.find(id) })) : undefined
+			})
+		),
+		sorts,
+		get sort() {
+			return sort;
+		},
+		arrange,
+		get only() {
+			return only;
+		},
+		setOnly(on) {
+			if (on === only) return;
+			only = on;
+			arrange(sort);
+		},
+		select(id) {
+			const next = id ? (units.find((u) => u.ex.id === id && !u.gone) ?? null) : null;
+			if (next === selected) return;
+			if (selected) glide(selected, selected.slot, 0);
+			selected = next;
+			if (next) glide(next, FRONT, 0);
+		},
+		pick(ray) {
+			const hit = ray.intersectObjects(proxies, false).find((h) => !units.find((u) => u.ex.id === h.object.userData.exhibit)?.gone);
+			return hit ? (hit.object.userData.exhibit as string) : null;
+		},
+		focus(id) {
+			const u = units.find((x) => x.ex.id === id);
+			if (!u) return null;
+			// framed where it will stand once brought forward; it turns, so its width is its widest side
+			return {
+				center: [FRONT.x + u.home.x, FRONT.y + u.home.y + u.rise, FRONT.z + u.home.z],
+				size: [Math.max(u.size.x, u.size.z), u.size.y],
+				yaw: u.ex.yaw ?? 0.28
+			};
+		}
+	};
+
+	s.root.add(group);
+
+	const site = assemble({
+		...s,
+		views,
+		center: [0, -4.2],
+		radius: 15,
+		haze: '#e4ded4',
+		realm: {
+			// A bright, even gallery sky; metals mirror a lit studio room rather than this gradient
+			top: '#efeae0',
+			bottom: '#c3bbad',
+			fog: '#e2dcd1',
+			fogNear: 30,
+			fogFar: 90,
+			sun: '#fff4e2',
+			sunI: 1.9,
+			hemi: '#f6f2ea',
+			ground: '#a39a8b',
+			hemiI: 0.28,
+			env: 1,
+			exposure: 0.86,
+			bloom: 0.1,
+			light: 'day',
+			studio: true
+		}
+	});
+
+	/* ------------------------------------------------------------ per frame */
+
+	let windOn = true;
+	const baseTick = site.tick;
+	const baseLayers = site.setLayers;
+	const baseDispose = site.dispose;
+	const TAU = Math.PI * 2;
+
+	site.setLayers = (on) => {
+		baseLayers(on);
+		windOn = on.wind;
+	};
+
+	site.tick = (t, dt) => {
+		baseTick(t, dt);
+		const d = Math.max(0, Math.min(0.1, dt));
+		WIND.t.value = t;
+		WIND.k.value += ((windOn ? 1 : 0) - WIND.k.value) * Math.min(1, d * 1.6);
+
+		if (moving) {
+			let busy = false;
+			for (const u of units) {
+				if (u.t >= 1) continue;
+				busy = true;
+				if (u.delay > 0) {
+					u.delay -= d;
+					continue;
+				}
+				u.t = Math.min(1, u.t + d / GLIDE);
+				const k = ease(u.t);
+				// stands rise over one another instead of sliding through
+				const arc = Math.sin(k * Math.PI) * Math.min(0.75, 0.16 + u.from.distanceTo(u.to) * 0.085);
+				u.group.position.lerpVectors(u.from, u.to, k);
+				if (!u.gone && u.from.y > SUNK + 0.01) u.group.position.y += arc;
+				if (u.gone && u.t >= 1) u.group.visible = false;
+			}
+			moving = busy;
+		}
+		if (titlePhase < 2) {
+			const before = titlePhase;
+			titlePhase = Math.min(2, titlePhase + d / 0.45);
+			if (before < 1 && titlePhase >= 1 && nextTitles) {
+				paintTitles(nextTitles);
+				nextTitles = null;
+			}
+			const o = titlePhase < 1 ? 1 - titlePhase : titlePhase - 1;
+			for (const m of titleMat) m.opacity = o;
+		}
+
+		// the picked piece floats off its mount and turns once every fourteen seconds; the rest settle back
+		for (const u of units) {
+			const want = u === selected ? 1 : 0;
+			if (u.lift !== want) {
+				u.lift += (want - u.lift) * Math.min(1, d * 5);
+				if (Math.abs(want - u.lift) < 0.0015) u.lift = want;
+			}
+			if (u === selected) u.spin += d * (TAU / 14) * u.lift;
+			else if (u.spin !== 0) {
+				const rest = Math.round(u.spin / TAU) * TAU;
+				u.spin += (rest - u.spin) * Math.min(1, d * 4.5);
+				if (Math.abs(rest - u.spin) < 0.002) u.spin = 0;
+			}
+			u.pivot.position.y = u.home.y + u.lift * (u.rise + Math.sin(t * 1.1) * 0.004);
+			u.pivot.rotation.y = u.spin;
+			}
+
+		const want = selected ? 9 : 0;
+		spot.intensity += (want - spot.intensity) * Math.min(1, d * 4);
+		if (selected) {
+			const p = selected.group.position;
+			spot.target.position.set(p.x + selected.home.x, p.y + selected.home.y + selected.rise, p.z + selected.home.z);
+			spot.position.set(p.x + 0.5, p.y + selected.home.y + selected.rise + 1.5, p.z + 1.1);
+		}
+	};
+
+	Object.defineProperty(site, 'live', {
+		get: () => moving || units.some((u) => u.lift > 0 || u.spin !== 0)
+	});
+	site.gallery = gallery;
+
+	site.dispose = () => {
+		kit.dispose();
+		baseDispose();
+	};
+
+	return site;
+}

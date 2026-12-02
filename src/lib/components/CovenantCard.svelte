@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Block } from '$lib/story';
 	import { linkPeople, byId, nameOf } from '$lib/people';
-	import { plateTab } from '$lib/reading.svelte';
+	import { plateTab } from '$lib/readingState.svelte';
 	import { onceInView } from '$lib/inView';
 	import Avatar from './Avatar.svelte';
 	import Material from './Material.svelte';

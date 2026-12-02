@@ -4,7 +4,7 @@
 	import { editUi, isVisibleCue } from '$lib/editUi.svelte';
 	import { openImageMenu } from '$lib/imageMenu.svelte';
 	import { restoreOrphans } from '$lib/orphanRestore.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { hasRealImage } from '$lib/storyImages';
 	import type { Entry } from '$lib/story';
 

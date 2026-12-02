@@ -12,13 +12,6 @@
 		lightboxReduceMotion,
 		stepLightbox
 	} from '$lib/imageLightbox.svelte';
-	import {
-		canonicalHashId,
-		findStoryHeading,
-		requestStoryJump,
-		scrollToStoryHeading,
-		stripStoryHash
-	} from '$lib/reading.svelte';
 
 	/** ESM build default-exports the plugin; Vercel’s CJS build puts it on `.Flip`. */
 	function loadFlip(mod: unknown): typeof FlipPkg {
@@ -308,8 +301,11 @@
 		}
 	}
 
-	function openInChronicle(episodeId: string) {
+	/* The story helpers load on demand: the lightbox sits on every page. */
+	async function openInChronicle(episodeId: string) {
 		requestClose();
+		const { canonicalHashId, findStoryHeading, requestStoryJump, scrollToStoryHeading, stripStoryHash } =
+			await import('$lib/reading.svelte');
 		stripStoryHash();
 		const home = resolve('/read');
 		const onStory = page.url.pathname === home;

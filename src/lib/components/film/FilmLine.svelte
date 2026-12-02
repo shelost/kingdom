@@ -3,7 +3,7 @@
 	import { progress, smooth } from '$lib/film/timeline';
 	import type { Cue } from '$lib/film/timeline';
 	import { byId, colorOf } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { cue, time, year }: { cue: Cue | null; time: number; year: number } = $props();
 

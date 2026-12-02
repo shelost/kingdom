@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
@@ -21,7 +21,9 @@
 
 	const SORTS: { id: GallerySort; en: string; ko: string; icon: string }[] = [
 		{ id: 'category', en: 'Category', ko: '종류별', icon: 'category' },
-		{ id: 'nation', en: 'Nation', ko: '나라별', icon: 'flag' }
+		{ id: 'nation', en: 'Nation', ko: '나라별', icon: 'flag' },
+		{ id: 'kind', en: 'Relics', ko: '유일품·일반', icon: 'verified' },
+		{ id: 'gender', en: 'Gender', ko: '성별', icon: 'wc' }
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
@@ -64,6 +66,12 @@
 		'row-2': 'counter_3',
 		'row-3': 'counter_4',
 		'row-4': 'counter_5',
+		'row-5': 'counter_6',
+		'row-6': 'counter_7',
+		'row-7': 'counter_8',
+		'row-8': 'counter_9',
+		'row-9': 'filter_9_plus',
+		'row-10': 'filter_9_plus',
 		island: 'landscape',
 		landing: 'anchor',
 		gate: 'door_front',
@@ -139,11 +147,17 @@
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
 	let sort = $state<GallerySort>('category');
+	/** Only the one-of-a-kind pieces stand: the named people of the dress hall, the single relics of the crown hall. */
+	let only = $state(false);
+	/** The sorts the open hall offers: a hall of dress adds one by gender. */
+	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
 	/** The panel keeps its last exhibit while it slides shut, so the words never blank mid-move. */
 	let shown = $state.raw<GalleryItem | null>(null);
 	/** Bumped when the camera pill already chosen is clicked again, so the camera flies back to it. */
 	let refocus = $state(0);
+	/** An exhibit named in the link, picked once its hall is built. */
+	let linkedItem: string | null = null;
 	/** Phones get the exhibit panel as a bottom sheet. */
 	let narrow = $state(false);
 	let viewW = $state(0);
@@ -164,8 +178,17 @@
 	/** A hall of exhibits rather than a ground: known from the site itself, so its controls are there before it is built. */
 	let gallery = $derived(showGrounds && current.flag === 'gallery');
 	/** The exhibits in the order the hall is walked under the current sort. */
-	let walk = $derived([...items].sort((a, b) => a.rank[sort] - b.rank[sort]));
+	let walk = $derived(items.filter((x) => !only || x.unique).sort((a, b) => a.rank[sort] - b.rank[sort]));
+	/** The hall's word for its one-of-a-kind pieces, for the filter. */
+	let uniqueMark = $derived(items.find((x) => x.unique)?.mark ?? null);
 	let shownAt = $derived(shown ? walk.findIndex((x) => x.id === shown?.id) : -1);
+	/** The third sort sets the one-of-a-kind pieces apart; each hall has its own word for them (relics, characters). */
+	let sorts = $derived.by(() => {
+		const mark = items.find((x) => x.unique)?.mark;
+		return SORTS.filter((s) => offered.includes(s.id)).map((s) => (s.id === 'kind' && mark ? { ...s, en: `${mark.en}s`, ko: `${mark.ko}·일반` } : s));
+	});
+	/** Others of the same nation, to walk to from the open exhibit. */
+	let kin = $derived(shown ? walk.filter((x) => x.nation.id === shown?.nation.id && x.id !== shown?.id).slice(0, 8) : []);
 	/** The part of the canvas the exhibit panel covers, so the picked piece is framed in what is left. */
 	let inset = $derived<StageInset>(
 		!viewW || !viewH ? { right: 0, bottom: 0 } : narrow ? { right: 0, bottom: (panelH + 8) / viewH } : { right: (panelW + 12) / viewW, bottom: 0 }
@@ -323,6 +346,7 @@
 			if (wanted.eras.some((e) => e.year === y)) year = y;
 			const framed = alias?.view ?? params.get('view');
 			if (framed) view = framed;
+			linkedItem = params.get('item');
 		}
 		const wantedScene = params.get('scene');
 		const linked = wantedScene ? scenesFor(site).find((s) => s.id === wantedScene) : null;
@@ -399,6 +423,7 @@
 					{labels}
 					{refocus}
 					{sort}
+					{only}
 					{selected}
 					{inset}
 					{cast}
@@ -407,8 +432,21 @@
 					onbuilt={(info) => {
 						views = info?.views ?? [];
 						items = info?.gallery?.items ?? [];
+						// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
+						const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
+						untrack(() => {
+							if (next.join() !== offered.join()) offered = next;
+							if (!next.includes(sort)) sort = 'category';
+						});
 						missing = !info;
-						if (selected && !items.some((x) => x.id === selected)) selected = null;
+						if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;
+						// a link to one exhibit (?item=) brings it forward once the hall stands
+						const linked = linkedItem && info?.gallery?.items.find((x) => x.id === linkedItem);
+						if (linked) {
+							linkedItem = null;
+							selected = linked.id;
+							shown = linked;
+						}
 						if (playing) preferGroundCamera();
 					}}
 					onapi={(a) => (api = a)}
@@ -432,13 +470,34 @@
 					{/if}
 					{#if gallery}
 						<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
-							{#each SORTS as s (s.id)}
+							{#each sorts as s (s.id)}
 								<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => (sort = s.id)}>
 									<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>
 									<span class="lbl">{s.en}</span>
 								</button>
 							{/each}
 						</div>
+						{#if uniqueMark}
+							<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
+								<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
+									<span class="material-symbols-outlined" aria-hidden="true">apps</span>
+									<span class="lbl">All</span>
+								</button>
+								<button
+									type="button"
+									class={{ on: only }}
+									aria-pressed={only}
+									title={`Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
+									onclick={() => {
+										only = true;
+										if (shown && !shown.unique) choose(null);
+									}}
+								>
+									<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
+									<span class="lbl">{uniqueMark.en}s only</span>
+								</button>
+							</div>
+						{/if}
 					{/if}
 					{#if scenes.length}
 						<div class="look" bind:this={simEl}>
@@ -544,6 +603,12 @@
 							{/each}
 						</div>
 
+						{#if site === 'moon'}
+							<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Chunchu · 걸어서 보기">
+								<span class="material-symbols-outlined" aria-hidden="true">directions_walk</span>
+								<span class="lbl">Walk</span>
+							</a>
+						{/if}
 						<button type="button" class="pill round" onclick={saveStill} disabled={busy || missing} aria-label="Save still" title="Save still">
 							<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
 						</button>
@@ -584,7 +649,12 @@
 						</header>
 						{#key shown.id}
 							<div class="sheet">
-								<p class="kind">{shown.category.en} · {shown.category.ko}</p>
+								<p class="kind">
+									<span class={['mark', shown.unique ? 'relic' : 'type']} title={shown.unique ? 'One of a kind' : 'A kind of thing many people wore or carried'}>
+										{shown.mark.seal ?? ''} {shown.mark.en} · {shown.mark.ko}
+									</span>
+									{shown.category.en} · {shown.category.ko}
+								</p>
 								<h2>{shown.ko}<span>{shown.en}</span></h2>
 								<dl>
 									<dt>Date</dt>
@@ -597,8 +667,47 @@
 									<dd>{statusOf(shown)}</dd>
 								</dl>
 								<p class="note">{shown.note}</p>
+								{#if shown.look?.length}
+									<section class="more">
+										<h3>Look for <span>눈여겨볼 곳</span></h3>
+										<ul>
+											{#each shown.look as line (line)}
+												<li>{line}</li>
+											{/each}
+										</ul>
+									</section>
+								{/if}
+								{#if shown.story}
+									<section class="more">
+										<h3>In the chronicle <span>이야기 속에서</span></h3>
+										<p>{shown.story}</p>
+									</section>
+								{/if}
 								{#if shown.board}
-									<div class="board"><img src={shown.board} alt="Reference for {shown.en}" loading="lazy" decoding="async" /></div>
+									<figure class="board">
+										<img src={shown.board} alt="Reference for {shown.en}" loading="lazy" decoding="async" />
+										<figcaption>Reference · 참고 자료</figcaption>
+									</figure>
+								{/if}
+								{#if shown.wears?.length}
+									<section class="more">
+										<h3>Same models as the relic hall <span>유물관과 같은 모형</span></h3>
+										<div class="kin">
+											{#each shown.wears as piece (piece.id)}
+												<a href={`/stage?site=${piece.site}&item=${piece.id}`} data-sveltekit-reload title={piece.en}>{piece.ko}</a>
+											{/each}
+										</div>
+									</section>
+								{/if}
+								{#if kin.length}
+									<section class="more">
+										<h3>Also from {shown.nation.en} <span>{shown.nation.ko}</span></h3>
+										<div class="kin">
+											{#each kin as k (k.id)}
+												<button type="button" onclick={() => choose(k.id)} title={k.en}>{k.ko}</button>
+											{/each}
+										</div>
+									</section>
 								{/if}
 							</div>
 						{/key}
@@ -866,6 +975,11 @@
 		pointer-events: auto;
 	}
 
+	.pick.walk-link {
+		text-decoration: none;
+		padding-right: 0.8rem;
+	}
+
 	.pick {
 		gap: 0.35rem;
 		padding: 0 0.6rem 0 0.75rem;
@@ -992,7 +1106,7 @@
 	}
 
 	.view {
-		--exhibit-w: min(23rem, 44%);
+		--exhibit-w: min(26rem, 46%);
 	}
 
 	.exhibit {
@@ -1074,6 +1188,22 @@
 			padding: 0.2rem 1rem 0.9rem;
 			animation: exhibit-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 		}
+		& .mark {
+			display: inline-block;
+			margin-right: 0.5em;
+			padding: 0.12em 0.55em;
+			border-radius: 3px;
+			font-weight: 600;
+			letter-spacing: 0.02em;
+			&.relic {
+				background: #b3261a;
+				color: #f8e6c4;
+			}
+			&.type {
+				border: 1px solid currentColor;
+				opacity: 0.75;
+			}
+		}
 		& .kind {
 			margin: 0;
 			font-size: 0.68rem;
@@ -1120,19 +1250,84 @@
 			font-size: 0.92rem;
 			line-height: 1.55;
 		}
+		& .more {
+			margin-top: 0.95rem;
+			padding-top: 0.75rem;
+			border-top: 1px solid rgb(0 0 0 / 0.09);
+			& h3 {
+				margin: 0 0 0.4rem;
+				font-size: 0.68rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--glass-dim);
+				& span {
+					margin-left: 0.4em;
+					font-weight: 500;
+					letter-spacing: 0;
+					opacity: 0.8;
+				}
+			}
+			& ul {
+				margin: 0;
+				padding-left: 1.05rem;
+				font-size: 0.82rem;
+				line-height: 1.45;
+			}
+			& li + li {
+				margin-top: 0.22rem;
+			}
+			& p {
+				margin: 0;
+				font-family: var(--serif);
+				font-size: 0.88rem;
+				line-height: 1.5;
+			}
+		}
+		& .kin {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.35rem;
+			& button {
+				width: auto;
+				height: auto;
+				padding: 0.28rem 0.62rem;
+				border-radius: 999px;
+				font-size: 0.74rem;
+				font-weight: 500;
+			}
+			& a {
+				padding: 0.28rem 0.62rem;
+				border-radius: 999px;
+				font-size: 0.74rem;
+				font-weight: 500;
+				color: inherit;
+				text-decoration: none;
+				border: 1px solid rgb(0 0 0 / 0.22);
+				&:hover {
+					background: rgb(0 0 0 / 0.07);
+				}
+			}
+		}
 		& .board {
-			/* the box is sized before the picture arrives, so the text above never jumps */
-			aspect-ratio: 4 / 3;
-			margin-top: 0.9rem;
+			margin: 0.95rem 0 0;
 			border-radius: 12px;
 			overflow: hidden;
 			background: #16161a;
 			& img {
+				display: block;
+				/* the box is sized before the picture arrives, so the text above never jumps */
+				aspect-ratio: 4 / 3;
 				width: 100%;
-				height: 100%;
 				object-fit: contain;
 				border-radius: 0;
 				background: transparent;
+			}
+			& figcaption {
+				padding: 0.3rem 0.6rem 0.4rem;
+				font-size: 0.66rem;
+				letter-spacing: 0.04em;
+				color: rgb(255 255 255 / 0.6);
 			}
 		}
 		& footer {

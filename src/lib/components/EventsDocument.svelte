@@ -17,7 +17,7 @@
 		type SideId
 	} from '$lib/events';
 	import { avatarOf, byId, nameOf } from '$lib/people';
-	import { EP_QUERY, reading } from '$lib/reading.svelte';
+	import { EP_QUERY, reading } from '$lib/readingState.svelte';
 	import { episodeQueryForTitle } from '$lib/lifeArcView';
 
 	let {

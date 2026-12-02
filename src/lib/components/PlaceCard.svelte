@@ -4,7 +4,7 @@
 	import { KINGDOMS, linkPeople } from '$lib/people';
 	import { NATIVE_NAMES } from '$lib/names';
 	import { PLACE_TYPE_LABEL, nationName, placeType, type PlaceType } from '$lib/cardTheme';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { onceInView } from '$lib/inView';
 	import { openProfile } from '$lib/profiles.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';

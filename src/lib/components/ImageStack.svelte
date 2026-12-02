@@ -5,7 +5,7 @@
 	import { liveDisplayArt, liveScriptFrames } from '$lib/stillEditUi.svelte';
 	import { storyImg } from '$lib/img';
 	import { reveal } from '$lib/reveal';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { editUi, filterVisibleCues } from '$lib/editUi.svelte';
 	import { hasRealImage, isBrokenArt, markBrokenArt } from '$lib/storyImages';

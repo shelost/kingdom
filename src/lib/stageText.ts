@@ -12,7 +12,7 @@
  * component update when `reading` moves.
  */
 
-import { reading } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 
 /** Space-joined paragraph — not one block per source line. */
 function paragraph(lines: readonly string[]): string {

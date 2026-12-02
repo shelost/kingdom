@@ -10,7 +10,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { MOMAL_HINTS, MOMAL_PATH, leaveMomalPage, openMomalPage } from '$lib/momal';
 	import MomalMark from '$lib/components/MomalMark.svelte';
 	import MomalAurora from '$lib/components/MomalAurora.svelte';

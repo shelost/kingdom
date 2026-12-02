@@ -16,7 +16,7 @@
 	} from '../../OrgChart.svelte';
 	import { byId, avatarOf, colorOf, isPlaceholderArt, type OrgChartNode } from '$lib/people';
 	import { storyImg } from '$lib/img';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { nodes = [], onOpen }: { nodes?: OrgChartNode[]; onOpen?: (id: string) => void } = $props();
 

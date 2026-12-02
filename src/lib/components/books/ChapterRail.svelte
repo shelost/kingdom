@@ -19,7 +19,7 @@
 	} from '$lib/episodeKinds';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
 	import { libraryUi, setLibraryDetails, setLibraryThumbs, setLibraryType } from '$lib/libraryUi.svelte';
-	import { EP_QUERY, reading } from '$lib/reading.svelte';
+	import { EP_QUERY, reading } from '$lib/readingState.svelte';
 	import { volumeCover } from '$lib/posters.svelte';
 	import { episodeThumbnail } from '$lib/thumbnail.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';

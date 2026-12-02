@@ -6,14 +6,13 @@
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
-	import ImageMenu from '$lib/components/ImageMenu.svelte';
 	import Momal from '$lib/components/Momal.svelte';
 	import MobileTabBar from '$lib/components/MobileTabBar.svelte';
 	import SiteChrome from '$lib/components/SiteChrome.svelte';
 	import SiteNav from '$lib/components/SiteNav.svelte';
 	import { applyNsfwFromUrl, NSFW_QUERY, nsfwQueryOn } from '$lib/nsfwUi.svelte';
-	import { applyEditFromUrl, EDIT_QUERY, editQueryOn } from '$lib/editUi.svelte';
-	import { applyReadingFromUrl, bindLangSync, EP_QUERY, loadLang, VIEW_QUERY, reading } from '$lib/reading.svelte';
+	import { applyEditFromUrl, EDIT_QUERY, editQueryOn, editUi } from '$lib/editUi.svelte';
+	import { bindLangSync, EP_QUERY, loadLang, VIEW_QUERY, reading } from '$lib/readingState.svelte';
 	import { loadAnimated } from '$lib/motionUi.svelte';
 
 	let { children } = $props();
@@ -22,19 +21,22 @@
 	onMount(() => {
 		loadLang();
 		loadAnimated();
-		const idleId =
-			typeof window.requestIdleCallback === 'function'
-				? window.requestIdleCallback(() => {
-						void import('$lib/preloadBooks').then((m) => m.preloadBooks());
-					})
-				: window.setTimeout(() => {
-						void import('$lib/preloadBooks').then((m) => m.preloadBooks());
-					}, 1);
+		/* The 3D shelf (three.js, every cover, the story behind them) is heavy. Warm it
+		   when the reader reaches for a link to it, not on every page they open. */
+		const books = resolve('/books');
+		const warm = (e: Event) => {
+			const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+			if (!a || new URL(a.href, location.href).pathname !== books) return;
+			stopWarm();
+			void import('$lib/preloadBooks').then((m) => m.preloadBooks());
+		};
+		const events = ['pointerover', 'focusin', 'touchstart'] as const;
+		const stopWarm = () => events.forEach((t) => document.removeEventListener(t, warm));
+		events.forEach((t) => document.addEventListener(t, warm, { passive: true }));
 		const unbind = bindLangSync();
 		return () => {
 			unbind();
-			if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
-			else clearTimeout(idleId);
+			stopWarm();
 		};
 	});
 
@@ -55,7 +57,9 @@
 		untrack(() => {
 			applyNsfwFromUrl(url);
 			applyEditFromUrl(url);
-			applyReadingFromUrl(url);
+			/* Only the chronicle reads `?ep` / `?view`; its reader module loads with it. */
+			if (url.searchParams.has(EP_QUERY) || url.searchParams.has(VIEW_QUERY))
+				void import('$lib/reading.svelte').then((m) => m.applyReadingFromUrl(url));
 		});
 	});
 
@@ -128,6 +132,11 @@
 {#if !bare}
 	<MobileTabBar />
 	<ImageLightbox />
-	<ImageMenu />
+	{#if editUi.enabled}
+		<!-- Edit mode is a dev tool; its menu (and the story it edits) loads only with ?edit=true. -->
+		{#await import('$lib/components/ImageMenu.svelte') then { default: ImageMenu }}
+			<ImageMenu />
+		{/await}
+	{/if}
 	<Momal />
 {/if}

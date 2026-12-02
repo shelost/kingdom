@@ -3,7 +3,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import PersonLayer from '$lib/components/PersonLayer.svelte';
 	import WivesTable from '$lib/components/WivesTable.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let ko = $derived(reading.lang === 'ko');
 </script>

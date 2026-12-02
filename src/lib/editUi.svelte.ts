@@ -6,10 +6,8 @@
 import { browser } from '$app/environment';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { resolve } from '$app/paths';
-import { chapters } from '$lib/story';
-import { rememberReadingScroll } from '$lib/reading.svelte';
+import { rememberReadingScroll } from '$lib/readingState.svelte';
 import type { GalleryDeleteItem, GalleryDeleteResponse } from '$lib/galleryDelete';
-import { ensureStars, isStarred } from '$lib/imageStarsUi.svelte';
 
 export const EDIT_QUERY = 'edit';
 
@@ -50,9 +48,12 @@ export function filterVisibleCues<T extends { id: string; hidden?: boolean }>(it
 	return kept.length === items.length ? items : kept;
 }
 
-function markCueRemoved(slotId: string) {
+/* Edit mode is a dev tool: the story and the stars load only when it acts,
+   so every page's layout can import this module without them. */
+async function markCueRemoved(slotId: string) {
 	editUi.removedCueIds.add(slotId);
 	/* Best-effort mutate imported story so any non-filtered readers drop the slot. */
+	const { chapters } = await import('$lib/story');
 	for (const ch of chapters) {
 		for (const entry of ch.entries ?? []) {
 			const images = entry.images;
@@ -121,6 +122,7 @@ export type GalleryDeleteResult =
  * Marks what the server confirmed as removed for this session.
  */
 export async function deleteGalleryItems(items: GalleryDeleteItem[]): Promise<GalleryDeleteResult> {
+	const { ensureStars, isStarred } = await import('$lib/imageStarsUi.svelte');
 	await ensureStars();
 	const locked = items.filter((item) => isStarred(item.kind === 'cue' ? item.slotId : item.id));
 	if (locked.length) {
@@ -134,7 +136,7 @@ export async function deleteGalleryItems(items: GalleryDeleteItem[]): Promise<Ga
 	);
 	if (!result.ok) return result;
 	for (const item of result.data.deleted) {
-		if (item.kind === 'cue') markCueRemoved(item.slotId);
+		if (item.kind === 'cue') await markCueRemoved(item.slotId);
 		else editUi.removedOrphanIds.add(item.id);
 	}
 	return { ok: true, deleted: result.data.deleted };

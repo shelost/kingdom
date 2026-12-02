@@ -1,0 +1,8 @@
+---
+description: Project vision — what King for All is for. Read AGENTS.md at the repo root.
+alwaysApply: true
+---
+
+# Vision
+
+Read `AGENTS.md` at the repository root before any work. It holds the project's purpose, the goals every change serves, the inspirations for each aspect, and the rules every agent keeps. The other rules in this folder carry it out.

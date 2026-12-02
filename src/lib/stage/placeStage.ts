@@ -76,6 +76,7 @@ const MYTH_SPOT = {
 
 function anchorOf(site: StageSite, layout: CosmosLayout = 'circles'): StageAnchor | null {
 	if (site.id === 'crowns') return { site, x: -40, y: 980, where: 'sheet' };
+	if (site.id === 'attire') return { site, x: 110, y: 980, where: 'sheet' };
 	// a figure has no ground of its own: its pin stands beside the hall of relics
 	if (site.group === 'cast') return { site, x: 60, y: 980, where: 'sheet' };
 	if (site.id === 'skypalace') {

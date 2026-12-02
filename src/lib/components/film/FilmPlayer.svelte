@@ -20,7 +20,7 @@
 	import type { StageShow } from '$lib/film/present';
 	import type { Film } from '$lib/film/types';
 	import type { Entry } from '$lib/story';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	/** An episode to draft a film from, or a film already cut. */
 	let { entry, film: cut, onclose }: { entry?: Entry; film?: Film; onclose: () => void } = $props();

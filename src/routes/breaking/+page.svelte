@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
-	import { plateTab, reading } from '$lib/reading.svelte';
+	import { plateTab, reading } from '$lib/readingState.svelte';
 	import {
 		BONDS,
 		AXIS,

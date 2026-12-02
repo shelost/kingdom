@@ -15,7 +15,7 @@
  * Pass `false` to skip the effect on that node.
  */
 
-import { reading } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 
 type Item = { show: () => void };
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import {
 		PLACES,
 		MAP_MARKERS,

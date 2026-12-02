@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { dialogueUi } from '$lib/dialogueUi.svelte';
 	import { sayOf, type Say } from '$lib/comicSay';
 	import { hash } from '$lib/tweet';

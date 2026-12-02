@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	/**
 	 * A battle broken as cable news: the red BREAKING slate, a LIVE light, the

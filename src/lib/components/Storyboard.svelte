@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { storyImg } from '$lib/img';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { storyboardOf, type BoardPanel, type ScriptLine } from '$lib/screenplay';
 	import type { Entry } from '$lib/story';
 

@@ -8,7 +8,7 @@ import { filterVisibleCues } from '$lib/editUi.svelte';
 import { byId, koreanOf, nameOf } from '$lib/people';
 import { unnamedKo } from '$lib/unnamedKo';
 import { PLACES } from '$lib/places';
-import type { Lang } from '$lib/reading.svelte';
+import type { Lang } from '$lib/readingState.svelte';
 import { plainText } from '$lib/speech';
 import type { Block, Entry, ImageSlot } from '$lib/story';
 

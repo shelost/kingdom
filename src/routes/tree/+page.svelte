@@ -5,7 +5,7 @@
 	import { resolve } from '$app/paths';
 	import SillaRoyal from '$lib/components/diagrams/SillaRoyal.svelte';
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { SPINES, type Arrange } from '$lib/treeLayout';
 
 	const ko = $derived(reading.lang === 'ko');

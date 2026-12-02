@@ -37,7 +37,7 @@
 	} from '$lib/wiki';
 	import Lifespan from '$lib/components/Lifespan.svelte';
 	import { profiles, openProfile, closeProfile } from '$lib/profiles.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { ui } from '$lib/uiLang';
 	import { resolve } from '$app/paths';
 	import { storyImg } from '$lib/img';

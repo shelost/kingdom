@@ -4,7 +4,7 @@
  * (shared module state must not follow a request).
  */
 import { browser } from '$app/environment';
-import { clearUtterance } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 import type { Block, Entry } from '$lib/story';
 
 export const NSFW_QUERY = 'nsfw';
@@ -103,5 +103,6 @@ export function setShowIntimate(on: boolean) {
 	if (!browser) return;
 	/* The stage plate holds the last line until the reader scrolls again — drop
 	   it, so a line this toggle just removed cannot stay on stage. */
-	if (!on) clearUtterance();
+	if (!on && (reading.speaker || document.querySelector('.is-speaking')))
+		void import('$lib/reading.svelte').then((m) => m.clearUtterance());
 }

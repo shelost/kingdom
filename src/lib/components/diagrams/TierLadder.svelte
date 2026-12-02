@@ -63,7 +63,7 @@
 	 * splits into rungs with faces on their treads (TierScene). Flat: the rungs as a stacked
 	 * ladder under a Bone Rank crumb, the `lit` rung gold, the King's rung crowned.
 	 */
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import type { DiagramProps } from './registry';
 	import { byId, avatarOf, nameOf } from '$lib/people';
 	import { LAYERS } from './BoneRank.svelte';

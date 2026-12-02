@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Block } from '$lib/story';
-	import { reading, plateTab } from '$lib/reading.svelte';
+	import { reading, plateTab } from '$lib/readingState.svelte';
 	import { byId, avatarOf, titleOf, colorOf, isMonarch, stageById, resolveStage, regnalOf } from '$lib/people';
 	import { domainMarkOf } from '$lib/wiki';
 	import { dialogueUi } from '$lib/dialogueUi.svelte';

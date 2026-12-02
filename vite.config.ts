@@ -28,6 +28,8 @@ export default defineConfig({
 	server: {
 		watch: {
 			ignored: [
+			// agent worktrees: a tsconfig rewritten in one of them forces a full reload here
+			'**/.claude/**',
 			'**/src/lib/data/image-grades.json',
 			'**/src/lib/data/image-prompt-house.json',
 			'**/scripts/.cache/skip-chronicle-hmr'

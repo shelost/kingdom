@@ -1,7 +1,7 @@
 <script lang="ts">
 	/** Momal's input: grows with the text, Enter sends, Shift+Enter breaks the line, Stop while he answers. */
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let {
 		id,

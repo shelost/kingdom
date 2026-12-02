@@ -4,7 +4,7 @@
 	import type { LifeArcStep } from '$lib/lifeArcs';
 	import { episodeQueryForTitle, stillsForArc } from '$lib/lifeArcView';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
-	import { EP_QUERY, reading } from '$lib/reading.svelte';
+	import { EP_QUERY, reading } from '$lib/readingState.svelte';
 	import { storyImg } from '$lib/img';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import type { WikiScene } from '$lib/wikiScenes';

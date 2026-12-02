@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** How two people are related on our tree: the common ancestor, and the line down to each. */
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { MOMAL_LAYERS } from '$lib/momal';
 	import MomalPerson from '$lib/components/MomalPerson.svelte';

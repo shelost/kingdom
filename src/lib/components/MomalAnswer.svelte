@@ -3,14 +3,16 @@
 	import { untrack } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { askMarkdown } from '$lib/askMarkdown';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { MOMAL_LAYERS } from '$lib/momal';
 	import { parseMomal } from '$lib/momalTypes';
 	import type { AskMsg } from '$lib/storyAsk.svelte';
 	import MomalThinking from '$lib/components/MomalThinking.svelte';
-	import MomalWidget from '$lib/components/MomalWidget.svelte';
+	/* The widgets draw from the whole cast and story; they load with the first answer
+	   that has one, not with the Momal button every page carries. */
+	const widgetModule = () => import('$lib/components/MomalWidget.svelte');
 
 	let {
 		m,
@@ -61,10 +63,14 @@
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -- askMarkdown escapes the model text -->
 						{@html askMarkdown(seg.text)}
 					</div>
-				{:else if seg.kind === 'widget'}
-					<MomalWidget widget={seg.widget} />
 				{:else}
-					<MomalWidget pending={seg.type ?? ''} />
+					{#await widgetModule() then { default: MomalWidget }}
+						{#if seg.kind === 'widget'}
+							<MomalWidget widget={seg.widget} />
+						{:else}
+							<MomalWidget pending={seg.type ?? ''} />
+						{/if}
+					{/await}
 				{/if}
 			{/each}
 		</div>

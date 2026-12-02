@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { episodeQueryForTitle } from '$lib/lifeArcView';
-	import { EP_QUERY } from '$lib/reading.svelte';
+	import { EP_QUERY } from '$lib/readingState.svelte';
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
 
 	const read = resolve('/read');

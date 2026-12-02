@@ -1,6 +1,6 @@
 <script lang="ts">
 	import StoryOutline from '$lib/components/StoryOutline.svelte';
-	import { plateTab } from '$lib/reading.svelte';
+	import { plateTab } from '$lib/readingState.svelte';
 
 	let { data } = $props();
 </script>
