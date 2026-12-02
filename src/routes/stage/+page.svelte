@@ -514,6 +514,12 @@
 							{/each}
 						</div>
 
+						{#if site === 'moon'}
+							<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Chunchu · 걸어서 보기">
+								<span class="material-symbols-outlined" aria-hidden="true">directions_walk</span>
+								<span class="lbl">Walk</span>
+							</a>
+						{/if}
 						<button type="button" class="pill round" onclick={saveStill} disabled={busy || missing} aria-label="Save still" title="Save still">
 							<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
 						</button>
@@ -834,6 +840,11 @@
 	.look {
 		position: relative;
 		pointer-events: auto;
+	}
+
+	.pick.walk-link {
+		text-decoration: none;
+		padding-right: 0.8rem;
 	}
 
 	.pick {

@@ -125,19 +125,19 @@ export const STAGE_SITES: StageSite[] = [
 		en: 'Moon Palace',
 		ko: '월성',
 		place: 'Wolseong, Gyeongju — crescent earthen palace-fortress',
-		years: 'Court from the 5th century; halls named through Unified Silla',
+		years: 'Wall of the 4th–5th century; halls named through Unified Silla',
 		refs: [
 			{ src: '/pl_moon_palace.png', caption: 'Chronicle board — moonlit court' },
-			{ src: '/pl_wolji.png', caption: 'Wolji / Donggung, east of the crescent' },
+			{ src: '/pl_wolji.png', caption: 'Wolji, east of the crescent' },
 			{ src: '/pl_radiance_fortress.png', caption: 'Radiance Fortress (Myeonghwalseong) on the hill east of the city' },
 			{ src: '/pl_ghost_bridge.png', caption: 'The Ghost Bridge (귀교) west of the crescent' }
 		],
 		facts: [
 			'The crescent is real: an earthen rampart, longer east–west than north–south, south wall against the bend of the Southern Stream (Namcheon, 남천). The stream is the natural moat. North, west, and east had dug moats.',
-			'Samguk Sagi gives the wall to Pasa in 101. Excavation (west wall, west gate) reads a 5th-century embankment, rebuilt in the 6th. Soji moves the court inside in 488. The year 101 is the annals’ claim, not the first soil the spade finds.',
-			'Outside the north wall, five pond-moats run west to east (1호 to 5호). After those were filled, a stone-lined moat was built along the east wall and the east end of the north wall. The 1979 dig of the east gate found one bay across the front and two bays deep, with that stone moat outside.',
-			'Jowonjeon is the main hall from Queen Jindeok’s 5th year (651), named in the manner of a Tang audience hall. Gangmujeon (677) and Sungnyejeon (698) are also in the middle-period notices. Their stones are not yet pinned to a published room plan, so the model places them as walled courts inside the surveyed rampart and marks them “placed”.',
-			'Munmu, 674: a pond and hills inside the palace. 679: the East Palace beside Wolji (Anapji), three islands, Imhaejeon on the bank. Tiles from the pond carry 679 and 680. That water sits east of the crescent, not inside it.',
+			'Samguk Sagi gives the wall to Pasa in 101. Excavation of the west wall (reported 2021) dates the start of building to the middle of the 4th century and the finish to the early 5th, some 250 years after the annals’ date. Under its base lay people given to the wall: a pair found in 2017 and a woman of about twenty in 2021. Soji moves the court inside in 488.',
+			'Outside the north wall a chain of dug pond-moats was in use from the 4th to the 7th century; their mud held wooden tablets, clay figurines, two wooden shields and a model boat. The stone-lined moats came in the 8th century, after unification. The 1979 dig of the east gate found one bay across the front and two bays deep, with that stone moat outside.',
+			'Jowonjeon is the main hall from Queen Jindeok’s 5th year (651), named in the manner of a Tang audience hall. Gangmujeon (677) and Sungnyejeon (698) are also in the middle-period notices. Their stones are not found. The dig in the middle of the crescent uncovered seventeen Unified Silla office buildings and more than fifty inkstones, but no audience hall, so the model places the named halls as walled courts inside the surveyed rampart and marks them “placed”.',
+			'Munmu, 674: a pond and hills inside the palace. 679: the East Palace by Wolji (Anapji), three islands, Imhaejeon on the bank. Tiles from the pond carry 679 and 680. That water sits east of the crescent, not inside it. In 2025 the heritage service announced that the crown prince’s palace proper lies east of the pond; the halls on the west bank, long shown as Donggung, are now read as the king’s own.',
 			'Woljeonggyo and Iljeonggyo cross Namcheon in Gyeongdeok’s reign (760) — later than the wall. The Joseon ice house on the modern park is not Silla and is left out.',
 			'Timber language: packed-earth yard, low stone stylobate, wooden columns, grey giwa. Not yellow-glazed roofs, not a Joseon palace copy. Early buildings here were post-in-ground and raised storehouses; foundation-stone halls spread from the 6th century.',
 			'Myeonghwalseong, the Radiance Fortress, rings the hill about 3.5 km east of the crescent: an earthen fort of 405, walled in stone in the 550s (a building stele of 551 was found on the wall). In 647 Bidam camps there and Yushin holds Wolseong across the field. The gate pavilion and torches follow the board.',
@@ -225,10 +225,10 @@ export const STAGE_SITES: StageSite[] = [
 		en: 'Daeya Fortress',
 		ko: '대야성',
 		place: 'Hapcheon — a stone ring on the hill above the Hwanggang',
-		years: 'Built 562; lost to Baekje 642',
+		years: 'Province seat from 565; lost to Baekje 642',
 		refs: [{ src: '/pl_daeya_fortress.png', caption: 'Chronicle board — the south gate' }],
 		facts: [
-			'Silla walls the hill at Hapcheon in 562, after Daegaya falls, and makes it the western door of the kingdom.',
+			'Daegaya falls in 562. In 565 the annals have Silla set up Daeya province at Hapcheon, and the walled hill becomes the western door of the kingdom.',
 			'In the eighth month of 642 Baekje’s general Yunchung lays siege. Inside, the clerk Geomil, whose wife the commander Kim Pumseok had taken, burns the granary. The fortress opens; Pumseok and his wife Gotaso, Kim Chunchu’s daughter, die.',
 			'The ring here follows the hilltop contour. The south gate is the board’s: an ochre dressed-stone block with one round arch, blue leaves and a single-storey pavilion, with Silla’s blue banners along the wall. The halls inside are placed.'
 		],

@@ -1,10 +1,18 @@
 import * as THREE from 'three';
+import { WOLSEONG_PLAN } from '../data/wolseong-plan';
+import { COURTS, KITCHEN, NAMED_OFFICES, grounds, officeHalls, hallsOf, placed, wallRuns, wallSection, type Placed, type Plot } from '../../walk/layout';
+import { spine as walkSpine } from '../../walk/land';
+import { sharedHall } from './shared';
+import { buildFlora, wind, type Tree } from '../../walk/flora';
+import type { Mats } from '../../walk/mats';
 import planJson from '../data/wolseong.json';
 import { reach } from './life';
 import { Folk } from './people';
 import { Fleet } from './boats';
 import { Region, rng, fbm, noise, smoothstep, distanceToPath, chaikin, resample, frames, nearestOnPath, blob, boundsOf, centroid, type P2, type Bounds } from './geo';
 import {
+	facing,
+	type Mat,
 	Builder,
 	palette,
 	at,
@@ -370,16 +378,8 @@ function city(g: ReturnType<typeof makeGround>, town: Town, forest: Forest): voi
 
 type Slot = { id: string; x: number; z: number; w: number; d: number };
 
-const SLOTS: Slot[] = [
-	{ id: 'jowon', x: 372, z: -16, w: 124, d: 112 },
-	{ id: 'naejeon', x: 262, z: -78, w: 84, d: 66 },
-	{ id: 'gangmu', x: 56, z: -104, w: 74, d: 84 },
-	{ id: 'sungnye', x: -300, z: 112, w: 66, d: 56 },
-	{ id: 'office1', x: -180, z: 36, w: 54, d: 36 },
-	{ id: 'office2', x: -58, z: -94, w: 48, d: 34 },
-	{ id: 'store', x: 458, z: -14, w: 30, d: 28 },
-	{ id: 'ongmun', x: -330, z: 176, w: 40, d: 28 }
-];
+/** Shared with the walk, so both show the same palace. */
+const SLOTS: Slot[] = WOLSEONG_PLAN;
 
 function fits(s: { x: number; z: number; w: number; d: number }, inset: number): boolean {
 	const pts: P2[] = [
@@ -411,32 +411,31 @@ function courtLevel(g: Ground, s: { x: number; z: number; w: number; d: number }
 
 const bays = (n: number, w: number, mid = w) => Array.from({ length: n }, (_, i) => (i === Math.floor(n / 2) ? mid : w));
 
-function officeCourt(b: Builder, g: Ground, s: Slot, tile: RoofTile, rand: () => number): void {
-	const { y, low } = courtLevel(g, s);
-	court(b, s.x, s.z, s.w, s.d, y, { plinth: low, tile, pave: rand() > 0.5 ? 'gravel' : 'paving' });
-	const chimi = tile !== 'thatch';
-	const mainBays = s.w > 50 ? bays(7, 3.2, 3.8) : bays(5, 3.2, 3.8);
-	hall(b, at(s.x, y, s.z - s.d / 2 + 10), {
-		bays: mainBays,
-		depth: s.d > 36 ? [3, 3.4, 3] : [3, 3.2],
-		colH: 3.7,
-		base: 0.9,
-		roof: { tile, chimi }
+/** A walled court raised from the layout the walk uses: the same wall line, gate gap and halls. */
+function sharedCourt(b: Builder, g: Ground, c: Plot, halls: Placed[], pave: Mat = 'gravel'): { y: number; ridge: number } {
+	const { y, low } = courtLevel(g, c);
+	const x0 = c.x - c.w / 2;
+	const x1 = c.x + c.w / 2;
+	const z0 = c.z - c.d / 2;
+	const z1 = c.z + c.d / 2;
+	for (const [p, q] of wallRuns(c)) {
+		const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+		if (len < 0.3) continue;
+		const m = at((p[0] + q[0]) / 2, y, (p[1] + q[1]) / 2, facing(Math.atan2(q[1] - p[1], q[0] - p[0])));
+		for (const w of wallSection()) box(b, w.mat, m, 0, w.y + w.h / 2, 0, len + w.over, w.h, w.t);
+	}
+	box(b, pave, at(c.x, y, c.z), 0, -0.2, 0, c.w - 0.8, 0.6, c.d - 0.8);
+	if (low < y - 0.05) {
+		const h = y - low + 0.6;
+		box(b, 'courses', at(c.x, low - 0.6, c.z), 0, h / 2, 0, c.w + 2.4, h, c.d + 2.4, { bevel: 0.25 });
+	}
+	let ridge = 0;
+	halls.forEach((h, i) => {
+		const r = sharedHall(b, h, y).ridge;
+		// the court's own hall is the second in its list, after the gate
+		if (i === 1 || halls.length === 1) ridge = r;
 	});
-	if (s.w > 38) {
-		for (const sx of rand() > 0.45 ? [1, -1] : [rand() > 0.5 ? 1 : -1]) {
-			hall(b, at(s.x + sx * (s.w / 2 - 6.5), y, s.z + 5, sx > 0 ? -Math.PI / 2 : Math.PI / 2), {
-				bays: bays(s.d > 36 ? 5 : 4, 3),
-				depth: [2.8, 2.6],
-				colH: 3.1,
-				base: 0.5,
-				roof: { kind: rand() > 0.5 ? 'hip' : 'hipgable', tile, h: 2.6, chimi: false }
-			});
-		}
-	}
-	if (s.d > 40 && rand() > 0.3) {
-		hall(b, at(s.x, y, s.z + s.d / 2 - 9), { bays: bays(3, 3), depth: [2.6, 2.6], colH: 3, base: 0.5, front: 'open', back: 'open', sides: 'wall', roof: { kind: 'hip', tile, h: 2.3 } });
-	}
+	return { y, ridge };
 }
 
 function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void {
@@ -457,33 +456,10 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		const nam = hall(b, at(s.x, y, s.z - 8), { bays: bays(7, 3.6, 4.2), depth: [3.4, 4, 3.4], colH: 4.6, base: 1, roof: { chimi: true } });
 		labels.push({ id: 'namdang', en: 'Namdang', ko: '남당', at: [s.x, y + nam.ridge + 3, s.z - 8], status: 'placed', note: 'Council hall of the early kings; site unknown', era: { to: 651 } });
 		b.setEra(651);
-		box(b, 'courses', at(s.x, low - 0.6, s.z), 0, (y - low + 0.6) / 2, 0, s.w + 8, y - low + 0.6, s.d + 8);
-		cloister(b, s.x, s.z, s.w, s.d, y, {
-			gate: { bays: [3.8, 4.6, 3.8], depth: [3.2, 3.2], colH: 4.4, twoStorey: true },
-			width: 5.4,
-			colH: 3.6,
-			northGate: true
-		});
-		const main = hall(b, at(s.x, y, s.z - s.d / 2 + 30), {
-			bays: [4.2, 4.2, 4.5, 4.5, 5.4, 4.5, 4.5, 4.2, 4.2],
-			depth: [4, 5, 5, 4],
-			colH: 6,
-			base: 2.2,
-			tiers: 2,
-			steps: ['s', 'e', 'w'],
-			roof: { chimi: true }
-		});
-		for (const sx of [1, -1]) {
-			hall(b, at(s.x + sx * 38, y, s.z + 14, sx > 0 ? -Math.PI / 2 : Math.PI / 2), {
-				bays: bays(7, 3.6),
-				depth: [3.4, 3.4],
-				colH: 4.2,
-				base: 0.9,
-				roof: { chimi: true }
-			});
-		}
+		const main = sharedCourt(b, g, COURTS[0], hallsOf('jowon-gate', 'jowonjeon', 'jowon-side-1', 'jowon-side1'));
+		const hallZ = placed('jowonjeon').z;
 		pavedCourt(b, s.x, s.z + 22, 56, 56, y, { axis: 4, ranks: 5, lanterns: true });
-		labels.push({ id: 'jowon', en: 'Jowonjeon', ko: '조원전', at: [s.x, y + main.ridge + 3, s.z - s.d / 2 + 30], status: 'placed', note: 'Main audience hall from 651; site not yet found', era: { from: 651 } });
+		labels.push({ id: 'jowon', en: 'Jowonjeon', ko: '조원전', at: [s.x, y + main.ridge + 3, hallZ], status: 'placed', note: 'Main audience hall from 651; site not yet found', era: { from: 651 } });
 		b.setEra();
 	}
 
@@ -492,10 +468,7 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		const s = slot('naejeon');
 		const { y, low } = courtLevel(g, s);
 		taken.add(s.x, s.z, s.w, s.d);
-		court(b, s.x, s.z, s.w, s.d, y, { plinth: low, pave: 'gravel' });
-		hall(b, at(s.x, y, s.z - s.d / 2 + 14), { bays: bays(7, 3.4, 3.8), depth: [3, 3.6, 3], colH: 4, base: 1.1, roof: { chimi: true } });
-		hall(b, at(s.x - 4, y, s.z + 12), { bays: bays(5, 3.2), depth: [3, 3], colH: 3.6, base: 0.8, front: 'windows' });
-		hall(b, at(s.x + s.w / 2 - 9, y, s.z + 6, -Math.PI / 2), { bays: bays(4, 3), depth: [2.8, 2.6], colH: 3.2, base: 0.6, roof: { kind: 'hip', h: 2.6 } });
+		sharedCourt(b, g, COURTS[1], hallsOf('inner-gate', 'naejeon', 'inner-side'));
 		labels.push({ id: 'naejeon', en: 'Inner palace', ko: '내전', at: [s.x, y + 16, s.z], status: 'placed' });
 	}
 
@@ -504,7 +477,8 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		const s = slot('gangmu');
 		taken.add(s.x, s.z, s.w, s.d);
 		b.setEra(undefined, 677);
-		officeCourt(b, g, { ...s, w: 56, d: 40 }, tile, rand);
+		// the scribes' office of the walk stands here until the hall is raised
+		sharedCourt(b, g, COURTS[2], hallsOf('scribes-gate', 'scribes'));
 		b.setEra(677);
 		const { y, low } = courtLevel(g, s);
 		court(b, s.x, s.z, s.w, s.d, y, { plinth: low, pave: 'gravel', gateBays: [3, 3.8, 3] });
@@ -519,7 +493,7 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		const s = slot('sungnye');
 		taken.add(s.x, s.z, s.w, s.d);
 		b.setEra(undefined, 698);
-		officeCourt(b, g, s, tile, rand);
+		sharedCourt(b, g, NAMED_OFFICES[2], officeHalls(NAMED_OFFICES[2], 2));
 		b.setEra(698);
 		const { y, low } = courtLevel(g, s);
 		court(b, s.x, s.z, s.w, s.d, y, { plinth: low, pave: 'paving', gateBays: [3, 3.8, 3] });
@@ -529,10 +503,15 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		b.setEra();
 	}
 
-	for (const id of ['office1', 'office2']) {
-		const s = slot(id);
-		taken.add(s.x, s.z, s.w, s.d);
-		officeCourt(b, g, s, tile, rand);
+	NAMED_OFFICES.slice(0, 2).forEach((c, i) => {
+		taken.add(c.x, c.z, c.w, c.d);
+		sharedCourt(b, g, c, officeHalls(c, i), i ? 'paving' : 'gravel');
+	});
+
+	// the kitchen yard
+	{
+		taken.add(KITCHEN.x, KITCHEN.z, KITCHEN.w, KITCHEN.d);
+		sharedHall(b, placed('kitchen'), courtLevel(g, KITCHEN).y);
 	}
 
 	// Cheonjongo, the treasury storehouse (recorded 682)
@@ -540,16 +519,7 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		const s = slot('store');
 		taken.add(s.x, s.z, s.w, s.d);
 		const { y, low } = courtLevel(g, s);
-		court(b, s.x, s.z, s.w, s.d, y, { plinth: low, pave: 'gravel', gate: 'w', gateBays: [3] });
-		const st = hall(b, at(s.x + 2, y, s.z), {
-			bays: bays(5, 3),
-			depth: [3, 3],
-			colH: 3,
-			base: 0.6,
-			posts: 1.4,
-			front: 'wall',
-			roof: { kind: 'hip', h: 3.2, tile }
-		});
+		const st = sharedCourt(b, g, COURTS[3], hallsOf('store-gate', 'storehouse'));
 		labels.push({ id: 'cheonjon', en: 'Cheonjongo', ko: '천존고', at: [s.x, y + st.ridge + 3, s.z], status: 'recorded', note: 'Treasury of the flute and the zither', era: { from: 680 } });
 	}
 
@@ -562,29 +532,18 @@ function palace(b: Builder, g: Ground, taken: Footprints, labels: Label[]): void
 		b.push('courses', skirt(pond, y - 1.6, y + 0.25));
 		b.push('water', flat(pond, y - 0.5));
 		b.push('earth', flat(pond, y - 1.6));
-		hall(b, at(s.x, y, s.z - s.d / 2 - 2), { bays: [2.8, 2.8, 2.8], depth: [2.6, 2.6], colH: 3, base: 0.6, front: 'open', back: 'wall', sides: 'open', rail: true, roof: { kind: 'hip', h: 2.4 } });
-		labels.push({ id: 'ongmun', en: 'Ongmunji', ko: '옥문지', at: [s.x, y + 9, s.z], status: 'placed', note: 'Queen Seondeok heard frogs here in winter (636)', era: { from: 632 } });
+		sharedHall(b, placed('ongmun-pavilion'), y);
+		labels.push({ id: 'ongmun', en: 'Ongmunji', ko: '옥문지', at: [s.x, y + 9, s.z], status: 'placed', note: 'Frogs gathered here in 636; the annals put the pond west of the palace, its exact spot is unknown', era: { from: 632 } });
 	}
 
-	// offices that fill the plateau (middle-era share, so the yard never rebuilds)
-	const fill: Slot[] = [];
-	const ib = interior.box;
-	for (let pass = 0; pass < 2; pass++) {
-		const step = pass === 0 ? 22 : 14;
-		for (let z = ib.minZ + 16; z < ib.maxZ - 16; z += step) {
-			for (let x = ib.minX + 16; x < ib.maxX - 16; x += step) {
-				const big = pass === 0;
-				const w = big ? 52 + Math.floor(rand() * 4) * 6 : 34 + Math.floor(rand() * 3) * 5;
-				const d = big ? 38 + Math.floor(rand() * 3) * 6 : 26 + Math.floor(rand() * 2) * 5;
-				const s = { id: 'fill', x: x + (rand() - 0.5) * 6, z: z + (rand() - 0.5) * 6, w, d };
-				if (!fits(s, 6) || taken.hits(s.x, s.z, s.w, s.d, 9)) continue;
-				if (spineDistance(s) < 7) continue;
-				taken.add(s.x, s.z, s.w, s.d);
-				if (rand() < 0.85) fill.push(s);
-			}
-		}
-	}
-	for (const s of fill) officeCourt(b, g, s, tile, rand);
+	// the ball yard and the lesser offices along the walk, placed as the walk places them
+	const { yard, offices } = grounds(spine(), (x, z) => interior.signed(x, z));
+	taken.add(yard.x, yard.z, yard.w, yard.d);
+	offices.slice(NAMED_OFFICES.length).forEach((c, k) => {
+		const i = k + NAMED_OFFICES.length;
+		taken.add(c.x, c.z, c.w, c.d);
+		sharedCourt(b, g, c, officeHalls(c, i), i % 2 ? 'paving' : 'gravel');
+	});
 }
 
 /* ------------------------------------------------------------------ paths inside the walls */
@@ -593,43 +552,7 @@ let spineCache: P2[] | null = null;
 
 /** A walk through the middle of the crescent, from the west gate to the east gate. */
 function spine(): P2[] {
-	if (spineCache) return spineCache;
-	const pts: P2[] = [];
-	const west = GATES[0].at;
-	pts.push([west[0] + 22, west[1]]);
-	for (let x = -400; x <= 500; x += 20) {
-		let lo = Infinity;
-		let hi = -Infinity;
-		for (let z = -240; z <= 260; z += 3) {
-			if (interior.signed(x, z) > 16) {
-				lo = Math.min(lo, z);
-				hi = Math.max(hi, z);
-			}
-		}
-		if (lo < hi) pts.push([x, (lo + hi) / 2]);
-	}
-	spineCache = chaikin(pts, 3, false);
-	return spineCache;
-}
-
-function spineDistance(s: { x: number; z: number; w: number; d: number }): number {
-	const path = spine();
-	let best = Infinity;
-	for (const [px, pz] of [
-		[s.x, s.z],
-		[s.x - s.w / 2, s.z - s.d / 2],
-		[s.x + s.w / 2, s.z - s.d / 2],
-		[s.x + s.w / 2, s.z + s.d / 2],
-		[s.x - s.w / 2, s.z + s.d / 2],
-		[s.x, s.z - s.d / 2],
-		[s.x, s.z + s.d / 2]
-	] as P2[]) {
-		best = Math.min(best, distanceToPath(path, px, pz));
-	}
-	for (const [x, z] of resample(path, 4, false)) {
-		if (Math.abs(x - s.x) < s.w / 2 && Math.abs(z - s.z) < s.d / 2) return 0;
-	}
-	return best;
+	return (spineCache ??= walkSpine());
 }
 
 function paths(b: Builder, g: Ground, taken: Footprints): void {
@@ -1033,7 +956,7 @@ function woljiWorks(b: Builder, g: Ground, forest: Forest, labels: Label[], rand
 		hall(b, at(x, y, z - 4), { bays: bays(5, 3.2), depth: [3, 3], colH: 3.6, base: 0.8 });
 	}
 	labels.push({ id: 'wolji', en: 'Wolji', ko: '월지', at: [374, 8, -400], status: 'survey', note: 'Pond dug 674; three islands, hills to the east and north', era: { from: 680 } });
-	labels.push({ id: 'donggung', en: 'Donggung', ko: '동궁', at: [palaceX, main.ridge + 4, palaceZ - 14], status: 'excavated', note: "The crown prince's palace, built 679", era: { from: 680 } });
+	labels.push({ id: 'donggung', en: 'West-bank halls', ko: '월지 서편 전각', at: [palaceX, main.ridge + 4, palaceZ - 14], status: 'excavated', note: "Excavated halls of 679, long called Donggung; since 2025 read as the king's, with the crown prince's palace east of the pond", era: { from: 680 } });
 	labels.push({ id: 'imhae', en: 'Imhaejeon', ko: '임해전', at: [shoreX(z0 + (z1 - z0) * 0.5) + 2, 16, z0 + (z1 - z0) * 0.5], status: 'recorded', note: 'Banquet hall on the shore', era: { from: 680 } });
 
 	for (let k = 0; k < 900; k++) {
@@ -1075,7 +998,9 @@ function bunhwangsa(b: Builder, g: Ground, labels: Label[]): void {
 
 /* ------------------------------------------------------------------ trees */
 
-function plant(g: ReturnType<typeof makeGround>, forest: Forest, taken: Footprints): void {
+function plant(g: ReturnType<typeof makeGround>, forest: Forest, taken: Footprints, near: Tree[]): void {
+	// the grove, the rampart and the palace grounds take the walk's trees; the country beyond keeps the diorama's
+	const tree = (kind: string, x: number, y: number, z: number, h: number) => near.push({ x, y, z, s: h / 10, pine: kind === 'pine' });
 	const rand = rng(91 + 680);
 
 	// Gyerim, the sacred grove
@@ -1087,7 +1012,7 @@ function plant(g: ReturnType<typeof makeGround>, forest: Forest, taken: Footprin
 			if (!gyerim.contains(px, pz)) continue;
 			const edge = gyerim.edgeDistance(px, pz);
 			const kind = edge < 10 && rand() > 0.6 ? 'willow' : rand() > 0.4 ? 'zelkova' : 'broad';
-			forest.add(kind, px, g.height(px, pz), pz, 11 + rand() * 7);
+			tree(kind, px, g.height(px, pz), pz, 11 + rand() * 7);
 		}
 	}
 
@@ -1107,7 +1032,7 @@ function plant(g: ReturnType<typeof makeGround>, forest: Forest, taken: Footprin
 			const pz = z + n[1] * out * off + (rand() - 0.5) * 4;
 			if (GATES.some((gt) => Math.hypot(px - gt.at[0], pz - gt.at[1]) < 20)) continue;
 			if (riverDistance(px, pz) < 26) continue;
-			forest.add(rand() > 0.55 ? 'pine' : rand() > 0.5 ? 'zelkova' : 'broad', px, g.height(px, pz), pz, 8 + rand() * 7);
+			tree(rand() > 0.55 ? 'pine' : rand() > 0.5 ? 'zelkova' : 'broad', px, g.height(px, pz), pz, 8 + rand() * 7);
 		}
 	});
 
@@ -1121,7 +1046,7 @@ function plant(g: ReturnType<typeof makeGround>, forest: Forest, taken: Footprin
 		if (taken.inside(x, z, 6)) continue;
 		if (distanceToPath(lane, x, z) < 7) continue;
 		if (rand() > 0.42) continue;
-		forest.add(rand() > 0.7 ? 'pine' : rand() > 0.4 ? 'broad' : 'zelkova', x, g.height(x, z), z, 7 + rand() * 7);
+		tree(rand() > 0.7 ? 'pine' : rand() > 0.4 ? 'broad' : 'zelkova', x, g.height(x, z), z, 7 + rand() * 7);
 	}
 
 	// willows on the river banks
@@ -1320,7 +1245,25 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 	const yardY = hwarangYard(b, g, labels);
 	b.setEra();
 	city(g, town, forest);
-	plant(g, forest, taken);
+	const nearTrees: Tree[] = [];
+	plant(g, forest, taken, nearTrees);
+	{
+		// the same trees the walk plants, standing in the stage's own timber and stone
+		const flora = buildFlora({ bark: p.mats.wood, granite: p.mats.rock } as unknown as Mats, nearTrees, [], []);
+		flora.group.userData.layer = 'nature';
+		const first = flora.group.children[0];
+		if (first) first.onBeforeRender = () => (wind.value = performance.now() / 1000);
+		flora.group.traverse((o) => {
+			const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+			if (!m || m === p.mats.wood || m === p.mats.rock) return;
+			m.userData.owned = true;
+			const map = (m as THREE.MeshStandardMaterial).map;
+			if (map && m.alphaTest > 0) map.userData.owned = true;
+			// the diorama is lit brighter and seen from far off: lift the leaves to sit with its own trees
+			if (m.alphaTest > 0) (m as THREE.MeshStandardMaterial).color.setRGB(1.55, 1.7, 1.35);
+		});
+		root.add(flora.group);
+	}
 
 	const gc = centroid(plan.gyerim);
 	labels.push({ id: 'gyerim', en: 'Gyerim', ko: '계림', at: [gc[0], 24, gc[1]], status: 'survey', note: 'The grove where the gold box was found' });
