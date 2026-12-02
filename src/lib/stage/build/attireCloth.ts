@@ -685,3 +685,23 @@ export function fourOrnaments(m: RelicMats, base: string): THREE.MeshPhysicalMat
 		}
 	});
 }
+
+/** A monk's kasaya (가사): the cloth pieced like paddy fields (田相), long strips crossed by short seams. */
+export function patched(m: RelicMats, base: string, seam: string): THREE.MeshPhysicalMaterial {
+	return figured(m, `patched:${base}:${seam}`, base, 0.36, (g, w) => {
+		g.fillStyle = seam;
+		// two long strips across the tile, each cut into a long piece and a short one, offset row to row
+		for (const x of [0, 0.5]) g.fillRect(x * w, 0, w * 0.035, w);
+		for (const [x, y] of [
+			[0, 0.0],
+			[0, 0.68],
+			[0.5, 0.34],
+			[0.5, 0.86]
+		])
+			g.fillRect(x * w, y * w, w * 0.5, w * 0.03);
+		// a faint second line inside each seam, the stitching
+		g.globalAlpha = 0.35;
+		for (const x of [0.06, 0.56]) g.fillRect(x * w, 0, w * 0.008, w);
+		g.globalAlpha = 1;
+	});
+}

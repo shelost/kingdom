@@ -68,6 +68,10 @@
 		'row-4': 'counter_5',
 		'row-5': 'counter_6',
 		'row-6': 'counter_7',
+		'row-7': 'counter_8',
+		'row-8': 'counter_9',
+		'row-9': 'filter_9_plus',
+		'row-10': 'filter_9_plus',
 		island: 'landscape',
 		landing: 'anchor',
 		gate: 'door_front',
@@ -141,6 +145,8 @@
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
 	let sort = $state<GallerySort>('category');
+	/** Only the one-of-a-kind pieces stand: the named people of the dress hall, the single relics of the crown hall. */
+	let only = $state(false);
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -170,7 +176,9 @@
 	/** A hall of exhibits rather than a ground: known from the site itself, so its controls are there before it is built. */
 	let gallery = $derived(showGrounds && current.flag === 'gallery');
 	/** The exhibits in the order the hall is walked under the current sort. */
-	let walk = $derived([...items].sort((a, b) => a.rank[sort] - b.rank[sort]));
+	let walk = $derived(items.filter((x) => !only || x.unique).sort((a, b) => a.rank[sort] - b.rank[sort]));
+	/** The hall's word for its one-of-a-kind pieces, for the filter. */
+	let uniqueMark = $derived(items.find((x) => x.unique)?.mark ?? null);
 	let shownAt = $derived(shown ? walk.findIndex((x) => x.id === shown?.id) : -1);
 	/** The third sort sets the one-of-a-kind pieces apart; each hall has its own word for them (relics, characters). */
 	let sorts = $derived.by(() => {
@@ -392,6 +400,7 @@
 					{labels}
 					{refocus}
 					{sort}
+					{only}
 					{selected}
 					{inset}
 					onselect={choose}
@@ -406,7 +415,7 @@
 							if (!next.includes(sort)) sort = 'category';
 						});
 						missing = !info;
-						if (selected && !items.some((x) => x.id === selected)) selected = null;
+						if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;
 						// a link to one exhibit (?item=) brings it forward once the hall stands
 						const linked = linkedItem && info?.gallery?.items.find((x) => x.id === linkedItem);
 						if (linked) {
@@ -444,6 +453,27 @@
 								</button>
 							{/each}
 						</div>
+						{#if uniqueMark}
+							<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
+								<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
+									<span class="material-symbols-outlined" aria-hidden="true">apps</span>
+									<span class="lbl">All</span>
+								</button>
+								<button
+									type="button"
+									class={{ on: only }}
+									aria-pressed={only}
+									title={`Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
+									onclick={() => {
+										only = true;
+										if (shown && !shown.unique) choose(null);
+									}}
+								>
+									<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
+									<span class="lbl">{uniqueMark.en}s only</span>
+								</button>
+							</div>
+						{/if}
 					{/if}
 					{#if scenes.length}
 						<div class="look" bind:this={simEl}>
