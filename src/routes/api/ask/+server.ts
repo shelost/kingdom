@@ -7,6 +7,24 @@ import type { RequestHandler } from './$types';
 type Provider = { name: string; url: string; key: string; model: string };
 type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string };
 
+/* The route is public and bills the server's key, so cap what one visitor can send. */
+const MAX_MESSAGES = 24;
+const MAX_CHARS = 4000;
+const ASKS_PER_MINUTE = 12;
+const askLog = new Map<string, { n: number; until: number }>();
+
+function tooMany(who: string): boolean {
+	const now = Date.now();
+	const seen = askLog.get(who);
+	if (!seen || now > seen.until) {
+		askLog.set(who, { n: 1, until: now + 60_000 });
+		if (askLog.size > 5000) for (const [k, v] of askLog) if (now > v.until) askLog.delete(k);
+		return false;
+	}
+	seen.n += 1;
+	return seen.n > ASKS_PER_MINUTE;
+}
+
 function providers(): Provider[] {
 	const list: Provider[] = [];
 	const openai = env.OPENAI_API_KEY?.trim();
@@ -98,7 +116,8 @@ async function pumpOpenai(
 	}
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+	if (tooMany(getClientAddress())) error(429, 'Too many questions at once — give Momal a moment');
 	const body = (await request.json()) as {
 		messages?: { role?: string; content?: string }[];
 		page?: string;
@@ -109,6 +128,8 @@ export const POST: RequestHandler = async ({ request }) => {
 			(m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && !!m.content.trim()
 	);
 	if (!messages.length) error(400, 'Expected messages');
+	if (messages.length > MAX_MESSAGES) messages.splice(0, messages.length - MAX_MESSAGES);
+	if (messages.some((m) => m.content.length > MAX_CHARS)) error(413, `Keep each message under ${MAX_CHARS} characters`);
 
 	const list = providers();
 	if (!list.length) error(503, 'Set OPENAI_API_KEY or OPENROUTER_API_KEY');
