@@ -6,6 +6,7 @@
  */
 import type { StageSiteId } from '$lib/stage/sites';
 import type { StageStyle } from '$lib/stage/post';
+import type { CastFactory } from '$lib/stage/build';
 import type { PaperId } from './paper/scenes';
 
 export type FxId =
@@ -33,19 +34,20 @@ export type Fx = { id: FxId; color?: string; at?: [number, number]; amount?: num
  */
 export type PlateMove = 'push' | 'pull' | 'left' | 'right' | 'rise' | 'still' | 'orbit' | 'punch';
 
-/** Where a peninsula shot looks. `wide` is the whole coast; the others close in. */
-export type MapFocus = 'wide' | 'north' | 'southeast' | 'southwest';
+/** Where a peninsula shot looks. `wide` is the whole coast; the others close in (`south`: everything below the Han). */
+export type MapFocus = 'wide' | 'north' | 'southeast' | 'southwest' | 'south';
 
 /** The three kingdoms the geography follows. */
 export type Realm = 'goguryeo' | 'silla' | 'baekje';
 
 /**
  * What the peninsula is painted with over one shot.
+ * `first`: the first kingdom inks out from its capital, in gold (its `arrows` are the king's roads to his neighbours).
  * `found`: the small kingdoms ink in one by one. `statelets`: all of them, held.
  * `rise`: the three grow over them and brighten. `realms`: the three, held (`lit` one brightest).
  * `year`: whoever holds each cell in `year`.
  */
-export type MapPaint = 'none' | 'found' | 'statelets' | 'rise' | 'realms' | 'year';
+export type MapPaint = 'none' | 'first' | 'found' | 'statelets' | 'rise' | 'realms' | 'year';
 
 /** A camera on the 3D stage: a site view (or a labelled feature), then a drift over the shot. */
 export type StageShot = {
@@ -62,6 +64,12 @@ export type StageShot = {
 	fov?: number;
 	/** The site rises out of the ground over the first seconds of the shot, on the film clock. */
 	build?: boolean;
+	/** What the film's cast on this site does during the shot. */
+	act?: string;
+	/** Near clipping distance in metres, for a shot that comes close to a face or a hand. */
+	near?: number;
+	/** Degrees the gaze wanders over the shot while the camera stays where it is: a head, not a tripod. */
+	sway?: number;
 };
 
 /** Where a scene is staged. */
@@ -91,10 +99,16 @@ export type Visual =
 	| { kind: 'stage'; shot: StageShot; year?: number; site?: StageSiteId; hour?: number; people?: boolean }
 	| { kind: 'road'; step: string }
 	/** The tilted relief of the peninsula. `arrows` draw on `'draw'`, stay on `'hold'` and dim away on `'fade'`. */
-	| { kind: 'peninsula'; year?: number; focus: MapFocus; paint?: MapPaint; lit?: Realm; arrows?: 'draw' | 'hold' | 'fade' }
+	| { kind: 'peninsula'; year?: number; focus: MapFocus; paint?: MapPaint; lit?: Realm; arrows?: 'draw' | 'hold' | 'fade'; /** Write the small kingdoms' names over their cells. */ names?: boolean }
 	/** Behind a chariot falling out of heaven, through the clouds, onto the white mountain. */
 	| { kind: 'descent' }
 	| { kind: 'black' };
+
+/**
+ * What the prologue's small score does as a beat's picture lands: the instrument struck (after
+ * `after` seconds, for a hit inside the shot) and the colour the drone under it opens to.
+ */
+export type Sound = { hit?: 'drum' | 'gong' | 'bell' | 'roll'; act?: 'myth' | 'fall' | 'three' | 'age' | 'feel' | 'crown'; after?: number };
 
 export type Beat = {
 	/** `line` is spoken; `card` is a short narrator card; `title` names the scene. */
@@ -120,6 +134,10 @@ export type Beat = {
 	roll?: { from: number; to: number; span: number };
 	/** A name over the picture: it floats up at the top, hangul in `color` beneath. */
 	crest?: { en: string; ko: string; color: string };
+	/** Struck when this beat's picture comes in, in a film that carries the score. */
+	sound?: Sound;
+	/** A picture between two others: while its still is not painted the beat is left out, and the film closes over it. */
+	between?: boolean;
 };
 
 /** A beat written by hand in a script: a card unless it names a speaker. */
@@ -134,10 +152,27 @@ export type FilmScene = {
 	fx: Fx[];
 	/** Inside a flashback: the picture drains toward memory. */
 	memory: boolean;
+	/** One of the prologue's seven: its word, record and legend are laid over the whole scene. */
+	emotion?: string;
 	beats: Beat[];
 };
 
-export type Film = { title: string; ko?: string; year: number; look: StageStyle; scenes: FilmScene[] };
+export type Film = {
+	title: string;
+	ko?: string;
+	year: number;
+	look: StageStyle;
+	scenes: FilmScene[];
+	/** The figures the film brings onto each 3D site it visits. */
+	casts?: Partial<Record<StageSiteId, CastFactory>>;
+	/**
+	 * A film staged mostly in 3D: one stage is kept for its whole length, sites changing inside it,
+	 * and the clock waits for a site that is still being raised.
+	 */
+	live?: boolean;
+	/** The film plays over the prologue's synthesised score: a drone, and what each beat strikes. */
+	score?: boolean;
+};
 
 /** A director's note for one scene of the story. */
 export type SceneScript = {
@@ -162,11 +197,14 @@ export type SceneScript = {
 };
 
 /** A scene written outright, for a film that does not follow the text. */
-export type CutScene = { label: string; ko?: string; set?: FilmSet; enter?: Transition; fx?: Fx[]; memory?: boolean; beats: ScriptBeat[] };
+export type CutScene = { label: string; ko?: string; set?: FilmSet; enter?: Transition; fx?: Fx[]; memory?: boolean; emotion?: string; beats: ScriptBeat[] };
 
 export type FilmScript = {
 	look?: StageStyle;
 	scenes: SceneScript[];
 	/** Replaces the drafted film with these scenes. */
 	cut?: CutScene[];
+	casts?: Film['casts'];
+	live?: boolean;
+	score?: boolean;
 };

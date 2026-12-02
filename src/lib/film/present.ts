@@ -45,6 +45,9 @@ export type StageShow = {
 	pose: Pose | null;
 	/** 0…1 of the site risen out of the ground, on the film clock; null leaves the stage its own rise. */
 	rise: number | null;
+	/** What the film's cast does in this shot, and how far through it. */
+	act: { id: string; k: number; t: number } | null;
+	near: number | null;
 };
 
 export type Show = {
@@ -71,6 +74,10 @@ export type Show = {
 	cue: Cue | null;
 	label: string;
 	ko?: string;
+	/** The shot's 3D site is still being raised: nothing of it can be shown yet. */
+	waiting: boolean;
+	/** One of the seven, and how far through its scene the film is: the notes laid over it. */
+	notes: { id: string; k: number } | null;
 };
 
 type Layer = 'stage' | 'map' | 'plate' | 'none';
@@ -89,6 +96,8 @@ function layerOf(v: Visual): Layer {
 const MAP_KEEP = 40;
 /** A stage starts building this long before its shot. */
 const STAGE_AHEAD = 1.8;
+/** In a film that keeps its stage, the next site may start this far ahead, under whatever is on screen. */
+const LIVE_AHEAD = 60;
 
 const hourOf = (id: StageSiteId, given?: number) => given ?? LIGHT_HOUR[STAGE_SITES.find((s) => s.id === id)?.light ?? 'day'];
 
@@ -157,6 +166,7 @@ function mapOf(film: Film, tl: Timeline, shot: Shot, k: number, t: number, opaci
 		focus: 'wide' as const,
 		from: 'wide' as const,
 		arrows: false as const,
+		names: false,
 		dive: 0,
 		k,
 		t,
@@ -174,7 +184,8 @@ function mapOf(film: Film, tl: Timeline, shot: Shot, k: number, t: number, opaci
 		lit: v.lit,
 		focus: v.focus,
 		from: lastFocus(tl, shot.i),
-		arrows: v.arrows ?? false
+		arrows: v.arrows ?? false,
+		names: v.names ?? false
 	};
 }
 
@@ -217,7 +228,9 @@ export function present(
 		mist: { amount: 0, u: 0 },
 		fx: [],
 		cue: null,
-		label: ''
+		label: '',
+		waiting: false,
+		notes: null
 	};
 	if (!shot || !scene) return empty;
 
@@ -248,20 +261,35 @@ export function present(
 	}
 
 	let stage: StageShow | null = null;
-	const riseOf = (s: Shot) => (s.visual.kind === 'stage' && s.visual.shot.build ? (reduce ? 1 : smooth(progress(t, s.t0 + 0.15, s.t0 + 3.6))) : null);
+	const builds = (s: Shot) => s.visual.kind === 'stage' && !!s.visual.shot.build;
+	// only a `build` shot shows the land rising; a film that keeps its stage finds every other site already standing
+	const riseOf = (s: Shot) => (builds(s) ? (reduce ? 1 : smooth(progress(t, s.t0 + 0.15, s.t0 + 3.6))) : film.live ? 1 : null);
+	// the cast plays the shot's action on the shot's own clock, and holds its last pose while the shot leaves
+	const actOf = (s: Shot, k: number) => (s.visual.kind === 'stage' && s.visual.shot.act ? { id: s.visual.shot.act, k, t } : null);
+	const nearOf = (s: Shot) => (s.visual.kind === 'stage' ? (s.visual.shot.near ?? null) : null);
 	if (into === 'stage' && curSpec && !(dip && u < 0.5)) {
 		const pose = posed(curSpec.site) ? cameraAt(shot, prev, built!.frame, t, reduce) : null;
 		const opacity = dip ? (pose ? smooth(progress(u, 0.54, 0.96)) : 0) : pose ? (from === 'stage' ? 1 : arriving) : 0;
-		stage = { ...curSpec, opacity, pose, rise: riseOf(shot) };
+		stage = { ...curSpec, opacity, pose, rise: riseOf(shot), act: actOf(shot, progress(t, shot.t0, shot.t1)), near: nearOf(shot) };
 	} else if (from === 'stage' && prevSpec && prev) {
 		const pose = posed(prevSpec.site) ? exitPose(prev, shot, built!.frame, t) : null;
-		stage = { ...prevSpec, opacity: pose ? leaving : 0, pose, rise: null };
+		stage = { ...prevSpec, opacity: pose ? leaving : 0, pose, rise: null, act: actOf(prev, 1), near: nearOf(prev) };
 	} else {
-		const next = tl.shots[shot.i + 1];
-		const pre = next && next.t0 - t < STAGE_AHEAD ? spec(next, film) : null;
+		// a film with one stage for its whole length raises the next site as soon as the stage is free
+		let next: Shot | undefined = tl.shots[shot.i + 1];
+		if (film.live) {
+			for (let j = shot.i + 1; j < tl.shots.length && tl.shots[j].t0 - t < LIVE_AHEAD; j++) {
+				if (tl.shots[j].visual.kind === 'stage') {
+					next = tl.shots[j];
+					break;
+				}
+			}
+		}
+		const pre = next && next.t0 - t < (film.live ? LIVE_AHEAD : STAGE_AHEAD) ? spec(next, film) : null;
 		if (pre && next) {
-			const pose = posed(pre.site) ? cameraAt(next, shot, built!.frame, next.t0, true) : null;
-			stage = { ...pre, opacity: 0, pose, rise: riseOf(next) == null ? null : 0 };
+			const first = next;
+			const pose = posed(pre.site) ? cameraAt(first, shot, built!.frame, first.t0, true) : null;
+			stage = { ...pre, opacity: 0, pose, rise: builds(first) ? 0 : riseOf(first), act: actOf(first, 0), near: nearOf(first) };
 		}
 	}
 
@@ -344,6 +372,8 @@ export function present(
 		fx,
 		cue,
 		label: mark?.label ?? '',
-		ko: mark?.ko
+		ko: mark?.ko,
+		waiting: into === 'stage' && !!curSpec && !posed(curSpec.site),
+		notes: scene.emotion && mark ? { id: scene.emotion, k: progress(t, mark.t0, mark.t1) } : null
 	};
 }

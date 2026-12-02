@@ -98,10 +98,10 @@ function metal(k: Kit, when: number, base: number, length: number, level: number
 	}
 }
 
-/** Strike what the beat asks for, and open or close the drone to suit its act. */
-export function strike(beat: Beat): void {
+/** Strike what the beat asks for (`after` seconds from now), and open or close the drone to suit its act. */
+export function strike(beat: Pick<Beat, 'act' | 'sound'>, after = 0): void {
 	if (!kit) return;
-	const now = kit.ctx.currentTime + 0.02;
+	const now = kit.ctx.currentTime + 0.02 + after;
 	const bright = { myth: 260, fall: 620, three: 340, age: 300, feel: 520, crown: 700 }[beat.act];
 	kit.filter.frequency.linearRampToValueAtTime(bright, now + 1.2);
 	if (beat.sound === 'drum') drum(kit, now);

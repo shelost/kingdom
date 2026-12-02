@@ -554,7 +554,7 @@ export const STAGE_SITES: StageSite[] = [
 		refs: [{ src: '/pl_baekdu.png', caption: 'Chronicle board — the white head' }],
 		facts: [
 			'A volcanic massif, not a single cone. Heaven Lake sits in an oval caldera. The north rim is the high peak, and lesser mountains stand on the plateau all around it. Pines thin out below the snow and stop at the rim.',
-			'One sandalwood stands on the south rim, a ring of stones at its roots. The fall camera looks down that line: a gold-and-white chariot sits on it, nose toward the tree, and the shot rushes past the car onto the rim.'
+			'One sandalwood stands on the south rim, a ring of stones at its roots. The fall camera looks down that line: a red chariot under a red parasol sits on it, nose toward the tree, and the shot rushes past the car onto the rim.'
 		],
 		eras: [{ year: 600, en: 'The white head', ko: '백두' }],
 		light: 'day'
