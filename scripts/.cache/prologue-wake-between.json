@@ -1,0 +1,44 @@
+[
+	{
+		"id": "prologue-wake-face",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-shadow", "prologue-wake-below"]
+	},
+	{
+		"id": "prologue-wake-kneel",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-crouch", "prologue-wake-smell", "prologue-wake-rise"]
+	},
+	{
+		"id": "prologue-wake-eyes",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-smell", "prologue-wake-rise"]
+	},
+	{
+		"id": "prologue-wake-pair",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-rise", "prologue-wake-crouch"]
+	},
+	{
+		"id": "prologue-wake-walk",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-rise", "prologue-wake-look"]
+	},
+	{
+		"id": "prologue-wake-thanks",
+		"time": "day",
+		"sheet": ["/ch_sara.png", "/ch_hwanung.png"],
+		"bust": true,
+		"plates": ["prologue-wake-look", "prologue-wake-smell"]
+	}
+]
