@@ -17,42 +17,65 @@ attribute vec3 sway;
 uniform float uWindT;
 uniform float uWindK;`;
 
+/** The hall's wind blows one way only: along the rows, from the viewer's left to the right. */
 const WIND_MOVE = /* glsl */ `
 {
-	float swayLen = dot(sway, sway);
+	float swayLen = length(sway);
 	if (swayLen > 0.0 && uWindK > 0.0) {
 		#ifdef USE_INSTANCING
 			// each hung spangle trembles on its own wire: one phase per instance
-			vec3 swayAt = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+			mat4 swayM = modelMatrix * instanceMatrix;
+			vec3 swayAt = (swayM * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 			float swayOwn = fract(sin(dot(swayAt, vec3(127.1, 311.7, 74.7))) * 43758.5453) * 6.2832;
-			float swayRate = 2.4;
+			float swayRate = 1.9;
 		#else
-			vec3 swayAt = (modelMatrix * vec4(position, 1.0)).xyz;
+			mat4 swayM = modelMatrix;
+			vec3 swayAt = (swayM * vec4(position, 1.0)).xyz;
 			float swayOwn = 0.0;
 			float swayRate = 1.0;
 		#endif
-		float gust = 0.55 + 0.45 * sin(uWindT * 0.6 + swayAt.x * 0.5 + swayAt.z * 0.37);
-		float flutter = sin(uWindT * 2.3 * swayRate + swayAt.x * 4.0 + swayAt.y * 6.0 + swayAt.z * 3.0 + swayOwn) * 0.55
-			+ sin(uWindT * 4.1 * swayRate + swayAt.x * 9.0 - swayAt.y * 7.0 + swayOwn * 1.7) * 0.2;
-		transformed += sway * ((0.45 + flutter) * gust * uWindK);
+		vec3 windTo = vec3(1.0, 0.0, 0.0);
+		float along = dot(swayAt, windTo);
+		// gust fronts roll down the hall: a slow swell with a sharper front riding on it
+		float swell = 0.5 + 0.5 * sin(uWindT * 0.55 - along * 0.42);
+		float front = 0.5 + 0.5 * sin(uWindT * 1.35 - along * 1.1 + sin(uWindT * 0.31) * 2.0);
+		float gust = 0.3 + 0.5 * swell * swell + 0.45 * front * front * front;
+		// everything soft is pushed one way, down the wind: it leans with the swell and shivers along the
+		// same line as each gust front passes, never across it
+		float flutter = sin(uWindT * 5.4 * swayRate - along * 7.0 + swayAt.y * 9.0 + swayOwn) * 0.6
+			+ sin(uWindT * 9.7 * swayRate - along * 15.0 + swayAt.y * 17.0 + swayOwn * 1.7) * 0.4;
+		vec3 swayDir = sway / swayLen;
+		// the wind in this piece's own frame
+		vec3 windObj = normalize(transpose(mat3(swayM)) * windTo);
+		vec3 lean = windObj * (swayLen * (0.35 + 1.05 * gust + flutter * (0.1 + 0.3 * gust)));
+		#ifdef WIND_BACKED
+			// a cloth with a table behind it can billow out but not blow through the wood
+			float into = dot(lean, swayDir);
+			if (into < 0.0) lean -= swayDir * into * 0.92;
+		#endif
+		transformed += lean * (uWindK * WIND_GAIN);
 	}
 }`;
 
 /**
  * Let a material's vertices drift along their `sway` attribute (object space, metres at full gust).
  * Geometry without the attribute stays still, so one material serves both the cloth and its table.
+ * `backed` is for cloth lying against something solid.
  */
-export function windify<T extends THREE.Material>(mat: T): T {
+export function windify<T extends THREE.Material>(mat: T, backed = false): T {
 	mat.onBeforeCompile = (shader) => {
 		shader.uniforms.uWindT = WIND.t;
 		shader.uniforms.uWindK = WIND.k;
 		shader.vertexShader = shader.vertexShader
-			.replace('#include <common>', `#include <common>${WIND_PARS}`)
+			.replace('#include <common>', `#include <common>\n#define WIND_GAIN ${WIND_GAIN.toFixed(2)}\n${backed ? '#define WIND_BACKED\n' : ''}${WIND_PARS}`)
 			.replace('#include <begin_vertex>', `#include <begin_vertex>${WIND_MOVE}`);
 	};
-	mat.customProgramCacheKey = () => 'relic-wind';
+	mat.customProgramCacheKey = () => (backed ? 'relic-wind-backed' : 'relic-wind');
 	return mat;
 }
+
+/** How far soft things travel at full wind, as a multiple of their `sway`. */
+const WIND_GAIN = 2.6;
 
 /* ------------------------------------------------------------------ canvases and maps */
 
@@ -77,7 +100,7 @@ function tiled(size: number, x: number, y: number, r: number, draw: (x: number, 
 }
 
 /** A tangent-space normal map from a greyscale height canvas. */
-function normalFromHeight(src: HTMLCanvasElement, strength: number, wrap: boolean): HTMLCanvasElement {
+export function normalFromHeight(src: HTMLCanvasElement, strength: number, wrap: boolean): HTMLCanvasElement {
 	const w = src.width;
 	const h = src.height;
 	const data = (src.getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, w, h).data;
@@ -117,7 +140,15 @@ export type SurfaceKit = {
 	weaveN: THREE.CanvasTexture;
 	/** Damask figure: a matte roundel pattern on a glossy satin ground. */
 	damaskR: THREE.CanvasTexture;
-	feather: { pheasant: FeatherSkin; crow: FeatherSkin; crimson: FeatherSkin };
+	feather: { pheasant: FeatherSkin; crow: FeatherSkin; crimson: FeatherSkin; rooster: FeatherSkin };
+	/** Polishing strokes along a blade (V is the blade's length). */
+	brushedN: THREE.CanvasTexture;
+	/** Buried bronze: malachite and cuprite over dark metal. */
+	patina: THREE.CanvasTexture;
+	/** Mercury gilding worn back to the bronze in the hollows. */
+	giltWorn: THREE.CanvasTexture;
+	/** High-fired grey stoneware: ash glaze flecks, and the potter's throwing rings. */
+	stoneware: { map: THREE.CanvasTexture; normal: THREE.CanvasTexture };
 	/** Register a texture made elsewhere so it is freed with the kit. */
 	own<T extends THREE.Texture>(tex: T): T;
 	dispose(): void;
@@ -377,17 +408,160 @@ const CRIMSON: FeatherLook = {
 	quill: '#5c1014'
 };
 
+/** A cock's sickle feather: black with a green gloss, a rust-red streak down each side of the quill. */
+const ROOSTER: FeatherLook = {
+	seed: 88,
+	outline: (t) => (t < 0.05 ? 0 : Math.pow(Math.sin(Math.pow((t - 0.05) / 0.95, 0.5) * Math.PI), 0.55) * (0.42 + 0.58 * (1 - t * 0.7))),
+	paint: (t, u, rand) => {
+		const streak = Math.exp(-(((u - 0.34) / 0.16) ** 2)) * (0.35 + 0.65 * Math.sin(Math.min(1, t * 1.25) * Math.PI));
+		if (streak > 0.42 + rand() * 0.25) return `hsl(${356 + rand() * 10}, ${58 + rand() * 14}%, ${30 + rand() * 12}%)`;
+		return `hsl(${188 + 26 * Math.sin(t * 9 + u * 4)}, ${34 + u * 24}%, ${5 + u * 6 + rand() * 3.5}%)`;
+	},
+	angle: 0.82,
+	splits: 9,
+	loose: 0.16,
+	quill: '#23262b'
+};
+
+function brushedHeight(): HTMLCanvasElement {
+	const S = 256;
+	const [c, g] = paintCanvas(S, S);
+	const rand = rng(909);
+	g.fillStyle = '#808080';
+	g.fillRect(0, 0, S, S);
+	for (let i = 0; i < 2600; i++) {
+		const x = rand() * S;
+		const y = rand() * S;
+		const len = 30 + rand() * 200;
+		g.strokeStyle = rand() < 0.5 ? `rgba(0,0,0,${0.04 + rand() * 0.12})` : `rgba(255,255,255,${0.04 + rand() * 0.1})`;
+		g.lineWidth = 0.5 + rand() * 0.9;
+		const drift = (rand() - 0.5) * 3;
+		tiled(S, x, y, len, (px, py) => {
+			g.beginPath();
+			g.moveTo(px, py);
+			g.lineTo(px + drift, py + len);
+			g.stroke();
+		});
+	}
+	return c;
+}
+
+/** Blotches of colour over a ground, tiling. `palette` is [css rgb triplet, weight, min alpha, max alpha]. */
+function mottle(S: number, seed: number, ground: string, palette: [string, number, number, number][], count: number, maxR: number): HTMLCanvasElement {
+	const [c, g] = paintCanvas(S, S);
+	const rand = rng(seed);
+	g.fillStyle = ground;
+	g.fillRect(0, 0, S, S);
+	const total = palette.reduce((sum, p) => sum + p[1], 0);
+	for (let i = 0; i < count; i++) {
+		let k = rand() * total;
+		let pick = palette[0];
+		for (const p of palette) {
+			pick = p;
+			if ((k -= p[1]) <= 0) break;
+		}
+		const x = rand() * S;
+		const y = rand() * S;
+		const r = 1 + rand() * rand() * maxR;
+		const a = pick[2] + rand() * (pick[3] - pick[2]);
+		const squash = 0.5 + rand() * 0.5;
+		const turn = rand() * Math.PI;
+		tiled(S, x, y, r, (px, py) => {
+			const grad = g.createRadialGradient(px, py, 0, px, py, r);
+			grad.addColorStop(0, `rgba(${pick[0]},${a})`);
+			grad.addColorStop(0.6, `rgba(${pick[0]},${a * 0.7})`);
+			grad.addColorStop(1, `rgba(${pick[0]},0)`);
+			g.fillStyle = grad;
+			g.beginPath();
+			g.ellipse(px, py, r, r * squash, turn, 0, Math.PI * 2);
+			g.fill();
+		});
+	}
+	return c;
+}
+
+const patinaCanvas = () =>
+	mottle(
+		512,
+		143,
+		'#4f4a33',
+		[
+			['58,132,108', 5, 0.25, 0.7],
+			['92,168,140', 2.4, 0.2, 0.6],
+			['28,62,54', 3, 0.3, 0.7],
+			['112,62,38', 1.6, 0.25, 0.6],
+			['150,128,74', 1.4, 0.2, 0.55],
+			['24,22,18', 2, 0.3, 0.7],
+			['150,196,176', 0.6, 0.3, 0.7]
+		],
+		5200,
+		34
+	);
+
+const giltWornCanvas = () =>
+	mottle(
+		512,
+		287,
+		'#e2b45a',
+		[
+			['244,206,116', 5, 0.2, 0.6],
+			['196,146,62', 3, 0.2, 0.5],
+			['120,74,38', 1.5, 0.25, 0.7],
+			['70,46,30', 0.8, 0.3, 0.7],
+			['62,118,94', 0.5, 0.25, 0.6],
+			['255,226,150', 1.6, 0.2, 0.5]
+		],
+		4200,
+		30
+	);
+
+const stonewareCanvas = () =>
+	mottle(
+		512,
+		518,
+		'#6a6e70',
+		[
+			['92,98,100', 5, 0.2, 0.6],
+			['52,56,60', 4, 0.2, 0.6],
+			['118,120,112', 2, 0.2, 0.5],
+			['96,104,78', 1.8, 0.25, 0.65],
+			['150,150,128', 0.7, 0.3, 0.7],
+			['30,30,32', 1.5, 0.4, 0.8]
+		],
+		6400,
+		26
+	);
+
+/** The potter's fingers: fine rings round the pot (U runs round it), and grit in the clay. */
+function throwingHeight(): HTMLCanvasElement {
+	const S = 256;
+	const [c, g] = paintCanvas(S, S);
+	const rand = rng(77);
+	const img = g.createImageData(S, S);
+	for (let y = 0; y < S; y++) {
+		const ring = Math.sin((y / S) * Math.PI * 2 * 22) * 0.2 + Math.sin((y / S) * Math.PI * 2 * 7) * 0.12 + (rand() - 0.5) * 0.1;
+		for (let x = 0; x < S; x++) {
+			const v = (0.5 + ring + (rand() - 0.5) * 0.16 - (rand() < 0.012 ? 0.4 : 0)) * 255;
+			const i = (y * S + x) * 4;
+			img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.max(0, Math.min(255, v));
+			img.data[i + 3] = 255;
+		}
+	}
+	g.putImageData(img, 0, 0);
+	return c;
+}
+
 /** Paint one feather barb by barb: colour with a cut-out alpha, and the barb ridges as a normal map. */
 function featherCanvases(look: FeatherLook): { color: HTMLCanvasElement; height: HTMLCanvasElement } {
-	const W = 192;
-	const H = 1024;
+	const W = 256;
+	const H = 2048;
 	const cx = W / 2;
 	const [color, g] = paintCanvas(W, H);
 	const [height, hg] = paintCanvas(W, H);
 	hg.fillStyle = '#000';
 	hg.fillRect(0, 0, W, H);
 	const rand = rng(look.seed);
-	const N = 1500;
+	const N = 3000;
 	const cosA = Math.cos(look.angle);
 	const sinA = Math.sin(look.angle);
 	g.lineCap = 'round';
@@ -401,7 +575,7 @@ function featherCanvases(look: FeatherLook): { color: HTMLCanvasElement; height:
 			let reach = 1 - rand() * 0.06 - rand() * look.loose * 0.5;
 			for (const s of splits) {
 				const d = Math.abs(t - s);
-				if (d < 0.006) reach *= 0.35 + (d / 0.006) * 0.55;
+				if (d < 0.005) reach *= 0.3 + (d / 0.005) * 0.6;
 			}
 			const y0 = H * (1 - t);
 			const len = (hw / cosA) * reach;
@@ -438,8 +612,8 @@ function featherCanvases(look: FeatherLook): { color: HTMLCanvasElement; height:
 	] as const) {
 		ctx.fillStyle = fill;
 		ctx.beginPath();
-		ctx.moveTo(cx - 3.2, H);
-		ctx.lineTo(cx + 3.2, H);
+		ctx.moveTo(cx - 4.2, H);
+		ctx.lineTo(cx + 4.2, H);
 		ctx.lineTo(cx + 0.5, H * 0.03);
 		ctx.lineTo(cx - 0.5, H * 0.03);
 		ctx.closePath();
@@ -472,7 +646,11 @@ export function surfaceKit(): SurfaceKit {
 		wornR: make(wornRoughness(), { repeat: 9 }),
 		weaveN: make(normalFromHeight(weaveHeight(), 1.6, true), { repeat: 26 }),
 		damaskR: make(damaskRoughness(), { repeat: 5.5 }),
-		feather: { pheasant: skin(PHEASANT), crow: skin(CROW), crimson: skin(CRIMSON) },
+		feather: { pheasant: skin(PHEASANT), crow: skin(CROW), crimson: skin(CRIMSON), rooster: skin(ROOSTER) },
+		brushedN: make(normalFromHeight(brushedHeight(), 1.4, true), { repeat: 1 }),
+		patina: make(patinaCanvas(), { srgb: true, repeat: 1 }),
+		giltWorn: make(giltWornCanvas(), { srgb: true, repeat: 1 }),
+		stoneware: { map: make(stonewareCanvas(), { srgb: true, repeat: 1 }), normal: make(normalFromHeight(throwingHeight(), 2.2, true), { repeat: 1 }) },
 		own(tex) {
 			all.push(tex);
 			return tex;
@@ -506,7 +684,7 @@ export function metalMaterial(
 }
 
 /** Satin silk: woven threads, a damask figure in the gloss, sheen at grazing angles, and wind. */
-export function silkMaterial(kit: SurfaceKit, color: string, sheen: string, o: { roughness?: number; damask?: boolean } = {}): THREE.MeshPhysicalMaterial {
+export function silkMaterial(kit: SurfaceKit, color: string, sheen: string, o: { roughness?: number; damask?: boolean; backed?: boolean } = {}): THREE.MeshPhysicalMaterial {
 	const m = new THREE.MeshPhysicalMaterial({
 		color,
 		metalness: 0,
@@ -522,7 +700,7 @@ export function silkMaterial(kit: SurfaceKit, color: string, sheen: string, o: {
 		side: THREE.DoubleSide
 	});
 	m.userData.owned = true;
-	return windify(m);
+	return windify(m, o.backed);
 }
 
 export function featherMaterial(skin: FeatherSkin, o: { sheen: string; roughness?: number; iridescence?: number }): THREE.MeshPhysicalMaterial {
@@ -886,4 +1064,87 @@ export function tableclothGeo(hw: number, hd: number, drop: number, seed: number
 	trim.setIndex(tIdx);
 	trim.computeVertexNormals();
 	return { cloth, trim };
+}
+
+/* ------------------------------------------------------------------ worked relief */
+
+export type Relief = { normal: THREE.CanvasTexture; alpha?: THREE.CanvasTexture; map?: THREE.CanvasTexture };
+
+/**
+ * One object's own chasing: `height` paints a greyscale height field (mid grey is the surface, white
+ * stands proud), `cut` paints white where metal is and leaves black where it is pierced, and `color`
+ * paints an albedo (inlay, enamel, rust). All three share one UV square.
+ */
+export function relief(
+	kit: SurfaceKit,
+	w: number,
+	h: number,
+	o: {
+		height: (g: CanvasRenderingContext2D, w: number, h: number) => void;
+		cut?: (g: CanvasRenderingContext2D, w: number, h: number) => void;
+		color?: (g: CanvasRenderingContext2D, w: number, h: number) => void;
+		strength?: number;
+		wrap?: boolean;
+	}
+): Relief {
+	const tex = (c: HTMLCanvasElement, srgb: boolean): THREE.CanvasTexture => {
+		const t = new THREE.CanvasTexture(c);
+		t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+		t.anisotropy = 8;
+		if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+		return kit.own(t);
+	};
+	const [hc, hg] = paintCanvas(w, h);
+	hg.fillStyle = '#808080';
+	hg.fillRect(0, 0, w, h);
+	o.height(hg, w, h);
+	const out: Relief = { normal: tex(normalFromHeight(hc, o.strength ?? 2.5, !!o.wrap), false) };
+	if (o.cut) {
+		const [ac, ag] = paintCanvas(w, h);
+		ag.fillStyle = '#000';
+		ag.fillRect(0, 0, w, h);
+		o.cut(ag, w, h);
+		out.alpha = tex(ac, false);
+	}
+	if (o.color) {
+		const [cc, cg] = paintCanvas(w, h);
+		o.color(cg, w, h);
+		out.map = tex(cc, true);
+	}
+	return out;
+}
+
+/** A copy of a material wearing one object's relief. Pierced sheets are cut by alpha test and still cast their true shadow. */
+export function chased<T extends THREE.MeshStandardMaterial>(base: T, r: Relief, bump = 1): T {
+	const m = base.clone() as T;
+	m.normalMap = r.normal;
+	m.normalScale = new THREE.Vector2(bump, bump);
+	if (r.alpha) {
+		m.alphaMap = r.alpha;
+		m.alphaTest = 0.5;
+		m.side = THREE.DoubleSide;
+	}
+	if (r.map) {
+		m.map = r.map;
+		m.color.set('#ffffff');
+	}
+	m.onBeforeCompile = base.onBeforeCompile;
+	m.customProgramCacheKey = base.customProgramCacheKey;
+	m.userData.owned = true;
+	return m;
+}
+
+/** Lay a geometry's UVs flat over its own XY extent (or a given box), for a relief drawn face-on. */
+export function planarUV(geo: THREE.BufferGeometry, box?: [number, number, number, number]): THREE.BufferGeometry {
+	geo.computeBoundingBox();
+	const bb = geo.boundingBox as THREE.Box3;
+	const [x0, y0, x1, y1] = box ?? [bb.min.x, bb.min.y, bb.max.x, bb.max.y];
+	const pos = geo.attributes.position;
+	const uv = new Float32Array(pos.count * 2);
+	for (let i = 0; i < pos.count; i++) {
+		uv[i * 2] = (pos.getX(i) - x0) / (x1 - x0);
+		uv[i * 2 + 1] = (pos.getY(i) - y0) / (y1 - y0);
+	}
+	geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+	return geo;
 }

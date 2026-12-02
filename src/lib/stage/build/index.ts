@@ -16,6 +16,7 @@ import { buildThreeRealms, buildFlowerField, buildUnderworld, buildSkyPalace } f
 import { buildThreefold } from './west';
 import { buildPaektu } from './paektu';
 import { buildCrowns } from './crownHall';
+import { buildAttire } from './attireHall';
 
 const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	moon: buildMoon,
@@ -38,7 +39,8 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	skypalace: buildSkyPalace,
 	threefold: buildThreefold,
 	paektu: buildPaektu,
-	crowns: buildCrowns
+	crowns: buildCrowns,
+	attire: buildAttire
 };
 
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {

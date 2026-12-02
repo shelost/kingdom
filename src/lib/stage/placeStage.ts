@@ -76,6 +76,7 @@ const MYTH_SPOT = {
 
 function anchorOf(site: StageSite, layout: CosmosLayout = 'circles'): StageAnchor | null {
 	if (site.id === 'crowns') return { site, x: -40, y: 980, where: 'sheet' };
+	if (site.id === 'attire') return { site, x: 110, y: 980, where: 'sheet' };
 	if (site.id === 'skypalace') {
 		const [x, y] = cosmosProject(...SKY_AT);
 		return { site, x, y, where: 'sky' };
