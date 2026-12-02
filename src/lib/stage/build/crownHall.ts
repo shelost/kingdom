@@ -1,93 +1,24 @@
-import * as THREE from 'three';
-import { at, box } from './kit';
-import { startSite, assemble } from './common';
-import type { BuildOptions, Gallery, GalleryItem, GallerySort, LabelStatus, SiteBuild, View } from './types';
-import { baekjeCrown, crownMaterials, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
-import {
-	JUMONG_BOW,
-	baekjeNobleCap,
-	chunjiHelmet,
-	dragonSword,
-	gayaConeHelmet,
-	gayaNobleCrown,
-	goguryeoNobleHat,
-	jumongBow,
-	octagonalBell,
-	relicMaterials,
-	ringPommelSword,
-	sevenBranchedSword,
-	sillaNobleCap,
-	tangFutou,
-	tigerSword,
-	yamatoCap,
-	type RelicMats
-} from './relicModels';
+import type { BuildOptions, SiteBuild } from './types';
+import { baekjeCrown, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
+import { baekjeNobleCap, gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap } from './relicModels';
+import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
+import { gesomunFiveSwords, muryeongSword, pommelRack, ringPommelSword, sevenBranchedSword, threeRingSword, tigerSword } from './relicSwords';
+import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
+import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, jougwanFan, jougwanPlume, sillaButterflyCap } from './relicModelsExtra';
-import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothGeo, windify } from './relicSurface';
+import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
+import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
 /**
- * Open-air museum gallery of Samhan and East Asian crowns, caps and relics, every piece at true
- * size on a stand draped in its nation's silk. The stands re-sort by category or by nation, and a
- * picked piece lifts off its mount and turns under a spot.
+ * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
+ * The hall itself (stands, rows, sorting, picking) is `hall.ts`; this file is what stands in it.
  */
-
-type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla';
-type Category = 'crown' | 'gilt' | 'feather' | 'armour' | 'arms';
-type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole';
-
-/** Silk per nation (aligned with KINGDOMS in src/lib/people.ts). Buyeo keeps its white; what all of Samhan shares stands on black. */
-const NATIONS: Record<Nation, { en: string; ko: string; silk: string; sheen: string }> = {
-	silla: { en: 'Silla', ko: '신라', silk: '#1f4c9e', sheen: '#7fb0ff' },
-	baekje: { en: 'Baekje', ko: '백제', silk: '#b8741a', sheen: '#ffd57e' },
-	goguryeo: { en: 'Goguryeo', ko: '고구려', silk: '#8d1217', sheen: '#f0646a' },
-	gaya: { en: 'Gaya', ko: '가야', silk: '#572da2', sheen: '#b99cff' },
-	buyeo: { en: 'Buyeo', ko: '부여', silk: '#e4decd', sheen: '#ffffff' },
-	samhan: { en: 'All Samhan', ko: '삼한 공통', silk: '#121216', sheen: '#7c7c92' },
-	tang: { en: 'Tang', ko: '당', silk: '#96391a', sheen: '#f39a62' },
-	yamato: { en: 'Yamato', ko: '왜', silk: '#952759', sheen: '#f58cbc' },
-	joseon: { en: 'Old Joseon', ko: '고조선', silk: '#15465f', sheen: '#66b2dc' },
-	tamla: { en: 'Tamla', ko: '탐라', silk: '#b34a16', sheen: '#fc9f5a' }
-};
-const NATION_ORDER = Object.keys(NATIONS) as Nation[];
-
-const CATEGORIES: Record<Category, { en: string; ko: string }> = {
-	crown: { en: 'Royal Crowns', ko: '왕관' },
-	gilt: { en: 'Gold & Gilt Caps', ko: '금·금동 관모' },
-	feather: { en: 'Feather & Silk Caps', ko: '조우관·비단 관모' },
-	armour: { en: 'Helmets & Ritual Bronze', ko: '투구·의기' },
-	arms: { en: 'Swords, Bow & Halberd', ko: '도검·활·극' }
-};
-const CATEGORY_ORDER = Object.keys(CATEGORIES) as Category[];
-
-/** The five rows when sorted by nation: the three kingdoms each take one, the rest share. */
-const NATION_ROWS: Nation[][] = [['silla'], ['baekje'], ['goguryeo'], ['gaya', 'buyeo'], ['samhan', 'tang', 'yamato', 'joseon', 'tamla']];
-
-type ExhibitSpec = {
-	id: string;
-	nation: Nation;
-	category: Category;
-	mount: MountKind;
-	en: string;
-	ko: string;
-	status: LabelStatus;
-	date: string;
-	size: string;
-	where: string;
-	note: string;
-	/** Correction from the model's units to true metres (every piece is shown at 1 : 1). */
-	scale?: number;
-	/** Height of the model's origin above its mount, metres. */
-	seat?: number;
-	/** Camera yaw when the piece is brought forward, radians from straight on. */
-	yaw?: number;
-	board?: string;
-	make: (mats: RelicMats) => THREE.Group;
-};
 
 const EXHIBITS: ExhibitSpec[] = [
 	/* -------------------------------------------------- royal crowns */
 	{
 		id: 'silla',
+		unique: true,
 		nation: 'silla',
 		category: 'crown',
 		mount: 'crown',
@@ -104,6 +35,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'baekje',
+		unique: true,
 		nation: 'baekje',
 		category: 'crown',
 		mount: 'cap',
@@ -117,6 +49,22 @@ const EXHIBITS: ExhibitSpec[] = [
 		yaw: 0.5,
 		board: '/crown_baekje.jpeg',
 		make: (m) => baekjeCrown(m)
+	},
+	{
+		id: 'baekje-queen',
+		unique: true,
+		nation: 'baekje',
+		category: 'crown',
+		mount: 'cap',
+		en: 'Baekje queen’s cap ornaments',
+		ko: '무령왕비 금제 관식',
+		status: 'excavated',
+		date: 'c. 529, tomb of King Muryeong',
+		size: '22.6 cm tall, 13.4 cm wide',
+		where: 'Gongju National Museum · National Treasure 155',
+		note: 'The queen’s pair, found by her head. Each is one thin gold sheet cut through: a vase stands on an upturned lotus, palmette sprays climb from it on both sides, and a flame bud closes the top. Where the king’s ornaments are lopsided and hung with spangles, hers are symmetrical and bare. They stood at either side of a black silk cap.',
+		yaw: 0.4,
+		make: baekjeQueenOrnaments
 	},
 	{
 		id: 'goguryeo',
@@ -136,6 +84,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'gaya',
+		unique: true,
 		nation: 'gaya',
 		category: 'crown',
 		mount: 'crown',
@@ -154,6 +103,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	/* -------------------------------------------------- gold and gilt caps */
 	{
 		id: 'silla-hat',
+		unique: true,
 		nation: 'silla',
 		category: 'gilt',
 		mount: 'cap',
@@ -169,6 +119,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'silla-butterfly',
+		unique: true,
 		nation: 'silla',
 		category: 'gilt',
 		mount: 'cap',
@@ -199,6 +150,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'geunchogo',
+		unique: true,
 		nation: 'baekje',
 		category: 'gilt',
 		mount: 'cap',
@@ -292,7 +244,8 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'crow-cap',
-		nation: 'buyeo',
+		unique: true,
+		nation: 'myth',
 		category: 'feather',
 		mount: 'cap',
 		en: 'Crow-feather cap of Haemosu',
@@ -303,7 +256,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'Chronicle board, from the Lay of King Dongmyeong',
 		note: 'The poem gives the sun’s son a crown of crow feathers on his head and a dragon-light sword at his waist. A black silk skullcap under a gold vine band, with two crow flight feathers rising from ginkgo-leaf plaques.',
 		board: '/obj_crow_cap.png',
-		make: crowCap
+		make: crowCap,
+		story: 'Haemosu, the sun’s son, comes down to Buyeo in a five-dragon chariot wearing this cap. Founding myths belong to no one kingdom, so it stands with the myths.',
 	},
 	{
 		id: 'baekje-silver',
@@ -350,11 +304,11 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: yamatoCap
 	},
 
-	/* -------------------------------------------------- helmets and ritual bronze */
+	/* -------------------------------------------------- helm and headband */
 	{
 		id: 'muryuk-helm',
 		nation: 'gaya',
-		category: 'armour',
+		category: 'helm',
 		mount: 'helm',
 		en: 'Gaya cone helmet',
 		ko: '가야 종장판 투구',
@@ -368,42 +322,175 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: gayaConeHelmet
 	},
 	{
-		id: 'chunji-helm',
-		nation: 'tamla',
-		category: 'armour',
-		mount: 'helm',
-		en: 'Iron helmet of Chunjiwang',
+		id: 'chunji-band',
+		unique: true,
+		nation: 'myth',
+		category: 'feather',
+		mount: 'crown',
+		en: 'Iron Headband of Chunji',
 		ko: '천지쇠테',
 		status: 'fictional',
 		date: 'The Tamla tales',
-		size: 'Bowl 18 cm; wings 28 cm',
+		size: 'Hoop 19 cm across, 4 cm deep; feathers 33 cm',
 		where: 'Chronicle board',
-		note: 'A heavy fluted iron helm with a ridge crest, a studded brow band and two copper wing feathers at the temples.',
-		seat: 0.09,
-		board: '/obj_chunji_helmet.png',
-		make: chunjiHelmet
+		note: 'Not a helmet. A plain hoop of bright grey iron with rolled rims, a rayed sun boss at the brow, and at each temple a tall spray of black-green cock feathers streaked with red over a tuft of down. In the tale the Heavenly King drops it on Sumyung Jangja’s head, where it tightens.',
+		seat: -0.038,
+		board: '/obj_chunji_band.png',
+		make: chunjiHeadband,
+		story: 'Chunjiwang, the Heavenly King of the Tamla creation tale, drops this hoop on the head of the miser Sumyung Jangja, where it tightens.',
+	},
+
+	/* -------------------------------------------------- gold work and treasures */
+	{
+		id: 'silla-earrings',
+		unique: true,
+		nation: 'silla',
+		category: 'gold',
+		mount: 'hang',
+		en: 'Silla thick-ring gold earrings',
+		ko: '경주 부부총 금귀걸이 (태환이식)',
+		status: 'excavated',
+		date: '6th century',
+		size: '8.7 cm long; ring 3.8 cm across',
+		where: 'National Museum of Korea · National Treasure 90 (Bomun-dong couple’s tomb)',
+		note: 'The finest of all Silla earrings. The fat hollow ring is netted with hundreds of gold grains in tortoise-shell hexagons, a four-petal flower in each. Below hangs a ball built of small rings, skirted with heart leaves, and a large nib-shaped leaf at the end. They fit in a palm: bring them forward to see the grains.',
+		yaw: 0.2,
+		make: sillaEarrings
+	},
+	{
+		id: 'gyerim-dagger',
+		unique: true,
+		nation: 'silla',
+		category: 'gold',
+		mount: 'easel',
+		en: 'Gyerim-ro jewelled dagger',
+		ko: '경주 계림로 보검',
+		status: 'excavated',
+		date: '5th–6th century',
+		size: '36 cm',
+		where: 'Gyeongju National Museum · Treasure 635 (Gyerim-ro tomb 14)',
+		note: 'A dagger sheath like nothing else in Korea: gold cells set with garnet and glass, edged in gold grains, with a half-round pommel and a P-shaped mount at one side. The work is from the steppe or the Black Sea coast, and it came the length of the Silk Road to lie in a Silla tomb.',
+		yaw: 0.12,
+		make: gyerimDagger,
+		look: ['It is a centimetre thick: turn it and the edge shows', 'Every garnet and glass stone is a cabochon in its own gold collar', 'Rows of gold granules edge the sheath, the mouth plate and the pommel arch', 'Three whorl medallions: three garnet commas chasing round a blue glass eye', 'Two belt loops on the back of the long mount'],
+	},
+	{
+		id: 'sun-crow',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'gold',
+		mount: 'easel',
+		en: 'Goguryeo sun-crow openwork plaque',
+		ko: '진파리 해뚫음무늬 금동장식',
+		status: 'excavated',
+		date: '6th century',
+		size: 'About 13 cm tall, 22.8 cm wide',
+		where: 'Korean Central History Museum, Pyongyang (Jinpa-ri tomb 7)',
+		note: 'Goguryeo’s own emblem. Inside a beaded rim a ring holds the three-legged crow that lives in the sun; a phoenix flies over it and a dragon climbs at each side through cloud-flames. The pierced gilt sheet was laid over the wings of jewel beetles, so the pattern stood in gold on shifting green.',
+		yaw: 0.14,
+		make: sunCrowPlaque
+	},
+	{
+		id: 'incense-burner',
+		unique: true,
+		nation: 'baekje',
+		category: 'gold',
+		mount: 'vessel',
+		en: 'Baekje gilt-bronze incense burner',
+		ko: '백제 금동대향로',
+		status: 'excavated',
+		date: '6th–7th century, Sabi period',
+		size: '61.8 cm tall, 11.8 kg',
+		where: 'Buyeo National Museum · National Treasure 287',
+		note: 'Found in 1993 in the mud of a workshop tank at the Neungsan-ri temple site. A dragon rears out of the waves with a lotus bud in its mouth: that is the bowl. The lid is the mountain of the immortals, seventy-four peaks in five tiers with five musicians seated among the highest, and the smoke leaves by holes hidden behind the ridges. A phoenix stands on the summit with a pearl under its chin.',
+		yaw: 0.3,
+		make: incenseBurner
+	},
+
+	/* -------------------------------------------------- ritual bronze and clay */
+	{
+		id: 'bronze-daggers',
+		nation: 'joseon',
+		category: 'ritual',
+		mount: 'easel',
+		en: 'Bronze daggers of Old Joseon',
+		ko: '비파형 동검·세형 동검',
+		status: 'excavated',
+		date: '8th–2nd century BC',
+		size: 'Mandolin dagger 33.4 cm; slender dagger about 32 cm',
+		where: 'National Museum of Korea (Songguk-ri and others)',
+		note: 'Where these are found is how Old Joseon is mapped. The older blade swells like a lute, with a barb on each edge, and was cast apart from its T-shaped hilt. The slender dagger that followed keeps the midrib and a notch low on each edge. Both were for show as much as for use.',
+		yaw: 0.12,
+		make: bronzeDaggers
+	},
+	{
+		id: 'mirror',
+		unique: true,
+		nation: 'joseon',
+		category: 'ritual',
+		mount: 'easel',
+		en: 'Fine-lined bronze mirror',
+		ko: '정문경 (잔무늬 거울)',
+		status: 'excavated',
+		date: '3rd–2nd century BC',
+		size: '21.2 cm across',
+		where: 'Korean Christian Museum, Soongsil University · National Treasure 141',
+		note: 'The back is shown; the other side was the mirror. Some thirteen thousand lines a third of a millimetre apart are cast into it, in three ring zones of triangles, each hatched against its neighbours, with eight pairs of concentric circles in the outer zone. Two knobs off the centre took a cord, so it hung on a shaman’s chest and threw the sun.',
+		yaw: 0.14,
+		make: fineLineMirror
 	},
 	{
 		id: 'paljuryeong',
 		nation: 'joseon',
-		category: 'armour',
+		category: 'ritual',
 		mount: 'bell',
 		en: 'Eight-branched bronze bell',
 		ko: '팔주령',
 		status: 'excavated',
 		date: '3rd–2nd century BC',
-		size: '12–14 cm across',
-		where: 'National Museum of Korea · National Treasures 143 and 146',
-		note: 'A shaman’s rattle that fits in the hand: an eight-pointed bronze plate with a sun cut in its face and a slotted bell at every point.',
-		scale: 0.56,
-		seat: 0.11,
+		size: '12.3 cm across',
+		where: 'Gwangju National Museum · National Treasure 143 (Daegok-ri, Hwasun); found in pairs',
+		note: 'A shaman’s rattle that fits in the hand: an eight-pointed bronze plate with a rayed sun cast in its face and a slit bell holding a bronze pellet at every point.',
+		seat: 0.118,
 		board: '/obj_octogonal_bell.png',
 		make: octagonalBell
+	},
+	{
+		id: 'gaya-wheel-cup',
+		unique: true,
+		nation: 'gaya',
+		category: 'ritual',
+		mount: 'vessel',
+		en: 'Gaya wheel-shaped horn cup',
+		ko: '도기 바퀴장식 뿔잔',
+		status: 'excavated',
+		date: '5th–6th century',
+		size: '18.5 cm tall, 24 cm wide',
+		where: 'Jinju National Museum · Treasure 637',
+		note: 'Two horn cups joined in a bow stand on a slit trumpet foot, with a spoked wheel at either side and fern curls between the mouths. Grey stoneware fired above 1,000 degrees. It was made for a grave: the wheels carry the dead.',
+		yaw: 0.3,
+		make: gayaWheelCup
+	},
+	{
+		id: 'gaya-flame-cup',
+		nation: 'gaya',
+		category: 'ritual',
+		mount: 'vessel',
+		en: 'Ara Gaya flame-window pedestal dish',
+		ko: '아라가야 불꽃무늬 굽다리접시',
+		status: 'excavated',
+		date: '5th century',
+		size: 'About 22 cm with its lid',
+		where: 'Haman Museum (Marisan tombs)',
+		note: 'Every Gaya state pierced the feet of its dishes, and each cut its own shape. Haman’s is a flame. Find a foot with these windows anywhere on the peninsula or in Japan and you know where it was fired.',
+		yaw: 0.3,
+		make: gayaFlameCup
 	},
 
 	/* -------------------------------------------------- arms */
 	{
 		id: 'chiljido',
+		unique: true,
 		nation: 'baekje',
 		category: 'arms',
 		mount: 'sword',
@@ -413,14 +500,17 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'Dated 369 by its inscription',
 		size: '74.9 cm; blade 65.5 cm',
 		where: 'Isonokami Shrine, Nara · National Treasure of Japan',
-		note: 'Forged iron, rusted dark, with no hilt and nothing to hold one: it was made to be shown. Six horn-shaped branches leave the blade in turn, left then right. Gold wire is hammered into both faces, 34 characters on the front and 27 on the back, saying Baekje’s crown prince had it made for the king of Wa.',
+		note: 'Shown as it was made, not as it survives: bright grey iron ground to an edge all round. Six branches leave the straight blade at right angles, three a side and staggered, and each bends up to stand beside it; with the point they make seven. Gold wire is hammered into both faces between ruled lines. The front (34 characters) reads 泰△四年五月十六日丙午正陽 造百練銕七支刀 出辟百兵 宜供供侯王: made at noon of a hundred-times-forged iron, it turns aside a hundred soldiers and is fit for a king. The back (27) reads 先世以來未有此刀 百濟王世子奇生聖音 故爲倭王旨造 傳示後世: no such sword since ancient times; Baekje’s crown prince had it made for the king of Wa, to be shown to later ages. The original has a bare tang and is now rusted dark; the black lacquer hilt with its gold collar and cap is the chronicle’s.',
 		yaw: 0.08,
 		board: '/obj_chiljido.png',
-		make: sevenBranchedSword
+		make: sevenBranchedSword,
+		look: ['Each branch is a hook: out at a right angle, then up, ending in a blunt point', 'Left and right branches are staggered, never opposite', 'A bright bevel runs round every edge, branches included', 'Gold characters between two ruled gold lines on both faces; lost characters are flecks', 'Black lacquer hilt, gold collar and cap, a small gold seven-branched sword on the grip'],
+		story: 'Geunchogo’s crown prince Geungusu has it forged in 369 for the king of Wa. It was never meant to cut: it is a patent of alliance.',
 	},
 	{
 		id: 'dragon-sword',
-		nation: 'buyeo',
+		unique: true,
+		nation: 'myth',
 		category: 'arms',
 		mount: 'sword',
 		en: 'Dragon Sword of Haemosu',
@@ -429,10 +519,12 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'The founding myth',
 		size: 'About 86 cm',
 		where: 'Chronicle board, from the Lay of King Dongmyeong',
-		note: 'A straight blued blade with bright edges, a gold dragon-mouth guard, a grip coiled with a gold dragon and a dragon-head pommel.',
+		note: 'A straight double-edged blade of blued steel with a bright ridge and edges, held in a gold dragon’s mouth. A second dragon coils five times round the grip and a third is the pommel.',
 		yaw: 0.08,
 		board: '/obj_dragon_sword.png',
-		make: dragonSword
+		make: dragonSword,
+		look: ['Three dragons: one is the pommel, one coils five times round the grip, one holds the blade in its jaws', 'Blued flats with bright ground edges and a bright ridge', 'Jade eyes on every head'],
+		story: 'The Dragon-Light Sword (용광검) hangs at Haemosu’s waist in the Lay of King Dongmyeong.',
 	},
 	{
 		id: 'hwandudaedo',
@@ -445,13 +537,48 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '3rd–7th century',
 		size: 'About 86 cm; grip to blade 1 : 3',
 		where: 'Found in the tombs of Silla, Baekje, Gaya and Goguryeo alike',
-		note: 'The one sword of every Samhan kingdom, so it stands on black. A hollow ring at the butt, a short wrapped grip, a thin collar with no guard, and a straight single-edged blade. Only the figure inside the ring changes with its owner.',
+		note: 'The one sword of every Samhan kingdom, so it stands on black. A hollow ring at the butt holds a cast figure; below it a gold band throws a pointed tongue over a one-fist grip of black cord crossed over gold; a thin gold collar, never a guard; then a straight single-edged blade three times the length of the handle, with a narrow fuller along its back. Only the figure inside the ring changes with its owner. This one is the phoenix.',
 		yaw: 0.08,
 		board: '/sw_bidam.png',
-		make: ringPommelSword
+		make: ringPommelSword,
+		look: ['The ring is two rolled rims with a row of beads between them', 'The phoenix faces left: crest, hooked beak, one wing thrown up, two legs on the ring', 'Handle to blade is 1 : 3', 'No guard: only a collar with a tongue back over the grip', 'The back of the blade is straight; the edge sweeps up to the point'],
+	},
+	{
+		id: 'muryeong-sword',
+		unique: true,
+		nation: 'baekje',
+		category: 'arms',
+		mount: 'sword',
+		en: 'Dragon ring sword of King Muryeong',
+		ko: '무령왕 용봉문 환두대도',
+		status: 'excavated',
+		date: 'c. 525, tomb of King Muryeong',
+		size: 'About 82 cm',
+		where: 'Gongju National Museum',
+		note: 'The sword at the king’s left side. A single dragon’s head on a short neck fills a plain ring; the grip is wound in gold and silver wire by turns, between two gilt bands of tortoise-shell cells with a phoenix in each.',
+		yaw: 0.08,
+		make: muryeongSword,
+		look: ['One dragon’s head, snout to the left, inside a plain brushed ring', 'Gold and silver wire wound by turns on the grip', 'Hexagonal tortoise-shell cells on the bands at each end of the grip'],
+	},
+	{
+		id: 'three-ring-sword',
+		nation: 'silla',
+		category: 'arms',
+		mount: 'sword',
+		en: 'Silla three-ring sword',
+		ko: '신라 삼루환두대도',
+		status: 'excavated',
+		date: '5th–6th century',
+		size: 'About 88 cm',
+		where: 'Gyeongju tombs: Hwangnam Daechong, Cheonmachong, Geumgwanchong',
+		note: 'Silla’s own form of the ring sword: three rings joined as a clover at the butt, one ring outermost and two against the band, and a grip sheathed in silver punched into scales. The highest tombs of Gyeongju each held one.',
+		yaw: 0.08,
+		make: threeRingSword,
+		look: ['The single ring is at the very end; the pair sits against the hilt band', 'Each ring has a raised rim on both faces', 'Fish-scale punching on the silver grip'],
 	},
 	{
 		id: 'saingeom',
+		unique: true,
 		nation: 'silla',
 		category: 'arms',
 		mount: 'sword',
@@ -461,14 +588,60 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '7th century',
 		size: 'About 86 cm',
 		where: 'Chronicle board',
-		note: 'A straight dark blade set with seven gold star discs, a gold lotus guard, a relief grip and a beast-ring pommel on a Silla-blue cord.',
+		note: 'The Kim line’s fish sword made a king’s. A straight double-edged blade of blued steel with bright edges; the Seven Stars of the Dipper are let into one face in gold and joined by a gold line, and the sword’s incantation runs down the other. Gaya’s twin fish chase each other inside a beaded ring and again in a gold roundel at the root of the blade. A lotus cup of two rows of petals guards the hand, the grip is rose gold chased with tiger stripes, and ribbons of Silla blue are tied at the guard and through the ring.',
 		yaw: 0.08,
 		board: '/obj_treasure_sword.png',
-		make: tigerSword
+		make: tigerSword,
+		rest: 0.38,
+		look: ['Two fish head to tail in the ring: the twin-fish emblem of Geumgwan Gaya, Yushin’s house', 'The same emblem as a gold roundel where the blade leaves the guard', 'Tiger stripes chased round the rose-gold grip', 'A lotus guard: ten petals laid back, ten standing', 'Seven gold stars joined by a line on the front; twenty-four characters on the back', 'Blue silk ribbons at guard and ring move in the wind'],
+		story: 'Kim Yushin is the great-grandson of Guhyeong, last king of Geumgwan Gaya. He carries the Gaya fish into Silla’s service; the stars are the ones he prayed to in the cave on Mount Danseok.',
+	},
+	{
+		id: 'gesomun-swords',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'arms',
+		mount: 'rack',
+		en: 'Five swords of Yeon Gesomun',
+		ko: '연개소문의 오도 (五刀)',
+		status: 'recorded',
+		date: '642–666',
+		size: 'Four of 86 cm and one of 92 cm, in a lacquer rack',
+		where: 'Old Book of Tang 199: 身佩五刀, 左右莫敢仰視 (he wore five blades on his body; no one near him dared look up)',
+		note: 'The Tang histories say only that the Grand Commander wore five swords at once and that men knelt so he could mount his horse from their backs. The chronicle names them: four Crow Blades, one for each march of the kingdom, and the Grand Commander’s own, taken at the banquet of 642. All five are ring swords with the three-legged crow of the sun in the ring. They stand points down in a black lacquer rack, tied with ribbons in the colours of the five directions. From the left: East, blue, the blade he was born to; North, black, its edge nicked on Khitan bridle iron; the Grand Commander’s, yellow, the longest, with a haetae mask on its band; South, red; West, white.',
+		look: [
+			'The three-legged crow in every ring: crest, hooked beak, one wing up, three legs braced on the rim',
+			'Each ring is two rolled rims with a row of beads between',
+			'The middle sword is longer and carries a horned haetae mask on the band under its ring',
+			'Grip cord and ribbon are dyed to the direction: blue east, black north, yellow centre, red south, white west',
+			'No guards: a gold collar with a pointed tongue at each end of the grip'
+		],
+		story: 'Yeon Gesomun kills King Yeongnyu and the court at a banquet in 642 and rules Goguryeo as Dae Mangniji until his death. He wears all five on his back and belt; nobody else in the chronicle carries more than one.',
+		yaw: 0.2,
+		board: '/sword_crow.png',
+		make: gesomunFiveSwords
+	},
+	{
+		id: 'pommel-rack',
+		nation: 'samhan',
+		category: 'arms',
+		mount: 'rack',
+		en: 'Ring pommels of the chronicle',
+		ko: '환두 문양: 천마·해룡·연화',
+		status: 'recorded',
+		date: '7th century',
+		size: '86–90 cm',
+		where: 'Chronicle boards of the pommel figures',
+		note: 'A ring sword names its owner by what stands in the ring. Three are racked here to be compared. Left, the heavenly horse of Bidam: head drawn back on an arched neck, the mane and tail thrown up as flame. Middle, the sea dragon of Chunchu’s line, carried by Munmu: one dragon bent in an S with flames along its back. Right, the lotus of the Baekje court: a bud between opening petals, a curl of flame rising from it. These three stand in plain brushed rings; the crow and the twin fish, in the beaded ring, are on the swords of Gesomun and Yushin.',
+		look: ['Horse, dragon and lotus are cast in the round and stand clear of the ring', 'Plain brushed rings here; beaded rings on the crow and fish swords', 'The dragon sword is the longest of the three'],
+		yaw: 0.2,
+		board: '/sword_dragon.png',
+		make: pommelRack
 	},
 	{
 		id: 'jumong-bow',
-		nation: 'goguryeo',
+		unique: true,
+		nation: 'myth',
 		category: 'arms',
 		mount: 'bow',
 		en: 'Mulberry bow of Jumong',
@@ -480,10 +653,12 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A horn-and-sinew reflex bow on a mulberry core, shown strung and level. The ears are black horn, the grip crimson leather, and two silk ribbons hang from one nock. Its birch-bark quiver lies in front.',
 		yaw: 0.06,
 		board: '/obj_jumong_bow.png',
-		make: jumongBow
+		make: jumongBow,
+		story: 'Jumong (‘the good archer’) leaves Buyeo with this bow and founds Goguryeo. His son Yuri later proves himself by finding the broken half of a sword; the bow is never passed on.',
 	},
 	{
 		id: 'fangtian-ji',
+		unique: true,
 		nation: 'tang',
 		category: 'arms',
 		mount: 'pole',
@@ -496,650 +671,212 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'The Tang general carries no ring sword at all. A leaf spearhead with a crescent blade braced on each side, on a red-lacquered shaft banded in gilt, with a horsehair tassel under the head. It stands taller than anything else in the hall.',
 		yaw: 0.2,
 		make: fangtianJi
+	},
+	/* -------------------------------------------------- helmets (the figures in the hall of dress wear these same models) */
+	{
+		id: 'silla-helm',
+		nation: 'silla',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Silla helmet of upright plates',
+		ko: '신라 종장판 투구',
+		status: 'excavated',
+		date: '4th–5th century',
+		size: 'Bowl 22 cm; about 40 cm with the plume',
+		where: 'Vertical-plate helmets from the tombs of Gyeongju and of Bokcheon-dong, Busan (Gyeongju and Gimhae National Museums)',
+		note: 'The helmet Silla and Gaya shared. Long iron strips, bowed like barrel staves, are riveted or laced edge to edge into a tall bell and closed at the top by a small domed cap. Cheek guards of small plates hang beside the face and a neck guard falls to the shoulders. The red plume is the chronicle’s.',
+		look: ['Count the rivet lines: one to a strip', 'The neck guard’s rows each hang outside the row above'],
+		seat: -0.1,
+		board: '/research/silla-sara-ri-armor.jpg',
+		make: sillaPlateHelm
+	},
+	{
+		id: 'goguryeo-helm',
+		nation: 'goguryeo',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Goguryeo horned helmet',
+		ko: '고구려 뿔투구',
+		status: 'recorded',
+		date: '4th–6th century',
+		size: 'Bowl 18 cm; horns rise 22 cm',
+		where: 'Murals of Anak tomb 3 (357), Samsilchong and Tonggou tomb 12; iron helmet plates from the Achasan forts, Seoul',
+		note: 'The armoured riders in Goguryeo’s tomb murals wear a rounded helmet with a plume at the crown and a projection like a horn or a wing rising at each temple. No whole one has been dug up; what the forts on Mount Acha have given is the bowl in pieces, small iron plates once laced together. The horns here are gilt, after the chronicle’s boards.',
+		seat: -0.07,
+		board: '/ref_gaemamusa.png',
+		make: goguryeoHornHelm
+	},
+	{
+		id: 'baekje-helm',
+		unique: true,
+		nation: 'baekje',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Gyebek’s helmet',
+		ko: '계백의 투구',
+		status: 'fictional',
+		date: '660',
+		size: 'Bowl 15 cm; feathers 34 cm',
+		where: 'The chronicle’s board for Gyebek',
+		note: 'No complete helmet of Sabi-period Baekje has been found, so this one is the chronicle’s: a round iron bowl with a deep neck guard, and three pheasant tail feathers in a gilt cup. The round bowl sets Baekje apart from the tall helms of Silla and Gaya in every battle scene.',
+		story: 'Gyebek wears it at Hwangsanbeol in 660, where five thousand hold fifty thousand through four fights.',
+		seat: -0.05,
+		board: '/ch_gyebek_general.png',
+		make: baekjeRoundHelm
+	},
+	{
+		id: 'baekje-lacquer-helm',
+		nation: 'baekje',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Baekje lacquered helmet',
+		ko: '백제 옻칠 투구',
+		status: 'placed',
+		date: '7th century',
+		size: 'Bowl 15 cm',
+		where: 'Placed with the lacquered armour of Gongsanseong, Gongju (dated 645)',
+		note: 'The armour from the Gongsanseong reservoir is lacquered hide, black and glossy. This helmet is made to go with it: the same round bowl as Gyebek’s, in black lacquer laced with yellow cord, with a gilt knob. It is a placement, not a find.',
+		seat: -0.05,
+		board: '/research/still-baekje-lacquer.jpg',
+		make: baekjeLacquerHelm
+	},
+	{
+		id: 'tang-helm',
+		nation: 'tang',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Tang helmet',
+		ko: '당 투구',
+		status: 'recorded',
+		date: '7th century',
+		size: 'Bowl 15 cm',
+		where: 'Painted pottery warriors from the tomb of Zheng Rentai (664), Liquan, Shaanxi; guardian figures of early Tang tombs',
+		note: 'A round bowl with a tassel at the crown, a deep neck guard, and ear flaps rolled up and outward, as the pottery warriors of seventh-century Tang tombs wear it. It goes with the bright-light armour.',
+		seat: -0.05,
+		make: tangHelm
+	},
+	{
+		id: 'yamato-helm',
+		nation: 'yamato',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Yamato prowed helmet',
+		ko: '왜 충각부 투구',
+		status: 'excavated',
+		date: '5th–6th century',
+		size: 'Bowl 15 cm',
+		where: 'Shōkaku-tsuki kabuto from the mounded tombs of the Kofun period (Tokyo National Museum); haniwa warrior of Ōta, Gunma',
+		note: 'Iron bands riveted round a bowl, and a top plate that runs from the crown forward and juts at the brow like the ram of a ship, which is what its name means. Cheek guards and a neck guard hang from the rim. Many survive from the great mounded tombs of the fifth and sixth centuries.',
+		seat: -0.05,
+		make: yamatoProwHelm
+	},
+
+	/* -------------------------------------------------- court headdresses and the hats of the gods */
+	{
+		id: 'mian',
+		nation: 'tang',
+		category: 'crown',
+		mount: 'cap',
+		en: 'Mian crown of the Tang emperor',
+		ko: '당 황제 면류관 (袞冕)',
+		status: 'recorded',
+		date: '7th century',
+		size: 'Board 20 × 42 cm; strings 16 cm',
+		where: 'Old Book of Tang 45, Treatise on Carriages and Dress: 垂白珠十二旒; Thirteen Emperors scroll attributed to Yan Liben (Museum of Fine Arts, Boston)',
+		note: 'The crown of the gunmian, the emperor’s highest dress. Twelve strings of white jade beads hang before the face and twelve behind, from a board that is black above and crimson beneath, round in front and square at the back. A jade pin holds the cap to the topknot, cords tie under the chin, and a plug of yellow silk hangs at each ear. Twelve strings were the emperor’s alone; the crown prince and the first rank had nine.',
+		look: ['Count the strings: twelve, and twelve beads on each', 'The board tips forward, so the beads swing in front of the eyes', 'A plug of yellow silk hangs beside each ear'],
+		yaw: 0.6,
+		make: mianCrown
+	},
+	{
+		id: 'flower-hairpins',
+		nation: 'tang',
+		category: 'gilt',
+		mount: 'cap',
+		en: 'Flower hairpins of a Tang consort',
+		ko: '당 내명부 화채 (鈿釵)',
+		status: 'recorded',
+		date: '7th century',
+		size: 'Plaques 3 cm; pendants 28 cm',
+		where: 'Old Book of Tang 45 (鈿釵禮衣: 一品九鈿, 二品八鈿 …); crown of Empress Xiao of Sui, excavated at Yangzhou in 2013',
+		note: 'A court lady’s rank was counted on her head. For the dress of audience the statutes give gold flower plaques by rank: nine for the first, eight for the second, down to five for the fifth, and the empress’s crown stood above them all with twelve flower trees. One such crown survives, buried at Yangzhou with Empress Xiao of Sui and lifted out in 2013: flower sprays on gilt wires over a frame, with a wing-shaped plate at each temple. The eight plaques here are a consort of the second rank.',
+		look: ['Eight plaques: the second rank', 'Behind each plaque a spray of small flowers on a wire', 'A wing-shaped plate sweeps back from each temple'],
+		make: flowerHairpins
+	},
+	{
+		id: 'reaper-gat',
+		unique: true,
+		nation: 'myth',
+		category: 'feather',
+		mount: 'cap',
+		en: 'Hat of the death-messenger',
+		ko: '저승차사의 갓',
+		status: 'fictional',
+		date: 'The kut tales',
+		size: 'Brim 50 cm across; crown 12.5 cm',
+		where: 'The chronicle’s board for Kangrim; Chasa bonpuri of Jeju',
+		note: 'A black horsehair hat with a brim wide enough to hide the eyes, tied with white strings. The gat is the hat of Joseon, a thousand years later than the wars. It is here because the gods of musok are dressed as the mudang dress them in the kut that is still danced, and there the messenger of the dead comes in black under this hat. The chronicle keeps that image and does not invent an older one.',
+		story: 'Kangrim wears it. Under its brim no one has seen his eyes.',
+		board: '/ch_kangrim.png',
+		make: reaperGat
+	},
+	{
+		id: 'bari-gat',
+		unique: true,
+		nation: 'myth',
+		category: 'feather',
+		mount: 'cap',
+		en: 'Bari’s feathered hat',
+		ko: '바리의 깃 꽂은 갓',
+		status: 'fictional',
+		date: 'The kut tales',
+		size: 'Brim 48 cm across; feathers 21 cm',
+		where: 'The chronicle’s board for Bari; the Bari-gongju kut',
+		note: 'The hat a mudang puts on to dance as an officer-god: black horsehair, two tall orange feathers at the crown and red strings. Bari is the first of all mudang, so the chronicle gives her the hat her daughters wear. Like the death-messenger’s, it is a Joseon hat on an older goddess.',
+		story: 'Bari, the seventh daughter who was thrown away, wears it when she leads the dead across.',
+		board: '/ch_bari.png',
+		make: bariGat
 	}
 ];
 
-/* ------------------------------------------------------------------ stands */
-
-/** Table top width, depth and height by what stands on it. */
-const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
-	crown: { w: 0.56, d: 0.56, h: 0.9 },
-	cap: { w: 0.56, d: 0.56, h: 0.9 },
-	helm: { w: 0.56, d: 0.56, h: 0.9 },
-	bell: { w: 0.5, d: 0.5, h: 0.9 },
-	sword: { w: 1.04, d: 0.5, h: 0.9 },
-	bow: { w: 1.36, d: 0.56, h: 0.9 },
-	pole: { w: 0.6, d: 0.6, h: 0.26 }
+const CROWNS: HallSpec = {
+	id: 'crowns',
+	exhibits: EXHIBITS,
+	categories: {
+		crown: { en: 'Royal Crowns', ko: '왕관' },
+		gilt: { en: 'Gold & Gilt Caps', ko: '금·금동 관모' },
+		feather: { en: 'Feather Caps, Hats & Headband', ko: '조우관·갓·쇠테' },
+		helm: { en: 'Helmets', ko: '투구' },
+		gold: { en: 'Gold Work & Treasures', ko: '금공예·보물' },
+		ritual: { en: 'Ritual Bronze & Gaya Clay', ko: '청동 의기·가야 토기' },
+		arms: { en: 'Swords, Bow & Halberd', ko: '도검·활·극' }
+	},
+	// the four kingdoms each take a row, the others share one, and the myths stand apart at the back
+	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['joseon', 'buyeo', 'samhan', 'tamla', 'tang', 'yamato'], ['myth']],
+	kindRows: [
+		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'helm'] },
+		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual'] },
+		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['arms'] },
+		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather'] },
+		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
+		{ en: 'Types · bronze and clay', ko: '일반 유형 · 청동·토기', unique: false, categories: ['gold', 'ritual'] },
+		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
+	],
+	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } }
 };
 
-const SLAB = 0.05;
-/** Swords lie on two cradles, point raised 20° to the right. */
-const SWORD_TILT = Math.PI * 0.11;
-const SWORD_REST = 0.2;
-
-type StandMats = {
-	silk: THREE.Material;
-	trim: THREE.Material;
-	brass: THREE.Material;
-	stone: THREE.Material;
-	core: THREE.Material;
-};
-
-/** Text that shrinks until it fits. */
-function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, size: number, font: (px: number) => string): void {
-	let px = size;
-	g.font = font(px);
-	while (px > 12 && g.measureText(text).width > max) {
-		px -= 2;
-		g.font = font(px);
-	}
-	g.fillText(text, x, y);
-}
-
-/** The caption plate on a stand: a nation bar, the Korean and English names, and the nation and date. */
-function plaqueTexture(ex: ExhibitSpec): THREE.CanvasTexture {
-	const [c, g] = paintCanvas(768, 232);
-	const nation = NATIONS[ex.nation];
-	const grad = g.createLinearGradient(0, 0, 0, 232);
-	grad.addColorStop(0, '#1d1c1f');
-	grad.addColorStop(1, '#0d0d0f');
-	g.fillStyle = grad;
-	g.fillRect(0, 0, 768, 232);
-	g.strokeStyle = '#b89a5c';
-	g.lineWidth = 3;
-	g.strokeRect(9, 9, 750, 214);
-	g.fillStyle = ex.nation === 'samhan' ? '#8a8a96' : nation.silk;
-	g.fillRect(30, 32, 12, 168);
-	g.textBaseline = 'alphabetic';
-	g.fillStyle = '#ecd08a';
-	fitText(g, ex.ko, 62, 92, 676, 62, (px) => `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`);
-	g.fillStyle = '#e8e2d4';
-	fitText(g, ex.en, 62, 142, 676, 32, (px) => `500 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
-	g.fillStyle = '#a39c8e';
-	fitText(g, `${nation.en} · ${ex.date}`, 62, 188, 676, 24, (px) => `400 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
-	const tex = new THREE.CanvasTexture(c);
-	tex.colorSpace = THREE.SRGBColorSpace;
-	tex.anisotropy = 8;
-	tex.userData.owned = true;
-	return tex;
-}
+const BY_ID = new Map(EXHIBITS.map((ex) => [ex.id, ex]));
 
 /**
- * One stand: a stone slab, a table under a draped silk cloth with a gold-thread border, the mount
- * its piece needs, and a caption plate on the front of the top. Returns where the piece's origin sits.
+ * A piece of the relic hall by its id. The hall of armour and dress takes every head piece and every
+ * sword its figures carry from here, so a crown on a queen is the crown on the stand, not a copy.
  */
-function buildStand(ex: ExhibitSpec, m: StandMats, seed: number, swordLength: number): { group: THREE.Group; mountY: number } {
-	const grp = new THREE.Group();
-	const { w, d, h } = STAND[ex.mount];
-	const brass = (geo: THREE.BufferGeometry, x: number, y: number, z: number): THREE.Mesh => {
-		const mesh = new THREE.Mesh(geo, m.brass);
-		mesh.position.set(x, y, z);
-		mesh.castShadow = true;
-		grp.add(mesh);
-		return mesh;
-	};
-
-	const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, SLAB, d + 0.12), m.stone);
-	slab.position.y = SLAB / 2;
-	slab.castShadow = true;
-	slab.receiveShadow = true;
-	grp.add(slab);
-	const core = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, h - SLAB - 0.01, d - 0.02), m.core);
-	core.position.y = SLAB + (h - SLAB - 0.01) / 2;
-	grp.add(core);
-
-	const { cloth, trim } = tableclothGeo(w / 2, d / 2, h - SLAB - 0.016, seed);
-	const silk = new THREE.Mesh(cloth, m.silk);
-	silk.position.y = h;
-	silk.castShadow = true;
-	silk.receiveShadow = true;
-	grp.add(silk);
-	const border = new THREE.Mesh(trim, m.trim);
-	border.position.y = h;
-	grp.add(border);
-
-	const deck = h + 0.001;
-	let mountY = deck;
-	if (ex.mount === 'crown') {
-		// a silk-covered head form: the band rests on its shoulder and the pendants hang clear
-		const colH = 0.3;
-		const col = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.102, colH, 48), m.silk);
-		col.position.y = deck + colH / 2;
-		col.castShadow = true;
-		col.receiveShadow = true;
-		grp.add(col);
-		const dome = new THREE.Mesh(new THREE.SphereGeometry(0.082, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.silk);
-		dome.scale.y = 0.42;
-		dome.position.y = deck + colH;
-		grp.add(dome);
-		brass(new THREE.CylinderGeometry(0.108, 0.112, 0.01, 48), 0, deck + 0.005, 0);
-		mountY = deck + colH;
-	} else if (ex.mount === 'cap') {
-		const riserH = 0.14;
-		const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.088, riserH, 40), m.silk);
-		riser.position.y = deck + riserH / 2;
-		riser.castShadow = true;
-		grp.add(riser);
-		const dome = new THREE.Mesh(new THREE.SphereGeometry(0.068, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), m.silk);
-		dome.scale.y = 0.7;
-		dome.position.y = deck + riserH;
-		grp.add(dome);
-		brass(new THREE.CylinderGeometry(0.094, 0.098, 0.01, 40), 0, deck + 0.005, 0);
-		mountY = deck + riserH;
-	} else if (ex.mount === 'helm') {
-		const postH = 0.3;
-		brass(new THREE.CylinderGeometry(0.07, 0.08, 0.012, 28), 0, deck + 0.006, 0);
-		brass(new THREE.CylinderGeometry(0.01, 0.013, postH, 16), 0, deck + postH / 2, 0);
-		const pad = new THREE.Mesh(new THREE.SphereGeometry(0.074, 24, 14), m.silk);
-		pad.scale.set(1, 0.72, 1);
-		pad.position.y = deck + postH;
-		grp.add(pad);
-		mountY = deck + postH - 0.03;
-	} else if (ex.mount === 'sword') {
-		// two forked posts under the blade, set a quarter of its length either side of the middle
-		const off = swordLength * 0.24;
-		for (const s of [-1, 1]) {
-			const cx = s * off * Math.cos(SWORD_TILT);
-			const cy = deck + SWORD_REST + s * off * Math.sin(SWORD_TILT) - 0.016;
-			brass(new THREE.CylinderGeometry(0.03, 0.036, 0.01, 18), cx, deck + 0.005, 0);
-			brass(new THREE.CylinderGeometry(0.006, 0.008, cy - deck - 0.016, 12), cx, deck + (cy - deck - 0.016) / 2, 0);
-			const fork = brass(new THREE.TorusGeometry(0.017, 0.0038, 8, 18, Math.PI), cx, cy, 0);
-			fork.rotation.z = Math.PI + SWORD_TILT;
-		}
-		mountY = deck + SWORD_REST;
-	} else if (ex.mount === 'bow') {
-		// two forked posts under the limbs; the string hangs level below them
-		const top = deck + JUMONG_BOW.seat + JUMONG_BOW.restY - 0.026;
-		for (const s of [-1, 1]) {
-			const cx = s * JUMONG_BOW.restX;
-			brass(new THREE.CylinderGeometry(0.03, 0.036, 0.01, 18), cx, deck + 0.005, -0.03);
-			brass(new THREE.CylinderGeometry(0.006, 0.008, top - deck, 12), cx, deck + (top - deck) / 2, -0.03);
-			const arm = brass(new THREE.CylinderGeometry(0.0055, 0.0055, 0.036, 10), cx, top, -0.014);
-			arm.rotation.x = Math.PI / 2;
-			const fork = brass(new THREE.TorusGeometry(0.016, 0.0036, 8, 18, Math.PI), cx, top + 0.014, 0);
-			fork.rotation.z = Math.PI;
-			fork.rotation.y = Math.PI / 2;
-		}
-		mountY = deck + JUMONG_BOW.seat;
-	} else if (ex.mount === 'bell') {
-		brass(new THREE.CylinderGeometry(0.05, 0.058, 0.01, 24), 0, deck + 0.005, -0.014);
-		brass(new THREE.CylinderGeometry(0.0055, 0.007, 0.11, 12), 0, deck + 0.055, -0.014);
-		mountY = deck;
-	} else {
-		// a floor cup for the butt and a back post with two ring clamps for the shaft
-		brass(new THREE.CylinderGeometry(0.034, 0.042, 0.03, 24), 0, deck + 0.015, 0);
-		brass(new THREE.CylinderGeometry(0.011, 0.014, 1.2, 14), 0, deck + 0.6, -0.075);
-		brass(new THREE.CylinderGeometry(0.05, 0.06, 0.012, 20), 0, deck + 0.006, -0.075);
-		for (const y of [0.55, 1.16]) {
-			const clamp = brass(new THREE.TorusGeometry(0.0205, 0.0042, 8, 20), 0, deck + y, 0);
-			clamp.rotation.x = Math.PI / 2;
-			const arm = brass(new THREE.CylinderGeometry(0.005, 0.005, 0.06, 10), 0, deck + y, -0.045);
-			arm.rotation.x = Math.PI / 2;
-		}
-		mountY = deck + 0.012;
-	}
-
-	// the caption plate leans back on a brass wedge at the front of the top
-	const plateW = Math.min(0.26, w * 0.44);
-	const plateH = (plateW * 232) / 768;
-	const plate = new THREE.Group();
-	plate.position.set(ex.mount === 'bow' ? -w * 0.28 : 0, deck + plateH * 0.3 + 0.004, d / 2 - 0.036);
-	plate.rotation.x = -1.02;
-	const back = new THREE.Mesh(new THREE.BoxGeometry(plateW + 0.012, plateH + 0.012, 0.006), m.brass);
-	back.castShadow = true;
-	plate.add(back);
-	const faceMat = new THREE.MeshStandardMaterial({ map: plaqueTexture(ex), roughness: 0.42, metalness: 0.25 });
-	faceMat.userData.owned = true;
-	const face = new THREE.Mesh(new THREE.PlaneGeometry(plateW, plateH), faceMat);
-	face.position.z = 0.0036;
-	plate.add(face);
-	grp.add(plate);
-
-	return { group: grp, mountY };
+export function relic(id: string): ExhibitSpec {
+	const ex = BY_ID.get(id);
+	if (!ex) throw new Error(`No relic '${id}' in the relic hall`);
+	return ex;
 }
 
-/* ------------------------------------------------------------------ gallery */
-
-const ROW_Z = [0, -1.7, -3.4, -5.1, -6.8] as const;
-const ROW_Y = [0.06, 0.24, 0.42, 0.6, 0.78] as const;
-const GAP = 0.3;
-const GROUP_GAP = 0.56;
-/** Seconds a stand takes to glide to a new place. */
-const GLIDE = 1.25;
-/** How far a picked piece rises off its mount, metres. */
-const LIFT = 0.085;
-/** Where a picked stand comes to: the open floor in front of the first row. */
-const FRONT = new THREE.Vector3(0, ROW_Y[0], 2.2);
-
-type Unit = {
-	ex: ExhibitSpec;
-	group: THREE.Group;
-	pivot: THREE.Group;
-	/** The pivot's resting place inside the unit, and the piece's size. */
-	home: THREE.Vector3;
-	size: THREE.Vector3;
-	width: number;
-	/** Its place in the rows under the current sort. */
-	slot: THREE.Vector3;
-	from: THREE.Vector3;
-	to: THREE.Vector3;
-	t: number;
-	delay: number;
-	lift: number;
-	spin: number;
-};
-
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-export function buildCrowns(_opts: BuildOptions): SiteBuild {
-	const g = {
-		height: () => 0,
-		color: () => '#dcd6cc',
-		cover: () => 0
-	};
-
-	const s = startSite('crowns', g, {
-		near: { minX: -20, maxX: 20, minZ: -18, maxZ: 14 },
-		cell: 2,
-		far: 56,
-		farCell: 8,
-		center: [0, -3.4],
-		seed: 3
-	});
-
-	const kit = surfaceKit();
-	const mats = relicMaterials(crownMaterials(kit), kit);
-
-	const silkByNation = {} as Record<Nation, THREE.MeshPhysicalMaterial>;
-	for (const key of NATION_ORDER) {
-		const spec = NATIONS[key];
-		// white and black silk carry less dye: a little glossier, and the black keeps a cool sheen
-		silkByNation[key] = silkMaterial(kit, spec.silk, spec.sheen, { roughness: key === 'samhan' ? 0.52 : 0.6 });
-	}
-	const stand: Omit<StandMats, 'silk'> = {
-		trim: windify(metalMaterial(kit, { color: '#f0c670', roughness: 0.5, bump: 0.5 })),
-		brass: metalMaterial(kit, { color: '#d9b572', roughness: 0.34, bump: 0.08 }),
-		stone: new THREE.MeshStandardMaterial({ color: '#ece6da', roughness: 0.5, metalness: 0, roughnessMap: kit.wornR }),
-		core: new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.95, metalness: 0 })
-	};
-	stand.stone.userData.owned = true;
-	stand.core.userData.owned = true;
-
-	// Open terraces, one row to a step, so every row is seen over the one in front
-	box(s.b, 'stone', at(0, 0.03, -3.2), 0, 0, 0, 14, 0.06, 13.2, { bevel: 0.03 });
-	const BACK = -8.3;
-	for (let i = 1; i < ROW_Z.length; i++) {
-		const front = ROW_Z[i] + 0.82;
-		box(s.b, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, 11.6, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
-	}
-
-	const group = new THREE.Group();
-	group.name = 'crowns';
-
-	// A soft gallery key and a cool rim over the studio reflections; the picked piece gets its own spot
-	const fill = new THREE.DirectionalLight('#fff3e2', 0.55);
-	fill.position.set(6, 10, 11);
-	group.add(fill);
-	const rim = new THREE.DirectionalLight('#dfe9f8', 0.4);
-	rim.position.set(-8, 7, -10);
-	group.add(rim);
-	const spot = new THREE.SpotLight('#fff0d8', 0, 7, 0.34, 0.7, 1.6);
-	spot.position.set(0, 4, 4);
-	group.add(spot, spot.target);
-
-	/* ------------------------------------------------------------ units */
-
-	const units: Unit[] = [];
-	const proxies: THREE.Mesh[] = [];
-	const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
-	proxyMat.userData.owned = true;
-	const bounds = new THREE.Box3();
-
-	EXHIBITS.forEach((ex, i) => {
-		const piece = ex.make(mats);
-		piece.scale.setScalar(ex.scale ?? 1);
-
-		// a sword lies along its cradles, centred on its own length
-		let swordLength = 0;
-		if (ex.mount === 'sword') {
-			const local = bounds.setFromObject(piece);
-			swordLength = local.max.y - local.min.y;
-			const mid = (local.max.y + local.min.y) / 2;
-			piece.rotation.z = SWORD_TILT - Math.PI / 2;
-			piece.position.set(-mid * Math.cos(SWORD_TILT), -mid * Math.sin(SWORD_TILT), 0);
-		}
-
-		const unit = new THREE.Group();
-		unit.name = `exhibit-${ex.id}`;
-		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation] }, 11 + i * 7.3, swordLength);
-		unit.add(standGroup);
-
-		// the piece hangs from a pivot at its own centre, so it can lift and turn in place
-		const holder = new THREE.Group();
-		holder.position.y = mountY + (ex.seat ?? 0);
-		holder.add(piece);
-		holder.updateMatrixWorld(true);
-		const pBox = new THREE.Box3().setFromObject(holder);
-		const home = pBox.getCenter(new THREE.Vector3());
-		const size = pBox.getSize(new THREE.Vector3());
-		const pivot = new THREE.Group();
-		pivot.position.copy(home);
-		holder.position.sub(home);
-		pivot.add(holder);
-		unit.add(pivot);
-
-		const { w, d } = STAND[ex.mount];
-		const top = pBox.max.y + 0.04;
-		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top, Math.max(d, size.z) + 0.06), proxyMat);
-		proxy.position.y = top / 2;
-		proxy.userData.exhibit = ex.id;
-		unit.add(proxy);
-		proxies.push(proxy);
-
-		group.add(unit);
-		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0 });
-	});
-
-	/* ------------------------------------------------------------ rows */
-
-	const nationRank = (n: Nation) => NATION_ORDER.indexOf(n);
-	const categoryRank = (c: Category) => CATEGORY_ORDER.indexOf(c);
-
-	function rowsFor(sort: GallerySort): { en: string; ko: string; units: Unit[] }[] {
-		if (sort === 'category') {
-			return CATEGORY_ORDER.map((c) => ({
-				...CATEGORIES[c],
-				units: units.filter((u) => u.ex.category === c).sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation))
-			}));
-		}
-		return NATION_ROWS.map((row) => ({
-			en: row.map((n) => NATIONS[n].en).join(' · '),
-			ko: row.map((n) => NATIONS[n].ko).join(' · '),
-			units: units
-				.filter((u) => row.includes(u.ex.nation))
-				.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || categoryRank(a.ex.category) - categoryRank(b.ex.category))
-		}));
-	}
-
-	// Row titles inlaid in the floor in front of each row; they fade out, change and fade back on a re-sort
-	const titleMat: THREE.MeshStandardMaterial[] = [];
-	const titleCanvas: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture }[] = [];
-	ROW_Z.forEach((z, r) => {
-		const [c, cg] = paintCanvas(2048, 128);
-		const tex = new THREE.CanvasTexture(c);
-		tex.colorSpace = THREE.SRGBColorSpace;
-		tex.anisotropy = 8;
-		tex.userData.owned = true;
-		const mat = new THREE.MeshStandardMaterial({ map: tex, color: '#ffffff', roughness: 0.45, metalness: 0.5, transparent: true, depthWrite: false, opacity: 1 });
-		mat.userData.owned = true;
-		const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2 / 16), mat);
-		plane.rotation.x = -Math.PI / 2;
-		plane.position.set(0, ROW_Y[r] + 0.004, z + 0.64);
-		plane.receiveShadow = true;
-		plane.renderOrder = 2;
-		group.add(plane);
-		titleMat.push(mat);
-		titleCanvas.push({ c, g: cg, tex });
-	});
-
-	function paintTitles(rows: { en: string; ko: string }[]): void {
-		rows.forEach((row, r) => {
-			const { g: cg, tex } = titleCanvas[r];
-			cg.clearRect(0, 0, 2048, 128);
-			cg.textBaseline = 'middle';
-			cg.textAlign = 'center';
-			cg.fillStyle = '#5b4a2c';
-			const text = `${row.ko}   ·   ${row.en.toUpperCase()}`;
-			cg.font = '600 62px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif';
-			if ('letterSpacing' in cg) (cg as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '6px';
-			let px = 62;
-			while (px > 28 && cg.measureText(text).width > 1960) {
-				px -= 2;
-				cg.font = `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif`;
-			}
-			cg.fillText(text, 1024, 66);
-			// a hairline either side of the words
-			const half = cg.measureText(text).width / 2 + 40;
-			cg.fillRect(1024 - half - 240, 64, 240, 3);
-			cg.fillRect(1024 + half, 64, 240, 3);
-			tex.needsUpdate = true;
-		});
-	}
-
-	/* ------------------------------------------------------------ cameras */
-
-	const views: View[] = [
-		{ id: 'board', en: 'Gallery', ko: '전시실 전체', pos: [0, 3.9, 6.9], target: [0, 1.15, -3.1], fov: 42 },
-		...ROW_Z.map((z, r): View => ({ id: `row-${r}`, en: '', ko: '', pos: [0, 3, z + 5], target: [0, ROW_Y[r] + 1.1, z], fov: 38 }))
-	];
-
-	function frameRows(rows: { en: string; ko: string; units: Unit[] }[], widths: number[]): void {
-		rows.forEach((row, r) => {
-			const v = views[r + 1];
-			v.en = row.en;
-			v.ko = row.ko;
-			const tall = row.units.some((u) => u.ex.mount === 'pole');
-			// stand a little above the pieces and look along the row, not down on the cloths
-			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, 9.5);
-			const aimY = ROW_Y[r] + (tall ? 1.55 : 1.16);
-			v.pos = [0, aimY + dist * 0.17, ROW_Z[r] + dist * 0.985];
-			v.target = [0, aimY, ROW_Z[r]];
-		});
-	}
-
-	/* ------------------------------------------------------------ arrange, pick, select */
-
-	let sort: GallerySort = 'category';
-	let selected: Unit | null = null;
-	let moving = false;
-	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
-	let titlePhase = 2;
-	let nextTitles: { en: string; ko: string }[] | null = null;
-
-	function glide(u: Unit, to: THREE.Vector3, delay: number): void {
-		u.from.copy(u.group.position);
-		u.to.copy(to);
-		u.t = u.from.distanceToSquared(to) < 1e-6 ? 1 : 0;
-		u.delay = delay;
-		if (u.t < 1) moving = true;
-	}
-
-	function arrange(next: GallerySort, jump = false): void {
-		sort = next;
-		const rows = rowsFor(next);
-		const widths: number[] = [];
-		let order = 0;
-		rows.forEach((row, r) => {
-			const gaps = row.units.map((u, i) => (i === 0 ? 0 : next === 'nation' && row.units[i - 1].ex.nation !== u.ex.nation ? GROUP_GAP : GAP));
-			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
-			widths.push(total);
-			let x = -total / 2;
-			row.units.forEach((u, i) => {
-				x += gaps[i];
-				u.slot.set(x + u.width / 2, ROW_Y[r], ROW_Z[r]);
-				x += u.width;
-				// the piece brought forward keeps the front of the hall; only its empty place moves
-				if (u === selected) return;
-				if (jump) {
-					u.group.position.copy(u.slot);
-					u.from.copy(u.slot);
-					u.to.copy(u.slot);
-					u.t = 1;
-				} else glide(u, u.slot, order * 0.028);
-				order++;
-			});
-		});
-		frameRows(rows, widths);
-		if (jump) {
-			paintTitles(rows);
-			titlePhase = 2;
-			for (const m of titleMat) m.opacity = 1;
-		} else {
-			nextTitles = rows;
-			// mid fade-in, turn round at the same opacity; mid fade-out, carry on
-			if (titlePhase >= 1) titlePhase = 2 - titlePhase;
-		}
-	}
-	arrange('category', true);
-
-	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
-	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation') };
-
-	const gallery: Gallery = {
-		items: EXHIBITS.map(
-			(ex): GalleryItem => ({
-				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id) },
-				id: ex.id,
-				en: ex.en,
-				ko: ex.ko,
-				nation: { id: ex.nation, en: NATIONS[ex.nation].en, ko: NATIONS[ex.nation].ko, color: NATIONS[ex.nation].silk },
-				category: { id: ex.category, en: CATEGORIES[ex.category].en, ko: CATEGORIES[ex.category].ko },
-				status: ex.status,
-				date: ex.date,
-				size: ex.size,
-				where: ex.where,
-				note: ex.note,
-				board: ex.board
-			})
-		),
-		get sort() {
-			return sort;
-		},
-		arrange,
-		select(id) {
-			const next = id ? (units.find((u) => u.ex.id === id) ?? null) : null;
-			if (next === selected) return;
-			if (selected) glide(selected, selected.slot, 0);
-			selected = next;
-			if (next) glide(next, FRONT, 0);
-		},
-		pick(ray) {
-			const hit = ray.intersectObjects(proxies, false)[0];
-			return hit ? (hit.object.userData.exhibit as string) : null;
-		},
-		focus(id) {
-			const u = units.find((x) => x.ex.id === id);
-			if (!u) return null;
-			// framed where it will stand once brought forward; it turns, so its width is its widest side
-			return {
-				center: [FRONT.x + u.home.x, FRONT.y + u.home.y + LIFT, FRONT.z + u.home.z],
-				size: [Math.max(u.size.x, u.size.z), u.size.y],
-				yaw: u.ex.yaw ?? 0.28
-			};
-		}
-	};
-
-	s.root.add(group);
-
-	const site = assemble({
-		...s,
-		views,
-		center: [0, -3.4],
-		radius: 14,
-		haze: '#e4ded4',
-		realm: {
-			// A bright, even gallery sky; metals mirror a lit studio room rather than this gradient
-			top: '#efeae0',
-			bottom: '#c3bbad',
-			fog: '#e2dcd1',
-			fogNear: 30,
-			fogFar: 90,
-			sun: '#fff4e2',
-			sunI: 1.9,
-			hemi: '#f6f2ea',
-			ground: '#a39a8b',
-			hemiI: 0.28,
-			env: 1,
-			exposure: 0.86,
-			bloom: 0.1,
-			light: 'day',
-			studio: true
-		}
-	});
-
-	/* ------------------------------------------------------------ per frame */
-
-	let windOn = true;
-	const baseTick = site.tick;
-	const baseLayers = site.setLayers;
-	const baseDispose = site.dispose;
-	const TAU = Math.PI * 2;
-
-	site.setLayers = (on) => {
-		baseLayers(on);
-		windOn = on.wind;
-	};
-
-	site.tick = (t, dt) => {
-		baseTick(t, dt);
-		const d = Math.max(0, Math.min(0.1, dt));
-		WIND.t.value = t;
-		WIND.k.value += ((windOn ? 1 : 0) - WIND.k.value) * Math.min(1, d * 1.6);
-
-		if (moving) {
-			let busy = false;
-			for (const u of units) {
-				if (u.t >= 1) continue;
-				busy = true;
-				if (u.delay > 0) {
-					u.delay -= d;
-					continue;
-				}
-				u.t = Math.min(1, u.t + d / GLIDE);
-				const k = ease(u.t);
-				// stands rise over one another instead of sliding through
-				const arc = Math.sin(k * Math.PI) * Math.min(0.75, 0.16 + u.from.distanceTo(u.to) * 0.085);
-				u.group.position.lerpVectors(u.from, u.to, k);
-				u.group.position.y += arc;
-			}
-			moving = busy;
-		}
-		if (titlePhase < 2) {
-			const before = titlePhase;
-			titlePhase = Math.min(2, titlePhase + d / 0.45);
-			if (before < 1 && titlePhase >= 1 && nextTitles) {
-				paintTitles(nextTitles);
-				nextTitles = null;
-			}
-			const o = titlePhase < 1 ? 1 - titlePhase : titlePhase - 1;
-			for (const m of titleMat) m.opacity = o;
-		}
-
-		// the picked piece floats off its mount and turns once every fourteen seconds; the rest settle back
-		for (const u of units) {
-			const want = u === selected ? 1 : 0;
-			if (u.lift !== want) {
-				u.lift += (want - u.lift) * Math.min(1, d * 5);
-				if (Math.abs(want - u.lift) < 0.0015) u.lift = want;
-			}
-			if (u === selected) u.spin += d * (TAU / 14) * u.lift;
-			else if (u.spin !== 0) {
-				const rest = Math.round(u.spin / TAU) * TAU;
-				u.spin += (rest - u.spin) * Math.min(1, d * 4.5);
-				if (Math.abs(rest - u.spin) < 0.002) u.spin = 0;
-			}
-			u.pivot.position.y = u.home.y + u.lift * (LIFT + Math.sin(t * 1.1) * 0.004);
-			u.pivot.rotation.y = u.spin;
-		}
-
-		const want = selected ? 9 : 0;
-		spot.intensity += (want - spot.intensity) * Math.min(1, d * 4);
-		if (selected) {
-			const p = selected.group.position;
-			spot.target.position.set(p.x + selected.home.x, p.y + selected.home.y, p.z + selected.home.z);
-			spot.position.set(p.x + 0.5, p.y + selected.home.y + 1.5, p.z + 1.1);
-		}
-	};
-
-	Object.defineProperty(site, 'live', {
-		get: () => moving || units.some((u) => u.lift > 0 || u.spin !== 0)
-	});
-	site.gallery = gallery;
-
-	site.dispose = () => {
-		kit.dispose();
-		baseDispose();
-	};
-
-	return site;
+export function buildCrowns(opts: BuildOptions): SiteBuild {
+	return buildHall(CROWNS, opts);
 }

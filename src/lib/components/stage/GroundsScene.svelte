@@ -680,7 +680,7 @@
 			ms: 0,
 			allViews: b.views,
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts } : undefined
 		});
 	}
 
@@ -942,11 +942,12 @@
 			el.style.cursor = over ? 'pointer' : '';
 		};
 		el.addEventListener('pointerdown', onDown);
-		el.addEventListener('pointerup', onUp);
+		// the orbit controls capture the pointer on press, so the release is heard on the window, not the canvas
+		window.addEventListener('pointerup', onUp);
 		el.addEventListener('pointermove', onMove);
 		return () => {
 			el.removeEventListener('pointerdown', onDown);
-			el.removeEventListener('pointerup', onUp);
+			window.removeEventListener('pointerup', onUp);
 			el.removeEventListener('pointermove', onMove);
 			if (hovering) el.style.cursor = '';
 		};

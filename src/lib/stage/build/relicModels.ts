@@ -51,6 +51,21 @@ export type RelicMats = CrownMats & {
 	diamondGripMat: THREE.MeshStandardMaterial;
 	paljuryeongMat: THREE.MeshPhysicalMaterial;
 	quiverMat: THREE.MeshStandardMaterial;
+	/** Plain forged iron kept bright: grey, a little pitted, never blued. */
+	greyIron: THREE.MeshPhysicalMaterial;
+	/** A polished blade: the stone's strokes run its length. */
+	blade: THREE.MeshPhysicalMaterial;
+	/** Bronze from the ground: malachite green over dark metal. */
+	patina: THREE.MeshPhysicalMaterial;
+	/** Gilt bronze as excavated: bright gold on the high places, bronze and green in the hollows. */
+	giltWorn: THREE.MeshPhysicalMaterial;
+	/** High-fired grey Gaya stoneware. */
+	stoneware: THREE.MeshPhysicalMaterial;
+	featherRooster: THREE.MeshPhysicalMaterial;
+	garnet: THREE.MeshPhysicalMaterial;
+	glassBlue: THREE.MeshPhysicalMaterial;
+	/** The kit the materials were made from, for pieces that chase their own relief. */
+	kit: SurfaceKit;
 };
 
 /* ------------------------------------------------------------------ procedural textures */
@@ -108,77 +123,6 @@ function diamondGripTexture(): THREE.CanvasTexture {
  */
 export const CHILJIDO_FRONT = '泰△四年五月十六日丙午正陽造百練銕七支刀出辟百兵宜供供侯王△△△△作';
 export const CHILJIDO_BACK = '先世以來未有此刀百濟王世子奇生聖音故爲倭王旨造傳示後世';
-
-/** Sixteen centuries of rust over forged iron, laid across the whole sword: x ±0.1 m, y 0..0.75 m. */
-function chiljidoIronTexture(): THREE.CanvasTexture {
-	const [c, g] = makeCanvas(256, 1024);
-	const rand = rng(369);
-	g.fillStyle = '#2b2420';
-	g.fillRect(0, 0, 256, 1024);
-	for (let i = 0; i < 1400; i++) {
-		const x = rand() * 256;
-		const y = rand() * 1024;
-		const r = 3 + rand() * rand() * 30;
-		const k = rand();
-		g.fillStyle =
-			k < 0.42
-				? `rgba(126, 66, 30, ${0.08 + rand() * 0.2})`
-				: k < 0.7
-					? `rgba(18, 14, 12, ${0.12 + rand() * 0.3})`
-					: k < 0.9
-						? `rgba(84, 78, 72, ${0.06 + rand() * 0.14})`
-						: `rgba(168, 96, 44, ${0.08 + rand() * 0.16})`;
-		g.beginPath();
-		g.ellipse(x, y, r, r * (0.5 + rand()), rand() * Math.PI, 0, Math.PI * 2);
-		g.fill();
-	}
-	// flaking scale
-	for (let i = 0; i < 5000; i++) {
-		g.fillStyle = rand() < 0.6 ? `rgba(10, 8, 7, ${0.3 + rand() * 0.4})` : `rgba(150, 84, 40, ${0.2 + rand() * 0.3})`;
-		g.fillRect(rand() * 256, rand() * 1024, 1 + rand() * 2, 1 + rand() * 2);
-	}
-	// the old break across the lower third of the blade, mended
-	const breakY = 1024 * (1 - 0.3 / 0.75);
-	g.strokeStyle = 'rgba(8, 6, 5, 0.9)';
-	g.lineWidth = 2.2;
-	g.beginPath();
-	g.moveTo(96, breakY + 5);
-	for (let x = 100; x <= 160; x += 5) g.lineTo(x, breakY + (rand() - 0.5) * 9);
-	g.stroke();
-	return ownedTex(c);
-}
-
-/** One face's gold-wire inlay: a ruled border and the characters in a single column, worn by rust. */
-function chiljidoInlayTexture(text: string, seed: number): THREE.CanvasTexture {
-	const [c, g] = makeCanvas(112, 2048);
-	const rand = rng(seed);
-	g.strokeStyle = '#e9c66c';
-	g.lineWidth = 3;
-	g.strokeRect(18, 14, 76, 2020);
-	g.fillStyle = '#f3d27c';
-	g.font = '600 50px "Noto Serif KR", "Songti SC", "Apple SD Gothic Neo", serif';
-	g.textAlign = 'center';
-	g.textBaseline = 'middle';
-	const pitch = 1990 / text.length;
-	for (let i = 0; i < text.length; i++) {
-		const y = 30 + pitch * (i + 0.5);
-		if (text[i] === '△') {
-			// a lost character: a few surviving flecks of wire
-			for (let k = 0; k < 5; k++) g.fillRect(40 + rand() * 30, y - 16 + rand() * 32, 2 + rand() * 6, 2);
-			continue;
-		}
-		g.fillText(text[i], 56, y);
-	}
-	// rust has eaten into the wire here and there
-	g.globalCompositeOperation = 'destination-out';
-	for (let i = 0; i < 900; i++) {
-		g.beginPath();
-		g.arc(rand() * 112, rand() * 2048, 0.6 + rand() * rand() * 5, 0, Math.PI * 2);
-		g.fill();
-	}
-	g.globalCompositeOperation = 'source-over';
-	return ownedTex(c);
-}
 
 /** Octagonal Bronze Bell (`팔주령`) mottled verdigris turquoise patina with incised concentric sunburst. */
 function paljuryeongTexture(): THREE.CanvasTexture {
@@ -423,8 +367,69 @@ export function relicMaterials(base: CrownMats, kit: SurfaceKit): RelicMats {
 		m.userData.owned = true;
 	}
 
+	const greyIron = metalMaterial(kit, { color: '#8f959b', roughness: 0.46, normal: 'forged', bump: 0.55, metalness: 1, env: 1 });
+	const blade = new THREE.MeshPhysicalMaterial({
+		color: '#d3d7dc',
+		metalness: 1,
+		roughness: 0.2,
+		roughnessMap: kit.wornR,
+		normalMap: kit.brushedN,
+		normalScale: new THREE.Vector2(0.22, 0.22),
+		anisotropy: 0.7,
+		anisotropyRotation: Math.PI / 2,
+		envMapIntensity: 1.1,
+		side: THREE.DoubleSide
+	});
+	const patina = new THREE.MeshPhysicalMaterial({
+		map: kit.patina,
+		metalness: 0.55,
+		roughness: 0.62,
+		roughnessMap: kit.wornR,
+		normalMap: kit.forgedN,
+		normalScale: new THREE.Vector2(0.6, 0.6),
+		envMapIntensity: 0.8,
+		side: THREE.DoubleSide
+	});
+	const giltWorn = new THREE.MeshPhysicalMaterial({
+		map: kit.giltWorn,
+		metalness: 1,
+		roughness: 0.34,
+		roughnessMap: kit.wornR,
+		normalMap: kit.hammeredN,
+		normalScale: new THREE.Vector2(0.25, 0.25),
+		envMapIntensity: 1,
+		side: THREE.DoubleSide
+	});
+	const stoneware = new THREE.MeshPhysicalMaterial({
+		map: kit.stoneware.map,
+		metalness: 0,
+		roughness: 0.74,
+		roughnessMap: kit.wornR,
+		normalMap: kit.stoneware.normal,
+		normalScale: new THREE.Vector2(0.55, 0.55),
+		clearcoat: 0.12,
+		clearcoatRoughness: 0.5,
+		envMapIntensity: 0.6,
+		side: THREE.DoubleSide
+	});
+	// a cock's sickle feathers are black with a green gloss
+	const featherRooster = featherMaterial(kit.feather.rooster, { sheen: '#3fd6a8', roughness: 0.4, iridescence: 0.45 });
+	featherRooster.envMapIntensity = 0.5;
+	const garnet = new THREE.MeshPhysicalMaterial({ color: '#7a0c16', metalness: 0, roughness: 0.08, transmission: 0.55, thickness: 0.004, ior: 1.76, attenuationColor: new THREE.Color('#5a0008'), attenuationDistance: 0.006, envMapIntensity: 1.3 });
+	const glassBlue = new THREE.MeshPhysicalMaterial({ color: '#1c3f8a', metalness: 0, roughness: 0.12, transmission: 0.4, thickness: 0.004, ior: 1.52, envMapIntensity: 1.2 });
+	for (const m of [blade, patina, giltWorn, stoneware, garnet, glassBlue]) m.userData.owned = true;
+
 	return {
 		...base,
+		greyIron,
+		blade,
+		patina,
+		giltWorn,
+		stoneware,
+		featherRooster,
+		garnet,
+		glassBlue,
+		kit,
 		silver,
 		rustIron,
 		vermilion,
@@ -946,27 +951,38 @@ export function tangFutou(mats: RelicMats): THREE.Group {
 	pin.position.set(0, 0.098, 0.036);
 	g.add(pin);
 
-	// Twin draped Tang gauze tails (`각`) curving gracefully down and back
+	// Twin gauze tails (각) tied behind and left to hang: soft silk, so they lift and stream in the wind
+	const gauze = silkMaterial(mats.kit, '#0c0b10', '#3a3848', { damask: false, roughness: 0.62 });
+	gauze.envMapIntensity = 0.35;
 	for (const s of [1, -1]) {
-		const tailPts = cubicPts(
-			[0, 0],
-			[s * 0.032, -0.015],
-			[s * 0.065, -0.052],
-			[s * 0.082, -0.108],
-			16
+		const tail = new THREE.Mesh(
+			stripGeo({
+				spine: [
+					new THREE.Vector3(s * 0.014, 0.04, -0.098),
+					new THREE.Vector3(s * 0.04, 0.03, -0.118),
+					new THREE.Vector3(s * 0.066, -0.01, -0.132),
+					new THREE.Vector3(s * 0.08, -0.07, -0.138),
+					new THREE.Vector3(s * 0.086, -0.13, -0.136)
+				],
+				width: (t) => 0.024 + t * 0.014,
+				face: new THREE.Vector3(0, 0.2, -1),
+				camber: 0.08,
+				twist: s * 0.35,
+				sway: 0.028,
+				swayPow: 1.4,
+				segU: 5,
+				segV: 30,
+				uv: 'metres'
+			}),
+			gauze
 		);
-		const geo = sheet(
-			ribbon(tailPts, (t) => 0.013 + t * 0.006),
-			0.0022,
-			10
-		);
-		const tail = new THREE.Mesh(geo, mats.silk);
-		tail.position.set(s * 0.018, 0.038, -0.102);
-		tail.rotation.y = s * 0.25;
-		tail.rotation.x = 0.32;
 		tail.castShadow = true;
 		g.add(tail);
 	}
+	const knot = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 10), mats.silk);
+	knot.scale.set(1.6, 0.8, 0.7);
+	knot.position.set(0, 0.04, -0.1);
+	g.add(knot);
 
 	return g;
 }
@@ -1286,352 +1302,26 @@ export function gayaConeHelmet(mats: RelicMats): THREE.Group {
 }
 
 /**
- * 8. Seven-Branched Sword of Geunchogo (`칠지도`, Baekje 369 CE, Isonokami Shrine — `obj_chiljido.png`)
- *    Modelled on the sword as it survives: 74.9 cm of forged iron, rusted dark, with no hilt and no
- *    fitting to hold one (it was made to be shown, not swung). A plain tang of about 9 cm carries a
- *    65.5 cm double-edged blade. Six horn-shaped branch blades leave it alternately, left then right,
- *    each jutting out and bending up to a point beside the blade. Both faces carry a single column of
- *    gold-wire characters inside a ruled gold border: 34 on the front, 27 on the back.
- */
-export function sevenBranchedSword(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-chiljido';
-	// Built along +Y: tang y = 0..0.094, blade to the point at y = 0.749.
-	const TANG = 0.094;
-	const TOP = 0.749;
-	const EDGE = 0.0026;
-
-	const iron = mats.rustIron.clone();
-	iron.map = chiljidoIronTexture();
-	iron.color.set('#b9a79a');
-	iron.userData.owned = true;
-
-	/** A 4 mm iron plate ground to an edge all round, in the sword's shared rust map. */
-	const plate = (shape: THREE.Shape, edge: number): THREE.Mesh => {
-		const geo = edgedPlate(shape, 0.004, edge);
-		const pos = geo.attributes.position;
-		const uv = new Float32Array(pos.count * 2);
-		for (let i = 0; i < pos.count; i++) {
-			uv[i * 2] = pos.getX(i) / 0.2 + 0.5;
-			uv[i * 2 + 1] = pos.getY(i) / 0.75;
-		}
-		geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-		geo.computeVertexNormals();
-		const mesh = new THREE.Mesh(geo, iron);
-		mesh.castShadow = true;
-		return mesh;
-	};
-
-	// Tang and blade in one outline: the tang is narrower, the shoulders slope, the point is a short leaf
-	const hw = 0.0135 - EDGE;
-	const body = new THREE.Shape();
-	body.moveTo(-0.0052, EDGE);
-	body.lineTo(0.0052, EDGE);
-	body.lineTo(0.0074, TANG - 0.006);
-	body.lineTo(hw, TANG + 0.008);
-	body.lineTo(hw * 0.93, TOP - 0.062);
-	body.quadraticCurveTo(hw * 0.86, TOP - 0.024, 0, TOP - EDGE);
-	body.quadraticCurveTo(-hw * 0.86, TOP - 0.024, -hw * 0.93, TOP - 0.062);
-	body.lineTo(-hw, TANG + 0.008);
-	body.lineTo(-0.0074, TANG - 0.006);
-	body.closePath();
-	g.add(plate(body, EDGE));
-
-	// Six branch blades, alternating from the left, 8.2 cm apart; the last tip stops short of the main point
-	for (let i = 0; i < 6; i++) {
-		const s = i % 2 === 0 ? -1 : 1;
-		const y = TANG + 0.115 + i * 0.082;
-		const reach = 0.053 - i * 0.0012;
-		const rise = 0.108 - i * 0.002;
-		const spine = cubicPts([s * 0.006, y - 0.004], [s * reach * 0.72, y + 0.006], [s * reach * 1.02, y + rise * 0.42], [s * reach * 0.94, y + rise], 18);
-		const horn = ribbon(spine, (t) => Math.max(0.00025, 0.0062 * (1 - Math.pow(t, 2.1)) - 0.0011));
-		g.add(plate(horn, 0.0011));
-	}
-
-	// The inscriptions: gold wire hammered into cut grooves, one column per face
-	const inlayGeo = new THREE.PlaneGeometry((0.5 * 112) / 2048, 0.5);
-	[CHILJIDO_FRONT, CHILJIDO_BACK].forEach((text, i) => {
-		const wire = new THREE.MeshPhysicalMaterial({
-			map: chiljidoInlayTexture(text, 61 + i),
-			alphaTest: 0.5,
-			metalness: 1,
-			roughness: 0.36,
-			polygonOffset: true,
-			polygonOffsetFactor: -2,
-			polygonOffsetUnits: -2
-		});
-		wire.userData.owned = true;
-		const inlay = new THREE.Mesh(inlayGeo, wire);
-		inlay.position.set(0, TANG + 0.035 + 0.25, (i ? -1 : 1) * 0.00212);
-		if (i) inlay.rotation.y = Math.PI;
-		g.add(inlay);
-	});
-
-	return g;
-}
-
-/**
- * 9. Dragon Sword of Haemosu (`용광검`, `obj_dragon_sword.png`)
- *    Straight double-edged blade of cool blued steel with bright edges, sculpted gold dragon-mouth /
- *    cloud-scroll guard, deep teal-black grip coiled in 3D gold dragon relief, snarling dragon-head pommel.
- */
-export function dragonSword(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-dragon-sword';
-
-	// Sculpted 3D snarling gold dragon-head pommel (`obj_dragon_sword.png`)
-	const pomGrp = new THREE.Group();
-	pomGrp.position.y = 0.022;
-	const skull = new THREE.Mesh(new THREE.SphereGeometry(0.0175, 16, 14), mats.gold);
-	skull.scale.set(1.15, 1.35, 0.92);
-	pomGrp.add(skull);
-	// Snout & lower jaw
-	const snout = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.024, 10), mats.gold);
-	snout.rotation.x = Math.PI;
-	snout.position.set(0, -0.018, 0.005);
-	pomGrp.add(snout);
-	// Swept dragon horns & mane crest
-	for (const s of [1, -1]) {
-		const horn = new THREE.Mesh(new THREE.ConeGeometry(0.0038, 0.022, 8), mats.gold);
-		horn.position.set(s * 0.013, 0.016, -0.006);
-		horn.rotation.z = -s * 0.55;
-		pomGrp.add(horn);
-	}
-	g.add(pomGrp);
-
-	// Deep teal-black grip wrapped in coiled 3D gold dragon relief
-	const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.014, 0.165, 18), mats.lacquer);
-	grip.scale.set(1.18, 1, 0.78);
-	grip.position.y = 0.12;
-	grip.castShadow = true;
-	g.add(grip);
-
-	// 3D spiral gold dragon coils hugging the hilt
-	const coilPts: THREE.Vector3[] = [];
-	for (let i = 0; i <= 42; i++) {
-		const t = i / 42;
-		const ang = t * Math.PI * 5.2;
-		coilPts.push(new THREE.Vector3(Math.cos(ang) * 0.0175, 0.048 + t * 0.145, Math.sin(ang) * 0.0125));
-	}
-	const coil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 64, 0.003, 7, false), mats.gold);
-	g.add(coil);
-
-	// Sculpted gold dragon-mouth / cloud-scroll guard (`obj_dragon_sword.png`)
-	const guard = new THREE.Group();
-	guard.position.y = 0.212;
-	const collar = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.024, 0.022), mats.gold);
-	guard.add(collar);
-	// Twin flared cloud-scroll wing brackets arching around the blade shoulders
-	for (const s of [1, -1]) {
-		const wingPts = cubicPts(
-			[s * 0.012, -0.008],
-			[s * 0.046, -0.018],
-			[s * 0.052, 0.016],
-			[s * 0.016, 0.018],
-			12
-		);
-		const wing = new THREE.Mesh(sheet(ribbon(wingPts, 0.0036), 0.0045, 10), mats.gold);
-		guard.add(wing);
-	}
-	g.add(guard);
-
-	// Long straight double-edged blade (66 cm): blued steel core + bright polished steel cutting edges
-	const bladeLen = 0.66;
-	const bladeY0 = 0.222;
-	const core = new THREE.Mesh(new THREE.BoxGeometry(0.018, bladeLen - 0.06, 0.0068), mats.bluedSteel);
-	core.position.y = bladeY0 + (bladeLen - 0.06) * 0.5;
-	core.castShadow = true;
-	g.add(core);
-
-	// Gleaming silver-steel beveled cutting edges flanking the blued core + diamond point
-	const edgeShape = new THREE.Shape();
-	edgeShape.moveTo(-0.0195, 0);
-	edgeShape.lineTo(0.0195, 0);
-	edgeShape.lineTo(0.0155, bladeLen - 0.065);
-	edgeShape.lineTo(0, bladeLen);
-	edgeShape.lineTo(-0.0155, bladeLen - 0.065);
-	edgeShape.closePath();
-	const edgeMesh = new THREE.Mesh(sheet(edgeShape, 0.0034, 4), mats.steel);
-	edgeMesh.position.y = bladeY0;
-	edgeMesh.castShadow = true;
-	g.add(edgeMesh);
-
-	// Bright central steel spine ridge
-	const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0022, bladeLen - 0.01, 4), mats.steel);
-	ridge.position.y = bladeY0 + bladeLen * 0.5;
-	g.add(ridge);
-
-	return g;
-}
-
-/**
- * 10. Samhan Ring-Pommel Sword (`환두대도`, `sw_bidam.png` + `research/silla-ring-pommel-phoenix.jpg`)
- *     Strict chronicle canon 1 : 3 handle-to-blade ratio (0.21 m hilt : 0.63 m blade):
- *     hollow gold ring pommel with sculpted openwork phoenix/dragon inside -> gold ferrule ->
- *     black diamond-wrapped grip over gold foil -> thin gold collar (NO tsuba!) ->
- *     ruler-straight single-edged narrow steel blade with clipped tip.
- */
-export function ringPommelSword(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-hwandudaedo';
-
-	// 1. Hollow gold ring pommel (`환두`, butt at y = 0..0.056)
-	const ringR = 0.026;
-	const ringY = 0.028;
-	const ring = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.0052, 12, 32), mats.gold);
-	ring.scale.set(1.06, 1, 0.72);
-	ring.position.y = ringY;
-	ring.castShadow = true;
-	g.add(ring);
-
-	// Openwork sculpted phoenix / dragon S-scroll inside the hollow ring (`sw_bidam.png`)
-	const innerCurve = cubicPts([-0.011, -0.014], [0.015, -0.009], [-0.015, 0.009], [0.011, 0.014], 14);
-	const motif = new THREE.Mesh(sheet(ribbon(innerCurve, 0.0032), 0.0034, 8), mats.gold);
-	motif.position.y = ringY;
-	g.add(motif);
-	const crest = new THREE.Mesh(sheet(budShape(0.006, 0.014), 0.003), mats.gold);
-	crest.position.set(0.004, ringY + 0.003, 0);
-	crest.rotation.z = -0.6;
-	g.add(crest);
-
-	// 2. Fluted gold pommel collar
-	const pomCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.0155, 0.0165, 0.018, 20), mats.gold);
-	pomCollar.scale.set(1.18, 1, 0.68);
-	pomCollar.position.y = 0.064;
-	g.add(pomCollar);
-
-	// 3. Black silk diamond-wrapped grip over gold foil (13.2 cm)
-	const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0138, 0.0145, 0.132, 20), mats.diamondGripMat);
-	grip.scale.set(1.22, 1, 0.66);
-	grip.position.y = 0.138;
-	grip.castShadow = true;
-	g.add(grip);
-
-	// 4. Thin gold blade collar (NO round tsuba!)
-	const bladeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.0165, 0.0155, 0.016, 20), mats.gold);
-	bladeCollar.scale.set(1.28, 1, 0.68);
-	bladeCollar.position.y = 0.21;
-	g.add(bladeCollar);
-
-	// 5. Ruler-straight single-edged narrow steel blade (63 cm — exact 1 : 3 ratio!) with clipped dao point
-	const bLen = 0.63;
-	const bShape = new THREE.Shape();
-	bShape.moveTo(-0.014, 0); // straight spine on -X
-	bShape.lineTo(0.014, 0); // straight cutting edge on +X
-	bShape.lineTo(0.013, bLen - 0.065);
-	bShape.quadraticCurveTo(0.009, bLen - 0.018, -0.012, bLen); // clipped single-edged dao tip
-	bShape.lineTo(-0.014, bLen - 0.008);
-	bShape.closePath();
-	const bladeGeo = sheet(bShape, 0.0046, 8);
-	const blade = new THREE.Mesh(bladeGeo, mats.steel);
-	blade.position.y = 0.218;
-	blade.castShadow = true;
-	g.add(blade);
-
-	// Dark fuller groove along the straight spine
-	const fuller = new THREE.Mesh(new THREE.BoxGeometry(0.0042, bLen - 0.08, 0.0056), mats.darkIron);
-	fuller.position.set(-0.0065, 0.218 + (bLen - 0.08) * 0.5, 0);
-	g.add(fuller);
-
-	return g;
-}
-
-/**
- * 11. Tiger Sword of Yushin (`사인검`, `obj_treasure_sword.png` + `research/silla-saingeom.png`)
- *     Straight dark-blued ceremonial steel blade inlaid with 7 gleaming gold constellation discs,
- *     sculpted gold guard, gilded tiger-relief hilt, hollow openwork beast-ring pommel, Silla-blue silk cord.
- */
-export function tigerSword(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-saingeom';
-
-	// Openwork gold tiger-ring pommel (`obj_treasure_sword.png`)
-	const ring = new THREE.Mesh(new THREE.TorusGeometry(0.027, 0.0055, 12, 32), mats.gold);
-	ring.scale.set(1.05, 1, 0.72);
-	ring.position.y = 0.028;
-	g.add(ring);
-	const beast = new THREE.Mesh(
-		sheet(ribbon(cubicPts([-0.012, -0.012], [-0.008, 0.014], [0.012, 0.012], [0.006, -0.012], 14), 0.0038), 0.004),
-		mats.gold
-	);
-	beast.position.y = 0.028;
-	g.add(beast);
-
-	// Dark hilt wrapped in ornate 3D sculpted gold tiger relief
-	const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.0155, 0.16, 18), mats.lacquer);
-	grip.scale.set(1.18, 1, 0.76);
-	grip.position.y = 0.135;
-	g.add(grip);
-	for (let i = 0; i < 6; i++) {
-		const band = new THREE.Mesh(new THREE.TorusGeometry(0.0165, 0.0028, 8, 22), mats.gold);
-		band.rotation.x = Math.PI / 2 + (i % 2 ? 0.22 : -0.22);
-		band.scale.set(1.15, 0.78, 1);
-		band.position.y = 0.072 + i * 0.024;
-		g.add(band);
-	}
-
-	// Sculpted gold lotus/tiger disc guard
-	const guard = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.032, 0.014, 24), mats.gold);
-	guard.scale.set(1.12, 1, 0.74);
-	guard.position.y = 0.222;
-	guard.castShadow = true;
-	g.add(guard);
-
-	// Draped Silla-blue silk cord tied at the guard collar (`obj_treasure_sword.png`)
-	const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.022, 18), mats.sillaBlueSilk);
-	wrap.scale.set(1.16, 1, 0.78);
-	wrap.position.y = 0.24;
-	g.add(wrap);
-	for (const [dx, drop, swing] of [
-		[0.018, 0.18, 0.06],
-		[-0.014, 0.14, 0.08]
-	] as const) {
-		const ribbonCurve = new THREE.CatmullRomCurve3([
-			new THREE.Vector3(dx, 0.236, 0.012),
-			new THREE.Vector3(dx + swing, 0.236 - drop * 0.45, 0.028),
-			new THREE.Vector3(dx + swing * 0.5, 0.236 - drop, 0.018)
-		]);
-		const tail = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 18, 0.006, 6, false), mats.sillaBlueSilk);
-		tail.scale.set(1.5, 1, 0.35);
-		g.add(tail);
-	}
-
-	// Straight dark-blued blade (60 cm) with bright steel bevels
-	const bLen = 0.6;
-	const bY0 = 0.23;
-	const bShape = new THREE.Shape();
-	bShape.moveTo(-0.017, 0);
-	bShape.lineTo(0.017, 0);
-	bShape.lineTo(0.014, bLen - 0.055);
-	bShape.lineTo(0, bLen);
-	bShape.lineTo(-0.014, bLen - 0.055);
-	bShape.closePath();
-	const blade = new THREE.Mesh(sheet(bShape, 0.0044, 6), mats.bluedSteel);
-	blade.position.y = bY0;
-	blade.castShadow = true;
-	g.add(blade);
-
-	// SEVEN GLEAMING GOLD CONSTELLATION / SUN DISCS inlaid down BOTH faces of the blade (`obj_treasure_sword.png`)
-	const discGeo = new THREE.CylinderGeometry(0.0092, 0.0092, 0.0054, 20);
-	discGeo.rotateX(Math.PI / 2);
-	for (let i = 0; i < 7; i++) {
-		const disc = new THREE.Mesh(discGeo, mats.gold);
-		disc.position.set(0, bY0 + 0.068 + i * 0.066, 0);
-		g.add(disc);
-	}
-
-	return g;
-}
-
-/**
  * 12. Mulberry Bow of Jumong (`주몽의 각궁`, `obj_jumong_bow.png`)
  *     Authentic Korean composite reflex horn bow (`각궁`) in dark grained mulberry wood, crimson leather
  *     wrapped grip, taut red bowstring, flowing crimson silk ribbons at the upper nock, paired with its
  *     birch-bark & red-tooled cylindrical quiver holding fletched arrows.
  */
 export function jumongBow(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
+	const g = jumongBowStave(mats);
 	g.name = 'crown-jumong-bow';
+	// Companion birch-bark & crimson-tooled quiver (`전통`) lying on the deck in front, mouth to the right
+	const quiver = jumongQuiver(mats, true);
+	quiver.position.set(-0.12, -JUMONG_BOW.seat + 0.056, 0.14);
+	quiver.rotation.z = -Math.PI / 2;
+	g.add(quiver);
+	return g;
+}
+
+/** The strung bow alone, as it is carried: the same stave the relic hall shows over its quiver. */
+export function jumongBowStave(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'jumong-bow-stave';
 
 	// Strung and laid level, the way a bow is shown: the string runs along y = 0 and the stave arches
 	// over it, 1.14 m ear to ear. The deck it is shown over lies at y = -JUMONG_BOW.seat.
@@ -1719,15 +1409,19 @@ export function jumongBow(mats: RelicMats): THREE.Group {
 		g.add(tail);
 	}
 
-	// Companion birch-bark & crimson-tooled quiver (`전통`) lying on the deck in front, mouth to the right
+	return g;
+}
+
+/** The quiver of birch bark and red leather with its five arrows, built upright along +Y from its middle; `chocks` adds the two blocks it lies on in the case. */
+export function jumongQuiver(mats: RelicMats, chocks = false): THREE.Group {
 	const quiver = new THREE.Group();
-	quiver.position.set(-0.12, -JUMONG_BOW.seat + 0.056, 0.14);
-	quiver.rotation.z = -Math.PI / 2;
-	for (const cy of [-0.17, 0.17]) {
-		const chock = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.07), mats.wood);
-		chock.position.set(0.049, cy, 0);
-		quiver.add(chock);
-	}
+	quiver.name = 'jumong-quiver';
+	if (chocks)
+		for (const cy of [-0.17, 0.17]) {
+			const chock = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.07), mats.wood);
+			chock.position.set(0.049, cy, 0);
+			quiver.add(chock);
+		}
 	const qBody = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.038, 0.54, 24), mats.quiverMat);
 	qBody.castShadow = true;
 	quiver.add(qBody);
@@ -1766,195 +1460,8 @@ export function jumongBow(mats: RelicMats): THREE.Group {
 			quiver.add(fletch);
 		}
 	}
-	g.add(quiver);
-
-	return g;
+	return quiver;
 }
 
 /** How the bow sits: deck depth under the string line, and where the stave rests and the nocks end. */
 export const JUMONG_BOW = { seat: 0.13, restX: 0.3, restY: 0.14, nockX: 0.572, nockY: 0.034 };
-
-/**
- * 13. Octagonal Bronze Bell of Hwanung (`팔주령`, Gojoseon National Treasure 146 — `obj_octogonal_bell.png`)
- *     Cast-bronze shamanic eight-pointed star rattle with mottled verdigris patina, incised concentric
- *     sunburst disc, and 8 hollow slotted spherical jingle bells at the tips.
- */
-export function octagonalBell(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-paljuryeong';
-
-	// Build smooth 8-pointed star body with concave scalloped edges between the 8 bell arms
-	const star = new THREE.Shape();
-	const arms = 8;
-	const rOuter = 0.076;
-	const rIn = 0.049;
-	for (let i = 0; i < arms; i++) {
-		const aMid = (i / arms) * Math.PI * 2;
-		const aNext = ((i + 0.5) / arms) * Math.PI * 2;
-		const a1 = ((i + 1) / arms) * Math.PI * 2;
-		const p0: Pt = [Math.cos(aMid) * rOuter, Math.sin(aMid) * rOuter];
-		const c: Pt = [Math.cos(aNext) * rIn, Math.sin(aNext) * rIn];
-		const p1: Pt = [Math.cos(a1) * rOuter, Math.sin(a1) * rOuter];
-		if (i === 0) star.moveTo(p0[0], p0[1]);
-		star.quadraticCurveTo(c[0], c[1], p1[0], p1[1]);
-	}
-	star.closePath();
-
-	const bodyGeo = new THREE.ExtrudeGeometry(star, {
-		depth: 0.011,
-		bevelEnabled: true,
-		bevelThickness: 0.003,
-		bevelSize: 0.0025,
-		bevelSegments: 3,
-		curveSegments: 16
-	});
-	bodyGeo.translate(0, 0, -0.0055);
-	// Map planar UVs over the [-0.08, 0.08] star span so the sunburst texture aligns perfectly with the center!
-	const pos = bodyGeo.attributes.position;
-	const uvs = new Float32Array(pos.count * 2);
-	for (let i = 0; i < pos.count; i++) {
-		uvs[i * 2] = pos.getX(i) / 0.165 + 0.5;
-		uvs[i * 2 + 1] = pos.getY(i) / 0.165 + 0.5;
-	}
-	bodyGeo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-	bodyGeo.computeVertexNormals();
-	const body = new THREE.Mesh(bodyGeo, mats.paljuryeongMat);
-	body.castShadow = true;
-	g.add(body);
-
-	// 8 hollow spherical jingle bells with bronze sound-slit collars at the 8 star points
-	const bellGeo = new THREE.SphereGeometry(0.0245, 22, 16);
-	const slitGeo = new THREE.BoxGeometry(0.0042, 0.022, 0.036);
-	for (let i = 0; i < arms; i++) {
-		const a = (i / arms) * Math.PI * 2;
-		const bx = Math.cos(a) * 0.095;
-		const by = Math.sin(a) * 0.095;
-		const bell = new THREE.Mesh(bellGeo, mats.verdigris);
-		bell.position.set(bx, by, 0);
-		bell.scale.set(1.06, 1.06, 0.88);
-		bell.castShadow = true;
-		g.add(bell);
-
-		// Dark sound slit carved across the outer crown of each jingle bell
-		const slit = new THREE.Mesh(slitGeo, mats.lacquer);
-		slit.position.set(Math.cos(a) * 0.108, Math.sin(a) * 0.108, 0);
-		slit.rotation.z = a;
-		g.add(slit);
-	}
-
-	// Raised rear suspension loop on the back of the rattle
-	const handle = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.0042, 8, 20, Math.PI), mats.verdigris);
-	handle.position.set(0, 0, -0.008);
-	handle.rotation.x = Math.PI / 2;
-	g.add(handle);
-
-	return g;
-}
-
-/**
- * 14. Iron Helmet of Chunjiwang (`천지쇠테`, Tamla — `obj_chunji_helmet.png`)
- *     Heavy fluted dark-iron dome helm with raised central ridge crest, heavily studded brow band,
- *     curved iron cheek guards, square iron apex finial, and two sweeping copper-amber wing feathers.
- */
-export function chunjiHelmet(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-chunji-helm';
-
-	// Heavy fluted dark blue-black iron dome
-	const domePts = [
-		new THREE.Vector2(0.105, 0),
-		new THREE.Vector2(0.108, 0.035),
-		new THREE.Vector2(0.098, 0.088),
-		new THREE.Vector2(0.072, 0.138),
-		new THREE.Vector2(0.036, 0.168),
-		new THREE.Vector2(0, 0.178)
-	];
-	const dome = new THREE.Mesh(new THREE.LatheGeometry(domePts, 48), mats.bluedSteel);
-	dome.scale.set(0.95, 1, 1.06);
-	dome.castShadow = true;
-	g.add(dome);
-
-	// 10 raised fluted iron ribs running vertically up the dome (`obj_chunji_helmet.png`)
-	for (let i = 0; i < 10; i++) {
-		const a = (i / 10) * Math.PI * 2;
-		const ribPts = domePts.map((v) => new THREE.Vector3(Math.sin(a) * (v.x + 0.003) * 0.95, v.y, Math.cos(a) * (v.x + 0.003) * 1.06));
-		const rib = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ribPts), 18, 0.0036, 6, false), mats.darkIron);
-		g.add(rib);
-	}
-
-	// Bold sculpted central brow-to-crown ridge crest
-	const crest = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.085, 0.022), mats.steel);
-	crest.position.set(0, 0.068, 0.104);
-	crest.rotation.x = -0.34;
-	g.add(crest);
-
-	// Thick iron brow band studded with large iron rivets
-	const brow = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.11, 0.028, 48), mats.darkIron);
-	brow.scale.set(0.96, 1, 1.07);
-	brow.position.y = 0.014;
-	g.add(brow);
-
-	const studs: THREE.Vector3[] = [];
-	for (let i = 0; i < 14; i++) {
-		const a = (i / 14) * Math.PI * 2;
-		studs.push(new THREE.Vector3(Math.sin(a) * 0.107, 0.015, Math.cos(a) * 0.118));
-	}
-
-	// Sweeping iron cheek plates descending beside the jaw
-	for (const s of [1, -1]) {
-		const cheek = new THREE.Mesh(
-			sheet(
-				poly([
-					[-0.036, 0],
-					[0.036, 0],
-					[0.028, -0.095],
-					[-0.016, -0.082]
-				]),
-				0.006
-			),
-			mats.darkIron
-		);
-		cheek.position.set(s * 0.098, 0.006, 0.018);
-		cheek.rotation.y = s * (Math.PI * 0.5 - 0.18);
-		cheek.castShadow = true;
-		g.add(cheek);
-		studs.push(new THREE.Vector3(s * 0.103, -0.025, 0.038));
-		studs.push(new THREE.Vector3(s * 0.102, -0.062, 0.034));
-	}
-	beads(g, studs, mats.steel, 0.0052);
-
-	// Square iron apex finial block (`obj_chunji_helmet.png`)
-	const finial = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.038, 0.034), mats.darkIron);
-	finial.position.y = 0.196;
-	g.add(finial);
-	const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.044, 0.012, 24), mats.steel);
-	collar.position.y = 0.176;
-	g.add(collar);
-
-	// TWO DRAMATIC SWEEPING COPPER-AMBER WING FEATHERS flaring from both temples (`obj_chunji_helmet.png`)
-	for (const s of [1, -1] as const) {
-		for (const [k, len, tiltZ, tiltY] of [
-			[0, 0.275, -s * 0.42, s * 0.18],
-			[1, 0.215, -s * 0.62, s * 0.34],
-			[2, 0.155, -s * 0.82, s * 0.08]
-		] as const) {
-			const fPts = cubicPts([0, 0], [s * 0.016, len * 0.38], [s * 0.042, len * 0.74], [s * 0.012, len], 14);
-			const fMesh = new THREE.Mesh(
-				sheet(
-					ribbon(fPts, (t) => (0.02 - k * 0.003) * Math.sin(Math.pow(t, 0.6) * Math.PI) + 0.002),
-					0.0018,
-					10
-				),
-				mats.copperFeather
-			);
-			fMesh.position.set(s * 0.102, 0.024, 0.018 - k * 0.012);
-			fMesh.rotation.order = 'YXZ';
-			fMesh.rotation.y = tiltY;
-			fMesh.rotation.z = tiltZ;
-			fMesh.castShadow = true;
-			g.add(fMesh);
-		}
-	}
-
-	return g;
-}
