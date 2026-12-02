@@ -120,6 +120,8 @@ export type Recipe = {
 	life?: (c: RecipeCtx) => LifeSpec;
 	/** A costume lineup of the site's dress, with its own camera. */
 	wardrobe?: (c: RecipeCtx) => AssembleOpts['wardrobe'];
+	/** Free-standing crowns of the three kingdoms. */
+	crowns?: (c: RecipeCtx) => AssembleOpts['crowns'];
 	/** Opening year for era layers; defaults inside assemble. */
 	year?: number;
 };
@@ -302,6 +304,8 @@ export function buildRecipe(r: Recipe): SiteBuild {
 	r.extra?.(ctx);
 	const dress = r.wardrobe?.(ctx);
 	if (dress) taken.add(dress.x, dress.z, 26, 26);
+	const crownRow = r.crowns?.(ctx);
+	if (crownRow) taken.add(crownRow.x, crownRow.z, 10, 8);
 
 	/* ---------------------------------------------------------- villages, forest, grass */
 
@@ -345,6 +349,7 @@ export function buildRecipe(r: Recipe): SiteBuild {
 		realm: r.realm,
 		weather: r.weather,
 		life: r.life?.(ctx),
-		wardrobe: dress
+		wardrobe: dress,
+		crowns: crownRow
 	});
 }

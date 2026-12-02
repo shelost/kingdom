@@ -214,6 +214,16 @@
 		"hanja": "寶",
 		"english": "Takara"
 	},
+	"suiko": {
+		"korean": "누카타베",
+		"hanja": "額田部",
+		"english": "Nukatabe"
+	},
+	"wuzetian": {
+		"korean": "무조",
+		"hanja": "武曌",
+		"english": "Wu Zhao"
+	},
 	"heohwangok": {
 		"korean": "허황옥",
 		"hanja": "許黃玉",
@@ -265,9 +275,9 @@
 		"english": "Kim Yoseok"
 	},
 	"tenji": {
-		"korean": "나카노오에",
-		"hanja": "中大兄",
-		"english": "Naka-no-Ōe"
+		"korean": "카즈라키",
+		"hanja": "葛城",
+		"english": "Kazuraki"
 	},
 	"taizong": {
 		"korean": "이세민",

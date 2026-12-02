@@ -34,7 +34,16 @@
 	--wiki-link: var(--fg-strong);
 	/* Opaque chrome surfaces */
 	--panel: #1e1e22;
+	--panel-2: #26262b;
 	--panel-sunken: #121214;
+	/* Photo-tile overlays (wiki compressed cards) — stay dark on any image. */
+	--overlay-ink: #f4f1e8;
+	--overlay-scrim: rgb(6 5 4 / 0.94);
+	--overlay-scrim-mid: rgb(6 5 4 / 0.78);
+	--overlay-scrim-soft: rgb(6 5 4 / 0.35);
+	--crest-shadow: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+	/* Showcase void behind landscape boards. */
+	--showcase-void: #0b0907;
 	/* Legacy alias — was frosted; now solid panel (call sites keep working). */
 	--glass: var(--panel);
 	--plate-ink: #161618;
@@ -279,7 +288,15 @@ html[data-theme='light'] {
 	--on-highlight: #ffffff;
 	--quote: #8a6b1d;
 	--panel: #ffffff;
+	--panel-2: #f0f0f2;
 	--panel-sunken: #f4f4f5;
+	/* Photo overlays stay dark for contrast on art; crests soften. */
+	--overlay-ink: #f4f1e8;
+	--overlay-scrim: rgb(6 5 4 / 0.9);
+	--overlay-scrim-mid: rgb(6 5 4 / 0.72);
+	--overlay-scrim-soft: rgb(6 5 4 / 0.3);
+	--crest-shadow: drop-shadow(0 2px 6px rgb(15 15 17 / 0.18));
+	--showcase-void: #e8e8ea;
 	--glass: var(--panel);
 	/* Speaker plate / speak button: clean white. */
 	--plate-ink: #ffffff;

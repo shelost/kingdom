@@ -9,7 +9,7 @@
 	} from '$lib/wikiBooks';
 	import {
 		filterProfiles,
-		kindOf,
+		shelfKind,
 		wikiSubsOf,
 		wikiSubCount,
 		type WikiKind,
@@ -55,7 +55,7 @@
 		});
 		counts.all = hits.length;
 		for (const p of hits) {
-			const k = kindOf(p);
+			const k = shelfKind(p);
 			counts[k] = (counts[k] ?? 0) + 1;
 		}
 		return counts;
@@ -165,6 +165,7 @@
 				</button>
 				{#each subs as spec (spec.id)}
 					{@const n = subCount(spec.id)}
+					{#if n > 0}
 					<button
 						type="button"
 						role="tab"
@@ -179,6 +180,7 @@
 						{subLabel(spec)}
 						<span class="chip-n">{n}</span>
 					</button>
+					{/if}
 				{/each}
 			</div>
 		{/if}

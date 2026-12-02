@@ -94,7 +94,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 				volumes: [
 					{
 						id: 'rm-yang-gil',
-						title: 'Yang Kil, the Warlord',
+						title: 'Yang Gil, the Warlord',
 						ko: '양길',
 						spine: '#8B3A3A',
 						years: '892–896',
@@ -103,13 +103,13 @@ const PARTS_SRC: StoryPartSrc[] = [
 							ko: '북쪽이 대답하는 사람이 성주인 해. 백 명을 거느린 승려가 오고, 끝에는 송악도 온다.'
 						},
 						episodes: [
-							{ title: "The Crow's Slip", ko: '까마귀의 실수', year: '892', hook: 'Kung Ye comes under Yang Kil. A crow has already slipped him a name.' },
+							{ title: "The Crow's Slip", ko: '까마귀의 실수', year: '892', hook: 'Gung Ye comes under Yang Gil. A crow has already slipped him a name.' },
 							{ title: 'Gi Hwon', ko: '기훤', year: '892', hook: 'Another lord, another gate, the same hungry year.', outline: "The Crow's Slip" },
 							{ title: 'A Hundred Men', ko: '백 명', year: '892', hook: 'He will not take more than the rice can feed.', outline: 'Equal Rice' },
 							{ title: 'Equal Rice', ko: '고른 밥', year: '892', hook: 'The same bowl for the monk and the men.' },
 							{ title: 'Ten Points', ko: '십 조', year: '894', hook: 'Choe brings home ten points. The court keeps the bone-rank cap.' },
 							{ title: 'Doseon', ko: '도선', year: '896', hook: 'A monk looks at the ground and tells them where to build.', outline: 'Songak' },
-							{ title: 'Songak', ko: '송악', year: '896', hook: 'Wang Gun comes under Kung Ye. The mountain already has his name on it.' },
+							{ title: 'Songak', ko: '송악', year: '896', hook: 'Wang Geon comes under Gung Ye. The mountain already has his name on it.' },
 							{
 								title: 'Red Trousers',
 								ko: '적고적',
@@ -134,7 +134,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 							{ title: 'The Spear Pillow', ko: '창 베개', year: '892', hook: 'He sleeps with the spear where a pillow should be.' },
 							{ title: 'Mujinju', ko: '무진주', year: '892', hook: 'He takes the town and still will not say king.', outline: 'The Spear Pillow' },
 							{ title: 'The Word King', ko: '왕이라는 말', year: '895', hook: 'He styles himself Lord of Baekje.', outline: 'The Spear Pillow' },
-							{ title: 'She Lacks Virtue', ko: '덕이 없다', year: '897', hook: 'Jinseong resigns. Kung Ye breaks from Yang Kil.', outline: 'Ten Points' },
+							{ title: 'She Lacks Virtue', ko: '덕이 없다', year: '897', hook: 'Kim Man resigns. Gung Ye breaks from Yang Gil.', outline: 'Ten Points' },
 							{ title: 'Wansan', ko: '완산', year: '900', hook: 'He picks the town, calls it a capital, and founds a new Baekje.', outline: "Euija's Grievance" },
 							{ title: 'Gold in the Floor', ko: '마루 밑의 금', year: '900', hook: 'They dig and the gold is there.', outline: "Euija's Grievance" },
 							{ title: 'Three Names', ko: '세 이름', year: '900', hook: 'He spits on the three names Silla still uses.', outline: "Euija's Grievance" },
@@ -150,26 +150,26 @@ const PARTS_SRC: StoryPartSrc[] = [
 				volumes: [
 					{
 						id: 'rm-gung-ye',
-						title: 'Kung Ye, the Monk',
+						title: 'Gung Ye, the Monk',
 						ko: '궁예',
 						spine: '#1c1a17',
 						years: '899–911',
 						blurb: {
-							en: 'The years the monk is the north. Yang Kil falls, a dead country gets a new name, and the name keeps changing.',
+							en: 'The years the monk is the north. Yang Gil falls, a dead country gets a new name, and the name keeps changing.',
 							ko: '승려가 북쪽인 해. 양길이 지고, 죽은 나라에 새 이름이 붙고, 그 이름이 또 바뀐다.'
 						},
 						episodes: [
-							{ title: 'Thirty Forts', ko: '서른 성', year: '899', hook: 'Kung Ye defeats Yang Kil and takes the forts back.', outline: 'Songak' },
+							{ title: 'Thirty Forts', ko: '서른 성', year: '899', hook: 'Gung Ye defeats Yang Gil and takes the forts back.', outline: 'Songak' },
 							{ title: 'The Portrait', ko: '초상', year: '901', hook: 'He founds a new Goguryeo. At Buseoksa he cuts a painted face.' },
 							{ title: 'The Name', ko: '이름', year: '901', hook: 'He puts the old name on a kingdom that is not his yet.', outline: 'The Portrait' },
-							{ title: 'Naju', ko: '나주', year: '903', hook: 'Wang Gun takes the port and keeps it.', outline: 'The Willow Leaf' },
+							{ title: 'Naju', ko: '나주', year: '903', hook: 'Wang Geon takes the port and keeps it.', outline: 'The Willow Leaf' },
 							{ title: 'The Willow Leaf', ko: '버들잎', year: '904', hook: 'He renames the state Majin. A willow leaf, the first time the admiral is sent south.' },
 							{ title: 'Maitreya', ko: '미륵', year: '905', hook: 'He proclaims himself Maitreya.', outline: 'The Otter' },
 							{ title: 'Gayasan', ko: '가야산', year: '906', hook: 'A mountain, and Choe’s shoes still on the road.' },
 							{ title: 'The Shoes', ko: '신발', year: '906', hook: 'Choe Chiwon leaves his shoes and does not come back.', outline: 'Gayasan' },
-							{ title: 'The Otter', ko: '수달', year: '910', hook: 'Wang Gun defeats the Sea Otter.' },
+							{ title: 'The Otter', ko: '수달', year: '910', hook: 'Wang Geon defeats the Sea Otter.' },
 							{ title: 'Spit', ko: '침', year: '911', hook: 'He renames the state Taebong, and spits the sutra he says heaven wrote.', outline: 'The Otter' },
-							{ title: 'Gwansim', ko: '관심', year: '911', hook: 'He says he has seen the treason. Wang Gun confesses to something he did not do.' }
+							{ title: 'Gwansim', ko: '관심', year: '911', hook: 'He says he has seen the treason. Wang Geon confesses to something he did not do.' }
 						]
 					},
 					{
@@ -183,13 +183,13 @@ const PARTS_SRC: StoryPartSrc[] = [
 							ko: '승려의 집이 무너지는 해. 바다의 싸움, 죽임당한 가족, 네 사람이 문을 여는 밤.'
 						},
 						episodes: [
-							{ title: 'Dukjinpo', ko: '덕진포', year: '912', hook: 'Wang Gun’s ships at Dukjinpo.', outline: 'The Willow Leaf' },
-							{ title: 'The Club', ko: '철퇴', year: '915', hook: 'Kung Ye kills his wife and his sons.', outline: 'Gwansim' },
+							{ title: 'Dukjinpo', ko: '덕진포', year: '912', hook: 'Wang Geon’s ships at Dukjinpo.', outline: 'The Willow Leaf' },
+							{ title: 'The Club', ko: '철퇴', year: '915', hook: 'Gung Ye kills his wife and his sons.', outline: 'Gwansim' },
 							{ title: 'The Iron Pestle', ko: '쇠 절굿공이', year: '918', hook: 'She is killed with the thing she cooks with.' },
 							{ title: 'Behind the Curtain', ko: '휘장 뒤', year: '918', hook: 'Cheorwon. The gate is open. He is the one who can shut it.' },
 							{ title: 'Lady Yu', ko: '유 부인', year: '918', hook: 'She puts the armor on him.', outline: 'Behind the Curtain' },
 							{ title: 'Barley', ko: '보리', year: '918', hook: 'The north gate. He hears the drums and goes out in the dark.' },
-							{ title: 'Goryeo', ko: '고려', year: '918', hook: 'The revolution. Wang Gun is crowned, and the name becomes Goryeo.' }
+							{ title: 'Goryeo', ko: '고려', year: '918', hook: 'The revolution. Wang Geon is crowned, and the name becomes Goryeo.' }
 						]
 					}
 				]
@@ -209,7 +209,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 				volumes: [
 					{
 						id: 'rm-dae-gwang-hyun',
-						title: 'Dae Gwang-hyun, the Northern Prince',
+						title: 'Dae Gwanghyun, the Northern Prince',
 						ko: '대광현',
 						spine: '#2f4f6f',
 						years: '916–926',
@@ -233,7 +233,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 								hook: 'The Khitan take Buyeo Fortress. Balhae starts to fall.',
 								outline: 'The Northern King'
 							},
-							{ title: 'Jochamul', ko: '조참물', year: '925', hook: 'A cousin dies on a mission Wang Gun sent.', outline: 'The Northern King' },
+							{ title: 'Jochamul', ko: '조참물', year: '925', hook: 'A cousin dies on a mission Wang Geon sent.', outline: 'The Northern King' },
 							{ title: 'The Northern King', ko: '북방의 왕', year: '926', hook: 'Balhae falls. The king comes south.' },
 							{ title: 'The Dead Nephew', ko: '죽은 조카', year: '926', hook: 'He keeps the grief and does not spend it yet.', outline: 'The Northern King' },
 							{ title: 'Khitan Snow', ko: '거란의 눈', year: '926', hook: 'Balhae is gone. The people who are left walk south.' }
@@ -241,7 +241,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 					},
 					{
 						id: 'rm-sin-sung-gyum',
-						title: 'Sin Sung-gyum, the Crimson Shadow',
+						title: 'Shin Sunggyum, the Crimson Shadow',
 						ko: '신숭겸',
 						spine: '#7a2430',
 						years: '918–927',
@@ -252,12 +252,12 @@ const PARTS_SRC: StoryPartSrc[] = [
 						episodes: [
 							{ title: 'Poseokjeong', ko: '포석정', year: '927', hook: 'Silla’s king is at a party. Kyun Hwon is already on the road.' },
 							{ title: 'Gongsan', ko: '공산', year: '927', hook: 'The trap closes. Someone has to wear the king’s armor.' },
-							{ title: 'The Armor', ko: '갑옷', year: '927', hook: 'Sin Sung-gyeom puts it on.', outline: 'Gongsan' }
+							{ title: 'The Armor', ko: '갑옷', year: '927', hook: 'Shin Sunggyum puts it on.', outline: 'Gongsan' }
 						]
 					},
 					{
 						id: 'rm-yu-gum-pil',
-						title: 'Yu Gum-pil, the Iron Shield',
+						title: 'Yu Gumpil, the Iron Shield',
 						ko: '유금필',
 						spine: '#4f7a3a',
 						years: '930–934',
@@ -274,7 +274,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 					},
 					{
 						id: 'rm-kyun-sin-gum',
-						title: 'Kyun Sin-gum, the Divine Sword',
+						title: 'Kyun Singum, the Divine Sword',
 						ko: '견신검',
 						spine: '#a6842a',
 						years: '935–936',
@@ -289,7 +289,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 							{ title: 'Five Brothers', ko: '오형제', year: '935', hook: 'Yanggum, Yonggum, Gumgang, the youngest, and the man at the gate.', outline: 'Geumsansa' },
 							{ title: 'Geumsansa', ko: '금산사', year: '935', hook: 'The hand on the door. The youngest is already at his shoulder.' },
 							{ title: 'The Sons', ko: '아들들', year: '935', hook: 'What is left of the five, after the door.', outline: 'Geumsansa' },
-							{ title: 'Sangbu', ko: '상부', year: '935', hook: 'The shore. Wang Gun calls the enemy father.', outline: 'Geumsansa' },
+							{ title: 'Sangbu', ko: '상부', year: '935', hook: 'The shore. Wang Geon calls the enemy father.', outline: 'Geumsansa' },
 							{ title: 'Hemp', ko: '베옷', year: '935', hook: 'Silla’s prince walks in wearing hemp.' },
 							{ title: 'Illicheon', ko: '일리천', year: '936', hook: 'The morning the two lines meet.' },
 							{ title: 'Yellow Mountain, Again', ko: '다시, 황산', year: '936', hook: 'The same plain. A different king kneels.' },
@@ -299,7 +299,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 					},
 					{
 						id: 'rm-wang-geon',
-						title: 'Wang Gun, the King of Goryeo',
+						title: 'Wang Geon, the King of Goryeo',
 						ko: '왕건',
 						spine: '#8f2d2d',
 						years: '936',

@@ -122,16 +122,17 @@ export const HOJOK_LORDS: Person[] = [
 	}),
 	lord({
 		id: 'yugeumpil',
-		name: 'Yu Geum-pil',
+		name: 'Yu Gumpil',
 		korean: '유금필',
 		hanja: '庾黔弼',
+		avatar: '/ch_yu_gumpil.png',
 		seal: '庾',
 		hojokOrder: 9,
 		color: '#6a7a4a',
 		title: 'General',
 		clan: 'Pyeongju Yu',
 		tagline: 'One of the generals, and father of Lady Dongyangwon. The surname is 庾.',
-		aliases: ['Yu Gumpil', 'Yu Geumpil', '유금필', '庾黔弼']
+		aliases: ['Yu Gumpil', 'Yu Geum-pil', 'Yu Geumpil', 'Yu Gum-pil', '유금필', '庾黔弼']
 	}),
 	lord({
 		id: 'myeongpil',
@@ -289,15 +290,16 @@ export const HOJOK_LORDS: Person[] = [
 	}),
 	lord({
 		id: 'hongyu',
-		name: 'Houng Yu',
+		name: 'Hong Yu',
 		korean: '홍유',
 		hanja: '洪儒',
+		avatar: '/ch_hong_yu.png',
 		seal: '洪',
 		hojokOrder: 26,
 		color: '#c04040',
 		clan: 'Uiseong Houng',
 		tagline: 'Opens the Cheorwon gate with the other three. Father of Lady Uiseong.',
-		aliases: ['Hong Yu', '홍유', '洪儒']
+		aliases: ['Hong Yu', 'Houng Yu', '홍유', '洪儒']
 	}),
 	lord({
 		id: 'parksumun',
@@ -501,14 +503,15 @@ export const HOJOK_LORDS: Person[] = [
 export const L3K_GENERALS: Person[] = [
 	lord({
 		id: 'sinsunggyeom',
-		name: 'Sin Sung-gyeom',
+		name: 'Shin Sunggyum',
 		korean: '신숭겸',
 		hanja: '申崇謙',
+		avatar: '/ch_shin_sunggyum.png',
 		seal: '申',
 		color: '#c4b060',
 		title: 'General',
 		tagline: 'Dies at Gongsan wearing the king’s armour.',
-		aliases: ['Sin Sunggyeom', '신숭겸', '申崇謙']
+		aliases: ['Shin Sunggyum', 'Sin Sung-gyeom', 'Sin Sunggyeom', '신숭겸', '申崇謙']
 	}),
 	lord({
 		id: 'baehyeongyeong',

@@ -16,6 +16,13 @@ export type WikiChartSpec = {
 const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 	'nation-silla': [
 		{
+			diagram: 'silla-government',
+			title: 'The queen and the four rooms',
+			caption:
+				'The Council crowns her and keeps the vote. Revenue, War, the Monastic Office, and the Hwarang each answer to the throne. None of them answers to the others. The Premier’s chain is 651.',
+			ko: '화백이 왕을 세우고 표를 쥔다. 품주, 병부, 승관, 화랑은 각기 왕실의 방이고, 서로 아래가 아니다. 중시의 사슬은 651년이다.'
+		},
+		{
 			diagram: 'harmony-council',
 			step: 'unanimous',
 			title: 'The Harmony Council · 화백회의',
@@ -37,6 +44,16 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			caption:
 				'From King Buphung down to Munmu’s children, Gaya Kim on the right. Crowns and regnal numbers on kings and queen regnants only.',
 				ko: '법흥왕에서 문무의 아이들까지, 오른쪽이 금관가야 김씨. 왕관과 대수는 왕과 여왕만.'
+		}
+	],
+	'clan-gyeongju-kim': [
+		{
+			diagram: 'silla-royal',
+			step: 'house',
+			title: 'The royal house · 신라 왕실',
+			caption:
+				'From King Buphung down to Munmu’s children, Gaya Kim on the right. Crowns and regnal numbers on kings and queen regnants only.',
+			ko: '법흥왕에서 문무의 아이들까지, 오른쪽이 금관가야 김씨. 왕관과 대수는 왕과 여왕만.'
 		}
 	],
 	'nation-baekje': [

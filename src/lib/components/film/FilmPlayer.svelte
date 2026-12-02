@@ -232,6 +232,7 @@
 		background: #000;
 		color: #f4f1e8;
 		overflow: hidden;
+		font-family: Platypi, 'Noto Serif KR', serif;
 	}
 	.visual {
 		position: relative;

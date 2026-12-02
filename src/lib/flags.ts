@@ -12,7 +12,12 @@ export const FLAG_IDS = [
 	'tang',
 	'wa',
 	'gaya',
-	'tamla'
+	'tamla',
+	'laterbaekje',
+	'latergoguryeo',
+	'majin',
+	'taebong',
+	'goryeo'
 ] as const;
 
 export type FlagId = (typeof FLAG_IDS)[number];
@@ -24,7 +29,28 @@ export const FLAG_LABEL: Record<FlagId, { label: string; ko: string }> = {
 	tang: { label: 'the West', ko: '서국' },
 	wa: { label: 'the East', ko: '동국' },
 	gaya: { label: 'Gaya', ko: '가야' },
-	tamla: { label: 'Tamla', ko: '탐라' }
+	tamla: { label: 'Tamla', ko: '탐라' },
+	laterbaekje: { label: 'Later Baekje', ko: '후백제' },
+	latergoguryeo: { label: 'Later Goguryeo', ko: '후고구려' },
+	majin: { label: 'Majin', ko: '마진' },
+	taebong: { label: 'Taebong', ko: '태봉' },
+	goryeo: { label: 'Goryeo', ko: '고려' }
+};
+
+/** SVG for the first age. The later kingdoms were drawn as PNG and never added here. */
+const FLAG_FILE: Record<FlagId, string> = {
+	silla: '/flag_silla.svg',
+	baekje: '/flag_baekje.svg',
+	goguryeo: '/flag_goguryeo.svg',
+	tang: '/flag_tang.svg',
+	wa: '/flag_wa.svg',
+	gaya: '/flag_gaya.svg',
+	tamla: '/flag_tamla.svg',
+	laterbaekje: '/flag_baekje_later.png',
+	latergoguryeo: '/flag_goguryeo_later.png',
+	majin: '/flag_majin.png',
+	taebong: '/flag_taebong.png',
+	goryeo: '/flag_goryeo.png'
 };
 
 /** badge token → flag id. Legacy emoji kingdom markers map here too. */
@@ -37,6 +63,12 @@ const TOKEN: Record<string, FlagId> = {
 	'yamato': 'wa',
 	'gaya': 'gaya',
 	'tamla': 'tamla',
+	'laterbaekje': 'laterbaekje',
+	'later goguryeo': 'latergoguryeo',
+	'latergoguryeo': 'latergoguryeo',
+	'majin': 'majin',
+	'taebong': 'taebong',
+	'goryeo': 'goryeo',
 	// legacy emoji / glyphs used as kingdom chips
 	'🌙': 'silla',
 	'🟡': 'baekje',
@@ -49,7 +81,8 @@ const TOKEN: Record<string, FlagId> = {
 };
 
 export function flagSrc(id: FlagId): string {
-	return staticAsset(`/flag_${id}.svg`) ?? `/flag_${id}.svg`;
+	const file = FLAG_FILE[id];
+	return staticAsset(file) ?? file;
 }
 
 /** If this badge string is a nation flag, return its id; else null. */

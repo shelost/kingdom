@@ -49,6 +49,7 @@
 		"gaya": "Gaya banners: plain purple silk.",
 		"tamla": "Tamla banners: plain orange silk.",
 		"yamato": "Wa banners: red silk with a gold many-petalled sunburst.",
+		"baekjerestoration": "Baekje Restoration Army banners: warm yellow silk with a dark maroon 興 brush-mark — match /flag_baekje_restoration.png; never the plain Baekje yellow or Later Baekje’s dragon ring.",
 		"laterbaekje": "Later Baekje banners: a golden-yellow field and a dark dragon coiled inside a ring.",
 		"taebong": "One kingdom, three banners. Later Goguryeo: a red field and a black bundle of swords. Majin: a white field, an orange band, and a lotus. Taebong: a white field and an orange dharma wheel.",
 		"goryeo": "Goryeo banners: a pale gold field, thin red and blue stripes, and a painted roundel."
@@ -764,10 +765,16 @@
 		},
 		"haemosu": {
 			"demeanor": "Feral, greedy, easy sun-god — wants first. Divine render: photoreal-leaning and numinous beside painterly mortals.",
-			"props": "His chariot and fox match their object boards (/obj_haemosu_chariot.png, /obj_haemosu_chariot_2.png, /obj_haemosu_fox.png). The second chariot board is the same five dragons — jade, azure, crimson, gold, white — from another angle.",
+			"dress": "White silk open on one shoulder, blue sash, long silver-white hair. FACE AND CROWN from /ch_haemosu.png.",
+			"props": "Crow Cap of Haemosu (scale and colour from /ch_haemosu.png, not the isolated product board): a SMALL black silk skullcap on the crown, thin gold band, two SHORT BLACK crow feathers — black, not blue, no taller than the cap itself. Dragon Sword of Haemosu (/obj_dragon_sword.png): straight blue-white blade, gold dragon-mouth guard, dragon-head pommel — at the hip or drawn; NEVER a ring-pommel 환두대도. His chariot and fox match /obj_haemosu_chariot.png, /obj_haemosu_chariot_2.png, /obj_haemosu_fox.png (five dragons: jade, azure, crimson, gold, white).",
 			"never": [
 				"colored glow outline around his body",
-				"cloned onto Haewonmek (Haewonmek is the shorter-haired fallen sun)"
+				"cloned onto Haewonmek (Haewonmek is the shorter-haired fallen sun)",
+				"jougwan / pheasant bars instead of the crow cap",
+				"huge crow-feather headdress / oversized feathers taller than his head",
+				"electric-blue or cyan crow feathers — the feathers are black",
+				"ring-pommel sword / sw_bidam in his hand",
+				"photoreal skin / photographic pores / 3D render"
 			],
 			"hat": false
 		},
@@ -1109,10 +1116,33 @@
 			"dress": "Short white silk jeogori with deep crimson collar ribbon and cuffs, long deep-crimson chima with a gold-embroidered waistband, a pale celadon-green shawl; good silk she will ruin in the rain.",
 			"demeanor": "Teasing, decisive, braver than the men around her; she makes the decisions and lets Seohyun think he did."
 		},
+		"suiko": {
+			"look": "Young empress, long straight black hair past the waist, a small gold crown with three short uprights on the brow. Match /ch_suiko.png. Not Takara's grey-green hair. Not an old woman.",
+			"dress": "Blue inner robe, a cream and gold panel down the front, a heavy green outer robe over the shoulders. The crown is the same three-upright shape as Takara's, on black hair. No cloud appliqués. No purple.",
+			"demeanor": "Already finished with the argument. She sits as if the seat were a fact.",
+			"never": [
+				"Edo-period kimono",
+				"obi bow",
+				"white hair",
+				"Takara's cloud-puff robe",
+				"Takara's face",
+				"Chinese phoenix crown",
+				"Korean hanbok",
+				"Silla gold tree-crown"
+			]
+		},
 		"saimei": {
-			"look": "Empress past sixty with an ageless powdered face: red lips, a small vermilion mark on the brow, long grey hair falling loose past the shoulders; a white silk head-wrap with hanging braided cords under a small gold openwork crown.",
-			"dress": "Layered white silk court robe with wide celadon-green borders patterned in pale-gold cloud scrolls; a long vermilion tasselled cord at the waist; the white train spreads on the floor around her.",
+			"look": "Empress with long teal-grey hair past the waist, dark eyes, red lips, a small gold openwork crown with three uprights on the brow. Match /ch_saimei.png.",
+			"dress": "Official imperial purple: a heavy deep-purple court robe with pale cloud appliqués, gold fret borders on the wide sleeves and collar, dark-blue and orange under-layers. Purple is the East’s imperial colour.",
 			"demeanor": "Old, immovable and sea-facing: she orders the fleet and does not argue it.",
+			"looks": {
+				"dowager": {
+					"text": "DOWAGER (645–655, Chunchu’s visit): same face and silver-grey hair, no crown; a heavy white court robe with pale pink fluffy accents, dark-blue and orange under-layers. Match /ch_saimei_dowager.png. Not the purple imperial robe."
+				},
+				"empress": {
+					"text": "EMPRESS (Kōgyoku and Saimei reigns): purple imperial robe and gold crown as the base look. Match /ch_saimei.png."
+				}
+			},
 			"never": [
 				"Edo-period kimono",
 				"Chinese phoenix crown",
@@ -1120,12 +1150,30 @@
 			]
 		},
 		"tenji": {
-			"look": "Lean prince in his thirties: high black topknot under a small black lacquered upright cap, sharp sideways glance, thin moustache and a pointed black goatee.",
-			"dress": "Wide-sleeved slate-navy court robe brocaded with faded gold peony scrolls over cream under-layers; a flat wooden shaku tablet in one hand.",
+			"look": "Lean prince in his thirties: high black topknot under a small black lacquered upright cap, sharp sideways glance, a confident smirk. Match /ch_tenji_prince.png.",
+			"dress": "As prince: wide-sleeved terracotta-orange court robe with tonal peony brocade over white and dark-blue under-layers; a wooden shaku in both hands. Not the purple imperial robe.",
 			"demeanor": "Cold calculation: watches the western fires and keeps his own hands clean.",
+			"looks": {
+				"prince": {
+					"text": "PRINCE / KAZURAKI (before 668, Chunchu’s visit): terracotta-orange court robe, black lacquered cap, shaku. Match /ch_tenji_prince.png."
+				},
+				"emperor": {
+					"text": "EMPEROR TENJI (from 668): the same face in a near-black court robe with purple peony damask and bright blue lining at the collar and cuffs, tall black kanmuri. Match /ch_tenji.png. Purple is the East’s imperial colour."
+				}
+			},
 			"never": [
 				"samurai armor of a later century",
 				"Edo-period kimono"
+			]
+		},
+		"kotoku": {
+			"look": "Reforming emperor in his fifties: thin moustache and a pointed black goatee, a lock of hair on the brow, tall black cylindrical kanmuri, a composed sly half-smile. Match /ch_kotoku.png.",
+			"dress": "Official imperial purple: a heavy deep-purple court robe with tonal peony damask, reddish-brown embroidered collar edge, a gold cord tassel on the chest, bright blue hakama beneath, a wooden shaku in the sleeves. Purple is the East’s imperial colour.",
+			"demeanor": "Cautious reformer: listens politely, decides nothing aloud, keeps the sea between wars.",
+			"never": [
+				"samurai armor of a later century",
+				"Edo-period kimono",
+				"Korean hanbok"
 			]
 		},
 		"abe": {
@@ -1378,7 +1426,7 @@
 		},
 		"wuzetian": {
 			"look": "Hair piled into a tall looped Tang chignon fixed with gold combs and flower pins, painted crescent brows, a red flower mark (huadian) between the brows, red lips.",
-			"dress": "Tang court dress: a short jacket over a long skirt tied high under the bust, a long translucent silk shawl (pibo) over the shoulders and trailing on the floor; vermilion and deep red silk with gold-thread borders.",
+			"dress": "Tang court dress, match /ch_wu_zetian.png: vermilion jacket and skirt tied high under the bust, a pale green sleeve on one side and a yellow panel on the other, a white sash, gold flower pins and long gold tassels. A red flower mark on the brow. No crown.",
 			"dressRefs": [
 				"/research/abroad-yongtai-court-ladies.jpg"
 			],

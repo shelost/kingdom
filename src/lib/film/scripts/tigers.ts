@@ -14,15 +14,15 @@ const still = (id: string, move: PlateMove = 'push'): Visual => ({ kind: 'still'
 const paper = (scene: PaperId): Visual => ({ kind: 'paper', scene });
 const BLACK: Visual = { kind: 'black' };
 
-function cam(site: StageSiteId, view: string, year: number, hour: number, shot: Partial<StageShot> = {}, people = false): Visual {
-	return {
-		kind: 'stage',
-		site,
-		year,
-		hour,
-		people,
-		shot: { view, label: shot.label, dolly: shot.dolly ?? 0.16, orbit: shot.orbit ?? 12, rise: shot.rise, fov: shot.fov, build: shot.build }
-	};
+/** One camera on a 3D site, for a beat that leaves the scene's set. */
+function cam(
+	site: StageSiteId,
+	view: string,
+	year: number,
+	hour: number,
+	shot: Omit<StageShot, 'view'> = {}
+): Visual {
+	return { kind: 'stage', site, year, hour, shot: { view, ...shot } };
 }
 
 /** The tilted relief. The camera eases on from wherever the last map shot left it. */
@@ -30,8 +30,8 @@ function land(focus: MapFocus, paint: MapPaint = 'none', o: { lit?: Realm; arrow
 	return { kind: 'peninsula', focus, paint, lit: o.lit, arrows: o.arrows, year: o.year };
 }
 
-function card(en: string, ko: string, visual?: Visual, hold?: number, fx?: Fx[], enter?: ScriptBeat['enter']): ScriptBeat {
-	return { kind: 'card', en, ko, visual, hold, fx, enter };
+function card(en: string, ko: string, visual?: Visual, hold?: number, fx?: Fx[], enter?: ScriptBeat['enter'], crest?: ScriptBeat['crest']): ScriptBeat {
+	return { kind: 'card', en, ko, visual, hold, fx, enter, crest };
 }
 
 function title(en: string, ko: string, visual?: Visual, hold = 2.6, fx?: Fx[]): ScriptBeat {
@@ -63,14 +63,13 @@ function founding(
 	where: [string, string],
 	who: [string, string],
 	name: [string, string],
-	palace: Visual,
 	box: PaperId,
+	color: string,
 	fx: Fx[] = []
 ): ScriptBeat[] {
 	return [
-		card(where[0], where[1], land(focus, 'realms', { lit: realm }), 2.8, fx, 'fade'),
-		card(who[0], who[1], paper(box), 4.8, undefined, 'mist'),
-		title(name[0], name[1], palace, 4.8, fx)
+		card(where[0], where[1], land(focus, 'realms', { lit: realm }), 2.4, fx, 'fade'),
+		card(who[0], who[1], paper(box), 6.2, undefined, 'mist', { en: name[0], ko: name[1], color })
 	];
 }
 
@@ -114,19 +113,22 @@ export const TIGERS: FilmScript = {
 			set: { kind: 'still' },
 			fx: [],
 			beats: [
-				{ ...him('W-where am I…?', '어, 어디지… 여기가…?', 3, still('prologue-wake-shadow', 'pull')), fx: [{ id: 'snow', amount: 0.5 }] },
+				{ ...him('W-where am I…?', '어, 어디지… 여기가…?', 2.6, still('prologue-wake-shadow', 'pull')), fx: [{ id: 'snow', amount: 0.55 }] },
+				card('', '', still('prologue-wake-face', 'push'), 2.4, [{ id: 'snow', amount: 0.45 }]),
 				gardener('There you are.', '왔구나.', 2.6, still('prologue-wake-below', 'push')),
 				gardener('Smell. Soul-Whole. The last one.', '맡아. 혼살이꽃. 맨 마지막이야.', 3.2, still('prologue-wake-crouch', 'push')),
 				card('', '', still('prologue-wake-smell', 'push'), 2.6, [{ id: 'scent', amount: 1.1, color: '#f0e2a8', at: [0.42, 0.5] }]),
 				gardener('Awake. Good.', '깨어났네. 됐다.', 2.6, still('prologue-wake-rise', 'rise')),
+				card('', '', still('prologue-wake-pair', 'left'), 2.6, [{ id: 'snow', amount: 0.4 }]),
 				{ ...him('……', '……', 3, still('prologue-wake-look', 'left')), fx: [{ id: 'snow', amount: 0.4 }] },
-				him('Thank you…', '고맙구나…', 2, undefined, true),
-				{ ...him('…Hm?', '…응?', 2.8, still('prologue-wake-gone', 'push'), true), fx: [{ id: 'snow', amount: 0.3 }] },
+				him('Thank you…', '고맙구나…', 2.2, undefined, true),
+				{ ...him('…Hm?', '…응?', 2.6, still('prologue-wake-gone', 'push'), true), fx: [{ id: 'snow', amount: 0.3 }] },
+				card('', '', paper('peak'), 4.6, [{ id: 'snow', amount: 0.55 }], 'mist'),
 				card(
 					'He fell in love with a woman and produced a son, who established the first kingdom.',
 					'그는 한 여인과 사랑에 빠져 아들을 낳았고, 그 아들이 첫 나라를 세웠다.',
 					paper('love'),
-					6.2,
+					7.2,
 					[
 						{ id: 'petals', amount: 0.85, color: '#f3e2b0' },
 						{ id: 'scent', amount: 1.15, color: '#f0e2a8', at: [0.5, 0.36] }
@@ -136,10 +138,10 @@ export const TIGERS: FilmScript = {
 				card(
 					'He ruled as the Wanggum — the King for All, and established cordial relations with all peoples, north, south, east, west.',
 					'그는 왕검, 곧 모두의 왕으로 다스리며 동서남북 모든 백성과 사이좋게 지냈다.',
-					paper('wanggum'),
-					6.6,
-					[{ id: 'wisps', amount: 0.45, color: '#e7c56a' }],
-					'iris'
+					paper('born'),
+					9.4,
+					[{ id: 'wisps', amount: 0.55, color: '#e7c56a' }],
+					'fade'
 				)
 			]
 		},
@@ -150,7 +152,7 @@ export const TIGERS: FilmScript = {
 			set: { kind: 'still' },
 			fx: [],
 			beats: [
-				title('108 BC', '기원전 108년', BLACK, 2.6, [{ id: 'embers', amount: 0.35, color: '#ff8a3d' }]),
+				{ ...title('108 BC', '기원전', BLACK, 2.6, [{ id: 'embers', amount: 0.35, color: '#ff8a3d' }]), roll: { from: -100, to: -108, span: 2.2 } },
 				card(
 					'Then... invasion! A new Emperor arose in the west, sent an army, and destroyed the kingdom.',
 					'그러다… 침략! 서쪽에서 새 황제가 일어나 군대를 보내 그 나라를 무너뜨렸다.',
@@ -183,24 +185,24 @@ export const TIGERS: FilmScript = {
 			beats: [
 				card('Eventually, three great kingdoms arose among them.', '마침내 그 가운데 세 큰 나라가 일어섰다.', land('wide', 'rise', { arrows: 'fade' }), 7.2),
 				...founding(
-					'goguryeo',
-					'north',
-					['In the mountains of the north...', '북쪽 산골에서는…'],
-					['Five Tribes came together to form the kingdom of Goguryeo.', '다섯 부족이 모여 고구려를 세웠다.'],
-					['Goguryeo', '고구려'],
-					cam('jolbon', 'mesa', -37, 17, { label: 'hall', dolly: -0.45, orbit: 34, rise: 0.12, fov: 44, build: true }, true),
-					'tribes',
-					[{ id: 'fog', amount: 0.4 }]
-				),
-				...founding(
 					'silla',
 					'southeast',
 					['In the plains of the southeast...', '동남쪽 들판에서는…'],
 					['Six Elders elected a new leader to form the kingdom of Silla.', '여섯 촌장이 새 지도자를 뽑아 신라를 세웠다.'],
 					['Silla', '신라'],
-					cam('moon', 'board', 500, 21, { label: 'namdang', dolly: -0.45, orbit: 30, rise: 0.12, fov: 42, build: true }, true),
 					'elders',
-					[{ id: 'motes', amount: 0.45, color: '#f4e2a8' }]
+					'#7eb6f5',
+					[{ id: 'motes', amount: 0.45, color: '#9ec4ff' }]
+				),
+				...founding(
+					'goguryeo',
+					'north',
+					['In the mountains of the north...', '북쪽 산골에서는…'],
+					['Five Tribes came together to form the kingdom of Goguryeo.', '다섯 부족이 모여 고구려를 세웠다.'],
+					['Goguryeo', '고구려'],
+					'tribes',
+					'#e24b4b',
+					[{ id: 'fog', amount: 0.4 }, { id: 'snow', amount: 0.35 }]
 				),
 				...founding(
 					'baekje',
@@ -208,8 +210,8 @@ export const TIGERS: FilmScript = {
 					['In the coasts of the southwest...', '서남쪽 바닷가에서는…'],
 					['Ten Attendants migrated down to form the kingdom of Baekje.', '열 신하가 남쪽으로 내려와 백제를 세웠다.'],
 					['Baekje', '백제'],
-					cam('wirye', 'gate', 18, 6, { label: 'royal', dolly: -0.45, orbit: 30, rise: 0.12, fov: 44, build: true }, true),
 					'attendants',
+					'#e2c15a',
 					[{ id: 'fog', amount: 0.3, color: '#e7d7b0' }]
 				),
 				card(
@@ -229,7 +231,7 @@ export const TIGERS: FilmScript = {
 			set: { kind: 'still' },
 			fx: [],
 			beats: [
-				title('7th Century AD', '7세기', BLACK, 2.8, [{ id: 'stars', amount: 0.8 }]),
+				{ ...title('', '', BLACK, 4.4, [{ id: 'stars', amount: 0.8 }]), roll: { from: -108, to: 632, span: 6.6 } },
 				card(
 					'Samhan has been split into Three Kingdoms for centuries. However, there remained a hope in the hearts of the common folk, that someday a new King for All would emerge and unite the people.',
 					'삼한은 수백 년째 세 나라로 갈라져 있다. 그러나 백성의 마음속에는 희망 하나가 남아 있었다. 언젠가 새로운 모두의 왕이 나타나 사람들을 하나로 묶으리라는.',

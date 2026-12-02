@@ -2,7 +2,7 @@
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
 	import type { StageSiteId } from '$lib/stage/sites';
-	import { DEFAULT_LAYERS, type Label, type Layers, type StageApi, type StageDrive, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
 	import type { StageQuality } from '$lib/stage/quality';
 	import type { BattleFit } from '$lib/stage/battle3d';
@@ -23,6 +23,11 @@
 		phase = 0,
 		fit,
 		drive,
+		refocus = 0,
+		sort = 'category',
+		selected = null,
+		inset,
+		onselect,
 		onbusy,
 		onbuilt,
 		onapi
@@ -41,8 +46,15 @@
 		phase?: number;
 		fit?: BattleFit;
 		drive?: StageDrive;
+		/** Bump to fly to `view` again when it is already the one chosen. */
+		refocus?: number;
+		/** Gallery sites: how the exhibits line up, the one brought forward, and the part of the canvas a panel covers. */
+		sort?: GallerySort;
+		selected?: string | null;
+		inset?: StageInset;
+		onselect?: (id: string | null) => void;
 		onbusy?: (busy: boolean) => void;
-		onbuilt?: (info: { views: View[]; labels: Label[]; ms: number; allViews?: View[]; allLabels?: Label[] } | null) => void;
+		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
 	} = $props();
 
@@ -61,7 +73,30 @@
 
 <div class="host">
 	<Canvas {createRenderer} renderMode="always" shadows={PCFShadowMap} toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-		<GroundsScene {site} {year} {hour} {view} {labels} {style} {people} {boats} {layers} {quality} {battle} {phase} {fit} {drive} {onbusy} {onbuilt} {onapi} />
+		<GroundsScene
+			{site}
+			{year}
+			{hour}
+			{view}
+			{labels}
+			{style}
+			{people}
+			{boats}
+			{layers}
+			{quality}
+			{battle}
+			{phase}
+			{fit}
+			{drive}
+			{refocus}
+			{sort}
+			{selected}
+			{inset}
+			{onselect}
+			{onbusy}
+			{onbuilt}
+			{onapi}
+		/>
 	</Canvas>
 </div>
 
@@ -74,6 +109,8 @@
 			display: block;
 			width: 100%;
 			height: 100%;
+			/* drags belong to the camera, not to the page behind it */
+			touch-action: none;
 		}
 	}
 </style>

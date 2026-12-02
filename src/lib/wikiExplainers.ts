@@ -112,19 +112,28 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 	concept: {
 		eyebrow: '리',
 		title: 'Concepts',
-		lede: 'The ages, the pacts, the ideas they argue with, and the sayings they reach for.',
+		lede: 'The faiths, the ages, the figures they are waiting on, the games they play, and the ideas sorted by belief.',
 		shelves: [
+			{
+				id: 'belief',
+				label: 'Beliefs',
+				body: 'Musok, Buddhism, Daoism, Confucianism, Chundo, Christianity. Ilsim is Buddhism’s street doctrine, not a second faith.'
+			},
 			{ id: 'era', label: 'Eras', body: 'The spans on the border timeline, hegemonies included.' },
 			{
-				id: 'alliance',
-				label: 'Alliances',
-				body: 'Love, Iron, Blood, and the bargain with the West.'
+				id: 'figure',
+				label: 'Figures',
+				body: 'Prophesied individuals. The office, not the man who later wears it.'
 			},
-			{ id: 'idiom', label: 'Idioms', body: 'The lines people actually quote.' },
+			{
+				id: 'game',
+				label: 'Games',
+				body: 'Gyuku on horseback, Baduk on the board, Janggi across the river.'
+			},
 			{
 				id: 'idea',
 				label: 'Ideas',
-				body: 'Rank, rite, and the institutions that are not a council.'
+				body: 'Shelved by faith — Musok Gȧps and Gŭt, Buddhist Ilsim and the Precepts. KFA Ideas hides the TGK shelf.'
 			}
 		]
 	},
@@ -143,7 +152,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'relic',
 				label: 'Relics',
-				body: 'Jangseung at the gate, Samsin’s painting, Bihyung’s door charm — and other kept posts and hangings.'
+				body: 'One of each: a flame, a bow, a helm, a bell. Not a charm every gate can paste.'
 			}
 		]
 	},

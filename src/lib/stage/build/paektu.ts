@@ -7,21 +7,24 @@ import { snowColor, cloudSea } from './fortress';
 import type { BuildOptions, SiteBuild, View } from './types';
 
 /*
- * Mt. Pektu (백두산). A white volcanic cone standing out of a cloud sea, Heaven Lake
- * in the crater, and one birch on the south rim. The `fall` camera and the sky
- * chariot share one line: the car sits partway from `FALL_POS` toward the birch,
- * so a film dolly along that view rushes the lens past the chariot and down onto
- * the rim. The chariot is heaven's car for this descent — open, gold and white —
- * and not the five-dragon car on Haemosu's isle.
+ * Mt. Pektu (백두산). A volcanic massif, not a lone cone: Heaven Lake in an oval
+ * caldera, a jagged rim of peaks (the north rim highest), and a ring of lesser
+ * mountains on the plateau around it. One sandalwood stands on the south rim —
+ * the 신단수, where the sky chariot comes down. The `fall` camera and the chariot
+ * share one line: the car sits partway from `FALL_POS` toward the tree, so a film
+ * dolly along that view rushes the lens past the chariot and down onto the rim.
+ * The chariot is heaven's car for this descent — open, gold and white — and not
+ * the five-dragon car on Haemosu's isle.
  */
 
 const RIM = 470;
-const LAKE = 446;
+/** Lake surface, well below the rim so the inner wall reads. */
+const LAKE = RIM - 62;
 const CRATER = 210;
-const CLOUD = 205;
-/** South rim, where the birch stands. +z is south. */
-const BIRCH_X = 32;
-const BIRCH_Z = CRATER + 16;
+const CLOUD = 250;
+/** South rim, where the sandalwood stands. +z is south. */
+const TREE_X = 28;
+const TREE_Z = CRATER * 0.92 + 18;
 
 /**
  * The dive. The film's fall shot uses these numbers.
@@ -31,47 +34,106 @@ const BIRCH_Z = CRATER + 16;
  * that fraction or the lens flies through the car.
  */
 const FALL_POS: [number, number, number] = [36, 760, 1480];
-const FALL_TARGET: [number, number, number] = [BIRCH_X, RIM + 24, BIRCH_Z];
+const FALL_TARGET: [number, number, number] = [TREE_X, RIM + 18, TREE_Z];
 const CHARIOT_T = 0.2;
 const CHARIOT_SCALE = 7;
 
 const NEAR: Bounds = { minX: -1500, maxX: 1500, minZ: -1400, maxZ: 1500 };
 
+/** Named rim peaks. Angle 0 faces south (+z); π is the high north rim. */
+const RIM_PEAKS = [
+	{ a: Math.PI, h: 120, w: 0.38 },
+	{ a: Math.PI + 0.7, h: 72, w: 0.3 },
+	{ a: Math.PI - 0.85, h: 84, w: 0.32 },
+	{ a: 1.15, h: 58, w: 0.36 },
+	{ a: -1.25, h: 64, w: 0.34 },
+	{ a: 0.25, h: 36, w: 0.46 }
+];
+
+/** Lesser mountains on the plateau. Paektu is the highest, not the only one. */
+const SATELLITES = [
+	{ x: 560, z: 1080, r: 420, h: 440 },
+	{ x: -520, z: 960, r: 400, h: 420 },
+	{ x: 140, z: -980, r: 460, h: 460 },
+	{ x: 1100, z: 280, r: 520, h: 400 },
+	{ x: -1240, z: -180, r: 640, h: 410 },
+	{ x: 280, z: -1500, r: 700, h: 430 },
+	{ x: -700, z: 1400, r: 560, h: 360 },
+	{ x: 1700, z: -700, r: 480, h: 280 },
+	{ x: -1800, z: 900, r: 520, h: 270 },
+	{ x: 200, z: 2100, r: 800, h: 300 },
+	{ x: -200, z: -2200, r: 860, h: 320 }
+];
+
 const ranges = mountainField([
-	{ x: -4600, z: -3000, rx: 1900, rz: 1500, h: 260, seed: 2.2 },
-	{ x: 4800, z: -1800, rx: 1700, rz: 1600, h: 230, seed: 3.4 },
-	{ x: -3800, z: 3600, rx: 1800, rz: 1400, h: 170, seed: 4.6 },
-	{ x: 4100, z: 4000, rx: 1900, rz: 1500, h: 190, seed: 5.8 },
-	{ x: 180, z: -5400, rx: 2500, rz: 1300, h: 210, seed: 6.1 }
+	{ x: -4200, z: -2600, rx: 1600, rz: 1300, h: 280, seed: 2.2 },
+	{ x: 4500, z: -1600, rx: 1500, rz: 1400, h: 250, seed: 3.4 },
+	{ x: -3600, z: 3400, rx: 1600, rz: 1200, h: 200, seed: 4.6 },
+	{ x: 3900, z: 3800, rx: 1700, rz: 1400, h: 220, seed: 5.8 },
+	{ x: 200, z: -4800, rx: 2200, rz: 1100, h: 240, seed: 6.1 },
+	{ x: -900, z: 4600, rx: 1400, rz: 900, h: 180, seed: 7.4 }
 ]);
 
-function cone(x: number, z: number): number {
-	const d = Math.hypot(x * 0.94, z);
-	const n = fbm(x / 240, z / 240, 3);
+/** Oval distance: the caldera is longer north–south than east–west. */
+function oval(x: number, z: number): number {
+	return Math.hypot(x / 0.78, z);
+}
+
+function rimAt(a: number): number {
+	let h = RIM;
+	for (const p of RIM_PEAKS) {
+		const d = Math.atan2(Math.sin(a - p.a), Math.cos(a - p.a));
+		h += p.h * Math.exp(-(d * d) / (p.w * p.w));
+	}
+	return h;
+}
+
+function satellites(x: number, z: number): number {
+	let y = 0;
+	for (const c of SATELLITES) {
+		const d = Math.hypot((x - c.x) / c.r, (z - c.z) / c.r);
+		if (d >= 1) continue;
+		const f = 1 - d;
+		y = Math.max(y, c.h * f * f * (3 - 2 * f));
+	}
+	return y;
+}
+
+function massif(x: number, z: number): number {
+	const d = oval(x, z);
+	const n = fbm(x / 220, z / 220, 4);
+	const rim = rimAt(Math.atan2(x, z));
 	if (d <= CRATER) {
 		const t = d / CRATER;
-		const floor = LAKE - 26;
-		return floor + (RIM - floor) * Math.pow(t, 1.85) + n * 1.4 * t;
+		const floor = LAKE - 22;
+		return floor + (rim - floor) * Math.pow(t, 1.35) + n * 2.2 * t;
 	}
-	const u = Math.min(1, (d - CRATER) / 980);
-	const flank = RIM * Math.pow(1 - u, 1.55);
-	return Math.max(0, flank + n * 8 * smoothstep(0.04, 0.4, u));
+	const u = Math.min(1, (d - CRATER) / 1600);
+	const flank = rim * Math.pow(1 - u, 1.05);
+	const shoulder = d < CRATER + 90 ? 0 : satellites(x, z);
+	return Math.max(flank, shoulder) + n * 10 * smoothstep(0.05, 0.45, u);
 }
 
 function makeGround(): Ground {
-	const height = (x: number, z: number) => ranges(x, z) * 0.35 + cone(x, z);
+	const height = (x: number, z: number) => {
+		const base = 90 * (1 - smoothstep(500, 3400, Math.hypot(x, z)));
+		return base + ranges(x, z) * 0.55 + massif(x, z);
+	};
 	const color = (x: number, z: number, y: number, slope: number): string => {
-		const d = Math.hypot(x * 0.94, z);
+		const d = oval(x, z);
 		const n = noise(x / 23, z / 23);
-		if (d < CRATER * 0.72 && y < LAKE + 1) return n > 0 ? '#3e4a58' : '#2e3844';
-		if (d < CRATER + 8 && slope > 0.32) return n > 0 ? '#6e6a64' : '#5a564f';
-		if (y > RIM - 110) return n > 0 ? '#f4f7fb' : '#e3e9f0';
+		if (d < CRATER * 0.9 && y < LAKE + 1.5) return n > 0 ? '#16384a' : '#0e2c3c';
+		if (d < CRATER + 22 && slope > 0.25) return n > 0 ? '#6a675f' : '#514e48';
+		if (y > 400) return n > 0 ? '#f7f9fc' : '#e6ebf1';
+		if (y > 330) return n > 0.2 ? '#d5dbd4' : '#b7c0b4';
+		if (slope > 0.55) return n > 0 ? '#6e6a62' : '#5c5954';
+		if (y > CLOUD) return n > 0 ? '#3d5344' : '#2c4034';
 		return snowColor(slope, n);
 	};
 	const cover = (x: number, z: number, y: number, slope: number): number => {
-		const d = Math.hypot(x, z);
-		if (d < CRATER + 24 || slope > 0.7 || y > RIM - 40) return 0;
-		return y > CLOUD ? 0.35 : 0.15;
+		const d = oval(x, z);
+		if (d < CRATER + 30 || slope > 0.72 || y > 390) return 0;
+		return y > CLOUD - 10 ? 0.4 : 0.16;
 	};
 	return { height, color, cover };
 }
@@ -80,7 +142,7 @@ function mix3(a: [number, number, number], b: [number, number, number], t: numbe
 	return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
-/** Local +z points along the dive, nose down toward the birch. */
+/** Local +z points along the dive, nose down toward the sandalwood. */
 function diveMatrix(from: [number, number, number], to: [number, number, number], scale: number): THREE.Matrix4 {
 	const dx = to[0] - from[0];
 	const dy = to[1] - from[1];
@@ -125,16 +187,27 @@ function skyChariot(b: Builder, world: THREE.Matrix4): void {
 	}
 }
 
-/** The one tree on the rim: white bark, a dark dash, a green crown. */
-function sacredBirch(b: Builder, x: number, y: number, z: number): void {
-	const h = 22;
-	put(b, 'white', new THREE.CylinderGeometry(0.42, 0.85, h, 8), at(x, y + h * 0.46, z), new THREE.Matrix4());
-	for (let i = 0; i < 6; i++) {
-		put(b, 'dark', new THREE.BoxGeometry(0.1, 0.32, 0.05), at(x + 0.62, y + 3.2 + i * 2.5, z), new THREE.Matrix4());
+/** The 신단수: a sandalwood, dark fissured trunk and a dense evergreen crown. Not a birch. */
+function sandalwood(b: Builder, x: number, y: number, z: number): void {
+	const h = 16;
+	put(b, 'wood', new THREE.CylinderGeometry(0.55, 0.95, h * 0.62, 8), at(x, y + h * 0.31, z), new THREE.Matrix4());
+	const upper = new THREE.CylinderGeometry(0.28, 0.48, h * 0.42, 7);
+	upper.rotateZ(0.12);
+	put(b, 'dark', upper, at(x + 0.15, y + h * 0.58, z - 0.1), new THREE.Matrix4());
+	for (const [dx, dy, dz, lean] of [
+		[1.6, 0.48, 0.4, -0.7],
+		[-1.5, 0.52, -0.3, 0.65],
+		[0.3, 0.62, 1.4, 0.4]
+	] as const) {
+		const limb = new THREE.CylinderGeometry(0.12, 0.22, 4.2, 6);
+		limb.rotateZ(lean);
+		put(b, 'wood', limb, at(x + dx * 0.45, y + h * dy, z + dz * 0.45), new THREE.Matrix4());
 	}
-	put(b, 'green', new THREE.IcosahedronGeometry(6.5, 1), at(x, y + h * 0.78, z), new THREE.Matrix4());
-	put(b, 'lawn', new THREE.IcosahedronGeometry(4.2, 0), at(x + 2.4, y + h * 0.62, z + 1.6), new THREE.Matrix4());
-	put(b, 'green', new THREE.IcosahedronGeometry(3.4, 0), at(x - 2.1, y + h * 0.7, z - 1.2), new THREE.Matrix4());
+	put(b, 'green', new THREE.IcosahedronGeometry(5.4, 1), at(x, y + h * 0.78, z), new THREE.Matrix4());
+	put(b, 'lawn', new THREE.IcosahedronGeometry(3.6, 1), at(x + 2.2, y + h * 0.7, z + 1.1), new THREE.Matrix4());
+	put(b, 'green', new THREE.IcosahedronGeometry(3.1, 1), at(x - 2.0, y + h * 0.74, z - 1.3), new THREE.Matrix4());
+	put(b, 'lawn', new THREE.IcosahedronGeometry(2.4, 0), at(x + 0.4, y + h * 0.92, z - 0.6), new THREE.Matrix4());
+	put(b, 'green', new THREE.IcosahedronGeometry(2.2, 0), at(x - 0.8, y + h * 0.6, z + 1.8), new THREE.Matrix4());
 	// stones at the roots
 	for (let i = 0; i < 8; i++) {
 		const a = (i / 8) * Math.PI * 2;
@@ -154,8 +227,8 @@ export function buildPaektu(_opts: BuildOptions): SiteBuild {
 	lake.rotateX(-Math.PI / 2);
 	b.push('water', lake, at(0, LAKE, 0));
 
-	const by = g.height(BIRCH_X, BIRCH_Z);
-	sacredBirch(b, BIRCH_X, by, BIRCH_Z);
+	const by = g.height(TREE_X, TREE_Z);
+	sandalwood(b, TREE_X, by, TREE_Z);
 
 	const chariotAt = mix3(FALL_POS, FALL_TARGET, CHARIOT_T);
 	skyChariot(b, diveMatrix(chariotAt, FALL_TARGET, CHARIOT_SCALE));
@@ -197,14 +270,14 @@ export function buildPaektu(_opts: BuildOptions): SiteBuild {
 
 	root.add(cloudSea(p, rand, { cx: 0, cz: 40, r0: 280, r1: 8000, y: CLOUD, height: g.height, puffs: 140, open: (x, z) => smoothstep(CLOUD + 30, CLOUD + 140, g.height(x, z)) }));
 
-	labels.push({ id: 'birch', en: 'The birch', ko: '신단수', at: [BIRCH_X, by + 16, BIRCH_Z], status: 'fictional', note: 'The one tree on the south rim, where the chariot comes down' });
-	labels.push({ id: 'lake', en: 'Heaven Lake', ko: '천지', at: [0, LAKE + 4, 0], status: 'placed', note: 'The crater lake on the white head' });
-	labels.push({ id: 'head', en: 'The white head', ko: '백두', at: [0, RIM + 8, -CRATER], status: 'placed', note: 'The north rim of the crater' });
+	labels.push({ id: 'birch', en: 'The sandalwood', ko: '신단수', at: [TREE_X, by + 14, TREE_Z], status: 'fictional', note: 'The sandalwood on the south rim, where the chariot comes down' });
+	labels.push({ id: 'lake', en: 'Heaven Lake', ko: '천지', at: [0, LAKE + 4, 0], status: 'placed', note: 'The blue crater lake, oval, walled by the rim peaks' });
+	labels.push({ id: 'head', en: 'The white head', ko: '백두', at: [0, RIM + 70, -CRATER], status: 'placed', note: 'The high north rim. Lesser mountains stand around the plateau' });
 
 	const views: View[] = [
 		{ id: 'fall', en: 'The fall', ko: '하강', pos: FALL_POS, target: FALL_TARGET, fov: 34 },
-		{ id: 'rim', en: 'The birch', ko: '신단수', pos: [BIRCH_X, by + 4, BIRCH_Z + 26], target: [BIRCH_X, by + 9, BIRCH_Z - 6], fov: 38 },
-		{ id: 'lake', en: 'Heaven Lake', ko: '천지', pos: [-40, LAKE + 6, -30], target: [BIRCH_X, by + 10, BIRCH_Z], fov: 46 },
+		{ id: 'rim', en: 'The sandalwood', ko: '신단수', pos: [TREE_X, by + 4, TREE_Z + 26], target: [TREE_X, by + 8, TREE_Z - 4], fov: 38 },
+		{ id: 'lake', en: 'Heaven Lake', ko: '천지', pos: [-40, LAKE + 8, -36], target: [TREE_X, by + 8, TREE_Z], fov: 46 },
 		{ id: 'below', en: 'From the clouds', ko: '구름 아래', pos: [80, CLOUD + 40, 720], target: [0, RIM, 0], fov: 42 },
 		{ id: 'board', en: 'The white head', ko: '백두산', pos: [640, RIM + 180, 860], target: [0, RIM - 20, 20], fov: 40 },
 		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 1600, 80], target: [0, 0, 40], fov: 38 }
@@ -224,7 +297,7 @@ export function buildPaektu(_opts: BuildOptions): SiteBuild {
 		center: [0, 80],
 		radius: 640,
 		haze: '#d5e0ea',
-		water: { color: '#1c4e62', roughness: 0.18, metalness: 0.35 },
+		water: { color: '#0e5f86', roughness: 0.12, metalness: 0.42 },
 		weather: { snow: true }
 	});
 }

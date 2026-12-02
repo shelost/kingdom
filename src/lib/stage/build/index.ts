@@ -15,6 +15,7 @@ import { buildGeumgwan, buildBuyeo, buildJolbon } from './kingdoms';
 import { buildThreeRealms, buildFlowerField, buildUnderworld, buildSkyPalace } from './realms';
 import { buildThreefold } from './west';
 import { buildPaektu } from './paektu';
+import { buildCrowns } from './crownHall';
 
 const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	moon: buildMoon,
@@ -36,7 +37,8 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	underworld: buildUnderworld,
 	skypalace: buildSkyPalace,
 	threefold: buildThreefold,
-	paektu: buildPaektu
+	paektu: buildPaektu,
+	crowns: buildCrowns
 };
 
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {
@@ -44,5 +46,5 @@ export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null
 	return build ? build(opts) : null;
 }
 
-export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, Layers } from './types';
+export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, Layers, Gallery, GalleryItem, GallerySort, StageBuilt, StageInset } from './types';
 export { DEFAULT_LAYERS, LIGHT_MARKS, blend, weight, blendColor, lightBucket } from './types';

@@ -17,6 +17,7 @@ import {
 	type RigUniforms,
 	type V3
 } from './rig';
+import { pushCrownParts, type CrownKind } from './crowns';
 
 /**
  * Stylized period people for /stage: chunky toy-miniature bodies (a big head, big hands, rounded
@@ -333,111 +334,22 @@ function headParts(p: Parts, o: { shaved?: boolean; hair?: Hair }): void {
 	}
 }
 
-/** A flat gold strip from `a` to `b` (crown uprights and their branches). */
-function strip(p: Parts, a: V3, b: V3, w: number, color: string, H: { part: number; pivot: V3 }): void {
-	const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-	const g = new THREE.BoxGeometry(w, d.length(), 0.008);
-	g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
-	g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
-	p.push(piece(g, color, { ...H, grad: 0 }));
-}
-
-/** A thin gold band round the brow, at `y` with radius `r`. */
+/** A thin gold band round the brow. */
 function band(p: Parts, y: number, r: number, color: string, H: { part: number; pivot: V3 }): void {
 	const t = new THREE.CylinderGeometry(r, r, 0.045, 18, 1, true);
 	t.translate(0, y, -0.005);
 	p.push(piece(t, color, { ...H, grad: 0.05 }));
 }
 
-const JADE = '#3f8f5a';
-
 /** The king's crown of each kingdom (costume canon: museum crowns). */
 function crownParts(p: Parts, dress: Dress): void {
 	const H = { part: PART.head, pivot: NECK };
 	const top = HEAD + HR;
 	const brow = HEAD + 0.08;
-	const R = HR + 0.012;
-	// a point on the band at angle a (0 = front)
-	const on = (a: number, y: number, out = 0): V3 => [Math.sin(a) * (R + out), y, Math.cos(a) * (R + out) - 0.005];
-	if (dress === 'silla') {
-		// open crown: narrow band, three 出 tree uprights front and over the ears, two antlers behind
-		band(p, brow, R, GOLD, H);
-		for (const a of [0, Math.PI / 2, -Math.PI / 2]) {
-			const base = on(a, brow);
-			const head: V3 = [base[0], brow + 0.34, base[2]];
-			strip(p, base, head, 0.022, GOLD, H);
-			const side: V3 = [Math.cos(a), 0, -Math.sin(a)];
-			for (let k = 0; k < 3; k++) {
-				const y = brow + 0.08 + k * 0.08;
-				for (const s of [1, -1]) {
-					const elbow: V3 = [base[0] + side[0] * s * 0.045, y, base[2] + side[2] * s * 0.045];
-					strip(p, [base[0], y, base[2]], elbow, 0.014, GOLD, H);
-					strip(p, elbow, [elbow[0], y + 0.06, elbow[2]], 0.014, GOLD, H);
-				}
-			}
-			p.push(piece(blob(0.02, 0.025, 0.01, head[0], head[1] + 0.015, head[2], 6), GOLD, { ...H, grad: 0 }));
-		}
-		for (const s of [1, -1]) {
-			const base = on(Math.PI + s * 0.5, brow);
-			const tip: V3 = [base[0] + s * 0.06, brow + 0.24, base[2] - 0.03];
-			strip(p, base, tip, 0.018, GOLD, H);
-			for (const t of [0.35, 0.65]) {
-				const m: V3 = [base[0] + (tip[0] - base[0]) * t, base[1] + (tip[1] - base[1]) * t, base[2] + (tip[2] - base[2]) * t];
-				strip(p, m, [m[0] + s * 0.05, m[1] + 0.05, m[2]], 0.012, GOLD, H);
-			}
-		}
-		for (let k = 0; k < 7; k++) {
-			const a = -1.2 + (k / 6) * 2.4;
-			const [x, , z] = on(a, brow, 0.01);
-			p.push(piece(blob(0.014, 0.024, 0.01, x, brow - 0.04, z, 5), JADE, { ...H, grad: 0 }));
-		}
-		for (const s of [1, -1]) p.push(piece(rod(0.006, [s * 0.18, brow - 0.01, 0.01], [s * 0.18, HEAD - 0.2, 0.02], 4), GOLD, H));
-		headParts(p, { hair: 'knot' });
-	} else if (dress === 'baekje') {
-		// tall rounded black silk cap, a pair of openwork gold flame ornaments either side
-		const c = lathe([[0, 0], [0.175, 0], [0.18, 0.08], [0.16, 0.2], [0.11, 0.27], [0, 0.29]], 14);
-		c.translate(0, HEAD + 0.04, -0.01);
-		p.push(piece(c, LACQUER, { ...H, grad: 0.12 }));
-		for (const s of [1, -1]) {
-			for (const [tilt, h] of [[0, 0.3], [0.35, 0.22], [-0.3, 0.2]] as const) {
-				const f = blob(0.03, h / 2, 0.006, 0, h / 2, 0, 6);
-				f.rotateZ(-s * (0.18 + tilt * 0.6));
-				f.translate(s * 0.12, top + 0.02, 0.05);
-				p.push(piece(f, GOLD, { ...H, grad: 0 }));
-			}
-		}
-		headParts(p, { hair: 'none' });
-	} else if (dress === 'goguryeo') {
-		// gold band crowded with flame and branch sprays, hung with round spangles
-		band(p, brow, R, GOLD, H);
-		for (let k = 0; k < 9; k++) {
-			const a = -1.7 + (k / 8) * 3.4;
-			const base = on(a, brow + 0.02);
-			const h = 0.16 + 0.08 * Math.cos(a);
-			const f = blob(0.028, h / 2, 0.006, 0, h / 2, 0, 6);
-			f.rotateZ(Math.sin(k * 2.3) * 0.25);
-			f.rotateY(a);
-			f.translate(base[0], base[1], base[2]);
-			p.push(piece(f, GOLD, { ...H, grad: 0 }));
-			const sp = on(a, brow + h * 0.7, 0.012);
-			p.push(piece(blob(0.013, 0.013, 0.006, sp[0], sp[1], sp[2], 5), GOLD, { ...H, grad: 0 }));
-		}
-		headParts(p, { hair: 'knot' });
-	} else if (dress === 'gaya') {
-		// gold band with tall upright grass-leaf finials, jade comma beads hanging
-		band(p, brow, R, GOLD, H);
-		for (const a of [-1.1, -0.55, 0, 0.55, 1.1]) {
-			const base = on(a, brow + 0.02);
-			const f = blob(0.032, 0.13, 0.006, 0, 0.13, 0, 6);
-			f.rotateY(a);
-			f.translate(base[0], base[1], base[2]);
-			p.push(piece(f, GOLD, { ...H, grad: 0 }));
-			const j = on(a, brow + 0.2, 0.01);
-			p.push(piece(blob(0.014, 0.022, 0.01, j[0], j[1], j[2], 5), JADE, { ...H, grad: 0 }));
-		}
-		headParts(p, { hair: 'knot' });
+	if (dress === 'silla' || dress === 'baekje' || dress === 'goguryeo' || dress === 'gaya') {
+		pushCrownParts(p, dress as CrownKind, { brow, r: HR + 0.012, headY: HEAD, top, attach: H });
+		headParts(p, { hair: dress === 'baekje' ? 'none' : 'knot' });
 	} else if (dress === 'tang') {
-		// tongtian cap: a tall black gauze crown curling forward, a gold plaque, a jade pin across
 		const c = lathe([[0, 0], [0.17, 0], [0.165, 0.08], [0.12, 0.2], [0.07, 0.3], [0, 0.31]], 12);
 		c.scale(1, 1, 0.8);
 		c.rotateX(0.18);
@@ -447,7 +359,6 @@ function crownParts(p: Parts, dress: Dress): void {
 		p.push(piece(rod(0.009, [-0.24, top + 0.06, 0], [0.24, top + 0.06, 0], 4), IVORY, H));
 		headParts(p, { hair: 'none' });
 	} else if (dress === 'yamato') {
-		// gilt-bronze Asuka crown band with two tall leaf uprights over the court cap
 		hatParts(p, 'wa');
 		band(p, HEAD + 0.07, HR + 0.02, GOLD, H);
 		for (const s of [1, -1]) {

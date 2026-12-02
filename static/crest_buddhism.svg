@@ -1,0 +1,13 @@
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="250" cy="250" r="244" fill="#101110"/>
+  <!-- Dharma wheel: hub, eight spokes, rim -->
+  <circle cx="250" cy="250" r="168" stroke="#E8C96A" stroke-width="22" fill="none"/>
+  <circle cx="250" cy="250" r="38" fill="#E8C96A"/>
+  <g stroke="#E8C96A" stroke-width="18" stroke-linecap="round">
+    <line x1="250" y1="82" x2="250" y2="418"/>
+    <line x1="82" y1="250" x2="418" y2="250"/>
+    <line x1="121" y1="121" x2="379" y2="379"/>
+    <line x1="379" y1="121" x2="121" y2="379"/>
+  </g>
+  <circle cx="250" cy="250" r="18" fill="#101110"/>
+</svg>

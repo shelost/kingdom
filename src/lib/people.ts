@@ -15,6 +15,7 @@ import { FLOWERS } from '$lib/flowers';
 import { INSTRUMENTS } from '$lib/instruments';
 import { CLOTHING } from '$lib/clothing';
 import { RELICS } from '$lib/relics';
+import { EVENT_PROFILES } from '$lib/events';
 import { CIVILIZATIONS } from '$lib/civilizations';
 import { PERSONA_META } from '$lib/personaMeta';
 import { L3K_CAST } from './hojokCast';
@@ -28,6 +29,8 @@ export type { LifeArcStep };
 export interface LifeEvent {
 	year?: number;
 	label: string;
+	/** Where the thing is at this stop. Relic timelines use it. */
+	where?: string;
 }
 
 /** How a nation is, in the mouths of the chronicle. English for now. */
@@ -129,6 +132,8 @@ export interface PersonStage {
 	label?: string;
 	/** An outfit, not a period of life: used only when a block or still pins this `id`, never by year. */
 	lookOnly?: boolean;
+	/** One-line description of the outfit or stage (wiki notes). */
+	blurb?: string;
 }
 
 /** Hierarchy node for organization wiki charts (click → profile when `id` is a person). */
@@ -159,9 +164,11 @@ export interface Person {
 	 * `instrument` = instruments the cast plays (gayageum, geomungo, …);
 	 * `clothing` = crowns, caps and helms (Tree Crown, Jougwan, …);
 	 * `relic` = carved posts and kept objects that are not blades or cloth (jangseung, …);
-	 * `nation` / `relationship` / `place` / `sword` as named.
+	 * `nation` / `relationship` / `place` / `sword` / `event` as named.
 	 * Household idioms are `concept` with `conceptKind: 'idiom'`.
 	 * Map eras are `era`. The great pacts (Love, Blood, Iron, the West) are `alliance`.
+	 * Prophesied individuals (the King for All, the God King, Miruk) are `figure`.
+	 * Faiths and the shift between them are `belief`.
 	 */
 	entity?:
 		| 'god'
@@ -178,13 +185,65 @@ export interface Person {
 		| 'flower'
 		| 'instrument'
 		| 'clothing'
-		| 'relic';
+		| 'relic'
+		| 'event';
 	/**
-	 * Concept shelf: `idiom` = household saying (formerly Phrases);
-	 * `idea` = system, rite, or abstract (default when omitted);
-	 * `era` = a span on the border timeline; `alliance` = a pact between crowns.
+	 * Offensive record. `battle` is one clash, `phase` is one of the five fronts,
+	 * `phases` is the war as a set. The place is the name; the prefix (“Siege of”) is the light half.
 	 */
-	conceptKind?: 'idiom' | 'idea' | 'era' | 'alliance';
+	event?: {
+		kind: 'battle' | 'phase' | 'phases';
+		prefix: string;
+		place: string;
+		prefixKo?: string;
+		placeKo?: string;
+		war?: string;
+		when?: string;
+		whenKo?: string;
+		scale?: number;
+		placeId?: string;
+		/** Place still, when one exists. The card crops it wide. */
+		thumb?: string;
+		/** Simple mark when there is no still: siege, field, ambush, naval, raid. */
+		mark?: 'siege' | 'field' | 'ambush' | 'naval' | 'raid';
+		nations: { kingdom: Person['kingdom']; label: string; labelKo?: string; wikiId: string }[];
+		/** Invading nations, left. `won` is the side that took the field. */
+		attackers?: {
+			side: string;
+			kingdom: Person['kingdom'];
+			label: string;
+			labelKo?: string;
+			wikiId: string;
+			won: boolean;
+			lead?: { name: string; personId?: string };
+		}[];
+		/** Defending nations, right. */
+		defenders?: {
+			side: string;
+			kingdom: Person['kingdom'];
+			label: string;
+			labelKo?: string;
+			wikiId: string;
+			won: boolean;
+			lead?: { name: string; personId?: string };
+		}[];
+		/** Chronicle episodes that stage this clash, when any do. */
+		episodes?: { title: string; ko: string }[];
+		/** Rough strengths already in the record. One line per side. */
+		numbers?: { side: string; count: string; countKo?: string }[];
+		commanders: { name: string; side: string; personId?: string }[];
+	};
+	/**
+	 * Concept shelf: `idea` = system, rite, or abstract (default when omitted);
+	 * `era` = a span on the border timeline; `figure` = a prophesied office;
+	 * `belief` = a faith; `game` = Gyuku, Baduk, Janggi.
+	 * `idiom` / `alliance` stay in the data for story links but are hidden from the wiki.
+	 */
+	conceptKind?: 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game';
+	/** Which faith an Idea sits under when Concepts are sorted by belief. */
+	ideaFaith?: 'musok' | 'buddhism' | 'daoism' | 'confucianism' | 'christianity' | 'chundo';
+	/** KFA = King for All (Samhan). TGK = The God King / later age. */
+	ideaBook?: 'kfa' | 'tgk';
 	/**
 	 * Flower shelf: `revive` = the six that raise the dead;
 	 * `curse` = laugh / weep / fight / flame / rich / kind / ruin;
@@ -305,6 +364,8 @@ export interface Person {
 	 */
 	gender?: 'm' | 'f';
 	avatar?: string; // profile picture, e.g. "/ch_chunchu.png"
+	/** Organization seal (`/crest_*.png`). Drawn on the org thumbnail and on its members. */
+	crest?: string;
 	/**
 	 * Iconic profile poster (not the `ch_*.png` bust). Wiki gallery pins this
 	 * still first — e.g. `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yushin_sword_vertical.png?v=1794204532445`, `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_gesomun.jpg?v=1794202203423`.
@@ -1343,7 +1404,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Hwarang', korean: '화랑', hanja: '花郎', org: 'hwarang', from: 618, to: 632, note: 'youth' },
 			{ title: 'Envoy', korean: '사신', hanja: '使臣', from: 642, to: 648, note: 'Goryeo, the East, the West' },
-			{ title: 'King Muyeol', korean: '태종무열왕', hanja: '太宗武烈王', org: 'sillaroyal', from: 654, to: 661 },
+			{ title: 'King Muyeol', korean: '태종무열왕', hanja: '太宗武烈王', org: 'clan-gyeongju-kim', from: 654, to: 661 },
 			{
 				title: 'Lord of the Life Realm',
 				korean: '이승임금',
@@ -1406,7 +1467,7 @@ export const PEOPLE: Person[] = [
 		events: [
 			{ year: 629, label: 'Sees his father, the Grand Commander, afraid for the first time — of Kim Yushin.' },
 			{ year: 634, label: 'Goes to the High Summit in his father’s place; defies it; the court marks him a traitor.' },
-			{ year: 642, label: 'Confirmed Eastern Commander after his father’s death; massacres the court at the celebration feast; takes the Grand Commander Blade; creates Supreme Commander (대막리지); prays at Jumong Cavern.' },
+			{ year: 642, label: 'All summer he wears Ulbul’s bamboo hat while he bows for the seal. It is back on the peg the night of the feast. He massacres the court bare-headed, spares the Gukmu, takes the Grand Commander Blade, creates Supreme Commander (대막리지), and prays at Jumong Cavern.' },
 			{ year: 642, label: 'Imprisons Kim Chunchu, then releases him at Kim Yushin’s name.' },
 			{ year: 645, label: 'Survives Taizong’s invasion; Ansi Fortress holds.' },
 			{ year: 662, label: 'Destroys Pang Xiaotai’s army at the Snake River; refuses Kangrim and Haewonmek.' },
@@ -1659,7 +1720,7 @@ export const PEOPLE: Person[] = [
 		kingdom: 'baekje',
 		clan: 'clan-buyeo',
 		clans: ['clan-satek'],
-		clanBy: { 'clan-satek': 'mother' },
+		clanBy: { 'clan-satek': 'blood' }, // through his mother
 		born: 610,
 		bornInvented: true,
 		bornApprox: true,
@@ -1944,8 +2005,8 @@ export const PEOPLE: Person[] = [
 			'청월'
 		],
 		career: [
-			{ title: 'Sacred Bone princess', korean: '공주', org: 'sillaroyal', from: 610, to: 632 },
-			{ title: 'Queen', korean: '선덕여왕', hanja: '善德女王', org: 'sillaroyal', from: 632 }
+			{ title: 'Sacred Bone princess', korean: '공주', org: 'clan-gyeongju-kim', from: 610, to: 632 },
+			{ title: 'Queen', korean: '선덕여왕', hanja: '善德女王', org: 'clan-gyeongju-kim', from: 632 }
 		],
 		family: [
 			{ id: 'jinpyung', role: 'Father' },
@@ -2030,8 +2091,8 @@ export const PEOPLE: Person[] = [
 			{ year: 654, label: 'Dies; the Sacred Bone line is extinct.' }
 		],
 		career: [
-			{ title: 'Sacred Bone princess', korean: '공주', org: 'sillaroyal', from: 615, to: 647 },
-			{ title: 'Queen', korean: '진덕여왕', hanja: '眞德女王', org: 'sillaroyal', from: 647 }
+			{ title: 'Sacred Bone princess', korean: '공주', org: 'clan-gyeongju-kim', from: 615, to: 647 },
+			{ title: 'Queen', korean: '진덕여왕', hanja: '眞德女王', org: 'clan-gyeongju-kim', from: 647 }
 		],
 		family: [
 			{ id: 'gukban', role: 'Father' },
@@ -2100,7 +2161,7 @@ export const PEOPLE: Person[] = [
 			'신라 최강의 여인'
 		],
 		career: [
-			{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'sillaroyal', from: 654 }
+			{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'clan-gyeongju-kim', from: 654 }
 		],
 		stages: [
 			{
@@ -2180,11 +2241,11 @@ export const PEOPLE: Person[] = [
 			en: 'Wait… why is one side of the Goryeo crown strange?',
 			ko: '잠깐… 왜 고구려 관 한쪽이 이상하지?'
 		},
-		nature: 'Unsung true main character: he does not bend the age the way Chunchu, Yeon, or Euija do, but he is the one the chronicle lets you stand beside — watching a sister die, watching a father invent a country, learning the war from the wrong end of the map, and finishing the sentence he stole as a child. Falls for Jahee at the harbour in a K-drama of rain and wrong sums; keeps the lesson that purple is a colour and the ocean is a country. Desire: a kingdom that includes the quay. Wound: Gotaso’s empty seat.',
+		nature: 'Unsung true main character: he does not bend the age the way Chunchu, Yeon, or Euija do, but he is the one the chronicle lets you stand beside — watching a sister die, watching a father invent a country, learning the war from the wrong end of the map, and finishing the sentence he stole as a child. Meets Jahee over the tide book, then falls for her on the path up to the Yearning Stone of Chisul, where he tells the waiting-wife story as if it were a reason to stay. Desire: a kingdom that includes the quay. Wound: Gotaso’s empty seat.',
 		voice:
 			'The traditional male lead, the younger one: earnest, plainspoken, brave before he is wise, stubbornly kind. As a boy he blurts out what he wants (“When I’m king everyone has to listen to me”); as a young man he is clumsy with Jahee and straight with everyone else; as king he gives short, clear orders and keeps his promises out loud. He asks honest questions (“Father. How do you know all of this?”) and says what he means without dressing it up. He is the one person in the chronicle who means exactly what he says, so no clever epigrams and no fox talk. Korean: 존댓말 to his father and his elders, 하오체 as king even to his uncle, gentle 반말 with Jahee once they are close.',
 		personality: ['traditional male lead', 'earnest', 'plainspoken', 'stubbornly kind', 'harbour-hearted', 'heir who finishes the sentence'],
-		arc: 'Chunchu’s story keeps one heir in focus — Bupmin — while brother Inmun stays mostly offstage in the West. As a boy he takes the words “a king for all” into his own mouth. He watches Gotaso not come home. Under Marshal Yushin he joins the Hwarang — horse, bow, the Five Precepts — then volunteers for a Gyebek-style countryside season as junior Pajinchan (Councillor of Ocean Trade) under Kim Sunpum, where he meets Jahee — later Queen Jayi. He grows up in Chunchu’s shadow and Munhee’s packing lists. He inherits a half-won war and an alliance that wants the peninsula as furniture. He commands, waits, and finally expels the West — the road his father cleared as far as Baekje, walked to the end of Samhan on his own feet, with Jahee as queen and partner, not ornament.',
+		arc: 'Chunchu’s story keeps one heir in focus — Bupmin — while brother Inmun stays mostly offstage in the West. As a boy he takes the words “a king for all” into his own mouth. He watches Gotaso not come home. Under Marshal Yushin he joins the Hwarang — horse, bow, the Five Precepts — then volunteers for a Gyebek-style countryside season as junior Pajinchan (Councillor of Ocean Trade) under Kim Sunpum, where he meets Jahee over a wet ledger. The courtship is the ridge. He walks her up to the Yearning Stone of Chisul and tells her, flirtatiously, about the wife who looked toward Wa until she was the rock. Jahee lets him finish. Then she tells him which column is wrong. He grows up in Chunchu’s shadow and Munhee’s packing lists. He inherits a half-won war and an alliance that wants the peninsula as furniture. He commands, waits, and finally expels the West — the road his father cleared as far as Baekje, walked to the end of Samhan on his own feet, with Jahee as queen and partner, not ornament.',
 		blade: 'Ring-pommel sea-dragon sword — forged for a king who asked to become a dragon in the strait.',
 		swordImage: '/sword_dragon.png',
 		stages: [
@@ -2245,11 +2306,11 @@ export const PEOPLE: Person[] = [
 		],
 		sobriquets: ['The Dragon King', 'King for All', 'Dragon of the East Sea'],
 		career: [
-			{ title: 'Prince of Silla', korean: '왕자', org: 'sillaroyal', from: 632, to: 661 },
+			{ title: 'Prince of Silla', korean: '왕자', org: 'clan-gyeongju-kim', from: 632, to: 661 },
 			{ title: 'Hwarang', korean: '화랑', hanja: '花郎', org: 'hwarang', from: 641, to: 661 },
 			{ title: 'Junior Pajinchan', korean: '파진찬', hanja: '波珍飡', from: 644, to: 661, note: 'Councillor of Ocean Trade' },
-			{ title: 'King Munmu', korean: '문무왕', hanja: '文武王', org: 'sillaroyal', from: 661, to: 676 },
-			{ title: 'King of Samhan', korean: '삼한의 왕', org: 'sillaroyal', from: 676 }
+			{ title: 'King Munmu', korean: '문무왕', hanja: '文武王', org: 'clan-gyeongju-kim', from: 661, to: 676 },
+			{ title: 'King of Samhan', korean: '삼한의 왕', org: 'clan-gyeongju-kim', from: 676 }
 		],
 		aliases: ['King Munmu', 'Bupmin', 'Munmu', 'Dragon of the East Sea'],
 		family: [
@@ -2301,16 +2362,16 @@ export const PEOPLE: Person[] = [
 		nature: 'Sharp, unimpressed, K-drama heroine energy without the helplessness: she steals brushes, vetoes bad arithmetic, and falls for Bupmin only after he stays for the tide book. Daughter of Pajinchan Kim Sunpum. Personal name Jahee; the court later calls her Queen Jayi. Of all the series’ romances, theirs is the one that survives the war without becoming a tragedy or a joke — partnership as a second country.',
 		voice:
 			'Sharp, unimpressed, practical. She corrects sums and princes in the same breath and gives orders (“Count again. While I am watching.”). Korean: crisp 해요체, 반말 to Bupmin once they are close.',
-		arc: 'Meets Bupmin when Yushin posts him as temporary junior Councillor of Ocean Trade under her father. Rain, ledgers, almost-kisses, Sunpum’s cough from the warehouse shadow. Years later she sits as Munmu’s queen under the name Jayi — still correcting his margins, still treating the realm as a tide table they keep together. Probably the most successful romance the chronicle allows.',
+		arc: 'Meets Bupmin when Yushin posts him as temporary junior Councillor of Ocean Trade under her father. The quay is the introduction. The romance is the ridge east of the capital: evenings on the path to the Yearning Stone of Chisul, where he tells her the wife who waited until she was stone, and tries to make it sound like a compliment. She does not blush on cue. She asks which daughter was the eldest, then which column of his tide book is short. Rain, almost-kisses, Sunpum’s cough from the warehouse shadow. Years later she sits as Munmu’s queen under the name Jayi — still correcting his margins, still treating the realm as a tide table they keep together. Probably the most successful romance the chronicle allows.',
 		binyeo: 'Gold wave binyeo — violet enamel in the curl, moonstone at the throat; a harbour pin that never learns court stillness.',
 		binyeoImage: '/bn_jayi.png',
 		events: [
-			{ year: 644, label: 'Meets Bupmin over ocean ledgers at the quay.' },
+			{ year: 644, label: 'Meets Bupmin over ocean ledgers at the quay. The walks are up to the Yearning Stone.' },
 			{ year: 661, label: 'Becomes queen consort when Bupmin takes the throne.' },
 			{ year: 676, label: 'Stands with Munmu as King of Samhan — harbour lesson crowned.' }
 		],
 		career: [
-			{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'sillaroyal', from: 661 }
+			{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'clan-gyeongju-kim', from: 661 }
 		],
 		aliases: ['Jahee', '자희', 'Queen Jayi', 'Jayi', '자의', 'Jaeui', 'Queen Jaeui', '자이'],
 		family: [
@@ -2340,7 +2401,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'munmu', role: 'Father' },
 			{ id: 'jayi', role: 'Mother' }
 		],
-		career: [{ title: 'King', korean: '신문왕', hanja: '神文王', org: 'sillaroyal', from: 681 }],
+		career: [{ title: 'King', korean: '신문왕', hanja: '神文王', org: 'clan-gyeongju-kim', from: 681 }],
 		stages: [
 			{
 				id: 'king',
@@ -3183,7 +3244,7 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Warm, plain, a little mischievous. As a hwarang he asks the question the room is avoiding, one at a time, and waits. Later he teaches with a joke and a drum before he teaches with a treatise. Korean: 해요체 in the yard, easy 하오체 in the market, soft 합쇼체 at court, 반말 to Uisang.',
 		nature:
-			'Messianic without a foreign name: leaves the elite monastery for taverns and war widows, sings the Muaega with a gourd, breaks his vows at Yoseok Palace and fathers Seol Chong, then calls himself Soseong Geosa. Not a wipe of the old gods — a draft notice. Ilsim tells the peninsula that Sansin and Buddha are waves of one water, which is exactly the story Munmu needs after Baekje and Goguryeo fall.',
+			'Messianic without a foreign name: leaves the elite monastery for taverns and war widows, sings the Muaega with a gourd, breaks his vows at Yoseok Palace and fathers Seol Chong, then calls himself Soseong Geosa. Not a wipe of the old gods — a draft notice. Musok and the temples have shared the peninsula his whole life. Ilsim, which the road calls Hanmaum, is the union: Sansin and Buddha as two gates of one mind, so a clan shaman’s knife can stay on the wall. That is the story Munmu needs after Baekje and Goguryeo fall.',
 		arc: 'Born Amnyang. Tries for Tang with Uisang, caught as a spy in Goguryeo, tries again by sea, drinks sweet water in the dark, vomits at a skull at dawn, and turns home. Writes through the unification wars. Decodes a Tang cipher for Yushin. Lectures the Benevolent Kings for Munmu. Walks the old Baekje roads with a drum so conquered subjects can hear One Mind without learning Surabol’s bone ranks.',
 		events: [
 			{ year: 632, label: 'Asks questions on the search for Gotaso.' },
@@ -3192,7 +3253,7 @@ export const PEOPLE: Person[] = [
 			{ year: 661, label: 'Skull-water awakening; abandons the Tang voyage; returns to teach Ilsim.' },
 			{ year: 661, label: 'Yoseok Palace — the axe song; Seol Chong.' },
 			{ year: 668, label: 'Reads Tang’s calf-and-phoenix cipher for Yushin on the Goguryeo campaign.' },
-			{ year: 670, label: 'Munmu summons him to Hwangnyongsa on the Benevolent Kings; Muaega on the roads.' }
+			{ year: 670, label: 'Munmu summons him to Hwangnyongsa on the Benevolent Kings; Muaega on the roads. Hanmaum takes the huts in — mountain spirit and Buddha as one mind.' }
 		],
 		family: [
 			{ id: 'uisang', role: 'The one who kept going' },
@@ -4466,7 +4527,7 @@ export const PEOPLE: Person[] = [
 		quote: "Youth is not an excuse. It is a deadline.",
 		voice:
 			'Young, short, and past arguing: “Yes.” Then the two lines the clerks kept, and nothing else. Korean: 합쇼체 to his father, even when he will not get down.',
-		arc: 'Son of general Kim Pumil. Captured charging the Baekje line alone, Gyebek unstrapped his helmet, marvelled at his age, and sent him home. He rode straight back. The second time, Gyebek sent back only his head — and the sight of it broke Silla’s hesitation. The yard never says it aloud, but Yellow Mountain rhymes with the first class: Bangul rides out first; Gwanchang rides out second and keeps the swear alone.',
+		arc: 'Son of general Kim Pumil. Under the padded helm he tied Sadaham’s ice-blue cap, the one the yard had kept on a peg since the First Class. Captured charging the Baekje line alone, Gyebek unstrapped the helm, marvelled at his age, and sent him home. The feathers were what the line saw when he was put back on the horse. He rode straight back. The second time, Gyebek sent back only his head — and the sight of it broke Silla’s hesitation. The cap did not come home. The yard never says it aloud, but Yellow Mountain rhymes with the first class: Bangul rides out first; Gwanchang rides out second and keeps the swear alone.',
 		blade: 'Ring-pommel colt sword — a boy’s grip on a man’s edge; drawn twice at the Yellow Mountain.',
 		events: [{ year: 660, label: 'Dies at Yellow Mountain; the army charges in his name.' }],
 		family: [{ id: 'pumil', role: 'Father' }],
@@ -5264,18 +5325,94 @@ export const PEOPLE: Person[] = [
 			'Old, unhurried, final: lets the men argue, then decides in one or two sentences and does not repeat them. Reaches for precedent and the sea. Eastern: imperial plain form; Korean: slow royal 하오체 / 해라 to her son.',
 		binyeo: 'Wave-lacquer island pin — an eastern kanzashi pointed west; she died wearing it toward the war.',
 		events: [
+			{ year: 647, label: 'Sits the Eastern Court as dowager while Chunchu is received.' },
 			{ year: 660, label: 'Orders the fleet raised to restore Baekje.' },
 			{ year: 661, label: 'Dies at Asakura palace, en route to the war.' }
 		],
+		stages: [
+			{
+				id: 'kogyoku',
+				until: 645,
+				title: 'Empress of the East',
+				titleKo: '천황',
+				label: 'As Empress Kōgyoku',
+				avatar: '/ch_saimei.png'
+			},
+			{
+				id: 'dowager',
+				from: 645,
+				until: 655,
+				title: 'Dowager of the East',
+				titleKo: '태후',
+				label: 'As dowager',
+				avatar: '/ch_saimei_dowager.png'
+			},
+			{
+				id: 'empress',
+				from: 655,
+				title: 'Empress of the East',
+				titleKo: '천황',
+				label: 'As Empress Saimei',
+				avatar: '/ch_saimei.png'
+			}
+		],
 		career: [
+			{ title: 'Empress', korean: '천황', hanja: '天皇', org: 'nation-yamato', from: 642, to: 645 },
+			{ title: 'Dowager', korean: '태후', hanja: '太后', org: 'nation-yamato', from: 645, to: 655 },
 			{ title: 'Empress', korean: '천황', hanja: '天皇', org: 'nation-yamato', from: 655 }
 		],
-		aliases: ['Empress Saimei', 'Saimei', 'the eastern empress', 'The Eastern Empress']
+		aliases: [
+			'Empress Saimei',
+			'Saimei',
+			'Empress Kōgyoku',
+			'Kogyoku',
+			'Takara',
+			'다카라',
+			'寶',
+			'the eastern empress',
+			'The Eastern Empress'
+		]
+	},
+	{
+		id: 'suiko',
+		gender: 'f',
+		avatar: '/ch_suiko.png',
+		name: 'Empress Suiko',
+		korean: '스이코 천황',
+		hanja: '推古天皇',
+		title: 'Empress of the East',
+		epithet: 'The First Eastern Empress',
+		kingdom: 'yamato',
+		born: 554,
+		died: 628,
+		tagline: 'She kept the East while the men of the house were still killing each other for it.',
+		quote: 'Let them finish arguing. The reign is already sitting.',
+		voice:
+			'Old and finished with the argument. One sentence, then the room does what she said. Korean: slow royal 하오체, never a second time.',
+		arc: 'The first of them. She takes the East when the house will not stop drawing blood for it, and she keeps the seat for a long quiet reign. Dukman is not born. Takara grows up in a world that already knows a woman can hold it. Every woman sovereign after her is an argument she already won.',
+		events: [
+			{ year: 593, label: 'Takes the Eastern throne.' },
+			{ year: 628, label: 'Dies. The East goes back to a man, for a while.' }
+		],
+		career: [
+			{ title: 'Empress', korean: '천황', hanja: '天皇', org: 'nation-yamato', from: 593, to: 628 }
+		],
+		aliases: [
+			'Nukatabe',
+			'누카타베',
+			'額田部',
+			'Empress Suiko',
+			'Suiko',
+			'스이코',
+			'스이코 천황',
+			'推古',
+			'the first eastern empress'
+		]
 	},
 	{
 		id: 'tenji',
 		gender: 'm',
-		avatar: '/ch_tenji.png',
+		avatar: '/ch_tenji_prince.png',
 		name: 'The Eastern Prince',
 		korean: '덴지 천황',
 		epithet: 'The Eastern Prince',
@@ -5287,14 +5424,47 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Cool and exact; asks the price before anyone has finished the request, and keeps the answer on a separate sheet. Polite to his mother, dry with everyone else. Korean: clipped 존댓말 to the empress, level 하오체 to envoys.',
 		events: [
+			{ year: 647, label: 'Sits the Eastern Court as prince while Chunchu is received.' },
 			{ year: 661, label: 'Takes up his mother’s war for Baekje.' },
 			{ year: 663, label: 'The fleet burns at Bekgang; the East turns inward.' }
+		],
+		stages: [
+			{
+				id: 'prince',
+				until: 668,
+				name: 'Kazuraki',
+				korean: '카즈라키',
+				hanja: '葛城',
+				title: 'Crown Prince of the East',
+				titleKo: '태자',
+				label: 'As prince',
+				avatar: '/ch_tenji_prince.png'
+			},
+			{
+				id: 'emperor',
+				from: 668,
+				name: 'Emperor Tenji',
+				korean: '덴지 천황',
+				title: 'Emperor of the East',
+				titleKo: '천황',
+				label: 'As emperor',
+				avatar: '/ch_tenji.png'
+			}
 		],
 		career: [
 			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'nation-yamato', to: 668 },
 			{ title: 'Emperor', korean: '천황', hanja: '天皇', org: 'nation-yamato', from: 668 }
 		],
-		aliases: ['Emperor Tenji', 'Naka-no-Ōe', 'Tenji', 'the eastern prince', 'The Eastern Prince']
+		aliases: [
+			'Kazuraki',
+			'카즈라키',
+			'葛城',
+			'Emperor Tenji',
+			'Naka-no-Ōe',
+			'Tenji',
+			'the eastern prince',
+			'The Eastern Prince'
+		]
 	},
 	{
 		id: 'kuromaro',
@@ -5791,7 +5961,7 @@ export const PEOPLE: Person[] = [
 		family: [],
 		career: [
 			{ title: 'Daehyeong', korean: '대형', hanja: '大兄', org: 'nation-goguryeo', from: 650, to: 668 },
-			{ title: 'General of the Revival', korean: '장군', org: 'nation-goguryeo', from: 668, to: 670 }
+			{ title: 'General of the Revival', korean: '장군', org: 'goryeolegion', from: 668, to: 670 }
 		],
 		aliases: ['Gum Mojam', 'Geomojam', 'Mojam', '검모잠', '劍牟岑']
 	},
@@ -5806,7 +5976,7 @@ export const PEOPLE: Person[] = [
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
 		clans: ['clan-yeon'],
-		clanBy: { 'clan-yeon': 'father' },
+		clanBy: { 'clan-yeon': 'blood' }, // through his father
 		born: 640,
 		bornInvented: true,
 		bornApprox: true,
@@ -5828,10 +5998,23 @@ export const PEOPLE: Person[] = [
 			{ id: 'mojam', role: 'General' }
 		],
 		career: [
-			{ title: 'King of Goguryeo (revival)', korean: '고구려왕', org: 'nation-goguryeo', from: 670, to: 674 },
+			{ title: 'King of Goguryeo (revival)', korean: '고구려왕', org: 'goryeolegion', from: 670, to: 674 },
 			{ title: 'King of Bodeok', korean: '보덕왕', hanja: '報德國王', org: 'nation-silla', from: 674 }
 		],
 		aliases: ['Go Ansung', 'Go Anseung', 'Ansung', 'Anseung', '고안승', '安勝', '보덕왕']
+	},
+	{
+		id: 'goyunmu',
+		gender: 'm',
+		name: 'Go Yunmu',
+		korean: '고연무',
+		hanja: '高延武',
+		kingdom: 'goguryeo',
+		tagline: 'The captain who crossed the Amnok with twenty thousand.',
+		quote: 'The river is a road if you do not stop to name it.',
+		arc: 'A Goguryeo captain after Pyongyang. In the spring of 670 he and Seol Oyu take twenty thousand across the Amnok and hit the Tang border. The chronicle files him with the Goryeo Royal Legion, beside Ansung and Gum Mojam.',
+		events: [{ year: 670, label: 'Crosses the Amnok with Seol Oyu and twenty thousand.' }],
+		aliases: ['Go Yunmu', 'Go Yeonmu', 'Go Yeon-mu', '고연무', '高延武']
 	},
 	{
 		id: 'sooyoung',
@@ -5930,7 +6113,7 @@ export const PEOPLE: Person[] = [
 			{ year: 632, label: 'Dies after fifty-three years; Sunduk succeeds.' }
 		],
 		career: [
-			{ title: 'King', korean: '진평왕', hanja: '眞平王', org: 'sillaroyal', from: 579, to: 632 }
+			{ title: 'King', korean: '진평왕', hanja: '眞平王', org: 'clan-gyeongju-kim', from: 579, to: 632 }
 		],
 		family: [
 			{ id: 'dongnyun', role: 'Father' },
@@ -6363,7 +6546,7 @@ export const PEOPLE: Person[] = [
 			{ label: 'Long joint reign with Lady Alyoung; co-founds early Silla.' }
 		],
 		career: [
-			{ title: 'King of Surabol', korean: '거서간', hanja: '居西干', org: 'sillaroyal', from: -57 }
+			{ title: 'King of Surabol', korean: '거서간', hanja: '居西干', org: 'nation-silla', from: -57 }
 		],
 		aliases: ['Hyukgosé', 'Hyukgose', 'Hyeokgeose', 'Park Hyukgose', '박혁거세']
 	},
@@ -6390,7 +6573,7 @@ export const PEOPLE: Person[] = [
 			{ label: 'Marries Hyukgosé; co-founds Surabol through a long joint reign.' }
 		],
 		career: [
-			{ title: 'Queen of Surabol', korean: '왕후', hanja: '王后', org: 'sillaroyal', from: -57 }
+			{ title: 'Queen of Surabol', korean: '왕후', hanja: '王后', org: 'nation-silla', from: -57 }
 		],
 		aliases: ['Lady Alyoung', 'Alyoung', '알영', 'Alyeong']
 	},
@@ -6536,7 +6719,7 @@ export const PEOPLE: Person[] = [
 		ideology: 'Nativist restoration',
 		ideologyNote:
 			'The old gods, consulted through a mudang he had to go and find. He wants the Three Kingdoms century back, and he calls Yushin, Chunchu, and Bupmin traitors out loud.',
-		arc: 'Ajagae’s son. In 889 his first child is born at the gate, and that cry is the reason he packs for the queen’s army. A soldier who stays on the coast, then kneels in the ruined palace at Sabi and picks the gold out of the floor like a letter. A mudang, rare by then, gives him the old names. Daebyeol. Sobyeol. He spends the rest of his reign trying to wear that century, and cursing the three men Unified Silla burns incense for. He loves the wrong son. The eldest takes the old names and cuts the jokes out of them. After the pardon they share a room in Goryeo, and they die holding on.',
+		arc: 'Ajagae’s son. In 889 his first child is born at the gate, and that cry is the reason he packs for the queen’s army. A soldier who stays on the coast, then kneels in the ruined palace at Sabi and picks the gold out of the floor like a letter. The awakening starts there, with an old mudang of Baekje blood who has not forgiven the century. She is the one who says the Three Great Sins out loud: the folk left outside the house, Tang and Wa brought onto the soil, and a unification done by the sword. She gives him the old names too. Daebyeol. Sobyeol. He spends the rest of his reign trying to wear that century, and cursing the three men Unified Silla burns incense for. He loves the wrong son. The eldest takes the old names and cuts the jokes out of them. When the gate is barred on him, he sails to Wang Geon and gives himself over. Nobody drags him. After the pardon they share a room in Goryeo, and they die holding on.',
 		nature:
 			'High black ponytail, thin goatee, grey lamellar, a torn blue cloak over a yellow robe, a red sash. The annals say the body was grand and strange, and that he slept with his head on a spear. The west calls him a dragon’s son. The later page makes the night visitor an earthworm.',
 		sobriquets: ['Dragon of the West', '서룡', 'Dragon Son', '용자', 'Tiger’s Milk', 'Spear Pillow', 'Complete Mountain', '완산'],
@@ -6555,9 +6738,30 @@ export const PEOPLE: Person[] = [
 		],
 		events: [
 			{ year: 889, label: 'Leaves Ajagae for the queen’s army the morning Singum is born.' },
-			{ year: 900, label: 'Founds Later Baekje at Wansanju.' },
+			{ year: 900, label: 'At ruined Sabi the Baekje Shaman tells him the Three Great Sins. He founds Later Baekje at Wansanju.' },
+			{ year: 935, label: 'Sails to Wang Geon and gives himself over.' },
 			{ year: 936, label: 'Dies in Goryeo, in Singum’s arms.' }
 		],
+	},
+	{
+		id: 'baekjeshaman',
+		gender: 'f',
+		name: 'Baekje Shaman',
+		korean: '백제 무당',
+		kingdom: 'laterbaekje',
+		title: 'The mudang who kept the grudge',
+		tagline: 'Old, half gone, and still angry at the three men Silla burns incense for.',
+		quote: 'They put the crowns in one house. They left the people in three.',
+		voice:
+			'A mudang who has outlived the sentences she started. She laughs in the wrong place, then lands the charge clean. She will not say Kim Chunchu’s name without spitting. Korean: 반말 to a soldier, even one who is about to be a king. The old shelf when she is quoting: a sutra scrap, or the Spring and Autumn, never a Tang edict.',
+		ideology: 'The unfinished grudge',
+		ideologyNote:
+			'Baekje blood, two centuries late. The three charges are an accusation and a vacancy. The first unifiers had a mission. Someone still has to finish it.',
+		arc: 'No portrait yet. She is old when Kyun Hwon finds her in the wreck of Sabi, and not entirely in the room. Baekje descent, a mudang in a century that has almost stopped sending for them. She still hates Silla, and she still hates Kim Chunchu, for burning the kingdom her grandmothers would not stop describing. His awakening begins with her, not with a crown. She is the one who articulates the Three Great Sins. First, the folk left outside the house: Balhae standing apart, Tamla only a loose vassal, the north already gone. Second, the gate opened: Tang and Wa brought onto Samhan soil. Third, the sword: unification by killing, so the grudge outlived every shrine. She grants the first unifiers their mission. They put the crowns in one house, and the age needed that. Then she says the rest. Hearts stayed three. A second unifier is still owed, the God King, and she does not pretend to know his face. She gives him the older names after that. Daebyeol. Sobyeol. Then she laughs, because the gold in the floor is still gold.',
+		events: [
+			{ year: 900, label: 'Meets Kyun Hwon in ruined Sabi and says the three charges.' }
+		],
+		aliases: ['Baekje Shaman', '백제 무당', 'the Sabi mudang', 'the old mudang']
 	},
 	{
 		id: 'wanggun',
@@ -6570,21 +6774,54 @@ export const PEOPLE: Person[] = [
 		color: '#8f2d2d',
 		born: 877,
 		died: 943,
+		epithet: 'The God King',
 		tagline: 'A merchant’s son at Songak. The gate at Cheorwon opens, and he counts who is already through it.',
 		quote: 'Shut it behind us.',
 		voice:
 			'Plain and steady. He counts before he speaks, and the count is the speech. He does not ask which god won. He does not raise his voice to take a country. Korean: 하십시오체 upward, 반말 to his own men.',
-		ideology: 'Pragmatist',
+		ideology: 'The completing crown',
 		ideologyNote:
-			'Neutral on the faith, the way Gesomun was neutral on any heaven that would not hold a wall. The gate is the argument.',
-		arc: 'A merchant’s son at Songak. He serves the one-eyed king until the gate at Cheorwon opens from the inside, and he counts who is already through. He does not preach One Mind and he does not call the old gods back. He marries the castle lords and keeps the door.',
+			'Neutral on the faith. The three charges are the job. The folk outside come in. No foreign army does the joining. The last kings give themselves.',
+		arc: 'A merchant’s son at Songak. He serves the one-eyed king until the gate at Cheorwon opens from the inside, and he counts who is already through. He does not preach One Mind and he does not call the old gods back. In the Holy King’s shrine at Songak he strings Jumong’s bow, the limb Tabal could not bend, and the room stops arguing whose grandson he is. The Three Great Sins were a vacancy. He is the God King, 제왕, who fills it. Tamla comes into Goryeo as a country, not a courtesy. The border moves north, onto ground the first crown had already lost. The Balhae people come inside the house. No Tang fleet. No Wa ships. He does the joining alone. And the last kings walk to him. Gyeongsun, last king of Silla, brings the seals. Kyun Hwon comes of his own will. Singeom holds the yellow a little longer, and then he yields too.',
 		nature:
 			'Topknot with a red headband, a short beard, a red robe, wide white sleeves, dark shoulder armor with a gold dragon plate. Calm. Already done with the arithmetic.',
-		events: [{ year: 918, label: 'Founds Goryeo, heir to Goguryeo’s name.' }],
+		events: [
+			{ year: 918, label: 'Founds Goryeo. Strings the Mulberry Bow of Jumong in the Songak shrine.' },
+			{ year: 926, label: 'Takes the Balhae people in after the north falls, and pushes the border onto lost ground.' },
+			{ year: 935, label: 'Gyeongsun brings Silla’s seals. Kyun Hwon comes over of his own will.' },
+			{ year: 936, label: 'Singeom yields. The field is his alone.' },
+			{ year: 938, label: 'Tamla comes into Goryeo.' }
+		],
 		career: [
 			{ title: 'King of Goryeo', korean: '왕', hanja: '王', from: 918 }
 		],
+		stills: ['/temp/wanggeon-bow-draw.jpg'],
+		sobriquets: ['The God King', '제왕'],
 		aliases: ['Wang Gun', 'Wang Geon', '왕건', '王建']
+	},
+	{
+		id: 'daegwanghyun',
+		gender: 'm',
+		avatar: '/ch_dae_gwanghyun.png',
+		name: 'Dae Gwanghyun',
+		korean: '대광현',
+		hanja: '大光顯',
+		kingdom: 'other',
+		color: '#2f4f6f',
+		epithet: 'The Northern Prince',
+		tagline: 'Balhae’s last crown prince. When the north falls, he walks south.',
+		quote: 'The north is a people now.',
+		voice:
+			'Quiet, court-trained, and already finished with the map he was born on. Korean: careful 하오체 to Wang Geon, softer to the people who came with him.',
+		nature:
+			'Young, a short goatee, a purple headband with a gold dragon plate, a deep purple robe, black sleeves, a red sash. He still looks like a prince after the country is gone.',
+		arc: 'Crown prince of Balhae when the Khitan take the north. The fortress falls. What is left of the house walks south. Wang Geon takes them in, and the border moves onto ground the first crown had already lost. The northern people come inside the house.',
+		events: [
+			{ year: 925, label: 'Buyeo Fortress falls.' },
+			{ year: 926, label: 'Balhae ends. He brings what is left south.' }
+		],
+		tags: ['l3k'],
+		aliases: ['Dae Gwanghyun', 'Dae Gwang-hyun', 'Dae Gwang-hyeon', '대광현', '大光顯', 'the Northern Prince']
 	},
 	{
 		id: 'gyeonggeunchogo',
@@ -7193,9 +7430,11 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'kotoku',
 		gender: 'm',
+		avatar: '/ch_kotoku.png',
 		name: 'King Kōtoku',
 		korean: '고토쿠 천황',
 		hanja: '孝德',
+		epithet: 'The Eastern Emperor',
 		kingdom: 'yamato',
 		born: 596,
 		died: 654,
@@ -7211,7 +7450,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Emperor', korean: '천황', hanja: '天皇', org: 'nation-yamato', from: 645, to: 654 }
 		],
-		aliases: ['King Kōtoku', 'Emperor Kōtoku', 'Kōtoku', 'Kotoku']
+		aliases: ['King Kōtoku', 'Emperor Kōtoku', 'Kōtoku', 'Kotoku', 'The Eastern Emperor']
 	},
 	{
 		id: 'nintoku',
@@ -8353,7 +8592,7 @@ export const PEOPLE: Person[] = [
 				label: 'As emperor of Zhou'
 			}
 		],
-		aliases: ['Wu Zetian', 'Empress Wu', '무측천', '武則天', 'the Empress Wu']
+		aliases: ['Wu Zetian', 'Wu Zhao', 'Empress Wu', '무측천', '무조', '武則天', '武曌', 'the Empress Wu']
 	},
 
 
@@ -9169,7 +9408,7 @@ export const PEOPLE: Person[] = [
 		],
 		sobriquets: ['The Cloud King', 'the Cloud King', 'Cloud King', '구름왕', '법운', '진흥왕'],
 		career: [
-			{ title: 'King', korean: '진흥왕', hanja: '眞興王', org: 'sillaroyal', from: 540 }
+			{ title: 'King', korean: '진흥왕', hanja: '眞興王', org: 'clan-gyeongju-kim', from: 540 }
 		],
 		stages: [
 			{
@@ -9256,7 +9495,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'The king who named the country Silla, and left the crown on a brother’s line.',
 		voice: 'Short, reforming. Korean: royal 하게체.',
-		career: [{ title: 'King', korean: '지증왕', hanja: '智證王', org: 'sillaroyal', from: 500 }],
+		career: [{ title: 'King', korean: '지증왕', hanja: '智證王', org: 'clan-gyeongju-kim', from: 500 }],
 		family: [
 			{ id: 'yeonje', role: 'Wife' },
 			{ id: 'beopheung', role: 'Son' },
@@ -9276,7 +9515,7 @@ export const PEOPLE: Person[] = [
 		tagline: 'Jijeung’s queen — named in the annals, and almost nowhere else.',
 		voice: 'Few lines survive. Korean: 하게체.',
 		family: [{ id: 'jijeung', role: 'Husband' }],
-		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'sillaroyal' }],
+		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'clan-gyeongju-kim' }],
 		aliases: ['Queen Yeonje', '연제', '연제부인', '延帝', 'Yeonje']
 	},
 	{
@@ -9296,7 +9535,7 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Patient, transactional; a king who buys what he could take, because bought things stay bought. Korean: royal 하게체.',
 		events: [{ year: 532, label: 'Receives the surrender of Golden Gaya.' }],
-		career: [{ title: 'King', korean: '법흥왕', hanja: '法興王', org: 'sillaroyal', from: 514 }],
+		career: [{ title: 'King', korean: '법흥왕', hanja: '法興王', org: 'clan-gyeongju-kim', from: 514 }],
 		family: [
 			{ id: 'jijeung', role: 'Father' },
 			{ id: 'bodo', role: 'Wife' },
@@ -9319,7 +9558,7 @@ export const PEOPLE: Person[] = [
 		voice: 'Few lines survive. Korean: 하게체.',
 		arc: 'Park clan queen consort of King Buphung. The records keep her temple-style name and little else; she has no surviving son, so the crown goes to her husband’s niece’s boy.',
 		family: [{ id: 'beopheung', role: 'Husband' }],
-		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'sillaroyal' }],
+		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'clan-gyeongju-kim' }],
 		aliases: ['Queen Bodo', '보도', '보도부인', '保道', 'Bodo']
 	},
 	{
@@ -9343,7 +9582,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'sukhuljong', role: 'Son' },
 			{ id: 'manho', role: 'Daughter' }
 		],
-		career: [{ title: 'Galmunwang', korean: '갈문왕', hanja: '葛文王', org: 'sillaroyal' }],
+		career: [{ title: 'Galmunwang', korean: '갈문왕', hanja: '葛文王', org: 'clan-gyeongju-kim' }],
 		aliases: ['Ipjong', '입종', '立宗', 'Sabuji', '사부지', '徙夫智', 'Galmunwang Ipjong']
 	},
 	{
@@ -9366,7 +9605,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'sukhuljong', role: 'Son' },
 			{ id: 'manho', role: 'Daughter' }
 		],
-		career: [{ title: 'Queen dowager', korean: '태후', hanja: '太后', org: 'sillaroyal', from: 540 }],
+		career: [{ title: 'Queen dowager', korean: '태후', hanja: '太后', org: 'clan-gyeongju-kim', from: 540 }],
 		aliases: ['Queen Jiso', '지소', '지소태후', '지소부인', '只召', 'Jiso']
 	},
 	{
@@ -9412,7 +9651,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'chunmyung', role: 'Daughter' },
 			{ id: 'sunhwa', role: 'Daughter' }
 		],
-		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'sillaroyal' }],
+		career: [{ title: 'Queen consort', korean: '왕후', hanja: '王后', org: 'clan-gyeongju-kim' }],
 		aliases: ['Queen Maya', 'Lady Maya', '마야', '마야부인', '摩耶']
 	},
 	{
@@ -9432,7 +9671,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'jinpyung', role: 'Brother' },
 			{ id: 'gukban', role: 'Brother' }
 		],
-		career: [{ title: 'Galmunwang', korean: '진정갈문왕', hanja: '眞正葛文王', org: 'sillaroyal', from: 579 }],
+		career: [{ title: 'Galmunwang', korean: '진정갈문왕', hanja: '眞正葛文王', org: 'clan-gyeongju-kim', from: 579 }],
 		aliases: ['Baekban', '백반', '伯飯', 'Kim Baekban', 'Jeongjeong Galmunwang']
 	},
 	{
@@ -9454,7 +9693,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'wolmyeong', role: 'Wife' },
 			{ id: 'jinduk', role: 'Daughter' }
 		],
-		career: [{ title: 'Galmunwang', korean: '진안갈문왕', hanja: '眞安葛文王', org: 'sillaroyal', from: 579 }],
+		career: [{ title: 'Galmunwang', korean: '진안갈문왕', hanja: '眞安葛文王', org: 'clan-gyeongju-kim', from: 579 }],
 		aliases: ['Gukban', '국반', '國飯', 'Gukbun', '국분', 'Gukgian', '국기안', 'Kim Gukban']
 	},
 	{
@@ -9503,7 +9742,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'baekban', role: 'Son' },
 			{ id: 'gukban', role: 'Son' }
 		],
-		career: [{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'sillaroyal', to: 572 }],
+		career: [{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'clan-gyeongju-kim', to: 572 }],
 		aliases: ['Dongnyun', 'Dongryun', '동륜', '동륜태자', '銅輪', 'Crown Prince Dongnyun']
 	},
 	{
@@ -9554,8 +9793,8 @@ export const PEOPLE: Person[] = [
 			{ year: 579, label: 'Deposed by the Harmony Council. Dies before the first frost.' }
 		],
 		career: [
-			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'sillaroyal', to: 576 },
-			{ title: 'King', korean: '진지왕', hanja: '眞智王', org: 'sillaroyal', from: 576, to: 579 }
+			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'clan-gyeongju-kim', to: 576 },
+			{ title: 'King', korean: '진지왕', hanja: '眞智王', org: 'clan-gyeongju-kim', from: 576, to: 579 }
 		],
 		family: [
 			{ id: 'jinheung', role: 'Father' },
@@ -9883,7 +10122,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'kingsung', role: 'Father' },
 			{ id: 'jinheung', role: 'Husband' }
 		],
-		career: [{ title: 'Junior queen', korean: '소비', hanja: '小妃', org: 'sillaroyal', from: 551 }],
+		career: [{ title: 'Junior queen', korean: '소비', hanja: '小妃', org: 'clan-gyeongju-kim', from: 551 }],
 		aliases: [
 			'Queen Buyeo',
 			'Buyeo',
@@ -9936,7 +10175,7 @@ export const PEOPLE: Person[] = [
 			{ year: 889, label: 'Sabeolju keeps its grain. Her general turns around.' },
 			{ year: 897, label: 'Sets a boy on the chair and dies.' }
 		],
-		aliases: ['Queen Jinseong', 'Jinseong', '진성여왕', '진성', '眞聖女王']
+		aliases: ['Queen Jinseong', 'Jinseong', 'Kim Man', '김만', '진성여왕', '진성', '眞聖女王', '金曼']
 	},
 	{
 		id: 'wonjong',
@@ -10079,11 +10318,11 @@ export const PEOPLE: Person[] = [
 			{ id: 'neungye', role: 'Brother' },
 			{ id: 'aebok', role: 'Sister' }
 		],
-		arc: 'Born at Sangju in 889, the morning his father packs for the queen’s army. Kyun Hwon’s eldest son. He hears the father’s old gods and decides they are still too soft. New Baekje is not a memory of Sabi. He sets three tablets — Mu, Euija, Gyebek — and puts the god-king Onjo back above them, and he stops asking the men who liked the jokes. The father understands late. The last battle was supposed to be Kyun Hwon against Wang Geon. Singum bars the gate, kills the favorite, and keeps Later Baekje. His father borrows a horse and comes back on the other bank. They meet at a river, and the son is the one wearing the yellow. After the pardon, Goryeo puts them in one room. They die holding on.',
+		arc: 'Born at Sangju in 889, the morning his father packs for the queen’s army. Kyun Hwon’s eldest son. He hears the father’s old gods and decides they are still too soft. New Baekje is not a memory of Sabi. He sets three tablets — Mu, Euija, Gyebek — and puts the god-king Onjo back above them, and he stops asking the men who liked the jokes. The father understands late. The last battle was supposed to be Kyun Hwon against Wang Geon. Singum bars the gate, kills the favorite, and keeps Later Baekje. His father borrows a horse and comes back on the other bank. They meet at a river, and the son is the one wearing the yellow. He is the last to yield. Wang Geon earns that surrender too, on the same plain, and pardons him. After that, Goryeo puts father and son in one room. They die holding on.',
 		events: [
 			{ year: 889, label: 'Born at Sangju. His father leaves for the Silla army.' },
 			{ year: 935, label: 'Bars the gate against his father.' },
-			{ year: 936, label: 'Surrenders, and dies in Goryeo in his father’s arms.' }
+			{ year: 936, label: 'Yields to Wang Geon, last of the three. Dies in Goryeo in his father’s arms.' }
 		],
 		aliases: ['Kyun Singum', 'Singum', 'Singeom', '신검', '견신검', '神劍', '甄神劍', 'Divine Sword']
 	},
@@ -10316,12 +10555,91 @@ export const PEOPLE: Person[] = [
 		tagline: 'The last king. He walks out with the seals while a minister is still saying no.',
 		quote: 'If I stay, they burn the rest of it.',
 		voice: 'Quiet, decided. He does not argue with the minister. He repeats the fact. Korean: 하오체.',
-		arc: 'Set on the throne by Kyun Hwon after Gyeongae is killed. Eight years later he takes the seals to Wang Geon. Ichan Majije tells him not to. He does.',
+		arc: 'Set on the throne by Kyun Hwon after Gyeongae is killed. Eight years later he takes the seals to Wang Geon. Ichan Majije tells him not to. He does. Nobody storms the old capital for them. Wang Geon meets the last king of Silla with a daughter and the old city as an estate, and the surrender is given.',
 		events: [
 			{ year: 927, label: 'Set on the throne by the man who killed his cousin.' },
-			{ year: 935, label: 'Carries the seals to Wang Geon.' }
+			{ year: 935, label: 'Walks to Songak with the seals. Wang Geon receives him.' }
 		],
 		aliases: ['King Gyeongsun', 'Gyeongsun', '경순왕', '敬順王']
+	},
+	{
+		id: 'choejeu',
+		gender: 'm',
+		name: 'Choe Je-u',
+		korean: '최제우',
+		hanja: '崔濟愚',
+		kingdom: 'joseon',
+		born: 1824,
+		died: 1864,
+		color: '#6a8a4a',
+		title: 'Founder of Donghak',
+		tagline: 'The teacher whose name becomes a crime.',
+		nature:
+			'The man who receives Eastern Learning. Not a party platform. A county religion with a Name. Thirty winters after his death the counties still petition to clear him, and the rising that follows keeps his name on its lips.',
+		arc: 'In 1860 he receives the teaching the counties will call Donghak. In 1864 the Confucian state executes him. His name stays a crime until the petition of 1893, and then a banner for Jeon Bong-jun’s spring. Cheondogyo will keep the half of the teaching that will not ask for the annexation.',
+		events: [
+			{ year: 1860, label: 'Receives the teaching. The counties will call it Donghak.' },
+			{ year: 1864, label: 'Executed. His name becomes the crime.' },
+			{ year: 1893, label: 'Followers petition to clear him.' }
+		],
+		aliases: ['Choe Je-u', '최제우', '崔濟愚', 'Suun', '수운', '水雲']
+	},
+	{
+		id: 'jeonbongjun',
+		gender: 'm',
+		name: 'Jeon Bong-jun',
+		korean: '전봉준',
+		hanja: '全琫準',
+		kingdom: 'joseon',
+		born: 1855,
+		died: 1895,
+		color: '#5a7a3a',
+		title: 'Nokdu of Gobu',
+		tagline: 'The spring that takes Jeonju, then breaks at Ugeumchi.',
+		nature:
+			'The captain of the Donghak rising. Not the party’s fourteen points. The magistrate, the grain, and a dead teacher’s name. The first march takes Jeonju. The second breaks. He dies in the spring of 1895. The teaching does not.',
+		arc: 'Gobu, 1894. He rises on Choe Je-u’s name. Jeonju falls and accepts a truce. China comes for the peasants. Japan comes for China. Ugeumchi ends the second rising. He is executed the next spring. Cheondogyo will be the half of Donghak that survives him without asking for the annexation.',
+		events: [
+			{ year: 1894, label: 'Rises at Gobu. Takes Jeonju. Breaks at Ugeumchi.' },
+			{ year: 1895, label: 'Executed in the spring.' }
+		],
+		aliases: [
+			'Jeon Bong-jun',
+			'전봉준',
+			'全琫準',
+			'Nokdu',
+			'녹두',
+			'General Nokdu',
+			'녹두장군'
+		]
+	},
+	{
+		id: 'hamseokheon',
+		gender: 'm',
+		name: 'Ham Seok-heon',
+		korean: '함석헌',
+		hanja: '咸錫憲',
+		kingdom: 'joseon',
+		born: 1901,
+		died: 1989,
+		color: '#d8b24a',
+		title: 'The seed’s voice',
+		tagline: 'A Quaker desk. No pulpit. No seal.',
+		nature:
+			'The man of Seed. He spends his youth with a Bible that does not require a building. In 1962 he meets the Friends. He calls himself a Quaker. The seed’s voice is a Christian voice spoken from a desk.',
+		arc: 'Breaking’s century punishes Christian mouths. He lives past that punishment into a desk with no pulpit. 1962: the Friends. 1970: the seed’s voice. Christianity’s late Samhan face is this man — not a bishop, not a seal.',
+		events: [
+			{ year: 1962, label: 'Meets the Friends. He will call himself a Quaker.' },
+			{ year: 1970, label: 'Founds the seed’s voice.' }
+		],
+		aliases: [
+			'Ham Seok-heon',
+			'함석헌',
+			'咸錫憲',
+			'Ham Sok Hon',
+			'the Quaker',
+			'Seed'
+		]
 	},
 	...L3K_CAST
 ];
@@ -10510,7 +10828,7 @@ export const CONCEPTS: Person[] = [
 		title: 'Reader of the nine signs',
 		tagline: 'A Tamla shaman Euija hired for the morning — she believed; he did not.',
 		quote: 'A sign ignored is still a sign.',
-		nature: 'From Tamla, and sincere where the king is cynical: she reads turtle shells and piled omens as if the sky were answering. Euija keeps her for entertainment — the best show in Sabi is a believer performing under lamplight while an atheist king watches. The queen, unlike the king, asks in earnest: which basket moves, which gate day holds, whose hours are Hyo’s. And pays in full. She is one of Bari’s daughters in the trade. The knife on a shaman’s wall is the first shaman’s knife, whether or not the king asks whose.',
+		nature: 'From Tamla, and sincere where the king is cynical: she reads turtle shells and piled omens as if the sky were answering. Euija keeps her for entertainment — the best show in Sabi is a believer performing under lamplight while an atheist king watches. The queen, unlike the king, asks in earnest: which basket moves, which gate day holds, whose hours are Hyo’s. And pays in full. She is one of Bari’s daughters in the trade, and she is not the Buyeo house shaman. The royal clan already has one. Euija hired a second mouth because he wanted a show. The knife on a shaman’s wall is the first shaman’s knife, whether or not the king asks whose.',
 		voice:
 			'Sincere and ritual: recited lists of omens and what each one means. Korean: formal 합쇼체.',
 		binyeo: 'Bronze phoenix binyeo — rose-gold bird-head, magenta plume, ruby at the throat; nine signs read once, never twice.',
@@ -10522,6 +10840,37 @@ export const CONCEPTS: Person[] = [
 			{ year: 659, label: 'Reads the nine omens and the turtle’s back; Euija cuts her down.' }
 		],
 		aliases: ['shaman', 'the shaman', '무당']
+	},
+	{
+		id: 'gukmu',
+		avatar: '/ch_gukmu.png',
+		name: 'The Gukmu',
+		korean: '국무',
+		hanja: '國巫',
+		gender: 'f',
+		kingdom: 'goguryeo',
+		title: 'State Shaman',
+		tagline: 'Goguryeo’s royal shaman. Yeon kills the feast. He does not kill her.',
+		quote: 'The feast can end. The cavern does not.',
+		voice:
+			'The rite, then one plain sentence. She does not plead and she does not flatter the sword. Korean: 하오체 to the crown, the same to the man who has just become it.',
+		nature:
+			'One office for the whole crown, not a clan retainer. She keeps Jumong’s cavern and the knife Bari left the trade. The capital’s monks have their halls. She is not their hall. Yeon believes the founding the way a march believes a grandfather. That is why, when the celebration feast becomes a massacre, the commanders die and the Gukmu walks out. A man who thinks heaven is real does not cut the mouth that still answers it.',
+		arc: 'Goguryeo does not farm its gods out to eight houses. The crown keeps one shaman, and the marches know her title: Gukmu, the state shaman. She reads for the king the way a mudang reads for a birth — song, knife, the dead’s road — except the client is the country. In 642 Yeon Gesomun butchers the king and the other commanders at the feast he was invited to celebrate. He leaves her alive. Afterwards he still goes to the cavern to pray. She is why that prayer has a witness. Buddhism stays in the monk houses he resents. She stays the old tongue. When Wonhyo later tells the roads that a mountain spirit and a Buddha are one mind, Goguryeo’s roof has already spent twenty years with both of them in the same city, and only one of them owed her life to Yeon.',
+		events: [
+			{ label: 'Keeps the crown’s rites — Jumong’s cavern, the knife, the road west.' },
+			{ year: 642, label: 'Survives the celebration feast. Yeon kills the court and does not kill her.' }
+		],
+		family: [{ id: 'gesomun', role: 'The man who did not cut her' }],
+		aliases: [
+			'The Gukmu',
+			'Gukmu',
+			'국무',
+			'國巫',
+			'State Shaman',
+			'the state shaman',
+			'Goguryeo’s shaman'
+		]
 	},
 	{
 		id: 'sulmun',
@@ -11287,7 +11636,7 @@ export const CONCEPTS: Person[] = [
 	{
 		id: 'mujangsung',
 		avatar: '/ch_mujangsung.png',
-		stills: ['/pl_mujangsung.jpg'],
+		stills: ['/pantheon-mujang-gate.jpg', '/pl_mujangsung.jpg'],
 		name: 'Mujangsung',
 		korean: '무장승',
 		hanja: '武裝僧',
@@ -11441,6 +11790,261 @@ export const CONCEPTS: Person[] = [
 			{ id: 'sara', role: 'Son' }
 		],
 		aliases: ['Wonganghami', '원강함이', '원강아미', 'Hallakgungi’s Mother']
+	},
+	// —— Foreign pantheons (Beliefs shelf) — no portrait boards; face = hangul initial ——
+	{
+		id: 'buddha',
+		name: 'The Buddha',
+		korean: '석가모니',
+		hanja: '釋迦牟尼',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#c4a35a',
+		title: 'Śākyamuni — the Awakened One',
+		realm: { en: 'India · the Middle Country', ko: '천축 · 중국' },
+		tagline: 'Class S of the Buddhist pantheon. The man who woke up under the tree.',
+		nature:
+			'The historical Awakened One of Cheonchuk. Samhan mouths say 부처, 석가, 석가모니. Temples carve him seated; the peninsula’s first kings who take the sutra are taking him. Not Hannim. Not a realm lord of 삼계. A teacher whose body is gone and whose teaching fills the monk houses Yeon will try to starve.',
+		arc: 'Born a prince in Magadha, he leaves the palace, wakes under the Bodhi tree, and teaches a path that travels east on the same roads as silk. By the Samhan century his name is already on Sabi’s tablets and Surabol’s beams. Wonhyo will take that teaching into the street. Miruk is the one still to come; this one has already come and gone.',
+		events: [
+			{ label: 'Awakens under the Bodhi tree in Magadha.' },
+			{ label: 'The teaching reaches Samhan kingdom by kingdom.' }
+		],
+		aliases: [
+			'The Buddha',
+			'Buddha',
+			'부처',
+			'석가모니',
+			'釋迦牟尼',
+			'Śākyamuni',
+			'Sakyamuni',
+			'Shakyamuni',
+			'Gautama'
+		]
+	},
+	{
+		id: 'amitabha',
+		name: 'Amitabha',
+		korean: '아미타불',
+		hanja: '阿彌陀佛',
+		entity: 'god',
+		godTier: 'I',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#d4b86a',
+		title: 'The Buddha of Infinite Light',
+		realm: { en: 'Western Pure Land', ko: '서방정토' },
+		tagline: 'Class I — the Pure Land name Samhan mouths call in the dark.',
+		nature:
+			'Amitābha, the Buddha of Infinite Light and Life. Not the historical Śākyamuni and not the future Miruk. The one you call when you want a western paradise instead of the road Bari walks. Pure Land practice carries his name into Samhan halls long before Ilsim has a street word for it.',
+		arc: 'While Miruk waits and Śākyamuni has already taught, Amitabha keeps the western Pure Land. Silla and Baekje chant him. The peninsula learns to say his name the way it learns any Tang gift — borrowed, then kept.',
+		events: [{ label: 'Pure Land devotion reaches Samhan through Tang and the sea lanes.' }],
+		aliases: [
+			'Amitabha',
+			'Amithaba',
+			'Amitābha',
+			'아미타불',
+			'阿彌陀佛',
+			'Amita',
+			'아미타',
+			'the Buddha of Infinite Light'
+		]
+	},
+	{
+		id: 'yuanshi',
+		name: 'Primordial Lord',
+		korean: '원시천존',
+		hanja: '元始天尊',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#8a8a94',
+		title: 'First of the Three Pure Ones',
+		realm: { en: 'Jade Pure Heaven', ko: '옥청' },
+		tagline: 'Class S — Yuanshi Tianzun. The first of the Three Pure Ones.',
+		nature:
+			'元始天尊, the Primordial Celestial Lord. Head of the Three Pure Ones (삼청). Tang Daoism names him first. Yeon imports the shelf; Samhan never makes him the yard’s god. Musok already owns the mountain.',
+		arc: 'Above the Jade Emperor’s paperwork sit the Three Pure Ones. Yuanshi is the first. When Gesomun brings Tang Daoism into Pyongyang, this is the top of the shelf he is trying to borrow. The shelf does not hold.',
+		events: [{ label: 'Named first among the Three Pure Ones on the Tang Daoist shelf Yeon imports.' }],
+		aliases: [
+			'Primordial Lord',
+			'Yuanshi',
+			'Yuanshi Tianzun',
+			'원시천존',
+			'元始天尊',
+			'the Primordial Celestial Lord'
+		]
+	},
+	{
+		id: 'lingbao',
+		name: 'Treasure Lord',
+		korean: '영보천존',
+		hanja: '靈寶天尊',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#7a7a84',
+		title: 'Second of the Three Pure Ones',
+		realm: { en: 'Highest Pure Heaven', ko: '상청' },
+		tagline: 'Class S — Lingbao Tianzun. The middle of the Three Pure Ones.',
+		nature:
+			'靈寶天尊, the Numinous Treasure Celestial Lord. Second of the Three Pure Ones. Script and liturgy travel under his name on the Tang shelf. Samhan hears him as furniture Yeon is moving against the monks.',
+		arc: 'Between Yuanshi and Daode he keeps the middle seat of 삼청. The peninsula does not build him a hut. It borrows his name when a Goguryeo dictator wants a Tang answer to Buddhist prestige.',
+		events: [{ label: 'Named with the Three Pure Ones on the Tang Daoist shelf.' }],
+		aliases: [
+			'Treasure Lord',
+			'Lingbao',
+			'Lingbao Tianzun',
+			'영보천존',
+			'靈寶天尊',
+			'Numinous Treasure Lord'
+		]
+	},
+	{
+		id: 'daode',
+		name: 'Way Lord',
+		korean: '도덕천존',
+		hanja: '道德天尊',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#6a6a74',
+		title: 'Third of the Three Pure Ones',
+		realm: { en: 'Great Pure Heaven', ko: '태청' },
+		tagline: 'Class S — Daode Tianzun. Laozi raised to the Pure Ones.',
+		nature:
+			'道德天尊, the Celestial Lord of the Way and its Virtue — Laozi on the altar. Third of the Three Pure Ones. The Daodejing’s author as a god. Yeon’s import leans on this name when he wants the Way to outrank the sutra.',
+		arc: 'The book becomes a person; the person becomes a Pure One. Samhan already has a Way of its own in musok. This one arrives as Tang furniture and leaves as Tang furniture.',
+		events: [{ label: 'Named with the Three Pure Ones; the Daodejing’s author raised to the altar.' }],
+		aliases: [
+			'Way Lord',
+			'Daode',
+			'Daode Tianzun',
+			'도덕천존',
+			'道德天尊',
+			'Laozi',
+			'노자',
+			'老子',
+			'Taishang Laojun',
+			'태상노군'
+		]
+	},
+	{
+		id: 'jadeemperor',
+		name: 'Jade Emperor',
+		korean: '옥황상제',
+		hanja: '玉皇上帝',
+		entity: 'god',
+		godTier: 'I',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#c9a06a',
+		title: 'Administrator of Heaven',
+		realm: { en: 'Heavenly Court', ko: '천정' },
+		tagline: 'Class I — under the Three Pure Ones. The desk that runs the sky.',
+		nature:
+			'玉皇上帝, the Jade Emperor. Not a Pure One. The administrative face of Daoist heaven — petitions, offices, the paperwork of gods. Tang mouths know him; Samhan mouths meet him as part of the shelf Yeon tries to stand up against the monk houses.',
+		arc: 'Beneath 삼청 he keeps the court running. When Gesomun imports Tang Daoism, the Jade Emperor is the name a capital can put on a festival. The Gukmu is still the mouth that answers. The shelf falls with the brothers.',
+		events: [{ label: 'Named as heaven’s administrator under the Three Pure Ones on Yeon’s Tang shelf.' }],
+		aliases: [
+			'Jade Emperor',
+			'옥황상제',
+			'玉皇上帝',
+			'옥황',
+			'玉皇',
+			'Yuhuang',
+			'the Jade Emperor'
+		]
+	},
+	{
+		id: 'godfather',
+		name: 'God',
+		korean: '하느님',
+		hanja: '天主',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#d8b24a',
+		title: 'The Father — first person of the Trinity',
+		realm: { en: 'Heaven', ko: '하늘' },
+		tagline: 'Class S — the Father. Not Hannim under another name; the Christian God Breaking hears.',
+		nature:
+			'The Father of the Christian Trinity. Hannim of the Samhan pantheon carries Christian overtones without forcing this Name. When Breaking’s mouths say God, this is who they mean — a late arrival on the peninsula, punished while the Confucian seal still holds.',
+		arc: 'Rome’s faith reaches the peninsula late. The Father is named first. The book that follows Breaking belongs to a man who hears him without a building.',
+		events: [
+			{ label: 'Breaking. Christian mouths appear under a cracking Confucian state.' },
+			{ year: 1962, label: 'Ham Seok-heon meets the Friends. The Father is already the desk he reads.' }
+		],
+		aliases: [
+			'God',
+			'God the Father',
+			'the Father',
+			'하느님',
+			'하나님',
+			'天主',
+			'Deus',
+			'the Lord'
+		]
+	},
+	{
+		id: 'holyspirit',
+		name: 'Holy Spirit',
+		korean: '성령',
+		hanja: '聖靈',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#c4a868',
+		title: 'The Spirit — third person of the Trinity',
+		realm: { en: 'Heaven', ko: '하늘' },
+		tagline: 'Class S — the Spirit. The breath the Quaker waits on.',
+		nature:
+			'The Holy Spirit of the Christian Trinity. Equal with the Father and the Son. Seed’s man will wait on this voice at a desk with no pulpit — the Friends’ reading of the same Name.',
+		arc: 'Named with the Father and the Son when Christianity enters Breaking. Ham Seok-heon will treat the Spirit as something that does not need a building.',
+		events: [{ label: 'Named in the Trinity as Christianity enters the cracking Confucian century.' }],
+		aliases: [
+			'Holy Spirit',
+			'the Holy Spirit',
+			'the Spirit',
+			'성령',
+			'聖靈',
+			'Holy Ghost'
+		]
+	},
+	{
+		id: 'jesus',
+		name: 'Jesus Christ',
+		korean: '예수 그리스도',
+		hanja: '耶穌基督',
+		entity: 'god',
+		godTier: 'S',
+		gender: 'm',
+		kingdom: 'other',
+		color: '#e8c873',
+		title: 'The Son — second person of the Trinity',
+		realm: { en: 'Earth and Heaven', ko: '땅과 하늘' },
+		tagline: 'Class S — the Son. The Name Breaking’s Christians are punished for.',
+		nature:
+			'Jesus Christ, the Son. Equal with the Father and the Spirit. The person of the Trinity a cracked Confucian state can still treat as a crime. Not a Samhan realm god. A late western Name.',
+		arc: 'When Christianity arrives, his Name is the one the state hears as trouble. The Quaker of Seed will keep the Bible and leave the building.',
+		events: [{ label: 'Named in the Trinity; Breaking’s state still punishes the hearing.' }],
+		aliases: [
+			'Jesus Christ',
+			'Jesus',
+			'Christ',
+			'예수',
+			'예수 그리스도',
+			'耶穌',
+			'耶穌基督',
+			'the Son'
+		]
 	},
 	{
 		id: 'chunnyun',
@@ -11728,50 +12332,13 @@ export const CONCEPTS: Person[] = [
 		]
 	},
 	{
-		id: 'sillaroyal',
-		avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/grp_sillaroyal.jpg?v=1794205160692',
-		name: 'The Silla Royal Family',
-		korean: '신라 왕실',
-		hanja: '新羅王室',
-		entity: 'organization',
-		kingdom: 'silla',
-		title: 'Sacred Bone crowns and True Bone heirs of Surabol',
-		tagline: 'Egg-and-dragon founders, exhausted Sacred Bone queens, and the True Bone line that finished Samhan.',
-		nature: 'Not one surname but one house argument across centuries: Hyukgosé and Alyoung by omen; later Surabol Kim by Alji; Sacred Bone when holiness still barred the throne from ordinary bone; True Bone when Chunchu broke the spell. Gotaso, Munhee, and Bupmin belong here as much as Sunduk — blood and marriage both count in Surabol’s ledger.',
-		arc: 'From the Founding Six presenting the egg-born king to Jinpyung’s fifty-three-year reign and three Sacred Bone daughters; from Sunduk and Jinduk holding a holiness the country outgrew to Chunchu’s first True Bone crown and Munmu’s Samhan. The family page is the bone-rank story told as names instead of robe colours.',
-		orgChart: [
-			{ id: 'hyukgose', role: 'Founding king · egg-born · Sacred exception', reportsTo: null },
-			{ id: 'alyoung', role: 'Founding queen · dragon-born · Sacred exception', reportsTo: 'hyukgose' },
-			{ id: 'jinheung', role: '성골 · Sacred Bone · conqueror', reportsTo: null },
-			{ id: 'dongnyun', role: '성골 · Sacred Bone · eldest, died first', reportsTo: 'jinheung' },
-			{ id: 'jinji', role: '성골 · Sacred Bone · deposed', reportsTo: 'jinheung' },
-			{ id: 'sukwon', role: '성골 · Sacred Bone · unlisted son', reportsTo: 'jinheung' },
-			{ id: 'yongsu', role: '진골 · True Bone · Jinji’s son', reportsTo: 'jinji' },
-			{ id: 'bidam', role: '진골 · True Bone · Biryun’s son', reportsTo: 'sukwon' },
-			{ id: 'jinpyung', role: '성골 · Sacred Bone · 53-year reign', reportsTo: null },
-			{ id: 'sunduk', role: '성골 · Sacred Bone · queen', reportsTo: 'jinpyung' },
-			{ id: 'jinduk', role: '성골 · Sacred Bone · queen', reportsTo: 'jinpyung' },
-			{ id: 'chunmyung', role: '성골 · Sacred Bone · Chunchu’s mother', reportsTo: 'jinpyung' },
-			{ id: 'chunchu', role: '진골 · True Bone · first True Bone king', reportsTo: 'chunmyung' },
-			{ id: 'munhee', role: '진골 · True Bone · queen consort', reportsTo: 'chunchu' },
-			{ id: 'gotaso', role: '진골 · True Bone · Chunchu’s daughter', reportsTo: 'chunchu' },
-			{ id: 'munmu', role: '진골 · True Bone · King of Samhan', reportsTo: 'chunchu' }
-		],
-		aliases: [
-			'Silla Royal Family',
-			'Royal House of Silla',
-			'신라 왕실',
-			'Surabol royal house',
-			'Sacred Bone house'
-		]
-	},
-	{
 		id: 'harmonycouncil',
 		avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/org_harmonycouncil.jpg?v=1794205162935',
 		name: 'The Harmony Council',
 		korean: '화백회의',
 		hanja: '和白會議',
 		entity: 'organization',
+		crest: '/crest_council.png',
 		kingdom: 'silla',
 		title: 'Silla’s unanimous council of Councillors',
 		tagline: 'Six Councillors (대등) under a High Councillor (상대등) — initial vote, deliberation, final vote.',
@@ -11811,6 +12378,7 @@ export const CONCEPTS: Person[] = [
 		korean: '화랑',
 		hanja: '花郎',
 		entity: 'organization',
+		crest: '/crest_hwarang.png',
 		/* the one institution that speaks aloud in the chronicle, as a chorus of
 		   young noblemen — so it needs a body on the stage */
 		gender: 'm',
@@ -11862,12 +12430,29 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Hwarang knights', 'Flower Knights', 'Hwarang']
 	},
 	{
+		id: 'seunggwan',
+		avatar: '/org_seunggwan.jpg',
+		name: 'The Monastic Office',
+		korean: '승관',
+		hanja: '僧官',
+		entity: 'organization',
+		crest: '/crest_monastic.png',
+		kingdom: 'silla',
+		title: 'The state’s ranking of monks',
+		tagline: 'Buddhist clergy under a patriarch. The huts are a different room.',
+		nature:
+			'The crown’s desk for monks. A patriarch, then the ranks under him. It does not run the Harmony Council, the rice, or the yard. A mudang does not draw a stipend here.',
+		arc: 'Wonhyo leaves the monastery for the road and still belongs to this office: the street doctrine is Buddhism, and the office is how the state counts its monks. Uisang comes home from the Tang and keeps the rank. Yungcheon sings on the northern pass. The knife on a hut wall is not their seal.',
+		aliases: ['The Monastic Office', 'Monastic Office', '승관', '僧官', 'Seunggwan']
+	},
+	{
 		id: 'gyuku',
 		avatar: '/cpt_gyuku.jpg',
 		name: 'Gyuku',
 		korean: '격구',
 		hanja: '擊毬',
 		entity: 'concept',
+		conceptKind: 'game',
 		kingdom: 'silla',
 		title: 'The horse-ball ranking',
 		tagline: 'Jangsi, mogu, gumun — Surabol’s scoreboard with horses.',
@@ -11903,17 +12488,92 @@ export const CONCEPTS: Person[] = [
 		]
 	},
 	{
+		id: 'baduk',
+		name: 'Baduk',
+		korean: '바둑',
+		hanja: '圍棋',
+		entity: 'concept',
+		conceptKind: 'game',
+		kingdom: 'other',
+		title: 'The encircling game',
+		tagline: 'Black and white stones. A board that outlasts a crown.',
+		nature:
+			'Baduk — go. Two players lay stones to surround territory. Courts keep a board the way they keep a map: quiet, ruthless, and longer than a speech.',
+		arc: 'Samhan halls know the board before they know every Tang name for it. Generals argue handicaps. Kings lose evenings. The chronicle treats a baduk game as a room where rank can wait.',
+		aliases: ['Baduk', '바둑', 'Go', '圍棋', '위키', 'Paduk']
+	},
+	{
+		id: 'janggi',
+		name: 'Janggi',
+		korean: '장기',
+		hanja: '將棋',
+		entity: 'concept',
+		conceptKind: 'game',
+		kingdom: 'other',
+		title: 'The generals’ board',
+		tagline: 'Palace, elephants, cannons — war on a grid.',
+		nature:
+			'Janggi — Korean chess. Pieces face each other across a river of lines. A game for men who already think in wings and centers.',
+		arc: 'Where gyuku ranks the body and baduk ranks the silence, janggi ranks the campaign. The board travels with clerks and captains. A lost game is practice for a lost gate.',
+		aliases: ['Janggi', '장기', '將棋', 'Korean chess', 'Changgi']
+	},
+	{
 		id: 'fiveprinciples',
 		avatar: '/cpt_fiveprinciples.jpg',
 		name: 'The Five Precepts',
 		korean: '세속오계',
 		hanja: '世俗五戒',
 		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'buddhism',
+		ideaBook: 'kfa',
 		kingdom: 'silla',
 		title: 'The Hwarang code',
 		tagline: 'Loyalty, filial duty, faith between friends, no retreat, and mercy in killing.',
 		arc: 'Five lines that read as virtues and function as a machine for producing dead teenagers. 임전무퇴 — never retreat — is the one the story keeps returning to: it is why Gwanchang rides back, why Gyebek kills his family, and why Baekje fights a war it has already lost.',
 		aliases: ['Five Precepts', 'Five Principles']
+	},
+	{
+		id: 'kingforall',
+		name: 'The King for All',
+		korean: '삼한왕검',
+		hanja: '三韓王儉',
+		entity: 'concept',
+		conceptKind: 'figure',
+		kingdom: 'other',
+		title: 'The crown the peninsula keeps naming',
+		tagline: 'One king, for every house. The title outlives the man.',
+		arc: 'Not a person. The sentence a people says when it wants one crown for the whole peninsula. Boys say it before they have a country. The first unifier wears it, and the title is still there when he is gone, waiting on someone that age did not meet.',
+		aliases: ['King for All', '삼한왕검', '三韓王儉', 'Samhan Wanggeom']
+	},
+	{
+		id: 'godking',
+		name: 'The God King',
+		korean: '제왕',
+		hanja: '帝王',
+		entity: 'concept',
+		conceptKind: 'figure',
+		kingdom: 'other',
+		title: 'The chair the three charges keep',
+		tagline: 'The unifier the first mission still owes.',
+		arc: 'The figure, not the résumé. The Three Great Sins leave a vacancy: the first crown had a real mission, and a second unifier still has to finish it. Tamla inside. The north taken back. The Balhae people in the house. No foreign army doing the joining. The last kings walking over of their own will. Wang Geon is the man who sits the chair. The God King is the chair.',
+		aliases: ['제왕', '帝王', 'God King', 'the God King']
+	},
+	{
+		id: 'miruk',
+		name: 'Miruk',
+		korean: '미륵',
+		hanja: '彌勒',
+		entity: 'concept',
+		conceptKind: 'figure',
+		kingdom: 'other',
+		color: '#c4a35a',
+		title: 'The one who is supposed to come',
+		tagline: 'Maitreya — a future the living keep trying to wear.',
+		nature:
+			'The future Buddha of the Buddhist pantheon, and the figure Samhan keeps waiting on. Temples carve him pensive. The Buddha has already come; Amitabha keeps the Pure Land; Miruk is still on the road.',
+		arc: 'Miruk has not arrived. Temples carve him waiting, one leg down, the smile not yet a reign. A later king takes the name and moves his capital to match it. Long after that, the counties wait on the same coming under a different teaching. The men who borrow the name are not him. The figure is the one still on the way.',
+		aliases: ['Maitreya', '미륵', '彌勒', 'the future Buddha', 'Maitreya Buddha']
 	},
 	{
 		id: 'threegreatsins',
@@ -11923,16 +12583,252 @@ export const CONCEPTS: Person[] = [
 		hanja: '三大罪',
 		entity: 'concept',
 		conceptKind: 'idea',
+		ideaBook: 'tgk',
 		kingdom: 'silla',
-		title: 'Why the first unification left the work unfinished',
-		tagline: 'The crowns met. The hearts stayed three.',
+		title: 'The first crown’s mission, and the king still owed',
+		tagline: 'They had the work. A second unifier still has to finish it.',
 		quote: 'Lands and crowns under one roof. The people still in three countries.',
-		arc: 'The Later Three Kingdoms keeps three charges for the men Unified Silla burns incense for. They left folk outside the house: Balhae standing apart, Tamla only a loose vassal, the northern lands already gone. They opened the gate and brought Tang and Wa onto Samhan soil. They took the kingdoms by the sword, and the sword left a grudge that outlived every shrine. Crowns and lands came under one roof. Hearts did not follow. The first age waited on a king for all, 삼한왕검. This age waits on the God King, 제왕, to join the people the way those three joined the map.',
+		arc: 'Three charges, said by the Baekje Shaman in the wreck of Sabi, against the men Unified Silla burns incense for. Kim Chunchu and the two who finished the war with him had a real mission. They put the crowns in one house. The first age needed that. It was the start, and it mattered. The first sin: folk left outside the house. Balhae standing apart, Tamla only a loose vassal, the northern lands already gone. The second sin: Tang and Wa brought onto Samhan soil, and the allies stayed as owners. The third sin: unification by the sword, so the grudge outlived every shrine. Hearts stayed three. A charge is also a vacancy. The first age waited on a king for all, 삼한왕검. This age waits on the God King, 제왕, a new unifier who completes the job. Wang Geon is that king. Tamla comes into Goryeo as a country. The border moves north, onto ground the first crown had lost. The Balhae people come inside the house. No Tang fleet. No Wa ships. He does it alone. The last kings give themselves. Gyeongsun, last king of Silla, brings the seals. Kyun Hwon, king of Later Baekje, comes of his own will. Singeom holds out, and then he yields too.',
 		events: [
-			{ year: 676, label: 'One crown on the peninsula. The three charges begin their wait.' },
-			{ label: 'Spoken again in the Later Three Kingdoms, as the reason a further king is still owed.' }
+			{ year: 676, label: 'One crown on the peninsula. The mission holds. The three charges begin their wait.' },
+			{ label: 'Spoken again in the Later Three Kingdoms, as the reason a further king is still owed.' },
+			{ year: 935, label: 'Gyeongsun brings the seals. Kyun Hwon comes over of his own will.' },
+			{ year: 936, label: 'Singeom yields. No foreign army on the field.' },
+			{ year: 938, label: 'Tamla comes in. The north and the Balhae people are already inside the house.' }
 		],
 		aliases: ['Three Great Sins', 'The Three Great Sins', '삼대죄', '三大罪', 'the three charges']
+	},
+	{
+		id: 'musok',
+		avatar: '/cpt_musok.jpg',
+		crest: '/crest_musok.png',
+		name: 'Musok',
+		korean: '무속',
+		hanja: '巫俗',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 70,
+		kingdom: 'other',
+		groups: ['samhan', 'musokgods', 'musokvoices'],
+		color: '#6b3a4a',
+		title: 'The huts, beside the temples',
+		tagline: 'The norm of the first book. The Old Gods, by the end of it.',
+		quote: 'The knife stays on the wall. The temple does not own the wall.',
+		nature:
+			'The peninsula’s shamanism: mudang, knife, song, the mountain, the birth, the road west. A gut (Gŭt) works a Gȧp — a spiritual barrier between realms, always spelled Gȧp and said Gawp. It is not a peasant leftover waiting for a monk. In this century it is a religion with clients. Buddhism is the other one. They share cities. A king can fund a pagoda in the morning and send for a shaman before a gate opens. Nobody has to pick until Wonhyo, and even he does not make them pick. Deities in two bands: Hannim–Hwanung–Dangun above, and the three Class I realm keepers — Daebyul, Sobyul, Hallakgungi. Bari walked the road first; the Gukmu and Gesomun keep the crown’s mouth alive.',
+		arc: 'Bari walked the road first. Every hut after her hangs her knife, whether or not the king believes in huts. Samsin is called for a birth. Kangrim and Haewonmek are what the road looks like when a death will not close. The kingdoms do not keep this the same way. Goguryeo has one Gukmu for the crown — the state shaman — and Yeon Gesomun, who kills a court, leaves her alive. Baekje has no single state shaman. Each great clan keeps its own, and the Buyeo royals keep theirs and actually ask. Silla puts the bone ranks in the temples and leaves the yards and the mountains to the huts. Tamla tells the whole chart and lends Sabi a reader Euija treats as theatre. Wonhyo does not burn any of this. The books call his union Ilsim. The road, which had the older word, calls it Hanmaum. A mountain spirit and a Buddha are two gates of one mind. After the wars, a conquered house can keep its shaman and still hear the drum. Over that same story the huts get quieter. Nobody issues a ban. People start saying the Old Gods, and they say it sideways, the way you name a room you have stopped entering. In the next book Kyun Hwon’s house still asks. After that house, the crown does not.',
+		events: [
+			{ label: 'Bari’s return is the first rite. The huts descend from it.' },
+			{ year: 642, label: 'Yeon massacres Goguryeo’s court and spares the Gukmu.' },
+			{ year: 661, label: 'Wonhyo turns back from Tang. One Mind begins, and it includes the huts.' },
+			{ label: 'Mouths start saying the Old Gods. The huts are still standing.' },
+			{ year: 900, label: 'Kyun Hwon’s house still sends for a mudang. The state faith is already Buddhist.' }
+		],
+		aliases: ['Musok', '무속', '巫俗', 'shamanism', 'the huts', 'mudang faith', 'the Old Gods', 'Old Gods']
+	},
+	{
+		id: 'gap',
+		name: 'Gȧp',
+		korean: 'ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 55,
+		kingdom: 'other',
+		groups: ['musok'],
+		color: '#6b3a4a',
+		title: 'A spiritual barrier between realms',
+		tagline: 'Always Gȧp. Pronounced Gawp. The wall a gut tries to cross or raise.',
+		quote: 'The living and the dead do not share a road until someone cuts a Gȧp — or seals one.',
+		nature:
+			'Gȧp (ᄀᆞᆸ) is a spiritual barrier between realms. Spell it Gȧp every time — never Gap, never gap. Say it Gawp. A Gȧp is not a place on a map. It is the seal that keeps one court from bleeding into another: heaven from earth, the living world from the dead, birth from the early dead. More than one Gȧp stands at once. Gods raise the great ones. Shamans spend a gut trying to cross a Gȧp that is already there, or to erect a new one where the road is too open.',
+		arc: 'Heaven–Earth King draws the first great seal when the two suns and two moons still share one road — the Heaven–Earth Gȧp. When he retires, Daebyul and Sobyul finish the border the flower wager left half-drawn: the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul then raises two more seals on the warm side: the Human–Spirit Gȧp and the Human–Nature Gȧp. At a birth the mudang works a third kind. She tries to raise a Birth–Death Gȧp between Samsin and Gusamsin, so the life flower stays on the warm side and the early-dead road stays shut. A gut that fails leaves the house open. A gut that holds is a Gȧp the child never has to see.',
+		events: [
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp while living and dead still share one road.' },
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp after the flower wager.' },
+			{ label: 'At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin.' }
+		],
+		aliases: [
+			'Gȧp',
+			'Gap',
+			'gap',
+			'Gawp',
+			'ᄀᆞᆸ',
+			'the Gȧp',
+			'spiritual barrier',
+			'realm barrier'
+		]
+	},
+	{
+		id: 'gut',
+		name: 'Gŭt',
+		korean: '굿',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 54,
+		kingdom: 'other',
+		groups: ['musok'],
+		color: '#6b3a4a',
+		title: 'A shamanic rite that works a Gȧp',
+		tagline: 'Knife, drum, song. The mudang crosses a Gȧp — or tries to raise one.',
+		quote: 'You do not pray at a Gȧp. You cut one, or you hold one.',
+		nature:
+			'Gŭt (굿) is the shamanic ritual of the huts. Spell it Gŭt. A mudang does not only call a god into the room. During the gut she works a Gȧp: she tries to cross a barrier that already stands between realms, or to erect a new Gȧp where the living and the dead, birth and early death, are too close. The knife, the drum, and the song are tools for that crossing. Fail, and the house stays open. Hold, and a Gȧp the family cannot see is what they paid for.',
+		arc: 'Bari walked the road first; every gut after her hangs her knife. Samsin’s births and Kangrim’s fetches are what the roads look like when no mudang is holding the line. In Goguryeo the Gukmu keeps the crown’s gut. In Baekje each clan keeps its own. In Silla the yards and the mountains keep theirs while the bone ranks fund temples. A gut that only entertains is theatre. A gut that matters leaves a Gȧp standing when the drum stops.',
+		events: [
+			{ label: 'Bari’s return becomes the pattern every later gut descends from.' },
+			{ label: 'A birth gut attempts a Birth–Death Gȧp between Samsin and Gusamsin.' },
+			{ year: 642, label: 'Yeon spares the Gukmu — the crown’s mouth for the gut that holds Goguryeo’s Gȧps.' }
+		],
+		aliases: ['Gŭt', 'Gut', 'gut', '굿', 'shamanic ritual', 'mudang rite', 'the gut']
+	},
+	{
+		id: 'gap-heaven-earth',
+		avatar: '/cpt_gap_heaven_earth.jpg',
+		name: 'Heaven–Earth Gȧp',
+		korean: '천지ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 53,
+		kingdom: 'other',
+		groups: ['gaps'],
+		color: '#6b3a4a',
+		title: 'The first great seal — raised by Heaven–Earth King',
+		tagline: 'When two suns and two moons still shared one road, he cut heaven from earth.',
+		nature:
+			'The Heaven–Earth Gȧp is the barrier Heaven–Earth King raises while living spirits and people still walk the same road under two suns and two moons. Spell it Gȧp. It is the first of the named seals: heaven above, earth below, no longer one mixed court.',
+		arc: 'Before the flower wager, before Daebyul takes the dead and Sobyul the living, the retired king’s earlier work is this Gȧp. Hannim stays above it. The Three Realms arrange themselves under it. Later guts remember the cut even when they cannot name the king who made it.',
+		events: [
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp.' },
+			{ label: 'He retires. The twins inherit living and dead beneath that seal.' }
+		],
+		aliases: [
+			'Heaven–Earth Gȧp',
+			'Heaven-Earth Gap',
+			'Heaven Earth Gap',
+			'천지ᄀᆞᆸ',
+			'HEK’s Gȧp'
+		]
+	},
+	{
+		id: 'gap-over-under',
+		avatar: '/cpt_gap_over_under.jpg',
+		name: 'Overworld–Underworld Gȧp',
+		korean: '이승저승ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 52,
+		kingdom: 'other',
+		groups: ['gaps'],
+		color: '#6b3a4a',
+		title: 'The border of 이승 and 저승 — set by Daebyul and Sobyul',
+		tagline: 'After the flower wager, the brothers finish the wall between warm and cold.',
+		nature:
+			'The Overworld–Underworld Gȧp is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧp. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧp is what stops the two courts from bleeding back into one road.',
+		arc: 'Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧp between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.',
+		events: [
+			{ label: 'The flower wager splits living and dead.' },
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp.' }
+		],
+		aliases: [
+			'Overworld–Underworld Gȧp',
+			'Overworld-Underworld Gap',
+			'Living–Dead Gȧp',
+			'이승저승ᄀᆞᆸ',
+			'이승–저승 Gȧp'
+		]
+	},
+	{
+		id: 'gap-birth-death',
+		avatar: '/cpt_gap_birth_death.jpg',
+		name: 'Birth–Death Gȧp',
+		korean: '생사ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 51,
+		kingdom: 'other',
+		groups: ['gaps'],
+		color: '#6b3a4a',
+		title: 'The seal between Samsin and Gusamsin — attempted at every birth',
+		tagline: 'During the gut a shaman tries to raise it. Hold, and the life flower stays warm.',
+		nature:
+			'The Birth–Death Gȧp is the barrier a mudang tries to erect between Samsin (life and birth) and Gusamsin (the early dead). Spell it Gȧp. It is not a god’s finished wall. It is the work of a gut at a birth: keep the life flower on Samsin’s side, and keep Gusamsin’s road shut until fifteen.',
+		arc: 'Heaven–Earth King once made the sisters grow one flower each. Samsin won birth; Gusamsin kept the children who never reach fifteen. Every later birth gut is a smaller echo of that cut. The shaman drums, knives, and sings to raise a Birth–Death Gȧp for this child, this house, this night. When it holds, the grandmothers say Samsin Halmang came. When it fails, Gusamsin Halmang already has a name.',
+		events: [
+			{ label: 'Heaven–Earth King names Samsin and Gusamsin after the flower contest.' },
+			{ label: 'Birth guts attempt a Birth–Death Gȧp between them.' }
+		],
+		aliases: [
+			'Birth–Death Gȧp',
+			'Birth-Death Gap',
+			'생사ᄀᆞᆸ',
+			'Samsin–Gusamsin Gȧp'
+		]
+	},
+	{
+		id: 'gap-human-spirit',
+		avatar: '/cpt_gap_human_spirit.jpg',
+		name: 'Human–Spirit Gȧp',
+		korean: '인령ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 50,
+		kingdom: 'other',
+		groups: ['gaps'],
+		color: '#5a4a6b',
+		title: 'People from spirits — raised by Daebyul',
+		tagline: 'The dead stop walking the living road. Spell it Gȧp.',
+		nature:
+			'The Human–Spirit Gȧp is the barrier Daebyul raises so ordinary people and spirits no longer share one road. Spell it Gȧp. Before it, ghosts and neighbours could not be told apart. After it, the living yard is for the living, and the night road is for the dead.',
+		arc: 'When Sobyul cannot quiet the talking dead among the living, Daebyul comes up and finishes the cut. The Human–Spirit Gȧp is that work. Kangrim and Haewonmek fetch across it. A gut that tries to open it without leave is what a village remembers.',
+		events: [
+			{ label: 'Daebyul raises the Human–Spirit Gȧp so spirits leave the living road.' }
+		],
+		aliases: [
+			'Human–Spirit Gȧp',
+			'Human-Spirit Gap',
+			'인령ᄀᆞᆸ',
+			'People–Spirit Gȧp'
+		]
+	},
+	{
+		id: 'gap-human-nature',
+		avatar: '/cpt_gap_human_nature.jpg',
+		name: 'Human–Nature Gȧp',
+		korean: '인자연ᄀᆞᆸ',
+		entity: 'concept',
+		conceptKind: 'idea',
+		ideaFaith: 'musok',
+		ideaBook: 'kfa',
+		weight: 49,
+		kingdom: 'other',
+		groups: ['gaps'],
+		color: '#4a6b4a',
+		title: 'People from speaking nature — raised by Daebyul',
+		tagline: 'Trees, stones, and beasts fall quiet. Spell it Gȧp.',
+		nature:
+			'The Human–Nature Gȧp is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧp. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.',
+		arc: 'Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧp. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.',
+		events: [
+			{ label: 'Daebyul raises the Human–Nature Gȧp; the talking trees fall quiet.' }
+		],
+		aliases: [
+			'Human–Nature Gȧp',
+			'Human-Nature Gap',
+			'인자연ᄀᆞᆸ',
+			'People–Nature Gȧp'
+		]
 	},
 	{
 		id: 'ilsim',
@@ -11941,13 +12837,15 @@ export const CONCEPTS: Person[] = [
 		hanja: '一心',
 		entity: 'concept',
 		conceptKind: 'idea',
+		ideaFaith: 'buddhism',
+		ideaBook: 'kfa',
 		kingdom: 'silla',
 		title: 'Wonhyo’s One Mind',
 		tagline: 'One mind, two gates — the books say Ilsim, the road says Hanmaum.',
 		quote: 'When the mind arises, all kinds of phenomena arise; when the mind ceases, the cave and the skull are no different.',
 		nature:
-			'Wonhyo’s central teaching from the Awakening of Faith: a single undivided mind that opens as the Gate of True Suchness (진여문) and the Gate of Birth and Death (생멸문) — water and wave, same substance. Nirvana and samsara are not two countries. The method that rides on it is Hwajaeng (화쟁), the Harmonization of Disputes: empty and pure-consciousness schools are both right from different angles.',
-		arc: 'In this chronicle Ilsim is the postwar glue. The books keep the Chinese word. The road, which still has the older tongue, says Hanmaum — 한마음, one heart, the native name. Clan gods, mountain spirits, and war-totems are not deleted — they are waves of that one heart, so Baekje widows and Goguryeo marches can kneel under one Silla roof without admitting they were wrong about their dead. Munmu uses the street version; aristocratic temples keep the book version. Bidam died before he could preach it. Euija would have called it branding. Two centuries on, the street version has won the way a state faith wins. The huts are still standing. Almost nobody sends for them. What the roads wait for is a man. The old gods, if you ask the narrator, are still watching — drafted, then forgotten, not gone.',
+			'Buddhism’s street doctrine, not a second faith. Wonhyo’s central teaching from the Awakening of Faith: a single undivided mind that opens as the Gate of True Suchness (진여문) and the Gate of Birth and Death (생멸문) — water and wave, same substance. Nirvana and samsara are not two countries. The method that rides on it is Hwajaeng (화쟁), the Harmonization of Disputes: empty and pure-consciousness schools are both right from different angles.',
+		arc: 'In this chronicle Ilsim is the postwar glue, and it is a union, not a replacement. Musok and Buddhism have shared the peninsula the whole war. Wonhyo does not make the huts admit the temples were right. The books keep the Chinese word. The road, which still has the older tongue, says Hanmaum — 한마음, one heart, the native name. A mountain spirit and a Buddha, a clan shaman’s knife and a sutra, are two gates of that one heart. Baekje widows and Goguryeo marches can kneel under one Silla roof without admitting they were wrong about their dead. Munmu uses the street version; aristocratic temples keep the book version. Bidam died before he could preach it. Euija would have called it branding. Two centuries on, the street version has won the way a state faith wins. The huts are still standing. What the roads wait for is a man. The old gods, if you ask the narrator, are still watching — drafted, not gone.',
 		events: [
 			{ year: 661, label: 'Wonhyo’s skull-water awakening; he turns back from Tang and starts teaching One Mind in Silla.' },
 			{ year: 668, label: 'After Pyongyang, Munmu leans on Ilsim to settle conquered subjects without another holy war.' },
@@ -11973,8 +12871,151 @@ export const CONCEPTS: Person[] = [
 		]
 	},
 	{
+		id: 'buddhism',
+		avatar: '/cpt_buddhism.jpg',
+		crest: '/crest_monastic.png',
+		name: 'Buddhism',
+		korean: '불교',
+		hanja: '佛敎',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 60,
+		kingdom: 'other',
+		groups: ['cheonchuk', 'buddhistgods', 'buddhistvoices'],
+		color: '#c4a35a',
+		title: 'The new option, then the air',
+		tagline: 'A pagoda beside the huts. A state faith by the next book.',
+		quote: 'Your dead gods were never wrong. They were only unfinished.',
+		nature:
+			'The sutra faith. In the King for All it is already in the cities, and it is the progressive choice: the one a court can fund and a young man can join. Musok is still what the yards do. By the God King the sutra is the religion of the state. Key Names: the Buddha, Amitabha, and Miruk the future one. Ilsim is this faith’s street doctrine. Wonhyo teaches it. It is not a rival religion. Buphung opens the door; Bidam dies with the beads; Munmu sends the drum down the conquered roads.',
+		arc: 'Kings raise pagodas in the morning and send for a shaman before a gate opens. That arrangement holds for most of the first book. Wonhyo is the one who takes the teaching out of the monastery. He calls it Ilsim. The road calls it Hanmaum. A mountain spirit and a Buddha are two gates of one mind, so a conquered house can keep its knife and still hear the drum. Two centuries on, that street version is the air. Temples are funded. People wait on Miruk. Kingmaker takes the sutra off the seal and sets the classics there. The pagodas stay up. The seal has moved.',
+		events: [
+			{ label: 'Present beside the huts. The new option, while Musok is still the norm.' },
+			{ year: 661, label: 'Wonhyo turns back from Tang and starts teaching One Mind.' },
+			{ year: 668, label: 'After the wars, Munmu sends the drum down the conquered roads.' },
+			{ label: 'In the God King’s century it is the state religion. Mudang huts are still up.' },
+			{ label: 'Kingmaker takes it off the seal. Confucianism is the state faith after that.' }
+		],
+		aliases: ['Buddhism', '불교', '佛敎']
+	},
+	{
+		id: 'daoism',
+		avatar: '/cpt_daoism.jpg',
+		crest: '/crest_daoism.png',
+		name: 'Daoism',
+		korean: '도교',
+		hanja: '道敎',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 50,
+		kingdom: 'other',
+		groups: ['hwa', 'daoistgods', 'daoistvoices'],
+		color: '#8a8a94',
+		title: 'The Way Yeon tried to import',
+		tagline: 'A Tang shelf. Yeon brings it against the monks. It does not hold.',
+		quote: 'Starve the houses of prestige. The Way does not open Pyongyang.',
+		nature:
+			'Tang Daoism as a court tool: alchemy, the Way, the yin-yang plate, a faith you can put on a shelf beside the sutra. Deities in two bands: the Three Pure Ones — Primordial Lord, Treasure Lord, Way Lord — and beneath them the Jade Emperor’s desk. On the peninsula it is never the yard’s religion. Musok already owns the mountain. Buddhism already owns the city. Gesomun is the man who tries the import.',
+		arc: 'Yeon Gesomun, after the banquet, tries to starve Goguryeo’s monk houses of prestige by bringing Tang Daoism into the capital. The policy is a fight with the temples, not a conversion of the marches. The Gukmu stays. The huts stay. When the brothers tear the kingdom, a monk opens what no army had opened, and the Way he imported does nothing to stop it. Later courts still know the plate. Nobody on this soil makes it the seal.',
+		events: [
+			{ year: 642, label: 'Yeon takes the capital and starts favouring Tang Daoism against the monk houses.' },
+			{ label: 'The policy fails to prevent a monk from opening Pyongyang.' },
+			{ label: 'The plate stays a Tang shelf. Musok and Buddhism keep the ground.' }
+		],
+		aliases: ['Daoism', 'Taoism', '도교', '道敎', 'the Way', 'Tang Daoism']
+	},
+	{
+		id: 'confucianism',
+		avatar: '/cpt_confucianism.jpg',
+		crest: '/crest_confucianism.png',
+		name: 'Confucianism',
+		korean: '유교',
+		hanja: '儒敎',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 40,
+		kingdom: 'other',
+		groups: ['hwa', 'confucianvoices'],
+		color: '#c9a06a',
+		title: 'The seal after the sutra',
+		tagline: 'Kingmaker puts it on the state. Breaking watches it crack.',
+		nature:
+			'The classics as a state faith — no pantheon of its own. In the early books it is how certain men live. Yushin stands in a yard and calls it duty. The crown is still praying somewhere else.',
+		arc: 'Kingmaker makes the swap official. State Buddhism comes off the seal. Confucianism goes on. The examinations, the rites, the way a house is ranked: that is the religion of the state now. Breaking inherits the seal and finds it cracking. In those same years Christianity starts to be heard, and the Confucian state still punishes the hearing.',
+		events: [
+			{ label: 'Kingmaker. State Buddhism is officially replaced by Confucianism.' },
+			{ label: 'Breaking. The Confucian state is still the state, and it is failing.' }
+		],
+		aliases: ['Confucianism', '유교', '儒敎', 'state Confucianism']
+	},
+	{
+		id: 'chundo',
+		avatar: '/cpt_chundo.jpg',
+		crest: '/crest_chundo.png',
+		name: 'Chundo',
+		korean: '천도',
+		hanja: '天道',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 35,
+		kingdom: 'other',
+		groups: ['samhan', 'chundovoices'],
+		color: '#6a8a4a',
+		title: 'Eastern Learning, then the Way of Heaven',
+		tagline: 'A dead teacher’s name in the counties. Cheondogyo after the split.',
+		quote: 'Man is Heaven. The magistrate is not.',
+		nature:
+			'The peninsula’s own late faith. It starts as Donghak — Eastern Learning — against the West and against a magistrate who will not clear a teacher’s name. Choe Je-u receives it; Jeon Bong-jun rises on his name. It is not a party platform. It is a county religion with a rising attached. After the war the teaching splits: one remnant asks for the annexation; the other takes the name Cheondogyo in 1905 and waits for a later book.',
+		arc: 'Choe Je-u is executed in 1864. Thirty winters later his followers petition to clear him, and the same spring Jeon Bong-jun rises at Gobu. The first march takes Jeonju and accepts a truce. China comes for the peasants. Japan comes for China. The second rising breaks at Ugeumchi. Jeon dies in 1895. The teaching does not. In 1905 the half that will not side with Japan takes the name Cheondogyo — the Way of Heaven. March First is not Breaking’s business. That half waits for the next book.',
+		events: [
+			{ year: 1860, label: 'Choe Je-u receives the teaching. The counties will call it Donghak.' },
+			{ year: 1864, label: 'Choe is executed. His name becomes the crime.' },
+			{ year: 1894, label: 'Jeon Bong-jun rises at Gobu. Jeonju falls, then the truce, then Ugeumchi.' },
+			{ year: 1905, label: 'The other half takes the name Cheondogyo. March First waits.' }
+		],
+		aliases: [
+			'Chundo',
+			'Cheondo',
+			'Cheondogyo',
+			'천도',
+			'천도교',
+			'天道',
+			'天道敎',
+			'Donghak',
+			'동학',
+			'東學',
+			'Eastern Learning',
+			'the Way of Heaven'
+		]
+	},
+	{
+		id: 'christianity',
+		avatar: '/cpt_christianity.jpg',
+		crest: '/crest_christianity.png',
+		name: 'Christianity',
+		korean: '기독교',
+		hanja: '基督敎',
+		entity: 'concept',
+		conceptKind: 'belief',
+		weight: 30,
+		kingdom: 'other',
+		groups: ['bullim', 'christiangods', 'christianvoices'],
+		color: '#d8b24a',
+		title: 'The faith under a cracking state',
+		tagline: 'Heard, and punished, while the classics still hold the seal. A Quaker is the man of the last book.',
+		nature:
+			'A late arrival. The three kingdoms, the God King, and the seal Kingmaker sets do not have it. It comes in Breaking, while state Confucianism is already failing, and the state still treats the new faith as a crime. The Trinity — God, Holy Spirit, Jesus Christ — is the pantheon. Ham Seok-heon is the Samhan mouth Seed keeps.',
+		arc: 'Breaking is the first book in which Christian mouths are part of the weather. They are few. They are punished. The Confucian seal is still on the paper, and the paper is tearing. The book after that belongs to one of them. Ham Seok-heon spends his youth with a Bible that does not require a building. In 1962 he meets the Friends. He calls himself a Quaker. Seed is his life. The seed’s voice is a Christian voice, spoken from a desk, with no pulpit and no seal.',
+		events: [
+			{ label: 'Breaking. Christianity appears. The cracking Confucian state persecutes it.' },
+			{ year: 1962, label: 'Ham Seok-heon meets the Friends. He will call himself a Quaker.' },
+			{ year: 1970, label: 'He founds the seed’s voice. The man of Seed is a Quaker Christian.' }
+		],
+		aliases: ['Christianity', '기독교', '基督敎', 'Quaker', '퀘이커']
+	},
+	{
 		id: 'greatheroes',
-		avatar: '/cpt_greatheroes.jpg',
+		avatar: '/cpt_greatheroes_relief.jpg',
 		historical: true,
 		name: 'The Great Heroes of Goguryeo',
 		korean: '고구려 영웅',
@@ -11995,11 +13036,11 @@ export const CONCEPTS: Person[] = [
 		name: 'The Crow Blades',
 		korean: '오도',
 		hanja: '烏刀',
-		entity: 'concept',
+		entity: 'group',
 		kingdom: 'goguryeo',
 		title: 'Four cardinal blades and the Grand Commander Blade',
-		tagline: 'A set of named Goguryeo swords — never one weapon.',
-		arc: 'Not an item. Four directional 대가 each carry a crow-stamped blade — Southern, Northern, Eastern, Western — and the Grand Commander (막리지) carries the office blade, the 막리지검. Yeon Gesomun walks into the banquet of 642 with the Eastern Crow Blade already on his hip. He takes the other three crows and the Grand Commander Blade; he straps five named swords, not a kit called the Five Blades. Later mouths that still say 오검 mean this set.',
+		tagline: 'Named Goguryeo swords — objects on the Objects shelf, not an idea.',
+		arc: 'Four directional 대가 each carry a crow-stamped blade — Southern, Northern, Eastern, Western — and the Grand Commander (막리지) carries the office blade, the 막리지검. Yeon Gesomun walks into the banquet of 642 with the Eastern Crow Blade already on his hip. He takes the other three crows and the Grand Commander Blade; he straps five named swords. The wiki keeps each blade as a sword. This group is only the set.',
 		events: [{ year: 642, label: 'The four taken blades join the Eastern Crow Blade on Gesomun’s spine.' }],
 		aliases: [
 			'Crow Blades',
@@ -12460,6 +13501,7 @@ export const CONCEPTS: Person[] = [
 		korean: '집사부',
 		hanja: '執事部',
 		entity: 'organization',
+		crest: '/crest_jipsabu.png',
 		kingdom: 'silla',
 		title: 'Chunchu’s instrument of direct rule',
 		tagline: 'Never Enough — the West’s three departments and six ministries, copied and exceeded: fourteen Silla ministries under one 중시.',
@@ -12510,6 +13552,7 @@ export const CONCEPTS: Person[] = [
 		korean: '귀자',
 		hanja: '鬼子',
 		entity: 'organization',
+		crest: '/crest_gwija.png',
 		kingdom: 'silla',
 		title: 'The orphans of the purge, under the west wall',
 		tagline: 'Forty masks in a storehouse below Surabol, waiting for Jinji’s son to be king.',
@@ -12546,6 +13589,7 @@ export const CONCEPTS: Person[] = [
 		korean: '백제부흥군',
 		hanja: '百濟復興軍',
 		entity: 'organization',
+		crest: '/flag_baekje_restoration.png',
 		kingdom: 'baekje',
 		title: 'The army that tried to un-fall Baekje',
 		tagline: 'Pungjang’s banner over Juryu — five founding captains: Boksin, Dochim, Sangji, Sangya, and the crown Pung fetched from the East.',
@@ -12570,8 +13614,31 @@ export const CONCEPTS: Person[] = [
 			'Restoration Army',
 			'백제부흥군',
 			'BRA',
-			'Pungjang’s army'
+			'Pungjang’s army',
+			'Baekje rebels'
 		]
+	},
+	{
+		id: 'goryeolegion',
+		name: 'Goryeo Royal Legion',
+		korean: '고려 왕실군',
+		hanja: '高麗王室軍',
+		entity: 'organization',
+		kingdom: 'goguryeo',
+		title: 'The revival that would not be a district',
+		tagline: 'Ansung, Gum Mojam, and Go Yunmu — a Goguryeo that kept a king after Pyongyang.',
+		arc: 'After Pyongyang, Gum Mojam kills the Tang clerks, finds Ansung mending nets on Saya Island, and crowns him. Go Yunmu is the captain who crosses the Amnok with Silla that same spring. Ansung later kills Mojam and takes the living households south. The legion is the name this host keeps.',
+		events: [
+			{ year: 668, label: 'Mojam gathers survivors and moves south of the Pae.' },
+			{ year: 670, label: 'Ansung is crowned. Go Yunmu crosses the Amnok with Seol Oyu.' },
+			{ year: 670, label: 'Ansung has Mojam killed and leads the households into Silla.' }
+		],
+		orgChart: [
+			{ id: 'ansung', role: 'King', reportsTo: null },
+			{ id: 'mojam', role: 'General · crowns the king', reportsTo: 'ansung' },
+			{ id: 'goyunmu', role: 'Captain · the Amnok raid', reportsTo: 'ansung' }
+		],
+		aliases: ['Goryeo Royal Legion', '고려 왕실군', 'Goguryeo rebels', '고구려 부흥군']
 	},
 	{
 		id: 'tangcourt',
@@ -12606,12 +13673,13 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'tang',
 		title: 'Expeditionary command against Samhan',
 		tagline: 'The emperor’s eastward stack — Imperial Armada on the water, Imperial Army on the road.',
-		arc: 'Not a standing ministry — the campaign stack Chang’an sends east. The Imperial Armada is the tower-ships with plain deep-red sails; the Imperial Army is the steel the emperor puts on those decks and on the Liao road. Su Dingfang at the Bek river, Xue Rengui inheriting the White Tiger title, Li Shiji’s earlier Liao roads. The court drafts; this command executes.',
+		arc: 'Not a standing ministry — the campaign stack Chang’an sends east. The Imperial Armada is the tower-ships with plain deep-red sails; the Imperial Army is the steel the emperor puts on those decks and on the Liao road. The Red Fowl lands the host at Final Ford in 660 and fails in the snow outside Pyongyang. The Black Tortoise holds the White River with a hundred and seventy ships. The Blue Dragon takes the last capital. The court drafts; this command executes.',
 		orgChart: [
 			{ id: 'gaozong', role: 'Emperor', reportsTo: null },
-			{ id: 'sudingfang', role: 'Baek-river commander', reportsTo: 'gaozong' },
-			{ id: 'xuerengui', role: 'Eastern blade', reportsTo: 'gaozong' },
-			{ id: 'lishiji', role: 'Liao campaign general', reportsTo: 'gaozong' }
+			{ id: 'sudingfang', role: 'Red Fowl · Final Ford, 660', reportsTo: 'gaozong' },
+			{ id: 'liurengui', role: 'Black Tortoise · White River, 663', reportsTo: 'gaozong' },
+			{ id: 'xuerengui', role: 'White Tiger II · Pyongyang, 668', reportsTo: 'gaozong' },
+			{ id: 'lishiji', role: 'Blue Dragon · Pyongyang, 668', reportsTo: 'gaozong' }
 		],
 		aliases: ['Tang Eastern Expedition', 'Eastern Expedition', '당 동정군', 'Tang expedition']
 	},
@@ -12627,7 +13695,7 @@ export const CONCEPTS: Person[] = [
 		tagline: 'Plain deep-red sails, no emblem — a city wall on the water.',
 		ideology: 'Imperial naval projection',
 		ideologyNote: 'The West does not introduce itself. It arrives as a wall of timber and vermilion cloth.',
-		arc: 'The emperor’s fleet: Tang louchuan tower-ships about thirty-five metres, three-storey deck castles, completely plain deep-red battened sails. Su Dingfang brings them up the Bek; Liu Rengui keeps the coast. Sister warships follow at twenty-four metres. Not a ministry — the sea half of the Eastern Expedition, commanded from Chang’an.',
+		arc: 'The emperor’s fleet: Tang louchuan tower-ships about thirty-five metres, three-storey deck castles, completely plain deep-red battened sails. The Red Fowl brings them into Final Ford in 660. The Black Tortoise closes the White River with a hundred and seventy of them in 663. Sister warships follow at twenty-four metres. Not a ministry — the sea half of the Eastern Expedition, commanded from Chang’an.',
 		events: [
 			{ year: 645, label: 'Taizong’s ships fail to finish Goguryeo.' },
 			{ year: 660, label: 'Su Dingfang’s armada takes the Bek and Sabi.' },
@@ -12753,7 +13821,7 @@ export const CONCEPTS: Person[] = [
 		quote: 'West far enough, and even the living world ends.',
 		nature:
 			'Not a map of nations but of jurisdiction. Above: Hannim (Class S) — Creator, Lord, King of Kings, the Big Man Upstairs. Class I gods each keep one of the Three Realms. Legacy id `four_divisions` kept for wiki links; preferred name is Three Realms / 삼계.',
-		arc: 'The chronicle’s cosmology — Three Realms (삼계) — told first on Tamla when Yuri Dora names the structure for Gyebek:\n\nAbove: Hannim / 한님 (Class S) — Creator; keeps 하늘나라 as his own court, not a peer realm. Mandate descends Hwanung → Dangun into the mortal domain.\n\n1. 이승 — Land of the Living, ruled by Sobyul / 소별왕 (Class I). Retinue: Ibiga (sky), Haemosu (sun), Samsin (life). Yuhwa keeps the moon after death.\n2. 저승 — Land of the Dead, ruled by Daebyul / 대별왕 (Class I). Within: Yumla’s judgment court; Bari walks the road; Gusamsin keeps the children who never reach fifteen. Those three are the quiet mirror of Haemosu, Ibiga and Samsin. Kangrim and Haewonmek fetch. Before the bench, Taripa tears the dead’s clothes and Hyuniong weighs them.\n3. 서천꽃밭 — Western Flower Field, kept by Hallakgungi (할락궁이, Class I). Resurrection and ruin in the same rows.\n\nHeaven’s Court is not a fourth realm — it is Hannim’s seat above 삼계. Tamla tells the whole chart. The peninsula keeps the names it uses: Samsin at a birth, Kangrim and Haewonmek on a road, Yumla when a death will not close, Bari in every shaman hut. Each kingdom also keeps its own first king — Jumong’s bow in Goguryeo, Onjo’s crossing in Baekje, Hyukgose’s light in Silla, Suro’s pier in Gaya. Tamla stays carefree about the Great War partly because it knows how much larger the world is than Samhan’s maps.',
+		arc: 'The chronicle’s cosmology — Three Realms (삼계) — told first on Tamla when Yuri Dora names the structure for Gyebek:\n\nAbove: Hannim / 한님 (Class S) — Creator; keeps 하늘나라 as his own court, not a peer realm. Mandate descends Hwanung → Dangun into the mortal domain.\n\n1. 이승 — Land of the Living, ruled by Sobyul / 소별왕 (Class I). Retinue: Ibiga (sky), Haemosu (sun), Samsin (life). Yuhwa keeps the moon after death.\n2. 저승 — Land of the Dead, ruled by Daebyul / 대별왕 (Class I). Within: Yumla’s judgment court; Bari walks the road; Gusamsin keeps the children who never reach fifteen. Those three are the quiet mirror of Haemosu, Ibiga and Samsin. Kangrim and Haewonmek fetch. Before the bench, Taripa tears the dead’s clothes and Hyuniong weighs them.\n3. 서천꽃밭 — Western Flower Field, kept by Hallakgungi (할락궁이, Class I). Resurrection and ruin in the same rows.\n\nHeaven’s Court is not a fourth realm — it is Hannim’s seat above 삼계. Tamla tells the whole chart. The peninsula keeps the names it uses: Samsin at a birth, Kangrim and Haewonmek on a road, Yumla when a death will not close, Bari in every shaman hut. Each kingdom also keeps its own first king — Jumong’s bow in Goguryeo, Onjo’s crossing in Baekje, Hyukgose’s light in Silla, Suro’s pier in Gaya. Tamla stays carefree about the Great War partly because it knows how much larger the world is than Samhan’s maps. What mortals practice under all of that is two religions at once: musok in the huts, Buddhism in the temples, until Wonhyo calls both Hanmaum.',
 		events: [
 			{ label: 'Heaven–Earth King retires; Daebyul and Sobyul inherit living and dead under Hannim.' },
 			{ label: 'Yuri Dora first names 삼계 for Gyebek after the flower-wager myth.' },
@@ -12919,6 +13987,7 @@ export const GROUPS: Person[] = [
 		title: 'Sisters of the steam cavern',
 		tagline: 'Narim, Golhwa, and Hyullé — three goddesses of the cavern lake who keep only Kims.',
 		arc: 'Eldest, youngest, and the quiet one between: the three sisters of the steam cavern beyond Surabol. They loved Kim Seohyun first — surname and steam, same sound — and every Kim who finds the lake after him is heirloom.',
+		stills: ['/pantheon-cavern-wash.jpg'],
 		aliases: ['Three Cavern Goddesses', 'The Three Cavern Goddesses', '삼성여신']
 	},
 	{
@@ -12978,6 +14047,39 @@ export const GROUPS: Person[] = [
 		aliases: ['Three Sacred Bones', 'The Three Sacred Bones', '성골삼녀']
 	},
 	{
+		id: 'pantheon',
+		avatar: '/pantheon-cloud-throne.jpg',
+		name: 'The Pantheon',
+		korean: '천신들',
+		hanja: '天神',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Heaven’s court, ranked',
+		tagline: 'Hannim above. Three realms beneath him. The sun stops once.',
+		arc: 'A later hall hangs them the way Greece hung Olympus and the Slavs hung Perun: one picture, every office visible. Hannim sits above the Three Realms. Sobyul keeps the warm side, Daebyul the minutes of the dead, Hallakgungi the western flowers. Heaven–Earth King once held all three desks and retired. Under the living court, Haemosu drives the sun’s chariot and still carries the bow. The painting is the hierarchy. The gods would not sit for it.',
+		stills: [
+			'/pantheon-cloud-throne.jpg',
+			'/pantheon-cloud-storm.jpg',
+			'/pantheon-cloud-chariot.jpg',
+			'/pantheon-cloud-ring.jpg',
+			'/pantheon-hek-court.jpg',
+			'/pantheon-wash-court.jpg',
+			'/pantheon-wash-frieze.jpg',
+			'/pantheon-wash-realms.jpg',
+			'/pantheon-wash-life.jpg',
+			'/pantheon-wash-kings.jpg',
+			'/pantheon-paint-cloud.jpg',
+			'/pantheon-paint-hero.jpg',
+			'/pantheon-paint-ride.jpg',
+			'/pantheon-paint-void.jpg',
+			'/pantheon-cloud.jpg',
+			'/pantheon-hero.jpg',
+			'/pantheon-ride.jpg',
+			'/pantheon-tenebris.jpg'
+		],
+		aliases: ['The Pantheon', 'Pantheon', '천신들', '天神', 'the gods']
+	},
+	{
 		id: 'realmgods',
 		avatar: '/grp_realmgods.jpg',
 		name: 'The Three Realm Gods',
@@ -12990,7 +14092,130 @@ export const GROUPS: Person[] = [
 		aliases: ['Three Realm Gods', 'The Three Realm Gods', '삼계제신']
 	},
 	{
+		id: 'musokgods',
+		name: 'Musok Gods',
+		korean: '무속 신들',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Two bands under the huts',
+		tagline: 'Hannim, Hwanung, Dangun — then Daebyul, Sobyul, Hallakgungi.',
+		arc: 'Musok’s key Names in the order the huts keep them. First the founding descent: Hannim above, Hwanung sent down, Dangun the demigod king. Then the three Class I realm keepers who split 삼계 under that heaven. Bari’s knife hangs for all of them.',
+		aliases: ['Musok Gods', '무속 신들', 'the Old Gods’ roster']
+	},
+	{
+		id: 'gaps',
+		name: 'The Gȧps',
+		korean: 'ᄀᆞᆸ들',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Named barriers between realms',
+		tagline: 'Heaven–Earth · Over–Under · Birth–Death · Human–Spirit · Human–Nature. Always Gȧp, said Gawp.',
+		arc: 'A list of the chronicle’s named Gȧps. Heaven–Earth King raises the Heaven–Earth Gȧp. Daebyul and Sobyul set the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul alone raises the Human–Spirit Gȧp and the Human–Nature Gȧp so people, spirits, and speaking wilderness no longer share one road. At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin. A gut is how a mudang crosses or erects one. Spell every seal Gȧp.',
+		aliases: ['The Gȧps', 'The Gaps', 'Gȧps', 'Gaps', 'ᄀᆞᆸ들', 'named Gȧps']
+	},
+	{
+		id: 'buddhistgods',
+		name: 'Buddhist Gods',
+		korean: '불교 존상',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Buddha, Amitabha, Miruk',
+		tagline: 'The one who came, the Pure Land Name, and the one still on the way.',
+		arc: 'Buddhism’s three key Names on the Samhan shelf. The Buddha has already taught. Amitabha keeps the western Pure Land. Miruk — Maitreya — is the figure the living keep trying to wear.',
+		aliases: ['Buddhist Gods', '불교 존상', 'Buddhist pantheon']
+	},
+	{
+		id: 'daoistgods',
+		name: 'Daoist Gods',
+		korean: '도교 신들',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Three Pure Ones, then the Jade Emperor',
+		tagline: 'Primordial, Treasure, Way — and the desk beneath them.',
+		arc: 'The Tang shelf Yeon imports. First the Three Pure Ones: Primordial Lord, Treasure Lord, Way Lord. Beneath them the Jade Emperor runs heaven’s paperwork. Samhan never makes the shelf the yard’s religion.',
+		aliases: ['Daoist Gods', '도교 신들', 'Three Pure Ones', '삼청']
+	},
+	{
+		id: 'christiangods',
+		name: 'The Trinity',
+		korean: '삼위일체',
+		hanja: '三位一體',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Father, Spirit, Son',
+		tagline: 'God, Holy Spirit, Jesus Christ — Class S together.',
+		arc: 'Christianity’s pantheon is one Name in three persons. Breaking hears them late. Hannim of the Samhan chart is not this Trinity under another label — only a rhyme the chronicle allows.',
+		aliases: ['The Trinity', 'Trinity', '삼위일체', '三位一體', 'Christian Gods']
+	},
+	{
+		id: 'musokvoices',
+		name: 'Musok Voices',
+		korean: '무속의 입',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'The mouths that keep the huts',
+		tagline: 'Bari, the Gukmu, Gesomun — knife, crown mouth, and the man who would not cut her.',
+		arc: 'Bari walks the road first. Goguryeo’s Gukmu is the crown’s only shaman. Yeon Gesomun butchers a court and leaves her alive, then prays at Jumong’s cavern — musok’s fiercest political client.',
+		aliases: ['Musok Voices', '무속의 입', 'Musok proponents']
+	},
+	{
+		id: 'buddhistvoices',
+		name: 'Buddhist Voices',
+		korean: '불교의 입',
+		entity: 'group',
+		kingdom: 'silla',
+		title: 'The mouths that open the sutra',
+		tagline: 'Buphung to Munmu — kings, beads, and One Mind.',
+		arc: 'Buphung opens the door. Jinheung builds on it. Bidam dies with the beads still on his wrist. Wonhyo takes the teaching into the street; Uisang keeps the rank. Munmu sends the drum down the conquered roads.',
+		aliases: ['Buddhist Voices', '불교의 입', 'Buddhist proponents']
+	},
+	{
+		id: 'daoistvoices',
+		name: 'Daoist Voices',
+		korean: '도교의 입',
+		entity: 'group',
+		kingdom: 'goguryeo',
+		title: 'The mouth that imported the shelf',
+		tagline: 'Gesomun — Tang Daoism against the monk houses.',
+		arc: 'One Samhan name owns the import. Yeon Gesomun brings the Tang shelf into Pyongyang to starve the temples of prestige. The Gukmu stays. The Way does not hold.',
+		aliases: ['Daoist Voices', '도교의 입', 'Daoist proponents']
+	},
+	{
+		id: 'confucianvoices',
+		name: 'Confucian Voices',
+		korean: '유교의 입',
+		entity: 'group',
+		kingdom: 'silla',
+		title: 'Duty before the seal',
+		tagline: 'Yushin — rites, rank, the queen’s arithmetic.',
+		arc: 'No pantheon. The classics live in how a man stands. Kim Yushin is the Samhan face: Confucian duty in a yard, not a lotus seat. Kingmaker will later put that shelf on the state seal.',
+		aliases: ['Confucian Voices', '유교의 입', 'Confucian proponents']
+	},
+	{
+		id: 'chundovoices',
+		name: 'Chundo Voices',
+		korean: '천도의 입',
+		entity: 'group',
+		kingdom: 'joseon',
+		title: 'Teacher and rising',
+		tagline: 'Choe Je-u, Jeon Bong-jun — the name and the spring.',
+		arc: 'Choe Je-u receives Eastern Learning and dies for it. Jeon Bong-jun rises on that name at Gobu. Cheondogyo keeps the half that will not ask for the annexation.',
+		aliases: ['Chundo Voices', '천도의 입', 'Donghak Voices', 'Chundo proponents']
+	},
+	{
+		id: 'christianvoices',
+		name: 'Christian Voices',
+		korean: '기독교의 입',
+		entity: 'group',
+		kingdom: 'joseon',
+		title: 'The Quaker desk',
+		tagline: 'Ham Seok-heon — Seed’s man.',
+		arc: 'Breaking punishes Christian mouths. Seed keeps one: Ham Seok-heon, who meets the Friends and speaks from a desk with no pulpit and no seal.',
+		aliases: ['Christian Voices', '기독교의 입', 'Christian proponents']
+	},
+	{
 		id: 'newrealmgods',
+		avatar: '/grp_newrealmgods.jpg',
 		name: 'The Three New Realm Gods',
 		korean: '신삼계제신',
 		entity: 'group',
@@ -13003,14 +14228,14 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'threeunifiers',
-		avatar: '/grp_threeunifiers.jpg',
+		avatar: '/grp_threeunifiers_busts.jpg',
 		historical: true,
 		name: 'The Three Great Unifiers',
 		korean: '삼국통일의 세 사람',
 		entity: 'group',
 		kingdom: 'silla',
 		title: 'The three Unified Silla burns incense for',
-		tagline: 'Munmu, Muyeol, and Yushin — full bodies in the stone, and still short of the hearts.',
+		tagline: 'Munmu, Muyeol, and Yushin — three gold busts, and still short of the hearts.',
 		arc: 'After the wars, Silla keeps three shrines. King Munmu, King Muyeol, Kim Yushin. The incense is the conversation. Nobody asks them anything. Kyun Hwon will spit when the three names are said, and call them traitors. His son will answer with a different three. A later age will count three sins against them, and keep a chair empty for the God King.',
 		aliases: [
 			'Three Great Unifiers',
@@ -13018,6 +14243,28 @@ export const GROUPS: Person[] = [
 			'삼국통일의 세 사람',
 			'the three unifiers'
 		]
+	},
+	{
+		id: 'sixworthies',
+		avatar: '/sixworthies-shadow.jpg',
+		name: 'The Six Worthies',
+		korean: '육걸',
+		hanja: '六傑',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'The six a later hall would hang',
+		tagline: 'Chunchu, Yushin, Bupmin. Euija, Gyebek. Gesomun. Three kingdoms, one argument.',
+		arc: 'A later age likes its heroes in a row. This one will not sit still for it. Silla sends three: the man who talks a country into being, the marshal who counts, and the boy who wants the crown for everyone. Baekje sends the king who tells the truth as a joke, and the captain who holds his sword backwards. Goguryeo sends Gesomun, who looks down because that is where the rest of them are. Europe kept nine and called the set a virtue. These six are the war, hung on one wall. They would hate the wall.',
+		stills: [
+			'/sixworthies-mass.jpg',
+			'/sixworthies-under.jpg',
+			'/sixworthies-slit.jpg',
+			'/grp_sixworthies.jpg',
+			'/sixworthies-silla.jpg',
+			'/sixworthies-rest.jpg',
+			'/sixworthies-blades.jpg'
+		],
+		aliases: ['Six Worthies', 'The Six Worthies', '육걸', '六傑']
 	},
 	{
 		id: 'threegreatgods',
@@ -13042,6 +14289,7 @@ export const GROUPS: Person[] = [
 		title: 'Sobyul’s retinue in the land of the living',
 		tagline: 'Haemosu, Ibiga, Samsin — sun, sky, and life: the three gods who tend 이승.',
 		arc: 'The living world runs on three offices under Sobyul: Haemosu drives the sun, Ibiga keeps the sky, and Samsin hands out life itself. Where the reapers close doors, these three keep opening them.',
+		stills: ['/pantheon-life-yard.jpg'],
 		aliases: ['Life Gods', 'The Life Gods', '이승삼신']
 	},
 	{
@@ -13054,6 +14302,7 @@ export const GROUPS: Person[] = [
 		title: 'Daebyul’s quiet court inside the land of the dead',
 		tagline: 'Yumla, Bari, and Gusamsin — judge, guide, and the children: the dead side’s answer to the life three.',
 		arc: 'Under Daebyul, three offices and none of the noise. Yumla keeps the minutes. Bari walks the road and is the first shaman. Gusamsin keeps the children who never reach fifteen. They are the mirror of Haemosu, Ibiga, and Samsin, and they do not join the red rail.',
+		stills: ['/pantheon-death-court.jpg'],
 		aliases: ['Death Gods', 'The Death Gods', '저승삼신']
 	},
 	{
@@ -13078,6 +14327,7 @@ export const GROUPS: Person[] = [
 		title: 'Heaven–Earth King’s storm line',
 		tagline: 'Byurak, Bungé, Pung-Woo, and Hwaduk — thunder, lightning, wind-rain, and flame.',
 		arc: 'Once told as four folk heroes of the heavenly assault. The chronicle keeps them as the Four Furies: the storm line Heaven–Earth King brings down on Sumyung Jangja — thunder and lightning first, then wind-rain on the beasts, then a fire that will not stop at the gate.',
+		stills: ['/pantheon-cloud-storm.jpg', '/pantheon-hek-furies.jpg'],
 		aliases: [
 			'Four Furies',
 			'The Four Furies',
@@ -13111,6 +14361,26 @@ export const GROUPS: Person[] = [
 		tagline: 'Yung, Tae, Hyo, Yun, Pung — five princes of fifty-odd, and the feud that finished a kingdom.',
 		arc: 'Euija fathered dozens; the chronicle needs five. Yung the demoted eldest, Tae the self-crowned, Hyo the chosen, Yun the quiet one, Pung the restoration king. Their rivalry outlives the court that made it — finished at the White River, brother opposite brother.',
 		aliases: ['Five Princes of Baekje', 'The Five Princes of Baekje', '백제오자']
+	},
+	{
+		id: 'kyunprinces',
+		avatar: '/grp_kyunprinces.jpg',
+		name: 'The Five Princes of Later Baekje',
+		korean: '후백제 오자',
+		hanja: '後百濟五子',
+		entity: 'group',
+		kingdom: 'laterbaekje',
+		title: 'Kyun Hwon’s five sons',
+		tagline: 'Singum, Yang\'gum, Yong\'gum, Gumgang, Nung\'ye — five swords, one gate.',
+		arc: 'Kyun Hwon’s sons, in the order the house counts them. Singum the eldest bars the gate. Yang\'gum holds Gangju. Yong\'gum holds Muju. Gumgang is the tall one the father means to leave the kingdom to, and his brothers kill him for it. Nung\'ye, the youngest, walks out of the temple with the old king. Their sister Aebok walks with the youngest. She is not one of the five.',
+		aliases: [
+			'Five Princes of Later Baekje',
+			'The Five Princes of Later Baekje',
+			'Kyun princes',
+			'the Kyun princes',
+			'후백제 오자',
+			'後百濟五子'
+		]
 	},
 	{
 		id: 'fivecommanders',
@@ -13362,6 +14632,82 @@ export const GROUPS: Person[] = [
 		aliases: ['The Defectors', 'Defectors', '귀순자들']
 	},
 	{
+		id: 'westerncourt',
+		avatar: '/grp_westerncourt.jpg',
+		name: 'The Western Court',
+		korean: '서국 조정',
+		hanja: '西國朝廷',
+		entity: 'group',
+		kingdom: 'tang',
+		title: 'Three seats at Chang’an when Chunchu visits',
+		tagline: 'Taizong at the centre. Li Zhi on his left. Wu Zetian on his right.',
+		quote: 'Sit where the silk is.',
+		arc: 'The room Chunchu walks into in Chang’an. The Second Emperor holds the centre. Crown Prince Li Zhi sits on his left, still learning the height of the dais. Wu Zetian sits on his right, already finishing sentences the room has not heard. Three faces, one visit — the West as Silla first learns to read it.',
+		stills: ['/grp_westerncourt.jpg'],
+		events: [{ year: 648, label: 'Chunchu is received at the Western Court.' }],
+		aliases: [
+			'Western Court',
+			'The Western Court',
+			'서국 조정',
+			'西國朝廷',
+			'Tang court',
+			'the Tang court'
+		]
+	},
+	{
+		id: 'easterncourt',
+		avatar: '/grp_easterncourt.jpg',
+		name: 'The Eastern Court',
+		korean: '동국 조정',
+		hanja: '東國朝廷',
+		entity: 'group',
+		kingdom: 'yamato',
+		title: 'Three seats across the strait when Chunchu visits',
+		tagline: 'Kōtoku at the centre. Kazuraki on his left. Saimei on his right.',
+		quote: 'The sea is wide. Let it stay between us.',
+		arc: 'The room Chunchu walks into in the East. Emperor Kōtoku holds the centre in the purple imperial robe. Crown Prince Kazuraki sits on his left. Dowager Saimei sits on his right in white — between reigns, not off the board. Three faces, one visit — the East as Silla first learns to read it.',
+		stills: ['/grp_easterncourt.jpg'],
+		events: [{ year: 647, label: 'Chunchu is received at the Eastern Court.' }],
+		aliases: [
+			'Eastern Court',
+			'The Eastern Court',
+			'동국 조정',
+			'東國朝廷',
+			'Yamato court',
+			'the Yamato court',
+			'Wa court'
+		]
+	},
+	{
+		id: 'womansovereigns',
+		avatar: '/grp_womansovereigns.jpg',
+		historical: true,
+		name: 'The Woman Sovereigns',
+		korean: '여주',
+		hanja: '女主',
+		entity: 'group',
+		kingdom: 'other',
+		title: 'Five women who held a throne',
+		tagline: 'Wu Zhao, Sungman, and Takara in front. Dukman and Nukatabe behind them.',
+		quote: 'The seat does not ask who is allowed to sit.',
+		arc: 'Five reigns, three countries, and nobody in the room is a king’s wife. Dukman took Silla when the Sacred Bone ran out of men. Sungman held the same seat after her and did not pretend it was more than a bridge. Wu Zhao finished other people’s sentences until the sentences were the reign. Nukatabe had already kept the East for a lifetime before Takara ordered a fleet. The three in front are the ones the war has to answer. The two behind them are the reason the question was no longer new.',
+		stills: ['/grp_womansovereigns.jpg'],
+		events: [
+			{ year: 593, label: 'Nukatabe takes the East.' },
+			{ year: 632, label: 'Dukman is crowned in Silla.' },
+			{ year: 642, label: 'Takara takes the East.' },
+			{ year: 647, label: 'Sungman is crowned after Dukman.' },
+			{ year: 690, label: 'Wu Zhao takes the West in her own name.' }
+		],
+		aliases: [
+			'Woman Sovereigns',
+			'The Woman Sovereigns',
+			'여주',
+			'女主',
+			'the woman sovereigns'
+		]
+	},
+	{
 		id: 'sevengreatrivers',
 		avatar: '/grp_sevengreatrivers.jpg',
 		historical: true,
@@ -13408,8 +14754,9 @@ export const CLANS: Person[] = [
 		entity: 'clan',
 		kingdom: 'silla',
 		title: 'Royal Kim line of Surabol (Alji)',
-		tagline: 'The capital house that wears purple and argues over thrones in the same breath.',
-		arc: 'Alji’s line and the Surabol Kims — Jinhung, Sunduk, Jinduk, Gotaso, Munmu’s royal house. Era identity is bon-gwan plus Kim; modern records call them Gyungju Kim (경주 김씨). Distinct from the Gaya Kim line that entered through Golden Gaya’s surrender.',
+		tagline: 'Alji’s house. Sacred Bone queens, then the True Bone line that finished Samhan.',
+		nature: 'The crown after the omen-kings is this house. Hyukgosé and Alyoung sit beside it as the sacred exception, egg and dragon, not as Kim. From Alji on, the royal family is these names: Jinhung, Sunduk, Jinduk, Gotaso, Munhee, Munmu. Sacred Bone while holiness still kept ordinary bone off the throne. True Bone when Chunchu broke that spell. Blood and marriage both count. Era identity is bon-gwan plus Kim. Later records call them Gyungju Kim (경주 김씨). The Gaya Kim line that came in with Golden Gaya’s surrender is a different house.',
+		arc: 'Jinpyung reigns for half a century and leaves three Sacred Bone daughters. Sunduk and Jinduk hold a holiness the country outgrows. Chunchu takes the first True Bone crown. Munmu finishes Samhan. The bone-rank story, told as this house’s names.',
 		aliases: [
 			'Surabol Kim',
 			'Kim of Surabol',
@@ -13417,7 +14764,13 @@ export const CLANS: Person[] = [
 			'Gyungju Kim',
 			'경주 김씨',
 			'Kim of Gyungju',
-			'慶州金氏'
+			'慶州金氏',
+			'Silla Royal Family',
+			'The Silla Royal Family',
+			'Royal House of Silla',
+			'신라 왕실',
+			'Surabol royal house',
+			'Sacred Bone house'
 		]
 	},
 	{
@@ -13521,7 +14874,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'Royal house of Baekje',
 		tagline: 'The kings’ surname — fifty sons, five who matter, one throne.',
-		arc: 'Euija’s house and the princes who inherit or lose the mark: Yung, Tae, Hyo, Yun, Pung. Maternal Eight-Clan claims ride underneath the Buyeo name.',
+		arc: 'Euija’s house and the princes who inherit or lose the mark: Yung, Tae, Hyo, Yun, Pung. Maternal Eight-Clan claims ride underneath the Buyeo name. The house keeps its own shaman. The princes are walked past her before a name is chosen. Euija can laugh at gods and still leave her in the building. The Tamla reader he hires for sport is a second mouth, not this one.',
 		aliases: ['Buyeo royal house', 'Buyeo', '부여', '扶餘', 'Royal house of Baekje']
 	},
 	{
@@ -13533,7 +14886,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Queen’s sleeve and Prime Minister’s chair — until Euija cuts both.',
-		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until forty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats.',
+		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until forty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats. Their shaman is asked before a sleeve moves a gate day. The exile takes the queen. It does not retire the question.',
 		aliases: ['Satek', '사택', '沙宅', 'Satek clan']
 	},
 	{
@@ -13545,7 +14898,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Harbour arithmetic and a different 연 — never Yeon Gesomun’s house.',
-		arc: 'Elder Yunbi and Lady Yunbi speak for berths and vetoes. Not Prince Yun’s Buyeo 연, not Goguryeo’s 淵.',
+		arc: 'Elder Yunbi and Lady Yunbi speak for berths and vetoes. Not Prince Yun’s Buyeo 연, not Goguryeo’s 淵. Their shaman is asked before a berth is promised.',
 		aliases: ['Yunbi', '연비', '燕比', 'Yunbi clan']
 	},
 	{
@@ -13557,7 +14910,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Prestige house — Prince Tae’s maternal whisper.',
-		arc: 'Counted among the eight that seat and unseat kings. Tae is their quiet claim among Euija’s five.',
+		arc: 'Counted among the eight that seat and unseat kings. Tae is their quiet claim among Euija’s five. Their shaman is consulted before a claim is spoken aloud.',
 		aliases: ['Jinmo', '진모', '眞牟', 'Jinmo clan']
 	},
 	{
@@ -13569,7 +14922,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Timber and eastern berths — Pung’s maternal look across the water.',
-		arc: 'The house that already faces the East before the court parks a prince there. Pungjang’s restoration wears their grain as much as Buyeo blood.',
+		arc: 'The house that already faces the East before the court parks a prince there. Pungjang’s restoration wears their grain as much as Buyeo blood. Their shaman is asked before a ship is sent east.',
 		aliases: ['Mokli', '목리', 'Mokli clan']
 	},
 	{
@@ -13581,7 +14934,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Coast salt — Prince Yun’s maternal hook.',
-		arc: 'Harbour house among the eight. Easy to overlook in succession theatre; useful when ships matter.',
+		arc: 'Harbour house among the eight. Easy to overlook in succession theatre; useful when ships matter. Their shaman is asked before a fleet moves.',
 		aliases: ['Hae', '해', '解', 'Hae clan']
 	},
 	{
@@ -13593,7 +14946,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'One of the eight sleeves on Deer Rock.',
-		arc: 'Named with the Great Clans that own Assembly chairs before Euija seats his sons over them.',
+		arc: 'Named with the Great Clans that own Assembly chairs before Euija seats his sons over them. Like the other great houses, they keep a shaman and ask her before Deer Rock votes.',
 		aliases: ['Baek', '백', 'Baek clan']
 	},
 	{
@@ -13605,7 +14958,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'One of the eight sleeves on Deer Rock.',
-		arc: 'Named with the Great Clans; emptied with them in 655.',
+		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes.',
 		aliases: ['Guk', '국', 'Guk clan']
 	},
 	{
@@ -13617,7 +14970,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'One of the eight sleeves on Deer Rock.',
-		arc: 'Named with the Great Clans; emptied with them in 655.',
+		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes.',
 		aliases: ['Ahn', '안', 'Ahn clan']
 	},
 	{
@@ -13629,7 +14982,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'House of Gwishil Boksin',
 		tagline: 'Not Eight-Clan furniture — the muscle that builds the Restoration Army.',
-		arc: 'Boksin’s surname. Frontier competence the Deer Rock houses never invited to lunch, then needed after Sabi.',
+		arc: 'Boksin’s surname. Frontier competence the Deer Rock houses never invited to lunch, then needed after Sabi. Even this house keeps a shaman of its own.',
 		aliases: ['Gwishil', '귀실', '鬼室', 'Gwishil clan']
 	},
 	{
@@ -13764,7 +15117,7 @@ export const NATIONS: Person[] = [
 			'Land of the Lord Buddha',
 			'Heavenly Deer'
 		],
-		stills: ['/flage_baekje_restoration.png']
+		stills: ['/flag_baekje_restoration.png']
 	},
 	{
 		id: 'nation-goguryeo',
@@ -14099,18 +15452,20 @@ export const NATIONS: Person[] = [
 		born: 918,
 		died: 1392,
 		title: 'Wang Gun’s kingdom',
-		tagline: 'A new crown in an old name. Songak is the capital, and the peninsula comes to it.',
-		ideology: 'One crown for the peninsula',
-		ideologyNote: 'Gaegyeong at Songak. Seogyeong at Pyongyang. The north stays a march.',
+		tagline: 'The crown that finishes the three charges. Songak is the capital, and the rest of the house comes to it.',
+		ideology: 'One crown, finished',
+		ideologyNote:
+			'Gaegyeong at Songak. The border moves north onto lost ground. Tamla and the Balhae people come inside. No foreign army does the joining.',
 		nature:
 			'Wang Gun takes the camp in 918 and gives the crown this name. The capital moves to Songak the next year. The banner is pale gold, with a painted roundel.',
-		arc: 'Silla comes in during 935. Later Baekje ends at Illicheon in 936. Tamla follows in 938. Wang Gun dies in 943. The name he chose outlasts him.',
+		arc: 'Wang Geon does the rest of the unification himself. No Tang fleet. No Wa ships. Gyeongsun walks in with the seals in 935, and Kyun Hwon comes over the same year of his own will. Singeom yields in 936. Tamla follows in 938, a country this time, not a courtesy. The Balhae people are already in the house, and the border has moved north onto ground the first crown lost. He dies in 943. The name outlasts him.',
 		events: [
 			{ year: 918, label: 'Wang Gun is crowned — the name is Goryeo' },
 			{ year: 919, label: 'The capital moves to Songak' },
-			{ year: 935, label: 'Silla comes in' },
-			{ year: 936, label: 'Illicheon — Later Baekje falls' },
-			{ year: 938, label: 'Tamla comes in' },
+			{ year: 926, label: 'The Balhae people come in. The border moves north.' },
+			{ year: 935, label: 'Gyeongsun brings the seals. Kyun Hwon comes over.' },
+			{ year: 936, label: 'Singeom yields. No foreign army on the field.' },
+			{ year: 938, label: 'Tamla comes into Goryeo' },
 			{ year: 943, label: 'Wang Gun dies' },
 			{ year: 1392, label: 'The crown changes hands' }
 		],
@@ -14226,12 +15581,22 @@ const POSTERS_BY_ID: Record<string, string> = {
 	lifegods: '/temp/intro_grp_lifegods.jpg',
 	realmgods: '/temp/intro_grp_realmgods.jpg',
 	'clan-buyeo': '/temp/intro_cln_buyeo.jpg',
-	sillaroyal: '/temp/intro_grp_sillaroyal.jpg',
+	'clan-gyeongju-kim': '/temp/intro_grp_sillaroyal.jpg',
 	grimreapers: '/temp/intro_grp_grimreapers.jpg',
 	caverngoddesses: '/temp/intro_grp_caverngoddesses.jpg',
 	gayakims: '/temp/intro_grp_gayakims.jpg',
 	sacredbones: '/temp/intro_grp_sacredbones.jpg',
-	threefounders: '/temp/intro_grp_threefounders.jpg'
+	threefounders: '/temp/intro_grp_threefounders.jpg',
+	jinsung: '/cover_kim_man.png',
+	yanggil: '/cover_yang_gil.png',
+	kyunhwon: '/cover_kyun_hwon.png',
+	gungye: '/cover_gung_ye.png',
+	hongyu: '/cover_hong_yu.png',
+	daegwanghyun: '/cover_dae_gwang_hyun.png',
+	sinsunggyeom: '/cover_shin_sung_gyum.png',
+	yugeumpil: '/cover_yu_gum_pil.png',
+	singeom: '/cover_kyun_sin_gum.png',
+	wanggun: '/cover_wang_gun.png'
 };
 
 /** Extra gallery variants — Marvel 3:4 assemble, then 2:1 stills. Never replace the tenebristic board. */
@@ -14239,7 +15604,8 @@ const STILLS_BY_ID: Record<string, string[]> = {
 	lifegods: ['/temp/poster_grp_lifegods.jpg', '/temp/still_grp_lifegods.jpg'],
 	realmgods: ['/temp/poster_grp_realmgods.jpg', '/temp/still_grp_realmgods.jpg'],
 	'clan-buyeo': ['/temp/poster_cln_buyeo.jpg', '/temp/still_cln_buyeo.jpg'],
-	sillaroyal: ['/temp/poster_grp_sillaroyal.jpg', '/temp/still_grp_sillaroyal.jpg'],
+	'clan-gyeongju-kim': ['/temp/poster_grp_sillaroyal.jpg', '/temp/still_grp_sillaroyal.jpg'],
+	seunggwan: ['/org_seunggwan_lamp.jpg'],
 	grimreapers: ['/temp/poster_grp_grimreapers.jpg', '/temp/still_grp_grimreapers.jpg'],
 	caverngoddesses: ['/temp/poster_grp_caverngoddesses.jpg', '/temp/still_grp_caverngoddesses.jpg'],
 	gayakims: ['/temp/poster_grp_gayakims.jpg', '/temp/still_grp_gayakims.jpg'],
@@ -14299,6 +15665,8 @@ const STILLS_BY_ID: Record<string, string[]> = {
 		'/temp/worm-fb-kangrim-mortal.jpg'
 	],
 	haewonmek: [
+		'/temp/haemosu-neck-strip.jpg',
+		'/temp/haemosu-neck-light.jpg',
 		'/temp/worm-haewonmek.jpg',
 		'/temp/worm-haewonmek-road.jpg',
 		'/temp/worm-fb-haewonmek-reaper.jpg',
@@ -14389,6 +15757,11 @@ const STILLS_BY_ID: Record<string, string[]> = {
 	],
 	bari: ['/temp/worm-bari.jpg'],
 	haemosu: [
+		'/temp/haemosu-neck-strip.jpg',
+		'/temp/haemosu-neck-light.jpg',
+		'/temp/haemosu-crow-chariot.jpg',
+		'/temp/haemosu-dragon-draw.jpg',
+		'/temp/haemosu-amnok-cap.jpg',
 		'/temp/worm-haemosu.jpg',
 		'/temp/worm-fb-haemosu.jpg',
 		'/temp/worm-haemosu-want.jpg',
@@ -14649,23 +16022,26 @@ const CHARACTER_COLORS: Record<string, { color: string; colorSecondary?: string 
 /** Organization membership for major characters (merged onto Person.orgs). */
 const ORGS_BY_ID: Record<string, string[]> = {
 	// Silla — Hwarang / Council / Secretariat / Founding / Royal house
-	chunchu: ['hwarang', 'royalsecretariat', 'bonerank', 'sillaroyal'],
+	chunchu: ['hwarang', 'royalsecretariat', 'bonerank'],
+	wonhyo: ['seunggwan'],
+	uisang: ['seunggwan'],
+	yungcheon: ['seunggwan'],
 	yushin: ['hwarang'],
 	bidam: ['hwarang', 'harmonycouncil'],
-	sukwon: ['bonerank', 'sillaroyal'],
+	sukwon: ['bonerank'],
 	mishil: ['bonerank'],
-	munmu: ['hwarang', 'bonerank', 'sillaroyal'],
-	inmun: ['sillaroyal', 'bonerank'],
-	munwang: ['sillaroyal', 'bonerank', 'royalsecretariat'],
-	nocha: ['sillaroyal', 'bonerank'],
-	intae: ['sillaroyal', 'bonerank'],
-	jigyeong: ['sillaroyal', 'bonerank', 'royalsecretariat'],
-	gaewon: ['sillaroyal', 'bonerank', 'harmonycouncil'],
-	gaejimun: ['sillaroyal', 'bonerank'],
-	geodeuk: ['sillaroyal', 'bonerank'],
-	madeuk: ['sillaroyal', 'bonerank'],
-	yoseok: ['sillaroyal', 'bonerank'],
-	kimjiso: ['sillaroyal', 'bonerank'],
+	munmu: ['hwarang', 'bonerank'],
+	inmun: ['bonerank'],
+	munwang: ['bonerank', 'royalsecretariat'],
+	nocha: ['bonerank'],
+	intae: ['bonerank'],
+	jigyeong: ['bonerank', 'royalsecretariat'],
+	gaewon: ['bonerank', 'harmonycouncil'],
+	gaejimun: ['bonerank'],
+	geodeuk: ['bonerank'],
+	madeuk: ['bonerank'],
+	yoseok: ['bonerank'],
+	kimjiso: ['bonerank'],
 	pumsuk: ['hwarang', 'bonerank'],
 	jukji: ['hwarang', 'royalsecretariat'],
 	alchun: ['hwarang', 'harmonycouncil'],
@@ -14677,23 +16053,13 @@ const ORGS_BY_ID: Record<string, string[]> = {
 	pumil: ['harmonycouncil'],
 	yumjong: ['harmonycouncil'],
 	euljae: ['harmonycouncil'],
-	sunduk: ['bonerank', 'sillaroyal'],
-	jinduk: ['bonerank', 'sillaroyal'],
-	munhee: ['bonerank', 'sillaroyal'],
-	gotaso: ['bonerank', 'sillaroyal'],
+	sunduk: ['bonerank'],
+	jinduk: ['bonerank'],
+	munhee: ['bonerank'],
+	gotaso: ['bonerank'],
 	seohyeon: ['bonerank'],
-	hyukgose: ['sillaroyal'],
-	alyoung: ['sillaroyal'],
-	jinpyung: ['sillaroyal'],
-	jinheung: ['sillaroyal'],
-	sado: ['sillaroyal'],
-	sobi: ['sillaroyal'],
-	sukhuljong: ['sillaroyal', 'harmonycouncil'],
-	jinji: ['sillaroyal'],
-	sinmun: ['sillaroyal'],
-	jayi: ['sillaroyal'],
-	yongsu: ['sillaroyal', 'bonerank', 'ghostchildren'],
-	chunmyung: ['sillaroyal'],
+	sukhuljong: ['harmonycouncil'],
+	yongsu: ['bonerank', 'ghostchildren'],
 	gildal: ['ghostchildren'],
 	gwija_elder: ['ghostchildren'],
 	gwija_mother: ['ghostchildren'],
@@ -14712,8 +16078,9 @@ const ORGS_BY_ID: Record<string, string[]> = {
 	euija: ['ministersassembly', 'eightclans'],
 	gyogi: ['eightclans'],
 	kimi: ['ministersassembly', 'eightclans'],
-	ansung: ['nation-goguryeo'],
-	mojam: ['nation-goguryeo'],
+	ansung: ['goryeolegion'],
+	mojam: ['goryeolegion'],
+	goyunmu: ['goryeolegion'],
 	eldersatek: ['eightclans', 'ministersassembly'],
 	elderyunbi: ['eightclans', 'ministersassembly'],
 	ministersatek: ['eightclans', 'ministersassembly'],
@@ -14791,35 +16158,80 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	jesang: ['threeloyalists'],
 	ongunhae: ['threeloyalists'],
 	gildal: ['threeloyalists'],
-	yushin: ['eternalhwarang', 'gayakims', 'highcouncillors', 'marshals', 'newrealmgods', 'threeunifiers'],
-	chunchu: ['newrealmgods', 'threeunifiers'],
+	yushin: [
+		'eternalhwarang',
+		'gayakims',
+		'highcouncillors',
+		'marshals',
+		'newrealmgods',
+		'threeunifiers',
+		'sixworthies',
+		'confucianvoices'
+	],
+	chunchu: ['newrealmgods', 'threeunifiers', 'sixworthies'],
 	gotaso: ['newrealmgods'],
-	munmu: ['threeunifiers'],
+	munmu: ['threeunifiers', 'sixworthies', 'buddhistvoices'],
 	kingmu: ['threegreatgods'],
-	euija: ['threegreatgods'],
-	gyebek: ['threegreatgods'],
+	euija: ['threegreatgods', 'sixworthies'],
+	gyebek: ['threegreatgods', 'sixworthies'],
 	daemusin: ['greatheroes'],
 	gwanggaeto: ['greatheroes'],
 	jangsu: ['greatheroes'],
 	munduk: ['greatheroes'],
 	yangmanchun: ['greatheroes'],
 	alchun: ['eternalhwarang', 'highcouncillors'],
-	bidam: ['eternalhwarang', 'highcouncillors'],
+	bidam: ['eternalhwarang', 'highcouncillors', 'buddhistvoices'],
 	muryuk: ['gayakims', 'defectors'],
 	guhae: ['gayakims', 'harmonycouncil', 'highcouncillors'],
 	seohyeon: ['gayakims'],
-	sunduk: ['sacredbones'],
-	jinduk: ['sacredbones'],
+	sunduk: ['sacredbones', 'womansovereigns'],
+	jinduk: ['sacredbones', 'womansovereigns'],
 	chunmyung: ['sacredbones'],
 	// Divine rosters
-	sara: ['realmgods'],
-	daebyeol: ['realmgods'],
-	sobyeol: ['realmgods'],
-	haemosu: ['lifegods'],
-	ibiga: ['lifegods'],
-	samsin: ['lifegods'],
+	hwanin: ['pantheon', 'musokgods'],
+	gap: ['musok'],
+	gut: ['musok'],
+	'gap-heaven-earth': ['gaps'],
+	'gap-over-under': ['gaps'],
+	'gap-birth-death': ['gaps'],
+	'gap-human-spirit': ['gaps'],
+	'gap-human-nature': ['gaps'],
+	'sword-gesomun': ['crowblades'],
+	'sword-gusesa': ['crowblades'],
+	'sword-northcmd': ['crowblades'],
+	'sword-southcmd': ['crowblades'],
+	'sword-westcmd': ['crowblades'],
+	hwanung: ['musokgods'],
+	dangun: ['musokgods'],
+	heavenearthking: ['pantheon'],
+	sara: ['realmgods', 'pantheon', 'musokgods'],
+	daebyeol: ['realmgods', 'pantheon', 'musokgods'],
+	sobyeol: ['realmgods', 'pantheon', 'musokgods'],
+	haemosu: ['lifegods', 'pantheon'],
+	ibiga: ['lifegods', 'pantheon'],
+	samsin: ['lifegods', 'pantheon'],
 	kangrim: ['grimreapers'],
 	haewonmek: ['grimreapers'],
+	bari: ['musokvoices', 'deathgods'],
+	gukmu: ['musokvoices'],
+	buddha: ['buddhistgods'],
+	amitabha: ['buddhistgods'],
+	miruk: ['buddhistgods'],
+	yuanshi: ['daoistgods'],
+	lingbao: ['daoistgods'],
+	daode: ['daoistgods'],
+	jadeemperor: ['daoistgods'],
+	godfather: ['christiangods'],
+	holyspirit: ['christiangods'],
+	jesus: ['christiangods'],
+	beopheung: ['buddhistvoices'],
+	jinheung: ['buddhistvoices'],
+	wonhyo: ['buddhistvoices'],
+	uisang: ['buddhistvoices'],
+	// bidam / munmu / yushin / gesomun — merged below with existing rows
+	choejeu: ['chundovoices'],
+	jeonbongjun: ['chundovoices'],
+	hamseokheon: ['christianvoices'],
 	byeorak: ['fourfuries'],
 	beongae: ['fourfuries'],
 	pungudosa: ['fourfuries'],
@@ -14830,6 +16242,12 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	hyo: ['fiveprinces'],
 	yun: ['fiveprinces'],
 	pung: ['fiveprinces', 'brafounders'],
+	// Later Baekje — Kyun Hwon’s five sons, eldest to youngest
+	singeom: ['kyunprinces'],
+	yanggeom: ['kyunprinces'],
+	yonggeom: ['kyunprinces'],
+	geumgang: ['kyunprinces'],
+	neungye: ['kyunprinces'],
 	boksin: ['brafounders'],
 	dochim: ['brafounders'],
 	sangji: ['brafounders', 'traitors'],
@@ -14865,7 +16283,7 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	gohyejin: ['defectors'],
 	namsan: ['defectors'],
 	// Goguryeo — four directional 대가 and the Grand Commander
-	gesomun: ['fivecommanders', 'supremecommanders'],
+	gesomun: ['fivecommanders', 'supremecommanders', 'sixworthies', 'musokvoices', 'daoistvoices'],
 	gusesa: ['fivecommanders', 'grandcommanders'],
 	yeonjayu: ['grandcommanders'],
 	yeontaejo: ['grandcommanders'],
@@ -14878,7 +16296,6 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	ministersatek: ['primeministers'],
 	ministeryunbi: ['primeministers'],
 	yumla: ['deathgods'],
-	bari: ['deathgods'],
 	yongnyeo: ['deathgods'],
 	northcmd: ['fivecommanders'],
 	southcmd: ['fivecommanders'],
@@ -14904,8 +16321,9 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	sosuno: ['greatwomen'],
 	heohwangok: ['greatwomen'],
 	// the West dragon / beast rosters (moved from ORGS_BY_ID with the entity change)
-	taizong: ['fourdragons'],
-	gaozong: ['fourbeasts'],
+	taizong: ['fourdragons', 'westerncourt'],
+	gaozong: ['fourbeasts', 'westerncourt'],
+	wuzetian: ['westerncourt', 'womansovereigns'],
 	xuerengui: ['fourbeasts'],
 	ashinasheer: ['fourdragons'],
 	qibiheli: ['fourdragons'],
@@ -14913,8 +16331,28 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	sudingfang: ['fourbeasts'],
 	lishiji: ['fourdragons', 'fourbeasts'],
 	liurengui: ['fourbeasts'],
-	pangxiaotai: ['fourbeasts']
+	pangxiaotai: ['fourbeasts'],
+	// East — the three seats when Chunchu crosses
+	tenji: ['easterncourt'],
+	kotoku: ['easterncourt'],
+	saimei: ['easterncourt', 'womansovereigns'],
+	suiko: ['womansovereigns']
 };
+
+/**
+ * Portrait `look` pinned for a group roster (Chunchu’s visit seats).
+ * Wiki detail and group montages pass this into `avatarOf`.
+ */
+export const GROUP_LOOKS: Record<string, Readonly<Record<string, string>>> = {
+	westerncourt: { gaozong: 'prince' },
+	easterncourt: { tenji: 'prince', saimei: 'dowager' },
+	womansovereigns: { sunduk: 'queen', jinduk: 'queen', saimei: 'empress' }
+};
+
+/** Portrait stage pinned for a person inside a named ensemble, if any. */
+export function groupLookOf(groupId: string, personId: string): string | undefined {
+	return GROUP_LOOKS[groupId]?.[personId];
+}
 
 /**
  * Canonical member order for named ensembles (wiki Members grid + card montage).
@@ -14923,7 +16361,10 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 export const GROUP_ROSTERS: Record<string, readonly string[]> = {
 	// Birth order: demoted eldest → self-crowned 2nd → chosen 3rd → quiet 4th → youngest
 	fiveprinces: ['yung', 'tae', 'hyo', 'yun', 'pung'],
+	kyunprinces: ['singeom', 'yanggeom', 'yonggeom', 'geumgang', 'neungye'],
 	threeunifiers: ['munmu', 'chunchu', 'yushin'],
+	sixworthies: ['chunchu', 'yushin', 'munmu', 'euija', 'gyebek', 'gesomun'],
+	pantheon: ['hwanin', 'heavenearthking', 'sobyeol', 'daebyeol', 'sara', 'haemosu', 'ibiga', 'samsin'],
 	threegreatgods: ['kingmu', 'euija', 'gyebek'],
 	greatheroes: ['daemusin', 'gwanggaeto', 'jangsu', 'munduk', 'yangmanchun'],
 	brafounders: ['boksin', 'dochim', 'sangji', 'sateksangya', 'pung'],
@@ -14953,6 +16394,12 @@ export const GROUP_ROSTERS: Record<string, readonly string[]> = {
 		'yomyo'
 	],
 	defectors: ['muryuk', 'inmun', 'munsa', 'goyeonsu', 'gohyejin', 'namsan'],
+	// Left → centre → right, as Chunchu sees the dais
+	westerncourt: ['gaozong', 'taizong', 'wuzetian'],
+	easterncourt: ['tenji', 'kotoku', 'saimei'],
+	// Predecessors, then the three the war has to answer: Dukman, Sungman, Wu Zhao, Nukatabe, Takara
+	// Front left to right, then the row behind: Wu, Sungman, Takara, Dukman, Nukatabe
+	womansovereigns: ['wuzetian', 'jinduk', 'saimei', 'sunduk', 'suiko'],
 	foundingsix: ['alpyung', 'sobuldori', 'jibekho', 'gurema', 'jita', 'hojin'],
 	tenattendants: ['ogan', 'maryeo'],
 	fivechieftains: ['yeontabal', 'horsechief', 'cowchief', 'pigchief', 'dogchief'],
@@ -14965,6 +16412,19 @@ export const GROUP_ROSTERS: Record<string, readonly string[]> = {
 	newrealmgods: ['gotaso', 'chunchu', 'yushin'],
 	lifegods: ['haemosu', 'ibiga', 'samsin'],
 	deathgods: ['yumla', 'bari', 'yongnyeo'],
+	// Belief pantheons — tier order (higher first; slash bands kept)
+	musokgods: ['hwanin', 'hwanung', 'dangun', 'daebyeol', 'sobyeol', 'sara'],
+	gaps: ['gap-heaven-earth', 'gap-over-under', 'gap-birth-death', 'gap-human-spirit', 'gap-human-nature'],
+	crowblades: ['sword-gesomun', 'sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd'],
+	buddhistgods: ['buddha', 'amitabha', 'miruk'],
+	daoistgods: ['yuanshi', 'lingbao', 'daode', 'jadeemperor'],
+	christiangods: ['godfather', 'holyspirit', 'jesus'],
+	musokvoices: ['bari', 'gukmu', 'gesomun'],
+	buddhistvoices: ['beopheung', 'jinheung', 'bidam', 'wonhyo', 'uisang', 'munmu'],
+	daoistvoices: ['gesomun'],
+	confucianvoices: ['yushin'],
+	chundovoices: ['choejeu', 'jeonbongjun'],
+	christianvoices: ['hamseokheon'],
 	grandcommanders: ['yeonjayu', 'yeontaejo', 'gusesa'],
 	supremecommanders: ['gesomun'],
 	chancellors: ['dosuryu'],
@@ -15175,7 +16635,6 @@ const COLOR: Record<string, string> = {
 	fivechieftains: '#c8322a',
 	ogan: '#c9a24d',
 	maryeo: '#b8862c',
-	sillaroyal: '#5a86d6',
 	'clan-surabol-lee': '#7a9e6b',
 	'clan-surabol-choi': '#5a8fc4',
 	'clan-surabol-jeong': '#8b7aa8',
@@ -15185,6 +16644,11 @@ const COLOR: Record<string, string> = {
 	dangun: '#b8956a',
 	ugeo: '#918878',
 	kyunhwon: '#caa53d',
+	kyunprinces: '#a6842a',
+	westerncourt: '#c9a227',
+	easterncourt: '#e06a95',
+	womansovereigns: '#b84a6a',
+	suiko: '#3d8a6a',
 	wanggun: '#d16a5a',
 	gyeonggeunchogo: '#eec052',
 	gwanggaeto: '#e0442e',
@@ -15237,6 +16701,35 @@ const COLOR: Record<string, string> = {
 	imja: '#b08d5a',
 	courtmaid: '#c9a0a8',
 	shaman: '#9f1239',
+	gukmu: '#7a3e2e',
+	musok: '#6b3a4a',
+	gap: '#6b3a4a',
+	gut: '#6b3a4a',
+	'gap-heaven-earth': '#6b3a4a',
+	'gap-over-under': '#5a4a6b',
+	'gap-birth-death': '#6b4a5a',
+	gaps: '#6b3a4a',
+	'gap-human-spirit': '#5a4a6b',
+	'gap-human-nature': '#4a6b4a',
+	baduk: '#2a2a2a',
+	janggi: '#8a4a2a',
+	buddhism: '#c4a35a',
+	daoism: '#8a8a94',
+	confucianism: '#c9a06a',
+	chundo: '#6a8a4a',
+	christianity: '#d8b24a',
+	buddha: '#c4a35a',
+	amitabha: '#d4b86a',
+	yuanshi: '#8a8a94',
+	lingbao: '#7a7a84',
+	daode: '#6a6a74',
+	jadeemperor: '#c9a06a',
+	godfather: '#d8b24a',
+	holyspirit: '#c4a868',
+	jesus: '#e8c873',
+	choejeu: '#6a8a4a',
+	jeonbongjun: '#5a7a3a',
+	hamseokheon: '#d8b24a',
 	suro: '#e0a33c',
 	ijinasi: '#c084fc',
 	heohwangok: '#d98fa8',
@@ -15259,6 +16752,7 @@ const COLOR: Record<string, string> = {
 	fourbeasts: '#b45309',
 	'clan-yeon': '#a3232a',
 	restorationarmy: '#e6a817',
+	goryeolegion: '#a3232a',
 	tangcourt: '#b45309',
 	daebyeol: '#3B6FBF',
 	sobyeol: '#C94040',
@@ -15409,6 +16903,7 @@ const TAGS_BY_ID: Record<string, string[]> = {
 	queensatek: ['gen-i'],
 	yeonwife: ['gen-i'],
 	jomei: ['gen-i'],
+	suiko: ['legends'],
 	sunhwa: ['gen-i'],
 	yeontabal: ['founders'],
 	yeonjayu: ['legends'],
@@ -15457,7 +16952,7 @@ const TAGS_BY_ID: Record<string, string[]> = {
 	dochim: ['gen-ii'],
 	sangji: ['gen-ii'],
 	sateksangya: ['gen-ii'],
-	gungye: ['gen-iii'],
+	gungye: ['gen-iii', 'l3k'],
 	yumjong: ['gen-ii'],
 	supum: ['gen-ii'],
 	murim: ['gen-ii'],
@@ -15590,7 +17085,7 @@ const TAGS_BY_ID: Record<string, string[]> = {
 	kingsung: ['legends'],
 	wanggun: ['l3k'],
 	kyunhwon: ['l3k'],
-	gungye: ['l3k'],
+	baekjeshaman: ['l3k'],
 	singeom: ['l3k'],
 	yanggil: ['l3k'],
 	ajagae: ['l3k'],
@@ -15947,7 +17442,8 @@ export const PROFILES: Person[] = [
 	...FLOWERS,
 	...INSTRUMENTS,
 	...CLOTHING,
-	...RELICS
+	...RELICS,
+	...EVENT_PROFILES
 ].map(withProfileMeta);
 
 /** The identifying colour for a profile (Person.color → COLOR table → kingdom). */
@@ -16219,7 +17715,13 @@ const REGNAL: Record<string, number> = {
 	songyang: 1,
 	taizong: 2,
 	gaozong: 3,
-	wanggun: 1
+	wanggun: 1,
+	nintoku: 16,
+	jomei: 34,
+	suiko: 33,
+	kotoku: 36,
+	saimei: 37,
+	tenji: 38
 };
 
 /** The monarch's seat in their kingdom's list this year: 27 on Sunduk, 31 on Euija. */

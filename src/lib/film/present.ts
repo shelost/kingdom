@@ -222,7 +222,8 @@ export function present(
 	if (!shot || !scene) return empty;
 
 	// out of a mist transition the picture's own clock starts once the cloud thins, so nothing plays unseen
-	const kOf = (s: Shot) => (reduce ? 0 : progress(t, s.enter === 'mist' ? s.t0 + s.tin * 0.45 : s.t0, s.t1));
+	// a mist arrival starts the picture's own clock while the cloud is still thick, so the diorama is already moving when it clears
+	const kOf = (s: Shot) => (reduce ? 0 : progress(t, s.enter === 'mist' ? s.t0 + s.tin * 0.22 : s.t0, s.t1));
 	const u = shot.tin > 0 ? progress(t, shot.t0, shot.t0 + shot.tin) : 1;
 	const into = layerOf(shot.visual);
 	const from = prev && u < 1 && !reduce && shot.enter !== 'cut' ? layerOf(prev.visual) : 'none';
@@ -275,8 +276,23 @@ export function present(
 	if (curPlate && arriving > 0.01) plates.push({ key: `p-${shot.i}`, ...curPlate, k: kOf(shot), t, opacity: arriving, push });
 
 	let map: MapShow | null = null;
-	if (into === 'map') map = mapOf(film, tl, shot, reduce ? 1 : kOf(shot), t, from === 'map' ? 1 : arriving, true);
-	else if (from === 'map' && prev) map = { ...mapOf(film, tl, prev, 1, t, leaving, true), dive: misting ? progress(u, 0, 0.62) : 0 };
+	// a map that dives into a diorama keeps zooming through the cut: the last part of the shot is still pushing in, and the mist carries that same speed
+	const GLIDE_FROM = 0.38;
+	const GLIDE_END = 0.42;
+	const glideOf = (k: number) => (Math.max(0, k - GLIDE_FROM) / (1 - GLIDE_FROM)) * GLIDE_END;
+	const nextShot = tl.shots[shot.i + 1];
+	if (into === 'map') {
+		const k = reduce ? 1 : kOf(shot);
+		map = { ...mapOf(film, tl, shot, k, t, from === 'map' ? 1 : arriving, true), dive: nextShot?.enter === 'mist' ? glideOf(k) : 0 };
+	} else if (from === 'map' && prev) {
+		let dive = 0;
+		if (misting) {
+			const secs = Math.max(0.3, prev.t1 - prev.t0);
+			const rate = GLIDE_END / ((1 - GLIDE_FROM) * secs);
+			dive = Math.min(1, GLIDE_END + rate * Math.max(0, t - shot.t0));
+		}
+		map = { ...mapOf(film, tl, prev, 1, t, leaving, true), dive };
+	}
 	else {
 		const ahead = nextMap(tl, shot.i, t, MAP_KEEP);
 		let back = false;

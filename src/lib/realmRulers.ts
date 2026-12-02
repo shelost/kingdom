@@ -26,7 +26,8 @@ const FACE: Record<string, string> = {
 	'Emperor Taizong': 'taizong',
 	'Emperor Gaozong': 'gaozong',
 	'Empress Wu (regent)': 'wuzetian',
-	'Empress Wu Zetian': 'wuzetian'
+	'Empress Wu Zetian': 'wuzetian',
+	'Empress Suiko': 'suiko'
 };
 
 function faceOf(en: string, ko: string): RealmFace {

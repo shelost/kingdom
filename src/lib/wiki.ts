@@ -12,10 +12,16 @@
  *    carries a large negative `weight` and sinks to the bottom.
  * 3. **Name** — `nameOf` localeCompare as final tie-break
  *
- * When Type = Gods, the index buckets by class tier via `groupByGodShelf`
- * (built on `groupByGodTier`); named ensembles (Four Furies, Three Cavern
- * Goddesses, Grim Reapers…) and leftover realms appear as subgroups under
- * each tier.
+ * When Type = Gods, the index buckets Musok gods by class tier via
+ * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Four Furies,
+ * Three Cavern Goddesses, Grim Reapers…) and leftover realms appear as
+ * subgroups under each tier. Buddhist, Daoist, and Christian Names leave the
+ * tiers and sit in a bottom Other section, grouped by faith.
+ * When Type = Organizations, crested houses come first and Tang and Yamato
+ * houses last; inside each band the usual relevance order holds.
+ * Characters → Warriors opens in decade tiers (90s, 80s…), strongest first
+ * inside each band. Power is the flat list; Kingdom groups by country.
+ * A crowned man with a score stays on Monarchs and also appears here.
  * When Type = Clans, entries sort by member count (desc), then importance; roster
  * within each clan detail sorts youngest → oldest by birth year.
  * The Hwarang org detail is a member grid grouped by yearly class
@@ -64,7 +70,6 @@ import {
 } from '$lib/civilizations';
 import { widgetPeople, widgetTexts } from '$lib/widgets';
 import { HOJOK_LORD_IDS } from './hojokCast';
-
 export type WikiKind =
 	| 'character'
 	| 'god'
@@ -82,7 +87,8 @@ export type WikiKind =
 	| 'group'
 	| 'clan'
 	| 'relationship'
-	| 'other';
+	| 'other'
+	| 'event';
 
 /** Sword / instrument / clothing under the Objects shelf. */
 export type ObjectKind = 'sword' | 'instrument' | 'clothing' | 'relic';
@@ -96,20 +102,36 @@ export const WIKI_KINDS: {
 	{ id: 'god', label: 'God', plural: 'Gods' },
 	{ id: 'animal', label: 'Animal', plural: 'Animals' },
 	{ id: 'flower', label: 'Flower', plural: 'Flowers' },
-	{ id: 'city', label: 'City', plural: 'Cities' },
 	{ id: 'place', label: 'Place', plural: 'Places' },
-	{ id: 'room', label: 'Room', plural: 'Rooms' },
-	{ id: 'people', label: 'Civilization', plural: 'Ten Peoples' },
+	{ id: 'people', label: 'Peoples', plural: 'Peoples' },
 	{ id: 'nation', label: 'Nation', plural: 'Nations' },
 	{ id: 'organization', label: 'Organization', plural: 'Organizations' },
-	{ id: 'tribe', label: 'Tribe', plural: 'Tribes' },
 	{ id: 'group', label: 'Group', plural: 'Groups' },
 	{ id: 'clan', label: 'Clan', plural: 'Clans' },
 	{ id: 'concept', label: 'Concept', plural: 'Concepts' },
 	{ id: 'object', label: 'Object', plural: 'Objects' },
 	{ id: 'relationship', label: 'Relationship', plural: 'Relationships' },
-	{ id: 'other', label: 'Other', plural: 'Other' }
+	{ id: 'other', label: 'Other', plural: 'Other' },
+	{ id: 'event', label: 'Event', plural: 'Events' }
 ];
+
+/**
+ * Index shelf. Cities and rooms stay `kindOf` city/room for the detail page,
+ * and tribes stay `tribe`, but the chips fold them.
+ */
+export function shelfKind(p: Person): WikiKind {
+	const k = kindOf(p);
+	if (k === 'city' || k === 'room') return 'place';
+	if (k === 'tribe') return 'people';
+	return k;
+}
+
+/** Old `?type=city|room|tribe` links. */
+export function foldWikiKind(kind: string): { kind: WikiKind; sub?: string } | null {
+	if (kind === 'city' || kind === 'room') return { kind: 'place', sub: kind };
+	if (kind === 'tribe') return { kind: 'people' };
+	return null;
+}
 
 /** Legacy top-level kinds folded under Objects — old URLs still resolve. */
 const LEGACY_OBJECT_KINDS = new Set(['sword', 'instrument', 'clothing']);
@@ -139,6 +161,7 @@ export function kindOf(p: Person): WikiKind {
 	if (p.entity === 'animal') return 'animal';
 	if (p.entity === 'flower') return 'flower';
 	if (p.entity === 'relationship') return 'relationship';
+	if (p.entity === 'event') return 'event';
 	return 'other';
 }
 
@@ -159,6 +182,8 @@ export type WikiSubSpec = { id: string; en: string; ko: string; icon?: string };
 
 const GENERAL_RE =
 	/\b(General|Marshal|Commander|Admiral|Guardian|대장군|장군|대막리지|막리지|도독|병마|원수|총관)\b/i;
+/** Title matches a command, but the record is an attendant or a monk, not a warrior. */
+const NOT_WARRIOR = new Set(['dosuryu', 'ongunhae', 'dochim']);
 const MONK_RE = /\b(Monk|Abbot|Priest|Nun|법사|승려|화상|대사|스님|比丘|沙門|沙弥)\b/i;
 const NOBLE_RE =
 	/\b(Prince|Princess|Lord|Lady|Duke|Marquis|Count|Queen Consort|King Consort|Empress Dowager|Galmunwang|True Bone|Sacred Bone|진골|성골|대감|왕자|공주|태자)\b/i;
@@ -196,26 +221,109 @@ export function characterRoleOf(p: Person): CharacterRole {
 	if (HOJOK.has(p.id)) return 'hojok';
 	if (SIDE_MONARCH.has(p.id)) return 'other';
 	if (isMonarch(p)) return 'monarch';
-	const hay = [titleOf(p), p.tagline, ...(p.career ?? []).map((c) => c.title)]
-		.filter(Boolean)
-		.join(' ');
-	if (GENERAL_RE.test(hay)) return 'general';
+	if (powerOf(p) != null) return 'general';
+	const hay = [titleOf(p), ...(p.career ?? []).map((c) => c.title)].filter(Boolean).join(' ');
+	if (!NOT_WARRIOR.has(p.id) && GENERAL_RE.test(hay)) return 'general';
 	if (MONK_RE.test(hay)) return 'monk';
 	if (NOBLE_RE.test(hay)) return 'noble';
 	return 'other';
 }
 
-export function conceptKindOf(p: Person): 'idiom' | 'idea' | 'era' | 'alliance' {
+/**
+ * Group shelf. Positions are offices that pass from hand to hand
+ * (Grand Commander, Chancellor, Marshal). Myth is the divine and founding
+ * casts. Everything else the chronicle keeps together is historical.
+ */
+export type GroupShelf = 'historical' | 'myth' | 'position';
+
+const POSITION_GROUPS = new Set([
+	'fivecommanders',
+	'grandcommanders',
+	'supremecommanders',
+	'chancellors',
+	'highcouncillors',
+	'primeministers',
+	'marshals',
+	'nineheadmen'
+]);
+
+const MYTH_GROUPS = new Set([
+	'caverngoddesses',
+	'pantheon',
+	'realmgods',
+	'newrealmgods',
+	'threegreatgods',
+	'lifegods',
+	'deathgods',
+	'grimreapers',
+	'fourfuries',
+	'foundingsix',
+	'threefounders',
+	'greatwomen',
+	'fivechieftains'
+]);
+
+export function groupShelfOf(p: Person): GroupShelf {
+	if (POSITION_GROUPS.has(p.id)) return 'position';
+	if (MYTH_GROUPS.has(p.id)) return 'myth';
+	return 'historical';
+}
+
+export type ConceptKindId = 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game';
+
+export function conceptKindOf(p: Person): ConceptKindId {
 	if (p.conceptKind === 'idiom' || p.id.startsWith('phrase-')) return 'idiom';
-	if (p.conceptKind === 'era' || p.conceptKind === 'alliance') return p.conceptKind;
+	if (
+		p.conceptKind === 'era' ||
+		p.conceptKind === 'alliance' ||
+		p.conceptKind === 'figure' ||
+		p.conceptKind === 'belief' ||
+		p.conceptKind === 'game'
+	) {
+		return p.conceptKind;
+	}
 	return 'idea';
+}
+
+/** Alliance / idiom stay in the data for story links; the wiki index hides them. */
+export function isWikiHiddenConcept(p: Person): boolean {
+	if (p.entity !== 'concept') return false;
+	const kind = conceptKindOf(p);
+	return kind === 'alliance' || kind === 'idiom';
+}
+
+export type IdeaFaithId = NonNullable<Person['ideaFaith']>;
+
+/** Faith shelf for Ideas — Musok rites vs sutra-side concepts, etc. */
+export const IDEA_FAITH_SECTIONS: readonly {
+	id: IdeaFaithId | 'other';
+	en: string;
+	ko: string;
+	sub: string;
+}[] = [
+	{ id: 'musok', en: 'Musok', ko: '무속', sub: 'Gȧps, Gŭt, and the seals of the peninsula' },
+	{ id: 'buddhism', en: 'Buddhism', ko: '불교', sub: 'Ilsim, the Precepts, the sutra road' },
+	{ id: 'daoism', en: 'Daoism', ko: '도교', sub: '' },
+	{ id: 'confucianism', en: 'Confucianism', ko: '유교', sub: '' },
+	{ id: 'christianity', en: 'Christianity', ko: '기독교', sub: '' },
+	{ id: 'chundo', en: 'Chundo', ko: '천도', sub: '' },
+	{ id: 'other', en: 'Ideas', ko: '생각', sub: 'Unshelved concepts' }
+];
+
+export function ideaFaithOf(p: Person): IdeaFaithId | 'other' {
+	return p.ideaFaith ?? 'other';
+}
+
+/** KFA Ideas filter: keep Samhan-age ideas; exclude TGK (e.g. Three Great Sins). */
+export function isKfaIdea(p: Person): boolean {
+	return conceptKindOf(p) === 'idea' && p.ideaBook !== 'tgk';
 }
 
 /** Sub-filter chips that only appear for certain categories. */
 export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 	character: [
 		{ id: 'monarch', en: 'Monarchs', ko: '군주', icon: 'crown' },
-		{ id: 'general', en: 'Generals', ko: '장군', icon: 'swords' },
+		{ id: 'general', en: 'Warriors', ko: '무사', icon: 'swords' },
 		{ id: 'hojok', en: 'Hojok', ko: '호족', icon: 'fort' },
 		{ id: 'noble', en: 'Nobles', ko: '귀족', icon: 'diamond' },
 		{ id: 'monk', en: 'Monks', ko: '승려', icon: 'self_improvement' },
@@ -227,23 +335,28 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'II', en: 'Tier II', ko: 'II', icon: 'star' },
 		{ id: 'III', en: 'Tier III', ko: 'III', icon: 'star' },
 		{ id: 'IV', en: 'Tier IV', ko: 'IV', icon: 'star' },
-		{ id: 'demigod', en: 'Demigods', ko: '반신', icon: 'brightness_alert' }
+		{ id: 'demigod', en: 'Demigods', ko: '반신', icon: 'brightness_alert' },
+		{ id: 'other', en: 'Other', ko: '그 밖', icon: 'public' }
 	],
 	people: [
-		{ id: 'near', en: 'Near Lands', ko: '옆나라', icon: 'near_me' },
-		{ id: 'far', en: 'Far Lands', ko: '먼나라', icon: 'travel_explore' }
+		{ id: 'peoples', en: 'Ten Peoples', ko: '열국', icon: 'public' },
+		{ id: 'north', en: 'Northern band', ko: '북쪽', icon: 'forest' },
+		{ id: 'wa', en: 'Yamato fringe', ko: '왜의 변방', icon: 'cruelty_free' },
+		{ id: 'other', en: 'Other tribes', ko: '그 밖', icon: 'groups' }
 	],
 	concept: [
+		{ id: 'belief', en: 'Beliefs', ko: '신앙', icon: 'candle' },
 		{ id: 'era', en: 'Eras', ko: '시대', icon: 'history' },
-		{ id: 'alliance', en: 'Alliances', ko: '동맹', icon: 'handshake' },
-		{ id: 'idiom', en: 'Idioms', ko: '관용구', icon: 'format_quote' },
-		{ id: 'idea', en: 'Ideas', ko: '제도·사상', icon: 'lightbulb' }
+		{ id: 'figure', en: 'Figures', ko: '인물', icon: 'person_pin' },
+		{ id: 'game', en: 'Games', ko: '놀이', icon: 'casino' },
+		{ id: 'idea', en: 'Ideas', ko: '제도·사상', icon: 'lightbulb' },
+		{ id: 'idea-kfa', en: 'KFA Ideas', ko: 'KFA 사상', icon: 'auto_stories' }
 	],
 	place: [
-		{ id: 'mountain', en: 'Mountains', ko: '산', icon: 'landscape' },
-		{ id: 'river', en: 'Rivers', ko: '강', icon: 'water' },
-		{ id: 'cave', en: 'Caves', ko: '동굴', icon: 'hiking' },
-		{ id: 'harbor', en: 'Harbours', ko: '항구', icon: 'sailing' },
+		{ id: 'city', en: 'Cities', ko: '도시', icon: 'location_city' },
+		{ id: 'building', en: 'Buildings', ko: '건물', icon: 'temple_buddhist' },
+		{ id: 'nature', en: 'Nature', ko: '자연', icon: 'landscape' },
+		{ id: 'room', en: 'Rooms', ko: '방', icon: 'meeting_room' },
 		{ id: 'other', en: 'Other', ko: '그 밖', icon: 'place' }
 	],
 	nation: [
@@ -259,12 +372,17 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'sword', en: 'Swords', ko: '칼', icon: 'swords' },
 		{ id: 'instrument', en: 'Instruments', ko: '악기', icon: 'music_note' },
 		{ id: 'clothing', en: 'Clothing', ko: '옷과 관', icon: 'checkroom' },
-		{ id: 'relic', en: 'Relics', ko: '장승·유물', icon: 'temple_buddhist' }
+		{ id: 'relic', en: 'Relics', ko: '유물', icon: 'diamond' }
 	],
 	flower: [
 		{ id: 'revive', en: 'Resurrection', ko: '환생', icon: 'spa' },
 		{ id: 'curse', en: 'Curse blooms', ko: '주화', icon: 'local_fire_department' },
 		{ id: 'life', en: 'Life', ko: '생명', icon: 'favorite' }
+	],
+	group: [
+		{ id: 'historical', en: 'Historical', ko: '역사', icon: 'history' },
+		{ id: 'myth', en: 'Myth', ko: '신화', icon: 'temple_buddhist' },
+		{ id: 'position', en: 'Positions', ko: '직위', icon: 'military_tech' }
 	],
 	relationship: [
 		{ id: 'romance', en: 'Romance', ko: '연인', icon: 'favorite' },
@@ -278,12 +396,238 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'parent', en: 'Parent & Child', ko: '부모와 자식', icon: 'family_restroom' },
 		{ id: 'sibling', en: 'Siblings', ko: '형제자매', icon: 'group' },
 		{ id: 'family', en: 'Family', ko: '가족', icon: 'home' }
+	],
+	event: [
+		{ id: 'three-kingdoms', en: 'Three Kingdoms Wars', ko: '삼국 전쟁', icon: 'swords' },
+		{ id: 'goguryeo-tang', en: 'Goguryeo–Tang War', ko: '고구려·당 전쟁', icon: 'fort' },
+		{ id: 'go-baek', en: 'Go–Baek Alliance War', ko: '고·백 동맹', icon: 'handshake' },
+		{ id: 'alliance', en: 'Silla–Tang Alliance War', ko: '나당 동맹 전쟁', icon: 'groups' },
+		{ id: 'silla-tang', en: 'Silla–Tang War', ko: '나당전쟁', icon: 'sailing' }
 	]
 };
 
 export function wikiSubsOf(kind: WikiKind | 'all'): readonly WikiSubSpec[] {
 	if (kind === 'all') return [];
 	return WIKI_SUBS[kind] ?? [];
+}
+
+/** How a shelf is arranged. `default` keeps that shelf’s own order. */
+export type WikiSortId = 'default' | 'nation' | 'year' | 'power' | 'episodes' | 'tiers';
+
+export type WikiSortSpec = { id: WikiSortId; en: string; ko: string };
+
+const SORT_NATION: WikiSortSpec = { id: 'nation', en: 'Nation', ko: '나라' };
+
+/**
+ * Sort chips per category. Nation where the entries belong to a country.
+ * Year where they are dated and are not a country list themselves.
+ */
+export const WIKI_SORTS: Partial<Record<WikiKind | 'all', readonly WikiSortSpec[]>> = {
+	all: [
+		{ id: 'default', en: 'Category', ko: '분류' },
+		SORT_NATION
+	],
+	character: [
+		{ id: 'default', en: 'Episodes', ko: '등장' },
+		SORT_NATION
+	],
+	god: [
+		{ id: 'default', en: 'Realm', ko: '계' },
+		SORT_NATION
+	],
+	place: [
+		{ id: 'default', en: 'Kind', ko: '종류' },
+		SORT_NATION
+	],
+	people: [
+		{ id: 'default', en: 'Shelf', ko: '선반' },
+		SORT_NATION
+	],
+	organization: [
+		{ id: 'default', en: 'Relevance', ko: '중요도' },
+		SORT_NATION
+	],
+	group: [
+		{ id: 'default', en: 'Shelf', ko: '선반' },
+		SORT_NATION
+	],
+	clan: [
+		{ id: 'default', en: 'Members', ko: '인원' },
+		SORT_NATION
+	],
+	object: [
+		{ id: 'default', en: 'Kind', ko: '종류' },
+		SORT_NATION
+	],
+	animal: [
+		{ id: 'default', en: 'Relevance', ko: '중요도' },
+		SORT_NATION
+	],
+	relationship: [
+		{ id: 'default', en: 'Relevance', ko: '중요도' },
+		SORT_NATION
+	],
+	concept: [
+		{ id: 'default', en: 'Shelf', ko: '선반' },
+		{ id: 'year', en: 'Year', ko: '연대' }
+	],
+	nation: [
+		{ id: 'default', en: 'Relevance', ko: '중요도' },
+		{ id: 'year', en: 'Founded', ko: '건국' }
+	],
+	event: [
+		{ id: 'default', en: 'Category', ko: '분류' },
+		{ id: 'year', en: 'Chronological', ko: '연대' }
+	]
+};
+
+const GENERAL_SORTS: readonly WikiSortSpec[] = [
+	{ id: 'tiers', en: 'Tiers', ko: '등급' },
+	{ id: 'power', en: 'Power', ko: '전력' },
+	{ id: 'nation', en: 'Kingdom', ko: '나라' },
+	{ id: 'episodes', en: 'Episodes', ko: '등장' }
+];
+
+/** Sorts a category offers. Warriors add a power ranking and a kingdom grouping. */
+export function wikiSortsOf(kind: WikiKind | 'all', sub: string | 'all' = 'all'): readonly WikiSortSpec[] {
+	if (kind === 'character' && sub === 'general') return GENERAL_SORTS;
+	return WIKI_SORTS[kind] ?? [];
+}
+
+const CHARACTER_SORTS = new Set<string>(['default', 'nation', 'power', 'episodes', 'tiers']);
+
+export function isWikiSort(
+	kind: WikiKind | 'all',
+	id: string,
+	sub: string | 'all' = 'all'
+): id is WikiSortId {
+	if (kind === 'character' && CHARACTER_SORTS.has(id)) return true;
+	return wikiSortsOf(kind, sub).some((s) => s.id === id);
+}
+
+/**
+ * Field rank out of 100. Unlisted names are not ranked.
+ * Li Shimin is the ceiling. The 95–99 band is one fighter per kingdom, plus him.
+ * Tang commanders sit at 90, except Xue. Abe is 92; Kazuraki, the prince who sent the fleet, is 93.
+ * Hwarang who have seen a field are ranked with them. Sadaham is 80 because he was still a boy.
+ * Restoration captains sit in the 60s and 80s.
+ */
+const GENERAL_POWER: Record<string, number> = {
+	taizong: 99,
+	yushin: 98,
+	gyebek: 98,
+	gesomun: 97,
+	takutsu: 96,
+	xuerengui: 95,
+	munmu: 94,
+	tenji: 93,
+	abe: 92,
+	munduk: 91,
+	sudingfang: 90,
+	lishiji: 90,
+	liurengui: 90,
+	ashinasheer: 90,
+	qibiheli: 90,
+	zhangsunwuji: 90,
+	bidam: 89,
+	alchun: 89,
+	yangmanchun: 88,
+	isabu: 86,
+	pumil: 84,
+	yunchung: 82,
+	boksin: 80,
+	yeontaejo: 80,
+	sadaham: 80,
+	namseng: 78,
+	gwanchang: 78,
+	sangji: 76,
+	sinsunggyeom: 76,
+	yugeumpil: 78,
+	hongyu: 74,
+	daegwanghyun: 70,
+	namgun: 76,
+	mugwan: 76,
+	northcmd: 75,
+	bangul: 74,
+	gusesa: 74,
+	southcmd: 74,
+	unsang: 74,
+	parksulhui: 73,
+	yeonjayu: 73,
+	baehyeongyeong: 72,
+	pumsuk: 72,
+	gwisan: 72,
+	chuhang: 72,
+	bokjikgyeom: 71,
+	goyeonsu: 71,
+	sateksangya: 70,
+	namsan: 70,
+	geochilbu: 70,
+	gohyejin: 69,
+	wonsul: 68,
+	westcmd: 68,
+	xuejitou: 66,
+	yeonggi: 64,
+	yesikjin: 63,
+	mojam: 60,
+	yomyo: 58
+};
+
+/** Martial score out of 100, or undefined when this person is not ranked. */
+export function powerOf(p: Person): number | undefined {
+	return GENERAL_POWER[p.id];
+}
+
+/** Strongest first. Unranked names follow, then by name. */
+export function compareByPower(a: Person, b: Person): number {
+	const pa = powerOf(a) ?? -1;
+	const pb = powerOf(b) ?? -1;
+	if (pa !== pb) return pb - pa;
+	return nameOf(a).localeCompare(nameOf(b));
+}
+
+/** Elite 95–99 sits alone; everything else falls into ordinary decades. */
+function powerBandOf(score: number): number {
+	if (score >= 95) return 95;
+	return Math.floor(score / 10) * 10;
+}
+
+function powerBandTitle(tier: number, ko: boolean): { title: string; subtitle: string } {
+	if (tier < 0) return { title: ko ? '미정' : 'Unranked', subtitle: '' };
+	if (tier === 95) {
+		return {
+			title: '95–99',
+			subtitle: ko ? '나라마다 하나, 그리고 이세민' : 'One from each kingdom, and Li Shimin'
+		};
+	}
+	if (tier === 90) {
+		return { title: ko ? '90대' : '90s', subtitle: '90–94' };
+	}
+	return {
+		title: ko ? `${tier}대` : `${tier}s`,
+		subtitle: `${tier}–${tier + 9}`
+	};
+}
+
+/** Decade bands, strongest first. 95–99 is its own shelf above the ordinary 90s. */
+export function groupByPowerTier(
+	entries: Person[],
+	ko = false
+): { key: string; title: string; subtitle: string; items: Person[] }[] {
+	const buckets = new Map<number, Person[]>();
+	for (const p of [...entries].sort(compareByPower)) {
+		const score = powerOf(p);
+		const tier = score == null ? -1 : powerBandOf(score);
+		const list = buckets.get(tier);
+		if (list) list.push(p);
+		else buckets.set(tier, [p]);
+	}
+	return [...buckets.keys()]
+		.sort((a, b) => b - a)
+		.map((tier) => {
+			const { title, subtitle } = powerBandTitle(tier, ko);
+			return { key: `tier-${tier}`, title, subtitle, items: buckets.get(tier) ?? [] };
+		});
 }
 
 const NEAR_IDS = new Set<string>(LAND_RINGS.near.ids);
@@ -296,20 +640,22 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 	if (sub === 'all' || kind === 'all') return true;
 	switch (kind) {
 		case 'character':
+			// A crown keeps the monarch chip. A score still puts him on Warriors.
+			if (sub === 'general') {
+				return characterRoleOf(p) === 'general' || (onCharacterShelf(p) && powerOf(p) != null);
+			}
 			return characterRoleOf(p) === sub;
 		case 'god':
+			if (isForeignGod(p)) return sub === 'other';
+			if (sub === 'other') return false;
 			return (p.godTier ?? 'unranked') === sub;
 		case 'people':
-			if (sub === 'near') return NEAR_IDS.has(p.id);
-			if (sub === 'far') return FAR_IDS.has(p.id);
-			return true;
+			return peopleShelfOf(p) === sub;
 		case 'concept':
+			if (sub === 'idea-kfa') return isKfaIdea(p);
 			return conceptKindOf(p) === sub;
-		case 'place': {
-			const pk = p.placeKind ?? 'other';
-			if (sub === 'other') return !['mountain', 'river', 'cave', 'harbor'].includes(pk);
-			return pk === sub;
-		}
+		case 'place':
+			return placeShelfOf(p) === sub;
 		case 'nation':
 			if (sub === 'near') return NEAR_POLITIES.has(p.id) || NEAR_IDS.has(p.id);
 			if (sub === 'far') return FAR_POLITIES.has(p.id) || FAR_IDS.has(p.id);
@@ -327,18 +673,64 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 			return true;
 		case 'relationship':
 			return tieStages(p).some((stage) => stage.includes(sub as TieKind));
+		case 'group':
+			return groupShelfOf(p) === sub;
+		case 'event':
+			return p.event?.war === sub;
 		default:
 			return true;
 	}
 }
 
 export function wikiSubCount(kind: WikiKind | 'all', sub: string | 'all'): number {
-	if (kind === 'all') return PROFILES.length;
-	const pool = PROFILES.filter((p) =>
-		kind === 'character' ? onCharacterShelf(p) : kindOf(p) === kind
+	const visible = PROFILES.filter((p) => !isWikiHiddenConcept(p));
+	if (kind === 'all') return visible.length;
+	const pool = visible.filter((p) =>
+		kind === 'character' ? onCharacterShelf(p) : shelfKind(p) === kind
 	);
 	if (sub === 'all') return pool.length;
 	return pool.filter((p) => matchesWikiSub(p, kind, sub)).length;
+}
+
+/** Concepts index: Beliefs / Eras / Figures / Games, then Ideas split by faith. */
+export function groupConceptShelf(
+	entries: Person[],
+	ko = false
+): { key: string; title: string; subtitle: string; items: Person[] }[] {
+	const out: { key: string; title: string; subtitle: string; items: Person[] }[] = [];
+	const top: { key: ConceptKindId; en: string; ko: string; sub: string }[] = [
+		{
+			key: 'belief',
+			en: 'Beliefs',
+			ko: '신앙',
+			sub: 'Musok, the sutras, the Way, the classics, Chundo, a Quaker'
+		},
+		{ key: 'era', en: 'Eras', ko: '시대', sub: 'Hegemonies and the centuries' },
+		{ key: 'figure', en: 'Figures', ko: '인물', sub: 'The ones the prophecy is waiting on' },
+		{ key: 'game', en: 'Games', ko: '놀이', sub: 'Gyuku, Baduk, Janggi' }
+	];
+	for (const s of top) {
+		const items = entries.filter((p) => conceptKindOf(p) === s.key);
+		if (!items.length) continue;
+		out.push({
+			key: s.key,
+			title: ko ? s.ko : s.en,
+			subtitle: ko ? '' : s.sub,
+			items
+		});
+	}
+	const ideas = entries.filter((p) => conceptKindOf(p) === 'idea');
+	for (const faith of IDEA_FAITH_SECTIONS) {
+		const items = ideas.filter((p) => ideaFaithOf(p) === faith.id);
+		if (!items.length) continue;
+		out.push({
+			key: `idea-${faith.id}`,
+			title: ko ? faith.ko : faith.en,
+			subtitle: ko ? '' : faith.sub,
+			items
+		});
+	}
+	return out;
 }
 
 export function kindLabel(p: Person): string {
@@ -494,6 +886,28 @@ export function nationOf(kingdom: Person['kingdom']): Person | undefined {
 /** One of the ten human nations (a civilization, not a dynasty’s borders). */
 export function isCivilization(id: string): boolean {
 	return (CIVILIZATION_IDS as readonly string[]).includes(id);
+}
+
+/**
+ * Belief concepts are rooted in a civilization (Musok → Samhan / Korea, etc.).
+ * Card tags use the civilization’s modern name; the detail page links the period house.
+ */
+export function originCivilizationOf(p: Person): Person | undefined {
+	if (p.conceptKind !== 'belief') return undefined;
+	for (const id of p.groups ?? []) {
+		if (!isCivilization(id)) continue;
+		const civ = byId.get(id);
+		if (civ) return civ;
+	}
+	return undefined;
+}
+
+/** Modern country tag for a belief (Korea, China, India, Rome…), bilingual. */
+export function originLabelOf(p: Person, lang: 'en' | 'ko' = 'en'): string | undefined {
+	const civ = originCivilizationOf(p);
+	if (!civ) return undefined;
+	if (lang === 'ko') return civ.modernName?.ko || civ.korean || civ.name;
+	return civ.modernName?.en || civ.name;
 }
 
 /** A civilization's famous people, each with its wiki profile when the chronicle has one. */
@@ -789,6 +1203,8 @@ export type WikiFilters = {
 	 */
 	art: WikiArtFilter;
 	q: string;
+	/** King for All / The God King. Characters and nations. */
+	series?: 'all' | 'kfa' | 'tgk';
 };
 
 const CHART_RANK = new Map(CHART_NODES.map((n) => [n.id, n.rank as number]));
@@ -1342,6 +1758,34 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'grimreapers', title: 'Grim Reapers', subtitle: 'Kangrim · Haewonmek' }
 ];
 
+/**
+ * Non-Musok pantheons. They keep a class for their own shelf, but on the Gods
+ * index they leave the Musok tiers and sit under Other, grouped by faith.
+ */
+export const FOREIGN_GOD_SHELF_GROUPS: {
+	id: string;
+	title: string;
+	subtitle: string;
+}[] = [
+	{ id: 'buddhistgods', title: 'Buddhist Gods', subtitle: 'Buddha · Amitabha · Miruk' },
+	{ id: 'daoistgods', title: 'Daoist Gods', subtitle: 'Three Pure Ones · Jade Emperor' },
+	{ id: 'christiangods', title: 'The Trinity', subtitle: 'Father · Spirit · Son' }
+];
+
+const FOREIGN_GOD_GROUP_IDS = new Set(FOREIGN_GOD_SHELF_GROUPS.map((g) => g.id));
+
+/** A god named on a foreign faith shelf (Buddhist, Daoist, Christian). */
+export function isForeignGod(p: Person): boolean {
+	return (p.groups ?? []).some((id) => FOREIGN_GOD_GROUP_IDS.has(id));
+}
+
+/** Bottom section for every non-Musok Name on the Gods shelf. */
+export const GOD_OTHER_SECTION = {
+	id: 'other' as const,
+	title: 'Other',
+	subtitle: 'Buddhist · Daoist · Christian'
+};
+
 export type GodShelfSubgroup = {
 	key: string;
 	/** Empty → no gray label (ungrouped leftovers in the tier). */
@@ -1408,31 +1852,38 @@ function realmSubgroups(rest: Person[]): GodShelfSubgroup[] {
 	return labeled;
 }
 
+function ensembleSubgroups(
+	pool: Person[],
+	specs: readonly { id: string; title: string }[]
+): { claimed: Set<string>; subgroups: GodShelfSubgroup[] } {
+	const claimed = new Set<string>();
+	const subgroups: GodShelfSubgroup[] = [];
+	for (const spec of specs) {
+		const items = pool.filter((p) => !claimed.has(p.id) && (p.groups ?? []).includes(spec.id));
+		if (!items.length) continue;
+		for (const p of items) claimed.add(p.id);
+		subgroups.push({
+			key: spec.id,
+			title: spec.title,
+			items: sortGodShelfItems(spec.id, items)
+		});
+	}
+	return { claimed, subgroups };
+}
+
 /**
- * Gods index: class tiers as top-level sections; named ensembles (and leftover
- * realms) as subgroups under each tier. Within an ensemble, `GROUP_ROSTERS` wins.
+ * Gods index: Musok Names by class tier, with named ensembles (and leftover
+ * realms) under each. Foreign pantheons leave the tiers and close the shelf
+ * under Other, grouped by faith. Within an ensemble, `GROUP_ROSTERS` wins.
  */
 export function groupByGodShelf(entries: Person[]): GodShelfGroup[] {
-	return groupByGodTier(entries).map((tier) => {
-		const claimed = new Set<string>();
-		const subgroups: GodShelfSubgroup[] = [];
+	const musok = entries.filter((p) => !isForeignGod(p));
+	const foreign = entries.filter(isForeignGod);
 
-		for (const spec of GOD_SHELF_GROUPS) {
-			const items = tier.items.filter(
-				(p) => !claimed.has(p.id) && (p.groups ?? []).includes(spec.id)
-			);
-			if (!items.length) continue;
-			for (const p of items) claimed.add(p.id);
-			subgroups.push({
-				key: spec.id,
-				title: spec.title,
-				items: sortGodShelfItems(spec.id, items)
-			});
-		}
-
+	const sections = groupByGodTier(musok).map((tier) => {
+		const { claimed, subgroups } = ensembleSubgroups(tier.items, GOD_SHELF_GROUPS);
 		const rest = tier.items.filter((p) => !claimed.has(p.id));
 		if (rest.length) subgroups.push(...realmSubgroups(rest));
-
 		const items = subgroups.flatMap((s) => s.items);
 		return {
 			key: String(tier.tier),
@@ -1442,6 +1893,22 @@ export function groupByGodShelf(entries: Person[]): GodShelfGroup[] {
 			items
 		};
 	});
+
+	if (foreign.length) {
+		const { claimed, subgroups } = ensembleSubgroups(foreign, FOREIGN_GOD_SHELF_GROUPS);
+		const rest = foreign.filter((p) => !claimed.has(p.id));
+		if (rest.length) subgroups.push(...realmSubgroups(rest));
+		const items = subgroups.flatMap((s) => s.items);
+		sections.push({
+			key: GOD_OTHER_SECTION.id,
+			title: GOD_OTHER_SECTION.title,
+			subtitle: GOD_OTHER_SECTION.subtitle,
+			subgroups,
+			items
+		});
+	}
+
+	return sections;
 }
 
 /** English wiki card / hero labels for a god (birth name, epithet, role). */
@@ -1476,6 +1943,20 @@ export function compareWikiEntries(a: Person, b: Person): number {
 	return nameOf(a).localeCompare(nameOf(b));
 }
 
+/** Tang and Yamato sit under the peninsula’s own houses. */
+const FOREIGN_ORG_KINGDOMS = new Set<Person['kingdom']>(['tang', 'yamato']);
+
+/**
+ * Organization shelf: a crest first, then the other Samhan houses, then the
+ * foreign ones. Relevance breaks the ties.
+ */
+export function compareOrganizations(a: Person, b: Person): number {
+	const band = (p: Person) => (p.crest ? 0 : FOREIGN_ORG_KINGDOMS.has(p.kingdom) ? 2 : 1);
+	const order = band(a) - band(b);
+	if (order) return order;
+	return compareWikiEntries(a, b);
+}
+
 /** Characters: episodes they appear in, then name. */
 export function compareCharacters(a: Person, b: Person): number {
 	const episodes = episodeCount(b.id) - episodeCount(a.id);
@@ -1486,13 +1967,19 @@ export function compareCharacters(a: Person, b: Person): number {
 export function filterProfiles(filters: WikiFilters): Person[] {
 	const q = filters.q.trim().toLowerCase();
 	return PROFILES.filter((p) => {
+		if (isWikiHiddenConcept(p)) return false;
 		if (filters.kind !== 'all') {
 			if (filters.kind === 'character') {
 				if (!onCharacterShelf(p)) return false;
-			} else if (kindOf(p) !== filters.kind) return false;
+			} else if (shelfKind(p) !== filters.kind) return false;
 		}
 		if (filters.sub !== 'all' && !matchesWikiSub(p, filters.kind, filters.sub)) return false;
-		if (filters.kingdom !== 'all' && p.kingdom !== filters.kingdom) return false;
+		if (filters.kingdom !== 'all') {
+			if (p.event?.kind === 'phases') return false;
+			if (p.event) {
+				if (!p.event.nations.some((n) => n.kingdom === filters.kingdom)) return false;
+			} else if (p.kingdom !== filters.kingdom) return false;
+		}
 		// Era is character-only metadata. Never hide gods/orgs/nations/places/etc.
 		// for lacking era tags — when an era is selected, filter the character
 		// subset and keep every non-character that matches the other filters.
@@ -1506,6 +1993,10 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 			}
 		}
 		// Story is character-only: keep non-characters when kind is All.
+		if (filters.series && filters.series !== 'all') {
+			const k = shelfKind(p);
+			if ((k === 'character' || k === 'nation') && seriesOf(p) !== filters.series) return false;
+		}
 		if (filters.story !== 'all' && kindOf(p) === 'character') {
 			if (!STORY_CAST.get(filters.story)?.has(p.id)) return false;
 		}
@@ -1554,6 +2045,7 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 		return hasTerm(hay, q);
 	}).sort((a, b) => {
 		if (filters.kind === 'clan') return compareClanEntries(a, b);
+		if (filters.kind === 'organization') return compareOrganizations(a, b);
 		const shelf =
 			(filters.kind === 'character' && onCharacterShelf(a) && onCharacterShelf(b)) ||
 			(kindOf(a) === 'character' && kindOf(b) === 'character');
@@ -1562,11 +2054,90 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 	});
 }
 
+const NATURE_KINDS = new Set(['mountain', 'river', 'harbor', 'cave']);
+
+export type PlaceShelf = 'city' | 'building' | 'nature' | 'room' | 'other';
+
+export function placeShelfOf(p: Person): PlaceShelf {
+	const pk = p.placeKind;
+	if (pk === 'city' || kindOf(p) === 'city') return 'city';
+	if (pk === 'room' || kindOf(p) === 'room') return 'room';
+	if (pk === 'building') return 'building';
+	if (pk && NATURE_KINDS.has(pk)) return 'nature';
+	return 'other';
+}
+
+export type PeopleShelf = 'peoples' | 'north' | 'wa' | 'other';
+
+export function peopleShelfOf(p: Person): PeopleShelf {
+	if (isCivilization(p.id)) return 'peoples';
+	if (p.groups?.includes('tribe-north')) return 'north';
+	if (p.groups?.includes('tribe-wa')) return 'wa';
+	return 'other';
+}
+
+const TGK_KINGDOMS = new Set<Person['kingdom']>(['laterbaekje', 'taebong', 'goryeo']);
+
+/** King for All, or The God King. Characters and nations only. */
+export function seriesOf(p: Person): 'kfa' | 'tgk' | null {
+	const k = shelfKind(p);
+	if (k !== 'character' && k !== 'nation') return null;
+	if ((p.tags ?? []).includes('l3k') || TGK_KINGDOMS.has(p.kingdom)) return 'tgk';
+	return 'kfa';
+}
+
+const PLACE_SHELVES: { key: PlaceShelf; en: string; ko: string }[] = [
+	{ key: 'city', en: 'Cities', ko: '도시' },
+	{ key: 'building', en: 'Buildings', ko: '건물' },
+	{ key: 'nature', en: 'Nature', ko: '자연' },
+	{ key: 'room', en: 'Rooms', ko: '방' },
+	{ key: 'other', en: 'Other', ko: '그 밖' }
+];
+
+const PEOPLE_SHELVES: { key: PeopleShelf; en: string; ko: string }[] = [
+	{ key: 'peoples', en: 'Ten Peoples', ko: '열국' },
+	{ key: 'north', en: 'Northern band', ko: '북쪽' },
+	{ key: 'wa', en: 'Yamato fringe', ko: '왜의 변방' },
+	{ key: 'other', en: 'Other tribes', ko: '그 밖' }
+];
+
+function byKingdomThenName(a: Person, b: Person): number {
+	const ka = KINGDOM_ORDER.indexOf(a.kingdom);
+	const kb = KINGDOM_ORDER.indexOf(b.kingdom);
+	if (ka !== kb) return (ka === -1 ? 99 : ka) - (kb === -1 ? 99 : kb);
+	return a.name.localeCompare(b.name);
+}
+
+/** Places split the way monarchs split by country: a headed shelf per kind of site. */
+export function groupPlaces(entries: Person[], ko: boolean) {
+	return PLACE_SHELVES.map((s) => ({
+		key: s.key,
+		title: ko ? s.ko : s.en,
+		subtitle: '',
+		items: entries.filter((p) => placeShelfOf(p) === s.key).sort(byKingdomThenName)
+	})).filter((s) => s.items.length > 0);
+}
+
+/** Ten Peoples in civilization order; tribes by kingdom, the way monarchs sort. */
+export function groupPeoples(entries: Person[], ko: boolean) {
+	const civ = new Map<string, number>(CIVILIZATION_IDS.map((id, i) => [id, i]));
+	return PEOPLE_SHELVES.map((s) => ({
+		key: s.key,
+		title: ko ? s.ko : s.en,
+		subtitle: '',
+		items: entries
+			.filter((p) => peopleShelfOf(p) === s.key)
+			.sort((a, b) =>
+				s.key === 'peoples' ? (civ.get(a.id) ?? 99) - (civ.get(b.id) ?? 99) : byKingdomThenName(a, b)
+			)
+	})).filter((s) => s.items.length > 0);
+}
+
 export function groupByKind(entries: Person[]): { kind: WikiKind; items: Person[] }[] {
 	const order = WIKI_KINDS.map((k) => k.id);
 	const buckets = new Map<WikiKind, Person[]>();
 	for (const p of entries) {
-		const k = kindOf(p);
+		const k = shelfKind(p);
 		const list = buckets.get(k);
 		if (list) list.push(p);
 		else buckets.set(k, [p]);
@@ -1641,11 +2212,32 @@ function compareByRegnal(a: Person, b: Person): number {
 	return compareWikiEntries(a, b);
 }
 
+function kingdomGroupNames(kid: Person['kingdom'], ko: boolean): { title: string; subtitle: string } {
+	const meta = KINGDOMS[kid];
+	/** Jolbon’s English label collides with Buyeo. */
+	const en = kid === 'jolbon' ? 'Jolbon' : (meta?.label ?? kid);
+	const kr = meta?.korean ?? '';
+	return ko ? { title: kr || en, subtitle: en } : { title: en, subtitle: kr };
+}
+
+/** Dated entries oldest first. Undated ones stay at the end, then by name. */
+export function compareByYear(a: Person, b: Person): number {
+	const ya = a.born ?? Number.POSITIVE_INFINITY;
+	const yb = b.born ?? Number.POSITIVE_INFINITY;
+	if (ya !== yb) return ya - yb;
+	return nameOf(a).localeCompare(nameOf(b));
+}
+
 /**
- * Characters grouped by kingdom, each list ordered by reign seat (제N대).
- * Kingdoms with no one in the filter are skipped. `other` last.
+ * Any shelf grouped by nation. Inside a nation, monarchs follow their seat
+ * and everyone else follows the usual relevance order.
+ * Nations with no one in the filter are skipped. `other` last.
  */
-export function groupByKingdomOrder(entries: Person[]): KingdomOrderGroup[] {
+export function groupByKingdomOrder(
+	entries: Person[],
+	ko = false,
+	within: (a: Person, b: Person) => number = compareByRegnal
+): KingdomOrderGroup[] {
 	const buckets = new Map<Person['kingdom'], Person[]>();
 	for (const p of entries) {
 		const list = buckets.get(p.kingdom);
@@ -1654,29 +2246,20 @@ export function groupByKingdomOrder(entries: Person[]): KingdomOrderGroup[] {
 	}
 	const seen = new Set<Person['kingdom']>();
 	const out: KingdomOrderGroup[] = [];
+	const push = (kid: Person['kingdom'], items: Person[]) => {
+		items.sort(within);
+		const names = kingdomGroupNames(kid, ko);
+		out.push({ key: kid, title: names.title, subtitle: names.subtitle, items });
+	};
 	for (const kid of KINGDOM_ORDER) {
 		const items = buckets.get(kid);
 		if (!items?.length) continue;
 		seen.add(kid);
-		items.sort(compareByRegnal);
-		const meta = KINGDOMS[kid];
-		out.push({
-			key: kid,
-			title: meta?.label ?? kid,
-			subtitle: meta?.korean ?? '',
-			items
-		});
+		push(kid, items);
 	}
 	for (const [kid, items] of buckets) {
 		if (seen.has(kid)) continue;
-		items.sort(compareByRegnal);
-		const meta = KINGDOMS[kid];
-		out.push({
-			key: kid,
-			title: meta?.label ?? kid,
-			subtitle: meta?.korean ?? '',
-			items
-		});
+		push(kid, items);
 	}
 	return out;
 }
@@ -1707,7 +2290,13 @@ export function hasOwnerRoster(p: Person): boolean {
  */
 export function wikiThumbRatio(p: Person): number {
 	const ok = objectKindOf(p);
-	if (ok === 'sword' || ok === 'clothing' || ok === 'relic') return 1;
+	if (ok === 'sword' || ok === 'clothing') return 1;
+	if (ok === 'relic') {
+		/** Landscape place / bow boards stay 2:1; square object boards stay square. */
+		const board = p.avatar ?? p.objectImage ?? '';
+		if (board === '/pl_momal_fire.png' || board === '/obj_jumong_bow.png') return 2;
+		return 1;
+	}
 	if (ok === 'instrument') return 3 / 2;
 	switch (kindOf(p)) {
 		case 'character':
@@ -1792,6 +2381,11 @@ export function clothingOf(personId: string): Person[] {
 	return ownedProfilesOf(personId, 'clothing');
 }
 
+/** Relics a person kept, wore, or proved themselves on. */
+export function relicsOf(personId: string): Person[] {
+	return ownedProfilesOf(personId, 'relic');
+}
+
 /** Primary sword profile for a character — `sword-{personId}` when present. */
 export function swordOfPerson(personId: string): Person | undefined {
 	const direct = byId.get(`sword-${personId}`);
@@ -1825,11 +2419,14 @@ export function groupsOf(p: Person): Person[] {
 	return rows;
 }
 
-/** Characters, gods, and places who list this group in `groups` — the roster. */
+/** Characters, gods, places, and prophesied figures who list this group in `groups` — the roster. */
 export function groupMembersOf(groupId: string): Person[] {
 	const members = PROFILES.filter(
 		(p) =>
-			(p.entity == null || p.entity === 'god' || p.entity === 'place') &&
+			(p.entity == null ||
+				p.entity === 'god' ||
+				p.entity === 'place' ||
+				(p.entity === 'concept' && p.conceptKind === 'figure')) &&
 			(p.groups ?? []).includes(groupId)
 	);
 	const roster = GROUP_ROSTERS[groupId];
@@ -1841,6 +2438,20 @@ export function groupMembersOf(groupId: string): Person[] {
 		if (ia !== ib) return ia - ib;
 		return compareWikiEntries(a, b);
 	});
+}
+
+/** Pantheon / voice groups hanging off a Belief concept, expanded to member cards. */
+export type BeliefRoster = {
+	group: Person;
+	members: Person[];
+};
+
+export function beliefRostersOf(belief: Person): BeliefRoster[] {
+	if (belief.conceptKind !== 'belief') return [];
+	return groupsOf(belief)
+		.filter((g) => !isCivilization(g.id) && (g.entity === 'group' || g.entity == null))
+		.map((group) => ({ group, members: groupMembersOf(group.id) }))
+		.filter((row) => row.members.length > 0);
 }
 
 /** Kinds whose index grows a row of people chips: entries that are about people. */

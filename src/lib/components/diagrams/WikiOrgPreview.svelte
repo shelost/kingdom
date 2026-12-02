@@ -9,8 +9,8 @@
 	import OrgChart from './OrgChart.svelte';
 	import type { Person } from '$lib/people';
 
-	/** Small charts never grow past the old fixed thumbnail scale. */
-	const MAX_FIT = 0.42;
+	/** Fill the corner tile. The tile itself is what sets the size. */
+	const MAX_FIT = 0.92;
 	const PAD = 5;
 
 	let { entry, inset = false }: { entry: Person; inset?: boolean } = $props();

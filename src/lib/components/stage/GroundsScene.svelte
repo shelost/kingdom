@@ -6,13 +6,31 @@
 	import { HTML, OrbitControls } from '@threlte/extras';
 	import type { OrbitControls as OrbitControlsImpl } from 'three/addons/controls/OrbitControls.js';
 	import type { StageSiteId } from '$lib/stage/sites';
-	import { buildSite, weight, LIGHT_MARKS, DEFAULT_LAYERS, type Label, type Layers, type LightMix, type LightPreset, type SiteBuild, type StageApi, type StageDrive, type View } from '$lib/stage/build';
+	import {
+		buildSite,
+		weight,
+		LIGHT_MARKS,
+		DEFAULT_LAYERS,
+		type Gallery,
+		type GallerySort,
+		type Label,
+		type Layers,
+		type LightMix,
+		type LightPreset,
+		type SiteBuild,
+		type StageApi,
+		type StageBuilt,
+		type StageDrive,
+		type StageInset,
+		type View
+	} from '$lib/stage/build';
 	import { withGrids } from '$lib/stage/build/terrain';
 	import { prepareGround } from '$lib/stage/build/groundPool';
 	import { parkSite, siteCacheEpoch, siteCacheKey, takeSite } from '$lib/stage/build/siteCache';
 	import { Post, composeLook, type Look, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, type StageQuality } from '$lib/stage/quality';
 	import { Atmosphere } from '$lib/stage/atmosphere';
+	import { studioRoom } from '$lib/stage/studio';
 	import { BATTLES } from '$lib/battles';
 	import { stageBattle, type BattleFit, type BattleStage } from '$lib/stage/battle3d';
 
@@ -31,6 +49,11 @@
 		phase = 0,
 		fit,
 		drive,
+		refocus = 0,
+		sort = 'category',
+		selected = null,
+		inset,
+		onselect,
 		onbusy,
 		onbuilt,
 		onapi
@@ -51,9 +74,16 @@
 		fit?: BattleFit;
 		/** A camera steered from outside; read every frame while `on`. */
 		drive?: StageDrive;
+		/** Bump to fly to `view` again when it is already the one chosen. */
+		refocus?: number;
+		/** Gallery sites: how the exhibits line up, and the one brought forward. */
+		sort?: GallerySort;
+		selected?: string | null;
+		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
+		inset?: StageInset;
+		onselect?: (id: string | null) => void;
 		onbusy?: (busy: boolean) => void;
-		/** `all*` hold every era's views and labels, for a page that plans its own shots. */
-		onbuilt?: (info: { views: View[]; labels: Label[]; ms: number; allViews?: View[]; allLabels?: Label[] } | null) => void;
+		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
 	} = $props();
 
@@ -205,6 +235,8 @@
 	const sunDir = new THREE.Vector3();
 	let pmrem: THREE.PMREMGenerator | null = null;
 	let envTarget: THREE.WebGLRenderTarget | null = null;
+	/** A lit studio room for gallery sites: polished metal needs bright panels and dark walls to mirror. */
+	let studioTarget: THREE.WebGLRenderTarget | null = null;
 	// the reflection pass sees the same sky through twin meshes sharing its materials, on a small cube
 	const skyScene = new THREE.Scene();
 	const envSky = new THREE.Mesh(sky.geometry, sky.material);
@@ -291,7 +323,8 @@
 		if (!realm) return atHour(hourOfDay);
 		const id = realm.light ?? 'day';
 		const preset = PRESETS[id];
-		const look = realm.bare ? { ...preset.look, vignette: 0, shadows: '#ffffff', highlights: '#ffffff' } : preset.look;
+		const baseLook = realm.bare ? { ...preset.look, vignette: 0, shadows: '#ffffff', highlights: '#ffffff' } : preset.look;
+		const look = realm.bloom != null ? { ...baseLook, bloom: realm.bloom } : baseLook;
 		return { preset: { ...preset, look }, bucket: id, mix: { a: id, b: id, t: 0 } };
 	}
 
@@ -307,6 +340,19 @@
 
 	function paintEnv() {
 		pmrem ??= new THREE.PMREMGenerator(renderer);
+		if (built?.realm?.studio) {
+			if (!studioTarget) {
+				const room = studioRoom();
+				studioTarget = pmrem.fromScene(room.scene, 0.015);
+				room.dispose();
+			}
+			scene.environment = studioTarget.texture;
+			scene.environmentIntensity = envIntensity;
+			built.setEnv(studioTarget.texture);
+			envDirty = false;
+			envAt = clock;
+			return;
+		}
 		// reflections see a bare realm's white at its true colour, or the coloured waters would wash out
 		const gain = domeMat.uniforms.gain.value;
 		domeMat.uniforms.gain.value = 1;
@@ -334,9 +380,9 @@
 		sunLight.color.set(realm?.sun ?? p.sun);
 		sunLight.intensity = realm?.sunI ?? p.sunI;
 		hemi.color.set(realm?.hemi ?? p.sky);
-		hemi.groundColor.set(p.ground);
-		hemi.intensity = p.hemiI;
-		renderer.toneMappingExposure = p.exposure;
+		hemi.groundColor.set(realm?.ground ?? p.ground);
+		hemi.intensity = realm?.hemiI ?? p.hemiI;
+		renderer.toneMappingExposure = realm?.exposure ?? p.exposure;
 
 		const u = sky.material.uniforms;
 		u.turbidity.value = p.turbidity;
@@ -371,7 +417,7 @@
 		}
 		fog.color.copy(haze);
 		if (realm?.bare) fog.color.multiplyScalar(BARE_GAIN);
-		envIntensity = p.env;
+		envIntensity = realm?.env ?? p.env;
 		scene.environmentIntensity = envIntensity;
 		post?.setLook(composeLook(p.look, untrack(() => style)));
 		untrack(() => built)?.setLight(lightMix);
@@ -395,6 +441,7 @@
 			skyTarget.dispose();
 			atmosphere.dispose();
 			envTarget?.dispose();
+			studioTarget?.dispose();
 			pmrem?.dispose();
 			scene.environment = null;
 			scene.background = null;
@@ -482,6 +529,10 @@
 	/* ---------------------------------------------------------- build the site */
 
 	let firstView = true;
+	/** A site this small is a gallery walked at arm's length, not a ground seen from a hill. */
+	const CLOSE_RADIUS = 60;
+	/** How far up its own ray the sun stands from what the camera looks at. */
+	let sunReach = 2500;
 	/** Last snow state sent to the sky, so a year change only rebuilds the air when snow actually starts or stops. */
 	let snowShown: boolean | null = null;
 	/** Longest wait on the ground workers before the main thread samples the ground itself. A late answer still fills their cache. */
@@ -492,6 +543,24 @@
 		made.setEnv(envTarget?.texture ?? null);
 		made.setLayers(untrack(() => layers));
 		atmosphere.setSite(made.lamps, made.center, made.weather, !!made.realm?.bare);
+		// Close-range museum/gallery builds need a tighter near plane, orbit zoom and shadow depth range than 2 km fortresses
+		const close = made.radius <= CLOSE_RADIUS;
+		const cam = camera.current as THREE.PerspectiveCamera | undefined;
+		if (cam) {
+			cam.near = close ? 0.04 : 2;
+			cam.updateProjectionMatrix();
+		}
+		if (controls) {
+			controls.minDistance = close ? 0.18 : 6;
+			controls.maxDistance = close ? 60 : 9000;
+		}
+		// the sun stands a few metres off a gallery, so its depth map resolves a spangle's shadow on its own crown
+		sunReach = close ? 40 : 2500;
+		sunLight.shadow.camera.near = close ? 1 : 10;
+		sunLight.shadow.camera.far = close ? 90 : 6000;
+		sunLight.shadow.bias = close ? -0.00012 : -0.00035;
+		sunLight.shadow.normalBias = close ? 0.003 : 0.35;
+		home = null;
 		// the land and walls come up out of the plain; the shadow waits until they stand
 		made.rise();
 		sunLight.shadow.intensity = 0;
@@ -602,6 +671,19 @@
 		fight?.setPhase(phase);
 	});
 
+	/** Tell the page what stands. Views go out as copies: a gallery renames and re-aims its own when it re-sorts. */
+	function emitBuilt(b: SiteBuild, f: BattleStage | null) {
+		const list = (f ? [...f.views, ...b.activeViews] : b.activeViews).map((v) => ({ ...v }));
+		onbuilt?.({
+			views: list,
+			labels: b.activeLabels,
+			ms: 0,
+			allViews: b.views,
+			allLabels: b.labels,
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort } : undefined
+		});
+	}
+
 	// the page hears the site's views for this year, plus the battle's when one is playing
 	$effect(() => {
 		const b = built;
@@ -611,9 +693,7 @@
 			onbuilt?.(null);
 			return;
 		}
-		untrack(() =>
-			onbuilt?.({ views: f ? [...f.views, ...b.activeViews] : b.activeViews, labels: b.activeLabels, ms: 0, allViews: b.views, allLabels: b.labels })
-		);
+		untrack(() => emitBuilt(b, f));
 	});
 
 	$effect(() => {
@@ -662,10 +742,13 @@
 
 	/* ---------------------------------------------------------- camera views */
 
-	type Tween = { from: THREE.Vector3; to: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3; fromFov: number; toFov: number; t: number };
+	type Tween = { from: THREE.Vector3; to: THREE.Vector3; fromT: THREE.Vector3; toT: THREE.Vector3; fromFov: number; toFov: number; t: number; dur: number };
 	let tween: Tween | null = null;
+	/** Seconds a camera move takes between named views, and the shorter glide onto one feature. */
+	const FLIGHT = 1.6;
+	const GLIDE = 1.15;
 
-	function goTo(v: View, jump: boolean) {
+	function goTo(v: View, jump: boolean, dur = FLIGHT) {
 		const cam = camera.current as THREE.PerspectiveCamera;
 		if (!controls) return;
 		const to = new THREE.Vector3(...v.pos);
@@ -680,19 +763,39 @@
 			tween = null;
 			return;
 		}
-		tween = { from: cam.position.clone(), to, fromT: controls.target.clone(), toT, fromFov: cam.fov, toFov, t: 0 };
+		tween = { from: cam.position.clone(), to, fromT: controls.target.clone(), toT, fromFov: cam.fov, toFov, t: 0, dur };
 	}
 
-	/** Pull in on a labelled feature, keeping the current orbit angle. */
+	// a hand on the canvas always wins: a flight in progress stops where it is and the drag starts at once
+	$effect(() => {
+		const c = controls;
+		if (!c) return;
+		const stop = () => (tween = null);
+		c.addEventListener('start', stop);
+		return () => c.removeEventListener('start', stop);
+	});
+
+	/**
+	 * Glide in on a named feature and frame it, keeping the current orbit angle. The frame is sized
+	 * to the feature when it says how big it is, and to the site otherwise; a second click on the
+	 * same feature closes in further.
+	 */
 	function focusLabel(l: Label) {
 		if (!controls || !built) return;
 		const cam = camera.current as THREE.PerspectiveCamera;
-		const aim = new THREE.Vector3(l.at[0], l.at[1] - 3, l.at[2]);
+		const close = built.radius <= CLOSE_RADIUS;
+		const span = l.size ?? (close ? built.radius * 0.05 : THREE.MathUtils.clamp(built.radius * 0.045, 12, 60));
+		// a tag floats above what it names
+		const aim = new THREE.Vector3(l.at[0], l.at[1] - (close ? Math.min(0.25, span * 0.3) : 3), l.at[2]);
 		const offset = cam.position.clone().sub(controls.target);
 		if (offset.lengthSq() < 1e-4) offset.set(0.55, 0.4, 0.85);
-		const dist = THREE.MathUtils.clamp(offset.length() * 0.32, 24, 180);
+		const floor = close ? 0.4 : 14;
+		let dist = Math.max(floor, span * 2.5);
+		const now = cam.position.distanceTo(aim);
+		if (now < dist * 1.15) dist = Math.max(floor, now * 0.55);
 		offset.setLength(dist);
 		if (Math.abs(offset.y) < dist * 0.14) offset.y = dist * 0.3;
+		home = null;
 		goTo(
 			{
 				id: l.id,
@@ -702,7 +805,8 @@
 				target: [aim.x, aim.y, aim.z],
 				fov: 42
 			},
-			false
+			false,
+			GLIDE
 		);
 	}
 
@@ -721,12 +825,131 @@
 		const b = built;
 		const id = view;
 		const extra = fight?.views ?? [];
+		void refocus;
 		if (!b || !controls) return;
 		const list = b.activeViews;
 		const v = extra.find((x) => x.id === id) ?? list.find((x) => x.id === id) ?? list[0];
 		if (!v) return;
+		// a named view is a new place to stand: setting a picked exhibit down no longer flies back
+		home = null;
 		goTo(v, firstView);
 		firstView = false;
+	});
+
+	/* ---------------------------------------------------------- galleries: sort, pick, bring forward */
+
+	/** Where the camera stood before an exhibit was brought forward, to go back to when it is set down. */
+	let home: View | null = null;
+	const raycaster = new THREE.Raycaster();
+	const pointer = new THREE.Vector2();
+	const NO_INSET: StageInset = { right: 0, bottom: 0 };
+
+	/** Stand in front of the exhibit and fit it into the part of the canvas the panel leaves free. */
+	function frameExhibit(gallery: Gallery, id: string, pad: StageInset) {
+		const f = gallery.focus(id);
+		if (!f || !controls) return;
+		const cam = camera.current as THREE.PerspectiveCamera;
+		if (!home) {
+			const pos = tween ? tween.to : cam.position;
+			const target = tween ? tween.toT : controls.target;
+			home = { id: 'home', en: '', ko: '', pos: [pos.x, pos.y, pos.z], target: [target.x, target.y, target.z], fov: tween ? tween.toFov : cam.fov };
+		}
+		const fov = 32;
+		const tan = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+		const right = Math.min(0.7, Math.max(0, pad.right));
+		const bottom = Math.min(0.6, Math.max(0, pad.bottom));
+		// the page's top bar floats over the canvas too
+		const top = Math.min(0.2, 64 / Math.max(1, $size.height));
+		const tall = 1 - top - bottom;
+		// a margin all round, so a turning piece never touches an edge of what is left
+		const dist = Math.max((f.size[1] * 0.5 * 1.36) / (tan * tall), (f.size[0] * 0.5 * 1.55) / (tan * cam.aspect * (1 - right)), 0.5);
+		const pitch = 0.15;
+		const back = new THREE.Vector3(Math.sin(f.yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(f.yaw) * Math.cos(pitch));
+		const side = new THREE.Vector3(0, 1, 0).cross(back).normalize();
+		const up = back.clone().cross(side);
+		// the piece sits in the middle of the free part, so the camera aims a little toward the panel and the bars
+		const aim = new THREE.Vector3(...f.center).addScaledVector(side, right * dist * tan * cam.aspect).addScaledVector(up, (top - bottom) * dist * tan);
+		const pos = aim.clone().addScaledVector(back, dist);
+		goTo({ id, en: '', ko: '', pos: [pos.x, pos.y, pos.z], target: [aim.x, aim.y, aim.z], fov }, false, GLIDE);
+	}
+
+	// the stands glide to their new rows; a row view follows its row, which has a new width
+	$effect(() => {
+		const b = built;
+		const mode = sort;
+		const gallery = b?.gallery;
+		if (!b || !gallery || gallery.sort === mode) return;
+		untrack(() => {
+			gallery.arrange(mode);
+			emitBuilt(b, fight);
+			if (selected || !controls) return;
+			const v = b.activeViews.find((x) => x.id === view);
+			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	$effect(() => {
+		const b = built;
+		const id = selected;
+		const pad = inset ?? NO_INSET;
+		const right = pad.right;
+		const bottom = pad.bottom;
+		const gallery = b?.gallery;
+		if (!gallery || !controls) return;
+		untrack(() => {
+			gallery.select(id);
+			if (id) frameExhibit(gallery, id, { right, bottom });
+			else if (home) {
+				goTo(home, false, GLIDE);
+				home = null;
+			}
+		});
+	});
+
+	// a click that did not drag picks the exhibit under it; a click on open floor sets the picked one down
+	$effect(() => {
+		const el = renderer.domElement;
+		let downX = 0;
+		let downY = 0;
+		let downAt = 0;
+		let hovering = false;
+		const hit = (e: PointerEvent): string | null => {
+			const gallery = built?.gallery;
+			if (!gallery) return null;
+			const box = el.getBoundingClientRect();
+			pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1);
+			raycaster.setFromCamera(pointer, camera.current);
+			return gallery.pick(raycaster);
+		};
+		const onDown = (e: PointerEvent) => {
+			downX = e.clientX;
+			downY = e.clientY;
+			downAt = e.button === 0 ? performance.now() : 0;
+		};
+		const onUp = (e: PointerEvent) => {
+			if (!downAt || !built?.gallery) return;
+			const still = Math.hypot(e.clientX - downX, e.clientY - downY) < 6 && performance.now() - downAt < 600;
+			downAt = 0;
+			if (!still) return;
+			const id = hit(e);
+			if (id !== selected) onselect?.(id);
+		};
+		const onMove = (e: PointerEvent) => {
+			if (e.pointerType !== 'mouse' || e.buttons || !built?.gallery) return;
+			const over = hit(e) != null;
+			if (over === hovering) return;
+			hovering = over;
+			el.style.cursor = over ? 'pointer' : '';
+		};
+		el.addEventListener('pointerdown', onDown);
+		el.addEventListener('pointerup', onUp);
+		el.addEventListener('pointermove', onMove);
+		return () => {
+			el.removeEventListener('pointerdown', onDown);
+			el.removeEventListener('pointerup', onUp);
+			el.removeEventListener('pointermove', onMove);
+			if (hovering) el.style.cursor = '';
+		};
 	});
 
 	/* ---------------------------------------------------------- per frame */
@@ -752,7 +975,7 @@
 		noteMotion(cam, controls?.target ?? focus);
 		const moving = clock - lastMove < SETTLE;
 		if (tween && controls) {
-			tween.t = Math.min(1, tween.t + delta / 1.6);
+			tween.t = Math.min(1, tween.t + delta / tween.dur);
 			const k = tween.t < 0.5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
 			cam.position.lerpVectors(tween.from, tween.to, k);
 			controls.target.lerpVectors(tween.fromT, tween.toT, k);
@@ -783,11 +1006,15 @@
 			shadowReady = false;
 		}
 		if (sunLight.shadow.intensity < 1) sunLight.shadow.intensity = Math.min(1, sunLight.shadow.intensity + delta * 1.5);
+		// a gallery whose stands are gliding or whose picked piece is turning redraws its small shadow map every frame
+		const live = !!built.live;
 		// redrawing the shadow map costs a frame or more; keep the last one until the camera and sun hold still
-		if (shadowReady && (moving || clock - lastLight < LIGHT_SETTLE)) return;
+		if (shadowReady && !live && (moving || clock - lastLight < LIGHT_SETTLE)) return;
 
-		const reach = THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.75, 70, built.radius);
+		const minReach = built.radius <= CLOSE_RADIUS ? 2.4 : Math.min(70, Math.max(8, built.radius * 0.55));
+		const reach = THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.75, minReach, Math.max(minReach, built.radius));
 		const key = `${built.root.uuid}|${Math.round(focus.x / (reach * 0.08))}|${Math.round(focus.z / (reach * 0.08))}|${Math.round(Math.log(reach) * 12)}`;
+		if (live) sunLight.shadow.needsUpdate = true;
 		if (key === shadowKey) return;
 		shadowKey = key;
 		shadowReady = true;
@@ -798,7 +1025,7 @@
 		sc.top = reach;
 		sc.bottom = -reach;
 		sc.updateProjectionMatrix();
-		sunLight.position.copy(focus).addScaledVector(sunDir, 2500);
+		sunLight.position.copy(focus).addScaledVector(sunDir, sunReach);
 		sunLight.target.position.copy(focus);
 		sunLight.target.updateMatrixWorld();
 	});
@@ -847,10 +1074,12 @@
 	<OrbitControls
 		bind:ref={controls}
 		enableDamping
-		dampingFactor={0.08}
+		dampingFactor={0.24}
 		maxPolarAngle={Math.PI / 2.04}
 		minDistance={6}
 		maxDistance={9000}
+		rotateSpeed={0.9}
+		panSpeed={1.15}
 		zoomSpeed={1.1}
 		screenSpacePanning
 	/>

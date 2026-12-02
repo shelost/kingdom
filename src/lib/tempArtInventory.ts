@@ -3,7 +3,6 @@
  * Only files referenced by the chronicle (story / people / image-people).
  * Regenerate: `node scripts/sync-temp-deploy.mjs` (or sync-temp-art-inventory.mjs).
  */
-	['prologue-wake-shadow', '/temp/prologue-wake-shadow.jpg'],
 
 /** slot id → public URL (`/temp/{file}`) */
 export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
@@ -24,6 +23,7 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['bupmin-birth-lantern', '/temp/bupmin-birth-lantern.jpg'],
 	['ch_dragon_king', '/temp/ch_dragon_king.png'],
 	['ch_rabbit_king', '/temp/ch_rabbit_king.png'],
+	['chunchu-study-relics', '/temp/chunchu-study-relics.jpg'],
 	['council-seq-overhead', '/temp/council-seq-overhead.jpg'],
 	['council-tea-cups', '/temp/council-tea-cups.jpg'],
 	['daebyeol-disc', '/temp/daebyeol-disc.jpg'],
@@ -97,12 +97,14 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['gs-spent-flower', '/temp/gs-spent-flower.jpg'],
 	['gs-third-seat', '/temp/gs-third-seat.jpg'],
 	['gs-west-morning', '/temp/gs-west-morning.jpg'],
+	['gwanchang-sadaham-cap', '/temp/gwanchang-sadaham-cap.jpg'],
 	['gyebek-sig-eye', '/temp/gyebek-sig-eye.jpg'],
 	['gyebek-sig-hooves', '/temp/gyebek-sig-hooves.jpg'],
 	['gyebek-sig-impact', '/temp/gyebek-sig-impact.jpg'],
 	['gyebek-sword', '/temp/gyebek-sword.jpg'],
 	['hadong-empty-saddle', '/temp/hadong-empty-saddle.jpg'],
 	['hadong-rein-knot', '/temp/hadong-rein-knot.jpg'],
+	['haemosu-crow-and-sword', '/temp/haemosu-crow-and-sword.jpg'],
 	['harmony-council', '/temp/harmony-council.jpg'],
 	['hc-pavilion-charm', '/temp/hc-pavilion-charm.jpg'],
 	['heat-suro-palace-wall', '/temp/heat-suro-palace-wall.jpg'],
@@ -120,6 +122,7 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['hek-haemosu-sky', '/temp/hek-haemosu-sky.jpg'],
 	['hek-haewonmek-named', '/temp/hek-haewonmek-named.jpg'],
 	['hek-helmet-closes', '/temp/hek-helmet-closes.jpg'],
+	['hek-iron-band', '/temp/hek-iron-band.jpg'],
 	['hek-king-war-helm', '/temp/hek-king-war-helm.jpg'],
 	['hek-lead-charge', '/temp/hek-lead-charge.jpg'],
 	['hek-lightning-left', '/temp/hek-lightning-left.jpg'],
@@ -156,12 +159,18 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['hlk-witness', '/temp/hlk-witness.jpg'],
 	['hlk-yamcha', '/temp/hlk-yamcha.jpg'],
 	['hunt-alchun-catch', '/temp/hunt-alchun-catch.jpg'],
+	['hyuk-ref-bride', '/temp/hyuk-ref-bride.jpg'],
+	['hyuk-ref-crown', '/temp/hyuk-ref-crown.jpg'],
+	['hyuk-ref-dragon', '/temp/hyuk-ref-dragon.jpg'],
+	['hyuk-ref-hatch', '/temp/hyuk-ref-hatch.jpg'],
+	['hyuk-ref-kneel', '/temp/hyuk-ref-kneel.jpg'],
 	['innuendo-heo-red-sail-dawn', '/temp/innuendo-heo-red-sail-dawn.jpg'],
 	['jade-bidam-ledge', '/temp/jade-bidam-ledge.jpg'],
 	['jade-cornice', '/temp/jade-cornice.jpg'],
 	['jesang-boot', '/temp/jesang-boot.jpg'],
 	['jesang-kangrim', '/temp/jesang-kangrim.jpg'],
 	['jinduk-chunma-yard', '/temp/jinduk-chunma-yard.jpg'],
+	['kangrim-red-skein', '/temp/kangrim-red-skein.jpg'],
 	['kr-black-coat', '/temp/kr-black-coat.jpg'],
 	['kr-three-rivers', '/temp/kr-three-rivers.jpg'],
 	['mu-sinrok-pagoda', '/temp/mu-sinrok-pagoda.jpg'],
@@ -186,6 +195,7 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['prologue-wake-gone', '/temp/prologue-wake-gone.jpg'],
 	['prologue-wake-look', '/temp/prologue-wake-look.jpg'],
 	['prologue-wake-rise', '/temp/prologue-wake-rise.jpg'],
+	['prologue-wake-shadow', '/temp/prologue-wake-shadow.jpg'],
 	['prologue-wake-smell', '/temp/prologue-wake-smell.jpg'],
 	['prologue-x-minhwa-tiger', '/temp/prologue-x-minhwa-tiger.jpg'],
 	['prologue-x-mural-heaven', '/temp/prologue-x-mural-heaven.jpg'],
@@ -544,6 +554,7 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['wu-hall-04-how', '/temp/wu-hall-04-how.jpg'],
 	['yellow-general', '/temp/yellow-general.jpg'],
 	['yeon-shadow', '/temp/yeon-shadow.jpg'],
+	['yeon-ulbul-hat', '/temp/yeon-ulbul-hat.jpg'],
 	['ys-charm-decree', '/temp/ys-charm-decree.jpg'],
 	['ys-charm-paints', '/temp/ys-charm-paints.jpg'],
 	['ys-charm-presents', '/temp/ys-charm-presents.jpg'],
@@ -551,6 +562,11 @@ export const TEMP_ART_BY_ID: ReadonlyMap<string, string> = new Map([
 	['yuhwa-exile-walkway-stumble', '/temp/yuhwa-exile-walkway-stumble.jpg'],
 	['yushin-big-star-lift', '/temp/yushin-big-star-lift.jpg'],
 	['yushin-hangyul-forehead', '/temp/yushin-hangyul-forehead.jpg'],
+	['yushin-treasure-tomb', '/temp/yushin-treasure-tomb.jpg'],
+	['saingeom-ref', '/temp/saingeom-ref.png'],
+	['saingeom-board-alt', '/temp/saingeom-board-alt.png'],
+	['chiljido-forge', '/temp/chiljido-forge.jpg'],
+	['chiljido', '/temp/chiljido.jpg'],
 ]);
 
 export function tempArtPath(id: string): string | undefined {

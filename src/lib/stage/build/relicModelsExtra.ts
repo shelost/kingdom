@@ -1,0 +1,819 @@
+import * as THREE from 'three';
+import { rng } from './geo';
+import { bandMesh, beads, budShape, cubicPts, hang, poly, quadPts, ribbon, sheet, type OrientedPt, type Pt } from './crownModels';
+import { edgedPlate, type RelicMats } from './relicModels';
+import { feather, stripGeo, taperedTube } from './relicSurface';
+
+/**
+ * More of the Samhan wardrobe and armoury at true size (metres): feather caps beyond the twin-pheasant
+ * jougwan, the Baekje silver-flower and winged caps, gold cap ornaments, and the Tang halberd.
+ */
+
+/* ------------------------------------------------------------------ shared parts */
+
+/** A cap body turned on a lathe from a brim-to-crown profile, then pressed to the head's oval. */
+function latheCap(profile: Pt[], mat: THREE.Material, sx = 1, sz = 1): THREE.Mesh {
+	const mesh = new THREE.Mesh(
+		new THREE.LatheGeometry(
+			profile.map(([r, y]) => new THREE.Vector2(r, y)),
+			64
+		),
+		mat
+	);
+	mesh.scale.set(sx, 1, sz);
+	mesh.castShadow = true;
+	mesh.receiveShadow = true;
+	return mesh;
+}
+
+/** Seams or ribs running from the brim to the crown along a lathe profile. */
+function meridians(g: THREE.Group, profile: Pt[], mat: THREE.Material, count: number, sx: number, sz: number, r: number, turn = 0): void {
+	for (let i = 0; i < count; i++) {
+		const a = (i / count) * Math.PI * 2 + turn;
+		const pts = profile.map(([pr, y]) => new THREE.Vector3(Math.sin(a) * (pr + r * 0.6) * sx, y, Math.cos(a) * (pr + r * 0.6) * sz));
+		g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, r, 6, false), mat));
+	}
+}
+
+/** Silk chin cords falling from the temples and meeting under the jaw. */
+function chinCords(g: THREE.Group, mat: THREE.Material, r: number): void {
+	for (const s of [1, -1]) {
+		const cord = new THREE.Mesh(
+			taperedTube(
+				[
+					new THREE.Vector3(s * r, 0.012, 0.008),
+					new THREE.Vector3(s * (r + 0.006), -0.05, 0.024),
+					new THREE.Vector3(s * (r - 0.014), -0.125, 0.038),
+					new THREE.Vector3(s * (r - 0.032), -0.18, 0.044)
+				],
+				0.0026,
+				0.0022,
+				{ segs: 18, radial: 6 }
+			),
+			mat
+		);
+		g.add(cord);
+	}
+}
+
+/** Fold a flat ornament down its centre line, the way Baekje silver cap flowers were creased. */
+function vFold(geo: THREE.BufferGeometry, k: number): THREE.BufferGeometry {
+	const p = geo.attributes.position;
+	for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - Math.abs(p.getX(i)) * k);
+	geo.computeVertexNormals();
+	return geo;
+}
+
+/** A fan-shaped ginkgo leaf plaque with a notched, scalloped rim, stem at the origin. */
+function ginkgoShape(r: number): THREE.Shape {
+	const pts: Pt[] = [
+		[-r * 0.06, 0],
+		[r * 0.06, 0]
+	];
+	for (let i = 0; i <= 28; i++) {
+		const a = THREE.MathUtils.degToRad(28 + (i / 28) * 124);
+		const notch = 1 - 0.16 * Math.exp(-(((a - Math.PI / 2) / 0.12) ** 2));
+		const rr = r * notch * (1 + 0.025 * Math.sin(a * 22));
+		pts.push([Math.cos(a) * rr, r * 0.12 + Math.sin(a) * rr]);
+	}
+	return poly(pts);
+}
+
+/** Points round a rounded square (superellipse), for the square-crowned caps. */
+function squarish(r: number, n = 48, power = 4.2): Pt[] {
+	const pts: Pt[] = [];
+	for (let i = 0; i < n; i++) {
+		const a = (i / n) * Math.PI * 2;
+		const ca = Math.cos(a);
+		const sa = Math.sin(a);
+		const k = Math.pow(Math.pow(Math.abs(ca), power) + Math.pow(Math.abs(sa), power), -1 / power);
+		pts.push([ca * k * r, sa * k * r]);
+	}
+	return pts;
+}
+
+/* ------------------------------------------------------------------ feather caps */
+
+/**
+ * Crow-feather cap of Haemosu (오우관, `obj_crow_cap.png`): a small black silk skullcap under a gold
+ * vine band, gold seams running to a button, and two black crow flight feathers rising from ginkgo-leaf
+ * gold plaques at the temples, with down at their roots. The feathers are black; the blue is only gloss.
+ */
+export function crowCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-crow-cap';
+	const SX = 0.92;
+	const SZ = 1.06;
+	const profile: Pt[] = [
+		[0.086, 0],
+		[0.088, 0.02],
+		[0.08, 0.05],
+		[0.058, 0.074],
+		[0.028, 0.087],
+		[0, 0.09]
+	];
+	g.add(latheCap(profile, mats.silk, SX, SZ));
+
+	const band = bandMesh(0.0868, 0.0902, 0.022, mats.gold);
+	band.position.y = 0.011;
+	band.scale.set(SX, 1, SZ);
+	g.add(band);
+	// a running vine chased round the band, with a leaf bead at every turn
+	const vine: THREE.Vector3[] = [];
+	for (let i = 0; i < 96; i++) {
+		const a = (i / 96) * Math.PI * 2;
+		vine.push(new THREE.Vector3(Math.sin(a) * 0.0912 * SX, 0.011 + 0.0055 * Math.sin(a * 12), Math.cos(a) * 0.0912 * SZ));
+	}
+	g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(vine, true), 192, 0.0011, 6, true), mats.gold));
+	const leaves: THREE.Vector3[] = [];
+	for (let i = 0; i < 24; i++) {
+		const a = ((i + 0.5) / 24) * Math.PI * 2;
+		leaves.push(new THREE.Vector3(Math.sin(a) * 0.0916 * SX, 0.011 + (i % 2 ? -0.0072 : 0.0072), Math.cos(a) * 0.0916 * SZ));
+	}
+	beads(g, leaves, mats.gold, 0.0019);
+
+	meridians(g, profile.slice(1), mats.gold, 6, SX, SZ, 0.0012, Math.PI / 6);
+	const button = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 14, 10), mats.gold);
+	button.position.y = 0.091;
+	button.scale.y = 0.7;
+	g.add(button);
+
+	for (const s of [1, -1] as const) {
+		const a = s * 0.62;
+		const root = new THREE.Vector3(Math.sin(a) * 0.09 * SX, 0.024, Math.cos(a) * 0.09 * SZ);
+		const plaque = new THREE.Mesh(sheet(ginkgoShape(0.03), 0.0009, 10), mats.gold);
+		plaque.position.copy(root);
+		plaque.rotation.y = a;
+		plaque.rotation.x = -0.12;
+		plaque.castShadow = true;
+		g.add(plaque);
+
+		const face = new THREE.Vector3(s * 0.35, 0.2, 1);
+		g.add(
+			feather({
+				spine: [
+					root.clone().add(new THREE.Vector3(0, 0.006, 0.002)),
+					root.clone().add(new THREE.Vector3(s * 0.012, 0.09, -0.01)),
+					root.clone().add(new THREE.Vector3(s * 0.032, 0.185, -0.046)),
+					root.clone().add(new THREE.Vector3(s * 0.058, 0.27, -0.102))
+				],
+				width: 0.05,
+				face,
+				vane: mats.featherCrow,
+				quill: mats.quillDark,
+				camber: 0.14,
+				twist: s * 0.3,
+				sway: 0.016
+			})
+		);
+		// down at the root: three short, soft feathers splayed over the plaque
+		for (const [dx, dz, lean] of [
+			[0.016, 0.004, 0.5],
+			[-0.012, 0.006, -0.45],
+			[0.002, 0.01, 0.05]
+		] as const) {
+			const base = root.clone().add(new THREE.Vector3(0, 0.012, 0.004));
+			g.add(
+				feather({
+					spine: [base, base.clone().add(new THREE.Vector3(s * dx + lean * 0.012, 0.024, dz)), base.clone().add(new THREE.Vector3(s * dx * 2 + lean * 0.03, 0.046, dz * 2))],
+					width: 0.028,
+					face,
+					vane: mats.featherCrow,
+					quill: mats.quillDark,
+					camber: 0.3,
+					sway: 0.006
+				})
+			);
+		}
+	}
+	return g;
+}
+
+/** A black lacquered jougwan cap body: round (원형) or square-crowned (방형), with a gilt band and chin cords. */
+function jougwanBody(g: THREE.Group, mats: RelicMats, shape: 'round' | 'square'): void {
+	if (shape === 'round') {
+		const profile: Pt[] = [
+			[0.072, 0],
+			[0.074, 0.026],
+			[0.066, 0.068],
+			[0.048, 0.108],
+			[0.024, 0.136],
+			[0, 0.145]
+		];
+		g.add(latheCap(profile, mats.lacquer, 0.86, 1.12));
+		const band = bandMesh(0.073, 0.077, 0.028, mats.giltBronze);
+		band.position.y = 0.014;
+		band.scale.set(0.88, 1, 1.14);
+		g.add(band);
+		chinCords(g, mats.silk, 0.066);
+		return;
+	}
+	// square crown: a low lacquered box with soft corners, narrowing to a flat top
+	const crown = new THREE.ExtrudeGeometry(poly(squarish(0.07)), { depth: 0.058, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.008, bevelSegments: 4, curveSegments: 24 });
+	crown.rotateX(-Math.PI / 2);
+	const body = new THREE.Mesh(crown, mats.lacquer);
+	body.position.y = 0.012;
+	body.scale.set(0.92, 1, 1.08);
+	body.castShadow = true;
+	g.add(body);
+	const rim = new THREE.Shape(squarish(0.081).map(([x, y]) => new THREE.Vector2(x, y)));
+	rim.holes.push(new THREE.Path(squarish(0.076).map(([x, y]) => new THREE.Vector2(x, y)).reverse()));
+	const rimGeo = new THREE.ExtrudeGeometry(rim, { depth: 0.024, bevelEnabled: false, curveSegments: 24 });
+	rimGeo.rotateX(-Math.PI / 2);
+	const band = new THREE.Mesh(rimGeo, mats.giltBronze);
+	band.scale.set(0.92, 1, 1.08);
+	band.castShadow = true;
+	g.add(band);
+	chinCords(g, mats.silk, 0.07);
+}
+
+/**
+ * Fan jougwan (Dunhuang cave 138 envoy, `hat_jougwan_types.png`): a square-crowned lacquered cap with
+ * a spray of five barred pheasant tail feathers standing from the back of the crown.
+ */
+export function jougwanFan(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-jougwan-fan';
+	jougwanBody(g, mats, 'square');
+	const root = new THREE.Vector3(0, 0.078, -0.03);
+	const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.022, 14), mats.giltBronze);
+	socket.position.copy(root).add(new THREE.Vector3(0, -0.004, 0));
+	socket.rotation.x = -0.25;
+	g.add(socket);
+	for (let i = 0; i < 5; i++) {
+		const k = i - 2;
+		const len = 0.34 - Math.abs(k) * 0.035;
+		const side = k * 0.3;
+		g.add(
+			feather({
+				spine: [
+					root.clone().add(new THREE.Vector3(k * 0.004, 0, 0)),
+					root.clone().add(new THREE.Vector3(Math.sin(side) * len * 0.3, len * 0.36, -len * 0.06)),
+					root.clone().add(new THREE.Vector3(Math.sin(side) * len * 0.66, len * 0.7, -len * 0.2)),
+					root.clone().add(new THREE.Vector3(Math.sin(side) * len * 1.02, len * 0.95, -len * 0.42))
+				],
+				width: 0.036,
+				face: new THREE.Vector3(Math.sin(side) * 0.4, 0.3, 1),
+				vane: mats.pheasantMat,
+				quill: mats.quill,
+				twist: k * 0.2,
+				sway: 0.018
+			})
+		);
+	}
+	return g;
+}
+
+/**
+ * Plume jougwan (Muyongchong hunters, `hat_jougwan_types.png`): a round lacquered cap with three loose
+ * red-dyed plumes that arch up and trail behind the rider.
+ */
+export function jougwanPlume(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-jougwan-plume';
+	jougwanBody(g, mats, 'round');
+	const root = new THREE.Vector3(0, 0.138, -0.012);
+	const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.024, 14), mats.giltBronze);
+	socket.position.copy(root);
+	g.add(socket);
+	for (const [dx, len, back] of [
+		[0, 0.3, 0.2],
+		[0.03, 0.25, 0.17],
+		[-0.03, 0.26, 0.18]
+	] as const) {
+		g.add(
+			feather({
+				spine: [
+					root.clone().add(new THREE.Vector3(dx * 0.1, 0.008, 0)),
+					root.clone().add(new THREE.Vector3(dx * 0.6, len * 0.42, -back * 0.16)),
+					root.clone().add(new THREE.Vector3(dx * 1.2, len * 0.66, -back * 0.62)),
+					root.clone().add(new THREE.Vector3(dx * 1.9, len * 0.6, -back * 1.15)),
+					root.clone().add(new THREE.Vector3(dx * 2.4, len * 0.4, -back * 1.5))
+				],
+				width: 0.07,
+				face: new THREE.Vector3(dx * 4, 1, 0.5),
+				vane: mats.featherCrimson,
+				quill: mats.quillDark,
+				camber: 0.22,
+				sway: 0.03
+			})
+		);
+	}
+	return g;
+}
+
+/**
+ * Gilt-bronze feather cap (금동 조우형 관식, Goguryeo): the jougwan made in metal for the grave. A
+ * gilt-bronze cap carries three tall feather-shaped uprights whose edges are cut into a fringe of
+ * fine strips, each with a raised midrib and hung with spangles.
+ */
+export function goguryeoGiltFeatherCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-gilt-feather';
+	const profile: Pt[] = [
+		[0.074, 0],
+		[0.076, 0.03],
+		[0.066, 0.072],
+		[0.046, 0.108],
+		[0.022, 0.13],
+		[0, 0.136]
+	];
+	g.add(latheCap(profile, mats.giltBronze, 0.86, 1.12));
+	const band = bandMesh(0.075, 0.079, 0.024, mats.giltBronze);
+	band.position.y = 0.012;
+	band.scale.set(0.88, 1, 1.14);
+	g.add(band);
+	// punched dot rows round the band and up the cap
+	const dots: THREE.Vector3[] = [];
+	for (let i = 0; i < 44; i++) {
+		const a = (i / 44) * Math.PI * 2;
+		for (const y of [0.004, 0.02]) dots.push(new THREE.Vector3(Math.sin(a) * 0.0795 * 0.88, y, Math.cos(a) * 0.0795 * 1.14));
+	}
+	beads(g, dots, mats.giltBronze, 0.0011);
+	meridians(g, profile.slice(1), mats.giltBronze, 8, 0.86, 1.12, 0.0011);
+
+	const rand = rng(77);
+	for (const [k, len, lean] of [
+		[0, 0.3, 0],
+		[1, 0.25, 0.42],
+		[-1, 0.25, -0.42]
+	] as const) {
+		// a feather blade with its edge snipped into strips every 6 mm
+		const hw = (t: number) => 0.019 * Math.sin(Math.pow(t, 0.7) * Math.PI) + 0.0025;
+		const left: Pt[] = [];
+		const right: Pt[] = [];
+		const N = Math.round(len / 0.003);
+		for (let i = 0; i <= N; i++) {
+			const t = i / N;
+			const w = hw(t) * (i % 2 ? 0.66 : 1);
+			left.push([-w, t * len + (i % 2 ? 0 : 0.0016)]);
+			right.push([w, t * len + (i % 2 ? 0 : 0.0016)]);
+		}
+		const upright = new THREE.Group();
+		const blade = new THREE.Mesh(sheet(poly([...left, ...right.reverse()]), 0.0008, 4), mats.giltBronze);
+		blade.castShadow = true;
+		upright.add(blade);
+		const rib = new THREE.Mesh(
+			sheet(
+				ribbon(
+					[
+						[0, 0],
+						[0, len * 0.5],
+						[0, len * 0.97]
+					],
+					(t) => 0.0016 * (1 - t * 0.7)
+				),
+				0.0022,
+				4
+			),
+			mats.giltBronze
+		);
+		upright.add(rib);
+		const discs: OrientedPt[] = [];
+		for (let i = 0; i < 16; i++) {
+			const t = 0.12 + (i / 16) * 0.8;
+			const side = i % 2 ? 1 : -1;
+			discs.push({ at: new THREE.Vector3(side * hw(t) * (0.35 + rand() * 0.3), t * len, 0.0022), s: 0.9 + rand() * 0.3 });
+		}
+		hang(upright, discs, mats.gold, 0.0042, 300 + k);
+		upright.position.set(k * 0.034, 0.118 - Math.abs(k) * 0.02, -0.004);
+		upright.rotation.z = -lean;
+		upright.rotation.x = -0.14;
+		g.add(upright);
+	}
+	return g;
+}
+
+/* ------------------------------------------------------------------ Baekje caps */
+
+/**
+ * Baekje silver-flower official cap (은제 관식 / 은화관식, Neungsan-ri tomb 36, Buyeo National Museum).
+ * A thin silver sheet 20.3 cm tall, creased down its centre and cut symmetric: a stem with a pointed
+ * swelling two-thirds up, a flame bud at the top, and two tiers of honeysuckle branches ending in buds
+ * (five buds: the highest grade, worn from the sixth rank Nasol up). Its curved lower end slides into
+ * the front of a black silk cap stiffened by a triangular iron frame.
+ */
+export function baekjeSilverCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-baekje-silver';
+	const SX = 0.84;
+	const SZ = 1.1;
+	const profile: Pt[] = [
+		[0.086, 0],
+		[0.09, 0.03],
+		[0.083, 0.085],
+		[0.061, 0.135],
+		[0.03, 0.165],
+		[0, 0.172]
+	];
+	g.add(latheCap(profile, mats.silk, SX, SZ));
+	const cuff = latheCap(
+		[
+			[0.0875, 0],
+			[0.0925, 0.016],
+			[0.0915, 0.032],
+			[0.0885, 0.035]
+		],
+		mats.velvet,
+		SX,
+		SZ
+	);
+	g.add(cuff);
+	// the iron frame shows through the silk as a raised triangle at the brow
+	const frame = new THREE.Mesh(
+		sheet(
+			ribbon(
+				[
+					[-0.034, 0.118],
+					[0, 0.036],
+					[0.034, 0.118]
+				],
+				0.0022
+			),
+			0.003,
+			4
+		),
+		mats.silk
+	);
+	frame.position.set(0, 0, 0.0935 * SZ);
+	frame.rotation.x = -0.2;
+	g.add(frame);
+
+	const flower = new THREE.Group();
+	const fold = 0.42;
+	const add = (shape: THREE.Shape) => {
+		const mesh = new THREE.Mesh(vFold(sheet(shape, 0.0007, 14), fold), mats.silver);
+		mesh.castShadow = true;
+		flower.add(mesh);
+	};
+	// stem with the pointed swelling at two-thirds, and the flame bud that tops it
+	add(
+		poly([
+			[-0.0052, -0.03],
+			[0.0052, -0.03],
+			[0.0058, 0.09],
+			[0.011, 0.104],
+			[0.0046, 0.122],
+			[0.0042, 0.152],
+			[-0.0042, 0.152],
+			[-0.0046, 0.122],
+			[-0.011, 0.104],
+			[-0.0058, 0.09]
+		])
+	);
+	const top = budShape(0.013, 0.03);
+	const topMesh = new THREE.Mesh(vFold(sheet(top, 0.0007, 14), fold), mats.silver);
+	topMesh.position.y = 0.148;
+	flower.add(topMesh);
+	// two tiers of honeysuckle scrolls, each ending in a bud
+	for (const [y0, reach, rise] of [
+		[0.018, 0.036, 0.062],
+		[0.07, 0.03, 0.05]
+	] as const) {
+		for (const s of [1, -1]) {
+			const spine = cubicPts([s * 0.004, y0], [s * reach * 0.9, y0 + 0.004], [s * reach * 1.15, y0 + rise * 0.72], [s * reach * 0.62, y0 + rise], 16);
+			add(ribbon(spine, (t) => 0.0034 - t * 0.0012));
+			const end = spine[spine.length - 1];
+			const prev = spine[spine.length - 3];
+			const bud = new THREE.Mesh(vFold(sheet(budShape(0.0078, 0.02), 0.0007, 12), 0), mats.silver);
+			bud.position.set(end[0], end[1] - 0.002, -Math.abs(end[0]) * fold);
+			bud.rotation.z = Math.atan2(end[1] - prev[1], end[0] - prev[0]) - Math.PI / 2;
+			flower.add(bud);
+			// a short inner tendril curling back toward the stem
+			add(ribbon(cubicPts([s * reach * 0.82, y0 + rise * 0.3], [s * reach * 0.5, y0 + rise * 0.34], [s * reach * 0.34, y0 + rise * 0.56], [s * reach * 0.46, y0 + rise * 0.7], 10), (t) => 0.0022 - t * 0.0012));
+		}
+	}
+	flower.position.set(0, 0.04, 0.0975 * SZ);
+	flower.rotation.x = -0.2;
+	g.add(flower);
+	return g;
+}
+
+/**
+ * Winged crown of King Geunchogo (`ch_gunchogo.png`, after the Hanseong-period gilt-bronze caps of
+ * Suchon-ri, Bujang-ri and Ipjeom-ri, whose standing ornaments are bird wings). It is a topknot crown,
+ * not a cap for the whole head: a narrow black silk hood that tapers to a ridge, pinned through the
+ * topknot, with a dot-pierced gilt plate at the front, a pale fan crest behind the ridge, and a pair
+ * of gold feathered wings that rise steeply from its sides and stand taller than the hood.
+ */
+export function geunchogoWingCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-geunchogo';
+	const SX = 1;
+	const SZ = 0.8;
+	const profile: Pt[] = [
+		[0.046, 0],
+		[0.0468, 0.028],
+		[0.044, 0.074],
+		[0.035, 0.112],
+		[0.019, 0.134],
+		[0, 0.14]
+	];
+	g.add(latheCap(profile, mats.silk, SX, SZ));
+	const band = bandMesh(0.0464, 0.0488, 0.013, mats.gold);
+	band.position.y = 0.003;
+	band.scale.set(SX, 1, SZ);
+	g.add(band);
+
+	// front plate: a round-topped gilt shield pierced with rows of dots, leaning back with the hood
+	const plate = new THREE.Shape();
+	plate.moveTo(-0.024, 0);
+	plate.lineTo(0.024, 0);
+	plate.lineTo(0.0255, 0.046);
+	plate.bezierCurveTo(0.0255, 0.066, 0.014, 0.078, 0, 0.078);
+	plate.bezierCurveTo(-0.014, 0.078, -0.0255, 0.066, -0.0255, 0.046);
+	plate.closePath();
+	for (let row = 0; row < 8; row++) {
+		const y = 0.008 + row * 0.0082;
+		const half = row < 5 ? 0.0185 : 0.0185 - (row - 4) * 0.0042;
+		const cols = row < 5 ? 6 : 6 - (row - 4);
+		for (let c = 0; c < cols; c++) {
+			const hole = new THREE.Path();
+			hole.absarc(cols === 1 ? 0 : -half + (c / (cols - 1)) * half * 2 + (row % 2 ? 0.0012 : -0.0012), y, 0.0017, 0, Math.PI * 2, true);
+			plate.holes.push(hole);
+		}
+	}
+	const plateMesh = new THREE.Mesh(sheet(plate, 0.001, 12), mats.gold);
+	plateMesh.position.set(0, 0.015, 0.0478 * SZ);
+	plateMesh.rotation.x = -0.1;
+	plateMesh.castShadow = true;
+	g.add(plateMesh);
+
+	// fan crest: a pale pleated fan standing behind the ridge
+	const fan: Pt[] = [[0, 0]];
+	for (let i = 0; i <= 36; i++) {
+		const a = THREE.MathUtils.degToRad(24 + (i / 36) * 132);
+		const r = 0.04 * (1 + 0.07 * Math.abs(Math.sin(a * 9)));
+		fan.push([Math.cos(a) * r, Math.sin(a) * r]);
+	}
+	const crest = new THREE.Mesh(sheet(poly(fan), 0.0009, 8), mats.silver);
+	crest.position.set(0, 0.118, -0.008);
+	crest.rotation.x = -0.12;
+	crest.castShadow = true;
+	g.add(crest);
+	for (let i = 0; i < 7; i++) {
+		const a = THREE.MathUtils.degToRad(36 + i * 18);
+		const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0005, 0.036, 5), mats.silver);
+		rib.position.set(Math.cos(a) * 0.02, Math.sin(a) * 0.02, 0.0013);
+		rib.rotation.z = a - Math.PI / 2;
+		crest.add(rib);
+	}
+
+	// the pin through the topknot: a gold knob at one temple and a point at the other
+	const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0012, 0.132, 10), mats.gold);
+	pin.rotation.z = Math.PI / 2;
+	pin.position.set(0.004, 0.024, -0.006);
+	pin.castShadow = true;
+	g.add(pin);
+	const knob = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 18, 12), mats.gold);
+	knob.position.set(-0.066, 0.024, -0.006);
+	knob.castShadow = true;
+	g.add(knob);
+
+	// bird wings: six long gold feathers a side, the longest nearly upright, each with a raised quill
+	// and a fringe cut along its outer edge
+	const rand = rng(346);
+	for (const s of [1, -1] as const) {
+		const wing = new THREE.Group();
+		const discs: OrientedPt[] = [];
+		for (let k = 0; k < 6; k++) {
+			const ang = THREE.MathUtils.degToRad(3 + k * 10.5);
+			const len = 0.172 - k * 0.019;
+			const tip: Pt = [s * Math.sin(ang) * len, Math.cos(ang) * len];
+			const mid: Pt = [s * Math.sin(ang * 0.35) * len * 0.56, Math.cos(ang * 0.35) * len * 0.56];
+			const spine = quadPts([0, 0], mid, tip, 18);
+			const blade = new THREE.Mesh(sheet(ribbon(spine, (t) => 0.0088 * Math.sin(Math.pow(t, 0.6) * Math.PI) + 0.0009), 0.0007, 6), mats.gold);
+			blade.position.z = -k * 0.0011;
+			blade.castShadow = true;
+			wing.add(blade);
+			const quill = new THREE.Mesh(sheet(ribbon(spine, (t) => 0.001 * (1 - t * 0.6)), 0.0018, 4), mats.gold);
+			quill.position.z = -k * 0.0011;
+			wing.add(quill);
+			for (let i = 0; i < 3; i++) {
+				const pt = spine[6 + i * 4];
+				discs.push({ at: new THREE.Vector3(pt[0], pt[1], 0.0019 - k * 0.0011), s: 0.8 + rand() * 0.3 });
+			}
+		}
+		hang(wing, discs, mats.gold, 0.003, 400 + s);
+		const boss = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 10), mats.gold);
+		boss.scale.z = 0.4;
+		wing.add(boss);
+		wing.position.set(s * 0.046, 0.02, 0.004);
+		wing.rotation.order = 'YXZ';
+		wing.rotation.y = s * 0.42;
+		wing.rotation.x = -0.06;
+		wing.rotation.z = -s * 0.06;
+		g.add(wing);
+	}
+	return g;
+}
+
+/* ------------------------------------------------------------------ Silla gold cap ornament */
+
+/**
+ * Silla butterfly cap ornament (나비모양 금제 관식, Cheonmachong, Gyeongju National Museum, 23 cm):
+ * a gold sheet cut as a butterfly with spread wings on a long tang, pierced and hung with spangles,
+ * slid into the front of a peaked black silk cap. Chunchu's formal cap carries it.
+ */
+export function sillaButterflyCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-silla-butterfly';
+	const SX = 0.8;
+	const SZ = 1.14;
+	const profile: Pt[] = [
+		[0.088, 0],
+		[0.091, 0.03],
+		[0.084, 0.08],
+		[0.063, 0.128],
+		[0.032, 0.158],
+		[0, 0.165]
+	];
+	g.add(latheCap(profile, mats.silk, SX, SZ));
+	const band = bandMesh(0.0885, 0.092, 0.03, mats.velvet);
+	band.position.y = 0.015;
+	band.scale.set(SX, 1, SZ);
+	g.add(band);
+	// the peaked ridge seam running front to back
+	const ridge = profile.map(([r, y]) => new THREE.Vector3(0, y + 0.002, r * SZ + 0.001));
+	const back = profile.map(([r, y]) => new THREE.Vector3(0, y + 0.002, -r * SZ - 0.001)).reverse();
+	g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...ridge, ...back]), 40, 0.0016, 6, false), mats.velvet));
+
+	// As the Cheonmachong piece is cut: a plain tongue-shaped tang, a body, a rounded head between
+	// two wings that sweep up to points, 23 cm across and 23 cm tall
+	const fly = new THREE.Shape();
+	fly.moveTo(0, -0.115);
+	fly.quadraticCurveTo(0.02, -0.113, 0.023, -0.085);
+	fly.bezierCurveTo(0.026, -0.05, 0.034, -0.03, 0.038, -0.012);
+	fly.lineTo(0.042, 0.012);
+	fly.bezierCurveTo(0.07, 0.02, 0.1, 0.06, 0.118, 0.115);
+	fly.bezierCurveTo(0.09, 0.098, 0.06, 0.085, 0.034, 0.058);
+	fly.quadraticCurveTo(0.03, 0.084, 0, 0.088);
+	fly.quadraticCurveTo(-0.03, 0.084, -0.034, 0.058);
+	fly.bezierCurveTo(-0.06, 0.085, -0.09, 0.098, -0.118, 0.115);
+	fly.bezierCurveTo(-0.1, 0.06, -0.07, 0.02, -0.042, 0.012);
+	fly.lineTo(-0.038, -0.012);
+	fly.bezierCurveTo(-0.034, -0.03, -0.026, -0.05, -0.023, -0.085);
+	fly.quadraticCurveTo(-0.02, -0.113, 0, -0.115);
+	const rand = rng(23);
+	const discs: OrientedPt[] = [];
+	for (const s of [1, -1]) {
+		// heart-shaped piercings down the body and one crescent in each wing
+		for (const [x, y, rx, ry, turn] of [
+			[0.015, 0.0, 0.0075, 0.0052, 0.4],
+			[0.016, 0.024, 0.0075, 0.0052, 0.4],
+			[0.014, 0.048, 0.007, 0.005, 0.4],
+			[0.009, 0.07, 0.0052, 0.0042, 0.2],
+			[0.07, 0.062, 0.011, 0.0055, 0.85]
+		] as const) {
+			const hole = new THREE.Path();
+			hole.absellipse(s * x, y, rx, ry, 0, Math.PI * 2, true, s * turn);
+			fly.holes.push(hole);
+		}
+		// spangles crowd the wings and the body, and leave the tang bare
+		for (let i = 0; i < 64; i++) {
+			const t = rand();
+			const x = 0.04 + t * 0.07;
+			const y = 0.022 + t * 0.082 + (rand() - 0.5) * 0.024 * (1 - t * 0.6);
+			discs.push({ at: new THREE.Vector3(s * x, y, 0.0022), s: 0.8 + rand() * 0.35 });
+		}
+		for (let i = 0; i < 30; i++) discs.push({ at: new THREE.Vector3(s * (0.004 + rand() * 0.03), -0.012 + rand() * 0.09, 0.0022), s: 0.8 + rand() * 0.35 });
+	}
+	const ornament = new THREE.Group();
+	const sheetMesh = new THREE.Mesh(sheet(fly, 0.0009, 18), mats.gold);
+	sheetMesh.castShadow = true;
+	ornament.add(sheetMesh);
+	hang(ornament, discs, mats.gold, 0.0034, 231);
+	ornament.position.set(0, 0.125, 0.0935 * SZ);
+	ornament.rotation.x = -0.1;
+	g.add(ornament);
+	return g;
+}
+
+/* ------------------------------------------------------------------ arms */
+
+/**
+ * Fangtian huaji (方天畫戟, 방천화극) of Xue Rengui: a 2.34 m Tang halberd. A leaf spearhead stands on
+ * a bronze socket; a crescent blade on each side, cutting edge outward, is braced to it by two short
+ * bars. The shaft is red-lacquered and banded in gilt (the "painted" of its name), with a horsehair
+ * tassel under the head and an iron butt spike. Built along +Y from the butt at y = 0.
+ */
+export function fangtianJi(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-fangtian-ji';
+	const HEAD = 1.93;
+
+	const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0145, 0.0165, HEAD - 0.07, 20), mats.vermilion);
+	shaft.position.y = 0.07 + (HEAD - 0.07) / 2;
+	shaft.castShadow = true;
+	g.add(shaft);
+	for (let i = 0; i < 7; i++) {
+		const y = 0.2 + i * 0.26;
+		for (const dy of [-0.012, 0.012]) {
+			const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.0172, 0.0172, 0.006, 20), mats.giltBronze);
+			ring.position.y = y + dy;
+			g.add(ring);
+		}
+	}
+	// iron butt spike (鐏) in a bronze ferrule
+	const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.0185, 0.017, 0.07, 18), mats.bronze);
+	ferrule.position.y = 0.095;
+	g.add(ferrule);
+	const spike = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.07, 14), mats.darkIron);
+	spike.rotation.x = Math.PI;
+	spike.position.y = 0.035;
+	g.add(spike);
+
+	// socket and collar under the blades
+	const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0185, 0.16, 18), mats.bronze);
+	socket.position.y = HEAD + 0.06;
+	socket.castShadow = true;
+	g.add(socket);
+	for (const y of [HEAD - 0.012, HEAD + 0.05, HEAD + 0.13]) {
+		const collar = new THREE.Mesh(new THREE.TorusGeometry(0.0182 - (y - HEAD) * 0.03, 0.0032, 8, 22), mats.giltBronze);
+		collar.rotation.x = Math.PI / 2;
+		collar.position.y = y;
+		g.add(collar);
+	}
+
+	// leaf spearhead, 36 cm, with a raised medial ridge
+	const spear = new THREE.Shape();
+	spear.moveTo(-0.009, HEAD + 0.12);
+	spear.lineTo(0.009, HEAD + 0.12);
+	spear.bezierCurveTo(0.03, HEAD + 0.19, 0.024, HEAD + 0.32, 0, HEAD + 0.41);
+	spear.bezierCurveTo(-0.024, HEAD + 0.32, -0.03, HEAD + 0.19, -0.009, HEAD + 0.12);
+	const spearMesh = new THREE.Mesh(edgedPlate(spear, 0.007, 0.006), mats.steel);
+	spearMesh.castShadow = true;
+	g.add(spearMesh);
+	const ridge = new THREE.Mesh(
+		sheet(
+			ribbon(
+				[
+					[0, HEAD + 0.12],
+					[0, HEAD + 0.27],
+					[0, HEAD + 0.4]
+				],
+				(t) => 0.0024 * (1 - t * 0.85)
+			),
+			0.0096,
+			4
+		),
+		mats.steel
+	);
+	g.add(ridge);
+
+	// crescent blades: outer arc and a flatter inner arc meeting at the two points
+	const CY = HEAD + 0.235;
+	for (const s of [1, -1]) {
+		const outer: Pt[] = [];
+		const inner: Pt[] = [];
+		for (let i = 0; i <= 24; i++) {
+			const a = THREE.MathUtils.degToRad(-62 + (i / 24) * 124);
+			outer.push([s * (0.026 + Math.cos(a) * 0.095), CY + Math.sin(a) * 0.095]);
+			const b = THREE.MathUtils.degToRad(27.3 - (i / 24) * 54.6);
+			inner.push([s * (-0.0917 + Math.cos(b) * 0.1827), CY + Math.sin(b) * 0.1827]);
+		}
+		const moon = new THREE.Mesh(edgedPlate(poly([...outer, ...inner]), 0.0055, 0.0045, 6), mats.steel);
+		moon.castShadow = true;
+		g.add(moon);
+		for (const dy of [-0.042, 0.042]) {
+			const bar = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.009, 0.006), mats.darkIron);
+			bar.position.set(s * 0.05, CY + dy, 0);
+			g.add(bar);
+			const pin = new THREE.Mesh(new THREE.SphereGeometry(0.0046, 10, 8), mats.giltBronze);
+			pin.position.set(s * 0.086, CY + dy, 0);
+			pin.scale.z = 1.3;
+			g.add(pin);
+		}
+	}
+
+	// red horsehair tassel (纓) tied under the head
+	const rand = rng(668);
+	for (let i = 0; i < 44; i++) {
+		const a = (i / 44) * Math.PI * 2 + rand() * 0.1;
+		const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
+		const drop = 0.13 + rand() * 0.06;
+		const top = new THREE.Vector3(0, HEAD - 0.02, 0).addScaledVector(out, 0.017);
+		const lock = new THREE.Mesh(
+			stripGeo({
+				spine: [top, top.clone().addScaledVector(out, 0.016).add(new THREE.Vector3(0, -drop * 0.3, 0)), top.clone().addScaledVector(out, 0.02).add(new THREE.Vector3(0, -drop * 0.68, 0)), top.clone().addScaledVector(out, 0.014).add(new THREE.Vector3(0, -drop, 0))],
+				width: (t) => 0.0052 * (1 - t * 0.55),
+				face: out,
+				camber: 0.3,
+				sway: 0.012,
+				swayPow: 1.3,
+				segU: 2,
+				segV: 10,
+				uv: 'metres'
+			}),
+			mats.crimsonSilk
+		);
+		lock.castShadow = true;
+		g.add(lock);
+	}
+	const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0185, 0.0042, 8, 20), mats.crimsonLeather);
+	tie.rotation.x = Math.PI / 2;
+	tie.position.y = HEAD - 0.022;
+	g.add(tie);
+
+	return g;
+}

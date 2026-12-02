@@ -57436,6 +57436,18 @@
 							"gesomun"
 						],
 						"tempImage": "/temp/emo-gesomun-lock.jpg"
+					},
+					{
+						"id": "yeon-ulbul-hat",
+						"ratio": 2,
+						"time": "night",
+						"at": "The night of the banquet it goes back on the peg.",
+						"alt": "Yeon in Ulbul’s wide bamboo hat bows in a dark Pyongyang yard, the hat’s red cloth tail hanging, lamps in the hall behind him.",
+						"people": [
+							"gesomun"
+						],
+						"prompt": "HEEWON STYLE. Night. Yeon Gesomun, face from the portrait, bows in a packed-earth Pyongyang yard. On his head is Ulbul’s low woven bamboo merchant hat with a red cloth tail, not a commander’s helm. One lantern on the ground beside him. The hall doors behind are a dark wedge. Humble on purpose. Webtoon ink face, tenebrist oil yard. No text.",
+						"tempImage": "/temp/yeon-ulbul-hat.jpg"
 					}
 				],
 				"blocks": [
@@ -57443,6 +57455,11 @@
 						"kind": "p",
 						"html": "Everyone in Pyongyang agrees that a man who bows all summer has learned his place.",
 						"ko": "여름 내내 고개를 숙인 사내라면 제 분수를 배운 것이다. 평양에서는 다들 그렇게 생각한다."
+					},
+					{
+						"kind": "p",
+						"html": "All summer the brim on his head is a salt merchant’s. Ulbul’s bamboo hat, taken down from a peg in the old king’s house. He bows under it. The night of the banquet it goes back on the peg. He walks in with nothing on his head.",
+						"ko": "여름 내내 그의 머리 위는 소금 장수의 챙이다. 옛 왕궁 못에서 내려온 을불의 패랭이. 그는 그 아래에서 절한다. 잔치 밤, 모자는 다시 못에 걸린다. 그는 맨머리로 들어간다."
 					},
 					{
 						"kind": "p",
@@ -78958,6 +78975,28 @@
 						"src": "/img_haemosu_blocks_haewonmek.png"
 					},
 					{
+						"id": "haemosu-neck-light",
+						"ratio": 2,
+						"time": "night",
+						"tone": "#f0b429",
+						"at": "Haewonmek looks back",
+						"alt": "Night on the Amnok: Haemosu behind Haewonmek, the dragon sword a bar of light across the throat, Haewonmek's eyes shut against it",
+						"people": ["haemosu", "haewonmek"],
+						"tempImage": "/temp/haemosu-neck-light.jpg",
+						"prompt": "HEEWON STYLE night still. Haemosu behind Haewonmek on the rainy Amnok, dragon sword laid across the throat, the blade's gold-white light overwhelming the bound mouth and shut eyes. Small black crow cap, short black feathers. Minimal, crushed black. No text."
+					},
+					{
+						"id": "haemosu-neck-strip",
+						"ratio": 2,
+						"time": "night",
+						"tone": "#f0b429",
+						"at": "The night is not your domain",
+						"alt": "Haemosu holds Haewonmek from behind on the night stones; the dragon sword whites out the reaper's face",
+						"people": ["haemosu", "haewonmek"],
+						"tempImage": "/temp/haemosu-neck-strip.jpg",
+						"prompt": "HEEWON STYLE minimal iconic night still. Haemosu directly behind Haewonmek, sword across the throat, the blade the only light, the face washed white. River and empty black sky. Small black crow cap. No text."
+					},
+					{
 						"id": "jumong-turtle-night",
 						"ratio": 1.778,
 						"tone": "#e8563f",
@@ -80769,6 +80808,18 @@
 							"/pl_buyeo_yard.png"
 						],
 						"people": []
+					},
+					{
+						"id": "haemosu-crow-and-sword",
+						"ratio": 2,
+						"time": "day",
+						"at": "On his head is a cap of crow feathers, a red sun where they meet.",
+						"alt": "Haemosu in a crow-feather cap stands in a gold sun-chariot, a straight sun-gold sword undrawn at his side, five dragon traces ahead, noon sky.",
+						"people": [
+							"haemosu"
+						],
+						"prompt": "HEEWON STYLE. Day, high-key. Haemosu, face from the portrait, stands in a small gold chariot. A cap of black crow feathers with one red sun-disc. A straight slender sun-gold sword at his hip, undrawn, no ring pommel, a god’s blade. Sky vast, chariot small. No text.",
+						"tempImage": "/temp/haemosu-crow-and-sword.jpg"
 					}
 				],
 				"blocks": [
@@ -80782,6 +80833,11 @@
 						"kind": "p",
 						"html": "The sky is empty first. Then come five dragons in the yoke, gold, crimson, azure, jade and white, and behind them a small gold chariot cutting the noon on the run they make every day. From the ground it is a fleck and a wheel, nothing a bather could call a face. The driver stands in it the way a man stands in a doorway he owns, one palm on the rail, laughing at nothing in particular.",
 						"ko": "하늘이 먼저 비어 있다. 그러고 멍에를 멘 용 다섯이 온다. 금빛, 진홍, 푸른빛, 비취, 흰빛. 그 뒤로 작은 금 수레가 매일 하는 그 운행으로 한낮을 가른다. 땅에서 보면 금빛 점 하나와 바퀴 하나, 목욕하는 사람이 얼굴이라 부를 만한 것은 없다. 몰이꾼은 제 문간에 선 사내처럼 수레에 서서, 난간에 손바닥을 얹고, 딱히 누구한테랄 것 없이 웃는다."
+					},
+					{
+						"kind": "p",
+						"html": "On his head is a cap of crow feathers, a red sun where they meet. In the chariot, undrawn, a straight sword the colour of the noon. He does not need either of them for a river.",
+						"ko": "머리에는 까마귀 깃의 관, 깃이 모인 자리에 붉은 해. 수레 안에는 뽑지 않은 검, 한낮빛으로 곧은 것. 강에는 둘 다 필요 없다."
 					},
 					{
 						"kind": "map",
@@ -137117,6 +137173,18 @@
 						],
 						"tempImage": "/temp/muyeol-walk-together.jpg",
 						"parallel": "muyeol-aisle"
+					},
+					{
+						"id": "chunchu-study-relics",
+						"ratio": 2,
+						"time": "night",
+						"at": "On the wall beside that table hang two things that are not seals.",
+						"alt": "Chunchu’s study at night. A tall Gaya cone helm and a sky-blue silk headband hang on the timber wall beside a writing table. No one in the chair.",
+						"people": [
+							"chunchu"
+						],
+						"prompt": "HEEWON STYLE. Night interior. An empty Korean study: timber, one lamp on a low writing table, lattice. On the wall, a tall conical steel helm with a purple plume and, beside it, a long sky-blue silk headband. No person. The objects are the subject. Tenebrist oil. No text.",
+						"tempImage": "/temp/chunchu-study-relics.jpg"
 					}
 				],
 				"blocks": [
@@ -137139,6 +137207,11 @@
 						"kind": "p",
 						"html": "For seven years the crown has sat on Queen Jinduk. The work has sat on her nephew’s table. Nobody has ever called her foolish. She’s simply outnumbered by seals.",
 						"ko": "칠 년 동안 왕관은 진덕여왕의 머리에 있었다. 일은 그녀 조카의 탁자 위에 있었다. 아무도 그녀를 어리석다 한 적 없다. 그저 도장 수에서 밀렸을 뿐이다."
+					},
+					{
+						"kind": "p",
+						"html": "On the wall beside that table hang two things that are not seals. A tall Gaya cone, purple only in the plume, and a sky-blue silk that used to cross a brow. They have been in this house since the arithmetic started. They do not go to war.",
+						"ko": "그 상 옆 벽에는 인장이 아닌 것이 둘 걸린다. 가야의 높은 고깔, 자주는 깃에만 남은 것, 그리고 한때 이마를 가로지르던 하늘빛 비단. 셈이 시작된 뒤로 이 집에 있다. 전쟁에는 나가지 않는다."
 					},
 					{
 						"kind": "dialogue",
@@ -154012,6 +154085,18 @@
 						],
 						"tempImage": "/temp/hek-nine-roofs.jpg",
 						"prompt": "HEEWON WEBTOON — character-introduction splash as a movie still (match the house look of hek-vine-up / hek-still-burning / hek-basin-swap / hek-flower-steal: bold manhwa ink faces, watercolor-and-oil world, crushed blacks, ONE hard practical key, monumental emptiness, few hues). A 2:1 movie frame composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Dramatic camera (low three-quarter, worm's-eye, dutch). FACE ONLY from the attached portrait(s); invent a new pose — never a standing catalogue clone. Named people LARGE in frame. No text. No watermark. Not photoreal. Not 3D. Beat: Rain, lightning, thunder, and fire take the nine roofs, the four heroes large. Subjects: pungudosa, beongae, byeorak, hwadeok. ONE named geometric device. Character hex as real light (lamp/shaft/specular), never a glow aura. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat."
+					},
+					{
+						"id": "hek-iron-band",
+						"ratio": 2,
+						"time": "night",
+						"at": "The same melt leaves him the Iron Helmet of Chunjiwang.",
+						"alt": "Heaven–Earth King wears the Iron Helmet of Chunjiwang, two enormous iron bows leaning behind him, a forge-glow in a vast empty hall.",
+						"people": [
+							"heavenearthking"
+						],
+						"prompt": "HEEWON STYLE. Night. Heaven–Earth King, face from the portrait, the Iron Helmet of Chunjiwang, plain heavy iron, no gold, no plume. Two huge iron bows lean in the dark behind him. One forge-glow. He is large, the hall empty. No text.",
+						"tempImage": "/temp/hek-iron-band.jpg"
 					}
 				],
 				"blocks": [
@@ -154555,6 +154640,11 @@
 						"kind": "p",
 						"html": "He has a thousand geun of iron melted down into two bows and two arrows, heavy enough that nobody but a son of his could draw them, and walks the boys to the edge of the sky.",
 						"ko": "그는 무쇠 천 근을 녹여 활 둘과 살 둘을 만들게 한다. 그의 아들이 아니면 아무도 당기지 못할 무게다. 그리고 두 아들을 하늘 끝까지 데리고 간다."
+					},
+					{
+						"kind": "p",
+						"html": "The same melt leaves him the Iron Helmet of Chunjiwang. The boys will have the bows. The helmet stays his. When he is done with the desk, it goes back up with him.",
+						"ko": "같은 쇳물로 천지쇠테가 남는다. 활은 아들들의 것이다. 투구는 그의 것이다. 상을 떠나면 투구도 함께 올라간다."
 					},
 					{
 						"kind": "dialogue",
@@ -161411,6 +161501,18 @@
 						],
 						"prompt": "HEEWON WEBTOON — character-introduction splash as a movie still (match the house look of hek-vine-up / hek-still-burning / hek-basin-swap / hek-flower-steal: bold manhwa ink faces, watercolor-and-oil world, crushed blacks, ONE hard practical key, monumental emptiness, few hues). A 2:1 movie frame composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Dramatic camera (low three-quarter, worm's-eye, dutch). FACE ONLY from the attached portrait(s); invent a new pose — never a standing catalogue clone. Named people LARGE in frame. No text. No watermark. Not photoreal. Not 3D. Night interior of the dead court. Yumla holds out a black wide-sleeved coat; Kangrim — still bloodied from the yard — reaches for it. His old strongman jacket on the floor in the sharp foreground. ONE device: the black coat as a vertical plane. Purple #6B3FA0 as lamp key on silk, never a glow. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/kr-black-coat.jpg?v=1794285292583"
+					},
+					{
+						"id": "kangrim-red-skein",
+						"ratio": 2,
+						"time": "night",
+						"at": "In the coat is a skein of red silk his wife wound.",
+						"alt": "Kangrim in his white coat holds a skein of red silk in one hand, one loose end hanging, a single lamp, black room.",
+						"people": [
+							"kangrim"
+						],
+						"prompt": "HEEWON STYLE. Night. Kangrim, face from the portrait, white coat, one lamp on the floor. In his hand a skein of red silk, one loose end hanging, not tied. The string is the subject as much as the man. Crushed black. No text.",
+						"tempImage": "/temp/kangrim-red-skein.jpg"
 					}
 				],
 				"blocks": [
@@ -163375,6 +163477,11 @@
 						"kind": "p",
 						"html": "Kangrim put the coat on. The yard went quiet the way a room goes quiet when the lamp finds the right corner.",
 						"ko": "강림이 옷을 입었다. 마당이 조용해졌다. 등불이 제자리를 찾을 때 방이 조용해지는 것과 같았다."
+					},
+					{
+						"kind": "p",
+						"html": "In the coat is a skein of red silk his wife wound. One length of it already did its work on a judge. The rest he will wind, a turn at a time, whenever he asks the question. One end he does not tie.",
+						"ko": "옷 안에는 아내가 감아 둔 붉은 실타래가 있다. 한 가닥은 이미 염라에게 일을 끝냈다. 나머지는 그가 물을 때마다 한 바퀴씩 감긴다. 한쪽 끝은 매지 않는다."
 					},
 					{
 						"kind": "p",
@@ -167681,6 +167788,18 @@
 							"gwanchang"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gwanchang-moment.jpg?v=1794202807073"
+					},
+					{
+						"id": "gwanchang-sadaham-cap",
+						"ratio": 2,
+						"time": "day",
+						"at": "Under that helm he had tied Sadaham’s cap.",
+						"alt": "Gwanchang, sixteen, rides back toward the Silla line with Sadaham’s ice-blue feather cap on, the steel helm left in the yellow dust.",
+						"people": [
+							"gwanchang"
+						],
+						"prompt": "HEEWON STYLE. Day, high-key pale dust. A sixteen-year-old boy on an armoured horse rides back across yellow ground. On his head is a small black cap with two long barred pheasant feathers and an ice-blue cord, not a helm. A steel helm lies in the dust behind him. Face from the portrait. One boy, vast field, storm-pale sky. No text.",
+						"tempImage": "/temp/gwanchang-sadaham-cap.jpg"
 					}
 				],
 				"blocks": [
@@ -168883,6 +169002,11 @@
 						"kind": "p",
 						"html": "Gyebek has the helmet taken off. Inside it is a boy’s face, sweat-striped, furious at being alive.",
 						"ko": "계백이 투구를 벗기게 한다. 그 안에 소년의 얼굴이 있다. 땀으로 줄이 지고, 살아 있다는 데 분해 하는 얼굴."
+					},
+					{
+						"kind": "p",
+						"html": "Under that helm he had tied Sadaham’s cap. Ice-blue cord. Two feathers. The yard had kept it on a peg since the First Class.",
+						"ko": "투구 안에는 사다함의 모자가 매여 있었다. 얼음빛 끈. 깃털 두 가닥. 제일기 이후로 마당 못에 걸려 있던 것이다."
 					},
 					{
 						"kind": "dialogue",
@@ -180696,6 +180820,82 @@
 							"hyukgose"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hyuk-egg-horse.jpg?v=1794202858124"
+					},
+					{
+						"id": "hyuk-ref-kneel",
+						"ratio": 2,
+						"time": "night",
+						"style": "ink",
+						"at": "Why’s a horse kneeling? Who to?",
+						"alt": "Wingless horse at the blue egg",
+						"refs": [
+							"/obj_chunma.png",
+							"/egg_hyukgose.png"
+						],
+						"tempImage": "/temp/hyuk-ref-kneel.jpg"
+					},
+					{
+						"id": "hyuk-ref-hatch",
+						"ratio": 2,
+						"time": "night",
+						"style": "ink",
+						"at": "When it cracks there is a boy inside",
+						"alt": "The boy in the split egg",
+						"people": [
+							"hyukgose"
+						],
+						"refs": [
+							"/ch_hyukgose_young.png",
+							"/egg_hyukgose.png"
+						],
+						"tempImage": "/temp/hyuk-ref-hatch.jpg"
+					},
+					{
+						"id": "hyuk-ref-bride",
+						"ratio": 2,
+						"time": "night",
+						"at": "The boy king does not laugh. He looks at his bride",
+						"alt": "The first wedding gourd",
+						"people": [
+							"hyukgose",
+							"alyoung"
+						],
+						"refs": [
+							"/ch_hyukgose.png",
+							"/ch_alyoung.png",
+							"/bn_alyoung.png"
+						],
+						"tempImage": "/temp/hyuk-ref-bride.jpg"
+					},
+					{
+						"id": "hyuk-ref-crown",
+						"ratio": 2,
+						"time": "night",
+						"at": "crown him king while he is still a boy",
+						"alt": "The six elders and the boy",
+						"people": [
+							"hyukgose"
+						],
+						"refs": [
+							"/ch_hyukgose_young.png",
+							"/ref_crown_silla.jpg"
+						],
+						"tempImage": "/temp/hyuk-ref-crown.jpg"
+					},
+					{
+						"id": "hyuk-ref-dragon",
+						"ratio": 2,
+						"time": "night",
+						"style": "ink",
+						"at": "One from an egg, one from a chicken.",
+						"alt": "The chicken-dragon at the well",
+						"people": [
+							"alyoung"
+						],
+						"refs": [
+							"/chicken_dragon.png"
+						],
+						"tempImage": "/temp/hyuk-ref-dragon.jpg"
 					}
 				],
 				"blocks": [
@@ -187337,6 +187537,18 @@
 						"alt": "The burial mound — Kim Yushin’s tomb: a round Silla earthen mound on a hill among pines, its base ringed with carved stone panels of the twelve zodiac guardians and a low stone railing",
 						"prompt": "HEEWON STYLE: Korean webtoon figures with bold tapered ink contours and drawn faces, painted into a watercolor-and-oil world; old-master tenebrist canvas for night and interiors. Movie tenebrism: 75% of the frame in deep painted shadow, one hard practical key raking the subject, crushed blacks, long shadows, three depth planes with bokeh. FULL-BLEED 2:1 movie frame composed for a 2:1 letterbox crop, nothing important at the top or bottom edge. Not photoreal, not a 3D render. No text, no lettering, no watermark. A THREE KINGDOMS ERA BURIAL MOUND, dramatic and tenebrist, not a postcard. Kim Yushin’s tomb: a round Silla earthen mound on a hill among pines, its base ringed with carved stone panels of the twelve zodiac guardians and a low stone railing. Night, one bright star in the east the only light besides a cold moon shaft on the zodiac stones. No people except where stated. Romanticist layout: the tomb on the thirds, half the frame sky, one cloud-break or lamp as the only key, long raking shadow across the grass.",
 						"refs": []
+					},
+					{
+						"id": "yushin-treasure-tomb",
+						"ratio": 2,
+						"time": "night",
+						"at": "The fish sword goes into the tomb with him.",
+						"alt": "A ring-pommel sword with a small fish in the ring lies on a stone tomb ledge at dusk, one shaft of light, no hand on it.",
+						"people": [
+							"yushin"
+						],
+						"prompt": "HEEWON STYLE. Dusk. A Korean ring-pommel sword lies alone on a stone ledge outside a tomb. Small hollow ring at the pommel, short grip, thin collar, straight blade. One low sun shaft. No person. No text.",
+						"tempImage": "/temp/yushin-treasure-tomb.jpg"
 					}
 				],
 				"blocks": [
@@ -187737,6 +187949,11 @@
 						"kind": "p",
 						"html": "He is buried at Gumsan with the honours of a king and the rank of a subject. Somebody will close that gap. It takes a hundred and sixty years.",
 						"ko": "그는 금산에 왕의 예로, 신하의 품계로 묻힌다. 누군가는 그 틈을 메울 것이다. 백육십 년이 걸린다."
+					},
+					{
+						"kind": "p",
+						"html": "The fish sword goes into the tomb with him. Beside it the house keeps the Tiger Sword — 사인검. The hand is finished with both.",
+						"ko": "어검은 그와 함께 무덤으로 들어간다. 집의 사인검도 함께 묻힌다. 손은 끝났다."
 					},
 					{
 						"kind": "p",

@@ -14,6 +14,7 @@
 		koreanOf,
 		stageGalleryOf,
 		isPlaceholderArt,
+		isMonarch,
 		KINGDOMS,
 		ERA_TAG_META,
 		colorOf,
@@ -31,11 +32,14 @@
 		sortHwarangMembers,
 		groupByHwarangClass,
 		hwarangClassColor,
+		groupLookOf,
 		type Person,
 		type CareerOffice,
 		type NationTurn
 	} from '$lib/people';
 	import { iconsOf, iconKindLabel, type WorldIcon } from '$lib/godIcons';
+	import { relicPlates } from '$lib/relics';
+	import RelicName from '$lib/components/RelicName.svelte';
 	import { EP_QUERY, reading } from '$lib/reading.svelte';
 	import { firstLabel, firstsOf, laterLabel } from '$lib/firsts';
 	import { episodeQueryForTitle } from '$lib/lifeArcView';
@@ -55,6 +59,7 @@
 		bondsAtPlace,
 		betweenPeople,
 		appearanceCount,
+		powerOf,
 		godTierLabel,
 		godWikiOf,
 		domainMarkOf,
@@ -62,6 +67,7 @@
 		membersOf,
 		groupsOf,
 		groupMembersOf,
+		beliefRostersOf,
 		clanOf,
 		clanEntriesOf,
 		clanMembersOf,
@@ -84,13 +90,14 @@
 		animalsOf,
 		instrumentsOf,
 		clothingOf,
+		relicsOf,
 		membersByKingdom,
 		chronological,
 		isSpoilerProfile,
 		type MemberBand
 	} from '$lib/wiki';
 	import { buildChatPrompt, isChatPersona } from '$lib/chatPrompt';
-	import { birthNameOf, royalNameOf } from '$lib/givenNames';
+	import { birthNameOf, groupMonarchCard, royalNameOf } from '$lib/givenNames';
 	import { ensureStars, isStarred, starKey } from '$lib/imageStarsUi.svelte';
 	import StarBadge from './StarBadge.svelte';
 	import type { Attachment } from 'svelte/attachments';
@@ -175,6 +182,9 @@
 	let civilization = $derived(isCivilization(entry.id));
 	let polities = $derived(civilization ? politiesOf(entry.id) : []);
 	let famous = $derived(civilization ? famousOf(entry.id) : []);
+	let beliefRosters = $derived(
+		entry.conceptKind === 'belief' ? beliefRostersOf(entry) : []
+	);
 	let royalKo = $derived(royal?.korean);
 	let royalHanja = $derived(royal?.hanja);
 	let isBond = $derived(entry.entity === 'relationship');
@@ -192,6 +202,7 @@
 			: (birth?.english ??
 					(entry.wikiName && !previewLook ? entry.wikiName : nameOf(entry, null, previewLook)))
 	);
+	let plates = $derived(entry.entity === 'relic' ? relicPlates(entry.id) : null);
 	let role = $derived(
 		koMode
 			? titleKoOf(entry, null, previewLook)
@@ -343,9 +354,7 @@
 					? 'Place'
 					: 'Kingdom'
 	);
-	let childPlaces = $derived(
-		isCity || entry.placeKind === 'realm' ? placesInCity(entry.id) : []
-	);
+	let childPlaces = $derived(entry.entity === 'place' ? placesInCity(entry.id) : []);
 	let childRooms = $derived(isCity ? roomsInCity(entry.id) : []);
 	let kingdomCities = $derived(isNation && !civilization ? citiesOfKingdom(entry.kingdom) : []);
 	let relatedBonds = $derived(isBond ? [] : isPlace ? bondsAtPlace(entry.id) : bondsFor(entry.id));
@@ -363,6 +372,13 @@
 	let bondA = $derived(accents[0] ?? k.color);
 	let bondB = $derived(accents[1] ?? accents[0] ?? k.color);
 	let memberships = $derived(isOrg || isGroup || isClan || isBond || hasOwners ? [] : orgsOf(entry));
+	let crests = $derived(
+		entry.crest
+			? [{ id: entry.id, src: entry.crest, name: nameOf(entry) }]
+			: memberships.flatMap((org) =>
+					org.crest ? [{ id: org.id, src: org.crest, name: nameOf(org) }] : []
+				)
+	);
 	let groupMemberships = $derived(
 		isOrg || isGroup || isClan || isBond || hasOwners ? [] : groupsOf(entry)
 	);
@@ -382,18 +398,23 @@
 	);
 	let linkedSword = $derived(!isSword && entry.blade ? swordOfPerson(entry.id) : undefined);
 	let personSwords = $derived(!isSword && entry.blade ? swordsOf(entry.id) : []);
-	/** Animals, instruments and clothing a character owns — one pill row each. */
+	/** Animals, instruments, clothing and relics a character owns — one pill row each. */
 	let personOwned = $derived(
 		kind === 'character' || kind === 'god'
 			? [
 					{ label: 'Animals', items: animalsOf(entry.id) },
 					{ label: 'Instruments', items: instrumentsOf(entry.id) },
-					{ label: 'Clothing', items: clothingOf(entry.id) }
+					{ label: 'Clothing', items: clothingOf(entry.id) },
+					{ label: 'Relics', items: relicsOf(entry.id) }
 				].filter((row) => row.items.length)
 			: []
 	);
 	let isHwarang = $derived(entry.id === 'hwarang');
 	let orgRoster = $derived(isHwarang ? sortHwarangMembers(orgMembers) : orgMembers);
+	/** A group whose whole roster sits a throne: birth name, reign title, numbered seat. */
+	let monarchRoster = $derived(
+		isGroup && orgRoster.length > 0 && orgRoster.every((m) => isMonarch(m))
+	);
 	let memberBands = $derived<MemberBand[]>(
 		isHwarang
 			? groupByHwarangClass(orgMembers)
@@ -527,6 +548,13 @@
 						sizes: isNationFlagHero ? '100vw' : '(max-width: 820px) 100vw, 40rem'
 					})}
 				/>
+				{#if crests.length}
+					<span class="crest-stack hero">
+						{#each crests as crest (crest.id)}
+							<img src={crest.src} alt="" title={crest.name} />
+						{/each}
+					</span>
+				{/if}
 			</figure>
 		{/if}
 
@@ -548,7 +576,24 @@
 					{/if}
 					<h1 class="name">
 						{#if entry.hojokOrder != null}<span class="hojok-no">{entry.hojokOrder}</span>{/if}
-						{who}
+						{#if plates}
+							<RelicName
+								spans={koMode ? plates.ko : plates.en}
+								spaced={!koMode}
+								lang={koMode ? 'ko' : undefined}
+							/>
+						{:else if entry.event}
+							{@const ev = entry.event}
+							{@const light = koMode && ev.placeKo ? ev.prefixKo : ev.prefix}
+							{@const heavy = koMode && ev.placeKo ? ev.placeKo : ev.place}
+							<RelicName
+								spans={light ? [{ text: light, light: true }, { text: heavy }] : [{ text: heavy }]}
+								spaced
+								lang={koMode ? 'ko' : undefined}
+							/>
+						{:else}
+							{who}
+						{/if}
 						{#if isSpoilerProfile(entry)}
 							<span class="spoiler-badge" title={ui('Spoiler')}>
 								<span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
@@ -563,11 +608,15 @@
 						<p class="god-role">{role}</p>
 					{/if}
 					<p class="native">
-						{#if hanja}<span class="hanja">{hanja}</span>{/if}
+						{#if hanja}
+							<span class="hanja">
+								{#if plates?.hanja}<RelicName spans={plates.hanja} />{:else}{hanja}{/if}
+							</span>
+						{/if}
 						{#if ko && !koMode}
-							<span class="ko" class:modern-gloss={isClan} title={isClan ? 'Modern bon-gwan / surname' : undefined}
-								>{ko}</span
-							>
+							<span class="ko" lang="ko" class:modern-gloss={isClan} title={isClan ? 'Modern bon-gwan / surname' : undefined}>
+								{#if plates}<RelicName spans={plates.ko} lang="ko" />{:else}{ko}{/if}
+							</span>
 						{/if}
 					</p>
 					{#if entry.summary}
@@ -590,6 +639,7 @@
 						class="hero-art"
 						class:stand-in={isPlaceholderArt(art)}
 						class:has-domain={!!domainMark}
+						class:has-crests={crests.length > 0}
 						aria-hidden="true"
 					>
 						{#if domainMark}
@@ -620,6 +670,13 @@
 									: '(max-width: 820px) 8.25rem, 16rem'
 							})}
 						/>
+						{#if crests.length}
+							<span class="crest-stack portrait">
+								{#each crests as crest (crest.id)}
+									<img src={crest.src} alt="" title={crest.name} />
+								{/each}
+							</span>
+						{/if}
 					</figure>
 				</div>
 			{:else}
@@ -668,6 +725,12 @@
 		{/if}
 
 		<dl class="props">
+			{#if powerOf(entry) != null}
+				<div>
+					<dt>{ui('Power')}</dt>
+					<dd>{powerOf(entry)}<span class="realm-ko"> / 100</span></dd>
+				</div>
+			{/if}
 			{#if role && !(isGod || entry.godTier === 'demigod')}
 				<div>
 					<dt>{ui(isBond ? 'Bond' : isPlace ? 'Type' : 'Title')}</dt>
@@ -757,6 +820,81 @@
 						{/if}
 					</dd>
 				</div>
+			{/if}
+			{#if entry.event}
+				<div>
+					<dt>{ui('Nations')}</dt>
+					<dd>
+						<span class="pill-row">
+							{#each entry.event.nations as nation (nation.wikiId + nation.label)}
+								<button
+									type="button"
+									class="pill link-pill"
+									style:--pill={KINGDOMS[nation.kingdom].color}
+									onclick={() => onOpen(nation.wikiId)}
+								>
+									{#if kingdomFlag(nation.kingdom)}<img class="pill-flag" src={kingdomFlag(nation.kingdom)} alt="" />{/if}
+									{koMode ? (nation.labelKo ?? kingdomName(nation.kingdom, 'ko')) : nation.label}
+								</button>
+							{/each}
+						</span>
+					</dd>
+				</div>
+				{#if entry.event.commanders.length}
+					<div>
+						<dt>{ui('Commanders')}</dt>
+						<dd class="links">
+							{#each entry.event.commanders as commander, i (commander.personId ?? commander.name)}
+								{#if i > 0}<span class="sep">·</span>{/if}
+								{#if commander.personId && byId.has(commander.personId)}
+									<button type="button" class="linkish" onclick={() => onOpen(commander.personId!)}
+										>{commander.name}</button
+									>
+								{:else}
+									{commander.name}
+								{/if}
+							{/each}
+						</dd>
+					</div>
+				{/if}
+				{#if entry.event.placeId && byId.has(entry.event.placeId)}
+					<div>
+						<dt>{ui('Place')}</dt>
+						<dd class="links">
+							<button type="button" class="linkish" onclick={() => onOpen(entry.event!.placeId!)}
+								>{nameOf(byId.get(entry.event.placeId)!)}</button
+							>
+						</dd>
+					</div>
+				{/if}
+				{#if entry.event.kind === 'phases'}
+					<div>
+						<dt>{ui('Phases')}</dt>
+						<dd class="links">
+							{#each ['three-kingdoms', 'goguryeo-tang', 'go-baek', 'alliance', 'silla-tang'] as id, i (id)}
+								{#if i > 0}<span class="sep">·</span>{/if}
+								<button type="button" class="linkish" onclick={() => onOpen(`event-${id}`)}
+									>{byId.get(`event-${id}`)?.name ?? id}</button
+								>
+							{/each}
+						</dd>
+					</div>
+				{:else if entry.event.kind === 'phase' && entry.event.war}
+					{@const battles = [...byId.values()].filter((p) => p.event?.kind === 'battle' && p.event.war === entry.event?.war)}
+					{#if battles.length}
+						<div>
+							<dt>{ui('Battles')}</dt>
+							<dd class="links">
+								{#each battles as battle, i (battle.id)}
+									{#if i > 0}<span class="sep">·</span>{/if}
+									<button type="button" class="linkish" onclick={() => onOpen(battle.id)}
+										>{battle.event?.place ?? battle.name}</button
+									>
+								{/each}
+							</dd>
+						</div>
+					{/if}
+				{/if}
 			{/if}
 			{#if partners.length}
 				<div>
@@ -883,13 +1021,23 @@
 					<dt>{row.label}</dt>
 					<dd class="pill-row">
 						{#each row.items as owned (owned.id)}
+							{@const ownedPlates = owned.entity === 'relic' ? relicPlates(owned.id) : null}
 							<button
 								type="button"
 								class="pill link-pill"
 								style:--pill={colorOf(owned)}
 								onclick={() => onOpen(owned.id)}
 							>
-								{nameOf(owned)}{#if owned.korean}<span class="realm-ko"> · {owned.korean}</span>{/if}
+								{#if ownedPlates}
+									{#if koMode}
+										<RelicName spans={ownedPlates.ko} lang="ko" />
+									{:else}
+										<RelicName spans={ownedPlates.en} spaced />
+										{#if owned.korean}<span class="realm-ko"> · <RelicName spans={ownedPlates.ko} lang="ko" /></span>{/if}
+									{/if}
+								{:else}
+									{nameOf(owned)}{#if owned.korean}<span class="realm-ko"> · {owned.korean}</span>{/if}
+								{/if}
 							</button>
 						{/each}
 					</dd>
@@ -988,9 +1136,10 @@
 					<dd class="links">
 						{#each memberships as org, i (org.id)}
 							{#if i > 0}<span class="sep">·</span>{/if}
-							<button type="button" class="linkish" onclick={() => onOpen(org.id)}
-								>{nameOf(org)}</button
-							>
+							<button type="button" class="linkish org-member-link" onclick={() => onOpen(org.id)}>
+								{#if org.crest}<img class="org-member-crest" src={org.crest} alt="" />{/if}
+								{nameOf(org)}
+							</button>
 						{/each}
 					</dd>
 				</div>
@@ -1012,18 +1161,45 @@
 				</div>
 			{/if}
 			{#if groupMemberships.length}
-				<div>
-					<dt>{ui(groupMemberships.every((g) => isCivilization(g.id)) ? 'Civilization' : 'Groups')}</dt>
-					<dd class="links">
-						{#each groupMemberships as g, i (g.id)}
-							{#if i > 0}<span class="sep">·</span>{/if}
-							<button type="button" class="linkish" onclick={() => onOpen(g.id)}
-								>{nameOf(g)}{#if g.korean}
-									<span class="clan-ko"> ({g.korean})</span>{/if}</button
-							>
-						{/each}
-					</dd>
-				</div>
+				{@const civGroups = groupMemberships.filter((g) => isCivilization(g.id))}
+				{@const otherGroups = groupMemberships.filter((g) => !isCivilization(g.id))}
+				{@const beliefOrigin = entry.conceptKind === 'belief' && civGroups.length > 0}
+				{@const beliefExpanded = beliefOrigin && beliefRosters.length > 0}
+				{@const allCiv = otherGroups.length === 0 && civGroups.length > 0}
+				{#if beliefOrigin}
+					<div>
+						<dt>{ui('Origin')}</dt>
+						<dd class="links">
+							{#each civGroups as g, i (g.id)}
+								{#if i > 0}<span class="sep">·</span>{/if}
+								<button type="button" class="linkish" onclick={() => onOpen(g.id)}>
+									{#if g.modernName}
+										{koMode ? g.modernName.ko || g.modernName.en : g.modernName.en}
+										<span class="clan-ko">
+											({koMode ? g.korean || nameOf(g) : nameOf(g)})</span
+										>
+									{:else}
+										{nameOf(g)}{#if g.korean}<span class="clan-ko"> ({g.korean})</span>{/if}
+									{/if}
+								</button>
+							{/each}
+						</dd>
+					</div>
+				{/if}
+				{#if !beliefExpanded && (otherGroups.length || (!beliefOrigin && groupMemberships.length))}
+					{@const listed = beliefOrigin ? otherGroups : groupMemberships}
+					<div>
+						<dt>{ui(allCiv && !beliefOrigin ? 'Civilization' : 'Groups')}</dt>
+						<dd class="links">
+							{#each listed as g, i (g.id)}
+								{#if i > 0}<span class="sep">·</span>{/if}
+								<button type="button" class="linkish" onclick={() => onOpen(g.id)}
+									>{nameOf(g)}{#if g.korean}<span class="clan-ko"> ({g.korean})</span>{/if}</button
+								>
+							{/each}
+						</dd>
+					</div>
+				{/if}
 			{/if}
 			{#if showAccent && accents.length}
 				<div>
@@ -1279,8 +1455,11 @@
 					{/if}
 				</div>
 				{#snippet memberCard(m: Person)}
-					{@const portrait = avatarOf(m)}
+					{@const memberLook =
+						entry.entity === 'group' ? groupLookOf(entry.id, m.id) : undefined}
+					{@const portrait = avatarOf(m, undefined, null, memberLook)}
 					{@const clanAff = isClan ? clanAffiliationOf(m, entry.id) : null}
+					{@const seat = monarchRoster ? groupMonarchCard(m, koMode) : null}
 					<li>
 						<button
 							type="button"
@@ -1300,24 +1479,33 @@
 								{:else}
 									{hangulInitial(m)}
 								{/if}
+								{#if entry.crest}
+									<img class="member-crest" src={entry.crest} alt="" />
+								{/if}
 							</span>
 							<span class="member-meta">
-								<span class="member-name">{nameOf(m)}</span>
-								{#if clanAff === 'marriage'}
-									<span class="member-clan-aff" title="Joined this clan by marriage">Marriage</span>
-								{/if}
-								{#if isHwarang && m.hwarangClass}
-									<span
-										class="member-clan-aff"
-										style:--hw={hwarangClassColor(m)}
-										title="Hwarang {m.hwarangClass.label}"
-										>{m.hwarangClass.label}</span
-									>
-								{/if}
-								{#if titleOf(m)}
-									<span class="member-title">{titleOf(m)}</span>
+								{#if seat}
+									<span class="member-name">{seat.name}</span>
+									<span class="member-title">{seat.subtitle}</span>
+									{#if seat.tag}<span class="member-seat">{seat.tag}</span>{/if}
 								{:else}
-									<span class="member-title">{kindLabel(m)}</span>
+									<span class="member-name">{nameOf(m, null, memberLook)}</span>
+									{#if clanAff === 'marriage'}
+										<span class="member-clan-aff" title="Joined this clan by marriage">Marriage</span>
+									{/if}
+									{#if isHwarang && m.hwarangClass}
+										<span
+											class="member-clan-aff"
+											style:--hw={hwarangClassColor(m)}
+											title="Hwarang {m.hwarangClass.label}"
+											>{m.hwarangClass.label}</span
+										>
+									{/if}
+									{#if titleOf(m)}
+										<span class="member-title">{titleOf(m)}</span>
+									{:else}
+										<span class="member-title">{kindLabel(m)}</span>
+									{/if}
 								{/if}
 							</span>
 						</button>
@@ -1469,6 +1657,54 @@
 				</ul>
 			</section>
 		{/if}
+
+		{#each beliefRosters as row (row.group.id)}
+			<section>
+				<div class="roster-head">
+					<h2>
+						<button type="button" class="linkish" onclick={() => onOpen(row.group.id)}>
+							{nameOf(row.group)}{#if row.group.korean}<span class="h2-ko"> {row.group.korean}</span>{/if}
+						</button>
+					</h2>
+				</div>
+				<ul class="member-grid">
+					{#each row.members as m (m.id)}
+						{@const portrait = avatarOf(m)}
+						{@const tier = m.godTier ? godTierLabel(m.godTier) : null}
+						<li>
+							<button
+								type="button"
+								class="member-card"
+								style:--mk={colorOf(m)}
+								onclick={() => onOpen(m.id)}
+							>
+								<span
+									class="member-avatar"
+									class:silhouette={isPlaceholderArt(portrait)}
+									aria-hidden="true"
+								>
+									{#if portrait}
+										<img {...storyImg(portrait, { kind: 'thumb', alt: '', sizes: '7.25rem' })} />
+									{:else}
+										{hangulInitial(m)}
+									{/if}
+								</span>
+								<span class="member-meta">
+									<span class="member-name">{nameOf(m)}</span>
+									{#if tier}
+										<span class="member-title">{tier.en}</span>
+									{:else if titleOf(m)}
+										<span class="member-title">{titleOf(m)}</span>
+									{:else}
+										<span class="member-title">{kindLabel(m)}</span>
+									{/if}
+								</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/each}
 
 		{#if famous.length}
 			<section>
@@ -1726,6 +1962,19 @@
 			</section>
 		{/if}
 
+		{#if entry.event?.episodes?.length}
+			<section>
+				<h2>{koMode ? '등장' : 'Shown in'}</h2>
+				<ul class="aliases">
+					{#each entry.event.episodes as ep (ep.title)}
+						<li>
+							<a class="linkish" href={episodeHref(ep.title)}>{koMode ? ep.ko : ep.title}</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
 		{#if entry.events?.length}
 			<section>
 				<h2>{ui('Key events')}</h2>
@@ -1737,6 +1986,9 @@
 								<div class="tl-head">
 									{#if ev.year != null}
 										<span class="tl-year">{formatYear(ev.year)}</span>
+									{/if}
+									{#if ev.where}
+										<span class="tl-where">{ev.where}</span>
 									{/if}
 									{#if hasHumanAge(entry) && entry.born != null && ev.year != null && ev.year >= entry.born}
 										<span class="tl-age">age {ev.year - entry.born}</span>
@@ -2026,12 +2278,43 @@
 
 	.hero-art.place,
 	.hero-art.nation {
+		position: relative;
 		margin: 0;
 		padding: 0;
 		width: 100%;
 		line-height: 0;
 		background: transparent;
 		border-bottom: 1px solid var(--hairline);
+	}
+
+	.crest-stack {
+		position: absolute;
+		z-index: 3;
+		display: flex;
+		gap: 0.35rem;
+		pointer-events: none;
+		& img {
+			display: block;
+			height: 4.6rem;
+			width: auto;
+			max-width: 4rem;
+			object-fit: contain;
+			filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.5));
+		}
+		&.hero {
+			top: 0.7rem;
+			left: 0.7rem;
+		}
+		&.portrait {
+			right: 0.3rem;
+			bottom: 1.4rem;
+			flex-direction: column;
+			align-items: flex-end;
+			& img {
+				height: 2.8rem;
+				max-width: 2.5rem;
+			}
+		}
 	}
 
 	.hero-art.place img {
@@ -2079,16 +2362,17 @@
 			width: 15.5rem;
 			aspect-ratio: 2 / 3;
 			line-height: 0;
-			overflow: hidden;
+			overflow: visible;
 			align-self: end;
 			position: relative;
 			/* The figure fades into the rule below. */
 			mask-image: linear-gradient(to bottom, #000 80%, transparent);
-			&.has-domain {
+			&.has-domain,
+			&.has-crests {
 				overflow: visible;
-				/* Keep the fade on the portrait only — the seal hangs above the crop. */
+				/* Keep the fade on the portrait only — the seal and crests sit on top. */
 				mask-image: none;
-				& img {
+				& > img {
 					mask-image: linear-gradient(to bottom, #000 80%, transparent);
 				}
 			}
@@ -3091,6 +3375,12 @@
 		color: var(--fg-faint);
 	}
 
+	.tl-where {
+		font-size: 0.72rem;
+		letter-spacing: 0.02em;
+		color: var(--fg-dim);
+	}
+
 	.aliases {
 		display: flex;
 		flex-wrap: wrap;
@@ -3266,7 +3556,22 @@
 		}
 	}
 
+	.org-member-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.org-member-crest {
+		height: 1.35rem;
+		width: auto;
+		max-width: 1.2rem;
+		object-fit: contain;
+		filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.4));
+	}
+
 	.member-avatar {
+		position: relative;
 		display: grid;
 		place-items: center;
 		width: 100%;
@@ -3288,6 +3593,16 @@
 		}
 		&.silhouette img {
 			opacity: 0.62;
+		}
+		& .member-crest {
+			position: absolute;
+			top: 0.2rem;
+			right: 0.2rem;
+			height: 1.7rem;
+			width: auto;
+			max-width: 1.55rem;
+			object-fit: contain;
+			filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.55));
 		}
 		&.place-thumb {
 			aspect-ratio: 16 / 10;
@@ -3464,6 +3779,20 @@
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
+	}
+
+	.member-seat {
+		display: inline-block;
+		margin-top: 0.18rem;
+		padding: 0.1rem 0.42rem;
+		border-radius: var(--radius-pill);
+		font-size: 0.58rem;
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: 0.01em;
+		color: color-mix(in srgb, var(--mk, var(--k)) 78%, var(--fg));
+		background: color-mix(in srgb, var(--mk, var(--k)) 16%, transparent);
+		border: 1px solid color-mix(in srgb, var(--mk, var(--k)) 32%, transparent);
 	}
 
 	.member-clan-aff {

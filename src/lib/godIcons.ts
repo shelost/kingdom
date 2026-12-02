@@ -281,14 +281,31 @@ export const WORLD_ICONS: WorldIcon[] = [
 		note: 'Written or printed bujeok matched to a star of the Dipper — carried for long life, or tucked under a child’s pillow.'
 	},
 
-	// ——— Jangseung (boards live as relics) ———
+	// ——— Jangseung (generic objects, same shelf as the Bihyung door charm) ———
+	{
+		id: 'jangsung-male',
+		name: 'Heaven’s General',
+		ko: '천하대장군',
+		hanja: '天下大將軍',
+		kind: 'post',
+		src: '/ch_jangsung_male.png',
+		note: 'The male post at the village mouth. Hat tall, eyes round. Travellers bow or spit; the wood stays.'
+	},
+	{
+		id: 'jangsung-female',
+		name: 'Underground Girl',
+		ko: '지하대장군',
+		hanja: '地下大將軍',
+		kind: 'post',
+		src: '/ch_jangsung_female.png',
+		note: 'The female post, on the village side of the path. Between her and Heaven’s General is the only door the village counts.'
+	},
 	{
 		id: 'jangsung-pair',
-		person: 'relic-jangsung-male',
 		name: 'Village guardian posts',
 		ko: '장승',
 		kind: 'post',
-		note: 'Paired carved posts at the village mouth — Heaven’s Great General and the Underground Girl. Travellers bow or spit; the wood stays.'
+		note: 'The pair together. Not a relic: every village has them, the way every door can hang a Bihyung charm. The two posts are the boards.'
 	}
 ];
 

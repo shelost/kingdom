@@ -112,6 +112,14 @@ export type Beat = {
 	fx?: Fx[];
 	/** A title set small and quiet, for an opening line rather than a name. */
 	small?: boolean;
+	/**
+	 * A year that counts from `from` to `to`. `span` is how long the whole count would take;
+	 * the shot may end first, so the numbers are still moving when the next picture comes.
+	 * Negative years are BC.
+	 */
+	roll?: { from: number; to: number; span: number };
+	/** A name over the picture: it floats up at the top, hangul in `color` beneath. */
+	crest?: { en: string; ko: string; color: string };
 };
 
 /** A beat written by hand in a script: a card unless it names a speaker. */

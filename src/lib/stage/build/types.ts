@@ -44,6 +44,8 @@ export type Label = {
 	view?: string;
 	/** Shown only in these years; omit for every era. */
 	era?: EraRange;
+	/** Rough radius of the feature in metres, so a click frames it; a share of the site if unset. */
+	size?: number;
 };
 
 export type View = {
@@ -115,13 +117,76 @@ export type Realm = {
 	sun?: string;
 	sunI?: number;
 	hemi?: string;
+	/** Bounce ground colour for the hemisphere light. */
+	ground?: string;
+	/** Hemisphere light intensity override. */
+	hemiI?: number;
+	/** Environment reflection intensity override (e.g. bright studio/museum metals). */
+	env?: number;
+	/** Renderer exposure override. */
+	exposure?: number;
+	/** Bloom intensity override. */
+	bloom?: number;
 	/** The light a realm always stands in; it keeps no hour, so the slider does not reach it. Day if unset. */
 	light?: LightPreset;
 	/** An empty sky: no clouds, stars or birds, and its colour held past the tone curve so white stays white. */
 	bare?: boolean;
+	/** Reflections come from a lit studio room instead of the painted sky, so metals have something to mirror. */
+	studio?: boolean;
 };
 
 export type BuildOptions = { year: number; light: LightPreset };
+
+/** How a gallery lines its exhibits up. */
+export type GallerySort = 'category' | 'nation';
+
+/** One exhibit as the page describes it beside the stage. */
+export type GalleryItem = {
+	id: string;
+	en: string;
+	ko: string;
+	nation: { id: string; en: string; ko: string; color: string };
+	category: { id: string; en: string; ko: string };
+	status: LabelStatus;
+	/** When it was made, in words. */
+	date: string;
+	/** Measured size, in words. */
+	size: string;
+	/** Where it is kept, or which board it follows. */
+	where: string;
+	note: string;
+	/** Reference photo or board. */
+	board?: string;
+	/** Its place in the walk through the hall under each sort, front row first. */
+	rank: Record<GallerySort, number>;
+};
+
+/** How much of the canvas a panel covers on the right and at the bottom, as fractions of its width and height. */
+export type StageInset = { right: number; bottom: number };
+
+/** What the scene tells the page once a site stands. `all*` hold every era's views and labels, for a page that plans its own shots. */
+export type StageBuilt = {
+	views: View[];
+	labels: Label[];
+	ms: number;
+	allViews?: View[];
+	allLabels?: Label[];
+	gallery?: { items: GalleryItem[]; sort: GallerySort };
+};
+
+/** A site whose pieces can be re-sorted, picked and brought forward. */
+export type Gallery = {
+	items: GalleryItem[];
+	sort: GallerySort;
+	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
+	arrange(sort: GallerySort, jump?: boolean): void;
+	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
+	select(id: string | null): void;
+	/** The exhibit under a ray, if any. */
+	pick(ray: THREE.Raycaster): string | null;
+	/** Where an exhibit will stand and how big it is, for the camera to frame. */
+	focus(id: string): { center: [number, number, number]; size: [number, number]; yaw: number } | null;
+};
 
 export type SiteBuild = {
 	root: THREE.Group;
@@ -173,6 +238,10 @@ export type SiteBuild = {
 	riseTo(k: number): void;
 	/** True while the site is still rising or an era layer is moving (the scene holds the shadow map). */
 	rising: boolean;
+	/** True while pieces of the site are moving on their own, so the shadow map follows every frame. */
+	live?: boolean;
+	/** Set on gallery sites: sorting, picking and bringing an exhibit forward. */
+	gallery?: Gallery;
 	dispose(): void;
 };
 

@@ -1,116 +1,495 @@
 /**
- * Relics and carved posts of the chronicle — wiki profiles under Objects
- * (`entity: 'relic'`), beside swords, instruments and clothing.
+ * Relics of the chronicle — wiki profiles under Objects (`entity: 'relic'`),
+ * beside swords, instruments and clothing.
+ *
+ * A relic is one thing, not a kind of thing. The plate is "Object of Possessor"
+ * (Sacred Flame of Momal). The "of …" clause is drawn lighter, the way a surname
+ * is. Korean is one word: the possessor stem and the object touch (모말성화), and
+ * the stem is the lighter half. Some Korean names are 순우리말 and do not carry
+ * the person's name (푸르미르띠, 하늘쇠갓); 팔주령 keeps its classical reading.
+ *
+ * The Bihyung door charm is not a relic: it is a charm any gate can paste,
+ * not one object. It stays on his profile as a world icon. The same shelf
+ * holds the Samsin painting, the Samsin table, Heaven’s General, and the
+ * Underground Girl — kinds of thing, not one heirloom.
+ *
+ * A place can be a relic. The Yearning Stone of Chisul is the ridge and the
+ * object. `placeId` points at the map site; the plate stays "Object of Possessor".
+ *
+ * Boards are existing `static/` files only — never invent a new icon for a relic.
  */
 
-import type { Person } from '$lib/people';
+import type { LifeEvent, Person } from '$lib/people';
+
+/** One piece of a relic plate. */
+export interface RelicSpan {
+	text: string;
+	/** Lighter possessor: English "of Momal", or the Korean stem 모말. */
+	light?: boolean;
+}
+
+/** English, Korean, and hanja plates for one relic. Korean and hanja never insert a space. */
+export interface RelicPlates {
+	en: RelicSpan[];
+	ko: RelicSpan[];
+	/** Split only when both halves are hanja (毛末聖火). Otherwise the profile hanja is whole. */
+	hanja: RelicSpan[] | null;
+}
 
 interface RelicDef {
 	id: string;
-	name: string;
-	ko: string;
+	/** Used when the plate is not "Object of Possessor" (posts, household paintings). */
+	name?: string;
+	/** Bold object name. With `of`, the English plate is "{object} of {of}". */
+	object?: string;
+	/** Possessor. Rendered as the lighter "of {of}". */
+	of?: string;
+	/** Whole Korean name when it does not split into a possessor stem. */
+	ko?: string;
+	/** Lighter Korean stem. Drawn with no space before `koObject`. */
+	koOf?: string;
+	/** Bold Korean object, touching `koOf`. */
+	koObject?: string;
 	hanja?: string;
+	/** Lighter hanja stem, touching `hanjaObject` (毛末 + 聖火). */
+	hanjaOf?: string;
+	hanjaObject?: string;
 	altNames?: string[];
 	kingdom: Person['kingdom'];
 	color: string;
 	title: string;
-	board: string;
+	/** Omitted when the relic is a place with no picture yet. */
+	board?: string;
+	/** Map place, when the site and the heirloom are the same thing. */
+	placeId?: string;
 	build: string;
 	tagline: string;
 	arc: string;
+	/** Person ids who kept, wore, or proved themselves on this object. */
+	owners?: string[];
+	ownersLabel?: string;
+	events?: LifeEvent[];
 }
 
 const RELIC_DEFS: RelicDef[] = [
 	{
-		id: 'samsin-painting',
-		name: 'Samsin painting',
-		ko: '삼신도',
-		altNames: ['Samsin musindo', '삼신할머니 그림', 'birth-goddess painting'],
-		kingdom: 'joseon',
-		color: '#e8b4c8',
-		title: 'Household birth-goddess painting',
-		board: '/icon_samsin_painting.png',
-		build: 'Framed musindo of Samsin Halmang on a gold ground — white gokkal, blue jeogori, red chima, a small white bird in both hands. Hung by rope on a timber wall in the inner room or a mudang’s altar.',
-		tagline: 'The birth goddess as a hanging — what grandmothers keep when they say Samsin Halmang.',
-		arc: 'Folk and musok keep Samsin as a painting and as a rice jar. This board is the painting: the midwife who opens the breath, framed for a shelf that also holds the 삼신단지. See Samsin’s profile for the jar, the birth table, and the gate rope.'
-	},
-	{
-		id: 'bihyung-charm',
-		name: 'Bihyung door charm',
-		ko: '비형랑 문부',
-		hanja: '鼻荊郎',
-		altNames: ['Bihyeong charm', '비형 부적', 'ghost-bar charm'],
+		id: 'sadaham-feather-cap',
+		object: 'Feather Cap',
+		of: 'Sadaham',
+		koOf: '사다함',
+		koObject: '차미',
+		altNames: ['Sadaham’s jougwan', '사다함의 조우관', '사다함 깃털모자', 'First Class feather cap', '斯多含 鳥羽冠'],
 		kingdom: 'silla',
-		color: '#5a4a3a',
-		title: 'Gate charm against ghosts',
-		board: '/icon_bihyung_charm.png',
-		build: 'Aged hanji sheet: Bihyung on a dark horse holds a fox by the scruff; four columns of hanja name his room and tell the flying ghosts not to stay.',
-		tagline: 'Paste his name — or his face — and the dokkaebi will not linger.',
-		arc: 'Samguk Yusa: after Bihyung kills the fox Gildal, ghosts flee the name. People write that he lives here, or paste this portrait, on the gate. Cheoyong’s plague face is the older twin office; this one is for ghosts.'
+		color: '#6fa8ff',
+		title: 'Ice-blue feather cap of the God of the Hwarang',
+		board: '/hat_jougwan_worn.png',
+		build: 'Small black lacquered jougwan with two long barred pheasant feathers; ice-blue #6fa8ff silk cord and plume accents — Sadaham’s alone, not the yard’s generic feather cap.',
+		tagline: 'Two feathers. Ice-blue cord. First Class never took it off.',
+		arc: 'Every Samhan man wears a feather cap. This one is his. Ice-blue silk in the cords, the same colour as the cloth under his armour, worn from the First Class hunt through the Gaya ropes. When the Cloud King’s lacquer cup bounced, it hit these feathers, not his skull. He is buried beside Mugwan. The cap stays on a peg in the yard. The shape becomes the house jougwan. The ice-blue is how you know which boy wore it. A hundred years later a sixteen-year-old ties that same cap under a padded helm and rides it into the Baekje line at the Yellow Mountain. Gyebek has the helm taken off. The feathers are what the line sees when the boy is put back on the horse. The cap does not come home.',
+		owners: ['sadaham', 'gwanchang'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 560, where: 'Surabol, the Hwarang yard', label: 'Tied on for the First Class hunt.' },
+			{ year: 564, where: 'Surabol, a peg in the yard', label: 'He is buried beside Mugwan. The cap is not. The yard keeps the ice-blue on a peg.' },
+			{ year: 660, where: 'Hwangsan Field', label: 'Gwanchang ties it under a padded helm and rides it into the Baekje line. When the helm comes off, the feathers are what the line sees coming back. It does not return to the peg.' }
+		]
 	},
 	{
-		id: 'samsin-table',
-		name: 'Samsin table',
-		ko: '삼신상',
-		altNames: ['birth offering table', '삼신상 제상', 'miyeok soup table'],
-		kingdom: 'joseon',
-		color: '#e8b4c8',
-		title: 'Birth-goddess offering table',
-		board: '/icon_samsin_table.png',
-		build: 'Low lacquered table set beside the mother after a birth: white rice bowls, miyeok soup, water, and a small oil lamp — the 삼신상. Only the mother eats what was offered.',
-		tagline: 'Rice and seaweed soup for the midwife goddess — next to every mother who has just given birth.',
-		arc: 'Wherever a child arrives in the chronicle, the Samsin table sits at the mother’s side under the hanging painting. Three weeks, hundred days, and the first birthday repeat the same small feast.'
+		id: 'momal-fire',
+		object: 'Sacred Flame',
+		of: 'Momal',
+		koOf: '모말',
+		koObject: '성화',
+		hanjaOf: '毛末',
+		hanjaObject: '聖火',
+		altNames: ['Momal Fire', '모말불', '毛末火', 'Momal’s blue fire', 'Jesang’s stake', 'Wood Island fire', '모말의 푸른 불'],
+		kingdom: 'silla',
+		color: '#5B8CFF',
+		title: 'The blue fire that burned Park Jesang',
+		board: '/pl_momal_fire.png',
+		build: 'A timber stake / cross on Wood Island, wrapped in reed and pitch, crowned with a column of BLUE fire — not ordinary orange — the colour the Wa fire turned when it took him.',
+		tagline: 'They lit him. The fire went blue. Then they took the head.',
+		arc: 'On Wood Island the Wa stand Park Jesang on hot iron, then on a stake. The fire that eats him turns blue — not a metaphor the chronicler invented later, the colour the flame actually took. Silla remembers the blue before it remembers the name Jesang. Children on the south shore still say a blue pillar when they mean a man who stayed so someone else could sail. Nulji promised both names would last. The fire kept the one the roofs shouted.',
+		owners: ['jesang'],
+		ownersLabel: 'Burned on',
+		events: [{ year: 418, where: 'Wood Island', label: 'The fire goes blue. Then the head. The blue stays in the telling. The stake does not travel.' }]
 	},
 	{
-		id: 'jangsung-male',
-		name: 'Heaven’s General',
-		ko: '천하대장군',
-		hanja: '天下大將軍',
-		altNames: ['Jangseung', 'Jangsung', '장승', 'male jangseung'],
-		kingdom: 'joseon',
-		color: '#8A6A44',
-		title: 'Male village guardian post',
-		board: '/ch_jangsung_male.png',
-		build: 'Tall carved wood post with a grim painted face under a black hat, a rope at the neck with red and blue cloth, and the four characters 天下大將軍 down the chest.',
-		tagline: 'Heaven’s Great General — the male post at the village gate.',
-		arc: 'A jangseung stands where a village meets the road. The male post is Heaven’s Great General: a carved face, a black hat, and four characters cut down the front so every stranger knows who watches the gate. Rope and coloured cloth hang at the neck. He is wood, not a god with a wiki voice, but the chronicle keeps him with the other objects people walk past and remember.'
+		id: 'ulbul-paeraengi',
+		object: 'Bamboo Hat',
+		of: 'Ulbul',
+		koOf: '을불',
+		koObject: '패랭이',
+		altNames: ['Ulbul’s Paeraengi', 'Ulbul’s Paraengi', '을불의 패랭이', '乙弗 平涼子', 'merchant hat', 'salt-seller’s hat', '패랭이', 'Ulbul’s satgat'],
+		kingdom: 'goguryeo',
+		color: '#C4A574',
+		title: 'Straw merchant hat of the salt years',
+		board: '/obj_ulbul_hat.png',
+		build: 'Low woven bamboo-and-straw 패랭이 (merchant’s coolie hat), brim wide enough to hide a prince’s face, a red cloth tail hanging off the crown; salt grit in the weave.',
+		tagline: 'A prince’s silk came off. This stayed on until the cavern.',
+		arc: 'The night Dolgo’s house drinks, Eulbul runs in prince-silk and loses it. What he keeps is a merchant’s 패랭이 — the salt-seller’s brim Jaemo finds for him on the Biryu. Changjori kneels in the mud under that brim and is sent away. At the cavern mouth Jumong meets a hat before he meets a king. Micheon opens the granaries; the 패랭이 is hung up and never worn to court. He still answers to salt merchant. Three centuries later Yeon Gesomun takes the same hat down. All summer, while he bows for his father’s seal, the brim is how Pyongyang is invited to think he has learned his place. The night of the banquet it goes back on the peg. The man who walks in has nothing on his head. A humble hat is a costume. He only needed it until the doors were shut.',
+		owners: ['micheon', 'gesomun'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 294, where: 'The Biryu, the salt road', label: 'Put on so a prince’s face can travel.' },
+			{ year: 300, where: 'Jumong Cavern', label: 'Comes off at the cavern mouth when he says yes. Hung up. Never worn to court.' },
+			{ year: 642, where: 'Pyongyang', label: 'Yeon takes it down for the summer he spends bowing for his father’s seal. The Summit reads the brim as humility. The night of the banquet it is back on the peg. He walks in bare-headed.' }
+		]
 	},
 	{
-		id: 'jangsung-female',
-		name: 'Underground Girl',
-		ko: '지하대장군',
-		hanja: '地下女將軍',
-		altNames: ['Jangseung', 'Jangsung', '장승', 'female jangseung', 'Underground General'],
+		id: 'seohyun-blue-headband',
+		object: 'Silk Band',
+		of: 'Seohyun',
+		ko: '푸르미르띠',
+		altNames: ['Seohyun’s Blue Headband', '서현의 푸른 머리띠', '舒玄 靑巾', 'sky-blue headband', 'Gaya-blue brow band', '서현 머리띠'],
+		kingdom: 'silla',
+		color: '#3E8EF0',
+		title: 'Sky-blue silk tied across the brow',
+		board: '/ch_kim_seohyun.png',
+		build: 'Long sky-blue #3E8EF0 silk headband tied across the brow with trailing tails — the same blue that peeks from his collar and sash; worn under the helm or alone in the steam.',
+		tagline: 'Gaya blood. Silla blue. The first Kim the steam loved.',
+		arc: 'Muryuk’s helm goes on the stand the morning Seohyun is born. What the son wears instead is a sky-blue band — not Gaya purple, not yet Yushin’s marshal ribbon. He ties his boy’s first hwarang band with a spare length of this silk. The original stays whole. In the cavern the goddesses see the blue before they hear the surname. On the eighth night of Radiance the boots are beside the bed; the headband is still on the peg. After that it hangs in Chunchu’s study, beside the cone. The man who does the arithmetic keeps the two proofs of the house he married on the wall. They are not seals. They do not leave the room.',
+		owners: ['seohyeon'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 570, where: 'The Gaya-Kim house, Surabol', label: 'Tied across his brow. Gaya blood, Silla blue.' },
+			{ year: 609, where: 'The Hwarang yard', label: 'A length of the same silk ties Yushin’s Class 51 band. The original stays whole.' },
+			{ year: 647, where: 'The steam cavern', label: 'A ghost. The blue is what the sisters know first.' },
+			{ year: 654, where: 'Chunchu’s study, Surabol', label: 'Hung on the wall beside Muryuk’s cone. Chunchu’s house keeps both. Neither goes to war again.' }
+		]
+	},
+	{
+		id: 'muryuk-cone-helm',
+		object: 'Cone Helmet',
+		of: 'Muryuk',
+		ko: '하늘쇠갓',
+		altNames: ['Gaya cone helm', '고깔', 'Muryuk’s helm', '무력 투구'],
+		kingdom: 'gaya',
+		color: '#8B5CF6',
+		title: 'Tall steel cone, purple plume',
+		board: '/obj_muryuk_helmet.png',
+		build: 'Tall conical Gaya helm (고깔) in steel, purple #8B5CF6 cloth at the plume only. It stays on from the ford through Gwansan, and comes off the morning Seohyun is born.',
+		tagline: 'It stayed on through the surrender. It came off for a son.',
+		arc: 'He holds the ford at seventeen with this on his head, and he does not take it off for the council, or for the wedding, or for the ditch where a king of Baekje dies. Silla lets him keep the purple plume. At Great Gaya a boy cuts the captives’ ropes and tells him everyone under the sky came out of a mother’s womb. The helm still does not come off that day. It comes off at dawn, the morning his own son is in his arms, and it stays on the stand by the door. Years later the stand is Chunchu’s study. The cone and Seohyun’s blue band hang on that wall together. The God King never sends for either. Silla’s proofs are a house’s, not a throne’s.',
+		owners: ['muryuk'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 532, where: 'The ford, then Surabol', label: 'On at the ford. It does not come off for the council, the wedding, or Gwansan.' },
+			{ year: 570, where: 'The Gaya-Kim house, Surabol', label: 'Seohyun is born. At dawn the helm goes on the stand by the door.' },
+			{ year: 654, where: 'Chunchu’s study, Surabol', label: 'Moved onto the study wall, beside Seohyun’s blue band. Chunchu’s house. It does not go out again.' }
+		]
+	},
+	{
+		id: 'jumong-bow',
+		object: 'Mulberry Bow',
+		of: 'Jumong',
+		koOf: '주몽',
+		koObject: '활',
+		altNames: ['Bow of Jumong', '주몽의 활', '朱蒙弓', 'Holy King’s bow', 'crow-bow', 'Tabal’s unbent bow', '신왕의 활'],
+		kingdom: 'goguryeo',
+		color: '#e8563f',
+		title: 'Mulberry recurve the hall could not bend',
+		board: '/obj_jumong_bow.png',
+		build: 'Mulberry recurve, dark grain, a red-wrapped grip and trailing red tip-ribbons; tan quiver wrapped in red cloud-pattern. The limb that will not bend for another man’s hands.',
+		tagline: 'Tabal could not pull the string. A merchant’s son, centuries later, could.',
+		arc: 'Haemosu’s son carries it before the river of turtles. Tabal’s hall puts it in the chieftain’s hands and the limb does him no courtesy. Later halls hang it in the Holy King’s shrine. Gesomun kneels under it after the banquet and does not touch the string. When Pyongyang falls the bow is among what the north cannot keep, and it comes south. Two hundred years after Munmu it is on a stand at Songak. Men who claim Goguryeo’s blood try it and fail. Wang Geon strings it and draws it. That is the God King’s proof, and it is a man’s proof. 용광검 stays with the sun. 사인검 stays in a Silla tomb. The Iron Helmet of Chunjiwang stays in heaven. The completing king bends the one limb a hall once could not bend.',
+		owners: ['jumong', 'wanggun'],
+		ownersLabel: 'Drawn by',
+		events: [
+			{ year: -37, where: 'The Amnok, then Jolbon', label: 'On his back across the river. Goryeo is founded with it in the hall.' },
+			{ where: 'Tabal’s hall', label: 'The chieftain cannot pull the string. The limb does him no courtesy.' },
+			{ year: 642, where: 'Jumong Cavern', label: 'Hung in the holy king’s shrine. Gesomun prays under it after the banquet. He does not try the string.' },
+			{ year: 668, where: 'Pyongyang, then the road south', label: 'The kingdom falls. The bow is among what the north cannot keep. It travels.' },
+			{ year: 918, where: 'Songak, the Holy King’s shrine', label: 'On a stand. Captains who claim the blood try the string and fail. Wang Geon strings it and draws it. The room stops arguing whose grandson he is.' }
+		]
+	},
+	{
+		id: 'dangun-paljuryeong',
+		object: 'Octagonal Bell',
+		of: 'Hwanung',
+		ko: '팔주령',
+		hanja: '八珠鈴',
+		altNames: ['Eight-Bead Bell', '팔두령', '팔령구', 'Dangun’s bell', '천부 방울'],
 		kingdom: 'joseon',
-		color: '#8A6A44',
-		title: 'Female village guardian post',
-		board: '/ch_jangsung_female.png',
-		build: 'Tall carved wood post with a grim painted face under a black hat, a rope at the neck with coloured cloth, and the characters naming the underground general down the chest.',
-		tagline: 'The Underground Girl — the female post that keeps the gate with her brother.',
-		arc: 'Where the male post is Heaven’s Great General, the female is the Underground Girl, or Underground General. They stand in pairs at a village mouth: one for heaven, one for the ground under the road. Same carved wood, same black hat, a different name on the chest. Travellers bow or spit and walk on. The posts stay.'
+		color: '#C9A24A',
+		title: 'Bronze ritual bell of Old Joseon',
+		board: '/obj_octogonal_bell.png',
+		build: 'Cast bronze disc with a sunburst at the centre and eight hollow beads around the rim; shake it and each bead answers. One of the three heavenly seals in later tellings (bell · mirror · sword).',
+		tagline: 'Eight beads. One sun. Heaven’s noise on earth.',
+		arc: 'Hwanung comes down with three seals. The chronicle keeps the bell as the one you hear: eight beads around a sun, the sound that opens a sodo. Under the birch it rings once when Ungnyeo finishes the hundred days. Dangun rules with that pitch in the air. Much later Munmu hears the same note in the steam and does not ask who struck it.',
+		owners: ['hwanung', 'dangun'],
+		ownersLabel: 'Kept by',
+		events: [
+			{ where: 'Under the divine birch', label: 'Rings once when the bear-woman steps out.' },
+			{ where: 'Old Joseon', label: 'Dangun rules with that pitch in the air. The bell stays with the first crown.' },
+			{ year: 673, where: 'The steam cavern', label: 'Munmu hears the pitch. He does not ask who struck it. The bell is not in the room.' }
+		]
+	},
+	{
+		id: 'yearning-stone',
+		object: 'Yearning Stone',
+		of: 'Chisul',
+		koOf: '치술',
+		koObject: '망부석',
+		hanja: '望夫石',
+		placeId: 'yearning_stone',
+		altNames: ['Mangbuseok', '망부석', '望夫石', 'Yearning Stone', 'Chisul stone', '치술령 망부석'],
+		kingdom: 'silla',
+		color: '#9aa3ad',
+		title: 'The wife who would not come down',
+		build: 'A standing rock on the ridge east of Surabol, the height of a woman, facing the water toward Wa. No carving. Grass grows at the foot.',
+		tagline: 'A rock on the ridge east of Surabol. It used to be a woman looking toward Wa.',
+		arc: 'Jesang stays on the island. His wife takes the daughters up Chisul ridge and looks across the water until she is the rock. The chronicle keeps the stone, then a bird. Bupmin walks Jahee up here while he is still a junior at the quay, and tells her the story as if it were a flirtation. She lets him finish. The sums, she says, are still wrong.',
+		owners: ['jayi', 'munmu'],
+		ownersLabel: 'Walked by',
+		events: [
+			{ year: 418, where: 'Chisul ridge, east of Surabol', label: 'Lady Chisul dies on the ridge, waiting for Jesang. The stone does not move.' },
+			{ year: 644, where: 'Chisul ridge', label: 'Bupmin tells Jahee the story on the same path, and does not get the last word.' }
+		]
+	},
+	{
+		id: 'haemosu-dragon-sword',
+		object: 'Dragon Sword',
+		of: 'Haemosu',
+		ko: '용광검',
+		hanja: '龍光劍',
+		altNames: ['용광검', '龍光劍', 'Dragon Sword of Haemosu', 'Haemosu’s sword'],
+		kingdom: 'goguryeo',
+		color: '#e8b84a',
+		title: 'The sun’s blade, left where the sun left it',
+		board: '/obj_dragon_sword.png',
+		build: 'A straight double-edged blade of cool blue-white steel, gold dragon-mouth guard, dark grip wrapped in a gold dragon, snarling dragon-head pommel. Match /obj_dragon_sword.png. Not a ring-pommel 환두대도. It rides in the chariot.',
+		tagline: 'The sun carries it. No king after him is allowed to.',
+		arc: 'It rides in the five-dragon chariot, under the crow cap, and he does not need to draw it for a river. When Gumwa’s doors shut, the sword does not stay in the palace and it does not go to the boy. Jumong receives a bow. A bow can fail a chieftain’s hands. A god’s sword cannot, and a proof that cannot fail is not a proof. The God King at Songak bends the mulberry limb. He never sees this blade. If he had drawn it he would have been a priest of the sun, and the three charges asked for a king.',
+		owners: ['haemosu'],
+		ownersLabel: 'Carried by',
+		events: [
+			{ where: 'The sun’s chariot', label: 'Rides with him on the daily run. Crow cap on his head, this in the chariot, undrawn.' },
+			{ where: 'The Amnok', label: 'He stops the chariot once. The sword stays sheathed. The river is not a duel.' },
+			{ where: 'The sun’s house', label: 'Left with the light when the doors of Buyeo shut. It does not enter a mortal hall, and it is not on the stand at Songak.' }
+		]
+	},
+	{
+		id: 'haemosu-crow-cap',
+		object: 'Crow Cap',
+		of: 'Haemosu',
+		ko: '오우관',
+		hanja: '烏羽冠',
+		altNames: ['오우관', '烏羽冠', 'Crow Cap of Haemosu', 'Haemosu’s crow cap'],
+		kingdom: 'goguryeo',
+		color: '#1a1a1a',
+		title: 'Crow feathers of the sun',
+		board: '/obj_crow_cap.png',
+		build: 'A small black silk skullcap, thin gold brow-band, two short black crow feathers. Scale and colour from the portrait: black feathers, not blue. Not a jougwan, not pheasant bars, not Ulbul’s straw.',
+		tagline: 'Heaven’s hat. It does not come back to confirm a king.',
+		arc: 'He wears it on the run, and the three-legged crow on the ground is the same joke in feathers. Yuhwa can keep a look. She does not keep the cap. It leaves with him. Ulbul’s brim is a merchant’s lie that becomes a king’s humility and, much later, Yeon’s costume. Sadaham’s ice-blue is a boy’s vow that another boy spends. This one is the sun’s, and the God King never puts it on. He wears a red band. A hat from heaven would have answered the wrong question.',
+		owners: ['haemosu'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ where: 'The sun’s chariot', label: 'On his head for the daily run.' },
+			{ where: 'The Amnok', label: 'Still on when he stops for Yuhwa. The crow on the bank is a different body of the same joke.' },
+			{ where: 'The sun’s house', label: 'Goes back with him. Not in the copper room, not in Jolbon, not in Songak.' }
+		]
+	},
+	{
+		id: 'chunji-iron-band',
+		object: 'Iron Helmet',
+		of: 'Chunjiwang',
+		ko: '천지쇠테',
+		altNames: ['천지쇠테', 'Iron Helmet of Chunjiwang', 'Heaven–Earth King’s iron', '천지왕 투구'],
+		kingdom: 'tamla',
+		color: '#C30000',
+		title: 'The helmet he set on a rich man, then took back up',
+		board: '/obj_chunji_helmet.png',
+		build: 'A heavy dark-iron Tamla helm with a studded brow and two copper-orange wing feathers. Match /obj_chunji_helmet.png. The same melt as the two bows of a thousand geun. It bites when it is set on a head that is not his.',
+		tagline: 'He set it on a rich man’s head until the iron bit. Then he took it back up.',
+		arc: 'A thousand geun of iron becomes two bows, two arrows, and the Iron Helmet of Chunjiwang. The boys will draw the bows. The helmet is his. He sets it on Sumyung Jangja’s head until the iron bites, and he does not take the head. The younger son does that. The helmet comes off the corpse and goes back up with the king who is finished with the desk. It is not the cone in Chunchu’s study. That cone is Gaya steel and a purple plume, a house’s memory. Heaven’s iron does not hang on a mortal wall, and the God King does not inherit it. He inherits a job.',
+		owners: ['heavenearthking'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ where: 'The edge of the sky', label: 'Forged from the same melt as the two bows. The sons get the bows. He keeps the helmet.' },
+			{ where: 'Sumyung Jangja’s yard', label: 'Set on the rich man’s head until the iron bites. The head is the younger son’s work. The helmet is taken back.' },
+			{ where: 'Above', label: 'Goes up with him when he leaves the desk. It does not come down again.' }
+		]
+	},
+	{
+		id: 'kangrim-red-string',
+		object: 'Red String',
+		of: 'Kangrim',
+		koOf: '강림',
+		koObject: '적실타래',
+		altNames: ['적실타래', 'Kangrim’s red skein', '강림 적실', 'the wife’s red cord'],
+		kingdom: 'underworld',
+		color: '#9b2335',
+		title: 'The skein his wife wound',
+		build: 'A skein of red silk, one length already knotted, the rest loose in the hand. Not the soul-cord at the nape. Not the red book.',
+		tagline: 'One length bound a judge. The rest he winds at every question. One end stays open.',
+		arc: 'His wife wound it. One length of it is the red cord knotted into the sleeve, and that length is what binds the judge when the judge tries to leave as a bird. The skein that remains is the relic. He winds a turn of it while he asks the question, at every death the chronicle bothers to stop for. It is never stored in a house. It lives in the coat. One end he does not tie. That end is the name he cannot collect. When the God King dies, the countries are one and the skein still has that loose end. Kangrim does not finish it. A completed string would be a book that is over.',
+		owners: ['kangrim'],
+		ownersLabel: 'Wound by',
+		events: [
+			{ where: 'His wife’s gate', label: 'She winds the skein. One length is knotted into his sleeve.' },
+			{ where: 'Yumla’s court', label: 'The sleeve-length binds the judge. The rest of the skein stays in the coat.' },
+			{ where: 'The roads of the dead', label: 'A turn of it at each question. Gyebek, Gesomun, Yushin, and the names after. One end left open for the man he never collects.' }
+		]
+	},
+	{
+		id: 'yushin-treasure-sword',
+		object: 'Tiger Sword',
+		of: 'Yushin',
+		ko: '사인검',
+		hanja: '四寅劍',
+		altNames: [
+			'사인검',
+			'四寅劍',
+			'Tiger Sword of Yushin',
+			'the Tiger Sword',
+			'Saingeom',
+			'Treasure Sword',
+			'이성보검',
+			'二星寶劍'
+		],
+		kingdom: 'silla',
+		color: '#2A5FB8',
+		title: 'Ritual tiger blade of the Kim house',
+		board: '/obj_treasure_sword.png',
+		build:
+			'A straight ritual sword with a snarling tiger’s head for a pommel, gold on the guard and collar, a long dark blade. 사인검 — the Tiger Sword. Four tiger hours in the name; one tiger in the steel.',
+		tagline: 'The fish sword fights. This one keeps the house. The tomb keeps both names quiet.',
+		arc: 'The chronicle’s ring-pommel fish sword is the blade a hand draws. 사인검 is the ritual steel that sits beside it — tiger in the pommel, four tiger hours in the name, the house’s blade when a mudang or a marshal needs more than an edge. Muryuk keeps the house. Seohyun keeps the blue. Yushin wears the fish into Hwangsan and leaves the Tiger Sword for the rites that outlast a campaign. When he is buried at Gumsan the Tiger Sword goes in with the honours of a king. Songak does not send for it. The completing proof is a bow in another shrine.',
+		owners: ['muryuk', 'seohyeon', 'yushin'],
+		ownersLabel: 'Kept by',
+		events: [
+			{ year: 532, where: 'Gaya, then Surabol', label: 'The house keeps a tiger blade beside the fish sword.' },
+			{ year: 595, where: 'Surabol', label: 'Seohyun’s keeping. The tiger stays on the stand.' },
+			{ year: 660, where: 'Hwangsan Field', label: 'Yushin draws the fish. The Tiger Sword waits for the rite.' },
+			{ year: 673, where: 'Gumsan', label: 'Buried with him as 사인검, the Tiger Sword. It is not taken to Songak.' }
+		]
+	},
+	{
+		id: 'chiljido',
+		object: 'Seven-Branched Sword',
+		of: 'Geunchogo',
+		ko: '칠지도',
+		hanja: '七支刀',
+		altNames: [
+			'칠지도',
+			'七支刀',
+			'Seven-Branched Sword',
+			'Seven Branched Sword',
+			'Chiljido',
+			'the seven-branched sword'
+		],
+		kingdom: 'baekje',
+		color: '#c4782e',
+		title: 'Six branches off one blade, gold down the spine',
+		board: '/obj_chiljido.png',
+		build:
+			'A straight iron central blade with three short curved branches alternating up each side — six branches in all — and a column of gold-inlaid characters down the centre. Not a ring-pommel fighting sword. A gift that reads as a tree of steel.',
+		tagline: 'Baekje forges it. The East keeps it. The peninsula remembers who could afford to give it away.',
+		arc: 'After Pyongyang’s wall takes a stray arrow, Geunchogo sends a sword east that no other Samhan court can match: 칠지도, six living branches off one spine, gold letters down both faces. Wa receives it as friendship. The chronicle keeps it as proof — Baekje at high tide could give away a national treasure and still look rich. The forge still smells of that gift. The branches do not fight. They declare.',
+		owners: ['geunchogo'],
+		ownersLabel: 'Sent by',
+		events: [
+			{ year: 371, where: 'Pyongyang', label: 'Gogugwon dies by a stray arrow. The south still has wealth to spend.' },
+			{ year: 372, where: 'Baekje, then Wa', label: 'The Seven-Branched Sword goes east with the embassy. Wa keeps the steel.' }
+		]
 	}
 ];
+
+const STILLS: Record<string, string[]> = {
+	'ulbul-paeraengi': ['/temp/yeon-ulbul-hat.jpg'],
+	'sadaham-feather-cap': ['/temp/gwanchang-sadaham-cap.jpg'],
+	'muryuk-cone-helm': ['/temp/chunchu-study-relics.jpg'],
+	'seohyun-blue-headband': ['/temp/chunchu-study-relics.jpg'],
+	'jumong-bow': ['/temp/wanggeon-bow-draw.jpg'],
+	'haemosu-dragon-sword': [
+		'/temp/haemosu-dragon-draw.jpg',
+		'/temp/haemosu-crow-chariot.jpg',
+		'/temp/haemosu-crow-and-sword.jpg'
+	],
+	'haemosu-crow-cap': [
+		'/temp/haemosu-crow-chariot.jpg',
+		'/temp/haemosu-amnok-cap.jpg',
+		'/temp/haemosu-crow-and-sword.jpg'
+	],
+	'chunji-iron-band': ['/temp/hek-iron-band.jpg'],
+	'kangrim-red-string': ['/temp/kangrim-red-skein.jpg'],
+	'yushin-treasure-sword': [
+		'/temp/saingeom-ref.png',
+		'/temp/yushin-treasure-tomb.jpg',
+		'/temp/saingeom-board-alt.png'
+	],
+	chiljido: ['/temp/chiljido-forge.jpg', '/temp/chiljido.jpg']
+};
+
+const PLATES = new Map<string, RelicPlates>();
 
 export function relicProfileId(id: string): string {
 	return `relic-${id}`;
 }
 
+/** English / Korean / hanja plates. Null for posts and paintings that are not "Object of Possessor". */
+export function relicPlates(id: string): RelicPlates | null {
+	return PLATES.get(id) ?? null;
+}
+
+function koreanOfDef(def: RelicDef): string {
+	if (def.koOf && def.koObject) return def.koOf + def.koObject;
+	return def.ko ?? '';
+}
+
+function hanjaOfDef(def: RelicDef): string | undefined {
+	if (def.hanjaOf && def.hanjaObject) return def.hanjaOf + def.hanjaObject;
+	return def.hanja;
+}
+
+function registerPlate(id: string, def: RelicDef, ko: string): void {
+	if (!def.object || !def.of) return;
+	const koSpans: RelicSpan[] =
+		def.koOf && def.koObject
+			? [{ text: def.koOf, light: true }, { text: def.koObject }]
+			: [{ text: ko }];
+	PLATES.set(id, {
+		en: [{ text: def.object }, { text: `of ${def.of}`, light: true }],
+		ko: koSpans,
+		hanja:
+			def.hanjaOf && def.hanjaObject
+				? [{ text: def.hanjaOf, light: true }, { text: def.hanjaObject }]
+				: null
+	});
+}
+
 function toRelicPerson(def: RelicDef): Person {
+	const id = relicProfileId(def.id);
+	const name = def.object && def.of ? `${def.object} of ${def.of}` : (def.name ?? def.id);
+	const ko = koreanOfDef(def);
+	const hanja = hanjaOfDef(def);
+	registerPlate(id, def, ko);
 	return {
-		id: relicProfileId(def.id),
-		name: def.name,
-		korean: def.ko,
-		hanja: def.hanja,
+		id,
+		name,
+		korean: ko || undefined,
+		hanja,
 		entity: 'relic',
 		kingdom: def.kingdom,
 		color: def.color,
 		title: def.title,
 		tagline: def.tagline,
 		arc: def.arc,
+		events: def.events,
+		owners: def.owners,
+		ownersLabel: def.ownersLabel ?? (def.owners?.length ? 'Keepers' : undefined),
 		avatar: def.board,
 		objectImage: def.board,
+		stills: STILLS[def.id],
+		cityId: def.placeId,
 		object: def.build,
-		aliases: [...new Set([def.name, def.ko, ...(def.hanja ? [def.hanja] : []), ...(def.altNames ?? [])])]
+		aliases: [
+			...new Set(
+				[name, ko, ...(hanja ? [hanja] : []), ...(def.altNames ?? [])].filter((s): s is string => !!s)
+			)
+		]
 	};
 }
 

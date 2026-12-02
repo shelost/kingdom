@@ -27,7 +27,8 @@ export type StageSiteId =
 	| 'underworld'
 	| 'skypalace'
 	| 'threefold'
-	| 'paektu';
+	| 'paektu'
+	| 'crowns';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -69,6 +70,7 @@ export const STATUS_LEGEND: { id: LabelStatus; en: string; ko: string }[] = [
 /** Realm banners, which no kingdom table holds. */
 const REALM_COLORS = {
 	underworld: { color: '#c7b4dc', en: 'The Gateway' },
+	gallery: { color: '#d4a640', en: 'Crowns' },
 	realms: { color: '#7d6bd6', en: 'The Three Realms' },
 	heaven: { color: '#f2c14e', en: 'Heaven' },
 	flowers: { color: '#8fbf8a', en: 'The Western Flower Field' },
@@ -540,18 +542,56 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'goguryeo',
 		group: 'goguryeo',
-		basis: { kind: 'mixed', note: 'The white cone and the crater lake are the mountain. The birch on the south rim, and the chariot on the line down to it, are the chronicle’s.' },
+		basis: { kind: 'mixed', note: 'The caldera, Heaven Lake and the ring of peaks are the mountain. The sandalwood on the south rim, and the chariot on the line down to it, are the chronicle’s.' },
 		en: 'Mt. Pektu',
 		ko: '백두산',
-		place: 'The white-headed mountain — a crater lake, one birch on the south rim, and a chariot coming down out of the sky',
+		place: 'The white-headed mountain — Heaven Lake in a ring of peaks, a sandalwood on the south rim, and a chariot coming down out of the sky',
 		years: 'The roof of the north',
 		refs: [{ src: '/pl_baekdu.png', caption: 'Chronicle board — the white head' }],
 		facts: [
-			'A white volcanic cone standing out of a sea of cloud. The crater holds a round lake. Pines thin out below the snow and stop at the rim.',
-			'One birch stands on the south rim, a ring of stones at its roots. The fall camera looks down that line: a gold-and-white chariot sits on it, nose toward the tree, and the shot rushes past the car onto the rim.'
+			'A volcanic massif, not a single cone. Heaven Lake sits in an oval caldera. The north rim is the high peak, and lesser mountains stand on the plateau all around it. Pines thin out below the snow and stop at the rim.',
+			'One sandalwood stands on the south rim, a ring of stones at its roots. The fall camera looks down that line: a gold-and-white chariot sits on it, nose toward the tree, and the shot rushes past the car onto the rim.'
 		],
 		eras: [{ year: 600, en: 'The white head', ko: '백두' }],
 		light: 'day'
+	},
+	{
+		id: 'crowns',
+		ready: true,
+		flag: 'gallery',
+		group: 'kingdoms',
+		timeless: true,
+		basis: {
+			kind: 'historical',
+			note: 'An open museum hall. Every piece is modelled at true size from published measurements of the excavated originals, or from the chronicle’s own boards where no original survives. Click a piece to bring it forward.'
+		},
+		en: 'Crowns & Relics',
+		ko: '관·유물',
+		place: 'Open museum hall of crowns, caps, helmets and arms',
+		years: 'Old Joseon through the Three Kingdoms',
+		refs: [
+			{ src: '/ref_crown_silla.jpg', caption: 'Silla: Cheonmachong gold crown (National Treasure 188)' },
+			{ src: '/crown_baekje.jpeg', caption: 'Baekje: King Muryeong’s gold flame ornaments (National Treasure 154) on a black silk cap' },
+			{ src: '/research/silla-cheonmachong-butterfly-ornament.jpg', caption: 'Silla: Cheonmachong butterfly cap ornament (Treasure 618)' },
+			{ src: '/crown_baekje_noble.jpeg', caption: 'Baekje: Hanseong gilt-bronze openwork cap' },
+			{ src: '/ch_gunchogo.png', caption: 'Baekje: the winged cap of Geunchogo' },
+			{ src: '/hat_jougwan_types.png', caption: 'The jougwan feather cap and its types' },
+			{ src: '/obj_crow_cap.png', caption: 'Buyeo: Haemosu’s crow-feather cap' },
+			{ src: '/obj_chiljido.png', caption: 'Baekje: the Seven-Branched Sword, dated 369' },
+			{ src: '/sw_bidam.png', caption: 'All Samhan: the ring-pommel sword' },
+			{ src: '/obj_jumong_bow.png', caption: 'Goguryeo: Jumong’s horn bow' },
+			{ src: '/obj_octogonal_bell.png', caption: 'Old Joseon: the eight-branched bronze bell' }
+		],
+		facts: [
+			'Twenty-six pieces stand at true size, so they can be compared. The eight-branched bell fits in a hand at 12–14 cm. The Silla crown is 32.5 cm tall. The Seven-Branched Sword is 74.9 cm. Xue Rengui’s halberd is 2.34 m and stands taller than a man.',
+			'Each stand is draped in its nation’s silk: Silla blue, Baekje gold, Goguryeo red, Gaya purple, Buyeo white, Tang vermilion, Yamato plum. What all of Samhan shared, the ring-pommel sword, stands on black.',
+			'Sort the hall by category or by nation. Click any piece to bring its stand to the front; it lifts off its mount and turns while the panel tells you what it is. The arrow keys walk the hall, and Esc sets the piece down.',
+			'Gold is modelled as beaten sheet: fully metallic, faintly hammered, with wear in the hollows. Feathers are cut-out vanes on a quill, and the silk is a satin weave with a damask figure. Turn the Wind on and the spangles, feathers, ribbons and cloth hems move.',
+			'The Seven-Branched Sword follows the blade at Isonokami Shrine: rusted forged iron with no hilt, six branches leaving the blade in turn, and gold-wire characters on both faces (34 on the front, 27 on the back).',
+			'Baekje ranks can be read off the caps. The king’s black silk cap carried gold flowers. Officials of the sixth rank and above wore a silver flower; the one shown has five buds, the most. Before Sabi, the Hanseong kings sent gilt-bronze caps with bird wings to the chiefs who held the provinces.'
+		],
+		eras: [{ year: 500, en: 'Crowns, caps & relics', ko: '관·관모·유물' }],
+		credit: 'Measures: Gyeongju National Museum (National Treasures 188 and 189, Treasures 617 and 618); Gongju National Museum (National Treasure 154); Buyeo National Museum (Neungsan-ri silver cap ornament, 20.3 cm); Leeum Museum of Art (National Treasure 138); Isonokami Shrine (Seven-Branched Sword, 74.9 cm); National Museum of Korea (National Treasures 143 and 146).'
 	}
 ];
 

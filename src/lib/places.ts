@@ -18,10 +18,11 @@ import type { Pt } from '$lib/mapPaths';
 import { project } from './borders.ts';
 import riversNe from './data/rivers-ne.json' with { type: 'json' };
 
-export type PlaceKind = 'city' | 'mountain' | 'river' | 'harbor' | 'cave' | 'realm' | 'room';
+export type PlaceKind = 'city' | 'building' | 'mountain' | 'river' | 'harbor' | 'cave' | 'realm' | 'room';
 
 export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
 	city: 'City / Fortress',
+	building: 'Building',
 	mountain: 'Mountain',
 	river: 'River',
 	harbor: 'Harbour',
@@ -32,6 +33,7 @@ export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
 
 export const PLACE_KIND_LABEL_KO: Record<PlaceKind, string> = {
 	city: '도성 · 성',
+	building: '건물',
 	mountain: '산',
 	river: '강',
 	harbor: '항구',
@@ -745,9 +747,46 @@ export const PLACES: Record<string, Place> = {
 		title: 'The ridge that waited',
 		blurb:
 			'A shore ridge east of Surabol. Jesang’s wife climbs it looking toward Wa and does not come down.',
-		arc: 'After Jesang stays on the island, his wife takes the daughters up this ridge. The story keeps a stone, then a bird. The ridge keeps the looking.',
+		arc: 'After Jesang stays on the island, his wife takes the daughters up this ridge. The story keeps a stone, then a bird. The stone has its own page: the Yearning Stone of Chisul. Centuries later Bupmin walks Jahee up the same path and tells her the waiting as if it were a joke he is brave enough to make. She does not laugh until the sums are right.',
 		events: [{ year: 418, label: 'Lady Chisul dies waiting for Jesang.' }],
-		aliases: ['Chisullyeong', '치술령', '鵄述嶺', 'Chisul ridge', 'Mangbuseok']
+		aliases: ['Chisullyeong', '치술령', '鵄述嶺', 'Chisul ridge', 'Chisul']
+	},
+	yearning_stone: {
+		id: 'yearning_stone',
+		name: 'Yearning Stone of Chisul',
+		korean: '망부석',
+		hanja: '望夫石',
+		x: 424,
+		y: 636,
+		kind: 'mountain',
+		side: 'silla',
+		cityId: 'chisullyeong',
+		title: 'The wife who would not come down',
+		blurb:
+			'A standing rock on Chisul ridge, east of Surabol, facing the water. Jesang’s wife looked toward Wa until she was the stone.',
+		arc: 'The ridge is Chisullyeong. The rock is this. She climbs with the daughters after Jesang stays on the island, and the chronicle cannot decide whether the bird came first or the stone did. Bupmin, still the junior at the quay, brings Jahee up here on the evenings the ledgers can spare them. He tells the story flirtatiously, as if a woman turned to stone were a reason to stay. She hears him out. Then she tells him which column is wrong.',
+		events: [
+			{ year: 418, label: 'Lady Chisul becomes the stone.' },
+			{ year: 644, label: 'Bupmin and Jahee walk the ridge. He tells the story. She corrects the sums.' }
+		],
+		aliases: ['Yearning Stone', 'Mangbuseok', '망부석', '望夫石', 'Chisul stone', '치술망부석']
+	},
+	geumsansa: {
+		id: 'geumsansa',
+		name: 'Golden Mountain Temple',
+		korean: '금산사',
+		hanja: '金山寺',
+		x: 318,
+		y: 612,
+		kind: 'building',
+		side: 'laterbaekje',
+		cityId: 'sabi',
+		title: 'The temple that kept a king',
+		blurb:
+			'Geumsansa, south of Sabi. A mountain temple. Later, the room where a son locks his father.',
+		arc: 'A temple in the hills south of the old Baekje capital. The chronicle does not give it a picture yet. What it is for, when the later war comes, is a door: Kyun Hwon on the inside, the eldest son on the bar, and three months of a hall that used to be a prayer.',
+		events: [{ year: 935, label: 'Kyun Singum bars his father inside.' }],
+		aliases: ['Geumsansa', '금산사', '金山寺', 'Golden Mountain Temple', 'Geumsan Temple']
 	},
 	jade_gate_valley: {
 		id: 'jade_gate_valley',

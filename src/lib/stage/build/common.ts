@@ -5,6 +5,7 @@ import { ribbon, palette, Builder, Forest, Town, type Palette, type PaletteOptio
 import { lanterns, mistSheets, Cover, type MistLayer } from './nature';
 import { buildLife, type LifeSpec } from './life';
 import { wardrobe, type WardrobeSpec } from './wardrobe';
+import { crowns, type CrownsSpec } from './crowns';
 import {
 	blend,
 	blendColor,
@@ -93,7 +94,11 @@ export function disposeTree(root: THREE.Object3D): void {
 		const mats = mesh.material ? (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) : [];
 		for (const m of mats) if (m.userData?.owned) owned.add(m);
 	});
-	for (const m of owned) m.dispose();
+	for (const m of owned) {
+		const map = (m as THREE.MeshStandardMaterial).map;
+		if (map?.userData?.owned) map.dispose();
+		m.dispose();
+	}
 }
 
 /** Pick one of a list by a 0..1 value. */
@@ -422,6 +427,8 @@ export type AssembleOpts = {
 	life?: LifeSpec;
 	/** A costume lineup of the kingdom's figures, with its own camera. */
 	wardrobe?: WardrobeSpec;
+	/** Free-standing crowns of the three kingdoms, with its own camera. */
+	crowns?: CrownsSpec;
 	/** Otherworld sites paint their own sky. */
 	realm?: Realm;
 	weather?: Weather;
@@ -469,10 +476,12 @@ export function assemble(o: AssembleOpts): SiteBuild {
 	const lamps = [...o.b.lamps];
 	const ground = o.b.ground ?? (() => 0);
 	const dressed = o.wardrobe ? wardrobe(o.wardrobe, o.b, o.life?.height ?? ground) : null;
-	const labels = dressed ? [...o.labels, ...dressed.labels] : o.labels;
-	const views = dressed ? [...o.views, dressed.view] : o.views;
+	const crowned = o.crowns ? crowns(o.crowns, o.b, o.life?.height ?? ground) : null;
+	const labels = [...o.labels, ...(dressed?.labels ?? []), ...(crowned?.labels ?? [])];
+	const views = [...o.views, ...(dressed ? [dressed.view] : []), ...(crowned ? [crowned.view] : [])];
 	root.add(o.b.build(p));
 	if (dressed) root.add(dressed.group);
+	if (crowned) root.add(crowned.group);
 	if (o.forest) {
 		const trees = o.forest.build(p);
 		trees.name = 'forest';

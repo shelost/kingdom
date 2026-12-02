@@ -32,7 +32,29 @@ export const ourLand: Outline = {
 		{ title: 'Revolution', ko: '혁명', note: 'The second. The exile is the prologue. The subject is the counties, from the petitions to the paper.' },
 		{ title: 'Resistance', ko: '투쟁', note: 'The third. The crown, the club, the seal. October 1897 to August 1910. March First is the next series.' }
 	],
-	images: [],
+	images: [
+		{
+			src: '/stories/breaking/post-office.jpg',
+			alt: 'Kim Ok-gyun in a black overcoat and rust vest leans over a lamp-lit table in a new timber post office at night, papers under his hand',
+			caption: 'The Post Office. December. He has the building, and he thinks he has the morning.',
+			year: '1884',
+			episode: 'The Post Office'
+		},
+		{
+			src: '/stories/breaking/harbin.jpg',
+			alt: 'An Jung-geun in a black coat turns on a night railway platform, steam and one lamp, a train door behind him',
+			caption: 'Harbin. He says it was for the peace of the East.',
+			year: '1909',
+			episode: 'Harbin'
+		},
+		{
+			src: '/stories/breaking/counties.jpg',
+			alt: 'Son Byung-jin in white, a pick over his shoulder, walks a wet county road at dusk toward one farm lantern',
+			caption: 'Gobu. The column is made of men like this. The general is not the only one on the road.',
+			year: '1894',
+			episode: 'Gobu'
+		}
+	],
 	synopsis: [
 		'The first book opens on the Treaty of Ganghwa in February 1876. The country is no longer closed. Park Gyu-su’s students already have the new geographies on a desk, and he dies the year after the treaty. Kim Ok-gyun later writes that “our party” existed by about 1874. The book uses his date and puts the episode on the Japan trips of 1881, when a sightseeing group goes to look at a country that has already opened. The men are Kim Ok-gyun, Park Yeong-hyo, Seo Gwang-beom, Hong Yeong-sik, Seo Jae-pil. After the Imo mutiny of 1882, Chinese troops sit in the palace and Yuan Shikai becomes the fact in the room. The gradualists — Kim Hong-jip, Kim Yun-sik, Eo Yun-jung — stay. The radicals decide China is the obstacle.',
 		'In August 1884 half the Chinese garrison leaves for the Sino-French war. On December 4, solar, Hong Yeong-sik gives a banquet for the new post office. The radicals tell Gojong the Chinese are rioting, move him under Japanese legation guard, kill the senior sadae officials, and publish fourteen points: an end to the tributary relation, a king closer to a constitution, one treasury, the grain loans, a police. It lasts three days. Yuan returns. Hong Yeong-sik and Park Yeong-gyo are killed. Nine men get to a boat at Incheon, among them Kim Ok-gyun, Park Yeong-hyo, Seo Gwang-beom, and Seo Jae-pil. That is the end of the first book.',
@@ -56,6 +78,8 @@ export const ourLand: Outline = {
 			life: '1851–1894',
 			side: 'Gaehwapa',
 			hex: '#2a3a4a',
+			portrait: '/ch_kim_okkyun.png',
+			look: 'Slick black hair, a black overcoat, a rust vest, an orange tie.',
 			lead: true,
 			want: 'A country that is not a tributary, in his own lifetime, by a weekend if that is all the garrison gives him.',
 			voice: 'Fast, modern, sure the fourteen points will be understood if he can get them printed.',
@@ -113,6 +137,35 @@ export const ourLand: Outline = {
 			voice: 'An official. He speaks in ordinances.',
 			line: 'We can pass it. We do not have to take the palace to pass it.',
 			arc: 'He gets the Gabo program the radicals died for, and a mob kills him when the king runs to the Russian legation.'
+		}),
+		who({
+			name: 'An Jung-geun',
+			ko: '안중근',
+			hanja: '安重根',
+			epithet: 'the peace of the East',
+			life: '1879–1910',
+			side: 'righteous army',
+			hex: '#1c1c1c',
+			portrait: '/ch_an_junggun.png',
+			look: 'Short hair, a faint stubble, a black coat.',
+			want: 'One shot, and a sentence the court will have to write down.',
+			voice: 'Quiet after the noise. He explains himself as if the explanation were the act.',
+			line: 'I killed him for the peace of the East.',
+			arc: 'He is not in the party and he is not in the counties. He waits on a platform in 1909. The empire does not get its foreign policy back. The series ends the next year, and so does he.'
+		}),
+		who({
+			name: 'Son Byung-jin',
+			ko: '손병진',
+			epithet: 'the pick',
+			life: 'the counties',
+			side: 'Donghak',
+			hex: '#6a5a3a',
+			portrait: '/ch_son_byungjin.png',
+			look: 'A topknot, a short goatee, a white durumagi, a pickaxe on the shoulder.',
+			want: 'A county that can bury its own dead, and a road that still belongs to the people walking it.',
+			voice: 'Few words. The pick does the talking until someone asks his name.',
+			line: 'Gobu is not a speech.',
+			arc: 'He is the face of the second book when the camera does not want the general. White clothes, a tool, a wet road. The party is not in his ranks.'
 		}),
 		who({
 			name: 'Jeon Bong-jun',

@@ -37,6 +37,20 @@ export const smallSeed: Outline = {
 			alt: 'Ham Seok-heon seated in white, the title 씨알소리 brushed above him',
 			caption: 'Seed.',
 			kind: 'poster'
+		},
+		{
+			src: '/stories/seed/hall.jpg',
+			alt: 'Old Ham Seok-heon in white stands in a dark school hall, one lamp on the floor, an empty chair in the light',
+			caption: 'Osan. The hall keeps a chair. He will not sit the portrait.',
+			year: '1989',
+			episode: 'Osan'
+		},
+		{
+			src: '/stories/seed/seed-voice.jpg',
+			alt: 'Ham Seok-heon in white leans over a night desk, one lamp, a closed magazine under his hand, the room otherwise black',
+			caption: 'The seed’s voice. A thinking people is the one that lives. He says it at a desk, not from a pulpit.',
+			year: '1970',
+			episode: "The Seed's Voice"
 		}
 	],
 	synopsis: [
@@ -63,6 +77,8 @@ export const smallSeed: Outline = {
 			life: '1901–1989',
 			side: 'Ssial',
 			hex: '#4a5c3e',
+			portrait: '/ch_ham_sukhun.png',
+			look: 'An old man, white beard, white durumagi. The late face. The boy who refuses the apology is not drawn from it.',
 			lead: true,
 			want: 'A people that thinks, and a magazine that can say so out loud.',
 			voice: 'A teacher’s voice. Long, biblical, then suddenly plain. He will not take a name that is not his, and he will not write the apology.',

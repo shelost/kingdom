@@ -71,6 +71,11 @@ const COUNTRY_ORDER: { id: string; label: string; ko: string; flag?: FlagId }[] 
 	{ id: 'gaya', label: 'Gaya', ko: '가야', flag: 'gaya' },
 	{ id: 'tang', label: FLAG_LABEL.tang.label, ko: FLAG_LABEL.tang.ko, flag: 'tang' },
 	{ id: 'wa', label: FLAG_LABEL.wa.label, ko: FLAG_LABEL.wa.ko, flag: 'wa' },
+	{ id: 'laterbaekje', label: FLAG_LABEL.laterbaekje.label, ko: FLAG_LABEL.laterbaekje.ko, flag: 'laterbaekje' },
+	{ id: 'latergoguryeo', label: FLAG_LABEL.latergoguryeo.label, ko: FLAG_LABEL.latergoguryeo.ko, flag: 'latergoguryeo' },
+	{ id: 'majin', label: FLAG_LABEL.majin.label, ko: FLAG_LABEL.majin.ko, flag: 'majin' },
+	{ id: 'taebong', label: FLAG_LABEL.taebong.label, ko: FLAG_LABEL.taebong.ko, flag: 'taebong' },
+	{ id: 'goryeo', label: FLAG_LABEL.goryeo.label, ko: FLAG_LABEL.goryeo.ko, flag: 'goryeo' },
 	{ id: 'other', label: 'Other', ko: '기타' }
 ];
 

@@ -5,10 +5,10 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import BattleMap from '$lib/components/BattleMap.svelte';
 	import StageAtlas from '$lib/components/stage/StageAtlas.svelte';
-	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, eraOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
+	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, STATUS_LEGEND, eraOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, lightBucket, type Layers, type LightPreset, type StageApi, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, lightBucket, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
 
@@ -16,8 +16,13 @@
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
 
-	/** The Nature switch carries every living layer of the world at once. */
-	const NATURE: (keyof Layers)[] = ['nature', 'wind', 'clouds', 'mist', 'birds', 'water'];
+	/** The Nature switch carries every living layer of the world at once; the wind has a switch of its own. */
+	const NATURE: (keyof Layers)[] = ['nature', 'clouds', 'mist', 'birds', 'water'];
+
+	const SORTS: { id: GallerySort; en: string; ko: string; icon: string }[] = [
+		{ id: 'category', en: 'Category', ko: '종류별', icon: 'category' },
+		{ id: 'nation', en: 'Nation', ko: '나라별', icon: 'flag' }
+	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
 
@@ -53,6 +58,12 @@
 		danfeng: 'door_front',
 		taiye: 'water',
 		costume: 'checkroom',
+		crowns: 'workspace_premium',
+		'row-0': 'counter_1',
+		'row-1': 'counter_2',
+		'row-2': 'counter_3',
+		'row-3': 'counter_4',
+		'row-4': 'counter_5',
 		island: 'landscape',
 		landing: 'anchor',
 		gate: 'door_front',
@@ -117,6 +128,21 @@
 	/** Open on desktop; closed on phones so the canvas keeps the first screen. */
 	let aboutOpen = $state(false);
 
+	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
+	let items = $state.raw<GalleryItem[]>([]);
+	let sort = $state<GallerySort>('category');
+	let selected = $state<string | null>(null);
+	/** The panel keeps its last exhibit while it slides shut, so the words never blank mid-move. */
+	let shown = $state.raw<GalleryItem | null>(null);
+	/** Bumped when the camera pill already chosen is clicked again, so the camera flies back to it. */
+	let refocus = $state(0);
+	/** Phones get the exhibit panel as a bottom sheet. */
+	let narrow = $state(false);
+	let viewW = $state(0);
+	let viewH = $state(0);
+	let panelW = $state(0);
+	let panelH = $state(0);
+
 	let current = $derived(STAGE_SITES.find((s) => s.id === site) ?? STAGE_SITES[0]);
 	let scenes = $derived(scenesFor(site));
 	let playing = $derived(scenes.find((s) => s.id === scene) ?? null);
@@ -127,19 +153,70 @@
 	/** The picker's map keeps the last real year while a myth realm (which keeps no year) is open. */
 	let lastRealYear = 642;
 	let mapYear = $derived.by(() => (current.timeless ? lastRealYear : (lastRealYear = year)));
+	/** A hall of exhibits rather than a ground: known from the site itself, so its controls are there before it is built. */
+	let gallery = $derived(showGrounds && current.flag === 'gallery');
+	/** The exhibits in the order the hall is walked under the current sort. */
+	let walk = $derived([...items].sort((a, b) => a.rank[sort] - b.rank[sort]));
+	let shownAt = $derived(shown ? walk.findIndex((x) => x.id === shown?.id) : -1);
+	/** The part of the canvas the exhibit panel covers, so the picked piece is framed in what is left. */
+	let inset = $derived<StageInset>(
+		!viewW || !viewH ? { right: 0, bottom: 0 } : narrow ? { right: 0, bottom: (panelH + 8) / viewH } : { right: (panelW + 12) / viewW, bottom: 0 }
+	);
 
-	let toggles = $derived([
-		{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names', flip: () => (labels = !labels) },
-		{ id: 'people', en: 'People', icon: 'groups', on: people, title: 'Commoners in undyed white, rank cloth by kingdom', flip: () => (people = !people) },
-		{ id: 'boats', en: 'Boats', icon: 'sailing', on: boats, title: 'Kingdom sails, no emblems', flip: () => (boats = !boats) },
-		{ id: 'nature', en: 'Nature', icon: 'forest', on: nature, title: 'Trees, grass, wind, clouds, mist, birds and ripples', flip: () => setNature(!nature) },
-		{ id: 'lamps', en: 'Lamps', icon: 'emoji_objects', on: layers.lamps, title: 'Lanterns and lamp light', flip: () => (layers = { ...layers, lamps: !layers.lamps }) }
-	]);
+	// a gallery has no townsfolk, boats or lanterns to switch: it shows the wind and nothing else
+	let toggles = $derived(
+		gallery
+			? [{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }]
+			: [
+					{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names: click one to fly to it', flip: () => (labels = !labels) },
+					{ id: 'people', en: 'People', icon: 'groups', on: people, title: 'Commoners in undyed white, rank cloth by kingdom', flip: () => (people = !people) },
+					{ id: 'boats', en: 'Boats', icon: 'sailing', on: boats, title: 'Kingdom sails, no emblems', flip: () => (boats = !boats) },
+					{ id: 'nature', en: 'Nature', icon: 'forest', on: nature, title: 'Trees, grass, clouds, mist, birds and ripples', flip: () => setNature(!nature) },
+					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: 'Wind in the trees, grass, banners and clouds', flip: () => (layers = { ...layers, wind: !layers.wind }) },
+					{ id: 'lamps', en: 'Lamps', icon: 'emoji_objects', on: layers.lamps, title: 'Lanterns and lamp light', flip: () => (layers = { ...layers, lamps: !layers.lamps }) }
+				]
+	);
 
 	function setNature(on: boolean) {
 		const next = { ...layers };
 		for (const k of NATURE) next[k] = on;
 		layers = next;
+	}
+
+	/** Bring an exhibit forward, or set the picked one down with `null`. */
+	function choose(id: string | null) {
+		const next = id ? (items.find((x) => x.id === id) ?? null) : null;
+		selected = next?.id ?? null;
+		if (next) shown = next;
+	}
+
+	function step(by: number) {
+		if (shownAt < 0 || !walk.length) return;
+		choose(walk[(shownAt + by + walk.length) % walk.length].id);
+	}
+
+	/** A camera pill: sets a picked exhibit down, and flies even when that pill is already the one chosen. */
+	function pickView(id: string) {
+		choose(null);
+		if (view === id) refocus += 1;
+		else view = id;
+	}
+
+	function statusOf(item: GalleryItem) {
+		return STATUS_LEGEND.find((s) => s.id === item.status)?.en ?? item.status;
+	}
+
+	function onKey(e: KeyboardEvent) {
+		if (e.key === 'Escape') {
+			if (openMenu) openMenu = null;
+			else if (selected) choose(null);
+			return;
+		}
+		if (!selected || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+		const el = e.target;
+		if (el instanceof HTMLElement && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+		e.preventDefault();
+		step(e.key === 'ArrowRight' ? 1 : -1);
 	}
 
 	function pickLook(id: StageStyle) {
@@ -190,6 +267,7 @@
 		scene = null;
 		simMode = 'grounds';
 		hour = HOUR_OF[s.light ?? 'day'];
+		selected = null;
 	}
 
 	function pick(s: StageSite) {
@@ -220,7 +298,11 @@
 	}
 
 	onMount(() => {
-		aboutOpen = !window.matchMedia('(max-width: 860px)').matches;
+		const phone = window.matchMedia('(max-width: 860px)');
+		const onPhone = () => (narrow = phone.matches);
+		onPhone();
+		phone.addEventListener('change', onPhone);
+		aboutOpen = !phone.matches;
 		const saved = localStorage.getItem(QUALITY_KEY);
 		if (isStageQuality(saved)) quality = saved;
 		const params = new URLSearchParams(location.search);
@@ -249,6 +331,7 @@
 			Stage = m.default;
 			if (alias && wanted) writeUrl(null);
 		});
+		return () => phone.removeEventListener('change', onPhone);
 	});
 </script>
 
@@ -260,14 +343,16 @@
 	/>
 </svelte:head>
 
-<svelte:window onpointerdown={closeMenus} onkeydown={(e) => e.key === 'Escape' && (openMenu = null)} />
+<svelte:window onpointerdown={closeMenus} onkeydown={onKey} />
 
 <main class="stage">
 	<SiteNavSpace />
 	<div class="frame">
 		<section
-			class={['view', { playing: onBoard }]}
+			class={['view', { playing: onBoard, picked: gallery && !!selected }]}
 			aria-label={playing ? `${playing.en}${onBoard ? ' · board' : ' · stage'}` : '3D grounds'}
+			bind:clientWidth={viewW}
+			bind:clientHeight={viewH}
 		>
 			{#if onBoard && playing}
 				<BattleMap block={{ kind: 'battle', battle: playing.id, full: true }} fit />
@@ -283,10 +368,17 @@
 					{layers}
 					{view}
 					{labels}
+					{refocus}
+					{sort}
+					{selected}
+					{inset}
+					onselect={choose}
 					onbusy={(b) => (busy = b)}
 					onbuilt={(info) => {
 						views = info?.views ?? [];
+						items = info?.gallery?.items ?? [];
 						missing = !info;
+						if (selected && !items.some((x) => x.id === selected)) selected = null;
 						if (playing) preferGroundCamera();
 					}}
 					onapi={(a) => (api = a)}
@@ -305,6 +397,16 @@
 						<div class="pill seg eras" role="group" aria-label="Era">
 							{#each current.eras as e (e.year)}
 								<button type="button" class={{ on: !playing && eraOf(current, year).year === e.year }} aria-pressed={!playing && eraOf(current, year).year === e.year} title={e.ko} onclick={() => pickEra(e.year)}>{e.en}</button>
+							{/each}
+						</div>
+					{/if}
+					{#if gallery}
+						<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
+							{#each SORTS as s (s.id)}
+								<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => (sort = s.id)}>
+									<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>
+									<span class="lbl">{s.en}</span>
+								</button>
 							{/each}
 						</div>
 					{/if}
@@ -350,21 +452,24 @@
 
 				{#if showGrounds}
 					<div class="group">
-						<div class="pill hour">
-							<input
-								type="range"
-								min="0"
-								max="24"
-								step="0.25"
-								value={hour}
-								aria-label="Time of day"
-								aria-valuetext={current.timeless ? 'No time of day' : phase(hour)}
-								aria-disabled={current.timeless}
-								disabled={current.timeless}
-								title={current.timeless ? 'A myth realm keeps no hour' : phase(hour)}
-								oninput={(e) => (hour = Number(e.currentTarget.value))}
-							/>
-						</div>
+						<!-- a gallery is lit by its own studio: there is no hour to set, so the dial is left out -->
+						{#if !gallery}
+							<div class="pill hour">
+								<input
+									type="range"
+									min="0"
+									max="24"
+									step="0.25"
+									value={hour}
+									aria-label="Time of day"
+									aria-valuetext={current.timeless ? 'No time of day' : phase(hour)}
+									aria-disabled={current.timeless}
+									disabled={current.timeless}
+									title={current.timeless ? 'A myth realm keeps no hour' : phase(hour)}
+									oninput={(e) => (hour = Number(e.currentTarget.value))}
+								/>
+							</div>
+						{/if}
 
 						<div class="look" bind:this={lookEl}>
 							<button type="button" class="pill pick" aria-haspopup="listbox" aria-expanded={openMenu === 'look'} onclick={() => toggleMenu('look')} title={look.en}>
@@ -420,12 +525,63 @@
 				<div class="bar bottom">
 					<div class="pill seg views" role="group" aria-label="Camera">
 						{#each views as v (v.id)}
-							<button type="button" class={{ on: view === v.id }} onclick={() => (view = v.id)} title={v.ko || v.en}>
+							<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
 								<span class="material-symbols-outlined" aria-hidden="true">{viewIcon(v.id)}</span>
 								<span class="lbl">{v.en}</span>
 							</button>
 						{/each}
 					</div>
+				</div>
+			{/if}
+
+			{#if gallery}
+				<!-- Always mounted and always the same size: it only slides and fades, so nothing around it moves -->
+				<div
+					class={['exhibit', { open: !!selected }]}
+					role="region"
+					aria-label="Exhibit"
+					aria-hidden={selected ? undefined : 'true'}
+					inert={!selected}
+					bind:clientWidth={panelW}
+					bind:clientHeight={panelH}
+				>
+					{#if shown}
+						<header style:--nation={shown.nation.color}>
+							<span class="chip"><i aria-hidden="true"></i>{shown.nation.ko} · {shown.nation.en}</span>
+							<button type="button" class="x" onclick={() => choose(null)} aria-label="Close" title="Close (Esc)">
+								<span class="material-symbols-outlined" aria-hidden="true">close</span>
+							</button>
+						</header>
+						{#key shown.id}
+							<div class="sheet">
+								<p class="kind">{shown.category.en} · {shown.category.ko}</p>
+								<h2>{shown.ko}<span>{shown.en}</span></h2>
+								<dl>
+									<dt>Date</dt>
+									<dd>{shown.date}</dd>
+									<dt>Size</dt>
+									<dd>{shown.size}</dd>
+									<dt>Source</dt>
+									<dd>{shown.where}</dd>
+									<dt>Basis</dt>
+									<dd>{statusOf(shown)}</dd>
+								</dl>
+								<p class="note">{shown.note}</p>
+								{#if shown.board}
+									<div class="board"><img src={shown.board} alt="Reference for {shown.en}" loading="lazy" decoding="async" /></div>
+								{/if}
+							</div>
+						{/key}
+						<footer>
+							<button type="button" onclick={() => step(-1)} aria-label="Previous exhibit" title="Previous (←)">
+								<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+							</button>
+							<span class="count">{shownAt + 1} / {walk.length}</span>
+							<button type="button" onclick={() => step(1)} aria-label="Next exhibit" title="Next (→)">
+								<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+							</button>
+						</footer>
+					{/if}
 				</div>
 			{/if}
 		</section>
@@ -597,10 +753,23 @@
 		}
 	}
 
+	.seg.views {
+		flex-wrap: nowrap;
+		max-width: calc(100% - 1rem);
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
 	.seg.views button {
-		font-size: 0.8rem;
-		padding: 0 0.85rem;
-		min-height: 2.1rem;
+		flex: 0 0 auto;
+		white-space: nowrap;
+		font-size: 0.78rem;
+		padding: 0 0.78rem;
+		min-height: 2.05rem;
 	}
 
 	.pill.round {
@@ -782,6 +951,193 @@
 		}
 	}
 
+	/* ---------------------------------------------------------- the exhibit panel */
+
+	.bar.bottom {
+		transition: right 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+		/* the camera pills make room for the panel instead of running under it */
+		.view.picked & {
+			right: calc(var(--exhibit-w) + 1.3rem);
+		}
+	}
+
+	.view {
+		--exhibit-w: min(23rem, 44%);
+	}
+
+	.exhibit {
+		position: absolute;
+		z-index: 25;
+		top: 3.55rem;
+		right: 0.65rem;
+		bottom: 0.75rem;
+		width: var(--exhibit-w);
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		border-radius: 20px;
+		color: var(--glass-ink);
+		background: rgb(252 251 248 / 0.8);
+		backdrop-filter: blur(30px) saturate(1.7);
+		-webkit-backdrop-filter: blur(30px) saturate(1.7);
+		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 18px 50px rgb(0 0 0 / 0.2);
+		/* closed: off to the side, out of the tab order; only transform and opacity ever animate */
+		transform: translate3d(calc(100% + 1.2rem), 0, 0);
+		opacity: 0;
+		visibility: hidden;
+		transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, visibility 0s linear 0.6s;
+		will-change: transform, opacity;
+		contain: layout paint;
+		&.open {
+			transform: none;
+			opacity: 1;
+			visibility: visible;
+			transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, visibility 0s;
+		}
+		& header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.5rem;
+			padding: 0.7rem 0.7rem 0.55rem 1rem;
+		}
+		& .chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			font-size: 0.72rem;
+			font-weight: 600;
+			letter-spacing: 0.01em;
+			color: var(--glass-dim);
+			& i {
+				width: 0.72rem;
+				height: 0.72rem;
+				border-radius: 50%;
+				background: var(--nation);
+				box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25), inset 0 1px 1px rgb(255 255 255 / 0.35);
+			}
+		}
+		& button {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: rgb(0 0 0 / 0.06);
+			color: var(--glass-ink);
+			cursor: pointer;
+			transition: background 0.18s;
+			&:hover {
+				background: rgb(0 0 0 / 0.12);
+			}
+			&:focus-visible {
+				outline: 2px solid rgb(0 122 255 / 0.6);
+				outline-offset: 1px;
+			}
+		}
+		& .sheet {
+			min-height: 0;
+			overflow: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+			padding: 0.2rem 1rem 0.9rem;
+			animation: exhibit-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+		}
+		& .kind {
+			margin: 0;
+			font-size: 0.68rem;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--glass-dim);
+		}
+		& h2 {
+			margin: 0.3rem 0 0;
+			font-family: var(--serif);
+			font-size: 1.45rem;
+			font-weight: 600;
+			line-height: 1.15;
+			letter-spacing: -0.01em;
+			& span {
+				display: block;
+				margin-top: 0.2rem;
+				font-size: 0.92rem;
+				font-weight: 500;
+				color: var(--glass-dim);
+			}
+		}
+		& dl {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			gap: 0.34rem 0.8rem;
+			margin: 0.85rem 0 0;
+			padding: 0.7rem 0;
+			border-block: 1px solid rgb(0 0 0 / 0.09);
+			font-size: 0.76rem;
+			line-height: 1.35;
+		}
+		& dt {
+			font-weight: 600;
+			color: var(--glass-dim);
+		}
+		& dd {
+			margin: 0;
+		}
+		& .note {
+			margin: 0.8rem 0 0;
+			font-family: var(--serif);
+			font-size: 0.92rem;
+			line-height: 1.55;
+		}
+		& .board {
+			/* the box is sized before the picture arrives, so the text above never jumps */
+			aspect-ratio: 4 / 3;
+			margin-top: 0.9rem;
+			border-radius: 12px;
+			overflow: hidden;
+			background: #16161a;
+			& img {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+				border-radius: 0;
+				background: transparent;
+			}
+		}
+		& footer {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0.5rem 0.7rem 0.65rem;
+			border-top: 1px solid rgb(0 0 0 / 0.07);
+		}
+		& .count {
+			font-size: 0.74rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			color: var(--glass-dim);
+		}
+	}
+
+	@keyframes exhibit-in {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 0.5rem, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.exhibit,
+		.exhibit.open,
+		.bar.bottom {
+			transition-duration: 0.01s;
+		}
+		.exhibit .sheet {
+			animation: none;
+		}
+	}
+
 	/* ---------------------------------------------------------- the side column */
 
 	aside {
@@ -956,8 +1312,27 @@
 			--h: 2.15rem;
 			width: 7.5rem;
 		}
+		/* The exhibit panel is a bottom sheet; the camera pills step aside while it is up. */
+		.exhibit {
+			top: auto;
+			left: 0.4rem;
+			right: 0.4rem;
+			bottom: 0.4rem;
+			width: auto;
+			height: 46%;
+			transform: translate3d(0, calc(100% + 1rem), 0);
+		}
+		.view.picked .bar.bottom {
+			right: 0.4rem;
+			opacity: 0;
+			pointer-events: none;
+			& .pill {
+				pointer-events: none;
+			}
+		}
 		/* Icon-only toggles and look; quality moves into the look menu. */
 		.show .lbl,
+		.sort .lbl,
 		.pick .lbl,
 		.pick .chev,
 		.views .lbl {
@@ -972,6 +1347,7 @@
 			border: 0;
 		}
 		.show button,
+		.sort button,
 		.views button,
 		.pick {
 			position: relative;

@@ -276,6 +276,83 @@ export const husam: Outline = {
 			caption: 'Geumsansa. The hand on the door. The youngest is already at his shoulder.',
 			year: '935',
 			episode: 'Geumsansa',
+		},
+		{
+			src: '/temp/l3k-jumong-bow-fail.jpg',
+			alt: 'In a dark Songak shrine, Jumong’s crow-bow lies unbent on a stand while a captain’s failed hands fall away in the foreground and Wang Geon waits beyond',
+			caption: 'Songak. Two captains try the Holy King’s bow. The limb does not bend.',
+			year: '918',
+			episode: 'Goryeo',
+		},
+		{
+			src: '/temp/l3k-jumong-bow-draw.jpg',
+			alt: 'Wang Geon draws Jumong’s crow-bow in a dark Songak shrine, one lamp on the floor, the limb bent to his cheek',
+			caption: 'Songak. He strings the Holy King’s bow. The room stops arguing whose grandson he is.',
+			year: '918',
+			episode: 'Goryeo',
+		},
+		{
+			src: '/temp/l3k-willow.jpg',
+			alt: 'From the spring water, Wang Geon kneels and drinks from a gourd while Lady Oh in white stands at the stone rim under a willow',
+			caption: 'Naju. She puts a willow leaf on the water so the thirsty soldier will not gulp.',
+			year: '903',
+			episode: 'The Willow Leaf',
+		},
+		{
+			src: '/temp/l3k-armour.jpg',
+			alt: 'Wang Geon in a red robe raises a refusing hand while his wife steps from a black curtain and lowers a steel cuirass onto him',
+			caption: 'Behind the curtain. He says no. She puts the armour on him herself.',
+			year: '918',
+			episode: 'Behind the Curtain',
+		},
+		{
+			src: '/temp/l3k-barley.jpg',
+			alt: 'Gung Ye kneels in a black barley field at night, one gold eyepatch, eating raw grain with both hands',
+			caption: 'A king, hungry, in a field that was not his.',
+			year: '918',
+			episode: 'Barley',
+		},
+		{
+			src: '/temp/l3k-gongsan.jpg',
+			alt: 'In the rain under Gongsan, Wang Geon runs in a dark coat while a decoy in his red armour sits in a carriage and Gyeon Hwon watches from a horse',
+			caption: 'Gongsan. The man in the carriage is wearing the king. The king is already on foot.',
+			year: '927',
+			episode: 'Gongsan',
+		},
+		{
+			src: '/temp/l3k-meet-euija.jpg',
+			alt: 'In a ruined Sabi hall, Gyeon Hwon kneels and pries gold leaf off a fallen beam while King Euija watches from the broken throne',
+			caption: 'Sabi. He picks the gold out of the wreck. The king it belonged to is still in the chair.',
+			year: '900',
+			episode: 'Euija’s Grievance',
+		},
+		{
+			src: '/temp/l3k-meet-gyebek.jpg',
+			alt: 'On a storm-lit plain, Kyun Singum looks up at Gyebek, who holds a straight ring-pommel sword between them',
+			caption: 'Hwangsan, two centuries late. The son looks up at the captain his father only quoted.',
+			year: '935',
+			episode: 'Geumsansa',
+		},
+		{
+			src: '/temp/l3k-meet-namgun.jpg',
+			alt: 'From the dirt under a fortress gate, Gung Ye looks up at Yeon Namgun standing in a red torch, long hair and Goguryeo lamellar',
+			caption: 'The gate at Pyongyang. The monk looks up at the last man who held it.',
+			year: '901',
+			episode: 'The Portrait',
+		},
+		{
+			src: '/temp/l3k-meet-jumong.jpg',
+			alt: 'In a dark Songak shrine, Wang Geon kneels by a floor lamp while King Jumong stands over him with the mulberry bow',
+			caption: 'Songak. The Holy King is in the room. The bow is between them.',
+			year: '918',
+			episode: 'Goryeo',
+		},
+		{
+			src: '/temp/l3k-meet-unifiers.jpg',
+			alt: 'Wang Geon kneels by one lamp and looks up at Munmu in crimson, Chunchu in magenta, and Yushin in blue',
+			caption: 'The other shrine. Three men who put the crowns in one house, and the man who has come to finish the rest.',
+			year: '918',
+			episode: 'Goryeo',
 		}
 	],
 	synopsis: [
@@ -364,6 +441,7 @@ export const husam: Outline = {
 			life: '877–943',
 			side: 'Goryeo',
 			hex: '#2f8f83',
+			portrait: '/ch_wang_gun.png',
 			want: 'To survive the monk, and then to be owed by everyone. He does not ask which god won.',
 			voice: 'A listener. Questions, short agreements, long silences, a merchant’s patience. Never says no out loud. Korean: courteous 해요체 even to inferiors, which unnerves them.',
 			line: '“Tell me more. No, really. I have all night.”',
@@ -383,13 +461,14 @@ export const husam: Outline = {
 			arc: 'Child exile, Tang laureate, reformer ignored, hermit, vanished. The book’s chorus.'
 		},
 		{
-			name: 'Queen Jinseong',
-			ko: '진성여왕',
-			hanja: '眞聖女王',
+			name: 'Kim Man',
+			ko: '김만',
+			hanja: '金曼',
 			epithet: 'The Third Queen',
 			life: 'r. 887–897',
 			side: 'Silla',
 			hex: '#9c4f7a',
+			portrait: '/ch_jinsung.png',
 			want: 'To be let off. The crown came to her because nobody else was left.',
 			voice: 'Tired, dry, quick to laugh at herself, slow to act. Korean: 하오체 to ministers, 반말 to Wi Hong.',
 			line: '“A queen? Again? Yes. I heard the joke the first time too.”',
@@ -439,6 +518,7 @@ export const husam: Outline = {
 			life: '889–936',
 			side: 'Later Baekje',
 			hex: '#8a6d2c',
+			portrait: '/ch_singum.png',
 			want: 'What the eldest son is owed.',
 			voice: 'Clipped, resentful, rehearsed. Korean: stiff 합쇼체 to his father, which is the insult.',
 			line: '“Father has always been generous. With other people’s sons.”',
@@ -510,7 +590,36 @@ export const husam: Outline = {
 			arc: 'The daughter in the temple. Not one of the five blades. She walks.'
 		},
 		{
-			name: 'Sin Sung-gyeom',
+			name: 'Yang Gil',
+			ko: '양길',
+			hanja: '梁吉',
+			epithet: 'The Warlord',
+			life: '?–?',
+			side: 'north',
+			hex: '#8B3A3A',
+			portrait: '/ch_yang_gil.png',
+			want: 'A yard that stays his after he lends the monk a hundred men.',
+			voice: 'Castle-lord blunt. He counts rice before he counts loyalty.',
+			line: '“Take a hundred. Not more than the jars can feed.”',
+			arc: 'The north answers him until the monk keeps the men.'
+		},
+		{
+			name: 'Hong Yu',
+			lead: true,
+			ko: '홍유',
+			hanja: '洪儒',
+			epithet: 'The Revolutionary',
+			life: '?–?',
+			side: 'Goryeo',
+			hex: '#c04040',
+			portrait: '/ch_hong_yu.png',
+			want: 'The gate open, and the monk finished.',
+			voice: 'Loud under the helmet. Red plume, red sash, no patience for a mind-reader.',
+			line: '“Open it. He is already through.”',
+			arc: 'One of the four who open Cheorwon. Father of Lady Uiseong.'
+		},
+		{
+			name: 'Shin Sunggyum',
 			lead: true,
 			ko: '신숭겸',
 			hanja: '申崇謙',
@@ -519,13 +628,14 @@ export const husam: Outline = {
 			life: '?–927',
 			side: 'Goryeo',
 			hex: '#3c5a8a',
+			portrait: '/ch_shin_sunggyum.png',
 			want: 'To be useful to one man.',
 			voice: 'Laconic soldier. Jokes only about archery.',
 			line: '“Same height. Same shoulders. Give me the helmet, my lord, and go.”',
 			arc: 'Coup general, the king’s double, dead in the king’s armour.'
 		},
 		{
-			name: 'Yu Geumpil',
+			name: 'Yu Gumpil',
 			ko: '유금필',
 			hanja: '庾黔弼',
 			epithet: 'The First Charge',
@@ -533,10 +643,25 @@ export const husam: Outline = {
 			life: '?–941',
 			side: 'Goryeo',
 			hex: '#4f7a3a',
+			portrait: '/ch_yu_gumpil.png',
 			want: 'A fair fight he can win before it starts.',
 			voice: 'Blunt cavalryman, impatient with letters.',
 			line: '“They’re still forming up? Good. Go.”',
 			arc: 'Goryeo’s best field general; Unju.'
+		},
+		{
+			name: 'Dae Gwanghyun',
+			ko: '대광현',
+			hanja: '大光顯',
+			epithet: 'The Northern Prince',
+			life: '?–?',
+			side: 'Balhae / Goryeo',
+			hex: '#2f4f6f',
+			portrait: '/ch_dae_gwanghyun.png',
+			want: 'A house for the people who walked south.',
+			voice: 'Quiet court cadence. He does not ask for a throne he no longer has.',
+			line: '“The north is a people now.”',
+			arc: 'Last crown prince of Balhae. The Khitan take the forts. He brings what is left to Wang Geon.'
 		},
 		{
 			name: 'King Gyeongsun',
@@ -877,8 +1002,8 @@ export const husam: Outline = {
 					hook: 'Two hundred and forty years after Sabi burned, someone finally took it personally.',
 					beats: [
 						'Gyeon Hwon tours Wansanju. The town comes out to cheer him.',
-						'He stands in the ruined palace at Sabi and picks gold out of the floor like a letter. A mudang, rare by then, gives him the old names. Daebyeol. Sobyeol.',
-						'He starts wearing the Three Kingdoms century. In public he spits on the three incense names and calls Yushin, Chunchu, and Bupmin traitors.',
+						'He stands in the ruined palace at Sabi and picks gold out of the floor like a letter. An aging mudang is still in the wreck, Baekje blood, half gone, still angry. This is where the awakening begins. She will not flatter him. She tells him the Three Great Sins of Kim Chunchu’s unification: the folk left outside the house, Tang and Wa brought onto the soil, and the sword, so the grudge outlived the shrines. Then she gives him the old names. Daebyeol. Sobyeol.',
+						'He starts wearing the Three Kingdoms century. In public he spits on the three incense names and calls Yushin, Chunchu, and Bupmin traitors. The charges are hers. The spitting is his.',
 						'His speech: Mahan first, Baekje six hundred years, then the Tang fleet and Kim Yushin rolling through Hwangsan to Sabi. He ends: how dare I not avenge Euija?',
 						'He builds his capital at Wansan and calls the kingdom Baekje. He sends ships to the court of Wuyue.',
 						'Plant: Hwangsan, named by his own mouth. The reader knows the plain; he only knows the speech.'
@@ -972,7 +1097,7 @@ export const husam: Outline = {
 					year: '918',
 					hook: 'Four generals asked Wang Geon to be king. He said no. His wife was listening.',
 					beats: [
-						'Hong Yu, Bae Hyeongyeong, Sin Sung-gyeom and Bok Jigyeom come at night. Wang Geon refuses: a subject does not replace his lord.',
+						'Hong Yu, Bae Hyeongyeong, Shin Sunggyum and Bok Jigyeom come at night. Wang Geon refuses: a subject does not replace his lord.',
 						'Lady Yu steps out from behind the curtain carrying his armour and puts it on him herself.',
 						'By dawn the crowd at the palace gate is in the tens of thousands.',
 						'Gung Ye hears the drums, changes into a commoner’s clothes and slips out through the north gate.'
@@ -1010,6 +1135,8 @@ export const husam: Outline = {
 					hook: 'Wang Geon kept the name. It had been the monk’s.',
 					beats: [
 						'He calls his kingdom Goryeo and moves the court home to Songak.',
+						'In the Holy King’s shrine — chain mail, a spear, and Jumong’s crow-bow on a stand — the castle lords who still say “new Goguryeo” want a proof. Tabal could not pull that string. Two captains try. The limb does not bend.',
+						'Wang Geon does not make a speech. He strings the Mulberry Bow of Jumong, draws it to the cheek, and holds. The string sings once. He sets it down. The room stops arguing whose grandson he is.',
 						'Gung Ye’s loyalists rise in the first months, and he puts them down with as little blood as he can.',
 						'The weddings begin: each castle lord’s daughter makes one more queen and one more ally. The count will reach twenty-nine.',
 						'Silla sends envoys. He sends back gifts and calls the Silla king his elder. He means none of it and all of it.'
@@ -1239,7 +1366,7 @@ export const husam: Outline = {
 		{
 			title: 'The three charges',
 			body: [
-				'The first unification is the incomplete one. Balhae and the north stayed outside, and Tamla was only a loose vassal. Tang and Wa were invited in. The sword did the joining, and left a grudge. Lands and crowns came under one roof. The people did not. King for All was the name the first age waited to hear. This age waits for the God King, 제왕, to finish the work in the hearts.'
+				'The first unification was a real mission, and an unfinished one. Chunchu and the two who closed the war put the crowns in one house. The age needed that. Balhae and the north stayed outside, and Tamla was only a loose vassal. Tang and Wa were invited in. The sword did the joining, and left a grudge. The three charges are the vacancy. This age waits for the God King, 제왕. Wang Geon fills it. Tamla comes in as a country. The border moves north onto lost ground. The Balhae people come inside the house. No foreign army does the joining. Gyeongsun brings the seals. Kyun Hwon comes of his own will. Singeom yields last.'
 			]
 		},
 		{
@@ -1301,6 +1428,7 @@ export const husam: Outline = {
 				'Wins at sea',
 				'Confesses falsely',
 				'Armed by his wife',
+				'Strings Jumong’s bow',
 				'Writes the polite letter',
 				'Says “Sangbu”',
 				'Twenty-nine weddings'
@@ -1327,7 +1455,11 @@ export const husam: Outline = {
 		{ plant: 'Balhae refugees cross in the snow (926).', payoff: 'The camels starve under Manbu Bridge (942).' },
 		{ plant: 'Choe Chiwon’s shoes by the path.', payoff: 'Kangrim’s leftover name in the last episode.' },
 		{ plant: 'Gyeon Hwon favours Kyun Gumgang over Kyun Singum.', payoff: 'Geumsansa, and Illicheon.' },
-		{ plant: 'Gung Ye’s mind-reading saves Wang Geon’s life once (the dropped brush).', payoff: 'It kills Lady Kang, and then him.' }
+		{ plant: 'Gung Ye’s mind-reading saves Wang Geon’s life once (the dropped brush).', payoff: 'It kills Lady Kang, and then him.' },
+		{
+			plant: 'Tabal cannot pull Jumong’s bow (King for All). The shrine keeps it beside the chain mail.',
+			payoff: 'Wang Geon strings and draws it at Songak (918). The true successor’s proof.'
+		}
 	],
 	timeline: [
 		{ group: 'Before', year: '828', text: 'Jang Bogo founds the Cheonghae garrison on Wando.' },
@@ -1354,13 +1486,13 @@ export const husam: Outline = {
 		{ group: 'Part I · Kung Ye, 899–911', year: '910', text: 'Wang Gun defeats the Sea Otter.' },
 		{ group: 'Part I · Kung Ye, 899–911', year: '911', text: 'The state is renamed Taebong.' },
 		{ group: 'Part I · Hong Yu, 912–918', year: '912', text: 'Dukjinpo.' },
-		{ group: 'Part I · Hong Yu, 912–918', year: '915', text: 'Kung Ye kills his family.' },
-		{ group: 'Part I · Hong Yu, 912–918', year: '918', text: 'Revolution. Coronation of Wang Gun. The name becomes Goryeo.' },
+		{ group: 'Part I · Hong Yu, 912–918', year: '915', text: 'Gung Ye kills his family.' },
+		{ group: 'Part I · Hong Yu, 912–918', year: '918', text: 'Revolution. Coronation of Wang Geon. The name becomes Goryeo.' },
 		{ group: 'Part I · Hong Yu, 912–918', year: '919', text: 'The capital moves to Songak.' },
-		{ group: 'Part II · Dae Gwang-hyun, 916–926', year: '916', text: 'Proclamation of the Khitan Empire.' },
-		{ group: 'Part II · Dae Gwang-hyun, 916–926', year: '920', text: 'Hostages with Later Baekje.' },
-		{ group: 'Part II · Dae Gwang-hyun, 916–926', year: '925', text: 'The Khitan capture Buyeo Fortress. Truce at Jochamul.' },
-		{ group: 'Part II · Dae Gwang-hyun, 916–926', year: '926', text: 'Fall of Balhae. Refugees flee south.' },
+		{ group: 'Part II · Dae Gwanghyun, 916–926', year: '916', text: 'Proclamation of the Khitan Empire.' },
+		{ group: 'Part II · Dae Gwanghyun, 916–926', year: '920', text: 'Hostages with Later Baekje.' },
+		{ group: 'Part II · Dae Gwanghyun, 916–926', year: '925', text: 'The Khitan capture Buyeo Fortress. Truce at Jochamul.' },
+		{ group: 'Part II · Dae Gwanghyun, 916–926', year: '926', text: 'Fall of Balhae. Refugees flee south.' },
 		{ group: 'Part II · Sin Sung-gyum, 918–927', year: '927', text: 'Kyun Hwon sacks the Silla capital. Gongsan. Sin Sung-gyum dies in the king’s armor.' },
 		{ group: 'Part II · Yu Gum-pil, 930–934', year: '930', text: 'Battle of Gochang.' },
 		{ group: 'Part II · Yu Gum-pil, 930–934', year: '934', text: 'Battle of Unju. The Balhae crown prince comes to Goryeo.' },
@@ -1422,7 +1554,7 @@ export const husam: Outline = {
 			body: [
 				'Wonhyo’s One Mind has won, the way a new faith becomes the air of an old empire. The books say Ilsim. The road says Hanmaum, 한마음, and that is the native name. Clan gods were drafted into it, then forgotten. People wait for Maitreya the way another road once waited for a messiah. Mudang are rare, and sidelined.',
 				'Gung Ye does not found that waiting. He claims it, and says he is the man.',
-				'Kyun Hwon goes the other way. A mudang at ruined Sabi gives him Daebyeol and Sobyeol. He revives the Three Kingdoms century and curses the Three Great Unifiers as traitors. The charge has three heads. They left folk outside the house: Balhae, a loose Tamla, a lost north. They brought Tang and Wa onto Samhan soil. They took the kingdoms by the sword, and the grudge stayed. Crowns and lands met. Hearts did not. The roads are keeping a chair for the God King, 제왕.',
+				'Kyun Hwon goes the other way. A mudang at ruined Sabi gives him Daebyeol and Sobyeol. He revives the Three Kingdoms century and curses the Three Great Unifiers as traitors. The charge has three heads, and it grants the first unifiers their mission before it names what they left open. They put the crowns in one house. They left folk outside it: Balhae, a loose Tamla, a lost north. They brought Tang and Wa onto Samhan soil. They took the kingdoms by the sword, and the grudge stayed. The chair those charges keep is the God King, 제왕. Wang Geon sits it by finishing each one: Tamla in, the north taken back, the Balhae people inside, no foreign army, and the last three kings giving themselves — Gyeongsun, Kyun Hwon, then Singeom.',
 				'Kyun Singum is harsher than the father. New Baekje must be a new creation. He worships Mu, Euija, and Gyebek as the Three Great Gods, and brings back the god-king Onjo. Softliners go.',
 				'Wang Geon does not take a side in the heaven. He counts the door.',
 				'Seon monasteries, the Nine Mountains, are still funded by the castle lords. Geomancy, Doseon’s, reads the land as a body. Wang Geon’s will is full of it.'
@@ -1445,9 +1577,9 @@ export const husam: Outline = {
 		{ name: 'Buseoksa', ko: '부석사', now: 'Yeongju', note: 'Where Gung Ye cuts the king’s portrait.' },
 		{ name: 'Haeinsa', ko: '해인사', now: 'Gayasan, Hapcheon', note: 'Choe Chiwon’s retreat.' },
 		{ name: 'Geumsansa', ko: '금산사', now: 'Gimje', note: 'Where Kyun Singum locks up his father.' },
-		{ name: 'Gongsan', ko: '공산', now: 'Palgongsan, Daegu', note: 'Sin Sung-gyeom’s death.' },
+		{ name: 'Gongsan', ko: '공산', now: 'Palgongsan, Daegu', note: 'Shin Sunggyum’s death.' },
 		{ name: 'Gochang', ko: '고창', now: 'Andong', note: 'The castle lords choose Goryeo.' },
-		{ name: 'Unju', ko: '운주', now: 'Hongseong', note: 'Yu Geumpil’s charge.' },
+		{ name: 'Unju', ko: '운주', now: 'Hongseong', note: 'Yu Gumpil’s charge.' },
 		{ name: 'Illicheon', ko: '일리천', now: 'Seonsan, Gumi', note: 'Father against son.' },
 		{ name: 'Hwangsan', ko: '황산', now: 'Yeonsan, Nonsan', note: 'Gyebek’s field in 660; Kyun Singum’s surrender and Gyeon Hwon’s death in 936; Gaetaesa.' }
 	],

@@ -25,6 +25,7 @@ export const SITE_LINKS = [
 	{ href: '/later', label: 'Later', ko: '후삼국', icon: 'fort', tab: false, group: 'read' },
 	{ href: '/wives', label: 'Wives', ko: '왕후', icon: 'favorite', tab: false, group: 'read' },
 	{ href: '/timeline', label: 'Timeline', ko: '연표', icon: 'view_timeline', tab: false, group: 'read' },
+	{ href: '/events', label: 'Events', ko: '사건', icon: 'swords', tab: false, group: 'read' },
 	{ href: '/parallel', label: 'Parallel', ko: '병행', icon: 'align_vertical_center', tab: false, group: 'read' },
 	{ href: '/tree', label: 'Family tree', ko: '가계도', icon: 'account_tree', tab: false, group: 'explore' },
 	{ href: '/wiki', label: 'Wiki', ko: '위키', icon: 'menu_book', tab: true, group: 'explore' },

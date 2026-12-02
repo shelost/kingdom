@@ -87,7 +87,7 @@ function innerEnter(prev: Visual | undefined, prevSet: FilmSet | undefined, next
 /** A dissolve between two pictures in one scene is long enough to read as a camera moving on, not a slide change. */
 const INNER_TIME: Partial<Record<Transition, number>> = { fly: 1.8, fade: 1.3 };
 
-const spoken = (beat: Beat) => !!(beat.en || beat.ko);
+const spoken = (beat: Beat) => !!(beat.en || beat.ko || beat.roll || beat.crest);
 
 export function layout(film: Film): Timeline {
 	const cues: Cue[] = [];

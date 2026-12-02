@@ -1,0 +1,60 @@
+---
+description: World rules for the chronicle — cosmology, faiths, kingdoms, and what later agents must not contradict
+alwaysApply: true
+---
+
+# World rules
+
+Names, dates, and voices live in `src/lib/people.ts`. This file is the rule. If a wiki entry and this file disagree, the wiki entry wins and this file should be corrected. Do not dump these rules into `story.json` as narration.
+
+The book is a character story. A fact belongs on the page only when someone wants it, hides it, risks it, or says it. The rest stays in the wiki.
+
+## Who is telling it
+
+The narrator is a third person who has watched this family a long time. He knows heaven as gossip. He is never named, never says “I am,” and never explains himself. Readers may half-suspect Hannim. Do not confirm it.
+
+## Cosmos
+
+Above the world: Hannim, Class S, Creator. Mandate comes down Hwanung, then Dangun, into mortal land.
+
+Three realms, not four. Heaven is his seat, not a peer country.
+
+1. Land of the Living — Sobyul. With him: Ibiga (sky), Haemosu (sun), Samsin (life). Yuhwa keeps the moon after death.
+2. Land of the Dead — Daebyul. Yumla judges. Bari walks the road. Gusamsin keeps the children who never reach fifteen. Kangrim and Haewonmek fetch. Taripa tears the clothes. Hyuniong weighs them.
+3. Western Flower Field — Hallakgungi, a boy, younger than the grown twins. Resurrection and ruin in the same rows.
+
+Each kingdom also keeps a first king people actually believe: Jumong’s bow in Goguryeo, Onjo’s crossing in Baekje, Hyukgose’s light in Silla, Suro’s pier in Gaya. Tamla knows the whole chart. Do not explain a founding myth before its own episode.
+
+Cloud-court paintings treat the Heaven–Earth King as the figure in the frame. Leave Hannim out of those pictures unless a beat is about him.
+
+## Two religions, then one mind
+
+Through the Samhan wars, musok and Buddhism share the peninsula. They are both real practices with clients. A king can fund a pagoda and still send for a shaman. Do not write musok as a leftover, and do not write a scene where one has already won.
+
+- **Musok** (무속) is Bari’s road: the knife on the wall, the song, the mountain, the birth, the dead’s road. Samsin is called for a birth. Kangrim and Haewonmek are what a death looks like when it will not close.
+- **Buddhism** sits in the temples: Silla’s bone ranks, Goguryeo’s monk houses, Baekje kings who can quote a sutra at dinner.
+- **Goguryeo** keeps one royal shaman, the Gukmu (국무, State Shaman). She is a woman. She is not a clan retainer and not a monk. In 642 Yeon Gesomun massacres the king and the other commanders and leaves her alive, then prays at Jumong’s cavern. He believes the founding. He does not cut the mouth that answers it. His fight with the monks is a different fight. He tries Tang Taoism against them and fails.
+- **Baekje** has no state shaman. Every clan keeps its own and consults her, including the eight great houses and the Buyeo royals. The princes are walked past the Buyeo shaman before a name is chosen. Euija’s hired Tamla reader (`shaman`) is a second mouth, theatre he pays for and kills in 659. She is not the Buyeo shaman. Killing her does not close the clan halls.
+- **Silla** puts the bone ranks in the temples and leaves the yards and the mountains to the huts.
+- **Tamla** tells the chart and lends Sabi that hired reader.
+
+Wonhyo does not burn the huts. After he turns back from Tang, the books call his teaching Ilsim (일심) and the road calls it Hanmaum (한마음). The union is this: a mountain spirit and a Buddha, a clan shaman’s knife and a sutra, are two gates of one mind. Munmu uses the street version. Aristocratic temples keep the book. After the wars, a conquered house can keep its shaman and still hear the drum. Do not write Wonhyo closing a shrine, and do not write the huts gone after 661.
+
+## Mouths
+
+Kingdom English is in the script-voice rule. Short form, so a new scene does not drift:
+
+- Goguryeo: the old word (folk, kin, oath, foe, yield, hearth). Gesomun quotes only Goguryeo kings and generals.
+- Baekje: the Greek-rooted word when English has a pair. Euija and Gyebek quote a sutra or the Spring and Autumn, not a Tang edict.
+- Silla: the Latinate word. Chunchu may quote all three shelves. Wonhyo may teach One Mind in plain speech.
+- A person’s `voice` note overrides the kingdom.
+
+Mortals do not say AD years. Goddesses may. The narrator may name a year once in an entry.
+
+## What not to spend early
+
+Jumong, Onjo, Hyukgose, Dangun, and the word Joseon stay closed until their own episode. The unnamed Gaya prince at Gwansan stays unnamed until Muryuk. Do not announce a death or a failed rebellion in passing.
+
+Gesomun is Goguryeo. He says Goguryeo, never Goryeo. He is not the later dynasty.
+
+Starred images in `src/lib/data/image-stars.json` are never deleted or overwritten. Still rules live in the chronicle image rule. Discovery paintings that were never installed are not canon.

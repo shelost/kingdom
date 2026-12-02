@@ -16,6 +16,7 @@
 		koreanOf,
 		isPlaceholderArt,
 		KINGDOMS,
+		kingdomName,
 		kingdomFlag,
 		ERA_TAG_META,
 		ERA_TAG_IDS,
@@ -25,6 +26,7 @@
 		regnalOf,
 		isMonarch,
 		wearsJougwanPortrait,
+		groupLookOf,
 		type Person
 	} from '$lib/people';
 	import {
@@ -35,6 +37,8 @@
 		wikiStyleOf
 	} from '$lib/givenNames';
 	import { ordinalSuffix, realmColor, kingdomFrameOf, frameDigitNudge } from '$lib/names';
+	import { BATTLES, compareEventProfiles, eventShelf } from '$lib/events';
+	import EventsDocument from '$lib/components/EventsDocument.svelte';
 	import { reading } from '$lib/reading.svelte';
 	import {
 		WIKI_KINDS,
@@ -49,7 +53,13 @@
 		groupByKind,
 		groupByGodShelf,
 		groupByKingdomOrder,
+		groupByPowerTier,
+		compareByPower,
+		powerOf,
 		groupByObjectKind,
+		groupPlaces,
+		groupPeoples,
+		foldWikiKind,
 		godTierLabel,
 		godWikiOf,
 		domainMarkOf,
@@ -67,21 +77,33 @@
 		ownersOf,
 		wikiThumbRatio,
 		wikiSubsOf,
+		wikiSortsOf,
+		isWikiSort,
+		compareByYear,
+		onCharacterShelf,
+		matchesWikiSub,
+		shelfKind,
 		conceptKindOf,
+		groupConceptShelf,
+		originCivilizationOf,
+		originLabelOf,
+		groupShelfOf,
 		isLegacyObjectKind,
 		isStoryPresent,
 		reignYearsOf,
 		WIKI_WIDE_THUMB_KINDS,
 		STORY_FILTER_OPTIONS,
 		type WikiKind,
-		type WikiFilters
+		type WikiFilters,
+		type WikiSortId
 	} from '$lib/wiki';
 
 	const WIDE_THUMB_KIND = new Set<string>([
 		...WIKI_WIDE_THUMB_KINDS,
 		'sword',
 		'instrument',
-		'clothing'
+		'clothing',
+		'relic'
 	]);
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
 	import CardTag from '$lib/components/CardTag.svelte';
@@ -98,6 +120,8 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
 	import { ui } from '$lib/uiLang';
+	import { relicPlates } from '$lib/relics';
+	import RelicName from '$lib/components/RelicName.svelte';
 	import type { Snapshot } from './$types';
 
 	const INDEX_SCROLL_KEY = 'wiki:indexScroll';
@@ -109,8 +133,10 @@
 	const PARAM = {
 		kind: 'type',
 		sub: 'sub',
+		sort: 'sort',
 		kingdom: 'kingdom',
 		tag: 'era',
+		series: 'series',
 		story: 'story',
 		gender: 'gender',
 		hat: 'hat',
@@ -132,13 +158,17 @@
 	}
 
 	/** The filters a URL names; unknown values are dropped. */
-	function filtersFromUrl(u: URL): Partial<WikiFilters> {
+	function filtersFromUrl(u: URL): Partial<WikiFilters> & { sort?: WikiSortId } {
 		const get = (k: keyof typeof PARAM) => u.searchParams.get(PARAM[k]) ?? undefined;
-		const out: Partial<WikiFilters> = {};
+		const out: Partial<WikiFilters> & { sort?: WikiSortId } = {};
 		const k = get('kind');
+		const folded = k ? foldWikiKind(k) : null;
 		if (k && isLegacyObjectKind(k)) {
 			out.kind = 'object';
 			out.sub = k;
+		} else if (folded) {
+			out.kind = folded.kind;
+			if (folded.sub) out.sub = folded.sub;
 		} else if (k && WIKI_KINDS.some((w) => w.id === k)) {
 			out.kind = k as WikiKind;
 		}
@@ -147,10 +177,16 @@
 			const allowed = wikiSubsOf((out.kind ?? 'all') as WikiKind | 'all').map((x) => x.id);
 			if (allowed.includes(subRaw)) out.sub = subRaw;
 		}
+		const sortRaw = get('sort');
+		if (sortRaw && isWikiSort((out.kind ?? 'all') as WikiKind | 'all', sortRaw, out.sub ?? 'all'))
+			out.sort = sortRaw;
+		if (!out.sort && out.sub === 'general') out.sort = 'tiers';
 		const kid = get('kingdom');
 		if (kid && kid in KINGDOMS) out.kingdom = kid as WikiFilters['kingdom'];
 		const t = get('tag');
 		if (t && ERA_TAG_IDS.includes(t)) out.tag = t;
+		const ser = get('series');
+		if (ser === 'kfa' || ser === 'tgk') out.series = ser;
 		const st = get('story');
 		if (st && STORY_TITLES.has(st)) out.story = st;
 		const g = get('gender');
@@ -168,8 +204,10 @@
 	const fromUrl = filtersFromUrl(page.url);
 	let kind = $state<WikiFilters['kind']>(fromUrl.kind ?? 'all');
 	let sub = $state<WikiFilters['sub']>(fromUrl.sub ?? 'all');
+	let sort = $state<WikiSortId>(fromUrl.sort ?? 'default');
 	let kingdom = $state<WikiFilters['kingdom']>(fromUrl.kingdom ?? 'all');
 	let tag = $state<WikiFilters['tag']>(fromUrl.tag ?? 'all');
+	let series = $state<NonNullable<WikiFilters['series']>>(fromUrl.series ?? 'all');
 	let story = $state<WikiFilters['story']>(fromUrl.story ?? 'all');
 	let gender = $state<WikiFilters['gender']>(fromUrl.gender ?? 'all');
 	let hat = $state<WikiFilters['hat']>(fromUrl.hat ?? 'all');
@@ -181,8 +219,8 @@
 	let expanded = $state(page.url.searchParams.get(PARAM.full) === '1' && !!page.url.searchParams.get(PARAM.id));
 	/** Compressed tiles by default; localStorage can still override on mount. */
 	let compressed = $state(true);
-	/** Characters only: episode count (default) or split by kingdom with reign order. */
-	let charSort = $state<'importance' | 'kingdom-order'>('importance');
+	/** Events shelf: portrait cards, or the same timeline as /events. */
+	let eventView = $state<'cards' | 'list'>('cards');
 	let mounted = $state(false);
 	let detailScrollEl = $state<HTMLElement | undefined>(undefined);
 	/** Per-entry detail scroll tops while hopping related links. */
@@ -195,7 +233,7 @@
 	let selectedId = $state<string | null>(page.url.searchParams.get(PARAM.id));
 	let selected = $derived(selectedId ? (byId.get(selectedId) ?? null) : null);
 
-	/** Kingdom narrows people and places. Nations, concepts, objects and flowers are not a kingdom list. */
+	/** Kingdom narrows shelves whose entries belong to a country. Concepts, flowers and the nation list do not. */
 	const KINGDOM_FILTER_KINDS = new Set<WikiFilters['kind']>([
 		'all',
 		'character',
@@ -207,10 +245,14 @@
 		'organization',
 		'animal',
 		'group',
-		'relationship'
+		'relationship',
+		'object',
+		'people',
+		'event'
 	]);
 	let showKingdomFilter = $derived(KINGDOM_FILTER_KINDS.has(kind));
 	let showEraFilter = $derived(kind === 'character');
+	let showSeriesFilter = $derived(kind === 'character' || kind === 'nation');
 	let showStoryFilter = $derived(kind === 'character');
 	let showGenderFilter = $derived(kind === 'character' || kind === 'god');
 	let showHatFilter = $derived(kind === 'character' || kind === 'god');
@@ -222,7 +264,8 @@
 	});
 	/** A shelf that mixes the myth layer with the chronicle. */
 	let showMythFilter = $derived(mythSplit.myth > 0 && mythSplit.myth < mythSplit.all);
-	let showCharSort = $derived(kind === 'character');
+	let sortOptions = $derived(wikiSortsOf(kind, sub));
+	let showSort = $derived(sortOptions.length > 1);
 
 	/** Everything the main filters keep, before the “with” chips narrow it. */
 	let base = $derived(
@@ -233,6 +276,7 @@
 			art,
 			kingdom: showKingdomFilter ? kingdom : 'all',
 			tag: showEraFilter ? tag : 'all',
+			series: showSeriesFilter ? series : 'all',
 			story: showStoryFilter ? story : 'all',
 			gender: showGenderFilter ? gender : 'all',
 			hat: showHatFilter ? hat : 'all',
@@ -251,6 +295,50 @@
 		items: Person[];
 		subgroups?: { key: string; title: string; items: Person[] }[];
 	}[] => {
+		if (sort === 'nation') {
+			return groupByKingdomOrder(
+				filtered,
+				reading.lang === 'ko',
+				sub === 'general' ? compareByPower : undefined
+			);
+		}
+		if (kind === 'character' && sub === 'general' && (sort === 'tiers' || sort === 'power')) {
+			const ko = reading.lang === 'ko';
+			if (sort === 'tiers') return groupByPowerTier(filtered, ko);
+			return [
+				{
+					key: 'power',
+					title: ko ? '무사' : 'Warriors',
+					subtitle: ko ? '강한 순' : 'Strongest first',
+					items: [...filtered].sort(compareByPower)
+				}
+			];
+		}
+		if (kind === 'event' && sort === 'year') {
+			const ko = reading.lang === 'ko';
+			return [
+				{
+					key: 'year',
+					title: ko ? '연대' : 'Chronological',
+					subtitle: '',
+					items: filtered.filter((p) => p.event?.kind === 'battle').sort(compareEventProfiles)
+				}
+			];
+		}
+		if (kind === 'event') {
+			return eventShelf(filtered, reading.lang === 'ko');
+		}
+		if (sort === 'year') {
+			const ko = reading.lang === 'ko';
+			return [
+				{
+					key: 'year',
+					title: kind === 'nation' ? (ko ? '건국' : 'Founded') : ko ? '연대' : 'Year',
+					subtitle: '',
+					items: [...filtered].sort(compareByYear)
+				}
+			];
+		}
 		if (kind === 'god') {
 			return groupByGodShelf(filtered).map((s) => ({
 				key: s.key,
@@ -276,9 +364,6 @@
 				}
 			];
 		}
-		if (kind === 'character' && charSort === 'kingdom-order') {
-			return groupByKingdomOrder(filtered);
-		}
 		/** Demigod founders share the Characters shelf — don't split them into a Gods heading. */
 		if (kind === 'character') {
 			return [
@@ -290,25 +375,39 @@
 				}
 			];
 		}
-		/** Concepts split into Eras (the hegemonies live here), Alliances, Ideas, Idioms. */
+		/** Concepts: Beliefs / Eras / Figures / Games, then Ideas by faith (Musok, Buddhism…). */
 		if (kind === 'concept') {
+			return groupConceptShelf(filtered, reading.lang === 'ko');
+		}
+		/** Objects keep swords / instruments / clothing under their own headers. */
+		if (kind === 'place' && sub === 'all') {
+			return groupPlaces(filtered, reading.lang === 'ko');
+		}
+		if (kind === 'people' && sub === 'all') {
+			return groupPeoples(filtered, reading.lang === 'ko');
+		}
+		/** Groups split into the people, the myths, and the offices. */
+		if (kind === 'group') {
 			const ko = reading.lang === 'ko';
 			const shelves: { key: string; en: string; ko: string; sub: string }[] = [
-				{ key: 'era', en: 'Eras', ko: '시대', sub: 'Hegemonies and the centuries' },
-				{ key: 'alliance', en: 'Alliances', ko: '동맹', sub: '' },
-				{ key: 'idea', en: 'Ideas', ko: '생각', sub: '' },
-				{ key: 'idiom', en: 'Idioms', ko: '관용구', sub: '' }
+				{ key: 'historical', en: 'Historical', ko: '역사', sub: 'Casts the chronicle keeps together' },
+				{ key: 'myth', en: 'Myth', ko: '신화', sub: 'Gods, founders, and the stories told as true' },
+				{
+					key: 'position',
+					en: 'Positions',
+					ko: '직위',
+					sub: 'Offices — Grand Commander, Chancellor, Marshal'
+				}
 			];
 			return shelves
 				.map((s) => ({
 					key: s.key,
 					title: ko ? s.ko : s.en,
 					subtitle: ko ? '' : s.sub,
-					items: filtered.filter((p) => conceptKindOf(p) === s.key)
+					items: filtered.filter((p) => groupShelfOf(p) === s.key)
 				}))
 				.filter((s) => s.items.length > 0);
 		}
-		/** Objects keep swords / instruments / clothing under their own headers. */
 		if (kind === 'object') {
 			const ko = reading.lang === 'ko';
 			return groupByObjectKind(filtered).map((s) => ({
@@ -325,15 +424,12 @@
 			items: g.items
 		}));
 	});
-	const CHAR_SORT_OPTIONS: GlassOption<'importance' | 'kingdom-order'>[] = [
-		{ value: 'importance', label: 'Episodes' },
-		{ value: 'kingdom-order', label: 'Kingdom & order' }
-	];
 	let activeFilterCount = $derived(
 		(kind !== 'all' ? 1 : 0) +
 			(sub !== 'all' ? 1 : 0) +
 			(showKingdomFilter && kingdom !== 'all' ? 1 : 0) +
 			(showEraFilter && tag !== 'all' ? 1 : 0) +
+			(showSeriesFilter && series !== 'all' ? 1 : 0) +
 			(showStoryFilter && story !== 'all' ? 1 : 0) +
 			(showGenderFilter && gender !== 'all' ? 1 : 0) +
 			(showHatFilter && hat !== 'all' ? 1 : 0) +
@@ -350,9 +446,13 @@
 			const raw = sessionStorage.getItem(FILTERS_KEY);
 			if (!raw) return;
 			const v = JSON.parse(raw) as Partial<WikiFilters> & { cast?: unknown };
+			const folded = v.kind ? foldWikiKind(v.kind) : null;
 			if (v.kind && isLegacyObjectKind(v.kind)) {
 				kind = 'object';
 				sub = v.kind;
+			} else if (folded) {
+				kind = folded.kind;
+				sub = folded.sub ?? 'all';
 			} else {
 				if (v.kind && WIKI_KINDS.some((w) => w.id === v.kind)) kind = v.kind;
 				if (typeof v.sub === 'string') {
@@ -361,9 +461,14 @@
 				}
 			}
 			cast = castFromList(v.cast);
-			if (v.kingdom === 'underworld') kingdom = 'all';
-			else if (v.kingdom) kingdom = v.kingdom;
+			if (v.kingdom && v.kingdom in KINGDOMS) kingdom = v.kingdom;
+			if (typeof (v as { sort?: string }).sort === 'string' && isWikiSort(kind, (v as { sort?: string }).sort!, sub)) {
+				sort = (v as { sort: WikiSortId }).sort;
+			} else {
+				sort = 'default';
+			}
 			if (v.tag) tag = v.tag;
+			if (v.series === 'kfa' || v.series === 'tgk' || v.series === 'all') series = v.series;
 			if (typeof v.story === 'string' && (v.story === 'all' || STORY_TITLES.has(v.story))) {
 				story = v.story;
 			}
@@ -382,16 +487,17 @@
 
 	function persistFilters() {
 		if (!browser) return;
-		// Persist type/kingdom/era/story/gender/image/people only — never the find query.
 		sessionStorage.setItem(
 			FILTERS_KEY,
-			JSON.stringify({ kind, sub, kingdom, tag, story, gender, hat, myth, art, spoil, cast })
+			JSON.stringify({ kind, sub, sort, kingdom, tag, series, story, gender, hat, myth, art, spoil, cast })
 		);
 	}
 
 	function onKindChange() {
 		if (kind !== 'character' && kind !== 'god' && kind !== 'all') gender = 'all';
 		if (kind !== 'character' && kind !== 'god') hat = 'all';
+		if (kind !== 'character' && kind !== 'nation') series = 'all';
+		if (!isWikiSort(kind, sort)) sort = 'default';
 		// Sub-chips are per category; leave them when the category changes.
 		sub = 'all';
 		// People picked for one kind mean nothing to the next.
@@ -400,6 +506,11 @@
 	}
 
 	function onSubChange() {
+		if (sub === 'general') {
+			if (sort === 'default' || sort === 'year') sort = 'tiers';
+		} else if (sort === 'power' || sort === 'episodes' || sort === 'tiers') {
+			sort = 'default';
+		}
 		persistFilters();
 	}
 
@@ -492,8 +603,10 @@
 		const params = new URLSearchParams();
 		if (kind !== 'all') params.set(PARAM.kind, kind);
 		if (sub !== 'all') params.set(PARAM.sub, sub);
+		if (sort !== 'default') params.set(PARAM.sort, sort);
 		if (kingdom !== 'all') params.set(PARAM.kingdom, kingdom);
 		if (tag !== 'all') params.set(PARAM.tag, tag);
+		if (series !== 'all') params.set(PARAM.series, series);
 		if (story !== 'all') params.set(PARAM.story, story);
 		if (gender !== 'all') params.set(PARAM.gender, gender);
 		if (hat !== 'all') params.set(PARAM.hat, hat);
@@ -652,21 +765,68 @@
 		else clearEntry();
 	}
 
-	function kingdomCount(kid: Person['kingdom'] | 'all'): number {
-		if (kid === 'all') return PROFILES.length;
-		return PROFILES.filter((p) => p.kingdom === kid).length;
-	}
-
 	let koMode = $derived(reading.lang === 'ko');
+	let eventBattles = $derived.by(() => {
+		if (kind !== 'event') return [];
+		const ids = new Set(
+			filtered
+				.filter((p) => p.event?.kind === 'battle')
+				.map((p) => p.id.replace(/^event-/, ''))
+		);
+		return BATTLES.filter((b) => ids.has(b.id));
+	});
+	function eventMen(
+		commanders: { name: string; side: string; personId?: string }[],
+		sides: string[],
+		year?: number
+	) {
+		const want = new Set(sides);
+		return commanders
+			.filter((c) => want.has(c.side))
+			.slice(0, 5)
+			.map((c) => {
+				const person = c.personId ? byId.get(c.personId) : undefined;
+				const name = person ? nameOf(person, year) : c.name;
+				const art = person ? avatarOf(person, undefined, year) : null;
+				return { name, art, initial: name.slice(0, 1) };
+			});
+	}
+	const EVENT_MARK: Record<string, string> = {
+		siege: 'castle',
+		field: 'swords',
+		ambush: 'crisis_alert',
+		naval: 'sailing',
+		raid: 'sprint'
+	};
 
-	const KINGDOM_OPTIONS: GlassOption<WikiFilters['kingdom']>[] = [
-		{ value: 'all', label: 'All kingdoms', count: kingdomCount('all') },
-		...[...WIKI_KINGDOMS, 'other' as const].map((kid) => ({
-			value: kid,
-			label: kid === 'jolbon' ? 'Jolbon' : KINGDOMS[kid].label,
-			count: kingdomCount(kid)
-		}))
-	];
+	/** Nations that actually appear on this shelf. The selected one stays even if the shelf changes under it. */
+	let kingdomOptions = $derived.by(() => {
+		const pool = PROFILES.filter((p) => {
+			if (kind === 'all') return true;
+			if (kind === 'character') return onCharacterShelf(p);
+			return shelfKind(p) === kind;
+		});
+		const scoped = sub === 'all' ? pool : pool.filter((p) => matchesWikiSub(p, kind, sub));
+		const counts = new Map<Person['kingdom'], number>();
+		for (const p of scoped) counts.set(p.kingdom, (counts.get(p.kingdom) ?? 0) + 1);
+		const order: Person['kingdom'][] = [...WIKI_KINGDOMS, 'other', 'underworld'];
+		const seen = new Set<Person['kingdom']>();
+		const opts: { value: WikiFilters['kingdom']; label: string }[] = [
+			{ value: 'all', label: koMode ? '전체' : 'All' }
+		];
+		const push = (kid: Person['kingdom']) => {
+			if (seen.has(kid)) return;
+			const n = counts.get(kid) ?? 0;
+			if (n === 0 && kingdom !== kid) return;
+			seen.add(kid);
+			const label =
+				kid === 'jolbon' && !koMode ? 'Jolbon' : kingdomName(kid, koMode ? 'ko' : 'en');
+			opts.push({ value: kid, label });
+		};
+		for (const kid of order) push(kid);
+		for (const kid of counts.keys()) push(kid);
+		return opts;
+	});
 
 	const ERA_OPTIONS: GlassOption<WikiFilters['tag']>[] = [
 		{ value: 'all', label: 'Any era', count: tagCount('all') },
@@ -716,6 +876,7 @@
 
 	type WikiSnap = {
 		kind: WikiFilters['kind'];
+		sort?: WikiSortId;
 		kingdom: WikiFilters['kingdom'];
 		tag: WikiFilters['tag'];
 		story: WikiFilters['story'];
@@ -737,6 +898,7 @@
 			}
 			return {
 				kind,
+				sort,
 				kingdom,
 				tag,
 				story,
@@ -753,7 +915,8 @@
 		},
 		restore: (value) => {
 			kind = value.kind;
-			kingdom = value.kingdom === 'underworld' ? 'all' : value.kingdom;
+			sort = value.sort && isWikiSort(value.kind, value.sort, sub) ? value.sort : 'default';
+			kingdom = value.kingdom;
 			tag = value.tag ?? 'all';
 			story =
 				typeof value.story === 'string' &&
@@ -813,7 +976,7 @@
 			{#if showKingdomFilter}
 				<div class="chip-row" role="group" aria-label={ui('Kingdom')}>
 					<span class="chip-label">{ui('Kingdom')}</span>
-					{#each KINGDOM_OPTIONS as opt (opt.value)}
+					{#each kingdomOptions as opt (opt.value)}
 						<button
 							type="button"
 							class:on={kingdom === opt.value}
@@ -824,6 +987,38 @@
 							}}>{opt.label}</button
 						>
 					{/each}
+				</div>
+			{/if}
+			{#if showSeriesFilter}
+				<div class="chip-row" role="group" aria-label={ui('Series')}>
+					<span class="chip-label">{ui('Series')}</span>
+					<button
+						type="button"
+						class:on={series === 'all'}
+						aria-pressed={series === 'all'}
+						onclick={() => {
+							series = 'all';
+							persistFilters();
+						}}>All</button
+					>
+					<button
+						type="button"
+						class:on={series === 'kfa'}
+						aria-pressed={series === 'kfa'}
+						onclick={() => {
+							series = 'kfa';
+							persistFilters();
+						}}>KFA</button
+					>
+					<button
+						type="button"
+						class:on={series === 'tgk'}
+						aria-pressed={series === 'tgk'}
+						onclick={() => {
+							series = 'tgk';
+							persistFilters();
+						}}>TGK</button
+					>
 				</div>
 			{/if}
 			{#if showEraFilter}
@@ -920,18 +1115,18 @@
 					>
 				{/each}
 			</div>
-			{#if showCharSort}
+			{#if showSort}
 				<div class="chip-row" role="group" aria-label={ui('Sort')}>
 					<span class="chip-label">{ui('Sort')}</span>
-					{#each CHAR_SORT_OPTIONS as opt (opt.value)}
+					{#each sortOptions as opt (opt.id)}
 						<button
 							type="button"
-							class:on={charSort === opt.value}
-							aria-pressed={charSort === opt.value}
+							class:on={sort === opt.id}
+							aria-pressed={sort === opt.id}
 							onclick={() => {
-								charSort = opt.value;
+								sort = opt.id;
 								persistFilters();
-							}}>{opt.label}</button
+							}}>{koMode ? opt.ko : opt.en}</button
 						>
 					{/each}
 				</div>
@@ -955,18 +1150,46 @@
 					<span>matched</span>
 				{/if}
 				<span class="sort-hint"
-					>{kind === 'god'
-						? '· by group & realm'
-						: kind === 'clan'
-							? '· by members'
-							: kind === 'character' && charSort === 'kingdom-order'
-								? '· by kingdom & order'
-								: kind === 'character'
-									? '· by episodes'
-									: '· by relevance'}</span
+					>{sort === 'tiers'
+						? '· by tier'
+						: sort === 'power'
+						? '· by power'
+						: sort === 'nation'
+							? sub === 'general'
+								? '· by kingdom'
+								: '· by nation'
+						: sort === 'episodes'
+							? '· by episodes'
+						: sort === 'year'
+							? kind === 'nation'
+								? '· by founding'
+								: '· by year'
+							: kind === 'god'
+								? '· by group & realm'
+								: kind === 'clan'
+									? '· by members'
+									: kind === 'character'
+										? '· by episodes'
+										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'people'
+											? '· by shelf'
+											: '· by relevance'}</span
 				>
 				<a class="grade-link" href={resolve('/grade')}>Grade</a>
 			</p>
+			{#if kind === 'event'}
+				<span class="density-mode" role="group" aria-label={koMode ? '보기' : 'Events layout'}>
+					<button
+						type="button"
+						aria-pressed={eventView === 'cards'}
+						onclick={() => (eventView = 'cards')}>{koMode ? '카드' : 'Cards'}</button
+					>
+					<button
+						type="button"
+						aria-pressed={eventView === 'list'}
+						onclick={() => (eventView = 'list')}>{koMode ? '연표' : 'List'}</button
+					>
+				</span>
+			{/if}
 			<span class="density-mode" role="group" aria-label={ui('Card density')}>
 				<button
 					type="button"
@@ -999,9 +1222,15 @@
 						? 'Nothing in this type has a confirmed cutout. Painted backgrounds stay out of this filter.'
 						: 'Nothing matches. Widen the filters or clear the search.'}
 			</p>
+		{:else if kind === 'event' && eventView === 'list'}
+			<EventsDocument
+				battles={eventBattles}
+				sort="year"
+				onOpen={openEntry}
+			/>
 		{:else}
 			{#each sections as section, si (section.key)}
-				<section class="group" class:tier-group={kind === 'god'}>
+				<section class="group" class:tier-group={kind === 'god' || sort === 'tiers'}>
 					<header class="group-head">
 						<h2>
 							{section.title}
@@ -1011,32 +1240,40 @@
 							<p class="group-sub">{section.subtitle}</p>
 						{/if}
 					</header>
-					<div
-						class="subgroup-row"
-						class:god-row={kind === 'god' && (section.subgroups?.length ?? 0) > 0}
+					<ul
+						class="grid"
+						class:event-board={kind === 'event'}
+						class:dense={compressed}
+						class:thumbs-wide={compressed &&
+							(kind === 'concept' ||
+								kind === 'group' ||
+								WIDE_THUMB_KIND.has(section.key))}
 					>
-					{#each section.subgroups ?? [{ key: 'all', title: '', items: section.items }] as block (block.key)}
-						<div class="subgroup-block">
+					{#each section.subgroups ?? [{ key: 'all', title: '', items: section.items }] as block, bi (block.key)}
 						{#if block.title}
-							<h3 class="god-subgroup">{block.title}</h3>
+							<li class="grid-span">
+								<h3 class="god-subgroup">{block.title}</h3>
+							</li>
 						{/if}
-						<ul
-							class="grid"
-							class:dense={compressed}
-							class:thumbs-wide={compressed &&
-								(kind === 'concept' || WIDE_THUMB_KIND.has(section.key))}
-						>
 						{#each block.items as p, i (p.id)}
 							{@const kc = { ...(KINGDOMS[p.kingdom] ?? KINGDOMS.other), color: colorOf(p) }}
 							{@const accents = accentColorsOf(p)}
 							{@const showAccent = showsWikiAccent(p)}
 							{@const cardKind = kindOf(p)}
+							{@const originCiv =
+								cardKind === 'concept' && conceptKindOf(p) === 'belief'
+									? originCivilizationOf(p)
+									: undefined}
+							{@const originTag = originCiv
+								? originLabelOf(p, koMode ? 'ko' : 'en')
+								: undefined}
+							{@const originTint = originCiv?.color}
 							{@const bondStill =
 								cardKind === 'relationship' && !p.avatar ? bondStillOf(p) : undefined}
 							{@const monarch = isMonarch(p)}
 							{@const hatLook = hat === 'jougwan' && wearsJougwanPortrait(p)}
 							{@const monarchLook =
-								monarch && (sub === 'monarch' || (showCharSort && charSort === 'kingdom-order'))}
+								monarch && (sub === 'monarch' || (kind === 'character' && sort === 'nation'))}
 							{@const art =
 								bondStill ??
 								(hatLook ? jougwanAvatarOf(p) : monarchLook ? reignAvatarOf(p) : avatarOf(p))}
@@ -1080,8 +1317,8 @@
 							{@const roster =
 								famousFaces.length
 									? famousFaces
-									: isGroupCard && !isGroupStill && !hasOrgPreview
-										? groupMembersOf(p.id).slice(0, 4)
+									: isGroupCard && !isGroupStill
+										? groupMembersOf(p.id).slice(0, 5)
 										: []}
 							{@const spotlight =
 								isClanCard && !isGroupStill ? clanSpotlightOf(p.id) : undefined}
@@ -1095,6 +1332,7 @@
 								cardKind === 'animal' || p.entity === 'sword' ? ownersOf(p.id) : []}
 							{@const born = birthNameOf(p)}
 							{@const koName = born?.korean ?? koreanOf(p)}
+							{@const plates = p.entity === 'relic' ? relicPlates(p.id) : null}
 							{@const cardHanja = born?.hanja ?? p.hanja}
 							{@const hasNative = !!(koName || cardHanja)}
 							{@const monarchFace = monarch && (cardKind === 'character' || cardKind === 'god')}
@@ -1135,7 +1373,130 @@
 							<li
 								class:tagged={stages.length > 0 || !!p.historical}
 								class:owned={ownerPeople.length > 0}
+								class:org-hung={hasOrgPreview || !!p.crest}
+								class:event-li={cardKind === 'event'}
 							>
+								{#if cardKind === 'event' && p.event}
+									{@const ev = p.event}
+									<button
+										type="button"
+										class="card card-event"
+										class:card-phase={ev.kind !== 'battle'}
+										style:--k={kc.color}
+										onclick={() => openEntry(p.id)}
+									>
+										{#if ev.kind === 'battle' && ev.attackers && ev.defenders}
+											{@const left = eventMen(ev.commanders, ev.attackers.map((n) => n.side), p.born)}
+											{@const right = eventMen(ev.commanders, ev.defenders.map((n) => n.side), p.born)}
+											{@const leftWon = ev.attackers.some((n) => n.won)}
+											{@const rightWon = ev.defenders.some((n) => n.won)}
+											{@const leftCounts = (ev.numbers ?? []).filter((n) => ev.attackers?.some((a) => a.side === n.side))}
+											{@const rightCounts = (ev.numbers ?? []).filter((n) => ev.defenders?.some((a) => a.side === n.side))}
+											<span class="ev-side">
+												<span class="ev-cluster" class:alliance={ev.attackers.length > 1}>
+													{#each ev.attackers as n (n.side)}
+														<span class="ev-nation" class:won={n.won}>
+															{#if kingdomFlag(n.kingdom)}
+																<img class="flag" src={kingdomFlag(n.kingdom)} alt="" />
+															{/if}
+															<span>{koMode ? (n.labelKo ?? n.label) : n.label}</span>
+														</span>
+													{/each}
+												</span>
+												{#if left.length}
+													<span class="ev-gens">
+														{#each left as m, i (m.name + i)}<span class="ev-lead">{m.name}</span>{/each}
+													</span>
+												{/if}
+												{#if leftCounts.length}
+													<span class="ev-count">{leftCounts.map((n) => (koMode && n.countKo) || n.count).join(' · ')}</span>
+												{/if}
+											</span>
+											<span class="ev-frame">
+												<span class="ev-faces left">
+													{#each left as m, i (m.name + '-l' + i)}
+														<span class="ev-face" class:silhouette={m.art ? isPlaceholderArt(m.art) : false}>
+															{#if m.art}
+																<img {...storyImg(m.art, { kind: 'thumb', alt: '', sizes: '40px' })} />
+															{:else}
+																{m.initial}
+															{/if}
+														</span>
+													{/each}
+												</span>
+												<span class="ev-thumb">
+													{#if ev.thumb}
+														<img
+															class="ev-still"
+															{...storyImg(ev.thumb, { kind: 'place', alt: '', sizes: '16rem' })}
+														/>
+													{:else}
+														<span class="ev-mark material-symbols-outlined" aria-hidden="true"
+															>{EVENT_MARK[ev.mark ?? 'field']}</span
+														>
+													{/if}
+													<span class="ev-vector" aria-hidden="true">
+														{#if leftWon}<span class="chk">✓</span>{/if}
+														<span class="shaft"></span>
+														<span class="head">→</span>
+														{#if rightWon}<span class="chk">✓</span>{/if}
+													</span>
+													<span class="ev-cap">
+														{#if ev.when}
+															<span class="ev-date">{koMode && ev.whenKo ? ev.whenKo : ev.when}</span>
+														{/if}
+														{#if (koMode ? ev.prefixKo : ev.prefix)}
+															<span class="ev-prefix">{koMode ? ev.prefixKo : ev.prefix}</span>
+														{/if}
+														<span class="ev-place">{koMode && ev.placeKo ? ev.placeKo : ev.place}</span>
+														{#if ev.placeKo}
+															<span class="ev-native" lang={koMode ? 'en' : 'ko'}
+																>{koMode ? ev.place : ev.placeKo}</span
+															>
+														{/if}
+													</span>
+												</span>
+												<span class="ev-faces right">
+													{#each right as m, i (m.name + '-r' + i)}
+														<span class="ev-face" class:silhouette={m.art ? isPlaceholderArt(m.art) : false}>
+															{#if m.art}
+																<img {...storyImg(m.art, { kind: 'thumb', alt: '', sizes: '40px' })} />
+															{:else}
+																{m.initial}
+															{/if}
+														</span>
+													{/each}
+												</span>
+											</span>
+											<span class="ev-side ev-hold">
+												<span class="ev-cluster" class:alliance={ev.defenders.length > 1}>
+													{#each ev.defenders as n (n.side)}
+														<span class="ev-nation" class:won={n.won}>
+															{#if kingdomFlag(n.kingdom)}
+																<img class="flag" src={kingdomFlag(n.kingdom)} alt="" />
+															{/if}
+															<span>{koMode ? (n.labelKo ?? n.label) : n.label}</span>
+														</span>
+													{/each}
+												</span>
+												{#if right.length}
+													<span class="ev-gens">
+														{#each right as m, i (m.name + i)}<span class="ev-lead">{m.name}</span>{/each}
+													</span>
+												{/if}
+												{#if rightCounts.length}
+													<span class="ev-count">{rightCounts.map((n) => (koMode && n.countKo) || n.count).join(' · ')}</span>
+												{/if}
+											</span>
+										{:else}
+											<span class="ev-phase">
+												<span class="ev-prefix">{koMode ? ev.prefixKo : ev.prefix}</span>
+												<span class="ev-place">{koMode && ev.placeKo ? ev.placeKo : ev.place}</span>
+												{#if ev.when}<span class="ev-when">{ev.when}</span>{/if}
+											</span>
+										{/if}
+									</button>
+								{:else}
 								{#if stages.length}
 									<span class="card-tags">
 										{#each stages as stage, step (step)}
@@ -1197,10 +1558,13 @@
 									class:card-present={compressed && storyPresent}
 									class:card-flashback={compressed && !storyPresent}
 									class:card-pantheon={!!pantheonSide}
+									class:card-foreign={sub === 'general' &&
+										(p.kingdom === 'tang' || p.kingdom === 'yamato')}
 									data-pantheon={pantheonSide}
 									style:--k={kc.color}
 									style:--k2={p.colorSecondary ?? kc.color}
 									style:--nation={nation}
+									style:--origin={originTint ?? 'transparent'}
 									style:--thumb-ratio={thumbRatio}
 									style:--pantheon={pantheonBorder ?? 'transparent'}
 									onclick={() => openEntry(p.id)}
@@ -1216,6 +1580,7 @@
 									{#if compressed && regnal != null}
 										<span
 											class="regnal-chip"
+											class:wide={regnal >= 10}
 											data-frame={frame}
 											style:--nation={nation}
 											style:--nudge-x={digitNudge.x}
@@ -1258,6 +1623,8 @@
 											class:showcase-flag={cardKind === 'nation' && !!flagArt && !peopleCover}
 											class:showcase-bond={isBondCard || isGroupStill || isConceptCard || cardKind === 'people'}
 											class:showcase-sword={p.entity === 'sword'}
+											class:showcase-relic={p.entity === 'relic'}
+											class:showcase-landscape={p.entity === 'relic' && thumbRatio >= 2}
 											class:empty={!showcaseArt}
 											aria-hidden="true"
 										>
@@ -1273,14 +1640,13 @@
 											{:else}
 												<span class="showcase-initial">{hangulInitial(p)}</span>
 											{/if}
-											{#if isGroupStill && hasOrgPreview}
-												<WikiOrgPreview entry={p} inset />
-											{/if}
 										</span>
 									{:else if roster.length}
 										<span class="avatar-roster" data-n={roster.length} aria-hidden="true">
 											{#each roster as m (m.id)}
-												{@const mArt = avatarOf(m)}
+												{@const mLook =
+													isGroupCard || isOrgCard ? groupLookOf(p.id, m.id) : undefined}
+												{@const mArt = avatarOf(m, undefined, null, mLook)}
 												<span
 													class="roster-cell"
 													class:silhouette={mArt ? isPlaceholderArt(mArt) : false}
@@ -1363,10 +1729,28 @@
 												{:else if compressed && nameParts}
 													{#if nameParts.surname}<span class="surname">{nameParts.surname}</span>{/if}
 													<span class="given">{nameParts.given}</span>
+												{:else if plates}
+													<RelicName
+														spans={koMode ? plates.ko : plates.en}
+														spaced={!koMode}
+														lang={koMode ? 'ko' : undefined}
+													/>
+												{:else if p.event}
+													{@const ev = p.event}
+													{@const light = koMode && ev.placeKo ? ev.prefixKo : ev.prefix}
+													{@const heavy = koMode && ev.placeKo ? ev.placeKo : ev.place}
+													<RelicName
+														spans={light ? [{ text: light, light: true }, { text: heavy }] : [{ text: heavy }]}
+														spaced
+														lang={koMode ? 'ko' : undefined}
+													/>
 												{:else}
 													{koMode ? (koName || profileNameOf(p)) : profileNameOf(p)}
 												{/if}
 												{#if p.main}<em class="lead-dot" title="Lead">●</em>{/if}
+												{#if sub === 'general' && powerOf(p) != null}
+													<span class="card-power" title="Power {powerOf(p)} / 100">{powerOf(p)}</span>
+												{/if}
 											</span>
 											{#if compressed && cardKind === 'character' && !koMode && p.epithet}
 												<span class="card-epithet" style:--nation={nation}>{p.epithet}</span>
@@ -1433,12 +1817,40 @@
 											{#if p.summary && !compressed}
 												<span class="card-summary">{p.summary.en}</span>
 											{/if}
+										{:else if cardKind === 'event' && p.event}
+											{#if p.event.when}
+												<span class="card-title">{p.event.when}</span>
+											{/if}
+											<span class="card-sub event-sides">
+												{#each p.event.nations as nation (nation.wikiId + nation.label)}
+													<span class="kingdom-pill">
+														{#if kingdomFlag(nation.kingdom)}
+															<img class="flag" src={kingdomFlag(nation.kingdom)} alt="" />
+														{/if}
+														<span class="kingdom-label">{koMode ? (nation.labelKo ?? kingdomName(nation.kingdom, 'ko')) : nation.label}</span>
+													</span>
+												{/each}
+											</span>
+											{#if p.event.commanders.length}
+												<span class="card-epithet">{p.event.commanders.slice(0, 4).map((c) => c.name).join(' · ')}</span>
+											{/if}
+											{#if !compressed && p.tagline}
+												<span class="card-summary">{p.tagline}</span>
+											{/if}
 										{:else}
 											<span class="card-sub">
 												{#if hasNative && !(koMode && koName && !cardHanja)}
 													<span class="native">
-														{#if koName && !koMode}<span class="ko">{koName}</span>{/if}
-														{#if cardHanja}<span class="hanja">{cardHanja}</span>{/if}
+														{#if koName && !koMode}
+															<span class="ko" lang="ko">
+																{#if plates}<RelicName spans={plates.ko} lang="ko" />{:else}{koName}{/if}
+															</span>
+														{/if}
+														{#if cardHanja}
+															<span class="hanja">
+																{#if plates?.hanja}<RelicName spans={plates.hanja} />{:else}{cardHanja}{/if}
+															</span>
+														{/if}
 													</span>
 												{/if}
 												{#if hasNative}<span class="sep">·</span>{/if}
@@ -1449,11 +1861,12 @@
 												<span
 													class="kingdom-pill"
 													class:kingdom-present={compressed && storyPresent}
+													class:origin-pill={!!originTag}
 												>
-													{#if kingdomFlag(p.kingdom)}
+													{#if !originTag && kingdomFlag(p.kingdom)}
 														<img class="flag" src={kingdomFlag(p.kingdom)} alt="" />
 													{/if}
-													<span class="kingdom-label">{kc.label}</span>
+													<span class="kingdom-label">{originTag ?? kc.label}</span>
 												</span>
 											</span>
 											{#if p.godTier}
@@ -1501,12 +1914,25 @@
 										<RelationHealth id={p.id} compact />
 									{/if}
 								</button>
+								{#if hasOrgPreview}
+									<span class="org-corner" aria-hidden="true">
+										<WikiOrgPreview entry={p} inset />
+									</span>
+								{/if}
+								{#if p.crest}
+									<img class="org-crest" src={p.crest} alt="" />
+								{/if}
+								{/if}
 							</li>
 						{/each}
-					</ul>
-						</div>
+						{#if block.title}
+							{@const next = (section.subgroups ?? [])[bi + 1]}
+							{#if next && !next.title}
+								<li class="grid-span grid-break" aria-hidden="true"></li>
+							{/if}
+						{/if}
 					{/each}
-					</div>
+					</ul>
 				</section>
 			{/each}
 		{/if}
@@ -1757,27 +2183,21 @@
 		}
 	}
 
-	.subgroup-row {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		&.god-row {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-			align-items: start;
-			gap: 1.5rem;
-		}
+	/* A group label is a full-width row in the same card grid, so the cards
+	   under it keep the column tracks of every other shelf. */
+	.grid > li.grid-span {
+		grid-column: 1 / -1;
+		min-height: 0;
 	}
 
-	.subgroup-block {
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
+	.grid > li.grid-break {
+		height: 0;
+		margin: 0;
+		padding: 0;
 	}
 
 	.god-subgroup {
-		margin: 0;
+		margin: 0.15rem 0 0;
 		font-family: var(--ui);
 		font-size: 0.72rem;
 		font-weight: 600;
@@ -1860,6 +2280,61 @@
 			height: 1.45rem;
 			font-size: 0.58rem;
 		}
+	}
+
+	/* Org chart hangs off the card corner. The thumbnail stays the still or the faces. */
+
+	.grid > li.org-hung {
+		position: relative;
+	}
+
+	.org-corner {
+		position: absolute;
+		top: 0.4rem;
+		right: 0.4rem;
+		z-index: 5;
+		width: 6.6rem;
+		pointer-events: none;
+		:global(.org-preview),
+		:global(.org-preview.inset) {
+			position: relative;
+			inset: auto;
+			right: auto;
+			bottom: auto;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 1;
+			zoom: 1;
+			border-radius: 0.35rem;
+			box-shadow:
+				0 0 0 2px var(--bg, #15120e),
+				0 8px 16px -8px rgb(0 0 0 / 0.7);
+		}
+	}
+
+	.grid.dense .org-corner {
+		top: 0.35rem;
+		right: 0.35rem;
+		width: 6.25rem;
+	}
+
+	/* Crests hang off the top-left. One width; height follows the file. No plate. */
+
+	.org-crest {
+		position: absolute;
+		top: -0.55rem;
+		left: -0.45rem;
+		z-index: 6;
+		display: block;
+		width: 4.75rem;
+		height: auto;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		object-fit: contain;
+		filter: var(--crest-shadow);
+		pointer-events: none;
 	}
 
 	.grid.dense .owner-avatars {
@@ -1995,7 +2470,7 @@
 			aspect-ratio: var(--thumb-ratio, 2 / 3);
 			padding: 0;
 			overflow: hidden;
-			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster, & :global(.org-preview) {
+			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster {
 				position: absolute;
 				inset: 0;
 				width: 100%;
@@ -2011,6 +2486,17 @@
 				object-fit: cover;
 				object-position: center 16%;
 			}
+			& .showcase.showcase-sword img,
+			& .showcase.showcase-relic img {
+				object-fit: contain;
+				object-position: center;
+				padding: 0.45rem;
+				box-sizing: border-box;
+			}
+			& .showcase.showcase-relic.showcase-landscape img {
+				object-fit: cover;
+				padding: 0;
+			}
 			& .meta {
 				position: absolute;
 				inset: auto 0 0 0;
@@ -2021,12 +2507,12 @@
 				padding: 3.1rem 0.55rem 0.55rem;
 				background: linear-gradient(
 					to top,
-					rgb(6 5 4 / 0.94) 0%,
-					rgb(6 5 4 / 0.78) 42%,
-					rgb(6 5 4 / 0.35) 72%,
+					var(--overlay-scrim) 0%,
+					var(--overlay-scrim-mid) 42%,
+					var(--overlay-scrim-soft) 72%,
 					transparent 100%
 				);
-				color: #f4f1e8;
+				color: var(--overlay-ink);
 				pointer-events: none;
 			}
 			& .regnal-chip, & .domain-chip {
@@ -2130,7 +2616,7 @@
 				gap: 0.2rem;
 				font-size: 0.82rem;
 				line-height: 1.15;
-				color: #faf8f2;
+				color: var(--overlay-ink);
 				text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 				& .surname,
 				& .rank {
@@ -2190,7 +2676,11 @@
 				padding: 0.1rem 0.42rem 0.1rem 0.22rem;
 				border-radius: 999px;
 				background: color-mix(in srgb, #0c0c0e 55%, transparent);
-				border: 1px solid color-mix(in srgb, #f4f1e8 16%, transparent);
+				border: 1px solid color-mix(in srgb, var(--overlay-ink) 16%, transparent);
+				&.origin-pill {
+					background: color-mix(in srgb, var(--origin, #0c0c0e) 28%, rgb(12 12 14 / 0.55));
+					border-color: color-mix(in srgb, var(--origin, var(--overlay-ink)) 42%, transparent);
+				}
 			}
 			& .card-sub {
 				font-size: 0.58rem;
@@ -2303,7 +2793,7 @@
 		&.showcase-bond {
 			/* Relationship boards are 2:1 tenebrist two-shots; keep both faces and the gesture between them. */
 			aspect-ratio: var(--thumb-ratio, 2 / 1);
-			background: #0b0907;
+			background: var(--showcase-void);
 		}
 		&.empty {
 			display: grid;
@@ -2325,12 +2815,26 @@
 		}
 		&.showcase-sword {
 			/* Sword pommel boards — square tile, full blade in frame. */
-			background: #0b0907;
+			background: var(--showcase-void);
 			& img {
 				object-fit: contain;
 				object-position: center;
 				padding: 0.55rem;
 				box-sizing: border-box;
+			}
+		}
+		&.showcase-relic {
+			/* Relic object boards — square tile, full object in frame. */
+			background: var(--showcase-void);
+			& img {
+				object-fit: contain;
+				object-position: center;
+				padding: 0.55rem;
+				box-sizing: border-box;
+			}
+			&.showcase-landscape img {
+				object-fit: cover;
+				padding: 0;
 			}
 		}
 	}
@@ -2414,6 +2918,17 @@
 		&[data-n='3'] .roster-cell:first-child {
 			grid-row: span 2;
 		}
+		/* Five faces: two across the top, three along the bottom. */
+		&[data-n='5'] {
+			grid-template-columns: repeat(6, 1fr);
+			grid-template-rows: 1fr 1fr;
+		}
+		&[data-n='5'] .roster-cell:nth-child(-n + 2) {
+			grid-column: span 3;
+		}
+		&[data-n='5'] .roster-cell:nth-child(n + 3) {
+			grid-column: span 2;
+		}
 	}
 
 	.roster-cell {
@@ -2456,6 +2971,33 @@
 		color: var(--nation, var(--fg-dim));
 	}
 
+	.card.card-foreign {
+		box-shadow: inset 0 0 0 2px #fff6d4;
+	}
+
+	.grid.dense .card.card-dense.card-foreign {
+		box-shadow:
+			inset 0 0 0 3px #fff3c4,
+			inset 0 0 16px rgb(255 244 200 / 0.35);
+	}
+
+	.card-power {
+		display: inline-flex;
+		align-items: center;
+		margin-left: 0.28rem;
+		padding: 0.05rem 0.32rem;
+		border-radius: var(--radius-pill);
+		font-family: var(--ui);
+		font-size: 0.62rem;
+		font-weight: 650;
+		letter-spacing: 0.02em;
+		line-height: 1.3;
+		color: color-mix(in srgb, var(--gold) 85%, var(--fg-strong));
+		background: color-mix(in srgb, var(--gold) 16%, transparent);
+		border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+		text-shadow: none;
+	}
+
 	.card-name {
 		font-family: var(--serif);
 		font-weight: 500;
@@ -2494,6 +3036,14 @@
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--panel-2, var(--panel)) 88%, transparent);
 		border: 1px solid var(--hairline);
+		&.origin-pill {
+			background: color-mix(in srgb, var(--origin, var(--k)) 16%, var(--panel-2, var(--panel)));
+			border-color: color-mix(in srgb, var(--origin, var(--k)) 34%, var(--hairline));
+			.kingdom-label {
+				color: color-mix(in srgb, var(--origin, var(--k)) 72%, var(--fg-strong));
+				font-weight: 650;
+			}
+		}
 	}
 
 	.kingdom-pill.kingdom-present .kingdom-label {
@@ -2607,6 +3157,221 @@
 	}
 
 	/* A bond's one-line summary (“Loyalty”, “Girl Dad”), in its colour. */
+
+	.event-sides {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.28rem 0.45rem;
+	}
+
+	.grid.event-board {
+		grid-template-columns: 1fr;
+		&.dense {
+			grid-template-columns: 1fr;
+			gap: 0.7rem;
+		}
+	}
+
+	.card.card-event {
+		display: grid;
+		grid-template-columns: minmax(8rem, 1fr) minmax(12rem, 1.4fr) minmax(8rem, 1fr);
+		align-items: center;
+		gap: 0.85rem;
+		min-height: 8.6rem;
+		padding: 0.9rem 1rem;
+		overflow: hidden;
+		&.card-phase {
+			grid-template-columns: 1fr;
+			min-height: 0;
+			padding: 0.65rem 1rem;
+		}
+	}
+
+	.ev-side {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+	.ev-hold { align-items: flex-end; text-align: right; }
+
+	.ev-cluster {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.12rem;
+		min-width: 0;
+	}
+
+	.ev-hold .ev-cluster { align-items: flex-end; }
+
+	.ev-cluster.alliance {
+		padding: 0.35rem 0.55rem;
+		border: 1px solid var(--hairline);
+		border-radius: 0.75rem;
+	}
+
+	.ev-nation {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 0.95rem;
+		line-height: 1.2;
+		&.won { font-weight: 750; }
+	}
+
+	.ev-gens {
+		display: flex;
+		flex-direction: column;
+		gap: 0.08rem;
+		min-width: 0;
+	}
+
+	.ev-lead {
+		font-size: 0.78rem;
+		line-height: 1.25;
+		color: var(--fg-dim);
+	}
+
+	.ev-count {
+		font-size: 0.72rem;
+		line-height: 1.2;
+		color: var(--fg-faint, var(--fg-dim));
+	}
+
+	.ev-frame {
+		position: relative;
+		min-width: 0;
+	}
+
+	.ev-thumb {
+		position: relative;
+		display: block;
+		aspect-ratio: 2 / 1;
+		width: 100%;
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--k) 22%, var(--panel-sunken, var(--panel)));
+		overflow: hidden;
+	}
+
+	.ev-still {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.ev-vector {
+		position: absolute;
+		right: 12%;
+		bottom: 3.15rem;
+		left: 12%;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 0.28rem;
+		color: #fff;
+		font-size: 0.85rem;
+		font-weight: 750;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+		.shaft {
+			flex: 1;
+			height: 1px;
+			background: currentColor;
+			box-shadow: 0 0 2px rgb(0 0 0 / 0.85);
+		}
+	}
+
+	.ev-mark {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		translate: -50% -70%;
+		font-size: 2.6rem;
+		opacity: 0.85;
+	}
+
+	.ev-faces {
+		position: absolute;
+		top: -0.45rem;
+		z-index: 2;
+		display: flex;
+		max-width: 70%;
+		&.left { left: -0.15rem; }
+		&.right { right: -0.15rem; flex-direction: row-reverse; }
+	}
+
+	.ev-face {
+		display: grid;
+		place-items: center;
+		width: 2.2rem;
+		height: 2.2rem;
+		overflow: hidden;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--panel) 88%, var(--fg) 12%);
+		box-shadow: 0 0 0 2px var(--bg, #15120e);
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--fg-dim);
+		.ev-faces .ev-face + & { margin-left: -0.5rem; }
+		.ev-faces.right .ev-face + & { margin-left: 0; margin-right: -0.5rem; }
+		& img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center 18%;
+		}
+	}
+
+	.ev-cap {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.05rem;
+		padding: 1.5rem 0.6rem 0.4rem;
+		border-radius: 0 0 0.75rem 0.75rem;
+		background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+		color: #fff;
+		pointer-events: none;
+	}
+
+	.ev-date { font-size: 0.68rem; font-weight: 650; letter-spacing: 0.02em; opacity: 0.9; }
+	.ev-prefix { font-size: 0.68rem; font-weight: 500; opacity: 0.8; }
+	.ev-place {
+		font-size: 1rem;
+		font-weight: 750;
+		line-height: 1.15;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.ev-native {
+		font-family: 'Noto Serif KR', var(--serif);
+		font-size: 0.72rem;
+		opacity: 0.82;
+	}
+
+	.ev-phase {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 0.55rem;
+	}
+
+	.ev-when { color: var(--fg-dim); font-size: 0.9rem; }
+
+	@media (max-width: 720px) {
+		.card.card-event:not(.card-phase) {
+			grid-template-columns: 1fr;
+			.ev-hold { align-items: flex-start; text-align: left; }
+			.ev-hold .ev-cluster { align-items: flex-start; }
+		}
+	}
 
 	.card-summary {
 		margin-top: 0.35rem;

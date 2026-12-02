@@ -8,6 +8,19 @@ import type { PaperScene } from './render';
 
 type Ctx = CanvasRenderingContext2D;
 
+/** A hall that grows up out of the ground as `rise` goes 0…1, so a palace arrives behind the people. */
+function rising(ctx: Ctx, x: number, y: number, w: number, h: number, rise: number, tiers = 2): void {
+	if (rise < 0.02) return;
+	const path = new Path2D();
+	hall(path, x, y, w, h, tiers);
+	ctx.save();
+	ctx.translate(0, y);
+	ctx.scale(1, rise);
+	ctx.translate(0, -y);
+	ctx.fill(path);
+	ctx.restore();
+}
+
 function moon(ctx: Ctx, x: number, y: number, r: number, body: string): void {
 	ctx.fillStyle = body;
 	ctx.shadowColor = body;
@@ -232,6 +245,42 @@ const heaven: PaperScene = {
 	]
 };
 
+/* ── The same snow summit, after the gardener is gone ──────────── */
+
+const PEAK_FAR = peaks(201, 640, [{ x: 260, h: 260, w: 180 }, { x: 1740, h: 300, w: 200 }], 14);
+const PEAK_MID = peaks(202, 760, [{ x: 620, h: 220, w: 160 }, { x: 1460, h: 250, w: 170 }], 12);
+const PEAK_TOP = peaks(203, 900, [{ x: 1000, h: 260, w: 200 }], 10);
+
+const peak: PaperScene = {
+	sky: ['#d5e2ee', '#f6f3ec'],
+	far: '#c5d2de',
+	near: '#8ea0b4',
+	light: { x: 1240, y: 240, r: 980, color: '#fff4dc', power: 0.75 },
+	cam: { from: [0, 24, 0.94], to: [8, -18, 1.16] },
+	back: (ctx, f) => sun(ctx, 1280, 220, 64, f.t, '#fff6e2', 'rgba(255,246,220,0.28)', 6),
+	sheets: [
+		{ depth: 0.05, color: '#e7eef5', cut: (p) => fillTo(p, PEAK_FAR) },
+		{ depth: 0.22, color: '#d5e1ec', cut: (p) => fillTo(p, PEAK_MID) },
+		{
+			depth: 0.42,
+			color: '#f3f6f8',
+			cut: (p) => {
+				fillTo(p, ridge(204, 820, 22, 0.35));
+				pine(p, 280, 830, 180, 205, 0.15);
+				pine(p, 1720, 840, 200, 206, -0.18);
+			}
+		},
+		{
+			depth: 0.64,
+			color: '#f7f4ee',
+			cut: (p) => fillTo(p, PEAK_TOP),
+			draw: (ctx, f) => person(ctx, 1000, yAt(PEAK_TOP, 1000) + 4, 2.5, { robe: true, wind: 2.2, trim: '#d5e4f2' })
+		},
+		{ depth: 0.9, color: '#e4ebf2', cut: (p) => fillTo(p, ridge(207, 1030, 16)) }
+	],
+	front: (ctx, f) => snow(ctx, f.t, 90, 21, 2)
+};
+
 /* ── He fell in love with a woman ───────────────────────────────── */
 
 const LOVE_GROUND = ridge(81, 820, 18);
@@ -250,40 +299,14 @@ const love: PaperScene = {
 			depth: 0.52,
 			cut: (p) => {
 				fillTo(p, LOVE_GROUND);
-				birch(p, 1000, 812, 500, 83);
+				birch(p, 1280, 800, 460, 83);
 			},
 			draw: (ctx, f) => {
-				ctx.save();
-				ctx.shadowColor = 'transparent';
-				ctx.fillStyle = 'rgba(238,228,206,0.9)';
-				ctx.beginPath();
-				poly(ctx, [
-					[992, 816],
-					[1010, 816],
-					[1004, 500],
-					[994, 500]
-				]);
-				ctx.fill();
-				ctx.fillStyle = f.color;
-				ctx.beginPath();
-				for (let i = 0; i < 9; i++) {
-					const y = 790 - i * 34;
-					poly(ctx, [
-						[992, y],
-						[1000 + (i % 2) * 6, y],
-						[1000 + (i % 2) * 6, y - 4],
-						[993, y - 4]
-					]);
-				}
-				ctx.fill();
-				ctx.restore();
-				const u = span(f.k, 0, 0.78);
-				const r = span(f.k, 0.72, 0.95);
-				const moving = u < 0.999;
-				const mx = 600 + 320 * u;
-				const wx = 1400 - 320 * u;
-				person(ctx, mx, yAt(LOVE_GROUND, mx), 2.3, { cap: 'feather', walk: moving ? f.t * 4.6 : undefined, reach: r, wind: 1 });
-				person(ctx, wx, yAt(LOVE_GROUND, wx), 2.2, { skirt: true, walk: moving ? f.t * 4.6 + 1 : undefined, reach: r, dir: -1, wind: 1.5 });
+				const u = span(f.k, 0.06, 0.7);
+				const moving = u < 0.98;
+				const mx = 360 + 700 * u;
+				person(ctx, mx, yAt(LOVE_GROUND, mx), 2.35, { robe: true, walk: moving ? f.t * 4.4 : undefined, reach: span(f.k, 0.72, 0.92), wind: 1.3, trim: '#d5e4f2' });
+				person(ctx, 1240, yAt(LOVE_GROUND, 1240), 2.15, { skirt: true, dir: -1, wind: 1.4, trim: '#8a6a4a' });
 			}
 		},
 		{ depth: 0.9, cut: (p) => fillTo(p, ridge(86, 990, 20)), draw: (ctx, f) => reeds(ctx, -200, 2200, 990, f.t, 90, 87, 90) }
@@ -321,6 +344,86 @@ const wanggum: PaperScene = {
 			draw: (ctx, f) => person(ctx, 1000, yAt(WANG_PEAK, 1000) + 4, 2.0, { cap: 'crown', lift: span(f.k, 0.3, 0.7), wind: 1.5 })
 		},
 		{ depth: 0.85, cut: (p) => fillTo(p, WANG_NEAR), draw: (ctx, f) => bowers(ctx, WANG_NEAR, f.t + 0.7, 40, 1960, 110, 1.6, 700, 1300) }
+	]
+};
+
+/* ── A son is born, grows into the king, and his parents go home ── */
+
+const BORN_GROUND = ridge(211, 860, 16, 0.5);
+
+function windOff(ctx: Ctx, x: number, y: number, t: number, a: number): void {
+	ctx.save();
+	ctx.globalAlpha = a;
+	ctx.strokeStyle = 'rgba(255,248,230,0.85)';
+	ctx.lineWidth = 2;
+	for (let i = 0; i < 7; i++) {
+		const yy = y - 40 + ((t * 40 + i * 37) % 160);
+		const xx = x - 80 + ((t * 90 + i * 50) % 200);
+		ctx.beginPath();
+		ctx.moveTo(xx, yy);
+		ctx.lineTo(xx + 46, yy - 4);
+		ctx.stroke();
+	}
+	ctx.restore();
+}
+
+const born: PaperScene = {
+	sky: ['#2a2038', '#e08a55'],
+	far: '#7a5060',
+	near: '#140e16',
+	light: { x: 1000, y: 420, r: 860, color: '#ffe0a4', power: 0.9 },
+	cam: { from: [-20, 16, 1.0], to: [0, -24, 1.18] },
+	back: (ctx, f) => sun(ctx, 1000, 380, 90, f.t, '#ffd89a', 'rgba(255,220,160,0.3)', 10),
+	sheets: [
+		{ depth: 0.06, cut: (p) => fillTo(p, peaks(212, 700, [{ x: 300, h: 180, w: 240 }, { x: 1700, h: 200, w: 260 }])) },
+		{ depth: 0.28, cut: (p) => fillTo(p, ridge(213, 780, 28, 0.5)), draw: (ctx, f) => rising(ctx, 1000, yAt(ridge(213, 780, 28, 0.5), 1000) + 6, 240, 160, span(f.k, 0.55, 0.9), 2) },
+		{
+			depth: 0.58,
+			cut: (p) => {
+				fillTo(p, BORN_GROUND);
+				birch(p, 640, 850, 280, 214);
+			},
+			draw: (ctx, f) => {
+				const bornK = span(f.k, 0.02, 0.14);
+				const grow = span(f.k, 0.12, 0.58);
+				const up = span(f.k, 0.5, 0.94);
+				const fade = 1 - span(f.k, 0.7, 1);
+				const gx = 1080;
+				const gy = yAt(BORN_GROUND, gx) + 4;
+				if (bornK > 0.01 && grow < 0.4) {
+					ctx.save();
+					ctx.globalAlpha = bornK * (1 - ease(Math.min(1, grow * 2.4)));
+					ctx.beginPath();
+					ctx.ellipse(gx + 8, gy - 10, 16, 10, -0.5, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.restore();
+				}
+				const s = 0.5 + 1.9 * grow;
+				const kx = gx + (1000 - gx) * grow;
+				person(ctx, kx, yAt(BORN_GROUND, kx) + 4, s, {
+					cap: grow > 0.78 ? 'crown' : 'knot',
+					robe: grow > 0.5,
+					wind: 1,
+					lift: grow > 0.82 ? 0.45 : 0,
+					trim: grow > 0.78 ? '#e7c56a' : '#f4efe4'
+				});
+				ctx.save();
+				ctx.globalAlpha = Math.max(0, fade);
+				const py = gy - up * 520;
+				const beam = ctx.createLinearGradient(gx, py - 280, gx, py + 560);
+				beam.addColorStop(0, `rgba(255,246,214,${0.02 * up})`);
+				beam.addColorStop(0.4, `rgba(255,232,170,${0.72 * up * Math.max(0, fade)})`);
+				beam.addColorStop(1, 'rgba(255,232,170,0)');
+				ctx.fillStyle = beam;
+				ctx.fillRect(gx - 90, py - 300, 200, 900);
+				ctx.fillStyle = f.color;
+				person(ctx, gx - 40, py, 1.7, { robe: true, wind: 2 + up * 4, lift: 0.4 * up, trim: '#d5e4f2' });
+				person(ctx, gx + 46, py, 1.6, { skirt: true, dir: -1, wind: 2 + up * 4, lift: 0.35 * up, trim: '#8a6a4a' });
+				ctx.restore();
+				windOff(ctx, gx, py, f.t, up * (1 - Math.max(0, fade)));
+			}
+		},
+		{ depth: 0.88, cut: (p) => fillTo(p, ridge(215, 1000, 18)), draw: (ctx, f) => bowers(ctx, ridge(215, 1000, 18), f.t, 80, 1920, 120, 1.3 * span(f.k, 0.62, 0.82), 760, 1240) }
 	]
 };
 
@@ -472,13 +575,21 @@ const tribes: PaperScene = {
 	far: '#6a3b44',
 	near: '#0d0a10',
 	light: { x: 1000, y: 560, r: 820, color: '#ff9a6a', power: 0.9 },
-	cam: { from: [0, 40, 1.0], to: [0, -20, 1.14] },
+	cam: { from: [0, 36, 0.98], to: [0, -28, 1.2] },
 	back: (ctx, f) => {
 		ctx.fillStyle = '#1a1016';
 		birds(ctx, f.t, 9, 3, 160, 40, 1.2);
 	},
 	sheets: [
-		{ depth: 0.05, cut: (p) => fillTo(p, peaks(144, 700, [{ x: 600, h: 140, w: 300 }, { x: 1400, h: 160, w: 300 }])) },
+		{ depth: 0.05, cut: (p) => fillTo(p, peaks(144, 700, [{ x: 600, h: 180, w: 220 }, { x: 1400, h: 200, w: 240 }], 12)) },
+		{
+			depth: 0.14,
+			cut: (p) => fillTo(p, peaks(148, 760, [{ x: 1000, h: 300, w: 170 }], 16)),
+			draw: (ctx, f) => {
+				const line = peaks(148, 760, [{ x: 1000, h: 300, w: 170 }], 16);
+				rising(ctx, 1000, yAt(line, 1000) + 6, 210, 160, span(f.k, 0.18, 0.7), 2);
+			}
+		},
 		{
 			depth: 0.24,
 			cut: (p) => fillTo(p, TRIBE_FAR),
@@ -511,7 +622,8 @@ const tribes: PaperScene = {
 			}
 		},
 		{ depth: 0.93, cut: (p) => fillTo(p, ridge(147, 1030, 28)) }
-	]
+	],
+	front: (ctx, f) => snow(ctx, f.t, 70, 4, 2)
 };
 
 /* ── Six elders in the southeastern plain ───────────────────────── */
@@ -531,10 +643,11 @@ const elders: PaperScene = {
 	cam: { from: [40, 30, 1.0], to: [-30, -20, 1.14] },
 	back: (ctx, f) => {
 		stars(ctx, f.t, 50, 15, 380);
-		moon(ctx, 1000, 470 - 120 * ease(f.k), 230, '#f2cf73');
+		moon(ctx, 1460, 300 - 70 * ease(f.k), 150, '#7eb6f5');
 	},
 	sheets: [
-		{ depth: 0.06, cut: (p) => fillTo(p, ridge(152, 720, 20, 0.6)) },
+		{ depth: 0.06, cut: (p) => fillTo(p, ridge(152, 680, 36, 0.8)) },
+		{ depth: 0.16, color: '#4a6278', cut: (p) => fillTo(p, ridge(161, 740, 24, 0.6)) },
 		{
 			depth: 0.28,
 			cut: (p) => {
@@ -546,7 +659,8 @@ const elders: PaperScene = {
 				birch(p, 640, 795, 200, 155);
 				pine(p, 1700, 800, 280, 156, -0.2);
 				birch(p, 1360, 795, 190, 157);
-			}
+			},
+			draw: (ctx, f) => rising(ctx, 1000, yAt(PLAIN, 1000) + 4, 320, 210, span(f.k, 0.2, 0.72), 2)
 		},
 		{
 			depth: 0.55,
@@ -665,6 +779,11 @@ const attendants: PaperScene = {
 					ctx.restore();
 					if (rise > 0.6) for (const bx of [HALL_AT - 150, HALL_AT + 130]) banner(ctx, bx, yAt(SHORE, bx) + 3, 150 * rise, f.t + bx, '#d9b13a', 50);
 				}
+				for (let i = 0; i < 8; i++) {
+					const px = 980 + i * 54;
+					ctx.fillRect(px, yAt(SHORE, px) - 6, 7, 46);
+				}
+				rising(ctx, 1280, yAt(SHORE, 1280) + 4, 150, 90, span(f.k, 0.4, 0.75), 1);
 				procession(ctx, lane(SHORE, -220, HALL_AT - 150), 10, f.t, {
 					s: 1.9,
 					speed: 34,
@@ -747,6 +866,6 @@ const generation: PaperScene = {
 	]
 };
 
-export const PAPER = { tigers, heaven, love, wanggum, invasion, refugees, tribes, elders, attendants, generation } satisfies Record<string, PaperScene>;
+export const PAPER = { tigers, heaven, peak, love, born, wanggum, invasion, refugees, tribes, elders, attendants, generation } satisfies Record<string, PaperScene>;
 
 export type PaperId = keyof typeof PAPER;

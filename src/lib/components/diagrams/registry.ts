@@ -27,6 +27,7 @@ import GoguryeoHouse from './GoguryeoHouse.svelte';
 import TierLadder from './TierLadder.svelte';
 import KangrimRoad from './KangrimRoad.svelte';
 import Wives from './Wives.svelte';
+import SillaGovernment from './SillaGovernment.svelte';
 
 export interface DiagramProps {
 	step?: string;
@@ -76,5 +77,7 @@ export const DIAGRAMS: Record<string, Component<DiagramProps>> = {
 	/** Kangrim's road on the maps-page cosmos. `step` is a stop id in `kangrimRoad`. */
 	'kangrim-road': KangrimRoad,
 	/** Wang Geon's twenty-nine wives and the father of each house. */
-	wives: Wives
+	wives: Wives,
+	/** Silla in 632: five rooms, none of them the parent of another. */
+	'silla-government': SillaGovernment
 };

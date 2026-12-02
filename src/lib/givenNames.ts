@@ -7,7 +7,16 @@
  */
 import GIVEN from '$lib/data/given-names.json';
 import { fullName, personName, sameName } from '$lib/names';
-import { isMonarch, koreanOf, nameOf, reignAt, titleOf, type Person } from '$lib/people';
+import {
+	KINGDOMS,
+	isMonarch,
+	koreanOf,
+	nameOf,
+	regnalOf,
+	reignAt,
+	titleOf,
+	type Person
+} from '$lib/people';
 
 export interface GivenName {
 	korean?: string;
@@ -404,6 +413,73 @@ export function wikiStyleOf(p: Person, ko = false): string | undefined {
 	if (p.name.toLowerCase().includes(en.toLowerCase())) return undefined;
 	const label = en.charAt(0).toUpperCase() + en.slice(1);
 	return ko ? (styleRankKo(en) ?? label) : label;
+}
+
+/** Reign line when the stored name is already "Queen Jinduk" or an alias is "Empress Saimei". */
+const RANK_NAME = /^(?:The\s+)?(King|Queen|Emperor|Empress)\s+(?!of\b)([\p{L}'\-]+)$/u;
+
+/** Wu’s plate name is a surname. The monarch card calls the reign Emperor Zetian of Zhou. */
+const REIGN_SUB: Record<string, { en: string; ko: string }> = {
+	wuzetian: { en: 'Emperor Zetian', ko: '측천황제' }
+};
+
+const SEAT_REALM: Partial<
+	Record<Person['kingdom'], { en: string; ko: string; office: string; officeKo: string }>
+> = {
+	yamato: { en: 'Japan', ko: '일본', office: 'Emperor', officeKo: '천황' },
+	tang: { en: 'Tang', ko: '당', office: 'Emperor', officeKo: '황제' }
+};
+
+function ordinalEn(n: number): string {
+	const teen = n % 100;
+	if (teen >= 11 && teen <= 13) return `${n}th`;
+	const u = n % 10;
+	if (u === 1) return `${n}st`;
+	if (u === 2) return `${n}nd`;
+	if (u === 3) return `${n}rd`;
+	return `${n}th`;
+}
+
+function reignSubtitle(p: Person, ko: boolean): string {
+	const fixed = REIGN_SUB[p.id];
+	if (fixed) return ko ? fixed.ko : fixed.en;
+	const own = p.name.match(RANK_NAME);
+	if (own) return ko ? (koreanOf(p) ?? `${own[1]} ${own[2]}`) : `${own[1]} ${own[2]}`;
+	for (const alias of p.aliases ?? []) {
+		const hit = alias.match(RANK_NAME);
+		if (hit) return ko ? (koreanOf(p) ?? `${hit[1]} ${hit[2]}`) : `${hit[1]} ${hit[2]}`;
+	}
+	return (ko ? koreanOf(p) : titleOf(p)) ?? p.name;
+}
+
+function seatTag(p: Person, ko: boolean): string | undefined {
+	if (p.id === 'wuzetian') {
+		return ko ? '주 제1대 황제' : '1st Emperor of Zhou';
+	}
+	const n = regnalOf(p);
+	if (n == null) return undefined;
+	const realm = SEAT_REALM[p.kingdom];
+	const office = realm?.office ?? 'King';
+	const officeKo = realm?.officeKo ?? '왕';
+	const place = realm?.en ?? KINGDOMS[p.kingdom].label;
+	const placeKo = realm?.ko ?? KINGDOMS[p.kingdom].korean ?? place;
+	return ko ? `${placeKo} 제${n}대 ${officeKo}` : `${ordinalEn(n)} ${office} of ${place}`;
+}
+
+/**
+ * Monarch-group member card: birth name, reign title, numbered seat.
+ * Wu Zhao / Emperor Zetian / 1st Emperor of Zhou.
+ */
+export function groupMonarchCard(
+	p: Person,
+	ko = false
+): { name: string; subtitle: string; tag?: string } | null {
+	if (!isMonarch(p)) return null;
+	const birth = birthNameOf(p);
+	const name = ko
+		? (birth?.korean ?? koreanOf(p) ?? nameOf(p))
+		: (birth?.english ?? nameOf(p));
+	return { name, subtitle: reignSubtitle(p, ko), tag: seatTag(p, ko) };
 }
 
 /** Surname (drawn lighter) and given name for a compressed wiki tile. */
