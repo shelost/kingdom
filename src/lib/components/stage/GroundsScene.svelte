@@ -976,7 +976,7 @@
 		if (!b || !gallery || gallery.only === on) return;
 		untrack(() => {
 			gallery.setOnly(on);
-			emitBuilt(b, fight);
+			emitBuilt(b, fight, troupe);
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
