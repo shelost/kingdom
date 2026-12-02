@@ -17,6 +17,7 @@ import { buildThreefold } from './west';
 import { buildPaektu } from './paektu';
 import { buildCrowns } from './crownHall';
 import { buildAttire } from './attireHall';
+import { buildHallakgungi } from './cast';
 
 const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	moon: buildMoon,
@@ -40,7 +41,8 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	threefold: buildThreefold,
 	paektu: buildPaektu,
 	crowns: buildCrowns,
-	attire: buildAttire
+	attire: buildAttire,
+	hallakgungi: buildHallakgungi
 };
 
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {

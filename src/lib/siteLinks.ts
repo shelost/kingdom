@@ -43,6 +43,7 @@ export const SITE_LINKS = [
 	{ href: '/stage', label: '3D', ko: '3D', icon: 'view_in_ar', tab: false, group: 'explore' },
 	{ href: '/music', label: 'Music', ko: '음악', icon: 'music_note', tab: false, group: 'media' },
 	{ href: '/scenes', label: 'Scenes', ko: '장면', icon: 'album', tab: false, group: 'media' },
+	{ href: '/prologue', label: 'Prologue', ko: '프롤로그', icon: 'movie', tab: false, group: 'media' },
 	{ href: '/widgets', label: 'Widgets', ko: '위젯', icon: 'widgets', tab: false, group: 'studio' },
 	{ href: '/grade', label: 'Grade', ko: '평가', icon: 'grading', tab: false, group: 'studio' },
 	{ href: '/dashboard', label: 'Dashboard', ko: '대시보드', icon: 'monitoring', tab: false, group: 'studio' },

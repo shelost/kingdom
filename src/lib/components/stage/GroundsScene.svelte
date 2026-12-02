@@ -566,6 +566,12 @@
 		sunLight.shadow.intensity = 0;
 		built = made;
 		applyHour(untrack(() => hour));
+		// aim the sun now: nothing else places it until the first shadow is drawn, and a site would rise lit from straight overhead
+		sunLight.position.set(made.center[0], 0, made.center[1]).addScaledVector(sunDir, sunReach);
+		sunLight.target.position.set(made.center[0], 0, made.center[1]);
+		sunLight.target.updateMatrixWorld();
+		// a shadow sampler with no map behind it makes every lit draw call fail, so the first site would rise unseen: draw the map once now
+		if (!sunLight.shadow.map) sunLight.shadow.needsUpdate = true;
 		made.setLife({ people: untrack(() => people), boats: untrack(() => boats) });
 		onbusy?.(false);
 	}

@@ -29,7 +29,8 @@ export type StageSiteId =
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
-	| 'attire';
+	| 'attire'
+	| 'hallakgungi';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -40,7 +41,9 @@ export type StageSite = {
 	/** Whose banner flies over it in the site's year: a KINGDOMS key, or a realm. */
 	flag: SiteFlagId;
 	/** Sidebar group. */
-	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms';
+	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'cast';
+	/** A studio for one figure: no townsfolk, boats or lamps to switch, and its own light. */
+	studio?: boolean;
 	/** A myth place with no hour: the time-of-day slider is off and the scene keeps the realm's own light. */
 	timeless?: boolean;
 	place: string;
@@ -107,7 +110,8 @@ export const SITE_GROUPS: { id: StageSite['group']; en: string; ko: string }[] =
 	{ id: 'goguryeo', en: 'Goguryeo’s fortresses', ko: '고구려 성' },
 	{ id: 'kingdoms', en: 'Kingdoms', ko: '나라' },
 	{ id: 'abroad', en: 'Abroad', ko: '바다 건너' },
-	{ id: 'realms', en: 'Realms', ko: '신화' }
+	{ id: 'realms', en: 'Realms', ko: '신화' },
+	{ id: 'cast', en: 'Characters', ko: '인물' }
 ];
 
 export const BASIS_LABEL: Record<StageSite['basis']['kind'], { en: string; ko: string }> = {
@@ -640,6 +644,35 @@ export const STAGE_SITES: StageSite[] = [
 		],
 		eras: [{ year: 600, en: 'Armour & dress', ko: '갑옷·복식' }],
 		credit: 'Sources: Samguk Sagi (Treatise on Dress; annals of Jindeok 3 and Munmu 4); Samguk Yusa 1–2; Book of Zhou 49; Book of Sui 81; Old Book of Tang 45 (carriages and dress), 83 and 199; Tang Huiyao 31; Records of the Three Kingdoms 30; Tang Liu Dian 16; Nihon Shoki 22. Murals: Anak 3, Deokheung-ri, Muyongchong, Ssangyeongchong, Susan-ri; Qianling tombs; Takamatsuzuka. Finds: Jjoksaem C10 and Yonggang-dong (Gyeongju), Gongsanseong (Gongju), Toerae-ri and Yangdong-ri (Gimhae), Jisan-dong 32 (Goryeong), the Ōta haniwa warrior (Tokyo National Museum).'
+	},
+	{
+		id: 'hallakgungi',
+		ready: true,
+		flag: 'flowers',
+		group: 'cast',
+		timeless: true,
+		studio: true,
+		basis: {
+			kind: 'fictional',
+			note: 'A character model, sculpted and painted in code from the chronicle’s own sheet: no scan, no imported mesh. The sheet is the first board below; turn the model to compare.'
+		},
+		en: 'Hallakgungi',
+		ko: '할락궁이',
+		place: 'The Gardener of the Western Flower Field, always young',
+		years: 'God · the Western Flower Field',
+		refs: [
+			{ src: '/ch_gardener.png', caption: 'The canon sheet the model follows' },
+			{ src: '/temp/tr-comic-hallak-laugh.jpg', caption: 'In the flower field' },
+			{ src: '/temp/worm-hallak.jpg', caption: 'The basket and a flower from the rows' }
+		],
+		facts: [
+			'An oval Korean face, black eyes and a sly closed-mouth smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is drawn, never photographed: flat tones, a warm edge where the light turns, an inked line.',
+			'A sage-green po over a white inner collar, with a dark teal collar band and a dark teal sash tied in a bow. Red wildflowers at his right sleeve, in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare. The proportions, the slope of the shoulders, the cut of the sleeves and every colour are measured off the sheet.',
+			'The head, hands and hair are sculpted as soft volumes and skinned with a mesh; the robe, sleeves, sash and collar are cut as cloth sheets with thickness. The face is painted on, and the eyes look and blink.',
+			'He stands on a skeleton: he breathes, sways a little, turns his head part of the way toward the camera and follows it with his eyes, and he blinks. With the Wind on, the sash tails, the headband tails, the sleeves, the hem and the loose hair move.'
+		],
+		eras: [{ year: 600, en: 'The Gardener', ko: '꽃감관' }],
+		light: 'day'
 	}
 ];
 
