@@ -231,7 +231,7 @@ function resolveUnits(
 	x: Map<string, number>,
 	list: LayoutPerson[],
 	years: Map<string, number>,
-	spouse: Map<string, string>,
+	spouse: Map<string, string[]>,
 	pinned: Set<string>,
 	px = 7
 ) {
@@ -265,7 +265,7 @@ function tidy(
 	marriages: { a: string; b: string; children: string[] }[],
 	descent: [string, string][],
 	years: Map<string, number>,
-	spouse: Map<string, string>,
+	spouse: Map<string, string[]>,
 	spouses: [string, string][],
 	pinned: Set<string>
 ) {

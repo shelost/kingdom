@@ -33,6 +33,7 @@
 		active = false,
 		flat = false,
 		aspect,
+		narrowAspect,
 		fill = false,
 		sceneProps = {},
 		keepFallback = true,
@@ -57,6 +58,8 @@
 		flat?: boolean;
 		/** Overrides the entry's aspect (layouts that size themselves). */
 		aspect?: number;
+		/** Overrides the entry's narrow-screen aspect (under 440px wide). */
+		narrowAspect?: number;
 		/** Take the parent's whole box, whatever its shape, instead of an aspect ratio. */
 		fill?: boolean;
 		sceneProps?: SceneProps;
@@ -100,7 +103,9 @@
 
 	const three = $derived(gl && !!entry && !flat && !broken);
 	const ratio = $derived(
-		width && width < 440 && entry?.narrowAspect ? entry.narrowAspect : (aspect ?? entry?.aspect ?? 1.4)
+		width && width < 440 && (narrowAspect ?? entry?.narrowAspect)
+			? (narrowAspect ?? entry?.narrowAspect)!
+			: (aspect ?? entry?.aspect ?? 1.4)
 	);
 	const sceneInput = $derived<SceneProps>({ ...sceneProps, step, realm });
 

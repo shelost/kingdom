@@ -283,7 +283,7 @@ function build(): Map<string, FirstBeat[]> {
 				take(b.caption);
 				take(b.ko);
 				take(b.write);
-			} else if (b.kind !== 'flashback') {
+			} else {
 				const t = widgetTexts(b);
 				if (t) for (const s of [...t.en, ...t.ko, ...t.hanja]) take(s);
 			}

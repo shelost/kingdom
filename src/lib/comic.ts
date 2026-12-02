@@ -43,7 +43,7 @@ export interface ComicPanel {
 	id: string;
 	/** Story image slot id. Missing art still lays out the panel. */
 	slot: string;
-	cols: 3 | 4 | 5 | 6 | 8 | 12;
+	cols: 3 | 4 | 5 | 6 | 7 | 8 | 12;
 	rows?: 1 | 2;
 	shape?: ComicPanelShape;
 	balloons?: ComicBalloon[];

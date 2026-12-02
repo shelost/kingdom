@@ -685,7 +685,6 @@ export const RELATIONSHIPS: Person[] = [
 		bond: 'kin',
 		tie: 'parent',
 		between: ['jumong', 'haemosu'],
-		placeId: 'jolbon',
 		title: 'The bow and the cavern',
 		tagline: 'A son who never saw the chariot stop — and the cave where he asks for a country anyway.',
 		arc: 'Haemosu leaves an egg and a claim. Jumong inherits the bow, not the face-to-face. The sacred cavern at Jolbon is where the son kneels and asks heaven for a kingdom that will outlast his brothers’ hatred. Later kings come back to the same hollow.',

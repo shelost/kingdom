@@ -26,7 +26,7 @@
 	const AXIS_W = 50;
 	const EPISODE_HEAD_H = 44;
 	const LIVES_HEAD_H = 64;
-	let view = $derived(page.url.searchParams.get('view') === 'lives' ? 'lives' : 'episodes');
+	let view = $derived<'episodes' | 'lives'>(page.url.searchParams.get('view') === 'lives' ? 'lives' : 'episodes');
 	let ids = $state(parseWho(page.url.searchParams.get('who')));
 	let HEAD_H = $derived(view === 'lives' ? LIVES_HEAD_H : EPISODE_HEAD_H);
 	const TIMELESS_ROW_H = 20;

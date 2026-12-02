@@ -188,7 +188,7 @@ function walk(blocks: Block[], lang: Lang, year: Year, out: ScriptLine[]) {
 				break;
 			case 'card': {
 				const name = who(b.person, b.write, b.look, lang, year);
-				const cap = prose(b.caption, b.ko, lang);
+				const cap = pick(b.caption ? plainText(b.caption) : '', b.ko ? plainText(b.ko) : '', lang).text;
 				out.push({ kind: 'action', text: cap ? `${name}. ${cap}` : `${name}.` });
 				break;
 			}
