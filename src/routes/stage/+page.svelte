@@ -87,10 +87,16 @@
 		camp: 'camping',
 		east: 'wb_twilight',
 		haemosu: 'castle',
-		below: 'filter_drama'
+		below: 'filter_drama',
+		face: 'face',
+		sheet: 'draw',
+		profile: 'switch_left',
+		back: 'flip_to_back'
 	};
 
 	function viewIcon(id: string) {
+		// a figure's first camera is the figure, not a landscape
+		if (id === 'board' && current.studio) return 'accessibility_new';
 		return VIEW_ICON[id] ?? 'place';
 	}
 
@@ -163,10 +169,10 @@
 		!viewW || !viewH ? { right: 0, bottom: 0 } : narrow ? { right: 0, bottom: (panelH + 8) / viewH } : { right: (panelW + 12) / viewW, bottom: 0 }
 	);
 
-	// a gallery has no townsfolk, boats or lanterns to switch: it shows the wind and nothing else
+	// a gallery or a figure's studio has no townsfolk, boats or lanterns to switch: it shows the wind and nothing else
 	let toggles = $derived(
-		gallery
-			? [{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }]
+		gallery || current.studio
+			? [{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }]
 			: [
 					{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names: click one to fly to it', flip: () => (labels = !labels) },
 					{ id: 'people', en: 'People', icon: 'groups', on: people, title: 'Commoners in undyed white, rank cloth by kingdom', flip: () => (people = !people) },
@@ -453,7 +459,7 @@
 				{#if showGrounds}
 					<div class="group">
 						<!-- a gallery is lit by its own studio: there is no hour to set, so the dial is left out -->
-						{#if !gallery}
+						{#if !gallery && !current.studio}
 							<div class="pill hour">
 								<input
 									type="range"
