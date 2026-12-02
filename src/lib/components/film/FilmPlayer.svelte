@@ -14,7 +14,7 @@
 	import { loadGround } from '$lib/film/three/ground';
 	import type { StageDrive, Label, View } from '$lib/stage/build';
 	import type { Entry } from '$lib/story';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { entry, onclose }: { entry: Entry; onclose: () => void } = $props();
 

@@ -9,7 +9,7 @@
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { storyAsk, lastAssistant, type AskMsg } from '$lib/storyAsk.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { askAutoScroll } from '$lib/askScroll';
 	import { momalPlain } from '$lib/momalTypes';
 	import MomalAnswer from '$lib/components/MomalAnswer.svelte';

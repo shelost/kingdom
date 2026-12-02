@@ -19,7 +19,7 @@
 	} from '$lib/battles';
 	import { paintTerritory } from '$lib/battleTerritory';
 	import { PLACES, MAP_SHEET_BOX, MAP_VIEW } from '$lib/places';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { formatYear } from '$lib/borders';
 	import { onceInView, prefersReducedMotion } from '$lib/inView';
 	import { CROSSED_SWORDS, FORT_GLYPH, arrowHead, curveThrough, waveAlong, type Pt } from '$lib/mapPaths';

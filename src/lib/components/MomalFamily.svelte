@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** One person's household on our tree: parents above, spouses and siblings beside, children below. */
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import MomalPerson from '$lib/components/MomalPerson.svelte';
 

@@ -8,7 +8,7 @@
 	import { slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { MOMAL_HINTS, leaveMomalPage, type MomalHint } from '$lib/momal';
 	import MomalMark from '$lib/components/MomalMark.svelte';
 	import MomalAurora from '$lib/components/MomalAurora.svelte';

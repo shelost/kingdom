@@ -25,7 +25,7 @@
 </script>
 
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { linkPeople } from '$lib/people';
 
 	/** Footnotes under a record's translation: small, quiet, mark first. */

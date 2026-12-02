@@ -58,7 +58,7 @@
 	import { openProfile } from '$lib/profiles.svelte';
 	import { byId } from '$lib/people';
 	import { PLACES } from '$lib/places';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	const ORDER: CosmosScope[] = ['samhan', 'sphere', 'world', 'cosmos'];
 

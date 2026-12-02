@@ -4,7 +4,7 @@
 	import { byId, colorOf, linkPeople } from '$lib/people';
 	import { speakerName } from '$lib/chat';
 	import { markHonorifics } from '$lib/address';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	/** Caption asides beside the narration: what the story leaves behind, and the interior spoken from later. */
 	let {

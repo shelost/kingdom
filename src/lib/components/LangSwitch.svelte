@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LANGS, reading, setLang } from '$lib/reading.svelte';
+	import { LANGS, reading, setLang } from '$lib/readingState.svelte';
 
 	let { compact = false }: { compact?: boolean } = $props();
 </script>

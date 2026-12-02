@@ -2,7 +2,7 @@
 	import type { Block } from '$lib/story';
 	import type { RecordSeal as Seal } from '$lib/recordBooks';
 	import { linkPeople } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { onceInView } from '$lib/inView';
 	import Material from './Material.svelte';
 	import RecordSeal from './RecordSeal.svelte';

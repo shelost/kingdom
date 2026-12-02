@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** A person from Momal's briefing: portrait card, or a compact face + name for relations. */
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { momalWikiHref } from '$lib/momal';

@@ -5,7 +5,7 @@
 	 */
 	import { setFishEye } from '$lib/cosmos';
 	import { kangrimPoints, kangrimStop } from '$lib/kangrimRoad';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import KitStage from './three/KitStage.svelte';
 	import { MAP_SCENE } from './three/scenes';

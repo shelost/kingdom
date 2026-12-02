@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { byId, avatarOf, isPlaceholderArt } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	export interface Seat {
 		id: string;

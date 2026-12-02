@@ -2,7 +2,7 @@
 	import type { Block } from '$lib/story';
 	import { linkPeople, byId } from '$lib/people';
 	import { onceInView } from '$lib/inView';
-	import { reading, plateTab } from '$lib/reading.svelte';
+	import { reading, plateTab } from '$lib/readingState.svelte';
 	import Avatar from './Avatar.svelte';
 	import Material from './Material.svelte';
 	import RecordCite from './RecordCite.svelte';

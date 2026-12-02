@@ -6,7 +6,7 @@
 	 * labels drop out, so neighbours don't collide.
 	 */
 	import type { Snippet } from 'svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { getKit, useFollow, type Vec3 } from './kit.svelte';
 
 	let {

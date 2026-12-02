@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { byId, nameOf, koreanOf, avatarOf, colorOf, isPlaceholderArt } from '$lib/people';
 	import { READ_PATH } from '$lib/siteLinks';
 	import {

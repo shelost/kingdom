@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { scriptOf, type ScriptLine } from '$lib/screenplay';
 	import type { Block } from '$lib/story';
 

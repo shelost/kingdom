@@ -2,7 +2,7 @@
 	import { tick, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { reading, leadLang } from '$lib/reading.svelte';
+	import { reading, leadLang } from '$lib/readingState.svelte';
 	import {
 		avatarOf,
 		nameOf,

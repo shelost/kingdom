@@ -3,7 +3,7 @@
 	import { storyImg } from '$lib/img';
 	import { KINGDOMS } from '$lib/people';
 	import { PLACES, PLACE_KIND_LABEL, PLACE_KIND_LABEL_KO, placeImages, type Place } from '$lib/places';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { placeStills } from '$lib/thumbnail.svelte';
 	import { openProfile } from '$lib/profiles.svelte';
 	import StillWall from '$lib/components/StillWall.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import type { Block } from '$lib/story';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { block, arrive }: { block: Extract<Block, { kind: 'verse' }>; arrive: Attachment<HTMLElement> } = $props();
 </script>

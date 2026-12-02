@@ -24,7 +24,7 @@
 		kingOf,
 		seatLabel
 	} from '../../HighSummit.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { step = 'council' }: { step?: string } = $props();
 

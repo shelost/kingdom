@@ -4,7 +4,7 @@
 	 * the reader's own `Blocks` on a page of the book's paper, so it reads as the chronicle.
 	 */
 	import type BlocksView from '$lib/components/Blocks.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { momalEpisodeHref } from '$lib/momal';
 	import type { MomalStoryWidget } from '$lib/momalStory';

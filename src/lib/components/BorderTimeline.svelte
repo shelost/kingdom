@@ -17,7 +17,7 @@
 		polityName
 	} from '$lib/borders';
 	import { YearPlayer } from '$lib/yearPlayer.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	const FLOW = { duration: 280, easing: 'cubic-bezier(0.2, 0.85, 0.2, 1)' };
 

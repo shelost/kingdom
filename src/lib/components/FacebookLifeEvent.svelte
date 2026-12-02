@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { colorOf, koreanOf, type Person } from '$lib/people';
 	import { speakerName } from '$lib/chat';
 	import { hash } from '$lib/tweet';

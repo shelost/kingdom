@@ -7,7 +7,7 @@
 	import type { MovieMove } from '$lib/movieCuts';
 	import { speakerName } from '$lib/chat';
 	import { byId } from '$lib/people';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import type { Entry } from '$lib/story';
 
 	let { entry, onclose }: { entry: Entry; onclose: () => void } = $props();

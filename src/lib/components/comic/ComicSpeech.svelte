@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { byId, colorOf, koreanOf, nameOf } from '$lib/people';
 	import type { BalloonKind, ComicBalloon } from '$lib/comic';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let { balloon, year }: { balloon: ComicBalloon; year: number } = $props();
 

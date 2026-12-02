@@ -40,7 +40,7 @@
 	import { iconsOf, iconKindLabel, type WorldIcon } from '$lib/godIcons';
 	import { relicPlates } from '$lib/relics';
 	import RelicName from '$lib/components/RelicName.svelte';
-	import { EP_QUERY, reading } from '$lib/reading.svelte';
+	import { EP_QUERY, reading } from '$lib/readingState.svelte';
 	import { firstLabel, firstsOf, laterLabel } from '$lib/firsts';
 	import { episodeQueryForTitle } from '$lib/lifeArcView';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';

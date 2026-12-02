@@ -5,7 +5,7 @@
 	 * owns its own scroll-triggered `active` state — same play-on-scroll pattern
 	 * as DiagramBlock.
 	 */
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { DIAGRAMS } from './registry';
 	import { chartsForWikiEntry, type WikiChartSpec } from './wikiCharts';
 	import WikiChartFigure from './WikiOrgCharts.svelte';

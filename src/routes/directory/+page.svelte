@@ -4,7 +4,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { PARTS } from '$lib/episodeDirectory';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
-	import { EP_QUERY } from '$lib/reading.svelte';
+	import { EP_QUERY } from '$lib/readingState.svelte';
 	import { OUTLINES } from '$lib/outlines';
 
 

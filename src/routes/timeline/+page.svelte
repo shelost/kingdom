@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { OUTLINES } from '$lib/outlines';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	const stories = OUTLINES.filter((o) => o.timeline.length > 0);
 	let ko = $derived(reading.lang === 'ko');

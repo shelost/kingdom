@@ -2,7 +2,7 @@
 	/** Dated beats on one rail; each dot says whether the record or this chronicle gives it. */
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { formatYear } from '$lib/wiki';
 	import { MOMAL_LAYERS } from '$lib/momal';
 	import type { MomalLayer, MomalWidget } from '$lib/momalTypes';

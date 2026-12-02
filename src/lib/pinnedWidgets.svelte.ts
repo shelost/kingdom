@@ -8,7 +8,7 @@ import { MediaQuery } from 'svelte/reactivity';
 import type { Attachment } from 'svelte/attachments';
 import type { Block } from '$lib/story';
 import { widgetKindOf } from '$lib/widgets';
-import { reading } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 
 /** Must match the three-column `.entry` rule in `read/+page.svelte`. */
 const wide = new MediaQuery('min-width: 1100px', false);

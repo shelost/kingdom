@@ -1,4 +1,4 @@
-import { reading } from '$lib/reading.svelte';
+import { reading } from '$lib/readingState.svelte';
 
 /** Chrome strings. Korean whenever the reader is not in English-only mode. */
 const KO: Record<string, string> = {

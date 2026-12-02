@@ -27,7 +27,7 @@
 		isLeadClan,
 		titleLabel
 	} from '../../MinistersAssembly.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let {
 		step = 'court',

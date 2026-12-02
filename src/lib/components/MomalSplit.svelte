@@ -2,7 +2,7 @@
 	/** The record beside this chronicle: what the sources say, what King for All adds, where they part. */
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { MOMAL_LAYERS, momalEpisodeHref } from '$lib/momal';

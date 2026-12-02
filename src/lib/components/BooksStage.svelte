@@ -11,7 +11,7 @@
 	import { spineColor, spineInkOf } from '$lib/spine.svelte';
 	import { bookView } from '$lib/bookView.svelte';
 	import { coverTextureSrc } from '$lib/posters.svelte';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 	import { ui } from '$lib/uiLang';
 	import BooksCanvas from './books/BooksCanvas.svelte';
 

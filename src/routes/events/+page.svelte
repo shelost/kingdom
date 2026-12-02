@@ -3,7 +3,7 @@
 	import EventsDocument from '$lib/components/EventsDocument.svelte';
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
 	import { BATTLES } from '$lib/events';
-	import { reading } from '$lib/reading.svelte';
+	import { reading } from '$lib/readingState.svelte';
 
 	let ko = $derived(reading.lang === 'ko');
 	let selectedId = $state<string | null>(null);
