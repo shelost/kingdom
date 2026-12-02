@@ -237,11 +237,45 @@
 			{/each}
 		</ol>
 
+		<h2 class="part">Inspirations</h2>
+		<p class="lede small">Each one stands for a whole family of works, led by the one that represents it best.</p>
+	</article>
+
+	<ul class="aspects">
+		{#each INSPIRATIONS as ins (ins.id)}
+			{@const works = worksFor(ins.id)}
+			<li class="aspect" class:late={ins.late}>
+				<figure>
+					<img src={ins.rep.img} alt={ins.rep.title} loading="lazy" />
+				</figure>
+				<div class="body">
+					<p class="kicker">{ins.aspect}</p>
+					<h3>{ins.name}</h3>
+					<p class="rep"><cite>{ins.rep.title}</cite> · {ins.rep.by}, {ins.rep.year}</p>
+					<p class="line">{ins.line}</p>
+					{#if ins.also}<p class="also">Also {ins.also}</p>{/if}
+					{#if works.length}
+						<button type="button" class="see" onclick={() => only('inspo', ins.name)}>
+							<span class="strip" aria-hidden="true">
+								{#each works.slice(0, 4) as w (w.id)}
+									<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />
+								{/each}
+							</span>
+							{works.length} {works.length === 1 ? 'picture' : 'pictures'}
+							<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+						</button>
+					{/if}
+				</div>
+			</li>
+		{/each}
+	</ul>
+
+	<article class="column">
 		<h2 class="part">The Asterix model</h2>
 		<section class="asterix">
 			<p>
-				Asterix is one of the biggest models for the tone of the whole. A few winged-helmet barbarians hold out
-				against a universal empire, and the comedy comes from nations, their manners and their gods. Swap Gaul
+				Asterix is one of our models, and the clearest for the comedy. A few winged-helmet barbarians hold out
+				against a universal empire, and the laughs come from nations, their manners and their gods. Swap Gaul
 				for the Samhan and Rome for China and most of it carries straight over. Rows marked
 				<span class="chip story">{STATUS.story}</span> already have a place in the script;
 				<span class="chip aim">{STATUS.aim}</span> marks ones still to write in.
@@ -287,34 +321,8 @@
 				</button>
 			</p>
 		</section>
-
-		<h2 class="part">Inspirations, by aspect</h2>
 	</article>
 
-	<ul class="aspects">
-		{#each INSPIRATIONS as ins (ins.id)}
-			{@const works = worksFor(ins.id)}
-			<li class="aspect" class:big={ins.big}>
-				<p class="kicker">{ins.aspect}</p>
-				<h3>{ins.name}</h3>
-				<p class="works">{ins.works}</p>
-				<dl>
-					<dt>What we take</dt>
-					<dd>{ins.take}</dd>
-					<dt>Where it shows</dt>
-					<dd>{ins.ours}</dd>
-				</dl>
-				{#if works.length}
-					<button type="button" class="thumbs" onclick={() => only('inspo', ins.name)} aria-label="Show the {works.length} pictures for {ins.name}">
-						{#each works.slice(0, 5) as w (w.id)}
-							<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />
-						{/each}
-						<span class="count">{works.length} {works.length === 1 ? 'picture' : 'pictures'}</span>
-					</button>
-				{/if}
-			</li>
-		{/each}
-	</ul>
 
 
 	<section class="gallery" bind:this={gallery} aria-labelledby="gallery-h">
@@ -753,64 +761,146 @@
 
 	/* ------------------------------------------------ inspirations */
 
+	.lede.small {
+		font-size: 0.98rem;
+		margin-top: -0.3rem;
+	}
+
 	.aspects {
 		list-style: none;
 		padding: 0;
+		margin: 1.4rem auto 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+		gap: 1.1rem;
 	}
 
 	.aspect {
 		display: flex;
 		flex-direction: column;
-		padding: 1.1rem 1.2rem;
+		overflow: hidden;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius-panel, 14px);
 		background: var(--panel);
+		transition: transform 0.25s var(--ease, ease), box-shadow 0.25s var(--ease, ease);
 
-		&.big {
-			grid-column: 1 / -1;
-			background: color-mix(in srgb, var(--gold) 9%, var(--panel));
-			border-color: color-mix(in srgb, var(--gold) 45%, var(--hairline));
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lift);
 
-			h3 {
-				font-family: var(--serif);
-				font-size: 1.5rem;
-				font-weight: 500;
+			figure img {
+				transform: scale(1.03);
 			}
 		}
 
+		figure {
+			margin: 0;
+			aspect-ratio: 4 / 5;
+			overflow: hidden;
+			background: #0b0b0c;
+
+			img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: 50% 20%;
+				transition: transform 0.5s var(--ease, ease);
+			}
+		}
+
+		.body {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 0.3rem;
+			padding: 0.85rem 0.95rem 0.95rem;
+		}
+
 		h3 {
-			font-size: 1.05rem;
+			margin: 0;
+			font-family: var(--serif);
+			font-size: 1.2rem;
+			font-weight: 500;
+			line-height: 1.15;
 		}
 
-		.works {
-			margin: 0 0 0.6rem;
-			font-size: 0.88rem;
-			font-style: italic;
-			color: var(--fg-faint);
+		.kicker {
+			margin: 0;
 		}
 
-		dl {
-			margin: 0 0 0.8rem;
-		}
-
-		dt {
+		.rep {
+			margin: 0;
 			font-family: var(--ui);
-			font-size: 0.7rem;
-			font-weight: 600;
-			text-transform: uppercase;
-			letter-spacing: var(--tracking-micro, 0.08em);
+			font-size: 0.74rem;
 			color: var(--fg-faint);
+
+			cite {
+				font-style: italic;
+				color: var(--fg-dim);
+			}
 		}
 
-		dd {
-			margin: 0.1rem 0 0.5rem;
+		.line {
+			margin: 0.2rem 0 0;
+			font-size: 0.88rem;
 			line-height: 1.5;
 			color: var(--fg-dim);
 		}
+
+		.also {
+			margin: 0;
+			font-size: 0.78rem;
+			font-style: italic;
+			line-height: 1.4;
+			color: var(--fg-faint);
+		}
+
+		&.late {
+			border-style: dashed;
+		}
 	}
+
+	.see {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: auto;
+		padding: 0.6rem 0 0;
+		border: 0;
+		border-top: 1px solid var(--hairline);
+		background: none;
+		font-family: var(--ui);
+		font-size: 0.74rem;
+		color: var(--fg-dim);
+		cursor: pointer;
+
+		.strip {
+			display: flex;
+
+			img {
+				width: 1.6rem;
+				height: 1.6rem;
+				margin-right: -0.35rem;
+				object-fit: cover;
+				border: 2px solid var(--panel);
+				border-radius: 999px;
+			}
+		}
+
+		.strip + * {
+			margin-left: 0.35rem;
+		}
+
+		&:hover {
+			color: var(--fg-strong);
+		}
+
+		.material-symbols-outlined {
+			margin-left: auto;
+		}
+	}
+
 
 	.kicker {
 		margin: 0 0 0.2rem;
@@ -820,37 +910,6 @@
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-micro, 0.08em);
 		color: var(--fg-faint);
-	}
-
-	.thumbs {
-		margin-top: auto;
-		display: flex;
-		align-items: center;
-		gap: 0.3rem;
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: pointer;
-		color: var(--fg-dim);
-		font-family: var(--ui);
-		font-size: 0.8rem;
-
-		img {
-			width: 2.6rem;
-			height: 2.6rem;
-			object-fit: cover;
-			border-radius: 6px;
-		}
-
-		.count {
-			margin-left: 0.4rem;
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
-		}
-
-		&:hover img {
-			filter: brightness(1.1);
-		}
 	}
 
 	/* ------------------------------------------------ gallery */

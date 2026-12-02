@@ -157,126 +157,6 @@ export const ASTERIX_COMEDY: string[] = [
 	'The humour sits next to real stakes. Asterix is funny and the Romans still burn villages; Hwangsan is still Hwangsan.'
 ];
 
-/* ------------------------------------------------------------------ inspirations */
-
-export type Inspiration = {
-	id: string;
-	name: string;
-	aspect: string;
-	works: string;
-	take: string;
-	ours: string;
-	big?: boolean;
-};
-
-export const INSPIRATIONS: Inspiration[] = [
-	{
-		id: 'tolkien',
-		name: 'Tolkien',
-		aspect: 'A national mythology',
-		works: 'The Silmarillion, The Lord of the Rings, the letter on “a mythology for England”',
-		take: 'One author building a whole mythology for a people, with its own ages, languages and loss.',
-		ours: 'The Three Realms, the ages from Hwanung to the fall of Goguryeo, and the prophecy of the King for All.'
-	},
-	{
-		id: 'greco-roman',
-		name: 'The Greco-Roman canon and the Renaissance',
-		aspect: 'Prestige, beauty, the gods as art',
-		works: 'Homer, Ovid; Raphael, Michelangelo, Botticelli, Titian; the Laocoön and the Pergamon Gauls',
-		take: 'Gods painted at full strength: glorious, erotic, human, and given fixed iconography.',
-		ours: 'Haemosu’s five-dragon chariot, Samsin’s Life Flower, the gods’ fixed dress and attributes.'
-	},
-	{
-		id: 'epic-cycle',
-		name: 'The Epic Cycle',
-		aspect: 'Gods and mortals in parallel',
-		works: 'The Iliad and the lost poems of the Trojan War',
-		take: 'A war on earth fought in step with a quarrel among the gods.',
-		ours: 'The unification wars run beside musok events in the realms above and below.'
-	},
-	{
-		id: 'germanic',
-		name: 'Germanic heroic epic and Wagner',
-		aspect: 'Myth as a people’s spirit',
-		works: 'The Nibelungenlied, the Eddas, Wagner’s Ring; Schnorr von Carolsfeld, Rackham',
-		take: 'Siegfried and the Valkyries became icons of a nation’s spirit.',
-		ours: 'Jumong, Yushin, Gwanchang and the jougwan made into images a people can stand behind.'
-	},
-	{
-		id: 'ages',
-		name: 'Hesiod and Ovid',
-		aspect: 'Myth told through the ages',
-		works: 'Theogony, Metamorphoses',
-		take: 'The whole sweep from the first gods to the recent past, as one telling.',
-		ours: 'From Hannim and the Three Realms down through the founders to the end of the Three Kingdoms.'
-	},
-	{
-		id: 'three-kingdoms',
-		name: 'Romance of the Three Kingdoms',
-		aspect: 'Character drama of rival kingdoms',
-		works: 'Luo Guanzhong’s novel; Yoshitoshi’s prints of Cao Cao',
-		take: 'Unforgettable rivals, schemes and loyalties across rival courts.',
-		ours: 'Chunchu, Yeon Gaesomun, Yushin, Gyebek, Uija, Taizong.'
-	},
-	{
-		id: 'asterix',
-		name: 'Asterix',
-		aspect: 'Comedy of nations against a universal empire',
-		works: 'Goscinny and Uderzo, 1959 onward',
-		take: 'Winged-helmet barbarians holding out against a world empire; national comedy; druids, magic potion and old gods.',
-		ours: 'The Samhan against Sui and Tang, Ansi holding out, the Wa across the sea, mudang and the flower field.',
-		big: true
-	},
-	{
-		id: 'sublime',
-		name: 'John Martin and the Romantic sublime',
-		aspect: 'Epic scale: cities, skies and judgement',
-		works: 'Martin’s biblical and landscape paintings; Thomas Cole’s Course of Empire; Aivazovsky’s seas',
-		take: 'Tiny figures under enormous skies; capitals at their height and in flames.',
-		ours: 'The falls of Sabi and Pyongyang, the Land of the Dead, the sun held in the sky.'
-	},
-	{
-		id: 'body',
-		name: 'Neoclassical and academic bodies',
-		aspect: 'Heat, grief and the human figure',
-		works: 'Canova, David, Cabanel, Repin, the Pietà',
-		take: 'Desire and grief carried by the body alone.',
-		ours: 'Haemosu and Yuhwa, Chunchu’s grief for Gotaso, the fallen sun.'
-	},
-	{
-		id: 'ukiyo-e',
-		name: 'Ukiyo-e',
-		aspect: 'East Asian heroes in print',
-		works: 'Yoshitoshi, Hokusai, Meiji war triptychs',
-		take: 'Bold silhouettes, flat colour, the poise before a battle.',
-		ours: 'How our gaema musa and generals can read as icons, and Japan as the neighbour across the water.'
-	},
-	{
-		id: 'korean',
-		name: 'Korea’s own art',
-		aspect: 'The look of the Samhan, from the source',
-		works: 'Goguryeo tomb murals, Silla gold and pottery, the Pensive Bodhisattva, minhwa, modern statues of the founders and generals',
-		take: 'What the kingdoms actually wore, rode and worshipped, and how Korea pictures its heroes today.',
-		ours: 'The jougwan, the lamellar of the gaema musa, the crowns and the hanbok of each kingdom, drawn from the record.'
-	},
-	{
-		id: 'monuments',
-		name: 'Monuments and heroic statues',
-		aspect: 'Heroes made into national icons',
-		works: 'Leonidas at Thermopylae, the Motherland Calls, the Statue of Freedom, Admiral Yi at Gwanghwamun, Prometheus raised in bronze',
-		take: 'One figure, one pose, read from far off as a whole people’s spirit.',
-		ours: 'Poses and silhouettes for the stills, so a god or general is known at a glance from across a square.'
-	},
-	{
-		id: 'christian',
-		name: 'The Christian frame',
-		aspect: 'Fulfilment, not correction',
-		works: 'Tolkien’s eucatastrophe; Lewis’s “myth became fact”; the Renaissance painting pagan gods in a Christian world',
-		take: 'The old gods kept great, so the ending has weight.',
-		ours: 'Hannim appears rarely and late; the longing for a King for All that no god can fulfil.'
-	}
-];
-
 /* ------------------------------------------------------------------ gallery */
 
 /**
@@ -348,7 +228,8 @@ export const ORIGIN_FLAG: Record<string, string> = {
 	Senegal: '🇸🇳',
 	Spain: '🇪🇸',
 	Sweden: '🇸🇪',
-	America: '🇺🇸'
+	America: '🇺🇸',
+	Czechia: '🇨🇿'
 };
 
 /** What a picture is for. */
@@ -395,6 +276,159 @@ const I = (f: string) => `/inspo/${f}`;
 const W = 'https://upload.wikimedia.org/wikipedia/commons/';
 const T = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
 const C = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
+
+/* ------------------------------------------------------------------ inspirations */
+
+/**
+ * One card per inspiration, each led by a single representative work and its picture, the
+ * way Metamorphoses stands for Greco-Roman myth. `late` cards sit at the end of the list.
+ */
+export type Inspiration = {
+	id: string;
+	name: string;
+	/** What it stands for in a few words. */
+	aspect: string;
+	rep: { title: string; by: string; year: string; img: string };
+	/** Other works it stands for. */
+	also?: string;
+	/** One sentence: what we take, and where it shows. */
+	line: string;
+	late?: boolean;
+};
+
+const A = (f: string) => `/inspo/aspects/${f}`;
+
+export const INSPIRATIONS: Inspiration[] = [
+	{
+		id: 'greco-roman',
+		name: 'Greco-Roman myth',
+		aspect: 'Gods as art, told through the ages',
+		rep: { title: 'Metamorphoses', by: 'Ovid', year: 'AD 8', img: A('metamorphoses-1497.jpg') },
+		also: 'Hesiod’s Theogony, the Homeric Hymns',
+		line: 'Gods as human, vain and beautiful as people, each known by fixed attributes, and the whole run of myth from the first gods to yesterday. Haemosu’s five-dragon chariot is our thunderbolt.'
+	},
+	{
+		id: 'epic-cycle',
+		name: 'The Epic Cycle',
+		aspect: 'Gods and mortals in parallel',
+		rep: { title: 'The Iliad', by: 'Homer', year: '8th century BC', img: A('achilles-and-ajax-playing-dice.jpg') },
+		also: 'The lost poems of the Trojan War',
+		line: 'A war on earth fought in step with a quarrel among the gods. The unification wars run beside musok events in the realms above and below.'
+	},
+	{
+		id: 'germanic',
+		name: 'Germanic epic and Wagner',
+		aspect: 'Myth as a people’s spirit',
+		rep: { title: 'Der Ring des Nibelungen', by: 'Richard Wagner', year: '1876', img: A('the-ride-of-the-valkyries.jpg') },
+		also: 'The Nibelungenlied, the Eddas; Rackham’s and Schnorr’s pictures',
+		line: 'Siegfried and the Valkyries became icons a nation could stand behind. Jumong, Yushin, Gwanchang and the jougwan should become the same.'
+	},
+	{
+		id: 'national-epic',
+		name: 'National epic painting',
+		aspect: 'A people’s whole story on canvas',
+		rep: { title: 'The Slav Epic', by: 'Alphonse Mucha', year: '1910–26', img: I('the-slav-epic-the-slavs-in-their-original-homeland.jpg') },
+		also: 'Perun and the Slavic gods; Gallen-Kallela’s Kalevala',
+		line: 'One artist painting a people from its first gods to its modern freedom. The model for what our stills can be when laid end to end.'
+	},
+	{
+		id: 'three-kingdoms',
+		name: 'Romance of the Three Kingdoms',
+		aspect: 'Character drama of rival kingdoms',
+		rep: { title: 'Three Kingdoms', by: 'Gao Xixi (TV series)', year: '2010', img: A('three-kingdoms-2010.jpg') },
+		also: 'Luo Guanzhong’s novel; Yoshitoshi’s prints',
+		line: 'Unforgettable rivals, schemes and loyalties across rival courts: Chunchu, Yeon Gaesomun, Yushin, Gyebek, Uija and Taizong.'
+	},
+	{
+		id: 'asterix',
+		name: 'Franco-Belgian comics',
+		aspect: 'Comedy of nations',
+		rep: { title: 'Asterix the Gaul', by: 'Goscinny and Uderzo', year: '1961', img: A('asterix-the-gaul.jpg') },
+		also: 'The Smurfs, Tintin',
+		line: 'A whole people drawn as a few lovable, quarrelsome types, holding out against a universal empire. The Samhan against Sui and Tang; more below.'
+	},
+	{
+		id: 'manga',
+		name: 'Shōnen manga',
+		aspect: 'Rivals, training and power',
+		rep: { title: 'Dragon Ball', by: 'Akira Toriyama', year: '1984', img: A('dragon-ball.jpg') },
+		also: 'One Piece, Naruto',
+		line: 'Heroes who train, lose, transform and come back, rivals who become friends, and silhouettes readable from across a room. The hwarang as a crew, and gods with ranks of power.'
+	},
+	{
+		id: 'harry-potter',
+		name: 'Harry Potter',
+		aspect: 'A hidden world readers move into',
+		rep: { title: 'Harry Potter and the Philosopher’s Stone', by: 'J. K. Rowling', year: '1997', img: A('harry-potter-and-the-philosophers-stone.jpg') },
+		line: 'A magic world beside the real one, a school, and houses readers sort themselves into. Readers choosing Silla, Goguryeo or Baekje the way they choose a house.'
+	},
+	{
+		id: 'body',
+		name: 'The Renaissance and the academy',
+		aspect: 'Heat, grief and the human figure',
+		rep: { title: 'The Creation of Adam', by: 'Michelangelo', year: 'c. 1512', img: I('the-creation-of-adam.jpg') },
+		also: 'Raphael, Bernini, Canova, David, Cabanel',
+		line: 'The pagan gods painted at full strength inside a Christian world, and desire and grief carried by the body alone.'
+	},
+	{
+		id: 'sublime',
+		name: 'The Romantic sublime',
+		aspect: 'Epic scale: cities, skies and judgement',
+		rep: { title: 'Pandemonium', by: 'John Martin', year: '1841', img: I('pandemonium.webp') },
+		also: 'Martin’s biblical paintings; Cole’s Course of Empire; Aivazovsky’s seas',
+		line: 'Tiny figures under enormous skies, capitals at their height and in flames: the falls of Sabi and Pyongyang, the Land of the Dead.'
+	},
+	{
+		id: 'american',
+		name: 'America’s founding myths',
+		aspect: 'A young nation’s demigods',
+		rep: { title: 'Washington Crossing the Delaware', by: 'Emanuel Leutze', year: '1851', img: I('washington-crossing-the-delaware.jpg') },
+		also: 'Franklin, Rushmore, Iwo Jima, and the founders of Silicon Valley',
+		line: 'A nation turning its founders, soldiers and inventors into myth within a lifetime. Our founders, Jumong, Hyeokgeose and Onjo, should read as larger than life.'
+	},
+	{
+		id: 'monuments',
+		name: 'Monuments and heroic statues',
+		aspect: 'Heroes made into national icons',
+		rep: { title: 'The Motherland Calls', by: 'Yevgeny Vuchetich', year: '1967', img: I('the-motherland-calls.jpg') },
+		also: 'Leonidas, the Statue of Freedom, Admiral Yi at Gwanghwamun',
+		line: 'One figure, one pose, read from far off as a whole people’s spirit: poses for our stills.'
+	},
+	{
+		id: 'ukiyo-e',
+		name: 'Ukiyo-e',
+		aspect: 'East Asian heroes in print',
+		rep: { title: 'Under the Wave off Kanagawa', by: 'Katsushika Hokusai', year: 'c. 1831', img: I('under-the-wave-off-kanagawa.jpg') },
+		also: 'Yoshitoshi, Meiji war triptychs',
+		line: 'Bold silhouettes, flat colour, the poise before a battle, and Japan as the neighbour across the water.'
+	},
+	{
+		id: 'korean',
+		name: 'Korea’s own art',
+		aspect: 'The look of the Samhan, from the source',
+		rep: { title: 'Gilt-bronze Incense Burner of Baekje', by: 'Baekje', year: '6th–7th century', img: I('baekje-gilt-bronze-incense-burner.jpg') },
+		also: 'Goguryeo tomb murals, Silla gold, the Pensive Bodhisattva, minhwa',
+		line: 'What the kingdoms actually wore, rode and worshipped: the jougwan, the lamellar of the gaema musa, the crowns and mountains of the immortals.'
+	},
+	{
+		id: 'tolkien',
+		name: 'Tolkien',
+		aspect: 'A mythology for a nation',
+		rep: { title: 'The Silmarillion', by: 'J. R. R. Tolkien', year: '1977', img: A('the-silmarillion.jpg') },
+		also: 'The Lord of the Rings; the letter on “a mythology for England”',
+		line: 'One author building a whole mythology for a people, with its own ages and loss: the Three Realms, the ages from Hwanung to the fall of Goguryeo.',
+		late: true
+	},
+	{
+		id: 'christian',
+		name: 'C. S. Lewis and the Christian frame',
+		aspect: 'Fulfilment, not correction',
+		rep: { title: 'The Screwtape Letters', by: 'C. S. Lewis', year: '1942', img: A('the-screwtape-letters.jpg') },
+		also: '“Myth became fact”; Till We Have Faces; Tolkien’s eucatastrophe',
+		line: 'The old gods kept great so the ending has weight. Hannim appears rarely and late, as the King for All no god can be.',
+		late: true
+	}
+];
 
 const COLE = (skip: string): Extra[] =>
 	[
@@ -551,7 +585,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Heroic death'],
 		use: ['Pose & visual', 'Homage still'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'body', 'epic-cycle'],
 		about: 'The Trojan priest and his sons crushed by serpents the gods sent; the sculpture the Renaissance learned anguish from.',
 		echo: { text: 'How a mortal looks when a god’s anger lands on him: the register for those our gods break.', kind: 'aim' }
 	},
@@ -595,7 +629,7 @@ export const ART: Art[] = [
 		medium: 'Marble (cast)',
 		themes: ['Heroic death'],
 		use: ['Homage still', 'Pose & visual'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'body', 'epic-cycle'],
 		about: 'Achilles sinks back, pulling Paris’s arrow from his heel.',
 		homage: 'A god wounded by an arrow: Haemosu’s younger brother with the golden arrow in him, the moment before he falls.'
 	},
@@ -940,6 +974,7 @@ export const ART: Art[] = [
 	{
 		id: 'rhinemaidens',
 		src: I('siegfried-and-the-rhinemaidens.jpg'),
+		more: [{ src: I('siegfried-and-the-rhinemaidens-framed.jpg'), caption: 'Another printing, with its border' }],
 		focus: '40% 55%',
 		title: 'Siegfried and the Rhinemaidens',
 		artist: 'Arthur Rackham',
@@ -1331,7 +1366,7 @@ export const ART: Art[] = [
 		medium: 'Painting',
 		themes: ['Gods at war', 'Sun & sky'],
 		use: ['Pose & visual'],
-		inspo: ['germanic'],
+		inspo: ['national-epic'],
 		about: 'Perun, the Slavic god of thunder, in scale and plate armour with a feathered helmet, sword and shield. The painter is not identified.',
 		echo: { text: 'A sky god painted as a prince his people would follow: Ibiga, our god of the sky and weather.', kind: 'aim' }
 	},
@@ -1509,7 +1544,7 @@ export const ART: Art[] = [
 	},
 	{
 		id: 'zhang-fei',
-		src: I('warriors-charging-over-a-red-bridge.jpg'),
+		src: I('zhang-fei-at-changban-bridge.jpg'),
 		title: 'Zhang Fei at Changban Bridge',
 		artist: 'Unidentified',
 		year: 1880,
@@ -1892,6 +1927,348 @@ export const ART: Art[] = [
 		inspo: ['asterix', 'korean'],
 		about: 'Our own still: the gardener of the Western Flower Field, seen from below, holding out a lit flower.',
 		echo: { text: 'The keeper of the third realm, whose flowers revive, ruin and set men fighting: our magic potion.', kind: 'story' }
+	},
+
+	/* ---------------------------------------------- added 2026-12-02 (second batch) */
+	{
+		id: 'apollo-daphne',
+		src: I('apollo-and-daphne.jpg'),
+		focus: '50% 20%',
+		more: [{ src: `${T}f/fc/Apollo_and_Daphne_by_Bernini_-_Galleria_Borghese_-_Rome%2C_Italy_-_DSC04588.jpg/1280px-Apollo_and_Daphne_by_Bernini_-_Galleria_Borghese_-_Rome%2C_Italy_-_DSC04588.jpg`, caption: 'From Daphne’s side, the bark closing over her', href: C('Apollo_and_Daphne_by_Bernini_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04588.jpg') }],
+		title: 'Apollo and Daphne',
+		artist: 'Gian Lorenzo Bernini',
+		year: 1624,
+		date: '1622–25',
+		where: 'Galleria Borghese, Rome',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Greco-Roman'],
+		origin: ['Italy'],
+		era: 'Baroque',
+		medium: 'Marble',
+		themes: ['Love & desire'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['greco-roman', 'body'],
+		about: 'The sun god catches the nymph just as she turns into a laurel, her fingers already leaves, from Ovid’s Metamorphoses.',
+		echo: { text: 'Haemosu, the sun, reaching for Yuhwa by the river; desire that changes the one it touches.', kind: 'story' },
+		homage: 'Haemosu catching Yuhwa at the Amnok, in Bernini’s turn.'
+	},
+	{
+		id: 'proserpina',
+		src: I('the-rape-of-proserpina.jpg'),
+		focus: '50% 22%',
+		more: [{ src: `${T}2/23/Gianlorenzo_bernini%2C_ratto_di_proserpina%2C_1621-22%2C_07.jpg/1280px-Gianlorenzo_bernini%2C_ratto_di_proserpina%2C_1621-22%2C_07.jpg`, caption: 'From behind, with Cerberus', href: C('Gianlorenzo_bernini,_ratto_di_proserpina,_1621-22,_07.jpg') }],
+		title: 'The Rape of Proserpina',
+		artist: 'Gian Lorenzo Bernini',
+		year: 1622,
+		date: '1621–22',
+		where: 'Galleria Borghese, Rome',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Greco-Roman'],
+		origin: ['Italy'],
+		era: 'Baroque',
+		medium: 'Marble',
+		themes: ['Love & desire', 'Underworld'],
+		use: ['Story parallel', 'Pose & visual'],
+		inspo: ['greco-roman', 'body'],
+		about: 'Pluto carries Proserpina off to the underworld, his fingers sinking into the marble of her thigh, Cerberus at his feet.',
+		echo: { text: 'The king of the dead taking a bride from the living: Yumla’s court and the brides of the Land of the Dead.', kind: 'aim' }
+	},
+	{
+		id: 'creation-of-adam',
+		src: I('the-creation-of-adam.jpg'),
+		more: [{ src: I('sistine-chapel-ceiling-scheme.jpg'), caption: 'The whole ceiling, panel by panel' }],
+		title: 'The Creation of Adam',
+		artist: 'Michelangelo',
+		year: 1511,
+		date: 'c. 1508–12',
+		where: 'Sistine Chapel ceiling, Vatican',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Christian'],
+		origin: ['Italy'],
+		era: 'Renaissance',
+		medium: 'Fresco',
+		themes: ['Faith', 'Descent from heaven'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['body', 'christian'],
+		about: 'God reaches across the gap to give Adam life; their fingers do not quite touch.',
+		echo: { text: 'Hannim, who is felt as a gap until the end: the hand that does not quite reach, until it does.', kind: 'aim' }
+	},
+	{
+		id: 'transfiguration',
+		src: I('the-transfiguration.jpg'),
+		focus: '50% 15%',
+		title: 'The Transfiguration',
+		artist: 'Raphael',
+		year: 1520,
+		date: '1516–20',
+		where: 'Vatican Pinacoteca',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Christian'],
+		origin: ['Italy'],
+		era: 'Renaissance',
+		medium: 'Oil',
+		themes: ['Faith', 'Descent from heaven'],
+		use: ['Story parallel', 'Pose & visual'],
+		inspo: ['body', 'christian'],
+		about: 'Christ rises in light above the mountain while, below, the disciples fail to heal a possessed boy: heaven and earth in one picture.',
+		echo: { text: 'Our two registers in one frame: the gods above, the war below, each lit differently.', kind: 'aim' }
+	},
+	{
+		id: 'slav-epic',
+		src: I('the-slav-epic-the-slavs-in-their-original-homeland.jpg'),
+		focus: '60% 50%',
+		more: [
+			{ src: `${T}5/59/Slavnost_svatovitova_na_rujane.jpg/1280px-Slavnost_svatovitova_na_rujane.jpg`, caption: 'II. The Celebration of Svantovit, the old gods on Rügen', href: C('Slavnost_svatovitova_na_rujane.jpg') },
+			{ src: `${T}8/8f/After_the_Battle_of_Grunwald_-_Alfons_Mucha.jpg/1280px-After_the_Battle_of_Grunwald_-_Alfons_Mucha.jpg`, caption: 'After the Battle of Grunwald', href: C('After_the_Battle_of_Grunwald_-_Alfons_Mucha.jpg') },
+			{ src: `${W}3/3a/Apotheosis_of_the_Slavs_history_-_Alfons_Mucha.jpg`, caption: 'XX. The Apotheosis of the Slavs', href: C('Apotheosis_of_the_Slavs_history_-_Alfons_Mucha.jpg') },
+			{ src: `${T}7/75/Overview_of_Veletr%C5%BEn%C3%AD_Pal%C3%A1c_with_The_Slav_Epic%2C_Prague.JPG/1280px-Overview_of_Veletr%C5%BEn%C3%AD_Pal%C3%A1c_with_The_Slav_Epic%2C_Prague.JPG`, caption: 'The canvases hung together, for their size', href: C('Overview_of_Veletržní_Palác_with_The_Slav_Epic,_Prague.JPG') }
+		],
+		title: 'The Slav Epic: The Slavs in Their Original Homeland',
+		artist: 'Alphonse Mucha',
+		year: 1912,
+		date: '1912 (cycle 1910–26)',
+		where: 'Moravský Krumlov and Prague',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Slavic'],
+		origin: ['Czechia'],
+		era: 'Art Nouveau',
+		medium: 'Egg tempera and oil',
+		themes: ['Gods at war', 'Grief'],
+		use: ['Story parallel'],
+		inspo: ['national-epic'],
+		about: 'Twenty huge canvases telling the Slavs’ history from their first gods to modern freedom. In the first, two Slavs hide in the grass from raiders while a pagan priest hangs in the starry sky between war and peace.',
+		echo: { text: 'A people’s whole story painted end to end, gods first: what our stills should add up to.', kind: 'aim' }
+	},
+	{
+		id: 'vercingetorix',
+		src: I('vercingetorix-throws-down-his-arms-at-the-feet-of-julius-caesar.jpg'),
+		title: 'Vercingetorix Throws Down His Arms at the Feet of Julius Caesar',
+		artist: 'Lionel Royer',
+		year: 1899,
+		date: '1899',
+		where: 'Musée Crozatier, Le Puy-en-Velay',
+		sure: 'certain',
+		realm: 'European',
+		mythos: ['Celtic', 'Greco-Roman'],
+		origin: ['France'],
+		era: 'Academic art',
+		medium: 'Oil',
+		themes: ['Warriors', 'Empire', 'Rulers'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['asterix', 'national-epic'],
+		about: 'The Gaulish chief rides out of Alesia and throws his weapons down before Caesar: the surrender Asterix’s village never makes.',
+		echo: { text: 'Goguryeo’s last king Bojang brought before the Tang in 668, after seventy years of holding out.', kind: 'story' }
+	},
+	{
+		id: 'baekje-burner',
+		src: I('baekje-gilt-bronze-incense-burner.jpg'),
+		focus: '50% 40%',
+		more: [{ src: `${T}7/7a/Baekje_Incense_Burner_NT_287_%283%29.jpg/1280px-Baekje_Incense_Burner_NT_287_%283%29.jpg`, caption: 'Lit in its case at the National Museum of Korea', href: C('Baekje_Incense_Burner_NT_287_(3).jpg') }],
+		title: 'Gilt-bronze Incense Burner of Baekje',
+		artist: 'Baekje royal workshop',
+		year: 590,
+		date: '6th–7th century',
+		where: 'Buyeo National Museum (National Treasure)',
+		sure: 'certain',
+		realm: 'East Asian',
+		mythos: ['Korean'],
+		origin: ['Korea'],
+		kingdom: 'baekje',
+		era: 'Baekje',
+		medium: 'Gilt bronze',
+		themes: ['Faith', 'Sun & sky'],
+		use: ['Story parallel', 'Pose & visual'],
+		inspo: ['korean'],
+		about: 'A phoenix on a lid of mountains crowded with immortals, musicians, tigers and riders, rising from a lotus held up by a dragon. Found in 1993 in the mud of a temple site at Neungsan-ri near Sabi.',
+		echo: { text: 'Baekje’s heaven in one object: the mountains of the immortals and the music of the five musicians, worshipped at Sabi until it fell.', kind: 'story' }
+	},
+	{
+		id: 'american-progress',
+		src: I('american-progress.jpg'),
+		focus: '50% 30%',
+		title: 'American Progress',
+		artist: 'John Gast',
+		year: 1872,
+		date: '1872',
+		where: 'Autry Museum of the American West, Los Angeles',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Romanticism',
+		medium: 'Oil',
+		themes: ['Empire', 'Descent from heaven'],
+		use: ['Story parallel'],
+		inspo: ['american'],
+		about: 'Columbia floats west with a schoolbook and a telegraph wire, settlers and railways behind her, the native peoples and bison driven before.',
+		echo: { text: 'An empire painting its expansion as light coming to the dark: how Tang saw itself crossing the Liao.', kind: 'aim' }
+	},
+	{
+		id: 'franklin',
+		src: I('benjamin-franklin-drawing-electricity-from-the-sky.jpg'),
+		focus: '40% 25%',
+		title: 'Benjamin Franklin Drawing Electricity from the Sky',
+		artist: 'Benjamin West',
+		year: 1816,
+		date: 'c. 1816',
+		where: 'Philadelphia Museum of Art',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Neoclassicism',
+		medium: 'Oil',
+		themes: ['Sun & sky'],
+		use: ['Story parallel', 'Pose & visual'],
+		inspo: ['american', 'greco-roman'],
+		about: 'Franklin on a cloud with his key and kite, cherubs working the wires: a living man painted as Prometheus.',
+		echo: { text: 'A mortal stealing fire from heaven, as the Prometheus cycle above; a sage painted as a demigod within his own century.', kind: 'aim' }
+	},
+	{
+		id: 'washington-delaware',
+		src: I('washington-crossing-the-delaware.jpg'),
+		focus: '45% 40%',
+		title: 'Washington Crossing the Delaware',
+		artist: 'Emanuel Leutze',
+		year: 1851,
+		date: '1851',
+		where: 'Metropolitan Museum of Art, New York',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America', 'Germany'],
+		era: 'Romanticism',
+		medium: 'Oil',
+		themes: ['Rulers', 'Warriors'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['american', 'national-epic'],
+		about: 'The general stands in a small boat through the ice of a winter river before the surprise attack at Trenton.',
+		homage: 'Jumong crossing the river south on the backs of fish and turtles, standing like this.'
+	},
+	{
+		id: 'mount-rushmore',
+		src: I('mount-rushmore.jpg'),
+		title: 'Mount Rushmore',
+		artist: 'Gutzon Borglum',
+		year: 1941,
+		date: '1927–41',
+		where: 'Black Hills, South Dakota',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Modern',
+		medium: 'Granite',
+		themes: ['Rulers', 'Monuments'],
+		use: ['Pose & visual'],
+		inspo: ['american', 'monuments'],
+		about: 'Four presidents cut sixty feet high into a mountain the Lakota hold sacred.'
+	},
+	{
+		id: 'iwo-jima',
+		src: I('raising-the-flag-on-iwo-jima.jpg'),
+		focus: '35% 40%',
+		title: 'Raising the Flag on Iwo Jima',
+		artist: 'Joe Rosenthal',
+		year: 1945,
+		date: '23 February 1945',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Modern',
+		medium: 'Photograph',
+		themes: ['Warriors', 'Monuments'],
+		use: ['Homage still', 'Pose & visual'],
+		inspo: ['american', 'monuments'],
+		about: 'Six Marines drive a flagpole into the summit of Mount Suribachi; the photograph became a statue and a national icon within months.',
+		homage: 'Silla’s banner going up on the walls of Sabi or Pyongyang, the soldiers’ faces turned away.'
+	},
+	{
+		id: 'vj-day',
+		src: I('v-j-day-in-times-square.jpg'),
+		focus: '50% 35%',
+		title: 'V-J Day in Times Square',
+		artist: 'Alfred Eisenstaedt',
+		year: 1945,
+		date: '14 August 1945',
+		sure: 'certain',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Modern',
+		medium: 'Photograph',
+		themes: ['Love & desire'],
+		use: ['Homage still'],
+		inspo: ['american'],
+		about: 'A sailor bends a woman in white into a kiss in the street on the day Japan’s surrender was announced.',
+		homage: 'The kiss in the street of Gyeongju when word comes that the war is over in 676.'
+	},
+	{
+		id: 'paypal-mafia',
+		src: I('the-paypal-mafia.jpg'),
+		focus: '50% 40%',
+		title: 'The PayPal Mafia',
+		artist: 'Robyn Twomey for Fortune',
+		year: 2007,
+		date: '2007',
+		sure: 'probable',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Contemporary',
+		medium: 'Photograph',
+		themes: ['Rulers'],
+		use: ['Homage still', 'Pose & visual'],
+		inspo: ['american'],
+		about: 'The founders and early staff of PayPal posed as a mob in a booth, a few years before they built half of Silicon Valley.',
+		homage: 'Chunchu, Yushin and their circle as a crew portrait, young and dangerous, before they unify the peninsula.'
+	},
+	{
+		id: 'bill-gates',
+		src: I('bill-gates-1983.jpg'),
+		focus: '60% 40%',
+		title: 'Bill Gates, 1983',
+		artist: 'Deborah Feingold',
+		year: 1983,
+		date: '1983',
+		sure: 'probable',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Contemporary',
+		medium: 'Photograph',
+		themes: ['Rulers'],
+		use: ['Pose & visual'],
+		inspo: ['american'],
+		about: 'The young founder sprawled across his desk with his chin on a computer, before Microsoft ruled the world.',
+		echo: { text: 'A founder caught young and at ease, before the myth: how we might picture Chunchu at twenty.', kind: 'aim' }
+	},
+	{
+		id: 'starship',
+		src: I('starship-launch-at-starbase.jpg'),
+		focus: '48% 50%',
+		title: 'Starship launching from Starbase',
+		artist: 'Photograph, SpaceX',
+		year: 2024,
+		date: '2020s',
+		where: 'Starbase, Texas',
+		sure: 'probable',
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
+		era: 'Contemporary',
+		medium: 'Photograph',
+		themes: ['Sun & sky'],
+		use: ['Pose & visual'],
+		inspo: ['american'],
+		about: 'The largest rocket ever built climbs off the tower in a wall of steam: the same coast where the gilded Prometheus stands.',
+		echo: { text: 'Fire carried up to heaven rather than down from it: Haemosu’s chariot leaving the earth at dawn.', kind: 'aim' }
 	},
 
 	/* ---------------------------------------------- African */
