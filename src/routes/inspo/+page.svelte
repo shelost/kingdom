@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
+	import { flagSrc, FLAG_LABEL } from '$lib/flags';
 	import {
 		ART,
 		ASTERIX_COMEDY,
@@ -9,6 +10,12 @@
 		FACETS,
 		INSPIRATIONS,
 		INTENTIONS,
+		ORIGIN_FLAG,
+		REGIONS,
+		SPHERES,
+		USES,
+		regionOf,
+		sphereIcon,
 		type Art,
 		type FacetId,
 		type Status
@@ -16,69 +23,124 @@
 
 	const STATUS: Record<Status, string> = { story: 'In the story', aim: 'To develop' };
 	const SURE = { certain: '', probable: 'Attribution probable', unknown: 'Not identified' } as const;
+	const DENSITY_KEY = 'inspo:density';
 
-	type Sort = 'year' | 'artist' | 'nation' | 'title';
+	type Sort = 'year' | 'artist' | 'sphere' | 'title';
 	const SORTS: { id: Sort; label: string }[] = [
 		{ id: 'year', label: 'Oldest first' },
+		{ id: 'sphere', label: 'Sphere' },
 		{ id: 'artist', label: 'Artist' },
-		{ id: 'nation', label: 'Nation' },
 		{ id: 'title', label: 'Title' }
 	];
 
-	let picked = $state<Partial<Record<FacetId, string[]>>>({});
+	/** Every filter is one pick or none, like the wiki's chip rows. */
+	type Key = 'region' | 'sphere' | 'origin' | FacetId;
+	const MORE: FacetId[] = ['era', 'medium', 'theme', 'inspo'];
+
+	const valuesOf: Record<Key, (a: Art) => string[]> = {
+		region: (a) => [regionOf(a.realm)],
+		sphere: (a) => a.spheres,
+		origin: (a) => a.origin,
+		...(Object.fromEntries(FACETS.map((f) => [f.id, f.get])) as Record<FacetId, (a: Art) => string[]>)
+	};
+	const KEYS = Object.keys(valuesOf) as Key[];
+
+	let picked = $state<Partial<Record<Key, string>>>({});
 	let query = $state('');
 	let sort = $state<Sort>('year');
+	let compressed = $state(false);
+	let showMore = $state(false);
 	let open = $state<Art | null>(null);
+	let view = $state(0);
 	let dialog = $state<HTMLDialogElement>();
 	let gallery = $state<HTMLElement>();
 
-	const facet = (id: FacetId) => FACETS.find((f) => f.id === id)!;
+	onMount(() => {
+		try {
+			compressed = localStorage.getItem(DENSITY_KEY) === 'compressed';
+		} catch {
+			/* private window: keep the default */
+		}
+	});
 
-	function matches(a: Art, skip?: FacetId): boolean {
-		for (const f of FACETS) {
-			if (f.id === skip) continue;
-			const want = picked[f.id];
-			if (want?.length && !f.get(a).some((v) => want.includes(v))) return false;
+	function setDensity(c: boolean) {
+		compressed = c;
+		try {
+			localStorage.setItem(DENSITY_KEY, c ? 'compressed' : 'comfortable');
+		} catch {
+			/* not saved, still applied */
+		}
+	}
+
+	function matches(a: Art, skip?: Key): boolean {
+		for (const k of KEYS) {
+			if (k === skip) continue;
+			const want = picked[k];
+			if (want && !valuesOf[k](a).includes(want)) return false;
 		}
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
-		const hay = [a.title, a.artist, a.date, a.where ?? '', a.about, a.echo.text, ...FACETS.flatMap((f) => f.get(a))].join(' ').toLowerCase();
+		const hay = [a.title, a.artist, a.date, a.where ?? '', a.about, a.echo?.text ?? '', a.homage ?? '', a.realm, ...KEYS.flatMap((k) => valuesOf[k](a))]
+			.join(' ')
+			.toLowerCase();
 		return q.split(/\s+/).every((w) => hay.includes(w));
 	}
 
 	const shown = $derived.by(() => {
-		const list = ART.filter((a) => matches(a));
+		const sphereRank = (a: Art) => SPHERES.findIndex((s) => s.id === a.spheres[0]);
 		const by: Record<Sort, (a: Art, b: Art) => number> = {
 			year: (a, b) => a.year - b.year,
+			sphere: (a, b) => sphereRank(a) - sphereRank(b) || a.year - b.year,
 			artist: (a, b) => a.artist.localeCompare(b.artist) || a.year - b.year,
-			nation: (a, b) => a.nation[0].localeCompare(b.nation[0]) || a.year - b.year,
 			title: (a, b) => a.title.localeCompare(b.title)
 		};
-		return list.sort(by[sort]);
+		return ART.filter((a) => matches(a)).sort(by[sort]);
 	});
 
-	/** Each facet's values with how many works would show if that value were added. */
-	const options = $derived(
-		FACETS.map((f) => {
-			const counts = new Map<string, number>();
-			for (const a of ART) for (const v of f.get(a)) counts.set(v, counts.get(v) ?? 0);
-			for (const a of ART) if (matches(a, f.id)) for (const v of f.get(a)) counts.set(v, (counts.get(v) ?? 0) + 1);
-			const values = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
-			return { id: f.id, label: f.label, values };
-		})
-	);
-
-	const active = $derived(FACETS.flatMap((f) => (picked[f.id] ?? []).map((v) => ({ id: f.id, v }))));
-
-	function toggle(id: FacetId, v: string) {
-		const now = picked[id] ?? [];
-		picked = { ...picked, [id]: now.includes(v) ? now.filter((x) => x !== v) : [...now, v] };
+	/** How many works each value of a row would show, given every other pick. Values with none are hidden. */
+	function counts(k: Key): Map<string, number> {
+		const m = new Map<string, number>();
+		for (const a of ART) if (matches(a, k)) for (const v of valuesOf[k](a)) m.set(v, (m.get(v) ?? 0) + 1);
+		return m;
 	}
 
-	function only(id: FacetId, v: string) {
-		picked = { [id]: [v] };
+	const regionRow = $derived(REGIONS.map((r) => ({ ...r, n: counts('region').get(r.id) ?? 0 })).filter((r) => r.n || picked.region === r.id));
+	const sphereRow = $derived.by(() => {
+		const c = counts('sphere');
+		return SPHERES.map((s) => ({ ...s, n: c.get(s.id) ?? 0 })).filter((s) => s.n || picked.sphere === s.id);
+	});
+	const originRow = $derived(
+		[...counts('origin')].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([id, n]) => ({ id, n }))
+	);
+	const useRow = $derived.by(() => {
+		const c = counts('use');
+		return USES.map((u) => ({ ...u, n: c.get(u.id) ?? 0 }));
+	});
+	const moreRows = $derived(
+		MORE.map((k) => ({
+			id: k,
+			label: FACETS.find((f) => f.id === k)!.label,
+			values: [...counts(k)].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
+		}))
+	);
+
+	const active = $derived(KEYS.filter((k) => picked[k]).map((k) => ({ k, v: picked[k]! })));
+	const moreActive = $derived(MORE.filter((k) => picked[k]).length);
+
+	function pick(k: Key, v: string) {
+		const next = { ...picked, [k]: picked[k] === v ? undefined : v };
+		// Narrowing to a region or sphere drops the narrower picks that no longer fit.
+		if (k === 'region' && next.sphere && !ART.some((a) => regionOf(a.realm) === next.region && (a.spheres as string[]).includes(next.sphere!))) next.sphere = undefined;
+		if ((k === 'region' || k === 'sphere') && next.origin && !ART.some((a) => matches(a, 'origin') && a.origin.includes(next.origin!))) {
+			next.origin = undefined;
+		}
+		picked = next;
+	}
+
+	function only(k: Key, v: string) {
+		picked = { [k]: v };
 		query = '';
-		open = null;
+		if (MORE.includes(k as FacetId)) showMore = true;
 		dialog?.close();
 		void tick().then(() => gallery?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 	}
@@ -90,6 +152,7 @@
 
 	function show(a: Art) {
 		open = a;
+		view = 0;
 		if (!dialog?.open) dialog?.showModal();
 	}
 
@@ -97,7 +160,10 @@
 		if (!open) return;
 		const i = shown.findIndex((a) => a.id === open!.id);
 		const next = shown[(i + d + shown.length) % shown.length];
-		if (next) open = next;
+		if (next) {
+			open = next;
+			view = 0;
+		}
 	}
 
 	function onkey(e: KeyboardEvent) {
@@ -106,8 +172,15 @@
 		if (e.key === 'ArrowLeft') step(-1);
 	}
 
+	const views = $derived(open ? [{ src: open.src, caption: open.title, href: undefined as string | undefined }, ...(open.more ?? [])] : []);
+	const current = $derived(views[view] ?? views[0]);
+	const position = $derived(open ? shown.findIndex((a) => a.id === open!.id) + 1 : 0);
+
+	const flag = (o: string) => ORIGIN_FLAG[o] ?? '🏳️';
 	const worksFor = (id: string) => ART.filter((a) => a.inspo.includes(id));
 	const asterix = INSPIRATIONS.find((i) => i.id === 'asterix')!;
+	const useIcon = (u: string) => USES.find((x) => x.id === u)?.icon ?? 'label';
+	const label: Record<Key, string> = { region: 'Region', sphere: 'Sphere', origin: 'Made in', ...(Object.fromEntries(FACETS.map((f) => [f.id, f.label])) as Record<FacetId, string>) };
 </script>
 
 <svelte:head>
@@ -222,49 +295,105 @@
 		{/each}
 	</ul>
 
+
 	<section class="gallery" bind:this={gallery} aria-labelledby="gallery-h">
 		<header class="gallery-head">
 			<h2 class="part" id="gallery-h">Gallery</h2>
 			<p class="lede">
-				{ART.length} works the author collected. Each one is tagged by artist, nation, era, myth, theme and medium,
-				and says what it calls back to in King for All.
+				{ART.length} works the author collected, filed by the culture they come from: region, then sphere, then the
+				nation that made them. Some answer something in our story; others are here for a pose, a body or a light we
+				may paint in homage.
 			</p>
 		</header>
 
 		<div class="tools">
-			<input class="search" type="search" placeholder="Search titles, painters, myths…" bind:value={query} aria-label="Search the gallery" />
+			<label class="search">
+				<span class="material-symbols-outlined" aria-hidden="true">search</span>
+				<input type="search" placeholder="Search titles, artists, places…" bind:value={query} aria-label="Search the gallery" />
+			</label>
 			<label class="sort">
-				<span>Sort</span>
-				<select bind:value={sort}>
+				<span class="material-symbols-outlined" aria-hidden="true">sort</span>
+				<select bind:value={sort} aria-label="Sort">
 					{#each SORTS as s (s.id)}
 						<option value={s.id}>{s.label}</option>
 					{/each}
 				</select>
 			</label>
+			<span class="density-mode" role="group" aria-label="Card density">
+				<button type="button" aria-pressed={!compressed} onclick={() => setDensity(false)}>Comfortable</button>
+				<button type="button" aria-pressed={compressed} onclick={() => setDensity(true)}>Compressed</button>
+			</span>
 		</div>
 
-		<div class="facets">
-			{#each options as f (f.id)}
-				{@const n = picked[f.id]?.length ?? 0}
-				<details open={f.id === 'myth' || f.id === 'nation' || n > 0}>
-					<summary>{f.label}{#if n}<span class="badge">{n}</span>{/if}</summary>
-					<div class="chips">
-						{#each f.values as [v, c] (v)}
-							{@const on = picked[f.id]?.includes(v) ?? false}
-							<button type="button" class="tag" class:on disabled={!on && c === 0} aria-pressed={on} onclick={() => toggle(f.id, v)}>
-								{v}<span class="c">{c}</span>
-							</button>
-						{/each}
-					</div>
-				</details>
-			{/each}
+		<div class="filters">
+			<div class="chip-row">
+				<span class="chip-label">Region</span>
+				<button type="button" class:on={!picked.region} onclick={() => (picked = { ...picked, region: undefined })}>All</button>
+				{#each regionRow as r (r.id)}
+					<button type="button" class:on={picked.region === r.id} aria-pressed={picked.region === r.id} onclick={() => pick('region', r.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{r.icon}</span>{r.id}<span class="c">{r.n}</span>
+					</button>
+				{/each}
+			</div>
+
+			<div class="chip-row">
+				<span class="chip-label">Sphere</span>
+				<button type="button" class:on={!picked.sphere} onclick={() => (picked = { ...picked, sphere: undefined })}>All</button>
+				{#each sphereRow as s (s.id)}
+					<button type="button" class:on={picked.sphere === s.id} aria-pressed={picked.sphere === s.id} title={s.note} onclick={() => pick('sphere', s.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>{s.id}<span class="c">{s.n}</span>
+					</button>
+				{/each}
+			</div>
+
+			{#if picked.region || picked.sphere || picked.origin}
+				<div class="chip-row sub">
+					<span class="chip-label">Made in</span>
+					<button type="button" class:on={!picked.origin} onclick={() => (picked = { ...picked, origin: undefined })}>All</button>
+					{#each originRow as o (o.id)}
+						<button type="button" class:on={picked.origin === o.id} aria-pressed={picked.origin === o.id} onclick={() => pick('origin', o.id)}>
+							<span class="flag" aria-hidden="true">{flag(o.id)}</span>{o.id}<span class="c">{o.n}</span>
+						</button>
+					{/each}
+				</div>
+			{/if}
+
+			<div class="chip-row">
+				<span class="chip-label">Use</span>
+				<button type="button" class:on={!picked.use} onclick={() => (picked = { ...picked, use: undefined })}>All</button>
+				{#each useRow as u (u.id)}
+					<button type="button" class:on={picked.use === u.id} aria-pressed={picked.use === u.id} title={u.note} disabled={!u.n && picked.use !== u.id} onclick={() => pick('use', u.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{u.icon}</span>{u.id}<span class="c">{u.n}</span>
+					</button>
+				{/each}
+				<button type="button" class="more-toggle" aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
+					<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+					More filters{#if moreActive}<span class="badge">{moreActive}</span>{/if}
+				</button>
+			</div>
+
+			{#if showMore}
+				<div class="more-rows">
+					{#each moreRows as row (row.id)}
+						<div class="chip-row">
+							<span class="chip-label">{row.label}</span>
+							<button type="button" class:on={!picked[row.id]} onclick={() => (picked = { ...picked, [row.id]: undefined })}>All</button>
+							{#each row.values as [v, n] (v)}
+								<button type="button" class:on={picked[row.id] === v} aria-pressed={picked[row.id] === v} onclick={() => pick(row.id, v)}>
+									{v}<span class="c">{n}</span>
+								</button>
+							{/each}
+						</div>
+					{/each}
+				</div>
+			{/if}
 		</div>
 
 		<p class="status" aria-live="polite">
-			{shown.length} of {ART.length}
-			{#each active as a (a.id + a.v)}
-				<button type="button" class="tag on small" onclick={() => toggle(a.id, a.v)} aria-label="Remove {facet(a.id).label}: {a.v}">
-					{a.v} ×
+			<span>{shown.length} of {ART.length}</span>
+			{#each active as a (a.k)}
+				<button type="button" class="active" onclick={() => pick(a.k, a.v)} aria-label="Remove {label[a.k]}: {a.v}">
+					{a.v}<span class="material-symbols-outlined" aria-hidden="true">close</span>
 				</button>
 			{/each}
 			{#if active.length || query}
@@ -272,15 +401,36 @@
 			{/if}
 		</p>
 
-		<ul class="grid">
+		<ul class="grid" class:compressed>
 			{#each shown as a (a.id)}
 				<li>
 					<button type="button" class="card" onclick={() => show(a)}>
-						<img src={a.src} alt={a.title} loading="lazy" />
+						<span class="frame">
+							<img src={a.src} alt={a.title} loading="lazy" />
+							{#if a.more?.length}
+								<span class="stack" title="{a.more.length + 1} images"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>{a.more.length + 1}</span>
+							{/if}
+						</span>
 						<span class="cap">
+							<span class="path">
+								<span class="material-symbols-outlined" aria-hidden="true">{sphereIcon(a.spheres[0])}</span>
+								{#if compressed}{a.spheres[0]} <span class="flag" title={a.origin[0]}>{flag(a.origin[0])}</span>{:else}{a.realm} / {a.spheres[0]} /
+									<span class="flag" aria-hidden="true">{flag(a.origin[0])}</span>{a.origin[0]}{/if}
+							</span>
 							<span class="t">{a.title}</span>
-							<span class="by">{a.artist} · {a.date}</span>
-							<span class="echo {a.echo.kind}">{a.echo.text}</span>
+							{#if !compressed}
+								<span class="by">{a.artist} · {a.date}</span>
+								{#if a.echo}
+									<span class="echo {a.echo.kind}">{a.echo.text}</span>
+								{:else if a.homage}
+									<span class="echo homage">{a.homage}</span>
+								{/if}
+								<span class="uses">
+									{#each a.use as u (u)}
+										<span class="use" title={u}><span class="material-symbols-outlined" aria-hidden="true">{useIcon(u)}</span>{u}</span>
+									{/each}
+								</span>
+							{/if}
 						</span>
 					</button>
 				</li>
@@ -299,35 +449,89 @@
 		if (e.target === dialog) dialog?.close();
 	}}
 >
-	{#if open}
+	{#if open && current}
 		<div class="view">
-			<figure>
-				<img src={open.src} alt={open.title} />
-			</figure>
+			<div class="stage">
+				<figure>
+					{#key current.src}
+						<img src={current.src} alt={current.caption} />
+					{/key}
+					{#if view > 0}
+						<figcaption>
+							{current.caption}
+							{#if current.href}<a href={current.href} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>{/if}
+						</figcaption>
+					{/if}
+				</figure>
+				{#if views.length > 1}
+					<div class="strip" role="tablist" aria-label="Views">
+						{#each views as v, i (v.src)}
+							<button type="button" role="tab" aria-selected={view === i} class:on={view === i} onclick={() => (view = i)} title={v.caption}>
+								<img src={v.src} alt="" loading="lazy" />
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+
 			<div class="info">
-				<p class="kicker">{open.artist} · {open.date}</p>
-				<h2>{open.title}</h2>
-				{#if open.sure !== 'certain'}<p class="sure">{SURE[open.sure]}</p>{/if}
-				<p>{open.about}</p>
-				{#if open.where}<p class="where">{open.where}</p>{/if}
-				<div class="echo-box {open.echo.kind}">
-					<p class="kicker">{open.echo.kind === 'story' ? 'In King for All' : 'What we want from it'}</p>
-					<p>{open.echo.text}</p>
+				<div class="top">
+					<p class="crumbs">
+						<button type="button" onclick={() => only('region', regionOf(open!.realm))}>{open.realm}</button>
+						{#each open.spheres as s (s)}
+							<span class="sep">/</span>
+							<button type="button" onclick={() => only('sphere', s)}><span class="material-symbols-outlined" aria-hidden="true">{sphereIcon(s)}</span>{s}</button>
+						{/each}
+						{#each open.origin as o (o)}
+							<span class="sep">/</span>
+							<button type="button" onclick={() => only('origin', o)}><span class="flag" aria-hidden="true">{flag(o)}</span>{o}</button>
+						{/each}
+						{#if open.kingdom}
+							<img class="kingdom" src={flagSrc(open.kingdom)} alt={FLAG_LABEL[open.kingdom].label} title={FLAG_LABEL[open.kingdom].label} />
+						{/if}
+					</p>
+					<button type="button" class="icon close" onclick={() => dialog?.close()} aria-label="Close">
+						<span class="material-symbols-outlined" aria-hidden="true">close</span>
+					</button>
 				</div>
-				<dl class="tags">
-					{#each FACETS as f (f.id)}
-						<dt>{f.label}</dt>
-						<dd>
-							{#each f.get(open) as v (v)}
-								<button type="button" class="tag small" onclick={() => only(f.id, v)}>{v}</button>
-							{/each}
-						</dd>
+
+				<h2>{open.title}</h2>
+				<p class="by">{open.artist} · {open.date}</p>
+				{#if open.sure !== 'certain'}<p class="sure">{SURE[open.sure]}</p>{/if}
+				<p class="about">{open.about}</p>
+				{#if open.where}<p class="where"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{open.where}</p>{/if}
+
+				{#if open.echo}
+					<div class="box {open.echo.kind}">
+						<p class="kicker">{open.echo.kind === 'story' ? 'In King for All' : 'What we want from it'}</p>
+						<p>{open.echo.text}</p>
+					</div>
+				{/if}
+				{#if open.homage}
+					<div class="box homage">
+						<p class="kicker"><span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>A still in homage</p>
+						<p>{open.homage}</p>
+					</div>
+				{/if}
+
+				<div class="tags">
+					{#each open.use as u (u)}
+						<button type="button" class="tag use" onclick={() => only('use', u)}><span class="material-symbols-outlined" aria-hidden="true">{useIcon(u)}</span>{u}</button>
 					{/each}
-				</dl>
+					<button type="button" class="tag" onclick={() => only('era', open!.era)}>{open.era}</button>
+					<button type="button" class="tag" onclick={() => only('medium', open!.medium)}>{open.medium}</button>
+					{#each open.themes as t (t)}
+						<button type="button" class="tag" onclick={() => only('theme', t)}>{t}</button>
+					{/each}
+					{#each FACETS.find((f) => f.id === 'inspo')!.get(open) as n (n)}
+						<button type="button" class="tag by-inspo" onclick={() => only('inspo', n)}>{n}</button>
+					{/each}
+				</div>
+
 				<div class="nav">
-					<button type="button" onclick={() => step(-1)} aria-label="Previous">←</button>
-					<button type="button" onclick={() => step(1)} aria-label="Next">→</button>
-					<button type="button" onclick={() => dialog?.close()}>Close</button>
+					<button type="button" class="icon" onclick={() => step(-1)} aria-label="Previous"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+					<span class="pos">{position} / {shown.length}</span>
+					<button type="button" class="icon" onclick={() => step(1)} aria-label="Next"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
 				</div>
 			</div>
 		</div>
@@ -632,6 +836,17 @@
 
 	/* ------------------------------------------------ gallery */
 
+	.material-symbols-outlined {
+		font-size: 1.05em;
+		line-height: 1;
+		vertical-align: -0.15em;
+	}
+
+	.flag {
+		font-size: 1.05em;
+		line-height: 1;
+	}
+
 	.gallery-head .lede {
 		max-width: var(--script-measure);
 	}
@@ -639,111 +854,185 @@
 	.tools {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin: 1rem 0 0.6rem;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 1.2rem 0 1rem;
 	}
 
 	.search {
 		flex: 1 1 16rem;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
 		min-width: 0;
-		padding: 0.55rem 0.9rem;
+		padding: 0 0.9rem;
+		height: 2.3rem;
 		border: 1px solid var(--hairline);
-		border-radius: var(--radius-pill, 999px);
+		border-radius: 999px;
 		background: var(--panel);
-		color: var(--fg-strong);
-		font: inherit;
-		font-family: var(--ui);
+		color: var(--fg-faint);
+		transition: border-color var(--duration-fast, 0.15s) var(--ease, ease);
+
+		&:focus-within {
+			border-color: color-mix(in srgb, var(--fg) 35%, transparent);
+		}
+
+		input {
+			flex: 1;
+			min-width: 0;
+			border: 0;
+			outline: 0;
+			background: none;
+			color: var(--fg-strong);
+			font: inherit;
+			font-family: var(--ui);
+			font-size: 0.88rem;
+		}
 	}
 
 	.sort {
 		display: flex;
 		align-items: center;
-		gap: 0.4rem;
-		font-family: var(--ui);
-		font-size: 0.85rem;
-		color: var(--fg-dim);
+		gap: 0.3rem;
+		height: 2.3rem;
+		padding: 0 0.4rem 0 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: var(--panel);
+		color: var(--fg-faint);
 
 		select {
-			padding: 0.45rem 0.6rem;
-			border: 1px solid var(--hairline);
-			border-radius: var(--radius-control, 8px);
-			background: var(--panel);
+			border: 0;
+			background: none;
 			color: var(--fg-strong);
-			font: inherit;
-		}
-	}
-
-	.facets {
-		display: grid;
-		gap: 0.2rem;
-
-		details {
-			border-bottom: 1px solid var(--hairline);
-			padding: 0.35rem 0;
-		}
-
-		summary {
-			cursor: pointer;
 			font-family: var(--ui);
-			font-size: 0.85rem;
-			font-weight: 600;
-			color: var(--fg-strong);
-		}
-
-		.badge {
-			margin-left: 0.4rem;
-			padding: 0 0.4rem;
-			border-radius: 999px;
-			background: var(--highlight);
-			color: var(--on-highlight);
-			font-size: 0.7rem;
+			font-size: 0.82rem;
+			cursor: pointer;
 		}
 	}
 
-	.chips {
+	.density-mode {
+		display: inline-flex;
+		flex: 0 0 auto;
+		padding: 2px;
+		border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+		border-radius: 999px;
+		font-family: var(--ui);
+
+		button {
+			padding: 0.14rem 0.65rem;
+			border: 0;
+			border-radius: 999px;
+			background: transparent;
+			font: inherit;
+			font-size: 0.62rem;
+			font-weight: 600;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--fg-faint);
+			cursor: pointer;
+			transition: color 0.2s var(--ease, ease), background 0.2s var(--ease, ease);
+
+			&[aria-pressed='true'] {
+				color: var(--bg);
+				background: var(--fg-strong);
+			}
+		}
+	}
+
+	.filters {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.chip-row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.35rem;
-		padding: 0.5rem 0 0.3rem;
-	}
+		align-items: center;
+		gap: 0.28rem 0.3rem;
 
-	.tag {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.35rem;
-		padding: 0.25rem 0.65rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius-pill, 999px);
-		background: var(--panel);
-		color: var(--fg);
-		font-family: var(--ui);
-		font-size: 0.8rem;
-		cursor: pointer;
-
-		.c {
-			font-size: 0.7rem;
-			color: var(--fg-faint);
+		&.sub {
+			animation: rise 0.25s var(--ease, ease);
 		}
 
-		&.on {
-			background: var(--fg-strong);
-			border-color: var(--fg-strong);
-			color: var(--bg);
+		button {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			height: 1.55rem;
+			padding: 0 0.6rem;
+			border: 1px solid var(--hairline);
+			border-radius: 999px;
+			background: transparent;
+			font-family: var(--ui);
+			font-size: 0.64rem;
+			color: var(--fg-dim);
+			cursor: pointer;
+			white-space: nowrap;
+			transition: color 0.18s var(--ease, ease), background 0.18s var(--ease, ease), border-color 0.18s var(--ease, ease);
+
+			&:hover:not(:disabled) {
+				color: var(--fg-strong);
+				border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+			}
+
+			&.on {
+				border-color: color-mix(in srgb, var(--fg) 32%, transparent);
+				background: color-mix(in srgb, var(--fg) 10%, transparent);
+				color: var(--fg-strong);
+			}
+
+			&:disabled {
+				opacity: 0.35;
+				cursor: default;
+			}
 
 			.c {
-				color: inherit;
-				opacity: 0.7;
+				font-size: 0.58rem;
+				color: var(--fg-faint);
+				font-variant-numeric: tabular-nums;
 			}
 		}
 
-		&:disabled {
-			opacity: 0.35;
-			cursor: default;
+		.more-toggle {
+			margin-left: auto;
+			border-style: dashed;
 		}
 
-		&.small {
-			padding: 0.15rem 0.55rem;
-			font-size: 0.75rem;
+		.badge {
+			padding: 0 0.35rem;
+			border-radius: 999px;
+			background: var(--highlight);
+			color: var(--on-highlight);
+			font-size: 0.58rem;
+		}
+	}
+
+	.chip-label {
+		flex: 0 0 4.2rem;
+		font-family: var(--ui);
+		font-size: 0.58rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--fg-faint);
+
+		@media (max-width: 34rem) {
+			flex-basis: 100%;
+		}
+	}
+
+	.more-rows {
+		display: grid;
+		gap: 0.45rem;
+		padding: 0.6rem 0 0.2rem;
+		border-top: 1px dashed var(--hairline);
+		animation: rise 0.25s var(--ease, ease);
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
 		}
 	}
 
@@ -751,11 +1040,27 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.4rem;
-		margin: 0.8rem 0;
+		gap: 0.35rem;
+		min-height: 1.6rem;
+		margin: 1rem 0 0.9rem;
 		font-family: var(--ui);
-		font-size: 0.85rem;
-		color: var(--fg-dim);
+		font-size: 0.78rem;
+		color: var(--fg-faint);
+
+		.active {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.15rem;
+			height: 1.4rem;
+			padding: 0 0.35rem 0 0.6rem;
+			border: 0;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--fg) 10%, transparent);
+			color: var(--fg-strong);
+			font-family: var(--ui);
+			font-size: 0.68rem;
+			cursor: pointer;
+		}
 	}
 
 	.grid {
@@ -764,12 +1069,35 @@
 		margin: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-		gap: 0.9rem;
+		gap: 1rem;
+
+		&.compressed {
+			grid-template-columns: repeat(auto-fill, minmax(min(46%, 9rem), 1fr));
+			gap: 0.55rem;
+
+			.frame img {
+				aspect-ratio: 1;
+			}
+
+			.cap {
+				gap: 0.1rem;
+				padding: 0.45rem 0.55rem 0.55rem;
+			}
+
+			.t {
+				font-size: 0.82rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
 	}
 
 	.card {
-		display: block;
+		display: flex;
+		flex-direction: column;
 		width: 100%;
+		height: 100%;
 		padding: 0;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius-panel, 14px);
@@ -778,39 +1106,83 @@
 		color: inherit;
 		text-align: left;
 		cursor: zoom-in;
-		transition: transform var(--duration-fast, 0.15s) var(--ease, ease), box-shadow var(--duration-fast, 0.15s) var(--ease, ease);
+		transition: transform 0.25s var(--ease, ease), box-shadow 0.25s var(--ease, ease), border-color 0.25s var(--ease, ease);
 
-		height: 100%;
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lift);
+			border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+
+			img {
+				transform: scale(1.03);
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 2px;
+		}
+	}
+
+	.frame {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		background: #0b0b0c;
 
 		img {
 			display: block;
 			width: 100%;
 			aspect-ratio: 4 / 3;
 			object-fit: cover;
-			background: #0b0b0c;
+			transition: transform 0.5s var(--ease, ease);
 		}
 
-		&:hover {
-			transform: translateY(-2px);
-			box-shadow: var(--shadow-lift);
+		.stack {
+			position: absolute;
+			right: 0.45rem;
+			bottom: 0.45rem;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.2rem;
+			padding: 0.12rem 0.4rem;
+			border-radius: 999px;
+			background: rgb(0 0 0 / 0.55);
+			backdrop-filter: blur(6px);
+			color: #fff;
+			font-family: var(--ui);
+			font-size: 0.64rem;
 		}
 	}
 
 	.cap {
 		display: grid;
-		gap: 0.2rem;
-		padding: 0.7rem 0.85rem 0.85rem;
+		gap: 0.25rem;
+		padding: 0.75rem 0.9rem 0.9rem;
+
+		.path {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+			font-family: var(--ui);
+			font-size: 0.62rem;
+			letter-spacing: 0.04em;
+			color: var(--fg-faint);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 
 		.t {
 			font-family: var(--serif);
-			font-size: 1rem;
+			font-size: 1.02rem;
 			line-height: 1.25;
 			color: var(--fg-strong);
 		}
 
 		.by {
 			font-family: var(--ui);
-			font-size: 0.75rem;
+			font-size: 0.74rem;
 			color: var(--fg-faint);
 		}
 
@@ -821,15 +1193,41 @@
 			font-size: 0.82rem;
 			line-height: 1.45;
 			color: var(--fg-dim);
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
 
 			&.aim {
 				border-left-style: dashed;
 				border-left-color: var(--fg-faint);
 			}
+
+			&.homage {
+				border-left-color: var(--vermilion);
+			}
+		}
+
+		.uses {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem 0.6rem;
+			margin-top: 0.35rem;
+		}
+
+		.use {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.2rem;
+			font-family: var(--ui);
+			font-size: 0.62rem;
+			color: var(--fg-faint);
 		}
 	}
 
 	.empty {
+		grid-column: 1 / -1;
 		font-family: var(--ui);
 		color: var(--fg-dim);
 	}
@@ -837,82 +1235,261 @@
 	/* ------------------------------------------------ viewer */
 
 	.viewer {
-		width: min(72rem, calc(100vw - 1.5rem));
+		width: min(74rem, calc(100vw - 1.5rem));
+		max-width: none;
 		max-height: calc(100dvh - 1.5rem);
 		padding: 0;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius-panel, 14px);
+		overflow: hidden;
 		background: var(--bg-raised, var(--bg));
 		color: var(--fg);
 		box-shadow: var(--shadow-float);
 
+		&[open] {
+			animation: pop 0.28s var(--ease, ease);
+		}
+
+		&[open]::backdrop {
+			animation: fade 0.28s var(--ease, ease);
+		}
+
 		&::backdrop {
-			background: rgb(0 0 0 / 0.7);
+			background: rgb(0 0 0 / 0.72);
+			backdrop-filter: blur(4px);
+		}
+	}
+
+	@keyframes pop {
+		from {
+			opacity: 0;
+			transform: translateY(8px) scale(0.98);
+		}
+	}
+
+	@keyframes fade {
+		from {
+			opacity: 0;
 		}
 	}
 
 	.view {
 		display: grid;
-		grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
-		max-height: calc(100dvh - 1.5rem);
+		grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr);
+		height: min(46rem, calc(100dvh - 1.5rem));
 
 		@media (max-width: 48rem) {
 			grid-template-columns: 1fr;
+			height: auto;
+			max-height: calc(100dvh - 1.5rem);
 			overflow-y: auto;
 		}
+	}
+
+	.stage {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		background: #0b0b0c;
 
 		figure {
+			position: relative;
+			flex: 1;
+			min-height: 0;
 			margin: 0;
 			display: grid;
 			place-items: center;
-			background: #0b0b0c;
-			min-height: 0;
+			padding: 0.75rem;
 
 			img {
 				max-width: 100%;
-				max-height: calc(100dvh - 1.5rem);
+				max-height: 100%;
 				object-fit: contain;
+				animation: fade 0.3s var(--ease, ease);
 
 				@media (max-width: 48rem) {
-					max-height: 60dvh;
+					max-height: 58dvh;
 				}
 			}
 		}
 
-		.info {
-			padding: 1.3rem 1.4rem;
-			overflow-y: auto;
+		figcaption {
+			position: absolute;
+			left: 0.75rem;
+			right: 0.75rem;
+			bottom: 0.75rem;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			gap: 0.3rem 1rem;
+			padding: 0.4rem 0.7rem;
+			border-radius: 8px;
+			background: rgb(0 0 0 / 0.55);
+			backdrop-filter: blur(6px);
+			color: #eee;
+			font-family: var(--ui);
+			font-size: 0.74rem;
 
-			h2 {
-				margin: 0 0 0.5rem;
-				font-family: var(--serif);
-				font-size: 1.5rem;
-				font-weight: 500;
-				line-height: 1.15;
-				color: var(--fg-strong);
+			a {
+				color: #fff;
+				text-underline-offset: 0.2em;
+			}
+		}
+	}
+
+	.strip {
+		display: flex;
+		gap: 0.4rem;
+		padding: 0 0.75rem 0.75rem;
+		overflow-x: auto;
+
+		button {
+			flex: 0 0 auto;
+			padding: 0;
+			border: 2px solid transparent;
+			border-radius: 7px;
+			background: none;
+			opacity: 0.55;
+			cursor: pointer;
+			transition: opacity 0.2s var(--ease, ease), border-color 0.2s var(--ease, ease);
+
+			&:hover {
+				opacity: 0.85;
 			}
 
-			p {
-				margin: 0 0 0.7rem;
+			&.on {
+				opacity: 1;
+				border-color: #fff;
 			}
+		}
+
+		img {
+			display: block;
+			width: 3.6rem;
+			height: 2.7rem;
+			object-fit: cover;
+			border-radius: 5px;
+		}
+	}
+
+	.info {
+		display: flex;
+		flex-direction: column;
+		padding: 1.1rem 1.35rem 1rem;
+		overflow-y: auto;
+
+		.top {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+
+		h2 {
+			margin: 0.4rem 0 0.25rem;
+			font-family: var(--serif);
+			font-size: 1.55rem;
+			font-weight: 500;
+			line-height: 1.15;
+			color: var(--fg-strong);
+		}
+
+		p {
+			margin: 0 0 0.7rem;
+		}
+
+		.by {
+			font-family: var(--ui);
+			font-size: 0.82rem;
+			color: var(--fg-dim);
+		}
+
+		.about {
+			line-height: 1.6;
 		}
 
 		.sure {
 			font-family: var(--ui);
-			font-size: 0.78rem;
+			font-size: 0.74rem;
 			color: var(--vermilion);
 		}
 
 		.where {
-			font-size: 0.88rem;
+			display: flex;
+			gap: 0.3rem;
+			font-size: 0.86rem;
 			font-style: italic;
 			color: var(--fg-faint);
 		}
 	}
 
-	.echo-box {
-		margin: 1rem 0;
-		padding: 0.8rem 0.95rem;
+	.crumbs {
+		flex: 1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.15rem 0.3rem;
+		margin: 0.25rem 0 0 !important;
+		font-family: var(--ui);
+		font-size: 0.68rem;
+		letter-spacing: 0.04em;
+		color: var(--fg-faint);
+
+		button {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.2rem;
+			padding: 0;
+			border: 0;
+			background: none;
+			font: inherit;
+			color: var(--fg-dim);
+			cursor: pointer;
+
+			&:hover {
+				color: var(--fg-strong);
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+			}
+		}
+
+		.sep {
+			opacity: 0.5;
+		}
+
+		.kingdom {
+			height: 0.95rem;
+			margin-left: 0.3rem;
+			border-radius: 2px;
+		}
+	}
+
+	.icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: var(--panel);
+		color: var(--fg-strong);
+		cursor: pointer;
+		transition: background 0.18s var(--ease, ease);
+
+		&:hover {
+			background: var(--panel-2, var(--panel));
+		}
+
+		&.close {
+			flex: 0 0 auto;
+			border-color: transparent;
+			background: none;
+		}
+	}
+
+	.box {
+		margin: 0.4rem 0 0.8rem;
+		padding: 0.75rem 0.9rem;
 		border-radius: var(--radius-control, 8px);
 		background: color-mix(in srgb, var(--gold) 12%, transparent);
 
@@ -921,49 +1498,88 @@
 			border: 1px dashed var(--fg-faint);
 		}
 
+		&.homage {
+			background: color-mix(in srgb, var(--vermilion) 9%, transparent);
+		}
+
+		.kicker {
+			display: flex;
+			align-items: center;
+			gap: 0.3rem;
+		}
+
 		p:last-child {
 			margin: 0;
+			line-height: 1.5;
 			color: var(--fg-strong);
 		}
 	}
 
 	.tags {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.35rem 0.8rem;
-		margin: 0 0 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin: 0.3rem 0 1rem;
+	}
 
-		dt {
-			font-family: var(--ui);
-			font-size: 0.72rem;
-			color: var(--fg-faint);
-			padding-top: 0.2rem;
+	.tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		height: 1.5rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: transparent;
+		font-family: var(--ui);
+		font-size: 0.66rem;
+		color: var(--fg-dim);
+		cursor: pointer;
+		transition: color 0.18s var(--ease, ease), background 0.18s var(--ease, ease);
+
+		&:hover {
+			color: var(--fg-strong);
+			background: color-mix(in srgb, var(--fg) 8%, transparent);
 		}
 
-		dd {
-			margin: 0;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.3rem;
+		&.use {
+			border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+			color: var(--fg-strong);
+		}
+
+		&.by-inspo {
+			border-style: dashed;
 		}
 	}
 
 	.nav {
 		display: flex;
-		gap: 0.4rem;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: auto;
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--hairline);
 
-		button {
-			padding: 0.4rem 0.9rem;
-			border: 1px solid var(--hairline);
-			border-radius: var(--radius-pill, 999px);
-			background: var(--panel);
-			color: var(--fg-strong);
+		.pos {
 			font-family: var(--ui);
-			cursor: pointer;
+			font-size: 0.72rem;
+			color: var(--fg-faint);
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.viewer[open],
+		.viewer[open]::backdrop,
+		.stage img,
+		.chip-row.sub,
+		.more-rows {
+			animation: none;
 		}
 
-		button:last-child {
-			margin-left: auto;
+		.card,
+		.card img {
+			transition: none;
 		}
 	}
 </style>
