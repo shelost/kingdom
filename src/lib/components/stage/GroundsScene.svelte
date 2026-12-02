@@ -51,6 +51,7 @@
 		drive,
 		refocus = 0,
 		sort = 'category',
+		only = false,
 		selected = null,
 		inset,
 		onselect,
@@ -78,6 +79,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, and the one brought forward. */
 		sort?: GallerySort;
+		/** Only the one-of-a-kind pieces stand. */
+		only?: boolean;
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -881,6 +884,21 @@
 		if (!b || !gallery || gallery.sort === mode) return;
 		untrack(() => {
 			gallery.arrange(mode);
+			emitBuilt(b, fight);
+			if (selected || !controls) return;
+			const v = b.activeViews.find((x) => x.id === view);
+			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// the common pieces sink under the floor, or come up again
+	$effect(() => {
+		const b = built;
+		const on = only;
+		const gallery = b?.gallery;
+		if (!b || !gallery || gallery.only === on) return;
+		untrack(() => {
+			gallery.setOnly(on);
 			emitBuilt(b, fight);
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);

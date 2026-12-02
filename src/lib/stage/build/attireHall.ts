@@ -7,6 +7,8 @@ import { cloth } from './attireCloth';
 import { lump } from './attireShape';
 import { dressFigure, Y, type Figure, type Outfit } from './attire';
 import { relic } from './crownHall';
+import { clothCap, feltCap, headWrap, hood, peakedHat, tridentHelm, type HatMaker } from './attireHats';
+import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, hornBow, pouch, rabbit, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
 /**
@@ -15,8 +17,10 @@ import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
  * hall (stands, rows, sorting, picking) is `hall.ts`; this file is who stands in it and on what evidence.
  *
  * Nothing worn on a head or carried in a hand is modelled here. Every crown, cap, helmet, sword, bow
- * and halberd is taken by id from the relic hall (`relic()` in `crownHall.ts`), so the two halls show
- * one model, and a change to a relic changes it on everyone who wears it.
+ * and halberd that is a relic is taken by id from the relic hall (`relic()` in `crownHall.ts`), so the
+ * two halls show one model, and a change to a relic changes it on everyone who wears it. Soft hats of
+ * cloth and felt are cut in `attireHats.ts`, and plain things carried (a staff, a fan, a drum) in
+ * `attireProps.ts`: they are dress, not relics.
  */
 
 const WHITE = '#ece7da';
@@ -115,18 +119,6 @@ const quiverAtHip = (): Carry => ({
 		quiver.rotation.set(-0.3, 0, 0.3);
 		quiver.position.set(-0.15, 0.86, -0.2);
 		return quiver;
-	}
-});
-
-/** A hoop held level in both hands before the belt. */
-const inBothHands = (relicId: string): Carry => ({
-	relic: relicId,
-	place: (piece, fig) => {
-		const turn = new THREE.Group();
-		turn.add(piece);
-		turn.rotation.x = 0.5;
-		turn.position.set(0, fig.hands.left.y - 0.02, fig.hands.left.z + 0.13);
-		return turn;
 	}
 });
 
@@ -251,12 +243,14 @@ function pins(m: RelicMats): THREE.Object3D[] {
 /** What a figure wears: an outfit, with its head piece and whatever it carries named by their ids in the relic hall. */
 type Kit = Omit<Outfit, 'head'> & {
 	head?: { relic: string; lift?: number };
+	/** A hat of cloth or felt that is not a relic. */
+	hat?: { make: HatMaker; seat?: 'cap' | 'crown' | 'helm'; lift?: number };
 	carry?: Carry[];
 };
 
 /** A figure for the hall: its maker, whose dress it is, and which relics it shares with the relic hall. */
 function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
-	const { head, carry = [], extras, ...rest } = o;
+	const { head, hat, carry = [], extras, ...rest } = o;
 	const wears = [...new Set([...(head ? [head.relic] : []), ...carry.map((c) => c.relic)])];
 	// fail when the hall is described, not when it is built, if a relic id is wrong
 	const worn = head ? relic(head.relic) : null;
@@ -268,9 +262,13 @@ function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
 			dressFigure(m, {
 				...rest,
 				// a cap or a crown sits on dressed hair; a helmet covers it
-				hair: rest.hair ?? (worn && worn.mount !== 'helm' ? 'bare' : undefined),
+				hair: rest.hair ?? ((worn && worn.mount !== 'helm') || (hat && hat.seat !== 'helm') ? 'bare' : undefined),
 				armsOut: rest.armsOut ?? (carry.some((c) => c.hip) ? 0.1 : undefined),
-				head: worn ? { make: worn.make, seat: worn.mount === 'crown' ? 'crown' : worn.mount === 'helm' ? 'helm' : 'cap', lift: head?.lift, scale: worn.scale } : undefined,
+				head: worn
+					? { make: worn.make, seat: worn.mount === 'crown' ? 'crown' : worn.mount === 'helm' ? 'helm' : 'cap', lift: head?.lift, scale: worn.scale }
+					: hat
+						? { make: hat.make, seat: hat.seat ?? 'cap', lift: hat.lift }
+						: undefined,
 				extras: (mm, f) => [...carry.map((c) => c.place((c.make ?? relic(c.relic).make)(mm), f)), ...(extras ? extras(mm, f) : [])]
 			})
 	};
@@ -1303,8 +1301,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'r. 626–649',
 		size: 'Figure 1.78 m',
 		where: 'The chronicle’s board; Yan Liben’s Emperor Taizong Receiving the Tibetan Envoy (Palace Museum, Beijing)',
-		note: 'A yellow cloak thrown over a round-collared robe of black brocade, a belt of plaques and a black futou with a tall crown. Yellow is the emperor’s: Tang emperors wore an ochre-yellow robe for ordinary audiences, and under Taizong’s son the colour was closed to everyone else. In Yan Liben’s painting of 641 he sits in just such a plain robe and soft cap, with no crown at all. His dress of state stands beside him.',
-		look: ['The round collar of the black robe shows inside the cloak', 'Dim roundels woven black on black', 'A futou stiffened to stand tall'],
+		note: 'The imperial yellow: a round-collared robe of ochre-yellow (赭黃) silk with dim dragon roundels, a black leather belt set with gold plaques, black boots and a black futou stiffened to stand tall. The Old Book of Tang’s treatise on dress says the Sui emperors had worn yellow for ordinary audiences, that the Tang kept it, and that the ochre-yellow came to be the emperor’s alone and was forbidden to officials and commoners. In Yan Liben’s painting of 641 he sits in just such a plain robe and soft cap, with no crown at all, to receive the Tibetan envoy, who stands in this hall too. His dress of state stands beside him.',
+		look: ['Ochre-yellow from collar to hem: no one else in the hall may wear it', 'The round collar (團領) and the plaque belt of a Tang emperor at work', 'A futou stiffened to stand tall'],
 		story: 'Li Shimin, second emperor of Tang. In 645 he leads the army into Liaodong himself, takes ten fortresses and is stopped for three months before Ansi. He turns back in the autumn and tells his heir not to try again.',
 		board: '/ch_taizong.png',
 		...fig({
@@ -1313,9 +1311,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			head: { relic: 'tang-hat' },
 			inner: WHITE,
 			trousers: { color: BLACK, wide: 0.1 },
-			robe: { color: '#1c1a20', figure: { kind: 'brocade', color: '#3d3848' }, hem: 0.1, flare: 0.1, collar: 'round', trim: '#1c1a20', sleeve: 0.2 },
+			robe: { color: '#c99424', figure: { kind: 'brocade', color: '#ddb04a' }, hem: 0.1, flare: 0.1, collar: 'round', trim: '#c99424', sleeve: 0.2 },
 			belt: { kind: 'plaque', color: BLACK },
-			cape: { kind: 'cape', color: '#e2b01e', hem: 0.14 },
 			shoes: { color: BLACK, boot: 0.3 }
 		})
 	},
@@ -1492,8 +1489,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '624–705; consort c. 652–655',
 		size: 'Figure 1.64 m',
 		where: 'Old Book of Tang 45: 鈿釵禮衣 (the dress of flower plaques and pins); the chronicle’s board',
-		note: 'Before she is empress, Wu is zhaoyi, Lady of Bright Deportment, first of the nine consorts of the second rank. The statute gives a palace lady of rank a dress for ordinary audience called the dress of plaques and pins: of any colour, cut like the great pheasant robe but with no pheasants, no pendants and no ribbon, and on the head gold flower plaques by rank, nine for the first, eight for the second. So eight plaques stand in her high-dressed hair, with the pair of side wings and long pins. The colours are the chronicle’s: a red dress tied above the breast and a wide-sleeved robe of blue-green lined in yellow, worn open. How the robe was cut in the 650s is not drawn anywhere; it follows the wide-sleeved robes of the early Tang tomb murals.',
-		look: ['Count the gold flowers in her hair: eight, the second rank', 'No pheasants on the robe: those are the empress’s', 'Red dress, blue-green robe, yellow lining'],
+		note: 'Before she is empress, Wu is zhaoyi, Lady of Bright Deportment, first of the nine consorts of the second rank. The statute gives a palace lady of rank a dress for ordinary audience called the dress of plaques and pins: of any colour, cut like the great pheasant robe but with no pheasants, no pendants and no ribbon, and on the head gold flower plaques by rank, nine for the first, eight for the second. So eight plaques stand in her high-dressed hair, with the pair of side wings and long pins. The colours are the chronicle’s and the board’s: a red under-robe and a red dress tied above the breast, and over them a wide-sleeved coat of deep green lined in yellow, worn open so the red shows all down the front. How the robe was cut in the 650s is not drawn anywhere; it follows the wide-sleeved robes of the early Tang tomb murals.',
+		look: ['Count the gold flowers in her hair: eight, the second rank', 'No pheasants on the robe: those are the empress’s', 'Red within, green over, yellow at the edges: hers alone in the hall'],
 		story: 'She enters Taizong’s palace at thirteen in 637 as a lady of the fifth rank. After his death Gaozong brings her back from the convent, and in 655 he sets aside Empress Wang for her. In 690 she takes the throne herself as emperor of Zhou, the only woman ever to hold it.',
 		board: '/ch_wu_zetian.png',
 		...fig({
@@ -1501,9 +1498,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			height: 1.64,
 			hair: 'high',
 			head: { relic: 'flower-hairpins' },
-			inner: WHITE,
-			skirt: { color: '#d3261e', top: 1.33, hem: 0.03, flare: 0.3, pleats: 16, band: '#c79a3a' },
-			robe: { color: '#8fc0b4', hem: 0.16, flare: 0.14, collar: 'open', trim: '#e3cf6a', trimW: 0.05, sleeve: 0.3 },
+			inner: '#d3261e',
+			skirt: { color: '#d3261e', top: 1.36, hem: 0.03, flare: 0.3, pleats: 16, band: '#c79a3a' },
+			robe: { color: '#1f6b46', damask: true, hem: 0.12, flare: 0.14, collar: 'open', trim: '#e3cf6a', trimW: 0.055, sleeve: 0.3 },
 			shoes: { color: '#d3261e', toe: true }
 		})
 	},
@@ -1711,10 +1708,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '천지왕',
 		status: 'fictional',
 		date: 'The Tamla creation song',
-		size: 'Figure 1.78 m; hoop 19 cm',
+		size: 'Figure 1.78 m; band 19 cm',
 		where: 'The chronicle’s board; Cheonjiwang bonpuri, sung in the Chogamje rite of Jeju',
-		note: 'The king of heaven in the creation song of Jeju, as an old man: white hair in a topknot, a white beard, a cream robe banded in blue, and a red-brown mantle over one shoulder. The song survives only as shamans sing it; it was first written down in the twentieth century. In his hands is the iron hoop from the relic hall, the one he drops on the head of the miser Sumyung Jangja, where it tightens. The dress is the chronicle’s.',
-		look: ['The hoop is iron, not gold, with cock feathers at the temples', 'Blue bands at the collar and the cuffs', 'An old man: the only white topknot in the hall'],
+		note: 'The king of heaven in the creation song of Jeju, as an old man: white hair in a topknot, a white beard, a cream robe banded in blue, and a red-brown mantle over one shoulder. The song survives only as shamans sing it; it was first written down in the twentieth century. On his brow is the iron band from the relic hall, the same hoop he drops on the head of the miser Sumyung Jangja, where it tightens until the man begs. The dress is the chronicle’s.',
+		look: ['An iron band on the brow, not gold, with cock feathers at the temples', 'Blue bands at the collar and the cuffs', 'An old man: the only white topknot in the hall'],
 		story: 'He comes down to punish Sumyung Jangja, stays some nights with the lady Chongmyeong, and leaves her two gourd seeds. Her sons Daebyul and Sobyul climb the vines to heaven to find him, and he gives one the living and one the dead.',
 		board: '/ch_heaven_earth_king.png',
 		...fig({
@@ -1728,14 +1725,14 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#2f5a9a', tails: 2 },
 			cape: { kind: 'cape', color: '#8a3a22', hem: 0.5, wrap: 1.1 },
 			shoes: { color: BLACK, toe: true },
-			carry: [inBothHands('chunji-band')]
+			head: { relic: 'chunji-band' }
 		})
 	},
 	{
 		id: 'daebyul',
 		unique: true,
 		nation: 'myth',
-		category: 'gods',
+		category: 'underworld',
 		mount: 'mannequin',
 		en: 'Daebyul, the Great Star',
 		ko: '대별왕',
@@ -1781,34 +1778,6 @@ const EXHIBITS: ExhibitSpec[] = [
 			robe: { color: '#f3efe6', hem: 0.14, flare: 0.1, collar: 'right', trim: '#f3efe6', trimW: 0.035, sleeve: 0.2, cuff: '#1c1a22' },
 			belt: { kind: 'sash', color: '#2a2630', tails: 2 },
 			shoes: { color: BLACK }
-		})
-	},
-	{
-		id: 'hwanin',
-		unique: true,
-		nation: 'myth',
-		category: 'gods',
-		mount: 'mannequin',
-		en: 'Hwanin',
-		ko: '환인',
-		status: 'fictional',
-		date: 'Before the founding',
-		size: 'Figure 1.74 m',
-		where: 'The chronicle’s board; Samguk Yusa 1, Gojoseon, quoting the Old Record',
-		note: 'The lord of heaven in the Dangun story gets one sentence in the Samguk Yusa: he knew his son’s mind, looked down on Mount Taebaek, saw that it could benefit mankind widely, and gave him three heavenly seals to rule with. The monk Iryeon, writing in the 1280s, glosses his name as Indra. The chronicle makes him an old man in undyed hemp, with short grey hair and nothing in his hands: the plainest figure in the hall, on purpose.',
-		look: ['Hemp, not silk, and no band of any colour', 'Short grey hair: no topknot, no crown'],
-		story: 'He sends Hwanung down with three thousand followers and the lords of wind, rain and cloud.',
-		board: '/ch_hwanin.png',
-		...fig({
-			height: 1.74,
-			hair: 'bare',
-			hairColor: '#a7a39c',
-			beard: 0.05,
-			inner: '#f1ede2',
-			trousers: { color: HEMP, wide: 0.11 },
-			robe: { color: '#ebe4d2', hem: 0.12, flare: 0.1, collar: 'right', trim: '#ebe4d2', trimW: 0.04, sleeve: 0.2, loose: true },
-			belt: { kind: 'sash', color: '#e2dac6' },
-			shoes: { color: '#b89c60' }
 		})
 	},
 	{
@@ -1930,7 +1899,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'yumla',
 		unique: true,
 		nation: 'myth',
-		category: 'gods',
+		category: 'underworld',
 		mount: 'mannequin',
 		en: 'Yumla, king of the dead',
 		ko: '염라대왕',
@@ -1986,7 +1955,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'bari',
 		unique: true,
 		nation: 'myth',
-		category: 'gods',
+		category: 'underworld',
 		mount: 'mannequin',
 		en: 'Princess Bari',
 		ko: '바리공주',
@@ -2016,7 +1985,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'kangrim',
 		unique: true,
 		nation: 'myth',
-		category: 'gods',
+		category: 'underworld',
 		mount: 'mannequin',
 		en: 'Kangrim, the messenger of death',
 		ko: '강림도령 (저승차사)',
@@ -2038,6 +2007,1210 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#c8301e', tails: 2 },
 			shoes: { color: BLACK }
 		})
+	},
+	/* -------------------------------------------------- Buyeo */
+	{
+		id: 'geumwa',
+		unique: true,
+		nation: 'buyeo',
+		category: 'royal',
+		mount: 'mannequin',
+		en: 'King Gumwa of Eastern Buyeo',
+		ko: '동부여 금와왕',
+		status: 'fictional',
+		date: 'Legend; 1st century BC',
+		size: 'Figure 1.76 m; crown 26 cm',
+		where: 'The chronicle’s board; Records of the Three Kingdoms 30 (Buyeo); Samguk Sagi 13',
+		note: 'The record gives Buyeo two wardrobes. At home they prized white: white hemp robes with big sleeves, trousers and leather shoes. Abroad they wore silk, embroidery, brocade and wool, the great men added furs of fox, wildcat and black sable, and they decked their caps with gold and silver. Gumwa stands in the second: red brocade woven with gold, a sable laid over the shoulders, and a gold crown. No Buyeo crown survives. The crown is the relic hall’s Goguryeo one, the nearest thing the ground has given back from the kingdom Jumong carried out of Buyeo.',
+		look: ['Sable on the shoulders: what Buyeo’s great men wore abroad', 'Red brocade and gold, against the white of the Buyeo commoner beside him', 'The crown is Goguryeo’s: the son’s kingdom crowns the father’s'],
+		story: 'Found as a child under a rock that wept, gold and shaped like a frog, by old King Haeburu, who had prayed for a son. As king he takes in Yuhwa, the river lord’s daughter, and raises her egg-born son Jumong in his own house with his seven sons.',
+		board: '/ch_geumwa.png',
+		...fig({
+			height: 1.76,
+			beard: 0.05,
+			head: { relic: 'goguryeo' },
+			inner: '#e3bd4a',
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#9e1f1c', figure: { kind: 'brocade', color: '#d9aa3a' }, hem: 0.08, flare: 0.14, collar: 'right', trim: '#c79a3a', trimW: 0.05, sleeve: 0.26 },
+			belt: { kind: 'gold', color: '#d9aa3a' },
+			cape: { kind: 'fur', color: '#2e231c' },
+			shoes: { color: BLACK, toe: true }
+		})
+	},
+	{
+		id: 'daeso',
+		unique: true,
+		nation: 'buyeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Deso, crown prince of Buyeo',
+		ko: '대소',
+		status: 'fictional',
+		date: 'd. AD 22',
+		size: 'Figure 1.80 m',
+		where: 'The chronicle’s board; Samguk Sagi 13–14 (Daeso, king of Eastern Buyeo)',
+		note: 'A hunter’s coat of Buyeo blue to the knee, a blue band tied round the brow, dark trousers in boots, a crimson sash and a ring-pommel sword at the hip. The record knows him: Daeso, Gumwa’s eldest, who wanted the foundling Jumong killed, later sent Goguryeo a red crow with one head and two bodies, and died in the mud of a battle against Goguryeo in AD 22. His dress is the chronicle’s. The ring-pommel sword is the relic hall’s; iron swords with a ring at the pommel were already the Han army’s and Buyeo’s.',
+		look: ['Blue from brow band to knee', 'The sword at the hip: the only armed man of his house in the hall', 'Boots, not shoes: a man who rides'],
+		story: 'Eldest of seven brothers, he teaches the foundling to hold a bow and then cannot forgive him for being better at it. He counts the yard as if it were already his.',
+		board: '/ch_daeso.png',
+		...fig({
+			height: 1.8,
+			hair: 'topknot',
+			headband: '#2f5a9a',
+			inner: WHITE,
+			trousers: { color: CHARCOAL, wide: 0.09 },
+			robe: { color: '#2f5a9a', hem: 0.46, flare: 0.1, collar: 'right', trim: '#1f3a6a', trimW: 0.04, sleeve: 0.075 },
+			belt: { kind: 'sash', color: CRIMSON, tails: 2 },
+			shoes: { color: BLACK, boot: 0.34 },
+			carry: [atHip('hwandudaedo')]
+		})
+	},
+	{
+		id: 'galsa',
+		unique: true,
+		nation: 'buyeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Galsa, the second son',
+		ko: '갈사왕',
+		status: 'fictional',
+		date: 'fl. AD 22',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Samguk Sagi 14 (King Daemusin, year 5)',
+		note: 'Green from head to knee: a green hood under a green band, a short green coat, and a leather belt. The record has one line for him: after Daeso died in AD 22, a younger brother of his went off with a hundred followers to the Amnok, found a man hunting deer, and made himself king of Galsa there. The green is the chronicle’s, and so is his hood, cut for the road east.',
+		look: ['Green hood, green band, green coat: the colour is the man', 'Stand him between his brothers: Deso in blue, Galsa in green'],
+		story: 'The second son, who wants all three of them at one table and will not take a side. When the table breaks he takes a smaller roof to the east and puts his own name on it.',
+		board: '/ch_galsa.png',
+		...fig({
+			height: 1.76,
+			hat: { make: hood('#3f6e44', { drop: 0.24, edge: '#24452a', open: 0.85 }) },
+			inner: '#cfc7a6',
+			trousers: { color: '#4a4436', wide: 0.09 },
+			robe: { color: '#4a8050', hem: 0.44, flare: 0.1, collar: 'right', trim: '#24452a', trimW: 0.04, sleeve: 0.085 },
+			belt: { kind: 'leather', color: '#4a3424' },
+			shoes: { color: '#4a3424', boot: 0.3 }
+		})
+	},
+	{
+		id: 'buyeojashin',
+		unique: true,
+		nation: 'buyeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Buyeo Jashin, keeper of the seals',
+		ko: '부여자신',
+		status: 'fictional',
+		date: '1st century BC',
+		size: 'Figure 1.72 m',
+		where: 'The chronicle’s board',
+		note: 'A clerk who files heaven: a red robe over sleeves of black, a red sash tied in a long knot, his hair in a plain topknot. On the board the black sleeves carry orange flame roundels; the hall shows them plain. He is the chronicle’s invention, and so is his office. What is recorded is that Buyeo named its great officers for animals (the horse, ox, pig and dog clans) and that it read the will of heaven in the hooves of a slaughtered ox.',
+		look: ['Red over black: the only black sleeves in the Buyeo row', 'A sash knotted long at the front'],
+		board: '/ch_buyeo_jashin.png',
+		...fig({
+			height: 1.72,
+			hair: 'topknot',
+			inner: '#17151a',
+			trousers: { color: '#17151a', wide: 0.1 },
+			robe: { color: '#b3261e', hem: 0.12, flare: 0.1, collar: 'right', trim: '#7a1612', trimW: 0.04, sleeve: 0.16, sleeveBands: ['#17151a'] },
+			belt: { kind: 'sash', color: '#c8301e', tails: 2 },
+			shoes: { color: BLACK },
+			extras: (m, f) => tassels(m, f, ['#c8301e', '#d9aa3a'])
+		})
+	},
+	{
+		id: 'ladyye',
+		unique: true,
+		nation: 'buyeo',
+		category: 'women',
+		mount: 'mannequin',
+		en: 'Lady Ye, Jumong’s first wife',
+		ko: '예씨부인',
+		status: 'fictional',
+		date: '1st century BC',
+		size: 'Figure 1.60 m',
+		where: 'The chronicle’s board; Samguk Sagi 13 (King Yuri, year 1)',
+		note: 'A blue jacket edged in gold, sleeves of yellow, a red skirt and a red sash, two braids and a gold ornament in the hair, a gold medallion at the breast. The record gives her only a surname and a deed: the woman of the Ye clan whom Jumong married in Buyeo and left behind pregnant; she raised Yuri, who found the half-sword his father had hidden under a pine post and came south with it to be heir. Her dress is the chronicle’s, in Buyeo’s abroad colours rather than its white.',
+		look: ['Yellow sleeves out of a blue jacket', 'A gold medallion at the breast: the clan’s', 'Two braids, not a married woman’s knot: the chronicle keeps her as he left her'],
+		story: 'She stays. Jumong runs south with three friends, and she stays in the house of the men who wanted him dead, and raises his son there until the boy finds the half-sword.',
+		board: '/ch_lady_ye.png',
+		...fig({
+			woman: true,
+			height: 1.6,
+			hair: 'braid',
+			ribbon: '#b3261e',
+			inner: WHITE,
+			skirt: { color: '#a8261e', hem: 0.03, flare: 0.26, pleats: 20, band: '#2f5fa0' },
+			robe: { color: '#2f5fa0', hem: 0.86, flare: 0.04, collar: 'right', trim: '#c79a3a', trimW: 0.04, sleeve: 0.08, sleeveBands: ['#e0b53a'] },
+			belt: { kind: 'sash', color: '#b3261e', tails: 2 },
+			shoes: { color: '#a8261e', toe: true },
+			extras: (m, f) => {
+				const at = f.surface(1.3);
+				return [...pins(m), lump(m.gold, 0.03, 0.03, 0.008, 0, 1.3, (at.cz ?? 0) + at.rz + 0.012), lump(m.garnet, 0.012, 0.012, 0.006, 0, 1.3, (at.cz ?? 0) + at.rz + 0.02)];
+			}
+		})
+	},
+
+	/* -------------------------------------------------- Tamla */
+	{
+		id: 'go-eulna',
+		unique: true,
+		nation: 'tamla',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Go Ulna, first king of Tamla',
+		ko: '고을나',
+		status: 'fictional',
+		date: 'Legend',
+		size: 'Figure 1.80 m',
+		where: 'The chronicle’s board; Goryeosa, Treatise on Geography (Tamla county), quoting the Old Record',
+		note: 'Orange over white, a red sash and a horn bow: the three divine men of Tamla are told apart by colour, and his is the orange. The legend is in the Goryeosa: three men rose out of the ground at Moheunghyeol below Mount Halla, Yang, Go and Bu, and lived by hunting, dressed in hides and eating meat, until a wooden box washed ashore with three princesses, calves, foals and the five grains. They drew lots for wives and shot arrows to divide the land. The orange is the chronicle’s; the hides of the legend are under it.',
+		look: ['Orange: Go', 'A bow of horn in the left hand, for the arrows that divided the island', 'White shows at the collar and the cuffs'],
+		story: 'The first of the three to climb out of the hole in the earth. He shoots first, takes the first lot, and is remembered as the eldest line, the one the island’s later kings claim.',
+		board: '/ch_go_eulna.png',
+		...fig({
+			height: 1.8,
+			hair: 'topknot',
+			beard: 0.03,
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.1, tie: '#6a4a2e' },
+			robe: { color: '#de7a2a', hem: 0.24, flare: 0.1, collar: 'right', trim: '#f0e9d8', trimW: 0.035, sleeve: 0.1, cuff: '#f0e9d8' },
+			belt: { kind: 'sash', color: '#b3261e', tails: 2 },
+			shoes: { color: '#6a4a2e', boot: 0.26 },
+			extras: hornBow()
+		})
+	},
+	{
+		id: 'yang-eulna',
+		unique: true,
+		nation: 'tamla',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Prince Yang of Tamla',
+		ko: '양을나',
+		status: 'fictional',
+		date: 'Legend',
+		size: 'Figure 1.80 m',
+		where: 'The chronicle’s board; Goryeosa, Treatise on Geography (Tamla county)',
+		note: 'Yellow, with sleeves of white, a red sash, a sword at the hip and a bow in hand. Yang is the first of the three named in the Goryeosa’s telling (良乙那, later written 梁), and his line held the island’s offices for a thousand years. The colours are the chronicle’s, chosen so that the three brothers can be named across a field: orange, yellow, red.',
+		look: ['Yellow: Yang', 'White sleeves out of a yellow coat', 'The only one of the three with a sword as well as a bow'],
+		story: 'The steady one of the three. He shoots, draws his lot, takes his princess, and builds a house that lasts.',
+		board: '/ch_yang_eulna.png',
+		...fig({
+			height: 1.8,
+			hair: 'topknot',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.1, tie: '#2b2a30' },
+			robe: { color: '#d9b23a', hem: 0.24, flare: 0.1, collar: 'right', trim: '#b38a24', trimW: 0.035, sleeve: 0.1, sleeveBands: ['#efe9da'] },
+			belt: { kind: 'sash', color: '#b3261e', tails: 2 },
+			shoes: { color: '#2b2a30', boot: 0.3 },
+			carry: [atHip('hwandudaedo')],
+			extras: hornBow('#5a3a24')
+		})
+	},
+	{
+		id: 'bu-eulna',
+		unique: true,
+		nation: 'tamla',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Prince Bu of Tamla',
+		ko: '부을나',
+		status: 'fictional',
+		date: 'Legend',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Goryeosa, Treatise on Geography (Tamla county)',
+		note: 'Red, with sleeves of white and a bow: the third of the divine men of Moheunghyeol. The three holes in the ground they rose from are still shown at Samseonghyeol in Jeju City, where the three clans hold a rite every spring and autumn. The red is the chronicle’s.',
+		look: ['Red: Bu', 'Stand the three together and they read as one flag: orange, yellow, red'],
+		story: 'The youngest of the three, who draws the last lot and takes the land his arrow finds.',
+		board: '/ch_bu_eulna.png',
+		...fig({
+			height: 1.78,
+			hair: 'topknot',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.1, tie: '#6a4a2e' },
+			robe: { color: '#b8321e', hem: 0.24, flare: 0.1, collar: 'right', trim: '#7a1e14', trimW: 0.035, sleeve: 0.1, sleeveBands: ['#efe9da'] },
+			belt: { kind: 'sash', color: '#2b2a30', tails: 2 },
+			shoes: { color: '#6a4a2e', boot: 0.26 },
+			extras: hornBow('#8a4a2a')
+		})
+	},
+	{
+		id: 'yuridora',
+		unique: true,
+		nation: 'tamla',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Yuri Dora of Tamla',
+		ko: '유리도라',
+		status: 'fictional',
+		date: '7th century',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Samguk Sagi 6 (King Munmu, year 2: the lord of Tamla submits, 662)',
+		note: 'A big man in an orange coat over white, wide white sleeves, a white sash, his hair in a topknot and a short beard: the island’s colour carried into the courts of the peninsula. Tamla was its own small kingdom through the wars. The record says it sent tribute to Baekje, and that in 662, after Baekje fell, its lord came to Silla and submitted. The man and his coat are the chronicle’s.',
+		look: ['Orange over white: Tamla’s colour, as the three founders wear it', 'A white sash where a mainland noble wears leather'],
+		board: '/ch_yuri_dora.png',
+		...fig({
+			height: 1.76,
+			hair: 'topknot',
+			beard: 0.04,
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#e0822e', hem: 0.12, flare: 0.12, collar: 'right', trim: '#f3efe6', trimW: 0.05, sleeve: 0.2, sleeveBands: ['#f3efe6'] },
+			belt: { kind: 'sash', color: '#f3efe6', tails: 2 },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'tamla-shaman',
+		unique: true,
+		nation: 'tamla',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'The Shaman of Tamla',
+		ko: '탐라 무당 (심방)',
+		status: 'fictional',
+		date: '7th century',
+		size: 'Figure 1.62 m; hat 48 cm across',
+		where: 'The chronicle’s board; the dress of the Jeju simbang in the great rite (큰굿)',
+		note: 'A wide black hat, a black robe with sleeves banded orange and blue, a blue sash, and a drum at the hip. A Jeju shaman (simbang) still serves the great rite in a black hat and an official’s robe (관디), the gods’ messenger dressed as the king’s, and the drum keeps time for the songs. The hat is the same model as Bari’s, the first shaman’s, from the relic hall. The woman is the chronicle’s: the island shaman King Uija keeps at Sabi for his entertainment, who believes every sign she reads.',
+		look: ['The wide black hat: from far off, a shaman', 'Orange and blue bands down black sleeves', 'The drum at her hip'],
+		story: 'She reads turtle shells and piled omens as if the sky were answering, and the king who keeps her believes none of it. The queen asks in earnest.',
+		board: '/ch_shaman.png',
+		...fig({
+			woman: true,
+			height: 1.62,
+			head: { relic: 'bari-gat' },
+			pose: 'rest',
+			inner: WHITE,
+			skirt: { color: '#1c1a20', hem: 0.03, flare: 0.3, pleats: 18 },
+			robe: { color: '#1c1a20', hem: 0.3, flare: 0.12, collar: 'right', trim: '#e0702a', trimW: 0.04, sleeve: 0.13, sleeveBands: ['#1c1a20', '#e0702a', '#1c1a20', '#2a5fb0', '#1c1a20', '#e0702a'] },
+			belt: { kind: 'sash', color: '#2a5fb0', tails: 2 },
+			shoes: { color: '#efe7d2', toe: true },
+			extras: drum
+		})
+	},
+	{
+		id: 'juho',
+		nation: 'tamla',
+		category: 'daily',
+		mount: 'mannequin',
+		en: 'Man of Juho, the island in the western sea',
+		ko: '주호 사람',
+		status: 'recorded',
+		date: '3rd century',
+		size: 'Figure 1.60 m',
+		where: 'Records of the Three Kingdoms 30, Han (州胡)',
+		note: 'The oldest description of the people of a great island off the western sea of Mahan, usually read as Jeju: they are rather short, speak a language unlike the Han, shave their heads like the Xianbei, and dress only in leather; they keep cattle and pigs, and come over by boat to trade. Their clothes, it says, have a top and no bottom, so that they look almost naked. The hall gives him a leather coat to the knee and leaves the legs bare, which is as far as the record goes. The identification with Jeju is the usual one but is not certain.',
+		look: ['Leather, not cloth', 'A shaved head', 'No trousers: the record’s “a top and no bottom”'],
+		...fig({
+			height: 1.6,
+			hair: 'none',
+			inner: '#8a6a48',
+			robe: { color: '#7a5636', hem: 0.5, flare: 0.08, collar: 'right', trim: '#5a3e26', trimW: 0.03, sleeve: 0.065 },
+			belt: { kind: 'leather', color: '#3a2a1c' },
+			shoes: { color: '#6a4a2e' }
+		})
+	},
+	{
+		id: 'garot',
+		nation: 'tamla',
+		category: 'daily',
+		mount: 'mannequin',
+		en: 'Island woman in persimmon-dyed garot',
+		ko: '갈옷 입은 제주 여인',
+		status: 'recorded',
+		date: 'Later tradition; shown for its colour',
+		size: 'Figure 1.56 m',
+		where: 'Jeju Folk Village Museum; the Jeju garot (갈옷) tradition',
+		note: 'Garot is cotton or hemp soaked in the juice of green persimmons and dried in the sun until it turns the red-brown of the island’s soil. It sheds water and sweat, does not show dirt, and stiffens so it stands off the skin: the work dress of Jeju farmers and divers. The tradition is recorded only from the Joseon period, a thousand years after the wars. The hall stands it here because nothing else says Tamla from so far off: a short jacket and trousers of persimmon brown, a white cloth tied over the hair, and a basket on the arm.',
+		look: ['Persimmon brown from shoulder to ankle', 'A white kerchief over the hair', 'Trousers, for work, not a skirt'],
+		...fig({
+			woman: true,
+			height: 1.56,
+			pose: 'rest',
+			hat: { make: hood('#efe9da', { drop: 0.05, open: 0.95 }) },
+			inner: '#efe9da',
+			trousers: { color: '#9a5428', wide: 0.1, tie: '#6a3a1c' },
+			robe: { color: '#a65c2c', hem: 0.9, flare: 0.04, collar: 'right', trim: '#8a4a22', trimW: 0.03, sleeve: 0.06 },
+			belt: { kind: 'sash', color: '#8a4a22', y: 1.0 },
+			shoes: { color: '#6a4a2e' },
+			extras: basket
+		})
+	},
+
+	/* -------------------------------------------------- monks and shamans */
+	{
+		id: 'wonhyo',
+		unique: true,
+		nation: 'silla',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'Wonhyo',
+		ko: '원효',
+		status: 'fictional',
+		date: '617–686',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Samguk Yusa 4 (元曉不羈, Wonhyo unbound); Samguk Sagi 46',
+		note: 'A white robe with wide sleeves, a red kasaya over the left shoulder fastened with a ring, a shaven head, a knotted staff and a book of sutras. The kasaya is the monk’s outer robe, pieced from strips like paddy fields, worn over the left shoulder and under the right arm. What colour Silla’s monks wore is not recorded; red over a pale robe is the colour of the board and of the Korean order today. The man is recorded: he set out for Tang with Uisang, woke in a tomb, understood that the mind makes all things, and turned home.',
+		look: ['Red across white: the kasaya over the left shoulder', 'A staff as tall as he is, a book in the other hand', 'A shaven head'],
+		story: 'He fathers Seol Chong on a princess, puts off his robe, calls himself the Layman of Small Lineage, and goes among villages with a gourd, singing and dancing the teaching to people who cannot read.',
+		board: '/ch_wonhyo.png',
+		...fig({
+			height: 1.74,
+			hair: 'none',
+			pose: 'rest',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#efebe2', hem: 0.07, flare: 0.14, collar: 'right', trim: '#e2dccf', trimW: 0.04, sleeve: 0.22, loose: true },
+			kasaya: { color: '#b3261e' },
+			shoes: { color: '#b89c60' },
+			extras: (m, f) => [...staff(m, f), ...book(m, f)]
+		})
+	},
+	{
+		id: 'uisang',
+		unique: true,
+		nation: 'silla',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'Uisang',
+		ko: '의상',
+		status: 'fictional',
+		date: '625–702',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Samguk Yusa 4 (義湘傳敎); Song Gaoseng zhuan 4',
+		note: 'A white robe and a kasaya of deep blue, hands joined: the scholar where Wonhyo is the wanderer. Uisang went on to Tang without his friend, studied the Flower Garland teaching under Zhiyan at Zhongnan Mountain, came home in 670 (the record says to warn Silla that Tang was about to attack it) and founded Buseoksa in 676. The blue is the chronicle’s, to set him beside Wonhyo’s red.',
+		look: ['Blue across white: Wonhyo’s red, turned cold', 'Hands joined: no staff, no road'],
+		story: 'A Tang girl, Seonmyo, falls in love with him and, when he sails, throws herself into the sea and becomes a dragon to guard his ship.',
+		board: '/ch_uisang.png',
+		...fig({
+			height: 1.74,
+			hair: 'none',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#efebe2', hem: 0.07, flare: 0.14, collar: 'right', trim: '#e2dccf', trimW: 0.04, sleeve: 0.22, loose: true },
+			kasaya: { color: '#2a4f8a' },
+			shoes: { color: '#b89c60' }
+		})
+	},
+	{
+		id: 'jinheung-monk',
+		unique: true,
+		nation: 'silla',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'King Jinheung as the monk Beopun',
+		ko: '법운 (승려가 된 진흥왕)',
+		status: 'recorded',
+		date: '576',
+		size: 'Figure 1.72 m',
+		where: 'Samguk Sagi 4 (King Jinheung, year 37); the chronicle’s board',
+		note: 'The king who built Silla, in the robe he died in. The record: he came to the throne as a child and gave his whole heart to the Buddha; at the end of his life he shaved his head, put on a monk’s robe and called himself Beopun, Dharma Cloud, and his queen became a nun. A white robe, a blue kasaya with its ring, and a long string of beads. The colours are the board’s.',
+		look: ['A king with no crown: the shaven head is the point', 'Beads hanging to the belt'],
+		story: 'Twenty-fourth sovereign of Silla, who took the Han River, set up the hwarang and raised his stones on the borders. He leaves the throne before he leaves the world.',
+		board: '/ch_jinheung_monk.png',
+		...fig({
+			height: 1.72,
+			hair: 'none',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#f1ede4', hem: 0.07, flare: 0.14, collar: 'right', trim: '#e2dccf', trimW: 0.04, sleeve: 0.22, loose: true },
+			kasaya: { color: '#2f4f8a' },
+			shoes: { color: '#b89c60' },
+			extras: beads
+		})
+	},
+	{
+		id: 'dochim',
+		unique: true,
+		nation: 'baekje',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'Dochim, the monk who raised Baekje again',
+		ko: '도침',
+		status: 'fictional',
+		date: 'd. 661',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Samguk Sagi 28 (Uija) and Old Book of Tang 199 (Baekje)',
+		note: 'An ochre robe, an orange-red kasaya and a long string of beads, on a big man with a shaven head: a monk who led an army. The record: after Sabi fell in 660, the monk Dochim and the general Boksin held Juryu fortress for the restoration, called themselves generals, brought Prince Pung back from Yamato, and besieged the Tang garrison; in 661 Boksin killed him and took his men. The colours are the board’s.',
+		look: ['Ochre and orange: Baekje’s own colour in a monk’s cut', 'Beads in the hand that should hold a sword'],
+		board: '/ch_dochim.png',
+		...fig({
+			height: 1.78,
+			hair: 'none',
+			pose: 'rest',
+			inner: WHITE,
+			trousers: { color: '#c9a56a', wide: 0.11 },
+			robe: { color: '#c99a42', hem: 0.07, flare: 0.14, collar: 'right', trim: '#a57a2a', trimW: 0.04, sleeve: 0.2, loose: true },
+			kasaya: { color: '#c8502a' },
+			shoes: { color: '#6a4a2e' },
+			extras: beads
+		})
+	},
+	{
+		id: 'gukmu',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'faith',
+		mount: 'mannequin',
+		en: 'The Gukmu, state shaman of Goguryeo',
+		ko: '국무',
+		status: 'fictional',
+		date: '7th century',
+		size: 'Figure 1.64 m',
+		where: 'The chronicle’s board; Samguk Sagi 13–14 (the shamans 師巫 of Yuri and Daemusin); Book of Zhou 49 (Goguryeo’s shrines)',
+		note: 'White from head to foot, a white veil over the hair, sashes of red and blue, a painted fan in one hand and a bunch of bells in the other. Goguryeo’s record has shamans in it from the start: a shaman who tells Yuri why he is ill, shrines to the mother of Jumong and to the founder kept by the state. The title gukmu, the crown’s own shaman, is a Joseon word; the chronicle gives it to her. The fan and the bells are the tools of Korean shamans to this day.',
+		look: ['A white veil: the only covered head among the women', 'Fan in one hand, bells in the other', 'Red and blue streamers: the colours of the rite'],
+		story: 'One office for the whole crown. She keeps Jumong’s cavern and the knife Bari left to the trade, and she is not the monks’ hall.',
+		board: '/ch_gukmu.png',
+		...fig({
+			woman: true,
+			height: 1.64,
+			pose: 'rest',
+			hat: { make: hood('#f3efe6', { drop: 0.32, open: 0.72 }) },
+			inner: WHITE,
+			skirt: { color: '#f3efe6', hem: 0.03, flare: 0.32, pleats: 20 },
+			robe: { color: '#f3efe6', hem: 0.5, flare: 0.12, collar: 'right', trim: '#e5ded0', trimW: 0.04, sleeve: 0.2 },
+			belt: { kind: 'sash', color: '#c8281e', tails: 2 },
+			shoes: { color: '#efe7d2', toe: true },
+			extras: (m, f) => [...fanAndBells(m, f), ...tassels(m, f, ['#2a5fb0', '#c8281e'])]
+		})
+	},
+
+	/* -------------------------------------------------- envoys */
+	{
+		id: 'silla-envoy',
+		nation: 'silla',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'Silla envoy of the Tang scroll',
+		ko: '왕회도의 신라 사신',
+		status: 'recorded',
+		date: 'Painted 7th century; copy',
+		size: 'Figure 1.70 m',
+		where: 'Wanghoedo 王會圖 (Envoys at the Tang Court), attributed to Yan Liben; National Palace Museum, Taipei',
+		note: 'The scroll of envoys at the Tang court sets the three Korean kingdoms side by side, and each is dressed differently. The Silla man wears his hair long and loose down the back under a small black cap, a long cream-yellow robe crossed at the breast and edged in blue-green, and wide white trousers banded at the hem. The scroll is a later copy and its painter is an attribution, but it is the nearest thing to a portrait of a Silla diplomat that exists. (There is no Sui scroll of envoys; the Tang one and the Liang one are the two that show the peninsula.)',
+		look: ['Long loose hair: only Silla’s envoy wears it so', 'Cream robe, blue-green bands', 'Wide white trousers'],
+		board: '/research/abroad-wanghoedo-three-envoys.jpg',
+		...fig({
+			height: 1.7,
+			hair: 'loose',
+			hat: { make: clothCap('#1c1a1e', false) },
+			inner: WHITE,
+			trousers: { color: '#f1ede2', wide: 0.13, tie: '#3f8f7a' },
+			robe: { color: '#e6d6a4', hem: 0.3, flare: 0.1, collar: 'right', trim: '#3f8f7a', trimW: 0.05, sleeve: 0.13, cuff: '#3f8f7a' },
+			belt: { kind: 'sash', color: '#3f8f7a' },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'baekje-envoy',
+		nation: 'baekje',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'Baekje envoy of the scrolls',
+		ko: '왕회도·양직공도의 백제 사신',
+		status: 'recorded',
+		date: 'Liang scroll c. 526–539; Tang scroll 7th century',
+		size: 'Figure 1.72 m',
+		where: 'Liang Zhigongtu 梁職貢圖 (Song copy, National Museum of China); Wanghoedo 王會圖 (National Palace Museum, Taipei)',
+		note: 'Both scrolls show him the same way, a century apart: a black cap tied under the chin, a long robe of green with red bands at the collar, cuffs and hem, red-and-white trousers and black shoes. The Liang scroll’s text beside him describes Baekje’s customs and its twenty-two dependent lands. Green with red is Baekje’s envoy as surely as cream with blue-green is Silla’s.',
+		look: ['Green with red bands: the Baekje envoy', 'A black cap, not a gold one: a diplomat, not a king'],
+		board: '/research/abroad-liang-baekje-envoy.jpg',
+		...fig({
+			height: 1.72,
+			hair: 'topknot',
+			hat: { make: clothCap('#17151a') },
+			inner: WHITE,
+			trousers: { color: '#efe9da', wide: 0.12, tie: CRIMSON },
+			robe: { color: '#4f8a52', hem: 0.26, flare: 0.1, collar: 'right', trim: '#b3261e', trimW: 0.055, sleeve: 0.14, cuff: '#b3261e' },
+			belt: { kind: 'sash', color: '#b3261e' },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'goguryeo-envoy',
+		nation: 'goguryeo',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'Goguryeo envoy of the scrolls',
+		ko: '왕회도의 고구려 사신',
+		status: 'recorded',
+		date: 'Painted 7th century; copy',
+		size: 'Figure 1.74 m',
+		where: 'Wanghoedo 王會圖 (National Palace Museum, Taipei); Liang Zhigongtu (Song copy)',
+		note: 'A tall cap with two feathers standing from it, a red robe figured with flowers and banded in black, a green lower garment banded in black, and a white beard. The feathered cap (鳥羽冠) is Goguryeo’s mark in every foreign picture of the kingdom, from the Tang scroll to the murals of Samarkand. The cap here is the relic hall’s, the same model.',
+		look: ['Two feathers on the cap: Goguryeo from across a room', 'Red over green, banded in black'],
+		board: '/research/abroad-wanghoedo-envoys.jpg',
+		...fig({
+			height: 1.74,
+			beard: 0.08,
+			hairColor: '#d6d2ca',
+			head: { relic: 'jougwan-plume' },
+			inner: WHITE,
+			trousers: { color: '#3f7a4a', wide: 0.12, tie: BLACK },
+			robe: { color: '#a81b22', figure: { kind: 'brocade', color: '#d9aa3a' }, hem: 0.36, flare: 0.1, collar: 'right', trim: BLACK, trimW: 0.05, sleeve: 0.14 },
+			belt: { kind: 'sash', color: BLACK },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'afrasiyab-envoy',
+		nation: 'goguryeo',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'Envoy in the Samarkand mural',
+		ko: '아프라시압 벽화의 고구려 사신',
+		status: 'recorded',
+		date: 'c. 660',
+		size: 'Figure 1.74 m',
+		where: 'Afrasiyab mural, Hall of the Ambassadors, Samarkand (Afrasiyab Museum)',
+		note: 'At the right edge of the mural painted for King Varkhuman of Samarkand around 660 stand two men in ochre coats with their hands in their sleeves, feathered caps on their heads and ring-pommel swords at their belts. They are usually read as envoys of Goguryeo, come four thousand kilometres across the steppe while Tang pressed on their kingdom; some read them as Silla’s. The cap and sword are the relic hall’s.',
+		look: ['Ochre coat, feathered cap, ring sword: the same three marks four thousand kilometres from home', 'Hands hidden in the sleeves, as the mural paints them'],
+		board: '/research/abroad-afrasiyab-envoys.jpg',
+		...fig({
+			height: 1.74,
+			head: { relic: 'jougwan-plume' },
+			inner: WHITE,
+			trousers: { color: '#b98a3a', wide: 0.1 },
+			robe: { color: '#c99a42', hem: 0.36, flare: 0.08, collar: 'right', trim: '#8a5a22', trimW: 0.04, sleeve: 0.12 },
+			belt: { kind: 'leather', color: '#3a2a1c' },
+			shoes: { color: BLACK, boot: 0.3 },
+			carry: [atHip('hwandudaedo')]
+		})
+	},
+	{
+		id: 'wa-envoy',
+		nation: 'yamato',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'Wa envoy of the scrolls',
+		ko: '양직공도의 왜 사신',
+		status: 'recorded',
+		date: 'Liang scroll c. 526–539',
+		size: 'Figure 1.62 m',
+		where: 'Liang Zhigongtu 梁職貢圖 (Song copy, National Museum of China); Records of the Three Kingdoms 30 (Wa)',
+		note: 'Barefoot, a cloth wound round the head, a length of cloth wrapped round the body and tied, and the legs bound. The painter followed the text: the Records of the Three Kingdoms say the men of Wa go with their hair knotted and bare, tie cotton round their heads, and wear widths of cloth tied together with almost no sewing. Set him beside the Baekje envoy of the same scroll to see how far the two courts stood apart in the 520s.',
+		look: ['Bare feet: the only ones in the hall', 'Cloth wound round the head, not a cap', 'A red sash on undyed cloth'],
+		board: '/research/abroad-liang-wa-envoy.jpg',
+		...fig({
+			height: 1.62,
+			hair: 'bare',
+			hat: { make: headWrap('#e9e2d0') },
+			inner: '#d9cfb8',
+			trousers: { color: '#cfc4aa', wide: 0.075, tie: '#5a4a3a' },
+			robe: { color: '#d8ccb0', hem: 0.6, flare: 0.08, collar: 'right', trim: '#c2b590', trimW: 0.03, sleeve: 0.075 },
+			belt: { kind: 'sash', color: CRIMSON, tails: 2 },
+			shoes: { color: '#d9d1c1' }
+		})
+	},
+	{
+		id: 'tibetan-envoy',
+		unique: true,
+		nation: 'abroad',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'The Tibetan envoy',
+		ko: '토번 사신',
+		status: 'fictional',
+		date: '648',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Yan Liben, Emperor Taizong Receiving the Tibetan Envoy (步輦圖; Palace Museum, Beijing)',
+		note: 'A cream robe with broad lapels and cuffs of blue woven with red, a belt with a pouch, boots, short hair. Yan Liben painted the Tibetan minister Gar Tongtsen before Taizong in 641, when he came to fetch Princess Wencheng for the Tsenpo Songtsen Gampo, in a robe patterned all over with roundels. The chronicle’s envoy is another man, seven years later, and his wide figured lapels are the board’s. Tibet had just been gathered into one realm, which is what he talks about.',
+		look: ['Broad blue lapels on cream: from far off, not a Tang cut', 'A pouch at the belt, boots for the plateau'],
+		story: 'In Chang’an in 648 he tells Chunchu, in flat sentences like a weather report, how the Tsenpo united the plateau: first the water, then the herd, then the spears.',
+		board: '/ch_tibetan.png',
+		...fig({
+			height: 1.76,
+			hair: 'bare',
+			inner: '#b3261e',
+			trousers: { color: '#d9cfb8', wide: 0.1 },
+			robe: { color: '#ece4cf', hem: 0.16, flare: 0.12, collar: 'right', trim: '#2a4f8a', trimW: 0.09, fret: '#c8402a', sleeve: 0.16, cuff: '#2a4f8a' },
+			belt: { kind: 'leather', color: '#4a3424' },
+			shoes: { color: '#3a2a20', boot: 0.34 },
+			extras: pouch
+		})
+	},
+	{
+		id: 'persian-envoy',
+		unique: true,
+		nation: 'abroad',
+		category: 'envoys',
+		mount: 'mannequin',
+		en: 'The Persian envoy',
+		ko: '파사 사신',
+		status: 'fictional',
+		date: '648',
+		size: 'Figure 1.76 m; cap 22 cm',
+		where: 'The chronicle’s board; Sasanian court dress after the reliefs of Taq-e Bostan and the silver plates of the 6th–7th centuries',
+		note: 'A tall rounded cap of olive felt dotted with gold, long hair and a full beard, a yellow coat open over a purple robe, and down each front edge a red band of gold roundels. Pearl-bordered roundels are the signature of Sasanian silk, and Tang weavers copied them. Persia fell to the Arab armies between 636 and 651; the last shah’s son Peroz fled to the Tang court, and Persians lived in Chang’an for generations after. This envoy is the chronicle’s, a courtier of a court that is already gone.',
+		look: ['The tall dotted cap: no one else in the hall wears one', 'Yellow, purple, red: a Sasanian palette', 'Roundels down the front edges'],
+		story: 'In Chang’an in 648 he tells Chunchu that the Shahanshah is dead and the Arabs have the realm, without drama, and lets the ash do the work.',
+		board: '/ch_persian.png',
+		...fig({
+			height: 1.76,
+			hair: 'loose',
+			beard: 0.13,
+			hat: { make: feltCap('#5f6a2a', '#e3c13a') },
+			inner: '#5a2a82',
+			skirt: { color: '#5a2a82', top: 1.38, hem: 0.06, flare: 0.12 },
+			robe: { color: '#e0b53a', hem: 0.08, flare: 0.14, collar: 'open', trim: '#b3261e', trimW: 0.075, fret: '#e3c13a', sleeve: 0.11 },
+			belt: { kind: 'leather', color: '#3a2a20' },
+			shoes: { color: '#8a2a1e', boot: 0.26 }
+		})
+	},
+
+	/* -------------------------------------------------- the gods of waters, mountains and storms */
+	{
+		id: 'habek',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Habek, lord of the river',
+		ko: '하백',
+		status: 'fictional',
+		date: 'Legend; named on a stone of 414',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Stele of King Gwanggaeto (414); Samguk Sagi 13',
+		note: 'An old man in the colours of river water: a robe of pale blue-white with deeper blue at the edges, a long white beard, and no hair on top. Habek is in the oldest Korean inscription that tells a myth: the Gwanggaeto stele of 414 calls Jumong the son of heaven and of the daughter of Habek. In the Samguk Sagi he is Yuhwa’s father, who throws her out for sleeping with Haemosu. His dress is the chronicle’s.',
+		look: ['Pale blue: the river', 'A beard to the belt, a bald crown'],
+		story: 'He tests Haemosu by turning into a carp, a deer and a pheasant; Haemosu becomes an otter, a wolf and a hawk, and wins his daughter.',
+		board: '/ch_habek.png',
+		...fig({
+			height: 1.74,
+			hair: 'sides',
+			hairColor: '#e8e4dc',
+			beard: 0.22,
+			inner: '#8fb4c8',
+			trousers: { color: '#dde8ec', wide: 0.11 },
+			robe: { color: '#d6e4ea', damask: true, hem: 0.07, flare: 0.14, collar: 'right', trim: '#6f9ab4', trimW: 0.05, sleeve: 0.24 },
+			belt: { kind: 'sash', color: '#6f9ab4', tails: 2 },
+			shoes: { color: '#6f9ab4', toe: true }
+		})
+	},
+	{
+		id: 'dragonking',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'The Dragon King of the East Sea',
+		ko: '동해용왕',
+		status: 'fictional',
+		date: 'Legend',
+		size: 'Figure 1.82 m',
+		where: 'The chronicle’s board; Samguk Yusa 2 (King Munmu and the flute that calms the waves); the Jeju Samseung halmang song',
+		note: 'Blue robe woven with gold dragons, an orange sash, a cape the green of deep water, a black beard and a black band on the brow with a gold bead at its centre. The Dragon King under the East Sea is everywhere in Silla’s legends: Munmu asks to be buried in the sea to become a dragon and guard the coast, and the Dragon King sends up the bamboo for the flute that calms the waves. In the Jeju song of the birth goddess he is the father of the first, failed Samsin. The dress is the chronicle’s.',
+		look: ['Gold dragons on blue', 'A gold bead on a black brow band', 'A sea-green cape'],
+		story: 'Father of the Dragon Lady. He lives under the eastern sea at one end of the world and does not visit the Rabbit King at the other.',
+		board: '/ch_dragon_king.png',
+		...fig({
+			height: 1.82,
+			hair: 'topknot',
+			beard: 0.14,
+			headband: '#17151a',
+			inner: '#c9c4bc',
+			trousers: { color: '#1f3f6f', wide: 0.11 },
+			robe: { color: '#1f4f8f', figure: { kind: 'dragon', color: '#d9aa3a' }, hem: 0.07, flare: 0.14, collar: 'right', trim: '#d9aa3a', trimW: 0.04, sleeve: 0.24 },
+			belt: { kind: 'sash', color: '#e0702a', tails: 2 },
+			cape: { kind: 'cape', color: '#2f8a7a', hem: 0.18, wrap: 0.9 },
+			shoes: { color: BLACK, toe: true },
+			extras: browBead
+		})
+	},
+	{
+		id: 'jeonggyeon',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Lady of the Right View, goddess of Mount Gaya',
+		ko: '정견모주',
+		status: 'fictional',
+		date: 'Legend; recorded 1530 from a 9th-century text',
+		size: 'Figure 1.66 m; crown 23 cm',
+		where: 'The chronicle’s board; Sinjeung Dongguk Yeoji Seungnam 29 (Goryeong), quoting Choe Chiwon',
+		note: 'The mountain goddess of Gaya in a jacket of cream edged in blue over a red skirt, with Gaya’s gold crown on her head. The gazetteer of 1530 quotes Choe Chiwon: the goddess of Mount Gaya, Jeonggyeon Moju, bore to the heavenly god Inibi-gaji two sons, the first king of Great Gaya and Suro of Geumgwan. So both Gaya founders in this hall are her children. The crown is the relic hall’s Gaya crown; her dress is the chronicle’s.',
+		look: ['Gaya’s crown on a goddess: the crown of her sons’ kingdom', 'Cream and blue over red'],
+		board: '/ch_rightview.png',
+		...fig({
+			woman: true,
+			height: 1.66,
+			head: { relic: 'gaya' },
+			inner: WHITE,
+			skirt: { color: '#b3261e', hem: 0.03, flare: 0.3, pleats: 22, band: '#2f5fa0' },
+			robe: { color: '#ece4cf', hem: 0.62, flare: 0.08, collar: 'right', trim: '#2f5fa0', trimW: 0.05, sleeve: 0.18, cuff: '#2f5fa0' },
+			belt: { kind: 'sash', color: '#2f5fa0', tails: 2 },
+			shoes: { color: '#b3261e', toe: true }
+		})
+	},
+	...(
+		[
+			['narim', 'Narim', '나림', '#6f7a34', 'updo', 'Eldest of the three, and the one who speaks: olive under white.'],
+			['hyulle', 'Hyullé', '혈례', '#2f5fa0', 'braid', 'The quiet sister: blue under white.'],
+			['golhwa', 'Golhwa', '골화', '#d9502a', 'loose', 'The youngest, and the quickest: red-orange under white.']
+		] as const
+	).map(
+		([id, en, ko, skirt, hair, line]): ExhibitSpec => ({
+			id,
+			unique: true,
+			nation: 'myth',
+			category: 'spirits',
+			mount: 'mannequin',
+			en: `${en}, guardian of the mountains`,
+			ko,
+			status: 'fictional',
+			date: 'Legend; Samguk Yusa',
+			size: 'Figure 1.60 m',
+			where: 'The chronicle’s board; Samguk Yusa 1 (Kim Yushin)',
+			note: `${line} The three guardian goddesses of Silla’s mountains, Narim, Hyeollye and Golhwa, are in the Samguk Yusa: when a Goguryeo spy named Baekseok lured the young Kim Yushin toward the border, three women gave him fruit, took him into a grove, showed themselves as the spirits who guard the kingdom, and warned him. The chronicle makes them three sisters of a steam cavern and dresses them alike, white jackets over skirts of three colours, so they can be told apart only by the skirt.`,
+			look: ['A white jacket like her sisters’', 'The skirt is the name: olive Narim, blue Hyullé, red-orange Golhwa'],
+			story: 'They save Yushin from the spy, and the spy from nothing.',
+			board: `/ch_${id === 'hyulle' ? 'hyullé' : id}.png`,
+			...fig({
+				woman: true,
+				height: 1.6,
+				hair,
+				inner: WHITE,
+				skirt: { color: skirt, hem: 0.03, flare: 0.28, pleats: 20 },
+				robe: { color: '#f3efe6', hem: 0.98, flare: 0.03, collar: 'right', trim: skirt, trimW: 0.03, sleeve: 0.07 },
+				belt: { kind: 'sash', color: skirt, y: 1.24, tails: 2 },
+				shoes: { color: '#efe7d2', toe: true }
+			})
+		})
+	),
+	{
+		id: 'sulmun',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Sulmun, the grandmother who made the island',
+		ko: '설문대할망',
+		status: 'fictional',
+		date: 'Legend; written 1771, collected 20th century',
+		size: 'Figure 2.10 m: the hall’s one giant',
+		where: 'The chronicle’s board; Jang Hancheol, Pyohaerok (1771); Jeju oral tradition',
+		note: 'The tallest figure in the hall, and still far too small: Seolmundae Halmang carried earth in her skirt to build Jeju, and what spilled through the holes made its hundreds of small volcanoes; Mount Halla was her pillow. She is first written down in a castaway’s diary of 1771 as an old goddess of the mountain, and her stories were collected in full only in the twentieth century. White hair loose to the waist, a white jacket, and a skirt of red and white like clouds at sunset. The dress is the chronicle’s.',
+		look: ['Two metres ten, and the stand is the same size as everyone else’s', 'Red and white in the skirt: the clouds round the summit'],
+		story: 'She asks the islanders for enough cloth to make her a pair of drawers and promises a bridge to the mainland in return. They are one bolt short.',
+		board: '/ch_sulmun.png',
+		...fig({
+			woman: true,
+			height: 2.1,
+			hair: 'loose',
+			hairColor: '#e8e4dc',
+			inner: WHITE,
+			skirt: { color: '#d8483a', hem: 0.03, flare: 0.34, pleats: 24, stripes: ['#d8483a', '#f3efe6', '#d8483a', '#f3efe6'] },
+			robe: { color: '#f3efe6', hem: 0.92, flare: 0.04, collar: 'right', trim: '#d8483a', trimW: 0.04, sleeve: 0.1 },
+			belt: { kind: 'sash', color: '#d8483a', y: 1.26, tails: 2 },
+			shoes: { color: '#efe7d2', toe: true }
+		})
+	},
+	{
+		id: 'pungudosa',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Pung-Woo, the wind sage (first of the Four Furies)',
+		ko: '풍우도사',
+		status: 'fictional',
+		date: 'The chronicle’s',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Samguk Yusa 1 (the Lord of Wind, Master of Rain and Master of Clouds who come down with Hwanung)',
+		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. The Four Furies are the chronicle’s: four storm gods of Tamla sent down to fight in the wars. Behind them are old ones: the Samguk Yusa sends the Lord of Wind, the Master of Rain and the Master of Clouds down with Hwanung, and the Jeju rites still call on wind, cloud, thunder and rain.',
+		look: ['White, and moving: the scarf is always in the wind', 'Dark blue only at the sash'],
+		story: 'He is the weather the beasts cannot stand in. He does not touch the roofs.',
+		board: '/ch_wind_sage.png',
+		...fig({
+			height: 1.78,
+			hair: 'none',
+			hairColor: '#ece8e0',
+			beard: 0.26,
+			inner: WHITE,
+			trousers: { color: '#f3efe6', wide: 0.12 },
+			robe: { color: '#f3efe6', hem: 0.06, flare: 0.16, collar: 'right', trim: '#dfe7ea', trimW: 0.04, sleeve: 0.26, loose: true },
+			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
+			cape: { kind: 'shawl', color: '#e8f0f4', hem: 0.4 },
+			shoes: { color: '#efe7d2', toe: true }
+		})
+	},
+	{
+		id: 'beongae',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Bungé, the lightning general (Four Furies)',
+		ko: '번개장군',
+		status: 'fictional',
+		date: 'The chronicle’s',
+		size: 'Figure 1.86 m',
+		where: 'The chronicle’s board',
+		note: 'Steel-blue lamellar from neck to knee, a blue helmet with a gilt trident standing on the brow, a black beard. The only Fury in armour, and the only blue armour in the hall. The lightning general and the thunder marshal are husband and wife in the chronicle; storm gods in pairs are old in the Jeju rites, but these two, their ranks and their armour are invented.',
+		look: ['A trident on the helmet: lightning, from far off', 'Blue lamellae, gold cords'],
+		story: 'Husband of the thunder marshal. He waits for her, then takes the men on the left.',
+		board: '/ch_lightning_general_armor.png',
+		...fig({
+			height: 1.86,
+			beard: 0.08,
+			hat: { make: tridentHelm(), seat: 'helm' },
+			inner: '#2f5a9a',
+			trousers: { color: '#1f3a6a', wide: 0.1 },
+			robe: { color: '#2f4f8a', hem: 0.3, flare: 0.1, collar: 'right', trim: '#1f3a6a', sleeve: 0.08 },
+			armor: { kind: 'lamellar', look: 'blue', cord: '#d9aa3a', skirt: 0.42, bell: 0.06, collar: true, shoulders: true, arms: true, greaves: true },
+			belt: { kind: 'leather', color: '#3a2a1c' },
+			shoes: { color: BLACK, boot: 0.36 }
+		})
+	},
+	{
+		id: 'byeorak',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Byurak, the thunder marshal (Four Furies)',
+		ko: '벼락장군',
+		status: 'fictional',
+		date: 'The chronicle’s',
+		size: 'Figure 1.70 m',
+		where: 'The chronicle’s board',
+		note: 'A woman in gold, her black hair loose, a pale bolt in her hand. Byeorak is the strike, the thunderbolt that lands; beon-gae is the flash. The chronicle makes the two words a married pair of generals. Her dress is invented: a robe of gold damask to the floor, edged in white, so she reads as lightning against her husband’s blue.',
+		look: ['Gold from shoulder to floor', 'Loose black hair', 'The bolt in her right hand'],
+		story: 'Wife of the lightning general. She is on the right before he has finished saying so.',
+		board: '/ch_thunder_marshal.png',
+		...fig({
+			woman: true,
+			height: 1.7,
+			hair: 'loose',
+			pose: 'rest',
+			inner: WHITE,
+			skirt: { color: '#d9aa3a', hem: 0.03, flare: 0.3, pleats: 18 },
+			robe: { color: '#d9aa3a', damask: true, hem: 0.05, flare: 0.16, collar: 'right', trim: '#f3efe6', trimW: 0.04, sleeve: 0.18 },
+			belt: { kind: 'sash', color: '#f3efe6', tails: 2 },
+			shoes: { color: '#d9aa3a', toe: true },
+			extras: bolt
+		})
+	},
+	{
+		id: 'hwadeok',
+		unique: true,
+		nation: 'myth',
+		category: 'spirits',
+		mount: 'mannequin',
+		en: 'Hwaduk, the fire warrior (Four Furies)',
+		ko: '화덕진군',
+		status: 'fictional',
+		date: 'The chronicle’s; the name is old',
+		size: 'Figure 1.80 m; hat 50 cm across',
+		where: 'The chronicle’s board; Korean folk religion (화덕진군, the god of fire)',
+		note: 'Red from collar to hem, a wide black hat and a string of prayer beads. Hwadeok Jingun is an old name for the god of fire in Korean household religion, the one people pray to against burning. Making him one of four Furies, and a fire that will not stop where it is told, is the chronicle’s. The black hat is the same model as the messengers of death wear.',
+		look: ['All red under a black hat', 'Beads, which he does not use'],
+		story: 'He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath.',
+		board: '/ch_fire_warrior.png',
+		...fig({
+			height: 1.8,
+			hair: 'sides',
+			head: { relic: 'reaper-gat' },
+			inner: '#e0702a',
+			trousers: { color: '#8a1a14', wide: 0.11 },
+			robe: { color: '#c8281e', hem: 0.08, flare: 0.14, collar: 'right', trim: '#8a1a14', trimW: 0.04, sleeve: 0.2 },
+			belt: { kind: 'sash', color: '#17151a', tails: 2 },
+			shoes: { color: BLACK },
+			extras: beads
+		})
+	},
+
+	/* -------------------------------------------------- heaven */
+	{
+		id: 'rabbitking',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'The Rabbit King of the western heaven',
+		ko: '서천토왕',
+		status: 'fictional',
+		date: 'The chronicle’s',
+		size: 'Figure 1.70 m',
+		where: 'The chronicle’s board',
+		note: 'An old man in an orange robe stitched with clouds, a fur over the shoulders, a small pointed blue hat and a long white beard, with a red rabbit at his feet. The rabbit in the moon pounding the elixir is old across East Asia; the Rabbit King who keeps a palace in the western heaven and fathers the Sky Princess is the chronicle’s own.',
+		look: ['A small blue peaked hat over a white beard', 'Orange cloud robe', 'The red rabbit'],
+		story: 'Father of the Sky Princess. Every morning he brushes the clouds off the palace steps.',
+		board: '/ch_rabbit_king.png',
+		...fig({
+			height: 1.7,
+			hair: 'bare',
+			hairColor: '#ece8e0',
+			beard: 0.24,
+			hat: { make: peakedHat('#2a4f9a', '#d9aa3a') },
+			inner: '#f3efe6',
+			trousers: { color: '#e0782a', wide: 0.12 },
+			robe: { color: '#e0782a', figure: { kind: 'brocade', color: '#f2b07a' }, hem: 0.05, flare: 0.18, collar: 'right', trim: '#b85a1c', trimW: 0.05, sleeve: 0.26, loose: true },
+			cape: { kind: 'fur', color: '#b88a5a' },
+			shoes: { color: '#2a4f9a', toe: true },
+			extras: rabbit
+		})
+	},
+	{
+		id: 'chongmyeong',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'Lady of Wisdom, mother of the twins',
+		ko: '총명부인',
+		status: 'fictional',
+		date: 'The Tamla creation song',
+		size: 'Figure 1.62 m',
+		where: 'The chronicle’s board; Cheonjiwang bonpuri (Jeju)',
+		note: 'All in white, her hair loose, a basket on her arm: a poor woman of the world below, before anyone is a god. In the Jeju creation song the Heaven–Earth King comes down, stays some nights with her, and leaves her two gourd seeds and a comb broken in half; her sons Daebyul and Sobyul grow up and climb the gourd vines to find him. Her dress is the chronicle’s.',
+		look: ['Plain white, no band of colour', 'A basket on the arm'],
+		story: 'She borrows rice from the rich man Sumyung Jangja to feed the king of heaven, and he gives her rice mixed with sand.',
+		board: '/ch_lady_wisdom.png',
+		...fig({
+			woman: true,
+			height: 1.62,
+			hair: 'loose',
+			pose: 'rest',
+			inner: WHITE,
+			skirt: { color: '#ece7da', hem: 0.03, flare: 0.28, pleats: 18 },
+			robe: { color: '#f3efe6', hem: 0.6, flare: 0.08, collar: 'right', trim: '#e5ded0', trimW: 0.03, sleeve: 0.12 },
+			belt: { kind: 'sash', color: '#e5ded0' },
+			shoes: { color: '#efe7d2', toe: true },
+			extras: basket
+		})
+	},
+	{
+		id: 'sumyung',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'Sumyung Jangja, the rich man who defied heaven',
+		ko: '수명장자',
+		status: 'fictional',
+		date: 'The Tamla creation song',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Cheonjiwang bonpuri (Jeju)',
+		note: 'Long grey hair and a beard to the belt, a white robe under an open coat of dun khaki. In the Jeju creation song he is the richest man in the world and says there is no one above him; he lends rice with sand in it and feeds his guests’ horses on nothing. The Heaven–Earth King comes down to punish him and sets the iron band on his head, which tightens until he begs; the band is on the king across the row. His dress is the chronicle’s.',
+		look: ['Grey hair loose: no topknot, no cap, no master', 'A coat the colour of dry earth'],
+		story: 'He tells the king of heaven to his face that he fears nothing, and puts the iron band on a rock when it starts to squeeze.',
+		board: '/ch_sumyung.png',
+		...fig({
+			height: 1.74,
+			hair: 'loose',
+			hairColor: '#8e9690',
+			beard: 0.3,
+			inner: WHITE,
+			skirt: { color: '#efebe2', top: 1.38, hem: 0.05, flare: 0.12 },
+			robe: { color: '#a8986a', hem: 0.08, flare: 0.14, collar: 'open', trim: '#8a7a50', trimW: 0.05, sleeve: 0.2 },
+			shoes: { color: '#6a5a3a' }
+		})
+	},
+
+	/* -------------------------------------------------- the dead and the flower field */
+	{
+		id: 'haewonmek',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Haewonmek, messenger of death',
+		ko: '해원맥',
+		status: 'fictional',
+		date: 'Living worship',
+		size: 'Figure 1.80 m; hat 50 cm across',
+		where: 'The chronicle’s board; the songs of the three messengers (삼차사) in the rites for the dead',
+		note: 'The black hat, the black coat and the blue sash. Haewonmaek is one of the three messengers of death named in the Korean rites, with Lee Deokchun and Kangrim. The hat is the same relic as Kangrim’s, and the coat is the same cut; only the sash tells them apart, blue for Haewonmek, vermilion for Kangrim. As with Kangrim, the black-hatted image is modern.',
+		look: ['Black hat, black coat, blue sash', 'Stand him by Kangrim: one colour between them'],
+		board: '/ch_haewonmek.png',
+		...fig({
+			height: 1.8,
+			hair: 'sides',
+			head: { relic: 'reaper-gat' },
+			inner: '#efe9da',
+			trousers: { color: '#17151a', wide: 0.105 },
+			robe: { color: '#141318', hem: 0.12, flare: 0.1, collar: 'right', trim: '#141318', trimW: 0.04, sleeve: 0.19 },
+			belt: { kind: 'sash', color: '#2a5fb0', tails: 2 },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'taripa',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Taripa, the grandmother who strips the dead',
+		ko: '탈의파',
+		status: 'fictional',
+		date: 'Medieval Buddhist lore',
+		size: 'Figure 1.52 m',
+		where: 'The chronicle’s board; the Sutra of the Ten Kings (十王經)',
+		note: 'A bent old woman in black with a dark kerchief edged in red. In the Sutra of the Ten Kings, composed in China and read across East Asia, an old woman waits at the river the dead must cross and takes their clothes, and an old man hangs them on a tree whose branches bend with the weight of their sins. The chronicle keeps both in its land of the dead. Her dress is the chronicle’s.',
+		look: ['A kerchief over grey hair, a line of red at its edge', 'The smallest figure in the hall'],
+		board: '/ch_taripa.png',
+		...fig({
+			woman: true,
+			height: 1.52,
+			hair: 'bare',
+			hairColor: '#9a968e',
+			pose: 'rest',
+			hat: { make: hood('#2b2a30', { drop: 0.2, edge: '#a81b22', open: 0.8 }) },
+			inner: '#2b2a30',
+			skirt: { color: '#1c1a20', hem: 0.03, flare: 0.24, pleats: 16 },
+			robe: { color: '#1c1a20', hem: 0.6, flare: 0.08, collar: 'right', trim: '#2b2a30', trimW: 0.03, sleeve: 0.1 },
+			belt: { kind: 'sash', color: '#a81b22' },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'hyuniong',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Hyuniong, the grandfather who weighs the clothes',
+		ko: '현의옹',
+		status: 'fictional',
+		date: 'Medieval Buddhist lore',
+		size: 'Figure 1.66 m',
+		where: 'The chronicle’s board; the Sutra of the Ten Kings (十王經)',
+		note: 'Taripa’s partner at the river: an old man in black with a cloth over his head and a grey beard. He hangs each soul’s clothes on the branch of a tree and reads its sins in how far the branch bends. His dress is the chronicle’s.',
+		look: ['A head cloth and a grey beard', 'Black, like the woman beside him'],
+		board: '/ch_hyuniong.png',
+		...fig({
+			height: 1.66,
+			hair: 'bare',
+			hairColor: '#9a968e',
+			beard: 0.16,
+			pose: 'rest',
+			hat: { make: hood('#3a3640', { drop: 0.14, open: 0.85 }) },
+			inner: '#3a3640',
+			trousers: { color: '#1c1a20', wide: 0.1 },
+			robe: { color: '#1c1a20', hem: 0.1, flare: 0.1, collar: 'right', trim: '#3a3640', trimW: 0.03, sleeve: 0.12 },
+			belt: { kind: 'sash', color: '#3a3640' },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'gusamsin',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Gusamsin, goddess of death and return',
+		ko: '구삼승할망 (저승할망)',
+		status: 'fictional',
+		date: 'Living worship',
+		size: 'Figure 1.64 m',
+		where: 'The chronicle’s board; Samseung halmang bonpuri (Jeju)',
+		note: 'A white braid down the back, a dark robe figured in red. In the Jeju song of the birth goddess, the Dragon King’s daughter is given the office of bringing children first, puts a child in a woman and cannot bring it out; she is replaced by Samsin and becomes the goddess who takes children, the old Samsin of the dead. Her white hair and red-on-dark robe are the chronicle’s, the reverse of Samsin’s.',
+		look: ['White braid, dark robe: Samsin turned inside out', 'Red figures in the black'],
+		story: 'Before the flower contest she is the Dragon Lady with a black braid. She loses, and her braid goes white.',
+		board: '/ch_gusamsin.png',
+		...fig({
+			woman: true,
+			height: 1.64,
+			hair: 'braid',
+			hairColor: '#ece8e0',
+			ribbon: '#a81b22',
+			inner: '#a81b22',
+			skirt: { color: '#1c1a20', hem: 0.03, flare: 0.3, pleats: 20 },
+			robe: { color: '#1c1a20', figure: { kind: 'brocade', color: '#a81b22' }, hem: 0.12, flare: 0.14, collar: 'right', trim: '#a81b22', trimW: 0.04, sleeve: 0.2 },
+			belt: { kind: 'sash', color: '#a81b22', tails: 2 },
+			shoes: { color: BLACK, toe: true }
+		})
+	},
+	{
+		id: 'mujangsung',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Mujangsung, keeper of the spring',
+		ko: '무장승',
+		status: 'fictional',
+		date: 'Living worship',
+		size: 'Figure 1.88 m',
+		where: 'The chronicle’s board; the Bari-gongju song',
+		note: 'Black headband with a long black ribbon, black robe, white sash, beads, and a glaive with a blue tassel. In the Bari song he is the keeper of the water of life at the edge of the western heaven, for whom Bari draws water, cuts wood and keeps the fire nine years, and to whom she bears seven sons before he lets her take the water. On the board a tiger is tattooed down his bare arm. His dress is the chronicle’s.',
+		look: ['Black with a white sash', 'The glaive and its blue tassel', 'Tallest of the dead'],
+		story: 'He has been waiting at the gate longer than anyone remembers, and he waits nine more years for her.',
+		board: '/ch_mujangsung.png',
+		...fig({
+			height: 1.88,
+			hair: 'loose',
+			headband: '#17151a',
+			pose: 'rest',
+			inner: '#17151a',
+			trousers: { color: '#17151a', wide: 0.1 },
+			robe: { color: '#17151a', hem: 0.12, flare: 0.12, collar: 'right', trim: '#2b2a30', trimW: 0.04, sleeve: 0.1 },
+			belt: { kind: 'sash', color: '#efe9da', tails: 2 },
+			shoes: { color: BLACK, boot: 0.3 },
+			extras: (m, f) => [...glaive('#2a5fb0')(m, f), ...beads(m, f)]
+		})
+	},
+	{
+		id: 'hallakgungi',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Hallakgungi, warden of the Western Flower Field',
+		ko: '할락궁이',
+		status: 'fictional',
+		date: 'Living worship',
+		size: 'Figure 1.46 m',
+		where: 'The chronicle’s board; Igong bonpuri (Jeju)',
+		note: 'A boy in a green jacket and white trousers with a sprig of flowers. In the Jeju song of the flower field, Hallakgungi is the son of Sara, the field’s warden, and of a mother sold into slavery and killed by her master; he goes to the Western Flower Field, brings her back to life with its flowers, and destroys the master’s house with the flowers of death. He becomes the field’s warden. His dress is the chronicle’s: always young.',
+		look: ['A boy’s height', 'Green jacket, white trousers: the colours of the field', 'Flowers in the hand: the ones that raise the dead'],
+		story: 'The youngest god in the hall, and perhaps the strongest: resurrection and extinction grow in the same rows.',
+		board: '/ch_gardener.png',
+		...fig({
+			height: 1.46,
+			hair: 'braid',
+			ribbon: '#c8281e',
+			pose: 'rest',
+			inner: WHITE,
+			trousers: { color: '#f3efe6', wide: 0.1, tie: '#4f8a4a' },
+			robe: { color: '#4f8a4a', hem: 0.86, flare: 0.04, collar: 'right', trim: '#f3efe6', trimW: 0.03, sleeve: 0.065 },
+			belt: { kind: 'sash', color: '#e0b53a', y: 1.04, tails: 2 },
+			shoes: { color: '#efe7d2', toe: true },
+			extras: flowers
+		})
+	},
+	{
+		id: 'saradoryeong',
+		unique: true,
+		nation: 'myth',
+		category: 'underworld',
+		mount: 'mannequin',
+		en: 'Sara, the old warden of the flowers',
+		ko: '사라도령',
+		status: 'fictional',
+		date: 'Living worship',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Igong bonpuri (Jeju)',
+		note: 'A navy robe over white, a basket of flowers on the arm: the warden who kept the Western Flower Field before his son. In the song he leaves his pregnant wife on the road to take up the office and gives her a token to pass to the child. His dress is the chronicle’s, the father’s navy to the son’s green.',
+		look: ['Navy over white', 'The basket of the field’s flowers'],
+		story: 'Retired, exact, unhurried, finished with the ledger. He is the father, not an older look of the boy.',
+		board: '/ch_sara.png',
+		...fig({
+			height: 1.76,
+			hair: 'topknot',
+			beard: 0.05,
+			pose: 'rest',
+			inner: WHITE,
+			trousers: { color: '#efe9da', wide: 0.11 },
+			robe: { color: '#2f3a58', hem: 0.1, flare: 0.12, collar: 'right', trim: '#f3efe6', trimW: 0.04, sleeve: 0.16 },
+			belt: { kind: 'sash', color: '#8a96a8', tails: 2 },
+			shoes: { color: BLACK },
+			extras: basket
+		})
 	}
 ];
 
@@ -2047,36 +3220,49 @@ const ATTIRE: HallSpec = {
 	categories: {
 		royal: { en: 'Thrones', ko: '왕과 여왕' },
 		founders: { en: 'Founders & First Kings', ko: '시조와 건국' },
-		gods: { en: 'Gods & Heaven', ko: '신과 하늘' },
+		gods: { en: 'Gods of Heaven', ko: '하늘의 신' },
+		spirits: { en: 'Waters, Mountains & Storms', ko: '물·산·폭풍의 신' },
+		underworld: { en: 'The Dead & the Flower Field', ko: '저승과 서천꽃밭' },
+		faith: { en: 'Monks & Shamans', ko: '승려와 무당' },
 		court: { en: 'Court & Rank', ko: '관인과 귀족' },
 		women: { en: 'Women’s Dress', ko: '여인의 옷' },
 		daily: { en: 'Daily Dress & Youth', ko: '평민과 화랑' },
-		armour: { en: 'Armour', ko: '갑옷' }
+		armour: { en: 'Armour', ko: '갑옷' },
+		envoys: { en: 'Envoys', ko: '사신' }
 	},
 	nationRows: [
-		{ nations: ['silla'], categories: ['royal', 'founders', 'court', 'women'], en: 'Silla · throne and court', ko: '신라 · 왕과 조정' },
-		{ nations: ['silla', 'gaya'], categories: ['daily', 'armour', 'royal', 'founders'], en: 'Silla in the field · Gaya', ko: '신라의 들과 싸움터 · 가야' },
+		{ nations: ['silla', 'gaya'], categories: ['royal', 'founders', 'court', 'women'], en: 'Silla and Gaya · throne and court', ko: '신라·가야 · 왕과 조정' },
+		{ nations: ['silla', 'gaya'], categories: ['daily', 'armour', 'faith', 'envoys'], en: 'Silla and Gaya · field, temple and embassy', ko: '신라·가야 · 들·싸움터·절·사신' },
 		['baekje'],
-		['goguryeo', 'buyeo', 'joseon'],
-		['tang', 'yamato'],
-		{ nations: ['myth'], categories: ['gods'], en: 'Myth · the gods', ko: '신화 · 신들' },
-		{ nations: ['myth'], categories: ['founders'], en: 'Myth · the founders', ko: '신화 · 시조들' }
+		['goguryeo'],
+		['buyeo', 'joseon', 'tamla'],
+		['tang', 'yamato', 'abroad'],
+		{ nations: ['myth'], categories: ['gods', 'founders'], en: 'Myth · heaven and the founders', ko: '신화 · 하늘과 시조' },
+		{ nations: ['myth'], categories: ['spirits'], en: 'Myth · waters, mountains and storms', ko: '신화 · 물·산·폭풍' },
+		{ nations: ['myth'], categories: ['underworld'], en: 'Myth · the dead and the flower field', ko: '신화 · 저승과 꽃밭' }
 	],
 	kindRows: [
 		{ en: 'Characters · thrones', ko: '인물 · 왕과 여왕', unique: true, categories: ['royal'] },
 		{ en: 'Characters · founders', ko: '인물 · 시조', unique: true, categories: ['founders'] },
-		{ en: 'Characters · gods', ko: '인물 · 신', unique: true, categories: ['gods'] },
+		{ en: 'Characters · gods of heaven', ko: '인물 · 하늘의 신', unique: true, categories: ['gods'] },
+		{ en: 'Characters · waters, mountains and storms', ko: '인물 · 물·산·폭풍의 신', unique: true, categories: ['spirits'] },
+		{ en: 'Characters · the dead', ko: '인물 · 저승', unique: true, categories: ['underworld'] },
+		{ en: 'Characters · monks, shamans and envoys', ko: '인물 · 승려·무당·사신', unique: true, categories: ['faith', 'envoys'] },
 		{ en: 'Characters · court, women and youth', ko: '인물 · 조정·여인·화랑', unique: true, categories: ['court', 'women', 'daily'] },
 		{ en: 'Characters · armour', ko: '인물 · 갑옷', unique: true, categories: ['armour'] },
 		{ en: 'Types · thrones, court and women', ko: '복식 유형 · 왕·관인·여인', unique: false, categories: ['royal', 'court', 'women'] },
-		{ en: 'Types · daily dress and armour', ko: '복식 유형 · 평민·갑옷', unique: false, categories: ['daily', 'armour'] }
+		{ en: 'Types · daily dress and armour', ko: '복식 유형 · 평민·갑옷', unique: false, categories: ['daily', 'armour'] },
+		{ en: 'Types · envoys in the scrolls', ko: '복식 유형 · 그림 속 사신', unique: false, categories: ['envoys', 'faith'] }
 	],
 	genderRows: [
-		{ en: 'Women · thrones, founders and gods', ko: '여성 · 왕·시조·신', gender: 'f', categories: ['royal', 'founders', 'gods'] },
-		{ en: 'Women · court and daily dress', ko: '여성 · 조정과 일상', gender: 'f', categories: ['court', 'women', 'daily', 'armour'] },
+		{ en: 'Women · thrones, founders and heaven', ko: '여성 · 왕·시조·하늘', gender: 'f', categories: ['royal', 'founders', 'gods'] },
+		{ en: 'Women · spirits and the dead', ko: '여성 · 신령과 저승', gender: 'f', categories: ['spirits', 'underworld'] },
+		{ en: 'Women · court, faith and daily dress', ko: '여성 · 조정·신앙·일상', gender: 'f', categories: ['court', 'women', 'daily', 'faith', 'armour', 'envoys'] },
 		{ en: 'Men · thrones', ko: '남성 · 왕', gender: 'm', categories: ['royal'] },
-		{ en: 'Men · gods', ko: '남성 · 신', gender: 'm', categories: ['gods'] },
-		{ en: 'Men · founders and court', ko: '남성 · 시조와 조정', gender: 'm', categories: ['founders', 'court'] },
+		{ en: 'Men · founders and heaven', ko: '남성 · 시조와 하늘', gender: 'm', categories: ['founders', 'gods'] },
+		{ en: 'Men · spirits and the dead', ko: '남성 · 신령과 저승', gender: 'm', categories: ['spirits', 'underworld'] },
+		{ en: 'Men · monks and envoys', ko: '남성 · 승려와 사신', gender: 'm', categories: ['faith', 'envoys'] },
+		{ en: 'Men · court', ko: '남성 · 조정', gender: 'm', categories: ['court', 'women'] },
 		{ en: 'Men · daily dress and youth', ko: '남성 · 평민과 화랑', gender: 'm', categories: ['daily'] },
 		{ en: 'Men · armour', ko: '남성 · 갑옷', gender: 'm', categories: ['armour'] }
 	],
@@ -2084,8 +3270,8 @@ const ATTIRE: HallSpec = {
 	marks: { unique: { en: 'Character', ko: '인물', seal: '人' }, common: { en: 'Type', ko: '복식 유형' } },
 	pitch: 2.2,
 	step: 0.36,
-	width: 16.6,
-	board: { pos: [0, 6.4, 11.4], target: [0, 2.3, -5.6], fov: 46 }
+	width: 17.6,
+	board: { pos: [0, 9.2, 13.6], target: [0, 2.5, -9.4], fov: 50 }
 };
 
 export function buildAttire(opts: BuildOptions): SiteBuild {

@@ -24,6 +24,8 @@ export type LoftOpts = {
 	uv?: { u: number; v: number } | 'metres';
 	/** Wind travel in metres at each point down the piece. */
 	sway?: (t: number) => number;
+	/** `drape` only: the height between sections, metres. */
+	step?: number;
 };
 
 /** A surface lofted through elliptical sections, top to bottom. */
@@ -70,7 +72,7 @@ export function loft(secs: Sec[], mat: THREE.Material, o: LoftOpts = {}): THREE.
 
 /** A garment cut to a radius function, sampled every three centimetres. */
 export function drape(R: (y: number) => R2, yTop: number, yBot: number, mat: THREE.Material, o: LoftOpts = {}): THREE.Mesh {
-	const n = Math.max(2, Math.ceil((yTop - yBot) / 0.03));
+	const n = Math.max(2, Math.ceil((yTop - yBot) / (o.step ?? 0.03)));
 	const secs: Sec[] = [];
 	for (let i = 0; i <= n; i++) {
 		const y = yTop + ((yBot - yTop) * i) / n;
@@ -228,7 +230,7 @@ export function armTube(path: ArmPath, t0: number, t1: number, a: (t: number) =>
 
 /** A smooth lump: an ellipsoid set at a place, optionally turned. */
 export function lump(mat: THREE.Material, rx: number, ry: number, rz: number, x: number, y: number, z: number, rot?: [number, number, number]): THREE.Mesh {
-	const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mat);
+	const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 11), mat);
 	mesh.scale.set(rx, ry, rz);
 	mesh.position.set(x, y, z);
 	if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
@@ -244,21 +246,42 @@ export function lump(mat: THREE.Material, rx: number, ry: number, rz: number, x:
 export function fuse(group: THREE.Object3D): THREE.Group {
 	group.updateMatrixWorld(true);
 	const by = new Map<THREE.Material, THREE.BufferGeometry[]>();
-	group.traverse((o) => {
+	// instanced beads and spangles keep their own draw (one geometry stands for many), and so does a mesh coloured by its vertices
+	const keep: THREE.Object3D[] = [];
+	const kept = (o: THREE.Object3D): boolean => {
+		for (let p: THREE.Object3D | null = o.parent; p; p = p.parent) if (keep.includes(p)) return true;
+		return false;
+	};
+	group.traverseVisible((o) => {
+		if (o === group || kept(o)) return;
 		const mesh = o as THREE.Mesh;
-		if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+		if ((o as THREE.InstancedMesh).isInstancedMesh || (o as THREE.Line).isLine || (o as THREE.Points).isPoints || (mesh.isMesh && (Array.isArray(mesh.material) || (mesh.material as THREE.MeshStandardMaterial).vertexColors))) {
+			keep.push(o);
+			return;
+		}
+		if (!mesh.isMesh) return;
 		const src = mesh.geometry;
-		const geo = src.index ? src.toNonIndexed() : src.clone();
+		const interleaved = Object.values(src.attributes).some((a) => (a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute);
+		// shared corners stay shared: an indexed mesh runs the vertex shader once per corner, not once per triangle
+		const geo = interleaved ? src.toNonIndexed() : src.clone();
+		if (!geo.index) {
+			const n = geo.attributes.position.count;
+			const idx = new Uint32Array(n);
+			for (let i = 0; i < n; i++) idx[i] = i;
+			geo.setIndex(new THREE.BufferAttribute(idx, 1));
+		}
 		geo.applyMatrix4(mesh.matrixWorld);
 		const count = geo.attributes.position.count;
 		if (!geo.attributes.normal) geo.computeVertexNormals();
 		if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
 		if (!geo.attributes.sway) geo.setAttribute('sway', new THREE.Float32BufferAttribute(new Float32Array(count * 3), 3));
 		for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'sway'].includes(name)) geo.deleteAttribute(name);
-		src.dispose();
-		const list = by.get(mesh.material);
+		geo.morphAttributes = {};
+		geo.clearGroups();
+		const mat = mesh.material as THREE.Material;
+		const list = by.get(mat);
 		if (list) list.push(geo);
-		else by.set(mesh.material, [geo]);
+		else by.set(mat, [geo]);
 	});
 	const out = new THREE.Group();
 	for (const [mat, list] of by) {
@@ -269,6 +292,10 @@ export function fuse(group: THREE.Object3D): THREE.Group {
 		mesh.castShadow = true;
 		mesh.receiveShadow = true;
 		out.add(mesh);
+	}
+	for (const o of keep) {
+		o.matrixWorld.decompose(o.position, o.quaternion, o.scale);
+		out.add(o);
 	}
 	return out;
 }

@@ -192,6 +192,10 @@ export type Gallery = {
 	sorts: GallerySort[];
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
+	/** True while only the one-of-a-kind pieces stand. */
+	readonly only: boolean;
+	/** Show only the one-of-a-kind pieces (named people, single relics), or everything again. */
+	setOnly(on: boolean): void;
 	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
 	select(id: string | null): void;
 	/** The exhibit under a ray, if any. */

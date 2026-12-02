@@ -14,7 +14,7 @@ import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothG
  * A hall is described by a `HallSpec`: its exhibits and how they group into rows under each sort.
  */
 
-export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'myth';
+export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'myth';
 export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin';
 
 /**
@@ -32,6 +32,7 @@ export const NATIONS: Record<Nation, { en: string; ko: string; silk: string; she
 	yamato: { en: 'Yamato', ko: '왜', silk: '#952759', sheen: '#f58cbc' },
 	joseon: { en: 'Old Joseon', ko: '고조선', silk: '#15465f', sheen: '#66b2dc' },
 	tamla: { en: 'Tamla', ko: '탐라', silk: '#b34a16', sheen: '#fc9f5a' },
+	abroad: { en: 'Tibet & Persia', ko: '토번·파사', silk: '#1f6f78', sheen: '#7fe0e8' },
 	myth: { en: 'Myth & Legend', ko: '신화·전설', silk: '#5f9c8c', sheen: '#e2fff3' }
 };
 const NATION_ORDER = Object.keys(NATIONS) as Nation[];
@@ -376,6 +377,8 @@ const GROUP_GAP = 0.56;
 const GLIDE = 1.25;
 /** How far a picked piece rises off its mount, metres. */
 const LIFT = 0.085;
+/** Where a stand waits, under the floor, while the hall hides it. */
+const SUNK = -4.5;
 
 type Unit = {
 	ex: ExhibitSpec;
@@ -395,6 +398,8 @@ type Unit = {
 	spin: number;
 	/** How far it rises when picked. */
 	rise: number;
+	/** Sunk under the floor while the hall shows only its one-of-a-kind pieces. */
+	gone: boolean;
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -470,6 +475,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/* ------------------------------------------------------------ units */
 
 	const units: Unit[] = [];
+	const allUnits = units;
 	const proxies: THREE.Mesh[] = [];
 	const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
 	proxyMat.userData.owned = true;
@@ -522,7 +528,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		proxies.push(proxy);
 
 		group.add(unit);
-		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT });
+		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false });
 	});
 
 	/* ------------------------------------------------------------ rows */
@@ -539,7 +545,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	function rowsFor(sort: GallerySort): Row[] {
 		return pad(groupsFor(sort));
 	}
+	/** Only the one-of-a-kind pieces (named people, single relics) stand while this is on. */
+	let only = false;
 	function groupsFor(sort: GallerySort): Row[] {
+		const units = only ? allUnits.filter((u) => u.ex.unique) : allUnits;
 		if (sort === 'category') {
 			return CATEGORY_ORDER.map((c) => ({
 				...CATEGORIES[c],
@@ -689,6 +698,24 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				order++;
 			});
 		});
+		// the rest sink under the floor where they stand, and come up again in their new places
+		const standing = new Set(rows.flatMap((row) => row.units));
+		for (const u of units) {
+			const gone = !standing.has(u);
+			if (gone && u === selected) selected = null;
+			if (!gone && u.gone) {
+				u.group.visible = true;
+				if (!jump) u.group.position.set(u.slot.x, SUNK, u.slot.z);
+			}
+			u.gone = gone;
+			if (!gone) continue;
+			u.slot.set(u.group.position.x, SUNK, u.group.position.z);
+			if (jump) {
+				u.group.position.copy(u.slot);
+				u.t = 1;
+				u.group.visible = false;
+			} else glide(u, u.slot, 0);
+		}
 		frameRows(rows, widths);
 		if (jump) {
 			paintTitles(rows);
@@ -733,15 +760,23 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			return sort;
 		},
 		arrange,
+		get only() {
+			return only;
+		},
+		setOnly(on) {
+			if (on === only) return;
+			only = on;
+			arrange(sort);
+		},
 		select(id) {
-			const next = id ? (units.find((u) => u.ex.id === id) ?? null) : null;
+			const next = id ? (units.find((u) => u.ex.id === id && !u.gone) ?? null) : null;
 			if (next === selected) return;
 			if (selected) glide(selected, selected.slot, 0);
 			selected = next;
 			if (next) glide(next, FRONT, 0);
 		},
 		pick(ray) {
-			const hit = ray.intersectObjects(proxies, false)[0];
+			const hit = ray.intersectObjects(proxies, false).find((h) => !units.find((u) => u.ex.id === h.object.userData.exhibit)?.gone);
 			return hit ? (hit.object.userData.exhibit as string) : null;
 		},
 		focus(id) {
@@ -817,7 +852,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				// stands rise over one another instead of sliding through
 				const arc = Math.sin(k * Math.PI) * Math.min(0.75, 0.16 + u.from.distanceTo(u.to) * 0.085);
 				u.group.position.lerpVectors(u.from, u.to, k);
-				u.group.position.y += arc;
+				if (!u.gone && u.from.y > SUNK + 0.01) u.group.position.y += arc;
+				if (u.gone && u.t >= 1) u.group.visible = false;
 			}
 			moving = busy;
 		}

@@ -1,0 +1,180 @@
+import * as THREE from 'three';
+import type { RelicMats } from './relicModels';
+import { cached, cloth, dotted } from './attireCloth';
+import { loft, lump, type Sec } from './attireShape';
+
+/**
+ * Soft headwear for the hall of dress: caps of black silk, a felt hat, a hood, a kerchief, cloth wound
+ * round the head, and one god's helmet. These belong to no relic. Anything that is a relic (every crown,
+ * gold or gilt cap, excavated helmet and gat in the relic hall) is worn from `crownHall.ts` instead.
+ *
+ * Each is built at the cap seat: its origin sits 4.8 cm under the top of the head, where the skull
+ * is about 7.3 cm wide to each side and 9.4 cm deep, centred 6 mm behind the axis.
+ */
+
+export type HatMaker = (m: RelicMats) => THREE.Group;
+
+const HEAD_RX = 0.074;
+const HEAD_RZ = 0.096;
+const HEAD_CZ = -0.008;
+
+/** Sections round the skull from `y0` up to a closed top, `out` metres clear of it. */
+function dome(y0: number, height: number, out: number, swell = 1): Sec[] {
+	const secs: Sec[] = [];
+	for (let i = 0; i <= 10; i++) {
+		const t = i / 10;
+		const k = Math.sqrt(Math.max(0, 1 - t * t)) * (1 + Math.sin(t * Math.PI) * (swell - 1));
+		secs.push({ y: y0 + height * t, rx: (HEAD_RX + out) * k + 0.001, rz: (HEAD_RZ + out) * k + 0.001, cz: HEAD_CZ });
+	}
+	return secs;
+}
+
+/** A small black cap of silk gauze over the topknot, with its knot showing behind (幘): the envoys’ cap in the Tang scroll. */
+export const clothCap =
+	(color = '#17151a', knot = true): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color);
+		g.add(loft(dome(-0.016, 0.085, 0.006, 1.05), silk, { seg: 36 }));
+		// the raised back over the topknot
+		g.add(lump(silk, 0.045, 0.05, 0.04, 0, 0.06, -0.035));
+		if (knot) for (const s of [1, -1]) g.add(lump(silk, 0.012, 0.035, 0.008, s * 0.03, 0.005, -0.1, [0.3, 0, s * 0.3]));
+		return g;
+	};
+
+/** A tall felt cap with a rounded top, dotted all over: the Persian envoy’s on the chronicle’s board. */
+export const feltCap =
+	(base: string, dot: string): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const felt = dotted(m, base, dot);
+		const secs: Sec[] = [];
+		const rows: [number, number][] = [
+			[-0.02, 1.08],
+			[0.03, 1.1],
+			[0.09, 1.08],
+			[0.14, 1.0],
+			[0.18, 0.84],
+			[0.205, 0.6],
+			[0.22, 0.3],
+			[0.224, 0.02]
+		];
+		for (const [y, k] of rows) secs.push({ y, rx: HEAD_RX * k + 0.004, rz: HEAD_RZ * k + 0.004, cz: HEAD_CZ });
+		g.add(loft(secs, felt, { seg: 40 }));
+		// a rolled band at the brow
+		const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.011, 8, 40), cloth(m, '#c9a23a'));
+		band.rotation.x = Math.PI / 2;
+		band.scale.set(HEAD_RX * 1.08 + 0.006, HEAD_RZ * 1.08 + 0.006, 1);
+		band.position.set(0, -0.014, HEAD_CZ);
+		g.add(band);
+		return g;
+	};
+
+/** A small pointed hat, tied at the brow: the Rabbit King’s. */
+export const peakedHat =
+	(color: string, band: string): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color);
+		const secs: Sec[] = [];
+		for (let i = 0; i <= 8; i++) {
+			const t = i / 8;
+			const k = Math.pow(1 - t, 1.25);
+			secs.push({ y: -0.01 + t * 0.2, rx: (HEAD_RX * 0.82 + 0.004) * k + 0.001, rz: (HEAD_RZ * 0.82 + 0.004) * k + 0.001, cz: HEAD_CZ - t * 0.02 });
+		}
+		g.add(loft(secs, silk, { seg: 32 }));
+		const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 36), cloth(m, band));
+		ring.rotation.x = Math.PI / 2;
+		ring.scale.set(HEAD_RX * 0.84 + 0.006, HEAD_RZ * 0.84 + 0.006, 1);
+		ring.position.set(0, -0.004, HEAD_CZ);
+		g.add(ring);
+		return g;
+	};
+
+/** A hood or veil over the head, open at the face and falling to the shoulders behind: the state shaman’s white veil, an old woman’s kerchief. */
+export const hood =
+	(color: string, o: { drop?: number; edge?: string; open?: number } = {}): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color);
+		const drop = o.drop ?? 0.26;
+		const open = o.open ?? 0.78;
+		const secs: Sec[] = [];
+		const n = 14;
+		for (let i = 0; i <= n; i++) {
+			const t = i / n;
+			const y = 0.062 - t * (0.062 + drop);
+			// round over the crown, straight down the sides, spreading onto the shoulders
+			const over = y > 0 ? Math.sqrt(Math.max(0, 1 - Math.pow(y / 0.064, 2))) : 1;
+			const spread = y < -0.12 ? (-0.12 - y) * 0.9 : 0;
+			secs.push({ y, rx: (HEAD_RX + 0.012) * over + spread + 0.002, rz: (HEAD_RZ + 0.012) * over + spread * 0.8 + 0.002, cz: HEAD_CZ - 0.008 - spread * 0.3 });
+		}
+		g.add(loft(secs, silk, { seg: 40, arc: [open, Math.PI * 2 - open], sway: (t) => t * t * 0.02 }));
+		if (o.edge) {
+			const tie = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 6, 40, Math.PI * 2 - open * 2), cloth(m, o.edge));
+			tie.rotation.set(Math.PI / 2, 0, open - Math.PI / 2 + Math.PI);
+			tie.scale.set(HEAD_RX + 0.016, HEAD_RZ + 0.016, 1);
+			tie.position.set(0, 0.004, HEAD_CZ - 0.008);
+			g.add(tie);
+		}
+		return g;
+	};
+
+/** A length of cloth wound twice round the head and knotted at the brow: the Wa envoy of the Liang scroll. */
+export const headWrap =
+	(color: string): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color);
+		for (const [y, r] of [
+			[-0.006, 0.02],
+			[0.024, 0.018]
+		]) {
+			const turn = new THREE.Mesh(new THREE.TorusGeometry(1, r, 8, 40), silk);
+			turn.rotation.x = Math.PI / 2;
+			turn.scale.set(HEAD_RX + 0.008 - y * 0.15, HEAD_RZ + 0.008 - y * 0.15, 1);
+			turn.position.set(0, y, HEAD_CZ);
+			g.add(turn);
+		}
+		g.add(lump(silk, 0.03, 0.026, 0.02, 0, 0.012, HEAD_RZ + HEAD_CZ + 0.02));
+		return g;
+	};
+
+/** A god’s bowl helmet of blued steel with a gilt trident on the brow: the lightning general’s. */
+export const tridentHelm =
+	(): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const steel = cached(m, 'hat:blued', () => {
+			const mat = m.bluedSteel.clone();
+			mat.color.set('#4d6f9e');
+			mat.userData.owned = true;
+			return mat;
+		});
+		g.add(loft(dome(-0.04, 0.12, 0.014, 1.04), steel, { seg: 40 }));
+		const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 8, 40), m.gold);
+		rim.rotation.x = Math.PI / 2;
+		rim.scale.set(HEAD_RX + 0.018, HEAD_RZ + 0.018, 1);
+		rim.position.set(0, -0.038, HEAD_CZ);
+		g.add(rim);
+		// the trident stands from a plate on the brow
+		const z = HEAD_RZ + HEAD_CZ + 0.012;
+		g.add(lump(m.gold, 0.026, 0.022, 0.006, 0, 0.0, z));
+		for (const [x, h, tilt] of [
+			[0, 0.17, 0],
+			[0.032, 0.11, -0.28],
+			[-0.032, 0.11, 0.28]
+		]) {
+			const prong = new THREE.Mesh(new THREE.ConeGeometry(0.008, h, 6), m.gold);
+			prong.position.set(x + Math.sin(-tilt) * h * 0.45, 0.02 + h * 0.5, z + 0.006);
+			prong.rotation.z = tilt;
+			g.add(prong);
+		}
+		const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.07, 6), m.gold);
+		bar.rotation.z = Math.PI / 2;
+		bar.position.set(0, 0.03, z + 0.006);
+		g.add(bar);
+		// a tuft of red at the top of the bowl
+		g.add(lump(m.crimsonSilk, 0.02, 0.03, 0.02, 0, 0.09, HEAD_CZ));
+		return g;
+	};
