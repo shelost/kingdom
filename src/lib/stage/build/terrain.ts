@@ -8,6 +8,11 @@ export type Ground = {
 	color(x: number, z: number, y: number, slope: number): string;
 	/** 0..1 forest canopy, drawn as clumped crowns by the ground shader. */
 	cover?(x: number, z: number, y: number, slope: number): number;
+	/**
+	 * Metres this tile is let down where a finer tile lies over it. It is lit and coloured as the
+	 * ground it was before it sank, so the cells along the join show nothing of the drop.
+	 */
+	sink?(x: number, z: number): number;
 };
 
 const colorCache = new Map<string, THREE.Color>();
@@ -159,7 +164,7 @@ export function gridBand(g: Ground, spec: GridSpec, lift: Lift, j0: number, j1: 
 			normal[k * 3 + 1] = hn[s * 3 + 1] / len;
 			normal[k * 3 + 2] = hn[s * 3 + 2] / len;
 			const yy = hy[s];
-			y[k] = yy;
+			y[k] = g.sink ? yy - g.sink(xs[i], z) : yy;
 			const slope = 1 - normal[k * 3 + 1];
 			const c = linear(g.color(xs[i], z, yy, slope));
 			color[k * 3] = c.r;

@@ -397,7 +397,7 @@ export function arrowLayer(g: Ground) {
 				const o = a * per;
 				const pts: THREE.Vector3[] = [];
 				for (let s = 0; s <= ARROW_STEPS; s++) {
-					const [x, y] = arrowPoint(a, (s / ARROW_STEPS) * reach * 0.94);
+					const [x, y] = arrowPoint(a, (s / ARROW_STEPS) * reach * 0.94, map.paint);
 					pts.push(g.world(x, y, lift, 0.035));
 				}
 				for (let s = 0; s <= ARROW_STEPS; s++) {
@@ -411,7 +411,7 @@ export function arrowLayer(g: Ground) {
 					put(o + s * 2, p.clone().addScaledVector(side, w), glow);
 					put(o + s * 2 + 1, p.clone().addScaledVector(side, -w), glow);
 				}
-				const [tx, ty] = arrowPoint(a, reach);
+				const [tx, ty] = arrowPoint(a, reach, map.paint);
 				const tip = g.world(tx, ty, lift, 0.035);
 				const end = pts[ARROW_STEPS];
 				const back = pts[ARROW_STEPS - 4];

@@ -19,7 +19,9 @@ export const CEL = {
 	line: { value: 0.002 },
 	time: { value: 0 },
 	/** Where the back light comes from, in the world. */
-	rimDir: { value: new THREE.Vector3(0.72, 0.38, -0.58).normalize() }
+	rimDir: { value: new THREE.Vector3(0.72, 0.38, -0.58).normalize() },
+	/** 0…1: every figure sunk toward one dark tone, as someone seen against the sun. The back light stays. */
+	against: { value: 0 }
 };
 
 /** Hang on any one mesh of the figure: reads the exposure and the frame size off the live renderer. */
@@ -266,6 +268,8 @@ void main() {
 	col *= 1.0 + (bt.r - 0.5) * uBrush.z;
 	col = mix(col, mix(tShade, tHi, step(0.5, bt.g)), abs(bt.g - 0.5) * uBrush.z * 0.9);
 	if (facing < 0.0) col *= uInner;
+	// seen against the light, the tones close up toward one dark; the edge light below is laid over it
+	col = mix(col, vec3(0.085, 0.09, 0.12) + col * 0.16, uAgainst);
 	// back light along the turning edge
 	vec3 rimD = normalize((viewMatrix * vec4(uRimDir, 0.0)).xyz);
 	float fres = 1.0 - max(dot(N, V), 0.0);
@@ -304,11 +308,12 @@ export function celMaterial(o: CelOpts): THREE.ShaderMaterial {
 	uniforms.uExposure = CEL.exposure;
 	uniforms.uRimDir = CEL.rimDir;
 	uniforms.uTime = CEL.time;
+	uniforms.uAgainst = CEL.against;
 	for (const [k, v] of Object.entries(o.extra?.uniforms ?? {})) uniforms[k] = v;
 	const mat = new THREE.ShaderMaterial({
 		uniforms,
 		vertexShader: VERT,
-		fragmentShader: `${FRAG_HEAD}\nuniform float uTime;\n${o.extra?.pars ?? ''}\n${FRAG_MAIN({ albedo: o.extra?.albedo ?? '', final: o.extra?.final ?? '' })}`,
+		fragmentShader: `${FRAG_HEAD}\nuniform float uTime;\nuniform float uAgainst;\n${o.extra?.pars ?? ''}\n${FRAG_MAIN({ albedo: o.extra?.albedo ?? '', final: o.extra?.final ?? '' })}`,
 		lights: true,
 		side: o.side ?? THREE.FrontSide,
 		defines: { ...(o.uv ? { BRUSH_UV: 1 } : {}), ...(o.extra?.defines ?? {}) }

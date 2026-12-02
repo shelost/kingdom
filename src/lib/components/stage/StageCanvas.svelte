@@ -2,7 +2,7 @@
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
 	import type { StageSiteId } from '$lib/stage/sites';
-	import { DEFAULT_LAYERS, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
 	import type { StageQuality } from '$lib/stage/quality';
 	import type { BattleFit } from '$lib/stage/battle3d';
@@ -23,6 +23,7 @@
 		phase = 0,
 		fit,
 		drive,
+		cast,
 		refocus = 0,
 		sort = 'category',
 		only = false,
@@ -47,6 +48,8 @@
 		phase?: number;
 		fit?: BattleFit;
 		drive?: StageDrive;
+		/** Figures and props a film brings onto the site. */
+		cast?: CastFactory;
 		/** Bump to fly to `view` again when it is already the one chosen. */
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, the one brought forward, and the part of the canvas a panel covers. */
@@ -91,6 +94,7 @@
 			{phase}
 			{fit}
 			{drive}
+			{cast}
 			{refocus}
 			{sort}
 			{only}

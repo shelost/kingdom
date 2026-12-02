@@ -7,6 +7,8 @@
  * Name the faces by position in the prompt ("LEFT face of the sheet = …").
  * `--bust` crops each ch_* portrait to head and chest, so faces stay large enough to copy.
  * Boards wider than 2:1 (swords) are fitted into a 2:1 tile so they don't shrink the faces.
+ * `--hd` is for generators with no such limit (scripts/generate-stills.mjs): a large, lightly
+ * compressed sheet, written beside the small one as `<sheet-name>-hd.jpg`.
  *
  *   node scripts/small-refs.mjs sadaham-rope-cut /ch_sadaham.png /ch_mugwan.png
  *   node scripts/small-refs.mjs --bust rel-yushin-sunduk /ch_kim_yushin.png /ch_sunduk.png
@@ -18,14 +20,15 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const OUT = join(ROOT, 'scripts/.cache/refs-small');
-const LIMIT = 45_000;
+/** Byte limit, tile height, widest sheet and first JPEG quality: GenerateImage's sheet, and the large one. */
+const SMALL = [45_000, 384, 960, 80];
+const HD = [900_000, 900, 1600, 90];
 
 const SHEET_PY = `
 import sys
 from PIL import Image, ImageChops
 import os
-out, limit, bust, refs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4:]
-H = 384
+out, limit, bust, H, cap, quality, refs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]), sys.argv[7:]
 tiles = []
 for ref in refs:
     im = Image.open(ref)
@@ -53,7 +56,7 @@ x = 0
 for t in tiles:
     sheet.paste(t, (x, 0))
     x += t.width + 8
-width, quality = min(sheet.width, 960), 80
+width = min(sheet.width, cap)
 while True:
     im = sheet.resize((width, round(H * width / sheet.width)), Image.LANCZOS)
     im.save(out, 'JPEG', quality=quality)
@@ -72,9 +75,10 @@ function locate(ref) {
 
 const argv = process.argv.slice(2);
 const bust = argv.includes('--bust') ? 0.5 : 0;
-const [name, ...refs] = argv.filter((a) => a !== '--bust');
+const hd = argv.includes('--hd');
+const [name, ...refs] = argv.filter((a) => a !== '--bust' && a !== '--hd');
 if (!name || !refs.length) {
-	console.error('usage: node scripts/small-refs.mjs [--bust] <sheet-name> <ref> [ref…]');
+	console.error('usage: node scripts/small-refs.mjs [--bust] [--hd] <sheet-name> <ref> [ref…]');
 	process.exit(1);
 }
 const files = refs.map((ref) => {
@@ -87,6 +91,7 @@ const files = refs.map((ref) => {
 });
 
 mkdirSync(OUT, { recursive: true });
-const dest = join(OUT, `${name}.jpg`);
-execFileSync('python3', ['-c', SHEET_PY, dest, String(LIMIT), String(bust), ...files], { stdio: 'inherit' });
+const dest = join(OUT, `${name}${hd ? '-hd' : ''}.jpg`);
+const [limit, height, cap, quality] = hd ? HD : SMALL;
+execFileSync('python3', ['-c', SHEET_PY, dest, String(limit), String(bust), String(height), String(cap), String(quality), ...files], { stdio: 'inherit' });
 console.log(dest);

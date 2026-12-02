@@ -8,7 +8,7 @@
 	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, STATUS_LEGEND, eraOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, lightBucket, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
 
@@ -138,6 +138,8 @@
 	let lookEl = $state<HTMLElement | null>(null);
 	let simEl = $state<HTMLElement | null>(null);
 	let Stage = $state<StageCanvasComponent | null>(null);
+	/** A film's set brought onto the site (`?set=`). */
+	let cast = $state.raw<CastFactory | undefined>(undefined);
 	let api: StageApi | null = null;
 	/** Open on desktop; closed on phones so the canvas keeps the first screen. */
 	let aboutOpen = $state(false);
@@ -352,14 +354,35 @@
 			scene = linked.id;
 			year = linked.year;
 		}
-		const opening = { id: site, year, hour };
-		void import('$lib/stage/build/groundPool').then((m) => {
-			m.warmGroundPool();
-			m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour) });
-		});
-		void import('$lib/components/stage/StageCanvas.svelte').then((m) => {
-			Stage = m.default;
-			if (alias && wanted) writeUrl(null);
+		// a film's set, standing still on its site: `?set=pektu` (with `view`, `hour` and `style` to taste)
+		const setName = params.get('set');
+		const staged = setName
+			? import('$lib/film/sets').then((m) => {
+					const def = m.SETS[setName];
+					const on = def && STAGE_SITES.find((x) => x.id === def.site);
+					if (!def || !on) return;
+					show(on);
+					year = def.year;
+					hour = def.hour;
+					cast = def.cast;
+					const framed = params.get('view');
+					if (framed) view = framed;
+				})
+			: Promise.resolve();
+		void staged.then(() => {
+			const h = Number(params.get('hour'));
+			if (params.has('hour') && Number.isFinite(h)) hour = h;
+			const look = params.get('style');
+			if (look && STAGE_LOOKS.some((x) => x.id === look)) style = look as StageStyle;
+			const opening = { id: site, year, hour };
+			void import('$lib/stage/build/groundPool').then((m) => {
+				m.warmGroundPool();
+				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour) });
+			});
+			void import('$lib/components/stage/StageCanvas.svelte').then((m) => {
+				Stage = m.default;
+				if (alias && wanted) writeUrl(null);
+			});
 		});
 		return () => phone.removeEventListener('change', onPhone);
 	});
@@ -403,6 +426,7 @@
 					{only}
 					{selected}
 					{inset}
+					{cast}
 					onselect={choose}
 					onbusy={(b) => (busy = b)}
 					onbuilt={(info) => {

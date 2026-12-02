@@ -11,6 +11,7 @@ import {
 	blendColor,
 	eraActive,
 	weight,
+	type Air,
 	type EraRange,
 	type Label,
 	type Layers,
@@ -432,6 +433,8 @@ export type AssembleOpts = {
 	/** Otherworld sites paint their own sky. */
 	realm?: Realm;
 	weather?: Weather;
+	/** A site whose ground and air change the hour's light. */
+	air?: Air;
 };
 
 function tintWater(root: THREE.Object3D, tint: NonNullable<AssembleOpts['water']>): void {
@@ -557,6 +560,8 @@ export function assemble(o: AssembleOpts): SiteBuild {
 		p.lantern.emissiveIntensity = blend(light, (id) => LAMP_GLOW[id]) * lamp;
 		for (const m of [p.puff, p.cloudSheet]) {
 			blendColor(light, (id) => CLOUD[id].color, m.color);
+			// from above, by day, a cloud sea is the brightest thing in the picture
+			if (o.air?.cloud) m.color.multiplyScalar(1 + (o.air.cloud - 1) * (1 - weight(light, 'night')));
 			m.opacity = blend(light, (id) => CLOUD[id].opacity);
 		}
 		if (mist) {
@@ -622,6 +627,7 @@ export function assemble(o: AssembleOpts): SiteBuild {
 		lamps,
 		realm: o.realm,
 		weather: o.weather ?? (o.realm?.motes ? { motes: o.realm.motes } : {}),
+		air: o.air,
 		height: ground,
 		water,
 		get rising() {

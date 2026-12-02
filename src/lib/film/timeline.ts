@@ -2,7 +2,7 @@
  * Lay a film out in seconds. Everything on screen is a pure function of the
  * clock, so the slider can drop anywhere and the speed can change mid-line.
  */
-import type { Beat, FilmScene, FilmSet, Film, Fx, Transition, Visual } from './types';
+import type { Beat, FilmScene, FilmSet, Film, Fx, Sound, Transition, Visual } from './types';
 
 export type Cue = { i: number; scene: number; beat: Beat; t0: number; t1: number };
 
@@ -19,6 +19,8 @@ export type Shot = {
 	memory: boolean;
 	/** The effects of the beat that brought this picture in. */
 	fx?: Fx[];
+	/** What that beat strikes. */
+	sound?: Sound;
 };
 
 export type SceneMark = { i: number; id: string; label: string; ko?: string; t0: number; t1: number };
@@ -120,7 +122,8 @@ export function layout(film: Film): Timeline {
 					enter,
 					tin: first ? tin : inner,
 					memory: scene.memory,
-					fx: beat.fx
+					fx: beat.fx,
+					sound: beat.sound
 				});
 			}
 			if (spoken(beat)) cues.push({ i: cues.length, scene: si, beat, t0: t, t1: t + hold });

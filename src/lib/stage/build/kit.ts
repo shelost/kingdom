@@ -2273,9 +2273,30 @@ function crownGeometry(kind: TreeKind, far = false): THREE.BufferGeometry {
 	return merged;
 }
 
+/** A whole crown as one lump, for a tree too far off to show more of itself. */
+function speckGeometry(kind: TreeKind): THREE.BufferGeometry {
+	const crown = crownGeometry(kind, true);
+	crown.computeBoundingBox();
+	const centre = crown.boundingBox!.getCenter(new THREE.Vector3());
+	const half = crown.boundingBox!.getSize(new THREE.Vector3()).multiplyScalar(0.46);
+	crown.dispose();
+	const g = new THREE.IcosahedronGeometry(1, 0);
+	// lit from its own middle outward, as the crown it stands for is lit as one mass
+	g.setAttribute('normal', g.getAttribute('position').clone());
+	g.scale(half.x, half.y, half.z);
+	g.translate(centre.x, centre.y, centre.z);
+	return g;
+}
+
 /** Instanced trees. Heights in metres; crowns scale with height. */
 export class Forest {
-	private items: Record<TreeKind, { x: number; y: number; z: number; h: number; rot: number; c: number }[]> = {
+	/**
+	 * Metres (times the scene's detail) past which a tree is drawn as a speck: its whole crown as one
+	 * lump, no trunk, and no shadow of its own. For a forest only ever seen from far off and too many
+	 * to draw whole, like a mountain's pine belt. Left unset, every tree keeps its crown and trunk.
+	 */
+	speck = Infinity;
+	private items: Record<TreeKind, { x: number; y: number; z: number; h: number; rot: number; c: number; stem: boolean }[]> = {
 		pine: [],
 		broad: [],
 		willow: [],
@@ -2286,8 +2307,9 @@ export class Forest {
 	};
 	private rand = rng(41);
 
-	add(kind: TreeKind, x: number, y: number, z: number, h: number): void {
-		this.items[kind].push({ x, y, z, h, rot: this.rand() * Math.PI * 2, c: Math.floor(this.rand() * 10) });
+	/** `stem: false` for a crown seated on a limb that is built elsewhere: it brings no trunk of its own. */
+	add(kind: TreeKind, x: number, y: number, z: number, h: number, stem = true): void {
+		this.items[kind].push({ x, y, z, h, rot: this.rand() * Math.PI * 2, c: Math.floor(this.rand() * 10), stem });
 	}
 
 	get count(): number {
@@ -2303,7 +2325,18 @@ export class Forest {
 			g.translate(0, 0.5, 0);
 			return g;
 		});
-		const sets: { near: THREE.InstancedMesh; far: THREE.InstancedMesh; at: Float32Array; matrix: Float32Array; color: Float32Array }[] = [];
+		const speckAt = this.speck;
+		const sets: {
+			near: THREE.InstancedMesh;
+			far: THREE.InstancedMesh;
+			/** Only where the forest has a speck distance: the lumps, the trunks, and where each trunk stands. */
+			speck: THREE.InstancedMesh | null;
+			stem: THREE.InstancedMesh;
+			stems: Float32Array | null;
+			at: Float32Array;
+			matrix: Float32Array;
+			color: Float32Array;
+		}[] = [];
 		for (const kind of Object.keys(this.items) as TreeKind[]) {
 			const list = this.items[kind];
 			if (!list.length) continue;
@@ -2320,7 +2353,8 @@ export class Forest {
 				const palette = TREE_COLORS[kind];
 				color.set(palette[t.c % palette.length]);
 				near.setColorAt(i, color);
-				m.compose(new THREE.Vector3(t.x, t.y - 0.3, t.z), new THREE.Quaternion().setFromAxisAngle(Y, t.rot), new THREE.Vector3(t.h * 0.9, t.h * trunkShare + 0.3, t.h * 0.9));
+				const girth = t.stem ? t.h * 0.9 : 0;
+				m.compose(new THREE.Vector3(t.x, t.y - 0.3, t.z), new THREE.Quaternion().setFromAxisAngle(Y, t.rot), new THREE.Vector3(girth, t.stem ? t.h * trunkShare + 0.3 : 0, girth));
 				stem.setMatrixAt(i, m);
 				at.set([t.x, t.y + t.h * 0.6, t.z], i * 3);
 			});
@@ -2337,7 +2371,16 @@ export class Forest {
 			const tint = (near.instanceColor!.array as Float32Array).slice();
 			far.setColorAt(0, color);
 			far.count = 0;
-			sets.push({ near, far, at, matrix, color: tint });
+			let speck: THREE.InstancedMesh | null = null;
+			if (speckAt < Infinity) {
+				speck = new THREE.InstancedMesh(keptGeometry(`crown:${kind}:speck`, () => speckGeometry(kind)), p.foliage, n);
+				speck.receiveShadow = true;
+				speck.boundingSphere = near.boundingSphere!.clone();
+				speck.setColorAt(0, color);
+				speck.count = 0;
+				group.add(speck);
+			}
+			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, at, matrix, color: tint });
 			group.add(near, far, stem);
 		}
 
@@ -2350,19 +2393,33 @@ export class Forest {
 			last.copy(camera);
 			lastDetail = detail;
 			const r2 = reach * reach;
+			const out2 = (speckAt * detail) ** 2;
 			for (const s of sets) {
 				const nm = s.near.instanceMatrix.array as Float32Array;
 				const fm = s.far.instanceMatrix.array as Float32Array;
 				const nc = s.near.instanceColor!.array as Float32Array;
 				const fc = s.far.instanceColor!.array as Float32Array;
+				const sm = s.speck ? (s.speck.instanceMatrix.array as Float32Array) : null;
+				const sc = s.speck ? (s.speck.instanceColor!.array as Float32Array) : null;
+				const tm = s.stems ? (s.stem.instanceMatrix.array as Float32Array) : null;
 				let a = 0;
 				let b = 0;
+				let c = 0;
 				const n = s.at.length / 3;
 				for (let i = 0; i < n; i++) {
 					const dx = s.at[i * 3] - camera.x;
 					const dy = s.at[i * 3 + 1] - camera.y;
 					const dz = s.at[i * 3 + 2] - camera.z;
-					const close = dx * dx + dy * dy + dz * dz < r2;
+					const d2 = dx * dx + dy * dy + dz * dz;
+					if (sm && sc && d2 > out2) {
+						sm.set(s.matrix.subarray(i * 16, i * 16 + 16), c * 16);
+						sc.set(s.color.subarray(i * 3, i * 3 + 3), c * 3);
+						c++;
+						continue;
+					}
+					const close = d2 < r2;
+					// a trunk for every tree that still has its crown, in the order they come
+					if (tm && s.stems) tm.set(s.stems.subarray(i * 16, i * 16 + 16), (a + b) * 16);
 					const k = close ? a++ : b++;
 					(close ? nm : fm).set(s.matrix.subarray(i * 16, i * 16 + 16), k * 16);
 					(close ? nc : fc).set(s.color.subarray(i * 3, i * 3 + 3), k * 3);
@@ -2372,6 +2429,13 @@ export class Forest {
 				for (const mesh of [s.near, s.far]) {
 					mesh.instanceMatrix.needsUpdate = true;
 					mesh.instanceColor!.needsUpdate = true;
+				}
+				if (s.speck) {
+					s.speck.count = c;
+					s.speck.instanceMatrix.needsUpdate = true;
+					s.speck.instanceColor!.needsUpdate = true;
+					s.stem.count = a + b;
+					s.stem.instanceMatrix.needsUpdate = true;
 				}
 			}
 		};
