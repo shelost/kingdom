@@ -281,38 +281,43 @@ export const INSPIRATIONS: Inspiration[] = [
 
 /**
  * The cultural map a work belongs to, from broad to narrow: a region (Western, Eastern,
- * African), a realm (European, East Asian…), a sphere (the culture whose story it tells), and
- * the nation it was made in. A Japanese print of Zhang Fei reads East Asian / Chinese / Japan.
+ * African), a realm (European, American, East Asian…), a mythos (the culture whose story it
+ * tells), and the nation it was made in. A Japanese print of Zhang Fei reads
+ * East Asian / Chinese / Japan.
  */
 export type Region = 'Western' | 'Eastern' | 'African';
-export type Realm = 'European' | 'East Asian' | 'West Asian' | 'South Asian' | 'African';
-export type Sphere =
+export type Realm = 'European' | 'American' | 'East Asian' | 'West Asian' | 'South Asian' | 'African';
+export type Mythos =
 	| 'Greco-Roman'
 	| 'Germanic'
 	| 'Celtic'
-	| 'European'
+	| 'Slavic'
 	| 'Christian'
-	| 'Buddhist'
+	| 'European'
+	| 'American'
 	| 'Chinese'
 	| 'Japanese'
 	| 'Korean'
-	| 'African'
+	| 'Buddhist'
 	| 'Persian'
-	| 'Indian';
+	| 'Indian'
+	| 'African';
 
 export const REGIONS: { id: Region; icon: string; realms: Realm[] }[] = [
-	{ id: 'Western', icon: 'west', realms: ['European'] },
+	{ id: 'Western', icon: 'west', realms: ['European', 'American'] },
 	{ id: 'Eastern', icon: 'east', realms: ['East Asian', 'West Asian', 'South Asian'] },
 	{ id: 'African', icon: 'public', realms: ['African'] }
 ];
 
-/** Every sphere, in order, with its icon and the realm it sits in. Spheres with no works yet are kept for later. */
-export const SPHERES: { id: Sphere; icon: string; realm: Realm; note: string }[] = [
+/** Every mythos, in order, with its icon and the realm it sits in. Ones with no works yet are kept for later. */
+export const MYTHOS: { id: Mythos; icon: string; realm: Realm; note: string }[] = [
 	{ id: 'Greco-Roman', icon: 'account_balance', realm: 'European', note: 'Greece, Rome and the Etruscans; their gods and heroes' },
 	{ id: 'Germanic', icon: 'swords', realm: 'European', note: 'Germanic and Norse: the Nibelungs, the Eddas, Wagner' },
 	{ id: 'Celtic', icon: 'forest', realm: 'European', note: 'Gauls, Britons and the Irish cycles' },
+	{ id: 'Slavic', icon: 'bolt', realm: 'European', note: 'Perun and the Slavic gods, Rus and Russia’s own history' },
 	{ id: 'Christian', icon: 'church', realm: 'European', note: 'The Bible, the saints and Christian art' },
-	{ id: 'European', icon: 'castle', realm: 'European', note: 'European history and art outside the spheres above: Slavic, Iberian, Romantic, modern' },
+	{ id: 'European', icon: 'castle', realm: 'European', note: 'European history and art outside the mythoi above: Iberian, Romantic, modern' },
+	{ id: 'American', icon: 'star', realm: 'American', note: 'The American republic and the images it made of itself' },
 	{ id: 'Chinese', icon: 'fort', realm: 'East Asian', note: 'China’s history, empire and the Three Kingdoms' },
 	{ id: 'Japanese', icon: 'waves', realm: 'East Asian', note: 'Japan’s own subjects' },
 	{ id: 'Korean', icon: 'landscape', realm: 'East Asian', note: 'Korea’s myths, kingdoms and heroes' },
@@ -323,7 +328,7 @@ export const SPHERES: { id: Sphere; icon: string; realm: Realm; note: string }[]
 ];
 
 export const regionOf = (realm: Realm): Region => REGIONS.find((r) => r.realms.includes(realm))!.id;
-export const sphereIcon = (s: Sphere) => SPHERES.find((x) => x.id === s)?.icon ?? 'category';
+export const mythosIcon = (s: Mythos) => MYTHOS.find((x) => x.id === s)?.icon ?? 'category';
 
 /** A flag for each nation a work was made in; ancient states get a column. */
 export const ORIGIN_FLAG: Record<string, string> = {
@@ -343,7 +348,7 @@ export const ORIGIN_FLAG: Record<string, string> = {
 	Senegal: '🇸🇳',
 	Spain: '🇪🇸',
 	Sweden: '🇸🇪',
-	'United States': '🇺🇸'
+	America: '🇺🇸'
 };
 
 /** What a picture is for. */
@@ -360,6 +365,8 @@ export type Extra = { src: string; caption: string; href?: string };
 export type Art = {
 	id: string;
 	src: string;
+	/** CSS object-position for the thumbnail crop, so heads and faces stay in frame. */
+	focus?: string;
 	/** Other views, versions and companion pieces, from Wikimedia Commons. */
 	more?: Extra[];
 	title: string;
@@ -370,7 +377,7 @@ export type Art = {
 	where?: string;
 	sure: Sure;
 	realm: Realm;
-	spheres: Sphere[];
+	mythos: Mythos[];
 	origin: string[];
 	/** A Korean kingdom's flag, when the work comes from one. */
 	kingdom?: 'goguryeo' | 'silla' | 'baekje';
@@ -410,7 +417,7 @@ export const ART: Art[] = [
 		where: 'Museo del Prado, Madrid (oil sketch for the Royal Palace ceiling)',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Spain'],
 		era: 'Late Baroque',
 		medium: 'Oil',
@@ -423,6 +430,7 @@ export const ART: Art[] = [
 	{
 		id: 'prometheus-heracles',
 		src: I('prometheus-freed-by-heracles.jpg'),
+		focus: '50% 35%',
 		more: [
 			{ src: `${T}5/56/Augusteum_Deckengem%C3%A4lde_%28Griepenkerl%29.jpg/1280px-Augusteum_Deckengem%C3%A4lde_%28Griepenkerl%29.jpg`, caption: 'The Prometheus cycle in place on the Augusteum ceiling', href: C('Augusteum_Deckengemälde_(Griepenkerl).jpg') },
 			{ src: `${W}a/a4/Griepenkerl%2C_Prometheus_Bound.jpg`, caption: 'Its companion panel, Prometheus Bound', href: C('Griepenkerl,_Prometheus_Bound.jpg') }
@@ -434,7 +442,7 @@ export const ART: Art[] = [
 		where: 'Prometheus cycle, Augusteum, Oldenburg',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Germany', 'Austria'],
 		era: 'Academic art',
 		medium: 'Oil',
@@ -447,6 +455,7 @@ export const ART: Art[] = [
 	{
 		id: 'prometheus-bound-adam',
 		src: I('prometheus-bound.jpg'),
+		focus: '50% 20%',
 		more: [{ src: `${T}9/9f/Prometheus_Adam_Louvre_MR1745.jpg/1280px-Prometheus_Adam_Louvre_MR1745.jpg`, caption: 'The whole marble in the Louvre', href: C('Prometheus_Adam_Louvre_MR1745.jpg') }],
 		title: 'Prometheus Bound',
 		artist: 'Nicolas-Sébastien Adam',
@@ -455,7 +464,7 @@ export const ART: Art[] = [
 		where: 'Louvre, Paris',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['France'],
 		era: 'Rococo',
 		medium: 'Marble',
@@ -467,15 +476,16 @@ export const ART: Art[] = [
 	{
 		id: 'prometheus-alcatraz',
 		src: I('prometheus-on-alcatraz.jpg'),
+		focus: '48% 50%',
 		title: 'Prometheus on Alcatraz (proposal)',
 		artist: 'Rendering for Ross Calvin’s proposal',
 		year: 2025,
 		date: '2025',
 		where: 'Proposed for Alcatraz Island, San Francisco Bay; not built',
 		sure: 'probable',
-		realm: 'European',
-		spheres: ['Greco-Roman'],
-		origin: ['United States'],
+		realm: 'American',
+		mythos: ['Greco-Roman', 'American'],
+		origin: ['America'],
 		era: 'Contemporary',
 		medium: 'Digital rendering',
 		themes: ['Monuments'],
@@ -486,15 +496,16 @@ export const ART: Art[] = [
 	{
 		id: 'prometheus-starbase',
 		src: I('prometheus-at-starbase.jpg'),
+		focus: '50% 12%',
 		title: 'Prometheus',
 		artist: 'Probably Atelier Missor',
 		year: 2025,
 		date: '2020s',
 		where: 'Starbase, Texas (?)',
 		sure: 'probable',
-		realm: 'European',
-		spheres: ['Greco-Roman'],
-		origin: ['United States'],
+		realm: 'American',
+		mythos: ['Greco-Roman', 'American'],
+		origin: ['America'],
 		era: 'Contemporary',
 		medium: 'Gilded bronze',
 		themes: ['Monuments'],
@@ -505,13 +516,14 @@ export const ART: Art[] = [
 	{
 		id: 'jupiter-rolli',
 		src: I('jupiter.webp'),
+		focus: '50% 20%',
 		title: 'Jupiter',
 		artist: 'Gianluca Rolli',
 		year: 2017,
 		date: 'c. 2017',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Italy'],
 		era: 'Contemporary',
 		medium: 'Digital illustration',
@@ -524,6 +536,7 @@ export const ART: Art[] = [
 	{
 		id: 'laocoon',
 		src: I('laocoon-and-his-sons.webp'),
+		focus: '50% 20%',
 		more: [{ src: `${T}5/50/Laocoon_group%2C_lateral_view.jpg/1280px-Laocoon_group%2C_lateral_view.jpg`, caption: 'From the side', href: C('Laocoon_group,_lateral_view.jpg') }],
 		title: 'Laocoön and His Sons',
 		artist: 'Agesander, Athenodoros and Polydorus of Rhodes',
@@ -532,7 +545,7 @@ export const ART: Art[] = [
 		where: 'Vatican Museums',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Greece'],
 		era: 'Hellenistic',
 		medium: 'Marble',
@@ -545,6 +558,7 @@ export const ART: Art[] = [
 	{
 		id: 'winged-victory',
 		src: I('winged-victory-of-samothrace.jpg'),
+		focus: '50% 30%',
 		more: [{ src: `${T}5/57/Victoire_de_Samothrace_-_vue_de_trois-quart_gauche%2C_gros_plan_de_la_statue_%282%29.JPG/1280px-Victoire_de_Samothrace_-_vue_de_trois-quart_gauche%2C_gros_plan_de_la_statue_%282%29.JPG`, caption: 'Three-quarter view, the wind in the drapery', href: C('Victoire_de_Samothrace_-_vue_de_trois-quart_gauche,_gros_plan_de_la_statue_(2).JPG') }],
 		title: 'Winged Victory of Samothrace',
 		artist: 'Unknown Hellenistic sculptor',
@@ -553,7 +567,7 @@ export const ART: Art[] = [
 		where: 'Louvre, Paris',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Greece'],
 		era: 'Hellenistic',
 		medium: 'Marble',
@@ -566,6 +580,7 @@ export const ART: Art[] = [
 	{
 		id: 'wounded-achilles',
 		src: I('the-wounded-achilles.jpg'),
+		focus: '35% 50%',
 		more: [{ src: `${T}1/16/The_Wounded_Achilles_by_Filippo_Albacini%2C_1825%2C_marble_-_Sculpture_Gallery%2C_Chatsworth_House_-_Derbyshire%2C_England_-_DSC03531.jpg/1280px-The_Wounded_Achilles_by_Filippo_Albacini%2C_1825%2C_marble_-_Sculpture_Gallery%2C_Chatsworth_House_-_Derbyshire%2C_England_-_DSC03531.jpg`, caption: 'Albacini’s marble at Chatsworth', href: C('The_Wounded_Achilles_by_Filippo_Albacini,_1825,_marble_-_Sculpture_Gallery,_Chatsworth_House_-_Derbyshire,_England_-_DSC03531.jpg') }],
 		title: 'The Wounded Achilles',
 		artist: 'After Filippo Albacini',
@@ -574,7 +589,7 @@ export const ART: Art[] = [
 		where: 'Original at Chatsworth House; this is a cast',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Italy'],
 		era: 'Neoclassicism',
 		medium: 'Marble (cast)',
@@ -587,6 +602,7 @@ export const ART: Art[] = [
 	{
 		id: 'braschi-antinous',
 		src: I('the-braschi-antinous.jpg'),
+		focus: '35% 20%',
 		more: [{ src: `${T}5/59/Antinous_Pio-Clementino_Inv256.jpg/1280px-Antinous_Pio-Clementino_Inv256.jpg`, caption: 'The whole statue', href: C('Antinous_Pio-Clementino_Inv256.jpg') }],
 		title: 'The Braschi Antinous',
 		artist: 'Roman, Hadrianic',
@@ -595,7 +611,7 @@ export const ART: Art[] = [
 		where: 'Vatican Museums, Sala Rotonda',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Rome'],
 		era: 'Roman Imperial',
 		medium: 'Marble',
@@ -607,6 +623,7 @@ export const ART: Art[] = [
 	{
 		id: 'bust-antinous',
 		src: I('bust-of-antinous.jpg'),
+		focus: '50% 25%',
 		title: 'Bust of Antinous',
 		artist: 'Roman, Hadrianic',
 		year: 135,
@@ -614,7 +631,7 @@ export const ART: Art[] = [
 		where: 'State Hermitage Museum, St Petersburg',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Rome'],
 		era: 'Roman Imperial',
 		medium: 'Marble',
@@ -626,6 +643,7 @@ export const ART: Art[] = [
 	{
 		id: 'augustus',
 		src: I('augustus-of-prima-porta.jpg'),
+		focus: '50% 12%',
 		title: 'Augustus of Prima Porta',
 		artist: 'Roman',
 		year: 20,
@@ -633,7 +651,7 @@ export const ART: Art[] = [
 		where: 'Vatican Museums, Braccio Nuovo',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Rome'],
 		era: 'Roman Imperial',
 		medium: 'Marble',
@@ -646,6 +664,7 @@ export const ART: Art[] = [
 	{
 		id: 'julius-caesar',
 		src: I('julius-caesar.jpg'),
+		focus: '50% 8%',
 		title: 'Julius Caesar',
 		artist: 'Nicolas Coustou',
 		year: 1696,
@@ -653,7 +672,7 @@ export const ART: Art[] = [
 		where: 'Louvre, Paris',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['France'],
 		era: 'Baroque',
 		medium: 'Marble',
@@ -666,13 +685,14 @@ export const ART: Art[] = [
 	{
 		id: 'alexander',
 		src: I('bust-of-alexander-the-great.jpg'),
+		focus: '50% 30%',
 		title: 'Bust of Alexander the Great',
 		artist: 'Roman copy of a Greek original',
 		year: 0,
 		date: 'Roman copy',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Rome'],
 		era: 'Roman Imperial',
 		medium: 'Marble',
@@ -684,6 +704,7 @@ export const ART: Art[] = [
 	{
 		id: 'hannibal',
 		src: I('the-capuan-bust-of-hannibal.jpg'),
+		focus: '50% 30%',
 		more: [{ src: `${W}7/7e/Capuan_Bust_of_Hannibal_after_Giuseppe_Daniele_1781.png`, caption: 'The bust as engraved in 1781', href: C('Capuan_Bust_of_Hannibal_after_Giuseppe_Daniele_1781.png') }],
 		title: 'The Capuan Bust of Hannibal',
 		artist: 'Roman',
@@ -692,7 +713,7 @@ export const ART: Art[] = [
 		where: 'Naples National Archaeological Museum',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Ancient Rome'],
 		era: 'Roman Republic',
 		medium: 'Marble',
@@ -704,6 +725,7 @@ export const ART: Art[] = [
 	{
 		id: 'leonidas',
 		src: I('leonidas-at-thermopylae.jpg'),
+		focus: '45% 50%',
 		title: 'Leonidas',
 		artist: 'Vasos Falireas',
 		year: 1955,
@@ -711,7 +733,7 @@ export const ART: Art[] = [
 		where: 'Thermopylae, Greece',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Greece'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -724,6 +746,7 @@ export const ART: Art[] = [
 	{
 		id: 'sarcophagus-spouses',
 		src: I('sarcophagus-of-the-spouses.jpg'),
+		focus: '62% 50%',
 		title: 'Sarcophagus of the Spouses',
 		artist: 'Etruscan',
 		year: -520,
@@ -731,7 +754,7 @@ export const ART: Art[] = [
 		where: 'National Etruscan Museum, Villa Giulia, Rome',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Etruria'],
 		era: 'Archaic',
 		medium: 'Terracotta',
@@ -751,7 +774,7 @@ export const ART: Art[] = [
 		where: 'Apostolic Palace, Vatican',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Italy'],
 		era: 'Renaissance',
 		medium: 'Fresco',
@@ -764,6 +787,7 @@ export const ART: Art[] = [
 	{
 		id: 'psyche',
 		src: I('psyche-revived-by-cupids-kiss.jpg'),
+		focus: '30% 50%',
 		more: [{ src: `${T}b/b7/Amor-Psyche-Canova-JBU06.JPG/1280px-Amor-Psyche-Canova-JBU06.JPG`, caption: 'From the other side', href: C('Amor-Psyche-Canova-JBU06.JPG') }],
 		title: 'Psyche Revived by Cupid’s Kiss',
 		artist: 'Antonio Canova',
@@ -772,7 +796,7 @@ export const ART: Art[] = [
 		where: 'Louvre, Paris',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Greco-Roman'],
+		mythos: ['Greco-Roman'],
 		origin: ['Italy'],
 		era: 'Neoclassicism',
 		medium: 'Marble',
@@ -793,7 +817,7 @@ export const ART: Art[] = [
 		where: 'Ca’ Rezzonico, Venice',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['Italy'],
 		era: 'Rococo',
 		medium: 'Ceiling painting',
@@ -806,6 +830,7 @@ export const ART: Art[] = [
 	{
 		id: 'tiepolo-norton-simon',
 		src: I('virtue-and-nobility-putting-ignorance-to-flight.jpg'),
+		focus: '50% 45%',
 		title: 'Virtue and Nobility Putting Ignorance to Flight',
 		artist: 'Giambattista Tiepolo',
 		year: 1745,
@@ -813,7 +838,7 @@ export const ART: Art[] = [
 		where: 'Norton Simon Museum, Pasadena',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['Italy'],
 		era: 'Rococo',
 		medium: 'Oil',
@@ -828,6 +853,7 @@ export const ART: Art[] = [
 	{
 		id: 'ludovisi-gaul',
 		src: I('the-ludovisi-gaul.jpg'),
+		focus: '50% 15%',
 		more: [{ src: `${T}0/0d/Ludovisi_Gaul_Altemps_Inv8608_n3.jpg/1280px-Ludovisi_Gaul_Altemps_Inv8608_n3.jpg`, caption: 'From the front', href: C('Ludovisi_Gaul_Altemps_Inv8608_n3.jpg') }],
 		title: 'Gaul Killing Himself and His Wife (the Ludovisi Gaul)',
 		artist: 'Roman copy of a Pergamene bronze',
@@ -836,7 +862,7 @@ export const ART: Art[] = [
 		where: 'Palazzo Altemps, Rome',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Celtic', 'Greco-Roman'],
+		mythos: ['Celtic', 'Greco-Roman'],
 		origin: ['Ancient Greece', 'Ancient Rome'],
 		era: 'Hellenistic',
 		medium: 'Marble',
@@ -850,6 +876,7 @@ export const ART: Art[] = [
 	{
 		id: 'dying-gaul',
 		src: I('the-dying-gaul.jpg'),
+		focus: '45% 50%',
 		title: 'The Dying Gaul',
 		artist: 'Roman copy of a Pergamene bronze',
 		year: -225,
@@ -857,7 +884,7 @@ export const ART: Art[] = [
 		where: 'Capitoline Museums, Rome',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Celtic', 'Greco-Roman'],
+		mythos: ['Celtic', 'Greco-Roman'],
 		origin: ['Ancient Greece', 'Ancient Rome'],
 		era: 'Hellenistic',
 		medium: 'Marble',
@@ -870,6 +897,7 @@ export const ART: Art[] = [
 	{
 		id: 'cuchulain',
 		src: I('cuchulain-in-battle.jpg'),
+		focus: '50% 20%',
 		title: 'Cuchulain in Battle',
 		artist: 'J. C. Leyendecker',
 		year: 1910,
@@ -877,8 +905,8 @@ export const ART: Art[] = [
 		where: 'Plate in T. W. Rolleston, Myths and Legends of the Celtic Race',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Celtic'],
-		origin: ['United States'],
+		mythos: ['Celtic'],
+		origin: ['America'],
 		era: 'Golden Age of Illustration',
 		medium: 'Illustration',
 		themes: ['Warriors', 'Gods at war'],
@@ -899,7 +927,7 @@ export const ART: Art[] = [
 		where: 'For the first Bayreuth Ring',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Germanic'],
+		mythos: ['Germanic'],
 		origin: ['Austria', 'Germany'],
 		era: 'Romanticism',
 		medium: 'Stage design',
@@ -912,6 +940,7 @@ export const ART: Art[] = [
 	{
 		id: 'rhinemaidens',
 		src: I('siegfried-and-the-rhinemaidens.jpg'),
+		focus: '40% 55%',
 		title: 'Siegfried and the Rhinemaidens',
 		artist: 'Arthur Rackham',
 		year: 1911,
@@ -919,7 +948,7 @@ export const ART: Art[] = [
 		where: 'Illustration for Siegfried and the Twilight of the Gods',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Germanic'],
+		mythos: ['Germanic'],
 		origin: ['England'],
 		era: 'Golden Age of Illustration',
 		medium: 'Illustration',
@@ -939,7 +968,7 @@ export const ART: Art[] = [
 		where: 'Nibelungen Halls, Munich Residenz',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Germanic'],
+		mythos: ['Germanic'],
 		origin: ['Germany'],
 		era: 'Nazarene',
 		medium: 'Fresco',
@@ -952,6 +981,7 @@ export const ART: Art[] = [
 	{
 		id: 'thor-giants',
 		src: I('thors-fight-with-the-giants.jpg'),
+		focus: '50% 15%',
 		more: [{ src: `${T}b/b8/Hammar-h%C3%A4mtningen_I._Thors_uppvaknande_-_M%C3%A5rten_Eskil_Winge.jpg/1280px-Hammar-h%C3%A4mtningen_I._Thors_uppvaknande_-_M%C3%A5rten_Eskil_Winge.jpg`, caption: 'Winge’s Thor waking to find his hammer gone', href: C('Hammar-hämtningen_I._Thors_uppvaknande_-_Mårten_Eskil_Winge.jpg') }],
 		title: 'Thor’s Fight with the Giants',
 		artist: 'Mårten Eskil Winge',
@@ -960,7 +990,7 @@ export const ART: Art[] = [
 		where: 'Nationalmuseum, Stockholm',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Germanic'],
+		mythos: ['Germanic'],
 		origin: ['Sweden'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -975,6 +1005,7 @@ export const ART: Art[] = [
 	{
 		id: 'fallen-angel',
 		src: I('the-fallen-angel.webp'),
+		focus: '40% 50%',
 		more: [{ src: `${T}3/31/Alexandre_Cabanel_-_Fallen_Angel_%28cropped%29.jpg/1280px-Alexandre_Cabanel_-_Fallen_Angel_%28cropped%29.jpg`, caption: 'The face: a tear held back behind the arm', href: C('Alexandre_Cabanel_-_Fallen_Angel_(cropped).jpg') }],
 		title: 'The Fallen Angel',
 		artist: 'Alexandre Cabanel',
@@ -983,7 +1014,7 @@ export const ART: Art[] = [
 		where: 'Musée Fabre, Montpellier',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['France'],
 		era: 'Academic art',
 		medium: 'Oil',
@@ -1004,7 +1035,7 @@ export const ART: Art[] = [
 		where: 'Laing Art Gallery, Newcastle',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['England'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1025,7 +1056,7 @@ export const ART: Art[] = [
 		where: 'National Gallery of Art, Washington',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['England'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1046,7 +1077,7 @@ export const ART: Art[] = [
 		where: 'Louvre, Paris',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['England'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1065,7 +1096,7 @@ export const ART: Art[] = [
 		date: '1831 (mezzotint after his 1819 painting)',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['England'],
 		era: 'Romanticism',
 		medium: 'Mezzotint',
@@ -1078,6 +1109,7 @@ export const ART: Art[] = [
 	{
 		id: 'pieta',
 		src: I('pieta.jpg'),
+		focus: '50% 35%',
 		title: 'Pietà',
 		artist: 'Michelangelo',
 		year: 1499,
@@ -1085,7 +1117,7 @@ export const ART: Art[] = [
 		where: 'St Peter’s Basilica, Rome',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['Italy'],
 		era: 'Renaissance',
 		medium: 'Marble',
@@ -1098,6 +1130,7 @@ export const ART: Art[] = [
 	{
 		id: 'veiled-virgin',
 		src: I('the-veiled-virgin.jpg'),
+		focus: '50% 30%',
 		more: [{ src: `${T}6/6c/Veiled_virgin.jpg/1280px-Veiled_virgin.jpg`, caption: 'In its case', href: C('Veiled_virgin.jpg') }],
 		title: 'The Veiled Virgin',
 		artist: 'Giovanni Strazza',
@@ -1106,7 +1139,7 @@ export const ART: Art[] = [
 		where: 'Presentation Convent, St. John’s, Newfoundland',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian'],
+		mythos: ['Christian'],
 		origin: ['Italy'],
 		era: 'Academic art',
 		medium: 'Marble',
@@ -1118,13 +1151,14 @@ export const ART: Art[] = [
 	{
 		id: 'triumph-christianity',
 		src: I('the-triumph-of-christianity-over-paganism.webp'),
+		focus: '50% 15%',
 		title: 'The Triumph of Christianity over Paganism',
 		artist: 'Gustave Doré',
 		year: 1868,
 		date: 'c. 1868',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['Christian', 'Greco-Roman'],
+		mythos: ['Christian', 'Greco-Roman'],
 		origin: ['France'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1137,6 +1171,7 @@ export const ART: Art[] = [
 	{
 		id: 'constantine',
 		src: I('constantine-the-great-york.jpg'),
+		focus: '45% 50%',
 		more: [{ src: `${W}b/bd/Constantine_The_Great_York_Minster_-_geograph.org.uk_-_3613262.jpg`, caption: 'Below the Minster', href: C('Constantine_The_Great_York_Minster_-_geograph.org.uk_-_3613262.jpg') }],
 		title: 'Constantine the Great',
 		artist: 'Philip Jackson',
@@ -1145,7 +1180,7 @@ export const ART: Art[] = [
 		where: 'York Minster, England, where he was proclaimed emperor',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['Christian', 'Greco-Roman'],
+		mythos: ['Christian', 'Greco-Roman'],
 		origin: ['England'],
 		era: 'Contemporary',
 		medium: 'Bronze',
@@ -1166,9 +1201,9 @@ export const ART: Art[] = [
 		date: '1836',
 		where: 'New-York Historical Society',
 		sure: 'certain',
-		realm: 'European',
-		spheres: ['European'],
-		origin: ['United States'],
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
 		era: 'Romanticism',
 		medium: 'Oil',
 		themes: ['Empire', 'Fall of cities'],
@@ -1187,9 +1222,9 @@ export const ART: Art[] = [
 		date: '1836',
 		where: 'New-York Historical Society',
 		sure: 'certain',
-		realm: 'European',
-		spheres: ['European'],
-		origin: ['United States'],
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
 		era: 'Romanticism',
 		medium: 'Oil',
 		themes: ['Fall of cities', 'Empire'],
@@ -1201,6 +1236,7 @@ export const ART: Art[] = [
 	{
 		id: 'sadak',
 		src: I('sadak-in-search-of-the-waters-of-oblivion.jpg'),
+		focus: '50% 70%',
 		more: [{ src: `${T}2/2f/Horror_und_Delight-Martin-Sadak_in_Search_of_the_Waters_of_Oblivion_DSC2259.jpg/1280px-Horror_und_Delight-Martin-Sadak_in_Search_of_the_Waters_of_Oblivion_DSC2259.jpg`, caption: 'On the gallery wall, for its size', href: C('Horror_und_Delight-Martin-Sadak_in_Search_of_the_Waters_of_Oblivion_DSC2259.jpg') }],
 		title: 'Sadak in Search of the Waters of Oblivion',
 		artist: 'John Martin',
@@ -1209,7 +1245,7 @@ export const ART: Art[] = [
 		where: 'Saint Louis Art Museum',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['England'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1228,7 +1264,7 @@ export const ART: Art[] = [
 		date: '1865 (signed)',
 		sure: 'probable',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['Russia'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1247,7 +1283,7 @@ export const ART: Art[] = [
 		date: '19th century (?)',
 		sure: 'unknown',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['Russia'],
 		era: 'Romanticism',
 		medium: 'Oil',
@@ -1260,6 +1296,7 @@ export const ART: Art[] = [
 	{
 		id: 'repin-ivan',
 		src: I('ivan-the-terrible-and-his-son-ivan.jpg'),
+		focus: '45% 50%',
 		more: [{ src: `${W}c/c6/Ivan_the_Terrible_by_Repin_%282011%29_FRAME_by_shakko_01.jpg`, caption: 'In its frame at the Tretyakov', href: C('Ivan_the_Terrible_by_Repin_(2011)_FRAME_by_shakko_01.jpg') }],
 		title: 'Ivan the Terrible and His Son Ivan',
 		artist: 'Ilya Repin',
@@ -1268,7 +1305,7 @@ export const ART: Art[] = [
 		where: 'Tretyakov Gallery, Moscow',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['Slavic'],
 		origin: ['Russia'],
 		era: 'Realism',
 		medium: 'Oil',
@@ -1281,13 +1318,14 @@ export const ART: Art[] = [
 	{
 		id: 'perun',
 		src: I('perun.jpg'),
+		focus: '50% 25%',
 		title: 'Perun',
 		artist: 'Unidentified',
 		year: 2010,
 		date: 'contemporary (?)',
 		sure: 'unknown',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['Slavic'],
 		origin: ['Russia'],
 		era: 'Contemporary',
 		medium: 'Painting',
@@ -1300,6 +1338,7 @@ export const ART: Art[] = [
 	{
 		id: 'death-of-marat',
 		src: I('the-death-of-marat.jpg'),
+		focus: '40% 35%',
 		more: [{ src: `${T}1/1b/Jacques-louis_david%2C_la_morte_di_marat%2C_1793%2C_05_lettera.jpg/1280px-Jacques-louis_david%2C_la_morte_di_marat%2C_1793%2C_05_lettera.jpg`, caption: 'Detail: the letter in his hand', href: C('Jacques-louis_david,_la_morte_di_marat,_1793,_05_lettera.jpg') }],
 		title: 'The Death of Marat',
 		artist: 'Jacques-Louis David',
@@ -1308,7 +1347,7 @@ export const ART: Art[] = [
 		where: 'Royal Museums of Fine Arts of Belgium, Brussels',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['France'],
 		era: 'Neoclassicism',
 		medium: 'Oil',
@@ -1321,6 +1360,7 @@ export const ART: Art[] = [
 	{
 		id: 'napoleon-alps',
 		src: I('napoleon-crossing-the-alps.jpg'),
+		focus: '50% 15%',
 		more: [
 			{ src: `${W}7/72/Bonaparte_David_Charlottenburg.jpg`, caption: 'The Charlottenburg version, one of five', href: C('Bonaparte_David_Charlottenburg.jpg') },
 			{ src: `${W}6/6e/David_-_Napoleon_crossing_the_Alps_-_Malmaison1_detail1.jpg`, caption: 'Detail: the face', href: C('David_-_Napoleon_crossing_the_Alps_-_Malmaison1_detail1.jpg') }
@@ -1332,7 +1372,7 @@ export const ART: Art[] = [
 		where: 'Château de Malmaison and other versions',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['France'],
 		era: 'Neoclassicism',
 		medium: 'Oil',
@@ -1345,6 +1385,7 @@ export const ART: Art[] = [
 	{
 		id: 'lady-of-elche',
 		src: I('lady-of-elche.jpg'),
+		focus: '50% 25%',
 		title: 'Lady of Elche',
 		artist: 'Iberian',
 		year: -400,
@@ -1352,7 +1393,7 @@ export const ART: Art[] = [
 		where: 'National Archaeological Museum, Madrid',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['European'],
 		origin: ['Spain'],
 		era: 'Iberian',
 		medium: 'Limestone',
@@ -1364,6 +1405,7 @@ export const ART: Art[] = [
 	{
 		id: 'motherland-calls',
 		src: I('the-motherland-calls.jpg'),
+		focus: '50% 25%',
 		more: [{ src: `${W}9/9f/The_Motherland_Calls_and_All_Saints_church_on_Mamayev_Kurgan.jpg`, caption: 'On Mamayev Kurgan, with the church below', href: C('The_Motherland_Calls_and_All_Saints_church_on_Mamayev_Kurgan.jpg') }],
 		title: 'The Motherland Calls',
 		artist: 'Yevgeny Vuchetich',
@@ -1372,7 +1414,7 @@ export const ART: Art[] = [
 		where: 'Mamayev Kurgan, Volgograd',
 		sure: 'certain',
 		realm: 'European',
-		spheres: ['European'],
+		mythos: ['Slavic'],
 		origin: ['Russia'],
 		era: 'Modern',
 		medium: 'Concrete',
@@ -1384,15 +1426,16 @@ export const ART: Art[] = [
 	{
 		id: 'statue-of-freedom',
 		src: I('statue-of-freedom.jpg'),
+		focus: '50% 8%',
 		title: 'Statue of Freedom',
 		artist: 'Thomas Crawford',
 		year: 1863,
 		date: 'cast 1860–62, raised 1863',
 		where: 'Dome of the United States Capitol, Washington',
 		sure: 'certain',
-		realm: 'European',
-		spheres: ['European'],
-		origin: ['United States'],
+		realm: 'American',
+		mythos: ['American'],
+		origin: ['America'],
 		era: 'Neoclassicism',
 		medium: 'Bronze',
 		themes: ['Monuments'],
@@ -1413,7 +1456,7 @@ export const ART: Art[] = [
 		where: 'Mausoleum of Qin Shi Huang, Xi’an',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Chinese'],
+		mythos: ['Chinese'],
 		origin: ['China'],
 		era: 'Qin dynasty',
 		medium: 'Terracotta',
@@ -1426,6 +1469,7 @@ export const ART: Art[] = [
 	{
 		id: 'kneeling-archer',
 		src: I('kneeling-archer.jpg'),
+		focus: '50% 20%',
 		title: 'Kneeling Archer',
 		artist: 'Qin imperial workshops',
 		year: -210,
@@ -1433,7 +1477,7 @@ export const ART: Art[] = [
 		where: 'From Pit 2 of the Mausoleum of Qin Shi Huang',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Chinese'],
+		mythos: ['Chinese'],
 		origin: ['China'],
 		era: 'Qin dynasty',
 		medium: 'Terracotta',
@@ -1445,6 +1489,7 @@ export const ART: Art[] = [
 	{
 		id: 'cao-cao',
 		src: I('moon-over-nanping-mountain-cao-cao.jpg'),
+		focus: '50% 30%',
 		title: 'Moon over Nanping Mountain (Cao Cao)',
 		artist: 'Tsukioka Yoshitoshi',
 		year: 1885,
@@ -1452,7 +1497,7 @@ export const ART: Art[] = [
 		where: 'From One Hundred Aspects of the Moon',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Chinese'],
+		mythos: ['Chinese'],
 		origin: ['Japan'],
 		era: 'Ukiyo-e (Meiji)',
 		medium: 'Woodblock print',
@@ -1471,7 +1516,7 @@ export const ART: Art[] = [
 		date: 'Meiji era (?)',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Chinese'],
+		mythos: ['Chinese'],
 		origin: ['Japan'],
 		era: 'Ukiyo-e (Meiji)',
 		medium: 'Woodblock triptych',
@@ -1484,6 +1529,7 @@ export const ART: Art[] = [
 	{
 		id: 'water-moon-guanyin',
 		src: I('water-moon-guanyin.jpg'),
+		focus: '50% 25%',
 		title: 'Guanyin of the Southern Sea',
 		artist: 'Unknown sculptor',
 		year: 1100,
@@ -1491,7 +1537,7 @@ export const ART: Art[] = [
 		where: 'Nelson-Atkins Museum of Art, Kansas City',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Buddhist', 'Chinese'],
+		mythos: ['Buddhist', 'Chinese'],
 		origin: ['China'],
 		era: 'Liao–Jin',
 		medium: 'Painted wood',
@@ -1505,6 +1551,7 @@ export const ART: Art[] = [
 	{
 		id: 'great-wave',
 		src: I('under-the-wave-off-kanagawa.jpg'),
+		focus: '30% 50%',
 		more: [{ src: `${T}7/77/Great_Wave_unrestored.jpg/1280px-Great_Wave_unrestored.jpg`, caption: 'An unrestored impression, the blue faded', href: C('Great_Wave_unrestored.jpg') }],
 		title: 'Under the Wave off Kanagawa',
 		artist: 'Katsushika Hokusai',
@@ -1512,7 +1559,7 @@ export const ART: Art[] = [
 		date: 'c. 1830–32',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Japanese'],
+		mythos: ['Japanese'],
 		origin: ['Japan'],
 		era: 'Ukiyo-e (Edo)',
 		medium: 'Woodblock print',
@@ -1533,7 +1580,7 @@ export const ART: Art[] = [
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Painting',
@@ -1546,6 +1593,7 @@ export const ART: Art[] = [
 	{
 		id: 'moon-deity',
 		src: I('the-moon-deity.jpg'),
+		focus: '35% 50%',
 		title: 'The Moon Deity',
 		artist: 'Goguryeo tomb painter',
 		year: 550,
@@ -1553,7 +1601,7 @@ export const ART: Art[] = [
 		where: 'Ohoe Tomb No. 4, Ji’an',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		kingdom: 'goguryeo',
 		era: 'Goguryeo',
@@ -1575,7 +1623,7 @@ export const ART: Art[] = [
 		where: 'Muyongchong, Ji’an',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		kingdom: 'goguryeo',
 		era: 'Goguryeo',
@@ -1589,13 +1637,14 @@ export const ART: Art[] = [
 	{
 		id: 'goguryeo-general',
 		src: I('goguryeo-general.jpg'),
+		focus: '18% 50%',
 		title: 'A Goguryeo general, painted and in bronze',
 		artist: 'Unidentified',
 		year: 2000,
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		kingdom: 'goguryeo',
 		era: 'Modern',
@@ -1615,7 +1664,7 @@ export const ART: Art[] = [
 		where: 'From the Wanghoedo, National Palace Museum, Taipei',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Korean', 'Chinese'],
+		mythos: ['Korean', 'Chinese'],
 		origin: ['China'],
 		era: 'Tang dynasty',
 		medium: 'Ink and colour on silk',
@@ -1635,7 +1684,7 @@ export const ART: Art[] = [
 		where: 'From Geumnyeongchong; National Museum of Korea',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		kingdom: 'silla',
 		era: 'Silla',
@@ -1648,6 +1697,7 @@ export const ART: Art[] = [
 	{
 		id: 'pensive-bodhisattva',
 		src: I('pensive-bodhisattva.jpg'),
+		focus: '50% 30%',
 		more: [{ src: `${T}6/66/Gilt-bronze_Maitreya_in_Meditation_%28National_Treasure_No._83%29_%EA%B8%88%EB%8F%99%EB%AF%B8%EB%A5%B5%EB%B3%B4%EC%82%B4%EB%B0%98%EA%B0%80%EC%82%AC%EC%9C%A0%EC%83%81_%28%EA%B5%AD%EB%B3%B4_%EC%A0%9C83%ED%98%B8%29_03.jpg/1280px-Gilt-bronze_Maitreya_in_Meditation_%28National_Treasure_No._83%29_%EA%B8%88%EB%8F%99%EB%AF%B8%EB%A5%B5%EB%B3%B4%EC%82%B4%EB%B0%98%EA%B0%80%EC%82%AC%EC%9C%A0%EC%83%81_%28%EA%B5%AD%EB%B3%B4_%EC%A0%9C83%ED%98%B8%29_03.jpg`, caption: 'In the gallery at the National Museum of Korea', href: C('Gilt-bronze_Maitreya_in_Meditation_(National_Treasure_No._83)_금동미륵보살반가사유상_(국보_제83호)_03.jpg') }],
 		title: 'Pensive Bodhisattva (Bangasayusang)',
 		artist: 'Three Kingdoms sculptor',
@@ -1656,7 +1706,7 @@ export const ART: Art[] = [
 		where: 'National Museum of Korea (National Treasure, formerly No. 83)',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Buddhist', 'Korean'],
+		mythos: ['Buddhist', 'Korean'],
 		origin: ['Korea'],
 		era: 'Three Kingdoms (Korea)',
 		medium: 'Gilt bronze',
@@ -1668,6 +1718,7 @@ export const ART: Art[] = [
 	{
 		id: 'three-sages',
 		src: I('three-sages-of-gyeongsan.jpg'),
+		focus: '50% 35%',
 		title: 'The Three Sages of Gyeongsan',
 		artist: 'Unidentified',
 		year: 2005,
@@ -1675,7 +1726,7 @@ export const ART: Art[] = [
 		where: 'Gyeongsan, birthplace of all three',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Buddhist', 'Korean'],
+		mythos: ['Buddhist', 'Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -1688,6 +1739,7 @@ export const ART: Art[] = [
 	{
 		id: 'queen-seondeok',
 		src: I('queen-seondeok.jpg'),
+		focus: '50% 25%',
 		title: 'Queen Seondeok',
 		artist: 'Unidentified',
 		year: 2015,
@@ -1695,7 +1747,7 @@ export const ART: Art[] = [
 		where: 'Gyeongju',
 		sure: 'probable',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		kingdom: 'silla',
 		era: 'Modern',
@@ -1709,6 +1761,7 @@ export const ART: Art[] = [
 	{
 		id: 'general-dragon',
 		src: I('general-with-a-dragon.jpg'),
+		focus: '50% 25%',
 		more: [{ src: I('general-with-a-dragon-2.jpg'), caption: 'From the front, with the plaques' }],
 		title: 'General with a dragon',
 		artist: 'Unidentified',
@@ -1716,7 +1769,7 @@ export const ART: Art[] = [
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -1728,13 +1781,14 @@ export const ART: Art[] = [
 	{
 		id: 'general-sword',
 		src: I('general-with-a-raised-sword.jpg'),
+		focus: '50% 25%',
 		title: 'General with a raised sword',
 		artist: 'Unidentified',
 		year: 2000,
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -1746,13 +1800,14 @@ export const ART: Art[] = [
 	{
 		id: 'general-spear',
 		src: I('mounted-general-with-a-spear.jpg'),
+		focus: '50% 30%',
 		title: 'Mounted general with a spear',
 		artist: 'Unidentified',
 		year: 2000,
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -1764,13 +1819,14 @@ export const ART: Art[] = [
 	{
 		id: 'general-gold',
 		src: I('golden-mounted-general.jpg'),
+		focus: '45% 50%',
 		title: 'Golden mounted general',
 		artist: 'Unidentified',
 		year: 2000,
 		date: 'modern',
 		sure: 'unknown',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Gilded bronze',
@@ -1782,6 +1838,7 @@ export const ART: Art[] = [
 	{
 		id: 'yi-sun-sin',
 		src: I('admiral-yi-sun-sin.jpg'),
+		focus: '50% 12%',
 		title: 'Admiral Yi Sun-sin',
 		artist: 'Kim Se-jung',
 		year: 1968,
@@ -1789,7 +1846,7 @@ export const ART: Art[] = [
 		where: 'Gwanghwamun Square, Seoul',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Modern',
 		medium: 'Bronze',
@@ -1807,7 +1864,7 @@ export const ART: Art[] = [
 		date: '19th century',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Joseon',
 		medium: 'Ink and colour on paper',
@@ -1819,13 +1876,14 @@ export const ART: Art[] = [
 	{
 		id: 'hallakgungi',
 		src: I('hallakgungi.jpg'),
+		focus: '48% 40%',
 		title: 'Hallakgungi',
 		artist: 'King for All',
 		year: 2026,
 		date: '2026',
 		sure: 'certain',
 		realm: 'East Asian',
-		spheres: ['Korean'],
+		mythos: ['Korean'],
 		origin: ['Korea'],
 		era: 'Contemporary',
 		medium: 'Digital still',
@@ -1840,6 +1898,7 @@ export const ART: Art[] = [
 	{
 		id: 'african-renaissance',
 		src: I('african-renaissance-monument.jpg'),
+		focus: '50% 25%',
 		title: 'African Renaissance Monument',
 		artist: 'Pierre Goudiaby (design); Mansudae Overseas Projects (build)',
 		year: 2010,
@@ -1847,7 +1906,7 @@ export const ART: Art[] = [
 		where: 'Dakar, Senegal',
 		sure: 'certain',
 		realm: 'African',
-		spheres: ['African'],
+		mythos: ['African'],
 		origin: ['Senegal'],
 		era: 'Contemporary',
 		medium: 'Bronze',
@@ -1873,5 +1932,5 @@ export const FACETS = [
 
 export type FacetId = (typeof FACETS)[number]['id'];
 
-/** The path a card shows: realm / sphere / nation. */
-export const pathOf = (a: Art) => [a.realm, a.spheres[0], a.origin[0]] as const;
+/** The path a card shows: realm / mythos / nation. */
+export const pathOf = (a: Art) => [a.realm, a.mythos[0], a.origin[0]] as const;

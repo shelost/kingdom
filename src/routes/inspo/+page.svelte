@@ -12,10 +12,10 @@
 		INTENTIONS,
 		ORIGIN_FLAG,
 		REGIONS,
-		SPHERES,
+		MYTHOS,
 		USES,
 		regionOf,
-		sphereIcon,
+		mythosIcon,
 		type Art,
 		type FacetId,
 		type Status
@@ -25,30 +25,34 @@
 	const SURE = { certain: '', probable: 'Attribution probable', unknown: 'Not identified' } as const;
 	const DENSITY_KEY = 'inspo:density';
 
-	type Sort = 'year' | 'artist' | 'sphere' | 'title';
+	type Sort = 'year' | 'artist' | 'mythos' | 'title';
 	const SORTS: { id: Sort; label: string }[] = [
 		{ id: 'year', label: 'Oldest first' },
-		{ id: 'sphere', label: 'Sphere' },
+		{ id: 'mythos', label: 'Mythos' },
 		{ id: 'artist', label: 'Artist' },
 		{ id: 'title', label: 'Title' }
 	];
 
-	/** Every filter is one pick or none, like the wiki's chip rows. */
-	type Key = 'region' | 'sphere' | 'origin' | FacetId;
+	/**
+	 * Every filter is one pick or none, like the wiki's chip rows, and they run top-down:
+	 * a row's chips depend only on the picks in the rows above it, never below.
+	 */
+	type Key = 'region' | 'mythos' | 'origin' | FacetId;
 	const MORE: FacetId[] = ['era', 'medium', 'theme', 'inspo'];
 
 	const valuesOf: Record<Key, (a: Art) => string[]> = {
 		region: (a) => [regionOf(a.realm)],
-		sphere: (a) => a.spheres,
+		mythos: (a) => a.mythos,
 		origin: (a) => a.origin,
 		...(Object.fromEntries(FACETS.map((f) => [f.id, f.get])) as Record<FacetId, (a: Art) => string[]>)
 	};
-	const KEYS = Object.keys(valuesOf) as Key[];
+	/** The order of the rows, top to bottom. */
+	const KEYS: Key[] = ['region', 'mythos', 'origin', 'use', ...MORE];
 
 	let picked = $state<Partial<Record<Key, string>>>({});
 	let query = $state('');
 	let sort = $state<Sort>('year');
-	let compressed = $state(false);
+	let compressed = $state(true);
 	let showMore = $state(false);
 	let open = $state<Art | null>(null);
 	let view = $state(0);
@@ -57,7 +61,7 @@
 
 	onMount(() => {
 		try {
-			compressed = localStorage.getItem(DENSITY_KEY) === 'compressed';
+			compressed = localStorage.getItem(DENSITY_KEY) !== 'comfortable';
 		} catch {
 			/* private window: keep the default */
 		}
@@ -72,12 +76,7 @@
 		}
 	}
 
-	function matches(a: Art, skip?: Key): boolean {
-		for (const k of KEYS) {
-			if (k === skip) continue;
-			const want = picked[k];
-			if (want && !valuesOf[k](a).includes(want)) return false;
-		}
+	function searched(a: Art): boolean {
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
 		const hay = [a.title, a.artist, a.date, a.where ?? '', a.about, a.echo?.text ?? '', a.homage ?? '', a.realm, ...KEYS.flatMap((k) => valuesOf[k](a))]
@@ -86,53 +85,75 @@
 		return q.split(/\s+/).every((w) => hay.includes(w));
 	}
 
+	/** Does a work pass the search and the picks in the rows above `row` (all rows when none is given)? */
+	function passes(a: Art, sel: Partial<Record<Key, string>>, row?: Key): boolean {
+		for (const k of KEYS) {
+			if (k === row) break;
+			const want = sel[k];
+			if (want && !valuesOf[k](a).includes(want)) return false;
+		}
+		return searched(a);
+	}
+
 	const shown = $derived.by(() => {
-		const sphereRank = (a: Art) => SPHERES.findIndex((s) => s.id === a.spheres[0]);
+		const rank = (a: Art) => MYTHOS.findIndex((s) => s.id === a.mythos[0]);
 		const by: Record<Sort, (a: Art, b: Art) => number> = {
 			year: (a, b) => a.year - b.year,
-			sphere: (a, b) => sphereRank(a) - sphereRank(b) || a.year - b.year,
+			mythos: (a, b) => rank(a) - rank(b) || a.year - b.year,
 			artist: (a, b) => a.artist.localeCompare(b.artist) || a.year - b.year,
 			title: (a, b) => a.title.localeCompare(b.title)
 		};
-		return ART.filter((a) => matches(a)).sort(by[sort]);
+		return ART.filter((a) => passes(a, picked)).sort(by[sort]);
 	});
 
-	/** How many works each value of a row would show, given every other pick. Values with none are hidden. */
-	function counts(k: Key): Map<string, number> {
+	/** How many works each value of a row has under the picks above it. */
+	function counts(k: Key, sel = picked): Map<string, number> {
 		const m = new Map<string, number>();
-		for (const a of ART) if (matches(a, k)) for (const v of valuesOf[k](a)) m.set(v, (m.get(v) ?? 0) + 1);
+		for (const a of ART) if (passes(a, sel, k)) for (const v of valuesOf[k](a)) m.set(v, (m.get(v) ?? 0) + 1);
 		return m;
 	}
 
-	const regionRow = $derived(REGIONS.map((r) => ({ ...r, n: counts('region').get(r.id) ?? 0 })).filter((r) => r.n || picked.region === r.id));
-	const sphereRow = $derived.by(() => {
-		const c = counts('sphere');
-		return SPHERES.map((s) => ({ ...s, n: c.get(s.id) ?? 0 })).filter((s) => s.n || picked.sphere === s.id);
+	/** Every value a row can ever have, so chips never vanish; they only switch off. */
+	const allValues = (k: Key) => {
+		const m = new Map<string, number>();
+		for (const a of ART) for (const v of valuesOf[k](a)) m.set(v, (m.get(v) ?? 0) + 1);
+		return [...m].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([v]) => v);
+	};
+	const ORIGINS = allValues('origin');
+	const MORE_VALUES = Object.fromEntries(MORE.map((k) => [k, allValues(k)])) as Record<FacetId, string[]>;
+
+	const regionRow = $derived.by(() => {
+		const c = counts('region');
+		return REGIONS.map((r) => ({ ...r, n: c.get(r.id) ?? 0 }));
 	});
-	const originRow = $derived(
-		[...counts('origin')].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([id, n]) => ({ id, n }))
-	);
+	const mythosRow = $derived.by(() => {
+		const c = counts('mythos');
+		return MYTHOS.map((s) => ({ ...s, n: c.get(s.id) ?? 0 }));
+	});
+	const originRow = $derived.by(() => {
+		const c = counts('origin');
+		return ORIGINS.map((id) => ({ id, n: c.get(id) ?? 0 }));
+	});
 	const useRow = $derived.by(() => {
 		const c = counts('use');
 		return USES.map((u) => ({ ...u, n: c.get(u.id) ?? 0 }));
 	});
 	const moreRows = $derived(
-		MORE.map((k) => ({
-			id: k,
-			label: FACETS.find((f) => f.id === k)!.label,
-			values: [...counts(k)].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
-		}))
+		MORE.map((k) => {
+			const c = counts(k);
+			return { id: k, label: FACETS.find((f) => f.id === k)!.label, values: MORE_VALUES[k].map((v) => [v, c.get(v) ?? 0] as const) };
+		})
 	);
 
 	const active = $derived(KEYS.filter((k) => picked[k]).map((k) => ({ k, v: picked[k]! })));
 	const moreActive = $derived(MORE.filter((k) => picked[k]).length);
 
-	function pick(k: Key, v: string) {
-		const next = { ...picked, [k]: picked[k] === v ? undefined : v };
-		// Narrowing to a region or sphere drops the narrower picks that no longer fit.
-		if (k === 'region' && next.sphere && !ART.some((a) => regionOf(a.realm) === next.region && (a.spheres as string[]).includes(next.sphere!))) next.sphere = undefined;
-		if ((k === 'region' || k === 'sphere') && next.origin && !ART.some((a) => matches(a, 'origin') && a.origin.includes(next.origin!))) {
-			next.origin = undefined;
+	/** Pick or unpick a chip; picks further down that no longer have any works are dropped. */
+	function pick(k: Key, v: string | undefined) {
+		const next: Partial<Record<Key, string>> = { ...picked, [k]: picked[k] === v ? undefined : v };
+		for (const lower of KEYS.slice(KEYS.indexOf(k) + 1)) {
+			const want = next[lower];
+			if (want && !counts(lower, next).get(want)) next[lower] = undefined;
 		}
 		picked = next;
 	}
@@ -180,7 +201,7 @@
 	const worksFor = (id: string) => ART.filter((a) => a.inspo.includes(id));
 	const asterix = INSPIRATIONS.find((i) => i.id === 'asterix')!;
 	const useIcon = (u: string) => USES.find((x) => x.id === u)?.icon ?? 'label';
-	const label: Record<Key, string> = { region: 'Region', sphere: 'Sphere', origin: 'Made in', ...(Object.fromEntries(FACETS.map((f) => [f.id, f.label])) as Record<FacetId, string>) };
+	const label: Record<Key, string> = { region: 'Region', mythos: 'Mythos', origin: 'Made in', ...(Object.fromEntries(FACETS.map((f) => [f.id, f.label])) as Record<FacetId, string>) };
 </script>
 
 <svelte:head>
@@ -286,7 +307,7 @@
 				{#if works.length}
 					<button type="button" class="thumbs" onclick={() => only('inspo', ins.name)} aria-label="Show the {works.length} pictures for {ins.name}">
 						{#each works.slice(0, 5) as w (w.id)}
-							<img src={w.src} alt="" loading="lazy" />
+							<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />
 						{/each}
 						<span class="count">{works.length} {works.length === 1 ? 'picture' : 'pictures'}</span>
 					</button>
@@ -300,7 +321,7 @@
 		<header class="gallery-head">
 			<h2 class="part" id="gallery-h">Gallery</h2>
 			<p class="lede">
-				{ART.length} works the author collected, filed by the culture they come from: region, then sphere, then the
+				{ART.length} works the author collected, filed by the culture they come from: region, then mythos, then the
 				nation that made them. Some answer something in our story; others are here for a pose, a body or a light we
 				may paint in homage.
 			</p>
@@ -328,41 +349,39 @@
 		<div class="filters">
 			<div class="chip-row">
 				<span class="chip-label">Region</span>
-				<button type="button" class:on={!picked.region} onclick={() => (picked = { ...picked, region: undefined })}>All</button>
+				<button type="button" class:on={!picked.region} onclick={() => pick('region', undefined)}>All</button>
 				{#each regionRow as r (r.id)}
-					<button type="button" class:on={picked.region === r.id} aria-pressed={picked.region === r.id} onclick={() => pick('region', r.id)}>
+					<button type="button" class:on={picked.region === r.id} aria-pressed={picked.region === r.id} disabled={!r.n} onclick={() => pick('region', r.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{r.icon}</span>{r.id}<span class="c">{r.n}</span>
 					</button>
 				{/each}
 			</div>
 
 			<div class="chip-row">
-				<span class="chip-label">Sphere</span>
-				<button type="button" class:on={!picked.sphere} onclick={() => (picked = { ...picked, sphere: undefined })}>All</button>
-				{#each sphereRow as s (s.id)}
-					<button type="button" class:on={picked.sphere === s.id} aria-pressed={picked.sphere === s.id} title={s.note} onclick={() => pick('sphere', s.id)}>
+				<span class="chip-label">Mythos</span>
+				<button type="button" class:on={!picked.mythos} onclick={() => pick('mythos', undefined)}>All</button>
+				{#each mythosRow as s (s.id)}
+					<button type="button" class:on={picked.mythos === s.id} aria-pressed={picked.mythos === s.id} title={s.note} disabled={!s.n} onclick={() => pick('mythos', s.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>{s.id}<span class="c">{s.n}</span>
 					</button>
 				{/each}
 			</div>
 
-			{#if picked.region || picked.sphere || picked.origin}
-				<div class="chip-row sub">
-					<span class="chip-label">Made in</span>
-					<button type="button" class:on={!picked.origin} onclick={() => (picked = { ...picked, origin: undefined })}>All</button>
-					{#each originRow as o (o.id)}
-						<button type="button" class:on={picked.origin === o.id} aria-pressed={picked.origin === o.id} onclick={() => pick('origin', o.id)}>
-							<span class="flag" aria-hidden="true">{flag(o.id)}</span>{o.id}<span class="c">{o.n}</span>
-						</button>
-					{/each}
-				</div>
-			{/if}
+			<div class="chip-row">
+				<span class="chip-label">Made in</span>
+				<button type="button" class:on={!picked.origin} onclick={() => pick('origin', undefined)}>All</button>
+				{#each originRow as o (o.id)}
+					<button type="button" class:on={picked.origin === o.id} aria-pressed={picked.origin === o.id} disabled={!o.n} onclick={() => pick('origin', o.id)}>
+						<span class="flag" aria-hidden="true">{flag(o.id)}</span>{o.id}<span class="c">{o.n}</span>
+					</button>
+				{/each}
+			</div>
 
 			<div class="chip-row">
 				<span class="chip-label">Use</span>
-				<button type="button" class:on={!picked.use} onclick={() => (picked = { ...picked, use: undefined })}>All</button>
+				<button type="button" class:on={!picked.use} onclick={() => pick('use', undefined)}>All</button>
 				{#each useRow as u (u.id)}
-					<button type="button" class:on={picked.use === u.id} aria-pressed={picked.use === u.id} title={u.note} disabled={!u.n && picked.use !== u.id} onclick={() => pick('use', u.id)}>
+					<button type="button" class:on={picked.use === u.id} aria-pressed={picked.use === u.id} title={u.note} disabled={!u.n} onclick={() => pick('use', u.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{u.icon}</span>{u.id}<span class="c">{u.n}</span>
 					</button>
 				{/each}
@@ -377,9 +396,9 @@
 					{#each moreRows as row (row.id)}
 						<div class="chip-row">
 							<span class="chip-label">{row.label}</span>
-							<button type="button" class:on={!picked[row.id]} onclick={() => (picked = { ...picked, [row.id]: undefined })}>All</button>
+							<button type="button" class:on={!picked[row.id]} onclick={() => pick(row.id, undefined)}>All</button>
 							{#each row.values as [v, n] (v)}
-								<button type="button" class:on={picked[row.id] === v} aria-pressed={picked[row.id] === v} onclick={() => pick(row.id, v)}>
+								<button type="button" class:on={picked[row.id] === v} aria-pressed={picked[row.id] === v} disabled={!n} onclick={() => pick(row.id, v)}>
 									{v}<span class="c">{n}</span>
 								</button>
 							{/each}
@@ -406,15 +425,15 @@
 				<li>
 					<button type="button" class="card" onclick={() => show(a)}>
 						<span class="frame">
-							<img src={a.src} alt={a.title} loading="lazy" />
+							<img src={a.src} alt={a.title} loading="lazy" style:object-position={a.focus} />
 							{#if a.more?.length}
 								<span class="stack" title="{a.more.length + 1} images"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>{a.more.length + 1}</span>
 							{/if}
 						</span>
 						<span class="cap">
 							<span class="path">
-								<span class="material-symbols-outlined" aria-hidden="true">{sphereIcon(a.spheres[0])}</span>
-								{#if compressed}{a.spheres[0]} <span class="flag" title={a.origin[0]}>{flag(a.origin[0])}</span>{:else}{a.realm} / {a.spheres[0]} /
+								<span class="material-symbols-outlined" aria-hidden="true">{mythosIcon(a.mythos[0])}</span>
+								{#if compressed}{a.mythos[0]} <span class="flag" title={a.origin[0]}>{flag(a.origin[0])}</span>{:else}{a.realm} / {a.mythos[0]} /
 									<span class="flag" aria-hidden="true">{flag(a.origin[0])}</span>{a.origin[0]}{/if}
 							</span>
 							<span class="t">{a.title}</span>
@@ -478,9 +497,9 @@
 				<div class="top">
 					<p class="crumbs">
 						<button type="button" onclick={() => only('region', regionOf(open!.realm))}>{open.realm}</button>
-						{#each open.spheres as s (s)}
+						{#each open.mythos as s (s)}
 							<span class="sep">/</span>
-							<button type="button" onclick={() => only('sphere', s)}><span class="material-symbols-outlined" aria-hidden="true">{sphereIcon(s)}</span>{s}</button>
+							<button type="button" onclick={() => only('mythos', s)}><span class="material-symbols-outlined" aria-hidden="true">{mythosIcon(s)}</span>{s}</button>
 						{/each}
 						{#each open.origin as o (o)}
 							<span class="sep">/</span>
