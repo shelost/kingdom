@@ -38,7 +38,9 @@ export function makePilot(): Pilot {
 	const way = (s: Sim) => s.level.file.heading;
 
 	/* ---- the things it knows how to do */
-	const run = (n: number): Option => ({ name: `run ${n}`, make: () => (s, k) => (k < n ? press(way(s)) : null) });
+	/** A hungry guardian within reach of a gift: whatever he is doing, he stops for that. */
+	const owes = (s: Sim) => s.nearKeeper >= 0 && s.cakes > 0 && s.body.grounded;
+	const run = (n: number): Option => ({ name: `run ${n}`, make: () => (s, k) => (k < n && !(k > 0 && owes(s)) ? press(way(s)) : null) });
 	const wait = (n: number): Option => ({ name: `wait ${n}`, make: () => (_s, k) => (k < n ? press(0) : null) });
 	const back = (n: number): Option => ({ name: `back ${n}`, make: () => (s, k) => (k < n ? press(-way(s)) : null) });
 	const lash = (n: number, walk: boolean): Option => ({ name: `lash${walk ? '' : ' standing'}`, make: () => (s, k) => (k === 0 ? press(walk ? way(s) : 0, false, false, true) : k < n ? press(walk ? way(s) : 0) : null) });
@@ -86,7 +88,14 @@ export function makePilot(): Pilot {
 	const SWINGS: Option[] = [];
 	for (const r of [0, 6, 14, 24, 40]) for (const c of [12, 22, 32, 44]) for (const p of [0.2, 1.1, 2, 2.9]) SWINGS.push(swing(r, c, p));
 
-	/** Play an option on a copy. How far it gets him, or -Infinity if it costs a heart or leaves him where he cannot stand. */
+	/** Has he gone by a guardian still hungry, with a rice cake in hand? The road is shut ahead of him until he goes back. */
+	const passed = (s: Sim) => {
+		if (s.cakes <= 0) return false;
+		for (let i = 0; i < s.keepers.length; i++) if (s.keepers[i].state === 'hungry' && (s.level.guardians[i].x - s.body.x) * way(s) < -1.4) return true;
+		return false;
+	};
+
+	/** Play an option on a copy. How far it gets him, or -Infinity if it costs a heart, leaves him where he cannot stand, or walks him past a guardian unfed. */
 	const worth = (s: Sim, o: Option): number => {
 		const c = cloneSim(s);
 		const ctl = o.make();
@@ -102,6 +111,7 @@ export function makePilot(): Pilot {
 		}
 		if (k >= LIMIT) return -Infinity;
 		const gain = (c.body.x - s.body.x) * way(s);
+		if (gain > 0 && passed(c)) return -Infinity;
 		// could he stop here and stand?
 		for (let i = 0; i < 170; i++) {
 			stepSim(c, IDLE);
@@ -128,7 +138,8 @@ export function makePilot(): Pilot {
 		const b = s.body;
 		if (b.rope) return swing(0, 0, 1.5);
 		if (!b.grounded) return wait(3);
-		if (s.nearKeeper >= 0 && s.cakes > 0) return give;
+		if (owes(s)) return give;
+		if (passed(s)) return back(24);
 		const pick = { o: null as Option | null, gain: -Infinity };
 		if (ghostAhead(s)) best(s, [lash(24, true), lash(30, false)], -1, pick);
 		best(s, RUNS, 0.3, pick);

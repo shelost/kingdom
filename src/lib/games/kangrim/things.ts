@@ -4,11 +4,11 @@ import type { GameContext } from '../core/types';
 import type { Label } from '../core/labels';
 import { makeActor, type Actor } from '../cast/actor';
 import type { Pose } from '../cast/moves';
-import { painted, speckle } from '../world/kit';
+import { disposeTree, painted, speckle } from '../world/kit';
 import type { Fx } from '../world/fx';
 import { STEP, floorBelow } from './physics';
 import type { Level } from './level';
-import type { Sim, SimEvent } from './sim';
+import { LASH_REACH, type Sim, type SimEvent } from './sim';
 import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from './sideon';
 import { bankEast } from './scene';
 
@@ -97,7 +97,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	hole.closePath();
 	coinShape.holes.push(hole);
 	const coinGeo = keep(new THREE.ExtrudeGeometry(coinShape, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }).translate(0, 0, -0.02));
-	const coins = new THREE.InstancedMesh(coinGeo, std('#dba63f', 0.32, { metalness: 0.85, emissive: '#8a5a10', emissiveIntensity: 0.4 }), Math.max(1, level.coins.length));
+	const coins = new THREE.InstancedMesh(coinGeo, std('#f0bf4c', 0.35, { metalness: 0.45, emissive: '#b8811c', emissiveIntensity: 0.75 }), Math.max(1, level.coins.length));
 	coins.count = level.coins.length;
 	coins.frustumCulled = false;
 	coins.castShadow = true;
@@ -458,10 +458,10 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			if (sim.phase !== 'lost') faceAlong(hero.root, b.face, dt, TOWARD);
 			const airborne = !b.grounded && !roped;
 			hero.update(dt, { speed: roped ? 0 : Math.abs(b.vx), air: airborne ? (b.vy > 0 ? 1 : -1) : 0 });
-			const fallen = sim.phase === 'fallen';
+			const fallen = sim.phase === 'fallen' || sim.sunk;
 			const blink = sim.invuln > 0 && sim.phase === 'play' && Math.floor(t * 14) % 2 === 0;
 			rig.visible = !fallen && !blink;
-			if (sim.phase === 'lost') {
+			if (sim.phase === 'lost' && !sim.sunk) {
 				if (lostT < 0) {
 					lostT = 0;
 					hero.play('fall');
@@ -492,7 +492,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				cord.set(cordXY, 2, 0.07);
 			} else if (sim.lash && rig.visible) {
 				const p = Math.min(1, sim.lash.t / 0.3);
-				const reach = 3.5 * Math.sin(p * Math.PI) ** 0.7;
+				const reach = (LASH_REACH + 0.1) * Math.sin(p * Math.PI) ** 0.7;
 				for (let i = 0; i < 12; i++) {
 					const u = i / 11;
 					cordXY[i * 2] = fx0 + sim.lash.dir * reach * u;
@@ -666,11 +666,15 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			}
 		},
 		dispose() {
+			// an actor's own dispose takes it out of the scene but leaves its hat and the small things at its hip
+			// on the card (ten geometries for Kangrim alone), so free the whole figure first
 			for (const k of keepers) {
 				k.name.remove();
 				k.say?.remove();
+				disposeTree(k.actor.root);
 				k.actor.dispose();
 			}
+			disposeTree(hero.root);
 			hero.dispose();
 			cord.dispose();
 			tail.dispose();
