@@ -195,8 +195,8 @@ export function labelsAt(
 		};
 		/**
 		 * Ecumene: every standing court of the nation, not the civilization umbrella.
-		 * Wei / Shu / Wu and the later courts come from the dynasty file — the cosmos
-		 * bake has no Chinese shapes through the third century.
+		 * China's courts come from the dynasty file the borders map shares, so the
+		 * Ecumene and the Samhan sheet name the same courts in the same year.
 		 */
 		if (l.states && scope === 'sphere' && l.region === 'hwa') {
 			const courts = chineseCourts(year).filter((c) => c.label);

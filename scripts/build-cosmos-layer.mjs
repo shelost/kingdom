@@ -5,8 +5,8 @@
  * applied to these vertices at paint time, so the bake never depends on it.
  *
  * - Polities: Cliopatria (Seshat Global History Databank; Chalstrey, Bennett & Mutch,
- *   CC BY 4.0), read from the marble repo's simplified copy. Kept: the years the stage
- *   shows (the Han age, and 400–760), states of 40,000 km² and up, sorted into the
+ *   CC BY 4.0), read from the marble repo's simplified copy. Kept: every year the map's
+ *   timeline covers (400 BCE – 943 CE), states of 40,000 km² and up, sorted into the
  *   regions Samhan named (the Western Court, Wa, the Northern Plains, India, Persia,
  *   Rome, the Southern Sea). Korean polities stay with the sheet's own dated sites.
  * - Land: Natural Earth 1:10m (public domain) via world-atlas, and over the Samhan
@@ -30,11 +30,8 @@ const LAND_ONLY = process.argv.includes('--land');
 const MARBLE = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '../marble';
 const DATA = `${MARBLE}/static/data`;
 const OUT = 'static/map-cosmos.json';
-/** Year spans the stage can open on. */
-const SPANS = [
-	[-60, 40],
-	[400, 760]
-];
+/** The map timeline's whole span (YEAR_MIN…YEAR_MAX in src/lib/borders.ts). */
+const SPANS = [[-400, 943]];
 const MIN_AREA = 40000;
 /** Lon/lat clamp: west of the Atlantic is the mythic land (cosmos.ts WEST_LANDS); the Arctic coast is kept. */
 const LON = [-40, 182];
@@ -49,10 +46,10 @@ const KOREAN = new Set([
 	'Baekje', 'Silla', 'Unified Silla', 'Balhae', 'Hubaekje', 'Taebong', 'Goryeo', 'Buyeo'
 ]);
 const AFRICA = /Axum|Kush|Makuria|Nobatia|Alodia|Vandal|Ptolemaic|Kharij/;
-const STEPPE = /Xiongnu|Xianbei|Rouran|Göktürk|Türgesh|Turks$|Uyghur|Khaganate|Kyrgyz|Wusun|Yuezhi|Huns|Hunnic|Xionites|Kidarites|Hephthal|Khazar|Bulgaria|Tuyuhun|Great Yuan/;
+const STEPPE = /^Scythia$|Xiongnu|Xianbei|Rouran|Göktürk|Türgesh|Turks$|Uyghur|Khaganate|Kyrgyz|Wusun|Yuezhi|Huns|Hunnic|Xionites|Kidarites|Hephthal|Khazar|Bulgaria|Tuyuhun|Great Yuan/;
 const SEA = /Funan|Chenla|Ch[aá]mpa|Srivijaya|Tarumanagara|Pyu|Lavo|Haripu|Sunda|Galuh|Lý|Dvaravati/;
 const ROME = /Roman|Byzantine|Judea|Ghassanid|Pontus|Cappadocia|Galatia|Thracian|Greek City|Bosporus|Nabataean/;
-const PERSIA = /Sasanian|Parthian|Rashidun|Umayyad|Dabuyid|Balasagan|Lakhmid|Armenia|Iberia|Albania|Lazica|Georgia|Adiabene|Gordyene|Osroene|Sophene|Commagene|Himyar|Hadhramaut|Saba|Minae/;
+const PERSIA = /Achaemenid|Seleucid|Samanid|Saffarid|Buyid|Ziyarid|Sajid|Hamdanid|Vaspurakan|Sasanian|Parthian|Rashidun|Umayyad|Dabuyid|Balasagan|Lakhmid|Armenia|Iberia|Albania|Lazica|Georgia|Adiabene|Gordyene|Osroene|Sophene|Commagene|Himyar|Hadhramaut|Saba|Minae/;
 
 /** The cosmological region a polity belongs to; null drops it. */
 function regionOf(name, [lon, lat]) {
@@ -83,7 +80,7 @@ const NAMES = {
 	'Liu Song Dynasty': ['Song', '송'], 'Southern Qi': ['Qi', '제'], 'Liang Dynasty': ['Liang', '양'],
 	'Eastern Wei': ['Eastern Wei', '동위'], 'Western Wei': ['Western Wei', '서위'], 'Northern Qi': ['Northern Qi', '북제'],
 	'Northern Zhou': ['Northern Zhou', '북주'], 'Chen Dynasty': ['Chen', '진'], 'Sui Dynasty': ['Sui', '수'], 'Tang Dynasty': ['Tang', '당'],
-	'Asuka Japan': ['Yamato', '야마토'], 'Nara Japan': ['Yamato', '야마토'],
+	'Asuka Japan': ['Yamato', '야마토'], 'Nara Japan': ['Yamato', '야마토'], 'Heian Japan': ['Japan', '일본'],
 	Xiongnu: ['Xiongnu', '흉노'], 'Rouran Khaganate': ['Rouran', '유연'], 'Göktürk Khaganate': TURKS, Göktürks: TURKS, Turks: TURKS,
 	'Eastern Göktürks': ['The Eastern Turks', '동돌궐', '東突厥', 'turks'], 'Western Göktürks': ['The Western Turks', '서돌궐', '西突厥', 'turks'],
 	'Türgesh': ['Türgesh', '돌기시', '突騎施', 'turks'], Tibet: ['Tibet', '토번', '吐蕃', 'tibet'],
@@ -94,7 +91,21 @@ const NAMES = {
 	'Abbasid Caliphate': ['the Caliphate', '칼리파국'],
 	'Roman Empire': ['Rome', '로마'], 'Eastern Roman Empire': ['Eastern Rome', '동로마'], 'Byzantine Empire': ['Eastern Rome', '동로마'],
 	'Western Roman Empire': ['Western Rome', '서로마'],
-	Funan: ['Funan', '부남'], Chenla: ['Chenla', '진랍'], Srivijaya: ['Srivijaya', '스리비자야'], 'Tibetan Empire': ['Tibet', '토번', '吐蕃', 'tibet']
+	Funan: ['Funan', '부남'], Chenla: ['Chenla', '진랍'], Srivijaya: ['Srivijaya', '스리비자야'], 'Tibetan Empire': ['Tibet', '토번', '吐蕃', 'tibet'],
+	/* The full timeline's names, where the source's Korean is wrong, generic or missing. */
+	Qin: ['Qin', '진'], 'Qin Dynasty': ['Qin', '진'], Zhao: ['Zhao', '조'], Yan: ['Yan', '연'], 'Yan Kingdom': ['Yan', '연'],
+	'Qi Kingdom': ['Qi', '제'], Yue: ['Yue', '월'], Min: ['Min', '민'], 'Former Jin': ['Jin', '진'],
+	'Later Jin': ['Later Jin', '후진'], 'Later Jin Dynasty': ['Later Jin', '후진'], 'Cao Cao': ['Wei of Cao Cao', '조조의 위'],
+	'Western Chu': ['Western Chu', '서초'], Zhai: ['Zhai', '적'], Dai: ['Dai', '대'], Henan: ['Henan', '하남'], Hán: ['Hán', '한'],
+	Jiaodong: ['Jiaodong', '교동'], Jibei: ['Jibei', '제북'], Jiujiang: ['Jiujiang', '구강'], Liaodong: ['Liaodong', '요동'],
+	Linjiang: ['Linjiang', '임강'], Yong: ['Yong', '옹'], 'Southern Wu': ['Southern Wu', '남오'], 'Ganzhou Kingdom': ['Ganzhou Uyghurs', '감주 위구르'],
+	Kalinga: ['Kalinga', '칼링가'], Georgia: ['Georgia', '조지아'], 'Buyid Dynasty': ['Buyid', '부와이 왕조'],
+	'Hamdanid Emirates': ['Hamdanid', '함단 왕조'], 'Illyrian Kingdom': ['Illyria', '일리리아'], 'Kingdom of Vaspurakan': ['Vaspurakan', '바스푸라칸'],
+	'Sajid Dynasty': ['Sajid', '사지 왕조'], 'Sind-Habbari Dynasty': ['Habbari Sind', '하바리 신드'], 'Zaydi Alid dynasties': ['Zaydi Alids', '자이드 알리 왕조'],
+	'Ziyadid dynasty': ['Ziyadid', '지야드 왕조'], 'Ziyarid dynasty': ['Ziyarid', '지야르 왕조'],
+	Han: ['Han', '한'], 'Thracian Kingdom': ['Thrace', '트라키아'], 'Lakhmid Kingdom': ['Lakhmid', '라흠 왕조'], Gothia: ['the Goths', '고트족'],
+	'Turk Shahis': ['Turk Shahis', '투르크 샤히'], Tarumanagara: ['Tarumanagara', '타루마나가라'], Balasagan: ['Balasagan', '발라사간'],
+	Dabuyid: ['Dabuyid', '다부이 왕조'], Haripuñjaya: ['Haripuñjaya', '하리푼차이'], Minaeans: ['Minaeans', '마인 왕국']
 };
 
 /**
@@ -212,7 +223,8 @@ for (const chunk of index.chunks) {
 			.join('');
 		if (!d) continue;
 		if (!nameIndex.has(name)) {
-			const [en, ko, h, g] = NAMES[name] ?? [name.replace(/ Dynasty$/, ''), pol.ko ?? name];
+			/* The source's Korean is a wiki title: drop its disambiguation, "전진 (오호 십육국)" → "전진". */
+			const [en, ko, h, g] = NAMES[name] ?? [name.replace(/ Dynasty$/, ''), (pol.ko ?? name).replace(/\s*\([^)]*\)$/, '')];
 			nameIndex.set(name, names.length);
 			names.push({ en, ko, r: region, ...(h && { h }), ...(g && { g }) });
 		}
