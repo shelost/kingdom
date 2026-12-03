@@ -30,6 +30,8 @@ type HelmSpec = {
 	cap?: boolean;
 	/** Gilt horns standing off the temples. */
 	horns?: boolean;
+	/** A wing of this colour at each temple, sweeping up and back (Goguryeo's). */
+	wings?: string;
 	/** A ridge over the crown that juts as a prow at the brow (衝角). */
 	beak?: boolean;
 	/** Side flaps turned up and out (Tang). */
@@ -133,6 +135,26 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 			g.add(horn);
 		}
 	}
+	if (o.wings) {
+		// a wing at each temple, as the Samsilchong soldiers wear them: lacquered red, rising from the brow
+		// band and sweeping up and back past the crown, three broad round-ended feathers laid one over another
+		const red = cloth(m, o.wings, { rough: 0.45 });
+		for (const s of [1, -1]) {
+			for (let k = 0; k < 3; k++) {
+				const len = 1 - k * 0.2;
+				const root = new THREE.Vector3(s * 0.098, 0.03 + k * 0.012, 0.03 - k * 0.022);
+				const spine = [root, new THREE.Vector3(s * 0.118, 0.07 + k * 0.01, 0.0 - k * 0.02), new THREE.Vector3(s * (0.132 + k * 0.004), 0.06 + 0.12 * len, -0.04 - 0.05 * len), new THREE.Vector3(s * (0.13 + k * 0.006), 0.05 + 0.19 * len, -0.09 - 0.11 * len)];
+				const feather = new THREE.Mesh(
+					stripGeo({ spine, width: (t) => (0.05 - k * 0.008) * (0.55 + 0.45 * Math.sin(Math.min(1, t * 1.6) * Math.PI * 0.5)) * Math.sqrt(Math.max(0.02, 1 - Math.pow(Math.max(0, t - 0.7) / 0.3, 2))), face: new THREE.Vector3(s, 0.1, 0.25), camber: 0.22, segU: 4, segV: 20, uv: 'metres' }),
+					red
+				);
+				feather.castShadow = true;
+				g.add(feather);
+			}
+			// a gilt boss where the wing is riveted to the bowl
+			g.add(lump(m.gold, 0.012, 0.012, 0.006, s * 0.1, 0.035, 0.032, [0, s * 1.3, 0]));
+		}
+	}
 	if (o.beak) {
 		// the top plate runs from the crown forward and down to a prow at the brow
 		const spine = [new THREE.Vector3(0, H * 0.9, -0.05), new THREE.Vector3(0, H + 0.004, 0.02), new THREE.Vector3(0, H * 0.72, 0.092), new THREE.Vector3(0, 0.02, 0.128)];
@@ -167,6 +189,14 @@ export function sillaPlateHelm(m: RelicMats): THREE.Group {
 /** Goguryeo's horned helmet, as the armoured riders of the murals wear it: a peaked bowl, a gilt horn at each temple, a red plume. */
 export function goguryeoHornHelm(m: RelicMats): THREE.Group {
 	return helmet(m, { name: 'crown-goguryeo-helm', shape: 'peak', cord: '#8d1217', plume: '#b3201f', horns: true, cheeks: true });
+}
+
+/**
+ * Goguryeo's winged helmet, the commonest in the murals: the same peaked bowl, a red lacquered wing at
+ * each temple sweeping up and back, and a black plume at the crown (Samsilchong, Anak tomb 3).
+ */
+export function goguryeoWingHelm(m: RelicMats): THREE.Group {
+	return helmet(m, { name: 'crown-goguryeo-wing-helm', shape: 'peak', cord: '#8d1217', plume: '#1c1a1e', wings: '#b81c20', cheeks: true });
 }
 
 /** The round helmet of the chronicle's Baekje, a spray of pheasant tail in its cup: Gyebek's. */

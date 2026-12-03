@@ -42,6 +42,21 @@ export const clothCap =
 		return g;
 	};
 
+/** The small black lacquered cap of the Asuka court: a short upright box over the topknot, on a flat brim, as the men of the Takamatsuzuka walls wear it. */
+export const asukaCap =
+	(): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const lacquer = cloth(m, '#0e0d10', { rough: 0.32 });
+		const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.06, 0.006, 40), lacquer);
+		brim.position.set(0, 0.058, -0.012);
+		g.add(brim);
+		const body = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.035, 0.074, 28), lacquer);
+		body.position.set(0, 0.1, -0.012);
+		g.add(body);
+		return g;
+	};
+
 /** A tall felt cap with a rounded top, dotted all over: the Persian envoy’s on the chronicle’s board. */
 export const feltCap =
 	(base: string, dot: string): HatMaker =>
@@ -140,7 +155,57 @@ export const headWrap =
 		return g;
 	};
 
-/** A god’s bowl helmet of blued steel with a gilt trident on the brow: the lightning general’s. */
+/**
+ * A black gat with a round crown: a low dome like an overturned bowl on a wide flat brim, tied under the
+ * chin, a streamer hung from the brim. The fire warrior's; the crown is never the tall cylinder of the later gat.
+ */
+export const roundGat =
+	(color = '#141216', streamer?: string): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color, { rough: 0.5 });
+		const BRIM = 0.004;
+		// the brim: a flat ring, a finger's width of droop at its edge
+		g.add(
+			loft(
+				[
+					{ y: BRIM + 0.004, rx: HEAD_RX + 0.004, rz: HEAD_RZ + 0.004, cz: HEAD_CZ },
+					{ y: BRIM + 0.003, rx: 0.15, rz: 0.158, cz: HEAD_CZ },
+					{ y: BRIM - 0.004, rx: 0.212, rz: 0.218, cz: HEAD_CZ },
+					{ y: BRIM - 0.008, rx: 0.214, rz: 0.22, cz: HEAD_CZ },
+					{ y: BRIM - 0.006, rx: 0.15, rz: 0.158, cz: HEAD_CZ },
+					{ y: BRIM - 0.003, rx: HEAD_RX + 0.004, rz: HEAD_RZ + 0.004, cz: HEAD_CZ }
+				],
+				silk,
+				{ seg: 64 }
+			)
+		);
+		// the crown: half a sphere, no taller than it is wide
+		g.add(loft(dome(BRIM, 0.07, 0.008, 1.02), silk, { seg: 48 }));
+		const cord = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0045, 8, 48), cloth(m, streamer ?? '#2a2630'));
+		cord.rotation.x = Math.PI / 2;
+		cord.scale.set(HEAD_RX + 0.011, HEAD_RZ + 0.011, 1);
+		cord.position.set(0, BRIM + 0.008, HEAD_CZ);
+		g.add(cord);
+		// the ties come down in front of the ears to a knot under the chin
+		for (const s of [1, -1]) {
+			const tie = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.2, 6), cloth(m, '#e9e4d8'));
+			tie.position.set(s * (HEAD_RX + 0.012 - 0.022), -0.098, HEAD_CZ + 0.03);
+			tie.rotation.z = s * 0.22;
+			g.add(tie);
+		}
+		if (streamer) {
+			// a long streamer from the back of the brim
+			const band = cloth(m, streamer);
+			for (const s of [1, -1]) {
+				const tail = lump(band, 0.012, 0.2, 0.003, s * 0.05, -0.2, HEAD_CZ - 0.2, [0.08, 0, s * 0.06]);
+				g.add(tail);
+			}
+		}
+		return g;
+	};
+
+/** A god’s bowl helmet of blued steel with a gilt trident on the brow: the lightning general’s. It is worn at the cap seat: its rim rides on the brow, clear of the eyes. */
 export const tridentHelm =
 	(): HatMaker =>
 	(m) => {
@@ -151,30 +216,88 @@ export const tridentHelm =
 			mat.userData.owned = true;
 			return mat;
 		});
-		g.add(loft(dome(-0.04, 0.12, 0.014, 1.04), steel, { seg: 40 }));
+		g.add(loft(dome(-0.014, 0.1, 0.014, 1.04), steel, { seg: 40 }));
 		const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 8, 40), m.gold);
 		rim.rotation.x = Math.PI / 2;
 		rim.scale.set(HEAD_RX + 0.018, HEAD_RZ + 0.018, 1);
-		rim.position.set(0, -0.038, HEAD_CZ);
+		rim.position.set(0, -0.012, HEAD_CZ);
 		g.add(rim);
+		// a short guard of plates behind the neck, hung from the rim
+		g.add(
+			loft(
+				[
+					{ y: -0.012, rx: HEAD_RX + 0.018, rz: HEAD_RZ + 0.018, cz: HEAD_CZ },
+					{ y: -0.07, rx: HEAD_RX + 0.03, rz: HEAD_RZ + 0.03, cz: HEAD_CZ - 0.006 },
+					{ y: -0.12, rx: HEAD_RX + 0.05, rz: HEAD_RZ + 0.046, cz: HEAD_CZ - 0.012 }
+				],
+				steel,
+				{ seg: 28, arc: [1.75, Math.PI * 2 - 1.75] }
+			)
+		);
 		// the trident stands from a plate on the brow
 		const z = HEAD_RZ + HEAD_CZ + 0.012;
-		g.add(lump(m.gold, 0.026, 0.022, 0.006, 0, 0.0, z));
+		g.add(lump(m.gold, 0.026, 0.022, 0.006, 0, 0.022, z));
 		for (const [x, h, tilt] of [
 			[0, 0.17, 0],
 			[0.032, 0.11, -0.28],
 			[-0.032, 0.11, 0.28]
 		]) {
 			const prong = new THREE.Mesh(new THREE.ConeGeometry(0.008, h, 6), m.gold);
-			prong.position.set(x + Math.sin(-tilt) * h * 0.45, 0.02 + h * 0.5, z + 0.006);
+			prong.position.set(x + Math.sin(-tilt) * h * 0.45, 0.042 + h * 0.5, z + 0.006);
 			prong.rotation.z = tilt;
 			g.add(prong);
 		}
 		const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.07, 6), m.gold);
 		bar.rotation.z = Math.PI / 2;
-		bar.position.set(0, 0.03, z + 0.006);
+		bar.position.set(0, 0.052, z + 0.006);
 		g.add(bar);
 		// a tuft of red at the top of the bowl
-		g.add(lump(m.crimsonSilk, 0.02, 0.03, 0.02, 0, 0.09, HEAD_CZ));
+		g.add(lump(m.crimsonSilk, 0.02, 0.03, 0.02, 0, 0.096, HEAD_CZ));
+		return g;
+	};
+
+/** A tall round cap of fur with a thick rolled brim and a knob on the crown: the Khitan chief's, on the chronicle's board. */
+export const furHat =
+	(fur: string, crown = fur): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const pelt = cloth(m, fur, { rough: 1 });
+		g.add(loft(dome(0.02, 0.16, 0.022, 1.12), cloth(m, crown, { rough: 1 }), { seg: 40 }));
+		// the brim: lumps of fur round the head, thick as a fist
+		for (let i = 0; i < 14; i++) {
+			const a = (i / 14) * Math.PI * 2;
+			g.add(lump(pelt, 0.05, 0.042, 0.05, Math.sin(a) * (HEAD_RX + 0.03), 0.012, HEAD_CZ + Math.cos(a) * (HEAD_RZ + 0.03)));
+		}
+		g.add(lump(cloth(m, '#a8803a'), 0.022, 0.03, 0.022, 0, 0.19, HEAD_CZ));
+		return g;
+	};
+
+/**
+ * A hawk's head worn over the brow: a cap of brown feathers with the bird's beak over the forehead, its eyes
+ * above, two tufts standing, and a red band tied under it. The Falcon Chief's, on the chronicle's board.
+ */
+export const falconHat =
+	(): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const plume = cloth(m, '#8a6a4a', { rough: 1 });
+		g.add(loft(dome(-0.012, 0.09, 0.012, 1.08), plume, { seg: 36 }));
+		// the face of the bird over the brow: pale cheeks, black eyes ringed in yellow, a hooked beak
+		const z = HEAD_RZ + HEAD_CZ + 0.012;
+		g.add(lump(cloth(m, '#e8dcc4', { rough: 1 }), 0.06, 0.04, 0.03, 0, 0.04, z - 0.01));
+		for (const s of [1, -1]) {
+			g.add(lump(cloth(m, '#d9a42a'), 0.017, 0.017, 0.008, s * 0.03, 0.05, z + 0.012));
+			g.add(lump(cloth(m, '#111013'), 0.01, 0.01, 0.006, s * 0.03, 0.05, z + 0.018));
+			// the ear tufts
+			g.add(lump(plume, 0.016, 0.06, 0.012, s * 0.055, 0.105, HEAD_CZ + 0.02, [0, 0, -s * 0.5]));
+		}
+		g.add(lump(cloth(m, '#3a3430'), 0.012, 0.026, 0.018, 0, 0.022, z + 0.02, [0.5, 0, 0]));
+		// feathers down the back of the neck
+		for (let i = 0; i < 5; i++) g.add(lump(plume, 0.05 - i * 0.004, 0.03, 0.014, 0, -0.03 - i * 0.03, HEAD_CZ - HEAD_RZ - 0.01, [0.2, 0, 0]));
+		const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 40), cloth(m, '#c8202e'));
+		band.rotation.x = Math.PI / 2;
+		band.scale.set(HEAD_RX + 0.012, HEAD_RZ + 0.012, 1);
+		band.position.set(0, -0.012, HEAD_CZ);
+		g.add(band);
 		return g;
 	};

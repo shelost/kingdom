@@ -221,8 +221,9 @@ export function lamellae(m: RelicMats, look: PlateLook, cord: string): THREE.Mes
 }
 
 /** Riveted plate (판갑): long iron strips, a row of rivet heads down each seam. */
-export function riveted(m: RelicMats, across: boolean): THREE.MeshPhysicalMaterial {
-	return cached(m, `plate:${across}`, () => {
+/** Riveted iron plate; `black` is lacquered over, as the Kofun-period cuirasses of Yamato often were. */
+export function riveted(m: RelicMats, across: boolean, look: 'iron' | 'black' = 'iron'): THREE.MeshPhysicalMaterial {
+	return cached(m, `plate:${across}:${look}`, () => {
 		const r = relief(m.kit, 128, 128, {
 			wrap: true,
 			strength: 3,
@@ -242,9 +243,9 @@ export function riveted(m: RelicMats, across: boolean): THREE.MeshPhysicalMateri
 			}
 		});
 		const mat = chased(m.greyIron, r, 0.9);
-		mat.color.set('#aab0b6');
-		mat.metalness = 0.75;
-		mat.roughness = 0.42;
+		mat.color.set(look === 'black' ? '#2c282c' : '#aab0b6');
+		mat.metalness = look === 'black' ? 0.35 : 0.75;
+		mat.roughness = look === 'black' ? 0.3 : 0.42;
 		return mat;
 	});
 }

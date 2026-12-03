@@ -3941,8 +3941,9 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'hwahye',
 		avatar: '/ch_hwahye.png',
-		name: 'Hwahye',
-		korean: '화혜',
+		name: 'Hwonhwa',
+		korean: '훤화',
+		hanja: '萱花',
 		entity: 'god',
 		godTier: 'IV',
 		gender: 'f',
@@ -3961,32 +3962,33 @@ export const PEOPLE: Person[] = [
 			{ id: 'wihye', role: 'Sister' },
 			{ id: 'yuhwa', role: 'Sister' }
 		],
-		aliases: ['Hwahye', '화혜', '훤화']
+		aliases: ['Hwonhwa', '훤화', 'Hwahye', '화혜']
 	},
 	{
 		id: 'wihye',
 		avatar: '/ch_wihye.png',
-		name: 'Wihye',
-		korean: '위혜',
+		name: 'Wihwa',
+		korean: '위화',
+		hanja: '葦花',
 		entity: 'god',
 		godTier: 'IV',
 		gender: 'f',
 		kingdom: 'goguryeo',
 		title: 'River-daughter · second',
-		tagline: 'The middle sister — laughs, then follows Hwahye under.',
+		tagline: 'The middle sister — laughs, then follows Hwonhwa under.',
 		quote: 'If he is watching, he is already too late.',
 		nature:
-			'Middle: laughs, then follows Hwahye under. Mean-funny 반말. Teases Yuhwa mid-sentence and does not finish. Never interviews her (“she always stays”) — she just goes.',
+			'Middle: laughs, then follows Hwonhwa under. Mean-funny 반말. Teases Yuhwa mid-sentence and does not finish. Never interviews her (“she always stays”) — she just goes.',
 		voice:
 			'The middle river-daughter: laughs, teases, then follows. Mean-funny half-lines she never finishes. Korean: 반말 to her sisters.',
 		arc: 'Class III: second of Habek’s three. She teases Yuhwa for staying upright in the shallows, then dives. The sun was never her appointment.',
-		events: [{ label: 'Bathes with her sisters in the Ubal; dives after Hwahye.' }],
+		events: [{ label: 'Bathes with her sisters in the Ubal; dives after Hwonhwa.' }],
 		family: [
 			{ id: 'habek', role: 'Father' },
 			{ id: 'hwahye', role: 'Sister' },
 			{ id: 'yuhwa', role: 'Sister' }
 		],
-		aliases: ['Wihye', '위혜']
+		aliases: ['Wihwa', '위화', 'Wihye', '위혜']
 	},
 	{
 		id: 'geumwa',
@@ -9238,7 +9240,7 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'jesang',
 		gender: 'm',
-		avatar: '/ch_park_jesang.png',
+		avatar: '/ch_park_momal.png',
 		name: 'Park Momal',
 		korean: '박모말',
 		hanja: '朴毛末',
@@ -9271,7 +9273,7 @@ export const PEOPLE: Person[] = [
 				title: 'Lord of the south shore',
 				titleKo: '간',
 				label: 'As Jesang',
-				avatar: '/ch_park_jesang.png'
+				avatar: '/ch_park_momal.png'
 			}
 		],
 		tagline: 'Brought both princes home. Asked to be named a traitor so the second job would work.',
@@ -13980,15 +13982,15 @@ export const GROUPS: Person[] = [
 	{
 		id: 'caverngoddesses',
 		avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/grp_caverngoddesses.jpg?v=1794205157418',
-		name: 'The Three Cavern Goddesses',
-		korean: '삼성여신',
+		name: 'The Three Mountain Goddesses',
+		korean: '삼산여신',
 		entity: 'group',
 		kingdom: 'silla',
 		title: 'Sisters of the steam cavern',
 		tagline: 'Narim, Golhwa, and Hyullé — three goddesses of the cavern lake who keep only Kims.',
 		arc: 'Eldest, youngest, and the quiet one between: the three sisters of the steam cavern beyond Surabol. They loved Kim Seohyun first — surname and steam, same sound — and every Kim who finds the lake after him is heirloom.',
 		stills: ['/pantheon-cavern-wash.jpg'],
-		aliases: ['Three Cavern Goddesses', 'The Three Cavern Goddesses', '삼성여신']
+		aliases: ['Three Mountain Goddesses', 'The Three Mountain Goddesses', '삼산여신', 'Three Cavern Goddesses', 'The Three Cavern Goddesses', '삼성여신']
 	},
 	{
 		id: 'threeloyalists',

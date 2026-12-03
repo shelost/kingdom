@@ -14,7 +14,7 @@
  *
  * When Type = Gods, the index buckets Musok gods by class tier via
  * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Four Furies,
- * Three Cavern Goddesses, Grim Reapers…) and leftover realms appear as
+ * Three Mountain Goddesses, Grim Reapers…) and leftover realms appear as
  * subgroups under each tier. Buddhist, Daoist, and Christian Names leave the
  * tiers and sit in a bottom Other section, grouped by faith.
  * When Type = Organizations, crested houses come first and Tang and Yamato
@@ -1710,7 +1710,7 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'fourfuries', title: 'The Four Furies', subtitle: 'Byurak · Bungé · Pung-Woo · Hwaduk' },
 	{
 		id: 'caverngoddesses',
-		title: 'Three Cavern Goddesses',
+		title: 'Three Mountain Goddesses',
 		subtitle: 'Narim · Golhwa · Hyullé'
 	},
 	{ id: 'grimreapers', title: 'Grim Reapers', subtitle: 'Kangrim · Haewonmek' }
