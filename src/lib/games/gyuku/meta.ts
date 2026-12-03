@@ -25,7 +25,7 @@ const meta: GameMeta = {
 	controls: [
 		{ keys: 'W · S', touch: { en: 'Left thumb, up and down', ko: '왼손 엄지 위아래' }, en: 'spur on, rein in: let go and the horse keeps going', ko: '달리기, 고삐 당기기: 놓아도 말은 계속 달립니다' },
 		{ keys: 'A · D', touch: { en: 'Left thumb, left and right', ko: '왼손 엄지 좌우' }, en: 'turn: tight at a walk, wide at a gallop', ko: '돌기: 걸을 때는 좁게, 달릴 때는 넓게' },
-		{ keys: 'Space · J', touch: { en: 'Strike', ko: '치기' }, en: 'strike when the ball shines gold; turn as you strike to angle it', ko: '공이 금빛일 때 치기; 돌면서 치면 방향이 꺾입니다' },
+		{ keys: 'Space · J', touch: { en: 'Strike', ko: '치기' }, en: 'strike when the ball shines gold; hold to whirl the stick for a harder, wilder stroke', ko: '공이 금빛일 때 치기; 누르고 있으면 장시를 휘돌려 더 세게, 더 거칠게 칩니다' },
 		{ keys: 'Shift', touch: { en: 'Spur', ko: '채찍' }, en: 'a burst of speed', ko: '잠깐 더 빨리' },
 		{ keys: 'Mouse', touch: { en: 'Drag · pinch', ko: '끌기 · 오므리기' }, en: 'look about; the wheel goes from the saddle to the whole field', ko: '둘러보기; 휠로 안장에서 경기장 전체까지' },
 		{ keys: 'M', touch: { en: 'Places', ko: '장소' }, en: 'look at the centre or either gumun', ko: '한가운데나 양쪽 구문 보기' }

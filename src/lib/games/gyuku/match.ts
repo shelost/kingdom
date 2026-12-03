@@ -15,8 +15,9 @@ export const FIELD = {
 	halfL: 50,
 	/** Half the width: the side boards stand at x = ±halfW. */
 	halfW: 32,
-	/** The goal posts (the gumun) stand at x = ±goalHalf on each goal line. */
-	goalHalf: 5,
+	/** Three gumun stand on each goal line, centred at these x; a goal is a ball between one gate's posts, at ±goalHalf. */
+	gates: [-16, 0, 16],
+	goalHalf: 2.5,
 	postR: 0.14,
 	/** The boards' height, for the picture. */
 	board: 0.55
@@ -25,29 +26,29 @@ export const FIELD = {
 export const BALL_R = 0.07;
 const GRAVITY = 9.8;
 /** Rolling on grass: a steady drag and one that grows with the pace. */
-const ROLL = 1.6;
-const ROLL_K = 0.33;
+const ROLL = 1.15;
+const ROLL_K = 0.24;
 
 export const HORSE = {
 	/** Metres a second at a full gallop, and in a burst (Spur). */
-	top: 11,
-	burst: 15,
+	top: 15,
+	burst: 20,
 	burstTime: 1.6,
 	burstCost: 0.34,
 	/** Reserve for bursts regained each second (of 1). */
 	refill: 0.1,
-	accel: 3.6,
-	burstAccel: 7,
+	accel: 5.6,
+	burstAccel: 10,
 	/** Reined in hard. */
-	brake: 7.5,
+	brake: 10,
 	/** Let alone, a horse slows only slowly: it must be reined in to stop. */
 	drift: 0.35,
 	/** Eased back to a slower pace. */
 	ease: 1.2,
 	back: -1.4,
 	/** The sideways pull a horse can hold in a turn (m/s²), and the fastest it turns (rad/s): wide at the gallop, tight at the walk. */
-	grip: 13,
-	spin: 2.3,
+	grip: 18,
+	spin: 2.7,
 	/** Two circles along the body, for riding into one another and into the ball. */
 	body: 0.58,
 	bodyR: 0.56
@@ -66,9 +67,23 @@ export const STROKE = {
 	/** Where a stroke is sweetest. */
 	f0: 0.9,
 	s0: 1.2,
-	max: 32,
+	max: 40,
 	/** How far a stroke can be angled off the heading: by the reins for a player, the same for the computer. */
 	angle: 0.4
+} as const;
+
+/**
+ * The whirl (invention: no source describes it): hold Strike and the stick goes round over the head; let go
+ * and it comes down harder the longer it went round, but wilder. A tap is a plain stroke.
+ */
+export const WHIRL = {
+	/** Seconds to a full whirl. */
+	full: 1.1,
+	/** Below this much of a whirl a stroke is plain. */
+	min: 0.2,
+	/** Extra power at a full whirl (×), and how much wilder it goes. */
+	power: 0.75,
+	wild: 1.2
 } as const;
 
 export const MATCH = {
@@ -91,6 +106,8 @@ export type Ride = {
 	turn: number;
 	spur: boolean;
 	strike: boolean;
+	/** Strike still held down: the stick whirls until it is let go. */
+	hold?: boolean;
 	/** Radians to angle a stroke off the horse's heading (+ to the left); taken from `turn` if unset. */
 	aim?: number;
 };
@@ -117,6 +134,9 @@ export type Rider = {
 	swing: number;
 	swingSide: 1 | -1;
 	swingDone: boolean;
+	/** 0..1 of a whirl wound up, or -1; the whirl the swing under way was let go at. */
+	wind: number;
+	whirl: number;
 	aim: number;
 	role: Role;
 	/** Seconds since a shove, for the picture. */
@@ -150,8 +170,9 @@ export type Match = {
 export type MatchEvent =
 	| { kind: 'whistle' }
 	| { kind: 'spur'; rider: number }
-	| { kind: 'swing'; rider: number; side: 1 | -1 }
-	| { kind: 'hit'; rider: number; power: number; q: number; side: 1 | -1 }
+	| { kind: 'whirl'; rider: number }
+	| { kind: 'swing'; rider: number; side: 1 | -1; whirl: number }
+	| { kind: 'hit'; rider: number; power: number; q: number; side: 1 | -1; whirl: number }
 	| { kind: 'miss'; rider: number }
 	| { kind: 'board'; speed: number }
 	| { kind: 'post'; speed: number }
@@ -206,6 +227,8 @@ export function makeMatch(seed = 1, o: { you?: number } = {}): Match {
 			swing: -1,
 			swingSide: 1,
 			swingDone: true,
+			wind: -1,
+			whirl: 0,
 			aim: 0,
 			role: i % 2 === 0 ? 'ball' : 'back',
 			shoved: 9,
@@ -241,6 +264,8 @@ export function lineUp(m: Match): void {
 		r.speed = r.turn = r.vx = r.vz = r.burst = 0;
 		r.swing = -1;
 		r.swingDone = true;
+		r.wind = -1;
+		r.whirl = 0;
 		r.role = r.id % 2 === 0 ? 'ball' : 'back';
 	}
 	const b = m.ball;
@@ -301,6 +326,7 @@ export function step(m: Match, dt: number, you: Ride | null, ev: MatchEvent[]): 
 			r.ride.turn = c.turn;
 			r.ride.spur = c.spur;
 			r.ride.strike = c.strike;
+			r.ride.hold = c.hold;
 			r.ride.aim = c.aim;
 		}
 		if (m.phase === 'ready') continue;
@@ -310,12 +336,19 @@ export function step(m: Match, dt: number, you: Ride | null, ev: MatchEvent[]): 
 			ev.push({ kind: 'spur', rider: r.id });
 		}
 		r.aim = c.aim ?? -clamp(c.turn, -1, 1) * STROKE.angle;
-		if (c.strike && r.swing < 0) {
+		// Strike starts the stick round; let go and it comes down (a tap comes down at once)
+		if (c.strike && r.swing < 0 && r.wind < 0) {
+			r.wind = 0;
+			if (c.hold) ev.push({ kind: 'whirl', rider: r.id });
+		} else if (r.wind >= 0 && c.hold) r.wind = Math.min(1, r.wind + dt / WHIRL.full);
+		if (r.wind >= 0 && !c.hold) {
+			r.whirl = r.wind < WHIRL.min ? 0 : (r.wind - WHIRL.min) / (1 - WHIRL.min);
+			r.wind = -1;
 			reachAt(m, r.id, STROKE.contact, scratch);
 			r.swingSide = scratch.d < 9 ? scratch.side : 1;
 			r.swing = 0;
 			r.swingDone = false;
-			ev.push({ kind: 'swing', rider: r.id, side: r.swingSide });
+			ev.push({ kind: 'swing', rider: r.id, side: r.swingSide, whirl: r.whirl });
 		}
 	}
 
@@ -332,7 +365,7 @@ export function step(m: Match, dt: number, you: Ride | null, ev: MatchEvent[]): 
 
 function still(out: Ride): Ride {
 	out.go = out.turn = 0;
-	out.spur = out.strike = false;
+	out.spur = out.strike = out.hold = false;
 	out.aim = undefined;
 	return out;
 }
@@ -506,15 +539,15 @@ function contact(m: Match, r: Rider, ev: MatchEvent[]): void {
 		return;
 	}
 	const q = quality(f, s);
-	const power = Math.min(STROKE.max, 5 + 10 * q + 1.15 * Math.max(0, r.speed));
-	// a ball met early is pulled across the horse's line; one met late goes out to the side it was on
-	const ang = r.yaw + r.aim + r.swingSide * (f - STROKE.f0) * 0.14 + (m.rand() - 0.5) * (1 - q) * 0.24;
+	const power = Math.min(STROKE.max, (5 + 10 * q + 1.15 * Math.max(0, r.speed)) * (1 + WHIRL.power * r.whirl));
+	// a ball met early is pulled across the horse's line; one met late goes out to the side it was on; a whirl goes wilder
+	const ang = r.yaw + r.aim + r.swingSide * (f - STROKE.f0) * 0.14 + (m.rand() - 0.5) * ((1 - q) * 0.24 + r.whirl * 0.12 * WHIRL.wild);
 	b.vx = Math.sin(ang) * power;
 	b.vz = Math.cos(ang) * power;
 	b.vy = 0.6 + 2.6 * q;
 	b.y = Math.max(b.y, BALL_R + 0.001);
 	m.lastHit = r.id;
-	ev.push({ kind: 'hit', rider: r.id, power, q, side: r.swingSide });
+	ev.push({ kind: 'hit', rider: r.id, power, q, side: r.swingSide, whirl: r.whirl });
 }
 
 /* ------------------------------------------------------------------ the ball */
@@ -546,6 +579,40 @@ function hooves(m: Match): void {
 			}
 		}
 	}
+}
+
+/** Which gate's posts `x` falls between, or -1. */
+export function gateAt(x: number): number {
+	for (let g = 0; g < FIELD.gates.length; g++) if (Math.abs(x - FIELD.gates[g]) < FIELD.goalHalf) return g;
+	return -1;
+}
+
+/** Every post on both goal lines: [x, z]. */
+export const POSTS: readonly (readonly [number, number])[] = [FIELD.halfL, -FIELD.halfL].flatMap((z) =>
+	FIELD.gates.flatMap((g) => [[g - FIELD.goalHalf, z] as const, [g + FIELD.goalHalf, z] as const])
+);
+
+/** The gate to drive at: the one most open from where the ball is, counting the riders in the way. */
+export function gateFor(m: Match, side: Side, bx: number, bz: number): number {
+	const gz = side === 0 ? FIELD.halfL : -FIELD.halfL;
+	let best = 0;
+	let bestCost = Infinity;
+	for (const g of FIELD.gates) {
+		let cost = Math.abs(g - bx) * 0.6;
+		const len = Math.hypot(g - bx, gz - bz) || 1;
+		for (const o of m.riders) {
+			if (o.side === side) continue;
+			// a rider of theirs near the line from the ball to the gate
+			const t = clamp(((o.x - bx) * (g - bx) + (o.z - bz) * (gz - bz)) / (len * len), 0, 1);
+			const off = Math.hypot(bx + (g - bx) * t - o.x, bz + (gz - bz) * t - o.z);
+			if (off < 6) cost += (6 - off) * 2.5;
+		}
+		if (cost < bestCost) {
+			bestCost = cost;
+			best = g;
+		}
+	}
+	return best;
 }
 
 function roll(m: Match, h: number, ev: MatchEvent[]): void {
@@ -581,28 +648,28 @@ function roll(m: Match, h: number, ev: MatchEvent[]): void {
 		b.x = n * wx;
 		if (b.vx * n > 0) {
 			const speed = Math.abs(b.vx);
-			b.vx = -b.vx * 0.6;
+			b.vx = -b.vx * 0.72;
 			b.vz *= 0.9;
 			if (speed > 1.5) ev.push({ kind: 'board', speed });
 		}
 	}
 	// the end boards, from each post out to the corner
 	const wz = FIELD.halfL - BALL_R;
-	if (Math.abs(b.z) > wz && Math.abs(b.x) > FIELD.goalHalf && Math.abs(b.z) < FIELD.halfL + 1) {
+	if (Math.abs(b.z) > wz && gateAt(b.x) < 0 && Math.abs(b.z) < FIELD.halfL + 1) {
 		const n = Math.sign(b.z);
 		if (b.vz * n > 0) {
 			b.z = n * wz;
 			const speed = Math.abs(b.vz);
-			b.vz = -b.vz * 0.6;
+			b.vz = -b.vz * 0.72;
 			b.vx *= 0.9;
 			if (speed > 1.5) ev.push({ kind: 'board', speed });
 		}
 	}
 	// the posts
 	const min = FIELD.postR + BALL_R;
-	for (let p = 0; p < 4; p++) {
-		const px = p % 2 ? FIELD.goalHalf : -FIELD.goalHalf;
-		const pz = p < 2 ? FIELD.halfL : -FIELD.halfL;
+	for (let p = 0; p < POSTS.length; p++) {
+		const px = POSTS[p][0];
+		const pz = POSTS[p][1];
 		const dx = b.x - px;
 		const dz = b.z - pz;
 		if (Math.abs(dx) > min || Math.abs(dz) > min) continue;
@@ -620,7 +687,7 @@ function roll(m: Match, h: number, ev: MatchEvent[]): void {
 		}
 	}
 	// between the posts and over the line: a goal
-	if (m.phase === 'play' && Math.abs(b.x) < FIELD.goalHalf && Math.abs(b.z) > FIELD.halfL) {
+	if (m.phase === 'play' && gateAt(b.x) >= 0 && Math.abs(b.z) > FIELD.halfL) {
 		const side: Side = b.z > 0 ? 0 : 1;
 		m.score[side]++;
 		m.phase = 'goal';
@@ -698,6 +765,7 @@ export function think(m: Match, i: number, out: Ride): Ride {
 	out.turn = 0;
 	out.spur = false;
 	out.strike = false;
+	out.hold = false;
 	out.aim = undefined;
 	if (m.phase === 'ready') return out;
 	if (m.phase !== 'play') {
@@ -710,26 +778,40 @@ export function think(m: Match, i: number, out: Ride): Ride {
 	const att = r.side === 0 ? FIELD.halfL : -FIELD.halfL;
 	const d = Math.hypot(b.x - r.x, b.z - r.z);
 	ahead(b, Math.min(0.9, d / 14), near);
-	if (r.role === 'ball') chase(r, near.x, near.z, att, out);
+	const gate = gateFor(m, r.side, near.x, near.z);
+	if (r.role === 'ball') chase(r, near.x, near.z, gate, att, out);
 	else hold(m, r, near.x, near.z, att, out);
+	if (r.swing >= 0) return out;
 	// strike whatever comes into reach, so long as it does not go toward our own goal
-	if (r.swing < 0) {
-		reachAt(m, i, STROKE.contact, scratch);
-		if (scratch.ok && scratch.q > 0.3) {
-			const toGoal = Math.atan2(-b.x, att - b.z);
-			const aim = clamp(wrap(toGoal - r.yaw), -STROKE.angle, STROKE.angle);
-			if (Math.cos(r.yaw + aim) * Math.sign(att) > -0.25) {
-				out.strike = true;
-				out.aim = aim;
-			}
+	reachAt(m, i, STROKE.contact, scratch);
+	const toGoal = Math.atan2(gate - b.x, att - b.z);
+	const aim = clamp(wrap(toGoal - r.yaw), -STROKE.angle, STROKE.angle);
+	const forward = Math.cos(r.yaw + aim) * Math.sign(att) > -0.25;
+	const ready = scratch.ok && scratch.q > 0.3 && forward;
+	if (r.wind >= 0) {
+		// whirling: hold on until the ball comes into reach, or give it up once it is well away
+		out.hold = !ready && !(r.wind >= 1 && scratch.d > 10);
+		out.aim = aim;
+		return out;
+	}
+	if (ready) {
+		out.strike = true;
+		out.aim = aim;
+	} else if (r.role === 'ball' && forward && r.speed > 7 && scratch.d > 4 && scratch.d < 14) {
+		// the ball a stride or two off on a good line: wind up the whirl on the way in
+		reachAt(m, i, 0.75, scratch);
+		if (scratch.ok) {
+			out.strike = true;
+			out.hold = true;
+			out.aim = aim;
 		}
 	}
 	return out;
 }
 
 /** Ride in behind the ball along its line to the goal, so the stroke sends it there; round it if we are on its wrong side. */
-function chase(r: Rider, bx: number, bz: number, att: number, out: Ride): void {
-	let gx = -bx;
+function chase(r: Rider, bx: number, bz: number, gate: number, att: number, out: Ride): void {
+	let gx = gate - bx;
 	let gz = att - bz;
 	const gl = Math.hypot(gx, gz) || 1;
 	gx /= gl;
@@ -763,7 +845,7 @@ function chase(r: Rider, bx: number, bz: number, att: number, out: Ride): void {
 	out.go = 1;
 	if (Math.abs(err) > 1.1 && r.speed > 6) out.go = -0.5;
 	else if (dBall < 9 && along < 0) out.go = 0.72;
-	out.spur = dBall > 26 && Math.abs(err) < 0.3 && r.reserve > 0.55;
+	out.spur = dBall > 22 && Math.abs(err) < 0.3 && r.reserve > 0.55;
 }
 
 /** Hold a place: between the ball and our goal, or up the field and wide of our chaser for a pass. */

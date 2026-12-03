@@ -124,7 +124,7 @@ export function start(ctx: GameContext): GameHandle {
 		const wide = ctx.view().aspect >= 1;
 		if (id === 'centre') return wide ? { x: 0, y: 0, z: 0, yaw: -Math.PI / 2, pitch: 0.62, dist: 92 } : { x: 0, y: 0, z: 0, yaw: att > 0 ? 0 : Math.PI, pitch: 0.98, dist: 128 };
 		const z = (id === 'them' ? att : -att) * FIELD.halfL;
-		return { x: 0, y: 1.4, z, yaw: z > 0 ? 0 : Math.PI, pitch: 0.34, dist: 26 };
+		return { x: 0, y: 1.4, z, yaw: z > 0 ? 0 : Math.PI, pitch: 0.42, dist: 48 };
 	}
 
 	function choosePlace(id: string | null) {
@@ -346,13 +346,14 @@ export function start(ctx: GameContext): GameHandle {
 				hands.turn = clamp(mx * open, -1, 1);
 				hands.spur = input.pressed('d');
 				hands.strike = input.pressed('a');
+				hands.hold = input.held('a');
 				hands.aim = undefined;
 				you = hands;
 			}
 		} else {
 			hands.go = -0.5;
 			hands.turn = 0;
-			hands.spur = hands.strike = false;
+			hands.spur = hands.strike = hands.hold = false;
 			you = hands;
 		}
 		if (input.keyPressed('KeyM')) {
