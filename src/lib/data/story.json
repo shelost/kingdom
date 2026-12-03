@@ -113258,6 +113258,57 @@
 						"full": true
 					},
 					{
+						"kind": "scene",
+						"label": "Steam, After",
+						"ko": "그 뒤의 김",
+						"weather": "cavern"
+					},
+					{
+						"kind": "p",
+						"html": "He goes down to the cavern with the blood still under his nails. Four people made him a man worth asking for, and in one winter the war has taken all four. Father by the fire, Yumjong on his own blade, the queen in his arms, Bidam by his order.",
+						"ko": "그는 손톱 밑에 피가 남은 채 동굴로 내려간다. 네 사람이 그를 부탁받을 만한 사내로 만들었고, 한 겨울에 전쟁이 그 넷을 다 가져갔다. 불가에 아버지, 제 칼에 염종, 품 안에 여왕, 제 명령에 비담."
+					},
+					{
+						"kind": "dialogue",
+						"person": "narim",
+						"chip": "#5fad6e",
+						"lines": [
+							"누구를 위한 사람인지 들으러 왔구나.",
+							"네가 위하던 이들은 모두 저 물 건너에 있다. 그러니 이번엔 일러 주지 않겠다."
+						],
+						"en": [
+							"You came to be told who you are for.",
+							"Everyone you were for is on the other side of that water. So this time I will not tell you."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"…그럼 누구에게 묻습니까."
+						],
+						"en": [
+							"…Then who do I ask?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "narim",
+						"chip": "#5fad6e",
+						"lines": [
+							"네 마당에 아직 서 있는 이들에게 물어라."
+						],
+						"en": [
+							"Ask the ones still standing in your yard."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He stays until the steam stops answering. For the first time in his life he leaves with no one’s name to carry up the hill.",
+						"ko": "그는 김이 대답을 멈출 때까지 머문다. 평생 처음으로, 언덕 위로 들고 올라갈 남의 이름 없이 동굴을 나선다."
+					},
+					{
 						"kind": "p",
 						"html": "<b>The one hand that said no is gone. Now the crown has to fit Sungman, and it was made for someone else…!</b>",
 						"ko": "<b>반대하던 단 한 손은 사라졌다. 이제 승만이 그 왕관을 써야 한다. 다른 사람에게 맞춰 만든 왕관을…!</b>"
@@ -113677,6 +113728,96 @@
 						"kind": "p",
 						"html": "At night she sits at a loom, because her hands want work that nobody will compare. Three years from now she will weave an ode to the Western emperor into a length of silk, and it will do more for Silla than any prophecy her cousin made. Nobody at court thinks to compare that.",
 						"ko": "밤이면 그녀는 베틀 앞에 앉는다. 누구도 견주지 않을 일을 손이 원해서다. 세 해 뒤 그녀는 서국 황제에게 바치는 송시를 비단 한 필에 짜 넣을 것이고, 그것이 사촌 언니의 어떤 예언보다 신라에 더 큰 일을 해낼 것이다. 조정의 누구도 그것은 견주어 볼 생각을 하지 않는다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Yard, Counted",
+						"ko": "마당을 헤아리다"
+					},
+					{
+						"kind": "p",
+						"html": "Yushin does not kneel to Sungman the way he knelt to Dukman. He had pledged himself to Dukman before he knew what a crown weighed. He kneels to Sungman knowing, and says so: this is a choice, and he is making it with his eyes open.",
+						"ko": "유신은 덕만에게 꿇던 방식으로 승만에게 꿇지 않는다. 덕만에게는 왕관이 얼마나 무거운지 알기도 전에 몸을 맡겼다. 승만 앞에서는 알고 꿇고, 그렇게 말한다. 이것은 선택이며, 눈을 뜨고 하는 선택이라고."
+					},
+					{
+						"kind": "dialogue",
+						"person": "jinduk",
+						"chip": "#9d7bd0",
+						"lines": [
+							"다른 사람이 없어서입니까?"
+						],
+						"en": [
+							"Is it because there is no one else?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"덕만님에게는 다른 사람이 없었습니다. 폐하께는 제가 있고, 저는 폐하를 고릅니다."
+						],
+						"en": [
+							"There was no one else for Dukman. There is you."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Munhee is waiting at the gate with her sleeves rolled, having counted him in at the yard before he reached it. She does not ask about the dead. She hands him a bowl, and her son stands behind her with a headband in his fist that is not yet tied.",
+						"ko": "문희는 소매를 걷고 문 앞에서 기다린다. 그가 닿기도 전에 마당에서 먼저 그의 수를 헤아렸다. 죽은 이들 이야기는 묻지 않는다. 그릇을 건넨다. 그녀의 아들이 뒤에서, 아직 묶지 않은 머리띠를 주먹에 쥐고 서 있다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#3fa9c9",
+						"lines": [
+							"외삼촌. 묶어 주시겠습니까? 아버지께서 외삼촌이 제일 반듯하게 묶는다고 하셨습니다."
+						],
+						"en": [
+							"Uncle. Will you tie it? Father says you tie the straightest."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Yushin ties it, and does not say a word about the black one on the pavilion table. Bupmin is twenty-one and has already been told he is the first Kim after him. That is a weight, and Yushin picks it up for him by teaching him how to carry it.",
+						"ko": "유신은 머리띠를 묶어 주고, 정자 상 위의 검은 것에 대해서는 한마디도 하지 않는다. 법민은 스물하나이고, 이미 외삼촌 다음의 첫 김이라는 말을 들었다. 그것은 짐이고, 유신은 그 짐을 지는 법을 가르쳐 줌으로써 그것을 대신 든다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Quay",
+						"ko": "포구"
+					},
+					{
+						"kind": "p",
+						"html": "Chunchu is going to sea to ask the East and the West for the soldiers Silla does not have. He does not look like a man going to sea. He looks like a man who has already packed and is waiting to be told he should stay.",
+						"ko": "춘추는 신라에 없는 군사를 동쪽과 서쪽에 빌러 바다로 간다. 바다로 가는 사람 같지 않다. 이미 짐을 다 싸고도 남으라는 말을 기다리는 사람 같다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"돌아오게."
+						],
+						"en": [
+							"Come back."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"chip": "#D8258C",
+						"lines": [
+							"늘 돌아오지. 자네가 누이를 내게 준 날 그렇게 정해 놨잖은가."
+						],
+						"en": [
+							"I always do. You made sure of that when you married me to your sister."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He calls Yushin “brother” and means the in-law and the friend in the same breath. Neither of them has said the word in front of the other before. Yushin lets it stand.",
+						"ko": "춘추는 유신을 ‘형님’이라 부른다. 처남이라는 뜻과 벗이라는 뜻이 한 숨에 나온다. 둘 다 서로 앞에서 그 말을 한 적이 없다. 유신은 그 말을 그대로 둔다."
 					},
 					{
 						"kind": "p",
