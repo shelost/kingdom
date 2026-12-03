@@ -41,3 +41,25 @@ export function gameById(id: string): GameMeta | undefined {
 export function gameHref(g: GameMeta): string {
 	return g.href ?? `/games/${g.id}`;
 }
+
+/** The game last opened on this device, so the hub comes back to it. */
+const LAST = 'kfa.games.last';
+
+/** Note that a game was opened (the hub features it next time). */
+export function rememberGame(id: string): void {
+	try {
+		localStorage.setItem(LAST, id);
+	} catch {
+		/* private mode, or no storage */
+	}
+}
+
+/** The game last opened here, if it is still on the hub. */
+export function lastGame(): GameMeta | undefined {
+	try {
+		const id = localStorage.getItem(LAST);
+		return id ? GAMES.find((g) => g.id === id) : undefined;
+	} catch {
+		return undefined;
+	}
+}
