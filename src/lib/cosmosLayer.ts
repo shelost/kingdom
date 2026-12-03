@@ -167,7 +167,6 @@ export function labelsAt(
 		if (!scopes.includes(scope)) return false;
 		if (scope !== 'sphere' && (l.people || l.sub)) return false;
 		if (l.years && !(l.years[0] <= year && year <= l.years[1])) return false;
-		if (l.protectorate && scope === 'cosmos') return false;
 		return true;
 	});
 	const placed = live.flatMap((l): CosmosShown[] => {
@@ -558,21 +557,49 @@ function hatch(ctx: CanvasRenderingContext2D, p: Path2D, color: string, ring?: C
 	ctx.restore();
 }
 
-/** Anbei and Anxi: a Tang wash and a dashed hatch, clipped to the coast with the rest of the land. */
+/**
+ * Tang's reach past the circuits: one wash and one hatch over every protectorate
+ * of the year, painted as a single body. Each ring is grown by most of a degree with
+ * round joins, so the commands touch each other and the circuits across the Gobi
+ * and the Hexi gap the way the peak maps draw them, and the edge is softened, not cut.
+ */
 function paintTangReach(ctx: CanvasRenderingContext2D, k: number, year: number, u: number) {
 	const on = tangProtectorates(year);
 	if (!on.length) return;
 	const color = mapColor('china', 'wide');
-	toSheet(ctx, k);
-	for (const p of on) {
-		const path = ringPath(p.ring);
-		ctx.save();
-		ctx.globalAlpha = 0.72;
-		ctx.fillStyle = color;
-		ctx.fill(path);
-		ctx.restore();
-		hatch(ctx, path, color, undefined, u);
+	const [ax, ay] = cosmosProject(100, 45);
+	const [bx, by] = cosmosProject(101, 45);
+	const deg = Math.hypot(bx - ax, by - ay);
+	const union = new Path2D();
+	for (const p of on) union.addPath(ringPath(p.ring));
+	const off = scratch('tang-reach', ctx.canvas.width, ctx.canvas.height);
+	const oc = off.getContext('2d')!;
+	toSheet(oc, k);
+	oc.filter = `blur(${Math.max(1, Math.round(deg * 0.28 * k))}px)`;
+	oc.fillStyle = oc.strokeStyle = color;
+	oc.lineJoin = 'round';
+	oc.lineWidth = deg * 1.5;
+	oc.fill(union);
+	oc.stroke(union);
+	oc.filter = 'none';
+	ctx.save();
+	ctx.setTransform(1, 0, 0, 1, 0, 0);
+	ctx.globalAlpha = 0.72;
+	ctx.drawImage(off, 0, 0);
+	/** The hatch, kept inside the grown body. */
+	oc.globalCompositeOperation = 'source-in';
+	oc.globalAlpha = 1;
+	oc.lineWidth = 5 * u;
+	oc.beginPath();
+	const SPACE = 46 * u;
+	for (let x = F.x - F.h; x < F.x + F.w; x += SPACE) {
+		oc.moveTo(x, F.y + F.h);
+		oc.lineTo(x + F.h, F.y);
 	}
+	oc.stroke();
+	ctx.globalAlpha = 0.5;
+	ctx.drawImage(off, 0, 0);
+	ctx.restore();
 }
 
 /**
@@ -2025,20 +2052,21 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			if (siteJapan && region === 'wa') continue;
 			if (courtsOwnChina && region === 'hwa') continue;
 			const base = REGION_COLOR[region];
-			const splitNation = (region === 'hwa' || region === 'wa') && !ONE_NAME.has(region);
+			/** Courts of one civilization side by side get their own shades: China's, Japan's, and the steppe's khaganates. */
+			const splitNation = (region === 'hwa' || region === 'wa' || region === 'nomads') && !ONE_NAME.has(region);
 			const idx = peerOf.get(region)?.get(r[0]) ?? 0;
 			const c = splitNation ? peerShade(base, idx) : base;
 			sc = (crispAll || CRISP.has(region) ? soft : fog).getContext('2d')!;
 			const p = path2d(d.shapes[r[4]]);
 			const clip = clipOf(n, year);
 			if (ANSEO_NAME.test(`${n.en}${n.ko ?? ''}`)) continue;
+			/* Tang's reach shows on every wide frame, the cosmos too. */
 			if (PROTECTORATE_NAME.test(n.en)) {
-				if (myth) continue;
 				wash(p, REACH_WASH, c);
 				reach.push({ p, color: c });
 			} else if (clip) {
 				wash(p, 1, c, (cx) => cx.clip(ringPath(clip.ring)), splitNation);
-				if (clip.outside === 'protectorate' && !myth) {
+				if (clip.outside === 'protectorate') {
 					wash(p, REACH_WASH, c, (cx) => cx.clip(outsidePath(clip.ring), 'evenodd'));
 					reach.push({ p, color: c, ring: clip.ring });
 				}
@@ -2059,7 +2087,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			toSheet(lc, k);
 			hatch(lc, x.p, x.color, x.ring, u);
 		}
-		if ((scope === 'sphere' || scope === 'world') && !myth) paintTangReach(lc, k, year, u);
+		paintTangReach(lc, k, year, u);
 		lc.setTransform(1, 0, 0, 1, 0, 0);
 	}
 	/** Land deepens slightly toward the Western Heavens — parchment going dusk. */

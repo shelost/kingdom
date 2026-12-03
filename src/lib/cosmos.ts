@@ -1015,9 +1015,11 @@ export const REGION_COLOR: Record<CosmosRegion, string> = {
 
 /**
  * Civilizations Samhan knew by one name whatever dynasty ruled them: one wash,
- * no inner borders. Nomads, Tibet, India, Persia, Daesik and Rome are each one.
+ * no inner borders. Tibet, India, Persia, Daesik and Rome are each one. The
+ * steppe is not: its khaganates (Eastern and Western Turks, the Uyghurs) are the
+ * powers Goguryeo and Tang dealt with one by one, so each keeps its own shade.
  */
-export const ONE_NAME: ReadonlySet<CosmosRegion> = new Set(['nomads', 'tibet', 'india', 'persia', 'arabia', 'rome']);
+export const ONE_NAME: ReadonlySet<CosmosRegion> = new Set(['tibet', 'india', 'persia', 'arabia', 'rome']);
 
 /** The baked world file still says `steppe` for the nomad band. */
 export const regionOf = (r: string): CosmosRegion => (r === 'steppe' ? 'nomads' : (r as CosmosRegion));
@@ -1144,20 +1146,51 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 	{ id: 'samhan', nation: 'samhan', region: 'samhan', han: '三韓', ko: '삼한', en: 'Samhan', at: [127.4, 36.6], home: true, scopes: ['world', 'cosmos'] },
 	/** Plateau heart (Lhasa-ish); do not ride Cliopatria's tag — that pinned Tobun on the east rim. */
 	{ id: 'tubo', nation: 'tubo', region: 'tibet', han: '吐蕃', ko: '토번', en: 'Tobun', native: 'བོད', at: [88, 31.5], scopes: ['world', 'cosmos'] },
-	/** Ecumene only: tribes with animal / ground epithets — not abstracted into the parent nation. */
+	/**
+	 * The Turkic khaganates, each in its own years, on every wide frame: the steppe
+	 * empires Goguryeo courted, Sui and Tang broke and then fought again. Record
+	 * (Sui shu, Jiu Tang shu, the Orkhon inscriptions), dated by their own khagans.
+	 * The Ecumene pins the first one to Cliopatria's shape; the rest stand at their
+	 * ordu, the khagan's camp.
+	 */
 	{
 		id: 'turks',
 		nation: 'northern-nomads',
 		region: 'nomads',
 		han: '突厥',
 		ko: '돌궐',
-		en: 'Turks',
-		epithet: { en: 'felt tribes', ko: '유목 부족' },
+		en: 'Göktürks',
+		epithet: { en: 'the first khaganate', ko: '제1 카간국' },
 		people: true,
 		tag: 'turks',
-		at: [95, 48],
+		at: [100, 47.4],
+		years: [552, 602],
 		scopes: ['sphere']
 	},
+	...(
+		[
+			['turks-first', '突厥', '돌궐', 'Göktürks', 'the first khaganate', '제1 카간국', [100, 47.4], [552, 602]],
+			['turks-east', '東突厥', '동돌궐', 'Eastern Turks', 'khaganate', '카간국', [106, 46.6], [603, 630]],
+			['turks-west', '西突厥', '서돌궐', 'Western Turks', 'khaganate', '카간국', [74, 45], [603, 657]],
+			['xueyantuo', '薛延陀', '설연타', 'Xueyantuo', 'khaganate', '카간국', [104, 48.2], [629, 646]],
+			['turks-second', '後突厥', '후돌궐', 'Second Turkic Khaganate', 'the Orkhon khagans', '오르혼의 카간', [104, 47.6], [682, 744]],
+			['turgesh', '突騎施', '돌기시', 'Türgesh', 'khaganate', '카간국', [76, 44.2], [699, 766]],
+			['uyghur', '回紇', '위구르', 'Uyghur Khaganate', 'the Orkhon khagans', '오르혼의 카간', [103, 48.4], [744, 840]],
+			['khazar', '可薩', '하자르', 'Khazar Khaganate', 'khaganate', '카간국', [46, 47.6], [650, 969]]
+		] as const
+	).map(
+		([id, han, ko, en, epEn, epKo, at, years]): CosmosLabel => ({
+			id,
+			region: 'nomads',
+			han,
+			ko,
+			en,
+			epithet: { en: epEn, ko: epKo },
+			at: [at[0], at[1]],
+			years: [years[0], years[1]],
+			scopes: id === 'turks-first' ? ['world', 'cosmos'] : ['sphere', 'world', 'cosmos']
+		})
+	),
 	{
 		id: 'khitan',
 		nation: 'khitan',
@@ -1180,7 +1213,21 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		people: true,
 		at: [130, 45.5],
-		years: [480, 800],
+		years: [480, 697],
+		scopes: ['sphere']
+	},
+	{
+		/** The Malgal Balhae never took: the Black River tribes on the Amur. */
+		id: 'heishui',
+		nation: 'mohe',
+		region: 'nomads',
+		han: '黑水靺鞨',
+		ko: '흑수말갈',
+		en: 'Black River Malgal',
+		epithet: { en: 'river tribes', ko: '강 부족' },
+		people: true,
+		at: [132.6, 47.7],
+		years: [698, 926],
 		scopes: ['sphere']
 	},
 	{
@@ -1234,20 +1281,20 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		years: [-200, 721],
 		scopes: ['sphere']
 	},
-	{ id: 'dongyi', region: 'hwa', han: '東夷都護府', en: 'Dongyi Protectorate', ko: '동이도호부', at: [120.2, 43.2], years: [649, 660], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'anbei-yanran', region: 'hwa', han: '燕然都護府', en: 'Yanran Protectorate', ko: '연연도호부', at: [108, 48.6], years: [647, 662], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world'] },
-	{ id: 'anbei-hanhai', region: 'hwa', han: '瀚海都護府', en: 'Hanhai Protectorate', ko: '한해도호부', at: [108, 48.6], years: [663, 668], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world'] },
-	{ id: 'anbei', region: 'hwa', han: '安北都護府', en: 'Anbei Protectorate', ko: '안북도호부', at: [108, 48.6], years: [669, 682], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world'] },
-	{ id: 'anxi-xi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [89.2, 42.7], years: [640, 657], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'anxi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [658, 670], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'anxi-restored', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [692, 790], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'kunling', region: 'hwa', han: '崑陵都護府', en: 'Kunling Protectorate', ko: '곤릉도호부', at: [81.5, 44.8], years: [658, 662], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'mengchi', region: 'hwa', han: '濛池都護府', en: 'Mengchi Protectorate', ko: '몽지도호부', at: [68, 45.2], years: [657, 667], protectorate: true, scopes: ['world'] },
-	{ id: 'anxi-west', region: 'hwa', han: '安西羈縻', en: "Anxi's western commands", ko: '안서 기미주', at: [67.2, 38.6], years: [661, 665], protectorate: true, scopes: ['world'] },
-	{ id: 'beiting', region: 'hwa', han: '北庭都護府', en: 'Beiting Protectorate', ko: '북정도호부', at: [89.2, 44.2], years: [702, 790], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'seonu', region: 'hwa', han: '單于都護府', en: 'Seonu Protectorate', ko: '선우도호부', at: [111.2, 41.2], years: [663, 698], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world'] },
-	{ id: 'andong', region: 'hwa', han: '安東都護府', en: 'Andong Protectorate', ko: '안동도호부', at: [123.4, 41.3], years: [668, 756], protectorate: true, scopes: ['sphere', 'world'] },
-	{ id: 'annam', region: 'hwa', han: '安南都護府', en: 'Annam Protectorate', ko: '안남도호부', at: [105.8, 21.0], years: [679, 866], protectorate: true, scopes: ['sphere', 'world'] },
+	{ id: 'dongyi', region: 'hwa', han: '東夷都護府', en: 'Dongyi Protectorate', ko: '동이도호부', at: [120.2, 43.2], years: [649, 660], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anbei-yanran', region: 'hwa', han: '燕然都護府', en: 'Yanran Protectorate', ko: '연연도호부', at: [108, 48.6], years: [647, 662], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anbei-hanhai', region: 'hwa', han: '瀚海都護府', en: 'Hanhai Protectorate', ko: '한해도호부', at: [108, 48.6], years: [663, 668], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anbei', region: 'hwa', han: '安北都護府', en: 'Anbei Protectorate', ko: '안북도호부', at: [108, 48.6], years: [669, 682], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anxi-xi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [89.2, 42.7], years: [640, 657], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anxi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [658, 670], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'anxi-restored', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [692, 790], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'kunling', region: 'hwa', han: '崑陵都護府', en: 'Kunling Protectorate', ko: '곤릉도호부', at: [81.5, 44.8], years: [658, 662], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'mengchi', region: 'hwa', han: '濛池都護府', en: 'Mengchi Protectorate', ko: '몽지도호부', at: [68, 45.2], years: [657, 667], protectorate: true, scopes: ['world', 'cosmos'] },
+	{ id: 'anxi-west', region: 'hwa', han: '安西羈縻', en: "Anxi's western commands", ko: '안서 기미주', at: [67.2, 38.6], years: [661, 665], protectorate: true, scopes: ['world', 'cosmos'] },
+	{ id: 'beiting', region: 'hwa', han: '北庭都護府', en: 'Beiting Protectorate', ko: '북정도호부', at: [89.2, 44.2], years: [702, 790], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'seonu', region: 'hwa', han: '單于都護府', en: 'Seonu Protectorate', ko: '선우도호부', at: [111.2, 41.2], years: [663, 698], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'andong', region: 'hwa', han: '安東都護府', en: 'Andong Protectorate', ko: '안동도호부', at: [123.4, 41.3], years: [668, 756], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
+	{ id: 'annam', region: 'hwa', han: '安南都護府', en: 'Annam Protectorate', ko: '안남도호부', at: [105.8, 21.0], years: [679, 866], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
 	{ id: 'cheonchuk', nation: 'cheonchuk', region: 'india', han: '天竺', ko: '천축', en: 'Chunchuk', native: 'भारतम्', at: [78, 22], scopes: ['world', 'cosmos'] },
 	/** Ērān in Inscriptional Pahlavi, the Sasanian script before the conquest. */
 	{ id: 'persia', nation: 'persia', region: 'persia', han: '波斯', ko: '파사', en: 'Pasa', native: '𐭠𐭩𐭫𐭠𐭭', at: [57, 32], scopes: ['world', 'cosmos'] },
@@ -2283,6 +2330,15 @@ export const TANG_PROTECTORATES: {
 		spans: [[668, 676]],
 		ring: [
 			[120.2, 43.4], [124.0, 44.0], [128.2, 43.0], [130.2, 41.4], [128.4, 39.4], [125.6, 38.7], [123.2, 39.4], [121.2, 40.8], [119.8, 42.2]
+		]
+	},
+	{
+		/** The Red River delta and the coast south of it: Jiaozhou, renamed the Protectorate to Pacify the South in 679. */
+		id: 'annam',
+		spans: [[679, 866]],
+		ring: [
+			[102.8, 21.6], [104.0, 23.0], [105.6, 22.9], [106.8, 22.5], [108.0, 21.5], [107.2, 20.2], [106.4, 18.6], [106.0, 17.4],
+			[105.2, 17.2], [104.4, 18.2], [103.6, 19.6], [103.0, 20.6]
 		]
 	},
 	{

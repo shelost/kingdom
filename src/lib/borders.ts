@@ -249,6 +249,19 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 129.2,
 		lat: 43.7,
 		from: 480,
+		to: 698,
+		band: 'north'
+	},
+	{
+		id: 'heishui',
+		en: 'Black River Malgal',
+		ko: '흑수말갈',
+		han: '黑水靺鞨',
+		epithet: { en: 'river tribes', ko: '강 부족' },
+		culture: 'The Malgal of the Amur, who never bow to Balhae. They send to the West over its head, and King Mu goes to war for it.',
+		lon: 132.6,
+		lat: 47.7,
+		from: 698,
 		to: 926,
 		band: 'north'
 	},
@@ -383,32 +396,32 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 123.17,
 		lat: 41.27,
 		r: 59,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
-	{ id: 'ansi', name: 'Ansi', lon: 122.69, lat: 40.82, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']] },
-	{ id: 'geonan', name: 'Gunan', lon: 122.35, lat: 40.4, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']] },
+	{ id: 'ansi', name: 'Ansi', lon: 122.69, lat: 40.82, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
+	{ id: 'geonan', name: 'Gunan', lon: 122.35, lat: 40.4, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{
 		id: 'bisa',
 		name: 'Bisa',
 		lon: 121.88,
 		lat: 39.05,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
-	{ id: 'zhuanghe', name: 'Zhuanghe', lon: 122.96, lat: 39.7, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china']] },
-	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']] },
+	{ id: 'zhuanghe', name: 'Zhuanghe', lon: 122.96, lat: 39.7, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
+	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{
 		id: 'sinseong',
 		name: 'New Fortress (Fushun)',
 		lon: 123.95,
 		lat: 41.88,
-		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']]
+		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{
 		id: 'xianping',
 		name: 'Xi’anping (Amnok mouth)',
 		lon: 124.38,
 		lat: 40.12,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [311, 'goguryeo'], [668, 'china'], [676, null]]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [311, 'goguryeo'], [668, 'china'], [676, null], [762, 'balhae', '?']]
 	},
 	{
 		id: 'kaiyuan',
@@ -426,7 +439,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 125.17,
 		lat: 44.43,
 		r: 76,
-		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?']]
+		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'buyeo_jilin',
@@ -434,7 +447,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 126.55,
 		lat: 43.85,
 		r: 76,
-		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?']]
+		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'liuhe',
@@ -442,7 +455,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 125.6,
 		lat: 42.5,
 		r: 59,
-		h: [[-999, null], [-200, 'buyeo', '?'], [300, 'goguryeo', '?'], [668, null], [720, 'balhae', '?']]
+		h: [[-999, null], [-200, 'buyeo', '?'], [300, 'goguryeo', '?'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'dunhua',
@@ -469,36 +482,54 @@ const SITE_DEFS: SiteDef[] = [
 		h: [[-999, null], [-200, 'okjeo'], [56, 'goguryeo'], [668, null], [698, 'balhae', '?'], [720, 'balhae']]
 	},
 
+	/**
+	 * Balhae past the old Goguryeo line, by its capitals and provinces (Xin Tangshu,
+	 * Bohai zhuan). Upper Capital on the Holhan river; Donggyeong's port at Yeomju,
+	 * where the ships for Japan left; Solbin's horses; the Khanka lake and the
+	 * Songhua taken under Seon (818–830), the Flourishing Land East of the Sea.
+	 * The Black River Malgal on the Amur never come in. Where a province sat is
+	 * argued over; the later ones are drawn as disputed.
+	 */
+	{ id: 'sanggyeong', name: 'Upper Capital (Ning’an)', lon: 129.18, lat: 44.0, r: 72, h: [[-999, null], [698, 'balhae', '?'], [720, 'balhae']] },
+	{ id: 'yeomju', name: 'Yeomju (Kraskino)', lon: 130.78, lat: 42.72, r: 28, h: [[-999, null], [720, 'balhae', '?'], [762, 'balhae']] },
+	{ id: 'solbin', name: 'Solbin (Ussuriysk)', lon: 131.95, lat: 43.8, r: 64, h: [[-999, null], [726, 'balhae', '?'], [762, 'balhae']] },
+	{ id: 'jeongni', name: 'Jeongni (Partizansk)', lon: 133.1, lat: 43.15, r: 56, h: [[-999, null], [762, 'balhae', '?'], [818, 'balhae']] },
+	{ id: 'annwon', name: 'Annwon (the Olga coast)', lon: 134.9, lat: 44.1, r: 62, h: [[-999, null], [818, 'balhae', '?']] },
+	{ id: 'dongpyeong', name: 'Dongpyeong (Lake Khanka)', lon: 131.9, lat: 45.3, r: 64, h: [[-999, null], [762, 'balhae', '?'], [818, 'balhae']] },
+	{ id: 'mudan', name: 'The lower Mudan', lon: 129.9, lat: 45.2, r: 56, h: [[-999, null], [726, 'balhae', '?'], [762, 'balhae']] },
+	{ id: 'cheolli', name: 'Cheolli (Yilan)', lon: 129.6, lat: 46.3, r: 64, h: [[-999, null], [818, 'balhae', '?']] },
+	{ id: 'makhil', name: 'Makhil (Acheng)', lon: 126.95, lat: 45.5, r: 62, h: [[-999, null], [818, 'balhae', '?']] },
+
 	// ——— the Goguryeo heartland ———
 	{
 		id: 'jolbon',
 		name: 'Buyeo (Jolbon / Huanren)',
 		lon: 125.36,
 		lat: 41.27,
-		groups: [[-75, 'Xuantu']], h: [[-999, null], [-100, 'jolbon', '?'], [-75, 'china', '?'], [-37, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?']]
+		groups: [[-75, 'Xuantu']], h: [[-999, null], [-100, 'jolbon', '?'], [-75, 'china', '?'], [-37, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'gungnae',
 		name: 'Gungnae (Ji’an)',
 		lon: 126.19,
 		lat: 41.13,
-		h: [[-999, null], [-100, 'jolbon', '?'], [-37, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?']]
+		h: [[-999, null], [-100, 'jolbon', '?'], [-37, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'tonghua',
 		name: 'Tonghua',
 		lon: 125.94,
 		lat: 41.72,
-		groups: [[-75, 'Xuantu']], h: [[-999, null], [-100, 'jolbon', '?'], [-75, 'china', '?'], [-37, 'goguryeo'], [668, null], [720, 'balhae', '?']]
+		groups: [[-75, 'Xuantu']], h: [[-999, null], [-100, 'jolbon', '?'], [-75, 'china', '?'], [-37, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
-	{ id: 'kanggye', name: 'Kanggye', lon: 126.6, lat: 40.97, h: [[-999, null], [-100, 'jolbon', '?'], [-37, 'goguryeo'], [668, null], [720, 'balhae', '?']] },
+	{ id: 'kanggye', name: 'Kanggye', lon: 126.6, lat: 40.97, h: [[-999, null], [-100, 'jolbon', '?'], [-37, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']] },
 	{
 		id: 'changbai',
 		name: 'Under Mount Taebek',
 		lon: 128.2,
 		lat: 41.4,
 		r: 59,
-		h: [[-999, null], [100, 'goguryeo', '?'], [668, null], [720, 'balhae', '?']]
+		h: [[-999, null], [100, 'goguryeo', '?'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 
 	// ——— the northwest: Old Joseon, then Lelang, then Goguryeo ———
@@ -514,14 +545,14 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Anju (Salsu)',
 		lon: 125.66,
 		lat: 39.6,
-		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [670, null]]
+		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [670, null], [818, 'balhae', '?']]
 	},
 	{
 		id: 'uiju',
 		name: 'Uiju',
 		lon: 124.6,
 		lat: 40.2,
-		h: [[-999, 'gojoseon', '?'], [-108, 'china'], [311, 'goguryeo'], [668, 'china'], [676, null]]
+		h: [[-999, 'gojoseon', '?'], [-108, 'china'], [311, 'goguryeo'], [668, 'china'], [676, null], [762, 'balhae', '?']]
 	},
 	{
 		id: 'sariwon',
@@ -552,7 +583,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 127.53,
 		lat: 39.92,
 		r: 54,
-		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [556, 'silla'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?']]
+		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [556, 'silla'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'bukcheong',
@@ -560,7 +591,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 128.33,
 		lat: 40.4,
 		r: 54,
-		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [568, 'silla', '?'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?']]
+		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [568, 'silla', '?'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'anbyeon',
@@ -1056,7 +1087,11 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 676, en: 'Final Ford. The West pulls back to Liaodong.', ko: '기벌포 전투. 서국이 요동으로 물러난다.' },
 	{ year: 698, en: 'Dae Jo-yeong founds Balhae.', ko: '대조영이 발해를 세운다.' },
 	{ year: 720, en: 'Balhae takes the old Goguryeo north and Buyeo’s plain.', ko: '발해가 옛 고구려 북방과 부여 땅을 차지한다.' },
+	{ year: 726, en: 'King Mu turns on the Black River Malgal. Solbin and the lower Mudan come in.', ko: '무왕이 흑수말갈을 친다. 솔빈과 목단강 아래가 들어온다.' },
 	{ year: 735, en: 'The West grants Silla everything south of the Daedong.', ko: '서국이 대동강 이남을 신라 땅으로 인정한다.' },
+	{ year: 761, en: 'The West gives up Andong. Liaodong is nobody’s.', ko: '서국이 안동도호부를 거둔다. 요동은 주인이 없다.' },
+	{ year: 762, en: 'The West names Balhae a kingdom. Its capitals hold the Amnok, the Buyeo plain and the coast to Namgyeong.', ko: '서국이 발해를 나라로 부른다. 그 서울들이 압록강과 부여 들판, 남경까지의 해안을 쥔다.' },
+	{ year: 818, en: 'King Seon takes the Malgal of the north, to the Songhua and the sea, and Liaodong with them.', ko: '선왕이 북쪽 말갈을 송화강과 바다까지 거두고, 요동도 함께 차지한다.' },
 	{ year: 889, en: 'Silla cracks. The capital keeps the southeast. The rest of the country keeps itself.', ko: '신라가 갈라진다. 서울은 동남을 지키고, 나머지 고을은 스스로를 지킨다.' },
 	{ year: 891, en: 'Yang Gil holds Bukwon. Gi Hwon holds Jukju. Myeongju is still its own coast.', ko: '양길이 북원을 쥔다. 기훤이 죽주를 쥔다. 명주는 아직 제 해안이다.' },
 	{ year: 892, en: 'Kyun Hwon takes Mujinju. The counties come in behind him. The west already uses his name.', ko: '견훤이 무진주를 잡는다. 고을이 그 뒤를 따른다. 서쪽은 이미 그 이름을 쓴다.' },
@@ -1101,7 +1136,7 @@ export const BORDER_PEAKS: BorderPeak[] = [
 	{ polity: 'silla', year: 568, en: 'Silla at its height under Jinhung: the Han river and the east coast to Maun Pass.', ko: '신라의 전성기: 진흥왕이 한강 유역과 마운령까지의 동해안을 차지한다.' },
 	{ polity: 'china', year: 661, en: 'Tang’s farthest west: for a few years the roads past the Pamirs answer to Anxi. The steppe is already Anbei’s. Goguryeo is still standing.', ko: '당의 가장 먼 서쪽. 몇 해 동안 파미르 너머의 길이 안서에 대답한다. 초원은 이미 안북 것이고, 고구려는 아직 서 있다.' },
 	{ polity: 'wa', year: 721, en: 'Japan at its height: the Hayato are broken and Osumi takes the court colour.', ko: '일본의 전성기: 하야토가 평정되고 오스미가 조정 색을 입는다.' },
-	{ polity: 'balhae', year: 762, en: 'Balhae at its height: the West calls it a kingdom.', ko: '발해의 전성기: 서국이 발해를 나라로 부른다.' },
+	{ polity: 'balhae', year: 830, en: 'Balhae at its height under Seon: the Flourishing Land East of the Sea, five capitals from the Songhua to the Amnok.', ko: '선왕 때 발해의 전성기: 해동성국. 송화강에서 압록강까지 다섯 서울.' },
 	{ polity: 'goryeo', year: 938, en: 'Goryeo after Tamla: one crown, the island, and the line past the Daedong.', ko: '탐라 이후의 고려: 왕관은 하나, 섬도, 대동강 너머의 선도.' }
 ];
 
@@ -1375,7 +1410,7 @@ function riverBanks(river: string, [south, north]: [number, number], west: Hold[
 }
 
 /** The lower Liao, Tieling to the sea: the line Tang and Goguryeo glare across. */
-const LIAODONG_HOLD: Hold[] = [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china']];
+const LIAODONG_HOLD: Hold[] = [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']];
 /** The upper Liao, Tieling to its head: Goguryeo's Western Wall faces the Khitan steppe, which no realm paints. */
 const UPPER_LIAO_HOLD: Hold[] = [[-999, null], [-200, 'buyeo', '?'], [346, 'china', '?'], [404, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?']];
 
