@@ -4,6 +4,7 @@ import type { Pose } from '../cast/moves';
 import { AIR_TIME, JUMP, RUN, choose, makeBody, ride, rowAhead, type Body, type Course, type Lane, type RunInput } from './run';
 import { makeHorse, type CoatName, type Horse } from './horse';
 import { laneX } from './scenery';
+import { freeActor } from './tidy';
 
 /**
  * Deso's horsemen, as pictures. The rules know only how far behind they are (`gap`); this puts
@@ -175,30 +176,33 @@ export function makeChase(scene: THREE.Scene, course: Course, d: number, gap: nu
 				} else {
 					// keep his place behind the player, or come up beside him
 					const beside = m === leveller;
-					let wish: Lane = m.home;
-					let zT = s.d - s.gap - m.slot;
-					if (beside) {
-						if (m.home === s.lane) m.home = (s.lane === 0 ? (m.body.lane >= 0 ? 1 : -1) : 0) as Lane;
-						wish = m.home;
-						zT = s.d - (m.body.lane === s.lane ? 4.6 : 1.5);
-					}
-					if (m.fading) zT -= 9;
-					const v = s.speed + THREE.MathUtils.clamp((zT - m.z) * 2.6, -9, 11);
-					m.speed += (v - m.speed) * Math.min(1, dt * 6);
-					m.z += m.speed * dt;
+					if (beside && m.home === s.lane) m.home = (s.lane === 0 ? (m.body.lane >= 0 ? 1 : -1) : 0) as Lane;
+					const wish: Lane = m.home;
 					// round the rocks and over the logs, as the player must
 					m.input.left = m.input.right = m.input.jump = false;
 					const i = rowAhead(course, m.z, m.hint);
 					let want = wish;
+					let jumpNow = false;
+					let dist = Infinity;
 					if (i >= 0) {
 						m.hint = i;
 						const row = course.rows[i];
-						const dist = row.d - m.z;
+						dist = row.d - m.z;
 						if (dist < 48) {
 							want = choose(row, wish);
-							if (row.way[want + 1] === JUMP && m.body.lane === want && !m.body.air && dist <= m.speed * AIR_TIME * 0.5 && dist > -row.half) m.input.jump = true;
+							jumpNow = row.way[want + 1] === JUMP && dist <= m.speed * AIR_TIME * 0.5 && dist > -row.half;
 						}
 					}
+					// two horses do not fit in one lane: where the road leaves him only the player's, he tucks in behind, and
+					// he does not cross over until there is room behind the player's horse
+					const shared = want === s.lane || m.body.lane === s.lane;
+					let zT = beside ? s.d - (shared ? 4.6 : 2.3) : Math.min(s.d - s.gap - m.slot, s.d - (shared ? 3.8 : 0.4));
+					if (m.fading) zT -= 9;
+					if (want === s.lane && m.body.lane !== s.lane && m.z > s.d - 3.5 && dist > m.speed * 0.45) want = m.body.lane;
+					const v = s.speed + THREE.MathUtils.clamp((zT - m.z) * 2.6, -9, 11);
+					m.speed += (v - m.speed) * Math.min(1, dt * 6);
+					m.z += m.speed * dt;
+					if (jumpNow && m.body.lane === want && !m.body.air) m.input.jump = true;
 					if (m.body.lane > want) m.input.left = true;
 					else if (m.body.lane < want) m.input.right = true;
 					const x0 = m.body.x;
@@ -272,7 +276,7 @@ export function makeChase(scene: THREE.Scene, course: Course, d: number, gap: nu
 		dispose() {
 			for (const m of men) {
 				m.horse.dismount();
-				m.actor.dispose();
+				freeActor(m.actor);
 				m.horse.dispose();
 			}
 			men.length = 0;
