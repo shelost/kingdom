@@ -72,9 +72,13 @@ export function makeCrows(scene: THREE.Scene): Crows {
 
 		const pos = new Float32Array(N * 2 * 3);
 		const alpha = new Float32Array(N * 2);
+		// which edge of the stroke a point is on, so the brush can thin toward both
+		const edge = new Float32Array(N * 2);
+		for (let i = 0; i < N; i++) edge[i * 2 + 1] = 1;
 		const geo = new THREE.BufferGeometry();
 		geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 		geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
+		geo.setAttribute('edge', new THREE.BufferAttribute(edge, 1));
 		const idx: number[] = [];
 		for (let i = 0; i < N - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
 		geo.setIndex(idx);
@@ -83,8 +87,10 @@ export function makeCrows(scene: THREE.Scene): Crows {
 			depthWrite: false,
 			side: THREE.DoubleSide,
 			uniforms: { uColor: { value: new THREE.Color(b.color) } },
-			vertexShader: 'attribute float alpha; varying float vA; void main(){ vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-			fragmentShader: 'uniform vec3 uColor; varying float vA; void main(){ gl_FragColor = vec4(uColor, vA * 0.86);\n#include <colorspace_fragment>\n}'
+			vertexShader: 'attribute float alpha; attribute float edge; varying float vA; varying float vE; void main(){ vA = alpha; vE = edge; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+			// a loaded brush: full in the middle, thinning to both edges, with the bristles showing as it dries toward the tail
+			fragmentShader:
+				'uniform vec3 uColor; varying float vA; varying float vE; void main(){ float m = 1.0 - pow(abs(vE * 2.0 - 1.0), 2.6); float hair = 0.5 + 0.5 * sin(vE * 41.0 + sin(vE * 13.0) * 2.0); float a = vA * m * mix(0.55 + 0.45 * hair, 1.0, vA); gl_FragColor = vec4(uColor, a * 0.92);\n#include <colorspace_fragment>\n}'
 		});
 		own.push(geo, mat);
 		const stroke = new THREE.Mesh(geo, mat);

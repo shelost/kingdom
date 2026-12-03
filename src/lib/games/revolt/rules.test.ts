@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
 	ALTAR,
+	DRUM,
 	FIELD,
 	FIVE,
 	FIVE_TOTAL,
 	GAIN,
 	GUKMU,
+	INNER,
+	MARCH,
 	PRESS,
 	RANKS,
 	YEON,
 	chooseTarget,
+	closePace,
 	crowAt,
 	crowFor,
 	crowLimit,
@@ -21,8 +25,13 @@ import {
 	keepOnField,
 	makeMeter,
 	makePress,
+	marchPace,
 	offField,
+	postFor,
+	pressFor,
+	rankFormed,
 	ringAngles,
+	roundAltar,
 	ringRadius,
 	wouldReach,
 	wrap,
@@ -57,11 +66,15 @@ describe('the ranks', () => {
 		}
 	});
 
-	it('wait off the ground, clear of the altar, and only the first stands posted', () => {
+	it('stand the first drawn up on the ground and raise the others off it, all clear of the altar', () => {
 		expect(RANKS.map((r) => r.posted)).toEqual([true, false, false]);
 		for (const r of RANKS) {
 			for (const s of r.seats) {
-				expect(offField(s.post.x, s.post.z)).toBeGreaterThan(0);
+				if (r.posted) {
+					// on the ground's north end, far from where he begins
+					expect(offField(s.post.x, s.post.z)).toBeLessThan(-0.6);
+					expect(s.post.z).toBeLessThan(-8);
+				} else expect(offField(s.post.x, s.post.z)).toBeGreaterThan(3);
 				expect(Math.hypot(s.post.x - ALTAR.x, s.post.z - ALTAR.z)).toBeGreaterThan(ALTAR.r + 2);
 			}
 		}
@@ -75,6 +88,108 @@ describe('the ranks', () => {
 			expect(cap.power).toBeGreaterThan(plain.power);
 			expect(cap.health).toBeLessThan(YEON.health);
 		}
+	});
+});
+
+describe('how a rank comes on', () => {
+	it('closes together: the farthest runs, the nearer go slower, and all reach the ring at once', () => {
+		const start = [26, 19, 12, 8];
+		const d = [...start];
+		const dt = 0.05;
+		let t = 0;
+		const arrived: number[] = [0, 0, 0, 0];
+		while (d.some((x) => x > MARCH.ring + 0.05) && t < 30) {
+			const far = Math.max(...d);
+			for (let i = 0; i < d.length; i++) {
+				// a walk of three metres a second
+				d[i] = Math.max(MARCH.ring, d[i] - closePace(d[i], far) * 3 * dt);
+				if (!arrived[i] && d[i] <= MARCH.ring + 0.6) arrived[i] = t;
+			}
+			t += dt;
+		}
+		expect(t).toBeLessThan(6);
+		// nobody is at the ring much before the last one
+		expect(Math.max(...arrived) - Math.min(...arrived)).toBeLessThan(1.6);
+	});
+
+	it('runs the farthest, never stops one that still has ground to cover, and holds everyone at the ring', () => {
+		expect(closePace(24, 24)).toBe(MARCH.jog);
+		expect(closePace(MARCH.ring + 0.5, 30)).toBe(MARCH.slow);
+		expect(closePace(MARCH.ring, 30)).toBe(0);
+		expect(closePace(2, 30)).toBe(0);
+		for (let x = 6; x < 30; x += 1.5) {
+			expect(closePace(x, 30)).toBeGreaterThanOrEqual(MARCH.slow);
+			expect(closePace(x, 30)).toBeLessThanOrEqual(MARCH.jog);
+			expect(closePace(x + 1.5, 30)).toBeGreaterThanOrEqual(closePace(x, 30));
+		}
+	});
+
+	it('runs in from far off once the rank presses', () => {
+		expect(marchPace(MARCH.far + 6)).toBe(MARCH.jog);
+		expect(marchPace(MARCH.far - 1)).toBe(1);
+		expect(MARCH.jog).toBeGreaterThan(1);
+	});
+
+	it('has formed when the last of it has come up to the ring', () => {
+		expect(rankFormed(22, 0.5, 14)).toBe(false);
+		expect(rankFormed(MARCH.ring + MARCH.slack + 1, 3, MARCH.ring)).toBe(false);
+		expect(rankFormed(MARCH.ring + MARCH.slack, 3, MARCH.ring)).toBe(true);
+		// nobody left standing: there is nothing to wait for
+		expect(rankFormed(0, 0, 99)).toBe(true);
+	});
+
+	it('always has ground to step on to, even when he stands on the very edge', () => {
+		const rand = stream(5);
+		for (let n = 0; n < 300; n++) {
+			// he is anywhere on the ground, the edge included
+			const him = { x: (rand() * 2 - 1) * 40, z: (rand() * 2 - 1) * 40 };
+			keepOnField(him);
+			const goal = { ...him };
+			keepOnField(goal, INNER);
+			// where it makes for is well inside the line, and within a blow of him
+			expect(offField(goal.x, goal.z)).toBeLessThan(-1.3);
+			expect(Math.hypot(goal.x - him.x, goal.z - him.z)).toBeLessThan(1.5);
+		}
+	});
+
+	it('rises at its own posts when he is far from them', () => {
+		for (const r of RANKS) {
+			if (r.posted) continue;
+			for (const s of r.seats) {
+				const him = { x: -s.post.x * 0.4, z: -s.post.z * 0.4 };
+				expect(postFor(s.post, him)).toEqual(s.post);
+			}
+		}
+	});
+
+	it('never rises at his elbow: a post he stands near is moved round the edge, away from him', () => {
+		const rand = stream(11);
+		for (let n = 0; n < 400; n++) {
+			// anywhere he can stand
+			const him = { x: (rand() * 2 - 1) * FIELD.hx, z: (rand() * 2 - 1) * FIELD.hz };
+			keepOnField(him);
+			for (const r of RANKS) {
+				if (r.posted) continue;
+				for (const s of r.seats) {
+					const p = postFor(s.post, him);
+					expect(Math.hypot(p.x - him.x, p.z - him.z)).toBeGreaterThanOrEqual(MARCH.clear - 1e-6);
+					// still off the ground, this side of the wall and the awnings, and not in the altar or the drum
+					expect(offField(p.x, p.z)).toBeGreaterThan(3);
+					expect(offField(p.x, p.z)).toBeLessThan(5.2);
+					expect(Math.hypot(p.x - ALTAR.x, p.z - ALTAR.z)).toBeGreaterThan(ALTAR.r + 2);
+					expect(Math.hypot(p.x - DRUM.x, p.z - DRUM.z)).toBeGreaterThan(1);
+				}
+			}
+		}
+	});
+
+	it('presses at once if he goes at it, and in any case after a few breaths', () => {
+		expect(rankFormed(20, 0.4, MARCH.close - 0.1)).toBe(true);
+		expect(rankFormed(20, MARCH.form, 15)).toBe(true);
+		expect(rankFormed(20, MARCH.form - 0.1, 15)).toBe(false);
+		// one he goes out to meet stops to fight before he is close enough to cut it down walking
+		expect(MARCH.meet).toBeGreaterThan(MARCH.close);
+		expect(MARCH.ring).toBeGreaterThan(MARCH.meet);
 	});
 });
 
@@ -112,6 +227,43 @@ describe('the ground', () => {
 		expect(Math.hypot(dead.x - ALTAR.x, dead.z - ALTAR.z)).toBeCloseTo(ALTAR.r + 0.4);
 	});
 
+	it('bends a step that would run into the altar round it, and leaves every other step alone', () => {
+		const out = { x: 0, z: 0 };
+		// walking away from it, far from it, or passing well clear
+		expect(roundAltar(ALTAR.x + 4, 0, 1, 0, out)).toEqual({ x: 1, z: 0 });
+		expect(roundAltar(ALTAR.x + 12, 0, -1, 0, out)).toEqual({ x: -1, z: 0 });
+		expect(roundAltar(ALTAR.x - 4, 6, 1, 0, out)).toEqual({ x: 1, z: 0 });
+		// the length of the step is kept
+		roundAltar(ALTAR.x - 3.2, 0.4, 0.8, 0, out);
+		expect(Math.hypot(out.x, out.z)).toBeCloseTo(0.8, 6);
+		expect(out.z).toBeGreaterThan(0);
+	});
+
+	it('lets a guard whose way to him lies straight through the altar walk round it', () => {
+		for (const [fromZ, toZ] of [
+			[0, 0],
+			[0.3, -0.2],
+			[-1.5, 1.2],
+			[2, -2]
+		]) {
+			const p = { x: ALTAR.x - 4.5, z: fromZ };
+			const goal = { x: ALTAR.x + 5.5, z: toZ };
+			const step = { x: 0, z: 0 };
+			let n = 0;
+			while (Math.hypot(goal.x - p.x, goal.z - p.z) > 0.3 && n < 600) {
+				const d = Math.hypot(goal.x - p.x, goal.z - p.z);
+				roundAltar(p.x, p.z, (goal.x - p.x) / d, (goal.z - p.z) / d, step);
+				p.x += step.x * 0.05;
+				p.z += step.z * 0.05;
+				keepOffAltar(p, 0.45);
+				expect(Math.hypot(p.x - ALTAR.x, p.z - ALTAR.z)).toBeGreaterThanOrEqual(ALTAR.r + 0.45 - 1e-6);
+				n++;
+			}
+			// ten metres in a straight line is 200 such steps: round the stone is not much more
+			expect(n).toBeLessThan(330);
+		}
+	});
+
 	it('stands the Gukmu on the stone, looking over the field', () => {
 		expect(Math.hypot(GUKMU.x - ALTAR.x, GUKMU.z - ALTAR.z)).toBeLessThan(ALTAR.r);
 		// a quarter turn looks along +x, into the ground
@@ -121,6 +273,22 @@ describe('the ground', () => {
 
 describe('who presses', () => {
 	const eight = (): PressFoe[] => Array.from({ length: 8 }, (_, id) => ({ id, dist: 3 + (id % 3), ready: true }));
+
+	it('presses harder rank by rank, and never with more than three', () => {
+		const each = RANKS.map((_, i) => pressFor(i));
+		expect(each.map((o) => o.max)).toEqual([2, 3, 3]);
+		for (let i = 1; i < each.length; i++) expect(each[i].gap).toBeLessThanOrEqual(each[i - 1].gap);
+		for (const o of each) {
+			expect(o.max).toBeLessThanOrEqual(3);
+			expect(o.gap).toBeGreaterThan(0.3);
+			const press = makePress(o, stream(3));
+			const foes = eight();
+			for (let i = 0; i < 2000; i++) {
+				press.update(0.016, foes);
+				expect(press.count).toBeLessThanOrEqual(o.max);
+			}
+		}
+	});
 
 	it('never lets more than three at him, and fills the three at once', () => {
 		const press = makePress(PRESS, stream());
@@ -159,7 +327,7 @@ describe('who presses', () => {
 		expect(foes.filter((f) => press.pressing(f.id)).map((f) => f.id)).toEqual([1, 3, 4]);
 	});
 
-	it('takes the place of one who is struck and gives it to another', () => {
+	it('takes the place of one who is thrown down and gives it to another', () => {
 		const press = makePress(PRESS, stream());
 		const foes = eight();
 		press.update(0.016, foes);

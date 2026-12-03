@@ -19,6 +19,11 @@ export type Spot = { x: number; z: number };
 
 /** The review ground: a rectangle with rounded corners, the gate to the north (-z), the awnings to the south. */
 export const FIELD = { hx: 15, hz: 10.5, corner: 5 } as const;
+/**
+ * The same ground a long pace in from its edge. One walking on makes for him, or for the nearest
+ * point of this when he stands on the very edge, so that it always comes to stand on the ground.
+ */
+export const INNER = { hx: FIELD.hx - 1.4, hz: FIELD.hz - 1.4, corner: FIELD.corner - 1.4 } as const;
 
 /** The altar's round stone at the west edge, and the Gukmu standing at its front, looking over the field. */
 export const ALTAR = { x: -15.2, z: 0, r: 2.1 } as const;
@@ -63,6 +68,42 @@ export function keepOffAltar(p: Spot, pad = 0): void {
 	p.z = ALTAR.z + (dz / d) * r;
 }
 
+/**
+ * A step that would run into the altar's stone is bent round it. `mx, mz` is where a guard means to
+ * go; the answer, written into `out`, has the same length and passes the stone on the side the
+ * guard is already nearer. Without this, one whose way to him lay straight through the altar would
+ * stand pushing at the stone.
+ */
+export function roundAltar(x: number, z: number, mx: number, mz: number, out: Spot, pad = 0.9): Spot {
+	out.x = mx;
+	out.z = mz;
+	const l = Math.hypot(mx, mz);
+	if (l < 1e-4) return out;
+	const ux = mx / l;
+	const uz = mz / l;
+	const cx = ALTAR.x - x;
+	const cz = ALTAR.z - z;
+	const dist = Math.hypot(cx, cz);
+	const r = ALTAR.r + pad;
+	// behind it, far from it, or passing clear of it
+	if (cx * ux + cz * uz <= 0 || dist > r + 2.5) return out;
+	const lat = cx * uz - cz * ux;
+	if (Math.abs(lat) >= r) return out;
+	// along the stone's edge, away from the side its middle lies on
+	const nx = cx / (dist || 1);
+	const nz = cz / (dist || 1);
+	const s = lat > 0 ? -1 : 1;
+	const tx = nz * s;
+	const tz = -nx * s;
+	const w = Math.max(0, Math.min(1, 1 - (dist - r) / 2.5));
+	const bx = ux + (tx - ux) * w;
+	const bz = uz + (tz - uz) * w;
+	const bl = Math.hypot(bx, bz) || 1;
+	out.x = (bx / bl) * l;
+	out.z = (bz / bl) * l;
+	return out;
+}
+
 /* ------------------------------------------------------------------ the ranks */
 
 export type GuardKind = 'spear' | 'sword';
@@ -71,13 +112,17 @@ export type Seat = {
 	kind: GuardKind;
 	/** One in each rank is a captain: stronger, and with a quicker mind. */
 	captain: boolean;
-	/** Where it stands before it comes: off the ground, at the gate, the flanks or the awnings. */
+	/** Where it stands before it comes: drawn up on the ground's north end, or off the ground at the gate, the flanks or the awnings. */
 	post: Spot;
 };
 
 export type Rank = {
 	seats: Seat[];
-	/** The first rank stands at the gate from the first frame; the others rise at their posts when their turn comes. */
+	/**
+	 * The first rank stands drawn up before the gate, on the ground, from the first frame. The others
+	 * rise out of ink at their posts off the ground when their turn comes, and until one of them
+	 * steps on to the ground it is ink still: it cannot be struck, and it cannot strike.
+	 */
 	posted: boolean;
 };
 
@@ -86,9 +131,9 @@ const seat = (kind: GuardKind, x: number, z: number, captain = false): Seat => (
 /** Four, then six, then eight. */
 export const RANKS: Rank[] = [
 	{
-		// the gate's own guard, two each side of the arch
+		// the gate's own watch, drawn up across the ground's north end, two each side of the paved way
 		posted: true,
-		seats: [seat('spear', -5.6, -14.4), seat('sword', -2.7, -14.2), seat('sword', 2.7, -14.2, true), seat('spear', 5.6, -14.4)]
+		seats: [seat('spear', -5.6, -8.9), seat('sword', -2.7, -9.3), seat('sword', 2.7, -9.3, true), seat('spear', 5.6, -8.9)]
 	},
 	{
 		// from both flanks at once
@@ -116,18 +161,93 @@ export type Numbers = { health: number; power: number; speed: number; guard: num
 /** Yeon Gesomun himself. */
 export const YEON: Numbers = { health: 150, power: 1, speed: 1.3, guard: 110 };
 /** The share of his strength that comes back in the silence after a rank has fallen. */
-export const BREATH = 0.3;
+export const BREATH = 0.25;
 
+/** A foot soldier falls to one whole string of his cuts; a guardsman with a spear needs a cut more. */
 const GUARD: Record<GuardKind, Numbers> = {
-	spear: { health: 32, power: 0.8, speed: 0.84, guard: 60 },
-	sword: { health: 26, power: 0.78, speed: 0.92, guard: 50 }
+	spear: { health: 38, power: 0.85, speed: 0.84, guard: 60 },
+	sword: { health: 28, power: 0.8, speed: 0.92, guard: 50 }
 };
 
-/** What one guard is made of. A captain has twice the life and strikes as hard as any duelist. */
+/** What one guard is made of. A captain has more than twice the life and strikes as hard as any duelist. */
 export function guardNumbers(kind: GuardKind, captain: boolean): Numbers {
 	const n = GUARD[kind];
 	if (!captain) return n;
-	return { health: Math.round(n.health * 2.1), power: 1, speed: n.speed * 1.12, guard: Math.round(n.guard * 1.6) };
+	return { health: Math.round(n.health * 2.2), power: 1, speed: n.speed * 1.12, guard: Math.round(n.guard * 1.6) };
+}
+
+/* ------------------------------------------------------------------ how a rank comes on */
+
+/**
+ * A rank rises at its posts off the ground and closes on him from wherever it stood. It comes on
+ * together: the farthest runs and each of the others goes as much slower as it has less ground to
+ * cover, so the ring draws tight all round him at once, and nobody strikes until it has. If he goes
+ * at one of them first, that one stops and fights, and the rest run in.
+ *
+ * `jog` and `slow` are shares of a guard's own walk; the rest are metres and seconds.
+ */
+export const MARCH = { jog: 1.9, slow: 0.3, ring: 5.2, slack: 2, far: 9, meet: 4.2, form: 7, close: 3, clear: 11, out: 4.4 } as const;
+
+/** The review drum on its frame, east of the ground: nobody rises inside it. */
+export const DRUM = { x: 18.4, z: -7.2, r: 1.7 } as const;
+
+const edge: Spot = { x: 0, z: 0 };
+
+/** The point `MARCH.out` metres outside the ground's edge on a bearing from its middle. Written into `out`. */
+function edgePost(bearing: number, out: Spot): Spot {
+	const px = Math.sin(bearing) * 60;
+	const pz = Math.cos(bearing) * 60;
+	edge.x = px;
+	edge.z = pz;
+	keepOnField(edge);
+	const l = Math.hypot(px - edge.x, pz - edge.z) || 1;
+	out.x = edge.x + ((px - edge.x) / l) * MARCH.out;
+	out.z = edge.z + ((pz - edge.z) / l) * MARCH.out;
+	return out;
+}
+
+/**
+ * Where a guard rises. It is its seat's post, unless he stands within `MARCH.clear` of it: nobody
+ * rises at his elbow. Then the post is walked round the edge of the ground, away from him, to the
+ * first place far enough off that is clear of the altar and the drum.
+ */
+export function postFor(post: Spot, him: Spot, out: Spot = { x: 0, z: 0 }): Spot {
+	out.x = post.x;
+	out.z = post.z;
+	if (Math.hypot(post.x - him.x, post.z - him.z) >= MARCH.clear) return out;
+	const a0 = Math.atan2(post.x, post.z);
+	const side = wrap(a0 - Math.atan2(him.x, him.z)) >= 0 ? 1 : -1;
+	for (let k = 1; k <= 31; k++) {
+		edgePost(a0 + side * k * 0.2, out);
+		if (Math.hypot(out.x - him.x, out.z - him.z) < MARCH.clear) continue;
+		if (Math.hypot(out.x - ALTAR.x, out.z - ALTAR.z) < ALTAR.r + 2.6) continue;
+		if (Math.hypot(out.x - DRUM.x, out.z - DRUM.z) < DRUM.r) continue;
+		return out;
+	}
+	out.x = post.x;
+	out.z = post.z;
+	return out;
+}
+
+/** The pace of one closing on him before the rank has formed. Nobody comes nearer than the ring. */
+export function closePace(dist: number, farthest: number): number {
+	const left = dist - MARCH.ring;
+	if (left <= 0) return 0;
+	const most = farthest - MARCH.ring;
+	if (most <= left) return MARCH.jog;
+	return Math.max(MARCH.slow, (MARCH.jog * left) / most);
+}
+
+/** The pace of one still coming once the rank presses: no more holding back, and the far ones run in. */
+export const marchPace = (dist: number): number => (dist > MARCH.far ? MARCH.jog : 1);
+
+/**
+ * Has the rank formed? The `farthest` of those still standing is this many metres from him, the
+ * `nearest` this many, and it was called `seconds` ago. It has, once the last of them has come up
+ * to the ring, or it has waited long enough, or he has gone at it himself.
+ */
+export function rankFormed(farthest: number, seconds: number, nearest: number): boolean {
+	return farthest <= MARCH.ring + MARCH.slack || seconds >= MARCH.form || nearest < MARCH.close;
 }
 
 /* ------------------------------------------------------------------ who presses, and who waits */
@@ -136,7 +256,7 @@ export type PressFoe = {
 	id: number;
 	/** Metres from him. */
 	dist: number;
-	/** On its feet and able to fight this instant: not struck, thrown, down or still walking on. */
+	/** On its feet: not thrown down, rising or still walking on. One that is only struck keeps its place at him. */
 	ready: boolean;
 	captain?: boolean;
 };
@@ -153,6 +273,16 @@ export type PressOpts = {
 };
 
 export const PRESS: PressOpts = { max: 3, gap: 0.55, turn: [3.2, 5.5], rest: 1.6 };
+
+/**
+ * Each rank presses harder than the last, and never more than three at once: the gate's watch comes
+ * two at a time, the flanks three, and the last rank three who follow one blow with another sooner.
+ */
+export function pressFor(rank: number): PressOpts {
+	if (rank <= 0) return { ...PRESS, max: 2, gap: 0.8 };
+	if (rank === 1) return PRESS;
+	return { ...PRESS, gap: 0.42, rest: 1.2 };
+}
 
 export type Press = {
 	/** Step the turns. `foes` is every guard of the rank still standing; one that is missing is forgotten. */
@@ -171,9 +301,11 @@ export type Press = {
 type Place = { pressing: boolean; since: number; turn: number; rest: number; waited: number; seen: number };
 
 /**
- * No more than `max` are at him at once; the rest circle and wait. A place is lost by being struck,
- * or when the turn runs out, and goes to whoever has waited longest and stands nearest. That is the
- * whole of what makes a crowd fair to fight.
+ * No more than `max` are at him at once; the rest circle and wait. A place is lost by being thrown
+ * down, or when the turn runs out, and goes to whoever has waited longest and stands nearest. One
+ * he is only cutting at keeps its place: while he is busy with it the others with a place come at
+ * his sides, which is why a crowd cannot be stood still against. That is the whole of what makes
+ * it fair to fight.
  */
 export function makePress(o: PressOpts = PRESS, random: () => number = Math.random): Press {
 	const places = new Map<number, Place>();

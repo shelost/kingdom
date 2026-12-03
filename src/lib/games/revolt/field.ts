@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { at, beam, box, cylinder, hall, stoneWall, tower, type Builder } from '$lib/stage/build/kit';
 import { stageProp } from '../world/props';
 import { disposeTree, groundMaterial, groundPlane } from '../world/kit';
-import { ALTAR, FIELD } from './rules';
+import { ALTAR, DRUM, FIELD } from './rules';
 
 /**
  * The review ground south of the fortress, in the low sun of early winter: trampled earth inside
@@ -28,7 +28,8 @@ export type Field = {
 	group: THREE.Group;
 	/** Swing the gate's leaves: 0 shut, 1 open. */
 	gate(k: number): void;
-	tick(t: number): void;
+	/** Wave the banners. With the eye and the one it follows, a banner standing between them thins so he is never hidden by one. */
+	tick(t: number, eye?: THREE.Vector3, him?: THREE.Vector3): void;
 	/** Is this point inside something solid? The camera asks, so it never sits in the wall or a canopy. */
 	solid(x: number, y: number, z: number): boolean;
 	dispose(): void;
@@ -352,7 +353,7 @@ export function buildField(scene: THREE.Scene): Field {
 			);
 			AWNING.xs.forEach((x, i) => awning(b, x, AWNING.z, i));
 			altar(b);
-			drum(b, 18.4, -7.2);
+			drum(b, DRUM.x, DRUM.z);
 			for (const [x, y, z] of BANNERS) {
 				cylinder(b, 'wood', at(x, y, z), 0, BANNER.pole / 2, 0, 0.05, 0.075, BANNER.pole, 8);
 				box(b, 'wood', at(x, y, z), 0.66, BANNER.pole - 0.12, 0, 1.42, 0.07, 0.07);
@@ -382,12 +383,17 @@ export function buildField(scene: THREE.Scene): Field {
 	const bannerMat = new THREE.MeshStandardMaterial({ map: crowBanner(), roughness: 0.85, side: THREE.DoubleSide });
 	const cloths = [0, 1].map(() => new THREE.PlaneGeometry(BANNER.w, BANNER.h, 5, 10).translate(0.66, -BANNER.h / 2, 0));
 	const rest = cloths.map((c) => Float32Array.from(c.attributes.position.array as Float32Array));
+	/** The banners that stand on the ground itself can come between the eye and him: each has a cloth of its own to thin. */
+	const near: { x: number; z: number; mat: THREE.MeshStandardMaterial }[] = [];
 	BANNERS.forEach(([x, y, z], i) => {
-		const cloth = new THREE.Mesh(cloths[i % 2], bannerMat);
+		const mat = y === 0 ? bannerMat.clone() : bannerMat;
+		if (y === 0) near.push({ x: x + 0.66, z, mat });
+		const cloth = new THREE.Mesh(cloths[i % 2], mat);
 		cloth.position.set(x, y + BANNER.pole - 0.16, z + 0.05);
 		cloth.castShadow = true;
 		group.add(cloth);
 	});
+	let tickT = 0;
 
 	/* ---- the hills round the plain, greyed by the air */
 	const hillGeo = new THREE.ConeGeometry(1, 1, 7, 1);
@@ -413,8 +419,25 @@ export function buildField(scene: THREE.Scene): Field {
 			leaves[0].rotation.y = a;
 			leaves[1].rotation.y = -a;
 		},
-		tick(t) {
+		tick(t, eye, him) {
 			prop.tick(t);
+			const dt = Math.min(0.1, Math.max(0, t - tickT));
+			tickT = t;
+			if (eye && him) {
+				const ex = him.x - eye.x;
+				const ez = him.z - eye.z;
+				const l2 = ex * ex + ez * ez || 1;
+				for (const b of near) {
+					// how far along the line of sight the banner stands, and how far to its side
+					const k = ((b.x - eye.x) * ex + (b.z - eye.z) * ez) / l2;
+					const off = Math.hypot(b.x - (eye.x + ex * k), b.z - (eye.z + ez * k));
+					const want = k > -0.15 && k < 1.05 && off < 1.5 ? 0.12 : 1;
+					const o = b.mat.opacity + (want - b.mat.opacity) * Math.min(1, dt * 9);
+					b.mat.opacity = o > 0.995 ? 1 : o;
+					b.mat.transparent = b.mat.opacity < 1;
+					b.mat.depthWrite = b.mat.opacity > 0.5;
+				}
+			}
 			for (let n = 0; n < cloths.length; n++) {
 				const p = cloths[n].attributes.position;
 				const base = rest[n];

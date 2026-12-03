@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { GameContext, GameHandle, HudBar } from '../core/types';
 import type { Sound } from '../core/audio';
-import type { Label } from '../core/labels';
+import type { Label, Labels } from '../core/labels';
 import { makeOrbit, stickToWorld } from '../core/camera';
 import { daylight } from '../world/kit';
 import { makeFx } from '../world/fx';
@@ -18,11 +18,13 @@ import {
 	FIVE,
 	FIVE_TOTAL,
 	GUKMU,
-	PRESS,
+	INNER,
+	MARCH,
 	RANKS,
 	SILENCE,
 	YEON,
 	chooseTarget,
+	closePace,
 	crowAt,
 	crowFor,
 	crowLimit,
@@ -32,9 +34,14 @@ import {
 	keepOnField,
 	makeMeter,
 	makePress,
+	marchPace,
 	offField,
+	postFor,
+	pressFor,
+	rankFormed,
 	ringAngles,
 	ringRadius,
+	roundAltar,
 	wouldReach,
 	wrap,
 	type CrowAt,
@@ -60,6 +67,8 @@ const ease = (k: number) => k * k * (3 - 2 * k);
 /** Seconds for a rank to rise out of the ink at its posts, and for the fallen to go back into it. */
 const RISE = 1.1;
 const FADE = 2.7;
+/** One that has risen but not yet stepped on to the ground is this much ink: dark, and not to be touched. */
+const SHADE = 0.62;
 /** The sheen of each of the five, for the arc behind a cut: a string of blows runs through them in turn. */
 const SHEEN = ['#ffe08a', '#8fbcff', '#ff8478', '#ffffff', '#c3bfe2'];
 
@@ -116,6 +125,10 @@ type Guard = {
 	mode: Mode;
 	/** Seconds in this mode. */
 	t: number;
+	/** Its own walking pace: those far off run on, and slow to this when they are near. */
+	base: number;
+	/** How much of it is ink still: 1 unrisen, `SHADE` while it walks on, 0 once it stands on the ground. */
+	shade: number;
 	/** What it does when it is not thinking for itself. */
 	own: Intent;
 	pf: PressFoe;
@@ -160,9 +173,11 @@ export function start(ctx: GameContext): GameHandle {
 	const field = buildField(scene);
 	const crows = makeCrows(scene);
 	const meter = makeMeter();
-	const press = makePress(PRESS);
+	let pressOpts = pressFor(0);
+	let press = makePress(pressOpts);
 	const v = new THREE.Vector3();
 	const w = new THREE.Vector3();
+	const slotAt = new THREE.Vector3();
 	const incense = new THREE.Vector3(INCENSE.x, INCENSE.y, INCENSE.z);
 
 	let clock = 0;
@@ -185,10 +200,44 @@ export function start(ctx: GameContext): GameHandle {
 		}
 	};
 
+	/** No numbers rise from the struck: a blow here is ink and a sound, and nothing is counted. The kit's words (turned, slipped, guard broken) stay. */
+	const labels: Labels = {
+		add: ctx.labels.add,
+		update: ctx.labels.update,
+		clear: ctx.labels.clear,
+		pop(at, text, color) {
+			if (!/^\d+$/.test(text)) ctx.labels.pop(at, text, color);
+		}
+	};
+
+	/**
+	 * `actor.dispose()` frees the figure and what the actor itself made, but leaves the shapes of what
+	 * the hall hangs on it (helmet, armour, blades) on the card, so every guard that faded left forty
+	 * behind. Some shapes are shared between figures: count who uses each, and free it with its last user.
+	 */
+	const uses = new Map<THREE.BufferGeometry, number>();
+	const claim = (root: THREE.Object3D) =>
+		root.traverse((o) => {
+			const g = (o as THREE.Mesh).geometry;
+			if (g) uses.set(g, (uses.get(g) ?? 0) + 1);
+		});
+	const release = (root: THREE.Object3D) =>
+		root.traverse((o) => {
+			const g = (o as THREE.Mesh).geometry;
+			if (!g) return;
+			const n = (uses.get(g) ?? 1) - 1;
+			if (n > 0) uses.set(g, n);
+			else {
+				uses.delete(g);
+				g.dispose();
+			}
+		});
+
 	/* ---------------------------------------------------------- Yeon, and the Gukmu */
 
 	const yeonSpec: FighterSpec = { id: 'gesomun', name: W.yeon, health: YEON.health, power: YEON.power, speed: YEON.speed, guard: YEON.guard, light: CUTS, heavy: HEAVY, tint: SHEEN[0] };
 	const yeonActor = makeActor('gesomun');
+	claim(yeonActor.root);
 	scene.add(yeonActor.root);
 	const me = makeFighter(yeonSpec, yeonActor, 0);
 	me.reset(0, 6.6, Math.PI);
@@ -198,6 +247,7 @@ export function start(ctx: GameContext): GameHandle {
 	};
 
 	const gukmu = makeActor('gukmu');
+	claim(gukmu.root);
 	gukmu.root.position.set(GUKMU.x, ALTAR_TOP, GUKMU.z);
 	gukmu.root.rotation.y = GUKMU.yaw;
 	gukmu.stance(VIGIL);
@@ -208,7 +258,10 @@ export function start(ctx: GameContext): GameHandle {
 	/* ---------------------------------------------------------- the ranks */
 
 	const guards: Guard[] = [];
-	/** Those still walking on from outside: the edge of the ground does not hold them yet. */
+	/**
+	 * Those not yet on the ground. They are ink still: the edge does not hold them, his blades pass
+	 * through them, they pass through him, and they cannot strike. One becomes a man when it steps on.
+	 */
 	const loose = new Set<THREE.Vector3>();
 	const crestMat = new THREE.MeshStandardMaterial({ color: '#f4f0e6', roughness: 0.95 });
 	const crestStalk = new THREE.CylinderGeometry(0.012, 0.018, 0.2, 6).translate(0, 0.1, 0);
@@ -218,6 +271,7 @@ export function start(ctx: GameContext): GameHandle {
 	const makeGuard = (seat: Seat, mode: Mode) => {
 		const id = nextId++;
 		const actor: Actor = makeActor(seat.kind === 'spear' ? 'goguryeo-guard' : 'goguryeo-infantry', { seed: 11 + id * 7, scale: seat.captain ? 1.08 : undefined });
+		claim(actor.root);
 		let crest: THREE.Object3D | null = null;
 		if (seat.captain) {
 			// a captain is known from across the ground by the white plume standing on his helmet
@@ -230,17 +284,23 @@ export function start(ctx: GameContext): GameHandle {
 			actor.sockets.head.add(crest);
 		}
 		scene.add(actor.root);
-		const f = makeFighter(guardSpec(seat), actor, 1);
+		const spec = guardSpec(seat);
+		const f = makeFighter(spec, actor, 1);
 		f.reset(seat.post.x, seat.post.z, Math.atan2(-seat.post.x, -seat.post.z));
 		f.target = me;
-		loose.add(f.pos);
-		if (mode === 'made') actor.root.visible = false;
-		guards.push({ id, seat, f, ai: makeDuelAi(seat.captain ? 'normal' : 'easy'), mode, t: 0, own: idle(), pf: { id, dist: 99, ready: false, captain: seat.captain }, slot: 0, ring: 5, label: null, crest });
+		if (mode === 'made') {
+			loose.add(f.pos);
+			actor.root.visible = false;
+		}
+		guards.push({ id, seat, f, ai: makeDuelAi(seat.captain ? 'normal' : 'easy'), mode, t: 0, base: spec.speed, shade: mode === 'made' ? 1 : 0, own: idle(), pf: { id, dist: 99, ready: false, captain: seat.captain }, slot: 0, ring: 5, label: null, crest });
 	};
 
 	const freeGuard = (g: Guard) => {
 		g.label?.remove();
 		loose.delete(g.f.pos);
+		// the plume's shapes are shared by the three captains and freed at the end
+		g.crest?.removeFromParent();
+		release(g.f.actor.root);
 		g.f.dispose();
 	};
 
@@ -258,6 +318,10 @@ export function start(ctx: GameContext): GameHandle {
 	let taken = 0;
 	let fallen = 0;
 	let spared = 0;
+	/** The rank has enough on the ground to press: until then it only closes its ring. */
+	let formed = false;
+	/** Seconds since a rank was called. */
+	let callT = 99;
 	const toMake: Seat[] = [];
 
 	/* his blows */
@@ -267,6 +331,8 @@ export function start(ctx: GameContext): GameHandle {
 	let checked = false;
 	let blows = 0;
 	let wasFull = false;
+	/** Seconds since he fell, as the fight counts them. */
+	let fallT = 0;
 
 	/* the Five Crows */
 	let crowsOn = false;
@@ -302,7 +368,7 @@ export function start(ctx: GameContext): GameHandle {
 	const arena: Arena = {
 		fx,
 		sound,
-		labels: ctx.labels,
+		labels,
 		t: ctx.t,
 		bound(p) {
 			if (!loose.has(p)) keepOnField(p);
@@ -313,8 +379,10 @@ export function start(ctx: GameContext): GameHandle {
 		onHit(info) {
 			const { kind, from, to, move } = info;
 			if (from === me) {
+				formed = true;
 				if (kind === 'hit' || kind === 'out') {
-					freeze = Math.max(freeze, move === CROWS ? 0.05 : move.heavy ? 0.13 : 0.07);
+					// the frame holds on every blow that lands: longest on the heavy one, and a breath more on one that ends a man
+					freeze = Math.max(freeze, (move === CROWS ? 0.05 : move.heavy ? 0.14 : move === CUTS[2] ? 0.1 : 0.07) + (kind === 'out' && move !== CROWS ? 0.04 : 0));
 					landed++;
 					// the ring does not feed itself
 					if (move !== CROWS) meter.gain(move.heavy ? 'heavy' : move === CUTS[2] ? 'third' : 'cut');
@@ -356,12 +424,18 @@ export function start(ctx: GameContext): GameHandle {
 	const callRank = () => {
 		phase = 'fight';
 		phaseT = 0;
-		press.reset();
+		pressOpts = pressFor(rank);
+		press = makePress(pressOpts);
+		formed = false;
+		callT = 0;
 		for (const g of guards) {
 			if (g.mode === 'post') {
 				g.mode = 'come';
 				g.t = 0;
 			} else if (g.mode === 'made') {
+				// nobody rises at his elbow: a post he stands near is moved round the edge, away from him
+				postFor(g.seat.post, me.pos, slotAt);
+				g.f.reset(slotAt.x, slotAt.z, Math.atan2(me.pos.x - slotAt.x, me.pos.z - slotAt.z));
 				g.mode = 'rise';
 				g.t = 0;
 				g.f.actor.root.visible = true;
@@ -477,7 +551,7 @@ export function start(ctx: GameContext): GameHandle {
 		me.yaw = yawFrom + ease(clamp((crowT - FIVE.wind) / (FIVE.out + FIVE.sweep), 0, 1)) * TAU;
 		if (crowT >= FIVE.wind + FIVE.out) {
 			for (const gd of guards) {
-				if ((gd.mode !== 'fight' && gd.mode !== 'come') || reached.has(gd) || !gd.f.alive) continue;
+				if ((gd.mode !== 'fight' && gd.mode !== 'come') || reached.has(gd) || !gd.f.alive || loose.has(gd.f.pos)) continue;
 				const d = distTo(gd.f);
 				if (d > FIVE.radius) continue;
 				crowFor(bearingTo(gd.f), throwYaw, hit);
@@ -514,20 +588,29 @@ export function start(ctx: GameContext): GameHandle {
 
 	const stepGuards = (g: number) => {
 		pressList.length = 0;
+		let farthest = 0;
+		let nearest = 99;
 		for (const gd of guards) {
+			if (gd.mode === 'fell') continue;
+			const d = distTo(gd.f);
+			gd.pf.dist = d;
+			if (d > farthest) farthest = d;
+			if ((gd.mode === 'fight' || gd.mode === 'come') && d < nearest) nearest = d;
 			if (gd.mode !== 'fight') continue;
+			// one he is only cutting at keeps its place at him; one thrown on its back loses it
 			const s = gd.f.state;
-			gd.pf.dist = distTo(gd.f);
-			gd.pf.ready = s === 'free' || s === 'guard' || s === 'attack' || s === 'dodge';
+			gd.pf.ready = s !== 'down' && s !== 'rise' && s !== 'out';
 			pressList.push(gd.pf);
 		}
 		press.update(g, pressList);
+		// the rank closes its ring before anyone strikes; if he goes at it first, it presses at once
+		if (!formed && phase === 'fight') formed = rankFormed(farthest, phaseT, nearest);
 
 		// those who wait stand evenly round him and walk the ring slowly, each rank the other way
 		waiting.length = 0;
 		angles.length = 0;
 		for (const gd of guards) {
-			if (gd.mode !== 'fight' || press.pressing(gd.id)) continue;
+			if (gd.mode !== 'fight' || (formed && press.pressing(gd.id))) continue;
 			waiting.push(gd);
 			angles.push(bearingTo(gd.f));
 		}
@@ -545,27 +628,41 @@ export function start(ctx: GameContext): GameHandle {
 			gd.t += g;
 			if (gd.mode === 'rise') {
 				const k = Math.min(1, gd.t / RISE);
-				f.actor.ink(1 - k);
-				if (gd.crest) gd.crest.visible = k > 0.5;
+				gd.shade = 1 - k * (1 - SHADE);
+				f.actor.ink(gd.shade);
 				if (k >= 1) {
 					gd.mode = 'come';
 					gd.t = 0;
 				}
 				f.intent = own;
 			} else if (gd.mode === 'come') {
-				const d = distTo(f) || 1e-3;
-				own.mx = ((me.pos.x - f.pos.x) / d) * 0.9;
-				own.mz = ((me.pos.z - f.pos.z) / d) * 0.9;
-				if (offField(f.pos.x, f.pos.z) < -0.6) {
+				// closing on him with the rest of the rank; one he goes out to meet stops and fights where it stands
+				const d = gd.pf.dist || 1e-3;
+				const pace = formed ? marchPace(d) : closePace(d, farthest);
+				f.spec.speed = gd.base * Math.max(pace, 0.01);
+				if (pace > 0) {
+					// it makes for him, or for the ground just inside the line when he stands on its edge, so it always steps on
+					slotAt.set(me.pos.x, 0, me.pos.z);
+					keepOnField(slotAt, INNER);
+					const gx = slotAt.x - f.pos.x;
+					const gz = slotAt.z - f.pos.z;
+					const gl = Math.hypot(gx, gz) || 1e-3;
+					own.mx = (gx / gl) * 0.9;
+					own.mz = (gz / gl) * 0.9;
+				}
+				// a step inside the line and the ground holds it: from here it can be struck, and strike
+				const on = offField(f.pos.x, f.pos.z) < -0.5;
+				if (on) loose.delete(f.pos);
+				if (on && (formed || d < MARCH.meet)) {
 					gd.mode = 'fight';
 					gd.t = 0;
-					loose.delete(f.pos);
+					f.spec.speed = gd.base;
 				}
 				f.intent = calm ? idleNow(own) : own;
 			} else if (gd.mode === 'fight' && !calm) {
 				const it = gd.ai.think(g, f, me);
 				const d = gd.pf.dist || 1e-3;
-				if (press.pressing(gd.id)) {
+				if (formed && press.pressing(gd.id)) {
 					// a blow may begin only when no other began one a moment ago; its own string runs on
 					if (crowsOn) it.light = it.heavy = false;
 					else if ((it.light || it.heavy) && f.state !== 'attack' && !press.strike(gd.id)) it.light = it.heavy = false;
@@ -578,8 +675,12 @@ export function start(ctx: GameContext): GameHandle {
 					it.light = it.heavy = false;
 					if (!it.dodge && !(it.guard && d < 3)) {
 						it.guard = false;
-						const tx = me.pos.x + Math.sin(gd.slot) * gd.ring - f.pos.x;
-						const tz = me.pos.z + Math.cos(gd.slot) * gd.ring - f.pos.z;
+						// its place in the ring, kept on the ground and off the altar's stone
+						slotAt.set(me.pos.x + Math.sin(gd.slot) * gd.ring, 0, me.pos.z + Math.cos(gd.slot) * gd.ring);
+						keepOnField(slotAt);
+						keepOffAltar(slotAt, 0.7);
+						const tx = slotAt.x - f.pos.x;
+						const tz = slotAt.z - f.pos.z;
 						const l = Math.hypot(tx, tz);
 						const k = l > 0.3 ? Math.min(0.85, l * 0.6) / l : 0;
 						it.mx = tx * k;
@@ -588,6 +689,24 @@ export function start(ctx: GameContext): GameHandle {
 				}
 				f.intent = it;
 			} else f.intent = idleNow(own);
+
+			// ink until it stands on the ground, then a man: the colour comes into it in a breath
+			if (gd.mode === 'come' || gd.mode === 'fight') {
+				const want = loose.has(f.pos) ? SHADE : 0;
+				if (gd.shade !== want) {
+					gd.shade = want > gd.shade ? Math.min(want, gd.shade + g * 2) : Math.max(want, gd.shade - g * 1.5);
+					f.actor.ink(gd.shade);
+				}
+				if (gd.crest) gd.crest.visible = gd.shade < 0.2;
+			}
+
+			// a way that lies through the altar's stone is bent round it
+			const go = f.intent;
+			if (go.mx !== 0 || go.mz !== 0) {
+				roundAltar(f.pos.x, f.pos.z, go.mx, go.mz, slotAt);
+				go.mx = slotAt.x;
+				go.mz = slotAt.z;
+			}
 		}
 	};
 	const idleNow = (it: Intent) => {
@@ -603,6 +722,8 @@ export function start(ctx: GameContext): GameHandle {
 	let userDist = 7.4;
 	let pitch = 0.34;
 	let dragT = 0;
+	/** How far the eye has drawn back of itself: for the ring of the five, and for a breath when a rank is called. */
+	let pull = 0;
 	/** The place being looked at, or null while the view follows him. */
 	let view: string | null = null;
 	const viewAt = new THREE.Vector3();
@@ -741,7 +862,7 @@ export function start(ctx: GameContext): GameHandle {
 			}
 
 			fx.update(dt);
-			field.tick(clock);
+			field.tick(clock, camera.position, me.pos);
 			smokeT -= dt;
 			if (smokeT <= 0) {
 				smokeT = 0.3;
@@ -791,14 +912,14 @@ export function start(ctx: GameContext): GameHandle {
 				}
 				if (phaseT > 5.6) finish(true);
 			} else if (phase === 'fallen') {
-				if (phaseT > 3.2) finish(false);
+				if (phaseT > 3.7) finish(false);
 			}
 
 			/* ---- whom he can strike */
 			targets.length = 0;
 			spots.length = 0;
 			for (const gd of guards) {
-				if ((gd.mode !== 'fight' && gd.mode !== 'come') || !gd.f.alive) continue;
+				if ((gd.mode !== 'fight' && gd.mode !== 'come') || !gd.f.alive || loose.has(gd.f.pos)) continue;
 				targets.push(gd.f);
 				spots.push(gd.f.pos);
 			}
@@ -841,11 +962,17 @@ export function start(ctx: GameContext): GameHandle {
 
 			/* ---- everybody moves */
 			me.update(g, arena);
+			if (!me.alive) {
+				// he goes into the ink as they did, the five with him: nothing is left lying on the ground
+				fallT += g;
+				if (fallT > 1.8) worn(false);
+				if (fallT > 2.5) yeonActor.root.visible = false;
+			}
 			for (const gd of guards) gd.f.update(g, arena);
 			for (let i = 0; i < guards.length; i++) {
 				const a = guards[i];
 				if (a.mode !== 'fight' && a.mode !== 'come') continue;
-				separate(me, a.f, 1.0);
+				if (!loose.has(a.f.pos)) separate(me, a.f, 1.0);
 				for (let j = i + 1; j < guards.length; j++) {
 					const b = guards[j];
 					if (b.mode === 'fight' || b.mode === 'come') separate(a.f, b.f, 0.95);
@@ -913,8 +1040,13 @@ export function start(ctx: GameContext): GameHandle {
 			// far out the eye rests on the middle of the ground instead of on him
 			const wide = ease(clamp((userDist - 16) / 26, 0, 1));
 			focus.set(px * (1 - wide), 1.1 * (1 - wide), pz * (1 - wide) + -1.5 * wide);
-			orbit.pitch = pitch;
-			orbit.dist = userDist * (tall() ? 1.3 : 1);
+			// close behind him it draws back and up of itself while the five are out, so the whole ring is seen, and when a rank is called
+			callT += dt;
+			const wantPull = crowsOn ? 0.62 : phase === 'fight' && callT < 3.4 ? 0.36 * (1 - ease(clamp((callT - 2) / 1.4, 0, 1))) : 0;
+			pull += (wantPull - pull) * Math.min(1, dt * (wantPull > pull ? 6.5 : 2.2));
+			const near = pull * (1 - wide) * clamp((13 - userDist) / 5, 0, 1);
+			orbit.pitch = Math.min(1.4, pitch + near * 0.34);
+			orbit.dist = userDist * (tall() ? 1.3 : 1) * (1 + near);
 			orbit.update(dt, focus, null);
 			fx.shake(camera);
 
@@ -933,7 +1065,8 @@ export function start(ctx: GameContext): GameHandle {
 			meter: meter.value,
 			full: meter.full,
 			crows: crowsOn,
-			pressing: press.count,
+			pressing: formed ? press.count : 0,
+			formed,
 			quiet: press.quiet,
 			view,
 			menuOpen,
@@ -949,7 +1082,7 @@ export function start(ctx: GameContext): GameHandle {
 				health: gd.f.health,
 				x: gd.f.pos.x,
 				z: gd.f.pos.z,
-				pressing: press.pressing(gd.id)
+				pressing: formed && press.pressing(gd.id)
 			})),
 			camera: { yaw: orbit.yaw, pitch, dist: userDist, lastYaw },
 			draw: { calls: ctx.renderer.info.render.calls, triangles: ctx.renderer.info.render.triangles, geometries: ctx.renderer.info.memory.geometries, textures: ctx.renderer.info.memory.textures }
@@ -964,8 +1097,11 @@ export function start(ctx: GameContext): GameHandle {
 			crestMat.dispose();
 			crestStalk.dispose();
 			crestPlume.dispose();
+			release(yeonActor.root);
 			me.dispose();
+			release(gukmu.root);
 			gukmu.dispose();
+			uses.clear();
 			crows.dispose();
 			field.dispose();
 			fx.dispose();
