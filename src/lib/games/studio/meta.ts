@@ -10,6 +10,7 @@ const meta: GameMeta = {
 		ko: '배역을 세워 두고 자세와 동작을 돌려 보는 도구입니다.'
 	},
 	genre: { en: 'Tool', ko: '도구' },
+	category: 'other',
 	basis: {
 		kind: 'invention',
 		en: 'A workbench for the people who build these games. The dress and arms are the hall of dress’s own.',

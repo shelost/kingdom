@@ -6,6 +6,7 @@
 	import type { ButtonId, GameMeta, HudState, Quality, Text } from '../core/types';
 	import type { Runner, RunState } from '../core/run';
 	import type { StickView } from '../core/input';
+	import WorldSwitch from './WorldSwitch.svelte';
 
 	/**
 	 * The frame every game plays in: canvas, HUD, help and basis card, pause, result, and the thumb
@@ -17,6 +18,7 @@
 	let frame = $state<HTMLElement | null>(null);
 	let canvas = $state<HTMLCanvasElement | null>(null);
 	let labels = $state<HTMLElement | null>(null);
+	let own = $state<HTMLElement | null>(null);
 	let hud = $state.raw<HudState>({});
 	let run = $state<RunState>('loading');
 	let failed = $state<string | null>(null);
@@ -54,7 +56,7 @@
 		document.documentElement.classList.add('in-game');
 		(async () => {
 			const { runGame, saveFor } = await import('../core/run');
-			if (dead || !canvas || !labels) return;
+			if (dead || !canvas || !labels || !own) return;
 			quality = saveFor('shell').get<Quality>('quality', 'medium');
 			runner = runGame(meta, canvas, labels, {
 				lang: () => (reading.lang === 'ko' ? 'ko' : 'en'),
@@ -67,6 +69,7 @@
 				},
 				onStick: (v) => (stick = v),
 				onFps: (n) => (fps = n),
+				overlay: own,
 				params
 			});
 			muted = runner.sound.muted;
@@ -129,6 +132,7 @@
 	<div class={['frame', meta.realm ?? 'living']} bind:this={frame}>
 		<canvas bind:this={canvas} class="view"></canvas>
 		<div class="labels" bind:this={labels}></div>
+		<div class="own" bind:this={own}></div>
 
 		{#if failed}
 			<p class="busy">{t('This game could not start', '놀이를 열지 못했습니다')}: {failed}</p>
@@ -145,6 +149,7 @@
 				</div>
 			</div>
 			<div class="tools">
+				{#if meta.category === 'open'}<WorldSwitch current={meta.id} />{/if}
 				<button type="button" class="pill icon" onclick={() => setMuted(!muted)} title={t('Sound', '소리')} aria-label={t('Sound', '소리')} aria-pressed={!muted}>
 					<span class="material-symbols-outlined" aria-hidden="true">{muted ? 'volume_off' : 'volume_up'}</span>
 				</button>
@@ -376,6 +381,15 @@
 		inset: 0;
 		pointer-events: none;
 		overflow: hidden;
+	}
+	/* a game's own elements: over the scene, under the shell's chrome, letting clicks through */
+	.own {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		overflow: hidden;
+		font-family: var(--ui, system-ui, sans-serif);
+		color: #f4efe4;
 	}
 	.labels :global(.gl) {
 		position: absolute;

@@ -1,20 +1,21 @@
 import type { GameMeta } from '../core/types';
 
 const meta: GameMeta = {
-	id: 'duel',
-	en: 'The Duel',
-	ko: '겨루기',
+	id: 'arena',
+	en: 'Samhan Arena',
+	ko: '삼한 겨루기',
 	blurb: {
 		en: 'One against one in the training yard: Yushin, Gyebek, Yeon Gesomun and the rest, each with their own blade and their own way of winning.',
 		ko: '수련장에서 벌이는 일대일 승부. 김유신, 계백, 연개소문 등이 저마다의 칼과 저마다의 방식으로 싸웁니다.'
 	},
-	genre: { en: '3D fighter', ko: '3D 대전' },
+	genre: { en: '3D Fighter', ko: '3D 대전' },
+	category: 'fighters',
 	basis: {
 		kind: 'invention',
 		en: 'None of these bouts happened: most of these people never crossed blades. Their dress and arms are the chronicle’s, drawn from excavated swords, tomb murals and the histories. Their strength follows the chronicle’s own ranking only loosely, so that anyone can win.',
 		ko: '이 대결들은 실제로 없었습니다. 대부분은 서로 칼을 맞댄 적이 없습니다. 복식과 무기는 출토 유물과 고분 벽화, 사서를 따른 연대기의 것이며, 강함은 연대기의 순위를 느슨하게만 따라 누구든 이길 수 있게 했습니다.'
 	},
-	icon: 'swords',
+	icon: 'sports_martial_arts',
 	tint: '#a81b22',
 	status: 'ready',
 	order: 10,

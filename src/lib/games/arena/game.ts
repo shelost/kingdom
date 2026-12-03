@@ -10,7 +10,7 @@ import type { Pad } from '../core/input';
 import { DUELISTS, duelist, type Duelist } from './roster';
 
 /**
- * The Duel: one against one in a training yard, best of three. The player picks a fighter and an
+ * Samhan Arena: one against one in a training yard, best of three. The player picks a fighter and an
  * opponent from the line; the camera stands at the player's shoulder and keeps the other in view.
  * Everything that makes a blow land or miss lives in `combat/fighter.ts`; this file is the yard, the
  * rounds and the camera.
@@ -110,7 +110,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const pickSelf = () => {
 		hud.set({
-			title: L('The Duel', '겨루기'),
+			title: L('Samhan Arena', '삼한 겨루기'),
 			sub: L('Choose who you are', '누가 될지 고르세요'),
 			bars: [],
 			menu: {

@@ -36,14 +36,25 @@ export type TouchLayout = {
 
 export type GameStatus = 'ready' | 'soon';
 
+/**
+ * The shelf a game sits on in the hub. `open` is one open world in three mediums (land, sea, air):
+ * those games carry a `medium` and the shell lets the player step from one to the next.
+ */
+export type GameCategory = 'fighters' | 'open' | 'other' | 'real';
+
 export type GameMeta = {
 	id: string;
 	en: string;
 	ko: string;
 	/** One sentence on the hub card. */
 	blurb: Text;
-	/** The kind of game, in two or three words. */
+	/** The kind of game, in two or three words: the label on its card ("3D Fighter", "Tower Defense"). */
 	genre: Text;
+	category: GameCategory;
+	/** For the open-world games: what you move through (Land, Sea, Air). It names the game on the switcher. */
+	medium?: Text;
+	/** For the real games: who you play with ("with Li Shimin"). */
+	with?: Text;
 	basis: Basis;
 	/** A Material Symbols name. */
 	icon: string;
@@ -140,6 +151,12 @@ export type GameContext = {
 	sound: Sound;
 	hud: Hud;
 	labels: Labels;
+	/**
+	 * A layer over the canvas and under the shell's own chrome, for what the HUD state cannot say: a
+	 * minimap, a hand of cards, a score sheet. It lets clicks through; give an element of yours
+	 * `pointer-events: auto` to take them. The shell empties it when the game stops.
+	 */
+	overlay: HTMLElement;
 	/** Pick the reader's language. */
 	t(en: string, ko: string): string;
 	lang(): 'en' | 'ko';

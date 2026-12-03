@@ -15,7 +15,8 @@
 </svelte:head>
 
 {#key meta.id}
-	{#if meta.status === 'ready' && meta.load}
+	<!-- a game still being built opens for its builder with `?preview=1` -->
+	{#if meta.load && (meta.status === 'ready' || data.params.preview === '1')}
 		<GameShell {meta} params={data.params} />
 	{:else}
 		<main class="soon">

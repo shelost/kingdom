@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
-	import { GAMES } from '$lib/games/catalog';
+	import { CATEGORIES, GAMES, gameHref, gamesIn } from '$lib/games/catalog';
 	import { reading } from '$lib/readingState.svelte';
 
 	const ko = $derived(reading.lang === 'ko');
@@ -13,14 +13,15 @@
 		mixed: { en: 'Record and invention', ko: '기록과 창작', color: '#9fd3a8' }
 	} as const;
 	const ready = $derived(GAMES.filter((g) => g.status === 'ready').length);
-	const href = (g: (typeof GAMES)[number]) => (resolve as (p: string) => string)(g.href ?? `/games/${g.id}`);
+	const href = (g: (typeof GAMES)[number]) => (resolve as (p: string) => string)(gameHref(g));
+	const shelves = CATEGORIES.map((c) => ({ ...c, games: gamesIn(c.id) })).filter((c) => c.games.length);
 </script>
 
 <svelte:head>
 	<title>{t('Games', '놀이')} · King for All</title>
 	<meta
 		name="description"
-		content="Play the chronicle: walk the Moon Palace, duel as Yushin or Gyebek, ride Haemosu's dragon car, defend Ansi, throw the yut sticks."
+		content="Play the chronicle: fight in the Samhan Arena, roam by land, sea and air with Yushin, Chunchu and Haemosu, defend Ansi, throw the yut sticks."
 	/>
 </svelte:head>
 
@@ -37,40 +38,40 @@
 		<small>{ready} / {GAMES.length} {t('playable', '플레이 가능')}</small>
 	</header>
 
-	<ul class="grid">
-		{#each GAMES as g (g.id)}
-			{@const b = BASIS[g.basis.kind]}
-			<li>
-				{#if g.status === 'ready'}
-					<a class="card" href={href(g)} style:--tint={g.tint}>
-						<span class="art"><span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span></span>
-						<span class="body">
-							<span class="name">
-								<strong>{t(g.en, g.ko)}</strong>
-								<em>{t(g.ko, g.en)}</em>
+	{#each shelves as shelf (shelf.id)}
+		<section class="shelf" aria-labelledby="shelf-{shelf.id}">
+			<header>
+				<h2 id="shelf-{shelf.id}">{t(shelf.en, shelf.ko)}<em>{t(shelf.ko, shelf.en)}</em></h2>
+				<p>{t(shelf.note.en, shelf.note.ko)}</p>
+			</header>
+			<ul class="grid">
+				{#each shelf.games as g (g.id)}
+					{@const b = BASIS[g.basis.kind]}
+					{@const open = g.status === 'ready'}
+					<li>
+						<svelte:element this={open ? 'a' : 'div'} class={['card', { soon: !open }]} href={open ? href(g) : undefined} style:--tint={g.tint} aria-disabled={open ? undefined : 'true'}>
+							<span class="art">
+								<span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span>
+								<span class="genre">{t(g.genre.en, g.genre.ko)}</span>
 							</span>
-							<span class="genre">{t(g.genre.en, g.genre.ko)}</span>
-							<span class="blurb">{t(g.blurb.en, g.blurb.ko)}</span>
-							<span class="tag" style:--c={b.color}>{t(b.en, b.ko)}</span>
-						</span>
-					</a>
-				{:else}
-					<div class="card soon" style:--tint={g.tint} aria-disabled="true">
-						<span class="art"><span class="material-symbols-outlined" aria-hidden="true">{g.icon}</span></span>
-						<span class="body">
-							<span class="name">
-								<strong>{t(g.en, g.ko)}</strong>
-								<em>{t(g.ko, g.en)}</em>
+							<span class="body">
+								<span class="name">
+									<strong>{t(g.en, g.ko)}</strong>
+									<em>{t(g.ko, g.en)}</em>
+								</span>
+								{#if g.with}<span class="with">{t(g.with.en, g.with.ko)}</span>{/if}
+								<span class="blurb">{t(g.blurb.en, g.blurb.ko)}</span>
+								<span class="tags">
+									<span class="tag" style:--c={b.color}>{t(b.en, b.ko)}</span>
+									{#if !open}<span class="tag wait">{t('Being built', '만드는 중')}</span>{/if}
+								</span>
 							</span>
-							<span class="genre">{t(g.genre.en, g.genre.ko)}</span>
-							<span class="blurb">{t(g.blurb.en, g.blurb.ko)}</span>
-							<span class="tag wait">{t('Being built', '만드는 중')}</span>
-						</span>
-					</div>
-				{/if}
-			</li>
-		{/each}
-	</ul>
+						</svelte:element>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
 </main>
 
 <style lang="scss">
@@ -100,8 +101,36 @@
 			font-variant-numeric: tabular-nums;
 		}
 	}
-	.grid {
+	.shelf {
 		max-width: 72rem;
+		margin: 0 auto 2.2rem;
+		> header {
+			margin-bottom: 0.8rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 1px solid var(--hairline);
+		}
+		h2 {
+			margin: 0;
+			display: flex;
+			align-items: baseline;
+			gap: 0.6rem;
+			font-family: var(--serif, Georgia, serif);
+			font-size: 1.45rem;
+			letter-spacing: -0.005em;
+			em {
+				font-family: var(--ui, system-ui, sans-serif);
+				font-style: normal;
+				font-size: 0.85rem;
+				opacity: 0.55;
+			}
+		}
+		p {
+			margin: 0.25rem 0 0;
+			font-size: 0.88rem;
+			opacity: 0.7;
+		}
+	}
+	.grid {
 		margin: 0 auto;
 		padding: 0;
 		list-style: none;
@@ -133,6 +162,7 @@
 		}
 	}
 	.art {
+		position: relative;
 		display: grid;
 		place-items: center;
 		height: 7.2rem;
@@ -166,11 +196,31 @@
 			opacity: 0.6;
 		}
 	}
+	/* the kind of game, said plainly on the card's corner */
 	.genre {
+		position: absolute;
+		left: 0.6rem;
+		top: 0.6rem;
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+		background: rgba(10, 12, 14, 0.62);
+		color: #fff;
 		font-size: 0.72rem;
-		letter-spacing: 0.06em;
+		font-weight: 650;
+		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		opacity: 0.6;
+		backdrop-filter: blur(4px);
+	}
+	.with {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--tint) 62%, var(--fg));
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.3rem;
 	}
 	.blurb {
 		font-size: 0.88rem;
@@ -179,8 +229,6 @@
 		flex: 1;
 	}
 	.tag {
-		align-self: flex-start;
-		margin-top: 0.3rem;
 		padding: 0.12rem 0.55rem;
 		border-radius: 999px;
 		border: 1px solid var(--c, currentColor);

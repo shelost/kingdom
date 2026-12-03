@@ -17,6 +17,8 @@ export type RunHooks = {
 	onState(s: RunState, error?: string): void;
 	onStick(v: StickView | null): void;
 	onFps?(fps: number): void;
+	/** The layer a game may fill with its own elements (`ctx.overlay`). */
+	overlay: HTMLElement;
 	params: Record<string, string>;
 };
 
@@ -124,6 +126,7 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 		input,
 		sound,
 		labels,
+		overlay: hooks.overlay,
 		hud: {
 			set(patch) {
 				hud = { ...hud, ...patch };
@@ -279,6 +282,7 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 		}
 		handle = null;
 		labels.clear();
+		hooks.overlay.replaceChildren();
 		sound.music(null);
 		clearScene();
 	};

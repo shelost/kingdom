@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
+	import WorldSwitch from '$lib/games/ui/WorldSwitch.svelte';
 	import { reading } from '$lib/reading.svelte';
 	import { BASIS, RELICS } from '$lib/walk/relics';
 	import type { Game, Hud, MapFrame, Place, Quality } from '$lib/walk/game';
@@ -175,7 +176,7 @@
 </script>
 
 <svelte:head>
-	<title>Walk the Moon Palace · King for All</title>
+	<title>Yushin’s Sword: walk the Moon Palace · King for All</title>
 	<meta name="description" content="Walk Wolseong, the Silla palace, as Kim Yushin in the first month of 651: surveyed rampart and moats, reconstructed halls, and the excavated things found there." />
 </svelte:head>
 
@@ -202,10 +203,11 @@
 					<a class="back" href={resolve('/stage')} title={t('Back to the stage', '무대로 돌아가기')}>←</a>
 					<div>
 						<strong>{t(hud.place.en, hud.place.ko)}</strong>
-						<small>{t('Wolseong · first month of 651 · General Kim Yushin', '월성 · 651년 정월 · 장군 김유신')}</small>
+						<small>{t('Yushin’s Sword · Wolseong, first month of 651', '유신의 검 · 월성, 651년 정월')}</small>
 					</div>
 				</div>
 				<div class="tools">
+					<WorldSwitch current="sword" />
 					<label class="pill time" title={t('Time of day', '시각')}>
 						<span>{clock}</span>
 						<input
@@ -256,7 +258,7 @@
 
 			{#if help}
 				<aside class="help">
-					<h2>{t('Walk the Moon Palace', '월성을 걷다')}</h2>
+					<h2>{t('Yushin’s Sword', '유신의 검')}</h2>
 					<p>
 						{t(
 							'You are Kim Yushin on the morning of the first New Year audience. The ground is surveyed and the finds are real; the halls are reconstructions. Turn on Evidence to see which is which.',
