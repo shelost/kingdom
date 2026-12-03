@@ -22,6 +22,6 @@ One page per game. Read `docs/games.md` (the contract) first, then your own brie
 
 The genre labels for 7 and 8 were left open by the author ("?"); "Seek & Find" and "Farming Sim" are proposals until the author says otherwise. The Korean names are proposals too.
 
-Batch 1 writes three things later games reuse, each in one file with no game rules in it: a horse and rider (`jumong/horse.ts`), a side-on kit (`kangrim/sideon.ts`) and board picking (`yut/board.ts`). They are lifted into the shared kit before the games that need them start.
+Batch 1 wrote three things later games reuse, each in one file with no game rules in it: board picking (now `world/tabletop.ts`), a side-on kit (now `world/sideon.ts`) and a horse and rider (`jumong/horse.ts`, which moves to `mount/horse.ts` once Jumong's Escape has landed).
 
 Every brief has the same parts: what the game is, the MVP to build now, controls, people and place, the basis note, what to reuse, what comes later, and what to watch for. Names are spelled as `src/lib/people.ts` spells them; check there before you write a name on screen.

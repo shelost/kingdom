@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { makeTable, type Spot } from './board';
+import { makeTable, type Spot } from './tabletop';
 
 /**
  * The tabletop picking that yut and baduk share: which place a tap means. No game in it, so the

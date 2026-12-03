@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { painted, speckle } from '../world/kit';
 import { BANG, CHAM, DWITMO, JJIMO, MO, STATIONS, type Side } from './rules';
-import type { Spot } from './board';
+import type { Spot } from '../world/tabletop';
 
 /**
  * The straw mat and the board laid on it: where each of the twenty-nine stations is, where each

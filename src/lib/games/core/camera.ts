@@ -124,3 +124,97 @@ export function stickToWorld(x: number, y: number, yaw: number, out = new THREE.
 	const fz = -Math.cos(yaw);
 	return out.set(fx * y - fz * x, 0, fz * y + fx * x);
 }
+
+/* ------------------------------------------------------------------ a shot that holds a set of points */
+
+/** Where a camera stands and looks: an orbit's turn, tilt and distance round `at`. */
+export type Shot = { yaw: number; pitch: number; dist: number; at: THREE.Vector3 };
+
+export type FitOpts = {
+	/** The camera's vertical field of view in degrees, and the canvas in CSS pixels (`ctx.view()`). */
+	fov: number;
+	w: number;
+	h: number;
+	/** The turn and tilt to look from: an orbit's own angles. */
+	yaw: number;
+	pitch: number;
+	/** Where to begin looking: the middle of what is played on. */
+	around: THREE.Vector3;
+	/** Pixels the HUD keeps at the top, at the foot and at each side. */
+	top?: number;
+	foot?: number;
+	side?: number;
+	/** The nearest and the farthest to stand, in metres. */
+	min?: number;
+	max?: number;
+	/** Count only the first `n` points (so one scratch array can serve every shot). */
+	n?: number;
+};
+
+const probe = new THREE.PerspectiveCamera();
+const fitV = new THREE.Vector3();
+const fitDir = new THREE.Vector3();
+const fitUp = new THREE.Vector3();
+const fitAim = new THREE.Vector3();
+
+/**
+ * The nearest a camera can stand, at a given turn and tilt, with every point inside the part of the
+ * frame the HUD leaves free, and where it must look for them to sit in the middle of that part.
+ * For a game played on a table: the whole board seen, and as large as the screen allows, on a wide
+ * monitor and on a phone held either way. Ask again when the canvas changes shape.
+ */
+export function fitShot(points: readonly THREE.Vector3[], o: FitOpts): Shot {
+	const n = Math.min(points.length, o.n ?? points.length);
+	probe.fov = o.fov;
+	probe.aspect = o.w / o.h;
+	probe.near = 0.05;
+	probe.far = 400;
+	probe.updateProjectionMatrix();
+	const half = Math.tan(THREE.MathUtils.degToRad(o.fov / 2));
+	const top = 1 - (2 * (o.top ?? 0)) / o.h;
+	const foot = -1 + (2 * (o.foot ?? 0)) / o.h;
+	const edge = 1 - (2 * (o.side ?? 0)) / o.w;
+	fitDir.set(Math.sin(o.yaw) * Math.cos(o.pitch), Math.sin(o.pitch), Math.cos(o.yaw) * Math.cos(o.pitch));
+	// the way "up the screen" lies in the world: the aim slides along it to centre what must be seen
+	fitUp.set(-Math.sin(o.yaw) * Math.sin(o.pitch), Math.cos(o.pitch), -Math.cos(o.yaw) * Math.sin(o.pitch));
+	let lowX = 0;
+	let highX = 0;
+	let lowY = 0;
+	let highY = 0;
+	let behind = false;
+	const measure = (d: number) => {
+		probe.position.copy(fitAim).addScaledVector(fitDir, d);
+		probe.lookAt(fitAim);
+		probe.updateMatrixWorld();
+		lowX = lowY = Infinity;
+		highX = highY = -Infinity;
+		behind = false;
+		for (let i = 0; i < n; i++) {
+			fitV.copy(points[i]).project(probe);
+			if (fitV.z > 1) behind = true;
+			lowX = Math.min(lowX, fitV.x);
+			highX = Math.max(highX, fitV.x);
+			lowY = Math.min(lowY, fitV.y);
+			highY = Math.max(highY, fitV.y);
+		}
+	};
+	const ok = (d: number) => {
+		fitAim.copy(o.around);
+		for (let i = 0; i < 5; i++) {
+			measure(d);
+			if (behind) return false;
+			fitAim.addScaledVector(fitUp, ((lowY + highY) / 2 - (top + foot) / 2) * d * half);
+		}
+		measure(d);
+		return !behind && highX <= edge && lowX >= -edge && highY <= top && lowY >= foot;
+	};
+	let lo = o.min ?? 0.9;
+	let hi = o.max ?? 18;
+	for (let i = 0; i < 22; i++) {
+		const mid = (lo + hi) / 2;
+		if (ok(mid)) hi = mid;
+		else lo = mid;
+	}
+	ok(hi);
+	return { yaw: o.yaw, pitch: o.pitch, dist: hi, at: fitAim.clone() };
+}
