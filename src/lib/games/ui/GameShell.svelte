@@ -46,6 +46,8 @@
 	const playing = $derived(run === 'playing' || run === 'over');
 	// on a phone the card names thumbs and buttons, and drops what only a keyboard has
 	const controls = $derived((meta.controls ?? []).filter((c) => !coarse || c.touch !== null));
+	// the thumb buttons are on screen: what sits at the foot of the screen keeps clear of them
+	const thumbs = $derived(coarse && playing && !help && !hud.menu && !hud.result && !!meta.touch?.buttons?.length);
 
 	onMount(() => {
 		let dead = false;
@@ -209,31 +211,33 @@
 			<p class="toast">{tx(hud.toast)}</p>
 		{/if}
 
-		{#if hud.talk}
-			<article class="talk">
-				<header>
-					<strong>{tx(hud.talk.name)}</strong>
-					{#if hud.talk.role}<small>{tx(hud.talk.role)}</small>{/if}
-				</header>
-				<p>{tx(hud.talk.line)}</p>
-			</article>
-		{/if}
+		<!-- one stack at the foot of the screen: who is speaking, what a key does here, the buttons. They
+		     never lie on one another, and with thumb buttons on screen the stack keeps clear of them. -->
+		<div class={['foot', { beside: thumbs }]}>
+			{#if hud.talk}
+				<article class="talk">
+					<header>
+						<strong>{tx(hud.talk.name)}</strong>
+						{#if hud.talk.role}<small>{tx(hud.talk.role)}</small>{/if}
+					</header>
+					<p>{tx(hud.talk.line)}</p>
+				</article>
+			{/if}
+			{#if hud.prompt && !hud.menu && !hud.result}
+				<p class="prompt">{#if hud.prompt.key && !coarse}<kbd>{hud.prompt.key}</kbd>{/if}{tx(hud.prompt.text)}</p>
+			{/if}
+			{#if hud.actions?.length && !hud.result}
+				<div class="actions">
+					{#each hud.actions as a (a.id + String(a.arg ?? ''))}
+						<button type="button" class={['pill act', { on: a.on }]} disabled={a.off} onclick={() => runner?.act(a.id, a.arg)}>
+							{#if a.key && !coarse}<kbd>{a.key}</kbd>{/if}{tx(a.label)}
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</div>
 
-		{#if hud.prompt && !hud.menu && !hud.result}
-			<p class="prompt">{#if hud.prompt.key}<kbd>{hud.prompt.key}</kbd>{/if}{tx(hud.prompt.text)}</p>
-		{/if}
-
-		{#if hud.actions?.length && !hud.result}
-			<div class="actions">
-				{#each hud.actions as a (a.id + String(a.arg ?? ''))}
-					<button type="button" class={['pill act', { on: a.on }]} disabled={a.off} onclick={() => runner?.act(a.id, a.arg)}>
-						{#if a.key}<kbd>{a.key}</kbd>{/if}{tx(a.label)}
-					</button>
-				{/each}
-			</div>
-		{/if}
-
-		{#if coarse && playing && !help && !hud.menu && !hud.result && meta.touch?.buttons?.length}
+		{#if thumbs && meta.touch?.buttons}
 			<div class="thumbs">
 				{#each meta.touch.buttons as b, i (b.id)}
 					<button
@@ -257,7 +261,10 @@
 
 		{#if hud.menu && !help}
 			<div class={['veil', { dock: hud.menu.dock === 'bottom' }]}>
-				<article class="card menu">
+				<article class={['card menu', { closes: hud.menu.cancel }]}>
+					{#if hud.menu.cancel}
+						<button type="button" class="close" onclick={() => runner?.act(hud.menu!.id, null)} title={t('Close (Esc)', '닫기 (Esc)')} aria-label={t('Close', '닫기')}>✕</button>
+					{/if}
 					<h2>{tx(hud.menu.title)}</h2>
 					{#if hud.menu.text}<p>{tx(hud.menu.text)}</p>{/if}
 					<div class="options">
@@ -335,6 +342,14 @@
 	}
 	:global(html.in-game .momal) {
 		display: none;
+	}
+	/* the site paints bold and italic text in its own ink, near-black in the light theme. Every card
+	   here is dark whatever the theme, so inside a game they take the colour of the text round them. */
+	.game :global(strong),
+	.game :global(b),
+	.game :global(em),
+	.game :global(i) {
+		color: inherit;
 	}
 	.frame {
 		position: relative;
@@ -502,13 +517,21 @@
 		border-radius: 0.8rem;
 		background: rgba(14, 18, 16, 0.72);
 		backdrop-filter: blur(6px);
+		/* a long place name is cut short before the tools are pushed to a second row */
+		flex: 0 1 auto;
 		min-width: 0;
-		strong {
+		> div {
+			min-width: 0;
+		}
+		strong,
+		small {
 			display: block;
-			font-size: 1rem;
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
+		}
+		strong {
+			font-size: 1rem;
 		}
 		small {
 			color: #c9bfa8;
@@ -529,6 +552,8 @@
 	.tools {
 		display: flex;
 		gap: 0.4rem;
+		flex: 0 0 auto;
+		max-width: 76%;
 		flex-wrap: wrap;
 		justify-content: flex-end;
 	}
@@ -627,7 +652,10 @@
 		font-size: clamp(1.8rem, 6vw, 3.6rem);
 		font-weight: 800;
 		letter-spacing: 0.06em;
+		/* a close dark edge first, so the words read over snow, paper or sky as well as over night */
 		text-shadow:
+			0 0 2px rgba(0, 0, 0, 0.95),
+			0 0 5px rgba(0, 0, 0, 0.7),
 			0 2px 0 rgba(0, 0, 0, 0.6),
 			0 0 28px rgba(0, 0, 0, 0.7);
 		pointer-events: none;
@@ -640,39 +668,46 @@
 		}
 	}
 	.toast {
+		/* centred by its margins, so it may be as wide as the screen before it wraps */
 		position: absolute;
-		left: 50%;
+		left: 0;
+		right: 0;
 		top: 7.6rem;
-		transform: translateX(-50%);
-		margin: 0;
+		width: fit-content;
+		max-width: calc(100% - 2rem);
+		margin: 0 auto;
 		padding: 0.4rem 0.9rem;
-		border-radius: 999px;
+		border-radius: 1.1rem;
 		background: rgba(14, 18, 16, 0.82);
 		border: 1px solid rgba(255, 255, 255, 0.14);
 		font-size: 0.85rem;
-		max-width: calc(100% - 2rem);
 		text-align: center;
 		pointer-events: none;
 	}
-	.prompt {
+	.foot {
 		position: absolute;
-		left: 50%;
-		bottom: 5.4rem;
-		transform: translateX(-50%);
+		left: 0.8rem;
+		right: 0.8rem;
+		bottom: 1.2rem;
+		z-index: 5;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.6rem;
+		pointer-events: none;
+	}
+	.prompt {
 		margin: 0;
 		padding: 0.4rem 0.9rem;
-		border-radius: 999px;
+		border-radius: 1.1rem;
 		background: rgba(14, 18, 16, 0.82);
 		font-size: 0.86rem;
-		white-space: nowrap;
+		max-width: 100%;
+		text-align: center;
 		pointer-events: none;
 	}
 	.talk {
-		position: absolute;
-		left: 50%;
-		bottom: 8.4rem;
-		transform: translateX(-50%);
-		width: min(34rem, calc(100% - 1.6rem));
+		width: min(34rem, 100%);
 		padding: 0.8rem 1rem;
 		border-radius: 0.9rem;
 		background: rgba(14, 18, 16, 0.88);
@@ -695,16 +730,14 @@
 		}
 	}
 	.actions {
-		position: absolute;
-		left: 50%;
-		bottom: 1.2rem;
-		transform: translateX(-50%);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: 0.5rem;
-		max-width: calc(100% - 1.6rem);
-		z-index: 5;
+		max-width: 100%;
+		> * {
+			pointer-events: auto;
+		}
 	}
 	.act {
 		font-size: 0.92rem;
@@ -788,7 +821,31 @@
 		}
 	}
 	.menu {
+		position: relative;
 		width: min(44rem, 100%);
+		&.closes h2 {
+			padding-right: 2.4rem;
+		}
+	}
+	.close {
+		appearance: none;
+		position: absolute;
+		top: 0.6rem;
+		right: 0.6rem;
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.08);
+		color: inherit;
+		font: inherit;
+		font-size: 0.9rem;
+		cursor: pointer;
+		&:hover {
+			background: rgba(255, 255, 255, 0.16);
+		}
 	}
 	/* a docked chooser sits along the foot of the screen and leaves the scene in view */
 	.veil.dock {
@@ -939,33 +996,67 @@
 	}
 
 	@media (max-width: 720px), (max-height: 480px) {
+		.where strong {
+			font-size: 0.92rem;
+		}
 		.where small {
-			display: none;
+			font-size: 0.68rem;
 		}
 		.tools select {
 			display: none;
 		}
 		.bars {
-			top: 3.6rem;
+			top: 3.8rem;
 		}
 		.lines {
-			top: 3.5rem;
+			top: 3.8rem;
 			font-size: 0.72rem;
 			&.low {
-				top: 6.2rem;
+				top: 6.4rem;
 			}
 		}
 		.toast {
-			top: 6.4rem;
+			top: 6.6rem;
 		}
-		.prompt {
-			bottom: 1rem;
+		.foot {
+			bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+			gap: 0.45rem;
+			/* a phone held upright: the thumb buttons take the foot of the screen, the stack stands above them */
+			&.beside {
+				bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 11.6rem);
+			}
+		}
+		.talk {
+			padding: 0.6rem 0.8rem;
+			p {
+				font-size: 0.88rem;
+				line-height: 1.45;
+			}
 		}
 		.card {
 			padding: 0.9rem 1rem;
 			h2 {
 				font-size: 1.15rem;
 			}
+		}
+	}
+	/* a phone held upright with thumb buttons: whoever is speaking goes up under the bars, so the words
+	   are not laid over the figure being played; the prompt and the buttons stay just above the thumbs */
+	@media (max-width: 720px) and (orientation: portrait) {
+		.foot.beside {
+			top: 9.9rem;
+			justify-content: flex-end;
+			.talk {
+				margin-bottom: auto;
+			}
+		}
+	}
+	/* a phone on its side: no height to spare, so the stack lies along the foot between the two thumbs */
+	@media (max-height: 480px) {
+		.foot.beside {
+			left: 9.5rem;
+			right: 13.2rem;
+			bottom: max(0.7rem, env(safe-area-inset-bottom, 0px));
 		}
 	}
 </style>

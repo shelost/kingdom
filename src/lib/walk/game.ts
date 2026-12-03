@@ -145,7 +145,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
 	renderer.shadowMap.enabled = true;
-	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+	renderer.shadowMap.type = THREE.PCFShadowMap;
 
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(58, 1, 0.12, 40000);
