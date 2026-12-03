@@ -4,7 +4,7 @@ import { rng } from '../core/rng';
  * Gyuku (격구), the rules: the field and its boards, the ball, the horses' paces, the stroke, and how
  * the riders the computer holds choose where to go. No three.js here, so a test can run a whole match.
  *
- * The field runs along z. The Blue band (side 0) attacks the goal at +z, the Crimson band (side 1) the
+ * The field runs along z. The Blue band (side 0) attacks the goal at +z, the Red band (side 1) the
  * goal at -z. A heading `yaw` faces (sin yaw, cos yaw), as a figure turned by `root.rotation.y = yaw`
  * does, and the horse's right, the off side where the stick is carried, is (-cos yaw, sin yaw).
  * A turn of +1 is to the right, which lowers the yaw.
@@ -66,7 +66,9 @@ export const STROKE = {
 	/** Where a stroke is sweetest. */
 	f0: 0.9,
 	s0: 1.2,
-	max: 32
+	max: 32,
+	/** How far a stroke can be angled off the heading: by the reins for a player, the same for the computer. */
+	angle: 0.4
 } as const;
 
 export const MATCH = {
@@ -307,7 +309,7 @@ export function step(m: Match, dt: number, you: Ride | null, ev: MatchEvent[]): 
 			r.reserve -= HORSE.burstCost;
 			ev.push({ kind: 'spur', rider: r.id });
 		}
-		r.aim = c.aim ?? -clamp(c.turn, -1, 1) * 0.3;
+		r.aim = c.aim ?? -clamp(c.turn, -1, 1) * STROKE.angle;
 		if (c.strike && r.swing < 0) {
 			reachAt(m, r.id, STROKE.contact, scratch);
 			r.swingSide = scratch.d < 9 ? scratch.side : 1;
@@ -715,7 +717,7 @@ export function think(m: Match, i: number, out: Ride): Ride {
 		reachAt(m, i, STROKE.contact, scratch);
 		if (scratch.ok && scratch.q > 0.3) {
 			const toGoal = Math.atan2(-b.x, att - b.z);
-			const aim = clamp(wrap(toGoal - r.yaw), -0.45, 0.45);
+			const aim = clamp(wrap(toGoal - r.yaw), -STROKE.angle, STROKE.angle);
 			if (Math.cos(r.yaw + aim) * Math.sign(att) > -0.25) {
 				out.strike = true;
 				out.aim = aim;

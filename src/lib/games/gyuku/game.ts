@@ -8,7 +8,7 @@ import { BALL_R, FIELD, STROKE, clamp, makeMatch, reachAt, step, think, wrap, ty
 
 /**
  * Gyuku (격구): polo on the field below Wolseong, two hwarang a side. You ride for the Blue band with one
- * teammate against two of the Crimson band; first to three goals, or the most at four minutes.
+ * teammate against two of the Red band; first to three goals, or the most at four minutes.
  *
  * This file is the picture and the telling: it reads the reins, asks `match.ts` what happened, and shows
  * it. The rules are `match.ts`; the riders `riders.ts` (on Jumong's horse); the place `field.ts`.
@@ -16,8 +16,8 @@ import { BALL_R, FIELD, STROKE, clamp, makeMatch, reachAt, step, think, wrap, ty
  * For a check from the address bar:  ?seed=7  the same match every time    ?auto=1  the computer rides for you
  */
 
-const NAMES: [Text, Text] = [L('the Blue band', '푸른 무리'), L('the Crimson band', '붉은 무리')];
-const SHORT: [Text, Text] = [L('Blue', '청'), L('Crimson', '홍')];
+const NAMES: [Text, Text] = [L('the Blue band', '푸른 무리'), L('the Red band', '붉은 무리')];
+const SHORT: [Text, Text] = [L('Blue', '청'), L('Red', '홍')];
 /** How big the ball is drawn: a little larger than the rules' ball, so it reads at a gallop. */
 const BALL_DRAW = 0.095;
 const DIST = { saddle: 10.5, min: 5.5, max: 150 };
@@ -160,6 +160,14 @@ export function start(ctx: GameContext): GameHandle {
 			cam.lookPitch *= 1 - k;
 		}
 		const far = smooth((cam.dist - 16) / 70);
+		// an upright phone sees little to either side: a wider lens from further back, the horse low in the frame and
+		// the field ahead above it, and only a glance toward the ball (the edge arrow finds it when it is off to the side)
+		const tall = clamp((1 - ctx.view().aspect) / 0.45, 0, 1);
+		const fov = 55 + 9 * tall;
+		if (Math.abs(camera.fov - fov) > 0.05) {
+			camera.fov = fov;
+			camera.updateProjectionMatrix();
+		}
 		let yaw: number;
 		let pitch: number;
 		if (cam.place) {
@@ -172,21 +180,22 @@ export function start(ctx: GameContext): GameHandle {
 			const dx = b.x - me.x;
 			const dz = b.z - me.z;
 			const dBall = Math.hypot(dx, dz);
-			const lean = clamp(wrap(Math.atan2(dx, dz) - me.yaw), -1.15, 1.15) * 0.6 * smooth((dBall - 3) / 12);
+			const lean = clamp(wrap(Math.atan2(dx, dz) - me.yaw), -1.15, 1.15) * 0.6 * (1 - 0.7 * tall) * smooth((dBall - 3) / 12);
 			let wantYaw = me.yaw + lean;
 			wantYaw += wrap((att > 0 ? 0 : Math.PI) - wantYaw) * far;
 			cam.yaw = wrap(cam.yaw + wrap(wantYaw - cam.yaw) * (camCut ? 1 : 1 - Math.exp(-dt * 2.6)));
 			yaw = cam.yaw;
-			pitch = 0.3 + 0.72 * far;
-			const k = Math.min(0.32, 9 / Math.max(dBall, 1));
-			want.set(lerp(me.x + dx * k, b.x * 0.4, far), 1.25, lerp(me.z + dz * k, b.z * 0.4, far));
+			pitch = 0.3 + 0.06 * tall + 0.72 * far;
+			const k = Math.min(0.32, 9 / Math.max(dBall, 1)) * (1 - 0.6 * tall);
+			const ahead = 1.4 * tall * (1 - far);
+			want.set(lerp(me.x + dx * k + Math.sin(me.yaw) * ahead, b.x * 0.4, far), 1.25, lerp(me.z + dz * k + Math.cos(me.yaw) * ahead, b.z * 0.4, far));
 		}
 		if (camCut) target.copy(want);
 		else target.lerp(want, 1 - Math.exp(-dt * 7));
 		camCut = false;
 		yaw += cam.lookYaw;
 		pitch = clamp(pitch + cam.lookPitch, 0.05, 1.48);
-		const d = cam.dist;
+		const d = cam.place ? cam.dist : cam.dist * (1 + 0.3 * tall);
 		camera.position.set(target.x - Math.sin(yaw) * Math.cos(pitch) * d, target.y + Math.sin(pitch) * d, target.z - Math.cos(yaw) * Math.cos(pitch) * d);
 		if (camera.position.y < 0.6) camera.position.y = 0.6;
 		camera.lookAt(target);
@@ -288,7 +297,8 @@ export function start(ctx: GameContext): GameHandle {
 			}
 			case 'over':
 				overT = 0;
-				sound.play(e.winner === null ? 'gong' : e.winner === mine ? 'win' : 'lose', 0.8);
+				// the drum closes the match; the shell sounds the win or the loss when the card comes up
+				sound.play('drum', 0.8);
 				break;
 		}
 	}
@@ -326,8 +336,14 @@ export function start(ctx: GameContext): GameHandle {
 		if (m.phase !== 'over') {
 			if (auto) you = think(m, m.you, pilot);
 			else {
-				hands.go = input.move.y;
-				hands.turn = input.move.x;
+				// the shell holds the stick (and W with A) inside a circle; a thumb leant into the corner means full pace
+				// and a full turn together, so the circle is opened out to the square, unchanged along the axes
+				const mx = input.move.x;
+				const my = input.move.y;
+				const big = Math.max(Math.abs(mx), Math.abs(my));
+				const open = big > 1e-3 ? Math.hypot(mx, my) / big : 1;
+				hands.go = clamp(my * open, -1, 1);
+				hands.turn = clamp(mx * open, -1, 1);
 				hands.spur = input.pressed('d');
 				hands.strike = input.pressed('a');
 				hands.aim = undefined;
@@ -440,7 +456,7 @@ export function start(ctx: GameContext): GameHandle {
 		});
 	}
 
-	hud.banner(L('Gyuku · Blue against Crimson', '격구 · 청 대 홍'), 2200);
+	hud.banner(L('Gyuku · Blue against Red', '격구 · 청 대 홍'), 2200);
 	update(0, 0);
 
 	const handle: GameHandle = {
