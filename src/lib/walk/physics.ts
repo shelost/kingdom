@@ -152,7 +152,7 @@ export function pushOut(s: Solid, x: number, z: number, r: number, out: Hit): bo
 }
 
 /** True when a point's plan position is over a solid's footprint, grown by `pad`. */
-function over(s: Solid, x: number, z: number, pad: number): boolean {
+export function over(s: Solid, x: number, z: number, pad: number): boolean {
 	const dx = x - s.x;
 	const dz = z - s.z;
 	if (s.kind === 'cyl') return dx * dx + dz * dz <= (s.hx + pad) * (s.hx + pad);

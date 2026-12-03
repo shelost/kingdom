@@ -311,9 +311,9 @@ export function buildPalace(): Palace {
 			tz + 0.7,
 			0,
 			[
-				L('Ichan. You are early, and for once nobody is fighting you for the door.', '이찬. 일찍 오셨소. 오늘은 그대와 문을 다투는 이도 없구려.'),
-				L('They will bow to me at the New Year as Chang’an bows. A new rite in a borrowed coat. Tell me it suits us.', '새해 첫날 저들이 장안의 예법대로 내게 절할 것이오. 빌려 입은 옷에 새 의식이라. 우리에게 어울린다고 말해 주시오.'),
-				L('Go and look at your hall, then. You argued for every beam of it.', '가서 전각을 둘러보시오. 들보 하나하나 그대가 우겨서 세운 것이니.')
+				L('General. You are early. I had thought to find you at the ball yard, not at my door.', '장군. 일찍 오셨소. 축국 마당에 있을 줄 알았더니 내 문 앞이구려.'),
+				L('They will bow to me at the New Year as Chang’an bows. A new rite in a borrowed coat. Your brother-in-law says it suits us. You may tell me the truth.', '새해 첫날 저들이 장안의 예법대로 내게 절할 것이오. 빌려 입은 옷에 새 의식이라. 그대 매부는 우리에게 어울린다 하오. 그대는 바른대로 말해 주시오.'),
+				L('Go and look at the hall, then. Chunchu argued for every beam of it, and you held the border while he argued.', '가서 전각을 둘러보시오. 들보 하나하나 춘추가 우겨서 세운 것이오. 그가 우기는 동안 변경은 그대가 지켰고.')
 			]
 		);
 		landmarks.push({
@@ -353,7 +353,7 @@ export function buildPalace(): Palace {
 							L('Purple for the first five ranks, by King Beopheung’s law. A hundred and thirty years and nobody has dared change the dye.', '법흥왕의 법으로 다섯째 관등까지는 자색이오. 백삼십 년 동안 물감 하나 바꾼 이가 없소.'),
 							L('Crimson, and the ivory tablet with it. I stand behind the purple and in front of everyone else.', '비색에 아홀이오. 자색 뒤에, 그리고 나머지 모두의 앞에 서지요.'),
 							L('Blue. I carry the tablets the crimson men sign.', '청색이오. 비색 어른들이 서명한 목간을 나르는 자리지요.'),
-							L('Yellow, Ichan. We are the ones who know where everything is kept.', '황색입니다, 이찬. 물건이 어디 있는지 아는 건 저희뿐이지요.')
+							L('Yellow, General. We are the ones who know where everything is kept.', '황색입니다, 장군. 물건이 어디 있는지 아는 건 저희뿐이지요.')
 						][i]
 					]
 				);
@@ -370,8 +370,8 @@ export function buildPalace(): Palace {
 			z1 - 14,
 			Math.PI / 2,
 			[
-				L('Father. I counted the steps of the Tang hall when we were there. Ours has fewer and I like it better.', '아버님. 장안에서 그 전각의 계단을 세어 봤습니다. 우리 것이 적은데, 저는 이쪽이 낫습니다.'),
-				L('Uncle Yushin is at the ball yard pretending he is not waiting for you.', '유신 숙부는 축국 마당에 계십니다. 아버님을 기다리는 게 아닌 척하면서요.')
+				L('Uncle. I counted the steps of the Tang hall when I was in Chang’an. Ours has fewer and I like it better.', '숙부님. 장안에서 그 전각의 계단을 세어 봤습니다. 우리 것이 적은데, 저는 이쪽이 낫습니다.'),
+				L('Father is at the ball yard pretending he is not waiting for you.', '아버님은 축국 마당에 계십니다. 숙부님을 기다리는 게 아닌 척하면서요.')
 			]
 		);
 	}
@@ -416,9 +416,9 @@ export function buildPalace(): Palace {
 			mz,
 			0.4,
 			[
-				L('You are wearing the Tang collar again. It makes your neck look like a crane’s. A handsome crane.', '또 당나라 깃을 입으셨네요. 목이 학 같아요. 잘생긴 학.'),
-				L('My brother still tells people he tore that tie by accident. Twenty-five years, and he has never once looked sorry.', '오라버니는 아직도 그 옷고름을 실수로 밟았다고 하세요. 스물다섯 해 동안 미안한 얼굴은 한 번도 못 봤어요.'),
-				L('Take the ball away from him before he hurts his knee.', '무릎 다치기 전에 공 좀 빼앗으세요.')
+				L('Iron to a New Year audience again, brother. The queen will think we are at war. We are, I know.', '오라버니, 새해 하례에 또 갑옷이에요. 왕께서 전쟁이 난 줄 아시겠어요. 났지요, 알아요.'),
+				L('You still tell people you tore that tie by accident. Twenty-five years, and I have never once seen you look sorry.', '아직도 그 옷고름을 실수로 밟았다고 하시지요. 스물다섯 해 동안 미안한 얼굴은 한 번도 못 봤어요.'),
+				L('Take the ball away from my husband before he hurts his knee.', '무릎 다치기 전에 그이한테서 공 좀 빼앗으세요.')
 			]
 		);
 		landmarks.push({
@@ -458,7 +458,7 @@ export function buildPalace(): Palace {
 		}
 		const [px, pz] = h.place(3.2, 0.4);
 		person('scribe', 'Scribe', '서생', L('Clerk of the fourth colour', '황색 옷의 서리'), { kind: 'official', robe: '#c79a2c' }, px, f, pz, Math.PI, [
-			L('Mind the ink, Ichan. We write on pine. When a slip is wrong we shave it and write again, and the shavings go in the moat.', '먹 조심하십시오, 이찬. 소나무 쪽에 씁니다. 틀리면 깎아 내고 다시 쓰고, 깎은 밥은 해자에 버리지요.'),
+			L('Mind the ink, General. We write on pine. When a slip is wrong we shave it and write again, and the shavings go in the moat.', '먹 조심하십시오, 장군. 소나무 쪽에 씁니다. 틀리면 깎아 내고 다시 쓰고, 깎은 밥은 해자에 버리지요.'),
 			L('Tallies of the six districts, levies from the villages, who brought what to which storehouse. Someone will dig all this up one day and think we were dull.', '여섯 부의 장부, 마을의 부역, 누가 어느 창고에 무엇을 들였는지. 언젠가 누가 이걸 파내 보고 우리가 따분했다고 하겠지요.')
 		]);
 		landmarks.push({
@@ -608,7 +608,7 @@ export function buildPalace(): Palace {
 			brazier(gt.at[0] - ox * 5 + oz * s * 3.2, land.height(gt.at[0] - ox * 5, gt.at[1] - oz * 5), gt.at[1] - oz * 5 - ox * s * 3.2);
 			person(`guard-${gt.id}${s}`, 'Gate guard', '문지기', L('Soldier of the palace guard', '시위부 군사'), { kind: 'guard', robe: '#2a3d6a', spear: true, height: 1.74 }, gt.at[0] - ox * 3.4 + oz * s * 4.6, land.height(gt.at[0] - ox * 3.4 + oz * s * 4.6, gt.at[1] - oz * 3.4 - ox * s * 4.6), gt.at[1] - oz * 3.4 - ox * s * 4.6, gt.yaw + Math.PI, [
 				s > 0
-					? L('The gate is yours, Ichan. Mind the slope; the wall is older than anyone’s grandfather.', '문은 이찬의 것입니다. 비탈 조심하십시오. 이 성은 누구의 할아버지보다도 오래됐습니다.')
+					? L('The gate is yours, General. Mind the slope; the wall is older than anyone’s grandfather.', '문은 장군의 것입니다. 비탈 조심하십시오. 이 성은 누구의 할아버지보다도 오래됐습니다.')
 					: L('Nothing moves on the moat but ducks and whatever the scribes throw in.', '해자에는 오리하고, 서생들이 버리는 것 말고는 움직이는 게 없습니다.')
 			]);
 		}
@@ -660,24 +660,24 @@ export function buildPalace(): Palace {
 		banner(yard.x - yard.w / 2 - 1, Y, yard.z - 4, 'silkBlue', 5);
 		banner(yard.x + yard.w / 2 + 1, Y, yard.z + 4, 'silkWhite', 5);
 		person(
-			'yushin',
-			'Kim Yushin',
-			'김유신',
-			L('General of Silla, fifty-six', '신라의 장군, 쉰여섯'),
-			{ kind: 'official', robe: '#7d1f6b', beard: true, grey: true, height: 1.8 },
+			'chunchu',
+			'Kim Chunchu',
+			'김춘추',
+			L('Ichan of Silla, forty-eight', '신라의 이찬, 마흔여덟'),
+			{ kind: 'official', robe: '#8d1c6c', trim: '#f2ead8', beard: true, tablet: true, height: 1.74 },
 			yard.x - 4,
 			Y - 0.05,
 			yard.z - 2,
 			Math.PI / 3,
 			[
-				L('There you are. Kick it, brother. I promise to tread on nothing this time.', '왔는가. 차 보게, 매부. 이번에는 아무것도 안 밟겠네.'),
-				L('Baekje takes forty of our forts and you bring home a hat. Fine. It is a good hat. Now we need the fleet that goes with it.', '백제가 우리 성 마흔을 가져갔는데 자네는 모자를 들고 왔군. 좋네, 좋은 모자야. 이제 그 모자에 딸린 수군이 필요하네.'),
-				L('Walk the wall before you go in. A man should look at what he means to keep.', '들어가기 전에 성벽을 한 바퀴 돌게. 지킬 것은 눈으로 봐 둬야지.')
+				L('There you are, brother. Kick it. I have tied my robe twice this time, so tread where you like.', '오셨습니까, 형님. 차 보시지요. 이번에는 옷고름을 두 번 묶어 뒀으니 마음껏 밟으십시오.'),
+				L('Baekje has forty of our forts and I came home from Chang’an with a hat. I know what you think of the hat. A fleet comes with it.', '백제가 우리 성 마흔을 가져갔는데 저는 장안에서 모자 하나를 들고 왔지요. 형님이 그 모자를 어찌 보시는지 압니다. 그 모자에는 수군이 딸려 옵니다.'),
+				L('Walk the wall before you go in. You have kept it for us these thirty years. Look at what you kept.', '들어가시기 전에 성벽을 한 바퀴 도십시오. 형님이 서른 해를 지킨 것입니다. 눈으로 한번 보셔야지요.')
 			]
 		);
 		for (const s of [-1, 1]) {
 			person(`hwarang${s}`, 'Hwarang', '화랑', L('Flower youth', '화랑'), { kind: 'official', robe: s > 0 ? '#2a4f96' : '#c79a2c', height: 1.66, skin: '#e8c4a0' }, yard.x + 6 + s * 2, Y - 0.05, yard.z + s * 5, -Math.PI / 2 + s * 0.4, [
-				s > 0 ? L('The general says a ball is a battlefield you can carry. I think he just likes to win.', '장군께서는 공이 들고 다니는 싸움터라 하십니다. 제 생각엔 그냥 이기는 걸 좋아하세요.') : L('Keep it off the ground, Ichan! Feet, knees, shoulders. Not the hands.', '땅에 떨어뜨리지 마십시오, 이찬! 발, 무릎, 어깨로. 손은 안 됩니다.')
+				s > 0 ? L('You told us a ball is a battlefield you can carry, General. The Ichan says you just like to win.', '공은 들고 다니는 싸움터라 하셨지요, 장군. 이찬께서는 장군이 그냥 이기는 걸 좋아하신답니다.') : L('Keep it off the ground, General! Feet, knees, shoulders. Not the hands.', '땅에 떨어뜨리지 마십시오, 장군! 발, 무릎, 어깨로. 손은 안 됩니다.')
 			]);
 		}
 		spots.push({ kind: 'relic', x: yard.x + yard.w / 2 - 2, y: Y, z: yard.z - yard.d / 2 + 2, r: 2.4, relic: 'ball' });
@@ -737,7 +737,7 @@ export function buildPalace(): Palace {
 		const folk: [Dress, Line][] = [
 			[{ kind: 'servant', robe: '#d9d2bf', trim: '#5a5245' }, L('Charcoal for the queen’s braziers, my lord.', '왕의 화로에 넣을 숯입니다, 나리.')],
 			[{ kind: 'official', robe: '#2a4f96' }, L('Tablets for the Ministry of War. They want the count of spears again.', '병부로 가는 목간입니다. 창 수를 또 세라 하십니다.')],
-			[{ kind: 'monk', robe: '#6b5a48', trim: '#8a7a66' }, L('From Hwangnyongsa, Ichan. The pagoda has nine storeys for nine enemies. I notice we still have all nine.', '황룡사에서 왔습니다, 이찬. 탑이 아홉 층인 것은 아홉 적 때문인데, 보아하니 아홉이 다 그대로군요.')],
+			[{ kind: 'monk', robe: '#6b5a48', trim: '#8a7a66' }, L('From Hwangnyongsa, General. The pagoda has nine storeys for nine enemies. I notice we still have all nine.', '황룡사에서 왔습니다, 장군. 탑이 아홉 층인 것은 아홉 적 때문인데, 보아하니 아홉이 다 그대로군요.')],
 			[{ kind: 'lady', robe: '#8a5a9a', trim: '#e9c9c0', height: 1.6 }, L('Lady Munhee asks whether you have eaten.', '문희 마님께서 진지는 드셨는지 물으십니다.')]
 		];
 		folk.forEach(([dress, line], i) => {

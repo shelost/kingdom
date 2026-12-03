@@ -612,7 +612,7 @@
 						</div>
 
 						{#if site === 'moon'}
-							<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Chunchu · 걸어서 보기">
+							<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Yushin · 걸어서 보기">
 								<span class="material-symbols-outlined" aria-hidden="true">directions_walk</span>
 								<span class="lbl">Walk</span>
 							</a>
