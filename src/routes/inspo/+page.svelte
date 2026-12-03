@@ -12,15 +12,18 @@
 		ORIGIN_FLAG,
 		REGIONS,
 		MYTHOS,
+		CHARACTERS,
 		PARALLEL_KINDS,
+		PARALLELS as ALL,
 		PEOPLE,
+		PROFILES,
 		USES,
-		allParallels,
 		categoryOfInspo,
 		regionOf,
 		mythosIcon,
 		type Art,
 		type FacetId,
+		type Inspiration,
 		type Parallel,
 		type ParallelKind,
 		type Status
@@ -172,6 +175,7 @@
 		query = '';
 		if (MORE.includes(k as FacetId)) showMore = true;
 		dialog?.close();
+		wiki?.close();
 		void tick().then(() => gallery?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 	}
 
@@ -211,61 +215,102 @@
 	const useIcon = (u: string) => USES.find((x) => x.id === u)?.icon ?? 'label';
 	/* ------------------------------------------------ parallels */
 
-	const PARALLELS = allParallels();
+	const PARALLELS = ALL;
 	const artById = new Map(ART.map((a) => [a.id, a]));
 	const catOf = (p: Parallel) => CATEGORIES.find((c) => c.id === categoryOfInspo(p.inspo));
+	const srcOf = (p: Parallel) => INSPIRATIONS.find((i) => i.id === p.inspo);
 	const theirImg = (p: Parallel) => p.img ?? (p.art ? artById.get(p.art)?.src : undefined);
 	const ourImg = (p: Parallel) => p.oursImg ?? (p.oursArt ? artById.get(p.oursArt)?.src : undefined);
 	const kindIcon = (k: ParallelKind) => PARALLEL_KINDS.find((x) => x.id === k)?.icon ?? 'label';
+	const SOURCES = INSPIRATIONS.filter((i) => PARALLELS.some((p) => p.inspo === i.id));
 
 	type PSort = 'ours' | 'theirs' | 'kind' | 'source';
 	const PSORTS: { id: PSort; label: string }[] = [
 		{ id: 'kind', label: 'Kind' },
+		{ id: 'source', label: 'Source' },
 		{ id: 'ours', label: 'Our story, A–Z' },
-		{ id: 'theirs', label: 'Their side, A–Z' },
-		{ id: 'source', label: 'Source' }
+		{ id: 'theirs', label: 'Their side, A–Z' }
 	];
-	type PKey = 'kind' | 'cat' | 'status';
-	const PKEYS: PKey[] = ['kind', 'cat', 'status'];
-	const pValue: Record<PKey, (p: Parallel) => string> = {
-		kind: (p) => p.kind,
-		cat: (p) => catOf(p)?.id ?? '',
-		status: (p) => p.status
+	type PKey = 'kind' | 'src' | 'cat' | 'status';
+	const PKEYS: PKey[] = ['kind', 'src', 'cat', 'status'];
+	const pMatch: Record<PKey, (p: Parallel, v: string) => boolean> = {
+		kind: (p, v) => p.kinds.includes(v as ParallelKind),
+		src: (p, v) => p.inspo === v,
+		cat: (p, v) => catOf(p)?.id === v,
+		status: (p, v) => p.status === v
 	};
 
 	let ppicked = $state<Partial<Record<PKey, string>>>({});
 	let pquery = $state('');
 	let psort = $state<PSort>('kind');
+	let pview = $state<'list' | 'characters'>('list');
+	let parallelsEl = $state<HTMLElement>();
 
 	function ppasses(p: Parallel, row?: PKey): boolean {
 		for (const k of PKEYS) {
 			if (k === row) continue;
 			const want = ppicked[k];
-			if (want && pValue[k](p) !== want) return false;
+			if (want && !pMatch[k](p, want)) return false;
 		}
 		const q = pquery.trim().toLowerCase();
 		if (!q) return true;
-		const hay = [p.ours, p.oursNote ?? '', p.theirs, p.source, p.kind].join(' ').toLowerCase();
+		const who = p.who.map((w) => CHARACTERS[w]?.name ?? '').join(' ');
+		const hay = [p.ours, p.brings, p.theirs, p.source, p.kinds.join(' '), who, srcOf(p)?.name ?? ''].join(' ').toLowerCase();
 		return q.split(/\s+/).every((w) => hay.includes(w));
 	}
 
 	const pshown = $derived.by(() => {
-		const kindRank = (p: Parallel) => PARALLEL_KINDS.findIndex((k) => k.id === p.kind);
+		const kindRank = (p: Parallel) => Math.min(...p.kinds.map((k) => PARALLEL_KINDS.findIndex((x) => x.id === k)));
 		const by: Record<PSort, (a: Parallel, b: Parallel) => number> = {
 			kind: (a, b) => kindRank(a) - kindRank(b) || a.ours.localeCompare(b.ours),
 			ours: (a, b) => a.ours.localeCompare(b.ours),
 			theirs: (a, b) => a.theirs.localeCompare(b.theirs),
-			source: (a, b) => a.source.localeCompare(b.source) || a.ours.localeCompare(b.ours)
+			source: (a, b) => a.inspo.localeCompare(b.inspo) || a.ours.localeCompare(b.ours)
 		};
 		return PARALLELS.filter((p) => ppasses(p)).sort(by[psort]);
 	});
 
+	/** The same rows grouped by the character each is about, biggest groups first. */
+	const groups = $derived.by(() => {
+		const m = new Map<string, Parallel[]>();
+		for (const p of pshown) for (const w of p.who) m.set(w, [...(m.get(w) ?? []), p]);
+		return [...m.entries()].sort((a, b) => b[1].length - a[1].length || (CHARACTERS[a[0]]?.name ?? a[0]).localeCompare(CHARACTERS[b[0]]?.name ?? b[0]));
+	});
+
 	function pcount(k: PKey, v: string): number {
-		return PARALLELS.filter((p) => ppasses(p, k) && pValue[k](p) === v).length;
+		return PARALLELS.filter((p) => ppasses(p, k) && pMatch[k](p, v)).length;
 	}
 
 	function ppick(k: PKey, v: string | undefined) {
 		ppicked = { ...ppicked, [k]: ppicked[k] === v ? undefined : v };
+	}
+
+	function seeParallels(id: string) {
+		ppicked = { src: id };
+		pquery = '';
+		pview = 'list';
+		wiki?.close();
+		void tick().then(() => parallelsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+	}
+
+	function seeCharacter(id: string) {
+		pview = 'characters';
+		ppicked = {};
+		pquery = CHARACTERS[id]?.name ?? '';
+	}
+
+	/* ------------------------------------------------ inspiration modal */
+
+	let ins = $state<Inspiration | null>(null);
+	let wiki = $state<HTMLDialogElement>();
+	const profile = $derived(ins ? PROFILES[ins.id] : undefined);
+	const makers = $derived(ins ? PEOPLE.filter((m) => m.inspo.includes(ins!.id)) : []);
+	const insParallels = $derived(ins ? PARALLELS.filter((p) => p.inspo === ins!.id) : []);
+	const insWorks = $derived(ins ? worksFor(ins.id) : []);
+
+	function learn(i: Inspiration) {
+		ins = i;
+		if (!wiki?.open) wiki?.showModal();
 	}
 
 	const label: Record<Key, string> = { region: 'Region', mythos: 'Mythos', origin: 'Made in', ...(Object.fromEntries(FACETS.map((f) => [f.id, f.label])) as Record<FacetId, string>) };
@@ -332,11 +377,13 @@
 				{@const works = worksFor(ins.id)}
 				<li class="aspect">
 					<figure class:noimg={!ins.rep.img}>
-						{#if ins.rep.img}
-							<img src={ins.rep.img} alt={ins.rep.title} loading="lazy" />
-						{:else}
-							<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
-						{/if}
+						<button type="button" class="open" onclick={() => learn(ins)} aria-label="Read about {ins.name}">
+							{#if ins.rep.img}
+								<img src={ins.rep.img} alt={ins.rep.title} loading="lazy" />
+							{:else}
+								<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
+							{/if}
+						</button>
 						<span class="flags" aria-label="Nations">{ins.flags.join(' ')}</span>
 					</figure>
 					<div class="body">
@@ -344,12 +391,15 @@
 							<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
 							{ins.aspect}
 						</p>
-						<h3>{ins.name}</h3>
+						<h3><button type="button" class="link plain" onclick={() => learn(ins)}>{ins.name}</button></h3>
 						<p class="rep">
 							<cite>{ins.rep.title}</cite> · {ins.rep.by}{ins.rep.year ? `, ${ins.rep.year}` : ''}
 						</p>
 						<p class="line">{ins.line}</p>
 						{#if ins.also}<p class="also">Also {ins.also}</p>{/if}
+						<button type="button" class="more" onclick={() => learn(ins)}>
+							<span class="material-symbols-outlined" aria-hidden="true">menu_book</span>Read more
+						</button>
 						{#if works.length}
 							<button type="button" class="see" onclick={() => only('inspo', ins.name)}>
 								<span class="strip" aria-hidden="true">
@@ -367,50 +417,27 @@
 		</ul>
 	{/each}
 
-	<article class="column cat">
-		<h3 class="cat-h">
-			<span class="material-symbols-outlined" aria-hidden="true">person</span>
-			People
-			<span class="ko" lang="ko">사람들</span>
-		</h3>
-		<p class="cat-note">The people who made those works, and the one thing of theirs this story uses now.</p>
-	</article>
-	<ul class="people">
-		{#each CATEGORIES as cat (cat.id)}
-			{#each PEOPLE.filter((x) => x.cat === cat.id) as m (m.id)}
-				<li class="maker">
-					<span class="face" class:noimg={!m.img}>
-						{#if m.img}
-							<img src={m.img} alt={m.name} loading="lazy" referrerpolicy="no-referrer" />
-						{:else}
-							<span class="material-symbols-outlined" aria-hidden="true">{cat.icon}</span>
-						{/if}
-					</span>
-					<div>
-						<p class="who">
-							<span class="flag" aria-hidden="true">{m.flag}</span>
-							{m.name}{#if m.ko}<span class="ko" lang="ko">{m.ko}</span>{/if}
-						</p>
-						<p class="known"><span class="material-symbols-outlined" aria-hidden="true">{cat.icon}</span>{m.known}</p>
-						<p class="takes">{m.takes}</p>
-					</div>
-				</li>
-			{/each}
-		{/each}
-	</ul>
-
-	<section class="parallels" aria-labelledby="parallels-h">
+	<section class="parallels" bind:this={parallelsEl} aria-labelledby="parallels-h">
 		<header class="column">
 			<h2 class="part" id="parallels-h">Parallels <span class="ko" lang="ko">평행</span></h2>
+			<p class="sub">What we bring over from other people’s stories: a shape, a type, a pose.</p>
 			<p class="lede small">
-				Our story first. Each row starts with the Korean history or myth it belongs to; the parallel beside it lends a
-				shape, a comic type or a pose. It supplements the record and the old myths, and never replaces them. Rows marked
-				<span class="chip story">{STATUS.story}</span> already have a place in the script;
-				<span class="chip aim">{STATUS.aim}</span> marks ones still to write in or paint.
+				Our story comes first on every row. The other side only lends a look or a turn of plot. It never replaces the
+				record or the old myths, and Korean works are not listed here, since Korea is the setting.
+				<span class="chip story">{STATUS.story}</span> is already in the script;
+				<span class="chip aim">{STATUS.aim}</span> is still to write in or paint.
 			</p>
 		</header>
 
 		<div class="tools">
+			<div class="seg" role="group" aria-label="View">
+				<button type="button" class:on={pview === 'list'} aria-pressed={pview === 'list'} onclick={() => (pview = 'list')}>
+					<span class="material-symbols-outlined" aria-hidden="true">view_list</span>All
+				</button>
+				<button type="button" class:on={pview === 'characters'} aria-pressed={pview === 'characters'} onclick={() => (pview = 'characters')}>
+					<span class="material-symbols-outlined" aria-hidden="true">groups</span>By character
+				</button>
+			</div>
 			<label class="search">
 				<span class="material-symbols-outlined" aria-hidden="true">search</span>
 				<input type="search" placeholder="Search both sides…" bind:value={pquery} aria-label="Search the parallels" />
@@ -433,6 +460,16 @@
 					{@const n = pcount('kind', k.id)}
 					<button type="button" class:on={ppicked.kind === k.id} aria-pressed={ppicked.kind === k.id} title={k.note} disabled={!n} onclick={() => ppick('kind', k.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{k.icon}</span>{k.id}<span class="c">{n}</span>
+					</button>
+				{/each}
+			</div>
+			<div class="chip-row">
+				<span class="chip-label">Source</span>
+				<button type="button" class:on={!ppicked.src} onclick={() => ppick('src', undefined)}>All</button>
+				{#each SOURCES as i (i.id)}
+					{@const n = pcount('src', i.id)}
+					<button type="button" class:on={ppicked.src === i.id} aria-pressed={ppicked.src === i.id} disabled={!n} onclick={() => ppick('src', i.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{i.icon}</span>{i.short}<span class="c">{n}</span>
 					</button>
 				{/each}
 			</div>
@@ -460,38 +497,77 @@
 
 		<p class="status" aria-live="polite"><span>{pshown.length} of {PARALLELS.length}</span></p>
 
-		<ul class="plist">
-			{#each pshown as p (p.id)}
-				{@const theirs = theirImg(p)}
-				{@const mine = ourImg(p)}
-				{@const art = p.art ? artById.get(p.art) : undefined}
-				<li class="prow">
-					<div class="ours">
-						{#if mine}<img class="thumb" src={mine} alt="" loading="lazy" referrerpolicy="no-referrer" />{/if}
-						<div>
-							<p class="tags">
-								<span class="material-symbols-outlined" aria-hidden="true">{kindIcon(p.kind)}</span>{p.kind}
-								<span class="chip {p.status}">{STATUS[p.status]}</span>
+		{#snippet row(p: Parallel)}
+			{@const theirs = theirImg(p)}
+			{@const mine = ourImg(p)}
+			{@const art = p.art ? artById.get(p.art) : undefined}
+			<li class="prow">
+				<div class="ours">
+					{#if mine}
+						<img class="thumb" src={mine} alt="" loading="lazy" referrerpolicy="no-referrer" />
+					{:else}
+						<span class="thumb blank material-symbols-outlined" aria-hidden="true" title="Picture to come">add_photo_alternate</span>
+					{/if}
+					<div>
+						<p class="tags">
+							{#each p.kinds as k (k)}
+								<span class="kind"><span class="material-symbols-outlined" aria-hidden="true">{kindIcon(k)}</span>{k}</span>
+							{/each}
+							<span class="chip {p.status}">{STATUS[p.status]}</span>
+						</p>
+						<p class="ours-t">{p.ours}</p>
+						<p class="note">{p.brings}</p>
+						{#if p.who.length}
+							<p class="who">
+								{#each p.who as w (w)}
+									<button type="button" class="person" onclick={() => seeCharacter(w)}>{CHARACTERS[w]?.name ?? w}</button>
+								{/each}
 							</p>
-							<p class="ours-t">{p.ours}</p>
-							{#if p.oursNote}<p class="note">{p.oursNote}</p>{/if}
-						</div>
-					</div>
-					<button type="button" class="theirs" disabled={!art} onclick={() => art && show(art)}>
-						<span class="arrow" aria-hidden="true">≈</span>
-						{#if theirs}
-							<img class="thumb" src={theirs} alt="" loading="lazy" referrerpolicy="no-referrer" />
-						{:else}
-							<span class="thumb blank material-symbols-outlined" aria-hidden="true">{catOf(p)?.icon ?? 'category'}</span>
 						{/if}
-						<span class="t">
-							<span class="theirs-t">{p.theirs}</span>
-							<span class="src">{p.source}</span>
-						</span>
-					</button>
-				</li>
-			{/each}
-		</ul>
+					</div>
+				</div>
+				<button type="button" class="theirs" disabled={!art} onclick={() => art && show(art)}>
+					<span class="arrow" aria-hidden="true">≈</span>
+					{#if theirs}
+						<img class="thumb" src={theirs} alt="" loading="lazy" referrerpolicy="no-referrer" />
+					{:else}
+						<span class="thumb blank material-symbols-outlined" aria-hidden="true" title="Picture to come">add_photo_alternate</span>
+					{/if}
+					<span class="t">
+						<span class="theirs-t">{p.theirs}</span>
+						<span class="src">{srcOf(p)?.short} · {p.source}</span>
+					</span>
+				</button>
+			</li>
+		{/snippet}
+
+		{#if pview === 'list'}
+			<ul class="plist">
+				{#each pshown as p (p.id)}
+					{@render row(p)}
+				{/each}
+			</ul>
+		{:else}
+			<div class="cgroups">
+				{#each groups as [id, rows] (id)}
+					{@const c = CHARACTERS[id]}
+					<section class="cgroup">
+						<h3>
+							{#if c?.wiki}<a href="/wiki?id={c.wiki}">{c.name}</a>{:else}{c?.name ?? id}{/if}
+							{#if c?.ko}<span class="ko" lang="ko">{c.ko}</span>{/if}
+							<span class="n">{rows.length}</span>
+						</h3>
+						<ul class="plist">
+							{#each rows as p (p.id)}
+								{@render row(p)}
+							{/each}
+						</ul>
+					</section>
+				{:else}
+					<p class="empty">No character matches.</p>
+				{/each}
+			</div>
+		{/if}
 	</section>
 
 	<section class="gallery" bind:this={gallery} aria-labelledby="gallery-h">
@@ -744,6 +820,106 @@
 	{/if}
 </dialog>
 
+<dialog
+	class="wiki"
+	bind:this={wiki}
+	onclose={() => (ins = null)}
+	onclick={(e) => {
+		if (e.target === wiki) wiki?.close();
+	}}
+>
+	{#if ins}
+		<article class="page">
+			<header>
+				<div>
+					<p class="kicker">
+						<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>{CATEGORIES.find((c) => c.id === ins!.cat)?.label} · {ins.aspect}
+					</p>
+					<h2>{ins.name} <span class="flags">{ins.flags.join(' ')}</span></h2>
+				</div>
+				<button type="button" class="icon close" onclick={() => wiki?.close()} aria-label="Close">
+					<span class="material-symbols-outlined" aria-hidden="true">close</span>
+				</button>
+			</header>
+
+			<div class="lead">
+				{#if ins.rep.img}
+					<figure>
+						<img src={ins.rep.img} alt={ins.rep.title} referrerpolicy="no-referrer" />
+						<figcaption><cite>{ins.rep.title}</cite>, {ins.rep.by}{ins.rep.year ? `, ${ins.rep.year}` : ''}</figcaption>
+					</figure>
+				{/if}
+				<p>{profile?.intro ?? ins.line}</p>
+			</div>
+
+			<section>
+				<h3>What we take</h3>
+				<p>{ins.line}</p>
+			</section>
+
+			{#if profile}
+				<section>
+					<h3>Works</h3>
+					<ul class="works">
+						{#each profile.works as w (w.title)}
+							<li>
+								{#if w.img}
+									<img src={w.img} alt="" loading="lazy" referrerpolicy="no-referrer" />
+								{:else}
+									<span class="blank material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
+								{/if}
+								<span><cite>{w.title}</cite><br /><small>{w.by}{w.year ? `, ${w.year}` : ''}</small></span>
+							</li>
+						{/each}
+					</ul>
+				</section>
+				<section>
+					<h3>What I like and mean to adapt</h3>
+					<ul class="likes">
+						{#each profile.likes as l (l)}<li>{l}</li>{/each}
+					</ul>
+				</section>
+			{/if}
+
+			{#if makers.length}
+				<section>
+					<h3>{makers.length === 1 ? 'Author' : 'Authors'}</h3>
+					<ul class="makers">
+						{#each makers as m (m.id)}
+							<li>
+								<span class="face" class:noimg={!m.img}>
+									{#if m.img}<img src={m.img} alt={m.name} loading="lazy" referrerpolicy="no-referrer" />{:else}<span class="material-symbols-outlined" aria-hidden="true">person</span>{/if}
+								</span>
+								<div>
+									<p class="nm">{m.flag} {m.name}{#if m.ko} <span class="ko" lang="ko">{m.ko}</span>{/if}</p>
+									<p class="kn">{m.known}</p>
+									<p>{m.takes}</p>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+
+			<footer>
+				{#if insParallels.length}
+					<button type="button" class="more" onclick={() => seeParallels(ins!.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>{insParallels.length} {insParallels.length === 1 ? 'parallel' : 'parallels'}
+					</button>
+				{/if}
+				{#if insWorks.length}
+					<button type="button" class="more" onclick={() => only('inspo', ins!.name)}>
+						<span class="strip" aria-hidden="true">
+							{#each insWorks.slice(0, 4) as w (w.id)}<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />{/each}
+						</span>
+						{insWorks.length} {insWorks.length === 1 ? 'picture' : 'pictures'} in the gallery
+					</button>
+				{/if}
+			</footer>
+		</article>
+	{/if}
+</dialog>
+
 <style lang="scss">
 	.inspo {
 		min-height: 100dvh;
@@ -978,86 +1154,6 @@
 		}
 	}
 
-	/* ------------------------------------------------ people */
-
-	.people {
-		list-style: none;
-		max-width: 76rem;
-		margin: 1rem auto 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-		gap: 0.6rem;
-	}
-
-	.maker {
-		display: flex;
-		gap: 0.7rem;
-		padding: 0.7rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius-panel, 14px);
-		background: var(--panel);
-
-		p {
-			margin: 0;
-		}
-
-		.face {
-			flex: none;
-			width: 3.4rem;
-			height: 3.4rem;
-			border-radius: 50%;
-			overflow: hidden;
-			background: #0b0b0c;
-
-			img {
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				object-position: 50% 20%;
-			}
-
-			&.noimg {
-				display: grid;
-				place-items: center;
-				color: var(--fg-faint);
-			}
-		}
-
-		.who {
-			font-family: var(--ui);
-			font-size: 0.9rem;
-			font-weight: 600;
-			color: var(--fg-strong);
-
-			.flag {
-				margin-right: 0.25rem;
-			}
-		}
-
-		.known {
-			display: flex;
-			align-items: center;
-			gap: 0.25rem;
-			margin-top: 0.1rem;
-			font-size: 0.74rem;
-			font-style: italic;
-			color: var(--fg-faint);
-
-			.material-symbols-outlined {
-				font-size: 0.85rem;
-				font-style: normal;
-			}
-		}
-
-		.takes {
-			margin-top: 0.3rem;
-			font-size: 0.8rem;
-			line-height: 1.45;
-			color: var(--fg-dim);
-		}
-	}
-
 	.chip {
 		display: inline-block;
 		margin-left: 0.25rem;
@@ -1199,7 +1295,7 @@
 				place-items: center;
 				background: var(--panel-raised, #15151a);
 
-				> .material-symbols-outlined {
+				.open > .material-symbols-outlined {
 					font-size: 4.5rem;
 					color: var(--fg-faint);
 				}
@@ -2078,6 +2174,379 @@
 		.card,
 		.card img {
 			transition: none;
+		}
+	}
+
+	/* ------------------------------------------------ parallels, v2 */
+
+	.sub {
+		margin: 0 0 0.6rem;
+		font-family: var(--serif);
+		font-size: 1.15rem;
+		font-style: italic;
+		color: var(--fg-strong);
+	}
+
+	.seg {
+		display: inline-flex;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-pill, 999px);
+		overflow: hidden;
+
+		button {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			padding: 0.45rem 0.8rem;
+			border: 0;
+			background: none;
+			font-family: var(--ui);
+			font-size: 0.82rem;
+			color: var(--fg-dim);
+			cursor: pointer;
+
+			&.on {
+				background: var(--fg-strong);
+				color: var(--bg);
+			}
+
+			.material-symbols-outlined {
+				font-size: 1.05rem;
+			}
+		}
+	}
+
+	.prow {
+		.kind {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.15rem;
+			margin-right: 0.3rem;
+		}
+
+		.thumb.blank {
+			display: grid;
+			place-items: center;
+			font-size: 1.4rem;
+			color: var(--fg-faint);
+			background: none;
+			border: 1px dashed var(--hairline);
+		}
+
+		.who {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem 0.5rem;
+			margin-top: 0.35rem;
+		}
+
+		.person {
+			padding: 0;
+			border: 0;
+			background: none;
+			font-family: var(--ui);
+			font-size: 0.74rem;
+			color: var(--fg-dim);
+			text-decoration: underline dotted;
+			text-underline-offset: 0.2em;
+			cursor: pointer;
+
+			&:hover {
+				color: var(--fg-strong);
+			}
+		}
+	}
+
+	.cgroups {
+		display: grid;
+		gap: 1.6rem;
+		margin-top: 1rem;
+	}
+
+	.cgroup h3 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin: 0 0 0.2rem;
+		font-family: var(--serif);
+		font-size: 1.35rem;
+		color: var(--fg-strong);
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
+		.n {
+			font-family: var(--ui);
+			font-size: 0.75rem;
+			color: var(--fg-faint);
+		}
+	}
+
+	.cgroup .plist {
+		margin-top: 0.4rem;
+	}
+
+	/* ------------------------------------------------ inspiration modal */
+
+	.link.plain {
+		text-decoration: none;
+		font-family: inherit;
+		font-size: inherit;
+		text-align: left;
+		color: inherit;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.aspect figure .open {
+		display: block;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.more {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		gap: 0.35rem;
+		margin-top: 0.5rem;
+		padding: 0.35rem 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-pill, 999px);
+		background: var(--panel);
+		font-family: var(--ui);
+		font-size: 0.78rem;
+		color: var(--fg-strong);
+		cursor: pointer;
+
+		.material-symbols-outlined {
+			font-size: 1rem;
+		}
+
+		.strip {
+			display: flex;
+
+			img {
+				width: 1.4rem;
+				height: 1.4rem;
+				margin-right: -0.3rem;
+				object-fit: cover;
+				border: 2px solid var(--panel);
+				border-radius: 999px;
+			}
+		}
+	}
+
+	.wiki {
+		width: min(52rem, calc(100vw - 1.5rem));
+		max-width: none;
+		max-height: calc(100dvh - 1.5rem);
+		padding: 0;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-panel, 14px);
+		background: var(--bg-raised, var(--bg));
+		color: var(--fg);
+		box-shadow: var(--shadow-float);
+
+		&[open] {
+			animation: pop 0.28s var(--ease, ease);
+		}
+
+		&::backdrop {
+			background: rgb(0 0 0 / 0.72);
+			backdrop-filter: blur(4px);
+		}
+
+		.page {
+			padding: 1.3rem 1.6rem 1.6rem;
+
+			h2 {
+				margin: 0.15rem 0 0;
+				font-family: var(--serif);
+				font-size: 1.9rem;
+				line-height: 1.15;
+				color: var(--fg-strong);
+			}
+
+			h3 {
+				margin: 1.4rem 0 0.5rem;
+				padding-bottom: 0.25rem;
+				border-bottom: 1px solid var(--hairline);
+				font-family: var(--serif);
+				font-size: 1.15rem;
+				color: var(--fg-strong);
+			}
+
+			p {
+				margin: 0;
+				line-height: 1.55;
+			}
+
+			.kicker {
+				display: flex;
+				align-items: center;
+				gap: 0.3rem;
+				font-family: var(--ui);
+				font-size: 0.75rem;
+				color: var(--fg-faint);
+			}
+
+			.flags {
+				font-size: 1.1rem;
+			}
+		}
+
+		header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 1rem;
+		}
+
+		.lead {
+			display: flow-root;
+			margin-top: 0.8rem;
+
+			figure {
+				float: right;
+				width: 10rem;
+				margin: 0 0 0.6rem 1.2rem;
+				padding: 0.4rem;
+				border: 1px solid var(--hairline);
+				background: var(--panel);
+
+				img {
+					display: block;
+					width: 100%;
+					height: auto;
+				}
+
+				figcaption {
+					margin-top: 0.3rem;
+					font-size: 0.7rem;
+					line-height: 1.35;
+					color: var(--fg-faint);
+				}
+			}
+		}
+
+		.works {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+			gap: 0.6rem;
+
+			li {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				font-size: 0.88rem;
+				line-height: 1.3;
+			}
+
+			img,
+			.blank {
+				flex: none;
+				width: 3rem;
+				height: 4rem;
+				object-fit: cover;
+				border-radius: 4px;
+				background: #0b0b0c;
+			}
+
+			.blank {
+				display: grid;
+				place-items: center;
+				background: none;
+				border: 1px dashed var(--hairline);
+				color: var(--fg-faint);
+			}
+
+			small {
+				color: var(--fg-faint);
+			}
+		}
+
+		.likes {
+			margin: 0;
+			padding-left: 1.2rem;
+
+			li {
+				margin: 0.2rem 0;
+				line-height: 1.5;
+			}
+		}
+
+		.makers {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			gap: 0.8rem;
+
+			li {
+				display: flex;
+				gap: 0.8rem;
+			}
+
+			.face {
+				flex: none;
+				width: 3.6rem;
+				height: 3.6rem;
+				border-radius: 50%;
+				overflow: hidden;
+				background: #0b0b0c;
+
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					object-position: 50% 20%;
+				}
+
+				&.noimg {
+					display: grid;
+					place-items: center;
+					color: var(--fg-faint);
+				}
+			}
+
+			.nm {
+				font-family: var(--ui);
+				font-weight: 600;
+				color: var(--fg-strong);
+			}
+
+			.kn {
+				font-size: 0.8rem;
+				font-style: italic;
+				color: var(--fg-faint);
+			}
+		}
+
+		footer {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem;
+			margin-top: 1.4rem;
 		}
 	}
 </style>
