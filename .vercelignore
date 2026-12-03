@@ -3,6 +3,8 @@ scripts/.cache
 .cursor
 .DS_Store
 node_modules
+ios
+app-shell
 static/style_battle_*
 # --- generated: unreferenced static/temp (scripts/sync-temp-deploy.mjs) ---
 static/temp/bh-ghost-bridge.jpg

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>King for All 삼한왕검</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				background: #000;
+				color: #e9e2cf;
+				font-family: -apple-system, 'Apple SD Gothic Neo', serif;
+			}
+			main {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 0.75rem;
+				padding: env(safe-area-inset-top) 2rem env(safe-area-inset-bottom);
+				text-align: center;
+			}
+			h1 {
+				font-weight: 400;
+				letter-spacing: 0.08em;
+				margin: 0;
+			}
+			p {
+				opacity: 0.7;
+				margin: 0;
+			}
+			a {
+				margin-top: 1.5rem;
+				color: inherit;
+				border: 1px solid currentColor;
+				padding: 0.6rem 1.4rem;
+				text-decoration: none;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>삼한왕검</h1>
+			<p>King for All needs a connection to open.</p>
+			<a href="https://www.kingforall.com">Try again</a>
+		</main>
+		<script>
+			/* The launch screen waits for the site; with no site, lift it here. */
+			window.Capacitor && Capacitor.nativePromise('SplashScreen', 'hide', {}).catch(function () {});
+		</script>
+	</body>
+</html>

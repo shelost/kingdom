@@ -14,6 +14,7 @@
 	import { applyEditFromUrl, EDIT_QUERY, editQueryOn, editUi } from '$lib/editUi.svelte';
 	import { bindLangSync, EP_QUERY, loadLang, VIEW_QUERY, reading } from '$lib/readingState.svelte';
 	import { loadAnimated } from '$lib/motionUi.svelte';
+	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
 
 	let { children } = $props();
 
@@ -63,9 +64,18 @@
 		});
 	});
 
+	/* Inside the iOS app: lift the launch screen, keep the status bar readable. */
+	onMount(startNativeShell);
+
 	/** Carry reader flags across same-origin in-app navigations. */
 	beforeNavigate((nav) => {
 		if (nav.willUnload || !nav.from || !nav.to) return;
+		/* The iOS app leaves some pages out (hooks.server.ts catches full loads). */
+		if (nav.to.url.origin === nav.from.url.origin && inNativeApp() && hiddenInApp(nav.to.url.pathname)) {
+			nav.cancel();
+			if (nav.type !== 'popstate') void goto(resolve('/'));
+			return;
+		}
 		if (nav.type === 'popstate') return;
 		if (nav.to.url.origin !== nav.from.url.origin) return;
 

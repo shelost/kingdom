@@ -209,7 +209,7 @@
 >
 	<p class="menu-kicker">{ko ? '다른 페이지' : 'More pages'}</p>
 	{#each sections as section (section.id)}
-		<section class="menu-section" aria-labelledby="{menuId}-{section.id}">
+		<section class="menu-section" data-group={section.id} aria-labelledby="{menuId}-{section.id}">
 			<h2 id="{menuId}-{section.id}">{section.label}</h2>
 			<ul>
 				{#each section.links as link (link.href)}

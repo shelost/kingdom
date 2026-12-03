@@ -6,6 +6,7 @@
 import { browser } from '$app/environment';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { resolve } from '$app/paths';
+import { inNativeApp } from '$lib/nativeApp';
 import { rememberReadingScroll } from '$lib/readingState.svelte';
 import type { GalleryDeleteItem, GalleryDeleteResponse } from '$lib/galleryDelete';
 
@@ -24,7 +25,9 @@ export const editUi = $state({
 	previewById: {} as Record<string, string>
 });
 
+/** Never on inside the iOS app: edit mode is the author's dev tool. */
 export function editQueryOn(url: URL): boolean {
+	if (inNativeApp()) return false;
 	return url.searchParams.get(EDIT_QUERY) === 'true';
 }
 
