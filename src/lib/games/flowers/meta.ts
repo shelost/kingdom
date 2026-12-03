@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'local_florist',
 	tint: '#c2567a',
-	status: 'soon',
+	status: 'ready',
 	order: 80,
 	realm: 'flower',
 	controls: [

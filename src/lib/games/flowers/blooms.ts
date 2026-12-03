@@ -25,7 +25,8 @@ export const LOOK: Record<Kind, { shape: Shape; petal: string; heart: string; st
 	flesh: { shape: 'globe', petal: FLOWER.flesh.color, heart: '#e9b93c', stem: '#5d9446', stemH: 0.44, head: 0.42 },
 	blood: { shape: 'cup', petal: FLOWER.blood.color, heart: '#e9b93c', stem: '#5d9446', stemH: 0.46, head: 0.42 },
 	breath: { shape: 'puff', petal: FLOWER.breath.color, heart: '#e9b93c', stem: '#5d9446', stemH: 0.5, head: 0.4 },
-	soul: { shape: 'bell', petal: FLOWER.soul.color, heart: '#f7fbff', stem: '#5d9446', stemH: 0.62, head: 0.46 },
+	// the wiki's pale grey-blue washes to white in the field's sun: shaded a third toward smoke so it reads as written
+	soul: { shape: 'bell', petal: `#${new THREE.Color(FLOWER.soul.color).lerp(new THREE.Color('#7f97b4'), 0.35).getHexString()}`, heart: '#f7fbff', stem: '#5d9446', stemH: 0.62, head: 0.46 },
 	ruin: { shape: 'thorn', petal: '#e23a78', heart: '#4a1028', stem: '#1a1014', stemH: 0.56, head: 0.46 },
 	kind: { shape: 'lotus', petal: '#ff7a1a', heart: '#ffe08a', stem: '#1a1a1a', stemH: 0.5, head: 0.5 }
 };

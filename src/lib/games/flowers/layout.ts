@@ -27,7 +27,8 @@ export const RUIN = { x: 0, z: -9.4, w: 3.4, d: 1.5 };
 export const KIND = { x: 0, z: -7.55 };
 /** The island's walkable edge, in metres from the field's centre. */
 export const SHORE = 21.5;
-export const START = { x: 6.6, z: 2.2 };
+/** He starts at the foot of the field, facing the beds; Bari's gate is off to his right. */
+export const START = { x: 0.9, z: 6 };
 
 export const SPRING_ID = 100;
 export const GATE_ID = 101;
@@ -121,5 +122,5 @@ export const PLACES: { id: string; at: P; yaw: number; en: string; ko: string }[
 	{ id: 'beds', at: { x: 0, z: 5.6 }, yaw: 0, en: 'The beds', ko: '꽃밭 이랑' },
 	{ id: 'spring', at: { x: SPRING.x + SPRING.r + 0.75, z: SPRING.z }, yaw: Math.PI / 2, en: 'The spring', ko: '샘' },
 	{ id: 'gate', at: { x: BARI.x - 1.3, z: BARI.z }, yaw: -Math.PI / 2, en: 'The gate', ko: '꽃밭 문' },
-	{ id: 'ruin', at: { x: 1.4, z: KIND.z + 0.4 }, yaw: 0, en: 'The last row', ko: '끝 이랑' }
+	{ id: 'ruin', at: { x: 1.5, z: RUIN.z + RUIN.d / 2 + 0.75 }, yaw: 0, en: 'The last row', ko: '끝 이랑' }
 ];

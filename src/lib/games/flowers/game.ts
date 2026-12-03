@@ -52,7 +52,7 @@ export function start(ctx: GameContext): GameHandle {
 
 	/* ---------------------------------------------------------------- Hallakgungi */
 	const me: P = { x: START.x, z: START.z };
-	const face: P = { x: -1, z: 0 };
+	const face: P = { x: 0, z: -1 };
 	const hero = makeActor('hallakgungi');
 	scene.add(hero.root);
 	hero.root.position.set(me.x, 0, me.z);
@@ -130,8 +130,11 @@ export function start(ctx: GameContext): GameHandle {
 	const dryFor = new Float32Array(BEDS.length);
 
 	/* ---------------------------------------------------------------- the camera */
-	const tall = () => ctx.view().aspect < 1;
-	const orbit = makeOrbit(camera, { yaw: 0.18, pitch: 0.66, dist: tall() ? 17 : 12, min: 2.6, max: 46, lift: 0.7, lag: 0.12, low: 0.1, high: 1.45, floor: () => 0 });
+	/** Three framings by the screen's shape: a phone upright, a desktop, a phone on its side. */
+	const FRAME = { tall: { dist: 17, pitch: 0.86, lead: 1.6, near: 13 }, wide: { dist: 12, pitch: 0.66, lead: 1, near: 9 }, short: { dist: 9, pitch: 0.6, lead: 1.1, near: 7.5 } };
+	const shape = (a = ctx.view().aspect): keyof typeof FRAME => (a < 1 ? 'tall' : a > 1.9 ? 'short' : 'wide');
+	let framed = shape();
+	const orbit = makeOrbit(camera, { yaw: 0, pitch: FRAME[framed].pitch, dist: FRAME[framed].dist, min: 2.6, max: 46, lift: 0.7, lag: 0.12, low: 0.1, high: 1.45, floor: () => 0 });
 	const focus = new THREE.Vector3(me.x, 0, me.z);
 
 	/* ---------------------------------------------------------------- marks over the beds, and one over Bari */
@@ -262,7 +265,6 @@ export function start(ctx: GameContext): GameHandle {
 	function giveFlowers() {
 		const took = give(f);
 		if (took.length) {
-			for (const s of took) held[FIVE.indexOf(s)].visible = true;
 			bari.play('place', { speed: 0.9 });
 			fx.motes(new THREE.Vector3(BARI_AT.x, 1.3, BARI_AT.z), 14, LOOK[took[took.length - 1]].petal);
 			sound.play('bell', 0.5);
@@ -354,7 +356,7 @@ export function start(ctx: GameContext): GameHandle {
 		hero.root.position.set(me.x, place.floor(me.x, me.z), me.z);
 		hero.root.rotation.y = Math.atan2(face.x, face.z);
 		focus.set(me.x, 0, me.z);
-		orbit.jump(focus, p.yaw, 0.62, tall() ? 13 : 9);
+		orbit.jump(focus, p.yaw, 0.62, FRAME[framed].near);
 	};
 
 	/* ---------------------------------------------------------------- picking: what a tap on the scene meant */
@@ -459,10 +461,25 @@ export function start(ctx: GameContext): GameHandle {
 
 	/* ---------------------------------------------------------------- one frame */
 	const dir = new THREE.Vector3();
+	const ahead = new THREE.Vector3();
 	const tmp: P = { x: 0, z: 0 };
 
+	let opened = false;
 	const handle: GameHandle = {
+		resize(w, h) {
+			// turned on its side or stood up: the same field wants a nearer or a farther camera
+			const now = shape(w / Math.max(1, h));
+			if (now === framed) return;
+			orbit.dist = Math.max(orbit.min, Math.min(orbit.max, (orbit.dist * FRAME[now].dist) / FRAME[framed].dist));
+			orbit.pitch = FRAME[now].pitch;
+			framed = now;
+		},
 		update(dt, t) {
+			// Hallakgungi's whistle, once, when play begins (not under the title card)
+			if (!opened && dt > 0) {
+				opened = true;
+				sound.music('sara');
+			}
 			if (phase === 'play') time += dt;
 			tick(f, dt, ev);
 			for (const i of ev.bloomed) {
@@ -561,7 +578,8 @@ export function start(ctx: GameContext): GameHandle {
 			hero.update(dt, { speed: speedNow });
 			cur = phase === 'play' ? front(me.x, me.z, face.x, face.z) : NONE;
 
-			// what is in the basket shows in it
+			// what she has been given is in her hand; what is in the basket shows in it
+			held.forEach((m, k) => (m.visible = k < f.given));
 			inBasket.forEach((m, k) => {
 				const s = f.basket[k];
 				m.visible = !!s;
@@ -602,13 +620,16 @@ export function start(ctx: GameContext): GameHandle {
 					phase = 'over';
 					const best = ctx.save.get<number>('best', 0);
 					if (!best || time < best) ctx.save.set('best', time);
-					const shown = best ? Math.min(best, time) : null;
-					ctx.end({ won: null, title: WORDS.endTitle, text: WORDS.endText, score: WORDS.tally(clock(time), f.wasted, shown !== null && shown !== time ? clock(shown) : null) });
+					// the best is shown only when an earlier day was quicker, as the clock reads it
+					const shown = best ? clock(Math.min(best, time)) : null;
+					ctx.end({ won: null, title: WORDS.endTitle, text: WORDS.endText, score: WORDS.tally(clock(time), f.wasted, shown !== clock(time) ? shown : null) });
 				}
 			}
 
-			/* ---- the camera */
-			focus.set(me.x, 0, me.z);
+			/* ---- the camera: a little ahead of him, more so on a tall screen, so the rows before him fill it */
+			orbit.forward(ahead);
+			const lead = FRAME[framed].lead * Math.min(1, orbit.now / 10);
+			focus.set(me.x + ahead.x * lead, 0, me.z + ahead.z * lead);
 			orbit.update(dt, focus, input);
 			fx.shake(camera);
 			light.follow(focus);
@@ -634,6 +655,8 @@ export function start(ctx: GameContext): GameHandle {
 			given: f.given,
 			wasted: f.wasted,
 			gathered: f.gathered,
+			/** For a check: the live field, to set a bed's state by hand (`field.beds[4].stage = 'bloom'`). */
+			field: f,
 			goal,
 			busy: !!busy,
 			auto,
@@ -665,7 +688,6 @@ export function start(ctx: GameContext): GameHandle {
 	// the opening: Bari's request, the seed she needs first, the camera in place before the title card lifts
 	pickSeed();
 	say(BARI.open, 7);
-	sound.music('sara');
 	orbit.update(0, focus, null);
 	refreshHud();
 	return handle;

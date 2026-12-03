@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { done, fill, give, newEvents, newField, tick, work } from './beds';
-import { BARI, BEDS, GATE_ID, NONE, RUIN, RUIN_ID, SHORE, SPRING, SPRING_ID, START, front, settle, targetAt } from './layout';
+import { BARI, BEDS, GATE_ID, NONE, PLACES, RUIN, RUIN_ID, SHORE, SPRING, SPRING_ID, START, front, settle, targetAt } from './layout';
 import { WORK, plan, walkTo } from './pilot';
 
 /** Play a whole day with the pilot and no picture: walk, work, give. */
 function day(seed: number) {
 	const f = newField(9, seed);
 	const pos = { ...START };
-	const face = { x: -1, z: 0 };
+	const face = { x: 0, z: -1 };
 	const ev = newEvents();
 	const dt = 1 / 30;
 	let t = 0;
@@ -70,6 +70,11 @@ describe('the field', () => {
 		expect(Math.hypot(q.x, q.z)).toBeLessThanOrEqual(SHORE + 1e-9);
 		const r = settle({ x: RUIN.x, z: RUIN.z });
 		expect(Math.abs(r.z - RUIN.z) > RUIN.d / 2 || Math.abs(r.x - RUIN.x) > RUIN.w / 2).toBe(true);
+	});
+
+	it('stands every named place where Work reaches what is there', () => {
+		const want: Record<string, number> = { beds: 7, spring: SPRING_ID, gate: GATE_ID, ruin: RUIN_ID };
+		for (const p of PLACES) expect(front(p.at.x, p.at.z, -Math.sin(p.yaw), -Math.cos(p.yaw))).toBe(want[p.id]);
 	});
 
 	it('walks round the spring to a bed behind it', () => {

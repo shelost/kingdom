@@ -143,9 +143,9 @@ export function buildPlace(seed = 7): Place {
 
 	// the meadow round the field: every bloom of the field's list, small and wild
 	const meadowColors = [...FLOWER_DEFS.map((f) => f.color), '#ffffff', '#f7d6e4', '#fff1b8'];
-	const nMeadow = 340;
+	const nMeadow = 560;
 	const mStalks = new THREE.InstancedMesh(stalkGeo, stalkMat, nMeadow);
-	const mHeadGeo = new THREE.SphereGeometry(0.06, 7, 5).scale(1, 0.75, 1);
+	const mHeadGeo = new THREE.SphereGeometry(0.075, 7, 5).scale(1, 0.75, 1);
 	const mHeads = new THREE.InstancedMesh(mHeadGeo, plainMat, nMeadow);
 	for (let i = 0, n = 0; n < nMeadow && i < 4000; i++) {
 		const a = rand() * Math.PI * 2;
@@ -157,7 +157,7 @@ export function buildPlace(seed = 7): Place {
 		if (Math.abs(z - SPRING.z) < 1.4 && x < -6) continue;
 		if (Math.abs(x) < 1.2 && z < -6) continue;
 		if (Math.hypot(x - SPRING.x, z - SPRING.z) < 2.2) continue;
-		const h = 0.18 + rand() * 0.24;
+		const h = 0.22 + rand() * 0.3;
 		m4.compose(v.set(x, 0, z), q.setFromEuler(e.set((rand() - 0.5) * 0.3, rand() * 6, (rand() - 0.5) * 0.3)), s3.set(1, h, 1));
 		mStalks.setMatrixAt(n, m4);
 		mStalks.setColorAt(n, col.set('#5d9446'));
