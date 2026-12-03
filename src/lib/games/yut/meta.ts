@@ -26,7 +26,7 @@ const meta: GameMeta = {
 		{ keys: 'Space', touch: { en: 'Throw', ko: '던지기' }, en: 'throw the sticks (or tap the sticks themselves)', ko: '윷을 던집니다 (윷가락을 눌러도 됩니다)' },
 		{ keys: 'Click', touch: { en: 'Tap', ko: '누르기' }, en: 'pick one of your pieces, then a lit station', ko: '내 말을 고른 뒤 빛나는 밭을 고릅니다' },
 		{ keys: 'Do · Gae · Geol…', touch: { en: 'Do · Gae · Geol…', ko: '도 · 개 · 걸…' }, en: 'with more than one throw in hand, choose which to spend', ko: '던진 것이 여럿이면 어느 것을 쓸지 고릅니다' },
-		{ keys: 'B', touch: { en: 'Board', ko: '판 보기' }, en: 'look straight down at the board, and back to your seat', ko: '판을 위에서 내려다보고, 다시 자리로 돌아옵니다' },
+		{ keys: 'B', touch: { en: 'Board', ko: '판 보기' }, en: 'look straight down at the board, and back again', ko: '판을 위에서 내려다보고, 다시 돌아옵니다' },
 		{ keys: 'Drag · Wheel', touch: { en: 'Drag · pinch', ko: '끌기 · 오므리기' }, en: 'circle the mat, come close or stand back', ko: '멍석을 돌아보고, 다가서거나 물러섭니다' }
 	],
 	// every finger on the scene is a tap or a look: the buttons are the HUD's own row, clear of the board

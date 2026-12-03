@@ -4,7 +4,7 @@ import { makeOrbit } from '../core/camera';
 import { daylight, painted, rng } from '../world/kit';
 import { makeFx } from '../world/fx';
 import { makeActor, type Actor } from '../cast/actor';
-import { STANCES, type Pose } from '../cast/moves';
+import { STANCES, type Clip, type Pose } from '../cast/moves';
 import type { Label } from '../core/labels';
 import { makeTable, type Mark } from './board';
 import { BUNDLE_SPOT, HOME_SPOT, MAT, PIECE, RING, SEAT, WAIT_SPOT, bundleXZ, makeCounters, makeMat, spots, stationXZ, traySlot, trayXZ, type Counter } from './mat';
@@ -38,6 +38,29 @@ const MINE = '#2a6fdb';
 
 const SIT_WATCH: Pose = { ...STANCES.sit, headX: 0.3, pitch: 0.1 };
 const SIT_UP: Pose = { ...STANCES.sit, headX: 0.04, pitch: 0.04 };
+
+/**
+ * How each takes a win without leaving the mat (the kit's `cheer` is for one who stands: it lifts the
+ * hips to standing height). Soryu throws both arms up and keeps at it; Gesomun raises one fist, once.
+ */
+const SIT_CHEER: Clip = {
+	dur: 1.6,
+	loop: true,
+	keys: [
+		[0, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, headX: -0.2, pitch: -0.04 }],
+		[0.5, { wx: -2.6, wz: 0.55, we: 0.45, ox: -2.6, oz: 0.55, oe: 0.45, headX: -0.26, pitch: -0.09 }],
+		[1, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, headX: -0.2, pitch: -0.04 }]
+	]
+};
+const SIT_FIST: Clip = {
+	dur: 0.9,
+	hold: true,
+	keys: [
+		[0, { wx: -0.6, wz: 0.15, we: 1.2, headX: 0.04, pitch: 0.04 }],
+		[0.55, { wx: -2.35, wz: 0.3, we: 1.15, headX: -0.14, pitch: -0.03 }],
+		[1, { wx: -2.2, wz: 0.28, we: 1.3, headX: -0.1, pitch: -0.02 }]
+	]
+};
 
 const HOP = PIECE.h + 0.001;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -284,7 +307,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		let title: Text;
 		let sub: Text;
 		if (stage === 'over') {
-			title = L('The game is done', '판이 끝났습니다');
+			// short, like every title here: a long one pushes the shell's buttons onto the bars on a phone
+			title = L('Game over', '판이 끝났습니다');
 			sub = L('', '');
 		} else {
 			title = mine ? L('Your turn', '내 차례') : L(`${SHORT[side].en}’s turn`, `${SHORT[side].ko} 차례`);
@@ -292,6 +316,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			else if (!human) sub = L('He moves', '말을 옮깁니다');
 			else if (busy) sub = L('The piece is on its way', '말이 갑니다');
 			else if (sel == null) sub = L('Pick one of your pieces', '옮길 말을 고르세요');
+			else if (dests.size === 1 && dests.has(HOME_SPOT[side])) sub = L('Bring it home: pick the lit tray', '말을 냅니다. 빛나는 자리를 고르세요');
 			else sub = L('Pick a lit station', '빛나는 밭을 고르세요');
 		}
 		const actions: HudAction[] = [];
@@ -302,7 +327,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			// what is banked, in the order it fell: a tap chooses which to spend
 			state.bank.forEach((s, i) => actions.push({ id: 'spend', arg: i, label: throwLabel(s), on: canSpend && (want === s || distinct === 1) }));
 		}
-		actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
+		if (stage === 'play') actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
 		hud.set({
 			title,
 			sub,
@@ -322,13 +347,31 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	let sayLabel: Label | null = null;
 	let sayT = 0;
+	/**
+	 * Hang the words over his head as the camera now stands. They are a paper slip some 240 pixels
+	 * wide, so near an edge of the screen the slip slides inward and none of it is cut off.
+	 * False when he is behind the camera.
+	 */
+	const placeSay = () => {
+		const { w, h } = ctx.view();
+		v.set(0, SURFACE + 1.2, -SEAT).project(camera);
+		if (v.z >= 1) return false;
+		const half = Math.min(132, w / 2 - 6);
+		const x = Math.max(half, Math.min(w - half, ((v.x + 1) / 2) * w));
+		// with his head up under the HUD or off the top, the slip hangs just below the HUD and over him
+		const y = Math.max(safeTop() + 84, Math.min(h - safeFoot() - 8, ((1 - v.y) / 2) * h));
+		v.x = (x / w) * 2 - 1;
+		v.y = 1 - (2 * y) / h;
+		sayAt.position.copy(v.unproject(camera));
+		return true;
+	};
 	const hush = () => {
 		sayLabel?.remove();
 		sayLabel = null;
 		sayT = 0;
 		soryu.stance(SIT_WATCH);
 	};
-	const say = (key: LineKey, force = false) => {
+	const say = (key: LineKey, force = false, seconds = 4.2) => {
 		if (mode !== 'solo') return null;
 		// few lines: never two close together unless the moment is the end of the game
 		if (!force && clock - lastLine < 9) return null;
@@ -338,18 +381,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		hush();
 		const text = ctx.t(line.en, line.ko);
 		// over his head when he is in the picture; as a line under the title when he is not
-		const { w, h } = ctx.view();
-		v.set(0, SURFACE + 1.2, -SEAT).project(camera);
-		const x = ((v.x + 1) / 2) * w;
-		const y = ((1 - v.y) / 2) * h;
-		if (v.z < 1 && x > 0 && x < w && y - 84 > safeTop() && y < h * 0.7) {
-			// the words are a paper slip some 240 pixels wide: slide it in from the edge so none of it is cut off
-			const half = Math.min(132, w / 2 - 6);
-			v.x = (Math.max(half, Math.min(w - half, x)) / w) * 2 - 1;
-			sayAt.position.copy(v.unproject(camera));
-			sayLabel = ctx.labels.add(sayAt, text, { kind: 'say' });
-		} else hud.toast(L(`${SHORT[1].en}: ${line.en}`, `${SHORT[1].ko}: ${line.ko}`), 4200);
-		sayT = 4.2;
+		if (placeSay()) sayLabel = ctx.labels.add(sayAt, text, { kind: 'say' });
+		else hud.toast(L(`${SHORT[1].en}: ${line.en}`, `${SHORT[1].ko}: ${line.ko}`), seconds * 1000);
+		sayT = seconds;
 		soryu.stance(SIT_UP);
 		return line;
 	};
@@ -372,6 +406,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const safeFoot = () => (ctx.view().h < 480 ? 62 : 74);
 	/** A screen wider than it is tall looks at the mat from its open side; a tall one from the seat. */
 	const wide = () => ctx.view().aspect >= 1.15;
+	/** A phone on its side: too little height to show the board and both heads at a size a thumb can use. */
+	const short = () => ctx.view().h < 480;
 
 	type Shot = { yaw: number; pitch: number; dist: number; at: THREE.Vector3 };
 
@@ -439,7 +475,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	 * Where the camera stands for a view.
 	 * `mat`: the two at the mat. On a wide screen from the open east side, Gesomun at the left and
 	 * Soryu at the right, since from behind either of them a head hides the board. On a tall screen
-	 * from over the head of whoever is to play, steeply, so the board fills the width.
+	 * from over the head of whoever is to play, steeply, so the board fills the width. On a wide
+	 * screen with no height (a phone on its side) the same east side, nearer and steeper.
 	 * `board`: straight down, turned the same way.
 	 */
 	const shotFor = (kind: ViewKind, side: Side): Shot => {
@@ -460,6 +497,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			}
 		}
 		if (kind === 'board') return fit(yaw, 1.5, n);
+		// on a phone held sideways the board takes all the height there is, and the two are seen from the chin down
+		if (wide() && short()) return fit(yaw, 0.78, n);
 		if (wide()) {
 			// both heads, their backs, and room over Soryu's head for what he says
 			for (const o of [1, -1]) {
@@ -701,22 +740,30 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		});
 	};
 
+	/**
+	 * Stand back for the last look: the two of them, the mat, the house behind. The result card takes
+	 * the middle of the screen, so they sit in the lower third and the house rises behind it.
+	 */
+	const lastLook = (): Shot => ({ yaw: wide() ? 1.0 : 0.46, pitch: 0.2, dist: wide() ? 7.4 : 10.5, at: new THREE.Vector3(0, SURFACE + (wide() ? 2.5 : 2.9), -0.6) });
+
 	const finish = () => {
 		stage = 'over';
 		const winner = state.winner ?? 0;
 		refresh();
 		seats[winner].stance(SIT_UP);
-		seats[winner].play('cheer');
+		seats[winner].play(winner === 0 ? SIT_FIST : SIT_CHEER);
 		seats[other(winner)].stance(SIT_UP);
 		v.set(0, SURFACE + 0.9, winner === 0 ? SEAT : -SEAT);
 		fx.petals(v, 36, winner === 0 ? '#f6b6c8' : '#ffe2a8');
-		// stand back for the last look: the two of them, the mat, the house behind
-		// (the result card takes the middle of the screen, so they sit in the lower third and the house rises behind)
-		glide({ yaw: wide() ? 1.0 : 0.46, pitch: 0.2, dist: wide() ? 7.4 : 10.5, at: new THREE.Vector3(0, SURFACE + (wide() ? 2.5 : 1.6), -0.6) }, 2.2);
-		const line = say(winner === 1 ? 'heWins' : 'youWin', true);
+		glide(lastLook(), 2.2);
+		// his last words hang until the card comes up and carries them
+		const line = say(winner === 1 ? 'heWins' : 'youWin', true, 2.3);
 		const s0 = state.stats[0];
 		const s1 = state.stats[1];
 		after(2.4, () => {
+			// the card carries his last words now
+			sayLabel?.remove();
+			sayLabel = null;
 			ctx.end({
 				won: mode === 'solo' ? winner === 0 : null,
 				title: mode === 'solo' ? (winner === 0 ? L('All four home', '네 말이 모두 났습니다') : L('Soryu has the game', '소류가 이겼습니다')) : L(`${NAMES[winner].en} has the game`, `${NAMES[winner].ko}의 승리`),
@@ -758,8 +805,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const askMode = () => {
 		hud.set({
-			title: L('The Yeon house, Pyongyang', '평양 연씨 집'),
-			sub: L('The first month', '정월'),
+			title: L('The Yeon house', '연씨 집'),
+			sub: L('Pyongyang, the first month', '평양, 정월'),
 			bars: [],
 			actions: [],
 			menu: {
@@ -817,6 +864,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	return {
 		act(id, arg) {
 			if (id === 'mode') {
+				if (stage !== 'menu') return;
 				sound.play('select');
 				begin(arg === 'two' ? 'two' : 'solo');
 			} else if (id === 'throw') throwNow();
@@ -828,6 +876,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				sound.play('tick', 0.7);
 				refresh();
 			} else if (id === 'view') {
+				if (stage !== 'play') return;
 				view.kind = view.kind === 'board' ? 'mat' : 'board';
 				sound.play('tick', 0.6);
 				frame();
@@ -835,7 +884,13 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			}
 		},
 		resize() {
-			if (stage !== 'menu') frame(true);
+			if (stage === 'play') frame(true);
+			else if (stage === 'over') {
+				const to = lastLook();
+				shotFrom = shotTo = null;
+				focus.copy(to.at);
+				orbit.jump(focus, to.yaw, to.pitch, to.dist);
+			}
 		},
 		update(dt, t) {
 			const g = dt * rate;
@@ -850,6 +905,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				sayT -= g;
 				if (sayT <= 0 && stage !== 'over') hush();
 			}
+			if (sayLabel) placeSay();
 			me.update(g, {});
 			soryu.update(g, { talk: sayT > 0 });
 
@@ -873,10 +929,11 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				// before the game: stand off to one side and drift, so the yard and the two at the mat are seen
 				menuT += dt;
 				const tall = ctx.view().aspect < 1;
-				focus.set(0, SURFACE + (tall ? -0.5 : 0.35), 0);
+				// the chooser is docked at the foot: look low, so the mat sits above it
+				focus.set(0, SURFACE + (tall ? -0.5 : short() ? -0.75 : 0.35), 0);
 				orbit.yaw = 0.55 + Math.sin(menuT * 0.2) * 0.22;
 				orbit.pitch = tall ? 0.34 : 0.3;
-				orbit.dist = tall ? 9 : 6.2;
+				orbit.dist = tall ? 9 : short() ? 5 : 6.2;
 				orbit.update(dt, focus, null);
 			} else if (shotTo && shotFrom) {
 				shotT += dt;
@@ -908,6 +965,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			want,
 			lit: [...table.lit],
 			pickable: [...pickable],
+			units: [...unitSpots.keys()],
+			dests: [...dests.keys()],
 			sticks: sticks.faces,
 			view: { ...view, yaw: orbit.yaw, pitch: orbit.pitch, dist: orbit.dist },
 			timers: timers.length,
@@ -919,7 +978,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				return { x: ((world.x + 1) / 2) * w, y: ((1 - world.y) / 2) * h };
 			},
 			/** For a check: tap a place as a finger would. */
-			tap: (id: number) => onTap(pickable.has(id) ? id : null)
+			tap: (id: number) => onTap(pickable.has(id) ? id : null),
+			/** For a check: the move Soryu would make in the place of whoever is to move. */
+			hint: () => (state.phase === 'move' ? choose(state) : null)
 		}),
 		dispose() {
 			timers = [];
