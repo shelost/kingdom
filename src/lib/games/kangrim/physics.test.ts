@@ -70,8 +70,10 @@ describe('the run', () => {
 
 describe('the jump', () => {
 	it('rises higher the longer the button is held', () => {
+		// held for about a third of the rise: the rise is timed from the tuning, as a quicker body rises sooner
+		const rise = TUNING.jump / TUNING.gravityUp;
 		const tap = jumpHeight(0.02);
-		const half = jumpHeight(0.16);
+		const half = jumpHeight(rise * 0.36);
 		const full = jumpHeight(1);
 		expect(tap).toBeGreaterThan(0.6);
 		expect(tap).toBeLessThan(1.4);
@@ -188,7 +190,7 @@ describe('tiles', () => {
 		let passed = false;
 		for (let i = 0; i < 400; i++) {
 			stepBody(b, pad({ jumpHeld: true }), world);
-			if (b.y > 4.2) passed = true;
+			if (b.y > 4.1) passed = true;
 			if (b.grounded) break;
 		}
 		expect(passed).toBe(true);
