@@ -129,6 +129,31 @@ describe('the rules of the road', () => {
 		for (let i = 0; i < 4000 && s.phase !== 'lost'; i++) stepSim(s, press({ x: 1 }));
 		expect(s.phase).toBe('lost');
 		expect(s.hearts).toBe(0);
+		// the water has him: nothing is left falling under the level
+		expect(s.sunk).toBe(true);
+		const y = s.body.y;
+		steps(s, 400);
+		expect(s.body.y).toBe(y);
+	});
+
+	it('a ghost keeps two tiles back from a drop, and drifts four tiles where there is room', () => {
+		const l = parseLevel(yard(['S   g                E', '#######~~#############']));
+		expect(l.ghosts[0].max).toBeCloseTo(4.5);
+		const wide = parseLevel(yard(['S         g                E', '############################']));
+		expect(wide.ghosts[0].min).toBeCloseTo(6.5);
+		expect(wide.ghosts[0].max).toBeCloseTo(14.5);
+	});
+
+	it('a gift reaches from the shut gate itself, not only from beside its keeper', () => {
+		const rows = ['       B    ', '       B    ', '       B    ', '       B    ', 'S G    B   E', '############'];
+		const s = makeSim(parseLevel(yard(rows, ['door'])));
+		steps(s, 600, press({ x: 1 }));
+		// he stands against the gate, four tiles past the keeper
+		expect(s.body.x).toBeGreaterThan(6);
+		expect(s.body.x).toBeLessThan(7);
+		expect(s.nearKeeper).toBe(0);
+		stepSim(s, press({ give: true }));
+		expect(s.cakes).toBe(CAKES - 1);
 	});
 
 	it('a fed guardian opens its barrier; an unfed one does not', () => {

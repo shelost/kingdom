@@ -99,6 +99,8 @@ export const LIFT_WIDTH = 3;
 /** How far the deck of a raft or a lift stands above the row it rests in, and how far the water lies below its brim. */
 export const RAFT_RISE = 0.12;
 export const WATER_DIP = 0.2;
+/** How high over the ground a road ghost hangs. */
+export const GHOST_FLOAT = 0.95;
 
 export function isWet(l: Level, cx: number, cy: number): boolean {
 	return cx >= 0 && cx < l.w && cy >= 0 && cy < l.h && l.wet[cy * l.w + cx] === 1;
@@ -195,13 +197,18 @@ export function parseLevel(file: LevelFile): Level {
 					break;
 				}
 				case 'g': {
-					// it drifts over the ground it was set above, as far as four tiles either way and never through a wall
-					const over = (c: number) => tileAt(grid, c, cy) === EMPTY && rest(c, cy) >= cy - 3 && !isWetCell(c, rest(c, cy) - 1);
+					// it drifts over the ground it was set above, as far as four tiles either way and never through a wall.
+					// It keeps two tiles back from any drop or wall: a man who lands on its ground has a breath before it reaches him.
+					const over = (c: number) => {
+						const floor = rest(c, cy);
+						return tileAt(grid, c, cy) === EMPTY && floor > 0 && floor >= cy - 3 && !isWetCell(c, floor);
+					};
+					const roomy = (c: number, d: number) => over(c) && over(c + d) && over(c + 2 * d);
 					let min = cx;
 					let max = cx;
-					while (cx - min < 4 && over(min - 1)) min--;
-					while (max - cx < 4 && over(max + 1)) max++;
-					level.ghosts.push({ x, y: cy + 0.35, min: min + 0.5, max: max + 0.5 });
+					while (cx - min < 4 && roomy(min - 1, -1)) min--;
+					while (max - cx < 4 && roomy(max + 1, 1)) max++;
+					level.ghosts.push({ x, y: cy + GHOST_FLOAT, min: min + 0.5, max: max + 0.5 });
 					break;
 				}
 				case 'r': {

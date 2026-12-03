@@ -1,8 +1,6 @@
 import * as THREE from 'three';
-import { at, hall } from '$lib/stage/build/kit';
 import type { GameContext } from '../core/types';
 import { daylight, disposeTree, painted, rng, speckle, type Daylight } from '../world/kit';
-import { stageProp, type StageProp } from '../world/props';
 import { EMPTY, PLANK, SOLID, tileAt } from './physics';
 import { WATER_DIP, type Level } from './level';
 import { backdropLayer, buildHinterland, buildTiles, columnTop, type Hinterland } from './sideon';
@@ -57,7 +55,7 @@ const SKINS: Record<string, Skin> = {
 };
 
 const LANDS: Record<string, Land> = {
-	village: { base: 6.5, roll: 1.8, hold: 0.44, pines: 0.16, rocks: 0, houses: 7, tones: ['#93a85a', '#c4b468', '#6f8f4a'] },
+	village: { base: 6.5, roll: 1.8, hold: 0.44, pines: 0.07, rocks: 0, houses: 7, tones: ['#93a85a', '#c4b468', '#6f8f4a'] },
 	terraces: { base: 17, roll: 2.4, hold: 0.34, pines: 0.12, rocks: 0.02, houses: 1, tones: ['#7fb04f', '#a3c86c', '#5f9a57'] },
 	river: { base: 6, roll: 2, hold: 0.12, pines: 0.3, rocks: 0.05, houses: 0, tones: ['#7c9a52', '#a7a26a', '#5d8448'] },
 	pass: { base: 38, roll: 7, hold: 0, pines: 0.5, rocks: 0.3, houses: 0, tones: ['#8f8b7c', '#6f7a5a', '#4f6a46'] },
@@ -469,8 +467,8 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 			g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
 			const body = painted(64, (c, s) => {
 				const grad = c.createLinearGradient(0, 0, 0, s);
-				grad.addColorStop(0, '#9fd0d8');
-				grad.addColorStop(0.035, '#4f93a8');
+				grad.addColorStop(0, '#a9d6dd');
+				grad.addColorStop(0.012, '#4f93a8');
 				grad.addColorStop(0.3, '#2f6f86');
 				grad.addColorStop(1, '#173f52');
 				c.fillStyle = grad;
@@ -495,17 +493,19 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 	const canopy = join([clump(0.45, 4.5, 0.1, 1.55), clump(-0.75, 3.6, 0, 1.1), clump(1.0, 3.35, -0.2, 0.95)]);
 	canopy.computeVertexNormals();
 	const places: { x: number; y: number; z: number; s: number; r: number }[] = [];
+	const homes0 = level.props.filter((p) => p.kind === 'house').map((p) => ({ x: p.x, z: -(BACK + 6) }));
 	const rocks: { x: number; y: number; z: number; s: number; r: number }[] = [];
 	for (const p of level.props) if (p.kind === 'pine') places.push({ x: p.x + (rand() - 0.5) * 0.4, y: p.y, z: -2.5 - rand() * 1.9, s: 0.9 + rand() * 0.45, r: rand() * 6 });
 	const area = (w + BEYOND * 2) * (FAR - BACK);
 	const tries = Math.round((area / 100) * (low ? 3 : 6));
 	for (let i = 0; i < tries; i++) {
 		const x = -BEYOND + rand() * (w + BEYOND * 2);
-		const z = -(BACK + 1.5 + rand() * rand() * (FAR - BACK - 3));
+		const z = -(BACK + 2.5 + Math.pow(rand(), 1.4) * (FAR - BACK - 4));
 		const l = landOf(x);
 		const y = land.height(x, z);
 		if (waterY != null && y < waterY + 0.5) continue;
 		const pick = rand();
+		if (homes0.some((o) => Math.hypot(o.x - x, o.z - z) < 6)) continue;
 		if (pick < l.pines) places.push({ x, y, z, s: 0.8 + rand() * 0.9, r: rand() * 6 });
 		else if (pick > 1 - l.rocks) rocks.push({ x, y, z, s: 0.5 + rand() * 1.6, r: rand() * 6 });
 	}
@@ -528,38 +528,102 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 		root.add(m);
 		return m;
 	};
-	many(trunk, new THREE.MeshStandardMaterial({ color: '#7a4a36', roughness: 0.9 }), places);
-	many(canopy, new THREE.MeshStandardMaterial({ color: '#2f5a3a', roughness: 0.95, flatShading: true }), places);
+	many(trunk, new THREE.MeshStandardMaterial({ color: '#8a5640', roughness: 0.9 }), places);
+	many(canopy, new THREE.MeshStandardMaterial({ color: '#3f7448', roughness: 0.95, flatShading: true, emissive: '#16301d', emissiveIntensity: 0.6 }), places);
 	many(new THREE.IcosahedronGeometry(0.7, 0), new THREE.MeshStandardMaterial({ color: '#8d897e', roughness: 0.95, flatShading: true }), rocks, true);
 
-	/* ---- thatched houses, built by the stage's own hands */
-	const homes: { x: number; z: number; rot: number; s: number }[] = [];
-	for (const p of level.props) if (p.kind === 'house') homes.push({ x: p.x, z: -(BACK + 5.2 + rand() * 1.4), rot: (rand() - 0.5) * 0.3, s: 1 });
-	for (const s of level.spans) {
-		const l = LANDS[lookOf(s.look)];
+	/* ---- thatched cottages: clay walls on a stone footing under a round roof of straw, each part one mesh drawn many times */
+	const homes: { x: number; y: number; z: number; s: number; r: number }[] = [];
+	for (const p of level.props) if (p.kind === 'house') homes.push({ x: p.x, y: 0, z: -(BACK + 5.4 + rand() * 1.6), r: (rand() - 0.5) * 0.3, s: 1 });
+	for (const sp of level.spans) {
+		const l = LANDS[lookOf(sp.look)];
 		for (let i = 0; i < l.houses; i++) {
-			const x = s.x0 + 4 + rand() * (s.x1 - s.x0 - 8);
-			const z = -(BACK + 16 + rand() * 30);
+			const x = sp.x0 + 4 + rand() * (sp.x1 - sp.x0 - 8);
+			const z = -(BACK + 17 + rand() * 30);
 			if (homes.some((o) => Math.hypot(o.x - x, o.z - z) < 11)) continue;
-			homes.push({ x, z, rot: (rand() - 0.5) * 1.2, s: 0.9 + rand() * 0.25 });
+			homes.push({ x, y: 0, z, r: (rand() - 0.5) * 1.3, s: 0.9 + rand() * 0.25 });
 		}
 	}
-	let town: StageProp | null = null;
+	for (const o of homes) o.y = Math.min(land.height(o.x - 3, o.z), land.height(o.x + 3, o.z), land.height(o.x, o.z - 1.5), land.height(o.x, o.z + 1.5)) - 0.08;
 	if (homes.length) {
-		town = stageProp(
-			(b) => {
-				for (const o of homes) {
-					const y = Math.min(land.height(o.x - 3, o.z), land.height(o.x + 3, o.z), land.height(o.x, o.z)) - 0.05;
-					hall(b, at(o.x, y, o.z, o.rot, o.s), { bays: [2.3, 2.6, 2.3], depth: [3.5], colH: 2.2, base: 0.4, front: 'doors', back: 'wall', sides: 'wall', roof: { kind: 'hip', tile: 'thatch', h: 1.8, over: 0.8 } });
+		const clay = new THREE.MeshStandardMaterial({
+			roughness: 0.95,
+			map: painted(256, (g, s) => {
+				g.fillStyle = '#cdb68c';
+				g.fillRect(0, 0, s, s);
+				speckle(g, s, 900, '#e2cfa6', '#a48a62', 2.4, 9);
+				// posts and a sill of dark timber, a plank door, a paper window
+				g.fillStyle = '#4f3a26';
+				for (let i = 0; i <= 3; i++) g.fillRect((i * s) / 3 - (i === 3 ? 10 : i ? 5 : 0), 0, 10, s);
+				g.fillRect(0, 0, s, 9);
+				g.fillRect(0, s - 12, s, 12);
+				g.fillStyle = '#6a4a2e';
+				g.fillRect(s * 0.4, s * 0.3, s * 0.2, s * 0.66);
+				g.strokeStyle = '#2f2114';
+				g.lineWidth = 3;
+				g.strokeRect(s * 0.4, s * 0.3, s * 0.2, s * 0.66);
+				g.beginPath();
+				g.moveTo(s * 0.5, s * 0.3);
+				g.lineTo(s * 0.5, s * 0.96);
+				g.stroke();
+				g.fillStyle = '#efe6cf';
+				g.fillRect(s * 0.74, s * 0.36, s * 0.16, s * 0.24);
+				g.lineWidth = 2;
+				g.strokeRect(s * 0.74, s * 0.36, s * 0.16, s * 0.24);
+				for (let i = 1; i < 4; i++) {
+					g.beginPath();
+					g.moveTo(s * 0.74 + (i * s * 0.16) / 4, s * 0.36);
+					g.lineTo(s * 0.74 + (i * s * 0.16) / 4, s * 0.6);
+					g.stroke();
 				}
-			},
-			{ ground: (x, z) => land.height(x, z) }
-		);
-		town.group.traverse((o) => {
-			o.castShadow = true;
-			o.receiveShadow = true;
+			})
 		});
-		root.add(town.group);
+		const straw = new THREE.MeshStandardMaterial({
+			roughness: 1,
+			side: THREE.DoubleSide,
+			map: painted(256, (g, s) => {
+				g.fillStyle = '#c9a85c';
+				g.fillRect(0, 0, s, s);
+				speckle(g, s, 700, '#e6cb86', '#93763a', 2, 21);
+				// the straw lies in courses, combed down from the ridge
+				g.lineWidth = 1;
+				for (let i = 0; i < 420; i++) {
+					g.strokeStyle = hash2(i, 3) > 0.5 ? 'rgba(120,92,40,0.35)' : 'rgba(240,220,160,0.3)';
+					const x = hash2(i, 7) * s;
+					const y = hash2(i, 11) * s;
+					g.beginPath();
+					g.moveTo(x, y);
+					g.lineTo(x + (hash2(i, 5) - 0.5) * 5, y + 10 + hash2(i, 9) * 16);
+					g.stroke();
+				}
+				g.strokeStyle = 'rgba(110,84,36,0.5)';
+				g.lineWidth = 2;
+				for (let i = 1; i < 6; i++) {
+					g.beginPath();
+					g.moveTo(0, (i * s) / 6);
+					g.lineTo(s, (i * s) / 6);
+					g.stroke();
+				}
+			})
+		});
+		const footing = new THREE.MeshStandardMaterial({ color: '#8e8a7f', roughness: 0.95 });
+		const dark = new THREE.MeshStandardMaterial({ color: '#5a4226', roughness: 0.9 });
+		const wallGeo = new THREE.BoxGeometry(6, 2, 3.5).translate(0, 1.3, 0);
+		const footGeo = new THREE.BoxGeometry(6.9, 0.9, 4.3).translate(0, -0.1, 0);
+		// a mound of thatch: half a ball drawn out along the house, with eaves that hang over the walls
+		const roofGeo = new THREE.SphereGeometry(1, 20, 9, 0, Math.PI * 2, 0, Math.PI / 2).scale(4.0, 1.7, 2.75).translate(0, 2.2, 0);
+		const ridgeGeo = new THREE.CylinderGeometry(0.11, 0.11, 4.4, 6).rotateZ(Math.PI / 2).translate(0, 3.9, 0);
+		const deckGeo = new THREE.BoxGeometry(3.2, 0.22, 0.9).translate(0.4, 0.5, 2.15);
+		const each = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
+			const m = many(geo, mat, homes);
+			m.name = 'cottages';
+			return m;
+		};
+		each(wallGeo, clay);
+		each(footGeo, footing);
+		each(roofGeo, straw);
+		each(ridgeGeo, dark);
+		each(deckGeo, dark);
 	}
 
 	/* ---- spirit posts and fences at the roadside */
@@ -650,10 +714,8 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 		land,
 		tick(t) {
 			if (ripple) ripple.offset.set(t * 0.012, t * 0.02);
-			town?.tick(t);
 		},
 		dispose() {
-			town?.dispose();
 			disposeTree(root);
 			sun.dispose();
 		}

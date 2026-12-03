@@ -23,7 +23,8 @@ export type Phase = 'play' | 'fallen' | 'won' | 'lost';
 export type Ghost = { x: number; y: number; spot: GhostSpot; dir: 1 | -1; state: 'drift' | 'bound' | 'gone'; t: number };
 export type Stone = { x: number; y: number; vy: number };
 export type Dropper = { x: number; y: number; clock: number; warned: boolean };
-export type Keeper = { state: 'hungry' | 'eating' | 'fed'; t: number };
+/** A guardian's hunger, and the stretch of road (`x0` to `x1`) from which a gift reaches it: beside it, and on to whatever it keeps shut. */
+export type Keeper = { state: 'hungry' | 'eating' | 'fed'; t: number; x0: number; x1: number };
 export type Raft = { platform: number; spot: RaftSpot; dir: 1 | -1; pause: number };
 export type Lift = { platform: number; keeper: number; y0: number; y1: number; state: 'away' | 'rest' | 'up' | 'top' | 'down'; t: number };
 
@@ -59,6 +60,8 @@ export type Sim = {
 	t: number;
 	phase: Phase;
 	phaseT: number;
+	/** Lost to the water or a drop, not to a blow: there is no body left on the road to show. */
+	sunk: boolean;
 	body: Body;
 	/** Where the body was a step ago, to draw between steps. */
 	lastX: number;
@@ -94,7 +97,8 @@ export type Sim = {
 
 /* ------------------------------------------------------------------ numbers */
 
-const LASH_REACH = 3.4;
+/** How far ahead of him the cord binds. */
+export const LASH_REACH = 4;
 const LASH_FROM = 0.03;
 const LASH_TO = 0.2;
 const LASH_LEN = 0.3;
@@ -110,7 +114,7 @@ const STONE_WARN = 0.75;
 const STONE_R = 0.42;
 const GHOST_R = 0.42;
 const GHOST_DRIFT = 1.3;
-const GHOST_CHASE = 2.3;
+const GHOST_CHASE = 1.8;
 const FALLEN = 0.9;
 
 /* ------------------------------------------------------------------ making one */
@@ -141,6 +145,7 @@ export function makeSim(level: Level): Sim {
 		t: 0,
 		phase: 'play',
 		phaseT: 0,
+		sunk: false,
 		body,
 		lastX: body.x,
 		lastY: body.y,
@@ -158,7 +163,20 @@ export function makeSim(level: Level): Sim {
 		ghosts: level.ghosts.map((spot, i) => ({ x: spot.x, y: spot.y, spot, dir: i % 2 ? 1 : -1, state: 'drift', t: i * 1.7 })),
 		stones: [],
 		droppers: level.droppers.map((d, i) => ({ x: d.x, y: d.y, clock: STONE_WARN + 0.4 + ((i * 0.97) % STONE_EVERY), warned: false })),
-		keepers: level.guardians.map(() => ({ state: 'hungry', t: 0 })),
+		keepers: level.guardians.map((g) => {
+			// within reach of a gift: beside the guardian, and all the way to the gate or the lift it keeps
+			let x0 = g.x - GIVE_REACH;
+			let x1 = g.x + GIVE_REACH;
+			for (const [cx] of g.barrier) {
+				x0 = Math.min(x0, cx - 0.6);
+				x1 = Math.max(x1, cx + 1.6);
+			}
+			if (g.lift) {
+				x0 = Math.min(x0, g.lift.x - g.lift.w / 2 - 0.6);
+				x1 = Math.max(x1, g.lift.x + g.lift.w / 2 + 0.6);
+			}
+			return { state: 'hungry', t: 0, x0, x1 };
+		}),
 		rafts,
 		lifts,
 		nearKeeper: -1,
@@ -193,6 +211,11 @@ export function cloneSim(s: Sim): Sim {
 /* ------------------------------------------------------------------ one frame, one step */
 
 /** Spend a frame's time in fixed steps. A press is heard by the first step taken, however late that is. */
+/** One step's input, written over each step: nothing is made in the loop. */
+const SUB: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
+/** What his legs are told once the level is over: the walk out through the gate, then stillness. */
+const OVER: Pad = { x: 0, jump: false, jumpHeld: false, down: false };
+
 export function advance(s: Sim, input: Input, dt: number): void {
 	s.pend.jump ||= input.jump;
 	s.pend.cord ||= input.cord;
@@ -200,7 +223,13 @@ export function advance(s: Sim, input: Input, dt: number): void {
 	s.acc = Math.min(s.acc + dt, STEP * 8);
 	while (s.acc >= STEP) {
 		s.acc -= STEP;
-		stepSim(s, { x: input.x, jumpHeld: input.jumpHeld, down: input.down, jump: s.pend.jump, cord: s.pend.cord, give: s.pend.give });
+		SUB.x = input.x;
+		SUB.jumpHeld = input.jumpHeld;
+		SUB.down = input.down;
+		SUB.jump = s.pend.jump;
+		SUB.cord = s.pend.cord;
+		SUB.give = s.pend.give;
+		stepSim(s, SUB);
 		s.pend.jump = s.pend.cord = s.pend.give = false;
 	}
 }
@@ -292,8 +321,10 @@ function fall(s: Sim, kind: 'splash' | 'pit'): void {
 	s.body.rope = null;
 	s.hook = -1;
 	say(s, kind, s.body.x, s.body.y);
-	if (s.hearts <= 0) lose(s);
-	else {
+	if (s.hearts <= 0) {
+		s.sunk = true;
+		lose(s);
+	} else {
 		s.phase = 'fallen';
 		s.phaseT = 0;
 	}
@@ -359,10 +390,11 @@ export function stepSim(s: Sim, input: Input): void {
 	}
 
 	/* ---- guardians eat, then do what they do */
-	s.keepers.forEach((k, i) => {
-		if (k.state !== 'eating') return;
+	for (let i = 0; i < s.keepers.length; i++) {
+		const k = s.keepers[i];
+		if (k.state !== 'eating') continue;
 		k.t += dt;
-		if (k.t < EAT) return;
+		if (k.t < EAT) continue;
 		k.state = 'fed';
 		const g = level.guardians[i];
 		for (const [cx, cy] of g.barrier) setTile(world.grid, cx, cy, EMPTY);
@@ -374,7 +406,7 @@ export function stepSim(s: Sim, input: Input): void {
 			l.t = 0;
 			say(s, 'lift', g.lift!.x, g.lift!.y0, i);
 		}
-	});
+	}
 
 	if (s.phase === 'fallen') {
 		if (s.phaseT >= FALLEN) {
@@ -386,11 +418,17 @@ export function stepSim(s: Sim, input: Input): void {
 		stepWorld(s, dt);
 		return;
 	}
+	if (s.sunk) {
+		stepWorld(s, dt);
+		return;
+	}
 
 	/* ---- what is asked of him */
 	let pad: Pad = input;
-	if (s.phase === 'won') pad = { x: s.phaseT < 1.1 ? level.file.heading * 0.55 : 0, jump: false, jumpHeld: false, down: false };
-	else if (s.phase === 'lost') pad = { x: 0, jump: false, jumpHeld: false, down: false };
+	if (s.phase === 'won' || s.phase === 'lost') {
+		OVER.x = s.phase === 'won' && s.phaseT < 1.1 ? level.file.heading * 0.55 : 0;
+		pad = OVER;
+	}
 
 	if (s.phase === 'play' && b.stun <= 0) {
 		// a gift to a hungry guardian
@@ -491,7 +529,8 @@ export function stepSim(s: Sim, input: Input): void {
 	s.nearKeeper = -1;
 	for (let i = 0; i < level.guardians.length; i++) {
 		const g = level.guardians[i];
-		if (s.keepers[i].state === 'hungry' && Math.abs(g.x - b.x) < GIVE_REACH && Math.abs(g.y - b.y) < 2.2) s.nearKeeper = i;
+		const k = s.keepers[i];
+		if (k.state === 'hungry' && b.x > k.x0 && b.x < k.x1 && Math.abs(g.y - b.y) < 2.2) s.nearKeeper = i;
 	}
 	s.nearHook = hookInReach(s);
 }

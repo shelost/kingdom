@@ -3,7 +3,7 @@ import { L, type GameContext, type GameHandle, type HudOption, type Text } from 
 import { makeFx } from '../world/fx';
 import type { RoadStop } from '$lib/kangrimRoad';
 import { parseLevel, type LevelFile } from './level';
-import { STEP } from './physics';
+import { STEP, floorBelow } from './physics';
 import { HEARTS, advance, makeSim, progress, sectionNow, stepSim, travelTo, type Input, type SimEvent } from './sim';
 import { makeSideCamera } from './sideon';
 import { buildScenery } from './scene';
@@ -35,6 +35,15 @@ export function start(ctx: GameContext): GameHandle {
 	const scenery = buildScenery(ctx, level);
 	const fx = makeFx(scene);
 	const things = buildThings(ctx, level, sim, fx, scenery.waterY);
+	// for a look at one stretch while building: `?at=120` sets him down there
+	if (ctx.params.at && Number.isFinite(Number(ctx.params.at))) {
+		const x = Math.max(1, Math.min(level.w - 1, Number(ctx.params.at)));
+		const y = floorBelow(sim.world, x, level.h);
+		if (y > -Infinity) {
+			sim.body.x = sim.lastX = x;
+			sim.body.y = sim.lastY = y;
+		}
+	}
 	const cam = makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: 0, x1: level.w, y0: -5, y1: level.h + 8 } });
 	cam.jump(sim.body, heading);
 	const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
@@ -314,7 +323,7 @@ export function start(ctx: GameContext): GameHandle {
 
 			/* ---- the picture */
 			things.update(dt, t, sim, cam.view);
-			if (sim.phase !== 'fallen') cam.update(dt, things.at, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom });
+			if (sim.phase !== 'fallen' && !sim.sunk) cam.update(dt, things.at, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom });
 			else cam.update(dt, things.at, { face: 0, grounded: true, zoom: input.zoom });
 			fx.update(dt);
 			fx.shake(camera);
@@ -371,6 +380,10 @@ export function start(ctx: GameContext): GameHandle {
 				nearHook: sim.nearHook,
 				ghosts: sim.ghosts.filter((g) => g.state === 'drift').length,
 				stones: sim.stones.length,
+				droppers: sim.droppers.map((d) => [d.x, +d.clock.toFixed(2)]),
+				ghostsAt: sim.ghosts.map((g) => (g.state === 'drift' ? +g.x.toFixed(2) : null)),
+				rafts: sim.rafts.map((r) => +sim.world.platforms[r.platform].x.toFixed(2)),
+				lifts: sim.lifts.map((l) => l.state),
 				zoom: +cam.zoom.toFixed(2),
 				span: +cam.span.toFixed(1),
 				gate: level.gate,
