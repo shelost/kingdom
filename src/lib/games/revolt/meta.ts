@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'bolt',
 	tint: '#6d1414',
-	status: 'soon',
+	status: 'ready',
 	order: 100,
 	realm: 'living',
 	controls: [
