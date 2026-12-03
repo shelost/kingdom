@@ -61,7 +61,7 @@ export const GODS: God[] = [
 	// the Dead: the Big Star and his judge, the two who fetch, the road and the river
 	g('daebyul', 'daebyeol', 'dead', 'rulers', T('Daebyul', '대별왕'), T('King of the land of the dead', '저승의 왕'), T('Take the living world if you must. Leave me the minutes.', '이승을 가져가야겠다면 가져가라. 기록은 내게 남겨라.'), 'daebyeol'),
 	g('yumla', 'yumla', 'dead', 'rulers', T('Yumla', '염라대왕'), T('Judge of the dead', '저승의 재판관'), T('The living argue. We keep the sentence.', '산 자들은 다툰다. 우리는 판결을 지킨다.'), 'yumla'),
-	g('kangrim', 'kangrim', 'dead', 'reapers', T('Kangrim', '강림'), T('Messenger of the dead', '저승차사'), T('One question, then we walk.', '질문 하나, 그리고 걷읍시다.'), 'kangrim'),
+	g('kangrim', 'kangrim', 'dead', 'reapers', T('Kangrim', '강림'), T('Messenger of the dead', '저승차사'), T('One question, then we walk.', '질문 하나, 그리고 걸읍시다.'), 'kangrim'),
 	g('haewonmek', 'haewonmek', 'dead', 'reapers', T('Haewonmek', '해원맥'), T('Messenger of the dead, with the red book', '붉은 명부를 든 저승차사'), T('Kangrim asks the Question. I ask for last words. Neither of us bargains.', '강림은 질문을 묻고, 나는 유언을 묻는다. 우리 둘 다 흥정은 하지 않는다.'), 'haewonmek'),
 	g('bari', 'bari', 'dead', 'road', T('Bari', '바리공주'), T('Princess of the road of the dead', '저승길을 걷는 공주'), T('I was thrown out. I walked back with the medicine.', '나는 버려졌다. 그리고 약을 들고 걸어 돌아왔다.')),
 	g('gusamsin', 'yongnyeo', 'dead', 'road', T('Gusamsin', '구삼신'), T('Keeper of the children who never reach fifteen', '열다섯을 넘기지 못한 아이들의 삼신'), T('The sea stays mine.', '바다는 여전히 내 것이다.')),
