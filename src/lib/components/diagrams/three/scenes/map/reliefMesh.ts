@@ -107,6 +107,9 @@ function wall(
 
 const RIM_SEGS = 256;
 
+/** World height of the sea's surface over sea level. */
+export const WATER_Y = 0.012;
+
 /**
  * The side wall from the sheet's edge down to `base`, so the ground reads as a thick
  * table: a square wall round a square sheet (Samhan / Sphere), a round one under
@@ -193,44 +196,74 @@ export function wallGeometry(
  * so land stands out of the water. 저승's chasms stay dry.
  */
 export function waterGeometry(f: ReliefField, _layout: CosmosLayout): BufferGeometry | null {
-	const pos: number[] = [];
-	const stride = Math.max(1, Math.round(Math.max(f.nx, f.ny) / 180));
+	const stride = Math.max(1, Math.round(Math.max(f.nx, f.ny) / 260));
 	const cols = steps(f.nx, stride);
 	const rows = steps(f.ny, stride);
-	/** A sample is sea when the floor sits under the water plane, and not in 저승's dry chasms. */
-	const sea = (i: number, j: number) => {
+	/** Metres of water over the floor; negative on land and in 저승's dry chasms. */
+	const DRY = -1e4;
+	const discs = f.inside ? rimDiscs(f, _layout) : null;
+	const depthAt = (i: number, j: number) => {
 		const p = j * f.nx + i;
-		if (f.inside && !f.inside[p]) return false;
-		if (f.abyss && f.abyss[p]) return false;
-		return f.h[p] <= 0.004;
+		if (discs && !discs.some((d) => inDisc(sheetX(i), sheetY(j), d, 1.1))) return DRY;
+		if (f.abyss && f.abyss[p]) return DRY;
+		return -f.m[p];
 	};
-	const push = (i: number, j: number) => {
-		const x = f.box.x + (i / (f.nx - 1)) * f.box.w;
-		const y = f.box.y + (j / (f.ny - 1)) * f.box.h;
+	const sheetX = (i: number) => f.box.x + (i / (f.nx - 1)) * f.box.w;
+	const sheetY = (j: number) => f.box.y + (j / (f.ny - 1)) * f.box.h;
+	/** Sheet units inside the nearest rim (negative past it), so the shader cuts a true circle, not the grid's steps. */
+	const rimAt = (x: number, y: number) => (discs ? Math.max(...discs.map((d) => d.r - LIP * 0.6 - Math.hypot(x - d.x, y - d.y))) : 1e4);
+	const nc = cols.length;
+	const depth = new Float32Array(nc * rows.length);
+	for (let r = 0; r < rows.length; r++) for (let c = 0; c < nc; c++) depth[r * nc + c] = depthAt(cols[c], rows[r]);
+	/* Cells touching the sea, and one more ring, so the shader can draw the shore line inside them. */
+	const near = new Uint8Array(nc * rows.length);
+	for (let r = 0; r < rows.length; r++)
+		for (let c = 0; c < nc; c++) {
+			if (depth[r * nc + c] <= 0) continue;
+			for (let dr = -2; dr <= 2; dr++)
+				for (let dc = -2; dc <= 2; dc++) {
+					const rr = r + dr;
+					const cc = c + dc;
+					if (rr >= 0 && cc >= 0 && rr < rows.length && cc < nc) near[rr * nc + cc] = 1;
+				}
+		}
+	const pos: number[] = [];
+	const dep: number[] = [];
+	const rim: number[] = [];
+	const index = new Int32Array(nc * rows.length).fill(-1);
+	const vert = (r: number, c: number) => {
+		const k = r * nc + c;
+		if (index[k] >= 0) return index[k];
+		const x = f.box.x + (cols[c] / (f.nx - 1)) * f.box.w;
+		const y = f.box.y + (rows[r] / (f.ny - 1)) * f.box.h;
 		const [wx, wz] = toMapWorld(x, y);
-		pos.push(wx, 0.012, wz);
+		pos.push(wx, WATER_Y, wz);
+		dep.push(depth[k]);
+		rim.push(rimAt(x, y));
+		index[k] = pos.length / 3 - 1;
+		return index[k];
 	};
+	const idx: number[] = [];
 	for (let r = 0; r < rows.length - 1; r++) {
-		for (let c = 0; c < cols.length - 1; c++) {
-			const i0 = cols[c];
-			const i1 = cols[c + 1];
-			const j0 = rows[r];
-			const j1 = rows[r + 1];
-			const n = [sea(i0, j0), sea(i1, j0), sea(i0, j1), sea(i1, j1)].filter(Boolean).length;
-			if (n < 3) continue;
-			push(i0, j0);
-			push(i0, j1);
-			push(i1, j0);
-			push(i1, j0);
-			push(i0, j1);
-			push(i1, j1);
+		for (let c = 0; c < nc - 1; c++) {
+			const ks = [r * nc + c, r * nc + c + 1, (r + 1) * nc + c, (r + 1) * nc + c + 1];
+			if (!ks.some((k) => near[k])) continue;
+			if (ks.every((k) => depth[k] === DRY)) continue;
+			const a = vert(r, c);
+			const b = vert(r, c + 1);
+			const cc = vert(r + 1, c);
+			const d = vert(r + 1, c + 1);
+			idx.push(a, cc, b, b, cc, d);
 		}
 	}
-	if (pos.length < 9) return null;
+	if (idx.length < 3) return null;
 	const nrm = pos.map((_, i) => (i % 3 === 1 ? 1 : 0));
 	const geo = new BufferGeometry();
 	geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
 	geo.setAttribute('normal', new Float32BufferAttribute(nrm, 3));
+	geo.setAttribute('depth', new Float32BufferAttribute(dep, 1));
+	geo.setAttribute('rim', new Float32BufferAttribute(rim, 1));
+	geo.setIndex(idx);
 	return geo;
 }
 

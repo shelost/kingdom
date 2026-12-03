@@ -5,7 +5,7 @@
 	 * cosmological names over it, and a gold thread from the mountain at the head of
 	 * the peninsula up to where heaven hangs.
 	 */
-	import { T, useThrelte } from '@threlte/core';
+	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy, untrack } from 'svelte';
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
@@ -31,6 +31,8 @@
 	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type WorldDem } from '$lib/worldRelief';
 	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, waterGeometry } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
+	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
+	import CosmosClouds from './CosmosClouds.svelte';
 	import CosmosName from './CosmosName.svelte';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
 	import { getKit, type Vec3 } from '../../kit.svelte';
@@ -425,8 +427,36 @@
 			g?.water?.dispose();
 		};
 	});
-	/** The sea's surface over the sea floor: clear enough that the depth still reads through it. */
-	const water = $derived(kit.palette.light ? { color: '#3d86c4', opacity: 0.72 } : { color: '#0e4f78', opacity: 0.78 });
+	/** The sea's surface: coloured by the depth under it, moving, with surf on the shore. */
+	const sea = waterMaterial(WATER_LIGHT);
+	onDestroy(() => sea.mat.dispose());
+	$effect(() => {
+		sea.setLook(kit.palette.light ? WATER_LIGHT : WATER_DARK);
+		invalidate();
+	});
+	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
+	$effect(() => {
+		sea.setScale(3000, fitWidth * 0.006);
+		invalidate();
+	});
+
+	/* —— the world's clock: water and clouds move on it, gently, and stop for reduced motion —— */
+	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let clock = 0;
+	let sinceFrame = 0;
+	useTask(
+		(delta) => {
+			if (still || document.hidden) return;
+			clock += Math.min(delta, 0.1);
+			sinceFrame += delta;
+			/* About 24 frames a second is plenty for water; the map rests between them. */
+			if (sinceFrame < 1 / 24) return;
+			sinceFrame = 0;
+			sea.setTime(clock);
+			invalidate();
+		},
+		{ autoInvalidate: false }
+	);
 
 	const fade = new Tween(0, { duration: 700, easing: cubicInOut });
 	$effect(() => {
@@ -434,6 +464,10 @@
 	});
 	$effect(() => {
 		groundMat.mat.opacity = fade.current;
+		invalidate();
+	});
+	$effect(() => {
+		sea.setFade(fade.current * split);
 		invalidate();
 	});
 
@@ -652,9 +686,16 @@
 			</T.Mesh>
 		{/if}
 		{#if ground.water && split > 0.35}
-			<T.Mesh geometry={ground.water} position.y={fitWidth * 0.0004} renderOrder={1}>
-				<T.MeshLambertMaterial color={water.color} transparent opacity={water.opacity * fade.current * split} depthWrite={false} side={DoubleSide} />
-			</T.Mesh>
+			<T.Mesh geometry={ground.water} material={sea.mat} position.y={fitWidth * 0.0004} renderOrder={1} />
+		{/if}
+		{#if field && !beginning}
+			<CosmosClouds
+				{field}
+				{scope}
+				{fitWidth}
+				light={kit.palette.light}
+				opacity={fade.current * Math.max(0, (split - 0.9) / 0.1) * (1 - Math.min(1, insetAlpha * 1.4))}
+			/>
 		{/if}
 		{#if insetGeo && insetTex && insetAlpha > 0.02}
 			<!-- The cosmos sheet paints Samhan as one colour and its relief sits in front of this grid. On Samhan the kingdom map is drawn over it. -->

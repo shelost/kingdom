@@ -85,6 +85,27 @@ function sample(g: Int16Array, nx: number, ny: number, gx: number, gy: number): 
 	return (g[p] * (1 - fx) + g[p + 1] * fx) * (1 - fy) + (g[p + nx] * (1 - fx) + g[p + nx + 1] * fx) * fy;
 }
 
+/**
+ * Catmull–Rom across 4 × 4 samples: slopes run on smoothly from cell to cell, so a close
+ * view's hillshade shows hills, not the bilinear grid's square facets.
+ */
+function sampleSmooth(g: Int16Array, nx: number, ny: number, gx: number, gy: number): number {
+	const x = Math.max(0, Math.min(nx - 1.0001, gx));
+	const y = Math.max(0, Math.min(ny - 1.0001, gy));
+	const i = Math.floor(x);
+	const j = Math.floor(y);
+	const tx = x - i;
+	const ty = y - j;
+	const cr = (a: number, b: number, c: number, d: number, t: number) =>
+		b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+	const row = (jj: number) => {
+		const r = Math.max(0, Math.min(ny - 1, jj)) * nx;
+		const at = (ii: number) => g[r + Math.max(0, Math.min(nx - 1, ii))];
+		return cr(at(i - 1), at(i), at(i + 1), at(i + 2), tx);
+	};
+	return cr(row(j - 1), row(j), row(j + 1), row(j + 2), ty);
+}
+
 const worldAt = (dem: WorldDem, fx: number, fy: number) => {
 	const cell = WORLD_DEM.w / (WORLD_DEM.n - 1);
 	return sample(dem.world, WORLD_DEM.n, WORLD_DEM.n, (fx - WORLD_DEM.x) / cell, (fy - WORLD_DEM.y) / cell);
@@ -97,7 +118,7 @@ function realAt(dem: WorldDem, fx: number, fy: number): number {
 	const t = MAP_TERRAIN;
 	const edge = Math.min(fx - t.x, t.x + t.w - fx, fy - t.y, t.y + t.h - fy);
 	const cell = t.w / (t.nx - 1);
-	const near = sample(dem.samhan, t.nx, t.ny, (fx - t.x) / cell, (fy - t.y) / cell);
+	const near = sampleSmooth(dem.samhan, t.nx, t.ny, (fx - t.x) / cell, (fy - t.y) / cell);
 	if (edge >= SAMHAN_BLEND) return near;
 	if (edge <= -SAMHAN_BLEND) return world;
 	const u = (edge + SAMHAN_BLEND) / (2 * SAMHAN_BLEND);
@@ -410,7 +431,7 @@ export function flatField(f: ReliefField): ReliefField {
  * against Samhan's frame as it does against the world's.
  */
 export function reliefFor(d: CosmosData, dem: WorldDem, scope: CosmosScope, layout: CosmosLayout = 'circles'): ReliefField {
-	const key = `r20|${projectionVer()}|${scope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}`;
+	const key = `r21|${projectionVer()}|${scope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
@@ -598,7 +619,7 @@ function taperToParent(h: Float32Array, nx: number, ny: number, box: SheetBox, p
  * ground that appears once the view comes in on Samhan.
  */
 export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): ReliefField {
-	const key = `inset|r20|${projectionVer()}|${parent}|${d.land.length}`;
+	const key = `inset|r21|${projectionVer()}|${parent}|${d.land.length}`;
 	const hit = insets.get(key);
 	if (hit) return hit;
 	if (insets.size > 4) insets.clear();
@@ -673,7 +694,7 @@ export function reliefWindow(
 	layout: CosmosLayout = 'circles'
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r20|${projectionVer()}|${parent}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r21|${projectionVer()}|${parent}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();

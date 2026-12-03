@@ -64,7 +64,8 @@ export function cosmosGroundMaterial(): CosmosGround {
 				vec2 deadC = uMid - vec2(uHalf * uSplit, 0.0);
 				float sd = max(uRadius - length(vSheet - liveC), uRadius - length(vSheet - deadC));
 				float lipT = clamp((uLip - max(sd, 0.0)) / uLip, 0.0, 1.0);
-				transformed.y -= uLipW * (1.0 - cos(lipT * 1.5707963)) * moving;`
+				/* The ground rounds over the rim's lip at rest too, so no grid cell stands proud of the wall. */
+				transformed.y -= uLipW * (1.0 - cos(lipT * 1.5707963)) * max(moving, step(0.999, uSplit));`
 			);
 		shader.fragmentShader = shader.fragmentShader
 			.replace(
@@ -76,7 +77,19 @@ export function cosmosGroundMaterial(): CosmosGround {
 				uniform vec2 uMid;
 				uniform float uHalf;
 				uniform float uRadius;
-				uniform sampler2D uPangaea;`
+				uniform sampler2D uPangaea;
+				float groundHash(vec2 p) {
+					p = fract(p * vec2(127.1, 311.7));
+					p += dot(p, p + 34.5);
+					return fract(p.x * p.y);
+				}
+				float groundNoise(vec2 p) {
+					vec2 i = floor(p);
+					vec2 f = fract(p);
+					vec2 u = f * f * (3.0 - 2.0 * f);
+					return mix(mix(groundHash(i), groundHash(i + vec2(1.0, 0.0)), u.x),
+						mix(groundHash(i + vec2(0.0, 1.0)), groundHash(i + vec2(1.0, 1.0)), u.x), u.y);
+				}`
 			)
 			.replace(
 				'#include <map_fragment>',
@@ -90,11 +103,14 @@ export function cosmosGroundMaterial(): CosmosGround {
 				vec2 liveC = uMid + vec2(uHalf * uSplit, 0.0);
 				vec2 deadC = uMid - vec2(uHalf * uSplit, 0.0);
 				float sd = max(uRadius - length(vSheet - liveC), uRadius - length(vSheet - deadC));
-				if (sd < -28.0) discard;
-				diffuseColor.a *= smoothstep(-8.0, 16.0, sd);`
+				if (sd < (uSplit > 0.999 ? -1.0 : -28.0)) discard;
+				/* Ground, not print: a fine mottle of soil, scrub and rock over the paint. */
+				float mottle = groundNoise(vSheet * 0.035) * 0.55 + groundNoise(vSheet * 0.14) * 0.3 + groundNoise(vSheet * 0.5) * 0.15;
+				diffuseColor.rgb *= 0.92 + 0.16 * mottle;
+				diffuseColor.a *= uSplit > 0.999 ? 1.0 : smoothstep(-8.0, 16.0, sd);`
 			);
 	};
-	mat.customProgramCacheKey = () => 'cosmos-ground-v2';
+	mat.customProgramCacheKey = () => 'cosmos-ground-v4';
 	return {
 		mat,
 		setSplit(t: number) {
