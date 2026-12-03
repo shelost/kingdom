@@ -101,8 +101,8 @@ hairlines instead of boxes, small radii, almost no shadow. */
 	--ink: #111111;
 	--rule: #111111;
 	--brush: 'Nanum Brush Script', 'Noto Serif KR', serif;
-	/* Newsreader (light, optical size) for titles, subtitles and years; the chronicle itself reads in Inter */
-	--serif: 'Newsreader', 'Platypi', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+	/* Platypi for titles, subtitles and years; the chronicle itself reads in Inter */
+	--serif: 'Platypi', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
 	--sans: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	/* Chrome / wiki UI — Inter, Hangul falls back to Noto Sans KR */
 	--ui: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -110,18 +110,18 @@ hairlines instead of boxes, small radii, almost no shadow. */
 	--highlight: #f8f6f2;
 	--on-highlight: #14140f;
 	/* Inter weights: body text and its bold, one step apart from the serif scale */
-	--weight-body: 400;
-	--weight-strong: 600;
+	--weight-body: 500;
+	--weight-strong: 700;
 	/* Links: the text's own tracking and colour, one step heavier */
-	--weight-link: 500;
+	--weight-link: 600;
 	/* The chronicle's own voice. Widget body text (translations, glosses, captions) uses it too. */
-	--chronicle-size: 15px;
+	--chronicle-size: 14px;
 	--chronicle-font: normal var(--weight-body) var(--chronicle-size) / 1.5 var(--sans);
 	/* Tight UI tracking (Ovid ~-0.03) */
-	--tracking-body: -0.011em;
-	--tracking-display: -0.025em;
+	--tracking-body: -0.026em;
+	--tracking-display: -0.04em;
 	--tracking-micro: 0;
-	--tracking-ui: -0.014em;
+	--tracking-ui: -0.03em;
 	--leading-ui: 1.3;
 	--toc-w: 20rem;
 	/* Floating TOC card: one gap on every side, the reading column included. */
@@ -357,15 +357,6 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4 {
-	font-weight: 400;
-	font-optical-sizing: auto;
-	letter-spacing: var(--tracking-display);
 }
 
 b,

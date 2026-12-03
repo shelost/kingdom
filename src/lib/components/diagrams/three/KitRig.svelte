@@ -11,6 +11,7 @@
 	import { Spring, Tween } from 'svelte/motion';
 	import { fromStore } from 'svelte/store';
 	import { DirectionalLight, OrthographicCamera, Vector3 } from 'three';
+	import { useStudio } from '$lib/three/studio.svelte';
 	import {
 		DEFAULT_VIEW,
 		NO_ZOOM,
@@ -42,6 +43,8 @@
 	const probe = new Vector3();
 
 	const { size: sizeStore, invalidate } = useThrelte();
+	/* Gold, bronze and lacquer in the diagrams catch a soft room light. */
+	useStudio(0.35);
 	/** Threlte's `size.current` is untracked; through its subscription a resize re-fits the camera and re-projects the labels. */
 	const size = fromStore(sizeStore);
 

@@ -15,6 +15,10 @@
 	import { bookView } from '$lib/bookView.svelte';
 	import Glide from './Glide.svelte';
 	import VolumeBook from './VolumeBook.svelte';
+	import { useStudio } from '$lib/three/studio.svelte';
+
+	/* Gallery-lamp reflections on cloth, gilt and page edges. */
+	useStudio(0.45);
 
 	let {
 		hovered,
