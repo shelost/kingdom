@@ -5,6 +5,7 @@
 	 * camera comes in close and stay out of the Land of the Dead.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
+	import { ambientBeat } from './ambient';
 	import { onDestroy } from 'svelte';
 	import { CanvasTexture, SRGBColorSpace, type Mesh, type Sprite } from 'three';
 	import { discsAt, type CosmosScope } from '$lib/cosmos';
@@ -131,7 +132,7 @@
 
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	let clock = 0;
-	let since = 0;
+	const beat = ambientBeat();
 	$effect(() => {
 		void opacity;
 		void sprites.length;
@@ -143,9 +144,7 @@
 		(delta) => {
 			if (still || document.hidden || opacity <= 0) return;
 			clock += Math.min(delta, 0.1);
-			since += delta;
-			if (since < 1 / 12) return;
-			since = 0;
+			if (!beat()) return;
 			place(clock);
 			invalidate();
 		},

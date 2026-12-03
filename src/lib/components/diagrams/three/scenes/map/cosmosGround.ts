@@ -10,6 +10,8 @@ export type CosmosGround = {
 	mat: MeshLambertMaterial;
 	setSplit: (t: number) => void;
 	setPangaea: (tex: CanvasTexture | null) => void;
+	/** Dark theme: deepen the paint so the land reads as ground at night, not as a pale print. */
+	setNight: (on: boolean) => void;
 };
 
 export function cosmosGroundMaterial(): CosmosGround {
@@ -27,7 +29,8 @@ export function cosmosGroundMaterial(): CosmosGround {
 		uHalf: { value: (living.x - dead.x) / 2 },
 		uRadius: { value: living.r },
 		uLip: { value: 88 },
-		uLipW: { value: 88 / 50 }
+		uLipW: { value: 88 / 50 },
+		uNight: { value: 0 }
 	};
 	mat.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, uniforms);
@@ -78,6 +81,7 @@ export function cosmosGroundMaterial(): CosmosGround {
 				uniform float uHalf;
 				uniform float uRadius;
 				uniform sampler2D uPangaea;
+				uniform float uNight;
 				float groundHash(vec2 p) {
 					p = fract(p * vec2(127.1, 311.7));
 					p += dot(p, p + 34.5);
@@ -107,10 +111,12 @@ export function cosmosGroundMaterial(): CosmosGround {
 				/* Ground, not print: a fine mottle of soil, scrub and rock over the paint. */
 				float mottle = groundNoise(vSheet * 0.035) * 0.55 + groundNoise(vSheet * 0.14) * 0.3 + groundNoise(vSheet * 0.5) * 0.15;
 				diffuseColor.rgb *= 0.92 + 0.16 * mottle;
+				/* At night the pale steppe and desert keep their hue and lose their glare. */
+				diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.0 + 0.32 * uNight)) * (1.0 - 0.06 * uNight);
 				diffuseColor.a *= uSplit > 0.999 ? 1.0 : smoothstep(-8.0, 16.0, sd);`
 			);
 	};
-	mat.customProgramCacheKey = () => 'cosmos-ground-v4';
+	mat.customProgramCacheKey = () => 'cosmos-ground-v5';
 	return {
 		mat,
 		setSplit(t: number) {
@@ -118,6 +124,9 @@ export function cosmosGroundMaterial(): CosmosGround {
 		},
 		setPangaea(tex: CanvasTexture | null) {
 			uniforms.uPangaea.value = tex;
+		},
+		setNight(on: boolean) {
+			uniforms.uNight.value = on ? 1 : 0;
 		}
 	};
 }

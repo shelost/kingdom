@@ -16,7 +16,9 @@
 		SKY_HEIGHT,
 		cameraBox,
 		cosmosProject,
+		discsAt,
 		fishEye,
+		lensPoint,
 		COSMOS_GAZES,
 		scopeFrame,
 		type CosmosGaze,
@@ -27,7 +29,7 @@
 		type FishEyeId
 	} from '$lib/cosmos';
 	import { loadCosmos, type CosmosData } from '$lib/cosmosLayer';
-	import { detailAlpha, detailPatch, keepRoom, labelNudge, modelCandidate, screenDist, showPill, showPlace, viewSheet } from '$lib/mapLod';
+	import { detailAlpha, detailPatch, keepRoom, labelNudge, showPill, showPlace, viewSheet } from '$lib/mapLod';
 	import { MAP_TERRAIN, toMapWorld } from '$lib/mapTerrain';
 	import { MAP_MARKERS, PLACES, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
@@ -36,6 +38,7 @@
 	import type { RoadPoint } from '$lib/kangrimRoad';
 	import { getKit, type Vec3 } from '../../kit.svelte';
 	import KitLabel from '../../KitLabel.svelte';
+	import CosmosHanul from './CosmosHanul.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
@@ -67,8 +70,6 @@
 		view3d = true,
 		beginning = false,
 		onwiki,
-		ondive,
-		onenter: _onenter,
 		onzoomto: _onzoomto,
 		road
 	}: {
@@ -118,10 +119,6 @@
 		beginning?: boolean;
 		/** A cosmos name opens the wiki. */
 		onwiki?: (id: string) => void;
-		/** The view has come down on a stage model, or pulled back off it. */
-		ondive?: (site: StageSite | null) => void;
-		/** A pill was clicked: open its model even before the zoom arrives. */
-		onenter?: (site: StageSite) => void;
 		/** Fly the camera toward a screen point (−1…1) at this zoom, keeping the spin. */
 		onzoomto?: (u: number, v: number, k: number) => void;
 		/** A walked cord on the relief. `here` is the stop the frame is standing on. */
@@ -167,6 +164,20 @@
 	const lift = $derived(field ? -(Math.min(field.minH, pangaea?.minH ?? 0) - fitWidth * 0.03) : fitWidth * 0.03);
 
 	/**
+	 * 하늘: a third drum, of cloud, over the Western Heavens, on the 3D cosmos only.
+	 * Smaller than the two realms below it and stood well above them.
+	 */
+	const hanul = $derived.by(() => {
+		if (scope !== 'cosmos' || beginning || !view3d || split < 0.5) return null;
+		const { living, dead } = discsAt(split);
+		const [lx, ly] = lensPoint(living, dead);
+		const at = toMapWorld(lx, ly);
+		const [ex] = toMapWorld(lx + living.r, ly);
+		const radius = (ex - at[0]) * 0.58;
+		return { at, radius, base: lift + radius * 1.75 };
+	});
+
+	/**
 	 * Reframe when the scope, the relief, or the loaded ground changes.
 	 * A fish-eye change warps the sheet under the camera and leaves the turn, tilt and zoom.
 	 */
@@ -203,7 +214,20 @@
 		const peak = scope === 'samhan' && !beginning ? top : Math.max(top, lift + SKY_HEIGHT[scope] * 0.6);
 		const posed = view3d && !beginning && scope === 'cosmos' && gaze !== 'above' ? COSMOS_GAZES.find((g) => g.id === gaze) : null;
 		const overhead = { az: 0, el: 1.45 };
-		kit.fit({ min: [x0, lift, z0], max: [x1, peak, z1] }, !view3d ? overhead : (posed ?? SCOPE_VIEW[scope]));
+		const view = !view3d ? overhead : (posed ?? SCOPE_VIEW[scope]);
+		/**
+		 * Hanul floats over the lens. The fit box is a box, so its top runs over the
+		 * whole sheet; lower it to the height whose far corner lands where the
+		 * drum's crown does, so the frame grows only as much as Hanul needs.
+		 */
+		let roof = peak;
+		if (hanul && !posed) {
+			const crown = hanul.base + hanul.radius * 0.5;
+			const back = Math.min(z0, z1);
+			const tan = Math.tan(view.el);
+			roof = Math.max(peak, crown - (hanul.at[1] - hanul.radius - back) * tan);
+		}
+		kit.fit({ min: [x0, lift, z0], max: [x1, roof, z1] }, view);
 	});
 
 	/* —————————————— labels —————————————— */
@@ -379,24 +403,6 @@
 		return keepRoom(items);
 	});
 
-	let held: string | null = null;
-	let told = '';
-	$effect(() => {
-		const { width, height } = kit.size;
-		const points = pillsOn
-			? pills.map((p) => {
-					const s = kit.project(p.at);
-					return { id: p.site.id, dist: screenDist(s.x, s.y, width, height) };
-				})
-			: [];
-		const next = modelCandidate(held, points, span);
-		held = next;
-		const id = next ?? '';
-		if (id === told) return;
-		told = id;
-		ondive?.(next ? (pills.find((p) => p.site.id === next)?.site ?? null) : null);
-	});
-
 	function openPill(p: (typeof pills)[number]) {
 		if (p.placeId && onwiki) onwiki(p.placeId);
 	}
@@ -452,6 +458,18 @@
 	{insetPaint}
 	insetFeather={!!stablePatch && scope !== 'samhan'}
 />
+
+{#if hanul}
+	<CosmosHanul
+		at={hanul.at}
+		radius={hanul.radius}
+		base={hanul.base}
+		opacity={Math.max(0, (split - 0.6) / 0.4)}
+		light={kit.palette.light}
+		{ko}
+		onopen={onwiki ? () => onwiki('heaven') : undefined}
+	/>
+{/if}
 
 {#if road && road.points.length}
 	<RoadThread points={road.points} here={road.here} {lift} {field} {scope} />

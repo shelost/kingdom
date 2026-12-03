@@ -5,7 +5,7 @@
  * the line where the sea floor meets the surface, drawn per pixel, so it follows the
  * land smoothly instead of the mesh's cells.
  */
-import { Color, DoubleSide, ShaderMaterial, Vector3 } from 'three';
+import { Color, DoubleSide, ShaderMaterial, Vector3, type Texture } from 'three';
 
 export type WaterLook = {
 	shallow: string;
@@ -25,17 +25,26 @@ export type WaterMaterial = {
 	setFade: (a: number) => void;
 	/** Metres of water that count as the open ocean, and world units in one wave. */
 	setScale: (depth: number, wave: number) => void;
+	/** The sea floor, per pixel (reliefMesh's depth texture). Without it the shader reads the vertices. */
+	setDepthMap: (t: Texture | null) => void;
+	/** The painted coast as a fine mask (land = 1). Without it the shore comes from the depth. */
+	setShore: (t: Texture | null, near: Texture | null) => void;
 };
 
 const vertex = /* glsl */ `
 attribute float depth;
 attribute float rim;
+attribute vec2 shore;
 varying float vDepth;
 varying float vRim;
+varying vec2 vUv;
+varying vec2 vShore;
 varying vec3 vWorld;
 void main() {
 	vDepth = depth;
 	vRim = rim;
+	vUv = uv;
+	vShore = shore;
 	vec4 w = modelMatrix * vec4(position, 1.0);
 	vWorld = w.xyz;
 	gl_Position = projectionMatrix * viewMatrix * w;
@@ -52,8 +61,15 @@ uniform vec3 uSun;
 uniform float uOpacity;
 uniform float uDepthScale;
 uniform float uWave;
+uniform sampler2D uDepthMap;
+uniform float uHasDepthMap;
+uniform sampler2D uShore;
+uniform sampler2D uShoreNear;
+uniform float uHasShore;
 varying float vDepth;
 varying float vRim;
+varying vec2 vUv;
+varying vec2 vShore;
 varying vec3 vWorld;
 
 float hash(vec2 p) {
@@ -79,8 +95,28 @@ float swell(vec2 p, float t) {
 
 void main() {
 	/* The coast: where the floor rises through the surface. */
-	float d = vDepth / uDepthScale;
-	float wet = smoothstep(-0.0004, 0.0015, d);
+	float raw = uHasDepthMap > 0.5 ? texture2D(uDepthMap, vUv).r : vDepth;
+	float d = raw / uDepthScale;
+	float wet;
+	/* How far into the sea, 0 at the shore line and 1 a little way out: for the surf. */
+	float off;
+	if (uHasShore > 0.5) {
+		/* The painted coast, anti-aliased. The coarse floor only says how deep, and where 저승 is dry. */
+		float land = texture2D(uShore, vShore).r;
+		float aa = max(fwidth(land), 0.002);
+		wet = 1.0 - smoothstep(0.5 - aa, 0.5 + aa, land);
+		wet *= step(-4000.0, raw);
+		/* Land nearby, blurred: 0 offshore, about half at the shore. Shallows and surf follow it. */
+		float near = texture2D(uShoreNear, vShore).r;
+		float coast = smoothstep(0.0, 0.5, near);
+		/* The foam line is the painted coast itself: a mask pixel or so, and a few screen pixels. */
+		off = 1.0 - smoothstep(0.5 - 3.0 * aa - 0.12, 0.5 - aa, land);
+		/* The shallows hug the painted shore; past them, the floor's own depth. */
+		d = mix(max(d, 0.02), 0.0, coast);
+	} else {
+		wet = smoothstep(-0.0004, 0.0015, d);
+		off = smoothstep(0.0, 0.004, d);
+	}
 	wet *= smoothstep(0.0, 6.0, vRim);
 	if (wet <= 0.001) discard;
 
@@ -108,11 +144,11 @@ void main() {
 	float shore = 1.0 - smoothstep(0.0, 0.025, d);
 	float roll = sin(d * 700.0 - uTime * 1.6 + noise(p * 3.0) * 4.0) * 0.5 + 0.5;
 	float foam = shore * smoothstep(0.55, 0.95, roll) * (0.5 + 0.5 * noise(p * 9.0 + uTime * 0.3));
-	foam += (1.0 - smoothstep(0.0, 0.004, d)) * 0.75;
+	foam += (1.0 - off) * 0.75;
 	col = mix(col, uFoam, clamp(foam, 0.0, 1.0) * 0.85);
 
 	/* Shallows let the floor show; the open sea does not. */
-	float alpha = uOpacity * mix(0.5, 1.0, deep) * wet;
+	float alpha = uOpacity * mix(0.62, 1.0, deep) * wet;
 	alpha = max(alpha, clamp(foam, 0.0, 1.0) * uOpacity * wet);
 	gl_FragColor = vec4(col, alpha);
 	#include <colorspace_fragment>
@@ -129,7 +165,12 @@ export function waterMaterial(look: WaterLook): WaterMaterial {
 		uSun: { value: new Vector3(0.45, 0.8, 0.4).normalize() },
 		uOpacity: { value: look.opacity },
 		uDepthScale: { value: 1 },
-		uWave: { value: 0.1 }
+		uWave: { value: 0.1 },
+		uDepthMap: { value: null as Texture | null },
+		uHasDepthMap: { value: 0 },
+		uShore: { value: null as Texture | null },
+		uShoreNear: { value: null as Texture | null },
+		uHasShore: { value: 0 }
 	};
 	let base = look.opacity;
 	let fade = 1;
@@ -161,6 +202,15 @@ export function waterMaterial(look: WaterLook): WaterMaterial {
 		setScale(depth, wave) {
 			uniforms.uDepthScale.value = depth;
 			uniforms.uWave.value = wave;
+		},
+		setDepthMap(t) {
+			uniforms.uDepthMap.value = t;
+			uniforms.uHasDepthMap.value = t ? 1 : 0;
+		},
+		setShore(t, near) {
+			uniforms.uShore.value = t;
+			uniforms.uShoreNear.value = near;
+			uniforms.uHasShore.value = t && near ? 1 : 0;
 		}
 	};
 }

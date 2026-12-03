@@ -18,8 +18,7 @@ export const LOD = {
 	region: 4200,
 	peninsula: 1800,
 	cities: 900,
-	sites: 520,
-	model: 380
+	sites: 520
 } as const;
 
 /** 0 at the region threshold, 1 once the peninsula fills the view. */
@@ -122,31 +121,6 @@ export const LABEL_NUDGE: Record<string, [number, number]> = {
 
 export function labelNudge(id: string): [number, number] {
 	return LABEL_NUDGE[id] ?? [0, 0];
-}
-
-/** Distance from the view's centre, in half-screens (0 at the middle, ~1 at a corner). */
-export function screenDist(x: number, y: number, width: number, height: number): number {
-	if (!width || !height) return Infinity;
-	return Math.hypot((x / width) * 2 - 1, (y / height) * 2 - 1);
-}
-
-const MODEL_IN = 0.16;
-const MODEL_OUT = 0.34;
-
-/**
- * The stage model the view has come down on. `held` is the one already open:
- * it stays until the view pulls back or the pill leaves the middle.
- */
-export function modelCandidate(held: string | null, points: { id: string; dist: number }[], span: number): string | null {
-	if (held) {
-		const still = points.find((p) => p.id === held);
-		if (still && still.dist < MODEL_OUT && span < LOD.model * 1.6) return held;
-		return null;
-	}
-	let best: { id: string; dist: number } | null = null;
-	for (const p of points) if (!best || p.dist < best.dist) best = p;
-	if (best && best.dist < MODEL_IN && span < LOD.model) return best.id;
-	return null;
 }
 
 /** Names that fit: lower rank wins, the rest wait for a closer view. */

@@ -25,14 +25,15 @@
 		type CosmosScope,
 		type FishEyeId
 	} from '$lib/cosmos';
-	import { forgetPaint, samhanBox, labelOn, labelsAt, paintCosmos, paintPangaea, paintSamhanLine, paintWidth, uncrowded, type CosmosData, type CosmosShown } from '$lib/cosmosLayer';
+	import { forgetPaint, shoreMask, samhanBox, labelOn, labelsAt, paintCosmos, paintPangaea, paintSamhanLine, paintWidth, uncrowded, type CosmosData, type CosmosShown } from '$lib/cosmosLayer';
 	import { featherInset } from '$lib/mapLod';
 	import { settledYear } from '$lib/borders';
 	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type WorldDem } from '$lib/worldRelief';
-	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, waterGeometry } from './reliefMesh';
+	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, waterDepth, waterGeometry, waterNear, waterShore } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
 	import CosmosClouds from './CosmosClouds.svelte';
+	import { ambientBeat } from './ambient';
 	import CosmosName from './CosmosName.svelte';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
 	import { getKit, type Vec3 } from '../../kit.svelte';
@@ -365,18 +366,48 @@
 		setFishEye(fish);
 		return scopeFrame(scope).fit.w / 50;
 	});
-	/** Full paint buffer for rim sampling (one read per paint, not per vertex). */
+	/**
+	 * A small copy of a paint, read back once, for the rim walls' colours. The walls
+	 * are as coarse as the relief grid, so a thousand pixels across is plenty; reading
+	 * the full sheet back cost about a tenth of a second on every year step.
+	 */
+	const rimSheet = document.createElement('canvas');
+	function shrunk(src: HTMLCanvasElement): { w: number; h: number; data: Uint8ClampedArray } {
+		const k = Math.min(1, 1024 / Math.max(src.width, src.height));
+		const w = Math.max(1, Math.round(src.width * k));
+		const h = Math.max(1, Math.round(src.height * k));
+		if (rimSheet.width !== w || rimSheet.height !== h) {
+			rimSheet.width = w;
+			rimSheet.height = h;
+		}
+		const ctx = rimSheet.getContext('2d', { willReadFrequently: true })!;
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, w, h);
+		ctx.imageSmoothingEnabled = true;
+		ctx.drawImage(src, 0, 0, w, h);
+		return { w, h, data: ctx.getImageData(0, 0, w, h).data };
+	}
+	onDestroy(() => {
+		rimSheet.width = rimSheet.height = 0;
+	});
+	/** Paint buffer for rim sampling (one read per paint, not per vertex). */
 	let rimBuf = $state.raw<{ w: number; h: number; data: Uint8ClampedArray; frame: { x: number; y: number; w: number; h: number } } | null>(null);
+	/**
+	 * On the round frames, read once per paint sheet, not per year: the borders never
+	 * reach the discs' rim, and a read-back stalls on the GPU (about 60 ms) on every
+	 * step of a play-through. The square frames' walls do cut through kingdoms, so
+	 * they follow the borders as they settle.
+	 */
+	const rimYear = $derived(field?.inside ? 0 : settledYear(year));
 	$effect(() => {
 		void texture;
-		void year;
+		void rimYear;
 		setFishEye(fish);
 		if (!sheet.width || !field) {
 			rimBuf = null;
 			return;
 		}
-		const ctx = sheet.getContext('2d')!;
-		rimBuf = { w: sheet.width, h: sheet.height, data: ctx.getImageData(0, 0, sheet.width, sheet.height).data, frame: field.box };
+		rimBuf = { ...shrunk(sheet), frame: field.box };
 	});
 	let panRim = $state.raw<{ w: number; h: number; data: Uint8ClampedArray; frame: { x: number; y: number; w: number; h: number } } | null>(null);
 	$effect(() => {
@@ -385,13 +416,7 @@
 			panRim = null;
 			return;
 		}
-		const ctx = pangaeaSheet.getContext('2d')!;
-		panRim = {
-			w: pangaeaSheet.width,
-			h: pangaeaSheet.height,
-			data: ctx.getImageData(0, 0, pangaeaSheet.width, pangaeaSheet.height).data,
-			frame: pangaea.box
-		};
+		panRim = { ...shrunk(pangaeaSheet), frame: pangaea.box };
 	});
 	const colorOf = (buf: typeof rimBuf, x: number, y: number): [number, number, number] => {
 		if (!buf) return [0.45, 0.4, 0.34];
@@ -400,7 +425,19 @@
 		const i = (Math.floor(v * buf.h) * buf.w + Math.floor(u * buf.w)) * 4;
 		return [buf.data[i] / 255, buf.data[i + 1] / 255, buf.data[i + 2] / 255];
 	};
-	const ground = $derived.by(() => {
+	/** Shore mask pixels on the field's long side. Samhan's own grid is already fine. */
+	const SHORE_LONG: Record<CosmosScope, number> = { samhan: 2048, sphere: 3072, world: 3072, cosmos: 4096 };
+	/**
+	 * The ground in three parts, so each rebuilds only for its own reasons: the relief
+	 * when the field changes, the rim walls when their paint does, the sea when the
+	 * field or the coast does. A year step used to rebuild all three.
+	 */
+	const relief = $derived.by(() => {
+		setFishEye(fish);
+		setCosmosSplit(1);
+		return field && pangaea ? morphGeometry(field, pangaea) : null;
+	});
+	const walls = $derived.by(() => {
 		setFishEye(fish);
 		setCosmosSplit(1);
 		if (!field || !pangaea) return null;
@@ -410,21 +447,39 @@
 		setCosmosSplit(0);
 		const pangaeaWall = wallGeometry(pangaea, layout, -lift, (x, y) => colorOf(panRim, x, y));
 		setCosmosSplit(1);
-		return {
-			mesh: morphGeometry(field, pangaea),
-			presentWall,
-			pangaeaWall,
-			water: terrain ? waterGeometry(field, layout) : null
+		return { presentWall, pangaeaWall };
+	});
+	const water = $derived.by(() => {
+		setFishEye(fish);
+		setCosmosSplit(1);
+		if (!field || !terrain) return null;
+		/* The shore from the paint, a few pixels a screen pixel at the framed scope. */
+		return waterGeometry(field, layout, data ? shoreMask(data, field.box, SHORE_LONG[field.scope]) : null);
+	});
+	const ground = $derived(relief && walls ? { mesh: relief, ...walls, water } : null);
+	$effect(() => {
+		const g = relief;
+		invalidate();
+		return () => g?.dispose();
+	});
+	$effect(() => {
+		const g = walls;
+		invalidate();
+		return () => {
+			g?.presentWall.dispose();
+			g?.pangaeaWall.dispose();
 		};
 	});
 	$effect(() => {
-		const g = ground;
+		const g = water;
+		sea.setDepthMap(waterDepth(g));
+		sea.setShore(waterShore(g), waterNear(g));
 		invalidate();
 		return () => {
-			g?.mesh.dispose();
-			g?.presentWall.dispose();
-			g?.pangaeaWall.dispose();
-			g?.water?.dispose();
+			waterDepth(g)?.dispose();
+			waterShore(g)?.dispose();
+			waterNear(g)?.dispose();
+			g?.dispose();
 		};
 	});
 	/** The sea's surface: coloured by the depth under it, moving, with surf on the shore. */
@@ -432,6 +487,7 @@
 	onDestroy(() => sea.mat.dispose());
 	$effect(() => {
 		sea.setLook(kit.palette.light ? WATER_LIGHT : WATER_DARK);
+		groundMat.setNight(!kit.palette.light);
 		invalidate();
 	});
 	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
@@ -443,15 +499,13 @@
 	/* —— the world's clock: water and clouds move on it, gently, and stop for reduced motion —— */
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	let clock = 0;
-	let sinceFrame = 0;
+	const beat = ambientBeat();
 	useTask(
 		(delta) => {
 			if (still || document.hidden) return;
 			clock += Math.min(delta, 0.1);
-			sinceFrame += delta;
-			/* About 24 frames a second is plenty for water; the map rests between them. */
-			if (sinceFrame < 1 / 24) return;
-			sinceFrame = 0;
+			/* The shared ambient beat is plenty for water; the map rests between beats. */
+			if (!beat()) return;
 			sea.setTime(clock);
 			invalidate();
 		},
@@ -629,8 +683,10 @@
 		return () => g?.dispose();
 	});
 	const gold = new Tween(0, { duration: 700, easing: cubicInOut });
+	/** Close in, the kingdoms' own borders take over and a frame-wide line would only be a thick band. */
+	const goldOn = $derived(wide && kit.zoom.k < 2.4);
 	$effect(() => {
-		gold.set(wide ? 1 : 0, kit.instant ? { duration: 0 } : undefined);
+		gold.set(goldOn ? 1 : 0, kit.instant ? { duration: 0 } : undefined);
 	});
 	$effect(() => {
 		void gold.current;
@@ -663,6 +719,8 @@
 		void beacon.current;
 		invalidate();
 	});
+	/** The beacon is sized for the framed scope; closer in it shrinks, so it marks Tamla instead of flooding Samhan. */
+	const beaconShrink = $derived(1 / Math.pow(Math.max(1, kit.zoom.k), 0.8));
 	const tamla = $derived.by(() => {
 		setFishEye(fish);
 		const [x, y] = cosmosProject(...TAMLA_AT);
@@ -725,7 +783,7 @@
 			<T.MeshBasicMaterial color="#f2c14e" transparent opacity={0.5 * fade.current * split} depthWrite={false} toneMapped={false} />
 		</T.Mesh>
 		<!-- Tamla: orange light — a bright pool on the island, a thick shaft, a wide bloom -->
-		<T.Group position={[tamla.wx, tamla.ground, tamla.wz]}>
+		<T.Group position={[tamla.wx, tamla.ground, tamla.wz]} scale={beaconShrink}>
 			<T.Mesh position.y={beacon.current[1] * 0.15} scale={[beacon.current[1] * 3.2, beacon.current[1] * 0.45, beacon.current[1] * 3.2]}>
 				<T.SphereGeometry args={[1, 24, 16]} />
 				<T.MeshBasicMaterial
@@ -773,7 +831,7 @@
 			<T.PointLight
 				color="#ff7a00"
 				intensity={(scope === 'cosmos' ? 26 : scope === 'world' ? 12 : 5) * split}
-				distance={scope === 'cosmos' ? 70 : scope === 'world' ? 28 : 10}
+				distance={(scope === 'cosmos' ? 70 : scope === 'world' ? 28 : 10) * beaconShrink}
 				decay={2}
 				position={[0, beacon.current[0] * 0.7, 0]}
 			/>

@@ -632,6 +632,88 @@ export function landRaster(d: CosmosData, box: SheetBox, nx: number, ny: number)
 	return out;
 }
 
+/**
+ * The painted land as a fine, anti-aliased mask over `box` (255 on land, 0 at sea,
+ * between on the coast), `long` pixels on its long side. The water shader cuts the
+ * shore from it, so the coast follows the paint rather than the coarse relief grid.
+ * Kept for the last few boxes: the ground rebuilds often and the coast does not move.
+ */
+type ShoreMask = { data: Uint8Array; w: number; h: number; near: { data: Uint8Array; w: number; h: number } };
+const masks = new Map<string, ShoreMask>();
+export function shoreMask(d: CosmosData, box: SheetBox, long: number): ShoreMask {
+	const w = box.w >= box.h ? long : Math.max(2, Math.round((long * box.w) / box.h));
+	const h = box.h >= box.w ? long : Math.max(2, Math.round((long * box.h) / box.w));
+	const key = `${box.x}|${box.y}|${box.w}|${box.h}|${w}|${h}|${projectionVer()}|${d.land.length}`;
+	const hit = masks.get(key);
+	if (hit) return hit;
+	const c = canvas(w, h);
+	const ctx = c.getContext('2d', { willReadFrequently: true })!;
+	ctx.setTransform(w / box.w, 0, 0, h / box.h, (-box.x * w) / box.w, (-box.y * h) / box.h);
+	ctx.fillStyle = '#fff';
+	fillLand(ctx, d);
+	const px = ctx.getImageData(0, 0, w, h).data;
+	const data = new Uint8Array(w * h);
+	for (let i = 0; i < data.length; i++) data[i] = px[i * 4 + 3];
+	c.width = c.height = 0;
+	if (masks.size >= 3) masks.delete(masks.keys().next().value!);
+	const out = { data, w, h, near: nearShore(data, w, h) };
+	masks.set(key, out);
+	return out;
+}
+
+/**
+ * The mask, a quarter the size and blurred: how much land is near each point. 0 out
+ * at sea, about half on the coast. The surf and the shallows follow it, so they hug
+ * the painted shore rather than the relief grid's cells.
+ */
+function nearShore(src: Uint8Array, w: number, h: number): { data: Uint8Array; w: number; h: number } {
+	const q = 4;
+	const nw = Math.max(1, Math.floor(w / q));
+	const nh = Math.max(1, Math.floor(h / q));
+	let a = new Float32Array(nw * nh);
+	for (let j = 0; j < nh; j++)
+		for (let i = 0; i < nw; i++) {
+			let s = 0;
+			for (let y = 0; y < q; y++) {
+				const row = (j * q + y) * w + i * q;
+				for (let x = 0; x < q; x++) s += src[row + x];
+			}
+			a[j * nw + i] = s / (q * q);
+		}
+	let b = new Float32Array(nw * nh);
+	const r = 2;
+	for (let pass = 0; pass < 2; pass++) {
+		for (let j = 0; j < nh; j++)
+			for (let i = 0; i < nw; i++) {
+				let s = 0;
+				let n = 0;
+				for (let k = -r; k <= r; k++) {
+					const ii = i + k;
+					if (ii < 0 || ii >= nw) continue;
+					s += a[j * nw + ii];
+					n++;
+				}
+				b[j * nw + i] = s / n;
+			}
+		for (let j = 0; j < nh; j++)
+			for (let i = 0; i < nw; i++) {
+				let s = 0;
+				let n = 0;
+				for (let k = -r; k <= r; k++) {
+					const jj = j + k;
+					if (jj < 0 || jj >= nh) continue;
+					s += b[jj * nw + i];
+					n++;
+				}
+				a[j * nw + i] = s / n;
+			}
+	}
+	const data = new Uint8Array(nw * nh);
+	for (let p = 0; p < data.length; p++) data[p] = Math.round(a[p]);
+	b = a = new Float32Array(0);
+	return { data, w: nw, h: nh };
+}
+
 /** Baked land + the mythic additions − the cuts, in the context's current fill style and transform. */
 function fillLand(ctx: CanvasRenderingContext2D, d: CosmosData) {
 	ctx.fill(path2d(d.land), 'evenodd');

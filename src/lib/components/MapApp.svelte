@@ -10,8 +10,6 @@
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
-	import MapDive from '$lib/components/MapDive.svelte';
-	import type { StageSite } from '$lib/stage/sites';
 	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
@@ -43,28 +41,6 @@
 	let hovered = $state<Place | null>(focused);
 	/** The place card, open after a marker is clicked (or on the place the map was opened at). */
 	let picked = $state<Place | null>(focused);
-	/** A stage model opened by zooming in on its city. */
-	let dive = $state<StageSite | null>(null);
-	/** A clicked pill stays open until the reader leaves it. */
-	let pinned = false;
-	/** After leaving, ignore the same pill until the view pulls back. */
-	let latch = false;
-	function onenter(site: StageSite) {
-		pinned = true;
-		latch = false;
-		dive = site;
-	}
-	function onauto(site: StageSite | null) {
-		if (pinned) return;
-		if (site && latch) return;
-		if (!site) latch = false;
-		dive = site;
-	}
-	function leaveDive() {
-		pinned = false;
-		latch = true;
-		dive = null;
-	}
 	let zoomTo = $state<{ n: number; u: number; v: number; k: number } | null>(null);
 	let zoomN = 0;
 	function flyTo(u: number, v: number, k: number) {
@@ -207,13 +183,6 @@
 		}
 	}
 
-	let seenScope = '';
-	$effect(() => {
-		const s = scope;
-		if (seenScope && seenScope !== s && dive) leaveDive();
-		seenScope = s;
-	});
-
 	onMount(() => {
 		warm3d();
 		try {
@@ -242,10 +211,6 @@
 <svelte:window
 	onkeydown={(e) => {
 		if (e.key !== 'Escape') return;
-		if (dive) {
-			leaveDive();
-			return;
-		}
 		if (picked && !wikiId) picked = null;
 		else if (!wikiId) onclose?.();
 	}}
@@ -279,8 +244,6 @@
 					onpick={pick}
 					onwiki={openWiki}
 					onscope={(s) => (scope = s)}
-					ondive={onauto}
-					onenter={onenter}
 				/>
 			{/snippet}
 			<!-- One frame for every view: 2D and 3D, near and far, all fill the same box. -->
@@ -322,8 +285,6 @@
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
-						ondive: onauto,
-						onenter,
 						onzoomto: flyTo
 					}}
 				>
@@ -332,9 +293,6 @@
 					{/snippet}
 				</KitStage>
 			</div>
-			{#if dive}
-				<MapDive site={dive} {year} {ko} onback={leaveDive} />
-			{/if}
 			<div class="chrome">
 				{#if onclose}
 					<button type="button" class="map-close" onclick={onclose} aria-label={ko ? '지도 닫기' : 'Close the map'}>

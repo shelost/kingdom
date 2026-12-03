@@ -43,8 +43,6 @@
 		insetAlpha,
 		keepRoom,
 		labelNudge,
-		modelCandidate,
-		screenDist,
 		showPill,
 		showPlace,
 		showRiver
@@ -52,7 +50,7 @@
 	import { MAP_TERRAIN, mapPalette } from '$lib/mapTerrain';
 	import { MAP_MARKERS, RIVERS, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { pillLabel, stagePills } from '$lib/stage/placeStage';
-	import { siteFlag, type StageSite } from '$lib/stage/sites';
+	import { siteFlag } from '$lib/stage/sites';
 	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type WorldDem } from '$lib/worldRelief';
 	import CosmosName from '$lib/components/diagrams/three/scenes/map/CosmosName.svelte';
 	import { openProfile } from '$lib/profiles.svelte';
@@ -86,8 +84,6 @@
 		mythic = true,
 		split = 1,
 		onwiki,
-		ondive,
-		onenter: _onenter,
 		road,
 		gaze = null,
 		arrows = [],
@@ -136,10 +132,6 @@
 		split?: number;
 		/** A name opens the wiki. Falls back to the profile card. */
 		onwiki?: (id: string) => void;
-		/** The view has come down on a stage model, or pulled back off it. */
-		ondive?: (site: StageSite | null) => void;
-		/** A pill was clicked. */
-		onenter?: (site: StageSite) => void;
 		/** A cord on the sheet. `here` is the stop this frame is standing on. */
 		road?: { here: number; points: { x: number; y: number }[] };
 		/** Sheet point the film camera holds. Absent, the reader pans. */
@@ -513,23 +505,6 @@
 			}
 		}
 		return keepRoom(items);
-	});
-
-	let held: string | null = null;
-	let told = '';
-	$effect(() => {
-		const points = pillsOn
-			? near.pills.map((p) => {
-					const at = hostAt(...p.xy);
-					return { id: p.site.id, dist: screenDist(at[0], at[1], width, height) };
-				})
-			: [];
-		const next = modelCandidate(held, points, span);
-		held = next;
-		const id = next ?? '';
-		if (id === told) return;
-		told = id;
-		ondive?.(next ? (near.pills.find((p) => p.site.id === next)?.site ?? null) : null);
 	});
 
 	function openPill(p: (typeof near.pills)[number]) {

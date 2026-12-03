@@ -5,7 +5,7 @@
  * cylinder (one living disc); the Cosmos keeps both discs, walled round. World
  * units, absolute (toMapWorld).
  */
-import { BufferGeometry, Float32BufferAttribute } from 'three';
+import { BufferGeometry, DataTexture, DataUtils, Float32BufferAttribute, HalfFloatType, LinearFilter, RedFormat, UnsignedByteType, type Texture } from 'three';
 import { LIVING_DISC, cosmosSplitOf, discsAt, originDisc, viewDiscs, type CosmosLayout, type Disc, type SheetBox } from '$lib/cosmos';
 import { toMapWorld } from '$lib/mapTerrain';
 import { heightAt, type ReliefField } from '$lib/worldRelief';
@@ -195,7 +195,10 @@ export function wallGeometry(
  * The sea's surface: a sheet at sea level over the cells whose floor sits below it,
  * so land stands out of the water. 저승's chasms stay dry.
  */
-export function waterGeometry(f: ReliefField, _layout: CosmosLayout): BufferGeometry | null {
+/** A land mask for the water's shore: one byte per pixel over the field's box (cosmosLayer's shoreMask). */
+export type ShoreMask = { data: Uint8Array; w: number; h: number; near: { data: Uint8Array; w: number; h: number } };
+
+export function waterGeometry(f: ReliefField, _layout: CosmosLayout, mask: ShoreMask | null = null): BufferGeometry | null {
 	const stride = Math.max(1, Math.round(Math.max(f.nx, f.ny) / 260));
 	const cols = steps(f.nx, stride);
 	const rows = steps(f.ny, stride);
@@ -230,6 +233,8 @@ export function waterGeometry(f: ReliefField, _layout: CosmosLayout): BufferGeom
 	const pos: number[] = [];
 	const dep: number[] = [];
 	const rim: number[] = [];
+	const uv: number[] = [];
+	const shore: number[] = [];
 	const index = new Int32Array(nc * rows.length).fill(-1);
 	const vert = (r: number, c: number) => {
 		const k = r * nc + c;
@@ -240,6 +245,8 @@ export function waterGeometry(f: ReliefField, _layout: CosmosLayout): BufferGeom
 		pos.push(wx, WATER_Y, wz);
 		dep.push(depth[k]);
 		rim.push(rimAt(x, y));
+		uv.push((cols[c] + 0.5) / f.nx, (rows[r] + 0.5) / f.ny);
+		shore.push((x - f.box.x) / f.box.w, (y - f.box.y) / f.box.h);
 		index[k] = pos.length / 3 - 1;
 		return index[k];
 	};
@@ -263,9 +270,56 @@ export function waterGeometry(f: ReliefField, _layout: CosmosLayout): BufferGeom
 	geo.setAttribute('normal', new Float32BufferAttribute(nrm, 3));
 	geo.setAttribute('depth', new Float32BufferAttribute(dep, 1));
 	geo.setAttribute('rim', new Float32BufferAttribute(rim, 1));
+	geo.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+	geo.setAttribute('shore', new Float32BufferAttribute(shore, 2));
 	geo.setIndex(idx);
+	geo.userData.depth = depthTexture(f, depthAt);
+	if (mask) {
+		geo.userData.mask = byteTexture(mask);
+		geo.userData.near = byteTexture(mask.near);
+	}
 	return geo;
 }
+
+/**
+ * The sea floor at the field's full resolution, for the water shader. The mesh is
+ * coarse (a vertex every few samples); read per vertex, the shore would be drawn
+ * straight across each triangle and show the mesh's facets. Sampled per pixel from
+ * this texture, it follows the land. Land is clamped shallow, so the filter finds
+ * the shore where the floor really crosses the surface.
+ */
+function depthTexture(f: ReliefField, depthAt: (i: number, j: number) => number): Texture {
+	const data = new Uint16Array(f.nx * f.ny);
+	for (let j = 0; j < f.ny; j++)
+		for (let i = 0; i < f.nx; i++) {
+			const v = depthAt(i, j);
+			/* Dry ground (저승, past the rims) stays far below, so the shader can tell it from a coast. */
+			data[j * f.nx + i] = DataUtils.toHalfFloat(v <= -1e4 ? -12000 : Math.max(-600, Math.min(12000, v)));
+		}
+	const t = new DataTexture(data, f.nx, f.ny, RedFormat, HalfFloatType);
+	t.magFilter = LinearFilter;
+	t.minFilter = LinearFilter;
+	t.generateMipmaps = false;
+	t.needsUpdate = true;
+	return t;
+}
+
+function byteTexture(m: { data: Uint8Array; w: number; h: number }): Texture {
+	const t = new DataTexture(m.data, m.w, m.h, RedFormat, UnsignedByteType);
+	t.magFilter = LinearFilter;
+	t.minFilter = LinearFilter;
+	t.generateMipmaps = false;
+	t.unpackAlignment = 1;
+	t.needsUpdate = true;
+	return t;
+}
+
+/** The depth texture a water geometry carries, if any. */
+export const waterDepth = (geo: BufferGeometry | null | undefined): Texture | null => (geo?.userData.depth as Texture | undefined) ?? null;
+/** The shore mask a water geometry carries, if any. */
+export const waterShore = (geo: BufferGeometry | null | undefined): Texture | null => (geo?.userData.mask as Texture | undefined) ?? null;
+/** Its blurred twin: land nearby, for the surf. */
+export const waterNear = (geo: BufferGeometry | null | undefined): Texture | null => (geo?.userData.near as Texture | undefined) ?? null;
 
 /** A patch of the same ground over `box`, `up` above it, for an overlay texture (the gold Samhan line). */
 export function drapeGeometry(f: ReliefField, box: SheetBox, up: number): BufferGeometry {
