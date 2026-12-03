@@ -1054,6 +1054,10 @@
 			align-self: start;
 			padding: max(0.75rem, env(safe-area-inset-top, 0px)) var(--pr) 0 var(--pl);
 		}
+		/* the site's language and theme switch sits in that corner on a phone */
+		.count {
+			display: none;
+		}
 		.info {
 			grid-area: 3 / 1;
 			max-width: none;
