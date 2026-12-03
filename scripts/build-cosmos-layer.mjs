@@ -9,18 +9,25 @@
  *   shows (the Han age, and 400–760), states of 40,000 km² and up, sorted into the
  *   regions Samhan named (the Western Court, Wa, the Northern Plains, India, Persia,
  *   Rome, the Southern Sea). Korean polities stay with the sheet's own dated sites.
- * - Land: Natural Earth 1:50m (public domain) via world-atlas.
+ * - Land: Natural Earth 1:10m (public domain) via world-atlas, and over the Samhan
+ *   sheet the 2D map's own coast (static/map-land.svg), so the peninsula keeps its
+ *   ragged west and south coasts and the islands of the Dadohae, the Yellow Sea and the
+ *   Korea Strait. The land path is filled even-odd (see below).
  *
  * Outlines thin with distance from the peninsula (Douglas–Peucker), and paths are
  * relative integer moves, so the file stays small.
  *
+ * Near the peninsula points keep a tenth of a sheet unit (about 230 m); elsewhere whole units.
+ *
  *   node scripts/build-cosmos-layer.mjs [path/to/marble]
+ *   node scripts/build-cosmos-layer.mjs --land   (rebuild only the land, keeping the polities)
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
 import { cosmosBase } from '../src/lib/cosmos.ts';
 
-const MARBLE = process.argv[2] ?? '../marble';
+const LAND_ONLY = process.argv.includes('--land');
+const MARBLE = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '../marble';
 const DATA = `${MARBLE}/static/data`;
 const OUT = 'static/map-cosmos.json';
 /** Year spans the stage can open on. */
@@ -34,6 +41,8 @@ const LON = [-40, 182];
 const LAT = [-48, 82];
 /** The peninsula, in sheet units: outlines are finest here. */
 const HOME = [300, 500];
+/** Sheet units around HOME drawn at full detail: the peninsula, Tamla, the Korea Strait, Liaodong. */
+const NEAR = 330;
 
 const KOREAN = new Set([
 	'Gojoseon', 'Korean Jin', 'Byeonhan', 'Dongye', 'Jinhan', 'Mahan', 'Goguryeo', 'Dong-okjeo', 'Tamna',
@@ -100,10 +109,17 @@ const ofThisSide = ([lon]) => lon > -100;
 const inReach = ([lon, lat]) => lon >= LON[0] - 8 && lon <= LON[1] && lat >= LAT[0] - 8 && lat <= LAT[1] + 8;
 
 /** Tolerance in sheet units: fine by the peninsula, coarse at the world's edge. */
-const tolAt = ([x, y]) => 0.9 + Math.hypot(x - HOME[0], y - HOME[1]) * 0.0042;
+const homeDist = ([x, y]) => Math.hypot(x - HOME[0], y - HOME[1]);
+const tolAt = (p) => {
+	const d = homeDist(p);
+	return d < NEAR ? 0.3 + d * 0.006 : 0.9 + d * 0.0042;
+};
+/** Tenths near the peninsula, whole units beyond. */
+const snap = ([x, y]) => (homeDist([x, y]) < NEAR ? [Math.round(x * 10) / 10, Math.round(y * 10) / 10] : [Math.round(x), Math.round(y)]);
+const num = (v) => String(Math.round(v * 10) / 10);
 
 /** Douglas–Peucker on a closed ring: split at the point farthest from the start, so the chord is never zero. */
-function simplify(pts) {
+function simplify(pts, tol = tolAt) {
 	if (pts.length < 4) return pts;
 	const keep = new Uint8Array(pts.length);
 	let split = 0;
@@ -130,7 +146,7 @@ function simplify(pts) {
 		for (let i = a + 1; i < b; i++) {
 			const [px, py] = pts[i];
 			const d = Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / len;
-			const excess = d - tolAt(pts[i]);
+			const excess = d - tol(pts[i]);
 			if (excess > best) {
 				best = excess;
 				far = i;
@@ -144,17 +160,25 @@ function simplify(pts) {
 	return pts.filter((_, i) => keep[i]);
 }
 
-/** One ring as relative integer moves ("M x,y l dx,dy …z"); empty when it thins to nothing. */
-function ringPath(ring) {
-	if (!ring.some(inReach)) return '';
-	const pts = simplify(ring.filter(ofThisSide).map((p) => cosmosBase(...clampLL(p))).map(([x, y]) => [Math.round(x), Math.round(y)]));
-	if (pts.length < 3) return '';
+/** A lon/lat ring in sheet units, thinned; null when it is out of reach or thins to nothing. */
+function ringPts(ring) {
+	if (!ring.some(inReach)) return null;
+	const pts = simplify(ring.filter(ofThisSide).map((p) => snap(cosmosBase(...clampLL(p)))));
+	return pts.length < 3 ? null : pts;
+}
+
+/** One lon/lat ring as relative moves ("M x,y l dx,dy …z"); empty when it thins to nothing. */
+const ringPath = (ring) => toPath(ringPts(ring));
+
+/** Sheet points as relative moves; empty when fewer than three distinct points are left. */
+function toPath(pts) {
+	if (!pts || pts.length < 3) return '';
 	const out = [];
 	let [px, py] = pts[0];
 	for (let i = 1; i < pts.length; i++) {
 		const [x, y] = pts[i];
 		if (x === px && y === py) continue;
-		out.push(`${x - px},${y - py}`);
+		out.push(`${num(x - px)},${num(y - py)}`);
 		[px, py] = [x, y];
 	}
 	if (out.length < 2) return '';
@@ -165,13 +189,14 @@ const polygons = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'Mu
 const overlaps = (f, t) => SPANS.some(([a, b]) => t >= a && f <= b);
 
 /* —————————— polities —————————— */
-if (!existsSync(`${DATA}/index.json`)) throw new Error(`marble data not found at ${DATA}`);
-const index = JSON.parse(readFileSync(`${DATA}/index.json`, 'utf8'));
-const names = [];
+const kept = LAND_ONLY ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+if (!kept && !existsSync(`${DATA}/index.json`)) throw new Error(`marble data not found at ${DATA}`);
+const index = kept ? { chunks: [] } : JSON.parse(readFileSync(`${DATA}/index.json`, 'utf8'));
+const names = kept?.names ?? [];
 const nameIndex = new Map();
-const shapes = [];
+const shapes = kept?.shapes ?? [];
 const shapeIndex = new Map();
-const rows = [];
+const rows = kept?.rows ?? [];
 for (const chunk of index.chunks) {
 	if (!SPANS.some(([a, b]) => chunk.to >= a && chunk.from <= b)) continue;
 	const topo = JSON.parse(readFileSync(`${DATA}/${chunk.file}`, 'utf8'));
@@ -200,14 +225,85 @@ for (const chunk of index.chunks) {
 }
 
 /* —————————— land —————————— */
-const landTopo = JSON.parse(readFileSync('node_modules/world-atlas/land-50m.json', 'utf8'));
-const land = feature(landTopo, landTopo.objects.land)
+/**
+ * Natural Earth everywhere, except over the Samhan sheet (static/map-land.svg, the
+ * 2D map's own coast, far finer: the Dadohae, the west-coast tidal islands, the
+ * Korea Strait), which stands in for it inside SHEET. Near the peninsula the cosmos
+ * projection is the sheet's, so the two meet without a step.
+ *
+ * No polygon clipping: the path is filled even-odd, and inside SHEET the Natural Earth
+ * rings cancel against their own copies clipped to SHEET, while SHEET itself minus the
+ * sheet's sea (clipped to SHEET) leaves the sheet's land.
+ */
+const SHEET = { x: 0, y: 0, w: 595, h: 842 };
+
+/** Sutherland–Hodgman: a closed ring cut to SHEET. */
+function clipToSheet(pts) {
+	const edges = [
+		[(p) => p[0] >= SHEET.x, (a, b) => cut(a, b, 0, SHEET.x)],
+		[(p) => p[0] <= SHEET.x + SHEET.w, (a, b) => cut(a, b, 0, SHEET.x + SHEET.w)],
+		[(p) => p[1] >= SHEET.y, (a, b) => cut(a, b, 1, SHEET.y)],
+		[(p) => p[1] <= SHEET.y + SHEET.h, (a, b) => cut(a, b, 1, SHEET.y + SHEET.h)]
+	];
+	function cut(a, b, k, v) {
+		const t = (v - a[k]) / (b[k] - a[k]);
+		return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+	}
+	let out = pts;
+	for (const [inside, at] of edges) {
+		const src = out;
+		out = [];
+		for (let i = 0; i < src.length; i++) {
+			const a = src[(i + src.length - 1) % src.length];
+			const b = src[i];
+			if (inside(b)) {
+				if (!inside(a)) out.push(at(a, b));
+				out.push(b);
+			} else if (inside(a)) out.push(at(a, b));
+		}
+		if (!out.length) return null;
+	}
+	return out.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+}
+
+/** The sheet's sea as rings of absolute points (its path uses M, L, H, V, Z). */
+function sheetSea() {
+	const svg = readFileSync('static/map-land.svg', 'utf8');
+	const d = svg.match(/<path[^>]* d="([^"]+)"/)[1];
+	const rings = [];
+	let ring = [];
+	let x = 0;
+	let y = 0;
+	for (const [, op, args] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/g)) {
+		const n = (args.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+		if (op === 'M' || op === 'Z') {
+			if (ring.length > 2) rings.push(ring);
+			ring = [];
+		}
+		if (op === 'M' || op === 'L') for (let i = 0; i + 1 < n.length; i += 2) ring.push([(x = n[i]), (y = n[i + 1])]);
+		else if (op === 'H') for (const v of n) ring.push([(x = v), y]);
+		else if (op === 'V') for (const v of n) ring.push([x, (y = v)]);
+	}
+	if (ring.length > 2) rings.push(ring);
+	return rings;
+}
+
+const landTopo = JSON.parse(readFileSync('node_modules/world-atlas/land-10m.json', 'utf8'));
+const worldRings = feature(landTopo, landTopo.objects.land)
 	.features.flatMap((f) => polygons(f.geometry))
-	.flatMap((rings) => rings.map(ringPath))
-	.join('');
+	.flatMap((rings) => rings.map(ringPts))
+	.filter(Boolean);
+/** About 280 m: the sheet's coves and skerries stay. */
+const sheetTol = () => 0.12;
+const land = [
+	...worldRings.map(toPath),
+	...worldRings.map((r) => toPath(clipToSheet(r))),
+	`M${SHEET.x},${SHEET.y}l${SHEET.w},0 0,${SHEET.h} ${-SHEET.w},0z`,
+	...sheetSea().map((r) => toPath(simplify(clipToSheet(r) ?? [], sheetTol)))
+].join('');
 
 const out = JSON.stringify({
-	source: 'Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0) · Natural Earth 1:50m land (public domain)',
+	source: 'Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0) · Natural Earth 1:10m land (public domain) · the Samhan sheet coast (static/map-land.svg)',
 	names,
 	shapes,
 	rows,
