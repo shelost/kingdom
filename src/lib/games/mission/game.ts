@@ -21,8 +21,8 @@ import { W, lastWords, timeText } from './words';
 
 /** The reaper reads with the red book held up before him. */
 const READ: Pose = { ox: -1.3, oz: 0.25, oe: 1.35, ot: 0.5, headX: 0.12 };
-const WALK = 3.1;
-const RUN = 6.2;
+const WALK = 5;
+const RUN = 9.9;
 const PALE = '#dfe6ff';
 const SPACING = 1.45;
 const TRAIL = 320;

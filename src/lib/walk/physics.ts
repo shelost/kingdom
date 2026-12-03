@@ -163,7 +163,7 @@ export function over(s: Solid, x: number, z: number, pad: number): boolean {
 
 /* ------------------------------------------------------------------ the walker */
 
-export const WALK = { radius: 0.3, height: 1.74, step: 0.38, gravity: 24, jump: 7.4, walk: 2.1, run: 5.4, sprint: 8.2, swimDepth: 1.15 };
+export const WALK = { radius: 0.3, height: 1.74, step: 0.38, gravity: 24, jump: 7.4, walk: 3.4, run: 8.6, sprint: 12.8, swimDepth: 1.15 };
 
 export type Body = {
 	x: number;
