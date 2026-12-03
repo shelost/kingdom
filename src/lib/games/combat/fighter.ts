@@ -125,6 +125,8 @@ export type Fighter = {
 
 const WALK = 1;
 const BACK = 0.72;
+/** Metres a second a fighter of speed 1 steps in at (was 3.3; quickened for the whole cast). */
+const PACE = 5.3;
 const DODGE_SPEED = 8.6;
 const DODGE_TIME = 0.36;
 const PARRY = 0.15;
@@ -274,7 +276,7 @@ export function makeFighter(spec: FighterSpec, actor: Actor, team: number): Figh
 					if (l > 0.08) {
 						// stepping away from where it faces is slower than stepping in
 						const along = (it.mx * fx + it.mz * fz) / Math.max(l, 1e-6);
-						const k = spec.speed * slow * (along < -0.3 ? BACK : WALK) * 3.3;
+						const k = spec.speed * slow * (along < -0.3 ? BACK : WALK) * PACE;
 						pos.x += it.mx * k * dt;
 						pos.z += it.mz * k * dt;
 						want = l * k * (along < -0.3 ? -1 : 1);

@@ -752,11 +752,14 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 	const animate: Figure['animate'] = (dt, s) => {
 		const sp = Math.abs(s.speed);
 		const run = Math.min(1, sp / 5.4);
-		const stride = 0.66 + run * 0.75;
+		// past a run the stride lengthens and the legs reach further, as a sprinter bounds, instead of
+		// the same stride turning over ever faster; at a run or slower nothing changes
+		const bound = Math.max(0, sp - 5.4);
+		const stride = 0.66 + run * 0.75 + bound * 0.13;
 		phase += (sp / stride) * dt * Math.PI;
 		breath += dt;
 		const moving = Math.min(1, sp / 0.6);
-		const amp = (0.34 + run * 0.5) * moving;
+		const amp = (0.34 + run * 0.5 + Math.min(0.3, bound * 0.04)) * moving;
 		const sw = Math.sin(phase);
 		const cw = Math.cos(phase);
 		const want: FigurePose = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, armL: 0, armR: 0, elbL: -0.12, elbR: -0.12, bob: 0, pitch: 0, headX: 0, roll: 0, twist: 0 };

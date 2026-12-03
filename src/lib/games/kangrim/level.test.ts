@@ -192,7 +192,8 @@ describe('the rules of the road', () => {
 	it('the road goes back only to cairns he has reached', () => {
 		const s = makeSim(parseLevel(yard(['S   c     c   E', '###############'])));
 		expect(travelTo(s, 1)).toBe(false);
-		steps(s, 150, press({ x: 1 }));
+		// on past the first cairn, and short of the second
+		for (let i = 0; i < 600 && s.body.x < 7; i++) stepSim(s, press({ x: 1 }));
 		expect(s.reached).toEqual([true, false]);
 		steps(s, 40, press({ x: 1 }));
 		expect(travelTo(s, 0)).toBe(true);
@@ -250,9 +251,9 @@ describe('The Three Hans', () => {
 		expect(s.phase, where).toBe('won');
 		expect(s.hearts).toBe(HEARTS);
 		expect(s.cakes).toBe(0);
-		// two to three minutes at a walk; a hand that never hesitates is quicker
-		expect(s.t).toBeGreaterThan(45);
-		expect(s.t).toBeLessThan(240);
+		// a minute and a half to two at a walk; a hand that never hesitates is quicker
+		expect(s.t).toBeGreaterThan(28);
+		expect(s.t).toBeLessThan(150);
 	});
 });
 

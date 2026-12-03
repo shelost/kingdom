@@ -19,6 +19,8 @@ One page per game. Read `docs/games.md` (the contract) first, then your own brie
 | 13 | Real Games | Yutnori · 윷놀이 (with Yeon Soryu) | Board Game | `yut` | `game-yut` | 5184 | batch 1 |
 | 14 | Real Games | Baduk · 바둑 (with Li Shimin) | Board Game | `baduk` | `game-baduk` | 5195 | batch 3 |
 | 15 | Real Games | Gyuku · 격구 (with the Hwarang) | Sport · Polo | `gyuku` | `game-gyuku` | 5196 | batch 3 |
+| 16 | Hearts (proposed) | Gabae · 가배 | Romance Sim | `gabae` | `game-gabae` | 5197 | design only |
+| 17 | Hearts (proposed) | The Last Spring of Sabi · 사비의 마지막 봄 | Court Drama | `sabi` | `game-sabi` | 5198 | design only |
 
 The genre labels for 7 and 8 were left open by the author ("?"); "Seek & Find" and "Farming Sim" are proposals until the author says otherwise. The Korean names are proposals too.
 

@@ -230,7 +230,7 @@ export type World = {
 export const REACH = 3.1;
 /** How far a bow or a wave is seen and answered. */
 export const HEAR = 8;
-export const SPEED = { walk: 1.8, run: 4.6, bot: 1.3, hurry: 2.2 };
+export const SPEED = { walk: 2.9, run: 7.4, bot: 1.3, hurry: 2.2 };
 
 const polar = (a: number, r: number) => ({ x: Math.cos(deg(a)) * r, z: Math.sin(deg(a)) * r });
 /** A figure's yaw to look from (x, z) toward (tx, tz). */

@@ -127,7 +127,8 @@ describe('a life', () => {
 		v.grounded = false;
 		v.on = -1;
 		v.jumps = 0;
-		run(b, 3, (i) => ({ x: -1, y: i < 12 ? 1 : 0, c: i === 0 }));
+		// back toward the walk until he stands on it (held on, he would run the length of it and off the far end)
+		run(b, 3, (i) => ({ x: v.grounded ? 0 : -1, y: i < 12 ? 1 : 0, c: i === 0 }));
 		expect(v.lives).toBe(3);
 		expect(v.grounded).toBe(true);
 	});

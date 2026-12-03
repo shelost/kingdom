@@ -44,9 +44,11 @@ const LAG_PER_DMG = 0.005;
 const LAG_PER_THROW = 0.0016;
 const LAG_MOST = 0.16;
 
-const GROUND_ACCEL = 80;
-const GROUND_STOP = 60;
-const GROUND_TURN = 120;
+// starting, stopping and turning on the stones take the time they did when the run was slower
+// (it is 1.6 times quicker now), so a stop slides only as much further as the run is faster
+const GROUND_ACCEL = 128;
+const GROUND_STOP = 96;
+const GROUND_TURN = 192;
 const AIR_ACCEL = 36;
 const AIR_DRAG = 5;
 const GRIP = 22;

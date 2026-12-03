@@ -40,7 +40,7 @@ export function plan(f: Field, at: P): { id: number; seed: Seed } {
 }
 
 /** Metres a second the boy walks, and seconds a piece of work takes. */
-export const SPEED = 3.4;
+export const SPEED = 5.4;
 export const WORK = 0.55;
 
 /**
