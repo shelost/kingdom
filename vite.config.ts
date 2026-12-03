@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { compactStoryJson } from './vite-plugin-story-json.ts';
 import { staticAssetHmr } from './vite-plugin-static-hmr.ts';
+import { r2Proxy } from './vite-plugin-r2.ts';
 
 const tweakpaneShim = fileURLToPath(new URL('./src/lib/shims/tweakpane.js', import.meta.url));
 
@@ -65,6 +66,7 @@ export default defineConfig({
 			})
 		}),
 		// After sveltekit() so our post-hook can splice before Kit's SSR catch-all.
-		staticAssetHmr()
+		staticAssetHmr(),
+		r2Proxy()
 	]
 });
