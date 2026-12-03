@@ -20,8 +20,24 @@ const meta: GameMeta = {
 	tint: '#4a4168',
 	status: 'soon',
 	order: 70,
-	realm: 'living'
-	// controls, touch and load are added by the game's builder; see the brief
+	realm: 'living',
+	controls: [
+		{ keys: 'W A S D', touch: { en: 'Left thumb', ko: '왼손 엄지' }, en: 'walk the square', ko: '장터 걷기' },
+		{ keys: 'Shift', touch: { en: 'Run', ko: '달리기' }, en: 'run (the crowd parts a little)', ko: '달리기 (사람들이 조금 비켜섭니다)' },
+		{ keys: 'Space (hold)', touch: { en: 'Call (hold)', ko: '부르기 (길게)' }, en: 'read the warrant over whoever is in reach: the name three times', ko: '곁에 있는 이에게 적패지 읽기: 이름을 세 번' },
+		{ keys: 'Click', touch: { en: 'Tap', ko: '누르기' }, en: 'walk to someone, or somewhere', ko: '그 사람이나 그곳으로 걸어가기' },
+		{ keys: 'Drag · Wheel', touch: { en: 'Drag · Pinch', ko: '끌기 · 두 손가락' }, en: 'look round; from his shoulder up to the whole square', ko: '둘러보기: 어깨 너머에서 장터 전체까지' },
+		{ keys: 'M', touch: { en: 'Places', ko: '장소' }, en: 'step at once to the gate, the well, the stalls or the shrine', ko: '서문·우물·가게·서낭당으로 바로 가기' }
+	],
+	touch: {
+		stick: true,
+		look: true,
+		buttons: [
+			{ id: 'a', en: 'Call', ko: '부르기' },
+			{ id: 'd', en: 'Run', ko: '달리기' }
+		]
+	},
+	load: () => import('./game')
 };
 
 export default meta;
