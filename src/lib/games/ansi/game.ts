@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { L, type GameContext, type GameHandle, type HudAction, type HudBar, type HudLine, type HudOption, type Text } from '../core/types';
 import { makeOrbit, stickToWorld } from '../core/camera';
-import { daylight } from '../world/kit';
+import { daylight, painted } from '../world/kit';
 import { makeFx } from '../world/fx';
 import { loadSite, type GameSite } from '../world/site';
 import type { Label } from '../core/labels';
@@ -37,6 +37,15 @@ const PLACE: Record<PlaceId, Text> = {
 };
 const TINT: Record<Kind, string> = { archer: '#f3e6c4', crossbow: '#8fc0ec', stone: '#d8c39a', fire: '#ff9a4a' };
 const BAR: Record<Front, string> = { gate: '#e0b050', east: '#d9d2c2', mound: '#c4a87c' };
+/** With a post chosen: 1–4 build, R raises, X clears. */
+const POST_KEYS: [string, string][] = [
+	['Digit1', 'archer'],
+	['Digit2', 'crossbow'],
+	['Digit3', 'stone'],
+	['Digit4', 'fire'],
+	['KeyR', 'raise'],
+	['KeyX', 'clear']
+];
 
 /* ------------------------------------------------------------------ the site, kept across Again */
 
@@ -183,6 +192,112 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	banners.castShadow = true;
 	root.add(banners);
 
+	/* ---------------------------------------------------------- the roads, trodden into the grass and cleared of trees */
+
+	const roadMat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, roughness: 1, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }));
+	for (const f of FRONTS) {
+		const pts = P.layout.roads[f].pts;
+		const line: [number, number][] = [];
+		for (let i = 1; i < pts.length; i++) {
+			const [ax, az] = pts[i - 1];
+			const [bx, bz] = pts[i];
+			const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 3));
+			for (let k = 0; k < n; k++) line.push([ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n]);
+		}
+		line.push(pts[pts.length - 1]);
+		const pos = new Float32Array(line.length * 9);
+		const colr = new Float32Array(line.length * 12);
+		const index: number[] = [];
+		const earth = new THREE.Color(f === 'mound' ? '#b59a70' : '#9c8660');
+		for (let i = 0; i < line.length; i++) {
+			const a = line[Math.max(0, i - 1)];
+			const b = line[Math.min(line.length - 1, i + 1)];
+			let tx = b[0] - a[0];
+			let tz = b[1] - a[1];
+			const l = Math.hypot(tx, tz) || 1;
+			tx /= l;
+			tz /= l;
+			const w = (f === 'mound' ? 9 : 6.5) * Math.min(1, 0.4 + i / 10);
+			for (let k = 0; k < 3; k++) {
+				const side = k - 1;
+				const x = line[i][0] - tz * w * side;
+				const z = line[i][1] + tx * w * side;
+				pos.set([x, ground(x, z) + 0.4, z], (i * 3 + k) * 3);
+				colr.set([earth.r, earth.g, earth.b, side ? 0 : 0.88 * Math.min(1, i / 4)], (i * 3 + k) * 4);
+			}
+			if (i) for (let k = 0; k < 2; k++) index.push((i - 1) * 3 + k, i * 3 + k, (i - 1) * 3 + k + 1, (i - 1) * 3 + k + 1, i * 3 + k, i * 3 + k + 1);
+		}
+		const g = keep(new THREE.BufferGeometry());
+		g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+		g.setAttribute('color', new THREE.BufferAttribute(colr, 4));
+		g.setIndex(index);
+		g.computeVertexNormals();
+		const road = new THREE.Mesh(g, roadMat);
+		road.receiveShadow = true;
+		road.renderOrder = 1;
+		root.add(road);
+	}
+	// the stage's trees and shrubs stand on the roads and at the wall foot: take those away
+	const lanes: number[] = [];
+	for (const f of FRONTS) {
+		const r = P.layout.roads[f];
+		for (let i = 1; i < r.pts.length; i++) lanes.push(r.pts[i - 1][0], r.pts[i - 1][1], r.pts[i][0], r.pts[i][1], 12);
+		for (const [x, z] of r.slots) lanes.push(x, z, x, z, 9);
+	}
+	const box = { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity };
+	for (let i = 0; i < lanes.length; i += 5) {
+		box.x0 = Math.min(box.x0, lanes[i] - 14, lanes[i + 2] - 14);
+		box.x1 = Math.max(box.x1, lanes[i] + 14, lanes[i + 2] + 14);
+		box.z0 = Math.min(box.z0, lanes[i + 1] - 14, lanes[i + 3] - 14);
+		box.z1 = Math.max(box.z1, lanes[i + 1] + 14, lanes[i + 3] + 14);
+	}
+	const onRoad = (x: number, z: number) => {
+		if (x < box.x0 || x > box.x1 || z < box.z0 || z > box.z1) return false;
+		for (let i = 0; i < lanes.length; i += 5) {
+			const ax = lanes[i];
+			const az = lanes[i + 1];
+			const dx = lanes[i + 2] - ax;
+			const dz = lanes[i + 3] - az;
+			const l2 = dx * dx + dz * dz;
+			const k = l2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)) : 0;
+			if ((ax + dx * k - x) ** 2 + (az + dz * k - z) ** 2 < lanes[i + 4] ** 2) return true;
+		}
+		return false;
+	};
+	const clearOff = (m: THREE.InstancedMesh, all: boolean) => {
+		const a = m.instanceMatrix.array as Float32Array;
+		const n = all ? m.instanceMatrix.count : m.count;
+		let hit = false;
+		for (let i = 0; i < n; i++) {
+			const o = i * 16;
+			if (a[o + 15] !== 1 || (a[o] === 0 && a[o + 5] === 0) || !onRoad(a[o + 12], a[o + 14])) continue;
+			for (let k = 0; k < 11; k++) a[o + k] = 0;
+			hit = true;
+		}
+		if (hit) m.instanceMatrix.needsUpdate = true;
+	};
+	const crowns: { m: THREE.InstancedMesh; v: number }[] = [];
+	const forest = site.site.root.getObjectByName('forest');
+	if (forest) {
+		const kids = forest.children.filter((o) => (o as THREE.InstancedMesh).isInstancedMesh) as THREE.InstancedMesh[];
+		for (let i = 0; i + 2 < kids.length; i += 3) {
+			crowns.push({ m: kids[i], v: -1 }, { m: kids[i + 1], v: -1 });
+			clearOff(kids[i + 2], true);
+		}
+	}
+	for (const name of ['cover-shrub', 'cover-rock', 'cover-grass', 'cover-flowers']) {
+		const m = site.site.root.getObjectByName(name) as THREE.InstancedMesh | undefined;
+		if (m?.isInstancedMesh) clearOff(m, true);
+	}
+	/** The forest re-sorts its crowns near and far as the camera moves; clear the roads again after it does. */
+	const keepRoadsClear = () => {
+		for (const c of crowns) {
+			if (c.m.instanceMatrix.version === c.v) continue;
+			clearOff(c.m, false);
+			c.v = c.m.instanceMatrix.version;
+		}
+	};
+
 	const ramGeo = keep(ramGeometry());
 	const towerGeo = keep(towerGeometry());
 	const engines = new Map<number, { mesh: THREE.Mesh; lurch: number }>();
@@ -217,6 +332,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const shotGeo = shotGeometries();
 	for (const g of Object.values(shotGeo)) keep(g);
 	const CAP: Record<Kind, number> = { archer: 180, crossbow: 50, stone: 30, fire: 30 };
+	const used: Record<Kind, number> = { archer: 0, crossbow: 0, stone: 0, fire: 0 };
 	const flying = {} as Record<Kind, THREE.InstancedMesh>;
 	for (const k of KINDS) {
 		const m = new THREE.InstancedMesh(shotGeo[k], vmat, CAP[k]);
@@ -238,14 +354,14 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	let heap: THREE.Mesh | null = null;
 	let heapRise = 1;
 	let stakes: THREE.InstancedMesh | null = null;
-	const heapAt = { x: P.mound.x - P.mound.dx * 114, z: P.mound.z - P.mound.dz * 114 };
+	const heapAt = { x: P.mound.x - P.mound.dx * 109, z: P.mound.z - P.mound.dz * 109 };
 	const raiseHeap = (rise: boolean) => {
 		if (heap) return;
 		const g = keep(new THREE.SphereGeometry(1, 22, 12));
 		heap = new THREE.Mesh(g, keep(new THREE.MeshStandardMaterial({ color: '#b89c72', roughness: 1, flatShading: true })));
-		heap.scale.set(15, 8.5, 20);
+		heap.scale.set(13, 4.2, 15);
 		heap.rotation.y = Math.atan2(P.mound.dx, P.mound.dz);
-		heap.position.set(heapAt.x, landHeight(heapAt.x, heapAt.z) - (rise ? 12 : 3), heapAt.z);
+		heap.position.set(heapAt.x, landHeight(heapAt.x, heapAt.z) - (rise ? 6 : 1), heapAt.z);
 		heap.receiveShadow = true;
 		heap.castShadow = true;
 		root.add(heap);
@@ -281,7 +397,17 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		}
 		const g = keep(new THREE.BufferGeometry());
 		g.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-		snow = new THREE.Points(g, keep(new THREE.PointsMaterial({ color: '#ffffff', size: 0.55, transparent: true, opacity: 0.92, depthWrite: false })));
+		const flake = keep(
+			painted(32, (c, n) => {
+				const grad = c.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+				grad.addColorStop(0, 'rgba(255,255,255,1)');
+				grad.addColorStop(0.45, 'rgba(255,255,255,0.85)');
+				grad.addColorStop(1, 'rgba(255,255,255,0)');
+				c.fillStyle = grad;
+				c.fillRect(0, 0, n, n);
+			})
+		);
+		snow = new THREE.Points(g, keep(new THREE.PointsMaterial({ color: '#ffffff', map: flake, size: 0.6, transparent: true, opacity: 0.95, depthWrite: false })));
 		snow.frustumCulled = false;
 		root.add(snow);
 		scene.fog = new THREE.Fog('#dde2e8', 320, 2600);
@@ -310,13 +436,16 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	/* ---------------------------------------------------------- the camera */
 
+	// `?at=gate` starts at a place; `?x=&z=&dist=&yaw=&pitch=` anywhere (for checking)
+	const sx = num('x', 506);
+	const sz = num('z', -32);
 	const start = (P.views as Record<string, View>)[ctx.params.at ?? ''] ?? {
-		x: 506,
-		y: landHeight(506, -32),
-		z: -32,
-		yaw: -1.78,
-		pitch: 0.6,
-		dist: 360
+		x: sx,
+		y: landHeight(sx, sz),
+		z: sz,
+		yaw: num('yaw', -1.78),
+		pitch: num('pitch', 0.6),
+		dist: num('dist', 360)
 	};
 	const fitDist = (d: number) => d * Math.max(1, 1.2 / ctx.view().aspect);
 	const focus = new THREE.Vector3(start.x, start.y, start.z);
@@ -496,7 +625,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			{ id: 'places', label: L('Places', '장소'), key: 'M' }
 		];
 		hud.set({
-			title: between ? (w === 0 ? L('Before the first wave', '첫 공격 전') : L(`Wave ${w} held · ${LAST_WAVE - w} to come`, `${w}차 공격을 막음 · ${LAST_WAVE - w}차 남음`)) : L(`Wave ${w} of ${LAST_WAVE}`, `${LAST_WAVE}차 중 ${w}차 공격`),
+			title: between ? L(`Before wave ${w + 1}`, `${w + 1}차 공격 전`) : L(`Wave ${w} of ${LAST_WAVE}`, `${w}차 공격 (${LAST_WAVE}차까지)`),
 			sub: siege.snow ? L('Ansi, 645 · the first snow', '안시성, 645년 · 첫눈') : L('Ansi, 645', '안시성, 645년'),
 			lines,
 			bars,
@@ -728,17 +857,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			dirty = true;
 		}
 		if (input.keyPressed('KeyM')) placesMenu();
-		if (chosen >= 0) {
-			const keys: [string, string][] = [
-				['Digit1', 'archer'],
-				['Digit2', 'crossbow'],
-				['Digit3', 'stone'],
-				['Digit4', 'fire'],
-				['KeyR', 'raise'],
-				['KeyX', 'clear']
-			];
-			for (const [code, what] of keys) if (input.keyPressed(code)) command(what);
-		}
+		if (chosen >= 0) for (const [code, what] of POST_KEYS) if (input.keyPressed(code)) command(what);
 
 		// taps: a post opens its menu; anywhere else moves the view there
 		for (const tap of input.taps) {
@@ -802,6 +921,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		fx.shake(camera);
 		sun.follow(focus);
 		site.tick(t, dt, camera);
+		keepRoadsClear();
 		fx.update(sdt);
 
 		// posts: rings on the walk and pins over them, sized to stay findable from afar
@@ -944,7 +1064,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		}
 
 		// what is in the air
-		const used: Record<Kind, number> = { archer: 0, crossbow: 0, stone: 0, fire: 0 };
+		for (const k of KINDS) used[k] = 0;
 		for (const sh of siege.shots) {
 			const m = flying[sh.kind];
 			if (used[sh.kind] >= CAP[sh.kind]) continue;
@@ -995,7 +1115,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		// the mound settling onto the wall, the snow falling round the view
 		if (heap && heapRise < 1) {
 			heapRise = Math.min(1, heapRise + dt * 0.45);
-			heap.position.y = landHeight(heapAt.x, heapAt.z) - 3 - (1 - heapRise * heapRise * (3 - 2 * heapRise)) * 9;
+			heap.position.y = landHeight(heapAt.x, heapAt.z) - 1 - (1 - heapRise * heapRise * (3 - 2 * heapRise)) * 5;
 		}
 		if (snow) {
 			snow.position.set(Math.round(focus.x), focus.y - 10, Math.round(focus.z));
@@ -1062,7 +1182,14 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			focus: focus.toArray().map((v) => Math.round(v)),
 			dist: Math.round(orbit.dist),
 			yaw: +orbit.yaw.toFixed(2),
-			pitch: +orbit.pitch.toFixed(2)
+			pitch: +orbit.pitch.toFixed(2),
+			/** Where a post is on the canvas, in CSS pixels (for a check that taps it). */
+			where: (id: number) => {
+				const sp = spots[id];
+				const v = ctx.view();
+				v3.set(sp.x, sp.y + 1.2, sp.z).project(camera);
+				return [Math.round(((v3.x + 1) / 2) * v.w), Math.round(((1 - v3.y) / 2) * v.h)];
+			}
 		}),
 		dispose() {
 			for (const f of FRONTS) marks[f].remove();
