@@ -167,8 +167,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	let state: State = newGame(0);
 	let mode: Mode = 'solo';
 	let stage: Stage = 'menu';
-	/** Something is in the air or on its way: taps wait. */
-	let busy = false;
+	/** Something is in the air or on its way: taps wait. It says which, for the line under the title. */
+	let busy: false | 'throw' | 'move' = false;
 	/** The piece or stack picked up: WAITING, a station, or null for none. */
 	let sel: number | null = null;
 	/** The banked throw chosen in the HUD, when more than one could be spent. */
@@ -312,7 +312,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			sub = L('', '');
 		} else {
 			title = mine ? L('Your turn', '내 차례') : L(`${SHORT[side].en}’s turn`, `${SHORT[side].ko} 차례`);
-			if (state.phase === 'throw') sub = !human ? L('He throws', '윷을 던집니다') : busy ? L('The sticks are in the air', '윷가락이 떴습니다') : L('Throw the sticks', '윷을 던지세요');
+			// a throw stays "a throw" until the sticks are read and taken up, though the rules have moved on to the move
+			if (busy === 'throw' || (!busy && state.phase === 'throw')) sub = !human ? L('He throws', '윷을 던집니다') : busy ? L('The sticks are in the air', '윷가락이 떴습니다') : L('Throw the sticks', '윷을 던지세요');
 			else if (!human) sub = L('He moves', '말을 옮깁니다');
 			else if (busy) sub = L('The piece is on its way', '말이 갑니다');
 			else if (sel == null) sub = L('Pick one of your pieces', '옮길 말을 고르세요');
@@ -321,13 +322,18 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		}
 		const actions: HudAction[] = [];
 		if (stage === 'play') {
-			if (human && state.phase === 'throw') actions.push({ id: 'throw', label: L('Throw', '던지기'), key: coarse ? undefined : 'Space', off: busy });
-			const distinct = new Set(state.bank).size;
+			if (human && state.phase === 'throw') actions.push({ id: 'throw', label: L('Throw', '던지기'), key: coarse ? undefined : 'Space', off: !!busy });
 			const canSpend = human && state.phase === 'move' && !busy;
-			// what is banked, in the order it fell: a tap chooses which to spend
-			state.bank.forEach((s, i) => actions.push({ id: 'spend', arg: i, label: throwLabel(s), on: canSpend && (want === s || distinct === 1) }));
+			// what is banked, in the order it fell, one pill for each kind of throw: a tap chooses which to spend
+			const kinds = [...new Set(state.bank)];
+			for (const s of kinds) {
+				const n = state.bank.filter((b) => b === s).length;
+				const label = throwLabel(s);
+				actions.push({ id: 'spend', arg: s, label: n > 1 ? L(`${label.en} ×${n}`, `${label.ko} ×${n}`) : label, on: canSpend && (want === s || kinds.length === 1) });
+			}
+			// the shell's row wraps at half the screen's width: on a phone with four kinds in hand the view button gives up its place
+			if (!(ctx.view().w < 520 && kinds.length >= 4)) actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
 		}
-		if (stage === 'play') actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
 		hud.set({
 			title,
 			sub,
@@ -541,7 +547,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const throwNow = () => {
 		if (stage !== 'play' || busy || state.phase !== 'throw') return;
-		busy = true;
+		busy = 'throw';
 		sel = null;
 		want = null;
 		const side = state.turn;
@@ -566,7 +572,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				hud.banner(L(`${name.en} · ${result.steps}`, `${name.ko} · ${result.steps}`), 1150);
 				if (result.steps >= 4) {
 					sound.play('bell', 0.8);
-					hud.toast(L(`${name.en}: throw again`, `${name.ko}: 한 번 더 던집니다`), 1900);
+					hud.toast(L(`${name.en}: throw again`, `${name.ko}! 한 번 더 던집니다`), 1900);
 					if (result.steps === 5) say(side === 1 ? 'hisMo' : 'yourMo');
 				}
 				refreshHud();
@@ -610,7 +616,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		} catch {
 			return;
 		}
-		busy = true;
+		busy = 'move';
 		const before = state;
 		const o = made.outcome;
 		const side = o.side;
@@ -653,7 +659,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				wait = 0.75;
 				if (mode === 'solo') sound.play(side === 0 ? 'good' : 'bad', 0.6);
 				say(side === 1 ? 'heTakes' : 'heIsTaken');
-				if (o.again) hud.toast(L('A piece taken: throw again', '말을 잡았습니다: 한 번 더 던집니다'), 2000);
+				if (o.again) hud.toast(L('A piece taken: throw again', '말을 잡았습니다. 한 번 더 던집니다'), 2000);
 			} else if (o.home) {
 				sound.play('good', 0.8);
 				fx.motes(world, 16, '#ffe9a8');
@@ -704,7 +710,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			return;
 		}
 		if (state.turn !== before.turn) {
-			// the sticks cross the mat to whoever throws next
+			// the sticks cross the mat to whoever throws next: from here it is their throw
+			busy = 'throw';
 			const [bx, bz] = bundleXZ(state.turn);
 			if (mode === 'two') {
 				// on a tall screen the view is from a seat: go round to the other one
@@ -790,6 +797,16 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				homeOrder[side].push(0, 1, 2);
 			}
 		}
+		// and with throws already in hand: `?bank=5,2`
+		const banked = String(p.bank ?? '')
+			.split(',')
+			.map(Number)
+			.filter((n): n is Steps => n >= 1 && n <= 5 && Number.isInteger(n));
+		if (banked.length) {
+			state.bank = banked;
+			state.throws = 0;
+			state.phase = 'move';
+		}
 		busy = false;
 		hud.set({ menu: null });
 		const [bx, bz] = bundleXZ(0);
@@ -859,6 +876,15 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		}
 	};
 
+	/** Say which banked throw the next move spends; the same one again lets it go. */
+	const spend = (s: Steps | undefined) => {
+		if (s === undefined || !myTurn() || state.phase !== 'move' || !state.bank.includes(s)) return;
+		want = want === s ? null : s;
+		sound.play('tick', 0.7);
+		refresh();
+	};
+	const DIGITS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'] as const;
+
 	let menuT = 0;
 
 	return {
@@ -868,14 +894,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				sound.play('select');
 				begin(arg === 'two' ? 'two' : 'solo');
 			} else if (id === 'throw') throwNow();
-			else if (id === 'spend') {
-				if (!myTurn() || state.phase !== 'move') return;
-				const s = state.bank[Number(arg)];
-				if (s === undefined) return;
-				want = want === s ? null : s;
-				sound.play('tick', 0.7);
-				refresh();
-			} else if (id === 'view') {
+			else if (id === 'spend') spend(Number(arg) as Steps);
+			else if (id === 'view') {
 				if (stage !== 'play') return;
 				view.kind = view.kind === 'board' ? 'mat' : 'board';
 				sound.play('tick', 0.6);
@@ -917,6 +937,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 					frame();
 					refreshHud();
 				}
+				// 1 to 5 name a banked throw by what it is worth
+				for (let n = 0; n < 5; n++) if (input.keyPressed(DIGITS[n])) spend((n + 1) as Steps);
 				if (myTurn() && pickable.size) {
 					const ptr = input.pointer;
 					table.hover(ptr.over && !ptr.touch && !ptr.down ? table.pick(input.ray(camera).ray, pickable) : null);
