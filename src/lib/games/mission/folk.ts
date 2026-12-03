@@ -104,7 +104,8 @@ function castBig(root: THREE.Object3D, min: number) {
 	});
 }
 
-export function makeFolk(scene: THREE.Scene, town: Town, things: Things, quality: 'low' | 'medium' | 'high'): Folk {
+/** `shade`: how large a part of a figure must be (bounding radius, metres) to throw a shadow. */
+export function makeFolk(scene: THREE.Scene, town: Town, things: Things, shade: number): Folk {
 	const targets = new Set(town.warrant.map((l) => l.target));
 	const live: Live[] = [];
 	const mine: THREE.Object3D[] = [];
@@ -146,7 +147,7 @@ export function makeFolk(scene: THREE.Scene, town: Town, things: Things, quality
 		actor.stance(pose);
 		actor.root.position.set(p.x, 0, p.z);
 		actor.root.rotation.y = p.yaw;
-		castBig(actor.root, quality === 'low' ? 0.15 : 0.095);
+		castBig(actor.root, shade);
 		scene.add(actor.root);
 		live.push({ p, actor, bx: p.x, bz: p.z, byaw: p.yaw, ox: 0, oz: 0, x: p.x, z: p.z, yaw: p.yaw, u: p.u, dir: p.dir, hold: false, taken: false, away: 0, awayYaw: 0, next: 2 + (p.seed % 9), speed: 0 });
 	}

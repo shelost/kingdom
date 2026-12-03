@@ -59,15 +59,20 @@ export function start(ctx: GameContext): GameHandle {
 	/* ---------------------------------------------------------------- the place and its light */
 	const day = daylight(ctx, 'golden', { shadow: 34, fog: [70, 300], tweak: { sunI: 2.9, el: 27, az: -78, hemiI: 0.85, exposure: 0.98 } });
 	const base = { el: day.look.el, sun: new THREE.Color(day.look.sun), sunI: day.look.sunI, hemiI: day.look.hemiI, sky: new THREE.Color(day.look.hemiSky), env: day.look.env, fog: new THREE.Color(day.look.fog) };
-	const late = { sun: new THREE.Color('#ff7446'), sky: new THREE.Color('#7f7fa6'), fog: new THREE.Color('#4d4660') };
+	const late = { sun: new THREE.Color('#ff7446'), sky: new THREE.Color('#8d93c8'), fog: new THREE.Color('#4d4660') };
+	/** A cool fill from the camera's side that rises as the sun goes, so a black coat still reads at dusk. */
+	const fill = new THREE.DirectionalLight('#9aa0d0', 0.25);
+	scene.add(fill, fill.target);
 	const things = makeThings();
 	const square = buildSquare(things, quality);
 	scene.add(square.group);
-	const folk = makeFolk(scene, town, things, quality);
+	// forty figures of twenty-odd parts each: only High lets every limb throw a shadow, and a phone gets Medium at most
+	const shade = quality === 'high' && !ctx.view().coarse ? 0.095 : quality === 'low' ? 0.3 : 0.2;
+	const folk = makeFolk(scene, town, things, shade);
 	const fx = makeFx(scene);
 
 	/* ---------------------------------------------------------------- the two reapers */
-	const me = { x: -16.5, z: 0.6, yaw: Math.PI / 2, speed: 0 };
+	const me = { x: -14.5, z: 0.6, yaw: Math.PI / 2, speed: 0 };
 	const startAt = PLACES.find((p) => p.id === params.at);
 	if (startAt) Object.assign(me, { x: startAt.x, z: startAt.z, yaw: startAt.yaw });
 	if (params.x) me.x = Number(params.x);
@@ -98,12 +103,14 @@ export function start(ctx: GameContext): GameHandle {
 	/* ---------------------------------------------------------------- the camera */
 	// the camera keeps out of the gate's roof and from behind the yard walls
 	const blocked = (x: number, y: number, z: number) =>
-		(x < GATE.x + 1.6 && x > GATE.x - 2.4 && Math.abs(z) < 3.6 && y < 4.9) ||
+		(x < GATE.x + 1.6 && x > GATE.x - 2.4 && Math.abs(z) < 3.6 && y < 6.4) ||
 		(y < 2.5 && (x < SQUARE.x0 - 0.1 || x > SQUARE.x1 + 0.1 || z < SQUARE.z0 - 0.1 || z > SQUARE.z1 + 0.1));
-	const orbit = makeOrbit(camera, { yaw: -Math.PI / 2 - 0.3, pitch: 0.34, dist: 8, min: 2.6, max: 68, lift: 1.2, lag: 0.08, low: 0.05, high: 1.5, floor: () => 0, blocked });
+	const tall = ctx.view().aspect < 0.8;
+	const orbit = makeOrbit(camera, { yaw: -Math.PI / 2 - 0.3, pitch: tall ? 0.5 : 0.34, dist: tall ? 11 : 8, min: 2.6, max: 68, lift: 1.2, lag: 0.08, low: 0.05, high: 1.5, floor: () => 0, blocked });
 	if (params.dist) orbit.dist = Number(params.dist);
 	if (params.pitch) orbit.pitch = Number(params.pitch);
 	if (params.yaw) orbit.yaw = Number(params.yaw);
+	let userPitch = orbit.pitch;
 	const focus = new THREE.Vector3();
 	const centre = new THREE.Vector3((SQUARE.x0 + SQUARE.x1) / 2, 0, (SQUARE.z0 + SQUARE.z1) / 2);
 	orbit.jump(focus.set(me.x, 0, me.z), orbit.yaw, orbit.pitch, orbit.dist);
@@ -234,15 +241,17 @@ export function start(ctx: GameContext): GameHandle {
 			});
 		} else {
 			const n = town.warrant.length - through;
+			/** Called, but the light went before the gate. */
+			const walking = m.following.length;
 			sound.play('lose');
 			ctx.end({
 				won: false,
 				title: W.lostTitle,
 				text: L(
-					`${n} ${n === 1 ? 'name is' : 'names are'} still on the warrant. ${n === 1 ? 'That one sees' : 'They see'} one more morning.`,
-					`명부에 이름 ${n}개가 남았다. 그들은 아침을 한 번 더 본다.`
+					`${n} ${n === 1 ? 'name is' : 'names are'} still on the warrant${walking ? `, ${walking} of them still walking behind you` : ''}. ${n === 1 ? 'That one sees' : 'They see'} one more morning.`,
+					`적패지에 이름 ${n}개가 남았다${walking ? `. ${walking}명은 아직 뒤따라 걷고 있었다` : ''}. 그들은 아침을 한 번 더 본다.`
 				),
-				score: L(`${through} of ${town.warrant.length} through the gate · ${wrong} wrong`, `${town.warrant.length}명 중 ${through}명 · 잘못 부름 ${wrong}`)
+				score: L(`${through} of ${town.warrant.length} through the gate · ${wrong} wrong`, `서문을 지난 이 ${through}/${town.warrant.length} · 잘못 부름 ${wrong}`)
 			});
 		}
 	}
@@ -361,6 +370,8 @@ export function start(ctx: GameContext): GameHandle {
 	/* ---------------------------------------------------------------- the HUD, set only when it changes */
 	let hudKey = '';
 	const coarse = ctx.view().coarse;
+	/** On a phone the prompt names the thumb, not the key. */
+	const thumbs = () => coarse || ctx.view().touch;
 	function setHud() {
 		const following = souls.filter((s) => s.phase === 'follow' || s.phase === 'bow').length;
 		const left = open(town, m).length;
@@ -374,7 +385,7 @@ export function start(ctx: GameContext): GameHandle {
 				const n = nameOf(rite.line);
 				const k = Math.min(3, rite.said);
 				prompt = { text: L(Array(k).fill(n.en).join('… ') + '…', Array(k).fill(n.ko).join('… ') + '…') };
-			} else if (candidate >= 0) prompt = { key: 'Space', text: W.hold };
+			} else if (candidate >= 0) prompt = thumbs() ? { text: W.holdThumb } : { key: 'Space', text: W.hold };
 			else if (following > 0) prompt = { text: W.lead };
 			else if (clock < 10) prompt = { text: W.find };
 		}
@@ -396,7 +407,6 @@ export function start(ctx: GameContext): GameHandle {
 	hud.banner(W.begin);
 	after(1.2, () => say(kangrim.root, W.kangrimStart, 2.2, 4.5));
 	setHud();
-	void coarse;
 
 	/* ---------------------------------------------------------------- one frame */
 	const sunDir = day.dir;
@@ -665,9 +675,10 @@ export function start(ctx: GameContext): GameHandle {
 			sunDir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).normalize();
 			day.sun.color.copy(base.sun).lerp(late.sun, kk);
 			day.sun.intensity = lerp(base.sunI, 0.45, smooth(0, 1, dark));
-			day.hemi.intensity = lerp(base.hemiI, 0.3, kk);
+			day.hemi.intensity = lerp(base.hemiI, 0.75, smooth(0.2, 1, dark));
+			fill.intensity = lerp(0.25, 1.3, smooth(0.1, 1, dark));
 			day.hemi.color.copy(base.sky).lerp(late.sky, kk);
-			scene.environmentIntensity = lerp(base.env, 0.28, kk);
+			scene.environmentIntensity = lerp(base.env, 0.4, smooth(0.15, 1, dark));
 			scene.backgroundIntensity = lerp(1, 0.32, smooth(0, 1.2, dark));
 			if (scene.fog) (scene.fog as THREE.Fog).color.copy(base.fog).lerp(late.fog, kk);
 			square.dusk(dark);
@@ -675,9 +686,19 @@ export function start(ctx: GameContext): GameHandle {
 
 			/* ---- the camera: from his shoulder to the whole square from above */
 			const far = smooth(16, 52, orbit.dist);
-			orbit.pitch = Math.max(orbit.pitch, lerp(0.05, 0.95, far));
+			// zooming out lifts the camera over the square; zooming back in lets it down to the tilt the player chose
+			const floor = lerp(0.05, 0.95, far);
+			orbit.pitch = Math.max(userPitch, floor);
+			const tilt = orbit.pitch;
 			focus.set(lerp(me.x, centre.x, far), 0, lerp(me.z, centre.z, far));
 			orbit.update(dt, focus, menuOpen ? null : input);
+			// only the player's own drag changes the tilt they come back down to
+			const moved = orbit.pitch - tilt;
+			if (moved > 0) userPitch = Math.min(1.5, Math.max(userPitch, tilt) + moved);
+			else if (moved < 0) userPitch = Math.max(0.05, userPitch + moved);
+			fill.position.copy(camera.position);
+			fill.position.y += 6;
+			fill.target.position.copy(focus);
 			day.follow(focus);
 			fx.update(dt);
 			fx.shake(camera);
@@ -720,7 +741,8 @@ export function start(ctx: GameContext): GameHandle {
 			square.dispose();
 			things.dispose();
 			fx.dispose();
-			scene.remove(ring, mark);
+			scene.remove(ring, mark, fill, fill.target);
+			fill.dispose();
 			ringGeo.dispose();
 			ringMat.dispose();
 			markMat.dispose();

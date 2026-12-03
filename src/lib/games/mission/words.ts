@@ -20,6 +20,7 @@ export const W = {
 	burn: T('Not on the warrant. It burns: −10 s', '명부에 없는 이. 적패지가 탄다: −10초'),
 	find: T('Find the names on the warrant', '적패지의 이름을 찾으세요'),
 	hold: T('Hold to read the warrant', '길게 눌러 적패지 읽기'),
+	holdThumb: T('Hold Call to read the warrant', '부르기를 길게 눌러 적패지 읽기'),
 	lead: T('Lead them to the west gate', '서문으로 데려가세요'),
 	gone: T('gone west', '떠남'),
 	follows: T('follows', '따라옴'),
@@ -29,8 +30,6 @@ export const W = {
 	wonTitle: T('Five on the road west', '다섯, 서쪽 길로'),
 	lostTitle: T('The light is gone', '빛이 졌다')
 };
-
-export const tradeWord = (w: Work, t: Record<Work, Text>) => t[w];
 
 export function timeText(s: number): string {
 	const n = Math.max(0, Math.ceil(s));

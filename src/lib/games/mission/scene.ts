@@ -41,7 +41,10 @@ export function buildSquare(things: Things, quality: 'low' | 'medium' | 'high'):
 	// packed earth a shade darker than the hemp people wear, so the crowd stands out from the ground
 	(ground.material as THREE.MeshStandardMaterial).color.set('#9a8d7c');
 	group.add(ground);
-	own.push(ground.geometry, ground.material as THREE.Material);
+	// the kit gives each ground its own texture, and freeing a material does not free its map
+	const groundMat = ground.material as THREE.MeshStandardMaterial;
+	own.push(ground.geometry, groundMat);
+	if (groundMat.map) own.push(groundMat.map);
 	const roadTex = painted(64, (g, s) => {
 		const grad = g.createLinearGradient(0, 0, 0, s);
 		grad.addColorStop(0, 'rgba(214,190,150,0)');

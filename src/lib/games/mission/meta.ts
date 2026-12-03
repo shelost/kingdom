@@ -13,12 +13,12 @@ const meta: GameMeta = {
 	category: 'other',
 	basis: {
 		kind: 'legend',
-		en: 'In the Chasa bonpuri the reapers carry a red warrant with the names of those whose time has come. The town, the names, the trades and the clock are ours.',
-		ko: '「차사본풀이」에서 저승차사는 명이 다한 이들의 이름이 적힌 붉은 적패지를 지니고 다닙니다. 고을과 이름, 생업과 시간 제한은 창작입니다.'
+		en: 'Legend: in the Jeju Chasa bonpuri, reapers come for the dead with a red warrant (jeokpaeji) bearing the names of those whose time has come. The rite here, the name said three times, and Haewonmek’s “Any last words?” are this chronicle’s. The market town, its people, their names and trades, and the two minutes of light are invention.',
+		ko: '전설: 제주 「차사본풀이」에서 저승차사는 명이 다한 이들의 이름이 적힌 붉은 적패지를 들고 망자를 데리러 옵니다. 이름을 세 번 부르는 이 의식과 해원맥의 “유언은?”은 이 연대기의 것입니다. 장터 고을과 사람들, 그 이름과 생업, 두 분의 빛은 창작입니다.'
 	},
 	icon: 'person_search',
 	tint: '#4a4168',
-	status: 'soon',
+	status: 'ready',
 	order: 70,
 	realm: 'living',
 	controls: [
