@@ -213,10 +213,11 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	};
 
 	/* ---- words */
-	let hudKey = '';
+	let hudKey = -1;
 	const writeHud = (compact: boolean): void => {
 		const b = sea.boat;
-		const placesN = knownList().filter(Boolean).length;
+		let placesN = 0;
+		for (let i = 0; i < PLACES.length; i++) if (sea.reached[i] || known.has(PLACES[i].id)) placesN++;
 		const sailPct = Math.round(b.sail * 10) * 10;
 		const prompt =
 			sea.result !== ''
@@ -230,7 +231,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 							: b.fog >= 0
 								? { text: L('In the fog: no lookout can see you', '안개 속: 어떤 망꾼도 당신을 못 봅니다') }
 								: null;
-		const key = `${b.planks}|${sailPct}|${placesN}|${best}|${compact}|${sea.phase}|${prompt ? prompt.text.en : ''}|${sea.result}`;
+		const ask = sea.result !== '' ? 0 : sea.grip > 0.05 ? 1 : sea.hunted ? 2 : sea.seen ? 3 : b.fog >= 0 ? 4 : 5;
+		const key = b.planks + sailPct * 10 + placesN * 2000 + (compact ? 40000 : 0) + (sea.phase === 'crowd' ? 80000 : 0) + ask * 200000 + (sea.result === '' ? 0 : 2e6) + best * 1e7;
 		if (key === hudKey) return;
 		hudKey = key;
 		const lines: HudState['lines'] = [
@@ -473,6 +475,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				sound.tone(180 + b.speed * 9, 0.7, 0.008 + 0.016 * b.sail, 'noise', 0.6);
 			}
 		}
+		spray.lift(((camera.position.y - focus.y) / Math.max(1, camera.position.distanceTo(focus))) * 1.6);
 		spray.update(dt);
 		water.update(t, focus, fog);
 		sun.follow(AT.set(b.x, 0, b.z));

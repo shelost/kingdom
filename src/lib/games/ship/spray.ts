@@ -11,6 +11,8 @@ export type Spray = {
 	foam(x: number, z: number, size: number, life: number): void;
 	/** Water thrown up: `n` drops from a point, with a push along (vx, vz). */
 	burst(x: number, y: number, z: number, n: number, color: string, speed: number, size: number, vx?: number, vz?: number): void;
+	/** 0..1: how high the view looks down on the water (1 straight down). */
+	lift(k: number): void;
 	update(dt: number): void;
 	dispose(): void;
 };
@@ -34,18 +36,25 @@ export function makeSpray(scene: THREE.Scene): Spray {
 	geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 	geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
 	geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
+	geo.setAttribute('onWater', new THREE.BufferAttribute(flat, 1, true));
+	const uLift = { value: 1 };
 	const mat = new THREE.ShaderMaterial({
+		uniforms: { uLift },
 		transparent: true,
 		depthWrite: false,
 		vertexShader: /* glsl */ `
 			attribute float size;
 			attribute float alpha;
+			attribute float onWater;
 			attribute vec3 color;
+			uniform float uLift;
 			varying vec3 vColor;
 			varying float vAlpha;
 			void main() {
 				vColor = color;
-				vAlpha = alpha;
+				// foam lying on the water is a round blot seen from above, and a streak seen low along it
+				// ('flat' itself is a reserved word in GLSL 3)
+				vAlpha = alpha * mix(1.0, uLift, onWater);
 				vec4 mv = modelViewMatrix * vec4(position, 1.0);
 				gl_Position = projectionMatrix * mv;
 				gl_PointSize = clamp(size * projectionMatrix[1][1] * 360.0 / max(0.1, -mv.z), 1.0, 96.0);
@@ -99,6 +108,9 @@ export function makeSpray(scene: THREE.Scene): Spray {
 				spawn(x, y, z, Math.cos(a) * r + vx, speed * (0.5 + Math.random()), Math.sin(a) * r + vz, c, sz * (0.6 + Math.random() * 0.8), 0.7 + Math.random() * 0.6, 0.4, false);
 			}
 		},
+		lift(k) {
+			uLift.value = Math.min(1, Math.max(0.12, k));
+		},
 		update(dt) {
 			for (let i = 0; i < MAX; i++) {
 				if (life[i] <= 0) {
@@ -130,6 +142,7 @@ export function makeSpray(scene: THREE.Scene): Spray {
 			geo.attributes.color.needsUpdate = true;
 			geo.attributes.size.needsUpdate = true;
 			geo.attributes.alpha.needsUpdate = true;
+			geo.attributes.onWater.needsUpdate = true;
 		},
 		dispose() {
 			geo.dispose();

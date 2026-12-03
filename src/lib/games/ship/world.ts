@@ -499,11 +499,10 @@ export function makeWorld(scene: THREE.Scene, quality: 'low' | 'medium' | 'high'
 		let o = k * tris * 3;
 		let c = k * tris * 4;
 		for (let r = 0; r < n - 1; r++) {
-			const pts = [p.x, p.z, p.fan[r * 2], p.fan[r * 2 + 1], p.fan[r * 2 + 2], p.fan[r * 2 + 3]];
 			for (let v = 0; v < 3; v++) {
-				conePos[o++] = pts[v * 2];
+				conePos[o++] = v === 0 ? p.x : p.fan[(r + v - 1) * 2];
 				conePos[o++] = y;
-				conePos[o++] = pts[v * 2 + 1];
+				conePos[o++] = v === 0 ? p.z : p.fan[(r + v - 1) * 2 + 1];
 				coneCol[c++] = tint.r;
 				coneCol[c++] = tint.g;
 				coneCol[c++] = tint.b;

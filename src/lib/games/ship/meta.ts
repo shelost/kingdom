@@ -19,7 +19,7 @@ const meta: GameMeta = {
 	},
 	icon: 'sailing',
 	tint: '#1d6f8f',
-	status: 'soon',
+	status: 'ready',
 	order: 40,
 	realm: 'living',
 	controls: [

@@ -218,7 +218,7 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 	let lang = '';
 	let sinceMini = 9;
 	let sinceBig = 9;
-	let lastSig = '';
+	let lastSig = -1;
 	let bigCss = 0;
 	const bigView: View = { cx: (EDGE.x0 + EDGE.x1) / 2 + 160, cz: 0, span: 1820, mini: false };
 	const miniView: View = { cx: 0, cz: 0, span: 520, mini: true };
@@ -421,7 +421,7 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 		setOpen(on) {
 			open = on;
 			panel.hidden = !on;
-			lastSig = '';
+			lastSig = -1;
 			sinceBig = 9;
 		},
 		update(sea, dt, s) {
@@ -432,8 +432,10 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 			root.classList.toggle('low', s.low);
 			const now = ctx.lang();
 			const blocked = sea.seen || sea.hunted;
-			let sig = `${now}|${open}|${s.compact}|${blocked}|${sea.result}|${s.w}x${s.h}|`;
-			for (let i = 0; i < PLACES.length; i++) sig += (s.known[i] ? 1 : 0) + (sea.reached[i] ? 2 : 0);
+			let sig = (open ? 1 : 0) + (s.compact ? 2 : 0) + (blocked ? 4 : 0) + (sea.result === '' ? 0 : sea.result === 'won' ? 8 : 16) + s.w * 32 + s.h * 32 * 4096;
+			let places = 0;
+			for (let i = 0; i < PLACES.length; i++) places = places * 4 + (s.known[i] ? 1 : 0) + (sea.reached[i] ? 2 : 0);
+			sig += places * 2 ** 30;
 			if (sig !== lastSig || now !== lang) {
 				if (now !== lang) shown.metres = -1;
 				lang = now;
