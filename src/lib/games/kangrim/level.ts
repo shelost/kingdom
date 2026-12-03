@@ -1,0 +1,272 @@
+import type { Text } from '../core/types';
+import { EMPTY, PLANK, SOLID, makeGrid, setTile, tileAt, type Grid, type Tuning } from './physics';
+
+/**
+ * A level is a file of rows of characters. This reads one into a grid and lists of things; it knows
+ * nothing of how they are drawn. The next land on Kangrim's road is a new file in `levels/`, not new
+ * code here.
+ *
+ * A level is written in sections, in the order he walks them. Each section is drawn as a map, west on
+ * the left, every row the same length:
+ *
+ *   ' '  air                       '#'  earth or rock              '='  a plank (stood on, passed through)
+ *   '~'  water: a fall             'o'  road money                 'g'  a road ghost
+ *   'h'  a hook for the cord       'c'  a cairn (checkpoint)       'S'  where he starts
+ *   'E'  the gate at the end       'G'  a guardian                 'B'  the guardian's barrier
+ *   'L'  the guardian's lift at rest, and 'l' in the same column where it stops
+ *   'r'  a raft, on the water under it                            'v'  stones fall from here
+ *   'T' 'H' 'P' 'F'  things only drawn: a pine, a thatched house, a spirit post, a fence
+ *
+ * Things that stand (cairns, guardians, the gate, the start, drawn things) rest on the first ground under their mark.
+ */
+
+export type Section = {
+	id: string;
+	name: Text;
+	/** How this stretch is dressed: the drawing side reads it, the rules do not. */
+	look: string;
+	rows: string[];
+};
+
+export type GuardianSpec = {
+	id: string;
+	name: Text;
+	/** What it keeps. */
+	role: Text;
+	/** What it says hungry, and fed. */
+	asks: Text;
+	thanks: Text;
+};
+
+export type LevelFile = {
+	id: string;
+	/** The stop on the road this level is (`KANGRIM_ROAD` in `src/lib/kangrimRoad.ts`). */
+	stop: string;
+	name: Text;
+	/** The painted distance behind it. */
+	backdrop: string;
+	/** The way he walks: -1 west (leftward), 1 east. */
+	heading: -1 | 1;
+	/** In the order he walks them. */
+	sections: Section[];
+	/** In the order he meets them. */
+	guardians: GuardianSpec[];
+	tuning?: Partial<Tuning>;
+};
+
+export type Point = { x: number; y: number };
+
+export type GhostSpot = Point & { min: number; max: number };
+export type RaftSpot = Point & { min: number; max: number; w: number };
+export type Checkpoint = Point & { section: number };
+export type GuardianSpot = Point & {
+	spec: GuardianSpec;
+	/** Tiles shut until it is fed, as `[cx, cy]`. */
+	barrier: [number, number][];
+	/** A platform it sends up once fed. */
+	lift: { x: number; y0: number; y1: number; w: number } | null;
+};
+export type Prop = Point & { kind: string };
+export type Span = { id: string; name: Text; look: string; x0: number; x1: number };
+
+export type Level = {
+	file: LevelFile;
+	w: number;
+	h: number;
+	/** The ground as it is with every barrier shut. A game copies it before changing it. */
+	grid: Grid;
+	/** 1 where a tile is water. */
+	wet: Uint8Array;
+	start: Point;
+	gate: Point;
+	coins: Point[];
+	ghosts: GhostSpot[];
+	hooks: Point[];
+	checkpoints: Checkpoint[];
+	guardians: GuardianSpot[];
+	rafts: RaftSpot[];
+	droppers: Point[];
+	props: Prop[];
+	/** The sections as stretches of the map, west to east. */
+	spans: Span[];
+};
+
+const PROPS: Record<string, string> = { T: 'pine', H: 'house', P: 'post', F: 'fence' };
+const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'v', ...Object.keys(PROPS)]);
+
+export const RAFT_WIDTH = 3;
+export const LIFT_WIDTH = 3;
+/** How far the deck of a raft or a lift stands above the row it rests in, and how far the water lies below its brim. */
+export const RAFT_RISE = 0.12;
+export const WATER_DIP = 0.2;
+
+export function isWet(l: Level, cx: number, cy: number): boolean {
+	return cx >= 0 && cx < l.w && cy >= 0 && cy < l.h && l.wet[cy * l.w + cx] === 1;
+}
+
+/** Read a level file. Throws, naming the section and row, if the drawing is not a clean rectangle or uses an unknown mark. */
+export function parseLevel(file: LevelFile): Level {
+	if (!file.sections.length) throw new Error(`level ${file.id}: no sections`);
+	const h = Math.max(...file.sections.map((s) => s.rows.length));
+	// sections are listed as walked; the map runs west to east
+	const order = file.heading < 0 ? [...file.sections].reverse() : [...file.sections];
+	const rows: string[] = Array.from({ length: h }, () => '');
+	const spans: Span[] = [];
+	for (const s of order) {
+		const width = s.rows[0]?.length ?? 0;
+		if (!width) throw new Error(`level ${file.id}: section ${s.id} is empty`);
+		s.rows.forEach((row, i) => {
+			if (row.length !== width) throw new Error(`level ${file.id}: section ${s.id}, row ${i + 1} is ${row.length} wide, the first is ${width}`);
+			for (const ch of row) if (!KNOWN.has(ch)) throw new Error(`level ${file.id}: section ${s.id}, row ${i + 1}: unknown mark "${ch}"`);
+		});
+		const pad = h - s.rows.length;
+		const x0 = rows[0].length;
+		for (let i = 0; i < h; i++) rows[i] += i < pad ? ' '.repeat(width) : s.rows[i - pad];
+		spans.push({ id: s.id, name: s.name, look: s.look, x0, x1: x0 + width });
+	}
+	const w = rows[0].length;
+	const grid = makeGrid(w, h);
+	const wet = new Uint8Array(w * h);
+	const at = (cx: number, cy: number) => (cx < 0 || cx >= w || cy < 0 || cy >= h ? ' ' : rows[h - 1 - cy][cx]);
+
+	for (let cy = 0; cy < h; cy++) {
+		for (let cx = 0; cx < w; cx++) {
+			const ch = at(cx, cy);
+			if (ch === '#' || ch === 'B') setTile(grid, cx, cy, SOLID);
+			else if (ch === '=') setTile(grid, cx, cy, PLANK);
+			else if (ch === '~') wet[cy * w + cx] = 1;
+		}
+	}
+	/** The top of the first ground at or under a cell. */
+	const rest = (cx: number, cy: number) => {
+		let y = cy;
+		while (y > 0 && tileAt(grid, cx, y - 1) === EMPTY) y--;
+		return y;
+	};
+	const sectionAt = (x: number) => {
+		const i = spans.findIndex((s) => x >= s.x0 && x < s.x1);
+		// counted in the order walked
+		return file.heading < 0 ? spans.length - 1 - i : i;
+	};
+
+	const level: Level = { file, w, h, grid, wet, start: { x: 2, y: 2 }, gate: { x: w - 2, y: 2 }, coins: [], ghosts: [], hooks: [], checkpoints: [], guardians: [], rafts: [], droppers: [], props: [], spans };
+	const barriers: [number, number][] = [];
+	const lifts: { cx: number; y0: number; y1: number }[] = [];
+	let starts = 0;
+	let gates = 0;
+
+	for (let cy = 0; cy < h; cy++) {
+		for (let cx = 0; cx < w; cx++) {
+			const ch = at(cx, cy);
+			const x = cx + 0.5;
+			switch (ch) {
+				case 'o':
+					level.coins.push({ x, y: cy + 0.5 });
+					break;
+				case 'h':
+					level.hooks.push({ x, y: cy + 0.5 });
+					break;
+				case 'v':
+					level.droppers.push({ x, y: cy + 0.5 });
+					break;
+				case 'S':
+					level.start = { x, y: rest(cx, cy) };
+					starts++;
+					break;
+				case 'E':
+					level.gate = { x, y: rest(cx, cy) };
+					gates++;
+					break;
+				case 'c':
+					level.checkpoints.push({ x, y: rest(cx, cy), section: sectionAt(cx) });
+					break;
+				case 'G':
+					level.guardians.push({ x, y: rest(cx, cy), spec: file.guardians[0], barrier: [], lift: null });
+					break;
+				case 'B':
+					barriers.push([cx, cy]);
+					break;
+				case 'L': {
+					let top = cy;
+					for (let y = cy + 1; y < h; y++) if (at(cx, y) === 'l') top = y;
+					if (top === cy) throw new Error(`level ${file.id}: the lift at column ${cx} has no stop (an "l" above it)`);
+					// its deck stands a little proud of the ground at both ends, so it is stepped onto and off
+				lifts.push({ cx, y0: rest(cx, cy) + RAFT_RISE, y1: top + RAFT_RISE });
+					break;
+				}
+				case 'g': {
+					// it drifts over the ground it was set above, as far as four tiles either way and never through a wall
+					const over = (c: number) => tileAt(grid, c, cy) === EMPTY && rest(c, cy) >= cy - 3 && !isWetCell(c, rest(c, cy) - 1);
+					let min = cx;
+					let max = cx;
+					while (cx - min < 4 && over(min - 1)) min--;
+					while (max - cx < 4 && over(max + 1)) max++;
+					level.ghosts.push({ x, y: cy + 0.35, min: min + 0.5, max: max + 0.5 });
+					break;
+				}
+				case 'r': {
+					// it drifts over the water under it, bank to bank
+					const afloat = (c: number) => at(c, cy - 1) === '~' && tileAt(grid, c, cy) !== SOLID;
+					if (!afloat(cx)) throw new Error(`level ${file.id}: the raft at column ${cx} has no water under it`);
+					let min = cx;
+					let max = cx;
+					while (afloat(min - 1)) min--;
+					while (afloat(max + 1)) max++;
+					const half = RAFT_WIDTH / 2;
+					level.rafts.push({ x, y: cy + RAFT_RISE, min: Math.min(x, min + half), max: Math.max(x, max + 1 - half), w: RAFT_WIDTH });
+					break;
+				}
+				default:
+					if (PROPS[ch]) level.props.push({ kind: PROPS[ch], x, y: rest(cx, cy) });
+			}
+		}
+	}
+	function isWetCell(cx: number, cy: number): boolean {
+		return cx >= 0 && cx < w && cy >= 0 && cy < h && wet[cy * w + cx] === 1;
+	}
+
+	if (starts !== 1) throw new Error(`level ${file.id}: ${starts} starts (one "S" is needed)`);
+	if (gates !== 1) throw new Error(`level ${file.id}: ${gates} gates (one "E" is needed)`);
+
+	// everything met along the way is counted in the order walked
+	const along = (a: Point, b: Point) => (a.x - b.x) * file.heading;
+	level.checkpoints.sort(along);
+	level.guardians.sort(along);
+	level.ghosts.sort(along);
+	level.hooks.sort(along);
+	level.rafts.sort(along);
+	if (level.guardians.length !== file.guardians.length) throw new Error(`level ${file.id}: ${level.guardians.length} guardians drawn, ${file.guardians.length} named`);
+	level.guardians.forEach((g, i) => (g.spec = file.guardians[i]));
+	const nearest = (x: number) => {
+		let best = level.guardians[0];
+		for (const g of level.guardians) if (Math.abs(g.x - x) < Math.abs(best.x - x)) best = g;
+		return best;
+	};
+	if ((barriers.length || lifts.length) && !level.guardians.length) throw new Error(`level ${file.id}: a barrier or a lift, and no guardian to keep it`);
+	for (const cell of barriers) nearest(cell[0] + 0.5).barrier.push(cell);
+	for (const l of lifts) nearest(l.cx + 0.5).lift = { x: l.cx + 0.5, y0: l.y0, y1: l.y1, w: LIFT_WIDTH };
+	return level;
+}
+
+/** The section a place is in, counted in the order walked. */
+export function sectionOf(l: Level, x: number): number {
+	const i = l.spans.findIndex((s) => x >= s.x0 && x < s.x1);
+	const k = i < 0 ? (x < 0 ? 0 : l.spans.length - 1) : i;
+	return l.file.heading < 0 ? l.spans.length - 1 - k : k;
+}
+
+/** The map as text again, for a test's failure message or a look in the console. */
+export function drawLevel(l: Level, mark?: Point): string {
+	const out: string[] = [];
+	for (let cy = l.h - 1; cy >= 0; cy--) {
+		let row = '';
+		for (let cx = 0; cx < l.w; cx++) {
+			const t = tileAt(l.grid, cx, cy);
+			let ch = t === SOLID ? '#' : t === PLANK ? '=' : isWet(l, cx, cy) ? '~' : ' ';
+			if (mark && Math.floor(mark.x) === cx && Math.floor(mark.y) === cy) ch = '@';
+			row += ch;
+		}
+		out.push(row);
+	}
+	return out.join('\n');
+}

@@ -1,0 +1,159 @@
+import { L } from '../../core/types';
+import type { LevelFile } from '../level';
+
+/**
+ * The Three Hans: the first stop on Kangrim's road, and the first level. He leaves a village by its
+ * gate, crosses the rice terraces and a river, climbs a pass and comes down to the western shore.
+ *
+ * The sections are listed as he walks them, east to west; each is drawn west on the left, so he comes
+ * in at a section's right edge and leaves by its left. The marks are explained in `level.ts`.
+ *
+ * What is whose: the errand, the red cord, the rice cakes and the road money are the song's (the
+ * Chasa bonpuri of Jeju). This road and the three who keep it are ours, after village belief: the
+ * carved posts at a village mouth, the cairn and rag tree of a pass. The song's own helpers (the old
+ * woman of the hearth, the old man of the gate, the hungry road mender) wait further west.
+ */
+const samhan: LevelFile = {
+	id: 'samhan',
+	stop: 'samhan',
+	name: L('The Three Hans', '삼한'),
+	backdrop: 'samhan',
+	heading: -1,
+	guardians: [
+		{
+			id: 'post',
+			name: L('The Keeper of the Posts', '장승지기'),
+			role: L('keeps the village mouth', '마을 어귀를 지킨다'),
+			asks: L('No one leaves on an empty word. I have stood here hungry since the harvest.', '빈말로는 못 나간다. 가을걷이 뒤로 내내 굶고 서 있었다.'),
+			thanks: L('Still warm. Your wife steamed this. Go. Come back, if they let you.', '아직 따뜻하구나. 네 아내가 쪘겠지. 가거라. 보내 주거든 돌아오고.')
+		},
+		{
+			id: 'seonang',
+			name: L('The Seonang of the Pass', '고개 서낭'),
+			role: L('keeps the pass', '고개를 지킨다'),
+			asks: L('Travellers leave me a stone. A stone is not supper.', '길손들은 돌 하나 얹고 간다. 돌로는 배가 차지 않는다.'),
+			thanks: L('Stand on the mist. It bears up those who have paid.', '안개 위에 서라. 값을 치른 이는 받쳐 준다.')
+		},
+		{
+			id: 'gate',
+			name: L('The Keeper of the West Gate', '서문지기'),
+			role: L('keeps the western shore', '서쪽 바닷가를 지킨다'),
+			asks: L('West of this gate is not ours. I keep it shut, and I keep hungry.', '이 문 서쪽은 우리 땅이 아니다. 나는 문을 닫아 두고, 배를 곯는다.'),
+			thanks: L('Your last one. Then you mean to go the whole way.', '마지막 떡이로구나. 끝까지 갈 작정이군.')
+		}
+	],
+	sections: [
+		{
+			id: 'village',
+			name: L('The village', '마을'),
+			look: 'village',
+			// prettier-ignore
+			rows: [
+				'       B          oo                                    ',
+				'       B                                                ',
+				'       B         ====  ooo   oo                         ',
+				'       B                    o  o                        ',
+				'       B              =====         H     ooo           ',
+				' FF  P B P G  H                  #######  T    H   S FF ',
+				'#############################  #########################',
+				'#############################  #########################',
+				'#############################  #########################',
+				'#############################  #########################',
+			]
+		},
+		{
+			id: 'terraces',
+			name: L('The rice terraces', '다랑논'),
+			look: 'terraces',
+			// prettier-ignore
+			rows: [
+				'                   ooo                                          ',
+				'                 o                 ooo                          ',
+				'                    T        oo             o                   ',
+				'            oo     ###      o  o   ===     o o                  ',
+				'           g       ###  H                       oo              ',
+				'        ########   #########         g                oo        ',
+				' oo  T  ########   #########    ###########   ######            ',
+				'    ############   #########    ###########   ############ T c  ',
+				'################   #########    ###########   ##################',
+				'################   #########    ###########   ##################',
+				'################   #########    ###########   ##################',
+				'################   #########    ###########   ##################',
+			]
+		},
+		{
+			id: 'river',
+			name: L('The river', '강나루'),
+			look: 'river',
+			// prettier-ignore
+			rows: [
+				'                          h                                             ',
+				'                                                                        ',
+				'                                                                        ',
+				'                       o     o                                          ',
+				'                        o   o                                           ',
+				'                         ooo                                            ',
+				'              ooo                        oooo            oooo           ',
+				'      T  g  T     T              T c             ooo                    ',
+				'######################          ######            T              T  c T ',
+				'######################          ######    r     ######    r     ########',
+				'######################~~~~~~~~~~######~~~~~~~~~~######~~~~~~~~~~########',
+				'######################~~~~~~~~~~######~~~~~~~~~~######~~~~~~~~~~########',
+				'######################~~~~~~~~~~######~~~~~~~~~~######~~~~~~~~~~########',
+			]
+		},
+		{
+			id: 'pass',
+			name: L('The pass', '고개'),
+			look: 'pass',
+			// prettier-ignore
+			rows: [
+				'             v                    v                          v   v   v                  ',
+				'                                                                                        ',
+				'                                           h                                            ',
+				'                                                                                        ',
+				'                                                                                        ',
+				'                                        o     o                                         ',
+				'                                         o   o                                          ',
+				'                                          ooo                                           ',
+				'           ooooo       g        ooooo                          ooooo                    ',
+				'   T    T           #######                       T c   g               c   l           ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ##########################             ',
+				'#################   #######   #########          ########################## L    G  T   ',
+				'#################   #######   #########          #######################################',
+				'#################   #######   #########          #######################################',
+				'#################   #######   #########          #######################################',
+				'#################   #######   #########          #######################################',
+				'#################   #######   #########          #######################################',
+			]
+		},
+		{
+			id: 'shore',
+			name: L('The western shore', '서쪽 바닷가'),
+			look: 'shore',
+			// prettier-ignore
+			rows: [
+				'                                                         T  ',
+				'                                                  oo  ######',
+				'                                                      ######',
+				'        B                                    oo  ==== ######',
+				'        B                                             ######',
+				'        B                               oo  ====      ######',
+				'        B                                             ######',
+				'        B               oooo           ====           ######',
+				' F  E P B P G    T    g      T  c   g                 ######',
+				'############################################################',
+				'############################################################',
+				'############################################################',
+				'############################################################',
+			]
+		}
+	]
+};
+
+export default samhan;
