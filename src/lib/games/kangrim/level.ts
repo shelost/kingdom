@@ -1,4 +1,5 @@
 import type { Text } from '../core/types';
+import type { Dress } from '$lib/walk/figure';
 import { EMPTY, PLANK, SOLID, makeGrid, setTile, tileAt, type Grid, type Tuning } from './physics';
 
 /**
@@ -15,7 +16,8 @@ import { EMPTY, PLANK, SOLID, makeGrid, setTile, tileAt, type Grid, type Tuning 
  *   'E'  the gate at the end       'G'  a guardian                 'B'  the guardian's barrier
  *   'L'  the guardian's lift at rest, and 'l' in the same column where it stops
  *   'r'  a raft, on the water under it                            'v'  stones fall from here
- *   'T' 'H' 'P' 'F'  things only drawn: a pine, a thatched house, a spirit post, a fence
+ *   'm'  a float: a raft over a drop instead of water (a cloud, a lotus leaf, a slab), bank to bank
+ *   'T' 'H' 'P' 'F'  things only drawn: the land's tree, its house, its post, its fence (see `lands.ts`)
  *
  * Things that stand (cairns, guardians, the gate, the start, drawn things) rest on the first ground under their mark.
  */
@@ -36,6 +38,11 @@ export type GuardianSpec = {
 	/** What it says hungry, and fed. */
 	asks: Text;
 	thanks: Text;
+	/** How it is dressed: a plain figure (`dress`), or one of the hall's named figures (`cast`, an id the cast knows). */
+	dress?: Dress;
+	cast?: string;
+	/** What its barrier looks like: a wattle gate, a palisade, a frontier pass, stone, or a gate of the dead. */
+	gate?: 'wicker' | 'palisade' | 'pass' | 'stone' | 'spirit';
 };
 
 export type LevelFile = {
@@ -59,7 +66,7 @@ export type LevelFile = {
 export type Point = { x: number; y: number };
 
 export type GhostSpot = Point & { min: number; max: number };
-export type RaftSpot = Point & { min: number; max: number; w: number };
+export type RaftSpot = Point & { min: number; max: number; w: number; float?: boolean };
 export type Checkpoint = Point & { section: number };
 export type GuardianSpot = Point & {
 	spec: GuardianSpec;
@@ -94,7 +101,7 @@ export type Level = {
 };
 
 const PROPS: Record<string, string> = { T: 'pine', H: 'house', P: 'post', F: 'fence' };
-const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'v', ...Object.keys(PROPS)]);
+const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'm', 'v', ...Object.keys(PROPS)]);
 
 export const RAFT_WIDTH = 3;
 export const LIFT_WIDTH = 3;
@@ -223,6 +230,18 @@ export function parseLevel(file: LevelFile): Level {
 					while (afloat(max + 1)) max++;
 					const half = RAFT_WIDTH / 2;
 					level.rafts.push({ x, y: cy + RAFT_RISE, min: Math.min(x, min + half), max: Math.max(x, max + 1 - half), w: RAFT_WIDTH });
+					break;
+				}
+				case 'm': {
+					// it drifts over the drop under it, from one edge of ground to the other
+					const open = (c: number) => c >= 0 && c < w && tileAt(grid, c, cy) === EMPTY && tileAt(grid, c, cy - 1) !== SOLID && tileAt(grid, c, cy - 2) !== SOLID;
+					if (!open(cx)) throw new Error(`level ${file.id}: the float at column ${cx} has ground under it`);
+					let min = cx;
+					let max = cx;
+					while (open(min - 1)) min--;
+					while (open(max + 1)) max++;
+					const half = RAFT_WIDTH / 2;
+					level.rafts.push({ x, y: cy + RAFT_RISE, min: Math.min(x, min + half), max: Math.max(x, max + 1 - half), w: RAFT_WIDTH, float: true });
 					break;
 				}
 				default:

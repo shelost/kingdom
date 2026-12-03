@@ -3,6 +3,7 @@ import type { Dress } from '$lib/walk/figure';
 import type { GameContext } from '../core/types';
 import type { Label } from '../core/labels';
 import { makeActor, type Actor } from '../cast/actor';
+import { plainSword } from '../cast/kits';
 import type { Pose } from '../cast/moves';
 import { disposeTree, painted, speckle } from '../world/kit';
 import type { Fx } from '../world/fx';
@@ -60,7 +61,45 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 
 	/* ------------------------------------------------------------ Kangrim, and the cord */
 
-	const hero = makeActor('kangrim', { weapon: 'hip' });
+	// the living Kangrim of the canon's mortal look: orange-red po, white balloon sleeves and trousers, a white
+	// headband over a black topknot, the right eye bound in red silk, a ring-pommel sword at the hip; never the reaper
+	const hero = makeActor(
+		{ kind: 'official', robe: '#d9481f', trim: '#f4efe4', legs: '#f1ece2', height: 1.78, beard: true, hat: false },
+		{ weapon: 'hip', seed: 31, arm: { kind: 'sword', make: (m) => plainSword(m, 0.84, '#9aa0a6', '#7a1a1c') } }
+	);
+	{
+		const cloth = (c: string) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, side: THREE.DoubleSide }));
+		const head = hero.sockets.head;
+		const hair = keep(new THREE.MeshStandardMaterial({ color: '#141216', roughness: 0.45 }));
+		const knot = new THREE.Mesh(keep(new THREE.SphereGeometry(0.034, 12, 10)), hair);
+		knot.scale.set(1, 1.2, 1);
+		knot.position.set(0, 0.262, -0.014);
+		const band = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.094, 0.096, 0.026, 28, 1, true)), cloth('#f6f2ea'));
+		band.scale.set(1, 1, 1.1);
+		band.position.set(0, 0.166, -0.004);
+		band.rotation.x = -0.12;
+		// a red silk wrap over the right eye only: a slanting band, its knot behind
+		const wrap = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.095, 0.095, 0.03, 28, 1, true)), cloth('#c3161c'));
+		wrap.scale.set(1, 1, 1.1);
+		wrap.position.set(0, 0.11, 0.002);
+		wrap.rotation.z = 0.32;
+		head.add(knot, band, wrap);
+		// white balloon sleeves, a dark sash
+		const white = cloth('#f4f1ea');
+		for (const a of [0, 1]) {
+			let elbow: THREE.Object3D | null = hero.sockets.hand.parent;
+			if (a) elbow = hero.sockets.off.parent;
+			const shoulder = elbow?.parent;
+			for (const j of [shoulder, elbow]) j?.children.forEach((c) => {
+				const mesh = c as THREE.Mesh;
+				if (mesh.isMesh && c.position.y > -0.2) mesh.material = white;
+			});
+		}
+		const sash = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.07, 24, 1, true)), cloth('#1b2133'));
+		sash.scale.set(1, 1, 0.82);
+		sash.position.set(0, 0.04, 0);
+		hero.sockets.hip.parent?.add(sash);
+	}
 	const rig = new THREE.Group();
 	rig.add(hero.root);
 	root.add(rig);
