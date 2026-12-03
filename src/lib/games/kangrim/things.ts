@@ -467,7 +467,10 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 					hero.play('fall');
 				}
 				lostT += dt;
-				hero.ink(Math.max(0, Math.min(1, (lostT - 0.5) / 1.1)));
+				const gone = Math.max(0, Math.min(1, (lostT - 0.5) / 1.1));
+				hero.ink(gone);
+				// the actor's ink leaves the hat and what hangs at the hip; when the rest is gone, so are they
+				if (gone >= 1) rig.visible = false;
 			}
 			const ground = floorBelow(sim.world, x, y + 0.3);
 			shadow.place(x, ground, y - ground);

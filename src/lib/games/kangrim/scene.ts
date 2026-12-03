@@ -510,23 +510,33 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 		else if (pick > 1 - l.rocks) rocks.push({ x, y, z, s: 0.5 + rand() * 1.6, r: rand() * 6 });
 	}
 	const dummy = new THREE.Object3D();
-	const many = (geo: THREE.BufferGeometry, mat: THREE.Material, list: typeof places, squash = false) => {
-		const m = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length));
-		m.count = list.length;
-		list.forEach((p, i) => {
-			dummy.position.set(p.x, p.y, p.z);
-			dummy.rotation.set(0, p.r, 0);
-			if (squash) dummy.scale.set(p.s * 1.3, p.s * 0.75, p.s);
-			else dummy.scale.setScalar(p.s);
-			dummy.updateMatrix();
-			m.setMatrixAt(i, dummy.matrix);
-		});
-		m.instanceMatrix.needsUpdate = true;
-		m.castShadow = true;
-		m.receiveShadow = true;
-		m.frustumCulled = false;
-		root.add(m);
-		return m;
+	/** One mesh drawn many times, cut into stretches of road so that only what is near the view is drawn at all. */
+	const STRETCH = 48;
+	const many = (geo: THREE.BufferGeometry, mat: THREE.Material, list: typeof places, squash = false, name = '') => {
+		const parts = new Map<number, typeof places>();
+		for (const p of list) {
+			const k = Math.floor(p.x / STRETCH);
+			const part = parts.get(k);
+			if (part) part.push(p);
+			else parts.set(k, [p]);
+		}
+		for (const part of parts.values()) {
+			const m = new THREE.InstancedMesh(geo, mat, part.length);
+			part.forEach((p, i) => {
+				dummy.position.set(p.x, p.y, p.z);
+				dummy.rotation.set(0, p.r, 0);
+				if (squash) dummy.scale.set(p.s * 1.3, p.s * 0.75, p.s);
+				else dummy.scale.setScalar(p.s);
+				dummy.updateMatrix();
+				m.setMatrixAt(i, dummy.matrix);
+			});
+			m.instanceMatrix.needsUpdate = true;
+			m.computeBoundingSphere();
+			m.castShadow = true;
+			m.receiveShadow = true;
+			m.name = name;
+			root.add(m);
+		}
 	};
 	many(trunk, new THREE.MeshStandardMaterial({ color: '#8a5640', roughness: 0.9 }), places);
 	many(canopy, new THREE.MeshStandardMaterial({ color: '#3f7448', roughness: 0.95, flatShading: true, emissive: '#16301d', emissiveIntensity: 0.6 }), places);
@@ -541,6 +551,10 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 			const x = sp.x0 + 4 + rand() * (sp.x1 - sp.x0 - 8);
 			const z = -(BACK + 17 + rand() * 30);
 			if (homes.some((o) => Math.hypot(o.x - x, o.z - z) < 11)) continue;
+			// nobody builds in a gully or across a bank: a scattered house wants dry, level ground
+			const hs = [land.height(x - 3, z), land.height(x + 3, z), land.height(x, z - 1.5), land.height(x, z + 1.5)];
+			const lowest = Math.min(...hs);
+			if (Math.max(...hs) - lowest > 1.3 || (waterY != null && lowest < waterY + 0.9)) continue;
 			homes.push({ x, y: 0, z, r: (rand() - 0.5) * 1.3, s: 0.9 + rand() * 0.25 });
 		}
 	}
@@ -614,11 +628,7 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 		const roofGeo = new THREE.SphereGeometry(1, 20, 9, 0, Math.PI * 2, 0, Math.PI / 2).scale(4.0, 1.7, 2.75).translate(0, 2.2, 0);
 		const ridgeGeo = new THREE.CylinderGeometry(0.11, 0.11, 4.4, 6).rotateZ(Math.PI / 2).translate(0, 3.9, 0);
 		const deckGeo = new THREE.BoxGeometry(3.2, 0.22, 0.9).translate(0.4, 0.5, 2.15);
-		const each = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
-			const m = many(geo, mat, homes);
-			m.name = 'cottages';
-			return m;
-		};
+		const each = (geo: THREE.BufferGeometry, mat: THREE.Material) => many(geo, mat, homes, false, 'cottages');
 		each(wallGeo, clay);
 		each(footGeo, footing);
 		each(roofGeo, straw);

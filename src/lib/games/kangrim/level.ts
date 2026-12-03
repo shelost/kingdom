@@ -51,6 +51,8 @@ export type LevelFile = {
 	sections: Section[];
 	/** In the order he meets them. */
 	guardians: GuardianSpec[];
+	/** What the result card says when he is out by the gate. */
+	ending: { title: Text; text: Text };
 	tuning?: Partial<Tuning>;
 };
 

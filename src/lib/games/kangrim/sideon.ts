@@ -47,6 +47,8 @@ export type SideFollow = {
 	grounded?: boolean;
 	/** The wheel and pinch since the last frame (`input.zoom`). */
 	zoom?: number;
+	/** Metres to lift the look, eased in: something overhead is worth seeing (a hook to swing from, a ledge to reach). */
+	rise?: number;
 };
 
 export type SideCam = {
@@ -79,6 +81,7 @@ export function makeSideCamera(camera: THREE.PerspectiveCamera, aspect: () => nu
 	let y = 0;
 	let off = 0;
 	let anchor = 0;
+	let rise = 0;
 	let first = true;
 
 	camera.fov = fov;
@@ -90,7 +93,7 @@ export function makeSideCamera(camera: THREE.PerspectiveCamera, aspect: () => nu
 		const tall = span / a;
 		dist = tall / 2 / tan;
 		let cx = x + off;
-		let cy = y + tall * eye;
+		let cy = y + tall * eye + rise;
 		const b = o.bounds;
 		if (b) {
 			// never past the ends of the level, nor below its floor; a view wider than the level sits in its middle
@@ -137,6 +140,7 @@ export function makeSideCamera(camera: THREE.PerspectiveCamera, aspect: () => nu
 			else if (at.y < anchor - 1.2) anchor = at.y + 1.2;
 			else if (at.y > anchor + 4.2) anchor = at.y - 4.2;
 			y += (anchor - y) * Math.min(1, dt * 5.5);
+			rise += ((f.rise ?? 0) - rise) * Math.min(1, dt * 1.8);
 			place();
 		},
 		jump(at, face = 0) {

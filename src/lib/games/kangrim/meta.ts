@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'hiking',
 	tint: '#8f1f2c',
-	status: 'soon',
+	status: 'ready',
 	order: 60,
 	realm: 'living',
 	controls: [

@@ -24,7 +24,10 @@ const RED = '#e3261c';
 const GOLD = '#ffd66b';
 
 /** Metres of level across the screen: wide screens see far ahead, and no screen is so short a hook is off its top. */
-const span = (aspect: number) => Math.max(14, Math.min(21, 8 + 7.5 * aspect), 11 * aspect);
+/** Metres of road across the screen: enough to read what is coming, and never less than ten metres of height on a wide, low phone. */
+const span = (aspect: number) => Math.max(14, Math.min(21, 8 + 7.5 * aspect), 10 * aspect);
+/** How far past the ends of the level the view may go: the land runs on there, and he is not left under a thumb at the start. */
+const PAST = 14;
 
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
@@ -44,7 +47,7 @@ export function start(ctx: GameContext): GameHandle {
 			sim.body.y = sim.lastY = y;
 		}
 	}
-	const cam = makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: 0, x1: level.w, y0: -5, y1: level.h + 8 } });
+	const cam = makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: -PAST, x1: level.w + PAST, y0: -5, y1: level.h + 8 } });
 	cam.jump(sim.body, heading);
 	const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 	const thumbs = () => coarse || ctx.view().touch;
@@ -69,7 +72,11 @@ export function start(ctx: GameContext): GameHandle {
 		if (over || sim.phase !== 'play') return;
 		menu = true;
 		const here = road?.find((s) => s.id === file.stop);
-		const options: HudOption[] = [{ id: 'start', label: L(`1 · ${file.name.en}`, `1 · ${file.name.ko}`), note: L(`${here?.caption ?? ''} Back to where he set out.`, `${here?.captionKo ?? ''} 떠난 자리로 돌아간다.`), tint: RED }];
+		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
+		const options: HudOption[] = [
+			{ id: 'stay', label: L('Walk on', '계속 걷는다'), note: L('Fold the road away and go on from where he stands.', '길을 접고 선 자리에서 계속 간다.'), tint: '#8fa3b5' },
+			{ id: 'start', label: L(`1 · ${file.name.en}`, `1 · ${file.name.ko}`), note: L(`${here?.caption ?? ''} Back to where he set out.`, `${here?.captionKo ?? ''} 떠난 자리로 돌아간다.`), tint: RED }
+		];
 		level.checkpoints.forEach((c, i) => {
 			if (!sim.reached[i]) return;
 			const name = sectionName(c.section);
@@ -269,8 +276,8 @@ export function start(ctx: GameContext): GameHandle {
 			if (!best || sim.coins > best.coins || (sim.coins === best.coins && secs < best.secs)) ctx.save.set('best', { coins: sim.coins, secs });
 			ctx.end({
 				won: true,
-				title: L('Out by the west gate', '서문을 나서다'),
-				text: L('He leaves the Three Hans still whole. Sixteen lands lie between him and the judge of the dead.', '삼한을 아직 온전한 채로 두고 떠난다. 저승의 판관까지 열여섯 땅이 남았다.'),
+				title: file.ending.title,
+				text: file.ending.text,
 				score
 			});
 		} else {
@@ -323,7 +330,14 @@ export function start(ctx: GameContext): GameHandle {
 
 			/* ---- the picture */
 			things.update(dt, t, sim, cam.view);
-			if (sim.phase !== 'fallen' && !sim.sunk) cam.update(dt, things.at, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom });
+			// a ring to swing from hangs high: lift the look as he comes up to one, and while he hangs from it
+			let rise = b.rope ? 1.2 : 0;
+			for (let i = 0; i < level.hooks.length && !rise; i++) {
+				const h = level.hooks[i];
+				const ahead = (h.x - b.x) * file.heading;
+				if (ahead > -2 && ahead < 15 && h.y > b.y && h.y < b.y + 12) rise = 1.8;
+			}
+			if (sim.phase !== 'fallen' && !sim.sunk) cam.update(dt, things.at, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom, rise });
 			else cam.update(dt, things.at, { face: 0, grounded: true, zoom: input.zoom });
 			fx.update(dt);
 			fx.shake(camera);

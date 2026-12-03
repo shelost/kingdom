@@ -16,6 +16,7 @@ const yard = (rows: string[], guardians: string[] = [], heading: 1 | -1 = 1): Le
 	backdrop: 'samhan',
 	heading,
 	guardians: guardians.map(guardian),
+	ending: { title: L('Out', '나서다'), text: L('', '') },
 	sections: [{ id: 'a', name: L('A', '가'), look: 'village', rows }]
 });
 
