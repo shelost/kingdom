@@ -10,6 +10,7 @@ import type { Dress } from '$lib/walk/figure';
 import { COURTS, COURT_IDS, SPEED, WATER, emote, greet, greetable, jump, makePilot, makeWorld, move, rise, stepWorld, tally, yawTo, type Person } from './crowd';
 import type { CourtId } from './gods';
 import { makeIsletMap } from './map';
+import { makeCards, type Card } from './impostor';
 
 /**
  * Pavilion of the Gods: the yearly meeting of the three courts on the islet where their waters join,
@@ -99,8 +100,10 @@ function keepSite(site: GameSite): void {
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-type Fig = { p: Person; actor: Actor; label: Label; text: Text; sitting: boolean; yaw: number; phase: number };
-type GodFig = { actor: Actor; label: Label; greeted: boolean };
+/** `owed`: time not yet given to the figure's joints; `slot`: which frame of a few it takes its turn on. */
+type Fig = { p: Person; actor: Actor; label: Label; text: Text; sitting: boolean; yaw: number; phase: number; owed: number; slot: number };
+/** `card`: what stands for the god when far off; `far`: the card is showing. */
+type GodFig = { actor: Actor; label: Label; greeted: boolean; owed: number; slot: number; card: Card | null; far: boolean };
 
 export async function start(ctx: GameContext): Promise<GameHandle> {
 	const { scene, camera, input, hud, sound, labels } = ctx;
@@ -144,8 +147,19 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		scene.add(actor.root);
 		const label = labels.add(actor.root, word(g.god.name), { lift: actor.height + 0.62, kind: 'pv god', color: COURTS[g.god.court].colour, far: 21 });
 		texts.push({ label, text: g.god.name });
-		gods.set(g.id, { actor, label, greeted: false });
+		gods.set(g.id, { actor, label, greeted: false, owed: 0, slot: gods.size % 4, card: null, far: false });
 	}
+	// far off, each god is a card pictured here once from eight sides: thirty cards are one draw, where
+	// thirty gods in full are near a thousand. Beyond the sun's shadow box, so no shadow goes missing.
+	const cardAt = quality === 'low' ? 26 : 34;
+	const cards = makeCards({ renderer: ctx.renderer, scene, sun: sun.sun, hemi: sun.hemi, count: world.gods.length, tile: quality === 'high' ? 80 : quality === 'low' ? 40 : 56 });
+	for (const g of world.gods) {
+		const gf = gods.get(g.id)!;
+		for (let i = 0; i < 4; i++) gf.actor.update(0.25, { speed: 0 });
+		gf.card = cards.bake(gf.actor.root, g.home);
+	}
+	cards.seal();
+	const camTo = new THREE.Vector3();
 
 	/* ---------------------------------------------------------- the servants, and you */
 
@@ -166,7 +180,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			color: COURTS[p.court].colour,
 			far: p.id === 'me' ? Infinity : 36
 		});
-		return { p, actor, label, text, sitting: false, yaw: p.yaw, phase: (hash(p.id) % 100) / 33 };
+		return { p, actor, label, text, sitting: false, yaw: p.yaw, phase: (hash(p.id) % 100) / 33, owed: 0, slot: hash(p.id) % 4 };
 	};
 	for (const p of world.people) figs.set(p.id, figure(p));
 	const redress = () => {
@@ -399,7 +413,34 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		if (k('KeyM')) openPlaces();
 	};
 
+	// a figure's joints are what cost, not its place: those out of view wait, those far off move every
+	// few frames with the time they were owed, and anyone near is worked every frame
+	const view = new THREE.Frustum();
+	const viewM = new THREE.Matrix4();
+	const ball = new THREE.Sphere();
+	let frame = 0;
+	/** Every how many frames a figure standing here is worked: 0 while out of view. */
+	const every = (x: number, y: number, z: number, h: number): number => {
+		ball.center.set(x, y + h * 0.5, z);
+		ball.radius = h * 0.75 + 0.5;
+		if (!view.intersectsSphere(ball)) return 0;
+		const d = camera.position.distanceTo(ball.center);
+		return d < 24 ? 1 : d < 48 ? 2 : 4;
+	};
+	const due = (o: { owed: number; slot: number }, dt: number, x: number, y: number, z: number, h: number, near = false): number => {
+		o.owed += dt;
+		const e = near ? 1 : every(x, y, z, h);
+		if (!e || (frame + o.slot) % e) return 0;
+		const owed = Math.min(o.owed, 1);
+		o.owed = 0;
+		return owed;
+	};
+
 	const pose = (dt: number, t: number) => {
+		frame++;
+		camera.updateMatrixWorld();
+		viewM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+		view.setFromProjectionMatrix(viewM);
 		for (const f of figs.values()) {
 			const p = f.p;
 			f.actor.root.position.set(p.x, p.y, p.z);
@@ -412,17 +453,31 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			}
 			// walking off cuts a bow or a wave short
 			if (p.speed > 0.4 && f.actor.playing) f.actor.stop();
-			f.actor.update(dt, { speed: sit ? 0 : p.speed, talk: p.doing === 'chat' && (t * 0.6 + f.phase) % 3 < 1.1 });
+			const step = due(f, dt, p.x, p.y, p.z, f.actor.height, p === me);
+			if (step) f.actor.update(step, { speed: sit ? 0 : p.speed, talk: p.doing === 'chat' && (t * 0.6 + f.phase) % 3 < 1.1 });
 		}
 		for (const g of world.gods) {
 			const gf = gods.get(g.id)!;
 			gf.actor.root.rotation.y = g.yaw;
+			const dc = camera.position.distanceTo(camTo.set(g.x, g.y + 1, g.z));
+			const far = gf.far ? dc > cardAt - 4 : dc > cardAt;
+			if (far !== gf.far) {
+				gf.far = far;
+				gf.actor.root.visible = !far;
+				gf.card!.on = far;
+			}
+			gf.card!.yaw = g.yaw;
+			if (far) {
+				gf.owed = Math.min(1, gf.owed + dt);
+				continue;
+			}
 			// a glance at a servant passing close
 			let look = 0;
 			const d = Math.hypot(me.x - g.x, me.z - g.z);
 			if (d < 5 && !g.attend) look = Math.max(-0.75, Math.min(0.75, wrap(yawTo(g.x, g.z, me.x, me.z) - g.yaw)));
 			const speaking = !!talk && talk.god === g.id && t < talk.until - 4;
-			gf.actor.update(dt, { speed: 0, talk: g.talking || speaking, look });
+			const step = due(gf, dt, g.x, g.y, g.z, gf.actor.height, d < 5);
+			if (step) gf.actor.update(step, { speed: 0, talk: g.talking || speaking, look });
 		}
 	};
 
@@ -483,6 +538,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				}
 			at.set(me.x, me.y, me.z);
 			orbit.update(dt, at, input);
+			cards.update(camera);
 			sun.follow(at);
 			const c3 = clock();
 			site.tick(t, dt, camera);
@@ -561,6 +617,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			laid.removeFromParent();
 			for (const x of own) x.dispose();
 			map.dispose();
+			cards.dispose();
 			style.remove();
 			sun.dispose();
 			keepSite(site);
