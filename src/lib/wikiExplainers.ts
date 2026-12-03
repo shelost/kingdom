@@ -39,7 +39,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'ensembles',
 				label: 'Ensembles',
-				body: 'Four Furies · Three Cavern Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
+				body: 'Four Furies · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
 			},
 			{
 				id: 'IV',

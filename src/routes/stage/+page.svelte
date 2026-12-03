@@ -149,6 +149,8 @@
 	let sort = $state<GallerySort>('category');
 	/** Only the one-of-a-kind pieces stand: the named people of the dress hall, the single relics of the crown hall. */
 	let only = $state(false);
+	/** The hall whose starting sort and filter have been applied, so a rebuild of it does not undo the visitor's choice. */
+	let startedFor: string | null = null;
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -436,7 +438,13 @@
 						const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
 						untrack(() => {
 							if (next.join() !== offered.join()) offered = next;
-							if (!next.includes(sort)) sort = 'category';
+							// a hall opens as it was set up to stand; rebuilding the same hall keeps what the visitor chose
+							const start = info?.gallery?.start;
+							if (start && startedFor !== site) {
+								startedFor = site;
+								sort = start.sort;
+								only = start.only;
+							} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
 						});
 						missing = !info;
 						if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;

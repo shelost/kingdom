@@ -1,17 +1,19 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
-import { armPath, armTube, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
+import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
+import { bodyPosed, bodyShape, ellipseAt, eyeTexture, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamellae, leather, patched, riveted, splints, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 
 /**
  * Dress and armour at true size on a museum mannequin (metres; the figure faces +Z and stands on y = 0).
  *
- * The form is a linen-covered figure in adult proportions, seven and a half heads tall: a head with a
- * jaw, a brow, a nose and ears; a neck set forward on sloping shoulders; a chest, waist and hips cut
- * differently for a man and a woman; arms that bend at the elbow and end in hands; thighs, knees and
- * calves. Everything it wears is cut for it in layers, inside out: trousers or a skirt, a robe with
- * its collar band and sleeves, armour laced in overlapping rows, a belt, and at last the head piece.
+ * The form is a modelled human body (`attireBody.ts`): a real head and face, hands and feet, posed and
+ * reshaped to the build of the person who wears the clothes, then measured. Everything worn is cut from
+ * those measures in layers, inside out: trousers or a skirt, a robe with its collar band and sleeves,
+ * armour laced in overlapping rows, a belt, and at last the head piece. When all of it is made,
+ * `fitToBody` lets out whatever would pass through the body. If the body files cannot be loaded the
+ * figure falls back to a lofted linen form in adult proportions, seven and a half heads tall.
  * Cloth below the hip and every hanging end moves in the hall's wind.
  */
 
@@ -157,6 +159,8 @@ export type RobeSpec = {
 	sleeveLen?: number;
 	/** Bands of colour down the sleeve in place of the robe's own cloth (색동). */
 	sleeveBands?: string[];
+	/** Sleeves in a cloth of their own: the under-robe's, where the coat over it has none (답호), or one sleeve dyed apart. */
+	sleeveColor?: string;
 	damask?: boolean;
 	/** A woven, dyed or embroidered figure in place of plain cloth. */
 	figure?: { kind: 'dots' | 'brocade' | 'horses' | 'dragon'; color: string } | { kind: 'twelve' };
@@ -164,6 +168,12 @@ export type RobeSpec = {
 	yoke?: string;
 	/** Loose, with no belt drawn in at the waist. */
 	loose?: boolean;
+	/** Ease over the body, metres: less than the usual 16 mm for a robe cut close to the figure. */
+	fit?: number;
+	/** Slung from the left shoulder across the breast and under the right arm, the right shoulder, breast and arm left bare. */
+	slung?: boolean;
+	/** One arm out of its sleeve and bare: the wearer's `left` or `right`. */
+	bare?: 'left' | 'right';
 };
 
 export type ArmorSpec = {
@@ -188,12 +198,24 @@ export type ArmorSpec = {
 	greaves?: boolean;
 };
 
-export type Hair = 'topknot' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'none';
+/**
+ * `mizura` is the Yamato man's hair looped at each ear; `queue` a crown shaved but for a braid behind; `kun` the
+ * Khitan's head shaved but for a braid hanging at each temple (髡髮).
+ */
+export type Hair = 'topknot' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'none';
 
 export type Outfit = {
 	woman?: boolean;
 	/** Standing height, metres. */
 	height?: number;
+	/** How the body is made: a named build, or its measures against the ordinary one. */
+	build?: BuildName | Build;
+	/** Skin, as a colour. */
+	skin?: string;
+	/** The iris. */
+	eyes?: string;
+	/** A covering on the face: a band of cloth tied across the eyes, or a mask over the whole face. */
+	mask?: { kind: 'eyeband' | 'mouth'; color: string };
 	/** How the arms are held: at rest by the sides, or raised with the hands joined before the belt (공수), as a court stands. Great sleeves default to the second. */
 	pose?: 'rest' | 'court';
 	/** Radians the arms are held further off the body, to clear a sword at the hip. */
@@ -210,13 +232,18 @@ export type Outfit = {
 	head?: { make: (m: RelicMats) => THREE.Group; seat: 'cap' | 'crown' | 'helm'; lift?: number; scale?: number };
 	/** Colour of the under-robe showing at the collar. */
 	inner?: string;
+	/** A long under-robe worn beneath the robe: it shows down an open front and below a robe or skirt cut shorter, to `hem`. */
+	under?: { color: string; hem: number };
 	trousers?: { color: string; dots?: string; wide?: number; tie?: string };
-	skirt?: { color: string; top?: number; hem?: number; flare?: number; pleats?: number; stripes?: string[]; band?: string; figure?: 'four' };
+	/** `cling` is the height down to which the skirt lies on the hips and thighs before it stands out. */
+	skirt?: { color: string; top?: number; hem?: number; flare?: number; pleats?: number; stripes?: string[]; band?: string; figure?: 'four'; cling?: number };
 	robe?: RobeSpec;
 	belt?: { kind: 'sash' | 'leather' | 'plaque' | 'gold'; color: string; y?: number; tails?: number };
 	/** A panel hung from the belt down the front (蔽膝). */
 	apron?: { color: string; trim?: string; hem: number };
 	armor?: ArmorSpec;
+	/** Rows of plates on the shoulders alone, worn over a robe with no coat of armour. */
+	guards?: { look?: PlateLook; cord: string };
 	shoes?: { color: string; boot?: number; toe?: boolean; sole?: string };
 	/** A cape or cloak from the shoulders (open in front by `wrap` radians each side), a gauze shawl, or a fur laid over the shoulders. */
 	cape?: { kind: 'cape' | 'shawl' | 'fur'; color: string; hem?: number; wrap?: number };
@@ -290,128 +317,59 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		mat.userData.owned = true;
 		return mat;
 	});
-	const TABLE = w ? WOMAN : MAN;
+	const shape = bodyShape(w, o.build);
+	const TABLE = shape ? shape.trunk : w ? WOMAN : MAN;
 	const body = (y: number): R2 => {
 		const [rx, rz, cz] = profile(TABLE, THREE.MathUtils.clamp(y, 0.09, 1.475));
 		return { rx, rz, cz };
 	};
-	const SX = w ? 0.166 : 0.186;
+	const SX = shape ? shape.shoulder.x : w ? 0.166 : 0.186;
 	const pose: 'rest' | 'court' = o.pose ?? (o.robe && o.robe.sleeve >= 0.15 && !o.armor ? 'court' : 'rest');
-
-	/* -------- the form */
-	own.add(drape(body, 1.475, Y.crotch - 0.01, linen));
-	own.add(
-		loft(
-			[
-				{ y: 1.515, rx: 0.054 * (w ? 0.88 : 1), rz: 0.056 * (w ? 0.88 : 1), cz: -0.008 },
-				{ y: 1.49, rx: 0.057 * (w ? 0.88 : 1), rz: 0.059 * (w ? 0.88 : 1), cz: -0.013 },
-				{ y: 1.465, rx: 0.061 * (w ? 0.88 : 1), rz: 0.062 * (w ? 0.9 : 1), cz: -0.018 },
-				{ y: 1.445, rx: 0.078 * (w ? 0.9 : 1), rz: 0.068 * (w ? 0.92 : 1), cz: -0.019 }
-			],
-			linen,
-			{ seg: 28 }
-		)
-	);
 	const HS = w ? 0.96 : 1;
+	/** The head's section at a height above the chin, counted on a head 23 cm tall. */
 	const headAt = (h: number, e = 0): Sec => {
+		if (shape) {
+			const y = shape.chin + (h / 0.23) * (shape.top - shape.chin);
+			const [rx, rz, cz] = profile(shape.head, THREE.MathUtils.clamp(y, shape.chin, shape.top + 0.002));
+			return { y, rx: rx + e, rz: rz + e, cz };
+		}
 		const [rx, rz, cz] = profile(HEAD, h);
 		return { y: Y.top - (0.23 - h) * HS, rx: rx * HS + e, rz: rz * HS + e, cz: cz * HS };
 	};
-	const skull: Sec[] = [];
-	for (let i = 0; i <= 30; i++) skull.push(headAt(0.23 * (1 - i / 30)));
-	own.add(loft(skull, linen, { seg: 40 }));
-	const chin = Y.top - 0.23 * HS;
-	// a nose, a brow and ears: enough of a face to read which way the figure looks
-	own.add(lump(linen, 0.0105 * HS, 0.027 * HS, 0.016 * HS, 0, chin + 0.104 * HS, 0.091 * HS, [0.28, 0, 0]));
-	own.add(lump(linen, 0.05 * HS, 0.009 * HS, 0.014 * HS, 0, chin + 0.143 * HS, 0.084 * HS));
-	for (const s of [1, -1]) own.add(lump(linen, 0.007 * HS, 0.029 * HS, 0.017 * HS, s * 0.0735 * HS, chin + 0.118 * HS, -0.006, [0, 0, -s * 0.12]));
-
-	const arms: ArmPath[] = [];
-	const wristOf = { left: new THREE.Vector3(), right: new THREE.Vector3() };
-	for (const s of [1, -1]) {
-		const S = new THREE.Vector3(s * SX, Y.shoulder, -0.012);
-		const out = o.armsOut ?? 0;
-		const up = pose === 'court' ? new THREE.Vector3(s * 0.2, -0.955, 0.2) : new THREE.Vector3(s * (0.16 + out), -0.985, -0.03);
-		const fore = pose === 'court' ? new THREE.Vector3(-s * 0.62, 0.06, 0.78) : new THREE.Vector3(s * (0.07 + out), -0.975, 0.21);
-		const E = S.clone().addScaledVector(up.normalize(), UPPER);
-		const W = E.clone().addScaledVector(fore.normalize(), FORE);
-		const path = armPath(S, E, W);
-		arms.push(path);
-		(s > 0 ? wristOf.left : wristOf.right).copy(W);
-		const r = (t: number) => profile(ARM, THREE.MathUtils.clamp(t, 0, 1))[0] * limb;
-		own.add(lump(linen, 0.051 * limb, 0.05 * limb, 0.055 * limb, S.x, S.y - 0.006, S.z));
-		own.add(armTube(path, 0, 1, (t) => r(t) * 0.94, r, linen, { seg: 26, radial: 18 }));
-		// at rest the palm lies against the thigh, thumb forward; joined, the hands lie one on the other, thumbs up
-		const dir = pose === 'court' ? new THREE.Vector3(-s * 0.97, 0.04, 0.2) : new THREE.Vector3(s * 0.03, -0.98, 0.2);
-		const thumb = pose === 'court' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
-		const palm = pose === 'court' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(-s, 0, 0);
-		const h = hand(linen, W.clone().addScaledVector(dir.normalize(), -0.008), dir, thumb, palm, limb);
-		// the left hand lies over the right
-		if (pose === 'court') h.position.z += s * 0.012;
-		own.add(h);
-	}
+	const chin = shape ? shape.chin : Y.top - 0.23 * HS;
+	const LX = shape ? shape.ankle.x : LEG_X;
 	const legAt = (s: number, y: number, e = 0): R2 => {
+		if (shape) {
+			const [rx, rz, cx, cz] = profile(shape.leg, THREE.MathUtils.clamp(y, 0.05, 0.9));
+			return { rx: rx + e, rz: rz + e, cx: s * cx, cz };
+		}
 		const [rx, rz, cz] = profile(LEG, THREE.MathUtils.clamp(y, 0.05, 0.87));
 		return { rx: rx * (w ? 0.95 : 1) + e, rz: rz * (w ? 0.95 : 1) + e, cx: s * LEG_X, cz };
 	};
-	for (const s of [1, -1]) own.add(drape((y) => legAt(s, y), 0.87, 0.06, linen, { seg: 22 }));
 
-	/* -------- trousers */
-	if (o.trousers) {
-		const t = o.trousers;
-		const mat = t.dots ? dotted(m, t.color, t.dots) : cloth(m, t.color);
-		const wide = t.wide ?? 0.1;
-		const tuck = Math.max(o.shoes?.boot ?? 0, o.armor?.greaves ? 0.47 : 0, o.armor?.legs ? 0.78 : 0);
-		own.add(drape((y) => grow(body(y), 0.012), 1.1, 0.8, mat));
-		for (const s of [1, -1]) {
-			const R = (y: number): R2 => {
-				const k = (0.84 - y) / (0.84 - 0.13);
-				// full through the thigh and calf, drawn in at the ankle
-				const r = y > 0.19 ? 0.092 + (wide - 0.092) * Math.sin(Math.min(1, k * 1.3) * Math.PI * 0.5) : 0.05 + ((y - 0.11) / 0.08) * (wide - 0.05);
-				const full: R2 = { rx: r, rz: r * 1.04, cx: s * (LEG_X + 0.003), cz: -0.004 };
-				if (!tuck || y > tuck + 0.08) return full;
-				// tucked into a boot or bound under a shin guard: the cloth blouses over the top and lies on the leg below it
-				const leg = legAt(s, y, 0.005);
-				const f = THREE.MathUtils.smoothstep(y, tuck - 0.01, tuck + 0.08);
-				return { rx: leg.rx + (full.rx - leg.rx) * f, rz: leg.rz + (full.rz - leg.rz) * f, cx: (leg.cx ?? 0) + ((full.cx ?? 0) - (leg.cx ?? 0)) * f, cz: (leg.cz ?? 0) + ((full.cz ?? 0) - (leg.cz ?? 0)) * f };
-			};
-			own.add(drape(R, 0.86, 0.11, mat, { seg: 28, sway: (k) => k * k * 0.01 }));
-			if (t.tie) own.add(drape(() => ({ rx: 0.054, rz: 0.056, cx: s * (LEG_X + 0.003), cz: -0.004 }), 0.135, 0.11, cloth(m, t.tie), { seg: 20 }));
-		}
-	}
-
-	/* -------- skirt */
+	/* -------- the cut: every garment's section at every height, settled before anything is sewn, so the arms can be hung clear of it */
+	const beltY = o.belt?.y ?? (o.skirt && (o.skirt.top ?? 1.1) > 1.2 ? 1.27 : w ? 1.1 : 1.09);
 	let skirtR: ((y: number) => R2) | null = null;
 	if (o.skirt) {
 		const k = o.skirt;
 		const top = k.top ?? 1.1;
 		const hem = k.hem ?? 0.03;
 		const flare = k.flare ?? 0.3;
-		const n = k.pleats ?? 0;
-		const mat = k.figure === 'four' ? fourOrnaments(m, k.color) : k.stripes ? striped(m, k.stripes) : cloth(m, k.color);
-		const R = (y: number): R2 => {
-			const b = body(Math.max(y, 0.9));
-			const f = Math.pow(Math.max(0, (top - y) / (top - hem)), 0.85);
-			return { cz: b.cz, rx: b.rx + 0.02 + (flare - b.rx) * f * (y < top ? 1 : 0), rz: b.rz + 0.02 + (flare * 0.82 - b.rz) * f };
+		// a clinging skirt lies on the hips and thighs down to `cling` and only then stands out
+		const from = k.cling ? Math.min(top, k.cling) : top;
+		skirtR = (y: number): R2 => {
+			const b = body(Math.max(y, k.cling ? Math.min(0.9, Math.max(y, k.cling)) : 0.9));
+			const f = Math.pow(Math.max(0, (from - y) / (from - hem)), k.cling ? 1.5 : 0.85);
+			const ease = k.cling ? 0.012 : 0.02;
+			return { cz: b.cz, rx: b.rx + ease + Math.max(0, flare - b.rx) * f * (y < top ? 1 : 0), rz: b.rz + ease + Math.max(0, flare * 0.82 - b.rz) * f };
 		};
-		skirtR = R;
-		const uv = k.stripes && n ? { u: n / k.stripes.length, v: 1 } : undefined;
-		own.add(drape(R, top, hem, mat, { seg: n ? Math.max(96, n * 6) : 64, pleat: n ? { n, depth: (t) => 0.02 + t * 0.07 } : undefined, uv, sway: (t) => t * t * 0.022 }));
-		if (k.band) {
-			const bandMat = cloth(m, k.band);
-			own.add(drape((y) => ({ ...R(y), rx: R(y).rx * 1.035 + 0.004, rz: R(y).rz * 1.035 + 0.004 }), hem + 0.07, hem - 0.004, bandMat, { seg: 64, sway: () => 0.022 }));
-			own.add(drape((y) => grow(body(y), 0.026), top + 0.012, top - 0.03, bandMat));
-		}
 	}
-
-	/* -------- robe */
 	let surface: (y: number) => R2 = (y) => grow(body(y), 0.012);
 	/** The outermost garment's body without the shoulders it carries over the arms: what armour is laced round. */
 	let torso: (y: number) => R2 = surface;
-	const beltY = o.belt?.y ?? (o.skirt && (o.skirt.top ?? 1.1) > 1.2 ? 1.27 : w ? 1.1 : 1.09);
 	if (o.robe) {
 		const r = o.robe;
-		const ease = r.loose ? 0.03 : 0.016;
+		const ease = r.fit ?? (r.loose ? 0.03 : 0.016);
 		const flare = r.flare ?? 0.03;
 		const R = (y: number): R2 => {
 			const b = body(Math.max(y, 0.9));
@@ -431,14 +389,295 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const RT = over ? (y: number): R2 => (y < (o.skirt?.top ?? 1.1) + 0.01 ? { ...R(y), rx: Math.max(R(y).rx, over(y).rx + 0.008), rz: Math.max(R(y).rz, over(y).rz + 0.008) } : R(y)) : R;
 		// Korean and Tang coats have no shoulder seam: the body runs out over the point of the shoulder and the
 		// sleeve is sewn on beyond it, so the cloth lies over the top of the arm and the joint never shows
-		const span = (SX / 0.186) * (o.armor ? 0.86 : 1);
-		const RR = (y: number): R2 => {
-			const t = RT(y);
-			if (y < 1.3 || y > 1.478) return t;
-			return { ...t, rx: Math.max(t.rx, profile(SHOULDER, y)[0] * span + (r.loose ? 0.01 : 0)) };
-		};
+		const span = (shape ? (SX + 0.074 * shape.build.arms) / 0.236 : SX / 0.186) * (o.armor ? 0.86 : 1);
+		const sink = shape ? 1.405 - shape.shoulder.y : 0;
 		torso = RT;
-		surface = RR;
+		surface = (y: number): R2 => {
+			const t = RT(y);
+			if (y < 1.3 - sink || y > 1.478) return t;
+			return { ...t, rx: Math.max(t.rx, profile(SHOULDER, Math.min(1.478, y + sink))[0] * span + (r.loose ? 0.01 : 0)) };
+		};
+	}
+	let outer = surface;
+	/** A laced coat of plates, or the rigid shell of a plate cuirass. */
+	let coat: ((y: number) => R2) | null = null;
+	if (o.armor) {
+		const a = o.armor;
+		const WAIST = 1.085;
+		const bell = a.bell ?? 0.085;
+		if (a.kind === 'plate') {
+			// 종장판갑: a rigid shell of long upright strips riveted edge to edge. It does not follow the waist; it stands on the hips.
+			let wide = 0.186;
+			let deep = 0.136;
+			for (let y = a.skirt; y <= 1.42; y += 0.03) {
+				wide = Math.max(wide, torso(y).rx + 0.008);
+				deep = Math.max(deep, torso(y).rz + 0.008);
+			}
+			coat = (y: number): R2 => {
+				const k = (1.42 - y) / (1.42 - a.skirt);
+				const belly = Math.sin(k * Math.PI) * 0.012;
+				const foot = Math.max(0, k - 0.8) * 0.12;
+				return { cz: torso(1.2).cz, rx: wide + belly + foot, rz: deep + belly + foot };
+			};
+		} else {
+			// the coat follows the chest, is drawn in a little at the waist by its long curved plates, and stands off the hips
+			const A = (y: number): R2 => {
+				if (y >= WAIST) {
+					const s = torso(y);
+					const chest = body(1.24);
+					const k = THREE.MathUtils.clamp((y - WAIST) / 0.2, 0, 1);
+					return { cz: s.cz, rx: Math.max(s.rx, chest.rx * (0.9 + 0.08 * k)) + 0.02, rz: Math.max(s.rz, chest.rz * (0.9 + 0.08 * k)) + 0.022 };
+				}
+				const f = (WAIST - y) / Math.max(0.01, WAIST - a.skirt);
+				const wst = A(WAIST);
+				const hips = torso(Math.max(y, 0.9));
+				return { cz: wst.cz, rx: Math.max(wst.rx + 0.012 + Math.pow(f, 0.8) * bell, hips.rx + 0.014), rz: Math.max(wst.rz + 0.012 + Math.pow(f, 0.8) * bell * 0.9, hips.rz + 0.014) };
+			};
+			coat = A;
+		}
+		outer = coat;
+	}
+	/** The outermost thing worn at a height: what an arm hanging by the side must clear. */
+	const reach = (y: number): R2 => {
+		let r = grow(body(y), 0.012);
+		const let_out = (c: R2) => {
+			r = { cz: c.rz > r.rz ? c.cz : r.cz, rx: Math.max(r.rx, c.rx), rz: Math.max(r.rz, c.rz) };
+		};
+		if (skirtR && o.skirt && y <= (o.skirt.top ?? 1.1) && y >= (o.skirt.hem ?? 0.03)) let_out(skirtR(y));
+		if (o.robe && y >= o.robe.hem) let_out(surface(y));
+		if (o.armor && coat && y >= o.armor.skirt) let_out(coat(y));
+		return r;
+	};
+	const clear = (p: THREE.Vector3, margin: number): boolean => {
+		const r = reach(p.y);
+		return ((p.x - (r.cx ?? 0)) / (r.rx + margin)) ** 2 + ((p.z - (r.cz ?? 0)) / (r.rz + margin)) ** 2 >= 1;
+	};
+
+	/* -------- the form */
+	const arms: ArmPath[] = [];
+	const wristOf = { left: new THREE.Vector3(), right: new THREE.Vector3() };
+	let posed: PosedBody | null = null;
+	const aimOf = (s: number, out: number): ArmAim =>
+		pose === 'court'
+			? {
+					// the left hand lies over the right
+					up: new THREE.Vector3(s * (0.2 + out * 0.4), -0.955, 0.2 + out * 1.6).normalize(),
+					fore: new THREE.Vector3(-s * 0.62, s > 0 ? 0.08 : 0.03, s > 0 ? 0.8 : 0.75).normalize(),
+					hand: new THREE.Vector3(-s * 0.97, 0.04, 0.2).normalize(),
+					thumb: new THREE.Vector3(0, 1, 0)
+				}
+			: {
+					up: new THREE.Vector3(s * (0.16 + out), -0.985, -0.03).normalize(),
+					fore: new THREE.Vector3(s * (0.07 + out), -0.975, 0.21).normalize(),
+					hand: new THREE.Vector3(s * (0.03 + out * 0.5), -0.98, 0.2).normalize(),
+					thumb: new THREE.Vector3(-s * 0.35, 0, 1).normalize()
+				};
+	if (shape) {
+		// hang the arms as near the body as what is worn allows: the elbow, the wrist and the hand must all stand clear of it
+		let out = o.armsOut ?? 0;
+		const S = shape.shoulder;
+		for (let i = 0; i < 16; i++) {
+			const aim = aimOf(1, out);
+			const E = S.clone().addScaledVector(aim.up, shape.upper);
+			const W = E.clone().addScaledVector(aim.fore, shape.fore);
+			const H = W.clone().addScaledVector(aim.hand, shape.hand * 0.6);
+			if ((pose === 'court' || clear(E, 0.05 * shape.build.arms)) && clear(W, 0.036) && clear(H, 0.034)) break;
+			out += 0.03;
+		}
+		posed = bodyPosed(shape, [aimOf(1, out), aimOf(-1, out)], { shod: true });
+		const tone = o.skin ?? (w ? '#ecccb6' : '#e3bfa3');
+		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => {
+			const mat = new THREE.MeshStandardMaterial({ map: skinTexture(w, tone), roughness: 0.6, metalness: 0 });
+			mat.userData.owned = true;
+			return mat;
+		});
+		const iris = o.eyes ?? '#3a2416';
+		const eyeMat = cached(m, `eyes:${iris}`, () => {
+			const mat = new THREE.MeshStandardMaterial({ map: eyeTexture(iris), roughness: 0.22, metalness: 0 });
+			mat.userData.owned = true;
+			return mat;
+		});
+		const browMat = cached(m, `brow:${o.hairColor ?? ''}`, () => {
+			const mat = new THREE.MeshStandardMaterial({ color: o.hairColor ?? '#141113', roughness: 0.7, metalness: 0 });
+			mat.userData.owned = true;
+			return mat;
+		});
+		for (const [geo, mat] of [
+			[posed.skin, skinMat],
+			[posed.eyes, eyeMat],
+			[posed.brows, browMat]
+		] as [THREE.BufferGeometry, THREE.Material][]) {
+			const mesh = new THREE.Mesh(geo, mat);
+			mesh.userData.body = true;
+			mesh.castShadow = true;
+			own.add(mesh);
+		}
+		posed.arms.forEach((j, i) => {
+			arms.push(armPath(j.S, j.E, j.W));
+			(i === 0 ? wristOf.left : wristOf.right).copy(j.W);
+		});
+	} else {
+		own.add(drape(body, 1.475, Y.crotch - 0.01, linen));
+		own.add(
+			loft(
+				[
+					{ y: 1.515, rx: 0.054 * (w ? 0.88 : 1), rz: 0.056 * (w ? 0.88 : 1), cz: -0.008 },
+					{ y: 1.49, rx: 0.057 * (w ? 0.88 : 1), rz: 0.059 * (w ? 0.88 : 1), cz: -0.013 },
+					{ y: 1.465, rx: 0.061 * (w ? 0.88 : 1), rz: 0.062 * (w ? 0.9 : 1), cz: -0.018 },
+					{ y: 1.445, rx: 0.078 * (w ? 0.9 : 1), rz: 0.068 * (w ? 0.92 : 1), cz: -0.019 }
+				],
+				linen,
+				{ seg: 28 }
+			)
+		);
+		const skull: Sec[] = [];
+		for (let i = 0; i <= 30; i++) skull.push(headAt(0.23 * (1 - i / 30)));
+		own.add(loft(skull, linen, { seg: 40 }));
+		// a nose, a brow and ears: enough of a face to read which way the figure looks
+		own.add(lump(linen, 0.0105 * HS, 0.027 * HS, 0.016 * HS, 0, chin + 0.104 * HS, 0.091 * HS, [0.28, 0, 0]));
+		own.add(lump(linen, 0.05 * HS, 0.009 * HS, 0.014 * HS, 0, chin + 0.143 * HS, 0.084 * HS));
+		for (const s of [1, -1]) own.add(lump(linen, 0.007 * HS, 0.029 * HS, 0.017 * HS, s * 0.0735 * HS, chin + 0.118 * HS, -0.006, [0, 0, -s * 0.12]));
+		for (const s of [1, -1]) {
+			const S = new THREE.Vector3(s * SX, Y.shoulder, -0.012);
+			const aim = aimOf(s, o.armsOut ?? 0);
+			const E = S.clone().addScaledVector(aim.up, UPPER);
+			const W = E.clone().addScaledVector(aim.fore, FORE);
+			const path = armPath(S, E, W);
+			arms.push(path);
+			(s > 0 ? wristOf.left : wristOf.right).copy(W);
+			const r = (t: number) => profile(ARM, THREE.MathUtils.clamp(t, 0, 1))[0] * limb;
+			own.add(lump(linen, 0.051 * limb, 0.05 * limb, 0.055 * limb, S.x, S.y - 0.006, S.z));
+			own.add(armTube(path, 0, 1, (t) => r(t) * 0.94, r, linen, { seg: 26, radial: 18 }));
+			// at rest the palm lies against the thigh, thumb forward; joined, the hands lie one on the other, thumbs up
+			const dir = pose === 'court' ? new THREE.Vector3(-s * 0.97, 0.04, 0.2) : new THREE.Vector3(s * 0.03, -0.98, 0.2);
+			const thumb = pose === 'court' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+			const palm = pose === 'court' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(-s, 0, 0);
+			const h = hand(linen, W.clone().addScaledVector(dir.normalize(), -0.008), dir, thumb, palm, limb);
+			if (pose === 'court') h.position.z += s * 0.012;
+			own.add(h);
+		}
+		for (const s of [1, -1]) own.add(drape((y) => legAt(s, y), 0.87, 0.06, linen, { seg: 22 }));
+	}
+	/** A sleeve or a guard on the arm is never thinner than the arm in it. */
+	const armR = (t: number): number => (posed ? posed.armR(t) : profile(ARM, THREE.MathUtils.clamp(t, 0, 1))[0] * limb);
+	/** Lay cloth that would pass through what is worn on the trunk against it instead. */
+	const settle = <T extends THREE.Mesh>(mesh: T, gap = 0.005): T => {
+		const p = mesh.geometry.attributes.position as THREE.BufferAttribute;
+		let moved = false;
+		for (let i = 0; i < p.count; i++) {
+			const y = p.getY(i);
+			if (y < 0.06 || y > 1.5) continue;
+			const r = reach(y);
+			const dx = p.getX(i) - (r.cx ?? 0);
+			const dz = p.getZ(i) - (r.cz ?? 0);
+			const q = Math.sqrt((dx / (r.rx + gap)) ** 2 + (dz / (r.rz + gap)) ** 2);
+			if (q >= 1) continue;
+			const k = q < 0.05 ? 0 : 1 / q;
+			p.setX(i, (r.cx ?? 0) + (k ? dx * k : Math.sign(dx || 1) * (r.rx + gap)));
+			p.setZ(i, (r.cz ?? 0) + dz * k);
+			moved = true;
+		}
+		if (moved) {
+			p.needsUpdate = true;
+			mesh.geometry.computeVertexNormals();
+		}
+		return mesh;
+	};
+
+	/* -------- trousers */
+	if (o.trousers) {
+		const t = o.trousers;
+		const mat = t.dots ? dotted(m, t.color, t.dots) : cloth(m, t.color);
+		const wide = t.wide ?? 0.1;
+		const tuck = Math.max(o.shoes?.boot ?? 0, o.armor?.greaves ? 0.47 : 0, o.armor?.legs ? 0.78 : 0);
+		own.add(drape((y) => grow(body(y), 0.012), 1.1, 0.8, mat));
+		for (const s of [1, -1]) {
+			const R = (y: number): R2 => {
+				const k = (0.84 - y) / (0.84 - 0.13);
+				// full through the thigh and calf, drawn in at the ankle
+				const r = y > 0.19 ? 0.092 + (wide - 0.092) * Math.sin(Math.min(1, k * 1.3) * Math.PI * 0.5) : 0.05 + ((y - 0.11) / 0.08) * (wide - 0.05);
+				// never narrower than the leg in it
+				const in0 = legAt(s, y, 0.01);
+				const full: R2 = { rx: Math.max(r, in0.rx), rz: Math.max(r * 1.04, in0.rz), cx: in0.cx, cz: in0.cz };
+				if (!tuck || y > tuck + 0.08) return full;
+				// tucked into a boot or bound under a shin guard: the cloth blouses over the top and lies on the leg below it
+				const leg = legAt(s, y, 0.005);
+				const f = THREE.MathUtils.smoothstep(y, tuck - 0.01, tuck + 0.08);
+				return { rx: leg.rx + (full.rx - leg.rx) * f, rz: leg.rz + (full.rz - leg.rz) * f, cx: (leg.cx ?? 0) + ((full.cx ?? 0) - (leg.cx ?? 0)) * f, cz: (leg.cz ?? 0) + ((full.cz ?? 0) - (leg.cz ?? 0)) * f };
+			};
+			own.add(drape(R, 0.86, 0.11, mat, { seg: 28, sway: (k) => k * k * 0.01 }));
+			if (t.tie) own.add(drape((y) => grow(R(y), 0.004), 0.135, 0.11, cloth(m, t.tie), { seg: 20 }));
+		}
+	}
+
+	/* -------- skirt */
+	if (o.skirt && skirtR) {
+		const k = o.skirt;
+		const top = k.top ?? 1.1;
+		const hem = k.hem ?? 0.03;
+		const n = k.pleats ?? 0;
+		const mat = k.figure === 'four' ? fourOrnaments(m, k.color) : k.stripes ? striped(m, k.stripes) : cloth(m, k.color);
+		const R = skirtR;
+		const uv = k.stripes && n ? { u: n / k.stripes.length, v: 1 } : undefined;
+		own.add(drape(R, top, hem, mat, { seg: n ? Math.max(96, n * 6) : 64, pleat: n ? { n, depth: (t) => 0.02 + t * 0.07 } : undefined, uv, sway: (t) => t * t * 0.022 }));
+		if (k.band) {
+			const bandMat = cloth(m, k.band);
+			own.add(drape((y) => ({ ...R(y), rx: R(y).rx * 1.035 + 0.004, rz: R(y).rz * 1.035 + 0.004 }), hem + 0.07, hem - 0.004, bandMat, { seg: 64, sway: () => 0.022 }));
+			own.add(drape((y) => grow(body(y), 0.026), top + 0.012, top - 0.03, bandMat));
+		}
+	}
+
+	/** Cloth slung from the left shoulder: its top edge comes over that shoulder, runs down across the breast and the back, and passes under the right arm. */
+	const slungTop = (a: number) => 1.235 + 0.237 * Math.pow((1 + Math.sin(a)) / 2, 1.4);
+	const slung = (R: (y: number) => R2, hem: number, mat: THREE.Material, swayAt: (y: number) => number): THREE.Mesh => {
+		const seg = 72;
+		const rows = 46;
+		const pos: number[] = [];
+		const uv: number[] = [];
+		const sway: number[] = [];
+		const idx: number[] = [];
+		for (let j = 0; j <= rows; j++) {
+			for (let i = 0; i <= seg; i++) {
+				const a = -Math.PI + (2 * Math.PI * i) / seg;
+				const top = slungTop(a);
+				const y = top + (hem - top) * (j / rows);
+				const r = R(y);
+				pos.push((r.cx ?? 0) + r.rx * Math.sin(a), y, (r.cz ?? 0) + r.rz * Math.cos(a));
+				uv.push(a * (r.rx + r.rz) * 0.5, y);
+				sway.push(swayAt(y), 0, 0);
+			}
+		}
+		for (let j = 0; j < rows; j++)
+			for (let i = 0; i < seg; i++) {
+				const a = j * (seg + 1) + i;
+				idx.push(a, a + seg + 1, a + 1, a + 1, a + seg + 1, a + seg + 2);
+			}
+		const geo = new THREE.BufferGeometry();
+		geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+		geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+		geo.setAttribute('sway', new THREE.Float32BufferAttribute(sway, 3));
+		geo.setIndex(idx);
+		geo.computeVertexNormals();
+		const mesh = new THREE.Mesh(geo, mat);
+		mesh.castShadow = true;
+		mesh.receiveShadow = true;
+		return mesh;
+	};
+	const slungEdge = (): [number, number][] => {
+		const edge: [number, number][] = [];
+		for (let i = 0; i <= 24; i++) {
+			const a = -Math.PI + (2 * Math.PI * i) / 24;
+			edge.push([slungTop(a) - 0.012, a]);
+		}
+		return edge;
+	};
+
+	/* -------- robe */
+	/** The robe as it was cut, for what is strapped over it later. */
+	let robeCut: ((y: number) => R2) | null = null;
+	if (o.robe) {
+		const r = o.robe;
+		const RR = surface;
 		const fig = r.figure;
 		const mat = !fig
 			? cloth(m, r.color, { damask: r.damask })
@@ -450,21 +689,53 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const open = r.collar === 'open';
 		const GAP = 0.36;
 		const arcOpen: [number, number] | undefined = open ? [GAP, Math.PI * 2 - GAP] : undefined;
-		const robeSway = (y: number) => Math.max(0, (1.472 - y) / (1.472 - r.hem) - 0.55) * 0.045;
+		// over a skirt the coat moves in the wind as the skirt does, or the pleats would blow through it
+		const sk = o.skirt;
+		const skTop = sk?.top ?? 1.1;
+		const skHem = sk?.hem ?? 0.03;
+		const robeSway = (y: number) => (sk ? Math.max(0, (skTop - y) / (skTop - skHem)) ** 2 * 0.022 : Math.max(0, (1.472 - y) / (1.472 - r.hem) - 0.55) * 0.045);
 		// cut finely over the shoulders, where the line turns fast, and in 3 cm steps below
 		const yokeFoot = Math.max(r.hem, 1.28);
-		own.add(drape(RR, 1.472, yokeFoot, mat, { arc: arcOpen, step: 0.01, sway: (k) => robeSway(1.472 + (yokeFoot - 1.472) * k) }));
-		if (r.hem < yokeFoot) own.add(drape(RR, yokeFoot, r.hem, mat, { arc: arcOpen, sway: (k) => robeSway(yokeFoot + (r.hem - yokeFoot) * k) }));
+		// finely again over the breast and the belly, where the body under it is least like a barrel
+		const hipFoot = Math.max(r.hem, 0.93);
+		const pieces: [number, number, number?][] = [
+			[1.472, yokeFoot, 0.01],
+			[yokeFoot, hipFoot, 0.015],
+			[hipFoot, r.hem, 0.03]
+		];
+		if (o.under && !r.slung) {
+			// the under-robe lies just inside whatever is outermost at each height: the robe above, a skirt where there is one
+			const u = o.under;
+			const U = (y: number): R2 => {
+				const t = sk && skirtR && y <= skTop ? skirtR(y) : torso(y);
+				const inset = sk && y <= skTop ? 0.004 : 0.006;
+				return { cx: t.cx, cz: t.cz, rx: t.rx - inset, rz: t.rz - inset };
+			};
+			const uPieces: [number, number, number][] = [
+				[1.472, yokeFoot, 0.01],
+				[yokeFoot, Math.max(u.hem, 0.93), 0.015],
+				[Math.max(u.hem, 0.93), u.hem, 0.03]
+			];
+			const uMat = cloth(m, u.color);
+			for (const [top, foot, step] of uPieces) if (top - foot > 1e-6) own.add(drape(U, top, foot, uMat, { step, sway: (k) => robeSway(top + (foot - top) * k) }));
+		}
+		if (!r.slung) for (const [top, foot, step] of pieces) if (top - foot > 1e-6) own.add(drape(RR, top, foot, mat, { arc: arcOpen, step, sway: (k) => robeSway(top + (foot - top) * k) }));
+		// what lies on the robe (collar, facings, yoke, hem band) lies on the cloth as it was cut
+		const RF = r.slung ? RR : asCut(RR, pieces);
+		robeCut = RF;
 		const trim = cloth(m, r.trim ?? r.color);
 		const tw = r.trimW ?? 0.045;
 		const inner = o.inner ? cloth(m, o.inner) : null;
-		if (r.collar === 'round') {
+		if (r.slung) {
+			own.add(slung(RR, r.hem, mat, robeSway));
+			own.add(band((y) => grow(RR(y), 0.002), slungEdge(), tw, trim, 0.004));
+		} else if (r.collar === 'round') {
 			// the Tang round collar: a narrow standing band, closed at the wearer's right
-			own.add(drape((y) => grow(RR(Math.min(y, 1.472)), 0.012), 1.488, 1.452, trim, { seg: 40 }));
+			own.add(drape((y) => grow(RF(Math.min(y, 1.472)), 0.012), 1.488, 1.452, trim, { seg: 40 }));
 			if (inner) own.add(drape(() => ({ rx: 0.062, rz: 0.064, cz: -0.014 }), 1.5, 1.482, inner, { seg: 32 }));
 			own.add(
 				band(
-					RR,
+					RF,
 					[
 						[1.455, -0.75],
 						[1.36, -0.95],
@@ -483,7 +754,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				[1.472, Math.PI],
 				[1.47, Math.PI * 2 - 2.3]
 			];
-			own.add(band(RR, nape, tw, trim, 0.008));
+			own.add(band(RF, nape, tw, trim, 0.008));
 			for (const s of [1, -1]) {
 				const edge: [number, number][] = [
 					[1.47, s * 2.3],
@@ -493,8 +764,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 					[(1.3 + r.hem) / 2, s * (GAP + 0.03)],
 					[r.hem + 0.005, s * (GAP + 0.03)]
 				];
-				if (inner) own.add(band(RR, edge.map(([y, a]): [number, number] => [y, a + s * 0.07]), tw + 0.02, inner, 0.004));
-				own.add(band(RR, edge, tw, trim, 0.008));
+				if (inner) own.add(band(RF, edge.map(([y, a]): [number, number] => [y, a + s * 0.07]), tw + 0.02, inner, 0.004));
+				own.add(band(RF, edge, tw, trim, 0.008));
 			}
 		} else {
 			const s = r.collar === 'right' ? 1 : -1;
@@ -521,16 +792,31 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			];
 			if (inner) {
 				// the under-robe shows as a second, paler edge inside the collar
-				for (const p of [under, lap]) own.add(band(RR, p.map(([y, a]): [number, number] => [y + 0.004, a * 0.9]), tw + 0.026, inner, 0.003));
+				for (const p of [under, lap]) own.add(band(RF, p.map(([y, a]): [number, number] => [y + 0.004, a * 0.9]), tw + 0.026, inner, 0.0065));
 			}
-			own.add(band(RR, under, tw, trim, 0.0055));
-			own.add(band(RR, lap, tw, trim, 0.008));
-			own.add(band(RR, nape, tw, trim, 0.008));
+			own.add(band(RF, under, tw, trim, 0.0095));
+			own.add(band(RF, lap, tw, trim, 0.0125));
+			// the under-robe's collar goes on round the back of the neck
+			if (inner)
+				own.add(
+					band(
+						RF,
+						[
+							[1.474, s * 2.07],
+							[1.476, s * Math.PI],
+							[1.474, s * (Math.PI * 2 - 2.07)]
+						],
+						tw + 0.026,
+						inner,
+						0.0065
+					)
+				);
+			own.add(band(RF, nape, tw, trim, 0.0125));
 			// below the belt the front edge of a long robe runs on down to the hem
 			if (r.hem < beltY - 0.12 && r.trim)
 				own.add(
 					band(
-						RR,
+						RF,
 						[
 							[foot, -s * 0.42],
 							[(foot + r.hem) / 2, -s * 0.47],
@@ -543,13 +829,17 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				);
 		}
 		const arc: [number, number] | undefined = open ? [GAP, Math.PI * 2 - GAP] : undefined;
-		if (r.trim || r.fret) own.add(drape((y) => grow(RR(y), 0.005), r.hem + tw + (r.fret ? 0.02 : 0), r.hem - 0.003, r.fret ? fret(m, r.trim ?? r.color, r.fret) : trim, { arc, sway: () => 0.02 }));
-		if (r.yoke) own.add(drape((y) => grow(RR(y), 0.006), 1.45, 1.345, cloth(m, r.yoke), { arc }));
+		if (r.trim || r.fret) own.add(drape((y) => grow(RF(y), 0.005), r.hem + tw + (r.fret ? 0.02 : 0), r.hem - 0.003, r.fret ? fret(m, r.trim ?? r.color, r.fret) : trim, { arc, sway: () => (sk ? robeSway(r.hem) : 0.02) }));
+		if (r.yoke && !r.slung) own.add(drape((y) => grow(RF(y), 0.0035), 1.45, 1.345, cloth(m, r.yoke), { arc, step: 0.01 }));
 
 		// sleeves: cut straight from the shoulder, as deep at the cuff as the rank allows
-		const sleeveMat = r.sleeveBands ? banded(m, r.sleeveBands) : mat;
+		const sleeveMat = r.sleeveBands ? banded(m, r.sleeveBands) : r.sleeveColor ? cloth(m, r.sleeveColor) : mat;
 		const wide = r.sleeve > 0.085;
-		arms.forEach((path) => {
+		arms.forEach((path, side) => {
+			// slung from the left shoulder, a robe has no right sleeve
+			if (r.slung && side === 1) return;
+			// an arm drawn out of its sleeve: arms[0] is the wearer's left
+			if (r.bare === (side === 0 ? 'left' : 'right')) return;
 			let a: (t: number) => number;
 			let b: (t: number) => number;
 			let len: number;
@@ -572,38 +862,37 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				len = r.sleeveLen ?? 1 + Math.max(0, r.sleeve - 0.1) * 1.15;
 				hang = wide ? 0.085 : undefined;
 			}
+			// never thinner than the arm in it
+			const cutA = a;
+			const cutB = b;
+			// and set into the armhole: the head of the sleeve starts close on the arm, under the robe's shoulder, and opens below it
+			const set = (cut: (t: number) => number) => (t: number) => {
+				const full = Math.max(cut(t), armR(t) + 0.008);
+				const tight = Math.min(full, armR(Math.max(0, t)) + 0.006);
+				return tight + (full - tight) * THREE.MathUtils.smoothstep(t, -0.06, 0.1);
+			};
+			a = set(cutA);
+			b = set(cutB);
+			if (hang !== undefined) hang = Math.max(hang, armR(0.3) + 0.01);
 			// a great sleeve hanging from a lowered arm gathers in folds; held up, it falls flat
 			const pleat = wide && pose !== 'court' ? { n: 6, depth: 0.08 } : undefined;
 			const sw = wide ? 0.03 : 0.008;
-			own.add(armTube(path, -0.06, len, a, b, sleeveMat, { hang, sway: sw, pleat, seg: wide ? 40 : 30, radial: wide ? 40 : 24 }));
-			if (r.trim || r.cuff) own.add(armTube(path, len - 0.1, len + 0.004, (t) => a(t) + 0.004, (t) => b(t) + 0.004, r.cuff ? cloth(m, r.cuff) : trim, { hang: hang === undefined ? undefined : hang + 0.004, sway: sw, pleat, seg: 6, radial: wide ? 40 : 24 }));
-			if (inner && wide) own.add(armTube(path, len - 0.05, len + 0.012, (t) => a(t) * 0.86, (t) => b(t) * 0.94, inner, { hang: hang === undefined ? undefined : hang * 0.94, sway: sw, seg: 4, radial: wide ? 40 : 24 }));
+			// a sleeve with the arm down lies against the coat and the skirt, not through them
+			const lay = pose === 'court' ? <T extends THREE.Mesh>(x: T) => x : settle;
+			own.add(lay(armTube(path, -0.06, len, a, b, sleeveMat, { hang, sway: sw, pleat, seg: wide ? 40 : 30, radial: wide ? 40 : 24 })));
+			if (r.trim || r.cuff) own.add(lay(armTube(path, len - 0.1, len + 0.004, (t) => a(t) + 0.004, (t) => b(t) + 0.004, r.cuff ? cloth(m, r.cuff) : trim, { hang: hang === undefined ? undefined : hang + 0.004, sway: sw, pleat, seg: 6, radial: wide ? 40 : 24 }), 0.009));
+			if (inner && wide) own.add(lay(armTube(path, len - 0.05, len + 0.012, (t) => a(t) * 0.86, (t) => b(t) * 0.94, inner, { hang: hang === undefined ? undefined : hang * 0.94, sway: sw, seg: 4, radial: wide ? 40 : 24 })));
 		});
 	}
 
 	/* -------- armour, over the robe */
-	let outer = surface;
-	if (o.armor) {
+	if (o.armor && coat) {
 		const a = o.armor;
 		const look = a.look ?? 'steel';
 		const plates = lamellae(m, look, a.cord);
 		const edge = cloth(m, a.cord);
 		const strap = leather(m, '#3a2418');
-		const WAIST = 1.085;
-		const bell = a.bell ?? 0.085;
-		// the coat follows the chest, is drawn in a little at the waist by its long curved plates, and stands off the hips
-		const A = (y: number): R2 => {
-			if (y >= WAIST) {
-				const s = torso(y);
-				const chest = body(1.24);
-				const k = THREE.MathUtils.clamp((y - WAIST) / 0.2, 0, 1);
-				return { cz: s.cz, rx: Math.max(s.rx, chest.rx * (0.9 + 0.08 * k)) + 0.02, rz: Math.max(s.rz, chest.rz * (0.9 + 0.08 * k)) + 0.022 };
-			}
-			const f = (WAIST - y) / Math.max(0.01, WAIST - a.skirt);
-			const wst = A(WAIST);
-			return { cz: wst.cz, rx: wst.rx + 0.012 + Math.pow(f, 0.8) * bell, rz: wst.rz + 0.012 + Math.pow(f, 0.8) * bell * 0.9 };
-		};
-		outer = A;
+		const A = coat;
 		/** Rows of plates: each row hangs outside the foot of the row above it. */
 		const rows = (R: (y: number) => R2, yTop: number, yBot: number, mat: THREE.Material, rowH: number, plateW: number, arc?: [number, number], swayK = 0) => {
 			const step = rowH * 0.8;
@@ -621,17 +910,12 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		};
 		if (a.kind === 'plate') {
 			// 종장판갑: a rigid shell of long upright strips riveted edge to edge. It does not follow the waist; it stands on the hips.
-			const shell = riveted(m, false);
-			const S = (y: number): R2 => {
-				const k = (1.42 - y) / (1.42 - a.skirt);
-				const belly = Math.sin(k * Math.PI) * 0.012;
-				const foot = Math.max(0, k - 0.8) * 0.12;
-				return { cz: -0.004, rx: 0.186 + belly + foot, rz: 0.136 + belly + foot };
-			};
-			outer = S;
+			const lacquer = a.look === 'black' ? 'black' : 'iron';
+			const shell = riveted(m, false, lacquer);
+			const S = coat;
 			own.add(drape(S, 1.42, a.skirt, shell, { uv: { u: 15, v: 3 } }));
 			// the rim plates at top and hem (도련판), riveted across
-			const rim = riveted(m, true);
+			const rim = riveted(m, true, lacquer);
 			own.add(drape((yy) => grow(S(yy), 0.004), 1.425, 1.395, rim, { seg: 56, uv: { u: 14, v: 1 } }));
 			own.add(drape((yy) => grow(S(yy), 0.004), a.skirt + 0.04, a.skirt - 0.002, rim, { seg: 56, uv: { u: 16, v: 1 } }));
 			// it opens down the front: the right front plate laps the left
@@ -759,13 +1043,20 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			}
 		}
 		if (a.collar) {
-			// 경갑: long plates standing round the neck and flaring to the jaw, open at the throat
+			// 경갑: a round collar of long upright plates, closed all the way round, standing on the shoulders
+			// and rising straight to the jaw, as the Samsilchong soldier wears it
+			const top = (shape ? shape.chin : Y.chin) + 0.03;
+			const foot = 1.405;
 			const C = (y: number): R2 => {
-				const k = (y - 1.42) / 0.15;
-				return { cz: -0.012, rx: 0.118 + k * 0.022 + (1 - k) * 0.03, rz: 0.104 + k * 0.03 + (1 - k) * 0.012 };
+				const k = THREE.MathUtils.clamp((y - foot) / (top - foot), 0, 1);
+				// a round column, flaring at its foot where it sits on the shoulders
+				const r = 0.098 + Math.pow(1 - k, 2.2) * 0.07;
+				return { cz: -0.01, rx: r, rz: r * 0.97 };
 			};
-			own.add(loft([{ y: 1.575, ...C(1.575) }, { y: 1.5, ...C(1.5) }, { y: 1.42, ...grow(C(1.42), 0.004) }], plates, { arc: [0.34, Math.PI * 2 - 0.34], seg: 44, uv: { u: 26, v: 1 } }));
-			own.add(loft([{ y: 1.582, ...grow(C(1.58), 0.003) }, { y: 1.57, ...grow(C(1.57), 0.003) }], edge, { arc: [0.34, Math.PI * 2 - 0.34], seg: 44 }));
+			const ys = Array.from({ length: 9 }, (_, i) => top - ((top - foot) * i) / 8);
+			own.add(loft(ys.map((y) => ({ y, ...C(y) })), plates, { seg: 56, uv: { u: 30, v: 1 } }));
+			own.add(loft([{ y: top + 0.008, ...grow(C(top), 0.004) }, { y: top - 0.006, ...grow(C(top), 0.004) }], edge, { seg: 56 }));
+			own.add(loft([{ y: foot + 0.012, ...grow(C(foot + 0.012), 0.003) }, { y: foot, ...grow(C(foot), 0.003) }], edge, { seg: 56 }));
 		}
 		arms.forEach((path, i) => {
 			const s = i === 0 ? 1 : -1;
@@ -774,10 +1065,10 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const broad = a.kind === 'mingguang' ? 0.012 : 0;
 				for (let k = 0; k < 5; k++) {
 					const t0 = -0.04 + k * 0.094;
-					const r0 = 0.083 + broad - k * 0.003;
+					const r0 = Math.max(0.083, armR(Math.max(0, t0)) + 0.016, armR(t0 + 0.118) + 0.016) + broad - k * 0.003;
 					own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
 				}
-				own.add(armTube(path, 0.43, 0.46, () => 0.074 + broad, () => 0.074 + broad, edge, { seg: 2, radial: 22 }));
+				own.add(armTube(path, 0.43, 0.46, () => Math.max(0.074, armR(0.45) + 0.012) + broad, () => Math.max(0.074, armR(0.45) + 0.012) + broad, edge, { seg: 2, radial: 22 }));
 				if (a.kind === 'mingguang') {
 					const boss = lump(m.gold, 0.03, 0.03, 0.03, path.shoulder.x + s * 0.05, path.shoulder.y + 0.03, 0.03);
 					own.add(boss);
@@ -785,8 +1076,9 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			}
 			if (a.arms) {
 				const guard = splints(m, look, a.cord);
-				own.add(armTube(path, 0.58, 0.985, (t) => 0.056 - (t - 0.58) * 0.032, (t) => 0.058 - (t - 0.58) * 0.032, guard, { uv: { u: 9, v: 1 }, seg: 8, radial: 18 }));
-				for (const t of [0.58, 0.97]) own.add(armTube(path, t, t + 0.022, () => 0.06 - (t - 0.58) * 0.032, () => 0.062 - (t - 0.58) * 0.032, edge, { seg: 2, radial: 18 }));
+				const gr = (t: number) => Math.max(0.056 - (t - 0.58) * 0.032, armR(t) + 0.012);
+				own.add(armTube(path, 0.58, 0.985, gr, (t) => gr(t) + 0.002, guard, { uv: { u: 9, v: 1 }, seg: 8, radial: 18 }));
+				for (const t of [0.58, 0.97]) own.add(armTube(path, t, t + 0.022, () => gr(t) + 0.004, () => gr(t) + 0.006, edge, { seg: 2, radial: 18 }));
 			}
 		});
 		if (a.legs) {
@@ -799,6 +1091,41 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				for (const y of [0.47, 0.14]) own.add(drape((yy) => legAt(s, yy, 0.024), y, y - 0.02, edge, { seg: 24 }));
 			}
 		}
+	}
+
+	/* -------- guards on the shoulders alone */
+	if (o.guards && !o.armor) {
+		const plates = lamellae(m, o.guards.look ?? 'steel', o.guards.cord);
+		const edge = cloth(m, o.guards.cord);
+		arms.forEach((path) => {
+			// four rows from the point of the shoulder to above the elbow, each outside the one above, bound at the foot
+			let foot = 0.09;
+			for (let k = 0; k < 4; k++) {
+				const t0 = -0.05 + k * 0.094;
+				const r0 = Math.max(0.094, armR(Math.max(0, t0)) + 0.03, armR(t0 + 0.118) + 0.03) - k * 0.003;
+				foot = r0;
+				own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
+			}
+			own.add(armTube(path, 0.33, 0.36, () => foot + 0.002, () => foot + 0.002, edge, { seg: 2, radial: 22 }));
+		});
+		// a strap over each shoulder holds them, crossing the breast and the back
+		for (const s of [1, -1])
+			own.add(
+				band(
+					(y) => grow((robeCut ?? surface)(y), 0.004),
+					[
+						[1.2, -s * 0.5],
+						[1.33, s * 0.1],
+						[1.43, s * 0.75],
+						[1.455, s * 1.57],
+						[1.43, s * 2.4],
+						[1.33, s * 3.0]
+					],
+					0.034,
+					leather(m, '#3a2418'),
+					0.004
+				)
+			);
 	}
 
 	/* -------- belt */
@@ -923,47 +1250,9 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const mat = patched(m, k.color, k.seam ?? `#${new THREE.Color(k.color).multiplyScalar(0.62).getHexString()}`);
 		const hem = k.hem ?? 0.42;
 		const R = (y: number) => grow(outer(Math.min(y, 1.472)), 0.016, 0.018);
-		// the top edge comes over the left shoulder, runs down across the breast and the back, and passes under the right arm
-		const topAt = (a: number) => 1.235 + 0.237 * Math.pow((1 + Math.sin(a)) / 2, 1.4);
-		const seg = 72;
-		const rows = 46;
-		const pos: number[] = [];
-		const uv: number[] = [];
-		const sway: number[] = [];
-		const idx: number[] = [];
-		for (let j = 0; j <= rows; j++) {
-			for (let i = 0; i <= seg; i++) {
-				const a = -Math.PI + (2 * Math.PI * i) / seg;
-				const top = topAt(a);
-				const y = top + (hem - top) * (j / rows);
-				const r = R(y);
-				pos.push((r.cx ?? 0) + r.rx * Math.sin(a), y, (r.cz ?? 0) + r.rz * Math.cos(a));
-				uv.push(a * (r.rx + r.rz) * 0.5, y);
-				sway.push(Math.max(0, 1.05 - y) * 0.04, 0, 0);
-			}
-		}
-		for (let j = 0; j < rows; j++)
-			for (let i = 0; i < seg; i++) {
-				const a = j * (seg + 1) + i;
-				idx.push(a, a + seg + 1, a + 1, a + 1, a + seg + 1, a + seg + 2);
-			}
-		const geo = new THREE.BufferGeometry();
-		geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-		geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-		geo.setAttribute('sway', new THREE.Float32BufferAttribute(sway, 3));
-		geo.setIndex(idx);
-		geo.computeVertexNormals();
-		const robeOver = new THREE.Mesh(geo, mat);
-		robeOver.castShadow = true;
-		robeOver.receiveShadow = true;
-		own.add(robeOver);
+		own.add(slung(R, hem, mat, (y) => Math.max(0, 1.05 - y) * 0.04));
 		// the edge is hemmed with a band of the seam colour
-		const edge: [number, number][] = [];
-		for (let i = 0; i <= 24; i++) {
-			const a = -Math.PI + (2 * Math.PI * i) / 24;
-			edge.push([topAt(a) - 0.012, a]);
-		}
-		own.add(band(R, edge, 0.03, cloth(m, k.seam ?? `#${new THREE.Color(k.color).multiplyScalar(0.62).getHexString()}`), 0.003));
+		own.add(band(R, slungEdge(), 0.03, cloth(m, k.seam ?? `#${new THREE.Color(k.color).multiplyScalar(0.62).getHexString()}`), 0.003));
 		if (k.ring !== false) {
 			// the ring and hook (가사환) that fasten it on the left breast
 			const at = R(1.33);
@@ -979,8 +1268,9 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const shoeMat = leather(m, sh.color);
 	for (const s of [1, -1]) {
 		const foot = new THREE.Group();
-		foot.position.set(s * LEG_X, 0, 0);
-		foot.rotation.y = s * 0.13;
+		// the shoe stands where the foot does: its heel 7.8 cm behind the shoe's own middle
+		foot.position.set(s * LX, 0, shape ? shape.heel + 0.082 : 0);
+		foot.rotation.y = s * (shape ? 0.05 : 0.13);
 		const base = sh.sole ? 0.022 : 0;
 		// heel, arch and the ball of the foot, the toe a little narrower
 		foot.add(lump(shoeMat, 0.037, 0.04, 0.05, 0, 0.04 + base, -0.028));
@@ -998,18 +1288,46 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		if (sh.boot) own.add(drape((y) => legAt(s, y, 0.009 + (o.trousers ? 0.006 : 0)), sh.boot, 0.05, shoeMat, { seg: 22 }));
 	}
 
+	/* -------- a covering on the face */
+	if (o.mask) {
+		const silk = cloth(m, o.mask.color);
+		const top = shape ? shape.top : Y.top;
+		const eye = shape ? shape.eyeY : chin + 0.118 * HS;
+		const ring = (y: number, e: number): Sec => ({ ...headAt(((y - chin) / (top - chin)) * 0.23, e), y });
+		if (o.mask.kind === 'eyeband') {
+			// a band of cloth across the eyes, knotted behind with its ends left to hang
+			own.add(loft([ring(eye + 0.026, 0.006), ring(eye + 0.009, 0.007), ring(eye - 0.009, 0.007), ring(eye - 0.024, 0.006)], silk, { seg: 56 }));
+			const back = ring(eye, 0.01);
+			const z = (back.cz ?? 0) - back.rz;
+			own.add(lump(silk, 0.016, 0.014, 0.01, 0, eye, z - 0.006));
+			for (const s of [1, -1]) {
+				const tail = new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(s * 0.006, eye, z - 0.008), new THREE.Vector3(s * 0.022, eye - 0.07, z - 0.03), new THREE.Vector3(s * 0.03, eye - 0.17, z - 0.035)], width: 0.024, face: new THREE.Vector3(0, 0, -1), twist: s * 0.4, sway: 0.03, swayPow: 1.3, segU: 2, segV: 14, uv: 'metres' }), silk);
+				own.add(tail);
+			}
+		} else {
+			// a cloth wound over the nose, the mouth and the chin, and tied behind the head: only the eyes show
+			const secs: Sec[] = [];
+			const from = eye - 0.02;
+			for (let i = 0; i <= 8; i++) secs.push(ring(from + (chin + 0.006 - from) * (i / 8), 0.007));
+			const under = ring(chin + 0.03, 0.004);
+			secs.push({ y: chin - 0.02, rx: under.rx * 0.9, rz: under.rz * 0.9, cz: (under.cz ?? 0) - 0.008 });
+			own.add(loft(secs, silk, { seg: 56 }));
+		}
+	}
+
 	/* -------- hair and beard */
 	const hair: Hair = o.hair ?? (o.head ? (o.head.seat === 'crown' ? 'bare' : 'none') : 'topknot');
 	if (hair !== 'none') {
 		// the hair lies on the skull: over the crown to a hairline across the brow, and down the back and sides to the nape
-		if (hair !== 'sides') {
+		const shaved = hair === 'sides' || hair === 'queue' || hair === 'kun';
+		if (!shaved) {
 			const cap: Sec[] = [];
 			for (let i = 0; i <= 12; i++) cap.push(headAt(0.2315 - (0.2315 - 0.166) * (i / 12), 0.006));
 			own.add(loft(cap, hairMat, { seg: 36 }));
 		}
 		const back: Sec[] = [];
 		for (let i = 0; i <= 10; i++) back.push(headAt(0.17 - (0.17 - 0.052) * (i / 10), 0.006));
-		own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
+		if (hair !== 'kun') own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
 		const bun = (x: number, y: number, z: number, r: number, sy = 1) => own.add(lump(hairMat, r, r * sy, r, x, y, z));
 		if (hair === 'topknot') {
 			bun(0, Y.top + 0.022, -0.012, 0.03, 1.25);
@@ -1050,7 +1368,29 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				pearl.position.set(Math.sin(ang) * 0.1, Y.top - 0.045 - Math.cos(ang) * 0.022, -0.008 + Math.cos(ang) * 0.112);
 				own.add(pearl);
 			}
-		} else if (hair === 'coil' || hair === 'braid') {
+		} else if (hair === 'mizura') {
+			// a loop of hair bound at each ear, the rest drawn up to a small knot
+			for (const s of [1, -1]) {
+				const loop = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.013, 10, 22), hairMat);
+				loop.position.set(s * 0.098, Y.head - 0.005, -0.012);
+				loop.rotation.set(0, Math.PI / 2, 0);
+				own.add(loop);
+				own.add(lump(hairMat, 0.018, 0.022, 0.018, s * 0.094, Y.head + 0.028, -0.012));
+				const tie = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.004, 6, 16), cloth(m, '#ece7da'));
+				tie.position.set(s * 0.094, Y.head + 0.024, -0.012);
+				tie.rotation.x = Math.PI / 2;
+				own.add(tie);
+			}
+			bun(0, Y.top + 0.012, -0.02, 0.026, 1);
+		} else if (hair === 'kun') {
+			// the crown shaved: a fringe of hair at each temple, plaited and hung to the breast
+			for (const s of [1, -1]) {
+				for (let i = 0; i < 9; i++) {
+					const y = Y.head + 0.06 - i * 0.03;
+					own.add(lump(hairMat, 0.012 - i * 0.0004, 0.018, 0.011, s * (0.088 + Math.min(i, 3) * 0.004), y, 0.03 - Math.min(i, 4) * 0.006));
+				}
+			}
+		} else if (hair === 'coil' || hair === 'braid' || hair === 'queue') {
 			if (hair === 'coil') {
 				// Baekje: an unmarried woman's braid coiled on the crown with one tail left down the back
 				const coil = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.02, 10, 28), hairMat);
@@ -1059,7 +1399,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				own.add(coil);
 			}
 			// one braid down the back, lying on what is worn
-			const n = hair === 'coil' ? 12 : 16;
+			const n = hair === 'coil' ? 12 : hair === 'queue' ? 20 : 16;
 			let end = new THREE.Vector3();
 			for (let i = 0; i < n; i++) {
 				const y = 1.52 - i * 0.034;
@@ -1087,7 +1427,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const steps = 6;
 		for (let i = 1; i <= steps; i++) {
 			const k = i / steps;
-			secs.push({ y: chin - o.beard * k, rx: 0.03 * (1 - k * 0.8) + 0.006, rz: 0.03 * (1 - k * 0.75) + 0.006, cz: 0.046 * HS - k * 0.012 });
+			secs.push({ y: chin - o.beard * k, rx: 0.03 * (1 - k * 0.8) + 0.006, rz: 0.03 * (1 - k * 0.75) + 0.006, cz: (shape ? (headAt(0).cz ?? 0) - 0.006 : 0.046 * HS) - k * 0.012 });
 		}
 		own.add(loft(secs, hairMat, { arc: [-1.05, 1.05], seg: 20 }));
 	}
@@ -1128,11 +1468,85 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const hipAt = outer(1.0);
 	const fig: Figure = { group: g, hip: new THREE.Vector3(hipAt.rx + 0.02, 1.0, 0.02), top: Y.top, pose, hands: wristOf, surface: outer };
 	if (o.extras) for (const x of o.extras(m, fig)) own.add(x);
+	if (shape) fitToBody(own, shape);
 	// the clothes, the crown and what is carried go to the card as one mesh per material: a hall of a hundred figures is a few thousand draws, not tens of thousands
 	g.add(fuse(own));
 
 	g.scale.setScalar((o.height ?? H0) / H0);
 	return g;
+}
+
+/**
+ * Nothing worn passes through the body. Every point of cloth, metal or hair found inside the head, the
+ * trunk or a leg is moved straight out to the skin and a hair beyond it: a band too small for the brow
+ * opens to fit it, a helmet's rim rides on the skull, a boot stands off the calf.
+ */
+function fitToBody(own: THREE.Object3D, shape: BodyShape): void {
+	own.updateMatrixWorld(true);
+	const v = new THREE.Vector3();
+	const inv = new THREE.Matrix4();
+	const GAP = 0.002;
+	const FREE = 0.007;
+	const headFoot = shape.chin + 0.03;
+	// one geometry may stand for many beads or plates: it is copied before it is changed for one of them
+	const uses = new Map<THREE.BufferGeometry, number>();
+	own.traverse((o) => {
+		const mesh = o as THREE.Mesh;
+		if (mesh.isMesh) uses.set(mesh.geometry, (uses.get(mesh.geometry) ?? 0) + 1);
+	});
+	own.traverse((o) => {
+		const mesh = o as THREE.Mesh;
+		if (!mesh.isMesh || mesh.userData.body || (o as THREE.InstancedMesh).isInstancedMesh) return;
+		const p = mesh.geometry.attributes.position as THREE.BufferAttribute | undefined;
+		if (!p || (p as unknown as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute) return;
+		inv.copy(mesh.matrixWorld).invert();
+		const moved: number[] = [];
+		for (let i = 0; i < p.count; i++) {
+			v.fromBufferAttribute(p, i).applyMatrix4(mesh.matrixWorld);
+			let cx = 0;
+			let rx: number;
+			let rz: number;
+			let cz: number;
+			let relief: Relief;
+			let mirror = false;
+			if (v.y >= headFoot && v.y <= shape.top) {
+				[rx, rz, cz] = profile(shape.head, v.y);
+				relief = shape.relief.head;
+			} else if (v.y < headFoot && v.y > shape.fork) {
+				[rx, rz, cz] = profile(shape.trunk, v.y);
+				relief = shape.relief.trunk;
+			} else if (v.y <= shape.fork && v.y > 0.1) {
+				let lx: number;
+				[rx, rz, lx, cz] = profile(shape.leg, v.y);
+				mirror = v.x < 0;
+				cx = mirror ? -lx : lx;
+				relief = shape.relief.leg;
+			} else continue;
+			const dx = v.x - cx;
+			const dz = v.z - cz;
+			const r = Math.hypot(dx, dz);
+			if (r < 0.004) continue;
+			const ang = Math.atan2(dx, dz);
+			const ell = ellipseAt(rx, rz, ang);
+			const over = reliefAt(relief, v.y, mirror ? -ang : ang);
+			// cloth lying on the body is carried out with it; cloth standing well off it is left where it hangs
+			// what was cut inside the body is brought out to it, the deepest nearest the skin, so layers keep their order
+			const off = r - ell;
+			const stand = off >= FREE ? off : GAP + (FREE - GAP) * Math.exp((off - FREE) / (FREE - GAP));
+			const to = ell + stand + over * (1 - THREE.MathUtils.smoothstep(off, 0.04, 0.12));
+			if (to - r < 0.0004) continue;
+			v.x = cx + (dx / r) * to;
+			v.z = cz + (dz / r) * to;
+			v.applyMatrix4(inv);
+			moved.push(i, v.x, v.y, v.z);
+		}
+		if (!moved.length) return;
+		if ((uses.get(mesh.geometry) ?? 0) > 1) mesh.geometry = mesh.geometry.clone();
+		const q = mesh.geometry.attributes.position as THREE.BufferAttribute;
+		for (let i = 0; i < moved.length; i += 4) q.setXYZ(moved[i], moved[i + 1], moved[i + 2], moved[i + 3]);
+		q.needsUpdate = true;
+		mesh.geometry.computeVertexNormals();
+	});
 }
 
 /** The length of a hand, for placing what it holds. */

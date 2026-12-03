@@ -490,11 +490,98 @@ export function baekjeSilverCap(mats: RelicMats): THREE.Group {
 }
 
 /**
+ * A gold bird-wing ornament as it is worn: not standing flat like a fan, but wrapping the cap. Each wing
+ * springs from beside the front plate, runs round the side of the cap and sweeps back and up behind it,
+ * spreading outward as it goes; its upper edge is cut in soft round feathers, not points, and spangles
+ * hang along it. After the bird-wing cap ornaments of Silla (Cheonmachong, Geumgwanchong) and the
+ * reconstructions that fit them round a cap, as on the memorial statue of Park Jesang.
+ *
+ * `r0`/`r1` are the radius round the cap at the front and at the tip, `a0`/`a1` the bearing from
+ * straight ahead where the wing starts and ends (radians), `y0` the foot at the front, `h` the wing's
+ * depth, `rise` how far the tip climbs, `flare` how far the upper edge leans out from the cap.
+ */
+export function wrapWings(
+	mats: RelicMats,
+	o: { r0: number; r1: number; a0: number; a1: number; y0: number; h: number; rise: number; flare: number; feathers: number; spangles: number; seed: number }
+): THREE.Group {
+	const g = new THREE.Group();
+	const U = 56;
+	const V = 7;
+	const T = 0.0009;
+	const rand = rng(o.seed);
+	/** The wing's depth at `t` along it: full by a fifth of the way, carried to a rounded tip. */
+	const top = (t: number) => {
+		const body = o.h * (0.62 + 0.38 * Math.sin(Math.min(1, t * 2.4) * Math.PI * 0.5)) * (1 - Math.pow(Math.max(0, t - 0.78) / 0.22, 2) * 0.55);
+		// soft round feathers along the upper edge, growing toward the tip
+		const lobe = Math.pow(Math.abs(Math.sin(t * o.feathers * Math.PI)), 0.6);
+		return body - o.h * 0.1 * (1 - lobe) * (0.3 + 0.7 * t);
+	};
+	/** The lower edge lifts toward the tip, so the wing closes there in a round end. */
+	const low = (t: number) => o.h * 0.5 * Math.pow(Math.max(0, t - 0.7) / 0.3, 2);
+	const at = (t: number, v: number, off: number): THREE.Vector3 => {
+		const a = o.a0 + (o.a1 - o.a0) * t;
+		const r = o.r0 + (o.r1 - o.r0) * Math.pow(t, 1.4) + v * o.flare + off;
+		return new THREE.Vector3(r * Math.sin(a), o.y0 + v + o.rise * t * t, r * Math.cos(a));
+	};
+	for (const s of [1, -1] as const) {
+		const pos: number[] = [];
+		const idx: number[] = [];
+		for (const side of [1, -1]) {
+			const base = pos.length / 3;
+			for (let i = 0; i <= U; i++) {
+				const t = i / U;
+				const lo = low(t);
+				const hi = Math.max(lo + 0.002, top(t));
+				for (let j = 0; j <= V; j++) {
+					const p = at(t, lo + ((hi - lo) * j) / V, (side * T) / 2);
+					pos.push(s * p.x, p.y, p.z);
+				}
+			}
+			for (let i = 0; i < U; i++)
+				for (let j = 0; j < V; j++) {
+					const a = base + i * (V + 1) + j;
+					const b = a + V + 1;
+					// the outer face looks out from the cap, the inner face in toward it
+					if (side * s > 0) idx.push(a, b, a + 1, a + 1, b, b + 1);
+					else idx.push(a, a + 1, b, a + 1, b + 1, b);
+				}
+		}
+		const geo = new THREE.BufferGeometry();
+		geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+		geo.setIndex(idx);
+		geo.computeVertexNormals();
+		const wing = new THREE.Mesh(geo, mats.gold);
+		wing.castShadow = true;
+		g.add(wing);
+		// a raised rib along the wing, a third of the way up: the quill line of the feathers
+		const rib: THREE.Vector3[] = [];
+		for (let i = 0; i <= 24; i++) {
+			const t = i / 24;
+			const p = at(t, low(t) + (top(t) - low(t)) * 0.36, 0.0012);
+			rib.push(new THREE.Vector3(s * p.x, p.y, p.z));
+		}
+		g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rib), 40, 0.0011, 5, false), mats.gold));
+		// spangles on short wires all over the outer face, thickest toward the tip
+		const discs: OrientedPt[] = [];
+		for (let k = 0; k < o.spangles; k++) {
+			const t = Math.pow(rand(), 0.8) * 0.97;
+			const v = low(t) + (top(t) - low(t)) * (0.12 + rand() * 0.8);
+			const p = at(t, v, 0.0024);
+			const a = o.a0 + (o.a1 - o.a0) * t;
+			discs.push({ at: new THREE.Vector3(s * p.x, p.y, p.z), yaw: s * a, s: 0.8 + rand() * 0.35 });
+		}
+		hang(g, discs, mats.gold, 0.0032, o.seed + (s > 0 ? 1 : 2));
+	}
+	return g;
+}
+
+/**
  * Winged crown of King Geunchogo (`ch_gunchogo.png`, after the Hanseong-period gilt-bronze caps of
- * Suchon-ri, Bujang-ri and Ipjeom-ri, whose standing ornaments are bird wings). It is a topknot crown,
- * not a cap for the whole head: a narrow black silk hood that tapers to a ridge, pinned through the
- * topknot, with a dot-pierced gilt plate at the front, a pale fan crest behind the ridge, and a pair
- * of gold feathered wings that rise steeply from its sides and stand taller than the hood.
+ * Suchon-ri, Bujang-ri and Ipjeom-ri, whose ornaments are bird wings). It is a topknot crown, not a cap
+ * for the whole head: a narrow black silk hood that tapers to a ridge, pinned through the topknot, with
+ * a dot-pierced gilt plate at the front and a pale fan crest behind the ridge. Its gold wings do not
+ * stand up in spikes: they wrap the hood from the front plate round to the back, and sweep back and up
+ * past it in soft round feathers.
  */
 export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
@@ -543,7 +630,7 @@ export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 	const fan: Pt[] = [[0, 0]];
 	for (let i = 0; i <= 36; i++) {
 		const a = THREE.MathUtils.degToRad(24 + (i / 36) * 132);
-		const r = 0.04 * (1 + 0.07 * Math.abs(Math.sin(a * 9)));
+		const r = 0.034 * (1 + 0.07 * Math.abs(Math.sin(a * 9)));
 		fan.push([Math.cos(a) * r, Math.sin(a) * r]);
 	}
 	const crest = new THREE.Mesh(sheet(poly(fan), 0.0009, 8), mats.silver);
@@ -551,13 +638,6 @@ export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 	crest.rotation.x = -0.12;
 	crest.castShadow = true;
 	g.add(crest);
-	for (let i = 0; i < 7; i++) {
-		const a = THREE.MathUtils.degToRad(36 + i * 18);
-		const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0005, 0.036, 5), mats.silver);
-		rib.position.set(Math.cos(a) * 0.02, Math.sin(a) * 0.02, 0.0013);
-		rib.rotation.z = a - Math.PI / 2;
-		crest.add(rib);
-	}
 
 	// the pin through the topknot: a gold knob at one temple and a point at the other
 	const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0012, 0.132, 10), mats.gold);
@@ -570,41 +650,61 @@ export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 	knob.castShadow = true;
 	g.add(knob);
 
-	// bird wings: six long gold feathers a side, the longest nearly upright, each with a raised quill
-	// and a fringe cut along its outer edge
-	const rand = rng(346);
-	for (const s of [1, -1] as const) {
-		const wing = new THREE.Group();
-		const discs: OrientedPt[] = [];
-		for (let k = 0; k < 6; k++) {
-			const ang = THREE.MathUtils.degToRad(3 + k * 10.5);
-			const len = 0.172 - k * 0.019;
-			const tip: Pt = [s * Math.sin(ang) * len, Math.cos(ang) * len];
-			const mid: Pt = [s * Math.sin(ang * 0.35) * len * 0.56, Math.cos(ang * 0.35) * len * 0.56];
-			const spine = quadPts([0, 0], mid, tip, 18);
-			const blade = new THREE.Mesh(sheet(ribbon(spine, (t) => 0.0088 * Math.sin(Math.pow(t, 0.6) * Math.PI) + 0.0009), 0.0007, 6), mats.gold);
-			blade.position.z = -k * 0.0011;
-			blade.castShadow = true;
-			wing.add(blade);
-			const quill = new THREE.Mesh(sheet(ribbon(spine, (t) => 0.001 * (1 - t * 0.6)), 0.0018, 4), mats.gold);
-			quill.position.z = -k * 0.0011;
-			wing.add(quill);
-			for (let i = 0; i < 3; i++) {
-				const pt = spine[6 + i * 4];
-				discs.push({ at: new THREE.Vector3(pt[0], pt[1], 0.0019 - k * 0.0011), s: 0.8 + rand() * 0.3 });
-			}
-		}
-		hang(wing, discs, mats.gold, 0.003, 400 + s);
-		const boss = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 10), mats.gold);
-		boss.scale.z = 0.4;
-		wing.add(boss);
-		wing.position.set(s * 0.046, 0.02, 0.004);
-		wing.rotation.order = 'YXZ';
-		wing.rotation.y = s * 0.42;
-		wing.rotation.x = -0.06;
-		wing.rotation.z = -s * 0.06;
-		g.add(wing);
+	// the wings: from beside the plate round the hood, back and up behind it
+	const wings = wrapWings(mats, { r0: 0.05, r1: 0.084, a0: 0.42, a1: 2.75, y0: 0.012, h: 0.058, rise: 0.085, flare: 0.32, feathers: 5, spangles: 70, seed: 346 });
+	wings.scale.z = 0.86;
+	g.add(wings);
+	return g;
+}
+
+/**
+ * Park Jesang's cap (`ch_park_momal.png`): a black silk cap on the topknot with a gold bird-wing
+ * ornament, after the bird-wing ornaments of the Gyeongju mounds (Cheonmachong, Geumgwanchong). A
+ * tongue-shaped plate stands at the front; from it the two wings run round the cap and sweep back and
+ * up behind the head, as the memorial statue of Park Jesang wears them.
+ */
+export function jesangWingCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-jesang-wings';
+	const SX = 0.82;
+	const SZ = 1.06;
+	const profile: Pt[] = [
+		[0.06, 0],
+		[0.062, 0.03],
+		[0.056, 0.07],
+		[0.04, 0.1],
+		[0.02, 0.114],
+		[0, 0.118]
+	];
+	g.add(latheCap(profile, mats.silk, SX, SZ));
+	const band = bandMesh(0.0605, 0.064, 0.016, mats.velvet);
+	band.position.y = 0.006;
+	band.scale.set(SX, 1, SZ);
+	g.add(band);
+	// the front plate: a tongue rising to a round head, pierced with a column of hearts
+	const tongue = new THREE.Shape();
+	tongue.moveTo(-0.014, 0);
+	tongue.quadraticCurveTo(-0.018, 0.05, -0.026, 0.08);
+	tongue.quadraticCurveTo(0, 0.104, 0.026, 0.08);
+	tongue.quadraticCurveTo(0.018, 0.05, 0.014, 0);
+	tongue.closePath();
+	for (let k = 0; k < 4; k++) {
+		const hole = new THREE.Path();
+		hole.absellipse(0, 0.016 + k * 0.018, 0.0045, 0.006, 0, Math.PI * 2, true, 0);
+		tongue.holes.push(hole);
 	}
+	const front = new THREE.Mesh(sheet(tongue, 0.0009, 14), mats.gold);
+	front.position.set(0, 0.01, 0.062 * SZ + 0.002);
+	front.rotation.x = -0.14;
+	front.castShadow = true;
+	g.add(front);
+	const discs: OrientedPt[] = [];
+	const rand = rng(418);
+	for (let k = 0; k < 14; k++) discs.push({ at: new THREE.Vector3((rand() - 0.5) * 0.034, 0.03 + rand() * 0.06, 0.062 * SZ + 0.006), s: 0.8 + rand() * 0.3 });
+	hang(g, discs, mats.gold, 0.0032, 419);
+	const wings = wrapWings(mats, { r0: 0.058, r1: 0.11, a0: 0.3, a1: 2.6, y0: 0.05, h: 0.07, rise: 0.11, flare: 0.42, feathers: 6, spangles: 90, seed: 418 });
+	wings.scale.z = 1.02;
+	g.add(wings);
 	return g;
 }
 

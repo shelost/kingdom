@@ -197,7 +197,7 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[] };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean } };
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
@@ -206,6 +206,8 @@ export type Gallery = {
 	sort: GallerySort;
 	/** The sorts this hall offers. */
 	sorts: GallerySort[];
+	/** How the hall stands when it is opened. */
+	start: { sort: GallerySort; only: boolean };
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
 	/** True while only the one-of-a-kind pieces stand. */

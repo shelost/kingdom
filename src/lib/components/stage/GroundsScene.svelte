@@ -8,6 +8,7 @@
 	import type { StageSiteId } from '$lib/stage/sites';
 	import {
 		buildSite,
+		prepareSite,
 		weight,
 		LIGHT_MARKS,
 		DEFAULT_LAYERS,
@@ -636,7 +637,7 @@
 			// the workers sample the ground off the main thread; the rest of the site builds here
 			const ground = prepareGround(id, opts);
 			timer = setTimeout(async () => {
-				const grids = await Promise.race([ground, new Promise<null>((r) => setTimeout(() => r(null), GROUND_WAIT))]);
+				const [grids] = await Promise.all([Promise.race([ground, new Promise<null>((r) => setTimeout(() => r(null), GROUND_WAIT))]), prepareSite(id)]);
 				if (gone) return;
 				try {
 					made = grids ? withGrids(grids, () => buildSite(id, opts)) : buildSite(id, opts);
@@ -758,7 +759,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start } : undefined
 		});
 	}
 

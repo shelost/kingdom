@@ -70,21 +70,59 @@ export function loft(secs: Sec[], mat: THREE.Material, o: LoftOpts = {}): THREE.
 	return mesh;
 }
 
+/** The heights a piece is cut at, top to bottom. */
+const cutsAt = (yTop: number, yBot: number, step = 0.03): number[] => {
+	const n = Math.max(2, Math.ceil((yTop - yBot) / step));
+	return Array.from({ length: n + 1 }, (_, i) => yTop + ((yBot - yTop) * i) / n);
+};
+
 /** A garment cut to a radius function, sampled every three centimetres. */
 export function drape(R: (y: number) => R2, yTop: number, yBot: number, mat: THREE.Material, o: LoftOpts = {}): THREE.Mesh {
-	const n = Math.max(2, Math.ceil((yTop - yBot) / (o.step ?? 0.03)));
-	const secs: Sec[] = [];
-	for (let i = 0; i <= n; i++) {
-		const y = yTop + ((yBot - yTop) * i) / n;
-		secs.push({ y, ...R(y) });
-	}
-	return loft(secs, mat, o);
+	return loft(
+		cutsAt(yTop, yBot, o.step).map((y) => ({ y, ...R(y) })),
+		mat,
+		o
+	);
 }
 
-/** A band of cloth or metal lying on a garment: its path is given as (height, angle) points. */
+/**
+ * A garment as it is really made: straight from each section to the next. A band or a facing laid on
+ * this, rather than on the curve the garment was cut from, lies on the cloth everywhere, where one laid
+ * on the curve would sink under it between sections at the turn of a shoulder.
+ * `pieces` are the (top, foot, step) of each `drape` the garment was made with, top to bottom.
+ */
+export function asCut(R: (y: number) => R2, pieces: [number, number, number?][]): (y: number) => R2 {
+	const secs: Sec[] = [];
+	for (const [top, foot, step] of pieces) {
+		if (top - foot < 1e-6) continue;
+		for (const y of cutsAt(top, foot, step)) if (!secs.length || y < secs[secs.length - 1].y - 1e-6) secs.push({ y, ...R(y) });
+	}
+	if (secs.length < 2) return R;
+	return (y) => {
+		if (y >= secs[0].y || y <= secs[secs.length - 1].y) return R(y);
+		let lo = 0;
+		let hi = secs.length - 1;
+		while (hi - lo > 1) {
+			const mid = (lo + hi) >> 1;
+			if (secs[mid].y >= y) lo = mid;
+			else hi = mid;
+		}
+		const a = secs[lo];
+		const b = secs[hi];
+		const k = (a.y - y) / (a.y - b.y);
+		return { rx: a.rx + (b.rx - a.rx) * k, rz: a.rz + (b.rz - a.rz) * k, cx: (a.cx ?? 0) + ((b.cx ?? 0) - (a.cx ?? 0)) * k, cz: (a.cz ?? 0) + ((b.cz ?? 0) - (a.cz ?? 0)) * k };
+	};
+}
+
+/**
+ * A band of cloth or metal lying on a garment: its path is given as (height, angle) points. The band is
+ * cut across its width as well as along it and every point of it lies on the garment, so a broad band
+ * follows the breast it crosses instead of bridging it as a flat strip.
+ */
 export function band(R: (y: number) => R2, path: [number, number][], width: number, mat: THREE.Material, lift = 0.004): THREE.Mesh {
 	const curve = new THREE.SplineCurve(path.map(([y, a]) => new THREE.Vector2(a, y)));
 	const N = Math.max(16, path.length * 10);
+	const C = Math.min(5, Math.max(1, Math.ceil(width / 0.015)));
 	const at = (y: number, a: number, off: number): THREE.Vector3 => {
 		const r = R(y);
 		return new THREE.Vector3((r.cx ?? 0) + (r.rx + off) * Math.sin(a), y, (r.cz ?? 0) + (r.rz + off) * Math.cos(a));
@@ -104,11 +142,23 @@ export function band(R: (y: number) => R2, path: [number, number][], width: numb
 		const B = new THREE.Vector3().crossVectors(T, Nrm).normalize();
 		if (prev) run += P.distanceTo(prev);
 		prev = P;
-		for (const s of [-1, 1]) {
-			pos.push(P.x + B.x * s * width * 0.5, P.y + B.y * s * width * 0.5, P.z + B.z * s * width * 0.5);
+		for (let c = 0; c <= C; c++) {
+			const s = -1 + (2 * c) / C;
+			// across the band, then back down onto the garment at that height and bearing
+			const x = P.x + B.x * s * width * 0.5;
+			const y = P.y + B.y * s * width * 0.5;
+			const z = P.z + B.z * s * width * 0.5;
+			const r = R(y);
+			const Q = at(y, Math.atan2((x - (r.cx ?? 0)) / (r.rx + lift), (z - (r.cz ?? 0)) / (r.rz + lift)), lift);
+			pos.push(Q.x, Q.y, Q.z);
 			uv.push(s * 0.5 * width, run);
 		}
-		if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3);
+		if (i < N)
+			for (let c = 0; c < C; c++) {
+				const a = i * (C + 1) + c;
+				const b = a + C + 1;
+				idx.push(a, a + 1, b, b, a + 1, b + 1);
+			}
 	}
 	const g = new THREE.BufferGeometry();
 	g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
