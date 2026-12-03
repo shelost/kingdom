@@ -19,7 +19,7 @@ const meta: GameMeta = {
 	},
 	icon: 'casino',
 	tint: '#c99424',
-	status: 'soon',
+	status: 'ready',
 	order: 130,
 	realm: 'living',
 	controls: [
