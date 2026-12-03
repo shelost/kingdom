@@ -314,7 +314,7 @@ export const SCENES: Scene[] = [
 		],
 		frameMs: 3400,
 		title: 'Under the divine birch',
-		place: 'Baekdu — Hwanung & Ungnyeo',
+		place: 'Taebek — Hwanung & Ungnyeo',
 		audio: file({
 			file: '/mu_heavens.mp3',
 			title: 'Heavens',

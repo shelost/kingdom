@@ -41,7 +41,7 @@ Yi Gyubo's *Lay of King Dongmyeong* (동명왕편, 1193), quoting an older histo
 
 ## Later
 
-The descent to the living world and the pool at Ungsim; the contest with Habek (he turns carp, deer, pheasant; Haemosu answers as otter, wolf and hawk); the swan attendants as wingmen; other skies (Paektu's crater lake, the three realms from above); passing straight from air to land and sea without a load.
+The descent to the living world and the pool at Ungsim; the contest with Habek (he turns carp, deer, pheasant; Haemosu answers as otter, wolf and hawk); the swan attendants as wingmen; other skies (Taebek's crater lake, the three realms from above); passing straight from air to land and sea without a load.
 
 ## Watch for
 

@@ -304,7 +304,7 @@ export const PLACES: Record<string, Place> = {
 		title: 'One of the Seven Great Rivers',
 		blurb:
 			'The north-east wall — beans-full by the hanja, a Manchu valley by older mouths.',
-		arc: 'Out of Pektu’s east shoulder into the East Sea. The hanja 豆滿 reads Bean-Full; older Jurchen mouths kept a bird-valley name the clerks wrote as 圖們. Modern mouths say Duman. The chronicle keeps the reading on the page.',
+		arc: 'Out of Taebek’s east shoulder into the East Sea. The hanja 豆滿 reads Bean-Full; older Jurchen mouths kept a bird-valley name the clerks wrote as 圖們. Modern mouths say Duman. The chronicle keeps the reading on the page.',
 		sobriquets: ['Bean-Full'],
 		aliases: [
 			'Bean-Full',
@@ -448,15 +448,15 @@ export const PLACES: Record<string, Place> = {
 	},
 	paektu: {
 		id: 'paektu',
-		name: 'Mt. Pektu',
-		korean: '백두산',
+		name: 'Mt. Taebek',
+		korean: '태백산',
 		x: 358,
 		y: 302,
 		kind: 'mountain',
 		side: 'goguryeo',
 		cityId: 'jolbon',
 		avatar: '/pl_baekdu.png',
-		blurb: 'The white-headed mountain at the roof of the peninsula — the sacred boundary of the northern world.'
+		blurb: 'The snow-crowned mountain at the roof of the peninsula — the sacred boundary of the northern world.'
 	},
 	jupil: {
 		id: 'jupil',

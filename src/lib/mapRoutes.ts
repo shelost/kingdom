@@ -770,7 +770,7 @@ export const MAP_ROUTES: MapRoute[] = [
 		whoKo: '연과 수레',
 		points: ['chek_fort', [437, 256], [421, 278], [404, 293], [379, 314], [349, 330], [320, 339], [295, 344], 'gungnae', [289, 375], [280, 397], [264, 421], [265, 435], 'pyongyang'],
 		order: 0,
-		note: 'Across the frozen Duman, west under Mount Paektu, down to the old capital on the Amnok, across the breaking ice, through the hills and down the Salsu valley to the Taedong.',
+		note: 'Across the frozen Duman, west under Mount Taebek, down to the old capital on the Amnok, across the breaking ice, through the hills and down the Salsu valley to the Taedong.',
 		source: 'the story'
 	},
 	{
