@@ -164,20 +164,26 @@ export function buildWall(ctx: GameContext): Wall {
 		}
 	});
 
-	// the beacon's five flames: bright, additive, never lit by anything else
-	const flameGeo = new THREE.ConeGeometry(0.26, 1.1, 7, 1, true).translate(0, 0.55, 0);
-	const flameMat = new THREE.MeshBasicMaterial({ color: '#ffb35a', transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false });
-	const coreMat = new THREE.MeshBasicMaterial({ color: '#fff0c4', transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false });
-	const flames: THREE.Mesh[] = [];
+	// the beacon's five fires: glowing sprites, never lit by anything else
+	const fireTex = painted(64, (g, n) => {
+		const grad = g.createRadialGradient(n / 2, n * 0.64, 0, n / 2, n * 0.6, n * 0.5);
+		grad.addColorStop(0, 'rgba(255,248,220,1)');
+		grad.addColorStop(0.22, 'rgba(255,196,96,0.95)');
+		grad.addColorStop(0.55, 'rgba(236,96,32,0.5)');
+		grad.addColorStop(1, 'rgba(180,40,10,0)');
+		g.fillStyle = grad;
+		g.fillRect(0, 0, n, n);
+	});
+	const fireMat = new THREE.SpriteMaterial({ map: fireTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false });
+	const flames: THREE.Sprite[] = [];
 	const fireY = PLATS[3].y + 1.62;
 	for (let i = 0; i < 5; i++) {
-		const outer = new THREE.Mesh(flameGeo, flameMat);
-		const inner = new THREE.Mesh(flameGeo, coreMat);
-		inner.scale.setScalar(0.55);
-		outer.add(inner);
-		outer.position.set(-2 + i, fireY, -6.9);
-		scene.add(outer);
-		flames.push(outer);
+		const f = new THREE.Sprite(fireMat);
+		f.position.set(-2 + i, fireY + 0.55, -6.9);
+		f.scale.set(1, 1.6, 1);
+		f.renderOrder = 4;
+		scene.add(f);
+		flames.push(f);
 	}
 	const glow = new THREE.PointLight('#ff9c4a', 26, 16, 1.6);
 	glow.position.set(0, fireY + 1.2, -5.4);
@@ -245,10 +251,8 @@ export function buildWall(ctx: GameContext): Wall {
 		tick(dt, t, x) {
 			prop.tick(t);
 			for (let i = 0; i < flames.length; i++) {
-				const f = flames[i];
 				const k = Math.sin(t * 9.1 + i * 1.7) * 0.5 + Math.sin(t * 15.3 + i * 2.9) * 0.5;
-				f.scale.set(1 + k * 0.08, 1 + k * 0.22, 1 + k * 0.08);
-				f.rotation.y = t * 0.7 + i;
+				flames[i].scale.set(1 + k * 0.1, 1.6 + k * 0.35, 1);
 			}
 			glow.intensity = 24 + Math.sin(t * 11) * 3 + Math.sin(t * 17.3) * 2;
 			shadowAt.set(x, 0, 0);
@@ -258,9 +262,8 @@ export function buildWall(ctx: GameContext): Wall {
 		dispose() {
 			prop.dispose();
 			for (const f of flames) f.removeFromParent();
-			flameGeo.dispose();
-			flameMat.dispose();
-			coreMat.dispose();
+			fireMat.dispose();
+			fireTex.dispose();
 			glow.removeFromParent();
 			glow.dispose();
 			cloud.removeFromParent();

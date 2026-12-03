@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'sports_kabaddi',
 	tint: '#b5482a',
-	status: 'soon',
+	status: 'ready',
 	order: 20,
 	realm: 'living',
 	controls: [

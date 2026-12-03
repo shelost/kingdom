@@ -65,14 +65,14 @@ function heat(d: number): string {
 	return `rgb(${Math.round(r0 + (r1 - r0) * k)},${Math.round(g0 + (g1 - g0) * k)},${Math.round(b0 + (b1 - b0) * k)})`;
 }
 
-export function makePlates(ctx: GameContext, names: [Text, Text], tints: [string, string], tags: [string, string]): Plates {
+export function makePlates(ctx: GameContext, names: [Text, Text], tints: [string, string], tags: [Text, Text]): Plates {
 	const root = document.createElement('div');
 	root.className = 'bw';
 	const style = document.createElement('style');
 	style.textContent = CSS;
 	root.appendChild(style);
 
-	type Slot = { plate: HTMLElement; pct: HTMLElement; pips: HTMLElement[]; guard: HTMLElement; mark: HTMLElement; arrow: HTMLElement; shown: number; lives: number; g: number; hitT: number; on: boolean };
+	type Slot = { plate: HTMLElement; pct: HTMLElement; pips: HTMLElement[]; guard: HTMLElement; mark: HTMLElement; arrow: HTMLElement; words: HTMLElement[]; shown: number; lives: number; g: number; hitT: number; on: boolean };
 	const slots: Slot[] = [0, 1].map((i) => {
 		const plate = document.createElement('div');
 		plate.className = `bw-plate p${i}`;
@@ -81,9 +81,7 @@ export function makePlates(ctx: GameContext, names: [Text, Text], tints: [string
 		name.className = 'bw-name';
 		const tag = document.createElement('span');
 		tag.className = 'bw-tag';
-		tag.textContent = tags[i];
 		const nm = document.createElement('span');
-		nm.textContent = ctx.t(names[i].en, names[i].ko);
 		if (i === 0) name.append(tag, nm);
 		else name.append(nm, tag);
 		const pct = document.createElement('div');
@@ -107,15 +105,25 @@ export function makePlates(ctx: GameContext, names: [Text, Text], tints: [string
 		mark.style.setProperty('--c', tints[i]);
 		const arrow = document.createElement('b');
 		const label = document.createElement('span');
-		label.textContent = tags[i];
 		mark.append(arrow, label);
 		root.append(plate, mark);
-		return { plate, pct, pips, guard, mark, arrow, shown: -1, lives: -1, g: -1, hitT: 0, on: false };
+		return { plate, pct, pips, guard, mark, arrow, words: [nm, tag, label], shown: -1, lives: -1, g: -1, hitT: 0, on: false };
 	});
+	// the words follow the site's language, even when it is changed in the middle of a bout
+	let lang = '';
+	const say = () => {
+		lang = ctx.lang();
+		slots.forEach((s, i) => {
+			s.words[0].textContent = ctx.t(names[i].en, names[i].ko);
+			s.words[1].textContent = s.words[2].textContent = ctx.t(tags[i].en, tags[i].ko);
+		});
+	};
+	say();
 	ctx.overlay.appendChild(root);
 
 	return {
 		update(b, view, w, h, dt) {
+			if (ctx.lang() !== lang) say();
 			for (let i = 0; i < 2; i++) {
 				const s = slots[i];
 				const f = b.f[i];

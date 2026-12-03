@@ -5,6 +5,7 @@ import { castMats } from '../cast/kits';
 import { STANCES, type Clip, type ClipName, type Pose, type StanceName } from '../cast/moves';
 import type { Labels, Label } from '../core/labels';
 import { faceAlong, makeBlob, makeRibbon, type Blob, type Ribbon } from '../world/sideon';
+import type { Text } from '../core/types';
 import type { MoveId } from './fighters';
 import { PLATS } from './stage';
 import { HALF, type Bout, type Fighter, type State } from './rules';
@@ -185,7 +186,7 @@ function floorUnder(x: number, y: number): number {
 	return best;
 }
 
-export function makeFigures(scene: THREE.Scene, b: Bout, tints: [string, string], tags: [string, string], labels: Labels): Figures {
+export function makeFigures(scene: THREE.Scene, b: Bout, tints: [string, string], tags: [Text, Text], labels: Labels, say: (x: Text) => string, lang: () => string): Figures {
 	const wardGeo = new THREE.SphereGeometry(1, 20, 14);
 	// the arrows: a shaft, an iron head and white fletching, one set for every slot a shot can take
 	const shaftGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.9, 5);
@@ -236,7 +237,7 @@ export function makeFigures(scene: THREE.Scene, b: Bout, tints: [string, string]
 			blade.visible = false;
 			scene.add(blade);
 		}
-		const label = labels.add(rig, tags[i], { lift: actor.height - PIVOT + 0.34, color: tints[i], kind: 'name' });
+		const label = labels.add(rig, say(tags[i]), { lift: actor.height - PIVOT + 0.34, color: tints[i], kind: 'name' });
 		actor.stance('ready');
 		return {
 			f,
@@ -264,6 +265,8 @@ export function makeFigures(scene: THREE.Scene, b: Bout, tints: [string, string]
 			blade
 		};
 	});
+
+	let spoken = lang();
 
 	const enter = (g: Figure) => {
 		const f = g.f;
@@ -321,6 +324,10 @@ export function makeFigures(scene: THREE.Scene, b: Bout, tints: [string, string]
 			g.cheering = true;
 		},
 		update(bout, alpha, dt, time) {
+			if (lang() !== spoken) {
+				spoken = lang();
+				list.forEach((g, i) => g.label.set(say(tags[i])));
+			}
 			for (const g of list) {
 				const f = g.f;
 				const vis = f.state !== 'dead' && f.state !== 'out';

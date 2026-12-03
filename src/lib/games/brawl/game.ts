@@ -34,6 +34,11 @@ const UNIT = 20;
 
 const isFighter = (s: string | undefined): s is FighterId => !!s && (ROSTER as readonly string[]).includes(s);
 const nameOf = (id: FighterId): Text => L(SPECS[id].en, SPECS[id].ko);
+/** A Korean name with its particle: 이 or 가, 을 or 를, by whether its last syllable ends on a consonant. */
+const josa = (word: string, closed: string, open: string): string => {
+	const c = word.charCodeAt(word.length - 1) - 0xac00;
+	return word + (c >= 0 && c < 11172 && c % 28 !== 0 ? closed : open);
+};
 
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
@@ -162,7 +167,8 @@ export function start(ctx: GameContext): GameHandle {
 	let userZoom = 1;
 	let camX = 0;
 	let camY = 1.6;
-	let tags: [string, string] = ['', ''];
+	let tags: [Text, Text] = [L('P1', '1P'), L('CPU', '컴퓨터')];
+	let spoken = ctx.lang();
 
 	const pads: [Pad, Pad] = [{ ...IDLE }, { ...IDLE }];
 	const latch = [
@@ -180,9 +186,10 @@ export function start(ctx: GameContext): GameHandle {
 		bout = makeBout([me, foe], { lives });
 		bots[0] = auto ? makeBot(0, seed, 0.75) : null;
 		bots[1] = twoPlayers ? null : makeBot(1, seed + 1, auto ? 0.75 : SKILL[level]);
-		tags = [auto ? ctx.t('CPU', '컴퓨터') : ctx.t('P1', '1P'), twoPlayers ? ctx.t('P2', '2P') : ctx.t('CPU', '컴퓨터')];
+		const cpu = L('CPU', '컴퓨터');
+		tags = [auto ? cpu : L('P1', '1P'), twoPlayers ? L('P2', '2P') : cpu];
 		const tints: [string, string] = [SPECS[me].tint, SPECS[foe].tint];
-		figures = makeFigures(scene, bout, tints, tags, ctx.labels);
+		figures = makeFigures(scene, bout, tints, tags, ctx.labels, (x) => ctx.t(x.en, x.ko), () => ctx.lang());
 		plates = makePlates(ctx, [nameOf(me), nameOf(foe)], tints, tags);
 		phase = 'bout';
 		acc = 0;
@@ -340,6 +347,7 @@ export function start(ctx: GameContext): GameHandle {
 	const finish = (b: Bout) => {
 		if (ended) return;
 		ended = true;
+		plates?.show(false);
 		const w = b.winner as 0 | 1;
 		const win = b.f[w];
 		const lose = b.f[1 - w];
@@ -357,7 +365,7 @@ export function start(ctx: GameContext): GameHandle {
 			title,
 			text: L(
 				`${SPECS[win.id].en} threw ${SPECS[lose.id].en} from the wall ${win.kos} times and kept ${win.lives} of ${lives} lives. Blows dealt: ${win.dealt}% against ${lose.dealt}%.`,
-				`${SPECS[win.id].ko}이(가) ${SPECS[lose.id].ko}을(를) ${win.kos}번 성벽 밖으로 날리고, 목숨 ${lives}개 중 ${win.lives}개를 지켰습니다. 입힌 피해 ${win.dealt}% 대 ${lose.dealt}%.`
+				`${josa(SPECS[win.id].ko, '이', '가')} ${josa(SPECS[lose.id].ko, '을', '를')} ${win.kos}번 성벽 밖으로 날리고, 목숨 ${lives}개 중 ${win.lives}개를 지켰습니다. 입힌 피해 ${win.dealt}% 대 ${lose.dealt}%.`
 			),
 			score: `${m}:${String(s).padStart(2, '0')}`
 		});
@@ -437,6 +445,10 @@ export function start(ctx: GameContext): GameHandle {
 			userZoom = Math.max(0.6, Math.min(1.8, userZoom * input.zoom));
 
 			if (phase === 'pick') {
+				if (ctx.lang() !== spoken) {
+					spoken = ctx.lang();
+					for (const s of line) s.label.set(ctx.t(SPECS[s.id].en, SPECS[s.id].ko));
+				}
 				for (const s of line) s.actor.update(dt, {});
 			} else if (bout && figures) {
 				if (twoPlayers) {
