@@ -538,6 +538,12 @@ const TILE = 250;
 
 type PartBucket = { mat: Mat; list: THREE.BufferGeometry[]; flag?: boolean };
 
+/**
+ * The footprint of something built, for a site that is also walked: an upright box (turned by `yaw`
+ * about the vertical) or a cylinder (`w` across), from `y0` up to `y1`, and the years it stands in.
+ */
+export type KitSolid = { kind: 'box' | 'cyl'; x: number; z: number; w: number; d: number; yaw: number; y0: number; y1: number; era: EraRange | null };
+
 function eraSlotKey(e: EraRange): string {
 	return `${e.from ?? ''}:${e.to ?? ''}`;
 }
@@ -564,6 +570,13 @@ export class Builder {
 	 * through `painted`.
 	 */
 	paint: Partial<Record<Mat, THREE.Color>> | null = null;
+	/** Set by a site that is also walked: every box and cylinder built then reports its footprint here. */
+	solid: ((s: KitSolid) => void) | null = null;
+
+	/** The years the geometry now being pushed belongs to, or null for every year. */
+	get eraNow(): EraRange | null {
+		return this.era ? { ...this.era } : null;
+	}
 
 	/**
 	 * Route following geometry into an era layer (`from` inclusive, `to` exclusive). Call with no
@@ -804,6 +817,17 @@ export function bevelGeometry(w: number, h: number, d: number, bevel: number): T
 }
 
 /** A box with UVs in metres (so tiled textures keep their size), centred at (x, y, z) in `m`. */
+/** Report a box centred on `mm` to a site that is walked, without drawing it. */
+function solidBox(b: Builder, mm: THREE.Matrix4, w: number, h: number, d: number): void {
+	if (!b.solid) return;
+	const e = mm.elements;
+	const sx = Math.hypot(e[0], e[1], e[2]);
+	const sy = Math.hypot(e[4], e[5], e[6]);
+	const sz = Math.hypot(e[8], e[9], e[10]);
+	// only what stands upright is a wall or a floor
+	if (e[5] / sy > 0.985) b.solid({ kind: 'box', x: e[12], z: e[14], w: w * sx, d: d * sz, yaw: Math.atan2(-e[2], e[0]), y0: e[13] - (h * sy) / 2, y1: e[13] + (h * sy) / 2, era: b.eraNow });
+}
+
 export function box(
 	b: Builder,
 	mat: Mat,
@@ -816,8 +840,10 @@ export function box(
 	d: number,
 	opts: { metric?: boolean; rot?: number; bevel?: number } = {}
 ): void {
+	const mm = m.clone().multiply(at(x, y, z, opts.rot ?? 0));
+	if (b.solid && !SOLID_EXCLUDE.has(mat)) solidBox(b, mm, w, h, d);
 	if (opts.bevel) {
-		b.push(mat, bevelGeometry(w, h, d, opts.bevel), m.clone().multiply(at(x, y, z, opts.rot ?? 0)));
+		b.push(mat, bevelGeometry(w, h, d, opts.bevel), mm);
 		return;
 	}
 	const g = new THREE.BoxGeometry(w, h, d);
@@ -838,7 +864,7 @@ export function box(
 			}
 		}
 	}
-	b.push(mat, g, m.clone().multiply(at(x, y, z, opts.rot ?? 0)));
+	b.push(mat, g, mm);
 }
 
 export function cylinder(
@@ -854,7 +880,17 @@ export function cylinder(
 	seg = 10
 ): void {
 	const g = new THREE.CylinderGeometry(rTop, rBot, h, seg, 1);
-	b.push(mat, g, m.clone().multiply(at(x, y, z)));
+	const mm = m.clone().multiply(at(x, y, z));
+	if (b.solid && !SOLID_EXCLUDE.has(mat)) {
+		const e = mm.elements;
+		const sx = Math.hypot(e[0], e[1], e[2]);
+		const sy = Math.hypot(e[4], e[5], e[6]);
+		if (e[5] / sy > 0.985) {
+			const r = Math.max(rTop, rBot) * sx;
+			b.solid({ kind: 'cyl', x: e[12], z: e[14], w: r * 2, d: r * 2, yaw: 0, y0: e[13] - (h * sy) / 2, y1: e[13] + (h * sy) / 2, era: b.eraNow });
+		}
+	}
+	b.push(mat, g, mm);
 }
 
 const vA = new THREE.Vector3();
@@ -1427,6 +1463,8 @@ export function hall(b: Builder, m: THREE.Matrix4, s: HallSpec): HallResult {
 		[s.sides ?? 'wall', W / 2, -Math.PI / 2, false],
 		[s.sides ?? 'wall', -W / 2, Math.PI / 2, false]
 	];
+	// a hall closed on every side is only a shell here: to a walker it is solid through
+	if (b.solid && faces.every(([face]) => face !== 'open')) solidBox(b, m.clone().multiply(at(0, cb + s.colH / 2, 0)), W, s.colH, D);
 	for (const [face, line, rot, alongX] of faces) {
 		const ns = alongX ? xs : zs;
 		for (let k = 0; k < ns.length - 1; k++) {
@@ -2289,6 +2327,10 @@ function speckGeometry(kind: TreeKind): THREE.BufferGeometry {
 }
 
 /** Instanced trees. Heights in metres; crowns scale with height. */
+type TreeItem = { x: number; y: number; z: number; h: number; rot: number; c: number; stem: boolean };
+type TreeItems = Record<TreeKind, TreeItem[]>;
+const noTrees = (): TreeItems => ({ pine: [], broad: [], willow: [], zelkova: [], citrus: [], cherry: [], maple: [] });
+
 export class Forest {
 	/**
 	 * Metres (times the scene's detail) past which a tree is drawn as a speck: its whole crown as one
@@ -2296,24 +2338,46 @@ export class Forest {
 	 * to draw whole, like a mountain's pine belt. Left unset, every tree keeps its crown and trunk.
 	 */
 	speck = Infinity;
-	private items: Record<TreeKind, { x: number; y: number; z: number; h: number; rot: number; c: number; stem: boolean }[]> = {
-		pine: [],
-		broad: [],
-		willow: [],
-		zelkova: [],
-		citrus: [],
-		cherry: [],
-		maple: []
-	};
+	private items = noTrees();
+	private era: EraRange | null = null;
+	private eraItems = new Map<string, { range: EraRange; items: TreeItems }>();
 	private rand = rng(41);
+	/** Set by a site that is also walked: every trunk reports itself here. */
+	solid: ((s: KitSolid) => void) | null = null;
+
+	/**
+	 * Route following trees into an era layer (`from` inclusive, `to` exclusive). Call with no
+	 * arguments to put trees back in the forest that stands in every year.
+	 */
+	setEra(from?: number, to?: number): this {
+		this.era = from == null && to == null ? null : { from, to };
+		return this;
+	}
+
+	private bucket(): TreeItems {
+		if (!this.era) return this.items;
+		const key = `${this.era.from ?? ''}:${this.era.to ?? ''}`;
+		let slot = this.eraItems.get(key);
+		if (!slot) {
+			slot = { range: { ...this.era }, items: noTrees() };
+			this.eraItems.set(key, slot);
+		}
+		return slot.items;
+	}
 
 	/** `stem: false` for a crown seated on a limb that is built elsewhere: it brings no trunk of its own. */
 	add(kind: TreeKind, x: number, y: number, z: number, h: number, stem = true): void {
-		this.items[kind].push({ x, y, z, h, rot: this.rand() * Math.PI * 2, c: Math.floor(this.rand() * 10), stem });
+		if (stem && this.solid) {
+			const r = Math.min(0.5, Math.max(0.16, h * 0.028));
+			this.solid({ kind: 'cyl', x, z, w: r * 2, d: r * 2, yaw: 0, y0: y - 1, y1: y + h * 0.45, era: this.era ? { ...this.era } : null });
+		}
+		this.bucket()[kind].push({ x, y, z, h, rot: this.rand() * Math.PI * 2, c: Math.floor(this.rand() * 10), stem });
 	}
 
 	get count(): number {
-		return Object.values(this.items).reduce((a, l) => a + l.length, 0);
+		let n = 0;
+		for (const items of [this.items, ...[...this.eraItems.values()].map((s) => s.items)]) n += Object.values(items).reduce((a, l) => a + l.length, 0);
+		return n;
 	}
 
 	build(p: Palette): THREE.Group {
@@ -2337,8 +2401,18 @@ export class Forest {
 			matrix: Float32Array;
 			color: Float32Array;
 		}[] = [];
-		for (const kind of Object.keys(this.items) as TreeKind[]) {
-			const list = this.items[kind];
+		// the trees of every year, then each era's own under a group the year can raise and sink
+		const layers: { into: THREE.Group; items: TreeItems }[] = [{ into: group, items: this.items }];
+		for (const { range, items } of this.eraItems.values()) {
+			const layer = new THREE.Group();
+			layer.name = 'forest-era';
+			layer.userData.era = range;
+			group.add(layer);
+			layers.push({ into: layer, items });
+		}
+		for (const { into, items } of layers)
+		for (const kind of Object.keys(items) as TreeKind[]) {
+			const list = items[kind];
 			if (!list.length) continue;
 			const n = list.length;
 			const near = new THREE.InstancedMesh(keptGeometry(`crown:${kind}`, () => crownGeometry(kind)), p.foliage, n);
@@ -2378,10 +2452,10 @@ export class Forest {
 				speck.boundingSphere = near.boundingSphere!.clone();
 				speck.setColorAt(0, color);
 				speck.count = 0;
-				group.add(speck);
+				into.add(speck);
 			}
 			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, at, matrix, color: tint });
-			group.add(near, far, stem);
+			into.add(near, far, stem);
 		}
 
 		// trees past `FAR_TREE` × detail metres swap to the bare crown; re-sorted only when the camera has moved
@@ -2652,8 +2726,8 @@ const HOUSE_SHADE: Record<HouseKind, number> = { tile: 0.12, thatch: 0.22, store
  * A rounded loaf of thatch over the unit house: a hemisphere pushed toward the footprint's rectangle,
  * low eaves that overhang the walls, a soft crown. Shaded lighter at the crown, weathered at the eaves.
  */
-function thatchRoof(hex: string): THREE.BufferGeometry {
-	const g = new THREE.SphereGeometry(1, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+function thatchRoof(hex: string, around = 24, up = 8): THREE.BufferGeometry {
+	const g = new THREE.SphereGeometry(1, around, up, 0, Math.PI * 2, 0, Math.PI / 2);
 	const pos = g.getAttribute('position');
 	const sq = (v: number, e: number) => Math.sign(v) * Math.abs(v) ** e;
 	for (let i = 0; i < pos.count; i++) {
@@ -2680,17 +2754,85 @@ function thatchRoof(hex: string): THREE.BufferGeometry {
 	return flat;
 }
 
+/* The same buildings as a few plain blocks, for wards too far off to show a bevel. */
+
+function block(w: number, h: number, d: number, y: number, hex: string, ao = true): THREE.BufferGeometry {
+	const g = new THREE.BoxGeometry(w, h, d);
+	g.translate(0, y, 0);
+	return paintPart(g, hex, ao);
+}
+
+/** A plain gabled roof: the ridge along x at `top`, the eaves `half` out to either side at `eave`. */
+function gableBlock(w: number, half: number, eave: number, top: number, hex: string): THREE.BufferGeometry {
+	const x = w / 2;
+	// prettier-ignore
+	const v = [
+		-x, eave, half, x, eave, half, x, top, 0,
+		-x, eave, half, x, top, 0, -x, top, 0,
+		x, eave, -half, -x, eave, -half, -x, top, 0,
+		x, eave, -half, -x, top, 0, x, top, 0,
+		x, eave, half, x, eave, -half, x, top, 0,
+		-x, eave, -half, -x, eave, half, -x, top, 0
+	];
+	const g = new THREE.BufferGeometry();
+	g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+	g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((v.length / 3) * 2), 2));
+	g.computeVertexNormals();
+	return paintPart(g, hex, false);
+}
+
+function towerCap(): THREE.BufferGeometry {
+	const cap = new THREE.ConeGeometry(0.62, 0.34, 4, 1);
+	cap.rotateY(Math.PI / 4);
+	cap.translate(0, 1.17, 0);
+	return paintPart(cap, '#5e6a76', false);
+}
+
+const FAR_HOUSE_GEOMETRY: Record<HouseKind, () => THREE.BufferGeometry> = {
+	tile: () => mergeParts([block(1, 0.78, 1, 0.23, '#f0e9da'), gableBlock(1.42, 0.69, 0.6, 1.03, '#66727e')]),
+	thatch: () => mergeParts([block(1, 0.78, 1, 0.23, '#e2d4b6'), thatchRoof('#c9a86c', 8, 3)]),
+	store: () => mergeParts([block(0.72, 0.46, 0.68, 0.2, '#5a3d2a'), block(0.9, 0.44, 0.84, 0.65, '#a0714a', false), gableBlock(1.22, 0.64, 0.75, 1.18, '#5f6b77')]),
+	tower: () => mergeParts([block(1, 0.68, 1, 0.2, '#f2ebdc'), block(1.38, 0.12, 1.38, 0.62, '#5e6a76', false), block(0.64, 0.3, 0.64, 0.83, '#f2ebdc', false), towerCap()]),
+	wall: () => mergeParts([block(1, 0.9, 1.04, 0.41, '#cdb68c'), gableBlock(1, 0.66, 0.7, 1.04, '#5f6b77')]),
+	fence: () => block(1, 0.94, 0.7, 0.47, '#8f6f48'),
+	jars: () => mergeParts([block(1, 0.14, 1, 0.05, '#a89f8c'), block(0.78, 0.44, 0.74, 0.34, '#57392a', false)])
+};
+
+/** Metres (times the scene's detail) past which a house of a walked town is drawn as plain blocks. */
+const FAR_HOUSE = 170;
+
 /**
  * Instanced town buildings: tiled and thatched houses, raised storehouses, two-storey houses, yard
  * walls, brushwood fences and jar terraces. Each instance wears its own shade of its kind's colours.
  */
 type TownItem = { m: THREE.Matrix4; c: THREE.Color };
 
+/** One kind of building in one square of a walked town: whole close by, plain blocks far off. */
+type Ward = {
+	near: THREE.InstancedMesh;
+	far: THREE.InstancedMesh;
+	at: THREE.Vector3;
+	r: number;
+	/** Every building's place and shade, in the order they were put down. */
+	matrix: Float32Array;
+	color: Float32Array;
+	/** Whether the two batches are sorted by distance just now; otherwise every building is in `far`. */
+	split: boolean;
+};
+
 export class Town {
 	private items = new Map<HouseKind, TownItem[]>();
 	private era: EraRange | null = null;
 	private eraItems = new Map<string, { range: EraRange; items: Map<HouseKind, TownItem[]> }>();
 	private rand = rng(97);
+	/** Set by a site that is also walked: every house, wall and fence reports its footprint here. */
+	solid: ((s: KitSolid) => void) | null = null;
+	/**
+	 * Set by a site that is also walked: houses are batched per square of this many metres, so a
+	 * camera or a shadow box draws only the wards it can see, and a house further off than `FAR_HOUSE`
+	 * × detail is drawn as plain blocks. Left at 0, each kind is one batch and keeps every bevel.
+	 */
+	cell = 0;
 
 	/**
 	 * Route following houses into an era layer (`from` inclusive, `to` exclusive). Call with no
@@ -2719,6 +2861,10 @@ export class Town {
 
 	/** Any kind of town building at plan rotation `rot`; local x is its width, local z its depth. */
 	put(kind: HouseKind, x: number, y: number, z: number, rot: number, w: number, d: number, h: number): void {
+		if (this.solid) {
+			const top = kind === 'jars' ? 0.5 : kind === 'tile' || kind === 'thatch' ? 0.95 : 1;
+			this.solid({ kind: 'box', x, z, w, d: kind === 'fence' ? d * 0.6 : d, yaw: rot, y0: y - h * 0.4, y1: y + h * top, era: this.era ? { ...this.era } : null });
+		}
 		const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(Y, rot), new THREE.Vector3(w, h, d));
 		const spread = HOUSE_SHADE[kind];
 		const k = 1 - spread / 2 + this.rand() * spread;
@@ -2737,11 +2883,10 @@ export class Town {
 		return n;
 	}
 
-	private meshes(p: Palette, items: Map<HouseKind, TownItem[]>): THREE.Group {
+	private meshes(p: Palette, items: Map<HouseKind, TownItem[]>, wards: Ward[]): THREE.Group {
 		const group = new THREE.Group();
-		for (const [kind, list] of items) {
-			if (!list.length) continue;
-			const mesh = new THREE.InstancedMesh(keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]), p.houses, list.length);
+		const batch = (kind: HouseKind, geo: THREE.BufferGeometry, list: TownItem[]) => {
+			const mesh = new THREE.InstancedMesh(geo, p.houses, list.length);
 			list.forEach(({ m, c }, i) => {
 				mesh.setMatrixAt(i, m);
 				mesh.setColorAt(i, c);
@@ -2752,17 +2897,100 @@ export class Town {
 			mesh.receiveShadow = true;
 			mesh.computeBoundingSphere();
 			group.add(mesh);
+			return mesh;
+		};
+		for (const [kind, list] of items) {
+			if (!list.length) continue;
+			if (!(this.cell > 0)) {
+				batch(kind, keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]), list);
+				continue;
+			}
+			const squares = new Map<string, TownItem[]>();
+			for (const item of list) {
+				const key = `${Math.floor(item.m.elements[12] / this.cell)}:${Math.floor(item.m.elements[14] / this.cell)}`;
+				let part = squares.get(key);
+				if (!part) squares.set(key, (part = []));
+				part.push(item);
+			}
+			for (const part of squares.values()) {
+				// both batches hold the whole square and keep its bounds; which houses each draws is sorted as the eye moves
+				const near = batch(kind, keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]), part);
+				const far = batch(kind, keptGeometry(`house:${kind}:far`, FAR_HOUSE_GEOMETRY[kind]), part);
+				near.count = 0;
+				near.visible = false;
+				wards.push({
+					near,
+					far,
+					at: near.boundingSphere!.center.clone(),
+					r: near.boundingSphere!.radius,
+					matrix: (far.instanceMatrix.array as Float32Array).slice(),
+					color: (far.instanceColor!.array as Float32Array).slice(),
+					split: false
+				});
+			}
 		}
 		return group;
 	}
 
 	build(p: Palette): THREE.Group {
-		const group = this.meshes(p, this.items);
+		const wards: Ward[] = [];
+		const group = this.meshes(p, this.items, wards);
 		for (const { range, items } of this.eraItems.values()) {
-			const layer = this.meshes(p, items);
+			const layer = this.meshes(p, items, wards);
 			layer.name = 'town-era';
 			layer.userData.era = range;
 			group.add(layer);
+		}
+		if (wards.length) {
+			// re-sorted only when the eye has moved, and only in the squares within reach of it
+			const last = new THREE.Vector3(Infinity, 0, 0);
+			let lastDetail = 0;
+			const lod: DistanceDetail = (camera, detail) => {
+				const reach = FAR_HOUSE * detail;
+				if (detail === lastDetail && last.distanceToSquared(camera) < (reach * 0.08) ** 2) return;
+				last.copy(camera);
+				lastDetail = detail;
+				const r2 = reach * reach;
+				for (const w of wards) {
+					const n = w.matrix.length / 16;
+					const fm = w.far.instanceMatrix.array as Float32Array;
+					const fc = w.far.instanceColor!.array as Float32Array;
+					if (w.at.distanceTo(camera) - w.r > reach) {
+						if (!w.split) continue;
+						fm.set(w.matrix);
+						fc.set(w.color);
+						w.far.count = n;
+						w.far.visible = true;
+						w.near.count = 0;
+						w.near.visible = false;
+						w.split = false;
+					} else {
+						const nm = w.near.instanceMatrix.array as Float32Array;
+						const nc = w.near.instanceColor!.array as Float32Array;
+						let a = 0;
+						let b = 0;
+						for (let i = 0; i < n; i++) {
+							const dx = w.matrix[i * 16 + 12] - camera.x;
+							const dy = w.matrix[i * 16 + 13] - camera.y;
+							const dz = w.matrix[i * 16 + 14] - camera.z;
+							const close = dx * dx + dy * dy + dz * dz < r2;
+							const k = close ? a++ : b++;
+							(close ? nm : fm).set(w.matrix.subarray(i * 16, i * 16 + 16), k * 16);
+							(close ? nc : fc).set(w.color.subarray(i * 3, i * 3 + 3), k * 3);
+						}
+						w.near.count = a;
+						w.near.visible = a > 0;
+						w.far.count = b;
+						w.far.visible = b > 0;
+						w.split = true;
+						w.near.instanceMatrix.needsUpdate = true;
+						w.near.instanceColor!.needsUpdate = true;
+					}
+					w.far.instanceMatrix.needsUpdate = true;
+					w.far.instanceColor!.needsUpdate = true;
+				}
+			};
+			group.userData.lod = lod;
 		}
 		return group;
 	}

@@ -6,6 +6,7 @@
  */
 
 import type { MomalTrace } from '$lib/momalTypes';
+import { inNativeApp } from '$lib/nativeApp';
 
 export type AskMsg = {
 	id: string;
@@ -41,6 +42,21 @@ let currentId = $state(nid());
 let context = $state<AskContext>({ path: '/', title: '' });
 let abort: AbortController | null = null;
 let restored = false;
+
+/* App Store 5.1.2(i): in the iOS app, the reader agrees before the first question goes
+   to the outside AI service. The question waits here until they answer. */
+const AI_CONSENT_KEY = 'momal:ai-consent:v1';
+type HeldQuestion = { page: string; lang: 'en' | 'ko'; text: string };
+let held = $state<HeldQuestion | null>(null);
+
+function hasAiConsent(): boolean {
+	if (!inNativeApp()) return true;
+	try {
+		return localStorage.getItem(AI_CONSENT_KEY) === '1';
+	} catch {
+		return false;
+	}
+}
 
 function titleOf(list: AskMsg[]): string {
 	const first = list.find((m) => m.role === 'user')?.content.trim().replace(/\s+/g, ' ') ?? '';
@@ -313,10 +329,34 @@ export const storyAsk = {
 	stop() {
 		abort?.abort();
 	},
-	async send(page: string, lang: 'en' | 'ko', preset?: string) {
+	/** A question waiting on the reader's consent to the AI service (iOS app only). */
+	get held() {
+		return held;
+	},
+	/** The reader agreed: remember it on this device and send the waiting question. */
+	async allowAi() {
+		try {
+			localStorage.setItem(AI_CONSENT_KEY, '1');
+		} catch {
+			/* private mode: ask again next time */
+		}
+		const q = held;
+		held = null;
+		if (q) await storyAsk.send(q.page, q.lang, q.text, true);
+	},
+	/** The reader declined: nothing is sent, and their question goes back in the box. */
+	declineAi() {
+		if (held && !input) input = held.text;
+		held = null;
+	},
+	async send(page: string, lang: 'en' | 'ko', preset?: string, consented = false) {
 		const text = (preset ?? input).trim();
 		if (!text || pending) return;
 		input = '';
+		if (!consented && !hasAiConsent()) {
+			held = { page, lang, text };
+			return;
+		}
 		messages.push({ id: nid(), role: 'user', content: text });
 		await answer(page, lang);
 	},

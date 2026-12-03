@@ -872,3 +872,27 @@ html[data-theme='light'] *::before,
 html[data-theme='light'] *::after {
 	text-shadow: none !important;
 }
+
+/* Inside the iOS app ($lib/nativeApp): no Intimate toggle, and no way to the pages the
+   App Store build leaves out (hooks.server.ts and the layout send any visit home). */
+$app-hidden: '/inspo', '/widgets', '/grade', '/dashboard', '/directory', '/edit', '/wikipedia', '/namuwiki';
+html.native-app {
+	.nsfw-toggle,
+	.menu-section[data-group='studio'] {
+		display: none !important;
+	}
+	/* Links are written relative ('./inspo', '../inspo') as well as absolute. */
+	@each $path in $app-hidden {
+		a[href$='#{$path}'],
+		a[href*='#{$path}?'],
+		a[href*='#{$path}/'],
+		a[href*='#{$path}#'] {
+			display: none !important;
+		}
+	}
+	/* App feel: no grey flash on tap, no callout on long-pressed links. */
+	-webkit-tap-highlight-color: transparent;
+	a {
+		-webkit-touch-callout: none;
+	}
+}

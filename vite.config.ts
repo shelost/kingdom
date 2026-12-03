@@ -9,6 +9,7 @@ import { staticAssetHmr } from './vite-plugin-static-hmr.ts';
 import { r2Proxy } from './vite-plugin-r2.ts';
 
 const tweakpaneShim = fileURLToPath(new URL('./src/lib/shims/tweakpane.js', import.meta.url));
+const claudeDir = fileURLToPath(new URL('./.claude', import.meta.url));
 
 export default defineConfig({
 	ssr: {
@@ -29,8 +30,9 @@ export default defineConfig({
 	server: {
 		watch: {
 			ignored: [
-			// agent worktrees: a tsconfig rewritten in one of them forces a full reload here
-			'**/.claude/**',
+			// agent worktrees: a tsconfig rewritten in one of them forces a full reload here.
+			// Anchored to this checkout, so a worktree (itself under .claude/) still watches its own files.
+			`${claudeDir}/**`,
 			'**/src/lib/data/image-grades.json',
 			'**/src/lib/data/image-prompt-house.json',
 			'**/scripts/.cache/skip-chronicle-hmr'

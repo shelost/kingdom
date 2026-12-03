@@ -193,6 +193,10 @@
 	<p class="all">
 		<a href={resolve('/widgets')}>See every widget</a>
 	</p>
+	<p class="all legal">
+		<a href={resolve('/support')}>Support</a>
+		<a href={resolve('/privacy')}>Privacy</a>
+	</p>
 </main>
 
 <style lang="scss">
@@ -382,6 +386,14 @@
 		& a {
 			font-weight: var(--weight-link);
 			color: var(--fg-strong);
+		}
+		&.legal {
+			display: flex;
+			gap: 1.25rem;
+			margin-top: 1.25rem;
+			& a {
+				color: var(--fg-faint);
+			}
 		}
 	}
 </style>

@@ -4,6 +4,7 @@
  * (shared module state must not follow a request).
  */
 import { browser } from '$app/environment';
+import { inNativeApp } from '$lib/nativeApp';
 import { reading } from '$lib/readingState.svelte';
 import type { Block, Entry } from '$lib/story';
 
@@ -14,7 +15,9 @@ export const nsfwUi = $state({ showIntimate: false });
 /** Anything this toggle can hide: a cue slot, or a script block carrying `nsfw`. */
 type Nsfwable = { nsfw?: boolean | string };
 
+/** Never on inside the iOS app: the App Store build has no Intimate material. */
 export function nsfwQueryOn(url: URL): boolean {
+	if (inNativeApp()) return false;
 	return url.searchParams.get(NSFW_QUERY) === 'true';
 }
 
@@ -27,7 +30,7 @@ export function hrefWithNsfw(href: string, current: URL): string {
 		dirty = true;
 	}
 	/* Lazy import avoided — edit flag lives beside nsfw in the address bar. */
-	if (current.searchParams.get('edit') === 'true') {
+	if (current.searchParams.get('edit') === 'true' && !inNativeApp()) {
 		next.searchParams.set('edit', 'true');
 		dirty = true;
 	}

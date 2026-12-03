@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { Palace } from '../../walk/palace';
 
 /**
  * How sure we are of a thing's shape and place. `placed`: a real thing whose spot or form we
@@ -40,6 +41,8 @@ export type Label = {
 	at: [number, number, number];
 	status: LabelStatus;
 	note?: string;
+	/** The note in Korean, where it has been written. */
+	noteKo?: string;
 	/** Shown only from this camera view (the costume lineup's names). */
 	view?: string;
 	/** Shown only in these years; omit for every era. */
@@ -151,7 +154,12 @@ export type Realm = {
 	studio?: boolean;
 };
 
-export type BuildOptions = { year: number; light: LightPreset };
+export type BuildOptions = {
+	year: number;
+	light: LightPreset;
+	/** Built to be walked through: what stands on the site is also solid to a body (the Moon Palace walk). */
+	walk?: boolean;
+};
 
 /** How a gallery lines its exhibits up. */
 export type GallerySort = 'category' | 'nation' | 'kind' | 'gender';
@@ -278,6 +286,8 @@ export type SiteBuild = {
 	live?: boolean;
 	/** Set on gallery sites: sorting, picking and bringing an exhibit forward. */
 	gallery?: Gallery;
+	/** Set on a site with a part modelled to be walked through: the Moon Palace inside its crescent. */
+	walk?: Palace;
 	dispose(): void;
 };
 

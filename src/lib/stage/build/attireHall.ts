@@ -35,7 +35,7 @@ const PURPLE = '#5a2a82';
 /* ------------------------------------------------------------------ things carried */
 
 /** Something from the relic hall that a figure carries: which relic, and where on the figure it goes. */
-type Carry = {
+export type Carry = {
 	relic: string;
 	/** One sword out of a rack of several; otherwise the relic's own model. */
 	make?: (m: RelicMats) => THREE.Group;
@@ -241,12 +241,15 @@ function pins(m: RelicMats): THREE.Object3D[] {
 }
 
 /** What a figure wears: an outfit, with its head piece and whatever it carries named by their ids in the relic hall. */
-type Kit = Omit<Outfit, 'head'> & {
+export type Kit = Omit<Outfit, 'head'> & {
 	head?: { relic: string; lift?: number };
 	/** A hat of cloth or felt that is not a relic. */
 	hat?: { make: HatMaker; seat?: 'cap' | 'crown' | 'helm'; lift?: number };
 	carry?: Carry[];
 };
+
+/** Each figure's kit by its maker, so the same dress can be read outside the hall (`castKit`). */
+const KITS = new Map<ExhibitSpec['make'], Kit>();
 
 /** A figure for the hall: its maker, whose dress it is, and which relics it shares with the relic hall. */
 function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
@@ -255,7 +258,7 @@ function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
 	// fail when the hall is described, not when it is built, if a relic id is wrong
 	const worn = head ? relic(head.relic) : null;
 	for (const c of carry) relic(c.relic);
-	return {
+	const made: Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> = {
 		wears,
 		gender: o.woman ? 'f' : 'm',
 		make: (m) =>
@@ -272,6 +275,8 @@ function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
 				extras: (mm, f) => [...carry.map((c) => c.place((c.make ?? relic(c.relic).make)(mm), f)), ...(extras ? extras(mm, f) : [])]
 			})
 	};
+	KITS.set(made.make, o);
+	return made;
 }
 
 /** A collar of fur laid round the neck over whatever is worn (or a ring of it at another height `at`): wolf, fox or sheep, in lumps as thick as `size`. */
@@ -4116,6 +4121,21 @@ const ATTIRE: HallSpec = {
 	width: 17.6,
 	board: { pos: [0, 9.2, 13.6], target: [0, 2.5, -9.4], fov: 50 }
 };
+
+/**
+ * What one of the hall's figures wears, by its id: colours, cut, head piece and what it carries. The
+ * games dress their own moving bodies from this, so a character looks the same in the hall and in play.
+ */
+export function castKit(id: string): { kit: Kit; spec: ExhibitSpec } | null {
+	const spec = EXHIBITS.find((e) => e.id === id);
+	const kit = spec ? KITS.get(spec.make) : undefined;
+	return spec && kit ? { kit, spec } : null;
+}
+
+/** Every figure in the hall of dress, in hall order. */
+export function castIds(): string[] {
+	return EXHIBITS.map((e) => e.id);
+}
 
 export function buildAttire(opts: BuildOptions): SiteBuild {
 	return buildHall(ATTIRE, opts);

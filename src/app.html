@@ -21,6 +21,9 @@
 				document.documentElement.dataset.lang = lang;
 				if (lang !== 'en') document.documentElement.lang = 'ko';
 			} catch (_) {}
+			/* Inside the iOS app ($lib/nativeApp): app.scss hides what the App Store build leaves out. */
+			if (navigator.userAgent.indexOf('KingForAllApp') !== -1)
+				document.documentElement.classList.add('native-app');
 			/* A refresh of the reader with a saved spot: hold a loader until the
 			   reader lands back there (restoreReadingSpot lifts it), so the page
 			   never flashes the foreword. The timeout is the no-JS safety net. */

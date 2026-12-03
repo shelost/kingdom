@@ -2,6 +2,7 @@
 	/** Momal's input: grows with the text, Enter sends, Shift+Enter breaks the line, Stop while he answers. */
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { reading } from '$lib/readingState.svelte';
+	import { resolve } from '$app/paths';
 
 	let {
 		id,
@@ -44,6 +45,27 @@
 </script>
 
 <form class="composer" class:large onsubmit={submit}>
+	{#if storyAsk.held}
+		<!-- iOS app only (App Store 5.1.2(i)): consent before the first question leaves the device. -->
+		<div class="consent" role="alertdialog" aria-labelledby="{id}-consent">
+			<p id="{id}-consent">
+				{#if ko}
+					모말의 답은 외부 AI 서비스가 씁니다. 답하려면 여기 쓴 질문과 지금 보는 페이지가 OpenAI(예비로 OpenRouter)에
+					전달됩니다. 그 밖의 정보는 보내지 않습니다.
+				{:else}
+					Momal's answers are written by an outside AI service. To answer, your question and the page you're on are
+					sent to OpenAI (or OpenRouter as a backup). Nothing else about you is sent.
+				{/if}
+				<a href={resolve('/privacy')}>{ko ? '개인정보 처리방침' : 'Privacy policy'}</a>
+			</p>
+			<div class="consent-actions">
+				<button type="button" class="no" onclick={() => storyAsk.declineAi()}>{ko ? '나중에' : 'Not now'}</button>
+				<button type="button" class="yes" onclick={() => void storyAsk.allowAi()}>
+					{ko ? '동의하고 보내기' : 'Agree and send'}
+				</button>
+			</div>
+		</div>
+	{/if}
 	<label class="sr" for={id}>{ko ? '질문' : 'Question'}</label>
 	<textarea
 		{id}
@@ -168,6 +190,53 @@
 		& .material-symbols-outlined {
 			font-size: 1.15rem;
 			font-weight: 600;
+		}
+	}
+
+	.consent {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: calc(100% + 0.6rem);
+		z-index: 2;
+		padding: 0.9rem 1rem 0.8rem;
+		border-radius: 18px;
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		background: rgba(18, 18, 24, 0.96);
+		box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+		color: rgba(255, 255, 255, 0.86);
+		font-size: 0.82rem;
+		line-height: 1.5;
+		p {
+			margin: 0;
+		}
+		a {
+			color: $gold;
+			margin-left: 0.25rem;
+		}
+	}
+
+	.consent-actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 0.5rem;
+		margin-top: 0.7rem;
+		button {
+			font: inherit;
+			font-size: 0.8rem;
+			font-weight: 600;
+			border: none;
+			border-radius: 999px;
+			padding: 0.45rem 0.95rem;
+			cursor: pointer;
+		}
+		.no {
+			background: rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.75);
+		}
+		.yes {
+			background: #fff;
+			color: #0a0a0f;
 		}
 	}
 

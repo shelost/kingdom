@@ -57,3 +57,35 @@ by the browser, so re-reading a scene never bills a second time. The route also
 keeps a small in-memory cache and collapses concurrent requests for the same
 line into one call.
 
+
+## The iOS app
+
+The app in `ios/` is a native shell (Capacitor) that opens `https://www.kingforall.com`, so every Vercel deploy reaches it with no App Store update. Its settings are in `capacitor.config.ts`. The page it shows when offline is in `app-shell/`.
+
+The shell adds `KingForAllApp` to the user agent, and the site keeps to the App Store build there (`src/lib/nativeApp.ts`):
+
+- **Intimate** is off, and its toggle is hidden.
+- **Edit mode** can't turn on.
+- **Hidden pages:** the studio pages, Inspirations (other people's art) and the Wikipedia and Namuwiki look-alikes. Links to them are hidden, and visits go home (`src/hooks.server.ts`).
+- **Momal** asks for consent before the first question goes to OpenAI (App Store guideline 5.1.2(i)).
+
+**Deploy the site before shipping a build.** The launch screen waits for the site to call it down, and the shell's own fallback lifts it after 6 seconds.
+
+To build:
+
+1. Install Xcode, then run `sudo xcode-select -s /Applications/Xcode.app`.
+2. Run `pnpm run ios`. This syncs the project and opens it in Xcode.
+3. In the App target's **Signing & Capabilities**, choose your team. Then run it on a simulator or your phone.
+
+To submit:
+
+1. In **Product → Archive**, choose **Distribute App** and upload to **App Store Connect**.
+2. Raise the build number (`CURRENT_PROJECT_VERSION`) for each upload, and the version (`MARKETING_VERSION`) for each release.
+3. Fill in App Store Connect:
+   - **Privacy Policy URL:** `https://www.kingforall.com/privacy`
+   - **Support URL:** `https://www.kingforall.com/support`. Both pages show the contact address from `SUPPORT_EMAIL` in `src/lib/appInfo.ts`.
+   - **App Privacy:** "Data collected: User Content → Other User Content" (Momal questions), used for App Functionality, not linked to identity, and not used for tracking.
+   - **Age rating:** answer the questionnaire for the default build: war violence, mature themes and no sexual content. Expect 13+ or higher.
+   - **Category:** Books, or Education.
+   - **Screenshots:** 6.9" iPhone and 13" iPad.
+   - **Review notes:** say that the app needs no login, that Momal is an AI guide, and that the 3D halls are under 3D in the nav.

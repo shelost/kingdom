@@ -42,6 +42,7 @@ export const SITE_LINKS = [
 	{ href: '/characters', label: 'Characters', ko: '인물 관계도', icon: 'hub', tab: false, group: 'explore' },
 	{ href: '/map', label: 'Map', ko: '지도', icon: 'map', tab: false, group: 'explore' },
 	{ href: '/stage', label: '3D', ko: '3D', icon: 'view_in_ar', tab: false, group: 'explore' },
+	{ href: '/games', label: 'Games', ko: '놀이', icon: 'sports_esports', tab: false, group: 'explore' },
 	{ href: '/music', label: 'Music', ko: '음악', icon: 'music_note', tab: false, group: 'media' },
 	{ href: '/scenes', label: 'Scenes', ko: '장면', icon: 'album', tab: false, group: 'media' },
 	{ href: '/prologue', label: 'Prologue', ko: '프롤로그', icon: 'movie', tab: false, group: 'media' },
@@ -83,6 +84,8 @@ export function isSiteLinkActive(link: { href: string }, path: string, resolved:
 
 /** Pages that carry the phone tab bar. The chronicle has its own drawer; tools stay bare. */
 export function hasTabBar(path: string): boolean {
+	// a game in play takes the whole screen; its own back arrow leads out
+	if (/^\/games\/[^/]+/.test(path) || /^\/stage\/walk\/?$/.test(path)) return false;
 	return SITE_LINKS.some((link) => link.href !== READ_PATH && isSiteLinkActive(link, path, link.href));
 }
 

@@ -23,6 +23,188 @@
 				"5178"
 			],
 			"port": 5178
+		},
+		{
+			"name": "games",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5183",
+				"--strictPort"
+			],
+			"port": 5183
+		},
+		{
+			"name": "game-yut",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5184",
+				"--strictPort"
+			],
+			"port": 5184
+		},
+		{
+			"name": "game-jumong",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5185",
+				"--strictPort"
+			],
+			"port": 5185
+		},
+		{
+			"name": "game-chariot",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5186",
+				"--strictPort"
+			],
+			"port": 5186
+		},
+		{
+			"name": "game-revolt",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5187",
+				"--strictPort"
+			],
+			"port": 5187
+		},
+		{
+			"name": "game-kangrim",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5188",
+				"--strictPort"
+			],
+			"port": 5188
+		},
+		{
+			"name": "game-brawl",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5189",
+				"--strictPort"
+			],
+			"port": 5189
+		},
+		{
+			"name": "game-ansi",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5190",
+				"--strictPort"
+			],
+			"port": 5190
+		},
+		{
+			"name": "game-ship",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5191",
+				"--strictPort"
+			],
+			"port": 5191
+		},
+		{
+			"name": "game-mission",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5192",
+				"--strictPort"
+			],
+			"port": 5192
+		},
+		{
+			"name": "game-flowers",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5193",
+				"--strictPort"
+			],
+			"port": 5193
+		},
+		{
+			"name": "game-pavilion",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5194",
+				"--strictPort"
+			],
+			"port": 5194
+		},
+		{
+			"name": "game-baduk",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5195",
+				"--strictPort"
+			],
+			"port": 5195
+		},
+		{
+			"name": "game-gyuku",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5196",
+				"--strictPort"
+			],
+			"port": 5196
 		}
 	]
 }

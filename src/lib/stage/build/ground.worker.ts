@@ -27,7 +27,7 @@ scope.onmessage = async (e: MessageEvent<GroundJob>) => {
 			const [j0, j1] = bandRows(spec, part, parts);
 			return gridBand(g, spec, lift, j0, j1);
 		});
-		const buffers = bands.flatMap((b) => [b.y.buffer, b.normal.buffer, b.color.buffer, b.cover.buffer]) as ArrayBuffer[];
+		const buffers = bands.flatMap((b) => [b.y.buffer, b.normal.buffer, b.color.buffer, b.cover.buffer, ...(b.aux ? [b.aux.buffer] : [])]) as ArrayBuffer[];
 		const reply: GroundReply = { rid, specs: grids.map((r) => r.spec), bands };
 		scope.postMessage(reply, buffers);
 	} catch (err) {
