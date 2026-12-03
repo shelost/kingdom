@@ -73,6 +73,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	/** A check may run the clock faster (`?speed=6`). */
 	const rate = Math.max(0.25, Math.min(12, Number(p.speed) || 1));
 	const coarse = window.matchMedia('(pointer: coarse)').matches;
+	/** The canvas in CSS pixels, kept from `resize` so nothing asks the shell for it every frame. */
+	let vw = ctx.view().w;
+	let vh = ctx.view().h;
 
 	/* ---------------------------------------------------------- the place */
 
@@ -114,6 +117,10 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	scene.add(me.root, soryu.root);
 	soryu.sockets.head.add(featherCap(keep));
 	const seats: [Actor, Actor] = [me, soryu];
+
+	// what each body is told every frame, kept so no frame makes a new one
+	const STILL = {};
+	const speaking = { talk: false };
 
 	/** Where Soryu's words hang: over his head. */
 	const sayAt = new THREE.Object3D();
@@ -332,7 +339,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				actions.push({ id: 'spend', arg: s, label: n > 1 ? L(`${label.en} ×${n}`, `${label.ko} ×${n}`) : label, on: canSpend && (want === s || kinds.length === 1) });
 			}
 			// the shell's row wraps at half the screen's width: on a phone with four kinds in hand the view button gives up its place
-			if (!(ctx.view().w < 520 && kinds.length >= 4)) actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
+			if (!(vw < 520 && kinds.length >= 4)) actions.push({ id: 'view', label: view.kind === 'board' ? L('Mat', '멍석 보기') : L('Board', '판 보기'), key: coarse ? undefined : 'B' });
 		}
 		hud.set({
 			title,
@@ -359,7 +366,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	 * False when he is behind the camera.
 	 */
 	const placeSay = () => {
-		const { w, h } = ctx.view();
+		const w = vw;
+		const h = vh;
 		v.set(0, SURFACE + 1.2, -SEAT).project(camera);
 		if (v.z >= 1) return false;
 		const half = Math.min(132, w / 2 - 6);
@@ -387,7 +395,11 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		hush();
 		const text = ctx.t(line.en, line.ko);
 		// over his head when he is in the picture; as a line under the title when he is not
-		if (placeSay()) sayLabel = ctx.labels.add(sayAt, text, { kind: 'say' });
+		if (placeSay()) {
+			sayLabel = ctx.labels.add(sayAt, text, { kind: 'say' });
+			// Korean breaks between words, not inside them
+			sayLabel.el.style.wordBreak = 'keep-all';
+		}
 		else hud.toast(L(`${SHORT[1].en}: ${line.en}`, `${SHORT[1].ko}: ${line.ko}`), seconds * 1000);
 		sayT = seconds;
 		soryu.stance(SIT_UP);
@@ -408,12 +420,12 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	for (let i = 0; i < 48; i++) mustSee.push(new THREE.Vector3());
 
 	/** Pixels the HUD keeps at the top and the foot of the canvas. */
-	const safeTop = () => (ctx.view().h < 480 ? 62 : 104);
-	const safeFoot = () => (ctx.view().h < 480 ? 62 : 74);
+	const safeTop = () => (vh < 480 ? 62 : 104);
+	const safeFoot = () => (vh < 480 ? 62 : 74);
 	/** A screen wider than it is tall looks at the mat from its open side; a tall one from the seat. */
-	const wide = () => ctx.view().aspect >= 1.15;
+	const wide = () => vw / vh >= 1.15;
 	/** A phone on its side: too little height to show the board and both heads at a size a thumb can use. */
-	const short = () => ctx.view().h < 480;
+	const short = () => vh < 480;
 
 	type Shot = { yaw: number; pitch: number; dist: number; at: THREE.Vector3 };
 
@@ -422,7 +434,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	 * inside the frame the HUD leaves, and where it must look for them to sit in the middle of it.
 	 */
 	const fit = (yaw: number, pitch: number, n: number): Shot => {
-		const { w, h } = ctx.view();
+		const w = vw;
+		const h = vh;
 		probe.fov = camera.fov;
 		probe.aspect = w / h;
 		probe.near = 0.05;
@@ -602,7 +615,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			(k) => {
 				const e = ease(k);
 				const up = Math.sin(k * Math.PI) * arc;
-				cs.forEach((c, i) => c.group.position.lerpVectors(starts[i], targets[i], e).setY(starts[i].y + (targets[i].y - starts[i].y) * e + up));
+				for (let i = 0; i < cs.length; i++) cs[i].group.position.lerpVectors(starts[i], targets[i], e).setY(starts[i].y + (targets[i].y - starts[i].y) * e + up);
 			},
 			done
 		);
@@ -903,7 +916,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				refreshHud();
 			}
 		},
-		resize() {
+		resize(w, h) {
+			vw = Math.max(1, w);
+			vh = Math.max(1, h);
 			if (stage === 'play') frame(true);
 			else if (stage === 'over') {
 				const to = lastLook();
@@ -926,8 +941,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				if (sayT <= 0 && stage !== 'over') hush();
 			}
 			if (sayLabel) placeSay();
-			me.update(g, {});
-			soryu.update(g, { talk: sayT > 0 });
+			me.update(g, STILL);
+			speaking.talk = sayT > 0;
+			soryu.update(g, speaking);
 
 			/* ---- keys, the pointer and taps */
 			if (stage === 'play') {
@@ -950,7 +966,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			if (stage === 'menu') {
 				// before the game: stand off to one side and drift, so the yard and the two at the mat are seen
 				menuT += dt;
-				const tall = ctx.view().aspect < 1;
+				const tall = vw < vh;
 				// the chooser is docked at the foot: look low, so the mat sits above it
 				focus.set(0, SURFACE + (tall ? -0.5 : short() ? -0.75 : 0.35), 0);
 				orbit.yaw = 0.55 + Math.sin(menuT * 0.2) * 0.22;
@@ -996,8 +1012,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			/** For a check: where a place is on the screen, in canvas pixels, so a tap can be aimed at it. */
 			screen: (id: number) => {
 				table.place(id, world, 0.02).project(camera);
-				const { w, h } = ctx.view();
-				return { x: ((world.x + 1) / 2) * w, y: ((1 - world.y) / 2) * h };
+				return { x: ((world.x + 1) / 2) * vw, y: ((1 - world.y) / 2) * vh };
 			},
 			/** For a check: tap a place as a finger would. */
 			tap: (id: number) => onTap(pickable.has(id) ? id : null),
