@@ -249,6 +249,8 @@ The preview pane is often hidden, and a hidden page gets no animation frames. Op
 
 `go=1` skips the title card, `nopause=1` stops it pausing when hidden, `tick=timer` drives the loop from a timer. Then, from the page's console:
 
+**Sound is off on the dev server.** Many sessions test at once and the author hears every pane, so under `pnpm dev` every game (and the walk) starts silent. The speaker in the top bar turns it on for that tab only; `&sound=1` in the address turns it on from the start. Players are not affected: on the site sound starts on and the speaker's setting is kept on the device. Leave sound off unless you are checking a sound, and turn it off again when you are done.
+
 - `__game.handle.debug()`: your own state. `__game.hud`: what the HUD holds. `__game.ctx`: the context.
 - `__game.step(120)`: run 120 frames by hand, at once.
 - Keys: `window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true }))` and the matching `keyup`.

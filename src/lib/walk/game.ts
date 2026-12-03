@@ -10,6 +10,7 @@ import { withGrids } from '../stage/build/terrain';
 import { DEFAULT_LAYERS, LIGHT_MARKS, eraActive, type Label, type LightMix, type SiteBuild } from '../stage/build/types';
 import type { Npc, Palace, Spot, Line } from './palace';
 import { makeActor, type Actor } from '../games/cast/actor';
+import { startsMuted } from '../games/core/mute';
 import { makeBody, stepBody, stepBall, over, WALK, type Body, type Solid } from './physics';
 import { SURVEY } from './land';
 import { BASIS, RELICS, type Basis, type RelicInfo } from './relics';
@@ -428,7 +429,11 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 	/* ---------------------------------------------------------- sound */
 
 	let audio: AudioContext | null = null;
+	// the walk has no speaker of its own: on the dev server, where sessions test it in panes of their
+	// own, it is silent unless the address asks for sound (`?sound=1`); players always hear it
+	const quiet = import.meta.env.DEV && startsMuted();
 	const sound = (freq: number, len: number, gain: number, type: OscillatorType | 'noise' = 'sine') => {
+		if (quiet) return;
 		try {
 			audio ??= new AudioContext();
 			if (audio.state === 'suspended') return;
