@@ -18,8 +18,10 @@
 		type LightMix,
 		type LightPreset,
 		type SiteBuild,
+		type CastFactory,
 		type StageApi,
 		type StageBuilt,
+		type StageCast,
 		type StageDrive,
 		type StageInset,
 		type View
@@ -49,6 +51,7 @@
 		phase = 0,
 		fit,
 		drive,
+		cast,
 		refocus = 0,
 		sort = 'category',
 		only = false,
@@ -75,6 +78,8 @@
 		fit?: BattleFit;
 		/** A camera steered from outside; read every frame while `on`. */
 		drive?: StageDrive;
+		/** Figures and props a film brings onto the site once it stands. */
+		cast?: CastFactory;
 		/** Bump to fly to `view` again when it is already the one chosen. */
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, and the one brought forward. */
@@ -259,6 +264,15 @@
 			sunLight,
 			get post() {
 				return post;
+			},
+			get camera() {
+				return camera.current;
+			},
+			get controls() {
+				return controls;
+			},
+			get cast() {
+				return troupe;
 			}
 		};
 
@@ -322,8 +336,17 @@
 
 	/** The light at an hour. A realm keeps no hour: it stands in its own preset, and a bare one drops the vignette and the tint. */
 	function lightAt(hourOfDay: number): ReturnType<typeof atHour> {
-		const realm = untrack(() => built)?.realm;
-		if (!realm) return atHour(hourOfDay);
+		const site = untrack(() => built);
+		const realm = site?.realm;
+		if (!realm) {
+			const at = atHour(hourOfDay);
+			// a site may bend the hour's light itself: thin air whitens the sun, snow throws light back into the shade
+			const air = site?.air;
+			if (!air) return at;
+			const p = at.preset;
+			const look = { ...p.look, highlights: air.highlights ?? p.look.highlights, shadows: air.shadows ?? p.look.shadows };
+			return { ...at, preset: { ...p, sun: air.clear ? mixHex(p.sun, '#ffffff', air.clear) : p.sun, ground: air.bounce ?? p.ground, look } };
+		}
 		const id = realm.light ?? 'day';
 		const preset = PRESETS[id];
 		const baseLook = realm.bare ? { ...preset.look, vignette: 0, shadows: '#ffffff', highlights: '#ffffff' } : preset.look;
@@ -520,7 +543,7 @@
 
 	useTask(
 		(delta) => {
-			if (!post || !onScreen) return;
+			if (!post || !onScreen || drive?.idle) return;
 			post.camera = camera.current;
 			// occlusion draws the whole scene a second time; the creases come back when the camera stops
 			post.paused = !!built?.rising || clock - lastMove < SETTLE;
@@ -536,6 +559,22 @@
 	const CLOSE_RADIUS = 60;
 	/** How far up its own ray the sun stands from what the camera looks at. */
 	let sunReach = 2500;
+
+	/**
+	 * How far off the sun stands and how deep its shadow map reaches. A gallery (`close`) keeps it a few
+	 * metres away, so the depth map resolves a spangle's shadow on its own crown; a cast's close set on a
+	 * large site (`tight`) does the same over a hundred metres of mountain.
+	 */
+	function shadowRange(close: boolean, tight: boolean) {
+		sunReach = tight ? 150 : close ? 40 : 2500;
+		sunLight.shadow.camera.near = close ? 1 : 10;
+		sunLight.shadow.camera.far = tight ? 330 : close ? 90 : 6000;
+		sunLight.shadow.bias = tight ? -0.00009 : close ? -0.00012 : -0.00035;
+		sunLight.shadow.normalBias = tight ? 0.012 : close ? 0.003 : 0.35;
+		sunLight.shadow.camera.updateProjectionMatrix();
+	}
+	/** The near plane the standing site asks for; a driven shot may come closer. */
+	let siteNear = 2;
 	/** Last snow state sent to the sky, so a year change only rebuilds the air when snow actually starts or stops. */
 	let snowShown: boolean | null = null;
 	/** Longest wait on the ground workers before the main thread samples the ground itself. A late answer still fills their cache. */
@@ -549,20 +588,18 @@
 		// Close-range museum/gallery builds need a tighter near plane, orbit zoom and shadow depth range than 2 km fortresses
 		const close = made.radius <= CLOSE_RADIUS;
 		const cam = camera.current as THREE.PerspectiveCamera | undefined;
+		siteNear = close ? 0.04 : 2;
 		if (cam) {
-			cam.near = close ? 0.04 : 2;
+			cam.near = siteNear;
 			cam.updateProjectionMatrix();
 		}
 		if (controls) {
 			controls.minDistance = close ? 0.18 : 6;
 			controls.maxDistance = close ? 60 : 9000;
+			controls.maxPolarAngle = LEVEL;
 		}
-		// the sun stands a few metres off a gallery, so its depth map resolves a spangle's shadow on its own crown
-		sunReach = close ? 40 : 2500;
-		sunLight.shadow.camera.near = close ? 1 : 10;
-		sunLight.shadow.camera.far = close ? 90 : 6000;
-		sunLight.shadow.bias = close ? -0.00012 : -0.00035;
-		sunLight.shadow.normalBias = close ? 0.003 : 0.35;
+		wasTight = false;
+		shadowRange(close, false);
 		home = null;
 		// the land and walls come up out of the plain; the shadow waits until they stand
 		made.rise();
@@ -680,14 +717,46 @@
 		fight?.setPhase(phase);
 	});
 
+	/* ---------------------------------------------------------- a film's cast on the site */
+
+	let troupe = $state.raw<StageCast | null>(null);
+
+	$effect(() => {
+		const b = built;
+		const make = cast;
+		if (!b || !make) {
+			troupe = null;
+			return;
+		}
+		let made: StageCast | null = null;
+		try {
+			made = make(b);
+		} catch (err) {
+			// a broken cast leaves the site standing empty rather than taking the film down
+			console.error('stage: the cast failed to build', err);
+		}
+		if (!made) {
+			troupe = null;
+			return;
+		}
+		const on = made;
+		b.root.add(on.group);
+		troupe = on;
+		return () => {
+			b.root.remove(on.group);
+			on.dispose();
+		};
+	});
+
 	/** Tell the page what stands. Views go out as copies: a gallery renames and re-aims its own when it re-sorts. */
-	function emitBuilt(b: SiteBuild, f: BattleStage | null) {
-		const list = (f ? [...f.views, ...b.activeViews] : b.activeViews).map((v) => ({ ...v }));
+	function emitBuilt(b: SiteBuild, f: BattleStage | null, c: StageCast | null) {
+		const own = c?.views ?? [];
+		const list = [...own, ...(f ? [...f.views, ...b.activeViews] : b.activeViews)].map((v) => ({ ...v }));
 		onbuilt?.({
 			views: list,
 			labels: b.activeLabels,
 			ms: 0,
-			allViews: b.views,
+			allViews: [...own, ...b.views],
 			allLabels: b.labels,
 			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts } : undefined
 		});
@@ -697,12 +766,14 @@
 	$effect(() => {
 		const b = built;
 		const f = fight;
+		const c = troupe;
 		void year;
-		if (!b) {
+		// a site whose cast is still to come is not yet ready to be filmed
+		if (!b || (cast && !c)) {
 			onbuilt?.(null);
 			return;
 		}
-		untrack(() => emitBuilt(b, f));
+		untrack(() => emitBuilt(b, f, c));
 	});
 
 	$effect(() => {
@@ -833,7 +904,7 @@
 	$effect(() => {
 		const b = built;
 		const id = view;
-		const extra = fight?.views ?? [];
+		const extra = [...(troupe?.views ?? []), ...(fight?.views ?? [])];
 		void refocus;
 		if (!b || !controls) return;
 		const list = b.activeViews;
@@ -890,7 +961,7 @@
 		if (!b || !gallery || gallery.sort === mode) return;
 		untrack(() => {
 			gallery.arrange(mode);
-			emitBuilt(b, fight);
+			emitBuilt(b, fight, troupe);
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
@@ -905,7 +976,7 @@
 		if (!b || !gallery || gallery.only === on) return;
 		untrack(() => {
 			gallery.setOnly(on);
-			emitBuilt(b, fight);
+			emitBuilt(b, fight, troupe);
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
@@ -980,6 +1051,12 @@
 	/* ---------------------------------------------------------- per frame */
 
 	const focus = new THREE.Vector3();
+	const closeAt = new THREE.Vector3();
+	/** Near plane inside a cast's close set. */
+	const CLOSE_NEAR = 0.08;
+	/** The lowest an orbiting camera goes on a site: just short of level with what it looks at. */
+	const LEVEL = Math.PI / 2.04;
+	let wasTight = false;
 	let shadowKey = '';
 	let clock = 0;
 
@@ -996,7 +1073,27 @@
 				cam.updateProjectionMatrix();
 			}
 			cam.lookAt(controls.target);
-		} else if (controls && !controls.enabled) controls.enabled = true;
+		} else if (controls && !controls.enabled) {
+			controls.enabled = true;
+		}
+		// inside a cast's close set the lens may come to arm's length, and the sun's shadows are drawn for hands and faces
+		const tight = !!troupe?.close && cam.position.distanceToSquared(closeAt.fromArray(troupe.close.at)) < troupe.close.radius ** 2;
+		const near = (drive?.on ? drive.near : null) ?? (tight ? CLOSE_NEAR : siteNear);
+		if (cam.near !== near) {
+			cam.near = near;
+			cam.updateProjectionMatrix();
+		}
+		if (tight !== wasTight) {
+			wasTight = tight;
+			shadowRange(tight || (!!built && built.radius <= CLOSE_RADIUS), tight);
+			shadowKey = '';
+			shadowReady = false;
+			if (controls && built) {
+				controls.minDistance = tight || built.radius <= CLOSE_RADIUS ? 0.18 : 6;
+				// among a cast the camera may lie in the snow and look up at a face
+				controls.maxPolarAngle = tight ? Math.PI * 0.94 : LEVEL;
+			}
+		}
 		noteMotion(cam, controls?.target ?? focus);
 		const moving = clock - lastMove < SETTLE;
 		if (tween && controls) {
@@ -1020,6 +1117,10 @@
 		built.tick(clock, delta);
 		built.view?.(cam.position, detail);
 		fight?.tick(clock, delta);
+		if (troupe) {
+			if (drive?.act) troupe.act(drive.act.id, drive.act.k, drive.act.t);
+			troupe.tick?.(clock, delta, cam.position);
+		}
 		if (controls) focus.copy(controls.target);
 		else focus.set(built.center[0], 0, built.center[1]);
 		atmosphere.update(clock, delta, focus, cam.position);
@@ -1032,12 +1133,14 @@
 		}
 		if (sunLight.shadow.intensity < 1) sunLight.shadow.intensity = Math.min(1, sunLight.shadow.intensity + delta * 1.5);
 		// a gallery whose stands are gliding or whose picked piece is turning redraws its small shadow map every frame
-		const live = !!built.live;
+		const live = !!built.live || !!troupe;
 		// redrawing the shadow map costs a frame or more; keep the last one until the camera and sun hold still
 		if (shadowReady && !live && (moving || clock - lastLight < LIGHT_SETTLE)) return;
 
-		const minReach = built.radius <= CLOSE_RADIUS ? 2.4 : Math.min(70, Math.max(8, built.radius * 0.55));
-		const reach = THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.75, minReach, Math.max(minReach, built.radius));
+		const minReach = built.radius <= CLOSE_RADIUS ? 2.4 : wasTight ? 4 : Math.min(70, Math.max(8, built.radius * 0.55));
+		const reach = wasTight
+			? THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.9 + 2.5, minReach, 30)
+			: THREE.MathUtils.clamp(cam.position.distanceTo(focus) * 0.75, minReach, Math.max(minReach, built.radius));
 		const key = `${built.root.uuid}|${Math.round(focus.x / (reach * 0.08))}|${Math.round(focus.z / (reach * 0.08))}|${Math.round(Math.log(reach) * 12)}`;
 		if (live) sunLight.shadow.needsUpdate = true;
 		if (key === shadowKey) return;
@@ -1100,7 +1203,7 @@
 		bind:ref={controls}
 		enableDamping
 		dampingFactor={0.24}
-		maxPolarAngle={Math.PI / 2.04}
+		maxPolarAngle={LEVEL}
 		minDistance={6}
 		maxDistance={9000}
 		rotateSpeed={0.9}

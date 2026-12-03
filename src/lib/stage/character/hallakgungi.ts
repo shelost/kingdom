@@ -53,10 +53,27 @@ const INK = {
 const HEAD_AT: V3 = [0, 1.536, 0];
 const HY = HEAD_AT[1];
 
+/** How he holds himself beyond standing easy. A director sets these; `tick` eases the body toward them. */
+export type Stance = {
+	/** Radians the body bends forward above the waist. */
+	lean: number;
+	/** Radians the head drops beyond what following the camera gives. */
+	nod: number;
+	/** 0…1: the left arm lifted off his side and held out toward `reachAt`. */
+	reach: number;
+	/** Where the held-out hand goes, in the world. */
+	reachAt: THREE.Vector3;
+};
+
 export type Figure = {
 	group: THREE.Group;
 	/** Points worth framing, in figure space. */
 	marks: { eyes: V3; chest: V3; flowers: V3; top: number };
+	stance: Stance;
+	/** Put something in his left hand: it rides the hand, at the fingers. */
+	hold(thing: THREE.Object3D): void;
+	/** Forget the momentum of everything that swings, after he has been moved somewhere else at a cut. */
+	settle(): void;
 	/** Seconds since the build, the frame time, and how much wind is blowing (0..1). */
 	tick(t: number, dt: number, wind: number): void;
 	/** Where the camera is, in the world, so his eyes can find it. */
@@ -518,6 +535,20 @@ export function hallakgungi(): Figure {
 	const eye = new THREE.Vector3();
 	const cam = new THREE.Vector3(0.4, 1.5, 3);
 	const air = new THREE.Vector3();
+	const stance: Stance = { lean: 0, nod: 0, reach: 0, reachAt: new THREE.Vector3(0.3, 1.2, 0.6) };
+	// the arm as one line from the shoulder joint to the wrist, as it hangs
+	const ARM_REST = new THREE.Vector3(DRESS.armL[2][0] - DRESS.armL[0][0], DRESS.armL[2][1] - DRESS.armL[0][1], DRESS.armL[2][2] - DRESS.armL[0][2]).normalize();
+	const aim = new THREE.Vector3();
+	const want = new THREE.Quaternion();
+	const still = new THREE.Quaternion();
+	const inv = new THREE.Matrix4();
+	const grip = new THREE.Group();
+	grip.position.set(DRESS.armL[3][0] - DRESS.armL[2][0] - 0.014, DRESS.armL[3][1] - DRESS.armL[2][1] - 0.004, DRESS.armL[3][2] - DRESS.armL[2][2] + 0.012);
+	rig.bones.handL.add(grip);
+	const gripWorld = new THREE.Quaternion();
+	let lean = 0;
+	let nod = 0;
+	let reach = 0;
 	let blinkAt = 2.2;
 	let blink = 0;
 	let yaw = 0.2;
@@ -527,6 +558,16 @@ export function hallakgungi(): Figure {
 	return {
 		group,
 		marks: { eyes: [0, HY, 0.09], chest: [0, 1.2, 0.1], flowers: BASKET.rim, top: HY + HEAD.knot[1] + 0.035 },
+		stance,
+		hold(thing) {
+			grip.add(thing);
+		},
+		settle() {
+			lean = stance.lean;
+			nod = stance.nod;
+			reach = stance.reach;
+			settled = false;
+		},
 		watch(camera) {
 			cam.copy(camera);
 		},
@@ -535,12 +576,31 @@ export function hallakgungi(): Figure {
 			const b = rig.bones;
 			// breathing, and the small shifts of someone standing easy
 			const breath = Math.sin(t * 1.25);
-			b.chest.rotation.set(breath * 0.012 - 0.008, Math.sin(t * 0.29 + 1) * 0.018, Math.sin(t * 0.41) * 0.008);
-			b.spine.rotation.set(0, Math.sin(t * 0.23) * 0.012, Math.sin(t * 0.37 + 2) * 0.008);
+			const ease = 1 - Math.exp(-dt * 3.2);
+			lean += (stance.lean - lean) * ease;
+			nod += (stance.nod - nod) * ease;
+			reach += (stance.reach - reach) * ease;
+			b.chest.rotation.set(breath * 0.012 - 0.008 + lean * 0.45, Math.sin(t * 0.29 + 1) * 0.018, Math.sin(t * 0.41) * 0.008);
+			b.spine.rotation.set(lean * 0.55, Math.sin(t * 0.23) * 0.012, Math.sin(t * 0.37 + 2) * 0.008);
 			b.shoulderL.rotation.z = breath * 0.008;
 			b.shoulderR.rotation.z = -breath * 0.008;
-			b.upperArmR.rotation.set(Math.sin(t * 0.5) * 0.02, 0, Math.sin(t * 0.33 + 1) * 0.012);
-			b.upperArmL.rotation.set(Math.sin(t * 0.47 + 2) * 0.018, 0, Math.sin(t * 0.3) * 0.01);
+			b.upperArmR.rotation.set(Math.sin(t * 0.5) * 0.02 - lean * 0.5, 0, Math.sin(t * 0.33 + 1) * 0.012);
+			// the arms hang plumb from a body that leans, unless one is held out
+			still.setFromEuler(new THREE.Euler(Math.sin(t * 0.47 + 2) * 0.018 - lean * 0.6, 0, Math.sin(t * 0.3) * 0.01));
+			if (reach > 0.002) {
+				b.upperArmL.quaternion.copy(still);
+				b.shoulderL.updateWorldMatrix(true, false);
+				inv.copy(b.shoulderL.matrixWorld).invert();
+				aim.copy(stance.reachAt).applyMatrix4(inv).sub(b.upperArmL.position).normalize();
+				// a hand held out trembles a little: he is holding something up to be looked at
+				aim.x += Math.sin(t * 1.7) * 0.012;
+				aim.y += Math.sin(t * 2.3 + 1) * 0.01;
+				want.setFromUnitVectors(ARM_REST, aim.normalize());
+				b.upperArmL.quaternion.slerp(want, reach);
+				b.foreArmL.rotation.set(0, 0, 0);
+			} else {
+				b.upperArmL.quaternion.copy(still);
+			}
 			b.foreArmR.rotation.x = Math.sin(t * 0.61 + 0.5) * 0.02;
 			b.handR.rotation.x = Math.sin(t * 0.7 + 1.5) * 0.03;
 
@@ -558,10 +618,16 @@ export function hallakgungi(): Figure {
 			const k = 1 - Math.exp(-dt * 2.2);
 			yaw += (wantYaw - yaw) * k;
 			pitch += (wantPitch - pitch) * k;
-			b.neck.rotation.set(pitch * 0.35, yaw * 0.32 + Math.sin(t * 0.31) * 0.012, -0.012);
-			b.head.rotation.set(pitch * 0.65 + Math.sin(t * 0.43 + 1.2) * 0.018 - 0.015, yaw * 0.68 + Math.sin(t * 0.31) * 0.035, -0.04 + Math.sin(t * 0.37 + 0.6) * 0.012);
+			b.neck.rotation.set(pitch * 0.35 + nod * 0.4, yaw * 0.32 + Math.sin(t * 0.31) * 0.012, -0.012);
+			b.head.rotation.set(pitch * 0.65 + nod * 0.6 + Math.sin(t * 0.43 + 1.2) * 0.018 - 0.015, yaw * 0.68 + Math.sin(t * 0.31) * 0.035, -0.04 + Math.sin(t * 0.37 + 0.6) * 0.012);
 
 			rig.root.updateMatrixWorld(true);
+			// whatever he holds stays upright in the world, whichever way the hand has turned
+			if (grip.children.length) {
+				b.handL.getWorldQuaternion(gripWorld);
+				grip.quaternion.copy(gripWorld.invert());
+				grip.updateMatrixWorld(true);
+			}
 			if (!settled) {
 				springs.settle();
 				settled = true;

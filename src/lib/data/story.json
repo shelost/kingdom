@@ -420,6 +420,17 @@
 						"tempImage": "/temp/prologue-wake-shadow.jpg"
 					},
 					{
+						"id": "prologue-wake-face",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "The dark boy steps up to the edge of the hollow and bends over, his head hiding the sun, the flower bright in his hand",
+						"prompt": "STRICT FIRST-PERSON POV, the same eyes as the frame before: the camera IS the man lying on his back in the snow, looking UP. ONLY ONE PERSON in the picture: the boy. NO face, hair, hands or body of the viewer anywhere in frame. The dark figure has WALKED UP to the lens: he is caught mid-step at the very edge of the snow hollow, one foot planted close to the camera at the bottom right with powder snow kicked up from the step, his body just beginning to bend forward at the waist to look down. He is much closer than a moment ago: from his knees to his head he fills the right half of the frame, seen from low below, still a child, slight, not towering. His head now ECLIPSES the low sun: the disc sits exactly behind his head, and the real sunlight flares past his hair, topknot and the lifting headband ties in hard gold rays that streak through the blowing snow on either side of him. He is still almost a silhouette, deep blue-black against the glare, but the snow throws a little cold light back up into him: the first dull green of his robe, the dark red of one flowered sleeve, and in the shadowed face only the glint of two eyes and the curve of a small closed-mouth smile begin to show. In his lowered hand, the nearest thing to the lens, the small flower catches the light, sharp and bright. Black crater-rim rocks and snow cornices lean in at the frame edges, out of focus; the frame edges are soft and blurred, like eyes that have only just opened. THE BOY (the GARDENER) — FACE and garments from the LEFT panel of the attached sheet (face only; invent a new pose): a CHILD of about twelve, small and slight, the top of his head would reach a grown man's chest; oval Korean face, black eyes, sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples; his ordinary clothes: sage-green po over a white inner collar, dark teal sash, one sleeve of red wildflowers, a brown strap across the chest. No hat, no jougwan, no glow. The flower is one small pale white-blue wildflower with five petals on a short green stem, the only soft colour accent besides the boy's red sleeve. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"sara"
+						],
+						"gallery": true
+					},
+					{
 						"id": "prologue-wake-below",
 						"ratio": 2,
 						"at": "Heaven sent down a man to the earth.",
@@ -444,6 +455,18 @@
 						"tempImage": "/temp/prologue-wake-crouch.jpg"
 					},
 					{
+						"id": "prologue-wake-kneel",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "A man in white lies in a hollow in the snow; a small boy crouches at his head and holds a flower to his face",
+						"prompt": "Low side-on TWO-SHOT from the snow, the camera almost on the ground: the first sight of the fallen man. He lies flat on his back in a body-shaped hollow punched into the snow, his head toward the right of the frame, eyes closed, one arm flung out, his white robes and fur stole half buried in drift, long black hair spread over the snow, frost in his beard, his breath a faint white thread. On the left, at his shoulder, the small boy crouches on his heels and leans over him, one arm stretched out to hold the small flower just under the man's nose; the boy's face is in clear cold light, the sly closed-mouth smile, curious black eyes on the man's face. Their sizes tell the story: the crouching child is barely larger than the lying man's head and shoulders. Wind lifts the boy's headband ties and streams spindrift over them both; the low gold sun on the left, behind the boy, rakes across the man's face and chest and throws the boy's long blue shadow over the hollow. Behind them only white: the crater rim, cornices and a sea of cloud far below in soft painted bokeh. Shallow depth of field: a dark out-of-focus rock close to the lens on the right, the two figures razor-sharp in the midground. THE FALLEN MAN — FACE and garments from the RIGHT panel of the attached sheet (face only; invent a new pose): long loose black hair, full black beard, a pale fur stole over layered white robes, a big broad man. No crown, no glow. THE BOY (the GARDENER) — FACE and garments from the LEFT panel of the attached sheet (face only; invent a new pose): a CHILD of about twelve, small and slight, the top of his head would reach a grown man's chest; oval Korean face, black eyes, sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples; his ordinary clothes: sage-green po over a white inner collar, dark teal sash, one sleeve of red wildflowers, a brown strap across the chest. No hat, no jougwan, no glow. The flower is one small pale white-blue wildflower with five petals on a short green stem, the only soft colour accent besides the boy's red sleeve. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"hwanung",
+							"sara"
+						],
+						"gallery": true
+					},
+					{
 						"id": "prologue-wake-smell",
 						"ratio": 2,
 						"at": "Heaven sent down a man to the earth.",
@@ -455,6 +478,17 @@
 						],
 						"gallery": true,
 						"tempImage": "/temp/prologue-wake-smell.jpg"
+					},
+					{
+						"id": "prologue-wake-eyes",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "The man's eyes snap open, frost melting on his lashes, the flower's petals soft at the edge of the frame",
+						"prompt": "EXTREME CLOSE-UP, looking straight down on the fallen man's face as he lies in the snow: only the band from his brows to his cheekbones fills the frame. His eyes have just SNAPPED OPEN, wide, clear and awake: black irises with a sharp catchlight, and in each one a tiny pale reflection of the flower and the small dark shape of the boy leaning over him. The frost on his lashes and brows is melting, one drop running from the corner of an eye; snow in the long black hair spread around his head, the thin scratch on his cheekbone, warmth coming back into his skin. Out of focus at the lower left edge, huge and soft, the pale petals of the small flower still held under his nose by a child's fingers, and a white curl of his breath crossing the frame. Low gold dawn key from the left rakes across the bridge of his nose; the far side of the face falls into cool blue shadow. THE FALLEN MAN — FACE and garments from the RIGHT panel of the attached sheet (face only; invent a new pose): long loose black hair, full black beard, a pale fur stole over layered white robes, a big broad man. No crown, no glow. The flower is one small pale white-blue wildflower with five petals on a short green stem, the only soft colour accent besides the boy's red sleeve. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"hwanung"
+						],
+						"gallery": true
 					},
 					{
 						"id": "prologue-wake-rise",
@@ -470,6 +504,30 @@
 						"tempImage": "/temp/prologue-wake-rise.jpg"
 					},
 					{
+						"id": "prologue-wake-pair",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "The man stands at his full height in the snow beside the small boy, who looks up at him; the wrecked red chariot behind them",
+						"prompt": "Low three-quarter TWO-SHOT from the snow, the same ground as the frame before: the fallen man now stands at his full height for the first time, swaying a little, snow sliding off his white robes and fur stole, one hand raised to his brow against the glare, long black hair blown across his face, looking out past the camera at a world he does not know. Beside him on the left stands the small boy, hands behind his back, head tipped far back to look UP at him with the sly closed-mouth smile; the top of the boy's head reaches only the man's chest. At their feet the empty body-shaped hollow in the snow that the man has just climbed out of, and the boy's small footprints leading up to it. Behind them on the right, half buried, the wreck of the red lacquered chariot: one gold-rimmed wheel tipped up, the torn red parasol snapped on its pole. Crater-rim rocks, white cornices, streaming spindrift; the low gold sun behind them on the right throws their two long blue shadows toward the lens, a tall one and a small one. THE FALLEN MAN — FACE and garments from the RIGHT panel of the attached sheet (face only; invent a new pose): long loose black hair, full black beard, a pale fur stole over layered white robes, a big broad man. No crown, no glow. THE BOY (the GARDENER) — FACE and garments from the LEFT panel of the attached sheet (face only; invent a new pose): a CHILD of about twelve, small and slight, the top of his head would reach a grown man's chest; oval Korean face, black eyes, sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples; his ordinary clothes: sage-green po over a white inner collar, dark teal sash, one sleeve of red wildflowers, a brown strap across the chest. No hat, no jougwan, no glow. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"hwanung",
+							"sara"
+						],
+						"gallery": true
+					},
+					{
+						"id": "prologue-wake-walk",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "From behind the boy, who holds the flower behind his back, the man walks up the snow toward the lip of the crater",
+						"prompt": "OVER-THE-SHOULDER from behind the small boy: in the dark left foreground, out of focus, the back of his head with the topknot and the black headband ties lifting in the wind, his small green shoulder, and low at the frame edge his two hands clasped behind his back holding the small flower, the flower sharp. Past him, in the midground, the fallen man WALKS AWAY up the last white slope toward the lip of the crater, seen from behind in mid-stride, one foot sinking into the snow, white robes and fur stole dragging and snapping in the wind, long black hair streaming, a line of large deep footprints behind him leading back toward the boy. Ahead of him the snow ends in a sharp wind-carved edge against the sky, and beyond that edge the first sliver of a deep blue lake far below and the far wall of the crater in haze. The low gold sun ahead on the right edges his shoulder and lights the spindrift pouring off the lip. The boy stays where he is: two figures, one walking toward the edge, one watching. THE BOY (the GARDENER) — seen only from behind; hair and garments from the LEFT panel of the attached sheet: a CHILD of about twelve, small and slight, the top of his head would reach a grown man's chest; black hair in a small topknot under a black cloth headband with loose strands at the temples and the ties lifting in the wind; his ordinary clothes: sage-green po over a white inner collar, dark teal sash, one sleeve of red wildflowers, a brown strap across the chest. No hat, no jougwan, no glow. THE FALLEN MAN — FACE and garments from the RIGHT panel of the attached sheet (face only; invent a new pose): long loose black hair, full black beard, a pale fur stole over layered white robes, a big broad man. No crown, no glow. The flower is one small pale white-blue wildflower with five petals on a short green stem, the only soft colour accent besides the boy's red sleeve. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"hwanung",
+							"sara"
+						],
+						"gallery": true
+					},
+					{
 						"id": "prologue-wake-look",
 						"ratio": 2,
 						"at": "Heaven sent down a man to the earth.",
@@ -480,6 +538,17 @@
 						],
 						"gallery": true,
 						"tempImage": "/temp/prologue-wake-look.jpg"
+					},
+					{
+						"id": "prologue-wake-thanks",
+						"ratio": 2,
+						"at": "Heaven sent down a man to the earth.",
+						"alt": "At the lip of the crater the man turns back over his shoulder, the blue lake behind him, about to speak",
+						"prompt": "Close low three-quarter on the fallen man at the lip of the crater: he has been looking out over the lake and now TURNS BACK over his shoulder toward the camera, toward where the boy stood, lips just parting to speak, the first warmth in his face: clear awake black eyes, a tired grateful half-smile, the thin scratch on his cheekbone, frost still in his beard. His long black hair and the fur stole blow across the frame; one hand holds the stole closed at his chest. Behind him, far below and out of focus, the deep blue of Heaven Lake with its frozen white edge and the snow-streaked far wall of the crater, one shaft of gold light on the water breaking into soft painted bokeh. The low gold sun behind his shoulder edges his hair, brow and cheekbone, and the snow at his feet throws clean white light back up into his face, so the face is fully modelled and readable, never a silhouette. No boy in this frame. THE FALLEN MAN — FACE and garments from the RIGHT panel of the attached sheet (face only; invent a new pose): long loose black hair, full black beard, a pale fur stole over layered white robes, a big broad man. No crown, no glow. PLACE: the summit of Mount Paektu at dawn, the highest mountain of the north: rime-crusted black volcanic rock, wind-carved snow cornices, fine spindrift streaming over the crater rim, a pale bright cold sky, a low gold sun. Day register built on WHITE: high-key snow and paper-white sky, crisp cool blue-grey shadows.",
+						"people": [
+							"hwanung"
+						],
+						"gallery": true
 					},
 					{
 						"id": "prologue-wake-gone",

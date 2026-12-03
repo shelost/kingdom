@@ -57,7 +57,15 @@ export function shotPose(shot: StageShot, frame: SiteFrame, n: number, k: number
 	off = turnY(off, (((shot.orbit ?? 0) * Math.PI) / 180) * (e - 0.5));
 	off = scale(off, 1 - (shot.dolly ?? 0) * e);
 	off[1] += dist * (shot.rise ?? 0) * e;
-	return { pos: add(base.target, off), target: base.target, fov: base.fov };
+	const pos = add(base.target, off);
+	if (!shot.sway) return { pos, target: base.target, fov: base.fov };
+	// the eye stays put and the gaze drifts off its mark and back
+	const a = (shot.sway * Math.PI) / 180;
+	const u = Math.min(1, Math.max(0, k));
+	let gaze = scale(off, -1);
+	gaze = turnY(gaze, Math.sin(u * Math.PI * 2) * a);
+	gaze[1] += dist * Math.sin(u * Math.PI * 3 + 0.6) * a * 0.5;
+	return { pos, target: add(pos, gaze), fov: base.fov };
 }
 
 /** A camera lifted straight up off a pose, for the climb out of a place. */

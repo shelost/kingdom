@@ -106,6 +106,22 @@ export function blendColor(mix: LightMix, f: (id: LightPreset) => string, out: T
 /** What drifts in a site's air besides the wind-blown leaves: snow, spring petals, or a realm's glowing motes. */
 export type Weather = { snow?: boolean; petals?: boolean; motes?: string; /** Colour of the lamp lights (blue in the underworld). */ lamp?: string };
 
+/**
+ * How a site's own ground and air bend the hour's light. On a snow peak above the clouds the sun
+ * arrives whiter than in the valleys, and the snow throws pale blue back up into the shade.
+ */
+export type Air = {
+	/** 0..1: how much of the sun's warmth the thin air takes out. */
+	clear?: number;
+	/** What the ground bounces into the shade, in place of field green. */
+	bounce?: string;
+	/** The grade's tint on the lights and on the darks here, in place of the hour's warm paper and cool ink. */
+	highlights?: string;
+	shadows?: string;
+	/** How bright the cloud sea stands in this sun, seen from above it. 1 if unset. */
+	cloud?: number;
+};
+
 /** Otherworld sky: a painted gradient instead of the sun, and the motes that drift in it. */
 export type Realm = {
 	top: string;
@@ -229,6 +245,8 @@ export type SiteBuild = {
 	/** Set on otherworld sites: their own sky in place of the hour. */
 	realm?: Realm;
 	weather: Weather;
+	/** Set where the ground and the air change the hour's light: a snow peak. */
+	air?: Air;
 	/** Falling snow from this year on, without rebuilding the ground. */
 	snowFrom?: number;
 	setLight(light: LightMix): void;
@@ -275,4 +293,33 @@ export type StageDrive = {
 	target: [number, number, number];
 	fov: number;
 	rise?: number | null;
+	/** Near clipping distance for a shot that comes close to a face or a hand; null leaves the site's own. */
+	near?: number | null;
+	/** What the film's cast is doing: the action's name, how far through its shot (0…1), and the film clock. */
+	act?: { id: string; k: number; t: number } | null;
+	/** The stage is under another picture: it keeps its scene but draws nothing. */
+	idle?: boolean;
 };
+
+/**
+ * Figures and props a film brings onto a site. They stand under the site's root and are posed
+ * from the film clock, so a scrub lands everyone where the shot has them.
+ */
+export type StageCast = {
+	group: THREE.Object3D;
+	/** Cameras of the cast's own, offered beside the site's views. */
+	views?: View[];
+	/**
+	 * A part of a large site staged at arm's length. While the camera is inside it the lens may come
+	 * close (a short near plane) and the sun's shadow box draws in, so a hand casts a shadow on a face.
+	 */
+	close?: { at: [number, number, number]; radius: number };
+	/** Pose everyone for the action `id`, `k` of the way through its shot, at film time `t`. */
+	act(id: string, k: number, t: number): void;
+	/** Each frame: stage seconds, the frame's length, and where the camera stands. */
+	tick?(t: number, dt: number, camera: THREE.Vector3): void;
+	dispose(): void;
+};
+
+/** Builds a cast for a site that has just been raised. */
+export type CastFactory = (site: SiteBuild) => StageCast;

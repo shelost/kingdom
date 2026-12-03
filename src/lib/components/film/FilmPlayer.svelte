@@ -7,18 +7,26 @@
 	import FilmMist from './FilmMist.svelte';
 	import FilmPlates from './FilmPlates.svelte';
 	import FilmStage from './FilmStage.svelte';
+	import EmotionNotes from '$lib/components/prologue/EmotionNotes.svelte';
+	import { EMOTION, type EmotionId } from '$lib/prologue/script';
+	import { setMuted, startScore, stopScore, strike } from '$lib/prologue/score';
+	import { isAudible, music, togglePause } from '$lib/music.svelte';
 	import { poseInto, type SiteFrame } from '$lib/film/camera';
 	import { buildFilm } from '$lib/film/build';
+	import { clipOf } from '$lib/film/clips';
 	import { present } from '$lib/film/present';
 	import { indexAt, layout } from '$lib/film/timeline';
 	import { loadGround } from '$lib/film/three/ground';
 	import type { StageDrive, Label, View } from '$lib/stage/build';
+	import type { StageShow } from '$lib/film/present';
+	import type { Film } from '$lib/film/types';
 	import type { Entry } from '$lib/story';
 	import { reading } from '$lib/readingState.svelte';
 
-	let { entry, onclose }: { entry: Entry; onclose: () => void } = $props();
+	/** An episode to draft a film from, or a film already cut. */
+	let { entry, film: cut, onclose }: { entry?: Entry; film?: Film; onclose: () => void } = $props();
 
-	let film = $derived(buildFilm(entry));
+	let film = $derived(cut ?? buildFilm(entry!));
 	let tl = $derived(layout(film));
 
 	let t = $state(0);
@@ -26,6 +34,7 @@
 	let speed = $state(1);
 	let reduce = $state(false);
 	let chrome = $state(true);
+	let muted = $state(false);
 	let built = $state<{ site: string; frame: SiteFrame } | null>(null);
 
 	/** The player covers the page, outside any transformed ancestor. */
@@ -34,16 +43,40 @@
 		return () => node.remove();
 	};
 
-	const drive: StageDrive = { on: false, pos: [0, 280, 700], target: [0, 20, 0], fov: 42, rise: null };
+	const drive: StageDrive = { on: false, pos: [0, 280, 700], target: [0, 20, 0], fov: 42, rise: null, near: null, act: null, idle: false };
 	const SPEEDS = [0.5, 1, 1.5, 2];
 
 	let show = $derived(present(film, tl, t, built, reduce));
 	let ko = $derived(reading.lang === 'ko');
+
+	/** A film that keeps its stage: the site it last stood on stays mounted under whatever is showing. */
+	let kept = $state.raw<StageShow | null>(null);
+	$effect(() => {
+		if (film.live && show.stage) kept = show.stage;
+	});
+	let staged = $derived(film.live ? (show.stage ?? kept) : show.stage);
 	let filter = $derived(
 		[show.blur > 0.05 ? `blur(${show.blur}px)` : '', show.memory ? 'saturate(0.4)' : '', show.impact ? 'invert(1) grayscale(1) contrast(2.4)' : '']
 			.filter(Boolean)
 			.join(' ') || undefined
 	);
+
+	/** The score follows the pictures: each one that lands strikes what its beat asked for. */
+	let struck = -1;
+	$effect(() => {
+		const i = indexAt(tl.shots, t);
+		if (i === struck) return;
+		const onward = i === struck + 1;
+		struck = i;
+		const s = tl.shots[i]?.sound;
+		// a jump with the slider lands silently, except on the hit itself
+		if (film.score && playing && s && (onward || !s.after)) strike({ act: s.act ?? 'myth', sound: s.hit }, s.after ?? 0);
+	});
+
+	function mute() {
+		muted = !muted;
+		setMuted(muted);
+	}
 
 	function fmt(n: number): string {
 		const s = Math.max(0, Math.floor(n));
@@ -81,21 +114,83 @@
 		built = { site, frame: { views, labels } };
 	}
 
+	/** Fetch the painted pictures ahead of their beats, a few at a time in the order they play, so no cut lands on an empty plate. */
+	function warmStills(srcs: string[]): () => void {
+		const queue = [...new Set(srcs)];
+		// held until the film closes, so each picture is still in memory when its plate mounts
+		const held: HTMLImageElement[] = [];
+		let live = true;
+		const next = () => {
+			const src = queue.shift();
+			if (!live || !src) return;
+			const img = new Image();
+			img.decoding = 'async';
+			img.onload = img.onerror = next;
+			img.src = src;
+			held.push(img);
+		};
+		for (let lane = 0; lane < 3; lane++) next();
+		return () => {
+			live = false;
+			held.length = 0;
+		};
+	}
+
 	onMount(() => {
 		reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// a film that carries its own score plays alone: the reader's soundtrack waits until it closes
+		const hushed = !!film.score && isAudible();
+		if (hushed) togglePause();
+		if (film.score) startScore();
+		const cool = warmStills(tl.shots.flatMap((s) => (s.visual.kind === 'still' && s.visual.src && !clipOf(s.visual.id) ? [s.visual.src] : [])));
+		// a handle for checking a cut from the console: where it is, where each scene starts, and a way to jump
+		if (import.meta.env.DEV)
+			(globalThis as Record<string, unknown>).__film = {
+				get t() {
+					return t;
+				},
+				set t(v: number) {
+					t = v;
+				},
+				get playing() {
+					return playing;
+				},
+				set playing(v: boolean) {
+					playing = v;
+				},
+				get tl() {
+					return tl;
+				},
+				get show() {
+					return show;
+				},
+				get built() {
+					return built?.site ?? null;
+				}
+			};
 		// the peninsula takes a moment to raise: start it now, not at the first map shot
 		if (tl.shots.some((s) => s.visual.kind === 'peninsula' || s.visual.kind === 'descent')) loadGround().catch(() => {});
 		let raf = 0;
 		let last = performance.now();
+		let warm = 0;
 		hideAt = last + 2400;
 		const loop = (now: number) => {
 			const dt = Math.min(0.05, (now - last) / 1000);
 			last = now;
-			if (playing && t < tl.duration) t = Math.min(tl.duration, t + dt * speed);
-			const stage = present(film, tl, t, built, reduce).stage;
+			const before = present(film, tl, t, built, reduce);
+			// a film that keeps its stage does not run on under the old picture while the next site is raised
+			const held = !!film.live && before.waiting;
+			if (playing && !held && t < tl.duration) t = Math.min(tl.duration, t + dt * speed);
+			const stage = held ? before.stage : present(film, tl, t, built, reduce).stage;
 			if (stage?.pose) poseInto(drive, stage.pose);
 			else drive.on = false;
-			drive.rise = stage?.rise ?? null;
+			// the rise belongs to the site the shot stands on, not to whichever one is still mounted while that one is raised
+			drive.rise = stage?.pose ? stage.rise : null;
+			drive.near = stage?.near ?? null;
+			drive.act = stage?.act ?? null;
+			// a site raised ahead of its shot draws for a moment under the picture, so its first visible frame is not its first frame
+			warm = stage && stage.pose && stage.opacity < 0.002 ? warm + dt : 0;
+			drive.idle = !stage || warm > 1.5;
 			if (playing && now > hideAt) chrome = false;
 			raf = requestAnimationFrame(loop);
 		};
@@ -112,12 +207,15 @@
 				if (e.shiftKey) stepScene(dir);
 				else stepLine(dir);
 				poke();
-			}
+			} else if (e.key === 'm' && film.score) mute();
 		};
 		window.addEventListener('keydown', onKey);
 		return () => {
 			cancelAnimationFrame(raf);
 			window.removeEventListener('keydown', onKey);
+			if (film.score) stopScore();
+			if (hushed && music.paused && !music.muted) togglePause();
+			cool();
 		};
 	});
 </script>
@@ -137,15 +235,16 @@
 		style:clip-path={show.iris < 0.999 ? `circle(${6 + show.iris * 76}% at 50% 46%)` : undefined}
 	>
 		<div class="frame" style:transform={show.shake[0] || show.shake[1] ? `translate(${show.shake[0]}px, ${show.shake[1]}px) scale(1.04)` : undefined}>
-			{#if show.stage}
-				{#key `${show.stage.site}:${show.stage.year}`}
-					<div class="layer stage" style:opacity={show.stage.opacity}>
+			{#if staged}
+				{#key film.live ? '' : `${staged.site}:${staged.year}`}
+					<div class="layer stage" style:opacity={show.stage?.opacity ?? 0}>
 						<FilmStage
-							site={show.stage.site}
-							year={show.stage.year}
-							hour={show.stage.hour}
-							look={show.stage.look}
-							people={show.stage.people}
+							site={staged.site}
+							year={staged.year}
+							hour={staged.hour}
+							look={staged.look}
+							people={staged.people}
+							cast={film.casts?.[staged.site]}
 							{drive}
 							onbuilt={take}
 						/>
@@ -168,6 +267,11 @@
 		<div class="flash" style:opacity={show.flash}></div>
 		<div class="lid top" style:transform="scaleY({show.wake})"></div>
 		<div class="lid bottom" style:transform="scaleY({show.wake})"></div>
+		{#if show.notes && show.notes.id in EMOTION}
+			{#key show.notes.id}
+				<div class="notes"><EmotionNotes emotion={EMOTION[show.notes.id as EmotionId]} k={show.notes.k} {ko} mark={false} /></div>
+			{/key}
+		{/if}
 	</div>
 
 	<FilmLine cue={show.cue} time={t} year={film.year} />
@@ -215,6 +319,11 @@
 		>
 			{speed}×
 		</button>
+		{#if film.score}
+			<button type="button" class="icon" onclick={mute} aria-label={muted ? (ko ? '소리 켜기' : 'Sound on') : ko ? '소리 끄기' : 'Sound off'}>
+				<span class="material-symbols-outlined">{muted ? 'volume_off' : 'volume_up'}</span>
+			</button>
+		{/if}
 		<span class="clock">{fmt(t)} / {fmt(tl.duration)}</span>
 		<button type="button" class="icon close" onclick={onclose} aria-label={ko ? '닫기' : 'Close'}>
 			<span class="material-symbols-outlined">close</span>
@@ -255,6 +364,12 @@
 	.flash,
 	.lid {
 		position: absolute;
+		pointer-events: none;
+	}
+	.notes {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
 		pointer-events: none;
 	}
 	.black {

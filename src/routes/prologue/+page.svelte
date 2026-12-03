@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
+	import { onMount, type Component } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -9,6 +9,9 @@
 	import { COLD_OPEN } from '$lib/prologue/coldOpen';
 	import { EMOTIONS, TALE, timeline, type Beat } from '$lib/prologue/script';
 	import { reading } from '$lib/reading.svelte';
+	import type { Film, FilmScript } from '$lib/film/types';
+
+	type Cut = { Player: Component<{ film: Film; onclose: () => void }>; film: Film; secs: number };
 
 	type Version = {
 		id: string;
@@ -20,8 +23,28 @@
 		beats: Beat[];
 		captions: boolean;
 		light?: boolean;
-		load: () => Promise<{ default: Component<{ now: Now }> }>;
+		/** A version staged by one component under the shared shell… */
+		load?: () => Promise<{ default: Component<{ now: Now }> }>;
+		/** …or a film cut for the film player, which brings its own clock and captions. */
+		film?: () => Promise<Cut>;
+		/** Kept, but not on the grid: reached from a line under it. */
+		shelved?: boolean;
 	};
+
+	/** A film cut for the film player: its script, the player and the 3D stage behind it load together, once. */
+	function filmCut(script: () => Promise<FilmScript>): () => Promise<Cut> {
+		let cut: Promise<Cut> | null = null;
+		return () =>
+			(cut ??= Promise.all([import('$lib/components/film/FilmPlayer.svelte'), script(), import('$lib/film/build'), import('$lib/film/timeline')]).then(([player, directed, build, time]) => {
+				// the same year the reader's film of this episode is cut with
+				const film = build.filmOf(directed, 'Back When Tigers Smoked', 600);
+				return { Player: player.default as Cut['Player'], film, secs: time.layout(film).duration };
+			}));
+	}
+	/** The film of version 1, which the reader plays as the episode's film. */
+	const loadKingdom = filmCut(() => import('$lib/film/scripts/kingdom').then((m) => m.PAPER_KINGDOM));
+	/** The film the reader played before it. */
+	const loadFirst = filmCut(() => import('$lib/film/scripts/tigers').then((m) => m.TIGERS));
 
 	const VERSIONS: Version[] = [
 		{
@@ -30,13 +53,43 @@
 			ko: '종이 나라',
 			medium: { en: '3D cutscene', ko: '3D 컷신' },
 			blurb: {
+				en: 'The film of the prologue, staged whole in three dimensions. The chariot comes down on the white mountain and its rider wakes through his own eyes to the gardener holding out a flower. The small kingdoms name themselves across the relief map, and the camera dives through cloud into each first city as it rises.',
+				ko: '프롤로그 영상을 통째로 입체로 옮겼다. 수레가 흰 산에 떨어지고, 그 안의 사람은 제 눈으로 깨어나 꽃을 내미는 정원사를 본다. 작은 나라들이 입체 지도 위에 이름을 올리고, 카메라는 구름을 뚫고 내려가 솟아오르는 첫 도읍마다 닿는다.'
+			},
+			thumb: 'prologue-wake-crouch',
+			beats: TALE,
+			captions: true,
+			film: loadKingdom
+		},
+		{
+			id: 'paper',
+			en: 'The Paper Theatre',
+			ko: '종이 극장',
+			medium: { en: 'First cut of version 1', ko: '1번 판본의 첫 편집' },
+			blurb: {
 				en: 'Paper dioramas built in real space: torn sheets with thickness, folded-paper dolls of the cast, one key light with real shadows, and a camera that flies from set to set through fog.',
 				ko: '실제 공간에 세운 종이 디오라마. 두께가 있는 찢은 종이, 접어 만든 등장인물 인형, 진짜 그림자를 드리우는 조명 하나, 그리고 안개를 뚫고 세트 사이를 나는 카메라.'
 			},
 			thumb: 'prologue-x-paper-refugees',
 			beats: TALE,
 			captions: true,
+			shelved: true,
 			load: () => import('$lib/components/prologue/Diorama.svelte')
+		},
+		{
+			id: 'first',
+			en: 'The First Film',
+			ko: '첫 영화',
+			medium: { en: 'The film before version 1', ko: '1번 판본 이전의 영화' },
+			blurb: {
+				en: 'The film the reader played before the Paper Kingdom took its place: the painted waking, paper dioramas for the tale, and the map.',
+				ko: '종이 나라로 바뀌기 전에 읽기 화면에서 틀던 영화. 그림으로 그린 깨어남, 이야기를 펼치는 종이 디오라마, 그리고 지도.'
+			},
+			thumb: 'prologue-wake-shadow',
+			beats: TALE,
+			captions: true,
+			shelved: true,
+			film: loadFirst
 		},
 		{
 			id: 'manhwa',
@@ -100,10 +153,21 @@
 
 	let ko = $derived(reading.lang === 'ko');
 	let open = $derived(VERSIONS.find((v) => v.id === page.url.searchParams.get('v')) ?? null);
-	const fmt = (beats: Beat[]) => {
-		const s = Math.round(timeline(beats).duration);
+	const clock = (secs: number) => {
+		const s = Math.round(secs);
 		return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 	};
+	/** How long the film runs, once it has been cut. */
+	let filmSecs = $state(0);
+	const fmt = (v: Version) => (v.film ? (filmSecs ? clock(filmSecs) : '') : clock(timeline(v.beats).duration));
+	let grid = $derived(VERSIONS.filter((v) => !v.shelved));
+
+	onMount(() => {
+		// cut the film while the page is being read, so its card shows a length and opens at once
+		loadKingdom()
+			.then((cut) => (filmSecs = cut.secs))
+			.catch(() => {});
+	});
 
 	function show(id: string | null) {
 		void goto(`${resolve('/prologue')}${id ? `?v=${id}` : ''}`, { noScroll: true, keepFocus: true });
@@ -127,12 +191,12 @@
 	</header>
 
 	<ul class="versions">
-		{#each VERSIONS as v, i (v.id)}
+		{#each grid as v, i (v.id)}
 			<li>
 				<button type="button" onclick={() => show(v.id)}>
 					<span class="plate" style:background-image="url('{still(v.thumb)}')">
 						<span class="play material-symbols-outlined">play_arrow</span>
-						<span class="len">{fmt(v.beats)}</span>
+						{#if fmt(v)}<span class="len">{fmt(v)}</span>{/if}
 					</span>
 					<span class="num">{i + 1}</span>
 					<span class="medium">{ko ? v.medium.ko : v.medium.en}</span>
@@ -142,6 +206,13 @@
 			</li>
 		{/each}
 	</ul>
+
+	<p class="shelf">
+		{ko ? '1번 판본의 첫 편집, 찢은 종이로 지은 극장도 남겨 두었다.' : 'The first cut of version 1, a theatre built from torn paper, is kept.'}
+		<button type="button" onclick={() => show('paper')}>{ko ? '종이 극장 보기' : 'Watch the Paper Theatre'}</button>
+		{ko ? '읽기 화면에서 처음 틀던 영화도 그대로 있다.' : 'So is the film the reader first played.'}
+		<button type="button" onclick={() => show('first')}>{ko ? '첫 영화 보기' : 'Watch the first film'}</button>
+	</p>
 
 	<section class="seven">
 		<h2>{ko ? '일곱 감정' : 'The seven'}</h2>
@@ -164,14 +235,21 @@
 
 {#if open}
 	{#key open.id}
-		{#await open.load() then mod}
-			{@const Stage = mod.default}
-			<Shell beats={open.beats} name={open.en} captions={open.captions} light={open.light} onclose={() => show(null)}>
-				{#snippet stage(now: Now)}
-					<Stage {now} />
-				{/snippet}
-			</Shell>
-		{/await}
+		{#if open.film}
+			{#await open.film() then cut}
+				{@const Player = cut.Player}
+				<Player film={cut.film} onclose={() => show(null)} />
+			{/await}
+		{:else if open.load}
+			{#await open.load() then mod}
+				{@const Stage = mod.default}
+				<Shell beats={open.beats} name={open.en} captions={open.captions} light={open.light} onclose={() => show(null)}>
+					{#snippet stage(now: Now)}
+						<Stage {now} />
+					{/snippet}
+				</Shell>
+			{/await}
+		{/if}
 	{/key}
 {/if}
 
@@ -307,6 +385,24 @@
 		font-size: 0.95rem;
 		line-height: 1.45;
 		opacity: 0.75;
+	}
+	.shelf {
+		margin: 2.2rem 0 0;
+		font-size: 0.95rem;
+		opacity: 0.75;
+		button {
+			all: unset;
+			display: inline;
+			width: auto;
+			margin-left: 0.4rem;
+			cursor: pointer;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			&:focus-visible {
+				outline: 2px solid #e7c56a;
+				outline-offset: 3px;
+			}
+		}
 	}
 	.seven {
 		margin-top: 4.5rem;

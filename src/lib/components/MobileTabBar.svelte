@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { fly, fade } from 'svelte/transition';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
 	import { afterNavigate } from '$app/navigation';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
-	import { SITE_LINKS, hasTabBar, isSiteLinkActive } from '$lib/siteLinks';
+	import { SITE_LINKS, hasTabBar, isSiteLinkActive, siteHref } from '$lib/siteLinks';
 
 	const TABS = SITE_LINKS.filter((link) => link.tab);
 	const MORE = SITE_LINKS.filter((link) => !link.tab);
@@ -12,7 +11,7 @@
 	let path = $derived(page.url.pathname);
 	let show = $derived(hasTabBar(path));
 	let moreOpen = $state(false);
-	let moreActive = $derived(MORE.some((link) => isSiteLinkActive(link, path, resolve(link.href))));
+	let moreActive = $derived(MORE.some((link) => isSiteLinkActive(link, path, siteHref(link))));
 
 	/* Pages read --tabbar-space off this class to lift their floor above the bar. */
 	$effect(() => {
@@ -46,7 +45,7 @@
 		></button>
 		<div class="more" id="tabbar-more" role="menu" transition:fly={{ y: 24, duration: 220 }}>
 			{#each MORE as link (link.href)}
-				{@const href = hrefWithNsfw(resolve(link.href), page.url)}
+				{@const href = hrefWithNsfw(siteHref(link), page.url)}
 				{@const active = isSiteLinkActive(link, path, href)}
 				<a {href} role="menuitem" class:active aria-current={active ? 'page' : undefined}>
 					{@render linkIcon(link.icon)}
@@ -58,7 +57,7 @@
 
 	<nav class="tabbar" aria-label="Site">
 		{#each TABS as link (link.href)}
-			{@const href = hrefWithNsfw(resolve(link.href), page.url)}
+			{@const href = hrefWithNsfw(siteHref(link), page.url)}
 			{@const active = isSiteLinkActive(link, path, href)}
 			<a {href} class="tab" class:active aria-current={active ? 'page' : undefined}>
 				{@render linkIcon(link.icon)}

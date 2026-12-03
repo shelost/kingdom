@@ -184,11 +184,14 @@ function resolveStills(scenes: FilmScene[], art: Map<string, string>): FilmScene
 		const src = v.id ? lookup(v.id) : undefined;
 		return src ? { ...v, src } : undefined;
 	};
-	return scenes.map((s) => {
-		const beats = s.beats.map((b) => ({ ...b, visual: fix(b.visual) }));
-		if (beats[0] && !beats[0].visual) beats[0] = { ...beats[0], visual: { kind: 'black' } };
-		return { ...s, beats };
-	});
+	return scenes
+		.map((s) => {
+			// an in-between picture that is not painted yet takes its beat with it, unless the beat has words to say
+			const beats = s.beats.map((b) => ({ ...b, visual: fix(b.visual) })).filter((b, i) => b.visual || !s.beats[i].between || b.en || b.ko);
+			if (beats[0] && !beats[0].visual) beats[0] = { ...beats[0], visual: { kind: 'black' } };
+			return { ...s, beats };
+		})
+		.filter((s) => s.beats.length);
 }
 
 function cutFilm(script: FilmScript): FilmScene[] {
@@ -200,8 +203,14 @@ function cutFilm(script: FilmScript): FilmScene[] {
 		enter: c.enter ?? (i === 0 ? 'fade' : 'ink'),
 		fx: c.fx ?? [],
 		memory: c.memory ?? false,
+		emotion: c.emotion,
 		beats: c.beats.map(beatOf)
 	}));
+}
+
+/** A film cut outright from a script, with no episode behind it: stills are found by their ids alone. */
+export function filmOf(script: FilmScript, title: string, year: number): Film {
+	return { title, year, look: script.look ?? 'watercolor', scenes: resolveStills(cutFilm(script), new Map()), casts: script.casts, live: script.live, score: script.score };
 }
 
 export function buildFilm(entry: Entry): Film {
@@ -209,7 +218,7 @@ export function buildFilm(entry: Entry): Film {
 	const year = yearOf(entry);
 	const art = artById(entry);
 	const look = script?.look ?? 'watercolor';
-	if (script?.cut?.length) return { title: entry.title, year, look, scenes: resolveStills(cutFilm(script), art) };
+	if (script?.cut?.length) return { title: entry.title, year, look, scenes: resolveStills(cutFilm(script), art), casts: script.casts, live: script.live, score: script.score };
 	const scenes: FilmScene[] = [];
 	let carry: Visual | undefined;
 	for (const raw of extractScenes(entry)) {
