@@ -23,6 +23,19 @@
 				"5178"
 			],
 			"port": 5178
+		},
+		{
+			"name": "games",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5183",
+				"--strictPort"
+			],
+			"port": 5183
 		}
 	]
 }

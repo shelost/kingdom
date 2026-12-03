@@ -22,6 +22,31 @@ export type Dress = {
 	tablet?: boolean;
 	spear?: boolean;
 	skin?: string;
+	/** `false` leaves the head bare of the kind's own cap or helmet, for a figure that wears something else. */
+	hat?: boolean;
+	/** Tint of the lamellar plates on a guard; iron grey if unset. */
+	armour?: string;
+	/** Where the robe's hem hangs, in metres below the hips (negative); by kind if unset: the ankle, or the thigh on a guard. */
+	hem?: number;
+	/** A skirt of another colour below a jacket; the robe's colour if unset. */
+	skirt?: string;
+	/** Trousers of another colour; the robe's colour if unset. */
+	legs?: string;
+};
+
+/** The animator's own numbers, each an angle in radians but `bob` (metres). `hipL`/`armL` are the side at -x. */
+export type FigurePose = { hipL: number; hipR: number; kneeL: number; kneeR: number; armL: number; armR: number; elbL: number; elbR: number; bob: number; pitch: number; headX: number; roll: number; twist: number };
+
+/** The skeleton, for anything that poses the figure beyond walking (the games' fighters and riders). */
+export type FigureJoints = {
+	body: THREE.Group;
+	hips: THREE.Group;
+	spine: THREE.Group;
+	neck: THREE.Group;
+	head: THREE.Group;
+	/** [0] at -x, [1] at +x; the figure faces +z, so [0] is its right arm. */
+	arms: { shoulder: THREE.Group; elbow: THREE.Group }[];
+	legs: { hip: THREE.Group; knee: THREE.Group; ankle: THREE.Group }[];
 };
 
 export type Figure = {
@@ -29,7 +54,24 @@ export type Figure = {
 	height: number;
 	/** Drive the pose. `look` turns the head by that yaw (radians, relative to the body).
 	 *  `speed` in m/s along the facing; `air` >0 rising, <0 falling, 0 on the ground. */
-	animate(dt: number, s: { speed: number; air: number; swim?: boolean; kick?: number; bow?: number; talk?: boolean; land?: number; look?: number }): void;
+	animate(
+		dt: number,
+		s: {
+			speed: number;
+			air: number;
+			swim?: boolean;
+			kick?: number;
+			bow?: number;
+			talk?: boolean;
+			land?: number;
+			look?: number;
+			/** Hold these parts of the pose instead of what walking would give; the robe follows the legs as ever. */
+			over?: Partial<FigurePose>;
+			/** How fast the pose is reached (per second); 14 on the ground if unset. */
+			rate?: number;
+		}
+	): void;
+	joints: FigureJoints;
 	dispose(): void;
 };
 
@@ -492,6 +534,14 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 			side: THREE.DoubleSide
 		})
 	);
+	const dyed = (color: string) => {
+		const m = keep(robeMat.clone());
+		m.color.set(color);
+		m.sheenColor.set(color).lerp(new THREE.Color('#ffffff'), 0.45);
+		return m;
+	};
+	const skirtMat = d.skirt ? dyed(d.skirt) : robeMat;
+	const legMat = d.legs ? dyed(d.legs) : robeMat;
 	const trimMat = keep(new THREE.MeshStandardMaterial({ color: d.trim ?? '#efe9da', roughness: 0.7 }));
 	const skinMat = keep(
 		new THREE.MeshPhysicalMaterial({ color: d.skin ?? skinTones[seed % 4], vertexColors: true, roughness: 0.52, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ff9c80') })
@@ -532,7 +582,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 	);
 	for (const s of [-1, 1]) {
 		const hip = joint(hips, s * 0.095 * bw, 0, 0);
-		mesh(thighGeo, robeMat, hip);
+		mesh(thighGeo, legMat, hip);
 		const knee = joint(hip, 0, -0.46, 0);
 		mesh(shinGeo, darkMat, knee);
 		const ankle = joint(knee, 0, -0.4, 0);
@@ -542,7 +592,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 
 	/* ---------------------------------------------------------- robe */
 
-	const hem = long ? (female ? -0.9 : -0.8) : -0.36;
+	const hem = d.hem ?? (long ? (female ? -0.9 : -0.8) : -0.36);
 	const rings = 12;
 	const segs = 28;
 	const row = segs + 1;
@@ -577,7 +627,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 	skirtGeo.setIndex(skirtIdx);
 	skirtGeo.computeVertexNormals();
 	weld(skirtGeo, row, rings + 1);
-	const skirt = new THREE.Mesh(skirtGeo, robeMat);
+	const skirt = new THREE.Mesh(skirtGeo, skirtMat);
 	skirt.castShadow = true;
 	skirt.receiveShadow = true;
 	hips.add(skirt);
@@ -602,7 +652,8 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 		const armour = cached('armour', () =>
 			join([loft(torsoSecs(0.012).slice(0, 6), 24), loft([[0.0, 0.19, 0.15], [-0.14, 0.215, 0.17], [-0.36, 0.265, 0.21]], 24), loft(torsoSecs(0.004).slice(5), 24, 'end')])
 		);
-		mesh(armour, sh.lamellar, spine);
+		const plates = d.armour ? keep(Object.assign((sh.lamellar as THREE.MeshStandardMaterial).clone(), { color: new THREE.Color(d.armour) })) : sh.lamellar;
+		mesh(armour, plates, spine);
 	} else {
 		mesh(cached(`torso${build}`, () => loft(torsoSecs(), 26, 'end')), robeMat, spine);
 		// a black leather belt with gilt plaques, straps hanging at the hips
@@ -662,11 +713,11 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 	eyes.castShadow = false;
 	const lids = mesh(lidsGeo(eye.x, face.lash), skinMat, head, 0, eye.y, eye.z);
 	lids.castShadow = false;
-	const [hatCloth, hatGilt] = hatGeo(d.kind);
+	const [hatCloth, hatGilt] = d.hat === false ? [null, null] : hatGeo(d.kind);
 	if (hatCloth) mesh(hatCloth, d.kind === 'guard' ? mats.iron : darkMat, head);
 	if (hatGilt) mesh(hatGilt, mats.gilt, head);
 	let ties: THREE.Mesh | null = null;
-	if (d.kind === 'official') {
+	if (d.kind === 'official' && d.hat !== false) {
 		// the two tails of the cap, hanging at the nape
 		ties = mesh(cached('ties', () => join([-1, 1].map((s) => new THREE.BoxGeometry(0.028, 0.2, 0.003, 1, 4, 1).translate(s * 0.03, -0.1, 0)))), darkMat, head, 0, 0.2, -0.097);
 	}
@@ -690,7 +741,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 	let glanceAt = 0;
 	let glanceIn = 1;
 	let headYaw = 0;
-	const pose = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, armL: 0, armR: 0, elbL: 0, elbR: 0, bob: 0, pitch: 0, headX: 0, roll: 0, twist: 0 };
+	const pose: FigurePose = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, armL: 0, armR: 0, elbL: 0, elbR: 0, bob: 0, pitch: 0, headX: 0, roll: 0, twist: 0 };
 	const to = (cur: number, want: number, rate: number, dt: number) => cur + (want - cur) * Math.min(1, rate * dt);
 	const LID_OPEN = -0.4;
 	const LID_SHUT = 0.46;
@@ -705,7 +756,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 		const amp = (0.34 + run * 0.5) * moving;
 		const sw = Math.sin(phase);
 		const cw = Math.cos(phase);
-		const want = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, armL: 0, armR: 0, elbL: -0.12, elbR: -0.12, bob: 0, pitch: 0, headX: 0, roll: 0, twist: 0 };
+		const want: FigurePose = { hipL: 0, hipR: 0, kneeL: 0, kneeR: 0, armL: 0, armR: 0, elbL: -0.12, elbR: -0.12, bob: 0, pitch: 0, headX: 0, roll: 0, twist: 0 };
 		if (s.swim) {
 			want.pitch = 1.05;
 			want.hipL = Math.sin(breath * 5) * 0.35;
@@ -763,8 +814,9 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 			want.elbR = -1.25 + Math.sin(breath * 2.3) * 0.25;
 			want.headX = Math.sin(breath * 2.1) * 0.05;
 		}
-		const rate = s.air !== 0 ? 9 : 14;
-		for (const key of Object.keys(pose) as (keyof typeof pose)[]) pose[key] = to(pose[key], want[key], rate, dt);
+		if (s.over) Object.assign(want, s.over);
+		const rate = s.rate ?? (s.air !== 0 ? 9 : 14);
+		for (const key of Object.keys(pose) as (keyof FigurePose)[]) pose[key] = to(pose[key], want[key], rate, dt);
 
 		if (s.land && s.land > 0) squash = Math.min(0.22, s.land * 0.02);
 		squash = to(squash, 0, 9, dt);
@@ -852,6 +904,7 @@ export function makeFigure(mats: Mats, d: Dress, seed = 1): Figure {
 		root,
 		height: H,
 		animate,
+		joints: { body, hips, spine, neck, head, arms, legs },
 		dispose() {
 			for (const o of own) o.dispose();
 		}
