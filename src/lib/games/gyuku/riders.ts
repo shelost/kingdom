@@ -21,7 +21,7 @@ export type Band = {
 	horses: CoatName[];
 };
 
-/** Blue for side 0 (the stage's banner blue), crimson for side 1: the two bands, plain from the far end of the field. */
+/** Blue for side 0 (the stage's banner blue), red for side 1: the two bands, plain from the far end of the field. */
 export const BANDS: [Band, Band] = [
 	{ coat: '#2f66b8', sash: '#f2e7c8', cloth: '#24508f', horses: ['white', 'bay'] },
 	{ coat: '#a8262b', sash: '#1f1a1c', cloth: '#7e1a1e', horses: ['chestnut', 'darkBay'] }
