@@ -377,6 +377,11 @@ export function move(w: World, p: Person, vx: number, vz: number, dt: number): v
 	const sp = Math.hypot(vx, vz);
 	if (sp < 1e-4 || dt <= 0) {
 		p.speed = 0;
+		// someone moved from outside stops walking when let go; a servant's mind says when it stops
+		if (p.doing === 'walk' && !p.mind) {
+			p.doing = 'stand';
+			p.left = Infinity;
+		}
 		return;
 	}
 	let nx = p.x + vx * dt;

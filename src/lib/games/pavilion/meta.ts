@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'groups',
 	tint: '#5a2a82',
-	status: 'soon',
+	status: 'ready',
 	order: 120,
 	realm: 'living',
 	controls: [

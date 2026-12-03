@@ -243,10 +243,18 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const map = makeIsletMap(ctx.overlay, () => openPlaces(), ctx.t('Map of the islet', '섬 지도'));
 	const placeMap = () => {
 		const v = ctx.view();
-		const top = ctx.overlay.parentElement?.querySelector('header.top') as HTMLElement | null;
-		const base = ctx.overlay.getBoundingClientRect().top;
-		const below = top ? top.getBoundingClientRect().bottom - base + 10 : 58;
-		const size = Math.round(Math.max(84, Math.min(132, Math.min(v.w, v.h) * 0.24)));
+		const shell = ctx.overlay.parentElement;
+		const top = shell?.querySelector('header.top') as HTMLElement | null;
+		const base = ctx.overlay.getBoundingClientRect();
+		const below = top ? top.getBoundingClientRect().bottom - base.top + 10 : 58;
+		let size = Math.round(Math.max(84, Math.min(132, Math.min(v.w, v.h) * 0.24)));
+		// on a short screen the thumbs come up the right side: the map keeps clear of them
+		let room = Infinity;
+		for (const el of shell?.querySelectorAll('.thumb') ?? []) {
+			const r = el.getBoundingClientRect();
+			if (r.width && r.right > base.right - size - 16) room = Math.min(room, r.top - base.top - 8 - below);
+		}
+		size = Math.max(60, Math.min(size, Math.floor(room)));
 		map.place(below, size);
 	};
 	placeMap();
@@ -256,8 +264,10 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const v3 = new THREE.Vector3();
 	const pilot = auto ? makePilot() : null;
 	let ended = false;
+	/** When the meeting ends on its own, in the game's time: once every god is greeted. */
+	let endAt = Infinity;
 	let talk: { god: string; until: number; warm: boolean } | null = null;
-	const bubbles: { label: Label; until: number }[] = [];
+	const bubbles: { label: Label; text: Text; until: number }[] = [];
 	let mapAt = 0;
 	let hudKey = '';
 	let menu: 'court' | 'places' | null = null;
@@ -329,6 +339,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		if (ended) return;
 		ended = true;
 		menu = null;
+		talk = null;
 		const n = tally(world, me);
 		hud.set({ menu: null, prompt: null, talk: null });
 		ctx.end({
@@ -348,8 +359,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		// at most two at once: the oldest gives way
 		if (bubbles.length >= 2) bubbles.shift()!.label.remove();
 		const label = labels.add(f.actor.root, word(line), { kind: 'say', lift: f.actor.height * (f.p.kid ? 0.74 : 1) + 0.72 });
-		texts.push({ label, text: line });
-		bubbles.push({ label, until: tNow + 5.5 });
+		bubbles.push({ label, text: line, until: tNow + 5.5 });
 	};
 
 	const read = () => {
@@ -374,7 +384,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				}
 				if (e.warm) hud.toast(L(`${spot.god.name.en} returns your bow`, `${spot.god.name.ko}께서 답례하십니다`));
 				const n = tally(world, me);
-				if (e.first && n.greeted === n.total) setTimeout(() => finish(true), 2600);
+				// the last god's answer is heard before the end
+				if (e.first && n.greeted === n.total) endAt = tNow + 2.6;
 			}
 		}
 		world.events.length = 0;
@@ -517,7 +528,10 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const handle: GameHandle = {
 		update(dt, t) {
+			// the shell's thumbs may come after the start: place the map again once they are up
+			if (tNow < 0.5 && t >= 0.5) placeMap();
 			tNow = t;
+			if (!ended && t >= endAt) finish(true);
 			const c0 = clock();
 			if (!ended && menu !== 'court') control(dt);
 			stepWorld(world, dt);
@@ -546,6 +560,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			if (ctx.lang() !== lang) {
 				lang = ctx.lang();
 				for (const x of texts) x.label.set(word(x.text));
+				for (const f of figs.values()) f.label.set(word(f.text));
+				for (const b of bubbles) b.label.set(word(b.text));
 				if (menu === 'court') chooseCourt();
 			}
 			if (t >= mapAt) {
@@ -605,14 +621,27 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			};
 		},
 		dispose() {
+			// the hall paints some pieces' textures afresh for each figure, and actor.dispose() leaves them
+			// (Haemosu's 256×512 normal map, one more at every start): free every texture a figure wore.
+			// One the hall shares is only sent to the GPU again when next worn.
+			const worn = new Set<THREE.Texture>();
+			const wear = (root: THREE.Object3D) =>
+				root.traverse((x) => {
+					const m = (x as THREE.Mesh).material;
+					if (!m) return;
+					for (const one of Array.isArray(m) ? m : [m]) for (const v of Object.values(one)) if (v && (v as THREE.Texture).isTexture) worn.add(v as THREE.Texture);
+				});
 			for (const f of figs.values()) {
+				wear(f.actor.root);
 				f.label.remove();
 				f.actor.dispose();
 			}
 			for (const g of gods.values()) {
+				wear(g.actor.root);
 				g.label.remove();
 				g.actor.dispose();
 			}
+			for (const t of worn) t.dispose();
 			for (const b of bubbles) b.label.remove();
 			laid.removeFromParent();
 			for (const x of own) x.dispose();
