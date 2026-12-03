@@ -360,11 +360,12 @@ export function start(ctx: GameContext): GameHandle {
 				: playerWon === false
 					? L('Thrown from the wall', '성벽에서 떨어졌습니다')
 					: L(`${SPECS[win.id].en} holds the wall`, `${SPECS[win.id].ko}, 성벽을 지키다`);
+		const times = win.kos === 1 ? 'once' : win.kos === 2 ? 'twice' : `${win.kos} times`;
 		ctx.end({
 			won: playerWon,
 			title,
 			text: L(
-				`${SPECS[win.id].en} threw ${SPECS[lose.id].en} from the wall ${win.kos} times and kept ${win.lives} of ${lives} lives. Blows dealt: ${win.dealt}% against ${lose.dealt}%.`,
+				`${SPECS[win.id].en} threw ${SPECS[lose.id].en} from the wall ${times} and kept ${win.lives} of ${lives} ${lives === 1 ? 'life' : 'lives'}. Blows dealt: ${win.dealt}% against ${lose.dealt}%.`,
 				`${josa(SPECS[win.id].ko, '이', '가')} ${josa(SPECS[lose.id].ko, '을', '를')} ${win.kos}번 성벽 밖으로 날리고, 목숨 ${lives}개 중 ${win.lives}개를 지켰습니다. 입힌 피해 ${win.dealt}% 대 ${lose.dealt}%.`
 			),
 			score: `${m}:${String(s).padStart(2, '0')}`
