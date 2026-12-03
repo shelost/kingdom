@@ -164,8 +164,8 @@
 	const lift = $derived(field ? -(Math.min(field.minH, pangaea?.minH ?? 0) - fitWidth * 0.03) : fitWidth * 0.03);
 
 	/**
-	 * 하늘: a third drum, of cloud, over the Western Heavens, on the 3D cosmos only.
-	 * Smaller than the two realms below it and stood well above them.
+	 * 하늘: a sparse round of cloud over the Western Heavens, on the 3D cosmos only.
+	 * Low enough that the frame still shows all the realms at once.
 	 */
 	const hanul = $derived.by(() => {
 		if (scope !== 'cosmos' || beginning || !view3d || split < 0.5) return null;
@@ -174,7 +174,7 @@
 		const at = toMapWorld(lx, ly);
 		const [ex] = toMapWorld(lx + living.r, ly);
 		const radius = (ex - at[0]) * 0.58;
-		return { at, radius, base: lift + radius * 1.75 };
+		return { at, radius, base: lift + radius * 0.62 };
 	});
 
 	/**
@@ -222,7 +222,7 @@
 		 */
 		let roof = peak;
 		if (hanul && !posed) {
-			const crown = hanul.base + hanul.radius * 0.5;
+			const crown = hanul.base + hanul.radius * 0.3;
 			const back = Math.min(z0, z1);
 			const tan = Math.tan(view.el);
 			roof = Math.max(peak, crown - (hanul.at[1] - hanul.radius - back) * tan);
