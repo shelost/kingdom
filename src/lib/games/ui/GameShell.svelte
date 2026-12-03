@@ -129,7 +129,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<main class={['game', { ko }]} style:--tint={meta.tint}>
+<main class={['game', { ko }]} data-game style:--tint={meta.tint}>
 	<SiteNavSpace />
 	<div class={['frame', meta.realm ?? 'living']} bind:this={frame}>
 		<canvas bind:this={canvas} class="view"></canvas>
@@ -588,7 +588,11 @@
 			margin-bottom: 0.2rem;
 			font-size: 0.82rem;
 			font-weight: 600;
-			text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+			/* a close dark edge, as the banner has, so a name reads over fog, snow and Heaven's white */
+			text-shadow:
+				0 0 2px rgba(0, 0, 0, 0.95),
+				0 0 4px rgba(0, 0, 0, 0.75),
+				0 1px 3px rgba(0, 0, 0, 0.8);
 		}
 		.pips {
 			margin: 0 0.4rem;
