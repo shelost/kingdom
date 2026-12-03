@@ -25,6 +25,7 @@
 	import MapFlag from '$lib/components/MapFlag.svelte';
 	import { FORT_GLYPH, STAR_GLYPH } from '$lib/mapPaths';
 	import { stageSiteOf } from '$lib/stage/placeStage';
+	import type { Component } from 'svelte';
 
 	let {
 		pageMode = false,
@@ -189,7 +190,32 @@
 		return null;
 	}
 
-	let open = $derived(pageMode || mapUi.open);
+	/**
+	 * Opened from the reader, the map is the living one (/map's, at the story's year and
+	 * place), loaded only then so reading pages never carry three.js. Devices short of
+	 * memory or saving data, and a failed load, keep this sheet.
+	 */
+	type LiveMap = Component<{ embedded?: boolean; startYear?: number | null; focus?: string | null; onclose?: () => void }>;
+	const canLive =
+		typeof navigator !== 'undefined' &&
+		!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData &&
+		((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) > 2;
+	let LiveMapApp = $state.raw<LiveMap | null>(null);
+	let liveFailed = $state(false);
+	let live = $derived(!pageMode && mapUi.open && canLive && !liveFailed);
+	$effect(() => {
+		if (!live || LiveMapApp) return;
+		import('$lib/components/MapApp.svelte').then(
+			(m) => (LiveMapApp = m.default as unknown as LiveMap),
+			() => (liveFailed = true)
+		);
+	});
+	function closeLive() {
+		closeStoryMap();
+		hovered = null;
+	}
+
+	let open = $derived(pageMode || (mapUi.open && !live));
 	/** On the border timeline, capitals and fortresses fly their holder's flag. */
 	let flagged = $derived(year !== null);
 	const flies = (p: Place) => p.capital || isFortress(p);
@@ -403,6 +429,16 @@
 </script>
 
 <svelte:window onkeydown={onKey} />
+
+{#if live}
+	<div class="living" role="dialog" aria-modal="true" aria-label={ko ? '지도' : 'Map'}>
+		{#if LiveMapApp}
+			<LiveMapApp embedded startYear={reading.year} focus={mapUi.focus ?? reading.place} onclose={closeLive} />
+		{:else}
+			<p class="living-wait">{ko ? '지도를 펼치는 중…' : 'Unrolling the map…'}</p>
+		{/if}
+	</div>
+{/if}
 
 {#if open && !pageMode}
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -1515,5 +1551,24 @@
 				border-radius: 8px;
 			}
 		}
+	}
+
+	/* The living map over the reader: its own stacking context, so the map's wiki panel rides with it. */
+	.living {
+		position: fixed;
+		inset: 0;
+		z-index: 200;
+		isolation: isolate;
+		background: var(--bg);
+	}
+
+	.living-wait {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		margin: 0;
+		color: var(--fg-faint);
+		font-size: 0.9rem;
 	}
 </style>

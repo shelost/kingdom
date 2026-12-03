@@ -101,11 +101,11 @@ describe('the ball', () => {
 describe('the horse', () => {
 	it('gathers speed when spurred on, and keeps going when let alone', () => {
 		const m = inPlay();
-		run(m, 1.5, () => ({ go: 1, turn: 0, spur: false, strike: false }));
+		run(m, 1, () => ({ go: 1, turn: 0, spur: false, strike: false }));
 		const after = m.riders[0].speed;
 		expect(after).toBeGreaterThan(3);
 		expect(after).toBeLessThan(HORSE.top);
-		run(m, 3, () => ({ go: 1, turn: 0, spur: false, strike: false }));
+		run(m, 1.5, () => ({ go: 1, turn: 0, spur: false, strike: false }));
 		const full = m.riders[0].speed;
 		run(m, 1, idle);
 		// let go of, a galloping horse is still going a second later

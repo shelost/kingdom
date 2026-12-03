@@ -5,7 +5,8 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { MAP_SCENE } from '$lib/components/diagrams/three/scenes';
-	import type { Place, PlaceKind } from '$lib/places';
+	import { PLACES, type Place, type PlaceKind } from '$lib/places';
+	import { YEAR_MAX, YEAR_MIN } from '$lib/borders';
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
@@ -17,16 +18,31 @@
 	import { COSMOS_GAZES, COSMOS_SCOPES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
-	 * The interactive cosmos / Samhan map. `/map` and Ovid's Home embed both
-	 * mount this; `embedded` posts ready to the opener and skips the page title.
+	 * The interactive cosmos / Samhan map. `/map`, Ovid's Home embed and the reader's
+	 * map overlay all mount this; `embedded` posts ready to the opener and skips the
+	 * page title. The reader opens it on the story's year and place, with a close button.
 	 */
-	let { embedded = false }: { embedded?: boolean } = $props();
+	let {
+		embedded = false,
+		startYear = null,
+		focus = null,
+		onclose
+	}: {
+		embedded?: boolean;
+		/** The year to open on (the story's); 642 when unset. */
+		startYear?: number | null;
+		/** A place id to open with its card up. */
+		focus?: string | null;
+		/** Shown as a close button, and Escape with nothing else open. */
+		onclose?: () => void;
+	} = $props();
 
 	const FISH_KEY = 'map-fish-eye';
 
-	let hovered = $state<Place | null>(null);
-	/** The place card, open only after a marker is clicked. */
-	let picked = $state<Place | null>(null);
+	const focused = untrack(() => (focus ? (PLACES[focus] ?? null) : null));
+	let hovered = $state<Place | null>(focused);
+	/** The place card, open after a marker is clicked (or on the place the map was opened at). */
+	let picked = $state<Place | null>(focused);
 	/** A stage model opened by zooming in on its city. */
 	let dive = $state<StageSite | null>(null);
 	/** A clicked pill stays open until the reader leaves it. */
@@ -61,8 +77,8 @@
 		wikiId = id;
 		wikiExpanded = false;
 	}
-	/** Opens on the year Daeya falls: the chronicle's centre of gravity. */
-	let year = $state(642);
+	/** Opens on the story's year, else the year Daeya falls: the chronicle's centre of gravity. */
+	let year = $state(untrack(() => (startYear == null ? 642 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
 	/** Fish-eye strength on the wide frames — try them and keep the favourite. */
 	let fish = $state<FishEyeId>('mid');
 
@@ -231,6 +247,7 @@
 			return;
 		}
 		if (picked && !wikiId) picked = null;
+		else if (!wikiId) onclose?.();
 	}}
 />
 
@@ -319,6 +336,11 @@
 				<MapDive site={dive} {year} {ko} onback={leaveDive} />
 			{/if}
 			<div class="chrome">
+				{#if onclose}
+					<button type="button" class="map-close" onclick={onclose} aria-label={ko ? '지도 닫기' : 'Close the map'}>
+						<span class="material-symbols-outlined" aria-hidden="true">close</span>
+					</button>
+				{/if}
 				<div class="corner tl">
 					<div class="seg" style:--n={2} style:--i={viewIdx} role="group" aria-label={ko ? '지도 보기' : 'Map view'}>
 						<span class="seg-thumb" aria-hidden="true"></span>
@@ -547,6 +569,28 @@
 		inset: 0;
 		z-index: 5;
 		pointer-events: none;
+	}
+
+	.map-close {
+		position: absolute;
+		top: calc(0.45rem + env(safe-area-inset-top, 0px));
+		right: 0.45rem;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: rgb(255 252 246 / 0.9);
+		color: var(--fg);
+		cursor: pointer;
+		pointer-events: auto;
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		:global(html[data-theme='dark']) & {
+			background: rgb(8 8 10 / 0.9);
+		}
 	}
 
 	.corner {

@@ -39,6 +39,9 @@ const CARRY: Pose = { wx: -0.32, wz: 0.24, we: 1.22, wt: 0.12, grip: 0.18, ox: -
  * (0.9 m ahead of the girth, 1.2 m out: `STROKE.f0`, `STROKE.s0`), and carried through forward and up.
  * The numbers were found by placing the stick's head in the page, not by eye.
  */
+/** Holding the stick up to whirl it: the right arm raised over the head, the body sat up. */
+const WHIRL_POSE: Pose = { wx: -2.85, wy: 0, wz: 0.32, we: 0.15, wt: 0, grip: 0, ty: 0.15, tz: -0.05, rz: 0.05, pitch: 0 };
+
 export const OFF_SWING: Clip = {
 	dur: 0.5,
 	keys: [
@@ -139,9 +142,11 @@ export function makeTack(): Tack {
 	const sashRing = keep(new THREE.TorusGeometry(0.155, 0.03, 6, 20).rotateX(Math.PI / 2));
 	const sashTail = keep(new THREE.PlaneGeometry(0.06, 0.34).translate(0, -0.17, 0));
 
-	// the jangsi: a cane shaft and a spoon-shaped head
-	const shaftGeo = keep(new THREE.CylinderGeometry(0.011, 0.016, 1.42, 6).translate(0, 0.63, 0));
-	const headGeo = keep(new THREE.SphereGeometry(0.05, 10, 6).scale(1.7, 0.5, 0.95));
+	// the jangsi: a painted shaft, and at its end a stick of green wood bent round into a loop and bound to it,
+	// "like a cow's nose ring" (소코뚜레), about nine chon across, that scoops and flings the ball
+	const shaftGeo = keep(new THREE.CylinderGeometry(0.011, 0.016, 1.3, 6).translate(0, 0.57, 0));
+	const headGeo = keep(new THREE.TorusGeometry(0.1, 0.012, 5, 20).scale(1, 1.25, 1).translate(0, 1.33, 0));
+	const bindGeo = keep(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 6).translate(0, 1.19, 0));
 	const cane = std('#7a5a34', 0.55);
 
 	const bandMats = BANDS.map((b) => std(b.cloth, 0.55, THREE.DoubleSide));
@@ -186,13 +191,16 @@ export function makeTack(): Tack {
 			return shadowed(g);
 		},
 		stick(side) {
+			// the whole stick sits on a pivot, so it can be whirled round the forearm (userData.spin)
 			const g = new THREE.Group();
+			const spin = new THREE.Group();
 			const shaft = new THREE.Mesh(shaftGeo, cane);
-			const head = new THREE.Mesh(headGeo, bandMats[side]);
-			head.position.set(0.035, 1.35, 0);
-			head.rotation.z = 0.5;
-			g.add(shaft, head);
-			g.position.y = -0.06;
+			const head = new THREE.Mesh(headGeo, cane);
+			const bind = new THREE.Mesh(bindGeo, bandMats[side]);
+			spin.add(shaft, head, bind);
+			spin.position.y = -0.06;
+			g.add(spin);
+			g.userData.spin = spin;
 			return shadowed(g);
 		},
 		dispose() {
@@ -225,7 +233,10 @@ export function makeRig(tack: Tack, side: 0 | 1, nth: number, seed: number): Rig
 	const sash = tack.sash(side);
 	sash.position.set(-0.19, 0.02, -0.05);
 	actor.sockets.hip.add(sash);
-	actor.sockets.hand.add(tack.stick(side));
+	const stick = tack.stick(side);
+	const spin = stick.userData.spin as THREE.Group;
+	actor.sockets.hand.add(stick);
+	let whirl = 0;
 	horse.mount(actor, actor.sockets.off);
 	horse.root.traverse((x) => {
 		if ((x as THREE.Mesh).isMesh) x.castShadow = true;
@@ -245,6 +256,15 @@ export function makeRig(tack: Tack, side: 0 | 1, nth: number, seed: number): Rig
 			horse.update(dt, { speed: v, lean, head: r.burst > 0 ? -0.4 : 0 });
 			horse.riderPose(pose);
 			Object.assign(pose, CARRY);
+			if (r.wind >= 0) {
+				// the whirl: the arm up and the stick swept round over the head, faster as it winds
+				Object.assign(pose, WHIRL_POSE);
+				whirl += dt * (9 + 9 * r.wind);
+				spin.rotation.z = whirl;
+			} else if (whirl) {
+				whirl = 0;
+				spin.rotation.z = 0;
+			}
 			actor.stance(pose);
 			actor.update(dt, { speed: 0 });
 		},

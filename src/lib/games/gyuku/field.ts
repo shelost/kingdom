@@ -10,7 +10,7 @@ import { freeActor } from '../jumong/tidy';
 import { FIELD } from './match';
 
 /**
- * The field below Wolseong: grass with mown bands, low boards round it, the two gumun (the goal gates,
+ * The field below Wolseong: grass with mown bands, low boards round it, three gumun at each end (the goal gates,
  * each in the colour of the band that defends it), the bands' banners along the far side, a stand for
  * the watchers, and Wolseong's earthen rampart with the palace roofs above it. The stage's own builders
  * draw the gates, the stand, the rampart and the banners, so they wave and weather as the stage's do.
@@ -29,7 +29,17 @@ export type Place = {
 /** The two bands' cloth on the stage's palette: blue for side 0, the deep red for side 1. */
 export const CLOTH = ['blue', 'wallRed'] as const;
 
-const { halfL: HL, halfW: HW, goalHalf: GH, board: BH } = FIELD;
+const { halfL: HL, halfW: HW, goalHalf: GH, board: BH, gates: GATES } = FIELD;
+/** The stretches of end board between the gates: [from x, to x]. */
+const SPANS: [number, number][] = [];
+{
+	let x0 = -HW;
+	for (const g of GATES) {
+		SPANS.push([x0, g - GH - 0.2]);
+		x0 = g + GH + 0.2;
+	}
+	SPANS.push([x0, HW]);
+}
 /** The stand's floor faces the field from its east side. */
 const STAND_X = HW + 11;
 
@@ -69,7 +79,7 @@ export function buildPlace(scene: THREE.Scene, quality: Quality): Place {
 
 	// chalk: the line between each pair of posts, the half-way line, and a ring where the ball is thrown in
 	const chalk: THREE.BufferGeometry[] = [];
-	for (const s of [-1, 1]) chalk.push(new THREE.PlaneGeometry(GH * 2, 0.16).rotateX(-Math.PI / 2).translate(0, 0.008, s * HL));
+	for (const s of [-1, 1]) for (const g of GATES) chalk.push(new THREE.PlaneGeometry(GH * 2, 0.16).rotateX(-Math.PI / 2).translate(g, 0.008, s * HL));
 	chalk.push(new THREE.PlaneGeometry(HW * 2, 0.1).rotateX(-Math.PI / 2).translate(0, 0.008, 0));
 	chalk.push(new THREE.RingGeometry(1.8, 1.95, 40).rotateX(-Math.PI / 2).translate(0, 0.008, 0));
 	const chalkGeo = keep(mergeGeometries(chalk, false)!);
@@ -87,11 +97,12 @@ export function buildPlace(scene: THREE.Scene, quality: Quality): Place {
 	for (const s of [-1, 1]) {
 		plank(s * (HW + 0.07), 0, 0.14, HL * 2 + 0.28);
 		for (let z = -HL; z <= HL + 0.01; z += 10) stake(s * (HW + 0.16), z);
-		// the end boards, from each post out to the corner
-		for (const e of [-1, 1]) {
-			const len = HW - GH - 0.2;
-			plank(s * (GH + 0.2 + len / 2), e * (HL + 0.07), len, 0.14);
-			for (let x = GH + 6; x < HW; x += 9) stake(s * x, e * (HL + 0.16));
+	}
+	// the end boards, between the three gates and out to the corners
+	for (const e of [-1, 1]) {
+		for (const [a, z] of SPANS) {
+			plank((a + z) / 2, e * (HL + 0.07), z - a, 0.14);
+			for (let x = a + 3; x < z - 1; x += 6) stake(x, e * (HL + 0.16));
 		}
 	}
 	const boardGeo = keep(mergeGeometries(planks, false)!);
@@ -122,21 +133,24 @@ export function buildPlace(scene: THREE.Scene, quality: Quality): Place {
 
 	const flagPlane = (w: number, h: number) => new THREE.PlaneGeometry(w, h, 8, 4).translate(w / 2, 0, 0);
 	const prop: StageProp = stageProp((b) => {
-		// the gumun: two lacquered posts in the defenders' colour, a gilt cap on each, a beam across with a valance under it
+		// three gumun on each goal line: plain timber posts on stone feet, a lintel lacquered in the defenders' colour
+		// with a gilt strip, and a valance under it; the ball must pass under one of them
 		for (const e of [-1, 1]) {
 			const side = e < 0 ? 0 : 1;
 			const cloth = CLOTH[side];
 			const z = e * HL;
-			for (const s of [-1, 1]) {
-				cylinder(b, cloth, at(s * GH, 0, z), 0, 2.3, 0, FIELD.postR, FIELD.postR * 1.15, 4.6, 12);
-				cylinder(b, 'gold', at(s * GH, 0, z), 0, 4.72, 0, 0.05, 0.2, 0.26, 12);
-				cylinder(b, 'stone', at(s * GH, 0, z), 0, 0.1, 0, 0.3, 0.34, 0.2, 12);
+			for (const g of GATES) {
+				for (const s of [-1, 1]) {
+					cylinder(b, 'timber', at(g + s * GH, 0, z), 0, 1.75, 0, FIELD.postR, FIELD.postR * 1.2, 3.5, 10);
+					cylinder(b, cloth, at(g + s * GH, 0, z), 0, 2.9, 0, FIELD.postR * 1.08, FIELD.postR * 1.08, 0.5, 10);
+					cylinder(b, 'stone', at(g + s * GH, 0, z), 0, 0.1, 0, 0.28, 0.32, 0.2, 10);
+				}
+				box(b, cloth, at(g, 0, z), 0, 3.6, 0, GH * 2 + 0.7, 0.24, 0.24);
+				box(b, 'gold', at(g, 0, z), 0, 3.76, 0, GH * 2 + 1, 0.08, 0.3);
+				// the valance hangs from the lintel: its pinned edge (the flag's uv.x = 0) along the top
+				const val = new THREE.PlaneGeometry(0.7, GH * 2 - 0.3, 3, 6).translate(0.35, 0, 0).rotateZ(-Math.PI / 2);
+				b.pushFlag(cloth, val, at(g, 3.48, z + e * 0.02));
 			}
-			box(b, cloth, at(0, 0, z), 0, 4.32, 0, GH * 2 + 0.6, 0.2, 0.22);
-			box(b, 'gold', at(0, 0, z), 0, 4.46, 0, GH * 2 + 0.9, 0.08, 0.3);
-			// the valance hangs from the beam: its pinned edge (the flag's uv.x = 0) along the top
-			const val = new THREE.PlaneGeometry(0.95, GH * 2 - 0.3, 4, 10).translate(0.475, 0, 0).rotateZ(-Math.PI / 2);
-			b.pushFlag(cloth, val, at(0, 4.2, z + e * 0.02));
 		}
 		// tall banners along the far boards and at the corners of the stand: blue over the half Blue defends, red over the other
 		const poles: [number, number][] = [];
