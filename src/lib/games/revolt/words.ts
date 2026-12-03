@@ -8,6 +8,8 @@ import { L, type Text } from '../core/types';
 
 export const W = {
 	place: L('South of the fortress', '성 남쪽 열병장'),
+	/** The same, for the top of a phone held upright, where the shell's tools need the room. */
+	placeShort: L('Review ground', '성 남쪽 열병장'),
 	year: L('642, the tenth month', '642년 10월'),
 	yeon: L('Yeon Gesomun', '연개소문'),
 	yeonRole: L('Eastern Commander', '동부 대가'),
