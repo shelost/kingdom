@@ -15,6 +15,8 @@
 	import ImageStack from '$lib/components/ImageStack.svelte';
 	import EpisodeThumbnail from '$lib/components/EpisodeThumbnail.svelte';
 	import EpisodeEnsemble from '$lib/components/EpisodeEnsemble.svelte';
+	import ArcEffects from '$lib/components/ArcEffects.svelte';
+	import { effectsInEpisode } from '$lib/episodeArcs';
 	import MapExcerpt from '$lib/components/MapExcerpt.svelte';
 	import EpisodeTitleCard from '$lib/components/EpisodeTitleCard.svelte';
 	import { titleCardBakesTagline, titleLogoSrc } from '$lib/titleLogos';
@@ -672,6 +674,13 @@
 										</div>
 									</header>
 
+									{#if effectsInEpisode(entry.title).length}
+										<details class="arc-fx">
+											<summary>{koHead ? '이 에피소드가 인물들에게 한 일' : 'What this episode does to them'}</summary>
+											<ArcEffects episode={entry.title} ko={koHead} />
+										</details>
+									{/if}
+
 									<OrphanStills entry={shown} />
 									<!-- Side: sticky reel swaps from scrollY. Inline: art immediately before the beat it illustrates.
 									     Solo flashback beats carry art inside the mini (via flashImages) so TOC jumps still see cues. -->
@@ -1071,6 +1080,18 @@
 
 	.entry-head {
 		min-width: 0;
+	}
+
+	.arc-fx {
+		margin: 0.8rem 0 1.2rem;
+
+		summary {
+			margin-bottom: 0.6rem;
+			font-family: var(--ui);
+			font-size: 0.8rem;
+			color: var(--fg-dim);
+			cursor: pointer;
+		}
 	}
 
 	.beats {
