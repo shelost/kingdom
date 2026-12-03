@@ -877,10 +877,11 @@ html.is-restoring body::after {
 	}
 }
 
-/* Light mode sets dark ink on paper: no text casts a drop shadow. */
-html[data-theme='light'] *,
-html[data-theme='light'] *::before,
-html[data-theme='light'] *::after {
+/* Light mode sets dark ink on paper: no text casts a drop shadow. A game (`[data-game]`) is not
+   paper: its words float over a lit scene, and keep the dark edge that lets them read over sky or snow. */
+html[data-theme='light'] *:not([data-game] *),
+html[data-theme='light'] *:not([data-game] *)::before,
+html[data-theme='light'] *:not([data-game] *)::after {
 	text-shadow: none !important;
 }
 
