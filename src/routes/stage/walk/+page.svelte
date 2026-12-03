@@ -5,6 +5,7 @@
 	import WorldSwitch from '$lib/games/ui/WorldSwitch.svelte';
 	import { reading } from '$lib/reading.svelte';
 	import { BASIS, RELICS } from '$lib/walk/relics';
+	import { STAGE_SITES } from '$lib/stage/sites';
 	import type { Game, Hud, MapFrame, Place, Quality } from '$lib/walk/game';
 
 	let canvas = $state<HTMLCanvasElement | null>(null);
@@ -13,6 +14,9 @@
 	let hud = $state.raw<Hud | null>(null);
 	let failed = $state<string | null>(null);
 	let hour = $state(10.5);
+	/* the same years the stage offers; the walk opens in the one its people belong to */
+	const eras = STAGE_SITES.find((s) => s.id === 'moon')?.eras ?? [];
+	let year = $state(651);
 	let quality = $state<Quality>('medium');
 	let help = $state(true);
 	let journal = $state(false);
@@ -40,7 +44,12 @@
 				// let the "raising" line paint before the build takes the thread
 				await new Promise((r) => setTimeout(r, 60));
 				if (dead || !canvas || !map || !labels) return;
-				game = startGame(canvas, map, labels, (h) => (hud = h));
+				const made = await startGame(canvas, map, labels, (h) => (hud = h), { year });
+				if (dead) {
+					made.dispose();
+					return;
+				}
+				game = made;
 				game.setHour(hour);
 				game.setQuality(quality);
 				places = game.places();
@@ -55,6 +64,19 @@
 			game?.dispose();
 			game = null;
 		};
+	});
+
+	function pickYear() {
+		if (!game) return;
+		game.setYear(year);
+		places = game.places();
+		if (atlas && chart) sheet = game.paintMap(chart);
+	}
+	/** The line under the place name: the year in words, and whose court it is. */
+	const when = $derived.by(() => {
+		const e = eras.find((x) => x.year === year);
+		if (year === 651) return { en: 'Yushin’s Sword · Wolseong, first month of 651', ko: '유신의 검 · 월성, 651년 정월' };
+		return { en: `Yushin’s Sword · Wolseong, ${e?.en ?? year}`, ko: `유신의 검 · 월성, ${e?.ko ?? year}` };
 	});
 
 	function openAtlas() {
@@ -203,11 +225,16 @@
 					<a class="back" href={resolve('/stage')} title={t('Back to the stage', '무대로 돌아가기')}>←</a>
 					<div>
 						<strong>{t(hud.place.en, hud.place.ko)}</strong>
-						<small>{t('Yushin’s Sword · Wolseong, first month of 651', '유신의 검 · 월성, 651년 정월')}</small>
+						<small>{t(when.en, when.ko)}</small>
 					</div>
 				</div>
 				<div class="tools">
 					<WorldSwitch current="sword" />
+					<select class="pill" bind:value={year} onchange={pickYear} aria-label={t('Year', '연도')} title={t('Year', '연도')}>
+						{#each eras as e (e.year)}
+							<option value={e.year}>{t(e.en, e.ko)}</option>
+						{/each}
+					</select>
 					<label class="pill time" title={t('Time of day', '시각')}>
 						<span>{clock}</span>
 						<input

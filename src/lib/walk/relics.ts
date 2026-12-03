@@ -7,14 +7,15 @@ import type { Mats } from './mats';
  * exists, `recorded` is in the annals, `placed` is ours.
  */
 
-export type Basis = 'survey' | 'standing' | 'excavated' | 'recorded' | 'placed';
+export type Basis = 'survey' | 'standing' | 'excavated' | 'recorded' | 'placed' | 'fictional';
 
 export const BASIS: Record<Basis, { en: string; ko: string; color: string }> = {
 	survey: { en: 'Surveyed outline', ko: '측량', color: '#6fc3a8' },
 	standing: { en: 'Still standing', ko: '현존', color: '#7fd08a' },
 	excavated: { en: 'Excavated', ko: '발굴', color: '#8fc7ff' },
 	recorded: { en: 'In the annals', ko: '기록', color: '#f2c14e' },
-	placed: { en: 'Our reconstruction', ko: '추정', color: '#e8907a' }
+	placed: { en: 'Our reconstruction', ko: '추정', color: '#e8907a' },
+	fictional: { en: 'Invented for the chronicle', ko: '창작', color: '#c9a0f0' }
 };
 
 export type RelicInfo = {

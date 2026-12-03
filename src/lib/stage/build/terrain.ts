@@ -13,6 +13,11 @@ export type Ground = {
 	 * ground it was before it sank, so the cells along the join show nothing of the drop.
 	 */
 	sink?(x: number, z: number): number;
+	/**
+	 * One more number per ground post, sampled with the heights and kept beside them (`userData.grid`):
+	 * how much grass grows there, for a site that is also walked.
+	 */
+	aux?(x: number, z: number, y: number, slope: number): number;
 };
 
 const colorCache = new Map<string, THREE.Color>();
@@ -82,10 +87,13 @@ function tileSampler(pos: Float32Array, minX: number, minZ: number, cx: number, 
 export type GridSpec = { minX: number; minZ: number; w: number; d: number; nx: number; nz: number };
 
 /** Rows `j0..j1` of a tile, before the colour blur: lifted heights, normals, raw colour and cover. */
-export type GridBand = { j0: number; j1: number; y: Float32Array; normal: Float32Array; color: Float32Array; cover: Float32Array };
+export type GridBand = { j0: number; j1: number; y: Float32Array; normal: Float32Array; color: Float32Array; cover: Float32Array; aux?: Float32Array };
 
 /** A whole tile's sampled lattice, ready to become geometry. */
-export type GridData = { spec: GridSpec; y: Float32Array; normal: Float32Array; color: Float32Array; cover: Float32Array };
+export type GridData = { spec: GridSpec; y: Float32Array; normal: Float32Array; color: Float32Array; cover: Float32Array; aux?: Float32Array };
+
+/** A built tile's own posts, kept on it as `userData.grid`: heights as drawn, and the ground's `aux` if it has one. */
+export type GridInfo = { spec: GridSpec; y: Float32Array; aux?: Float32Array };
 
 export function gridSpec(minX: number, minZ: number, w: number, d: number, cell: number): GridSpec {
 	return { minX, minZ, w, d, nx: Math.max(2, Math.round(w / cell)), nz: Math.max(2, Math.round(d / cell)) };
@@ -153,6 +161,7 @@ export function gridBand(g: Ground, spec: GridSpec, lift: Lift, j0: number, j1: 
 	const normal = new Float32Array(count * 3);
 	const color = new Float32Array(count * 3);
 	const cover = new Float32Array(count);
+	const aux = g.aux ? new Float32Array(count) : undefined;
 	for (let r = 0; r < rows; r++) {
 		const src = (j0 + r - h0) * cols;
 		const z = minZ + (d * (j0 + r)) / nz;
@@ -171,9 +180,10 @@ export function gridBand(g: Ground, spec: GridSpec, lift: Lift, j0: number, j1: 
 			color[k * 3 + 1] = c.g;
 			color[k * 3 + 2] = c.b;
 			cover[k] = g.cover ? g.cover(xs[i], z, yy, slope) : 0;
+			if (aux) aux[k] = g.aux!(xs[i], z, yy, slope);
 		}
 	}
-	return { j0, j1, y, normal, color, cover };
+	return { j0, j1, y, normal, color, cover, aux };
 }
 
 /** Stitch bands (in row order) back into one tile. */
@@ -181,12 +191,14 @@ export function joinBands(spec: GridSpec, bands: GridBand[]): GridData {
 	const cols = spec.nx + 1;
 	const count = cols * (spec.nz + 1);
 	const out: GridData = { spec, y: new Float32Array(count), normal: new Float32Array(count * 3), color: new Float32Array(count * 3), cover: new Float32Array(count) };
+	if (bands.length && bands.every((b) => b.aux)) out.aux = new Float32Array(count);
 	for (const b of bands) {
 		const at = b.j0 * cols;
 		out.y.set(b.y, at);
 		out.normal.set(b.normal, at * 3);
 		out.color.set(b.color, at * 3);
 		out.cover.set(b.cover, at);
+		if (out.aux) out.aux.set(b.aux!, at);
 	}
 	return out;
 }
@@ -224,6 +236,7 @@ function finishGrid(data: GridData, fallback: Sampler): THREE.BufferGeometry {
 	geo.computeBoundingSphere();
 	geo.userData.sample = tileSampler(pos, minX, minZ, w / nx, d / nz, nx, nz, fallback);
 	geo.userData.spec = data.spec;
+	geo.userData.grid = { spec: data.spec, y: data.y, aux: data.aux } satisfies GridInfo;
 	return geo;
 }
 
@@ -452,8 +465,10 @@ export function nearGround(p: Palette, g: Ground, box: Bounds, cell: number): TH
 		card.userData.sample = sample;
 		return card;
 	}
+	const info = geo.userData.grid as GridInfo;
 	const ground = chunked(geo, p.ground, cell);
 	ground.userData.sample = sample;
+	ground.userData.grid = info;
 	return ground;
 }
 

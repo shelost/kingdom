@@ -146,6 +146,10 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 	const shadow = (g: THREE.Object3D) => {
 		g.traverse((x) => {
 			x.castShadow = true;
+			// a see-through jewel makes the renderer draw the whole world a second time to show through it;
+			// on a figure in a game it is a few pixels, so jade and garnet here are polished stone
+			const m = (x as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined;
+			if (m && !Array.isArray(m) && m.transmission > 0) m.transmission = 0;
 		});
 		return g;
 	};

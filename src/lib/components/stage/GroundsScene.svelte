@@ -27,6 +27,7 @@
 		type StageInset,
 		type View
 	} from '$lib/stage/build';
+	import { eraActive } from '$lib/stage/build/types';
 	import { withGrids } from '$lib/stage/build/terrain';
 	import { prepareGround } from '$lib/stage/build/groundPool';
 	import { parkSite, siteCacheEpoch, siteCacheKey, takeSite } from '$lib/stage/build/siteCache';
@@ -1192,8 +1193,8 @@
 	// a view with labels of its own (the dress lineup) shows only those
 	let shownLabels = $derived.by(() => {
 		if (!built || !showLabels) return [];
-		void year;
-		const list = built.activeLabels;
+		// by the year asked for: the site itself hears of a new year only after this has been read
+		const list = built.labels.filter((l) => !l.era || eraActive(l.era, year));
 		const own = list.filter((l) => l.view === view);
 		return own.length ? own : list.filter((l) => !l.view);
 	});

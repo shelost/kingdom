@@ -506,6 +506,9 @@ function shared() {
 		eye: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.16 }),
 		dark: new THREE.MeshStandardMaterial({ color: '#1a1816', roughness: 0.5 })
 	};
+	// worn by every figure on the page, whichever world it stands in: a world that patches its
+	// materials (the stage's rising) takes its own copy of these and leaves them as they are
+	for (const m of [woven.lamellar, woven.eye, woven.dark]) m.userData.shared = true;
 	return woven;
 }
 
