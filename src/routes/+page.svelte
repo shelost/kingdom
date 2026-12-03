@@ -338,8 +338,13 @@
 		display: grid;
 		overflow: hidden;
 		isolation: isolate;
-		color: #f4efe4;
-		background: #07070a;
+		color: #ece9e4;
+		background: #0a0908;
+	}
+
+	:global(html[data-theme='light']) .threshold {
+		color: var(--fg);
+		background: var(--bg);
 	}
 
 	.mosaic {
@@ -352,6 +357,9 @@
 		gap: 4px;
 		transform: rotate(-4deg) scale(1.08);
 		animation: drift 80s linear infinite alternate;
+		/* A gallery wall, not a collage: the stills recede to quiet tone. */
+		opacity: 0.5;
+		filter: grayscale(0.7) contrast(0.92);
 		& img {
 			width: 100%;
 			height: 100%;
@@ -382,13 +390,24 @@
 		}
 	}
 
+	:global(html[data-theme='light']) .mosaic {
+		opacity: 0.2;
+		filter: grayscale(0.9) contrast(0.85) brightness(1.15);
+	}
+
 	.veil {
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		background:
-			radial-gradient(ellipse 70% 60% at 50% 48%, rgba(7, 7, 10, 0.55), rgba(7, 7, 10, 0.92) 80%),
-			linear-gradient(to bottom, rgba(7, 7, 10, 0.4), transparent 30%, transparent 70%, var(--bg));
+			radial-gradient(ellipse 70% 60% at 50% 48%, rgba(10, 9, 8, 0.6), rgba(10, 9, 8, 0.94) 80%),
+			linear-gradient(to bottom, rgba(10, 9, 8, 0.4), transparent 30%, transparent 70%, var(--bg));
+	}
+
+	:global(html[data-theme='light']) .veil {
+		background:
+			radial-gradient(ellipse 70% 60% at 50% 48%, rgba(252, 250, 248, 0.82), rgba(252, 250, 248, 0.97) 80%),
+			linear-gradient(to bottom, rgba(252, 250, 248, 0.5), transparent 30%, transparent 70%, var(--bg));
 	}
 
 	.threshold-inner {
@@ -407,16 +426,20 @@
 		width: 4.2rem;
 		height: auto;
 		/* Black ink on a dark threshold: lift it to a warm paper tone. */
-		filter: invert(0.92) sepia(0.55) saturate(1.3) drop-shadow(0 4px 24px rgba(216, 178, 106, 0.35));
+		filter: invert(0.92) opacity(0.9);
+	}
+
+	:global(html[data-theme='light']) .seal {
+		filter: opacity(0.85);
 	}
 
 	.kicker {
 		margin: 0;
-		font-size: 0.74rem;
-		font-weight: 600;
-		letter-spacing: 0.14em;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
 		text-transform: uppercase;
-		color: var(--gold);
+		color: var(--fg-faint);
 	}
 
 	h1 {
@@ -426,21 +449,25 @@
 		align-items: center;
 		line-height: 1;
 		font-family: var(--serif);
-		font-weight: 600;
+		font-weight: 300;
 	}
 
 	.title-en {
-		font-size: clamp(2.8rem, 8vw, 5.6rem);
-		letter-spacing: -0.025em;
-		color: #fffaf0;
-		text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+		font-size: clamp(3rem, 8.5vw, 6rem);
+		letter-spacing: -0.03em;
+		color: var(--fg-strong);
+	}
+
+	:global(html:not([data-theme='light'])) .title-en {
+		color: #f8f6f2;
 	}
 
 	.title-ko {
 		margin-top: 0.4rem;
 		font-size: clamp(1.1rem, 2.6vw, 1.6rem);
 		letter-spacing: 0.4em;
-		color: var(--gold);
+		font-weight: 400;
+		color: var(--fg-faint);
 	}
 
 	.premise {
@@ -448,8 +475,8 @@
 		max-width: 38rem;
 		font-family: var(--serif);
 		font-size: clamp(1rem, 1.6vw, 1.15rem);
-		line-height: 1.55;
-		color: rgba(244, 239, 228, 0.86);
+		line-height: 1.6;
+		color: var(--fg-dim);
 	}
 
 	.actions {
@@ -465,10 +492,10 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		border-radius: var(--radius-pill);
+		border-radius: var(--radius-control);
 		text-decoration: none;
-		font-weight: 600;
-		font-size: 0.92rem;
+		font-weight: 500;
+		font-size: 0.9rem;
 		transition:
 			transform 0.15s var(--ease),
 			filter 0.15s var(--ease),
@@ -481,8 +508,8 @@
 
 	.primary {
 		padding: 0.75rem 1.25rem;
-		background: var(--gold);
-		color: #1a1208;
+		background: var(--highlight);
+		color: var(--on-highlight);
 		text-align: left;
 		& > span:last-child {
 			display: flex;
@@ -500,11 +527,10 @@
 	.ghost {
 		padding: 0.7rem 1.05rem;
 		color: inherit;
-		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-		background: color-mix(in srgb, #000 30%, transparent);
-		backdrop-filter: blur(8px);
+		border: 1px solid var(--hairline);
+		background: transparent;
 		&:hover {
-			border-color: var(--gold);
+			border-color: var(--fg-faint);
 		}
 		&.small {
 			padding: 0.42rem 0.85rem;
@@ -529,14 +555,15 @@
 			font-size: 0.66rem;
 			letter-spacing: 0.1em;
 			text-transform: uppercase;
-			color: rgba(244, 239, 228, 0.55);
+			color: var(--fg-faint);
 		}
 		& dd {
 			margin: 0;
 			font-family: var(--serif);
 			font-size: 1.15rem;
 			font-variant-numeric: tabular-nums;
-			color: #fffaf0;
+			font-weight: 300;
+			color: var(--fg-strong);
 		}
 	}
 
