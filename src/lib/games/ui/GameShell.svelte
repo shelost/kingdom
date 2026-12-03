@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
+	import type { Attachment } from 'svelte/attachments';
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
+	import { optimizeSrc } from '$lib/img';
 	import { reading } from '$lib/readingState.svelte';
+	import { artFor } from '../art';
+	import { rememberGame } from '../catalog';
 	import type { ButtonId, GameMeta, HudState, Quality, Text } from '../core/types';
 	import type { Runner, RunState } from '../core/run';
 	import type { StickView } from '../core/input';
@@ -29,6 +34,7 @@
 	let fps = $state(0);
 	let full = $state(false);
 	let coarse = $state(false);
+	let still = $state(false);
 	let runner: Runner | null = null;
 
 	const ko = $derived(reading.lang === 'ko');
@@ -41,6 +47,14 @@
 		mixed: { en: 'Record and invention', ko: '기록과 창작', color: '#9fd3a8' }
 	} as const;
 	const basis = $derived(BASIS[meta.basis.kind]);
+	/** The game's key art, shown dimmed while the scene is raised. */
+	const art = $derived(artFor(meta.id));
+	const arrive: Attachment<HTMLImageElement> = (img) => {
+		const on = () => img.classList.add('in');
+		if (img.complete) return void on();
+		img.addEventListener('load', on, { once: true });
+		return () => img.removeEventListener('load', on);
+	};
 	const barsLeft = $derived((hud.bars ?? []).filter((b) => b.side !== 'right'));
 	const barsRight = $derived((hud.bars ?? []).filter((b) => b.side === 'right'));
 	const playing = $derived(run === 'playing' || run === 'over');
@@ -52,6 +66,9 @@
 	onMount(() => {
 		let dead = false;
 		coarse = window.matchMedia('(pointer: coarse)').matches;
+		still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// the hub features the game played last
+		if (!meta.hidden) rememberGame(meta.id);
 		// a link that already says what to play (`?go=1`) and the tools skip the title card
 		if (params.go === '1' || meta.hidden) help = false;
 		// a game owns the whole screen: the site's assistant button would sit on the thumb buttons
@@ -139,7 +156,18 @@
 		{#if failed}
 			<p class="busy">{t('This game could not start', '놀이를 열지 못했습니다')}: {failed}</p>
 		{:else if run === 'loading'}
-			<p class="busy">{t('Setting the stage…', '무대를 세우는 중…')}</p>
+			<div class={['splash', meta.realm ?? 'living']} out:fade={{ duration: still ? 0 : 450 }}>
+				{#if art}
+					<img class="splash-art" src={optimizeSrc(art.hero, 1200)} alt="" style:object-position={art.heroAt ?? '50% 50%'} {@attach arrive} />
+				{/if}
+				<div class="splash-words">
+					<small>{t(meta.genre.en, meta.genre.ko)}</small>
+					<strong>{t(meta.en, meta.ko)}</strong>
+					<em>{t(meta.ko, meta.en)}</em>
+					<p>{t('Setting the stage…', '무대를 세우는 중…')}</p>
+					<span class="loader" aria-hidden="true"><i></i></span>
+				</div>
+			</div>
 		{/if}
 
 		<header class="top">
@@ -390,6 +418,133 @@
 		letter-spacing: 0.04em;
 		color: #d9cfb8;
 		pointer-events: none;
+	}
+	/* while the scene is raised: the game's key art, dimmed, behind its name. Under the top bar, so
+	   the way back is never covered. Heaven's games load on white, the Dead's on black. */
+	.splash {
+		position: absolute;
+		inset: 0;
+		z-index: 4;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: #0e1210;
+		color: #f4efe4;
+		pointer-events: none;
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.6) 100%);
+		}
+		&.heaven {
+			background: #f6f3ec;
+			color: #1d1a14;
+			&::after {
+				background: radial-gradient(ellipse at center, rgba(246, 243, 236, 0.25) 30%, rgba(246, 243, 236, 0.85) 100%);
+			}
+		}
+		&.dead {
+			background: #050408;
+		}
+	}
+	.splash-art {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		filter: brightness(0.5) saturate(1.05);
+		transform: scale(1.05);
+		transition:
+			opacity 0.6s ease,
+			transform 7s ease-out;
+		&:global(.in) {
+			opacity: 1;
+			transform: scale(1);
+		}
+		.heaven & {
+			filter: saturate(0.9) brightness(1.05);
+			&:global(.in) {
+				opacity: 0.42;
+			}
+		}
+	}
+	.splash-words {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 1rem;
+		text-align: center;
+		text-shadow:
+			0 1px 3px rgba(0, 0, 0, 0.7),
+			0 2px 22px rgba(0, 0, 0, 0.5);
+		.heaven & {
+			text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+		}
+		small {
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+			opacity: 0.85;
+		}
+		strong {
+			font-family: var(--serif, Georgia, serif);
+			font-size: clamp(2rem, 6vw, 3.6rem);
+			font-weight: 600;
+			line-height: 1.05;
+		}
+		em {
+			font-size: clamp(0.95rem, 2vw, 1.2rem);
+			font-style: normal;
+			letter-spacing: 0.08em;
+			opacity: 0.8;
+		}
+		p {
+			margin: 1.1rem 0 0;
+			font-size: 0.95rem;
+			letter-spacing: 0.04em;
+			opacity: 0.85;
+		}
+	}
+	.loader {
+		display: block;
+		width: 9rem;
+		height: 2px;
+		margin-top: 0.55rem;
+		overflow: hidden;
+		border-radius: 2px;
+		background: color-mix(in srgb, currentColor 18%, transparent);
+		i {
+			display: block;
+			width: 40%;
+			height: 100%;
+			background: var(--tint, #e9c15a);
+			animation: sweep 1.3s ease-in-out infinite;
+		}
+	}
+	@keyframes sweep {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(250%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.splash-art {
+			transition: none;
+		}
+		.loader i {
+			width: 100%;
+			opacity: 0.5;
+			animation: none;
+		}
 	}
 	.labels {
 		position: absolute;
