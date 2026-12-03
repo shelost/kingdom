@@ -4,20 +4,25 @@
 	import { flagSrc, FLAG_LABEL } from '$lib/flags';
 	import {
 		ART,
-		ASTERIX_COMEDY,
-		ASTERIX_MYSTIC,
-		ASTERIX_WORLD,
+		CATEGORIES,
 		FACETS,
 		INSPIRATIONS,
 		INTENTIONS,
+		INTERESTS,
 		ORIGIN_FLAG,
 		REGIONS,
 		MYTHOS,
+		PARALLEL_KINDS,
+		PEOPLE,
 		USES,
+		allParallels,
+		categoryOfInspo,
 		regionOf,
 		mythosIcon,
 		type Art,
 		type FacetId,
+		type Parallel,
+		type ParallelKind,
 		type Status
 	} from '$lib/data/inspo';
 
@@ -47,7 +52,7 @@
 		...(Object.fromEntries(FACETS.map((f) => [f.id, f.get])) as Record<FacetId, (a: Art) => string[]>)
 	};
 	/** The order of the rows, top to bottom. */
-	const KEYS: Key[] = ['region', 'mythos', 'origin', 'use', ...MORE];
+	const KEYS: Key[] = ['cat', 'region', 'mythos', 'origin', 'use', ...MORE];
 
 	let picked = $state<Partial<Record<Key, string>>>({});
 	let query = $state('');
@@ -122,6 +127,10 @@
 	const ORIGINS = allValues('origin');
 	const MORE_VALUES = Object.fromEntries(MORE.map((k) => [k, allValues(k)])) as Record<FacetId, string[]>;
 
+	const catRow = $derived.by(() => {
+		const c = counts('cat');
+		return CATEGORIES.map((x) => ({ ...x, n: c.get(x.label) ?? 0 }));
+	});
 	const regionRow = $derived.by(() => {
 		const c = counts('region');
 		return REGIONS.map((r) => ({ ...r, n: c.get(r.id) ?? 0 }));
@@ -199,8 +208,66 @@
 
 	const flag = (o: string) => ORIGIN_FLAG[o] ?? '🏳️';
 	const worksFor = (id: string) => ART.filter((a) => a.inspo.includes(id));
-	const asterix = INSPIRATIONS.find((i) => i.id === 'asterix')!;
 	const useIcon = (u: string) => USES.find((x) => x.id === u)?.icon ?? 'label';
+	/* ------------------------------------------------ parallels */
+
+	const PARALLELS = allParallels();
+	const artById = new Map(ART.map((a) => [a.id, a]));
+	const catOf = (p: Parallel) => CATEGORIES.find((c) => c.id === categoryOfInspo(p.inspo));
+	const theirImg = (p: Parallel) => p.img ?? (p.art ? artById.get(p.art)?.src : undefined);
+	const ourImg = (p: Parallel) => p.oursImg ?? (p.oursArt ? artById.get(p.oursArt)?.src : undefined);
+	const kindIcon = (k: ParallelKind) => PARALLEL_KINDS.find((x) => x.id === k)?.icon ?? 'label';
+
+	type PSort = 'ours' | 'theirs' | 'kind' | 'source';
+	const PSORTS: { id: PSort; label: string }[] = [
+		{ id: 'kind', label: 'Kind' },
+		{ id: 'ours', label: 'Our story, A–Z' },
+		{ id: 'theirs', label: 'Their side, A–Z' },
+		{ id: 'source', label: 'Source' }
+	];
+	type PKey = 'kind' | 'cat' | 'status';
+	const PKEYS: PKey[] = ['kind', 'cat', 'status'];
+	const pValue: Record<PKey, (p: Parallel) => string> = {
+		kind: (p) => p.kind,
+		cat: (p) => catOf(p)?.id ?? '',
+		status: (p) => p.status
+	};
+
+	let ppicked = $state<Partial<Record<PKey, string>>>({});
+	let pquery = $state('');
+	let psort = $state<PSort>('kind');
+
+	function ppasses(p: Parallel, row?: PKey): boolean {
+		for (const k of PKEYS) {
+			if (k === row) continue;
+			const want = ppicked[k];
+			if (want && pValue[k](p) !== want) return false;
+		}
+		const q = pquery.trim().toLowerCase();
+		if (!q) return true;
+		const hay = [p.ours, p.oursNote ?? '', p.theirs, p.source, p.kind].join(' ').toLowerCase();
+		return q.split(/\s+/).every((w) => hay.includes(w));
+	}
+
+	const pshown = $derived.by(() => {
+		const kindRank = (p: Parallel) => PARALLEL_KINDS.findIndex((k) => k.id === p.kind);
+		const by: Record<PSort, (a: Parallel, b: Parallel) => number> = {
+			kind: (a, b) => kindRank(a) - kindRank(b) || a.ours.localeCompare(b.ours),
+			ours: (a, b) => a.ours.localeCompare(b.ours),
+			theirs: (a, b) => a.theirs.localeCompare(b.theirs),
+			source: (a, b) => a.source.localeCompare(b.source) || a.ours.localeCompare(b.ours)
+		};
+		return PARALLELS.filter((p) => ppasses(p)).sort(by[psort]);
+	});
+
+	function pcount(k: PKey, v: string): number {
+		return PARALLELS.filter((p) => ppasses(p, k) && pValue[k](p) === v).length;
+	}
+
+	function ppick(k: PKey, v: string | undefined) {
+		ppicked = { ...ppicked, [k]: ppicked[k] === v ? undefined : v };
+	}
+
 	const label: Record<Key, string> = { region: 'Region', mythos: 'Mythos', origin: 'Made in', ...(Object.fromEntries(FACETS.map((f) => [f.id, f.label])) as Record<FacetId, string>) };
 </script>
 
@@ -208,7 +275,7 @@
 	<title>Inspirations · King for All</title>
 	<meta
 		name="description"
-		content="What King for All is for, what it draws on (Tolkien, Olympus, the Epic Cycle, Wagner, the Three Kingdoms, Asterix), and a gallery of the art it measures itself against."
+		content="What King for All is for, and what it draws on: literature, mythos, comics, art and two special interests, with a gallery of the pictures it measures itself against."
 	/>
 </svelte:head>
 
@@ -238,92 +305,194 @@
 		</ol>
 
 		<h2 class="part">Inspirations</h2>
-		<p class="lede small">Each one stands for a whole family of works, led by the one that represents it best.</p>
+		<p class="lede small">{INTERESTS.lede}</p>
+		<ul class="interests">
+			{#each INTERESTS.items as it (it.label)}
+				<li>
+					<span class="material-symbols-outlined" aria-hidden="true">{it.icon}</span>
+					{it.label}
+					<span class="ko" lang="ko">{it.ko}</span>
+				</li>
+			{/each}
+		</ul>
+		<p class="lede small">Each inspiration stands for a whole family of works, led by the one that represents it best.</p>
 	</article>
 
-	<ul class="aspects">
-		{#each INSPIRATIONS as ins (ins.id)}
-			{@const works = worksFor(ins.id)}
-			<li class="aspect" class:late={ins.late}>
-				<figure>
-					<img src={ins.rep.img} alt={ins.rep.title} loading="lazy" />
-				</figure>
-				<div class="body">
-					<p class="kicker">{ins.aspect}</p>
-					<h3>{ins.name}</h3>
-					<p class="rep"><cite>{ins.rep.title}</cite> · {ins.rep.by}, {ins.rep.year}</p>
-					<p class="line">{ins.line}</p>
-					{#if ins.also}<p class="also">Also {ins.also}</p>{/if}
-					{#if works.length}
-						<button type="button" class="see" onclick={() => only('inspo', ins.name)}>
-							<span class="strip" aria-hidden="true">
-								{#each works.slice(0, 4) as w (w.id)}
-									<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />
-								{/each}
-							</span>
-							{works.length} {works.length === 1 ? 'picture' : 'pictures'}
-							<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-						</button>
-					{/if}
-				</div>
-			</li>
+	{#each CATEGORIES as cat (cat.id)}
+		<article class="column cat">
+			<h3 class="cat-h">
+				<span class="material-symbols-outlined" aria-hidden="true">{cat.icon}</span>
+				{cat.label}
+				<span class="ko" lang="ko">{cat.ko}</span>
+			</h3>
+			<p class="cat-note">{cat.note}</p>
+		</article>
+		<ul class="aspects">
+			{#each INSPIRATIONS.filter((i) => i.cat === cat.id) as ins (ins.id)}
+				{@const works = worksFor(ins.id)}
+				<li class="aspect">
+					<figure class:noimg={!ins.rep.img}>
+						{#if ins.rep.img}
+							<img src={ins.rep.img} alt={ins.rep.title} loading="lazy" />
+						{:else}
+							<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
+						{/if}
+						<span class="flags" aria-label="Nations">{ins.flags.join(' ')}</span>
+					</figure>
+					<div class="body">
+						<p class="kicker">
+							<span class="material-symbols-outlined" aria-hidden="true">{ins.icon}</span>
+							{ins.aspect}
+						</p>
+						<h3>{ins.name}</h3>
+						<p class="rep">
+							<cite>{ins.rep.title}</cite> · {ins.rep.by}{ins.rep.year ? `, ${ins.rep.year}` : ''}
+						</p>
+						<p class="line">{ins.line}</p>
+						{#if ins.also}<p class="also">Also {ins.also}</p>{/if}
+						{#if works.length}
+							<button type="button" class="see" onclick={() => only('inspo', ins.name)}>
+								<span class="strip" aria-hidden="true">
+									{#each works.slice(0, 4) as w (w.id)}
+										<img src={w.src} alt="" loading="lazy" style:object-position={w.focus} />
+									{/each}
+								</span>
+								{works.length} {works.length === 1 ? 'picture' : 'pictures'}
+								<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+							</button>
+						{/if}
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{/each}
+
+	<article class="column cat">
+		<h3 class="cat-h">
+			<span class="material-symbols-outlined" aria-hidden="true">person</span>
+			People
+			<span class="ko" lang="ko">사람들</span>
+		</h3>
+		<p class="cat-note">The people who made those works, and the one thing of theirs this story uses now.</p>
+	</article>
+	<ul class="people">
+		{#each CATEGORIES as cat (cat.id)}
+			{#each PEOPLE.filter((x) => x.cat === cat.id) as m (m.id)}
+				<li class="maker">
+					<span class="face" class:noimg={!m.img}>
+						{#if m.img}
+							<img src={m.img} alt={m.name} loading="lazy" referrerpolicy="no-referrer" />
+						{:else}
+							<span class="material-symbols-outlined" aria-hidden="true">{cat.icon}</span>
+						{/if}
+					</span>
+					<div>
+						<p class="who">
+							<span class="flag" aria-hidden="true">{m.flag}</span>
+							{m.name}{#if m.ko}<span class="ko" lang="ko">{m.ko}</span>{/if}
+						</p>
+						<p class="known"><span class="material-symbols-outlined" aria-hidden="true">{cat.icon}</span>{m.known}</p>
+						<p class="takes">{m.takes}</p>
+					</div>
+				</li>
+			{/each}
 		{/each}
 	</ul>
 
-	<article class="column">
-		<h2 class="part">The Asterix model</h2>
-		<section class="asterix">
-			<p>
-				Asterix is one of our models, and the clearest for the comedy. A few winged-helmet barbarians hold out
-				against a universal empire, and the laughs come from nations, their manners and their gods. Swap Gaul
-				for the Samhan and Rome for China and most of it carries straight over. Rows marked
+	<section class="parallels" aria-labelledby="parallels-h">
+		<header class="column">
+			<h2 class="part" id="parallels-h">Parallels <span class="ko" lang="ko">평행</span></h2>
+			<p class="lede small">
+				Our story first. Each row starts with the Korean history or myth it belongs to; the parallel beside it lends a
+				shape, a comic type or a pose. It supplements the record and the old myths, and never replaces them. Rows marked
 				<span class="chip story">{STATUS.story}</span> already have a place in the script;
-				<span class="chip aim">{STATUS.aim}</span> marks ones still to write in.
+				<span class="chip aim">{STATUS.aim}</span> marks ones still to write in or paint.
 			</p>
+		</header>
 
-			<h3>The world</h3>
-			<div class="pairs">
-				{#each ASTERIX_WORLD as p (p.theirs)}
-					<div class="pair">
-						<p class="theirs">{p.theirs}</p>
-						<p class="arrow" aria-hidden="true">→</p>
-						<div class="ours">
-							<p><strong>{p.ours}</strong> <span class="chip {p.status}">{STATUS[p.status]}</span></p>
-							<p class="note">{p.note}</p>
-						</div>
-					</div>
+		<div class="tools">
+			<label class="search">
+				<span class="material-symbols-outlined" aria-hidden="true">search</span>
+				<input type="search" placeholder="Search both sides…" bind:value={pquery} aria-label="Search the parallels" />
+			</label>
+			<label class="sort">
+				<span class="material-symbols-outlined" aria-hidden="true">sort</span>
+				<select bind:value={psort} aria-label="Sort the parallels">
+					{#each PSORTS as s (s.id)}
+						<option value={s.id}>{s.label}</option>
+					{/each}
+				</select>
+			</label>
+		</div>
+
+		<div class="filters">
+			<div class="chip-row">
+				<span class="chip-label">Kind</span>
+				<button type="button" class:on={!ppicked.kind} onclick={() => ppick('kind', undefined)}>All</button>
+				{#each PARALLEL_KINDS as k (k.id)}
+					{@const n = pcount('kind', k.id)}
+					<button type="button" class:on={ppicked.kind === k.id} aria-pressed={ppicked.kind === k.id} title={k.note} disabled={!n} onclick={() => ppick('kind', k.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{k.icon}</span>{k.id}<span class="c">{n}</span>
+					</button>
 				{/each}
 			</div>
-
-			<h3>Druids, potion and the old gods</h3>
-			<div class="pairs">
-				{#each ASTERIX_MYSTIC as p (p.theirs)}
-					<div class="pair">
-						<p class="theirs">{p.theirs}</p>
-						<p class="arrow" aria-hidden="true">→</p>
-						<div class="ours">
-							<p><strong>{p.ours}</strong> <span class="chip {p.status}">{STATUS[p.status]}</span></p>
-							<p class="note">{p.note}</p>
-						</div>
-					</div>
+			<div class="chip-row">
+				<span class="chip-label">Category</span>
+				<button type="button" class:on={!ppicked.cat} onclick={() => ppick('cat', undefined)}>All</button>
+				{#each CATEGORIES as c (c.id)}
+					{@const n = pcount('cat', c.id)}
+					<button type="button" class:on={ppicked.cat === c.id} aria-pressed={ppicked.cat === c.id} disabled={!n} onclick={() => ppick('cat', c.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{c.icon}</span>{c.label}<span class="c">{n}</span>
+					</button>
 				{/each}
 			</div>
-
-			<h3>The comedy</h3>
-			<ul class="comedy">
-				{#each ASTERIX_COMEDY as line, i (i)}
-					<li>{line}</li>
+			<div class="chip-row">
+				<span class="chip-label">Status</span>
+				<button type="button" class:on={!ppicked.status} onclick={() => ppick('status', undefined)}>All</button>
+				{#each ['story', 'aim'] as const as st (st)}
+					{@const n = pcount('status', st)}
+					<button type="button" class:on={ppicked.status === st} aria-pressed={ppicked.status === st} disabled={!n} onclick={() => ppick('status', st)}>
+						{STATUS[st]}<span class="c">{n}</span>
+					</button>
 				{/each}
-			</ul>
-			<p class="more">
-				<button type="button" class="link" onclick={() => only('inspo', asterix.name)}>
-					See the pictures that go with it ({worksFor('asterix').length})
-				</button>
-			</p>
-		</section>
-	</article>
+			</div>
+		</div>
 
+		<p class="status" aria-live="polite"><span>{pshown.length} of {PARALLELS.length}</span></p>
 
+		<ul class="plist">
+			{#each pshown as p (p.id)}
+				{@const theirs = theirImg(p)}
+				{@const mine = ourImg(p)}
+				{@const art = p.art ? artById.get(p.art) : undefined}
+				<li class="prow">
+					<div class="ours">
+						{#if mine}<img class="thumb" src={mine} alt="" loading="lazy" referrerpolicy="no-referrer" />{/if}
+						<div>
+							<p class="tags">
+								<span class="material-symbols-outlined" aria-hidden="true">{kindIcon(p.kind)}</span>{p.kind}
+								<span class="chip {p.status}">{STATUS[p.status]}</span>
+							</p>
+							<p class="ours-t">{p.ours}</p>
+							{#if p.oursNote}<p class="note">{p.oursNote}</p>{/if}
+						</div>
+					</div>
+					<button type="button" class="theirs" disabled={!art} onclick={() => art && show(art)}>
+						<span class="arrow" aria-hidden="true">≈</span>
+						{#if theirs}
+							<img class="thumb" src={theirs} alt="" loading="lazy" referrerpolicy="no-referrer" />
+						{:else}
+							<span class="thumb blank material-symbols-outlined" aria-hidden="true">{catOf(p)?.icon ?? 'category'}</span>
+						{/if}
+						<span class="t">
+							<span class="theirs-t">{p.theirs}</span>
+							<span class="src">{p.source}</span>
+						</span>
+					</button>
+				</li>
+			{/each}
+		</ul>
+	</section>
 
 	<section class="gallery" bind:this={gallery} aria-labelledby="gallery-h">
 		<header class="gallery-head">
@@ -355,6 +524,16 @@
 		</div>
 
 		<div class="filters">
+			<div class="chip-row">
+				<span class="chip-label">Category</span>
+				<button type="button" class:on={!picked.cat} onclick={() => pick('cat', undefined)}>All</button>
+				{#each catRow as c (c.id)}
+					<button type="button" class:on={picked.cat === c.label} aria-pressed={picked.cat === c.label} disabled={!c.n} onclick={() => pick('cat', c.label)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{c.icon}</span>{c.label}<span class="c">{c.n}</span>
+					</button>
+				{/each}
+			</div>
+
 			<div class="chip-row">
 				<span class="chip-label">Region</span>
 				<button type="button" class:on={!picked.region} onclick={() => pick('region', undefined)}>All</button>
@@ -658,58 +837,224 @@
 		}
 	}
 
-	/* ------------------------------------------------ asterix */
+	/* ------------------------------------------------ parallels */
 
-	.asterix {
-		h3 {
-			margin-top: 2rem;
+	.parallels {
+		max-width: 76rem;
+		margin-inline: auto;
+
+		.tools,
+		.filters,
+		.status {
+			margin-inline: 0;
 		}
 	}
 
-	.pairs {
+	.plist {
+		list-style: none;
+		margin: 0.8rem 0 0;
+		padding: 0;
 		display: grid;
-		border-top: 1px solid var(--hairline);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+		gap: 0.7rem;
 	}
 
-	.pair {
+	.prow {
 		display: grid;
-		grid-template-columns: minmax(7rem, 0.8fr) 1.2rem 2fr;
-		gap: 0.6rem;
-		padding: 0.8rem 0;
-		border-bottom: 1px solid var(--hairline);
+		grid-template-columns: 1.4fr 1fr;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-panel, 14px);
+		background: var(--panel);
+		overflow: hidden;
+
+		@media (max-width: 34rem) {
+			grid-template-columns: 1fr;
+		}
 
 		p {
 			margin: 0;
 		}
 
-		.theirs {
-			font-family: var(--serif);
-			font-style: italic;
-			color: var(--fg-dim);
+		.thumb {
+			flex: none;
+			width: 4.2rem;
+			height: 4.2rem;
+			border-radius: 10px;
+			object-fit: cover;
+			object-position: 50% 25%;
+			background: #0b0b0c;
 		}
 
-		.arrow {
+		.ours {
+			display: flex;
+			gap: 0.7rem;
+			padding: 0.8rem 0.9rem;
+		}
+
+		.tags {
+			display: flex;
+			align-items: center;
+			gap: 0.3rem;
+			font-family: var(--ui);
+			font-size: 0.7rem;
 			color: var(--fg-faint);
+
+			.material-symbols-outlined {
+				font-size: 0.95rem;
+			}
 		}
 
-		.ours strong {
+		.ours-t {
+			margin-top: 0.2rem;
+			font-family: var(--serif);
+			font-size: 1.05rem;
+			line-height: 1.3;
 			color: var(--fg-strong);
-			font-weight: 600;
 		}
 
 		.note {
-			margin-top: 0.2rem;
-			font-size: 0.92rem;
+			margin-top: 0.25rem;
+			font-size: 0.85rem;
+			line-height: 1.45;
 			color: var(--fg-dim);
 		}
 
-		@media (max-width: 34rem) {
-			grid-template-columns: 1fr;
-			gap: 0.15rem;
+		.theirs {
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			padding: 0.8rem 0.9rem;
+			border: 0;
+			border-left: 1px solid var(--hairline);
+			background: color-mix(in srgb, var(--fg-faint) 6%, transparent);
+			text-align: left;
+			font: inherit;
+			color: inherit;
+			cursor: pointer;
 
-			.arrow {
-				display: none;
+			&:disabled {
+				cursor: default;
 			}
+
+			&:not(:disabled):hover .theirs-t {
+				text-decoration: underline;
+			}
+
+			@media (max-width: 34rem) {
+				border-left: 0;
+				border-top: 1px solid var(--hairline);
+			}
+		}
+
+		.arrow {
+			font-size: 1.2rem;
+			color: var(--fg-faint);
+		}
+
+		.blank {
+			display: grid;
+			place-items: center;
+			font-size: 1.8rem;
+			color: var(--fg-faint);
+		}
+
+		.t {
+			display: flex;
+			flex-direction: column;
+			gap: 0.15rem;
+		}
+
+		.theirs-t {
+			font-family: var(--serif);
+			font-style: italic;
+			font-size: 0.95rem;
+			color: var(--fg-dim);
+		}
+
+		.src {
+			font-family: var(--ui);
+			font-size: 0.72rem;
+			color: var(--fg-faint);
+		}
+	}
+
+	/* ------------------------------------------------ people */
+
+	.people {
+		list-style: none;
+		max-width: 76rem;
+		margin: 1rem auto 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+		gap: 0.6rem;
+	}
+
+	.maker {
+		display: flex;
+		gap: 0.7rem;
+		padding: 0.7rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-panel, 14px);
+		background: var(--panel);
+
+		p {
+			margin: 0;
+		}
+
+		.face {
+			flex: none;
+			width: 3.4rem;
+			height: 3.4rem;
+			border-radius: 50%;
+			overflow: hidden;
+			background: #0b0b0c;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: 50% 20%;
+			}
+
+			&.noimg {
+				display: grid;
+				place-items: center;
+				color: var(--fg-faint);
+			}
+		}
+
+		.who {
+			font-family: var(--ui);
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: var(--fg-strong);
+
+			.flag {
+				margin-right: 0.25rem;
+			}
+		}
+
+		.known {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+			margin-top: 0.1rem;
+			font-size: 0.74rem;
+			font-style: italic;
+			color: var(--fg-faint);
+
+			.material-symbols-outlined {
+				font-size: 0.85rem;
+				font-style: normal;
+			}
+		}
+
+		.takes {
+			margin-top: 0.3rem;
+			font-size: 0.8rem;
+			line-height: 1.45;
+			color: var(--fg-dim);
 		}
 	}
 
@@ -732,16 +1077,6 @@
 
 		&.aim {
 			border: 1px dashed var(--fg-faint);
-			color: var(--fg-dim);
-		}
-	}
-
-	.comedy {
-		padding-left: 1.2rem;
-
-		li {
-			margin: 0.5rem 0;
-			line-height: 1.6;
 			color: var(--fg-dim);
 		}
 	}
@@ -856,9 +1191,94 @@
 			color: var(--fg-faint);
 		}
 
-		&.late {
-			border-style: dashed;
+		figure {
+			position: relative;
+
+			&.noimg {
+				display: grid;
+				place-items: center;
+				background: var(--panel-raised, #15151a);
+
+				> .material-symbols-outlined {
+					font-size: 4.5rem;
+					color: var(--fg-faint);
+				}
+			}
+
+			.flags {
+				position: absolute;
+				left: 0.5rem;
+				bottom: 0.5rem;
+				padding: 0.15rem 0.45rem;
+				border-radius: 999px;
+				background: rgb(0 0 0 / 0.62);
+				font-size: 0.95rem;
+				letter-spacing: 0.15em;
+				backdrop-filter: blur(6px);
+			}
 		}
+
+		.kicker {
+			display: flex;
+			align-items: center;
+			gap: 0.35rem;
+
+			.material-symbols-outlined {
+				font-size: 1rem;
+			}
+		}
+	}
+
+	.interests {
+		list-style: none;
+		margin: 1rem 0 1.4rem;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+
+		li {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			padding: 0.4rem 0.8rem;
+			border: 1px solid var(--hairline);
+			border-radius: 999px;
+			background: var(--panel);
+			font-family: var(--ui);
+			font-size: 0.85rem;
+			color: var(--fg-strong);
+
+			.material-symbols-outlined {
+				font-size: 1.1rem;
+				color: var(--fg-dim);
+			}
+		}
+	}
+
+	.cat {
+		margin-top: 2.6rem;
+	}
+
+	.cat-h {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 1.4rem;
+		font-weight: 500;
+
+		.material-symbols-outlined {
+			font-size: 1.5rem;
+			color: var(--fg-dim);
+		}
+	}
+
+	.cat-note {
+		margin: 0.2rem 0 0;
+		font-size: 0.9rem;
+		color: var(--fg-faint);
 	}
 
 	.see {

@@ -47,115 +47,7 @@ export const INTENTIONS: Intention[] = [
 	}
 ];
 
-/* ------------------------------------------------------------------ Asterix */
-
 export type Status = 'story' | 'aim';
-export type Pair = { theirs: string; ours: string; note: string; status: Status };
-
-/** Asterix's world, and where it lands in ours. Gaul is the Samhan; Rome is China. */
-export const ASTERIX_WORLD: Pair[] = [
-	{
-		theirs: 'Gaul',
-		ours: 'The Samhan',
-		note: 'Small, quarrelsome kingdoms on the edge of a universal empire, proud of their own gods and manners.',
-		status: 'story'
-	},
-	{
-		theirs: 'Rome',
-		ours: 'China: Sui and Tang',
-		note: 'The empire that believes it already owns the world and keeps sending more men to prove it.',
-		status: 'story'
-	},
-	{
-		theirs: 'Julius Caesar',
-		ours: 'Emperor Taizong of Tang (and Emperor Yang of Sui before him)',
-		note: 'Brilliant, vain, and stopped by people he thought were provincials.',
-		status: 'story'
-	},
-	{
-		theirs: 'The one village that still holds out',
-		ours: 'Ansi fortress, 645',
-		note: 'Taizong brings the empire to one Goguryeo fortress, sits outside it for months, and goes home.',
-		status: 'story'
-	},
-	{
-		theirs: 'The legion camps around the village',
-		ours: 'Sui’s million at the Salsu (612); Tang garrisons after 668',
-		note: 'The empire’s machinery, large, drilled and a little absurd up close.',
-		status: 'story'
-	},
-	{
-		theirs: 'Britain, the cousins across the water',
-		ours: 'Japan: the Wa',
-		note: 'Baekje’s friends over the sea, with their own odd customs; their fleet burns at the Baekgang in 663.',
-		status: 'story'
-	},
-	{
-		theirs: 'Goths and other northern tribes',
-		ours: 'The Mohe, Khitan and Turks',
-		note: 'The peoples beyond the frontier whom both empire and kingdoms try to hire, fear and look down on.',
-		status: 'aim'
-	},
-	{
-		theirs: 'The winged helmet',
-		ours: 'The jougwan, the feathered cap',
-		note: 'A silhouette you know at a glance. Goguryeo men wear bird feathers on their caps.',
-		status: 'story'
-	},
-	{
-		theirs: 'Menhirs',
-		ours: 'Dolmens',
-		note: 'The peninsula is thick with them; Gochang, Hwasun and Ganghwa are World Heritage sites.',
-		status: 'aim'
-	},
-	{
-		theirs: 'The wild-boar feast',
-		ours: 'Goguryeo’s spring hunt and its feast',
-		note: 'The hunt on the hill in the third month, where a nobody like Ondal could win the king’s eye.',
-		status: 'aim'
-	}
-];
-
-/** The mystic side of Asterix: druid, potion, gods, and what the sky might do. */
-export const ASTERIX_MYSTIC: Pair[] = [
-	{
-		theirs: 'Getafix the druid',
-		ours: 'The mudang',
-		note: 'The shaman who knows the rites, reads the omens and is the only one the chief half-fears. The mudang are “Bari’s daughters in the trade.”',
-		status: 'story'
-	},
-	{
-		theirs: 'The magic potion',
-		ours: 'The flowers of the Western Flower Field',
-		note: 'Hallakgungi’s field grows flowers that revive, ruin and set men fighting: “resurrection and ruin grow in the same row.” A brewed, comic, repeatable gift that could change a battle.',
-		status: 'story'
-	},
-	{
-		theirs: '“By Toutatis!”',
-		ours: 'Each kingdom swears by its own gods',
-		note: 'Oaths and curses by Haemosu, by Samsin Halmang, by the mountain: a running mark of who is speaking and where they come from.',
-		status: 'aim'
-	},
-	{
-		theirs: 'Fear that the sky will fall on their heads',
-		ours: 'The extra suns',
-		note: 'In our myth the sky really did nearly fall: Heaven–Earth King’s twins had to shoot down the extra noon so the world could live.',
-		status: 'story'
-	},
-	{
-		theirs: 'Traditional religion against the empire’s',
-		ours: 'Musok beside Buddhism and the empire’s Confucian order',
-		note: 'Musok is never a leftover. It is a living faith all through the wars, and the empire’s ways do not replace it.',
-		status: 'story'
-	}
-];
-
-export const ASTERIX_COMEDY: string[] = [
-	'Nation-based comedy: every kingdom has its manners, and the jokes come from how they see each other. Goguryeo blunt and proud, Baekje elegant and ironic, Silla ranked by bone and paperwork, Tang grand and certain, the Wa polite and baffling.',
-	'The empire is the straight man. Its officials, generals and emperors take themselves seriously; the joke is that the small people keep winning.',
-	'Puns and names: Goscinny’s names were jokes; ours can play the same way in Korean and English where it fits, without cheapening the real people.',
-	'The humour sits next to real stakes. Asterix is funny and the Romans still burn villages; Hwangsan is still Hwangsan.'
-];
 
 /* ------------------------------------------------------------------ gallery */
 
@@ -280,153 +172,281 @@ const C = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 /* ------------------------------------------------------------------ inspirations */
 
 /**
- * One card per inspiration, each led by a single representative work and its picture, the
- * way Metamorphoses stands for Greco-Roman myth. `late` cards sit at the end of the list.
+ * The author's own interests, and the five shelves the inspirations sit on. The page opens
+ * with these, so a reader knows whose taste they are looking at.
+ */
+export const INTERESTS = {
+	lede: 'I am interested in art, literature, cultures and mythos, and in the ways human beings organize themselves: into families, kingdoms, churches, nations and crews. King for All is where those four loves meet the fifth.',
+	items: [
+		{ icon: 'palette', label: 'Art', ko: '미술' },
+		{ icon: 'menu_book', label: 'Literature', ko: '문학' },
+		{ icon: 'public', label: 'Cultures', ko: '문화' },
+		{ icon: 'bolt', label: 'Mythos', ko: '신화' },
+		{ icon: 'diversity_3', label: 'How people organize themselves', ko: '사람들이 모이는 방식' }
+	]
+};
+
+export type CategoryId = 'literature' | 'mythos' | 'comics' | 'art' | 'special';
+
+export const CATEGORIES: { id: CategoryId; label: string; ko: string; icon: string; note: string }[] = [
+	{ id: 'literature', label: 'Literature', ko: '문학', icon: 'menu_book', note: 'Novels and the worlds built in them' },
+	{ id: 'mythos', label: 'Mythos', ko: '신화', icon: 'bolt', note: 'Epics, heroes, gods and the classics of a civilisation' },
+	{ id: 'comics', label: 'Comics', ko: '만화', icon: 'chat_bubble', note: 'Four countries, four ways of drawing a story' },
+	{ id: 'art', label: 'Art', ko: '미술', icon: 'palette', note: 'Paintings, statues, photographs and East Asian art' },
+	{ id: 'special', label: 'Special interests', ko: '특별한 관심', icon: 'auto_awesome', note: 'Two subjects the author keeps going back to' }
+];
+
+/**
+ * One card per inspiration, each led by a single representative work. `rep.img` is left out
+ * where we have no picture we may show. `id` is what the gallery's works are tagged with.
+ * `flags` are the nations the family comes from; ancient states get a column.
  */
 export type Inspiration = {
 	id: string;
+	cat: CategoryId;
 	name: string;
 	/** What it stands for in a few words. */
 	aspect: string;
-	rep: { title: string; by: string; year: string; img: string };
+	icon: string;
+	flags: string[];
+	rep: { title: string; by: string; year: string; img?: string };
 	/** Other works it stands for. */
 	also?: string;
 	/** One sentence: what we take, and where it shows. */
 	line: string;
-	late?: boolean;
 };
 
 const A = (f: string) => `/inspo/aspects/${f}`;
 
+const ENG = '🏴󠁧󠁢󠁥󠁮󠁧󠁿';
+
 export const INSPIRATIONS: Inspiration[] = [
+	/* ------------------------------------------------------------ literature */
 	{
-		id: 'greco-roman',
-		name: 'Greco-Roman myth',
-		aspect: 'Gods as art, told through the ages',
-		rep: { title: 'Metamorphoses', by: 'Ovid', year: 'AD 8', img: A('metamorphoses-1497.jpg') },
-		also: 'Hesiod’s Theogony, the Homeric Hymns',
-		line: 'Gods as human, vain and beautiful as people, each known by fixed attributes, and the whole run of myth from the first gods to yesterday. Haemosu’s five-dragon chariot is our thunderbolt.'
+		id: 'monte-cristo',
+		cat: 'literature',
+		name: 'The Count of Monte Cristo',
+		aspect: 'Betrayal, patience and a long revenge',
+		icon: 'diamond',
+		flags: ['🇫🇷'],
+		rep: {
+			title: 'The Count of Monte Cristo',
+			by: 'Alexandre Dumas; the 2024 film by Delaporte and de La Patellière',
+			year: '1844',
+			img: 'https://upload.wikimedia.org/wikipedia/en/d/d0/Le_Comte_de_Monte-Cristo_2024_film_poster.jpg'
+		},
+		also: 'The 2024 French film, the author’s favourite novel and favourite adaptation',
+		line: 'A wronged man comes back rich, patient and unrecognised, and ends by learning what vengeance cannot give. The shape of Hallakgungi’s road and of every long grudge in the chronicle.'
 	},
 	{
-		id: 'epic-cycle',
-		name: 'The Epic Cycle',
-		aspect: 'Gods and mortals in parallel',
-		rep: { title: 'The Iliad', by: 'Homer', year: '8th century BC', img: A('achilles-and-ajax-playing-dice.jpg') },
-		also: 'The lost poems of the Trojan War',
-		line: 'A war on earth fought in step with a quarrel among the gods. The unification wars run beside musok events in the realms above and below.'
+		id: 'christian',
+		cat: 'literature',
+		name: 'C. S. Lewis',
+		aspect: 'Christian allegory',
+		icon: 'church',
+		flags: [ENG],
+		rep: { title: 'The Screwtape Letters', by: 'C. S. Lewis', year: '1942', img: A('the-screwtape-letters.jpg') },
+		also: 'Narnia; “myth became fact”; Till We Have Faces',
+		line: 'The old gods kept great so the ending has weight. Hannim appears rarely and late, as the King for All no god can be.'
 	},
 	{
-		id: 'germanic',
-		name: 'Germanic epic and Wagner',
-		aspect: 'Myth as a people’s spirit',
+		id: 'tolkien',
+		cat: 'literature',
+		name: 'Tolkien',
+		aspect: 'High fantasy worldbuilding',
+		icon: 'landscape',
+		flags: [ENG],
+		rep: { title: 'The Silmarillion', by: 'J. R. R. Tolkien', year: '1977', img: A('the-silmarillion.jpg') },
+		also: 'The Lord of the Rings; the letter on “a mythology for England”',
+		line: 'One author building a whole mythology for a people, with its own ages, languages and loss: the Three Realms, and the ages from Hwanung to the fall of Goguryeo.'
+	},
+	{
+		id: 'harry-potter',
+		cat: 'literature',
+		name: 'Harry Potter and Percy Jackson',
+		aspect: 'Young-adult, low fantasy',
+		icon: 'auto_fix_high',
+		flags: [ENG, '🇺🇸'],
+		rep: {
+			title: 'Harry Potter and the Philosopher’s Stone',
+			by: 'J. K. Rowling',
+			year: '1997',
+			img: A('harry-potter-and-the-philosophers-stone.jpg')
+		},
+		also: 'Percy Jackson and the Olympians, where the old gods turn up at summer camp',
+		line: 'A hidden world beside the real one, and houses readers sort themselves into. Readers choosing Silla, Goguryeo or Baekje the way they choose a house, and old gods who are suddenly someone’s relatives.'
+	},
+
+	/* ------------------------------------------------------------ mythos */
+	{
+		id: 'national-epic',
+		cat: 'mythos',
+		name: 'National epics',
+		aspect: 'A people’s whole story',
+		icon: 'public',
+		flags: ['🇮🇷', '🇫🇮', '🇮🇳', '🏛️'],
+		rep: { title: 'The Slav Epic', by: 'Alphonse Mucha', year: '1910–26', img: I('the-slav-epic-the-slavs-in-their-original-homeland.jpg') },
+		also: 'The Shahnameh, the Kalevala, the Mahabharata and Ramayana, the Aeneid; Gallen-Kallela’s Kalevala',
+		line: 'A people’s founding, wars and gods gathered into one long song, so a nation can say who it is. The model for what our stills can be when laid end to end.'
+	},
+	{
+		id: 'folk-heroes',
+		cat: 'mythos',
+		name: 'Folk heroes',
+		aspect: 'The one man a people remembers',
+		icon: 'swords',
+		flags: ['🇩🇪', '🇮🇪', ENG, '🇮🇶', '🇰🇷'],
 		rep: { title: 'Der Ring des Nibelungen', by: 'Richard Wagner', year: '1876', img: A('the-ride-of-the-valkyries.jpg') },
-		also: 'The Nibelungenlied, the Eddas; Rackham’s and Schnorr’s pictures',
+		also: 'Siegfried, Cú Chulainn, Beowulf, Gilgamesh, Hong Gildong',
 		line: 'Siegfried and the Valkyries became icons a nation could stand behind. Jumong, Yushin, Gwanchang and the jougwan should become the same.'
 	},
 	{
-		id: 'national-epic',
-		name: 'National epic painting',
-		aspect: 'A people’s whole story on canvas',
-		rep: { title: 'The Slav Epic', by: 'Alphonse Mucha', year: '1910–26', img: I('the-slav-epic-the-slavs-in-their-original-homeland.jpg') },
-		also: 'Perun and the Slavic gods; Gallen-Kallela’s Kalevala',
-		line: 'One artist painting a people from its first gods to its modern freedom. The model for what our stills can be when laid end to end.'
+		id: 'greco-roman',
+		cat: 'mythos',
+		name: 'The Greco-Roman pantheon',
+		aspect: 'Gods as art, told through the ages',
+		icon: 'account_balance',
+		flags: ['🇬🇷', '🏛️'],
+		rep: { title: 'Metamorphoses', by: 'Ovid', year: 'AD 8', img: A('metamorphoses-1497.jpg') },
+		also: 'The Epic Cycle and the Iliad; Hesiod’s Theogony; the Homeric Hymns',
+		line: 'Gods as human, vain and beautiful as people, each known by fixed attributes, and a war on earth fought in step with a quarrel among them. Haemosu’s five-dragon chariot is our thunderbolt; the unification wars run beside musok events above and below.'
 	},
 	{
 		id: 'three-kingdoms',
-		name: 'Romance of the Three Kingdoms',
+		cat: 'mythos',
+		name: 'The Chinese classics',
 		aspect: 'Character drama of rival kingdoms',
+		icon: 'fort',
+		flags: ['🇨🇳'],
 		rep: { title: 'Three Kingdoms', by: 'Gao Xixi (TV series)', year: '2010', img: A('three-kingdoms-2010.jpg') },
-		also: 'Luo Guanzhong’s novel; Yoshitoshi’s prints',
-		line: 'Unforgettable rivals, schemes and loyalties across rival courts: Chunchu, Yeon Gaesomun, Yushin, Gyebek, Uija and Taizong.'
+		also: 'Romance of the Three Kingdoms, Journey to the West, Investiture of the Gods, Water Margin',
+		line: 'Unforgettable rivals, schemes and loyalties across rival courts, and gods who take sides in human wars: Chunchu, Yeon Gaesomun, Yushin, Gyebek, Uija and Taizong.'
 	},
+
+	/* ------------------------------------------------------------ comics */
 	{
 		id: 'asterix',
-		name: 'Franco-Belgian comics',
+		cat: 'comics',
+		name: 'Franco-Belgian bandes dessinées',
 		aspect: 'Comedy of nations',
+		icon: 'groups',
+		flags: ['🇫🇷', '🇧🇪'],
 		rep: { title: 'Asterix the Gaul', by: 'Goscinny and Uderzo', year: '1961', img: A('asterix-the-gaul.jpg') },
 		also: 'The Smurfs, Tintin',
 		line: 'A whole people drawn as a few lovable, quarrelsome types, holding out against a universal empire. The Samhan against Sui and Tang; more below.'
 	},
 	{
 		id: 'manga',
-		name: 'Shōnen manga',
+		cat: 'comics',
+		name: 'Japanese manga',
 		aspect: 'Rivals, training and power',
+		icon: 'bolt',
+		flags: ['🇯🇵'],
 		rep: { title: 'Dragon Ball', by: 'Akira Toriyama', year: '1984', img: A('dragon-ball.jpg') },
 		also: 'One Piece, Naruto',
 		line: 'Heroes who train, lose, transform and come back, rivals who become friends, and silhouettes readable from across a room. The hwarang as a crew, and gods with ranks of power.'
 	},
 	{
-		id: 'harry-potter',
-		name: 'Harry Potter',
-		aspect: 'A hidden world readers move into',
-		rep: { title: 'Harry Potter and the Philosopher’s Stone', by: 'J. K. Rowling', year: '1997', img: A('harry-potter-and-the-philosophers-stone.jpg') },
-		line: 'A magic world beside the real one, a school, and houses readers sort themselves into. Readers choosing Silla, Goguryeo or Baekje the way they choose a house.'
+		id: 'webtoon',
+		cat: 'comics',
+		name: 'Korean webtoons',
+		aspect: 'Our own comics, read on a phone',
+		icon: 'smartphone',
+		flags: ['🇰🇷'],
+		rep: {
+			title: 'Along with the Gods (신과함께)',
+			by: 'Ju Ho-min',
+			year: '2010',
+			img: 'https://upload.wikimedia.org/wikipedia/commons/7/77/Along_With_the_Gods_Comic%28Webtoon%29_series_logo.png'
+		},
+		also: 'Yi Mal-nyeon’s series (이말년씨리즈); Yaongyi’s True Beauty (여신강림)',
+		line: 'Korean myth and Korean humour, in Korean, for millions of readers: the afterlife’s judges and messengers made funny and moving, and the loud, self-mocking voice the chronicle’s comic scenes can borrow.'
 	},
 	{
-		id: 'body',
-		name: 'The Renaissance and the academy',
-		aspect: 'Heat, grief and the human figure',
+		id: 'comic-strips',
+		cat: 'comics',
+		name: 'American comic strips',
+		aspect: 'Three panels and a whole character',
+		icon: 'view_column',
+		flags: ['🇺🇸'],
+		rep: {
+			title: 'Calvin and Hobbes',
+			by: 'Bill Watterson',
+			year: '1985',
+			img: 'https://upload.wikimedia.org/wikipedia/en/b/b2/Calvin_and_Hobbes_Original.png'
+		},
+		also: 'Peanuts, FoxTrot',
+		line: 'A child and his tiger carrying real philosophy, and a joke that lands in three panels. How a god, a boy or a fox can be funny and fond in a few lines.'
+	},
+
+	/* ------------------------------------------------------------ art */
+	{
+		id: 'paintings',
+		cat: 'art',
+		name: 'Paintings',
+		aspect: 'Heat, grief, judgement and scale',
+		icon: 'brush',
+		flags: ['🇮🇹', ENG, '🇺🇸', '🇫🇷'],
 		rep: { title: 'The Creation of Adam', by: 'Michelangelo', year: 'c. 1512', img: I('the-creation-of-adam.jpg') },
-		also: 'Raphael, Bernini, Canova, David, Cabanel',
-		line: 'The pagan gods painted at full strength inside a Christian world, and desire and grief carried by the body alone.'
+		also: 'John Martin, Benjamin West, Jacques-Louis David, Thomas Cole',
+		line: 'The pagan gods painted at full strength inside a Christian world, desire and grief carried by the body alone, and tiny figures under enormous skies, capitals at their height and in flames: the falls of Sabi and Pyongyang, the Land of the Dead.'
 	},
 	{
-		id: 'sublime',
-		name: 'The Romantic sublime',
-		aspect: 'Epic scale: cities, skies and judgement',
-		rep: { title: 'Pandemonium', by: 'John Martin', year: '1841', img: I('pandemonium.webp') },
-		also: 'Martin’s biblical paintings; Cole’s Course of Empire; Aivazovsky’s seas',
-		line: 'Tiny figures under enormous skies, capitals at their height and in flames: the falls of Sabi and Pyongyang, the Land of the Dead.'
+		id: 'statues',
+		cat: 'art',
+		name: 'Statues',
+		aspect: 'Heroes made into icons',
+		icon: 'sports_martial_arts',
+		flags: ['🏛️', '🇮🇹', '🇷🇺'],
+		rep: { title: 'The Motherland Calls', by: 'Yevgeny Vuchetich', year: '1967', img: I('the-motherland-calls.jpg') },
+		also: 'Greco-Roman marbles, Renaissance and Baroque sculpture, modern monuments, Admiral Yi at Gwanghwamun',
+		line: 'One figure, one pose, read from far off as a whole people’s spirit: poses for our stills, and the models for our 3D heroes.'
+	},
+	{
+		id: 'photos',
+		cat: 'art',
+		name: 'Iconic photographs',
+		aspect: 'A moment that becomes a myth',
+		icon: 'photo_camera',
+		flags: ['🌍'],
+		rep: { title: 'Raising the Flag on Iwo Jima', by: 'Joe Rosenthal', year: '1945', img: I('raising-the-flag-on-iwo-jima.jpg') },
+		also: 'V-J Day in Times Square, and the other frames everyone knows',
+		line: 'One shutter click turns a battle into a symbol. How a single still can carry a whole war.'
+	},
+	{
+		id: 'east-asian',
+		cat: 'art',
+		name: 'East Asian art',
+		aspect: 'The look of the Samhan, and its neighbours',
+		icon: 'temple_buddhist',
+		flags: ['🇨🇳', '🇯🇵', '🇰🇷'],
+		rep: { title: 'Gilt-bronze Incense Burner of Baekje', by: 'Baekje', year: '6th–7th century', img: I('baekje-gilt-bronze-incense-burner.jpg') },
+		also: 'The Terracotta Army; Japanese woodblock prints (Hokusai, Yoshitoshi); Goguryeo tomb murals, Silla gold, minhwa, the Pensive Bodhisattva',
+		line: 'What the kingdoms actually wore, rode and worshipped: the jougwan, the lamellar of the gaema musa, the crowns and mountains of the immortals, and bold flat-colour silhouettes.'
+	},
+
+	/* ------------------------------------------------------------ special interests */
+	{
+		id: 'biblical',
+		cat: 'special',
+		name: 'Biblical lore',
+		aspect: 'A library, read as theology and as literature',
+		icon: 'menu_book',
+		flags: ['🇮🇱', '✝️'],
+		rep: { title: 'The Destruction of Sodom and Gomorrah', by: 'John Martin', year: '1852', img: I('the-destruction-of-sodom-and-gomorrah.jpg') },
+		also: 'The Pieta, the Transfiguration, The Triumph of Christianity over Paganism',
+		line: 'Read as history that is also a cycle: a people, a covenant, a long wandering and a promised king. The shape Hannim’s late arrival answers.'
 	},
 	{
 		id: 'american',
-		name: 'America’s founding myths',
+		cat: 'special',
+		name: 'Americana',
 		aspect: 'A young nation’s demigods',
+		icon: 'star',
+		flags: ['🇺🇸'],
 		rep: { title: 'Washington Crossing the Delaware', by: 'Emanuel Leutze', year: '1851', img: I('washington-crossing-the-delaware.jpg') },
-		also: 'Franklin, Rushmore, Iwo Jima, and the founders of Silicon Valley',
-		line: 'A nation turning its founders, soldiers and inventors into myth within a lifetime. Our founders, Jumong, Hyeokgeose and Onjo, should read as larger than life.'
-	},
-	{
-		id: 'monuments',
-		name: 'Monuments and heroic statues',
-		aspect: 'Heroes made into national icons',
-		rep: { title: 'The Motherland Calls', by: 'Yevgeny Vuchetich', year: '1967', img: I('the-motherland-calls.jpg') },
-		also: 'Leonidas, the Statue of Freedom, Admiral Yi at Gwanghwamun',
-		line: 'One figure, one pose, read from far off as a whole people’s spirit: poses for our stills.'
-	},
-	{
-		id: 'ukiyo-e',
-		name: 'Ukiyo-e',
-		aspect: 'East Asian heroes in print',
-		rep: { title: 'Under the Wave off Kanagawa', by: 'Katsushika Hokusai', year: 'c. 1831', img: I('under-the-wave-off-kanagawa.jpg') },
-		also: 'Yoshitoshi, Meiji war triptychs',
-		line: 'Bold silhouettes, flat colour, the poise before a battle, and Japan as the neighbour across the water.'
-	},
-	{
-		id: 'korean',
-		name: 'Korea’s own art',
-		aspect: 'The look of the Samhan, from the source',
-		rep: { title: 'Gilt-bronze Incense Burner of Baekje', by: 'Baekje', year: '6th–7th century', img: I('baekje-gilt-bronze-incense-burner.jpg') },
-		also: 'Goguryeo tomb murals, Silla gold, the Pensive Bodhisattva, minhwa',
-		line: 'What the kingdoms actually wore, rode and worshipped: the jougwan, the lamellar of the gaema musa, the crowns and mountains of the immortals.'
-	},
-	{
-		id: 'tolkien',
-		name: 'Tolkien',
-		aspect: 'A mythology for a nation',
-		rep: { title: 'The Silmarillion', by: 'J. R. R. Tolkien', year: '1977', img: A('the-silmarillion.jpg') },
-		also: 'The Lord of the Rings; the letter on “a mythology for England”',
-		line: 'One author building a whole mythology for a people, with its own ages and loss: the Three Realms, the ages from Hwanung to the fall of Goguryeo.',
-		late: true
-	},
-	{
-		id: 'christian',
-		name: 'C. S. Lewis and the Christian frame',
-		aspect: 'Fulfilment, not correction',
-		rep: { title: 'The Screwtape Letters', by: 'C. S. Lewis', year: '1942', img: A('the-screwtape-letters.jpg') },
-		also: '“Myth became fact”; Till We Have Faces; Tolkien’s eucatastrophe',
-		line: 'The old gods kept great so the ending has weight. Hannim appears rarely and late, as the King for All no god can be.',
-		late: true
+		also: 'Franklin, Rushmore, Iwo Jima, the founders of Silicon Valley',
+		line: 'A young nation’s myth, and an odd fusion: Greco-Roman form, Anglo-American liberalism, Puritan biblical morality, a cosmopolitan liberal empire, and Silicon Valley, high tech and AI. Our founders, Jumong, Hyeokgeose and Onjo, should read as larger than life.'
 	}
 ];
 
@@ -457,7 +477,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Gods at war', 'Sun & sky'],
 		use: ['Story parallel'],
-		inspo: ['greco-roman', 'epic-cycle'],
+		inspo: ['greco-roman'],
 		about: 'The Olympians throw the giants down from a crowded sky.',
 		echo: { text: 'The realms above as a crowded ceiling, the way they should look when the gods take sides in the unification wars.', kind: 'aim' }
 	},
@@ -504,7 +524,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Heroic death'],
 		use: ['Pose & visual'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'The Titan twists in his chains as the eagle lands on him: the sculptor’s reception piece for the Academy.'
 	},
 	{
@@ -524,7 +544,7 @@ export const ART: Art[] = [
 		medium: 'Digital rendering',
 		themes: ['Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['monuments'],
+		inspo: ['statues'],
 		about: 'A proposed bronze Titan with a torch, taller than the Statue of Liberty, standing over the bay.'
 	},
 	{
@@ -544,7 +564,7 @@ export const ART: Art[] = [
 		medium: 'Gilded bronze',
 		themes: ['Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['monuments'],
+		inspo: ['statues'],
 		about: 'A gilded Prometheus raising the fire, with the crew who set it up standing at his feet for scale. Where and by whom is not confirmed.'
 	},
 	{
@@ -585,9 +605,10 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Heroic death'],
 		use: ['Pose & visual', 'Homage still'],
-		inspo: ['greco-roman', 'body', 'epic-cycle'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'The Trojan priest and his sons crushed by serpents the gods sent; the sculpture the Renaissance learned anguish from.',
-		echo: { text: 'How a mortal looks when a god’s anger lands on him: the register for those our gods break.', kind: 'aim' }
+		echo: { text: 'How a mortal looks when a god’s anger lands on him: the register for those our gods break.', kind: 'aim' },
+		homage: 'Sumyung Jangja writhing as the Iron Headband of Chunji tightens.'
 	},
 	{
 		id: 'winged-victory',
@@ -629,7 +650,7 @@ export const ART: Art[] = [
 		medium: 'Marble (cast)',
 		themes: ['Heroic death'],
 		use: ['Homage still', 'Pose & visual'],
-		inspo: ['greco-roman', 'body', 'epic-cycle'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'Achilles sinks back, pulling Paris’s arrow from his heel.',
 		homage: 'A god wounded by an arrow: Haemosu’s younger brother with the golden arrow in him, the moment before he falls.'
 	},
@@ -651,7 +672,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Love & desire'],
 		use: ['Pose & visual'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'Hadrian’s beloved, deified after he drowned, shown as Dionysus with ivy and a thyrsus.'
 	},
 	{
@@ -671,7 +692,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Love & desire'],
 		use: ['Pose & visual'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'Antinous with a wreath of ivy: the most copied beautiful face of the Roman world.'
 	},
 	{
@@ -772,10 +793,11 @@ export const ART: Art[] = [
 		era: 'Modern',
 		medium: 'Bronze',
 		themes: ['Warriors', 'Monuments', 'Heroic death'],
-		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['monuments', 'greco-roman'],
+		use: ['Story parallel', 'Pose & visual', 'Homage still'],
+		inspo: ['statues', 'greco-roman'],
 		about: 'The Spartan king at the pass, under the words “Molon labe”: come and take them.',
-		echo: { text: 'Gyebek’s five thousand at Hwangsan, the few who stand at the pass knowing how it ends.', kind: 'story' }
+		echo: { text: 'Gyebek’s five thousand at Hwangsan, the few who stand at the pass knowing how it ends.', kind: 'story' },
+		homage: 'Gyebek at Hwangsan, shield up, his five thousand behind him.'
 	},
 	{
 		id: 'sarcophagus-spouses',
@@ -814,7 +836,7 @@ export const ART: Art[] = [
 		medium: 'Fresco',
 		themes: ['Rulers'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['greco-roman', 'christian'],
+		inspo: ['greco-roman', 'biblical'],
 		about: 'The pagan philosophers gathered under a Christian pope’s roof, each known by face and gesture.',
 		echo: { text: 'The Renaissance model: the pagan world painted with honour inside a Christian frame, and a whole cast readable at a glance.', kind: 'aim' }
 	},
@@ -836,7 +858,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Love & desire'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body', 'greco-roman'],
+		inspo: ['paintings', 'greco-roman'],
 		about: 'Cupid bends to wake Psyche from a deathly sleep.',
 		echo: { text: 'When Yuhwa dies, Haemosu does not send the dark. He comes himself, and she takes the night as moon.', kind: 'story' },
 		homage: 'Haemosu bending over Yuhwa at her death, in Canova’s embrace.'
@@ -926,7 +948,8 @@ export const ART: Art[] = [
 		use: ['Story parallel', 'Homage still'],
 		inspo: ['greco-roman', 'asterix'],
 		about: 'A naked Gaul with his torc and broken horn bleeds out on his shield: the empire’s enemy, made noble by the empire’s own sculptors.',
-		echo: { text: 'Gwanchang, sixteen, who takes an armoured horse and one spear and charges the Baekje line alone at Hwangsan.', kind: 'story' }
+		echo: { text: 'Gwanchang, sixteen, who takes an armoured horse and one spear and charges the Baekje line alone at Hwangsan.', kind: 'story' },
+		homage: 'Haewonmek, the sun god, struck by the golden arrow and going down.'
 	},
 	{
 		id: 'cuchulain',
@@ -944,10 +967,11 @@ export const ART: Art[] = [
 		era: 'Golden Age of Illustration',
 		medium: 'Illustration',
 		themes: ['Warriors', 'Gods at war'],
-		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['asterix', 'germanic'],
+		use: ['Story parallel', 'Pose & visual', 'Homage still'],
+		inspo: ['asterix', 'folk-heroes'],
 		about: 'The Hound of Ulster in his battle-frenzy, driving his chariot through the host with the raven of the war goddess overhead.',
-		echo: { text: 'A national hero drawn at full fury, with the gods in the sky above him: how the gaema musa should charge.', kind: 'aim' }
+		echo: { text: 'A national hero drawn at full fury, with the gods in the sky above him: how the gaema musa should charge.', kind: 'aim' },
+		homage: 'Sadaham in battle at full fury, the sky crowded above him.'
 	},
 
 	/* ---------------------------------------------- Germanic */
@@ -967,7 +991,7 @@ export const ART: Art[] = [
 		medium: 'Stage design',
 		themes: ['River maidens'],
 		use: ['Story parallel'],
-		inspo: ['germanic'],
+		inspo: ['folk-heroes'],
 		about: 'Alberich on the rock above the Rhine daughters, who swim around the gold.',
 		echo: { text: 'Habek, god of the river, and his three daughters in the Amnok shallows, where Haemosu finds Yuhwa.', kind: 'story' }
 	},
@@ -989,7 +1013,7 @@ export const ART: Art[] = [
 		medium: 'Illustration',
 		themes: ['River maidens', 'Love & desire'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['germanic'],
+		inspo: ['folk-heroes'],
 		about: 'The Rhine daughters rise from the water to plead with Siegfried for the ring.',
 		echo: { text: 'Habek’s daughters in the river, and the sun-god who stops his chariot for one of them.', kind: 'story' }
 	},
@@ -1008,10 +1032,11 @@ export const ART: Art[] = [
 		era: 'Nazarene',
 		medium: 'Fresco',
 		themes: ['Heroic death'],
-		use: ['Story parallel'],
-		inspo: ['germanic'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['folk-heroes'],
 		about: 'Hagen spears Siegfried in the back as he drinks at the spring.',
-		echo: { text: 'A hero made a nation’s icon. Our Jumong, Yushin and Gwanchang should become what Siegfried became for Germany.', kind: 'aim' }
+		echo: { text: 'A hero made a nation’s icon. Our Jumong, Yushin and Gwanchang should become what Siegfried became for Germany.', kind: 'aim' },
+		homage: 'Gwanchang’s body carried back to the Silla lines at Hwangsan.'
 	},
 	{
 		id: 'thor-giants',
@@ -1030,10 +1055,11 @@ export const ART: Art[] = [
 		era: 'Romanticism',
 		medium: 'Oil',
 		themes: ['Gods at war'],
-		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['germanic'],
+		use: ['Story parallel', 'Pose & visual', 'Homage still'],
+		inspo: ['folk-heroes'],
 		about: 'Thor drives his goat chariot through the giants with the hammer raised.',
-		echo: { text: 'Giants in our myth are makers as well as enemies: Seolmundae, so vast the sea reaches her knee, scoops the seabed into her apron.', kind: 'story' }
+		echo: { text: 'Giants in our myth are makers as well as enemies: Seolmundae, so vast the sea reaches her knee, scoops the seabed into her apron.', kind: 'story' },
+		homage: 'Chunji, the Heaven–Earth King, against Sumyung Jangja’s army, swing for swing.'
 	},
 
 	/* ---------------------------------------------- Christian */
@@ -1055,7 +1081,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Love & desire', 'Sun & sky'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body', 'christian'],
+		inspo: ['paintings', 'biblical'],
 		about: 'Lucifer after the fall, beautiful and furious, with a tear in the eye he hides behind his arm.',
 		echo: { text: 'Haemosu’s younger brother, the sun that was shot down with a golden arrow; Daebyul names him Haewonmek and sets him on the night road.', kind: 'story' },
 		homage: 'Haewonmek after the fall, in Cabanel’s pose, the way Star Wars echoed it for Anakin.'
@@ -1076,7 +1102,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Fall of cities', 'Sun & sky'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'Fire from heaven over the cities of the plain; Lot’s family flees in the foreground.',
 		echo: { text: 'Sabi burning in 660, and the court women at the rock later called the Falling Flowers, Nakhwaam.', kind: 'story' }
 	},
@@ -1097,7 +1123,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Sun & sky', 'Gods at war'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'A battle in a storm-lit valley while Joshua holds the sun in the sky.',
 		echo: { text: 'Heaven–Earth King’s twins dropping the extra noon, and Haemosu keeping the remaining sun on schedule.', kind: 'story' }
 	},
@@ -1118,7 +1144,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Underworld'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'Satan before the palace of hell on a lake of fire, from Milton’s Paradise Lost.',
 		echo: { text: 'The Land of the Dead under Daebyul, with Yumla at its court: a palace as grand as the living one.', kind: 'story' }
 	},
@@ -1137,7 +1163,7 @@ export const ART: Art[] = [
 		medium: 'Mezzotint',
 		themes: ['Fall of cities', 'Empire'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'The tower and the river city under a lightning sky as the enemy pours in.',
 		echo: { text: 'The Fall of Goguryeo: Pyongyang taken in 668 by the empire it held off for seventy years.', kind: 'story' }
 	},
@@ -1157,10 +1183,11 @@ export const ART: Art[] = [
 		era: 'Renaissance',
 		medium: 'Marble',
 		themes: ['Grief', 'Faith'],
-		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['greco-roman', 'christian'],
+		use: ['Story parallel', 'Pose & visual', 'Homage still'],
+		inspo: ['greco-roman', 'biblical'],
 		about: 'Mary holds the dead Christ across her knees.',
-		echo: { text: 'Where the end has to land: grief that is answered, not erased. Hannim arrives late, as fulfilment.', kind: 'aim' }
+		echo: { text: 'Where the end has to land: grief that is answered, not erased. Hannim arrives late, as fulfilment.', kind: 'aim' },
+		homage: 'Yushin holding the dying Bidam in his arms; earlier, Yumjong and Seohyun die in his arms the same way.'
 	},
 	{
 		id: 'veiled-virgin',
@@ -1180,7 +1207,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Faith'],
 		use: ['Pose & visual'],
-		inspo: ['christian', 'body'],
+		inspo: ['biblical', 'paintings'],
 		about: 'Mary’s face seen through a veil that is solid marble.'
 	},
 	{
@@ -1199,7 +1226,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Gods at war', 'Descent from heaven', 'Faith'],
 		use: ['Story parallel'],
-		inspo: ['christian'],
+		inspo: ['biblical'],
 		about: 'Christ with the cross in a blaze of light; the pagan gods tumble into the dark below.',
 		echo: { text: 'The ending we are not writing. Here the gods are routed; ours are kept great, and Hannim comes as the answer to their longing.', kind: 'aim' }
 	},
@@ -1221,7 +1248,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Rulers', 'Faith', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['christian', 'monuments'],
+		inspo: ['biblical', 'statues'],
 		about: 'The emperor who turned Rome Christian, seated with a broken sword that makes a cross. The base reads “By this sign conquer.”'
 	},
 
@@ -1243,7 +1270,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Empire', 'Fall of cities'],
 		use: ['Story parallel'],
-		inspo: ['sublime', 'asterix'],
+		inspo: ['paintings', 'asterix'],
 		about: 'An empire at its height: marble harbour, triumph, crowds. Third of five canvases.',
 		echo: { text: 'Chang’an under Taizong, the Rome of our story, and Sabi in its last splendour before 660.', kind: 'story' }
 	},
@@ -1264,7 +1291,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Fall of cities', 'Empire'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'The same city sacked: a headless giant statue, burning bridges, a fleet in flames.',
 		echo: { text: 'Sabi in 660 and Pyongyang in 668: the capitals the reader has seen at their height, taken.', kind: 'story' }
 	},
@@ -1286,7 +1313,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Underworld'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'A tiny man climbs a wall of rock toward a hidden spring, from James Ridley’s Tales of the Genii.',
 		echo: { text: 'Bari, the abandoned princess who goes west through the land of the dead for the water that heals her father.', kind: 'aim' }
 	},
@@ -1305,7 +1332,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Sea & storm'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'A ship runs before a storm under a black cliff while a figure watches from the rocks. Signed by Aivazovsky; the title is not certain.',
 		echo: { text: 'The Dragon King’s sea at the east end of the world, where Gusamsin’s palace sits under black water.', kind: 'story' }
 	},
@@ -1324,7 +1351,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Sea & storm'],
 		use: ['Story parallel'],
-		inspo: ['sublime'],
+		inspo: ['paintings'],
 		about: 'Survivors cling to a rock while a ship goes down under a moon breaking through cloud. The painter is not identified.',
 		echo: { text: 'The night after the Baekgang in 663, when the Wa fleet burned.', kind: 'story' }
 	},
@@ -1346,7 +1373,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Grief', 'Rulers'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body'],
+		inspo: ['paintings'],
 		about: 'The tsar holds the son he has just struck, horror in his eyes.',
 		echo: { text: 'Chunchu hearing that Gotaso died at Daeya in 642: a ruler’s grief for a child, and the war it sets going.', kind: 'story' }
 	},
@@ -1388,7 +1415,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Heroic death'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body'],
+		inspo: ['paintings'],
 		about: 'The murdered revolutionary in his bath, painted within months as a martyr.',
 		echo: { text: 'A death made into a rallying image: Gwanchang sent back to his own lines at Hwangsan, and Silla charging after him.', kind: 'story' }
 	},
@@ -1413,9 +1440,10 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Rulers', 'Empire'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body', 'asterix'],
+		inspo: ['paintings', 'asterix'],
 		about: 'The conqueror as he wished to be seen, calm on a rearing horse, names of Hannibal and Charlemagne cut in the rocks.',
-		echo: { text: 'Taizong crossing the Liao in 645, the emperor painting himself before the campaign that will humble him.', kind: 'story' }
+		echo: { text: 'Taizong crossing the Liao in 645, the emperor painting himself before the campaign that will humble him.', kind: 'story' },
+		homage: 'Taizong on a rearing horse at the Liao in 645, painted by his own court before the campaign humbles him.'
 	},
 	{
 		id: 'lady-of-elche',
@@ -1455,7 +1483,7 @@ export const ART: Art[] = [
 		medium: 'Concrete',
 		themes: ['Monuments', 'Warriors'],
 		use: ['Pose & visual'],
-		inspo: ['monuments'],
+		inspo: ['statues'],
 		about: 'A woman with a raised sword calls her people to war over the Stalingrad battlefield, once the tallest statue in the world.'
 	},
 	{
@@ -1475,7 +1503,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['monuments'],
+		inspo: ['statues'],
 		about: 'A classical goddess with sword and wreath crowning a republic’s dome, above the words E pluribus unum.'
 	},
 
@@ -1538,7 +1566,7 @@ export const ART: Art[] = [
 		medium: 'Woodblock print',
 		themes: ['Rulers', 'Empire'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['three-kingdoms', 'ukiyo-e'],
+		inspo: ['three-kingdoms', 'east-asian'],
 		about: 'Cao Cao stands on his boat with his spear before the Battle of Red Cliffs, composing a poem to the moon.',
 		echo: { text: 'Taizong outside Ansi in 645: the emperor who brought the whole empire east and was stopped by one fortress.', kind: 'story' }
 	},
@@ -1557,7 +1585,7 @@ export const ART: Art[] = [
 		medium: 'Woodblock triptych',
 		themes: ['Warriors'],
 		use: ['Pose & visual'],
-		inspo: ['ukiyo-e', 'three-kingdoms'],
+		inspo: ['east-asian', 'three-kingdoms'],
 		about: 'Zhang Fei holds the bridge alone against Cao Cao’s cavalry, from Romance of the Three Kingdoms. The printmaker is not identified.',
 		echo: { text: 'The charge of the gaema musa in a bold, flat, printable silhouette.', kind: 'aim' }
 	},
@@ -1578,7 +1606,7 @@ export const ART: Art[] = [
 		medium: 'Painted wood',
 		themes: ['Faith'],
 		use: ['Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'The bodhisattva of compassion seated at royal ease on a rock, one arm resting on a raised knee.'
 	},
 
@@ -1599,10 +1627,11 @@ export const ART: Art[] = [
 		era: 'Ukiyo-e (Edo)',
 		medium: 'Woodblock print',
 		themes: ['Sea & storm'],
-		use: ['Story parallel'],
-		inspo: ['ukiyo-e', 'asterix'],
+		use: ['Story parallel', 'Homage still'],
+		inspo: ['east-asian', 'asterix'],
 		about: 'Boatmen under a claw of a wave, Mount Fuji small behind.',
-		echo: { text: 'Japan as our Britain, across the water. Munmu is buried in the sea to become a dragon that guards against the Wa.', kind: 'story' }
+		echo: { text: 'Japan as our Britain, across the water. Munmu is buried in the sea to become a dragon that guards against the Wa.', kind: 'story' },
+		homage: 'The wave that wrecks Chunchu’s ship and throws him onto the Wa shore.'
 	},
 
 	/* ---------------------------------------------- Korean */
@@ -1621,7 +1650,7 @@ export const ART: Art[] = [
 		medium: 'Painting',
 		themes: ['Rulers', 'Descent from heaven'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'The founder in a mantle of leaves under the sandalwood tree, the bear and the tiger lying at his feet.',
 		echo: { text: 'Hwanung under the sandalwood tree, the Bear-Woman who outlasts the tiger, and the son they have.', kind: 'story' }
 	},
@@ -1643,7 +1672,7 @@ export const ART: Art[] = [
 		medium: 'Mural',
 		themes: ['Sun & sky'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'A serpent-tailed deity flies with the moon held over her head; the sun god flies opposite.',
 		echo: { text: 'Yuhwa, who takes the night as moon when Haemosu comes for her.', kind: 'story' }
 	},
@@ -1665,7 +1694,7 @@ export const ART: Art[] = [
 		medium: 'Mural',
 		themes: ['Warriors'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean', 'asterix'],
+		inspo: ['east-asian', 'asterix'],
 		about: 'Mounted archers turn in the saddle to shoot deer and a tiger across banded mountains.',
 		echo: { text: 'Goguryeo’s spring hunt, our answer to Asterix’s boar feast, and the riders who become the gaema musa.', kind: 'story' }
 	},
@@ -1686,7 +1715,7 @@ export const ART: Art[] = [
 		medium: 'Painting and bronze',
 		themes: ['Warriors'],
 		use: ['Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'A modern portrait and bust of a general in lamellar armour and a horned helmet with a red plume. Who it shows is not identified.'
 	},
 	{
@@ -1705,7 +1734,7 @@ export const ART: Art[] = [
 		medium: 'Ink and colour on silk',
 		themes: ['Rulers'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'Envoys of Silla, Baekje and Goguryeo at the Tang court, each in his own kingdom’s dress and cap.',
 		echo: { text: 'Chunchu at the Tang court in 648, asking Taizong for an army.', kind: 'story' }
 	},
@@ -1726,7 +1755,7 @@ export const ART: Art[] = [
 		medium: 'Earthenware',
 		themes: ['Warriors'],
 		use: ['Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'A rider on a caparisoned horse, made as a pouring vessel and buried with a Silla prince.'
 	},
 	{
@@ -1747,7 +1776,7 @@ export const ART: Art[] = [
 		medium: 'Gilt bronze',
 		themes: ['Faith'],
 		use: ['Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'The future Buddha seated with one leg crossed, a finger at his cheek, smiling in thought. Silla or Baekje work.'
 	},
 	{
@@ -1767,7 +1796,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Faith', 'Monuments'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'Seol Chong, the monk Wonhyo and the monk Iryeon, who wrote the Samguk Yusa.',
 		echo: { text: 'Wonhyo, the Silla monk who walks through our later episodes.', kind: 'story' }
 	},
@@ -1789,7 +1818,7 @@ export const ART: Art[] = [
 		medium: 'Gilded bronze',
 		themes: ['Rulers', 'Monuments'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'Silla’s first reigning queen in a gold crown with hanging ornaments.',
 		echo: { text: 'Seondeok, on the throne while Chunchu and Yushin rise.', kind: 'story' }
 	},
@@ -1810,7 +1839,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'A general in lamellar armour with his topknot bare, a dragon curling behind him. Who it shows is not identified.'
 	},
 	{
@@ -1829,7 +1858,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'A general in scale armour striding forward with his sword up. Who it shows is not identified.'
 	},
 	{
@@ -1848,7 +1877,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'An armoured rider on a rearing horse, spear raised. Who it shows is not identified.'
 	},
 	{
@@ -1867,7 +1896,7 @@ export const ART: Art[] = [
 		medium: 'Gilded bronze',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'A gilded general charging with his sword out, before walls carved with battle reliefs. Who it shows is not identified.'
 	},
 	{
@@ -1887,7 +1916,7 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['korean', 'monuments'],
+		inspo: ['east-asian', 'statues'],
 		about: 'The admiral who beat the Japanese fleets, standing over the capital’s main avenue with his sword, a turtle ship at his feet.'
 	},
 	{
@@ -1905,7 +1934,7 @@ export const ART: Art[] = [
 		medium: 'Ink and colour on paper',
 		themes: [],
 		use: ['Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'A grinning, spotted tiger under a pine, scolded by a magpie: the folk painting that wards off evil and brings good news.'
 	},
 	{
@@ -1924,7 +1953,7 @@ export const ART: Art[] = [
 		medium: 'Digital still',
 		themes: ['Underworld', 'Love & desire'],
 		use: ['Story parallel'],
-		inspo: ['asterix', 'korean'],
+		inspo: ['asterix', 'east-asian'],
 		about: 'Our own still: the gardener of the Western Flower Field, seen from below, holding out a lit flower.',
 		echo: { text: 'The keeper of the third realm, whose flowers revive, ruin and set men fighting: our magic potion.', kind: 'story' }
 	},
@@ -1948,7 +1977,7 @@ export const ART: Art[] = [
 		medium: 'Marble',
 		themes: ['Love & desire'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['greco-roman', 'body'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'The sun god catches the nymph just as she turns into a laurel, her fingers already leaves, from Ovid’s Metamorphoses.',
 		echo: { text: 'Haemosu, the sun, reaching for Yuhwa by the river; desire that changes the one it touches.', kind: 'story' },
 		homage: 'Haemosu catching Yuhwa at the Amnok, in Bernini’s turn.'
@@ -1970,10 +1999,11 @@ export const ART: Art[] = [
 		era: 'Baroque',
 		medium: 'Marble',
 		themes: ['Love & desire', 'Underworld'],
-		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['greco-roman', 'body'],
+		use: ['Story parallel', 'Pose & visual', 'Homage still'],
+		inspo: ['greco-roman', 'paintings'],
 		about: 'Pluto carries Proserpina off to the underworld, his fingers sinking into the marble of her thigh, Cerberus at his feet.',
-		echo: { text: 'The king of the dead taking a bride from the living: Yumla’s court and the brides of the Land of the Dead.', kind: 'aim' }
+		echo: { text: 'The king of the dead taking a bride from the living: Yumla’s court and the brides of the Land of the Dead.', kind: 'aim' },
+		homage: 'The rape of Dohwa, in Bernini’s grip: the hand pressing into the thigh, the face turned away.'
 	},
 	{
 		id: 'creation-of-adam',
@@ -1992,9 +2022,10 @@ export const ART: Art[] = [
 		medium: 'Fresco',
 		themes: ['Faith', 'Descent from heaven'],
 		use: ['Story parallel', 'Homage still'],
-		inspo: ['body', 'christian'],
+		inspo: ['paintings', 'biblical'],
 		about: 'God reaches across the gap to give Adam life; their fingers do not quite touch.',
-		echo: { text: 'Hannim, who is felt as a gap until the end: the hand that does not quite reach, until it does.', kind: 'aim' }
+		echo: { text: 'Hannim, who is felt as a gap until the end: the hand that does not quite reach, until it does.', kind: 'aim' },
+		homage: 'Hwanin holding out the three heavenly seals to Hwanung before the descent.'
 	},
 	{
 		id: 'transfiguration',
@@ -2013,7 +2044,7 @@ export const ART: Art[] = [
 		medium: 'Oil',
 		themes: ['Faith', 'Descent from heaven'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['body', 'christian'],
+		inspo: ['paintings', 'biblical'],
 		about: 'Christ rises in light above the mountain while, below, the disciples fail to heal a possessed boy: heaven and earth in one picture.',
 		echo: { text: 'Our two registers in one frame: the gods above, the war below, each lit differently.', kind: 'aim' }
 	},
@@ -2062,7 +2093,8 @@ export const ART: Art[] = [
 		use: ['Story parallel', 'Homage still'],
 		inspo: ['asterix', 'national-epic'],
 		about: 'The Gaulish chief rides out of Alesia and throws his weapons down before Caesar: the surrender Asterix’s village never makes.',
-		echo: { text: 'Goguryeo’s last king Bojang brought before the Tang in 668, after seventy years of holding out.', kind: 'story' }
+		echo: { text: 'Goguryeo’s last king Bojang brought before the Tang in 668, after seventy years of holding out.', kind: 'story' },
+		homage: 'Yeon Namseng surrendering before Gaozong, his arms thrown down at the emperor’s feet.'
 	},
 	{
 		id: 'baekje-burner',
@@ -2083,7 +2115,7 @@ export const ART: Art[] = [
 		medium: 'Gilt bronze',
 		themes: ['Faith', 'Sun & sky'],
 		use: ['Story parallel', 'Pose & visual'],
-		inspo: ['korean'],
+		inspo: ['east-asian'],
 		about: 'A phoenix on a lid of mountains crowded with immortals, musicians, tigers and riders, rising from a lotus held up by a dragon. Found in 1993 in the mud of a temple site at Neungsan-ri near Sabi.',
 		echo: { text: 'Baekje’s heaven in one object: the mountains of the immortals and the music of the five musicians, worshipped at Sabi until it fell.', kind: 'story' }
 	},
@@ -2166,7 +2198,7 @@ export const ART: Art[] = [
 		medium: 'Granite',
 		themes: ['Rulers', 'Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['american', 'monuments'],
+		inspo: ['american', 'statues'],
 		about: 'Four presidents cut sixty feet high into a mountain the Lakota hold sacred.'
 	},
 	{
@@ -2185,7 +2217,7 @@ export const ART: Art[] = [
 		medium: 'Photograph',
 		themes: ['Warriors', 'Monuments'],
 		use: ['Homage still', 'Pose & visual'],
-		inspo: ['american', 'monuments'],
+		inspo: ['american', 'statues'],
 		about: 'Six Marines drive a flagpole into the summit of Mount Suribachi; the photograph became a statue and a national icon within months.',
 		homage: 'Silla’s banner going up on the walls of Sabi or Pyongyang, the soldiers’ faces turned away.'
 	},
@@ -2227,7 +2259,7 @@ export const ART: Art[] = [
 		use: ['Homage still', 'Pose & visual'],
 		inspo: ['american'],
 		about: 'The founders and early staff of PayPal posed as a mob in a booth, a few years before they built half of Silicon Valley.',
-		homage: 'Chunchu, Yushin and their circle as a crew portrait, young and dangerous, before they unify the peninsula.'
+		homage: 'The Hwarang as a crew portrait: Chunchu, Yushin and their circle, young and dangerous, before they unify the peninsula.'
 	},
 	{
 		id: 'bill-gates',
@@ -2289,13 +2321,23 @@ export const ART: Art[] = [
 		medium: 'Bronze',
 		themes: ['Monuments'],
 		use: ['Pose & visual'],
-		inspo: ['monuments'],
+		inspo: ['statues'],
 		about: 'A man, a woman and a child rising out of a hill toward the Atlantic; cast by North Korea’s state studio, Mansudae.'
 	}
 ];
 
 /** Single-pick filters, shown as chip rows like the wiki's; the cultural rows narrow each other. */
+/** The categories a work sits in, through the inspirations it is tagged with. */
+export const categoriesOf = (a: Art): string[] => [
+	...new Set(
+		a.inspo
+			.map((id) => CATEGORIES.find((c) => c.id === INSPIRATIONS.find((i) => i.id === id)?.cat)?.label)
+			.filter((x): x is string => !!x)
+	)
+];
+
 export const FACETS = [
+	{ id: 'cat', label: 'Category', get: categoriesOf },
 	{ id: 'use', label: 'Use', get: (a: Art) => a.use as string[] },
 	{ id: 'era', label: 'Era', get: (a: Art) => [a.era] },
 	{ id: 'medium', label: 'Medium', get: (a: Art) => [a.medium] },
@@ -2311,3 +2353,561 @@ export type FacetId = (typeof FACETS)[number]['id'];
 
 /** The path a card shows: realm / mythos / nation. */
 export const pathOf = (a: Art) => [a.realm, a.mythos[0], a.origin[0]] as const;
+
+/* ------------------------------------------------------------------ people */
+
+/**
+ * The people behind the inspirations, smaller than the cards above. `takes` is what of theirs
+ * this story uses now. Portraits are from Wikimedia Commons; a person with none we may show
+ * gets their category's icon.
+ */
+export type Maker = {
+	id: string;
+	name: string;
+	ko?: string;
+	cat: CategoryId;
+	flag: string;
+	/** What they made that we draw on. */
+	known: string;
+	takes: string;
+	img?: string;
+};
+
+const TH = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const UP = 'https://upload.wikimedia.org/wikipedia/commons/';
+
+export const PEOPLE: Maker[] = [
+	{
+		id: 'wagner',
+		name: 'Richard Wagner',
+		cat: 'mythos',
+		flag: '🇩🇪',
+		known: 'Der Ring des Nibelungen',
+		takes: 'He did for Germanic myth what this does for Korean: gathered scattered sagas into one cycle a nation could stand behind, and gave every god and hero a recurring theme. Our leitmotifs and our Habek’s daughters come from him.',
+		img: `${TH}9/9d/RichardWagner.jpg/500px-RichardWagner.jpg`
+	},
+	{
+		id: 'ovid',
+		name: 'Ovid',
+		cat: 'mythos',
+		flag: '🏛️',
+		known: 'Metamorphoses',
+		takes: 'The whole of myth told as one chain of changes, from the first gods to his own day. Yuhwa taking the night as moon is an Ovid ending.',
+		img: `${TH}c/ca/Ovid_by_an_anonymous_sculptor.jpg/500px-Ovid_by_an_anonymous_sculptor.jpg`
+	},
+	{
+		id: 'virgil',
+		name: 'Virgil',
+		cat: 'mythos',
+		flag: '🏛️',
+		known: 'The Aeneid',
+		takes: 'A founding epic written for the man who ended the civil wars. The question the King for All asks of Chunchu and Munmu is Virgil’s question of Augustus.',
+		img: `${TH}1/15/Virgil_mosaic_in_the_Bardo_National_Museum_%28Tunis%29_%2812241228546%29.jpg/500px-Virgil_mosaic_in_the_Bardo_National_Museum_%28Tunis%29_%2812241228546%29.jpg`
+	},
+	{
+		id: 'homer',
+		name: 'Homer',
+		cat: 'mythos',
+		flag: '🏛️',
+		known: 'The Iliad and the Odyssey',
+		takes: 'A war on earth in step with a quarrel among the gods. The unification wars run beside musok events above and below.',
+		img: `${TH}f/f1/Homer_At_the_British_Museum_2024_%283x4_cropped%29.jpg/500px-Homer_At_the_British_Museum_2024_%283x4_cropped%29.jpg`
+	},
+	{
+		id: 'ferdowsi',
+		name: 'Ferdowsi',
+		cat: 'mythos',
+		flag: '🇮🇷',
+		known: 'The Shahnameh',
+		takes: 'A nation’s kings from the first man to the last dynasty in one book, written to keep a language and a people alive under foreign rule.',
+		img: `${UP}d/d0/Imaginary_depiction_of_the_poet_Firdausi._Folio_from_a_Khavarannama_%28The_Book_of_the_East%29_of_ibn_Husam_al-Din%2C_1476-1486_%28cropped%29.jpg`
+	},
+	{
+		id: 'lonnrot',
+		name: 'Elias Lönnrot',
+		cat: 'mythos',
+		flag: '🇫🇮',
+		known: 'The Kalevala',
+		takes: 'A collector who stitched folk songs into a national epic. The same work we do with the musok bonpuri and the Samguk Yusa.',
+		img: `${UP}8/84/Elias_L%C3%B6nnrot_portrait-2.jpg`
+	},
+	{
+		id: 'luo',
+		name: 'Luo Guanzhong',
+		cat: 'mythos',
+		flag: '🇨🇳',
+		known: 'Romance of the Three Kingdoms',
+		takes: 'History told as character drama, close enough to the record to teach it. Chunchu, Gaesomun, Yushin and Gyebek as striking as Cao Cao and Zhuge Liang.',
+		img: `${TH}b/b4/%E7%BD%97%E8%B4%AF%E4%B8%AD_01.jpg/500px-%E7%BD%97%E8%B4%AF%E4%B8%AD_01.jpg`
+	},
+	{
+		id: 'dumas',
+		name: 'Alexandre Dumas',
+		cat: 'literature',
+		flag: '🇫🇷',
+		known: 'The Count of Monte Cristo',
+		takes: 'Plot as a long fuse: a wrong done early and paid back slowly. Our grudges are set in the first part and land in the last.',
+		img: `${TH}f/f1/Nadar_-_Alexander_Dumas_p%C3%A8re_%281802-1870%29_-_Google_Art_Project_2.jpg/500px-Nadar_-_Alexander_Dumas_p%C3%A8re_%281802-1870%29_-_Google_Art_Project_2.jpg`
+	},
+	{
+		id: 'lewis',
+		name: 'C. S. Lewis',
+		cat: 'literature',
+		flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+		known: 'Narnia; The Screwtape Letters',
+		takes: '“Myth became fact.” The old gods are kept great, so Hannim’s late arrival answers them instead of erasing them.',
+		img: `${TH}2/27/CS_Lewis_photo_on_dust_jacket.jpg/500px-CS_Lewis_photo_on_dust_jacket.jpg`
+	},
+	{
+		id: 'tolkien',
+		name: 'J. R. R. Tolkien',
+		cat: 'literature',
+		flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+		known: 'The Silmarillion; The Lord of the Rings',
+		takes: 'A mythology for a people, with its own ages, maps and loss. The Three Realms and the ages from Hwanung to the fall of Goguryeo.',
+		img: `${TH}d/d4/J._R._R._Tolkien%2C_ca._1925.jpg/500px-J._R._R._Tolkien%2C_ca._1925.jpg`
+	},
+	{
+		id: 'rowling',
+		name: 'J. K. Rowling',
+		cat: 'literature',
+		flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+		known: 'Harry Potter',
+		takes: 'Houses readers sort themselves into. Silla, Goguryeo and Baekje as the reader’s house.',
+		img: `${TH}5/5d/J._K._Rowling_2010.jpg/500px-J._K._Rowling_2010.jpg`
+	},
+	{
+		id: 'riordan',
+		name: 'Rick Riordan',
+		cat: 'literature',
+		flag: '🇺🇸',
+		known: 'Percy Jackson and the Olympians',
+		takes: 'Old gods as embarrassing, funny relatives. How Haemosu and Ibiga can be grand and still squabble at dinner.',
+		img: `${TH}d/d2/Rick_Riordan_%28cropped%29.jpg/500px-Rick_Riordan_%28cropped%29.jpg`
+	},
+	{
+		id: 'ham-seokheon',
+		name: 'Ham Seok-heon',
+		ko: '함석헌',
+		cat: 'special',
+		flag: '🇰🇷',
+		known: 'Korean History Seen Through Its Meaning (뜻으로 본 한국역사)',
+		takes: 'Korean history read as a story with providence in it, suffering and all. The Christian frame this chronicle ends with, already applied to Korea by a Korean.',
+		img: `${UP}e/ed/Hamseokheon_in_his_youth.jpg`
+	},
+	{
+		id: 'disney',
+		name: 'Walt Disney',
+		cat: 'special',
+		flag: '🇺🇸',
+		known: 'The animated fairy tales; the Disney studio',
+		takes: 'Old stories turned into characters a child loves on sight, with animal companions and songs. Hangyul, Samjogo and the prologue film.',
+		img: `${UP}5/50/Walt_Disney_1946_%28cropped2%29.JPG`
+	},
+	{
+		id: 'goscinny-uderzo',
+		name: 'René Goscinny and Albert Uderzo',
+		cat: 'comics',
+		flag: '🇫🇷',
+		known: 'Asterix',
+		takes: 'A comedy of nations against a universal empire. The Samhan against Sui and Tang; every parallel below marked Asterix.',
+		img: `${TH}b/b6/Ren%C3%A9_Goscinny.jpg/500px-Ren%C3%A9_Goscinny.jpg`
+	},
+	{
+		id: 'toriyama',
+		name: 'Akira Toriyama',
+		cat: 'comics',
+		flag: '🇯🇵',
+		known: 'Dragon Ball',
+		takes: 'Training, defeat, transformation and rivals who become friends, drawn in silhouettes you know at once. The hwarang as a crew; gods with ranks of power.'
+	},
+	{
+		id: 'miyazaki',
+		name: 'Hayao Miyazaki',
+		cat: 'comics',
+		flag: '🇯🇵',
+		known: 'Princess Mononoke; Spirited Away; Nausicaä',
+		takes: 'Gods of forest and river drawn with awe, and a spirit world with its own bathhouse rules. Musok’s mountain and river spirits, and the Land of the Dead as a working place.',
+		img: `${UP}f/ff/HayaoMiyazakiCCJuly09.jpg`
+	},
+	{
+		id: 'ju-homin',
+		name: 'Ju Ho-min',
+		ko: '주호민',
+		cat: 'comics',
+		flag: '🇰🇷',
+		known: 'Along with the Gods (신과함께)',
+		takes: 'The Korean afterlife, its judges, messengers and household gods, made funny and moving for millions. Yumla’s court and the road through the Land of the Dead.',
+		img: `${UP}8/81/Joo_Ho-min_%EC%A3%BC%ED%98%B8%EB%AF%BC_161207.png`
+	},
+	{
+		id: 'yi-malnyeon',
+		name: 'Yi Mal-nyeon',
+		ko: '이말년',
+		cat: 'comics',
+		flag: '🇰🇷',
+		known: 'Yi Mal-nyeon’s series (이말년씨리즈)',
+		takes: 'Deadpan absurdity in Korean, history played for laughs with a straight face. The register for our comic scenes.',
+		img: `${TH}e/e2/%EB%B0%B0%EC%84%B1%EC%9E%AC%EC%9D%98_%ED%85%90_%EC%B6%9C%EC%97%B0_%EC%B9%A8%EC%B0%A9%EB%A7%A8.jpg/500px-%EB%B0%B0%EC%84%B1%EC%9E%AC%EC%9D%98_%ED%85%90_%EC%B6%9C%EC%97%B0_%EC%B9%A8%EC%B0%A9%EB%A7%A8.jpg`
+	},
+	{
+		id: 'yaongyi',
+		name: 'Yaongyi',
+		ko: '야옹이',
+		cat: 'comics',
+		flag: '🇰🇷',
+		known: 'True Beauty (여신강림)',
+		takes: 'Faces, makeup and beauty as the plot itself. How our powdered hwarang and court beauties are drawn, and why it matters who is looked at.'
+	},
+	{
+		id: 'watterson',
+		name: 'Bill Watterson',
+		cat: 'comics',
+		flag: '🇺🇸',
+		known: 'Calvin and Hobbes',
+		takes: 'A boy and a tiger carrying real philosophy in three panels. Our tiger, magpie and fox scenes can be that fond and that sharp.',
+		img: `${UP}7/7e/Bill_Watterson_at_Kenyon.jpg`
+	},
+	{
+		id: 'schulz',
+		name: 'Charles M. Schulz',
+		cat: 'comics',
+		flag: '🇺🇸',
+		known: 'Peanuts',
+		takes: 'A small cast, each with one fixed trait, funny for fifty years. How a minor character earns a running gag.',
+		img: `${TH}b/ba/Charles_Schulz_NYWTS.jpg/500px-Charles_Schulz_NYWTS.jpg`
+	},
+	{
+		id: 'michelangelo',
+		name: 'Michelangelo',
+		cat: 'art',
+		flag: '🇮🇹',
+		known: 'The Sistine ceiling; the Pietà; David',
+		takes: 'The body carrying the whole meaning, pagan sibyls beside prophets under one Christian roof. The model for our gods as art.',
+		img: `${TH}0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/500px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg`
+	},
+	{
+		id: 'john-martin',
+		name: 'John Martin',
+		cat: 'art',
+		flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+		known: 'Pandemonium; The Destruction of Sodom and Gomorrah',
+		takes: 'Tiny figures under enormous skies, cities in flame. The falls of Sabi and Pyongyang, and Daebyul’s Land of the Dead.',
+		img: `${TH}2/2b/John_Martin_by_Henry_Warren.jpg/500px-John_Martin_by_Henry_Warren.jpg`
+	}
+];
+
+/* ------------------------------------------------------------------ parallels */
+
+/**
+ * What we borrow from other stories to supplement the Korean record and myth, never to
+ * replace them. `ours` always comes first. Curated parallels live here; every gallery work
+ * with an echo or a homage adds one too (see `allParallels`).
+ */
+export type ParallelKind = 'Character' | 'Setting' | 'Concept' | 'Story' | 'Pose';
+
+export const PARALLEL_KINDS: { id: ParallelKind; icon: string; note: string }[] = [
+	{ id: 'Character', icon: 'person', note: 'A person or people in our story, and their counterpart' },
+	{ id: 'Setting', icon: 'castle', note: 'A place, power or situation' },
+	{ id: 'Concept', icon: 'lightbulb', note: 'An idea, rite, object or running joke' },
+	{ id: 'Story', icon: 'auto_stories', note: 'An event or turn in the plot' },
+	{ id: 'Pose', icon: 'photo_camera', note: 'A still we mean to paint in the pose of an existing work' }
+];
+
+export type Parallel = {
+	id: string;
+	kind: ParallelKind;
+	/** Our side, always shown first: the Korean history or myth it belongs to. */
+	ours: string;
+	oursNote?: string;
+	/** Their side. */
+	theirs: string;
+	/** Where their side comes from: a book, a cycle, an artist. */
+	source: string;
+	/** The inspiration it belongs to, and through it the category. */
+	inspo: string;
+	status: Status;
+	/** Their picture: a gallery work by id, or a URL. */
+	art?: string;
+	img?: string;
+	/** Our picture, the same way. */
+	oursArt?: string;
+	oursImg?: string;
+};
+
+const ASTERIX_COVER = A('asterix-the-gaul.jpg');
+
+export const PARALLELS: Parallel[] = [
+	/* ------------------------------------------------ Asterix: the world */
+	{
+		id: 'samhan-gaul',
+		kind: 'Setting',
+		ours: 'The Samhan',
+		oursNote: 'Small, quarrelsome kingdoms on the edge of a universal empire, proud of their own gods and manners.',
+		theirs: 'Gaul',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		art: 'vercingetorix',
+		oursArt: 'envoys'
+	},
+	{
+		id: 'tang-rome',
+		kind: 'Setting',
+		ours: 'China: Sui and Tang',
+		oursNote: 'The empire that believes it already owns the world and keeps sending more men to prove it.',
+		theirs: 'Rome',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		art: 'augustus'
+	},
+	{
+		id: 'taizong-caesar',
+		kind: 'Character',
+		ours: 'Emperor Taizong of Tang, and Emperor Yang of Sui before him',
+		oursNote: 'Brilliant, vain, and stopped by people he thought were provincials.',
+		theirs: 'Julius Caesar',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		art: 'julius-caesar'
+	},
+	{
+		id: 'ansi-village',
+		kind: 'Setting',
+		ours: 'Ansi fortress, 645',
+		oursNote: 'Taizong brings the empire to one Goguryeo fortress, sits outside it for months, and goes home.',
+		theirs: 'The one village that still holds out',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: ASTERIX_COVER
+	},
+	{
+		id: 'salsu-camps',
+		kind: 'Setting',
+		ours: 'Sui’s million at the Salsu (612); Tang garrisons after 668',
+		oursNote: 'The empire’s machinery, large, drilled and a little absurd up close.',
+		theirs: 'The legion camps around the village',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}6/65/Trajan%27s_Column_HD.jpg/500px-Trajan%27s_Column_HD.jpg`,
+		oursArt: 'terracotta-army'
+	},
+	{
+		id: 'wa-britain',
+		kind: 'Setting',
+		ours: 'Japan: the Wa',
+		oursNote: 'Baekje’s friends over the sea, with their own odd customs; their fleet burns at the Baekgang in 663.',
+		theirs: 'Britain, the cousins across the water',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}7/74/White_Cliffs_of_Dover_02.JPG/500px-White_Cliffs_of_Dover_02.JPG`,
+		oursArt: 'great-wave'
+	},
+	{
+		id: 'mohe-goths',
+		kind: 'Character',
+		ours: 'The Mohe, Khitan and Turks',
+		oursNote: 'The peoples beyond the frontier whom both empire and kingdoms try to hire, fear and look down on.',
+		theirs: 'Goths and the other northern tribes',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'aim',
+		img: `${TH}6/6c/10_2023_-_Palazzo_Altemps%2C_Roma%2C_Lazio%2C_00186%2C_Italia_-_Sarcofago_Grande_Ludovisi_%28Grande_Ludovisi_sarcophagus%29_-_Arte_Romana_-_Photo_Paolo_Villa_FO232047_ombre_gimp_bis.jpg/500px-thumbnail.jpg`
+	},
+	{
+		id: 'jougwan-helmet',
+		kind: 'Concept',
+		ours: 'The jougwan, the feathered cap',
+		oursNote: 'A silhouette you know at a glance. Goguryeo men wear bird feathers on their caps.',
+		theirs: 'The winged helmet (and the Celtic bird helmet of Ciumești)',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}0/0a/Casco_de_un_caudillo_militar_celta_-_Ciume%C8%99ti_%281%29.jpg/500px-Casco_de_un_caudillo_militar_celta_-_Ciume%C8%99ti_%281%29.jpg`,
+		oursArt: 'goguryeo-general'
+	},
+	{
+		id: 'dolmen-menhir',
+		kind: 'Concept',
+		ours: 'Dolmens',
+		oursNote: 'The peninsula is thick with them; Gochang, Hwasun and Ganghwa are World Heritage sites.',
+		theirs: 'Menhirs',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'aim',
+		img: `${TH}a/a3/4748.1099_Menhire%2C_bis_zu_4_Meter_hoch%2C_von_OstnachWest_in_1167_Meter_Langen_Alignements_%28Granit-Steinreihen%29_in_einem_Halbkreis_endend_Le_M%C3%A9nec%2C_Carnac%2C_Departement_Morbihan%2C_Bretagne_Steffen_Heilfort.jpg/500px-thumbnail.jpg`,
+		oursImg: `${TH}a/aa/Dolmen_at_Ganghwa_Island.jpg/500px-Dolmen_at_Ganghwa_Island.jpg`
+	},
+	{
+		id: 'hunt-boar',
+		kind: 'Story',
+		ours: 'Goguryeo’s spring hunt and its feast',
+		oursNote: 'The hunt on the hill in the third month, where a nobody like Ondal could win the king’s eye.',
+		theirs: 'The wild-boar feast',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'aim',
+		img: `${TH}d/dc/Calydonian_boar_hunt_sarcophagus_%28Eleusis%29_-_the_hunt.jpg/500px-Calydonian_boar_hunt_sarcophagus_%28Eleusis%29_-_the_hunt.jpg`,
+		oursArt: 'muyongchong-hunt'
+	},
+
+	/* ------------------------------------------------ Asterix: druids, potion and the old gods */
+	{
+		id: 'mudang-druid',
+		kind: 'Character',
+		ours: 'The mudang',
+		oursNote: 'The shaman who knows the rites, reads the omens and is the only one the chief half-fears. The mudang are “Bari’s daughters in the trade.”',
+		theirs: 'Getafix the druid',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}2/27/Two_Druids.PNG/500px-Two_Druids.PNG`
+	},
+	{
+		id: 'flowers-potion',
+		kind: 'Concept',
+		ours: 'The flowers of the Western Flower Field',
+		oursNote: 'Hallakgungi’s field grows flowers that revive, ruin and set men fighting: “resurrection and ruin grow in the same row.” A comic, repeatable gift that could change a battle.',
+		theirs: 'The magic potion',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}1/12/Silver_cauldron.jpg/500px-Silver_cauldron.jpg`,
+		oursArt: 'hallakgungi'
+	},
+	{
+		id: 'oaths-toutatis',
+		kind: 'Concept',
+		ours: 'Each kingdom swears by its own gods',
+		oursNote: 'Oaths and curses by Haemosu, by Samsin Halmang, by the mountain: a running mark of who is speaking and where they come from.',
+		theirs: '“By Toutatis!”',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'aim',
+		img: `${TH}5/56/Borne_Rigani_Teutates_Esus_Reims_4132.jpg/500px-Borne_Rigani_Teutates_Esus_Reims_4132.jpg`
+	},
+	{
+		id: 'suns-sky',
+		kind: 'Story',
+		ours: 'The extra suns',
+		oursNote: 'In our myth the sky really did nearly fall: Heaven–Earth King’s twins had to shoot down the extra noon so the world could live.',
+		theirs: 'The fear that the sky will fall on their heads',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}8/87/Flammarion.jpg/500px-Flammarion.jpg`,
+		oursArt: 'joshua'
+	},
+	{
+		id: 'musok-druids',
+		kind: 'Concept',
+		ours: 'Musok beside Buddhism and the empire’s Confucian order',
+		oursNote: 'Musok is never a leftover. It is a living faith all through the wars, and the empire’s ways do not replace it.',
+		theirs: 'The old religion against the empire’s',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: `${TH}4/41/Druids_Inciting_the_Britons_to_Oppose_the_Landing_of_the_Romans.jpg/500px-Druids_Inciting_the_Britons_to_Oppose_the_Landing_of_the_Romans.jpg`
+	},
+
+	/* ------------------------------------------------ Asterix: the comedy */
+	{
+		id: 'manners-caricature',
+		kind: 'Concept',
+		ours: 'Every kingdom has its manners',
+		oursNote: 'Goguryeo blunt and proud, Baekje elegant and ironic, Silla ranked by bone and paperwork, Tang grand and certain, the Wa polite and baffling. The jokes come from how they see each other.',
+		theirs: 'The national caricatures',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		img: ASTERIX_COVER
+	},
+	{
+		id: 'empire-straight-man',
+		kind: 'Concept',
+		ours: 'The empire is the straight man',
+		oursNote: 'Tang’s officials, generals and emperors take themselves seriously; the joke is that the small people keep winning.',
+		theirs: 'The Romans who take themselves seriously',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		art: 'kneeling-archer'
+	},
+	{
+		id: 'names-puns',
+		kind: 'Concept',
+		ours: 'Names that play in Korean and English',
+		oursNote: 'Where it fits, without cheapening the real people.',
+		theirs: 'Goscinny’s pun names',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'aim'
+	},
+	{
+		id: 'hwangsan-stakes',
+		kind: 'Concept',
+		ours: 'Hwangsan is still Hwangsan',
+		oursNote: 'The humour sits next to real stakes.',
+		theirs: 'Funny, and the Romans still burn villages',
+		source: 'Asterix',
+		inspo: 'asterix',
+		status: 'story',
+		art: 'ludovisi-gaul'
+	},
+
+	/* ------------------------------------------------ myth */
+	{
+		id: 'yushin-rhinemaidens',
+		kind: 'Story',
+		ours: 'Yushin and the mountain goddesses',
+		oursNote: 'Three goddesses of the mountains come to the young Yushin and warn him of the man leading him astray. Legend: the Samguk Yusa’s guardian goddesses of Naerim, Hyeollye and Golhwa.',
+		theirs: 'Siegfried and the Rhinemaidens',
+		source: 'Wagner, Götterdämmerung',
+		inspo: 'folk-heroes',
+		status: 'story',
+		art: 'rhinemaidens'
+	},
+	{
+		id: 'jumong-apollo',
+		kind: 'Character',
+		ours: 'Haemosu + Yuhwa = Jumong',
+		oursNote: 'The sun god, the river’s daughter shut away, and a radiant son who is the best archer alive. Record: the Samguk Sagi says Jumong means “good archer.”',
+		theirs: 'Zeus + Leto = Apollo',
+		source: 'Greek myth',
+		inspo: 'greco-roman',
+		status: 'story',
+		img: `${TH}b/b3/1769_Mengs_Latona_mit_ihren_Kindern_Apoll_und_Diana_Historisches_Museum_Bamberg_anagoria.jpg/500px-1769_Mengs_Latona_mit_ihren_Kindern_Apoll_und_Diana_Historisches_Museum_Bamberg_anagoria.jpg`,
+		oursArt: 'moon-deity'
+	},
+
+	/* ------------------------------------------------ poses the gallery has room for twice */
+	{
+		id: 'dukman-psyche',
+		kind: 'Pose',
+		ours: 'Yushin holding the dying Dukman in his arms',
+		theirs: 'Psyche Revived by Cupid’s Kiss',
+		source: 'Antonio Canova',
+		inspo: 'paintings',
+		status: 'aim',
+		art: 'psyche'
+	}
+];
+
+/** The curated parallels plus one for every gallery work's echo and homage. */
+export function allParallels(): Parallel[] {
+	const fromArt: Parallel[] = ART.flatMap((a) => {
+		const out: Parallel[] = [];
+		const base = { theirs: a.title, source: a.artist, inspo: a.inspo[0], art: a.id };
+		if (a.echo) out.push({ id: `echo-${a.id}`, kind: 'Story', ours: a.echo.text, status: a.echo.kind, ...base });
+		if (a.homage) out.push({ id: `homage-${a.id}`, kind: 'Pose', ours: a.homage, status: 'aim', ...base });
+		return out;
+	});
+	return [...PARALLELS, ...fromArt];
+}
+
+export const categoryOfInspo = (id: string): CategoryId | undefined => INSPIRATIONS.find((i) => i.id === id)?.cat;
