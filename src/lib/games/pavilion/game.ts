@@ -562,6 +562,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 				for (const x of texts) x.label.set(word(x.text));
 				for (const f of figs.values()) f.label.set(word(f.text));
 				for (const b of bubbles) b.label.set(word(b.text));
+				map.name(ctx.t('Map of the islet', '섬 지도'));
 				if (menu === 'court') chooseCourt();
 			}
 			if (t >= mapAt) {

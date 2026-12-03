@@ -13,6 +13,8 @@ export type IsletMap = {
 	/** Where it sits: below the shell's top bar, its size by the screen. */
 	place(top: number, size: number): void;
 	show(on: boolean): void;
+	/** Its name for a screen reader, in the site's language. */
+	name(text: string): void;
 	dispose(): void;
 };
 
@@ -50,6 +52,9 @@ export function makeIsletMap(parent: HTMLElement, onTap: () => void, label: stri
 		},
 		show(on) {
 			el.style.display = on ? '' : 'none';
+		},
+		name(text) {
+			el.setAttribute('aria-label', text);
 		},
 		draw(w, who, camYaw) {
 			if (!px) return;
