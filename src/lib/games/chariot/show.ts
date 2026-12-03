@@ -38,6 +38,7 @@ export function makeHoops(scene: THREE.Scene): Hoops {
 	scene.add(root);
 	const thin = new THREE.TorusGeometry(1, 0.026, 6, 64);
 	const thick = new THREE.TorusGeometry(1, 0.055, 8, 64);
+	const mid = new THREE.TorusGeometry(1, 0.03, 6, 64);
 	const disc = new THREE.CircleGeometry(0.97, 48);
 	const mats: THREE.Material[] = [];
 
@@ -66,7 +67,7 @@ export function makeHoops(scene: THREE.Scene): Hoops {
 	const puff = make({ x: 0, y: 0, z: 0, nx: 0, nz: 1, r: 1 }, GOLD);
 	puff.g.visible = false;
 	puff.veil.visible = false;
-	puff.ring.geometry = thick;
+	puff.ring.geometry = mid;
 	let puffAge = 9;
 	let puffR = 1;
 	let before = 0;
@@ -129,6 +130,7 @@ export function makeHoops(scene: THREE.Scene): Hoops {
 			root.removeFromParent();
 			thin.dispose();
 			thick.dispose();
+			mid.dispose();
 			disc.dispose();
 			for (const m of mats) m.dispose();
 		}

@@ -19,14 +19,14 @@ const meta: GameMeta = {
 	},
 	icon: 'sunny',
 	tint: '#d99a1c',
-	status: 'soon',
+	status: 'ready',
 	order: 50,
 	realm: 'heaven',
 	controls: [
 		{ keys: 'W A S D · arrows', touch: { en: 'Left thumb', ko: '왼손 엄지' }, en: 'fly: left and right bank the chariot, up and down tip the nose', ko: '비행: 좌우로 기울여 돌고, 위아래로 기수를 숙이거나 듭니다' },
 		{ keys: 'Space · J', touch: { en: 'Bolt', ko: '햇살' }, en: 'sun-bolt: burns a thunderhead open', ko: '햇살: 먹구름을 뚫습니다' },
-		{ keys: 'Shift · I', touch: { en: 'Gallop', ko: '질주' }, en: 'gallop: hold it while the dragons have breath', ko: '질주: 용들의 숨이 남아 있는 동안 누르고 있습니다' },
-		{ keys: 'K · F', touch: { en: 'Rein', ko: '고삐' }, en: 'rein in: slower, and a tighter turn', ko: '고삐 당기기: 느려지고 더 급하게 돕니다' },
+		{ keys: 'Shift · I', touch: { en: 'Boost', ko: '질주' }, en: 'boost: hold it while the dragons have breath', ko: '질주: 용들의 숨이 남아 있는 동안 누르고 있습니다' },
+		{ keys: 'K · F', touch: { en: 'Brake', ko: '감속' }, en: 'brake: slower, and a tighter turn', ko: '감속: 느려지고 더 급하게 돕니다' },
 		{ keys: 'L · E', touch: { en: 'Roll', ko: '구르기' }, en: 'roll aside: shrugs one lightning strike off', ko: '옆으로 구르기: 벼락을 한 번 흘립니다' },
 		{ keys: 'M', touch: { en: 'The round chart', ko: '둥근 지도' }, en: 'the chart: every place found, and a jump to it', ko: '지도: 찾은 곳들과, 그곳으로 건너뛰기' },
 		{ keys: 'Mouse · + −', touch: { en: 'Drag · pinch', ko: '끌기 · 오므리기' }, en: 'look round; pull far back to see the whole sky', ko: '둘러보기, 멀리 물러나 하늘 전체 보기' }
@@ -36,9 +36,9 @@ const meta: GameMeta = {
 		look: true,
 		buttons: [
 			{ id: 'a', en: 'Bolt', ko: '햇살' },
-			{ id: 'b', en: 'Rein', ko: '고삐' },
+			{ id: 'b', en: 'Brake', ko: '감속' },
 			{ id: 'c', en: 'Roll', ko: '구르기' },
-			{ id: 'd', en: 'Gallop', ko: '질주' }
+			{ id: 'd', en: 'Boost', ko: '질주' }
 		]
 	},
 	load: () => import('./game')

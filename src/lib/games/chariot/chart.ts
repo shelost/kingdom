@@ -25,6 +25,16 @@ export type StormSpot = { x: number; z: number; open: boolean };
 export type ChartState = {
 	/** Small screens and fingers: the minimap moves up out of the thumbs' way. */
 	compact: boolean;
+	/** The shell's thumb buttons are up (a phone, a tablet). */
+	thumbs: boolean;
+	/** Too narrow for the shell's tools to sit in one row. */
+	narrow: boolean;
+	/** Taller than wide; and too short for the words beside the chart. */
+	tall: boolean;
+	low: boolean;
+	/** The size of the screen in CSS pixels. */
+	w: number;
+	h: number;
 	inverted: boolean;
 	storms: StormSpot[];
 };
@@ -33,12 +43,12 @@ export type Chart = {
 	readonly open: boolean;
 	setOpen(on: boolean): void;
 	update(a: Air, dt: number, s: ChartState): void;
-	/** The round's clock: seconds left, a line under it, whether it is running low. */
-	clock(show: boolean, seconds?: number, under?: string, low?: boolean): void;
+	/** The round's clock: seconds left, which ring of how many, whether it is running low. */
+	clock(show: boolean, seconds?: number, ring?: number, of?: number, low?: boolean): void;
 	/** A number that flashes beside the clock: the seconds a ring gave. */
 	gain(text: string): void;
-	/** The arrow at the edge: where on the screen in pixels, and which way it points (radians, clockwise from up). */
-	arrow(show: boolean, x?: number, y?: number, turn?: number, label?: string): void;
+	/** The arrow at the edge: where on the screen in pixels, which way it points (radians, clockwise from up), and how many metres off. */
+	arrow(show: boolean, x?: number, y?: number, turn?: number, metres?: number): void;
 	dispose(): void;
 };
 
@@ -50,39 +60,60 @@ const CSS = `
 .hc-mini canvas{display:block;width:100%;height:100%}
 .hc-zoom{position:absolute;left:calc(.9rem + 168px + .45rem);bottom:1.7rem;display:flex;flex-direction:column;gap:.3rem;pointer-events:auto}
 .hc-zoom button{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(14,18,16,.72);font-size:1.15rem;line-height:1;padding:0}
-.hc.compact .hc-mini{left:auto;bottom:auto;right:.65rem;top:3.45rem;width:104px;height:104px}
-.hc.compact .hc-zoom{left:auto;bottom:auto;right:calc(.65rem + 104px + .35rem);top:3.55rem}
+.hc.compact{--m:88px;--mt:3.7rem}
+.hc.compact.low{--m:80px}
+.hc.compact.narrow{--m:84px;--mt:5.5rem}
+.hc.compact .hc-mini{left:auto;bottom:auto;right:.65rem;top:var(--mt);width:var(--m);height:var(--m)}
+/* a phone held upright: low on the right, over the shell's buttons and the thumbs, where no toast is laid over it */
+.hc.compact.narrow.tall.fingers .hc-mini{top:auto;bottom:15.6rem}
+.hc.compact .hc-zoom{display:none}
 .hc-clock{position:absolute;left:50%;top:3.5rem;transform:translateX(-50%);min-width:5.2rem;padding:.15rem .9rem .3rem;border-radius:.8rem;background:rgba(14,18,16,.74);text-align:center}
-.hc-clock b{display:block;font:800 1.9rem/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hc-clock b{display:block;color:#fff;font:800 1.9rem/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .hc-clock small{display:block;color:#d9cfb8;font-size:.72rem;white-space:nowrap}
 .hc-clock.low b{color:#ff8466}
 .hc-clock em{position:absolute;left:100%;top:.35rem;margin-left:.4rem;font:800 1.05rem system-ui,sans-serif;color:#ffd66b;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7);opacity:0}
 .hc-clock em.on{animation:hc-gain 1.1s ease-out both}
 @keyframes hc-gain{0%{opacity:0;transform:translateY(.5rem)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-.5rem)}}
-.hc.compact .hc-clock{left:.65rem;top:auto;bottom:calc(50% - 1.6rem);transform:none;min-width:0;padding:.1rem .6rem .25rem}
+.hc.compact .hc-clock{left:auto;right:calc(.65rem + var(--m) + .4rem);top:var(--mt);transform:none;min-width:0;padding:.1rem .6rem .25rem}
 .hc.compact .hc-clock b{font-size:1.5rem}
+/* a phone held upright: one line, in the gap between the shell's tools and where its toasts are laid */
+.hc.compact.narrow.tall.fingers .hc-clock{right:.65rem;top:5.15rem;padding:0 .6rem;border-radius:.6rem}
+.hc.compact.narrow.tall.fingers .hc-clock b{font-size:1.25rem;line-height:1.5rem}
+.hc.compact.narrow.tall.fingers .hc-clock small{display:none}
+.hc.compact .hc-clock em{left:auto;right:100%;margin:0 .4rem 0 0}
 .hc-arrow{position:absolute;left:0;top:0;width:0;height:0}
 .hc-arrow i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;background:#e8540f;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .hc-arrow span{position:absolute;left:0;top:20px;transform:translateX(-50%);padding:.08rem .45rem;border-radius:999px;background:rgba(14,18,16,.78);font-size:.7rem;white-space:nowrap}
-.hc-panel{position:absolute;left:0;right:0;top:3.3rem;bottom:0;z-index:7;display:grid;place-items:center;padding:.6rem;background:rgba(6,8,7,.5);backdrop-filter:blur(3px);pointer-events:auto;overflow:auto}
+.hc-panel{position:absolute;left:0;right:0;top:4.4rem;bottom:0;z-index:7;display:grid;place-items:center;padding:.6rem;background:rgba(6,8,7,.5);backdrop-filter:blur(3px);pointer-events:auto;overflow:auto}
 .hc-sheet{display:flex;gap:.9rem;max-width:100%;padding:.8rem;border-radius:1rem;background:rgba(16,20,18,.95);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 48px rgba(0,0,0,.5)}
 .hc-sheet canvas{display:block;flex:0 0 auto;border-radius:.6rem;background:#f4f0e4;cursor:pointer}
-.hc-side{display:flex;flex-direction:column;gap:.45rem;min-width:12.5rem}
-.hc-side h2{margin:0;font-size:1.1rem}
-.hc-side p{margin:0;max-width:17rem;color:#d9cfb8;font-size:.78rem;line-height:1.45}
-.hc-side ol{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
-.hc-row{display:flex;align-items:center;gap:.5rem;width:100%;padding:.3rem .55rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);text-align:left}
+.hc-side{display:flex;flex-direction:column;gap:.45rem;width:22rem;max-width:100%;min-height:0;max-height:var(--big,none)}
+.hc-side h2{margin:0;color:#fff;font-size:1.1rem}
+.hc-side p{margin:0;color:#d9cfb8;font-size:.78rem;line-height:1.45;word-break:keep-all}
+.hc-side ol{list-style:none;margin:0;padding:0;display:grid;gap:.25rem;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hc-row{display:flex;align-items:flex-start;gap:.5rem;width:100%;padding:.3rem .55rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);text-align:left}
 .hc-row:not(:disabled):hover{background:rgba(255,255,255,.14)}
 .hc-row:disabled{opacity:.5;cursor:default}
 .hc-row i{flex:0 0 auto;display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--c,#888);color:#fff;font:700 .72rem system-ui,sans-serif;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.hc-foot{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+.hc-row b{display:block;color:#f4efe4;font-weight:600;word-break:keep-all}
+.hc-row small{display:block;margin-top:.1rem;color:#cfc6ae;font-size:.72rem;line-height:1.38;word-break:keep-all}
+.hc-foot{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem;flex:0 0 auto}
 .hc-pill{padding:.38rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);font-size:.8rem}
 .hc-pill.on{background:#8a6410;border-color:#e0b040}
+.hc.compact .hc-panel{top:3.3rem}
+.hc.compact.narrow .hc-panel{top:5.4rem}
+.hc.tall .hc-panel{place-items:start center}
 .hc.tall .hc-sheet{flex-direction:column;gap:.6rem;padding:.6rem}
-.hc.tall .hc-side ol{grid-template-columns:1fr 1fr}
-.hc.tall .hc-side p{max-width:none}
-.hc.low .hc-side p{display:none}
-.hc.low .hc-row{padding:.18rem .5rem}
+.hc.tall .hc-sheet canvas{align-self:center}
+.hc.tall .hc-side{width:auto;max-height:none}
+.hc.tall .hc-side ol{overflow:visible;order:3}
+.hc.tall .hc-foot{order:2;margin:0 0 .15rem}
+.hc.low .hc-sheet{padding:.5rem;gap:.6rem}
+.hc.low .hc-side{width:21rem}
+.hc.low .hc-side p,.hc.low .hc-row small{display:none}
+.hc.low .hc-side ol{grid-template-columns:1fr 1fr}
+.hc.low .hc-row{padding:.2rem .5rem;align-items:center}
+.hc.low .hc-pill{padding:.28rem .7rem}
 `;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: HTMLElement): HTMLElementTagNameMap[K] => {
@@ -137,9 +168,11 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 		b.style.setProperty('--c', p.tint);
 		const n = el('i', '', b);
 		n.textContent = String(i + 1);
-		const name = el('span', '', b);
+		const text = el('span', '', b);
+		const name = el('b', '', text);
+		const note = el('small', '', text);
 		b.onclick = () => calls.go(p.id);
-		return { b, name };
+		return { b, name, note };
 	});
 	const foot = el('div', 'hc-foot', side);
 	const invert = el('button', 'hc-pill', foot);
@@ -155,7 +188,12 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 	let open = false;
 	let lang = '';
 	let sinceMini = 9;
-	let lastKey = '';
+	// what the words and the chart were last drawn from, as numbers: no string is made in a frame where nothing changed
+	let lastSig = -1;
+	let lastResult = '?';
+	let lastW = 0;
+	let lastH = 0;
+	const shown = { tenths: -1, ring: -1, low: false, x: -1, y: -1, turn: 99, metres: -1 };
 	let bigView: View = { cx: CENTRE.x, cz: CENTRE.z - 10, span: 1120, pins: true, north: false };
 	let bigCss = 0;
 	const miniView: View = { cx: 0, cz: 0, span: 520, pins: true, north: true };
@@ -319,28 +357,29 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 		rows.forEach((r, i) => {
 			const p = PLACES[i];
 			r.name.textContent = a.found[i] ? t(p.name.en, p.name.ko) : t('Not yet found', '아직 찾지 못한 곳');
+			// the journal: what was seen there, once it has been found
+			r.note.textContent = a.found[i] ? t(p.note.en, p.note.ko) : '';
+			r.note.hidden = !a.found[i];
 			r.b.disabled = !a.found[i] || a.on || a.result !== '';
 		});
 		invert.textContent = s.inverted ? t('Stick up lifts the nose', '위로 밀면 기수 올림') : t('Stick up drops the nose', '위로 밀면 기수 내림');
 		invert.classList.toggle('on', s.inverted);
 		invert.title = t('Invert up and down', '상하 반전');
-		close.textContent = t('Close (M)', '닫기 (M)');
-		mini.title = mini.ariaLabel = t('Places (M)', '가볼 곳 (M)');
+		close.textContent = s.compact ? t('Close', '닫기') : t('Close (M)', '닫기 (M)');
+		mini.title = mini.ariaLabel = s.compact ? t('Places', '가볼 곳') : t('Places (M)', '가볼 곳 (M)');
 		zoomIn.title = zoomIn.ariaLabel = t('Nearer', '가까이');
 		zoomOut.title = zoomOut.ariaLabel = t('Farther', '멀리');
 	}
 
-	function layout(): void {
-		const v = ctx.view();
-		const tall = v.aspect < 1;
-		root.classList.toggle('tall', tall);
-		root.classList.toggle('low', v.h < 520);
+	function layout(s: ChartState): void {
 		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-		const top = 3.3 * rem;
-		// the chart is a square: beside the list on a wide screen, over it on a tall one
-		const css = tall ? Math.min(v.w - 2.6 * rem, (v.h - top) * 0.5, 560) : Math.min(v.h - top - 3 * rem, v.w - 19 * rem, 620);
+		// under the shell's own bar, which is taller on a desktop and wraps to two rows on a narrow phone
+		const top = (s.narrow && s.compact ? 5.4 : s.compact ? 3.3 : 4.4) * rem;
+		// the chart is a square: beside the journal on a wide screen, over it on a tall one
+		const css = s.tall ? Math.min(s.w - 2.6 * rem, (s.h - top) * 0.5, 560) : Math.min(s.h - top - (s.low ? 2.4 : 3) * rem, s.w - 26 * rem, 620);
 		bigCss = Math.max(120, Math.floor(css));
 		big.style.width = big.style.height = `${bigCss}px`;
+		sheet.style.setProperty('--big', `${bigCss}px`);
 	}
 
 	// a click on the chart goes to the nearest found place under it
@@ -368,19 +407,28 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 		setOpen(on) {
 			open = on;
 			panel.hidden = !on;
-			lastKey = '';
+			lastSig = -1;
 		},
 		update(a, dt, s) {
 			root.classList.toggle('compact', s.compact);
+			root.classList.toggle('fingers', s.thumbs);
+			root.classList.toggle('narrow', s.narrow);
+			root.classList.toggle('tall', s.tall);
+			root.classList.toggle('low', s.low);
 			const now = ctx.lang();
 			// what the words depend on: say them again only when one of these changes
-			const key = `${now}|${a.on}|${a.result}|${s.inverted}|${a.found.join('')}|${open}`;
-			if (key !== lastKey || now !== lang) {
+			let sig = (a.on ? 1 : 0) + (s.inverted ? 2 : 0) + (open ? 4 : 0) + (s.compact ? 8 : 0);
+			for (let i = 0; i < a.found.length; i++) if (a.found[i]) sig += 16 << i;
+			if (sig !== lastSig || now !== lang || a.result !== lastResult || s.w !== lastW || s.h !== lastH) {
+				if (now !== lang) shown.ring = -1;
 				lang = now;
-				lastKey = key;
+				lastSig = sig;
+				lastResult = a.result;
+				lastW = s.w;
+				lastH = s.h;
 				words(a, s);
 				if (open) {
-					layout();
+					layout(s);
 					const f = fit(big, bigCss);
 					bigView = { ...bigView };
 					paint(big, f.px, f.unit, bigView, a, s);
@@ -389,7 +437,7 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 			sinceMini += dt;
 			if (sinceMini > 0.09) {
 				sinceMini = 0;
-				const css = s.compact ? 104 : 168;
+				const css = !s.compact ? 168 : s.narrow ? 84 : s.low ? 80 : 88;
 				const f = fit(miniCanvas, css);
 				miniView.cx = a.x;
 				miniView.cz = a.z;
@@ -397,13 +445,22 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 				paint(miniCanvas, f.px, f.unit, miniView, a, s);
 			}
 		},
-		clock(show, seconds = 0, under = '', low = false) {
+		clock(show, seconds = 0, ring = 0, of = 0, low = false) {
 			if (clock.hidden === show) clock.hidden = !show;
 			if (!show) return;
-			const text = seconds.toFixed(1);
-			if (clockNum.textContent !== text) clockNum.textContent = text;
-			if (clockSub.textContent !== under) clockSub.textContent = under;
-			clock.classList.toggle('low', low);
+			const tenths = Math.round(seconds * 10);
+			if (tenths !== shown.tenths) {
+				shown.tenths = tenths;
+				clockNum.textContent = (tenths / 10).toFixed(1);
+			}
+			if (ring * 100 + of !== shown.ring) {
+				shown.ring = ring * 100 + of;
+				clockSub.textContent = ctx.t(`Ring ${ring} of ${of}`, `고리 ${ring} / ${of}`);
+			}
+			if (low !== shown.low) {
+				shown.low = low;
+				clock.classList.toggle('low', low);
+			}
 		},
 		gain(text) {
 			clockGain.textContent = text;
@@ -412,12 +469,26 @@ export function makeChart(ctx: GameContext, calls: ChartCalls): Chart {
 			void clockGain.offsetWidth;
 			clockGain.classList.add('on');
 		},
-		arrow(show, x = 0, y = 0, turn = 0, label = '') {
+		arrow(show, x = 0, y = 0, turn = 0, metres = 0) {
 			if (arrow.hidden === show) arrow.hidden = !show;
 			if (!show) return;
-			arrow.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-			arrowTip.style.transform = `rotate(${turn.toFixed(3)}rad)`;
-			if (arrowText.textContent !== label) arrowText.textContent = label;
+			// to the half pixel and the hundredth of a turn: an arrow that is not moving writes nothing
+			const px = Math.round(x * 2) / 2;
+			const py = Math.round(y * 2) / 2;
+			const tq = Math.round(turn * 100) / 100;
+			if (px !== shown.x || py !== shown.y) {
+				shown.x = px;
+				shown.y = py;
+				arrow.style.transform = `translate(${px}px, ${py}px)`;
+			}
+			if (tq !== shown.turn) {
+				shown.turn = tq;
+				arrowTip.style.transform = `rotate(${tq}rad)`;
+			}
+			if (metres !== shown.metres) {
+				shown.metres = metres;
+				arrowText.textContent = `${metres} m`;
+			}
 		},
 		dispose() {
 			root.remove();
