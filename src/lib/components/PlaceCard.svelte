@@ -67,7 +67,7 @@
 				class="fort-zoom"
 				style:--fx={place.x / VB.w}
 				style:--fy={place.y / VB.h}
-				onclick={() => openStoryMap()}
+				onclick={() => openStoryMap(block.place)}
 				aria-label="Open map at {place.name}"
 			>
 				<img class="zoom-map" src="/map.svg" alt="" loading="lazy" decoding="async" />

@@ -86,7 +86,7 @@
 		style:--c={colour}
 		bind:clientWidth={tw}
 		bind:clientHeight={th}
-		onclick={() => openStoryMap()}
+		onclick={() => openStoryMap(placeId)}
 		aria-label="Open map at {place.name}"
 	>
 		<div class="world" {@attach fly}>
