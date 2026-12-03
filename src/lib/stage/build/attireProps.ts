@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
-import { stripGeo } from './relicSurface';
+import { paintCanvas, stripGeo } from './relicSurface';
 import { cached, cloth, leather } from './attireCloth';
 import { lump } from './attireShape';
 import { Y, type Figure } from './attire';
@@ -248,4 +248,117 @@ export const gourd: Prop = (m, fig) => {
 	const x = -at.rx - 0.03;
 	const skin = cloth(m, '#c9a85a');
 	return [lump(skin, 0.05, 0.06, 0.05, x, 0.86, 0.04), lump(skin, 0.035, 0.04, 0.035, x, 0.95, 0.04)];
+};
+
+/** A spear stood at one side: a plain shaft and a leaf-shaped head of iron, or of chipped stone (석노) for the Sushen. */
+export const spear =
+	(o: { stone?: boolean; tassel?: string; length?: number; side?: 1 | -1 } = {}): Prop =>
+	(m) => {
+		const g = new THREE.Group();
+		const len = o.length ?? 2.05;
+		g.add(shade(new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.016, len, 8), m.wood)).translateY(len / 2));
+		const leaf = new THREE.Shape();
+		leaf.moveTo(0, 0);
+		leaf.quadraticCurveTo(0.032, 0.07, 0, 0.24);
+		leaf.quadraticCurveTo(-0.032, 0.07, 0, 0);
+		const stone = cloth(m, '#4a4842', { rough: 0.9 });
+		const head = shade(new THREE.Mesh(new THREE.ExtrudeGeometry(leaf, { depth: 0.01, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 1 }), o.stone ? stone : m.steel));
+		head.position.set(0, len - 0.01, -0.005);
+		g.add(head);
+		// the socket, bound with cord
+		g.add(lump(o.stone ? cloth(m, '#6a5236') : m.steel, 0.018, 0.04, 0.018, 0, len - 0.03, 0));
+		if (o.tassel) g.add(new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(0, len - 0.06, 0.02), new THREE.Vector3(0.01, len - 0.18, 0.04), new THREE.Vector3(0.015, len - 0.3, 0.05)], width: (t) => 0.02 + t * 0.03, face: new THREE.Vector3(0, 0, 1), sway: 0.04, swayPow: 1.3, segU: 2, segV: 12, uv: 'metres' }), cloth(m, o.tassel)));
+		// at the wearer's left, or with `side: -1` at the right
+		g.position.set((o.side ?? 1) * 0.44, 0, 0.1);
+		return [g];
+	};
+
+/**
+ * The Hayato shield (隼人盾), stood at the right: a tall board painted white, with a double scroll of red and
+ * black in the middle and saw-teeth at the head and the foot. Fifteen of them were found in a well at the
+ * Heijō palace site, of the early eighth century: 1.5 m tall and about half a metre wide.
+ */
+export const hayatoShield: Prop = (m) => {
+	const face = cached(m, 'prop:hayato-shield', () => {
+		const W = 256;
+		const H = 768;
+		const [c, g] = paintCanvas(W, H);
+		g.fillStyle = '#efe9da';
+		g.fillRect(0, 0, W, H);
+		// saw-teeth, black over red, at the head and the foot
+		const teeth = (y: number, dir: 1 | -1) => {
+			for (const [col, depth] of [
+				['#b3201f', 70],
+				['#151316', 46]
+			] as const) {
+				g.fillStyle = col;
+				g.beginPath();
+				g.moveTo(0, y);
+				const n = 6;
+				for (let i = 0; i <= n; i++) {
+					const x = (i / n) * W;
+					g.lineTo(x, y);
+					if (i < n) g.lineTo(x + W / n / 2, y + dir * depth);
+				}
+				g.lineTo(W, y);
+				g.closePath();
+				g.fill();
+			}
+		};
+		teeth(0, 1);
+		teeth(H, -1);
+		// the double scroll: two spirals joined into an S, a band of red with a band of black laid inside it
+		const R = 98;
+		const R0 = 34;
+		const turns = 1.5;
+		const spiral = (cy: number, down: boolean): [number, number][] => {
+			// the top spiral winds out clockwise and ends at its foot; the bottom one begins at its head and winds in: one unbroken line
+			const pts: [number, number][] = [];
+			const end = Math.PI / 2;
+			for (let t = 0; t <= 1.0001; t += 0.01) {
+				const r = R0 + (R - R0) * t;
+				const a = down ? -Math.PI / 2 - Math.PI * 2 * turns * (1 - t) : end - Math.PI * 2 * turns * (1 - t);
+				pts.push([W / 2 + Math.cos(a) * r, cy + Math.sin(a) * r]);
+			}
+			return pts;
+		};
+		const inner = (pts: [number, number][], cy: number, by: number): [number, number][] => pts.map(([x, y]) => {
+			const dx = x - W / 2;
+			const dy = y - cy;
+			const d = Math.hypot(dx, dy) || 1;
+			return [x - (dx / d) * by, y - (dy / d) * by];
+		});
+		const topC = H / 2 - R;
+		const botC = H / 2 + R;
+		const top = spiral(topC, false);
+		// the bottom spiral, read from its outer end inwards, mirrors the top read from its centre outwards
+		const bot = spiral(botC, true).reverse();
+		const stroke = (pts: [number, number][], col: string, w: number) => {
+			g.strokeStyle = col;
+			g.lineWidth = w;
+			g.lineCap = 'round';
+			g.lineJoin = 'round';
+			g.beginPath();
+			pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+			g.stroke();
+		};
+		stroke([...top, ...bot], '#b3201f', 22);
+		stroke(inner(top, topC, 19), '#151316', 14);
+		stroke(inner(bot, botC, 19), '#151316', 14);
+		const tex = m.kit.own(new THREE.CanvasTexture(c));
+		tex.colorSpace = THREE.SRGBColorSpace;
+		const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 });
+		mat.userData.owned = true;
+		return mat;
+	});
+	const g = new THREE.Group();
+	const board = shade(new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.5, 0.025), [m.wood, m.wood, m.wood, m.wood, face, m.wood]));
+	board.position.y = 0.75;
+	g.add(board);
+	// horsehair along the head, as on the board
+	g.add(lump(cloth(m, '#1a1816', { rough: 1 }), 0.25, 0.04, 0.02, 0, 1.52, -0.005));
+	g.position.set(-0.4, 0.02, 0.1);
+	g.rotation.y = 0.22;
+	g.rotation.z = -0.05;
+	return [g];
 };

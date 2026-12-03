@@ -1,0 +1,897 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+/**
+ * The body under the clothes in the hall of dress: a man and a woman modelled by Quaternius
+ * ("Universal Base Characters", CC0; see static/models/ubc/LICENSE.txt), in place of a form lofted
+ * from ellipses. Each is a skinned mesh in a T-pose. Here it is given a build, posed, and baked to
+ * plain geometry at the hall's standard height of 1.72 m, and then measured: the trunk, the legs
+ * and the head as sections by height, the arms as radii along their length. Every garment is cut
+ * from those measures, so the cloth lies on this body and not on a guess at it.
+ *
+ * The models are loaded once (`loadBodies`), before the hall is built. If they cannot be had, the
+ * hall falls back to its lofted form.
+ */
+
+const H0 = 1.72;
+
+/* ------------------------------------------------------------------ builds */
+
+/** How a body differs from the model as drawn. Girths are multipliers; `shoulders`, `drop` are metres and radians. */
+export type Build = {
+	/** Chest and shoulders across, and front to back. */
+	chest?: number;
+	chestDepth?: number;
+	/** The breast alone, forward of the spine. */
+	bust?: number;
+	waist?: number;
+	/** The belly alone, forward of the spine. */
+	belly?: number;
+	hips?: number;
+	/** The seat alone, behind the spine. */
+	seat?: number;
+	arms?: number;
+	legs?: number;
+	neck?: number;
+	/** The shoulders let down: radians the collarbones slope below the model's. */
+	drop?: number;
+	head?: number;
+};
+
+export type BuildName = 'average' | 'heroic' | 'large' | 'stout' | 'slight' | 'elder' | 'youth' | 'child' | 'curvy';
+
+/** The model is drawn as a comic-book hero. These bring it to an ordinary person, the base every other build starts from. */
+const BASE: Record<'man' | 'woman', Required<Build>> = {
+	man: { chest: 0.9, chestDepth: 0.9, bust: 1, waist: 1.02, belly: 1, hips: 0.95, seat: 0.9, arms: 0.84, legs: 0.9, neck: 0.9, drop: 0.1, head: 0.97 },
+	woman: { chest: 0.97, chestDepth: 0.96, bust: 0.9, waist: 1.04, belly: 1, hips: 0.9, seat: 0.88, arms: 0.9, legs: 0.9, neck: 0.95, drop: 0.1, head: 0.98 }
+};
+
+const BUILDS: Record<BuildName, Build> = {
+	average: {},
+	/** A fighting man or a god in his strength: nearer the model as drawn. */
+	heroic: { chest: 1.07, chestDepth: 1.05, arms: 1.12, legs: 1.06, neck: 1.08, drop: 0.7 },
+	/** Tall and heavy: a river god, a dragon king. */
+	large: { chest: 1.12, chestDepth: 1.16, waist: 1.2, belly: 1.3, hips: 1.1, arms: 1.16, legs: 1.1, neck: 1.15, drop: 0.9 },
+	/** Short and round. */
+	stout: { chest: 1.06, chestDepth: 1.12, waist: 1.24, belly: 1.42, hips: 1.1, arms: 1.06, legs: 1.04, neck: 1.12 },
+	slight: { chest: 0.94, chestDepth: 0.94, waist: 0.96, hips: 0.96, arms: 0.9, legs: 0.94, neck: 0.94, drop: 1.2 },
+	/** Old: thin in the limbs, the shoulders fallen. */
+	elder: { chest: 0.95, chestDepth: 0.98, waist: 1.04, belly: 1.08, arms: 0.86, legs: 0.9, neck: 0.92, drop: 1.5 },
+	youth: { chest: 0.93, chestDepth: 0.93, waist: 0.97, hips: 0.95, arms: 0.88, legs: 0.93, neck: 0.92, drop: 1.1, head: 1.03 },
+	/** A child: a larger head on a narrow body. */
+	child: { chest: 0.88, chestDepth: 0.92, bust: 0.7, waist: 1.02, hips: 0.9, seat: 0.95, arms: 0.84, legs: 0.9, neck: 0.9, drop: 1.2, head: 1.16 },
+	/** A full figure: the waist drawn in, the breast and hips left as the model has them. */
+	curvy: { chest: 1.0, bust: 1.13, waist: 0.93, hips: 1.08, seat: 1.1, legs: 1.05 }
+};
+
+function resolve(woman: boolean, build: BuildName | Build | undefined): Required<Build> {
+	const base = BASE[woman ? 'woman' : 'man'];
+	const over = typeof build === 'string' ? BUILDS[build] : (build ?? {});
+	const out = { ...base };
+	for (const k of Object.keys(over) as (keyof Build)[]) out[k] = base[k] * (over[k] ?? 1);
+	return out;
+}
+
+/* ------------------------------------------------------------------ the models */
+
+type Part = { pos: Float32Array; nor: Float32Array; uv: Float32Array; index: Uint32Array; ji: Uint16Array; jw: Float32Array; count: number };
+
+type Raw = {
+	root: THREE.Object3D;
+	bones: THREE.Bone[];
+	byName: Map<string, number>;
+	inverses: THREE.Matrix4[];
+	rest: { p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3 }[];
+	skin: Part;
+	brows: Part;
+	eyes: Part;
+	/** Per vertex of the skin: how much of it belongs to an arm, to the head, to the left leg, to a foot. */
+	armW: Float32Array;
+	headW: Float32Array;
+	legW: Float32Array;
+	footW: Float32Array;
+	image: HTMLImageElement;
+};
+
+let RAW: { man: Raw; woman: Raw; eye: HTMLImageElement } | null = null;
+let loading: Promise<boolean> | null = null;
+
+const ARM_BONE = /^(upperarm|lowerarm|hand|thumb|index|middle|ring|pinky)/;
+
+function partOf(mesh: THREE.SkinnedMesh): Part {
+	const g = mesh.geometry;
+	const count = g.attributes.position.count;
+	const read = (name: string, size: number): Float32Array => {
+		const a = g.attributes[name];
+		const out = new Float32Array(count * size);
+		if (!a) return out;
+		for (let i = 0; i < count; i++) for (let c = 0; c < size; c++) out[i * size + c] = a.getComponent(i, c);
+		return out;
+	};
+	const ji = new Uint16Array(count * 4);
+	const sk = g.attributes.skinIndex;
+	for (let i = 0; i < count; i++) for (let c = 0; c < 4; c++) ji[i * 4 + c] = sk.getComponent(i, c);
+	const jw = read('skinWeight', 4);
+	for (let i = 0; i < count; i++) {
+		const s = jw[i * 4] + jw[i * 4 + 1] + jw[i * 4 + 2] + jw[i * 4 + 3] || 1;
+		for (let c = 0; c < 4; c++) jw[i * 4 + c] /= s;
+	}
+	const idx = g.index;
+	const index = new Uint32Array(idx ? idx.count : count);
+	for (let i = 0; i < index.length; i++) index[i] = idx ? idx.getX(i) : i;
+	return { pos: read('position', 3), nor: read('normal', 3), uv: read('uv', 2), index, ji, jw, count };
+}
+
+function rawOf(scene: THREE.Object3D, image: HTMLImageElement): Raw {
+	const meshes: THREE.SkinnedMesh[] = [];
+	scene.traverse((o) => {
+		if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh);
+	});
+	meshes.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
+	const skinMesh = meshes[0];
+	const named = (re: RegExp) => meshes.find((x) => re.test((x.material as THREE.Material).name)) ?? meshes[1];
+	const bones = skinMesh.skeleton.bones;
+	const byName = new Map<string, number>();
+	bones.forEach((b, i) => byName.set(b.name, i));
+	scene.updateMatrixWorld(true);
+	const skin = partOf(skinMesh);
+	const sum = (re: RegExp): Float32Array => {
+		const pick = bones.map((b) => re.test(b.name));
+		const out = new Float32Array(skin.count);
+		for (let i = 0; i < skin.count; i++) for (let c = 0; c < 4; c++) if (pick[skin.ji[i * 4 + c]]) out[i] += skin.jw[i * 4 + c];
+		return out;
+	};
+	return {
+		root: scene,
+		bones,
+		byName,
+		inverses: skinMesh.skeleton.boneInverses.map((m) => m.clone()),
+		rest: bones.map((b) => ({ p: b.position.clone(), q: b.quaternion.clone(), s: b.scale.clone() })),
+		skin,
+		brows: partOf(named(/Hair/i)),
+		eyes: partOf(named(/Eye/i)),
+		armW: sum(ARM_BONE),
+		headW: sum(/^Head/),
+		legW: sum(/^(thigh|calf|foot|ball)_l/),
+		footW: sum(/^(foot|ball)/),
+		image
+	};
+}
+
+function loadImage(url: string): Promise<HTMLImageElement> {
+	return new Promise((done, fail) => {
+		const img = new Image();
+		img.onload = () => done(img);
+		img.onerror = () => fail(new Error(`could not load ${url}`));
+		img.src = url;
+	});
+}
+
+/** Fetch the two bodies and their skins. Resolves `false` if they cannot be had; the hall then stands on its lofted form. */
+export function loadBodies(base = '/models/ubc/'): Promise<boolean> {
+	if (RAW) return Promise.resolve(true);
+	if (loading) return loading;
+	const gltf = new GLTFLoader();
+	loading = Promise.all([gltf.loadAsync(`${base}man.gltf`), gltf.loadAsync(`${base}woman.gltf`), loadImage(`${base}man.jpg`), loadImage(`${base}woman.jpg`), loadImage(`${base}eye.png`)])
+		.then(([man, woman, manSkin, womanSkin, eye]) => {
+			RAW = { man: rawOf(man.scene, manSkin), woman: rawOf(woman.scene, womanSkin), eye };
+			return true;
+		})
+		.catch((err) => {
+			console.warn('stage: the body models did not load; the hall of dress uses its lofted form', err);
+			loading = null;
+			return false;
+		});
+	return loading;
+}
+
+export const bodiesReady = (): boolean => !!RAW;
+
+/* ------------------------------------------------------------------ posing */
+
+/** Where an arm points: unit vectors for the upper arm, the forearm and the hand, and where the thumb lies. */
+export type ArmAim = { up: THREE.Vector3; fore: THREE.Vector3; hand: THREE.Vector3; thumb: THREE.Vector3 };
+
+const _q = new THREE.Quaternion();
+const _p = new THREE.Quaternion();
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+
+/** Turn a bone, and all that hangs from it, by a rotation given in the model's own space. */
+function turn(bone: THREE.Object3D, world: THREE.Quaternion): void {
+	bone.parent!.getWorldQuaternion(_p);
+	bone.quaternion.premultiply(_p).premultiply(world);
+	bone.quaternion.premultiply(_p.invert());
+	bone.updateMatrixWorld(true);
+}
+
+const at = (b: THREE.Object3D) => b.getWorldPosition(new THREE.Vector3());
+
+/** The angle from `a` to `b` about `axis`, both taken square to it. */
+function about(axis: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3): number {
+	const pa = a.clone().addScaledVector(axis, -a.dot(axis));
+	const pb = b.clone().addScaledVector(axis, -b.dot(axis));
+	if (pa.lengthSq() < 1e-10 || pb.lengthSq() < 1e-10) return 0;
+	return Math.atan2(axis.dot(_a.crossVectors(pa, pb)), pa.dot(pb));
+}
+
+function setPose(raw: Raw, b: Required<Build>, arms: ArmAim[] | null): void {
+	raw.bones.forEach((bone, i) => {
+		bone.position.copy(raw.rest[i].p);
+		bone.quaternion.copy(raw.rest[i].q);
+		bone.scale.copy(raw.rest[i].s);
+	});
+	raw.root.updateMatrixWorld(true);
+	const B = (n: string) => raw.bones[raw.byName.get(n)!];
+	B('Head').scale.multiplyScalar(b.head);
+	B('Head').updateMatrixWorld(true);
+	[1, -1].forEach((s, i) => {
+		const x = s > 0 ? '_l' : '_r';
+		// the collarbones slope down from the breastbone, and the whole arm with them
+		turn(B(`clavicle${x}`), _q.setFromAxisAngle(_a.set(0, 0, 1), -s * b.drop));
+		// a narrower chest or hip carries its arm or leg in with it
+		const thigh = B(`thigh${x}`);
+		const foot = B(`foot${x}`);
+		for (const [bone, k] of [
+			[B(`upperarm${x}`), b.chest],
+			[thigh, b.hips]
+		] as [THREE.Bone, number][]) {
+			bone.parent!.getWorldQuaternion(_p);
+			bone.position.add(_b.set(at(bone).x * (k - 1), 0, 0).applyQuaternion(_p.invert()));
+			bone.updateMatrixWorld(true);
+		}
+		// the legs stand a little closer together than the model's
+		const lean = Math.atan2(Math.abs(at(thigh).x) * 0.2, at(thigh).y - at(foot).y);
+		turn(thigh, _q.setFromAxisAngle(_a.set(0, 0, 1), -s * lean));
+		turn(foot, _q.setFromAxisAngle(_a.set(0, 0, 1), s * lean));
+		// the fingers lie a little curled, as a hand at rest
+		const hand = B(`hand${x}`);
+		const along = at(B(`middle_01${x}`)).sub(at(hand)).normalize();
+		const thumbSide = at(B(`index_01${x}`)).sub(at(B(`pinky_01${x}`))).normalize();
+		const palm = new THREE.Vector3().crossVectors(along, thumbSide).multiplyScalar(s).normalize();
+		const curl = new THREE.Vector3().crossVectors(along, palm).normalize();
+		for (const f of ['index', 'middle', 'ring', 'pinky'])
+			for (const [j, ang] of [
+				['01', 0.3],
+				['02', 0.36],
+				['03', 0.22]
+			] as [string, number][])
+				turn(B(`${f}_${j}${x}`), _q.setFromAxisAngle(curl, ang * (f === 'pinky' ? 1.25 : f === 'index' ? 0.8 : 1)));
+		if (!arms) return;
+		const aim = arms[i];
+		const upper = B(`upperarm${x}`);
+		const lower = B(`lowerarm${x}`);
+		turn(upper, _q.setFromUnitVectors(at(lower).sub(at(upper)).normalize(), aim.up.clone().normalize()));
+		turn(lower, _q.setFromUnitVectors(at(hand).sub(at(lower)).normalize(), aim.fore.clone().normalize()));
+		const thumbNow = () => at(B(`index_01${x}`)).sub(at(B(`pinky_01${x}`))).normalize();
+		// the forearm turns part of the way to bring the thumb round; the wrist does the rest
+		const foreAxis = at(hand).sub(at(lower)).normalize();
+		turn(lower, _q.setFromAxisAngle(foreAxis, about(foreAxis, thumbNow(), aim.thumb) * 0.45));
+		turn(hand, _q.setFromUnitVectors(at(B(`middle_01${x}`)).sub(at(hand)).normalize(), aim.hand.clone().normalize()));
+		const handAxis = at(B(`middle_01${x}`)).sub(at(hand)).normalize();
+		turn(hand, _q.setFromAxisAngle(handAxis, about(handAxis, thumbNow(), aim.thumb)));
+	});
+	raw.root.updateMatrixWorld(true);
+}
+
+/** An arm hanging by the side: how the body stands to be measured. */
+const restAim = (s: number): ArmAim => ({
+	up: new THREE.Vector3(s * 0.16, -0.985, -0.03).normalize(),
+	fore: new THREE.Vector3(s * 0.07, -0.975, 0.21).normalize(),
+	hand: new THREE.Vector3(s * 0.03, -0.98, 0.2).normalize(),
+	thumb: new THREE.Vector3(-s * 0.35, 0, 1).normalize()
+});
+
+/** Skin a part to the bones as they stand: positions and normals in the model's space. */
+function skinned(raw: Raw, part: Part): { pos: Float32Array; nor: Float32Array } {
+	const mats = raw.bones.map((bone, i) => new THREE.Matrix4().multiplyMatrices(bone.matrixWorld, raw.inverses[i]).elements);
+	const pos = new Float32Array(part.count * 3);
+	const nor = new Float32Array(part.count * 3);
+	for (let i = 0; i < part.count; i++) {
+		const x = part.pos[i * 3];
+		const y = part.pos[i * 3 + 1];
+		const z = part.pos[i * 3 + 2];
+		const nx = part.nor[i * 3];
+		const ny = part.nor[i * 3 + 1];
+		const nz = part.nor[i * 3 + 2];
+		let px = 0;
+		let py = 0;
+		let pz = 0;
+		let qx = 0;
+		let qy = 0;
+		let qz = 0;
+		for (let c = 0; c < 4; c++) {
+			const w = part.jw[i * 4 + c];
+			if (!w) continue;
+			const e = mats[part.ji[i * 4 + c]];
+			px += w * (e[0] * x + e[4] * y + e[8] * z + e[12]);
+			py += w * (e[1] * x + e[5] * y + e[9] * z + e[13]);
+			pz += w * (e[2] * x + e[6] * y + e[10] * z + e[14]);
+			qx += w * (e[0] * nx + e[4] * ny + e[8] * nz);
+			qy += w * (e[1] * nx + e[5] * ny + e[9] * nz);
+			qz += w * (e[2] * nx + e[6] * ny + e[10] * nz);
+		}
+		const l = Math.hypot(qx, qy, qz) || 1;
+		pos.set([px, py, pz], i * 3);
+		nor.set([qx / l, qy / l, qz / l], i * 3);
+	}
+	return { pos, nor };
+}
+
+/** The spine's line front to back, in the model's space: what the trunk is let out from. */
+const SPINE_Z = -0.03;
+
+/**
+ * Let the body out or take it in. Each bone moves the points it holds about its own line: a limb about
+ * its axis, the trunk about the spine (the breast and belly forward of it, the seat behind). A point
+ * shared between bones takes its share from each, so the build changes smoothly across a joint.
+ */
+function girth(raw: Raw, part: Part, pos: Float32Array, b: Required<Build>): void {
+	type Op = (x: number, y: number, z: number, out: number[]) => void;
+	const head = raw.bones.map((bone) => at(bone));
+	const limb = (i: number, to: number, s: number): Op => {
+		const h = head[i];
+		const d = head[to].clone().sub(h).normalize();
+		return (x, y, z, out) => {
+			const vx = x - h.x;
+			const vy = y - h.y;
+			const vz = z - h.z;
+			const k = vx * d.x + vy * d.y + vz * d.z;
+			out[0] = h.x + d.x * k + (vx - d.x * k) * s;
+			out[1] = h.y + d.y * k + (vy - d.y * k) * s;
+			out[2] = h.z + d.z * k + (vz - d.z * k) * s;
+		};
+	};
+	const ball = (i: number, s: number): Op => {
+		const h = head[i];
+		return (x, y, z, out) => {
+			out[0] = h.x + (x - h.x) * s;
+			out[1] = h.y + (y - h.y) * s;
+			out[2] = h.z + (z - h.z) * s;
+		};
+	};
+	const trunk = (sx: number, front: number, back: number): Op => (x, y, z, out) => {
+		out[0] = x * sx;
+		out[1] = y;
+		out[2] = SPINE_Z + (z - SPINE_Z) * (z > SPINE_Z ? front : back);
+	};
+	const same: Op = (x, y, z, out) => {
+		out[0] = x;
+		out[1] = y;
+		out[2] = z;
+	};
+	const I = (n: string) => raw.byName.get(n)!;
+	const ops: Op[] = raw.bones.map((bone, i) => {
+		const n = bone.name;
+		const x = n.endsWith('_r') ? '_r' : '_l';
+		if (n.startsWith('upperarm')) return limb(i, I(`lowerarm${x}`), b.arms);
+		if (n.startsWith('lowerarm')) return limb(i, I(`hand${x}`), b.arms);
+		if (ARM_BONE.test(n)) return ball(I(`hand${x}`), Math.sqrt(b.arms));
+		if (n.startsWith('thigh')) return limb(i, I(`calf${x}`), b.legs);
+		if (n.startsWith('calf') || n.startsWith('foot') || n.startsWith('ball')) return limb(I(`calf${x}`), I(`foot${x}`), b.legs);
+		if (n === 'pelvis') return trunk(b.hips, b.hips * Math.sqrt(b.belly), b.hips * b.seat);
+		if (n === 'spine_01') return trunk(b.waist, b.waist * b.belly, b.waist);
+		if (n === 'spine_02') return trunk(b.waist, b.waist * Math.sqrt(b.belly), b.waist);
+		if (n === 'spine_03' || n.startsWith('clavicle')) return trunk(b.chest, b.chestDepth * b.bust, b.chestDepth);
+		if (n === 'neck_01') return trunk(b.neck, b.neck, b.neck);
+		return same;
+	});
+	const out = [0, 0, 0];
+	for (let i = 0; i < part.count; i++) {
+		const x = pos[i * 3];
+		const y = pos[i * 3 + 1];
+		const z = pos[i * 3 + 2];
+		let px = 0;
+		let py = 0;
+		let pz = 0;
+		for (let c = 0; c < 4; c++) {
+			const w = part.jw[i * 4 + c];
+			if (!w) continue;
+			ops[part.ji[i * 4 + c]](x, y, z, out);
+			px += w * out[0];
+			py += w * out[1];
+			pz += w * out[2];
+		}
+		pos[i * 3] = px;
+		pos[i * 3 + 1] = py;
+		pos[i * 3 + 2] = pz;
+	}
+}
+
+/** Pose and build one part; the shoulders move in or out with the chest so the arm still sits on it. */
+function made(raw: Raw, part: Part, b: Required<Build>): { pos: Float32Array; nor: Float32Array } {
+	const out = skinned(raw, part);
+	girth(raw, part, out.pos, b);
+	return out;
+}
+
+/* ------------------------------------------------------------------ measuring */
+
+type Row = { y: number; rx: number; rz: number; cx: number; cz: number; gap: number };
+
+/** How far the real body stands outside its fitted ellipse, by height and by angle round it. */
+export type Relief = { top: number; step: number; rows: number; bins: number; data: Float32Array };
+
+const BINS = 96;
+
+/** The ellipse's radius at an angle from straight ahead. */
+export const ellipseAt = (rx: number, rz: number, a: number): number => 1 / Math.hypot(Math.sin(a) / rx, Math.cos(a) / rz);
+
+/** Read a relief at a height and an angle (radians from straight ahead, toward +X). */
+export function reliefAt(g: Relief, y: number, a: number): number {
+	const fr = THREE.MathUtils.clamp((g.top - y) / g.step, 0, g.rows - 1);
+	const r0 = Math.floor(fr);
+	const r1 = Math.min(g.rows - 1, r0 + 1);
+	const fa = ((((a / (Math.PI * 2)) % 1) + 1) % 1) * g.bins;
+	const a0 = Math.floor(fa) % g.bins;
+	const a1 = (a0 + 1) % g.bins;
+	const ka = fa - Math.floor(fa);
+	const kr = fr - r0;
+	const top = g.data[r0 * g.bins + a0] * (1 - ka) + g.data[r0 * g.bins + a1] * ka;
+	const bot = g.data[r1 * g.bins + a0] * (1 - ka) + g.data[r1 * g.bins + a1] * ka;
+	return top * (1 - kr) + bot * kr;
+}
+
+/**
+ * Cut the body with level planes. Each cut gives an ellipse as wide and as deep as the body there (the
+ * cut of every garment), and a relief: how far the body really stands outside that ellipse at each
+ * angle, which is what cloth is laid out over so that no corner of the body comes through it.
+ * `pick` says which triangles count; `centred` holds the ellipse on the body's middle line.
+ */
+function sections(pos: Float32Array, index: Uint32Array, pick: (v: number) => boolean, yTop: number, yBot: number, step: number, centred: boolean): { rows: Row[]; relief: Relief } {
+	const n = Math.round((yTop - yBot) / step);
+	const pts: number[][] = Array.from({ length: n + 1 }, () => []);
+	for (let t = 0; t < index.length; t += 3) {
+		const a = index[t];
+		const b = index[t + 1];
+		const c = index[t + 2];
+		if (!pick(a) || !pick(b) || !pick(c)) continue;
+		const ya = pos[a * 3 + 1];
+		const yb = pos[b * 3 + 1];
+		const yc = pos[c * 3 + 1];
+		const lo = Math.min(ya, yb, yc);
+		const hi = Math.max(ya, yb, yc);
+		const r0 = Math.max(0, Math.ceil((yTop - hi) / step));
+		const r1 = Math.min(n, Math.floor((yTop - lo) / step));
+		for (let r = r0; r <= r1; r++) {
+			const y = yTop - r * step;
+			for (const [p, q] of [
+				[a, b],
+				[b, c],
+				[c, a]
+			]) {
+				const y0 = pos[p * 3 + 1];
+				const y1 = pos[q * 3 + 1];
+				if ((y0 - y) * (y1 - y) > 0 || y0 === y1) continue;
+				const k = (y - y0) / (y1 - y0);
+				pts[r].push(pos[p * 3] + (pos[q * 3] - pos[p * 3]) * k, pos[p * 3 + 2] + (pos[q * 3 + 2] - pos[p * 3 + 2]) * k);
+			}
+		}
+	}
+	const raw: (Row | null)[] = [];
+	for (let r = 0; r <= n; r++) {
+		const p = pts[r];
+		if (p.length < 12) {
+			raw.push(null);
+			continue;
+		}
+		let x0 = Infinity;
+		let x1 = -Infinity;
+		let z0 = Infinity;
+		let z1 = -Infinity;
+		let gap = Infinity;
+		for (let i = 0; i < p.length; i += 2) {
+			x0 = Math.min(x0, p[i]);
+			x1 = Math.max(x1, p[i]);
+			z0 = Math.min(z0, p[i + 1]);
+			z1 = Math.max(z1, p[i + 1]);
+			gap = Math.min(gap, Math.abs(p[i]));
+		}
+		raw.push({ y: yTop - r * step, cx: centred ? 0 : (x0 + x1) / 2, cz: (z0 + z1) / 2, rx: Math.max(0.004, centred ? Math.max(-x0, x1) : (x1 - x0) / 2), rz: Math.max(0.004, (z1 - z0) / 2), gap });
+	}
+	// each row gives a little to its neighbours, so one stray point puts no ridge in a coat
+	const near = (r: number, d: number): Row | null => raw[r + d] ?? raw[r];
+	const smooth = raw.map((row, r) => {
+		if (!row) return null;
+		const a = near(r, -1)!;
+		const c = near(r, 1)!;
+		return { y: row.y, gap: row.gap, rx: (a.rx + row.rx * 2 + c.rx) / 4, rz: (a.rz + row.rz * 2 + c.rz) / 4, cx: (a.cx + row.cx * 2 + c.cx) / 4, cz: (a.cz + row.cz * 2 + c.cz) / 4 };
+	});
+	const data = new Float32Array((n + 1) * BINS);
+	for (let r = 0; r <= n; r++) {
+		const row = smooth[r];
+		if (!row) continue;
+		const p = pts[r];
+		// every crossing of a triangle is a short line: walk along it so no angle between its ends is missed
+		for (let i = 0; i + 3 < p.length; i += 4) {
+			const ax = p[i] - row.cx;
+			const az = p[i + 1] - row.cz;
+			const bx = p[i + 2] - row.cx;
+			const bz = p[i + 3] - row.cz;
+			const steps = Math.max(1, Math.ceil((Math.abs(Math.atan2(ax * bz - az * bx, ax * bx + az * bz)) / (Math.PI * 2)) * BINS * 2));
+			for (let j = 0; j <= steps; j++) {
+				const x = ax + ((bx - ax) * j) / steps;
+				const z = az + ((bz - az) * j) / steps;
+				const ang = Math.atan2(x, z);
+				const bin = Math.floor(((((ang / (Math.PI * 2)) % 1) + 1) % 1) * BINS) % BINS;
+				const over = Math.hypot(x, z) - ellipseAt(row.rx, row.rz, ang);
+				if (over > data[r * BINS + bin]) data[r * BINS + bin] = over;
+			}
+		}
+	}
+	// a bin takes the greater of itself and its neighbours: cloth clears the body between samples too
+	const wide = new Float32Array(data.length);
+	for (let r = 0; r <= n; r++)
+		for (let b = 0; b < BINS; b++) {
+			let m = 0;
+			for (const dr of [-1, 0, 1]) {
+				const rr = r + dr;
+				if (rr < 0 || rr > n) continue;
+				for (const db of [-1, 0, 1]) m = Math.max(m, data[rr * BINS + ((b + db + BINS) % BINS)] * (dr || db ? 0.85 : 1));
+			}
+			wide[r * BINS + b] = m;
+		}
+	// cloth does not follow every hollow: it spans from height to height. The relief it is laid over is the
+	// body's, spread two samples each way and then evened out, which is never less than the body's own, so
+	// two layers cut to different measures are carried out alike and stay one over the other
+	const K = 2;
+	const spread = new Float32Array(data.length);
+	const soft = new Float32Array(data.length);
+	for (const [from, to, fn] of [
+		[wide, spread, Math.max],
+		[spread, soft, (a: number, b: number) => a + b]
+	] as const) {
+		const mean = fn !== Math.max;
+		for (let r = 0; r <= n; r++)
+			for (let b = 0; b < BINS; b++) {
+				let m = 0;
+				let count = 0;
+				for (let dr = -K; dr <= K; dr++) {
+					const rr = Math.min(n, Math.max(0, r + dr));
+					for (let db = -K; db <= K; db++) {
+						m = fn(m, from[rr * BINS + ((b + db + BINS) % BINS)]);
+						count++;
+					}
+				}
+				to[r * BINS + b] = mean ? m / count : m;
+			}
+	}
+	return { rows: smooth.filter((r): r is Row => !!r), relief: { top: yTop, step, rows: n + 1, bins: BINS, data: soft } };
+}
+
+/** The measures of a body of one build, standing at 1.72 m. Tables run from the top down. */
+export type BodyShape = {
+	key: string;
+	woman: boolean;
+	build: Required<Build>;
+	/** The model's metres to the hall's, and how far it is lifted to stand on the floor. */
+	k: number;
+	lift: number;
+	/** Trunk (and below the fork, both legs together): `[height, half-width, half-depth, centre z]`. */
+	trunk: number[][];
+	/** The left leg: `[height, half-width, half-depth, centre x, centre z]`. */
+	leg: number[][];
+	/** The head: `[height, half-width, half-depth, centre z]`, from the crown down to the chin. */
+	head: number[][];
+	/** How far the body stands outside those ellipses: the trunk, the left leg, the head. */
+	relief: { trunk: Relief; leg: Relief; head: Relief };
+	chin: number;
+	top: number;
+	/** Where the neck leaves the shoulders. */
+	neck: number;
+	eyeY: number;
+	eyeZ: number;
+	/** The left shoulder joint, and the lengths of the upper arm, the forearm and the hand. */
+	shoulder: THREE.Vector3;
+	upper: number;
+	fore: number;
+	hand: number;
+	/** The left ankle, and the foot from heel to toe. */
+	ankle: THREE.Vector3;
+	heel: number;
+	toe: number;
+	fork: number;
+};
+
+const SHAPES = new Map<string, BodyShape | null>();
+
+/** The measures of a body, or `null` when the models are not loaded. */
+export function bodyShape(woman: boolean, build?: BuildName | Build): BodyShape | null {
+	if (!RAW) return null;
+	const b = resolve(woman, build);
+	const key = `${woman ? 'w' : 'm'}:${Object.values(b)
+		.map((v) => v.toFixed(3))
+		.join(',')}`;
+	const hit = SHAPES.get(key);
+	if (hit !== undefined) return hit;
+	const raw = woman ? RAW.woman : RAW.man;
+	// measured with the arms hanging: held out, the skin of the armpit draws the chest wide
+	setPose(raw, b, [1, -1].map(restAim));
+	const { pos } = made(raw, raw.skin, b);
+	let lo = Infinity;
+	let hi = -Infinity;
+	for (let i = 0; i < raw.skin.count; i++) {
+		lo = Math.min(lo, pos[i * 3 + 1]);
+		hi = Math.max(hi, pos[i * 3 + 1]);
+	}
+	const k = H0 / (hi - lo);
+	const lift = -lo * k;
+	for (let i = 0; i < raw.skin.count; i++) {
+		pos[i * 3] *= k;
+		pos[i * 3 + 1] = pos[i * 3 + 1] * k + lift;
+		pos[i * 3 + 2] *= k;
+	}
+	const J = (n: string) => {
+		const p = at(raw.bones[raw.byName.get(n)!]);
+		return p.multiplyScalar(k).setY(p.y + lift);
+	};
+	const index = raw.skin.index;
+	const headCut = sections(pos, index, (v) => raw.headW[v] > 0.5, H0, 1.4, 0.006, true);
+	const headRows = headCut.rows;
+	const chin = headRows[headRows.length - 1].y;
+	// the crown closes to a point, so hair and caps lofted over it close too
+	headRows.unshift({ ...headRows[0], y: H0 + 0.002, rx: 0.004, rz: 0.004 });
+	const trunkCut = sections(pos, index, (v) => raw.armW[v] < 0.5 && raw.headW[v] < 0.5, 1.6, 0.05, 0.01, true);
+	const trunkRows = trunkCut.rows;
+	const legCut = sections(pos, index, (v) => raw.legW[v] > 0.5, 0.95, 0.04, 0.01, false);
+	const legRows = legCut.rows;
+	// the neck ends where the trunk first spreads to the shoulders
+	let neck = 1.47;
+	for (const r of trunkRows) {
+		if (r.rx > 0.085) {
+			neck = r.y;
+			break;
+		}
+	}
+	const eyes = made(raw, raw.eyes, b).pos;
+	let ey = 0;
+	let ez = -Infinity;
+	for (let i = 0; i < raw.eyes.count; i++) {
+		ey += eyes[i * 3 + 1];
+		ez = Math.max(ez, eyes[i * 3 + 2]);
+	}
+	let heel = Infinity;
+	let toe = -Infinity;
+	for (let i = 0; i < raw.skin.count; i++) {
+		if (raw.footW[i] < 0.5) continue;
+		heel = Math.min(heel, pos[i * 3 + 2]);
+		toe = Math.max(toe, pos[i * 3 + 2]);
+	}
+	// the fork of the legs: the highest cut below the hips in which nothing lies on the middle line
+	let fork = 0.8;
+	for (const r of trunkRows) {
+		if (r.y < 1 && r.gap > 0.005) {
+			fork = r.y;
+			break;
+		}
+	}
+	const S = J('upperarm_l');
+	const E = J('lowerarm_l');
+	const W = J('hand_l');
+	const shape: BodyShape = {
+		key,
+		woman,
+		build: b,
+		k,
+		lift,
+		trunk: trunkRows.map((r) => [r.y, r.rx, r.rz, r.cz]),
+		leg: legRows.map((r) => [r.y, r.rx, r.rz, r.cx, r.cz]),
+		head: headRows.map((r) => [r.y, r.rx, r.rz, r.cz]),
+		relief: { trunk: trunkCut.relief, leg: legCut.relief, head: headCut.relief },
+		chin,
+		top: H0,
+		neck,
+		eyeY: (ey / raw.eyes.count) * k + lift,
+		eyeZ: ez * k,
+		shoulder: S,
+		upper: S.distanceTo(E),
+		fore: E.distanceTo(W),
+		hand: W.distanceTo(J('middle_01_l')) + J('middle_01_l').distanceTo(J('middle_03_l')) * 1.1,
+		ankle: J('foot_l'),
+		heel,
+		toe,
+		fork
+	};
+	SHAPES.set(key, shape);
+	return shape;
+}
+
+/* ------------------------------------------------------------------ the posed body */
+
+export type PosedBody = {
+	/** The skin, the brows and the eyes as plain geometry, in the hall's metres. */
+	skin: THREE.BufferGeometry;
+	brows: THREE.BufferGeometry;
+	eyes: THREE.BufferGeometry;
+	/** Shoulder, elbow and wrist of each arm: the left (+X) first. */
+	arms: { S: THREE.Vector3; E: THREE.Vector3; W: THREE.Vector3 }[];
+	/** The arm's radius along its length: 0 at the shoulder, 1 at the wrist. */
+	armR: (t: number) => number;
+};
+
+function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: number, b: number, c: number) => boolean): THREE.BufferGeometry {
+	const g = new THREE.BufferGeometry();
+	g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+	g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+	g.setAttribute('uv', new THREE.BufferAttribute(part.uv, 2));
+	if (keep) {
+		const idx: number[] = [];
+		for (let t = 0; t < part.index.length; t += 3) if (keep(part.index[t], part.index[t + 1], part.index[t + 2])) idx.push(part.index[t], part.index[t + 1], part.index[t + 2]);
+		g.setIndex(idx);
+	} else g.setIndex(new THREE.BufferAttribute(part.index, 1));
+	return g;
+}
+
+/**
+ * The body posed and baked. `shod` leaves the feet out below the ankle, where a shoe stands in for
+ * them; `hide` leaves out whatever of the skin a garment covers entirely.
+ */
+export function bodyPosed(shape: BodyShape, arms: ArmAim[], o: { shod?: boolean } = {}): PosedBody {
+	const raw = shape.woman ? RAW!.woman : RAW!.man;
+	setPose(raw, shape.build, arms);
+	const { k, lift } = shape;
+	const scale = (pos: Float32Array, count: number) => {
+		for (let i = 0; i < count; i++) {
+			pos[i * 3] *= k;
+			pos[i * 3 + 1] = pos[i * 3 + 1] * k + lift;
+			pos[i * 3 + 2] *= k;
+		}
+	};
+	const skin = made(raw, raw.skin, shape.build);
+	scale(skin.pos, raw.skin.count);
+	const brows = made(raw, raw.brows, shape.build);
+	scale(brows.pos, raw.brows.count);
+	const eyes = made(raw, raw.eyes, shape.build);
+	scale(eyes.pos, raw.eyes.count);
+	const J = (n: string) => {
+		const p = at(raw.bones[raw.byName.get(n)!]);
+		return p.multiplyScalar(k).setY(p.y + lift);
+	};
+	const joints = ['_l', '_r'].map((x) => ({ S: J(`upperarm${x}`), E: J(`lowerarm${x}`), W: J(`hand${x}`) }));
+	// the arm's thickness along its length, taken on the left arm
+	const { S, E, W } = joints[0];
+	const up = S.distanceTo(E);
+	const len = up + E.distanceTo(W);
+	const BINS = 12;
+	const radii: number[] = new Array(BINS + 1).fill(0);
+	const I = (n: string) => raw.byName.get(n)!;
+	const armBones = new Set([I('upperarm_l'), I('lowerarm_l')]);
+	const part = raw.skin;
+	for (let i = 0; i < part.count; i++) {
+		let w = 0;
+		for (let c = 0; c < 4; c++) if (armBones.has(part.ji[i * 4 + c])) w += part.jw[i * 4 + c];
+		if (w < 0.5) continue;
+		_a.set(skin.pos[i * 3], skin.pos[i * 3 + 1], skin.pos[i * 3 + 2]);
+		// nearest of the two bones
+		let bestD = Infinity;
+		let bestT = 0;
+		for (const [p, q, t0, t1] of [
+			[S, E, 0, up / len],
+			[E, W, up / len, 1]
+		] as [THREE.Vector3, THREE.Vector3, number, number][]) {
+			_b.subVectors(q, p);
+			const u = THREE.MathUtils.clamp(_a.clone().sub(p).dot(_b) / _b.lengthSq(), -0.15, 1);
+			const d = _a.distanceTo(p.clone().addScaledVector(_b, THREE.MathUtils.clamp(u, 0, 1)));
+			if (d < bestD) {
+				bestD = d;
+				bestT = t0 + (t1 - t0) * Math.max(0, u);
+			}
+		}
+		const bin = Math.round(bestT * BINS);
+		radii[bin] = Math.max(radii[bin], bestD);
+	}
+	for (let i = 0; i <= BINS; i++) if (!radii[i]) radii[i] = radii[Math.max(0, i - 1)] || 0.04;
+	const armR = (t: number): number => {
+		const f = THREE.MathUtils.clamp(t, 0, 1) * BINS;
+		const i = Math.min(BINS - 1, Math.floor(f));
+		return Math.max(radii[i], radii[i + 1], radii[Math.max(0, i - 1)]) * 0.5 + (radii[i] + (radii[i + 1] - radii[i]) * (f - i)) * 0.5;
+	};
+	const ankle = shape.ankle.y - 0.012;
+	const keep = o.shod ? (a: number, b: number, c: number) => !(raw.footW[a] > 0.5 && raw.footW[b] > 0.5 && raw.footW[c] > 0.5 && Math.max(skin.pos[a * 3 + 1], skin.pos[b * 3 + 1], skin.pos[c * 3 + 1]) < ankle) : undefined;
+	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: geometry(raw.eyes, eyes.pos, eyes.nor), arms: joints, armR };
+}
+
+/* ------------------------------------------------------------------ skin and eyes */
+
+const SKINS = new Map<string, THREE.Texture>();
+
+/**
+ * The skin as a texture. The pack's skin is a warm tan drawn for a comic; here it is paled and cooled
+ * toward `tone`, keeping the painted shading, the lips and the linen of the underclothes.
+ */
+export function skinTexture(woman: boolean, tone: string): THREE.Texture | null {
+	if (!RAW || typeof document === 'undefined') return null;
+	const key = `${woman ? 'w' : 'm'}:${tone}`;
+	let tex = SKINS.get(key);
+	if (tex) return tex;
+	const img = (woman ? RAW.woman : RAW.man).image;
+	const c = document.createElement('canvas');
+	c.width = img.naturalWidth;
+	c.height = img.naturalHeight;
+	const g = c.getContext('2d', { willReadFrequently: true })!;
+	g.drawImage(img, 0, 0);
+	const data = g.getImageData(0, 0, c.width, c.height);
+	const d = data.data;
+	const want = new THREE.Color(tone).convertLinearToSRGB();
+	// the painted skin's own middle tone, to which every pixel is compared
+	const MID = [203, 142, 100];
+	for (let i = 0; i < d.length; i += 4) {
+		const r = d[i];
+		const gg = d[i + 1];
+		const b = d[i + 2];
+		const sat = Math.max(r, gg, b) - Math.min(r, gg, b);
+		// the underclothes are painted grey: leave them as pale linen
+		if (sat < 26 && r > 120) {
+			d[i] = Math.min(255, r * 1.12);
+			d[i + 1] = Math.min(255, gg * 1.1);
+			d[i + 2] = Math.min(255, b * 1.04);
+			continue;
+		}
+		// shading and blush carry over as a ratio to the middle tone, a little softened
+		d[i] = Math.min(255, want.r * 255 * Math.pow(r / MID[0], 0.8));
+		d[i + 1] = Math.min(255, want.g * 255 * Math.pow(gg / MID[1], 0.8));
+		d[i + 2] = Math.min(255, want.b * 255 * Math.pow(b / MID[2], 0.8));
+	}
+	g.putImageData(data, 0, 0);
+	tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.flipY = false;
+	tex.anisotropy = 4;
+	SKINS.set(key, tex);
+	return tex;
+}
+
+/** The eye with its iris in a colour of the character's own. */
+export function eyeTexture(iris: string): THREE.Texture | null {
+	if (!RAW || typeof document === 'undefined') return null;
+	const key = `eye:${iris}`;
+	let tex = SKINS.get(key);
+	if (tex) return tex;
+	const img = RAW.eye;
+	const c = document.createElement('canvas');
+	c.width = img.naturalWidth;
+	c.height = img.naturalHeight;
+	const g = c.getContext('2d', { willReadFrequently: true })!;
+	g.drawImage(img, 0, 0);
+	const data = g.getImageData(0, 0, c.width, c.height);
+	const d = data.data;
+	const want = new THREE.Color(iris).convertLinearToSRGB();
+	// eyes with no iris at all: the whole disc, pupil and all, is left as blank as paper
+	const blank = (want.r + want.g + want.b) / 3 > 0.85;
+	for (let i = 0; i < d.length; i += 4) {
+		const r = d[i];
+		const gg = d[i + 1];
+		const b = d[i + 2];
+		const lum = (r + gg + b) / 3;
+		if (blank) {
+			const px = (i / 4) % c.width;
+			const py = Math.floor(i / 4 / c.width);
+			if (Math.hypot(px / c.width - 0.5, py / c.height - 0.49) < 0.15 && lum < 190) {
+				d[i] = want.r * 255;
+				d[i + 1] = want.g * 255;
+				d[i + 2] = want.b * 255;
+				continue;
+			}
+		}
+		// the lids and the corner are painted red about the white of the eye: make them skin-pale so no red shows at the rim
+		if (r > 150 && gg < 150 && r - b > 40) {
+			d[i] = 232;
+			d[i + 1] = 214;
+			d[i + 2] = 204;
+			continue;
+		}
+		// the iris is the dark brown disc; the pupil at its heart is darker still and stays
+		if (lum < 135 && r > b + 12) {
+			const k = Math.min(1.6, lum / 80);
+			d[i] = Math.min(255, want.r * 255 * k);
+			d[i + 1] = Math.min(255, want.g * 255 * k);
+			d[i + 2] = Math.min(255, want.b * 255 * k);
+		}
+	}
+	g.putImageData(data, 0, 0);
+	tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.flipY = false;
+	SKINS.set(key, tex);
+	return tex;
+}

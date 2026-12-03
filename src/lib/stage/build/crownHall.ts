@@ -5,8 +5,8 @@ import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { gesomunFiveSwords, muryeongSword, pommelRack, ringPommelSword, sevenBranchedSword, threeRingSword, tigerSword } from './relicSwords';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
-import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, jougwanFan, jougwanPlume, sillaButterflyCap } from './relicModelsExtra';
-import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
+import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, jesangWingCap, jougwanFan, jougwanPlume, sillaButterflyCap } from './relicModelsExtra';
+import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
 /**
@@ -158,11 +158,27 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '근초고왕 날개 관',
 		status: 'placed',
 		date: 'r. 346–375',
-		size: 'Hood 14 cm; wings 17 cm',
-		where: 'Chronicle board, after the bird-wing ornaments of Hanseong gilt-bronze caps',
-		note: 'The Hanseong caps stand bird wings at the front and sides. The chronicle gives the conqueror king the grandest of them, worn on the topknot: a narrow black silk hood pinned through the hair, a dot-pierced gold plate at the front, a pale fan behind, and a pair of gold feathered wings rising taller than the hood itself.',
+		size: 'Hood 14 cm; wings 22 cm round',
+		where: 'Chronicle board, after the bird-wing ornaments of Hanseong gilt-bronze caps and of the Gyeongju mounds',
+		note: 'The Hanseong caps carry bird wings at the front and sides. The chronicle gives the conqueror king the grandest of them, worn on the topknot: a narrow black silk hood pinned through the hair, a dot-pierced gold plate at the front and a pale fan behind. The gold wings are cut the way the excavated ones are, a smooth sheet with a feathered edge and spangles, not separate spikes, and they are worn the way those are reconstructed: wrapped round the hood from the front and swept back and up behind it.',
 		board: '/ch_gunchogo.png',
 		make: geunchogoWingCap
+	},
+	{
+		id: 'jesang-wings',
+		unique: true,
+		nation: 'silla',
+		category: 'gilt',
+		mount: 'cap',
+		en: 'Park Jesang’s bird-wing cap',
+		ko: '박제상의 새날개 관',
+		status: 'placed',
+		date: 'c. 418',
+		size: 'Cap 12 cm; wings 30 cm round',
+		where: 'Chronicle board, after the bird-wing cap ornaments of Cheonmachong and Geumgwanchong (Gyeongju National Museum)',
+		note: 'The gold bird-wing ornaments of the Gyeongju mounds are a front plate and two wings cut from one sheet and hung with spangles. Laid flat in a case they spread like a V; on the head they bend round the cap, and that is how the memorial statues of Park Jesang wear them, the wings running back from the brow and lifting behind. Here they stand on a small black silk cap over the topknot. The cap is the chronicle’s; the form of the wings is the excavated one.',
+		board: '/ch_park_momal.png',
+		make: jesangWingCap
 	},
 	{
 		id: 'gilt-feather',
@@ -707,6 +723,22 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: goguryeoHornHelm
 	},
 	{
+		id: 'goguryeo-wing-helm',
+		nation: 'goguryeo',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Goguryeo winged helmet',
+		ko: '고구려 날개 투구',
+		status: 'recorded',
+		date: '4th–6th century',
+		size: 'Bowl 18 cm; wings rise 24 cm',
+		where: 'Murals of Samsilchong and Anak tomb 3 (357); iron helmet plates from the Achasan forts, Seoul',
+		note: 'The helmet most of Goguryeo’s painted soldiers wear: a peaked bowl of iron plates with a red wing at each temple sweeping up and back, and a plume at the crown. In Samsilchong a foot soldier in it fights in a coat of lamellae with a round standing collar of plates (경갑) closed round his neck. What the wings were made of is not known; here they are lacquered leather.',
+		seat: -0.07,
+		board: '/research/goguryeo-armoured-cavalry-mural.jpg',
+		make: goguryeoWingHelm
+	},
+	{
 		id: 'baekje-helm',
 		unique: true,
 		nation: 'baekje',
@@ -862,7 +894,9 @@ const CROWNS: HallSpec = {
 		{ en: 'Types · bronze and clay', ko: '일반 유형 · 청동·토기', unique: false, categories: ['gold', 'ritual'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
 	],
-	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } }
+	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } },
+	// the relics-only filter already sets the single relics apart, so the hall has no sort for it
+	sorts: ['category', 'nation']
 };
 
 const BY_ID = new Map(EXHIBITS.map((ex) => [ex.id, ex]));

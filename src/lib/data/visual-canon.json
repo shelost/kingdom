@@ -765,7 +765,7 @@
 		},
 		"haemosu": {
 			"demeanor": "Feral, greedy, easy sun-god — wants first. Divine render: photoreal-leaning and numinous beside painterly mortals.",
-			"dress": "White silk open on one shoulder, blue sash, long silver-white hair. FACE AND CROWN from /ch_haemosu.png.",
+			"dress": "White silk figured and edged in gold, open on one shoulder, a gold sash, long silver-white hair. FACE AND CROWN from /ch_haemosu.png.",
 			"props": "Crow Cap of Haemosu (scale and colour from /ch_haemosu.png, not the isolated product board): a SMALL black silk skullcap on the crown, thin gold band, two SHORT BLACK crow feathers — black, not blue, no taller than the cap itself. Dragon Sword of Haemosu (/obj_dragon_sword.png): straight blue-white blade, gold dragon-mouth guard, dragon-head pommel — at the hip or drawn; NEVER a ring-pommel 환두대도. His chariot and fox match /obj_haemosu_chariot.png, /obj_haemosu_chariot_2.png, /obj_haemosu_fox.png (five dragons: jade, azure, crimson, gold, white).",
 			"never": [
 				"colored glow outline around his body",
@@ -1026,14 +1026,14 @@
 			]
 		},
 		"narim": {
-			"demeanor": "Eldest cavern goddess (leaves / earth-wood): elder-failing and breathless when a Kim looks at her kindly.",
+			"demeanor": "Eldest mountain goddess (leaves / earth-wood): elder-failing and breathless when a Kim looks at her kindly.",
 			"element": "Floating leaves, moss and vine-shadow.",
 			"never": [
 				"body glow aura (glowing eyes only on oracle pronouncements)"
 			]
 		},
 		"golhwa": {
-			"demeanor": "Fire cavern goddess: legs spread wide by default — sitting, riding the rock, lounging; chima hiked to the hips on wet stone; open pleasure face.",
+			"demeanor": "Fire mountain goddess: legs spread wide by default — sitting, riding the rock, lounging; chima hiked to the hips on wet stone; open pleasure face.",
 			"element": "Heat shimmer, embers, steam off skin.",
 			"never": [
 				"polite smile",
@@ -1041,7 +1041,7 @@
 			]
 		},
 		"hyulle": {
-			"demeanor": "Water cavern goddess: knees pressed tight together, gaze down or aside — shy, soaked, wrecked, the strongest want under silence.",
+			"demeanor": "Water mountain goddess: knees pressed tight together, gaze down or aside — shy, soaked, wrecked, the strongest want under silence.",
 			"element": "Drip, spray, soaked silk, water-light in the pool.",
 			"never": [
 				"legs apart",
@@ -1575,14 +1575,14 @@
 			]
 		},
 		"jesang": {
-			"look": "Fifties, long grey-white beard and moustache, silver at the temples, a calm half-lidded Korean face, hair in a high topknot. The south-shore Park who can fill a foreign hall.",
+			"look": "Forties to fifties, a short dark beard and moustache, silver at the temples, a calm level Korean face, hair in a high topknot. The south-shore Park who can fill a foreign hall.",
 			"looks": {
 				"child": {
 					"text": "Boyhood (attached /ch_momal_child.png): about eight, SAME FACE BONES as the adult Park (same long oval face, same calm half-lidded eyes, same nose) but a CHILD — BLACK hair in a boy's cut, NO beard, NO moustache, NO silver at the temples, NO topknot. Magenta-plum boy's jeogori over a white inner collar and dark navy inner, white sash, smaller body. Bare head. FACE AND GARMENTS from that child portrait. NEVER the grey-bearded adult.",
 					"hat": false
 				}
 			},
-			"dress": "Magenta-plum silk po over a white inner collar and a dark navy jeogori (attached /ch_park_jesang.png). Bare head, no jougwan, no crown. Hands that have already decided.",
+			"dress": "A blue silk po worn open over a dark navy jeogori with a pale blue collar, a gold belt; on the topknot a small black cap with a gold bird-wing ornament whose wings wrap the cap and sweep back (attached /ch_park_momal.png). No jougwan, no crown. Hands that have already decided.",
 			"demeanor": "Well-spoken, unhurried, sits when other men kneel. Does not look back at a gate.",
 			"hat": false,
 			"eras": [
@@ -2163,7 +2163,7 @@
 		},
 		"saradoryeong": {
 			"look": "Hallakgungi’s father Sara: a drawn webtoon adult, not a boy and not a grey photoreal old man. Oval Korean face, eyes closed in a warm grin, long black hair in a tail under a black cloth headband. Attached /ch_sara.png.",
-			"dress": "Sage-grey po over a white inner collar, dark navy wrap and sash, red wildflowers in both hands, a woven basket on the hip (attached /ch_sara.png).",
+			"dress": "Blue-green turquoise po over a white inner collar, dark teal wrap and sash, red wildflowers in both hands, a woven basket on the hip (attached /ch_sara.png).",
 			"hat": false,
 			"demeanor": "Exact, unhurried, finished with the ledger. The father, not an older Hallakgungi.",
 			"never": [

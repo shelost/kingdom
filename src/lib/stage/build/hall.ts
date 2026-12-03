@@ -14,7 +14,7 @@ import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothG
  * A hall is described by a `HallSpec`: its exhibits and how they group into rows under each sort.
  */
 
-export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'myth';
+export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
 export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin';
 
 /**
@@ -32,7 +32,7 @@ export const NATIONS: Record<Nation, { en: string; ko: string; silk: string; she
 	yamato: { en: 'Yamato', ko: '왜', silk: '#952759', sheen: '#f58cbc' },
 	joseon: { en: 'Old Joseon', ko: '고조선', silk: '#15465f', sheen: '#66b2dc' },
 	tamla: { en: 'Tamla', ko: '탐라', silk: '#b34a16', sheen: '#fc9f5a' },
-	abroad: { en: 'Tibet & Persia', ko: '토번·파사', silk: '#1f6f78', sheen: '#7fe0e8' },
+	abroad: { en: 'Tibet & Persia', ko: '토번·파사', silk: '#1f6f78', sheen: '#7fe0e8' },	north: { en: 'Northern Peoples', ko: '북방', silk: '#5b6b45', sheen: '#c4dc9a' },
 	myth: { en: 'Myth & Legend', ko: '신화·전설', silk: '#5f9c8c', sheen: '#e2fff3' }
 };
 const NATION_ORDER = Object.keys(NATIONS) as Nation[];
@@ -66,6 +66,14 @@ export type ExhibitSpec = {
 	unique?: boolean;
 	/** Whose dress it is, for halls that sort by it. */
 	gender?: 'f' | 'm';
+	/** The category it stands with under the nation sort, when that is not its own. */
+	realm?: string;
+	/** Lower stands first among its neighbours in a row: the great before the small, the story's present before its past. */
+	rank?: number;
+	/** A corner of its row: neighbours with the same group stand together, and apart from the rest. */
+	group?: string;
+	/** The nation it is bound to when it belongs to none by birth (a god of the living world): a border in that nation's colour on its stand. */
+	tie?: Nation;
 	/** Ids of pieces in the hall named by `HallSpec.wears` that this one wears or carries, as the same models. */
 	wears?: string[];
 	board?: string;
@@ -80,7 +88,8 @@ export type HallSpec = {
 	id: string;
 	exhibits: ExhibitSpec[];
 	/** Rows under the category sort, in order. */
-	categories: Record<string, { en: string; ko: string }>;
+	/** `sign` is the short name painted on the row's banner, when the row's own name is long. */
+	categories: Record<string, { en: string; ko: string; sign?: { en: string; ko: string } }>;
 	/** Rows under the nation sort: each row holds one nation or several. */
 	nationRows: NationRow[];
 	/** Rows under the gender sort, for halls of dress: women's and men's, by category. */
@@ -89,6 +98,10 @@ export type HallSpec = {
 	wears?: { site: string; find: (id: string) => { en: string; ko: string } };
 	/** Rows under the kind sort: the one-of-a-kind pieces apart from the types. */
 	kindRows: { en: string; ko: string; unique: boolean; categories: string[] }[];
+	/** The sorts this hall offers, when not every one: a hall whose filter already sets its one-of-a-kind pieces apart needs no sort for it. */
+	sorts?: GallerySort[];
+	/** How the hall stands when it is opened: by which sort, and whether only its one-of-a-kind pieces stand. */
+	start?: { sort: GallerySort; only?: boolean };
 	/** How a one-of-a-kind piece and a type are named on captions and in the panel. */
 	marks: { unique: { en: string; ko: string; seal: string }; common: { en: string; ko: string } };
 	/** Row spacing front to back, the rise of each terrace step, and the terraces' width, metres. */
@@ -132,7 +145,12 @@ type StandMats = {
 	brass: THREE.Material;
 	stone: THREE.Material;
 	core: THREE.Material;
+	/** The nation-coloured border round the foot of a stand, for a piece that has a `tie`. */
+	rim?: THREE.Material;
 };
+
+/** A nation's colour on dark ground: the black of all Samhan is drawn in grey. */
+const nationColor = (n: Nation) => (n === 'samhan' ? '#8a8a96' : NATIONS[n].silk);
 
 /** Text that shrinks until it fits. */
 function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, size: number, font: (px: number) => string): void {
@@ -157,7 +175,7 @@ function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasT
 	g.strokeStyle = '#b89a5c';
 	g.lineWidth = 3;
 	g.strokeRect(9, 9, 750, 214);
-	g.fillStyle = ex.nation === 'samhan' ? '#8a8a96' : nation.silk;
+	g.fillStyle = nationColor(ex.tie ?? ex.nation);
 	g.fillRect(30, 32, 12, 168);
 	// a one-of-a-kind relic carries a vermilion seal (寶, treasure); a kind of thing many people wore carries none
 	const room = ex.unique ? 566 : 676;
@@ -181,11 +199,11 @@ function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasT
 	}
 	g.textBaseline = 'alphabetic';
 	g.fillStyle = '#ecd08a';
-	fitText(g, ex.ko, 62, 92, room, 62, (px) => `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`);
+	fitText(g, ex.ko, 62, 92, room, 66, (px) => `700 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`);
 	g.fillStyle = '#e8e2d4';
-	fitText(g, ex.en, 62, 142, room, 32, (px) => `500 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
-	g.fillStyle = '#a39c8e';
-	fitText(g, `${nation.en} · ${ex.date}`, 62, 188, room, 24, (px) => `400 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
+	fitText(g, ex.en, 62, 144, room, 38, (px) => `500 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
+	g.fillStyle = '#c2bbac';
+	fitText(g, `${nation.en} · ${ex.date}`, 62, 192, room, 28, (px) => `400 ${px}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`);
 	const tex = new THREE.CanvasTexture(c);
 	tex.colorSpace = THREE.SRGBColorSpace;
 	tex.anisotropy = 8;
@@ -213,6 +231,29 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 	slab.castShadow = true;
 	slab.receiveShadow = true;
 	grp.add(slab);
+	if (m.rim) {
+		// a border of the nation's colour laid round the edge of the slab, outside the cloth, on a thin black frame so the pale nations show
+		const bw = 0.05;
+		const bh = 0.014;
+		const X = w + 0.12;
+		const Z = d + 0.12;
+		for (const [i, mat, y, height] of [
+			[0, m.core, SLAB, 0.006],
+			[0.008, m.rim, SLAB + 0.006, bh]
+		] as const) {
+			for (const [bx, bz, sx, sz] of [
+				[0, (Z - bw) / 2, X - 2 * i, bw - 2 * i],
+				[0, -(Z - bw) / 2, X - 2 * i, bw - 2 * i],
+				[(X - bw) / 2, 0, bw - 2 * i, Z - 2 * bw],
+				[-(X - bw) / 2, 0, bw - 2 * i, Z - 2 * bw]
+			]) {
+				const bar = new THREE.Mesh(new THREE.BoxGeometry(sx, height, sz), mat);
+				bar.position.set(bx, y + height / 2, bz);
+				bar.receiveShadow = true;
+				grp.add(bar);
+			}
+		}
+	}
 	const core = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, h - SLAB - 0.01, d - 0.02), m.core);
 	core.position.y = SLAB + (h - SLAB - 0.01) / 2;
 	grp.add(core);
@@ -350,12 +391,19 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 		mountY = deck + 0.012;
 	}
 
-	// the caption plate leans back on a brass wedge at the front of the top
-	const plateW = Math.min(0.26, w * 0.44);
+	// the caption plate: on a low stand it stands upright on the slab in front of the cloth, where it is
+	// read standing; on a table it leans back on a brass wedge at the front of the top
+	const low = h < 0.5;
+	const plateW = low ? Math.min(0.6, w * 0.74) : Math.min(0.34, w * 0.6);
 	const plateH = (plateW * 232) / 768;
 	const plate = new THREE.Group();
-	plate.position.set(ex.mount === 'bow' ? -w * 0.28 : ex.mount === 'rack' ? w * 0.26 : 0, deck + plateH * 0.3 + 0.004, d / 2 - 0.036);
-	plate.rotation.x = -1.02;
+	if (low) {
+		plate.position.set(0, SLAB + plateH / 2 + 0.006, d / 2 + 0.042);
+		plate.rotation.x = -0.1;
+	} else {
+		plate.position.set(ex.mount === 'bow' ? -w * 0.28 : ex.mount === 'rack' ? w * 0.26 : 0, deck + plateH * 0.42 + 0.004, d / 2 - 0.05);
+		plate.rotation.x = -0.62;
+	}
 	const back = new THREE.Mesh(new THREE.BoxGeometry(plateW + 0.012, plateH + 0.012, 0.006), m.brass);
 	back.castShadow = true;
 	plate.add(back);
@@ -373,6 +421,8 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 
 const GAP = 0.3;
 const GROUP_GAP = 0.56;
+/** Between a corner of a row (a `group`) and what stands beside it. */
+const CORNER_GAP = 1.2;
 /** Seconds a stand takes to glide to a new place. */
 const GLIDE = 1.25;
 /** How far a picked piece rises off its mount, metres. */
@@ -449,6 +499,18 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	};
 	stand.stone.userData.owned = true;
 	stand.core.userData.owned = true;
+	/** One bright border per nation, for the pieces tied to it. */
+	const rimByNation: Partial<Record<Nation, THREE.MeshStandardMaterial>> = {};
+	const rimFor = (n: Nation): THREE.MeshStandardMaterial => {
+		let rim = rimByNation[n];
+		if (!rim) {
+			const color = new THREE.Color(nationColor(n));
+			rim = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4, roughness: 0.45, metalness: 0.1 });
+			rim.userData.owned = true;
+			rimByNation[n] = rim;
+		}
+		return rim;
+	};
 
 	// Open terraces, one row to a step, so every row is seen over the one in front
 	const BACK = ROW_Z[rowCount - 1] - 1.5;
@@ -501,7 +563,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 		const unit = new THREE.Group();
 		unit.name = `exhibit-${ex.id}`;
-		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation] }, cfg.marks, 11 + i * 7.3, swordLength, fit);
+		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation], rim: ex.tie ? rimFor(ex.tie) : undefined }, cfg.marks, 11 + i * 7.3, swordLength, fit);
 		unit.add(standGroup);
 
 		// the piece hangs from a pivot at its own centre, so it can lift and turn in place
@@ -535,8 +597,11 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	const nationRank = (n: Nation) => NATION_ORDER.indexOf(n);
 	const categoryRank = (c: string) => CATEGORY_ORDER.indexOf(c);
+	/** Within a nation, who stands first: ranked pieces in their order, then the rest as listed. */
+	const rankOf = (u: Unit) => u.ex.rank ?? 1e6;
 
-	type Row = { en: string; ko: string; units: Unit[] };
+	type Row = { en: string; ko: string; sign?: { en: string; ko: string }; units: Unit[] };
+	type Titled = Pick<Row, 'en' | 'ko' | 'sign' | 'units'>;
 	/** Every sort fills the same terraces; one with fewer groups leaves the back rows empty. */
 	const pad = (rows: Row[]): Row[] => {
 		while (rows.length < rowCount) rows.push({ en: '', ko: '', units: [] });
@@ -546,13 +611,13 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		return pad(groupsFor(sort));
 	}
 	/** Only the one-of-a-kind pieces (named people, single relics) stand while this is on. */
-	let only = false;
+	let only = cfg.start?.only ?? false;
 	function groupsFor(sort: GallerySort): Row[] {
 		const units = only ? allUnits.filter((u) => u.ex.unique) : allUnits;
 		if (sort === 'category') {
 			return CATEGORY_ORDER.map((c) => ({
 				...CATEGORIES[c],
-				units: units.filter((u) => u.ex.category === c).sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation))
+				units: units.filter((u) => u.ex.category === c).sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
 			}));
 		}
 		if (sort === 'kind') {
@@ -561,7 +626,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				ko: row.ko,
 				units: units
 					.filter((u) => !!u.ex.unique === row.unique && row.categories.includes(u.ex.category))
-					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation))
+					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
 			}));
 		}
 		if (sort === 'gender' && cfg.genderRows) {
@@ -570,67 +635,181 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				ko: row.ko,
 				units: units
 					.filter((u) => (u.ex.gender ?? 'm') === row.gender && row.categories.includes(u.ex.category))
-					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation))
+					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
 			}));
 		}
 		return cfg.nationRows.map((spec) => {
 			const row = Array.isArray(spec) ? { nations: spec } : spec;
-			const mine = units.filter((u) => row.nations.includes(u.ex.nation) && (!row.categories || row.categories.includes(u.ex.category)));
+			// a piece with a realm of its own stands only in a row that names that realm
+			const mine = units.filter((u) => row.nations.includes(u.ex.nation) && (row.categories ? row.categories.includes(u.ex.realm ?? u.ex.category) : !u.ex.realm));
 			// a row names only the nations that have something standing in it
 			const present = row.nations.filter((n) => mine.some((u) => u.ex.nation === n));
 			return {
 				en: row.en ?? present.map((n) => NATIONS[n].en).join(' · '),
 				ko: row.ko ?? present.map((n) => NATIONS[n].ko).join(' · '),
-				units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || categoryRank(a.ex.category) - categoryRank(b.ex.category))
+				units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b) || categoryRank(a.ex.category) - categoryRank(b.ex.category))
 			};
 		});
 	}
 
-	// Row titles inlaid in the floor in front of each row; they fade out, change and fade back on a re-sort
+	// Row titles on tall standing banners at the left end of each row, the Korean written down the
+	// banner and the English across its foot; they fade out, change and fade back on a re-sort
+	const BANNER_W = 0.7;
+	const BANNER_H = 2.3;
+	const CW = 560;
+	const CH = Math.round((CW * BANNER_H) / BANNER_W);
 	const titleMat: THREE.MeshStandardMaterial[] = [];
 	const titleCanvas: { c: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture }[] = [];
+	const banners: THREE.Group[] = [];
+	const lacquer = new THREE.MeshStandardMaterial({ color: '#141316', roughness: 0.38, metalness: 0.1 });
+	lacquer.userData.owned = true;
 	ROW_Z.forEach((z, r) => {
-		const [c, cg] = paintCanvas(2048, 128);
+		const [c, cg] = paintCanvas(CW, CH);
 		const tex = new THREE.CanvasTexture(c);
 		tex.colorSpace = THREE.SRGBColorSpace;
 		tex.anisotropy = 8;
 		tex.userData.owned = true;
-		const mat = new THREE.MeshStandardMaterial({ map: tex, color: '#ffffff', roughness: 0.45, metalness: 0.5, transparent: true, depthWrite: false, opacity: 1 });
+		const mat = new THREE.MeshStandardMaterial({ map: tex, color: '#ffffff', roughness: 0.5, metalness: 0.15, transparent: true, opacity: 1 });
 		mat.userData.owned = true;
-		const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2 / 16), mat);
-		plane.rotation.x = -Math.PI / 2;
-		plane.position.set(0, ROW_Y[r] + 0.004, z + 0.64);
-		plane.receiveShadow = true;
-		plane.renderOrder = 2;
-		group.add(plane);
+		const banner = new THREE.Group();
+		// a stone foot, a lacquered board in a gilt frame, and the painted face on its front
+		const foot = new THREE.Mesh(new THREE.BoxGeometry(BANNER_W + 0.16, 0.08, 0.3), stand.stone);
+		foot.position.y = 0.04;
+		foot.castShadow = true;
+		foot.receiveShadow = true;
+		banner.add(foot);
+		const board = new THREE.Mesh(new THREE.BoxGeometry(BANNER_W + 0.06, BANNER_H + 0.06, 0.035), lacquer);
+		board.position.y = 0.08 + (BANNER_H + 0.06) / 2;
+		board.castShadow = true;
+		banner.add(board);
+		for (const [x, y, bw, bh] of [
+			[0, 0.08 + BANNER_H + 0.06, BANNER_W + 0.1, 0.03],
+			[0, 0.08, BANNER_W + 0.1, 0.03],
+			[(BANNER_W + 0.07) / 2, 0.08 + (BANNER_H + 0.06) / 2, 0.025, BANNER_H + 0.08],
+			[-(BANNER_W + 0.07) / 2, 0.08 + (BANNER_H + 0.06) / 2, 0.025, BANNER_H + 0.08]
+		]) {
+			const rail = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.045), stand.brass);
+			rail.position.set(x, y, 0);
+			banner.add(rail);
+		}
+		const face = new THREE.Mesh(new THREE.PlaneGeometry(BANNER_W, BANNER_H), mat);
+		face.position.set(0, 0.08 + (BANNER_H + 0.06) / 2, 0.019);
+		banner.add(face);
+		banner.position.set(-hallW / 2 + 0.5, ROW_Y[r], z);
+		banner.visible = false;
+		group.add(banner);
+		banners.push(banner);
 		titleMat.push(mat);
 		titleCanvas.push({ c, g: cg, tex });
 	});
 
-	function paintTitles(rows: { en: string; ko: string }[]): void {
+	/** Korean down the banner in one column, or two read right to left when it is long; English across the foot. */
+	function paintTitles(rows: Titled[], widths: number[]): void {
+		const KO = '"Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+		const EN = '-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
 		rows.forEach((row, r) => {
 			const { g: cg, tex } = titleCanvas[r];
-			cg.clearRect(0, 0, 2048, 128);
-			cg.textBaseline = 'middle';
-			cg.textAlign = 'center';
-			cg.fillStyle = '#5b4a2c';
+			const banner = banners[r];
+			cg.clearRect(0, 0, CW, CH);
 			if (!row.en) {
+				banner.visible = false;
 				tex.needsUpdate = true;
 				return;
 			}
-			const text = `${row.ko}   ·   ${row.en.toUpperCase()}`;
-			cg.font = '600 62px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif';
-			if ('letterSpacing' in cg) (cg as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '6px';
-			let px = 62;
-			while (px > 28 && cg.measureText(text).width > 1960) {
-				px -= 2;
-				cg.font = `600 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif`;
+			banner.visible = true;
+			// stand just beyond the left end of the row it names
+			banner.position.x = Math.max(-hallW / 2 + 0.45, -(widths[r] ?? 0) / 2 - 0.62);
+			cg.fillStyle = '#121114';
+			cg.fillRect(0, 0, CW, CH);
+			cg.strokeStyle = '#b89a5c';
+			cg.lineWidth = 6;
+			cg.strokeRect(18, 18, CW - 36, CH - 36);
+			cg.lineWidth = 2;
+			cg.strokeRect(32, 32, CW - 64, CH - 64);
+			// the banner carries the row's short name: a word or two, not its description
+			const sign = row.sign ?? row;
+			// the Korean: break at the dots between phrases into at most two columns
+			const parts = sign.ko.split(/\s*·\s*/).filter(Boolean);
+			let cols: string[][] = [parts];
+			if (parts.join('').length > 5 && parts.length > 1) {
+				let best = 1;
+				let gap = Infinity;
+				for (let k = 1; k < parts.length; k++) {
+					const d = Math.abs(parts.slice(0, k).join('').length - parts.slice(k).join('').length);
+					if (d < gap) {
+						gap = d;
+						best = k;
+					}
+				}
+				cols = [parts.slice(0, best), parts.slice(best)];
 			}
-			cg.fillText(text, 1024, 66);
-			// a hairline either side of the words
-			const half = cg.measureText(text).width / 2 + 40;
-			cg.fillRect(1024 - half - 240, 64, 240, 3);
-			cg.fillRect(1024 + half, 64, 240, 3);
+			const glyphs = cols.map((c) => [...c.join('·')]);
+			const longest = Math.max(...glyphs.map((gl) => gl.length));
+			// a band across the head of the banner: a stretch of colour for each nation in the row, as long as its share of the pieces
+			const bands: [Nation, number][] = [];
+			for (const u of row.units) {
+				const n = u.ex.tie ?? u.ex.nation;
+				const hit = bands.find((b) => b[0] === n);
+				if (hit) hit[1]++;
+				else bands.push([n, 1]);
+			}
+			bands.sort((a, b) => b[1] - a[1] || nationRank(a[0]) - nationRank(b[0]));
+			const bandGap = 8;
+			const bandRoom = CW - 144 - bandGap * (bands.length - 1);
+			let bx = 72;
+			for (const [n, count] of bands) {
+				const bw = (bandRoom * count) / row.units.length;
+				cg.fillStyle = nationColor(n);
+				cg.fillRect(bx, 58, bw, 36);
+				cg.strokeStyle = n === 'samhan' ? '#b8b8c4' : NATIONS[n].sheen;
+				cg.lineWidth = 3;
+				cg.strokeRect(bx + 1.5, 59.5, bw - 3, 33);
+				bx += bw + bandGap;
+			}
+			const koTop = 126;
+			const koRoom = CH * 0.64 - koTop;
+			const px = Math.min(cols.length > 1 ? 190 : 250, koRoom / (longest * 1.06));
+			cg.fillStyle = '#ecd08a';
+			cg.textAlign = 'center';
+			cg.textBaseline = 'middle';
+			cg.font = `700 ${px}px ${KO}`;
+			glyphs.forEach((gl, ci) => {
+				// the first column on the right, as a vertical sign is read
+				const x = cols.length > 1 ? (ci === 0 ? CW * 0.7 : CW * 0.3) : CW / 2;
+				gl.forEach((ch, i) => {
+					const y = koTop + px * 0.55 + i * px * 1.06;
+					if (ch === '·') cg.fillRect(x - px * 0.08, y - px * 0.08, px * 0.16, px * 0.16);
+					else cg.fillText(ch, x, y);
+				});
+			});
+			// a gold rule, then the English in capitals, wrapped to the banner
+			cg.fillStyle = '#b89a5c';
+			cg.fillRect(80, CH * 0.655, CW - 160, 4);
+			cg.fillStyle = '#efe8d8';
+			const words = sign.en.toUpperCase().split(/\s+/);
+			let size = 70;
+			let lines: string[] = [];
+			for (; size >= 30; size -= 2) {
+				cg.font = `600 ${size}px ${EN}`;
+				lines = [];
+				let line = '';
+				for (const w of words) {
+					const next = line ? `${line} ${w}` : w;
+					if (cg.measureText(next).width > CW - 110 && line) {
+						lines.push(line);
+						line = w;
+					} else line = next;
+				}
+				if (line) lines.push(line);
+				if (lines.length * size * 1.18 <= CH * 0.15 && lines.every((l) => cg.measureText(l).width <= CW - 100)) break;
+			}
+			lines.forEach((l, i) => cg.fillText(l, CW / 2, CH * 0.675 + size * 0.7 + i * size * 1.18));
+			// how many stand in the row
+			cg.fillStyle = '#b89a5c';
+			cg.fillRect(80, CH * 0.855, CW - 160, 4);
+			cg.fillStyle = '#ecd08a';
+			cg.font = `700 150px ${EN}`;
+			cg.fillText(String(row.units.length), CW / 2, CH * 0.93);
 			tex.needsUpdate = true;
 		});
 	}
@@ -663,7 +842,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	let moving = false;
 	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
 	let titlePhase = 2;
-	let nextTitles: { en: string; ko: string }[] | null = null;
+	let nextTitles: Titled[] | null = null;
+	let nextWidths: number[] = [];
 
 	function glide(u: Unit, to: THREE.Vector3, delay: number): void {
 		u.from.copy(u.group.position);
@@ -679,7 +859,12 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const widths: number[] = [];
 		let order = 0;
 		rows.forEach((row, r) => {
-			const gaps = row.units.map((u, i) => (i === 0 ? 0 : (next === 'nation' && row.units[i - 1].ex.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && row.units[i - 1].ex.category !== u.ex.category) ? GROUP_GAP : GAP));
+			const gaps = row.units.map((u, i) => {
+				if (i === 0) return 0;
+				const before = row.units[i - 1].ex;
+				if (before.group !== u.ex.group) return CORNER_GAP;
+				return (next === 'nation' && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
+			});
 			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
 			widths.push(total);
 			let x = -total / 2;
@@ -718,19 +903,20 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		}
 		frameRows(rows, widths);
 		if (jump) {
-			paintTitles(rows);
+			paintTitles(rows, widths);
 			titlePhase = 2;
 			for (const m of titleMat) m.opacity = 1;
 		} else {
 			nextTitles = rows;
+			nextWidths = widths;
 			// mid fade-in, turn round at the same opacity; mid fade-out, carry on
 			if (titlePhase >= 1) titlePhase = 2 - titlePhase;
 		}
 	}
-	arrange('category', true);
+	arrange(cfg.start?.sort ?? 'category', true);
 
 	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
-	const sorts: GallerySort[] = cfg.genderRows ? ['category', 'nation', 'kind', 'gender'] : ['category', 'nation', 'kind'];
+	const sorts: GallerySort[] = cfg.sorts ?? (cfg.genderRows ? ['category', 'nation', 'kind', 'gender'] : ['category', 'nation', 'kind']);
 	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category') };
 
 	const gallery: Gallery = {
@@ -756,6 +942,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			})
 		),
 		sorts,
+		start: { sort: cfg.start?.sort ?? 'category', only: cfg.start?.only ?? false },
 		get sort() {
 			return sort;
 		},
@@ -861,7 +1048,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const before = titlePhase;
 			titlePhase = Math.min(2, titlePhase + d / 0.45);
 			if (before < 1 && titlePhase >= 1 && nextTitles) {
-				paintTitles(nextTitles);
+				paintTitles(nextTitles, nextWidths);
 				nextTitles = null;
 			}
 			const o = titlePhase < 1 ? 1 - titlePhase : titlePhase - 1;
