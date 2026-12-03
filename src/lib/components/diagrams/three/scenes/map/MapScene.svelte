@@ -38,6 +38,7 @@
 	import type { RoadPoint } from '$lib/kangrimRoad';
 	import { getKit, type Vec3 } from '../../kit.svelte';
 	import KitLabel from '../../KitLabel.svelte';
+	import CosmosGods, { GOD_REALMS, type GodSpot } from './CosmosGods.svelte';
 	import CosmosHanul from './CosmosHanul.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import RoadThread from './RoadThread.svelte';
@@ -68,6 +69,7 @@
 		gaze = 'above',
 		split = 1,
 		view3d = true,
+		gods = false,
 		beginning = false,
 		onwiki,
 		onzoomto: _onzoomto,
@@ -115,6 +117,8 @@
 		split?: number;
 		/** Overhead (2D) or the scope's angled orbit (3D). Same model either way. */
 		view3d?: boolean;
+		/** Cosmos, 3D: the gods stand in their realms, and only the realms keep their names. */
+		gods?: boolean;
 		/** The Beginning circle is up: hide the present's names and places. */
 		beginning?: boolean;
 		/** A cosmos name opens the wiki. */
@@ -175,6 +179,41 @@
 		const [ex] = toMapWorld(lx + living.r, ly);
 		const radius = (ex - at[0]) * 0.58;
 		return { at, radius, base: lift + radius * 0.62 };
+	});
+
+	const godsOn = $derived(gods && !!hanul);
+	/** Rows of figures across a realm, front rows nearer the camera (south). */
+	const godSpots = $derived.by((): { spots: GodSpot[]; height: number } | null => {
+		if (!godsOn || !hanul) return null;
+		const { living, dead } = discsAt(split);
+		const height = hanul.radius * 0.34;
+		const spots: GodSpot[] = [];
+		const rows = (ids: readonly string[], cx: number, cy: number, span: number, gap: number, perRow = 5) => {
+			const n = ids.length;
+			const lines = Math.ceil(n / perRow);
+			ids.forEach((id, i) => {
+				const row = Math.floor(i / perRow);
+				const inRow = Math.min(perRow, n - row * perRow);
+				const col = i - row * perRow;
+				const x = cx + (inRow > 1 ? (col / (inRow - 1) - 0.5) * span * (inRow / perRow) : 0);
+				const y = cy + (row - (lines - 1) / 2) * gap;
+				spots.push({ id, at: placed(x, y, 0) });
+			});
+		};
+		rows(GOD_REALMS.living, living.x + living.r * 0.12, living.y - living.r * 0.05, living.r * 1.05, living.r * 0.32, 4);
+		rows(GOD_REALMS.dead, dead.x - dead.r * 0.08, dead.y - dead.r * 0.05, dead.r * 1.1, dead.r * 0.3, 5);
+		const [lx, ly] = lensPoint(living, dead);
+		rows(GOD_REALMS.heavens, lx, ly + living.r * 0.12, 1000, 0, 3);
+		/* On Hanul's clouds, in two rows round its middle. */
+		GOD_REALMS.hanul.forEach((id, i) => {
+			const row = i < 2 ? 0 : 1;
+			const inRow = row === 0 ? 2 : 4;
+			const col = row === 0 ? i : i - 2;
+			const dx = (col / (inRow - 1) - 0.5) * hanul.radius * (row === 0 ? 0.5 : 1.1);
+			const dz = (row === 0 ? -0.22 : 0.22) * hanul.radius;
+			spots.push({ id, at: [hanul.at[0] + dx, hanul.base, hanul.at[1] + dz] });
+		});
+		return { spots, height };
 	});
 
 	/**
@@ -438,9 +477,10 @@
 	{field}
 	{lift}
 	{skyBase}
-	mythLabels={!select && labels}
+	mythLabels={!select && (labels || godsOn)}
+	realmsOnly={godsOn}
 	{rulers}
-	{labels}
+	labels={labels || godsOn}
 	{rivers}
 	quiet={!!select}
 	{fish}
@@ -458,6 +498,10 @@
 	{insetPaint}
 	insetFeather={!!stablePatch && scope !== 'samhan'}
 />
+
+{#if godSpots}
+	<CosmosGods spots={godSpots.spots} height={godSpots.height} {ko} {onwiki} />
+{/if}
 
 {#if hanul}
 	<CosmosHanul

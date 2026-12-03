@@ -65,6 +65,7 @@
 		nature = true,
 		mythic = true,
 		split = 1,
+		realmsOnly = false,
 		pangaea = null,
 		beginning = false,
 		onwiki,
@@ -86,6 +87,8 @@
 		lift: number;
 		/** World height of the ground under heaven's thread. */
 		skyBase: number;
+		/** The Gods view: only the realms keep their names. */
+		realmsOnly?: boolean;
 		/** Name the myth band's realms (off when the realms are markers of their own). */
 		mythLabels?: boolean;
 		/** Each realm's ruler this year, in a pill under its name. */
@@ -638,7 +641,9 @@
 	const shown = $derived.by(() => {
 		setCosmosSplit(1);
 		if (!labels) return [];
-		return labelsAt(data, year, scope, layout, mythLabels, rulers).filter((l) => scope !== 'cosmos' || labelOn(l, sheets));
+		return labelsAt(data, year, scope, layout, mythLabels, rulers).filter(
+			(l) => (scope !== 'cosmos' || labelOn(l, sheets)) && (!realmsOnly || !!l.realm)
+		);
 	});
 	const labelAt = (l: CosmosShown) => onPlane(l.xy, l.realm ? fitWidth * 0.012 : fitWidth * 0.0015);
 	/** KitLabel `lg`: clamp(10px, 3cqi, 14.5px) of the stage. */

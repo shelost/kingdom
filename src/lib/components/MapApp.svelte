@@ -134,26 +134,29 @@
 		{ id: 'nature', en: 'Nature', ko: '산천' }
 	] as const;
 
-	/** Exclusive name mode for the wide frames: Off · Labels · Rulers (rulers keep labels on). */
-	type NameMode = 'off' | 'labels' | 'rulers';
-	let nameMode = $derived<NameMode>(!labels ? 'off' : rulers ? 'rulers' : 'labels');
+	/**
+	 * Exclusive name mode for the wide frames: Off · Labels · Rulers (rulers keep labels on),
+	 * and on the 3D cosmos, Gods: the hall of dress's figures in their realms, with only the realms named.
+	 */
+	type NameMode = 'off' | 'labels' | 'rulers' | 'gods';
+	let gods = $state(false);
+	let nameMode = $derived<NameMode>(gods ? 'gods' : !labels ? 'off' : rulers ? 'rulers' : 'labels');
 	function setNameMode(mode: NameMode) {
-		if (mode === 'off') {
-			labels = false;
-			rulers = false;
-		} else if (mode === 'labels') {
-			labels = true;
-			rulers = false;
-		} else {
-			labels = true;
-			rulers = true;
-		}
+		gods = mode === 'gods';
+		labels = mode === 'labels' || mode === 'rulers';
+		rulers = mode === 'rulers';
 	}
 	const NAME_MODES: { id: NameMode; en: string; ko: string; icon: string }[] = [
 		{ id: 'off', en: 'Off', ko: '숨김', icon: 'visibility_off' },
 		{ id: 'labels', en: 'Labels', ko: '이름', icon: 'title' },
-		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' }
+		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' },
+		{ id: 'gods', en: 'Gods', ko: '신들', icon: 'auto_awesome' }
 	];
+	/** The gods stand only on the 3D cosmos; anywhere else the names come back. */
+	let godsHere = $derived(scope === 'cosmos' && view3d && !beginning);
+	$effect(() => {
+		if (gods && !godsHere) untrack(() => setNameMode('labels'));
+	});
 
 	let showFish = $derived(scope !== 'samhan' && !beginning);
 	let showNames = $derived(scope !== 'samhan' && !beginning);
@@ -282,6 +285,7 @@
 						gaze,
 						split,
 						view3d,
+						gods: gods && godsHere,
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
@@ -349,7 +353,7 @@
 						</button>
 						<span class="seg-split" aria-hidden="true"></span>
 						{#if showNames}
-							{#each NAME_MODES as m (m.id)}
+							{#each NAME_MODES.filter((m) => m.id !== 'gods' || godsHere) as m (m.id)}
 								<button
 									type="button"
 									class="seg-btn"
