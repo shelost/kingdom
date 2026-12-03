@@ -217,7 +217,8 @@ export function start(ctx: GameContext): GameHandle {
 		const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 		const ready = m.phase === 'play' && reach.ok;
 		const spur = Math.round(me.reserve * 20) * 5;
-		const key = `${m.score[0]}|${m.score[1]}|${secs}|${m.phase}|${ready}|${reach.side}|${spur}|${ctx.lang()}`;
+		const wind = m.phase === 'play' && me.wind >= 0 ? (me.wind >= 1 ? 2 : 1) : 0;
+		const key = `${m.score[0]}|${m.score[1]}|${secs}|${m.phase}|${ready}|${reach.side}|${spur}|${wind}|${ctx.lang()}`;
 		if (key === hudKey) return;
 		hudKey = key;
 		bar.value = spur;
@@ -227,7 +228,18 @@ export function start(ctx: GameContext): GameHandle {
 			title: L(`${SHORT[0].en} ${m.score[0]} · ${m.score[1]} ${SHORT[1].en}`, `${SHORT[0].ko} ${m.score[0]} · ${m.score[1]} ${SHORT[1].ko}`),
 			sub,
 			bars: [bar],
-			prompt: ready ? { key: 'Space', text: reach.side > 0 ? L('Strike · off side', '치기 · 오른쪽') : L('Strike · near side', '치기 · 왼쪽') } : null,
+			prompt: wind
+				? {
+						key: 'Space',
+						text: ready
+							? L('Let go · strike!', '놓아서 치기!')
+							: wind === 2
+								? L('Full whirl · let go by the ball', '힘껏 휘돌림 · 공 옆에서 놓기')
+								: L('Whirling…', '휘돌리는 중…')
+					}
+				: ready
+					? { key: 'Space', text: reach.side > 0 ? L('Strike · off side · hold to whirl', '치기 · 오른쪽 · 누르면 휘돌리기') : L('Strike · near side · hold to whirl', '치기 · 왼쪽 · 누르면 휘돌리기') }
+					: null,
 			actions
 		});
 	}
@@ -248,8 +260,11 @@ export function start(ctx: GameContext): GameHandle {
 				sound.play('drum', 0.6);
 				if (!taught) {
 					taught = true;
-					hud.toast(ctx.view().coarse ? L('Left thumb rides · Strike when the ball shines', '왼손 엄지로 말을 몰고 · 공이 빛날 때 치기') : L('W spurs on · A D turn · Space strikes when the ball shines', 'W 달리기 · A D 돌기 · 공이 빛날 때 Space로 치기'), 4200);
+					hud.toast(ctx.view().coarse ? L('Left thumb rides · Strike when the ball shines · hold it to whirl', '왼손 엄지로 말을 몰고 · 공이 빛날 때 치기 · 누르고 있으면 휘돌리기') : L('W spurs on · A D turn · Space strikes when the ball shines · hold it to whirl', 'W 달리기 · A D 돌기 · 공이 빛날 때 Space로 치기 · 누르고 있으면 휘돌리기'), 4200);
 				}
+				break;
+			case 'whirl':
+				if (e.rider === m.you) sound.play('swing', 0.2);
 				break;
 			case 'swing':
 				rigs[e.rider].swing(e.side);
@@ -262,7 +277,16 @@ export function start(ctx: GameContext): GameHandle {
 					fx.ring(tmp.set(b.x, 0.03, b.z), 1.2, '#fff1c9');
 					fx.dust(tmp, 4, '#a99a6e');
 				}
-				if (e.rider === m.you) labels.pop(tmp.set(b.x, 1.2, b.z), e.q > 0.8 ? ctx.t('Clean', '정타') : e.q > 0.45 ? ctx.t('Struck', '타격') : ctx.t('Thin', '빗맞음'), e.q > 0.8 ? '#ffe08a' : '#f3ead2');
+				if (e.whirl > 0.4) {
+					fx.ring(tmp.set(b.x, 0.03, b.z), 1.6 + e.whirl, '#ffd98a');
+					fx.jolt(0.15 + 0.2 * e.whirl);
+				}
+				if (e.rider === m.you)
+					labels.pop(
+						tmp.set(b.x, 1.2, b.z),
+						e.whirl > 0.4 ? ctx.t('Whirled!', '휘돌려 침!') : e.q > 0.8 ? ctx.t('Clean', '정타') : e.q > 0.45 ? ctx.t('Struck', '타격') : ctx.t('Thin', '빗맞음'),
+						e.whirl > 0.4 || e.q > 0.8 ? '#ffe08a' : '#f3ead2'
+					);
 				break;
 			}
 			case 'miss':
