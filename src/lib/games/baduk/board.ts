@@ -72,23 +72,23 @@ export function makeBoard(n = 9): Board {
 	const lacquer = keep(new THREE.MeshStandardMaterial({ color: '#3a1410', roughness: 0.34, metalness: 0.05 }));
 	const gilt = keep(new THREE.MeshStandardMaterial({ color: '#c99a45', roughness: 0.32, metalness: 0.85 }));
 	const table = new THREE.Group();
-	const top = new THREE.Mesh(keep(new THREE.BoxGeometry(1.02, 0.036, 0.6)), lacquer);
+	const top = new THREE.Mesh(keep(new THREE.BoxGeometry(1.02, 0.036, 0.56)), lacquer);
 	top.position.y = TABLE_TOP - 0.018;
-	const band = new THREE.Mesh(keep(new THREE.BoxGeometry(1.03, 0.008, 0.61)), gilt);
+	const band = new THREE.Mesh(keep(new THREE.BoxGeometry(1.03, 0.008, 0.57)), gilt);
 	band.position.y = TABLE_TOP - 0.03;
 	table.add(top, band);
 	const legGeo = keep(new THREE.BoxGeometry(0.05, TABLE_TOP - 0.03, 0.05));
 	for (const sx of [-1, 1])
 		for (const sz of [-1, 1]) {
 			const leg = new THREE.Mesh(legGeo, lacquer);
-			leg.position.set(sx * 0.45, (TABLE_TOP - 0.03) / 2, sz * 0.25);
+			leg.position.set(sx * 0.45, (TABLE_TOP - 0.03) / 2, sz * 0.23);
 			table.add(leg);
 		}
 	// a low apron between the legs, as Tang tables have
 	const apronGeo = keep(new THREE.BoxGeometry(0.86, 0.05, 0.02));
 	for (const sz of [-1, 1]) {
 		const apron = new THREE.Mesh(apronGeo, lacquer);
-		apron.position.set(0, TABLE_TOP - 0.06, sz * 0.27);
+		apron.position.set(0, TABLE_TOP - 0.06, sz * 0.25);
 		table.add(apron);
 	}
 	table.traverse((o) => {
