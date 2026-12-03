@@ -2369,7 +2369,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'Before the founding',
 		size: 'Figure 1.82 m',
 		where: 'The chronicle’s board; Samguk Yusa 1, Gojoseon',
-		note: 'Heaven’s son who wants the world of men. He comes down under the sacred sandalwood tree on Mount Taebaek, calls the place the City of God, and with the lords of wind, rain and cloud takes charge of grain, life, sickness, punishment, good and evil: three hundred and sixty human matters. The chronicle dresses him in a robe of the palest blue, edged all down the front in white fur like cloud, with his hair long and a beard.',
+		note: 'Heaven’s son who wants the world of men. He comes down under the sacred sandalwood tree on Mount Taebek, calls the place the City of God, and with the lords of wind, rain and cloud takes charge of grain, life, sickness, punishment, good and evil: three hundred and sixty human matters. The chronicle dresses him in a robe of the palest blue, edged all down the front in white fur like cloud, with his hair long and a beard.',
 		look: ['White fur at the collar and down both front edges', 'Hair left long: he is not of any court'],
 		story: 'A bear and a tiger ask him to make them human. He gives them a bundle of mugwort and twenty cloves of garlic and a hundred days in the dark. The tiger leaves. The bear becomes a woman, and he takes human form to give her a child.',
 		board: '/ch_hwanung.png',

@@ -25,7 +25,8 @@ const SCALE = 1.4;
 /** Where a game begins: low over Haemosu's yard, flying east past the gold ring, the palace on the left hand. */
 const START: Spot = { x: YARD.x - 70, y: YARD.y + 16, z: YARD.z + 36, yaw: Math.PI / 2 };
 const HOME = PLACES[0].arrive;
-const ZOOM = { near: 16, far: 4200, start: 40 };
+/** Metres from the car to the camera. Far out is the whole archipelago, which a tall screen needs more room to hold. */
+const ZOOM = { near: 16, far: 2600, farTall: 4600, start: 40 };
 
 /** Standing in the car, a rein in each hand. */
 const DRIVE: Pose = { wx: -0.82, wz: 0.1, we: 0.7, wt: 0.25, ox: -0.82, oz: 0.1, oe: 0.7, ot: 0.25, pitch: 0.07, hipW: -0.16, kneeW: 0.3, hipO: -0.16, kneeO: 0.3, bob: -0.03 };
@@ -47,6 +48,15 @@ const note = (i: number): number => 392 * Math.pow(2, (SCALE_NOTES[i % 5] + 12 *
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
 const smooth = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const secs = (s: number): string => s.toFixed(1);
+
+/** Free the texture maps of everything under a node (the shapes and the materials are left to their owner). */
+function freeMaps(root: THREE.Object3D): void {
+	root.traverse((o) => {
+		const m = (o as THREE.Mesh).material;
+		if (!m) return;
+		for (const x of Array.isArray(m) ? m : [m]) for (const v of Object.values(x)) if (v instanceof THREE.Texture) v.dispose();
+	});
+}
 
 const FWD = new THREE.Vector3();
 const RIGHT = new THREE.Vector3();
@@ -103,22 +113,26 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	let sprayIn = 0;
 	let tickAt = 99;
 	let wasTurned = false;
+	let greeted = false;
 	let said = { struck: false, burned: false, missedAt: -9, shrugged: false };
 	const struckBy = STORMS.map(() => false);
 
 	/* ---- names over the places: a question mark until found */
-	const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 	const placeText = (i: number): string => (air.found[i] ? ctx.t(PLACES[i].name.en, PLACES[i].name.ko) : '?');
 	const names = PLACES.map((p, i) => {
 		const h = p.hoop ?? COURSE.rings[0];
-		return ctx.labels.add(new THREE.Vector3(h.x, h.y + h.r + 5, h.z), placeText(i), { kind: 'name', far: 900 });
+		return ctx.labels.add(new THREE.Vector3(h.x, h.y + h.r + 5, h.z), placeText(i), { kind: 'name', far: 6000 });
 	});
 	let lang = ctx.lang();
 
 	/* ---- the camera: close behind the car, or far above the whole sky */
 	const cam = { yaw: air.yaw, pitch: 0, dist: ZOOM.start, want: ZOOM.start, lookYaw: 0, lookPitch: 0, idle: 9, fov: 55, roll: 0 };
 	const focus = new THREE.Vector3(air.x, air.y, air.z);
-	const tall = (): boolean => ctx.view().aspect < 1;
+	// the size of the screen, asked for once a frame
+	let screen = ctx.view();
+	/** Small screens and fingers: the minimap goes up out of the thumbs' way, and the chart holds what the foot of the screen cannot. */
+	let compact = false;
+	const tall = (): boolean => screen.aspect < 1;
 	if (tall()) cam.dist = cam.want = ZOOM.start * 1.35;
 	const snap = (): void => {
 		cam.yaw = air.yaw;
@@ -126,8 +140,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		cam.lookYaw = cam.lookPitch = 0;
 		focus.set(air.x, air.y, air.z);
 	};
+	const farthest = (): number => (tall() ? ZOOM.farTall : ZOOM.far);
 	const zoomBy = (stepBy: number): void => {
-		cam.want = clamp(cam.want * (stepBy > 0 ? 0.55 : 1.8), ZOOM.near, ZOOM.far);
+		cam.want = clamp(cam.want * (stepBy > 0 ? 0.55 : 1.8), ZOOM.near, farthest());
 	};
 
 	/* ---- the chart */
@@ -149,7 +164,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const setInvert = (): void => {
 		inverted = !inverted;
 		ctx.save.set('invert', inverted);
-		hudKey = '';
+		hudA = -1;
 	};
 	const chart = makeChart(ctx, {
 		toggle: () => chart.setOpen(!chart.open),
@@ -157,16 +172,28 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		zoom: zoomBy,
 		invert: setInvert
 	});
-	const chartState: ChartState = { compact: false, inverted, storms: storms.at.map((s) => ({ x: s.x, z: s.z, open: false })) };
+	const chartState: ChartState = { compact: false, thumbs: false, narrow: false, tall: false, low: false, w: 0, h: 0, inverted, storms: storms.at.map((s) => ({ x: s.x, z: s.z, open: false })) };
 
 	/* ---- words */
-	let hudKey = '';
-	const foundCount = (): number => air.found.reduce((n, f) => n + (f ? 1 : 0), 0);
-	const writeHud = (compact: boolean): void => {
+	// what the words were last written from: numbers, so that no string is made in a frame where nothing changed
+	let hudA = -1;
+	let hudB = -1;
+	let hudBest = -1;
+	let hudResult = '?';
+	const foundCount = (): number => {
+		let n = 0;
+		for (let i = 0; i < air.found.length; i++) if (air.found[i]) n++;
+		return n;
+	};
+	const writeHud = (): void => {
 		const rings = COURSE.rings.length - 1;
-		const key = `${Math.round(air.light)}|${Math.round(air.boost * 25)}|${foundCount()}|${air.on}|${air.next}|${best}|${inverted}|${compact}|${air.result}`;
-		if (key === hudKey) return;
-		hudKey = key;
+		const a = Math.round(air.light) + 1000 * Math.round(air.boost * 25) + 100000 * foundCount();
+		const b = (air.on ? 1 : 0) + 2 * air.next + 64 * (inverted ? 1 : 0);
+		if (a === hudA && b === hudB && best === hudBest && air.result === hudResult) return;
+		hudA = a;
+		hudB = b;
+		hudBest = best;
+		hudResult = air.result;
 		const lines: HudState['lines'] = [{ label: L('Places', '찾은 곳'), value: `${foundCount()} / ${PLACES.length}` }];
 		if (air.on) lines.push({ label: L('Rings', '고리'), value: `${air.next - 1} / ${rings}` });
 		if (best > 0) lines.push({ label: L('Best round', '최고 기록'), value: L(`${secs(best)} s`, `${secs(best)}초`) });
@@ -175,13 +202,10 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			sub: air.on ? L(`Ring ${Math.min(air.next, rings)} of ${rings}`, `고리 ${Math.min(air.next, rings)} / ${rings}`) : null,
 			bars: [{ id: 'light', label: L('Light', '빛'), value: air.light, max: LIGHT.full, color: '#eab52c', side: 'left', sub: { value: air.boost * 100, max: 100, color: '#7fb9ea' } }],
 			lines,
-			// on a phone the thumbs own the foot of the screen: the minimap opens the chart, and the chart holds the rest
-			actions: compact
-				? []
-				: [
-						{ id: 'places', label: L('Places', '가볼 곳'), key: 'M' },
-						{ id: 'invert', label: inverted ? L('Up lifts the nose', '위로: 기수 올림') : L('Up drops the nose', '위로: 기수 내림'), on: inverted }
-					]
+			actions: [
+				{ id: 'places', label: L('Places', '가볼 곳'), key: 'M' },
+				{ id: 'invert', label: inverted ? L('Up lifts the nose', '위로: 기수 올림') : L('Up drops the nose', '위로: 기수 내림'), on: inverted }
+			]
 		});
 	};
 
@@ -337,13 +361,14 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			b.end = 0;
 		}
 		// thunder from a strike that missed, by how near it was
-		storms.at.forEach((s, i) => {
+		for (let i = 0; i < storms.at.length; i++) {
+			const s = storms.at[i];
 			if (s.strike && !struckBy[i]) {
 				const far = Math.hypot(s.x - air.x, s.y - air.y, s.z - air.z);
 				if (far < 520) sound.tone(95, 0.7, 0.11 * (1 - far / 520), 'noise', 0.5);
 			}
 			struckBy[i] = s.strike;
-		});
+		}
 	};
 
 	/** The reins, from the keys or the thumb. */
@@ -373,7 +398,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const view = (dt: number, live: boolean): void => {
 		// zoom and look
-		if (input.zoom !== 1) cam.want = clamp(cam.want * input.zoom, ZOOM.near, ZOOM.far);
+		// the whole sky is a long way back: a turn of the wheel counts for more here than it would on the ground
+		if (input.zoom !== 1) cam.want = clamp(cam.want * Math.pow(input.zoom, 1.8), ZOOM.near, farthest());
 		cam.dist += (cam.want - cam.dist) * Math.min(1, dt * 7);
 		const far = smooth((cam.dist - 90) / 430);
 		const look = input.look;
@@ -436,7 +462,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	const guide = (): boolean => {
 		const h = target();
-		const v = ctx.view();
+		const v = screen;
 		if (!h || chart.open) {
 			helps.mark.visible = false;
 			chart.arrow(false);
@@ -462,7 +488,14 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			x /= len;
 			y /= len;
 			const far = Math.round(Math.hypot(h.x - air.x, h.y - air.y, h.z - air.z));
-			chart.arrow(true, v.w / 2 + x * (v.w / 2 - 44), v.h / 2 - y * (v.h / 2 - 96), Math.atan2(x, y), `${far} m`);
+			// kept inside the part of the screen that the shell's bars, lines and buttons, the thumbs and the minimap leave free
+			const upright = v.aspect < 1;
+			const left = 44;
+			const right = compact && !upright ? v.w - 215 : v.w - 44;
+			const top = compact && !upright ? Math.min(160, v.h * 0.5) : Math.min(190, v.h * 0.3);
+			const foot = !compact ? v.h - 215 : upright ? v.h - 380 : v.h - 105;
+			const halfY = Math.max(10, (foot - top) / 2);
+			chart.arrow(true, (left + right) / 2 + (x * (right - left)) / 2, (top + foot) / 2 - y * halfY, Math.atan2(x, y), far);
 		}
 		return lined;
 	};
@@ -517,6 +550,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	};
 
 	const update = (dt: number, t: number): void => {
+		screen = ctx.view();
+		compact = screen.touch || screen.coarse || screen.w < 720 || screen.h < 480;
 		if (ctx.lang() !== lang) {
 			lang = ctx.lang();
 			names.forEach((n, i) => n.set(placeText(i)));
@@ -527,6 +562,11 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 		// the chart stops the sky while it is read
 		const live = !chart.open && dt > 0;
+		if (live && !greeted) {
+			// the first words, once the title card is away
+			greeted = true;
+			hud.toast(L('Fly where you like. The gold ring before Haemosu’s gate begins the Sun’s Round.', '마음껏 나십시오. 해모수궁 앞 금빛 고리를 지나면 해의 순행이 시작됩니다.'), 8000);
+		}
 		if (live) {
 			clearDid(air.did);
 			if (ended) idle();
@@ -543,7 +583,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		// the clock of the round, and a tick for each of its last seconds
 		if (air.on) {
 			const rings = COURSE.rings.length - 1;
-			chart.clock(true, air.time, ctx.t(`Ring ${Math.min(air.next, rings)} of ${rings}`, `고리 ${Math.min(air.next, rings)} / ${rings}`), air.time < 6);
+			chart.clock(true, air.time, Math.min(air.next, rings), rings, air.time < 6);
 			const whole = Math.ceil(air.time);
 			if (whole < tickAt && whole <= 5 && live) sound.play('tick');
 			tickAt = whole;
@@ -552,24 +592,31 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			tickAt = 99;
 		}
 
-		const v = ctx.view();
-		const compact = v.touch || coarse || v.w < 720 || v.h < 480;
+		const v = screen;
 		chartState.compact = compact;
+		chartState.thumbs = v.coarse || v.touch;
+		chartState.narrow = v.w < 560;
+		chartState.tall = v.aspect < 1;
+		chartState.low = v.h < 520;
+		chartState.w = v.w;
+		chartState.h = v.h;
 		chartState.inverted = inverted;
-		storms.at.forEach((s, i) => {
-			chartState.storms[i].x = s.x;
-			chartState.storms[i].z = s.z;
-			chartState.storms[i].open = s.open;
-		});
+		for (let i = 0; i < storms.at.length; i++) {
+			const s = storms.at[i];
+			const spot = chartState.storms[i];
+			spot.x = s.x;
+			spot.z = s.z;
+			spot.open = s.open;
+		}
 		chart.update(air, dt, chartState);
-		writeHud(compact);
+		writeHud();
 
 		sun.follow(AT.set(air.x, air.y, air.z));
 		site.tick(t, dt, camera);
 	};
 
-	// the first words, once the scene stands
-	hud.toast(L('Fly where you like. The gold ring before Haemosu’s gate begins the Sun’s Round.', '마음껏 나십시오. 해모수궁 앞 금빛 고리를 지나면 해의 순행이 시작됩니다.'), 8000);
+	// one still frame before the first: the title card stands over the chariot in its yard, not over an unplaced camera
+	update(0, 0);
 
 	const said0 = said;
 	return {
@@ -593,6 +640,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			yaw: +air.yaw.toFixed(3),
 			pitch: +air.pitch.toFixed(3),
 			bank: +air.bank.toFixed(3),
+			roll: +air.roll.toFixed(2),
+			tilt: +tilt(air).toFixed(2),
 			speed: +air.speed.toFixed(1),
 			boost: +air.boost.toFixed(2),
 			light: Math.round(air.light),
@@ -612,6 +661,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		dispose() {
 			for (const n of names) n.remove();
 			chart.dispose();
+			// the kit's actor frees the shapes of what a figure wears, but a relic's relief map is drawn afresh for
+			// each figure and left behind: the Dragon Sword on his hip would cost one texture every game
+			for (const socket of Object.values(rider.sockets)) freeMaps(socket);
 			rider.dispose();
 			chariot.dispose();
 			hoops.dispose();

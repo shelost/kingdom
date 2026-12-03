@@ -38,6 +38,7 @@ export interface CosmosData {
 	names: Name[];
 	shapes: string[];
 	rows: Row[];
+	/** Fill even-odd: inside the Samhan sheet the world's rings cancel and the sheet's coast takes over. */
 	land: string;
 }
 
@@ -194,8 +195,8 @@ export function labelsAt(
 		};
 		/**
 		 * Ecumene: every standing court of the nation, not the civilization umbrella.
-		 * Wei / Shu / Wu and the later courts come from the dynasty file — the cosmos
-		 * bake has no Chinese shapes through the third century.
+		 * China's courts come from the dynasty file the borders map shares, so the
+		 * Ecumene and the Samhan sheet name the same courts in the same year.
 		 */
 		if (l.states && scope === 'sphere' && l.region === 'hwa') {
 			const courts = chineseCourts(year).filter((c) => c.label);
@@ -595,7 +596,7 @@ function seeded(seed: number) {
 
 const lands = new Map<string, HTMLCanvasElement>();
 /** Bump when WATER_CUTS / LAND_ADDS change so HMR does not keep a punched Atlantic. */
-const LAND_MASK_VER = 20;
+const LAND_MASK_VER = 21;
 /** Sheet units the western land's edge is widened by, so no sliver of sea survives along the old coast. */
 const WEST_SEAM = 70;
 /** The land, white on transparent, per frame and canvas width, under the live fish-eye. */
@@ -633,7 +634,7 @@ export function landRaster(d: CosmosData, box: SheetBox, nx: number, ny: number)
 
 /** Baked land + the mythic additions − the cuts, in the context's current fill style and transform. */
 function fillLand(ctx: CanvasRenderingContext2D, d: CosmosData) {
-	ctx.fill(path2d(d.land));
+	ctx.fill(path2d(d.land), 'evenodd');
 	for (const ring of LAND_ADDS) ctx.fill(ringPath(ring));
 	ctx.save();
 	ctx.strokeStyle = ctx.fillStyle;
@@ -2494,7 +2495,7 @@ function samhanDistance(d: CosmosData, year: number): Float32Array {
 		if (s.d && p && SAMHAN_POLITIES.has(p)) ctx.fill(path2d(s.d));
 	});
 	ctx.globalCompositeOperation = 'destination-in';
-	ctx.fill(path2d(d.land));
+	ctx.fill(path2d(d.land), 'evenodd');
 	ctx.globalCompositeOperation = 'source-over';
 	const grow = fishScale();
 	for (const isle of SAMHAN_ISLES) {
@@ -2503,7 +2504,7 @@ function samhanDistance(d: CosmosData, year: number): Float32Array {
 		ctx.beginPath();
 		ctx.arc(x, y, isle.r * grow * 10, 0, Math.PI * 2);
 		ctx.clip();
-		ctx.fill(path2d(d.land));
+		ctx.fill(path2d(d.land), 'evenodd');
 		ctx.restore();
 		ctx.beginPath();
 		ctx.arc(x, y, isle.r * grow, 0, Math.PI * 2);
@@ -2544,7 +2545,7 @@ export function paintSamhanStates(sheet: HTMLCanvasElement, d: CosmosData, year:
 	});
 	ctx.globalAlpha = 1;
 	ctx.globalCompositeOperation = 'destination-in';
-	ctx.fill(path2d(d.land));
+	ctx.fill(path2d(d.land), 'evenodd');
 	ctx.globalCompositeOperation = 'source-over';
 }
 

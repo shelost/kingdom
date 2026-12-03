@@ -5,7 +5,7 @@ import type { RoadStop } from '$lib/kangrimRoad';
 import { parseLevel, type LevelFile } from './level';
 import { STEP, floorBelow } from './physics';
 import { HEARTS, advance, makeSim, progress, sectionNow, stepSim, travelTo, type Input, type SimEvent } from './sim';
-import { makeSideCamera } from './sideon';
+import { makeSideCamera } from '../world/sideon';
 import { buildScenery } from './scene';
 import { buildThings } from './things';
 import { makePilot } from './pilot';

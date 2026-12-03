@@ -415,7 +415,8 @@ export function start(ctx: GameContext): GameHandle {
 					phaseT = 0;
 					slow = 1.3;
 					ctx.sound.music(null);
-					hud.set({ prompt: null, talk: null });
+					talkT = 0;
+					hud.set({ prompt: null });
 				}
 			}
 		}
@@ -468,6 +469,11 @@ export function start(ctx: GameContext): GameHandle {
 		if (phase === 'done') return;
 		phase = 'done';
 		outcome = won ? 'won' : 'lost';
+		talkT = 0;
+		said = 'none';
+		slip.style.display = 'none';
+		button.style.display = 'none';
+		button.dataset.on = 'false';
 		hud.set({ prompt: null, talk: null, actions: [], menu: null });
 		// no fanfare and no gold for this: the card says what the record says
 		ctx.end(won ? { won: null, title: W.wonTitle, text: W.wonText } : { won: false, title: W.lostTitle, text: W.lostText });
@@ -720,6 +726,8 @@ export function start(ctx: GameContext): GameHandle {
 	const orbit = makeOrbit(camera, { yaw: 0, pitch: 0.34, dist: 7.4, min: 1.6, max: 120, lift: 0.3, lag: 0.1, low: 0.05, high: 1.4, blocked: field.solid, floor: () => 0 });
 	const focus = new THREE.Vector3(me.pos.x, 1.1, me.pos.z);
 	let userDist = 7.4;
+	/** A phone held upright sees a narrow strip of the ground: the eye stands this much further back, so the ring round him is in it. */
+	const TALL = 1.6;
 	let pitch = 0.34;
 	let dragT = 0;
 	/** How far the eye has drawn back of itself: for the ring of the five, and for a breath when a rank is called. */
@@ -759,10 +767,12 @@ export function start(ctx: GameContext): GameHandle {
 		if (!menuOpen) return;
 		menuOpen = false;
 		hud.set({ menu: null });
+		// the menu took the prompt away: have the next frame put back whatever belongs there
+		shown.h = -1;
 		if (view) {
 			// cut back to his shoulder as it was
 			view = null;
-			orbit.jump(focus, lastYaw, pitch, userDist * (tall() ? 1.3 : 1));
+			orbit.jump(focus, lastYaw, pitch, userDist * (tall() ? TALL : 1));
 		}
 	};
 	const lookAt = (id: string) => {
@@ -783,15 +793,46 @@ export function start(ctx: GameContext): GameHandle {
 		'position:absolute;left:0.7rem;top:7.3rem;display:none;pointer-events:auto;font:inherit;font-size:0.8rem;line-height:1;padding:0.5rem 0.85rem;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:rgba(20,14,12,0.6);color:#f3ead8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);';
 	button.addEventListener('click', () => (menuOpen ? closePlaces() : openPlaces()));
 	ctx.overlay.appendChild(button);
+	/* his one line, for fingers: the shell's talk box lies under the right thumb's buttons on a phone held upright and across
+	   the man himself on one held sideways, so it is drawn here: under the bars when upright, at the left foot when sideways */
+	const slip = document.createElement('div');
+	slip.style.cssText =
+		'position:absolute;left:0.7rem;max-width:34rem;display:none;pointer-events:none;padding:0.7rem 0.9rem;border-radius:0.9rem;border:1px solid rgba(255,255,255,0.12);background:rgba(14,18,16,0.88);color:#f4efe4;font-size:0.92rem;line-height:1.5;';
+	const slipWho = document.createElement('div');
+	slipWho.style.cssText = 'margin-bottom:0.25rem;font-size:0.74rem;color:#c9bfa8;';
+	const slipLine = document.createElement('div');
+	slip.append(slipWho, slipLine);
+	ctx.overlay.appendChild(slip);
+	let said: 'none' | 'box' | 'slip' = 'none';
+	let uprightWas: boolean | null = null;
+	/* a phone is a phone before the first finger lands: the shell shows its thumbs by the same test */
+	const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+	const fingers = () => coarse || ctx.view().touch;
 	let touchWas: boolean | null = null;
 	let langWas = '';
 	const chrome = () => {
-		const touch = ctx.view().touch;
+		const touch = fingers();
 		const lang = ctx.lang();
 		if (lang !== langWas) {
 			langWas = lang;
 			button.textContent = ctx.t(W.places.en, W.places.ko);
 			gukmuLabel.set(ctx.t(W.gukmu.en, W.gukmu.ko));
+			slipWho.textContent = `${ctx.t(W.yeon.en, W.yeon.ko)} · ${ctx.t(W.yeonRole.en, W.yeonRole.ko)}`;
+			slipLine.textContent = ctx.t(W.opening.en, W.opening.ko);
+		}
+		const upright = tall();
+		if (upright !== uprightWas) {
+			uprightWas = upright;
+			slip.style.top = upright ? '10.2rem' : 'auto';
+			slip.style.bottom = upright ? 'auto' : '0.8rem';
+			slip.style.right = upright ? '0.7rem' : '12.8rem';
+		}
+		// it steps aside while he looks over the ground
+		const say = talkT <= 0 || phase === 'done' || menuOpen ? 'none' : touch ? 'slip' : 'box';
+		if (say !== said) {
+			said = say;
+			slip.style.display = say === 'slip' ? 'block' : 'none';
+			hud.set({ talk: say === 'box' ? { name: W.yeon, role: W.yeonRole, line: W.opening } : null });
 		}
 		const show = phase !== 'done';
 		if (touch !== touchWas || button.dataset.on !== String(show)) {
@@ -804,14 +845,16 @@ export function start(ctx: GameContext): GameHandle {
 
 	/* ---------------------------------------------------------- what the shell draws */
 
-	const shown = { h: -1, g: -1, m: -1, n: -1, r: -1, p: '' as string, full: false, touch: false };
+	const shown = { h: -1, g: -1, m: -1, n: -1, r: -1, p: '' as string, full: false, touch: false, narrow: false, menu: false };
 	const showHud = () => {
 		const h = Math.max(0, Math.ceil(me.health));
 		const gd = Math.round(me.guard);
 		const n = standingNow();
 		const full = meter.full;
-		const touch = ctx.view().touch;
-		if (h === shown.h && gd === shown.g && meter.value === shown.m && n === shown.n && rank === shown.r && phase === shown.p && full === shown.full && touch === shown.touch) return;
+		const touch = fingers();
+		// the shell's row of tools needs the room on a phone held upright
+		const narrow = ctx.view().w < 520;
+		if (h === shown.h && gd === shown.g && meter.value === shown.m && n === shown.n && rank === shown.r && phase === shown.p && full === shown.full && touch === shown.touch && narrow === shown.narrow && menuOpen === shown.menu) return;
 		shown.h = h;
 		shown.g = gd;
 		shown.m = meter.value;
@@ -820,12 +863,14 @@ export function start(ctx: GameContext): GameHandle {
 		shown.p = phase;
 		shown.full = full;
 		shown.touch = touch;
+		shown.narrow = narrow;
+		shown.menu = menuOpen;
 		const bars: HudBar[] = [
 			{ id: 'yeon', label: W.yeon, value: h, max: yeonSpec.health, color: '#c0392b', side: 'left', sub: { value: gd, max: yeonSpec.guard } },
 			{ id: 'crows', label: W.crows, value: meter.value, max: meter.max, color: full ? '#ffe08a' : '#b98a2a', side: 'right', pips: meter.pips }
 		];
 		hud.set({
-			title: W.place,
+			title: narrow ? W.placeShort : W.place,
 			sub: phase === 'fight' ? standing(rank, n) : phase === 'silence' ? W.silence : phase === 'gate' ? W.gateOpens : W.year,
 			bars,
 			// on a phone the foot of the screen belongs to the thumbs: the toast has already said it
@@ -837,7 +882,7 @@ export function start(ctx: GameContext): GameHandle {
 
 	for (const s of RANKS[rank].seats) makeGuard(s, RANKS[rank].posted ? 'post' : 'made');
 	if (ctx.params.meter === '1') while (!meter.full) meter.gain('heavy');
-	hud.set({ title: W.place, sub: W.year, bars: [], lines: [], menu: null, prompt: null, actions: [], talk: { name: W.yeon, role: W.yeonRole, line: W.opening } });
+	hud.set({ title: W.place, sub: W.year, bars: [], lines: [], menu: null, prompt: null, actions: [], talk: null });
 	talkT = 5.2;
 	chrome();
 	showHud();
@@ -851,14 +896,11 @@ export function start(ctx: GameContext): GameHandle {
 		},
 		update(dt) {
 			clock += dt;
+			if (talkT > 0) talkT -= dt;
 			chrome();
 			if (input.keyPressed('KeyM')) {
 				if (menuOpen) closePlaces();
 				else openPlaces();
-			}
-			if (talkT > 0) {
-				talkT -= dt;
-				if (talkT <= 0) hud.set({ talk: null });
 			}
 
 			fx.update(dt);
@@ -877,7 +919,7 @@ export function start(ctx: GameContext): GameHandle {
 					pitch = clamp(pitch + input.look.dy * 0.0034, 0.05, 1.4);
 					userDist = clamp(userDist * input.zoom, 2.2, 48);
 					orbit.pitch = pitch;
-					orbit.dist = userDist * (tall() ? 1.3 : 1);
+					orbit.dist = userDist * (tall() ? TALL : 1);
 					orbit.update(dt, focus, null);
 				}
 				return;
@@ -1045,8 +1087,9 @@ export function start(ctx: GameContext): GameHandle {
 			const wantPull = crowsOn ? 0.62 : phase === 'fight' && callT < 3.4 ? 0.36 * (1 - ease(clamp((callT - 2) / 1.4, 0, 1))) : 0;
 			pull += (wantPull - pull) * Math.min(1, dt * (wantPull > pull ? 6.5 : 2.2));
 			const near = pull * (1 - wide) * clamp((13 - userDist) / 5, 0, 1);
-			orbit.pitch = Math.min(1.4, pitch + near * 0.34);
-			orbit.dist = userDist * (tall() ? 1.3 : 1) * (1 + near);
+			// upright, it also looks down a little more: the strip of ground it sees is long, not broad
+			orbit.pitch = Math.min(1.4, pitch + near * 0.34 + (tall() ? 0.12 * (1 - wide) : 0));
+			orbit.dist = userDist * (tall() ? TALL : 1) * (1 + near);
 			orbit.update(dt, focus, null);
 			fx.shake(camera);
 
@@ -1090,6 +1133,7 @@ export function start(ctx: GameContext): GameHandle {
 		dispose() {
 			ctx.sound.music(null);
 			button.remove();
+			slip.remove();
 			gukmuLabel.remove();
 			for (const gd of guards) freeGuard(gd);
 			guards.length = 0;

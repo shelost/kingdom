@@ -10,7 +10,7 @@ import type { Fx } from '../world/fx';
 import { STEP, floorBelow } from './physics';
 import type { Level } from './level';
 import { LASH_REACH, type Sim, type SimEvent } from './sim';
-import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from './sideon';
+import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from '../world/sideon';
 import { bankEast } from './scene';
 
 /**

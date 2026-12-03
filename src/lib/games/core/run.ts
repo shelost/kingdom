@@ -62,10 +62,13 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1;
 	renderer.shadowMap.enabled = true;
-	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+	// this three.js has one filtered shadow map, and it is already soft
+	renderer.shadowMap.type = THREE.PCFShadowMap;
 
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 4000);
+	// a finger is the pointer here (a phone, a tablet): known before anything is touched
+	const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 	const input = makeInput(canvas, meta.touch);
 	const sound = makeSound();
 	const labels = makeLabels(labelLayer);
@@ -146,7 +149,7 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 		t: (en, ko) => (hooks.lang() === 'ko' ? ko : en),
 		lang: hooks.lang,
 		save,
-		view: () => ({ w: width, h: height, aspect: width / height, touch: input.touched }),
+		view: () => ({ w: width, h: height, aspect: width / height, touch: input.touched, coarse }),
 		quality: () => quality,
 		end(result: HudResult) {
 			if (state === 'over') return;

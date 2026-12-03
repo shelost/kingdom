@@ -210,12 +210,9 @@
 		border: $ring solid transparent;
 		background:
 			linear-gradient($ink, $ink) padding-box,
-			conic-gradient(from var(--momal-turn), $red, $gold, $blue, $red) border-box;
-		box-shadow:
-			-14px 18px 40px -18px rgba($blue, 0.55),
-			14px 18px 40px -18px rgba($red, 0.5),
-			0 -10px 36px -20px rgba($gold, 0.45),
-			0 2px 6px rgba(0, 0, 0, 0.3);
+			conic-gradient(from var(--momal-turn), rgba(255, 255, 255, 0.2), rgba($gold, 0.55), rgba(255, 255, 255, 0.2)) border-box;
+		/* A quiet ring and one soft shadow; the colour wheel is for when it thinks. */
+		box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.18);
 		animation: momal-turn 9s linear infinite;
 		color-scheme: dark;
 
@@ -232,6 +229,9 @@
 
 		&.thinking {
 			animation-duration: 2.2s;
+			background:
+				linear-gradient($ink, $ink) padding-box,
+				conic-gradient(from var(--momal-turn), $red, $gold, $blue, $red) border-box;
 		}
 
 		&.panel {

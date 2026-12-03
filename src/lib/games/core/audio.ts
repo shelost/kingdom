@@ -1,4 +1,5 @@
 import { playLeitmotif, stopLeitmotif } from '$lib/leitmotifs';
+import { MUTE_KEY, muteStore, startsMuted } from './mute';
 
 /**
  * Sound without files: a few synthesised effects every game shares, and the chronicle's own
@@ -42,18 +43,11 @@ export type SoundName =
 	| 'wood'
 	| 'bell';
 
-const MUTE_KEY = 'kfa.games.muted';
-
 export function makeSound(): Sound {
 	let ac: AudioContext | null = null;
 	let out: GainNode | null = null;
 	let noiseBuf: AudioBuffer | null = null;
-	let muted = false;
-	try {
-		muted = localStorage.getItem(MUTE_KEY) === '1';
-	} catch {
-		/* private mode */
-	}
+	let muted = startsMuted();
 
 	const wake = () => {
 		if (ac) {
@@ -217,7 +211,7 @@ export function makeSound(): Sound {
 			if (out) out.gain.value = on ? 0 : 0.9;
 			if (on) stopLeitmotif();
 			try {
-				localStorage.setItem(MUTE_KEY, on ? '1' : '0');
+				muteStore()?.setItem(MUTE_KEY, on ? '1' : '0');
 			} catch {
 				/* private mode */
 			}

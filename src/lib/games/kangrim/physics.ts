@@ -55,34 +55,43 @@ export type Tuning = {
 	ropeReelSpeed: number;
 };
 
+/**
+ * How much quicker than first tuned. Speeds are multiplied by it and pulls (gravity, starting,
+ * stopping, turning, the swing's pump) by its square, so every jump and swing keeps its shape and
+ * reach and only takes less time: the road's gaps ask what they asked. The forgiving windows
+ * (coyote, buffer) stay in seconds, as they are for the hand, not the body.
+ */
+const PACE = 1.6;
+const PULL = PACE * PACE;
+
 export const TUNING: Tuning = {
-	run: 6.4,
-	sprint: 8.2,
-	accel: 34,
-	gather: 2.6,
-	decel: 30,
-	turn: 62,
-	airAccel: 26,
-	airDecel: 5,
-	airTurn: 38,
-	jump: 14.6,
-	gravityUp: 33,
-	gravityDown: 52,
-	apexSpeed: 2.2,
+	run: 6.4 * PACE,
+	sprint: 8.2 * PACE,
+	accel: 34 * PULL,
+	gather: 2.6 * PULL,
+	decel: 30 * PULL,
+	turn: 62 * PULL,
+	airAccel: 26 * PULL,
+	airDecel: 5 * PULL,
+	airTurn: 38 * PULL,
+	jump: 14.6 * PACE,
+	gravityUp: 33 * PULL,
+	gravityDown: 52 * PULL,
+	apexSpeed: 2.2 * PACE,
 	apexGravity: 0.55,
-	cut: 5.2,
-	maxFall: 23,
+	cut: 5.2 * PACE,
+	maxFall: 23 * PACE,
 	coyote: 0.11,
 	buffer: 0.13,
 	ledge: 0.36,
 	corner: 0.28,
-	ropeGravity: 30,
-	ropePump: 7,
-	ropeLeap: 4.2,
+	ropeGravity: 30 * PULL,
+	ropePump: 7 * PULL,
+	ropeLeap: 4.2 * PACE,
 	ropeMin: 2.2,
 	ropeMax: 5.6,
 	ropeReel: 0.9,
-	ropeReelSpeed: 2.4
+	ropeReelSpeed: 2.4 * PACE
 };
 
 /** The fixed step everything is moved by: games gather frame time and spend it in these. */

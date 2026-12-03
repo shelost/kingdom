@@ -5,6 +5,7 @@ import { daylight, disposeTree, groundPlane } from '../world/kit';
 import { makeActor, type Actor } from '../cast/actor';
 import { COATS, makeHorse, type CoatName, type Horse, type HorseState } from './horse';
 import { HANDS, SHOT_BEHIND } from './archer';
+import { freeActor } from './tidy';
 import { sample, type Pose } from '../cast/moves';
 
 /**
@@ -95,7 +96,7 @@ export function startStable(ctx: GameContext): GameHandle {
 			return { gait: horses[0].gait, phase: horses[0].phase, stride: horses[0].stride, speed };
 		},
 		dispose() {
-			for (const r of riders) r?.dispose();
+			for (const r of riders) if (r) freeActor(r);
 			for (const h of horses) h.dispose();
 			sun.dispose();
 			disposeTree(floor);

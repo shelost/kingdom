@@ -136,6 +136,24 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			episode: 'Jeon (轉)'
 		}),
 		s({
+			title: 'Emptied Marshal',
+			titleKo: '비워진 대장군',
+			summary: 'His father, his mentor, his queen and his oldest friend die in one winter.',
+			summaryKo: '한 겨울에 아버지, 스승, 여왕, 오랜 벗이 모두 죽는다.',
+			turn: 'The Four Losses',
+			turnKo: '네 번의 상실',
+			episode: 'Gyul'
+		}),
+		s({
+			title: 'Chosen Brother',
+			titleKo: '고른 형제',
+			summary: 'He stops being anyone’s man and picks his family: Munhee, Sungman, Bupmin, Chunchu.',
+			summaryKo: '남의 사람이기를 그치고 제 가족을 고른다. 문희, 승만, 법민, 춘추.',
+			turn: 'Sungman’s Oath',
+			turnKo: '승만에게 드리는 맹세',
+			episode: 'Queen Jinduk'
+		}),
+		s({
 			title: 'More Silla than Silla',
 			titleKo: '신라보다 더한 신라',
 			summary: 'Yellow Mountain. First chair. He wanted in.',

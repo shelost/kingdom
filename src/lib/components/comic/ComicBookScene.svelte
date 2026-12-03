@@ -2,6 +2,9 @@
 	import { T } from '@threlte/core';
 	import { ContactShadows } from '@threlte/extras';
 	import { DoubleSide } from 'three';
+	import { useStudio } from '$lib/three/studio.svelte';
+
+	useStudio(0.4);
 
 	let { angle = 0 }: { angle: number } = $props();
 

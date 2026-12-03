@@ -259,9 +259,10 @@ export const CLIPS = {
 		dur: 1.6,
 		loop: true,
 		keys: [
-			[0, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, grip: 0, headX: -0.2, pitch: -0.08 }],
-			[0.5, { wx: -2.6, wz: 0.55, we: 0.45, ox: -2.6, oz: 0.55, oe: 0.45, grip: 0, headX: -0.25, pitch: -0.1, bob: 0.03 }],
-			[1, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, grip: 0, headX: -0.2, pitch: -0.08 }]
+			// the bounce lifts the whole body, so it sits on top of whatever the legs are doing (a seated figure stays seated)
+			[0, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, grip: 0, headX: -0.2, pitch: -0.08, lift: 0 }],
+			[0.5, { wx: -2.6, wz: 0.55, we: 0.45, ox: -2.6, oz: 0.55, oe: 0.45, grip: 0, headX: -0.25, pitch: -0.1, lift: 0.03 }],
+			[1, { wx: -2.8, wz: 0.4, we: 0.2, ox: -2.8, oz: 0.4, oe: 0.2, grip: 0, headX: -0.2, pitch: -0.08, lift: 0 }]
 		]
 	},
 	/** A deep bow from the waist, hands together. */

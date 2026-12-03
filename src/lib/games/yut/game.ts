@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { L, type GameContext, type GameHandle, type HudAction, type Text } from '../core/types';
-import { makeOrbit } from '../core/camera';
+import { fitShot, makeOrbit, type Shot } from '../core/camera';
 import { daylight, painted, rng } from '../world/kit';
 import { makeFx } from '../world/fx';
 import { makeActor, type Actor } from '../cast/actor';
 import { STANCES, type Clip, type Pose } from '../cast/moves';
 import type { Label } from '../core/labels';
-import { makeTable, type Mark } from './board';
+import { makeTable, type Mark } from '../world/tabletop';
 import { BUNDLE_SPOT, HOME_SPOT, MAT, PIECE, RING, SEAT, WAIT_SPOT, bundleXZ, makeCounters, makeMat, spots, stationXZ, traySlot, trayXZ, type Counter } from './mat';
 import { makeSticks } from './sticks';
 import { FLOOR, makeYard } from './yard';
@@ -15,7 +15,7 @@ import { HOME, PIECES, THROW_NAMES, WAITING, afterMove, afterThrow, cast, choose
 
 /**
  * Yutnori across a straw mat in the Yeon house: you are Yeon Gesomun, and Yeon Soryu sits opposite.
- * The rules are all in `rules.ts` and the tap picking in `board.ts`; this file is the yard, the two
+ * The rules are all in `rules.ts` and the tap picking in the shared `world/tabletop.ts`; this file is the yard, the two
  * who sit in it, the order things happen in, and the camera.
  *
  * Everything that takes time runs off the frame clock (`after`, `tween`), never a timeout, so a
@@ -411,11 +411,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const orbit = makeOrbit(camera, { yaw: 0, pitch: 0.7, dist: 4, min: 1.25, max: 9.5, low: 0.14, high: 1.5, lift: 0, lag: 0.18 });
 	const focus = new THREE.Vector3(0, SURFACE, 0);
 	const view: { kind: ViewKind; side: Side } = { kind: 'mat', side: 0 };
-	const probe = new THREE.PerspectiveCamera();
-	const pv = new THREE.Vector3();
-	const dir = new THREE.Vector3();
-	const up = new THREE.Vector3();
-	const aim = new THREE.Vector3();
+	const centre = new THREE.Vector3(0, SURFACE, 0);
 	const mustSee: THREE.Vector3[] = [];
 	for (let i = 0; i < 48; i++) mustSee.push(new THREE.Vector3());
 
@@ -427,68 +423,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	/** A phone on its side: too little height to show the board and both heads at a size a thumb can use. */
 	const short = () => vh < 480;
 
-	type Shot = { yaw: number; pitch: number; dist: number; at: THREE.Vector3 };
-
-	/**
-	 * The nearest the camera can stand at a given turn and tilt with the first `n` points of `mustSee`
-	 * inside the frame the HUD leaves, and where it must look for them to sit in the middle of it.
-	 */
-	const fit = (yaw: number, pitch: number, n: number): Shot => {
-		const w = vw;
-		const h = vh;
-		probe.fov = camera.fov;
-		probe.aspect = w / h;
-		probe.near = 0.05;
-		probe.far = 400;
-		probe.updateProjectionMatrix();
-		const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-		const top = 1 - (2 * safeTop()) / h;
-		const foot = -1 + (2 * safeFoot()) / h;
-		const edge = 1 - 20 / w;
-		dir.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-		// the way "up the screen" lies in the world: the aim slides along it to centre what must be seen
-		up.set(-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch));
-		let lowX = 0;
-		let highX = 0;
-		let lowY = 0;
-		let highY = 0;
-		let behind = false;
-		const measure = (d: number) => {
-			probe.position.copy(aim).addScaledVector(dir, d);
-			probe.lookAt(aim);
-			probe.updateMatrixWorld();
-			lowX = lowY = Infinity;
-			highX = highY = -Infinity;
-			behind = false;
-			for (let i = 0; i < n; i++) {
-				pv.copy(mustSee[i]).project(probe);
-				if (pv.z > 1) behind = true;
-				lowX = Math.min(lowX, pv.x);
-				highX = Math.max(highX, pv.x);
-				lowY = Math.min(lowY, pv.y);
-				highY = Math.max(highY, pv.y);
-			}
-		};
-		const ok = (d: number) => {
-			aim.set(0, SURFACE, 0);
-			for (let i = 0; i < 5; i++) {
-				measure(d);
-				if (behind) return false;
-				aim.addScaledVector(up, ((lowY + highY) / 2 - (top + foot) / 2) * d * half);
-			}
-			measure(d);
-			return !behind && highX <= edge && lowX >= -edge && highY <= top && lowY >= foot;
-		};
-		let lo = 0.9;
-		let hi = 18;
-		for (let i = 0; i < 22; i++) {
-			const mid = (lo + hi) / 2;
-			if (ok(mid)) hi = mid;
-			else lo = mid;
-		}
-		ok(hi);
-		return { yaw, pitch, dist: hi, at: aim.clone() };
-	};
+	/** The nearest shot at a turn and tilt that holds the first `n` points of `mustSee` in the frame the HUD leaves. */
+	const fit = (yaw: number, pitch: number, n: number): Shot =>
+		fitShot(mustSee, { fov: camera.fov, w: vw, h: vh, yaw, pitch, around: centre, top: safeTop(), foot: safeFoot(), side: 10, min: 0.9, max: 18, n });
 
 	/**
 	 * Where the camera stands for a view.

@@ -31,7 +31,8 @@ const GRAINS = ['#f1ead2', '#dcb45c', '#8aa650', '#f0cf4e', '#b85a3c'];
 export type Scenery = {
 	group: THREE.Group;
 	/** Once a frame: `d` is how far along the rider is, `t` the clock. */
-	update(dt: number, t: number, d: number): void;
+	/** `d` is where the rider is; `back` is how far behind him is still drawn (more when the camera looks back). */
+	update(dt: number, t: number, d: number, back?: number): void;
 	/** A pickup was gathered. */
 	take(p: Pickup): void;
 	/** Something on the road was struck. */
@@ -68,6 +69,11 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 		return dummy.matrix.clone();
 	};
 	const std = (color: string, rough = 0.9, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({ color, roughness: rough, ...o }));
+	/** What stands at one place on the road and is drawn only while the rider is near it: past the haze, or far behind, it is switched off. */
+	const spans: { o: THREE.Object3D; z0: number; z1: number; on: boolean }[] = [];
+	const near = (o: THREE.Object3D, z0: number, z1 = z0) => {
+		spans.push({ o, z0, z1, on: true });
+	};
 	/** Many of one thing, cut into lengths of road so what is behind the camera or lost in the haze is not drawn. */
 	const many = (geo: THREE.BufferGeometry, mat: THREE.Material, list: Item[], shadow = true): THREE.InstancedMesh[] => {
 		const by = new Map<number, Item[]>();
@@ -78,8 +84,9 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 			a.push(it);
 		}
 		const out: THREE.InstancedMesh[] = [];
-		for (const items of by.values()) {
+		for (const [k, items] of by) {
 			const im = new THREE.InstancedMesh(geo, mat, items.length);
+			near(im, k * CHUNK, (k + 1) * CHUNK);
 			items.forEach((it, i) => {
 				im.setMatrixAt(i, it.m);
 				if (it.c) im.setColorAt(i, it.c);
@@ -393,6 +400,7 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 			one(poleGeo, darkWood, g);
 			one(birdGeo, darkWood, g);
 			group.add(g);
+			near(g, g.position.z);
 		});
 	}
 
@@ -663,6 +671,7 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 				load.scale.set(0.8, 0.55 + o.v * 0.3, 1.15);
 				load.position.set(0, 1.5, 0);
 				group.add(g);
+				near(g, o.d);
 				carts.set(o.id, { g, t: 0 });
 			} else if (o.kind === 'stream') {
 				const bank = one(brookGeo, mud, group, false);
@@ -673,6 +682,8 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 				w.scale.z = o.half * 2 - 0.2;
 				w.position.set(0, 0.05, o.d);
 				w.renderOrder = 3;
+				near(bank, o.d);
+				near(w, o.d);
 			}
 		}
 	}
@@ -735,6 +746,7 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 		ring.renderOrder = 3;
 		g.add(ring);
 		group.add(g);
+		near(g, p.d);
 		quivers.set(p.id, g);
 	}
 
@@ -742,7 +754,16 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 	const scenery: Scenery = {
 		group,
 		turtles: turtle.length,
-		update(dt, t, d) {
+		update(dt, t, d, back = 130) {
+			const lo = d - back;
+			const hi = d + 390;
+			for (const sp of spans) {
+				const on = sp.z1 > lo && sp.z0 < hi;
+				if (on !== sp.on) {
+					sp.on = on;
+					sp.o.visible = on;
+				}
+			}
 			grass.position.z = Math.min(Math.round((d + 96) / TILE) * TILE, GRASS_END - GRASS_D / 2);
 			hills.position.z = d;
 			const wm = water.material as THREE.MeshStandardMaterial;
@@ -785,7 +806,10 @@ export function buildScenery(scene: THREE.Scene, course: Course, low: boolean): 
 			gone[p.id] = 1;
 			if (p.kind === 'quiver') {
 				const g = quivers.get(p.id);
-				if (g) g.visible = false;
+				if (g) {
+					g.visible = false;
+					g.removeFromParent();
+				}
 				return;
 			}
 			const i = grainAt.get(p.id);

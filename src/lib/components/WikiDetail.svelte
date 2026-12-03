@@ -110,6 +110,8 @@
 	import { editUi } from '$lib/editUi.svelte';
 	import RelationHealth from './RelationHealth.svelte';
 	import LifeArc from './LifeArc.svelte';
+	import ArcEffects from './ArcEffects.svelte';
+	import { effectsOnPerson } from '$lib/episodeArcs';
 	import StagePreview from './stage/StagePreview.svelte';
 	import { placeView, placeYear, stageSiteOf } from '$lib/stage/placeStage';
 
@@ -1872,6 +1874,12 @@
 				{/if}
 				<LifeArc personId={entry.id} steps={entry.lifeArc} />
 			</section>
+			{#if effectsOnPerson(entry.id).length}
+				<section>
+					<h2>{ui('What each episode did to them')}</h2>
+					<ArcEffects person={entry.id} ko={koMode} />
+				</section>
+			{/if}
 		{:else if entry.arc}
 			<section>
 				<h2>

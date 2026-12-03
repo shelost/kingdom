@@ -94,6 +94,8 @@ const CARRY: Record<string, Pose> = {
 	bow: { ox: 0.05, oz: 0.14, oe: 0.35, ot: 0.1 }
 };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+/** How much of a shawl shows. */
+const SHEER = 0.72;
 
 const PLAIN: Record<string, Dress> = {
 	soldier: { kind: 'guard', robe: '#8f2a26', height: 1.72 },
@@ -153,7 +155,12 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 		});
 		return g;
 	};
-	const cloth = (color: string, rough = 0.8, side: THREE.Side = THREE.DoubleSide) => keep(new THREE.MeshStandardMaterial({ color, roughness: rough, side }));
+	// cloth and hair made here belong to this figure alone: they flash and fade to ink with the body
+	const fades = <T extends THREE.MeshStandardMaterial>(m: T): T => {
+		if (!o.crowd) bodyMats.push({ mat: m, color: m.color.clone() });
+		return m;
+	};
+	const cloth = (color: string, rough = 0.8, side: THREE.Side = THREE.DoubleSide) => fades(keep(new THREE.MeshStandardMaterial({ color, roughness: rough, side })));
 
 	const headSocket = new THREE.Group();
 	J.head.add(headSocket);
@@ -168,7 +175,7 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 		pieces.push(piece);
 	}
 	if (look) {
-		const hairMat = keep(new THREE.MeshStandardMaterial({ color: look.hairColor, roughness: 0.45, side: THREE.DoubleSide }));
+		const hairMat = fades(keep(new THREE.MeshStandardMaterial({ color: look.hairColor, roughness: 0.45, side: THREE.DoubleSide })));
 		if (look.hair === 'topknot') {
 			const knot = new THREE.Mesh(keep(new THREE.SphereGeometry(0.034, 12, 10)), hairMat);
 			knot.scale.set(1, 1.2, 1);
@@ -218,6 +225,8 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 	}
 
 	let cape: THREE.Mesh | null = null;
+	/** A shawl's cloth: see-through even on a whole figure. */
+	let sheer: THREE.Material | null = null;
 	if (look?.cape) {
 		// hung from the shoulders round the back: long for a cloak, a pelt on the shoulders for fur
 		const fur = look.cape.kind === 'fur';
@@ -248,7 +257,9 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 		const mat = cloth(look.cape.color, fur ? 1 : 0.7);
 		if (look.cape.kind === 'shawl') {
 			mat.transparent = true;
-			mat.opacity = 0.72;
+			mat.opacity = SHEER;
+			mat.depthWrite = false;
+			sheer = mat;
 		}
 		cape = new THREE.Mesh(geo, mat);
 		cape.castShadow = true;
@@ -438,12 +449,15 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 			const dark = Math.min(1, inked * 1.7);
 			const alpha = 1 - Math.max(0, (inked - 0.35) / 0.65);
 			for (const b of bodyMats) {
+				const thin = b.mat === sheer;
 				b.mat.color.copy(b.color).lerp(INK, dark);
-				b.mat.transparent = inked > 0;
-				b.mat.opacity = alpha;
-				b.mat.depthWrite = alpha > 0.5;
+				b.mat.transparent = thin || inked > 0;
+				b.mat.opacity = thin ? alpha * SHEER : alpha;
+				b.mat.depthWrite = !thin && alpha > 0.5;
 			}
-			for (const p of pieces) p.visible = inked < 0.55;
+			// what the hall lent (the hat, the weapon, the blades on the back) wears the hall's shared
+			// metals and silks, which cannot fade for one figure: it goes as the body starts to thin
+			for (const p of pieces) p.visible = inked < 0.4;
 			if (cape) cape.visible = inked < 0.8;
 		},
 		update(dt, s = {}) {
@@ -555,6 +569,13 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 		dispose() {
 			trailMesh?.removeFromParent();
 			root.removeFromParent();
+			// the hat, the weapon and the blades on the back are modelled afresh for each figure (the hall
+			// keeps no store of shapes), so their geometry is this figure's to free; their materials are
+			// the hall's shared ones and stay. The body's own shapes are the walk's shared store and stay too.
+			for (const p of pieces)
+				p.traverse((x) => {
+					(x as THREE.Mesh).geometry?.dispose();
+				});
 			fig.dispose();
 			for (const x of own) x.dispose();
 		}

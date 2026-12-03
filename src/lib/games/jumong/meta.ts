@@ -18,7 +18,7 @@ const meta: GameMeta = {
 	},
 	icon: 'directions_run',
 	tint: '#a81b22',
-	status: 'soon',
+	status: 'ready',
 	order: 90,
 	realm: 'living',
 	controls: [

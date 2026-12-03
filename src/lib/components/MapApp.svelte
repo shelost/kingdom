@@ -11,7 +11,7 @@
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import MapDive from '$lib/components/MapDive.svelte';
 	import type { StageSite } from '$lib/stage/sites';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
 	import { COSMOS_GAZES, COSMOS_SCOPES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
@@ -167,9 +167,14 @@
 	let showNames = $derived(scope !== 'samhan' && !beginning);
 	/** Name categories, on every frame except the Beginning. */
 	let showLayers = $derived(!beginning);
-	const eraLabel = $derived(
-		beginning ? '' : scope === 'samhan' ? (ko ? '7세기' : '7th century') : ko ? '전체' : 'All'
-	);
+	/** Moving the timeline leaves the Beginning for history. */
+	let seenYear = untrack(() => year);
+	$effect(() => {
+		const y = year;
+		if (y === seenYear) return;
+		seenYear = y;
+		if (untrack(() => beginning)) beginning = false;
+	});
 	/** Colour washes matter on the wide frames (ecumene / world / cosmos), and only in the present. */
 	let showWashes = $derived(scope !== 'samhan' && !beginning);
 
@@ -455,7 +460,8 @@
 					{/if}
 				</div>
 			</div>
-			<div class="timepill" class:wide={scope !== 'cosmos'}>
+			<!-- One timeline on every frame. The cosmos adds the Beginning, before the years. -->
+			<div class="timepill wide">
 				{#if scope === 'cosmos'}
 					<div
 						class="seg"
@@ -475,18 +481,16 @@
 							{ko ? '태초' : 'Beginning'}
 						</button>
 						<button type="button" class="seg-btn" aria-pressed={!beginning} onclick={() => (beginning = false)}>
-							{ko ? '지금' : 'Present'}
+							{ko ? '역사' : 'History'}
 						</button>
 					</div>
-					{#if eraLabel && !beginning}
-						<p class="era">{eraLabel}</p>
-					{/if}
-				{:else}
-					<BorderTimeline bind:year pill />
 				{/if}
+				<div class="years" class:before={beginning}>
+					<BorderTimeline bind:year pill />
+				</div>
 			</div>
 			{#if picked}
-				<aside class="dock" class:tall={scope !== 'cosmos' && !beginning} transition:fly={{ x: 28, duration: 220 }}>
+				<aside class="dock tall" class:taller={scope === 'cosmos'} transition:fly={{ x: 28, duration: 220 }}>
 					<button type="button" class="dock-x" onclick={() => (picked = null)} aria-label={ko ? '닫기' : 'Close'}>
 						<span class="material-symbols-outlined" aria-hidden="true">close</span>
 					</button>
@@ -585,20 +589,18 @@
 		}
 	}
 
-	.era {
-		margin: 0;
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		color: var(--fg-faint);
-	}
-
 	.timepill .seg {
 		width: min(18rem, calc(100vw - 2rem));
 	}
 
 	.timepill.wide {
 		width: min(58rem, calc(100% - 1.4rem));
+	}
+
+	/** Before time, the years wait, dimmed; a touch on them returns to history. */
+	.years.before {
+		opacity: 0.45;
+		transition: opacity 0.4s;
 	}
 
 	.timepill.wide .seg {
@@ -613,6 +615,9 @@
 		bottom: calc(8.6rem + var(--tabbar-space, 0px));
 		&.tall {
 			bottom: calc(9.4rem + var(--tabbar-space, 0px));
+		}
+		&.taller {
+			bottom: calc(11.6rem + var(--tabbar-space, 0px));
 		}
 		width: min(22rem, calc(100% - 1.2rem));
 		pointer-events: auto;

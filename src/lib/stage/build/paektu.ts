@@ -8,7 +8,7 @@ import { cloudSea } from './fortress';
 import type { BuildOptions, Label, SiteBuild, View } from './types';
 
 /*
- * Mt. Pektu (백두산). A volcanic massif, not a lone cone: Heaven Lake deep in an oval caldera, walled
+ * Mt. Taebek (태백산). A volcanic massif, not a lone cone: Heaven Lake deep in an oval caldera, walled
  * by cliffs that step down in ledges and buttresses to an apron of scree and a shore of ice; a
  * jagged rim of peaks (the north rim highest) with teeth between them; long ribbed flanks falling
  * to a belt of snowed-in pines and a sea of cloud, with lesser mountains standing out of it.
@@ -71,7 +71,7 @@ const PEAKS = [
 	{ a: -1.9, h: 78, w: 0.22 }
 ];
 
-/** Lesser mountains on the plateau, islands in the cloud. Pektu is the highest, not the only one. */
+/** Lesser mountains on the plateau, islands in the cloud. Taebek is the highest, not the only one. */
 const SATELLITES = [
 	{ x: 1250, z: 2500, r: 700, h: 420 },
 	{ x: -1350, z: 2250, r: 640, h: 400 },
@@ -1155,7 +1155,7 @@ export function buildPaektu(_opts: BuildOptions): SiteBuild {
 	const head = crestPoint(Math.PI);
 	labels.push({ id: 'birch', en: 'The sandalwood', ko: '신단수', at: [TREE_X, by + 26, TREE_Z], status: 'fictional', note: 'The sandalwood in the gap of the south rim, roped and hung with paper, where the chariot comes down' });
 	labels.push({ id: 'lake', en: 'Heaven Lake', ko: '천지', at: [0, LAKE + LIFT + 4, 0], status: 'placed', note: 'The crater lake, oval, walled by the rim peaks, its shore iced' });
-	labels.push({ id: 'head', en: 'The white head', ko: '백두', at: [head[0], lay(head[0], head[1]) + 22, head[1]], status: 'placed', note: 'The high north rim. Lesser mountains stand around the plateau' });
+	labels.push({ id: 'head', en: 'The summit', ko: '꼭대기', at: [head[0], lay(head[0], head[1]) + 22, head[1]], status: 'placed', note: 'The high north rim. Lesser mountains stand around the plateau' });
 
 	const lake = LAKE + LIFT;
 	const views: View[] = [
@@ -1165,7 +1165,7 @@ export function buildPaektu(_opts: BuildOptions): SiteBuild {
 		{ id: 'lake', en: 'Heaven Lake', ko: '천지', pos: [70, lake + 5, 410], target: [head[0] * 0.5, lake + 110, head[1]], fov: 46 },
 		{ id: 'crown', en: 'The caldera', ko: '칼데라', pos: [1180, lake + 600, 1120], target: [-40, lake + 10, -90], fov: 40 },
 		{ id: 'below', en: 'From the clouds', ko: '구름 위', pos: [760, CLOUD + 70, 3150], target: [0, RIM + LIFT + 40, 0], fov: 40 },
-		{ id: 'board', en: 'The white head', ko: '백두산', pos: [1750, lake + 1180, 2350], target: [0, lake + 20, 0], fov: 36 },
+		{ id: 'board', en: 'Mount Taebek', ko: '태백산', pos: [1750, lake + 1180, 2350], target: [0, lake + 20, 0], fov: 36 },
 		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 5400, 120], target: [0, 0, 40], fov: 38 }
 	];
 

@@ -494,7 +494,7 @@ const SITE_DEFS: SiteDef[] = [
 	{ id: 'kanggye', name: 'Kanggye', lon: 126.6, lat: 40.97, h: [[-999, null], [-100, 'jolbon', '?'], [-37, 'goguryeo'], [668, null], [720, 'balhae', '?']] },
 	{
 		id: 'changbai',
-		name: 'Under Mount Pektu',
+		name: 'Under Mount Taebek',
 		lon: 128.2,
 		lat: 41.4,
 		r: 59,

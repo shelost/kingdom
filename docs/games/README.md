@@ -19,9 +19,11 @@ One page per game. Read `docs/games.md` (the contract) first, then your own brie
 | 13 | Real Games | Yutnori · 윷놀이 (with Yeon Soryu) | Board Game | `yut` | `game-yut` | 5184 | batch 1 |
 | 14 | Real Games | Baduk · 바둑 (with Li Shimin) | Board Game | `baduk` | `game-baduk` | 5195 | batch 3 |
 | 15 | Real Games | Gyuku · 격구 (with the Hwarang) | Sport · Polo | `gyuku` | `game-gyuku` | 5196 | batch 3 |
+| 16 | Hearts (proposed) | Gabae · 가배 | Romance Sim | `gabae` | `game-gabae` | 5197 | design only |
+| 17 | Hearts (proposed) | The Last Spring of Sabi · 사비의 마지막 봄 | Court Drama | `sabi` | `game-sabi` | 5198 | design only |
 
 The genre labels for 7 and 8 were left open by the author ("?"); "Seek & Find" and "Farming Sim" are proposals until the author says otherwise. The Korean names are proposals too.
 
-Batch 1 writes three things later games reuse, each in one file with no game rules in it: a horse and rider (`jumong/horse.ts`), a side-on kit (`kangrim/sideon.ts`) and board picking (`yut/board.ts`). They are lifted into the shared kit before the games that need them start.
+Batch 1 wrote three things later games reuse, each in one file with no game rules in it: board picking (now `world/tabletop.ts`), a side-on kit (now `world/sideon.ts`) and a horse and rider (`jumong/horse.ts`, which moves to `mount/horse.ts` once Jumong's Escape has landed).
 
 Every brief has the same parts: what the game is, the MVP to build now, controls, people and place, the basis note, what to reuse, what comes later, and what to watch for. Names are spelled as `src/lib/people.ts` spells them; check there before you write a name on screen.

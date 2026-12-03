@@ -5,7 +5,8 @@ import { makeFx } from '../world/fx';
 import { makeActor } from '../cast/actor';
 import type { Pose } from '../cast/moves';
 import { CALL, HANDS, SHOT_BEHIND } from './archer';
-import { RUN, makeCourse, makeRun, pilot, step, stretchAt, type RunEvent, type RunInput, type StretchId } from './run';
+import { freeActor } from './tidy';
+import { RUN, makeCourse, makeRun, pilot, step, stretchAt, type RunEvent, type RunInput, type StretchId, rowAhead, SHUT } from './run';
 import { makeHorse } from './horse';
 import { BRIDGE_Y, RIVER_W, RIVER_Z, WATER_Y, buildScenery, laneX } from './scenery';
 import { makeChase } from './chase';
@@ -73,7 +74,46 @@ export function start(ctx: GameContext): GameHandle {
 		// clods thrown up behind each hoof
 		horse.hoof(leg, v1);
 		fx.sparks(v1, low ? 1 : 2, DUST[stretch]);
+		// and the dust of the hind feet, left hanging over the road behind him
+		if (!low && leg > 1) fx.dust(v1, 1, DUST[stretch]);
 		sound.tone(105 + (leg & 1) * 22, 0.06, leg > 1 ? 0.05 : 0.035, 'noise', 0.5);
+	};
+
+	// the wind of his going: thin pale streaks that hang in the air and are ridden through, plainer as the pace climbs
+	const WIND = low ? 14 : 30;
+	const windGeo = new THREE.BoxGeometry(0.022, 0.022, 1);
+	const windMat = new THREE.MeshBasicMaterial({ color: '#fff4dc', transparent: true, opacity: 0, depthWrite: false, fog: false });
+	const wind = new THREE.InstancedMesh(windGeo, windMat, WIND);
+	wind.frustumCulled = false;
+	wind.renderOrder = 4;
+	wind.visible = false;
+	scene.add(wind);
+	/** x, y, z and length of each streak. */
+	const windAt = new Float32Array(WIND * 4);
+	const windM = new THREE.Matrix4();
+	let windSet = false;
+	const blow = (dt: number) => {
+		const riding = act === 'ride' && (clock > 3 || !!params.from);
+		const pace = clamp((speed - RUN.paceStart) / (RUN.paceEnd - RUN.paceStart), 0, 1);
+		windMat.opacity += ((riding ? 0.07 + pace * 0.3 : 0) - windMat.opacity) * Math.min(1, dt * 3);
+		wind.visible = windMat.opacity > 0.01;
+		if (!wind.visible) return;
+		for (let i = 0; i < WIND; i++) {
+			const k = i * 4;
+			if (!windSet || windAt[k + 2] + windAt[k + 3] < camPos.z) {
+				windAt[k] = camPos.x + (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 9);
+				windAt[k + 1] = 0.35 + Math.random() * 4.4;
+				windAt[k + 2] = camPos.z + (windSet ? 34 : 4) + Math.random() * 46;
+				windAt[k + 3] = 1.2 + Math.random() * 3;
+			}
+			// it blows in his face as well as standing to be passed
+			windAt[k + 2] -= dt * 9;
+			windM.makeScale(1, 1, windAt[k + 3]);
+			windM.setPosition(windAt[k], windAt[k + 1], windAt[k + 2] + windAt[k + 3] / 2);
+			wind.setMatrixAt(i, windM);
+		}
+		windSet = true;
+		wind.instanceMatrix.needsUpdate = true;
 	};
 
 	// the arrow: one is enough, since one is on the string at a time
@@ -105,6 +145,9 @@ export function start(ctx: GameContext): GameHandle {
 	let py = 0;
 	let yaw = 0;
 	let prevX = s.x;
+	/** Sideways out of the middle of his lane, in lanes, while he scrapes past something he could not ride round in time. */
+	let veer = 0;
+	let rowHint = 0;
 	let lean = 0;
 	let stumbleT = 0;
 	let rear = 0;
@@ -127,7 +170,9 @@ export function start(ctx: GameContext): GameHandle {
 	let hudT = 0;
 	let fov = 56;
 	const best = ctx.save.get<number>('best', 0);
-	const touch = () => ctx.view().touch;
+	// a phone before its first touch on the road is still a phone: the same test the shell uses to put its buttons up
+	const coarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+	const touch = () => coarse || ctx.view().touch;
 
 	hud.banner(L('Ride for the river!', '강으로 달려라!'), 1900);
 	sound.music('jumong');
@@ -142,6 +187,7 @@ export function start(ctx: GameContext): GameHandle {
 	camera.far = 1600;
 	camera.updateProjectionMatrix();
 
+	let told = 0;
 	const showHud = (dt: number) => {
 		hudT -= dt;
 		const left = Math.max(0, Math.ceil(RUN.length - s.d));
@@ -170,26 +216,27 @@ export function start(ctx: GameContext): GameHandle {
 				{ label: L('Arrows', '화살'), value: `${s.arrows}` },
 				{ label: L('Grain', '곡식'), value: `${s.grains}` }
 			],
-			prompt:
-				tip === 1
-					? touch()
-						? { text: L('Tap the left or the right of the road to change lane', '길의 왼쪽이나 오른쪽을 눌러 길을 바꿉니다') }
-						: { key: 'A D', text: L('Change lane', '길 바꾸기') }
+			// at a desk, the key to press; on a phone the same is said in a slip at the top, clear of the buttons
+			prompt: touch()
+				? null
+				: tip === 1
+					? { key: 'A D', text: L('Change lane', '길 바꾸기') }
 					: tip === 2
-						? touch()
-							? { text: L('Jump the log', '통나무를 뛰어넘으세요') }
-							: { key: 'Space', text: L('Jump the log', '통나무 뛰어넘기') }
+						? { key: 'Space', text: L('Jump the log', '통나무 뛰어넘기') }
 						: tip === 3
-							? touch()
-								? { text: L('A rider is level with you: shoot!', '기병이 나란히 붙었습니다. 쏘세요!') }
-								: { key: 'K', text: L('A rider is level with you: shoot!', '기병이 나란히 붙었습니다. 쏘세요!') }
+							? { key: 'K', text: L('A rider is level with you: shoot!', '기병이 나란히 붙었습니다. 쏘세요!') }
 							: tip === 4
-								? touch()
-									? { text: L('They are in bowshot: shoot behind', '사정거리 안입니다. 뒤로 쏘세요') }
-									: { key: 'K', text: L('They are in bowshot: shoot behind', '사정거리 안: 뒤로 쏘기') }
+								? { key: 'K', text: L('They are in bowshot: shoot behind', '사정거리 안: 뒤로 쏘기') }
 								: null
 		};
 		hud.set(patch);
+		if (touch() && tip !== told) {
+			told = tip;
+			if (tip === 1) hud.toast(L('Tap the left or the right of the road to change lane', '길의 왼쪽이나 오른쪽을 눌러 길을 바꿉니다'), 3200);
+			else if (tip === 2) hud.toast(L('Jump the log', '통나무를 뛰어넘으세요'), 2200);
+			else if (tip === 3) hud.toast(L('A rider is level: shoot!', '기병이 붙었습니다: 쏘세요!'), 2200);
+			else if (tip === 4) hud.toast(L('In bowshot: shoot behind', '사정거리 안: 쏘세요'), 2400);
+		}
 	};
 
 	const finish = (won: boolean) => {
@@ -294,7 +341,7 @@ export function start(ctx: GameContext): GameHandle {
 					sound.play('good');
 					fx.motes(scenery.pickupAt(e.pickup, v1), 10, '#ffd77a');
 					scenery.take(e.pickup);
-					hud.toast(e.gained ? L('An arrow for the bow', '화살 하나를 얻었습니다') : L('The quiver is full', '화살통이 가득 찼습니다'), 1300);
+					hud.toast(e.gained ? L('An arrow for the bow', '화살을 얻었습니다') : L('The quiver is full', '화살통이 가득합니다'), 1300);
 					break;
 				case 'dry':
 					sound.play('tick');
@@ -302,7 +349,7 @@ export function start(ctx: GameContext): GameHandle {
 					break;
 				case 'far':
 					sound.play('tick');
-					hud.toast(L('They are out of bowshot', '아직 사정거리 밖입니다'), 1100);
+					hud.toast(L('Out of bowshot', '사정거리 밖입니다'), 1100);
 					break;
 				case 'draw':
 					horse.rein(null);
@@ -326,7 +373,7 @@ export function start(ctx: GameContext): GameHandle {
 						fx.pool(v2.set(at.x, 0, at.z), 1.3);
 						ctx.labels.pop(v3.set(at.x, 2.9, Math.max(at.z, pz - 5)), `+${e.gain} m`, '#bfe6a0');
 					}
-					hud.toast(e.level ? L('He falls back as ink. The others check.', '먹물이 되어 물러납니다. 나머지도 주춤합니다.') : L('A rider goes down. They fall back.', '기병 하나가 쓰러집니다. 무리가 뒤처집니다.'), 1500);
+					hud.toast(e.level ? L('He falls back as ink', '먹물로 흩어집니다') : L('A rider goes down', '기병이 쓰러집니다'), 1500);
 					break;
 				}
 				case 'level':
@@ -393,7 +440,7 @@ export function start(ctx: GameContext): GameHandle {
 		const up = (3.3 + near * 1.3) * Math.pow(zoom, 0.85) * (tall ? 1.85 : 1);
 		camX += (px * 0.62 - camX) * Math.min(1, dt * 5.5);
 		wantPos.set(camX, up + py * 0.35, pz - back);
-		wantLook.set(camX * 0.75 + px * 0.25, 1.25 + py * 0.3, pz + (tall ? 15 : 11));
+		wantLook.set(camX * 0.75 + px * 0.25, (tall ? 1 : 1.25) + py * 0.3, pz + (tall ? 6 : 11));
 		const want = (tall ? 68 : 56) + pace * (tall ? 6 : 9);
 		fov += (want - fov) * Math.min(1, dt * 3);
 		// the opening: a long lens down the road at him, the gate and the riders coming out of it behind; then round his side to the place behind him
@@ -523,21 +570,35 @@ export function start(ctx: GameContext): GameHandle {
 			}
 			if (!crossing) {
 				// from over the water, looking back at him and at what is coming down the road
-				const k = smooth((t - 2.6) / 1.6);
-				wantPos.set(THREE.MathUtils.lerp(5.6, 17, k), THREE.MathUtils.lerp(tall ? 2.6 : 2.0, 8.5, k), THREE.MathUtils.lerp(RIVER_Z + (tall ? 11 : 6.5), RIVER_Z - 4, k));
-				wantLook.set(0, THREE.MathUtils.lerp(1.75, 0, k), THREE.MathUtils.lerp(pz, RIVER_Z + 16, k));
+				const k = smooth(tall ? (t - 1.9) / 1.1 : (t - 2.6) / 1.6);
+				if (tall) {
+					// a tall screen: round behind him, so the bridge rises away up the picture to the far bank
+					wantPos.set(THREE.MathUtils.lerp(5.6, 2.6, k), THREE.MathUtils.lerp(2.6, 5.4, k), THREE.MathUtils.lerp(RIVER_Z + 11, pz - 9.5, k));
+					wantLook.set(0, THREE.MathUtils.lerp(1.75, 0.4, k), THREE.MathUtils.lerp(pz, RIVER_Z + 15, k));
+				} else {
+					// up and back over the near bank: him at the water's edge on one side, the whole river and its bridge on the other
+					wantPos.set(THREE.MathUtils.lerp(5.6, 19, k), THREE.MathUtils.lerp(2.0, 9, k), THREE.MathUtils.lerp(RIVER_Z + 6.5, RIVER_Z - 6, k));
+					wantLook.set(0, THREE.MathUtils.lerp(1.75, 0, k), THREE.MathUtils.lerp(pz, RIVER_Z + 5, k));
+				}
 			} else if (overT < 0) {
-				// beside him over the water, the near bank and the riders on it falling behind
-				wantPos.set(tall ? 20 : 15, tall ? 8 : 5.2, pz + 7);
-				wantLook.set(0, 1.1, pz - 3);
+				if (tall) {
+					// a tall screen: behind him still, the far bank coming and the shells going under at his horse's heels
+					wantPos.set(2.6, 5.4, pz - 9.5);
+					wantLook.set(0, 0.4, pz + 14);
+				} else {
+					// beside him over the water, the near bank and the riders on it falling behind
+					wantPos.set(15, 5.2, pz + 7);
+					wantLook.set(0, 1.1, pz - 3);
+				}
 			} else {
-				// across: over his shoulder, the river he has crossed and the riders left on the other side of it
-				wantPos.set(px - (tall ? 2.2 : 3.6), tall ? 3.4 : 2.5, pz + (tall ? 11 : 7.5));
-				wantLook.set(px + (tall ? 0.4 : 1.3), 1.5, pz - 24);
+				// across: over his shoulder, the river he has crossed and the riders left on the other side of it (on a tall
+				// screen from the side the camera is already on, so it rides past him and not through him)
+				wantPos.set(px + (tall ? 2.4 : -3.6), tall ? 3.4 : 2.5, pz + (tall ? 11 : 7.5));
+				wantLook.set(px + (tall ? -0.4 : 1.3), 1.5, pz - 24);
 				fov += ((tall ? 56 : 44) - fov) * Math.min(1, dt * 1.6);
 			}
 		}
-		camPos.lerp(wantPos, Math.min(1, dt * (stopT < 0 ? 3.2 : 1.9)));
+		camPos.lerp(wantPos, Math.min(1, dt * (stopT < 0 ? 3.2 : tall ? 3 : 1.9)));
 		camLook.lerp(wantLook, Math.min(1, dt * 3.2));
 	};
 
@@ -548,11 +609,25 @@ export function start(ctx: GameContext): GameHandle {
 			if (act === 'ride') {
 				step(s, course, ask, dt, events);
 				speed = s.speed;
-				px = laneX(s.x);
+				// a rock or a cart cannot be ridden through: one he is going to hit he takes on the shoulder, at the edge of his
+				// lane, toward whichever side is open
+				let veerTo = 0;
+				const ri = rowAhead(course, s.d - 3.4, rowHint);
+				if (ri >= 0) {
+					rowHint = ri;
+					const row = course.rows[ri];
+					const ahead = row.d - s.d;
+					if (ahead < speed * 0.36 && ahead > -3.4 && row.way[s.lane + 1] === SHUT) {
+						veerTo = (s.lane === 0 ? (row.way[2] === SHUT ? -1 : 1) : row.way[1] === SHUT ? s.lane : -s.lane) * 0.56;
+					}
+				}
+				veer += (veerTo - veer) * Math.min(1, dt * 13);
+				const lx = s.x + veer;
+				px = laneX(lx);
 				pz = s.d;
 				py = s.y;
-				const side = dt > 0 ? (s.x - prevX) / dt : 0;
-				prevX = s.x;
+				const side = dt > 0 ? (lx - prevX) / dt : 0;
+				prevX = lx;
 				lean += (clamp(-side / 5, -1, 1) - lean) * Math.min(1, dt * 12);
 				yaw += (lean * 0.24 - yaw) * Math.min(1, dt * 9);
 				const now = stretchAt(s.d).id;
@@ -581,7 +656,8 @@ export function start(ctx: GameContext): GameHandle {
 				fx.ink(v1, v2.set(0, 0.05, -1), 2);
 			}
 			flyArrow(dt);
-			scenery.update(dt, t, pz);
+			// looking back (the opening, both endings) the road behind is in the picture as far as the haze
+			scenery.update(dt, t, pz, behind === -Infinity ? 390 : 130);
 			fx.update(dt);
 			// their hooves, louder as they close
 			rumble -= dt;
@@ -596,6 +672,7 @@ export function start(ctx: GameContext): GameHandle {
 			}
 			camera.position.copy(camPos);
 			camera.lookAt(camLook);
+			blow(dt);
 			fx.shake(camera);
 			if (Math.abs(camera.fov - fov) > 0.05) {
 				camera.fov = fov;
@@ -605,18 +682,22 @@ export function start(ctx: GameContext): GameHandle {
 			if (act !== 'over') showHud(dt);
 		},
 		debug() {
-			return { act, seed: course.seed, d: Math.round(s.d * 10) / 10, lane: s.lane, y: Math.round(s.y * 100) / 100, speed: Math.round(speed * 10) / 10, gap: Math.round(s.gap * 10) / 10, level: s.level, arrows: s.arrows, grains: s.grains, of: course.grains, stumbles: s.stumbles, hits: s.hits, phase: s.phase, gait: horse.gait, pz: Math.round(pz * 10) / 10, riders: chase.riders.map((r) => Math.round((pz - r.z) * 10) / 10) };
+			return { act, seed: course.seed, d: Math.round(s.d * 10) / 10, lane: s.lane, y: Math.round(s.y * 100) / 100, speed: Math.round(speed * 10) / 10, gap: Math.round(s.gap * 10) / 10, level: s.level, arrows: s.arrows, grains: s.grains, of: course.grains, stumbles: s.stumbles, hits: s.hits, phase: s.phase, gait: horse.gait, pz: Math.round(pz * 10) / 10, riders: chase.riders.map((r) => Math.round((pz - r.z) * 10) / 10), tight: Math.round(Math.min(99, ...chase.riders.filter((r) => r.ink === 0 && Math.abs(r.horse.root.position.x - px) < 1.5).map((r) => Math.abs(pz - r.z))) * 10) / 10 };
 		},
 		dispose() {
 			sound.music(null);
 			horse.onStep = null;
 			horse.dismount();
-			jumong.dispose();
+			freeActor(jumong);
 			horse.dispose();
 			chase.dispose();
 			scenery.dispose();
 			fx.dispose();
 			sun.dispose();
+			wind.removeFromParent();
+			wind.dispose();
+			windGeo.dispose();
+			windMat.dispose();
 			arrow.removeFromParent();
 			arrowGeo.dispose();
 			headGeo.dispose();

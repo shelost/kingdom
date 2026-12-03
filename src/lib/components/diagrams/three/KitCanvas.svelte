@@ -5,7 +5,7 @@
 	 * import from KitStage, so three.js never ships with the story bundle.
 	 */
 	import { Canvas } from '@threlte/core';
-	import { NoToneMapping, PCFShadowMap, WebGLRenderer } from 'three';
+	import { NoToneMapping, PCFSoftShadowMap, WebGLRenderer } from 'three';
 	import KitRig from './KitRig.svelte';
 	import type { CanvasProps } from './kit.svelte';
 
@@ -39,7 +39,7 @@
 		{createRenderer}
 		renderMode="on-demand"
 		dpr={[1, 2]}
-		shadows={PCFShadowMap}
+		shadows={PCFSoftShadowMap}
 		toneMapping={NoToneMapping}
 	>
 		<KitRig {...rig} {layer}>

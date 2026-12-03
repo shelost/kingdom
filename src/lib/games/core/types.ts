@@ -161,8 +161,12 @@ export type GameContext = {
 	t(en: string, ko: string): string;
 	lang(): 'en' | 'ko';
 	save: { get<T>(key: string, fallback: T): T; set(key: string, value: unknown): void };
-	/** The canvas in CSS pixels, and whether a finger is driving. */
-	view(): { w: number; h: number; aspect: number; touch: boolean };
+	/**
+	 * The canvas in CSS pixels, and who is driving. `coarse` is true on a phone or tablet from the first
+	 * frame (the shell shows its thumbs by it): lay out for fingers by it. `touch` turns true only once a
+	 * finger has landed on the canvas, which is after the title card.
+	 */
+	view(): { w: number; h: number; aspect: number; touch: boolean; coarse: boolean };
 	quality(): Quality;
 	/** The game is over: the shell stops the clock and shows the card with "Again" and "All games". */
 	end(result: HudResult): void;

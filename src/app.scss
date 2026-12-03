@@ -1,11 +1,13 @@
-/* ————— The Kingdom scroll ————— */
+/* ————— The Kingdom scroll —————
+A museum register: warm paper and warm charcoal, light serif display, quiet grotesk body,
+hairlines instead of boxes, small radii, almost no shadow. */
 
 :root {
 	color-scheme: dark;
 	/* Corners — chrome a touch more open (macOS/Ovid); pills stay round. */
-	--radius: 6px;
-	--control-radius: 8px;
-	--widget-radius: 12px;
+	--radius: 4px;
+	--control-radius: 6px;
+	--widget-radius: 10px;
 	--radius-control: var(--control-radius);
 	--radius-panel: var(--widget-radius);
 	--widget-gap: 3.25rem;
@@ -17,13 +19,13 @@
 	--space-5: 2.25rem;
 	--space-6: 3.25rem;
 	/* Flat matte reading surface — no frosted chrome. */
-	--bg: #141416;
-	--bg-raised: #1c1c1f;
-	--fg: #f2f2f3;
-	--fg-dim: #a8a8ae;
-	--fg-faint: #7c7c84;
-	--fg-strong: #fafafa;
-	--hairline: rgba(255, 255, 255, 0.08);
+	--bg: #151412;
+	--bg-raised: #1c1b19;
+	--fg: #ece9e4;
+	--fg-dim: #aaa59d;
+	--fg-faint: #7f7a72;
+	--fg-strong: #f8f6f2;
+	--hairline: rgba(255, 248, 235, 0.09);
 	--gold: #d8b26a;
 	/* text sitting on a solid gold fill (active pills, chips) */
 	--on-gold: #14140f;
@@ -33,9 +35,9 @@
 	/* Wiki cross-reference links: the page's strongest ink, set apart by weight. */
 	--wiki-link: var(--fg-strong);
 	/* Opaque chrome surfaces */
-	--panel: #1e1e22;
-	--panel-2: #26262b;
-	--panel-sunken: #121214;
+	--panel: #1c1b19;
+	--panel-2: #252321;
+	--panel-sunken: #11100f;
 	/* Photo-tile overlays (wiki compressed cards) — stay dark on any image. */
 	--overlay-ink: #f4f1e8;
 	--overlay-scrim: rgb(6 5 4 / 0.94);
@@ -78,11 +80,11 @@
 	--map-w: 9.5rem;
 	--map-stack: 0;
 	/* Soft low shadows — macOS/Ovid, not multi-layer black haze. */
-	--shadow-float: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.32);
+	--shadow-float: 0 1px 2px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.26);
 	--shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.38), 0 1px 3px rgba(0, 0, 0, 0.22);
 	--shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.22);
 	--shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 14px rgba(0, 0, 0, 0.16);
-	--shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.22), 0 12px 32px rgba(0, 0, 0, 0.28);
+	--shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.18), 0 10px 28px rgba(0, 0, 0, 0.24);
 	--danger: #ff8a8a;
 	/* Immersive image reel: how tall one landscape phone frame stands. */
 	--reel-h: 62dvh;
@@ -105,7 +107,7 @@
 	/* Chrome / wiki UI — Inter, Hangul falls back to Noto Sans KR */
 	--ui: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	/* Selected chrome: white in dark, black in light */
-	--highlight: #fbfaf8;
+	--highlight: #f8f6f2;
 	--on-highlight: #14140f;
 	/* Inter weights: body text and its bold, one step apart from the serif scale */
 	--weight-body: 500;
@@ -184,7 +186,7 @@ html {
 	The map opens as a modal from the stage bento tile (beside the place banner).
 	The landscape 3:2 phone reel leads the reading column. */
 	&.is-immersion {
-		--bg: #19191d;
+		--bg: #1a1917;
 		--map-w: min(13rem, 22vh);
 		--corner-bottom: calc(var(--plate-box-h) + 0.9rem);
 		/* Tall enough to lead the column, short enough to sit above the plate. */
@@ -224,7 +226,7 @@ as little dashboard as the reader will let us get away with. The surface goes
 a shade deeper than immersion so the graded art carries the light. */
 
 html.is-cinema {
-	--bg: #08080c;
+	--bg: #0a0908;
 	--corner-bottom: calc(var(--cin-strip-h) + 0.85rem);
 	/* The panel paints at z-index -1, which in paint order sits *under* body's own
 	background box — so in cinema the surface colour is left to <html> and body
@@ -235,7 +237,7 @@ html.is-cinema {
 }
 
 html[data-theme='light'].is-cinema {
-	--bg: #fbfaf6;
+	--bg: #fcfaf8;
 }
 
 /* Reserve the strip only once the reader is in the script — the cover and the
@@ -257,13 +259,13 @@ Declared after the immersive block so a flashback always wins the mood.
 The dark arrives as a gradient over the real background, not a flat swap. */
 
 html.is-flash {
-	--bg: #060608;
-	--bg-raised: #0f0f12;
-	--panel: #0e0e12;
-	--panel-sunken: #040406;
-	--hairline: rgba(255, 255, 255, 0.08);
+	--bg: #070605;
+	--bg-raised: #100f0d;
+	--panel: #0f0e0c;
+	--panel-sunken: #040303;
+	--hairline: rgba(255, 248, 235, 0.08);
 	& body {
-		background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg) 24rem, #020204 100%);
+		background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg) 24rem, #030202 100%);
 		background-attachment: fixed;
 	}
 }
@@ -275,65 +277,65 @@ bronze so accents keep contrast against paper. */
 
 html[data-theme='light'] {
 	color-scheme: light;
-	--bg: #fafafa;
+	--bg: #fcfaf8;
 	--bg-raised: #ffffff;
-	--fg: #18181b;
-	--fg-dim: #52525b;
-	--fg-faint: #71717a;
-	--fg-strong: #09090b;
-	--hairline: rgba(15, 15, 17, 0.08);
+	--fg: #2e2b29;
+	--fg-dim: #5f5a55;
+	--fg-faint: #8a847d;
+	--fg-strong: #1d1d1b;
+	--hairline: rgba(46, 43, 41, 0.1);
 	--gold: #9c7a2c;
 	--on-gold: #fdfbf3;
-	--highlight: #09090b;
-	--on-highlight: #ffffff;
+	--highlight: #1d1d1b;
+	--on-highlight: #fcfaf8;
 	--quote: #8a6b1d;
 	--panel: #ffffff;
-	--panel-2: #f0f0f2;
-	--panel-sunken: #f4f4f5;
+	--panel-2: #f3f0ec;
+	--panel-sunken: #f6f3ef;
 	/* Photo overlays stay dark for contrast on art; crests soften. */
 	--overlay-ink: #f4f1e8;
 	--overlay-scrim: rgb(6 5 4 / 0.9);
 	--overlay-scrim-mid: rgb(6 5 4 / 0.72);
 	--overlay-scrim-soft: rgb(6 5 4 / 0.3);
 	--crest-shadow: drop-shadow(0 2px 6px rgb(15 15 17 / 0.18));
-	--showcase-void: #e8e8ea;
+	--showcase-void: #ece8e2;
 	--glass: var(--panel);
 	/* Speaker plate / speak button: clean white. */
 	--plate-ink: #ffffff;
-	--plate-fg: #18181b;
-	--plate-fg-strong: #09090b;
-	--plate-fg-quiet: color-mix(in srgb, #18181b 68%, #71717a);
-	--plate-fg-faint: color-mix(in srgb, #18181b 48%, #71717a);
-	--plate-shadow: rgba(15, 15, 17, 0.1);
+	--plate-fg: #2e2b29;
+	--plate-fg-strong: #1d1d1b;
+	--plate-fg-quiet: color-mix(in srgb, #2e2b29 68%, #8a847d);
+	--plate-fg-faint: color-mix(in srgb, #2e2b29 48%, #8a847d);
+	--plate-shadow: rgba(46, 43, 41, 0.08);
 	--plate-scrim: rgba(255, 255, 255, 0.96);
 	--plate-scrim-mid: rgba(255, 255, 255, 0.82);
 	--plate-glass: var(--panel);
 	--plate-glass-edge: var(--hairline);
 	--plate-glass-sheen: transparent;
-	--scroll-thumb: rgba(15, 15, 17, 0.16);
-	--scroll-thumb-hover: rgba(15, 15, 17, 0.28);
+	--scroll-thumb: rgba(46, 43, 41, 0.16);
+	--scroll-thumb-hover: rgba(46, 43, 41, 0.28);
 	--selection-bg: rgba(156, 122, 44, 0.24);
-	--selection-fg: #09090b;
-	--shadow-float: 0 1px 2px rgba(15, 15, 17, 0.04), 0 8px 24px rgba(15, 15, 17, 0.06);
-	--shadow-menu: 0 4px 16px rgba(15, 15, 17, 0.08), 0 1px 3px rgba(15, 15, 17, 0.05);
-	--shadow-pill: 0 1px 2px rgba(15, 15, 17, 0.06);
-	--shadow-soft: 0 1px 2px rgba(15, 15, 17, 0.04), 0 4px 14px rgba(15, 15, 17, 0.05);
-	--shadow-lift: 0 1px 2px rgba(15, 15, 17, 0.04), 0 12px 32px rgba(15, 15, 17, 0.08);
+	--selection-fg: #1d1d1b;
+	--shadow-float: 0 1px 2px rgba(46, 43, 41, 0.04), 0 8px 28px rgba(46, 43, 41, 0.06);
+	--shadow-menu: 0 4px 18px rgba(46, 43, 41, 0.08), 0 1px 2px rgba(46, 43, 41, 0.04);
+	--shadow-pill: 0 1px 2px rgba(46, 43, 41, 0.05);
+	--shadow-soft: 0 1px 2px rgba(46, 43, 41, 0.03), 0 4px 14px rgba(46, 43, 41, 0.04);
+	--shadow-lift: 0 1px 2px rgba(46, 43, 41, 0.04), 0 12px 32px rgba(46, 43, 41, 0.07);
 	--danger: #b4232a;
 	--logo-filter: none;
 	/* Light immersion / flashback: quiet grey step, not parchment wash. */
 	&.is-immersion {
-		--bg: #f4f4f5;
+		--bg: #f6f3ef;
 	}
 	&.is-flash {
-		--bg: #e4e4e7;
+		--bg: #ebe7e1;
 		--bg-raised: #ffffff;
 		--panel: #ffffff;
-		--panel-sunken: #f4f4f5;
+		--panel-sunken: #f6f3ef;
 		--plate-ink: #ffffff;
-		--hairline: rgba(15, 15, 17, 0.1);
+		--hairline: rgba(46, 43, 41, 0.12);
 		& body {
-			background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg) 24rem, #d4d4d8 100%);
+			background: linear-gradient(180deg, var(--bg-raised) 0, var(--bg) 24rem, #ddd8d0 100%);
 			background-attachment: fixed;
 		}
 	}
@@ -385,9 +387,9 @@ em {
 		content: '';
 		position: absolute;
 		inset: 0 auto 0 0;
-		width: 3px;
+		width: 2px;
 		background: var(--rail-blue);
-		opacity: 0.55;
+		opacity: 0.2;
 	}
 	&::after {
 		content: '';
@@ -866,10 +868,11 @@ html.is-restoring body::after {
 	}
 }
 
-/* Light mode sets dark ink on paper: no text casts a drop shadow. */
-html[data-theme='light'] *,
-html[data-theme='light'] *::before,
-html[data-theme='light'] *::after {
+/* Light mode sets dark ink on paper: no text casts a drop shadow. A game (`[data-game]`) is not
+   paper: its words float over a lit scene, and keep the dark edge that lets them read over sky or snow. */
+html[data-theme='light'] *:not([data-game] *),
+html[data-theme='light'] *:not([data-game] *)::before,
+html[data-theme='light'] *:not([data-game] *)::after {
 	text-shadow: none !important;
 }
 

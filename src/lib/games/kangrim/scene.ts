@@ -3,7 +3,7 @@ import type { GameContext } from '../core/types';
 import { daylight, disposeTree, painted, rng, speckle, type Daylight } from '../world/kit';
 import { EMPTY, PLANK, SOLID, tileAt } from './physics';
 import { WATER_DIP, type Level } from './level';
-import { backdropLayer, buildHinterland, buildTiles, columnTop, type Hinterland } from './sideon';
+import { backdropLayer, buildHinterland, buildTiles, columnTop, type Hinterland } from '../world/sideon';
 
 /**
  * The land a level is played across: its ground in the dress each section names (`look`), the land

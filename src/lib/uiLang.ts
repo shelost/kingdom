@@ -19,6 +19,7 @@ const KO: Record<string, string> = {
 	Colours: '빛깔',
 	Accent: '빛깔',
 	'Character arc': '인물 이야기',
+	'What each episode did to them': '각 에피소드가 그에게 한 일',
 	'Character arcs': '인물 이야기',
 	'Arcs this episode': '이 편의 인물 이야기',
 	'Key events': '주요 사건',

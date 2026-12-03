@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { painted } from '../world/kit';
+import { painted } from './kit';
 
 /**
  * The side-on kit: what a game needs to be played across the screen instead of into it. It holds no
