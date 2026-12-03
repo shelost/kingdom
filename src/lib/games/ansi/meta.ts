@@ -20,8 +20,17 @@ const meta: GameMeta = {
 	tint: '#8d3b1e',
 	status: 'soon',
 	order: 110,
-	realm: 'living'
-	// controls, touch and load are added by the game's builder; see the brief
+	realm: 'living',
+	controls: [
+		{ keys: 'Drag', touch: { en: 'Drag', ko: '끌기' }, en: 'turn the view', ko: '시점 돌리기' },
+		{ keys: 'Wheel', touch: { en: 'Pinch', ko: '두 손가락 오므리기' }, en: 'from one post to the whole fortress', ko: '초소 하나에서 성 전체까지' },
+		{ keys: 'Click', touch: { en: 'Tap', ko: '누르기' }, en: 'choose a post, then what to stand there', ko: '초소를 고르고 세울 병력을 고르기' },
+		{ keys: 'Space', touch: { en: 'Next wave', ko: '다음 공격' }, en: 'call the next wave', ko: '다음 공격 부르기' },
+		{ keys: 'F', touch: { en: 'Faster', ko: '빠르게' }, en: 'run the siege faster', ko: '시간을 빠르게' },
+		{ keys: 'M', touch: { en: 'Places', ko: '장소' }, en: 'jump to the gate, the east wall, the mound, the camp, the summit', ko: '성문·동벽·토산·당군 진영·장대로 바로 가기' }
+	],
+	touch: {},
+	load: () => import('./game')
 };
 
 export default meta;
