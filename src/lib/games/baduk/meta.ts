@@ -19,7 +19,7 @@ const meta: GameMeta = {
 	},
 	icon: 'grid_on',
 	tint: '#4b463f',
-	status: 'soon',
+	status: 'ready',
 	order: 140,
 	realm: 'living',
 	controls: [

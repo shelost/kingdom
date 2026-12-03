@@ -25,7 +25,7 @@ import { Mind, decide, passWins, type Choice } from './search';
 
 const N = 9;
 /** How far each man sits from the middle of the board. */
-const SEAT = 0.54;
+const SEAT = 0.5;
 
 type Stage = 'menu' | 'play' | 'count' | 'over';
 /** Whose move it is and what is happening: yours to make, yours in the air, his thinking, his in the air, or a question. */
@@ -47,7 +47,7 @@ const WATCH: Pose = { ...STANCES.sit, headX: 0.3, pitch: 0.12 };
 /** Seated upright, to speak. */
 const UP: Pose = { ...STANCES.sit, headX: 0.1, pitch: 0.04 };
 /** A hand at the chin over a hard move. */
-const THINK: Pose = { ...STANCES.sit, wx: -1.2, wz: 0.3, we: 2.4, wt: 1.0, headX: 0.36, pitch: 0.18 };
+const THINK: Pose = { ...STANCES.sit, wx: -1.2, wz: 0.3, we: 2.4, wt: 1.0, headX: 0.16, pitch: 0.1 };
 /** Arms folded into the sleeves while the other man thinks. */
 const FOLDED: Pose = { ...STANCES.sit, wx: -0.55, wz: 0.12, we: 1.9, wt: 1.3, ox: -0.55, oz: 0.12, oe: 1.9, ot: 1.3, headX: 0.12, pitch: 0.04 };
 /** The emperor's open hands: a game won, or one lost with grace. */
@@ -72,8 +72,9 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const rand = p.seed ? rng(Number(p.seed) || 1) : Math.random;
 	/** A check may run the clock faster (`?speed=6`). */
 	const rate = Math.max(0.25, Math.min(12, Number(p.speed) || 1));
-	/** `?auto=1` lets a quick search play your side; `?auto=random` plays at random (and loses). */
+	/** `?auto=1` lets a quick search play your side (`&pilot=3000` games a move makes it strong enough to win); `?auto=random` plays at random (and loses). */
 	const auto = p.auto === 'random' ? 'random' : p.auto ? 'search' : null;
+	const pilotGames = Math.max(50, Math.min(20000, Number(p.pilot) || 300));
 	let vw = ctx.view().w;
 	let vh = ctx.view().h;
 	const coarse = () => ctx.view().coarse;
@@ -176,19 +177,40 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 
 	let sayLabel: Label | null = null;
 	let sayT = 0;
+	/** The slip's height in pixels, measured once when it first stands on the page. */
+	let sayTall = 0;
 	const v = new THREE.Vector3();
 	const safeTop = () => (vh < 480 ? 56 : 96);
 	const safeFoot = () => (vh < 480 ? 58 : coarse() ? 104 : 86);
 	/**
 	 * Hang the words over his head as the camera now stands, slid inward near an edge so none of the
-	 * slip is cut off. False when he is behind the camera.
+	 * slip is cut off. When his head is near the top of the frame there is no room over it: then the
+	 * slip goes beside his face on a wide screen and under his chin on a tall one, never across the
+	 * face. (The slip hangs from its anchor: the anchor is its lower middle.) False when he is behind the camera.
 	 */
 	const placeSay = () => {
 		v.set(0, 1.2, -SEAT).project(camera);
 		if (v.z >= 1) return false;
 		const halfW = Math.min(140, vw / 2 - 6);
-		const x = Math.max(halfW, Math.min(vw - halfW, ((v.x + 1) / 2) * vw));
-		const y = Math.max(safeTop() + 70, Math.min(vh - safeFoot() - 8, ((1 - v.y) / 2) * vh));
+		if (sayLabel && !sayTall) sayTall = sayLabel.el.offsetHeight;
+		const tall = sayTall || 64;
+		let x = ((v.x + 1) / 2) * vw;
+		let y = ((1 - v.y) / 2) * vh;
+		if (y - tall < safeTop()) {
+			v.set(0, 0.92, -SEAT).project(camera);
+			const fx = ((v.x + 1) / 2) * vw;
+			const fy = ((1 - v.y) / 2) * vh;
+			if (Math.max(fx, vw - fx) - 64 >= 2 * halfW + 8) {
+				x = fx < vw / 2 ? fx + 64 + halfW : fx - 64 - halfW;
+				y = fy + tall / 2;
+			} else {
+				v.set(0, 0.8, -SEAT).project(camera);
+				x = ((v.x + 1) / 2) * vw;
+				y = ((1 - v.y) / 2) * vh + tall;
+			}
+		}
+		x = Math.max(halfW, Math.min(vw - halfW, x));
+		y = Math.max(safeTop() + tall, Math.min(vh - safeFoot() - 8, y));
 		v.x = (x / vw) * 2 - 1;
 		v.y = 1 - (2 * y) / vh;
 		sayAt.position.copy(v.unproject(camera));
@@ -198,6 +220,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		sayLabel?.remove();
 		sayLabel = null;
 		sayT = 0;
+		sayTall = 0;
 	};
 	const say = (key: LineKey, force = false, seconds = 4.6) => {
 		// few words: never two close together unless the moment is the end of the game
@@ -227,8 +250,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	const wide = () => vw / vh >= 1.15;
 	const short = () => vh < 480;
 
-	const fit = (yaw: number, pitch: number, n: number): Shot =>
-		fitShot(mustSee, { fov: camera.fov, w: vw, h: vh, yaw, pitch, around: centre, top: safeTop(), foot: safeFoot(), side: 8, min: 0.3, max: 6, n });
+	const fit = (yaw: number, pitch: number, n: number, top = safeTop()): Shot =>
+		fitShot(mustSee, { fov: camera.fov, w: vw, h: vh, yaw, pitch, around: centre, top, foot: safeFoot(), side: 8, min: 0.3, max: 6, n });
 
 	/**
 	 * `table`: from over Chunchu's right shoulder, the board and the emperor across it, with room
@@ -245,15 +268,17 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 			[1, 1]
 		])
 			mustSee[n++].set(sx * H, SURFACE, sz * H);
-		if (kind === 'board') return fit(0, 1.54, n);
+		// straight down the board sits in the middle, clear of the title and the tools in the corners
+		if (kind === 'board') return fit(0, 1.54, n, wide() ? 24 : safeTop());
 		// his face across the board; the slip of what he says is kept inside the frame wherever his head falls
+		// on a wide screen the title and the tools keep to the corners, so his face may come up near the top edge
 		if (wide() && short()) {
 			mustSee[n++].set(0, 0.86, -SEAT);
-			return fit(0.28, 1.0, n);
+			return fit(0.28, 1.04, n, 30);
 		}
 		if (wide()) {
-			mustSee[n++].set(0, 0.96, -SEAT);
-			return fit(0.3, 0.96, n);
+			mustSee[n++].set(0, 0.9, -SEAT);
+			return fit(0.28, 1.06, n, 40);
 		}
 		mustSee[n++].set(0, 0.96, -SEAT);
 		return fit(0.2, 1.02, n);
@@ -546,7 +571,7 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		}
 		if (!pilot) return;
 		pilot.begin(go);
-		pilot.run(400, 300);
+		pilot.run(1500, pilotGames);
 		const c = decide(go, pilot);
 		if (c.move === PASS) act('pass', 'yes');
 		else yours(c.move);
@@ -595,7 +620,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		const won = how === 'youWin';
 		him.stance(OPEN);
 		me.stance(won ? BOW : UP);
-		const line = say(how, true, 3);
+		// shorter than the wait for the result card, so a line shown as a toast is gone before the card comes
+		const line = say(how, true, 2.2);
 		v.set(0, 0.95, won ? SEAT : -SEAT);
 		fx.petals(v, 30, won ? '#ffe2a8' : '#f6c6b0');
 		glide(lastLook(), 2.2);
@@ -627,7 +653,8 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 		stage = 'play';
 		hud.set({ menu: null });
 		showStones();
-		view.kind = 'table';
+		// a phone held sideways has no height to spare for him and the board at once: it plays from above, his face a button away
+		view.kind = short() ? 'board' : 'table';
 		frame(false, 1.0);
 		sound.music('taizong');
 		after(0.6, () => {
@@ -728,8 +755,13 @@ export async function start(ctx: GameContext): Promise<GameHandle> {
 	return {
 		act,
 		resize(w, h) {
+			const was = short();
 			vw = Math.max(1, w);
 			vh = Math.max(1, h);
+			if (stage === 'play' && short() && !was && view.kind === 'table') {
+				view.kind = 'board';
+				refreshHud();
+			}
 			if (stage === 'play') frame(true);
 			else if (stage === 'over') {
 				const to = lastLook();
