@@ -12,6 +12,7 @@ import type { Level } from './level';
 import { LASH_REACH, type Sim, type SimEvent } from './sim';
 import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from '../world/sideon';
 import { bankEast } from './scene';
+import { worldOf } from './lands';
 
 /**
  * Everything in a level that the rules move, drawn: Kangrim and his cord, road money, road ghosts,
@@ -58,6 +59,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	const v = new THREE.Vector3();
 	const dummy = new THREE.Object3D();
 	const heading = level.file.heading;
+	const world = worldOf(level.file.stop);
 
 	/* ------------------------------------------------------------ Kangrim, and the cord */
 
@@ -81,8 +83,8 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 		// a red silk wrap over the right eye only: a slanting band, its knot behind
 		const wrap = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.095, 0.095, 0.03, 28, 1, true)), cloth('#c3161c'));
 		wrap.scale.set(1, 1, 1.1);
-		wrap.position.set(0, 0.11, 0.002);
-		wrap.rotation.z = 0.32;
+		wrap.position.set(0, 0.13, 0.002);
+		wrap.rotation.z = 0.55;
 		head.add(knot, band, wrap);
 		// white balloon sleeves, a dark sash
 		const white = cloth('#f4f1ea');
@@ -124,19 +126,81 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	let wasRoped = false;
 	let lostT = -1;
 
+	/* ------------------------------------------------------------ the red thread he leaves along the road */
+
+	// laid in runs of a few hundred points; a fall or a journey starts a new run, and the oldest runs are reused
+	const RUN = 160;
+	const RUNS = 60;
+	const runs: ReturnType<typeof makeRibbon>[] = [];
+	let run: ReturnType<typeof makeRibbon> | null = null;
+	let runNext = 0;
+	const runXY = new Float32Array((RUN + 1) * 2);
+	let runN = 0;
+	const lay = (px: number, py: number) => {
+		if (!run) {
+			if (runs.length < RUNS) {
+				run = makeRibbon(RUN + 1, RED, 0.55);
+				root.add(run.mesh);
+				runs.push(run);
+			} else run = runs[runNext++ % RUNS];
+			runN = 0;
+		}
+		if (runN > 0 && Math.hypot(px - runXY[runN * 2 - 2], py - runXY[runN * 2 - 1]) < 0.22) {
+			runXY[runN * 2] = px;
+			runXY[runN * 2 + 1] = py;
+			run.set(runXY, runN + 1, 0.05);
+			return;
+		}
+		runXY[runN * 2] = px;
+		runXY[runN * 2 + 1] = py;
+		runN++;
+		run.set(runXY, runN, 0.05);
+		if (runN === RUN) {
+			// a full run: the next begins where this one ends, so the thread never parts
+			run = null;
+			lay(px, py);
+		}
+	};
+	const cut = () => {
+		run = null;
+		runN = 0;
+	};
+
 	/* ------------------------------------------------------------ road money */
 
-	const coinShape = new THREE.Shape();
-	coinShape.absarc(0, 0, 0.21, 0, Math.PI * 2, false);
-	const hole = new THREE.Path();
-	hole.moveTo(-0.06, -0.06);
-	hole.lineTo(-0.06, 0.06);
-	hole.lineTo(0.06, 0.06);
-	hole.lineTo(0.06, -0.06);
-	hole.closePath();
-	coinShape.holes.push(hole);
-	const coinGeo = keep(new THREE.ExtrudeGeometry(coinShape, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }).translate(0, 0, -0.02));
-	const coins = new THREE.InstancedMesh(coinGeo, std('#f0bf4c', 0.35, { metalness: 0.45, emissive: '#b8811c', emissiveIntensity: 0.75 }), Math.max(1, level.coins.length));
+	// the money of each land: Yan's knife money in the east, punch-marked silver bars in India, round silver
+	// in Persia and the Greek west, and on the road of the dead the holed coin the living put in a coffin
+	let coinGeo: THREE.BufferGeometry;
+	if (world.coin === 'knife') {
+		const k = new THREE.Shape();
+		k.moveTo(0.34, 0.05);
+		k.quadraticCurveTo(0.05, 0.12, -0.2, 0.06);
+		k.lineTo(-0.2, -0.02);
+		k.quadraticCurveTo(0.05, 0.02, 0.34, -0.06);
+		k.closePath();
+		const ring = new THREE.Shape();
+		ring.absarc(-0.29, 0.02, 0.08, 0, Math.PI * 2, false);
+		const eye = new THREE.Path();
+		eye.absarc(-0.29, 0.02, 0.04, 0, Math.PI * 2, true);
+		ring.holes.push(eye);
+		coinGeo = keep(new THREE.ExtrudeGeometry([k, ring], { depth: 0.04, bevelEnabled: false, curveSegments: 10 }).translate(0, 0, -0.02).scale(1.05, 1.6, 1));
+	} else if (world.coin === 'bar') {
+		coinGeo = keep(new THREE.BoxGeometry(0.34, 0.2, 0.05));
+	} else if (world.coin === 'round') {
+		coinGeo = keep(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 18).rotateX(Math.PI / 2));
+	} else {
+		const coinShape = new THREE.Shape();
+		coinShape.absarc(0, 0, 0.21, 0, Math.PI * 2, false);
+		const hole = new THREE.Path();
+		hole.moveTo(-0.06, -0.06);
+		hole.lineTo(-0.06, 0.06);
+		hole.lineTo(0.06, 0.06);
+		hole.lineTo(0.06, -0.06);
+		hole.closePath();
+		coinShape.holes.push(hole);
+		coinGeo = keep(new THREE.ExtrudeGeometry(coinShape, { depth: 0.04, bevelEnabled: false, curveSegments: 14 }).translate(0, 0, -0.02));
+	}
+	const coins = new THREE.InstancedMesh(coinGeo, std(world.metal, 0.35, { metalness: 0.45, emissive: new THREE.Color(world.metal).multiplyScalar(0.7), emissiveIntensity: 0.75 }), Math.max(1, level.coins.length));
 	coins.count = level.coins.length;
 	coins.frustumCulled = false;
 	coins.castShadow = true;
@@ -184,6 +248,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	/* ------------------------------------------------------------ hooks: an iron ring on a pine that leans over the gap */
 
 	const iron = std('#34343a', 0.5, { metalness: 0.6 });
+	const timber0 = std('#6b4a30', 0.88);
 	const bark = std('#74483a', 0.92);
 	const needles = std('#2f5a3a', 0.95, { flatShading: true });
 	const ringGeo = keep(new THREE.TorusGeometry(0.21, 0.045, 8, 18));
@@ -199,6 +264,21 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 		halo.renderOrder = 4;
 		root.add(ring, halo);
 		// the pine stands on the nearest ground east of the hook and leans out to it
+		if (world.hook === 'none') return { halo, haloMat };
+		if (world.hook === 'beam' || world.hook === 'mast') {
+			// a post standing up out of the ground, or the mast of a ship below, with an arm out over the gap
+			const foot = hk.y - 12;
+			const pole = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.2, hk.y + 1.4 - foot, 7).translate(0, (hk.y + 1.4 - foot) / 2, 0)), world.hook === 'mast' ? bark : timber0);
+			pole.position.set(hk.x + 1.6, foot, -1.6);
+			const arm = new THREE.Mesh(keep(new THREE.BoxGeometry(2.2, 0.16, 0.16)), world.hook === 'mast' ? bark : timber0);
+			arm.position.set(hk.x + 0.6, hk.y + 1.2, -1.2);
+			arm.rotation.y = 0.5;
+			const line = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 4)), redMat);
+			line.position.set(hk.x, hk.y + 0.7, 0);
+			pole.castShadow = arm.castShadow = true;
+			root.add(pole, arm, line);
+			return { halo, haloMat };
+		}
 		const bank = bankEast(level, hk.x, (waterY ?? 0) + 0.4);
 		const base = bank ? new THREE.Vector3(bank.x + 1.3, bank.y - 0.3, -3.7) : new THREE.Vector3(hk.x + 4, hk.y - 6, -3.7);
 		const tip = new THREE.Vector3(hk.x + 0.9, hk.y + 1.5, -1.5);
@@ -211,6 +291,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			[-1.4, 0.2, 0.4, 1.3],
 			[1.5, -0.1, -0.3, 1.2]
 		]) {
+			if (world.hook === 'bough') break;
 			const c = new THREE.Mesh(clumpGeo, needles);
 			c.position.set(tip.x + dx, tip.y + dy, tip.z + dz);
 			c.scale.setScalar(s);
@@ -236,7 +317,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	const stoneGeo = keep(new THREE.IcosahedronGeometry(1, 1));
 	const greys = [std('#8f8b80', 0.95, { flatShading: true }), std('#a39f93', 0.95, { flatShading: true }), std('#77736a', 0.95, { flatShading: true })];
 	const stripGeo = keep(new THREE.PlaneGeometry(0.1, 0.62).translate(0, -0.31, 0));
-	const five = ['#2b5fb3', '#c8301e', '#e2b83a', '#f1ede2', '#1d1b20'].map((c) => keep(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })));
+	const five = ['#c3161c', '#f1ede2', '#c3161c', '#f1ede2', '#c3161c'].map((c) => keep(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })));
 	const stick = std('#5a4028');
 	const stickGeo = keep(new THREE.CylinderGeometry(0.025, 0.035, 2.3, 5).translate(0, 1.15, 0));
 	const cairns = level.checkpoints.map((c, n) => {
@@ -311,6 +392,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 		})
 	);
 	const thatch = std('#b59a5a', 0.98);
+	const spiritRed = std('#8a1418', 0.7);
 	const roofTile = std('#4b4f55', 0.8);
 	const cloudMat = keep(new THREE.MeshStandardMaterial({ color: '#f6f8fa', roughness: 1, transparent: true, opacity: 0.94, emissive: '#aab4bd', emissiveIntensity: 0.35 }));
 	const puffGeo = keep(new THREE.IcosahedronGeometry(1, 2));
@@ -330,7 +412,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 
 	const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 	const keepers = level.guardians.map((g, i) => {
-		const actor = makeActor(DRESS[g.spec.id] ?? PLAIN, { seed: 7 + i * 13 });
+		const actor = makeActor(g.spec.cast ?? g.spec.dress ?? DRESS[g.spec.id] ?? PLAIN, { seed: 7 + i * 13, weapon: g.spec.cast ? 'hip' : undefined });
 		actor.root.position.set(g.x, g.y, ASIDE);
 		// they face the way he comes from
 		actor.root.rotation.y = -heading * (Math.PI / 2 - TOWARD);
@@ -342,7 +424,8 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			const cx = g.barrier[0][0] + 0.5;
 			const y0 = Math.min(...g.barrier.map((c) => c[1]));
 			const tall = Math.max(...g.barrier.map((c) => c[1])) + 1 - y0;
-			const grand = g.spec.id === 'gate';
+			const kind = g.spec.gate ?? (g.spec.id === 'gate' ? 'stone' : 'wicker');
+			const grand = kind === 'pass' || kind === 'stone' || kind === 'spirit';
 			const gate = new THREE.Group();
 			gate.position.set(cx, y0, 0);
 			const postGeo = keep(new THREE.CylinderGeometry(0.17, 0.2, tall + 0.5, 8).translate(0, (tall + 0.5) / 2, 0));
@@ -362,7 +445,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			roofShape.lineTo(1.05, -0.12);
 			roofShape.lineTo(-1.05, -0.12);
 			roofShape.closePath();
-			const roof = new THREE.Mesh(keep(new THREE.ExtrudeGeometry(roofShape, { depth: 4.1, bevelEnabled: false }).translate(0, 0, -2.05)), grand ? roofTile : thatch);
+			const roof = new THREE.Mesh(keep(new THREE.ExtrudeGeometry(roofShape, { depth: 4.1, bevelEnabled: false }).translate(0, 0, -2.05)), kind === 'spirit' ? spiritRed : grand ? roofTile : thatch);
 			roof.position.set(0, tall + 0.6, -0.2);
 			gate.add(roof);
 			leaf = new THREE.Group();
@@ -372,9 +455,20 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			gate.add(leaf);
 			if (grand) {
 				// the wall the gate stands in, running back from the road
-				const wall = new THREE.Mesh(keep(new THREE.BoxGeometry(0.9, tall * 0.72, 34).translate(0, tall * 0.36 - 1, -18.6)), std('#b7ac98', 0.95));
+				const wall = new THREE.Mesh(keep(new THREE.BoxGeometry(0.9, tall * 0.72, 34).translate(0, tall * 0.36 - 1, -18.6)), std(kind === 'pass' ? '#b89a6a' : kind === 'spirit' ? '#241c22' : '#b7ac98', 0.95));
 				const coping = new THREE.Mesh(keep(new THREE.BoxGeometry(1.2, 0.2, 34).translate(0, tall * 0.72 - 1, -18.6)), roofTile);
 				gate.add(wall, coping);
+			} else if (kind === 'palisade') {
+				// a village palisade running back from the gate: sharpened stakes, close set
+				const stakes = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.11, 0.13, tall + 0.6, 6).translate(0, (tall + 0.6) / 2 - 0.4, 0)), timber, 60);
+				for (let j = 0; j < 60; j++) {
+					dummy.position.set((j % 2) * 0.08, 0, -1.9 - j * 0.28);
+					dummy.rotation.set(0, 0, 0);
+					dummy.scale.set(1, 0.85 + ((j * 37) % 11) / 40, 1);
+					dummy.updateMatrix();
+					stakes.setMatrixAt(j, dummy.matrix);
+				}
+				gate.add(stakes);
 			}
 			gate.traverse((o) => {
 				o.castShadow = true;
@@ -411,51 +505,105 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 
 	/* ------------------------------------------------------------ rafts on their ferry ropes */
 
+	// what carries him across, by the land: a log raft on a ferry rope, a boat, an elephant wading the Ganga,
+	// a cloud, a lotus leaf, or a slab of stone that drifts over the drop. The rules are the same raft.
 	const logGeo = keep(new THREE.CylinderGeometry(0.12, 0.12, 1, 7).rotateZ(Math.PI / 2));
 	const logMat = std('#8b6a45', 0.9);
 	const rope = std('#3d3226', 0.9);
+	const hide = std('#7f7a76', 0.95);
+	const leafMat = std('#3f8a4a', 0.8, { side: THREE.DoubleSide });
+	const petal = std('#f29ab8', 0.6, { emissive: '#f29ab8', emissiveIntensity: 0.25 });
+	const slabMat = std(world.stone, 0.95, { flatShading: true });
 	const rafts = sim0.rafts.map((r) => {
 		const g = new THREE.Group();
 		const wdt = r.spot.w;
-		for (let i = 0; i < 7; i++) {
-			const log = new THREE.Mesh(logGeo, logMat);
-			log.scale.x = wdt - (i % 2) * 0.16;
-			log.position.set(0, -0.12, -0.9 + i * 0.3);
-			log.castShadow = true;
-			log.receiveShadow = true;
-			g.add(log);
+		const kind = r.spot.float ? (world.raft === 'logs' || world.raft === 'boat' || world.raft === 'elephant' ? 'slab' : world.raft) : world.raft;
+		const add = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => {
+			const m = new THREE.Mesh(geo, mat);
+			m.position.set(x, y, z);
+			m.castShadow = true;
+			m.receiveShadow = true;
+			g.add(m);
+			return m;
+		};
+		if (kind === 'boat') {
+			const hull = new THREE.Shape();
+			hull.moveTo(-wdt / 2 - 0.5, 0.05);
+			hull.quadraticCurveTo(-wdt / 2, -0.55, 0, -0.6);
+			hull.quadraticCurveTo(wdt / 2, -0.55, wdt / 2 + 0.6, 0.25);
+			hull.lineTo(-wdt / 2 - 0.5, 0.05);
+			add(keep(new THREE.ExtrudeGeometry(hull, { depth: 1.7, bevelEnabled: false }).translate(0, -0.02, -0.85)), logMat);
+			add(keep(new THREE.BoxGeometry(wdt, 0.06, 1.5)), timber, 0, -0.03, 0);
+			add(keep(new THREE.CylinderGeometry(0.05, 0.06, 2.6, 6).translate(0, 1.3, 0)), timber, 0.3, 0, -0.9);
+		} else if (kind === 'elephant') {
+			// a war elephant of Magadha wading, its back under the deck, its head up and out the way he goes
+			const ahead = heading * (wdt / 2 + 0.45);
+			add(keep(new THREE.SphereGeometry(1, 16, 10).scale(wdt * 0.56, 0.95, 0.9)), hide, 0, -1.0, -0.2);
+			add(keep(new THREE.SphereGeometry(0.62, 14, 10)), hide, ahead, 0.15, -0.2);
+			for (const z of [-0.62, 0.22]) {
+				const ear = add(keep(new THREE.CircleGeometry(0.5, 12)), hide, ahead - heading * 0.25, 0.2, z);
+				ear.rotation.y = Math.PI / 2;
+				(ear.material as THREE.Material).side = THREE.DoubleSide;
+			}
+			const trunk = add(keep(new THREE.CylinderGeometry(0.09, 0.2, 1.3, 7)), hide, ahead + heading * 0.5, -0.45, -0.2);
+			trunk.rotation.z = heading * 0.35;
+			for (const z of [-0.45, 0.05]) {
+				const tusk = add(keep(new THREE.ConeGeometry(0.05, 0.6, 6)), std('#f2ead8', 0.5), ahead + heading * 0.45, -0.2, z);
+				tusk.rotation.z = heading * -1.9;
+			}
+			add(keep(new THREE.BoxGeometry(wdt * 0.95, 0.1, 1.4)), std('#b0402a', 0.8), 0, -0.05, -0.2);
+			add(keep(new THREE.BoxGeometry(wdt * 0.95, 0.25, 0.08)), std('#e0b040', 0.6), 0, 0.12, -0.9);
+		} else if (kind === 'cloud') {
+			for (const [x, y, z, sx] of [
+				[0, -0.3, 0, 1.4],
+				[-0.9, -0.33, 0.3, 0.85],
+				[0.95, -0.33, -0.2, 0.8]
+			]) {
+				const p = add(puffGeo, cloudMat, x, y, z);
+				p.scale.set(sx, 0.3, 1);
+			}
+		} else if (kind === 'lotus') {
+			add(keep(new THREE.CircleGeometry(wdt * 0.55, 18).rotateX(-Math.PI / 2)), leafMat, 0, -0.04, -0.1);
+			for (let j = 0; j < 6; j++) {
+				const pt = add(keep(new THREE.SphereGeometry(0.16, 8, 6).scale(0.6, 1.2, 0.35)), petal, -wdt * 0.32 + Math.cos(j) * 0.12, 0.12, -0.7 + Math.sin(j) * 0.12);
+				pt.rotation.z = j;
+			}
+		} else if (kind === 'slab') {
+			add(keep(new THREE.BoxGeometry(wdt, 0.36, 1.6).translate(0, -0.2, 0)), slabMat);
+		} else {
+			for (let i = 0; i < 7; i++) {
+				const log = add(logGeo, logMat, 0, -0.12, -0.9 + i * 0.3);
+				log.scale.x = wdt - (i % 2) * 0.16;
+			}
+			for (const x of [-wdt / 2 + 0.3, wdt / 2 - 0.3]) {
+				const tie = add(logGeo, logMat, x, -0.01, 0);
+				tie.rotation.y = Math.PI / 2;
+				tie.scale.set(2.1, 0.55, 0.55);
+			}
+			const high = 2.05;
+			add(keep(new THREE.CylinderGeometry(0.04, 0.05, high, 6).translate(0, high / 2, 0)), timber, 0, 0, -1.0);
+			// the rope it is hauled along, bank to bank
+			const x0 = r.spot.min - wdt / 2 - 1.4;
+			const x1 = r.spot.max + wdt / 2 + 1.4;
+			const line = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.022, 0.022, x1 - x0, 5).rotateZ(Math.PI / 2)), rope);
+			line.position.set((x0 + x1) / 2, r.spot.y + high, -1.0);
+			root.add(line);
+			for (const x of [x0, x1]) {
+				const post = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.07, 0.09, 3.4, 6).translate(0, -1.5, 0)), timber);
+				post.position.set(x, r.spot.y + high + 0.1, -1.0);
+				post.castShadow = true;
+				root.add(post);
+			}
 		}
-		for (const x of [-wdt / 2 + 0.3, wdt / 2 - 0.3]) {
-			const tie = new THREE.Mesh(logGeo, logMat);
-			tie.rotation.y = Math.PI / 2;
-			tie.scale.set(2.1, 0.55, 0.55);
-			tie.position.set(x, -0.01, 0);
-			g.add(tie);
-		}
-		const high = 2.05;
-		const mast = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.04, 0.05, high, 6).translate(0, high / 2, 0)), timber);
-		mast.position.set(0, 0, -1.0);
-		g.add(mast);
 		root.add(g);
-		// the rope it is hauled along, bank to bank
-		const x0 = r.spot.min - wdt / 2 - 1.4;
-		const x1 = r.spot.max + wdt / 2 + 1.4;
-		const line = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.022, 0.022, x1 - x0, 5).rotateZ(Math.PI / 2)), rope);
-		line.position.set((x0 + x1) / 2, r.spot.y + high, -1.0);
-		root.add(line);
-		for (const x of [x0, x1]) {
-			const post = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.07, 0.09, 3.4, 6).translate(0, -1.5, 0)), timber);
-			post.position.set(x, r.spot.y + high + 0.1, -1.0);
-			post.castShadow = true;
-			root.add(post);
-		}
 		return g;
 	});
+
 
 	/* ------------------------------------------------------------ stones from above, and where they will land */
 
 	const rockGeo = keep(new THREE.IcosahedronGeometry(0.44, 0));
-	const rockMat = std('#7d796f', 0.95, { flatShading: true });
+	const rockMat = std(world.stone, 0.95, { flatShading: true, ...(world.ember ? { emissive: '#ff6a1a', emissiveIntensity: 0.7 } : {}) });
 	const stones = Array.from({ length: 12 }, () => {
 		const m = new THREE.Mesh(rockGeo, rockMat);
 		m.visible = false;
@@ -511,6 +659,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				// the actor's ink leaves the hat and what hangs at the hip; when the rest is gone, so are they
 				if (gone >= 1) rig.visible = false;
 			}
+			if (sim.phase === 'play' && !fallen && !sim.sunk) lay(x, y + 0.08);
 			const ground = floorBelow(sim.world, x, y + 0.3);
 			shadow.place(x, ground, y - ground);
 			if (fallen || sim.phase === 'lost') shadow.mesh.visible = false;
@@ -701,6 +850,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				cakeT = 0;
 			} else if (e.kind === 'respawn') {
 				lean = 0;
+				cut();
 				hero.stop();
 				hero.ink(0);
 				lostT = -1;
@@ -720,6 +870,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			hero.dispose();
 			cord.dispose();
 			tail.dispose();
+			for (const r of runs) r.dispose();
 			shadow.dispose();
 			for (const b of marks) b.dispose();
 			for (const x of own) x.dispose();

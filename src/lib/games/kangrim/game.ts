@@ -9,16 +9,15 @@ import { makeSideCamera } from '../world/sideon';
 import { buildScenery } from './scene';
 import { buildThings } from './things';
 import { makePilot } from './pilot';
-import samhan from './levels/samhan';
+import { LEVELS, ROAD_ORDER } from './levels';
 
 /**
- * Kangrim's Journey: a level of his road west, played side-on. The rules are in `sim.ts` and the
+ * Kangrim's Journey: his road west, seventeen levels played side-on, one after another. The rules are in `sim.ts` and the
  * movement in `physics.ts`, neither with a line of three.js; this file reads the player's hands,
  * steps the rules, and has `scene.ts` and `things.ts` draw what they say. A level is a file in
  * `levels/`: the road's next land is one more of those.
  */
 
-const LEVELS: Record<string, LevelFile> = { samhan };
 
 const RED = '#e3261c';
 const GOLD = '#ffd66b';
@@ -31,13 +30,27 @@ const PAST = 14;
 
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
-	const file = LEVELS[ctx.params.level] ?? samhan;
-	const level = parseLevel(file);
-	const heading = file.heading;
-	const sim = makeSim(level);
-	const scenery = buildScenery(ctx, level);
 	const fx = makeFx(scene);
-	const things = buildThings(ctx, level, sim, fx, scenery.waterY);
+	// he goes on from the stop he last stood at; `?level=` names one, and the furthest he has reached opens the road behind him
+	const saved = ctx.save.get<string>('stop', 'samhan');
+	let furthest = Math.max(0, ROAD_ORDER.indexOf(ctx.save.get<string>('furthest', 'samhan')));
+	let file: LevelFile = LEVELS[ctx.params.level] ?? LEVELS[saved] ?? LEVELS.samhan;
+	let level = parseLevel(file);
+	let heading = file.heading;
+	let sim = makeSim(level);
+	let scenery = buildScenery(ctx, level);
+	let things = buildThings(ctx, level, sim, fx, scenery.waterY);
+	const camFor = () => makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: -PAST, x1: level.w + PAST, y0: -5, y1: level.h + 8 } });
+	let cam = camFor();
+	const reach = () => {
+		const i = ROAD_ORDER.indexOf(file.stop);
+		if (i > furthest) {
+			furthest = i;
+			ctx.save.set('furthest', file.stop);
+		}
+		ctx.save.set('stop', file.stop);
+	};
+	reach();
 	// for a look at one stretch while building: `?at=120` sets him down there
 	if (ctx.params.at && Number.isFinite(Number(ctx.params.at))) {
 		const x = Math.max(1, Math.min(level.w - 1, Number(ctx.params.at)));
@@ -47,8 +60,25 @@ export function start(ctx: GameContext): GameHandle {
 			sim.body.y = sim.lastY = y;
 		}
 	}
-	const cam = makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: -PAST, x1: level.w + PAST, y0: -5, y1: level.h + 8 } });
 	cam.jump(sim.body, heading);
+	/** Set the next land down round him: the old one is taken away whole, hearts and rice cakes are his again. */
+	const load = (id: string) => {
+		things.dispose();
+		scenery.dispose();
+		file = LEVELS[id] ?? LEVELS.samhan;
+		level = parseLevel(file);
+		heading = file.heading;
+		sim = makeSim(level);
+		scenery = buildScenery(ctx, level);
+		things = buildThings(ctx, level, sim, fx, scenery.waterY);
+		cam = camFor();
+		cam.jump(sim.body, heading);
+		reach();
+		shown = '';
+		prompted = '';
+		strode = 0;
+		hud.banner(file.name, 2400);
+	};
 	const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 	const thumbs = () => coarse || ctx.view().touch;
 	const pilot = ctx.params.pilot ? makePilot() : null;
@@ -72,10 +102,11 @@ export function start(ctx: GameContext): GameHandle {
 		if (over || sim.phase !== 'play') return;
 		menu = true;
 		const here = road?.find((s) => s.id === file.stop);
+		const at = ROAD_ORDER.indexOf(file.stop) + 1;
 		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
 		const options: HudOption[] = [
 			{ id: 'stay', label: L('Walk on', '계속 걷는다'), note: L('Fold the road away and go on from where he stands.', '길을 접고 선 자리에서 계속 간다.'), tint: '#8fa3b5' },
-			{ id: 'start', label: L(`1 · ${file.name.en}`, `1 · ${file.name.ko}`), note: L(`${here?.caption ?? ''} Back to where he set out.`, `${here?.captionKo ?? ''} 떠난 자리로 돌아간다.`), tint: RED }
+			{ id: 'start', label: L(`${at} · ${file.name.en}`, `${at} · ${file.name.ko}`), note: L(`${here?.caption ?? ''} Back to the start of this land.`, `${here?.captionKo ?? ''} 이 땅의 처음으로 돌아간다.`), tint: RED }
 		];
 		level.checkpoints.forEach((c, i) => {
 			if (!sim.reached[i]) return;
@@ -84,14 +115,15 @@ export function start(ctx: GameContext): GameHandle {
 		});
 		(road ?? []).forEach((s, i) => {
 			if (s.id === file.stop) return;
-			options.push({ id: `stop:${s.id}`, label: L(`${i + 1} · ${s.en}`, `${i + 1} · ${s.ko}`), note: L(s.caption, s.captionKo), off: true });
+			const open = !!LEVELS[s.id] && ROAD_ORDER.indexOf(s.id) <= furthest;
+			options.push({ id: `stop:${s.id}`, label: L(`${i + 1} · ${s.en}`, `${i + 1} · ${s.ko}`), note: L(open ? s.caption : `${s.caption} Not reached yet.`, open ? s.captionKo : `${s.captionKo} 아직 닿지 못했다.`), off: !open });
 		});
 		hud.set({
 			prompt: null,
 			menu: {
 				id: 'road',
 				title: L('The road west', '서쪽으로 가는 길'),
-				text: L('Seventeen stops from the Three Hans to the Yunchu Gate. He stands at the first; the rest lie ahead. Choose a cairn he has reached to go back to it.', '삼한에서 연추문까지 열일곱 곳. 그는 첫 곳에 서 있고, 나머지는 앞에 놓여 있다. 지나온 돌무더기를 고르면 그리로 돌아간다.'),
+				text: L('Seventeen stops from the Three Hans to the Yunchu Gate. Choose a cairn he has reached, or a land he has already come to.', '삼한에서 연추문까지 열일곱 곳. 지나온 돌무더기나 이미 닿은 땅을 고르면 그리로 간다.'),
 				options,
 				cancel: true
 			}
@@ -347,7 +379,14 @@ export function start(ctx: GameContext): GameHandle {
 			if (!over) {
 				if (sim.phase === 'play' && !menu) teach();
 				refresh();
-				if (sim.phase === 'won' && sim.phaseT > 1.7) finish(true);
+				if (sim.phase === 'won' && sim.phaseT > 1.7) {
+					// on to the next land; only the gate of the dead ends the journey
+					const next = ROAD_ORDER[ROAD_ORDER.indexOf(file.stop) + 1];
+					if (next && LEVELS[next]) {
+						hud.toast(file.ending.text, 4200);
+						load(next);
+					} else finish(true);
+				}
 				else if (sim.phase === 'lost' && sim.phaseT > 2.1) finish(false);
 			}
 		},
@@ -361,6 +400,7 @@ export function start(ctx: GameContext): GameHandle {
 			if (typeof arg === 'string') {
 				if (arg === 'start') travelTo(sim, -1);
 				else if (arg.startsWith('cairn:')) travelTo(sim, Number(arg.slice(6)));
+				else if (arg.startsWith('stop:') && LEVELS[arg.slice(5)] && ROAD_ORDER.indexOf(arg.slice(5)) <= furthest) load(arg.slice(5));
 				sound.play('select');
 			}
 			closeRoad();
@@ -369,6 +409,7 @@ export function start(ctx: GameContext): GameHandle {
 			const b = sim.body;
 			return {
 				level: file.id,
+				furthest: ROAD_ORDER[furthest],
 				phase: sim.phase,
 				over,
 				menu,

@@ -13,8 +13,8 @@ const meta: GameMeta = {
 	category: 'other',
 	basis: {
 		kind: 'legend',
-		en: 'From the Chasa bonpuri, a shaman song of Jeju: Kangrim, a magistrate’s officer, is sent to bring King Yumla from the land of the dead, and becomes the reaper. The errand, the red cord, the rice cakes his wife steamed and the road money are the song’s. The lands he crosses going west are the chronicle’s own map. This first road and the three who keep it are our invention, after village belief: the carved posts at a village mouth, the cairn and rag tree of a pass. The song’s own helpers wait further west.',
-		ko: '제주 무가 「차사본풀이」에서: 원님의 차사 강림은 저승의 염라대왕을 데려오라는 명을 받고, 끝내 저승차사가 됩니다. 받은 명과 붉은 줄, 아내가 쪄 준 시루떡과 노잣돈은 본풀이의 것입니다. 서쪽으로 건너는 땅들은 연대기가 그린 지도입니다. 이 첫 길과 길을 지키는 셋은 마을 어귀의 장승, 고갯마루의 돌무더기와 서낭나무 같은 마을 신앙을 따라 지어낸 것입니다. 본풀이의 조력자들은 더 서쪽에서 기다립니다.'
+		en: 'From the Chasa bonpuri, a shaman song of Jeju: Kangrim, a magistrate’s officer, is sent to bring King Yumla from the land of the dead, and becomes the reaper. The errand, the red cord, the rice cakes his wife steamed and the road money are the song’s. Seventeen levels follow the chronicle’s map west. The seven living lands are drawn as they stood about 300 BC (record: Mumun pit houses and bird poles, Yan’s long wall and knife money, the felt tents of the steppe, Pataliputra’s timber wall, Persia after Persepolis burned, the Greek temples of Italy); the road of the dead after them is the shamans’ songs (the hearth grandmother, the old man of the door, Princess Bari, Mujangseung, Hallakgungi’s flower field). The keepers of the living road, and the shape of every level, are our invention.',
+		ko: '제주 무가 「차사본풀이」에서: 원님의 차사 강림은 저승의 염라대왕을 데려오라는 명을 받고, 끝내 저승차사가 됩니다. 받은 명과 붉은 줄, 아내가 쪄 준 시루떡과 노잣돈은 본풀이의 것입니다. 열일곱 판이 연대기의 지도를 따라 서쪽으로 갑니다. 산 자의 일곱 땅은 기원전 300년 무렵의 모습입니다(기록: 무문토기 시대 움집과 솟대, 연나라 장성과 명도전, 초원의 천막, 파탈리푸트라의 나무 성벽, 페르세폴리스가 불탄 뒤의 페르시아, 이탈리아의 그리스 신전). 그 뒤의 저승길은 무가에서 왔습니다(조왕할망, 문전, 바리공주, 무장승, 할락궁이의 서천꽃밭). 산 자의 길을 지키는 이들과 모든 판의 생김새는 지어낸 것입니다.'
 	},
 	icon: 'hiking',
 	tint: '#8f1f2c',
@@ -27,7 +27,7 @@ const meta: GameMeta = {
 		{ keys: 'J · K', touch: { en: 'Cord', ko: '줄' }, en: 'the red cord: bind a road ghost, or catch a ring in mid-leap and swing', ko: '붉은 줄: 객귀를 묶거나, 뛰는 중에 고리에 걸어 건너갑니다' },
 		{ keys: 'E', touch: { en: 'Give', ko: '주기' }, en: 'give a rice cake to a keeper of the road', ko: '길을 지키는 이에게 시루떡을 건넵니다' },
 		{ keys: 'S + Space', touch: { en: 'Down + Jump', ko: '아래 + 뛰기' }, en: 'drop through a plank', ko: '널빤지 아래로 내려갑니다' },
-		{ keys: 'M', touch: { en: 'Road', ko: '길' }, en: 'the road west: the seventeen stops, and back to a cairn he has reached', ko: '서쪽으로 가는 길: 열일곱 곳을 보고, 지나온 돌무더기로 돌아갑니다' },
+		{ keys: 'M', touch: { en: 'Road', ko: '길' }, en: 'the road west: the seventeen stops; go back to a cairn or a land he has reached', ko: '서쪽으로 가는 길: 열일곱 곳을 보고, 지나온 돌무더기나 이미 닿은 땅으로 갑니다' },
 		{ keys: 'Wheel', touch: { en: 'Pinch', ko: '오므리기' }, en: 'stand back to see a long stretch of the road', ko: '물러서서 길을 멀리 봅니다' }
 	],
 	touch: {
