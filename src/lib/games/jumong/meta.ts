@@ -20,8 +20,21 @@ const meta: GameMeta = {
 	tint: '#a81b22',
 	status: 'soon',
 	order: 90,
-	realm: 'living'
-	// controls, touch and load are added by the game's builder; see the brief
+	realm: 'living',
+	controls: [
+		{ keys: 'A D · ← →', touch: { en: 'Tap a side · swipe', ko: '좌우 누르기 · 밀기' }, en: 'change lane', ko: '길 바꾸기' },
+		{ keys: 'Space · W', touch: { en: 'Jump', ko: '뛰기' }, en: 'jump', ko: '뛰어넘기' },
+		{ keys: 'K · F', touch: { en: 'Shoot', ko: '쏘기' }, en: 'shoot behind', ko: '뒤로 쏘기' },
+		{ keys: 'Wheel', touch: { en: 'Pinch', ko: '오므리기' }, en: 'pull the view back', ko: '멀리 보기' }
+	],
+	touch: {
+		stick: false,
+		buttons: [
+			{ id: 'a', en: 'Jump', ko: '뛰기' },
+			{ id: 'b', en: 'Shoot', ko: '쏘기' }
+		]
+	},
+	load: () => import('./game')
 };
 
 export default meta;
