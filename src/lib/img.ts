@@ -86,8 +86,9 @@ function vercelImageCdn(): boolean {
 	return Boolean(env?.VERCEL) && Boolean(env?.PROD);
 }
 
+/** R2 plates, either absolute or behind the same-origin `/r2/` proxy (see `vite-plugin-r2.ts`). */
 function isRemote(src: string): boolean {
-	return /^https?:\/\//i.test(src);
+	return /^https?:\/\//i.test(src) || src.startsWith('/r2/');
 }
 
 /** 256 px sibling uploaded next to a remote plate (`id.jpg` → `id-256.jpg`). */
@@ -138,10 +139,12 @@ function optimizerUrl(src: string): string {
  */
 export function optimizeSrc(src: string, width: number, quality = 75): string {
 	if (!shouldOptimize(src)) return src;
+	// Vercel answers 400 for any width not listed in the adapter's `images.sizes`.
+	const w = snapLocalWidth(width);
 	if (vercelImageCdn()) {
-		return `/_vercel/image?url=${encodeURIComponent(optimizerUrl(src))}&w=${width}&q=${quality}`;
+		return `/_vercel/image?url=${encodeURIComponent(optimizerUrl(src))}&w=${w}&q=${quality}`;
 	}
-	return withWidthQuery(src, snapLocalWidth(width));
+	return withWidthQuery(src, w);
 }
 
 /**
@@ -154,10 +157,8 @@ export function optimizeSrcset(
 	quality = 75
 ): string | undefined {
 	if (!shouldOptimize(src) || !widths.length) return undefined;
-	return [...widths]
-		.sort((a, b) => a - b)
-		.map((w) => `${optimizeSrc(src, w, quality)} ${w}w`)
-		.join(', ');
+	const snapped = [...new Set(widths.map(snapLocalWidth))].sort((a, b) => a - b);
+	return snapped.map((w) => `${optimizeSrc(src, w, quality)} ${w}w`).join(', ');
 }
 
 /**

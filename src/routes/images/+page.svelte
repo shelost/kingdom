@@ -174,6 +174,29 @@
 		);
 		return [...matched.filter((c) => isStarred(c.starKey)), ...matched.filter((c) => !isStarred(c.starKey))];
 	});
+	/**
+	 * Thousands of stills: render a page at a time and grow as the reader nears the end,
+	 * so the server sends a small page and masonry measures dozens of cards, not thousands.
+	 */
+	const PAGE = 60;
+	let limit = $state(PAGE);
+	$effect(() => {
+		void filter;
+		void query;
+		limit = PAGE;
+	});
+	const rendered = $derived(visible.slice(0, limit));
+	const more: Attachment<HTMLElement> = (node) => {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) limit += PAGE * 2;
+			},
+			{ rootMargin: '1600px 0px' }
+		);
+		io.observe(node);
+		return () => io.disconnect();
+	};
+
 	const picked = $derived(cells.filter((c) => selected.has(c.key)));
 	const extraNames = $derived(Math.max(0, picked.length - 12));
 
@@ -396,7 +419,7 @@
 
 	{#if visible.length}
 	<section class="grid" aria-label="Stills" {@attach masonry}>
-		{#each visible as im (im.key)}
+		{#each rendered as im (im.key)}
 			<article class={['card', { picked: selected.has(im.key) }]}>
 				{#if selecting}
 					<label class="pick">
@@ -418,7 +441,7 @@
 					onclick={(e) => onThumbClick(e, im)}
 					oncontextmenu={(e) => onThumbMenu(e, im)}
 				>
-					<img {...storyImg(im.src, { kind: 'thumb', alt: im.alt, sizes: '16rem', widths: [256, 384, 512] })} />
+					<img {...storyImg(im.src, { kind: 'thumb', alt: im.alt, sizes: '(max-width: 600px) 50vw, 24rem', widths: [256, 384, 640] })} />
 					{#if isStarred(im.starKey)}
 						<span class="star" aria-label="Starred">★</span>
 					{/if}
@@ -428,6 +451,9 @@
 			</article>
 		{/each}
 	</section>
+	{#if rendered.length < visible.length}
+		{#key limit}<div class="more" aria-hidden="true" {@attach more}></div>{/key}
+	{/if}
 	{:else}
 		<p class="empty">No stills match.</p>
 	{/if}
@@ -702,6 +728,10 @@
 		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 		color: var(--fg-faint);
+	}
+
+	.more {
+		height: 1px;
 	}
 
 	.empty {
