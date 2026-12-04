@@ -30,6 +30,7 @@
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
 	import KitLabel from '../../KitLabel.svelte';
+	import { getKit } from '../../kit.svelte';
 	import { byId } from '$lib/people';
 	import { ambientBeat } from './ambient';
 
@@ -198,6 +199,29 @@
 		};
 	});
 
+	/**
+	 * Names that would sit on one another step up (or, failing that, down) a line at a time until clear: the
+	 * three goddesses at their cave, the river daughters on the Amnok. The larger gods go first.
+	 */
+	const kit = getKit();
+	const nudge = $derived.by(() => {
+		const out = new Map<string, number>();
+		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+		for (const p of [...placed].sort((a, b) => Number(b.big) - Number(a.big))) {
+			const s = kit.project(p.head);
+			const w = p.name.length * (p.big ? 6.6 : 5.8) + 10;
+			const h = p.big ? 16 : 14;
+			for (const dy of [0, -h, -2 * h, h, -3 * h, 2 * h]) {
+				const b = { x0: s.x - w / 2, x1: s.x + w / 2, y0: s.y + dy - h / 2, y1: s.y + dy + h / 2 };
+				if (boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
+				boxes.push(b);
+				out.set(p.id, dy);
+				break;
+			}
+		}
+		return out;
+	});
+
 	/** A phase of its own for each god, so the floating ones do not bob together. */
 	const phase = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0);
 	const bob = (p: { at: Vec3; fly: boolean; id: string }): Vec3 =>
@@ -209,12 +233,13 @@
 		<T is={p.group} />
 	</T.Group>
 	<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
-		<span class="god-name">{p.name}</span>
+		<span class="god-name" style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
 	</KitLabel>
 {/each}
 
 <style>
 	.god-name {
+		display: inline-block;
 		font-weight: 600;
 		white-space: nowrap;
 	}
