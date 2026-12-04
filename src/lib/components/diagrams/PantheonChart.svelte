@@ -89,7 +89,7 @@
 
 	const COLOR: Record<PantheonNode['tone'], string> = {
 		creator: '#d9b35b',
-		hanul: '#efeae0',
+		hanul: GOD_DEPARTMENTS.hanul.color,
 		seochun: GOD_DEPARTMENTS.seochun.color,
 		isung: GOD_DEPARTMENTS.isung.color,
 		jeosung: GOD_DEPARTMENTS.jeosung.color

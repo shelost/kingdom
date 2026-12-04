@@ -21,12 +21,12 @@ export type GodDepartment = 'hanul' | 'seochun' | 'isung' | 'jeosung';
 
 export const GOD_DEPARTMENTS: Record<
 	GodDepartment,
-	{ en: string; ko: string; hanja: string; gloss: string; color: string; ink: string }
+	{ en: string; ko: string; hanja: string; color: string; ink: string }
 > = {
-	hanul: { en: 'Hanul', ko: '하늘', hanja: '天', gloss: 'Heaven', color: '#f4f1ea', ink: '#2b2a27' },
-	seochun: { en: 'Seochun', ko: '서천', hanja: '苑', gloss: 'Sacred Flower Garden', color: '#2f7d5b', ink: '#ffffff' },
-	isung: { en: 'Isung', ko: '이승', hanja: '生', gloss: 'Mortal World', color: '#b8372f', ink: '#ffffff' },
-	jeosung: { en: 'Jeosung', ko: '저승', hanja: '死', gloss: 'Shadow Afterlife', color: '#2c4f8f', ink: '#ffffff' }
+	hanul: { en: 'Heaven', ko: '하늘', hanja: '天', color: '#f6e7a6', ink: '#3a3216' },
+	seochun: { en: 'Garden', ko: '서천', hanja: '苑', color: '#2f7d5b', ink: '#ffffff' },
+	isung: { en: 'Life Realm', ko: '이승', hanja: '生', color: '#b8372f', ink: '#ffffff' },
+	jeosung: { en: 'Death Realm', ko: '저승', hanja: '死', color: '#2c4f8f', ink: '#ffffff' }
 };
 
 export const DEPARTMENT_ORDER: GodDepartment[] = ['hanul', 'seochun', 'isung', 'jeosung'];
@@ -126,22 +126,83 @@ const POSTS: Record<string, Post> = {
 	hyuniong: { dept: 'jeosung', grade: 6, role: { en: 'Clerk of Clothing, Weighing', ko: '옷 달기' } }
 };
 
+/**
+ * The order the gods joined the pantheon, earliest first. Hannim is 0001 and holds
+ * no card; Hwanung is 0002 and the Heaven–Earth King 0003. The staff number is
+ * the place in this list, so a new god is added where they arrive in the story.
+ */
+export const JOINED: string[] = [
+	'hwanin',
+	'hwanung',
+	'heavenearthking',
+	'saradoryeong',
+	'daebyeol',
+	'sobyeol',
+	'yumla',
+	'samsin',
+	'yongnyeo',
+	'ibiga',
+	'haemosu',
+	'hwadeok',
+	'pungudosa',
+	'beongae',
+	'byeorak',
+	'bari',
+	'kangrim',
+	'haewonmek',
+	'taripa',
+	'hyuniong',
+	'mujangsung',
+	'sara',
+	'habek',
+	'yuhwa',
+	'rabbitking',
+	'dragonking',
+	'hwahye',
+	'wihye',
+	'jeonggyeon',
+	'ungnyeo',
+	'dangun',
+	'sulmun',
+	'jacheongbi',
+	'mundoryeong',
+	'gameunjang',
+	'baekjuto',
+	'socheonguk',
+	'cheoyong',
+	'narim',
+	'hyulle',
+	'golhwa',
+	'sanbangdeok',
+	'jumong',
+	'hyukgose',
+	'alyoung',
+	'yuri',
+	'go_tamla',
+	'yang_tamla',
+	'bu_tamla'
+];
+
+const JOINED_AT = new Map(JOINED.map((id, i) => [id, i + 1]));
+
 export type GodIdCard = Post & {
 	id: string;
-	/** Printed staff number: 生-04-0012. */
+	/** Staff number, four digits, by order of joining: 0002. */
 	number: string;
 };
 
-/** Card order inside a department: grade, then roster order. */
-const ORDER = new Map(Object.keys(POSTS).map((id, i) => [id, i]));
+/** How a card is dressed, by grade. */
+export type GradeBand = 'chief' | 'senior' | 'mid' | 'junior' | 'special';
+
+export function bandOf(grade: GodGrade): GradeBand {
+	return grade === 0 ? 'special' : grade === 1 ? 'chief' : grade <= 3 ? 'senior' : grade <= 6 ? 'mid' : 'junior';
+}
 
 /** A god's post and ID card, or null for Hannim, foreign gods and mortals. */
 export function godCardOf(p: Pick<Person, 'id'>): GodIdCard | null {
 	const post = POSTS[p.id];
 	if (!post) return null;
-	const n = (ORDER.get(p.id) ?? 0) + 1;
-	const grade = post.grade === 0 ? 'SP' : String(post.grade).padStart(2, '0');
-	return { ...post, id: p.id, number: `${GOD_DEPARTMENTS[post.dept].hanja}-${grade}-${String(n * 7 + 1000).slice(-4)}` };
+	return { ...post, id: p.id, number: String(JOINED_AT.get(p.id) ?? 0).padStart(4, '0') };
 }
 
 /** Sort key: grade (1 highest, special last). */
@@ -154,6 +215,9 @@ export function gradeRank(p: Pick<Person, 'id'>): number {
 export function gradeOf(p: Pick<Person, 'id'>): GodGrade | null {
 	return POSTS[p.id]?.grade ?? null;
 }
+
+/** The card link a QR code carries. */
+export const CARD_ORIGIN = 'https://www.kingforall.com';
 
 /** Every carded id, for tests. */
 export const CARDED_IDS = Object.keys(POSTS);

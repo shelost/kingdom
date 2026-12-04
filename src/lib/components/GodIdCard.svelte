@@ -1,10 +1,14 @@
 <script lang="ts">
 	/**
-	 * A god's staff card: department band, portrait, name, post, grade and number,
-	 * the way a ministry badge hangs on a lanyard. The seal at the foot is Heaven's;
-	 * the one who holds it has no card of his own.
+	 * A god's staff card, kept quiet: the name is the largest thing on it, the
+	 * grade is the second, and the rest is small. A department band on top, the
+	 * portrait, the post, the number in order of joining, and a QR code that
+	 * opens the god's page. How the grade is dressed follows its band: a chief's
+	 * is a solid seal, a senior's an outlined one, the middle ranks plain type,
+	 * the juniors a lighter one, and a special appointment is dashed.
 	 */
-	import { GOD_DEPARTMENTS, GRADE_TITLES, type GodIdCard } from '$lib/godRanks';
+	import { GOD_DEPARTMENTS, GRADE_TITLES, CARD_ORIGIN, bandOf, type GodIdCard } from '$lib/godRanks';
+	import { qrMatrix, qrPath } from '$lib/qr';
 	import { storyImg } from '$lib/img';
 
 	let {
@@ -13,7 +17,8 @@
 		korean,
 		hanja,
 		art,
-		ko = false
+		ko = false,
+		fill = false
 	}: {
 		card: GodIdCard;
 		name: string;
@@ -21,35 +26,33 @@
 		hanja?: string;
 		art?: string;
 		ko?: boolean;
+		/** Take the width of the container (a grid cell) instead of a fixed one. */
+		fill?: boolean;
 	} = $props();
 
 	const dept = $derived(GOD_DEPARTMENTS[card.dept]);
 	const grade = $derived(GRADE_TITLES[card.grade]);
-	/** Bars from the staff number, so each card's code is its own. */
-	const bars = $derived(
-		[...`${card.number}${card.id}${card.dept}`].slice(0, 28).flatMap((ch, i) => {
-			const c = ch.charCodeAt(0) + i * 31;
-			return [1 + (c % 3), 1 + ((c >> 2) % 2)];
-		})
-	);
+	const band = $derived(bandOf(card.grade));
+	const qr = $derived.by(() => {
+		const m = qrMatrix(`${CARD_ORIGIN}/wiki?id=${card.id}`);
+		return { size: m.length, d: qrPath(m) };
+	});
 </script>
 
 <figure
 	class="id-card"
-	class:light={card.dept === 'hanul'}
+	class:fill
 	class:retired={card.retired}
+	data-band={band}
+	data-dept={card.dept}
 	style:--dept={dept.color}
 	style:--dept-ink={dept.ink}
 	aria-label={ko ? `${korean ?? name} 신분증` : `${name}, staff card`}
 >
-	<span class="slot" aria-hidden="true"></span>
 	<header class="band">
 		<span class="glyph" lang="zh-Hant">{dept.hanja}</span>
-		<span class="dept">
-			<span class="dept-name">{ko ? dept.ko : dept.en}<span class="dept-alt" lang="ko">{ko ? dept.en : dept.ko}</span></span>
-			<span class="dept-gloss">{dept.gloss}</span>
-		</span>
-		<span class="org" lang="zh-Hant" title="三界 · The Three Realms">三界</span>
+		<span class="realm">{ko ? dept.ko : dept.en}</span>
+		<span class="no">{card.number}</span>
 	</header>
 
 	<div class="body">
@@ -57,7 +60,6 @@
 			{#if art}
 				<img {...storyImg(art, { kind: 'portrait', alt: '', sizes: '6rem' })} />
 			{/if}
-			{#if card.head}<span class="head-tag">{ko ? '부서장' : 'Head'}</span>{/if}
 		</div>
 		<div class="who">
 			<p class="name">{ko ? (korean ?? name) : name}</p>
@@ -69,25 +71,15 @@
 		</div>
 	</div>
 
-	<dl class="fields">
-		<div>
-			<dt>{ko ? '직급' : 'Grade'}</dt>
-			<dd>
-				<strong>{grade.labelKo}</strong>
-				<span>{ko ? (grade.ko === grade.labelKo ? '' : grade.ko) : grade.en}</span>
-			</dd>
-		</div>
-		<div>
-			<dt>{ko ? '사번' : 'No.'}</dt>
-			<dd class="mono">{card.number}</dd>
-		</div>
-	</dl>
-
 	<footer class="foot">
-		<span class="bars" aria-hidden="true">
-			{#each bars as w, i (i)}<i style:width="{w}px" class:gap={i % 2 === 1}></i>{/each}
-		</span>
-		<span class="seal" lang="zh-Hant" title={ko ? '하늘의 인' : 'The seal of Heaven'}>天印</span>
+		<div class="grade">
+			<span class="seal">{grade.labelKo}</span>
+			<span class="title">{ko ? (grade.ko === grade.labelKo ? '' : grade.ko) : grade.en}</span>
+		</div>
+		<svg class="qr" viewBox="-1 -1 {qr.size + 2} {qr.size + 2}" role="img" aria-label="QR code" shape-rendering="crispEdges">
+			<rect x="-1" y="-1" width={qr.size + 2} height={qr.size + 2} fill="#fff" />
+			<path d={qr.d} fill="#1f1e1c" />
+		</svg>
 	</footer>
 
 	{#if card.retired}<span class="stamp">{ko ? '퇴직' : 'Retired'}</span>{/if}
@@ -95,108 +87,69 @@
 
 <style>
 	.id-card {
+		--ink: #1f1e1c;
+		--soft: #8a867f;
 		position: relative;
-		width: 15.5rem;
+		width: 15rem;
 		margin: 0;
-		border-radius: 12px;
-		background: #fbfaf7;
-		color: #22211f;
+		border-radius: 10px;
+		background: #fdfcfa;
+		color: var(--ink);
 		box-shadow:
-			0 0 0 1px rgb(0 0 0 / 0.08),
-			0 1px 2px rgb(0 0 0 / 0.08),
-			0 12px 32px -12px rgb(0 0 0 / 0.35);
+			0 0 0 1px rgb(0 0 0 / 0.07),
+			0 10px 28px -14px rgb(0 0 0 / 0.35);
 		overflow: hidden;
 		font-family: var(--ui);
-		transform: rotate(-1.2deg);
-		transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+		text-align: left;
 	}
 
-	.id-card:hover {
-		transform: rotate(0deg) translateY(-2px);
-	}
-
-	.slot {
-		position: absolute;
-		top: 0.45rem;
-		left: 50%;
-		width: 2.4rem;
-		height: 0.42rem;
-		margin-left: -1.2rem;
-		border-radius: 999px;
-		background: rgb(0 0 0 / 0.28);
-		box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
-		z-index: 2;
+	.id-card.fill {
+		width: 100%;
 	}
 
 	.band {
-		display: grid;
-		grid-template-columns: auto 1fr auto;
-		align-items: end;
-		gap: 0.55rem;
-		padding: 1.35rem 0.9rem 0.7rem;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.5rem 0.8rem;
 		background: var(--dept);
 		color: var(--dept-ink);
-	}
-
-	.light .band {
-		background: linear-gradient(#ffffff, #f1eee6);
-		border-bottom: 1px solid rgb(0 0 0 / 0.08);
+		font-size: 0.7rem;
+		letter-spacing: 0.06em;
 	}
 
 	.glyph {
 		font-family: 'Noto Serif KR', serif;
 		font-weight: 900;
-		font-size: 2.3rem;
-		line-height: 0.9;
+		font-size: 1rem;
+		line-height: 1;
 	}
 
-	.dept {
-		display: grid;
-		gap: 0.1rem;
-		min-width: 0;
-	}
-
-	.dept-name {
-		font-weight: 700;
-		font-size: 0.95rem;
-		letter-spacing: 0.02em;
-	}
-
-	.dept-alt {
-		margin-left: 0.35rem;
-		font-weight: 500;
-		opacity: 0.8;
-	}
-
-	.dept-gloss {
-		font-size: 0.62rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		opacity: 0.78;
-	}
-
-	.org {
-		font-family: 'Noto Serif KR', serif;
+	.realm {
 		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.no {
+		margin-left: auto;
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.7rem;
-		writing-mode: vertical-rl;
-		opacity: 0.7;
+		opacity: 0.85;
 	}
 
 	.body {
 		display: grid;
-		grid-template-columns: 5.2rem 1fr;
-		gap: 0.8rem;
-		padding: 0.9rem 0.9rem 0.6rem;
+		grid-template-columns: 4.2rem 1fr;
+		gap: 0.75rem;
+		padding: 0.85rem 0.8rem 0.6rem;
+		align-items: center;
 	}
 
 	.photo {
-		position: relative;
 		aspect-ratio: 3 / 4;
-		border-radius: 6px;
-		background: #e8e4dc;
+		border-radius: 5px;
+		background: #ebe7df;
 		overflow: hidden;
-		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
 	}
 
 	.photo img {
@@ -207,30 +160,9 @@
 		display: block;
 	}
 
-	.head-tag {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		padding: 0.12rem 0;
-		background: var(--dept);
-		color: var(--dept-ink);
-		font-size: 0.58rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-align: center;
-		text-transform: uppercase;
-	}
-
-	.light .head-tag {
-		background: #22211f;
-		color: #fff;
-	}
-
 	.who {
 		display: grid;
-		align-content: center;
-		gap: 0.2rem;
+		gap: 0.15rem;
 		min-width: 0;
 	}
 
@@ -238,137 +170,137 @@
 		margin: 0;
 	}
 
+	/* The name is the largest thing on the card. */
 	.name {
 		font-family: var(--serif);
 		font-weight: 700;
-		font-size: 1.15rem;
-		line-height: 1.1;
-		letter-spacing: -0.02em;
+		font-size: 1.5rem;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		overflow-wrap: anywhere;
 	}
 
 	.native {
 		display: flex;
 		gap: 0.4rem;
-		font-size: 0.78rem;
-		color: #5d5a55;
+		font-size: 0.74rem;
+		color: var(--soft);
 	}
 
 	.role {
-		margin-top: 0.3rem !important;
+		margin-top: 0.15rem !important;
 		font-size: 0.74rem;
 		line-height: 1.3;
-		color: #3a3835;
-	}
-
-	.fields {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		margin: 0 0.9rem;
-		border-top: 1px solid rgb(0 0 0 / 0.1);
-		border-bottom: 1px solid rgb(0 0 0 / 0.1);
-	}
-
-	.fields div {
-		padding: 0.45rem 0;
-	}
-
-	.fields div + div {
-		padding-left: 0.7rem;
-		border-left: 1px solid rgb(0 0 0 / 0.1);
-	}
-
-	dt {
-		font-size: 0.56rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: #8a867f;
-	}
-
-	dd {
-		margin: 0.1rem 0 0;
-		font-size: 0.74rem;
-		display: flex;
-		gap: 0.3rem;
-		align-items: baseline;
-		flex-wrap: wrap;
-	}
-
-	dd strong {
-		font-size: 0.9rem;
-	}
-
-	dd span {
-		color: #5d5a55;
-	}
-
-	.mono {
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.72rem;
-		letter-spacing: 0.02em;
+		color: #4a4743;
 	}
 
 	.foot {
 		display: flex;
+		align-items: flex-end;
 		justify-content: space-between;
-		align-items: center;
-		padding: 0.6rem 0.9rem 0.75rem;
+		gap: 0.6rem;
+		padding: 0.55rem 0.8rem 0.8rem;
+		margin: 0 0.8rem;
+		padding-inline: 0;
+		border-top: 1px solid rgb(0 0 0 / 0.08);
 	}
 
-	.bars {
-		display: flex;
-		height: 1.3rem;
-	}
-
-	.bars i {
-		display: block;
-		height: 100%;
-		background: #22211f;
-	}
-
-	.bars i.gap {
-		background: transparent;
-	}
-
-	.seal {
+	.grade {
 		display: grid;
-		place-items: center;
-		width: 1.9rem;
-		height: 1.9rem;
-		border: 1.5px solid #b23a2c;
+		gap: 0.2rem;
+		justify-items: start;
+	}
+
+	/* The grade: second only to the name, and dressed by band. */
+	.seal {
+		display: inline-block;
+		padding: 0.12rem 0.55rem;
+		border-radius: 6px;
+		background: var(--ink);
+		color: #fff;
+		font-weight: 800;
+		font-size: 1.55rem;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.title {
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: #4a4743;
+	}
+
+	[data-band='chief'] .seal {
+		background: linear-gradient(135deg, #c9a24a, #e6cc84 55%, #b8903a);
+		color: #2b2209;
+		box-shadow: 0 0 0 1px rgb(120 90 20 / 0.35);
+	}
+
+	[data-band='chief'] {
+		box-shadow:
+			0 0 0 1px rgb(184 144 58 / 0.55),
+			0 0 0 4px #fdfcfa,
+			0 0 0 5px rgb(184 144 58 / 0.3),
+			0 10px 28px -14px rgb(0 0 0 / 0.35);
+	}
+
+	[data-band='senior'] .seal {
+		background: transparent;
+		color: var(--ink);
+		box-shadow: inset 0 0 0 2px var(--ink);
+	}
+
+	[data-band='mid'] .seal {
+		background: transparent;
+		color: var(--ink);
+		padding-inline: 0;
+	}
+
+	[data-band='junior'] .seal {
+		background: transparent;
+		color: #5f5b55;
+		padding-inline: 0;
+		font-weight: 600;
+	}
+
+	[data-band='special'] {
+		outline: 1.5px dashed rgb(0 0 0 / 0.3);
+		outline-offset: -5px;
+	}
+
+	[data-band='special'] .seal {
+		background: transparent;
+		color: var(--ink);
+		padding-inline: 0;
+		font-size: 1.25rem;
+		font-style: italic;
+		font-weight: 700;
+	}
+
+	.qr {
+		flex: none;
+		width: 3.1rem;
+		height: 3.1rem;
 		border-radius: 3px;
-		color: #b23a2c;
-		font-family: 'Noto Serif KR', serif;
-		font-weight: 900;
-		font-size: 0.62rem;
-		line-height: 1;
-		writing-mode: vertical-rl;
-		transform: rotate(4deg);
-		opacity: 0.85;
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
 	}
 
 	.stamp {
 		position: absolute;
-		top: 44%;
-		left: 3.3rem;
-		padding: 0.15rem 0.7rem;
-		border: 2px solid #b23a2c;
-		border-radius: 4px;
+		top: 46%;
+		left: 3rem;
+		padding: 0.08rem 0.4rem;
+		border: 1.5px solid #b23a2c;
+		border-radius: 3px;
 		color: #b23a2c;
 		font-weight: 800;
-		font-size: 1rem;
-		letter-spacing: 0.18em;
+		font-size: 0.66rem;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		transform: translate(-50%, -50%) rotate(-14deg);
-		opacity: 0.78;
+		opacity: 0.8;
 		mix-blend-mode: multiply;
 		pointer-events: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.id-card,
-		.id-card:hover {
-			transform: none;
-			transition: none;
-		}
 	}
 </style>

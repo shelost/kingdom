@@ -170,10 +170,10 @@ export function pantheonNodes(focus: PantheonFocus | null, step = 'courts'): Pan
 
 /** The note under the chart. */
 export function pantheonFoot(focus: PantheonFocus | null): { ko: string; en: string } {
-	if (focus === 'heaven') return { ko: '하늘', en: 'Hanul · the mandate line' };
-	if (focus === 'tamla') return { ko: '탐라', en: 'Tamla · under Isung' };
-	if (focus === 'underworld') return { ko: '저승', en: 'Jeosung · the dead' };
-	if (focus === 'living') return { ko: '이승', en: 'Isung · the living' };
-	if (focus === 'flower') return { ko: '서천', en: 'Seochun · the flower garden' };
-	return { ko: '삼계', en: 'Hannim, his office, and the Three Realms' };
+	if (focus === 'heaven') return { ko: '하늘', en: 'Heaven · the mandate line' };
+	if (focus === 'tamla') return { ko: '탐라', en: 'Tamla · under the Life Realm' };
+	if (focus === 'underworld') return { ko: '저승', en: 'Death Realm' };
+	if (focus === 'living') return { ko: '이승', en: 'Life Realm' };
+	if (focus === 'flower') return { ko: '서천', en: 'Garden' };
+	return { ko: '삼계', en: 'Hannim, Heaven, and the Three Realms' };
 }

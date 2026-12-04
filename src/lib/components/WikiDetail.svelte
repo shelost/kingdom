@@ -834,7 +834,7 @@
 				<div>
 					<dt>Realm</dt>
 					<dd>
-						<span class="pill realm-pill" title={d.gloss}
+						<span class="pill realm-pill" title={`${d.hanja} ${d.en}`}
 							>{d.hanja} {koMode ? d.ko : d.en}<span class="realm-ko"> · {koMode ? d.en : d.ko}</span></span
 						>
 					</dd>

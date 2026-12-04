@@ -24,7 +24,7 @@
 
 	const COLOR: Record<PantheonNode['tone'], string> = {
 		creator: HUE.gold,
-		hanul: '#f4f1e8',
+		hanul: GOD_DEPARTMENTS.hanul.color,
 		seochun: '#6fdb78',
 		isung: '#ff4d4d',
 		jeosung: '#4d8eff'

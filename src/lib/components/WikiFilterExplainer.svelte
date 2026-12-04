@@ -89,7 +89,7 @@
 					<div class="swatches" aria-hidden="true">
 						{#each DEPARTMENT_ORDER as d (d)}
 							{@const dept = GOD_DEPARTMENTS[d]}
-							<span class="swatch" style:--c={d === 'hanul' ? '#d8d2c4' : dept.color}>{dept.hanja} {dept.ko} · {dept.en}</span>
+							<span class="swatch" style:--c={dept.color}>{dept.hanja} {dept.en}</span>
 						{/each}
 					</div>
 

@@ -119,6 +119,8 @@
 	import WikiFilterExplainer from '$lib/components/WikiFilterExplainer.svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
+	import GodIdCard from '$lib/components/GodIdCard.svelte';
+	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf } from '$lib/godRanks';
 	import { ui } from '$lib/uiLang';
 	import { relicPlates } from '$lib/relics';
 	import RelicName from '$lib/components/RelicName.svelte';
@@ -221,6 +223,17 @@
 	let compressed = $state(true);
 	/** Events shelf: portrait cards, or the same timeline as /events. */
 	let eventView = $state<'cards' | 'list'>('cards');
+	/** Gods shelf: portraits, or each god's staff card as the thumbnail. */
+	let godView = $state<'portraits' | 'cards'>('portraits');
+	const GOD_VIEW_KEY = 'wiki:godview';
+	function setGodView(v: 'portraits' | 'cards') {
+		godView = v;
+		try {
+			localStorage.setItem(GOD_VIEW_KEY, v);
+		} catch {
+			/* ignore */
+		}
+	}
 	let mounted = $state(false);
 	let detailScrollEl = $state<HTMLElement | undefined>(undefined);
 	/** Per-entry detail scroll tops while hopping related links. */
@@ -641,6 +654,7 @@
 		if (!Object.keys(fromUrl).length && !cast.length) readStoredFilters();
 		persistFilters();
 		try {
+			if (localStorage.getItem(GOD_VIEW_KEY) === 'cards') godView = 'cards';
 			const dens = localStorage.getItem(DENSITY_KEY);
 			if (dens === 'comfortable') compressed = false;
 			else if (dens === 'compressed') compressed = true;
@@ -1190,6 +1204,20 @@
 					>
 				</span>
 			{/if}
+			{#if kind === 'god'}
+				<span class="density-mode" role="group" aria-label={koMode ? '보기' : 'Gods view'}>
+					<button
+						type="button"
+						aria-pressed={godView === 'portraits'}
+						onclick={() => setGodView('portraits')}>{koMode ? '초상' : 'Portraits'}</button
+					>
+					<button
+						type="button"
+						aria-pressed={godView === 'cards'}
+						onclick={() => setGodView('cards')}>{koMode ? '신분증' : 'ID cards'}</button
+					>
+				</span>
+			{/if}
 			<span class="density-mode" role="group" aria-label={ui('Card density')}>
 				<button
 					type="button"
@@ -1243,6 +1271,7 @@
 					<ul
 						class="grid"
 						class:event-board={kind === 'event'}
+						class:id-cards={kind === 'god' && godView === 'cards'}
 						class:dense={compressed}
 						class:thumbs-wide={compressed &&
 							(kind === 'concept' ||
@@ -1376,7 +1405,20 @@
 								class:org-hung={hasOrgPreview || !!p.crest}
 								class:event-li={cardKind === 'event'}
 							>
-								{#if cardKind === 'event' && p.event}
+								{#if cardKind === 'god' && godView === 'cards' && godCardOf(p)}
+									{@const gc = godCardOf(p)!}
+									<button type="button" class="id-thumb" onclick={() => openEntry(p.id)}>
+										<GodIdCard
+											card={gc}
+											name={godWiki?.name ?? p.name}
+											korean={koName}
+											hanja={cardHanja}
+											art={art && !isPlaceholderArt(art) ? art : undefined}
+											ko={koMode}
+											fill
+										/>
+									</button>
+								{:else if cardKind === 'event' && p.event}
 									{@const ev = p.event}
 									<button
 										type="button"
@@ -1597,8 +1639,24 @@
 											aria-label={`Wife ${p.hojokOrder}`}
 										><span class="regnal-n">{p.hojokOrder}</span></span>
 									{:else if compressed}
+										{@const gc = godCardOf(p)}
 										{@const mark = domainMarkOf(p)}
-										{#if mark}
+										{#if gc}
+											<span
+												class="id-tag"
+												class:retired={gc.retired}
+												data-grade={gc.grade}
+												style:--dept={GOD_DEPARTMENTS[gc.dept].color}
+												style:--dept-ink={GOD_DEPARTMENTS[gc.dept].ink}
+												title={`${GOD_DEPARTMENTS[gc.dept].en} · ${GRADE_TITLES[gc.grade].en} · ${gc.number}`}
+											>
+												<span class="id-grade">{GRADE_TITLES[gc.grade].labelKo}</span>
+												<span class="id-meta"
+													><span lang="zh-Hant">{GOD_DEPARTMENTS[gc.dept].hanja}</span>
+													{gc.number}</span
+												>
+											</span>
+										{:else if mark}
 											<span
 												class="domain-chip"
 												data-kind={mark.kind}
@@ -3668,5 +3726,75 @@
 		.card .showcase img {
 			transform: none;
 		}
+	}
+
+	/* A god's staff badge on a portrait card: department colour, the grade large. */
+	.id-tag {
+		position: absolute;
+		top: 0.4rem;
+		right: 0.4rem;
+		z-index: 3;
+		display: grid;
+		justify-items: center;
+		gap: 0.05rem;
+		min-width: 2.9rem;
+		padding: 0.25rem 0.45rem 0.2rem;
+		border-radius: 0.6rem;
+		background: var(--dept);
+		color: var(--dept-ink);
+		box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+		font-family: var(--ui);
+		line-height: 1;
+		pointer-events: none;
+	}
+
+	.id-tag .id-grade {
+		font-size: 1.15rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+	}
+
+	.id-tag[data-grade='0'] .id-grade {
+		font-size: 0.85rem;
+		font-style: italic;
+	}
+
+	.id-tag .id-meta {
+		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+		font-size: 0.55rem;
+		letter-spacing: 0.04em;
+		opacity: 0.85;
+	}
+
+	.id-tag.retired {
+		opacity: 0.7;
+	}
+
+	/* ID cards view: each god's staff card is the thumbnail. */
+	.grid.id-cards {
+		grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+		gap: 1.1rem 1rem;
+	}
+
+	.id-thumb {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		text-align: left;
+		cursor: pointer;
+		border-radius: 10px;
+		transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.id-thumb:hover {
+		transform: translateY(-3px);
+	}
+
+	.id-thumb:focus-visible {
+		outline: 2px solid var(--fg);
+		outline-offset: 3px;
 	}
 </style>

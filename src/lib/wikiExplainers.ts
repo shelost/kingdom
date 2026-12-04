@@ -23,7 +23,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 	god: {
 		eyebrow: '삼계',
 		title: 'The Pantheon',
-		lede: 'Hannim sits above, on no roster. Below him four departments: his own office Hanul (white), the flower garden Seochun (green), the living Isung (red), and the dead Jeosung (blue). The Heaven–Earth King once held all of them, and is retired.',
+		lede: 'Hannim sits above, on no roster. Below him four departments: Heaven (light yellow), his own office; the Garden (green); the Life Realm (red); and the Death Realm (blue). The Heaven–Earth King once held all of them, and is retired.',
 		chart: 'pantheon',
 		shelves: [
 			{
@@ -39,7 +39,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'grades',
 				label: 'Grades · 급',
-				body: 'Each tier is cut into the nine grades of the Korean civil service: I is 1급, II is 2–3급, III is 4–6급, IV is 7–9급; demigods hold a 별정직 special post. Every god carries a staff card for one of four departments: 天 Hanul (heaven), 苑 Seochun (the flower garden), 生 Isung (the living), 死 Jeosung (the dead). Hannim holds no card; his seal is on all of them.'
+				body: 'Each tier is cut into the nine grades of the Korean civil service: I is 1급, II is 2–3급, III is 4–6급, IV is 7–9급; demigods hold a 별정직 special post. Every god carries a staff card, numbered in the order they joined, for one of four departments: 天 Heaven, 苑 Garden, 生 Life Realm, 死 Death Realm. Hannim is 0001 and holds no card; his seal is on all of them.'
 			},
 			{
 				id: 'IV',
