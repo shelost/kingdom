@@ -52,11 +52,11 @@ export const GODS: God[] = [
 	// the mountain mothers of Gaya and Tamla
 	g('jeonggyeon', 'jeonggyeon', 'living', 'mothers', T('Lady of the Right View', '정견모주'), T('Goddess of Mount Gaya', '가야산의 여신'), T('Nights when heaven kneels are not so common.', '하늘이 무릎 꿇는 밤은 그리 흔하지 않지.')),
 	g('sulmun', 'sulmun', 'living', 'mothers', T('Sulmun', '설문대할망'), T('The grandmother who made the island', '섬을 지은 할망'), T('They found ninety-nine. The collar was never finished.', '아흔아홉 개를 찾았지. 옷깃은 끝내 다 짓지 못했어.')),
-	// the four furies of wind, lightning, thunder and fire
+	// the wind sage, and the three divine warriors: lightning, thunder and fire
 	g('pungudosa', 'pungudosa', 'living', 'furies', T('Pung-Woo', '풍우도사'), T('The wind sage', '바람과 비의 도사'), T('Beasts first.', '짐승이 먼저다.')),
-	g('beongae', 'beongae', 'living', 'furies', T('Bungé', '번개장군'), T('The lightning general', '번개의 장군'), T('The left side is mine.', '왼쪽은 내 자리야.')),
-	g('byeorak', 'byeorak', 'living', 'furies', T('Byurak', '벼락장군'), T('The thunder marshal', '벼락의 장군'), T('You are late. Again.', '늦었군. 또.')),
-	g('hwadeok', 'hwadeok', 'living', 'furies', T('Hwaduk', '화덕진군'), T('The fire warrior', '불의 장수'), T('They were all touching.', '다 맞닿아 있었다니까.')),
+	g('beongae', 'beongae', 'living', 'furies', T('Uré', '우레사자'), T('The thunder', '우레의 사자'), T('The left side is mine.', '왼쪽은 내 자리야.')),
+	g('byeorak', 'byeorak', 'living', 'furies', T('Byurak', '벼락장군'), T('The lightning', '벼락의 장군'), T('You are late. Again.', '늦었군. 또.')),
+	g('hwadeok', 'hwadeok', 'living', 'furies', T('Hwaduk', '화덕진군'), T('The fire', '불의 장수'), T('They were all touching.', '다 맞닿아 있었다니까.')),
 
 	// the Dead: the Big Star and his judge, the two who fetch, the road and the river
 	g('daebyul', 'daebyeol', 'dead', 'rulers', T('Daebyul', '대별왕'), T('King of the land of the dead', '저승의 왕'), T('Take the living world if you must. Leave me the minutes.', '이승을 가져가야겠다면 가져가라. 기록은 내게 남겨라.'), 'daebyeol'),

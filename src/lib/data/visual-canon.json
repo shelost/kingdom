@@ -1454,9 +1454,9 @@
 			]
 		},
 		"beongae": {
-			"look": "Lightning General (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Thunder General.",
+			"look": "Ur\u00e9 the Thunder, the thunder envoy, one of the Three Divine Warriors (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Byurak the Lightning.",
 			"dress": "Steel-blue lamellar over a blue robe, white collar, grey shoulder plates, dark sash, beige skirt. The trident sits on the helmet, not in the hand. Lightning is weather in the fists, not a glow on the skin.",
-			"demeanor": "He waits for his wife, then he takes the left.",
+			"demeanor": "He waits for his wife's strike, as thunder waits for the flash, then he takes the left.",
 			"carry": "A jagged solid lightning bolt gripped in both fists. That bolt is the weapon. No sword.",
 			"hat": false,
 			"never": [
@@ -1465,10 +1465,10 @@
 			]
 		},
 		"byeorak": {
-			"look": "Thunder General (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Lightning General.",
+			"look": "Byurak the Lightning, one of the Three Divine Warriors (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Ur\u00e9 the Thunder.",
 			"dress": "Gold-ochre robe, white collar, grey fur at one shoulder, black sash. The bolt she holds is pale and solid, not a halo.",
 			"demeanor": "Already in place. She tells him he is late.",
-			"carry": "A pale solid thunder-bolt held across the body like a staff. That bolt is the weapon. No sword.",
+			"carry": "A pale solid lightning bolt held across the body like a staff. That bolt is the weapon. No sword.",
 			"hat": false,
 			"never": [
 				"a body aura",
@@ -2428,7 +2428,7 @@
 		},
 		"sobyeol": {
 			"look": "Three ages, all painted webtoon, never a photograph. YOUNG, before the wager (attached /ch_little_star_young.png): black hair, two red feathers, white robe with red slashes, a red bow. GROWN, lord of the living (attached /ch_little_star.png): black hair, a small smile, white silk with red shoulder marks, black and red cuffs, hands clasped. OLD, at the Three Realms (attached /ch_little_star_old.png): silver hair, one red feather still in it, moustache, same white robe with red marks.",
-			"dress": "White silk with red marks and a dark sash. The red bow belongs to the years before the wager.",
+			"dress": "Daebyul's robe with the colours turned: white silk po with red collar, sash and cuffs and red marks, where his brother wears black with blue. The red bow belongs to the years before the wager.",
 			"hat": false,
 			"demeanor": "Quick, a little petty, excuses that almost land as apologies.",
 			"never": [

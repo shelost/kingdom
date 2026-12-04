@@ -10,7 +10,8 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, NormalBlending, DoubleSide, SRGBColorSpace } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace } from 'three';
+	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
 		SAMHAN_LINE,
@@ -765,6 +766,19 @@
 		return { wx, wz, ground };
 	});
 	/** The shaft's top: its cylinder stands from the ground to just under the beam's height. */
+	/** The beam's glow: a light orange core, and a wider, paler halo round it. Both fade toward the top. */
+	const beamCore = glowMaterial({ color: '#ffab55', opacity: 0.7, power: 1.1, tail: 0.3 });
+	const beamHalo = glowMaterial({ color: '#ffcf96', opacity: 0.38, power: 2.6, tail: 0.45 });
+	$effect(() => {
+		const k = fade.current * split;
+		beamCore.uniforms.opacity.value = 0.7 * k;
+		beamHalo.uniforms.opacity.value = 0.38 * k;
+		invalidate();
+	});
+	onDestroy(() => {
+		beamCore.dispose();
+		beamHalo.dispose();
+	});
 	/** The shaft's height in the beam's own units: its own, or up to `beamTo` when the palaces are in the sky. */
 	function shaftH(ground: number): number {
 		const own = beacon.current[0];
@@ -783,28 +797,25 @@
 </script>
 
 {#snippet beam(at: { wx: number; wz: number; ground: number })}
-	<!-- Tamla: orange light — a bright pool on the island, a thick shaft, a wide bloom -->
+	<!-- Tamla: light orange — a soft pool on the island, a slim shaft of glow that fades as it climbs, a faint bloom -->
 	<T.Group position={[at.wx, at.ground, at.wz]} scale={beaconShrink}>
-		<T.Mesh position.y={beacon.current[1] * 0.15} scale={[beacon.current[1] * 3.2, beacon.current[1] * 0.45, beacon.current[1] * 3.2]}>
+		<T.Mesh position.y={beacon.current[1] * 0.12} scale={[beacon.current[1] * 2.4, beacon.current[1] * 0.35, beacon.current[1] * 2.4]}>
 			<T.SphereGeometry args={[1, 24, 16]} />
-			<T.MeshBasicMaterial color="#ff8c00" transparent opacity={0.9 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+			<T.MeshBasicMaterial color="#ffb366" transparent opacity={0.55 * fade.current * split} depthWrite={false} toneMapped={false} />
 		</T.Mesh>
 		{@const h = shaftH(at.ground)}
-		<T.Mesh position.y={h * 0.48} scale={[beacon.current[1] * 0.7, h, beacon.current[1] * 0.7]}>
-			<T.CylinderGeometry args={[0.55, 1, 1, 20, 1, true]} />
-			<!-- in the gods view the core is painted, not added, so it stays orange over the pale sheet of 이승 -->
-			<T.MeshBasicMaterial color="#ff7a00" transparent opacity={(beamTo == null ? 0.95 : 0.8) * fade.current * split} depthWrite={false} toneMapped={false} blending={beamTo == null ? AdditiveBlending : NormalBlending} />
+		<T.Mesh position.y={h * 0.5} scale={[beacon.current[1] * 0.42, h, beacon.current[1] * 0.42]} material={beamCore} renderOrder={3}>
+			<T.CylinderGeometry args={[0.7, 1, 1, 24, 1, true]} />
 		</T.Mesh>
-		<T.Mesh position.y={h * 0.42} scale={[beacon.current[1] * 1.8, h * 0.9, beacon.current[1] * 1.8]}>
-			<T.CylinderGeometry args={[0.7, 1.15, 1, 20, 1, true]} />
-			<T.MeshBasicMaterial color="#ff9a1a" transparent opacity={0.55 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+		<T.Mesh position.y={h * 0.5} scale={[beacon.current[1] * 1.25, h, beacon.current[1] * 1.25]} material={beamHalo} renderOrder={3}>
+			<T.CylinderGeometry args={[0.8, 1, 1, 24, 1, true]} />
 		</T.Mesh>
-		<T.Mesh position.y={beacon.current[0] * 0.55} scale={[beacon.current[1] * 2.6, beacon.current[1] * 2.6, beacon.current[1] * 2.6]}>
+		<T.Mesh position.y={beacon.current[1] * 0.4} scale={[beacon.current[1] * 1.8, beacon.current[1] * 1.8, beacon.current[1] * 1.8]}>
 			<T.SphereGeometry args={[1, 20, 16]} />
-			<T.MeshBasicMaterial color="#ffb020" transparent opacity={0.5 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+			<T.MeshBasicMaterial color="#ffd8a8" transparent opacity={0.3 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
 		</T.Mesh>
 		<T.PointLight
-			color="#ff7a00"
+			color="#ffa24a"
 			intensity={(scope === 'cosmos' ? 26 : scope === 'world' ? 12 : 5) * split}
 			distance={(scope === 'cosmos' ? 70 : scope === 'world' ? 28 : 10) * beaconShrink}
 			decay={2}
@@ -864,7 +875,8 @@
 		{/if}
 	</T.Group>
 	{#if scope !== 'samhan'}
-		<T.Mesh position={[sx, skyBase + thread.current[0] / 2, sz]} scale={[thread.current[1], thread.current[0], thread.current[1]]}>
+		<!-- heaven's thread over Taebek; in the gods view the arcs from Hanul stand in for it -->
+		<T.Mesh visible={beamTo == null} position={[sx, skyBase + thread.current[0] / 2, sz]} scale={[thread.current[1], thread.current[0], thread.current[1]]}>
 			<T.CylinderGeometry args={[1, 1, 1, 8, 1, true]} />
 			<T.MeshBasicMaterial color="#f2c14e" transparent opacity={0.5 * fade.current * split} depthWrite={false} toneMapped={false} />
 		</T.Mesh>

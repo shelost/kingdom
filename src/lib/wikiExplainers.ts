@@ -42,6 +42,11 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 				body: 'Above the nine grades of the Korean civil service stands S: Hannim, Hwanung, Dangun. Then I is 1급, II is 2–3급, III is 4–6급, IV is 7–8급, and the founders hold 9급. Every god carries a staff card, numbered in the order they joined, for one of four departments: 天 Heaven, 苑 Garden, 生 Life Realm, 死 Death Realm.'
 			},
 			{
+				id: 'ensembles',
+				label: 'Ensembles',
+				body: 'Three Divine Warriors · Three Divine Ministers · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
+			},
+			{
 				id: 'IV',
 				label: 'Tier IV · Particulars',
 				body: 'Mountain and river gods at 7급: Junggyun (Lady of the Right View), Sulmun (The Giant Lady), Ungnyeo (Goddess of Mt. Taebek), Habek, Samsin’s three daughters. Everyone else, 8급.'

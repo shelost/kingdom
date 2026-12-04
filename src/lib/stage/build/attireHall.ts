@@ -8,7 +8,7 @@ import { lump } from './attireShape';
 import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
-import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
+import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
 
 /**
@@ -2542,19 +2542,19 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'The Tamla creation song',
 		size: 'Figure 1.78 m',
 		where: 'The chronicle’s board; Cheonjiwang bonpuri',
-		note: 'The younger twin, who takes the world of the living by a trick. He wears his brother’s robe exactly, the same cut, the same sleeves, the same loose hair, in crimson where Daebyul’s is black and gold where Daebyul’s is blue. The chronicle’s board streaks crimson through white; the hall dresses him all in the colours of the living world he took, as it does every god of this world. He is why, the song says, this world is the disordered one.',
-		look: ['Daebyul’s robe, in crimson and gold', 'Stand them side by side: one cut, two colours'],
+		note: 'The younger twin, who takes the world of the living by a trick. He wears his brother’s robe exactly, the same cut, the same sleeves, the same loose hair, in white where Daebyul’s is black and red where Daebyul’s is blue, as the chronicle’s board streaks red through white. He is why, the song says, this world is the disordered one.',
+		look: ['Daebyul’s robe, in white and red', 'Stand them side by side: one cut, the colours turned'],
 		story: 'The brothers plant flowers to decide who rules the living. His withers, his brother’s blooms; he swaps the bowls while Daebyul sleeps.',
 		board: '/ch_little_star.png',
 		...fig({
 			build: 'heroic',
 			height: 1.78,
 			hair: 'loose',
-			inner: '#e0a82e',
-			trousers: { color: '#7a1a1e', wide: 0.11 },
-			robe: { color: '#b3201f', damask: true, hem: 0.14, flare: 0.1, collar: 'right', trim: '#e0a82e', trimW: 0.035, sleeve: 0.2 },
-			belt: { kind: 'sash', color: '#e0a82e', tails: 2 },
-			shoes: { color: BLACK }
+			inner: BLACK,
+			trousers: { color: '#efeae0', wide: 0.11 },
+			robe: { color: '#f3efe6', damask: true, hem: 0.14, flare: 0.1, collar: 'right', trim: '#c01f26', trimW: 0.035, sleeve: 0.2 },
+			belt: { kind: 'sash', color: '#c01f26', tails: 2 },
+			shoes: { color: '#f3efe6' }
 		})
 	},
 	{
@@ -3765,13 +3765,13 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Pung-Woo, the wind sage (first of the Four Furies)',
+		en: 'Pung-Woo, the wind sage',
 		ko: '풍우도사',
 		status: 'fictional',
 		date: 'The chronicle’s',
 		size: 'Figure 1.60 m',
 		where: 'The chronicle’s board; Samguk Yusa 1 (the Lord of Wind, Master of Rain and Master of Clouds who come down with Hwanung)',
-		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. The Four Furies are the chronicle’s: four storm gods of Tamla sent down to fight in the wars. Behind them are old ones: the Samguk Yusa sends the Lord of Wind, the Master of Rain and the Master of Clouds down with Hwanung, and the Jeju rites still call on wind, cloud, thunder and rain.',
+		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. He is the chronicle’s: a sage of the heavenly assault, not one of the Three Divine Warriors. The wind, rain and clouds that come down with Hwanung in the Samguk Yusa are Hwanung’s own three ministers, who have their own figures.',
 		look: ['White, and moving: the scarf is always in the wind', 'Dark blue only at the sash'],
 		story: 'He is the weather the beasts cannot stand in. He does not touch the roofs.',
 		board: '/ch_wind_sage.png',
@@ -3797,15 +3797,15 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Bungé, the lightning general (Four Furies)',
-		ko: '번개장군',
+		en: 'Uré, the thunder (Three Divine Warriors)',
+		ko: '우레사자',
 		status: 'fictional',
 		date: 'The chronicle’s',
 		size: 'Figure 1.86 m',
 		where: 'The chronicle’s board',
-		note: 'A blue helmet with a gilt trident standing on the brow, a black beard, an open sleeveless coat of blue to the hip over white, grey plates laced on the shoulders, a dark sash, and a pale skirt below. Each Fury wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is blue. The lightning general and the thunder marshal are husband and wife in the chronicle; storm gods in pairs are old in the Jeju rites, but these two, their ranks and their dress are invented.',
-		look: ['A trident on the helmet: lightning, from far off', 'The helmet sits on the brow, clear of the eyes', 'Blue to the hip, white sleeves and white below: heaven’s white under his own colour', 'Grey plates on the shoulders alone'],
-		story: 'Husband of the thunder marshal. He waits for her, then takes the men on the left.',
+		note: 'A blue helmet with a gilt trident standing on the brow, a black beard, an open sleeveless coat of blue to the hip over white, grey plates laced on the shoulders, a dark sash, and a pale skirt below. Each of the Three Divine Warriors wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is blue. 우레사자, the thunder envoy, is an old name in the Jeju rites; that he is the lightning’s husband, always a beat behind her, and his dress are the chronicle’s.',
+		look: ['A trident on the helmet, seen from far off', 'The helmet sits on the brow, clear of the eyes', 'Blue to the hip, white sleeves and white below: heaven’s white under his own colour', 'Grey plates on the shoulders alone'],
+		story: 'Husband of Byurak the Lightning. He waits for her strike, as thunder waits for the flash, then takes the men on the left.',
 		board: '/ch_lightning_general_armor.png',
 		...fig({
 			build: 'heroic',
@@ -3831,15 +3831,15 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Byurak, the thunder marshal (Four Furies)',
+		en: 'Byurak, the lightning (Three Divine Warriors)',
 		ko: '벼락장군',
 		status: 'fictional',
 		date: 'The chronicle’s',
 		size: 'Figure 1.64 m',
 		where: 'The chronicle’s board',
-		note: 'A woman in gold, her black hair loose, a pale bolt in her hand. Byeorak is the strike, the thunderbolt that lands; beon-gae is the flash. The chronicle makes the two words a married pair of generals. Her dress is invented: an open sleeveless coat of gold damask to the hip over a white robe, grey fur on the shoulders and a black sash over a white skirt, so she reads as lightning against her husband’s blue. Each Fury wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and hers is gold.',
+		note: 'A woman in gold, her black hair loose, a pale bolt in her hand. Byeorak is the lightning that strikes and lands; uré is the thunder that follows it. The chronicle makes them a married pair of generals. Her dress is invented: an open sleeveless coat of gold damask to the hip over a white robe, grey fur on the shoulders and a black sash over a white skirt, so she reads as lightning against her husband’s blue. Each of the Three Divine Warriors wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and hers is gold.',
 		look: ['Gold to the hip, white sleeves and white below', 'Grey fur on the shoulders, a black sash', 'Loose black hair', 'The bolt in her right hand'],
-		story: 'Wife of the lightning general. She is on the right before he has finished saying so.',
+		story: 'Wife of Uré the Thunder. She is on the right before he has finished saying so.',
 		board: '/ch_thunder_marshal.png',
 		...fig({
 			build: 'curvy',
@@ -3865,13 +3865,13 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Hwaduk, the fire warrior (Four Furies)',
+		en: 'Hwaduk, the fire (Three Divine Warriors)',
 		ko: '화덕진군',
 		status: 'fictional',
 		date: 'The chronicle’s; the name is old',
 		size: 'Figure 1.80 m; hat 43 cm across',
 		where: 'The chronicle’s board; Korean folk religion (화덕진군, the god of fire)',
-		note: 'An open sleeveless coat of red to the hip over white, dark plates laced on the shoulders, a blue sash, a string of prayer beads, and a black hat whose crown is round, a low dome on a wide flat brim, never the tall cylinder of the later gat. His eyes are white. Hwadeok Jingun is an old name for the god of fire in Korean household religion, the one people pray to against burning. Making him one of four Furies, and a fire that will not stop where it is told, is the chronicle’s. Each Fury wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is red.',
+		note: 'An open sleeveless coat of red to the hip over white, dark plates laced on the shoulders, a blue sash, a string of prayer beads, and a black hat whose crown is round, a low dome on a wide flat brim, never the tall cylinder of the later gat. His eyes are white. Hwadeok Jingun is an old name for the god of fire in Korean household religion, the one people pray to against burning. Making him one of the Three Divine Warriors, and a fire that will not stop where it is told, is the chronicle’s. Each of the three wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is red.',
 		look: ['A black hat with a round crown, like an overturned bowl, and a red streamer', 'Red to the hip, white sleeves and white below', 'Dark plates on the shoulders, a blue sash', 'White eyes', 'Beads, which he does not use'],
 		story: 'He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath.',
 		board: '/ch_fire_warrior.png',
@@ -3893,6 +3893,96 @@ const EXHIBITS: ExhibitSpec[] = [
 			extras: beads,
 			// the fire thrust out before him, the palm flat
 			signature: { stance: { right: hold('right', ARMS.thrust) } }
+		})
+	},
+
+	/* -------------------------------------------------- Hwanung's three ministers */
+	{
+		id: 'pungbaek',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'Pungbek, the wind (Three Divine Ministers)',
+		ko: '풍백',
+		status: 'fictional',
+		date: 'Before the founding',
+		size: 'Figure 1.74 m',
+		where: 'Samguk Yusa 1, Gojoseon (the Earl of the Wind who comes down with Hwanung)',
+		note: 'A lean old man in sky-grey whose long white scarf is always in the wind. The Samguk Yusa names the Earl of the Wind (風伯) first of the three who come down with Hwanung to Mount Taebek; that is all the record gives. His face and dress are the chronicle’s, made to stand beside Hwanung’s palest blue: grey over white, a white scarf, a sash of slate.',
+		look: ['Sky-grey to the knee over white', 'A white scarf streaming off both shoulders'],
+		story: 'He goes down first, so the mountain knows who is coming.',
+		...fig({
+			build: 'elder',
+			height: 1.74,
+			hair: 'topknot',
+			hairColor: '#cfcac0',
+			beard: 0.12,
+			inner: WHITE,
+			trousers: { color: '#eef1f0', wide: 0.11 },
+			robe: { color: '#9fb8b0', hem: 0.42, flare: 0.12, collar: 'right', trim: '#eef1f0', trimW: 0.045, sleeve: 0.26, loose: true },
+			belt: { kind: 'sash', color: '#4c5f66', tails: 2 },
+			cape: { kind: 'shawl', color: '#f4f6f4', hem: 0.5 },
+			shoes: { color: '#e4eef2', toe: true },
+			signature: { stance: { right: hold('right', ARMS.command) } }
+		})
+	},
+	{
+		id: 'usa',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'Usa, the rain (Three Divine Ministers)',
+		ko: '우사',
+		status: 'fictional',
+		date: 'Before the founding',
+		size: 'Figure 1.62 m',
+		where: 'Samguk Yusa 1, Gojoseon (the Master of Rain who comes down with Hwanung)',
+		note: 'A woman in rain-dark blue-green over white, her hair loose, a gourd at her hip that never empties. The Samguk Yusa names the Master of Rain (雨師) among the three who come down with Hwanung; it does not say what the Master of Rain looks like. That she is a woman, and her dress, are the chronicle’s.',
+		look: ['Rain-dark blue-green, white beneath', 'A gourd at the hip'],
+		story: 'She decides which fields drink. Not yet, and then all at once.',
+		...fig({
+			woman: true,
+			height: 1.62,
+			hair: 'loose',
+			inner: WHITE,
+			skirt: { color: '#2f6f86', hem: 0.03, flare: 0.3, pleats: 18, band: '#eef1f0' },
+			robe: { color: '#3f7f9a', hem: 0.86, flare: 0.05, collar: 'right', trim: '#eef1f0', trimW: 0.04, sleeve: 0.16, cuff: '#eef1f0' },
+			belt: { kind: 'sash', color: '#eef1f0', y: 1.22, tails: 2 },
+			shoes: { color: '#eef1f0', toe: true },
+			extras: gourd,
+			signature: { stance: { left: hold('left', ARMS.openSide) } }
+		})
+	},
+	{
+		id: 'unsa',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'mannequin',
+		en: 'Unsa, the clouds (Three Divine Ministers)',
+		ko: '운사',
+		status: 'fictional',
+		date: 'Before the founding',
+		size: 'Figure 1.70 m',
+		where: 'Samguk Yusa 1, Gojoseon (the Master of Clouds who comes down with Hwanung)',
+		note: 'A broad, slow old man in white under a cloud-grey cape, a long white beard and a staff of pale wood. The Samguk Yusa names the Master of Clouds (雲師) among the three who come down with Hwanung. His look is the chronicle’s: the clouds of Hanul are his, so he is dressed as one.',
+		look: ['White under cloud-grey', 'A long white beard and a pale staff'],
+		story: 'He carries the others. Hanul is cloud, and he never says so.',
+		...fig({
+			build: 'large',
+			height: 1.7,
+			hair: 'topknot',
+			hairColor: '#ece8e0',
+			beard: 0.24,
+			inner: WHITE,
+			trousers: { color: '#f1f2f0', wide: 0.12 },
+			robe: { color: '#f3f3f0', hem: 0.08, flare: 0.16, collar: 'right', trim: '#c9ced6', trimW: 0.05, sleeve: 0.27 },
+			belt: { kind: 'sash', color: '#b8bec8', tails: 2 },
+			cape: { kind: 'cape', color: '#d6d9e0', hem: 0.6, wrap: 1.1 },
+			shoes: { color: '#e8e8e4', toe: true },
+			extras: staff
 		})
 	},
 
@@ -4238,8 +4328,8 @@ const MYTH = [
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
 	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
-	// Heaven: the Heaven–Earth King and his wife; Hwanung and the bear woman; Haemosu and Gaya's sky god; the grandmother of births; the four furies
-	'chunjiwang', 'chongmyeong', 'hwanung', 'ungnyeo', 'haemosu', 'ibiga', 'samsin', 'pungudosa', 'beongae', 'byeorak', 'hwadeok'
+	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
+	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
 ];
 for (const ex of EXHIBITS) {
 	const at = [NOW, THEN, MYTH].map((list) => list.indexOf(ex.id));
@@ -4342,8 +4432,41 @@ const ATTIRE: HallSpec = {
  * What one of the hall's figures wears, by its id: colours, cut, head piece and what it carries. The
  * games dress their own moving bodies from this, so a character looks the same in the hall and in play.
  */
+/**
+ * Hannim, the Lord of Heaven. Not in the hall: he is shown very little, and only where the
+ * story puts him (at the centre of Hanul on the 3D cosmos). `castKit` still finds him.
+ */
+const HANNIM: ExhibitSpec = {
+	id: 'hwanin',
+	unique: true,
+	nation: 'myth',
+	category: 'gods',
+	mount: 'mannequin',
+	en: 'Hannim, the Lord of Heaven',
+	ko: '한님',
+	status: 'fictional',
+	date: 'Before all',
+	size: 'Figure 1.80 m',
+	where: 'The chronicle’s board; Samguk Yusa 1 (Hwanin, the Lord of Heaven, Hwanung’s father); the Korean name of God, 하나님',
+	note: 'The plainest figure in the hall: an old man in undyed white hemp, grey hair drawn back and a white beard, no crown, no colour and nothing carried. The Samguk Yusa calls Hwanung’s father Hwanin, the Lord of Heaven; the chronicle calls him Hannim, the name Korean Christians would give to God. Every other god in the hall is told by what he wears. He is told by having nothing to wear but white.',
+	look: ['Undyed white hemp, nothing else', 'No crown: the only king in the hall without one'],
+	story: 'His son asks to go down and better the lives of men. He says no, and then yes.',
+	board: '/ch_hwanin.png',
+	...fig({
+		height: 1.8,
+		hair: 'topknot',
+		hairColor: '#8c8a86',
+		beard: 0.11,
+		inner: WHITE,
+		trousers: { color: '#efeadf', wide: 0.11 },
+		robe: { color: '#f2eee4', hem: 0.06, flare: 0.14, collar: 'right', trim: '#e6e0d2', trimW: 0.05, sleeve: 0.27 },
+		belt: { kind: 'sash', color: '#e6e0d2', tails: 2 },
+		shoes: { color: '#f2eee4', toe: true }
+	})
+};
+
 export function castKit(id: string): { kit: Kit; spec: ExhibitSpec } | null {
-	const spec = EXHIBITS.find((e) => e.id === id);
+	const spec = id === HANNIM.id ? HANNIM : EXHIBITS.find((e) => e.id === id);
 	const kit = spec ? KITS.get(spec.make) : undefined;
 	return spec && kit ? { kit, spec } : null;
 }
