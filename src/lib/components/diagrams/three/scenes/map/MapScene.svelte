@@ -226,7 +226,7 @@
 		const to = placed(dead.x - (tx - living.x), dead.y + (ty - living.y), 0);
 		const via: Vec3 = [hanul.at[0], hanul.base - hanul.radius * 0.06, hanul.at[1]];
 		const arcs = godsOn ? [{ from, to, via, width: godH * 0.2 }] : [];
-		return { sun: [sx, up, sz] as Vec3, moon: [mx, up, mz] as Vec3, radius, palaces, arcs };
+		return { sun: [sx, godsOn ? up - godH * 1.5 : up, sz] as Vec3, moon: [mx, up, mz] as Vec3, radius, palaces, arcs };
 	});
 
 	/**
@@ -274,10 +274,12 @@
 		const flyAt = lift + hanul.radius * 0.5;
 
 		/* 이승's sky, and its mirror over 저승 */
+		/* Haemosu is the sun: he rides it, and with the gods shown it hangs among the star's attendants */
+		put('haemosu', [sky.sun[0], sky.sun[1] + sky.radius * 0.9, sky.sun[2]], { fly: true });
 		const ibiga: [number, number] = [living.x + living.r * 0.08, living.y + living.r * 0.12];
-		put('haewonmek', air(...mirror(...ibiga), flyAt), { fly: true });
+		put('haewonmek', air(...mirror(...ibiga), lift + height * 0.9), { fly: true });
 		const sunXY: [number, number] = [living.x + living.r * 0.56, living.y - living.r * 0.4];
-		put('kangrim', air(...mirror(...sunXY), sky.sun[1]), { fly: true });
+		put('kangrim', air(...mirror(...sunXY), lift + height * 0.9), { fly: true });
 
 		/* the ways between the realms, at the lens's height */
 		const [lx, cy] = lensPoint(living, dead);
@@ -314,17 +316,17 @@
 		/*
 		 * Each star's three attendants float about his palace in the air: the highest first, then the one
 		 * in a vehicle (Haemosu's sun-chariot, Bari's Soul Dragon Boat), then the lowest, nearest the people.
-		 * Over 이승: Ibiga, Haemosu, Samsin. Over 저승: Yumla, Bari, Gusamsin. They all bob.
+		 * Over 이승: Ibiga, Haemosu (who is the sun, hung among them), Samsin. Over 저승: Yumla, Bari, Gusamsin. They all hang below the star and bob.
 		 */
-		const attend = (palace: string, [high, mid, low]: string[]) => {
+		const attend = (palace: string, [high, mid, low]: (string | null)[]) => {
 			const p = sky.palaces.find((q) => q.key === palace);
 			if (!p) return;
 			const [px, py, pz] = [p.at[0], p.at[1], p.at[2] + p.size * 0.3];
-			put(high, [px - height * 2.2, py + height * 2.7, pz - height * 0.4], { fly: true, scale: RULER * 0.8 });
-			put(mid, [px + height * 2.2, py + height * 1.8, pz + height * 0.2], { fly: true });
-			put(low, [px - height * 0.2, py + height * 0.9, pz + height * 1.9], { fly: true });
+			put(high!, [px - height * 2.2, py - height * 0.8, pz - height * 0.4], { fly: true, scale: RULER * 0.8 });
+			if (mid) put(mid, [px + height * 2.2, py - height * 1.5, pz + height * 0.2], { fly: true });
+			put(low!, [px - height * 0.2, py - height * 2.6, pz + height * 1.9], { fly: true });
 		};
-		attend('sobyul', ['ibiga', 'haemosu', 'samsin']);
+		attend('sobyul', ['ibiga', null, 'samsin']);
 		attend('daebyul', ['yumla', 'bari', 'gusamsin']);
 
 		/* everyone else in rows */
