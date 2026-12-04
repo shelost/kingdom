@@ -1,4 +1,4 @@
-import { IDLE, LASH_REACH, cloneSim, ghostAhead, stepSim, type Input, type Sim } from './sim';
+import { IDLE, LASH_REACH, cloneSim, foeInRange, ghostAhead, stepSim, type Input, type Sim } from './sim';
 
 /**
  * A hand that plays a level by looking ahead. At each choice it copies the whole `Sim`, tries a few
@@ -25,14 +25,15 @@ type Option = { name: string; make: () => Ctl };
 const LIMIT = 460;
 
 export function makePilot(): Pilot {
-	const out: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
-	const press = (x: number, jump = false, held = false, cord = false, give = false): Input => {
+	const out: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false, strike: false };
+	const press = (x: number, jump = false, held = false, cord = false, give = false, strike = false): Input => {
 		out.x = x;
 		out.jump = jump;
 		out.jumpHeld = held;
 		out.down = false;
 		out.cord = cord;
 		out.give = give;
+		out.strike = strike;
 		return out;
 	};
 	const way = (s: Sim) => s.level.file.heading;
@@ -44,6 +45,17 @@ export function makePilot(): Pilot {
 	const wait = (n: number): Option => ({ name: `wait ${n}`, make: () => (_s, k) => (k < n ? press(0) : null) });
 	const back = (n: number): Option => ({ name: `back ${n}`, make: () => (s, k) => (k < n ? press(-way(s)) : null) });
 	const lash = (n: number, walk: boolean): Option => ({ name: `lash${walk ? '' : ' standing'}`, make: () => (s, k) => (k === 0 ? press(walk ? way(s) : 0, false, false, true) : k < n ? press(walk ? way(s) : 0) : null) });
+	const shoot = (n: number, walk: boolean): Option => ({ name: `shoot${walk ? '' : ' standing'}`, make: () => (s, k) => (k === 0 ? press(walk ? way(s) : 0, false, false, false, false, true) : k < n ? press(walk ? way(s) : 0) : null) });
+	/** A seat of meditation: walk onto it, then let go and be still until the lotus is up. */
+	const sit: Option = { name: 'sit', make: () => (s, k) => (k < 200 && !s.seats.every((c) => c.lit) ? press(0) : null) };
+	const toSeat = (x: number): Option => ({
+		name: 'to the seat',
+		make: () => (s, k) => {
+			const d = x - s.body.x;
+			if (Math.abs(d) < 0.3 || k > 500) return null;
+			return press(Math.sign(d) * (Math.abs(d) < 1.5 ? 0.35 : 1));
+		}
+	});
 	const give: Option = { name: 'give', make: () => (_s, k) => (k === 0 ? press(0, false, false, false, true) : k < 175 ? press(0) : null) };
 	const jump = (runup: number, hold: number): Option => ({
 		name: `jump after ${runup}, held ${hold}`,
@@ -166,8 +178,15 @@ export function makePilot(): Pilot {
 		if (!b.grounded) return wait(3);
 		if (owes(s)) return give;
 		if (passed(s)) return back(24);
+		// a seat not yet sat out, close ahead on this ground: sit it out before anything
+		const seat = s.level.seats.findIndex((st, i) => !s.seats[i].lit && Math.abs(st.y - b.y) < 1 && (st.x - b.x) * way(s) > -0.8 && (st.x - b.x) * way(s) < 10);
+		if (seat >= 0) {
+			const st = s.level.seats[seat];
+			return Math.abs(st.x - b.x) < 0.45 && Math.abs(b.vx) < 0.5 ? sit : toSeat(st.x);
+		}
 		const pick = { o: null as Option | null, gain: -Infinity };
 		if (ghostAhead(s)) best(s, [lash(24, true), lash(30, false)], -1, pick);
+		if (foeInRange(s)) best(s, [shoot(20, false), shoot(40, true)], -1, pick);
 		best(s, RUNS, 0.3, pick);
 		if (pick.gain >= 3) return pick.o!;
 		best(s, JUMPS, 0.3, pick);

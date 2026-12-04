@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { drawLevel, parseLevel } from './level';
-import { HEARTS, makeSim, stepSim } from './sim';
+import { CAKES, makeSim, stepSim, type Grade } from './sim';
 import { makePilot } from './pilot';
 import { LEVELS, ROAD_ORDER } from './levels';
 import { KANGRIM_ROAD } from '$lib/kangrimRoad';
@@ -22,10 +22,12 @@ describe('the road west', () => {
 		}
 	});
 
+	// on the hard road, so the easy one is easier still
+	const grade: Grade = 'hard';
 	for (const id of ROAD_ORDER.filter((i) => LEVELS[i].mode !== 'dive')) {
-		it(`${id}: a hand that looks ahead reaches the gate with every heart`, () => {
+		it(`${id}: a hand that looks ahead reaches the gate with every heart, on the hard road`, () => {
 			const level = parseLevel(LEVELS[id]);
-			const s = makeSim(level);
+			const s = makeSim(level, grade);
 			const pilot = makePilot();
 			const log: string[] = [];
 			let last = '';
@@ -45,8 +47,8 @@ describe('the road west', () => {
 				.join('\n');
 			const where = `stopped at x=${s.body.x.toFixed(1)} y=${s.body.y.toFixed(1)} after ${s.t.toFixed(1)}s, phase ${s.phase}, hearts ${s.hearts}\n${log.slice(-10).join('\n')}\n${map}`;
 			expect(s.phase, where).toBe('won');
-			expect(s.hearts, where).toBe(HEARTS);
-			if (!s.boss) expect(s.cakes).toBe(0);
+			expect(s.hearts, where).toBe(s.maxHearts);
+			if (!s.boss) expect(s.cakes).toBe(CAKES - level.guardians.length);
 		});
 	}
 

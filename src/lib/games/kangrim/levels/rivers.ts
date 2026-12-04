@@ -43,8 +43,8 @@ const rivers: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('O', 'v'),
-		text: L('붉', '은')
+		title: L('Over the three rivers', '세 강을 건너다'),
+		text: L('He has crossed the white, the black and the red. The road splits in three.', '흰 강, 검은 강, 붉은 강을 건넜다. 길이 세 갈래로 갈린다.')
 	},
 	sections: [
 		{

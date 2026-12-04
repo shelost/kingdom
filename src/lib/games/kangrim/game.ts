@@ -3,7 +3,7 @@ import { L, type GameContext, type GameHandle, type HudOption, type Text } from 
 import { makeFx } from '../world/fx';
 import { parseLevel, type LevelFile } from './level';
 import { STEP, floorBelow } from './physics';
-import { HEARTS, advance, makeSim, progress, sectionNow, stepSim, travelTo, type Input, type SimEvent } from './sim';
+import { advance, foeInRange, makeSim, progress, sectionNow, stepSim, travelTo, type Grade, type Input, type SimEvent } from './sim';
 import { makeSideCamera } from '../world/sideon';
 import { buildScenery } from './scene';
 import { buildThings } from './things';
@@ -51,10 +51,12 @@ export function start(ctx: GameContext): GameHandle {
 	let file: LevelFile = LEVELS[ctx.params.level] ?? LEVELS[saved] ?? LEVELS.samhan;
 	let level = parseLevel(file);
 	let heading = file.heading;
-	let sim = makeSim(level);
+	// easy or hard, kept from one visit to the next; `?grade=hard` for a look
+	let grade: Grade = ctx.params.grade === 'hard' || ctx.params.grade === 'easy' ? ctx.params.grade : ctx.save.get<Grade>('grade', 'easy');
+	let sim = makeSim(level, grade);
 	let scenery = buildScenery(ctx, level);
 	let things = buildThings(ctx, level, sim, fx, scenery.waterY);
-	const camFor = () => makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: 0.2, near: 0.72, far: 4.6, bounds: { x0: -PAST, x1: level.w + PAST, y0: -5, y1: level.h + 8 } });
+	const camFor = () => makeSideCamera(camera, () => ctx.view().aspect, { fov: 36, span, lead: 0.15, eye: file.eye ?? 0.2, near: 0.72, far: 4.6, bounds: { x0: -PAST, x1: level.w + PAST, y0: -5, y1: level.h + 8 } });
 	let cam = camFor();
 	const reach = () => {
 		const i = ROAD_ORDER.indexOf(file.stop);
@@ -82,7 +84,7 @@ export function start(ctx: GameContext): GameHandle {
 		file = LEVELS[id] ?? LEVELS.samhan;
 		level = parseLevel(file);
 		heading = file.heading;
-		sim = makeSim(level);
+		sim = makeSim(level, grade);
 		scenery = buildScenery(ctx, level);
 		things = buildThings(ctx, level, sim, fx, scenery.waterY);
 		cam = camFor();
@@ -91,8 +93,24 @@ export function start(ctx: GameContext): GameHandle {
 		shown = '';
 		prompted = '';
 		strode = 0;
+		for (const k of Object.keys(told) as (keyof typeof told)[]) told[k] = false;
 		setup();
 		hud.banner(file.name, 2400);
+		armed();
+	};
+	/** A land that puts a weapon in his hand says so, and says what it is. */
+	const armed = () => {
+		const w = file.weapon;
+		if (!w) return;
+		const t = thumbs();
+		const key = t ? ctx.t('Cord', '줄') : 'K';
+		const say: Record<string, Text> = {
+			dagger: L(`A slender bronze dagger of the Hans, the blade the peninsula made its own. ${key} to strike.`, `한의 세형동검, 반도가 제 것으로 만든 칼날. ${key}로 찌른다.`),
+			crossbow: L(`A bronze-triggered crossbow of the Warring States: slow to draw, far to shoot. ${key} to loose a bolt.`, `전국시대의 청동 방아쇠 쇠뇌: 느리게 당기고, 멀리 쏜다. ${key}로 쏜다.`),
+			bow: L(`A horn-backed bow of the steppe, shot from the saddle. ${key} to loose an arrow at a rider.`, `초원의 뿔활, 말 위에서 쏜다. ${key}로 달려오는 기수를 쏜다.`),
+			sling: L(`A Greek sling with cast lead bullets, the slingers' weapon. ${key} to sling a shot in an arc.`, `납 탄환을 쓰는 그리스의 투석끈. ${key}로 포물선을 그려 던진다.`)
+		};
+		hud.toast(say[w], 5200);
 	};
 	/* ------------------------------------------------------------ the Infinite Pond: a crossing, nothing to do */
 
@@ -202,7 +220,7 @@ export function start(ctx: GameContext): GameHandle {
 	const thumbs = () => coarse || ctx.view().touch;
 	const pilot = ctx.params.pilot ? makePilot() : null;
 
-	const pad: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
+	const pad: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false, strike: false };
 	const v = new THREE.Vector3();
 	const dir = new THREE.Vector3();
 	const look = new THREE.Vector3();
@@ -245,7 +263,7 @@ export function start(ctx: GameContext): GameHandle {
 	let over = false;
 	let strode = 0;
 	let clock = 0;
-	const told = { boss: false, jump: false, ghost: false, raft: false, hook: false, stones: false, cakes: false };
+	const told = { boss: false, jump: false, ghost: false, raft: false, hook: false, stones: false, cakes: false, rider: false, soldier: false, hurdle: false, air: false, vent: false, crumble: false, seat: false };
 
 	/* ------------------------------------------------------------ the road, and going back along it */
 
@@ -257,7 +275,14 @@ export function start(ctx: GameContext): GameHandle {
 		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
 		const options: HudOption[] = [
 			{ id: 'stay', label: L('Walk on', '계속 걷는다'), tint: '#8fa3b5', icon: 'directions_walk' },
-			{ id: 'map', label: L('World map', '지도'), tint: '#d9b36a', icon: 'map' }
+			{ id: 'map', label: L('World map', '지도'), tint: '#d9b36a', icon: 'map' },
+			{
+				id: 'grade',
+				label: grade === 'easy' ? L('Mode: Easy · switch to Hard', '난이도: 쉬움 · 어려움으로') : L('Mode: Hard · switch to Easy', '난이도: 어려움 · 쉬움으로'),
+				note: grade === 'easy' ? L('Five hearts; a cairn heals him whole', '목숨 다섯, 돌무더기에서 다 낫는다') : L('Three hearts; quicker foes, shorter breath', '목숨 셋, 더 빠른 적, 더 짧은 숨'),
+				tint: grade === 'easy' ? '#7fb06a' : '#c9503a',
+				icon: grade === 'easy' ? 'sentiment_satisfied' : 'local_fire_department'
+			}
 		];
 		// every stop can be played from the road, in any order; levels, set pieces and the brief crossings look different
 		let part = 0;
@@ -306,10 +331,11 @@ export function start(ctx: GameContext): GameHandle {
 
 	let shown = '';
 	let prompted = '';
-	const hearts = (n: number) => '♥'.repeat(Math.max(0, n)) + '♡'.repeat(Math.max(0, HEARTS - n));
+	const hearts = (n: number) => '♥'.repeat(Math.max(0, n)) + '♡'.repeat(Math.max(0, sim.maxHearts - n));
 	const refresh = () => {
 		const sec = sectionNow(sim);
-		const sig = `${sim.hearts}|${sim.cakes}|${sim.coins}|${sec}|${sim.boss?.hp ?? ''}`;
+		const breath = file.thin ? Math.round(sim.air * 20) : -1;
+		const sig = `${sim.hearts}|${sim.cakes}|${sim.coins}|${sec}|${sim.boss?.hp ?? ''}|${breath}|${sim.shield > 0}`;
 		if (sig !== shown) {
 			shown = sig;
 			const bs = sim.boss;
@@ -324,7 +350,11 @@ export function start(ctx: GameContext): GameHandle {
 								...(level.guardians.length ? [{ label: L('Rice cakes', '시루떡'), value: '●'.repeat(sim.cakes) + '○'.repeat(Math.max(0, 3 - sim.cakes)) }] : []),
 								{ label: L('Road money', '노잣돈'), value: `${sim.coins} / ${level.coins.length}` }
 							],
-				bars: bs && file.boss ? [{ id: 'boss', label: file.boss.name, value: bs.hp, max: bs.max, color: '#c9503a', side: 'right' }] : []
+				bars: [
+					...(bs && file.boss ? [{ id: 'boss', label: file.boss.name, value: bs.hp, max: bs.max, color: '#c9503a', side: 'right' as const }] : []),
+					...(file.thin ? [{ id: 'air', label: L('Breath', '숨'), value: Math.round(sim.air * 100), max: 100, color: sim.air < 0.45 ? '#e0a040' : '#8fd0f0' }] : []),
+					...(sim.shield > 0 ? [{ id: 'sutra', label: L('The sutra keeps him', '경전이 지킨다'), value: 1, max: 1, color: '#f0c860' }] : [])
+				]
 			});
 		}
 		let key = '';
@@ -332,6 +362,8 @@ export function start(ctx: GameContext): GameHandle {
 			if (sim.body.rope) key = 'leap';
 			else if (sim.nearKeeper >= 0 && sim.cakes > 0) key = 'give';
 			else if (sim.nearHook >= 0) key = 'hook';
+			else if (seated()) key = 'sit';
+			else if (foeInRange(sim)) key = 'shoot';
 		}
 		if (key !== prompted) {
 			prompted = key;
@@ -344,14 +376,25 @@ export function start(ctx: GameContext): GameHandle {
 							? { key: t ? ctx.t('Cord', '줄') : 'J', text: L('Catch the ring', '고리에 줄을 건다') }
 							: key === 'leap'
 								? { key: t ? ctx.t('Jump', '뛰기') : 'Space', text: L('Leap off', '줄을 놓고 뛴다') }
-								: null
+								: key === 'sit'
+									? { key: '…', text: L('Be still, and sit', '가만히 앉는다') }
+									: key === 'shoot'
+										? { key: t ? ctx.t('Cord', '줄') : 'K', text: file.weapon === 'dagger' ? L('Strike', '찌른다') : L('Shoot', '쏜다') }
+										: null
 			});
 		}
 	};
 	if (!coarse) hud.set({ actions: [{ id: 'road', label: L('Road', '길'), key: 'M' }, { id: 'map', label: L('Map', '지도'), key: 'N' }] });
 	setup();
 	hud.banner(file.name, 2400);
+	armed();
 	sound.music('kangrim');
+
+	/** On a seat of meditation not yet sat out. */
+	const seated = () => {
+		const b = sim.body;
+		return level.seats.some((st, i) => !sim.seats[i].lit && Math.abs(b.x - st.x) < 0.9 && Math.abs(b.y - st.y) < 0.4 && b.grounded);
+	};
 
 	/* ------------------------------------------------------------ what the rules say happened */
 
@@ -450,6 +493,47 @@ export function start(ctx: GameContext): GameHandle {
 				fx.sparks(v.set(e.x, e.y, 0.3), 14, RED);
 				fx.jolt(0.4);
 				break;
+			case 'charge':
+				// the whistling arrow of the Xiongnu, loosed as the charge begins
+				sound.play('arrow', 0.9);
+				sound.play('drum', 0.5);
+				break;
+			case 'stomp':
+				sound.play('hit', 0.8);
+				fx.dust(v, 8);
+				break;
+			case 'shoot':
+				sound.play(file.weapon === 'dagger' ? 'swing' : 'arrow', 0.8);
+				break;
+			case 'fell':
+				sound.play('heavy', 0.7);
+				fx.dust(v, 10);
+				break;
+			case 'air':
+				sound.play('good', 0.6);
+				fx.motes(v, 14, '#dff4ff');
+				break;
+			case 'flare':
+				if (near(e, 14)) sound.play('swing', 0.5);
+				fx.sparks(v.set(e.x, e.y + 0.4, 0.2), 8, '#ffb040');
+				break;
+			case 'crumble':
+				if (near(e)) sound.play('stone', 0.6);
+				fx.dust(v, 12, '#c8a878');
+				break;
+			case 'calm':
+				sound.play('bell', 0.5);
+				break;
+			case 'lotus':
+				sound.play('gong', 0.6);
+				fx.petals(v.set(e.x, e.y + 1.2, 0.3), 30, '#f6b8cc');
+				hud.toast(L('Still at last, he sees the way: lotus leaves rise on the water ahead.', '마침내 고요해지자 길이 보인다. 앞의 물 위로 연잎이 떠오른다.'), 3800);
+				break;
+			case 'sutra':
+				sound.play('bell', 0.9);
+				fx.motes(v, 22, '#f0c860');
+				hud.toast(L('A palm-leaf sutra. While its words hold, no ghost can touch him: those that try are bound.', '패엽경. 그 말씀이 붙드는 동안 어떤 귀신도 그를 건드리지 못한다. 덤비는 것은 묶인다.'), 4200);
+				break;
 			case 'win':
 				sound.play('gong', 0.7);
 				fx.petals(v.set(e.x, e.y + 1.4, 0.4), 26);
@@ -484,7 +568,35 @@ export function start(ctx: GameContext): GameHandle {
 		}
 		if (!told.stones && sim.droppers.some((d) => ahead(d.x, 12) && Math.abs(d.y - b.y) < 14)) {
 			told.stones = true;
-			hud.toast(L('Stones come down on the pass. Watch for their shadows.', '고개에는 돌이 떨어진다. 그림자를 보라.'), 4200);
+			hud.toast(file.id === 'bukjeok' ? L('Arrows rain on the road. Watch for their shadows.', '길에 화살이 쏟아진다. 그림자를 보라.') : L('Stones come down on the pass. Watch for their shadows.', '고개에는 돌이 떨어진다. 그림자를 보라.'), 4200);
+		}
+		if (!told.rider && sim.foes.some((f) => f.spot.kind === 'rider' && f.state === 'go')) {
+			told.rider = true;
+			hud.toast(file.weapon ? L('A rider of the chanyu charges. Jump him, or shoot him from the saddle.', '선우의 기병이 달려온다. 뛰어넘거나, 말 위에서 쏘아라.') : L('A rider charges. Jump him.', '기병이 달려온다. 뛰어넘어라.'), 4200);
+		}
+		if (!told.soldier && sim.foes.some((f) => f.spot.kind === 'soldier' && ahead(f.x, 11))) {
+			told.soldier = true;
+			hud.toast(L('A soldier on his beat. Jump on him to knock him down, or strike first.', '순찰하는 병사다. 위에서 밟아 쓰러뜨리거나, 먼저 쳐라.'), 4200);
+		}
+		if (!told.hurdle && level.hurdles.some((h) => ahead(h.x, 12))) {
+			told.hurdle = true;
+			hud.toast(L('Something lies across the road. Jump it.', '길을 가로막은 것이 있다. 뛰어넘어라.'), 3400);
+		}
+		if (!told.air && file.thin) {
+			told.air = true;
+			hud.toast(L('The air is thin up here. His breath runs down and his legs go slow; take the skins of air on the road.', '이 높이에선 숨이 가쁘다. 숨이 다하면 다리가 느려진다. 길에 놓인 공기 주머니를 챙겨라.'), 5200);
+		}
+		if (!told.vent && level.vents.some((v) => ahead(v.x, 12))) {
+			told.vent = true;
+			hud.toast(L('The ground burns: fire breathes from the rock by turns. Wait for it to sink.', '땅이 탄다. 바위 틈에서 불길이 번갈아 솟는다. 가라앉을 때를 기다려라.'), 4200);
+		}
+		if (!told.crumble && level.crumbles.some(([cx]) => ahead(cx, 10))) {
+			told.crumble = true;
+			hud.toast(L('Old mud brick: it gives way under him. Keep moving.', '오래된 흙벽돌, 밟으면 무너진다. 멈추지 마라.'), 3600);
+		}
+		if (!told.seat && level.seats.some((st) => ahead(st.x, 10))) {
+			told.seat = true;
+			hud.toast(L('A seat under the bodhi tree. Stand on it and be still: let go of the stick.', '보리수 아래의 자리. 올라서서 가만히 있어라. 손을 놓아라.'), 4800);
 		}
 	};
 
@@ -544,6 +656,7 @@ export function start(ctx: GameContext): GameHandle {
 					pad.jumpHeld = input.key('Space') || input.key('KeyW') || input.key('ArrowUp') || (input.held('a') && !input.key('KeyJ'));
 					pad.cord = input.pressed('b') || j;
 					pad.give = input.pressed('c');
+					pad.strike = input.keyPressed('KeyK') || input.keyPressed('KeyF');
 					advance(sim, pad, dt);
 				}
 				if (sim.phase === 'play') clock += dt;
@@ -617,6 +730,16 @@ export function start(ctx: GameContext): GameHandle {
 				else openMap();
 				return;
 			}
+			if (id === 'road' && arg === 'grade') {
+				// the other grade, from the start of this land
+				grade = grade === 'easy' ? 'hard' : 'easy';
+				ctx.save.set('grade', grade);
+				closeRoad();
+				sound.play('select');
+				load(file.id);
+				hud.toast(grade === 'easy' ? L('Easy: five hearts, and a cairn heals him whole.', '쉬움: 목숨 다섯, 돌무더기에서 다 낫는다.') : L('Hard: three hearts, quicker foes, shorter breath.', '어려움: 목숨 셋, 더 빠른 적, 더 짧은 숨.'), 3600);
+				return;
+			}
 			if (id !== 'road') return;
 			if (arg === undefined) {
 				if (menu) closeRoad();
@@ -624,6 +747,10 @@ export function start(ctx: GameContext): GameHandle {
 				return;
 			}
 			if (typeof arg === 'string') {
+				if (arg === 'stay') {
+					closeRoad();
+					return;
+				}
 				if (arg === 'map') {
 					closeRoad();
 					openMap();
@@ -641,6 +768,11 @@ export function start(ctx: GameContext): GameHandle {
 			return {
 				level: file.id,
 				mode: file.mode ?? 'level',
+				grade,
+				air: +sim.air.toFixed(2),
+				shield: +sim.shield.toFixed(2),
+				foes: sim.foes.map((f) => `${f.spot.kind}:${f.state}:${f.x.toFixed(1)}`),
+				seats: sim.seats.map((c) => c.lit),
 				boss: sim.boss ? [sim.boss.state, sim.boss.hp] : null,
 				furthest: ROAD_ORDER[furthest],
 				phase: sim.phase,

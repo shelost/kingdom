@@ -44,8 +44,8 @@ const gate: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('A', 't'),
-		text: L('연', '추')
+		title: L('At the Yunchu Gate', '연추문 앞에서'),
+		text: L('He stands at Yumla\'s gate with the red cord in his hand. The judge of the dead will come back with him.', '그는 붉은 줄을 쥐고 염라의 문 앞에 선다. 저승의 판관이 그와 함께 돌아갈 것이다.')
 	},
 	sections: [
 		{

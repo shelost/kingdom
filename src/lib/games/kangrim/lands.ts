@@ -5,32 +5,34 @@ import type { LightLook } from '../world/kit';
  * (its ground, what grows and stands on it); a level names a `world` (its light, its distance, its
  * water, its money, what floats and what falls). No rules here: `sim.ts` never reads this file.
  *
- * Dated to about 300 BC on the living road. What is record and what is ours:
- * - The Three Hans: by 300 BC the south of the peninsula is the late Mumun and early iron age
- *   (the "Jin state" of the Chinese records); the name Samhan is the chronicle's, two centuries early.
- *   Pit houses under low thatch, bird poles (sotdae), rice paddies, palisaded villages: record.
- * - Huaxia: the Warring States. Yan holds Liaodong and builds its long wall of rammed earth in the
- *   290s BC; Yan pays in knife money (mingdao), found as far as the Korean north. Record.
- * - Bukjeok: the Donghu and the early Xiongnu; King Wuling of Zhao takes up their trousers and
- *   mounted archery in 307 BC. Felt tents, horses, burial mounds, old deer stones: record.
+ * Dated to 250 to 200 BC on the living road, the half-century of Qin's unification, the rise of the
+ * Xiongnu under Modu, and Ashoka. What is record and what is ours:
+ * - The Three Hans: the south of the peninsula in the early iron age (the "Jin state" of the Chinese
+ *   records); the name Samhan is the chronicle's, a little early. Pit houses under low thatch, bird
+ *   poles (sotdae), rice paddies, palisaded villages, the slender bronze dagger: record.
+ * - Huaxia: the end of the Warring States. Yan holds Liaodong behind its long wall of rammed earth
+ *   (290s BC) and pays in knife money (mingdao); Qin, in black, takes Yan in 226 to 222 BC. Record.
+ * - Bukjeok: the Xiongnu under Modu, chanyu from 209 BC, who breaks the Donghu: the whistling arrow,
+ *   felt tents and wagons, horses, burial mounds, old deer stones (Shiji; archaeology). Record.
  * - Land of Air (Tobeon): the plateau before any Tibetan empire and before Buddhism; Qiang herders,
- *   yaks, stone towers, standing stones. No prayer flags: they are a thousand years later.
- * - Land of Earth (Cheonchuk): Magadha under Chandragupta Maurya; Megasthenes saw Pataliputra's
- *   timber wall about 300 BC. Punch-marked silver, banyans and palmyra palms, Buddhist and Jain
- *   wanderers, war elephants: record. Ashoka's pillars are a generation later, so there are none.
- * - Land of Fire (Pasa): Persia under Seleucus I, thirty years after Alexander burned Persepolis.
- *   Fire altars of the magi, qanats, mud brick, date palms, silver coin: record.
- * - Land of Water (Bulim): the old Chinese name for the far west; here the Aegean shore of Macedon,
- *   where Cassander rules from Pella and Demetrius Poliorcetes holds the Greek cities; Olympus stands over
- *   it. Doric and Ionic temples, the phalanx with its long sarissa, the royal tumulus of Vergina, triremes,
- *   olives and cypress: record.
+ *   yaks, standing stones; stone towers (told of from the Han on). No prayer flags: they are a thousand
+ *   years later. The thin air and the skins of air are ours.
+ * - Land of Earth (Cheonchuk): Magadha under Ashoka, after Kalinga. His polished pillars with lion and
+ *   wheel, brick stupas, the stone seat at Bodh Gaya, Pataliputra's timber wall, punch-marked silver,
+ *   banyans and palms, war elephants: record.
+ * - Land of Fire (Pasa): Persis under the Seleucids, eighty years after Alexander burned Persepolis.
+ *   The terrace and its bull capitals, the tomb of Cyrus, the cliff tombs of Naqsh-e Rustam, fire altars,
+ *   qanats, mud brick, date palms, silver coin: record.
+ * - Land of Water (Bulim): the old Chinese name for the far west; here the Aegean shore of Macedon
+ *   under Philip V, Olympus over it. Doric temples, the phalanx with its long sarissa, the royal tumulus
+ *   of Vergina, triremes, olives and cypress, Illyrian raiders, lead sling bullets: record.
  * - From the Twelve Passes on, the road is the song's and the shamans' (Chasa bonpuri, Bari
  *   gongju, Igong bonpuri), drawn as the realm colours ask: the Dead on black, the Flower Field bright.
  */
 
 export type TreeKind = 'pine' | 'broad' | 'poplar' | 'palm' | 'banyan' | 'olive' | 'dead' | 'blossom' | 'none';
-export type HomeKind = 'pit' | 'hall' | 'tent' | 'tower' | 'hut' | 'mudbrick' | 'temple' | 'shrine' | 'none';
-export type PostKind = 'sotdae' | 'beacon' | 'deer' | 'stone' | 'altar' | 'column' | 'flower' | 'lamp';
+export type HomeKind = 'pit' | 'hall' | 'tent' | 'tower' | 'hut' | 'mudbrick' | 'temple' | 'shrine' | 'stupa' | 'tomb' | 'none';
+export type PostKind = 'sotdae' | 'beacon' | 'deer' | 'stone' | 'altar' | 'column' | 'flower' | 'lamp' | 'pillar' | 'bull' | 'banner';
 export type FenceKind = 'wattle' | 'earth' | 'palisade' | 'stone' | 'none';
 
 export type Look = {
@@ -59,7 +61,7 @@ export type Look = {
 
 export type SheetKind = 'hills' | 'peaks' | 'dunes' | 'mesa' | 'flat' | 'sea' | 'void' | 'clouds';
 /** What stands on a sheet's ridge, in silhouette: the buildings and herds of a people, so the distance says where he is. */
-export type Motif = 'yan' | 'maurya' | 'persia' | 'macedon' | 'steppe';
+export type Motif = 'yan' | 'maurya' | 'persia' | 'macedon' | 'steppe' | 'qiang';
 export type SheetSpec = { kind: SheetKind; tops: string[]; feet: string[]; dots?: string; snow?: boolean; mist?: string; seed: number; marks?: Motif };
 
 export type World = {
@@ -78,6 +80,8 @@ export type World = {
 	/** What falls, and its colour. */
 	stone: string;
 	ember?: boolean;
+	/** What comes down from the droppers: stones, or (on the steppe) a volley of arrows. */
+	fall?: 'arrow';
 	/** Where the ring hangs from: a leaning pine, a beam, a mast, a branch, or nothing (it floats). */
 	hook: 'pine' | 'beam' | 'mast' | 'bough' | 'none';
 	/** The cut face of water under each section's look, if the rivers there differ. */
@@ -97,9 +101,9 @@ export const LOOKS: Record<string, Look> = {
 	shore: L({ top: ['#d9c89c', '#efe2bb', '#b29d70'], side: ['#b49c6f', '#cfb98c', '#8a7550'], base: 0.4, roll: 0.5, hold: 0.3, tones: ['#dccb9f', '#cdbf8f', '#a9b07a'], tree: 'pine', trees: 0.1, trunk: '#8a5640', leaf: '#3f7448', rocks: 0.04, home: 'none', homes: 0, post: 'sotdae', fence: 'palisade' }),
 
 	/* Huaxia: Yan's Liaodong, its long wall, the millet country, its capital */
-	loess: L({ top: ['#c9a66b', '#e0c48c', '#9c7b47'], side: ['#b8915a', '#d2ad74', '#8a6a3c'], base: 9, roll: 3, hold: 0.3, tones: ['#c8a868', '#b99a5c', '#8f9a5a'], tree: 'poplar', trees: 0.1, trunk: '#9a8a70', leaf: '#6f8f4a', rocks: 0.02, home: 'hall', homes: 3, post: 'beacon', fence: 'earth' }),
+	loess: L({ top: ['#c9a66b', '#e0c48c', '#9c7b47'], side: ['#b8915a', '#d2ad74', '#8a6a3c'], base: 9, roll: 3, hold: 0.3, tones: ['#c8a868', '#b99a5c', '#8f9a5a'], tree: 'poplar', trees: 0.1, trunk: '#9a8a70', leaf: '#6f8f4a', rocks: 0.02, home: 'hall', homes: 3, post: 'banner', fence: 'earth' }),
 	millet: L({ top: ['#a9a35a', '#cfc47a', '#7d7a3e'], side: ['#b08c56', '#c9a56e', '#7f6038'], base: 5, roll: 1.4, hold: 0.5, tones: ['#c9b860', '#a9a85a', '#d8c77a'], tree: 'broad', trees: 0.05, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0, home: 'hall', homes: 4, post: 'beacon', fence: 'earth' }),
-	rampart: L({ top: ['#b89a68', '#cdb385', '#8f744a'], side: ['#a8885a', '#c09f70', '#7a603c'], base: 14, roll: 4, hold: 0.1, tones: ['#a89a6a', '#8f8a5a', '#6f7a4a'], tree: 'poplar', trees: 0.06, trunk: '#9a8a70', leaf: '#6f8f4a', rocks: 0.08, home: 'none', homes: 0, post: 'beacon', fence: 'earth' }),
+	rampart: L({ top: ['#b89a68', '#cdb385', '#8f744a'], side: ['#a8885a', '#c09f70', '#7a603c'], base: 14, roll: 4, hold: 0.1, tones: ['#a89a6a', '#8f8a5a', '#6f7a4a'], tree: 'poplar', trees: 0.06, trunk: '#9a8a70', leaf: '#6f8f4a', rocks: 0.08, home: 'none', homes: 0, post: 'banner', fence: 'earth' }),
 	city: L({ top: ['#a59a88', '#c2b8a6', '#7c7262'], side: ['#b8915a', '#d2ad74', '#8a6a3c'], base: 4, roll: 0.8, hold: 0.6, tones: ['#b9a47a', '#a89070', '#8f9a5a'], tree: 'broad', trees: 0.04, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0, home: 'hall', homes: 9, post: 'beacon', fence: 'earth' }),
 
 	/* Bukjeok: the grass sea of the Donghu and Xiongnu */
@@ -108,19 +112,19 @@ export const LOOKS: Record<string, Look> = {
 	gobi: L({ top: ['#b9a888', '#d4c6a6', '#8a7a62'], side: ['#9c8a6c', '#b8a688', '#6a5c46'], rock: true, base: 6, roll: 4, hold: 0.2, tones: ['#c2b090', '#a8987a', '#9a9a7a'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.12, rock3: '#8f7f66', home: 'tent', homes: 1, post: 'deer', fence: 'none' }),
 
 	/* The Land of Air: the high plateau */
-	plateau: L({ top: ['#b6a46e', '#d0c08a', '#8a7a4c'], side: ['#8f8574', '#aba18e', '#5f574a'], rock: true, base: 25, roll: 5, hold: 0.45, tones: ['#b9a874', '#9c9a6c', '#d8cfae'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.1, home: 'tower', homes: 2, post: 'stone', fence: 'stone' }),
-	snow: L({ top: ['#eef2f4', '#ffffff', '#c6d0d8'], side: ['#8d93a0', '#aab0bc', '#5f6470'], rock: true, base: 46, roll: 8, hold: 0.2, tones: ['#f2f5f7', '#d8dee4', '#aab4bf'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.08, rock3: '#6f7480', home: 'none', homes: 0, post: 'stone', fence: 'none' }),
-	scree: L({ top: ['#a09a90', '#bcb6aa', '#77726a'], side: ['#8a857c', '#a6a196', '#5c5852'], rock: true, base: 30, roll: 6, hold: 0.3, tones: ['#a8a294', '#8e8a7e', '#c4beb0'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.35, home: 'tower', homes: 1, post: 'stone', fence: 'none' }),
+	plateau: L({ top: ['#b6a46e', '#d0c08a', '#8a7a4c'], side: ['#8f8574', '#aba18e', '#5f574a'], rock: true, base: -45, roll: 5, hold: 0.04, tones: ['#b9a874', '#9c9a6c', '#d8cfae'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0, home: 'tower', homes: 0, post: 'stone', fence: 'stone' }),
+	snow: L({ top: ['#eef2f4', '#ffffff', '#c6d0d8'], side: ['#8d93a0', '#aab0bc', '#5f6470'], rock: true, base: -45, roll: 8, hold: 0.04, tones: ['#f2f5f7', '#d8dee4', '#aab4bf'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0, rock3: '#6f7480', home: 'none', homes: 0, post: 'stone', fence: 'none' }),
+	scree: L({ top: ['#a09a90', '#bcb6aa', '#77726a'], side: ['#8a857c', '#a6a196', '#5c5852'], rock: true, base: -45, roll: 6, hold: 0.04, tones: ['#a8a294', '#8e8a7e', '#c4beb0'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0, home: 'tower', homes: 0, post: 'stone', fence: 'none' }),
 
 	/* The Land of Earth: the Ganga plain and Pataliputra */
-	plain: L({ top: ['#9aa652', '#bcc06c', '#6f7a38'], side: ['#9a6a48', '#b88462', '#6a4630'], base: 3, roll: 1.2, hold: 0.5, tones: ['#a9b25c', '#c9b86a', '#7f9a48'], tree: 'palm', trees: 0.08, trunk: '#7a6248', leaf: '#4f8a3a', rocks: 0, home: 'hut', homes: 5, post: 'stone', fence: 'palisade' }),
-	ganga: L({ top: ['#a8945e', '#c6b07a', '#7a6a40'], side: ['#8a6448', '#a88062', '#5e4430'], base: 2, roll: 0.8, hold: 0.3, tones: ['#b8a46a', '#9aa058', '#c9b07a'], tree: 'banyan', trees: 0.06, trunk: '#6a5a48', leaf: '#3f7a3a', rocks: 0, home: 'hut', homes: 2, post: 'stone', fence: 'none' }),
-	pataliputra: L({ top: ['#b08a5c', '#c8a274', '#84663e'], side: ['#9a6a48', '#b88462', '#6a4630'], base: 4, roll: 0.6, hold: 0.6, tones: ['#b89a68', '#a0a058', '#c6a870'], tree: 'banyan', trees: 0.04, trunk: '#6a5a48', leaf: '#3f7a3a', rocks: 0, home: 'hut', homes: 10, post: 'stone', fence: 'palisade' }),
+	plain: L({ top: ['#9aa652', '#bcc06c', '#6f7a38'], side: ['#9a6a48', '#b88462', '#6a4630'], base: 3, roll: 1.2, hold: 0.5, tones: ['#a9b25c', '#c9b86a', '#7f9a48'], tree: 'palm', trees: 0.08, trunk: '#7a6248', leaf: '#4f8a3a', rocks: 0, home: 'stupa', homes: 2, post: 'pillar', fence: 'palisade' }),
+	ganga: L({ top: ['#a8945e', '#c6b07a', '#7a6a40'], side: ['#8a6448', '#a88062', '#5e4430'], base: 2, roll: 0.8, hold: 0.3, tones: ['#b8a46a', '#9aa058', '#c9b07a'], tree: 'banyan', trees: 0.06, trunk: '#6a5a48', leaf: '#3f7a3a', rocks: 0, home: 'stupa', homes: 1, post: 'pillar', fence: 'none' }),
+	pataliputra: L({ top: ['#b08a5c', '#c8a274', '#84663e'], side: ['#9a6a48', '#b88462', '#6a4630'], base: 4, roll: 0.6, hold: 0.6, tones: ['#b89a68', '#a0a058', '#c6a870'], tree: 'banyan', trees: 0.04, trunk: '#6a5a48', leaf: '#3f7a3a', rocks: 0, home: 'hut', homes: 10, post: 'pillar', fence: 'palisade' }),
 
 	/* The Land of Fire: desert, salt and the ruins of Persepolis */
 	dunes: L({ top: ['#e2b878', '#f2d09a', '#b88a50'], side: ['#c89a62', '#deb27a', '#9a6e40'], base: 5, roll: 4, hold: 0.2, tones: ['#e8c084', '#d8a868', '#f0d4a0'], tree: 'palm', trees: 0.015, trunk: '#8a6a48', leaf: '#6a8a3a', rocks: 0.01, home: 'none', homes: 0, post: 'altar', fence: 'none' }),
-	oasis: L({ top: ['#c8b078', '#dcc894', '#9a8250'], side: ['#b88e5e', '#cfa878', '#8a643c'], base: 3, roll: 1, hold: 0.5, tones: ['#c8b07a', '#8fa058', '#d8c08a'], tree: 'palm', trees: 0.14, trunk: '#8a6a48', leaf: '#5f8a3a', rocks: 0, home: 'mudbrick', homes: 6, post: 'altar', fence: 'stone' }),
-	ruins: L({ top: ['#b8a68a', '#d0c0a4', '#8a7a62'], side: ['#9c8c74', '#b8a88e', '#6a5e4c'], rock: true, base: 12, roll: 3, hold: 0.2, tones: ['#c0aa86', '#a8946e', '#d4c2a0'], tree: 'none', trees: 0, trunk: '#8a6a48', leaf: '#6a8a3a', rocks: 0.08, rock3: '#a89878', home: 'none', homes: 0, post: 'column', fence: 'stone' }),
+	oasis: L({ top: ['#c8b078', '#dcc894', '#9a8250'], side: ['#b88e5e', '#cfa878', '#8a643c'], base: 3, roll: 1, hold: 0.5, tones: ['#c8b07a', '#8fa058', '#d8c08a'], tree: 'palm', trees: 0.14, trunk: '#8a6a48', leaf: '#5f8a3a', rocks: 0, home: 'mudbrick', homes: 6, post: 'bull', fence: 'stone' }),
+	ruins: L({ top: ['#b8a68a', '#d0c0a4', '#8a7a62'], side: ['#9c8c74', '#b8a88e', '#6a5e4c'], rock: true, base: 12, roll: 3, hold: 0.2, tones: ['#c0aa86', '#a8946e', '#d4c2a0'], tree: 'none', trees: 0, trunk: '#8a6a48', leaf: '#6a8a3a', rocks: 0.08, rock3: '#a89878', home: 'tomb', homes: 1, post: 'bull', fence: 'stone' }),
 
 	/* The Land of Water: the Greek sea of Italy */
 	cliffs: L({ top: ['#a8a66a', '#c4c088', '#7a7a48'], side: ['#d8d2c2', '#ece8dc', '#aaa496'], rock: true, base: 10, roll: 3, hold: 0.2, tones: ['#9aa060', '#b8b07a', '#7a8a50'], tree: 'olive', trees: 0.1, trunk: '#6a5a48', leaf: '#7f9470', rocks: 0.06, rock3: '#d8d2c2', home: 'none', homes: 0, post: 'column', fence: 'stone' }),
@@ -186,6 +190,7 @@ export const WORLDS: Record<string, World> = {
 		metal: '#c99a4a',
 		raft: 'logs',
 		stone: '#8a7a62',
+		fall: 'arrow',
 		hook: 'beam'
 	},
 	tobun: {
@@ -194,7 +199,7 @@ export const WORLDS: Record<string, World> = {
 		fog: [140, 900],
 		sheets: [
 			{ kind: 'clouds', tops: ['#ffffff', '#eef2f8', '#dde6f2'], feet: ['#c8d4e6', '#b4c4dc'], seed: 31 },
-			{ kind: 'peaks', tops: ['#a8aab8', '#9498aa', '#80869c', '#6c7490'], feet: ['#d0d2dc', '#c0c4d0', '#b0b6c4', '#a0a8b8'], snow: true, seed: 32 },
+			{ kind: 'peaks', tops: ['#a8aab8', '#9498aa', '#80869c', '#6c7490'], feet: ['#d0d2dc', '#c0c4d0', '#b0b6c4', '#a0a8b8'], snow: true, seed: 32, marks: 'qiang' },
 			{ kind: 'peaks', tops: ['#c4c8d8', '#b4bacc'], feet: ['#e6e8f0', '#dcdfe8'], snow: true, seed: 33 }
 		],
 		water: ['#4a8ab0', '#a8d8ec', '#2a5a80'],

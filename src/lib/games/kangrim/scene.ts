@@ -286,50 +286,121 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 	yan: [
 		(k, x, y, s) => {
 			box(k, x - 70 * s, y + 2, 140 * s, 16 * s);
-			for (let i = -70; i < 70; i += 9) box(k, x + i * s, y + 2 + 16 * s, 5 * s, 5 * s);
+			for (let i = -70; i < 70; i += 9) box(k, x + i * s, y + 2 - 16 * s, 5 * s, 5 * s);
 			box(k, x - 18 * s, y + 2, 36 * s, 34 * s);
-			roof(k, x, y + 2 + 34 * s, 46 * s, 8 * s);
-			box(k, x - 12 * s, y + 2 + 34 * s, 24 * s, 14 * s);
-			roof(k, x, y + 2 + 48 * s, 36 * s, 9 * s);
+			roof(k, x, y + 2 - 34 * s, 46 * s, 8 * s);
+			box(k, x - 12 * s, y + 2 - 34 * s, 24 * s, 14 * s);
+			roof(k, x, y + 2 - 48 * s, 36 * s, 9 * s);
 			k.g.save();
 			k.g.globalCompositeOperation = 'destination-out';
 			k.g.beginPath();
-			k.g.rect(x - 6 * s, y + 2 - 1, 12 * s, 14 * s);
-			k.g.arc(x, y + 2 - 1 - 14 * s + 28 * s, 6 * s, Math.PI, 0);
+			k.g.rect(x - 6 * s, y + 2 - 14 * s, 12 * s, 14 * s + 1);
+			k.g.arc(x, y + 2 - 14 * s, 6 * s, Math.PI, 0);
 			k.g.fill();
 			k.g.restore();
 		},
 		(k, x, y, s) => {
 			poly(k, x, y + 4, [-10 * s, 0, -6 * s, 44 * s, 6 * s, 44 * s, 10 * s, 0]);
-			box(k, x - 9 * s, y + 4 + 44 * s, 18 * s, 4 * s);
-			smoke(k, x + 2 * s, y + 4 + 52 * s, 5);
+			box(k, x - 9 * s, y + 4 - 44 * s, 18 * s, 4 * s);
+			smoke(k, x + 2 * s, y + 4 - 52 * s, 5);
 			for (let i = 1; i < 4; i++) box(k, x + (i * 22 - 5) * s, y + 3, 14 * s, 8 * s);
+		},
+		(k, x, y, s) => {
+			// Qin on the march: a column of infantry under black banners, each man with his ge, the dagger-axe
+			for (let i = 0; i < 16; i++) {
+				const px = x + (i * 7 - 56) * s;
+				box(k, px, y + 3, 3 * s, 11 * s);
+				k.g.beginPath();
+				k.g.arc(px + 1.5 * s, y + 3 - 13 * s, 2.2 * s, 0, 7);
+				k.g.fill();
+				box(k, px + 3.5 * s, y + 3, 0.8 * s, 22 * s);
+				box(k, px + 3.5 * s, y + 3 - 20 * s, 3.5 * s, 1 * s);
+			}
+			for (const dx of [-40, 0, 40]) {
+				box(k, x + dx * s, y + 3, 1 * s, 40 * s);
+				poly(k, x + dx * s + 1 * s, y + 3 - 38 * s, [0, 0, 16 * s, -2 * s, 13 * s, -7 * s, 17 * s, -12 * s, 0, -12 * s]);
+			}
+		},
+		(k, x, y, s) => {
+			// a war chariot: a box on two big spoked wheels, four horses abreast, a driver and an archer under a parasol
+			k.g.lineWidth = 1.2 * s;
+			k.g.strokeStyle = k.c;
+			k.g.beginPath();
+			k.g.arc(x, y + 3 - 9 * s, 9 * s, 0, 7);
+			k.g.stroke();
+			for (let i = 0; i < 6; i++) {
+				k.g.beginPath();
+				k.g.moveTo(x, y + 3 - 9 * s);
+				k.g.lineTo(x + Math.cos(i) * 9 * s, y + 3 - 9 * s + Math.sin(i) * 9 * s);
+				k.g.stroke();
+			}
+			box(k, x - 9 * s, y + 3 - 9 * s, 16 * s, 8 * s);
+			box(k, x - 6 * s, y + 3 - 17 * s, 3 * s, 12 * s);
+			box(k, x + 1 * s, y + 3 - 17 * s, 3 * s, 13 * s);
+			box(k, x - 3 * s, y + 3 - 30 * s, 1 * s, 14 * s);
+			dome(k, x - 2.5 * s, y + 3 - 30 * s, 10 * s, 4 * s);
+			box(k, x + 7 * s, y + 3 - 11 * s, 22 * s, 1.4 * s);
+			for (const dx of [26, 32]) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y + 3 - 13 * s, 7 * s, 4 * s, 0, 0, 7);
+				k.g.fill();
+				box(k, x + (dx - 5) * s, y + 3, 1.5 * s, 11 * s);
+				box(k, x + (dx + 4) * s, y + 3, 1.5 * s, 11 * s);
+				poly(k, x + (dx + 5) * s, y + 3 - 15 * s, [0, 0, 5 * s, -6 * s, 7 * s, -4 * s, 3 * s, 3 * s]);
+			}
 		},
 		(k, x, y, s) => {
 			// a taishi: a rammed terrace in three steps with a hall on top and a drum tower beside
 			box(k, x - 46 * s, y + 3, 92 * s, 10 * s);
-			box(k, x - 36 * s, y + 3 + 10 * s, 72 * s, 10 * s);
-			box(k, x - 26 * s, y + 3 + 20 * s, 52 * s, 10 * s);
-			box(k, x - 18 * s, y + 3 + 30 * s, 36 * s, 14 * s);
-			roof(k, x, y + 3 + 44 * s, 52 * s, 11 * s);
+			box(k, x - 36 * s, y + 3 - 10 * s, 72 * s, 10 * s);
+			box(k, x - 26 * s, y + 3 - 20 * s, 52 * s, 10 * s);
+			box(k, x - 18 * s, y + 3 - 30 * s, 36 * s, 14 * s);
+			roof(k, x, y + 3 - 44 * s, 52 * s, 11 * s);
 			box(k, x + 54 * s, y + 3, 14 * s, 26 * s);
-			roof(k, x + 61 * s, y + 3 + 26 * s, 24 * s, 7 * s);
+			roof(k, x + 61 * s, y + 3 - 26 * s, 24 * s, 7 * s);
 		}
 	],
-	// Magadha under Chandragupta: a mound stupa with its parasol, a timber palisade and pavilion, a war elephant, a banyan
+	// Magadha under Ashoka: his pillars with the lion and the wheel, the bodhi tree in its railing, a brick stupa, the timber wall, a war elephant, a banyan
 	maurya: [
+		(k, x, y, s) => {
+			for (const [dx, h] of [[0, 1], [70, 0.8]] as const) {
+				const px = x + dx * s;
+				poly(k, px, y + 3, [-2 * s, 0, -1.3 * s, 62 * s * h, 1.3 * s, 62 * s * h, 2 * s, 0]);
+				poly(k, px, y + 3 - 62 * s * h, [-1.4 * s, 0, -3.4 * s, 4 * s, 3.4 * s, 4 * s, 1.4 * s, 0]);
+				box(k, px - 4 * s, y + 3 - 66 * s * h + 1, 8 * s, 2 * s);
+				// the lions, back to back, and the wheel over them
+				dome(k, px - 2 * s, y + 3 - 68 * s * h, 2.4 * s, 5 * s);
+				dome(k, px + 2 * s, y + 3 - 68 * s * h, 2.4 * s, 5 * s);
+				k.g.lineWidth = 1 * s;
+				k.g.strokeStyle = k.c;
+				k.g.beginPath();
+				k.g.arc(px, y + 3 - 68 * s * h - 11 * s, 3.6 * s, 0, 7);
+				k.g.stroke();
+			}
+		},
+		(k, x, y, s) => {
+			// the bodhi tree: a broad crown of heart-shaped leaves, the trunk, the stone railing round the seat
+			for (const [dx, dy, rx] of [[-20, 40, 22], [8, 46, 26], [30, 36, 18], [0, 58, 18]] as const) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y + 3 - dy * s, rx * s, rx * 0.62 * s, 0, 0, 7);
+				k.g.fill();
+			}
+			box(k, x - 3 * s, y + 3, 6 * s, 34 * s);
+			for (let i = -24; i <= 24; i += 4) box(k, x + i * s, y + 3, 1.4 * s, 8 * s);
+			box(k, x - 25 * s, y + 3 - 8 * s, 50 * s, 1.6 * s);
+		},
 		(k, x, y, s) => {
 			dome(k, x, y + 2, 30 * s, 26 * s);
 			box(k, x - 30 * s, y + 2, 60 * s, 3 * s);
-			box(k, x - 6 * s, y + 2 + 26 * s, 12 * s, 5 * s);
-			box(k, x - 1 * s, y + 2 + 31 * s, 2 * s, 22 * s);
-			for (const d of [0, 5, 9]) k.g.fillRect(x - (9 - d * 0.5) * s, y + 2 + 33 * s + d * 2.1 * s, (18 - d) * s, 1.6 * s);
+			box(k, x - 6 * s, y + 2 - 26 * s, 12 * s, 5 * s);
+			box(k, x - 1 * s, y + 2 - 31 * s, 2 * s, 22 * s);
+			for (const d of [0, 5, 9]) k.g.fillRect(x - (9 - d * 0.5) * s, y + 2 - 33 * s + d * 2.1 * s, (18 - d) * s, 1.6 * s);
 			for (let i = -26; i <= 26; i += 4) box(k, x + i * s, y + 2, 1 * s, 8 * s);
 		},
 		(k, x, y, s) => {
 			for (let i = -60; i < 60; i += 4) poly(k, x + i * s, y + 2, [0, 0, 0, 20 * s, 1.5 * s, 24 * s, 3 * s, 20 * s, 3 * s, 0]);
 			for (let i = -16; i <= 16; i += 11) box(k, x + i * s, y + 2, 3 * s, 34 * s);
-			poly(k, x, y + 2 + 34 * s, [-24 * s, 0, -16 * s, 9 * s, 16 * s, 9 * s, 24 * s, 0]);
+			poly(k, x, y + 2 - 34 * s, [-24 * s, 0, -16 * s, 9 * s, 16 * s, 9 * s, 24 * s, 0]);
 		},
 		(k, x, y, s) => {
 			k.g.beginPath();
@@ -340,8 +411,8 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 			k.g.fill();
 			poly(k, x + 30 * s, y + 3 - 18 * s, [0, 0, 7 * s, -6 * s, 9 * s, -16 * s, 6 * s, -16 * s, 4 * s, -8 * s, -3 * s, 0]);
 			for (const d of [-14, -6, 8, 16]) box(k, x + d * s, y + 3, 5 * s, 18 * s);
-			box(k, x - 10 * s, y + 3 + 29 * s, 22 * s, 4 * s);
-			box(k, x + 4 * s, y + 3 + 33 * s, 5 * s, 9 * s);
+			box(k, x - 10 * s, y + 3 - 29 * s, 22 * s, 4 * s);
+			box(k, x + 4 * s, y + 3 - 33 * s, 5 * s, 9 * s);
 		},
 		(k, x, y, s) => {
 			for (const [dx, rx] of [[-18, 24], [10, 30], [34, 20]] as const) {
@@ -350,33 +421,59 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 				k.g.fill();
 			}
 			for (const dx of [-8, 6, 22]) box(k, x + dx * s, y + 2, 4 * s, 36 * s);
-			for (let i = -20; i < 40; i += 6) box(k, x + i * s, y + 2 + 12 * s, 0.9 * s, 22 * s);
+			for (let i = -20; i < 40; i += 6) box(k, x + i * s, y + 2 - 12 * s, 0.9 * s, 22 * s);
 		}
 	],
-	// Persia after the fire of Persepolis: the colonnade with its bull capitals on the terrace, a fire tower, cypresses, qanat shafts
+	// Persia after the fire of Persepolis: the colonnade with its bull capitals on the terrace, a fire tower, cypresses, qanat shafts,
+	// the stepped tomb of Cyrus, the royal tombs cut cross-shaped in the cliff at Naqsh-e Rustam
 	persia: [
+		(k, x, y, s) => {
+			let w = 46;
+			let yy = y + 3;
+			for (let i = 0; i < 6; i++) {
+				box(k, x - (w / 2) * s, yy, w * s, (i < 3 ? 6 : 4) * s);
+				yy -= (i < 3 ? 6 : 4) * s;
+				w -= 5;
+			}
+			box(k, x - 10 * s, yy, 20 * s, 13 * s);
+			poly(k, x, yy - 13 * s, [-12 * s, 0, 0, 7 * s, 12 * s, 0]);
+		},
+		(k, x, y, s) => {
+			// a cliff face, and in it four tombs cut in the shape of a cross, a carved facade of columns in each
+			poly(k, x, y + 3, [-70 * s, 0, -66 * s, 70 * s, -40 * s, 86 * s, 30 * s, 84 * s, 64 * s, 66 * s, 72 * s, 0]);
+			k.g.save();
+			k.g.globalCompositeOperation = 'destination-out';
+			k.g.globalAlpha = 0.55;
+			for (const dx of [-46, -16, 14, 44]) {
+				const cx = x + dx * s;
+				const cy = y + 3 - 40 * s;
+				k.g.fillRect(cx - 4 * s, cy - 30 * s, 8 * s, 52 * s);
+				k.g.fillRect(cx - 12 * s, cy - 14 * s, 24 * s, 16 * s);
+			}
+			k.g.restore();
+		},
 		(k, x, y, s) => {
 			box(k, x - 52 * s, y + 3, 104 * s, 8 * s);
 			for (let i = -40; i <= 40; i += 16) {
-				box(k, x + i * s - 2 * s, y + 3 + 8 * s, 4 * s, 46 * s);
-				box(k, x + i * s - 5 * s, y + 3 + 54 * s, 10 * s, 4 * s);
-				dome(k, x + i * s - 2.5 * s, y + 3 + 58 * s, 2.6 * s, 4 * s);
-				dome(k, x + i * s + 2.5 * s, y + 3 + 58 * s, 2.6 * s, 4 * s);
+				box(k, x + i * s - 2 * s, y + 3 - 8 * s, 4 * s, 46 * s);
+				box(k, x + i * s - 5 * s, y + 3 - 54 * s, 10 * s, 4 * s);
+				dome(k, x + i * s - 2.5 * s, y + 3 - 58 * s, 2.6 * s, 4 * s);
+				dome(k, x + i * s + 2.5 * s, y + 3 - 58 * s, 2.6 * s, 4 * s);
 			}
-			box(k, x - 38 * s, y + 3 + 8 * s + 49 * s, 28 * s, 2.5 * s);
+			box(k, x - 38 * s, y + 3 - 57 * s, 28 * s, 2.5 * s);
 		},
 		(k, x, y, s) => {
 			box(k, x - 13 * s, y + 3, 26 * s, 58 * s);
-			for (let i = -13; i < 13; i += 9) box(k, x + i * s, y + 3 + 58 * s, 5 * s, 5 * s);
+			for (let i = -13; i < 13; i += 9) box(k, x + i * s, y + 3 - 58 * s, 5 * s, 5 * s);
 			box(k, x - 17 * s, y + 3, 34 * s, 6 * s);
 			k.g.save();
 			k.g.globalCompositeOperation = 'destination-out';
-			k.g.fillRect(x - 3 * s, y + 3 - 1 + 30 * s, 6 * s, 10 * s);
+			k.g.fillRect(x - 3 * s, y + 3 - 40 * s, 6 * s, 10 * s);
 			k.g.restore();
 			k.g.save();
 			k.g.fillStyle = '#e88a30';
 			k.g.globalAlpha = 0.85;
-			poly(k, x, y + 3 + 63 * s, [-3 * s, 0, 0, 12 * s, 3 * s, 0]);
+			poly(k, x, y + 3 - 63 * s, [-3 * s, 0, 0, 12 * s, 3 * s, 0]);
 			k.g.restore();
 		},
 		(k, x, y, s) => {
@@ -395,17 +492,17 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 	macedon: [
 		(k, x, y, s) => {
 			box(k, x - 52 * s, y + 3, 104 * s, 4 * s);
-			box(k, x - 48 * s, y + 3 + 4 * s, 96 * s, 4 * s);
-			for (let i = -42; i <= 42; i += 12) box(k, x + i * s - 2.2 * s, y + 3 + 8 * s, 4.4 * s, 34 * s);
-			box(k, x - 50 * s, y + 3 + 42 * s, 100 * s, 5 * s);
-			poly(k, x, y + 3 + 47 * s, [-52 * s, 0, 0, 16 * s, 52 * s, 0]);
+			box(k, x - 48 * s, y + 3 - 4 * s, 96 * s, 4 * s);
+			for (let i = -42; i <= 42; i += 12) box(k, x + i * s - 2.2 * s, y + 3 - 8 * s, 4.4 * s, 34 * s);
+			box(k, x - 50 * s, y + 3 - 42 * s, 100 * s, 5 * s);
+			poly(k, x, y + 3 - 47 * s, [-52 * s, 0, 0, 16 * s, 52 * s, 0]);
 		},
 		(k, x, y, s) => {
 			dome(k, x, y + 3, 62 * s, 34 * s);
 			k.g.save();
 			k.g.globalCompositeOperation = 'source-over';
 			box(k, x - 14 * s, y + 3, 28 * s, 16 * s);
-			for (let i = -8; i <= 8; i += 8) box(k, x + i * s - 1 * s, y + 3 + 16 * s, 2 * s, 8 * s);
+			for (let i = -8; i <= 8; i += 8) box(k, x + i * s - 1 * s, y + 3 - 16 * s, 2 * s, 8 * s);
 			k.g.restore();
 		},
 		(k, x, y, s) => {
@@ -428,6 +525,33 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 			}
 		}
 	],
+	// the plateau of the Qiang: tall stone watchtowers, a herd of yaks, standing stones
+	qiang: [
+		(k, x, y, s) => {
+			for (const [dx, h] of [[0, 70], [26, 54]] as const) {
+				poly(k, x + dx * s, y + 3, [-8 * s, 0, -5 * s, h * s, 5 * s, h * s, 8 * s, 0]);
+				box(k, x + dx * s - 6 * s, y + 3 - h * s, 12 * s, 3 * s);
+			}
+			box(k, x - 30 * s, y + 3, 24 * s, 14 * s);
+			box(k, x + 36 * s, y + 3, 22 * s, 10 * s);
+		},
+		(k, x, y, s) => {
+			for (const dx of [-30, -8, 14, 34]) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y + 3 - 10 * s, 9 * s, 6 * s, 0, 0, 7);
+				k.g.fill();
+				box(k, x + dx * s - 6 * s, y + 3, 2 * s, 7 * s);
+				box(k, x + dx * s + 4 * s, y + 3, 2 * s, 7 * s);
+				k.g.beginPath();
+				k.g.arc(x + dx * s + 10 * s, y + 3 - 11 * s, 3.4 * s, 0, 7);
+				k.g.fill();
+				poly(k, x + dx * s + 8 * s, y + 3 - 14 * s, [0, 0, -2 * s, 4 * s, 1 * s, 1 * s]);
+			}
+		},
+		(k, x, y, s) => {
+			for (const [dx, h] of [[0, 26], [12, 18], [22, 30]] as const) poly(k, x + dx * s, y + 3, [-3 * s, 0, -2 * s, h * s, 2 * s, h * s + 2 * s, 3 * s, 0]);
+		}
+	],
 	// the grass sea: felt tents with smoke, a deer stone, a burial mound with its ring, riders on the skyline
 	steppe: [
 		(k, x, y, s) => {
@@ -435,7 +559,7 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 				dome(k, x + dx * s, y + 3, 14 * s, 13 * s);
 				box(k, x + dx * s - 14 * s, y + 3, 28 * s, 3 * s);
 			}
-			smoke(k, x, y + 3 + 14 * s, 4);
+			smoke(k, x, y + 3 - 14 * s, 4);
 		},
 		(k, x, y, s) => {
 			poly(k, x, y + 3, [-3 * s, 0, -2.2 * s, 36 * s, 0, 40 * s, 2.2 * s, 36 * s, 3 * s, 0]);
@@ -446,17 +570,38 @@ const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[
 			for (let i = -34; i <= 34; i += 6) box(k, x + i * s, y + 3, 2.4 * s, 3 * s);
 		},
 		(k, x, y, s) => {
-			for (const dx of [-30, -6, 20, 40]) {
-				k.g.beginPath();
-				k.g.ellipse(x + dx * s, y - 11 * s + 3, 9 * s, 4 * s, 0, 0, 7);
-				k.g.fill();
-				box(k, x + dx * s - 6 * s, y + 3, 1.6 * s, 11 * s);
-				box(k, x + dx * s + 5 * s, y + 3, 1.6 * s, 11 * s);
-				poly(k, x + dx * s + 5 * s, y + 3 - 11 * s, [0, 0, 6 * s, -5 * s, 7 * s, -3 * s, 2 * s, 3 * s]);
-				box(k, x + dx * s - 1 * s, y + 3 - 15 * s, 3 * s, 8 * s);
-				k.g.beginPath();
-				k.g.arc(x + dx * s + 0.5 * s, y + 3 - 25 * s, 2.5 * s, 0, 7);
-				k.g.fill();
+			// riders at the gallop, drawn straight in canvas space (y down): legs flung out, neck and head
+			// reaching forward, the rider leaning in with his bow
+			const g = k.g;
+			for (const dx of [-30, -4, 24]) {
+				const cx = x + dx * s;
+				const by = y + 3 - 13 * s;
+				const P = (pts: number[]) => {
+					g.beginPath();
+					g.moveTo(cx + pts[0] * s, by + pts[1] * s);
+					for (let i = 2; i < pts.length; i += 2) g.lineTo(cx + pts[i] * s, by + pts[i + 1] * s);
+					g.closePath();
+					g.fill();
+				};
+				g.beginPath();
+				g.ellipse(cx, by, 9 * s, 3.6 * s, 0, 0, 7);
+				g.fill();
+				P([-7, 1, -14, 9, -12.5, 10, -5, 2.5]); // hind legs thrown back
+				P([-5, 2, -8, 13, -6.5, 13, -3, 2.5]);
+				P([6, 1, 13, 8, 14, 7, 8, -0.5]); // forelegs reaching
+				P([4, 2, 9, 12, 10.5, 11.5, 6.5, 1]);
+				P([6, -2.5, 11, -10, 13, -8.5, 9, -1]); // neck
+				P([10.5, -11, 17, -8, 16.5, -6, 11, -7]); // head
+				P([-9, -1.5, -15, 2, -14, 3, -8.5, 0]); // tail
+				P([-1.5, -3, 0, -12, 3, -11.5, 2.5, -3]); // rider leaning in
+				g.beginPath();
+				g.arc(cx + 2.2 * s, by - 13.8 * s, 2.3 * s, 0, 7);
+				g.fill();
+				g.lineWidth = 1.1 * s;
+				g.strokeStyle = g.fillStyle as string;
+				g.beginPath();
+				g.arc(cx + 5 * s, by - 9 * s, 5 * s, -1.2, 1.2); // the bow
+				g.stroke();
 			}
 		}
 	]
@@ -550,7 +695,7 @@ function paintSpec(o: SheetSpec): Painter {
 			const tall = o.kind === 'peaks' ? 0.42 - k * 0.07 : o.kind === 'hills' ? 0.2 - k * 0.03 : 0.3 - k * 0.05;
 			const y = (x: number) => h * (0.45 + k * 0.12) - lift(x) * h * tall;
 			ridge(g, w, h, y, o.tops[k], o.feet[Math.min(k, o.feet.length - 1)], Math.max(0, 0.35 - k * 0.08));
-			if (k === 0 && o.marks) paintMotifs(g, w, y, o.marks, mixHex(o.tops[0], '#2a2230', 0.5), r, (h / 512) * (o.kind === 'hills' ? 1.9 : 1.4));
+			if (k === 0 && o.marks) paintMotifs(g, w, y, o.marks, mixHex(o.tops[0], '#2a2230', 0.58), r, (h / 512) * (o.kind === 'hills' ? 2.1 : 1.6));
 			if (o.snow && o.kind === 'peaks') {
 				// snow on whatever stands above the line
 				g.fillStyle = 'rgba(250,252,255,0.85)';
@@ -608,6 +753,8 @@ export function buildScenery(ctx: GameContext, level: Level): Scenery {
 	/* ---- the grid as it is drawn: barriers are things, not earth; beyond the ends the last column carries on */
 	const shut = new Set<number>();
 	for (const k of level.guardians) for (const [cx, cy] of k.barrier) shut.add(cy * w + cx);
+	// mud brick that gives way is drawn by the things, as it comes and goes
+	for (const [cx, cy] of level.crumbles) shut.add(cy * w + cx);
 	const tile = (cx: number, cy: number) => {
 		const c = Math.max(0, Math.min(w - 1, cx));
 		if (cy < 0 || cy >= h) return EMPTY;

@@ -14,6 +14,7 @@ import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from '../wo
 import { bankEast } from './scene';
 import { makeHorse, type Horse } from '../jumong/horse';
 import { worldOf } from './lands';
+import { buildWays } from './ways';
 
 /**
  * Everything in a level that the rules move, drawn: Kangrim and his cord, road money, road ghosts,
@@ -121,6 +122,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 		hero.root.rotation.y = 0;
 		hero.root.position.y = 0;
 	}
+	const ways = buildWays(level, sim0, root, world, hero, horse, fx);
 	let airT = 0;
 	const vis = () => (horse ? horse.root.visible : rig.visible);
 
@@ -616,7 +618,9 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 
 	/* ------------------------------------------------------------ stones from above, and where they will land */
 
-	const rockGeo = keep(new THREE.IcosahedronGeometry(0.44, 0));
+	// on the steppe what comes down is a volley of arrows, not stones
+	const arrows = world.fall === 'arrow';
+	const rockGeo = keep(arrows ? new THREE.CylinderGeometry(0.025, 0.025, 1.1, 5) : new THREE.IcosahedronGeometry(0.44, 0));
 	const rockMat = std(world.stone, 0.95, { flatShading: true, ...(world.ember ? { emissive: '#ff6a1a', emissiveIntensity: 0.7 } : {}) });
 	const stones = Array.from({ length: 12 }, () => {
 		const m = new THREE.Mesh(rockGeo, rockMat);
@@ -914,7 +918,8 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				mesh.visible = !!o;
 				if (!o) continue;
 				mesh.position.set(o.x, o.y, 0);
-				mesh.rotation.set(o.y * 1.7, o.y * 0.9, 0);
+				if (arrows) mesh.rotation.set(0, 0, 0.15);
+				else mesh.rotation.set(o.y * 1.7, o.y * 0.9, 0);
 				const gy = floorBelow(sim.world, o.x, o.y);
 				marks[m].place(o.x, gy, (o.y - gy) * 0.45);
 				m++;
@@ -935,8 +940,10 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				}
 			}
 			for (; m < marks.length; m++) marks[m].mesh.visible = false;
+			ways.update(dt, t, sim, view, k, at);
 		},
 		on(e, sim) {
+			ways.on(e, sim);
 			if (e.kind === 'cord') hero.play('throw', { speed: 1.9 });
 			else if (e.kind === 'hurt') {
 				hero.play('hit');
@@ -971,6 +978,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				disposeTree(bossActor.root);
 				bossActor.dispose();
 			}
+			ways.dispose();
 			horse?.dispose();
 			disposeTree(hero.root);
 			hero.dispose();

@@ -2,13 +2,17 @@ import { L } from '../../core/types';
 import type { LevelFile } from '../level';
 
 /**
- * The Land of Earth: the Ganga plain under Chandragupta Maurya, about 300 BC. Megasthenes saw
- * Pataliputra's long wall of timber; punch-marked silver bars, banyans and palms, war elephants, and
- * wandering ascetics of the Buddhist and Jain orders are all record. Ashoka and his pillars are a
- * generation later, so there are none. The mahout and the elephants that carry him over are ours.
+ * The Land of Earth: the Ganga plain under Ashoka Maurya, about 250 BC, some years after the war in
+ * Kalinga turned him to the Buddha's teaching. Record: his polished pillars with their lion capitals and
+ * edicts along the roads, the brick stupas he raised over the relics, the stone seat he set under the
+ * bodhi tree at Bodh Gaya, palm-leaf books, Pataliputra's long timber wall (Megasthenes saw it), the
+ * punch-marked silver bars, the war elephants. Ours: the seat that brings up the lotus leaves when he
+ * sits still on it, the sutra that keeps the ghosts off him, and the keepers.
  *
- * Written by a throwaway generator from pieces (a keeper and his gate, a raft, a swing, a float, falling
- * stones); change the rows by hand freely. The marks are explained in `level.ts`.
+ * No weapon here: it is the land of the king who gave up the sword. He is given stillness instead.
+ *
+ * Built in walk order by a throwaway generator and mirrored, as he walks west; change the rows by hand
+ * freely. The marks are explained in `level.ts`.
  */
 const chunchuk: LevelFile = {
 	id: 'chunchuk',
@@ -26,14 +30,6 @@ const chunchuk: LevelFile = {
 			dress: { kind: 'monk', robe: '#c8a050', height: 1.7, skin: '#9a6a48' }
 		},
 		{
-			id: 'mahout',
-			name: L('The Mahout', '코끼리몰이'),
-			role: L('keeps the elephants at the ford', '나루의 코끼리를 지킨다'),
-			asks: L('My elephant eats a field a day. I eat less. Something?', '내 코끼리는 하루에 밭 하나를 먹고, 나는 그보다 덜 먹지. 뭐 좀?'),
-			thanks: L('Climb on its back when it comes near. It does not mind.', '가까이 오면 등에 올라타시오. 싫어하지 않으니.'),
-			dress: { kind: 'servant', robe: '#f0e6d2', trim: '#c8301e', legs: '#f0e6d2', height: 1.66, skin: '#8a5a3a', beard: true }
-		},
-		{
 			id: 'wallwarden',
 			name: L('The Warden of the Timber Wall', '나무 성벽지기'),
 			role: L('keeps a gate of Pataliputra', '파탈리푸트라의 문을 지킨다'),
@@ -44,44 +40,52 @@ const chunchuk: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('O', 'u'),
-		text: L('꽃', '의')
+		title: L('Out by the west gate of Pataliputra', '파탈리푸트라의 서문을 나서다'),
+		text: L('An edict cut in the last pillar asks every traveller to go gently. West of it the land dries, and the fires of the magi burn.', '마지막 돌기둥에 새긴 칙령이 모든 길손에게 부드럽게 가라고 이른다. 그 서쪽으로 땅이 마르고, 마기의 불이 탄다.')
 	},
 	sections: [
 		{
 			id: 'plain',
-			name: L('The Ganga plain', '갠지스 들판'),
+			name: L('The road of the pillars', '돌기둥의 길'),
 			look: 'plain',
 			// prettier-ignore
 			rows: [
-				'                                     oooo                                      ',
-				'                                                 o                             ',
-				'             o           B          ======      o o    ooo                     ',
-				'                         B                                                     ',
-				'        o ##### ooo      B                                                     ',
-				'  c       #####        P B P G F                        g    T    P  H  P S  F ',
-				'################################################   ############################',
-				'################################################~~~############################',
-				'################################################~~~############################',
-				'################################################~~~############################',
+				'                                                                                                                ',
+				'                                                                                                                ',
+				'                                                                                                                ',
+				'                                                                                                                ',
+				'                                                                                                                ',
+				'                                           o                                                                    ',
+				'                 o                        o o                         oooooo                                    ',
+				'                o o                                                   ======                                    ',
+				'                             B                                                                                  ',
+				'       g                     B            ####         g           g             g                              ',
+				'   P       u               F B F G P      #### T             H                       P       u          P   S   ',
+				'################    ############################################################################################',
+				'################    ############################################################################################',
+				'################    ############################################################################################',
 			]
 		},
 		{
-			id: 'ganga',
-			name: L('The Ganga', '갠지스강'),
+			id: 'bodhi',
+			name: L('Under the bodhi tree', '보리수 아래'),
 			look: 'ganga',
 			// prettier-ignore
 			rows: [
-				'                                                                                         oo                   ',
-				'                                                                                              l               ',
-				'                               ooo                                                   o ######                 ',
-				'                   ooo                         ooo                   ooo               ######                 ',
-				'                                                                                o ###########                 ',
-				'  c      P                      g    T                                            ########### L     G T     H ',
-				'###############     r      ################     r      ##########     r      #################################',
-				'###############~~~~~~~~~~~~################~~~~~~~~~~~~##########~~~~~~~~~~~~#################################',
-				'###############~~~~~~~~~~~~################~~~~~~~~~~~~##########~~~~~~~~~~~~#################################',
-				'###############~~~~~~~~~~~~################~~~~~~~~~~~~##########~~~~~~~~~~~~#################################',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                  oooooooooo                                                                                            ',
+				'                                                                                                                        ',
+				'                                                                                                                        ',
+				'                                   g             g              o   o   o   o   o   o   o   o   o                       ',
+				'         P             r                 H             T                                                Z          c    ',
+				'################~~~~~~~~~~~~~~################################~**~~**~~**~~**~~**~~**~~**~~**~~**~######################',
+				'################~~~~~~~~~~~~~~################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######################',
+				'################~~~~~~~~~~~~~~################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######################',
 			]
 		},
 		{
@@ -90,22 +94,23 @@ const chunchuk: LevelFile = {
 			look: 'pataliputra',
 			// prettier-ignore
 			rows: [
-				'                                         v    v                                   ',
-				'                                                                                  ',
-				'                                                                                  ',
-				'                                                                                  ',
-				'                                                                  oooo            ',
-				'                                  o                                               ',
-				'                B                o o                  ooo        ======           ',
-				'                B                                                                 ',
-				'                B        ooo          oooooooooo                                  ',
-				' F  E  P      P B P G F  T                             g    T                   P ',
-				'#################################   ##############################################',
-				'#################################~~~##############################################',
-				'#################################~~~##############################################',
-				'#################################~~~##############################################',
+				'                                                   v     v                                              ',
+				'                                                                                                        ',
+				'                                                                                                        ',
+				'                                                                                                        ',
+				'                                                                                                        ',
+				'                                                                                                        ',
+				'                                                                 o      oooooo                          ',
+				'                                                                o o     ======                          ',
+				'                         B                                                                              ',
+				'                         B                   g                                                          ',
+				'   E         H     P   F B F G       T                                             P       H       c    ',
+				'################################################################    ####################################',
+				'################################################################    ####################################',
+				'################################################################    ####################################',
 			]
 		}
+
 	]
 };
 

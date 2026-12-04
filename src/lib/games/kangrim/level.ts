@@ -20,6 +20,14 @@ import { EMPTY, PLANK, SOLID, makeGrid, setTile, tileAt, type Grid, type Tuning 
  *   'W'  the warden of a fight: where the boss of a `fight` level stands
  *   'T' 'H' 'P' 'F'  things only drawn: the land's tree, its house, its post, its fence (see `lands.ts`)
  *
+ * The marks of the lands' own ways, each used where its land asks for it:
+ *   'R'  a rider who charges down the road at him (the steppe)     'k'  a foot soldier on patrol: jump on him, or strike
+ *   'x'  a low hurdle across the road, a blow to touch              'X'  a tall one
+ *   'a'  a skin of air for the thin air of the plateau              'f'  a fire vent in the ground that flares by turns
+ *   'i'  a ledge of mud brick that gives way under him, and is there again later
+ *   'Z'  a seat under the bodhi tree: sit still there, and the lotus leaves ('*') of that stretch come up to stand on
+ *   'u'  a palm-leaf sutra: for a while no ghost can touch him, and those that try are bound
+ *
  * Things that stand (cairns, guardians, the gate, the start, drawn things) rest on the first ground under their mark.
  */
 
@@ -49,6 +57,9 @@ export type GuardianSpec = {
 /** How a stop is played: a run of platforms, a gallop on horseback, a duel, or a dive with nothing to do. */
 export type Mode = 'level' | 'ride' | 'fight' | 'dive';
 
+/** What he carries in a land that gives him a weapon: a strike ahead, or a shot (`sim.ts`). */
+export type Weapon = 'dagger' | 'crossbow' | 'bow' | 'sling';
+
 /** The one he fights in a `fight` level. */
 export type BossSpec = { name: Text; role: Text; hp: number; cast?: string; dress?: Dress; scale?: number };
 
@@ -69,6 +80,12 @@ export type LevelFile = {
 	raftW?: number;
 	/** How fast the rafts drift, in metres a second; the default if unset. */
 	raftSpeed?: number;
+	/** A weapon of the land, his from the start of it. */
+	weapon?: Weapon;
+	/** The air is thin: his breath runs down, and slows him, unless he finds skins of air (`a`). */
+	thin?: boolean;
+	/** How high the view stands over him, as a share of the screen; low (or under zero) sets the ground high on the screen. */
+	eye?: number;
 	/** In the order he walks them. */
 	sections: Section[];
 	/** In the order he meets them. */
@@ -91,6 +108,8 @@ export type GuardianSpot = Point & {
 	lift: { x: number; y0: number; y1: number; w: number } | null;
 };
 export type Prop = Point & { kind: string };
+export type FoeSpot = Point & { kind: 'rider' | 'soldier'; min: number; max: number };
+export type Hurdle = Point & { tall: boolean };
 export type Span = { id: string; name: Text; look: string; x0: number; x1: number };
 
 export type Level = {
@@ -112,13 +131,23 @@ export type Level = {
 	droppers: Point[];
 	/** Where the boss of a fight stands. */
 	boss: Point | null;
+	foes: FoeSpot[];
+	hurdles: Hurdle[];
+	airs: Point[];
+	/** Fire vents, at the ground they open in. */
+	vents: Point[];
+	/** Ledges that give way, as `[cx, cy]`: planks in the grid until they go. */
+	crumbles: [number, number][];
+	/** Seats of meditation, and the lotus leaves each brings up (`[cx, cy]`, empty in the grid until then). */
+	seats: (Point & { lotus: [number, number][] })[];
+	sutras: Point[];
 	props: Prop[];
 	/** The sections as stretches of the map, west to east. */
 	spans: Span[];
 };
 
 const PROPS: Record<string, string> = { T: 'pine', H: 'house', P: 'post', F: 'fence' };
-const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'm', 'v', 'W', ...Object.keys(PROPS)]);
+const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'm', 'v', 'W', 'R', 'k', 'x', 'X', 'a', 'f', 'i', 'Z', '*', 'u', ...Object.keys(PROPS)]);
 
 export const RAFT_WIDTH = 3;
 export const LIFT_WIDTH = 3;
@@ -161,7 +190,7 @@ export function parseLevel(file: LevelFile): Level {
 		for (let cx = 0; cx < w; cx++) {
 			const ch = at(cx, cy);
 			if (ch === '#' || ch === 'B') setTile(grid, cx, cy, SOLID);
-			else if (ch === '=') setTile(grid, cx, cy, PLANK);
+			else if (ch === '=' || ch === 'i') setTile(grid, cx, cy, PLANK);
 			else if (ch === '~') wet[cy * w + cx] = 1;
 		}
 	}
@@ -177,7 +206,8 @@ export function parseLevel(file: LevelFile): Level {
 		return file.heading < 0 ? spans.length - 1 - i : i;
 	};
 
-	const level: Level = { file, w, h, grid, wet, start: { x: 2, y: 2 }, gate: { x: w - 2, y: 2 }, coins: [], ghosts: [], hooks: [], checkpoints: [], guardians: [], rafts: [], droppers: [], boss: null, props: [], spans };
+	const level: Level = { file, w, h, grid, wet, start: { x: 2, y: 2 }, gate: { x: w - 2, y: 2 }, coins: [], ghosts: [], hooks: [], checkpoints: [], guardians: [], rafts: [], droppers: [], boss: null, foes: [], hurdles: [], airs: [], vents: [], crumbles: [], seats: [], sutras: [], props: [], spans };
+	const lotus: [number, number][] = [];
 	const barriers: [number, number][] = [];
 	const lifts: { cx: number; y0: number; y1: number }[] = [];
 	let starts = 0;
@@ -199,6 +229,42 @@ export function parseLevel(file: LevelFile): Level {
 					break;
 				case 'W':
 					level.boss = { x, y: rest(cx, cy) };
+					break;
+				case 'R':
+				case 'k': {
+					// a soldier walks his stretch of ground, four tiles either way and never off its edge; a rider comes on down the whole road
+					const y = rest(cx, cy);
+					const firm = (c: number) => tileAt(grid, c, y - 1) !== EMPTY && tileAt(grid, c, y) === EMPTY && !isWetCell(c, y - 1);
+					let min = cx;
+					let max = cx;
+					if (ch === 'k') {
+						while (cx - min < 4 && firm(min - 1)) min--;
+						while (max - cx < 4 && firm(max + 1)) max++;
+					}
+					level.foes.push({ x, y, kind: ch === 'R' ? 'rider' : 'soldier', min: min + 0.5, max: max + 0.5 });
+					break;
+				}
+				case 'x':
+				case 'X':
+					level.hurdles.push({ x, y: rest(cx, cy), tall: ch === 'X' });
+					break;
+				case 'a':
+					level.airs.push({ x, y: cy + 0.5 });
+					break;
+				case 'u':
+					level.sutras.push({ x, y: cy + 0.5 });
+					break;
+				case 'f':
+					level.vents.push({ x, y: rest(cx, cy) });
+					break;
+				case 'i':
+					level.crumbles.push([cx, cy]);
+					break;
+				case 'Z':
+					level.seats.push({ x, y: rest(cx, cy), lotus: [] });
+					break;
+				case '*':
+					lotus.push([cx, cy]);
 					break;
 				case 'S':
 					level.start = { x, y: rest(cx, cy) };
@@ -285,6 +351,15 @@ export function parseLevel(file: LevelFile): Level {
 	level.ghosts.sort(along);
 	level.hooks.sort(along);
 	level.rafts.sort(along);
+	level.foes.sort(along);
+	level.seats.sort(along);
+	if (lotus.length && !level.seats.length) throw new Error(`level ${file.id}: lotus leaves and no seat to bring them up`);
+	// each leaf comes up for the seat behind it, the last he passes before reaching it
+	for (const [cx, cy] of lotus) {
+		let pick = level.seats[0];
+		for (const st of level.seats) if ((cx + 0.5 - st.x) * file.heading >= 0) pick = st;
+		pick.lotus.push([cx, cy]);
+	}
 	if (level.guardians.length !== file.guardians.length) throw new Error(`level ${file.id}: ${level.guardians.length} guardians drawn, ${file.guardians.length} named`);
 	level.guardians.forEach((g, i) => (g.spec = file.guardians[i]));
 	const nearest = (x: number) => {

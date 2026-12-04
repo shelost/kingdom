@@ -43,8 +43,8 @@ const threefold: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('T', 'h'),
-		text: L('풀', ' ')
+		title: L('The narrow way of three', '세 갈래 중 좁은 길'),
+		text: L('Of the three paths he took the narrow one, where the grass grows thick. It leads to the giant of the spring.', '세 갈래 중 풀이 무성한 좁은 길을 골랐다. 그 길은 샘물의 거인에게로 간다.')
 	},
 	sections: [
 		{

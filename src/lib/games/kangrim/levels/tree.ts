@@ -42,8 +42,8 @@ const tree: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('W', 'e'),
-		text: L('달', '아')
+		title: L('Weighed, and let go', '달아 보고 놓아주다'),
+		text: L('The tree weighed his errand and found it true. The gate of the dead king is ahead.', '나무가 그의 심부름을 달아 보고 참되다 하였다. 죽은 이들의 왕의 문이 앞에 있다.')
 	},
 	sections: [
 		{

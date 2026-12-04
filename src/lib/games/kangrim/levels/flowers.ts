@@ -49,8 +49,8 @@ const flowers: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('O', 'u'),
-		text: L('꽃', '밭')
+		title: L('Out of the flower field', '꽃밭을 나서다'),
+		text: L('Hallakgungi\'s flowers stand behind him, the flowers of life and of death. The road goes down into the dark.', '할락궁이의 꽃들, 살리는 꽃과 죽이는 꽃이 뒤에 서 있다. 길은 어둠 속으로 내려간다.')
 	},
 	sections: [
 		{

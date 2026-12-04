@@ -171,6 +171,40 @@ export function homeParts(kind: HomeKind): Part[] {
 				{ geo: new THREE.ExtrudeGeometry(gable, { depth: 8.4, bevelEnabled: false }).translate(0, 0, -4.2).rotateY(Math.PI / 2).translate(0, 5.2, 0), mat: std('#b0523a', 0.8) }
 			];
 		}
+		case 'stupa': {
+			// one of Ashoka's brick stupas over the relics: a drum, the dome, the railed box on top, the parasol on its staff, a railing round the foot
+			const rail: THREE.BufferGeometry[] = [];
+			for (let i = 0; i < 28; i++) {
+				const a = (i / 28) * Math.PI * 2;
+				rail.push(new THREE.BoxGeometry(0.14, 1.1, 0.14).translate(Math.cos(a) * 4.1, 0.55, Math.sin(a) * 3.2));
+			}
+			for (const y of [0.35, 0.8]) rail.push(new THREE.TorusGeometry(4.1, 0.06, 4, 40).rotateX(Math.PI / 2).scale(1, 1, 0.78).translate(0, y, 0));
+			return [
+				{ geo: new THREE.CylinderGeometry(3.4, 3.5, 0.9, 28).scale(1, 1, 0.78).translate(0, 0.45, 0), mat: walled('#c49a72', '#d8b48a', '#9a7450', '#c49a72') },
+				{ geo: new THREE.SphereGeometry(3.1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.92, 0.78).translate(0, 0.9, 0), mat: std('#e6dcc8', 0.85) },
+				{ geo: join([new THREE.BoxGeometry(1.1, 0.7, 0.9).translate(0, 4.05, 0), new THREE.CylinderGeometry(0.06, 0.06, 2.2, 6).translate(0, 4.9, 0), new THREE.CylinderGeometry(0.75, 0.75, 0.08, 12).translate(0, 5.3, 0), new THREE.CylinderGeometry(0.55, 0.55, 0.08, 12).translate(0, 5.65, 0), new THREE.CylinderGeometry(0.38, 0.38, 0.08, 12).translate(0, 5.95, 0)]), mat: std('#a8865e', 0.8) },
+				{ geo: join(rail), mat: std('#b8a27a', 0.85) }
+			];
+		}
+		case 'tomb': {
+			// the tomb of Cyrus at Pasargadae: six steps of pale stone and a gabled house on top
+			const steps: THREE.BufferGeometry[] = [];
+			const sz = [[6.4, 0.9], [5.6, 0.9], [4.9, 0.9], [4.3, 0.6], [3.9, 0.6], [3.5, 0.6]];
+			let y = 0;
+			for (const [s, h] of sz) {
+				steps.push(new THREE.BoxGeometry(s, h, s * 0.82).translate(0, y + h / 2, 0));
+				y += h;
+			}
+			const gable = new THREE.Shape();
+			gable.moveTo(-1.6, 0);
+			gable.lineTo(0, 0.9);
+			gable.lineTo(1.6, 0);
+			gable.closePath();
+			return [
+				{ geo: join([...steps, new THREE.BoxGeometry(3.0, 2.0, 2.2).translate(0, y + 1.0, 0)]), mat: std('#ddd0b4', 0.85) },
+				{ geo: new THREE.ExtrudeGeometry(gable, { depth: 2.3, bevelEnabled: false }).translate(0, 0, -1.15).translate(0, y + 2.0, 0), mat: std('#cfc2a4', 0.85) }
+			];
+		}
 		case 'shrine':
 			// a small spirit house: four posts, a plank floor, a dark roof
 			return [
@@ -231,6 +265,44 @@ export function postGroup(kind: PostKind, seed: number): THREE.Group {
 			add(new THREE.CylinderGeometry(0.3, 0.36, 3.6, 12).translate(0, 1.8, 0), std('#e6dfcc', 0.7));
 			add(new THREE.BoxGeometry(0.85, 0.2, 0.85).translate(0, 3.7, 0), std('#e6dfcc', 0.7));
 			break;
+		case 'pillar': {
+			// one of Ashoka's pillars: a polished shaft of one stone, a bell of lotus petals, an abacus, four lions back to back, and the wheel
+			const polish = std('#d9c9a2', 0.25, { metalness: 0.05 });
+			add(new THREE.CylinderGeometry(0.2, 0.28, 7.2, 14).translate(0, 3.6, 0), polish);
+			add(new THREE.CylinderGeometry(0.42, 0.22, 0.6, 14).translate(0, 7.5, 0), polish);
+			add(new THREE.CylinderGeometry(0.46, 0.46, 0.22, 16).translate(0, 7.9, 0), polish);
+			for (let i = 0; i < 4; i++) {
+				const a = (i * Math.PI) / 2 + 0.785;
+				add(new THREE.BoxGeometry(0.22, 0.42, 0.3).translate(Math.cos(a) * 0.17, 8.22, Math.sin(a) * 0.17), polish);
+				add(new THREE.SphereGeometry(0.13, 8, 6).translate(Math.cos(a) * 0.26, 8.5, Math.sin(a) * 0.26), polish);
+			}
+			const wheel = add(new THREE.TorusGeometry(0.3, 0.04, 6, 18).translate(0, 9.0, 0), std('#c8a050', 0.4, { metalness: 0.5 }));
+			wheel.rotation.y = seed;
+			break;
+		}
+		case 'bull': {
+			// a column of the Persian halls: a bell base, a tall fluted shaft, and the double bull on top that bore the beams
+			const stone = std('#cdbfa2', 0.75);
+			add(new THREE.CylinderGeometry(0.55, 0.7, 0.5, 14).translate(0, 0.25, 0), stone);
+			add(new THREE.CylinderGeometry(0.32, 0.36, 6.4, 16).translate(0, 3.7, 0), stone);
+			add(new THREE.BoxGeometry(0.6, 0.6, 0.6).translate(0, 7.2, 0), stone);
+			for (const s of [-1, 1]) {
+				add(new THREE.CapsuleGeometry(0.32, 0.7, 4, 8).rotateZ(Math.PI / 2).translate(s * 0.55, 7.75, 0), stone);
+				add(new THREE.SphereGeometry(0.26, 8, 6).scale(1.2, 1, 0.9).translate(s * 1.18, 7.95, 0), stone);
+				add(new THREE.ConeGeometry(0.05, 0.3, 5).rotateZ(-s * 0.6).translate(s * 1.28, 8.25, 0.1), std('#8a7a5a'));
+				add(new THREE.BoxGeometry(0.12, 0.5, 0.12).translate(s * 0.95, 7.35, 0.18), stone);
+			}
+			break;
+		}
+		case 'banner': {
+			// a black banner of Qin on a tall pole, a red edge to it
+			add(new THREE.CylinderGeometry(0.05, 0.07, 5.2, 6).translate(0, 2.6, 0), std('#3a2a1e'));
+			const flag = add(new THREE.PlaneGeometry(1.4, 1.9).translate(0.72, 4.0, 0), std('#141418', 0.9, { side: THREE.DoubleSide }));
+			flag.rotation.y = 0.5 + (seed % 3) * 0.2;
+			add(new THREE.PlaneGeometry(1.4, 0.16).translate(0.72, 3.0, 0.01), std('#8a1a16', 0.9, { side: THREE.DoubleSide })).rotation.y = flag.rotation.y;
+			add(new THREE.ConeGeometry(0.07, 0.4, 5).translate(0, 5.4, 0), std('#b8863a', 0.4, { metalness: 0.5 }));
+			break;
+		}
 		case 'flower': {
 			// a flower of the Western field, tall as a man
 			add(new THREE.CylinderGeometry(0.04, 0.05, 1.8, 5).translate(0, 0.9, 0), std('#4a8a3a'));

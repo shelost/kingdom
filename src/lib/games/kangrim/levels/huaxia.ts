@@ -2,9 +2,13 @@ import { L } from '../../core/types';
 import type { LevelFile } from '../level';
 
 /**
- * Huaxia: Yan in the Warring States, about 300 BC. He crosses the loess of Liaodong, walks the top of
+ * Huaxia: Yan at the end of the Warring States, about 226 BC, as the armies of Qin come up to take it
+ * (Ji fell in 226, the last of Yan in 222; record). He crosses the loess of Liaodong, walks the top of
  * Yan's long wall of rammed earth (built in the 290s BC: record), goes through the millet fields and
- * comes to the gate of a walled city. Yan paid in knife money (mingdao): record. The keepers are ours.
+ * comes to the gate of a walled city. Record: Yan's knife money (mingdao); Qin's black (Qin took water,
+ * and black, for its colour), its infantry with the ge dagger-axe, and the crossbow with its bronze
+ * trigger, the weapon of the age. He is given a crossbow here. The soldiers on his road and the
+ * keepers are ours.
  *
  * Written by a throwaway generator from pieces (a keeper and his gate, a raft, a swing, a float, falling
  * stones); change the rows by hand freely. The marks are explained in `level.ts`.
@@ -15,6 +19,7 @@ const huaxia: LevelFile = {
 	name: L('Huaxia', '화하'),
 	backdrop: 'huaxia',
 	heading: -1,
+	weapon: 'crossbow',
 	guardians: [
 		{
 			id: 'warden',
@@ -44,8 +49,8 @@ const huaxia: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('T', 'h'),
-		text: L('연', '나')
+		title: L('Through the wall of Yan', '연나라 장성을 지나'),
+		text: L('Yan\'s long wall is behind him, and the black banners of Qin are coming up to it. North, the grass begins.', '연나라의 긴 성벽을 지났다. 진나라의 검은 깃발이 그 성벽으로 다가온다. 북쪽으로 풀밭이 시작된다.')
 	},
 	sections: [
 		{
@@ -60,7 +65,7 @@ const huaxia: LevelFile = {
 				'                 ooo           o     ooo                        ',
 				'                    H                                           ',
 				'              o #########   #####               o               ',
-				'        c       #########   #####     g    T                    ',
+				'        c       #########   #####     g    T k                  ',
 				'#########################   ######################              ',
 				'#########################   ######################    H  P S  F ',
 				'#########################   ####################################',
@@ -84,7 +89,7 @@ const huaxia: LevelFile = {
 				'                                o o    ooo              o o                                      ',
 				'                                                                                                 ',
 				'                 oooooooooo                     ooo          oooooooooooo     o                  ',
-				'                                        g    T     H                                             ',
+				'                           k            g    T     H                       k                     ',
 				'             o #################   #####################   #####################   o     B       ',
 				'               #################   #####################   #####################         B       ',
 				'        o ######################   #####################   ##########################    B       ',
@@ -107,14 +112,14 @@ const huaxia: LevelFile = {
 				'              o o    ooo                                                                 ',
 				'                                                                                         ',
 				'      ooo                      oo                                                        ',
-				'  c   T               g    T        l                                    oooo            ',
+				'  c   T  k            g    T        l                                    oooo            ',
 				'##############   ##################                                                      ',
 				'##############   ##################                                     ======           ',
 				'##############   ##################                                                      ',
 				'##############   ##################                                                      ',
 				'##############   ##################                        ooo                      T  H ',
 				'##############   ##################                                  ####################',
-				'##############   ################## L     G T  T                     ####################',
+				'##############   ################## L     G T  T   k                 ####################',
 				'##############   #######################################    r     #######################',
 				'##############~~~#######################################~~~~~~~~~~#######################',
 				'##############~~~#######################################~~~~~~~~~~#######################',
@@ -132,7 +137,7 @@ const huaxia: LevelFile = {
 				'                B           ooo        ======                   H ',
 				'                B                                       o ########',
 				'                B                                  o      ########',
-				' F  E  P      P B P G F      g    T                  #############',
+				' F  E  P      P B P G F      g    k                  #############',
 				'##################################################################',
 				'##################################################################',
 				'##################################################################',

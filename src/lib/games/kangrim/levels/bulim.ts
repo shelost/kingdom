@@ -3,9 +3,11 @@ import type { LevelFile } from '../level';
 
 /**
  * The Land of Water: Bulim, an old Chinese name for the far west, drawn here as the Aegean shore of
- * Macedon about 300 BC (Cassander at Pella, Demetrius Poliorcetes over the Greek cities, Olympus behind).
- * Doric temples, the phalanx with its sarissa, the royal tumulus of Vergina, triremes, olives, cypress and
- * round silver coin: record. The fisherman, the priestess and the harbour master are ours.
+ * Macedon about 220 BC, under the Antigonid king Philip V, with Olympus behind. Record: Doric temples, the
+ * phalanx with its sarissa, the royal tumulus of Vergina, triremes, olives, cypress, round silver coin,
+ * the Illyrian raiders who harried these coasts in their light boats (Queen Teuta's war with Rome was in
+ * 229), and the slingers with their cast lead bullets. He is given a sling here. The raiders on his road,
+ * the fisherman, the priestess and the harbour master are ours.
  *
  * Written by a throwaway generator from pieces (a keeper and his gate, a raft, a swing, a float, falling
  * stones); change the rows by hand freely. The marks are explained in `level.ts`.
@@ -16,6 +18,7 @@ const bulim: LevelFile = {
 	name: L('Land of Water', '불림'),
 	backdrop: 'bulim',
 	heading: -1,
+	weapon: 'sling',
 	guardians: [
 		{
 			id: 'fisher',
@@ -44,8 +47,8 @@ const bulim: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('T', 'h'),
-		text: L('산', ' ')
+		title: L('Out past the white temples', '흰 신전들을 지나'),
+		text: L('The sea runs on to the edge of the world. At the edge there is a pond with no bottom.', '바다는 세상 끝까지 이어진다. 그 끝에 바닥 없는 못이 있다.')
 	},
 	sections: [
 		{
@@ -62,7 +65,7 @@ const bulim: LevelFile = {
 				'                                     ooo     o    o o    ooo                        ',
 				'                                 c                                                  ',
 				'             o #####           ################                     o               ',
-				'               #####           ################           g    T                    ',
+				'               #####           ################           g    T k                  ',
 				'        o ##########           ###################   #################              ',
 				'  c       ##########           ###################   #################    P  P S  F ',
 				'####################           ###################   ###############################',
@@ -85,7 +88,7 @@ const bulim: LevelFile = {
 				'###########               ooo                                                                     B       ',
 				'###########                                      ooo                  ooo             ooo         B       ',
 				'###########                                                                                       B       ',
-				'########### L     G T      g    T  T                        P                                   P B P G F ',
+				'########### L     G T      g    T  T   k                    P                                   P B P G F ',
 				'############################################      r       ########     r      ####     r      ############',
 				'############################################~~~~~~~~~~~~~~########~~~~~~~~~~~~####~~~~~~~~~~~~############',
 				'############################################~~~~~~~~~~~~~~########~~~~~~~~~~~~####~~~~~~~~~~~~############',
@@ -107,14 +110,14 @@ const bulim: LevelFile = {
 				'                                                           ooo                               o   o              ',
 				'                                                                                            o     o             ',
 				'                                                                     oooooooo   ooo                             ',
-				'                                                            g    T              T                      c   H  P ',
+				'                                                            g    T              T    k                 c   H  P ',
 				'                                                     o ###################################           ###########',
 				'                                                       ###################################           ###########',
 				'                                                o ########################################           ###########',
 				'                B                                 ########################################           ###########',
 				'                B               ooo          #############################################           ###########',
 				'                B                          o #############################################           ###########',
-				' F  E  P      P B P G F                      #############################################           ###########',
+				' F  E  P   k  P B P G F                      #############################################           ###########',
 				'############################     r      ##################################################           ###########',
 				'############################~~~~~~~~~~~~##################################################~~~~~~~~~~~###########',
 				'############################~~~~~~~~~~~~##################################################~~~~~~~~~~~###########',

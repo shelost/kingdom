@@ -45,8 +45,8 @@ const passes: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('O', 'v'),
-		text: L('열', '두')
+		title: L('Over the twelfth pass', '열두째 고개를 넘다'),
+		text: L('The passes of the edge are behind him. Three rivers lie ahead: white, black and red.', '경계의 고개들을 넘었다. 앞에 세 강이 있다. 흰 강, 검은 강, 붉은 강.')
 	},
 	sections: [
 		{

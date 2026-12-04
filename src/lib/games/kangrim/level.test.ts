@@ -117,8 +117,8 @@ describe('the rules of the road', () => {
 		expect(s.body.x).toBeCloseTo(3.5);
 	});
 
-	it('a cairn gives one heart back, once', () => {
-		const s = makeSim(parseLevel(yard(['S    c   E', '##########'])));
+	it('a cairn gives one heart back, once, on the hard road', () => {
+		const s = makeSim(parseLevel(yard(['S    c   E', '##########'])), 'hard');
 		s.hearts = 1;
 		steps(s, 200, press({ x: 1 }));
 		expect(s.hearts).toBe(2);

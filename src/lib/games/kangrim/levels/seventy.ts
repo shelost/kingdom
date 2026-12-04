@@ -43,8 +43,8 @@ const seventy: LevelFile = {
 		}
 	],
 	ending: {
-		title: L('T', 'h'),
-		text: L('일', '흔')
+		title: L('Out of the seventy-eight paths', '일흔여덟 갈래를 벗어나다'),
+		text: L('Seventy-seven paths go nowhere. He kept to the red thread and took the seventy-eighth.', '일흔일곱 갈래는 어디로도 가지 않는다. 그는 붉은 실을 따라 일흔여덟째 길로 갔다.')
 	},
 	sections: [
 		{

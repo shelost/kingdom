@@ -1,5 +1,5 @@
-import { EMPTY, SOLID, STEP, TUNING, attach, makeBody, makePlatform, release, setTile, stepBody, tileAt, type Body, type Grid, type Pad, type Platform, type Tuning, type World } from './physics';
-import { WATER_DIP, isWet, sectionOf, type GhostSpot, type Level, type RaftSpot } from './level';
+import { EMPTY, PLANK, SOLID, STEP, TUNING, attach, floorBelow, makeBody, makePlatform, release, setTile, stepBody, tileAt, type Body, type Grid, type Pad, type Platform, type Tuning, type World } from './physics';
+import { WATER_DIP, isWet, sectionOf, type FoeSpot, type GhostSpot, type Level, type RaftSpot, type Weapon } from './level';
 
 /**
  * Kangrim's rules, with no three.js: hearts and rice cakes, the cord, road ghosts, guardians, rafts,
@@ -10,13 +10,24 @@ import { WATER_DIP, isWet, sectionOf, type GhostSpot, type Level, type RaftSpot 
  * press would lead to.
  */
 
-export const HEARTS = 3;
 export const CAKES = 3;
 
-/** What the player is pressing this frame. `jump`, `cord` and `give` are true on the frame they go down only. */
-export type Input = { x: number; jump: boolean; jumpHeld: boolean; down: boolean; cord: boolean; give: boolean };
+/**
+ * How hard the road is. Easy: five hearts, a cairn heals him whole, the riders and soldiers slower, the
+ * fire vents briefer, the thin air kinder. Hard: three hearts, a cairn heals one, everything quicker.
+ */
+export type Grade = 'easy' | 'hard';
+export const GRADES: Record<Grade, { hearts: number; heal: number; foe: number; ghost: number; stones: number; vent: number; air: number; shield: number }> = {
+	easy: { hearts: 5, heal: 5, foe: 0.85, ghost: 1, stones: 1.2, vent: 0.8, air: 0.6, shield: 9 },
+	hard: { hearts: 3, heal: 1, foe: 1.15, ghost: 1.3, stones: 0.8, vent: 1.2, air: 1.35, shield: 6 }
+};
+/** Hearts on the easy road, the most there are. */
+export const HEARTS = GRADES.easy.hearts;
 
-export const IDLE: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
+/** What the player is pressing this frame. `jump`, `cord`, `give` and `strike` are true on the frame they go down only. */
+export type Input = { x: number; jump: boolean; jumpHeld: boolean; down: boolean; cord: boolean; give: boolean; strike?: boolean };
+
+export const IDLE: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false, strike: false };
 
 export type Phase = 'play' | 'fallen' | 'won' | 'lost';
 
@@ -41,6 +52,13 @@ export type Boss = {
 	waves: { x: number; dir: 1 | -1; wait: number }[];
 	rocks: { x: number; clock: number; warned: boolean }[];
 };
+/** A rider who charges, or a soldier on his beat. Knocked down by a stamp from above or by the land's weapon. */
+export type Foe = { x: number; y: number; spot: FoeSpot; dir: 1 | -1; state: 'idle' | 'go' | 'down' | 'gone'; t: number };
+/** A bolt, an arrow or a sling stone in flight. */
+export type Shot = { x: number; y: number; vx: number; vy: number; t: number };
+export type Vent = { x: number; y: number; clock: number; state: 'off' | 'warn' | 'on' };
+export type Crumble = { cx: number; cy: number; state: 'firm' | 'shake' | 'gone'; t: number };
+export type Seat = { calm: number; lit: boolean };
 export type Lift = { platform: number; keeper: number; y0: number; y1: number; state: 'away' | 'rest' | 'up' | 'top' | 'down'; t: number };
 
 export type EventKind =
@@ -67,12 +85,25 @@ export type EventKind =
 	| 'quake'
 	| 'smite'
 	| 'win'
-	| 'lose';
+	| 'lose'
+	| 'charge'
+	| 'stomp'
+	| 'shoot'
+	| 'fell'
+	| 'air'
+	| 'flare'
+	| 'crumble'
+	| 'calm'
+	| 'lotus'
+	| 'sutra';
 
 export type SimEvent = { kind: EventKind; x: number; y: number; n: number };
 
 export type Sim = {
 	level: Level;
+	grade: Grade;
+	/** His tuning as the level sets it; `tune` is that, slowed by the thin air. */
+	base: Tuning;
 	tune: Tuning;
 	world: World;
 	t: number;
@@ -105,13 +136,30 @@ export type Sim = {
 	rafts: Raft[];
 	lifts: Lift[];
 	boss: Boss | null;
+	foes: Foe[];
+	shots: Shot[];
+	/** The land's weapon in his hand, and the seconds before it is ready again. */
+	weapon: Weapon | null;
+	reload: number;
+	/** A strike of the dagger, seconds since it was made. */
+	strikeT: number;
+	vents: Vent[];
+	crumbles: Crumble[];
+	seats: Seat[];
+	/** His breath on the plateau, 1 full; skins taken. */
+	air: number;
+	airTaken: Uint8Array;
+	sutraTaken: Uint8Array;
+	/** Seconds left of a sutra's keeping. */
+	shield: number;
+	maxHearts: number;
 	/** A hungry guardian within reach of a gift, or -1; a hook the cord would catch now, or -1. */
 	nearKeeper: number;
 	nearHook: number;
 	events: SimEvent[];
 	/** Frame time not yet spent, and presses not yet heard. */
 	acc: number;
-	pend: { jump: boolean; cord: boolean; give: boolean };
+	pend: { jump: boolean; cord: boolean; give: boolean; strike: boolean };
 };
 
 /* ------------------------------------------------------------------ numbers */
@@ -143,11 +191,39 @@ const BOSS_HIT = 0.9;
 const BOSS_R = 1.25;
 const WAVE_SPEED = 8.5;
 const WAVE_H = 0.95;
+/** A rider at the charge, a soldier on his beat and closing in, in metres a second (before the grade). */
+const RIDER_SPEED = 9;
+const RIDER_SEES = 30;
+const SOLDIER_WALK = 1.4;
+const SOLDIER_CHASE = 2.6;
+const FOE_DOWN = 1.3;
+/** The weapons: how fast the shot flies, how it drops, how far it goes, the wait between shots. */
+export const WEAPONS: Record<Weapon, { speed: number; lift: number; fall: number; range: number; wait: number; reach?: number }> = {
+	dagger: { speed: 0, lift: 0, fall: 0, range: 0, wait: 0.34, reach: 1.7 },
+	crossbow: { speed: 24, lift: 0, fall: 0, range: 19, wait: 1.0 },
+	bow: { speed: 19, lift: 1.5, fall: 6, range: 15, wait: 0.42 },
+	sling: { speed: 14, lift: 5, fall: 22, range: 12, wait: 0.6 }
+};
+const VENT_OFF = 1.9;
+const VENT_WARN = 0.6;
+const VENT_ON = 1.1;
+const VENT_H = 2.6;
+const CRUMBLE_SHAKE = 0.42;
+const CRUMBLE_BACK = 3.6;
+/** Seconds sitting still on the seat before the lotus comes up. */
+const CALM = 1.3;
+/** A full breath lasts this long on the plateau (before the grade); under `AIR_LOW` he slows, to `AIR_SLOW` of his pace at none. */
+const AIR_LAST = 24;
+const AIR_LOW = 0.45;
+const AIR_SLOW = 0.55;
 
 /* ------------------------------------------------------------------ making one */
 
-export function makeSim(level: Level): Sim {
-	const tune: Tuning = { ...TUNING, ...level.file.tuning };
+export function makeSim(level: Level, grade: Grade = 'easy'): Sim {
+	const base: Tuning = { ...TUNING, ...level.file.tuning };
+	const tune: Tuning = { ...base };
+	const G = GRADES[grade];
+	const ventEvery = VENT_OFF + VENT_WARN + VENT_ON * G.vent;
 	const grid: Grid = { w: level.grid.w, h: level.grid.h, cells: level.grid.cells.slice() };
 	const platforms: Platform[] = [];
 	const rafts: Raft[] = level.rafts.map((spot, i) => {
@@ -167,6 +243,8 @@ export function makeSim(level: Level): Sim {
 	body.grounded = true;
 	return {
 		level,
+		grade,
+		base,
 		tune,
 		world: { grid, platforms },
 		t: 0,
@@ -176,7 +254,8 @@ export function makeSim(level: Level): Sim {
 		body,
 		lastX: body.x,
 		lastY: body.y,
-		hearts: HEARTS,
+		hearts: G.hearts,
+		maxHearts: G.hearts,
 		coins: 0,
 		cakes: CAKES,
 		bound: 0,
@@ -207,11 +286,23 @@ export function makeSim(level: Level): Sim {
 		rafts,
 		lifts,
 		boss: level.boss && level.file.boss ? { x: level.boss.x, y: level.boss.y, hp: level.file.boss.hp, max: level.file.boss.hp, state: 'wait', t: 0, round: 0, waves: [], rocks: [] } : null,
+		foes: level.foes.map((spot, i) => ({ x: spot.x, y: spot.y, spot, dir: spot.kind === 'rider' ? (-level.file.heading as 1 | -1) : i % 2 ? 1 : -1, state: spot.kind === 'rider' ? 'idle' : 'go', t: 0 })),
+		shots: [],
+		weapon: level.file.weapon ?? null,
+		reload: 0,
+		strikeT: -1,
+		vents: level.vents.map((v, i) => ({ x: v.x, y: v.y, clock: (i * 1.37) % ventEvery, state: 'off' })),
+		crumbles: level.crumbles.map(([cx, cy]) => ({ cx, cy, state: 'firm', t: 0 })),
+		seats: level.seats.map(() => ({ calm: 0, lit: false })),
+		air: 1,
+		airTaken: new Uint8Array(level.airs.length),
+		sutraTaken: new Uint8Array(level.sutras.length),
+		shield: 0,
 		nearKeeper: -1,
 		nearHook: -1,
 		events: [],
 		acc: 0,
-		pend: { jump: false, cord: false, give: false }
+		pend: { jump: false, cord: false, give: false, strike: false }
 	};
 }
 
@@ -232,6 +323,14 @@ export function cloneSim(s: Sim): Sim {
 		rafts: s.rafts.map((r) => ({ ...r })),
 		lifts: s.lifts.map((l) => ({ ...l })),
 		boss: s.boss ? { ...s.boss, waves: s.boss.waves.map((w) => ({ ...w })), rocks: s.boss.rocks.map((r) => ({ ...r })) } : null,
+		tune: { ...s.tune },
+		foes: s.foes.map((f) => ({ ...f })),
+		shots: s.shots.map((o) => ({ ...o })),
+		vents: s.vents.map((v) => ({ ...v })),
+		crumbles: s.crumbles.map((c) => ({ ...c })),
+		seats: s.seats.map((c) => ({ ...c })),
+		airTaken: s.airTaken.slice(),
+		sutraTaken: s.sutraTaken.slice(),
 		events: [],
 		pend: { ...s.pend }
 	};
@@ -241,7 +340,7 @@ export function cloneSim(s: Sim): Sim {
 
 /** Spend a frame's time in fixed steps. A press is heard by the first step taken, however late that is. */
 /** One step's input, written over each step: nothing is made in the loop. */
-const SUB: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
+const SUB: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false, strike: false };
 /** What his legs are told once the level is over: the walk out through the gate, then stillness. */
 const OVER: Pad = { x: 0, jump: false, jumpHeld: false, down: false };
 
@@ -249,6 +348,7 @@ export function advance(s: Sim, input: Input, dt: number): void {
 	s.pend.jump ||= input.jump;
 	s.pend.cord ||= input.cord;
 	s.pend.give ||= input.give;
+	s.pend.strike ||= !!input.strike;
 	s.acc = Math.min(s.acc + dt, STEP * 8);
 	while (s.acc >= STEP) {
 		s.acc -= STEP;
@@ -258,8 +358,9 @@ export function advance(s: Sim, input: Input, dt: number): void {
 		SUB.jump = s.pend.jump;
 		SUB.cord = s.pend.cord;
 		SUB.give = s.pend.give;
+		SUB.strike = s.pend.strike;
 		stepSim(s, SUB);
-		s.pend.jump = s.pend.cord = s.pend.give = false;
+		s.pend.jump = s.pend.cord = s.pend.give = s.pend.strike = false;
 	}
 }
 
@@ -298,6 +399,7 @@ function place(s: Sim, invuln: number): void {
 	s.hook = -1;
 	s.lash = null;
 	s.invuln = invuln;
+	s.air = 1;
 }
 
 /** The hook the cord would catch if thrown now, or -1: above the hand, within the rope's reach, not behind him. */
@@ -367,6 +469,16 @@ export function stepSim(s: Sim, input: Input): void {
 	s.phaseT += dt;
 	if (s.invuln > 0) s.invuln -= dt;
 	if (s.cordWait > 0) s.cordWait -= dt;
+	if (s.reload > 0) s.reload -= dt;
+	if (s.shield > 0) s.shield -= dt;
+	if (s.strikeT >= 0 && (s.strikeT += dt) > 0.28) s.strikeT = -1;
+	// the thin air: his breath runs down, and under a point his legs go slow
+	if (level.file.thin && s.phase === 'play') {
+		s.air = Math.max(0, s.air - (dt * GRADES[s.grade].air) / AIR_LAST);
+		const k = s.air >= AIR_LOW ? 1 : AIR_SLOW + (1 - AIR_SLOW) * (s.air / AIR_LOW);
+		s.tune.run = s.base.run * k;
+		s.tune.sprint = s.base.sprint * k;
+	}
 
 	/* ---- rafts and lifts move first, so whoever rides them is carried this step */
 	for (const r of s.rafts) {
@@ -492,12 +604,14 @@ export function stepSim(s: Sim, input: Input): void {
 					s.hook = hook;
 					s.lash = null;
 					say(s, 'hook', h.x, h.y, hook);
-				} else {
+				} else if (!lashed && s.weapon) fire(s);
+				else {
 					s.lash = { t: 0, dir: b.face };
 					say(s, 'cord', b.x, b.y + 1.2, b.face);
 				}
 			}
 		}
+		if (input.strike && s.weapon && !b.rope) fire(s);
 	}
 
 	s.lastX = b.x;
@@ -560,10 +674,40 @@ export function stepSim(s: Sim, input: Input): void {
 		if (Math.abs(c.x - b.x) > 1.2 || b.y < c.y - 0.6 || b.y > c.y + 3) continue;
 		if (!s.reached[i]) {
 			s.reached[i] = true;
-			if (s.hearts < HEARTS) s.hearts++;
+			s.hearts = Math.min(s.maxHearts, s.hearts + GRADES[s.grade].heal);
 			say(s, 'cairn', c.x, c.y, i);
 		}
 		if (i > s.checkpoint) s.checkpoint = i;
+	}
+	for (let i = 0; i < level.airs.length; i++) {
+		const a = level.airs[i];
+		if (s.airTaken[i] || Math.abs(a.x - b.x) > b.hw + 0.5 || a.y < b.y - 0.5 || a.y > b.y + b.h + 0.5) continue;
+		s.airTaken[i] = 1;
+		s.air = 1;
+		say(s, 'air', a.x, a.y, i);
+	}
+	for (let i = 0; i < level.sutras.length; i++) {
+		const u = level.sutras[i];
+		if (s.sutraTaken[i] || Math.abs(u.x - b.x) > b.hw + 0.5 || u.y < b.y - 0.5 || u.y > b.y + b.h + 0.5) continue;
+		s.sutraTaken[i] = 1;
+		s.shield = GRADES[s.grade].shield;
+		say(s, 'sutra', u.x, u.y, i);
+	}
+	// a seat of meditation: sitting still on it brings up the lotus leaves of the stretch beyond
+	for (let i = 0; i < level.seats.length; i++) {
+		const st = level.seats[i];
+		const c = s.seats[i];
+		if (c.lit) continue;
+		const on = b.grounded && Math.abs(b.x - st.x) < 0.9 && Math.abs(b.y - st.y) < 0.4;
+		if (on && input.x === 0 && !input.jump && !input.cord) {
+			if (c.calm === 0) say(s, 'calm', st.x, st.y, i);
+			c.calm += dt;
+			if (c.calm >= CALM) {
+				c.lit = true;
+				for (const [lx, ly] of st.lotus) setTile(world.grid, lx, ly, PLANK);
+				say(s, 'lotus', st.x, st.y, i);
+			}
+		} else c.calm = 0;
 	}
 	const cx = Math.floor(b.x);
 	const cy = Math.floor(b.y + 0.35);
@@ -617,7 +761,7 @@ function stepWorld(s: Sim, dt: number): void {
 		const dx = b.x - g.x;
 		const sees = live && Math.abs(dx) < 5.5 && Math.abs(b.y + 0.9 - g.y) < 2.4 && b.x > g.spot.min - 1 && b.x < g.spot.max + 1;
 		if (sees && Math.abs(dx) > 0.2) g.dir = dx > 0 ? 1 : -1;
-		g.x += g.dir * (sees ? GHOST_CHASE : GHOST_DRIFT) * dt;
+		g.x += g.dir * (sees ? GHOST_CHASE : GHOST_DRIFT) * GRADES[s.grade].ghost * dt;
 		if (g.x <= g.spot.min) {
 			g.x = g.spot.min;
 			if (!sees) g.dir = 1;
@@ -626,10 +770,20 @@ function stepWorld(s: Sim, dt: number): void {
 			if (!sees) g.dir = -1;
 		}
 		g.y = g.spot.y + Math.sin(g.t * 2.1) * 0.16;
-		if (live && Math.abs(g.x - b.x) < b.hw + GHOST_R * 0.8 && g.y > b.y - GHOST_R * 0.8 && g.y < b.y + b.h + GHOST_R * 0.8) hurt(s, g.x);
+		if (live && Math.abs(g.x - b.x) < b.hw + GHOST_R * 0.8 && g.y > b.y - GHOST_R * 0.8 && g.y < b.y + b.h + GHOST_R * 0.8) {
+			// under a sutra's keeping a ghost that touches him is bound, not he
+			if (s.shield > 0) {
+				g.state = 'bound';
+				g.t = 0;
+				s.bound++;
+				say(s, 'bind', g.x, g.y);
+			} else hurt(s, g.x);
+		}
 	}
 
 	if (s.boss) stepBoss(s, dt);
+	stepFoes(s, dt);
+	stepGround(s, dt);
 
 	for (const d of s.droppers) {
 		// stones fall only where someone is near to mind them
@@ -640,7 +794,7 @@ function stepWorld(s: Sim, dt: number): void {
 			say(s, 'warn', d.x, d.y);
 		}
 		if (d.clock <= 0) {
-			d.clock += STONE_EVERY;
+			d.clock += STONE_EVERY * GRADES[s.grade].stones;
 			d.warned = false;
 			s.stones.push({ x: d.x, y: d.y, vy: 0 });
 		}
@@ -654,6 +808,160 @@ function stepWorld(s: Sim, dt: number): void {
 		if (struck || tileAt(world.grid, Math.floor(o.x), Math.floor(o.y - STONE_R)) === SOLID || o.y < -3) {
 			if (o.y > -3) say(s, 'crack', o.x, o.y);
 			s.stones.splice(i, 1);
+		}
+	}
+}
+
+/** The width and height of a foe, by kind. */
+export const foeBox = (f: Foe) => (f.spot.kind === 'rider' ? { hw: 0.85, h: 2.5 } : { hw: 0.4, h: 1.8 });
+const alive = (f: Foe) => f.state === 'idle' || f.state === 'go';
+
+function knock(s: Sim, f: Foe): void {
+	f.state = 'down';
+	f.t = 0;
+	say(s, 'fell', f.x, f.y, s.foes.indexOf(f));
+}
+
+/** The land's weapon: the dagger strikes what is close ahead; the rest loose a shot. */
+function fire(s: Sim): void {
+	if (!s.weapon || s.reload > 0) return;
+	const w = WEAPONS[s.weapon];
+	const b = s.body;
+	s.reload = w.wait;
+	if (w.reach) {
+		s.strikeT = 0;
+		for (const f of s.foes) {
+			const ahead = (f.x - b.x) * b.face;
+			if (alive(f) && ahead > -0.4 && ahead < w.reach + foeBox(f).hw && Math.abs(f.y - b.y) < 1.6) knock(s, f);
+		}
+	} else s.shots.push({ x: b.x + b.face * 0.5, y: b.y + 1.3, vx: b.face * w.speed, vy: w.lift, t: 0 });
+	say(s, 'shoot', b.x, b.y + 1.3, b.face);
+}
+
+/** A foe in the weapon's way ahead, close enough to be worth a shot: for the pilot, and the prompt. */
+export function foeInRange(s: Sim): boolean {
+	if (!s.weapon) return false;
+	const w = WEAPONS[s.weapon];
+	const reach = w.reach ? w.reach + 0.6 : w.range * 0.8;
+	const b = s.body;
+	for (const f of s.foes) {
+		const ahead = (f.x - b.x) * b.face;
+		if (alive(f) && ahead > 0 && ahead < reach && Math.abs(f.y - b.y) < 2.2) return true;
+	}
+	return false;
+}
+
+/** Riders at the charge and soldiers on their beat; the shots that fly at them. */
+function stepFoes(s: Sim, dt: number): void {
+	const { level, body: b, world } = s;
+	const live = s.phase === 'play';
+	const G = GRADES[s.grade];
+	for (const f of s.foes) {
+		f.t += dt;
+		if (f.state === 'gone') continue;
+		if (f.state === 'down') {
+			if (f.t > FOE_DOWN) f.state = 'gone';
+			continue;
+		}
+		if (f.spot.kind === 'rider') {
+			if (f.state === 'idle') {
+				const ahead = (f.x - b.x) * level.file.heading;
+				if (!live || ahead <= 0 || ahead > RIDER_SEES) continue;
+				f.state = 'go';
+				f.t = 0;
+				say(s, 'charge', f.x, f.y + 2);
+			}
+			f.x += f.dir * RIDER_SPEED * G.foe * dt;
+			const fy = floorBelow(world, f.x, f.y + 1.2);
+			f.y = fy > f.y - 1.5 ? fy : f.y - 10 * dt;
+			if ((f.x - b.x) * f.dir > 45 || f.x < -4 || f.x > level.w + 4 || f.y < -4) f.state = 'gone';
+		} else {
+			const dx = b.x - f.x;
+			const sees = live && Math.abs(dx) < 6.5 && Math.abs(b.y - f.y) < 1.6 && b.x > f.spot.min - 1 && b.x < f.spot.max + 1;
+			if (sees && Math.abs(dx) > 0.3) f.dir = dx > 0 ? 1 : -1;
+			f.x += f.dir * (sees ? SOLDIER_CHASE : SOLDIER_WALK) * G.foe * dt;
+			if (f.x <= f.spot.min) {
+				f.x = f.spot.min;
+				if (!sees) f.dir = 1;
+			} else if (f.x >= f.spot.max) {
+				f.x = f.spot.max;
+				if (!sees) f.dir = -1;
+			}
+		}
+		if (!live) continue;
+		const { hw, h } = foeBox(f);
+		if (Math.abs(f.x - b.x) < b.hw + hw && b.y < f.y + h && b.y + b.h > f.y + 0.1) {
+			// a stamp from above knocks him down and springs off him; anything else is a blow
+			if (b.vy < 0 && b.y > f.y + h * 0.55) {
+				knock(s, f);
+				b.vy = s.tune.jump * 0.62;
+				b.grounded = false;
+				b.on = -1;
+				say(s, 'stomp', f.x, f.y + h);
+			} else hurt(s, f.x);
+		}
+	}
+	for (let i = s.shots.length - 1; i >= 0; i--) {
+		const o = s.shots[i];
+		const w = WEAPONS[s.weapon ?? 'bow'];
+		o.t += dt;
+		o.vy -= w.fall * dt;
+		o.x += o.vx * dt;
+		o.y += o.vy * dt;
+		let spent = Math.abs(o.vx) * o.t > w.range || tileAt(world.grid, Math.floor(o.x), Math.floor(o.y)) === SOLID || o.y < -3;
+		for (const f of s.foes) {
+			if (spent || !alive(f)) continue;
+			const { hw, h } = foeBox(f);
+			if (Math.abs(o.x - f.x) < hw + 0.25 && o.y > f.y - 0.2 && o.y < f.y + h + 0.2) {
+				knock(s, f);
+				spent = true;
+			}
+		}
+		if (spent) s.shots.splice(i, 1);
+	}
+}
+
+/** What the ground does: hurdles across the road, fire vents that flare by turns, mud brick that gives way. */
+function stepGround(s: Sim, dt: number): void {
+	const { level, body: b, world } = s;
+	const live = s.phase === 'play';
+	if (live) {
+		for (const hd of level.hurdles) {
+			if (Math.abs(hd.x - b.x) < b.hw + 0.38 && b.y < hd.y + (hd.tall ? 1.85 : 0.85) && b.y + b.h > hd.y) hurt(s, hd.x);
+		}
+	}
+	const G = GRADES[s.grade];
+	const on = VENT_ON * G.vent;
+	const every = VENT_OFF + VENT_WARN + on;
+	for (let i = 0; i < s.vents.length; i++) {
+		const v = s.vents[i];
+		v.clock = (v.clock + dt) % every;
+		const was = v.state;
+		v.state = v.clock < VENT_OFF ? 'off' : v.clock < VENT_OFF + VENT_WARN ? 'warn' : 'on';
+		if (v.state === 'on' && was !== 'on' && Math.abs(v.x - b.x) < 30) say(s, 'flare', v.x, v.y, i);
+		if (live && v.state === 'on' && Math.abs(v.x - b.x) < b.hw + 0.45 && b.y < v.y + VENT_H) hurt(s, v.x + (b.x >= v.x ? -0.01 : 0.01));
+	}
+	for (const c of s.crumbles) {
+		if (c.state === 'firm') {
+			if (live && b.grounded && b.on < 0 && Math.abs(b.y - (c.cy + 1)) < 0.06 && Math.abs(b.x - (c.cx + 0.5)) < b.hw + 0.5) {
+				c.state = 'shake';
+				c.t = 0;
+			}
+		} else if (c.state === 'shake') {
+			c.t += dt;
+			if (c.t >= CRUMBLE_SHAKE) {
+				c.state = 'gone';
+				c.t = 0;
+				setTile(world.grid, c.cx, c.cy, EMPTY);
+				say(s, 'crumble', c.cx + 0.5, c.cy + 0.5);
+			}
+		} else {
+			c.t += dt;
+			const inside = Math.abs(b.x - (c.cx + 0.5)) < b.hw + 0.5 && b.y < c.cy + 1 && b.y + b.h > c.cy;
+			if (c.t >= CRUMBLE_BACK && !inside) {
+				c.state = 'firm';
+				setTile(world.grid, c.cx, c.cy, PLANK);
+			}
 		}
 	}
 }
