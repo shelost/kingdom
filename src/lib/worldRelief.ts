@@ -10,13 +10,16 @@
  */
 import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
-import { MAP_TERRAIN, MAP_TERRAIN_FINE } from '$lib/mapTerrain';
+import { loadDetailDem } from '$lib/detailDem';
+import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE } from '$lib/mapTerrain';
 
 export interface WorldDem {
 	world: Int16Array;
 	samhan: Int16Array | null;
 	/** The close bake over the peninsula and its islands (MAP_TERRAIN_FINE), when it loaded. */
 	fine: Int16Array | null;
+	/** The detail bakes (MAP_TERRAIN_DETAIL), when they loaded. */
+	detail: Int16Array | null;
 }
 
 let loading: Promise<WorldDem> | null = null;
@@ -29,12 +32,18 @@ const bin = (src: string) =>
 
 /** Both elevation bakes, fetched once per page. */
 export function loadWorldDem(): Promise<WorldDem> {
-	loading ??= Promise.all([bin('/map-world-terrain.bin'), bin('/map-terrain.bin'), bin('/map-terrain-fine.bin')]).then(([world, samhan, fine]) => {
+	loading ??= Promise.all([
+		bin('/map-world-terrain.bin'),
+		bin('/map-terrain.bin'),
+		bin('/map-terrain-fine.bin'),
+		loadDetailDem()
+	]).then(([world, samhan, fine, detail]) => {
 		if (!world || world.length !== WORLD_DEM.n * WORLD_DEM.n) throw new Error('map-world-terrain.bin missing');
 		return {
 			world,
 			samhan: samhan && samhan.length === MAP_TERRAIN.nx * MAP_TERRAIN.ny ? samhan : null,
-			fine: fine && fine.length === MAP_TERRAIN_FINE.nx * MAP_TERRAIN_FINE.ny ? fine : null
+			fine: fine && fine.length === MAP_TERRAIN_FINE.nx * MAP_TERRAIN_FINE.ny ? fine : null,
+			detail
 		};
 	});
 	loading.catch(() => (loading = null));
@@ -102,7 +111,7 @@ function sample(g: Int16Array, nx: number, ny: number, gx: number, gy: number): 
  * Catmull–Rom across 4 × 4 samples: slopes run on smoothly from cell to cell, so a close
  * view's hillshade shows hills, not the bilinear grid's square facets.
  */
-function sampleSmooth(g: Int16Array, nx: number, ny: number, gx: number, gy: number): number {
+function sampleSmooth(g: Int16Array, nx: number, ny: number, gx: number, gy: number, offset = 0): number {
 	const x = Math.max(0, Math.min(nx - 1.0001, gx));
 	const y = Math.max(0, Math.min(ny - 1.0001, gy));
 	const i = Math.floor(x);
@@ -112,7 +121,7 @@ function sampleSmooth(g: Int16Array, nx: number, ny: number, gx: number, gy: num
 	const cr = (a: number, b: number, c: number, d: number, t: number) =>
 		b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
 	const row = (jj: number) => {
-		const r = Math.max(0, Math.min(ny - 1, jj)) * nx;
+		const r = offset + Math.max(0, Math.min(ny - 1, jj)) * nx;
 		const at = (ii: number) => g[r + Math.max(0, Math.min(nx - 1, ii))];
 		return cr(at(i - 1), at(i), at(i + 1), at(i + 2), tx);
 	};
@@ -136,9 +145,22 @@ function realAt(dem: WorldDem, fx: number, fy: number): number {
 	if (edgeF <= 0) return near;
 	const fc = f.w / (f.nx - 1);
 	const fine = sampleSmooth(dem.fine, f.nx, f.ny, (fx - f.x) / fc, (fy - f.y) / fc);
-	if (edgeF >= FINE_BLEND) return fine;
-	const s = smooth(edgeF / FINE_BLEND);
-	return near * (1 - s) + fine * s;
+	const close = edgeF >= FINE_BLEND ? fine : near * (1 - smooth(edgeF / FINE_BLEND)) + fine * smooth(edgeF / FINE_BLEND);
+	return detailAt(dem, fx, fy, close);
+}
+
+/** The detail bakes, eased in over the outer tenth of their boxes. */
+function detailAt(dem: WorldDem, fx: number, fy: number, under: number): number {
+	if (!dem.detail) return under;
+	for (const b of MAP_TERRAIN_DETAIL.boxes) {
+		const edge = Math.min(fx - b.x, b.x + b.w - fx, fy - b.y, b.y + b.h - fy);
+		if (edge <= 0) continue;
+		const c = b.w / (b.nx - 1);
+		const v = sampleSmooth(dem.detail, b.nx, b.ny, (fx - b.x) / c, (fy - b.y) / c, b.offset);
+		const band = Math.min(b.w, b.h) * 0.1;
+		return edge >= band ? v : under + (v - under) * smooth(edge / band);
+	}
+	return under;
 }
 
 /** Sheet units over which the close bake fades into the peninsula's. */
@@ -479,7 +501,7 @@ export function reliefFor(
 	/** The frame whose vertical scale the heights take; the field's own by default. */
 	vertScope: CosmosScope = scope
 ): ReliefField {
-	const key = `r22|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}`;
+	const key = `r22|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
@@ -667,7 +689,7 @@ function taperToParent(h: Float32Array, nx: number, ny: number, box: SheetBox, p
  * ground that appears once the view comes in on Samhan.
  */
 export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): ReliefField {
-	const key = `inset|r22|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}`;
+	const key = `inset|r22|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = insets.get(key);
 	if (hit) return hit;
 	if (insets.size > 4) insets.clear();
@@ -746,7 +768,7 @@ export function reliefWindow(
 	squash = 1
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r22|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r22|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();
@@ -816,6 +838,11 @@ export function reliefWindow(
 	if (parent === 'world' || parent === 'cosmos') flattenPads(m, nx, ny, box, land);
 	if (cosmos && abyss) raisePondIsland(m, nx, ny, box, abyss, dead);
 	const vert = vertOf(vertScope) * squash;
+	/**
+	 * The close patch is drawn over the water, so a deep sea floor would show as a dark curtain
+	 * under every coast. Coming in close, the floor rises toward the surface.
+	 */
+	const seaVert = SEA_SCALE * vert * squash * squash;
 	const h = new Float32Array(n);
 	let minH = 0;
 	let maxH = 0;
@@ -825,7 +852,7 @@ export function reliefWindow(
 				? m[p] * vert
 				: dead?.[p]
 					? Math.max(m[p], CHASM) * vert
-					: Math.max(m[p], DEEP) * SEA_SCALE * vert;
+					: Math.max(m[p], DEEP) * seaVert;
 		h[p] = v;
 		if (inside && !inside[p]) continue;
 		minH = Math.min(minH, v);

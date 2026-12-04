@@ -41,6 +41,7 @@
 	import KitLabel from '../../KitLabel.svelte';
 	import CosmosGods, { GOD_REALMS, type GodSpot } from './CosmosGods.svelte';
 	import CosmosHanul from './CosmosHanul.svelte';
+	import HolyFlame from './HolyFlame.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
@@ -380,8 +381,12 @@
 		if (!gods || !view3d || beginning || scope === 'cosmos' || !field) return null;
 		setFishEye(fish);
 		const keep = new Set(EARTH_GODS[scope]);
-		/** A figure is a share of the frame's width, so it reads the same at each scope. */
-		const height = fitWidth * (scope === 'samhan' ? 0.16 : scope === 'sphere' ? 0.12 : 0.09);
+		/**
+		 * A figure is a share of the frame's width, so it reads the same at each scope; coming in close
+		 * it shrinks on the ground (growing a little on screen), so the gods do not bury the sites.
+		 */
+		const near = (1 / Math.max(1, kit.zoom.k)) ** 0.8;
+		const height = fitWidth * (scope === 'samhan' ? 0.16 : scope === 'sphere' ? 0.12 : 0.09) * near;
 		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
@@ -393,7 +398,7 @@
 			return placed(x + sheet(east), y + sheet(south), up);
 		};
 		/** At a place of the map (flat sheet units), offset by world units east and south. */
-		const near = (id: string, east = 0, south = 0) => {
+		const atPlace = (id: string, east = 0, south = 0) => {
 			const pl = PLACES[id as keyof typeof PLACES] as Place | undefined;
 			if (!pl) return null;
 			const [fx, fy] = fishEye(pl.x, pl.y);
@@ -412,16 +417,66 @@
 		const off = scope === 'samhan' ? 0.25 : 0.7;
 		put('dragonking', wading(129.9, 37.2, h * off));
 		put('rabbitking', wading(125.6, 35.6, -h * off));
-		put('sulmun', near('halla'));
+		put('sulmun', atPlace('halla'));
 		put('jeonggyeon', at(128.12, 35.8));
 		/* the cave where the three valleys meet: each sister stands toward her own mountain */
 		const one = scope !== 'samhan';
-		put('narim', near('steam_cavern', one ? 0 : h * 0.24, one ? 0 : h * 0.1));
-		put('golhwa', near('steam_cavern', -h * 0.24, -h * 0.08));
-		put('hyulle', near('steam_cavern', -h * 0.04, h * 0.22));
+		put('narim', atPlace('steam_cavern', one ? 0 : h * 0.24, one ? 0 : h * 0.1));
+		put('golhwa', atPlace('steam_cavern', -h * 0.24, -h * 0.08));
+		put('hyulle', atPlace('steam_cavern', -h * 0.04, h * 0.22));
 		return { spots, height };
 	});
 	const anyGods = $derived(godSpots ?? earthGods);
+
+	/** The large islands that are not a realm of their own, named small in Samhan. */
+	const ISLANDS = [
+		{ id: 'geoje', en: 'Geoje', ko: '거제도', lon: 128.62, lat: 34.88 },
+		{ id: 'jindo', en: 'Jindo', ko: '진도', lon: 126.26, lat: 34.46 },
+		{ id: 'ganghwa', en: 'Ganghwa', ko: '강화도', lon: 126.46, lat: 37.7 }
+	];
+	const islands = $derived.by(() => {
+		if (scope !== 'samhan' || beginning || select || !(labels || gods)) return [];
+		setFishEye(fish);
+		return ISLANDS.map((i) => ({ ...i, at: placed(...cosmosProject(i.lon, i.lat), 0) }));
+	});
+
+	/**
+	 * The holy sites of the Gods view: where the myths happened, at their real places.
+	 * `near`: in the cluster around Surabol, shown only once the view comes in close.
+	 * Record and legend: Nangsan, Golhwa (Yeongcheon) and Hyeollye (Cheongdo, the least sure)
+	 * are the Samguk Sagi's three great mountains; the wells, the forest, Gujibong, Samseonghyeol,
+	 * Chisullyeong and the Girin cave are real places with their legends. The cave in the gorge
+	 * and the Wood Island fire's exact rock are the chronicle's.
+	 */
+	/** `hang`: where the name sits off its point, so the Surabol cluster's names do not stack (above by default). */
+	type Holy = { id: string; en: string; ko: string; lon: number; lat: number; icon: string; wiki?: string; near?: boolean; flame?: boolean; hang?: 'right' | 'below' };
+	const HOLY: Holy[] = [
+		{ id: 'paektu', en: 'Mt. Taebek', ko: '태백산', lon: 128.0775, lat: 42.0063, icon: 'landscape', wiki: 'paektu' },
+		{ id: 'jumong_cavern', en: 'Jumong Cavern', ko: '주몽굴 (기린굴)', lon: 125.755, lat: 39.035, icon: 'dark_mode' },
+		{ id: 'mt_narim', en: 'Mt. Narim', ko: '나림산 (낭산)', lon: 129.232, lat: 35.829, icon: 'landscape', wiki: 'narim', hang: 'right' },
+		{ id: 'mt_golhwa', en: 'Mt. Golhwa', ko: '골화산', lon: 128.943, lat: 35.958, icon: 'landscape', wiki: 'golhwa' },
+		{ id: 'mt_hyulle', en: 'Mt. Hyullé', ko: '혈례산', lon: 128.78, lat: 35.68, icon: 'landscape', wiki: 'hyulle' },
+		{ id: 'steam_cavern', en: 'Cave of the Three Mountains', ko: '삼산굴', lon: 128.985, lat: 35.826, icon: 'dark_mode', wiki: 'steam_cavern' },
+		{ id: 'alyoung_well', en: 'Alyoung Well', ko: '알영정', lon: 129.2105, lat: 35.8233, icon: 'water_drop', wiki: 'alyoung_well', near: true },
+		{ id: 'najeong', en: 'Najeong Well', ko: '나정', lon: 129.2146, lat: 35.8192, icon: 'egg', wiki: 'hyukgose', near: true, hang: 'below' },
+		{ id: 'gyerim', en: 'Gyerim Forest', ko: '계림', lon: 129.2195, lat: 35.8378, icon: 'forest', wiki: 'alji', near: true },
+		{ id: 'yearning_stone', en: 'Yearning Stone', ko: '망부석', lon: 129.326, lat: 35.659, icon: 'pentagon', wiki: 'yearning_stone' },
+		{ id: 'gujibong', en: 'Gujibong', ko: '구지봉', lon: 128.8786, lat: 35.2387, icon: 'egg', wiki: 'suro' },
+		{ id: 'samseonghyeol', en: 'Three Princes’ Well', ko: '삼성혈', lon: 126.5292, lat: 33.5045, icon: 'water_drop', wiki: 'samseonghyeol', near: true },
+		{ id: 'momal_fire', en: 'Sacred Flame of Momal', ko: '모말성화', lon: 129.33, lat: 34.4, icon: 'local_fire_department', wiki: 'momal-fire', flame: true }
+	];
+	/** In close enough that the sites around Surabol stand apart. */
+	const closeIn = $derived(kit.zoom.k > 4);
+	const holy = $derived.by(() => {
+		if (!gods || !view3d || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
+		setFishEye(fish);
+		return HOLY.filter((h) => (scope === 'samhan' ? !h.near || closeIn : !h.near && h.icon !== 'water_drop')).map((h) => ({
+			...h,
+			at: placed(...cosmosProject(h.lon, h.lat), 0)
+		}));
+	});
+	/** The fire's height: a little under a god's. */
+	const flameH = $derived(anyGods ? anyGods.height * 0.8 : 0);
 
 	/**
 	 * Reframe when the scope, the relief, or the loaded ground changes.
@@ -788,6 +843,21 @@
 	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} />
 {/if}
 
+{#each islands as i (i.id)}
+	<KitLabel at={i.at} tone="note" size="xs" minor moveDelay={0}>
+		<span class="island">{ko ? i.ko : i.en}</span>
+	</KitLabel>
+{/each}
+
+{#each holy as h (h.id)}
+	{#if h.flame && flameH > 0}
+		<HolyFlame at={h.at} height={flameH} />
+	{/if}
+	<KitLabel at={h.at} lift={!h.hang} aside={h.hang === 'right'} tone="note" size="xs" moveDelay={0} onclick={h.wiki && onwiki ? () => onwiki(h.wiki!) : undefined}>
+		<span class={['holy', { below: h.hang === 'below' }]}><span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}</span>
+	</KitLabel>
+{/each}
+
 {#if hanul}
 	<CosmosHanul
 		at={hanul.at}
@@ -973,6 +1043,33 @@
 		}
 	}
 
+	.island {
+		font-style: italic;
+		font-size: 0.9em;
+		letter-spacing: 0.04em;
+		white-space: nowrap;
+		color: color-mix(in srgb, var(--fg) 70%, transparent);
+		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+	}
+	.holy {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2em;
+		white-space: nowrap;
+		font-weight: 600;
+		color: #8a5a00;
+		padding: 0.1em 0.5em 0.1em 0.3em;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--bg) 82%, transparent);
+		box-shadow: 0 0 0 1px color-mix(in srgb, #c8961e 55%, transparent);
+		& .material-symbols-outlined {
+			font-size: 1.25em;
+		}
+		/* centred on its point, then dropped a little more than half its height: top edge just under the point */
+		&.below {
+			translate: 0 1.1em;
+		}
+	}
 	.place {
 		display: inline-flex;
 		align-items: center;

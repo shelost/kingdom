@@ -7,7 +7,8 @@
  * the standing polities change.
  */
 import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
-import type { MapPalette } from '$lib/mapTerrain';
+import { loadDetailDem } from '$lib/detailDem';
+import { MAP_TERRAIN_DETAIL, type MapPalette } from '$lib/mapTerrain';
 import type { ReliefField } from '$lib/worldRelief';
 import {
 	BORDER_SITES,
@@ -40,16 +41,19 @@ export interface CosmosData {
 	rows: Row[];
 	/** Fill even-odd: inside the Samhan sheet the world's rings cancel and the sheet's coast takes over. */
 	land: string;
+	/** The detail elevation bake (MAP_TERRAIN_DETAIL): inside its boxes the coast is the real one. */
+	coast?: Int16Array | null;
 }
 
 let loading: Promise<CosmosData> | null = null;
 
 /** The known world, fetched once per page. */
 export function loadCosmos(): Promise<CosmosData> {
-	loading ??= fetch('/map-cosmos.json').then(async (r) => {
+	loading ??= Promise.all([fetch('/map-cosmos.json'), loadDetailDem()]).then(async ([r, coast]) => {
 		if (!r.ok) throw new Error(`map-cosmos.json: ${r.status}`);
 		const data = (await r.json()) as CosmosData;
 		for (const n of data.names) n.r = regionOf(n.r);
+		data.coast = coast;
 		return data;
 	});
 	loading.catch(() => (loading = null));
@@ -623,7 +627,7 @@ function seeded(seed: number) {
 
 const lands = new Map<string, HTMLCanvasElement>();
 /** Bump when WATER_CUTS / LAND_ADDS change so HMR does not keep a punched Atlantic. */
-const LAND_MASK_VER = 21;
+const LAND_MASK_VER = 24;
 /** Sheet units the western land's edge is widened by, so no sliver of sea survives along the old coast. */
 const WEST_SEAM = 70;
 /** The land, white on transparent, per frame and canvas width, under the live fish-eye. */
@@ -743,7 +747,7 @@ function nearShore(src: Uint8Array, w: number, h: number): { data: Uint8Array; w
 
 /** Baked land + the mythic additions − the cuts, in the context's current fill style and transform. */
 function fillLand(ctx: CanvasRenderingContext2D, d: CosmosData) {
-	ctx.fill(path2d(d.land), 'evenodd');
+	fillCoast(ctx, d);
 	for (const ring of LAND_ADDS) ctx.fill(ringPath(ring));
 	ctx.save();
 	ctx.strokeStyle = ctx.fillStyle;
@@ -760,6 +764,93 @@ function fillLand(ctx: CanvasRenderingContext2D, d: CosmosData) {
 	ctx.globalCompositeOperation = 'destination-out';
 	for (const ring of WATER_CUTS) ctx.fill(ringPath(ring));
 	ctx.globalCompositeOperation = 'source-over';
+}
+
+type DetailBox = (typeof MAP_TERRAIN_DETAIL.boxes)[number];
+/** Metres above the sea over which a detail box's shore turns to land (the bake gives much near sea exactly 0): a soft edge, not a staircase of 125 m cells. */
+const COAST_RAMP = 8;
+/** Each detail box's real land, one pixel per bake sample (white on clear), and its tints. */
+let coastMasks: { box: DetailBox; mask: HTMLCanvasElement; tints: Map<string, HTMLCanvasElement> }[] | null = null;
+function coastBoxes(d: CosmosData) {
+	if (!d.coast) return [];
+	if (coastMasks) return coastMasks;
+	const dem = d.coast;
+	coastMasks = MAP_TERRAIN_DETAIL.boxes.map((box) => {
+		const mask = canvas(box.nx, box.ny);
+		const ctx = mask.getContext('2d')!;
+		const img = ctx.createImageData(box.nx, box.ny);
+		for (let p = 0; p < box.nx * box.ny; p++) {
+			img.data[p * 4] = img.data[p * 4 + 1] = img.data[p * 4 + 2] = 255;
+			// alpha ramps with height across the shore, so the canvas's own smoothing finds the coast between samples
+			img.data[p * 4 + 3] = Math.round(Math.min(1, Math.max(0, dem[box.offset + p] / COAST_RAMP)) * 255);
+		}
+		ctx.putImageData(img, 0, 0);
+		return { box, mask, tints: new Map() };
+	});
+	return coastMasks;
+}
+/** The mask in the context's fill colour (a composite fill only reads its alpha). */
+function coastTint(c: NonNullable<typeof coastMasks>[number], style: CanvasRenderingContext2D['fillStyle']): HTMLCanvasElement {
+	if (typeof style !== 'string') return c.mask;
+	let t = c.tints.get(style);
+	if (t) return t;
+	t = canvas(c.box.nx, c.box.ny);
+	const ctx = t.getContext('2d')!;
+	ctx.drawImage(c.mask, 0, 0);
+	ctx.globalCompositeOperation = 'source-in';
+	ctx.fillStyle = style;
+	ctx.fillRect(0, 0, c.box.nx, c.box.ny);
+	if (c.tints.size > 8) c.tints.clear();
+	c.tints.set(style, t);
+	return t;
+}
+
+/**
+ * The land in the context's fill, as `ctx.fill(path2d(d.land), 'evenodd')` would paint it, except
+ * inside the detail boxes: there the coast is the elevation bake's own (~125 m), so Jeju, Ulleung,
+ * Geoje, Jindo and Ganghwa stand where they really are and the relief rises on its own land. The
+ * hand-drawn sheet put Jeju some 9 km north and Ulleung as far south-west; the 2D sheet keeps its art.
+ * Each box is small enough that the fish-eye is near flat across it.
+ */
+function fillCoast(ctx: CanvasRenderingContext2D, d: CosmosData) {
+	const boxes = coastBoxes(d);
+	if (!boxes.length) return ctx.fill(path2d(d.land), 'evenodd');
+	/*
+	 * Each box's edge falls on whole canvas pixels, so the outside fill and the box's own never
+	 * share a half-covered pixel: under destination-in that pixel would keep a faint line of sea.
+	 */
+	const m = ctx.getTransform();
+	const inv = m.inverse();
+	const snap = (x: number, y: number) => {
+		const p = m.transformPoint({ x, y });
+		const q = inv.transformPoint({ x: Math.round(p.x), y: Math.round(p.y) });
+		return [q.x, q.y];
+	};
+	const rects = boxes.map(({ box }) => {
+		const [x0, y0] = snap(...fishEye(box.x, box.y));
+		const [x1, y1] = snap(...fishEye(box.x + box.w, box.y + box.h));
+		return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+	});
+	const outside = new Path2D();
+	outside.rect(-1e5, -1e5, 2e5, 2e5);
+	for (const r of rects) outside.rect(r.x, r.y, r.w, r.h);
+	ctx.save();
+	ctx.clip(outside, 'evenodd');
+	ctx.fill(path2d(d.land), 'evenodd');
+	ctx.restore();
+	boxes.forEach((c, i) => {
+		const r = rects[i];
+		// sample centres sit on the box's edges: the image reaches half a cell past them
+		const hx = (r.w / (c.box.nx - 1)) * 0.5;
+		const hy = (r.h / (c.box.ny - 1)) * 0.5;
+		ctx.save();
+		const clip = new Path2D();
+		clip.rect(r.x, r.y, r.w, r.h);
+		ctx.clip(clip);
+		ctx.imageSmoothingEnabled = true;
+		ctx.drawImage(coastTint(c, ctx.fillStyle), r.x - hx, r.y - hy, r.w + 2 * hx, r.h + 2 * hy);
+		ctx.restore();
+	});
 }
 
 /** Late Permian Pangaea, in the context's current fill and the sheet transform. */
@@ -2605,7 +2696,7 @@ function samhanDistance(d: CosmosData, year: number): Float32Array {
 		if (s.d && p && SAMHAN_POLITIES.has(p)) ctx.fill(path2d(s.d));
 	});
 	ctx.globalCompositeOperation = 'destination-in';
-	ctx.fill(path2d(d.land), 'evenodd');
+	fillCoast(ctx, d);
 	ctx.globalCompositeOperation = 'source-over';
 	const grow = fishScale();
 	for (const isle of SAMHAN_ISLES) {
@@ -2614,7 +2705,7 @@ function samhanDistance(d: CosmosData, year: number): Float32Array {
 		ctx.beginPath();
 		ctx.arc(x, y, isle.r * grow * 10, 0, Math.PI * 2);
 		ctx.clip();
-		ctx.fill(path2d(d.land), 'evenodd');
+		fillCoast(ctx, d);
 		ctx.restore();
 		ctx.beginPath();
 		ctx.arc(x, y, isle.r * grow, 0, Math.PI * 2);
@@ -2655,7 +2746,7 @@ export function paintSamhanStates(sheet: HTMLCanvasElement, d: CosmosData, year:
 	});
 	ctx.globalAlpha = 1;
 	ctx.globalCompositeOperation = 'destination-in';
-	ctx.fill(path2d(d.land), 'evenodd');
+	fillCoast(ctx, d);
 	ctx.globalCompositeOperation = 'source-over';
 }
 

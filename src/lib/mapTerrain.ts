@@ -17,6 +17,44 @@ export const MAP_TERRAIN = { x: 45, y: 150, w: 460, h: 620, nx: 231, ny: 311 } a
  */
 export const MAP_TERRAIN_FINE = { x: 180, y: 246, w: 296, h: 522, nx: 593, ny: 1045 } as const;
 
+/** Sheet units per sample of the detail bakes (~125 m). */
+const DETAIL_STEP = 0.06;
+const detailBox = (id: string, x: number, y: number, w: number, h: number) => ({
+	id,
+	x,
+	y,
+	w,
+	h,
+	nx: Math.round(w / DETAIL_STEP) + 1,
+	ny: Math.round(h / DETAIL_STEP) + 1,
+	offset: 0
+});
+
+/**
+ * Detail bakes for the places a close view lingers on, at ~125 m a sample from ~30 m tiles
+ * (scripts/bake-map-terrain-fine.mjs → static/map-terrain-detail.bin, the boxes one after
+ * another): Jeju with Halla's crater and its oreum, the three guardian mountains around
+ * Surabol, Mt. Taebek and its lake, the large islands Geoje, Jindo and Ganghwa, and Ulleung. Each box
+ * also holds the hand-drawn sheet's own island, which the paint replaces with this coast.
+ */
+export const MAP_TERRAIN_DETAIL = (() => {
+	const boxes = [
+		detailBox('jeju', 268, 731, 42, 34),
+		detailBox('gyeongju', 378.4, 605.8, 31.6, 24.6),
+		detailBox('paektu', 350, 295.6, 17.2, 13),
+		detailBox('geoje', 367.6, 659, 15.2, 19),
+		detailBox('jindo', 267.4, 684.2, 16.2, 14.4),
+		detailBox('ganghwa', 278.4, 516.2, 13, 14.8),
+		detailBox('ulleung', 460.5, 521.5, 12.5, 13)
+	];
+	let at = 0;
+	for (const b of boxes) {
+		b.offset = at;
+		at += b.nx * b.ny;
+	}
+	return { boxes, length: at };
+})();
+
 const UNIT = 50;
 
 /**
