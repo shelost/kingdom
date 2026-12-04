@@ -57,6 +57,7 @@
 		refocus = 0,
 		sort = 'category',
 		only = false,
+		poses = false,
 		selected = null,
 		inset,
 		onselect,
@@ -88,6 +89,8 @@
 		sort?: GallerySort;
 		/** Only the one-of-a-kind pieces stand. */
 		only?: boolean;
+		/** Gallery sites: the figures stand in their signature poses. */
+		poses?: boolean;
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -982,6 +985,18 @@
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// the figures turn to their signature poses, or back to rest; the shadows are drawn again
+	$effect(() => {
+		const b = built;
+		const on = poses;
+		const gallery = b?.gallery;
+		if (!b || !gallery || gallery.posed === on) return;
+		untrack(() => {
+			gallery.setPosed(on);
+			shadowKey = '';
 		});
 	});
 

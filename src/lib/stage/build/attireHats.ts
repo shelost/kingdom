@@ -301,3 +301,35 @@ export const falconHat =
 		g.add(band);
 		return g;
 	};
+
+/**
+ * A soft cap of black cloth whose tall crown leans and folds forward over the brow, with a small
+ * round button at the front of the band: the Goguryeo-style cap the chronicle calls bokbalgun (복발건).
+ * The murals show soft folded caps (절풍, 책) on men of every rank; this one, with its crown flopping
+ * forward, is the chronicle's reading of them, not an excavated piece.
+ */
+export const foldedCap =
+	(color = '#17151a', button: string | null = '#c9c4b8'): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		const silk = cloth(m, color);
+		// the band and the bowl over the skull
+		g.add(loft(dome(-0.02, 0.08, 0.008, 1.08), silk, { seg: 36 }));
+		// the crown: a soft tube rising off the bowl, bending forward and falling toward the brow
+		const spine = new THREE.CatmullRomCurve3([
+			new THREE.Vector3(0, 0.05, -0.012),
+			new THREE.Vector3(0, 0.12, -0.012),
+			new THREE.Vector3(0, 0.17, 0.02),
+			new THREE.Vector3(0, 0.175, 0.07),
+			new THREE.Vector3(0, 0.15, 0.105)
+		]);
+		const N = 22;
+		for (let i = 0; i <= N; i++) {
+			const t = i / N;
+			const p = spine.getPoint(t);
+			const r = 0.066 - 0.046 * Math.pow(t, 0.9);
+			g.add(lump(silk, r * 1.02, r, r * 0.96, p.x, p.y, p.z));
+		}
+		if (button) g.add(lump(cloth(m, button, { rough: 0.35 }), 0.011, 0.011, 0.005, 0, 0.022, (HEAD_RZ + 0.008) * 0.98 + HEAD_CZ));
+		return g;
+	};

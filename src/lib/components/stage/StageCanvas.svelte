@@ -27,6 +27,7 @@
 		refocus = 0,
 		sort = 'category',
 		only = false,
+		poses = false,
 		selected = null,
 		inset,
 		onselect,
@@ -56,6 +57,8 @@
 		sort?: GallerySort;
 		/** Gallery sites: only the one-of-a-kind pieces stand. */
 		only?: boolean;
+		/** Gallery sites: the figures stand in their signature poses. */
+		poses?: boolean;
 		selected?: string | null;
 		inset?: StageInset;
 		onselect?: (id: string | null) => void;
@@ -98,6 +101,7 @@
 			{refocus}
 			{sort}
 			{only}
+			{poses}
 			{selected}
 			{inset}
 			{onselect}

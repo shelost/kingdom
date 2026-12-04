@@ -5,9 +5,9 @@ import { crowBlade, crowBladeLength, heavenlyHorseSword, lotusSword, seaDragonSw
 import { stripGeo } from './relicSurface';
 import { cloth } from './attireCloth';
 import { lump } from './attireShape';
-import { dressFigure, Y, type Figure, type Outfit } from './attire';
+import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
-import { asukaCap, clothCap, falconHat, feltCap, furHat, headWrap, hood, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
+import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
 
@@ -121,6 +121,128 @@ const quiverAtHip = (): Carry => ({
 		return quiver;
 	}
 });
+
+/**
+ * A relic held in one hand: the grip at the middle of the palm and the blade (or shaft) running along `dir`,
+ * in the figure's own frame. A reversed grip is the same hand with the blade turned back along the forearm.
+ */
+const inHand = (relicId: string, side: 'left' | 'right', dir: Dir3, make?: Carry['make'], grip = 0.13): Carry => ({
+	relic: relicId,
+	make,
+	place: (piece, fig) => {
+		const d = new THREE.Vector3(...dir).normalize();
+		const turn = new THREE.Group();
+		turn.add(piece);
+		turn.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+		turn.position.copy(fig.palms[side].at).addScaledVector(d, -grip);
+		return turn;
+	}
+});
+
+/**
+ * An arm held as a pose asks, written for either side: `x` runs out from the body on that side, so one
+ * hold serves the left arm and, mirrored, the right.
+ */
+function hold(side: 'left' | 'right', h: ArmHold): ArmHold {
+	const s = side === 'left' ? 1 : -1;
+	const m = (d: Dir3): Dir3 => [d[0] * s, d[1], d[2]];
+	return { up: m(h.up), fore: m(h.fore), hand: m(h.hand), thumb: m(h.thumb) };
+}
+/** A direction written outward for a side, as `hold` reads it. */
+const outward = (side: 'left' | 'right', d: Dir3): Dir3 => [d[0] * (side === 'left' ? 1 : -1), d[1], d[2]];
+
+/** The arms a signature pose is made of, each written outward from its own side. */
+const ARMS = {
+	/** Straight up overhead, the fist closed. */
+	overhead: { up: [0.32, 0.93, 0.15], fore: [0.12, 0.98, 0.12], hand: [0.06, 1, 0.08], thumb: [-1, 0, 0.2] },
+	/** Up and out to the side, high: reaching toward someone at the shoulder. */
+	reachUp: { up: [0.62, 0.72, 0.18], fore: [0.5, 0.82, 0.22], hand: [0.42, 0.88, 0.2], thumb: [0, 0.2, 1] },
+	/** Out to the side at shoulder height, the palm open to the front. */
+	openSide: { up: [0.86, 0.08, 0.5], fore: [0.7, 0.32, 0.64], hand: [0.6, 0.5, 0.62], thumb: [0, 0.3, 1] },
+	/** Swept out forward and a little up, the arm long and the palm open to the ground ahead: a command. */
+	command: { up: [0.5, 0.12, 0.86], fore: [0.36, 0.26, 0.9], hand: [0.3, 0.2, 0.93], thumb: [-0.2, 1, 0] },
+	/** Held straight out in front at the chest, the hand upright. */
+	forward: { up: [0.14, -0.22, 0.97], fore: [0.02, 0.06, 1], hand: [0, 0.04, 1], thumb: [-0.15, 1, 0] },
+	/** Thrust forward, the palm turned out flat against what is in front. */
+	thrust: { up: [0.28, 0.04, 0.96], fore: [0.08, 0.2, 0.98], hand: [0.04, 0.72, 0.7], thumb: [-1, 0, 0.1] },
+	/** The hand on the ring of a sword at the hip, the elbow thrown out. */
+	onHilt: { up: [0.6, -0.74, -0.24], fore: [-0.52, -0.24, 0.82], hand: [-0.3, -0.62, 0.72], thumb: [0, 0.4, 1] },
+	/** Low and out, a blade carried forward and down: the guard of a man with a sword in each hand. */
+	lowGuard: { up: [0.55, -0.75, 0.36], fore: [0.46, -0.34, 0.82], hand: [0.4, -0.3, 0.86], thumb: [0, 1, 0.1] },
+	/** The elbow raised forward and out, the forearm level across the chest: a sword held reversed along it. */
+	acrossFront: { up: [0.55, -0.45, 0.7], fore: [-0.85, 0.15, 0.5], hand: [-0.86, 0.1, 0.5], thumb: [0, 1, 0] },
+	/** Forward at the chest, the open hand held out to keep a distance. */
+	guardOpen: { up: [0.35, -0.5, 0.8], fore: [0.15, 0.05, 0.99], hand: [0.1, 0.2, 0.97], thumb: [-0.2, 1, 0] },
+	/** Both hands meeting before the chest on a shaft stood in front: leaning on it. */
+	onShaft: { up: [0.25, -0.85, 0.45], fore: [-0.8, 0.25, 0.54], hand: [-0.6, 0.12, 0.79], thumb: [0, 1, 0] }
+} satisfies Record<string, ArmHold>;
+
+/** A figure's signature pose: how the arms are held, and what is carried in that pose instead of the kit's own. */
+export type Signature = { stance: Stance; carry?: Carry[]; extras?: Outfit['extras'] };
+
+/** Both arms held the same way, mirrored. */
+const both = (h: ArmHold): Stance => ({ left: hold('left', h), right: hold('right', h) });
+
+/** The red summons (적패지) the messenger of the dead carries: a sheet held up at the palm, the names on it. */
+const summons =
+	(side: 'left' | 'right') =>
+	(m: RelicMats, f: Figure): THREE.Object3D[] => {
+		const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.26, 0.003), cloth(m, '#b8241c'));
+		sheet.castShadow = true;
+		sheet.position.copy(f.palms[side].at).add(new THREE.Vector3(0, 0.07, 0.03));
+		return [sheet];
+	};
+
+/**
+ * Arrows standing in a body: shafts driven in at a slant over the chest, the back and the shoulders, each
+ * fletched at the end. The same arrows every time, so the figure is always the same hedgehog.
+ */
+const arrowsIn =
+	(count: number) =>
+	(m: RelicMats, f: Figure): THREE.Object3D[] => {
+		const shaft = cloth(m, '#8a6a44', { rough: 0.8 });
+		const feather = cloth(m, '#e8e2d2');
+		const out: THREE.Object3D[] = [];
+		let seed = 7;
+		const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+		for (let i = 0; i < count; i++) {
+			const y = 1.0 + rnd() * 0.42;
+			// most from the front and the left, where the riders came; a few in the back
+			const a = (rnd() - 0.35) * Math.PI * (i % 4 === 3 ? 2.2 : 1.1);
+			const r = f.surface(y);
+			const at = new THREE.Vector3((r.cx ?? 0) + Math.sin(a) * r.rx, y, (r.cz ?? 0) + Math.cos(a) * r.rz);
+			const dir = new THREE.Vector3(Math.sin(a), 0.25 + rnd() * 0.35, Math.cos(a)).normalize();
+			const len = 0.42 + rnd() * 0.16;
+			const g = new THREE.Group();
+			const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, len, 5), shaft);
+			stick.position.y = len / 2 - 0.05;
+			stick.castShadow = true;
+			g.add(stick);
+			for (let k = 0; k < 3; k++) {
+				const vane = new THREE.Mesh(new THREE.BoxGeometry(0.002, 0.09, 0.022), feather);
+				vane.position.set(0, len - 0.11, 0);
+				vane.rotation.y = (k * Math.PI * 2) / 3;
+				vane.translateZ(0.012);
+				g.add(vane);
+			}
+			g.position.copy(at);
+			g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+			out.push(g);
+		}
+		return out;
+	};
+
+/** A glaive taken up and stood before the body, its butt on the ground, both hands on the shaft: leaning on it. */
+const glaiveBefore =
+	(tassel: string) =>
+	(m: RelicMats, f: Figure): THREE.Object3D[] => {
+		const [g] = glaive(tassel)(m, f);
+		const hands = f.palms.left.at.clone().add(f.palms.right.at).multiplyScalar(0.5);
+		g.position.set(0, 0, hands.z + 0.14);
+		// lean the top back into the hands, the blade turned edge-on so its tassels hang clear of the face
+		g.rotation.set(-Math.atan2(0.14, hands.y), Math.PI / 2, 0, 'XYZ');
+		return [g];
+	};
 
 /** A tablet of office (笏): held upright in both hands before the breast, or tucked in the belt when the arms are down. */
 function tablet(m: RelicMats, fig: Figure): THREE.Mesh {
@@ -246,34 +368,40 @@ export type Kit = Omit<Outfit, 'head'> & {
 	/** A hat of cloth or felt that is not a relic. */
 	hat?: { make: HatMaker; seat?: 'cap' | 'crown' | 'helm'; lift?: number };
 	carry?: Carry[];
+	/** The pose the figure is known by, shown when the hall's poses are on. */
+	signature?: Signature;
 };
 
 /** Each figure's kit by its maker, so the same dress can be read outside the hall (`castKit`). */
 const KITS = new Map<ExhibitSpec['make'], Kit>();
 
 /** A figure for the hall: its maker, whose dress it is, and which relics it shares with the relic hall. */
-function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> {
-	const { head, hat, carry = [], extras, ...rest } = o;
-	const wears = [...new Set([...(head ? [head.relic] : []), ...carry.map((c) => c.relic)])];
+function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender'> {
+	const { head, hat, carry = [], extras, signature, ...rest } = o;
+	const wears = [...new Set([...(head ? [head.relic] : []), ...carry.map((c) => c.relic), ...(signature?.carry ?? []).map((c) => c.relic)])];
 	// fail when the hall is described, not when it is built, if a relic id is wrong
 	const worn = head ? relic(head.relic) : null;
-	for (const c of carry) relic(c.relic);
-	const made: Pick<ExhibitSpec, 'make' | 'wears' | 'gender'> = {
+	for (const c of [...carry, ...(signature?.carry ?? [])]) relic(c.relic);
+	const dress = (m: RelicMats, held: Carry[], more: Outfit['extras'], stance?: Stance) =>
+		dressFigure(m, {
+			...rest,
+			stance,
+			// a cap or a crown sits on dressed hair; a helmet covers it
+			hair: rest.hair ?? ((worn && worn.mount !== 'helm') || (hat && hat.seat !== 'helm') ? 'bare' : undefined),
+			armsOut: rest.armsOut ?? (held.some((c) => c.hip) ? 0.1 : undefined),
+			head: worn
+				? { make: worn.make, seat: worn.mount === 'crown' ? 'crown' : worn.mount === 'helm' ? 'helm' : 'cap', lift: head?.lift, scale: worn.scale }
+				: hat
+					? { make: hat.make, seat: hat.seat ?? 'cap', lift: hat.lift }
+					: undefined,
+			extras: (mm, f) => [...held.map((c) => c.place((c.make ?? relic(c.relic).make)(mm), f)), ...(more ? more(mm, f) : [])]
+		});
+	const made: Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender'> = {
 		wears,
 		gender: o.woman ? 'f' : 'm',
-		make: (m) =>
-			dressFigure(m, {
-				...rest,
-				// a cap or a crown sits on dressed hair; a helmet covers it
-				hair: rest.hair ?? ((worn && worn.mount !== 'helm') || (hat && hat.seat !== 'helm') ? 'bare' : undefined),
-				armsOut: rest.armsOut ?? (carry.some((c) => c.hip) ? 0.1 : undefined),
-				head: worn
-					? { make: worn.make, seat: worn.mount === 'crown' ? 'crown' : worn.mount === 'helm' ? 'helm' : 'cap', lift: head?.lift, scale: worn.scale }
-					: hat
-						? { make: hat.make, seat: hat.seat ?? 'cap', lift: hat.lift }
-						: undefined,
-				extras: (mm, f) => [...carry.map((c) => c.place((c.make ?? relic(c.relic).make)(mm), f)), ...(extras ? extras(mm, f) : [])]
-			})
+		make: (m) => dress(m, carry, extras),
+		// in its pose a figure carries what the pose names, or else its own things
+		posed: signature ? (m) => dress(m, signature.carry ?? carry, signature.extras ?? extras, signature.stance) : undefined
 	};
 	KITS.set(made.make, o);
 	return made;
@@ -545,7 +673,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			armor: { kind: 'lamellar', look: 'blue', cord: '#16264a', skirt: 0.62, shoulders: true, arms: true },
 			belt: { kind: 'sash', color: '#6a2a6e', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
-			carry: [atHip('saingeom', 1.14)]
+			carry: [atHip('saingeom', 1.14)],
+			signature: { stance: { right: hold('right', ARMS.command), left: hold('left', ARMS.onHilt) } }
 		})
 	},
 	{
@@ -602,6 +731,37 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'leather', color: '#3a2218' },
 			shoes: { color: BLACK, boot: 0.2 },
 			carry: [atHip('hwandudaedo')]
+		})
+	},
+	{
+		id: 'sona',
+		unique: true,
+		nation: 'silla',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Sona at Adal fortress',
+		ko: '소나',
+		status: 'fictional',
+		date: 'died 675',
+		size: 'Figure 1.74 m; glaive 2.3 m',
+		where: 'The chronicle’s board; Samguk Sagi 47, Biography of Sona',
+		note: 'A border soldier in a padded coat of grey-blue under a short lamellar vest, wide trousers bound into boots, and the soft folded cap the chronicle calls bokbalgun, worn by a man whose father came down from the north. Arrows stand in him front and back. The Samguk Sagi gives the story: in 675 the commander at Adal fortress sent the garrison out to plant hemp, Malgal riders came on the empty walls, and Sona fought alone until the arrows stood in him like a hedgehog’s quills. The dress, the cap and the glaive are the chronicle’s.',
+		look: ['The arrows: most from the front and the left, a few in the back', 'The folded cap, its crown fallen forward', 'Grey-blue under steel: a border soldier, not a general'],
+		story: 'He holds the gate of an empty fort until he cannot fall down. King Munmu weeps when he hears and gives the dead man a rank.',
+		yaw: -0.22,
+		...fig({
+			build: 'heroic',
+			height: 1.74,
+			hat: { make: foldedCap('#1c2228', '#b9b4a6') },
+			inner: WHITE,
+			trousers: { color: '#4a5a62', wide: 0.11 },
+			robe: { color: '#56707a', hem: 0.62, flare: 0.07, collar: 'right', trim: '#2a3a42', trimW: 0.04, sleeve: 0.07 },
+			armor: { kind: 'lamellar', look: 'steel', cord: '#2a3a42', skirt: 0.92, shoulders: true },
+			belt: { kind: 'leather', color: '#3a2218' },
+			shoes: { color: BLACK, boot: 0.3 },
+			extras: (m, f) => [...arrowsIn(17)(m, f), ...glaive('#2a6f6a')(m, f)],
+			// the glaive taken up before him in both hands, leaning on it: how he stands at the end
+			signature: { stance: both(ARMS.onShaft), extras: (m, f) => [...arrowsIn(17)(m, f), ...glaiveBefore('#2a6f6a')(m, f)] }
 		})
 	},
 	{
@@ -931,7 +1091,12 @@ const EXHIBITS: ExhibitSpec[] = [
 			armor: { kind: 'lamellar', look: 'steel', cord: '#a01c20', skirt: 0.6, shoulders: true, arms: true },
 			belt: { kind: 'sash', color: '#a01c20', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
-			carry: [atHip('pommel-rack', 1.12, lotusSword)]
+			carry: [atHip('pommel-rack', 1.12, lotusSword)],
+			// the sword drawn and held reversed, the blade laid back along the right forearm; the left hand open, keeping the distance
+			signature: {
+				stance: { right: hold('right', ARMS.acrossFront), left: hold('left', ARMS.guardOpen) },
+				carry: [inHand('pommel-rack', 'right', outward('right', [0.8, -0.3, -0.5]), lotusSword)]
+			}
 		})
 	},
 	{
@@ -1191,7 +1356,16 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'leather', color: '#8d1217' },
 			cape: { kind: 'cape', color: '#9b161b', hem: 0.3 },
 			shoes: { color: BLACK, boot: 0.36 },
-			carry: fanOnBack()
+			carry: fanOnBack(),
+			// two of the five drawn, the first and the last of the rack, one in each hand; three stay on his back
+			signature: {
+				stance: both(ARMS.lowGuard),
+				carry: [
+					...fanOnBack().filter((_, i) => i > 0 && i < CROW_BLADE_ORDER.length - 1),
+					inHand('gesomun-swords', 'left', outward('left', [0.3, -0.36, 0.88]), (m) => crowBlade(m, CROW_BLADE_ORDER[0])),
+					inHand('gesomun-swords', 'right', outward('right', [0.3, -0.36, 0.88]), (m) => crowBlade(m, CROW_BLADE_ORDER[CROW_BLADE_ORDER.length - 1]))
+				]
+			}
 		})
 	},
 	{
@@ -1339,6 +1513,32 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'leather', color: '#3a2218' },
 			shoes: { color: BLACK, boot: 0.3 },
 			carry: [atHip('hwandudaedo')]
+		})
+	},
+	{
+		id: 'goguryeo-footman',
+		nation: 'goguryeo',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Goguryeo footman in the folded cap',
+		ko: '고구려 보졸 (복발건)',
+		status: 'placed',
+		date: '5th–7th century',
+		size: 'Figure 1.70 m; spear 2.05 m',
+		where: 'Soft caps of the Muyongchong and Deokheung-ri murals; the jacket after the Muyongchong hunters',
+		note: 'The levy, not the lamellar: most of the men who held Goguryeo’s walls had no iron. A dotted jacket closed to the left, belted at the hip, narrow trousers tucked into boots, a spear, and on the head a soft black cap whose tall crown folds forward over the brow with a small button at the front. The murals show soft folded caps (절풍, 책) on men of every rank. This one, the bokbalgun of the chronicle, is a reading of them, not an excavated piece.',
+		look: ['The cap’s crown flops forward, a button at the brow', 'Dots on the jacket, printed flat on the cloth', 'The jacket closes to the left: Goguryeo'],
+		board: '/research/goguryeo-deokheung-ri-procession.jpg',
+		...fig({
+			height: 1.7,
+			pose: 'rest',
+			hat: { make: foldedCap() },
+			inner: WHITE,
+			trousers: { color: '#6a5a3a', wide: 0.095 },
+			robe: { color: '#c9a53c', figure: { kind: 'dots', color: '#4a1a14' }, hem: 0.78, collar: 'left', trim: GOGURYEO_RED, trimW: 0.045, sleeve: 0.055 },
+			belt: { kind: 'leather', color: '#2a1a12' },
+			shoes: { color: '#2a1a12', boot: 0.34 },
+			extras: spear({ tassel: GOGURYEO_RED })
 		})
 	},
 	{
@@ -2593,7 +2793,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			trousers: { color: '#17151a', wide: 0.105 },
 			robe: { color: '#141318', hem: 0.16, flare: 0.1, collar: 'right', trim: '#141318', trimW: 0.04, sleeve: 0.19 },
 			belt: { kind: 'sash', color: '#c8301e', tails: 2 },
-			shoes: { color: BLACK }
+			shoes: { color: BLACK },
+			// the red summons held out: the name on it is yours
+			signature: { stance: { right: hold('right', ARMS.forward) }, extras: summons('right') }
 		})
 	},
 	/* -------------------------------------------------- Buyeo */
@@ -3520,7 +3722,11 @@ const EXHIBITS: ExhibitSpec[] = [
 				skirt: { color: skirt, hem: 0.03, flare: 0.25, pleats: 14, cling: 0.74 },
 				robe: { color: jacket, hem: 1.04, flare: 0.02, collar: 'right', trim: skirt, trimW: 0.03, sleeve: 0.06, fit: 0.006 },
 				belt: { kind: 'sash', color: skirt, y: 1.24, tails: 2 },
-				shoes: { color: '#efe7d2', toe: true }
+				shoes: { color: '#efe7d2', toe: true },
+				// the three stand as one: the elder and the youngest reach in toward the quiet sister, who lifts both arms
+				signature: {
+					stance: id === 'narim' ? { left: hold('left', ARMS.openSide) } : id === 'golhwa' ? { right: hold('right', ARMS.openSide) } : both(ARMS.reachUp)
+				}
 			})
 		})
 	),
@@ -3580,7 +3786,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			robe: { color: '#f3efe6', hem: 0.06, flare: 0.16, collar: 'right', trim: '#dfe7ea', trimW: 0.04, sleeve: 0.26, loose: true },
 			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
 			cape: { kind: 'shawl', color: '#e8f0f4', hem: 0.4 },
-			shoes: { color: '#efe7d2', toe: true }
+			shoes: { color: '#efe7d2', toe: true },
+			// both arms flung up: the wind and the rain called down
+			signature: { stance: both(ARMS.reachUp) }
 		})
 	},
 	{
@@ -3613,6 +3821,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#1c2238', tails: 2 },
 			shoes: { color: BLACK, boot: 0.2 },
 			pose: 'rest',
+			// the flash reaches for his wife at his left shoulder: he will not strike until she is there
+			signature: { stance: { left: hold('left', ARMS.reachUp) } }
 		})
 	},
 	{
@@ -3644,7 +3854,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#17151a', tails: 2 },
 			cape: { kind: 'fur', color: '#a8a49c', hem: 1.32 },
 			shoes: { color: '#f3efe6', toe: true },
-			extras: bolt
+			extras: bolt,
+			// the strike raises her bolt to meet her husband's hand
+			signature: { stance: { right: hold('right', ARMS.reachUp) } }
 		})
 	},
 	{
@@ -3678,7 +3890,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
 			pose: 'rest',
 			shoes: { color: BLACK },
-			extras: beads
+			extras: beads,
+			// the fire thrust out before him, the palm flat
+			signature: { stance: { right: hold('right', ARMS.thrust) } }
 		})
 	},
 
@@ -3801,7 +4015,9 @@ const EXHIBITS: ExhibitSpec[] = [
 			trousers: { color: '#17151a', wide: 0.105 },
 			robe: { color: '#141318', hem: 0.12, flare: 0.1, collar: 'right', trim: '#141318', trimW: 0.04, sleeve: 0.19 },
 			belt: { kind: 'sash', color: '#2a5fb0', tails: 2 },
-			shoes: { color: BLACK }
+			shoes: { color: BLACK },
+			// the second messenger's hand held out beside his partner's
+			signature: { stance: { left: hold('left', ARMS.forward) } }
 		})
 	},
 	{
@@ -3997,7 +4213,7 @@ const EXHIBITS: ExhibitSpec[] = [
 /** Who stands first among their neighbours in a row: the story's present (the wars of the 640s to 660s), then its flashbacks, then the gods by realm, each list the most important first. Types follow. */
 const NOW = [
 	// Silla: the king's house, the queen and her rebel, then the generals, father beside son
-	'chunchu', 'munhee', 'munmu', 'sunduk', 'bidam', 'yushin', 'seohyeon', 'gwanchang',
+	'chunchu', 'munhee', 'munmu', 'sunduk', 'bidam', 'yushin', 'seohyeon', 'gwanchang', 'sona',
 	'gesomun', 'bojang', 'yeongnyu', 'gyebek', 'euija',
 	'taizong', 'gaozong', 'wu-zetian', 'xue-rengui',
 	'saimei', 'tenji', 'kotoku', 'takutsu', 'abe', 'hayato-chief', 'hayato-spear', 'emishi',

@@ -183,6 +183,8 @@ export type GalleryItem = {
 	unique: boolean;
 	/** What that is called in this hall: a relic or a type, a character's own dress or a kind of dress. */
 	mark: { en: string; ko: string; seal?: string };
+	/** It has a signature pose of its own, shown when the hall's poses are on. */
+	posed?: boolean;
 	/** What to look for once it is brought forward. */
 	look?: string[];
 	/** Whose it is in the chronicle, and what it does there. */
@@ -222,6 +224,10 @@ export type Gallery = {
 	readonly only: boolean;
 	/** Show only the one-of-a-kind pieces (named people, single relics), or everything again. */
 	setOnly(on: boolean): void;
+	/** True while the figures stand in their signature poses. */
+	readonly posed: boolean;
+	/** Stand every figure that has one in its signature pose (built the first time it is asked for), or back at rest. */
+	setPosed(on: boolean): void;
 	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
 	select(id: string | null): void;
 	/** The exhibit under a ray, if any. */

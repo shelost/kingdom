@@ -739,6 +739,7 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[], o: { shod?: boolean 
 	};
 	const skin = made(raw, raw.skin, shape.build);
 	scale(skin.pos, raw.skin.count);
+	blankFace(skin.pos, skin.nor, raw.headW, shape);
 	const brows = made(raw, raw.brows, shape.build);
 	scale(brows.pos, raw.brows.count);
 	const eyes = made(raw, raw.eyes, shape.build);
@@ -791,13 +792,61 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[], o: { shod?: boolean 
 	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: geometry(raw.eyes, eyes.pos, eyes.nor), arms: joints, armR };
 }
 
+/**
+ * A mannequin's face: the nose, the lips and the hollows of the eyes smoothed away into the curve of the
+ * skull, so the front of the head is a plain egg, as a shop mannequin's is. A face carved in detail and
+ * left blank reads as a statue that cannot see; a smooth one reads as a form for clothes.
+ */
+function blankFace(pos: Float32Array, nor: Float32Array, headW: Float32Array, shape: BodyShape): void {
+	const rows = shape.head;
+	// the skull's section at a height, its depth and centre averaged over a few centimetres so the nose's bulge is lost
+	const at = (y: number, i: 1 | 2 | 3): number => {
+		let sum = 0;
+		let n = 0;
+		for (const r of rows) {
+			if (Math.abs(r[0] - y) > 0.035) continue;
+			sum += r[i];
+			n++;
+		}
+		if (n) return sum / n;
+		const r = rows.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
+		return r[i];
+	};
+	const step = THREE.MathUtils.smoothstep;
+	const lo = shape.chin;
+	const hi = shape.eyeY + 0.04;
+	for (let i = 0; i < headW.length; i++) {
+		if (headW[i] < 0.5) continue;
+		const x = pos[i * 3];
+		const y = pos[i * 3 + 1];
+		const z = pos[i * 3 + 2];
+		if (y < lo - 0.01 || y > hi + 0.03) continue;
+		const rx = at(y, 1);
+		const rz = at(y, 2);
+		const cz = at(y, 3);
+		if (z <= cz) continue;
+		const u = Math.abs(x) / rx;
+		const w = (1 - step(u, 0.5, 0.82)) * step(y, lo - 0.008, lo + 0.022) * (1 - step(y, hi, hi + 0.03));
+		if (w <= 0) continue;
+		const e = Math.sqrt(Math.max(0, 1 - Math.min(u, 0.98) ** 2));
+		const zs = cz + rz * e;
+		pos[i * 3 + 2] = z + (zs - z) * w;
+		// the smooth surface's own normal, so no shading of the old features is left
+		_a.set(x / (rx * rx), 0, (zs - cz) / (rz * rz)).normalize();
+		_b.set(nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]).lerp(_a, w).normalize();
+		nor[i * 3] = _b.x;
+		nor[i * 3 + 1] = _b.y;
+		nor[i * 3 + 2] = _b.z;
+	}
+}
+
 /* ------------------------------------------------------------------ skin and eyes */
 
 const SKINS = new Map<string, THREE.Texture>();
 
 /**
  * The skin as a texture. The pack's skin is a warm tan drawn for a comic; here it is paled and cooled
- * toward `tone`, keeping the painted shading, the lips and the linen of the underclothes.
+ * toward `tone`, keeping the painted shading and the linen of the underclothes. The lips are painted out.
  */
 export function skinTexture(woman: boolean, tone: string): THREE.Texture | null {
 	if (!RAW || typeof document === 'undefined') return null;
@@ -816,9 +865,16 @@ export function skinTexture(woman: boolean, tone: string): THREE.Texture | null 
 	// the painted skin's own middle tone, to which every pixel is compared
 	const MID = [203, 142, 100];
 	for (let i = 0; i < d.length; i += 4) {
-		const r = d[i];
-		const gg = d[i + 1];
-		const b = d[i + 2];
+		let r = d[i];
+		let gg = d[i + 1];
+		let b = d[i + 2];
+		// the lips (and any red paint far off the skin's own hue) go back to plain skin: a mannequin has no mouth
+		if (r > 90 && r / Math.max(gg, 1) > 1.62) {
+			const k = (r + gg + b) / (MID[0] + MID[1] + MID[2]);
+			r = MID[0] * k;
+			gg = MID[1] * k;
+			b = MID[2] * k;
+		}
 		const sat = Math.max(r, gg, b) - Math.min(r, gg, b);
 		// the underclothes are painted grey: leave them as pale linen
 		if (sat < 26 && r > 120) {
@@ -833,12 +889,96 @@ export function skinTexture(woman: boolean, tone: string): THREE.Texture | null 
 		d[i + 2] = Math.min(255, want.b * 255 * Math.pow(b / MID[2], 0.8));
 	}
 	g.putImageData(data, 0, 0);
+	paintOutFace(g, woman ? RAW.woman : RAW.man);
 	tex = new THREE.CanvasTexture(c);
 	tex.colorSpace = THREE.SRGBColorSpace;
 	tex.flipY = false;
 	tex.anisotropy = 4;
 	SKINS.set(key, tex);
 	return tex;
+}
+
+/**
+ * The painted face (lids, lashes, nostrils, the line of the mouth) laid over with one plain skin tone, so
+ * the smoothed face of `blankFace` carries no drawing either. The face is found on the model, not in the
+ * picture: the skin's triangles from the brow to the chin and in front of the cheeks, drawn by their UVs as
+ * a mask, feathered at the edge.
+ */
+function paintOutFace(g: CanvasRenderingContext2D, raw: Raw): void {
+	const { pos, uv, index } = raw.skin;
+	const eyes = raw.eyes;
+	let ex = 0;
+	let ey = 0;
+	let ez = -Infinity;
+	for (let i = 0; i < eyes.count; i++) {
+		ex += Math.abs(eyes.pos[i * 3]);
+		ey += eyes.pos[i * 3 + 1];
+		ez = Math.max(ez, eyes.pos[i * 3 + 2]);
+	}
+	ex /= eyes.count;
+	ey /= eyes.count;
+	let top = -Infinity;
+	for (let i = 0; i < raw.skin.count; i++) if (raw.headW[i] > 0.5) top = Math.max(top, pos[i * 3 + 1]);
+	// the head's own measure: eye to crown
+	const u = top - ey;
+	const inFace = (v: number) =>
+		raw.headW[v] > 0.5 &&
+		pos[v * 3 + 1] > ey - u * 1.05 &&
+		pos[v * 3 + 1] < ey + u * 0.42 &&
+		Math.abs(pos[v * 3]) < ex * 1.75 &&
+		pos[v * 3 + 2] > ez - u * 0.55;
+	const W = g.canvas.width;
+	const H = g.canvas.height;
+	const mask = document.createElement('canvas');
+	mask.width = W;
+	mask.height = H;
+	const mg = mask.getContext('2d', { willReadFrequently: true })!;
+	mg.fillStyle = '#fff';
+	mg.beginPath();
+	for (let t = 0; t < index.length; t += 3) {
+		const [a, b, c] = [index[t], index[t + 1], index[t + 2]];
+		if (!inFace(a) || !inFace(b) || !inFace(c)) continue;
+		mg.moveTo(uv[a * 2] * W, uv[a * 2 + 1] * H);
+		mg.lineTo(uv[b * 2] * W, uv[b * 2 + 1] * H);
+		mg.lineTo(uv[c * 2] * W, uv[c * 2 + 1] * H);
+		mg.closePath();
+	}
+	mg.fill();
+	// the plain tone: the face's own skin, its darkest paint (lashes, nostrils) left out
+	const m = mg.getImageData(0, 0, W, H).data;
+	const d = g.getImageData(0, 0, W, H).data;
+	const lum: number[] = [];
+	for (let i = 0; i < m.length; i += 4) if (m[i + 3] > 128) lum.push(d[i] + d[i + 1] + d[i + 2]);
+	if (!lum.length) return;
+	lum.sort((p, q) => p - q);
+	const lo = lum[Math.floor(lum.length * 0.3)];
+	const hi = lum[Math.floor(lum.length * 0.95)];
+	let r = 0;
+	let gg = 0;
+	let b = 0;
+	let n = 0;
+	for (let i = 0; i < m.length; i += 4) {
+		if (m[i + 3] <= 128) continue;
+		const l = d[i] + d[i + 1] + d[i + 2];
+		if (l < lo || l > hi) continue;
+		r += d[i];
+		gg += d[i + 1];
+		b += d[i + 2];
+		n++;
+	}
+	if (!n) return;
+	// feather the mask, then lay the tone through it
+	const soft = document.createElement('canvas');
+	soft.width = W;
+	soft.height = H;
+	const sg = soft.getContext('2d')!;
+	sg.filter = `blur(${Math.round(W / 256)}px)`;
+	sg.drawImage(mask, 0, 0);
+	sg.filter = 'none';
+	sg.globalCompositeOperation = 'source-in';
+	sg.fillStyle = `rgb(${Math.round(r / n)}, ${Math.round(gg / n)}, ${Math.round(b / n)})`;
+	sg.fillRect(0, 0, W, H);
+	g.drawImage(soft, 0, 0);
 }
 
 /** The eye with its iris in a colour of the character's own. */

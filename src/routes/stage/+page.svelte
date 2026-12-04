@@ -149,6 +149,8 @@
 	let sort = $state<GallerySort>('category');
 	/** Only the one-of-a-kind pieces stand: the named people of the dress hall, the single relics of the crown hall. */
 	let only = $state(false);
+	/** The figures of the dress hall stand in their signature poses: Gyebek's reversed sword, Gesomun's two blades, the Furies together. */
+	let poses = $state(false);
 	/** The hall whose starting sort and filter have been applied, so a rebuild of it does not undo the visitor's choice. */
 	let startedFor: string | null = null;
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
@@ -199,7 +201,12 @@
 	// a gallery or a figure's studio has no townsfolk, boats or lanterns to switch: it shows the wind and nothing else
 	let toggles = $derived(
 		gallery || current.studio
-			? [{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }]
+			? [
+					...(gallery && items.some((x) => x.posed)
+						? [{ id: 'poses', en: 'Poses', icon: 'accessibility_new', on: poses, title: 'Signature poses: each figure as it is known, and the groups that stand together', flip: () => (poses = !poses) }]
+						: []),
+					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }
+				]
 			: [
 					{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names: click one to fly to it', flip: () => (labels = !labels) },
 					{ id: 'people', en: 'People', icon: 'groups', on: people, title: 'Commoners in undyed white, rank cloth by kingdom', flip: () => (people = !people) },
@@ -426,6 +433,7 @@
 					{refocus}
 					{sort}
 					{only}
+					{poses}
 					{selected}
 					{inset}
 					{cast}

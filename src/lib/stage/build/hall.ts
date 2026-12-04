@@ -79,6 +79,8 @@ export type ExhibitSpec = {
 	wears?: string[];
 	board?: string;
 	make: (mats: RelicMats) => THREE.Group;
+	/** The same figure in its signature pose, built only when the hall's poses are turned on. */
+	posed?: (mats: RelicMats) => THREE.Group;
 };
 
 /** A row under the nation sort: one nation or several, or only some categories of them, with its own title if it needs one. */
@@ -451,6 +453,10 @@ type Unit = {
 	rise: number;
 	/** Sunk under the floor while the hall shows only its one-of-a-kind pieces. */
 	gone: boolean;
+	/** What hangs from the pivot: the piece as made, and its posed twin once built. */
+	holder: THREE.Group;
+	piece: THREE.Group;
+	posed?: THREE.Group;
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -593,7 +599,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		addGodEffects(ex.id, piece);
 
 		group.add(unit);
-		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false });
+		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece });
 	});
 
 	/* ------------------------------------------------------------ rows */
@@ -841,6 +847,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/* ------------------------------------------------------------ arrange, pick, select */
 
 	let sort: GallerySort = 'category';
+	let posed = false;
 	let selected: Unit | null = null;
 	let moving = false;
 	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
@@ -937,6 +944,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				where: ex.where,
 				note: ex.note,
 				unique: !!ex.unique,
+				posed: !!ex.posed,
 				mark: ex.unique ? cfg.marks.unique : cfg.marks.common,
 				look: ex.look,
 				story: ex.story,
@@ -957,6 +965,31 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			if (on === only) return;
 			only = on;
 			arrange(sort);
+		},
+		get posed() {
+			return posed;
+		},
+		setPosed(on) {
+			if (on === posed) return;
+			posed = on;
+			for (const u of units) {
+				if (!u.ex.posed) continue;
+				if (on && !u.posed) {
+					// the twin stands where the piece stands, at the same scale on the same holder
+					const twin = u.ex.posed(mats);
+					twin.scale.copy(u.piece.scale);
+					twin.position.copy(u.piece.position);
+					twin.rotation.copy(u.piece.rotation);
+					twin.traverse((o) => {
+						if ((o as THREE.Mesh).isMesh) o.castShadow = true;
+					});
+					addGodEffects(u.ex.id, twin);
+					u.holder.add(twin);
+					u.posed = twin;
+				}
+				u.piece.visible = !on;
+				if (u.posed) u.posed.visible = on;
+			}
 		},
 		select(id) {
 			const next = id ? (units.find((u) => u.ex.id === id && !u.gone) ?? null) : null;

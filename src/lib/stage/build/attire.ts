@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
-import { bodyPosed, bodyShape, ellipseAt, eyeTexture, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
+import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamellae, leather, patched, riveted, splints, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 
 /**
@@ -204,6 +204,15 @@ export type ArmorSpec = {
  */
 export type Hair = 'topknot' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'none';
 
+/** A direction in the figure's own frame: +X its left, +Y up, +Z the way it faces. */
+export type Dir3 = [number, number, number];
+
+/** How one arm is held: the upper arm, the forearm and the hand as directions, and the way the thumb lies. */
+export type ArmHold = { up: Dir3; fore: Dir3; hand: Dir3; thumb: Dir3 };
+
+/** A signature pose: either arm held its own way. An arm left out hangs as the figure's `pose` says. */
+export type Stance = { left?: ArmHold; right?: ArmHold };
+
 export type Outfit = {
 	woman?: boolean;
 	/** Standing height, metres. */
@@ -220,6 +229,8 @@ export type Outfit = {
 	pose?: 'rest' | 'court';
 	/** Radians the arms are held further off the body, to clear a sword at the hip. */
 	armsOut?: number;
+	/** The figure's signature pose: its arms held as it is known by. */
+	stance?: Stance;
 	hair?: Hair;
 	hairColor?: string;
 	/** A ribbon tied at the end of a braid. */
@@ -261,6 +272,8 @@ export type Figure = {
 	pose: 'rest' | 'court';
 	/** The wrists: `left` is the wearer's left (+X). */
 	hands: { left: THREE.Vector3; right: THREE.Vector3 };
+	/** The middle of each palm and the way the hand points, wrist to fingertips: where a held thing sits. */
+	palms: { left: { at: THREE.Vector3; dir: THREE.Vector3 }; right: { at: THREE.Vector3; dir: THREE.Vector3 } };
 	/** The outermost garment's section at a height. */
 	surface: (y: number) => R2;
 };
@@ -457,7 +470,16 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const arms: ArmPath[] = [];
 	const wristOf = { left: new THREE.Vector3(), right: new THREE.Vector3() };
 	let posed: PosedBody | null = null;
-	const aimOf = (s: number, out: number): ArmAim =>
+	/** The arms as finally held, left then right, and the hand's length: where the palms come to. */
+	let finalAims: ArmAim[] = [];
+	let handLen = 0.18;
+	const vec = (d: Dir3) => new THREE.Vector3(...d).normalize();
+	const held = (s: number): ArmHold | undefined => (s > 0 ? o.stance?.left : o.stance?.right);
+	const aimOf = (s: number, out: number): ArmAim => {
+		const h = held(s);
+		return h ? { up: vec(h.up), fore: vec(h.fore), hand: vec(h.hand), thumb: vec(h.thumb) } : hangOf(s, out);
+	};
+	const hangOf = (s: number, out: number): ArmAim =>
 		pose === 'court'
 			? {
 					// the left hand lies over the right
@@ -475,38 +497,28 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	if (shape) {
 		// hang the arms as near the body as what is worn allows: the elbow, the wrist and the hand must all stand clear of it
 		let out = o.armsOut ?? 0;
-		const S = shape.shoulder;
-		for (let i = 0; i < 16; i++) {
-			const aim = aimOf(1, out);
+		// measure on an arm that hangs: one held in a pose is placed as written
+		const side = held(1) ? -1 : 1;
+		const S = shape.shoulder.clone().setX(shape.shoulder.x * side);
+		for (let i = 0; i < 16 && !(held(1) && held(-1)); i++) {
+			const aim = aimOf(side, out);
 			const E = S.clone().addScaledVector(aim.up, shape.upper);
 			const W = E.clone().addScaledVector(aim.fore, shape.fore);
 			const H = W.clone().addScaledVector(aim.hand, shape.hand * 0.6);
 			if ((pose === 'court' || clear(E, 0.05 * shape.build.arms)) && clear(W, 0.036) && clear(H, 0.034)) break;
 			out += 0.03;
 		}
-		posed = bodyPosed(shape, [aimOf(1, out), aimOf(-1, out)], { shod: true });
+		finalAims = [aimOf(1, out), aimOf(-1, out)];
+		handLen = shape.hand;
+		posed = bodyPosed(shape, finalAims, { shod: true });
 		const tone = o.skin ?? (w ? '#ecccb6' : '#e3bfa3');
 		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => {
 			const mat = new THREE.MeshStandardMaterial({ map: skinTexture(w, tone), roughness: 0.6, metalness: 0 });
 			mat.userData.owned = true;
 			return mat;
 		});
-		const iris = o.eyes ?? '#3a2416';
-		const eyeMat = cached(m, `eyes:${iris}`, () => {
-			const mat = new THREE.MeshStandardMaterial({ map: eyeTexture(iris), roughness: 0.22, metalness: 0 });
-			mat.userData.owned = true;
-			return mat;
-		});
-		const browMat = cached(m, `brow:${o.hairColor ?? ''}`, () => {
-			const mat = new THREE.MeshStandardMaterial({ color: o.hairColor ?? '#141113', roughness: 0.7, metalness: 0 });
-			mat.userData.owned = true;
-			return mat;
-		});
-		for (const [geo, mat] of [
-			[posed.skin, skinMat],
-			[posed.eyes, eyeMat],
-			[posed.brows, browMat]
-		] as [THREE.BufferGeometry, THREE.Material][]) {
+		// a mannequin's face is blank: smoothed into the skull (see `blankFace`), no eyes, no brows, the lips painted out (see `skinTexture`)
+		for (const [geo, mat] of [[posed.skin, skinMat]] as [THREE.BufferGeometry, THREE.Material][]) {
 			const mesh = new THREE.Mesh(geo, mat);
 			mesh.userData.body = true;
 			mesh.castShadow = true;
@@ -533,13 +545,12 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const skull: Sec[] = [];
 		for (let i = 0; i <= 30; i++) skull.push(headAt(0.23 * (1 - i / 30)));
 		own.add(loft(skull, linen, { seg: 40 }));
-		// a nose, a brow and ears: enough of a face to read which way the figure looks
-		own.add(lump(linen, 0.0105 * HS, 0.027 * HS, 0.016 * HS, 0, chin + 0.104 * HS, 0.091 * HS, [0.28, 0, 0]));
-		own.add(lump(linen, 0.05 * HS, 0.009 * HS, 0.014 * HS, 0, chin + 0.143 * HS, 0.084 * HS));
+		// ears, and no face: a mannequin's head is blank
 		for (const s of [1, -1]) own.add(lump(linen, 0.007 * HS, 0.029 * HS, 0.017 * HS, s * 0.0735 * HS, chin + 0.118 * HS, -0.006, [0, 0, -s * 0.12]));
 		for (const s of [1, -1]) {
 			const S = new THREE.Vector3(s * SX, Y.shoulder, -0.012);
 			const aim = aimOf(s, o.armsOut ?? 0);
+			finalAims[s > 0 ? 0 : 1] = aim;
 			const E = S.clone().addScaledVector(aim.up, UPPER);
 			const W = E.clone().addScaledVector(aim.fore, FORE);
 			const path = armPath(S, E, W);
@@ -844,7 +855,9 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			let b: (t: number) => number;
 			let len: number;
 			let hang: number | undefined;
-			if (pose === 'court') {
+			// an arm held up in a pose carries its sleeve the way the court's raised forearms do
+			const up = pose === 'court' || !!held(side === 0 ? 1 : -1);
+			if (up) {
 				// raised forearms: the sleeve hangs from them as a deep fall of cloth, thin across
 				const thick = Math.max(0.05, Math.min(0.075, r.sleeve * 0.36));
 				a = (t) => 0.08 + (thick - 0.08) * Math.min(1, Math.max(0, t));
@@ -875,10 +888,10 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			b = set(cutB);
 			if (hang !== undefined) hang = Math.max(hang, armR(0.3) + 0.01);
 			// a great sleeve hanging from a lowered arm gathers in folds; held up, it falls flat
-			const pleat = wide && pose !== 'court' ? { n: 6, depth: 0.08 } : undefined;
+			const pleat = wide && !up ? { n: 6, depth: 0.08 } : undefined;
 			const sw = wide ? 0.03 : 0.008;
 			// a sleeve with the arm down lies against the coat and the skirt, not through them
-			const lay = pose === 'court' ? <T extends THREE.Mesh>(x: T) => x : settle;
+			const lay = up ? <T extends THREE.Mesh>(x: T) => x : settle;
 			own.add(lay(armTube(path, -0.06, len, a, b, sleeveMat, { hang, sway: sw, pleat, seg: wide ? 40 : 30, radial: wide ? 40 : 24 })));
 			if (r.trim || r.cuff) own.add(lay(armTube(path, len - 0.1, len + 0.004, (t) => a(t) + 0.004, (t) => b(t) + 0.004, r.cuff ? cloth(m, r.cuff) : trim, { hang: hang === undefined ? undefined : hang + 0.004, sway: sw, pleat, seg: 6, radial: wide ? 40 : 24 }), 0.009));
 			if (inner && wide) own.add(lay(armTube(path, len - 0.05, len + 0.012, (t) => a(t) * 0.86, (t) => b(t) * 0.94, inner, { hang: hang === undefined ? undefined : hang * 0.94, sway: sw, seg: 4, radial: wide ? 40 : 24 })));
@@ -1466,7 +1479,11 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	}
 
 	const hipAt = outer(1.0);
-	const fig: Figure = { group: g, hip: new THREE.Vector3(hipAt.rx + 0.02, 1.0, 0.02), top: Y.top, pose, hands: wristOf, surface: outer };
+	const palmOf = (i: number, wrist: THREE.Vector3) => {
+		const dir = (finalAims[i]?.hand ?? new THREE.Vector3(0, -1, 0)).clone().normalize();
+		return { at: wrist.clone().addScaledVector(dir, handLen * 0.42), dir };
+	};
+	const fig: Figure = { group: g, hip: new THREE.Vector3(hipAt.rx + 0.02, 1.0, 0.02), top: Y.top, pose, hands: wristOf, palms: { left: palmOf(0, wristOf.left), right: palmOf(1, wristOf.right) }, surface: outer };
 	if (o.extras) for (const x of o.extras(m, fig)) own.add(x);
 	if (shape) fitToBody(own, shape);
 	// the clothes, the crown and what is carried go to the card as one mesh per material: a hall of a hundred figures is a few thousand draws, not tens of thousands
