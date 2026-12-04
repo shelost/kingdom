@@ -3,20 +3,21 @@
 
 	/**
 	 * Who lives where, by the attire hall's figure ids. The realms follow the world
-	 * rule: the Living keep Sobyul with the sky, the sun and life; the Dead keep
-	 * Daebyul and Yumla's court; the Western Heavens keep the flower wardens; Hanul,
-	 * above them all, keeps the Heaven–Earth King, Hwanung and the Four Furies.
-	 * Hannim is not among them: he is not shown before his time.
+	 * rule: the Living keep Sobyul with the sky, the sun, the waters and the mountains;
+	 * the Dead keep Daebyul and Yumla's court; the Western Heavens keep Hallakgungi on
+	 * the flower field; Hanul, above them all, keeps Hannim, with Hwanung and his Three
+	 * Divine Ministers on one side and the Heaven–Earth King and his Three Divine
+	 * Warriors on the other.
 	 */
 	export const GOD_REALMS = {
-		hanul: ['chunjiwang', 'hwanung', 'pungudosa', 'beongae', 'byeorak', 'hwadeok'],
-		living: ['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'jeonggyeon'],
-		heavens: ['hallakgungi', 'saradoryeong', 'rabbitking'],
+		hanul: ['hwanin', 'hwanung', 'pungbaek', 'usa', 'unsa', 'chunjiwang', 'byeorak', 'beongae', 'hwadeok'],
+		living: ['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'rabbitking', 'jeonggyeon', 'sulmun', 'narim', 'hyulle', 'golhwa'],
+		heavens: ['hallakgungi'],
 		dead: ['daebyul', 'yumla', 'bari', 'gusamsin', 'kangrim', 'haewonmek', 'taripa', 'hyuniong', 'mujangsung']
 	} as const;
 
-	/** `fly`: the god is in the air and drifts up and down a little. */
-	export type GodSpot = { id: string; at: Vec3; fly?: boolean };
+	/** `fly`: the god is in the air and drifts up and down a little. `scale`: larger than a god's height (the realm rulers). */
+	export type GodSpot = { id: string; at: Vec3; fly?: boolean; scale?: number };
 </script>
 
 <script lang="ts">
@@ -45,16 +46,17 @@
 		onwiki?: (id: string) => void;
 	} = $props();
 
-	const { invalidate } = useThrelte();
+	const { invalidate, camera, renderer } = useThrelte();
 
-	/** Wiki entries whose id differs from the hall's. Sobyul and Daebyul are looks of Chunchu and Yushin. */
-	const WIKI: Record<string, string> = { chunjiwang: 'heavenearthking', sobyul: 'chunchu', daebyul: 'yushin' };
+	/** Wiki entries whose id differs from the hall's. */
+	const WIKI: Record<string, string> = { chunjiwang: 'heavenearthking', sobyul: 'sobyeol', daebyul: 'daebyeol', hallakgungi: 'sara', gusamsin: 'yongnyeo' };
 	const wikiOf = (id: string) => {
 		const w = WIKI[id] ?? id;
 		return byId.has(w) ? w : null;
 	};
 
-	type Built = { id: string; group: THREE.Group; en: string; ko: string; tall: number; lit: boolean };
+	/** `box`: the figure as made, before its effects, in its own frame; a click is tested against it. */
+	type Built = { id: string; group: THREE.Group; en: string; ko: string; tall: number; lit: boolean; box: THREE.Box3 };
 	let built = $state.raw<Built[]>([]);
 	let gone = false;
 
@@ -89,7 +91,7 @@
 				const tall = Math.max(0.5, box.max.y - Math.min(0, box.min.y));
 				// fire, lightning, weather: added after the figure is measured, so they do not change its size
 				const lit = !!fx.addGodEffects(id, group);
-				out.push({ id, group, en: c.spec.en.split(/[,(]/)[0].trim(), ko: c.spec.ko, tall, lit });
+				out.push({ id, group, en: c.spec.en.split(/[,(]/)[0].trim(), ko: c.spec.ko, tall, lit, box });
 			}
 			const old = built;
 			built = out;
@@ -110,8 +112,9 @@
 			.map((b) => {
 				const s = spots.find((p) => p.id === b.id);
 				if (!s) return null;
-				const k = height / b.tall;
-				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + height * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id) };
+				const tall = height * (s.scale ?? 1);
+				const k = tall / b.tall;
+				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1 };
 			})
 			.filter((p) => p !== null)
 	);
@@ -133,6 +136,48 @@
 		},
 		{ autoInvalidate: false }
 	);
+	/**
+	 * A click on a figure opens its wiki entry, as a click on its name does. The map
+	 * is dragged to turn it, so only a press that ends where it began counts; the
+	 * figure is hit by the box it was measured in, not by its flames or clouds.
+	 */
+	$effect(() => {
+		const el = renderer.domElement;
+		if (!onwiki) return;
+		let down: { x: number; y: number } | null = null;
+		const ray = new THREE.Raycaster();
+		const hitBox = new THREE.Box3();
+		const hit = new THREE.Vector3();
+		const press = (e: PointerEvent) => {
+			down = { x: e.clientX, y: e.clientY };
+		};
+		const release = (e: PointerEvent) => {
+			if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return void (down = null);
+			down = null;
+			const r = el.getBoundingClientRect();
+			const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+			ray.setFromCamera(ndc, camera.current);
+			const from = ray.ray.origin;
+			let best: { wiki: string; d: number } | null = null;
+			for (const p of placed) {
+				if (!p.wiki) continue;
+				p.group.updateWorldMatrix(true, false);
+				hitBox.copy(p.box).applyMatrix4(p.group.matrixWorld);
+				if (!ray.ray.intersectBox(hitBox, hit)) continue;
+				const d = hit.distanceTo(from);
+				if (!best || d < best.d) best = { wiki: p.wiki, d };
+			}
+			if (best) onwiki(best.wiki);
+		};
+		// the stage captures the pointer for its drag, so the release is heard on the window
+		el.addEventListener('pointerdown', press);
+		window.addEventListener('pointerup', release);
+		return () => {
+			el.removeEventListener('pointerdown', press);
+			window.removeEventListener('pointerup', release);
+		};
+	});
+
 	const bob = (p: { at: Vec3; fly: boolean; id: string }): Vec3 =>
 		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + p.id.length) * height * 0.06, p.at[2]] : p.at;
 </script>
@@ -141,7 +186,7 @@
 	<T.Group position={bob(p)} scale={p.k}>
 		<T is={p.group} />
 	</T.Group>
-	<KitLabel at={p.head} tone="note" size="xs" moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
+	<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
 		<span class="god-name">{p.name}</span>
 	</KitLabel>
 {/each}

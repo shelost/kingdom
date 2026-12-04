@@ -67,12 +67,26 @@
 	const clouds = (() => {
 		let s = 4242;
 		const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-		const out: { x: number; z: number; y: number; w: number; tex: number }[] = [];
-		const ring = 14;
+		const out: { x: number; z: number; y: number; w: number; tex: number; flat?: number }[] = [];
+		const ring = 18;
 		for (let i = 0; i < ring; i++) {
 			const a = (i / ring) * Math.PI * 2 + rnd() * 0.3;
 			const d = 0.78 + rnd() * 0.2;
 			out.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: rnd() * 0.08, w: 0.42 + rnd() * 0.22, tex: i % textures.length });
+		}
+		// a second, lower ring just inside the rim: the round reads as a bank, and the gods still stand clear in the middle
+		const bank = 11;
+		for (let i = 0; i < bank; i++) {
+			const a = (i / bank) * Math.PI * 2 + 0.2 + rnd() * 0.3;
+			const d = 0.58 + rnd() * 0.12;
+			out.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: -0.05 + rnd() * 0.03, w: 0.3 + rnd() * 0.14, tex: (i + 1) % textures.length });
+		}
+		// the floor: puffs spread evenly over the round (a sunflower's spiral), low enough that the gods stand on them
+		const floor = 26;
+		for (let i = 0; i < floor; i++) {
+			const a = i * 2.39996 + rnd() * 0.4;
+			const d = 0.08 + Math.sqrt((i + 0.5) / floor) * 0.72;
+			out.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: -0.11 + rnd() * 0.03, w: 0.32 + rnd() * 0.12, tex: (i + 3) % textures.length, flat: 0.36 });
 		}
 		for (let i = 0; i < 7; i++) {
 			const a = rnd() * Math.PI * 2;
@@ -114,7 +128,7 @@
 		</T.Mesh>
 		<T.Group bind:ref={ring}>
 			{#each clouds as c, i (i)}
-				<T.Sprite position={[c.x * radius, c.y * radius, c.z * radius]} scale={[c.w * radius, c.w * radius * 0.62, 1]} renderOrder={6}>
+				<T.Sprite position={[c.x * radius, c.y * radius, c.z * radius]} scale={[c.w * radius, c.w * radius * (c.flat ?? 0.62), 1]} renderOrder={6}>
 					<T.SpriteMaterial map={textures[c.tex]} color="#ffffff" transparent opacity={opacity * (light ? 0.9 : 0.78)} depthWrite={false} toneMapped={false} />
 				</T.Sprite>
 			{/each}

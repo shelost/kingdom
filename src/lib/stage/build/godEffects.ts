@@ -2,10 +2,11 @@ import * as THREE from 'three';
 
 /**
  * What some gods carry around them, as live effects on the figure itself, so the
- * hall of dress and the 3D cosmos show the same thing: the Four Furies each in their
- * element (Hwaduk's fire, Bungé's blue lightning, Byurak's gold thunderbolt, Pung-Woo's
- * cloud, wind and rain), Haemosu's sun, the two stars' glitter, the water gods' spray
- * and Yumla's smoke.
+ * hall of dress and the 3D cosmos show the same thing: the Three Divine Warriors each
+ * in their element (Byurak's lightning, Uré's thunder, Hwaduk's fire), Hwanung's three
+ * ministers in theirs (Pungbek's wind, Usa's rain, Unsa's clouds), Pung-Woo's storm,
+ * Haemosu's sun, the two stars' glitter, the water gods' spray, the three mountain
+ * goddesses' leaves, water and heat, Yumla's smoke, and a little light about Hannim.
  *
  * Everything is sprites and lines, added after the figure is measured, so a stand or a
  * scale fitted to the figure ignores them. They cast no shadow and take no clicks. Each
@@ -123,6 +124,35 @@ const raysTex = () =>
 			g.lineTo(r * 0.2, r * 0.025);
 			g.fill();
 		}
+	});
+
+/** A thin bright ring, for the boom of thunder going out. */
+const ringTex = () =>
+	canvasTexture('ring', 128, (g, s) => {
+		const r = s / 2;
+		const grad = g.createRadialGradient(r, r, r * 0.62, r, r, r);
+		grad.addColorStop(0, 'rgba(255,255,255,0)');
+		grad.addColorStop(0.55, 'rgba(255,255,255,0.95)');
+		grad.addColorStop(1, 'rgba(255,255,255,0)');
+		g.fillStyle = grad;
+		g.fillRect(0, 0, s, s);
+	});
+
+/** A leaf, pointed at both ends, with its middle vein. */
+const leafTex = () =>
+	canvasTexture('leaf', 64, (g, s) => {
+		g.fillStyle = 'rgba(255,255,255,1)';
+		g.beginPath();
+		g.moveTo(s * 0.5, s * 0.06);
+		g.quadraticCurveTo(s * 0.92, s * 0.5, s * 0.5, s * 0.94);
+		g.quadraticCurveTo(s * 0.08, s * 0.5, s * 0.5, s * 0.06);
+		g.fill();
+		g.strokeStyle = 'rgba(0,0,0,0.35)';
+		g.lineWidth = s * 0.03;
+		g.beginPath();
+		g.moveTo(s * 0.5, s * 0.1);
+		g.lineTo(s * 0.5, s * 0.9);
+		g.stroke();
 	});
 
 /* —————————————— pieces —————————————— */
@@ -247,34 +277,67 @@ const fire: Effect = (f) => {
 	return [aura(f, '#ff6a10', 0.55), ...ring, ...hands, ...rising(f, glowTex(), '#ffb040', 14, { r: 0.32, size: 0.035, rise: 1.15, speed: 0.45, opacity: 0.9 })];
 };
 
-/** Bungé: blue lightning crawling over him, from the trident on his helmet down to the ground. */
+/**
+ * Byurak, the lightning: gold-white bolts out of the sky into her hand, down her bolt to
+ * the ground, and crawling over her; a flash at the hand, sparks round her feet.
+ */
 const lightning: Effect = (f) => {
-	const v = (x: number, y: number, z: number) => () => new THREE.Vector3(f.x + x * f.h, y * f.h, f.z + z * f.h);
-	const crown = v(0, 1.08, 0);
-	const bolts = [
-		bolt('#9fdcff', crown, v(-0.34, 0.02, 0.12), f.h * 0.22, 1),
-		bolt('#cfeeff', crown, v(0.36, 0.04, -0.06), f.h * 0.22, 2),
-		bolt('#7fc8ff', v(-0.22, 0.62, 0.12), v(0.24, 0.3, 0.14), f.h * 0.12, 3),
-		bolt('#9fdcff', v(0.05, 1.3, 0.05), crown, f.h * 0.1, 4)
-	];
-	return [aura(f, '#3f8cff', 0.6, 1.25), ...bolts, ...rising(f, starTex(), '#bfe6ff', 8, { r: 0.3, size: 0.06, rise: 1.1, speed: 0.9, opacity: 0.9 })];
-};
-
-/** Byurak: the gold thunderbolt that lands. One strike from the sky into her hand, sparks at her feet. */
-const thunder: Effect = (f) => {
 	const v = (x: number, y: number, z: number) => () => new THREE.Vector3(f.x + x * f.h, y * f.h, f.z + z * f.h);
 	const hand = v(-0.22, 0.52, 0.08);
 	const bolts = [
-		bolt('#ffe27a', v(-0.3, 1.55, 0.05), hand, f.h * 0.2, 5),
-		bolt('#fff2b8', v(-0.18, 1.5, 0.12), hand, f.h * 0.16, 6),
-		bolt('#ffd23a', hand, v(-0.36, 0.02, 0.18), f.h * 0.14, 7)
+		bolt('#ffe27a', v(-0.3, 1.6, 0.05), hand, f.h * 0.22, 5),
+		bolt('#fff6cf', v(-0.12, 1.55, 0.14), hand, f.h * 0.18, 6),
+		bolt('#ffd23a', hand, v(-0.38, 0.02, 0.18), f.h * 0.14, 7),
+		bolt('#fff2b8', v(0.05, 1.08, 0.02), v(0.3, 0.04, 0.1), f.h * 0.2, 8)
 	];
-	const flash = moving(sprite(glowTex(), '#ffd23a', 0.8), (t, s) => {
-		const k = f.h * (0.28 + 0.12 * Math.abs(Math.sin(t * 9)));
+	const flash = moving(sprite(glowTex(), '#ffe27a', 0.85), (t, s) => {
+		const k = f.h * (0.26 + 0.16 * Math.abs(Math.sin(t * 9)));
 		s.position.set(f.x - f.h * 0.22, f.h * 0.52, f.z + f.h * 0.08);
 		s.scale.set(k, k, 1);
 	});
-	return [aura(f, '#ffb800', 0.5, 1.2), flash, ...bolts, ...orbit(f, starTex(), '#ffe9a0', 6, { y: 0.06, r: 0.3, size: 0.07, speed: 2.2, opacity: 0.9, wobble: 0.03 })];
+	return [aura(f, '#ffc400', 0.5, 1.2), flash, ...bolts, ...orbit(f, starTex(), '#fff0b0', 6, { y: 0.06, r: 0.3, size: 0.07, speed: 2.2, opacity: 0.9, wobble: 0.03 })];
+};
+
+/**
+ * Uré, the thunder: a dark cloud over his head lit from inside, and the boom going out
+ * from him in blue rings, a beat after each flash, the way thunder follows lightning.
+ */
+const thunder: Effect = (f) => {
+	const cloud = cloudTex();
+	const cap = [-0.16, 0.14, 0].map((dx, i) =>
+		moving(sprite(cloud, '#4a5468', 0.95, false), (t, s) => {
+			s.position.set(f.x + dx * f.h + Math.sin(t * 0.4 + i) * f.h * 0.03, f.h * (1.24 + (i === 2 ? 0.08 : 0)), f.z - f.h * 0.02 * i);
+			s.scale.set(f.h * (i === 2 ? 0.7 : 0.55), f.h * 0.3, 1);
+		})
+	);
+	/** The cloud's light: dark, then a sharp flash, every couple of seconds. */
+	const flashAt = (t: number) => {
+		const u = (t / 2.2) % 1;
+		return u < 0.06 ? 1 - u / 0.06 : u > 0.12 && u < 0.16 ? 0.6 : 0;
+	};
+	const glow = moving(sprite(glowTex(), '#bfe0ff', 0), (t, s) => {
+		s.position.set(f.x, f.h * 1.26, f.z + f.h * 0.05);
+		s.scale.set(f.h * 0.9, f.h * 0.6, 1);
+		s.material.opacity = 0.95 * flashAt(t);
+	});
+	const strike = bolt('#d8ecff', () => new THREE.Vector3(f.x + f.h * 0.08, f.h * 1.18, f.z + f.h * 0.06), () => new THREE.Vector3(f.x + f.h * 0.3, f.h * 0.6, f.z + f.h * 0.1), f.h * 0.12, 9);
+	const shown = strike.onBeforeRender;
+	strike.onBeforeRender = (...a) => {
+		shown(...a);
+		(strike.material as THREE.LineBasicMaterial).opacity = flashAt(now());
+	};
+	/** The boom: rings going out from the chest, each a little after the flash. */
+	const rings = [0, 1, 2].map((i) =>
+		moving(sprite(ringTex(), '#7fb4ff', 0.8), (t, s) => {
+			const u = ((t - 0.25) / 2.2 + i * 0.12) % 1;
+			const live = u >= 0 && u < 0.55;
+			const k = f.h * (0.2 + (live ? u / 0.55 : 0) * 1.5);
+			s.position.set(f.x, f.h * 0.62, f.z + f.h * 0.04);
+			s.scale.set(k, k, 1);
+			s.material.opacity = live ? 0.75 * (1 - u / 0.55) : 0;
+		})
+	);
+	return [aura(f, '#3f7cff', 0.4, 1.2), ...cap, glow, strike, ...rings];
 };
 
 /** Pung-Woo: the weather the beasts cannot stand in. Clouds round him, wind circling, rain from a cloud over his head. */
@@ -287,51 +350,7 @@ const storm: Effect = (f) => {
 		s.scale.set(f.h * 0.78, f.h * 0.38, 1);
 	});
 
-	// rain: short streaks falling from the cloud over his head
-	const drops = 36;
-	const pos = new Float32Array(drops * 6);
-	const geo = new THREE.BufferGeometry();
-	geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-	const rain = new THREE.LineSegments(
-		geo,
-		new THREE.LineBasicMaterial({ color: '#b8d8f0', transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false })
-	);
-	rain.renderOrder = 9;
-	rain.frustumCulled = false;
-	rain.raycast = () => {};
-	moving(rain, (t) => {
-		for (let i = 0; i < drops; i++) {
-			const u = (t * 1.6 + hash(i)) % 1;
-			const x = f.x + (hash(i + 7) - 0.5) * f.h * 0.6;
-			const z = f.z + (hash(i + 13) - 0.5) * f.h * 0.5;
-			const y = f.h * (1.2 - u * 1.2);
-			pos.set([x, y, z, x - f.h * 0.02, y - f.h * 0.08, z], i * 6);
-		}
-		geo.attributes.position.needsUpdate = true;
-	});
-
-	// wind: three loose rings turning at different heights and speeds
-	const winds = [0.3, 0.7, 1.0].map((y, j) => {
-		const n = 40;
-		const p = new Float32Array(n * 3);
-		const g = new THREE.BufferGeometry();
-		g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-		const mat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false });
-		const line = new THREE.Line(g, mat);
-		line.renderOrder = 9;
-		line.frustumCulled = false;
-		line.raycast = () => {};
-		return moving(line, (t) => {
-			const r = f.h * (0.3 + j * 0.06);
-			const start = t * (1.4 + j * 0.5) * (j % 2 ? -1 : 1);
-			for (let i = 0; i < n; i++) {
-				const a = start + (i / n) * Math.PI * 1.3;
-				p.set([f.x + Math.cos(a) * r, f.h * y + (i / n) * f.h * 0.08, f.z + Math.sin(a) * r], i * 3);
-			}
-			g.attributes.position.needsUpdate = true;
-		});
-	});
-	return [...low, ...ring, cap, rain, ...winds];
+	return [...low, ...ring, cap, rainFall(f, 1.2, 0.6), ...[0.3, 0.7, 1.0].map((y, j) => windRing(f, y, j))];
 };
 
 /** Haemosu: the sun behind his head, its rays turning. */
@@ -380,11 +399,111 @@ const smoke: Effect = (f) => [
 	...rising(f, glowTex(), '#ff3b1a', 10, { r: 0.3, size: 0.03, rise: 1.1, speed: 0.3, opacity: 0.9 })
 ];
 
+/** A loose ring of wind turning round the figure at a height. */
+function windRing(f: Fig, y: number, j: number, opacity = 0.55, color = '#ffffff'): THREE.Line {
+	const n = 40;
+	const p = new Float32Array(n * 3);
+	const g = new THREE.BufferGeometry();
+	g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+	const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false }));
+	line.renderOrder = 9;
+	line.frustumCulled = false;
+	line.raycast = () => {};
+	return moving(line, (t) => {
+		const r = f.h * (0.3 + j * 0.06);
+		const start = t * (1.4 + j * 0.5) * (j % 2 ? -1 : 1);
+		for (let i = 0; i < n; i++) {
+			const a = start + (i / n) * Math.PI * 1.3;
+			p.set([f.x + Math.cos(a) * r, f.h * y + (i / n) * f.h * 0.08, f.z + Math.sin(a) * r], i * 3);
+		}
+		g.attributes.position.needsUpdate = true;
+	});
+}
+
+/** Rain falling from a height to the ground under it. */
+function rainFall(f: Fig, from: number, spread: number, color = '#b8d8f0', drops = 36): THREE.LineSegments {
+	const pos = new Float32Array(drops * 6);
+	const geo = new THREE.BufferGeometry();
+	geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+	const rain = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false }));
+	rain.renderOrder = 9;
+	rain.frustumCulled = false;
+	rain.raycast = () => {};
+	return moving(rain, (t) => {
+		for (let i = 0; i < drops; i++) {
+			const u = (t * 1.6 + hash(i)) % 1;
+			const x = f.x + (hash(i + 7) - 0.5) * f.h * spread;
+			const z = f.z + (hash(i + 13) - 0.5) * f.h * spread * 0.8;
+			const y = f.h * (from - u * from);
+			pos.set([x, y, z, x - f.h * 0.02, y - f.h * 0.08, z], i * 6);
+		}
+		geo.attributes.position.needsUpdate = true;
+	});
+}
+
+/** Pungbek, the wind: rings of wind turning round him at every height, and leaves carried on it. */
+const wind: Effect = (f) => [
+	...[0.15, 0.45, 0.75, 1.02].map((y, j) => windRing(f, y, j, 0.6)),
+	...orbit(f, leafTex(), '#cfe3b0', 7, { y: 0.55, r: 0.42, size: 0.05, speed: 2.6, opacity: 0.9, wobble: 0.3, additive: false })
+];
+
+/** Usa, the rain: a rain cloud over her head and the rain out of it, the drops ringing the ground. */
+const rain: Effect = (f) => {
+	const cloud = cloudTex();
+	const cap = [-0.14, 0.14].map((dx, i) =>
+		moving(sprite(cloud, '#9fb3c4', 0.95, false), (t, s) => {
+			s.position.set(f.x + dx * f.h + Math.sin(t * 0.5 + i) * f.h * 0.03, f.h * 1.24, f.z);
+			s.scale.set(f.h * 0.6, f.h * 0.3, 1);
+		})
+	);
+	return [aura(f, '#5fa8d0', 0.3, 1.1), ...cap, rainFall(f, 1.2, 0.7, '#a8d4ee', 44), ...orbit(f, glowTex(), '#9fd0ee', 8, { y: 0.02, r: 0.3, size: 0.06, speed: 0.8, opacity: 0.6 })];
+};
+
+/** Unsa, the clouds: a bank of cloud turning round him and a cloud under his feet. */
+const clouds: Effect = (f) => {
+	const cloud = cloudTex();
+	return [
+		...orbit(f, cloud, '#f4f6f8', 6, { y: 0.5, r: 0.38, size: 0.44, speed: 0.35, opacity: 0.85, wobble: 0.06, additive: false, flat: 0.55 }),
+		...orbit(f, cloud, '#e6eaf0', 5, { y: 0.04, r: 0.26, size: 0.5, speed: -0.25, opacity: 0.9, wobble: 0.02, additive: false, flat: 0.5 })
+	];
+};
+
+/** Narim, the eldest mountain goddess: leaves floating round her, and moss-green light. */
+const leaves: Effect = (f) => [
+	aura(f, '#9fbf6a', 0.25, 1.1),
+	...rising(f, leafTex(), '#8fae4a', 9, { r: 0.34, size: 0.06, rise: 1.15, speed: 0.22, opacity: 0.95, additive: false }),
+	...orbit(f, leafTex(), '#b8c97a', 5, { y: 0.7, r: 0.34, size: 0.05, speed: 0.7, opacity: 0.9, wobble: 0.12, additive: false })
+];
+
+/** Golhwa, the youngest: heat and embers going up off her, and a little steam. */
+const heat: Effect = (f) => [
+	aura(f, '#ff7a3a', 0.3, 1.1),
+	...rising(f, glowTex(), '#ff9a40', 12, { r: 0.3, size: 0.03, rise: 1.15, speed: 0.4, opacity: 0.9 }),
+	...rising(f, cloudTex(), '#f4ece6', 5, { r: 0.22, size: 0.3, rise: 1.0, speed: 0.15, opacity: 0.3, additive: false })
+];
+
+/** Hannim: only a little light about him, slow, white going gold. Nothing that moves fast. */
+const light: Effect = (f) => [
+	aura(f, '#fff6dc', 0.55, 1.5, 0.55),
+	moving(sprite(raysTex(), '#fff2cc', 0.35), (t, s) => {
+		s.position.set(f.x, f.h * 0.6, f.z - f.h * 0.1);
+		s.scale.set(f.h * 1.9, f.h * 1.9, 1);
+		s.material.rotation = t * 0.03;
+	})
+];
+
 const EFFECTS: Record<string, Effect> = {
 	hwadeok: fire,
-	beongae: lightning,
-	byeorak: thunder,
+	byeorak: lightning,
+	beongae: thunder,
 	pungudosa: storm,
+	pungbaek: wind,
+	usa: rain,
+	unsa: clouds,
+	narim: leaves,
+	hyulle: water('#7fb4e8', 0.5),
+	golhwa: heat,
+	hwanin: light,
 	haemosu: sun,
 	sobyul: stars('#ffe3a8'),
 	daebyul: stars('#c9dcff'),

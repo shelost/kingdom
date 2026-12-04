@@ -13,7 +13,7 @@
  * 3. **Name** — `nameOf` localeCompare as final tie-break
  *
  * When Type = Gods, the index buckets Musok gods by class tier via
- * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Four Furies,
+ * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Three Divine Warriors,
  * Three Mountain Goddesses, Grim Reapers…) and leftover realms appear as
  * subgroups under each tier. Buddhist, Daoist, and Christian Names leave the
  * tiers and sit in a bottom Other section, grouped by faith.
@@ -256,7 +256,8 @@ const MYTH_GROUPS = new Set([
 	'lifegods',
 	'deathgods',
 	'grimreapers',
-	'fourfuries',
+	'divinewarriors',
+	'divineministers',
 	'foundingsix',
 	'threefounders',
 	'greatwomen',
@@ -1707,7 +1708,8 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'realmgods', title: 'Three Realm Gods', subtitle: 'Sobyul · Daebyul · Hallakgungi' },
 	{ id: 'lifegods', title: 'The Life Gods', subtitle: 'Haemosu · Ibiga · Samsin' },
 	{ id: 'deathgods', title: 'The Death Gods', subtitle: 'Yumla · Bari · Gusamsin' },
-	{ id: 'fourfuries', title: 'The Four Furies', subtitle: 'Byurak · Bungé · Pung-Woo · Hwaduk' },
+	{ id: 'divinewarriors', title: 'The Three Divine Warriors', subtitle: 'Byurak · Uré · Hwaduk' },
+	{ id: 'divineministers', title: 'The Three Divine Ministers', subtitle: 'Pungbek · Usa · Unsa' },
 	{
 		id: 'caverngoddesses',
 		title: 'Three Mountain Goddesses',

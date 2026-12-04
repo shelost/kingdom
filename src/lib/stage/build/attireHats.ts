@@ -205,7 +205,7 @@ export const roundGat =
 		return g;
 	};
 
-/** A god’s bowl helmet of blued steel with a gilt trident on the brow: the lightning general’s. It is worn at the cap seat: its rim rides on the brow, clear of the eyes. */
+/** A god’s bowl helmet of blued steel with a gilt trident on the brow: Uré the Thunder’s. It is worn at the cap seat: its rim rides on the brow, clear of the eyes. */
 export const tridentHelm =
 	(): HatMaker =>
 	(m) => {
