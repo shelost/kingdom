@@ -54,6 +54,7 @@ import {
 	type TieKind,
 	wearsJougwanPortrait
 } from '$lib/people';
+import { GRADE_TITLES, gradeOf, type GodGrade } from '$lib/godRanks';
 import confirmedPortraits from '$lib/data/confirmed-portraits.json';
 import { CHART_NODES, TIE_META, tieOf, tieStages } from '$lib/relations';
 import { flowerKindOf } from '$lib/flowers';
@@ -1656,11 +1657,11 @@ export const GOD_TIER_SECTIONS: {
 	subtitle: string;
 }[] = [
 	{ id: 'S', title: 'Tier S', subtitle: 'The Creator · Hannim' },
-	{ id: 'I', title: 'Tier I · Lords', subtitle: 'Daebyul · Sobyul · Hallakgungi' },
-	{ id: 'II', title: 'Tier II · Domains', subtitle: 'Life · Death · broad offices' },
-	{ id: 'III', title: 'Tier III · Roles', subtitle: 'Kangrim · Haewonmek · Gate Guardian…' },
-	{ id: 'IV', title: 'Tier IV · Particulars', subtitle: 'Gods of specific places' },
-	{ id: 'demigod', title: 'Demigods', subtitle: '' }
+	{ id: 'I', title: 'Tier I · Lords', subtitle: '1급 · Daebyul · Sobyul · Hallakgungi' },
+	{ id: 'II', title: 'Tier II · Domains', subtitle: '2–3급 · Life · Death · broad offices' },
+	{ id: 'III', title: 'Tier III · Roles', subtitle: '4–6급 · Kangrim · Haewonmek · Gate Guardian…' },
+	{ id: 'IV', title: 'Tier IV · Particulars', subtitle: '7–9급 · Gods of specific places' },
+	{ id: 'demigod', title: 'Demigods', subtitle: '별정직 · special appointment' }
 ];
 
 export type GodTierGroup = {
@@ -1830,6 +1831,29 @@ function ensembleSubgroups(
 }
 
 /**
+ * A tier cut into its civil-service grades (`$lib/godRanks`): one gray title per
+ * grade, ensembles kept together in the order they came. Gods without a post fall
+ * into one untitled block at the end.
+ */
+function gradeSubgroups(ordered: Person[]): GodShelfSubgroup[] {
+	const byGrade = new Map<number, Person[]>();
+	for (const p of ordered) {
+		const g = gradeOf(p);
+		const key = g == null ? 99 : g === 0 ? 10 : g;
+		const list = byGrade.get(key);
+		if (list) list.push(p);
+		else byGrade.set(key, [p]);
+	}
+	return [...byGrade.entries()]
+		.sort(([a], [b]) => a - b)
+		.map(([key, items]) => {
+			if (key === 99) return { key: 'ungraded', title: '', items };
+			const t = GRADE_TITLES[(key === 10 ? 0 : key) as GodGrade];
+			return { key: `grade:${key}`, title: `${t.label} · ${t.labelKo} ${t.ko === t.labelKo ? '' : t.ko}`.trim(), items };
+		});
+}
+
+/**
  * Gods index: Musok Names by class tier, with named ensembles (and leftover
  * realms) under each. Foreign pantheons leave the tiers and close the shelf
  * under Other, grouped by faith. Within an ensemble, `GROUP_ROSTERS` wins.
@@ -1842,12 +1866,13 @@ export function groupByGodShelf(entries: Person[]): GodShelfGroup[] {
 		const { claimed, subgroups } = ensembleSubgroups(tier.items, GOD_SHELF_GROUPS);
 		const rest = tier.items.filter((p) => !claimed.has(p.id));
 		if (rest.length) subgroups.push(...realmSubgroups(rest));
-		const items = subgroups.flatMap((s) => s.items);
+		const graded = gradeSubgroups(subgroups.flatMap((s) => s.items));
+		const items = graded.flatMap((s) => s.items);
 		return {
 			key: String(tier.tier),
 			title: tier.title,
 			subtitle: tier.subtitle,
-			subgroups,
+			subgroups: graded,
 			items
 		};
 	});

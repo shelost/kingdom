@@ -113,6 +113,8 @@
 	import ArcEffects from './ArcEffects.svelte';
 	import { effectsOnPerson } from '$lib/episodeArcs';
 	import StagePreview from './stage/StagePreview.svelte';
+	import GodIdCard from './GodIdCard.svelte';
+	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf } from '$lib/godRanks';
 	import { placeView, placeYear, stageSiteOf } from '$lib/stage/placeStage';
 
 	const TURN_MARK: Record<NationTurn['mark'], string> = {
@@ -198,6 +200,8 @@
 	let domainMark = $derived(isGod || entry.godTier === 'demigod' ? domainMarkOf(entry) : null);
 	let godWiki = $derived(isGod || entry.godTier === 'demigod' ? godWikiOf(entry) : null);
 	let retiredGod = $derived(!!entry.retired);
+	/** A god's staff card: department, grade and post (`$lib/godRanks`). */
+	let godCard = $derived(godCardOf(entry));
 	let who = $derived(
 		koMode
 			? (birth?.korean ?? koreanOf(entry, null, previewLook) ?? birth?.english ?? nameOf(entry, null, previewLook))
@@ -684,6 +688,19 @@
 				{@render identity()}
 			{/if}
 
+		{#if godCard}
+			<section class="god-card" aria-label={koMode ? '신분증' : 'Staff card'}>
+				<GodIdCard
+					card={godCard}
+					name={godWiki?.name ?? entry.name}
+					korean={entry.korean}
+					hanja={entry.hanja}
+					art={!art || isPlaceholderArt(art) ? undefined : art}
+					ko={koMode}
+				/>
+			</section>
+		{/if}
+
 		{#if stageSite}
 			<section class="stage-model" aria-label={koMode ? '3D 모형' : '3D model'}>
 				<h2 class="stage-heading">{koMode ? '3D 모형' : '3D model'}</h2>
@@ -801,6 +818,22 @@
 						<span class="pill tier-pill" data-tier={entry.godTier} title={tier.hint}
 							>{tier.en}<span class="realm-ko"> · {tier.short}</span></span
 						>
+					</dd>
+				</div>
+			{/if}
+			{#if godCard}
+				{@const g = GRADE_TITLES[godCard.grade]}
+				{@const d = GOD_DEPARTMENTS[godCard.dept]}
+				<div>
+					<dt>{koMode ? '직급' : 'Grade'}</dt>
+					<dd>
+						<span class="pill">{g.labelKo}<span class="realm-ko"> · {koMode ? g.ko : g.en}</span></span>
+					</dd>
+				</div>
+				<div>
+					<dt>{koMode ? '부서' : 'Department'}</dt>
+					<dd>
+						<span class="pill">{d.hanja} {koMode ? d.ko : d.en}<span class="realm-ko"> · {koMode ? d.en : d.ko}</span></span>
 					</dd>
 				</div>
 			{/if}
@@ -4061,4 +4094,10 @@
 			min-height: 2.5rem;
 		}
 	}
+	.god-card {
+		display: flex;
+		justify-content: flex-start;
+		padding: 1.25rem 0.5rem 0.5rem;
+	}
+
 </style>

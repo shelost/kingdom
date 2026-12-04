@@ -37,9 +37,9 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 				body: 'Life — Haemosu, Ibiga, Sky Princess / Samsin. Death — Yumla, Bari, Dragon Lady / Gusamsin.'
 			},
 			{
-				id: 'ensembles',
-				label: 'Ensembles',
-				body: 'Four Furies · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
+				id: 'grades',
+				label: 'Grades · 급',
+				body: 'Each tier is cut into the nine grades of the Korean civil service: I is 1급, II is 2–3급, III is 4–6급, IV is 7–9급; demigods hold a 별정직 special post. Every god carries a staff card for one of four departments: 天 Hanul (heaven), 苑 Seochun (the flower garden), 生 Isung (the living), 死 Jeosung (the dead). Hannim holds no card; his seal is on all of them.'
 			},
 			{
 				id: 'IV',
