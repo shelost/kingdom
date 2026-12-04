@@ -95,7 +95,7 @@ export type HudLine = { label: Text; value: string | Text };
 
 export type HudAction = { id: string; label: Text; arg?: unknown; on?: boolean; off?: boolean; key?: string };
 
-export type HudOption = { id: string; label: Text; note?: Text; tint?: string; off?: boolean };
+export type HudOption = { id: string; label: Text; note?: Text; tint?: string; off?: boolean; /** A Material Symbols name drawn before the label. */ icon?: string };
 
 /** A chooser laid over the scene: who to play, which side, how hard. */
 export type HudMenu = {

@@ -28,6 +28,27 @@ const span = (aspect: number) => Math.max(14, Math.min(21, 8 + 7.5 * aspect), 10
 /** How far past the ends of the level the view may go: the land runs on there, and he is not left under a thumb at the start. */
 const PAST = 14;
 
+/** The people or power that held each stop about 300 BC (the road of the dead after the seventh is the shamans' own), and its icon. */
+const NATION: Record<string, { en: string; ko: string; icon: string }> = {
+	samhan: { en: 'Jin state', ko: '진국', icon: 'cottage' },
+	huaxia: { en: 'State of Yan', ko: '연나라', icon: 'fort' },
+	bukjeok: { en: 'Donghu and Xiongnu', ko: '동호·흉노', icon: 'grass' },
+	tobun: { en: 'Qiang highlanders', ko: '강족', icon: 'terrain' },
+	chunchuk: { en: 'Maurya Empire', ko: '마우리아 제국', icon: 'temple_hindu' },
+	pasa: { en: 'Seleucid Persia', ko: '셀레우코스 페르시아', icon: 'local_fire_department' },
+	bulim: { en: 'Greek Italy', ko: '이탈리아의 그리스 도시', icon: 'sailing' },
+	passes: { en: 'Road of the Dead', ko: '저승길', icon: 'ac_unit' },
+	rivers: { en: 'Road of the Dead', ko: '저승길', icon: 'water' },
+	threefold: { en: 'Road of the Dead', ko: '저승길', icon: 'alt_route' },
+	mujang: { en: 'Western Heaven', ko: '서천', icon: 'spa' },
+	ocean: { en: 'Edge of the world', ko: '세상의 끝', icon: 'tsunami' },
+	seventy: { en: 'Road of the Dead', ko: '저승길', icon: 'route' },
+	flowers: { en: 'Western Heaven', ko: '서천', icon: 'local_florist' },
+	pond: { en: 'Land of the Dead', ko: '저승', icon: 'pool' },
+	tree: { en: 'Land of the Dead', ko: '저승', icon: 'park' },
+	gate: { en: "Yumla's court", ko: '염라국', icon: 'door_front' }
+};
+
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
 	const fx = makeFx(scene);
@@ -101,29 +122,26 @@ export function start(ctx: GameContext): GameHandle {
 	const openRoad = () => {
 		if (over || sim.phase !== 'play') return;
 		menu = true;
-		const here = road?.find((s) => s.id === file.stop);
-		const at = ROAD_ORDER.indexOf(file.stop) + 1;
 		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
-		const options: HudOption[] = [
-			{ id: 'stay', label: L('Walk on', '계속 걷는다'), note: L('Fold the road away and go on from where he stands.', '길을 접고 선 자리에서 계속 간다.'), tint: '#8fa3b5' },
-			{ id: 'start', label: L(`${at} · ${file.name.en}`, `${at} · ${file.name.ko}`), note: L(`${here?.caption ?? ''} Back to the start of this land.`, `${here?.captionKo ?? ''} 이 땅의 처음으로 돌아간다.`), tint: RED }
-		];
+		const nat = (id: string): Text => L(NATION[id]?.en ?? '', NATION[id]?.ko ?? '');
+		const options: HudOption[] = [{ id: 'stay', label: L('Walk on', '계속 걷는다'), tint: '#8fa3b5', icon: 'directions_walk' }];
+		// every land can be played from the road, in any order
+		(road ?? []).forEach((s, i) => {
+			if (!LEVELS[s.id]) return;
+			const here = s.id === file.stop;
+			options.push({ id: here ? 'start' : `stop:${s.id}`, label: L(`${i + 1} · ${s.en}`, `${i + 1} · ${s.ko}`), note: nat(s.id), tint: here ? RED : undefined, icon: NATION[s.id]?.icon });
+		});
 		level.checkpoints.forEach((c, i) => {
 			if (!sim.reached[i]) return;
 			const name = sectionName(c.section);
-			options.push({ id: `cairn:${i}`, label: L(`Cairn · ${name.en}`, `돌무더기 · ${name.ko}`), note: L('Return to this cairn.', '이 돌무더기로 돌아간다.'), tint: '#d9a441' });
-		});
-		(road ?? []).forEach((s, i) => {
-			if (s.id === file.stop) return;
-			const open = !!LEVELS[s.id] && ROAD_ORDER.indexOf(s.id) <= furthest;
-			options.push({ id: `stop:${s.id}`, label: L(`${i + 1} · ${s.en}`, `${i + 1} · ${s.ko}`), note: L(open ? s.caption : `${s.caption} Not reached yet.`, open ? s.captionKo : `${s.captionKo} 아직 닿지 못했다.`), off: !open });
+			options.push({ id: `cairn:${i}`, label: L(`Cairn · ${name.en}`, `돌무더기 · ${name.ko}`), tint: '#d9a441', icon: 'flag' });
 		});
 		hud.set({
 			prompt: null,
 			menu: {
 				id: 'road',
 				title: L('The road west', '서쪽으로 가는 길'),
-				text: L('Seventeen stops from the Three Hans to the Yunchu Gate. Choose a cairn he has reached, or a land he has already come to.', '삼한에서 연추문까지 열일곱 곳. 지나온 돌무더기나 이미 닿은 땅을 고르면 그리로 간다.'),
+				text: L('Seventeen stops from the Three Hans to the Yunchu Gate. Play any of them.', '삼한에서 연추문까지 열일곱 곳. 어디든 골라 걷는다.'),
 				options,
 				cancel: true
 			}
@@ -400,7 +418,7 @@ export function start(ctx: GameContext): GameHandle {
 			if (typeof arg === 'string') {
 				if (arg === 'start') travelTo(sim, -1);
 				else if (arg.startsWith('cairn:')) travelTo(sim, Number(arg.slice(6)));
-				else if (arg.startsWith('stop:') && LEVELS[arg.slice(5)] && ROAD_ORDER.indexOf(arg.slice(5)) <= furthest) load(arg.slice(5));
+				else if (arg.startsWith('stop:') && LEVELS[arg.slice(5)]) load(arg.slice(5));
 				sound.play('select');
 			}
 			closeRoad();

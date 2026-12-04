@@ -298,7 +298,7 @@
 					<div class="options">
 						{#each hud.menu.options as o (o.id)}
 							<button type="button" class="option" style:--c={o.tint ?? meta.tint} disabled={o.off} onclick={() => runner?.act(hud.menu!.id, o.id)}>
-								<strong>{tx(o.label)}</strong>
+								<strong>{#if o.icon}<span class="material-symbols-outlined opt-icon" aria-hidden="true">{o.icon}</span>{/if}{tx(o.label)}</strong>
 								{#if o.note}<small>{tx(o.note)}</small>{/if}
 							</button>
 						{/each}
@@ -1047,6 +1047,13 @@
 		cursor: pointer;
 		strong {
 			font-size: 0.95rem;
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+		}
+		.opt-icon {
+			font-size: 1.15rem;
+			color: var(--c);
 		}
 		small {
 			color: #c9bfa8;
