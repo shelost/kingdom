@@ -75,7 +75,7 @@
 		inset = null,
 		insetAlpha = 0,
 		insetPaint = 2048,
-		insetFeather = false,
+		insetFeather = 0,
 		beamTops = $bindable(null),
 		beamTo = null
 	}: {
@@ -128,8 +128,8 @@
 		insetAlpha?: number;
 		/** Paint long side for the patch. Larger as the view comes in. */
 		insetPaint?: number;
-		/** A zoom patch melts at the rim. The resting sheet stays solid. */
-		insetFeather?: boolean;
+		/** Share of the inset sheet that melts at its rim: wide for a zoom patch, narrow for Samhan's resting sheet. */
+		insetFeather?: number;
 		/** Out: the top of Tamla's beam, and of its mirror in 저승 on the cosmos frame, where the star palaces stand. */
 		beamTops?: { living: Vec3; dead: Vec3 | null } | null;
 		/** A world height the beams reach up to, when the star palaces stand in the sky; null keeps their own height. */
@@ -163,6 +163,8 @@
 	const pangaeaSheet = document.createElement('canvas');
 	/** Kingdom borders painted at peninsula resolution, then copied onto the cosmos sheet. */
 	const penSheet = document.createElement('canvas');
+	/** The Ecumene's window, painted apart from the peninsula's so each keeps its own cache. */
+	const sphereSheet = document.createElement('canvas');
 	/** Previous political paint, so a year change can crossfade instead of popping. */
 	const prevSheet = document.createElement('canvas');
 	const mixSheet = document.createElement('canvas');
@@ -235,7 +237,8 @@
 		 * wide frame keeps the year-by-year borders.
 		 */
 		const stampSamhan = scope === 'samhan' && inset != null;
-		const stampSphere = scope === 'sphere' && dem != null;
+		/* Samhan stands on the Ecumene's paint too, so beyond the peninsula's window the two frames show the same map */
+		const stampSphere = (scope === 'sphere' || scope === 'samhan') && dem != null;
 		const stamp = stampSamhan || stampSphere;
 		if (stamp || peninsulaOnSheet) forgetPaint(sheet);
 		const changed = paintCosmos(sheet, data, {
@@ -255,35 +258,10 @@
 			mythic,
 			split: 1
 		});
-		if (stampSamhan && inset) {
-			const pen = inset.box;
-			paintCosmos(penSheet, data, {
-				year,
-				pal,
-				light: kit.palette.light,
-				width: paintWidth(pen, 2048),
-				layout,
-				scope: 'samhan',
-				frame: pen,
-				relief: terrain ? reliefPaint(inset, kit.palette.light) : null,
-				shade: 0.7,
-				rivers,
-				washes,
-				peoples,
-				nature,
-				mythic: false,
-				split: 1
-			});
-			const ctx = sheet.getContext('2d')!;
-			const k = sheet.width / frame.w;
-			ctx.setTransform(1, 0, 0, 1, 0, 0);
-			ctx.imageSmoothingEnabled = true;
-			ctx.drawImage(penSheet, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
-			peninsulaOnSheet = true;
-		} else if (stampSphere && dem) {
+		if (stampSphere && dem) {
 			const pen = scopeFrame('sphere').frame;
 			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
-			paintCosmos(penSheet, data, {
+			paintCosmos(sphereSheet, data, {
 				year,
 				pal,
 				light: kit.palette.light,
@@ -304,9 +282,38 @@
 			const k = sheet.width / frame.w;
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.imageSmoothingEnabled = true;
+			ctx.drawImage(sphereSheet, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
+			peninsulaOnSheet = true;
+		}
+		if (stampSamhan && inset) {
+			const pen = inset.box;
+			paintCosmos(penSheet, data, {
+				year,
+				pal,
+				light: kit.palette.light,
+				width: paintWidth(pen, 2048),
+				layout,
+				scope: 'samhan',
+				frame: pen,
+				relief: terrain ? reliefPaint(inset, kit.palette.light) : null,
+				shade: 0.7,
+				rivers,
+				washes,
+				peoples,
+				nature,
+				mythic: false,
+				split: 1
+			});
+			// the peninsula's sharp paint melts into the Ecumene paint around it: one map, no seam
+			featherInset(penSheet, 0.05);
+			const ctx = sheet.getContext('2d')!;
+			const k = sheet.width / frame.w;
+			ctx.setTransform(1, 0, 0, 1, 0, 0);
+			ctx.imageSmoothingEnabled = true;
 			ctx.drawImage(penSheet, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
 			peninsulaOnSheet = true;
-		} else peninsulaOnSheet = false;
+		}
+		peninsulaOnSheet = stamp;
 		lastSettled = settled;
 		lastScope = scope;
 		if (handoff) {
@@ -602,7 +609,7 @@
 		});
 		if (!changed) return;
 		/** A zoom patch melts into the sheet under it, so the two borders never stack. */
-		if (insetFeather) featherInset(insetSheet);
+		if (insetFeather) featherInset(insetSheet, insetFeather);
 		const old = untrack(() => insetTex);
 		if (old && old.image === insetSheet) old.needsUpdate = true;
 		else {

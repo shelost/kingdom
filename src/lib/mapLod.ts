@@ -140,13 +140,13 @@ export function keepRoom(items: { key: string; at: [number, number] | null; w: n
 }
 
 /** Soften the rim of a close-up sheet so it melts into the coarser ground under it. */
-export function featherInset(canvas: HTMLCanvasElement) {
+export function featherInset(canvas: HTMLCanvasElement, margin = 0.22) {
 	const c = canvas.getContext('2d');
 	if (!c) return;
 	const w = canvas.width;
 	const h = canvas.height;
-	const mx = w * 0.22;
-	const my = h * 0.22;
+	const mx = w * margin;
+	const my = h * margin;
 	c.save();
 	c.globalCompositeOperation = 'destination-in';
 	const band = (x: number, y: number, dw: number, dh: number, x0: number, y0: number, x1: number, y1: number) => {

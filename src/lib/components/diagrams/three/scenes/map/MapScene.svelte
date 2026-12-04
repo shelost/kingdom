@@ -440,7 +440,14 @@
 	const ISLANDS = [
 		{ id: 'geoje', en: 'Geoje', ko: '거제도', lon: 128.62, lat: 34.88 },
 		{ id: 'jindo', en: 'Jindo', ko: '진도', lon: 126.26, lat: 34.46 },
-		{ id: 'ganghwa', en: 'Ganghwa', ko: '강화도', lon: 126.46, lat: 37.7 }
+		{ id: 'ganghwa', en: 'Ganghwa', ko: '강화도', lon: 126.46, lat: 37.7 },
+		{ id: 'namhae', en: 'Namhae', ko: '남해도', lon: 127.93, lat: 34.8 },
+		{ id: 'wando', en: 'Wando', ko: '완도', lon: 126.74, lat: 34.33 },
+		{ id: 'anmyeon', en: 'Anmyeon', ko: '안면도', lon: 126.36, lat: 36.5 },
+		{ id: 'dolsan', en: 'Dolsan', ko: '돌산도', lon: 127.77, lat: 34.66 },
+		{ id: 'geogeum', en: 'Geogeum', ko: '거금도', lon: 127.18, lat: 34.45 },
+		{ id: 'sinan', en: 'Bigeum', ko: '비금도', lon: 125.92, lat: 34.75 },
+		{ id: 'tsushima', en: 'Tsushima', ko: '대마도', lon: 129.32, lat: 34.42 }
 	];
 	const islands = $derived.by(() => {
 		if (scope !== 'samhan' || beginning || select || !(labels || gods)) return [];
@@ -668,9 +675,16 @@
 				flag: r.minor ? null : polityBanner(r.polity, settled).src
 			}))
 	);
+	/** A Gaya statelet named on the map as a nation: its seat's own name would only repeat it. */
+	const stateletNames = $derived(new Set(realms.filter((r) => r.statelet).flatMap((r) => [r.label, r.korean])));
 	const places = $derived(
 		MAP_MARKERS.filter(
-			(p) => kinds.includes(p.kind) && inSheet(p.x, p.y) && standsIn(p, year) && !(select && p.id in PLACE_STAGE)
+			(p) =>
+				kinds.includes(p.kind) &&
+				inSheet(p.x, p.y) &&
+				standsIn(p, year) &&
+				!(select && p.id in PLACE_STAGE) &&
+				!(nations && labels && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean))))
 		).map((p) => ({
 			p,
 			at: lifted(p.x, p.y, fitWidth * 0.002),
@@ -931,7 +945,7 @@
 	{inset}
 	insetAlpha={closeAlpha}
 	{insetPaint}
-	insetFeather={!!stablePatch && scope !== 'samhan'}
+	insetFeather={stablePatch ? 0.22 : 0.05}
 />
 
 {#if sky}
@@ -1020,7 +1034,7 @@
 
 {#each realms as r (r.key)}
 	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={realmsOn}>
-		<span class={['realm', { small: r.minor, quiet: !!select }]}>
+		<span class={['realm', { small: r.minor, statelet: r.statelet, quiet: !!select }]}>
 			{#if r.flag}<img class="flag" src={r.flag} alt="" decoding="async" />{/if}
 			<span class="name">{ko ? r.korean || r.label : r.label}</span>
 		</span>
@@ -1108,6 +1122,12 @@
 			font-size: 0.9em;
 			font-weight: 600;
 			letter-spacing: -0.02em;
+		}
+		/* a Gaya statelet: a nation's name, set smaller and spaced under the league's */
+		&.statelet {
+			font-size: 0.72em;
+			font-weight: 600;
+			letter-spacing: 0.06em;
 		}
 		:global(html[data-theme='light']) & {
 			color: #1a140c;
