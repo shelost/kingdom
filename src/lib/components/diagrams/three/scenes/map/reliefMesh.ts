@@ -192,6 +192,116 @@ export function wallGeometry(
 }
 
 /**
+ * Falls off the edge of the world. Where the sea meets a disc's rim on its southern
+ * half, the water slides over the rounded lip and pours down the wall to the table,
+ * spreading in a foam pool at the foot. The north is tundra and ice, so it stays dry.
+ * 저승 is 이승 turned over: its falls stand where the living disc's do, mirrored,
+ * and run black. One strip per rim segment, rows top to bottom:
+ * `flow` = (metres along the rim, metres down the fall), `zone` = 0 at the sea's edge,
+ * 1 at the lip's foot, 2 at the table, 3 at the pool's rim; `run` fades a fall's ends;
+ * `dead` marks 저승. `surface` is the sea sheet's height as drawn.
+ */
+export function waterfallGeometry(f: ReliefField, layout: CosmosLayout, base: number, surface = WATER_Y): BufferGeometry | null {
+	if (!f.inside) return null;
+	const discs = rimDiscs(f, layout);
+	if (!discs.length) return null;
+	const living = discs[0];
+	const mAt = (x: number, y: number) => {
+		const i = Math.round(((x - f.box.x) / f.box.w) * (f.nx - 1));
+		const j = Math.round(((y - f.box.y) / f.box.h) * (f.ny - 1));
+		if (i < 0 || j < 0 || i >= f.nx || j >= f.ny) return 1;
+		return f.m[j * f.nx + i];
+	};
+	/** Sea at this rim angle of 이승: three samples just inside the water's cut, all under the surface. */
+	const seaAt = (a: number) =>
+		[0.62, 0.75, 0.9].every((k) => mAt(living.x + Math.cos(a) * (living.r - LIP * k), living.y + Math.sin(a) * (living.r - LIP * k)) < -40);
+	/** Out from the wall (world units): the sheet of water stands off the stone, more as it falls. */
+	const OFF = 0.035;
+	const SPREAD = 0.22;
+	const POOL = 1.6;
+	const LIP_ROWS = 6;
+	const FALL_ROWS = 8;
+	const pos: number[] = [];
+	const nrm: number[] = [];
+	const flow: number[] = [];
+	const zone: number[] = [];
+	const run: number[] = [];
+	const dead: number[] = [];
+	const idx: number[] = [];
+	const top = surface;
+	const drop = top - LIP_W - base;
+	discs.forEach((d, di) => {
+		const isDead = di === 1;
+		const others = discs.filter((o) => o !== d);
+		/* 저승 mirrors 이승 across the meridian: angle a there is π − a here. */
+		const wet = (a: number) => {
+			if (Math.sin(a) < 0.06) return false;
+			if (others.some((o) => inDisc(d.x + Math.cos(a) * d.r * 1.01, d.y + Math.sin(a) * d.r * 1.01, o, 1.02))) return false;
+			return seaAt(isDead ? Math.PI - a : a);
+		};
+		const N = RIM_SEGS;
+		const on = Array.from({ length: N + 1 }, (_, s) => wet((s / N) * Math.PI * 2));
+		/* How many segments to the nearest dry one, for tapered ends. */
+		const reach = on.map((w, s) => {
+			if (!w) return 0;
+			let k = 1;
+			while (k < 14 && on[(s - k + N) % N] && on[(s + k) % N]) k++;
+			return k;
+		});
+		const rows: { r: number; y: number; z: number }[] = [];
+		const phi0 = Math.asin(Math.min(1, (LIP * 0.4) / (LIP + OFF * 50)));
+		for (let k = 0; k <= LIP_ROWS; k++) {
+			const phi = phi0 + ((Math.PI / 2 - phi0) * k) / LIP_ROWS;
+			rows.push({ r: d.r - LIP + (LIP + OFF * 50) * Math.sin(phi), y: top - LIP_W * (1 - Math.cos(phi)), z: k / LIP_ROWS });
+		}
+		for (let k = 1; k <= FALL_ROWS; k++) {
+			const t = k / FALL_ROWS;
+			/* Free fall: it leaves the stone slowly at first, then more (out ∝ √drop). */
+			rows.push({ r: d.r + (OFF + SPREAD * Math.sqrt(t)) * 50, y: top - LIP_W - drop * t, z: 1 + t });
+		}
+		rows.push({ r: d.r + (OFF + SPREAD + POOL) * 50, y: base + 0.004, z: 3 });
+		/* Metres down the profile from the sea's edge, for the streaks. */
+		const along = [0];
+		for (let k = 1; k < rows.length; k++)
+			along.push(along[k - 1] + Math.hypot((rows[k].r - rows[k - 1].r) / 50, rows[k].y - rows[k - 1].y));
+		const vert = (a: number, k: number, fade: number) => {
+			const row = rows[k];
+			const [wx, wz] = toMapWorld(d.x + Math.cos(a) * row.r, d.y + Math.sin(a) * row.r);
+			pos.push(wx, row.y, wz);
+			const out = row.z < 1 ? Math.sin(phi0 + (Math.PI / 2 - phi0) * row.z) : row.z < 2 ? 1 : 0.1;
+			const up = row.z < 1 ? Math.cos(phi0 + (Math.PI / 2 - phi0) * row.z) : row.z < 2 ? 0.05 : 1;
+			const l = Math.hypot(out, up);
+			nrm.push((Math.cos(a) * out) / l, up / l, (Math.sin(a) * out) / l);
+			flow.push((a * d.r) / 50, along[k]);
+			zone.push(row.z);
+			run.push(fade);
+			dead.push(isDead ? 1 : 0);
+			return pos.length / 3 - 1;
+		};
+		for (let s = 0; s < N; s++) {
+			if (!on[s] || !on[s + 1]) continue;
+			const a0 = (s / N) * Math.PI * 2;
+			const a1 = ((s + 1) / N) * Math.PI * 2;
+			const f0 = Math.min(1, (reach[s] - 1) / 12);
+			const f1 = Math.min(1, (reach[(s + 1) % N] - 1) / 12);
+			const col0 = rows.map((_, k) => vert(a0, k, f0));
+			const col1 = rows.map((_, k) => vert(a1, k, f1));
+			for (let k = 0; k < rows.length - 1; k++) idx.push(col0[k], col0[k + 1], col1[k], col1[k], col0[k + 1], col1[k + 1]);
+		}
+	});
+	if (!idx.length) return null;
+	const geo = new BufferGeometry();
+	geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
+	geo.setAttribute('normal', new Float32BufferAttribute(nrm, 3));
+	geo.setAttribute('flow', new Float32BufferAttribute(flow, 2));
+	geo.setAttribute('zone', new Float32BufferAttribute(zone, 1));
+	geo.setAttribute('run', new Float32BufferAttribute(run, 1));
+	geo.setAttribute('dead', new Float32BufferAttribute(dead, 1));
+	geo.setIndex(idx);
+	return geo;
+}
+
+/**
  * The sea's surface: a sheet at sea level over the cells whose floor sits below it,
  * so land stands out of the water. 저승's chasms stay dry.
  */

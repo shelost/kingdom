@@ -30,9 +30,10 @@
 	import { featherInset } from '$lib/mapLod';
 	import { settledYear } from '$lib/borders';
 	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type WorldDem } from '$lib/worldRelief';
-	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, waterDepth, waterGeometry, waterNear, waterShore } from './reliefMesh';
+	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, WATER_Y, waterDepth, waterfallGeometry, waterGeometry, waterNear, waterShore } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
+	import { waterfallMaterial } from './waterfallMaterial';
 	import CosmosClouds from './CosmosClouds.svelte';
 	import { ambientBeat } from './ambient';
 	import CosmosName from './CosmosName.svelte';
@@ -457,7 +458,9 @@
 		setCosmosSplit(0);
 		const pangaeaWall = wallGeometry(pangaea, layout, -lift, (x, y) => colorOf(panRim, x, y));
 		setCosmosSplit(1);
-		return { presentWall, pangaeaWall };
+		/* The falls go with the present wall: the sea pours off the southern rims. */
+		const falls = waterfallGeometry(field, layout, -lift, WATER_Y + fitWidth * 0.0004);
+		return { presentWall, pangaeaWall, falls };
 	});
 	const water = $derived.by(() => {
 		setFishEye(fish);
@@ -478,6 +481,7 @@
 		return () => {
 			g?.presentWall.dispose();
 			g?.pangaeaWall.dispose();
+			g?.falls?.dispose();
 		};
 	});
 	$effect(() => {
@@ -495,8 +499,11 @@
 	/** The sea's surface: coloured by the depth under it, moving, with surf on the shore. */
 	const sea = waterMaterial(WATER_LIGHT);
 	onDestroy(() => sea.mat.dispose());
+	const falls = waterfallMaterial(WATER_LIGHT);
+	onDestroy(() => falls.mat.dispose());
 	$effect(() => {
 		sea.setLook(kit.palette.light ? WATER_LIGHT : WATER_DARK);
+		falls.setLook(kit.palette.light ? WATER_LIGHT : WATER_DARK);
 		groundMat.setNight(!kit.palette.light);
 		invalidate();
 	});
@@ -517,6 +524,7 @@
 			/* The shared ambient beat is plenty for water; the map rests between beats. */
 			if (!beat()) return;
 			sea.setTime(clock);
+			falls.setTime(clock);
 			invalidate();
 		},
 		{ autoInvalidate: false }
@@ -532,6 +540,7 @@
 	});
 	$effect(() => {
 		sea.setFade(fade.current * split);
+		falls.setFade(fade.current * Math.max(0, (split - 0.92) / 0.08));
 		invalidate();
 	});
 
@@ -816,6 +825,9 @@
 			<T.Mesh geometry={ground.pangaeaWall} renderOrder={-1}>
 				<T.MeshLambertMaterial vertexColors color="#ffffff" transparent opacity={fade.current * ((0.08 - split) / 0.08)} side={DoubleSide} />
 			</T.Mesh>
+		{/if}
+		{#if ground.falls && split > 0.92 && field?.inside}
+			<T.Mesh geometry={ground.falls} material={falls.mat} renderOrder={1} />
 		{/if}
 		{#if ground.water && split > 0.35}
 			<T.Mesh geometry={ground.water} material={sea.mat} position.y={fitWidth * 0.0004} renderOrder={1} />
