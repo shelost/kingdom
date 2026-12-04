@@ -47,6 +47,7 @@
 	import CosmosLayer from './CosmosLayer.svelte';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
+	import RidgeLine from './RidgeLine.svelte';
 	import StageSites from './StageSites.svelte';
 
 	let {
@@ -461,12 +462,13 @@
 	 * The holy sites of the Gods view, at their real places (survey and heritage-register coordinates
 	 * where they exist). `en` is the English sense of the name, `rom` the Korean name romanized, shown
 	 * small beneath; `rank` 1 also stands on the Ecumene, and a lower rank gives way first when names
-	 * would collide. `sub`: a lesser site named under the main one. `of`: shown only close in, beside
-	 * the group it belongs to.
+	 * would collide. `subs`: the lesser places of a site (a peak, a lake, the members of a group), each
+	 * a link to its own page and, where it stands apart, a mark of its own.
 	 * Record and legend: the three mountains are the Samguk Sagi's (Hyeollye's place, near Cheongdo, is
-	 * the least sure); the wells, the forest, the peaks, the altar and the fortress are real places with
-	 * their legends. The cave in the gorge and the Wood Island fire's exact rock are the chronicle's.
+	 * the least sure); the wells, the forest, the peaks and the stone are real places with their legends.
+	 * The Wood Island fire's exact rock is the chronicle's.
 	 */
+	type HolySub = { id: string; en: string; ko: string; lon: number; lat: number; mountain?: boolean; wiki?: string };
 	type Holy = {
 		id: string;
 		en: string;
@@ -476,48 +478,96 @@
 		lat: number;
 		icon: string;
 		rank: 1 | 2 | 3;
+		/** drawn as a peak, not a dot */
+		mountain?: boolean;
 		wiki?: string;
 		flame?: boolean;
-		sub?: { en: string; ko: string; icon: string };
-		of?: string;
+		subs?: HolySub[];
 	};
 	const HOLY: Holy[] = [
-		{ id: 'paektu', en: 'Mt. Taebek', rom: 'Taebeksan', ko: '태백산', lon: 128.0775, lat: 42.0063, icon: 'landscape', rank: 1, wiki: 'paektu' },
-		{ id: 'jolbon', en: 'Five Women Mountain', rom: 'Onyeosan · Jolbon', ko: '오녀산 (졸본)', lon: 125.4142, lat: 41.3268, icon: 'castle', rank: 2, wiki: 'jolbon' },
-		{ id: 'jumong_cavern', en: 'Unicorn Cave', rom: 'Girin-gul', ko: '기린굴', lon: 125.7525, lat: 39.0337, icon: 'dark_mode', rank: 2 },
-		{ id: 'chamseongdan', en: 'Star Altar', rom: 'Chamseongdan', ko: '참성단', lon: 126.4281, lat: 37.6158, icon: 'star', rank: 2 },
-		{ id: 'samnangseong', en: 'Fortress of the Three Sons', rom: 'Samnangseong', ko: '삼랑성', lon: 126.5383, lat: 37.6262, icon: 'fort', rank: 3 },
-		{ id: 'three_mountains', en: 'Three Goddess Mountains', rom: 'Samsan · Narim, Golhwa, Hyullé', ko: '삼산 (나림·골화·혈례)', lon: 128.985, lat: 35.826, icon: 'landscape', rank: 1, wiki: 'steam_cavern', sub: { en: 'and their cave in the gorge', ko: '삼산굴', icon: 'dark_mode' } },
-		{ id: 'mt_narim', en: 'Mt. Narim', rom: 'Nangsan', ko: '나림 (낭산)', lon: 129.2386, lat: 35.8325, icon: 'landscape', rank: 3, wiki: 'narim', of: 'three_mountains' },
-		{ id: 'mt_golhwa', en: 'Mt. Golhwa', rom: 'Geumgangsan, Yeongcheon', ko: '골화', lon: 128.943, lat: 35.958, icon: 'landscape', rank: 3, wiki: 'golhwa', of: 'three_mountains' },
-		{ id: 'mt_hyulle', en: 'Mt. Hyullé', rom: 'Hyeollye, by Cheongdo', ko: '혈례', lon: 128.78, lat: 35.68, icon: 'landscape', rank: 3, wiki: 'hyulle', of: 'three_mountains' },
-		{ id: 'gayasan', en: 'Mt. Gaya', rom: 'Gayasan', ko: '가야산', lon: 128.1208, lat: 35.8231, icon: 'landscape', rank: 2, wiki: 'jeonggyeon' },
-		{ id: 'seondosan', en: 'Immortal Peach Mountain', rom: 'Seondosan', ko: '선도산', lon: 129.1808, lat: 35.8378, icon: 'landscape', rank: 3 },
+		{ id: 'paektu', en: 'Mt. Taebek', rom: 'Taebeksan', ko: '태백산', lon: 128.0775, lat: 42.0063, icon: 'landscape', rank: 1, mountain: true, wiki: 'paektu',
+			subs: [{ id: 'heaven_lake', en: 'Heaven Lake', ko: '천지', lon: 128.0567, lat: 41.9917, wiki: 'paektu' }] },
+		{ id: 'jolbon', en: 'Five Maidens Mountain', rom: 'Onyeosan', ko: '오녀산', lon: 125.4142, lat: 41.3268, icon: 'castle', rank: 2, mountain: true, wiki: 'jolbon' },
+		{ id: 'three_mountains', en: 'Three Goddess Mountains', rom: 'Samsan', ko: '삼산', lon: 128.99, lat: 35.82, icon: 'landscape', rank: 1, wiki: 'steam_cavern',
+			subs: [
+				{ id: 'mt_narim', en: 'Mt. Narim', ko: '나림', lon: 129.2386, lat: 35.8325, mountain: true, wiki: 'narim' },
+				{ id: 'mt_golhwa', en: 'Mt. Golhwa', ko: '골화', lon: 128.943, lat: 35.958, mountain: true, wiki: 'golhwa' },
+				{ id: 'mt_hyulle', en: 'Mt. Hyullé', ko: '혈례', lon: 128.78, lat: 35.68, mountain: true, wiki: 'hyulle' }
+			] },
+		{ id: 'gayasan', en: 'Mt. Gaya', rom: 'Gayasan', ko: '가야산', lon: 128.1208, lat: 35.8231, icon: 'landscape', rank: 2, mountain: true, wiki: 'jeonggyeon' },
+		{ id: 'jirisan', en: 'Mt. Jiri', rom: 'Jirisan', ko: '지리산', lon: 127.7306, lat: 35.3369, icon: 'landscape', rank: 2, mountain: true,
+			subs: [{ id: 'cheonwangbong', en: 'Heavenly King Peak', ko: '천왕봉', lon: 127.7306, lat: 35.3369, mountain: true }] },
 		{ id: 'najeong', en: 'Vine Well', rom: 'Najeong', ko: '나정', lon: 129.2125, lat: 35.8158, icon: 'egg', rank: 3, wiki: 'hyukgose' },
 		{ id: 'alyoung_well', en: 'Alyoung Well', rom: 'Aryeongjeong', ko: '알영정', lon: 129.213, lat: 35.824, icon: 'water_drop', rank: 3, wiki: 'alyoung_well' },
 		{ id: 'gyerim', en: 'Rooster Forest', rom: 'Gyerim', ko: '계림', lon: 129.2192, lat: 35.834, icon: 'forest', rank: 3, wiki: 'alji' },
-		{ id: 'hwangnyongsa', en: 'Yellow Dragon Temple', rom: 'Hwangnyongsa', ko: '황룡사', lon: 129.2343, lat: 35.8365, icon: 'temple_buddhist', rank: 3 },
-		{ id: 'tohamsan', en: 'Mt. Toham', rom: 'Tohamsan', ko: '토함산', lon: 129.3452, lat: 35.8018, icon: 'landscape', rank: 3, wiki: 'talhae' },
-		{ id: 'daewangam', en: 'Great King’s Rock', rom: 'Daewangam', ko: '대왕암', lon: 129.4852, lat: 35.7381, icon: 'tsunami', rank: 2, wiki: 'munmu' },
+		{ id: 'tohamsan', en: 'Mt. Toham', rom: 'Tohamsan', ko: '토함산', lon: 129.3452, lat: 35.8018, icon: 'landscape', rank: 2, mountain: true, wiki: 'talhae' },
 		{ id: 'yearning_stone', en: 'Yearning Stone', rom: 'Mangbuseok', ko: '망부석', lon: 129.326, lat: 35.659, icon: 'pentagon', rank: 2, wiki: 'yearning_stone' },
-		{ id: 'gujibong', en: 'Turtle Peak', rom: 'Gujibong', ko: '구지봉', lon: 128.8771, lat: 35.2386, icon: 'egg', rank: 2, wiki: 'suro' },
-		{ id: 'cheonwangbong', en: 'Heavenly King Peak', rom: 'Cheonwangbong, Jirisan', ko: '천왕봉 (지리산)', lon: 127.7306, lat: 35.3369, icon: 'landscape', rank: 2 },
-		{ id: 'nakhwaam', en: 'Falling Flowers Rock', rom: 'Nakhwaam', ko: '낙화암', lon: 126.9122, lat: 36.2893, icon: 'local_florist', rank: 2 },
-		{ id: 'baengnokdam', en: 'White Deer Lake', rom: 'Baengnokdam', ko: '백록담', lon: 126.5331, lat: 33.3617, icon: 'water', rank: 2, wiki: 'halla' },
+		{ id: 'gujibong', en: 'Turtle Peak', rom: 'Gujibong', ko: '구지봉', lon: 128.8771, lat: 35.2386, icon: 'egg', rank: 2, mountain: true, wiki: 'suro' },
 		{ id: 'samseonghyeol', en: 'Three Princes’ Well', rom: 'Samseonghyeol', ko: '삼성혈', lon: 126.5293, lat: 33.5047, icon: 'water_drop', rank: 2, wiki: 'samseonghyeol' },
-		{ id: 'honinji', en: 'Marriage Pond', rom: 'Honinji', ko: '혼인지', lon: 126.9083, lat: 33.4538, icon: 'favorite', rank: 3 },
+		{ id: 'halla', en: 'Mt. Halla', rom: 'Hallasan', ko: '한라산', lon: 126.5331, lat: 33.3617, icon: 'landscape', rank: 2, mountain: true, wiki: 'halla',
+			subs: [{ id: 'baengnokdam', en: 'White Deer Lake', ko: '백록담', lon: 126.5331, lat: 33.3617, wiki: 'halla' }] },
+		{ id: 'ilchulbong', en: 'Sunrise Peak', rom: 'Seongsan Ilchulbong', ko: '성산일출봉', lon: 126.9425, lat: 33.4581, icon: 'wb_twilight', rank: 2, mountain: true, wiki: 'ilchulbong' },
 		{ id: 'momal_fire', en: 'Sacred Flame of Momal', rom: 'Momal Seonghwa', ko: '모말성화', lon: 129.33, lat: 34.4, icon: 'local_fire_department', rank: 1, wiki: 'momal-fire', flame: true }
 	];
+	/** Pages the holy sites open: their places' own map names step aside while the Gods view names them. */
+	const HOLY_PAGES = new Set(HOLY.flatMap((h) => [h.id, h.wiki ?? '']));
 	/** In close enough that a group's members stand apart from it. */
 	const closeIn = $derived(kit.zoom.k > 4);
 	const holy = $derived.by(() => {
 		if (!gods || !view3d || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
 		setFishEye(fish);
-		return HOLY.filter((h) => (scope === 'samhan' ? !h.of || closeIn : h.rank === 1)).map((h) => ({
+		return HOLY.filter((h) => scope === 'samhan' || h.rank === 1).map((h) => ({
 			...h,
 			at: placed(...cosmosProject(h.lon, h.lat), 0)
 		}));
 	});
+	/** The members of a site that stand apart from its own point (the three mountains), marked where they are. */
+	const holyMarks = $derived.by(() => {
+		if (scope !== 'samhan') return [];
+		return holy.flatMap((h) =>
+			(h.subs ?? [])
+				.filter((s) => Math.hypot(s.lon - h.lon, s.lat - h.lat) > 0.02)
+				.map((s) => ({ ...s, key: `${h.id}:${s.id}`, at: placed(...cosmosProject(s.lon, s.lat), 0) }))
+		);
+	});
+	/**
+	 * The land's own great forms, named on Samhan: the Great Spine (Taebek-daegan: the
+	 * range takes the mountain's chronicle name), the one unbroken watershed from Mt. Taebek to Mt. Jiri that every old Korean map
+	 * draws as the land's backbone, traced over its named summits (Duryu, the passes of Bujeon and
+	 * Chu-ga, Geumgang, Seorak, Odae, Taebaek, Sobaek, Songni, Deogyu), and the Gaema Plateau, the high
+	 * cold tableland of the north, home ground of the armoured horse that took its name.
+	 * The crest is drawn summit to summit, close to the real ridge, not along every col.
+	 */
+	const SPINE: [number, number][] = [
+		[128.0775, 42.0063], [128.32, 41.62], [128.43, 41.36], [128.0, 40.95], [127.6, 40.62], [127.3, 40.2],
+		[127.12, 39.7], [127.05, 39.2], [127.3, 38.72], [128.07, 38.65], [128.465, 38.119], [128.543, 37.795],
+		[128.78, 37.45], [128.916, 37.096], [128.485, 36.957], [128.1, 36.75], [127.871, 36.543], [128.0, 36.22],
+		[127.746, 35.86], [127.6, 35.55], [127.7306, 35.3369]
+	];
+	const spineOn = $derived(scope === 'samhan' && view3d && (labels || gods) && nature && !beginning && !select && !!field);
+	const spine = $derived.by(() => {
+		if (!spineOn) return null;
+		setFishEye(fish);
+		const out: Vec3[] = [];
+		for (let i = 0; i < SPINE.length - 1; i++) {
+			const [ax, ay] = cosmosProject(...SPINE[i]);
+			const [bx, by] = cosmosProject(...SPINE[i + 1]);
+			const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 2));
+			for (let k = 0; k < n; k++) out.push(placed(ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n, fitWidth * 0.0015));
+		}
+		out.push(placed(...cosmosProject(...SPINE[SPINE.length - 1]), fitWidth * 0.0015));
+		return out;
+	});
+	const LANDFORMS = [
+		{ id: 'great_spine', en: 'The Great Spine', rom: 'Taebek-daegan', ko: '태백대간', lon: 128.62, lat: 37.62 },
+		{ id: 'gaema_plateau', en: 'Gaema Plateau', rom: 'Gaema-gowon', ko: '개마고원', lon: 127.95, lat: 40.95 }
+	];
+	const landforms = $derived.by(() => {
+		if (scope !== 'samhan' || !(labels || gods) || !nature || beginning || select) return [];
+		setFishEye(fish);
+		return LANDFORMS.map((l) => ({ ...l, at: placed(...cosmosProject(l.lon, l.lat), fitWidth * 0.004) }));
+	});
+
 	/** The fire's height: a little under a god's. */
 	const flameH = $derived(anyGods ? anyGods.height * 0.8 : 0);
 
@@ -528,9 +578,16 @@
 	 * then the islands. Sizes are the labels' own, estimated from their text.
 	 */
 	type Slot = { dx: number; dy: number };
+	/** Longest line of a holy site's name, in ems, before it wraps. */
+	const HOLY_WRAP = 9;
+	/** Last frame's spots: a name keeps its side of its point while that side stays clear. */
+	let lastSpots = new Map<string, Slot>();
 	const nameSpots = $derived.by(() => {
 		const out = new Map<string, Slot>();
-		if (!holy.length && !islands.length) return out;
+		if (!holy.length && !islands.length) {
+			lastSpots = out;
+			return out;
+		}
 		const W = kit.size.width;
 		const H = kit.size.height;
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
@@ -559,7 +616,10 @@
 			];
 			// a site under a crowd of gods: a step farther out
 			if (lift) for (const t of tries.slice(0, 4)) tries.push({ dx: t.dx * 2.2, dy: t.dy * 2.2 });
-			for (const t of lift ? tries : [{ dx: 0, dy: 0 }, ...tries]) {
+			/* the spot it had last frame first, so a name holds still while the view moves */
+			const prev = lastSpots.get(id);
+			const order = lift ? tries : [{ dx: 0, dy: 0 }, ...tries];
+			for (const t of prev ? [prev, ...order] : order) {
 				const b = { x0: x + t.dx - w / 2, y0: y + t.dy - h / 2, x1: x + t.dx + w / 2, y1: y + t.dy + h / 2 };
 				if (!clear(b)) continue;
 				boxes.push(b);
@@ -570,18 +630,27 @@
 			if (must) out.set(id, tries[0]);
 		};
 		const em = 10;
+		/* a name wraps at HOLY_WRAP ems, so a long one grows a line, not a mile */
+		const wrap = HOLY_WRAP * em;
+		const rows = (w: number) => Math.max(1, Math.ceil(w / wrap));
 		for (const h of [...holy].sort((a, b) => a.rank - b.rank)) {
 			const p = kit.project(h.at);
-			const title = ko ? h.ko : h.en;
-			const lines = [title.length * em * 0.58 + em * 1.6];
-			if (!ko) lines.push(h.rom.length * em * 0.47 + em);
-			if (h.sub) lines.push((ko ? h.sub.ko : h.sub.en).length * em * 0.5 + em * 1.6);
-			set(h.id, p.x, p.y, Math.max(...lines) + em * 0.8, em * (1.5 + (lines.length - 1) * 1.05) + 4, true, h.rank === 1);
+			const title = (ko ? h.ko : h.en).length * em * 0.58 + em * 1.6;
+			const rom = ko ? 0 : h.rom.length * em * 0.47;
+			const subs = (h.subs ?? []).map((s) => (ko ? s.ko : s.en).length * em * 0.5);
+			const widths = [title, rom, ...subs];
+			const lines = rows(title) * 1.15 + (ko ? 0 : rows(rom) * 0.9) + subs.reduce((n, w) => n + rows(w) * 0.95, 0);
+			set(h.id, p.x, p.y, Math.min(wrap, Math.max(...widths)) + em * 1.2, em * lines * 1.15 + 6, true, h.rank === 1);
+		}
+		for (const m of holyMarks) {
+			const p = kit.project(m.at);
+			set(m.key, p.x, p.y, (ko ? m.ko : m.en).length * em * 0.55 + 8, em * 1.4, true);
 		}
 		for (const i of islands) {
 			const p = kit.project(i.at);
 			set(i.id, p.x, p.y, (ko ? i.ko : i.en).length * em * 0.6 + 8, em * 1.4, false);
 		}
+		lastSpots = out;
 		return out;
 	});
 
@@ -686,7 +755,8 @@
 				inSheet(p.x, p.y) &&
 				standsIn(p, year) &&
 				!(select && p.id in PLACE_STAGE) &&
-				!(nations && labels && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean))))
+				!(nations && labels && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
+				!(holy.length > 0 && HOLY_PAGES.has(p.id))
 		).map((p) => ({
 			p,
 			at: lifted(p.x, p.y, fitWidth * 0.002),
@@ -981,6 +1051,16 @@
 	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} />
 {/if}
 
+{#if spine}
+	<RidgeLine points={spine} radius={fitWidth * 0.0009} color={kit.palette.light ? '#6b4219' : '#e0b778'} opacity={0.75} />
+{/if}
+
+{#each landforms as l (l.id)}
+	<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
+		<span class="landform"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
+	</KitLabel>
+{/each}
+
 {#each islands as i (i.id)}
 	{@const slot = nameSpots.get(i.id)}
 	{#if slot}
@@ -992,22 +1072,47 @@
 
 {#each holy as h (h.id)}
 	{@const slot = nameSpots.get(h.id)}
+	{@const open = (id?: string) => (id && onwiki ? () => onwiki(id) : undefined)}
 	{#if h.flame && flameH > 0}
 		<HolyFlame at={h.at} height={flameH} />
 	{/if}
 	{#if slot}
-		<!-- centred on its point: the dot marks the place, the name sits off it where it is clear -->
-		<KitLabel at={h.at} tone="note" size="xs" moveDelay={0} onclick={h.wiki && onwiki ? () => onwiki(h.wiki!) : undefined}>
+		<!-- centred on its point: the mark is the place, the name sits off it where it is clear -->
+		<KitLabel at={h.at} tone="note" size="xs" moveDelay={0}>
 			<span class="holy-at">
-				<i class="holy-dot" aria-hidden="true"></i>
+				<i class={['holy-dot', { peak: h.mountain }]} aria-hidden="true"></i>
 				<span class="holy" style:translate="{slot.dx}px {slot.dy}px">
-					<span class="holy-name"><span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}</span>
+					<button type="button" class="holy-name" disabled={!open(h.wiki)} onclick={open(h.wiki)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}
+					</button>
 					{#if !ko}<span class="holy-rom">{h.rom}</span>{/if}
-					{#if h.sub}<span class="holy-sub"><span class="material-symbols-outlined" aria-hidden="true">{h.sub.icon}</span>{ko ? h.sub.ko : h.sub.en}</span>{/if}
+					{#each h.subs ?? [] as sub (sub.id)}
+						<button type="button" class="holy-sub" disabled={!open(sub.wiki)} onclick={open(sub.wiki)}>
+							<i class={['holy-dot', 'mini', { peak: sub.mountain }]} aria-hidden="true"></i>{ko ? sub.ko : sub.en}
+						</button>
+					{/each}
 				</span>
 			</span>
 		</KitLabel>
 	{/if}
+{/each}
+
+{#each holyMarks as m (m.key)}
+	{@const slot = nameSpots.get(m.key)}
+	<KitLabel at={m.at} tone="note" size="xs" moveDelay={0}>
+		<span class="holy-at">
+			<i class={['holy-dot', { peak: m.mountain }]} aria-hidden="true"></i>
+			{#if slot && closeIn}
+				<button
+					type="button"
+					class="holy-mark"
+					style:translate="{slot.dx}px {slot.dy}px"
+					disabled={!m.wiki || !onwiki}
+					onclick={m.wiki && onwiki ? () => onwiki(m.wiki!) : undefined}>{ko ? m.ko : m.en}</button
+				>
+			{/if}
+		</span>
+	</KitLabel>
 {/each}
 
 {#if hanul}
@@ -1209,6 +1314,30 @@
 		color: color-mix(in srgb, var(--fg) 70%, transparent);
 		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
 	}
+	/* a range or a plateau: spaced small capitals, like a cartographer's name for the land itself */
+	.landform {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		font-family: var(--serif);
+		font-style: italic;
+		text-transform: uppercase;
+		letter-spacing: 0.22em;
+		font-size: 0.95em;
+		font-weight: 600;
+		color: color-mix(in srgb, #6b4219 85%, transparent);
+		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+		& .rom {
+			font-size: 0.72em;
+			letter-spacing: 0.08em;
+			text-transform: none;
+			font-weight: 500;
+			opacity: 0.75;
+		}
+		:global(html[data-theme='dark']) & {
+			color: #e0b778;
+		}
+	}
 	.holy-at {
 		position: relative;
 		display: grid;
@@ -1224,28 +1353,65 @@
 		border-radius: 50%;
 		background: #c8961e;
 		box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg) 80%, transparent);
+		/* a mountain: a small gold peak, its foot on the summit's point */
+		&.peak {
+			width: 9px;
+			height: 8px;
+			margin: -7px 0 0 -4.5px;
+			border-radius: 0;
+			box-shadow: none;
+			clip-path: polygon(50% 0, 100% 100%, 0 100%);
+			filter: drop-shadow(0 0 1px var(--bg));
+		}
+		&.mini {
+			position: static;
+			flex-shrink: 0;
+			margin: 0 0.25em 0 0;
+			width: 4px;
+			height: 4px;
+			&.peak {
+				width: 7px;
+				height: 6px;
+				margin: 0 0.25em 0 0;
+			}
+		}
 	}
 	.holy {
 		display: inline-flex;
 		flex-direction: column;
 		align-items: center;
-		white-space: nowrap;
-		padding: 0.15em 0.55em 0.2em 0.4em;
+		/* long names wrap: the label stays a handful of words wide */
+		width: max-content;
+		max-width: 9em;
+		white-space: normal;
+		text-align: center;
+		text-wrap: balance;
+		padding: 0.15em 0.55em 0.2em 0.45em;
 		border-radius: 0.8em;
 		background: color-mix(in srgb, var(--bg) 82%, transparent);
 		box-shadow: 0 0 0 1px color-mix(in srgb, #c8961e 55%, transparent);
 		line-height: 1.15;
 		& .material-symbols-outlined {
 			font-size: 1.25em;
+			vertical-align: -0.2em;
+			margin-right: 0.15em;
 		}
 	}
 	.holy-name,
-	.holy-sub {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2em;
+	.holy-sub,
+	.holy-mark {
+		all: unset;
 		font-weight: 600;
 		color: #8a5a00;
+		pointer-events: auto;
+		cursor: pointer;
+		&:disabled {
+			cursor: default;
+		}
+		&:not(:disabled):hover {
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
 	}
 	.holy-rom {
 		font-size: 0.8em;
@@ -1253,10 +1419,27 @@
 		color: color-mix(in srgb, #8a5a00 55%, transparent);
 	}
 	.holy-sub {
+		display: inline-flex;
+		align-items: center;
 		font-size: 0.85em;
 		font-weight: 500;
-		& .material-symbols-outlined {
-			font-size: 1.1em;
+	}
+	.holy-mark {
+		font-size: 0.85em;
+		font-weight: 500;
+		white-space: nowrap;
+		padding: 0.05em 0.4em;
+		border-radius: 0.7em;
+		background: color-mix(in srgb, var(--bg) 75%, transparent);
+	}
+	:global(html[data-theme='dark']) {
+		& .holy-name,
+		& .holy-sub,
+		& .holy-mark {
+			color: #e6b04a;
+		}
+		& .holy-rom {
+			color: color-mix(in srgb, #e6b04a 60%, transparent);
 		}
 	}
 	.place {
