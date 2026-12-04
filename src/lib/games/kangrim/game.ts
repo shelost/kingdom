@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { L, type GameContext, type GameHandle, type HudOption, type Text } from '../core/types';
 import { makeFx } from '../world/fx';
-import type { RoadStop } from '$lib/kangrimRoad';
 import { parseLevel, type LevelFile } from './level';
 import { STEP, floorBelow } from './physics';
 import { HEARTS, advance, makeSim, progress, sectionNow, stepSim, travelTo, type Input, type SimEvent } from './sim';
@@ -10,9 +9,10 @@ import { buildScenery } from './scene';
 import { buildThings } from './things';
 import { makePilot } from './pilot';
 import { LEVELS, ROAD_ORDER } from './levels';
+import { CHAPTERS, PARTS } from './road';
 
 /**
- * Kangrim's Journey: his road west, seventeen levels played side-on, one after another. The rules are in `sim.ts` and the
+ * Kangrim's Journey: his road west, seventeen stops played side-on, one after another: platform levels, a ride, a duel, and the Infinite Pond crossings. The rules are in `sim.ts` and the
  * movement in `physics.ts`, neither with a line of three.js; this file reads the player's hands,
  * steps the rules, and has `scene.ts` and `things.ts` draw what they say. A level is a file in
  * `levels/`: the road's next land is one more of those.
@@ -27,27 +27,6 @@ const GOLD = '#ffd66b';
 const span = (aspect: number) => Math.max(14, Math.min(21, 8 + 7.5 * aspect), 10 * aspect);
 /** How far past the ends of the level the view may go: the land runs on there, and he is not left under a thumb at the start. */
 const PAST = 14;
-
-/** The people or power that held each stop about 300 BC (the road of the dead after the seventh is the shamans' own), and its icon. */
-const NATION: Record<string, { en: string; ko: string; icon: string }> = {
-	samhan: { en: 'Jin state', ko: '진국', icon: 'cottage' },
-	huaxia: { en: 'State of Yan', ko: '연나라', icon: 'fort' },
-	bukjeok: { en: 'Donghu and Xiongnu', ko: '동호·흉노', icon: 'grass' },
-	tobun: { en: 'Qiang highlanders', ko: '강족', icon: 'terrain' },
-	chunchuk: { en: 'Maurya Empire', ko: '마우리아 제국', icon: 'temple_hindu' },
-	pasa: { en: 'Seleucid Persia', ko: '셀레우코스 페르시아', icon: 'local_fire_department' },
-	bulim: { en: 'Greek Italy', ko: '이탈리아의 그리스 도시', icon: 'sailing' },
-	passes: { en: 'Road of the Dead', ko: '저승길', icon: 'ac_unit' },
-	rivers: { en: 'Road of the Dead', ko: '저승길', icon: 'water' },
-	threefold: { en: 'Road of the Dead', ko: '저승길', icon: 'alt_route' },
-	mujang: { en: 'Western Heaven', ko: '서천', icon: 'spa' },
-	ocean: { en: 'Edge of the world', ko: '세상의 끝', icon: 'tsunami' },
-	seventy: { en: 'Road of the Dead', ko: '저승길', icon: 'route' },
-	flowers: { en: 'Western Heaven', ko: '서천', icon: 'local_florist' },
-	pond: { en: 'Land of the Dead', ko: '저승', icon: 'pool' },
-	tree: { en: 'Land of the Dead', ko: '저승', icon: 'park' },
-	gate: { en: "Yumla's court", ko: '염라국', icon: 'door_front' }
-};
 
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
@@ -98,7 +77,112 @@ export function start(ctx: GameContext): GameHandle {
 		shown = '';
 		prompted = '';
 		strode = 0;
+		setup();
 		hud.banner(file.name, 2400);
+	};
+	/* ------------------------------------------------------------ the Infinite Pond: a crossing, nothing to do */
+
+	type Dive = { t: number; ex: number; fy: number; from: number; to: number; shade: HTMLElement; text: HTMLElement; moved: boolean; splashed: boolean; surfaced: boolean };
+	let dive: Dive | null = null;
+	const clearShade = () => ctx.overlay.replaceChildren();
+	const setup = () => {
+		clearShade();
+		dive = null;
+		if (file.mode !== 'dive') return;
+		// the water's span along the pond: he walks to its near edge, jumps in, and comes up on the far bank
+		let lo = Infinity;
+		let hi = -Infinity;
+		for (let i = 0; i < level.wet.length; i++) if (level.wet[i]) {
+			const x = i % level.w;
+			lo = Math.min(lo, x);
+			hi = Math.max(hi, x + 1);
+		}
+		const shade = document.createElement('div');
+		shade.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#0d1a22 0%,#04070a 70%);opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;';
+		const text = document.createElement('div');
+		text.style.cssText = 'color:#cfe6ee;font-size:1.05rem;line-height:1.7;max-width:26rem;opacity:0;transition:opacity .6s;text-shadow:0 0 18px #0af6;';
+		text.innerHTML = `<div style="font-size:1.5rem;letter-spacing:.2em;margin-bottom:.6rem">${ctx.t('The Infinite Pond', '헹기못')}</div>${ctx.t('A pond with no bottom. He does not swim: he lets go, and comes up where the road goes on.', '바닥이 없는 못. 헤엄치지 않는다. 몸을 맡기면 길이 이어지는 곳에 떠오른다.')}`;
+		shade.append(text);
+		ctx.overlay.append(shade);
+		dive = { t: 0, ex: hi + 1.0, fy: level.start.y, from: lo, to: hi, shade, text, moved: false, splashed: false, surfaced: false };
+	};
+	const stepDive = (d: Dive, dt: number) => {
+		d.t += dt;
+		const b = sim.body;
+		const WALK = 5.2;
+		const startX = level.start.x;
+		const tWalk = Math.max(0, (startX - d.ex) / WALK);
+		const JUMP = 0.8;
+		const DARK = 0.7;
+		const HOLD = 2.4;
+		const t0 = tWalk + 0.3 + JUMP;
+		b.face = -1;
+		if (d.t < tWalk) {
+			b.x = startX - WALK * d.t;
+			b.y = d.fy;
+			b.vx = -WALK;
+			b.grounded = true;
+		} else if (d.t < tWalk + 0.3) {
+			b.x = d.ex;
+			b.vx = 0;
+		} else if (d.t < t0) {
+			const u = (d.t - tWalk - 0.3) / JUMP;
+			b.x = d.ex - 3.0 * u;
+			b.y = d.fy + 2.4 * Math.sin(Math.PI * u) - 1.8 * u * u * u;
+			b.vx = -3.6;
+			b.vy = u < 0.5 ? 1 : -1;
+			b.grounded = false;
+		} else {
+			if (!d.splashed) {
+				d.splashed = true;
+				sim.sunk = true;
+				sound.play('splash');
+				v.set(b.x, d.fy - 0.9, 0.2);
+				fx.ring(v, 2.2, '#e9f7fa');
+				fx.ink(v, dir.set(0, 1.4, 0), 18, '#cfeaf2');
+				fx.jolt(0.3);
+			}
+			const k = d.t - t0;
+			d.shade.style.opacity = String(Math.min(1, k / DARK));
+			d.text.style.opacity = k > DARK && k < DARK + HOLD - 0.4 ? '1' : '0';
+			if (k >= DARK + HOLD * 0.45 && !d.moved) {
+				d.moved = true;
+				// across the black water, at the other side
+				b.x = d.from - 1.6;
+				b.y = d.fy - 1.8;
+				b.vx = 0;
+				sim.lastX = b.x;
+				sim.lastY = b.y;
+				cam.jump(b, heading);
+			}
+			if (k >= DARK + HOLD) {
+				const u2 = k - DARK - HOLD;
+				d.shade.style.opacity = String(Math.max(0, 1 - u2 / 0.9));
+				if (!d.surfaced) {
+					d.surfaced = true;
+					sim.sunk = false;
+					sound.play('splash', 0.8);
+					v.set(b.x, d.fy - 0.9, 0.2);
+					fx.ring(v, 2.2, '#e9f7fa');
+					fx.ink(v, dir.set(0, 1.4, 0), 18, '#cfeaf2');
+				}
+				const u = Math.min(1, u2 / 0.8);
+				b.x = d.from - 1.6 - 2.4 * u;
+				b.y = d.fy - 1.8 + 1.8 * u + 1.6 * Math.sin(Math.PI * u);
+				b.vy = u < 0.5 ? 1 : -1;
+				b.grounded = u >= 1;
+				b.vx = u < 1 ? -3 : 0;
+				if (u2 > 0.8 + 0.4) {
+					b.y = d.fy;
+					sim.phase = 'won';
+					sim.phaseT = 1.2;
+					sound.play('good', 0.7);
+				}
+			}
+		}
+		sim.lastX = b.x;
+		sim.lastY = b.y;
+		sim.acc = 0;
 	};
 	const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 	const thumbs = () => coarse || ctx.view().touch;
@@ -107,30 +191,43 @@ export function start(ctx: GameContext): GameHandle {
 	const pad: Input = { x: 0, jump: false, jumpHeld: false, down: false, cord: false, give: false };
 	const v = new THREE.Vector3();
 	const dir = new THREE.Vector3();
+	const look = new THREE.Vector3();
 	let menu = false;
 	let over = false;
 	let strode = 0;
 	let clock = 0;
-	const told = { jump: false, ghost: false, raft: false, hook: false, stones: false, cakes: false };
+	const told = { boss: false, jump: false, ghost: false, raft: false, hook: false, stones: false, cakes: false };
 
 	/* ------------------------------------------------------------ the road, and going back along it */
 
-	let road: RoadStop[] | null = null;
-	void import('$lib/kangrimRoad').then((m) => (road = m.KANGRIM_ROAD)).catch(() => (road = null));
 	const sectionName = (i: number): Text => file.sections[Math.max(0, Math.min(file.sections.length - 1, i))].name;
 
 	const openRoad = () => {
 		if (over || sim.phase !== 'play') return;
 		menu = true;
 		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
-		const nat = (id: string): Text => L(NATION[id]?.en ?? '', NATION[id]?.ko ?? '');
 		const options: HudOption[] = [{ id: 'stay', label: L('Walk on', '계속 걷는다'), tint: '#8fa3b5', icon: 'directions_walk' }];
-		// every land can be played from the road, in any order
-		(road ?? []).forEach((s, i) => {
-			if (!LEVELS[s.id]) return;
-			const here = s.id === file.stop;
-			options.push({ id: here ? 'start' : `stop:${s.id}`, label: L(`${i + 1} · ${s.en}`, `${i + 1} · ${s.ko}`), note: nat(s.id), tint: here ? RED : undefined, icon: NATION[s.id]?.icon });
-		});
+		// every stop can be played from the road, in any order; levels, set pieces and the brief crossings look different
+		let part = 0;
+		let n = 0;
+		for (const ch of CHAPTERS) {
+			if (!LEVELS[ch.id]) continue;
+			const here = ch.id === file.stop;
+			const tag = ch.kind === 'ride' ? L('On horseback', '말을 타고') : ch.kind === 'fight' ? L('A duel', '결투') : ch.kind === 'dive' ? L('A crossing', '건너는 곳') : null;
+			if (ch.kind !== 'dive') n++;
+			const nation = L(tag ? `${tag.en} · ${ch.nation.en}` : ch.nation.en, tag ? `${tag.ko} · ${ch.nation.ko}` : ch.nation.ko);
+			const head = ch.part !== part ? L(PARTS[ch.part - 1].en, PARTS[ch.part - 1].ko) : undefined;
+			part = ch.part;
+			options.push({
+				id: here ? 'start' : `stop:${ch.id}`,
+				label: ch.kind === 'dive' ? L(ch.en, ch.ko) : L(`${n} · ${ch.en}`, `${n} · ${ch.ko}`),
+				note: nation,
+				tint: here ? RED : ch.kind === 'fight' ? '#d9a441' : ch.kind === 'ride' ? '#c9a063' : ch.kind === 'dive' ? '#6fb4c9' : undefined,
+				icon: ch.icon,
+				group: head,
+				kind: ch.kind === 'dive' ? 'passage' : ch.kind === 'level' ? undefined : 'special'
+			});
+		}
 		level.checkpoints.forEach((c, i) => {
 			if (!sim.reached[i]) return;
 			const name = sectionName(c.section);
@@ -141,7 +238,7 @@ export function start(ctx: GameContext): GameHandle {
 			menu: {
 				id: 'road',
 				title: L('The road west', '서쪽으로 가는 길'),
-				text: L('Seventeen stops from the Three Hans to the Yunchu Gate. Play any of them.', '삼한에서 연추문까지 열일곱 곳. 어디든 골라 걷는다.'),
+				text: L('From the Three Hans to the Yunchu Gate, in three parts. Play any stop.', '삼한에서 연추문까지, 세 부분의 길. 어디든 골라 걷는다.'),
 				options,
 				cancel: true
 			}
@@ -160,17 +257,22 @@ export function start(ctx: GameContext): GameHandle {
 	const hearts = (n: number) => '♥'.repeat(Math.max(0, n)) + '♡'.repeat(Math.max(0, HEARTS - n));
 	const refresh = () => {
 		const sec = sectionNow(sim);
-		const sig = `${sim.hearts}|${sim.cakes}|${sim.coins}|${sec}`;
+		const sig = `${sim.hearts}|${sim.cakes}|${sim.coins}|${sec}|${sim.boss?.hp ?? ''}`;
 		if (sig !== shown) {
 			shown = sig;
+			const bs = sim.boss;
 			hud.set({
 				title: file.name,
 				sub: sectionName(sec),
-				lines: [
-					{ label: L('Hearts', '목숨'), value: hearts(sim.hearts) },
-					{ label: L('Rice cakes', '시루떡'), value: '●'.repeat(sim.cakes) + '○'.repeat(Math.max(0, 3 - sim.cakes)) },
-					{ label: L('Road money', '노잣돈'), value: `${sim.coins} / ${level.coins.length}` }
-				]
+				lines:
+					file.mode === 'dive'
+						? []
+						: [
+								{ label: L('Hearts', '목숨'), value: hearts(sim.hearts) },
+								...(level.guardians.length ? [{ label: L('Rice cakes', '시루떡'), value: '●'.repeat(sim.cakes) + '○'.repeat(Math.max(0, 3 - sim.cakes)) }] : []),
+								{ label: L('Road money', '노잣돈'), value: `${sim.coins} / ${level.coins.length}` }
+							],
+				bars: bs && file.boss ? [{ id: 'boss', label: file.boss.name, value: bs.hp, max: bs.max, color: '#c9503a', side: 'right' }] : []
 			});
 		}
 		let key = '';
@@ -195,6 +297,7 @@ export function start(ctx: GameContext): GameHandle {
 		}
 	};
 	if (!coarse) hud.set({ actions: [{ id: 'road', label: L('Road', '길'), key: 'M' }] });
+	setup();
 	hud.banner(file.name, 2400);
 	sound.music('kangrim');
 
@@ -281,6 +384,20 @@ export function start(ctx: GameContext): GameHandle {
 				fx.sparks(v, 4, '#e2dccb');
 				if (near(e, 5)) fx.jolt(0.18);
 				break;
+			case 'wind':
+				sound.play('swing', 0.8);
+				break;
+			case 'quake':
+				sound.play('stone', 1);
+				fx.jolt(0.55);
+				fx.dust(v.set(e.x, e.y, 0.2), 14, '#b9b3a4');
+				break;
+			case 'smite':
+				sound.play('hit');
+				sound.play('bell', 0.6);
+				fx.sparks(v.set(e.x, e.y, 0.3), 14, RED);
+				fx.jolt(0.4);
+				break;
 			case 'win':
 				sound.play('gong', 0.7);
 				fx.petals(v.set(e.x, e.y + 1.4, 0.4), 26);
@@ -308,6 +425,10 @@ export function start(ctx: GameContext): GameHandle {
 		if (!told.hook && level.hooks.some((k) => ahead(k.x, 10))) {
 			told.hook = true;
 			hud.toast(L('Leap toward the ring and throw the cord. Swing, then leap off.', '고리 쪽으로 뛰어 줄을 던져라. 흔들려 가다 뛰어내린다.'), 4600);
+		}
+		if (!told.boss && sim.boss) {
+			told.boss = true;
+			hud.toast(L('Jump the waves he stamps along the ground. When he kneels, run in and lash him with the cord.', '바닥을 타고 오는 파동은 뛰어넘고, 그가 무릎을 꿇으면 달려가 붉은 줄로 후려쳐라.'), 6000);
 		}
 		if (!told.stones && sim.droppers.some((d) => ahead(d.x, 12) && Math.abs(d.y - b.y) < 14)) {
 			told.stones = true;
@@ -344,7 +465,12 @@ export function start(ctx: GameContext): GameHandle {
 		update(dt, t) {
 			/* ---- his hands */
 			if (!over && !menu && (input.keyPressed('KeyM') || input.pressed('d'))) openRoad();
-			if (!menu && !over) {
+			if (!menu && !over && dive) {
+				if (sim.phase === 'play') {
+					clock += dt;
+					stepDive(dive, dt);
+				} else if (sim.phase === 'won') sim.phaseT += dt;
+			} else if (!menu && !over) {
 				if (pilot) {
 					// the pilot presses by the fixed step, so what it planned is what happens
 					sim.acc = Math.min(sim.acc + dt, STEP * 8);
@@ -356,6 +482,8 @@ export function start(ctx: GameContext): GameHandle {
 					const j = input.keyPressed('KeyJ');
 					const mx = input.move.x;
 					pad.x = Math.abs(mx) < 0.22 ? 0 : Math.max(-1, Math.min(1, mx * 1.3));
+					// on horseback the gallop carries him on by itself; leaning the other way reins in
+					if (file.mode === 'ride') pad.x = pad.x * heading < -0.3 ? 0 : heading;
 					pad.down = input.move.y < -0.6;
 					pad.jump = input.keyPressed('Space') || input.keyPressed('KeyW') || input.keyPressed('ArrowUp') || (input.pressed('a') && !j);
 					pad.jumpHeld = input.key('Space') || input.key('KeyW') || input.key('ArrowUp') || (input.held('a') && !input.key('KeyJ'));
@@ -380,6 +508,9 @@ export function start(ctx: GameContext): GameHandle {
 
 			/* ---- the picture */
 			things.update(dt, t, sim, cam.view);
+			// in a duel the view leans toward whom he fights, so the two are on screen together
+			look.copy(things.at);
+			if (sim.boss) look.x += (sim.boss.x - look.x) * 0.42;
 			// a ring to swing from hangs high: lift the look as he comes up to one, and while he hangs from it
 			let rise = b.rope ? 1.2 : 0;
 			for (let i = 0; i < level.hooks.length && !rise; i++) {
@@ -387,15 +518,15 @@ export function start(ctx: GameContext): GameHandle {
 				const ahead = (h.x - b.x) * file.heading;
 				if (ahead > -2 && ahead < 15 && h.y > b.y && h.y < b.y + 12) rise = 1.8;
 			}
-			if (sim.phase !== 'fallen' && !sim.sunk) cam.update(dt, things.at, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom, rise });
-			else cam.update(dt, things.at, { face: 0, grounded: true, zoom: input.zoom });
+			if (sim.phase !== 'fallen' && !sim.sunk) cam.update(dt, look, { face: b.face, lean: Math.min(1, Math.abs(b.vx) / sim.tune.run), grounded: b.grounded, zoom: menu ? 1 : input.zoom, rise });
+			else cam.update(dt, look, { face: 0, grounded: true, zoom: input.zoom });
 			fx.update(dt);
 			fx.shake(camera);
 			scenery.tick(t, dt);
 			scenery.sun.follow(v.set(things.at.x, things.at.y, -6));
 
 			if (!over) {
-				if (sim.phase === 'play' && !menu) teach();
+				if (sim.phase === 'play' && !menu && !dive) teach();
 				refresh();
 				if (sim.phase === 'won' && sim.phaseT > 1.7) {
 					// on to the next land; only the gate of the dead ends the journey
@@ -427,6 +558,8 @@ export function start(ctx: GameContext): GameHandle {
 			const b = sim.body;
 			return {
 				level: file.id,
+				mode: file.mode ?? 'level',
+				boss: sim.boss ? [sim.boss.state, sim.boss.hp] : null,
 				furthest: ROAD_ORDER[furthest],
 				phase: sim.phase,
 				over,

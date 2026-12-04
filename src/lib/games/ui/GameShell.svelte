@@ -297,7 +297,8 @@
 					{#if hud.menu.text}<p>{tx(hud.menu.text)}</p>{/if}
 					<div class="options">
 						{#each hud.menu.options as o (o.id)}
-							<button type="button" class="option" style:--c={o.tint ?? meta.tint} disabled={o.off} onclick={() => runner?.act(hud.menu!.id, o.id)}>
+							{#if o.group}<h3 class="group">{tx(o.group)}</h3>{/if}
+							<button type="button" class={['option', o.kind]} style:--c={o.tint ?? meta.tint} disabled={o.off} onclick={() => runner?.act(hud.menu!.id, o.id)}>
 								<strong>{#if o.icon}<span class="material-symbols-outlined opt-icon" aria-hidden="true">{o.icon}</span>{/if}{tx(o.label)}</strong>
 								{#if o.note}<small>{tx(o.note)}</small>{/if}
 							</button>
@@ -1030,6 +1031,36 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
 		gap: 0.55rem;
+	}
+	.group {
+		grid-column: 1 / -1;
+		margin: 0.5rem 0 0;
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #c9bfa8;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+		padding-bottom: 0.25rem;
+		&:first-child {
+			margin-top: 0;
+		}
+	}
+	.option.special {
+		background: color-mix(in srgb, var(--c) 18%, rgba(255, 255, 255, 0.05));
+		border-width: 2px;
+		border-left-width: 6px;
+		box-shadow: 0 0 0 1px rgba(255, 214, 107, 0.35);
+	}
+	.option.passage {
+		padding: 0.4rem 0.8rem;
+		border-style: dashed;
+		border-left-width: 1px;
+		background: transparent;
+		font-size: 0.9em;
+		strong {
+			font-weight: 500;
+			font-size: 0.85rem;
+		}
 	}
 	.option {
 		appearance: none;

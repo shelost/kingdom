@@ -55,7 +55,7 @@ export type Look = {
 	fence: FenceKind;
 };
 
-export type SheetKind = 'hills' | 'peaks' | 'dunes' | 'mesa' | 'flat' | 'sea' | 'void';
+export type SheetKind = 'hills' | 'peaks' | 'dunes' | 'mesa' | 'flat' | 'sea' | 'void' | 'clouds';
 export type SheetSpec = { kind: SheetKind; tops: string[]; feet: string[]; dots?: string; snow?: boolean; mist?: string; seed: number };
 
 export type World = {
@@ -104,9 +104,9 @@ export const LOOKS: Record<string, Look> = {
 	gobi: L({ top: ['#b9a888', '#d4c6a6', '#8a7a62'], side: ['#9c8a6c', '#b8a688', '#6a5c46'], rock: true, base: 6, roll: 4, hold: 0.2, tones: ['#c2b090', '#a8987a', '#9a9a7a'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.12, rock3: '#8f7f66', home: 'tent', homes: 1, post: 'deer', fence: 'none' }),
 
 	/* The Land of Air: the high plateau */
-	plateau: L({ top: ['#b6a46e', '#d0c08a', '#8a7a4c'], side: ['#8f8574', '#aba18e', '#5f574a'], rock: true, base: 22, roll: 6, hold: 0.2, tones: ['#b9a874', '#9c9a6c', '#d8cfae'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.1, home: 'tower', homes: 2, post: 'stone', fence: 'stone' }),
-	snow: L({ top: ['#eef2f4', '#ffffff', '#c6d0d8'], side: ['#8d93a0', '#aab0bc', '#5f6470'], rock: true, base: 40, roll: 9, hold: 0, tones: ['#f2f5f7', '#d8dee4', '#aab4bf'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.08, rock3: '#6f7480', home: 'none', homes: 0, post: 'stone', fence: 'none' }),
-	scree: L({ top: ['#a09a90', '#bcb6aa', '#77726a'], side: ['#8a857c', '#a6a196', '#5c5852'], rock: true, base: 30, roll: 8, hold: 0, tones: ['#a8a294', '#8e8a7e', '#c4beb0'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.35, home: 'tower', homes: 1, post: 'stone', fence: 'none' }),
+	plateau: L({ top: ['#b6a46e', '#d0c08a', '#8a7a4c'], side: ['#8f8574', '#aba18e', '#5f574a'], rock: true, base: 25, roll: 5, hold: 0.45, tones: ['#b9a874', '#9c9a6c', '#d8cfae'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.1, home: 'tower', homes: 2, post: 'stone', fence: 'stone' }),
+	snow: L({ top: ['#eef2f4', '#ffffff', '#c6d0d8'], side: ['#8d93a0', '#aab0bc', '#5f6470'], rock: true, base: 46, roll: 8, hold: 0.2, tones: ['#f2f5f7', '#d8dee4', '#aab4bf'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.08, rock3: '#6f7480', home: 'none', homes: 0, post: 'stone', fence: 'none' }),
+	scree: L({ top: ['#a09a90', '#bcb6aa', '#77726a'], side: ['#8a857c', '#a6a196', '#5c5852'], rock: true, base: 30, roll: 6, hold: 0.3, tones: ['#a8a294', '#8e8a7e', '#c4beb0'], tree: 'none', trees: 0, trunk: '#6e5a42', leaf: '#5f8a45', rocks: 0.35, home: 'tower', homes: 1, post: 'stone', fence: 'none' }),
 
 	/* The Land of Earth: the Ganga plain and Pataliputra */
 	plain: L({ top: ['#9aa652', '#bcc06c', '#6f7a38'], side: ['#9a6a48', '#b88462', '#6a4630'], base: 3, roll: 1.2, hold: 0.5, tones: ['#a9b25c', '#c9b86a', '#7f9a48'], tree: 'palm', trees: 0.08, trunk: '#7a6248', leaf: '#4f8a3a', rocks: 0, home: 'hut', homes: 5, post: 'stone', fence: 'palisade' }),
@@ -189,7 +189,7 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: 70, el: 26 },
 		fog: [140, 900],
 		sheets: [
-			{ kind: 'hills', tops: ['#b8a878', '#a8986a', '#8f8460'], feet: ['#d4c8a0', '#c4b890', '#b0a480'], seed: 31 },
+			{ kind: 'clouds', tops: ['#ffffff', '#eef2f8', '#dde6f2'], feet: ['#c8d4e6', '#b4c4dc'], seed: 31 },
 			{ kind: 'peaks', tops: ['#a8aab8', '#9498aa', '#80869c', '#6c7490'], feet: ['#d0d2dc', '#c0c4d0', '#b0b6c4', '#a0a8b8'], snow: true, seed: 32 },
 			{ kind: 'peaks', tops: ['#c4c8d8', '#b4bacc'], feet: ['#e6e8f0', '#dcdfe8'], snow: true, seed: 33 }
 		],
@@ -411,5 +411,7 @@ export const WORLDS: Record<string, World> = {
 		hook: 'beam'
 	}
 };
+
+WORLDS.pond1 = WORLDS.pond;
 
 export const worldOf = (id: string): World => WORLDS[id] ?? WORLDS.samhan;

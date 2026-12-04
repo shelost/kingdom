@@ -17,6 +17,7 @@ import { EMPTY, PLANK, SOLID, makeGrid, setTile, tileAt, type Grid, type Tuning 
  *   'L'  the guardian's lift at rest, and 'l' in the same column where it stops
  *   'r'  a raft, on the water under it                            'v'  stones fall from here
  *   'm'  a float: a raft over a drop instead of water (a cloud, a lotus leaf, a slab), bank to bank
+ *   'W'  the warden of a fight: where the boss of a `fight` level stands
  *   'T' 'H' 'P' 'F'  things only drawn: the land's tree, its house, its post, its fence (see `lands.ts`)
  *
  * Things that stand (cairns, guardians, the gate, the start, drawn things) rest on the first ground under their mark.
@@ -45,6 +46,12 @@ export type GuardianSpec = {
 	gate?: 'wicker' | 'palisade' | 'pass' | 'stone' | 'spirit';
 };
 
+/** How a stop is played: a run of platforms, a gallop on horseback, a duel, or a dive with nothing to do. */
+export type Mode = 'level' | 'ride' | 'fight' | 'dive';
+
+/** The one he fights in a `fight` level. */
+export type BossSpec = { name: Text; role: Text; hp: number; cast?: string; dress?: Dress; scale?: number };
+
 export type LevelFile = {
 	id: string;
 	/** The stop on the road this level is (`KANGRIM_ROAD` in `src/lib/kangrimRoad.ts`). */
@@ -54,6 +61,10 @@ export type LevelFile = {
 	backdrop: string;
 	/** The way he walks: -1 west (leftward), 1 east. */
 	heading: -1 | 1;
+	/** How it is played; a run of platforms if unset. */
+	mode?: Mode;
+	/** Whom he fights, where the level's `mode` is `fight`: stands at the `W`. */
+	boss?: BossSpec;
 	/** In the order he walks them. */
 	sections: Section[];
 	/** In the order he meets them. */
@@ -95,13 +106,15 @@ export type Level = {
 	guardians: GuardianSpot[];
 	rafts: RaftSpot[];
 	droppers: Point[];
+	/** Where the boss of a fight stands. */
+	boss: Point | null;
 	props: Prop[];
 	/** The sections as stretches of the map, west to east. */
 	spans: Span[];
 };
 
 const PROPS: Record<string, string> = { T: 'pine', H: 'house', P: 'post', F: 'fence' };
-const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'm', 'v', ...Object.keys(PROPS)]);
+const KNOWN = new Set([' ', '.', '#', '=', '~', 'o', 'g', 'h', 'c', 'S', 'E', 'G', 'B', 'L', 'l', 'r', 'm', 'v', 'W', ...Object.keys(PROPS)]);
 
 export const RAFT_WIDTH = 3;
 export const LIFT_WIDTH = 3;
@@ -160,7 +173,7 @@ export function parseLevel(file: LevelFile): Level {
 		return file.heading < 0 ? spans.length - 1 - i : i;
 	};
 
-	const level: Level = { file, w, h, grid, wet, start: { x: 2, y: 2 }, gate: { x: w - 2, y: 2 }, coins: [], ghosts: [], hooks: [], checkpoints: [], guardians: [], rafts: [], droppers: [], props: [], spans };
+	const level: Level = { file, w, h, grid, wet, start: { x: 2, y: 2 }, gate: { x: w - 2, y: 2 }, coins: [], ghosts: [], hooks: [], checkpoints: [], guardians: [], rafts: [], droppers: [], boss: null, props: [], spans };
 	const barriers: [number, number][] = [];
 	const lifts: { cx: number; y0: number; y1: number }[] = [];
 	let starts = 0;
@@ -179,6 +192,9 @@ export function parseLevel(file: LevelFile): Level {
 					break;
 				case 'v':
 					level.droppers.push({ x, y: cy + 0.5 });
+					break;
+				case 'W':
+					level.boss = { x, y: rest(cx, cy) };
 					break;
 				case 'S':
 					level.start = { x, y: rest(cx, cy) };
@@ -253,6 +269,7 @@ export function parseLevel(file: LevelFile): Level {
 		return cx >= 0 && cx < w && cy >= 0 && cy < h && wet[cy * w + cx] === 1;
 	}
 
+	if (!!file.boss !== !!level.boss) throw new Error(`level ${file.id}: a boss and a "W" go together`);
 	if (starts !== 1) throw new Error(`level ${file.id}: ${starts} starts (one "S" is needed)`);
 	if (gates !== 1) throw new Error(`level ${file.id}: ${gates} gates (one "E" is needed)`);
 

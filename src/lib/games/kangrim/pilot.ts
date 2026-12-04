@@ -1,4 +1,4 @@
-import { IDLE, cloneSim, ghostAhead, stepSim, type Input, type Sim } from './sim';
+import { IDLE, LASH_REACH, cloneSim, ghostAhead, stepSim, type Input, type Sim } from './sim';
 
 /**
  * A hand that plays a level by looking ahead. At each choice it copies the whole `Sim`, tries a few
@@ -82,6 +82,32 @@ export function makePilot(): Pilot {
 		}
 	});
 
+	/** A duel: keep clear, jump each wave as it comes, step out from under rocks, and when he kneels, close in and lash. */
+	const fight = (s: Sim): Input => {
+		const bs = s.boss!;
+		const b = s.body;
+		const side = b.x >= bs.x ? 1 : -1;
+		const dx = Math.abs(b.x - bs.x);
+		for (const w of bs.waves) {
+			const d = (b.x - w.x) * w.dir;
+			if (w.wait <= 0 && d > 0.3 && d < 2.8 && b.grounded) return press(0, true, true);
+		}
+		if (!b.grounded && bs.waves.some((w) => w.wait <= 0 && (b.x - w.x) * w.dir > -0.5 && (b.x - w.x) * w.dir < 5)) return press(0, false, true);
+		const under = (x: number) => Math.abs(x - b.x) < 1.7;
+		const out = bs.rocks.find((r) => r.clock < 1.2 && under(r.x)) ?? s.stones.find((o) => under(o.x));
+		if (out) {
+			const away = b.x >= out.x ? 1 : -1;
+			return press(b.x + away * 1.2 > s.level.w - 4 || b.x + away * 1.2 < bs.x + 3 ? -away : away);
+		}
+		if (bs.state === 'dazed') {
+			if (dx > LASH_REACH - 0.4) return press(-side);
+			return press(0, false, false, true);
+		}
+		if (dx < 6.5) return press(side);
+		if (dx > 9.5) return press(-side);
+		return press(0);
+	};
+
 	const RUNS = [run(120), run(60), run(30), run(12)];
 	const JUMPS: Option[] = [];
 	for (const r of [0, 6, 14, 24, 40, 60]) for (const h of [60, 20, 10, 3]) JUMPS.push(jump(r, h));
@@ -162,6 +188,10 @@ export function makePilot(): Pilot {
 	return {
 		next(s) {
 			seen = s.t;
+			if (s.boss) {
+				farAt = s.t;
+				return s.phase === 'play' ? fight(s) : press(0);
+			}
 			const along = s.body.x * way(s);
 			if (along > far + 0.5) {
 				far = along;

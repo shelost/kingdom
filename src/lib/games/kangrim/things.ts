@@ -12,6 +12,7 @@ import type { Level } from './level';
 import { LASH_REACH, type Sim, type SimEvent } from './sim';
 import { faceAlong, makeBlob, makeRibbon, type Blob, type SideView } from '../world/sideon';
 import { bankEast } from './scene';
+import { makeHorse, type Horse } from '../jumong/horse';
 import { worldOf } from './lands';
 
 /**
@@ -109,6 +110,19 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 	const GRIP = sim0.body.grip;
 	hero.root.position.y = -GRIP;
 	const at = new THREE.Vector3(sim0.body.x, sim0.body.y, 0);
+	// a ride: he sits a steppe horse, and the horse carries the facing and the feet
+	let horse: Horse | null = null;
+	const seatPose: Pose = {};
+	if (level.file.mode === 'ride') {
+		horse = makeHorse({ coat: 'dun', tack: { cloth: '#8a3a22', trim: '#e6d3a0' }, scale: 0.88, seed: 5 });
+		root.add(horse.root);
+		horse.mount(hero, hero.sockets.off);
+		horse.root.rotation.y = heading * (Math.PI / 2 - TOWARD);
+		hero.root.rotation.y = 0;
+		hero.root.position.y = 0;
+	}
+	let airT = 0;
+	const vis = () => (horse ? horse.root.visible : rig.visible);
 
 	const coil = new THREE.Mesh(keep(new THREE.TorusGeometry(0.075, 0.02, 6, 14)), keep(new THREE.MeshBasicMaterial({ color: RED, toneMapped: false })));
 	coil.rotation.x = Math.PI / 2;
@@ -611,12 +625,43 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 		root.add(m);
 		return m;
 	});
-	const marks: Blob[] = Array.from({ length: stones.length + sim0.droppers.length }, () => {
+	const marks: Blob[] = Array.from({ length: stones.length + sim0.droppers.length + 3 }, () => {
 		const b = makeBlob(0.6);
 		b.mesh.visible = false;
 		root.add(b.mesh);
 		return b;
 	});
+
+	/* ------------------------------------------------------------ the one he fights, and the waves he sends */
+
+	const bossSpec = level.file.boss;
+	const bossActor = bossSpec ? makeActor(bossSpec.cast ?? bossSpec.dress ?? PLAIN, { seed: 91, scale: bossSpec.scale ?? 1.8 }) : null;
+	let bossLabel: Label | null = null;
+	let bossWas = '';
+	let bossFace = 1;
+	if (bossActor && bossSpec && level.boss) {
+		bossActor.root.position.set(level.boss.x, level.boss.y, -0.25);
+		bossActor.root.rotation.y = (Math.PI / 2 - TOWARD);
+		root.add(bossActor.root);
+		bossLabel = ctx.labels.add(bossActor.root, ctx.t(bossSpec.name.en, bossSpec.name.ko), { lift: bossActor.height * (bossSpec.scale ?? 1.8) / 1.7 + 0.3, kind: 'name', far: 90 });
+	}
+	const waveMat = std('#8a8576', 0.95, { flatShading: true });
+	const waveGeo = keep(new THREE.DodecahedronGeometry(0.5, 0));
+	const waves = bossSpec
+		? Array.from({ length: 5 }, () => {
+				const g = new THREE.Group();
+				for (let i = 0; i < 4; i++) {
+					const m = new THREE.Mesh(waveGeo, waveMat);
+					m.position.set((i - 1.5) * 0.28, 0.1, (i % 2 ? 0.25 : -0.25));
+					m.scale.set(0.6, 0.9 + (i % 3) * 0.3, 0.7);
+					m.castShadow = true;
+					g.add(m);
+				}
+				g.visible = false;
+				root.add(g);
+				return g;
+			})
+		: [];
 
 	/* ------------------------------------------------------------ each frame */
 
@@ -633,7 +678,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 
 			/* ---- Kangrim */
 			const roped = !!b.rope;
-			if (roped !== wasRoped) {
+			if (!horse && roped !== wasRoped) {
 				hero.stance(roped ? HANG : null);
 				wasRoped = roped;
 			}
@@ -642,12 +687,22 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 			lean += (want - lean) * Math.min(1, dt * (roped ? 16 : 9));
 			rig.position.set(x, y + GRIP, 0);
 			rig.rotation.z = -lean;
-			if (sim.phase !== 'lost') faceAlong(hero.root, b.face, dt, TOWARD);
+			if (sim.phase !== 'lost') faceAlong(horse ? horse.root : hero.root, b.face, dt, TOWARD);
 			const airborne = !b.grounded && !roped;
-			hero.update(dt, { speed: roped ? 0 : Math.abs(b.vx), air: airborne ? (b.vy > 0 ? 1 : -1) : 0 });
 			const fallen = sim.phase === 'fallen' || sim.sunk;
 			const blink = sim.invuln > 0 && sim.phase === 'play' && Math.floor(t * 14) % 2 === 0;
-			rig.visible = !fallen && !blink;
+			if (horse) {
+				airT = airborne ? airT + dt : 0;
+				horse.root.position.set(x, y + 0.04, 0);
+				horse.update(dt, { speed: Math.abs(b.vx), jump: airborne ? Math.min(1, airT / 0.8) : null, lean: 0 });
+				hero.stance(Object.assign(horse.riderPose(seatPose), { ox: -0.7, oe: 1.2, ot: 0.4, oz: 0.05 }));
+				hero.update(dt, { speed: 0 });
+				horse.root.visible = !fallen && !blink;
+				rig.visible = false;
+			} else {
+				hero.update(dt, { speed: roped ? 0 : Math.abs(b.vx), air: airborne ? (b.vy > 0 ? 1 : -1) : 0 });
+				rig.visible = !fallen && !blink;
+			}
 			if (sim.phase === 'lost' && !sim.sunk) {
 				if (lostT < 0) {
 					lostT = 0;
@@ -656,8 +711,12 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				lostT += dt;
 				const gone = Math.max(0, Math.min(1, (lostT - 0.5) / 1.1));
 				hero.ink(gone);
+				horse?.ink(gone);
 				// the actor's ink leaves the hat and what hangs at the hip; when the rest is gone, so are they
-				if (gone >= 1) rig.visible = false;
+				if (gone >= 1) {
+					rig.visible = false;
+					if (horse) horse.root.visible = false;
+				}
 			}
 			if (sim.phase === 'play' && !fallen && !sim.sunk) lay(x, y + 0.08);
 			const ground = floorBelow(sim.world, x, y + 0.3);
@@ -674,14 +733,14 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				tailXY[i * 2] = fx0 + sway * i * i * 0.22 + Math.sin(t * 5 + i * 0.9) * 0.012 * i;
 				tailXY[i * 2 + 1] = fy0 - i * 0.13;
 			}
-			tail.set(tailXY, rig.visible && !roped && !sim.lash ? 5 : 0, 0.05);
-			if (b.rope && rig.visible) {
+			tail.set(tailXY, vis() && !roped && !sim.lash ? 5 : 0, 0.05);
+			if (b.rope && vis()) {
 				cordXY[0] = fx0;
 				cordXY[1] = fy0;
 				cordXY[2] = b.rope.hx;
 				cordXY[3] = b.rope.hy;
 				cord.set(cordXY, 2, 0.07);
-			} else if (sim.lash && rig.visible) {
+			} else if (sim.lash && vis()) {
 				const p = Math.min(1, sim.lash.t / 0.3);
 				const reach = (LASH_REACH + 0.1) * Math.sin(p * Math.PI) ** 0.7;
 				for (let i = 0; i < 12; i++) {
@@ -814,6 +873,39 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				rafts[i].position.set(p.px + (p.x - p.px) * k, p.y, 0);
 			}
 
+			/* ---- the boss, and his waves */
+			if (bossActor && sim.boss) {
+				const bs = sim.boss;
+				bossFace = x >= bs.x ? 1 : -1;
+				faceAlong(bossActor.root, bossFace, dt, TOWARD, 6);
+				bossActor.root.position.set(bs.x, bs.y, -0.25);
+				if (bs.state !== bossWas) {
+					bossWas = bs.state;
+					if (bs.state === 'wind') bossActor.play('heavy', { speed: 0.9 });
+					else if (bs.state === 'dazed') {
+						bossActor.stop();
+						bossActor.stance('kneel');
+					} else if (bs.state === 'hit') {
+						bossActor.stance(null);
+						bossActor.play('stagger');
+						bossActor.flash('#ffd0a0', 0.4);
+					} else if (bs.state === 'down') {
+						bossActor.stance(null);
+						bossActor.play('fall');
+					} else bossActor.stance(null);
+				}
+				bossActor.update(dt, { talk: false });
+				for (let i = 0; i < waves.length; i++) {
+					const w = bs.waves[i];
+					const g = waves[i];
+					g.visible = !!w && w.wait <= 0;
+					if (!g.visible) continue;
+					g.position.set(w.x, bs.y + 0.05, 0);
+					for (let j = 0; j < g.children.length; j++) g.children[j].rotation.set(t * 3 + j, t * 2 + j * 2, 0);
+					g.scale.y = 0.8 + Math.sin(t * 22 + i) * 0.1;
+				}
+			}
+
 			/* ---- stones, and their shadows on the path */
 			let m = 0;
 			for (let i = 0; i < stones.length; i++) {
@@ -833,6 +925,14 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				const gy = floorBelow(sim.world, d.x, d.y);
 				marks[m].place(d.x, gy, 6 + d.clock * 4);
 				m++;
+			}
+			if (sim.boss) {
+				for (const r of sim.boss.rocks) {
+					if (m >= marks.length) break;
+					const gy = floorBelow(sim.world, r.x, sim.boss.y + 6);
+					marks[m].place(r.x, gy, 6 + Math.max(0, r.clock) * 4);
+					m++;
+				}
 			}
 			for (; m < marks.length; m++) marks[m].mesh.visible = false;
 		},
@@ -854,7 +954,7 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				hero.stop();
 				hero.ink(0);
 				lostT = -1;
-				hero.root.rotation.y = sim.body.face * (Math.PI / 2 - TOWARD);
+				(horse ? horse.root : hero.root).rotation.y = sim.body.face * (Math.PI / 2 - TOWARD);
 			}
 		},
 		dispose() {
@@ -866,6 +966,12 @@ export function buildThings(ctx: GameContext, level: Level, sim0: Sim, fx: Fx, w
 				disposeTree(k.actor.root);
 				k.actor.dispose();
 			}
+			if (bossActor) {
+				bossLabel?.remove();
+				disposeTree(bossActor.root);
+				bossActor.dispose();
+			}
+			horse?.dispose();
 			disposeTree(hero.root);
 			hero.dispose();
 			cord.dispose();
