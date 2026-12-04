@@ -135,27 +135,26 @@
 	] as const;
 
 	/**
-	 * Exclusive name mode for the wide frames: Off · Labels · Rulers (rulers keep labels on),
-	 * and on the 3D cosmos, Gods: the hall of dress's figures in their realms, with only the realms named.
+	 * Exclusive name mode for the wide frames: Off · Labels · Rulers (rulers keep labels on).
+	 * The gods are their own switch beside it, so names and gods can stand together.
 	 */
-	type NameMode = 'off' | 'labels' | 'rulers' | 'gods';
+	type NameMode = 'off' | 'labels' | 'rulers';
+	/** The hall of dress's figures in their realms and at their holy places, on every 3D view. */
 	let gods = $state(false);
-	let nameMode = $derived<NameMode>(gods ? 'gods' : !labels ? 'off' : rulers ? 'rulers' : 'labels');
+	let nameMode = $derived<NameMode>(!labels ? 'off' : rulers ? 'rulers' : 'labels');
 	function setNameMode(mode: NameMode) {
-		gods = mode === 'gods';
 		labels = mode === 'labels' || mode === 'rulers';
 		rulers = mode === 'rulers';
 	}
 	const NAME_MODES: { id: NameMode; en: string; ko: string; icon: string }[] = [
 		{ id: 'off', en: 'Off', ko: '숨김', icon: 'visibility_off' },
 		{ id: 'labels', en: 'Labels', ko: '이름', icon: 'title' },
-		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' },
-		{ id: 'gods', en: 'Gods', ko: '신들', icon: 'auto_awesome' }
+		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' }
 	];
-	/** The gods stand on every 3D view (the cosmos, Samhan, the Ecumene, the World); in 2D the names come back. */
+	/** The gods stand on every 3D view (the cosmos, Samhan, the Ecumene, the World); in 2D they step out. */
 	let godsHere = $derived(view3d && !beginning);
 	$effect(() => {
-		if (gods && !godsHere) untrack(() => setNameMode('labels'));
+		if (gods && !godsHere) untrack(() => (gods = false));
 	});
 
 	let showFish = $derived(scope !== 'samhan' && !beginning);
@@ -170,8 +169,8 @@
 		seenYear = y;
 		if (untrack(() => beginning)) beginning = false;
 	});
-	/** Colour washes matter on the wide frames (ecumene / world / cosmos), and only in the present. */
-	let showWashes = $derived(scope !== 'samhan' && !beginning);
+	/** The nations' colours can be taken off on every frame, Samhan too, for the bare land. */
+	let showWashes = $derived(!beginning);
 
 	let viewIdx = $derived(view3d ? 1 : 0);
 	let scopeIdx = $derived(Math.max(0, SCOPE_ORDER.indexOf(scope)));
@@ -353,7 +352,7 @@
 						</button>
 						<span class="seg-split" aria-hidden="true"></span>
 						{#if showNames}
-							{#each NAME_MODES.filter((m) => m.id !== 'gods' || godsHere) as m (m.id)}
+							{#each NAME_MODES as m (m.id)}
 								<button
 									type="button"
 									class="seg-btn"
@@ -367,23 +366,19 @@
 								</button>
 							{/each}
 						{:else}
-							<button
-								type="button"
-								class="seg-btn"
-								aria-pressed={labels && !gods}
-								onclick={() => (gods ? setNameMode('labels') : (labels = !labels))}
-							>
+							<button type="button" class="seg-btn" aria-pressed={labels} onclick={() => (labels = !labels)}>
 								<span class="material-symbols-outlined" aria-hidden="true">title</span><span class="chip-text"
 									>{ko ? '이름' : 'Labels'}</span
 								>
 							</button>
-							{#if godsHere}
-								<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => setNameMode(gods ? 'labels' : 'gods')}>
-									<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text"
-										>{ko ? '신들' : 'Gods'}</span
-									>
-								</button>
-							{/if}
+						{/if}
+						{#if godsHere}
+							<span class="seg-split" aria-hidden="true"></span>
+							<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => (gods = !gods)}>
+								<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text"
+									>{ko ? '신들' : 'Gods'}</span
+								>
+							</button>
 						{/if}
 					</div>
 					{#if view3d && scope === 'cosmos' && !beginning}

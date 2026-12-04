@@ -16,6 +16,7 @@
 
 import { Delaunay } from 'd3-delaunay';
 import riversNe from './data/rivers-ne.json' with { type: 'json' };
+import borderCurves from './data/border-curves.json' with { type: 'json' };
 import { MAP_TERRAIN } from './mapTerrain';
 
 export type PolityId =
@@ -329,7 +330,9 @@ export function mapColor(id: PolityId, mode: MapColorMode = 'near'): string {
 	const base = POLITIES[id].color;
 	/** China stays the wash colour. A darker pass was painting Northern Yan as a second country. */
 	if (id === 'china') return base;
-	if (FOREIGN.has(id)) return mode === 'near' ? shadeColor(base, -0.58) : base;
+	/* one map at every frame: foreign courts keep their own colour close in as they do from afar */
+	void mode;
+	if (FOREIGN.has(id)) return base;
 	return shadeColor(base, 0.08);
 }
 
@@ -357,13 +360,13 @@ export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | '
 
 /** Neighbours alternate light and dark so the seams between statelets read. */
 export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string }> = {
-	gumgwan: { label: 'Gumgwan Gaya', korean: '금관가야', color: '#8b5cf6' },
-	takgisun: { label: 'Takgisun', korean: '탁순국', color: '#c4b5fd' },
-	ara: { label: 'Ara Gaya', korean: '아라가야', color: '#6d28d9' },
-	sogaya: { label: 'Sogaya', korean: '소가야', color: '#d8b4fe' },
+	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6' },
+	takgisun: { label: 'Taksun', korean: '탁순국', color: '#c4b5fd' },
+	ara: { label: 'Bright Gaya', korean: '아라가야', color: '#6d28d9' },
+	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe' },
 	bihwa: { label: 'Bihwa Gaya', korean: '비화가야', color: '#a78bfa' },
-	degaya: { label: 'Degaya', korean: '대가야', color: '#5b21b6' },
-	sungsan: { label: 'Sungsan Gaya', korean: '성산가야', color: '#c084fc' },
+	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6' },
+	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc' },
 	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea' }
 };
 
@@ -1303,49 +1306,63 @@ function crossing(a: Pt, b: Pt, field: (p: Pt) => number): Pt {
 /** A point of a cut cell: `e` is the Voronoi edge it lies on, −1 on the frontier. */
 type CutPoint = { p: Pt; e: number };
 
-/** A convex Voronoi cell cut to the land field: edge stretches inside stay straight, the rest follows the frontier. */
-function cutCell(site: Pt, ring: Pt[], reach: number, field: (p: Pt) => number): CutPoint[] {
+/**
+ * A Voronoi cell cut to the land field. Each side runs along `side(e)` (its two corners and, for a
+ * frontier baked to the ground, the bends between); stretches inside stay as drawn, the rest
+ * follows the frontier.
+ */
+function cutCell(site: Pt, ring: Pt[], reach: number, field: (p: Pt) => number, side: (e: number) => Pt[]): CutPoint[] {
 	const out: CutPoint[] = [];
 	/** Inside this radius the site's own reach already holds the land, wobble and all. */
 	const sure = reach - FRONTIER_WOBBLE - 0.5;
 	const held = (p: Pt) => Math.hypot(p[0] - site[0], p[1] - site[1]) < sure;
-	ring.forEach((a, e) => {
-		const b = ring[(e + 1) % ring.length];
-		if (held(a) && held(b)) return void out.push({ p: a, e });
-		const m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / FRONTIER_STEP));
-		const at = (t: number): Pt => [a[0] + ((b[0] - a[0]) * t) / m, a[1] + ((b[1] - a[1]) * t) / m];
-		let p = a;
-		let pIn = field(a) <= 0;
-		if (pIn) out.push({ p: a, e });
-		for (let t = 1; t <= m; t++) {
-			const q = at(t);
-			const qIn = field(q) <= 0;
-			if (pIn !== qIn) out.push({ p: crossing(p, q, field), e });
-			if (!qIn) out.push({ p: crossing(site, q, field), e: -1 });
-			p = q;
-			pIn = qIn;
+	ring.forEach((_, e) => {
+		const path = side(e);
+		for (let s = 0; s < path.length - 1; s++) {
+			const a = path[s];
+			const b = path[s + 1];
+			if (held(a) && held(b)) {
+				out.push({ p: a, e });
+				continue;
+			}
+			const m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / FRONTIER_STEP));
+			const at = (t: number): Pt => [a[0] + ((b[0] - a[0]) * t) / m, a[1] + ((b[1] - a[1]) * t) / m];
+			let p = a;
+			let pIn = field(a) <= 0;
+			if (pIn) out.push({ p: a, e });
+			for (let t = 1; t <= m; t++) {
+				const q = at(t);
+				const qIn = field(q) <= 0;
+				if (pIn !== qIn) out.push({ p: crossing(p, q, field), e });
+				if (!qIn) out.push({ p: crossing(site, q, field), e: -1 });
+				else if (t < m) out.push({ p: q, e });
+				p = q;
+				pIn = qIn;
+			}
 		}
 	});
 	return out;
 }
 
-/** A cut cell's sides: each straight Voronoi stretch with the site across it, each frontier run as one polyline (−1). */
+/** A cut cell's sides: each run along one neighbour with the site across it, each frontier run as one polyline (−1). */
 function cellEdges(cell: CutPoint[], across: number[], fmt: (p: Pt) => string): { seg: string; across: number }[] {
 	const out: { seg: string; across: number }[] = [];
 	let run: Pt[] = [];
+	let runAcross = -2;
 	const flush = () => {
-		if (run.length > 1) out.push({ seg: `M${run.map(fmt).join('L')}`, across: -1 });
+		if (run.length > 1) out.push({ seg: `M${run.map(fmt).join('L')}`, across: runAcross });
 		run = [];
+		runAcross = -2;
 	};
 	cell.forEach((x, k) => {
 		const y = cell[(k + 1) % cell.length];
-		if (x.e >= 0 && y.e >= 0) {
+		const a = x.e >= 0 && y.e >= 0 && x.e === y.e ? across[x.e] : -1;
+		if (a !== runAcross) {
 			flush();
-			out.push({ seg: `M${fmt(x.p)}L${fmt(y.p)}`, across: across[x.e] });
-		} else {
-			if (!run.length) run.push(x.p);
-			run.push(y.p);
+			runAcross = a;
 		}
+		if (!run.length) run.push(x.p);
+		run.push(y.p);
 	});
 	flush();
 	return out;
@@ -1550,6 +1567,41 @@ const ALL_SITES: SiteDef[] = [
 	...riverBanks('liao', [42.35, 90], [[-999, null]], UPPER_LIAO_HOLD)
 ];
 
+/** Every site's sheet point, its reach, and every Voronoi side two sites share (for the frontier bake). */
+export function borderGeometry() {
+	const pts = ALL_SITES.map((s) => s.at ?? project(s.lon, s.lat));
+	const delaunay = Delaunay.from(pts);
+	const voronoi = delaunay.voronoi([-200, -200, 1100, 1100]);
+	const sides: { i: number; j: number; a: Pt; b: Pt }[] = [];
+	ALL_SITES.forEach((_, i) => {
+		const ring = (voronoi.cellPolygon(i) as Pt[]).slice(0, -1);
+		const neighbours = [...delaunay.neighbors(i)];
+		ring.forEach((a, k) => {
+			const b = ring[(k + 1) % ring.length];
+			const j = acrossEdge(i, a, b, pts, neighbours);
+			if (j > i) sides.push({ i, j, a, b });
+		});
+	});
+	return { ids: ALL_SITES.map((s) => s.id), pts, reach: ALL_SITES.map((s) => s.r ?? DEFAULT_REACH), sides };
+}
+
+/**
+ * Frontiers baked to the ground (scripts/bake-border-curves.mjs): between two sites the line runs where
+ * the way from each costs the same, over ridges, high ground and the great rivers, so a border lies
+ * along the watershed or the river the way real ones did, not on a ruler's bisector. Keyed by the two
+ * site ids; each holds its side's two corners, so a moved site falls back to the straight side.
+ */
+type Curve = { a: Pt; b: Pt; p: Pt[] };
+const CURVES = borderCurves as unknown as Record<string, Curve>;
+const close = (p: Pt, q: Pt) => Math.abs(p[0] - q[0]) < 0.15 && Math.abs(p[1] - q[1]) < 0.15;
+function sidePath(idI: string, idJ: string, a: Pt, b: Pt): Pt[] {
+	const c = CURVES[idI < idJ ? `${idI}|${idJ}` : `${idJ}|${idI}`];
+	if (!c) return [a, b];
+	if (close(c.a, a) && close(c.b, b)) return [a, ...c.p, b];
+	if (close(c.a, b) && close(c.b, a)) return [a, ...[...c.p].reverse(), b];
+	return [a, b];
+}
+
 function buildSites(): BorderSite[] {
 	const pts = ALL_SITES.map((s) => s.at ?? project(s.lon, s.lat));
 	const delaunay = Delaunay.from(pts);
@@ -1564,12 +1616,17 @@ function buildSites(): BorderSite[] {
 	return ALL_SITES.map((s, i) => {
 		const ring = (voronoi.cellPolygon(i) as Pt[]).slice(0, -1);
 		const neighbours = [...delaunay.neighbors(i)];
-		const cell = cutCell(pts[i], ring, reach[i], (p) => landField(p, pts, reach, shaping[i]));
+		const across = ring.map((a, k) => acrossEdge(i, a, ring[(k + 1) % ring.length], pts, neighbours));
+		const side = (e: number) => {
+			const a = ring[e];
+			const b = ring[(e + 1) % ring.length];
+			return across[e] >= 0 ? sidePath(s.id, ALL_SITES[across[e]].id, a, b) : [a, b];
+		};
+		const cell = cutCell(pts[i], ring, reach[i], (p) => landField(p, pts, reach, shaping[i]), side);
 		const d = cell.length ? `M${cell.map((c) => fmt(c.p)).join('L')}Z` : '';
 		const near = neighbours.filter(
 			(j) => Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < reach[i] + reach[j]
 		);
-		const across = ring.map((a, k) => acrossEdge(i, a, ring[(k + 1) % ring.length], pts, neighbours));
 		const edges = cellEdges(cell, across, fmt);
 		return { id: s.id, name: s.name, x: pts[i][0], y: pts[i][1], groups: s.groups, league: s.league, h: s.h, r: reach[i], d, near, edges };
 	});
@@ -2093,7 +2150,12 @@ export interface BorderRealm {
 	size: number;
 	/** a commandery inside the Chinese frontier, or a small outlier: drawn smaller */
 	minor: boolean;
+	/** one of the Gaya statelets, named under the league's own name */
+	statelet?: boolean;
 }
+
+/** Taksun (Changwon) and Golden Gaya (Gimhae) sit a day's walk apart: their names step aside. */
+const STATELET_NUDGE: Partial<Record<GayaLeague, Pt>> = { takgisun: [-4, 7], gumgwan: [4, -2] };
 
 /** A run this small only gets a label when it is the polity's only ground. */
 const MINOR_RUN = 3;
@@ -2194,6 +2256,22 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			size: members.length,
 			minor: true
 		});
+	}
+	/* Gaya was a league, not a crown: each statelet still standing wears its own small name. */
+	const statelets = new Map<GayaLeague, number[]>();
+	BORDER_SITES.forEach((site, i) => {
+		if (holdings[i].polity === 'gaya' && site.league) statelets.set(site.league, [...(statelets.get(site.league) ?? []), i]);
+	});
+	if (statelets.size > 1) {
+		/* the league's one big name would sit on top of its members' */
+		const league = realms.findIndex((r) => r.polity === 'gaya');
+		if (league >= 0) realms.splice(league, 1);
+		for (const [league, members] of statelets) {
+			const g = GAYA_LEAGUES[league];
+			const c = centre(members);
+			const [dx, dy] = STATELET_NUDGE[league] ?? [0, 0];
+			realms.push({ key: `gaya:${league}`, polity: 'gaya', color: g.color, label: g.label, korean: g.korean, x: c.x + dx, y: c.y + dy, size: members.length, minor: true, statelet: true });
+		}
 	}
 	return realms;
 }

@@ -75,7 +75,7 @@
 		inset = null,
 		insetAlpha = 0,
 		insetPaint = 2048,
-		insetFeather = false,
+		insetFeather = 0,
 		beamTops = $bindable(null),
 		beamTo = null
 	}: {
@@ -128,8 +128,8 @@
 		insetAlpha?: number;
 		/** Paint long side for the patch. Larger as the view comes in. */
 		insetPaint?: number;
-		/** A zoom patch melts at the rim. The resting sheet stays solid. */
-		insetFeather?: boolean;
+		/** Share of the inset sheet that melts at its rim: wide for a zoom patch, a thin edge on Samhan. */
+		insetFeather?: number;
 		/** Out: the top of Tamla's beam, and of its mirror in 저승 on the cosmos frame, where the star palaces stand. */
 		beamTops?: { living: Vec3; dead: Vec3 | null } | null;
 		/** A world height the beams reach up to, when the star palaces stand in the sky; null keeps their own height. */
@@ -602,7 +602,7 @@
 		});
 		if (!changed) return;
 		/** A zoom patch melts into the sheet under it, so the two borders never stack. */
-		if (insetFeather) featherInset(insetSheet);
+		if (insetFeather) featherInset(insetSheet, insetFeather);
 		const old = untrack(() => insetTex);
 		if (old && old.image === insetSheet) old.needsUpdate = true;
 		else {
