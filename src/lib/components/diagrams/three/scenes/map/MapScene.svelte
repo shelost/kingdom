@@ -157,7 +157,8 @@
 		setFishEye(fish);
 		setCosmosSplit(1);
 		if (!data || !dem) return null;
-		const f = reliefFor(data, dem, 'cosmos', layout);
+		/** One vertical scale for the whole frame: the wide ground and the close patch stand at the same height. */
+		const f = reliefFor(data, dem, 'cosmos', layout, beginning ? 'cosmos' : scope);
 		return terrain ? f : flatField(f);
 	});
 	const pangaea = $derived.by(() => (field ? pangaeaField(field, terrain) : null));
@@ -362,6 +363,67 @@
 	});
 
 	/**
+	 * The Gods view below the cosmos (Samhan, the Ecumene, the World): no Hanul or star
+	 * palaces here, only the gods who keep a place on the earth, standing on the real
+	 * ground: Habek and Yuhwa on the Amnok, the sea kings off the two coasts, Sulmun on
+	 * Halla, the Lady of the Right View on Mount Gaya, the three mountain goddesses at
+	 * their cave in the gorge where their mountains' valleys meet, and Haemosu flying
+	 * over Buyeo in his sun-chariot. The wider the frame, the fewer stay, so they do not
+	 * pile on one peninsula.
+	 */
+	const EARTH_GODS: Record<Exclude<CosmosScope, 'cosmos'>, string[]> = {
+		samhan: ['haemosu', 'habek', 'yuhwa', 'dragonking', 'rabbitking', 'sulmun', 'jeonggyeon', 'narim', 'hyulle', 'golhwa'],
+		sphere: ['haemosu', 'habek', 'yuhwa', 'dragonking', 'rabbitking', 'sulmun', 'narim'],
+		world: ['haemosu', 'dragonking', 'rabbitking', 'habek']
+	};
+	const earthGods = $derived.by((): { spots: GodSpot[]; height: number } | null => {
+		if (!gods || !view3d || beginning || scope === 'cosmos' || !field) return null;
+		setFishEye(fish);
+		const keep = new Set(EARTH_GODS[scope]);
+		/** A figure is a share of the frame's width, so it reads the same at each scope. */
+		const height = fitWidth * (scope === 'samhan' ? 0.16 : scope === 'sphere' ? 0.12 : 0.09);
+		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
+		const sheet = (world: number) => world * 50;
+		const spots: GodSpot[] = [];
+		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number } = {}) => {
+			if (at && keep.has(id)) spots.push({ id, at, ...o });
+		};
+		const at = (lon: number, lat: number, east = 0, south = 0, up = 0) => {
+			const [x, y] = cosmosProject(lon, lat);
+			return placed(x + sheet(east), y + sheet(south), up);
+		};
+		/** At a place of the map (flat sheet units), offset by world units east and south. */
+		const near = (id: string, east = 0, south = 0) => {
+			const pl = PLACES[id as keyof typeof PLACES] as Place | undefined;
+			if (!pl) return null;
+			const [fx, fy] = fishEye(pl.x, pl.y);
+			return placed(fx + sheet(east), fy + sheet(south), 0);
+		};
+		const wading = (lon: number, lat: number, east: number): Vec3 => {
+			const [x, y] = cosmosProject(lon, lat);
+			const [wx, wz] = toMapWorld(x + sheet(east), y);
+			return [wx, lift - height * 0.4, wz];
+		};
+		const h = height;
+		put('haemosu', at(126.5, 43.6, 0, 0, h * 2.4), { fly: true });
+		put('habek', at(125.4, 40.4, -h * 0.2));
+		put('yuhwa', at(125.4, 40.4, h * 0.2, h * 0.06));
+		/* in Samhan the seas are wide enough for the kings to stand out in them; farther out, a god's width off the coast */
+		const off = scope === 'samhan' ? 0.25 : 0.7;
+		put('dragonking', wading(129.9, 37.2, h * off));
+		put('rabbitking', wading(125.6, 35.6, -h * off));
+		put('sulmun', near('halla'));
+		put('jeonggyeon', at(128.12, 35.8));
+		/* the cave where the three valleys meet: each sister stands toward her own mountain */
+		const one = scope !== 'samhan';
+		put('narim', near('steam_cavern', one ? 0 : h * 0.24, one ? 0 : h * 0.1));
+		put('golhwa', near('steam_cavern', -h * 0.24, -h * 0.08));
+		put('hyulle', near('steam_cavern', -h * 0.04, h * 0.22));
+		return { spots, height };
+	});
+	const anyGods = $derived(godSpots ?? earthGods);
+
+	/**
 	 * Reframe when the scope, the relief, or the loaded ground changes.
 	 * A fish-eye change warps the sheet under the camera and leaves the turn, tilt and zoom.
 	 */
@@ -421,8 +483,21 @@
 	/** A fish-eyed sheet point on the ground, `up` above it. */
 	const placed = (x: number, y: number, up: number): Vec3 => {
 		const [wx, wz] = toMapWorld(x, y);
-		return [wx, lift + (field ? heightAt(field, x, y) : 0) + up, wz];
+		return [wx, lift + groundAt(x, y) + up, wz];
 	};
+	/**
+	 * Height of the ground drawn at a sheet point: the close patch where it covers (inside its eased rim,
+	 * since a close view squashes its relief), else the wide field.
+	 */
+	function groundAt(x: number, y: number): number {
+		const f = inset;
+		if (f && closeAlpha > 0.5) {
+			const u = (x - f.box.x) / f.box.w;
+			const v = (y - f.box.y) / f.box.h;
+			if (u > 0.2 && u < 0.8 && v > 0.2 && v < 0.8) return heightAt(f, x, y);
+		}
+		return field ? heightAt(field, x, y) : 0;
+	}
 	/** A flat sheet point (the peninsula's places and realms) on the ground. */
 	const lifted = (x: number, y: number, up: number): Vec3 => {
 		setFishEye(fish);
@@ -465,9 +540,58 @@
 		setFishEye(fish);
 		if (beginning) return null;
 		const fit = cameraBox(scope, false);
-		const { k, x, y, r } = kit.zoom;
-		return detailPatch(fit, { k, x, y, r }, view, scope);
+		const { k, x, y, r, t } = kit.zoom;
+		const base = detailPatch(fit, { k, x, y, r }, view, scope);
+		if (!base || !view3d) return base;
+		void t;
+		return groundPatch(base, fit) ?? base;
 	});
+
+	/**
+	 * The patch where the camera really looks. `detailPatch` reads the pan as if the camera looked straight
+	 * down, but the 3D camera is tilted and spun, so its pan lands farther north and its view runs deeper
+	 * than the flat frame: a tilted close-up of Jeju kept the sharp ground on the coast to its north. Here
+	 * the screen's centre and corners are carried back onto the ground through the camera itself. The box
+	 * runs well past the corners, so the rim where it eases into the wide field stays off screen.
+	 */
+	function groundPatch(base: NonNullable<ReturnType<typeof detailPatch>>, fit: { w: number; h: number }) {
+		const { width, height } = kit.size;
+		if (!width || !height) return null;
+		const cx = base.box.x + base.box.w / 2;
+		const cy = base.box.y + base.box.h / 2;
+		const at = (sx: number, sy: number): Vec3 => {
+			const [wx, wz] = toMapWorld(sx, sy);
+			return [wx, lift, wz];
+		};
+		const d = Math.max(base.box.w, 1) * 0.25;
+		const o = kit.project(at(cx, cy));
+		const ex = kit.project(at(cx + d, cy));
+		const ey = kit.project(at(cx, cy + d));
+		const a = (ex.x - o.x) / d;
+		const b = (ey.x - o.x) / d;
+		const c = (ex.y - o.y) / d;
+		const e = (ey.y - o.y) / d;
+		const det = a * e - b * c;
+		if (!Number.isFinite(det) || Math.abs(det) < 1e-9) return null;
+		/** Screen pixel → sheet point on the ground plane (the camera is orthographic, so this is exact). */
+		const back = (px: number, py: number): [number, number] => {
+			const u = px - o.x;
+			const v = py - o.y;
+			return [cx + (e * u - b * v) / det, cy + (-c * u + a * v) / det];
+		};
+		const [gx, gy] = back(width / 2, height / 2);
+		const pts = [back(0, 0), back(width, 0), back(0, height), back(width, height)];
+		const xs = pts.map((p) => p[0]);
+		const ys = pts.map((p) => p[1]);
+		const cap = Math.max(fit.w, fit.h) * 1.6;
+		const need = Math.min(cap, Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.7);
+		const quantum = 1.4;
+		const side = quantum ** Math.ceil(Math.log(Math.max(need, 1)) / Math.log(quantum));
+		const step = side * 0.22;
+		const qx = Math.round(gx / step) * step;
+		const qy = Math.round(gy / step) * step;
+		return { ...base, box: { x: qx - side / 2, y: qy - side / 2, w: side, h: side } };
+	}
 	/**
 	 * The close-up follows the gliding zoom, but the relief is rebuilt only when
 	 * the quantized patch actually moves. Returning the same object while the
@@ -493,13 +617,23 @@
 			 * Near scopes stay a full rectangle.
 			 */
 			const parent = scope === 'world' || scope === 'cosmos' ? scope : 'sphere';
-			const f = reliefWindow(data, dem, parent, stablePatch.box, stablePatch.long, layout);
+			const f = reliefWindow(data, dem, parent, stablePatch.box, stablePatch.long, layout, scope, closeSquash(stablePatch.box.w));
 			return terrain ? f : flatField(f);
 		}
 		if (scope !== 'samhan') return null;
 		const f = reliefInset(data, dem, scope);
 		return terrain ? f : flatField(f);
 	});
+	/**
+	 * A frame's exaggeration is set for the whole frame; coming in close, the same 15× makes a small
+	 * island a pillar. The close patch eases toward ~5× as it narrows (it is rebuilt only when its
+	 * quantized box changes, so this costs nothing per frame).
+	 */
+	function closeSquash(side: number): number {
+		if (scope === 'world' || scope === 'cosmos') return 1;
+		const fit = cameraBox(scope, false);
+		return Math.max(0.3, Math.min(1, Math.sqrt(side / Math.max(fit.w, fit.h))));
+	}
 	const closeAlpha = $derived.by(() => {
 		if (!inset) return 0;
 		return detailAlpha(view, cameraBox(scope, false), scope);
@@ -650,8 +784,8 @@
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
-{#if godSpots}
-	<CosmosGods spots={godSpots.spots} height={godSpots.height} {ko} {onwiki} />
+{#if anyGods}
+	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} />
 {/if}
 
 {#if hanul}

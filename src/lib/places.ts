@@ -835,18 +835,18 @@ export const PLACES: Record<string, Place> = {
 	steam_cavern: {
 		id: 'steam_cavern',
 		name: 'Steam Cavern',
-		korean: '골화천',
-		hanja: '蒸洞窟',
+		korean: '삼산굴',
+		hanja: '三山窟',
 		x: 382,
 		y: 606,
 		kind: 'cave',
 		side: 'silla',
 		cityId: 'surabol',
 		avatar: '/pl_cave.png',
-		title: 'Yushin’s cavern lake in the hills',
+		title: 'The cave in the gorge of the three mountains',
 		blurb:
-			'김 — steam and surname in the same breath. A bowl of black water under stone — the only room in Silla where no one asks Kim Yushin for a victory, and where the dead Kims sometimes come back.',
-		arc: 'Kim Seohyun found it first: naked, clean-shaven, and only men surnamed Kim — 김, the same sound as steam. Narim, Golhwa and Hyullé loved him; every later Kim is heirloom. Between campaigns Yushin rides alone, strips at the rock lip, and bathes in cold steam while the three wait — mentors, tormentors, beautiful predators who give real counsel. But the lake is not only goddesses: when the steam thins, Muryuk and Seohyun stand on the shelf, and once even Dangun walked the water for a king who did not know his name. The lake does not require prayer. It requires honesty. The histories keep the fortresses. This place keeps the men.',
+			'Where the valleys of Mount Narim, Mount Hyullé and Mount Golhwa run together into one gorge, a cave opens in the rock, and in it a bowl of black water under stone — the only room in Silla where no one asks Kim Yushin for a victory, and where the dead Kims sometimes come back.',
+		arc: 'Each of the three sisters keeps her own mountain; this cave, in the gorge where all three meet, is the one ground they share. 김 — steam and surname in the same breath. Kim Seohyun found it first: naked, clean-shaven, and only men surnamed Kim — 김, the same sound as steam. Narim, Golhwa and Hyullé loved him; every later Kim is heirloom. Between campaigns Yushin rides alone, strips at the rock lip, and bathes in cold steam while the three wait — mentors, tormentors, beautiful predators who give real counsel. But the lake is not only goddesses: when the steam thins, Muryuk and Seohyun stand on the shelf, and once even Dangun walked the water for a king who did not know his name. The lake does not require prayer. It requires honesty. The histories keep the fortresses. This place keeps the men.',
 		events: [
 			{ label: 'Seohyun finds the lake; the three goddesses love the first Kim.' },
 			{ label: 'Yushin first finds the three in the steam; Narim sends the younger two away and is caught kissing him.' },
@@ -861,7 +861,9 @@ export const PLACES: Record<string, Place> = {
 			'cavern lake',
 			'김 동굴',
 			'동굴 호수',
-			'Steam Cavern Lake'
+			'Steam Cavern Lake',
+			'Cave of the Three Mountains',
+			'삼산굴'
 		]
 	},
 	maeso: {
@@ -1239,8 +1241,8 @@ export const PLACES: Record<string, Place> = {
 		name: 'Sunrise Peak',
 		korean: '성산일출봉',
 		hanja: '城山日出峰',
-		x: 318,
-		y: 748,
+		x: 306,
+		y: 744,
 		kind: 'mountain',
 		side: 'tamla',
 		cityId: 'mugun',

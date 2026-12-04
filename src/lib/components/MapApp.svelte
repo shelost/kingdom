@@ -152,8 +152,8 @@
 		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' },
 		{ id: 'gods', en: 'Gods', ko: '신들', icon: 'auto_awesome' }
 	];
-	/** The gods stand only on the 3D cosmos; anywhere else the names come back. */
-	let godsHere = $derived(scope === 'cosmos' && view3d && !beginning);
+	/** The gods stand on every 3D view (the cosmos, Samhan, the Ecumene, the World); in 2D the names come back. */
+	let godsHere = $derived(view3d && !beginning);
 	$effect(() => {
 		if (gods && !godsHere) untrack(() => setNameMode('labels'));
 	});
@@ -367,11 +367,23 @@
 								</button>
 							{/each}
 						{:else}
-							<button type="button" class="seg-btn" aria-pressed={labels} onclick={() => (labels = !labels)}>
+							<button
+								type="button"
+								class="seg-btn"
+								aria-pressed={labels && !gods}
+								onclick={() => (gods ? setNameMode('labels') : (labels = !labels))}
+							>
 								<span class="material-symbols-outlined" aria-hidden="true">title</span><span class="chip-text"
 									>{ko ? '이름' : 'Labels'}</span
 								>
 							</button>
+							{#if godsHere}
+								<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => setNameMode(gods ? 'labels' : 'gods')}>
+									<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text"
+										>{ko ? '신들' : 'Gods'}</span
+									>
+								</button>
+							{/if}
 						{/if}
 					</div>
 					{#if view3d && scope === 'cosmos' && !beginning}

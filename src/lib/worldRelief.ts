@@ -10,11 +10,13 @@
  */
 import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
-import { MAP_TERRAIN } from '$lib/mapTerrain';
+import { MAP_TERRAIN, MAP_TERRAIN_FINE } from '$lib/mapTerrain';
 
 export interface WorldDem {
 	world: Int16Array;
 	samhan: Int16Array | null;
+	/** The close bake over the peninsula and its islands (MAP_TERRAIN_FINE), when it loaded. */
+	fine: Int16Array | null;
 }
 
 let loading: Promise<WorldDem> | null = null;
@@ -27,9 +29,13 @@ const bin = (src: string) =>
 
 /** Both elevation bakes, fetched once per page. */
 export function loadWorldDem(): Promise<WorldDem> {
-	loading ??= Promise.all([bin('/map-world-terrain.bin'), bin('/map-terrain.bin')]).then(([world, samhan]) => {
+	loading ??= Promise.all([bin('/map-world-terrain.bin'), bin('/map-terrain.bin'), bin('/map-terrain-fine.bin')]).then(([world, samhan, fine]) => {
 		if (!world || world.length !== WORLD_DEM.n * WORLD_DEM.n) throw new Error('map-world-terrain.bin missing');
-		return { world, samhan: samhan && samhan.length === MAP_TERRAIN.nx * MAP_TERRAIN.ny ? samhan : null };
+		return {
+			world,
+			samhan: samhan && samhan.length === MAP_TERRAIN.nx * MAP_TERRAIN.ny ? samhan : null,
+			fine: fine && fine.length === MAP_TERRAIN_FINE.nx * MAP_TERRAIN_FINE.ny ? fine : null
+		};
 	});
 	loading.catch(() => (loading = null));
 	return loading;
@@ -54,8 +60,15 @@ export interface ReliefField {
 	maxH: number;
 }
 
-/** World units per metre, per scope, times the fit's width in world units: a constant share of the frame. */
-const VERT: Record<CosmosScope, number> = { samhan: 0.95e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+/**
+ * World units per metre, per scope, times the fit's width in world units: a constant share of the frame.
+ * Every field drawn in one frame stands at that frame's scale (`vertScope`), so the wide ground and the
+ * sharp patch over it never disagree. Near Korea a world unit is ~70 km: Samhan is ~15× true height,
+ * the Ecumene ~21×, the World ~120×, the Cosmos ~180×.
+ */
+const VERT: Record<CosmosScope, number> = { samhan: 1.5e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+/** World units per metre for a frame. */
+export const vertOf = (scope: CosmosScope) => (VERT[scope] * scopeFrame(scope).fit.w) / 50;
 /** The sea floor stands at this share of the land's scale, and no deeper than DEEP. */
 /** Share of the land's vertical scale the sea floor uses. Deep enough that the basin reads in 3D. */
 const SEA_SCALE = 0.58;
@@ -114,6 +127,31 @@ const worldAt = (dem: WorldDem, fx: number, fy: number) => {
 /** The peninsula's own bake, eased into the world bake across the old rectangle so no side of it draws a line. */
 function realAt(dem: WorldDem, fx: number, fy: number): number {
 	const world = worldAt(dem, fx, fy);
+	if (!dem.samhan) return world;
+	const near = samhanAt(dem, fx, fy, world);
+	if (!dem.fine) return near;
+	/** The close bake, eased in over its last few sheet units (its edges are all sea). */
+	const f = MAP_TERRAIN_FINE;
+	const edgeF = Math.min(fx - f.x, f.x + f.w - fx, fy - f.y, f.y + f.h - fy);
+	if (edgeF <= 0) return near;
+	const fc = f.w / (f.nx - 1);
+	const fine = sampleSmooth(dem.fine, f.nx, f.ny, (fx - f.x) / fc, (fy - f.y) / fc);
+	if (edgeF >= FINE_BLEND) return fine;
+	const s = smooth(edgeF / FINE_BLEND);
+	return near * (1 - s) + fine * s;
+}
+
+/** Sheet units over which the close bake fades into the peninsula's. */
+const FINE_BLEND = 12;
+
+/** 1 inside the close bake, easing to 0 across its edge band: where the real coast is known. */
+function realCoast(fx: number, fy: number): number {
+	const f = MAP_TERRAIN_FINE;
+	const edgeF = Math.min(fx - f.x, f.x + f.w - fx, fy - f.y, f.y + f.h - fy);
+	return edgeF <= 0 ? 0 : edgeF >= FINE_BLEND ? 1 : smooth(edgeF / FINE_BLEND);
+}
+
+function samhanAt(dem: WorldDem, fx: number, fy: number, world: number): number {
 	if (!dem.samhan) return world;
 	const t = MAP_TERRAIN;
 	const edge = Math.min(fx - t.x, t.x + t.w - fx, fy - t.y, t.y + t.h - fy);
@@ -183,7 +221,10 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 			const base = 40 + 220 * w;
 			return Math.max(15, base + (real - base) * detail);
 		}
-		return 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
+		const hills = 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
+		/** Where the close bake knows the real coast, a drawn shore the DEM calls sea is a low strand, not a hill. */
+		const k = realCoast(fx, fy);
+		return k <= 0 ? hills : hills * (1 - k) + 12 * k;
 	}
 	const floor = real < 0 ? Math.min(-30, real * (0.55 + 0.45 * detail)) : -80 - 180 * fbm(fx / 220, fy / 220) * (1 - 0.5 * w);
 	return floor + eastSeaBasin(fx, fy);
@@ -430,12 +471,19 @@ export function flatField(f: ReliefField): ReliefField {
  * painted frame; heights are scaled to the scope's fit, so Tibet stands as tall
  * against Samhan's frame as it does against the world's.
  */
-export function reliefFor(d: CosmosData, dem: WorldDem, scope: CosmosScope, layout: CosmosLayout = 'circles'): ReliefField {
-	const key = `r21|${projectionVer()}|${scope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}`;
+export function reliefFor(
+	d: CosmosData,
+	dem: WorldDem,
+	scope: CosmosScope,
+	layout: CosmosLayout = 'circles',
+	/** The frame whose vertical scale the heights take; the field's own by default. */
+	vertScope: CosmosScope = scope
+): ReliefField {
+	const key = `r22|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
-	const { fit, frame: box } = scopeFrame(scope);
+	const { frame: box } = scopeFrame(scope);
 	const long = LONG[scope];
 	const nx = box.w >= box.h ? long : Math.max(2, Math.round((long * box.w) / box.h));
 	const ny = box.h >= box.w ? long : Math.max(2, Math.round((long * box.h) / box.w));
@@ -511,7 +559,7 @@ export function reliefFor(d: CosmosData, dem: WorldDem, scope: CosmosScope, layo
 	}
 	if (scope === 'world' || scope === 'cosmos') flattenPads(m, nx, ny, box, land);
 	if (cosmos && abyss) raisePondIsland(m, nx, ny, box, abyss, dead);
-	const vert = (VERT[scope] * fit.w) / 50;
+	const vert = vertOf(vertScope);
 	const h = new Float32Array(n);
 	let minH = 0;
 	let maxH = 0;
@@ -619,7 +667,7 @@ function taperToParent(h: Float32Array, nx: number, ny: number, box: SheetBox, p
  * ground that appears once the view comes in on Samhan.
  */
 export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): ReliefField {
-	const key = `inset|r21|${projectionVer()}|${parent}|${d.land.length}`;
+	const key = `inset|r22|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}`;
 	const hit = insets.get(key);
 	if (hit) return hit;
 	if (insets.size > 4) insets.clear();
@@ -640,8 +688,7 @@ export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): 
 	}
 	smoothMetres(m, nx, ny, null, 1);
 	if (parent === 'world' || parent === 'cosmos') flattenPads(m, nx, ny, box, land);
-	const { fit } = scopeFrame(parent);
-	const vert = (VERT[parent] * fit.w) / 50;
+	const vert = vertOf(parent);
 	const h = new Float32Array(n);
 	let minH = 0;
 	let maxH = 0;
@@ -651,7 +698,8 @@ export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): 
 		minH = Math.min(minH, v);
 		maxH = Math.max(maxH, v);
 	}
-	taperToParent(h, nx, ny, box, reliefFor(d, dem, parent, 'circles'));
+	/** The ground drawn under it is the cosmos sheet at this frame's scale. */
+	taperToParent(h, nx, ny, box, reliefFor(d, dem, 'cosmos', 'circles', parent));
 	/** `samhan` so the hillshade reads the fine grid, not the parent's wide samples. */
 	const field: ReliefField = { key, scope: 'samhan', box, nx, ny, m, h, inside: null, abyss: null, minH, maxH };
 	insets.set(key, field);
@@ -691,10 +739,14 @@ export function reliefWindow(
 	parent: CosmosScope,
 	box: SheetBox,
 	long: number,
-	layout: CosmosLayout = 'circles'
+	layout: CosmosLayout = 'circles',
+	/** The frame whose vertical scale the heights take, and whose ground it eases into. */
+	vertScope: CosmosScope = parent,
+	/** A close view's share of that scale (1 = the frame's own); the rim still meets the wide field. */
+	squash = 1
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r21|${projectionVer()}|${parent}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r22|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();
@@ -763,8 +815,7 @@ export function reliefWindow(
 	smoothMetres(m, nx, ny, inside, 1);
 	if (parent === 'world' || parent === 'cosmos') flattenPads(m, nx, ny, box, land);
 	if (cosmos && abyss) raisePondIsland(m, nx, ny, box, abyss, dead);
-	const { fit } = scopeFrame(parent);
-	const vert = (VERT[parent] * fit.w) / 50;
+	const vert = vertOf(vertScope) * squash;
 	const h = new Float32Array(n);
 	let minH = 0;
 	let maxH = 0;
@@ -780,7 +831,7 @@ export function reliefWindow(
 		minH = Math.min(minH, v);
 		maxH = Math.max(maxH, v);
 	}
-	taperToParent(h, nx, ny, box, reliefFor(d, dem, parent, layout));
+	taperToParent(h, nx, ny, box, vertScope === parent ? reliefFor(d, dem, parent, layout) : reliefFor(d, dem, 'cosmos', layout, vertScope));
 	/** `samhan` so the close hillshade reads the fine grid, not the wide exaggeration. */
 	const field: ReliefField = { key, scope: 'samhan', box, nx, ny, m, h, inside, abyss, minH, maxH };
 	windows.set(key, field);

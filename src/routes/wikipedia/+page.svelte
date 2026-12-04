@@ -860,7 +860,7 @@
 						><a href="#cite_note-about">[1]</a></sup
 					>
 					Gods are not a prologue the politics then forgets. Haemosu stops the chariot once, and Jumong is the consequence.
-					The cavern goddesses sit under Surabol through the whole Silla century: they pronounce, they want, they drive Bidam
+					The three mountain goddesses sit in their cave under Surabol through the whole Silla century: they pronounce, they want, they drive Bidam
 					out, and they are still there when Yushin is old and when Munmu brings his question. Kangrim, who walks the living
 					into the land of the dead, asks one question at the great deaths. It is a ritual, not an interview, and the book does
 					not vary it away. Tamla’s myths are told to a Baekje general who has already lost, which is a different use of a
@@ -936,7 +936,7 @@
 				</h3>
 				<p>
 					<a href={person('kangrim')}>Kangrim</a> walks the living into the land of the dead and asks one question at the end of
-					a great life. The cavern goddesses sit under Seorabeol for the whole Silla century. Dangun, Hyukgose, Suro and the
+					a great life. The three mountain goddesses sit in their cave under Seorabeol for the whole Silla century. Dangun, Hyukgose, Suro and the
 					Tamla myths are told when the later story needs a cause, not as a prologue the politics then forgets.
 				</p>
 				<table class="wikitable">

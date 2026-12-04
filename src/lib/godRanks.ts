@@ -115,9 +115,9 @@ const POSTS: Record<string, Post> = {
 	sulmun: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Halla', ko: '한라산의 여신' } },
 	sanbangdeok: { dept: 'isung', grade: 7, role: { en: 'Goddess of Sanbang Cliff', ko: '산방산의 여신' } },
 	ungnyeo: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Taebek', ko: '태백산의 여신' } },
-	narim: { dept: 'isung', grade: 7, role: { en: 'Mountain Goddess · Samsin’s Eldest', ko: '산신 · 삼신의 첫째' } },
-	hyulle: { dept: 'isung', grade: 7, role: { en: 'Mountain Goddess · Samsin’s Middle', ko: '산신 · 삼신의 둘째' } },
-	golhwa: { dept: 'isung', grade: 7, role: { en: 'Mountain Goddess · Samsin’s Youngest', ko: '산신 · 삼신의 막내' } },
+	narim: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Narim · Samsin’s Eldest', ko: '나림산신 · 삼신의 첫째' } },
+	hyulle: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Hyullé · Samsin’s Middle', ko: '혈레산신 · 삼신의 둘째' } },
+	golhwa: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Golhwa · Samsin’s Youngest', ko: '골화산신 · 삼신의 막내' } },
 	hwahye: { dept: 'isung', grade: 7, role: { en: 'River Goddess, Eldest', ko: '강의 여신 · 첫째' } },
 	wihye: { dept: 'isung', grade: 7, role: { en: 'River Goddess, Second', ko: '강의 여신 · 둘째' } },
 

@@ -60,7 +60,7 @@
 	let built = $state.raw<Built[]>([]);
 	let gone = false;
 
-	/** Frees what each figure made for itself; the hall's shared materials stay (a texture is simply re-sent if used again). */
+	/** Frees what each figure made for itself, its own material copies included; the hall's shared materials stay (a texture is simply re-sent if used again). */
 	function free(list: Built[]) {
 		const textures = new Set<THREE.Texture>();
 		for (const b of list)
@@ -68,8 +68,10 @@
 				const mesh = o as THREE.Mesh;
 				mesh.geometry?.dispose();
 				const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
-				for (const m of mats)
+				for (const m of mats) {
 					for (const v of Object.values(m)) if (v instanceof THREE.Texture) textures.add(v);
+					if (m.userData.godOwn) m.dispose();
+				}
 			});
 		textures.forEach((t) => t.dispose());
 	}
@@ -91,6 +93,24 @@
 				const tall = Math.max(0.5, box.max.y - Math.min(0, box.min.y));
 				// fire, lightning, weather: added after the figure is measured, so they do not change its size
 				const lit = !!fx.addGodEffects(id, group);
+				/*
+				 * Samhan's close relief is a see-through sheet drawn over all the ground without a depth test,
+				 * so it would paint over any solid figure. The figure's own copies of its materials join the
+				 * see-through pass, where the later order draws it after the relief.
+				 */
+				group.traverse((o) => {
+					o.renderOrder = Math.max(o.renderOrder, 5);
+					const mesh = o as THREE.Mesh;
+					if (!mesh.material) return;
+					const own = (m: THREE.Material) => {
+						if (m.transparent) return m;
+						const c = m.clone();
+						c.transparent = true;
+						c.userData.godOwn = true;
+						return c;
+					};
+					mesh.material = Array.isArray(mesh.material) ? mesh.material.map(own) : own(mesh.material);
+				});
 				out.push({ id, group, en: c.spec.en.split(/[,(]/)[0].trim(), ko: c.spec.ko, tall, lit, box });
 			}
 			const old = built;
