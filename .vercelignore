@@ -6,6 +6,7 @@ node_modules
 ios
 app-shell
 static/style_battle_*
+static/biyam
 # --- generated: unreferenced static/temp (scripts/sync-temp-deploy.mjs) ---
 static/temp/bh-ghost-bridge.jpg
 static/temp/cover-bidam-gaya.jpg
