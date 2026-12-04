@@ -164,22 +164,7 @@ function loft(b: Builder, mat: Mat, path: P2[], profile: Profile, closed: boolea
 	b.push(mat, g);
 }
 
-/** Still water inside an outline, a little over the ground, with a stone lip. */
-function pond(b: Builder, outline: P2[]): void {
-	const shape = new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, -z)));
-	const g = new THREE.ShapeGeometry(shape, 1);
-	g.rotateX(-Math.PI / 2);
-	g.translate(0, 0.8, 0);
-	b.push('water', g);
-	loft(b, 'stone', outline, [
-		[-2.6, -2],
-		[-2, 1.2],
-		[2, 1.2],
-		[2.6, -2]
-	], true, 12);
-}
-
-/** A low island or mound laid on the ground (in a pond, on a wall's line): plan metres across, model metres high. */
+/** A low mound laid on the ground: plan metres across, model metres high. */
 function hummock(b: Builder, x: number, z: number, r: number, h: number, mat: Mat = 'lawn'): void {
 	const g = new THREE.SphereGeometry(1, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2);
 	g.scale(r, h, r);
@@ -230,18 +215,6 @@ function house(b: Builder, m: THREE.Matrix4, x: number, z: number, w: number, d:
 	g.rotateX(Math.PI / 6);
 	g.scale(w + 1.6, 3.2, (d + 2.2) * 0.58);
 	b.push(tile, g, hm.clone().multiply(at(0, 3.6, 0)));
-}
-
-/** A block of houses in rows, a lane between each, for the towns. */
-function houses(b: Builder, m: THREE.Matrix4, cols: number, rows: number, seed: number, tile: Mat = 'tile', pitch = 15): void {
-	const r = rng(seed);
-	for (let i = 0; i < cols; i++)
-		for (let j = 0; j < rows; j++) {
-			if (r() < 0.12) continue;
-			const x = (i - (cols - 1) / 2) * pitch + (r() - 0.5) * 3;
-			const z = (j - (rows - 1) / 2) * pitch + (r() - 0.5) * 3;
-			house(b, m, x, z, 8 + r() * 4, 5 + r() * 2, r() < 0.15 ? Math.PI / 2 : 0, r() < 0.2 ? 'thatch' : tile);
-		}
 }
 
 function trunk(b: Builder, m: THREE.Matrix4, x: number, z: number, h: number): void {
@@ -541,7 +514,7 @@ export const MINI_SITES: MiniSite[] = [
 							2,
 							true
 						),
-						EARTH(9, 7),
+						EARTH(4.5, 5),
 						true
 					)
 			},
@@ -557,17 +530,10 @@ export const MINI_SITES: MiniSite[] = [
 				at: [129.219, 35.8347],
 				lay: 'model',
 				status: 'standing',
-				scale: 2,
+				scale: 3,
 				era: { from: 640 },
 				what: 'Cheomseongdae, the star-watching tower, from Queen Seondeok’s reign',
 				make: (b) => cheomseongdae(b, ID)
-			},
-			{
-				at: [129.2185, 35.8328],
-				lay: 'model',
-				status: 'standing',
-				what: 'Gyerim, the rooster forest where the gold casket of Kim Alji was found (legend)',
-				make: (b) => grove(b, ID, 11, 34, 65, 18, 'broad')
 			},
 			{
 				at: [129.2117, 35.8384],
@@ -579,11 +545,7 @@ export const MINI_SITES: MiniSite[] = [
 				make: (b) => {
 					tumulus(b, ID, -20, 0, 40, 22);
 					tumulus(b, ID, 22, -12, 40, 21);
-					tumulus(b, ID, -90, -50, 26, 14);
-					tumulus(b, ID, 80, 60, 30, 15);
-					tumulus(b, ID, -70, 70, 24, 12);
-					tumulus(b, ID, 110, -40, 20, 10);
-					tumulus(b, ID, 10, 95, 18, 9);
+					tumulus(b, ID, -95, 60, 28, 14);
 				}
 			},
 			{
@@ -591,10 +553,9 @@ export const MINI_SITES: MiniSite[] = [
 				lay: 'model',
 				status: 'excavated',
 				era: { from: 566, to: 1238 },
-				what: 'Hwangnyongsa, Yellow Dragon Temple: its gate and golden hall (the dig keeps their platforms)',
+				what: 'Hwangnyongsa, Yellow Dragon Temple: its golden hall (the dig keeps the platform)',
 				make: (b) => {
 					hallLite(b, M(0, -60), { w: 48, d: 26, base: 2.6, roofH: 13 });
-					hallLite(b, M(0, 55), { w: 22, d: 10, h: 4 });
 				}
 			},
 			{
@@ -606,56 +567,6 @@ export const MINI_SITES: MiniSite[] = [
 				make: (b) => woodPagoda(b, ID, 16, 9, 7.4)
 			},
 			{
-				at: [129.2335, 35.84],
-				lay: 'model',
-				status: 'standing',
-				scale: 1.6,
-				era: { from: 634 },
-				what: 'Bunhwangsa’s pagoda of stone cut like brick (634); three of its storeys stand',
-				make: (b) => brickPagoda(b, ID)
-			},
-			{
-				at: [129.2268, 35.8348],
-				lay: 'ground',
-				status: 'excavated',
-				era: { from: 674 },
-				what: 'Wolji, the palace pond Munmu dug in 674, with its three islands',
-				make: (b) => {
-					pond(b, oval(105, 95, 10, 0.18, 674));
-					hummock(b, -20, -10, 22, 5);
-					hummock(b, 30, 20, 14, 4);
-					hummock(b, 15, -40, 10, 3);
-				}
-			},
-			{
-				at: [129.2253, 35.8352],
-				lay: 'model',
-				status: 'excavated',
-				era: { from: 679, to: 935 },
-				what: 'The halls on Wolji’s west bank (679)',
-				make: (b) => {
-					hallLite(b, M(0, 0, Math.PI / 2), { w: 18, d: 10, base: 1.8 });
-					hallLite(b, M(0, 34, Math.PI / 2), { w: 10, d: 7, h: 3.4 });
-				}
-			},
-			...(
-				[
-					[129.2175, 35.8432, 1],
-					[129.2255, 35.8445, 2],
-					[129.2125, 35.8312, 3],
-					[129.2315, 35.8462, 4]
-				] as const
-			).map(
-				([lon, lat, s]): MiniPiece => ({
-					at: [lon, lat],
-					lay: 'model',
-					status: 'placed',
-					era: { from: 469, to: 1000 },
-					what: 'The town on its grid of wards (469: the wards are named)',
-					make: (b) => houses(b, ID, 5, 4, s * 11)
-				})
-			),
-			{
 				at: [129.2386, 35.8325],
 				lay: 'model',
 				status: 'placed',
@@ -663,14 +574,6 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'Narim (Nangsan), first of the three mountains of the great rites (Samguk Sagi); the shrine is ours',
 				make: (b) => shrine(b, ID)
 			},
-			{
-				at: [129.2395, 35.8335],
-				lay: 'model',
-				status: 'standing',
-				era: { from: 647 },
-				what: 'Queen Seondeok’s tomb on Nangsan’s summit (647)',
-				make: (b) => tumulus(b, ID, 0, 0, 13, 7)
-			}
 		]
 	},
 	{
@@ -701,11 +604,8 @@ export const MINI_SITES: MiniSite[] = [
 				lay: 'model',
 				status: 'excavated',
 				era: { from: 538, to: 660 },
-				what: 'The palace at Gwanbuk-ri under the hill: a great hall platform and a square lotus pond are dug; the rest is ours',
-				make: (b) => {
-					palace(b, 'tile', 22);
-					box(b, 'water', ID, 34, 0.6, 30, 14, 0.4, 14);
-				}
+				what: 'The palace at Gwanbuk-ri under the hill: a great hall platform is dug; the rest is ours',
+				make: (b) => palace(b, 'tile', 22)
 			},
 			{
 				at: [126.9135, 36.2788],
@@ -716,59 +616,6 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'Jeongnimsa’s five-storey stone pagoda, the one building of Sabi still standing',
 				make: (b) => stonePagoda(b, ID, 5, 2.4, 2.2)
 			},
-			{
-				at: [126.9135, 36.2788],
-				lay: 'model',
-				status: 'excavated',
-				era: { from: 538, to: 660 },
-				what: 'Jeongnimsa’s golden hall and gate',
-				make: (b) => {
-					hallLite(b, M(0, -34), { w: 20, d: 12 });
-					hallLite(b, M(0, 30), { w: 12, d: 6, h: 3.4 });
-				}
-			},
-			{
-				at: [126.912, 36.2684],
-				lay: 'ground',
-				status: 'recorded',
-				era: { from: 634 },
-				what: 'Gungnamji, the pond south of the palace with an island like the immortals’ mountain (Samguk Sagi, 634)',
-				make: (b) => {
-					pond(b, oval(120, 90, 0, 0.12, 634));
-					hummock(b, 0, 0, 26, 5);
-				}
-			},
-			{
-				at: [126.912, 36.2684],
-				lay: 'model',
-				status: 'placed',
-				era: { from: 634 },
-				what: 'Willows round Gungnamji',
-				make: (b) => {
-					const r = rng(634);
-					for (let i = 0; i < 9; i++) {
-						const a = (i / 9) * Math.PI * 2;
-						broadTree(b, ID, Math.cos(a) * 42 + r() * 4, Math.sin(a) * 32, 12, FOLIAGE.willow);
-					}
-				}
-			},
-			...(
-				[
-					[126.9095, 36.2812, 1],
-					[126.9205, 36.2808, 2],
-					[126.916, 36.2752, 3],
-					[126.9085, 36.2745, 4]
-				] as const
-			).map(
-				([lon, lat, s]): MiniPiece => ({
-					at: [lon, lat],
-					lay: 'model',
-					status: 'placed',
-					era: { from: 538, to: 660 },
-					what: 'The town of five quarters',
-					make: (b) => houses(b, ID, 5, 4, 100 + s * 7)
-				})
-			),
 			{
 				at: [126.9185, 36.2925],
 				lay: 'ground',
@@ -865,15 +712,7 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'Baekje’s halls inside Pungnap',
 				make: (b) => {
 					hallLite(b, M(0, -12, -0.35), { w: 26, d: 13, base: 2 });
-					houses(b, M(-10, 60, -0.35), 4, 3, 18);
 				}
-			},
-			{
-				at: [127.121, 37.5205],
-				lay: 'ground',
-				status: 'excavated',
-				what: 'Mongchon, the earthen fort on the hills south-east of Pungnap',
-				make: (b) => loft(b, 'rampart', oval(330, 240, 30, 0.14, 2), EARTH(8, 5), true)
 			},
 			{
 				at: [127.103, 37.5025],
@@ -931,36 +770,6 @@ export const MINI_SITES: MiniSite[] = [
 					)
 			},
 			{
-				at: [125.746, 39.031],
-				lay: 'ground',
-				status: 'excavated',
-				era: { from: 586 },
-				what: 'The wall between the inner and the middle city',
-				make: (b) =>
-					loft(
-						b,
-						'wallStone',
-						route(
-							[125.746, 39.031],
-							[
-								[125.7322, 39.0345],
-								[125.7415, 39.0315],
-								[125.7525, 39.0295]
-							]
-						),
-						STONE(7, 4),
-						false
-					)
-			},
-			{
-				at: [125.7605, 39.048],
-				lay: 'ground',
-				status: 'excavated',
-				era: { from: 586 },
-				what: 'The north citadel on Moranbong',
-				make: (b) => loft(b, 'wallStone', oval(240, 170, 25, 0.12, 586), STONE(7, 5), true)
-			},
-			{
 				at: [125.7445, 39.0385],
 				lay: 'model',
 				status: 'placed',
@@ -977,22 +786,6 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'A gate on the river side, where the Taedong Gate stands now',
 				make: (b) => gateTower(b, ID, 16, 'tileRed')
 			},
-			...(
-				[
-					[125.733, 39.0185, 1],
-					[125.7405, 39.0235, 2],
-					[125.7285, 39.0135, 3]
-				] as const
-			).map(
-				([lon, lat, s]): MiniPiece => ({
-					at: [lon, lat],
-					lay: 'model',
-					status: 'excavated',
-					era: { from: 586, to: 668 },
-					what: 'The outer city, laid out on a street grid',
-					make: (b) => houses(b, ID, 5, 5, 200 + s * 9, 'tileRed')
-				})
-			),
 			{
 				at: [125.81, 39.07],
 				lay: 'ground',
@@ -1029,14 +822,6 @@ export const MINI_SITES: MiniSite[] = [
 				}
 			},
 			{
-				at: [125.827, 39.0885],
-				lay: 'ground',
-				status: 'excavated',
-				era: { from: 400 },
-				what: 'Daeseongsan, the mountain fortress behind the palace',
-				make: (b) => loft(b, 'wallStone', oval(720, 520, -20, 0.14, 427), STONE(9, 5), true)
-			},
-			{
 				at: [125.735, 38.999],
 				wiki: 'nakrang',
 				lay: 'ground',
@@ -1063,30 +848,11 @@ export const MINI_SITES: MiniSite[] = [
 				lay: 'model',
 				status: 'placed',
 				era: { from: -108, to: 313 },
-				what: 'The commandery hall and the houses round it',
+				what: 'The commandery hall',
 				make: (b) => {
 					hallLite(b, M(0, -10), { w: 26, d: 14, base: 2, kind: 'hip' });
-					houses(b, M(-60, 50), 4, 3, 7);
-					houses(b, M(70, 40), 3, 3, 8);
 				}
 			},
-			{
-				at: [125.742, 38.9925],
-				wiki: 'nakrang',
-				lay: 'model',
-				status: 'excavated',
-				era: { from: -50 },
-				what: 'The Nakrang tombs, square mounds over wooden chambers',
-				make: (b) => {
-					for (const [x, z, s] of [
-						[0, 0, 26],
-						[44, 18, 20],
-						[-40, 24, 18],
-						[18, -40, 16]
-					])
-						box(b, 'lawn', ID, x, 1.5, z, s, 7, s, { rot: 0.1 });
-				}
-			}
 		]
 	},
 	{
@@ -1125,8 +891,6 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'The palace inside the walls',
 				make: (b) => {
 					palace(b, 'tileRed', 18);
-					houses(b, M(-42, 44), 3, 3, 31, 'tileRed');
-					houses(b, M(42, 44), 3, 3, 32, 'tileRed');
 				}
 			},
 			{
@@ -1149,26 +913,6 @@ export const MINI_SITES: MiniSite[] = [
 				era: { from: 414 },
 				what: 'The stele of King Gwanggeto (414), 6.4 m of rough stone, its four faces cut with his deeds',
 				make: (b) => standingStone(b, ID, 6.4, 1.9, 1.5, 'brick')
-			},
-			{
-				at: [126.204, 41.144],
-				lay: 'model',
-				status: 'standing',
-				scale: 0.45,
-				era: { from: 412 },
-				what: 'Taewangneung, the great stepped tomb now fallen to a heap, held to be Gwanggeto’s',
-				make: (b) => stepTomb(b, ID, 62, 5, 2.4, 'rock')
-			},
-			{
-				at: [126.196, 41.1445],
-				lay: 'model',
-				status: 'standing',
-				era: { from: 100 },
-				what: 'Stone cairn tombs of the Donggou plain, thousands of them',
-				make: (b) => {
-					const r = rng(41);
-					for (let i = 0; i < 12; i++) stepTomb(b, M((r() - 0.5) * 160, (r() - 0.5) * 110), 8 + r() * 8, 2 + Math.floor(r() * 2), 1.3, 'rock');
-				}
 			},
 			{
 				at: [126.147, 41.162],
@@ -1272,7 +1016,6 @@ export const MINI_SITES: MiniSite[] = [
 				what: 'The commander’s hall in the valley',
 				make: (b) => {
 					hallLite(b, M(0, 0), { w: 22, d: 11, tile: 'tileRed' });
-					houses(b, M(0, 24), 4, 2, 645, 'tileRed');
 				}
 			},
 			{
@@ -1331,11 +1074,9 @@ export const MINI_SITES: MiniSite[] = [
 				at: [123.1857, 41.2452],
 				lay: 'model',
 				status: 'placed',
-				what: 'Halls and houses inside the walls',
+				what: 'Its halls inside the walls',
 				make: (b) => {
 					palace(b, 'tileRed', 18);
-					houses(b, M(-50, 50), 3, 3, 71, 'tileRed');
-					houses(b, M(50, 50), 3, 3, 72, 'tileRed');
 				}
 			}
 		]
@@ -1392,34 +1133,12 @@ export const MINI_SITES: MiniSite[] = [
 				}
 			},
 			{
-				at: [128.8728, 35.2367],
-				lay: 'model',
-				status: 'excavated',
-				era: { from: 100 },
-				what: 'Daeseong-dong: the royal tombs of Geumgwan Gaya along a low ridge',
-				make: (b) => {
-					for (let i = 0; i < 6; i++) tumulus(b, ID, i * 26 - 65, Math.sin(i) * 8, 10 - i * 0.6, 4.5);
-				}
-			},
-			{
 				at: [128.878, 35.2318],
 				lay: 'model',
 				status: 'legend',
 				what: 'King Suro’s tomb, a great round mound (its walls and gate are later)',
 				make: (b) => tumulus(b, ID, 0, 0, 22, 6)
 			},
-			{
-				at: [128.8805, 35.2292],
-				lay: 'model',
-				status: 'placed',
-				era: { from: 42, to: 532 },
-				what: 'The palace by the bay',
-				make: (b) => {
-					hallLite(b, M(0, 0), { w: 24, d: 12, base: 2 });
-					hallLite(b, M(-30, 22), { w: 12, d: 7 });
-					houses(b, M(40, 50), 4, 3, 43);
-				}
-			}
 		]
 	},
 	{
@@ -1430,28 +1149,17 @@ export const MINI_SITES: MiniSite[] = [
 		at: [128.2665, 35.7265],
 		pieces: [
 			...Array.from(
-				{ length: 9 },
+				{ length: 5 },
 				(_, i): MiniPiece => ({
-					at: [128.2668 - i * 0.0007, 35.7232 + i * 0.0009],
+					at: [128.2668 - i * 0.0014, 35.7232 + i * 0.0018],
 					lay: 'model',
 					status: 'standing',
 					era: { from: 400 },
 					what: 'The Jisan-dong tumuli, the kings of Daegaya climbing the ridge one above the next',
 					scale: 0.4,
-					make: (b) => tumulus(b, ID, 0, 0, 24 - i * 1.4, 10 - i * 0.6)
+					make: (b) => tumulus(b, ID, 0, 0, 24 - i * 2.4, 10 - i * 1.1)
 				})
 			),
-			{
-				at: [128.272, 35.7238],
-				lay: 'model',
-				status: 'placed',
-				era: { from: 42, to: 562 },
-				what: 'The palace under the ridge',
-				make: (b) => {
-					hallLite(b, M(0, 0), { w: 22, d: 11, base: 2 });
-					houses(b, M(10, 40), 4, 3, 44);
-				}
-			}
 		]
 	},
 	{
@@ -1697,7 +1405,6 @@ export const MINI_SITES: MiniSite[] = [
 					hallLite(b, M(0, 0), { w: 18, d: 9, tile: 'thatch' });
 					house(b, M(-26, 18), 0, 0, 10, 6, 0, 'thatch');
 					house(b, M(26, 18), 0, 0, 10, 6, 0, 'thatch');
-					houses(b, M(0, 60), 4, 3, 33, 'thatch');
 				}
 			}
 		]
@@ -1745,8 +1452,8 @@ const COLOR: Record<Mat, string> = {
 	paving: '#c4bcaa',
 	gravel: '#cfc7b4',
 	path: '#c9b98f',
-	lawn: '#6f9a4c',
-	rampart: '#8da264',
+	lawn: '#6a8f49',
+	rampart: '#7f9160',
 	earth: '#a07d55',
 	wood: '#7b4b2c',
 	soffit: '#3a6e6a',
@@ -1788,7 +1495,7 @@ function flatten(b: Builder): THREE.BufferGeometry | null {
 		const out = new Float32Array(n * 3);
 		for (let i = 0; i < n; i++) {
 			/* a soft light from the north-west, high, as the map's hillshade has it, baked in so a mound reads as round from straight above */
-			const lit = 0.7 + 0.36 * Math.max(0, nrm.getX(i) * SUN[0] + nrm.getY(i) * SUN[1] + nrm.getZ(i) * SUN[2]);
+			const lit = 0.56 + 0.52 * Math.max(0, nrm.getX(i) * SUN[0] + nrm.getY(i) * SUN[1] + nrm.getZ(i) * SUN[2]);
 			out[i * 3] = (col ? col.getX(i) : 1) * c.r * lit;
 			out[i * 3 + 1] = (col ? col.getY(i) : 1) * c.g * lit;
 			out[i * 3 + 2] = (col ? col.getZ(i) : 1) * c.b * lit;

@@ -88,11 +88,13 @@
 
 	/* —————————————— what is built —————————————— */
 
-	type Part = { piece: MiniPiece; mesh: THREE.Mesh; base: Float32Array | null };
+	/** A built piece; a model's soft shadow lies on the ground under it, so it sits in the land and does not float over it. */
+	type Part = { piece: MiniPiece; mesh: THREE.Mesh; base: Float32Array | null; shadow: THREE.Mesh | null; sbase: Float32Array | null };
 	type Live = {
 		id: string;
 		group: THREE.Group;
 		material: THREE.MeshStandardMaterial;
+		shade: THREE.MeshBasicMaterial;
 		parts: Part[];
 		/** Pieces still to build. */
 		todo: MiniPiece[];
@@ -112,20 +114,93 @@
 		let l = live.get(a.site.id);
 		if (l) return l;
 		const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0, transparent: true, opacity: 0, side: THREE.DoubleSide });
+		const shade = new THREE.MeshBasicMaterial({
+			color: '#101a26',
+			vertexColors: true,
+			transparent: true,
+			opacity: 0,
+			/* the drawn relief stands a hair above the sampled ground, so the shade is laid over it, after the land and before the models */
+			depthTest: false,
+			depthWrite: false,
+			toneMapped: false
+		});
 		const group = new THREE.Group();
 		group.visible = false;
 		root.add(group);
-		l = { id: a.site.id, group, material, parts: [], todo: [...a.site.pieces], fade: 0, on: false, seen: performance.now() };
+		l = { id: a.site.id, group, material, shade, parts: [], todo: [...a.site.pieces], fade: 0, on: false, seen: performance.now() };
 		live.set(a.site.id, l);
 		return l;
 	}
 
 	function letGo(l: Live) {
 		root.remove(l.group);
-		for (const p of l.parts) p.mesh.geometry.dispose();
+		for (const p of l.parts) {
+			p.mesh.geometry.dispose();
+			p.shadow?.geometry.dispose();
+		}
 		l.material.dispose();
+		l.shade.dispose();
 		live.delete(l.id);
 		version++;
+	}
+
+	/**
+	 * A soft oval of shade under a model, a little wider than its footprint and fading to nothing at
+	 * the rim, in model metres. Alpha rides in the colour, so one draw lays every shadow of a site.
+	 */
+	function shadowOf(g: THREE.BufferGeometry): THREE.BufferGeometry | null {
+		const bb = g.boundingBox;
+		if (!bb) return null;
+		const cx = (bb.min.x + bb.max.x) / 2;
+		const cz = (bb.min.z + bb.max.z) / 2;
+		const rx = ((bb.max.x - bb.min.x) / 2) * 1.2 + 3;
+		const rz = ((bb.max.z - bb.min.z) / 2) * 1.2 + 3;
+		const rings = [0, 0.5, 0.78, 1];
+		const alpha = [0.7, 0.55, 0.24, 0];
+		const seg = 28;
+		const pos: number[] = [];
+		const col: number[] = [];
+		for (let r = 0; r < rings.length; r++)
+			for (let s = 0; s < seg; s++) {
+				const t = (s / seg) * Math.PI * 2;
+				pos.push(cx + Math.cos(t) * rx * rings[r], 0, cz + Math.sin(t) * rz * rings[r]);
+				col.push(1, 1, 1, alpha[r]);
+			}
+		const idx: number[] = [];
+		for (let r = 0; r < rings.length - 1; r++)
+			for (let s = 0; s < seg; s++) {
+				const a = r * seg + s;
+				const b = r * seg + ((s + 1) % seg);
+				const c = (r + 1) * seg + s;
+				const d = (r + 1) * seg + ((s + 1) % seg);
+				idx.push(a, b, c, b, d, c);
+			}
+		const out = new THREE.BufferGeometry();
+		out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+		out.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+		out.setIndex(idx);
+		return out;
+	}
+
+	/** Lay vertices on the ground: plan x, z turned by `rot` and scaled by `k` round the point, heights `lift` above the relief times `up`. */
+	function conform(mesh: THREE.Mesh, base: Float32Array, wx: number, wz: number, rot: number, k: number, up: number, lift: number) {
+		const pos = mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+		const arr = pos.array as Float32Array;
+		const cr = Math.cos(rot);
+		const sr = Math.sin(rot);
+		for (let v = 0; v < pos.count; v++) {
+			const x = base[v * 3];
+			const y = base[v * 3 + 1];
+			const z = base[v * 3 + 2];
+			const X = wx + (x * cr + z * sr) * k;
+			const Z = wz + (-x * sr + z * cr) * k;
+			arr[v * 3] = X;
+			arr[v * 3 + 1] = ground(X, Z) + y * up + lift;
+			arr[v * 3 + 2] = Z;
+		}
+		pos.needsUpdate = true;
+		mesh.geometry.computeBoundingSphere();
+		mesh.geometry.computeBoundingBox();
 	}
 
 	/** Stand a site's pieces on the ground: buildings at their point, walls and ponds vertex by vertex. */
@@ -135,29 +210,15 @@
 			const [wx, wz] = a.spots[i];
 			const rot = ((180 - (p.piece.face ?? 180)) * Math.PI) / 180;
 			if (!p.base) {
+				const k = a.model * (p.piece.scale ?? 1);
 				p.mesh.position.set(wx, ground(wx, wz), wz);
 				p.mesh.rotation.y = rot;
-				p.mesh.scale.setScalar(a.model * (p.piece.scale ?? 1));
+				p.mesh.scale.setScalar(k);
+				if (p.shadow && p.sbase) conform(p.shadow, p.sbase, wx, wz, rot, k, 0, k * 0.4);
 				continue;
 			}
-			const pos = p.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
-			const arr = pos.array as Float32Array;
-			const cr = Math.cos(rot);
-			const sr = Math.sin(rot);
 			const k = a.model * (p.piece.scale ?? 1);
-			for (let v = 0; v < pos.count; v++) {
-				const x = p.base[v * 3];
-				const y = p.base[v * 3 + 1];
-				const z = p.base[v * 3 + 2];
-				const X = wx + (x * cr + z * sr) * a.plan;
-				const Z = wz + (-x * sr + z * cr) * a.plan;
-				arr[v * 3] = X;
-				arr[v * 3 + 1] = ground(X, Z) + y * k;
-				arr[v * 3 + 2] = Z;
-			}
-			pos.needsUpdate = true;
-			p.mesh.geometry.computeBoundingSphere();
-			p.mesh.geometry.computeBoundingBox();
+			conform(p.mesh, p.base, wx, wz, rot, a.plan, k, 0);
 		}
 	}
 
@@ -186,10 +247,18 @@
 					mesh.renderOrder = 5;
 					mesh.matrixAutoUpdate = true;
 					const base = piece.lay === 'ground' ? (geometry.getAttribute('position').array as Float32Array).slice() : null;
-					const part = { piece, mesh, base };
+					const sg = piece.lay === 'model' ? shadowOf(geometry) : null;
+					const shadow = sg ? new THREE.Mesh(sg, next.shade) : null;
+					if (shadow) {
+						shadow.renderOrder = 4;
+						shadow.raycast = () => {};
+						next.group.add(shadow);
+					}
+					const part = { piece, mesh, base, shadow, sbase: sg ? (sg.getAttribute('position').array as Float32Array).slice() : null };
 					next.parts.push(part);
 					next.group.add(mesh);
 					mesh.visible = mod.inEra(piece.era, year);
+					if (shadow) shadow.visible = mesh.visible;
 					place(next, a, [part]);
 					version++;
 					invalidate();
@@ -217,6 +286,7 @@
 				}
 				const e = 1 - (1 - l.fade) ** 3;
 				l.material.opacity = e;
+				l.shade.opacity = e * 0.7;
 				l.group.visible = l.fade > 0.001;
 				const a = anchors.find((x) => x.site.id === l.id);
 				l.group.position.y = a ? -(1 - e) * a.model * 14 : 0;
@@ -275,7 +345,11 @@
 		void version;
 		const m = mod;
 		if (!m) return;
-		for (const l of live.values()) for (const p of l.parts) p.mesh.visible = m.inEra(p.piece.era, year);
+		for (const l of live.values())
+			for (const p of l.parts) {
+				p.mesh.visible = m.inEra(p.piece.era, year);
+				if (p.shadow) p.shadow.visible = p.mesh.visible;
+			}
 		invalidate();
 	});
 

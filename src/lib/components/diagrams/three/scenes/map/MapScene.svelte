@@ -584,13 +584,13 @@
 	let lastSpots = new Map<string, Slot>();
 	const nameSpots = $derived.by(() => {
 		const out = new Map<string, Slot>();
+		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
 		if (!holy.length && !islands.length) {
 			lastSpots = out;
-			return out;
+			return { slots: out, boxes };
 		}
 		const W = kit.size.width;
 		const H = kit.size.height;
-		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
 		const clear = (b: (typeof boxes)[number]) => !boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
 		/* each god's figure, foot to head, and the name over it */
 		for (const g of earthGods?.spots ?? []) {
@@ -651,7 +651,7 @@
 			set(i.id, p.x, p.y, (ko ? i.ko : i.en).length * em * 0.6 + 8, em * 1.4, false);
 		}
 		lastSpots = out;
-		return out;
+		return { slots: out, boxes };
 	});
 
 	/**
@@ -979,6 +979,11 @@
 			pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
+		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
+		if (labels && gods)
+			nameSpots.boxes.forEach((b, i) =>
+				items.push({ key: `holy#${i}`, at: [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2], w: b.x1 - b.x0, h: b.y1 - b.y0, rank: -2 })
+			);
 		return keepRoom(items);
 	});
 
@@ -1020,7 +1025,7 @@
 	bind:beamTops
 	beamTo={palaceUp}
 	mythLabels={!select && (labels || godsOn)}
-	realmsOnly={godsOn}
+	realmsOnly={godsOn && !labels}
 	{rulers}
 	labels={labels || godsOn}
 	{rivers}
@@ -1062,7 +1067,7 @@
 {/each}
 
 {#each islands as i (i.id)}
-	{@const slot = nameSpots.get(i.id)}
+	{@const slot = nameSpots.slots.get(i.id)}
 	{#if slot}
 		<KitLabel at={i.at} tone="note" size="xs" minor moveDelay={0}>
 			<span class="island" style:translate="{slot.dx}px {slot.dy}px">{ko ? i.ko : i.en}</span>
@@ -1071,7 +1076,7 @@
 {/each}
 
 {#each holy as h (h.id)}
-	{@const slot = nameSpots.get(h.id)}
+	{@const slot = nameSpots.slots.get(h.id)}
 	{@const open = (id?: string) => (id && onwiki ? () => onwiki(id) : undefined)}
 	{#if h.flame && flameH > 0}
 		<HolyFlame at={h.at} height={flameH} />
@@ -1098,7 +1103,7 @@
 {/each}
 
 {#each holyMarks as m (m.key)}
-	{@const slot = nameSpots.get(m.key)}
+	{@const slot = nameSpots.slots.get(m.key)}
 	<KitLabel at={m.at} tone="note" size="xs" moveDelay={0}>
 		<span class="holy-at">
 			<i class={['holy-dot', { peak: m.mountain }]} aria-hidden="true"></i>
