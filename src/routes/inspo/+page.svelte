@@ -299,6 +299,43 @@
 		pquery = CHARACTERS[id]?.name ?? '';
 	}
 
+	let pair = $state<Parallel | null>(null);
+	let pairEl = $state<HTMLDialogElement>();
+	let pairClosing = $state(false);
+	const pairIndex = $derived(pair ? pshown.findIndex((p) => p.id === pair!.id) : -1);
+
+	function openPair(p: Parallel) {
+		pairClosing = false;
+		pair = p;
+		if (!pairEl?.open) pairEl?.showModal();
+	}
+
+	function closePair() {
+		if (!pairEl?.open || pairClosing) return;
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduce) {
+			pairEl.close();
+			return;
+		}
+		pairClosing = true;
+		window.setTimeout(() => {
+			pairEl?.close();
+			pairClosing = false;
+		}, 340);
+	}
+
+	function stepPair(d: number) {
+		if (pairIndex < 0 || pshown.length === 0) return;
+		const next = pshown[(pairIndex + d + pshown.length) % pshown.length];
+		if (next) pair = next;
+	}
+
+	function onPairKey(e: KeyboardEvent) {
+		if (!pairEl?.open) return;
+		if (e.key === 'ArrowRight') stepPair(1);
+		if (e.key === 'ArrowLeft') stepPair(-1);
+	}
+
 	/* ------------------------------------------------ inspiration modal */
 
 	let ins = $state<Inspiration | null>(null);
@@ -500,14 +537,15 @@
 		{#snippet row(p: Parallel)}
 			{@const theirs = theirImg(p)}
 			{@const mine = ourImg(p)}
-			{@const art = p.art ? artById.get(p.art) : undefined}
 			<li class="prow">
 				<div class="ours">
-					{#if mine}
-						<img class="thumb" src={mine} alt="" loading="lazy" referrerpolicy="no-referrer" />
-					{:else}
-						<span class="thumb blank material-symbols-outlined" aria-hidden="true" title="Picture to come">add_photo_alternate</span>
-					{/if}
+					<button type="button" class="thumb-hit" onclick={() => openPair(p)} aria-label="Open {p.ours}">
+						{#if mine}
+							<img class="thumb" src={mine} alt="" loading="lazy" referrerpolicy="no-referrer" />
+						{:else}
+							<span class="thumb blank material-symbols-outlined" aria-hidden="true" title="Picture to come">add_photo_alternate</span>
+						{/if}
+					</button>
 					<div>
 						<p class="tags">
 							{#each p.kinds as k (k)}
@@ -526,7 +564,7 @@
 						{/if}
 					</div>
 				</div>
-				<button type="button" class="theirs" disabled={!art} onclick={() => art && show(art)}>
+				<button type="button" class="theirs" onclick={() => openPair(p)}>
 					<span class="arrow" aria-hidden="true">≈</span>
 					{#if theirs}
 						<img class="thumb" src={theirs} alt="" loading="lazy" referrerpolicy="no-referrer" />
@@ -815,6 +853,70 @@
 					<span class="pos">{position} / {shown.length}</span>
 					<button type="button" class="icon" onclick={() => step(1)} aria-label="Next"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
 				</div>
+			</div>
+		</div>
+	{/if}
+</dialog>
+
+<dialog
+	class="pair"
+	class:closing={pairClosing}
+	bind:this={pairEl}
+	onclose={() => {
+		pair = null;
+		pairClosing = false;
+	}}
+	onclick={(e) => {
+		if (e.target === pairEl) closePair();
+	}}
+	onkeydown={onPairKey}
+>
+	{#if pair}
+		{@const mine = ourImg(pair)}
+		{@const theirs = theirImg(pair)}
+		<div class="pair-view">
+			<header class="pair-top">
+				<div>
+					<p class="kicker">
+						{#each pair.kinds as k (k)}
+							<span class="kind"><span class="material-symbols-outlined" aria-hidden="true">{kindIcon(k)}</span>{k}</span>
+						{/each}
+						<span class="chip {pair.status}">{STATUS[pair.status]}</span>
+					</p>
+					<h2>{pair.ours}</h2>
+					<p class="note">{pair.brings}</p>
+				</div>
+				<button type="button" class="icon close" onclick={closePair} aria-label="Close">
+					<span class="material-symbols-outlined" aria-hidden="true">close</span>
+				</button>
+			</header>
+			<div class="pair-stage">
+				{#key pair.id}
+					<figure>
+						{#if mine}
+							<img src={mine} alt="" />
+						{:else}
+							<span class="missing">Still to come</span>
+						{/if}
+						<figcaption>Ours</figcaption>
+					</figure>
+					<figure>
+						{#if theirs}
+							<img src={theirs} alt="" />
+						{:else}
+							<span class="missing">No source picture</span>
+						{/if}
+						<figcaption>
+							{pair.theirs}
+							<span>{srcOf(pair)?.short} · {pair.source}</span>
+						</figcaption>
+					</figure>
+				{/key}
+			</div>
+			<div class="nav">
+				<button type="button" class="icon" onclick={() => stepPair(-1)} aria-label="Previous parallel"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+				<span class="pos">{pairIndex + 1} / {pshown.length}</span>
+				<button type="button" class="icon" onclick={() => stepPair(1)} aria-label="Next parallel"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
 			</div>
 		</div>
 	{/if}
@@ -2162,10 +2264,172 @@
 		}
 	}
 
+	.thumb-hit {
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		border-radius: 10px;
+		line-height: 0;
+
+		&:focus-visible {
+			outline: 2px solid var(--fg-strong);
+			outline-offset: 2px;
+		}
+
+		.thumb {
+			display: block;
+		}
+	}
+
+	/* ------------------------------------------------ pair modal */
+
+	.pair {
+		width: min(78rem, calc(100vw - 1.5rem));
+		max-width: none;
+		max-height: calc(100dvh - 1.5rem);
+		padding: 0;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-panel, 14px);
+		overflow: hidden;
+		background: var(--bg-raised, var(--bg));
+		color: var(--fg);
+		box-shadow: var(--shadow-float);
+
+		&[open] {
+			animation: rise 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		&[open]::backdrop {
+			animation: fade 0.4s ease;
+		}
+
+		&.closing {
+			animation: rise 0.34s cubic-bezier(0.4, 0, 1, 1) reverse forwards;
+		}
+
+		&.closing::backdrop {
+			animation: fade 0.34s ease reverse forwards;
+		}
+
+		&::backdrop {
+			background: rgb(0 0 0 / 0.78);
+			backdrop-filter: blur(8px);
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(22px) scale(0.965);
+		}
+	}
+
+	.pair-view {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+		height: min(48rem, calc(100dvh - 1.5rem));
+		padding: 1rem 1rem 0.85rem;
+	}
+
+	.pair-top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+
+		h2 {
+			margin: 0.2rem 0 0.15rem;
+			font-family: var(--serif);
+			font-size: 1.45rem;
+			font-weight: 500;
+		}
+
+		.note {
+			margin: 0;
+			color: var(--fg-dim);
+		}
+
+		.kicker {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.35rem;
+			margin: 0;
+		}
+	}
+
+	.pair-stage {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.7rem;
+
+		@media (max-width: 48rem) {
+			grid-template-columns: 1fr;
+			overflow-y: auto;
+		}
+
+		figure {
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+			margin: 0;
+			background: #0b0b0c;
+			border-radius: 12px;
+			overflow: hidden;
+		}
+
+		img {
+			flex: 1;
+			min-height: 0;
+			width: 100%;
+			object-fit: contain;
+			background: #0b0b0c;
+			animation: settle 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		figcaption {
+			display: flex;
+			flex-direction: column;
+			gap: 0.1rem;
+			padding: 0.55rem 0.75rem 0.65rem;
+			font-family: var(--ui);
+			font-size: 0.78rem;
+			color: var(--fg-dim);
+
+			span {
+				color: var(--fg-faint);
+			}
+		}
+
+		.missing {
+			flex: 1;
+			display: grid;
+			place-items: center;
+			color: var(--fg-faint);
+			font-family: var(--ui);
+		}
+	}
+
+	@keyframes settle {
+		from {
+			opacity: 0.35;
+			transform: translateY(12px);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.viewer[open],
 		.viewer[open]::backdrop,
 		.stage img,
+		.pair[open],
+		.pair[open]::backdrop,
+		.pair.closing,
+		.pair.closing::backdrop,
+		.pair-stage img,
 		.chip-row.sub,
 		.more-rows {
 			animation: none;
