@@ -812,32 +812,34 @@
 			{/if}
 			{#if entry.godTier}
 				{@const tier = godTierLabel(entry.godTier)}
+				{@const g = godCard ? GRADE_TITLES[godCard.grade] : null}
 				<div>
 					<dt>Class</dt>
 					<dd>
-						<span class="pill tier-pill" data-tier={entry.godTier} title={tier.hint}
-							>{tier.en}<span class="realm-ko"> · {tier.short}</span></span
-						>
+						<span class="pill-row">
+							<span class="pill tier-pill" data-tier={entry.godTier} title={tier.hint}
+								>{tier.en}<span class="realm-ko"> · {tier.short}</span></span
+							>
+							{#if g}
+								<span class="pill" title={`${g.labelKo} ${g.ko} · ${g.en}`}
+									>{koMode ? g.labelKo : g.label}<span class="realm-ko"> · {koMode ? g.ko : g.labelKo}</span></span
+								>
+							{/if}
+						</span>
 					</dd>
 				</div>
 			{/if}
 			{#if godCard}
-				{@const g = GRADE_TITLES[godCard.grade]}
 				{@const d = GOD_DEPARTMENTS[godCard.dept]}
 				<div>
-					<dt>{koMode ? '직급' : 'Grade'}</dt>
+					<dt>Realm</dt>
 					<dd>
-						<span class="pill">{g.labelKo}<span class="realm-ko"> · {koMode ? g.ko : g.en}</span></span>
+						<span class="pill realm-pill" title={d.gloss}
+							>{d.hanja} {koMode ? d.ko : d.en}<span class="realm-ko"> · {koMode ? d.en : d.ko}</span></span
+						>
 					</dd>
 				</div>
-				<div>
-					<dt>{koMode ? '부서' : 'Department'}</dt>
-					<dd>
-						<span class="pill">{d.hanja} {koMode ? d.ko : d.en}<span class="realm-ko"> · {koMode ? d.en : d.ko}</span></span>
-					</dd>
-				</div>
-			{/if}
-			{#if entry.realm}
+			{:else if entry.realm}
 				<div>
 					<dt>{civilization ? ui('Lands') : 'Realm'}</dt>
 					<dd>

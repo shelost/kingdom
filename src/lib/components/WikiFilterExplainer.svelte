@@ -7,7 +7,7 @@
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import PantheonChart from '$lib/components/diagrams/PantheonChart.svelte';
-	import { PANTHEON_SIDE_COLORS } from '$lib/wiki';
+	import { DEPARTMENT_ORDER, GOD_DEPARTMENTS } from '$lib/godRanks';
 	import { WIKI_EXPLAINERS } from '$lib/wikiExplainers';
 	import type { WikiKind } from '$lib/wiki';
 
@@ -87,9 +87,10 @@
 
 				{#if entry.chart === 'pantheon'}
 					<div class="swatches" aria-hidden="true">
-						<span class="swatch" style:--c={PANTHEON_SIDE_COLORS.life}>이승 · Life</span>
-						<span class="swatch" style:--c={PANTHEON_SIDE_COLORS.death}>저승 · Death</span>
-						<span class="swatch" style:--c={PANTHEON_SIDE_COLORS.flower}>서천 · WH</span>
+						{#each DEPARTMENT_ORDER as d (d)}
+							{@const dept = GOD_DEPARTMENTS[d]}
+							<span class="swatch" style:--c={d === 'hanul' ? '#d8d2c4' : dept.color}>{dept.hanja} {dept.ko} · {dept.en}</span>
+						{/each}
 					</div>
 
 					<div class="chart-wrap">
@@ -253,11 +254,12 @@
 		border: 0;
 		background: none;
 		overflow: hidden;
-		aspect-ratio: 5 / 4;
+		flex-shrink: 0;
 		:global(.kit-stage),
 		:global(svg.dg) {
 			width: 100%;
-			height: 100%;
+			height: auto;
+			aspect-ratio: auto;
 			display: block;
 		}
 	}

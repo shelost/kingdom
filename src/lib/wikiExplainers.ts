@@ -23,7 +23,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 	god: {
 		eyebrow: '삼계',
 		title: 'The Pantheon',
-		lede: 'Hannim sits above. Below him three courts: living world (red), land of the dead (blue), western flower field (green). Heaven–Earth King once held living and dead together — his border wears all three.',
+		lede: 'Hannim sits above, on no roster. Below him four departments: his own office Hanul (white), the flower garden Seochun (green), the living Isung (red), and the dead Jeosung (blue). The Heaven–Earth King once held all of them, and is retired.',
 		chart: 'pantheon',
 		shelves: [
 			{

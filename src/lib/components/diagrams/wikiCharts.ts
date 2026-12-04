@@ -211,8 +211,8 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			step: 'courts',
 			title: 'The Three Realms · 삼계',
 			caption:
-				'Hannim the Creator above; below — Living (Little Star), Dead (Big Star), Western Flower Field (Hallakgungi). Heaven is not a fourth peer realm.',
-			ko: '창조주 한님이 위에 있고, 아래에 이승(소별왕)·저승(대별왕)·서천꽃밭(할락궁이)이 있다. 하늘나라는 네 번째 계가 아니다.'
+				'Hannim above, with no card of his own. Under him his office, Hanul, and the Three Realms: Seochun (Hallakgungi), Isung (Little Star), Jeosung (Big Star). Each god carries a grade from 1급 down to 9급.',
+			ko: '한님은 맨 위에 있고 신분증이 없다. 그 아래 그의 관청 하늘과 삼계, 서천(할락궁이)·이승(소별왕)·저승(대별왕). 모든 신은 1급에서 9급까지 직급을 가진다.'
 		}
 	],
 	tamlagods: [
