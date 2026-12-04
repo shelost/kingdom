@@ -274,9 +274,7 @@
 		const flyAt = lift + hanul.radius * 0.5;
 
 		/* 이승's sky, and its mirror over 저승 */
-		put('haemosu', [sky.sun[0], sky.sun[1] + sky.radius * 0.9, sky.sun[2]]);
 		const ibiga: [number, number] = [living.x + living.r * 0.08, living.y + living.r * 0.12];
-		put('ibiga', air(...ibiga, flyAt), { fly: true });
 		put('haewonmek', air(...mirror(...ibiga), flyAt), { fly: true });
 		const sunXY: [number, number] = [living.x + living.r * 0.56, living.y - living.r * 0.4];
 		put('kangrim', air(...mirror(...sunXY), sky.sun[1]), { fly: true });
@@ -288,7 +286,6 @@
 		put('mujangsung', ground(intoHeavens, cy, height * 0.32, height * 0.15));
 		put('hyuniong', ground(intoDead, cy, -height * 0.3, -height * 0.22));
 		put('taripa', ground(intoDead, cy, -height * 0.3, height * 0.32));
-		put('yumla', ground(intoDead, cy, -height * 1.05, height * 0.05));
 		/* the flower field, down the lens toward its south tip, clear of Hanul's cloud over its middle */
 		const { south } = lensTips(living, dead);
 		put('hallakgungi', ground(lx + (south[0] - lx) * 0.45, cy + (south[1] - cy) * 0.45), { scale: RULER });
@@ -313,6 +310,22 @@
 
 		/* the star palaces: on the terrace, before the hall's door */
 		for (const p of sky.palaces) put(p.key, [p.at[0], p.at[1], p.at[2] + p.size * 0.3], { scale: RULER * 0.85 });
+
+		/*
+		 * Each star's three attendants float about his palace in the air: the highest first, then the one
+		 * in a vehicle (Haemosu's sun-chariot, Bari's Soul Dragon Boat), then the lowest, nearest the people.
+		 * Over 이승: Ibiga, Haemosu, Samsin. Over 저승: Yumla, Bari, Gusamsin. They all bob.
+		 */
+		const attend = (palace: string, [high, mid, low]: string[]) => {
+			const p = sky.palaces.find((q) => q.key === palace);
+			if (!p) return;
+			const [px, py, pz] = [p.at[0], p.at[1], p.at[2] + p.size * 0.3];
+			put(high, [px - height * 2.2, py + height * 2.7, pz - height * 0.4], { fly: true, scale: RULER * 0.8 });
+			put(mid, [px + height * 2.2, py + height * 1.8, pz + height * 0.2], { fly: true });
+			put(low, [px - height * 0.2, py + height * 0.9, pz + height * 1.9], { fly: true });
+		};
+		attend('sobyul', ['ibiga', 'haemosu', 'samsin']);
+		attend('daebyul', ['yumla', 'bari', 'gusamsin']);
 
 		/* everyone else in rows */
 		const rows = (ids: readonly string[], cx: number, cy: number, span: number, gap: number, perRow = 5) => {

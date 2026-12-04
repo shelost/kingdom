@@ -95,7 +95,7 @@ const POSTS: Record<string, Post> = {
 	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Wind', ko: '신하 · 바람' } },
 	usa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Rain', ko: '신하 · 비' } },
 	unsa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Clouds', ko: '신하 · 구름' } },
-	pungudosa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Wind and Rain', ko: '신하 · 바람과 비' } },
+	pungudosa: { dept: 'hanul', grade: 8, role: { en: 'Storm Spirit · Wind and Rain', ko: '정령 · 바람과 비' } },
 
 	mujangsung: { dept: 'seochun', grade: 4, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
 

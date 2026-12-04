@@ -482,6 +482,89 @@ const heat: Effect = (f) => [
 	...rising(f, cloudTex(), '#f4ece6', 5, { r: 0.22, size: 0.3, rise: 1.0, speed: 0.15, opacity: 0.3, additive: false })
 ];
 
+/**
+ * Bari's Soul Dragon Boat, the Banya Yongseon (반야용선): the ferry of wisdom that carries the dead
+ * over the sea of suffering. A dark hull with a gold gunwale and a dragon's prow, a lantern at the
+ * bow, and under it water that ripples outward flat on whatever is there: the ground, the air, the
+ * ocean. Where the boat goes, land and sky alike turn to liquid, so she can travel anywhere.
+ */
+const boat: Effect = (f) => {
+	const basic = (color: string, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, toneMapped: false });
+	const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
+		const m = new THREE.Mesh(geo, mat);
+		m.raycast = () => {};
+		return m;
+	};
+	const hull = new THREE.Group();
+	hull.name = 'banya-yongseon';
+	// the hull: the lower half of a long sphere, with a gold gunwale round its lip
+	const body = mesh(new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), basic('#2c2a3a'));
+	body.scale.set(f.h * 0.62, f.h * 0.2, f.h * 0.24);
+	const lip = mesh(new THREE.TorusGeometry(1, 0.035, 6, 32), basic('#e2b84a'));
+	lip.rotation.x = Math.PI / 2;
+	lip.scale.set(f.h * 0.62, f.h * 0.24, f.h * 0.24);
+	// the prow and the stern rise to a point; the dragon's head is the prow's
+	const prow = mesh(new THREE.ConeGeometry(f.h * 0.07, f.h * 0.3, 8), basic('#e2b84a'));
+	prow.position.set(f.h * 0.66, f.h * 0.1, 0);
+	prow.rotation.z = -Math.PI / 2.8;
+	const stern = mesh(new THREE.ConeGeometry(f.h * 0.05, f.h * 0.22, 8), basic('#c89a3a'));
+	stern.position.set(-f.h * 0.64, f.h * 0.07, 0);
+	stern.rotation.z = Math.PI / 2.8;
+	// sails of the colour of the water of life
+	const sail = mesh(new THREE.PlaneGeometry(f.h * 0.5, f.h * 0.62), new THREE.MeshBasicMaterial({ color: '#cfeaff', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+	sail.position.set(-f.h * 0.28, f.h * 0.62, -f.h * 0.02);
+	hull.add(body, lip, prow, stern, sail);
+	hull.position.set(f.x, -f.h * 0.04, f.z);
+	hull.rotation.y = 0.35;
+	const rocking = moving(hull, (t, o) => {
+		o.rotation.z = Math.sin(t * 0.9) * 0.05;
+		o.rotation.x = Math.sin(t * 0.7 + 1) * 0.03;
+	});
+
+	// water spreading out flat from under the boat, in three rings out of step
+	const ripples = [0, 1, 2].map((i) => {
+		const m = new THREE.Mesh(
+			new THREE.PlaneGeometry(1, 1),
+			new THREE.MeshBasicMaterial({ map: ringTex(), color: '#7fd8ff', transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })
+		);
+		m.rotation.x = -Math.PI / 2;
+		m.renderOrder = 7;
+		m.raycast = () => {};
+		return moving(m, (t, o) => {
+			const u = (t * 0.28 + i / 3) % 1;
+			o.position.set(f.x, -f.h * 0.05, f.z);
+			const k = f.h * (0.8 + u * 1.7);
+			o.scale.set(k, k, 1);
+			(o.material as THREE.MeshBasicMaterial).opacity = 0.6 * Math.sin(u * Math.PI);
+		});
+	});
+	// a sheet of liquid light under it, so the ground or sky looks wet
+	const pool = new THREE.Mesh(
+		new THREE.PlaneGeometry(1, 1),
+		new THREE.MeshBasicMaterial({ map: glowTex(), color: '#4fb7ea', transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })
+	);
+	pool.rotation.x = -Math.PI / 2;
+	pool.renderOrder = 6;
+	pool.raycast = () => {};
+	moving(pool, (t, o) => {
+		o.position.set(f.x, -f.h * 0.06, f.z);
+		const k = f.h * (1.9 + Math.sin(t * 1.3) * 0.08);
+		o.scale.set(k, k, 1);
+	});
+	const lantern = moving(sprite(glowTex(), '#ffd98a', 0.9), (t, s) => {
+		s.position.set(f.x + f.h * 0.5, f.h * 0.3, f.z);
+		const k = f.h * (0.16 + 0.02 * Math.sin(t * 3));
+		s.scale.set(k, k, 1);
+	});
+	return [
+		pool,
+		...ripples,
+		rocking,
+		lantern,
+		...orbit(f, glowTex(), '#9fe3ff', 12, { y: 0.06, r: 0.5, size: 0.07, speed: 0.9, opacity: 0.8, wobble: 0.04 })
+	];
+};
+
 /** Hannim: only a little light about him, slow, white going gold. Nothing that moves fast. */
 const light: Effect = (f) => [
 	aura(f, '#fff6dc', 0.55, 1.5, 0.55),
@@ -509,7 +592,8 @@ const EFFECTS: Record<string, Effect> = {
 	daebyul: stars('#c9dcff'),
 	dragonking: water('#7fd4e8', 0.42),
 	habek: water('#6fc4c0', 0.3),
-	yumla: smoke
+	yumla: smoke,
+	bari: boat
 };
 
 /** Whether this figure has effects of its own. */

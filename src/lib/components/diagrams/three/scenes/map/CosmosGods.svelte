@@ -178,8 +178,10 @@
 		};
 	});
 
+	/** A phase of its own for each god, so the floating ones do not bob together. */
+	const phase = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0);
 	const bob = (p: { at: Vec3; fly: boolean; id: string }): Vec3 =>
-		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + p.id.length) * height * 0.06, p.at[2]] : p.at;
+		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + phase(p.id)) * height * 0.09, p.at[2]] : p.at;
 </script>
 
 {#each placed as p (p.id)}

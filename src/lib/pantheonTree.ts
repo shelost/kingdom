@@ -129,7 +129,7 @@ export function pantheonNodes(focus: PantheonFocus | null, step = 'courts'): Pan
 		god('heavenearthking', HANUL.id),
 		god('hwanung', HANUL.id),
 		god('dangun', 'hwanung'),
-		{ id: 'fourfuries', parent: HANUL.id, ko: '신장 · 신하', en: 'Warriors and Minister', grade: '4급', tone: 'hanul' },
+		{ id: 'fourfuries', parent: HANUL.id, ko: '신장 · 신하', en: 'Warriors and Ministers', grade: '4급', tone: 'hanul' },
 		god('mundoryeong', HANUL.id),
 		// Garden
 		god('saradoryeong', 'sara'),
