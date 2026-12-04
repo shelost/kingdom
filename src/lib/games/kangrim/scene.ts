@@ -266,6 +266,30 @@ function paintSpec(o: SheetSpec): Painter {
 			g.globalAlpha = 1;
 			return;
 		}
+		if (o.kind === 'clouds') {
+			// a sea of cloud far below, the peaks standing out of it
+			const top = h * 0.58;
+			const grad = g.createLinearGradient(0, top, 0, h);
+			grad.addColorStop(0, 'rgba(255,255,255,0)');
+			grad.addColorStop(0.18, o.tops[0]);
+			grad.addColorStop(1, o.feet[1]);
+			g.fillStyle = grad;
+			g.fillRect(0, top, w, h - top);
+			for (let k = 0; k < 3; k++) {
+				for (let i = 0; i < 220; i++) {
+					const x = r() * w;
+					const y = top + 6 + r() * (h - top) * (0.15 + k * 0.28);
+					const rx = 40 + r() * 120;
+					g.globalAlpha = 0.5 + r() * 0.4;
+					g.fillStyle = o.tops[k];
+					g.beginPath();
+					g.ellipse(x, y, rx, rx * (0.16 + r() * 0.1), 0, 0, 7);
+					g.fill();
+				}
+			}
+			g.globalAlpha = 1;
+			return;
+		}
 		if (o.kind === 'sea') {
 			const horizon = h * 0.7;
 			ridge(g, w, horizon + 2, (x) => horizon - Math.max(0, wave(x, 0, 3, 9)) * h * 0.08, o.tops[0], o.tops[n - 1]);

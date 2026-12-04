@@ -89,6 +89,8 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 
 	let hud: HudState = {};
 	let hudDirty = true;
+	/** The tab is put away: nothing moves until it is back. */
+	let away = false;
 	let toastUntil = 0;
 	let bannerUntil = 0;
 
@@ -188,7 +190,7 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 	const step = (dt: number) => {
 		if (!handle) return;
 		input.begin();
-		if (state === 'playing' || state === 'over') {
+		if ((state === 'playing' || state === 'over') && !away) {
 			clock += dt;
 			handle.update(dt, clock);
 		}
@@ -290,10 +292,15 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 		clearScene();
 	};
 
-	// a game stops when its tab is put away; a tool does not, nor does a check that asks not to (`?nopause=1`)
+	// a game stops when its tab is put away and goes on when it comes back, with no card in between; a tool does not,
+	// nor does a check that asks not to (`?nopause=1`)
 	const onHide = () => {
 		if (meta.hidden || hooks.params.nopause === '1') return;
-		if (document.hidden && state === 'playing') runner.pause(true);
+		if (document.hidden) away = true;
+		else if (away) {
+			away = false;
+			last = performance.now();
+		}
 	};
 	document.addEventListener('visibilitychange', onHide);
 

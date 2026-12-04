@@ -51,7 +51,7 @@ const samhan: LevelFile = {
 	],
 	ending: {
 		title: L('Out by the west gate', '서문을 나서다'),
-		text: L('The Three Hans are behind him. Sixteen lands lie between him and the judge of the dead.', '삼한을 뒤로하고 떠난다. 저승의 판관까지 열여섯 땅이 남았다.')
+		text: L('The Three Hans are behind him. The judge of the dead is far to the west.', '삼한을 뒤로하고 떠난다. 저승의 판관은 아득한 서쪽에 있다.')
 	},
 	sections: [
 		{

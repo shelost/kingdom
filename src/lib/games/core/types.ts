@@ -95,7 +95,7 @@ export type HudLine = { label: Text; value: string | Text };
 
 export type HudAction = { id: string; label: Text; arg?: unknown; on?: boolean; off?: boolean; key?: string };
 
-export type HudOption = { id: string; label: Text; note?: Text; tint?: string; off?: boolean; /** A Material Symbols name drawn before the label. */ icon?: string };
+export type HudOption = { id: string; label: Text; note?: Text; tint?: string; off?: boolean; /** A Material Symbols name drawn before the label. */ icon?: string; /** A heading laid across the menu before this choice, where a new group begins. */ group?: Text; /** How the choice is drawn: `special` is a set piece, `passage` a brief crossing. */ kind?: 'special' | 'passage' };
 
 /** A chooser laid over the scene: who to play, which side, how hard. */
 export type HudMenu = {

@@ -26,6 +26,20 @@ export type Dropper = { x: number; y: number; clock: number; warned: boolean };
 /** A guardian's hunger, and the stretch of road (`x0` to `x1`) from which a gift reaches it: beside it, and on to whatever it keeps shut. */
 export type Keeper = { state: 'hungry' | 'eating' | 'fed'; t: number; x0: number; x1: number };
 export type Raft = { platform: number; spot: RaftSpot; dir: 1 | -1; pause: number };
+/** The one he fights: a stomp that sends a wave along the ground, rocks from above, then a moment on his knees when the cord can reach him. */
+export type Boss = {
+	x: number;
+	y: number;
+	hp: number;
+	max: number;
+	state: 'wait' | 'wind' | 'quake' | 'rocks' | 'dazed' | 'hit' | 'down';
+	t: number;
+	/** Rounds he has been through: he gets harder as it grows. */
+	round: number;
+	/** Shock waves along the ground; one with `wait` above zero has not started yet. */
+	waves: { x: number; dir: 1 | -1; wait: number }[];
+	rocks: { x: number; clock: number; warned: boolean }[];
+};
 export type Lift = { platform: number; keeper: number; y0: number; y1: number; state: 'away' | 'rest' | 'up' | 'top' | 'down'; t: number };
 
 export type EventKind =
@@ -48,6 +62,9 @@ export type EventKind =
 	| 'lift'
 	| 'warn'
 	| 'crack'
+	| 'wind'
+	| 'quake'
+	| 'smite'
 	| 'win'
 	| 'lose';
 
@@ -76,7 +93,7 @@ export type Sim = {
 	checkpoint: number;
 	invuln: number;
 	/** The cord in the air on a lash: seconds since it was thrown, and which way. */
-	lash: { t: number; dir: 1 | -1 } | null;
+	lash: { t: number; dir: 1 | -1; struck?: boolean } | null;
 	cordWait: number;
 	/** The hook the cord holds, or -1. */
 	hook: number;
@@ -86,6 +103,7 @@ export type Sim = {
 	keepers: Keeper[];
 	rafts: Raft[];
 	lifts: Lift[];
+	boss: Boss | null;
 	/** A hungry guardian within reach of a gift, or -1; a hook the cord would catch now, or -1. */
 	nearKeeper: number;
 	nearHook: number;
@@ -116,6 +134,14 @@ const GHOST_R = 0.42;
 const GHOST_DRIFT = 1.3;
 const GHOST_CHASE = 1.8;
 const FALLEN = 0.9;
+const BOSS_WAIT = 1.1;
+const BOSS_WIND = 0.95;
+const BOSS_ROCKS = 2.3;
+const BOSS_DAZE = 3.4;
+const BOSS_HIT = 0.9;
+const BOSS_R = 1.25;
+const WAVE_SPEED = 8.5;
+const WAVE_H = 0.95;
 
 /* ------------------------------------------------------------------ making one */
 
@@ -179,6 +205,7 @@ export function makeSim(level: Level): Sim {
 		}),
 		rafts,
 		lifts,
+		boss: level.boss && level.file.boss ? { x: level.boss.x, y: level.boss.y, hp: level.file.boss.hp, max: level.file.boss.hp, state: 'wait', t: 0, round: 0, waves: [], rocks: [] } : null,
 		nearKeeper: -1,
 		nearHook: -1,
 		events: [],
@@ -203,6 +230,7 @@ export function cloneSim(s: Sim): Sim {
 		keepers: s.keepers.map((k) => ({ ...k })),
 		rafts: s.rafts.map((r) => ({ ...r })),
 		lifts: s.lifts.map((l) => ({ ...l })),
+		boss: s.boss ? { ...s.boss, waves: s.boss.waves.map((w) => ({ ...w })), rocks: s.boss.rocks.map((r) => ({ ...r })) } : null,
 		events: [],
 		pend: { ...s.pend }
 	};
@@ -489,6 +517,23 @@ export function stepSim(s: Sim, input: Input): void {
 				say(s, 'bind', g.x, g.y);
 			}
 		}
+		const bs = s.boss;
+		if (bs && bs.state === 'dazed' && !s.lash.struck && s.lash.t >= LASH_FROM) {
+			const ahead = (bs.x - b.x) * s.lash.dir;
+			if (ahead > -0.5 && ahead < LASH_REACH + BOSS_R && b.y < bs.y + 2.6) {
+				s.lash.struck = true;
+				bs.hp--;
+				bs.t = 0;
+				bs.waves.length = 0;
+				say(s, 'smite', bs.x, bs.y + 1.8, bs.hp);
+				if (bs.hp <= 0) {
+					bs.state = 'down';
+					s.phase = 'won';
+					s.phaseT = 0;
+					say(s, 'win', bs.x, bs.y);
+				} else bs.state = 'hit';
+			}
+		}
 		if (s.lash.t > LASH_LEN) s.lash = null;
 	}
 
@@ -519,7 +564,7 @@ export function stepSim(s: Sim, input: Input): void {
 	const cy = Math.floor(b.y + 0.35);
 	if (isWet(level, cx, cy) && !waterline(level, cx, cy, b.y)) fall(s, 'splash');
 	else if (b.y < -2.5) fall(s, 'pit');
-	if (s.phase === 'play' && (b.x - level.gate.x) * level.file.heading >= 0 && Math.abs(b.y - level.gate.y) < 2.5) {
+	if (s.phase === 'play' && level.file.mode !== 'fight' && (b.x - level.gate.x) * level.file.heading >= 0 && Math.abs(b.y - level.gate.y) < 2.5) {
 		s.phase = 'won';
 		s.phaseT = 0;
 		say(s, 'win', b.x, b.y);
@@ -579,6 +624,8 @@ function stepWorld(s: Sim, dt: number): void {
 		if (live && Math.abs(g.x - b.x) < b.hw + GHOST_R * 0.8 && g.y > b.y - GHOST_R * 0.8 && g.y < b.y + b.h + GHOST_R * 0.8) hurt(s, g.x);
 	}
 
+	if (s.boss) stepBoss(s, dt);
+
 	for (const d of s.droppers) {
 		// stones fall only where someone is near to mind them
 		if (Math.abs(d.x - b.x) > 30) continue;
@@ -604,6 +651,88 @@ function stepWorld(s: Sim, dt: number): void {
 			s.stones.splice(i, 1);
 		}
 	}
+}
+
+/** The duel: wait, wind up, stomp (a wave along the ground), now and then rocks from above, then kneel where the cord reaches. */
+function stepBoss(s: Sim, dt: number): void {
+	const bs = s.boss!;
+	const b = s.body;
+	const live = s.phase === 'play';
+	bs.t += dt;
+	switch (bs.state) {
+		case 'wait':
+			if (live && bs.t >= BOSS_WAIT) {
+				bs.state = 'wind';
+				bs.t = 0;
+				say(s, 'wind', bs.x, bs.y + 2);
+			}
+			break;
+		case 'wind':
+			if (bs.t >= BOSS_WIND) {
+				const dir: 1 | -1 = b.x >= bs.x ? 1 : -1;
+				bs.waves.push({ x: bs.x + dir * 1.3, dir, wait: 0 });
+				// harder as it goes: a second wave close behind the first, then a third
+				if (bs.round >= 1) bs.waves.push({ x: bs.x + dir * 1.3, dir, wait: 0.8 });
+				if (bs.round >= 3) bs.waves.push({ x: bs.x + dir * 1.3, dir, wait: 1.6 });
+				bs.state = 'quake';
+				bs.t = 0;
+				say(s, 'quake', bs.x, bs.y);
+			}
+			break;
+		case 'quake':
+			if (bs.waves.length === 0 && bs.t >= 0.5) {
+				bs.round++;
+				bs.t = 0;
+				if (bs.round % 2 === 0) {
+					// rocks come down where he stands, and either side
+					for (const [i, off] of [0, -2.4, 2.6].entries()) bs.rocks.push({ x: Math.max(3, Math.min(s.level.w - 3, b.x + off)), clock: 1.0 + i * 0.45, warned: false });
+					bs.state = 'rocks';
+				} else bs.state = 'dazed';
+			}
+			break;
+		case 'rocks':
+			if (bs.t >= BOSS_ROCKS) {
+				bs.state = 'dazed';
+				bs.t = 0;
+			}
+			break;
+		case 'dazed':
+			if (bs.t >= BOSS_DAZE) {
+				bs.state = 'wait';
+				bs.t = 0;
+			}
+			break;
+		case 'hit':
+			if (bs.t >= BOSS_HIT) {
+				bs.state = 'wait';
+				bs.t = 0;
+			}
+			break;
+	}
+	for (let i = bs.waves.length - 1; i >= 0; i--) {
+		const w = bs.waves[i];
+		if (w.wait > 0) {
+			w.wait -= dt;
+			continue;
+		}
+		w.x += w.dir * WAVE_SPEED * dt;
+		if (live && s.invuln <= 0 && Math.abs(w.x - b.x) < 0.55 && b.y < bs.y + WAVE_H) hurt(s, w.x - w.dir);
+		if (w.x < 1.5 || w.x > s.level.w - 1.5) bs.waves.splice(i, 1);
+	}
+	for (let i = bs.rocks.length - 1; i >= 0; i--) {
+		const r = bs.rocks[i];
+		r.clock -= dt;
+		if (!r.warned && r.clock <= STONE_WARN) {
+			r.warned = true;
+			say(s, 'warn', r.x, bs.y + 9);
+		}
+		if (r.clock <= 0) {
+			s.stones.push({ x: r.x, y: bs.y + 10, vy: 0 });
+			bs.rocks.splice(i, 1);
+		}
+	}
+	// a body in his way is a blow, until he kneels
+	if (live && (bs.state === 'wait' || bs.state === 'wind' || bs.state === 'quake' || bs.state === 'rocks') && Math.abs(b.x - bs.x) < BOSS_R && b.y < bs.y + 3) hurt(s, bs.x);
 }
 
 /** The section he is in, counted in the order walked. */
