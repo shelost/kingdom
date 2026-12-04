@@ -73,3 +73,9 @@ export const toMapWorld = (x: number, y: number): [number, number] => [
 	(x - MAP_TERRAIN.x - MAP_TERRAIN.w / 2) / UNIT,
 	(y - MAP_TERRAIN.y - MAP_TERRAIN.h / 2) / UNIT
 ];
+
+/** World x, z → sheet point: `toMapWorld` undone. */
+export const fromMapWorld = (wx: number, wz: number): [number, number] => [
+	wx * UNIT + MAP_TERRAIN.x + MAP_TERRAIN.w / 2,
+	wz * UNIT + MAP_TERRAIN.y + MAP_TERRAIN.h / 2
+];

@@ -31,7 +31,8 @@
 	} from '$lib/cosmos';
 	import { loadCosmos, type CosmosData } from '$lib/cosmosLayer';
 	import { detailAlpha, detailPatch, keepRoom, labelNudge, showPill, showPlace, viewSheet } from '$lib/mapLod';
-	import { MAP_TERRAIN, toMapWorld } from '$lib/mapTerrain';
+	import { untrack } from 'svelte';
+	import { MAP_TERRAIN, fromMapWorld, toMapWorld } from '$lib/mapTerrain';
 	import { MAP_MARKERS, PLACES, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
 	import { siteFlag, type StageSite, type StageSiteId } from '$lib/stage/sites';
@@ -42,6 +43,7 @@
 	import CosmosGods, { GOD_REALMS, type GodSpot } from './CosmosGods.svelte';
 	import CosmosHanul from './CosmosHanul.svelte';
 	import HolyFlame from './HolyFlame.svelte';
+	import MapMinis from './MapMinis.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
@@ -808,6 +810,27 @@
 	});
 	const insetPaint = $derived(stablePatch?.paint ?? 2048);
 
+	/**
+	 * The miniatures of the real cities and holy places stand on the peninsula's 3D relief. A solid thing
+	 * stands on the higher of the wide field (the solid mesh) and the close relief (the see-through sheet
+	 * over it, whose relief is squashed), so neither buries it; never under the sea. The function is new
+	 * only when that ground changes (the close relief taking over or letting go, a new field), not on every
+	 * step of the zoom.
+	 */
+	const minisOn = $derived(view3d && !beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
+	const closeOn = $derived(closeAlpha > 0.5);
+	const minisGround = $derived.by(() => {
+		void closeOn;
+		void inset;
+		const f = field;
+		const sea = lift;
+		return (wx: number, wz: number) =>
+			untrack(() => {
+				const [x, y] = fromMapWorld(wx, wz);
+				return sea + Math.max(0, f ? heightAt(f, x, y) : 0, groundAt(x, y));
+			});
+	});
+
 	const pills = $derived.by(() => {
 		setFishEye(fish);
 		if (select) return [];
@@ -951,6 +974,8 @@
 {#if sky}
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
+
+<MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} />
 
 {#if anyGods}
 	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} />
