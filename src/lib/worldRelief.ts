@@ -228,6 +228,21 @@ function westEase(x: number): number {
 }
 
 /**
+ * Jeju is one broad shield volcano: Halla climbs some 1,950 m over 15 km of gentle slope. At the
+ * map's ~15× height a lone cone like that becomes a spike, where a range of the same height still
+ * reads as mountains, so over the island its height is drawn at two-fifths (~6×):
+ * a wide dome with the summit on top. Sheet box of the island (base, unwarped), eased to nothing at its rim.
+ */
+const JEJU = { x: 289, y: 748, rx: 24, ry: 19 };
+const JEJU_HEIGHT = 0.4;
+function jejuShield(fx: number, fy: number): number {
+	const e = ((fx - JEJU.x) / JEJU.rx) ** 2 + ((fy - JEJU.y) / JEJU.ry) ** 2;
+	if (e >= 1) return 1;
+	const t = e <= 0.6 ? 1 : 1 - (e - 0.6) / 0.4;
+	return 1 - (1 - JEJU_HEIGHT) * t * t * (3 - 2 * t);
+}
+
+/**
  * Metres under a living-world point. The painted land wins: drawn land the real
  * world calls sea (the mythic west, the endless north) rises as rolling hills; drawn
  * sea the real world calls land (Australia, Madagascar) sinks to a shelf.
@@ -241,7 +256,7 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 	if (land) {
 		if (real > 0) {
 			const base = 40 + 220 * w;
-			return Math.max(15, base + (real - base) * detail);
+			return Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy);
 		}
 		const hills = 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
 		/** Where the close bake knows the real coast, a drawn shore the DEM calls sea is a low strand, not a hill. */
