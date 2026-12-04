@@ -583,7 +583,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 127.53,
 		lat: 39.92,
 		r: 54,
-		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [556, 'silla'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?'], [762, 'balhae']]
+		groups: [[-107, 'Xuantu']], h: [[-999, null], [-200, 'okjeo'], [-107, 'china'], [-75, 'okjeo'], [56, 'goguryeo'], [568, 'silla', '?'], [603, 'goguryeo'], [668, null], [730, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'bukcheong',
@@ -758,28 +758,33 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Yungsan river (Naju)',
 		lon: 126.7,
 		lat: 34.95,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje', '?'], [663, 'china'], [671, 'silla']]
+		/* the Yeongsan basin keeps its own Mahan lords (jar coffins, keyhole tombs) until Baekje rules it directly, early in the 6th century */
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [500, 'baekje', '?'], [663, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'haenam',
 		name: 'Haenam',
 		lon: 126.6,
 		lat: 34.57,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje', '?'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [500, 'baekje', '?'], [663, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'suncheon',
 		name: 'Sunchun',
 		lon: 127.48,
 		lat: 34.95,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje', '?'], [663, 'china'], [671, 'silla']]
+		league: 'degaya',
+		/* the four counties of Imna (Yeosu, Suncheon, Gwangyang): Daegaya's ground in the late 5th century, ceded to Baekje in 512 */
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [470, 'gaya', '?'], [512, 'baekje'], [663, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'namwon',
 		name: 'Gimun (Namwon)',
 		lon: 127.39,
 		lat: 35.41,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'gaya', '?'], [513, 'baekje'], [663, 'china'], [671, 'silla']]
+		league: 'degaya',
+		/* Gimun: Daegaya-style tombs from the mid 5th century (Unbong, Wolsan-ri); Baekje's from 513 */
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [450, 'gaya', '?'], [513, 'baekje'], [663, 'china'], [671, 'silla']]
 	},
 
 	// ——— the Sobek line: where Silla climbs west ———
@@ -829,7 +834,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Ara Gaya (Haman)',
 		lon: 128.41,
 		lat: 35.27,
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [559, 'silla', '?']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [561, 'silla', '?']]
 	},
 	{
 		id: 'goseong',
@@ -861,6 +866,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Daeya (Hapchun)',
 		lon: 128.17,
 		lat: 35.57,
+		/* Baekje's from Yunchung's siege of 642. Whether Yushin's raids of 648 won it back or it stayed Baekje's until 660 is disputed; the annals name no recapture */
 		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642, 'baekje'], [660, 'silla']]
 	},
 	{
@@ -893,7 +899,8 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Sungsan Gaya (Sungju)',
 		lon: 128.28,
 		lat: 35.92,
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [500, 'silla', '?']]
+		/* Byeokjin: its 5th-century tombs are Silla's in style, and it stood with Silla against Daegaya */
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [450, 'silla', '?']]
 	},
 	{
 		id: 'hamchang',
@@ -901,7 +908,8 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Goryung Gaya (Hamchang)',
 		lon: 128.18,
 		lat: 36.57,
-		h: [[-999, null], [-300, 'jin', '?'], [-100, 'jinhan', '?'], [42, 'gaya', '?'], [500, 'silla', '?']]
+		/* a Goryeo-era tradition; the ground goes with Sabeol (Sangju), Silla's from the 3rd century */
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'jinhan', '?'], [42, 'gaya', '?'], [250, 'silla', '?']]
 	},
 
 	// ——— Jinhan: the twelve statelets Saro swallows ———
