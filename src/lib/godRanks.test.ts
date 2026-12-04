@@ -1,27 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import { PROFILES } from '$lib/people';
 import { isForeignGod } from '$lib/wiki';
-import { CARDED_IDS, GOD_DEPARTMENTS, JOINED, TIER_GRADES, godCardOf } from '$lib/godRanks';
+import { CARDED_IDS, GOD_DEPARTMENTS, JOINED, godCardOf, tierOfGrade } from '$lib/godRanks';
 import { qrMatrix } from '$lib/qr';
 
 describe('god ranks', () => {
-	const musok = PROFILES.filter((p) => p.godTier && p.godTier !== 'S' && !isForeignGod(p));
+	const musok = PROFILES.filter((p) => p.godTier && !isForeignGod(p));
 
-	it('gives every Musok god below Hannim a card', () => {
+	it('gives every Musok god a card', () => {
 		expect(musok.filter((p) => !godCardOf(p)).map((p) => p.id)).toEqual([]);
 	});
 
-	it('keeps each grade inside its class tier', () => {
-		for (const p of musok) {
-			const tier = p.godTier as keyof typeof TIER_GRADES;
-			expect(TIER_GRADES[tier], p.id).toContain(godCardOf(p)!.grade);
-		}
+	it('grades the gods as the chronicle says', () => {
+		const g = (id: string) => godCardOf({ id })!.grade;
+		for (const id of ['hwanin', 'hwanung', 'dangun']) expect(g(id)).toBe('S');
+		for (const id of ['yumla', 'samsin', 'yongnyeo']) expect(g(id)).toBe(2);
+		for (const id of ['haemosu', 'ibiga', 'bari']) expect(g(id)).toBe(3);
+		for (const id of ['byeorak', 'beongae', 'hwadeok', 'pungudosa', 'mujangsung']) expect(g(id)).toBe(4);
+		for (const id of ['rabbitking', 'dragonking']) expect(g(id)).toBe(5);
+		for (const id of ['kangrim', 'haewonmek', 'taripa', 'hyuniong']) expect(g(id)).toBe(6);
+		for (const id of ['habek', 'jeonggyeon', 'ungnyeo', 'narim', 'hyulle', 'golhwa']) expect(g(id)).toBe(7);
+		for (const id of ['jumong', 'hyukgose', 'go_tamla']) expect(g(id)).toBe(9);
+		expect(['S', 1, 2, 4, 7, 9].map((x) => tierOfGrade(x as never))).toEqual(['S', 'I', 'II', 'III', 'IV', 'demigod']);
 	});
 
-	it('names only real entries, and never Hannim', () => {
+	it('joins Haewonmek long before Yumla, and Samsin before her daughters', () => {
+		const at = (id: string) => JOINED.indexOf(id);
+		expect(at('haewonmek')).toBeLessThan(at('yumla'));
+		expect(at('samsin')).toBeLessThan(at('narim'));
+		expect(at('narim')).toBeLessThan(at('hyulle'));
+		expect(at('hyulle')).toBeLessThan(at('golhwa'));
+	});
+
+	it('names only real entries', () => {
 		const ids = new Set(PROFILES.map((p) => p.id));
 		expect(CARDED_IDS.filter((id) => !ids.has(id))).toEqual([]);
-		expect(godCardOf({ id: 'hwanin' })).toBeNull();
+		expect(godCardOf({ id: 'hwanin' })!.number).toBe('0001');
 	});
 
 	it('numbers the staff by order of joining', () => {

@@ -70,7 +70,7 @@ function god(id: string, parent: string | null): PantheonNode {
 		parent,
 		...name,
 		grade: card ? GRADE_TITLES[card.grade].labelKo : '',
-		tone: card?.dept ?? 'creator',
+		tone: id === 'hwanin' ? 'creator' : (card?.dept ?? 'creator'),
 		retired: card?.retired
 	};
 }
@@ -87,7 +87,7 @@ const HANUL: PantheonNode = {
 function countWhere(dept: GodDepartment, test: (grade: number) => boolean): number {
 	return PROFILES.filter((p) => {
 		const c = godCardOf(p);
-		return c && c.dept === dept && test(c.grade);
+		return c && c.dept === dept && test(c.grade === 'S' ? 0 : c.grade);
 	}).length;
 }
 
@@ -112,49 +112,60 @@ export function pantheonNodes(focus: PantheonFocus | null, step = 'courts'): Pan
 		god('sobyeol', top),
 		god('daebyeol', top)
 	];
+	/** Dangun stands under Hwanung in the full chart only; his own branch has no room in a single realm. */
 	const keep = (n: PantheonNode) =>
 		!focus ||
-		(focus === 'flower' && n.tone === 'seochun') ||
-		(focus === 'living' && n.tone === 'isung') ||
-		(focus === 'underworld' && n.tone === 'jeosung');
+		(n.id !== 'dangun' &&
+			((focus === 'flower' && n.tone === 'seochun') ||
+				(focus === 'living' && n.tone === 'isung') ||
+				(focus === 'underworld' && n.tone === 'jeosung')));
 
 	const out: PantheonNode[] = focus ? [] : [god('hwanin', null)];
 	out.push(...heads.filter(keep));
 	if (step === 'realms' && !focus) return out;
 
 	const staff: PantheonNode[] = [
-		// Hanul: Hannim's own office
+		// Heaven: Hannim's own office
 		god('heavenearthking', HANUL.id),
 		god('hwanung', HANUL.id),
-		{ id: 'fourfuries', parent: HANUL.id, ko: '사신장', en: 'Four Furies', grade: '5급', tone: 'hanul' },
+		god('dangun', 'hwanung'),
+		{ id: 'fourfuries', parent: HANUL.id, ko: '신장 · 신하', en: 'Warriors and Minister', grade: '4급', tone: 'hanul' },
 		god('mundoryeong', HANUL.id),
-		// Seochun
+		// Garden
 		god('saradoryeong', 'sara'),
-		god('rabbitking', 'sara'),
 		god('mujangsung', 'sara'),
-		// Isung
+		god('rabbitking', 'sara'),
+		// Life Realm
 		god('haemosu', 'sobyeol'),
 		god('yuhwa', 'haemosu'),
 		god('samsin', 'sobyeol'),
+		{
+			id: 'caverngoddesses',
+			parent: 'samsin',
+			ko: '삼신의 세 딸',
+			en: 'Three Mountain Goddesses',
+			grade: '7급',
+			tone: 'isung'
+		},
 		god('ibiga', 'sobyeol'),
 		god('dragonking', 'sobyeol'),
 		{
 			id: 'placegods',
 			parent: 'sobyeol',
-			ko: `지방신 ${countWhere('isung', (g) => g >= 7)}`,
-			en: 'Place gods',
-			grade: '7–9급',
+			ko: `산천 · 지방신 ${countWhere('isung', (g) => g === 7 || g === 8)}`,
+			en: 'Mountain, river and shrine gods',
+			grade: '7–8급',
 			tone: 'isung'
 		},
 		{
 			id: 'founders',
 			parent: 'sobyeol',
-			ko: `반신 ${countWhere('isung', (g) => g === 0)}`,
+			ko: `시조 ${countWhere('isung', (g) => g === 9)}`,
 			en: 'Founders',
-			grade: GRADE_TITLES[0].labelKo,
+			grade: GRADE_TITLES[9].labelKo,
 			tone: 'isung'
 		},
-		// Jeosung
+		// Death Realm
 		god('yumla', 'daebyeol'),
 		god('kangrim', 'yumla'),
 		god('haewonmek', 'yumla'),

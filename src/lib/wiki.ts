@@ -54,7 +54,7 @@ import {
 	type TieKind,
 	wearsJougwanPortrait
 } from '$lib/people';
-import { GRADE_TITLES, gradeOf, type GodGrade } from '$lib/godRanks';
+import { GRADE_TITLES, godCardOf, gradeOf, tierOfGrade } from '$lib/godRanks';
 import confirmedPortraits from '$lib/data/confirmed-portraits.json';
 import { CHART_NODES, TIE_META, tieOf, tieStages } from '$lib/relations';
 import { flowerKindOf } from '$lib/flowers';
@@ -649,7 +649,7 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 		case 'god':
 			if (isForeignGod(p)) return sub === 'other';
 			if (sub === 'other') return false;
-			return (p.godTier ?? 'unranked') === sub;
+			return rankTierOf(p) === sub;
 		case 'people':
 			return peopleShelfOf(p) === sub;
 		case 'concept':
@@ -1485,6 +1485,12 @@ const GOD_TIER_RANK: Record<GodTier | 'unranked', number> = {
 	unranked: 6
 };
 
+/** The class tier a god sits in: from the grade on their staff card, else their own `godTier`. */
+export function rankTierOf(p: Person): GodTier | 'unranked' {
+	const card = godCardOf(p);
+	return card ? tierOfGrade(card.grade) : (p.godTier ?? 'unranked');
+}
+
 export function godTierRank(p: Person): number {
 	return GOD_TIER_RANK[p.godTier ?? 'unranked'] ?? GOD_TIER_RANK.unranked;
 }
@@ -1656,12 +1662,12 @@ export const GOD_TIER_SECTIONS: {
 	title: string;
 	subtitle: string;
 }[] = [
-	{ id: 'S', title: 'Tier S', subtitle: 'The Creator · Hannim' },
+	{ id: 'S', title: 'Tier S · Sovereigns', subtitle: 'Hannim · Hwanung · Dangun' },
 	{ id: 'I', title: 'Tier I · Lords', subtitle: '1급 · Daebyul · Sobyul · Hallakgungi' },
-	{ id: 'II', title: 'Tier II · Domains', subtitle: '2–3급 · Life · Death · broad offices' },
-	{ id: 'III', title: 'Tier III · Roles', subtitle: '4–6급 · Kangrim · Haewonmek · Gate Guardian…' },
-	{ id: 'IV', title: 'Tier IV · Particulars', subtitle: '7–9급 · Gods of specific places' },
-	{ id: 'demigod', title: 'Demigods', subtitle: '별정직 · special appointment' }
+	{ id: 'II', title: 'Tier II · Domains', subtitle: '2–3급 · Judge · Birth · Death · Sun · Sky' },
+	{ id: 'III', title: 'Tier III · Offices', subtitle: '4–6급 · Warriors · Kings of East and West · Reapers' },
+	{ id: 'IV', title: 'Tier IV · Particulars', subtitle: '7–8급 · Mountain and river gods, and the rest' },
+	{ id: 'demigod', title: 'Demigods', subtitle: '9급 · Founders' }
 ];
 
 export type GodTierGroup = {
@@ -1675,7 +1681,7 @@ export type GodTierGroup = {
 export function groupByGodTier(entries: Person[]): GodTierGroup[] {
 	const buckets = new Map<GodTier | 'unranked', Person[]>();
 	for (const p of entries) {
-		const tier = p.godTier ?? 'unranked';
+		const tier = rankTierOf(p);
 		const list = buckets.get(tier);
 		if (list) list.push(p);
 		else buckets.set(tier, [p]);
@@ -1839,7 +1845,7 @@ function gradeSubgroups(ordered: Person[]): GodShelfSubgroup[] {
 	const byGrade = new Map<number, Person[]>();
 	for (const p of ordered) {
 		const g = gradeOf(p);
-		const key = g == null ? 99 : g === 0 ? 10 : g;
+		const key = g == null ? 99 : g === 'S' ? 0 : g;
 		const list = byGrade.get(key);
 		if (list) list.push(p);
 		else byGrade.set(key, [p]);
@@ -1848,8 +1854,8 @@ function gradeSubgroups(ordered: Person[]): GodShelfSubgroup[] {
 		.sort(([a], [b]) => a - b)
 		.map(([key, items]) => {
 			if (key === 99) return { key: 'ungraded', title: '', items };
-			const t = GRADE_TITLES[(key === 10 ? 0 : key) as GodGrade];
-			return { key: `grade:${key}`, title: `${t.label} · ${t.labelKo} ${t.ko === t.labelKo ? '' : t.ko}`.trim(), items };
+			const t = GRADE_TITLES[key === 0 ? 'S' : (key as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9)];
+			return { key: `grade:${key}`, title: key === 0 ? `Grade S · ${t.en}` : `${t.label} · ${t.labelKo} ${t.ko}`, items };
 		});
 }
 

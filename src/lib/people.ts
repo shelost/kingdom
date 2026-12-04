@@ -1249,8 +1249,8 @@ export const PEOPLE: Person[] = [
 		gender: 'f',
 		kingdom: 'joseon',
 		epithet: 'Bear-Woman',
-		title: 'Mother of Joseon',
-		realm: { en: 'Sandalwood ordeal', ko: '신단수' },
+		title: 'Goddess of Mt. Taebek · Mother of Joseon',
+		realm: { en: 'Mt. Taebek', ko: '태백산' },
 		tagline: 'She stood under the birch until he forgot the hall.',
 		quote: "…I was going to say don't come closer.",
 		voice:

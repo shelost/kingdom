@@ -120,7 +120,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
 	import GodIdCard from '$lib/components/GodIdCard.svelte';
-	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf } from '$lib/godRanks';
+	import { godCardOf } from '$lib/godRanks';
 	import { ui } from '$lib/uiLang';
 	import { relicPlates } from '$lib/relics';
 	import RelicName from '$lib/components/RelicName.svelte';
@@ -1639,24 +1639,8 @@
 											aria-label={`Wife ${p.hojokOrder}`}
 										><span class="regnal-n">{p.hojokOrder}</span></span>
 									{:else if compressed}
-										{@const gc = godCardOf(p)}
 										{@const mark = domainMarkOf(p)}
-										{#if gc}
-											<span
-												class="id-tag"
-												class:retired={gc.retired}
-												data-grade={gc.grade}
-												style:--dept={GOD_DEPARTMENTS[gc.dept].color}
-												style:--dept-ink={GOD_DEPARTMENTS[gc.dept].ink}
-												title={`${GOD_DEPARTMENTS[gc.dept].en} · ${GRADE_TITLES[gc.grade].en} · ${gc.number}`}
-											>
-												<span class="id-grade">{GRADE_TITLES[gc.grade].labelKo}</span>
-												<span class="id-meta"
-													><span lang="zh-Hant">{GOD_DEPARTMENTS[gc.dept].hanja}</span>
-													{gc.number}</span
-												>
-											</span>
-										{:else if mark}
+										{#if mark}
 											<span
 												class="domain-chip"
 												data-kind={mark.kind}
@@ -3728,52 +3712,10 @@
 		}
 	}
 
-	/* A god's staff badge on a portrait card: department colour, the grade large. */
-	.id-tag {
-		position: absolute;
-		top: 0.4rem;
-		right: 0.4rem;
-		z-index: 3;
-		display: grid;
-		justify-items: center;
-		gap: 0.05rem;
-		min-width: 2.9rem;
-		padding: 0.25rem 0.45rem 0.2rem;
-		border-radius: 0.6rem;
-		background: var(--dept);
-		color: var(--dept-ink);
-		box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
-		font-family: var(--ui);
-		line-height: 1;
-		pointer-events: none;
-	}
-
-	.id-tag .id-grade {
-		font-size: 1.15rem;
-		font-weight: 800;
-		letter-spacing: -0.02em;
-	}
-
-	.id-tag[data-grade='0'] .id-grade {
-		font-size: 0.85rem;
-		font-style: italic;
-	}
-
-	.id-tag .id-meta {
-		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-		font-size: 0.55rem;
-		letter-spacing: 0.04em;
-		opacity: 0.85;
-	}
-
-	.id-tag.retired {
-		opacity: 0.7;
-	}
-
 	/* ID cards view: each god's staff card is the thumbnail. */
 	.grid.id-cards {
-		grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
-		gap: 1.1rem 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+		gap: 1.6rem 1.2rem;
 	}
 
 	.id-thumb {

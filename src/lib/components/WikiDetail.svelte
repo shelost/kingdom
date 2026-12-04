@@ -114,7 +114,7 @@
 	import { effectsOnPerson } from '$lib/episodeArcs';
 	import StagePreview from './stage/StagePreview.svelte';
 	import GodIdCard from './GodIdCard.svelte';
-	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf } from '$lib/godRanks';
+	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf, tierOfGrade } from '$lib/godRanks';
 	import { placeView, placeYear, stageSiteOf } from '$lib/stage/placeStage';
 
 	const TURN_MARK: Record<NationTurn['mark'], string> = {
@@ -697,6 +697,7 @@
 					hanja={entry.hanja}
 					art={!art || isPlaceholderArt(art) ? undefined : art}
 					ko={koMode}
+					strap
 				/>
 			</section>
 		{/if}
@@ -811,13 +812,14 @@
 				</div>
 			{/if}
 			{#if entry.godTier}
-				{@const tier = godTierLabel(entry.godTier)}
+				{@const rankTier = godCard ? tierOfGrade(godCard.grade) : entry.godTier}
+				{@const tier = godTierLabel(rankTier)}
 				{@const g = godCard ? GRADE_TITLES[godCard.grade] : null}
 				<div>
 					<dt>Class</dt>
 					<dd>
 						<span class="pill-row">
-							<span class="pill tier-pill" data-tier={entry.godTier} title={tier.hint}
+							<span class="pill tier-pill" data-tier={rankTier} title={tier.hint}
 								>{tier.en}<span class="realm-ko"> · {tier.short}</span></span
 							>
 							{#if g}
@@ -4098,8 +4100,8 @@
 	}
 	.god-card {
 		display: flex;
-		justify-content: flex-start;
-		padding: 1.25rem 0.5rem 0.5rem;
+		justify-content: center;
+		padding: 0.5rem 0.5rem 1rem;
 	}
 
 </style>

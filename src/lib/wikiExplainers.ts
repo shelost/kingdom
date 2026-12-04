@@ -39,12 +39,12 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'grades',
 				label: 'Grades · 급',
-				body: 'Each tier is cut into the nine grades of the Korean civil service: I is 1급, II is 2–3급, III is 4–6급, IV is 7–9급; demigods hold a 별정직 special post. Every god carries a staff card, numbered in the order they joined, for one of four departments: 天 Heaven, 苑 Garden, 生 Life Realm, 死 Death Realm. Hannim is 0001 and holds no card; his seal is on all of them.'
+				body: 'Above the nine grades of the Korean civil service stands S: Hannim, Hwanung, Dangun. Then I is 1급, II is 2–3급, III is 4–6급, IV is 7–8급, and the founders hold 9급. Every god carries a staff card, numbered in the order they joined, for one of four departments: 天 Heaven, 苑 Garden, 生 Life Realm, 死 Death Realm.'
 			},
 			{
 				id: 'IV',
 				label: 'Tier IV · Particulars',
-				body: 'Junggyun (Lady of the Right View), Sulmun (The Giant Lady), Ungnyeo (Bear-Woman), and other place gods.'
+				body: 'Mountain and river gods at 7급: Junggyun (Lady of the Right View), Sulmun (The Giant Lady), Ungnyeo (Goddess of Mt. Taebek), Habek, Samsin’s three daughters. Everyone else, 8급.'
 			}
 		]
 	},
