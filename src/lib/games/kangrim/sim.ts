@@ -25,7 +25,8 @@ export type Stone = { x: number; y: number; vy: number };
 export type Dropper = { x: number; y: number; clock: number; warned: boolean };
 /** A guardian's hunger, and the stretch of road (`x0` to `x1`) from which a gift reaches it: beside it, and on to whatever it keeps shut. */
 export type Keeper = { state: 'hungry' | 'eating' | 'fed'; t: number; x0: number; x1: number };
-export type Raft = { platform: number; spot: RaftSpot; dir: 1 | -1; pause: number };
+/** A boat that carries him over a sea (`raftSpeed` set on the level) waits at the quay until he is aboard: `hold`. */
+export type Raft = { platform: number; spot: RaftSpot; dir: 1 | -1; pause: number; hold: boolean };
 /** The one he fights: a stomp that sends a wave along the ground, rocks from above, then a moment on his knees when the cord can reach him. */
 export type Boss = {
 	x: number;
@@ -151,7 +152,7 @@ export function makeSim(level: Level): Sim {
 	const platforms: Platform[] = [];
 	const rafts: Raft[] = level.rafts.map((spot, i) => {
 		platforms.push(makePlatform(spot.x, spot.y, spot.w));
-		return { platform: platforms.length - 1, spot, dir: i % 2 ? 1 : -1, pause: 0 };
+		return { platform: platforms.length - 1, spot, dir: i % 2 ? 1 : -1, pause: 0, hold: !!level.file.raftSpeed && !spot.float };
 	});
 	const lifts: Lift[] = [];
 	level.guardians.forEach((g, i) => {
@@ -372,11 +373,15 @@ export function stepSim(s: Sim, input: Input): void {
 		const p = world.platforms[r.platform];
 		p.px = p.x;
 		p.py = p.y;
+		if (r.hold) {
+			if (b.on !== r.platform) continue;
+			r.hold = false;
+		}
 		if (r.pause > 0) {
 			r.pause -= dt;
 			continue;
 		}
-		p.x += r.dir * RAFT_SPEED * dt;
+		p.x += r.dir * (level.file.raftSpeed ?? RAFT_SPEED) * dt;
 		if (p.x <= r.spot.min) {
 			p.x = r.spot.min;
 			r.dir = 1;

@@ -28,7 +28,7 @@ export const CHAPTERS: Chapter[] = [
 	c('tobun', 1, 'level', 'Land of Air', '토번', 'Qiang highlanders', '강족', 'terrain'),
 	c('chunchuk', 1, 'level', 'Land of Earth', '천축', 'Maurya Empire', '마우리아 제국', 'temple_hindu'),
 	c('pasa', 1, 'level', 'Land of Fire', '파사', 'Seleucid Persia', '셀레우코스 페르시아', 'local_fire_department'),
-	c('bulim', 1, 'level', 'Land of Water', '불림', 'Greek Italy', '이탈리아의 그리스 도시', 'sailing'),
+	c('bulim', 1, 'level', 'Land of Water', '불림', 'Macedon and the Greek cities', '마케도니아와 그리스 도시', 'sailing'),
 	c('pond1', 2, 'dive', 'Infinite Pond', '헹기못', 'Into the Edge', '경계로', 'pool'),
 	c('passes', 2, 'level', 'Twelve Passes', '열두고개', 'The Edge', '경계', 'ac_unit'),
 	c('rivers', 2, 'level', 'Three Rivers', '삼색천', 'The Edge', '경계', 'water'),

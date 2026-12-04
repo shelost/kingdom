@@ -4,7 +4,7 @@ import { daylight, disposeTree, painted, rng, speckle, type Daylight } from '../
 import { EMPTY, PLANK, SOLID, tileAt } from './physics';
 import { WATER_DIP, type Level } from './level';
 import { backdropLayer, buildHinterland, buildTiles, columnTop, type Hinterland } from '../world/sideon';
-import { LOOKS, worldOf, type Look, type SheetSpec } from './lands';
+import { LOOKS, worldOf, type Look, type Motif, type SheetSpec } from './lands';
 import { fenceGroup, homeParts, postGroup, treeParts } from './props';
 
 /**
@@ -250,6 +250,233 @@ const paintSea: Painter = (g, w, h) => {
 	g.fillRect(0, horizon - h * 0.05, w, h * 0.09);
 };
 
+
+/* ------------------------------------------------------------------ what stands on the far ridges */
+
+type Ink = { g: CanvasRenderingContext2D; c: string; r: () => number };
+
+/** A poly silhouette from points given relative to (x, y), y up. */
+const poly = (k: Ink, x: number, y: number, pts: number[]) => {
+	k.g.beginPath();
+	for (let i = 0; i < pts.length; i += 2) (i ? k.g.lineTo : k.g.moveTo).call(k.g, x + pts[i], y - pts[i + 1]);
+	k.g.closePath();
+	k.g.fill();
+};
+const box = (k: Ink, x: number, y: number, w: number, h: number) => k.g.fillRect(x, y - h, w, h);
+const dome = (k: Ink, x: number, y: number, rx: number, ry: number) => {
+	k.g.beginPath();
+	k.g.ellipse(x, y, rx, ry, 0, Math.PI, 0);
+	k.g.fill();
+};
+/** An upswept hip roof of the Warring States: wide eaves with the corners turned up. */
+const roof = (k: Ink, x: number, y: number, w: number, h: number) =>
+	poly(k, x, y, [-w / 2 - h * 0.7, h * 0.9, -w / 2 + 3, h * 0.2, -w * 0.2, h, w * 0.2, h, w / 2 - 3, h * 0.2, w / 2 + h * 0.7, h * 0.9, w / 2, 0, -w / 2, 0]);
+const smoke = (k: Ink, x: number, y: number, n: number) => {
+	k.g.globalAlpha = 0.35;
+	for (let i = 0; i < n; i++) {
+		k.g.beginPath();
+		k.g.ellipse(x + i * 3 + Math.sin(i) * 4, y - i * 9, 5 + i * 1.6, 7 + i, 0, 0, 7);
+		k.g.fill();
+	}
+	k.g.globalAlpha = 1;
+};
+
+const MOTIFS: Record<Motif, ((k: Ink, x: number, y: number, s: number) => void)[]> = {
+	// Yan, about 300 BC: rammed-earth wall with crenels, a gate tower under a double roof, a beacon with its smoke, a terrace hall
+	yan: [
+		(k, x, y, s) => {
+			box(k, x - 70 * s, y + 2, 140 * s, 16 * s);
+			for (let i = -70; i < 70; i += 9) box(k, x + i * s, y + 2 + 16 * s, 5 * s, 5 * s);
+			box(k, x - 18 * s, y + 2, 36 * s, 34 * s);
+			roof(k, x, y + 2 + 34 * s, 46 * s, 8 * s);
+			box(k, x - 12 * s, y + 2 + 34 * s, 24 * s, 14 * s);
+			roof(k, x, y + 2 + 48 * s, 36 * s, 9 * s);
+			k.g.save();
+			k.g.globalCompositeOperation = 'destination-out';
+			k.g.beginPath();
+			k.g.rect(x - 6 * s, y + 2 - 1, 12 * s, 14 * s);
+			k.g.arc(x, y + 2 - 1 - 14 * s + 28 * s, 6 * s, Math.PI, 0);
+			k.g.fill();
+			k.g.restore();
+		},
+		(k, x, y, s) => {
+			poly(k, x, y + 4, [-10 * s, 0, -6 * s, 44 * s, 6 * s, 44 * s, 10 * s, 0]);
+			box(k, x - 9 * s, y + 4 + 44 * s, 18 * s, 4 * s);
+			smoke(k, x + 2 * s, y + 4 + 52 * s, 5);
+			for (let i = 1; i < 4; i++) box(k, x + (i * 22 - 5) * s, y + 3, 14 * s, 8 * s);
+		},
+		(k, x, y, s) => {
+			// a taishi: a rammed terrace in three steps with a hall on top and a drum tower beside
+			box(k, x - 46 * s, y + 3, 92 * s, 10 * s);
+			box(k, x - 36 * s, y + 3 + 10 * s, 72 * s, 10 * s);
+			box(k, x - 26 * s, y + 3 + 20 * s, 52 * s, 10 * s);
+			box(k, x - 18 * s, y + 3 + 30 * s, 36 * s, 14 * s);
+			roof(k, x, y + 3 + 44 * s, 52 * s, 11 * s);
+			box(k, x + 54 * s, y + 3, 14 * s, 26 * s);
+			roof(k, x + 61 * s, y + 3 + 26 * s, 24 * s, 7 * s);
+		}
+	],
+	// Magadha under Chandragupta: a mound stupa with its parasol, a timber palisade and pavilion, a war elephant, a banyan
+	maurya: [
+		(k, x, y, s) => {
+			dome(k, x, y + 2, 30 * s, 26 * s);
+			box(k, x - 30 * s, y + 2, 60 * s, 3 * s);
+			box(k, x - 6 * s, y + 2 + 26 * s, 12 * s, 5 * s);
+			box(k, x - 1 * s, y + 2 + 31 * s, 2 * s, 22 * s);
+			for (const d of [0, 5, 9]) k.g.fillRect(x - (9 - d * 0.5) * s, y + 2 + 33 * s + d * 2.1 * s, (18 - d) * s, 1.6 * s);
+			for (let i = -26; i <= 26; i += 4) box(k, x + i * s, y + 2, 1 * s, 8 * s);
+		},
+		(k, x, y, s) => {
+			for (let i = -60; i < 60; i += 4) poly(k, x + i * s, y + 2, [0, 0, 0, 20 * s, 1.5 * s, 24 * s, 3 * s, 20 * s, 3 * s, 0]);
+			for (let i = -16; i <= 16; i += 11) box(k, x + i * s, y + 2, 3 * s, 34 * s);
+			poly(k, x, y + 2 + 34 * s, [-24 * s, 0, -16 * s, 9 * s, 16 * s, 9 * s, 24 * s, 0]);
+		},
+		(k, x, y, s) => {
+			k.g.beginPath();
+			k.g.ellipse(x, y - 17 * s + 3, 22 * s, 13 * s, 0, 0, 7);
+			k.g.fill();
+			k.g.beginPath();
+			k.g.arc(x + 26 * s, y - 24 * s + 3, 8 * s, 0, 7);
+			k.g.fill();
+			poly(k, x + 30 * s, y + 3 - 18 * s, [0, 0, 7 * s, -6 * s, 9 * s, -16 * s, 6 * s, -16 * s, 4 * s, -8 * s, -3 * s, 0]);
+			for (const d of [-14, -6, 8, 16]) box(k, x + d * s, y + 3, 5 * s, 18 * s);
+			box(k, x - 10 * s, y + 3 + 29 * s, 22 * s, 4 * s);
+			box(k, x + 4 * s, y + 3 + 33 * s, 5 * s, 9 * s);
+		},
+		(k, x, y, s) => {
+			for (const [dx, rx] of [[-18, 24], [10, 30], [34, 20]] as const) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y - 34 * s, rx * s, 16 * s, 0, 0, 7);
+				k.g.fill();
+			}
+			for (const dx of [-8, 6, 22]) box(k, x + dx * s, y + 2, 4 * s, 36 * s);
+			for (let i = -20; i < 40; i += 6) box(k, x + i * s, y + 2 + 12 * s, 0.9 * s, 22 * s);
+		}
+	],
+	// Persia after the fire of Persepolis: the colonnade with its bull capitals on the terrace, a fire tower, cypresses, qanat shafts
+	persia: [
+		(k, x, y, s) => {
+			box(k, x - 52 * s, y + 3, 104 * s, 8 * s);
+			for (let i = -40; i <= 40; i += 16) {
+				box(k, x + i * s - 2 * s, y + 3 + 8 * s, 4 * s, 46 * s);
+				box(k, x + i * s - 5 * s, y + 3 + 54 * s, 10 * s, 4 * s);
+				dome(k, x + i * s - 2.5 * s, y + 3 + 58 * s, 2.6 * s, 4 * s);
+				dome(k, x + i * s + 2.5 * s, y + 3 + 58 * s, 2.6 * s, 4 * s);
+			}
+			box(k, x - 38 * s, y + 3 + 8 * s + 49 * s, 28 * s, 2.5 * s);
+		},
+		(k, x, y, s) => {
+			box(k, x - 13 * s, y + 3, 26 * s, 58 * s);
+			for (let i = -13; i < 13; i += 9) box(k, x + i * s, y + 3 + 58 * s, 5 * s, 5 * s);
+			box(k, x - 17 * s, y + 3, 34 * s, 6 * s);
+			k.g.save();
+			k.g.globalCompositeOperation = 'destination-out';
+			k.g.fillRect(x - 3 * s, y + 3 - 1 + 30 * s, 6 * s, 10 * s);
+			k.g.restore();
+			k.g.save();
+			k.g.fillStyle = '#e88a30';
+			k.g.globalAlpha = 0.85;
+			poly(k, x, y + 3 + 63 * s, [-3 * s, 0, 0, 12 * s, 3 * s, 0]);
+			k.g.restore();
+		},
+		(k, x, y, s) => {
+			for (const [dx, h] of [[-12, 44], [0, 56], [12, 40]] as const) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y - h * s * 0.5 + 3, 6 * s, h * s * 0.5, 0, 0, 7);
+				k.g.fill();
+			}
+		},
+		(k, x, y, s) => {
+			// a line of qanat shafts running off over the plain, each a little ring of spoil
+			for (let i = 0; i < 6; i++) dome(k, x + i * 22 * s, y + 3, (7 - i * 0.6) * s, (5 - i * 0.5) * s);
+		}
+	],
+	// Macedon: a Doric temple, the tumulus of the kings with its facade, the phalanx with its sarissas, a trireme at anchor
+	macedon: [
+		(k, x, y, s) => {
+			box(k, x - 52 * s, y + 3, 104 * s, 4 * s);
+			box(k, x - 48 * s, y + 3 + 4 * s, 96 * s, 4 * s);
+			for (let i = -42; i <= 42; i += 12) box(k, x + i * s - 2.2 * s, y + 3 + 8 * s, 4.4 * s, 34 * s);
+			box(k, x - 50 * s, y + 3 + 42 * s, 100 * s, 5 * s);
+			poly(k, x, y + 3 + 47 * s, [-52 * s, 0, 0, 16 * s, 52 * s, 0]);
+		},
+		(k, x, y, s) => {
+			dome(k, x, y + 3, 62 * s, 34 * s);
+			k.g.save();
+			k.g.globalCompositeOperation = 'source-over';
+			box(k, x - 14 * s, y + 3, 28 * s, 16 * s);
+			for (let i = -8; i <= 8; i += 8) box(k, x + i * s - 1 * s, y + 3 + 16 * s, 2 * s, 8 * s);
+			k.g.restore();
+		},
+		(k, x, y, s) => {
+			// the phalanx: two ranks, each man with a round shield and a sarissa leaning forward over the rank before
+			for (let row = 0; row < 2; row++) {
+				for (let i = 0; i < 12; i++) {
+					const px = x + (i * 8 - 44) * s + row * 3 * s;
+					const py = y + 3 - row * 3 * s;
+					box(k, px, py, 3 * s, 12 * s);
+					k.g.beginPath();
+					k.g.arc(px + 1.5 * s, py - 6 * s, 3.2 * s, 0, 7);
+					k.g.fill();
+					k.g.lineWidth = 0.9 * s;
+					k.g.strokeStyle = k.c;
+					k.g.beginPath();
+					k.g.moveTo(px + 3 * s, py - 6 * s);
+					k.g.lineTo(px + 30 * s, py - 38 * s - row * 3 * s);
+					k.g.stroke();
+				}
+			}
+		}
+	],
+	// the grass sea: felt tents with smoke, a deer stone, a burial mound with its ring, riders on the skyline
+	steppe: [
+		(k, x, y, s) => {
+			for (const dx of [-24, 0, 26]) {
+				dome(k, x + dx * s, y + 3, 14 * s, 13 * s);
+				box(k, x + dx * s - 14 * s, y + 3, 28 * s, 3 * s);
+			}
+			smoke(k, x, y + 3 + 14 * s, 4);
+		},
+		(k, x, y, s) => {
+			poly(k, x, y + 3, [-3 * s, 0, -2.2 * s, 36 * s, 0, 40 * s, 2.2 * s, 36 * s, 3 * s, 0]);
+			poly(k, x + 20 * s, y + 3, [-3 * s, 0, -2.2 * s, 28 * s, 0, 31 * s, 2.2 * s, 28 * s, 3 * s, 0]);
+		},
+		(k, x, y, s) => {
+			dome(k, x, y + 3, 34 * s, 12 * s);
+			for (let i = -34; i <= 34; i += 6) box(k, x + i * s, y + 3, 2.4 * s, 3 * s);
+		},
+		(k, x, y, s) => {
+			for (const dx of [-30, -6, 20, 40]) {
+				k.g.beginPath();
+				k.g.ellipse(x + dx * s, y - 11 * s + 3, 9 * s, 4 * s, 0, 0, 7);
+				k.g.fill();
+				box(k, x + dx * s - 6 * s, y + 3, 1.6 * s, 11 * s);
+				box(k, x + dx * s + 5 * s, y + 3, 1.6 * s, 11 * s);
+				poly(k, x + dx * s + 5 * s, y + 3 - 11 * s, [0, 0, 6 * s, -5 * s, 7 * s, -3 * s, 2 * s, 3 * s]);
+				box(k, x + dx * s - 1 * s, y + 3 - 15 * s, 3 * s, 8 * s);
+				k.g.beginPath();
+				k.g.arc(x + dx * s + 0.5 * s, y + 3 - 25 * s, 2.5 * s, 0, 7);
+				k.g.fill();
+			}
+		}
+	]
+};
+
+/** Scatter a people's things along a ridge: some near, some far, never overlapping. */
+function paintMotifs(g: CanvasRenderingContext2D, w: number, y: (x: number) => number, motif: Motif, color: string, r: () => number, size: number): void {
+	const k: Ink = { g, c: color, r };
+	g.fillStyle = color;
+	const set = MOTIFS[motif];
+	let x = 120 + r() * 200;
+	let i = Math.floor(r() * set.length);
+	while (x < w - 200) {
+		const s = size * (0.8 + r() * 0.45);
+		set[i % set.length](k, x, y(x), s);
+		x += 190 + r() * 260;
+		i += 1 + Math.floor(r() * 2);
+	}
+}
+
 /** A sheet of distance from a land's spec: hills, peaks, dunes, flat-topped mesas, a plain, the sea, or an empty sky. */
 function paintSpec(o: SheetSpec): Painter {
 	return (g, w, h) => {
@@ -323,6 +550,7 @@ function paintSpec(o: SheetSpec): Painter {
 			const tall = o.kind === 'peaks' ? 0.42 - k * 0.07 : o.kind === 'hills' ? 0.2 - k * 0.03 : 0.3 - k * 0.05;
 			const y = (x: number) => h * (0.45 + k * 0.12) - lift(x) * h * tall;
 			ridge(g, w, h, y, o.tops[k], o.feet[Math.min(k, o.feet.length - 1)], Math.max(0, 0.35 - k * 0.08));
+			if (k === 0 && o.marks) paintMotifs(g, w, y, o.marks, mixHex(o.tops[0], '#2a2230', 0.5), r, (h / 512) * (o.kind === 'hills' ? 1.9 : 1.4));
 			if (o.snow && o.kind === 'peaks') {
 				// snow on whatever stands above the line
 				g.fillStyle = 'rgba(250,252,255,0.85)';
@@ -346,6 +574,13 @@ function paintSpec(o: SheetSpec): Painter {
 			}
 		}
 	};
+}
+
+/** Two #rrggbb colours blended. */
+function mixHex(a: string, b: string, k: number): string {
+	const n = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+	const c = (i: number) => Math.round(n(a, i) + (n(b, i) - n(a, i)) * k);
+	return `rgb(${c(0)},${c(1)},${c(2)})`;
 }
 
 type Sheet = { paint: Painter; depth: number; height: number; base: number; size: [number, number] };

@@ -10,6 +10,8 @@ import { buildThings } from './things';
 import { makePilot } from './pilot';
 import { LEVELS, ROAD_ORDER } from './levels';
 import { CHAPTERS, PARTS } from './road';
+import { makeWorldMap } from './worldmap';
+import type { Minimap } from './minimap.svelte';
 
 /**
  * Kangrim's Journey: his road west, seventeen stops played side-on, one after another: platform levels, a ride, a duel, and the Infinite Pond crossings. The rules are in `sim.ts` and the
@@ -31,6 +33,18 @@ const PAST = 14;
 export function start(ctx: GameContext): GameHandle {
 	const { scene, camera, input, sound, hud } = ctx;
 	const fx = makeFx(scene);
+	const ko = () => ctx.lang() === 'ko';
+	// the game's own layers over the scene: the dive's shade, the corner map, the world map; each lets clicks through but what it draws
+	const layer = () => {
+		const d = document.createElement('div');
+		d.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+		ctx.overlay.append(d);
+		return d;
+	};
+	const shadeBox = layer();
+	const miniBox = layer();
+	const mapBox = layer();
+	let gone = false;
 	// he goes on from the stop he last stood at; `?level=` names one, and the furthest he has reached opens the road behind him
 	const saved = ctx.save.get<string>('stop', 'samhan');
 	let furthest = Math.max(0, ROAD_ORDER.indexOf(ctx.save.get<string>('furthest', 'samhan')));
@@ -84,7 +98,7 @@ export function start(ctx: GameContext): GameHandle {
 
 	type Dive = { t: number; ex: number; fy: number; from: number; to: number; shade: HTMLElement; text: HTMLElement; moved: boolean; splashed: boolean; surfaced: boolean };
 	let dive: Dive | null = null;
-	const clearShade = () => ctx.overlay.replaceChildren();
+	const clearShade = () => shadeBox.replaceChildren();
 	const setup = () => {
 		clearShade();
 		dive = null;
@@ -103,7 +117,7 @@ export function start(ctx: GameContext): GameHandle {
 		text.style.cssText = 'color:#cfe6ee;font-size:1.05rem;line-height:1.7;max-width:26rem;opacity:0;transition:opacity .6s;text-shadow:0 0 18px #0af6;';
 		text.innerHTML = `<div style="font-size:1.5rem;letter-spacing:.2em;margin-bottom:.6rem">${ctx.t('The Infinite Pond', '헹기못')}</div>${ctx.t('A pond with no bottom. He does not swim: he lets go, and comes up where the road goes on.', '바닥이 없는 못. 헤엄치지 않는다. 몸을 맡기면 길이 이어지는 곳에 떠오른다.')}`;
 		shade.append(text);
-		ctx.overlay.append(shade);
+		shadeBox.append(shade);
 		dive = { t: 0, ex: hi + 1.0, fy: level.start.y, from: lo, to: hi, shade, text, moved: false, splashed: false, surfaced: false };
 	};
 	const stepDive = (d: Dive, dt: number) => {
@@ -193,6 +207,41 @@ export function start(ctx: GameContext): GameHandle {
 	const dir = new THREE.Vector3();
 	const look = new THREE.Vector3();
 	let menu = false;
+	let traveling = false;
+	const wm = makeWorldMap(mapBox);
+	const openMap = () => {
+		if (over || sim.phase !== 'play' || menu) return;
+		menu = true;
+		hud.set({ prompt: null });
+		wm.choose(file.stop, ko(), (id) => {
+			wm.hide();
+			menu = false;
+			sound.play('select');
+			load(id);
+		}, closeMap);
+		sound.play('select');
+	};
+	const closeMap = () => {
+		wm.hide();
+		menu = false;
+	};
+
+	/* ---- the cosmos map of the maps page, live in a corner, with a pin where he stands */
+	const mini = document.createElement('div');
+	mini.style.cssText = 'position:absolute;left:.8rem;bottom:4.4rem;width:clamp(150px,19vw,250px);aspect-ratio:1.5;border-radius:.7rem;overflow:hidden;border:2px solid rgba(255,255,255,.6);box-shadow:0 4px 18px rgba(0,0,0,.55);background:#0b0d14;pointer-events:auto;cursor:pointer';
+	mini.title = ko() ? '지도 (N)' : 'World map (N)';
+	const miniInner = document.createElement('div');
+	miniInner.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+	mini.append(miniInner);
+	mini.onclick = openMap;
+	miniBox.append(mini);
+	let mm: Minimap | null = null;
+	void import('./minimap.svelte')
+		.then((m) => {
+			if (gone) return;
+			mm = m.mountMinimap(miniInner, ko());
+		})
+		.catch(() => (mini.style.display = 'none'));
 	let over = false;
 	let strode = 0;
 	let clock = 0;
@@ -206,7 +255,10 @@ export function start(ctx: GameContext): GameHandle {
 		if (over || sim.phase !== 'play') return;
 		menu = true;
 		// the first choice only shuts the road: the shell's menu has no way out by touch, and Esc is not on a phone
-		const options: HudOption[] = [{ id: 'stay', label: L('Walk on', '계속 걷는다'), tint: '#8fa3b5', icon: 'directions_walk' }];
+		const options: HudOption[] = [
+			{ id: 'stay', label: L('Walk on', '계속 걷는다'), tint: '#8fa3b5', icon: 'directions_walk' },
+			{ id: 'map', label: L('World map', '지도'), tint: '#d9b36a', icon: 'map' }
+		];
 		// every stop can be played from the road, in any order; levels, set pieces and the brief crossings look different
 		let part = 0;
 		let n = 0;
@@ -296,7 +348,7 @@ export function start(ctx: GameContext): GameHandle {
 			});
 		}
 	};
-	if (!coarse) hud.set({ actions: [{ id: 'road', label: L('Road', '길'), key: 'M' }] });
+	if (!coarse) hud.set({ actions: [{ id: 'road', label: L('Road', '길'), key: 'M' }, { id: 'map', label: L('Map', '지도'), key: 'N' }] });
 	setup();
 	hud.banner(file.name, 2400);
 	sound.music('kangrim');
@@ -465,6 +517,9 @@ export function start(ctx: GameContext): GameHandle {
 		update(dt, t) {
 			/* ---- his hands */
 			if (!over && !menu && (input.keyPressed('KeyM') || input.pressed('d'))) openRoad();
+			else if (!over && !menu && input.keyPressed('KeyN')) openMap();
+			else if (wm.open && (input.keyPressed('KeyN') || input.keyPressed('Escape'))) closeMap();
+			mini.style.display = thumbs() || file.mode === 'dive' ? 'none' : '';
 			if (!menu && !over && dive) {
 				if (sim.phase === 'play') {
 					clock += dt;
@@ -527,19 +582,41 @@ export function start(ctx: GameContext): GameHandle {
 
 			if (!over) {
 				if (sim.phase === 'play' && !menu && !dive) teach();
+				if (mm) mm.set(Math.max(0, CHAPTERS.findIndex((c) => c.id === file.stop)), file.mode === 'dive' ? 0.5 : progress(sim));
 				refresh();
 				if (sim.phase === 'won' && sim.phaseT > 1.7) {
 					// on to the next land; only the gate of the dead ends the journey
 					const next = ROAD_ORDER[ROAD_ORDER.indexOf(file.stop) + 1];
 					if (next && LEVELS[next]) {
-						hud.toast(file.ending.text, 4200);
-						load(next);
+						// the hop along the map from this stop to the next, then he is set down there
+						const text = file.ending.text;
+						const go = () => {
+							wm.hide();
+							traveling = false;
+							menu = false;
+							hud.toast(text, 4200);
+							load(next);
+						};
+						if (!traveling) {
+							traveling = true;
+							if (ctx.params.nomap === '1') go();
+							else {
+								menu = true;
+								hud.set({ prompt: null });
+								wm.travel(file.stop, next, ko(), go);
+							}
+						}
 					} else finish(true);
 				}
 				else if (sim.phase === 'lost' && sim.phaseT > 2.1) finish(false);
 			}
 		},
 		act(id, arg) {
+			if (id === 'map') {
+				if (wm.open) closeMap();
+				else openMap();
+				return;
+			}
 			if (id !== 'road') return;
 			if (arg === undefined) {
 				if (menu) closeRoad();
@@ -547,6 +624,11 @@ export function start(ctx: GameContext): GameHandle {
 				return;
 			}
 			if (typeof arg === 'string') {
+				if (arg === 'map') {
+					closeRoad();
+					openMap();
+					return;
+				}
 				if (arg === 'start') travelTo(sim, -1);
 				else if (arg.startsWith('cairn:')) travelTo(sim, Number(arg.slice(6)));
 				else if (arg.startsWith('stop:') && LEVELS[arg.slice(5)]) load(arg.slice(5));
@@ -597,6 +679,12 @@ export function start(ctx: GameContext): GameHandle {
 			};
 		},
 		dispose() {
+			gone = true;
+			wm.hide();
+			mm?.destroy();
+			shadeBox.remove();
+			miniBox.remove();
+			mapBox.remove();
 			hud.set({ menu: null, prompt: null, actions: [] });
 			things.dispose();
 			fx.dispose();

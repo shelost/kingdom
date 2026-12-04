@@ -65,6 +65,10 @@ export type LevelFile = {
 	mode?: Mode;
 	/** Whom he fights, where the level's `mode` is `fight`: stands at the `W`. */
 	boss?: BossSpec;
+	/** The width of every raft, in metres (a boat that carries him over a sea); `RAFT_WIDTH` if unset. */
+	raftW?: number;
+	/** How fast the rafts drift, in metres a second; the default if unset. */
+	raftSpeed?: number;
 	/** In the order he walks them. */
 	sections: Section[];
 	/** In the order he meets them. */
@@ -244,8 +248,9 @@ export function parseLevel(file: LevelFile): Level {
 					let max = cx;
 					while (afloat(min - 1)) min--;
 					while (afloat(max + 1)) max++;
-					const half = RAFT_WIDTH / 2;
-					level.rafts.push({ x, y: cy + RAFT_RISE, min: Math.min(x, min + half), max: Math.max(x, max + 1 - half), w: RAFT_WIDTH });
+					const rw = file.raftW ?? RAFT_WIDTH;
+					const half = rw / 2;
+					level.rafts.push({ x, y: cy + RAFT_RISE, min: Math.min(x, min + half), max: Math.max(x, max + 1 - half), w: rw });
 					break;
 				}
 				case 'm': {

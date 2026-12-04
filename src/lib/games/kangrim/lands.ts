@@ -20,8 +20,10 @@ import type { LightLook } from '../world/kit';
  *   wanderers, war elephants: record. Ashoka's pillars are a generation later, so there are none.
  * - Land of Fire (Pasa): Persia under Seleucus I, thirty years after Alexander burned Persepolis.
  *   Fire altars of the magi, qanats, mud brick, date palms, silver coin: record.
- * - Land of Water (Bulim): the old Chinese name for the far west; here the sea of the Greek cities
- *   of Italy, where Paestum's Doric temples already stand. Fishing boats, olives, cypress: record.
+ * - Land of Water (Bulim): the old Chinese name for the far west; here the Aegean shore of Macedon,
+ *   where Cassander rules from Pella and Demetrius Poliorcetes holds the Greek cities; Olympus stands over
+ *   it. Doric and Ionic temples, the phalanx with its long sarissa, the royal tumulus of Vergina, triremes,
+ *   olives and cypress: record.
  * - From the Twelve Passes on, the road is the song's and the shamans' (Chasa bonpuri, Bari
  *   gongju, Igong bonpuri), drawn as the realm colours ask: the Dead on black, the Flower Field bright.
  */
@@ -56,7 +58,9 @@ export type Look = {
 };
 
 export type SheetKind = 'hills' | 'peaks' | 'dunes' | 'mesa' | 'flat' | 'sea' | 'void' | 'clouds';
-export type SheetSpec = { kind: SheetKind; tops: string[]; feet: string[]; dots?: string; snow?: boolean; mist?: string; seed: number };
+/** What stands on a sheet's ridge, in silhouette: the buildings and herds of a people, so the distance says where he is. */
+export type Motif = 'yan' | 'maurya' | 'persia' | 'macedon' | 'steppe';
+export type SheetSpec = { kind: SheetKind; tops: string[]; feet: string[]; dots?: string; snow?: boolean; mist?: string; seed: number; marks?: Motif };
 
 export type World = {
 	light: LightLook;
@@ -157,8 +161,8 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: -40, el: 30 },
 		fog: [80, 600],
 		sheets: [
-			{ kind: 'hills', tops: ['#c8a870', '#b09060', '#987a50'], feet: ['#dcc49a', '#c8aa7a', '#b0905e'], dots: '#8a8a5a', seed: 11 },
-			{ kind: 'mesa', tops: ['#c4ab84', '#b09876', '#9c8668'], feet: ['#dccbb0', '#cbb89a', '#b8a486'], seed: 12 },
+			{ kind: 'hills', tops: ['#c8a870', '#b09060', '#987a50'], feet: ['#dcc49a', '#c8aa7a', '#b0905e'], dots: '#8a8a5a', seed: 11, marks: 'yan' },
+			{ kind: 'mesa', tops: ['#c4ab84', '#b09876', '#9c8668'], feet: ['#dccbb0', '#cbb89a', '#b8a486'], seed: 12, marks: 'yan' },
 			{ kind: 'peaks', tops: ['#b8b0b8', '#a49ca8', '#908aa0'], feet: ['#ddd4d0', '#cfc6c4', '#c0b8b8'], seed: 13 }
 		],
 		water: ['#8a7a52', '#b8a878', '#5e5236'],
@@ -173,8 +177,8 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: 50, el: 40 },
 		fog: [110, 800],
 		sheets: [
-			{ kind: 'hills', tops: ['#a8b070', '#98a462', '#88985a'], feet: ['#c6c890', '#b4bc80', '#a2ae72'], seed: 21 },
-			{ kind: 'flat', tops: ['#b4b88c', '#a8ae84'], feet: ['#cdd0b0', '#c0c4a2'], seed: 22 },
+			{ kind: 'hills', tops: ['#a8b070', '#98a462', '#88985a'], feet: ['#c6c890', '#b4bc80', '#a2ae72'], seed: 21, marks: 'steppe' },
+			{ kind: 'flat', tops: ['#b4b88c', '#a8ae84'], feet: ['#cdd0b0', '#c0c4a2'], seed: 22, marks: 'steppe' },
 			{ kind: 'peaks', tops: ['#b8c0cc', '#a8b2c0'], feet: ['#d8dde4', '#ccd2da'], seed: 23 }
 		],
 		water: ['#4a7a8a', '#9ac4cc', '#2e5a6a'],
@@ -205,8 +209,8 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: 60, el: 34 },
 		fog: [70, 520],
 		sheets: [
-			{ kind: 'hills', tops: ['#8fa060', '#7f9452', '#6f8848'], feet: ['#b8bc86', '#a8b076', '#98a468'], dots: '#4f7a3a', seed: 41 },
-			{ kind: 'flat', tops: ['#c8b890', '#bcae88'], feet: ['#e2d4b4', '#d8caa8'], seed: 42 },
+			{ kind: 'hills', tops: ['#8fa060', '#7f9452', '#6f8848'], feet: ['#b8bc86', '#a8b076', '#98a468'], dots: '#4f7a3a', seed: 41, marks: 'maurya' },
+			{ kind: 'flat', tops: ['#c8b890', '#bcae88'], feet: ['#e2d4b4', '#d8caa8'], seed: 42, marks: 'maurya' },
 			{ kind: 'flat', tops: ['#e0cfb0', '#d8c8aa'], feet: ['#f0e4cc', '#ecdcc0'], seed: 43 }
 		],
 		water: ['#8a7048', '#c0a070', '#5a4428'],
@@ -221,8 +225,8 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: -60, el: 40 },
 		fog: [120, 760],
 		sheets: [
-			{ kind: 'dunes', tops: ['#e8c080', '#dcb070', '#d0a060'], feet: ['#f2d8a8', '#ecca94', '#e4bc84'], seed: 51 },
-			{ kind: 'mesa', tops: ['#c89a70', '#b88a62', '#a87a56'], feet: ['#e4c4a0', '#d8b490', '#cca480'], seed: 52 },
+			{ kind: 'dunes', tops: ['#e8c080', '#dcb070', '#d0a060'], feet: ['#f2d8a8', '#ecca94', '#e4bc84'], seed: 51, marks: 'persia' },
+			{ kind: 'mesa', tops: ['#c89a70', '#b88a62', '#a87a56'], feet: ['#e4c4a0', '#d8b490', '#cca480'], seed: 52, marks: 'persia' },
 			{ kind: 'peaks', tops: ['#c8a8a0', '#b89894'], feet: ['#ecd8cc', '#e2ccc0'], seed: 53 }
 		],
 		water: ['#4a8a90', '#a0d0d0', '#2a5a60'],
@@ -238,8 +242,8 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: 25, el: 55 },
 		fog: [100, 760],
 		sheets: [
-			{ kind: 'hills', tops: ['#9aa070', '#8a9462', '#7a8858'], feet: ['#c0c094', '#b0b486', '#a0a878'], dots: '#5a6a48', seed: 61 },
-			{ kind: 'sea', tops: ['#c8d0d8', '#b8c4d0'], feet: ['#5aa0c8', '#1f6a9a'], seed: 62 },
+			{ kind: 'hills', tops: ['#9aa070', '#8a9462', '#7a8858'], feet: ['#c0c094', '#b0b486', '#a0a878'], dots: '#5a6a48', seed: 61, marks: 'macedon' },
+			{ kind: 'peaks', tops: ['#b4bcc8', '#a2adbc', '#8f9cae'], feet: ['#dfe4ea', '#d0d8e0', '#c0cad6'], snow: true, seed: 62 },
 			{ kind: 'sea', tops: ['#d0dae2', '#c4d0dc'], feet: ['#6ab0d4', '#2a7aaa'], seed: 63 }
 		],
 		water: ['#1f6f9f', '#7ec4e4', '#0f4a74'],
@@ -351,14 +355,14 @@ export const WORLDS: Record<string, World> = {
 		tweak: { az: 40, el: 48 },
 		fog: [90, 640],
 		sheets: [
-			{ kind: 'hills', tops: ['#e8a0c0', '#d8c070', '#a0c8e8'], feet: ['#f4d0e0', '#f0e0a8', '#cce4f4'], dots: '#ffffff', seed: 131 },
-			{ kind: 'hills', tops: ['#c8b0d8', '#b8a0cc', '#a890c0'], feet: ['#ead8f0', '#e0ccea', '#d6c0e4'], dots: '#f8d0e0', seed: 132 },
-			{ kind: 'peaks', tops: ['#f0d8e8', '#e8ccdc'], feet: ['#fff4f8', '#fcecf2'], seed: 133 }
+			{ kind: 'sea', tops: ['#f6e8f0', '#ecdce8'], feet: ['#a8dce8', '#5ab4cc'], seed: 131 },
+			{ kind: 'hills', tops: ['#e8a0c0', '#d8c070', '#a0c8e8'], feet: ['#f4d0e0', '#f0e0a8', '#cce4f4'], dots: '#ffffff', seed: 132 },
+			{ kind: 'clouds', tops: ['#ffffff', '#fdf0f6', '#f2e0ee'], feet: ['#e8d4ec', '#d8c0e4'], seed: 133 }
 		],
-		water: ['#7ac0e0', '#e0f4ff', '#4a90b8'],
+		water: ['#7fd4dc', '#eefcff', '#3fa4c0'],
 		coin: 'holed',
 		metal: '#f0c860',
-		raft: 'lotus',
+		raft: 'boat',
 		stone: '#e8a0c0',
 		hook: 'bough'
 	},

@@ -2,9 +2,10 @@ import { L } from '../../core/types';
 import type { LevelFile } from '../level';
 
 /**
- * The Land of Water: Bulim, an old Chinese name for the far west, drawn here as the sea of the Greek
- * cities of Italy about 300 BC, where Paestum's Doric temples already stood. Fishing boats, olives,
- * cypress, round silver coin: record. The fisherman, the priestess and the harbour master are ours.
+ * The Land of Water: Bulim, an old Chinese name for the far west, drawn here as the Aegean shore of
+ * Macedon about 300 BC (Cassander at Pella, Demetrius Poliorcetes over the Greek cities, Olympus behind).
+ * Doric temples, the phalanx with its sarissa, the royal tumulus of Vergina, triremes, olives, cypress and
+ * round silver coin: record. The fisherman, the priestess and the harbour master are ours.
  *
  * Written by a throwaway generator from pieces (a keeper and his gate, a raft, a swing, a float, falling
  * stones); change the rows by hand freely. The marks are explained in `level.ts`.
