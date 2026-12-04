@@ -139,26 +139,44 @@ export function keepRoom(items: { key: string; at: [number, number] | null; w: n
 	return keys;
 }
 
-/** Soften the rim of a close-up sheet so it melts into the coarser ground under it. */
+let featherMask: HTMLCanvasElement | null = null;
+/**
+ * Soften the rim of a close-up sheet so it melts into the coarser ground under it.
+ * The ramp is built as one full-size mask first: `destination-in` clears everything the
+ * source does not cover, so four edge bands drawn straight onto the sheet each erased the
+ * rest of it, leaving the coarse sheet showing through the whole close-up.
+ */
 export function featherInset(canvas: HTMLCanvasElement, margin = 0.22) {
 	const c = canvas.getContext('2d');
 	if (!c) return;
 	const w = canvas.width;
 	const h = canvas.height;
-	const mx = w * margin;
-	const my = h * margin;
-	c.save();
-	c.globalCompositeOperation = 'destination-in';
-	const band = (x: number, y: number, dw: number, dh: number, x0: number, y0: number, x1: number, y1: number) => {
-		const g = c.createLinearGradient(x0, y0, x1, y1);
+	if (!w || !h) return;
+	const mx = Math.max(1, w * margin) / w;
+	const my = Math.max(1, h * margin) / h;
+	featherMask ??= document.createElement('canvas');
+	const m = featherMask;
+	m.width = w;
+	m.height = h;
+	const k = m.getContext('2d')!;
+	const ramp = (x1: number, y1: number, edge: number) => {
+		const g = k.createLinearGradient(0, 0, x1, y1);
 		g.addColorStop(0, 'rgba(0,0,0,0)');
-		g.addColorStop(1, 'rgba(0,0,0,1)');
-		c.fillStyle = g;
-		c.fillRect(x, y, dw, dh);
+		g.addColorStop(edge, 'rgba(0,0,0,1)');
+		g.addColorStop(1 - edge, 'rgba(0,0,0,1)');
+		g.addColorStop(1, 'rgba(0,0,0,0)');
+		return g;
 	};
-	band(0, 0, mx, h, 0, 0, mx, 0);
-	band(w - mx, 0, mx, h, w, 0, w - mx, 0);
-	band(0, 0, w, my, 0, 0, 0, my);
-	band(0, h - my, w, my, 0, h, 0, h - my);
+	k.fillStyle = ramp(w, 0, mx);
+	k.fillRect(0, 0, w, h);
+	k.globalCompositeOperation = 'destination-in';
+	k.fillStyle = ramp(0, h, my);
+	k.fillRect(0, 0, w, h);
+	c.save();
+	c.setTransform(1, 0, 0, 1, 0, 0);
+	c.globalCompositeOperation = 'destination-in';
+	c.drawImage(m, 0, 0);
 	c.restore();
+	m.width = 0;
+	m.height = 0;
 }

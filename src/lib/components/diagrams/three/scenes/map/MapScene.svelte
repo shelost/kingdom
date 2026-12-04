@@ -945,7 +945,7 @@
 	{inset}
 	insetAlpha={closeAlpha}
 	{insetPaint}
-	insetFeather={stablePatch ? 0.22 : 0.05}
+	insetFeather={stablePatch ? (scope === 'samhan' ? 0.06 : 0.22) : 0}
 />
 
 {#if sky}
