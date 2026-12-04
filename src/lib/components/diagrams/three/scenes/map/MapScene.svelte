@@ -41,6 +41,7 @@
 	import CosmosGods, { GOD_REALMS, type GodSpot } from './CosmosGods.svelte';
 	import CosmosHanul from './CosmosHanul.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
+	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
 
@@ -182,16 +183,103 @@
 	});
 
 	const godsOn = $derived(gods && !!hanul);
-	/** Rows of figures across a realm, front rows nearer the camera (south). */
+
+	/** Tops of Tamla's beam and its mirror in 저승, from the layer that draws them. */
+	let beamTops = $state.raw<{ living: Vec3; dead: Vec3 | null } | null>(null);
+	/** With the gods shown, the beams climb to the sky and the star palaces stand at their tops, level with the sun. */
+	const palaceUp = $derived(godsOn && hanul ? hanul.base + hanul.radius * 0.18 : null);
+
+	/**
+	 * The lights of the 3D cosmos, with Hanul: the sun over the north-east of 이승 and
+	 * the moon at its mirror over 저승, at Hanul's height; the star palaces on the beams.
+	 * Sizes follow a god's height, so a god can stand on the sun or in a palace.
+	 */
+	const sky = $derived.by(() => {
+		if (!hanul) return null;
+		const { living, dead } = discsAt(split);
+		const godH = hanul.radius * 0.34;
+		const radius = godH * 0.62;
+		const up = hanul.base + hanul.radius * 0.18;
+		const sunXY: [number, number] = [living.x + living.r * 0.5, living.y - living.r * 0.42];
+		const moonXY: [number, number] = [dead.x - (sunXY[0] - living.x), sunXY[1]];
+		const [sx, sz] = toMapWorld(...sunXY);
+		const [mx, mz] = toMapWorld(...moonXY);
+		const size = godH * 1.25;
+		/* the palaces hang at the sun's height, where the beams (stretched up by `beamTo`) end */
+		const palaces = beamTops
+			? [
+					{ key: 'sobyul', at: [beamTops.living[0], palaceUp ?? beamTops.living[1], beamTops.living[2]] as Vec3, size },
+					...(beamTops.dead ? [{ key: 'daebyul', at: [beamTops.dead[0], palaceUp ?? beamTops.dead[1], beamTops.dead[2]] as Vec3, size }] : [])
+				]
+			: [];
+		return { sun: [sx, up, sz] as Vec3, moon: [mx, up, mz] as Vec3, radius, palaces };
+	});
+
+	/**
+	 * Where each god stands. The named ones keep their own places in the story:
+	 * Haemosu on the sun and Ibiga in the sky over 이승, Haewonmek and Kangrim flying the
+	 * same way over 저승; Mujangsung at the way from 이승 into the Western Heavens, and
+	 * Hyuniong and Taripa at the way into 저승 with Yumla behind them; Habek and Yuhwa on
+	 * the Amnok; the Dragon King half in the East Sea; Sobyul in her palace over Tamla and
+	 * Daebyul in his, its mirror. The rest stand in rows in their realms.
+	 */
 	const godSpots = $derived.by((): { spots: GodSpot[]; height: number } | null => {
-		if (!godsOn || !hanul) return null;
+		if (!godsOn || !hanul || !sky) return null;
+		setFishEye(fish);
 		const { living, dead } = discsAt(split);
 		const height = hanul.radius * 0.34;
+		/** World units per sheet unit (Hanul's radius is a share of a disc's). */
+		const unit = hanul.radius / (0.58 * living.r);
+		const sheet = (world: number) => world / unit;
+		const mirror = (x: number, y: number): [number, number] => [dead.x - (x - living.x), dead.y + (y - living.y)];
 		const spots: GodSpot[] = [];
+		const named = new Set<string>();
+		const put = (id: string, at: Vec3, fly = false) => {
+			spots.push({ id, at, fly });
+			named.add(id);
+		};
+		/** On the ground at a sheet point, offset by world units east and south. */
+		const ground = (x: number, y: number, east = 0, south = 0, up = 0) => placed(x + sheet(east), y + sheet(south), up);
+		/** In the air over a sheet point. */
+		const air = (x: number, y: number, alt: number): Vec3 => {
+			const [wx, wz] = toMapWorld(x, y);
+			return [wx, alt, wz];
+		};
+		const flyAt = lift + hanul.radius * 0.5;
+
+		/* 이승's sky, and its mirror over 저승 */
+		put('haemosu', [sky.sun[0], sky.sun[1] + sky.radius * 0.9, sky.sun[2]]);
+		const ibiga: [number, number] = [living.x + living.r * 0.08, living.y + living.r * 0.12];
+		put('ibiga', air(...ibiga, flyAt), true);
+		put('haewonmek', air(...mirror(...ibiga), flyAt), true);
+		put('kangrim', [sky.moon[0] + sky.radius * 1.9, sky.moon[1] - sky.radius * 0.4, sky.moon[2] + sky.radius * 0.6], true);
+
+		/* the ways between the realms, at the lens's height */
+		const [, cy] = lensPoint(living, dead);
+		const intoHeavens = dead.x + dead.r; // the lens's east lip: 이승 ends here
+		const intoDead = living.x - living.r; // the lens's west lip: 저승 begins here
+		put('mujangsung', ground(intoHeavens, cy, height * 0.32, height * 0.15));
+		put('hyuniong', ground(intoDead, cy, -height * 0.3, -height * 0.22));
+		put('taripa', ground(intoDead, cy, -height * 0.3, height * 0.32));
+		put('yumla', ground(intoDead, cy, -height * 1.05, height * 0.05));
+
+		/* the Amnok, and the East Sea */
+		const amnok = cosmosProject(126.1, 41.0);
+		put('habek', ground(...amnok, -height * 0.2, 0));
+		put('yuhwa', ground(...amnok, height * 0.2, height * 0.06));
+		const [ex, ey] = cosmosProject(131.2, 38.6);
+		const [dx, dz] = toMapWorld(ex, ey);
+		put('dragonking', [dx, lift - height * 0.45, dz]);
+
+		/* the star palaces: on the terrace, before the hall's door */
+		for (const p of sky.palaces) put(p.key, [p.at[0], p.at[1], p.at[2] + p.size * 0.3]);
+
+		/* everyone else in rows */
 		const rows = (ids: readonly string[], cx: number, cy: number, span: number, gap: number, perRow = 5) => {
-			const n = ids.length;
+			const left = ids.filter((id) => !named.has(id));
+			const n = left.length;
 			const lines = Math.ceil(n / perRow);
-			ids.forEach((id, i) => {
+			left.forEach((id, i) => {
 				const row = Math.floor(i / perRow);
 				const inRow = Math.min(perRow, n - row * perRow);
 				const col = i - row * perRow;
@@ -200,8 +288,8 @@
 				spots.push({ id, at: placed(x, y, 0) });
 			});
 		};
-		rows(GOD_REALMS.living, living.x + living.r * 0.12, living.y - living.r * 0.05, living.r * 1.05, living.r * 0.32, 4);
-		rows(GOD_REALMS.dead, dead.x - dead.r * 0.08, dead.y - dead.r * 0.05, dead.r * 1.1, dead.r * 0.3, 5);
+		rows(GOD_REALMS.living, living.x + living.r * 0.12, living.y + living.r * 0.35, living.r * 0.9, living.r * 0.32, 4);
+		rows(GOD_REALMS.dead, dead.x - dead.r * 0.12, dead.y + dead.r * 0.35, dead.r * 0.9, dead.r * 0.3, 4);
 		const [lx, ly] = lensPoint(living, dead);
 		rows(GOD_REALMS.heavens, lx, ly + living.r * 0.12, 1000, 0, 3);
 		/* On Hanul's clouds, in two rows round its middle. */
@@ -477,6 +565,8 @@
 	{field}
 	{lift}
 	{skyBase}
+	bind:beamTops
+	beamTo={palaceUp}
 	mythLabels={!select && (labels || godsOn)}
 	realmsOnly={godsOn}
 	{rulers}
@@ -498,6 +588,10 @@
 	{insetPaint}
 	insetFeather={!!stablePatch && scope !== 'samhan'}
 />
+
+{#if sky}
+	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} opacity={Math.max(0, (split - 0.6) / 0.4)} />
+{/if}
 
 {#if godSpots}
 	<CosmosGods spots={godSpots.spots} height={godSpots.height} {ko} {onwiki} />

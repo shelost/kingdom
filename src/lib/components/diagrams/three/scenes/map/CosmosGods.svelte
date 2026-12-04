@@ -15,7 +15,8 @@
 		dead: ['daebyul', 'yumla', 'bari', 'gusamsin', 'kangrim', 'haewonmek', 'taripa', 'hyuniong', 'mujangsung']
 	} as const;
 
-	export type GodSpot = { id: string; at: Vec3 };
+	/** `fly`: the god is in the air and drifts up and down a little. */
+	export type GodSpot = { id: string; at: Vec3; fly?: boolean };
 </script>
 
 <script lang="ts">
@@ -24,11 +25,12 @@
 	 * models as on the attire stage, standing in their realms at map scale, each
 	 * with its name. The hall's code is large, so it loads only when this view is on.
 	 */
-	import { T, useThrelte } from '@threlte/core';
+	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
 	import KitLabel from '../../KitLabel.svelte';
 	import { byId } from '$lib/people';
+	import { ambientBeat } from './ambient';
 
 	let {
 		spots,
@@ -52,7 +54,7 @@
 		return byId.has(w) ? w : null;
 	};
 
-	type Built = { id: string; group: THREE.Group; en: string; ko: string; tall: number };
+	type Built = { id: string; group: THREE.Group; en: string; ko: string; tall: number; lit: boolean };
 	let built = $state.raw<Built[]>([]);
 	let gone = false;
 
@@ -75,7 +77,7 @@
 	$effect(() => {
 		const ids = cast.split(',').filter(Boolean);
 		let cancelled = false;
-		void Promise.all([import('$lib/stage/build/attireHall'), import('$lib/games/cast/kits')]).then(([hall, cast]) => {
+		void Promise.all([import('$lib/stage/build/attireHall'), import('$lib/games/cast/kits'), import('$lib/stage/build/godEffects')]).then(([hall, cast, fx]) => {
 			if (cancelled || gone) return;
 			const mats = cast.castMats();
 			const out: Built[] = [];
@@ -85,7 +87,9 @@
 				const group = c.spec.make(mats);
 				const box = new THREE.Box3().setFromObject(group);
 				const tall = Math.max(0.5, box.max.y - Math.min(0, box.min.y));
-				out.push({ id, group, en: c.spec.en.split(/[,(]/)[0].trim(), ko: c.spec.ko, tall });
+				// fire, lightning, weather: added after the figure is measured, so they do not change its size
+				const lit = !!fx.addGodEffects(id, group);
+				out.push({ id, group, en: c.spec.en.split(/[,(]/)[0].trim(), ko: c.spec.ko, tall, lit });
 			}
 			const old = built;
 			built = out;
@@ -107,14 +111,34 @@
 				const s = spots.find((p) => p.id === b.id);
 				if (!s) return null;
 				const k = height / b.tall;
-				return { ...b, name: ko ? b.ko : b.en, at: s.at, k, head: [s.at[0], s.at[1] + height * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id) };
+				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + height * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id) };
 			})
 			.filter((p) => p !== null)
 	);
+
+	/**
+	 * The effects move themselves each frame they are drawn, and the flying gods drift;
+	 * the map draws on demand, so ask for a frame on the map's shared beat while any are shown.
+	 */
+	let drift = $state(0);
+	const moves = $derived(placed.some((p) => p.lit || p.fly));
+	const beat = ambientBeat();
+	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	useTask(
+		() => {
+			if (!moves || still || document.hidden) return;
+			if (!beat()) return;
+			drift = performance.now() / 1000;
+			invalidate();
+		},
+		{ autoInvalidate: false }
+	);
+	const bob = (p: { at: Vec3; fly: boolean; id: string }): Vec3 =>
+		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + p.id.length) * height * 0.06, p.at[2]] : p.at;
 </script>
 
 {#each placed as p (p.id)}
-	<T.Group position={p.at} scale={p.k}>
+	<T.Group position={bob(p)} scale={p.k}>
 		<T is={p.group} />
 	</T.Group>
 	<KitLabel at={p.head} tone="note" size="xs" moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>

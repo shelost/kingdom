@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace } from 'three';
+	import { AdditiveBlending, CanvasTexture, NormalBlending, DoubleSide, SRGBColorSpace } from 'three';
 	import {
 		SAMHAN_GOLD_YEAR,
 		SAMHAN_LINE,
@@ -18,6 +18,7 @@
 		SKY_HEIGHT,
 		TAMLA_AT,
 		cosmosProject,
+		discsAt,
 		scopeFrame,
 		setCosmosSplit,
 		setFishEye,
@@ -72,7 +73,9 @@
 		inset = null,
 		insetAlpha = 0,
 		insetPaint = 2048,
-		insetFeather = false
+		insetFeather = false,
+		beamTops = $bindable(null),
+		beamTo = null
 	}: {
 		year: number;
 		ko?: boolean;
@@ -125,6 +128,10 @@
 		insetPaint?: number;
 		/** A zoom patch melts at the rim. The resting sheet stays solid. */
 		insetFeather?: boolean;
+		/** Out: the top of Tamla's beam, and of its mirror in 저승 on the cosmos frame, where the star palaces stand. */
+		beamTops?: { living: Vec3; dead: Vec3 | null } | null;
+		/** A world height the beams reach up to, when the star palaces stand in the sky; null keeps their own height. */
+		beamTo?: number | null;
 	} = $props();
 
 	const kit = getKit();
@@ -733,7 +740,69 @@
 		const ground = lift + (field ? Math.max(0, heightAt(field, x, y)) : 0);
 		return { wx, wz, ground };
 	});
+	/**
+	 * Tamla's mirror in 저승 (as `flipToDead`): the same beam, where Daebyul's palace
+	 * stands as Sobyul's stands over Tamla. On the cosmos frame only, once the worlds have split.
+	 */
+	const tamlaDead = $derived.by(() => {
+		if (scope !== 'cosmos' || split < 0.5) return null;
+		setFishEye(fish);
+		const [x, y] = cosmosProject(...TAMLA_AT);
+		const { living, dead } = discsAt(split);
+		const fx = dead.x - (x - living.x);
+		const fy = dead.y + (y - living.y);
+		const [wx, wz] = toMapWorld(fx, fy);
+		const ground = lift + (field ? Math.max(0, heightAt(field, fx, fy)) : 0);
+		return { wx, wz, ground };
+	});
+	/** The shaft's top: its cylinder stands from the ground to just under the beam's height. */
+	/** The shaft's height in the beam's own units: its own, or up to `beamTo` when the palaces are in the sky. */
+	function shaftH(ground: number): number {
+		const own = beacon.current[0];
+		return beamTo == null ? own : Math.max(own, (beamTo - ground) / beaconShrink);
+	}
+	$effect(() => {
+		const on = scope !== 'samhan' && !!texture && !!ground;
+		const top = (g: number) => g + shaftH(g) * 0.98 * beaconShrink;
+		beamTops = on
+			? {
+					living: [tamla.wx, top(tamla.ground), tamla.wz],
+					dead: tamlaDead ? [tamlaDead.wx, top(tamlaDead.ground), tamlaDead.wz] : null
+				}
+			: null;
+	});
 </script>
+
+{#snippet beam(at: { wx: number; wz: number; ground: number })}
+	<!-- Tamla: orange light — a bright pool on the island, a thick shaft, a wide bloom -->
+	<T.Group position={[at.wx, at.ground, at.wz]} scale={beaconShrink}>
+		<T.Mesh position.y={beacon.current[1] * 0.15} scale={[beacon.current[1] * 3.2, beacon.current[1] * 0.45, beacon.current[1] * 3.2]}>
+			<T.SphereGeometry args={[1, 24, 16]} />
+			<T.MeshBasicMaterial color="#ff8c00" transparent opacity={0.9 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+		</T.Mesh>
+		{@const h = shaftH(at.ground)}
+		<T.Mesh position.y={h * 0.48} scale={[beacon.current[1] * 0.7, h, beacon.current[1] * 0.7]}>
+			<T.CylinderGeometry args={[0.55, 1, 1, 20, 1, true]} />
+			<!-- in the gods view the core is painted, not added, so it stays orange over the pale sheet of 이승 -->
+			<T.MeshBasicMaterial color="#ff7a00" transparent opacity={(beamTo == null ? 0.95 : 0.8) * fade.current * split} depthWrite={false} toneMapped={false} blending={beamTo == null ? AdditiveBlending : NormalBlending} />
+		</T.Mesh>
+		<T.Mesh position.y={h * 0.42} scale={[beacon.current[1] * 1.8, h * 0.9, beacon.current[1] * 1.8]}>
+			<T.CylinderGeometry args={[0.7, 1.15, 1, 20, 1, true]} />
+			<T.MeshBasicMaterial color="#ff9a1a" transparent opacity={0.55 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+		</T.Mesh>
+		<T.Mesh position.y={beacon.current[0] * 0.55} scale={[beacon.current[1] * 2.6, beacon.current[1] * 2.6, beacon.current[1] * 2.6]}>
+			<T.SphereGeometry args={[1, 20, 16]} />
+			<T.MeshBasicMaterial color="#ffb020" transparent opacity={0.5 * fade.current * split} depthWrite={false} toneMapped={false} blending={AdditiveBlending} />
+		</T.Mesh>
+		<T.PointLight
+			color="#ff7a00"
+			intensity={(scope === 'cosmos' ? 26 : scope === 'world' ? 12 : 5) * split}
+			distance={(scope === 'cosmos' ? 70 : scope === 'world' ? 28 : 10) * beaconShrink}
+			decay={2}
+			position={[0, beacon.current[0] * 0.7, 0]}
+		/>
+	</T.Group>
+{/snippet}
 
 {#if texture && pangaeaTex && ground && fade.current > 0.001}
 	<T.Group position.y={lift}>
@@ -787,60 +856,10 @@
 			<T.CylinderGeometry args={[1, 1, 1, 8, 1, true]} />
 			<T.MeshBasicMaterial color="#f2c14e" transparent opacity={0.5 * fade.current * split} depthWrite={false} toneMapped={false} />
 		</T.Mesh>
-		<!-- Tamla: orange light — a bright pool on the island, a thick shaft, a wide bloom -->
-		<T.Group position={[tamla.wx, tamla.ground, tamla.wz]} scale={beaconShrink}>
-			<T.Mesh position.y={beacon.current[1] * 0.15} scale={[beacon.current[1] * 3.2, beacon.current[1] * 0.45, beacon.current[1] * 3.2]}>
-				<T.SphereGeometry args={[1, 24, 16]} />
-				<T.MeshBasicMaterial
-					color="#ff8c00"
-					transparent
-					opacity={0.9 * fade.current * split}
-					depthWrite={false}
-					toneMapped={false}
-					blending={AdditiveBlending}
-				/>
-			</T.Mesh>
-			<T.Mesh position.y={beacon.current[0] * 0.48} scale={[beacon.current[1] * 0.7, beacon.current[0], beacon.current[1] * 0.7]}>
-				<T.CylinderGeometry args={[0.55, 1, 1, 20, 1, true]} />
-				<T.MeshBasicMaterial
-					color="#ff7a00"
-					transparent
-					opacity={0.95 * fade.current * split}
-					depthWrite={false}
-					toneMapped={false}
-					blending={AdditiveBlending}
-				/>
-			</T.Mesh>
-			<T.Mesh position.y={beacon.current[0] * 0.42} scale={[beacon.current[1] * 1.8, beacon.current[0] * 0.9, beacon.current[1] * 1.8]}>
-				<T.CylinderGeometry args={[0.7, 1.15, 1, 20, 1, true]} />
-				<T.MeshBasicMaterial
-					color="#ff9a1a"
-					transparent
-					opacity={0.55 * fade.current * split}
-					depthWrite={false}
-					toneMapped={false}
-					blending={AdditiveBlending}
-				/>
-			</T.Mesh>
-			<T.Mesh position.y={beacon.current[0] * 0.55} scale={[beacon.current[1] * 2.6, beacon.current[1] * 2.6, beacon.current[1] * 2.6]}>
-				<T.SphereGeometry args={[1, 20, 16]} />
-				<T.MeshBasicMaterial
-					color="#ffb020"
-					transparent
-					opacity={0.5 * fade.current * split}
-					depthWrite={false}
-					toneMapped={false}
-					blending={AdditiveBlending}
-				/>
-			</T.Mesh>
-			<T.PointLight
-				color="#ff7a00"
-				intensity={(scope === 'cosmos' ? 26 : scope === 'world' ? 12 : 5) * split}
-				distance={(scope === 'cosmos' ? 70 : scope === 'world' ? 28 : 10) * beaconShrink}
-				decay={2}
-				position={[0, beacon.current[0] * 0.7, 0]}
-			/>
-		</T.Group>
+		{@render beam(tamla)}
+		{#if tamlaDead}
+			{@render beam(tamlaDead)}
+		{/if}
 	{/if}
 {/if}
 

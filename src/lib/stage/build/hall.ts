@@ -3,6 +3,7 @@ import { at, box } from './kit';
 import { startSite, assemble } from './common';
 import type { BuildOptions, Gallery, GalleryItem, GallerySort, LabelStatus, SiteBuild, View } from './types';
 import { crownMaterials } from './crownModels';
+import { addGodEffects } from './godEffects';
 import { JUMONG_BOW, relicMaterials, type RelicMats } from './relicModels';
 import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothGeo, windify } from './relicSurface';
 
@@ -588,6 +589,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		proxy.userData.exhibit = ex.id;
 		unit.add(proxy);
 		proxies.push(proxy);
+		// a god's fire, lightning or weather, added after the stand and the click box were fitted to the figure
+		addGodEffects(ex.id, piece);
 
 		group.add(unit);
 		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false });

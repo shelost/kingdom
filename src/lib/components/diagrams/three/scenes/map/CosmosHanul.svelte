@@ -68,15 +68,15 @@
 		let s = 4242;
 		const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
 		const out: { x: number; z: number; y: number; w: number; tex: number }[] = [];
-		const ring = 11;
+		const ring = 14;
 		for (let i = 0; i < ring; i++) {
 			const a = (i / ring) * Math.PI * 2 + rnd() * 0.3;
 			const d = 0.78 + rnd() * 0.2;
 			out.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: rnd() * 0.08, w: 0.42 + rnd() * 0.22, tex: i % textures.length });
 		}
-		for (let i = 0; i < 4; i++) {
+		for (let i = 0; i < 7; i++) {
 			const a = rnd() * Math.PI * 2;
-			const d = 0.2 + rnd() * 0.35;
+			const d = 0.15 + rnd() * 0.45;
 			out.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: 0.04 + rnd() * 0.08, w: 0.34 + rnd() * 0.16, tex: (i + 2) % textures.length });
 		}
 		return out;
