@@ -218,6 +218,31 @@
 				"--strictPort"
 			],
 			"port": 5197
+		},
+		{
+			"name": "prod-preview",
+			"runtimeExecutable": "npx",
+			"runtimeArgs": [
+				"vite",
+				"preview",
+				"--port",
+				"4173",
+				"--strictPort"
+			],
+			"port": 4173
+		},
+		{
+			"name": "dev-perf",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": [
+				"run",
+				"dev",
+				"--",
+				"--port",
+				"5177",
+				"--strictPort"
+			],
+			"port": 5177
 		}
 	]
 }

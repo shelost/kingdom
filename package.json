@@ -13,6 +13,7 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"sync-temp": "node scripts/sync-temp-deploy.mjs",
 		"test": "vitest run",
+		"budget": "node scripts/route-budget.mjs",
 		"ios": "cap sync ios && cap open ios"
 	},
 	"devDependencies": {

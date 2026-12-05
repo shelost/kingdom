@@ -144,6 +144,15 @@ hairlines instead of boxes, small radii, almost no shadow. */
 	--duration-slow: 350ms;
 	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	/* Things that slide to a new place (the nav highlight): a spring that arrives fast and settles with a hair of overshoot. */
+	--duration-glide: 420ms;
+	--ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+	:root {
+		--ease-spring: linear(0, 0.03 3%, 0.104 6%, 0.203 9%, 0.311 12%, 0.456 16%, 0.588 20%, 0.725 25%, 0.829 30%, 0.914 36%, 0.966 42%, 0.999 50%, 1.01 58%, 1.01 68%, 1.005 80%, 1);
+	}
 }
 
 /* Desktop TOC open: push plate + corner cards with the reading column,
@@ -511,39 +520,6 @@ Landscape phone art is capped so a 3:2 reel never eats half the scroll forever. 
 
 /* Scroll reveals are applied from JS (see $lib/reveal) so that content is
 never left invisible when scripting or IntersectionObserver is unavailable. */
-
-/*
-* Page transitions (+layout.svelte, onNavigate): the page cross-fades with a
-* slight rise; the nav, tab bar and load bar hold still and show only their
-* live state, so the nav's indicator glides as it always has.
-*/
-::view-transition-old(root) {
-	animation: 140ms cubic-bezier(0.4, 0, 1, 1) both page-out;
-}
-::view-transition-new(root) {
-	animation: 220ms cubic-bezier(0, 0, 0.2, 1) 40ms both page-in;
-}
-::view-transition-old(site-nav),
-::view-transition-old(tab-bar),
-::view-transition-old(nav-progress) {
-	display: none;
-}
-::view-transition-new(site-nav),
-::view-transition-new(tab-bar),
-::view-transition-new(nav-progress) {
-	animation: none;
-}
-@keyframes page-out {
-	to {
-		opacity: 0;
-	}
-}
-@keyframes page-in {
-	from {
-		opacity: 0;
-		transform: translateY(6px);
-	}
-}
 
 @media (prefers-reduced-motion: reduce) {
 	html {

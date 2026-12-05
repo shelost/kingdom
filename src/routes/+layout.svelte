@@ -1,9 +1,9 @@
 <script lang="ts">
 	import '../app.scss';
 	import '$lib/components/diagrams/orgChartTheme.scss';
-	import { beforeNavigate, goto, onNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
 	import Momal from '$lib/components/Momal.svelte';
@@ -16,6 +16,7 @@
 	import { bindLangSync, EP_QUERY, loadLang, VIEW_QUERY, reading } from '$lib/readingState.svelte';
 	import { loadAnimated } from '$lib/motionUi.svelte';
 	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
+	import { afterPaint, perfDrop, perfEnd, perfStart } from '$lib/perf';
 
 	let { children } = $props();
 
@@ -65,25 +66,51 @@
 		});
 	});
 
-	/* Moving between pages cross-fades (app.scss, "Page transitions"); the nav and tab
-	   bar hold still. Only a change of page: a new article or episode on the same
-	   page has its own motion. onNavigate runs once the next page's code and data are
-	   in, so the old page is held only for the instant the new one takes to render. */
-	onNavigate((nav) => {
-		if (!document.startViewTransition || !nav.from || !nav.to) return;
-		if (nav.from.url.pathname === nav.to.url.pathname) return;
-		if (document.visibilityState === 'hidden') return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		return new Promise((resolve) => {
-			/* The browser captures the old page on its next frame. Where no frame comes
-			   (a page drawn offscreen), the new page still lands; it just doesn't fade. */
-			const fallback = setTimeout(resolve, 200);
-			document.startViewTransition(async () => {
-				clearTimeout(fallback);
-				resolve();
-				await nav.complete;
-			});
-		});
+	/*
+	 * Moving between pages: the old page dims the moment a link is taken, and the new one
+	 * fades in when it lands. Only the page fades. The nav, the tab bar and the load bar
+	 * are never held, so the nav's highlight glides through even while a heavy page mounts.
+	 * Both fades are opacity alone, which the compositor runs without the main thread; a
+	 * transform here would re-anchor every fixed panel inside the page for its length.
+	 * A new article or episode on the same page has its own motion and is left alone.
+	 */
+	let pageEl = $state<HTMLElement>();
+	let leaving: Animation[] = [];
+
+	const still = () =>
+		document.visibilityState === 'hidden' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function settle() {
+		for (const a of leaving) a.cancel();
+		leaving = [];
+	}
+
+	$effect(() => {
+		const from = navigating.from?.url.pathname;
+		const to = navigating.to?.url.pathname;
+		if (from == null || to == null || from === to) return;
+		perfStart('hop');
+		if (pageEl && !still())
+			leaving = [...pageEl.children].map((el) =>
+				el.animate({ opacity: [1, 0.4] }, { duration: 180, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
+			);
+		// landed, failed or cancelled: a page still standing comes back to full strength
+		return settle;
+	});
+
+	afterNavigate((nav) => {
+		if (!nav.from || !nav.to || nav.from.url.pathname === nav.to.url.pathname) {
+			perfDrop('hop');
+			return;
+		}
+		const detail = { from: nav.from.url.pathname, to: nav.to.url.pathname, type: nav.type };
+		void afterPaint().then(() => perfEnd('hop', detail));
+		if (!pageEl || still()) return;
+		const rising = [...pageEl.children].map((el) =>
+			el.animate({ opacity: [0, 1] }, { duration: 200, easing: 'cubic-bezier(0, 0, 0.2, 1)' })
+		);
+		// an animation starts on a frame; where none comes (a page drawn offscreen), never leave the page unseen
+		setTimeout(() => rising.forEach((a) => a.playState !== 'finished' && a.cancel()), 450);
 	});
 
 	/* Inside the iOS app: lift the launch screen, keep the status bar readable. */
@@ -156,12 +183,12 @@
 {#if !bare}
 	<div class="rail" aria-hidden="true"></div>
 
-	<SiteNav transitionName="site-nav" />
+	<SiteNav />
 	{#if !onChronicle}
 		<SiteChrome />
 	{/if}
 {/if}
-{@render children()}
+<div class="page" bind:this={pageEl}>{@render children()}</div>
 {#if !bare}
 	<MobileTabBar />
 	<ImageLightbox />
@@ -173,3 +200,10 @@
 	{/if}
 	<Momal />
 {/if}
+
+<style>
+	/* Only a handle on the page's own elements for the fade between pages; it draws no box. */
+	.page {
+		display: contents;
+	}
+</style>

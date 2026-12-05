@@ -12,13 +12,33 @@
 	 * it floats centred over the page: the root layout renders that one for every
 	 * page but the chronicle, and pages hold its room with `SiteNavSpace`.
 	 */
-	/** `transitionName` keeps the site's one nav still while pages cross-fade (only the layout's sets it). */
-	let { inline = false, transitionName }: { inline?: boolean; transitionName?: string } = $props();
+	let { inline = false }: { inline?: boolean } = $props();
 
 	const menuId = $props.id();
 
-	/** Where we are going wins, so the highlight slides on click, not when the page lands. */
-	let path = $derived(navigating.to?.url.pathname ?? page.url.pathname);
+	/**
+	 * A link the pointer has gone down on, before the click that follows. The highlight
+	 * leaves at the press, roughly a tenth of a second ahead of the click.
+	 */
+	let pressed = $state<string | null>(null);
+
+	/** Where we are going wins, so the highlight slides on the press, not when the page lands. */
+	let path = $derived(pressed ?? navigating.to?.url.pathname ?? page.url.pathname);
+
+	function press(e: PointerEvent, href: string) {
+		// a finger may be starting a scroll of the pill; a modified click opens elsewhere
+		if (e.pointerType === 'touch' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		pressed = new URL(href, location.href).pathname;
+		const release = () => {
+			window.removeEventListener('pointerup', release);
+			window.removeEventListener('pointercancel', release);
+			// by now the click has started its navigation and `navigating` carries the target;
+			// a press dragged off the link started none, and the highlight goes home
+			setTimeout(() => (pressed = null), 120);
+		};
+		window.addEventListener('pointerup', release);
+		window.addEventListener('pointercancel', release);
+	}
 	let ko = $derived(koChrome());
 
 	function entry(link: SiteLink) {
@@ -48,6 +68,19 @@
 
 	/** The sliding highlight's box, in the nav's own coordinates. */
 	let box = $state({ x: 0, y: 0, w: 0, h: 0 });
+	/** A link's height: the highlight is drawn at this size and scaled to whatever it sits on. */
+	let unit = $state(0);
+	/**
+	 * The highlight is two round caps and a stretched middle, so only transforms move it:
+	 * the slide runs on the compositor and keeps going while the next page mounts.
+	 */
+	let shape = $derived.by(() => {
+		const k = unit && box.h ? box.h / unit : 1;
+		const span = box.w / k;
+		const r = unit / 2;
+		// the middle laps a pixel under each cap, so no seam shows between them
+		return { k, mid: Math.max(0, span - 2 * r + 2) / 100, end: Math.max(0, span - 2 * r) };
+	});
 	let shown = $state(false);
 	/** Off for the first placement, so the highlight appears in place instead of sliding in from 0. */
 	let glide = $state(false);
@@ -57,6 +90,7 @@
 		const el = index >= 0 ? anchors[index] : onMenu ? moreButton : undefined;
 		shown = !!el;
 		if (!el) return;
+		unit = anchors[0]?.offsetHeight || el.offsetHeight;
 		box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
 		if (!glide) requestAnimationFrame(() => (glide = true));
 	}
@@ -161,7 +195,6 @@
 <nav
 	class="site-nav surface"
 	class:inline
-	style:view-transition-name={transitionName}
 	aria-label={ko ? '사이트' : 'Site'}
 	{@attach track}
 >
@@ -169,15 +202,19 @@
 		class="indicator"
 		class:shown
 		class:glide
-		style:width="{box.w}px"
-		style:height="{box.h}px"
-		style:transform="translate3d({box.x}px, {box.y}px, 0)"
+		style:--unit="{unit}px"
+		style:transform="translate3d({box.x}px, {box.y}px, 0) scale({shape.k})"
 		aria-hidden="true"
-	></span>
+	>
+		<span class="mid" style:transform="translate3d({unit / 2 - 1}px, 0, 0) scaleX({shape.mid})"></span>
+		<span class="cap"></span>
+		<span class="cap end" style:transform="translate3d({unit / 2 + shape.end}px, 0, 0)"></span>
+	</span>
 	{#each links as link, i (link.href)}
 		<a
 			href={link.href}
 			bind:this={anchors[i]}
+			onpointerdown={(e) => press(e, link.href)}
 			class:active={link.active}
 			aria-current={link.active ? 'page' : undefined}>{link.label}</a
 		>
@@ -244,7 +281,7 @@
 	/* Opaque floating pill — segments glide under a solid highlight. */
 
 	.site-nav {
-		--glide: var(--duration-slow) var(--ease-out);
+		--glide: var(--duration-glide) var(--ease-spring);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -302,16 +339,21 @@
 		flex-wrap: wrap;
 	}
 
-	/* One highlight for the whole nav; it glides to the active link on the compositor. */
+	/*
+	One highlight for the whole nav; it glides to the active link on the compositor.
+	It is drawn one link tall (`--unit`) as a left cap, a 100px middle and a right cap.
+	The script scales the whole to the height it sits on, stretches the middle and
+	carries the right cap to the far end. Nothing is laid out again while it moves.
+	*/
 
 	.indicator {
 		position: absolute;
 		top: 0;
 		left: 0;
 		z-index: 0;
-		border-radius: var(--radius-pill);
-		background: var(--highlight);
-		box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--highlight) 60%, transparent);
+		width: 0;
+		height: var(--unit, 0px);
+		transform-origin: 0 0;
 		opacity: 0;
 		pointer-events: none;
 		will-change: transform;
@@ -320,7 +362,31 @@
 			opacity: 1;
 		}
 		&.glide {
-			transition: transform var(--glide), width var(--glide), height var(--glide), opacity 0.25s var(--ease);
+			transition: transform var(--glide), opacity 0.25s var(--ease);
+		}
+		& .mid, & .cap {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 100%;
+			background: var(--highlight);
+			/* the same colour as the fill, so where one piece's shadow falls on the next nothing shows */
+			box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--highlight) 60%, transparent);
+			will-change: transform;
+		}
+		& .mid {
+			width: 100px;
+			transform-origin: 0 50%;
+		}
+		& .cap {
+			width: calc(var(--unit, 0px) / 2);
+			border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+		}
+		& .cap.end {
+			border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+		}
+		&.glide .mid, &.glide .cap {
+			transition: transform var(--glide);
 		}
 	}
 
@@ -530,6 +596,9 @@
 	@media (prefers-reduced-motion: reduce) {
 		.indicator.glide {
 			transition: opacity 0.2s var(--ease);
+			& .mid, & .cap {
+				transition: none;
+			}
 		}
 		.site-menu {
 			transform: none;

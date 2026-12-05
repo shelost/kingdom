@@ -153,6 +153,8 @@
 	let simMode = $state<'grounds' | 'board'>('grounds');
 	let labels = $state(true);
 	let busy = $state(true);
+	/** The canvas could not start (no WebGL, or the scene broke): say so instead of raising walls forever. */
+	let noGl = $state(false);
 	let views = $state<View[]>([]);
 	/** A figure's studio offers his moves and faces; what he is doing now. */
 	let figure = $state<FigureControls | null>(null);
@@ -704,6 +706,7 @@
 				}}
 				onapi={(a) => (api = a)}
 				ongo={go}
+				onfail={() => (noGl = true)}
 			/>
 		{/if}
 
@@ -711,7 +714,13 @@
 			<PlacesHome {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} onpick={pick} onclose={() => (placesHome = false)} />
 		{/if}
 
-		{#if showGrounds && !placesHome && (busy || !Stage)}
+		{#if showGrounds && !placesHome && noGl}
+			<p class="busy no-gl">
+				{reading.lang === 'ko'
+					? '이 브라우저에서는 3D를 그릴 수 없습니다. 하드웨어 가속을 켜거나 다른 브라우저로 열어 주세요.'
+					: 'This browser cannot draw 3D here. Turn on hardware acceleration, or open the page in another browser.'}
+			</p>
+		{:else if showGrounds && !placesHome && (busy || !Stage)}
 			<p class="busy"><span class="spinner" aria-hidden="true"></span>Raising the walls…</p>
 		{:else if showGrounds && missing}
 			<p class="busy">This site is still being rebuilt.</p>
@@ -1193,6 +1202,17 @@
 		background: color-mix(in srgb, #e9e2d2 50%, transparent);
 		pointer-events: none;
 		animation: fade-in 0.4s var(--spring) both;
+	}
+
+	.busy.no-gl {
+		padding: 0 1.5rem;
+		text-align: center;
+		text-wrap: balance;
+		@media (min-width: 721px) {
+			.side-open & {
+				padding-right: calc(var(--side-w) + var(--gap) * 2 + 1.5rem);
+			}
+		}
 	}
 
 	.spinner {

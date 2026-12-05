@@ -7,6 +7,7 @@
 	import { Canvas } from '@threlte/core';
 	import { NoToneMapping, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
+	import GlGate from '$lib/three/GlGate.svelte';
 	import KitRig from './KitRig.svelte';
 	import type { CanvasProps } from './kit.svelte';
 
@@ -26,17 +27,19 @@
 </script>
 
 <div class="kit-scene">
-	<Canvas
-		{createRenderer}
-		renderMode="on-demand"
-		dpr={[1, 2]}
-		shadows={SCENE_SHADOWS}
-		toneMapping={NoToneMapping}
-	>
-		<KitRig {...rig} {layer}>
-			<Scene {...sceneProps} />
-		</KitRig>
-	</Canvas>
+	<GlGate>
+		<Canvas
+			{createRenderer}
+			renderMode="on-demand"
+			dpr={[1, 2]}
+			shadows={SCENE_SHADOWS}
+			toneMapping={NoToneMapping}
+		>
+			<KitRig {...rig} {layer}>
+				<Scene {...sceneProps} />
+			</KitRig>
+		</Canvas>
+	</GlGate>
 	<div class="kit-layer" bind:this={layer}></div>
 </div>
 
