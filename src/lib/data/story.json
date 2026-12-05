@@ -92915,6 +92915,21 @@
 						]
 					},
 					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"당인은 천명을 위해 싸우고.",
+							"왜인은 왜왕을 위해 싸우고.",
+							"우리는? 우린 그냥 살아남기 위해 싸우지."
+						],
+						"en": [
+							"The West fights for its Mandate of Heaven.",
+							"The East fights for its Emperor.",
+							"And us? We fight just to fucking survive."
+						]
+					},
+					{
 						"kind": "scene",
 						"label": "The Moon Palace",
 						"ko": "월성"
