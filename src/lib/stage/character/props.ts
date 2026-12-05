@@ -27,7 +27,7 @@ const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** The basket: where its mouth is, which way the mouth looks, and the two directions across it. */
 export const BASKET = (() => {
-	const rim: V3 = [-0.262, 0.985, 0.15];
+	const rim: V3 = [-0.25, 0.985, 0.15];
 	const up = norm([-0.26, 1, 0.28]);
 	// across the mouth: toward the body, and back
 	const d = dot([1, 0, 0], up);
@@ -74,11 +74,11 @@ export function strap(): THREE.BufferGeometry {
 		p(-0.122, 1.05, 0.014),
 		p(-0.126, 1.13, 0.01),
 		p(-0.128, 1.21),
-		p(-0.124, 1.28),
-		q(-Math.PI / 2 + 0.5, 1.333),
-		q(-Math.PI / 2, 1.3365),
-		q(-Math.PI / 2 - 0.55, 1.33),
-		q(-2.5, 1.27),
+		p(-0.124, 1.255),
+		q(-Math.PI / 2 + 0.5, 1.302),
+		q(-Math.PI / 2, 1.306),
+		q(-Math.PI / 2 - 0.55, 1.3),
+		q(-2.5, 1.25),
 		q(-2.42, 1.18),
 		q(-2.25, 1.08),
 		q(-1.95, 0.99, 0.01),
@@ -102,7 +102,7 @@ export function strap(): THREE.BufferGeometry {
 
 /** The frayed straw ends where the sling is knotted on the shoulder. */
 export function strapTuft(): THREE.BufferGeometry {
-	const base = robePoint(-Math.PI / 2 + 0.1, 1.3365, 0.009, [0, 0, 0]);
+	const base = robePoint(-Math.PI / 2 + 0.1, 1.306, 0.009, [0, 0, 0]);
 	const r = rand(41);
 	const list: THREE.BufferGeometry[] = [];
 	for (let i = 0; i < 9; i++) {

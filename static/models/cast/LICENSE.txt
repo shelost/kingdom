@@ -1,0 +1,4 @@
+The files here are fitted bodies for the cast, made by scripts/build-cast-body.mjs from
+Quaternius's "Universal Base Characters" pack (https://quaternius.com/packs/universalbasecharacters.html),
+which is released under CC0 1.0 (see ../ubc/LICENSE.txt). Each holds the arms and hands of one
+figure, warped to that figure's height, weight and joints: positions, normals and skin weights.

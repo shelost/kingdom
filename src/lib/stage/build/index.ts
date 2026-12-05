@@ -19,6 +19,7 @@ import { buildCrowns } from './crownHall';
 import { buildAttire } from './attireHall';
 import { buildHallakgungi } from './cast';
 import { loadBodies } from './attireBody';
+import { loadSkin } from '../character/rig';
 
 const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	moon: buildMoon,
@@ -46,8 +47,9 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	hallakgungi: buildHallakgungi
 };
 
-/** Whatever a site must fetch before it can be built. The hall of dress stands its clothes on modelled bodies. */
+/** Whatever a site must fetch before it can be built. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands. */
 export function prepareSite(id: StageSiteId): Promise<unknown> | null {
+	if (id === 'hallakgungi' || id === 'paektu') return loadSkin();
 	return id === 'attire' ? loadBodies() : null;
 }
 

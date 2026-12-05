@@ -41,6 +41,8 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	}
 
 	const figure = hallakgungi();
+	// for trying poses from the console: `__figure.alive = false; __figure.rig.turn('upperarm_l', 0, 0, -1)`
+	if (import.meta.env.DEV) (globalThis as { __figure?: unknown }).__figure = figure;
 	figure.group.position.y = PLINTH;
 	group.add(figure.group);
 	s.root.add(group);

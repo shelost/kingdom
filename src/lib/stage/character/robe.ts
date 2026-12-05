@@ -1,66 +1,68 @@
 import * as THREE from 'three';
 import { noise3, type V3 } from './field';
+import { JOINTS } from './rig';
 import { clamp01, curve, ease, lerp, merge, patch, patchNormals, shell, spline, tube, type Patch, type ShellOpts } from './sheet';
 
 /**
- * Hallakgungi's dress as cloth: the sage-green po with its wide half sleeves, the dark teal collar
- * band crossing left over right with a white collar strip sewn on it, the dark inner robe at the
- * throat, the waist cord, the sash bow with its two long tails, the cream inner sleeve and the
- * trousers. Figure space: metres, floor at y = 0, he faces +z, his left is +x.
+ * Hallakgungi's dress as cloth, cut for the fitted body (rig.ts): the sage-green po (포) with its
+ * wide half sleeves; the dark teal git (깃) crossing left over right, the right-hand closing (우임)
+ * of all later hanbok, with the white dongjeong (동정) sewn along its neck edge; the dark inner robe
+ * at the throat; the outer front panel's free edge (겉섶) running from the tie to the hem; the thin
+ * waist cord (세조대); the goreum (고름) tied the Korean way, one loop and two tails; the cream
+ * inner sleeve; and the baji (바지), full in the leg and bound at the ankle with daenim (대님).
+ * Figure space: metres, floor at y = 0, he faces +z, his left is +x.
  *
  * Everything hangs on one surface, the robe: a tube round the body whose width, depth and centre
  * change with height. A bearing `phi` runs round it (0 the front, +π/2 his left).
  */
 
 /** Heights and places the rest of the figure needs. */
+const arm = (x: '_l' | '_r'): V3[] => [JOINTS[`upperarm${x}`], JOINTS[`lowerarm${x}`], JOINTS[`hand${x}`], JOINTS[`middle_01${x}`], JOINTS[`middle_tip${x}`]];
+/** A foot's own space starts under the instep: a little ahead of the ankle, along the way the foot points. */
+const foot = (x: '_l' | '_r') => {
+	const a = JOINTS[`foot${x}`];
+	const b = JOINTS[`ball${x}`];
+	const turn = Math.atan2(b[0] - a[0], b[2] - a[2]);
+	return { x: a[0] + 0.03 * Math.sin(turn), z: a[2] + 0.03 * Math.cos(turn), turn };
+};
+
 export const DRESS = {
 	hem: 0.3,
-	cord: 1.083,
-	/** The sash knot: its bearing on the robe and its height. */
-	knot: { x: -0.022, y: 1.137 },
+	cord: 1.075,
+	/** The goreum's knot: where it lies across the front, and its height. */
+	knot: { x: -0.024, y: 1.128 },
 	/** The V of the collar. */
-	v: { x: 0.004, y: 1.278 },
-	/** Arm joints in the pose he is modelled in: shoulder, elbow, wrist, knuckles, fingertips. */
-	armR: [
-		[-0.15, 1.285, -0.017],
-		[-0.24, 1.0, -0.03],
-		[-0.246, 0.718, 0.022],
-		[-0.24, 0.634, 0.044],
-		[-0.226, 0.572, 0.062]
-	] as V3[],
-	armL: [
-		[0.15, 1.285, -0.017],
-		[0.242, 1.0, -0.04],
-		[0.272, 0.73, 0.012],
-		[0.27, 0.646, 0.036],
-		[0.262, 0.584, 0.054]
-	] as V3[],
-	/** Where each leg stands: ankle, and the way the foot points. */
-	feet: [
-		{ x: -0.098, z: -0.012, turn: -0.27 },
-		{ x: 0.094, z: 0.01, turn: 0.2 }
-	]
+	v: { x: 0.004, y: 1.25 },
+	/** Arm joints as he stands, from the fitted body: shoulder, elbow, wrist, knuckles, fingertips. */
+	armR: arm('_r'),
+	armL: arm('_l'),
+	/** Where each leg stands, and the way the foot points: his right, then his left. */
+	feet: [foot('_r'), foot('_l')],
+	/** The ankles, where the trousers are bound. */
+	ankles: [JOINTS.foot_r, JOINTS.foot_l]
 };
 
 /* ------------------------------------------------------------------ the robe's surface */
 
 // height, half width, depth to the front, depth to the back, centre z
 const KEYS: [number, number, number, number, number][] = [
-	[0.28, 0.252, 0.215, 0.2, 0.01],
-	[0.5, 0.228, 0.192, 0.178, 0.008],
-	[0.7, 0.205, 0.168, 0.155, 0.006],
-	[0.9, 0.18, 0.143, 0.13, 0.004],
-	[1.03, 0.146, 0.114, 0.104, 0.002],
-	[1.083, 0.13, 0.1, 0.09, 0],
-	[1.14, 0.146, 0.11, 0.097, -0.004],
-	[1.22, 0.172, 0.116, 0.103, -0.01],
-	[1.275, 0.18, 0.11, 0.1, -0.014],
-	[1.303, 0.17, 0.1, 0.096, -0.018],
-	[1.325, 0.136, 0.088, 0.088, -0.022],
-	[1.345, 0.1, 0.076, 0.078, -0.026],
-	[1.37, 0.07, 0.064, 0.066, -0.03],
-	[1.395, 0.057, 0.056, 0.058, -0.033],
-	[1.44, 0.052, 0.05, 0.053, -0.034]
+	[0.28, 0.238, 0.205, 0.192, 0.008],
+	[0.5, 0.216, 0.184, 0.172, 0.006],
+	[0.7, 0.194, 0.162, 0.15, 0.004],
+	[0.9, 0.172, 0.14, 0.128, 0.002],
+	[1.02, 0.146, 0.116, 0.108, 0],
+	[1.075, 0.132, 0.104, 0.096, -0.002],
+	[1.13, 0.146, 0.11, 0.1, -0.004],
+	[1.2, 0.168, 0.114, 0.104, -0.008],
+	[1.244, 0.181, 0.108, 0.102, -0.012],
+	// the shoulders: a boy's, nearly level from the neck out to the point of the shoulder
+	[1.268, 0.185, 0.098, 0.098, -0.016],
+	[1.286, 0.17, 0.088, 0.092, -0.02],
+	[1.3, 0.138, 0.078, 0.084, -0.024],
+	[1.312, 0.104, 0.068, 0.074, -0.028],
+	[1.322, 0.076, 0.06, 0.064, -0.03],
+	[1.334, 0.06, 0.054, 0.057, -0.032],
+	[1.38, 0.053, 0.049, 0.052, -0.034]
 ];
 const KY = KEYS.map((k) => k[0]);
 const RX = curve(
@@ -96,16 +98,18 @@ const pleat = (x: number) => {
 
 /** How deep the skirt's folds are at a height, as a share of the radius. */
 function foldDepth(y: number): number {
-	if (y >= 1.09) return 0;
-	return 0.004 + 0.078 * Math.pow(clamp01((1.09 - y) / 0.66), 1.1);
+	const top = DRESS.cord + 0.007;
+	if (y >= top) return 0;
+	return 0.004 + 0.074 * Math.pow(clamp01((top - y) / 0.66), 1.1);
 }
 
 /** The folds, as a share of the radius: the skirt's pleats, the gathers under the cord, drapes on the chest. */
 export function robeFold(phi: number, y: number): number {
-	let f = foldDepth(y) * (pleat(9 * phi + 1.3 + 0.9 * Math.sin(2 * phi + 0.4)) * 0.6 + pleat(15 * phi + 4 + 1.1 * Math.sin(3 * phi + 1)) * 0.4);
+	// a few broad folds and some lesser ones between them: cloth hanging from a tie, not a pleated skirt
+	let f = foldDepth(y) * (pleat(7 * phi + 1.3 + 0.9 * Math.sin(2 * phi + 0.4)) * 0.66 + pleat(13 * phi + 4 + 1.1 * Math.sin(3 * phi + 1)) * 0.34);
 	const bite = Math.exp(-(((y - DRESS.cord) / 0.034) ** 2));
 	f += 0.011 * bite * Math.sin(31 * phi + 1.2 * Math.sin(4 * phi));
-	const chest = ease(1.1, 1.19, y) * (1 - ease(1.3, 1.36, y));
+	const chest = ease(1.09, 1.18, y) * (1 - ease(1.25, 1.3, y));
 	f += 0.016 * chest * (noise3(phi * 2.1 + 7, y * 8, 3.3) - 0.5) * 2;
 	return f;
 }
@@ -135,7 +139,7 @@ export function phiAtX(x: number, y: number, over = false): number {
 
 // arc length down the robe's profile, so rows crowd where it turns (the shoulders) and spread down the skirt
 const ARC_N = 700;
-const ARC_TOP = 1.44;
+const ARC_TOP = 1.38;
 const ARC_BOTTOM = 0.27;
 const ARC = new Float32Array(ARC_N + 1);
 {
@@ -180,16 +184,16 @@ function run(xa: number, ya: number, xb: number, yb: number, n: number): PY[] {
 
 // The collar's neck edge and its outer edge down his left side, from the nape to the knot. The
 // right side mirrors it as far as the V, then tucks under.
-const NECK_L: PY[] = [[Math.PI, 1.42], [2.3, 1.418], [1.55, 1.407], [phiAtX(0.047, 1.392), 1.392], ...run(0.047, 1.392, DRESS.v.x, DRESS.v.y, 5)];
-const EDGE_L: PY[] = [[Math.PI, 1.374], [2.3, 1.37], [1.62, 1.352], [phiAtX(0.094, 1.336), 1.336], ...run(0.094, 1.336, 0.064, 1.252, 5)];
+const NECK_L: PY[] = [[Math.PI, 1.355], [2.3, 1.352], [1.55, 1.34], [phiAtX(0.045, 1.325), 1.325], ...run(0.045, 1.325, DRESS.v.x, DRESS.v.y, 5)];
+const EDGE_L: PY[] = [[Math.PI, 1.311], [2.3, 1.307], [1.62, 1.289], [phiAtX(0.09, 1.272), 1.272], ...run(0.09, 1.272, 0.064, 1.222, 5)];
 const TO_KNOT_IN: PY[] = run(DRESS.v.x, DRESS.v.y, DRESS.knot.x - 0.02, DRESS.knot.y + 0.012, 3);
-const TO_KNOT_OUT: PY[] = run(0.064, 1.252, DRESS.knot.x + 0.04, DRESS.knot.y + 0.004, 3);
+const TO_KNOT_OUT: PY[] = run(0.064, 1.222, DRESS.knot.x + 0.04, DRESS.knot.y + 0.004, 3);
 
 const mirror = (list: PY[]): PY[] => list.map(([p, y]) => [2 * Math.PI - p, y]);
 
 // one band: from the knot up his left side, round the nape, down his right side to the V and under
-const BAND_IN: PY[] = [...[...NECK_L, ...TO_KNOT_IN].reverse(), ...mirror(NECK_L).slice(1), [2 * Math.PI + phiAtX(0.016, 1.256), 1.256]];
-const BAND_OUT: PY[] = [...[...EDGE_L, ...TO_KNOT_OUT].reverse(), ...mirror(EDGE_L).slice(1), [2 * Math.PI + phiAtX(-0.014, 1.184), 1.184]];
+const BAND_IN: PY[] = [...[...NECK_L, ...TO_KNOT_IN].reverse(), ...mirror(NECK_L).slice(1), [2 * Math.PI + phiAtX(0.016, 1.228), 1.228]];
+const BAND_OUT: PY[] = [...[...EDGE_L, ...TO_KNOT_OUT].reverse(), ...mirror(EDGE_L).slice(1), [2 * Math.PI + phiAtX(-0.014, 1.16), 1.16]];
 /** Station numbers along the band: the left V, the nape, the right V. */
 const AT_V_L = TO_KNOT_IN.length;
 const AT_NAPE = AT_V_L + NECK_L.length - 1;
@@ -262,20 +266,20 @@ export function robeBody(): THREE.BufferGeometry {
 export function sleeve(side: number): THREE.BufferGeometry {
 	// [x, y] for his left; the first two stations lie inside the robe, so the sleeve grows out of the shoulder
 	const TOP: [number, number][] = [
-		[0.09, 1.345],
-		[0.135, 1.32],
-		[0.172, 1.298],
-		[0.215, 1.212],
-		[0.258, 1.125],
-		[0.3, 1.04]
+		[0.085, 1.302],
+		[0.13, 1.292],
+		[0.172, 1.28],
+		[0.214, 1.205],
+		[0.254, 1.105],
+		[0.29, 0.99]
 	];
 	const UNDER: [number, number][] = [
-		[0.06, 1.27],
-		[0.09, 1.22],
-		[0.118, 1.16],
-		[0.134, 1.1],
-		[0.142, 1.045],
-		[0.146, 0.998]
+		[0.06, 1.235],
+		[0.09, 1.19],
+		[0.116, 1.135],
+		[0.132, 1.076],
+		[0.14, 1.014],
+		[0.144, 0.954]
 	];
 	const deep = curve([0, 0.3, 0.7, 1], [0.064, 0.076, 0.074, 0.066]);
 	const o: [number, number] = [0, 0];
@@ -335,8 +339,8 @@ export function innerRobe(): THREE.BufferGeometry {
 	const s = patch(48, 14, false, (u, v, out) => {
 		const phi = lerp(-1.5, 1.5, u);
 		// its own neck is higher and closer than the po's: a dark wedge shows inside the collar
-		const top = 1.34 + 0.058 * Math.pow(clamp01(Math.abs(phi - 0.02) / 0.8), 1.25);
-		const y = lerp(top, 1.235, v);
+		const top = 1.288 + 0.04 * Math.pow(clamp01(Math.abs(phi - 0.02) / 0.8), 1.25);
+		const y = lerp(top, 1.205, v);
 		robePoint(phi, y, -0.0075, out);
 	});
 	return cloth(s, { thick: 0.002, uvAt: [4.4, 1.1] });
@@ -428,7 +432,7 @@ export function sashTail(x0: number, x1: number, end: number, lift: number, seed
 		const cut = end + 0.03 * w * (seed > 1 ? -1 : 1);
 		const y = lerp(top, cut, v);
 		const drop = top - y;
-		const width = lerp(0.028, 0.047, ease(0, 0.09, drop)) + 0.009 * clamp01(drop / 0.7);
+		const width = lerp(0.026, 0.04, ease(0, 0.09, drop)) + 0.006 * clamp01(drop / 0.7);
 		const x = lerp(x0, x1, Math.pow(v, 0.8)) + w * width + 0.006 * Math.sin(drop * 7 + seed);
 		const phi = phiAtX(x, y, true);
 		// a long fold or two running down the ribbon
@@ -439,18 +443,34 @@ export function sashTail(x0: number, x1: number, end: number, lift: number, seed
 }
 
 /**
- * The cream inner sleeve on his left arm: it comes out of the green sleeve and falls loose to the
- * wrist, hiding most of the hand.
+ * The outer front panel's free edge (겉섶): the left front lies over the right, and its edge shows
+ * as one line from the tie down to the hem, a little to his right of the middle. It is a strip laid
+ * on the skirt, proud of it along that edge and dying into it on the other side.
+ */
+export function seopEdge(): THREE.BufferGeometry {
+	const top = DRESS.knot.y - 0.02;
+	const s = patch(9, 80, false, (u, v, out) => {
+		const y = lerp(top, DRESS.hem + 0.004, v);
+		const edge = lerp(DRESS.knot.x - 0.006, -0.07, Math.pow(v, 0.9));
+		const x = edge + u * 0.06;
+		robePoint(phiAtX(x, y), y, lerp(0.0034, 0.0003, ease(0, 1, u)) * ease(0, 0.06, v), out);
+	});
+	return cloth(s, { thick: 0.0012, uvAt: [2.2, 0.6] });
+}
+
+/**
+ * The cream inner sleeve on his left arm: the jeogori's, coming out of the po's half sleeve and
+ * falling loose to the wrist.
  */
 export function innerSleeve(): THREE.BufferGeometry {
 	const arm = DRESS.armL;
 	const path: V3[] = [
-		[lerp(arm[0][0], arm[1][0], 0.55), lerp(arm[0][1], arm[1][1], 0.55), lerp(arm[0][2], arm[1][2], 0.55)],
-		[arm[1][0] + 0.008, arm[1][1], arm[1][2] - 0.004],
-		[lerp(arm[1][0], arm[2][0], 0.5) + 0.006, lerp(arm[1][1], arm[2][1], 0.5), lerp(arm[1][2], arm[2][2], 0.5)],
-		[arm[2][0], arm[2][1] - 0.035, arm[2][2] + 0.004]
+		[lerp(arm[0][0], arm[1][0], 0.5), lerp(arm[0][1], arm[1][1], 0.5), lerp(arm[0][2], arm[1][2], 0.5)],
+		[arm[1][0] + 0.004, arm[1][1], arm[1][2] - 0.004],
+		[lerp(arm[1][0], arm[2][0], 0.5) + 0.004, lerp(arm[1][1], arm[2][1], 0.5), lerp(arm[1][2], arm[2][2], 0.5)],
+		[arm[2][0], arm[2][1] + 0.012, arm[2][2] + 0.002]
 	];
-	const r = curve([0, 0.35, 0.7, 1], [0.05, 0.062, 0.06, 0.04]);
+	const r = curve([0, 0.35, 0.7, 1], [0.046, 0.053, 0.05, 0.038]);
 	const s = tube(
 		48,
 		40,
@@ -479,8 +499,8 @@ export function rolledCuff(): THREE.BufferGeometry {
 		32,
 		12,
 		(v, c, r) => {
-			at(lerp(0.78, 0.99, v), c);
-			const fat = 0.05 + 0.007 * Math.sin(Math.PI * v) + 0.002 * Math.sin(v * 19);
+			at(lerp(0.76, 0.97, v), c);
+			const fat = 0.044 + 0.007 * Math.sin(Math.PI * v) + 0.002 * Math.sin(v * 19);
 			r[0] = fat;
 			r[1] = fat;
 		},
@@ -489,25 +509,93 @@ export function rolledCuff(): THREE.BufferGeometry {
 	return shell(s, { thick: 0.004, inner: 0.6, uvAt: [7.7, 0.3] });
 }
 
-/** One trouser leg: full, gathered in at the ankle. `i` is 0 for his right. */
+const LEGS = [
+	[JOINTS.thigh_r, JOINTS.calf_r, JOINTS.foot_r],
+	[JOINTS.thigh_l, JOINTS.calf_l, JOINTS.foot_l]
+];
+/** The leg's own line at a height: hip to knee to ankle. */
+function legAt(i: number, y: number, out: V3): V3 {
+	const [h, k, a] = LEGS[i];
+	const [p, q] = y > k[1] ? [h, k] : [k, a];
+	const t = (p[1] - y) / (p[1] - q[1]);
+	out[0] = lerp(p[0], q[0], t);
+	out[1] = y;
+	out[2] = lerp(p[2], q[2], t);
+	return out;
+}
+/** How high the trousers are bound. */
+const BOUND = 0.05;
+
+/** One leg of the baji: full, and gathered in where the daenim binds it above the ankle. `i` is 0 for his right. */
 export function trouser(i: number): THREE.BufferGeometry {
-	const f = DRESS.feet[i];
-	const r = curve([0, 0.45, 0.72, 0.93, 1], [0.1, 0.094, 0.088, 0.054, 0.05]);
+	const low = DRESS.ankles[i][1] + BOUND - 0.004;
+	const r = curve([0, 0.45, 0.72, 0.92, 1], [0.098, 0.093, 0.088, 0.058, 0.046]);
 	const s = tube(
 		44,
 		34,
 		(v, c, rr) => {
-			const y = lerp(0.6, 0.118, v);
-			c[0] = f.x * lerp(0.92, 1, v);
-			c[1] = y;
-			c[2] = f.z * v + 0.004;
+			legAt(i, lerp(0.6, low, v), c);
+			c[2] += 0.004;
 			rr[0] = r(v);
 			rr[1] = r(v) * 1.06;
 		},
 		[1, 0, 0],
-		(a, v) => 1 + 0.055 * ease(0.4, 0.9, v) * Math.sin(8 * a + i * 2) + 0.03 * Math.sin(v * 30 + 3 * Math.sin(a + i)) * ease(0.3, 0.7, v) * (1 - ease(0.9, 1, v))
+		// the fullness falls in folds onto the binding
+		(a, v) => 1 + 0.06 * ease(0.4, 0.86, v) * (1 - ease(0.9, 1, v)) * Math.sin(7 * a + i * 2) + 0.03 * Math.sin(v * 30 + 3 * Math.sin(a + i)) * ease(0.3, 0.7, v) * (1 - ease(0.9, 1, v))
 	);
 	return shell(s, { thick: 0.0025, inner: 0.6, uvAt: [8.3 + i, 0.9] });
+}
+
+/** The daenim: a flat tie bound twice round the trouser leg above the ankle, knotted on the outer side, its two ends hanging. */
+export function daenim(i: number): THREE.BufferGeometry {
+	const side = i === 0 ? -1 : 1;
+	const y0 = DRESS.ankles[i][1] + BOUND;
+	const c0 = legAt(i, y0, [0, 0, 0]);
+	c0[2] += 0.004;
+	const band = tube(
+		28,
+		10,
+		(v, c, rr) => {
+			c[0] = c0[0];
+			c[1] = y0 + lerp(0.013, -0.013, v);
+			c[2] = c0[2];
+			const swell = 0.0492 + 0.0022 * Math.sin(Math.PI * v) + 0.0008 * Math.sin(v * Math.PI * 4);
+			rr[0] = swell;
+			rr[1] = swell * 1.06;
+		},
+		[1, 0, 0]
+	);
+	const list = [shell(band, { thick: 0.002, uvAt: [9.4 + i, 0.2] })];
+	// the knot and two short ends, on the outside of the leg and a little forward
+	const kx = c0[0] + side * 0.05;
+	const kz = c0[2] + 0.02;
+	const knot = tube(
+		12,
+		8,
+		(v, c, rr) => {
+			const h = 1 - 2 * v;
+			c[0] = kx;
+			c[1] = y0 + h * 0.009;
+			c[2] = kz;
+			const w = Math.sqrt(Math.max(0, 1 - h * h * 0.9));
+			rr[0] = 0.008 * w;
+			rr[1] = 0.0065 * w;
+		},
+		[0, 0, 1]
+	);
+	list.push(shell(knot, { capStart: true, capEnd: true, uvAt: [9.9 + i, 0.6] }));
+	for (const [dz, len] of [
+		[0.012, 0.05],
+		[-0.008, 0.038]
+	]) {
+		const end = patch(4, 10, false, (u, v, out) => {
+			out[0] = kx + side * (0.004 + 0.012 * v * v);
+			out[1] = y0 - 0.004 - len * v;
+			out[2] = kz + dz * v + (u - 0.5) * lerp(0.011, 0.016, v);
+		});
+		list.push(shell(end, { thick: 0.0014, flip: side < 0, inner: 0.4, uvAt: [9.1 + i + dz, 0.8] }));
+	}
+	return merge(list);
 }
 
 /** Every piece of one colour as one geometry. */

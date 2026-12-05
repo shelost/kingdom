@@ -657,7 +657,7 @@ export const STAGE_SITES: StageSite[] = [
 		studio: true,
 		basis: {
 			kind: 'fictional',
-			note: 'A character model, sculpted and painted in code from the chronicle’s own sheet: no scan, no imported mesh. The sheet is the first board below; turn the model to compare.'
+			note: 'A character model made from the chronicle’s own sheet. The head, the hair and every piece of cloth are sculpted and cut in code; the skeleton, the arms and the hands are a public-domain base body (Quaternius, CC0) fitted to him. The dress is the chronicle’s invention, cut the way later hanbok is cut; no record says how a god of the flower field dressed. The sheet is the first board below; turn the model to compare.'
 		},
 		en: 'Hallakgungi',
 		ko: '할락궁이',
@@ -670,9 +670,11 @@ export const STAGE_SITES: StageSite[] = [
 		],
 		facts: [
 			'An oval Korean face, black eyes and a sly closed-mouth smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is drawn, never photographed: flat tones, a warm edge where the light turns, an inked line.',
-			'A sage-green po over a white inner collar, with a dark teal collar band and a dark teal sash tied in a bow. Red wildflowers at his right sleeve, in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare. The proportions, the slope of the shoulders, the cut of the sleeves and every colour are measured off the sheet.',
-			'The head, hands and hair are sculpted as soft volumes and skinned with a mesh; the robe, sleeves, sash and collar are cut as cloth sheets with thickness. The face is painted on, and the eyes look and blink.',
-			'He stands on a skeleton: he breathes, sways a little, turns his head part of the way toward the camera and follows it with his eyes, and he blinks. With the Wind on, the sash tails, the headband tails, the sleeves, the hem and the loose hair move.'
+			'He is about fifteen: 1.60 m tall and 45 kg, slight but not thin. The base body was a grown man of 1.81 m; it was warped onto a boy’s frame joint by joint, and its girths let in until its volume weighed 45 kg.',
+			'A sage-green po over a white inner collar. The dark teal git crosses left over right, with the white dongjeong sewn along its neck edge, and the outer front panel’s edge runs from the tie down to the hem. The goreum is tied the Korean way, one loop and two long tails, over a thin waist cord. Dark trousers, full in the leg, are bound above the ankle with teal daenim, over padded socks and straw shoes. Red wildflowers ride at his right sleeve in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare, the cuff rolled above the elbow.',
+			'The face is painted on, and the eyes look and blink. The cloth is cut as sheets with thickness and bound to the skeleton as he stands.',
+			'He stands on a 67-bone skeleton with three joints to every finger, named the way animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot), so he can be posed or given a clip made elsewhere. It keeps a T-pose beside his own stance. The forearm shares a turned wrist’s roll down its length, and the skirt follows a lifted thigh.',
+			'At rest he breathes, sways a little, turns his head part of the way toward the camera and follows it with his eyes. With the Wind on, the goreum’s tails, the headband tails, the sleeves, the hem and the loose hair move.'
 		],
 		eras: [{ year: 600, en: 'The Gardener', ko: '꽃감관' }],
 		light: 'day'
