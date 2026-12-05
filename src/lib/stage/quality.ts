@@ -1,4 +1,12 @@
-/** How hard the stage works per frame: the toolbar switch, read by the scene and the post chain. */
+/**
+ * How hard the stage works, per frame and per build. It follows the app's level ($lib/level):
+ * the corner indicator and the stage's own switch set the same thing.
+ *
+ * Low is a simpler model, not the same model drawn slowly: the land is a coarser lattice and
+ * the water lies still. Clothes, crowns and relics are never simplified.
+ */
+import type { BuildDetail } from './build/detail';
+
 export type StageQuality = 'low' | 'medium' | 'high';
 
 export type QualitySettings = {
@@ -12,12 +20,16 @@ export type QualitySettings = {
 	shadow: number;
 	/** Scales every near/far switch distance on the ground and the trees. */
 	detail: number;
+	/** How much of the site is modelled at all (`build/detail`). A change here rebuilds the site. */
+	build: BuildDetail;
+	/** Ripples drifting on the water. */
+	ripples: boolean;
 };
 
 export const QUALITY: Record<StageQuality, QualitySettings> = {
-	low: { dpr: 1, ao: false, samples: 0, shadow: 2048, detail: 0.55 },
-	medium: { dpr: 1.5, ao: true, samples: 4, shadow: 4096, detail: 1 },
-	high: { dpr: 2, ao: true, samples: 4, shadow: 4096, detail: 1.7 }
+	low: { dpr: 1, ao: false, samples: 0, shadow: 2048, detail: 0.55, build: 'simple', ripples: false },
+	medium: { dpr: 1.5, ao: true, samples: 4, shadow: 4096, detail: 1, build: 'full', ripples: true },
+	high: { dpr: 2, ao: true, samples: 4, shadow: 4096, detail: 1.7, build: 'full', ripples: true }
 };
 
 export const STAGE_QUALITIES: { id: StageQuality; en: string; ko: string }[] = [

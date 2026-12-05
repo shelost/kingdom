@@ -11,9 +11,9 @@
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
 	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
-	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
+	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
+	import { currentLevel, setLevel } from '$lib/level.svelte';
 
-	const QUALITY_KEY = 'stage-quality';
 	const PANEL_KEY = 'stage-panel';
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
@@ -143,7 +143,8 @@
 	let year = $state(defaultYear(STAGE_SITES[0]));
 	let hour = $state(11);
 	let style = $state<StageStyle>('natural');
-	let quality = $state<StageQuality>('medium');
+	/** How hard the stage works is the app's one level ($lib/level): the corner indicator and this page's switch set the same thing. */
+	let quality = $derived<StageQuality>(currentLevel());
 	let people = $state(true);
 	let boats = $state(true);
 	let layers = $state<Layers>({ ...DEFAULT_LAYERS });
@@ -452,8 +453,7 @@
 	}
 
 	function pickQuality(id: StageQuality) {
-		quality = id;
-		localStorage.setItem(QUALITY_KEY, id);
+		setLevel(id);
 	}
 
 	function toggleMenu(id: 'look' | 'sim') {
@@ -565,8 +565,6 @@
 		};
 		onPhone();
 		phone.addEventListener('change', onPhone);
-		const saved = localStorage.getItem(QUALITY_KEY);
-		if (isStageQuality(saved)) quality = saved;
 		const params = new URLSearchParams(location.search);
 		const asked = params.get('site') ?? '';
 		const alias = SITE_ALIASES[asked];
@@ -614,7 +612,7 @@
 			const opening = { id: site, year, hour };
 			void import('$lib/stage/build/groundPool').then((m) => {
 				m.warmGroundPool();
-				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour) });
+				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour), detail: QUALITY[quality].build });
 			});
 			void import('$lib/components/stage/StageCanvas.svelte').then((m) => {
 				Stage = m.default;

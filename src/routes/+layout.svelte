@@ -17,6 +17,7 @@
 	import { loadAnimated } from '$lib/motionUi.svelte';
 	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
 	import { afterPaint, perfDrop, perfEnd, perfStart } from '$lib/perf';
+	import { startLevel } from '$lib/level.svelte';
 
 	let { children } = $props();
 
@@ -115,6 +116,9 @@
 
 	/* Inside the iOS app: lift the launch screen, keep the status bar readable. */
 	onMount(startNativeShell);
+
+	/* Read the connection and the device once the page is up; the corner indicator shows the result. */
+	onMount(startLevel);
 
 	/** Carry reader flags across same-origin in-app navigations. */
 	beforeNavigate((nav) => {

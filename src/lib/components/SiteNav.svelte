@@ -315,14 +315,14 @@
 		.site-nav:not(.inline) {
 			left: max(1rem, env(safe-area-inset-left, 0px));
 			transform: none;
-			max-width: calc(100vw - var(--app-push, 0px) - 13rem);
+			max-width: calc(100vw - var(--app-push, 0px) - 15.4rem);
 		}
 	}
 
 	@media (max-width: 720px) {
 		.site-nav:not(.inline) {
 			left: max(0.65rem, env(safe-area-inset-left, 0px));
-			max-width: calc(100vw - var(--app-push, 0px) - 11.75rem);
+			max-width: calc(100vw - var(--app-push, 0px) - 14rem);
 		}
 	}
 
@@ -331,7 +331,7 @@
 		:global(html.app-pushed) .site-nav:not(.inline) {
 			left: max(1rem, env(safe-area-inset-left, 0px));
 			transform: none;
-			max-width: calc(100vw - var(--app-push, 0px) - 13rem);
+			max-width: calc(100vw - var(--app-push, 0px) - 15.4rem);
 		}
 	}
 

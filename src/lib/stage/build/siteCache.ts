@@ -12,7 +12,8 @@ const kept = new Map<string, SiteBuild>();
 let epoch = 0;
 
 export function siteCacheKey(id: StageSiteId, opts: BuildOptions): string {
-	return id === 'buyeo' ? `${id}|${opts.year}|${opts.light}` : `${id}|${opts.light}`;
+	const detail = opts.detail ?? 'full';
+	return id === 'buyeo' ? `${id}|${opts.year}|${opts.light}|${detail}` : `${id}|${opts.light}|${detail}`;
 }
 
 /** A site parked earlier, taken out of the cache so only the live scene holds it. */

@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { BuildDetail } from './detail';
 import type { Palace } from '../../walk/palace';
 
 /**
@@ -163,6 +164,8 @@ export type BuildOptions = {
 	light: LightPreset;
 	/** Built to be walked through: what stands on the site is also solid to a body (the Moon Palace walk). */
 	walk?: boolean;
+	/** How much is modelled (`./detail`); full unless the app runs at its Low level. */
+	detail?: BuildDetail;
 };
 
 /** How a gallery lines its exhibits up. */
