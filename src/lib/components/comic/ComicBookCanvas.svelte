@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
-	import { NoToneMapping, PCFSoftShadowMap, WebGLRenderer } from 'three';
+	import { NoToneMapping, type WebGLRenderer } from 'three';
+	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import ComicBookScene from './ComicBookScene.svelte';
 
 	let { angle = 0 }: { angle: number } = $props();
@@ -8,21 +9,11 @@
 	let renderer: WebGLRenderer | undefined;
 
 	function createRenderer(canvas: HTMLCanvasElement) {
-		renderer = new WebGLRenderer({
-			canvas,
-			alpha: true,
-			antialias: true,
-			powerPreference: 'high-performance'
-		});
+		renderer = createGlRenderer(canvas);
 		return renderer;
 	}
 
-	$effect(() => {
-		return () => {
-			const r = renderer;
-			queueMicrotask(() => r?.forceContextLoss());
-		};
-	});
+	$effect(() => () => releaseGlRenderer(renderer));
 </script>
 
 <div class="gl">
@@ -30,7 +21,7 @@
 		{createRenderer}
 		renderMode="always"
 		dpr={[1, 1.75]}
-		shadows={PCFSoftShadowMap}
+		shadows={SCENE_SHADOWS}
 		toneMapping={NoToneMapping}
 	>
 		<ComicBookScene {angle} />

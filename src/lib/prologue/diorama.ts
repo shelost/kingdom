@@ -9,6 +9,7 @@ import { chariot, flames, smoke, tiger } from '$lib/film/paper/actors';
 import { birch, hall, pine, town } from '$lib/film/paper/kit';
 import { texture } from './art';
 import { COAST, EMOTIONS, OLD_CAPITAL, PAEKTU, REALMS, lerp, ramp, type Emotion, type RealmId, type Timeline } from './script';
+import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 
 type Pt = [number, number];
 type V = [number, number, number];
@@ -948,10 +949,10 @@ for (const e of EMOTIONS) SHOTS[`feel-${e.id}`] = { set: `feel-${e.id}`, from: [
 export type Diorama = { frame: (i: number, k: number, local: number, t: number) => void; resize: (w: number, h: number) => void; dispose: () => void };
 
 export function buildDiorama(canvas: HTMLCanvasElement, tl: Timeline): Diorama {
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+	const renderer = createGlRenderer(canvas, { alpha: false });
 	renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 	renderer.shadowMap.enabled = true;
-	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+	renderer.shadowMap.type = SCENE_SHADOWS;
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1.05;
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1104,6 +1105,7 @@ export function buildDiorama(canvas: HTMLCanvasElement, tl: Timeline): Diorama {
 			bump?.dispose();
 			bump = null;
 			renderer.dispose();
+			releaseGlRenderer(renderer);
 		}
 	};
 }

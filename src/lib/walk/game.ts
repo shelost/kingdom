@@ -14,6 +14,7 @@ import { startsMuted } from '../games/core/mute';
 import { makeBody, stepBody, stepBall, over, WALK, type Body, type Solid } from './physics';
 import { SURVEY } from './land';
 import { BASIS, RELICS, type Basis, type RelicInfo } from './relics';
+import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
 
 /**
  * The walk itself: a third-person camera behind Kim Yushin, a fixed-step simulation, and the
@@ -142,7 +143,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 	const palace: Palace = site.walk;
 	const B = palace.land.bounds;
 
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+	const renderer = createGlRenderer(canvas, { alpha: false });
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
 	renderer.shadowMap.enabled = true;
@@ -1223,6 +1224,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 			skyGeo.dispose();
 			skyMat.dispose();
 			renderer.dispose();
+			releaseGlRenderer(renderer);
 			audio?.close();
 		}
 	};

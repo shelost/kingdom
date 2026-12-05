@@ -5,7 +5,8 @@
 	 * import from KitStage, so three.js never ships with the story bundle.
 	 */
 	import { Canvas } from '@threlte/core';
-	import { NoToneMapping, PCFSoftShadowMap, WebGLRenderer } from 'three';
+	import { NoToneMapping, type WebGLRenderer } from 'three';
+	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import KitRig from './KitRig.svelte';
 	import type { CanvasProps } from './kit.svelte';
 
@@ -15,23 +16,13 @@
 	let layer = $state<HTMLElement>();
 
 	function createRenderer(canvas: HTMLCanvasElement) {
-		renderer = new WebGLRenderer({
-			canvas,
-			alpha: true,
-			antialias: true,
-			powerPreference: 'low-power'
-		});
+		// Diagrams sit among prose: the quiet GPU is enough.
+		renderer = createGlRenderer(canvas, { powerPreference: 'low-power' });
 		return renderer;
 	}
 
-	// Threlte disposes the renderer but leaves the context to GC; browsers cap
-	// live contexts, so hand it back the moment the diagram scrolls far away.
-	$effect(() => {
-		return () => {
-			const r = renderer;
-			queueMicrotask(() => r?.forceContextLoss());
-		};
-	});
+	// Hand the context back the moment the diagram scrolls far away.
+	$effect(() => () => releaseGlRenderer(renderer));
 </script>
 
 <div class="kit-scene">
@@ -39,7 +30,7 @@
 		{createRenderer}
 		renderMode="on-demand"
 		dpr={[1, 2]}
-		shadows={PCFSoftShadowMap}
+		shadows={SCENE_SHADOWS}
 		toneMapping={NoToneMapping}
 	>
 		<KitRig {...rig} {layer}>

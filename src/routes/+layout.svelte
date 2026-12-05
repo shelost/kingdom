@@ -1,13 +1,14 @@
 <script lang="ts">
 	import '../app.scss';
 	import '$lib/components/diagrams/orgChartTheme.scss';
-	import { beforeNavigate, goto } from '$app/navigation';
+	import { beforeNavigate, goto, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
 	import Momal from '$lib/components/Momal.svelte';
 	import MobileTabBar from '$lib/components/MobileTabBar.svelte';
+	import NavProgress from '$lib/components/NavProgress.svelte';
 	import SiteChrome from '$lib/components/SiteChrome.svelte';
 	import SiteNav from '$lib/components/SiteNav.svelte';
 	import { applyNsfwFromUrl, NSFW_QUERY, nsfwQueryOn } from '$lib/nsfwUi.svelte';
@@ -61,6 +62,27 @@
 			/* Only the chronicle reads `?ep` / `?view`; its reader module loads with it. */
 			if (url.searchParams.has(EP_QUERY) || url.searchParams.has(VIEW_QUERY))
 				void import('$lib/reading.svelte').then((m) => m.applyReadingFromUrl(url));
+		});
+	});
+
+	/* Moving between pages cross-fades (app.scss, "Page transitions"); the nav and tab
+	   bar hold still. Only a change of page: a new article or episode on the same
+	   page has its own motion. onNavigate runs once the next page's code and data are
+	   in, so the old page is held only for the instant the new one takes to render. */
+	onNavigate((nav) => {
+		if (!document.startViewTransition || !nav.from || !nav.to) return;
+		if (nav.from.url.pathname === nav.to.url.pathname) return;
+		if (document.visibilityState === 'hidden') return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		return new Promise((resolve) => {
+			/* The browser captures the old page on its next frame. Where no frame comes
+			   (a page drawn offscreen), the new page still lands; it just doesn't fade. */
+			const fallback = setTimeout(resolve, 200);
+			document.startViewTransition(async () => {
+				clearTimeout(fallback);
+				resolve();
+				await nav.complete;
+			});
 		});
 	});
 
@@ -130,10 +152,11 @@
 	<link rel="icon" type="image/png" href="/crown.png" />
 </svelte:head>
 
+<NavProgress />
 {#if !bare}
 	<div class="rail" aria-hidden="true"></div>
 
-	<SiteNav />
+	<SiteNav transitionName="site-nav" />
 	{#if !onChronicle}
 		<SiteChrome />
 	{/if}

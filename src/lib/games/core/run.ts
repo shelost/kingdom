@@ -3,6 +3,7 @@ import { makeInput, type Input, type StickView } from './input';
 import { makeSound, type Sound } from './audio';
 import { makeLabels } from './labels';
 import type { GameContext, GameHandle, GameMeta, GameStart, HudResult, HudState, Quality, Text } from './types';
+import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
 
 /**
  * The shell's engine room: one renderer, one loop, one input and one HUD state for whichever game
@@ -57,7 +58,7 @@ export function saveFor(id: string): GameContext['save'] {
 }
 
 export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: HTMLElement, hooks: RunHooks): Runner {
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+	const renderer = createGlRenderer(canvas, { alpha: false });
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1;
@@ -342,6 +343,7 @@ export function runGame(meta: GameMeta, canvas: HTMLCanvasElement, labelLayer: H
 			input.dispose();
 			sound.dispose();
 			renderer.dispose();
+			releaseGlRenderer(renderer);
 			if (import.meta.env.DEV) delete (window as unknown as Record<string, unknown>).__game;
 		}
 	};

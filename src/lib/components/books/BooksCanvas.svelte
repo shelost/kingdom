@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Canvas } from '@threlte/core';
-	import { ACESFilmicToneMapping, PCFSoftShadowMap, WebGLRenderer } from 'three';
+	import { ACESFilmicToneMapping, type WebGLRenderer } from 'three';
+	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import type { BookMode, BookVolume, PointerNdc } from '$lib/books';
 	import BooksScene from './BooksScene.svelte';
 
@@ -43,12 +44,7 @@
 	let light = $state(false);
 
 	function createRenderer(canvas: HTMLCanvasElement) {
-		renderer = new WebGLRenderer({
-			canvas,
-			alpha: true,
-			antialias: true,
-			powerPreference: 'high-performance'
-		});
+		renderer = createGlRenderer(canvas);
 		renderer.toneMappingExposure = light ? 1.22 : 1;
 		return renderer;
 	}
@@ -59,7 +55,10 @@
 		read();
 		const obs = new MutationObserver(read);
 		obs.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-		return () => obs.disconnect();
+		return () => {
+			obs.disconnect();
+			releaseGlRenderer(renderer);
+		};
 	});
 
 	$effect(() => {
@@ -101,7 +100,7 @@
 		{createRenderer}
 		renderMode="always"
 		dpr={narrow ? [1, 1.25] : [1, 2]}
-		shadows={PCFSoftShadowMap}
+		shadows={SCENE_SHADOWS}
 		toneMapping={ACESFilmicToneMapping}
 	>
 		<BooksScene

@@ -55,7 +55,7 @@
 		</div>
 	{/if}
 
-	<nav class="tabbar" aria-label="Site">
+	<nav class="tabbar" style:view-transition-name="tab-bar" aria-label="Site">
 		{#each TABS as link (link.href)}
 			{@const href = hrefWithNsfw(siteHref(link), page.url)}
 			{@const active = isSiteLinkActive(link, path, href)}

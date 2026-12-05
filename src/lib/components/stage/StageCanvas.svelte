@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
-	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
+	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, type WebGLRenderer } from 'three';
+	import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
 	import type { StageSiteId } from '$lib/stage/sites';
 	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
@@ -67,13 +68,12 @@
 		onapi?: (api: StageApi) => void;
 	} = $props();
 
+	let renderer: WebGLRenderer | undefined;
+	$effect(() => () => releaseGlRenderer(renderer));
+
 	function createRenderer(canvas: HTMLCanvasElement) {
-		const renderer = new WebGLRenderer({
-			canvas,
-			antialias: false,
-			alpha: false,
-			powerPreference: 'high-performance'
-		});
+		// An opaque sky, and no multisampling: the grounds are big and the frame budget is spent on shadows.
+		renderer = createGlRenderer(canvas, { antialias: false, alpha: false });
 		renderer.outputColorSpace = SRGBColorSpace;
 		renderer.setClearColor('#cfdbe2');
 		return renderer;

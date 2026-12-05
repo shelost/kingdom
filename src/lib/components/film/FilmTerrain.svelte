@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
 	import * as THREE from 'three';
 	import type { Attachment } from 'svelte/attachments';
 	import { mapCamera, mapGlow, mapNames, nameAlpha, nameRest, paintCells, filmCells, type MapShow } from '$lib/film/mapPlan';
@@ -37,7 +38,7 @@
 		let made: Rig | null = null;
 		loadGround().then((ground) => {
 			if (gone) return;
-			const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+			const renderer = createGlRenderer(canvas);
 			renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 			renderer.outputColorSpace = THREE.SRGBColorSpace;
 			renderer.setClearColor(0x000000, 0);
@@ -67,6 +68,7 @@
 				made.arrows.mesh.geometry.dispose();
 				(made.arrows.mesh.material as THREE.Material).dispose();
 				made.renderer.dispose();
+				releaseGlRenderer(made.renderer);
 			}
 			rig = null;
 		};

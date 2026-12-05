@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Canvas } from '@threlte/core';
-	import { ACESFilmicToneMapping, PCFSoftShadowMap, WebGLRenderer } from 'three';
+	import { ACESFilmicToneMapping, type WebGLRenderer } from 'three';
+	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import type { HomeFace, HomeKingdom, HomePart, HomeVolume } from '$lib/server/home';
 	import HomeScene from './HomeScene.svelte';
 
@@ -34,7 +35,7 @@
 	let narrow = $state(false);
 
 	function createRenderer(canvas: HTMLCanvasElement) {
-		renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+		renderer = createGlRenderer(canvas);
 		renderer.toneMappingExposure = light ? 1.15 : 1.05;
 		return renderer;
 	}
@@ -48,8 +49,7 @@
 		narrow = window.matchMedia('(max-width: 720px)').matches;
 		return () => {
 			obs.disconnect();
-			const r = renderer;
-			queueMicrotask(() => r?.forceContextLoss());
+			releaseGlRenderer(renderer);
 		};
 	});
 
@@ -66,7 +66,7 @@
 <svelte:window onpointermove={move} />
 
 <div class="home-gl" class:pointing={hovered} bind:this={host} role="presentation" onpointerleave={() => onhover(null)}>
-	<Canvas {createRenderer} renderMode="on-demand" dpr={narrow ? [1, 1.5] : [1, 2]} shadows={PCFSoftShadowMap} toneMapping={ACESFilmicToneMapping}>
+	<Canvas {createRenderer} renderMode="on-demand" dpr={narrow ? [1, 1.5] : [1, 2]} shadows={SCENE_SHADOWS} toneMapping={ACESFilmicToneMapping}>
 		<HomeScene {parts} {kingdoms} {cast} {volumes} {hovered} {pointer} {light} {still} {ko} {onhover} {onpick} />
 	</Canvas>
 </div>

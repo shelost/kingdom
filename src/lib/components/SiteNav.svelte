@@ -12,7 +12,8 @@
 	 * it floats centred over the page: the root layout renders that one for every
 	 * page but the chronicle, and pages hold its room with `SiteNavSpace`.
 	 */
-	let { inline = false }: { inline?: boolean } = $props();
+	/** `transitionName` keeps the site's one nav still while pages cross-fade (only the layout's sets it). */
+	let { inline = false, transitionName }: { inline?: boolean; transitionName?: string } = $props();
 
 	const menuId = $props.id();
 
@@ -157,7 +158,13 @@
 	afterNavigate(() => closeMenu());
 </script>
 
-<nav class="site-nav surface" class:inline aria-label={ko ? '사이트' : 'Site'} {@attach track}>
+<nav
+	class="site-nav surface"
+	class:inline
+	style:view-transition-name={transitionName}
+	aria-label={ko ? '사이트' : 'Site'}
+	{@attach track}
+>
 	<span
 		class="indicator"
 		class:shown
