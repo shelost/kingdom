@@ -83,6 +83,25 @@
 
 	type Exhibit = { title: string; lede: string; href: string };
 
+	/** The episode being read, else the first. */
+	const readingEp = $derived(resume?.ep ?? data.first?.ep ?? null);
+
+	/** The calendar: turned to the part being read, the year of its episode ringed. */
+	const calendar = $derived.by(() => {
+		const pages = data.calendar.map((c) => {
+			const counts = new Map<number, number>();
+			for (const [, y] of c.eps) if (y != null && y >= c.from && y <= c.to) counts.set(y, (counts.get(y) ?? 0) + 1);
+			return { label: c.label, title: ko ? c.title.ko : c.title.en, hanja: c.hanja, from: c.from, to: c.to, counts };
+		});
+		let at = data.calendar.findIndex((c) => c.eps.some(([q]) => q === readingEp));
+		if (at < 0) at = 0;
+		const page = pages[at];
+		if (!page) return null;
+		const own = data.calendar[at].eps.find(([q]) => q === readingEp)?.[1];
+		const year = own != null && own >= page.from && own <= page.to ? own : page.from;
+		return { page, prev: pages[at - 1] ?? null, next: pages[at + 1] ?? null, year, index: at };
+	});
+
 	/** The volume holding the episode being read, else the first. */
 	const active = $derived.by(() => {
 		const ep = resume?.ep ?? data.first?.ep;
@@ -103,9 +122,10 @@
 		mirror: { en: 'Fine-lined bronze mirror', ko: '정문경 (잔무늬 거울)', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
 		'sun-crow': { en: 'Goguryeo sun-crow openwork plaque', ko: '진파리 해뚫음무늬 금동장식', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
 		chiljido: { en: 'Seven-Branched Sword', ko: '백제 칠지도', note: { en: 'Survives in Japan · the relic hall', ko: '일본에 전함 · 유물관' } },
-		'three-ring-sword': { en: 'Silla three-ring sword', ko: '신라 삼루환두대도', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
-		hwandudaedo: { en: 'Ring-pommel sword', ko: '삼한 환두대도', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } }
+		saingeom: { en: 'Tiger Sword of Yushin', ko: '김유신의 사인검', note: { en: 'The chronicle’s own, not a find · the relic hall', ko: '연대기가 지은 칼, 출토품 아님 · 유물관' } },
+		'gesomun-swords': { en: 'Crow Blade of Yeon Gesomun', ko: '연개소문의 까마귀 환도', note: { en: 'Five blades are in the Tang histories; the crow is the chronicle’s · the relic hall', ko: '다섯 칼은 당서의 기록, 까마귀는 연대기의 것 · 유물관' } }
 	};
+	const SWORDS = new Set(['chiljido', 'saingeom', 'gesomun-swords']);
 
 	/** What each piece in the room is, and where it leads. */
 	const exhibits = $derived.by(() => {
@@ -134,6 +154,18 @@
 			lede: ko ? `${n(data.stats.places)}곳의 땅, 해마다 바뀌는 국경.` : `${n(data.stats.places)} places, and borders that move with the years.`,
 			href: href('/map')
 		});
+		if (data.poster)
+			m.set('poster', { title: t(data.poster.title), lede: ko ? '사랑 이야기 · 이 화 읽기' : 'A love story · read the episode', href: readHref(data.poster.ep) });
+		if (calendar)
+			m.set('calendar', {
+				title: ko ? `${calendar.year}년 · ${calendar.page.title}` : `${calendar.year} · ${calendar.page.title}`,
+				lede: ko ? '지금 읽는 부의 달력 · 연표 보기' : 'The part you are reading · open the timeline',
+				href: href('/timeline')
+			});
+		data.calendar.forEach((c, i) => {
+			const first = c.eps[0]?.[0];
+			if (first) m.set(`part:${i}`, { title: `${c.label} · ${t(c.title)}`, lede: ko ? '이 부의 첫 화부터' : 'Begin this part', href: readHref(first) });
+		});
 		data.romance.forEach((r, i) =>
 			m.set(`still:${i}`, { title: t(r.title), lede: ko ? '연대기의 한 장면' : 'A scene from the chronicle', href: readHref(r.ep) })
 		);
@@ -144,7 +176,7 @@
 				href: href(`/stage?site=attire&item=${id}`)
 			});
 		for (const [id, r] of Object.entries(RELIC_NAMES))
-			m.set(`${['chiljido', 'three-ring-sword', 'hwandudaedo'].includes(id) ? 'sword' : 'relic'}:${id}`, {
+			m.set(`${SWORDS.has(id) ? 'sword' : 'relic'}:${id}`, {
 				title: ko ? r.ko : r.en,
 				lede: t(r.note),
 				href: href(`/stage?site=crowns&item=${id}`)
@@ -153,9 +185,17 @@
 	});
 	const lit = $derived(hovered ? exhibits.get(hovered) : undefined);
 
+	/** On a touch screen the first tap names a piece and the second opens it; a mouse opens on the click. */
+	let armed: string | null = null;
 	function pick(id: string) {
 		const e = exhibits.get(id);
-		if (e) void goto(e.href);
+		if (!e) return;
+		if (matchMedia('(hover: none)').matches && armed !== id) {
+			armed = id;
+			hovered = id;
+			return;
+		}
+		void goto(e.href);
 	}
 
 	onMount(() => {
@@ -229,6 +269,8 @@
 					volumes={data.volumes}
 					shelves={data.shelves}
 					romance={data.romance}
+					poster={data.poster}
+					{calendar}
 					{active}
 					{hovered}
 					{ko}
@@ -243,7 +285,8 @@
 				<span class="c-title">{lit.title}</span>
 				{#if lit.lede}<span class="c-lede">{lit.lede}</span>{/if}
 			{:else}
-				<span class="c-hint">{ko ? '전시물을 눌러 들어가세요' : 'Touch anything in the room to go in'}</span>
+				<span class="c-hint c-wide">{ko ? '전시물을 눌러 들어가세요' : 'Touch anything in the room to go in'}</span>
+				<span class="c-hint c-narrow">{ko ? '밀어서 둘러보기 · 두 번 눌러 들어가기' : 'Swipe to look · tap twice to go in'}</span>
 			{/if}
 		</p>
 		<!-- The room's doors, for keyboards and screen readers. -->
@@ -381,6 +424,11 @@
 		@media (max-width: 860px) {
 			font-size: 0.92rem;
 		}
+
+		/* A phone gives the room the screen: the premise is in the title and the doors. */
+		@media (max-width: 520px) {
+			display: none;
+		}
 	}
 
 	.actions {
@@ -392,6 +440,24 @@
 		@media (max-width: 860px) {
 			justify-content: center;
 			margin-top: 0.5rem;
+		}
+
+		@media (max-width: 520px) {
+			flex-wrap: nowrap;
+			gap: 0.35rem;
+
+			.primary,
+			.ghost {
+				padding: 0.5rem 0.7rem;
+				font-size: 0.78rem;
+				gap: 0.35rem;
+				white-space: nowrap;
+			}
+
+			.ghost .material-symbols-outlined,
+			.a-ep {
+				display: none;
+			}
 		}
 	}
 
@@ -514,9 +580,29 @@
 			color: var(--fg-faint);
 		}
 
+		.c-narrow {
+			display: none;
+		}
+
+		/* Touch screens slide the desk and tap twice, so the hint says so. */
+		@media (hover: none) {
+			.c-wide {
+				display: none;
+			}
+
+			.c-narrow {
+				display: inline;
+			}
+		}
+
 		@media (max-width: 860px) {
 			top: 0.4rem;
 			bottom: auto;
+
+			.c-hint {
+				letter-spacing: 0.08em;
+				white-space: nowrap;
+			}
 		}
 	}
 

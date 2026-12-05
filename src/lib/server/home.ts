@@ -4,14 +4,14 @@
  * of the multi-megabyte story bundle. Built once per server instance.
  */
 import { dev } from '$app/environment';
-import { SHELVES, VOLUMES, restPose } from '$lib/books';
+import { BOOK_PARTS, SHELVES, VOLUMES, restPose } from '$lib/books';
 import { lineNear } from '$lib/comicSay';
 import { isLoveEpisode } from '$lib/loveEpisodes';
 import { stillMood } from '$lib/sceneMood';
 import { PARTS, EPISODE_TOTAL, STORY_RANGE } from '$lib/episodeDirectory';
 import { storyImg } from '$lib/img';
 import { avatarOf, byId, KINGDOMS, nameOf, PROFILES, type Person } from '$lib/people';
-import { volumeCover } from '$lib/posters.svelte';
+import { episodePosterSrc, volumeCover } from '$lib/posters.svelte';
 import { episodes, episodeNavLabel, episodeQueryId } from '$lib/reading.svelte';
 import { entryId } from '$lib/story';
 import { spineColor } from '$lib/spine.svelte';
@@ -54,10 +54,26 @@ export type HomeVolume = {
 	yaw: number;
 	/** `?ep=` of every episode inside, so the page can find the volume being read. */
 	eps: string[];
+	/** Which shelf row it stands on (0 = the top, Part I). */
+	row: number;
 };
 
-/** One board of the read page's shelf: the top of the board, and how wide its row of books runs. */
-export type HomeShelf = { y: number; width: number };
+/** One board of the read page's shelf: the top of the board, how wide its row of books runs, and its part. */
+export type HomeShelf = { y: number; width: number; part: string; title: Copy };
+
+/**
+ * A part as the desk calendar shows it: its years, and the year of each episode in it, so the
+ * calendar can turn to the part being read and ring the year of the episode.
+ */
+export type HomeCalendar = {
+	label: string;
+	title: Copy;
+	hanja?: string;
+	from: number;
+	to: number;
+	/** `?ep=` and year of every episode in the part; null where the year is not a number ("Long ago"). */
+	eps: [string, number | null][];
+};
 
 /** A still from a love scene the default experience can show, and the episode it opens. */
 export type HomeRomance = { src: string; ep: string; title: Copy };
@@ -81,6 +97,9 @@ export type HomeData = {
 	volumes: HomeVolume[];
 	shelves: HomeShelf[];
 	romance: HomeRomance[];
+	/** A love episode's 3:4 key art, for the large frame. */
+	poster: HomeRomance | null;
+	calendar: HomeCalendar[];
 };
 
 const still = (src: string) => storyImg(src, { kind: 'cue', widths: [640] }).src;
@@ -141,6 +160,25 @@ function romanceStills(n: number): HomeRomance[] {
 	const found = [...loves, ...others];
 	if (found.length <= n) return found;
 	return Array.from({ length: n }, (_, i) => found[Math.floor(((i + 0.5) * found.length) / n)]);
+}
+
+/** The first year in an episode's date ("632", "540–576", "−59–−38"); null for "Long ago" and the like. */
+function yearOf(text: string): number | null {
+	const m = text.replace(/−/g, '-').match(/^\s*(-?\d+)/);
+	return m ? Number(m[1]) : null;
+}
+
+/** Love episodes whose key art the home desk hangs, best first. Gotaso's is the one painted for it. */
+const POSTER_FIRST = ['five-principles-gotaso', 'goguryeo-tang-war-jumong'];
+
+function lovePoster(): HomeRomance | null {
+	const loves = episodes.filter((e) => e.kind === 'entry' && isLoveEpisode(e.id));
+	const ranked = [...POSTER_FIRST.map((id) => loves.find((e) => e.id === id)).filter((e) => !!e), ...loves];
+	for (const ep of ranked) {
+		const src = episodePosterSrc(ep.id);
+		if (src) return { src, ep: episodeQueryId(ep), title: { en: episodeNavLabel(ep, false), ko: episodeNavLabel(ep, true) } };
+	}
+	return null;
 }
 
 function buildHome(): HomeData {
@@ -207,11 +245,29 @@ function buildHome(): HomeData {
 				size: [v.w, v.h, v.d] as [number, number, number],
 				at: pose.position,
 				yaw: pose.rotation[1],
-				eps: v.chapters.map((c) => c.queryId)
+				eps: v.chapters.map((c) => c.queryId),
+				row: Math.max(0, BOOK_PARTS.findIndex((r) => r.volumes.some((x) => x.id === v.id)))
 			};
 		}),
-		shelves: SHELVES.map((b) => ({ y: b.y, width: b.width })),
-		romance: romanceStills(4)
+		shelves: SHELVES.map((b) => ({
+			y: b.y,
+			width: b.width,
+			part: b.part,
+			title: { en: b.partTitle ?? b.part, ko: b.partKorean ?? b.partTitle ?? b.part }
+		})),
+		romance: romanceStills(3),
+		poster: lovePoster(),
+		calendar: PARTS.map((part) => {
+			const [from, to] = (part.range.match(/-?\d+/g) ?? []).map(Number);
+			return {
+				label: part.label,
+				title: { en: part.title ?? part.label, ko: part.korean ?? part.title ?? part.label },
+				hanja: part.hanja,
+				from: from ?? 0,
+				to: to ?? from ?? 0,
+				eps: part.arcs.flatMap((arc) => arc.episodes.map((e): [string, number | null] => [e.queryId, yearOf(e.year)]))
+			};
+		})
 	};
 }
 
