@@ -4,8 +4,8 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import AboutBlurb from '$lib/components/AboutBlurb.svelte';
 	import Blocks from '$lib/components/Blocks.svelte';
-	import { chapters } from '$lib/storyFull';
-	import { collectWidgets, widgetType, type WidgetGroup, type WidgetInstance } from '$lib/widgets';
+	import { WIDGET_SPECIMENS } from '$lib/widgetSpecimens';
+	import { widgetType, type WidgetGroup, type WidgetInstance } from '$lib/widgets';
 	import { onceInView } from '$lib/inView';
 	import { EPISODE_TOTAL, PARTS } from '$lib/episodeDirectory';
 
@@ -20,7 +20,8 @@
 		{ group: 'diagrams', title: 'Diagrams', note: 'Formations, tables and court charts.' }
 	];
 
-	const ALL = collectWidgets(chapters);
+	/* The first widget of each kind, baked at build: this page never downloads the script to show seven specimens. */
+	const ALL = WIDGET_SPECIMENS;
 	const samples = FAMILIES.map((f) => ({ ...f, w: ALL.find((w) => w.group === f.group) })).filter(
 		(f): f is (typeof FAMILIES)[number] & { w: WidgetInstance } => !!f.w
 	);

@@ -13,6 +13,7 @@ import { buildFirsts } from '$lib/firstsBuild';
 import { entryId } from '$lib/story';
 import { chapters } from '$lib/storyFull';
 import type { CueFact, StoryFacts } from '$lib/storyFacts';
+import { collectWidgets, type WidgetInstance } from '$lib/widgets';
 import {
 	blockIndexForSlot,
 	buildAppearanceCounts,
@@ -23,6 +24,15 @@ import {
 	synopsisOf,
 	wordsIn
 } from '$lib/storyWalk';
+
+/**
+ * The first widget of each kind, in reading order: the live specimens on About and the Guide.
+ * Baked into a module of their own (`virtual:story/specimens`), so those pages never download the script.
+ */
+export function computeWidgetSpecimens(): WidgetInstance[] {
+	const seen = new Set<string>();
+	return collectWidgets(chapters).filter((w) => !seen.has(w.kind) && !!seen.add(w.kind));
+}
 
 export function computeStoryFacts(): StoryFacts {
 	const firsts = buildFirsts(chapters);

@@ -153,11 +153,17 @@ export function setLevel(choice: LevelChoice) {
 	}
 }
 
+let started = false;
+
 /**
- * Start reading the level. Called once from the root layout after the page is up, so the
+ * Start reading the level. Called from the root layout after the page is up, so the
  * server's markup and the first client render agree (both stand at medium until this runs).
+ * A page that needs the level in its own mount (the 3D page picks what to build) calls it
+ * first: a page mounts before the layout around it. Later calls do nothing.
  */
-export function startLevel(): () => void {
+export function startLevel(): void {
+	if (started || !browser) return;
+	started = true;
 	levelUi.choice = savedChoice();
 	const read = () => {
 		levelUi.reading = readLevel();
@@ -165,10 +171,9 @@ export function startLevel(): () => void {
 	};
 	read();
 	// by now the page's own files are in, and say more about the line than the first read could
-	const later = setTimeout(read, 4000);
+	setTimeout(read, 4000);
 	const net = (navigator as Navigator & { connection?: NetworkInfo }).connection;
 	net?.addEventListener?.('change', read);
-	return () => clearTimeout(later);
 }
 
 /** The lower of the level in force and `cap`: for a scene that is heavy even on a strong device. */

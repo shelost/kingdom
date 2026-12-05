@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { reading } from '$lib/readingState.svelte';
 	import { dialogueUi } from '$lib/dialogueUi.svelte';
-	import { sayOf, type Say } from '$lib/comicSay';
+	import type { Say } from '$lib/comicSay';
 	import { hash } from '$lib/tweet';
 
 	/**
@@ -10,9 +10,29 @@
 	 */
 	let { id, say: own, preview = false }: { id: string; say?: Say | false; preview?: boolean } = $props();
 
-	const say = $derived(own === false ? undefined : own && typeof own === 'object' ? own : sayOf(id));
+	/**
+	 * The line the script gives this still. Finding it reads the whole script (`$lib/comicSay`), so
+	 * it is fetched only where a balloon will show: comic mode, on a still with no line of its own.
+	 * Every page that can show a still mounts this component; most never need the script for it.
+	 */
+	let found = $state.raw<Say | undefined>();
+	const comic = $derived(dialogueUi.style === 'comic' || dialogueUi.style === 'hybrid');
+
+	$effect(() => {
+		const slot = id;
+		if (!comic || own === false || (own && typeof own === 'object')) return;
+		let live = true;
+		void import('$lib/comicSay').then((m) => {
+			if (live) found = m.sayOf(slot);
+		});
+		return () => {
+			live = false;
+		};
+	});
+
+	const say = $derived(own === false ? undefined : own && typeof own === 'object' ? own : found);
 	const on = $derived(
-		!!say && (dialogueUi.style === 'comic' || dialogueUi.style === 'hybrid' || (preview && !!own && typeof own === 'object'))
+		!!say && (comic || (preview && !!own && typeof own === 'object'))
 	);
 	const ko = $derived(reading.lang === 'ko');
 	const text = $derived(ko ? say?.ko : say?.en);

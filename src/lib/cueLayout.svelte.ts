@@ -10,7 +10,10 @@ import { resolve } from '$app/paths';
 import { SvelteMap } from 'svelte/reactivity';
 import type { Attachment } from 'svelte/attachments';
 import { entryId, type Block, type Entry, type ImageSlot } from '$lib/story';
-import { chapters } from '$lib/storyFull';
+import type { Chapter } from '$lib/story';
+// The same chapter objects the full story lays its script on. Read from here, this module (which
+// `Blocks` and `ImageStack` pull in everywhere) does not drag the whole script onto pages that never edit.
+import { chapters as withImages } from '$lib/storyWithImages';
 import { anchorFor, blockIndexOf } from '$lib/beats';
 import { busyEdit, editUi } from '$lib/editUi.svelte';
 
@@ -22,6 +25,9 @@ type CueLayout = {
 	focus?: { x: number; y: number } | null;
 	say?: { en?: string; ko?: string; person?: string } | false | null;
 };
+
+/** Entries carry `blocks` only where a view that reads the script (the reader) has loaded it. */
+const chapters = withImages as unknown as Chapter[];
 
 /** This session's edits, by cue id. `crop: null` is "back to the picture's own shape". */
 const overrides = new SvelteMap<string, CueLayout>();

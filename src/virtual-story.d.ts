@@ -22,3 +22,8 @@ declare module 'virtual:people/detail' {
 	const detail: Record<string, Record<string, unknown>>;
 	export default detail;
 }
+
+declare module 'virtual:story/specimens' {
+	const specimens: unknown[];
+	export default specimens;
+}

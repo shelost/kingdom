@@ -12,7 +12,7 @@
 	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
-	import { currentLevel, setLevel } from '$lib/level.svelte';
+	import { currentLevel, setLevel, startLevel } from '$lib/level.svelte';
 
 	const PANEL_KEY = 'stage-panel';
 
@@ -558,6 +558,8 @@
 	}
 
 	onMount(() => {
+		// a page mounts before the layout around it: read the level now, so the first site is built at it
+		startLevel();
 		const phone = window.matchMedia('(max-width: 860px)');
 		const onPhone = () => {
 			narrow = phone.matches;
