@@ -8,7 +8,7 @@
 	import { reading } from '$lib/reading.svelte';
 	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
 
@@ -166,6 +166,12 @@
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
 	let sort = $state<GallerySort>('category');
+	/** A hall stands on terraces (stairs) or as a museum of rooms on one floor. */
+	let layout = $state<HallLayout>('stairs');
+	/** The hall from above as it stands, for the guide's minimap. */
+	let plan = $state.raw<HallPlan | null>(null);
+	/** The guide in the corner: minimap and list, folded down to a button when closed. */
+	let guideOpen = $state(true);
 	/** Only the one-of-a-kind pieces stand: the named people of the dress hall, the single relics of the crown hall. */
 	let only = $state(false);
 	/** The figures of the dress hall stand in their signature poses: Gyebek's reversed sword, Gesomun's two blades, the Furies together. */
@@ -179,7 +185,7 @@
 	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
 	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
 	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
-	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean } = {};
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean; layout?: HallLayout } = {};
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -391,6 +397,31 @@
 		else view = id;
 	}
 
+	const LAYOUTS: { id: HallLayout; en: string; icon: string; title: string }[] = [
+		{ id: 'stairs', en: 'Stairs', icon: 'stairs', title: 'One row to a terrace, each seen over the one in front · 계단' },
+		{ id: 'museum', en: 'Museum', icon: 'grid_view', title: 'All on one floor, each row in a room of its own · 전시실' }
+	];
+
+	/** Terraces or rooms: the picked piece is set down first, since everything is about to move. */
+	function pickLayout(id: HallLayout) {
+		if (id === layout) return;
+		choose(null);
+		layout = id;
+	}
+
+	/** The guide's minimap: the hall's floor in SVG units, a little margin round it. */
+	let mapBox = $derived.by(() => {
+		if (!plan) return null;
+		const m = 1.2;
+		return { x: plan.bounds.x - m, y: plan.bounds.z - m, w: plan.bounds.w + m * 2, h: plan.bounds.d + m * 2 };
+	});
+	/** Each room of the plan with its pieces, for the guide's list. */
+	let guideRooms = $derived.by(() => {
+		if (!plan) return [];
+		const byId = new Map(items.map((x) => [x.id, x]));
+		return plan.rooms.map((r) => ({ ...r, list: r.ids.map((id) => byId.get(id)).filter((x): x is GalleryItem => !!x) }));
+	});
+
 	/** A new sort sets the picked piece down first: its row is about to move under it. */
 	function pickSort(id: GallerySort) {
 		if (id === sort) return;
@@ -458,13 +489,14 @@
 			if (only !== hallStart.only) qs += `&only=${only ? 1 : 0}`;
 			if (poses) qs += '&poses=1';
 			if (heights) qs += '&heights=1';
+			if (layout !== 'stairs') qs += `&layout=${layout}`;
 		}
 		replaceState(resolve(`/stage?${qs}`), {});
 	}
 
 	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
 	$effect(() => {
-		void [sort, only, poses, heights];
+		void [sort, only, poses, heights, layout];
 		untrack(() => {
 			if (gallery && hallStart && !scene) writeUrl(null);
 		});
@@ -550,7 +582,8 @@
 				sort: params.get('sort') ?? undefined,
 				only: params.has('only') ? params.get('only') !== '0' : undefined,
 				poses: params.has('poses') ? params.get('poses') !== '0' : undefined,
-				heights: params.has('heights') ? params.get('heights') !== '0' : undefined
+				heights: params.has('heights') ? params.get('heights') !== '0' : undefined,
+				layout: params.get('layout') === 'museum' ? 'museum' : params.get('layout') === 'stairs' ? 'stairs' : undefined
 			};
 		}
 		const wantedScene = params.get('scene');
@@ -623,6 +656,7 @@
 				{labels}
 				{refocus}
 				{sort}
+				{layout}
 				{only}
 				{poses}
 				{heights}
@@ -634,6 +668,7 @@
 				onbuilt={(info) => {
 					views = info?.views ?? [];
 					items = info?.gallery?.items ?? [];
+					plan = info?.gallery?.plan ?? null;
 					hasHeights = !!info?.gallery?.heights;
 					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
@@ -649,6 +684,7 @@
 							only = linkedHall.only ?? start.only;
 							if (linkedHall.poses != null) poses = linkedHall.poses;
 							if (linkedHall.heights != null) heights = linkedHall.heights;
+							if (linkedHall.layout) layout = linkedHall.layout;
 							linkedHall = {};
 						} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
 						if (!start) hallStart = null;
@@ -739,6 +775,14 @@
 				</div>
 			{/if}
 			{#if gallery}
+				<div class="pill seg sort" role="group" aria-label="How the hall stands">
+					{#each LAYOUTS as l (l.id)}
+						<button type="button" class={{ on: layout === l.id }} aria-pressed={layout === l.id} title={l.title} onclick={() => pickLayout(l.id)}>
+							<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>
+							<span class="lbl">{l.en}</span>
+						</button>
+					{/each}
+				</div>
 				<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
 					{#each sorts as s (s.id)}
 						<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => pickSort(s.id)}>
@@ -892,7 +936,64 @@
 
 	<!-- ———————————————————————————— cameras ———————————————————————————— -->
 
-	{#if showGrounds && views.length}
+	{#if showGrounds && gallery && plan && mapBox}
+		<section class={['guide', 'glass', { open: guideOpen }]} aria-label="Guide to the hall">
+			<header>
+				<button type="button" class="guide-toggle" aria-expanded={guideOpen} onclick={() => (guideOpen = !guideOpen)} title={guideOpen ? 'Fold the guide away' : 'Open the guide: a plan of the hall and every piece in it'}>
+					<span class="material-symbols-outlined" aria-hidden="true">map</span>
+					<span class="lbl">Guide</span>
+					<span class="n">{plan.items.length}</span>
+					<span class="material-symbols-outlined chev" aria-hidden="true">{guideOpen ? 'expand_more' : 'expand_less'}</span>
+				</button>
+				{#if guideOpen}
+					<div class="cams">
+						{#each views.filter((v) => v.id === 'board' || v.id === 'outside') as v (v.id)}
+							<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
+								<span class="material-symbols-outlined" aria-hidden="true">{v.id === 'outside' ? 'account_balance' : 'zoom_out_map'}</span>
+								<span class="lbl">{v.id === 'outside' ? 'Outside' : 'Whole hall'}</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</header>
+			{#if guideOpen}
+				<svg class="minimap" viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`} role="img" aria-label="Plan of the hall">
+					<rect class="floor" x={plan.bounds.x} y={plan.bounds.z} width={plan.bounds.w} height={plan.bounds.d} />
+					<line class="door" x1={-1.6} x2={1.6} y1={plan.bounds.z + plan.bounds.d} y2={plan.bounds.z + plan.bounds.d} />
+					{#each plan.rooms as r (r.view)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<rect class={['room', { on: view === r.view && !selected }]} x={r.x} y={r.z} width={r.w} height={r.d} role="button" tabindex="-1" onclick={() => pickView(r.view)}>
+							<title>{r.en} · {r.ko} ({r.count})</title>
+						</rect>
+					{/each}
+					{#each plan.items as it (it.id)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<circle class={['dot', { on: selected === it.id }]} cx={it.x} cy={it.z} r={selected === it.id ? 0.55 : 0.32} fill={it.color} role="button" tabindex="-1" onclick={() => choose(it.id)}>
+							<title>{items.find((x) => x.id === it.id)?.en ?? it.id}</title>
+						</circle>
+					{/each}
+				</svg>
+				<div class="guide-list">
+					{#each guideRooms as r (r.view)}
+						<button type="button" class={['room-head', { on: view === r.view && !selected }]} onclick={() => pickView(r.view)}>
+							<span>{reading.lang === 'ko' ? r.ko : r.en}</span><span class="n">{r.count}</span>
+						</button>
+						<ul>
+							{#each r.list as x (x.id)}
+								<li>
+									<button type="button" class={{ on: selected === x.id }} onclick={() => choose(x.id)} title={`${x.en} · ${x.ko}`}>
+										<i style:--c={x.nation.color} aria-hidden="true"></i>
+										<span class="ko">{x.ko}</span>
+										<span class="en">{x.en}</span>
+									</button>
+								</li>
+							{/each}
+						</ul>
+					{/each}
+				</div>
+			{/if}
+		</section>
+	{:else if showGrounds && views.length}
 		<div class="bar bottom">
 			<div class="pill seg views" role="group" aria-label="Camera">
 				{#each views as v (v.id)}
@@ -1138,6 +1239,198 @@
 		-webkit-backdrop-filter: var(--glass-blur);
 		border: 1px solid var(--glass-line);
 		box-shadow: var(--shadow-float), 0 24px 60px -24px rgb(0 0 0 / 0.5);
+	}
+
+	/* ---------------------------------------------------------- the guide: minimap and list, folded into the corner */
+
+	.guide {
+		position: absolute;
+		left: var(--gap);
+		bottom: calc(var(--gap) + var(--tabbar-space, 0px));
+		z-index: 4;
+		display: flex;
+		flex-direction: column;
+		width: auto;
+		max-height: min(36rem, calc(100% - var(--top) - 9rem));
+		border-radius: 18px;
+		overflow: hidden;
+		transition: width 0.35s var(--spring);
+		&.open {
+			width: min(19rem, calc(100vw - var(--gap) * 2));
+		}
+		& header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.3rem;
+			padding: 0.35rem;
+		}
+		& button {
+			font: inherit;
+			color: inherit;
+			background: transparent;
+			border: 0;
+			cursor: pointer;
+		}
+		& .guide-toggle {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			padding: 0.4rem 0.6rem;
+			border-radius: 999px;
+			font-size: 0.82rem;
+			font-weight: 600;
+			&:hover {
+				background: var(--glass-hover);
+			}
+			& .n {
+				font-size: 0.68rem;
+				font-weight: 500;
+				color: var(--glass-dim);
+			}
+			& .material-symbols-outlined {
+				font-size: 1.05rem;
+			}
+			& .chev {
+				color: var(--glass-dim);
+			}
+		}
+		& .cams {
+			display: flex;
+			gap: 0.2rem;
+			margin-left: auto;
+			& button {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.25rem;
+				padding: 0.32rem 0.55rem;
+				border-radius: 999px;
+				font-size: 0.72rem;
+				color: var(--glass-dim);
+				&:hover {
+					background: var(--glass-hover);
+					color: var(--glass-ink);
+				}
+				&.on {
+					background: color-mix(in srgb, var(--gold) 18%, transparent);
+					color: var(--glass-ink);
+				}
+				& .material-symbols-outlined {
+					font-size: 0.95rem;
+				}
+			}
+		}
+	}
+
+	.minimap {
+		display: block;
+		flex: none;
+		width: calc(100% - 0.9rem);
+		max-height: 11rem;
+		margin: 0 0.45rem 0.4rem;
+		border-radius: 12px;
+		background: rgb(0 0 0 / 0.18);
+		& .floor {
+			fill: #c9c7c2;
+			stroke: #f4f1ea;
+			stroke-width: 0.5;
+		}
+		& .door {
+			stroke: var(--gold);
+			stroke-width: 0.7;
+		}
+		& .room {
+			fill: #9da0a5;
+			stroke: #6e7277;
+			stroke-width: 0.16;
+			cursor: pointer;
+			transition: fill 0.2s;
+			&:hover {
+				fill: #b3b6bb;
+			}
+			&.on {
+				fill: color-mix(in srgb, var(--gold) 45%, #b3b6bb);
+			}
+		}
+		& .dot {
+			stroke: rgb(0 0 0 / 0.55);
+			stroke-width: 0.08;
+			cursor: pointer;
+			&.on {
+				stroke: #fff;
+				stroke-width: 0.2;
+			}
+		}
+	}
+
+	.guide-list {
+		overflow: auto;
+		padding: 0 0.45rem 0.5rem;
+		overscroll-behavior: contain;
+		& .room-head {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			display: flex;
+			justify-content: space-between;
+			width: 100%;
+			margin-top: 0.3rem;
+			padding: 0.35rem 0.5rem;
+			border-radius: 8px;
+			background: var(--glass-strong);
+			font-size: 0.7rem;
+			font-weight: 650;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--glass-dim);
+			&:hover,
+			&.on {
+				color: var(--glass-ink);
+			}
+			& .n {
+				font-weight: 500;
+			}
+		}
+		& ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		& li button {
+			display: grid;
+			grid-template-columns: auto auto 1fr;
+			align-items: baseline;
+			gap: 0.4rem;
+			width: 100%;
+			padding: 0.28rem 0.5rem;
+			border-radius: 8px;
+			text-align: left;
+			&:hover {
+				background: var(--glass-hover);
+			}
+			&.on {
+				background: color-mix(in srgb, var(--gold) 16%, transparent);
+			}
+			& i {
+				width: 0.5rem;
+				height: 0.5rem;
+				border-radius: 50%;
+				background: var(--c);
+				box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+			}
+			& .ko {
+				font-family: var(--serif);
+				font-size: 0.84rem;
+				white-space: nowrap;
+			}
+			& .en {
+				overflow: hidden;
+				font-size: 0.7rem;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				color: var(--glass-dim);
+			}
+		}
 	}
 
 	/* ---------------------------------------------------------- the bars */
@@ -1685,39 +1978,39 @@
 		animation: fade-in 0.35s var(--spring) both;
 	}
 
+	/* full-bleed cards, as the wiki's compressed tiles: the board fills the card, the name on a shade at its foot */
 	.halls {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.55rem;
 		padding-top: 0.15rem;
 		& button {
-			display: grid;
-			gap: 0.4rem;
-			padding: 0.35rem 0.35rem 0.55rem;
+			position: relative;
+			display: block;
+			aspect-ratio: 3 / 4;
+			overflow: hidden;
+			padding: 0;
 			border: 1px solid var(--glass-line);
 			border-radius: 14px;
-			background: transparent;
-			color: inherit;
+			background: var(--panel-sunken);
+			color: #f4efe6;
 			font: inherit;
 			text-align: left;
 			cursor: pointer;
-			transition: border-color 0.25s, background 0.25s, transform 0.35s var(--spring);
+			transition: border-color 0.25s, box-shadow 0.25s, transform 0.35s var(--spring);
 			&:hover {
-				background: var(--glass-hover);
 				transform: translateY(-2px);
 			}
 			&.on {
-				border-color: color-mix(in srgb, var(--gold) 65%, transparent);
-				background: color-mix(in srgb, var(--gold) 10%, transparent);
+				border-color: color-mix(in srgb, var(--gold) 80%, transparent);
+				box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
 			}
 		}
 		& .tile {
-			display: block;
-			aspect-ratio: 4 / 3;
-			border-radius: 10px;
-			overflow: hidden;
-			background: var(--panel-sunken);
+			position: absolute;
+			inset: 0;
 			& img {
+				display: block;
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
@@ -1731,21 +2024,27 @@
 			transform: scale(1.04);
 		}
 		& .tile-name {
+			position: absolute;
+			inset: auto 0 0;
 			display: grid;
-			padding: 0 0.2rem;
+			padding: 2.2rem 0.6rem 0.55rem;
+			background: linear-gradient(to top, rgb(8 8 10 / 0.9) 0%, rgb(8 8 10 / 0.6) 55%, transparent 100%);
+			pointer-events: none;
 		}
 		& .ko {
 			font-family: var(--serif);
-			font-size: 1rem;
+			font-size: 1.05rem;
+			color: #fbf6ec;
+			text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 		}
 		& .en {
 			font-size: 0.72rem;
-			color: var(--glass-dim);
+			color: rgb(244 239 230 / 0.8);
 		}
 		& .count {
 			margin-top: 0.15rem;
 			font-size: 0.64rem;
-			color: var(--fg-faint);
+			color: rgb(244 239 230 / 0.6);
 		}
 	}
 

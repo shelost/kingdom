@@ -7,6 +7,7 @@ import { cloth } from './attireCloth';
 import { lump } from './attireShape';
 import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
+import { forecourt, plinth, seat } from './hallGrounds';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
@@ -5051,6 +5052,25 @@ const ATTIRE: HallSpec = {
 	],
 	wears: { site: 'crowns', find: (id) => relic(id) },
 	marks: { unique: { en: 'Character', ko: '인물', seal: '人' }, common: { en: 'Type', ko: '복식 유형' } },
+	// a house of dress: four figures on white plinths before the doors, a queen, a hwarang, an armoured rider's man and a lady
+	grounds: (o) => {
+		forecourt(o);
+		const picks: ExhibitSpec[] = [];
+		for (const cat of ['royal', 'hwarang', 'armour', 'women']) {
+			const e = o.exhibits.find((x) => x.category === cat && x.unique && !picks.includes(x)) ?? o.exhibits.find((x) => x.category === cat && !picks.includes(x));
+			if (e) picks.push(e);
+		}
+		const xs = [-7.6, -4.2, 4.2, 7.6];
+		picks.forEach((e, i) => {
+			const x = xs[i];
+			const z = o.foot.z1 + 4.2;
+			plinth(o, x, z, 1.3, 0.6);
+			const f = e.make(o.mats);
+			f.scale.multiplyScalar(e.scale ?? 1);
+			f.rotation.y = x < 0 ? 0.25 : -0.25;
+			o.group.add(seat(f, x, 0.68, z));
+		});
+	},
 	// the characters-only filter already sets the named people apart, so the hall has no sort for it
 	sorts: ['category', 'nation', 'gender'],
 	start: { sort: 'nation', only: true },

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, type HallGrounds } from './hall';
+import { at, box, stoneLantern } from './kit';
+import { forecourt, seat } from './hallGrounds';
 import { WIND } from './relicSurface';
 import { flowerModel, flowerStepper, type FlowerId } from './flowerModels';
 import type { WindField } from './flowerKit';
@@ -210,8 +212,58 @@ const FLOWER_HALL: HallSpec = {
 	pitch: 2.3,
 	step: 0.24,
 	board: { pos: [0, 3.4, 6.6], target: [0, 1.0, -2.2], fov: 44 },
-	live: () => alive
+	live: () => alive,
+	// a glasshouse in a Korean garden: glass on every side, a square pond with a round island, beds of the field's flowers
+	glassSides: true,
+	grounds: garden
 };
+
+/**
+ * The garden round the glasshouse, after the old palace gardens: a square pond with a round island
+ * and a pine on it (방지원도), willows and cherries at the water, maples behind, and beds either side
+ * of the walk planted with the Flower Field's own blooms.
+ */
+function garden(o: HallGrounds): void {
+	const { b, forest, foot } = o;
+	forecourt(o, { trees: false });
+	const front = foot.z1 + 2.8;
+	// the pond, west of the walk
+	const px = -15;
+	const pz = front + 11;
+	box(b, 'stone', at(px, 0, pz), 0, 0.12, 0, 15, 0.24, 13);
+	box(b, 'water', at(px, 0, pz), 0, 0.2, 0, 14, 0.06, 12);
+	box(b, 'lawn', at(px + 1, 0, pz - 0.5), 0, 0.3, 0, 3.4, 0.6, 3.4, { bevel: 0.4 });
+	forest.add('pine', px + 1, 0.5, pz - 0.5, 5);
+	forest.add('willow', px - 6, 0, pz + 6.5, 8);
+	forest.add('cherry', px + 6, 0, pz - 6.8, 6);
+	forest.add('willow', px - 7.5, 0, pz - 5, 7);
+	stoneLantern(b, px + 8.2, 0, pz + 4);
+	// beds either side of the walk, the flowers of the hall planted in them
+	const blooms = o.exhibits;
+	for (const s of [-1, 1]) {
+		const bx = s * 5.6;
+		box(b, 'stone', at(bx, 0, front + 9), 0, 0.15, 0, 3, 0.3, 14);
+		box(b, 'earth', at(bx, 0, front + 9), 0, 0.31, 0, 2.6, 0.04, 13.6);
+		for (let i = 0; i < 6; i++) {
+			const e = blooms[(i * 2 + (s > 0 ? 1 : 0)) % blooms.length];
+			const f = e.make(o.mats);
+			o.group.add(seat(f, bx + (i % 2 ? 0.5 : -0.5), 0.33, front + 3.4 + i * 2.2));
+		}
+	}
+	// a green wood behind and beside the glasshouse: pines, maples, cherries
+	const sideX = Math.max(-foot.x0, foot.x1) + 5;
+	for (let z = foot.z1; z > foot.z0 - 10; z -= 6) {
+		forest.add('maple', -sideX - (z % 4 ? 2 : 0), 0, z, 6 + ((-z * 3) % 3));
+		forest.add(z % 3 ? 'pine' : 'cherry', sideX + (z % 4 ? 2 : 0), 0, z, 7 + ((-z * 5) % 3));
+	}
+	for (let x = -sideX; x <= sideX; x += 7) forest.add(x % 2 ? 'pine' : 'maple', x, 0, foot.z0 - 6, 8);
+	for (const [x, z] of [
+		[12, front + 6],
+		[14, front + 14],
+		[18, front + 9]
+	])
+		forest.add('cherry', x, 0, z, 6);
+}
 
 /** True while anything in the hall still moves on its own. */
 let alive = true;

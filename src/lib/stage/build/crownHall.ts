@@ -8,6 +8,7 @@ import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } fr
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, hwarangJougwan, jesangWingCap, joyiJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper } from './flowerModels';
 import type { WindField } from './flowerKit';
 import { WIND } from './relicSurface';
@@ -970,6 +971,21 @@ const CROWNS: HallSpec = {
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
 	],
 	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } },
+	// a house of crowns: two great gold crowns of Silla stand either side of the walk, five times true size
+	grounds: (o) => {
+		forecourt(o);
+		const crown = o.exhibits.find((e) => e.mount === 'crown');
+		if (!crown) return;
+		for (const s of [-1, 1]) {
+			const x = s * 6.4;
+			const z = o.foot.z1 + 7.5;
+			plinth(o, x, z, 2.6, 1.6);
+			const c = crown.make(o.mats);
+			c.scale.multiplyScalar((crown.scale ?? 1) * 5);
+			c.rotation.y = -s * 0.4;
+			o.group.add(seat(c, x, 1.68, z));
+		}
+	},
 	// the relics-only filter already sets the single relics apart, so the hall has no sort for it
 	sorts: ['category', 'nation']
 };

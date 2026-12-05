@@ -248,14 +248,22 @@ for (const chunk of index.chunks) {
  * sheet's sea (clipped to SHEET) leaves the sheet's land.
  */
 const SHEET = { x: 0, y: 0, w: 595, h: 842 };
+/**
+ * The part of the sheet whose coast replaces Natural Earth: the peninsula and its islands, east of
+ * about 124.1° E. The sheet was drawn for the peninsula; west of that its Liaodong, Bohai and
+ * Shandong shores are rough art that miss the real coast the relief rises on, so Natural Earth
+ * draws them. The seam crosses land in the north and open sea in the Yellow Sea.
+ */
+const PEN = { x: 184, y: 0, w: SHEET.w - 184, h: SHEET.h };
 
-/** Sutherland–Hodgman: a closed ring cut to SHEET. */
-function clipToSheet(pts) {
+/** Sutherland–Hodgman: a closed ring cut to the sheet's peninsula box. */
+function clipToSheet(pts, B = PEN) {
+	if (!pts) return null;
 	const edges = [
-		[(p) => p[0] >= SHEET.x, (a, b) => cut(a, b, 0, SHEET.x)],
-		[(p) => p[0] <= SHEET.x + SHEET.w, (a, b) => cut(a, b, 0, SHEET.x + SHEET.w)],
-		[(p) => p[1] >= SHEET.y, (a, b) => cut(a, b, 1, SHEET.y)],
-		[(p) => p[1] <= SHEET.y + SHEET.h, (a, b) => cut(a, b, 1, SHEET.y + SHEET.h)]
+		[(p) => p[0] >= B.x, (a, b) => cut(a, b, 0, B.x)],
+		[(p) => p[0] <= B.x + B.w, (a, b) => cut(a, b, 0, B.x + B.w)],
+		[(p) => p[1] >= B.y, (a, b) => cut(a, b, 1, B.y)],
+		[(p) => p[1] <= B.y + B.h, (a, b) => cut(a, b, 1, B.y + B.h)]
 	];
 	function cut(a, b, k, v) {
 		const t = (v - a[k]) / (b[k] - a[k]);
@@ -310,7 +318,7 @@ const sheetTol = () => 0.12;
 const land = [
 	...worldRings.map(toPath),
 	...worldRings.map((r) => toPath(clipToSheet(r))),
-	`M${SHEET.x},${SHEET.y}l${SHEET.w},0 0,${SHEET.h} ${-SHEET.w},0z`,
+	`M${PEN.x},${PEN.y}l${PEN.w},0 0,${PEN.h} ${-PEN.w},0z`,
 	...sheetSea().map((r) => toPath(simplify(clipToSheet(r) ?? [], sheetTol)))
 ].join('');
 

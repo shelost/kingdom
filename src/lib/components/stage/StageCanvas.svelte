@@ -3,7 +3,7 @@
 	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
 	import type { StageSiteId } from '$lib/stage/sites';
-	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type HallLayout, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
 	import type { StageQuality } from '$lib/stage/quality';
 	import type { BattleFit } from '$lib/stage/battle3d';
@@ -27,6 +27,7 @@
 		cast,
 		refocus = 0,
 		sort = 'category',
+		layout = 'stairs',
 		only = false,
 		poses = false,
 		heights = false,
@@ -57,6 +58,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, the one brought forward, and the part of the canvas a panel covers. */
 		sort?: GallerySort;
+		/** Gallery sites: terraces, or rooms on one floor. */
+		layout?: HallLayout;
 		/** Gallery sites: only the one-of-a-kind pieces stand. */
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
@@ -103,6 +106,7 @@
 			{cast}
 			{refocus}
 			{sort}
+			{layout}
 			{only}
 			{poses}
 			{heights}

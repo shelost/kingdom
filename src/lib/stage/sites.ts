@@ -222,13 +222,14 @@ export const STAGE_SITES: StageSite[] = [
 		basis: { kind: 'fictional', note: 'The Taehak’s founding in 372 is recorded; its site and buildings are not. The plan follows the Korean Minjok Leadership Academy at Hoengseong, the style the chronicle’s board.' },
 		en: 'The Tehak',
 		ko: '태학',
-		place: 'Goguryeo’s Grand Academy, walled on a hillside above Pyongyang',
+		place: 'Goguryeo’s Grand Academy, walled on a hillside above Gungnae (Ji’an, Jilin), on the Amnok',
 		years: 'Founded 372 by King Sosurim',
 		refs: [{ src: '/pl_taehak.png', caption: 'Chronicle board — the Tehak on its walled hill' }],
 		facts: [
-			'Record: in 372, the second year of King Sosurim, Goguryeo sets up the Taehak (太學) to teach the sons of the nobility (Samguk Sagi). It is the first state school on the peninsula. Where it stood and what it looked like are not recorded.',
-			'Invention: the plan is the Korean Minjok Leadership Academy (민족사관고등학교), a boarding school in hanbok at the foot of Deokgo-san in Hoengseong, almost building for building from its survey. The twin halls face the track across a stream, the tall dormitory stands uphill to the south-east, the ninety-nine-bay hanok, the gym and the archery range stand where they do there.',
-			'What it became: the running track is a riding ring round a drill yard of cutting posts, wooden horses and lance rings. The ball field by the gate is a polo ground, the tennis courts are ssireum rings, the golf range is the stables, and the grandstand is a commanders’ terrace. The archery pavilion keeps its real name, Sacheonjeong (思天亭), and its 145 m range.',
+			'Record: in 372, the second year of King Sosurim, Goguryeo sets up the Taehak (太學) to teach the sons of the nobility (Samguk Sagi). It is the first state school on the peninsula. The capital then is Gungnae (국내성), on the north bank of the Amnok at modern Ji’an in Jilin, China, so the school is founded there. Its exact site and its buildings are not recorded.',
+			'Placed: the chronicle keeps the Tehak at Gungnae after the court moves to Pyongyang in 427, on the hills above the old capital, with Hwando’s mountain fort behind it. The Gwanggaeto Stele (414) stands on the plain below.',
+			'Invention: the plan is the Korean Minjok Leadership Academy (민족사관고등학교), a boarding school in hanbok at the foot of Deokgo-san in Hoengseong, almost building for building from its survey. The twin halls face the training yard across a stream, the tall dormitory stands uphill to the south-east, the ninety-nine-bay hanok, the gym and the archery range stand where they do there.',
+			'What it became: the running track is gone. The pitch is a plain training yard of packed earth, with cutting posts, wooden horses, a lance run down its west side and, in the middle, the dueling square (비무대): a raised square of stone flags with a post at each corner, where whoever leaves the square has lost. The ball field by the gate is a polo ground, the tennis courts are ssireum rings, the golf range is the stables, and the grandstand is a commanders’ terrace. The archery pavilion keeps its real name, Sacheonjeong (思天亭), and its 145 m range.',
 			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
 		],
 		eras: [{ year: 640, en: '640 · Yeongnyu', ko: '640 · 영류왕' }]

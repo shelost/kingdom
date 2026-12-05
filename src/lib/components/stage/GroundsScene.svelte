@@ -14,6 +14,7 @@
 		DEFAULT_LAYERS,
 		type Gallery,
 		type GallerySort,
+		type HallLayout,
 		type Label,
 		type Layers,
 		type LightMix,
@@ -56,6 +57,7 @@
 		cast,
 		refocus = 0,
 		sort = 'category',
+		layout = 'stairs',
 		only = false,
 		poses = false,
 		heights = false,
@@ -88,6 +90,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, and the one brought forward. */
 		sort?: GallerySort;
+		/** Gallery sites: terraces, or rooms on one floor. */
+		layout?: HallLayout;
 		/** Only the one-of-a-kind pieces stand. */
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
@@ -766,7 +770,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined
 		});
 	}
 
@@ -973,6 +977,22 @@
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// the hall stands on its terraces or in its rooms; the building is raised again round it
+	$effect(() => {
+		const b = built;
+		const mode = layout;
+		const gallery = b?.gallery;
+		if (!b || !gallery || gallery.layout === mode) return;
+		untrack(() => {
+			gallery.setLayout(mode);
+			shadowKey = '';
+			emitBuilt(b, fight, troupe);
+			if (selected || !controls) return;
+			const v = b.activeViews.find((x) => x.id === view);
+			if (v) goTo(v, false, GLIDE);
 		});
 	});
 

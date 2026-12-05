@@ -18,7 +18,7 @@ import type { BuildOptions, SiteBuild, View } from './types';
  * The plan is the Korean Minjok Leadership Academy (민족사관고등학교) at the foot of Deokgo-san in
  * Hoengseong, laid out almost building for building from its survey points, and turned into a
  * Goguryeo academy:
- *   운동장 track and pitch      → the training ground: a riding ring of packed earth round a drill yard
+ *   운동장 track and pitch      → the training ground: a yard of packed earth, a dueling square in the middle
  *   다산관 / 충무관 twin halls   → the Hall of Numbers and the Hall of Histories, facing the ground over a stream
  *   덕고관 12-storey dormitory   → the Deokgo Lodge, a six-storey timber tower of rooms
  *   민족교육관 (99-bay hanok)    → the Hall of the Ancestors, three courts of music, letters and rites
@@ -34,8 +34,8 @@ import type { BuildOptions, SiteBuild, View } from './types';
 
 const NEAR: Bounds = { minX: -700, maxX: 900, minZ: -800, maxZ: 800 };
 
-/** The training ground: a 400 m riding ring round a drill yard, the long axis north–south. */
-const GROUND = { x: 0, z: 0, straight: 84.4, r: 41.4, lane: 9.8 };
+/** The training ground: a yard of packed earth, the long axis north–south, the dueling square in its middle. */
+const GROUND = { x: 0, z: 0 };
 
 type Pad = { id: string; x: number; z: number; w: number; d: number; y: number };
 
@@ -282,19 +282,44 @@ function weaponRack(b: Builder, x: number, y: number, z: number, rot: number): v
 	}
 }
 
-/** The riding ring: a closed 400 m oval of packed earth, the posts round its inside edge. */
-function ringPath(r = GROUND.r): P2[] {
-	const pts: P2[] = [];
-	const h = GROUND.straight / 2;
-	for (let i = 0; i <= 24; i++) {
-		const a = (i / 24) * Math.PI;
-		pts.push([GROUND.x + Math.cos(a) * r, GROUND.z - h - Math.sin(a) * r]);
+/**
+ * The dueling square (비무대): a raised square of pale stone flags in a grid, battered sides, a flight of
+ * steps on each side and a tall stone post with a red pennant at every corner. Out of the square is out of the fight.
+ */
+function duelSquare(b: Builder, x: number, y: number, z: number): void {
+	const side = 30;
+	const h = 1.4;
+	// the plinth, a little wider at the foot
+	box(b, 'courses', at(x, y, z), 0, h / 2 - 0.2, 0, side + 1.6, h + 0.4, side + 1.6, { bevel: 0.1 });
+	box(b, 'stone', at(x, y, z), 0, h - 0.06, 0, side + 0.6, 0.16, side + 0.6, { bevel: 0.04 });
+	// the flags: a grid of slabs with thin joints between
+	const n = 10;
+	const cell = side / n;
+	for (let i = 0; i < n; i++)
+		for (let j = 0; j < n; j++) box(b, 'paving', at(x - side / 2 + (i + 0.5) * cell, y + h, z - side / 2 + (j + 0.5) * cell), 0, 0.06, 0, cell - 0.08, 0.12, cell - 0.08);
+	// steps up the middle of each side
+	for (const r of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+		const cx = x + Math.sin(r) * (side / 2 + 1.6);
+		const cz = z + Math.cos(r) * (side / 2 + 1.6);
+		for (let k = 0; k < 3; k++) {
+			const out = 1.4 - k * 0.55;
+			box(b, 'stone', at(cx + Math.sin(r) * out, y, cz + Math.cos(r) * out, r), 0, (k + 1) * (h / 4) - 0.1, 0, 5, 0.3, 0.6);
+		}
 	}
-	for (let i = 0; i <= 24; i++) {
-		const a = (i / 24) * Math.PI;
-		pts.push([GROUND.x - Math.cos(a) * r, GROUND.z + h + Math.sin(a) * r]);
+	// a post at each corner, capped in bronze, its pennant red
+	for (const [dx, dz] of [
+		[-1, -1],
+		[1, -1],
+		[1, 1],
+		[-1, 1]
+	]) {
+		const px = x + (dx * side) / 2;
+		const pz = z + (dz * side) / 2;
+		box(b, 'stone', at(px, y + h, pz), 0, 2.6, 0, 1.1, 5.2, 1.1, { bevel: 0.08 });
+		box(b, 'stone', at(px, y + h, pz), 0, 5.35, 0, 1.5, 0.3, 1.5, { bevel: 0.06 });
+		cylinder(b, 'gold', at(px, y + h + 5.5, pz), 0, 0.35, 0, 0.32, 0.1, 0.7, 8);
+		banners(b, [[px, y + h + 5.5, pz]], 'wallRed', 3);
 	}
-	return pts;
 }
 
 export function buildTaehak(_opts: BuildOptions): SiteBuild {
@@ -344,48 +369,44 @@ export function buildTaehak(_opts: BuildOptions): SiteBuild {
 	}
 
 	/* ------------------------------------------------ the training ground */
-	const ring = ringPath();
-	b.push('earth', ribbon(ring, GROUND.lane, () => PAD.ground.y + 0.06, true));
-	b.push('stone', ribbon(ringPath(GROUND.r - GROUND.lane / 2 - 0.3), 0.6, () => PAD.ground.y + 0.12, true));
-	b.push('stone', ribbon(ringPath(GROUND.r + GROUND.lane / 2 + 0.3), 0.6, () => PAD.ground.y + 0.12, true));
-	// posts round the inside rail, a red pennant on every fourth
-	const inner = ringPath(GROUND.r - GROUND.lane / 2 - 0.3);
-	inner.forEach(([x, z], i) => {
-		if (i % 2) return;
-		box(b, 'wood', at(x, PAD.ground.y, z), 0, 0.6, 0, 0.16, 1.2, 0.16);
-		if (i % 8 === 0) banners(b, [[x, PAD.ground.y, z]], 'wallRed', 3.2);
-	});
-	// the drill yard inside: sword posts in files, wooden horses, weapon racks, a drum to beat the time
+	// no running track: a plain yard of packed earth, cutting posts and wooden horses at its north end,
+	// a lance run down the west side, and in the middle the dueling square
 	const gy = PAD.ground.y;
-	for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) pell(b, GROUND.x - 18 + j * 4, gy, GROUND.z - 52 + i * 4);
-	for (let i = 0; i < 4; i++) woodenHorse(b, GROUND.x + 14, gy, GROUND.z - 50 + i * 5, Math.PI / 2);
-	for (let i = 0; i < 3; i++) weaponRack(b, GROUND.x - 30 + i * 0.01, gy, GROUND.z - 20 + i * 8, Math.PI / 2);
-	// lance rings on posts down the west straight, for riding at full gallop
-	for (let i = 0; i < 6; i++) {
-		const z = GROUND.z - 36 + i * 14;
-		const x = GROUND.x - GROUND.r + GROUND.lane / 2 + 0.8;
-		box(b, 'wood', at(x, gy, z), 0, 1.4, 0, 0.14, 2.8, 0.14);
-		box(b, 'wood', at(x, gy, z), 0.4, 2.7, 0, 0.8, 0.08, 0.08);
-		cylinder(b, 'gold', at(x + 0.8, gy + 2.5, z), 0, 0, 0, 0.12, 0.12, 0.05, 10);
+	for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) pell(b, GROUND.x - 18 + j * 4, gy, GROUND.z - 72 + i * 4);
+	for (let i = 0; i < 4; i++) woodenHorse(b, GROUND.x + 16, gy, GROUND.z - 72 + i * 5, Math.PI / 2);
+	for (let i = 0; i < 3; i++) weaponRack(b, GROUND.x - 34, gy, GROUND.z - 60 + i * 8, Math.PI / 2);
+	// lance rings on posts down the west side, for riding at full gallop
+	const laneX = GROUND.x - 40;
+	const lance: P2[] = [
+		[laneX - 3, GROUND.z - 86],
+		[laneX - 3, GROUND.z + 86]
+	];
+	b.push('earth', ribbon(lance, 6, () => gy + 0.05));
+	for (let i = 0; i < 8; i++) {
+		const z = GROUND.z - 70 + i * 20;
+		box(b, 'wood', at(laneX, gy, z), 0, 1.4, 0, 0.14, 2.8, 0.14);
+		box(b, 'wood', at(laneX, gy, z), -0.4, 2.7, 0, 0.8, 0.08, 0.08);
+		cylinder(b, 'gold', at(laneX - 0.8, gy + 2.5, z), 0, 0, 0, 0.12, 0.12, 0.05, 10);
 	}
-	// a sparring square of sand in the middle of the yard
-	box(b, 'paving', at(GROUND.x, gy, GROUND.z + 30), 0, 0.05, 0, 26, 0.12, 26);
-	for (const [dx, dz] of [
-		[-13, -13],
-		[13, -13],
-		[13, 13],
-		[-13, 13]
-	])
-		box(b, 'timber', at(GROUND.x + dx, gy, GROUND.z + 30 + dz), 0, 0.9, 0, 0.3, 1.8, 0.3);
-	drumPavilion(b, GROUND.x + 22, gy, GROUND.z + 54);
+	duelSquare(b, GROUND.x + 2, gy, GROUND.z + 10);
+	drumPavilion(b, GROUND.x + 24, gy, GROUND.z + 62);
 	labels.push({
 		id: 'ground',
 		en: 'Training ground',
 		ko: '연무장',
-		at: [GROUND.x, gy + 14, GROUND.z],
+		at: [GROUND.x, gy + 14, GROUND.z - 60],
 		size: 110,
 		status: 'fictional',
-		note: 'Where the academy has its running track and pitch: a 400 m ring of packed earth for riding drill round a yard of cutting posts, wooden horses and lance rings'
+		note: 'Where the academy has its track and pitch: a yard of packed earth with cutting posts, wooden horses and a lance run'
+	});
+	labels.push({
+		id: 'duel',
+		en: 'The dueling square',
+		ko: '비무대',
+		at: [GROUND.x + 2, gy + 12, GROUND.z + 10],
+		size: 60,
+		status: 'fictional',
+		note: 'A raised square of stone flags, 30 m a side, with a stone post at each corner: students fight here before the masters, and whoever leaves the square has lost'
 	});
 
 	// the commanders' terrace on the east bank, stepped seats under a pavilion (the track's grandstand)
@@ -620,15 +641,16 @@ export function buildTaehak(_opts: BuildOptions): SiteBuild {
 	] as P2[])
 		forest.add('zelkova', x, H(x, z), z, 13);
 
-	/* ------------------------------------------------ people: riders round the ring, archers, students */
+	/* ------------------------------------------------ people: riders down the lance run, archers, students */
 	const folk = new Folk('goguryeo', H, 372);
-	folk.walk(['cavalry', 'rider'], ring, 6, { closed: true, speed: 4.5, y: () => PAD.ground.y + 0.06 });
+	folk.walk(['cavalry', 'rider'], lance, 3, { speed: 5, y: () => PAD.ground.y + 0.06 });
 	folk.walk(['noble', 'man'], roads[1], 6, { y: (x, z) => H(x, z) + 0.1 });
 	folk.row('archer', [ar.x - 5, ar.z - 4], [ar.x + 5, ar.z - 4], 4, Math.PI, { y: ar.y + 0.9 });
 	folk.knot(['noble', 'noble', 'official'], PAD.halls.x - 14, -40, 7, 6, { y: hallsY });
 	folk.knot(['noble', 'monk', 'noble'], PAD.halls.x - 14, 49, 7, 5, { y: hallsY });
-	folk.knot(['guard', 'noble', 'noble'], GROUND.x - 10, GROUND.z - 44, 8, 8, { y: gy });
-	folk.knot(['noble', 'noble'], GROUND.x, GROUND.z + 30, 5, 4, { y: gy });
+	folk.knot(['guard', 'noble', 'noble'], GROUND.x - 10, GROUND.z - 64, 8, 8, { y: gy });
+	folk.knot(['noble', 'noble'], GROUND.x + 2, GROUND.z + 10, 4, 4, { y: gy + 1.4 });
+	folk.knot(['noble', 'official', 'noble', 'noble'], GROUND.x + 2, GROUND.z + 34, 10, 5, { y: gy });
 	folk.gate(gateAt.at[0], gateAt.at[1], gateAt.rot, { half: 6, out: 8 });
 
 	const hx = PAD.halls.x;
@@ -636,6 +658,7 @@ export function buildTaehak(_opts: BuildOptions): SiteBuild {
 		{ id: 'board', en: 'Board view', ko: '그림 시점', pos: [-560, 300, 640], target: [80, 20, 20], fov: 36 },
 		{ id: 'aerial', en: 'Over the campus', ko: '전경', pos: [-160, 150, -330], target: [110, 20, 60], fov: 46 },
 		{ id: 'ground', en: 'Across the ground', ko: '연무장 건너', pos: [-120, gy + 46, 150], target: [hx, hallsY + 4, 10], fov: 46 },
+		{ id: 'duel', en: 'The dueling square', ko: '비무대', pos: [GROUND.x - 34, gy + 16, GROUND.z + 52], target: [GROUND.x + 2, gy + 2, GROUND.z + 10], fov: 42 },
 		{ id: 'halls', en: 'The twin halls', ko: '두 강당', pos: [hx - 70, hallsY + 9, -96], target: [hx, hallsY + 9, 4], fov: 40 },
 		{ id: 'lodge', en: 'Deokgo Lodge', ko: '덕고관', pos: [lo.x - 80, lo.y + 22, lo.z - 50], target: [lo.x, lo.y + 18, lo.z], fov: 42 },
 		{ id: 'ancestors', en: 'Hall of the Ancestors', ko: '조묘당', pos: [an.x - 20, an.y + 34, an.z - 80], target: [an.x, an.y + 2, an.z], fov: 42 },

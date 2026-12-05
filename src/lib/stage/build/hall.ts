@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { at, box } from './kit';
+import { at, box, roof, Builder } from './kit';
 import { startSite, assemble } from './common';
-import type { BuildOptions, Gallery, GalleryItem, GallerySort, LabelStatus, SiteBuild, View } from './types';
+import type { BuildOptions, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, LabelStatus, SiteBuild, View } from './types';
 import { crownMaterials } from './crownModels';
 import { addGodEffects } from './godEffects';
 import { JUMONG_BOW, relicMaterials, type RelicMats } from './relicModels';
@@ -121,7 +121,28 @@ export type HallSpec = {
 	board?: { pos: [number, number, number]; target: [number, number, number]; fov: number };
 	/** Something in the hall moves on its own (plants in the wind), so the shadows follow every frame while it does. */
 	live?: () => boolean;
+	/** Glass for the side walls as well as the front: a hall of living things stands in a glasshouse. */
+	glassSides?: boolean;
+	/** Inner width of a room when the hall stands as a museum of rooms, metres. */
+	roomW?: number;
+	/** What stands outside the building, so it looks like what it holds: a garden, figures by the door, a great crown. */
+	grounds?: (o: HallGrounds) => void;
 };
+
+/** What a hall's grounds are given to dress the outside of its building. */
+export type HallGrounds = {
+	/** Objects that belong to the site (not clickable). */
+	group: THREE.Group;
+	/** The site's static builder and its trees. */
+	b: Builder;
+	forest: { add(kind: 'pine' | 'broad' | 'willow' | 'zelkova' | 'citrus' | 'cherry' | 'maple', x: number, y: number, z: number, h: number): void };
+	mats: RelicMats;
+	exhibits: ExhibitSpec[];
+	/** The building's widest floor under either layout: x0..x1 west to east, z0 (back) .. z1 (front, the doors). */
+	foot: Foot;
+};
+
+type Foot = { x0: number; x1: number; z0: number; z1: number };
 
 /* ------------------------------------------------------------------ stands */
 
@@ -505,16 +526,17 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const ROW_Z = Array.from({ length: rowCount }, (_, i) => -i * pitch);
 	const ROW_Y = Array.from({ length: rowCount }, (_, i) => 0.06 + i * step);
 
+	// the building stands on a pale stone plaza in a lawn; its own floor covers the plaza inside
 	const g = {
 		height: () => 0,
-		color: () => '#dcd6cc',
+		color: (x: number, z: number) => (Math.abs(x) < 10 && z > 6 && z < 42 ? '#d9d6cf' : (Math.floor(x / 3) + Math.floor(z / 3)) % 2 ? '#7c9a58' : '#78965a'),
 		cover: () => 0
 	};
 
 	const s = startSite(cfg.id, g, {
-		near: { minX: -20, maxX: 20, minZ: -20, maxZ: 14 },
+		near: { minX: -44, maxX: 44, minZ: -90, maxZ: 40 },
 		cell: 2,
-		far: 56,
+		far: 160,
 		farCell: 8,
 		center: [0, -3.4],
 		seed: 3
@@ -550,16 +572,20 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		return rim;
 	};
 
-	// Open terraces, one row to a step, so every row is seen over the one in front
+	// Open terraces, one row to a step, so every row is seen over the one in front; they go when the hall stands as rooms
 	const BACK = ROW_Z[rowCount - 1] - 1.5;
-	box(s.b, 'stone', at(0, 0.03, (3.4 + BACK - 1.5) / 2), 0, 0, 0, hallW + 2.4, 0.06, 3.4 - (BACK - 1.5), { bevel: 0.03 });
+	const terraceB = new Builder();
+	box(terraceB, 'stone', at(0, 0.03, (3.4 + BACK - 1.5) / 2), 0, 0, 0, hallW + 2.4, 0.06, 3.4 - (BACK - 1.5), { bevel: 0.03 });
 	for (let i = 1; i < ROW_Z.length; i++) {
 		const front = ROW_Z[i] + 0.82;
-		box(s.b, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, hallW, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
+		box(terraceB, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, hallW, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
 	}
+	const terraces = terraceB.build(s.p);
+	terraces.name = 'terraces';
 
 	const group = new THREE.Group();
 	group.name = cfg.id;
+	group.add(terraces);
 
 	// A soft gallery key and a cool rim over the studio reflections; the picked piece gets its own spot
 	const fill = new THREE.DirectionalLight('#fff3e2', 0.55);
@@ -826,21 +852,22 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	});
 
 	/** Korean down the banner in one column, or two read right to left when it is long; English across the foot. */
-	function paintTitles(rows: Titled[], widths: number[]): void {
+	function paintTitles(rows: Titled[], spots: [number, number, number][]): void {
 		const KO = '"Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
 		const EN = '-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
 		rows.forEach((row, r) => {
 			const { g: cg, tex } = titleCanvas[r];
 			const banner = banners[r];
 			cg.clearRect(0, 0, CW, CH);
-			if (!row.en) {
+			if (!row.en || (layout === 'museum' && !row.units.length)) {
 				banner.visible = false;
 				tex.needsUpdate = true;
 				return;
 			}
 			banner.visible = true;
 			// stand just beyond the left end of the row it names
-			banner.position.x = Math.max(-hallW / 2 + 0.45, -(widths[r] ?? 0) / 2 - 0.62);
+			const spot = spots[r];
+			if (spot) banner.position.set(spot[0], spot[1], spot[2]);
 			cg.fillStyle = '#121114';
 			cg.fillRect(0, 0, CW, CH);
 			cg.strokeStyle = '#b89a5c';
@@ -942,6 +969,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		{ id: 'board', en: 'Gallery', ko: '전시실 전체', ...(cfg.board ?? { pos: [0, 4.5, 7.5], target: [0, 1.3, -3.9], fov: 42 }) },
 		...ROW_Z.map((z, r): View => ({ id: `row-${r}`, en: '', ko: '', pos: [0, 3, z + 5], target: [0, ROW_Y[r] + 1.1, z], fov: 38 }))
 	];
+	const STAIRS_BOARD = { ...views[0] };
+	// the building from its forecourt, roof and all
+	const outside: View = { id: 'outside', en: 'The museum', ko: '박물관', pos: [14, 9, 40], target: [0, 3, 0], fov: 42 };
+	views.push(outside);
 
 	function frameRows(rows: { en: string; ko: string; units: Unit[] }[], widths: number[]): void {
 		rows.forEach((row, r) => {
@@ -966,14 +997,14 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
 	let titlePhase = 2;
 	let nextTitles: Titled[] | null = null;
-	let nextWidths: number[] = [];
+	let nextSpots: [number, number, number][] = [];
 	let nextPlaces: FamilyPlace[] = [];
 
 	/* ------------------------------------------------------------ family banners */
 
 	// a slim lacquered banner at the left of each family of two or more in a row, its name written down
 	// it as the row banners are; it fades with them and moves while they are out
-	type FamilyPlace = { family: string; nation: Nation; x: number; r: number };
+	type FamilyPlace = { family: string; nation: Nation; x: number; y: number; z: number; r: number };
 	const signs = new Map<string, THREE.Group>();
 	const SIGN_H = 1.3;
 	const SCW = 160;
@@ -1043,7 +1074,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		rows.forEach((row, r) => {
 			for (const [i, n] of familyRuns(row.units)) {
 				const first = row.units[i];
-				if (n > 1) out.push({ family: first.ex.family!, nation: first.ex.nation, x: first.slot.x - first.width / 2 - SIGN_ROOM / 2, r });
+				if (n > 1) out.push({ family: first.ex.family!, nation: first.ex.nation, x: first.slot.x - first.width / 2 - SIGN_ROOM / 2, y: first.slot.y, z: first.slot.z, r });
 			}
 		});
 		return out;
@@ -1052,7 +1083,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		for (const p of signs.values()) p.visible = false;
 		for (const at of places) {
 			const p = signFor(at.family, at.nation, at.r);
-			p.position.set(at.x, ROW_Y[at.r], ROW_Z[at.r] - 0.1);
+			p.position.set(at.x, at.y, at.z - 0.1);
 			p.visible = true;
 		}
 	}
@@ -1065,28 +1096,152 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		if (u.t < 1) moving = true;
 	}
 
-	function arrange(next: GallerySort, jump = false): void {
-		sort = next;
-		const rows = rowsFor(next);
+	/** Room between pieces in a row under a sort: wider between corners, nations, families and kinds. */
+	function gapsOf(row: Row, next: GallerySort): number[] {
+		const gaps = row.units.map((u, i) => {
+			if (i === 0) return 0;
+			const before = row.units[i - 1].ex;
+			if (before.group !== u.ex.group) return CORNER_GAP;
+			if (next === 'nation' && before.nation === u.ex.nation && (before.family ?? '') !== (u.ex.family ?? '')) return FAMILY_GAP;
+			return (next === 'nation' && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
+		});
+		// a family of two or more keeps room at its left for its banner
+		if (next === 'nation') for (const [i, n] of familyRuns(row.units)) if (n > 1) gaps[i] += SIGN_ROOM;
+		return gaps;
+	}
+
+	type Room = { en: string; ko: string; x: number; z: number; w: number; d: number; count: number };
+	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; walls: [number, number, number, number][] };
+
+	/** The front of the building, where its doors are: the same under either layout. */
+	const FRONT = 9.6;
+	/** The terraces: one row to a step, each row centred. */
+	function placeStairs(rows: Row[], next: GallerySort): Placement {
+		const slots = new Map<Unit, THREE.Vector3>();
+		const rooms: Room[] = [];
+		const spots: [number, number, number][] = [];
 		const widths: number[] = [];
-		let order = 0;
 		rows.forEach((row, r) => {
-			const gaps = row.units.map((u, i) => {
-				if (i === 0) return 0;
-				const before = row.units[i - 1].ex;
-				if (before.group !== u.ex.group) return CORNER_GAP;
-				if (next === 'nation' && before.nation === u.ex.nation && (before.family ?? '') !== (u.ex.family ?? '')) return FAMILY_GAP;
-				return (next === 'nation' && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
-			});
-			// a family of two or more keeps room at its left for its banner
-			if (next === 'nation') for (const [i, n] of familyRuns(row.units)) if (n > 1) gaps[i] += SIGN_ROOM;
+			const gaps = gapsOf(row, next);
 			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
 			widths.push(total);
 			let x = -total / 2;
 			row.units.forEach((u, i) => {
 				x += gaps[i];
-				u.slot.set(x + u.width / 2, ROW_Y[r], ROW_Z[r]);
+				slots.set(u, new THREE.Vector3(x + u.width / 2, ROW_Y[r], ROW_Z[r]));
 				x += u.width;
+			});
+			rooms.push({ en: row.en, ko: row.ko, x: -Math.max(total, 1) / 2 - 0.4, z: ROW_Z[r] - 0.6, w: Math.max(total, 1) + 0.8, d: 1.2, count: row.units.length });
+			spots.push([Math.max(-hallW / 2 + 0.45, -total / 2 - 0.62), ROW_Y[r], ROW_Z[r]]);
+		});
+		return { slots, rooms, spots, widths, walls: [] };
+	}
+
+	/** Rooms on one floor: a row to a room, the rooms in a grid behind a lobby, a corridor before each line of rooms. */
+	const ROOM_W = cfg.roomW ?? 10.4;
+	const LINE = Math.max(1.5, pitch);
+	const CORRIDOR = 2.8;
+	const LOBBY = 4.2;
+	const PART = 0.16;
+	function placeMuseum(rows: Row[], next: GallerySort): Placement {
+		const slots = new Map<Unit, THREE.Vector3>();
+		const rooms: Room[] = [];
+		const spots: [number, number, number][] = [];
+		const widths: number[] = [];
+		const walls: [number, number, number, number][] = [];
+		const full = rows.filter((row) => row.units.length);
+		const cols = full.length > 6 ? 3 : 2;
+		const total = cols * ROOM_W + (cols - 1) * PART;
+		// each room's pieces break into lines across it, the first line at the back
+		const lined = rows.map((row) => {
+			const gaps = gapsOf(row, next);
+			const lines: { units: Unit[]; gaps: number[]; w: number }[] = [];
+			let cur = { units: [] as Unit[], gaps: [] as number[], w: 0 };
+			row.units.forEach((u, i) => {
+				const gap = cur.units.length ? gaps[i] : 0;
+				if (cur.units.length && cur.w + gap + u.width > ROOM_W - 1.6) {
+					lines.push(cur);
+					cur = { units: [], gaps: [], w: 0 };
+				}
+				const g = cur.units.length ? gaps[i] : 0;
+				cur.units.push(u);
+				cur.gaps.push(g);
+				cur.w += g + u.width;
+			});
+			if (cur.units.length) lines.push(cur);
+			return lines;
+		});
+		let z = FRONT - LOBBY;
+		const order = rows.map((row, r) => r).filter((r) => rows[r].units.length);
+		for (let at = 0; at < order.length; at += cols) {
+			const line = order.slice(at, at + cols);
+			const depth = Math.max(...line.map((r) => lined[r].length)) * LINE + 2.6;
+			const front = z - CORRIDOR;
+			const back = front - depth;
+			line.forEach((r, c) => {
+				const x0 = -total / 2 + c * (ROOM_W + PART);
+				const room: Room = { en: rows[r].en, ko: rows[r].ko, x: x0, z: back, w: ROOM_W, d: depth, count: rows[r].units.length };
+				rooms[r] = room;
+				lined[r].forEach((ln, li) => {
+					let x = x0 + (ROOM_W - ln.w) / 2;
+					const lz = back + 1.5 + li * LINE;
+					ln.units.forEach((u, i) => {
+						x += ln.gaps[i];
+						slots.set(u, new THREE.Vector3(x + u.width / 2, ROW_Y[0], lz));
+						x += u.width;
+					});
+				});
+				widths[r] = Math.max(...lined[r].map((ln) => ln.w), 0);
+				spots[r] = [x0 + 0.6, ROW_Y[0], back + 0.45];
+				// its back wall, its west wall, the east wall for the last in the line, and a front wall with a door in it
+				walls.push([x0 + ROOM_W / 2, back - PART / 2, ROOM_W + PART * 2, PART]);
+				walls.push([x0 - PART / 2, back + depth / 2, PART, depth]);
+				if (c === line.length - 1) walls.push([x0 + ROOM_W + PART / 2, back + depth / 2, PART, depth]);
+				const door = 2.6;
+				const side = (ROOM_W - door) / 2;
+				walls.push([x0 + side / 2, front - PART / 2, side, PART]);
+				walls.push([x0 + ROOM_W - side / 2, front - PART / 2, side, PART]);
+			});
+			z = back - PART;
+		}
+		rows.forEach((row, r) => {
+			if (!rooms[r]) {
+				rooms[r] = { en: row.en, ko: row.ko, x: 0, z: 0, w: 0, d: 0, count: 0 };
+				spots[r] = [0, SUNK, 0];
+				widths[r] = 0;
+			}
+		});
+		return { slots, rooms, spots, widths, walls };
+	}
+	const footOf = (P: Placement, lay: HallLayout): Foot => {
+		if (lay === 'stairs') return { x0: -hallW / 2 - 1.6, x1: hallW / 2 + 1.6, z0: BACK - 2, z1: FRONT };
+		let x = 0;
+		let z0 = FRONT - LOBBY - CORRIDOR;
+		for (const r of P.rooms) {
+			if (!r.count) continue;
+			x = Math.max(x, Math.abs(r.x), Math.abs(r.x + r.w));
+			z0 = Math.min(z0, r.z);
+		}
+		return { x0: -x - 1.2, x1: x + 1.2, z0: z0 - 1.6, z1: FRONT };
+	};
+	const unionFoot = (a: Foot, b: Foot): Foot => ({ x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1), z0: Math.min(a.z0, b.z0), z1: Math.max(a.z1, b.z1) });
+
+	let layout: HallLayout = 'stairs';
+	let placed: Placement | null = null;
+	let placedRows: Row[] = [];
+	/** The building's floor under each layout, wide enough for every sort. */
+	const FEET = {} as Record<HallLayout, Foot>;
+
+	function arrange(next: GallerySort, jump = false): void {
+		sort = next;
+		const rows = rowsFor(next);
+		const P = layout === 'museum' ? placeMuseum(rows, next) : placeStairs(rows, next);
+		placed = P;
+		placedRows = rows;
+		let order = 0;
+		rows.forEach((row) => {
+			row.units.forEach((u) => {
+				u.slot.copy(P.slots.get(u)!);
 				if (jump) {
 					u.group.position.copy(u.slot);
 					u.from.copy(u.slot);
@@ -1096,6 +1251,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				order++;
 			});
 		});
+		raisePartitions(P.walls);
+		const widths = P.widths;
 		// the rest sink under the floor where they stand, and come up again in their new places
 		const standing = new Set(rows.flatMap((row) => row.units));
 		for (const u of units) {
@@ -1117,21 +1274,196 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				u.group.visible = false;
 			} else glide(u, u.slot, 0);
 		}
-		frameRows(rows, widths);
+		if (layout === 'museum') frameRooms(P.rooms);
+		else frameRows(rows, widths);
+		frameBoard();
 		const places = next === 'nation' ? familyPlaces(rows) : [];
 		if (jump) {
-			paintTitles(rows, widths);
+			paintTitles(rows, P.spots);
 			placePlaques(places);
 			titlePhase = 2;
 			for (const m of titleMat) m.opacity = 1;
 		} else {
 			nextPlaces = places;
 			nextTitles = rows;
-			nextWidths = widths;
+			nextSpots = P.spots;
 			// mid fade-in, turn round at the same opacity; mid fade-out, carry on
 			if (titlePhase >= 1) titlePhase = 2 - titlePhase;
 		}
 	}
+	/* ------------------------------------------------------------ the building */
+
+	// A modern museum in the manner of the Blue House: white marble walls and columns, a broad hip-and-gable
+	// roof of blue-glazed tile, glass across the front. Inside, grey walls and a polished grey floor.
+	const wallGray = new THREE.MeshStandardMaterial({ color: '#7f848b', roughness: 0.85, metalness: 0 });
+	const marble = new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 0.34, metalness: 0, roughnessMap: kit.wornR });
+	const floorMat = new THREE.MeshStandardMaterial({ color: '#a6a5a2', roughness: 0.26, metalness: 0.04 });
+	const glass = new THREE.MeshStandardMaterial({ color: '#cfe4ee', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
+	const frameMat = new THREE.MeshStandardMaterial({ color: '#3b4048', roughness: 0.4, metalness: 0.6 });
+	for (const m of [wallGray, marble, floorMat, glass, frameMat]) m.userData.owned = true;
+
+	const shell = new THREE.Group();
+	shell.name = 'museum';
+	group.add(shell);
+	const partitions = new THREE.Group();
+	partitions.name = 'rooms';
+	group.add(partitions);
+	let roofGroup: THREE.Group | null = null;
+	/** Glass and roof show only from outside: inside, the hall is open to the light. */
+	let skin: THREE.Object3D[] = [];
+	let shellAt = { x: 0, z: 0, reach: 20 };
+
+	function slab(parent: THREE.Group, mat: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number): THREE.Mesh {
+		const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+		m.position.set(x, y, z);
+		m.receiveShadow = true;
+		m.castShadow = false;
+		m.userData.noAO = mat === glass;
+		m.raycast = () => {};
+		parent.add(m);
+		return m;
+	}
+	function clear(parent: THREE.Object3D): void {
+		for (const c of [...parent.children]) {
+			parent.remove(c);
+			c.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+		}
+	}
+
+	/** Partition walls between the rooms, a little lower than the outer walls. */
+	function raisePartitions(walls: [number, number, number, number][]): void {
+		clear(partitions);
+		for (const [x, z, w, d] of walls) slab(partitions, wallGray, x, 1.75, z, w, 3.5, d);
+	}
+
+	/** A run of glass between columns, the door left open in the middle when `door` is set. */
+	function glazed(parent: THREE.Group, x0: number, x1: number, z: number, h: number, along: 'x' | 'z', door: boolean, sky: THREE.Object3D[]): void {
+		const len = Math.abs(x1 - x0);
+		const n = Math.max(2, Math.round(len / 3.4));
+		const step = len / n;
+		for (let i = 0; i <= n; i++) {
+			const t = Math.min(x0, x1) + i * step;
+			const col = along === 'x' ? slab(parent, marble, t, h / 2, z, 0.6, h, 0.6) : slab(parent, marble, z, h / 2, t, 0.6, h, 0.6);
+			col.castShadow = false;
+		}
+		for (let i = 0; i < n; i++) {
+			const mid = Math.min(x0, x1) + (i + 0.5) * step;
+			if (door && Math.abs(mid) < step * 0.6) continue;
+			const pane = along === 'x' ? slab(parent, glass, mid, h / 2, z, step - 0.6, h - 0.2, 0.04) : slab(parent, glass, z, h / 2, mid, 0.04, h - 0.2, step - 0.6);
+			sky.push(pane);
+			const rail = along === 'x' ? slab(parent, frameMat, mid, 2.6, z, step - 0.6, 0.06, 0.08) : slab(parent, frameMat, z, 2.6, mid, 0.08, 0.06, step - 0.6);
+			sky.push(rail);
+		}
+	}
+
+	/** Raise the building round the floor this layout needs. */
+	function raiseShell(f: Foot, wallH: number): void {
+		clear(shell);
+		if (roofGroup) {
+			group.remove(roofGroup);
+			roofGroup.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+		}
+		const sky: THREE.Object3D[] = [];
+		const W = f.x1 - f.x0;
+		const D = f.z1 - f.z0;
+		const cx = (f.x0 + f.x1) / 2;
+		const cz = (f.z0 + f.z1) / 2;
+		const T = 0.5;
+		// a white stylobate, the polished floor on it
+		slab(shell, marble, cx, -0.12, cz, W + 2 * T + 2.4, 0.3, D + 2 * T + 2.4);
+		slab(shell, floorMat, cx, -0.02, cz, W, 0.16, D);
+		for (let i = 0; i < 3; i++) slab(shell, marble, cx, -0.2 + i * 0.07, f.z1 + T + 1.2 + (3 - i) * 0.45, 9, 0.14, 0.45);
+		// the back wall: marble outside, grey inside
+		slab(shell, marble, cx, wallH / 2, f.z0 - T / 2, W + 2 * T, wallH, T);
+		slab(shell, wallGray, cx, wallH / 2, f.z0 + 0.03, W, wallH, 0.06);
+		for (const [x, s] of [
+			[f.x0, -1],
+			[f.x1, 1]
+		] as [number, number][]) {
+			if (cfg.glassSides) glazed(shell, f.z0, f.z1, x + (s * T) / 2, wallH, 'z', false, sky);
+			else {
+				slab(shell, marble, x + (s * T) / 2, wallH / 2, cz, T, wallH, D);
+				slab(shell, wallGray, x - s * 0.03, wallH / 2, cz, 0.06, wallH, D);
+			}
+		}
+		// the front: marble columns, glass between, the doors open in the middle
+		glazed(shell, f.x0, f.x1, f.z1 + T / 2, wallH, 'x', true, sky);
+		// a marble lintel round the top, which the roof sits on
+		const lintel = [
+			slab(shell, marble, cx, wallH + 0.25, f.z1 + T / 2, W + 2 * T, 0.5, T),
+			slab(shell, marble, cx, wallH + 0.25, f.z0 - T / 2, W + 2 * T, 0.5, T),
+			slab(shell, marble, f.x0 - T / 2, wallH + 0.25, cz, T, 0.5, D),
+			slab(shell, marble, f.x1 + T / 2, wallH + 0.25, cz, T, 0.5, D)
+		];
+		sky.push(lintel[0]);
+		// the roof: blue-glazed tile, hip and gable
+		const rb = new Builder();
+		// the ridge runs the long way: a hall deeper than it is wide turns its roof a quarter round
+		const deep = D > W;
+		roof(rb, at(cx, 0, cz, deep ? Math.PI / 2 : 0), { kind: 'hipgable', w: (deep ? D : W) + 2 * T, d: (deep ? W : D) + 2 * T, over: 1.6, y0: wallH + 0.5, h: THREE.MathUtils.clamp(Math.min(W, D) * 0.3, 3, 7.5), tint: '#2d66c4' });
+		roofGroup = rb.build(s.p);
+		roofGroup.name = 'roof';
+		roofGroup.traverse((o) => {
+			o.castShadow = false;
+			o.raycast = () => {};
+		});
+		group.add(roofGroup);
+		sky.push(roofGroup);
+		skin = sky;
+		shellAt = { x: cx, z: cz, reach: Math.max(W, D) * 0.62 + 6 };
+		// the outside view stands off the front corner, far enough to see the roof whole
+		const far = Math.max(W, D) * 1.05 + 14;
+		outside.pos = [cx + far * 0.42, wallH + far * 0.32, f.z1 + far * 0.85];
+		outside.target = [cx, wallH * 0.45, cz + D * 0.1];
+	}
+
+	const wallFor = (lay: HallLayout) => (lay === 'stairs' ? ROW_Y[rowCount - 1] + 3.9 : 4.4);
+
+	/** The whole-hall camera for the layout. */
+	function frameBoard(): void {
+		const v = views[0];
+		if (layout === 'stairs') {
+			v.pos = [...STAIRS_BOARD.pos];
+			v.target = [...STAIRS_BOARD.target];
+			v.fov = STAIRS_BOARD.fov;
+			return;
+		}
+		const f = FEET.museum;
+		const D = f.z1 - f.z0;
+		v.pos = [0, Math.max(13, D * 0.62), f.z1 - 1];
+		v.target = [0, 0, f.z1 - D * 0.58];
+		v.fov = 50;
+	}
+
+	/** A room's camera: from the corridor before its door, above the partition, looking in. */
+	function frameRooms(rooms: Room[]): void {
+		rooms.forEach((room, r) => {
+			const v = views[r + 1];
+			v.en = room.count ? room.en : '';
+			v.ko = room.count ? room.ko : '';
+			const cx = room.x + room.w / 2;
+			const front = room.z + room.d;
+			v.pos = [cx, 3.6 + room.d * 0.42, front + 2.2];
+			v.target = [cx, 0.9, room.z + room.d * 0.42];
+		});
+	}
+
+	// every sort's rooms fit in one building: measure them all once
+	{
+		const was = only;
+		only = false;
+		let m: Foot | null = null;
+		for (const so of ['category', 'nation', 'kind', 'gender'] as GallerySort[]) {
+			if (so === 'gender' && !cfg.genderRows) continue;
+			const f = footOf(placeMuseum(rowsFor(so), so), 'museum');
+			m = m ? unionFoot(m, f) : f;
+		}
+		FEET.museum = m!;
+		FEET.stairs = footOf(placeStairs(rowsFor('category'), 'category'), 'stairs');
+		only = was;
+	}
+	raiseShell(FEET.stairs, wallFor('stairs'));
+
 	arrange(cfg.start?.sort ?? 'category', true);
 
 	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
@@ -1168,6 +1500,31 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			return sort;
 		},
 		arrange,
+		get layout() {
+			return layout;
+		},
+		setLayout(next) {
+			if (next === layout) return;
+			if (selected) {
+				setLit(selected, false);
+				selected = null;
+			}
+			layout = next;
+			terraces.visible = next === 'stairs';
+			raiseShell(FEET[next], wallFor(next));
+			outdoors = null;
+			if (next === 'stairs') raisePartitions([]);
+			arrange(sort);
+		},
+		plan(): HallPlan {
+			const f = FEET[layout];
+			return {
+				layout,
+				bounds: { x: f.x0, z: f.z0, w: f.x1 - f.x0, d: f.z1 - f.z0 },
+				rooms: (placed?.rooms ?? []).map((r, i) => ({ ...r, view: `row-${i}`, ids: (placedRows[i]?.units ?? []).map((u) => u.ex.id) })).filter((r) => r.count),
+				items: units.filter((u) => !u.gone).map((u) => ({ id: u.ex.id, x: u.slot.x, z: u.slot.z, color: nationColor(u.ex.tie ?? u.ex.nation) }))
+			};
+		},
 		get only() {
 			return only;
 		},
@@ -1237,25 +1594,33 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		}
 	};
 
+	// outside: what the hall holds, shown at its door
+	const outer = unionFoot(FEET.stairs, FEET.museum);
+	const yard = new THREE.Group();
+	yard.name = 'grounds';
+	group.add(yard);
+	cfg.grounds?.({ group: yard, b: s.b, forest: s.forest, mats, exhibits: EXHIBITS, foot: outer });
+	yard.traverse((o) => (o.raycast = () => {}));
+
 	s.root.add(group);
 
 	const site = assemble({
 		...s,
 		views,
-		center: [0, -4.2],
-		radius: 15,
-		haze: '#e4ded4',
+		center: [(outer.x0 + outer.x1) / 2, (outer.z0 + outer.z1) / 2],
+		radius: Math.max(15, Math.hypot(outer.x1 - outer.x0, outer.z1 - outer.z0) / 2 + 6),
+		haze: '#e0e6ea',
 		realm: {
-			// A bright, even gallery sky; metals mirror a lit studio room rather than this gradient
-			top: '#efeae0',
-			bottom: '#c3bbad',
-			fog: '#e2dcd1',
-			fogNear: 30,
-			fogFar: 90,
-			sun: '#fff4e2',
+			// A clear, cool day over the museum's lawn; metals still mirror a lit studio room rather than this gradient
+			top: '#dbe6f0',
+			bottom: '#c9d2d8',
+			fog: '#dfe6ea',
+			fogNear: 70,
+			fogFar: 240,
+			sun: '#fff8ee',
 			sunI: 1.9,
-			hemi: '#f6f2ea',
-			ground: '#a39a8b',
+			hemi: '#f2f5f8',
+			ground: '#8d9488',
 			hemiI: 0.28,
 			env: 1,
 			exposure: 0.86,
@@ -1276,6 +1641,17 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	site.setLayers = (on) => {
 		baseLayers(on);
 		windOn = on.wind;
+	};
+
+	// the roof and the glass show from outside; from inside the hall stands open to the light
+	const baseView = site.view;
+	let outdoors: boolean | null = null;
+	site.view = (cam, detail) => {
+		baseView?.(cam, detail);
+		const out = Math.hypot(cam.x - shellAt.x, cam.z - shellAt.z) > shellAt.reach || cam.y > shellAt.reach * 1.4;
+		if (out === outdoors) return;
+		outdoors = out;
+		for (const o of skin) o.visible = out;
 	};
 
 	site.tick = (t, dt) => {
@@ -1315,7 +1691,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const before = titlePhase;
 			titlePhase = Math.min(2, titlePhase + d / 0.45);
 			if (before < 1 && titlePhase >= 1 && nextTitles) {
-				paintTitles(nextTitles, nextWidths);
+				paintTitles(nextTitles, nextSpots);
 				placePlaques(nextPlaces);
 				nextTitles = null;
 			}

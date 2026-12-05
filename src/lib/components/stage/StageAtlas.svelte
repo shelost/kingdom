@@ -118,7 +118,7 @@
 				<button type="button" class={{ on: site === s.id }} aria-current={site === s.id ? 'true' : undefined} onclick={() => pick(s)}>
 					<span class="thumb">
 						{#if thumb}
-							<img class="shot" {...storyImg(thumb, { kind: 'place', widths: [128, 256], sizes: '3.6rem' })} />
+							<img class="shot" {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />
 						{:else}
 							<span class="shot blank" style:--c={flag.color}></span>
 						{/if}
@@ -372,43 +372,42 @@
 			}
 		}
 		& button {
-			display: flex;
-			align-items: center;
-			gap: 0.5rem;
+			/* a full-bleed card, as the wiki's compressed tiles: the board fills it, the name sits on a shade at its foot */
+			position: relative;
+			display: block;
 			min-width: 0;
+			aspect-ratio: 4 / 3;
+			overflow: hidden;
 			text-align: left;
-			padding: 0.3rem 0.5rem 0.3rem 0.3rem;
+			padding: 0;
 			border-radius: var(--radius);
 			border: 1px solid var(--hairline);
-			background: transparent;
-			color: inherit;
+			background: var(--panel-sunken);
+			color: #f4efe6;
 			font: inherit;
 			cursor: pointer;
-			transition: border-color 0.18s, background 0.18s;
+			transition: border-color 0.18s, box-shadow 0.18s;
 			&:hover {
-				border-color: color-mix(in srgb, var(--fg) 22%, var(--hairline));
+				border-color: color-mix(in srgb, var(--fg) 30%, var(--hairline));
 			}
 			&.on {
-				border-color: color-mix(in srgb, var(--gold) 65%, var(--hairline));
-				background: color-mix(in srgb, var(--gold) 12%, transparent);
+				border-color: color-mix(in srgb, var(--gold) 80%, var(--hairline));
+				box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
 			}
 		}
 	}
 
 	.thumb {
-		position: relative;
-		flex: none;
-		width: 3.6rem;
-		aspect-ratio: 3 / 2;
-		border-radius: calc(var(--radius) * 0.75);
+		position: absolute;
+		inset: 0;
 		background: var(--panel-sunken);
 		& .shot {
+			display: block;
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			border-radius: inherit;
-			filter: saturate(0.85) brightness(0.86);
-			transition: filter 0.18s;
+			filter: saturate(0.9) brightness(0.92);
+			transition: filter 0.18s, transform 0.4s;
 		}
 		& .blank {
 			display: block;
@@ -421,12 +420,16 @@
 		filter: none;
 	}
 
+	.picks button:hover .shot {
+		transform: scale(1.04);
+	}
+
 	/* the kingdom's banner pinned to the board's corner; a myth realm gets a star instead */
 
 	.thumb .flag {
 		position: absolute;
-		right: -0.3rem;
-		bottom: -0.25rem;
+		right: 0.35rem;
+		top: 0.35rem;
 		width: 1.2rem;
 		height: 0.8rem;
 		border-radius: 2px;
@@ -454,7 +457,19 @@
 	}
 
 	.name {
+		position: absolute;
+		inset: auto 0 0;
 		min-width: 0;
+		padding: 1.4rem 0.5rem 0.4rem;
+		background: linear-gradient(to top, rgb(8 8 10 / 0.88) 0%, rgb(8 8 10 / 0.55) 55%, transparent 100%);
+		pointer-events: none;
+		& .ko {
+			color: #fbf6ec;
+			text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		}
+		& .en {
+			color: rgb(244 239 230 / 0.78);
+		}
 	}
 
 	.ko {
