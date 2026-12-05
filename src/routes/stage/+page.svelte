@@ -1,20 +1,22 @@
 <script lang="ts">
-	import { onMount, untrack } from 'svelte';
+	import { onMount, untrack, tick } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import BattleMap from '$lib/components/BattleMap.svelte';
 	import StageAtlas from '$lib/components/stage/StageAtlas.svelte';
-	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, STATUS_LEGEND, eraOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
+	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, siteThumb, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
+	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
 
 	const QUALITY_KEY = 'stage-quality';
+	const PANEL_KEY = 'stage-panel';
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
+	type Shelf = (typeof SITE_SHELVES)[number]['id'];
 
 	/** The Nature switch carries every living layer of the world at once; the wind has a switch of its own. */
 	const NATURE: (keyof Layers)[] = ['nature', 'clouds', 'mist', 'birds', 'water'];
@@ -27,6 +29,13 @@
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
+
+	/** One short word for how much of a site stands on record; the long note rides in the tooltip. */
+	const BASIS_SHORT: Record<StageSite['basis']['kind'], { en: string; ko: string }> = {
+		historical: { en: 'Record', ko: '기록' },
+		mixed: { en: 'Record + placed', ko: '기록 + 추정' },
+		fictional: { en: 'Invented', ko: '창작' }
+	};
 
 	const VIEW_ICON: Record<string, string> = {
 		board: 'landscape',
@@ -102,6 +111,13 @@
 		back: 'flip_to_back'
 	};
 
+	/** Every hall's pieces by name, read once: the search finds a figure or a relic in a hall that is not open. */
+	const HALL_INDEX = hallIndex();
+	const HALL_COUNT = HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {});
+	const SHELF_OF_HALLS = SITE_SHELVES.find((s) => s.id === 'halls')!;
+	const SHELF_OF_PLACES = SITE_SHELVES.find((s) => s.id === 'places')!;
+	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group));
+
 	function viewIcon(id: string) {
 		// a figure's first camera is the figure, not a landscape
 		if (id === 'board' && current.studio) return 'accessibility_new';
@@ -145,8 +161,11 @@
 	/** A film's set brought onto the site (`?set=`). */
 	let cast = $state.raw<CastFactory | undefined>(undefined);
 	let api: StageApi | null = null;
-	/** Open on desktop; closed on phones so the canvas keeps the first screen. */
-	let aboutOpen = $state(false);
+
+	/** The floating site panel: slides in on desktop once the page is up; a closed sheet on phones so the scene keeps the first screen. */
+	let panelOpen = $state(false);
+	/** Which shelf the panel shows: grounds to stand on, or halls of things. Follows the open site. */
+	let shelf = $state<Shelf>('places');
 
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
@@ -155,29 +174,45 @@
 	let only = $state(false);
 	/** The figures of the dress hall stand in their signature poses: Gyebek's reversed sword, Gesomun's two blades, the Furies together. */
 	let poses = $state(false);
+	/** The figures stand each at their own height (Sunduk at 1.57 m, Mujangsung at 2.5 m), not all at one. */
+	let heights = $state(false);
+	/** The open hall's figures differ in height, so the toggle has something to show. */
+	let hasHeights = $state(false);
 	/** The hall whose starting sort and filter have been applied, so a rebuild of it does not undo the visitor's choice. */
 	let startedFor: string | null = null;
 	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
 	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
 	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
-	let linkedHall: { sort?: string; only?: boolean; poses?: boolean } = {};
-	/** What is typed in the hall's find box. */
-	let findText = $state('');
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean } = {};
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
-	/** The panel keeps its last exhibit while it slides shut, so the words never blank mid-move. */
+	/** The card keeps its last exhibit while it sinks away, so the words never blank mid-move. */
 	let shown = $state.raw<GalleryItem | null>(null);
+	/** The card's longer notes (what to look for, the chronicle, the board), folded away until asked for. */
+	let more = $state(false);
 	/** Bumped when the camera pill already chosen is clicked again, so the camera flies back to it. */
 	let refocus = $state(0);
-	/** An exhibit named in the link, picked once its hall is built. */
+	/** An exhibit named in the link (or found in another hall by the search), picked once its hall is built. */
 	let linkedItem: string | null = null;
-	/** Phones get the exhibit panel as a bottom sheet. */
+	/** Phones get the panel and the card as bottom sheets. */
 	let narrow = $state(false);
 	let viewW = $state(0);
 	let viewH = $state(0);
-	let panelW = $state(0);
-	let panelH = $state(0);
+	let sideW = $state(0);
+	let sideH = $state(0);
+	let cardW = $state(0);
+	let cardH = $state(0);
+	let barH = $state(0);
+	let barEl = $state<HTMLElement | null>(null);
+
+	/* ---------------------------------------------------------- the one search */
+
+	type Hit = { key: string; group: string; icon: string; en: string; ko: string; sub?: string; go: () => void };
+	let q = $state('');
+	let searching = $state(false);
+	let hitAt = $state(0);
+	let searchEl = $state<HTMLInputElement | null>(null);
 
 	let current = $derived(STAGE_SITES.find((s) => s.id === site) ?? STAGE_SITES[0]);
 	let scenes = $derived(scenesFor(site));
@@ -205,10 +240,107 @@
 	let family = $derived(shown?.family ? walk.filter((x) => x.family?.id === shown?.family?.id && x.id !== shown?.id) : []);
 	/** Others of the same nation, to walk to from the open exhibit. */
 	let kin = $derived(shown ? walk.filter((x) => x.nation.id === shown?.nation.id && x.id !== shown?.id && !family.includes(x)).slice(0, 8) : []);
-	/** The part of the canvas the exhibit panel covers, so the picked piece is framed in what is left. */
-	let inset = $derived<StageInset>(
-		!viewW || !viewH ? { right: 0, bottom: 0 } : narrow ? { right: 0, bottom: (panelH + 8) / viewH } : { right: (panelW + 12) / viewW, bottom: 0 }
-	);
+	/** The card is up: it takes the panel's place on the right (or at the foot, on a phone). */
+	let carding = $derived(gallery && !!selected);
+	/** The panel stands aside while the card is up. */
+	let sideShown = $derived(panelOpen && !carding);
+	/** The part of the canvas the floating panels cover: the lens centres the scene in what is left. */
+	let inset = $derived.by<StageInset>(() => {
+		if (!viewW || !viewH) return { right: 0, bottom: 0 };
+		const top = barEl ? (barEl.offsetTop + barH + 8) / viewH : 0;
+		if (narrow) {
+			const h = carding ? cardH : sideShown ? sideH : 0;
+			return { right: 0, bottom: h ? (h + 10) / viewH : 0, top };
+		}
+		const w = carding ? cardW : sideShown ? sideW : 0;
+		return { right: w ? (w + 16) / viewW : 0, bottom: 0, top };
+	});
+
+	/** Everything the search can reach, best first: this hall's pieces, sites, pieces in other halls, battles, cameras. */
+	let hits = $derived.by((): Hit[] => {
+		const t = q.trim().toLowerCase();
+		if (!t) return [];
+		const rank = (en: string, ko: string) => {
+			const e = en.toLowerCase();
+			const k = ko.toLowerCase();
+			if (e.startsWith(t) || k.startsWith(t)) return 0;
+			if (e.split(/[\s·,'’()&-]+/).some((w) => w.startsWith(t))) return 1;
+			if (e.includes(t) || k.includes(t)) return 2;
+			return -1;
+		};
+		const take = <T extends { en: string; ko: string }>(list: T[], n: number) =>
+			list
+				.map((x) => ({ x, r: rank(x.en, x.ko) }))
+				.filter((y) => y.r >= 0)
+				.sort((a, b) => a.r - b.r)
+				.slice(0, n)
+				.map((y) => y.x);
+		const out: Hit[] = [];
+		const here = gallery ? current.en : '';
+		for (const x of take(items, 6))
+			out.push({ key: `i:${x.id}`, group: here, icon: 'center_focus_strong', en: x.en, ko: x.ko, sub: x.category.en, go: () => findItem(x) });
+		for (const s of take(STAGE_SITES.filter((s) => s.ready && s.id !== site), 6))
+			out.push({ key: `s:${s.id}`, group: 'Sites', icon: shelfOf(s) === 'halls' ? 'museum' : 'castle', en: s.en, ko: s.ko, sub: s.years, go: () => pick(s) });
+		for (const x of take(HALL_INDEX.filter((x) => x.site !== site || !gallery), 6)) {
+			const hall = STAGE_SITES.find((s) => s.id === x.site);
+			if (hall) out.push({ key: `h:${x.id}`, group: 'In the halls', icon: 'museum', en: x.en, ko: x.ko, sub: hall.en, go: () => openIn(hall, x.id) });
+		}
+		for (const s of take(scenes, 4)) out.push({ key: `b:${s.id}`, group: 'Battles here', icon: 'swords', en: s.en, ko: s.ko, go: () => play(s) });
+		for (const v of take(
+			views.filter((v) => v.en),
+			4
+		))
+			out.push({ key: `v:${v.id}`, group: 'Cameras', icon: viewIcon(v.id), en: v.en, ko: v.ko || '', go: () => pickView(v.id) });
+		return out;
+	});
+
+	$effect(() => {
+		void hits;
+		hitAt = 0;
+	});
+
+	function runHit(h: Hit | undefined) {
+		if (!h) return;
+		h.go();
+		q = '';
+		searching = false;
+		searchEl?.blur();
+	}
+
+	function onSearchKey(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			e.preventDefault();
+			if (!hits.length) return;
+			hitAt = (hitAt + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+			void tick().then(() => document.getElementById(`hit-${hitAt}`)?.scrollIntoView({ block: 'nearest' }));
+		} else if (e.key === 'Enter') {
+			e.preventDefault();
+			runHit(hits[hitAt]);
+		} else if (e.key === 'Escape') {
+			e.stopPropagation();
+			if (q) q = '';
+			else searchEl?.blur();
+		}
+	}
+
+	/** Bring forward a piece of the open hall, letting the common pieces stand again if the filter hid it. */
+	function findItem(x: GalleryItem) {
+		if (only && !x.unique) only = false;
+		choose(x.id);
+	}
+
+	/** Open another hall and bring one of its pieces forward once it stands. */
+	function openIn(hall: StageSite, id: string) {
+		if (hall.id === site) {
+			const x = items.find((i) => i.id === id);
+			if (x) findItem(x);
+			return;
+		}
+		linkedItem = id;
+		pick(hall);
+	}
+
+	/* ---------------------------------------------------------- actions */
 
 	// a gallery or a figure's studio has no townsfolk, boats or lanterns to switch: it shows the wind and nothing else
 	let toggles = $derived(
@@ -217,7 +349,13 @@
 					...(gallery && items.some((x) => x.posed)
 						? [{ id: 'poses', en: 'Poses', icon: 'accessibility_new', on: poses, title: 'Signature poses: each figure as it is known, and the groups that stand together', flip: () => (poses = !poses) }]
 						: []),
-					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }
+					...(gallery && hasHeights
+						? [{ id: 'heights', en: 'Heights', icon: 'height', on: heights, title: heights ? 'Each figure at its own height: Sunduk 1.57 m, the Furies 2 m, Mujangsung 2.5 m' : 'Every figure at one height; turn on to stand each at its own', flip: () => (heights = !heights) }]
+						: []),
+					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : site === 'flowers' ? 'Gusts across the hall: stems lean, heads nod, petals flutter' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) },
+					...(site === 'flowers'
+						? [{ id: 'effects', en: 'Effects', icon: 'local_fire_department', on: layers.effects, title: 'Each flower’s fire, smoke, mist, blood, tears, sparks and glints', flip: () => (layers = { ...layers, effects: !layers.effects }) }]
+						: [])
 				]
 			: [
 					{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names: click one to fly to it', flip: () => (labels = !labels) },
@@ -239,18 +377,10 @@
 	function choose(id: string | null) {
 		const next = id ? (items.find((x) => x.id === id) ?? null) : null;
 		selected = next?.id ?? null;
-		if (next) shown = next;
-	}
-
-	/** Bring forward the exhibit whose name was typed or picked in the find box. */
-	function findGo() {
-		const q = findText.trim().toLowerCase();
-		if (!q) return;
-		const named = (x: GalleryItem) => `${x.ko} · ${x.en}`.toLowerCase();
-		const hit = walk.find((x) => named(x) === q) ?? walk.find((x) => x.ko.toLowerCase().startsWith(q) || x.en.toLowerCase().startsWith(q)) ?? walk.find((x) => named(x).includes(q));
-		if (!hit) return;
-		choose(hit.id);
-		findText = '';
+		if (next) {
+			if (next.id !== shown?.id) more = false;
+			shown = next;
+		}
 	}
 
 	function step(by: number) {
@@ -265,19 +395,41 @@
 		else view = id;
 	}
 
+	/** A new sort sets the picked piece down first: its row is about to move under it. */
+	function pickSort(id: GallerySort) {
+		if (id === sort) return;
+		choose(null);
+		sort = id;
+	}
+
 	function statusOf(item: GalleryItem) {
 		return STATUS_LEGEND.find((s) => s.id === item.status)?.en ?? item.status;
 	}
 
+	function setPanel(open: boolean) {
+		panelOpen = open;
+		if (!narrow) localStorage.setItem(PANEL_KEY, open ? '1' : '0');
+	}
+
+	function typing(el: EventTarget | null) {
+		return el instanceof HTMLElement && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+	}
+
 	function onKey(e: KeyboardEvent) {
+		// ⌘K or / goes to the search from anywhere on the stage
+		if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing(e.target))) {
+			e.preventDefault();
+			searchEl?.focus();
+			searchEl?.select();
+			return;
+		}
 		if (e.key === 'Escape') {
 			if (openMenu) openMenu = null;
 			else if (selected) choose(null);
 			return;
 		}
 		if (!selected || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-		const el = e.target;
-		if (el instanceof HTMLElement && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+		if (typing(e.target)) return;
 		e.preventDefault();
 		step(e.key === 'ArrowRight' ? 1 : -1);
 	}
@@ -302,20 +454,21 @@
 	}
 
 	function writeUrl(nextScene: string | null) {
-		let q = nextScene ? `site=${site}&scene=${nextScene}` : `site=${site}`;
-		if (!nextScene && year !== defaultYear(current)) q += `&year=${year}`;
-		if (!nextScene && view && view !== 'board') q += `&view=${view}`;
+		let qs = nextScene ? `site=${site}&scene=${nextScene}` : `site=${site}`;
+		if (!nextScene && year !== defaultYear(current)) qs += `&year=${year}`;
+		if (!nextScene && view && view !== 'board') qs += `&view=${view}`;
 		if (!nextScene && gallery && hallStart) {
-			if (sort !== hallStart.sort) q += `&sort=${sort}`;
-			if (only !== hallStart.only) q += `&only=${only ? 1 : 0}`;
-			if (poses) q += '&poses=1';
+			if (sort !== hallStart.sort) qs += `&sort=${sort}`;
+			if (only !== hallStart.only) qs += `&only=${only ? 1 : 0}`;
+			if (poses) qs += '&poses=1';
+			if (heights) qs += '&heights=1';
 		}
-		replaceState(resolve(`/stage?${q}`), {});
+		replaceState(resolve(`/stage?${qs}`), {});
 	}
 
 	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
 	$effect(() => {
-		void [sort, only, poses];
+		void [sort, only, poses, heights];
 		untrack(() => {
 			if (gallery && hallStart && !scene) writeUrl(null);
 		});
@@ -338,6 +491,7 @@
 
 	function show(s: StageSite) {
 		site = s.id;
+		shelf = shelfOf(s);
 		year = defaultYear(s);
 		view = 'board';
 		scene = null;
@@ -350,6 +504,8 @@
 		if (s.id === site) return;
 		show(s);
 		writeUrl(null);
+		// a phone's sheet gets out of the way of the site it just opened
+		if (narrow) panelOpen = false;
 	}
 
 	function play(next: StageScene | null) {
@@ -375,10 +531,12 @@
 
 	onMount(() => {
 		const phone = window.matchMedia('(max-width: 860px)');
-		const onPhone = () => (narrow = phone.matches);
+		const onPhone = () => {
+			narrow = phone.matches;
+			panelOpen = narrow ? false : localStorage.getItem(PANEL_KEY) !== '0';
+		};
 		onPhone();
 		phone.addEventListener('change', onPhone);
-		aboutOpen = !phone.matches;
 		const saved = localStorage.getItem(QUALITY_KEY);
 		if (isStageQuality(saved)) quality = saved;
 		const params = new URLSearchParams(location.search);
@@ -395,7 +553,8 @@
 			linkedHall = {
 				sort: params.get('sort') ?? undefined,
 				only: params.has('only') ? params.get('only') !== '0' : undefined,
-				poses: params.has('poses') ? params.get('poses') !== '0' : undefined
+				poses: params.has('poses') ? params.get('poses') !== '0' : undefined,
+				heights: params.has('heights') ? params.get('heights') !== '0' : undefined
 			};
 		}
 		const wantedScene = params.get('scene');
@@ -422,8 +581,8 @@
 		void staged.then(() => {
 			const h = Number(params.get('hour'));
 			if (params.has('hour') && Number.isFinite(h)) hour = h;
-			const look = params.get('style');
-			if (look && STAGE_LOOKS.some((x) => x.id === look)) style = look as StageStyle;
+			const lk = params.get('style');
+			if (lk && STAGE_LOOKS.some((x) => x.id === lk)) style = lk as StageStyle;
 			const opening = { id: site, year, hour };
 			void import('$lib/stage/build/groundPool').then((m) => {
 				m.warmGroundPool();
@@ -448,324 +607,423 @@
 
 <svelte:window onpointerdown={closeMenus} onkeydown={onKey} />
 
-<main class="stage">
-	<SiteNavSpace />
-	<div class="frame">
-		<section
-			class={['view', { playing: onBoard, picked: gallery && !!selected }]}
-			aria-label={playing ? `${playing.en}${onBoard ? ' · board' : ' · stage'}` : '3D grounds'}
-			bind:clientWidth={viewW}
-			bind:clientHeight={viewH}
-		>
-			{#if onBoard && playing}
+<main class={['stage', { 'side-open': sideShown, carding }]} bind:clientWidth={viewW} bind:clientHeight={viewH}>
+	<section class={['view', { playing: onBoard }]} aria-label={playing ? `${playing.en}${onBoard ? ' · board' : ' · stage'}` : '3D grounds'}>
+		{#if onBoard && playing}
+			<div class="board-wrap">
 				<BattleMap block={{ kind: 'battle', battle: playing.id, full: true }} fit />
-			{:else if Stage}
-				<Stage
-					{site}
-					{year}
-					{hour}
-					{style}
-					{quality}
-					{people}
-					{boats}
-					{layers}
-					{view}
-					{labels}
-					{refocus}
-					{sort}
-					{only}
-					{poses}
-					{selected}
-					{inset}
-					{cast}
-					onselect={choose}
-					onbusy={(b) => (busy = b)}
-					onbuilt={(info) => {
-						views = info?.views ?? [];
-						if (info?.figure !== figure) {
-							figure = info?.figure ?? null;
-							move = figure?.moves[0]?.id ?? 'idle';
-							mood = figure?.faces[0]?.id ?? 'calm';
-						}
-						items = info?.gallery?.items ?? [];
-						// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
-						const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
-						untrack(() => {
-							if (next.join() !== offered.join()) offered = next;
-							// a hall opens as it was set up to stand; rebuilding the same hall keeps what the visitor chose
-							const start = info?.gallery?.start;
-							if (start && startedFor !== site) {
-								startedFor = site;
-								hallStart = start;
-								const asked = next.find((x) => x === linkedHall.sort);
-								sort = asked ?? start.sort;
-								only = linkedHall.only ?? start.only;
-								if (linkedHall.poses != null) poses = linkedHall.poses;
-								linkedHall = {};
-							} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
-							if (!start) hallStart = null;
-						});
-						missing = !info;
-						if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;
-						// a link to one exhibit (?item=) brings it forward once the hall stands
-						const linked = linkedItem && info?.gallery?.items.find((x) => x.id === linkedItem);
-						if (linked) {
-							linkedItem = null;
-							selected = linked.id;
-							shown = linked;
-						}
-						if (playing) preferGroundCamera();
-					}}
-					onapi={(a) => (api = a)}
-				/>
-			{/if}
+			</div>
+		{:else if Stage}
+			<Stage
+				{site}
+				{year}
+				{hour}
+				{style}
+				{quality}
+				{people}
+				{boats}
+				{layers}
+				{view}
+				{labels}
+				{refocus}
+				{sort}
+				{only}
+				{poses}
+				{heights}
+				{selected}
+				{inset}
+				{cast}
+				onselect={choose}
+				onbusy={(b) => (busy = b)}
+				onbuilt={(info) => {
+					views = info?.views ?? [];
+					if (info?.figure !== figure) {
+						figure = info?.figure ?? null;
+						move = figure?.moves[0]?.id ?? 'idle';
+						mood = figure?.faces[0]?.id ?? 'calm';
+					}
+					items = info?.gallery?.items ?? [];
+					hasHeights = !!info?.gallery?.heights;
+					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
+					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
+					untrack(() => {
+						if (next.join() !== offered.join()) offered = next;
+						// a hall opens as it was set up to stand; rebuilding the same hall keeps what the visitor chose
+						const start = info?.gallery?.start;
+						if (start && startedFor !== site) {
+							startedFor = site;
+							hallStart = start;
+							const asked = next.find((x) => x === linkedHall.sort);
+							sort = asked ?? start.sort;
+							only = linkedHall.only ?? start.only;
+							if (linkedHall.poses != null) poses = linkedHall.poses;
+							if (linkedHall.heights != null) heights = linkedHall.heights;
+							linkedHall = {};
+						} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
+						if (!start) hallStart = null;
+					});
+					missing = !info;
+					if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;
+					// a link to one exhibit (?item=, or a search hit in another hall) brings it forward once the hall stands
+					const linked = linkedItem && info?.gallery?.items.find((x) => x.id === linkedItem);
+					if (linked) {
+						linkedItem = null;
+						if (only && !linked.unique) only = false;
+						selected = linked.id;
+						shown = linked;
+						more = false;
+					}
+					if (playing) preferGroundCamera();
+				}}
+				onapi={(a) => (api = a)}
+			/>
+		{/if}
 
-			{#if showGrounds && (busy || !Stage)}
-				<p class="busy">Raising the walls…</p>
-			{:else if showGrounds && missing}
-				<p class="busy">This site is still being rebuilt.</p>
-			{/if}
+		{#if showGrounds && (busy || !Stage)}
+			<p class="busy"><span class="spinner" aria-hidden="true"></span>Raising the walls…</p>
+		{:else if showGrounds && missing}
+			<p class="busy">This site is still being rebuilt.</p>
+		{/if}
+	</section>
 
-			<div class="bar top">
-				<div class="group">
-					{#if current.eras.length > 1}
-						<div class="pill seg eras" role="group" aria-label="Era">
-							{#each current.eras as e (e.year)}
-								<button type="button" class={{ on: !playing && eraOf(current, year).year === e.year }} aria-pressed={!playing && eraOf(current, year).year === e.year} title={e.ko} onclick={() => pickEra(e.year)}>{e.en}</button>
-							{/each}
-						</div>
-					{/if}
-					{#if gallery}
-						<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
-							{#each sorts as s (s.id)}
-								<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => (sort = s.id)}>
-									<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>
-									<span class="lbl">{s.en}</span>
-								</button>
-							{/each}
-						</div>
-						{#if uniqueMark}
-							<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
-								<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
-									<span class="material-symbols-outlined" aria-hidden="true">apps</span>
-									<span class="lbl">All</span>
-								</button>
+	<!-- ———————————————————————————— the top bar ———————————————————————————— -->
+
+	<div class="bar top" bind:this={barEl} bind:clientHeight={barH}>
+		<div class="group">
+			<div class={['search', { open: searching && !!q.trim() }]}>
+				<label class="pill find" title="Search sites, halls, figures, relics and battles (/ or ⌘K)">
+					<span class="material-symbols-outlined" aria-hidden="true">search</span>
+					<input
+						bind:this={searchEl}
+						type="search"
+						placeholder={reading.lang === 'ko' ? '무대·전시·인물 찾기' : 'Search the stage'}
+						autocomplete="off"
+						spellcheck="false"
+						role="combobox"
+						aria-expanded={searching && hits.length > 0}
+						aria-controls="stage-hits"
+						aria-activedescendant={hits.length ? `hit-${hitAt}` : undefined}
+						aria-label="Search sites, halls, figures, relics and battles"
+						bind:value={q}
+						onfocus={() => (searching = true)}
+						onblur={() => setTimeout(() => (searching = false), 120)}
+						onkeydown={onSearchKey}
+					/>
+					{#if !q}<kbd aria-hidden="true">/</kbd>{/if}
+				</label>
+				{#if searching && q.trim()}
+					<div class="hits" id="stage-hits" role="listbox" aria-label="Results">
+						{#if hits.length}
+							{#each hits as h, i (h.key)}
+								{#if i === 0 || hits[i - 1].group !== h.group}
+									<p class="hits-group" role="presentation">{h.group || current.en}</p>
+								{/if}
 								<button
 									type="button"
-									class={{ on: only }}
-									aria-pressed={only}
-									title={`Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
-									onclick={() => {
-										only = true;
-										if (shown && !shown.unique) choose(null);
-									}}
+									id={`hit-${i}`}
+									role="option"
+									aria-selected={i === hitAt}
+									class={{ on: i === hitAt }}
+									onpointerdown={(e) => e.preventDefault()}
+									onpointerenter={() => (hitAt = i)}
+									onclick={() => runHit(h)}
 								>
-									<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
-									<span class="lbl">{uniqueMark.en}s only</span>
-								</button>
-							</div>
-						{/if}
-						{#if items.length}
-							<label class="pill find" title="Find an exhibit by name · 이름으로 찾기">
-								<span class="material-symbols-outlined" aria-hidden="true">search</span>
-								<input
-									type="search"
-									list="hall-find"
-									placeholder="Find"
-									autocomplete="off"
-									aria-label="Find an exhibit by name"
-									bind:value={findText}
-									onchange={findGo}
-									onkeydown={(e) => {
-										if (e.key === 'Enter') findGo();
-									}}
-								/>
-								<datalist id="hall-find">
-									{#each walk as x (x.id)}
-										<option value={`${x.ko} · ${x.en}`}></option>
-									{/each}
-								</datalist>
-							</label>
-						{/if}
-					{/if}
-					{#if scenes.length}
-						<div class="look" bind:this={simEl}>
-							<button
-								type="button"
-								class={['pill', 'pick', 'sim', { live: playing }]}
-								aria-haspopup="listbox"
-								aria-expanded={openMenu === 'sim'}
-								onclick={() => toggleMenu('sim')}
-								title={playing ? `${playing.ko} · ${simMode === 'board' ? 'Board' : 'Stage'}` : 'Battle simulations on these grounds'}
-							>
-								<span class="material-symbols-outlined" aria-hidden="true">{playing ? 'swords' : 'play_circle'}</span>
-								<span class="lbl">{playing ? playing.en : 'Simulations'}</span>
-								<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
-							</button>
-							{#if openMenu === 'sim'}
-								<div class="menu start" role="listbox" aria-label="Simulations">
-									<button type="button" role="option" aria-selected={!playing} class={{ on: !playing }} onclick={() => play(null)}>
-										<span class="material-symbols-outlined" aria-hidden="true">landscape</span>
-										<span class="name">Grounds<small>무대만</small></span>
-										{#if !playing}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
-									</button>
-									{#each scenes as s (s.id)}
-										<button type="button" role="option" aria-selected={playing?.id === s.id} class={{ on: playing?.id === s.id }} onclick={() => play(s)} title={s.note}>
-											<span class="material-symbols-outlined" aria-hidden="true">swords</span>
-											<span class="name">{s.en}<small>{s.ko}</small></span>
-											{#if playing?.id === s.id}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
-										</button>
-									{/each}
-									{#if playing}
-										<div class="menu-seg" role="group" aria-label="Simulation surface">
-											<button type="button" class={{ on: simMode === 'grounds' }} aria-pressed={simMode === 'grounds'} onclick={() => (simMode = 'grounds')} title="Play on the real 3D grounds">Stage</button>
-											<button type="button" class={{ on: simMode === 'board' }} aria-pressed={simMode === 'board'} onclick={() => (simMode = 'board')} title="Circular battle board (simplified)">Board</button>
-										</div>
-									{/if}
-								</div>
-							{/if}
-						</div>
-					{/if}
-				</div>
-
-				{#if showGrounds}
-					<div class="group">
-						<!-- a gallery is lit by its own studio: there is no hour to set, so the dial is left out -->
-						{#if !gallery && !current.studio}
-							<div class="pill hour">
-								<input
-									type="range"
-									min="0"
-									max="24"
-									step="0.25"
-									value={hour}
-									aria-label="Time of day"
-									aria-valuetext={current.timeless ? 'No time of day' : phase(hour)}
-									aria-disabled={current.timeless}
-									disabled={current.timeless}
-									title={current.timeless ? 'A myth realm keeps no hour' : phase(hour)}
-									oninput={(e) => (hour = Number(e.currentTarget.value))}
-								/>
-							</div>
-						{/if}
-
-						<div class="look" bind:this={lookEl}>
-							<button type="button" class="pill pick" aria-haspopup="listbox" aria-expanded={openMenu === 'look'} onclick={() => toggleMenu('look')} title={look.en}>
-								<span class="material-symbols-outlined" aria-hidden="true">{look.icon}</span>
-								<span class="lbl">{look.en}</span>
-								<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
-							</button>
-							{#if openMenu === 'look'}
-								<div class="menu" role="listbox" aria-label="Look">
-									{#each STAGE_LOOKS as l (l.id)}
-										<button type="button" role="option" aria-selected={style === l.id} class={{ on: style === l.id }} onclick={() => pickLook(l.id)}>
-											<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>
-											<span class="name">{l.en}<small>{l.ko}</small></span>
-											{#if style === l.id}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
-										</button>
-									{/each}
-									<div class="menu-quality" role="group" aria-label="Quality">
-										{#each STAGE_QUALITIES as q (q.id)}
-											<button type="button" class={{ on: quality === q.id }} aria-pressed={quality === q.id} onclick={() => pickQuality(q.id)}>
-												{q.en}
-											</button>
-										{/each}
-									</div>
-								</div>
-							{/if}
-						</div>
-
-						<div class="pill seg show" role="group" aria-label="Show">
-							{#each toggles as t (t.id)}
-								<button type="button" class={{ on: t.on }} aria-pressed={t.on} title={t.title} onclick={t.flip}>
-									<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span>
-									<span class="lbl">{t.en}</span>
+									<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>
+									<span class="name"><span class="ko">{h.ko}</span><span class="en">{h.en}</span></span>
+									{#if h.sub}<span class="sub">{h.sub}</span>{/if}
 								</button>
 							{/each}
-						</div>
-
-						<div class="pill seg quality" role="group" aria-label="Quality">
-							{#each STAGE_QUALITIES as q (q.id)}
-								<button type="button" class={{ on: quality === q.id }} aria-pressed={quality === q.id} title={`${q.en} quality · ${q.ko}`} onclick={() => pickQuality(q.id)}>
-									{q.en}
-								</button>
-							{/each}
-						</div>
-
-						{#if site === 'moon'}
-							<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Yushin · 걸어서 보기">
-								<span class="material-symbols-outlined" aria-hidden="true">directions_walk</span>
-								<span class="lbl">Walk</span>
-							</a>
+						{:else}
+							<p class="none">Nothing on the stage by that name.</p>
 						{/if}
-						<button type="button" class="pill round" onclick={saveStill} disabled={busy || missing} aria-label="Save still" title="Save still">
-							<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
-						</button>
 					</div>
 				{/if}
 			</div>
 
-			{#if showGrounds && figure}
-				<div class="bar direct">
-					<div class="pill seg moves" role="group" aria-label="Moves">
-						{#each figure.moves as m (m.id)}
-							<button type="button" class={{ on: move === m.id }} onclick={() => ((move = m.id), figure?.play(m.id))} title={m.ko}>{m.en}</button>
-						{/each}
-					</div>
-					<div class="pill seg moves" role="group" aria-label="Faces">
-						{#each figure.faces as f (f.id)}
-							<button type="button" class={{ on: mood === f.id }} onclick={() => ((mood = f.id), figure?.feel(f.id))} title={f.ko}>{f.en}</button>
-						{/each}
-					</div>
+			{#if current.eras.length > 1}
+				<div class="pill seg eras" role="group" aria-label="Era">
+					{#each current.eras as e (e.year)}
+						<button type="button" class={{ on: !playing && eraOf(current, year).year === e.year }} aria-pressed={!playing && eraOf(current, year).year === e.year} title={e.ko} onclick={() => pickEra(e.year)}>{e.en}</button>
+					{/each}
 				</div>
 			{/if}
-
-			{#if showGrounds && views.length}
-				<div class="bar bottom">
-					<div class="pill seg views" role="group" aria-label="Camera">
-						{#each views as v (v.id)}
-							<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
-								<span class="material-symbols-outlined" aria-hidden="true">{viewIcon(v.id)}</span>
-								<span class="lbl">{v.en}</span>
-							</button>
-						{/each}
-					</div>
-				</div>
-			{/if}
-
 			{#if gallery}
-				<!-- Always mounted and always the same size: it only slides and fades, so nothing around it moves -->
-				<div
-					class={['exhibit', { open: !!selected }]}
-					role="region"
-					aria-label="Exhibit"
-					aria-hidden={selected ? undefined : 'true'}
-					inert={!selected}
-					bind:clientWidth={panelW}
-					bind:clientHeight={panelH}
-				>
-					{#if shown}
-						<header style:--nation={shown.nation.color}>
-							<span class="chip"><i aria-hidden="true"></i>{shown.nation.ko} · {shown.nation.en}</span>
-							<button type="button" class="x" onclick={() => choose(null)} aria-label="Close" title="Close (Esc)">
-								<span class="material-symbols-outlined" aria-hidden="true">close</span>
+				<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
+					{#each sorts as s (s.id)}
+						<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => pickSort(s.id)}>
+							<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>
+							<span class="lbl">{s.en}</span>
+						</button>
+					{/each}
+				</div>
+				{#if uniqueMark}
+					<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
+						<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
+							<span class="material-symbols-outlined" aria-hidden="true">apps</span>
+							<span class="lbl">All</span>
+						</button>
+						<button
+							type="button"
+							class={{ on: only }}
+							aria-pressed={only}
+							title={`Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
+							onclick={() => {
+								only = true;
+								if (shown && !shown.unique) choose(null);
+							}}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
+							<span class="lbl">{uniqueMark.en}s</span>
+						</button>
+					</div>
+				{/if}
+			{/if}
+			{#if scenes.length}
+				<div class="look" bind:this={simEl}>
+					<button
+						type="button"
+						class={['pill', 'pick', 'sim', { live: playing }]}
+						aria-haspopup="listbox"
+						aria-expanded={openMenu === 'sim'}
+						onclick={() => toggleMenu('sim')}
+						title={playing ? `${playing.ko} · ${simMode === 'board' ? 'Board' : 'Stage'}` : 'Battle simulations on these grounds'}
+					>
+						<span class="material-symbols-outlined" aria-hidden="true">{playing ? 'swords' : 'play_circle'}</span>
+						<span class="lbl">{playing ? playing.en : 'Battles'}</span>
+						<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
+					</button>
+					{#if openMenu === 'sim'}
+						<div class="menu start" role="listbox" aria-label="Simulations">
+							<button type="button" role="option" aria-selected={!playing} class={{ on: !playing }} onclick={() => play(null)}>
+								<span class="material-symbols-outlined" aria-hidden="true">landscape</span>
+								<span class="name">Grounds<small>무대만</small></span>
+								{#if !playing}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
 							</button>
-						</header>
-						{#key shown.id}
-							<div class="sheet">
-								<p class="kind">
-									<span class={['mark', shown.unique ? 'relic' : 'type']} title={shown.unique ? 'One of a kind' : 'A kind of thing many people wore or carried'}>
-										{shown.mark.seal ?? ''} {shown.mark.en} · {shown.mark.ko}
-									</span>
-									{shown.category.en} · {shown.category.ko}
-								</p>
-								<h2>{shown.ko}<span>{shown.en}</span></h2>
-								{#if shown.family}
-									<p class="house" title="Family · 가문"><span class="material-symbols-outlined" aria-hidden="true">family_history</span>{shown.family.ko} · {shown.family.en}</p>
-								{/if}
+							{#each scenes as s (s.id)}
+								<button type="button" role="option" aria-selected={playing?.id === s.id} class={{ on: playing?.id === s.id }} onclick={() => play(s)} title={s.note}>
+									<span class="material-symbols-outlined" aria-hidden="true">swords</span>
+									<span class="name">{s.en}<small>{s.ko}</small></span>
+									{#if playing?.id === s.id}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
+								</button>
+							{/each}
+							{#if playing}
+								<div class="menu-seg" role="group" aria-label="Simulation surface">
+									<button type="button" class={{ on: simMode === 'grounds' }} aria-pressed={simMode === 'grounds'} onclick={() => (simMode = 'grounds')} title="Play on the real 3D grounds">Stage</button>
+									<button type="button" class={{ on: simMode === 'board' }} aria-pressed={simMode === 'board'} onclick={() => (simMode = 'board')} title="Circular battle board (simplified)">Board</button>
+								</div>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
+
+		<div class="group">
+			{#if showGrounds}
+				<!-- a gallery is lit by its own studio: there is no hour to set, so the dial is left out -->
+				{#if !gallery && !current.studio}
+					<div class="pill hour">
+						<input
+							type="range"
+							min="0"
+							max="24"
+							step="0.25"
+							value={hour}
+							aria-label="Time of day"
+							aria-valuetext={current.timeless ? 'No time of day' : phase(hour)}
+							aria-disabled={current.timeless}
+							disabled={current.timeless}
+							title={current.timeless ? 'A myth realm keeps no hour' : phase(hour)}
+							oninput={(e) => (hour = Number(e.currentTarget.value))}
+						/>
+					</div>
+				{/if}
+
+				<div class="pill seg show" role="group" aria-label="Show">
+					{#each toggles as t (t.id)}
+						<button type="button" class={{ on: t.on }} aria-pressed={t.on} title={t.title} onclick={t.flip}>
+							<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span>
+							<span class="lbl">{t.en}</span>
+						</button>
+					{/each}
+				</div>
+
+				<div class="look" bind:this={lookEl}>
+					<button type="button" class="pill pick" aria-haspopup="listbox" aria-expanded={openMenu === 'look'} onclick={() => toggleMenu('look')} title={`${look.en} · quality ${quality}`}>
+						<span class="material-symbols-outlined" aria-hidden="true">{look.icon}</span>
+						<span class="lbl">{look.en}</span>
+						<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
+					</button>
+					{#if openMenu === 'look'}
+						<div class="menu" role="listbox" aria-label="Look">
+							{#each STAGE_LOOKS as l (l.id)}
+								<button type="button" role="option" aria-selected={style === l.id} class={{ on: style === l.id }} onclick={() => pickLook(l.id)}>
+									<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>
+									<span class="name">{l.en}<small>{l.ko}</small></span>
+									{#if style === l.id}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
+								</button>
+							{/each}
+							<p class="menu-label">Quality</p>
+							<div class="menu-quality" role="group" aria-label="Quality">
+								{#each STAGE_QUALITIES as qq (qq.id)}
+									<button type="button" class={{ on: quality === qq.id }} aria-pressed={quality === qq.id} title={qq.ko} onclick={() => pickQuality(qq.id)}>
+										{qq.en}
+									</button>
+								{/each}
+							</div>
+						</div>
+					{/if}
+				</div>
+
+				{#if site === 'moon'}
+					<a class="pill pick walk-link" href="/stage/walk" title="Walk the Moon Palace as Kim Yushin · 걸어서 보기">
+						<span class="material-symbols-outlined" aria-hidden="true">directions_walk</span>
+						<span class="lbl">Walk</span>
+					</a>
+				{/if}
+				<button type="button" class="pill round" onclick={saveStill} disabled={busy || missing} aria-label="Save still" title="Save still">
+					<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+				</button>
+			{/if}
+			<button
+				type="button"
+				class={['pill', 'round', 'panel-toggle', { on: panelOpen }]}
+				aria-pressed={panelOpen}
+				aria-controls="stage-side"
+				onclick={() => setPanel(!panelOpen)}
+				aria-label={panelOpen ? 'Hide the sites' : 'Show the sites'}
+				title={panelOpen ? 'Hide the sites' : 'Sites and halls'}
+			>
+				<span class="material-symbols-outlined" aria-hidden="true">{narrow ? 'apps' : panelOpen ? 'right_panel_close' : 'right_panel_open'}</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- ———————————————————————————— cameras ———————————————————————————— -->
+
+	{#if showGrounds && figure}
+		<div class="bar direct">
+			<div class="pill seg moves" role="group" aria-label="Moves">
+				{#each figure.moves as m (m.id)}
+					<button type="button" class={{ on: move === m.id }} onclick={() => ((move = m.id), figure?.play(m.id))} title={m.ko}>{m.en}</button>
+				{/each}
+			</div>
+			<div class="pill seg moves" role="group" aria-label="Faces">
+				{#each figure.faces as f (f.id)}
+					<button type="button" class={{ on: mood === f.id }} onclick={() => ((mood = f.id), figure?.feel(f.id))} title={f.ko}>{f.en}</button>
+				{/each}
+			</div>
+		</div>
+	{/if}
+
+	{#if showGrounds && views.length}
+		<div class="bar bottom">
+			<div class="pill seg views" role="group" aria-label="Camera">
+				{#each views as v (v.id)}
+					<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
+						<span class="material-symbols-outlined" aria-hidden="true">{viewIcon(v.id)}</span>
+						<span class="lbl">{v.en}</span>
+					</button>
+				{/each}
+			</div>
+		</div>
+	{/if}
+
+	<!-- ———————————————————————————— the floating site panel ———————————————————————————— -->
+
+	<aside
+		id="stage-side"
+		class={['side', 'glass', { open: sideShown }]}
+		aria-label="Sites"
+		aria-hidden={sideShown ? undefined : 'true'}
+		inert={!sideShown}
+		bind:clientWidth={sideW}
+		bind:clientHeight={sideH}
+	>
+		<header class="side-head">
+			<div class="shelves" role="tablist" aria-label="Shelf">
+				{#each SITE_SHELVES as sh (sh.id)}
+					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => (shelf = sh.id)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{sh.icon}</span>
+						{reading.lang === 'ko' ? sh.ko : sh.en}
+					</button>
+				{/each}
+			</div>
+			<button type="button" class="x" onclick={() => setPanel(false)} aria-label="Hide the sites" title="Hide">
+				<span class="material-symbols-outlined" aria-hidden="true">{narrow ? 'expand_more' : 'close'}</span>
+			</button>
+		</header>
+
+		<div class="side-body">
+			{#if shelf === 'places'}
+				<StageAtlas {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} growable={false} onpick={pick} />
+			{:else}
+				<nav class="halls" aria-label="Halls">
+					{#each HALLS as h (h.id)}
+						{@const thumb = siteThumb(h)}
+						<button type="button" class={{ on: site === h.id }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
+							<span class="tile">
+								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{/if}
+							</span>
+							<span class="tile-name">
+								<span class="ko">{h.ko}</span>
+								<span class="en">{h.en}</span>
+								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figure' : ''}</span>
+							</span>
+						</button>
+					{/each}
+				</nav>
+			{/if}
+		</div>
+
+		<footer class="here">
+			<h1>{current.ko}<span>{current.en}</span></h1>
+			<p class="meta">
+				<span>{playing ? playing.en : current.years}</span>
+				<span class={['basis', current.basis.kind]} title={`${BASIS_LABEL[current.basis.kind].en}: ${current.basis.note}`}>
+					{reading.lang === 'ko' ? BASIS_SHORT[current.basis.kind].ko : BASIS_SHORT[current.basis.kind].en}
+				</span>
+			</p>
+			{#if current.credit}<p class="credit" title={current.credit}>{current.credit}</p>{/if}
+		</footer>
+	</aside>
+
+	<!-- ———————————————————————————— the exhibit card: floats up beside the piece ———————————————————————————— -->
+
+	{#if gallery}
+		<!-- Always mounted: it only rises and fades, so nothing around it moves -->
+		<div
+			class={['card', 'glass', { open: carding }]}
+			role="region"
+			aria-label="Exhibit"
+			aria-hidden={carding ? undefined : 'true'}
+			inert={!carding}
+			bind:clientWidth={cardW}
+			bind:clientHeight={cardH}
+		>
+			{#if shown}
+				<header style:--nation={shown.nation.color}>
+					<span class="chip"><i aria-hidden="true"></i>{shown.nation.ko} · {shown.nation.en}</span>
+					<span class={['mark', shown.unique ? 'relic' : 'type']} title={shown.unique ? 'One of a kind' : 'A kind of thing many people wore or carried'}>
+						{shown.mark.seal ?? ''}
+						{shown.mark.en}
+					</span>
+					<button type="button" class="x" onclick={() => choose(null)} aria-label="Close" title="Close (Esc)">
+						<span class="material-symbols-outlined" aria-hidden="true">close</span>
+					</button>
+				</header>
+				{#key shown.id}
+					<div class="sheet">
+						<h2>{shown.ko}<span>{shown.en}</span></h2>
+						<p class="kind">
+							{shown.category.en}
+							{#if shown.family}<span class="dot" aria-hidden="true">·</span>{shown.family.en}{/if}
+							<span class="dot" aria-hidden="true">·</span>{shown.date}
+						</p>
+						<p class={['note', { clamp: !more }]}>{shown.note}</p>
+						{#if more}
+							<div class="more">
 								<dl>
-									<dt>Date</dt>
-									<dd>{shown.date}</dd>
 									<dt>Size</dt>
 									<dd>{shown.size}</dd>
 									<dt>Source</dt>
@@ -773,143 +1031,102 @@
 									<dt>Basis</dt>
 									<dd>{statusOf(shown)}</dd>
 								</dl>
-								<p class="note">{shown.note}</p>
 								{#if shown.look?.length}
-									<section class="more">
-										<h3>Look for <span>눈여겨볼 곳</span></h3>
-										<ul>
-											{#each shown.look as line (line)}
-												<li>{line}</li>
-											{/each}
-										</ul>
-									</section>
+									<h3>Look for</h3>
+									<ul>
+										{#each shown.look as line (line)}
+											<li>{line}</li>
+										{/each}
+									</ul>
 								{/if}
 								{#if shown.story}
-									<section class="more">
-										<h3>In the chronicle <span>이야기 속에서</span></h3>
-										<p>{shown.story}</p>
-									</section>
+									<h3>In the chronicle</h3>
+									<p>{shown.story}</p>
 								{/if}
 								{#if shown.board}
 									<figure class="board">
 										<img src={shown.board} alt="Reference for {shown.en}" loading="lazy" decoding="async" />
-										<figcaption>Reference · 참고 자료</figcaption>
 									</figure>
 								{/if}
 								{#if shown.wears?.length}
-									<section class="more">
-										<h3>Same models as the relic hall <span>유물관과 같은 모형</span></h3>
-										<div class="kin">
-											{#each shown.wears as piece (piece.id)}
-												<a href={`/stage?site=${piece.site}&item=${piece.id}`} data-sveltekit-reload title={piece.en}>{piece.ko}</a>
-											{/each}
-										</div>
-									</section>
-								{/if}
-								{#if family.length && shown.family}
-									<section class="more">
-										<h3>{shown.family.en} <span>{shown.family.ko}</span></h3>
-										<div class="kin">
-											{#each family as k (k.id)}
-												<button type="button" onclick={() => choose(k.id)} title={k.en}>{k.ko}</button>
-											{/each}
-										</div>
-									</section>
-								{/if}
-								{#if kin.length}
-									<section class="more">
-										<h3>Also from {shown.nation.en} <span>{shown.nation.ko}</span></h3>
-										<div class="kin">
-											{#each kin as k (k.id)}
-												<button type="button" onclick={() => choose(k.id)} title={k.en}>{k.ko}</button>
-											{/each}
-										</div>
-									</section>
+									<h3>Also in the relic hall</h3>
+									<div class="kin">
+										{#each shown.wears as piece (piece.id)}
+											<a href={`/stage?site=${piece.site}&item=${piece.id}`} data-sveltekit-reload title={piece.en}>{piece.ko}</a>
+										{/each}
+									</div>
 								{/if}
 							</div>
-						{/key}
-						<footer>
-							<button type="button" onclick={() => step(-1)} aria-label="Previous exhibit" title="Previous (←)">
-								<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
-							</button>
-							<span class="count">{shownAt + 1} / {walk.length}</span>
-							<button type="button" onclick={() => step(1)} aria-label="Next exhibit" title="Next (→)">
-								<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-							</button>
-						</footer>
-					{/if}
-				</div>
+						{/if}
+						{#if family.length || kin.length}
+							<div class="kin row" aria-label="Nearby">
+								{#each family as k (k.id)}
+									<button type="button" class="fam" onclick={() => choose(k.id)} title={`${k.en} · ${shown.family?.en ?? ''}`}>{k.ko}</button>
+								{/each}
+								{#each kin as k (k.id)}
+									<button type="button" onclick={() => choose(k.id)} title={k.en}>{k.ko}</button>
+								{/each}
+							</div>
+						{/if}
+					</div>
+				{/key}
+				<footer>
+					<button type="button" class="nav" onclick={() => step(-1)} aria-label="Previous exhibit" title="Previous (←)">
+						<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+					</button>
+					<span class="count">{shownAt + 1} / {walk.length}</span>
+					<button type="button" class="more-toggle" aria-expanded={more} onclick={() => (more = !more)}>
+						{more ? 'Less' : 'More'}
+						<span class="material-symbols-outlined" aria-hidden="true">{more ? 'expand_less' : 'expand_more'}</span>
+					</button>
+					<button type="button" class="nav" onclick={() => step(1)} aria-label="Next exhibit" title="Next (→)">
+						<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+					</button>
+				</footer>
 			{/if}
-		</section>
-
-		<aside>
-			<StageAtlas {site} year={mapYear} ko={reading.lang === 'ko'} onpick={pick} />
-
-			<h1>{current.ko} <span>{current.en}</span></h1>
-			<p class="place">{current.place}</p>
-			<p class="years">{current.years}</p>
-			{#if playing?.note}
-				<p class="place">{playing.note}</p>
-			{/if}
-
-			<details class="about" bind:open={aboutOpen}>
-				<summary>{reading.lang === 'ko' ? '이 무대에 대하여' : 'About this site'}</summary>
-				<p class={['basis', current.basis.kind]}><b>{BASIS_LABEL[current.basis.kind].en}</b> {current.basis.note}</p>
-
-				<ul class="facts">
-					{#each current.facts as fact, i (i)}
-						<li>{fact}</li>
-					{/each}
-				</ul>
-
-				<div class="refs">
-					{#each current.refs as ref (ref.src)}
-						<figure>
-							<img src={ref.src} alt={ref.caption} loading="lazy" decoding="async" />
-							<figcaption>{ref.caption}</figcaption>
-						</figure>
-					{/each}
-				</div>
-
-				{#if current.credit}
-					<p class="credit">{current.credit}</p>
-				{/if}
-			</details>
-		</aside>
-	</div>
+		</div>
+	{/if}
 </main>
 
 <style lang="scss">
+	/* The scene fills the screen; everything else floats over it in the site's own glass. */
 	.stage {
-		height: 100svh;
-		max-height: 100svh;
-		display: flex;
-		flex-direction: column;
+		--gap: 0.9rem;
+		--top: 4.1rem;
+		/* the right-hand panels stand clear of the Momal button in the corner (2.9rem tall, 1.1rem in) */
+		--foot: calc(4.6rem + var(--tabbar-space, 0px));
+		--side-w: min(22.5rem, 34vw);
+		--glass: color-mix(in srgb, var(--panel) 80%, transparent);
+		--glass-strong: color-mix(in srgb, var(--panel) 92%, transparent);
+		--glass-line: color-mix(in srgb, var(--fg) 11%, transparent);
+		--glass-ink: var(--fg);
+		--glass-dim: var(--fg-dim);
+		--glass-on: color-mix(in srgb, var(--fg) 14%, transparent);
+		--glass-hover: color-mix(in srgb, var(--fg) 8%, transparent);
+		--glass-blur: blur(16px) saturate(1.35);
+		--spring: cubic-bezier(0.22, 1, 0.36, 1);
+		position: fixed;
+		inset: 0;
 		overflow: hidden;
-	}
-
-	.frame {
-		flex: 1;
-		min-height: 0;
-		display: grid;
-		grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 28rem);
-		gap: 0.75rem;
-		padding: 0 0.9rem calc(0.7rem + var(--tabbar-space, 0px));
+		font-family: var(--ui);
+		color: var(--fg);
 	}
 
 	.view {
-		--glass-ink: rgb(20 20 24 / 0.88);
-		--glass-dim: rgb(20 20 24 / 0.5);
-		position: relative;
-		min-height: 0;
-		border-radius: var(--radius);
-		overflow: hidden;
-		border: 1px solid var(--hairline);
+		position: absolute;
+		inset: 0;
 		background: #cfdbe2;
-		font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', system-ui, sans-serif;
 		&.playing {
-			overflow: auto;
 			background: var(--bg);
+		}
+	}
+
+	.board-wrap {
+		position: absolute;
+		inset: calc(var(--top) + 3.2rem) var(--gap) calc(var(--gap) + var(--tabbar-space, 0px));
+		overflow: auto;
+		.side-open & {
+			right: calc(var(--side-w) + var(--gap) * 2);
 		}
 	}
 
@@ -917,149 +1134,74 @@
 		position: absolute;
 		inset: 0;
 		margin: 0;
-		display: grid;
-		place-items: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.7rem;
 		font-family: var(--serif);
 		font-size: 1rem;
 		color: #2b241b;
-		background: color-mix(in srgb, #e9e2d2 55%, transparent);
-		backdrop-filter: blur(2px);
+		background: color-mix(in srgb, #e9e2d2 50%, transparent);
 		pointer-events: none;
+		animation: fade-in 0.4s var(--spring) both;
 	}
+
+	.spinner {
+		width: 1rem;
+		height: 1rem;
+		border-radius: 50%;
+		border: 2px solid rgb(43 36 27 / 0.2);
+		border-top-color: rgb(43 36 27 / 0.75);
+		animation: spin 0.9s linear infinite;
+	}
+
+	.glass {
+		color: var(--glass-ink);
+		background: var(--glass-strong);
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
+		border: 1px solid var(--glass-line);
+		box-shadow: var(--shadow-float), 0 24px 60px -24px rgb(0 0 0 / 0.5);
+	}
+
+	/* ---------------------------------------------------------- the bars */
 
 	.bar {
 		position: absolute;
-		left: 0.65rem;
-		right: 0.65rem;
+		z-index: 20;
+		left: var(--gap);
+		right: var(--gap);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: flex-start;
 		gap: 0.45rem;
 		pointer-events: none;
+		transition: right 0.55s var(--spring);
 		&.top {
-			top: 0.65rem;
+			top: var(--top);
 		}
 		&.bottom {
-			bottom: 0.75rem;
+			bottom: calc(var(--gap) + var(--tabbar-space, 0px));
 			justify-content: center;
 		}
-	}
-
-	.group {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.45rem;
-	}
-
-	/* ---------------------------------------------------------- frosted pills */
-
-	.pill {
-		display: flex;
-		align-items: center;
-		min-height: 2.25rem;
-		padding: 3px;
-		border: 0;
-		border-radius: 999px;
-		color: var(--glass-ink);
-		background: rgb(250 250 252 / 0.6);
-		backdrop-filter: blur(22px) saturate(1.8);
-		-webkit-backdrop-filter: blur(22px) saturate(1.8);
-		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 20px rgb(0 0 0 / 0.12);
-		pointer-events: auto;
-		font: inherit;
-	}
-
-	.find {
-		gap: 0.25rem;
-		padding: 0 0.7rem 0 0.6rem;
-		color: var(--glass-dim);
-		cursor: text;
-		& .material-symbols-outlined {
-			font-size: 1.05rem;
-		}
-		& input {
-			width: 6.5rem;
-			min-width: 0;
-			border: 0;
-			outline: 0;
-			background: transparent;
-			color: var(--glass-ink);
-			font: inherit;
-			font-size: 0.76rem;
-			font-weight: 590;
-			&::placeholder {
-				color: var(--glass-dim);
-			}
-			&::-webkit-search-cancel-button {
-				display: none;
-			}
-		}
-		&:focus-within {
-			box-shadow: inset 0 0 0 1.5px rgb(30 90 200 / 0.45), 0 6px 20px rgb(0 0 0 / 0.12);
-		}
-	}
-
-	.seg {
-		flex-wrap: wrap;
-		gap: 1px;
-		& button {
-			display: inline-flex;
+		/* a figure's moves and faces, in two rows over the cameras */
+		&.direct {
+			bottom: calc(var(--gap) + var(--tabbar-space, 0px) + 3rem);
+			flex-direction: column;
 			align-items: center;
-			gap: 0.3rem;
-			min-height: 1.875rem;
-			padding: 0 0.72rem;
-			border: 0;
-			border-radius: 999px;
-			background: transparent;
-			color: var(--glass-dim);
-			font: inherit;
-			font-size: 0.76rem;
-			font-weight: 590;
-			letter-spacing: -0.01em;
-			cursor: pointer;
-			transition: background 0.18s, color 0.18s, box-shadow 0.18s;
-			&:hover {
-				color: var(--glass-ink);
-			}
-			&.on {
-				color: var(--glass-ink);
-				background: rgb(255 255 255 / 0.92);
-				box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.05);
-			}
+			gap: 0.35rem;
+		}
+		/* the bars keep to the part of the screen the panel or the card leaves */
+		.side-open &,
+		.carding & {
+			right: calc(var(--side-w) + var(--gap) * 2);
 		}
 	}
 
-	.material-symbols-outlined {
-		font-size: 1.08rem;
-		font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
-		.seg button.on & {
-			font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
-		}
-	}
-
-	.seg.views {
-		flex-wrap: nowrap;
-		max-width: calc(100% - 1rem);
-		overflow-x: auto;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
-		&::-webkit-scrollbar {
-			display: none;
-		}
-	}
-
-	/* A figure's moves and faces, in two rows over the cameras */
-	.bar.direct {
-		bottom: 3.6rem;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.35rem;
-	}
 	.seg.moves {
 		flex-wrap: nowrap;
-		max-width: calc(100% - 1rem);
+		max-width: 100%;
 		overflow-x: auto;
 		scrollbar-width: none;
 		&::-webkit-scrollbar {
@@ -1074,36 +1216,249 @@
 		}
 	}
 
-	.seg.views button {
-		flex: 0 0 auto;
-		white-space: nowrap;
-		font-size: 0.78rem;
-		padding: 0 0.78rem;
-		min-height: 2.05rem;
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.pill {
+		display: flex;
+		align-items: center;
+		min-height: 2.3rem;
+		padding: 3px;
+		border: 1px solid var(--glass-line);
+		border-radius: 999px;
+		color: var(--glass-ink);
+		background: var(--glass);
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
+		box-shadow: 0 6px 22px -8px rgb(0 0 0 / 0.35);
+		pointer-events: auto;
+		font: inherit;
+		transition: background 0.2s, box-shadow 0.2s, border-color 0.2s;
+	}
+
+	.seg {
+		flex-wrap: wrap;
+		gap: 1px;
+		& button {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			min-height: 1.9rem;
+			padding: 0 0.72rem;
+			border: 0;
+			border-radius: 999px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: 0.76rem;
+			font-weight: 590;
+			letter-spacing: -0.005em;
+			cursor: pointer;
+			transition: background 0.2s, color 0.2s;
+			&:hover {
+				color: var(--glass-ink);
+				background: var(--glass-hover);
+			}
+			&.on {
+				color: var(--glass-ink);
+				background: var(--glass-on);
+			}
+		}
+	}
+
+	.material-symbols-outlined {
+		font-size: 1.08rem;
+		font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
+		.seg button.on & {
+			font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+		}
 	}
 
 	.pill.round {
 		justify-content: center;
-		width: 2.25rem;
+		width: 2.3rem;
 		padding: 0;
 		cursor: pointer;
+		&:hover:not(:disabled) {
+			background: var(--glass-strong);
+		}
 		&:disabled {
 			opacity: 0.45;
 			cursor: default;
+		}
+		&.on {
+			background: var(--glass-strong);
+		}
+	}
+
+	.seg.views {
+		flex-wrap: nowrap;
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+		& button {
+			flex: 0 0 auto;
+			white-space: nowrap;
+			font-size: 0.78rem;
+			padding: 0 0.8rem;
+			min-height: 2.05rem;
+		}
+	}
+
+	/* ---------------------------------------------------------- the search */
+
+	.search {
+		position: relative;
+		pointer-events: auto;
+	}
+
+	.find {
+		gap: 0.4rem;
+		padding: 0 0.55rem 0 0.75rem;
+		color: var(--glass-dim);
+		cursor: text;
+		& .material-symbols-outlined {
+			font-size: 1.1rem;
+		}
+		& input {
+			width: 11.5rem;
+			min-width: 0;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			color: var(--glass-ink);
+			font: inherit;
+			font-size: 0.8rem;
+			font-weight: 520;
+			transition: width 0.4s var(--spring);
+			&::placeholder {
+				color: var(--glass-dim);
+			}
+			&::-webkit-search-cancel-button {
+				display: none;
+			}
+			&:focus {
+				width: 15rem;
+			}
+		}
+		& kbd {
+			display: grid;
+			place-items: center;
+			min-width: 1.3rem;
+			height: 1.3rem;
+			border-radius: 5px;
+			border: 1px solid var(--glass-line);
+			font: inherit;
+			font-size: 0.68rem;
+			color: var(--glass-dim);
+		}
+		&:focus-within {
+			border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+			background: var(--glass-strong);
+		}
+	}
+
+	.hits {
+		position: absolute;
+		z-index: 40;
+		top: calc(100% + 0.45rem);
+		left: 0;
+		width: min(24rem, calc(100vw - 2rem));
+		max-height: min(62svh, 30rem);
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: 0.35rem;
+		border-radius: 16px;
+		border: 1px solid var(--glass-line);
+		background: var(--glass-strong);
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
+		box-shadow: var(--shadow-float), 0 24px 60px -18px rgb(0 0 0 / 0.55);
+		transform-origin: top left;
+		animation: pop-in 0.28s var(--spring) both;
+		& .hits-group {
+			margin: 0.45rem 0.55rem 0.2rem;
+			font-size: 0.64rem;
+			font-weight: 650;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--fg-faint);
+		}
+		& button {
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			width: 100%;
+			padding: 0.42rem 0.55rem;
+			border: 0;
+			border-radius: 10px;
+			background: transparent;
+			color: var(--glass-ink);
+			font: inherit;
+			text-align: left;
+			cursor: pointer;
+			& > .material-symbols-outlined {
+				color: var(--glass-dim);
+				font-size: 1.05rem;
+			}
+			&.on {
+				background: var(--glass-on);
+			}
+		}
+		& .name {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			align-items: baseline;
+			gap: 0.45rem;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		& .ko {
+			font-family: var(--serif);
+			font-size: 0.92rem;
+		}
+		& .en {
+			font-size: 0.74rem;
+			color: var(--glass-dim);
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		& .sub {
+			flex: none;
+			max-width: 8rem;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			font-size: 0.66rem;
+			color: var(--fg-faint);
+		}
+		& .none {
+			margin: 0.6rem 0.7rem;
+			font-size: 0.8rem;
+			color: var(--glass-dim);
 		}
 	}
 
 	/* ---------------------------------------------------------- the hour: a sky you can scrub */
 
 	.hour input {
-		--h: 1.875rem;
+		--h: 1.9rem;
 		appearance: none;
 		-webkit-appearance: none;
-		width: 10.5rem;
+		width: 9.5rem;
 		height: var(--h);
 		margin: 0;
 		border-radius: 999px;
-		background: linear-gradient( 90deg, #1b2742 0%, #2c3a63 17%, #e7a98f 23%, #f3d6b4 30%, #a9d0f2 40%, #8fc2ee 62%, #f2c17c 71%, #e4875a 77%, #3a3d6a 84%, #1b2742 100% );
+		background: linear-gradient(90deg, #1b2742 0%, #2c3a63 17%, #e7a98f 23%, #f3d6b4 30%, #a9d0f2 40%, #8fc2ee 62%, #f2c17c 71%, #e4875a 77%, #3a3d6a 84%, #1b2742 100%);
 		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12);
 		cursor: pointer;
 		&::-webkit-slider-thumb {
@@ -1123,8 +1478,7 @@
 			box-shadow: 0 1px 4px rgb(0 0 0 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.08);
 		}
 		&:disabled {
-			/* a myth realm keeps no hour: a flat track, no handle */
-			background: rgb(20 20 24 / 0.1);
+			background: color-mix(in srgb, var(--fg) 12%, transparent);
 			cursor: not-allowed;
 			&::-webkit-slider-thumb {
 				visibility: hidden;
@@ -1134,12 +1488,12 @@
 			}
 		}
 		&:focus-visible {
-			outline: 2px solid rgb(0 122 255 / 0.6);
+			outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
 			outline-offset: 1px;
 		}
 	}
 
-	/* ---------------------------------------------------------- the look menu */
+	/* ---------------------------------------------------------- menus */
 
 	.look {
 		position: relative;
@@ -1148,7 +1502,7 @@
 
 	.pick.walk-link {
 		text-decoration: none;
-		padding-right: 0.8rem;
+		padding-right: 0.85rem;
 	}
 
 	.pick {
@@ -1156,34 +1510,43 @@
 		padding: 0 0.6rem 0 0.75rem;
 		font-size: 0.78rem;
 		font-weight: 600;
-		letter-spacing: -0.01em;
 		cursor: pointer;
+		&:hover {
+			background: var(--glass-strong);
+		}
 		& .chev {
 			font-size: 1.1rem;
 			color: var(--glass-dim);
+			transition: transform 0.3s var(--spring);
+		}
+		&[aria-expanded='true'] .chev {
+			transform: rotate(180deg);
 		}
 	}
 
 	.menu {
 		position: absolute;
-		top: calc(100% + 0.4rem);
+		top: calc(100% + 0.45rem);
 		right: 0;
-		z-index: 30;
+		z-index: 40;
 		display: grid;
-		min-width: 12rem;
+		min-width: 13rem;
 		padding: 5px;
-		border-radius: 14px;
-		background: rgb(250 250 252 / 0.78);
-		backdrop-filter: blur(26px) saturate(1.8);
-		-webkit-backdrop-filter: blur(26px) saturate(1.8);
-		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 12px 36px rgb(0 0 0 / 0.2);
+		border-radius: 16px;
+		border: 1px solid var(--glass-line);
+		background: var(--glass-strong);
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
+		box-shadow: var(--shadow-float), 0 24px 60px -18px rgb(0 0 0 / 0.55);
+		transform-origin: top right;
+		animation: pop-in 0.28s var(--spring) both;
 		& button {
 			display: flex;
 			align-items: center;
 			gap: 0.6rem;
 			padding: 0.45rem 0.6rem;
 			border: 0;
-			border-radius: 9px;
+			border-radius: 10px;
 			background: transparent;
 			color: var(--glass-ink);
 			font: inherit;
@@ -1192,7 +1555,7 @@
 			text-align: left;
 			cursor: pointer;
 			&:hover {
-				background: rgb(0 0 0 / 0.06);
+				background: var(--glass-hover);
 			}
 		}
 		& .name {
@@ -1206,7 +1569,7 @@
 			color: var(--glass-dim);
 		}
 		& .tick {
-			color: rgb(0 122 255);
+			color: var(--gold);
 		}
 	}
 
@@ -1216,6 +1579,18 @@
 		min-width: 15rem;
 		max-height: min(60svh, 26rem);
 		overflow: auto;
+		transform-origin: top left;
+	}
+
+	.menu-label {
+		margin: 0.35rem 0.6rem 0.1rem;
+		padding-top: 0.4rem;
+		border-top: 1px solid var(--glass-line);
+		font-size: 0.64rem;
+		font-weight: 650;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
 	}
 
 	.pick.sim {
@@ -1226,129 +1601,326 @@
 			white-space: nowrap;
 		}
 		&.live {
-			background: rgb(255 255 255 / 0.9);
+			background: var(--glass-strong);
+			border-color: color-mix(in srgb, var(--gold) 55%, transparent);
 		}
 	}
 
-	.menu-seg {
+	.menu-seg,
+	.menu-quality {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 2px;
 		margin-top: 4px;
-		padding-top: 4px;
-		border-top: 1px solid rgb(0 0 0 / 0.08);
 		& button {
 			justify-content: center;
 			padding: 0.5rem 0.35rem;
 			font-size: 0.74rem;
 			font-weight: 600;
 			&.on {
-				background: rgb(0 0 0 / 0.08);
+				background: var(--glass-on);
 			}
 		}
+	}
+
+	.menu-seg {
+		padding-top: 4px;
+		border-top: 1px solid var(--glass-line);
 	}
 
 	.menu-quality {
-		display: none;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 2px;
-		margin-top: 4px;
-		padding-top: 4px;
-		border-top: 1px solid rgb(0 0 0 / 0.08);
-		& button {
-			justify-content: center;
-			padding: 0.5rem 0.35rem;
-			font-size: 0.74rem;
-			font-weight: 600;
-			&.on {
-				background: rgb(0 0 0 / 0.08);
-			}
-		}
 	}
 
-	/* ---------------------------------------------------------- the exhibit panel */
+	/* ---------------------------------------------------------- the floating site panel */
 
-	.bar.bottom {
-		transition: right 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
-		/* the camera pills make room for the panel instead of running under it */
-		.view.picked & {
-			right: calc(var(--exhibit-w) + 1.3rem);
-		}
-	}
-
-	.view {
-		--exhibit-w: min(26rem, 46%);
-	}
-
-	.exhibit {
+	.side {
 		position: absolute;
 		z-index: 25;
-		top: 3.55rem;
-		right: 0.65rem;
-		bottom: 0.75rem;
-		width: var(--exhibit-w);
+		top: var(--top);
+		right: var(--gap);
+		bottom: var(--foot);
+		width: var(--side-w);
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr) auto;
 		border-radius: 20px;
-		color: var(--glass-ink);
-		background: rgb(252 251 248 / 0.8);
-		backdrop-filter: blur(30px) saturate(1.7);
-		-webkit-backdrop-filter: blur(30px) saturate(1.7);
-		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 18px 50px rgb(0 0 0 / 0.2);
-		/* closed: off to the side, out of the tab order; only transform and opacity ever animate */
-		transform: translate3d(calc(100% + 1.2rem), 0, 0);
+		overflow: hidden;
+		/* closed: off to the side and out of the tab order; only transform and opacity animate */
+		transform: translate3d(calc(100% + var(--gap) * 2), 0, 0);
 		opacity: 0;
 		visibility: hidden;
-		transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, visibility 0s linear 0.6s;
-		will-change: transform, opacity;
-		contain: layout paint;
+		transition: transform 0.6s var(--spring), opacity 0.35s ease, visibility 0s linear 0.6s;
+		will-change: transform;
 		&.open {
 			transform: none;
 			opacity: 1;
 			visibility: visible;
-			transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, visibility 0s;
+			transition: transform 0.6s var(--spring), opacity 0.35s ease, visibility 0s;
 		}
-		& header {
+	}
+
+	.side-head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.6rem 0.6rem 0.45rem 0.7rem;
+	}
+
+	.shelves {
+		flex: 1;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+		padding: 3px;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
+		& button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.35rem;
+			min-height: 1.95rem;
+			border: 0;
+			border-radius: 999px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: 0.78rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+			& .material-symbols-outlined {
+				font-size: 1rem;
+			}
+			&:hover {
+				color: var(--glass-ink);
+			}
+			&.on {
+				color: var(--glass-ink);
+				background: var(--panel);
+				box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
+			}
+		}
+	}
+
+	.x {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--fg) 7%, transparent);
+		color: var(--glass-ink);
+		cursor: pointer;
+		transition: background 0.2s;
+		&:hover {
+			background: color-mix(in srgb, var(--fg) 14%, transparent);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+		}
+	}
+
+	.side-body {
+		min-height: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		padding: 0 0.7rem 0.5rem;
+		animation: fade-in 0.35s var(--spring) both;
+	}
+
+	.halls {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.55rem;
+		padding-top: 0.15rem;
+		& button {
+			display: grid;
+			gap: 0.4rem;
+			padding: 0.35rem 0.35rem 0.55rem;
+			border: 1px solid var(--glass-line);
+			border-radius: 14px;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			text-align: left;
+			cursor: pointer;
+			transition: border-color 0.25s, background 0.25s, transform 0.35s var(--spring);
+			&:hover {
+				background: var(--glass-hover);
+				transform: translateY(-2px);
+			}
+			&.on {
+				border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+				background: color-mix(in srgb, var(--gold) 10%, transparent);
+			}
+		}
+		& .tile {
+			display: block;
+			aspect-ratio: 4 / 3;
+			border-radius: 10px;
+			overflow: hidden;
+			background: var(--panel-sunken);
+			& img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				filter: saturate(0.9) brightness(0.92);
+				transition: filter 0.3s, transform 0.6s var(--spring);
+			}
+		}
+		& button:hover img,
+		& button.on img {
+			filter: none;
+			transform: scale(1.04);
+		}
+		& .tile-name {
+			display: grid;
+			padding: 0 0.2rem;
+		}
+		& .ko {
+			font-family: var(--serif);
+			font-size: 1rem;
+		}
+		& .en {
+			font-size: 0.72rem;
+			color: var(--glass-dim);
+		}
+		& .count {
+			margin-top: 0.15rem;
+			font-size: 0.64rem;
+			color: var(--fg-faint);
+		}
+	}
+
+	.here {
+		padding: 0.65rem 0.95rem 0.8rem;
+		border-top: 1px solid var(--glass-line);
+		& h1 {
+			margin: 0;
+			display: flex;
+			align-items: baseline;
+			flex-wrap: wrap;
+			gap: 0 0.55rem;
+			font-family: var(--serif);
+			font-size: 1.35rem;
+			font-weight: 600;
+			line-height: 1.15;
+			& span {
+				font-size: 0.82rem;
+				font-weight: 500;
+				color: var(--glass-dim);
+			}
+		}
+		& .meta {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 0.5rem;
-			padding: 0.7rem 0.7rem 0.55rem 1rem;
+			margin: 0.3rem 0 0;
+			font-size: 0.76rem;
+			color: var(--glass-dim);
+		}
+		& .credit {
+			margin: 0.3rem 0 0;
+			font-size: 0.62rem;
+			color: var(--fg-faint);
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+	}
+
+	.basis {
+		flex: none;
+		padding: 0.12rem 0.55rem;
+		border-radius: 999px;
+		border: 1px solid var(--glass-line);
+		font-size: 0.66rem;
+		font-weight: 650;
+		letter-spacing: 0.02em;
+		cursor: help;
+		&.historical {
+			border-color: color-mix(in srgb, #8fb06a 60%, transparent);
+			color: color-mix(in srgb, #8fb06a 80%, var(--fg));
+		}
+		&.mixed {
+			border-color: color-mix(in srgb, #d8b46a 60%, transparent);
+			color: color-mix(in srgb, #d8b46a 80%, var(--fg));
+		}
+		&.fictional {
+			border-color: color-mix(in srgb, #b28fcc 65%, transparent);
+			color: color-mix(in srgb, #b28fcc 85%, var(--fg));
+		}
+	}
+
+	/* ---------------------------------------------------------- the exhibit card */
+
+	.card {
+		position: absolute;
+		z-index: 26;
+		right: var(--gap);
+		bottom: var(--foot);
+		width: var(--side-w);
+		max-height: calc(100% - var(--top) - var(--foot) - 3.4rem);
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		border-radius: 22px;
+		overflow: hidden;
+		/* down: sunk a little and faded; it floats up into place, never slides across the scene */
+		transform: translate3d(0, 2.2rem, 0) scale(0.97);
+		transform-origin: bottom center;
+		opacity: 0;
+		visibility: hidden;
+		transition: transform 0.55s var(--spring), opacity 0.3s ease, visibility 0s linear 0.55s;
+		will-change: transform, opacity;
+		&.open {
+			transform: none;
+			opacity: 1;
+			visibility: visible;
+			transition: transform 0.65s var(--spring) 0.08s, opacity 0.4s ease 0.08s, visibility 0s;
+		}
+		& header {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.65rem 0.65rem 0.2rem 1rem;
 		}
 		& .chip {
+			flex: 1;
 			display: inline-flex;
 			align-items: center;
 			gap: 0.45rem;
 			font-size: 0.72rem;
 			font-weight: 600;
-			letter-spacing: 0.01em;
 			color: var(--glass-dim);
 			& i {
-				width: 0.72rem;
-				height: 0.72rem;
+				width: 0.7rem;
+				height: 0.7rem;
 				border-radius: 50%;
 				background: var(--nation);
-				box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25), inset 0 1px 1px rgb(255 255 255 / 0.35);
+				box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25);
 			}
 		}
-		& button {
-			display: grid;
-			place-items: center;
-			width: 2rem;
-			height: 2rem;
-			padding: 0;
-			border: 0;
-			border-radius: 50%;
-			background: rgb(0 0 0 / 0.06);
-			color: var(--glass-ink);
-			cursor: pointer;
-			transition: background 0.18s;
-			&:hover {
-				background: rgb(0 0 0 / 0.12);
+		& .mark {
+			padding: 0.1em 0.55em;
+			border-radius: 999px;
+			font-size: 0.64rem;
+			font-weight: 650;
+			letter-spacing: 0.03em;
+			&.relic {
+				background: #b3261a;
+				color: #f8e6c4;
 			}
-			&:focus-visible {
-				outline: 2px solid rgb(0 122 255 / 0.6);
-				outline-offset: 1px;
+			&.type {
+				border: 1px solid var(--glass-line);
+				color: var(--glass-dim);
 			}
 		}
 		& .sheet {
@@ -1356,343 +1928,263 @@
 			overflow: auto;
 			overscroll-behavior: contain;
 			scrollbar-width: thin;
-			padding: 0.2rem 1rem 0.9rem;
-			animation: exhibit-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-		}
-		& .mark {
-			display: inline-block;
-			margin-right: 0.5em;
-			padding: 0.12em 0.55em;
-			border-radius: 3px;
-			font-weight: 600;
-			letter-spacing: 0.02em;
-			&.relic {
-				background: #b3261a;
-				color: #f8e6c4;
-			}
-			&.type {
-				border: 1px solid currentColor;
-				opacity: 0.75;
-			}
-		}
-		& .house {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.3rem;
-			margin: 0.45rem 0 0;
-			padding: 0.18rem 0.55rem 0.18rem 0.4rem;
-			border-radius: 999px;
-			background: color-mix(in srgb, currentColor 8%, transparent);
-			font-size: 0.74rem;
-			font-weight: 600;
-			& .material-symbols-outlined {
-				font-size: 0.95rem;
-			}
-		}
-		& .kind {
-			margin: 0;
-			font-size: 0.68rem;
-			font-weight: 600;
-			letter-spacing: 0.06em;
-			text-transform: uppercase;
-			color: var(--glass-dim);
+			padding: 0.2rem 1rem 0.75rem;
+			animation: rise-in 0.45s var(--spring) both;
 		}
 		& h2 {
-			margin: 0.3rem 0 0;
+			margin: 0.15rem 0 0;
 			font-family: var(--serif);
-			font-size: 1.45rem;
+			font-size: 1.6rem;
 			font-weight: 600;
-			line-height: 1.15;
+			line-height: 1.1;
 			letter-spacing: -0.01em;
 			& span {
 				display: block;
 				margin-top: 0.2rem;
-				font-size: 0.92rem;
+				font-size: 0.9rem;
 				font-weight: 500;
 				color: var(--glass-dim);
 			}
 		}
-		& dl {
-			display: grid;
-			grid-template-columns: auto minmax(0, 1fr);
-			gap: 0.34rem 0.8rem;
-			margin: 0.85rem 0 0;
-			padding: 0.7rem 0;
-			border-block: 1px solid rgb(0 0 0 / 0.09);
-			font-size: 0.76rem;
-			line-height: 1.35;
-		}
-		& dt {
-			font-weight: 600;
+		& .kind {
+			margin: 0.45rem 0 0;
+			font-size: 0.72rem;
+			font-weight: 550;
 			color: var(--glass-dim);
-		}
-		& dd {
-			margin: 0;
+			& .dot {
+				margin: 0 0.35em;
+				opacity: 0.6;
+			}
 		}
 		& .note {
-			margin: 0.8rem 0 0;
+			margin: 0.7rem 0 0;
 			font-family: var(--serif);
-			font-size: 0.92rem;
+			font-size: 0.9rem;
 			line-height: 1.55;
+			&.clamp {
+				display: -webkit-box;
+				-webkit-line-clamp: 4;
+				line-clamp: 4;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+			}
 		}
 		& .more {
-			margin-top: 0.95rem;
-			padding-top: 0.75rem;
-			border-top: 1px solid rgb(0 0 0 / 0.09);
+			animation: rise-in 0.4s var(--spring) both;
+			& dl {
+				display: grid;
+				grid-template-columns: auto minmax(0, 1fr);
+				gap: 0.3rem 0.8rem;
+				margin: 0.8rem 0 0;
+				padding: 0.6rem 0;
+				border-block: 1px solid var(--glass-line);
+				font-size: 0.74rem;
+				line-height: 1.35;
+			}
+			& dt {
+				font-weight: 600;
+				color: var(--glass-dim);
+			}
+			& dd {
+				margin: 0;
+			}
 			& h3 {
-				margin: 0 0 0.4rem;
-				font-size: 0.68rem;
+				margin: 0.85rem 0 0.35rem;
+				font-size: 0.64rem;
 				font-weight: 700;
 				letter-spacing: 0.06em;
 				text-transform: uppercase;
-				color: var(--glass-dim);
-				& span {
-					margin-left: 0.4em;
-					font-weight: 500;
-					letter-spacing: 0;
-					opacity: 0.8;
-				}
+				color: var(--fg-faint);
 			}
 			& ul {
 				margin: 0;
 				padding-left: 1.05rem;
-				font-size: 0.82rem;
+				font-size: 0.8rem;
 				line-height: 1.45;
 			}
 			& li + li {
-				margin-top: 0.22rem;
+				margin-top: 0.2rem;
 			}
 			& p {
 				margin: 0;
 				font-family: var(--serif);
-				font-size: 0.88rem;
+				font-size: 0.86rem;
 				line-height: 1.5;
+			}
+		}
+		& .board {
+			margin: 0.85rem 0 0;
+			border-radius: 12px;
+			overflow: hidden;
+			background: #16161a;
+			& img {
+				display: block;
+				aspect-ratio: 4 / 3;
+				width: 100%;
+				object-fit: contain;
 			}
 		}
 		& .kin {
 			display: flex;
 			flex-wrap: wrap;
 			gap: 0.35rem;
-			& button {
-				width: auto;
-				height: auto;
-				padding: 0.28rem 0.62rem;
-				border-radius: 999px;
-				font-size: 0.74rem;
-				font-weight: 500;
+			&.row {
+				margin-top: 0.8rem;
 			}
+			& button,
 			& a {
-				padding: 0.28rem 0.62rem;
+				padding: 0.26rem 0.62rem;
+				border: 1px solid var(--glass-line);
 				border-radius: 999px;
-				font-size: 0.74rem;
-				font-weight: 500;
+				background: transparent;
 				color: inherit;
+				font: inherit;
+				font-size: 0.74rem;
 				text-decoration: none;
-				border: 1px solid rgb(0 0 0 / 0.22);
+				cursor: pointer;
+				transition: background 0.2s, border-color 0.2s;
 				&:hover {
-					background: rgb(0 0 0 / 0.07);
+					background: var(--glass-hover);
 				}
 			}
-		}
-		& .board {
-			margin: 0.95rem 0 0;
-			border-radius: 12px;
-			overflow: hidden;
-			background: #16161a;
-			& img {
-				display: block;
-				/* the box is sized before the picture arrives, so the text above never jumps */
-				aspect-ratio: 4 / 3;
-				width: 100%;
-				object-fit: contain;
-				border-radius: 0;
-				background: transparent;
-			}
-			& figcaption {
-				padding: 0.3rem 0.6rem 0.4rem;
-				font-size: 0.66rem;
-				letter-spacing: 0.04em;
-				color: rgb(255 255 255 / 0.6);
+			& .fam {
+				border-color: color-mix(in srgb, var(--gold) 45%, transparent);
 			}
 		}
 		& footer {
 			display: flex;
 			align-items: center;
-			justify-content: space-between;
-			padding: 0.5rem 0.7rem 0.65rem;
-			border-top: 1px solid rgb(0 0 0 / 0.07);
+			gap: 0.4rem;
+			padding: 0.45rem 0.6rem 0.6rem;
+			border-top: 1px solid var(--glass-line);
+		}
+		& .nav {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: color-mix(in srgb, var(--fg) 7%, transparent);
+			color: var(--glass-ink);
+			cursor: pointer;
+			transition: background 0.2s;
+			&:hover {
+				background: color-mix(in srgb, var(--fg) 14%, transparent);
+			}
 		}
 		& .count {
-			font-size: 0.74rem;
+			font-size: 0.72rem;
 			font-weight: 600;
 			font-variant-numeric: tabular-nums;
 			color: var(--glass-dim);
 		}
+		& .more-toggle {
+			margin-left: auto;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.1rem;
+			padding: 0.25rem 0.4rem 0.25rem 0.7rem;
+			border: 0;
+			border-radius: 999px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: 0.74rem;
+			font-weight: 600;
+			cursor: pointer;
+			&:hover {
+				color: var(--glass-ink);
+				background: var(--glass-hover);
+			}
+			& .material-symbols-outlined {
+				font-size: 1rem;
+			}
+		}
 	}
 
-	@keyframes exhibit-in {
+	@keyframes fade-in {
 		from {
 			opacity: 0;
-			transform: translate3d(0, 0.5rem, 0);
+		}
+	}
+
+	@keyframes pop-in {
+		from {
+			opacity: 0;
+			transform: translate3d(0, -4px, 0) scale(0.97);
+		}
+	}
+
+	@keyframes rise-in {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 0.45rem, 0);
+		}
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.exhibit,
-		.exhibit.open,
-		.bar.bottom {
+		.side,
+		.side.open,
+		.card,
+		.card.open,
+		.bar {
 			transition-duration: 0.01s;
+			transition-delay: 0s;
 		}
-		.exhibit .sheet {
+		.card .sheet,
+		.card .more,
+		.hits,
+		.menu,
+		.side-body {
 			animation: none;
 		}
 	}
 
-	/* ---------------------------------------------------------- the side column */
-
-	aside {
-		min-height: 0;
-		overflow: auto;
-		padding-right: 0.2rem;
-	}
-
-	h1 {
-		margin: 0.9rem 0 0;
-		font-family: var(--serif);
-		font-size: 1.55rem;
-		font-weight: 600;
-		line-height: 1.1;
-		& span {
-			display: block;
-			font-size: 0.85rem;
-			font-weight: 500;
-			color: var(--fg-dim);
-		}
-	}
-
-	.place,
-	.years {
-		margin: 0.35rem 0 0;
-		font-size: 0.82rem;
-		line-height: 1.35;
-		color: var(--fg-dim);
-	}
-
-	.about {
-		margin-top: 0.6rem;
-		& summary {
-			font-size: 0.76rem;
-			font-weight: 600;
-			color: var(--fg-dim);
-			cursor: pointer;
-			&:hover {
-				color: var(--fg);
-			}
-		}
-	}
-
-	.basis {
-		margin: 0.55rem 0 0;
-		padding: 0.4rem 0.55rem;
-		border-radius: var(--radius);
-		font-size: 0.76rem;
-		line-height: 1.35;
-		color: var(--fg-dim);
-		border: 1px solid var(--hairline);
-		& b {
-			display: block;
-			font-size: 0.7rem;
-			font-weight: 600;
-			color: var(--fg);
-		}
-		&.historical {
-			border-color: color-mix(in srgb, #8fb06a 55%, var(--hairline));
-		}
-		&.mixed {
-			border-color: color-mix(in srgb, #d8b46a 55%, var(--hairline));
-		}
-		&.fictional {
-			border-color: color-mix(in srgb, #b28fcc 60%, var(--hairline));
-		}
-	}
-
-	.facts {
-		margin: 0.7rem 0 0;
-		padding: 0 0 0 1rem;
-		font-size: 0.78rem;
-		line-height: 1.4;
-		color: var(--fg);
-		& li + li {
-			margin-top: 0.45rem;
-		}
-	}
-
-	.refs {
-		display: grid;
-		gap: 0.45rem;
-		margin-top: 0.8rem;
-	}
-
-	figure {
-		margin: 0;
-	}
-
-	img {
-		width: 100%;
-		height: auto;
-		border-radius: var(--radius);
-		display: block;
-		background: var(--panel-sunken);
-	}
-
-	figcaption {
-		margin-top: 0.2rem;
-		font-size: 0.7rem;
-		color: var(--fg-faint);
-	}
-
-	.credit {
-		margin: 0.7rem 0 0.4rem;
-		font-size: 0.66rem;
-		color: var(--fg-faint);
-	}
+	/* ---------------------------------------------------------- phones: sheets from the foot */
 
 	@media (max-width: 860px) {
 		.stage {
-			height: auto;
-			max-height: none;
-			overflow: auto;
-		}
-		.frame {
-			grid-template-columns: 1fr;
-			grid-template-rows: minmax(22rem, min(72svh, 100vw)) auto;
-			gap: 0.55rem;
-			padding: 0 max(0.55rem, env(safe-area-inset-right)) calc(0.55rem + var(--tabbar-space, 0px) + env(safe-area-inset-bottom)) max(0.55rem, env(safe-area-inset-left));
-		}
-		.view {
-			/* Leave room for the floating bars so the 3D grounds stay the hero. */
-			min-height: min(72svh, 100vw);
+			--gap: 0.5rem;
+			/* below the language pill, which stays at the top right on phones */
+			--top: calc(env(safe-area-inset-top) + 3.7rem);
+			--side-w: auto;
+			--foot: calc(4.1rem + var(--tabbar-space, 0px));
 		}
 		.bar {
-			left: 0.4rem;
-			right: 0.4rem;
 			gap: 0.35rem;
-			&.top {
-				top: 0.4rem;
+			.side-open &,
+			.carding & {
+				right: var(--gap);
 			}
 			&.bottom {
-				bottom: 0.4rem;
 				justify-content: flex-start;
 				overflow-x: auto;
-				overflow-y: hidden;
 				flex-wrap: nowrap;
-				-webkit-overflow-scrolling: touch;
 				scrollbar-width: none;
 				mask-image: linear-gradient(to right, #000 88%, transparent);
 				&::-webkit-scrollbar {
 					display: none;
 				}
+				.side-open &,
+				.carding & {
+					opacity: 0;
+					pointer-events: none;
+					& .pill {
+						pointer-events: none;
+					}
+				}
 			}
+		}
+		.board-wrap {
+			inset: calc(var(--top) + 6rem) var(--gap) calc(var(--gap) + var(--tabbar-space, 0px));
 		}
 		.group {
 			gap: 0.3rem;
@@ -1706,41 +2198,24 @@
 			padding: 0 0.65rem;
 			font-size: 0.78rem;
 		}
-		.seg.views {
-			flex-wrap: nowrap;
-			max-width: none;
-			& button {
-				min-height: 2.4rem;
-				padding: 0 0.7rem;
-			}
+		.seg.views button {
+			min-height: 2.4rem;
 		}
 		.pill.round {
 			width: 2.5rem;
-			min-height: 2.5rem;
+		}
+		.find input,
+		.find input:focus {
+			width: 8.5rem;
+		}
+		.find kbd {
+			display: none;
 		}
 		.hour input {
 			--h: 2.15rem;
-			width: 7.5rem;
+			width: 6.5rem;
 		}
-		/* The exhibit panel is a bottom sheet; the camera pills step aside while it is up. */
-		.exhibit {
-			top: auto;
-			left: 0.4rem;
-			right: 0.4rem;
-			bottom: 0.4rem;
-			width: auto;
-			height: 46%;
-			transform: translate3d(0, calc(100% + 1rem), 0);
-		}
-		.view.picked .bar.bottom {
-			right: 0.4rem;
-			opacity: 0;
-			pointer-events: none;
-			& .pill {
-				pointer-events: none;
-			}
-		}
-		/* Icon-only toggles and look; quality moves into the look menu. */
+		/* icon-only toggles, sorts, looks and cameras */
 		.show .lbl,
 		.sort .lbl,
 		.pick .lbl,
@@ -1758,22 +2233,17 @@
 		}
 		.show button,
 		.sort button,
-		.views button,
-		.pick {
+		.views button {
 			position: relative;
 			padding: 0 0.55rem;
 			gap: 0;
 		}
 		.pick {
+			position: relative;
 			width: 2.5rem;
 			justify-content: center;
 			padding: 0;
-		}
-		.quality {
-			display: none;
-		}
-		.menu-quality {
-			display: grid;
+			gap: 0;
 		}
 		.menu {
 			right: auto;
@@ -1783,21 +2253,24 @@
 		.seg.eras {
 			max-width: calc(100vw - 1.5rem);
 		}
-		.pick.sim {
-			max-width: 11rem;
+		.side,
+		.card {
+			left: var(--gap);
+			right: var(--gap);
+			top: auto;
+			width: auto;
+			border-radius: 20px;
 		}
-		aside {
-			padding: 0 0.1rem 0.4rem;
+		.side {
+			height: min(62svh, 34rem);
+			transform: translate3d(0, calc(100% + 2rem), 0);
 		}
-		h1 {
-			margin-top: 0.65rem;
-			font-size: 1.35rem;
+		.card {
+			max-height: 56svh;
+			transform: translate3d(0, calc(100% + 2rem), 0);
 		}
-		.about summary {
-			min-height: 2.25rem;
-			display: flex;
-			align-items: center;
-			font-size: 0.82rem;
+		.halls {
+			grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
 		}
 	}
 </style>

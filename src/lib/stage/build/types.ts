@@ -21,9 +21,11 @@ export type Layers = {
 	lamps: boolean;
 	/** Ripples drifting on the water. */
 	water: boolean;
+	/** A thing's own fire, smoke, glow and sparks, where it has them: the flowers of the Western Field. */
+	effects: boolean;
 };
 
-export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true };
+export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true };
 
 /** A feature that belongs to some years of a site: `from` inclusive, `to` exclusive. */
 export type EraRange = { from?: number; to?: number };
@@ -207,8 +209,12 @@ export type FigureControls = {
 	feel(id: string): void;
 };
 
-/** How much of the canvas a panel covers on the right and at the bottom, as fractions of its width and height. */
-export type StageInset = { right: number; bottom: number };
+/**
+ * How much of the canvas floating panels cover on the right and at the bottom, as fractions of its
+ * width and height. The lens shifts so the scene centres in what is left; `top` is the bar along the top,
+ * which a framed exhibit keeps clear of.
+ */
+export type StageInset = { right: number; bottom: number; top?: number };
 
 /** What the scene tells the page once a site stands. `all*` hold every era's views and labels, for a page that plans its own shots. */
 export type StageBuilt = {
@@ -217,7 +223,7 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean } };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean };
 	figure?: FigureControls;
 };
 
@@ -239,6 +245,12 @@ export type Gallery = {
 	readonly posed: boolean;
 	/** Stand every figure that has one in its signature pose (built the first time it is asked for), or back at rest. */
 	setPosed(on: boolean): void;
+	/** Its figures differ in height: they can stand alike or each at its own. */
+	readonly heights: boolean;
+	/** True while every figure stands at its own height. */
+	readonly trueHeights: boolean;
+	/** Stand every figure at its own height, or all at the one height. */
+	setTrueHeights(on: boolean): void;
 	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
 	select(id: string | null): void;
 	/** The exhibit under a ray, if any. */

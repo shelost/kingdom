@@ -5,9 +5,13 @@ import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { gesomunFiveSwords, muryeongSword, pommelRack, ringPommelSword, sevenBranchedSword, threeRingSword, tigerSword } from './relicSwords';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
-import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, jesangWingCap, jougwanFan, jougwanPlume, sillaButterflyCap } from './relicModelsExtra';
+import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, hwarangJougwan, jesangWingCap, joyiJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { flowerBasket, flowerStepper } from './flowerModels';
+import type { WindField } from './flowerKit';
+import { WIND } from './relicSurface';
+import * as THREE from 'three';
 
 /**
  * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
@@ -259,6 +263,58 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: jougwanPlume
 	},
 	{
+		id: 'hwarang-jougwan',
+		nation: 'silla',
+		category: 'feather',
+		mount: 'cap',
+		en: 'Hwarang jougwan',
+		ko: '화랑 조우관',
+		status: 'fictional',
+		date: '6th–7th century',
+		size: 'Cap 9 cm; feathers 32 cm',
+		where: 'The chronicle’s boards of the hwarang, after the Ssangyeongchong and Afrasiyab feather caps',
+		note: 'The jougwan as the chronicle’s hwarang wear it: a small silk cap over the topknot in the young man’s own colour, set above the crescent-moon headband, and two slim barred feathers rising from it that bow in at the tips. The feather cap itself is recorded for all the Three Kingdoms, in Goguryeo’s tomb murals and on the envoys at Afrasiyab. No hwarang’s cap survives; the coloured silk, the crescent and the way it sits are the chronicle’s.',
+		look: ['The cap is the colour of the wearer’s silk: crimson here, blue for Yushin, violet for Bidam', 'The feathers bow inward at the tips', 'It sits high, above the headband, never over the brow'],
+		story: 'Every hwarang in the chronicle wears one from the day he takes the oath. It is the first thing a boy of Seorabeol wants.',
+		board: '/ch_sadaham.png',
+		make: hwarangJougwan
+	},
+	{
+		id: 'soryu-jougwan',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'feather',
+		mount: 'cap',
+		en: 'Tall jougwan of Yeon Soryu',
+		ko: '연소류의 고깔 조우관',
+		status: 'fictional',
+		date: 'c. 642',
+		size: 'Cap 24 cm; feathers 68 cm',
+		where: 'The chronicle’s board of Yeon Soryu',
+		note: 'The tallest hat at the court of Pyongyang: a peaked cap of black lacquer cut in flat facets to a point a hand above the crown, on a gilt band, with two barred pheasant tails standing almost straight up from the temples. Goguryeo’s pointed caps (첨형 변형모) and its feather ornaments are recorded in the tomb murals; this height and this cap are the chronicle’s, for one man.',
+		look: ['Seven flat facets and a ridge to the front', 'The feathers stand nearly upright, twice the height of the head', 'A gilt bead at the point'],
+		story: 'Yeon Soryu, the old friend of the Yeon house, wears it when he is seated as Chancellor in 642 and writes the minutes the swords have already written.',
+		board: '/ch_dosuryu.png',
+		make: soryuJougwan
+	},
+	{
+		id: 'joyi-jougwan',
+		nation: 'goguryeo',
+		category: 'feather',
+		mount: 'cap',
+		en: 'Joyi’s jougwan',
+		ko: '조의 조우관',
+		status: 'recorded',
+		date: '5th–7th century',
+		size: 'Cap 12 cm; plume 20 cm',
+		where: 'Jangcheon tomb 1 mural, Jian (the square cap with a plume streaming back)',
+		note: 'The square-crowned black lacquer cap with a single short crimson plume streaming back from the crown, as a man wears it on the walls of Jangcheon tomb 1. The chronicle puts it on the students in black at the Taehak.',
+		look: ['A square crown, not a peak', 'One plume, streaming back, not standing'],
+		story: 'The joyi of the Taehak wear it with their black robes.',
+		board: '/hat_jougwan_types.png',
+		make: joyiJougwan
+	},
+	{
 		id: 'crow-cap',
 		unique: true,
 		nation: 'myth',
@@ -278,7 +334,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	{
 		id: 'baekje-silver',
 		nation: 'baekje',
-		category: 'feather',
+		category: 'silk',
 		mount: 'cap',
 		en: 'Baekje silver-flower cap',
 		ko: '백제 은제 관식 (은화관식)',
@@ -292,7 +348,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	{
 		id: 'tang-hat',
 		nation: 'tang',
-		category: 'feather',
+		category: 'silk',
 		mount: 'cap',
 		en: 'Tang court futou',
 		ko: '당 복두',
@@ -307,7 +363,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	{
 		id: 'yamato-hat',
 		nation: 'yamato',
-		category: 'feather',
+		category: 'silk',
 		mount: 'cap',
 		en: 'Yamato twelve-rank cap',
 		ko: '아스카 관위 십이계 관',
@@ -839,7 +895,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'reaper-gat',
 		unique: true,
 		nation: 'myth',
-		category: 'feather',
+		category: 'silk',
 		mount: 'cap',
 		en: 'Hat of the death-messenger',
 		ko: '저승차사의 갓',
@@ -853,10 +909,28 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: reaperGat
 	},
 	{
+		id: 'flower-basket',
+		unique: true,
+		nation: 'myth',
+		category: 'ritual',
+		mount: 'vessel',
+		en: 'Basket of the Western Flower Field',
+		ko: '서천꽃밭 꽃바구니',
+		status: 'fictional',
+		date: 'The song of Hallakgungi (이공본풀이)',
+		size: 'Basket 23 cm across, 13 cm deep; flowers to 33 cm',
+		where: 'The chronicle’s sheet for Hallakgungi; the flowers from their boards',
+		note: 'A coiled straw basket on a rope sling, the Gardener’s, full of the flowers of the field: one of each. In the song the flowers that raise the dead are bone, flesh, blood, breath and soul, and the ones that work on the living are laughing, weeping, fighting and burning; the chronicle adds organs, wealth, a kind heart, a ghoul’s curse and the flower that is one life. They are the same models that stand in the hall of flowers.',
+		look: ['The Life Flower stands at the heart, white blushed pink', 'The six that raise the dead ring it', 'The rest round the rim, the gold coin dahlia among them'],
+		story: 'Hallakgungi carries it on his hip from row to row. What grows in the field is a person’s life, and he picks only what the song needs.',
+		board: '/ch_gardener.png',
+		make: flowerBasket
+	},
+	{
 		id: 'bari-gat',
 		unique: true,
 		nation: 'myth',
-		category: 'feather',
+		category: 'silk',
 		mount: 'cap',
 		en: 'Bari’s feathered hat',
 		ko: '바리의 깃 꽂은 갓',
@@ -877,7 +951,8 @@ const CROWNS: HallSpec = {
 	categories: {
 		crown: { en: 'Royal Crowns', ko: '왕관' },
 		gilt: { en: 'Gold & Gilt Caps', ko: '금·금동 관모' },
-		feather: { en: 'Feather Caps, Hats & Headband', ko: '조우관·갓·쇠테' },
+		feather: { en: 'Feather Caps & the Iron Band', ko: '조우관·오우관·쇠테' },
+		silk: { en: 'Silk Caps & Gat', ko: '비단 관모·갓' },
 		helm: { en: 'Helmets', ko: '투구' },
 		gold: { en: 'Gold Work & Treasures', ko: '금공예·보물' },
 		ritual: { en: 'Ritual Bronze & Gaya Clay', ko: '청동 의기·가야 토기' },
@@ -886,10 +961,10 @@ const CROWNS: HallSpec = {
 	// the four kingdoms each take a row, the others share one, and the myths stand apart at the back
 	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['joseon', 'buyeo', 'samhan', 'tamla', 'tang', 'yamato'], ['myth']],
 	kindRows: [
-		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'helm'] },
+		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'silk', 'helm'] },
 		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual'] },
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['arms'] },
-		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather'] },
+		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
 		{ en: 'Types · bronze and clay', ko: '일반 유형 · 청동·토기', unique: false, categories: ['gold', 'ritual'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
@@ -912,5 +987,18 @@ export function relic(id: string): ExhibitSpec {
 }
 
 export function buildCrowns(opts: BuildOptions): SiteBuild {
-	return buildHall(CROWNS, opts);
+	const site = buildHall(CROWNS, opts);
+	// the basket's flowers move in the hall's wind, one way along the rows, like its silks
+	const step = flowerStepper(site.root);
+	const wind: WindField = { dir: new THREE.Vector3(1, 0, 0), speed: 1.2, k: 0 };
+	const baseTick = site.tick;
+	site.tick = (t, dt) => {
+		baseTick(t, dt);
+		wind.k = WIND.k.value;
+		step(t, dt, wind, false);
+	};
+	return site;
 }
+
+/** The hall's pieces by name, for the stage's search: no model is made. */
+export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));

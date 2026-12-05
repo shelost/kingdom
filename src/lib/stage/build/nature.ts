@@ -45,8 +45,9 @@ export function patchSway(mat: THREE.MeshStandardMaterial, time: TimeUniform, wi
 				#endif
 				float ph = uTime * 1.25 + ip.x * 0.043 + ip.z * 0.061;
 				float k = max(position.y - 0.2, 0.0) * uWind;
-				transformed.x += (sin(ph) * ${amp.toFixed(4)} + sin(ph * 2.9 + position.z * 7.0) * ${(amp * 0.28).toFixed(4)}) * k;
-				transformed.z += (cos(ph * 0.83) * ${(amp * 0.7).toFixed(4)} + cos(ph * 3.3 + position.x * 6.0) * ${(amp * 0.2).toFixed(4)}) * k;
+				// the wind blows one way: plants lean downwind (+x) with soft swells and a faint shiver, never back
+				transformed.x += ((0.55 + 0.3 * sin(ph)) * ${(amp * 0.75).toFixed(4)} + sin(ph * 2.9 + position.z * 7.0) * ${(amp * 0.12).toFixed(4)}) * k;
+				transformed.z += sin(ph * 3.3 + position.x * 6.0) * ${(amp * 0.06).toFixed(4)} * k;
 				vPlantW = ip + position * 4.0;`
 			);
 		sh.fragmentShader = sh.fragmentShader
@@ -355,7 +356,7 @@ export function patchFlag(mat: THREE.Material, time: TimeUniform, wind: TimeUnif
 			vec3 fw = (modelMatrix * vec4(position, 1.0)).xyz;
 			float pin = uv.x * (0.55 + 0.45 * (1.0 - uv.y));
 			float fph = uTime * (1.6 + uWind * 3.4) - uv.x * 5.5 + fw.x * 0.09 + fw.z * 0.07;
-			float amp = 0.06 + uWind * 0.32;
+			float amp = 0.05 + uWind * 0.2;
 			transformed += objectNormal * (sin(fph) * amp + sin(fph * 2.3 + uv.y * 4.0) * amp * 0.3) * pin;
 			transformed.y -= (1.0 - uWind) * 0.05 * uv.x;`
 		);

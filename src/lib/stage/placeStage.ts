@@ -19,6 +19,7 @@ export const PLACE_STAGE = {
 	ghost_bridge: 'moon',
 	sabi: 'sabi',
 	pyongyang: 'pyongyang',
+	taehak: 'taehak',
 	ansi: 'ansi',
 	daeya: 'daeya',
 	chek_fort: 'chek',

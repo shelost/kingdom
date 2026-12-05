@@ -24,13 +24,15 @@ export type StageSiteId =
 	| 'jolbon'
 	| 'threerealms'
 	| 'flowerfield'
+	| 'flowers'
 	| 'underworld'
 	| 'skypalace'
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
 	| 'attire'
-	| 'hallakgungi';
+	| 'hallakgungi'
+	| 'taehak';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -40,8 +42,8 @@ export type StageSite = {
 	ko: string;
 	/** Whose banner flies over it in the site's year: a KINGDOMS key, or a realm. */
 	flag: SiteFlagId;
-	/** Sidebar group. */
-	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'cast';
+	/** Sidebar group: grounds by where they stand, or a hall of exhibits, or one figure's studio. */
+	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'halls' | 'cast';
 	/** A studio for one figure: no townsfolk, boats or lamps to switch, and its own light. */
 	studio?: boolean;
 	/** A myth place with no hour: the time-of-day slider is off and the scene keeps the realm's own light. */
@@ -111,8 +113,18 @@ export const SITE_GROUPS: { id: StageSite['group']; en: string; ko: string }[] =
 	{ id: 'kingdoms', en: 'Kingdoms', ko: '나라' },
 	{ id: 'abroad', en: 'Abroad', ko: '바다 건너' },
 	{ id: 'realms', en: 'Realms', ko: '신화' },
+	{ id: 'halls', en: 'Halls', ko: '전시관' },
 	{ id: 'cast', en: 'Characters', ko: '인물' }
 ];
+
+/** The stage's two shelves: grounds you can stand on, and halls of things to look at. */
+export const SITE_SHELVES: { id: 'places' | 'halls'; en: string; ko: string; icon: string; groups: StageSite['group'][] }[] = [
+	{ id: 'places', en: 'Places', ko: '장소', icon: 'castle', groups: ['kingdoms', 'goguryeo', 'abroad', 'realms'] },
+	{ id: 'halls', en: 'Halls', ko: '전시관', icon: 'museum', groups: ['halls', 'cast'] }
+];
+
+/** The shelf a site sits on. */
+export const shelfOf = (s: StageSite) => (SITE_SHELVES.find((x) => x.groups.includes(s.group)) ?? SITE_SHELVES[0]).id;
 
 export const BASIS_LABEL: Record<StageSite['basis']['kind'], { en: string; ko: string }> = {
 	historical: { en: 'Historical', ko: '사실' },
@@ -201,6 +213,25 @@ export const STAGE_SITES: StageSite[] = [
 			{ year: 668, en: '668 · the Tang protectorate', ko: '668 · 안동도호부', flag: 'tang' }
 		],
 		defaultYear: 640
+	},
+	{
+		id: 'taehak',
+		ready: true,
+		flag: 'goguryeo',
+		group: 'goguryeo',
+		basis: { kind: 'fictional', note: 'The Taehak’s founding in 372 is recorded; its site and buildings are not. The plan follows the Korean Minjok Leadership Academy at Hoengseong, the style the chronicle’s board.' },
+		en: 'The Tehak',
+		ko: '태학',
+		place: 'Goguryeo’s Grand Academy, walled on a hillside above Pyongyang',
+		years: 'Founded 372 by King Sosurim',
+		refs: [{ src: '/pl_taehak.png', caption: 'Chronicle board — the Tehak on its walled hill' }],
+		facts: [
+			'Record: in 372, the second year of King Sosurim, Goguryeo sets up the Taehak (太學) to teach the sons of the nobility (Samguk Sagi). It is the first state school on the peninsula. Where it stood and what it looked like are not recorded.',
+			'Invention: the plan is the Korean Minjok Leadership Academy (민족사관고등학교), a boarding school in hanbok at the foot of Deokgo-san in Hoengseong, almost building for building from its survey. The twin halls face the track across a stream, the tall dormitory stands uphill to the south-east, the ninety-nine-bay hanok, the gym and the archery range stand where they do there.',
+			'What it became: the running track is a riding ring round a drill yard of cutting posts, wooden horses and lance rings. The ball field by the gate is a polo ground, the tennis courts are ssireum rings, the golf range is the stables, and the grandstand is a commanders’ terrace. The archery pavilion keeps its real name, Sacheonjeong (思天亭), and its 145 m range.',
+			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
+		],
+		eras: [{ year: 640, en: '640 · Yeongnyu', ko: '640 · 영류왕' }]
 	},
 	{
 		id: 'ansi',
@@ -478,6 +509,43 @@ export const STAGE_SITES: StageSite[] = [
 		light: 'day'
 	},
 	{
+		id: 'flowers',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'The blooms of the song of Hallakgungi, one of each, modelled from the chronicle’s own boards. The flowers are inventions on the song’s names; the song gives what each one does, not how it looks. Click a flower to bring it forward.'
+		},
+		en: 'Flowers of the Western Field',
+		ko: '서천꽃',
+		place: 'Open hall of the Western Field’s flowers, each in its own bed',
+		years: 'Always in bloom',
+		refs: [
+			{ src: '/flower_bone.png', caption: 'Bone-Hone (뼈살이꽃)' },
+			{ src: '/flower_flesh.png', caption: 'Flesh-Refresh (살살이꽃)' },
+			{ src: '/flower_blood.png', caption: 'Blood-Flood (피살이꽃)' },
+			{ src: '/flower_organ.png', caption: 'Internal-Vernal (오장육부살이꽃)' },
+			{ src: '/flower_air.png', caption: 'Breath-Undeath (숨살이꽃)' },
+			{ src: '/flower_soul.png', caption: 'Soul-Whole (혼살이꽃)' },
+			{ src: '/flower_laughing.png', caption: 'Laughing-Baffling (웃음웃을꽃)' },
+			{ src: '/flower_crying.png', caption: 'Crying-Dying (울음울꽃)' },
+			{ src: '/flower_fighting.png', caption: 'Fighting-Inciting (싸움싸울꽃)' },
+			{ src: '/flower_burning.png', caption: 'Burning-Yearning (불붙을꽃)' },
+			{ src: '/flower_wealthy.png', caption: 'Wealthy-Healthy (부자될꽃)' },
+			{ src: '/flower_good.png', caption: 'Kind-Mind (선심꽃)' },
+			{ src: '/flower_evil.png', caption: 'Ruin-Human (수레멸망악심꽃)' }
+		],
+		facts: [
+			'Fourteen flowers stand in three rows. At the back are the six that raise the dead, in the order they are laid on a body: bone, flesh, blood, organs, breath, soul. In the middle are the flowers Sara gives his son to use on the living: laughing, crying, fighting, burning, wealth, Kind-Mind, and Ruin-Human at the end of the row. At the front is Samsin’s Life Flower, which is a different thing: one bloom for one person.',
+			'Each model is cut in code from its board. Look for the knee in Bone-Hone’s stem, the heart beating inside Internal-Vernal, the Tang coins in Wealthy-Healthy, and the side of the sunflower that is on fire. The Life Flower has no board yet, so it follows the wiki’s words: white petals blushed pink, and five leaves in the five colours.',
+			'They are plants, so they move like plants. Every stem is a chain of joints with a spring and damping of its own, and every petal and leaf is a stiffer joint on top of that. The air pushes on them harder the faster it moves. Turn the Wind on and gusts cross the hall from the left: the stems lean, the heads nod late, and the petals flutter. A stand carried to the front swings its flower, and a flower turning on its stand feels the air it turns through.',
+			'Effects are on their own switch. With it on, the fire, smoke, mist, falling blood, tears, sparks and glints come out of each flower and drift with the same wind that moves it.'
+		],
+		eras: [{ year: 600, en: 'The rows', ko: '꽃밭' }]
+	},
+	{
 		id: 'underworld',
 		ready: true,
 		flag: 'underworld',
@@ -564,7 +632,7 @@ export const STAGE_SITES: StageSite[] = [
 		id: 'crowns',
 		ready: true,
 		flag: 'gallery',
-		group: 'kingdoms',
+		group: 'halls',
 		timeless: true,
 		basis: {
 			kind: 'historical',
@@ -606,7 +674,7 @@ export const STAGE_SITES: StageSite[] = [
 		id: 'attire',
 		ready: true,
 		flag: 'gallery',
-		group: 'kingdoms',
+		group: 'halls',
 		timeless: true,
 		basis: {
 			kind: 'mixed',
@@ -671,7 +739,7 @@ export const STAGE_SITES: StageSite[] = [
 		facts: [
 			'An oval Korean face, fair and softly shaded, dark brown eyes and a small closed-mouth smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is drawn, never photographed: flat tones, a warm edge where the light turns, an inked line.',
 			'He is about fifteen: 1.60 m tall and 45 kg, slight but not thin. The body was made as an East Asian boy of about fifteen, then set on his frame joint by joint, its girths let out until its volume weighed 45 kg. The eyes are drawn a little larger than life.',
-			'A sage-green po over a white inner collar. The dark teal git crosses left over right, with the white dongjeong sewn along its neck edge, and the outer front panel’s edge runs from the tie down to the hem. The goreum is tied the Korean way, one loop and two long tails, over a thin waist cord. Dark trousers, full in the leg, are bound above the ankle with teal daenim, over padded socks and straw shoes. Red wildflowers ride at his right sleeve in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare, the cuff rolled above the elbow.',
+			'A sage-green po over a white inner collar. The dark teal git crosses left over right, with the white dongjeong sewn along its neck edge, and the outer front panel’s edge runs from the tie down to the hem. The goreum is tied the Korean way, one loop and two long tails, over a thin waist cord. Dark trousers, full in the leg, are bound above the ankle with teal daenim, over padded socks and straw shoes. The flowers of the Western Field, one of each and the same models as the hall of flowers, ride at his right sleeve in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare, the cuff rolled above the elbow.',
 			'The face is modelled, with real lids, lips, ears and eyeballs, and it moves: thirty-four expression shapes (the lids, the brows, the mouth open, pulled, pursed and turned down, the nose) that can be mixed, and eyes that turn on joints of their own. He blinks, keeps a small closed smile and follows the camera with his eyes. The brows, the cheeks’ warmth and the lips’ colour are painted on the skin and ride it. The teeth are not fitted yet. The cloth is cut as sheets with thickness and bound to the skeleton as he stands.',
 			'He stands on a 67-bone skeleton with three joints to every finger, named the way animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot), so he can be posed or given a clip made elsewhere. It keeps a T-pose beside his own stance. The forearm shares a turned wrist’s roll down its length.',
 			'What hangs has weight and may not pass through what is under it. The skirt of the po is a ring of eighteen columns of bones from hip to hem that the legs, in their full trousers, push out of their way; the goreum’s tails lie over the skirt and stay outside it; the sleeves, the basket, the back lock and the headband’s ends keep off the trunk, the legs and the head. It is cloth on bones held off rounded rods, not a simulation of every thread.',

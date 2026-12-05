@@ -75,7 +75,7 @@ export function windify<T extends THREE.Material>(mat: T, backed = false): T {
 }
 
 /** How far soft things travel at full wind, as a multiple of their `sway`. */
-const WIND_GAIN = 2.6;
+const WIND_GAIN = 1.6;
 
 /* ------------------------------------------------------------------ canvases and maps */
 
