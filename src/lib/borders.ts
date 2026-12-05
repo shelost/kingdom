@@ -938,101 +938,64 @@ const SITE_DEFS: SiteDef[] = [
 	{ id: 'galsa', name: 'Galsa', lon: 130.0, lat: 43.3, r: 18, h: [[-999, null], [-59, 'dongbuyeo', '?'], [22, 'galsa', '?'], [68, 'goguryeo', '?'], [668, null], [720, 'balhae', '?']] },
 	{ id: 'tsushima', name: 'Tsushima', lon: 129.3, lat: 34.4, r: 28, h: [[-999, null], [-300, 'wa']] },
 	/**
-	 * Yamato kingship, grown to the coastline (reaches are in sheet units, ~50 per
-	 * degree). Kinai from 100; western Honshu by 200; Shikoku by the Wei embassy
-	 * generation (220); northern Kyushu from the Yayoi contact (-100). The east
-	 * stays Emishi until the Kanto tombs (400) and Abe no Hirafu (658). Kumaso
-	 * falls in 528, Hayato in 721. Northern Honshu stays Emishi.
+	 * Yamato's reach, province by province (reaches are in sheet units, ~50 per degree), so the court's
+	 * colour grows west to east and the tribes keep their own ground until the record takes it.
+	 * Record: the Wei zhi's Wa of the 3rd century and Na's gold seal (57); the keyhole tombs of Makimuku
+	 * (from c. 250, read here as Yamato from 200); the Eta Funayama and Inariyama swords naming one great
+	 * king, Wakatakeru, in Higo and Musashi (c. 471); the Kibi rising put down (c. 470s, in the Nihon
+	 * shoki); Nutari fort in Echigo (647); Satsuma province (702), Dewa (712), the Hayato broken in Osumi
+	 * (721), Taga castle (724), Akita fort (733), Momonoo (759–767), and Aterui's surrender, with Isawa
+	 * (802) and Shiwa (803) castles. Legend: the Kumaso and the eastern Emishi of Yamato Takeru's
+	 * campaigns; the Kumaso's end at 528 follows their last place in the story, not a dated record.
+	 * '?' marks a year read from tombs and later chronicles, not a court act. Northern Mutsu and Tsugaru
+	 * stay Emishi to the end of the map.
 	 */
-	{ id: 'kyushu', name: 'Tsukushi (Kyushu)', lon: 130.55, lat: 33.55, r: 100, h: [[-999, null], [-100, 'wa']] },
-	{
-		id: 'kumaso_land',
-		name: 'Kumaso (southern Kyushu)',
-		lon: 130.75,
-		lat: 32.05,
-		r: 75,
-		h: [[-999, 'kumaso'], [528, 'wa']]
-	},
-	{
-		id: 'hayato_land',
-		name: 'Hayato (Osumi)',
-		lon: 130.95,
-		lat: 31.35,
-		r: 48,
-		h: [[-999, 'hayato'], [721, 'wa']]
-	},
-	{
-		id: 'yamato_kinai',
-		name: 'Yamato (Kinai)',
-		lon: 135.8,
-		lat: 34.55,
-		r: 90,
-		h: [[-999, null], [100, 'wa']]
-	},
-	{
-		id: 'izumo',
-		name: 'Izumo',
-		lon: 132.75,
-		lat: 35.4,
-		r: 70,
-		h: [[-999, null], [200, 'wa']]
-	},
-	{
-		id: 'chugoku',
-		name: 'western Honshu',
-		lon: 132.3,
-		lat: 34.45,
-		r: 80,
-		h: [[-999, null], [200, 'wa']]
-	},
-	{
-		id: 'shikoku',
-		name: 'Shikoku',
-		lon: 133.6,
-		lat: 33.7,
-		r: 75,
-		h: [[-999, null], [220, 'wa']]
-	},
-	{
-		id: 'chubu',
-		name: 'Chubu',
-		lon: 137.1,
-		lat: 35.5,
-		r: 80,
-		h: [[-999, 'emishi'], [400, 'wa']]
-	},
-	{
-		id: 'hokuriku',
-		name: 'Hokuriku',
-		lon: 137.2,
-		lat: 36.9,
-		r: 75,
-		h: [[-999, 'emishi'], [658, 'wa', '?']]
-	},
-	{
-		id: 'kanto',
-		name: 'Kanto',
-		lon: 139.45,
-		lat: 36.05,
-		r: 90,
-		h: [[-999, 'emishi'], [400, 'wa']]
-	},
-	{
-		id: 'mutsu_south',
-		name: 'southern Mutsu',
-		lon: 140.55,
-		lat: 37.85,
-		r: 85,
-		h: [[-999, 'emishi'], [658, 'wa', '?']]
-	},
-	{
-		id: 'mutsu_north',
-		name: 'Emishi (northern Honshu)',
-		lon: 141.05,
-		lat: 39.55,
-		r: 100,
-		h: [[-999, 'emishi']]
-	}
+	// Kyushu
+	{ id: 'kyushu', name: 'Tsukushi (northern Kyushu)', lon: 130.5, lat: 33.5, r: 55, h: [[-999, null], [-100, 'wa']] },
+	{ id: 'hizen', name: 'Hizen', lon: 129.9, lat: 33.1, r: 40, h: [[-999, null], [0, 'wa', '?']] },
+	{ id: 'bungo', name: 'Toyo (Buzen and Bungo)', lon: 131.4, lat: 33.3, r: 50, h: [[-999, null], [200, 'wa', '?']] },
+	{ id: 'higo', name: 'Hi (northern Higo)', lon: 130.75, lat: 32.85, r: 45, h: [[-999, 'kumaso', '?'], [450, 'wa']] },
+	{ id: 'kumaso_land', name: 'Kumaso (Kuma and Sō)', lon: 130.75, lat: 32.2, r: 38, h: [[-999, 'kumaso'], [528, 'wa', '?']] },
+	{ id: 'hyuga', name: 'Hyuga', lon: 131.4, lat: 32.2, r: 45, h: [[-999, 'kumaso', '?'], [400, 'wa']] },
+	{ id: 'satsuma', name: 'Hayato (Satsuma)', lon: 130.35, lat: 31.6, r: 38, h: [[-999, 'hayato'], [702, 'wa']] },
+	{ id: 'hayato_land', name: 'Hayato (Osumi)', lon: 130.95, lat: 31.4, r: 38, h: [[-999, 'hayato'], [721, 'wa']] },
+	// western Honshu and the Inland Sea
+	{ id: 'nagato', name: 'Nagato and Suo', lon: 131.6, lat: 34.15, r: 50, h: [[-999, null], [200, 'wa']] },
+	{ id: 'aki', name: 'Aki', lon: 132.5, lat: 34.45, r: 45, h: [[-999, null], [250, 'wa', '?']] },
+	{ id: 'kibi', name: 'Kibi', lon: 133.6, lat: 34.75, r: 55, h: [[-999, null], [250, 'wa', '?'], [470, 'wa']] },
+	{ id: 'izumo', name: 'Izumo', lon: 132.75, lat: 35.35, r: 50, h: [[-999, null], [350, 'wa', '?']] },
+	{ id: 'inaba', name: 'Inaba and Tajima', lon: 134.4, lat: 35.4, r: 50, h: [[-999, null], [250, 'wa', '?']] },
+	{ id: 'harima', name: 'Harima', lon: 134.7, lat: 34.85, r: 45, h: [[-999, null], [250, 'wa']] },
+	{ id: 'yamato_kinai', name: 'Yamato (Kinai)', lon: 135.8, lat: 34.6, r: 60, h: [[-999, null], [200, 'wa']] },
+	{ id: 'kii', name: 'Kii', lon: 135.5, lat: 33.95, r: 45, h: [[-999, null], [250, 'wa']] },
+	{ id: 'ise', name: 'Ise and Owari', lon: 136.6, lat: 34.8, r: 50, h: [[-999, null], [300, 'wa']] },
+	// Shikoku
+	{ id: 'shikoku', name: 'Sanuki and Iyo (northern Shikoku)', lon: 133.3, lat: 34.0, r: 55, h: [[-999, null], [250, 'wa']] },
+	{ id: 'awa', name: 'Awa', lon: 134.4, lat: 33.9, r: 40, h: [[-999, null], [250, 'wa']] },
+	{ id: 'tosa', name: 'Tosa', lon: 133.3, lat: 33.4, r: 50, h: [[-999, null], [400, 'wa', '?']] },
+	// the middle of Honshu
+	{ id: 'mino', name: 'Mino', lon: 136.8, lat: 35.5, r: 40, h: [[-999, null], [350, 'wa']] },
+	{ id: 'koshi', name: 'Koshi (Hokuriku)', lon: 136.6, lat: 36.4, r: 50, h: [[-999, null], [400, 'wa']] },
+	{ id: 'shinano', name: 'Shinano', lon: 138.1, lat: 36.2, r: 50, h: [[-999, 'emishi', '?'], [450, 'wa']] },
+	{ id: 'suruga', name: 'Suruga and Totomi', lon: 138.2, lat: 34.95, r: 50, h: [[-999, 'emishi', '?'], [400, 'wa']] },
+	{ id: 'echigo', name: 'Echigo', lon: 138.9, lat: 37.6, r: 55, h: [[-999, 'emishi'], [647, 'wa', '?']] },
+	// the Kanto
+	{ id: 'kamitsukeno', name: 'Kamitsukeno', lon: 139.05, lat: 36.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
+	{ id: 'musashi', name: 'Musashi', lon: 139.5, lat: 35.85, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
+	{ id: 'kazusa', name: 'Fusa (Kazusa and Shimosa)', lon: 140.2, lat: 35.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
+	{ id: 'shimotsuke', name: 'Shimotsuke', lon: 139.85, lat: 36.6, r: 40, h: [[-999, 'emishi'], [450, 'wa']] },
+	{ id: 'hitachi', name: 'Hitachi', lon: 140.3, lat: 36.35, r: 45, h: [[-999, 'emishi'], [450, 'wa']] },
+	// the north: the Emishi frontier, fort by fort
+	{ id: 'iwaki', name: 'Iwaki and Aizu', lon: 140.4, lat: 37.3, r: 50, h: [[-999, 'emishi'], [450, 'wa', '?']] },
+	{ id: 'sendai', name: 'Miyagi plain', lon: 140.85, lat: 38.25, r: 45, h: [[-999, 'emishi'], [650, 'wa', '?'], [724, 'wa']] },
+	{ id: 'mogami', name: 'Mogami (Yamagata basin)', lon: 140.3, lat: 38.3, r: 40, h: [[-999, 'emishi'], [712, 'wa', '?']] },
+	{ id: 'dewa', name: 'Dewa (Shonai)', lon: 139.85, lat: 38.85, r: 45, h: [[-999, 'emishi'], [712, 'wa']] },
+	{ id: 'osaki', name: 'Osaki and Momonoo', lon: 141.0, lat: 38.65, r: 40, h: [[-999, 'emishi'], [737, 'wa', '?'], [767, 'wa']] },
+	{ id: 'akita', name: 'Akita', lon: 140.15, lat: 39.75, r: 45, h: [[-999, 'emishi'], [733, 'wa', '?']] },
+	{ id: 'isawa', name: 'Isawa', lon: 141.1, lat: 39.15, r: 40, h: [[-999, 'emishi'], [802, 'wa']] },
+	{ id: 'shiwa', name: 'Shiwa', lon: 141.15, lat: 39.55, r: 40, h: [[-999, 'emishi'], [803, 'wa']] },
+	{ id: 'mutsu_north', name: 'Emishi (northern Mutsu)', lon: 141.2, lat: 40.3, r: 60, h: [[-999, 'emishi']] },
+	{ id: 'tsugaru', name: 'Emishi (Tsugaru)', lon: 140.5, lat: 40.7, r: 45, h: [[-999, 'emishi']] },
 ];
 
 /** One dated change on the slider. */
@@ -1075,12 +1038,19 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 475, en: 'The River Palace falls. Baekje flees south to Ungjin.', ko: '한성 함락. 백제가 웅진으로 옮긴다.' },
 	{ year: 494, en: 'Buyeo submits to Goguryeo.', ko: '부여가 고구려에 항복한다.' },
 	{ year: 512, en: 'Silla takes Usan.', ko: '신라가 우산국을 복속한다.' },
-	{ year: 100, en: 'Yamato stands in the Kinai — the kingship that will take the islands.', ko: '야마토가 기내에 선다.' },
-	{ year: 400, en: 'Yamato takes the Kanto; the Emishi frontier moves north.', ko: '야마토가 간토를 잡고 에미시 변경이 북으로 밀린다.' },
+	{ year: 200, en: 'Yamato stands in the Kinai, the kingship that will take the islands; the great tombs of Makimuku follow.', ko: '야마토가 기내에 선다. 섬들을 차지할 왕권이다. 마키무쿠의 큰 무덤들이 뒤따른다.' },
+	{ year: 400, en: 'Yamato’s tombs reach the Kanto, Hyuga and Koshi; the Emishi frontier moves north.', ko: '야마토의 무덤이 간토와 휴가, 고시에 이른다. 에미시 변경이 북으로 밀린다.' },
+	{ year: 450, en: 'One great king’s name, Wakatakeru, is cut on swords in Higo and in Musashi: Yamato from Kyushu to the Kanto.', ko: '와카타케루라는 한 대왕의 이름이 히고와 무사시의 칼에 새겨진다. 규슈에서 간토까지 야마토다.' },
 	{ year: 528, en: 'Yamato takes the last Kumaso roofs in southern Kyushu.', ko: '야마토가 규슈 남쪽의 구마소를 평정한다.' },
 	{ year: 532, en: 'Gumgwan Gaya surrenders to Silla.', ko: '금관가야가 신라에 항복한다.' },
-	{ year: 658, en: 'Abe no Hirafu sails north; southern Mutsu tips toward Yamato.', ko: '아베노 히라후가 북으로 항해한다. 무쓰 남쪽이 야마토 쪽으로 기운다.' },
+	{ year: 647, en: 'Nutari fort rises in Echigo: the court’s first wall against the Emishi.', ko: '에치고에 누타리 책이 선다. 에미시를 막는 조정의 첫 성벽이다.' },
+	{ year: 658, en: 'Abe no Hirafu sails north along the Sea of Japan coast with a hundred and eighty ships.', ko: '아베노 히라후가 배 백팔십 척으로 동해 연안을 따라 북으로 간다.' },
+	{ year: 702, en: 'Satsuma becomes a province; the Hayato hold on in Osumi.', ko: '사쓰마가 국이 된다. 하야토는 오스미에서 버틴다.' },
+	{ year: 712, en: 'Dewa becomes a province on the Emishi coast.', ko: '에미시 해안에 데와국이 선다.' },
 	{ year: 721, en: 'Yamato breaks the Hayato; Osumi takes the court colour.', ko: '야마토가 하야토를 평정하고 오스미가 조정 색을 입는다.' },
+	{ year: 724, en: 'Taga castle rises over the Miyagi plain: the court’s seat in the north.', ko: '미야기 평야에 다가성이 선다. 북쪽의 조정 거점이다.' },
+	{ year: 733, en: 'Akita fort on the northern coast of Dewa.', ko: '데와 북쪽 해안에 아키타 책이 선다.' },
+	{ year: 802, en: 'Aterui of the Isawa Emishi surrenders to Sakanoue no Tamuramaro; Isawa castle rises.', ko: '이사와 에미시의 아테루이가 사카노우에노 다무라마로에게 항복한다. 이사와성이 선다.' },
 	{ year: 551, en: 'Baekje and Silla take back the Han river.', ko: '백제와 신라가 한강을 되찾는다.' },
 	{ year: 553, en: 'Silla turns on Baekje and keeps the Han river.', ko: '신라가 백제의 한강 하류를 빼앗는다.' },
 	{ year: 562, en: 'Degaya falls. Gaya is gone.', ko: '대가야 멸망.' },
@@ -1146,7 +1116,7 @@ export const BORDER_PEAKS: BorderPeak[] = [
 	{ polity: 'goguryeo', year: 475, en: 'Goguryeo at its height: Jangsu takes the River Palace.', ko: '고구려의 전성기: 장수왕이 한성을 빼앗는다.' },
 	{ polity: 'silla', year: 568, en: 'Silla at its height under Jinhung: the Han river and the east coast to Maun Pass.', ko: '신라의 전성기: 진흥왕이 한강 유역과 마운령까지의 동해안을 차지한다.' },
 	{ polity: 'china', year: 661, en: 'Tang’s farthest west: for a few years the roads past the Pamirs answer to Anxi. The steppe is already Anbei’s. Goguryeo is still standing.', ko: '당의 가장 먼 서쪽. 몇 해 동안 파미르 너머의 길이 안서에 대답한다. 초원은 이미 안북 것이고, 고구려는 아직 서 있다.' },
-	{ polity: 'wa', year: 721, en: 'Japan at its height: the Hayato are broken and Osumi takes the court colour.', ko: '일본의 전성기: 하야토가 평정되고 오스미가 조정 색을 입는다.' },
+	{ polity: 'wa', year: 803, en: 'Japan at its height: Aterui has surrendered and Shiwa castle stands. Only the far north is still Emishi.', ko: '일본의 전성기: 아테루이가 항복하고 시와성이 선다. 북쪽 끝만 아직 에미시 땅이다.' },
 	{ polity: 'balhae', year: 830, en: 'Balhae at its height under Seon: the Flourishing Land East of the Sea, five capitals from the Songhua to the Amnok.', ko: '선왕 때 발해의 전성기: 해동성국. 송화강에서 압록강까지 다섯 서울.' },
 	{ polity: 'goryeo', year: 938, en: 'Goryeo after Tamla: one crown, the island, and the line past the Daedong.', ko: '탐라 이후의 고려: 왕관은 하나, 섬도, 대동강 너머의 선도.' }
 ];

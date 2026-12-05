@@ -163,6 +163,8 @@
 	const pangaeaSheet = document.createElement('canvas');
 	/** Kingdom borders painted at peninsula resolution, then copied onto the cosmos sheet. */
 	const penSheet = document.createElement('canvas');
+	/** The Ecumene's window, painted apart from the peninsula's so each keeps its own cache. */
+	const sphereSheet = document.createElement('canvas');
 	/** Previous political paint, so a year change can crossfade instead of popping. */
 	const prevSheet = document.createElement('canvas');
 	const mixSheet = document.createElement('canvas');
@@ -234,8 +236,13 @@
 		 * window in kingdom colours. Ecumene redraws East Asia the same way, so the
 		 * wide frame keeps the year-by-year borders.
 		 */
-		const stampSamhan = scope === 'samhan' && inset != null;
-		const stampSphere = scope === 'sphere' && dem != null;
+		/*
+		 * One map at every frame: the Ecumene's paint stands under Samhan too, and Samhan's own sharper
+		 * paint covers only the peninsula's window, melting into it at the rim, so past the window the two
+		 * frames show the same map.
+		 */
+		const stampSamhan = scope === 'samhan' && dem != null;
+		const stampSphere = (scope === 'sphere' || scope === 'samhan') && dem != null;
 		const stamp = stampSamhan || stampSphere;
 		if (stamp || peninsulaOnSheet) forgetPaint(sheet);
 		const changed = paintCosmos(sheet, data, {
@@ -255,35 +262,17 @@
 			mythic,
 			split: 1
 		});
-		if (stampSamhan && inset) {
-			const pen = inset.box;
-			paintCosmos(penSheet, data, {
-				year,
-				pal,
-				light: kit.palette.light,
-				width: paintWidth(pen, 2048),
-				layout,
-				scope: 'samhan',
-				frame: pen,
-				relief: terrain ? reliefPaint(inset, kit.palette.light) : null,
-				shade: 0.7,
-				rivers,
-				washes,
-				peoples,
-				nature,
-				mythic: false,
-				split: 1
-			});
+		const stampOn = (src: HTMLCanvasElement, pen: { x: number; y: number; w: number; h: number }) => {
 			const ctx = sheet.getContext('2d')!;
 			const k = sheet.width / frame.w;
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.imageSmoothingEnabled = true;
-			ctx.drawImage(penSheet, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
-			peninsulaOnSheet = true;
-		} else if (stampSphere && dem) {
+			ctx.drawImage(src, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
+		};
+		if (stampSphere && dem) {
 			const pen = scopeFrame('sphere').frame;
 			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
-			paintCosmos(penSheet, data, {
+			paintCosmos(sphereSheet, data, {
 				year,
 				pal,
 				light: kit.palette.light,
@@ -300,13 +289,34 @@
 				mythic: false,
 				split: 1
 			});
-			const ctx = sheet.getContext('2d')!;
-			const k = sheet.width / frame.w;
-			ctx.setTransform(1, 0, 0, 1, 0, 0);
-			ctx.imageSmoothingEnabled = true;
-			ctx.drawImage(penSheet, (pen.x - frame.x) * k, (pen.y - frame.y) * k, pen.w * k, pen.h * k);
-			peninsulaOnSheet = true;
-		} else peninsulaOnSheet = false;
+			/* a tilted Samhan sees past the Ecumene's frame: melt its edge into the wide paint, never a straight wall */
+			featherInset(sphereSheet, 0.08);
+			stampOn(sphereSheet, pen);
+		}
+		if (stampSamhan && dem) {
+			const pen = scopeFrame('samhan').frame;
+			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
+			paintCosmos(penSheet, data, {
+				year,
+				pal,
+				light: kit.palette.light,
+				width: paintWidth(pen, 2048),
+				layout,
+				scope: 'samhan',
+				frame: pen,
+				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
+				shade: 0.7,
+				rivers,
+				washes,
+				peoples,
+				nature,
+				mythic: false,
+				split: 1
+			});
+			featherInset(penSheet, 0.05);
+			stampOn(penSheet, pen);
+		}
+		peninsulaOnSheet = stamp;
 		lastSettled = settled;
 		lastScope = scope;
 		if (handoff) {
@@ -554,6 +564,8 @@
 	/* —— the close-up: a sharper sheet over whatever ground the camera is on —— */
 
 	const insetSheet = document.createElement('canvas');
+	/** Samhan's own paint for the part of a wide close patch inside the peninsula's window. */
+	const insetPen = document.createElement('canvas');
 	const prevInset = document.createElement('canvas');
 	const mixInset = document.createElement('canvas');
 	let insetTex = $state.raw<CanvasTexture | null>(null);
@@ -580,27 +592,71 @@
 		const cy = frame.y + frame.h / 2;
 		const lookingAtPeninsula = cx >= pen.x && cx <= pen.x + pen.w && cy >= pen.y && cy <= pen.y + pen.h;
 		/** Samhan, and any close view aimed at the peninsula, keeps the kingdom borders, rivers and site colours. */
-		const closeScope = scope === 'samhan' || lookingAtPeninsula || overPeninsula ? 'samhan' : scope;
+		/* only once the patch is about the peninsula's own size: the Ecumene at rest keeps its own paint, not a Samhan square */
+		const near = frame.w <= pen.w * 1.2;
+		const closeScope = scope === 'samhan' || (near && (lookingAtPeninsula || overPeninsula)) ? 'samhan' : scope;
 		const wideK = paintWidth(field.box, LONG) / field.box.w;
 		const styleK = closeScope === 'samhan' ? paintWidth(pen, 2048) / pen.w : wideK;
+		/*
+		 * A close patch that runs past the peninsula's window paints as the Ecumene does, and Samhan's own
+		 * paint fills only the window inside it, melting at its rim: one map, not a peninsula sheet with
+		 * China and Japan drawn in its style around it.
+		 */
+		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
+		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
+		const relief = terrain ? reliefPaint(inset, kit.palette.light) : null;
 		const changed = paintCosmos(insetSheet, data, {
 			year,
 			pal,
 			light: kit.palette.light,
 			width: paintWidth(frame, insetPaint),
 			layout,
-			scope: closeScope,
+			scope: outer,
 			frame,
-			relief: terrain ? reliefPaint(inset, kit.palette.light) : null,
+			relief,
 			shade: 0.7,
-			rivers: rivers && closeScope === 'samhan',
+			rivers: rivers && outer === 'samhan',
 			washes,
 			peoples,
 			nature,
-			mythic: closeScope === 'cosmos' && mythic,
-			styleK
+			mythic: outer === 'cosmos' && mythic,
+			styleK: outer === 'samhan' ? styleK : wideK
 		});
 		if (!changed) return;
+		if (outer !== closeScope) {
+			const x0 = Math.max(frame.x, pen.x);
+			const y0 = Math.max(frame.y, pen.y);
+			const x1 = Math.min(frame.x + frame.w, pen.x + pen.w);
+			const y1 = Math.min(frame.y + frame.h, pen.y + pen.h);
+			if (x1 > x0 && y1 > y0) {
+				const win = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+				paintCosmos(insetPen, data, {
+					year,
+					pal,
+					light: kit.palette.light,
+					width: Math.min(4096, Math.round(win.w * Math.max(styleK, insetSheet.width / frame.w))),
+					layout,
+					scope: 'samhan',
+					frame: win,
+					relief,
+					shade: 0.7,
+					rivers,
+					washes,
+					peoples,
+					nature,
+					mythic: false,
+					styleK
+				});
+				featherInset(insetPen, 0.05);
+				const c = insetSheet.getContext('2d')!;
+				const k = insetSheet.width / frame.w;
+				c.save();
+				c.setTransform(1, 0, 0, 1, 0, 0);
+				c.imageSmoothingEnabled = true;
+				c.drawImage(insetPen, (win.x - frame.x) * k, (win.y - frame.y) * k, win.w * k, win.h * k);
+				c.restore();
+			}
+		}
 		/** A zoom patch melts into the sheet under it, so the two borders never stack. */
 		if (insetFeather) featherInset(insetSheet, insetFeather);
 		const old = untrack(() => insetTex);

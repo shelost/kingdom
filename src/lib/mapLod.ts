@@ -68,7 +68,9 @@ export function detailPatch(
 	 * sheet covered the whole padded frame, so China and the sea were a few
 	 * hundred pixels stretched across the screen.
 	 */
-	if (ratio > 0.68 && scope !== 'samhan') return null;
+	/* the Ecumene too: at rest its wide ground alone reads flat, with no relief or shading to speak of */
+	const always = scope === 'samhan' || scope === 'sphere';
+	if (ratio > 0.68 && !always) return null;
 	const half = Math.max(zoom.k, 0.001);
 	const dx = (zoom.x * view.w * half) / 2;
 	const dy = (-zoom.y * view.h * half) / 2;
@@ -78,7 +80,7 @@ export function detailPatch(
 	const cy = fit.y + fit.h / 2 + dx * s + dy * c;
 	const level = ratio > 0.4 ? 1 : ratio > 0.12 ? 2 : 3;
 	/** Wider than the window, and solid to the edge, so the coarse sheet stays off screen. */
-	const cover = scope === 'samhan' && ratio > 0.68 ? 2.3 : 1.55;
+	const cover = always && ratio > 0.68 ? 2.3 : 1.55;
 	const need = Math.max(view.w, view.h) * cover;
 	const quantum = 1.4;
 	const side = quantum ** Math.ceil(Math.log(Math.max(need, 1)) / Math.log(quantum));
@@ -95,7 +97,7 @@ export function detailPatch(
 
 /** 0 at the edge of the framed scope, 1 once the patch should cover the view. Samhan is always covered. */
 export function detailAlpha(view: { w: number; h: number }, fit: SheetBox, scope: CosmosScope): number {
-	if (scope === 'samhan') return 1;
+	if (scope === 'samhan' || scope === 'sphere') return 1;
 	const ratio = Math.min(view.w / Math.max(fit.w, 1), view.h / Math.max(fit.h, 1));
 	const far = 0.68;
 	const near = 0.6;

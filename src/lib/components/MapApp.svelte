@@ -98,11 +98,6 @@
 	$effect(() => {
 		if (scope !== 'cosmos' && beginning) beginning = false;
 	});
-	const COSMOS_SHEETS = [
-		{ id: 'peoples', en: 'Peoples', ko: '겨레' },
-		{ id: 'nature', en: 'Nature', ko: '산천' },
-		{ id: 'myth', en: 'Myth', ko: '신화' }
-	] as const;
 	/** League / commandery shades stay on; the old Detail toggle was redundant. */
 	const detail = true;
 	/** Wide frames: each realm's ruler in the year, under its name. */
@@ -127,14 +122,6 @@
 		void import('$lib/worldRelief').then((m) => m.loadWorldDem());
 	}
 
-	const LAYERS = [
-		{ id: 'nations', en: 'Nations', ko: '나라' },
-		{ id: 'cities', en: 'Cities', ko: '도성' },
-		{ id: 'rivers', en: 'Rivers', ko: '강' },
-		{ id: 'tribes', en: 'Tribes', ko: '종족' }
-	] as const;
-	/** The tribes are named on Samhan alone; elsewhere the switch would do nothing. */
-	let shownLayers = $derived(LAYERS.filter((l) => l.id !== 'tribes' || scope === 'samhan'));
 
 	/** The control panel folds to its first row; the choice is kept between visits. */
 	const FOLD_KEY = 'map-panel-folded';
@@ -169,6 +156,61 @@
 	let godsHere = $derived(view3d && !beginning);
 	$effect(() => {
 		if (gods && !godsHere) untrack(() => (gods = false));
+	});
+
+	/**
+	 * Three kinds of name and mark, each one switch: the land's own (mountains, rivers), the nations'
+	 * (realms, seats, tribes, peoples) and the myths' (the gods and their holy places, the myth sheet).
+	 * A type is on while any of its parts is; the Show row below holds the parts of the types that are on.
+	 */
+	type MapType = 'topo' | 'political' | 'myth';
+	let mythHere = $derived(godsHere || scope === 'cosmos');
+	let typeOn = $derived<Record<MapType, boolean>>({
+		topo: sheets.nature || layers.rivers,
+		political: layers.nations || layers.cities || layers.tribes || sheets.peoples,
+		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
+	});
+	function toggleType(t: MapType) {
+		const on = !typeOn[t];
+		if (t === 'topo') {
+			sheets.nature = on;
+			layers.rivers = on;
+		} else if (t === 'political') {
+			layers.nations = layers.cities = layers.tribes = on;
+			sheets.peoples = on;
+		} else {
+			sheets.myth = on;
+			gods = on && godsHere;
+		}
+	}
+	const MAP_TYPES = $derived(
+		(
+			[
+				{ id: 'topo', en: 'Topographical', ko: '지리', icon: 'landscape' },
+				{ id: 'political', en: 'Political', ko: '정치', icon: 'flag' },
+				{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome' }
+			] as const
+		).filter((t) => t.id !== 'myth' || mythHere)
+	);
+	/** The finer switches, only for the types that are on and only where each acts. */
+	type Part = { id: string; en: string; ko: string; on: boolean; flip: () => void };
+	let parts = $derived.by(() => {
+		const out: Part[] = [];
+		if (typeOn.political) {
+			out.push({ id: 'nations', en: 'Nations', ko: '나라', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
+			out.push({ id: 'cities', en: 'Cities', ko: '도성', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
+			if (scope === 'samhan') out.push({ id: 'tribes', en: 'Tribes', ko: '종족', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
+			if (scope === 'cosmos') out.push({ id: 'peoples', en: 'Peoples', ko: '겨레', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
+		}
+		if (typeOn.topo) {
+			out.push({ id: 'nature', en: 'Mountains', ko: '산', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
+			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
+		}
+		if (typeOn.myth && scope === 'cosmos' && godsHere) {
+			out.push({ id: 'myth', en: 'Myth', ko: '신화', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
+			out.push({ id: 'gods', en: 'Gods', ko: '신들', on: gods, flip: () => (gods = !gods) });
+		}
+		return out;
 	});
 
 	let showFish = $derived(scope !== 'samhan' && !beginning);
@@ -373,11 +415,6 @@
 										<span class="material-symbols-outlined" aria-hidden="true">palette</span><span class="chip-text">{ko ? '색' : 'Colors'}</span>
 									</button>
 								{/if}
-								{#if godsHere}
-									<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => (gods = !gods)}>
-										<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text">{ko ? '신들' : 'Gods'}</span>
-									</button>
-								{/if}
 							</div>
 							<div class="row">
 								<span class="cap">{ko ? '이름' : 'Names'}</span>
@@ -404,20 +441,27 @@
 							</div>
 							{#if showLayers}
 								<div class="row" transition:slide={{ duration: 220 }}>
-									<span class="cap">{ko ? '보이기' : 'Show'}</span>
-									<div class="seg multi wrap" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
-										{#each shownLayers as layer (layer.id)}
-											<button type="button" class="seg-btn" aria-pressed={layers[layer.id]} onclick={() => (layers[layer.id] = !layers[layer.id])}>
-												{ko ? layer.ko : layer.en}
-											</button>
-										{/each}
-										{#each COSMOS_SHEETS.filter((l) => l.id === 'nature' || scope === 'cosmos') as layer (layer.id)}
-											<button type="button" class="seg-btn" aria-pressed={sheets[layer.id]} onclick={() => (sheets[layer.id] = !sheets[layer.id])}>
-												{ko ? layer.ko : layer.en}
+									<span class="cap">{ko ? '갈래' : 'Type'}</span>
+									<div class="seg multi" role="group" aria-label={ko ? '갈래' : 'Type'}>
+										{#each MAP_TYPES as t (t.id)}
+											<button type="button" class="seg-btn" aria-pressed={typeOn[t.id]} onclick={() => toggleType(t.id)} title={ko ? t.ko : t.en}>
+												<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span><span class="chip-text">{ko ? t.ko : t.en}</span>
 											</button>
 										{/each}
 									</div>
 								</div>
+								{#if parts.length}
+									<div class="row" transition:slide={{ duration: 220 }}>
+										<span class="cap">{ko ? '보이기' : 'Show'}</span>
+										<div class="seg multi wrap" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
+											{#each parts as part (part.id)}
+												<button type="button" class="seg-btn" aria-pressed={part.on} onclick={part.flip}>
+													{ko ? part.ko : part.en}
+												</button>
+											{/each}
+										</div>
+									</div>
+								{/if}
 							{/if}
 							{#if view3d && scope === 'cosmos' && !beginning}
 								<div class="row" transition:slide={{ duration: 220 }}>

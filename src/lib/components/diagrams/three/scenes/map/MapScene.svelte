@@ -793,6 +793,12 @@
 	 * the screen's centre and corners are carried back onto the ground through the camera itself. The box
 	 * runs well past the corners, so the rim where it eases into the wide field stays off screen.
 	 */
+	/**
+	 * How far past its frame a tilted patch may run. Samhan's frame is the peninsula alone, so a tilt
+	 * toward the horizon saw past 1.6× of it into the coarse wide sheet: a straight-edged slab of other
+	 * paint at the screen's side. Its patch may reach over all of Samhan's painted window.
+	 */
+	const patchCap = () => (scope === 'samhan' ? 3.6 : 1.6);
 	function groundPatch(base: NonNullable<ReturnType<typeof detailPatch>>, fit: { w: number; h: number }) {
 		const { width, height } = kit.size;
 		if (!width || !height) return null;
@@ -822,8 +828,8 @@
 		const pts = [back(0, 0), back(width, 0), back(0, height), back(width, height)];
 		const xs = pts.map((p) => p[0]);
 		const ys = pts.map((p) => p[1]);
-		const cap = Math.max(fit.w, fit.h) * 1.6;
-		const need = Math.min(cap, Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.7);
+		const cap = Math.max(fit.w, fit.h) * patchCap();
+		const need = Math.min(cap, Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 2.1);
 		const quantum = 1.4;
 		const side = quantum ** Math.ceil(Math.log(Math.max(need, 1)) / Math.log(quantum));
 		const step = side * 0.22;
@@ -879,6 +885,12 @@
 		return detailAlpha(view, cameraBox(scope, false), scope);
 	});
 	const insetPaint = $derived(stablePatch?.paint ?? 2048);
+	/** A tilted view that sees past the patch's cap: its rim is on screen, so it melts wide instead of ending on a line. */
+	const patchCapped = $derived.by(() => {
+		if (!stablePatch || !view3d) return false;
+		const fit = cameraBox(scope, false);
+		return stablePatch.box.w >= Math.max(fit.w, fit.h) * patchCap() * 0.999;
+	});
 
 	/**
 	 * The miniatures of the real cities and holy places stand on the peninsula's 3D relief. A solid thing
@@ -1043,7 +1055,7 @@
 	{inset}
 	insetAlpha={closeAlpha}
 	{insetPaint}
-	insetFeather={stablePatch ? (scope === 'samhan' ? 0.06 : 0.22) : 0}
+	insetFeather={stablePatch ? (patchCapped || !(scope === 'samhan' || scope === 'sphere') ? 0.22 : 0.06) : 0}
 />
 
 {#if sky}
