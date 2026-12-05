@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { disposeFlowers, flowerBasket, GUDEOK } from '../build/flowerModels';
 import { facePainter, type FaceId, type FacePainter } from './sculptFace';
 import { mover, type MoveId, type Mover } from './sculptMotion';
 
@@ -9,11 +9,13 @@ import { mover, type MoveId, type Mover } from './sculptMotion';
  * an image-to-3D tool), cleaned, reduced and rigged by scripts/blender/rig-sculpt.py, with
  *
  * - a painted face that opens its eyes, blinks and takes expressions (sculptFace.ts);
- * - poses and loops made by hand on its skeleton (sculptMotion.ts);
- * - the gardener's basket filled with the flowers of the Western Flower Field: the five of the
- *   order that raise the dead (bone, flesh, blood, breath, soul) among pale luminous blooms like the
- *   one in his hand in the worm's-eye stills. They are lit from inside, so they read as flowers of
- *   the other world and not of a field.
+ * - poses and loops made by hand on its skeleton, and clips from Quaternius's Universal Animation
+ *   Library (CC0) fitted to it (sculptMotion.ts, sculptClips.ts);
+ * - the gardener's basket: the relic hall's own, a Jeju 구덕 full of the flowers of the Western
+ *   Flower Field (the same flowers the hall of flowers stands), in place of the sculpt's basket;
+ * - the basket and the flower in his hand as things of their own (the rig script cuts them out of
+ *   the sculpt): he carries them, hung on the bones they ride, or sets them down on the ground beside
+ *   him, the flower in the basket, and has both hands free.
  *
  * Figure space throughout: x his left, y up, z forward, metres, the soles at 0.
  */
@@ -22,18 +24,38 @@ const URL = '/models/cast/hallakgungi-sculpt.glb';
 const FACE_REF = '/models/cast/hallakgungi-face.png';
 const FACE_MASK = '/models/cast/hallakgungi-face-mask.png';
 
-/** The basket's mouth, read off the rigged sculpt: its centre, its two half-widths, its height. */
-const RIM = { at: new THREE.Vector3(-0.233, 1.212, -0.137), rx: 0.092, rz: 0.158 };
+/** The 구덕 on his back, in figure space: where its foot sits and how it is turned. */
+const BASKET_ON_BACK = { at: new THREE.Vector3(-0.05, 0.86, -0.27), turn: new THREE.Euler(-0.32, 0, 0) };
 
 /** Where the head sits, for the glance toward the camera. */
 const EYES_Y = 1.5;
+
+/** Where the basket stands when he sets it down: beside his right foot and a little forward. */
+const SET_DOWN = new THREE.Vector3(-0.46, 0, 0.16);
+/** How long carrying or setting down takes, in seconds. */
+const HANDLING = 0.9;
+
+/**
+ * With the flower set down his right forearm, which the sculpt holds across his chest, hangs at his
+ * side: the turn, in figure space, from the way it points at rest to a little forward of straight down.
+ */
+const ARM_DOWN = new THREE.Euler().setFromQuaternion(
+	new THREE.Quaternion().setFromUnitVectors(
+		new THREE.Vector3(0.15, 0.08, 0.2).normalize(),
+		new THREE.Vector3(0.06, -1, 0.22).normalize()
+	),
+	'YXZ'
+);
 
 export type Sculpt = {
 	group: THREE.Group;
 	readonly move: MoveId;
 	readonly face: FaceId;
+	/** Whether he has the basket on his back and the flower in his hand (or has set them down). */
+	readonly carrying: boolean;
 	play(id: MoveId): void;
 	feel(id: FaceId): void;
+	carry(on: boolean): void;
 	/** `camera` in the same space as the group's parent. */
 	tick(t: number, dt: number, camera: THREE.Vector3): void;
 	dispose(): void;
@@ -93,210 +115,6 @@ function bloomMaterial(old: THREE.MeshStandardMaterial): THREE.MeshStandardMater
 	return mat;
 }
 
-// --- the basket's flowers -----------------------------------------------------------------------
-
-/** One petal: a cupped blade, `len` long and `wid` wide, rising from the heart along +x and curling up. */
-function petal(len: number, wid: number, cup: number, curl: number, heart: THREE.Color, tip: THREE.Color): THREE.BufferGeometry {
-	const U = 7;
-	const V = 4;
-	const pos: number[] = [];
-	const col: number[] = [];
-	const idx: number[] = [];
-	for (let i = 0; i <= U; i++) {
-		const u = i / U;
-		const w = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.05 + 0.04)), 0.7) * wid * (1 - 0.25 * u);
-		// the petal leaves the heart at `cup` and bends further up (or back) toward its tip
-		const ang = cup + curl * u * u;
-		const r = len * u;
-		const x = Math.cos(ang) * r;
-		const y = Math.sin(ang) * r;
-		const c = heart.clone().lerp(tip, Math.pow(u, 0.6));
-		for (let j = 0; j <= V; j++) {
-			const v = j / V - 0.5;
-			// cupped across: the edges stand up a little
-			pos.push(x, y + Math.abs(v) * w * 0.35, v * w);
-			col.push(c.r, c.g, c.b);
-		}
-	}
-	for (let i = 0; i < U; i++)
-		for (let j = 0; j < V; j++) {
-			const a = i * (V + 1) + j;
-			const b = a + V + 1;
-			idx.push(a, b, a + 1, b, b + 1, a + 1);
-		}
-	const g = new THREE.BufferGeometry();
-	g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-	g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-	g.setIndex(idx);
-	g.computeVertexNormals();
-	return g;
-}
-
-type Bloom = { heart: string; tip: string; glow: string; r: number; petals: number; rings: number; name: string };
-
-/**
- * The five of the order, in the order they are laid on the dead: bone, flesh, blood, breath, soul.
- * Their petals are pale like every flower of the field; each one's own colour is in its heart and
- * its light (the bone-grove still has them as coloured steam).
- */
-const ORDER: Bloom[] = [
-	{ name: 'bone', heart: '#fffdf2', tip: '#f2efe4', glow: '#fff8e0', r: 0.042, petals: 6, rings: 2 },
-	{ name: 'flesh', heart: '#f7b9bf', tip: '#fbe9e6', glow: '#ffc8cc', r: 0.04, petals: 5, rings: 2 },
-	{ name: 'blood', heart: '#b8344a', tip: '#f6dfe2', glow: '#e05a70', r: 0.036, petals: 5, rings: 1 },
-	{ name: 'breath', heart: '#8fe9ee', tip: '#e6fbfa', glow: '#a6f4f7', r: 0.044, petals: 6, rings: 2 },
-	{ name: 'soul', heart: '#f4c84a', tip: '#fbf1cf', glow: '#ffd970', r: 0.046, petals: 7, rings: 2 }
-];
-/** The common blooms of the field: pale jade with a light in them. */
-const FIELD: Bloom = { name: 'field', heart: '#f8ffd8', tip: '#d9f2c4', glow: '#e9ffc0', r: 0.03, petals: 5, rings: 1 };
-
-function flowers(): { group: THREE.Group; dispose(): void } {
-	const group = new THREE.Group();
-	group.name = 'basket-flowers';
-	const owned: { dispose(): void }[] = [];
-	const rnd = (() => {
-		let s = 7;
-		return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-	})();
-	const bloomMats = new Map<string, THREE.MeshStandardMaterial>();
-	const matFor = (b: Bloom) => {
-		let m = bloomMats.get(b.name);
-		if (!m) {
-			m = new THREE.MeshStandardMaterial({
-				vertexColors: true,
-				roughness: 0.55,
-				metalness: 0,
-				side: THREE.DoubleSide,
-				emissive: b.glow,
-				emissiveIntensity: 0.85
-			});
-			m.userData.owned = true;
-			bloomMats.set(b.name, m);
-			owned.push(m);
-		}
-		return m;
-	};
-	const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: THREE.DoubleSide, emissive: '#2f5a2a', emissiveIntensity: 0.25 });
-	leafMat.userData.owned = true;
-	owned.push(leafMat);
-
-	// every petal is baked into one geometry per material, so the whole heap is a handful of draws
-	const parts = new Map<THREE.Material, THREE.BufferGeometry[]>();
-	const put = (geo: THREE.BufferGeometry, m: THREE.Material, mat: THREE.Matrix4) => {
-		const g = geo.clone().applyMatrix4(mat);
-		const list = parts.get(m) ?? [];
-		list.push(g);
-		parts.set(m, list);
-	};
-	const Y = new THREE.Vector3(0, 1, 0);
-	const head = new THREE.Object3D();
-	const part = new THREE.Object3D();
-	head.add(part);
-	const one = (b: Bloom, at: THREE.Vector3, normal: THREE.Vector3, scale: number) => {
-		const heart = new THREE.Color(b.heart);
-		const tip = new THREE.Color(b.tip);
-		const m = matFor(b);
-		head.position.copy(at);
-		head.quaternion.setFromUnitVectors(Y, normal.clone().normalize());
-		head.rotateY(rnd() * Math.PI * 2);
-		for (let ring = 0; ring < b.rings; ring++) {
-			const len = b.r * scale * (ring ? 0.68 : 1);
-			const geo = petal(len, len * 0.62, ring ? 0.75 : 0.3, ring ? 0.25 : 0.4, heart, tip);
-			for (let i = 0; i < b.petals; i++) {
-				part.rotation.set(0, ((i + ring * 0.5) / b.petals) * Math.PI * 2 + rnd() * 0.2, 0);
-				part.scale.set(1, 1, 1);
-				head.updateMatrixWorld(true);
-				put(geo, m, part.matrixWorld);
-			}
-			geo.dispose();
-		}
-		const ball = new THREE.SphereGeometry(b.r * scale * 0.2, 8, 6);
-		const core = ball.toNonIndexed();
-		ball.dispose();
-		core.deleteAttribute('uv');
-		const n = core.getAttribute('position').count;
-		core.setAttribute('color', new THREE.Float32BufferAttribute(new Array(n).fill(0).flatMap(() => [heart.r, heart.g, heart.b]), 3));
-		part.rotation.set(0, 0, 0);
-		part.scale.set(1, 0.6, 1);
-		head.updateMatrixWorld(true);
-		put(core, m, part.matrixWorld);
-		core.dispose();
-	};
-
-	const rimPoint = (a: number, f: number, lift: number) =>
-		new THREE.Vector3(RIM.at.x + Math.cos(a) * RIM.rx * f, RIM.at.y + lift, RIM.at.z + Math.sin(a) * RIM.rz * f);
-
-	// leaves first: blades from inside the rim leaning out over it
-	const leafGeo = (() => {
-		const g = petal(0.085, 0.024, 0.55, -0.6, new THREE.Color('#3f7a3a'), new THREE.Color('#7fae63'));
-		owned.push(g);
-		return g;
-	})();
-	const leaf = new THREE.Object3D();
-	for (let i = 0; i < 22; i++) {
-		const a = (i / 22) * Math.PI * 2 + rnd() * 0.2;
-		leaf.position.copy(rimPoint(a, 0.75, 0.0));
-		leaf.rotation.set(0, -a, 0);
-		leaf.scale.setScalar(0.8 + rnd() * 0.5);
-		leaf.updateMatrixWorld(true);
-		put(leafGeo, leafMat, leaf.matrixWorld);
-	}
-	// the heap: a domed bed of leaves filling the mouth, and the blooms set all over it
-	const H = 0.05;
-	const bedMat = new THREE.MeshStandardMaterial({ color: '#4d7d43', roughness: 0.8, emissive: '#2c5328', emissiveIntensity: 0.35 });
-	bedMat.userData.owned = true;
-	owned.push(bedMat);
-	const bedGeo = new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2);
-	owned.push(bedGeo);
-	const bed = new THREE.Mesh(bedGeo, bedMat);
-	bed.scale.set(RIM.rx * 0.97, H, RIM.rz * 0.97);
-	bed.position.set(RIM.at.x, RIM.at.y - 0.004, RIM.at.z);
-	group.add(bed);
-	/** A point on the bed, `u`, `v` across the mouth (−1…1), and the way the bed faces there. */
-	const onBed = (u: number, v: number): [THREE.Vector3, THREE.Vector3] => {
-		const r2 = Math.min(0.98, u * u + v * v);
-		const h = Math.sqrt(1 - r2);
-		const p = new THREE.Vector3(RIM.at.x + u * RIM.rx * 0.95, RIM.at.y - 0.004 + H * h, RIM.at.z + v * RIM.rz * 0.95);
-		const n = new THREE.Vector3(u / RIM.rx, h / H, v / RIM.rz).normalize();
-		// lean the blooms outward less than the bed does, so they face up and out
-		n.y += 0.6;
-		return [p, n.normalize()];
-	};
-	// the five of the order on the crown of the heap, in a ring as they are laid out on the dead
-	ORDER.forEach((b, i) => {
-		const a = (i / ORDER.length) * Math.PI * 2 + 0.4;
-		const [p, n] = onBed(Math.cos(a) * 0.42, Math.sin(a) * 0.42);
-		p.y += 0.012;
-		one(b, p, n, 1.25);
-	});
-	// the field's blooms over the rest of it, thick toward the rim
-	for (let i = 0; i < 30; i++) {
-		const a = i * 2.39996 + rnd() * 0.3;
-		const r = 0.55 + 0.45 * Math.sqrt((i + 0.5) / 30);
-		const [p, n] = onBed(Math.cos(a) * r, Math.sin(a) * r);
-		one(FIELD, p, n, 0.7 + rnd() * 0.45);
-	}
-	// and buds among them
-	for (let i = 0; i < 10; i++) {
-		const a = rnd() * Math.PI * 2;
-		const r = 0.2 + rnd() * 0.75;
-		const [p, n] = onBed(Math.cos(a) * r, Math.sin(a) * r);
-		one({ ...FIELD, petals: 4, rings: 1, r: 0.016 }, p, n, 1);
-	}
-	for (const [m, list] of parts) {
-		// petals are indexed, cores are not: merge them all as plain triangles
-		const geo = mergeGeometries(list.map((g) => (g.index ? g.toNonIndexed() : g)));
-		for (const g of list) g.dispose();
-		owned.push(geo);
-		group.add(new THREE.Mesh(geo, m));
-	}
-	return {
-		group,
-		dispose() {
-			for (const o of owned) o.dispose();
-		}
-	};
-}
-
 // --- the figure ---------------------------------------------------------------------------------
 
 export async function loadSculpt(): Promise<Sculpt> {
@@ -336,12 +154,77 @@ export async function loadSculpt(): Promise<Sculpt> {
 	const sk = skeleton as THREE.Skeleton | null;
 	if (!sk) throw new Error('the sculpt has no skeleton');
 
-	// the flowers ride the bone the basket is bound to
-	const bunch = flowers();
-	body.add(bunch.group);
+	// The basket and the flower in his hand. The basket is the relic hall's own, a Jeju 구덕 full of
+	// the flowers of the field (`flowerBasket`), slung on his back where the sculpt's basket hung; the
+	// sculpt's basket is set aside. Each is held relative to the bone it rides (fixed now, while the
+	// skeleton stands at rest) and has a place of its own on the ground; between the two it is eased
+	// along a small arc.
 	body.updateWorldMatrix(true, true);
-	const chest = sk.getBoneByName('spine_03');
-	if (chest) chest.attach(bunch.group);
+	const cut = (name: string) => {
+		const o = body.getObjectByName(name);
+		if (o) group.attach(o);
+		return o ?? null;
+	};
+	const sculpted = cut('basket');
+	if (sculpted) {
+		sculpted.removeFromParent();
+		sculpted.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+	}
+	const flowerMesh = cut('flower');
+	const basket = flowerBasket();
+	basket.name = 'gardener-basket';
+	group.add(basket);
+	group.updateMatrixWorld(true);
+	type Prop = { obj: THREE.Object3D; bone: THREE.Bone | undefined; held: THREE.Matrix4; down: THREE.Matrix4 };
+	const props: Prop[] = [];
+	/** `rest`: where it stands in the group's own space while the skeleton stands at rest. */
+	const hold = (obj: THREE.Object3D, bone: string, rest: THREE.Matrix4, down: THREE.Matrix4) => {
+		const b = sk.getBoneByName(bone);
+		// held = (bone at rest)⁻¹ · group · rest, so bone · held is where it was put
+		const held = b ? b.matrixWorld.clone().invert().multiply(group.matrixWorld).multiply(rest) : rest.clone();
+		props.push({ obj, bone: b, held, down });
+		obj.matrixAutoUpdate = false;
+	};
+	// on his back: long side across, the foot below the small of his back, the mouth tipped out a little
+	const basketRest = new THREE.Matrix4().compose(BASKET_ON_BACK.at, new THREE.Quaternion().setFromEuler(BASKET_ON_BACK.turn), new THREE.Vector3(1, 1, 1));
+	const basketDown = new THREE.Matrix4().compose(SET_DOWN, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.5), new THREE.Vector3(1, 1, 1));
+	hold(basket, 'spine_03', basketRest, basketDown);
+	if (flowerMesh) {
+		// the flower laid in the basket, its stem in among the others
+		const fb = new THREE.Box3().setFromObject(flowerMesh);
+		const fc = fb.getCenter(new THREE.Vector3());
+		const inBasket = new THREE.Matrix4().makeTranslation(0.07 - fc.x, GUDEOK.H + 0.02 - fb.min.y, -0.02 - fc.z);
+		hold(flowerMesh, 'hand_r', new THREE.Matrix4(), basketDown.clone().multiply(inBasket));
+	}
+
+	let carrying = true;
+	/** 1 carried, 0 set down, and every step between. */
+	let held = 1;
+	const groupInv = new THREE.Matrix4();
+	const m4 = new THREE.Matrix4();
+	const pa = new THREE.Vector3();
+	const pb = new THREE.Vector3();
+	const qa = new THREE.Quaternion();
+	const qb = new THREE.Quaternion();
+	const one3 = new THREE.Vector3(1, 1, 1);
+	const scl = new THREE.Vector3();
+	const place = () => {
+		const k = held * held * (3 - 2 * held);
+		body.updateMatrixWorld(true);
+		groupInv.copy(group.matrixWorld).invert();
+		for (const p of props) {
+			// carried: on the bone, wherever the move has put it, in the group's space
+			if (p.bone) m4.copy(groupInv).multiply(p.bone.matrixWorld).multiply(p.held);
+			else m4.identity();
+			m4.decompose(pa, qa, scl);
+			p.down.decompose(pb, qb, scl);
+			pb.lerp(pa, k);
+			pb.y += Math.sin(Math.PI * k) * 0.12;
+			qb.slerp(qa, k);
+			p.obj.matrix.compose(pb, qb, one3);
+			p.obj.matrixWorldNeedsUpdate = true;
+		}
+	};
 
 	const move: Mover = mover(sk, body);
 	let yaw = 0;
@@ -357,8 +240,14 @@ export async function loadSculpt(): Promise<Sculpt> {
 		get face() {
 			return face?.id ?? 'calm';
 		},
+		get carrying() {
+			return carrying;
+		},
 		play: (id) => move.play(id),
 		feel: (id) => face?.set(id),
+		carry(on) {
+			carrying = on;
+		},
 		tick(t, dt, camera) {
 			// where the camera is, as the figure sees it (its own space)
 			group.updateWorldMatrix(true, false);
@@ -374,10 +263,15 @@ export async function loadSculpt(): Promise<Sculpt> {
 			nod += (wantNod * lookW - nod) * k;
 			move.add('neck_01', nod * 0.4, yaw * 0.4, 0);
 			move.add('Head', nod * 0.6, yaw * 0.6, 0);
+			// with the flower set down, the right forearm hangs instead of holding it across the chest
+			held = carrying ? Math.min(1, held + dt / HANDLING) : Math.max(0, held - dt / HANDLING);
+			const free = 1 - held * held * (3 - 2 * held);
+			if (free > 0 && move.byHand) move.add('lowerarm_r', ARM_DOWN.x * free, ARM_DOWN.y * free, ARM_DOWN.z * free);
 			const root = move.tick(t, dt);
 			lookW = root.look;
 			body.position.set(0, root.y, root.z);
 			body.rotation.y = root.yaw;
+			place();
 			// the eyes take what the head could not
 			if (face) {
 				const left = (want - yaw) * root.look;
@@ -386,9 +280,11 @@ export async function loadSculpt(): Promise<Sculpt> {
 			}
 		},
 		dispose() {
-			bunch.dispose();
 			face?.dispose();
-			body.traverse((o) => {
+			// the basket's flowers share the flower kit's textures: they go the flower kit's way
+			basket.removeFromParent();
+			disposeFlowers(basket);
+			group.traverse((o) => {
 				const mesh = o as THREE.Mesh;
 				if (!mesh.isMesh) return;
 				mesh.geometry.dispose();

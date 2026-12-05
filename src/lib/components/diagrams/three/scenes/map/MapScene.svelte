@@ -79,7 +79,8 @@
 		beginning = false,
 		onwiki,
 		onzoomto: _onzoomto,
-		road
+		road,
+		minis
 	}: {
 		year: number;
 		ko?: boolean;
@@ -133,6 +134,8 @@
 		onzoomto?: (u: number, v: number, k: number) => void;
 		/** A walked cord on the relief. `here` is the stop the frame is standing on. */
 		road?: { here: number; points: RoadPoint[] };
+		/** The Places home: the miniature cities stand even under `select`, `boost` times their usual size, and a click on one opens its 3D site. */
+		minis?: { boost: number; onsite: (id: string) => boolean };
 	} = $props();
 
 	const kit = getKit();
@@ -929,7 +932,7 @@
 	 * only when that ground changes (the close relief taking over or letting go, a new field), not on every
 	 * step of the zoom.
 	 */
-	const minisOn = $derived(view3d && !beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
+	const minisOn = $derived(view3d && !beginning && (!select || !!minis) && !!field && (scope === 'samhan' || scope === 'sphere'));
 	const closeOn = $derived(closeAlpha > 0.5);
 	const minisGround = $derived.by(() => {
 		void closeOn;
@@ -1120,7 +1123,7 @@
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
-<MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} />
+<MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 
 {#if anyGods}
 	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} bind:nameBoxes={godNames} />

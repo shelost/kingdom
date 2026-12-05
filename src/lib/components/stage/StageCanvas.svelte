@@ -35,7 +35,8 @@
 		onselect,
 		onbusy,
 		onbuilt,
-		onapi
+		onapi,
+		ongo
 	}: {
 		site: StageSiteId;
 		year: number;
@@ -69,6 +70,8 @@
 		onbusy?: (busy: boolean) => void;
 		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
+		/** A door or a label that opens another site was clicked. */
+		ongo?: (site: string) => void;
 	} = $props();
 
 	let renderer: WebGLRenderer | undefined;
@@ -112,6 +115,7 @@
 			{onbusy}
 			{onbuilt}
 			{onapi}
+			{ongo}
 		/>
 	</Canvas>
 </div>

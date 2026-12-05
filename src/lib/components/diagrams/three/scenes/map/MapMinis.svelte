@@ -25,7 +25,9 @@
 		fish,
 		ground,
 		ko = false,
-		onwiki = undefined
+		onwiki = undefined,
+		boost = 1,
+		onsite = undefined
 	}: {
 		/** The 3D peninsula is up and nothing else wants the ground (the stage picker, the beginning). */
 		active: boolean;
@@ -36,6 +38,10 @@
 		ground: (wx: number, wz: number) => number;
 		ko?: boolean;
 		onwiki?: (id: string) => void;
+		/** The Places home: every site this many times its usual size, a little world map of model towns, found from afar. */
+		boost?: number;
+		/** A click on a site: true if it opened something (its 3D site), else the wiki has it. */
+		onsite?: (id: string) => boolean;
 	} = $props();
 
 	const kit = getKit();
@@ -46,7 +52,7 @@
 	let asked = false;
 	/** Close enough that a site might soon be found: only now does the builder's code load. */
 	$effect(() => {
-		if (!active || asked || kit.zoom.k < 2.5) return;
+		if (!active || asked || (boost === 1 && kit.zoom.k < 2.5)) return;
 		asked = true;
 		void import('$lib/stage/build/minis').then((m) => (mod = m));
 	});
@@ -74,8 +80,8 @@
 			const d = 0.02;
 			const e = toMapWorld(...cosmosProject(site.at[0] + d, site.at[1]));
 			const m2w = Math.hypot(e[0] - c[0], e[1] - c[1]) / (d * 111320 * Math.cos((site.at[1] * Math.PI) / 180));
-			const spread = site.spread ?? m.MINI_SPREAD;
-			const model = m2w * (site.model ?? m.MINI_MODEL);
+			const spread = (site.spread ?? m.MINI_SPREAD) * boost;
+			const model = m2w * (site.model ?? m.MINI_MODEL) * boost;
 			const spots = site.pieces.map((p) => {
 				const w = toMapWorld(...cosmosProject(...p.at));
 				return [c[0] + (w[0] - c[0]) * spread, c[1] + (w[1] - c[1]) * spread] as [number, number];
@@ -399,7 +405,7 @@
 			last = performance.now();
 			const h = pick(e);
 			if (h?.piece !== hover?.piece) hover = h;
-			el.style.cursor = h && (h.piece.wiki ?? h.site.wiki) && onwiki ? 'pointer' : '';
+			el.style.cursor = h && (onsite || ((h.piece.wiki ?? h.site.wiki) && onwiki)) ? 'pointer' : '';
 		};
 		const leave = () => {
 			hover = null;
@@ -411,6 +417,7 @@
 			if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return void (down = null);
 			down = null;
 			const h = pick(e);
+			if (h && onsite?.(h.site.id)) return;
 			const wiki = h ? (h.piece.wiki ?? h.site.wiki) : undefined;
 			if (wiki && onwiki) onwiki(wiki);
 		};

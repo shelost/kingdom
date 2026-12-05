@@ -49,7 +49,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	// character/sculpt.ts. It loads after the studio stands.
 	let gone = false;
 	let him: Sculpt | null = null;
-	const ask: { move: MoveId; face: FaceId } = { move: 'idle', face: 'calm' };
+	const ask: { move: MoveId; face: FaceId; holding: boolean } = { move: 'idle', face: 'calm', holding: true };
 	loadSculpt()
 		.then((s2) => {
 			if (gone) {
@@ -60,6 +60,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 			him.group.position.y = PLINTH;
 			him.play(ask.move);
 			him.feel(ask.face);
+			him.carry(ask.holding);
 			group.add(him.group);
 			if (import.meta.env.DEV) (globalThis as { __sculpt?: unknown }).__sculpt = him;
 		})
@@ -154,6 +155,15 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		feel(id) {
 			ask.face = id as FaceId;
 			him?.feel(ask.face);
+		},
+		carry: {
+			get holding() {
+				return ask.holding;
+			},
+			set(on) {
+				ask.holding = on;
+				him?.carry(on);
+			}
 		}
 	};
 	site.dispose = () => {

@@ -1,14 +1,19 @@
 import * as THREE from 'three';
+import { loadClips, type ClipName, type Clips, type TargetRest } from './sculptClips';
 
 /**
- * Poses and loops for the sculpt of Hallakgungi, made by hand as curves of time on its 22 bones.
+ * Poses and loops for the sculpt of Hallakgungi: some made by hand as curves of time on its 22
+ * bones, the rest borrowed from Quaternius's Universal Animation Library (CC0) and fitted to his
+ * skeleton (sculptClips.ts). A borrowed move falls back on the nearest hand-made one until the
+ * library has loaded.
  *
  * Every turn is given in figure space (x his left, y up, z forward), at the bone, in the frame its
  * parent has carried it to: so `thigh_l: [-0.5, 0, 0]` swings the left thigh forward whatever the
  * hips are doing. Signs, for a bone that hangs down: −x swings it forward, +x back; +z moves a
  * left limb out to his left (−z for a right one). For the spine and the head, +x bends forward.
  *
- * His right hand holds the flower from the field in every pose; the left one is the free hand.
+ * In the hand-made poses his right hand holds the flower from the field and the left is the free hand;
+ * the borrowed clips use both hands, and the flower goes where the right hand goes.
  */
 
 export type Turn = [number, number, number];
@@ -20,15 +25,18 @@ export type Pose = {
 	look: number;
 };
 
-export type MoveId = 'idle' | 'wave' | 'bow' | 'walk' | 'run' | 'jump' | 'kneel' | 'plant';
+export type MoveId = 'idle' | 'talk' | 'wave' | 'bow' | 'walk' | 'stroll' | 'run' | 'jump' | 'dance' | 'kneel' | 'plant';
 
 export const MOVE_LIST: { id: MoveId; en: string; ko: string }[] = [
 	{ id: 'idle', en: 'Stand', ko: '서기' },
+	{ id: 'talk', en: 'Talk', ko: '말하기' },
 	{ id: 'wave', en: 'Wave', ko: '손 흔들기' },
 	{ id: 'bow', en: 'Bow', ko: '인사' },
 	{ id: 'walk', en: 'Walk', ko: '걷기' },
+	{ id: 'stroll', en: 'Stately walk', ko: '점잖게 걷기' },
 	{ id: 'run', en: 'Run', ko: '달리기' },
 	{ id: 'jump', en: 'Jump', ko: '뛰기' },
+	{ id: 'dance', en: 'Dance', ko: '춤' },
 	{ id: 'kneel', en: 'Kneel', ko: '무릎 꿇기' },
 	{ id: 'plant', en: 'Plant', ko: '꽃 심기' }
 ];
@@ -196,21 +204,39 @@ function plant(t: number): Pose {
 	return p;
 }
 
-const CLIPS: Record<MoveId, (t: number) => Pose> = {
-	idle: stand,
-	wave,
-	bow,
-	walk: (t) => stride(t / 1.15, 0),
-	run: (t) => stride(t / 0.68, 1),
-	jump,
-	kneel,
-	plant
+const walkCycle = (t: number) => stride(t / 1.15, 0);
+const runCycle = (t: number) => stride(t / 0.68, 1);
+
+/**
+ * Each move: made by hand, or a library clip, with how much the head may still look about, the
+ * hand-made stand-in, and how far some bones may follow the clip (0 rest … 1 all the way). The
+ * sculpt is one shell, his robe fused to his legs, so a leg flung far back tears the robe: the run
+ * keeps its legs nearer the body than the library's jog.
+ */
+type Spec = { hand: (t: number) => Pose } | { clip: ClipName; look: number; until: (t: number) => Pose; soften?: Record<string, number> };
+/** The library's jog leans hard into its stride; he runs more upright, his legs nearer the robe. */
+const RUN_SOFT = { thigh_l: 0.6, thigh_r: 0.6, calf_l: 0.7, calf_r: 0.7, pelvis: 0.5, spine_01: 0.45, spine_02: 0.45, spine_03: 0.45, neck_01: 0.3, Head: 0.3 };
+const MOVES: Record<MoveId, Spec> = {
+	idle: { clip: 'Idle_Loop', look: 1, until: stand },
+	talk: { clip: 'Idle_Talking_Loop', look: 1, until: stand },
+	wave: { hand: wave },
+	bow: { hand: bow },
+	walk: { clip: 'Walk_Loop', look: 0.6, until: walkCycle },
+	stroll: { clip: 'Walk_Formal_Loop', look: 0.8, until: walkCycle },
+	run: { clip: 'Jog_Fwd_Loop', look: 0.1, until: runCycle, soften: RUN_SOFT },
+	jump: { hand: jump },
+	dance: { clip: 'Dance_Loop', look: 0.3, until: stand },
+	kneel: { hand: kneel },
+	plant: { hand: plant }
 };
 
 type Bone = { bone: THREE.Bone; rest: THREE.Quaternion; world: THREE.Quaternion; inv: THREE.Quaternion };
+type Frame = { q: Map<string, THREE.Quaternion>; root: Pose['root']; look: number };
 
 export type Mover = {
 	readonly id: MoveId;
+	/** The move now playing is a hand-made one (the right hand holds the flower across his chest), not a library clip. */
+	readonly byHand: boolean;
 	play(id: MoveId): void;
 	/** Pose the bones for the clock; returns the root's offset and how much the head may look about. */
 	tick(t: number, dt: number): Pose['root'] & { look: number };
@@ -226,42 +252,79 @@ export function mover(skeleton: THREE.Skeleton, root: THREE.Object3D): Mover {
 	root.updateWorldMatrix(true, true);
 	const rootQ = root.getWorldQuaternion(new THREE.Quaternion()).invert();
 	const bones = new Map<string, Bone>();
+	const rest: TargetRest = new Map();
 	for (const bone of skeleton.bones) {
 		const world = rootQ.clone().multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
 		bones.set(bone.name, { bone, rest: bone.quaternion.clone(), world, inv: world.clone().invert() });
+		rest.set(bone.name, {
+			world,
+			local: bone.quaternion.clone(),
+			pos: root.worldToLocal(bone.getWorldPosition(new THREE.Vector3())),
+			parent: (bone.parent as THREE.Bone | null)?.isBone ? bone.parent!.name : null
+		});
 	}
+	// the library's clips come when they come; until then each borrowed move stands in by hand
+	let clips: Clips | null = null;
+	loadClips(rest)
+		.then((c) => (clips = c))
+		.catch((e) => console.warn('stage: the animation library did not load', e));
+
 	let id: MoveId = 'idle';
 	let since = 0;
 	let clock = 0;
-	// the pose being left, frozen when a new clip starts, and faded out
-	let from: Pose = stand(0);
 	let fade = 1;
-	let last: Pose = stand(0);
 	const e = new THREE.Euler();
-	const q = new THREE.Quaternion();
 	const d = new THREE.Quaternion();
+	const tmp = new THREE.Quaternion();
 	const extra = new Map<string, Turn>();
+	const frame = (): Frame => ({ q: new Map([...bones].map(([n, b]) => [n, b.rest.clone()])), root: { y: 0, z: 0, yaw: 0 }, look: 1 });
+	/** The frame being left, frozen when a new move starts, and faded out; the live one; the last shown. */
+	const from = frame();
+	const live = frame();
+	const shown = frame();
 
-	const blend = (a: Pose, b: Pose, k: number): Pose => {
-		const out = pose();
-		const names = new Set([...Object.keys(a.bones), ...Object.keys(b.bones)]);
-		for (const n of names) {
-			const x = a.bones[n] ?? [0, 0, 0];
-			const y = b.bones[n] ?? [0, 0, 0];
-			out.bones[n] = [x[0] + (y[0] - x[0]) * k, x[1] + (y[1] - x[1]) * k, x[2] + (y[2] - x[2]) * k];
+	/** A hand-made pose as local turns: rest · (W⁻¹ · D · W), the turn D given in figure space. */
+	const fromPose = (p: Pose, out: Frame) => {
+		for (const [n, b] of bones) {
+			const r = p.bones[n];
+			const o = out.q.get(n)!;
+			if (!r) {
+				o.copy(b.rest);
+				continue;
+			}
+			d.setFromEuler(e.set(r[0], r[1], r[2], 'YXZ'));
+			o.copy(b.rest).multiply(tmp.copy(b.inv).multiply(d).multiply(b.world));
 		}
-		out.root = { y: a.root.y + (b.root.y - a.root.y) * k, z: a.root.z + (b.root.z - a.root.z) * k, yaw: a.root.yaw + (b.root.yaw - a.root.yaw) * k };
-		out.look = a.look + (b.look - a.look) * k;
-		return out;
+		out.root = { ...p.root };
+		out.look = p.look;
+	};
+
+	const sampleMove = (m: MoveId, t: number, out: Frame) => {
+		const spec = MOVES[m];
+		if ('hand' in spec) return fromPose(spec.hand(t), out);
+		if (!clips?.has(spec.clip)) return fromPose(spec.until(t), out);
+		const lift = clips.sample(spec.clip, t, out.q);
+		for (const [n, w] of Object.entries(spec.soften ?? {})) {
+			const b = bones.get(n);
+			if (b) out.q.get(n)!.slerp(b.rest, 1 - w);
+		}
+		out.root = { y: lift.y, z: lift.z, yaw: 0 };
+		out.look = spec.look;
 	};
 
 	return {
 		get id() {
 			return id;
 		},
+		get byHand() {
+			const spec = MOVES[id];
+			return 'hand' in spec || !clips?.has(spec.clip);
+		},
 		play(next) {
 			if (next === id) return;
-			from = last;
+			for (const [n, q] of shown.q) from.q.get(n)!.copy(q);
+			from.root = { ...shown.root };
+			from.look = shown.look;
 			fade = 0;
 			id = next;
 			since = clock;
@@ -271,27 +334,29 @@ export function mover(skeleton: THREE.Skeleton, root: THREE.Object3D): Mover {
 			extra.set(name, a ? [a[0] + x, a[1] + y, a[2] + z] : [x, y, z]);
 		},
 		tick(t, dt) {
+			void dt;
 			clock = t;
 			// the cross-fade runs on the clock, not on frames, so a slow frame rate does not stretch it
 			fade = Math.min(1, (t - since) / 0.45);
-			const live = CLIPS[id](t - since);
-			const p = fade < 1 ? blend(from, live, ease(fade)) : live;
-			last = p;
+			sampleMove(id, t - since, live);
+			const k = ease(fade);
 			for (const [n, b] of bones) {
-				const r = p.bones[n];
+				const o = shown.q.get(n)!;
+				o.copy(from.q.get(n)!).slerp(live.q.get(n)!, k);
 				const x = extra.get(n);
-				if (!r && !x) {
-					b.bone.quaternion.copy(b.rest);
-					continue;
-				}
-				e.set((r?.[0] ?? 0) + (x?.[0] ?? 0), (r?.[1] ?? 0) + (x?.[1] ?? 0), (r?.[2] ?? 0) + (x?.[2] ?? 0), 'YXZ');
-				d.setFromEuler(e);
-				// rest · (W⁻¹ · D · W): the turn D, given in figure space, applied at the bone
-				q.copy(b.inv).multiply(d).multiply(b.world);
-				b.bone.quaternion.copy(b.rest).multiply(q);
+				if (x) {
+					d.setFromEuler(e.set(x[0], x[1], x[2], 'YXZ'));
+					b.bone.quaternion.copy(o).multiply(tmp.copy(b.inv).multiply(d).multiply(b.world));
+				} else b.bone.quaternion.copy(o);
 			}
+			shown.root = {
+				y: from.root.y + (live.root.y - from.root.y) * k,
+				z: from.root.z + (live.root.z - from.root.z) * k,
+				yaw: from.root.yaw + (live.root.yaw - from.root.yaw) * k
+			};
+			shown.look = from.look + (live.look - from.look) * k;
 			extra.clear();
-			return { ...p.root, look: p.look };
+			return { ...shown.root, look: shown.look };
 		}
 	};
 }

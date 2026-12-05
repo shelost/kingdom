@@ -1,3 +1,4 @@
+import { buildMuseum } from './museum';
 import type { StageSiteId } from '../sites';
 import type { BuildOptions, SiteBuild } from './types';
 import { buildMoon } from './moon';
@@ -48,7 +49,8 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	paektu: buildPaektu,
 	crowns: buildCrowns,
 	attire: buildAttire,
-	hallakgungi: buildHallakgungi
+	hallakgungi: buildHallakgungi,
+	museum: buildMuseum
 };
 
 /** Whatever a site must fetch before it can be built. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands. */

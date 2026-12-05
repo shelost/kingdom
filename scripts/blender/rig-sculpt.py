@@ -107,6 +107,7 @@ body.select_set(True)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 me = body.data
 img = bpy.data.images.load(tex)
+PX = np.array(img.pixels[:]).reshape(img.size[1], img.size[0], 4)
 
 # --- what is not his -------------------------------------------------------------------------
 vc, P, _, _ = colours(me, img)
@@ -149,56 +150,55 @@ bmesh.ops.delete(bm, geom=scraps, context="VERTS")
 print("SCRAPS", len(scraps))
 
 # close the holes the cut left (the sleeve where the bunch was; the knot where the pin went in)
-def fig(v):
-    return v.co.x, v.co.z, -v.co.y
-bm.edges.ensure_lookup_table()
-open_edges = [e for e in bm.edges if e.is_boundary]
-# group boundary edges into loops
-loops, used = [], set()
-for e in open_edges:
-    if e.index in used: continue
-    st = [e]; used.add(e.index); grp = [e]
-    while st:
-        q = st.pop()
-        for v in q.verts:
-            for f in v.link_edges:
-                if f.is_boundary and f.index not in used:
-                    used.add(f.index); st.append(f); grp.append(f)
-    loops.append(grp)
-patch_faces = []
-for grp in loops:
-    pts = [fig(v) for e in grp for v in e.verts]
-    cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts); cz = sum(p[2] for p in pts) / len(pts)
-    near_bunch = cx < -0.08 and 0.98 < cy < 1.45 and cz > -0.05
-    near_knot = cy > 1.8
-    if not (near_bunch or near_knot): continue
-    res = bmesh.ops.holes_fill(bm, edges=grp, sides=0)
-    tri = bmesh.ops.triangulate(bm, faces=res["faces"], quad_method="BEAUTY", ngon_method="BEAUTY")
-    faces = tri["faces"]
-    # give the cap some inside points and relax them, so it bellies like cloth instead of lying flat
-    for _ in range(2):
-        es = list({e for f in faces for e in f.edges})
-        sub = bmesh.ops.subdivide_edges(bm, edges=es, cuts=1, use_grid_fill=True)
-        faces = list({f for f in sub["geom"] if isinstance(f, bmesh.types.BMFace)} | set(faces))
-        faces = [f for f in faces if f.is_valid]
-    inner = list({v for f in faces for v in f.verts if not any(e.is_boundary for e in v.link_edges) and all(lf in faces for lf in v.link_faces)})
-    rim = {v for f in faces for v in f.verts} - set(inner)
-    for _ in range(30):
-        bmesh.ops.smooth_vert(bm, verts=inner, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    # every corner of the cap takes one texel of the cloth at its rim
-    uvl = bm.loops.layers.uv.active
-    fs = set(faces)
-    src_uv = None
-    for v in rim:
-        for lp in v.link_loops:
-            if lp.face not in fs:
-                src_uv = lp[uvl].uv.copy(); break
-        if src_uv: break
-    for f in faces:
-        for lp in f.loops:
-            lp[uvl].uv = src_uv
-    patch_faces += faces
-    print("HOLE", "bunch" if near_bunch else "knot", len(grp), "edges ->", len(faces), "faces")
+def close_holes(bm, which, scale=1.0):
+    """Cap each open loop that `which(x, y, z)` (its centre, in figure space at the sculpt's size) names.
+
+    The cap is filled, given inside points and relaxed so it bellies like cloth instead of lying flat,
+    and takes one texel of what is at its rim."""
+    bm.edges.ensure_lookup_table()
+    loops, used = [], set()
+    for e in [e for e in bm.edges if e.is_boundary]:
+        if e.index in used: continue
+        st = [e]; used.add(e.index); grp = [e]
+        while st:
+            q = st.pop()
+            for v in q.verts:
+                for f in v.link_edges:
+                    if f.is_boundary and f.index not in used:
+                        used.add(f.index); st.append(f); grp.append(f)
+        loops.append(grp)
+    uvl = bm.loops.layers.uv[0]
+    for grp in loops:
+        pts = [(v.co.x / scale, v.co.z / scale, -v.co.y / scale) for e in grp for v in e.verts]
+        c = [sum(p[k] for p in pts) / len(pts) for k in range(3)]
+        label = which(*c)
+        if not label: continue
+        res = bmesh.ops.holes_fill(bm, edges=grp, sides=0)
+        faces = bmesh.ops.triangulate(bm, faces=res["faces"], quad_method="BEAUTY", ngon_method="BEAUTY")["faces"]
+        if not faces: continue
+        for _ in range(2):
+            es = list({e for f in faces for e in f.edges})
+            sub = bmesh.ops.subdivide_edges(bm, edges=es, cuts=1, use_grid_fill=True)
+            faces = [f for f in {f for f in sub["geom"] if isinstance(f, bmesh.types.BMFace)} | set(faces) if f.is_valid]
+        fs = set(faces)
+        inner = list({v for f in faces for v in f.verts if not any(e.is_boundary for e in v.link_edges) and all(lf in fs for lf in v.link_faces)})
+        rim = {v for f in faces for v in f.verts} - set(inner)
+        for _ in range(30):
+            bmesh.ops.smooth_vert(bm, verts=inner, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        # the rim's most typical colour: of the texels just outside it, the one nearest their median
+        cand = [lp[uvl].uv.copy() for v in rim for lp in v.link_loops if lp.face not in fs]
+        src_uv = None
+        if cand:
+            cu = np.array([(c.x % 1, c.y % 1) for c in cand])
+            cc = PX[np.clip((cu[:, 1] * PX.shape[0]).astype(int), 0, PX.shape[0] - 1), np.clip((cu[:, 0] * PX.shape[1]).astype(int), 0, PX.shape[1] - 1), :3]
+            src_uv = cand[int(np.argmin(np.linalg.norm(cc - np.median(cc, 0), axis=1)))]
+        for f in faces:
+            for lp in f.loops:
+                if src_uv is not None: lp[uvl].uv = src_uv
+        print("HOLE", label, len(grp), "edges ->", len(faces), "faces")
+
+
+close_holes(bm, lambda cx, cy, cz: "bunch" if (cx < -0.08 and 0.98 < cy < 1.45 and cz > -0.05) else "knot" if cy > 1.8 else None)
 bm.to_mesh(me); bm.free()
 me.update()
 
@@ -476,6 +476,123 @@ for v in me.vertices:
         moved["skirt"] += 1
 print("REWEIGHT", moved)
 
+# --- the props: the basket on his back and the flower in his hand, cut free ----------------------
+# They are cut out of the shell as meshes of their own, with no skin, so the stage can hang them on a
+# bone (carried) or set them down; where they touched him the shell is closed with the cloth or skin
+# around the hole.
+nbr = [[] for _ in me.vertices]
+for e in me.edges:
+    a, c = e.vertices
+    nbr[a].append(c); nbr[c].append(a)
+
+
+def grow(sel, zone, rings):
+    """`sel` widened by up to `rings` steps along edges, into `zone` only."""
+    sel = sel.copy()
+    front = list(np.nonzero(sel)[0])
+    for _ in range(rings):
+        nxt = []
+        for i in front:
+            for j in nbr[i]:
+                if zone[j] and not sel[j]:
+                    sel[j] = True; nxt.append(j)
+        if not nxt: break
+        front = nxt
+    return sel
+
+
+skin = (r > g * 1.12) & (r > b * 1.25) & (lum > 0.3) & ~(lum > 0.62)
+basket_seed = brown & (((x < -0.15) & (y > 0.9) & (y < 1.45) & (z < 0.1)) | ((x < -0.05) & (y > 1.3) & (y < 1.62) & (z < 0.06)))
+# straw: warm and unsaturated to tan, never the sage of the po; flood out from the seed over straw only
+straw = (r > g * 1.01) & (g > b * 1.04) & (r - b > 0.04) & (lum > 0.05) & ((r - b) > 0.28 * r)  # (cream linen is warm too, but pale)
+neck = (np.abs(x) < 0.055) & (y > 1.42) & (z > -0.06)
+# (the handle's near side runs down over his chest, in front of the po, to the basket's rim)
+handle_front = (x < -0.04) & (y > 0.9) & (z < 0.27) & ~skin
+basket_zone = (((x < 0.16) & (y > 0.86) & (y < 1.68) & (z < 0.16)) | handle_front) & straw & ~neck
+# (the near side of the handle meets the rim behind his arm, so it is seeded on its own: strongly brown)
+basket_seed = basket_seed | (handle_front & (z > 0.1) & (r - b > 0.12) & (r > g * 1.15))
+basket = grow(basket_seed, basket_zone, 200)
+# and the weave's dark gaps and specks inside it
+for _ in range(3):
+    nw = basket.copy()
+    for i in np.nonzero(~basket & (x < 0.16) & (y > 0.86) & (y < 1.68) & (z < 0.16))[0]:
+        if nbr[i] and np.mean(basket[nbr[i]]) >= 0.6: nw[i] = True
+    basket = nw
+flower_seed = flower_box & ((lum > 0.55) | ((g > r) & (g > b * 1.15) & (lum > 0.35)))
+flower = grow(flower_seed, flower_box & ~skin, 1) & ~basket
+print("PROPS basket", int(basket.sum()), "flower", int(flower.sum()))
+if os.environ.get("PROBE"):
+    hf = handle_front & ~basket & (z > 0.1) & (x > -0.12)
+    print("HF", int(hf.sum()), "z", np.percentile(z[hf], [5, 50, 95]) if hf.any() else None)
+    for q in np.nonzero(hf)[0][::max(1, int(hf.sum()) // 12)]:
+        print("  ", np.round(P[q], 3), np.round(vc[q], 2))
+
+if os.environ.get("PROBE"):
+    dbg = me.color_attributes.new("probe", "BYTE_COLOR", "POINT")
+    for v in me.vertices:
+        i = v.index
+        c = vc[i]
+        dbg.data[i].color = (1, 0.1, 0.1, 1) if basket[i] else (0.1, 0.3, 1, 1) if flower[i] else (c[0], c[1], c[2], 1)
+    me.color_attributes.active_color = dbg
+    scn.render.engine = "BLENDER_WORKBENCH"
+    scn.display.shading.light = "FLAT"
+    scn.display.shading.color_type = "VERTEX"
+    scn.view_settings.view_transform = "Standard"
+    scn.render.film_transparent = False
+    scn.render.resolution_x = 1200; scn.render.resolution_y = 1200
+    c2 = bpy.data.objects.new("probecam", bpy.data.cameras.new("probecam"))
+    scn.collection.objects.link(c2); scn.camera = c2
+    c2.data.type = "ORTHO"; c2.data.ortho_scale = 0.9
+    for nm, ang in (("front", 0), ("back", 180), ("right", -90), ("q", -40)):
+        a = math.radians(ang)
+        c2.location = (4 * math.sin(a), -4 * math.cos(a), 1.15)
+        c2.rotation_euler = (math.radians(90), 0, a)
+        scn.render.filepath = os.environ["PROBE"] + f"-{nm}.png"
+        bpy.ops.render.render(write_still=True)
+    sys.exit(0)
+
+pa = me.attributes.new("prop", "INT", "POINT")
+pa.data.foreach_set("value", np.where(basket, 1, np.where(flower, 2, 0)).astype(np.int32))
+parts = []
+for code, name in ((1, "basket"), (2, "flower")):
+    bpy.ops.object.select_all(action="DESELECT")
+    body.select_set(True)
+    bpy.context.view_layer.objects.active = body
+    pv = np.zeros(len(body.data.vertices), np.int32)
+    body.data.attributes["prop"].data.foreach_get("value", pv)
+    bpy.ops.object.mode_set(mode="EDIT")
+    ebm = bmesh.from_edit_mesh(body.data)
+    ebm.select_mode = {"VERT"}
+    ebm.verts.ensure_lookup_table()
+    for v in ebm.verts:
+        v.select_set(bool(pv[v.index] == code))
+    ebm.select_flush(True)
+    bmesh.update_edit_mesh(body.data)
+    bpy.ops.mesh.separate(type="SELECTED")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    part = [o for o in bpy.context.selected_objects if o is not body][0]
+    part.name = part.data.name = name
+    part.modifiers.clear()
+    part.vertex_groups.clear()
+    mw = part.matrix_world.copy()
+    part.parent = None
+    part.matrix_world = mw
+    part.data.attributes.remove(part.data.attributes["prop"])
+    # where it lay against him it is open: close it, so it reads whole when set down
+    pbm = bmesh.new(); pbm.from_mesh(part.data)
+    close_holes(pbm, lambda cx, cy, cz, n=name: n, scale=K)
+    pbm.to_mesh(part.data); pbm.free()
+    parts.append(part)
+    print("PART", name, len(part.data.vertices))
+body.data.attributes.remove(body.data.attributes["prop"])
+# and he is closed where they lay against him: the back of the po under the basket, the fist round the stem
+bbm = bmesh.new(); bbm.from_mesh(body.data)
+close_holes(bbm, lambda cx, cy, cz: "under basket" if (cx < 0.16 and 0.86 < cy < 1.68 and cz < 0.27 and not (cz > 0.14 and cx > -0.05))
+            else "fist" if (-0.08 < cx < 0.24 and 1.2 < cy < 1.6 and cz > 0.12) else None, scale=K)
+bbm.to_mesh(body.data); bbm.free()
+body.data.update()
+me = body.data
+
 if pose_png:
     pb = rig.pose.bones
     def turn(n, x=0, y=0, z=0):
@@ -510,6 +627,8 @@ bpy.data.objects.remove(cam)
 bpy.ops.object.select_all(action="DESELECT")
 body.select_set(True)
 rig.select_set(True)
+for part in parts:
+    part.select_set(True)
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_skins=True, export_yup=True,
                           export_animations=False, export_morph=False, export_image_format="JPEG", export_jpeg_quality=88,
                           export_texcoords=True, export_normals=True, export_apply=False,

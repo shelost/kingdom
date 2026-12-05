@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import BattleMap from '$lib/components/BattleMap.svelte';
 	import StageAtlas from '$lib/components/stage/StageAtlas.svelte';
+	import PlacesHome from '$lib/components/stage/PlacesHome.svelte';
 	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, siteThumb, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { storyImg } from '$lib/img';
@@ -116,7 +117,12 @@
 	const HALL_COUNT = HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {});
 	const SHELF_OF_HALLS = SITE_SHELVES.find((s) => s.id === 'halls')!;
 	const SHELF_OF_PLACES = SITE_SHELVES.find((s) => s.id === 'places')!;
-	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group));
+	const HALL_ORDER = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+	/** The halls in the museum's own order: the museum court first, then its numbered halls. */
+	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group)).sort(
+		(a, b) => (a.id === 'museum' ? -1 : b.id === 'museum' ? 1 : (HALL_ORDER.indexOf(a.hall?.no ?? 'VI') + 1 || 9) - (HALL_ORDER.indexOf(b.hall?.no ?? 'VI') + 1 || 9))
+	);
+	const MUSEUM = STAGE_SITES.find((s) => s.id === 'museum');
 
 	function viewIcon(id: string) {
 		// a figure's first camera is the figure, not a landscape
@@ -152,6 +158,8 @@
 	let figure = $state<FigureControls | null>(null);
 	let move = $state('idle');
 	let mood = $state('calm');
+	/** Whether the figure has his things in hand (the basket, the flower) or has set them down. */
+	let holding = $state(true);
 	let missing = $state(false);
 	/** The one dropdown open in the top bar, if any. */
 	let openMenu = $state<'look' | 'sim' | null>(null);
@@ -166,6 +174,8 @@
 	let panelOpen = $state(false);
 	/** Which shelf the panel shows: grounds to stand on, or halls of things. Follows the open site. */
 	let shelf = $state<Shelf>('places');
+	/** The Places home is up: the map of model towns over the whole stage. */
+	let placesHome = $state(false);
 
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
@@ -500,7 +510,23 @@
 		selected = null;
 	}
 
+	/** A shelf tab: the Halls shelf opens on the museum court when no hall is open yet. */
+	function pickShelf(id: (typeof SITE_SHELVES)[number]['id']) {
+		shelf = id;
+		if (id === 'halls' && shelfOf(current) !== 'halls' && MUSEUM) pick(MUSEUM);
+		// the Places tab, from a hall, comes home to the map
+		if (id === 'places' && shelfOf(current) !== 'places') placesHome = true;
+		if (id === 'halls') placesHome = false;
+	}
+
+	/** A door in the scene (a museum hall, a city on the map) opens its site. */
+	function go(id: string) {
+		const s = STAGE_SITES.find((x) => x.id === id);
+		if (s) pick(s);
+	}
+
 	function pick(s: StageSite) {
+		placesHome = false;
 		if (s.id === site) return;
 		show(s);
 		writeUrl(null);
@@ -613,7 +639,7 @@
 			<div class="board-wrap">
 				<BattleMap block={{ kind: 'battle', battle: playing.id, full: true }} fit />
 			</div>
-		{:else if Stage}
+		{:else if Stage && !placesHome}
 			<Stage
 				{site}
 				{year}
@@ -641,6 +667,7 @@
 						figure = info?.figure ?? null;
 						move = figure?.moves[0]?.id ?? 'idle';
 						mood = figure?.faces[0]?.id ?? 'calm';
+						holding = figure?.carry?.holding ?? true;
 					}
 					items = info?.gallery?.items ?? [];
 					hasHeights = !!info?.gallery?.heights;
@@ -676,10 +703,15 @@
 					if (playing) preferGroundCamera();
 				}}
 				onapi={(a) => (api = a)}
+				ongo={go}
 			/>
 		{/if}
 
-		{#if showGrounds && (busy || !Stage)}
+		{#if placesHome}
+			<PlacesHome {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} onpick={pick} onclose={() => (placesHome = false)} />
+		{/if}
+
+		{#if showGrounds && !placesHome && (busy || !Stage)}
 			<p class="busy"><span class="spinner" aria-hidden="true"></span>Raising the walls…</p>
 		{:else if showGrounds && missing}
 			<p class="busy">This site is still being rebuilt.</p>
@@ -907,6 +939,17 @@
 				{#each figure.moves as m (m.id)}
 					<button type="button" class={{ on: move === m.id }} onclick={() => ((move = m.id), figure?.play(m.id))} title={m.ko}>{m.en}</button>
 				{/each}
+				{#if figure.carry}
+					<span class="sep" aria-hidden="true"></span>
+					<button
+						type="button"
+						class={{ on: !holding }}
+						aria-pressed={!holding}
+						onclick={() => ((holding = !holding), figure?.carry?.set(holding))}
+						title={holding ? '내려놓기 · Put the basket and the flower down, and move with both hands free' : '들기 · Take the basket and the flower up again'}
+						>{holding ? 'Set down' : 'Pick up'}</button
+					>
+				{/if}
 			</div>
 			<div class="pill seg moves" role="group" aria-label="Faces">
 				{#each figure.faces as f (f.id)}
@@ -943,7 +986,7 @@
 		<header class="side-head">
 			<div class="shelves" role="tablist" aria-label="Shelf">
 				{#each SITE_SHELVES as sh (sh.id)}
-					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => (shelf = sh.id)}>
+					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => pickShelf(sh.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{sh.icon}</span>
 						{reading.lang === 'ko' ? sh.ko : sh.en}
 					</button>
@@ -956,19 +999,25 @@
 
 		<div class="side-body">
 			{#if shelf === 'places'}
+				<button type="button" class={['home-map', { on: placesHome }]} aria-pressed={placesHome} onclick={() => (placesHome = !placesHome)}>
+					<span class="material-symbols-outlined" aria-hidden="true">travel_explore</span>
+					<span>{reading.lang === 'ko' ? '지도로 들어가기' : 'The map of towns'}</span>
+					<span class="hint">{reading.lang === 'ko' ? '큰 마을 모형' : 'model towns, full screen'}</span>
+				</button>
 				<StageAtlas {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} growable={false} onpick={pick} />
 			{:else}
 				<nav class="halls" aria-label="Halls">
 					{#each HALLS as h (h.id)}
 						{@const thumb = siteThumb(h)}
-						<button type="button" class={{ on: site === h.id }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
+						<button type="button" class={{ on: site === h.id, court: h.id === 'museum' }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
 							<span class="tile">
-								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{/if}
+								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{:else}<span class="material-symbols-outlined glyph" aria-hidden="true">museum</span>{/if}
 							</span>
-							<span class="tile-name">
-								<span class="ko">{h.ko}</span>
-								<span class="en">{h.en}</span>
-								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figure' : ''}</span>
+							<span class="placard">
+								<span class="no">{h.hall ? `제${HALL_ORDER.indexOf(h.hall.no) + 1}전시실 · Hall ${h.hall.no}` : '정문 · The court'}</span>
+								<span class="ko">{h.hall ? `${h.hall.ko}관` : h.ko}</span>
+								<span class="en">{h.hall?.en ?? h.en}</span>
+								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figures that move' : h.id === 'museum' ? 'Four halls round a court' : ''}</span>
 							</span>
 						</button>
 					{/each}
@@ -1206,6 +1255,13 @@
 		scrollbar-width: none;
 		&::-webkit-scrollbar {
 			display: none;
+		}
+		& .sep {
+			flex: 0 0 1px;
+			align-self: stretch;
+			margin: 0.35rem 0.2rem;
+			background: currentColor;
+			opacity: 0.2;
 		}
 		& button {
 			flex: 0 0 auto;
@@ -1733,6 +1789,31 @@
 		animation: fade-in 0.35s var(--spring) both;
 	}
 
+	.home-map {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		width: 100%;
+		margin-bottom: 0.5rem;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--gold) 8%, transparent);
+		color: inherit;
+		font: inherit;
+		font-size: 0.85rem;
+		cursor: pointer;
+		& .hint {
+			margin-left: auto;
+			font-size: 0.68rem;
+			color: var(--glass-dim);
+		}
+		&.on,
+		&:hover {
+			background: color-mix(in srgb, var(--gold) 18%, transparent);
+		}
+	}
+
 	.halls {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -1778,16 +1859,46 @@
 			filter: none;
 			transform: scale(1.04);
 		}
-		& .tile-name {
+		/* the court spans the row: it is the way in to all the others */
+		& button.court {
+			grid-column: 1 / -1;
+			& .tile {
+				aspect-ratio: 16 / 7;
+			}
+		}
+		/* each tile hangs over a wall label, the way a museum names a gallery */
+		& .glyph {
 			display: grid;
-			padding: 0 0.2rem;
+			place-items: center;
+			height: 100%;
+			font-size: 2.6rem;
+			color: color-mix(in srgb, var(--gold) 70%, transparent);
+		}
+		& .tile {
+			outline: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+			outline-offset: -4px;
+		}
+		& .placard {
+			display: grid;
+			padding: 0.4rem 0.5rem 0.35rem;
+			border-top: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+			background: color-mix(in srgb, #efe6d2 7%, transparent);
+		}
+		& .no {
+			font-size: 0.58rem;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: color-mix(in srgb, var(--gold) 80%, var(--glass-dim));
 		}
 		& .ko {
 			font-family: var(--serif);
-			font-size: 1rem;
+			font-size: 1.05rem;
+			font-weight: 600;
 		}
 		& .en {
-			font-size: 0.72rem;
+			font-family: var(--serif);
+			font-style: italic;
+			font-size: 0.74rem;
 			color: var(--glass-dim);
 		}
 		& .count {

@@ -64,7 +64,8 @@
 		onselect,
 		onbusy,
 		onbuilt,
-		onapi
+		onapi,
+		ongo
 	}: {
 		site: StageSiteId;
 		year: number;
@@ -101,6 +102,8 @@
 		onbusy?: (busy: boolean) => void;
 		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
+		/** A label or a building that opens another site (the museum's halls) was clicked. */
+		ongo?: (site: string) => void;
 	} = $props();
 
 	const { scene, renderer, camera, autoRender, renderStage, size, dpr } = useThrelte();
@@ -870,6 +873,10 @@
 	 * same feature closes in further.
 	 */
 	function focusLabel(l: Label) {
+		if (l.go) {
+			ongo?.(l.go);
+			return;
+		}
 		if (!controls || !built) return;
 		const cam = camera.current as THREE.PerspectiveCamera;
 		const close = built.radius <= CLOSE_RADIUS;
@@ -1044,13 +1051,23 @@
 		let downY = 0;
 		let downAt = 0;
 		let hovering = false;
-		const hit = (e: PointerEvent): string | null => {
-			const gallery = built?.gallery;
-			if (!gallery) return null;
+		const aim = (e: PointerEvent) => {
 			const box = el.getBoundingClientRect();
 			pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1);
 			raycaster.setFromCamera(pointer, camera.current);
+		};
+		const hit = (e: PointerEvent): string | null => {
+			const gallery = built?.gallery;
+			if (!gallery) return null;
+			aim(e);
 			return gallery.pick(raycaster);
+		};
+		/** The site a building under the pointer opens (the museum's halls). */
+		const door = (e: PointerEvent): string | null => {
+			const doors = built?.doors;
+			if (!doors) return null;
+			aim(e);
+			return doors(raycaster);
 		};
 		const onDown = (e: PointerEvent) => {
 			downX = e.clientX;
@@ -1058,16 +1075,22 @@
 			downAt = e.button === 0 ? performance.now() : 0;
 		};
 		const onUp = (e: PointerEvent) => {
-			if (!downAt || !built?.gallery) return;
+			if (!downAt || !(built?.gallery || built?.doors)) return;
 			const still = Math.hypot(e.clientX - downX, e.clientY - downY) < 6 && performance.now() - downAt < 600;
 			downAt = 0;
 			if (!still) return;
+			const go = door(e);
+			if (go) {
+				ongo?.(go);
+				return;
+			}
+			if (!built?.gallery) return;
 			const id = hit(e);
 			if (id !== selected) onselect?.(id);
 		};
 		const onMove = (e: PointerEvent) => {
-			if (e.pointerType !== 'mouse' || e.buttons || !built?.gallery) return;
-			const over = hit(e) != null;
+			if (e.pointerType !== 'mouse' || e.buttons || !(built?.gallery || built?.doors)) return;
+			const over = hit(e) != null || door(e) != null;
 			if (over === hovering) return;
 			hovering = over;
 			el.style.cursor = over ? 'pointer' : '';

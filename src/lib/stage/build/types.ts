@@ -51,6 +51,8 @@ export type Label = {
 	era?: EraRange;
 	/** Rough radius of the feature in metres, so a click frames it; a share of the site if unset. */
 	size?: number;
+	/** A site this label opens instead of framing it (the museum's halls). */
+	go?: string;
 };
 
 export type View = {
@@ -207,6 +209,8 @@ export type FigureControls = {
 	faces: { id: string; en: string; ko: string }[];
 	play(id: string): void;
 	feel(id: string): void;
+	/** If he carries things he can set down (a basket, a flower): whether he holds them, and how to ask. */
+	carry?: { holding: boolean; set(on: boolean): void };
 };
 
 /**
@@ -319,6 +323,8 @@ export type SiteBuild = {
 	walk?: Palace;
 	/** Set on a figure's studio: his moves and faces, for the page to offer. */
 	figure?: FigureControls;
+	/** Set on a site whose buildings open other sites (the museum's halls): the site under the ray, if any. */
+	doors?: (ray: THREE.Raycaster) => string | null;
 	dispose(): void;
 };
 
