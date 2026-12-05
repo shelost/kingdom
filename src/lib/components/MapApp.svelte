@@ -164,19 +164,23 @@
 	 * A type is on while any of its parts is; the Show row below holds the parts of the types that are on.
 	 */
 	type MapType = 'topo' | 'political' | 'myth';
+	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
+	let colorsHere = $derived(!beginning && scope !== 'cosmos');
 	let mythHere = $derived(godsHere || scope === 'cosmos');
 	let typeOn = $derived<Record<MapType, boolean>>({
-		topo: sheets.nature || layers.rivers,
-		political: layers.nations || layers.cities || layers.tribes || sheets.peoples,
+		topo: terrain || sheets.nature || layers.rivers,
+		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
 		const on = !typeOn[t];
 		if (t === 'topo') {
+			terrain = on;
 			sheets.nature = on;
 			layers.rivers = on;
 		} else if (t === 'political') {
 			layers.nations = layers.cities = layers.tribes = on;
+			if (colorsHere) washes = on;
 			sheets.peoples = on;
 		} else {
 			sheets.myth = on;
@@ -197,12 +201,14 @@
 	let parts = $derived.by(() => {
 		const out: Part[] = [];
 		if (typeOn.political) {
+			if (colorsHere) out.push({ id: 'washes', en: 'Colors', ko: '색', on: washes, flip: () => (washes = !washes) });
 			out.push({ id: 'nations', en: 'Nations', ko: '나라', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
 			out.push({ id: 'cities', en: 'Cities', ko: '도성', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
 			if (scope === 'samhan') out.push({ id: 'tribes', en: 'Tribes', ko: '종족', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
 			if (scope === 'cosmos') out.push({ id: 'peoples', en: 'Peoples', ko: '겨레', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
 		}
 		if (typeOn.topo) {
+			out.push({ id: 'terrain', en: 'Relief', ko: '지형', on: terrain, flip: () => (terrain = !terrain) });
 			out.push({ id: 'nature', en: 'Mountains', ko: '산', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
 			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
 		}
@@ -405,16 +411,6 @@
 										<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span><span class="chip-text">{ko ? s.ko : s.en}</span>
 									</button>
 								{/each}
-							</div>
-							<div class="seg multi" role="group" aria-label={ko ? '지형과 이름' : 'Topography and labels'}>
-								<button type="button" class="seg-btn" aria-pressed={terrain} onclick={() => (terrain = !terrain)}>
-									<span class="material-symbols-outlined" aria-hidden="true">terrain</span><span class="chip-text">{ko ? '지형' : 'Topography'}</span>
-								</button>
-								{#if showWashes && scope !== 'cosmos'}
-									<button type="button" class="seg-btn" aria-pressed={washes} onclick={() => (washes = !washes)} title={ko ? '나라의 색' : 'The nations’ colours'}>
-										<span class="material-symbols-outlined" aria-hidden="true">palette</span><span class="chip-text">{ko ? '색' : 'Colors'}</span>
-									</button>
-								{/if}
 							</div>
 							<div class="row">
 								<span class="cap">{ko ? '이름' : 'Names'}</span>
@@ -693,9 +689,6 @@
 		min-height: 0;
 		overflow: hidden;
 		padding-top: 0.35rem;
-		& > .seg.multi {
-			align-self: flex-start;
-		}
 	}
 	.row {
 		display: flex;

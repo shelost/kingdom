@@ -521,12 +521,16 @@
 			at: placed(...cosmosProject(h.lon, h.lat), 0)
 		}));
 	});
+	/** Apart from the site's own point: a mark of its own on the ground, so the site's label leaves it out. */
+	const standsApart = (h: { lon: number; lat: number }, s: { lon: number; lat: number }) => Math.hypot(s.lon - h.lon, s.lat - h.lat) > 0.02;
+	/** The lesser places the label lists: only those on the site's own point (Heaven Lake on Mt. Taebek). */
+	const ownSubs = (h: Holy) => (h.subs ?? []).filter((s) => !standsApart(h, s));
 	/** The members of a site that stand apart from its own point (the three mountains), marked where they are. */
 	const holyMarks = $derived.by(() => {
 		if (scope !== 'samhan') return [];
 		return holy.flatMap((h) =>
 			(h.subs ?? [])
-				.filter((s) => Math.hypot(s.lon - h.lon, s.lat - h.lat) > 0.02)
+				.filter((s) => standsApart(h, s))
 				.map((s) => ({ ...s, key: `${h.id}:${s.id}`, at: placed(...cosmosProject(s.lon, s.lat), 0) }))
 		);
 	});
@@ -578,6 +582,8 @@
 	 * then the islands. Sizes are the labels' own, estimated from their text.
 	 */
 	type Slot = { dx: number; dy: number };
+	/** Where the gods' names stand on screen, as their own layout set them. */
+	let godNames = $state<{ x0: number; y0: number; x1: number; y1: number }[]>([]);
 	/** Longest line of a holy site's name, in ems, before it wraps. */
 	const HOLY_WRAP = 9;
 	/** Last frame's spots: a name keeps its side of its point while that side stays clear. */
@@ -585,7 +591,7 @@
 	const nameSpots = $derived.by(() => {
 		const out = new Map<string, Slot>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
-		if (!holy.length && !islands.length) {
+		if (!holy.length && !islands.length && !landforms.length) {
 			lastSpots = out;
 			return { slots: out, boxes };
 		}
@@ -599,8 +605,10 @@
 			const head = kit.project([g.at[0], g.at[1] + tall, g.at[2]]);
 			const half = Math.max(8, Math.abs(foot.y - head.y) * 0.28);
 			boxes.push({ x0: foot.x - half, y0: Math.min(foot.y, head.y), x1: foot.x + half, y1: Math.max(foot.y, head.y) });
-			boxes.push({ x0: head.x - 40, y0: head.y - 24, x1: head.x + 40, y1: head.y - 2 });
 		}
+		/* the gods' names, where their own layout set them, and the nations' names, which go first */
+		for (const b of godNames) boxes.push({ x0: b.x0 - 4, y0: b.y0 - 2, x1: b.x1 + 4, y1: b.y1 + 2 });
+		for (const b of realmNudge.boxes) boxes.push(b);
 		const set = (id: string, x: number, y: number, w: number, h: number, lift: boolean, must = false) => {
 			if (x < -w || y < -h || x > W + w || y > H + h) return;
 			const gap = 5;
@@ -619,15 +627,30 @@
 			/* the spot it had last frame first, so a name holds still while the view moves */
 			const prev = lastSpots.get(id);
 			const order = lift ? tries : [{ dx: 0, dy: 0 }, ...tries];
+			const boxAt = (t: Slot) => ({ x0: x + t.dx - w / 2, y0: y + t.dy - h / 2, x1: x + t.dx + w / 2, y1: y + t.dy + h / 2 });
 			for (const t of prev ? [prev, ...order] : order) {
-				const b = { x0: x + t.dx - w / 2, y0: y + t.dy - h / 2, x1: x + t.dx + w / 2, y1: y + t.dy + h / 2 };
+				const b = boxAt(t);
 				if (!clear(b)) continue;
 				boxes.push(b);
 				out.set(id, t);
 				return;
 			}
-			// the great sites always keep their name, above their point
-			if (must) out.set(id, tries[0]);
+			if (!must) return;
+			/* the great sites always keep their name: on the spot that covers the least of the others, farther out too */
+			const crowd = (b: (typeof boxes)[number]) =>
+				boxes.reduce((n, o) => n + Math.max(0, Math.min(b.x1, o.x1) - Math.max(b.x0, o.x0)) * Math.max(0, Math.min(b.y1, o.y1) - Math.max(b.y0, o.y0)), 0);
+			const far = tries.slice(0, 8).map((t) => ({ dx: t.dx * 1.8, dy: t.dy * 1.8 }));
+			let best = tries[0];
+			let least = Infinity;
+			for (const t of [...tries, ...far]) {
+				const c = crowd(boxAt(t)) + Math.hypot(t.dx, t.dy) * 2;
+				if (c < least) {
+					least = c;
+					best = t;
+				}
+			}
+			boxes.push(boxAt(best));
+			out.set(id, best);
 		};
 		const em = 10;
 		/* a name wraps at HOLY_WRAP ems, so a long one grows a line, not a mile */
@@ -637,7 +660,7 @@
 			const p = kit.project(h.at);
 			const title = (ko ? h.ko : h.en).length * em * 0.58 + em * 1.6;
 			const rom = ko ? 0 : h.rom.length * em * 0.47;
-			const subs = (h.subs ?? []).map((s) => (ko ? s.ko : s.en).length * em * 0.5);
+			const subs = ownSubs(h).map((s) => (ko ? s.ko : s.en).length * em * 0.5);
 			const widths = [title, rom, ...subs];
 			const lines = rows(title) * 1.15 + (ko ? 0 : rows(rom) * 0.9) + subs.reduce((n, w) => n + rows(w) * 0.95, 0);
 			set(h.id, p.x, p.y, Math.min(wrap, Math.max(...widths)) + em * 1.2, em * lines * 1.15 + 6, true, h.rank === 1);
@@ -645,6 +668,12 @@
 		for (const m of holyMarks) {
 			const p = kit.project(m.at);
 			set(m.key, p.x, p.y, (ko ? m.ko : m.en).length * em * 0.55 + 8, em * 1.4, true);
+		}
+		/* the land's great forms: a broad name that steps off its line rather than sit on a god */
+		for (const l of landforms) {
+			const p = kit.project(l.at);
+			const w = Math.max((ko ? l.ko : l.en).length * em * 0.72, ko ? 0 : l.rom.length * em * 0.5) + 10;
+			set(l.id, p.x, p.y, w, em * (ko ? 1.5 : 2.6), false);
 		}
 		for (const i of islands) {
 			const p = kit.project(i.at);
@@ -755,7 +784,7 @@
 				inSheet(p.x, p.y) &&
 				standsIn(p, year) &&
 				!(select && p.id in PLACE_STAGE) &&
-				!(nations && labels && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
+				!(nations && labels && stateletsOn && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
 				!(holy.length > 0 && HOLY_PAGES.has(p.id))
 		).map((p) => ({
 			p,
@@ -936,6 +965,34 @@
 	const pillIds = $derived(new Set(pills.map((p) => p.placeId)));
 	const pillsOn = $derived(showPill(scope, span));
 	/** Individual kingdoms on Samhan + Ecumene; World abstracts them away. */
+	/**
+	 * Nation names that would sit on one another (a wide realm's name pulled to its last western ground,
+	 * a kingdom's beside it) step down, or up, a line at a time until clear; the larger realm keeps its spot.
+	 */
+	const realmNudge = $derived.by(() => {
+		const out = new Map<string, number>();
+		const placedBoxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+		if (!realmsOn) return { dy: out, boxes: placedBoxes };
+		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = godNames.map((b) => ({ ...b }));
+		const shown = realms.filter((r) => !r.statelet || stateletsOn);
+		for (const r of [...shown].sort((a, b) => Number(a.minor) - Number(b.minor))) {
+			const p = kit.project(r.at);
+			const name = ko ? r.korean || r.label : r.label;
+			const w = name.length * (r.minor ? 7 : 12.5) + (r.flag ? 26 : 0) + 8;
+			const h = r.minor ? 16 : 26;
+			for (const dy of [0, h, -h, 2 * h, -2 * h, 3 * h]) {
+				const b = { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y + dy - h / 2, y1: p.y + dy + h / 2 };
+				if (boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
+				boxes.push(b);
+				placedBoxes.push(b);
+				out.set(r.key, dy);
+				break;
+			}
+		}
+		return { dy: out, boxes: placedBoxes };
+	});
+	/** The Gaya statelets' own names wait for a closer view: at rest eight names stacked on one small coast. */
+	const stateletsOn = $derived(kit.zoom.k > 1.8);
 	const realmsOn = $derived(labels && nations && !beginning && (scope === 'samhan' || scope === 'sphere'));
 	const tribesOn = $derived(labels && showTribes && !beginning && scope === 'samhan');
 	const tribes = $derived.by(() => {
@@ -1065,7 +1122,7 @@
 <MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} />
 
 {#if anyGods}
-	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} />
+	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} bind:nameBoxes={godNames} />
 {/if}
 
 {#if spine}
@@ -1073,9 +1130,12 @@
 {/if}
 
 {#each landforms as l (l.id)}
-	<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
-		<span class="landform"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
-	</KitLabel>
+	{@const slot = nameSpots.slots.get(l.id)}
+	{#if slot}
+		<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
+			<span class="landform" style:translate="{slot.dx}px {slot.dy}px"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
+		</KitLabel>
+	{/if}
 {/each}
 
 {#each islands as i (i.id)}
@@ -1103,7 +1163,7 @@
 						<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}
 					</button>
 					{#if !ko}<span class="holy-rom">{h.rom}</span>{/if}
-					{#each h.subs ?? [] as sub (sub.id)}
+					{#each ownSubs(h) as sub (sub.id)}
 						<button type="button" class="holy-sub" disabled={!open(sub.wiki)} onclick={open(sub.wiki)}>
 							<i class={['holy-dot', 'mini', { peak: sub.mountain }]} aria-hidden="true"></i>{ko ? sub.ko : sub.en}
 						</button>
@@ -1180,8 +1240,8 @@
 {/each}
 
 {#each realms as r (r.key)}
-	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={realmsOn}>
-		<span class={['realm', { small: r.minor, statelet: r.statelet, quiet: !!select }]}>
+	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={realmsOn && (!r.statelet || stateletsOn)}>
+		<span class={['realm', { small: r.minor, statelet: r.statelet, quiet: !!select }]} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
 			{#if r.flag}<img class="flag" src={r.flag} alt="" decoding="async" />{/if}
 			<span class="name">{ko ? r.korean || r.label : r.label}</span>
 		</span>
@@ -1245,6 +1305,7 @@
 <style lang="scss">
 	.realm {
 		display: inline-flex;
+		transition: translate 260ms ease;
 		align-items: center;
 		gap: 0.4em;
 		font-family: var(--serif);

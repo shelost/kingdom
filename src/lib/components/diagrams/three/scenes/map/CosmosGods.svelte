@@ -38,13 +38,16 @@
 		spots,
 		height,
 		ko = false,
-		onwiki = undefined
+		onwiki = undefined,
+		nameBoxes = $bindable([])
 	}: {
 		spots: GodSpot[];
 		/** World height of a figure. */
 		height: number;
 		ko?: boolean;
 		onwiki?: (id: string) => void;
+		/** Out: where each god's name stands on screen, so the map's own names keep clear of them. */
+		nameBoxes?: { x0: number; y0: number; x1: number; y1: number }[];
 	} = $props();
 
 	const { invalidate, camera, renderer } = useThrelte();
@@ -207,6 +210,7 @@
 	const nudge = $derived.by(() => {
 		const out = new Map<string, number>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+		nudgeBoxes = boxes;
 		for (const p of [...placed].sort((a, b) => Number(b.big) - Number(a.big))) {
 			const s = kit.project(p.head);
 			const w = p.name.length * (p.big ? 6.6 : 5.8) + 10;
@@ -220,6 +224,12 @@
 			}
 		}
 		return out;
+	});
+
+	let nudgeBoxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+	$effect(() => {
+		void nudge;
+		nameBoxes = nudgeBoxes;
 	});
 
 	/** A phase of its own for each god, so the floating ones do not bob together. */
