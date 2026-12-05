@@ -944,16 +944,16 @@
 		const right = Math.min(0.7, Math.max(0, pad.right));
 		const bottom = Math.min(0.6, Math.max(0, pad.bottom));
 		// the page's top bar floats over the canvas too
-		const top = Math.min(0.2, 64 / Math.max(1, $size.height));
+		const top = Math.min(0.25, pad.top ?? 64 / Math.max(1, $size.height));
 		const tall = 1 - top - bottom;
 		// a margin all round, so a turning piece never touches an edge of what is left
-		const dist = Math.max((f.size[1] * 0.5 * 1.36) / (tan * tall), (f.size[0] * 0.5 * 1.55) / (tan * cam.aspect * (1 - right)), 0.5);
+		const dist = Math.max((f.size[1] * 0.5 * 1.5) / (tan * tall), (f.size[0] * 0.5 * 1.7) / (tan * cam.aspect * (1 - right)), 0.5);
 		const pitch = 0.15;
 		const back = new THREE.Vector3(Math.sin(f.yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(f.yaw) * Math.cos(pitch));
 		const side = new THREE.Vector3(0, 1, 0).cross(back).normalize();
 		const up = back.clone().cross(side);
-		// the piece sits in the middle of the free part, so the camera aims a little toward the panel and the bars
-		const aim = new THREE.Vector3(...f.center).addScaledVector(side, right * dist * tan * cam.aspect).addScaledVector(up, (top - bottom) * dist * tan);
+		// the lens already centres the frame in what the panels leave; the camera aims up only to clear the top bar
+		const aim = new THREE.Vector3(...f.center).addScaledVector(up, top * dist * tan);
 		const pos = aim.clone().addScaledVector(back, dist);
 		goTo({ id, en: '', ko: '', pos: [pos.x, pos.y, pos.z], target: [aim.x, aim.y, aim.z], fov }, false, GLIDE);
 	}
@@ -1006,11 +1006,12 @@
 		const pad = inset ?? NO_INSET;
 		const right = pad.right;
 		const bottom = pad.bottom;
+		const top = pad.top;
 		const gallery = b?.gallery;
 		if (!gallery || !controls) return;
 		untrack(() => {
 			gallery.select(id);
-			if (id) frameExhibit(gallery, id, { right, bottom });
+			if (id) frameExhibit(gallery, id, { right, bottom, top });
 			else if (home) {
 				goTo(home, false, GLIDE);
 				home = null;
@@ -1076,6 +1077,16 @@
 	let wasTight = false;
 	let shadowKey = '';
 	let clock = 0;
+	/** The lens shift, as a fraction of the frame: the scene's centre moves left and up by twice this. */
+	const lens = { x: 0, y: 0, z: 1 };
+	/** Set the lens shift on the camera. `setViewOffset` also sets the aspect from the full size, so it is given the canvas's own. */
+	function applyLens(cam: THREE.PerspectiveCamera) {
+		const w = Math.max(1, $size.width);
+		const h = Math.max(1, $size.height);
+		if (lens.x || lens.y) cam.setViewOffset(w, h, lens.x * w, lens.y * h, w, h);
+		else if (cam.view?.enabled) cam.clearViewOffset();
+		else cam.updateProjectionMatrix();
+	}
 
 	useTask((delta) => {
 		const cam = camera.current as THREE.PerspectiveCamera;
@@ -1122,6 +1133,24 @@
 			cam.updateProjectionMatrix();
 			controls.update();
 			if (tween.t >= 1) tween = null;
+		}
+
+		// the lens slides so the scene centres in the part of the canvas the floating panels leave free
+		const wantX = drive?.on ? 0 : Math.min(0.35, Math.max(0, (inset?.right ?? 0) / 2));
+		const wantY = drive?.on ? 0 : Math.min(0.3, Math.max(0, (inset?.bottom ?? 0) / 2));
+		// and draws back a little, so a view framed for the whole canvas still fits beside the panel; a framed exhibit is sized for the free part already
+		const wantZ = drive?.on || selected ? 1 : 1 - Math.max(wantX, wantY * 0.6);
+		if (lens.x !== wantX || lens.y !== wantY || lens.z !== wantZ) {
+			const k = Math.min(1, delta * 4.2);
+			lens.x += (wantX - lens.x) * k;
+			lens.y += (wantY - lens.y) * k;
+			lens.z += (wantZ - lens.z) * k;
+			if (Math.abs(wantX - lens.x) < 1e-4) lens.x = wantX;
+			if (Math.abs(wantY - lens.y) < 1e-4) lens.y = wantY;
+			if (Math.abs(wantZ - lens.z) < 1e-4) lens.z = wantZ;
+			cam.zoom = lens.z;
+			applyLens(cam);
+			lastMove = clock;
 		}
 
 		// the sky's own clouds drift, faster in the wind
@@ -1189,7 +1218,10 @@
 		renderer.setSize(w, h, false);
 		post.setSize(w, h, 1);
 		cam.aspect = 2;
-		cam.updateProjectionMatrix();
+		// a still is the whole frame, centred, whatever panels float over the canvas
+		cam.zoom = 1;
+		if (lens.x || lens.y) cam.clearViewOffset();
+		else cam.updateProjectionMatrix();
 		post.camera = cam;
 		post.render(0);
 		const url = renderer.domElement.toDataURL('image/png');
@@ -1197,7 +1229,8 @@
 		renderer.setSize(prev.x, prev.y, false);
 		post.setSize(prev.x, prev.y, ratio);
 		cam.aspect = aspect;
-		cam.updateProjectionMatrix();
+		cam.zoom = lens.z;
+		applyLens(cam);
 		return url;
 	}
 

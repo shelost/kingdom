@@ -496,8 +496,6 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const hallW = cfg.width ?? 12.6;
 	const ROW_Z = Array.from({ length: rowCount }, (_, i) => -i * pitch);
 	const ROW_Y = Array.from({ length: rowCount }, (_, i) => 0.06 + i * step);
-	/** Where a picked stand comes to: the open floor in front of the first row. */
-	const FRONT = new THREE.Vector3(0, ROW_Y[0], 2.2);
 
 	const g = {
 		height: () => 0,
@@ -565,6 +563,50 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const spot = new THREE.SpotLight('#fff0d8', 0, 7, 0.34, 0.7, 1.6);
 	spot.position.set(0, 4, 4);
 	group.add(spot, spot.target);
+
+	// The veil: a sheet over the whole frame, drawn after the hall and before the picked piece, so
+	// everything but that piece dims. It sits in the opaque list (custom blending keeps it see-through)
+	// and the piece's meshes are ordered after it; no material is touched, so nothing recompiles.
+	const VEIL_ORDER = 999;
+	const LIT_ORDER = 1000;
+	const veilMat = new THREE.ShaderMaterial({
+		uniforms: { uA: { value: 0 }, uC: { value: new THREE.Color('#0c0b0a') } },
+		vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
+		fragmentShader: 'uniform float uA; uniform vec3 uC; void main() { gl_FragColor = vec4(uC, uA); }',
+		depthTest: false,
+		depthWrite: false,
+		blending: THREE.CustomBlending,
+		blendSrc: THREE.SrcAlphaFactor,
+		blendDst: THREE.OneMinusSrcAlphaFactor,
+		toneMapped: false
+	});
+	veilMat.userData.owned = true;
+	const veil = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), veilMat);
+	veil.frustumCulled = false;
+	veil.renderOrder = VEIL_ORDER;
+	veil.visible = false;
+	veil.userData.noAO = true;
+	veil.raycast = () => {};
+	group.add(veil);
+	/** 0 open hall, 1 the piece alone in the light. */
+	let veilK = 0;
+	// the veil blends in linear light, before tone mapping, over a hall lit bright enough to sit in the
+	// tone curve's shoulder: it has to take most of the light away to read as a dim
+	const VEIL_DARK = 0.93;
+	/** The render order each mesh of the lit piece had before, to give back when it is set down. */
+	const litOrder = new Map<THREE.Object3D, number>();
+	function setLit(u: Unit, on: boolean): void {
+		if (!on) {
+			for (const [o, order] of litOrder) o.renderOrder = order;
+			litOrder.clear();
+			return;
+		}
+		u.group.traverse((o) => {
+			if (!(o as THREE.Mesh).isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
+			if (!litOrder.has(o)) litOrder.set(o, o.renderOrder);
+			o.renderOrder = LIT_ORDER + o.renderOrder;
+		});
+	}
 
 	/* ------------------------------------------------------------ units */
 
@@ -1014,8 +1056,6 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				x += gaps[i];
 				u.slot.set(x + u.width / 2, ROW_Y[r], ROW_Z[r]);
 				x += u.width;
-				// the piece brought forward keeps the front of the hall; only its empty place moves
-				if (u === selected) return;
 				if (jump) {
 					u.group.position.copy(u.slot);
 					u.from.copy(u.slot);
@@ -1029,7 +1069,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const standing = new Set(rows.flatMap((row) => row.units));
 		for (const u of units) {
 			const gone = !standing.has(u);
-			if (gone && u === selected) selected = null;
+			if (gone && u === selected) {
+				setLit(u, false);
+				selected = null;
+			}
 			if (!gone && u.gone) {
 				u.group.visible = true;
 				if (!jump) u.group.position.set(u.slot.x, SUNK, u.slot.z);
@@ -1126,13 +1169,16 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				u.piece.visible = !on;
 				if (u.posed) u.posed.visible = on;
 			}
+			// a twin built while its piece is lit joins it in the light
+			if (selected) setLit(selected, true);
 		},
 		select(id) {
 			const next = id ? (units.find((u) => u.ex.id === id && !u.gone) ?? null) : null;
 			if (next === selected) return;
-			if (selected) glide(selected, selected.slot, 0);
+			// the piece stays where it stands: the camera goes to it, and the rest of the hall dims
+			if (selected) setLit(selected, false);
 			selected = next;
-			if (next) glide(next, FRONT, 0);
+			if (next) setLit(next, true);
 		},
 		pick(ray) {
 			const hit = ray.intersectObjects(proxies, false).find((h) => !units.find((u) => u.ex.id === h.object.userData.exhibit)?.gone);
@@ -1141,9 +1187,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		focus(id) {
 			const u = units.find((x) => x.ex.id === id);
 			if (!u) return null;
-			// framed where it will stand once brought forward; it turns, so its width is its widest side
+			// framed where it stands (or is gliding to), lifted; it turns, so its width is its widest side
+			const at = u.t < 1 ? u.to : u.group.position;
 			return {
-				center: [FRONT.x + u.home.x, FRONT.y + u.home.y + u.rise, FRONT.z + u.home.z],
+				center: [at.x + u.home.x, at.y + u.home.y + u.rise, at.z + u.home.z],
 				size: [Math.max(u.size.x, u.size.z), u.size.y],
 				yaw: u.ex.yaw ?? 0.28
 			};
@@ -1216,7 +1263,15 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			}
 			moving = busy;
 		}
-		if (titlePhase < 2) {
+		const veilWant = selected ? 1 : 0;
+		const veilMoving = veilK !== veilWant;
+		if (veilMoving) {
+			veilK += (veilWant - veilK) * Math.min(1, d * 3.4);
+			if (Math.abs(veilWant - veilK) < 0.002) veilK = veilWant;
+			veilMat.uniforms.uA.value = VEIL_DARK * veilK;
+			veil.visible = veilK > 0;
+		}
+		if (titlePhase < 2 || veilMoving) {
 			const before = titlePhase;
 			titlePhase = Math.min(2, titlePhase + d / 0.45);
 			if (before < 1 && titlePhase >= 1 && nextTitles) {
@@ -1224,7 +1279,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				placePlaques(nextPlaces);
 				nextTitles = null;
 			}
-			const o = titlePhase < 1 ? 1 - titlePhase : titlePhase - 1;
+			// the banners' painted faces draw after the veil, so they dim with it by hand
+			const o = (titlePhase < 1 ? 1 - titlePhase : titlePhase - 1) * (1 - 0.85 * veilK);
 			for (const m of titleMat) m.opacity = o;
 		}
 

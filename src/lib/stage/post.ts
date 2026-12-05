@@ -266,7 +266,7 @@ const GradeShader = {
 		}`
 };
 
-/** GTAO that skips see-through sheets (mist, clouds, sprites), so the creases come from the solid world. */
+/** GTAO that skips see-through sheets (mist, clouds, sprites) and screen overlays (`userData.noAO`), so the creases come from the solid world. */
 class StageAO extends GTAOPass {
 	/** Replaces three's own pass, which hides only points and lines; `_restoreVisibility` shows them again. */
 	_overrideVisibility(): void {
@@ -275,7 +275,7 @@ class StageAO extends GTAOPass {
 			const any = o as THREE.Mesh & THREE.Points & THREE.Line & THREE.Sprite;
 			const mat = any.material as THREE.Material | THREE.Material[] | undefined;
 			const see = !!mat && (Array.isArray(mat) ? mat.some((m) => m.transparent) : mat.transparent);
-			if (any.isPoints || any.isLine || any.isSprite || see) cache.push(o);
+			if (any.isPoints || any.isLine || any.isSprite || see || o.userData.noAO) cache.push(o);
 		});
 		for (const o of cache) o.visible = false;
 	}

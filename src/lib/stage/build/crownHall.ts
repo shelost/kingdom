@@ -946,3 +946,6 @@ export function buildCrowns(opts: BuildOptions): SiteBuild {
 	};
 	return site;
 }
+
+/** The hall's pieces by name, for the stage's search: no model is made. */
+export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));

@@ -201,8 +201,12 @@ export type GalleryItem = {
 	rank: Record<GallerySort, number>;
 };
 
-/** How much of the canvas a panel covers on the right and at the bottom, as fractions of its width and height. */
-export type StageInset = { right: number; bottom: number };
+/**
+ * How much of the canvas floating panels cover on the right and at the bottom, as fractions of its
+ * width and height. The lens shifts so the scene centres in what is left; `top` is the bar along the top,
+ * which a framed exhibit keeps clear of.
+ */
+export type StageInset = { right: number; bottom: number; top?: number };
 
 /** What the scene tells the page once a site stands. `all*` hold every era's views and labels, for a page that plans its own shots. */
 export type StageBuilt = {
