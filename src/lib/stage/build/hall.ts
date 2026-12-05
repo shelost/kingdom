@@ -73,6 +73,8 @@ export type ExhibitSpec = {
 	rank?: number;
 	/** A corner of its row: neighbours with the same group stand together, and apart from the rest. */
 	group?: string;
+	/** A key of the hall's `families`: under the nation sort a family stands together in its row, its name on the floor before it. */
+	family?: string;
 	/** The nation it is bound to when it belongs to none by birth (a god of the living world): a border in that nation's colour on its stand. */
 	tie?: Nation;
 	/** Ids of pieces in the hall named by `HallSpec.wears` that this one wears or carries, as the same models. */
@@ -95,6 +97,8 @@ export type HallSpec = {
 	categories: Record<string, { en: string; ko: string; sign?: { en: string; ko: string } }>;
 	/** Rows under the nation sort: each row holds one nation or several. */
 	nationRows: NationRow[];
+	/** The houses its people belong to, by key, named on the floor before them under the nation sort. */
+	families?: Record<string, { en: string; ko: string }>;
 	/** Rows under the gender sort, for halls of dress: women's and men's, by category. */
 	genderRows?: { en: string; ko: string; gender: 'f' | 'm'; categories: string[] }[];
 	/** The hall whose pieces these exhibits wear, and how to name one of them. */
@@ -424,6 +428,25 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 
 const GAP = 0.3;
 const GROUP_GAP = 0.56;
+/** Between one family and what stands beside it in a row. */
+const FAMILY_GAP = 0.5;
+/** A family banner's width, and the room it takes at the left of its family. */
+const SIGN_W = 0.3;
+const SIGN_ROOM = 0.5;
+
+/** Runs of one family standing side by side: the index of each run's first unit and its length (0 for no family). */
+function familyRuns(units: { ex: ExhibitSpec }[]): [number, number][] {
+	const out: [number, number][] = [];
+	let i = 0;
+	while (i < units.length) {
+		const f = units[i].ex.family;
+		let j = i;
+		while (f && j + 1 < units.length && units[j + 1].ex.family === f && units[j + 1].ex.nation === units[i].ex.nation) j++;
+		out.push([i, f ? j - i + 1 : 0]);
+		i = j + 1;
+	}
+	return out;
+}
 /** Between a corner of a row (a `group`) and what stands beside it. */
 const CORNER_GAP = 1.2;
 /** Seconds a stand takes to glide to a new place. */
@@ -653,10 +676,25 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const mine = units.filter((u) => row.nations.includes(u.ex.nation) && (row.categories ? row.categories.includes(u.ex.realm ?? u.ex.category) : !u.ex.realm));
 			// a row names only the nations that have something standing in it
 			const present = row.nations.filter((n) => mine.some((u) => u.ex.nation === n));
+			// a family stands together where its first member would stand
+			const blockKey = (u: Unit) => (u.ex.family ? `${u.ex.nation}:${u.ex.family}` : '');
+			const blockAt = new Map<string, number>();
+			for (const u of mine) {
+				const k = blockKey(u);
+				if (k) blockAt.set(k, Math.min(blockAt.get(k) ?? Infinity, rankOf(u)));
+			}
+			const lead = (u: Unit) => blockAt.get(blockKey(u)) ?? rankOf(u);
 			return {
 				en: row.en ?? present.map((n) => NATIONS[n].en).join(' · '),
 				ko: row.ko ?? present.map((n) => NATIONS[n].ko).join(' · '),
-				units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b) || categoryRank(a.ex.category) - categoryRank(b.ex.category))
+				units: mine.sort(
+					(a, b) =>
+						nationRank(a.ex.nation) - nationRank(b.ex.nation) ||
+						lead(a) - lead(b) ||
+						(blockKey(a) < blockKey(b) ? -1 : blockKey(a) > blockKey(b) ? 1 : 0) ||
+						rankOf(a) - rankOf(b) ||
+						categoryRank(a.ex.category) - categoryRank(b.ex.category)
+				)
 			};
 		});
 	}
@@ -837,7 +875,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			v.ko = row.ko;
 			const tall = row.units.some((u) => u.ex.mount === 'pole' || u.ex.mount === 'mannequin');
 			// stand a little above the pieces and look along the row, not down on the cloths
-			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, 11.5);
+			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, 15);
 			const aimY = ROW_Y[r] + (tall ? 1.55 : 1.16);
 			v.pos = [0, aimY + dist * 0.17, ROW_Z[r] + dist * 0.985];
 			v.target = [0, aimY, ROW_Z[r]];
@@ -854,6 +892,95 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	let titlePhase = 2;
 	let nextTitles: Titled[] | null = null;
 	let nextWidths: number[] = [];
+	let nextPlaces: FamilyPlace[] = [];
+
+	/* ------------------------------------------------------------ family banners */
+
+	// a slim lacquered banner at the left of each family of two or more in a row, its name written down
+	// it as the row banners are; it fades with them and moves while they are out
+	type FamilyPlace = { family: string; nation: Nation; x: number; r: number };
+	const signs = new Map<string, THREE.Group>();
+	const SIGN_H = 1.3;
+	const SCW = 160;
+	const SCH = Math.round((SCW * SIGN_H) / SIGN_W);
+	function signFor(family: string, nation: Nation, r: number): THREE.Group {
+		// one per row: a family can stand in two rows of the same nation
+		const key = `${r}:${nation}:${family}`;
+		let p = signs.get(key);
+		if (p) return p;
+		const name = cfg.families?.[family] ?? { en: family, ko: family };
+		const [c, cg] = paintCanvas(SCW, SCH);
+		cg.fillStyle = '#121114';
+		cg.fillRect(0, 0, SCW, SCH);
+		cg.strokeStyle = '#b89a5c';
+		cg.lineWidth = 4;
+		cg.strokeRect(10, 10, SCW - 20, SCH - 20);
+		cg.fillStyle = nationColor(nation);
+		cg.fillRect(26, 26, SCW - 52, 14);
+		// the Korean down the board, the English small across its foot
+		const glyphs = [...name.ko.replace(/\s+/g, '')];
+		const px = Math.min(96, Math.floor((SCH - 190) / Math.max(glyphs.length, 2)));
+		cg.fillStyle = '#ecd08a';
+		cg.textAlign = 'center';
+		cg.textBaseline = 'middle';
+		cg.font = `700 ${px}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+		const top = 62 + px / 2;
+		glyphs.forEach((ch, n) => cg.fillText(ch, SCW / 2, top + n * px * 1.04));
+		cg.fillStyle = '#e8e2d4';
+		const words = name.en.split(' ');
+		const lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [name.en];
+		lines.forEach((line, n) => {
+			let size = 22;
+			do {
+				cg.font = `600 ${size}px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+				size -= 1;
+			} while (cg.measureText(line).width > SCW - 36 && size > 10);
+			cg.fillText(line, SCW / 2, SCH - 40 - (lines.length - 1 - n) * 26);
+		});
+		const tex = new THREE.CanvasTexture(c);
+		tex.colorSpace = THREE.SRGBColorSpace;
+		tex.anisotropy = 8;
+		tex.userData.owned = true;
+		const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.15, transparent: true, opacity: 1 });
+		mat.userData.owned = true;
+		titleMat.push(mat);
+		p = new THREE.Group();
+		const foot = new THREE.Mesh(new THREE.BoxGeometry(SIGN_W + 0.1, 0.06, 0.22), stand.stone);
+		foot.position.y = 0.03;
+		foot.castShadow = true;
+		foot.receiveShadow = true;
+		p.add(foot);
+		const board = new THREE.Mesh(new THREE.BoxGeometry(SIGN_W + 0.04, SIGN_H + 0.04, 0.03), lacquer);
+		board.position.y = 0.06 + (SIGN_H + 0.04) / 2;
+		board.castShadow = true;
+		p.add(board);
+		const face = new THREE.Mesh(new THREE.PlaneGeometry(SIGN_W, SIGN_H), mat);
+		face.position.set(0, 0.06 + (SIGN_H + 0.04) / 2, 0.016);
+		p.add(face);
+		p.visible = false;
+		group.add(p);
+		signs.set(key, p);
+		return p;
+	}
+	/** Where each family of two or more stands in the rows: just left of its first stand, and the row. */
+	function familyPlaces(rows: Row[]): FamilyPlace[] {
+		const out: FamilyPlace[] = [];
+		rows.forEach((row, r) => {
+			for (const [i, n] of familyRuns(row.units)) {
+				const first = row.units[i];
+				if (n > 1) out.push({ family: first.ex.family!, nation: first.ex.nation, x: first.slot.x - first.width / 2 - SIGN_ROOM / 2, r });
+			}
+		});
+		return out;
+	}
+	function placePlaques(places: FamilyPlace[]): void {
+		for (const p of signs.values()) p.visible = false;
+		for (const at of places) {
+			const p = signFor(at.family, at.nation, at.r);
+			p.position.set(at.x, ROW_Y[at.r], ROW_Z[at.r] - 0.1);
+			p.visible = true;
+		}
+	}
 
 	function glide(u: Unit, to: THREE.Vector3, delay: number): void {
 		u.from.copy(u.group.position);
@@ -873,8 +1000,11 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				if (i === 0) return 0;
 				const before = row.units[i - 1].ex;
 				if (before.group !== u.ex.group) return CORNER_GAP;
+				if (next === 'nation' && before.nation === u.ex.nation && (before.family ?? '') !== (u.ex.family ?? '')) return FAMILY_GAP;
 				return (next === 'nation' && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
 			});
+			// a family of two or more keeps room at its left for its banner
+			if (next === 'nation') for (const [i, n] of familyRuns(row.units)) if (n > 1) gaps[i] += SIGN_ROOM;
 			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
 			widths.push(total);
 			let x = -total / 2;
@@ -912,11 +1042,14 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			} else glide(u, u.slot, 0);
 		}
 		frameRows(rows, widths);
+		const places = next === 'nation' ? familyPlaces(rows) : [];
 		if (jump) {
 			paintTitles(rows, widths);
+			placePlaques(places);
 			titlePhase = 2;
 			for (const m of titleMat) m.opacity = 1;
 		} else {
+			nextPlaces = places;
 			nextTitles = rows;
 			nextWidths = widths;
 			// mid fade-in, turn round at the same opacity; mid fade-out, carry on
@@ -949,6 +1082,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				look: ex.look,
 				story: ex.story,
 				board: ex.board,
+				family: ex.family && cfg.families?.[ex.family] ? { id: ex.family, ...cfg.families[ex.family] } : undefined,
 				wears: cfg.wears && ex.wears?.length ? ex.wears.map((id) => ({ site: cfg.wears!.site, id, ...cfg.wears!.find(id) })) : undefined
 			})
 		),
@@ -1085,6 +1219,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			titlePhase = Math.min(2, titlePhase + d / 0.45);
 			if (before < 1 && titlePhase >= 1 && nextTitles) {
 				paintTitles(nextTitles, nextWidths);
+				placePlaques(nextPlaces);
 				nextTitles = null;
 			}
 			const o = titlePhase < 1 ? 1 - titlePhase : titlePhase - 1;

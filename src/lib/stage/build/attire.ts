@@ -223,8 +223,8 @@ export type Outfit = {
 	skin?: string;
 	/** The iris. */
 	eyes?: string;
-	/** A covering on the face: a band of cloth tied across the eyes, or a mask over the whole face. */
-	mask?: { kind: 'eyeband' | 'mouth'; color: string };
+	/** A covering on the face: a band of cloth tied across the eyes, a cloth over the mouth, or a patch over the right eye on a cord. */
+	mask?: { kind: 'eyeband' | 'mouth' | 'patch'; color: string };
 	/** How the arms are held: at rest by the sides, or raised with the hands joined before the belt (공수), as a court stands. Great sleeves default to the second. */
 	pose?: 'rest' | 'court';
 	/** Radians the arms are held further off the body, to clear a sword at the hip. */
@@ -233,6 +233,8 @@ export type Outfit = {
 	stance?: Stance;
 	hair?: Hair;
 	hairColor?: string;
+	/** One strand standing straight up out of a topknot, never combed down. */
+	strand?: boolean;
 	/** A ribbon tied at the end of a braid. */
 	ribbon?: string;
 	/** A beard to this length below the chin, metres. */
@@ -1317,6 +1319,13 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const tail = new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(s * 0.006, eye, z - 0.008), new THREE.Vector3(s * 0.022, eye - 0.07, z - 0.03), new THREE.Vector3(s * 0.03, eye - 0.17, z - 0.035)], width: 0.024, face: new THREE.Vector3(0, 0, -1), twist: s * 0.4, sway: 0.03, swayPow: 1.3, segU: 2, segV: 14, uv: 'metres' }), silk);
 				own.add(tail);
 			}
+		} else if (o.mask.kind === 'patch') {
+			// a patch over the right eye (the wearer's right, -X) on a thin cord round the head
+			const at = ring(eye, 0.004);
+			const x = -at.rx * 0.36;
+			const z = (at.cz ?? 0) + at.rz * Math.sqrt(1 - 0.36 * 0.36);
+			own.add(lump(silk, 0.019, 0.016, 0.007, x, eye + 0.002, z - 0.001, [0, -0.36, 0]));
+			own.add(loft([ring(eye + 0.008, 0.003), ring(eye + 0.004, 0.0035), ring(eye, 0.003)], silk, { seg: 48 }));
 		} else {
 			// a cloth wound over the nose, the mouth and the chin, and tied behind the head: only the eyes show
 			const secs: Sec[] = [];
@@ -1348,6 +1357,12 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			tie.rotation.x = Math.PI / 2;
 			tie.position.set(0, Y.top + 0.004, -0.012);
 			own.add(tie);
+			if (o.strand) {
+				const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, Y.top + 0.05, -0.012), new THREE.Vector3(0.004, Y.top + 0.085, -0.006), new THREE.Vector3(0.012, Y.top + 0.115, 0.004)]);
+				const strand = new THREE.Mesh(new THREE.TubeGeometry(curve, 10, 0.0035, 5), hairMat);
+				strand.castShadow = true;
+				own.add(strand);
+			}
 		} else if (hair === 'updo') {
 			bun(0, Y.top + 0.03, -0.02, 0.055, 0.8);
 			bun(0, Y.top - 0.01, -0.07, 0.05, 0.9);
