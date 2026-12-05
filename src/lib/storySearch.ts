@@ -4,7 +4,8 @@
  */
 import { MOVIE_SEQUENCES } from '$lib/movieSequences';
 import { nsfwUi } from '$lib/nsfwUi.svelte';
-import { chapters, entryId, isSceneHeader, scenesOf, type Block, type Entry } from '$lib/story';
+import { entryId, isSceneHeader, scenesOf, type Block, type Entry } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { hasTerm, termVariants } from '$lib/romanFold';
 import { plainText } from '$lib/speech';
 import { widgetTexts } from '$lib/widgets';

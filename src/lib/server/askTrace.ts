@@ -5,7 +5,8 @@
 
 import IMAGE_PEOPLE from '$lib/data/image-people.json';
 import { KINGDOMS, avatarOf, byId, colorOf } from '$lib/people';
-import { chapters, entryId, type Entry, type ImageSlot } from '$lib/story';
+import { entryId, type Entry, type ImageSlot } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { lifespanOf } from '$lib/wiki';
 import { findEpisode } from '$lib/server/askCorpus';
 import type { AskFound } from '$lib/server/askContext';

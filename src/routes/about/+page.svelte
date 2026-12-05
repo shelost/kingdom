@@ -4,7 +4,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import AboutBlurb from '$lib/components/AboutBlurb.svelte';
 	import Blocks from '$lib/components/Blocks.svelte';
-	import { chapters } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { collectWidgets, widgetType, type WidgetGroup, type WidgetInstance } from '$lib/widgets';
 	import { onceInView } from '$lib/inView';
 	import { EPISODE_TOTAL, PARTS } from '$lib/episodeDirectory';

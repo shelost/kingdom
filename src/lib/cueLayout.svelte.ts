@@ -9,7 +9,8 @@ import { browser } from '$app/environment';
 import { resolve } from '$app/paths';
 import { SvelteMap } from 'svelte/reactivity';
 import type { Attachment } from 'svelte/attachments';
-import { chapters, entryId, type Block, type Entry, type ImageSlot } from '$lib/story';
+import { entryId, type Block, type Entry, type ImageSlot } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { anchorFor, blockIndexOf } from '$lib/beats';
 import { busyEdit, editUi } from '$lib/editUi.svelte';
 

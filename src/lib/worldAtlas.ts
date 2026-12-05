@@ -12,7 +12,7 @@ import { PLACES } from '$lib/places';
 import { CHART_NODES } from '$lib/relations';
 import { IMAGES as RESEARCH_IMAGES } from '$lib/research';
 import { SCENES } from '$lib/scenes';
-import { chapters } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 import { SWORD_DEFS } from '$lib/swords';
 import { kindOf, WIKI_KINDS, WIKI_TOTAL } from '$lib/wiki';
 import { wikiBookCount, type WikiBookId } from '$lib/wikiBooks';

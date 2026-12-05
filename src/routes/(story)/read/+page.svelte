@@ -1,15 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import {
-		arcPageId,
-		chapters,
-		episodeChapterLabel,
-		episodeNumber,
-		isFlashEntry,
-		isPlate,
-		isPrologue,
-		entryId
-	} from '$lib/story';
+	import { arcPageId, episodeChapterLabel, episodeNumber, isFlashEntry, isPlate, isPrologue, entryId } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { chapterHeadedBy, episodeCrumbs, tocAnchor } from '$lib/tocTree';
 	import { reveal } from '$lib/reveal';
 	import ImageStack from '$lib/components/ImageStack.svelte';

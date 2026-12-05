@@ -8,13 +8,8 @@ import SUMMARIES from '$lib/data/scene-summaries.json';
 import { KINGDOMS, byId, nameOf, type Person } from '$lib/people';
 import { foldRoman } from '$lib/romanFold';
 import { plainText } from '$lib/speech';
-import {
-	chapters,
-	entryId,
-	entrySlug,
-	type Block,
-	type Entry
-} from '$lib/story';
+import { entryId, entrySlug, type Block, type Entry } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { clanOf, familyOf, formatYear, kindOf, lifespanOf } from '$lib/wiki';
 
 type PackedPerson = {

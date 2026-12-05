@@ -36,7 +36,6 @@ import {
 	KINGDOMS,
 	GROUP_ROSTERS,
 	byId,
-	nameHits,
 	nameOf,
 	isPlaceholderArt,
 	avatarOf,
@@ -59,8 +58,9 @@ import confirmedPortraits from '$lib/data/confirmed-portraits.json';
 import { CHART_NODES, TIE_META, tieOf, tieStages } from '$lib/relations';
 import { flowerKindOf } from '$lib/flowers';
 import { hasTerm } from '$lib/romanFold';
-import { peopleOfSlot } from '$lib/imagePeople';
-import { chapters, isFlashEntry, type Block } from '$lib/story';
+import { chapters, isFlashEntry } from '$lib/story';
+import { STORY_FACTS } from '$lib/storyFacts';
+import { aliasHits } from '$lib/storyWalk';
 import {
 	POLITIES_OF,
 	CIVILIZATION_IDS,
@@ -69,7 +69,6 @@ import {
 	type CivilizationId,
 	type Famous
 } from '$lib/civilizations';
-import { widgetPeople, widgetTexts } from '$lib/widgets';
 import { HOJOK_LORD_IDS } from './hojokCast';
 export type WikiKind =
 	| 'character'
@@ -1180,18 +1179,6 @@ export type WikiFilters = {
 const CHART_RANK = new Map(CHART_NODES.map((n) => [n.id, n.rank as number]));
 const CHART_ERA = new Map(CHART_NODES.map((n) => [n.id, n.era]));
 
-/** Each profile named in `text`, once, in reading order: `{ id, index, alias }`. */
-function aliasHits(text: string): { id: string; index: number; alias: string }[] {
-	const seen = new Set<string>();
-	const hits: { id: string; index: number; alias: string }[] = [];
-	for (const hit of nameHits(text)) {
-		if (seen.has(hit.id)) continue;
-		seen.add(hit.id);
-		hits.push(hit);
-	}
-	return hits;
-}
-
 /** A run of prose; `id` marks a wiki link to that profile. */
 export type WikiSegment = { text: string; id?: string };
 
@@ -1212,60 +1199,7 @@ export function linkSegments(text: string, selfId?: string): WikiSegment[] {
 	return segments;
 }
 
-/**
- * Build appearance counts once from the chronicle.
- * Dialogue / monologue `person` fields count 1 each; alias matches in free text
- * also increment (capped per text blob so a repeated name in one paragraph
- * does not dominate).
- */
-function buildAppearanceCounts(): Map<string, number> {
-	const counts = new Map<string, number>();
-	const bump = (id: string, n = 1) => {
-		if (!id || !byId.has(id)) return;
-		counts.set(id, (counts.get(id) ?? 0) + n);
-	};
-
-	function countText(text: string | undefined | null) {
-		if (!text) return;
-		for (const hit of aliasHits(text)) bump(hit.id);
-	}
-
-	function walkBlocks(blocks: Block[]) {
-		for (const b of blocks) {
-			if (b.kind === 'dialogue' || b.kind === 'monologue') {
-				if (b.person) bump(b.person, 2); // speaker credit weighs more than a mention
-			}
-			if (b.kind === 'dialogue') {
-				for (const line of b.lines ?? []) countText(line);
-				for (const line of b.en ?? []) countText(line);
-			} else if (b.kind === 'p' || b.kind === 'cite' || b.kind === 'quote' || b.kind === 'moral') {
-				countText(b.html);
-				countText(b.ko);
-			} else if (b.kind === 'monologue') {
-				countText(b.html);
-				countText(b.ko);
-			} else if (b.kind === 'hanja') {
-				countText(b.after);
-			} else if (b.kind === 'flashback') {
-				countText(b.title);
-				walkBlocks(b.blocks);
-			} else {
-				const t = widgetTexts(b);
-				for (const s of [...(t?.ko ?? []), ...(t?.en ?? [])]) countText(s);
-			}
-		}
-	}
-
-	for (const ch of chapters) {
-		for (const entry of ch.entries) {
-			walkBlocks(entry.blocks);
-		}
-	}
-
-	return counts;
-}
-
-const APPEARANCES = buildAppearanceCounts();
+const APPEARANCES = new Map(Object.entries(STORY_FACTS.appearances));
 
 export function appearanceCount(id: string): number {
 	return APPEARANCES.get(id) ?? 0;
@@ -1286,70 +1220,7 @@ export function relevanceScore(p: Person): number {
 	return score;
 }
 
-/** Stock chorus voices — speak often, not anyone's story. Same set as `entryCast`. */
-const STORY_STOCK = new Set(['courtmaid', 'herald', 'haenyeo', 'narrator', 'messenger']);
-
-/**
- * Entry title → person ids who appear in that episode (speakers, PersonCards,
- * still `people`, explicit `cast`, and alias hits in prose). Built once at
- * module load in chronicle reading order.
- */
-function buildStoryCastIndex(): Map<string, Set<string>> {
-	const index = new Map<string, Set<string>>();
-
-	const add = (set: Set<string>, id: string | undefined | null) => {
-		if (!id || !byId.has(id) || STORY_STOCK.has(id)) return;
-		set.add(id);
-	};
-
-	function countText(text: string | undefined | null, set: Set<string>) {
-		if (!text) return;
-		for (const hit of aliasHits(text)) add(set, hit.id);
-	}
-
-	function walkBlocks(blocks: Block[], set: Set<string>) {
-		for (const b of blocks) {
-			if (b.kind === 'dialogue' || b.kind === 'monologue') {
-				if (b.person) add(set, b.person);
-			}
-			for (const id of widgetPeople(b)) add(set, id);
-			if (b.kind === 'dialogue') {
-				for (const line of b.lines ?? []) countText(line, set);
-				for (const line of b.en ?? []) countText(line, set);
-			} else if (b.kind === 'p' || b.kind === 'cite' || b.kind === 'quote' || b.kind === 'moral') {
-				countText(b.html, set);
-				countText(b.ko, set);
-			} else if (b.kind === 'monologue') {
-				countText(b.html, set);
-				countText(b.ko, set);
-			} else if (b.kind === 'hanja') {
-				countText(b.after, set);
-			} else if (b.kind === 'flashback') {
-				countText(b.title, set);
-				walkBlocks(b.blocks, set);
-			} else {
-				const t = widgetTexts(b);
-				for (const s of [...(t?.ko ?? []), ...(t?.en ?? [])]) countText(s, set);
-			}
-		}
-	}
-
-	for (const ch of chapters) {
-		for (const entry of ch.entries) {
-			const set = new Set<string>();
-			for (const id of entry.cast ?? []) add(set, id);
-			walkBlocks(entry.blocks, set);
-			for (const slot of entry.images ?? []) {
-				for (const id of peopleOfSlot(slot.id, slot.people)) add(set, id);
-			}
-			if (set.size) index.set(entry.title, set);
-		}
-	}
-
-	return index;
-}
-
-const STORY_CAST = buildStoryCastIndex();
+const STORY_CAST = new Map(Object.entries(STORY_FACTS.cast).map(([title, ids]) => [title, new Set(ids)]));
 
 /** People, places and groups named inside an episode whose kinds include myth. */
 const MYTH_IDS: ReadonlySet<string> = (() => {

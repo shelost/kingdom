@@ -16,7 +16,10 @@
 	} from '$lib/imageGrades';
 	import { fetchGradeStore, postGrade, snapshotCueGrade } from '$lib/gradeSave';
 	import { EMPTY_PROMPT_HOUSE, rebuildPromptHouse, type PromptHouse } from '$lib/promptHouse';
-	import { chapters, type ImageSlot } from '$lib/story';
+	import { type ImageSlot } from '$lib/story';
+	import { chapters } from '$lib/storyWithImages';
+	// Live chapters, so the catalogue follows this session's edits to the script.
+	import { chapters as liveChapters } from '$lib/storyFull';
 	import { selfGradeAllSequences, selfGradeFromSlot } from '$lib/selfGrade';
 
 	let { data } = $props();
@@ -37,7 +40,7 @@
 	}
 
 	let catalog = $state.raw(
-		withPrompts(flattenStoryImages().filter((im) => !!im.displayArt))
+		withPrompts(flattenStoryImages(liveChapters).filter((im) => !!im.displayArt))
 	);
 	let store = $state.raw<ImageGradeStore>(EMPTY_GRADE_STORE);
 	let house = $state.raw<PromptHouse>(EMPTY_PROMPT_HOUSE);
@@ -49,7 +52,7 @@
 
 	if (import.meta.hot) {
 		import.meta.hot.accept(() => {
-			catalog = withPrompts(flattenStoryImages().filter((im) => !!im.displayArt));
+			catalog = withPrompts(flattenStoryImages(liveChapters).filter((im) => !!im.displayArt));
 		});
 	}
 

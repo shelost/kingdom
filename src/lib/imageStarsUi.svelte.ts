@@ -11,7 +11,7 @@ import {
 	writeLocalStars,
 	type ImageStarStore
 } from '$lib/imageStars';
-import { chapters } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 import { artAttachmentKey } from '$lib/storyImages';
 
 export const stars = new SvelteSet<string>();

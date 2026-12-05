@@ -2,7 +2,8 @@
  * Lines for `/quotes`: the chronicle's iconic mouths, the record cards,
  * and (in the browser) whatever the reader starred from a highlight.
  */
-import { chapters, entryId, type Block } from '$lib/story';
+import { entryId, type Block } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { byId } from '$lib/people';
 import { plainText } from '$lib/speech';
 

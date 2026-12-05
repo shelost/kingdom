@@ -11,6 +11,8 @@
 import { plateYear, storiesOf, type Block, type Entry, type ImageSlot } from '$lib/story';
 import { byId, KINGDOMS, type Person } from '$lib/people';
 import { PARTS, wordsIn, type DirectoryEpisode } from '$lib/episodeDirectory';
+// The timeline reads the script at load (event lengths, flashback years).
+import { fullEntry } from '$lib/storyFull';
 import KEY_EVENTS from '$lib/data/key-events.json';
 import { arcLabelAt } from '$lib/tocTree';
 import { displayArtOf } from '$lib/cueArt';
@@ -162,7 +164,7 @@ function stillsOfEvent(spec: EventSpec, covers: EventCover[]): EventStill[] {
 function peopleOfEvent(spec: EventSpec, covers: EventCover[], year: number): Person[] {
 	const ids = spec.people?.length
 		? spec.people
-		: [...new Set(covers.flatMap((c) => entryCast(c.ep.entry, year, c.full ? 4 : 2).map((m) => m.id)))];
+		: [...new Set(covers.flatMap((c) => entryCast(fullEntry(c.ep.entry), year, c.full ? 4 : 2).map((m) => m.id)))];
 	return ids.flatMap((id) => {
 		const p = byId.get(id);
 		return p ? [p] : [];
@@ -270,7 +272,7 @@ type Draft = {
 };
 
 function draftOf(ep: DirectoryEpisode, column: number): Draft | null {
-	const entry: Entry = ep.entry;
+	const entry: Entry = fullEntry(ep.entry);
 	const own = yearsIn(entry.year);
 	if (!own.length) return null;
 	const top = entry.blocks.flatMap(plateYears);
@@ -473,7 +475,7 @@ function eventsOf(scale: (t: number) => number): TimelineEvent[] {
 			const covers = e.covers.flatMap((c): EventCover[] => {
 				const ep = episodeOfCover(c.ep, byTitle);
 				if (!ep) return [];
-				const words = coverWords(ep.entry.blocks, c);
+				const words = coverWords(fullEntry(ep.entry).blocks, c);
 				return [{ ep, full: !c.brief && words !== null && words >= FULL_WORDS }];
 			});
 			covers.sort((a, b) => Number(b.full) - Number(a.full));

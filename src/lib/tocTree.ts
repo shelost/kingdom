@@ -4,8 +4,9 @@ import {
 	entryId,
 	episodeNumber,
 	isPrologue,
-	type Chapter as Arc,
-	type Entry
+	type ChapterInfo as Arc,
+	type ChapterOf,
+	type EntryInfo as Entry
 } from '$lib/story';
 import {
 	episodeKindsOf,
@@ -206,7 +207,7 @@ export function episodeCrumbs(arcIndex: number, entryIndex: number, ko = false):
 }
 
 /** Spine rows: Chapter heads plus episodes outside every Chapter. */
-export function spineEntries(arc: Arc): Entry[] {
+export function spineEntries<E extends Entry>(arc: ChapterOf<E>): E[] {
 	return arc.entries.filter((en) => {
 		const c = chapterOf(arc.id, en.title);
 		return !c || c.titles[0] === en.title;

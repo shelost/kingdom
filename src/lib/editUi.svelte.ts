@@ -56,7 +56,7 @@ export function filterVisibleCues<T extends { id: string; hidden?: boolean }>(it
 async function markCueRemoved(slotId: string) {
 	editUi.removedCueIds.add(slotId);
 	/* Best-effort mutate imported story so any non-filtered readers drop the slot. */
-	const { chapters } = await import('$lib/story');
+	const { chapters } = await import('$lib/storyWithImages');
 	for (const ch of chapters) {
 		for (const entry of ch.entries ?? []) {
 			const images = entry.images;

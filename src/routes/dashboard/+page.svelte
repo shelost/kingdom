@@ -11,7 +11,8 @@
 	import EpisodeArc from '$lib/components/EpisodeArc.svelte';
 	import data from '$lib/data/episode-scores.json';
 	import type { ArcBeat, ArcNode, ArcReview } from '$lib/episodeArc';
-	import { chapters, entryId, type Entry } from '$lib/story';
+	import { entryId, type Entry } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { episodeQueryId, episodes } from '$lib/reading.svelte';
 	import { episodeThumbnail } from '$lib/thumbnail.svelte';
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';

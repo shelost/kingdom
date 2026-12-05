@@ -4,6 +4,7 @@
 	import { storyImg } from '$lib/img';
 	import { realArtFramesOf } from '$lib/storyImages';
 	import { isNsfwCueImage } from '$lib/nsfwCue';
+	import { fullEntry } from '$lib/storyFull';
 
 	let { next, ko = false }: { next: EpisodeCue; ko?: boolean } = $props();
 
@@ -11,7 +12,8 @@
 	const MAX_FRAMES = 12;
 
 	let frames = $derived.by(() => {
-		const entry = episodeContextOf(next.id)?.entry;
+		const info = episodeContextOf(next.id)?.entry;
+		const entry = info && fullEntry(info);
 		return (entry?.images ?? [])
 			.filter((slot) => !isNsfwCueImage(slot))
 			.flatMap((slot) => realArtFramesOf(slot).slice(0, 1))

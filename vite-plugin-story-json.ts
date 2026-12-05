@@ -8,6 +8,54 @@ const PEOPLE = path.resolve('src/lib/data/image-people.json');
 const INVENTORY = path.resolve('src/lib/tempArtInventory.ts');
 const SCENES = path.resolve('src/lib/scenes.ts');
 const VIRTUAL = '\0compact-story-json';
+/**
+ * The chronicle in three parts, so a page pays only for what it shows: `index` (chapters and
+ * episodes without their stills or script, ~30 KB), `images` (every entry's stills) and `blocks`
+ * (every entry's script). The two heavy parts are arrays aligned with the index, chapter by entry.
+ */
+const PARTS = ['index', 'images', 'blocks'] as const;
+type Part = (typeof PARTS)[number];
+const PART_ID = (part: Part) => `virtual:story/${part}`;
+const PART_VIRTUAL = (part: Part) => `\0story-part-${part}`;
+const FACTS_ID = 'virtual:story/facts';
+const FACTS_VIRTUAL = '\0story-facts';
+const FACTS_SOURCE = 'src/lib/storyFacts.build.ts';
+
+/** What `storyFacts.build.ts` reaches of SvelteKit, for the one run at build time. */
+const APP_SHIMS: Record<string, string> = {
+	'$app/environment': 'export const browser = false, dev = false, building = true, version = "";',
+	'$app/paths': 'export const base = "", assets = ""; export const resolve = (p) => p, asset = (p) => p;'
+};
+
+/**
+ * Run `storyFacts.build.ts` once in Node and return the facts as a module.
+ * Its imports are compiled by a small Vite of their own: this plugin for the
+ * script, Svelte for the `.svelte.ts` runes, and shims for `$app/*`.
+ */
+async function bakeFacts(root: string): Promise<string> {
+	const { runnerImport } = await import('vite');
+	const { svelte } = await import('@sveltejs/vite-plugin-svelte');
+	const shim = '\0story-facts-shim:';
+	const { module } = await runnerImport<{ computeStoryFacts: () => unknown }>(path.join(root, FACTS_SOURCE), {
+		root,
+		configFile: false,
+		logLevel: 'warn',
+		resolve: { alias: { $lib: path.join(root, 'src/lib') } },
+		plugins: [
+			{
+				// The facts are what this run makes: modules here read them only lazily, so a stub breaks the loop.
+				name: 'story-facts-app-shims',
+				enforce: 'pre',
+				resolveId: (id) => (id in APP_SHIMS || id === FACTS_ID ? shim + id : undefined),
+				load: (id) =>
+					id === shim + FACTS_ID ? 'export default {};' : id.startsWith(shim) ? APP_SHIMS[id.slice(shim.length)] : undefined
+			},
+			compactStoryJson(),
+			svelte({ configFile: false, compilerOptions: { runes: true } })
+		]
+	});
+	return `export default ${JSON.stringify(module.computeStoryFacts())}`;
+}
 
 /** Same heuristic as `isNsfwCueImage` — bake flags when stripping prompts. */
 const NSFW_HINT =
@@ -57,19 +105,49 @@ function slimStoryForClient(data: unknown): unknown {
  */
 export function compactStoryJson(): Plugin {
 	let cachedCode: string | null = null;
+	let cachedParts: Record<Part, string> | null = null;
 	let cachedMtime = 0;
 
-	function build(): string {
-		const raw = JSON.parse(fs.readFileSync(STORY, 'utf8'));
-		const compact = JSON.stringify(slimStoryForClient(raw));
-		// Object literal, not a JSON.parse(string) — half the payload, faster SSR.
-		return `export default ${compact}`;
+	function slim(): unknown {
+		return slimStoryForClient(JSON.parse(fs.readFileSync(STORY, 'utf8')));
 	}
+
+	function build(): string {
+		// Object literal, not a JSON.parse(string) — half the payload, faster SSR.
+		return `export default ${JSON.stringify(slim())}`;
+	}
+
+	function buildParts(): Record<Part, string> {
+		const chapters = slim() as { entries: Record<string, unknown>[] }[];
+		const pick = (key: 'images' | 'blocks') => chapters.map((ch) => ch.entries.map((en) => en[key] ?? []));
+		const images = pick('images');
+		const blocks = pick('blocks');
+		const index = chapters.map((ch) => ({
+			...ch,
+			entries: ch.entries.map((en) => {
+				const { images: _i, blocks: _b, ...rest } = en;
+				return rest;
+			})
+		}));
+		const code = (v: unknown) => `export default ${JSON.stringify(v)}`;
+		return { index: code(index), images: code(images), blocks: code(blocks) };
+	}
+
+	const EMPTY_MAP = { version: 3, sources: [], names: [], mappings: '' };
+	let command: 'build' | 'serve' = 'serve';
+	let root = process.cwd();
+	let baked: Promise<string> | null = null;
 
 	return {
 		name: 'compact-story-json',
 		enforce: 'pre',
+		configResolved(config) {
+			command = config.command;
+			root = config.root;
+		},
 		resolveId(source, importer) {
+			if (source === FACTS_ID) return FACTS_VIRTUAL;
+			for (const part of PARTS) if (source === PART_ID(part)) return PART_VIRTUAL(part);
 			const bare = source.split('?')[0];
 			if (!bare.endsWith('story.json')) return;
 			const resolved = importer
@@ -78,7 +156,25 @@ export function compactStoryJson(): Plugin {
 			if (path.normalize(resolved) === path.normalize(STORY)) return VIRTUAL;
 			if (bare.replaceAll('\\', '/').endsWith('src/lib/data/story.json')) return VIRTUAL;
 		},
-		load(id) {
+		async load(id) {
+			if (id === FACTS_VIRTUAL) {
+				// Dev computes from the live script, so edits show at once; the build bakes once for client and server.
+				if (command === 'serve') {
+					return `import { computeStoryFacts } from '/${FACTS_SOURCE}';\nexport default computeStoryFacts();`;
+				}
+				baked ??= bakeFacts(root);
+				return { code: await baked, map: EMPTY_MAP };
+			}
+			const part = PARTS.find((p) => id === PART_VIRTUAL(p));
+			if (part) {
+				const mtime = fs.statSync(STORY).mtimeMs;
+				if (!cachedParts || cachedMtime !== mtime) {
+					cachedParts = buildParts();
+					cachedCode = null;
+					cachedMtime = mtime;
+				}
+				return { code: cachedParts[part], map: EMPTY_MAP };
+			}
 			if (id !== VIRTUAL) return;
 			const mtime = fs.statSync(STORY).mtimeMs;
 			if (cachedCode && cachedMtime === mtime) {
@@ -88,6 +184,7 @@ export function compactStoryJson(): Plugin {
 				};
 			}
 			cachedCode = build();
+			cachedParts = null;
 			cachedMtime = mtime;
 			return {
 				code: cachedCode,
@@ -99,19 +196,20 @@ export function compactStoryJson(): Plugin {
 		handleHotUpdate({ file, server }) {
 			/* The virtual module is never the watched file, so it must be invalidated
 			   by hand on every write or the next page load serves the old chronicle. */
-			const mod =
-				path.normalize(file) === path.normalize(STORY)
-					? server.moduleGraph.getModuleById(VIRTUAL)
-					: undefined;
-			if (mod) {
+			const isStory = path.normalize(file) === path.normalize(STORY);
+			const mods = isStory
+				? [VIRTUAL, ...PARTS.map(PART_VIRTUAL)].map((id) => server.moduleGraph.getModuleById(id)).filter((m) => !!m)
+				: [];
+			if (isStory) {
 				cachedCode = null;
+				cachedParts = null;
 				cachedMtime = 0;
-				server.moduleGraph.invalidateModule(mod);
+				for (const m of mods) server.moduleGraph.invalidateModule(m);
 			}
 			/* Edit-mode saves already patched client state. Pushing the update
 			   remounts the page and jumps to top. */
 			if (isChroniclePersist(file) && chronicleHmrSkipArmed()) return [];
-			if (mod) return [...mod.importers];
+			if (mods.length) return mods.flatMap((m) => [...m.importers]);
 		}
 	};
 }

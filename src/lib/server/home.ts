@@ -12,7 +12,8 @@ import { avatarOf, byId, KINGDOMS, nameOf, PROFILES, type Person } from '$lib/pe
 import { volumeCover } from '$lib/posters.svelte';
 import { episodes, episodeNavLabel, episodeQueryId } from '$lib/reading.svelte';
 import { spineColor } from '$lib/spine.svelte';
-import { chapters, type Block } from '$lib/story';
+import { type Block } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { partStills, storyStills } from '$lib/thumbnail.svelte';
 import { WORLD_PLACES, WORLD_STILLS, WORLD_WIKI, WORLD_WORDS } from '$lib/worldAtlas';
 

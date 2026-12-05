@@ -6,7 +6,8 @@
  * a whisper, a close-up). Failing that, a still whose speaker talks within a
  * few blocks of its anchor borrows that line. A slot's own `say` overrides both.
  */
-import { chapters, type Block, type ImageSlot } from './story';
+import { type Block, type ImageSlot } from './story';
+import { chapters } from './storyFull';
 import { peopleOfSlot } from './imagePeople';
 import { byId } from './people';
 

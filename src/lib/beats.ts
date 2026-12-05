@@ -1,4 +1,4 @@
-import { chapters, isPlate, type Block, type Entry, type ImageSlot } from '$lib/story';
+import { isPlate, type Block, type Entry, type ImageSlot } from '$lib/story';
 import { restoredIds } from '$lib/orphanRestore.svelte';
 import { widgetText } from '$lib/widgets';
 
@@ -139,18 +139,6 @@ export function withoutTucked<E extends Pick<Entry, 'blocks' | 'images'>>(entry:
 	const kept = images.filter((im) => !isTuckedOrphan(entry.blocks ?? [], im));
 	if (kept.length === images.length) return entry;
 	return { ...entry, images: kept };
-}
-
-/** Whether this cue is currently tucked. False when the id is not a story slot. */
-export function slotIsTucked(slotId: string): boolean {
-	for (const ch of chapters) {
-		for (const entry of ch.entries ?? []) {
-			const slot = entry.images?.find((s) => s.id === slotId);
-			if (!slot) continue;
-			return isTuckedOrphan(entry.blocks ?? [], slot);
-		}
-	}
-	return false;
 }
 
 /** Accepts a full entry or a flashback slice (`blocks` + `images` only). */

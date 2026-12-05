@@ -6,7 +6,8 @@ import { browser } from '$app/environment';
 import { resolve } from '$app/paths';
 import { editUi } from '$lib/editUi.svelte';
 import { displayArtOf, scriptArtFramesOf, type ArtDisplayPrefer, type ScriptArtFrame } from '$lib/cueArt';
-import { chapters, type ImageSlot } from '$lib/story';
+import { type ImageSlot } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 import {
 	type StillEditCapabilities,
 	type StillEditOp,

@@ -2,7 +2,8 @@
  * Every image slot in the chronicle by id, with the episode it lives in, for
  * readers that borrow stills across episodes (the prologue's emotion galleries).
  */
-import { chapters, entryId, type ImageSlot } from './story';
+import { entryId, type ImageSlot } from './story';
+import { chapters } from './storyWithImages';
 
 export interface IndexedSlot {
 	slot: ImageSlot;

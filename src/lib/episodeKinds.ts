@@ -1,4 +1,4 @@
-import { isFlashEntry, type Entry } from '$lib/story';
+import { isFlashEntry, type EntryInfo as Entry } from '$lib/story';
 import {
 	EPISODE_TITLE_TYPE_META,
 	type EpisodeKind,

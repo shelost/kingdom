@@ -10,7 +10,8 @@
 	import SceneWeather from '$lib/components/SceneWeather.svelte';
 	import EffectPreview from '$lib/components/EffectPreview.svelte';
 	import { EFFECTS, EFFECT_KINDS, effectSearchText, type Effect, type EffectKind } from '$lib/effects';
-	import { chapters, entryId, type Block, type Chapter } from '$lib/story';
+	import { entryId, type Block, type Chapter } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { laterEntry } from '$lib/later/entry';
 	import { sceneMoods, type SceneMood } from '$lib/sceneMood';
 	import { sceneReveal } from '$lib/sceneReveal';

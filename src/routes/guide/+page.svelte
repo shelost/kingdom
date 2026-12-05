@@ -5,7 +5,7 @@
 	import Blocks from '$lib/components/Blocks.svelte';
 	import VolumePreview from '$lib/components/books/VolumePreview.svelte';
 	import { VOLUMES } from '$lib/books';
-	import { chapters } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { onceInView } from '$lib/inView';
 	import { collectWidgets, type WidgetInstance, type WidgetKind } from '$lib/widgets';
 

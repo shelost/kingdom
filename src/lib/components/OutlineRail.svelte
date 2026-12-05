@@ -2,7 +2,8 @@
 	import gsap from 'gsap';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import type { Attachment } from 'svelte/attachments';
-	import { chapters, outlineOf } from '$lib/story';
+	import { outlineOf } from '$lib/story';
+	import { chapters } from '$lib/storyFull';
 	import { animating } from '$lib/motionUi.svelte';
 	import {
 		episodes,

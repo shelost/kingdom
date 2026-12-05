@@ -490,13 +490,37 @@ export interface Chapter {
 	entries: Entry[];
 }
 
-import raw from './data/story.json';
+/** An episode as the chronicle's index has it: everything but its stills and its script. */
+export type EntryInfo = Omit<Entry, 'images' | 'blocks'>;
+/** An episode with its stills but not its script (`$lib/storyWithImages`). */
+export type EntryWithImages = EntryInfo & Pick<Entry, 'images'>;
+/** A chapter whose entries carry `E`. */
+export type ChapterOf<E> = Omit<Chapter, 'entries'> & { entries: E[] };
+export type ChapterInfo = ChapterOf<EntryInfo>;
+
+/*
+ * The chronicle loads in three parts (vite-plugin-story-json.ts). This module holds only the index,
+ * small enough for every page: titles, ids, years, places, flags. A view that shows stills imports
+ * `chapters` from `$lib/storyWithImages`; one that reads the script, from `$lib/storyFull`. Those
+ * lay their part onto these same entry objects, so every view shares one set of entries.
+ */
+import raw from 'virtual:story/index';
+const RAW = raw as unknown as ChapterInfo[];
 
 /** Hidden entries stay in the file and drop out of the book until the flag is lifted. */
-export const chapters = (raw as unknown as Chapter[]).map((chapter) => ({
+export const chapters: ChapterInfo[] = RAW.map((chapter) => ({
 	...chapter,
 	entries: chapter.entries.filter((entry) => !entry.hidden)
 }));
+
+/** Lay one heavy part of the chronicle onto the index's entries, in place. */
+export function attachStoryPart(key: 'images' | 'blocks', part: unknown[][][]): void {
+	RAW.forEach((chapter, i) =>
+		chapter.entries.forEach((entry, j) => {
+			(entry as Record<string, unknown>)[key] = part[i]?.[j] ?? [];
+		})
+	);
+}
 
 /** Whole-entry memory band — `flash` or the explicit `flashback` alias. */
 export function isFlashEntry(entry: Pick<Entry, 'flash' | 'flashback'>) {

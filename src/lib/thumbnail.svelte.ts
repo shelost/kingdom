@@ -5,7 +5,8 @@
  * Edit mode's "Set as thumbnail" writes story.json through /api/thumbnail.
  */
 import { resolve } from '$app/paths';
-import { chapters, entryId, type Entry, type ImageSlot } from '$lib/story';
+import { entryId, type EntryWithImages as Entry, type ImageSlot } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 import { tempLayerOf } from '$lib/cueArt';
 import { busyEdit, filterVisibleCues } from '$lib/editUi.svelte';
 import { filterNsfw } from '$lib/nsfwUi.svelte';

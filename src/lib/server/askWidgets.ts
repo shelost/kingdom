@@ -5,7 +5,7 @@
 
 import { byId } from '$lib/people';
 import { plainText } from '$lib/speech';
-import { chapters } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { collectWidgets, storyWidgetId, widgetPeople, widgetSearchText, widgetType, type WidgetInstance } from '$lib/widgets';
 import { askNorm, askScore, askTokens } from '$lib/server/askCorpus';
 

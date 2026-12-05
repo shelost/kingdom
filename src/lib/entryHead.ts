@@ -3,7 +3,7 @@
  * 등장인물 cast list under the title.
  */
 
-import { isFlashEntry, type Block, type Entry } from '$lib/story';
+import { isFlashEntry, type Block, type EntryInfo as Entry, type Entry as FullEntry } from '$lib/story';
 import { EPISODE_KIND_META, episodeKindsOf } from '$lib/episodeKinds';
 import { FLAG_LABEL, flagOf, flagSrc } from '$lib/flags';
 import { peopleOfSlot } from '$lib/imagePeople';
@@ -67,7 +67,7 @@ function plain(html: string): string {
 }
 
 /** One-line plot for a poster: `logline`, else the first narration beat. */
-export function episodeLogline(en: Entry, ko: boolean): string {
+export function episodeLogline(en: FullEntry, ko: boolean): string {
 	if (en.logline) return ko ? en.logline.ko || en.logline.en : en.logline.en;
 	for (const b of en.blocks) {
 		if (b.kind === 'p' && !b.nsfw && b.html.trim()) {
@@ -137,7 +137,7 @@ function scoreSpeakers(blocks: Block[], score: Map<string, number>) {
 	}
 }
 
-function castIds(en: Entry, limit: number): string[] {
+function castIds(en: FullEntry, limit: number): string[] {
 	if (en.cast?.length) return en.cast.slice(0, limit);
 	const score = new Map<string, number>();
 	scoreSpeakers(en.blocks, score);
@@ -161,7 +161,7 @@ function castIds(en: Entry, limit: number): string[] {
  * The few people an episode is about, named and painted as they first speak in
  * it: an heir under a living king is still the prince, a card's look holds.
  */
-export function entryCast(en: Entry, year: number | null = null, limit = 5): CastMember[] {
+export function entryCast(en: FullEntry, year: number | null = null, limit = 5): CastMember[] {
 	const out: CastMember[] = [];
 	const standing = standings(en.blocks, year);
 	for (const id of castIds(en, limit)) {

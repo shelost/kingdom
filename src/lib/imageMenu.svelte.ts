@@ -11,9 +11,20 @@ import { cueSlotOf, isStarred, starKey } from '$lib/imageStarsUi.svelte';
 import { isThumbnail, setThumbnail } from '$lib/thumbnail.svelte';
 import { setCueHidden } from '$lib/hiddenCues.svelte';
 import { lineNear, sayOf, type Say } from '$lib/comicSay';
-import { slotIsTucked } from '$lib/beats';
+import { STORY_FACTS } from '$lib/storyFacts';
 import { commitCrop, cueLayoutOf, cueMove, setCueSay, setCueWide } from '$lib/cueLayout.svelte';
-import { restoreOrphans } from '$lib/orphanRestore.svelte';
+import { restoredIds, restoreOrphans } from '$lib/orphanRestore.svelte';
+
+let tucked: Set<string> | null = null;
+
+/**
+ * Whether this cue is tucked (no anchor in the script). Baked at build; a
+ * restore this session takes effect at once. False when the id is not a slot.
+ */
+function slotIsTucked(slotId: string): boolean {
+	tucked ??= new Set(STORY_FACTS.tucked);
+	return tucked.has(slotId) && !restoredIds.has(slotId);
+}
 
 /** Shape chips on the edit menu. `null` is the picture's own frame. */
 export const CUE_SHAPES: { label: string; ratio: number | null }[] = [

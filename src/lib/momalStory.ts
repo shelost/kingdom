@@ -2,7 +2,8 @@
  * Client lookup of a book widget by its `storyWidgetId`, for Momal's `story` widget.
  * Loaded on demand so the corner shell does not pull the whole story bundle.
  */
-import { chapters, entryId } from '$lib/story';
+import { entryId } from '$lib/story';
+import { chapters } from '$lib/storyFull';
 import { collectWidgets, storyWidgetId, widgetType, type WidgetInstance } from '$lib/widgets';
 
 let byKey: Map<string, WidgetInstance> | null = null;

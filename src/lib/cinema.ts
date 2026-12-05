@@ -16,7 +16,7 @@ import { liveDisplayArt } from '$lib/stillEditUi.svelte';
 import { entryForReading, nsfwAllowed } from '$lib/nsfwUi.svelte';
 import { PLACES } from '$lib/places';
 import { episodes, resolveEpisodeIndex } from '$lib/reading.svelte';
-import { chapters, entryId, EPISODE_COUNT, episodeOrdinal, type Chapter, type Entry } from '$lib/story';
+import { chapters, entryId, EPISODE_COUNT, episodeOrdinal, type ChapterInfo, type Entry, type EntryInfo } from '$lib/story';
 import { staticAsset } from '$lib/staticAsset.svelte';
 import { arcLabelAt } from '$lib/tocTree';
 
@@ -32,10 +32,10 @@ export interface EpisodeCue {
 export interface EpisodeContext {
 	/** canonical entry id — `chapterId-slug`, the key the TOC and hashes use */
 	id: string;
-	chapter: Chapter;
+	chapter: ChapterInfo;
 	/** Arc label plus Arc title — `Arc 3 · Iron Will`; just `Prologue` when the title repeats the label. */
 	season: string;
-	entry: Entry;
+	entry: EntryInfo;
 	/** running episode ordinal in the whole run, the same number the TOC shows; 0 for the unnumbered prologue */
 	episode: number;
 	episodeCount: number;
@@ -49,7 +49,7 @@ function seasonOf(chapterIndex: number): string {
 	return title && title !== label ? `${label} · ${title}` : label;
 }
 
-function cueOf(chapter: Chapter, entryIndex: number): EpisodeCue | null {
+function cueOf(chapter: ChapterInfo, entryIndex: number): EpisodeCue | null {
 	const entry = chapter.entries[entryIndex];
 	if (!entry) return null;
 	return { id: entryId(chapter.id, entry.title), title: entry.title, subtitle: entry.subtitle };

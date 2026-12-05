@@ -3,7 +3,7 @@
  * Same-night retellings (Bihyung and Yongsu covering one another) are not devices.
  * A question answered in the same scene is not a device.
  */
-import { chapters } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 
 export type Kind = 'foreshadow' | 'object' | 'gun' | 'pov' | 'continued';
 

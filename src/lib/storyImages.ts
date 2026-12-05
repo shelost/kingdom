@@ -4,7 +4,6 @@
  */
 
 import { buildBeats } from '$lib/beats';
-import { widgetText } from '$lib/widgets';
 import {
 	displayArtOf,
 	finalArtOf,
@@ -19,7 +18,17 @@ import {
 import { IMAGE_PEOPLE } from '$lib/imagePeople';
 import { avatarOf, byId, isPlaceholderArt, nameOf, PROFILES } from '$lib/people';
 import { entryPlace } from '$lib/places';
-import { chapters, type Block, type Chapter, type Entry, type ImageSlot } from '$lib/story';
+import { type Block, type Chapter, type ChapterOf, type Entry, type EntryWithImages, type ImageSlot } from '$lib/story';
+import { chapters as imageChapters } from '$lib/storyWithImages';
+import { STORY_FACTS } from '$lib/storyFacts';
+import {
+	blockIndexForSlot,
+	cueContextFrom,
+	personIdsNear,
+	placeContextAt,
+	placeIdsInBlocks,
+	stripHtml
+} from '$lib/storyWalk';
 import { TEMP_ART_BY_ID } from '$lib/tempArtInventory';
 import { isNsfwCueImage } from '$lib/nsfwCue';
 import { SvelteSet } from 'svelte/reactivity';
@@ -108,77 +117,18 @@ export interface OrphanedImage {
 	kind: 'temp' | 'story';
 }
 
-/** Plain text of a block — for cue context labels. */
-function textOf(b: Block): string {
-	switch (b.kind) {
-		case 'p':
-		case 'cite':
-		case 'quote':
-		case 'moral':
-		case 'monologue':
-			return stripHtml(b.html + ' ' + (b.ko ?? ''));
-		case 'dialogue':
-			return [...b.lines, ...(b.en ?? [])].join(' ');
-		case 'verse':
-			return b.lines.join(' ');
-		case 'hanja':
-			return b.chars.map((c) => c.char + ' ' + c.gloss).join(' ') + ' ' + [b.name, b.note, b.after].filter(Boolean).join(' ');
-		case 'map':
-			return [b.title, b.caption, b.ko].filter(Boolean).join(' ');
-		case 'card':
-			return [b.write, b.sub, b.role, b.caption, b.ko].filter(Boolean).join(' ');
-		case 'term':
-			return [b.hanja, b.reading, b.term, b.html, b.ko].filter(Boolean).join(' ');
-		case 'flashback':
-			return [b.title, b.year].filter(Boolean).join(' ');
-		case 'table':
-			return [...b.head, ...b.rows.flat()].join(' ');
-		case 'formation':
-			return [b.title, b.note, ...b.sides.flatMap((s) => [s.name, ...s.units.map((u) => u.label)])]
-				.filter(Boolean)
-				.join(' ');
-		case 'diagram':
-			return [b.title, b.caption, b.ko].filter(Boolean).join(' ');
-		default:
-			return stripHtml(widgetText(b));
-	}
-}
-
-function stripHtml(s: string): string {
-	return s
-		.replace(/<[^>]+>/g, ' ')
-		.replace(/\s+/g, ' ')
-		.trim();
-}
-
-function personIdsNear(blocks: Block[]): string[] {
-	const ids: string[] = [];
-	for (const b of blocks) {
-		if (b.kind === 'dialogue' || b.kind === 'monologue') {
-			const id = b.person;
-			if (id && !ids.includes(id)) ids.push(id);
-		}
-		if (b.kind === 'flashback') {
-			for (const nested of b.blocks) {
-				if (
-					(nested.kind === 'dialogue' || nested.kind === 'monologue') &&
-					nested.person &&
-					!ids.includes(nested.person)
-				) {
-					ids.push(nested.person);
-				}
-			}
-		}
-	}
-	return ids;
-}
-
 function normalizeRefPath(p: string): string {
 	return p.startsWith('/') ? p : `/${p}`;
 }
 
 /** Explicit `refs` on the slot, else avatars of people/places near the beat. */
-function refsFor(slot: ImageSlot, entry: Entry, beatBlocks: Block[], year: number | null): StoryImageRef[] {
+function refsFor(
+	slot: ImageSlot,
+	entry: Pick<Entry, 'place'>,
+	beatNear: string[],
+	entryNear: () => string[],
+	year: number | null
+): StoryImageRef[] {
 	const out: StoryImageRef[] = [];
 	const seen = new Set<string>();
 
@@ -199,7 +149,7 @@ function refsFor(slot: ImageSlot, entry: Entry, beatBlocks: Block[], year: numbe
 		return out;
 	}
 
-	for (const id of personIdsNear(beatBlocks)) {
+	for (const id of beatNear) {
 		const p = byId.get(id);
 		if (!p) continue;
 		push(avatarOf(p, undefined, year), nameOf(p, year), id);
@@ -207,7 +157,7 @@ function refsFor(slot: ImageSlot, entry: Entry, beatBlocks: Block[], year: numbe
 
 	// Anyone else speaking in the entry (fallback when the beat has no dialogue).
 	if (!out.length) {
-		for (const id of personIdsNear(entry.blocks ?? [])) {
+		for (const id of entryNear()) {
 			const p = byId.get(id);
 			if (!p) continue;
 			push(avatarOf(p, undefined, year), nameOf(p, year), id);
@@ -220,66 +170,7 @@ function refsFor(slot: ImageSlot, entry: Entry, beatBlocks: Block[], year: numbe
 	return out.slice(0, 6);
 }
 
-/** Place ids named on a beat: intro cards, jump plates, and map excerpts. */
-function placeIdsInBlocks(blocks: Block[]): string[] {
-	const ids: string[] = [];
-	const add = (id?: string) => {
-		if (id && !ids.includes(id)) ids.push(id);
-	};
-	for (const b of blocks) {
-		if (b.kind === 'place') add(b.place);
-		if ('jump' in b && b.jump?.place) add(b.jump.place);
-		if (b.kind === 'map') {
-			for (const p of b.places) add(p);
-		}
-		if (b.kind === 'flashback') {
-			for (const id of placeIdsInBlocks(b.blocks)) add(id);
-		}
-	}
-	return ids;
-}
-
-/** Last place card / jump still in force at `index` (stills and the card often sit in adjacent beats). */
-function placeContextAt(blocks: Block[], index: number): string[] {
-	const ids: string[] = [];
-	const add = (id?: string) => {
-		if (id && !ids.includes(id)) ids.push(id);
-	};
-	let last: string | undefined;
-	const lastI = Math.min(Math.max(index, 0), Math.max(blocks.length - 1, 0));
-	for (let i = 0; i <= lastI && i < blocks.length; i++) {
-		const b = blocks[i];
-		if (b.kind === 'place') last = b.place;
-		if ('jump' in b && b.jump?.place) last = b.jump.place;
-		if (b.kind === 'flashback') {
-			for (const id of placeIdsInBlocks(b.blocks)) add(id);
-		}
-	}
-	add(last);
-	const here = blocks[lastI];
-	if (here?.kind === 'map') {
-		for (const p of here.places) add(p);
-	}
-	return ids;
-}
-
-function blockIndexForSlot(blocks: Block[], at?: string): number {
-	if (!at?.trim()) return 0;
-	const needle = at.trim().toLowerCase();
-	const i = blocks.findIndex((b) => textOf(b).toLowerCase().includes(needle));
-	return i < 0 ? 0 : i;
-}
-
-function cueContextFrom(blocks: Block[], at?: string): string {
-	const texts = blocks.map(textOf).filter(Boolean);
-	if (at?.trim()) {
-		const hit = texts.find((t) => t.includes(at.trim()));
-		if (hit) return hit.slice(0, 280);
-	}
-	return texts.slice(0, 2).join(' · ').slice(0, 280);
-}
-
-function entryYearNum(entry: Entry, chapter: Chapter): number | null {
+function entryYearNum(entry: Pick<Entry, 'year'>, chapter: Pick<Chapter, 'range'>): number | null {
 	const n = Number(entry.year);
 	if (entry.year.trim() !== '' && Number.isFinite(n)) return n;
 	const fromRange = Number(chapter.range?.match(/-?\d+/)?.[0]);
@@ -359,66 +250,123 @@ export function withRealImages<B extends { images: ImageSlot[] }>(beats: B[], ke
 	});
 }
 
-/** All cue images in chronicle reading order. */
-export function flattenStoryImages(source: Chapter[] = chapters): StoryCueImage[] {
+type CueChapter = ChapterOf<EntryWithImages>;
+
+/** One gallery card. `beatNear` and `entryNear` are the speakers near the cue, for inferred refs. */
+function cueImage(
+	usedTitles: Set<string>,
+	ch: CueChapter,
+	entry: EntryWithImages,
+	entryIndex: number,
+	year: number | null,
+	beatIndex: number,
+	imageIndexInBeat: number,
+	slot: ImageSlot,
+	beatNear: string[],
+	entryNear: () => string[],
+	cueContext: string,
+	placeIds: string[]
+): StoryCueImage {
+	const displayArt = displayArtOf(slot, 'gallery');
+	const finalArt = finalArtOf(slot);
+	const tempArt = tempArtOf(slot);
+	const refs = refsFor(slot, entry, beatNear, entryNear, year);
+	const hasExplicitRefs = Array.isArray(slot.refs) && slot.refs.some((r) => typeof r === 'string' && r.trim());
+	const hasRefs = refs.length > 0;
+	let title = uniqueCueTitle(entry.title, slot);
+	if (usedTitles.has(title)) {
+		title = `${entry.title} · ${humanizeCueId(slot.id)}`;
+	}
+	if (usedTitles.has(title)) {
+		title = `${title} · ${slot.id}`;
+	}
+	usedTitles.add(title);
+	return {
+		key: `${ch.id}:${entryIndex}:${beatIndex}:${imageIndexInBeat}:${slot.id}`,
+		chapterId: ch.id,
+		chapterTitle: ch.title,
+		entryIndex,
+		entryTitle: entry.title,
+		entryYear: entry.year,
+		entrySubtitle: entry.subtitle,
+		beatIndex,
+		imageIndexInBeat,
+		slot,
+		art: displayArt,
+		displayArt,
+		finalArt,
+		tempArt,
+		hasStack: hasArtStack(slot),
+		isTemp: isTempCueImage(slot),
+		isNsfw: isNsfwCueImage(slot),
+		isSeedCopy: isSeedCopyTemp(slot),
+		title,
+		hasExplicitRefs,
+		hasRefs,
+		hasGenuineRefs: hasGenuineTempRefs(slot, hasRefs),
+		cueContext,
+		at: slot.at,
+		prompt: slot.prompt?.trim() || undefined,
+		refs,
+		placeIds
+	};
+}
+
+/**
+ * All cue images in chronicle reading order.
+ *
+ * With no `source`, the beat grouping and the places come baked from the build
+ * (`STORY_FACTS.cues`), so a gallery never downloads the script; `cueContext`
+ * is then empty. Author pages pass the live chapters from `$lib/storyFull` to
+ * get the prose and to see their own edits.
+ */
+export function flattenStoryImages(source?: Chapter[]): StoryCueImage[] {
 	const list: StoryCueImage[] = [];
 	const usedTitles = new Set<string>();
+
+	if (!source) {
+		imageChapters.forEach((ch, ci) => {
+			ch.entries.forEach((entry, entryIndex) => {
+				const year = entryYearNum(entry, ch);
+				const near = STORY_FACTS.entryNear[ci]?.[entryIndex] ?? [];
+				for (const [image, beatIndex, inBeat, beatNear, places] of STORY_FACTS.cues[ci]?.[entryIndex] ?? []) {
+					const slot = entry.images[image];
+					if (!slot) continue;
+					list.push(
+						cueImage(usedTitles, ch, entry, entryIndex, year, beatIndex, inBeat, slot, beatNear, () => near, '', places)
+					);
+				}
+			});
+		});
+		return list;
+	}
 
 	for (const ch of source) {
 		ch.entries.forEach((entry, entryIndex) => {
 			const year = entryYearNum(entry, ch);
-			const beats = buildBeats(entry);
-			beats.forEach((beat, beatIndex) => {
+			const blocks = entry.blocks ?? [];
+			const entryNear = () => personIdsNear(blocks);
+			buildBeats(entry).forEach((beat, beatIndex) => {
 				beat.images.forEach((slot, imageIndexInBeat) => {
-					const displayArt = displayArtOf(slot, 'gallery');
-					const finalArt = finalArtOf(slot);
-					const tempArt = tempArtOf(slot);
-					const refs = refsFor(slot, entry, beat.blocks, year);
-					const hasExplicitRefs =
-						Array.isArray(slot.refs) && slot.refs.some((r) => typeof r === 'string' && r.trim());
-					const hasRefs = refs.length > 0;
-					let title = uniqueCueTitle(entry.title, slot);
-					if (usedTitles.has(title)) {
-						title = `${entry.title} · ${humanizeCueId(slot.id)}`;
-					}
-					if (usedTitles.has(title)) {
-						title = `${title} · ${slot.id}`;
-					}
-					usedTitles.add(title);
-					list.push({
-						key: `${ch.id}:${entryIndex}:${beatIndex}:${imageIndexInBeat}:${slot.id}`,
-						chapterId: ch.id,
-						chapterTitle: ch.title,
-						entryIndex,
-						entryTitle: entry.title,
-						entryYear: entry.year,
-						entrySubtitle: entry.subtitle,
-						beatIndex,
-						imageIndexInBeat,
-						slot,
-						art: displayArt,
-						displayArt,
-						finalArt,
-						tempArt,
-						hasStack: hasArtStack(slot),
-						isTemp: isTempCueImage(slot),
-						isNsfw: isNsfwCueImage(slot),
-						isSeedCopy: isSeedCopyTemp(slot),
-						title,
-						hasExplicitRefs,
-						hasRefs,
-						hasGenuineRefs: hasGenuineTempRefs(slot, hasRefs),
-						cueContext: cueContextFrom(beat.blocks, slot.at),
-						at: slot.at,
-						prompt: slot.prompt?.trim() || undefined,
-						refs,
-						placeIds: [
-							...new Set([
-								...placeIdsInBlocks(beat.blocks),
-								...placeContextAt(entry.blocks ?? [], blockIndexForSlot(entry.blocks ?? [], slot.at))
-							])
-						]
-					});
+					const placeIds = [
+						...new Set([...placeIdsInBlocks(beat.blocks), ...placeContextAt(blocks, blockIndexForSlot(blocks, slot.at))])
+					];
+					list.push(
+						cueImage(
+							usedTitles,
+							ch,
+							entry,
+							entryIndex,
+							year,
+							beatIndex,
+							imageIndexInBeat,
+							slot,
+							personIdsNear(beat.blocks),
+							entryNear,
+							cueContextFrom(beat.blocks, slot.at),
+							placeIds
+						)
+					);
 				});
 			});
 		});
@@ -426,6 +374,9 @@ export function flattenStoryImages(source: Chapter[] = chapters): StoryCueImage[
 
 	return list;
 }
+
+/** Chapters with their stills; the script is not needed to list art. */
+type ImageSource = { entries: Pick<Entry, 'images'>[] }[];
 
 /**
  * Match inventory files to slots regardless of `/temp` vs root and `_` vs `-`.
@@ -449,7 +400,7 @@ function addArtKey(keys: Set<string>, value: string | null | undefined) {
  * Filename keys that have a home: chronicle slot (`id` / `src` / `tempImage` /
  * `refs`), wiki sidecar, or a person/place portrait (`avatar` / `poster`).
  */
-export function referencedArtKeys(source: Chapter[] = chapters): Set<string> {
+export function referencedArtKeys(source: ImageSource = imageChapters): Set<string> {
 	const keys = new Set<string>();
 
 	for (const ch of source) {
@@ -483,7 +434,7 @@ export function referencedArtKeys(source: Chapter[] = chapters): Set<string> {
  * references. Slot id need not equal the filename — a kebab slot with an
  * underscore `src` is attached.
  */
-export function findOrphanedImages(source: Chapter[] = chapters): OrphanedImage[] {
+export function findOrphanedImages(source: ImageSource = imageChapters): OrphanedImage[] {
 	const attached = referencedArtKeys(source);
 	const out: OrphanedImage[] = [];
 

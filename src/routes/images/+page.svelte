@@ -16,6 +16,8 @@
 	import { ensureStars, isStarred, starKey } from '$lib/imageStarsUi.svelte';
 	import { openImageMenu } from '$lib/imageMenu.svelte';
 	import { entryId } from '$lib/story';
+	// Live chapters, so the gallery follows this session's edits to the script.
+	import { chapters as liveChapters } from '$lib/storyFull';
 	import { husam } from '$lib/outlines/husam';
 	import type { Still } from '$lib/outlines/types';
 
@@ -113,7 +115,7 @@
 		};
 	}
 
-	let images = $state.raw(flattenStoryImages());
+	let images = $state.raw(flattenStoryImages(liveChapters));
 	let orphans = $state.raw(findOrphanedImages());
 	let query = $state('');
 	let filter = $state<GalleryFilter>('all');
@@ -124,7 +126,7 @@
 	const selected = new SvelteSet<string>();
 
 	function reloadCatalog() {
-		images = flattenStoryImages();
+		images = flattenStoryImages(liveChapters);
 		orphans = findOrphanedImages();
 	}
 

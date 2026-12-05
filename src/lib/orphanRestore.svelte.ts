@@ -5,7 +5,7 @@
 import { resolve } from '$app/paths';
 import { SvelteSet } from 'svelte/reactivity';
 import { busyEdit } from '$lib/editUi.svelte';
-import { chapters } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
 
 export const restoredIds = new SvelteSet<string>();
 

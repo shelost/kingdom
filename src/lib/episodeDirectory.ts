@@ -2,18 +2,10 @@
  * The /episodes directory: every episode in the reading hierarchy
  * Part → Arc → Chapter → Episode, the way a series page groups seasons.
  */
-import {
-	chapters,
-	episodeNumber,
-	entryId,
-	arcNumber,
-	EPISODE_COUNT,
-	isPrologue,
-	type Block,
-	type Entry
-} from '$lib/story';
+import { episodeNumber, entryId, arcNumber, EPISODE_COUNT, isPrologue, type EntryWithImages as Entry } from '$lib/story';
+import { chapters } from '$lib/storyWithImages';
+import { STORY_FACTS } from '$lib/storyFacts';
 import { episodeQueryId, episodes } from '$lib/reading.svelte';
-import { widgetTexts } from '$lib/widgets';
 import { entryTags, type EntryTag } from '$lib/entryHead';
 import { chapterNumberOf, chapterOf, tocAnchor } from '$lib/tocTree';
 
@@ -69,54 +61,9 @@ export type DirectoryPart = {
 	count: number;
 };
 
+export { wordsIn } from '$lib/storyWalk';
+
 const WORDS_PER_MINUTE = 230;
-const ENTITIES: Record<string, string> = {
-	'&amp;': '&',
-	'&lt;': '<',
-	'&gt;': '>',
-	'&quot;': '"',
-	'&#39;': "'",
-	'&nbsp;': ' '
-};
-
-function plain(html: string): string {
-	return html
-		.replace(/<[^>]+>/g, '')
-		.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m)
-		.replace(/\s+/g, ' ')
-		.trim();
-}
-
-export function wordsIn(blocks: Block[]): number {
-	let n = 0;
-	const count = (s: string | undefined) => (s ? plain(s).split(' ').filter(Boolean).length : 0);
-	for (const b of blocks) {
-		if (b.kind === 'p' || b.kind === 'quote' || b.kind === 'monologue' || b.kind === 'moral') {
-			n += count(b.html);
-		} else if (b.kind === 'dialogue') {
-			for (const line of b.en ?? b.lines) n += count(line);
-		} else if (b.kind === 'verse') {
-			for (const line of b.en ?? b.lines) n += count(line);
-		} else if (b.kind === 'flashback') {
-			n += wordsIn(b.blocks);
-		} else {
-			for (const s of widgetTexts(b)?.en ?? []) n += count(s);
-		}
-	}
-	return n;
-}
-
-/** The opening narration, safe for a card: the first paragraph that is not an intimate beat. */
-function synopsisOf(blocks: Block[]): { en: string; ko: string } {
-	for (const b of blocks) {
-		if (b.kind === 'p' && !b.nsfw && b.html.trim()) {
-			const en = plain(b.html);
-			return { en, ko: b.ko ? plain(b.ko) : en };
-		}
-	}
-	return { en: '', ko: '' };
-}
-
 function rangeOf(list: { range: string }[]): string {
 	const years = list.flatMap((c) => c.range.match(/\d+/g) ?? []).map(Number);
 	if (!years.length) return '';
@@ -131,7 +78,8 @@ function directoryEpisode(arcIndex: number, entryIndex: number): DirectoryEpisod
 	const arc = chapters[arcIndex];
 	const entry = arc.entries[entryIndex];
 	const id = entryId(arc.id, entry.title);
-	const words = wordsIn(entry.blocks);
+	const facts = STORY_FACTS.episodes[id];
+	const words = facts?.words ?? 0;
 	return {
 		id,
 		queryId: queryIds.get(id) ?? id,
@@ -142,7 +90,7 @@ function directoryEpisode(arcIndex: number, entryIndex: number): DirectoryEpisod
 		year: entry.year,
 		words,
 		minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
-		synopsis: entry.logline ?? synopsisOf(entry.blocks),
+		synopsis: entry.logline ?? facts?.synopsis ?? { en: '', ko: '' },
 		tags: entryTags(entry)
 	};
 }
