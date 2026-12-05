@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { groundCoarse } from './detail';
 import { smoothstep, type Bounds } from './geo';
 import type { Palette } from './kit';
 
@@ -458,6 +459,7 @@ function chunked(geo: THREE.BufferGeometry, mat: THREE.Material, cell: number): 
 
 /** The detailed ground around the site. `userData.sample` is a fast height lookup over it. */
 export function nearGround(p: Palette, g: Ground, box: Bounds, cell: number): THREE.Object3D {
+	cell *= groundCoarse();
 	const geo = grid(g, box.minX, box.minZ, box.maxX - box.minX, box.maxZ - box.minZ, cell, () => 0);
 	const sample = geo.userData.sample as Sampler;
 	if (recording) {
@@ -475,6 +477,7 @@ export function nearGround(p: Palette, g: Ground, box: Bounds, cell: number): TH
 /** Coarse ground out to the horizon; it sinks under the near tiles so they never fight. */
 export function farGround(p: Palette, g: Ground, near: Bounds | Bounds[], size: number, cell: number, cx = 0, cz = 0): THREE.Mesh {
 	const tiles = Array.isArray(near) ? near : [near];
+	cell *= groundCoarse();
 	const sink = (x: number, z: number) => {
 		let s = 0;
 		for (const t of tiles) {

@@ -9,7 +9,7 @@ import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFea
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
-import { flowerBasket, flowerStepper } from './flowerModels';
+import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
 import type { WindField } from './flowerKit';
 import { WIND } from './relicSurface';
 import * as THREE from 'three';
@@ -916,16 +916,32 @@ const EXHIBITS: ExhibitSpec[] = [
 		category: 'ritual',
 		mount: 'vessel',
 		en: 'Basket of the Western Flower Field',
-		ko: '서천꽃밭 꽃바구니',
+		ko: '서천꽃밭 꽃구덕',
 		status: 'fictional',
 		date: 'The song of Hallakgungi (이공본풀이)',
-		size: 'Basket 23 cm across, 13 cm deep; flowers to 33 cm',
-		where: 'The chronicle’s sheet for Hallakgungi; the flowers from their boards',
-		note: 'A coiled straw basket on a rope sling, the Gardener’s, full of the flowers of the field: one of each. In the song the flowers that raise the dead are bone, flesh, blood, breath and soul, and the ones that work on the living are laughing, weeping, fighting and burning; the chronicle adds organs, wealth, a kind heart, a ghoul’s curse and the flower that is one life. They are the same models that stand in the hall of flowers.',
-		look: ['The Life Flower stands at the heart, white blushed pink', 'The six that raise the dead ring it', 'The rest round the rim, the gold coin dahlia among them'],
-		story: 'Hallakgungi carries it on his hip from row to row. What grows in the field is a person’s life, and he picks only what the song needs.',
+		size: 'Basket 32 cm long, 23 wide, 12 deep; flowers to 33 cm',
+		where: 'The chronicle’s sheet for Hallakgungi; the basket is the Jeju 구덕 that stands among Tamla’s things; the flowers from their boards',
+		note: 'The Gardener’s basket is a Jeju 구덕, the island’s low bamboo basket on a braided rope, because his song is a Jeju song: 이공본풀이 is sung by the shamans of Jeju. It is full of the flowers of the field, one of each. In the song the flowers that raise the dead are bone, flesh, blood, breath and soul, and the ones that work on the living are laughing, weeping, fighting and burning; the chronicle adds organs, wealth, a kind heart, a ghoul’s curse and the flower that is one life. They are the same models that stand in the hall of flowers.',
+		look: ['The Life Flower stands at the heart, white blushed pink', 'The six that raise the dead ring it', 'The rest round the rim, the gold coin dahlia among them', 'The braided sling he carries it by'],
+		story: 'Hallakgungi carries it on his back from row to row. What grows in the field is a person’s life, and he picks only what the song needs.',
 		board: '/ch_gardener.png',
 		make: flowerBasket
+	},
+	{
+		id: 'gudeok',
+		nation: 'tamla',
+		category: 'folk',
+		mount: 'vessel',
+		en: 'Jeju bamboo basket (gudeok)',
+		ko: '제주 구덕',
+		status: 'placed',
+		date: 'Surviving pieces of the 19th–20th century',
+		size: 'About 32 cm long, 23 wide, 12 deep',
+		where: 'After the 구덕 in the collections of Jeju’s folk museums',
+		note: 'Jeju’s everyday basket: split bamboo plaited over upright stakes into a low rounded oblong, the rim bound with a thicker strip and lashed, the floor carried on two bamboo runners. A braided straw rope tied through one end lets it ride the back or the hip. Island women carried water jars in the deep 물구덕, laid infants in the 애기구덕 and took washing, food and offerings to the shrine in the low ones. The pieces that survive are recent; no record shows the 구덕 in Tamla’s time, so standing it here among Tamla’s things is the chronicle’s guess.',
+		look: ['The rim bound round with a thicker strip and lashed', 'Two runners under the floor keep it off the wet ground', 'The braided rope knotted through one end'],
+		story: 'Hallakgungi’s basket of flowers is one of these.',
+		make: gudeok
 	},
 	{
 		id: 'bari-gat',
@@ -957,7 +973,8 @@ const CROWNS: HallSpec = {
 		helm: { en: 'Helmets', ko: '투구' },
 		gold: { en: 'Gold Work & Treasures', ko: '금공예·보물' },
 		ritual: { en: 'Ritual Bronze & Gaya Clay', ko: '청동 의기·가야 토기' },
-		arms: { en: 'Swords, Bow & Halberd', ko: '도검·활·극' }
+		arms: { en: 'Swords, Bow & Halberd', ko: '도검·활·극' },
+		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' }
 	},
 	// the four kingdoms each take a row, the others share one, and the myths stand apart at the back
 	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['joseon', 'buyeo', 'samhan', 'tamla', 'tang', 'yamato'], ['myth']],
@@ -967,7 +984,7 @@ const CROWNS: HallSpec = {
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['arms'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze and clay', ko: '일반 유형 · 청동·토기', unique: false, categories: ['gold', 'ritual'] },
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'folk'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
 	],
 	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } },

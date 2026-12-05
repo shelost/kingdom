@@ -2,6 +2,7 @@
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
+	import GlGate from '$lib/three/GlGate.svelte';
 	import type { StageSiteId } from '$lib/stage/sites';
 	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type HallLayout, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
@@ -36,7 +37,9 @@
 		onselect,
 		onbusy,
 		onbuilt,
-		onapi
+		onapi,
+		ongo,
+		onfail
 	}: {
 		site: StageSiteId;
 		year: number;
@@ -72,6 +75,10 @@
 		onbusy?: (busy: boolean) => void;
 		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
+		/** A door or a label that opens another site was clicked. */
+		ongo?: (site: string) => void;
+		/** The scene cannot be shown here (no WebGL, or it broke). */
+		onfail?: (reason: 'no-webgl' | 'error') => void;
 	} = $props();
 
 	let renderer: WebGLRenderer | undefined;
@@ -87,37 +94,40 @@
 </script>
 
 <div class="host">
-	<Canvas {createRenderer} renderMode="always" shadows={PCFShadowMap} toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-		<GroundsScene
-			{site}
-			{year}
-			{hour}
-			{view}
-			{labels}
-			{style}
-			{people}
-			{boats}
-			{layers}
-			{quality}
-			{battle}
-			{phase}
-			{fit}
-			{drive}
-			{cast}
-			{refocus}
-			{sort}
-			{layout}
-			{only}
-			{poses}
-			{heights}
-			{selected}
-			{inset}
-			{onselect}
-			{onbusy}
-			{onbuilt}
-			{onapi}
-		/>
-	</Canvas>
+	<GlGate {onfail}>
+		<Canvas {createRenderer} renderMode="always" shadows={PCFShadowMap} toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+			<GroundsScene
+				{site}
+				{year}
+				{hour}
+				{view}
+				{labels}
+				{style}
+				{people}
+				{boats}
+				{layers}
+				{quality}
+				{battle}
+				{phase}
+				{fit}
+				{drive}
+				{cast}
+				{refocus}
+				{sort}
+				{layout}
+				{only}
+				{poses}
+				{heights}
+				{selected}
+				{inset}
+				{onselect}
+				{onbusy}
+				{onbuilt}
+				{onapi}
+				{ongo}
+			/>
+		</Canvas>
+	</GlGate>
 </div>
 
 <style lang="scss">

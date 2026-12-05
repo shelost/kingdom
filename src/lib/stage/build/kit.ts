@@ -26,6 +26,7 @@ import {
 } from './nature';
 import { isRecordingGround, type DistanceDetail } from './terrain';
 import type { EraRange } from './types';
+import { simpleBuild } from './detail';
 
 /* ------------------------------------------------------------------ textures */
 
@@ -2415,7 +2416,8 @@ export class Forest {
 			const list = items[kind];
 			if (!list.length) continue;
 			const n = list.length;
-			const near = new THREE.InstancedMesh(keptGeometry(`crown:${kind}`, () => crownGeometry(kind)), p.foliage, n);
+			// a simple build keeps one crown for every distance: the plain one
+			const near = new THREE.InstancedMesh(simpleBuild() ? keptGeometry(`crown:${kind}:far`, () => crownGeometry(kind, true)) : keptGeometry(`crown:${kind}`, () => crownGeometry(kind)), p.foliage, n);
 			const far = new THREE.InstancedMesh(keptGeometry(`crown:${kind}:far`, () => crownGeometry(kind, true)), p.foliage, n);
 			const stem = new THREE.InstancedMesh(trunk, p.bark, n);
 			const trunkShare = kind === 'pine' ? 0.72 : kind === 'willow' ? 0.4 : 0.48;
@@ -2899,10 +2901,14 @@ export class Town {
 			group.add(mesh);
 			return mesh;
 		};
+		// a simple build stands every town building as its few plain blocks, near or far: no bevels, ridges or kicked-up ends
+		const plain = simpleBuild();
+		const nearGeometry = (kind: HouseKind) =>
+			plain ? keptGeometry(`house:${kind}:far`, FAR_HOUSE_GEOMETRY[kind]) : keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]);
 		for (const [kind, list] of items) {
 			if (!list.length) continue;
 			if (!(this.cell > 0)) {
-				batch(kind, keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]), list);
+				batch(kind, nearGeometry(kind), list);
 				continue;
 			}
 			const squares = new Map<string, TownItem[]>();
@@ -2914,7 +2920,7 @@ export class Town {
 			}
 			for (const part of squares.values()) {
 				// both batches hold the whole square and keep its bounds; which houses each draws is sorted as the eye moves
-				const near = batch(kind, keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]), part);
+				const near = batch(kind, nearGeometry(kind), part);
 				const far = batch(kind, keptGeometry(`house:${kind}:far`, FAR_HOUSE_GEOMETRY[kind]), part);
 				near.count = 0;
 				near.visible = false;

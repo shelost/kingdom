@@ -34,6 +34,7 @@
 	import { parkSite, siteCacheEpoch, siteCacheKey, takeSite } from '$lib/stage/build/siteCache';
 	import { Post, composeLook, type Look, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, type StageQuality } from '$lib/stage/quality';
+	import { perfEnd, perfStart, perfTime } from '$lib/perf';
 	import { Atmosphere } from '$lib/stage/atmosphere';
 	import { studioRoom } from '$lib/stage/studio';
 	import { BATTLES } from '$lib/battles';
@@ -66,7 +67,8 @@
 		onselect,
 		onbusy,
 		onbuilt,
-		onapi
+		onapi,
+		ongo
 	}: {
 		site: StageSiteId;
 		year: number;
@@ -105,6 +107,8 @@
 		onbusy?: (busy: boolean) => void;
 		onbuilt?: (info: StageBuilt | null) => void;
 		onapi?: (api: StageApi) => void;
+		/** A label or a building that opens another site (the museum's halls) was clicked. */
+		ongo?: (site: string) => void;
 	} = $props();
 
 	const { scene, renderer, camera, autoRender, renderStage, size, dpr } = useThrelte();
@@ -119,6 +123,10 @@
 	let lastLight = -Infinity;
 	let shadowReady = false;
 	let built = $state.raw<SiteBuild | null>(null);
+	/** Low builds a simpler site (`build/detail`); only a change of this rebuilds, not every step of the switch. */
+	const buildDetail = $derived(QUALITY[quality].build);
+	/** The layers as switched, less what the level leaves out: on Low the water lies still. */
+	const liveLayers = $derived(QUALITY[quality].ripples ? layers : { ...layers, water: false });
 	let controls = $state.raw<OrbitControlsImpl | undefined>();
 	let post = $state.raw<Post | null>(null);
 
@@ -595,7 +603,7 @@
 	function showBuilt(made: SiteBuild) {
 		scene.add(made.root);
 		made.setEnv(envTarget?.texture ?? null);
-		made.setLayers(untrack(() => layers));
+		made.setLayers(untrack(() => liveLayers));
 		atmosphere.setSite(made.lamps, made.center, made.weather, !!made.realm?.bare);
 		// Close-range museum/gallery builds need a tighter near plane, orbit zoom and shadow depth range than 2 km fortresses
 		const close = made.radius <= CLOSE_RADIUS;
@@ -636,7 +644,7 @@
 		let made: SiteBuild | null = null;
 		let gone = false;
 		let timer: ReturnType<typeof setTimeout> | null = null;
-		const opts = { year: y, light: preset };
+		const opts = { year: y, light: preset, detail: buildDetail };
 		const key = siteCacheKey(id, opts);
 		const epoch = siteCacheEpoch();
 		const parked = takeSite(key);
@@ -645,13 +653,15 @@
 			showBuilt(parked);
 		} else {
 			onbusy?.(true);
+			perfStart('stage:ground');
 			// the workers sample the ground off the main thread; the rest of the site builds here
 			const ground = prepareGround(id, opts);
 			timer = setTimeout(async () => {
 				const [grids] = await Promise.all([Promise.race([ground, new Promise<null>((r) => setTimeout(() => r(null), GROUND_WAIT))]), prepareSite(id)]);
+				perfEnd('stage:ground', { site: id, detail: opts.detail, workers: !!grids });
 				if (gone) return;
 				try {
-					made = grids ? withGrids(grids, () => buildSite(id, opts)) : buildSite(id, opts);
+					made = perfTime('stage:build', () => (grids ? withGrids(grids, () => buildSite(id, opts)) : buildSite(id, opts)), { site: id, detail: opts.detail });
 				} catch (err) {
 					// a broken builder shows "still being rebuilt" instead of raising the walls forever
 					console.error(`stage: ${id} failed to build`, err);
@@ -770,7 +780,8 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
+			figure: b.figure
 		});
 	}
 
@@ -793,7 +804,7 @@
 	});
 
 	$effect(() => {
-		const on = layers;
+		const on = liveLayers;
 		built?.setLayers(on);
 		atmosphere.setLayers(on);
 	});
@@ -873,6 +884,10 @@
 	 * same feature closes in further.
 	 */
 	function focusLabel(l: Label) {
+		if (l.go) {
+			ongo?.(l.go);
+			return;
+		}
 		if (!controls || !built) return;
 		const cam = camera.current as THREE.PerspectiveCamera;
 		const close = built.radius <= CLOSE_RADIUS;
@@ -1063,13 +1078,23 @@
 		let downY = 0;
 		let downAt = 0;
 		let hovering = false;
-		const hit = (e: PointerEvent): string | null => {
-			const gallery = built?.gallery;
-			if (!gallery) return null;
+		const aim = (e: PointerEvent) => {
 			const box = el.getBoundingClientRect();
 			pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1);
 			raycaster.setFromCamera(pointer, camera.current);
+		};
+		const hit = (e: PointerEvent): string | null => {
+			const gallery = built?.gallery;
+			if (!gallery) return null;
+			aim(e);
 			return gallery.pick(raycaster);
+		};
+		/** The site a building under the pointer opens (the museum's halls). */
+		const door = (e: PointerEvent): string | null => {
+			const doors = built?.doors;
+			if (!doors) return null;
+			aim(e);
+			return doors(raycaster);
 		};
 		const onDown = (e: PointerEvent) => {
 			downX = e.clientX;
@@ -1077,16 +1102,22 @@
 			downAt = e.button === 0 ? performance.now() : 0;
 		};
 		const onUp = (e: PointerEvent) => {
-			if (!downAt || !built?.gallery) return;
+			if (!downAt || !(built?.gallery || built?.doors)) return;
 			const still = Math.hypot(e.clientX - downX, e.clientY - downY) < 6 && performance.now() - downAt < 600;
 			downAt = 0;
 			if (!still) return;
+			const go = door(e);
+			if (go) {
+				ongo?.(go);
+				return;
+			}
+			if (!built?.gallery) return;
 			const id = hit(e);
 			if (id !== selected) onselect?.(id);
 		};
 		const onMove = (e: PointerEvent) => {
-			if (e.pointerType !== 'mouse' || e.buttons || !built?.gallery) return;
-			const over = hit(e) != null;
+			if (e.pointerType !== 'mouse' || e.buttons || !(built?.gallery || built?.doors)) return;
+			const over = hit(e) != null || door(e) != null;
 			if (over === hovering) return;
 			hovering = over;
 			el.style.cursor = over ? 'pointer' : '';

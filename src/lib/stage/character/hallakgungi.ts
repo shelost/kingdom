@@ -1,14 +1,14 @@
 import * as THREE from 'three';
 import { CEL, brushTexture, celMaterial, celSync, inkMaterial, type CelOpts, type Tones } from './cel';
-import { FACE_ALBEDO, FACE_PARS, faceUniforms, paintFace } from './face';
+import { EYE_ALBEDO, EYE_PARS, FACE_ALBEDO, FACE_PARS, faceUniforms, paintFace } from './face';
 import { sculptGeometry, type V3 } from './field';
-import { backLock, bandTails, headband, knotWisps, strandPaths, templeStrands } from './hairdo';
-import { HEAD, sculptHair, sculptHead } from './head';
+import { backLock, fringe, bandTails, headband, knotWisps, strandPaths, templeStrands } from './hairdo';
+import { HEAD, sculptHair } from './head';
 import { sculptShoe, sculptSock } from './limbs';
 import { BASKET, basket, leaves, strap, strapTuft } from './props';
 import { disposeFlowers, flowerBunch, flowerStepper } from '../build/flowerModels';
 import type { WindField } from '../build/flowerKit';
-import { JOINTS, buildRig, skinGeometry, type Rig } from './rig';
+import { EYES, JOINTS, SHAPES, buildRig, headGeometry, skinGeometry, type Rig } from './rig';
 import { DRESS, collarBand, collarWhite, daenim, innerRobe, innerSleeve, phiAtX, robeBody, robePoint, rolledCuff, sashKnot, sashLoop, sashTail, seopEdge, sleeve, trouser, waistCord } from './robe';
 import { merge, thinned } from './sheet';
 import { Hangings, Ring, body, type Body, type LinkSpec } from './hang';
@@ -87,6 +87,13 @@ export type Figure = {
 	/** Points worth framing, in figure space. */
 	marks: { eyes: V3; chest: V3; flowers: V3; top: number };
 	stance: Stance;
+	/** What the face can do: MakeHuman's expression units by name (`mouth-open`, `eyebrows-left-up`, …). */
+	expressions: string[];
+	/**
+	 * Set one of them, 0 (at rest) to 1 (fully). He keeps blinking and keeps his own small smile under
+	 * whatever is set; the amounts add.
+	 */
+	express(name: string, amount: number): void;
 	/** Put something in his left hand: it rides the hand, at the fingers. */
 	hold(thing: THREE.Object3D): void;
 	/** Forget the momentum of everything that swings, after he has been moved somewhere else at a cut. */
@@ -265,21 +272,10 @@ function hang(parent: string, links: [string, number][], soft = 0.03): Weigh {
 }
 
 const rigJoint = (name: string): V3 => JOINTS[name];
+/** The lids were cut for a smaller eye: closing them fully takes a little more than the shape gives. */
+const SHUT = 1.12;
+const SHAPE_AT: Record<string, number> = Object.fromEntries(SHAPES.map((n, i) => [n, i]));
 const KNEE = [JOINTS.calf_r[1], JOINTS.calf_l[1]];
-
-/** Head and neck: the head turns as one piece, the neck shares the turn with the chest below it. */
-const weighHead: Weigh = (_x, y, z) => {
-	const ly = y - HY;
-	// the jaw and chin belong to the head though the neck behind them, at the same height, does not
-	const jaw = ramp(z, 0.0, 0.035) * ramp(ly, -0.135, -0.112);
-	const head = Math.max(ramp(ly, -0.14, -0.08), jaw);
-	const chest = 1 - ramp(ly, -0.215, -0.15);
-	return [
-		['Head', head],
-		['neck_01', Math.max(0, 1 - head - chest)],
-		['spine_03', chest]
-	];
-};
 
 /**
  * The po. Above the tie it follows the spine joint by joint, and over each shoulder the collarbone
@@ -398,13 +394,14 @@ export function hallakgungi(): Figure {
 	const owned: { dispose(): void }[] = [brush, paint];
 	const head = new THREE.Vector3(...HEAD_AT);
 	const face = faceUniforms(paint, head);
+	const eyes = { uEyeL: { value: new THREE.Vector3(...EYES.eye_l.at) }, uEyeR: { value: new THREE.Vector3(...EYES.eye_r.at) }, uEyeRadius: { value: EYES.eye_l.radius }, uShut: { value: new THREE.Vector2() }, uLid: { value: new THREE.Color(PALETTE.skin.shade) } };
 
 	const cel = (tones: Tones, o: Partial<CelOpts> = {}) => celMaterial({ ...tones, brush, ...o });
 	const skinLook: Partial<CelOpts> = {
 		brushScale: 9,
 		brushAmt: 0.04,
 		edge: 0.02,
-		soft: 0.2,
+		soft: 0.4,
 		turn: [0.1, -0.6, 0.9],
 		hiAmt: 0.35,
 		glow: '#ee8a62',
@@ -416,6 +413,11 @@ export function hallakgungi(): Figure {
 	const clothLook: Partial<CelOpts> = { uv: true, brushScale: [5.5, 3], brushAmt: 0.16, edge: 0.4, turn: [0.1, -0.5, 0.82], hiAmt: 0.5, crease: 0.9 };
 	const mats = {
 		face: cel(PALETTE.skin, { ...skinLook, extra: { uniforms: face, pars: FACE_PARS, albedo: FACE_ALBEDO } }),
+		eye: cel(PALETTE.white, { brushAmt: 0, edge: 0.02, soft: 0.2, turn: [-0.2, -0.8, 2], hiAmt: 0, extra: { uniforms: eyes, pars: EYE_PARS, albedo: EYE_ALBEDO } }),
+		teeth: cel(PALETTE.white, { brushAmt: 0, edge: 0.02, soft: 0.2, turn: [0.0, -0.6, 0.9], hiAmt: 0.2 }),
+		// (it lies in the dark of the mouth: lit as brightly as the face it reads as a second lip)
+		tongue: cel({ hi: '#8a3a3a', lit: '#7a3032', shade: '#572022', deep: '#381214' }, { brushAmt: 0, edge: 0.02, soft: 0.2, hiAmt: 0 }),
+		lash: cel({ hi: '#2a1d16', lit: '#1d1410', shade: '#140d0a', deep: '#0c0806' }, { brushAmt: 0, edge: 0.02, soft: 0.1, side: THREE.DoubleSide, inner: 1 }),
 		skin: cel(PALETTE.skin, skinLook),
 		hair: cel(PALETTE.hair, { brushScale: 16, brushAmt: 0.22, edge: 0.45, turn: [0.42, -0.5, 0.9], hiAmt: 0.42, rim: '#6f5a44', rimAmt: 0.4 }),
 		band: cel(PALETTE.band, { ...clothLook, brushScale: [9, 14], brushAmt: 0.2, turn: [0.3, -0.5, 0.88], hiAmt: 0.34, rim: '#3d5166', rimAmt: 0.4 }),
@@ -479,8 +481,6 @@ export function hallakgungi(): Figure {
 
 	/* ---------------------------------------------------------------- head */
 
-	const headMesh = part('head', carved(sculptHead(), weighHead, HEAD_AT), mats.face, inks.skin);
-	celSync(headMesh);
 	const lockWeigh = hang('Head', [
 		['lock1', HY - 0.005],
 		['lock2', HY - 0.1],
@@ -497,6 +497,7 @@ export function hallakgungi(): Figure {
 			carved(sculptHair(), all('Head'), HEAD_AT),
 			hung(thinned(knotWisps()), all('Head'), HEAD_AT),
 			hung(thinned(backLock(), 0.5), lockWeigh, HEAD_AT),
+			hung(thinned(fringe(), 0.5), all('Head'), HEAD_AT),
 			hung(thinned(templeStrands(1)), strandWeigh('L'), HEAD_AT),
 			hung(thinned(templeStrands(-1)), strandWeigh('R'), HEAD_AT)
 		]),
@@ -558,6 +559,32 @@ export function hallakgungi(): Figure {
 		if (gone) g.dispose();
 		else part('arms', g, mats.skin, inks.skin, fitted);
 	});
+	// so does the head: skin, eyes, teeth, tongue and lashes, every one carrying the face's expressions
+	/** How much of each expression is on, in the order of `SHAPES`: every part of the head reads this one list. */
+	const influences = SHAPES.map(() => 0);
+	const asked = SHAPES.map(() => 0);
+	void headGeometry().then((h) => {
+		if (!h) return;
+		if (gone) {
+			for (const g of Object.values(h)) g.dispose();
+			return;
+		}
+		const look = { skin: mats.face, eye: mats.eye, teeth: mats.teeth, tongue: mats.tongue, lash: mats.lash };
+		for (const name of Object.keys(h) as (keyof typeof h)[]) {
+			// MakeHuman's stand-in teeth are a plain block; until real ones are fitted the mouth opens on its own dark
+			if (name === 'teeth') {
+				h[name].dispose();
+				continue;
+			}
+			const mesh = part(name === 'skin' ? 'head' : name, h[name], look[name], name === 'skin' ? inks.skin : null, fitted);
+			if (name === 'skin') celSync(mesh);
+			if (name === 'lash' || name === 'eye') mesh.castShadow = false;
+		}
+		group.traverse((o) => {
+			const m = o as THREE.SkinnedMesh;
+			if (m.isSkinnedMesh && m.geometry.morphAttributes.position) m.morphTargetInfluences = influences;
+		});
+	});
 	part('socks', merge([carved(sculptSock(0), weighFoot(0, 0.1)), carved(sculptSock(1), weighFoot(1, 0.1))]), mats.sock, inks.cream);
 	part('shoes', merge([carved(sculptShoe(0), weighFoot(0, 0.2)), carved(sculptShoe(1), weighFoot(1, 0.2))]), mats.shoe, inks.straw);
 
@@ -594,7 +621,8 @@ export function hallakgungi(): Figure {
 	const chest = bar('spine_03', 0.075, 1.2, -0.004, 0.1);
 	const shoulders = bar('spine_03', 0.14, 1.265, -0.02, 0.052);
 	const neck = body(B.neck_01, [0, 1.31, -0.03], 0.046, B.Head, [0, HY - 0.07, -0.02], 0.046);
-	const skullBall = body(B.Head, [0, HY + 0.022, -0.008], 0.098);
+	// (the skull and its hair: the hair stands about 1.5 cm off a cranium 6.8 cm in half width)
+	const skullBall = body(B.Head, [0, HY + 0.02, -0.01], 0.086);
 	const leg = (x: '_l' | '_r') => [body(B[`thigh${x}`], J(`thigh${x}`), 0.084, B[`calf${x}`], J(`calf${x}`), 0.094), body(B[`calf${x}`], J(`calf${x}`), 0.094, B[`foot${x}`], J(`foot${x}`), 0.052)];
 	const arm = (x: '_l' | '_r') => [
 		body(B[`upperarm${x}`], J(`upperarm${x}`), 0.044, B[`lowerarm${x}`], J(`lowerarm${x}`), 0.04),
@@ -681,6 +709,7 @@ export function hallakgungi(): Figure {
 	let yaw = 0.2;
 	let pitch = 0;
 	let settled = false;
+	const gaze = new THREE.Vector2();
 
 	const figure: Figure = {
 		group,
@@ -688,6 +717,11 @@ export function hallakgungi(): Figure {
 		alive: true,
 		marks: { eyes: [0, HY, 0.09], chest: [0, 1.19, 0.1], flowers: BASKET.rim, top: HY + HEAD.knot[1] + 0.035 },
 		stance,
+		expressions: SHAPES,
+		express(name, amount) {
+			if (SHAPE_AT[name] === undefined) throw new Error(`no expression ${name}`);
+			asked[SHAPE_AT[name]] = amount;
+		},
 		hold(thing) {
 			grip.add(thing);
 		},
@@ -787,12 +821,16 @@ export function hallakgungi(): Figure {
 			// (the face bone sits at the neck's pivot, the eyes that far above it)
 			const up = eye.y + HEAD.pivot[1];
 			const dist = Math.max(0.2, Math.hypot(eye.x, up, eye.z));
-			const gx = THREE.MathUtils.clamp((eye.x / dist) * 0.0098, -0.0044, 0.0044);
-			const gy = THREE.MathUtils.clamp((up / dist) * 0.0065, -0.002, 0.0023);
-			const g = face.uGaze.value;
+			// (as angles: how far the eyes turn to his left, and up)
+			const gx = THREE.MathUtils.clamp(Math.asin(eye.x / dist) * 0.8, -0.42, 0.42);
+			const gy = THREE.MathUtils.clamp(Math.asin(up / dist) * 0.7, -0.2, 0.22);
 			const ke = 1 - Math.exp(-dt * 6);
-			g.x += (gx - g.x) * ke;
-			g.y += (gy - g.y) * ke;
+			gaze.x += (gx - gaze.x) * ke;
+			gaze.y += (gy - gaze.y) * ke;
+			rig.turn('eye_l', -gaze.y, gaze.x, 0);
+			rig.turn('eye_r', -gaze.y, gaze.x, 0);
+			b.eye_l.updateMatrixWorld(true);
+			b.eye_r.updateMatrixWorld(true);
 
 			// blinks: quick, uneven, now and then a double
 			if (t > blinkAt) {
@@ -803,7 +841,13 @@ export function hallakgungi(): Figure {
 				blink += dt / 0.16;
 				if (blink >= 1) blink = 0;
 			}
-			face.uBlink.value = blink > 0 ? Math.sin(Math.min(1, blink) * Math.PI) : 0;
+			const shut = blink > 0 ? Math.sin(Math.min(1, blink) * Math.PI) : 0;
+			// his own face under whatever is asked of it: a small closed smile, the lids when he blinks
+			for (let i = 0; i < influences.length; i++) influences[i] = asked[i];
+			influences[SHAPE_AT['mouth-corner-puller']] += 0.3;
+			influences[SHAPE_AT['eye-left-closure']] = Math.min(1, influences[SHAPE_AT['eye-left-closure']] + shut) * SHUT;
+			influences[SHAPE_AT['eye-right-closure']] = Math.min(1, influences[SHAPE_AT['eye-right-closure']] + shut) * SHUT;
+			eyes.uShut.value.set(influences[SHAPE_AT['eye-left-closure']] / SHUT, influences[SHAPE_AT['eye-right-closure']] / SHUT);
 		},
 		inside: () => springs.worst(),
 		dispose() {

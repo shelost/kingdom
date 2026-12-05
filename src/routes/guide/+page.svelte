@@ -5,11 +5,12 @@
 	import Blocks from '$lib/components/Blocks.svelte';
 	import VolumePreview from '$lib/components/books/VolumePreview.svelte';
 	import { VOLUMES } from '$lib/books';
-	import { chapters } from '$lib/storyFull';
+	import { WIDGET_SPECIMENS } from '$lib/widgetSpecimens';
 	import { onceInView } from '$lib/inView';
-	import { collectWidgets, type WidgetInstance, type WidgetKind } from '$lib/widgets';
+	import type { WidgetInstance, WidgetKind } from '$lib/widgets';
 
-	const ALL = collectWidgets(chapters);
+	/* The first widget of each kind, baked at build: the guide never downloads the script for five specimens. */
+	const ALL = WIDGET_SPECIMENS;
 
 	function first(kind: WidgetKind): WidgetInstance | undefined {
 		return ALL.find((w) => w.kind === kind);

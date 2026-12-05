@@ -2,6 +2,7 @@
 	import { Canvas } from '@threlte/core';
 	import { NoToneMapping, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
+	import GlGate from '$lib/three/GlGate.svelte';
 	import ComicBookScene from './ComicBookScene.svelte';
 
 	let { angle = 0 }: { angle: number } = $props();
@@ -17,15 +18,17 @@
 </script>
 
 <div class="gl">
-	<Canvas
-		{createRenderer}
-		renderMode="always"
-		dpr={[1, 1.75]}
-		shadows={SCENE_SHADOWS}
-		toneMapping={NoToneMapping}
-	>
-		<ComicBookScene {angle} />
-	</Canvas>
+	<GlGate>
+		<Canvas
+			{createRenderer}
+			renderMode="always"
+			dpr={[1, 1.75]}
+			shadows={SCENE_SHADOWS}
+			toneMapping={NoToneMapping}
+		>
+			<ComicBookScene {angle} />
+		</Canvas>
+	</GlGate>
 </div>
 
 <style lang="scss">

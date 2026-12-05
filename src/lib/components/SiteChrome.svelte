@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { toggleTheme } from '$lib/themeUi.svelte';
 	import LangSwitch from './LangSwitch.svelte';
+	import LevelSwitch from './LevelSwitch.svelte';
 	import ThemeIcon from './ThemeIcon.svelte';
 </script>
 
-<div class="site-chrome" role="group" aria-label="Language and theme">
+<div class="site-chrome" role="group" aria-label="Language, performance and theme">
 	<LangSwitch />
+	<LevelSwitch />
 	<button
 		type="button"
 		class="theme-toggle"

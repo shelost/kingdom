@@ -11,15 +11,17 @@
 
 	let ko = $derived(koChrome());
 	let title = $derived(ko ? `${site.ko} 3D로 보기` : `Open ${site.en} on the 3D stage`);
-	/** Year and camera ride inside the route string so `resolve()` still owns the href. */
+	/** `resolve()` owns the route; the site, year and camera ride after it as the query (the union of
+	 *  every site's route string grew past what TypeScript spreads over `resolve`'s overloads). */
 	let target = $derived.by(() => {
 		const extra = [year == null ? '' : `year=${year}`, view && view !== 'board' ? `view=${view}` : ''].filter(Boolean).join('&');
-		const path = (extra ? `${stagePath(site.id)}&${extra}` : stagePath(site.id)) as ReturnType<typeof stagePath>;
-		return hrefWithNsfw(path, page.url) as ReturnType<typeof stagePath>;
+		const path = extra ? `${stagePath(site.id)}&${extra}` : stagePath(site.id);
+		const full = hrefWithNsfw(path, page.url);
+		return resolve('/stage') + full.slice(full.indexOf('?'));
 	});
 </script>
 
-<a class="stage-link {tone}" href={resolve(target)} {title}>
+<a class="stage-link {tone}" href={target} {title}>
 	<span class="material-symbols-outlined" aria-hidden="true">view_in_ar</span>
 	{ko ? '3D로 보기' : 'Open in 3D'}
 	<span class="material-symbols-outlined arrow" aria-hidden="true">arrow_outward</span>

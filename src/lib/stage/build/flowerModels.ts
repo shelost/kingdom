@@ -1403,60 +1403,184 @@ export function disposeFlowers(root: THREE.Object3D): void {
 	});
 }
 
+/** A 구덕's size: length, width and depth in metres, and where its rim stands. */
+export const GUDEOK = { L: 0.32, W: 0.23, H: 0.12 };
+
 /**
- * Hallakgungi's basket as the relic hall shows it: coiled straw with a rolled rim and a rope
- * sling, full of the flowers of the Western Field. The bunch is `flowerBunch`, so it is always the
- * same flowers he carries and the hall of flowers stands.
+ * A Jeju 구덕: the island's low bamboo basket, a rounded oblong plaited of split bamboo, its rim bound
+ * round with a thicker strip, its flat floor carried on two bamboo runners, and a braided straw rope
+ * tied through one end and looped over to the other, so it can be slung on the back or the hip.
+ * Built at its foot, centred, long side along x. `userData.rim` is the rim's height.
+ */
+export function gudeok(): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'gudeok';
+	const { L, W, H } = GUDEOK;
+	const N = 4.2; // how square the oblong is: 2 an ellipse, larger toward a box with round corners
+	const flare = 0.07;
+	/** The plan's edge at angle `a`, half-length `a0`, half-width `b0`. */
+	const edge = (a: number, a0: number, b0: number): [number, number] => {
+		const c = Math.cos(a);
+		const s2 = Math.sin(a);
+		const r = 1 / Math.pow(Math.pow(Math.abs(c) / a0, N) + Math.pow(Math.abs(s2) / b0, N), 1 / N);
+		return [c * r, s2 * r];
+	};
+	const bamboo = new THREE.Color('#d2b277');
+	const dark = new THREE.Color('#a8844b');
+	const c = new THREE.Color();
+
+	// the wall: split bamboo stakes standing up, with strips plaited across them over and under
+	const U = 256;
+	const V = 44;
+	const pos: number[] = [];
+	const col: number[] = [];
+	const idx: number[] = [];
+	const ROWS = 22;
+	const STAKES = 96;
+	for (let j = 0; j <= V; j++) {
+		const v = j / V;
+		const y = 0.012 + v * (H - 0.012);
+		const grow = 1 + flare * v;
+		const row = Math.floor(v * ROWS);
+		for (let i = 0; i <= U; i++) {
+			const a = (i / U) * Math.PI * 2;
+			const [x, z] = edge(a, (L / 2) * grow, (W / 2) * grow);
+			const stake = Math.floor((i / U) * STAKES);
+			const over = (row + stake) % 2 === 0;
+			// the strip on top bulges out a hair, and its edges shade
+			const across = Math.sin(((v * ROWS) % 1) * Math.PI);
+			const out = 1 + (over ? 0.012 : 0.004) * across;
+			pos.push(x * out, y, z * out);
+			c.copy(over ? bamboo : dark).multiplyScalar(0.82 + 0.18 * across);
+			col.push(c.r, c.g, c.b);
+		}
+	}
+	for (let j = 0; j < V; j++)
+		for (let i = 0; i < U; i++) {
+			const p = j * (U + 1) + i;
+			const q = p + U + 1;
+			idx.push(p, p + 1, q, p + 1, q + 1, q);
+		}
+	const wall = new THREE.BufferGeometry();
+	wall.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+	wall.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+	wall.setIndex(idx);
+	wall.computeVertexNormals();
+	const weave = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, side: THREE.DoubleSide });
+	g.add(new THREE.Mesh(wall, weave));
+
+	// the floor, plaited the same way, a little up off the runners
+	const plan = new THREE.Shape();
+	for (let i = 0; i <= 96; i++) {
+		const [x, z] = edge((i / 96) * Math.PI * 2, L / 2, W / 2);
+		if (i === 0) plan.moveTo(x, z);
+		else plan.lineTo(x, z);
+	}
+	const floorGeo = new THREE.ShapeGeometry(plan, 24);
+	floorGeo.rotateX(Math.PI / 2);
+	floorGeo.translate(0, 0.013, 0);
+	const fc = new Float32Array(floorGeo.attributes.position.count * 3);
+	for (let i = 0; i < floorGeo.attributes.position.count; i++) {
+		const x = floorGeo.attributes.position.getX(i);
+		const z = floorGeo.attributes.position.getZ(i);
+		c.copy((Math.floor(x * 90) + Math.floor(z * 90)) % 2 ? bamboo : dark).multiplyScalar(0.9);
+		fc.set([c.r, c.g, c.b], i * 3);
+	}
+	floorGeo.setAttribute('color', new THREE.BufferAttribute(fc, 3));
+	g.add(new THREE.Mesh(floorGeo, weave));
+
+	// the rim: a thick strip bound round the mouth, lashed every few centimetres
+	const rimPts: THREE.Vector3[] = [];
+	for (let i = 0; i < 160; i++) {
+		const [x, z] = edge((i / 160) * Math.PI * 2, (L / 2) * (1 + flare), (W / 2) * (1 + flare));
+		rimPts.push(new THREE.Vector3(x, H, z));
+	}
+	const rimCurve = new THREE.CatmullRomCurve3(rimPts, true);
+	const rimGeo = new THREE.TubeGeometry(rimCurve, 320, 0.0075, 8, true);
+	const rc = new Float32Array(rimGeo.attributes.position.count * 3);
+	for (let i = 0; i < rimGeo.attributes.position.count; i++) {
+		const seg = Math.floor(i / 9);
+		c.copy(seg % 14 < 3 ? dark : bamboo).multiplyScalar(seg % 14 < 3 ? 0.9 : 1.04);
+		rc.set([c.r, c.g, c.b], i * 3);
+	}
+	rimGeo.setAttribute('color', new THREE.BufferAttribute(rc, 3));
+	g.add(new THREE.Mesh(rimGeo, weave));
+
+	// two bamboo runners under the floor, along its length and out past it a little
+	const runnerMat = new THREE.MeshStandardMaterial({ color: '#c9a86c', roughness: 0.7 });
+	for (const z of [-W * 0.3, W * 0.3]) {
+		const r = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, L * 1.04, 10), runnerMat);
+		r.rotation.z = Math.PI / 2;
+		r.position.set(0, 0.006, z);
+		g.add(r);
+	}
+
+	// the sling: braided straw rope through the near end, looped up and over to the far end
+	const strawRope = new THREE.Color('#c7a35f');
+	const ropeDark = new THREE.Color('#9b7a3e');
+	const braid = (curve: THREE.Curve<THREE.Vector3>, segs: number, r: number) => {
+		const geo = new THREE.TubeGeometry(curve, segs, r, 8, false);
+		const n = geo.attributes.position.count;
+		const cc = new Float32Array(n * 3);
+		for (let i = 0; i < n; i++) {
+			const along = Math.floor(i / 9) / segs;
+			const round = (i % 9) / 8;
+			// three strands crossing: a herringbone of light and shade down the rope
+			const k = Math.sin((along * segs * 0.9 + round * 3) * Math.PI) > 0;
+			c.copy(k ? strawRope : ropeDark);
+			cc.set([c.r, c.g, c.b], i * 3);
+		}
+		geo.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+		return geo;
+	};
+	const ropeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+	const x0 = L * 0.38;
+	const sling = new THREE.CatmullRomCurve3([
+		new THREE.Vector3(x0, H - 0.03, W * 0.5),
+		new THREE.Vector3(x0 + 0.01, H + 0.05, W * 0.42),
+		new THREE.Vector3(L * 0.2, H + 0.2, W * 0.1),
+		new THREE.Vector3(-L * 0.15, H + 0.18, -W * 0.15),
+		new THREE.Vector3(-L * 0.36, H + 0.04, -W * 0.42),
+		new THREE.Vector3(-L * 0.38, H - 0.02, -W * 0.5)
+	]);
+	g.add(new THREE.Mesh(braid(sling, 120, 0.0065), ropeMat));
+	// the knot where it is tied through the near end, and the tail hanging from it
+	const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.014, 0.006, 64, 8, 2, 3), ropeMat);
+	knot.geometry.setAttribute(
+		'color',
+		new THREE.BufferAttribute(new Float32Array(knot.geometry.attributes.position.count * 3).map((_, i) => [strawRope.r, strawRope.g, strawRope.b][i % 3] * (0.85 + 0.15 * Math.sin(i))), 3)
+	);
+	knot.position.set(x0, H - 0.035, W * 0.53);
+	g.add(knot);
+	const tail = new THREE.CatmullRomCurve3([
+		new THREE.Vector3(x0, H - 0.04, W * 0.54),
+		new THREE.Vector3(x0 - 0.006, H - 0.08, W * 0.56),
+		new THREE.Vector3(x0 + 0.004, H - 0.11, W * 0.55)
+	]);
+	g.add(new THREE.Mesh(braid(tail, 24, 0.005), ropeMat));
+
+	g.traverse((o) => {
+		const m = o as THREE.Mesh;
+		if (m.isMesh) {
+			m.castShadow = true;
+			m.receiveShadow = true;
+		}
+	});
+	g.userData.rim = H;
+	return g;
+}
+
+/**
+ * Hallakgungi's basket as the relic hall shows it: a Jeju 구덕 full of the flowers of the Western
+ * Field. The bunch is `flowerBunch`, so it is always the same flowers he carries and the hall of
+ * flowers stands; the basket is `gudeok`, the same one that stands among Tamla's things.
  */
 export function flowerBasket(): THREE.Group {
 	const g = new THREE.Group();
-	const R = 0.115;
-	const D = 0.13;
-	const straw = new THREE.MeshStandardMaterial({ color: '#c49a5c', roughness: 0.92, vertexColors: true, side: THREE.DoubleSide });
-	// the shell: a bowl turned on a lathe, its coils raised and the stakes woven over and under them
-	const prof: THREE.Vector2[] = [];
-	const rows = 48;
-	for (let i = 0; i <= rows; i++) {
-		const v = i / rows;
-		const r = 0.012 + (R - 0.012) * Math.pow(Math.sin((Math.PI / 2) * Math.min(1, v * 1.08)), 0.7);
-		prof.push(new THREE.Vector2(r, v * D));
-	}
-	const shell = new THREE.LatheGeometry(prof, 120);
-	const pos = shell.attributes.position;
-	const col = new Float32Array(pos.count * 3);
-	const c = new THREE.Color();
-	for (let i = 0; i < pos.count; i++) {
-		const x = pos.getX(i);
-		const y = pos.getY(i);
-		const z = pos.getZ(i);
-		const a = Math.atan2(x, z);
-		const row = Math.floor((y / D) * 18);
-		const weave = Math.sin(a * 24 + (row % 2) * Math.PI);
-		const coil = Math.abs(Math.sin((Math.PI * y * 18) / D));
-		const out = 1 + (0.012 * weave + 0.018 * coil) * Math.min(1, y / 0.02);
-		pos.setXYZ(i, x * out, y, z * out);
-		const k = 0.72 + 0.18 * coil + 0.08 * weave;
-		c.set('#c49a5c').multiplyScalar(k);
-		col.set([c.r, c.g, c.b], i * 3);
-	}
-	shell.setAttribute('color', new THREE.BufferAttribute(col, 3));
-	shell.computeVertexNormals();
-	const bowl = new THREE.Mesh(shell, straw);
-	const rimMat = new THREE.MeshStandardMaterial({ color: '#a97f45', roughness: 0.9 });
-	const rim = new THREE.Mesh(new THREE.TorusGeometry(R + 0.002, 0.007, 10, 96), rimMat);
-	rim.rotation.x = Math.PI / 2;
-	rim.position.y = D;
-	// the sling, a twist of straw rope from one side of the rim to the other, laid back on the stand
-	const sling = new THREE.Mesh(new THREE.TorusGeometry(R + 0.004, 0.005, 8, 64, Math.PI), rimMat);
-	sling.position.y = D;
-	sling.rotation.set(-1.15, 0, 0);
-	for (const m of [bowl, rim, sling]) {
-		m.castShadow = true;
-		m.receiveShadow = true;
-		g.add(m);
-	}
-	const bunch = flowerBunch(R * 0.82, 0.45);
-	bunch.position.y = 0.02;
+	const basket = gudeok();
+	g.add(basket);
+	const bunch = flowerBunch(GUDEOK.W * 0.46, 0.42);
+	bunch.position.y = 0.03;
 	g.add(bunch);
 	return g;
 }

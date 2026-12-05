@@ -28,3 +28,6 @@ scripts/.cache/dem/
 
 # Style references by sjhsh352: local only, never committed or deployed
 static/biyam/
+
+# raw image-to-3D exports (hundreds of MB): kept on disk, never in git or the deploy
+/static/3d/

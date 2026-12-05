@@ -41,7 +41,6 @@
 		z-index: 10000;
 		height: 2px;
 		pointer-events: none;
-		view-transition-name: nav-progress;
 
 		span {
 			display: block;

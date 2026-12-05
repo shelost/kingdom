@@ -22,6 +22,28 @@ const DEFAULTS: WebGLRendererParameters = {
 	powerPreference: 'high-performance'
 };
 
+let glProbe: boolean | null = null;
+
+/**
+ * Whether this browser will give a scene a WebGL context at all. Some will not: the GPU is
+ * blocklisted, hardware acceleration is off, a locked-down webview, a remote desktop. Asked
+ * once and remembered. Mount every canvas through `GlGate`, which reads this: a renderer that
+ * throws while a page mounts takes the page's whole reactive tree down with it.
+ */
+export function webglAvailable(): boolean {
+	if (glProbe != null) return glProbe;
+	if (typeof document === 'undefined') return false;
+	try {
+		const gl = document.createElement('canvas').getContext('webgl2');
+		glProbe = !!gl;
+		// give the probe's context straight back; browsers keep only a handful alive
+		gl?.getExtension('WEBGL_lose_context')?.loseContext();
+	} catch {
+		glProbe = false;
+	}
+	return glProbe;
+}
+
 /** Pass as Threlte's `createRenderer`, with the scene's own overrides. */
 export function createGlRenderer(
 	canvas: HTMLCanvasElement,

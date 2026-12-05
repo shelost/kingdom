@@ -32,6 +32,7 @@ export type StageSiteId =
 	| 'crowns'
 	| 'attire'
 	| 'hallakgungi'
+	| 'museum'
 	| 'taehak';
 
 export type StageSite = {
@@ -62,6 +63,8 @@ export type StageSite = {
 	light?: LightPreset;
 	/** How much of the model stands on evidence, in one line. */
 	basis: { kind: 'historical' | 'mixed' | 'fictional'; note: string };
+	/** The museum's name for the hall this site is, and its gallery number, where it differs from the site's own (a figure's studio is the Characters hall). */
+	hall?: { en: string; ko: string; no: string };
 };
 
 export const STATUS_LEGEND: { id: LabelStatus; en: string; ko: string }[] = [
@@ -76,7 +79,7 @@ export const STATUS_LEGEND: { id: LabelStatus; en: string; ko: string }[] = [
 /** Realm banners, which no kingdom table holds. */
 const REALM_COLORS = {
 	underworld: { color: '#c7b4dc', en: 'The Gateway' },
-	gallery: { color: '#d4a640', en: 'Crowns' },
+	gallery: { color: '#d4a640', en: 'The Museum' },
 	realms: { color: '#7d6bd6', en: 'The Three Realms' },
 	heaven: { color: '#f2c14e', en: 'Heaven' },
 	flowers: { color: '#8fbf8a', en: 'The Western Flower Field' },
@@ -510,6 +513,29 @@ export const STAGE_SITES: StageSite[] = [
 		light: 'day'
 	},
 	{
+		id: 'museum',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'The Halls’ home: a walled court with a hall on each side, one for each of the stage’s halls. No such museum stands anywhere; the buildings are the stage’s own kit of tiled halls. Click a hall, or its name, to go in.'
+		},
+		en: 'The Museum',
+		ko: '박물관',
+		place: 'A walled court of four halls: Relics, Flowers, Objects and Characters',
+		years: 'Open every day',
+		refs: [],
+		facts: [
+			'Four halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters beside the gate.',
+			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to IV.',
+			'Click a hall or its name to go in. Every hall has its own way back to the court on the Halls shelf.'
+		],
+		eras: [{ year: 600, en: 'The museum', ko: '박물관' }],
+		light: 'day'
+	},
+	{
 		id: 'flowers',
 		ready: true,
 		flag: 'gallery',
@@ -519,8 +545,9 @@ export const STAGE_SITES: StageSite[] = [
 			kind: 'fictional',
 			note: 'The blooms of the song of Hallakgungi, one of each, modelled from the chronicle’s own boards. The flowers are inventions on the song’s names; the song gives what each one does, not how it looks. Click a flower to bring it forward.'
 		},
-		en: 'Flowers of the Western Field',
-		ko: '서천꽃',
+		en: 'Flowers',
+		ko: '꽃',
+		hall: { en: 'Flowers', ko: '꽃', no: 'II' },
 		place: 'Open hall of the Western Field’s flowers, each in its own bed',
 		years: 'Always in bloom',
 		refs: [
@@ -639,8 +666,9 @@ export const STAGE_SITES: StageSite[] = [
 			kind: 'historical',
 			note: 'An open museum hall. Every piece is modelled at true size from published measurements of the excavated originals, or from the chronicle’s own boards where no original survives. Click a piece to bring it forward.'
 		},
-		en: 'Crowns & Relics',
-		ko: '관·유물',
+		en: 'Relics',
+		ko: '유물',
+		hall: { en: 'Relics', ko: '유물', no: 'I' },
 		place: 'Open museum hall of crowns, caps, helmets, gold work, ritual bronze and arms',
 		years: 'Old Joseon through the Three Kingdoms',
 		refs: [
@@ -681,8 +709,9 @@ export const STAGE_SITES: StageSite[] = [
 			kind: 'mixed',
 			note: 'An open hall of mannequins at true height. The types follow tomb murals, clay figures, excavated armour and the dress notices in the Chinese and Korean histories; the named characters wear the chronicle’s own designs, and each caption says which is which. Click a figure to bring it forward.'
 		},
-		en: 'Armour & Dress',
-		ko: '갑옷·복식',
+		en: 'Objects',
+		ko: '기물',
+		hall: { en: 'Objects', ko: '기물', no: 'III' },
 		place: 'Open museum hall of dress and armour on mannequins, by nation and by character',
 		years: 'Old Joseon through the Three Kingdoms',
 		refs: [
@@ -726,8 +755,9 @@ export const STAGE_SITES: StageSite[] = [
 		studio: true,
 		basis: {
 			kind: 'fictional',
-			note: 'A character model made from the chronicle’s own sheet. The head, the hair and every piece of cloth are sculpted and cut in code; the skeleton, the arms and the hands are a public-domain base body (Quaternius, CC0) fitted to him. The dress is the chronicle’s invention, cut the way later hanbok is cut; no record says how a god of the flower field dressed. The sheet is the first board below; turn the model to compare.'
+			note: 'A character model of a god in the chronicle. The figure is a sculpt Heewon made from the chronicle’s own sheet with an image-to-3D tool, then rigged for the stage: the red flowers and the hairpin were cut from it, its sculpted-shut eyes painted over with open ones, and a skeleton bound under it. The painted face, the moves, the dress and the basket of flowers are all the chronicle’s invention; no record says how a god of the flower field looked or dressed. The sheet is the first board below; turn the model to compare.'
 		},
+		hall: { en: 'Characters', ko: '인물', no: 'IV' },
 		en: 'Hallakgungi',
 		ko: '할락궁이',
 		place: 'The Gardener of the Western Flower Field, always young',
@@ -738,13 +768,11 @@ export const STAGE_SITES: StageSite[] = [
 			{ src: '/temp/worm-hallak.jpg', caption: 'The basket and a flower from the rows' }
 		],
 		facts: [
-			'An oval Korean face, fair and softly shaded, dark brown eyes and a small closed-mouth smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is drawn, never photographed: flat tones, a warm edge where the light turns, an inked line.',
-			'He is about fifteen: 1.60 m tall and 45 kg, slight but not thin. The base body was a grown man of 1.81 m; it was warped onto a boy’s frame joint by joint, and its girths let in until its volume weighed 45 kg.',
-			'A sage-green po over a white inner collar. The dark teal git crosses left over right, with the white dongjeong sewn along its neck edge, and the outer front panel’s edge runs from the tie down to the hem. The goreum is tied the Korean way, one loop and two long tails, over a thin waist cord. Dark trousers, full in the leg, are bound above the ankle with teal daenim, over padded socks and straw shoes. The flowers of the Western Field, one of each and the same models as the hall of flowers, ride at his right sleeve in a straw basket on a straw-rope sling. His left arm shows the cream inner sleeve; his right forearm is bare, the cuff rolled above the elbow.',
-			'The face is painted on, and the eyes look and blink. The cloth is cut as sheets with thickness and bound to the skeleton as he stands.',
-			'He stands on a 67-bone skeleton with three joints to every finger, named the way animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot), so he can be posed or given a clip made elsewhere. It keeps a T-pose beside his own stance. The forearm shares a turned wrist’s roll down its length.',
-			'What hangs has weight and may not pass through what is under it. The skirt of the po is a ring of eighteen columns of bones from hip to hem that the legs, in their full trousers, push out of their way; the goreum’s tails lie over the skirt and stay outside it; the sleeves, the basket, the back lock and the headband’s ends keep off the trunk, the legs and the head. It is cloth on bones held off rounded rods, not a simulation of every thread.',
-			'At rest he breathes, sways a little, turns his head part of the way toward the camera and follows it with his eyes. With the Wind on, the goreum’s tails, the headband tails, the sleeves, the hem and the loose hair move.'
+			'An oval Korean face, fair and softly shaded, dark brown eyes and a small smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is about fifteen and 1.60 m tall.',
+			'A sage-green po over a white inner collar, a dark teal git and goreum, dark trousers bound above the ankle, and straw shoes. On his back is the gardener’s basket, the relic of his office: a 구덕, the low oval bamboo basket of Jeju, slung on a braided rope, since the song of Hallakgungi (이공본풀이) is a Jeju song. In it are the flowers of the Western Field from the Flowers hall. The 구덕 itself stands in the Relics hall among the things of daily life.',
+			'The face is painted on the sculpt and moves: it blinks, looks at the camera, and turns its head after it. Ten faces can be chosen below the view: calm, smile, laugh, wink, shy, surprised, sad, crying (with tears), angry and asleep.',
+			'He stands on a skeleton with the bone names animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot). Eleven moves can be chosen, each a loop or a pose he eases into. Standing, talking, walking, a stately walk, running and dancing are clips from Quaternius’s Universal Animation Library (CC0), fitted to his skeleton; the wave, the bow, the jump, kneeling and kneeling to plant a flower were made by hand. The sculpt is one shell, so his clothes move with the body rather than over it, and the run is held a little nearer the body than the library’s so the robe does not tear. Set down lays the basket on the ground with the flower in it and frees his right arm; Pick up puts them back.',
+			'Beside him on a second plinth stands the figure built for the stage before the sculpt: a public-domain MakeHuman body (CC0) fitted to him, with hair and every piece of cloth cut in code, a 67-bone rig, a modelled face with thirty-four expression shapes, and cloth that is held off the body. The Compare view shows the two together.'
 		],
 		eras: [{ year: 600, en: 'The Gardener', ko: '꽃감관' }],
 		light: 'day'

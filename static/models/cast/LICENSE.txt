@@ -1,4 +1,6 @@
-The files here are fitted bodies for the cast, made by scripts/build-cast-body.mjs from
-Quaternius's "Universal Base Characters" pack (https://quaternius.com/packs/universalbasecharacters.html),
-which is released under CC0 1.0 (see ../ubc/LICENSE.txt). Each holds the arms and hands of one
-figure, warped to that figure's height, weight and joints: positions, normals and skin weights.
+The files here are fitted bodies for the cast, made by scripts/build-cast-body.mjs from bodies
+generated with MakeHuman's base mesh, targets and skeleton through the MPFB extension for Blender
+(https://static.makehumancommunity.org/mpfb.html; scripts/blender/make-cast-human.py). MakeHuman's
+core assets are released under CC0 1.0 (https://static.makehumancommunity.org/about/license.html).
+Each figure has its arms and hands (-arms.bin) and its head and neck with eyes, tongue, lashes and
+the face's expression shapes (-head.bin), warped to that figure's height, weight and joints.

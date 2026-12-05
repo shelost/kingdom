@@ -4,15 +4,16 @@
 	import { resolve } from '$app/paths';
 	import BattleMap from '$lib/components/BattleMap.svelte';
 	import StageAtlas from '$lib/components/stage/StageAtlas.svelte';
+	import PlacesHome from '$lib/components/stage/PlacesHome.svelte';
 	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, siteThumb, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
-	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
+	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
+	import { currentLevel, setLevel, startLevel } from '$lib/level.svelte';
 
-	const QUALITY_KEY = 'stage-quality';
 	const PANEL_KEY = 'stage-panel';
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
@@ -116,7 +117,12 @@
 	const HALL_COUNT = HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {});
 	const SHELF_OF_HALLS = SITE_SHELVES.find((s) => s.id === 'halls')!;
 	const SHELF_OF_PLACES = SITE_SHELVES.find((s) => s.id === 'places')!;
-	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group));
+	const HALL_ORDER = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+	/** The halls in the museum's own order: the museum court first, then its numbered halls. */
+	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group)).sort(
+		(a, b) => (a.id === 'museum' ? -1 : b.id === 'museum' ? 1 : (HALL_ORDER.indexOf(a.hall?.no ?? 'VI') + 1 || 9) - (HALL_ORDER.indexOf(b.hall?.no ?? 'VI') + 1 || 9))
+	);
+	const MUSEUM = STAGE_SITES.find((s) => s.id === 'museum');
 
 	function viewIcon(id: string) {
 		// a figure's first camera is the figure, not a landscape
@@ -137,7 +143,8 @@
 	let year = $state(defaultYear(STAGE_SITES[0]));
 	let hour = $state(11);
 	let style = $state<StageStyle>('natural');
-	let quality = $state<StageQuality>('medium');
+	/** How hard the stage works is the app's one level ($lib/level): the corner indicator and this page's switch set the same thing. */
+	let quality = $derived<StageQuality>(currentLevel());
 	let people = $state(true);
 	let boats = $state(true);
 	let layers = $state<Layers>({ ...DEFAULT_LAYERS });
@@ -147,7 +154,15 @@
 	let simMode = $state<'grounds' | 'board'>('grounds');
 	let labels = $state(true);
 	let busy = $state(true);
+	/** The canvas could not start (no WebGL, or the scene broke): say so instead of raising walls forever. */
+	let noGl = $state(false);
 	let views = $state<View[]>([]);
+	/** A figure's studio offers his moves and faces; what he is doing now. */
+	let figure = $state<FigureControls | null>(null);
+	let move = $state('idle');
+	let mood = $state('calm');
+	/** Whether the figure has his things in hand (the basket, the flower) or has set them down. */
+	let holding = $state(true);
 	let missing = $state(false);
 	/** The one dropdown open in the top bar, if any. */
 	let openMenu = $state<'look' | 'sim' | null>(null);
@@ -162,6 +177,8 @@
 	let panelOpen = $state(false);
 	/** Which shelf the panel shows: grounds to stand on, or halls of things. Follows the open site. */
 	let shelf = $state<Shelf>('places');
+	/** The Places home is up: the map of model towns over the whole stage. */
+	let placesHome = $state(false);
 
 	/** Gallery sites: the exhibits, how they line up, and the one brought forward. */
 	let items = $state.raw<GalleryItem[]>([]);
@@ -467,8 +484,7 @@
 	}
 
 	function pickQuality(id: StageQuality) {
-		quality = id;
-		localStorage.setItem(QUALITY_KEY, id);
+		setLevel(id);
 	}
 
 	function toggleMenu(id: 'look' | 'sim') {
@@ -528,7 +544,23 @@
 		selected = null;
 	}
 
+	/** A shelf tab: the Halls shelf opens on the museum court when no hall is open yet. */
+	function pickShelf(id: (typeof SITE_SHELVES)[number]['id']) {
+		shelf = id;
+		if (id === 'halls' && shelfOf(current) !== 'halls' && MUSEUM) pick(MUSEUM);
+		// the Places tab, from a hall, comes home to the map
+		if (id === 'places' && shelfOf(current) !== 'places') placesHome = true;
+		if (id === 'halls') placesHome = false;
+	}
+
+	/** A door in the scene (a museum hall, a city on the map) opens its site. */
+	function go(id: string) {
+		const s = STAGE_SITES.find((x) => x.id === id);
+		if (s) pick(s);
+	}
+
 	function pick(s: StageSite) {
+		placesHome = false;
 		if (s.id === site) return;
 		show(s);
 		writeUrl(null);
@@ -558,6 +590,8 @@
 	}
 
 	onMount(() => {
+		// a page mounts before the layout around it: read the level now, so the first site is built at it
+		startLevel();
 		const phone = window.matchMedia('(max-width: 860px)');
 		const onPhone = () => {
 			narrow = phone.matches;
@@ -565,8 +599,6 @@
 		};
 		onPhone();
 		phone.addEventListener('change', onPhone);
-		const saved = localStorage.getItem(QUALITY_KEY);
-		if (isStageQuality(saved)) quality = saved;
 		const params = new URLSearchParams(location.search);
 		const asked = params.get('site') ?? '';
 		const alias = SITE_ALIASES[asked];
@@ -615,7 +647,7 @@
 			const opening = { id: site, year, hour };
 			void import('$lib/stage/build/groundPool').then((m) => {
 				m.warmGroundPool();
-				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour) });
+				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour), detail: QUALITY[quality].build });
 			});
 			void import('$lib/components/stage/StageCanvas.svelte').then((m) => {
 				Stage = m.default;
@@ -642,7 +674,7 @@
 			<div class="board-wrap">
 				<BattleMap block={{ kind: 'battle', battle: playing.id, full: true }} fit />
 			</div>
-		{:else if Stage}
+		{:else if Stage && !placesHome}
 			<Stage
 				{site}
 				{year}
@@ -667,6 +699,12 @@
 				onbusy={(b) => (busy = b)}
 				onbuilt={(info) => {
 					views = info?.views ?? [];
+					if (info?.figure !== figure) {
+						figure = info?.figure ?? null;
+						move = figure?.moves[0]?.id ?? 'idle';
+						mood = figure?.faces[0]?.id ?? 'calm';
+						holding = figure?.carry?.holding ?? true;
+					}
 					items = info?.gallery?.items ?? [];
 					plan = info?.gallery?.plan ?? null;
 					hasHeights = !!info?.gallery?.heights;
@@ -703,10 +741,22 @@
 					if (playing) preferGroundCamera();
 				}}
 				onapi={(a) => (api = a)}
+				ongo={go}
+				onfail={() => (noGl = true)}
 			/>
 		{/if}
 
-		{#if showGrounds && (busy || !Stage)}
+		{#if placesHome}
+			<PlacesHome {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} onpick={pick} onclose={() => (placesHome = false)} />
+		{/if}
+
+		{#if showGrounds && !placesHome && noGl}
+			<p class="busy no-gl">
+				{reading.lang === 'ko'
+					? '이 브라우저에서는 3D를 그릴 수 없습니다. 하드웨어 가속을 켜거나 다른 브라우저로 열어 주세요.'
+					: 'This browser cannot draw 3D here. Turn on hardware acceleration, or open the page in another browser.'}
+			</p>
+		{:else if showGrounds && !placesHome && (busy || !Stage)}
 			<p class="busy"><span class="spinner" aria-hidden="true"></span>Raising the walls…</p>
 		{:else if showGrounds && missing}
 			<p class="busy">This site is still being rebuilt.</p>
@@ -936,6 +986,32 @@
 
 	<!-- ———————————————————————————— cameras ———————————————————————————— -->
 
+	{#if showGrounds && figure}
+		<div class="bar direct">
+			<div class="pill seg moves" role="group" aria-label="Moves">
+				{#each figure.moves as m (m.id)}
+					<button type="button" class={{ on: move === m.id }} onclick={() => ((move = m.id), figure?.play(m.id))} title={m.ko}>{m.en}</button>
+				{/each}
+				{#if figure.carry}
+					<span class="sep" aria-hidden="true"></span>
+					<button
+						type="button"
+						class={{ on: !holding }}
+						aria-pressed={!holding}
+						onclick={() => ((holding = !holding), figure?.carry?.set(holding))}
+						title={holding ? '내려놓기 · Put the basket and the flower down, and move with both hands free' : '들기 · Take the basket and the flower up again'}
+						>{holding ? 'Set down' : 'Pick up'}</button
+					>
+				{/if}
+			</div>
+			<div class="pill seg moves" role="group" aria-label="Faces">
+				{#each figure.faces as f (f.id)}
+					<button type="button" class={{ on: mood === f.id }} onclick={() => ((mood = f.id), figure?.feel(f.id))} title={f.ko}>{f.en}</button>
+				{/each}
+			</div>
+		</div>
+	{/if}
+
 	{#if showGrounds && gallery && plan && mapBox}
 		<section class={['guide', 'glass', { open: guideOpen }]} aria-label="Guide to the hall">
 			<header>
@@ -1020,7 +1096,7 @@
 		<header class="side-head">
 			<div class="shelves" role="tablist" aria-label="Shelf">
 				{#each SITE_SHELVES as sh (sh.id)}
-					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => (shelf = sh.id)}>
+					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => pickShelf(sh.id)}>
 						<span class="material-symbols-outlined" aria-hidden="true">{sh.icon}</span>
 						{reading.lang === 'ko' ? sh.ko : sh.en}
 					</button>
@@ -1033,19 +1109,25 @@
 
 		<div class="side-body">
 			{#if shelf === 'places'}
+				<button type="button" class={['home-map', { on: placesHome }]} aria-pressed={placesHome} onclick={() => (placesHome = !placesHome)}>
+					<span class="material-symbols-outlined" aria-hidden="true">travel_explore</span>
+					<span>{reading.lang === 'ko' ? '지도로 들어가기' : 'The map of towns'}</span>
+					<span class="hint">{reading.lang === 'ko' ? '큰 마을 모형' : 'model towns, full screen'}</span>
+				</button>
 				<StageAtlas {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} growable={false} onpick={pick} />
 			{:else}
 				<nav class="halls" aria-label="Halls">
 					{#each HALLS as h (h.id)}
 						{@const thumb = siteThumb(h)}
-						<button type="button" class={{ on: site === h.id }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
+						<button type="button" class={{ on: site === h.id, court: h.id === 'museum' }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
 							<span class="tile">
-								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{/if}
+								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{:else}<span class="material-symbols-outlined glyph" aria-hidden="true">museum</span>{/if}
 							</span>
-							<span class="tile-name">
-								<span class="ko">{h.ko}</span>
-								<span class="en">{h.en}</span>
-								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figure' : ''}</span>
+							<span class="placard">
+								<span class="no">{h.hall ? `제${HALL_ORDER.indexOf(h.hall.no) + 1}전시실 · Hall ${h.hall.no}` : '정문 · The court'}</span>
+								<span class="ko">{h.hall ? `${h.hall.ko}관` : h.ko}</span>
+								<span class="en">{h.hall?.en ?? h.en}</span>
+								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figures that move' : h.id === 'museum' ? 'Four halls round a court' : ''}</span>
 							</span>
 						</button>
 					{/each}
@@ -1221,6 +1303,17 @@
 		background: color-mix(in srgb, #e9e2d2 50%, transparent);
 		pointer-events: none;
 		animation: fade-in 0.4s var(--spring) both;
+	}
+
+	.busy.no-gl {
+		padding: 0 1.5rem;
+		text-align: center;
+		text-wrap: balance;
+		@media (min-width: 721px) {
+			.side-open & {
+				padding-right: calc(var(--side-w) + var(--gap) * 2 + 1.5rem);
+			}
+		}
 	}
 
 	.spinner {
@@ -1454,10 +1547,41 @@
 			bottom: calc(var(--gap) + var(--tabbar-space, 0px));
 			justify-content: center;
 		}
+		/* a figure's moves and faces, in two rows over the cameras */
+		&.direct {
+			bottom: calc(var(--gap) + var(--tabbar-space, 0px) + 3rem);
+			flex-direction: column;
+			align-items: center;
+			gap: 0.35rem;
+		}
 		/* the bars keep to the part of the screen the panel or the card leaves */
 		.side-open &,
 		.carding & {
 			right: calc(var(--side-w) + var(--gap) * 2);
+		}
+	}
+
+	.seg.moves {
+		flex-wrap: nowrap;
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+		& .sep {
+			flex: 0 0 1px;
+			align-self: stretch;
+			margin: 0.35rem 0.2rem;
+			background: currentColor;
+			opacity: 0.2;
+		}
+		& button {
+			flex: 0 0 auto;
+			white-space: nowrap;
+			font-size: 0.74rem;
+			padding: 0 0.62rem;
+			min-height: 1.85rem;
 		}
 	}
 
@@ -1978,7 +2102,32 @@
 		animation: fade-in 0.35s var(--spring) both;
 	}
 
-	/* full-bleed cards, as the wiki's compressed tiles: the board fills the card, the name on a shade at its foot */
+	.home-map {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		width: 100%;
+		margin-bottom: 0.5rem;
+		padding: 0.5rem 0.7rem;
+		border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--gold) 8%, transparent);
+		color: inherit;
+		font: inherit;
+		font-size: 0.85rem;
+		cursor: pointer;
+		& .hint {
+			margin-left: auto;
+			font-size: 0.68rem;
+			color: var(--glass-dim);
+		}
+		&.on,
+		&:hover {
+			background: color-mix(in srgb, var(--gold) 18%, transparent);
+		}
+	}
+
+	/* full-bleed cards, as the wiki's compressed tiles: the board fills the card, its museum placard on a shade at the foot */
 	.halls {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -2006,6 +2155,11 @@
 				box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
 			}
 		}
+		/* the court spans the row: it is the way in to all the others */
+		& button.court {
+			grid-column: 1 / -1;
+			aspect-ratio: 16 / 8;
+		}
 		& .tile {
 			position: absolute;
 			inset: 0;
@@ -2023,23 +2177,40 @@
 			filter: none;
 			transform: scale(1.04);
 		}
-		& .tile-name {
+		& .glyph {
+			display: grid;
+			place-items: center;
+			height: 100%;
+			font-size: 2.6rem;
+			color: color-mix(in srgb, var(--gold) 70%, transparent);
+		}
+		/* the wall label, laid over the foot of the picture */
+		& .placard {
 			position: absolute;
 			inset: auto 0 0;
 			display: grid;
-			padding: 2.2rem 0.6rem 0.55rem;
-			background: linear-gradient(to top, rgb(8 8 10 / 0.9) 0%, rgb(8 8 10 / 0.6) 55%, transparent 100%);
+			padding: 2.4rem 0.6rem 0.55rem;
+			background: linear-gradient(to top, rgb(8 8 10 / 0.92) 0%, rgb(8 8 10 / 0.62) 58%, transparent 100%);
 			pointer-events: none;
+		}
+		& .no {
+			font-size: 0.56rem;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: color-mix(in srgb, var(--gold) 85%, #fff);
 		}
 		& .ko {
 			font-family: var(--serif);
 			font-size: 1.05rem;
+			font-weight: 600;
 			color: #fbf6ec;
 			text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 		}
 		& .en {
-			font-size: 0.72rem;
-			color: rgb(244 239 230 / 0.8);
+			font-family: var(--serif);
+			font-style: italic;
+			font-size: 0.74rem;
+			color: rgb(244 239 230 / 0.82);
 		}
 		& .count {
 			margin-top: 0.15rem;

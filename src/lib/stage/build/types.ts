@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { BuildDetail } from './detail';
 import type { Palace } from '../../walk/palace';
 
 /**
@@ -51,6 +52,8 @@ export type Label = {
 	era?: EraRange;
 	/** Rough radius of the feature in metres, so a click frames it; a share of the site if unset. */
 	size?: number;
+	/** A site this label opens instead of framing it (the museum's halls). */
+	go?: string;
 };
 
 export type View = {
@@ -161,6 +164,8 @@ export type BuildOptions = {
 	light: LightPreset;
 	/** Built to be walked through: what stands on the site is also solid to a body (the Moon Palace walk). */
 	walk?: boolean;
+	/** How much is modelled (`./detail`); full unless the app runs at its Low level. */
+	detail?: BuildDetail;
 };
 
 /** How a gallery lines its exhibits up. */
@@ -214,6 +219,16 @@ export type GalleryItem = {
 	rank: Record<GallerySort, number>;
 };
 
+/** A figure the page can direct: the moves and the faces it offers, and how to ask for one. */
+export type FigureControls = {
+	moves: { id: string; en: string; ko: string }[];
+	faces: { id: string; en: string; ko: string }[];
+	play(id: string): void;
+	feel(id: string): void;
+	/** If he carries things he can set down (a basket, a flower): whether he holds them, and how to ask. */
+	carry?: { holding: boolean; set(on: boolean): void };
+};
+
 /**
  * How much of the canvas floating panels cover on the right and at the bottom, as fractions of its
  * width and height. The lens shifts so the scene centres in what is left; `top` is the bar along the top,
@@ -229,6 +244,7 @@ export type StageBuilt = {
 	allViews?: View[];
 	allLabels?: Label[];
 	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; layout?: HallLayout; plan?: HallPlan };
+	figure?: FigureControls;
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
@@ -327,6 +343,10 @@ export type SiteBuild = {
 	gallery?: Gallery;
 	/** Set on a site with a part modelled to be walked through: the Moon Palace inside its crescent. */
 	walk?: Palace;
+	/** Set on a figure's studio: his moves and faces, for the page to offer. */
+	figure?: FigureControls;
+	/** Set on a site whose buildings open other sites (the museum's halls): the site under the ray, if any. */
+	doors?: (ray: THREE.Raycaster) => string | null;
 	dispose(): void;
 };
 

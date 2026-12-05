@@ -1,3 +1,4 @@
+import { buildMuseum } from './museum';
 import type { StageSiteId } from '../sites';
 import type { BuildOptions, SiteBuild } from './types';
 import { buildMoon } from './moon';
@@ -22,6 +23,7 @@ import { buildFlowers, exhibitNames as flowerNames } from './flowerHall';
 import { buildHallakgungi } from './cast';
 import { loadBodies } from './attireBody';
 import { loadSkin } from '../character/rig';
+import { withBuildDetail } from './detail';
 
 const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	moon: buildMoon,
@@ -48,7 +50,8 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	paektu: buildPaektu,
 	crowns: buildCrowns,
 	attire: buildAttire,
-	hallakgungi: buildHallakgungi
+	hallakgungi: buildHallakgungi,
+	museum: buildMuseum
 };
 
 /** Whatever a site must fetch before it can be built. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands. */
@@ -69,8 +72,8 @@ export function hallIndex(): { site: StageSiteId; id: string; en: string; ko: st
 
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {
 	const build = BUILDERS[id];
-	return build ? build(opts) : null;
+	return build ? withBuildDetail(opts.detail ?? 'full', () => build(opts)) : null;
 }
 
-export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset } from './types';
+export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset, FigureControls } from './types';
 export { DEFAULT_LAYERS, LIGHT_MARKS, blend, weight, blendColor, lightBucket } from './types';

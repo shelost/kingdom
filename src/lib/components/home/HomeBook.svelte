@@ -102,15 +102,20 @@
 		};
 	});
 
+	/* The cover goes on once it has loaded; until then (or if it never does) the board stays cloth. */
 	$effect(() => {
 		if (!withCover || !volume.cover) return;
-		coverMat.map = picture(volume.cover, () => {
+		let gone = false;
+		picture(volume.cover, (t) => {
+			if (gone) return;
+			coverMat.map = t;
 			coverMat.color.set('#ffffff');
 			coverMat.needsUpdate = true;
 			invalidate();
 		});
-		if (coverMat.map.image) coverMat.color.set('#ffffff');
-		coverMat.needsUpdate = true;
+		return () => {
+			gone = true;
+		};
 	});
 
 	$effect(() => () => {

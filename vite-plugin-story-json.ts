@@ -20,6 +20,9 @@ const PART_VIRTUAL = (part: Part) => `\0story-part-${part}`;
 const FACTS_ID = 'virtual:story/facts';
 const FACTS_VIRTUAL = '\0story-facts';
 const FACTS_SOURCE = 'src/lib/storyFacts.build.ts';
+/** One widget of each kind, for the pages that show specimens (`$lib/widgetSpecimens`). */
+const SPECIMENS_ID = 'virtual:story/specimens';
+const SPECIMENS_VIRTUAL = '\0story-specimens';
 
 /** What `storyFacts.build.ts` reaches of SvelteKit, for the one run at build time. */
 const APP_SHIMS: Record<string, string> = {
@@ -32,11 +35,11 @@ const APP_SHIMS: Record<string, string> = {
  * Its imports are compiled by a small Vite of their own: this plugin for the
  * script, Svelte for the `.svelte.ts` runes, and shims for `$app/*`.
  */
-async function bakeFacts(root: string): Promise<string> {
+async function bakeFacts(root: string): Promise<{ facts: string; specimens: string }> {
 	const { runnerImport } = await import('vite');
 	const { svelte } = await import('@sveltejs/vite-plugin-svelte');
 	const shim = '\0story-facts-shim:';
-	const { module } = await runnerImport<{ computeStoryFacts: () => unknown }>(path.join(root, FACTS_SOURCE), {
+	const { module } = await runnerImport<{ computeStoryFacts: () => unknown; computeWidgetSpecimens: () => unknown }>(path.join(root, FACTS_SOURCE), {
 		root,
 		configFile: false,
 		logLevel: 'warn',
@@ -54,7 +57,10 @@ async function bakeFacts(root: string): Promise<string> {
 			svelte({ configFile: false, compilerOptions: { runes: true } })
 		]
 	});
-	return `export default ${JSON.stringify(module.computeStoryFacts())}`;
+	return {
+		facts: `export default ${JSON.stringify(module.computeStoryFacts())}`,
+		specimens: `export default ${JSON.stringify(module.computeWidgetSpecimens())}`
+	};
 }
 
 /** Same heuristic as `isNsfwCueImage` — bake flags when stripping prompts. */
@@ -136,7 +142,7 @@ export function compactStoryJson(): Plugin {
 	const EMPTY_MAP = { version: 3, sources: [], names: [], mappings: '' };
 	let command: 'build' | 'serve' = 'serve';
 	let root = process.cwd();
-	let baked: Promise<string> | null = null;
+	let baked: Promise<{ facts: string; specimens: string }> | null = null;
 
 	return {
 		name: 'compact-story-json',
@@ -147,6 +153,7 @@ export function compactStoryJson(): Plugin {
 		},
 		resolveId(source, importer) {
 			if (source === FACTS_ID) return FACTS_VIRTUAL;
+			if (source === SPECIMENS_ID) return SPECIMENS_VIRTUAL;
 			for (const part of PARTS) if (source === PART_ID(part)) return PART_VIRTUAL(part);
 			const bare = source.split('?')[0];
 			if (!bare.endsWith('story.json')) return;
@@ -163,7 +170,14 @@ export function compactStoryJson(): Plugin {
 					return `import { computeStoryFacts } from '/${FACTS_SOURCE}';\nexport default computeStoryFacts();`;
 				}
 				baked ??= bakeFacts(root);
-				return { code: await baked, map: EMPTY_MAP };
+				return { code: (await baked).facts, map: EMPTY_MAP };
+			}
+			if (id === SPECIMENS_VIRTUAL) {
+				if (command === 'serve') {
+					return `import { computeWidgetSpecimens } from '/${FACTS_SOURCE}';\nexport default computeWidgetSpecimens();`;
+				}
+				baked ??= bakeFacts(root);
+				return { code: (await baked).specimens, map: EMPTY_MAP };
 			}
 			const part = PARTS.find((p) => id === PART_VIRTUAL(p));
 			if (part) {
