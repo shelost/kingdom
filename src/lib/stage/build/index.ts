@@ -4,6 +4,7 @@ import { buildMoon } from './moon';
 import { buildSabi } from './sabi';
 import { buildDaeya } from './daeya';
 import { buildPyongyang } from './pyongyang';
+import { buildTaehak } from './taehak';
 import { buildAnsi } from './ansi';
 import { buildChek } from './chek';
 import { buildWirye } from './wirye';
@@ -27,6 +28,7 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	sabi: buildSabi,
 	daeya: buildDaeya,
 	pyongyang: buildPyongyang,
+	taehak: buildTaehak,
 	ansi: buildAnsi,
 	chek: buildChek,
 	wirye: buildWirye,

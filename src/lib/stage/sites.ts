@@ -31,7 +31,8 @@ export type StageSiteId =
 	| 'paektu'
 	| 'crowns'
 	| 'attire'
-	| 'hallakgungi';
+	| 'hallakgungi'
+	| 'taehak';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -202,6 +203,25 @@ export const STAGE_SITES: StageSite[] = [
 			{ year: 668, en: '668 · the Tang protectorate', ko: '668 · 안동도호부', flag: 'tang' }
 		],
 		defaultYear: 640
+	},
+	{
+		id: 'taehak',
+		ready: true,
+		flag: 'goguryeo',
+		group: 'goguryeo',
+		basis: { kind: 'fictional', note: 'The Taehak’s founding in 372 is recorded; its site and buildings are not. The plan follows the Korean Minjok Leadership Academy at Hoengseong, the style the chronicle’s board.' },
+		en: 'The Tehak',
+		ko: '태학',
+		place: 'Goguryeo’s Grand Academy, walled on a hillside above Pyongyang',
+		years: 'Founded 372 by King Sosurim',
+		refs: [{ src: '/pl_taehak.png', caption: 'Chronicle board — the Tehak on its walled hill' }],
+		facts: [
+			'Record: in 372, the second year of King Sosurim, Goguryeo sets up the Taehak (太學) to teach the sons of the nobility (Samguk Sagi). It is the first state school on the peninsula. Where it stood and what it looked like are not recorded.',
+			'Invention: the plan is the Korean Minjok Leadership Academy (민족사관고등학교), a boarding school in hanbok at the foot of Deokgo-san in Hoengseong, almost building for building from its survey. The twin halls face the track across a stream, the tall dormitory stands uphill to the south-east, the ninety-nine-bay hanok, the gym and the archery range stand where they do there.',
+			'What it became: the running track is a riding ring round a drill yard of cutting posts, wooden horses and lance rings. The ball field by the gate is a polo ground, the tennis courts are ssireum rings, the golf range is the stables, and the grandstand is a commanders’ terrace. The archery pavilion keeps its real name, Sacheonjeong (思天亭), and its 145 m range.',
+			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
+		],
+		eras: [{ year: 640, en: '640 · Yeongnyu', ko: '640 · 영류왕' }]
 	},
 	{
 		id: 'ansi',
