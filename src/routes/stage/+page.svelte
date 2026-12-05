@@ -213,7 +213,10 @@
 					...(gallery && items.some((x) => x.posed)
 						? [{ id: 'poses', en: 'Poses', icon: 'accessibility_new', on: poses, title: 'Signature poses: each figure as it is known, and the groups that stand together', flip: () => (poses = !poses) }]
 						: []),
-					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) }
+					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : site === 'flowers' ? 'Gusts across the hall: stems lean, heads nod, petals flutter' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) },
+					...(site === 'flowers'
+						? [{ id: 'effects', en: 'Effects', icon: 'local_fire_department', on: layers.effects, title: 'Each flower’s fire, smoke, mist, blood, tears, sparks and glints', flip: () => (layers = { ...layers, effects: !layers.effects }) }]
+						: [])
 				]
 			: [
 					{ id: 'labels', en: 'Labels', icon: 'label', on: labels, title: 'Place names: click one to fly to it', flip: () => (labels = !labels) },

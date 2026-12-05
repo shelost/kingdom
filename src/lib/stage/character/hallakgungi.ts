@@ -5,7 +5,9 @@ import { sculptGeometry, type V3 } from './field';
 import { backLock, bandTails, headband, knotWisps, strandPaths, templeStrands } from './hairdo';
 import { HEAD, sculptHair, sculptHead } from './head';
 import { sculptShoe, sculptSock } from './limbs';
-import { BASKET, basket, flowers, leaves, strap, strapTuft } from './props';
+import { BASKET, basket, leaves, strap, strapTuft } from './props';
+import { disposeFlowers, flowerBunch, flowerStepper } from '../build/flowerModels';
+import type { WindField } from '../build/flowerKit';
 import { JOINTS, buildRig, skinGeometry, type Rig } from './rig';
 import { DRESS, collarBand, collarWhite, daenim, innerRobe, innerSleeve, phiAtX, robeBody, robePoint, rolledCuff, sashKnot, sashLoop, sashTail, seopEdge, sleeve, trouser, waistCord } from './robe';
 import { merge, thinned } from './sheet';
@@ -17,8 +19,8 @@ import { Hangings, Ring, body, type Body, type LinkSpec } from './hang';
  * He follows the chronicle's sheet (/ch_gardener.png): always young, an oval Korean face with
  * black eyes and a sly closed-mouth smile, black hair in a small topknot under a black cloth
  * headband with loose strands at the temples; a sage-green po over a white collar, a dark teal
- * collar band and goreum, dark trousers bound at the ankle, red wildflowers at his right sleeve on
- * a straw sling. Drawn, never photoreal.
+ * collar band and goreum, dark trousers bound at the ankle, and at his right sleeve a straw basket on
+ * a straw sling holding the flowers of the Western Field (flowerModels.ts, shared with the halls). Drawn, never photoreal.
  *
  * He is about fifteen: 1.60 m and 45 kg. Under the clothes is a fitted body (rig.ts) on a standard
  * 67-bone skeleton with jointed fingers; the head, the hair and every piece of cloth are made here
@@ -562,9 +564,22 @@ export function hallakgungi(): Figure {
 	/* ---------------------------------------------------------------- what he carries */
 
 	part('straw', merge([hung(basket(), all('basket')), hung(strap(), weighStrap), hung(strapTuft(), all('spine_03'))]), mats.straw, inks.straw);
-	const bloom = flowers();
-	part('flowers', hung(bloom.petals, all('basket')), mats.flower, null);
-	part('leaves', merge([hung(leaves(), all('basket')), hung(bloom.eyes, all('basket'))]), mats.leaf, null);
+	part('leaves', hung(leaves(), all('basket')), mats.leaf, null);
+	// the flowers of the Western Field, one of each, the same models the hall of flowers stands
+	const bunch = flowerBunch(BASKET.radius * 0.85, 0.42);
+	{
+		const basketBone = rig.bones.basket;
+		const up = new THREE.Vector3(...BASKET.up);
+		// the foot of the bunch near the basket's floor, in the bone's frame (it is square to the figure)
+		const foot = new THREE.Vector3(...BASKET.rim).addScaledVector(up, -BASKET.depth * 0.8);
+		const at = basketBone.getWorldPosition(new THREE.Vector3());
+		bunch.position.copy(foot).sub(at);
+		bunch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+		basketBone.add(bunch);
+		owned.push({ dispose: () => disposeFlowers(bunch) });
+	}
+	const stepFlowers = flowerStepper(bunch);
+	const flowerAir: WindField = { dir: new THREE.Vector3(-0.86, 0, 0.3).normalize(), speed: 1.2, k: 0 };
 
 	/* ---------------------------------------------------------------- life */
 
@@ -758,10 +773,13 @@ export function hallakgungi(): Figure {
 			}
 			// the air: a steady draught, gusts when the wind is on
 			const gust = 0.5 + 0.5 * Math.sin(t * 0.9 + 1.3 * Math.sin(t * 0.37));
-			const blow = 0.1 + wind * (0.35 + 0.65 * gust);
-			air.set(-0.86, 0.05, 0.3 + 0.3 * Math.sin(t * 0.21)).multiplyScalar(blow);
+			const blow = 0.08 + wind * (0.25 + 0.3 * gust);
+			// one direction always; only its strength swells
+			air.set(-0.86, 0.05, 0.3).multiplyScalar(blow);
 			placeTops();
 			springs.update(dt, air, t);
+			flowerAir.k = 0.15 + 0.85 * wind;
+			stepFlowers(t, dt, flowerAir, false);
 
 			// the eyes find the camera, within what a glance allows
 			eye.copy(cam);

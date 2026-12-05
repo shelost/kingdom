@@ -117,6 +117,8 @@ export type HallSpec = {
 	width?: number;
 	/** The whole-hall camera. */
 	board?: { pos: [number, number, number]; target: [number, number, number]; fov: number };
+	/** Something in the hall moves on its own (plants in the wind), so the shadows follow every frame while it does. */
+	live?: () => boolean;
 };
 
 /* ------------------------------------------------------------------ stands */
@@ -1253,7 +1255,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	};
 
 	Object.defineProperty(site, 'live', {
-		get: () => moving || units.some((u) => u.lift > 0 || u.spin !== 0)
+		get: () => moving || units.some((u) => u.lift > 0 || u.spin !== 0) || !!cfg.live?.()
 	});
 	site.gallery = gallery;
 

@@ -21,9 +21,11 @@ export type Layers = {
 	lamps: boolean;
 	/** Ripples drifting on the water. */
 	water: boolean;
+	/** A thing's own fire, smoke, glow and sparks, where it has them: the flowers of the Western Field. */
+	effects: boolean;
 };
 
-export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true };
+export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true };
 
 /** A feature that belongs to some years of a site: `from` inclusive, `to` exclusive. */
 export type EraRange = { from?: number; to?: number };

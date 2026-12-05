@@ -8,6 +8,10 @@ import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } fr
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, jesangWingCap, jougwanFan, jougwanPlume, sillaButterflyCap } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { flowerBasket, flowerStepper } from './flowerModels';
+import type { WindField } from './flowerKit';
+import { WIND } from './relicSurface';
+import * as THREE from 'three';
 
 /**
  * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
@@ -853,6 +857,24 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: reaperGat
 	},
 	{
+		id: 'flower-basket',
+		unique: true,
+		nation: 'myth',
+		category: 'ritual',
+		mount: 'vessel',
+		en: 'Basket of the Western Flower Field',
+		ko: '서천꽃밭 꽃바구니',
+		status: 'fictional',
+		date: 'The song of Hallakgungi (이공본풀이)',
+		size: 'Basket 23 cm across, 13 cm deep; flowers to 33 cm',
+		where: 'The chronicle’s sheet for Hallakgungi; the flowers from their boards',
+		note: 'A coiled straw basket on a rope sling, the Gardener’s, full of the flowers of the field: one of each. In the song the flowers that raise the dead are bone, flesh, blood, breath and soul, and the ones that work on the living are laughing, weeping, fighting and burning; the chronicle adds organs, wealth, a kind heart, a ghoul’s curse and the flower that is one life. They are the same models that stand in the hall of flowers.',
+		look: ['The Life Flower stands at the heart, white blushed pink', 'The six that raise the dead ring it', 'The rest round the rim, the gold coin dahlia among them'],
+		story: 'Hallakgungi carries it on his hip from row to row. What grows in the field is a person’s life, and he picks only what the song needs.',
+		board: '/ch_gardener.png',
+		make: flowerBasket
+	},
+	{
 		id: 'bari-gat',
 		unique: true,
 		nation: 'myth',
@@ -912,5 +934,15 @@ export function relic(id: string): ExhibitSpec {
 }
 
 export function buildCrowns(opts: BuildOptions): SiteBuild {
-	return buildHall(CROWNS, opts);
+	const site = buildHall(CROWNS, opts);
+	// the basket's flowers move in the hall's wind, one way along the rows, like its silks
+	const step = flowerStepper(site.root);
+	const wind: WindField = { dir: new THREE.Vector3(1, 0, 0), speed: 1.2, k: 0 };
+	const baseTick = site.tick;
+	site.tick = (t, dt) => {
+		baseTick(t, dt);
+		wind.k = WIND.k.value;
+		step(t, dt, wind, false);
+	};
+	return site;
 }

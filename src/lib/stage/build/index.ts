@@ -17,6 +17,7 @@ import { buildThreefold } from './west';
 import { buildPaektu } from './paektu';
 import { buildCrowns } from './crownHall';
 import { buildAttire } from './attireHall';
+import { buildFlowers } from './flowerHall';
 import { buildHallakgungi } from './cast';
 import { loadBodies } from './attireBody';
 import { loadSkin } from '../character/rig';
@@ -38,6 +39,7 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 	jolbon: buildJolbon,
 	threerealms: buildThreeRealms,
 	flowerfield: buildFlowerField,
+	flowers: buildFlowers,
 	underworld: buildUnderworld,
 	skypalace: buildSkyPalace,
 	threefold: buildThreefold,
