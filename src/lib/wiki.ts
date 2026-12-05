@@ -10,7 +10,7 @@
  *    `relevanceScore` (mention weight, `main`, chart rank, portrait, `weight`) still
  *    orders everything that is not a character. Myth furniture the story never visits
  *    carries a large negative `weight` and sinks to the bottom.
- * 3. **Name** — `nameOf` localeCompare as final tie-break
+ * 3. **Name** — `nameOf` in a fixed collation, then id, as final tie-break
  *
  * When Type = Gods, the index buckets Musok gods by class tier via
  * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Three Divine Warriors,
@@ -135,6 +135,13 @@ export function foldWikiKind(kind: string): { kind: WikiKind; sub?: string } | n
 
 /** Legacy top-level kinds folded under Objects — old URLs still resolve. */
 const LEGACY_OBJECT_KINDS = new Set(['sword', 'instrument', 'clothing']);
+
+/**
+ * Names in one fixed collation, then the id. A comparator that leans on the
+ * reader's locale, or leaves ties open, sorts differently on the server and in
+ * a browser, and the page hydrates one order onto the other.
+ */
+const NAME_ORDER = new Intl.Collator('en');
 
 export function isLegacyObjectKind(k: string): k is ObjectKind {
 	return LEGACY_OBJECT_KINDS.has(k);
@@ -584,7 +591,7 @@ export function compareByPower(a: Person, b: Person): number {
 	const pa = powerOf(a) ?? -1;
 	const pb = powerOf(b) ?? -1;
 	if (pa !== pb) return pb - pa;
-	return nameOf(a).localeCompare(nameOf(b));
+	return compareNames(a, b);
 }
 
 /** Elite 95–99 sits alone; everything else falls into ordinary decades. */
@@ -1666,7 +1673,7 @@ function realmSubgroups(rest: Person[]): GodShelfSubgroup[] {
 		if (b === 'Demigods') return -1;
 		if (a === 'Other') return 1;
 		if (b === 'Other') return -1;
-		return a.localeCompare(b);
+		return NAME_ORDER.compare(a, b);
 	});
 
 	const labeled: GodShelfSubgroup[] = [];
@@ -1782,27 +1789,58 @@ export function godWikiOf(p: Person): { name: string; epithet?: string; role?: s
 	};
 }
 
+function compareIds(a: Person, b: Person): number {
+	return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+export function compareNames(a: Person, b: Person): number {
+	return NAME_ORDER.compare(nameOf(a), nameOf(b)) || compareIds(a, b);
+}
+
 /**
  * Relevance sort (see file header): god tier, then `relevanceScore`, then name.
  * Characters do not use this — `compareCharacters` orders them by episode count.
+ * Eras and alliances read in founding order: `sortWikiEntries` does that, since
+ * a pairwise rule that applies to some pairs only leaves the order to the engine.
  */
 export function compareWikiEntries(a: Person, b: Person): number {
 	const tier = godTierRank(a) - godTierRank(b);
 	if (tier) return tier;
 
-	if (
-		(a.conceptKind === 'era' || a.conceptKind === 'alliance') &&
-		a.conceptKind === b.conceptKind &&
-		a.born != null &&
-		b.born != null
-	) {
-		return a.born - b.born;
-	}
-
 	const rel = relevanceScore(b) - relevanceScore(a);
 	if (rel) return rel;
 
-	return nameOf(a).localeCompare(nameOf(b));
+	return compareNames(a, b);
+}
+
+/**
+ * Re-order the entries `pick` chooses among the places they already hold: the
+ * rest of the list stays put. How a list can follow one rule for some of its
+ * entries and another for the whole without a comparator that changes rules
+ * between pairs.
+ */
+function reslot(list: Person[], pick: (p: Person) => boolean, compare: (a: Person, b: Person) => number): Person[] {
+	const at: number[] = [];
+	const chosen: Person[] = [];
+	list.forEach((p, i) => {
+		if (!pick(p)) return;
+		at.push(i);
+		chosen.push(p);
+	});
+	chosen.sort(compare);
+	at.forEach((i, k) => (list[i] = chosen[k]));
+	return list;
+}
+
+const FOUNDING_ORDER_KINDS = ['era', 'alliance'] as const;
+
+/** `compareWikiEntries`, with eras and alliances in founding order among the places they hold. Sorts in place. */
+export function sortWikiEntries(list: Person[]): Person[] {
+	list.sort(compareWikiEntries);
+	for (const kind of FOUNDING_ORDER_KINDS) {
+		reslot(list, (p) => p.conceptKind === kind && p.born != null, (a, b) => a.born! - b.born! || compareWikiEntries(a, b));
+	}
+	return list;
 }
 
 /** Tang and Yamato sit under the peninsula’s own houses. */
@@ -1823,12 +1861,12 @@ export function compareOrganizations(a: Person, b: Person): number {
 export function compareCharacters(a: Person, b: Person): number {
 	const episodes = episodeCount(b.id) - episodeCount(a.id);
 	if (episodes) return episodes;
-	return nameOf(a).localeCompare(nameOf(b));
+	return compareNames(a, b);
 }
 
 export function filterProfiles(filters: WikiFilters): Person[] {
 	const q = filters.q.trim().toLowerCase();
-	return PROFILES.filter((p) => {
+	const list = PROFILES.filter((p) => {
 		if (isWikiHiddenConcept(p)) return false;
 		if (filters.kind !== 'all') {
 			if (filters.kind === 'character') {
@@ -1905,15 +1943,20 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 			.join(' ')
 			.toLowerCase();
 		return hasTerm(hay, q);
-	}).sort((a, b) => {
-		if (filters.kind === 'clan') return compareClanEntries(a, b);
-		if (filters.kind === 'organization') return compareOrganizations(a, b);
-		const shelf =
-			(filters.kind === 'character' && onCharacterShelf(a) && onCharacterShelf(b)) ||
-			(kindOf(a) === 'character' && kindOf(b) === 'character');
-		if (shelf) return compareCharacters(a, b);
-		return compareWikiEntries(a, b);
 	});
+	return sortProfileList(list, filters.kind);
+}
+
+/**
+ * The index order. Clans and organizations have their own; the Characters shelf
+ * goes by episode count; a mixed list goes by relevance, with its characters
+ * by episode count among the places relevance gives them.
+ */
+function sortProfileList(list: Person[], kind: WikiFilters['kind']): Person[] {
+	if (kind === 'clan') return list.sort(compareClanEntries);
+	if (kind === 'organization') return list.sort(compareOrganizations);
+	if (kind === 'character') return list.sort(compareCharacters);
+	return reslot(sortWikiEntries(list), (p) => kindOf(p) === 'character', compareCharacters);
 }
 
 const NATURE_KINDS = new Set(['mountain', 'river', 'harbor', 'cave']);
@@ -1967,7 +2010,7 @@ function byKingdomThenName(a: Person, b: Person): number {
 	const ka = KINGDOM_ORDER.indexOf(a.kingdom);
 	const kb = KINGDOM_ORDER.indexOf(b.kingdom);
 	if (ka !== kb) return (ka === -1 ? 99 : ka) - (kb === -1 ? 99 : kb);
-	return a.name.localeCompare(b.name);
+	return NAME_ORDER.compare(a.name, b.name) || compareIds(a, b);
 }
 
 /** Places split the way monarchs split by country: a headed shelf per kind of site. */
@@ -2087,7 +2130,7 @@ export function compareByYear(a: Person, b: Person): number {
 	const ya = a.born ?? Number.POSITIVE_INFINITY;
 	const yb = b.born ?? Number.POSITIVE_INFINITY;
 	if (ya !== yb) return ya - yb;
-	return nameOf(a).localeCompare(nameOf(b));
+	return compareNames(a, b);
 }
 
 /**
@@ -2416,7 +2459,7 @@ export function compareClanMembers(a: Person, b: Person): number {
 	const bornA = a.born ?? Number.NEGATIVE_INFINITY;
 	const bornB = b.born ?? Number.NEGATIVE_INFINITY;
 	if (bornB !== bornA) return bornB - bornA;
-	return nameOf(a).localeCompare(nameOf(b));
+	return compareNames(a, b);
 }
 
 /** Clan index cards — most members first, then importance. */
