@@ -170,12 +170,16 @@
 	let only = $state(false);
 	/** The figures of the dress hall stand in their signature poses: Gyebek's reversed sword, Gesomun's two blades, the Furies together. */
 	let poses = $state(false);
+	/** The figures stand each at their own height (Sunduk at 1.57 m, Mujangsung at 2.5 m), not all at one. */
+	let heights = $state(false);
+	/** The open hall's figures differ in height, so the toggle has something to show. */
+	let hasHeights = $state(false);
 	/** The hall whose starting sort and filter have been applied, so a rebuild of it does not undo the visitor's choice. */
 	let startedFor: string | null = null;
 	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
 	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
 	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
-	let linkedHall: { sort?: string; only?: boolean; poses?: boolean } = {};
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean } = {};
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -341,6 +345,9 @@
 					...(gallery && items.some((x) => x.posed)
 						? [{ id: 'poses', en: 'Poses', icon: 'accessibility_new', on: poses, title: 'Signature poses: each figure as it is known, and the groups that stand together', flip: () => (poses = !poses) }]
 						: []),
+					...(gallery && hasHeights
+						? [{ id: 'heights', en: 'Heights', icon: 'height', on: heights, title: heights ? 'Each figure at its own height: Sunduk 1.57 m, the Furies 2 m, Mujangsung 2.5 m' : 'Every figure at one height; turn on to stand each at its own', flip: () => (heights = !heights) }]
+						: []),
 					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: current.studio ? 'A gentle wind in the sash, the hem and the loose hair' : site === 'flowers' ? 'Gusts across the hall: stems lean, heads nod, petals flutter' : 'A gentle wind in the feathers, ribbons, spangles and silk', flip: () => (layers = { ...layers, wind: !layers.wind }) },
 					...(site === 'flowers'
 						? [{ id: 'effects', en: 'Effects', icon: 'local_fire_department', on: layers.effects, title: 'Each flower’s fire, smoke, mist, blood, tears, sparks and glints', flip: () => (layers = { ...layers, effects: !layers.effects }) }]
@@ -450,13 +457,14 @@
 			if (sort !== hallStart.sort) qs += `&sort=${sort}`;
 			if (only !== hallStart.only) qs += `&only=${only ? 1 : 0}`;
 			if (poses) qs += '&poses=1';
+			if (heights) qs += '&heights=1';
 		}
 		replaceState(resolve(`/stage?${qs}`), {});
 	}
 
 	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
 	$effect(() => {
-		void [sort, only, poses];
+		void [sort, only, poses, heights];
 		untrack(() => {
 			if (gallery && hallStart && !scene) writeUrl(null);
 		});
@@ -541,7 +549,8 @@
 			linkedHall = {
 				sort: params.get('sort') ?? undefined,
 				only: params.has('only') ? params.get('only') !== '0' : undefined,
-				poses: params.has('poses') ? params.get('poses') !== '0' : undefined
+				poses: params.has('poses') ? params.get('poses') !== '0' : undefined,
+				heights: params.has('heights') ? params.get('heights') !== '0' : undefined
 			};
 		}
 		const wantedScene = params.get('scene');
@@ -616,6 +625,7 @@
 				{sort}
 				{only}
 				{poses}
+				{heights}
 				{selected}
 				{inset}
 				{cast}
@@ -624,6 +634,7 @@
 				onbuilt={(info) => {
 					views = info?.views ?? [];
 					items = info?.gallery?.items ?? [];
+					hasHeights = !!info?.gallery?.heights;
 					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
 					untrack(() => {
@@ -637,6 +648,7 @@
 							sort = asked ?? start.sort;
 							only = linkedHall.only ?? start.only;
 							if (linkedHall.poses != null) poses = linkedHall.poses;
+							if (linkedHall.heights != null) heights = linkedHall.heights;
 							linkedHall = {};
 						} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
 						if (!start) hallStart = null;

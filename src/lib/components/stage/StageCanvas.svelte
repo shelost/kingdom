@@ -29,6 +29,7 @@
 		sort = 'category',
 		only = false,
 		poses = false,
+		heights = false,
 		selected = null,
 		inset,
 		onselect,
@@ -60,6 +61,8 @@
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
 		poses?: boolean;
+		/** Gallery sites: every figure at its own height, not all alike. */
+		heights?: boolean;
 		selected?: string | null;
 		inset?: StageInset;
 		onselect?: (id: string | null) => void;
@@ -102,6 +105,7 @@
 			{sort}
 			{only}
 			{poses}
+			{heights}
 			{selected}
 			{inset}
 			{onselect}

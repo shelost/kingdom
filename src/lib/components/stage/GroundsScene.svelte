@@ -58,6 +58,7 @@
 		sort = 'category',
 		only = false,
 		poses = false,
+		heights = false,
 		selected = null,
 		inset,
 		onselect,
@@ -91,6 +92,8 @@
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
 		poses?: boolean;
+		/** Gallery sites: every figure at its own height, not all alike. */
+		heights?: boolean;
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -763,7 +766,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights } : undefined
 		});
 	}
 
@@ -1000,9 +1003,23 @@
 		});
 	});
 
+	// every figure grows or shrinks to its own height, or back to the one height; the shadows follow
+	// (read before the framing below, which tracks it too, so a picked figure is framed as it now stands)
+	$effect(() => {
+		const b = built;
+		const on = heights;
+		const gallery = b?.gallery;
+		if (!b || !gallery || !gallery.heights || gallery.trueHeights === on) return;
+		untrack(() => {
+			gallery.setTrueHeights(on);
+			shadowKey = '';
+		});
+	});
+
 	$effect(() => {
 		const b = built;
 		const id = selected;
+		void heights;
 		const pad = inset ?? NO_INSET;
 		const right = pad.right;
 		const bottom = pad.bottom;

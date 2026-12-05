@@ -83,6 +83,8 @@ export type ExhibitSpec = {
 	make: (mats: RelicMats) => THREE.Group;
 	/** The same figure in its signature pose, built only when the hall's poses are turned on. */
 	posed?: (mats: RelicMats) => THREE.Group;
+	/** A figure's own standing height as made, and the one it takes when the hall stands everyone alike, metres. */
+	height?: { true: number; even: number };
 };
 
 /** A row under the nation sort: one nation or several, or only some categories of them, with its own title if it needs one. */
@@ -482,6 +484,12 @@ type Unit = {
 	holder: THREE.Group;
 	piece: THREE.Group;
 	posed?: THREE.Group;
+	/** As built at its own height: the mount's top, the centre and size, and the click box's height. */
+	base: number;
+	home0: THREE.Vector3;
+	size0: THREE.Vector3;
+	top0: number;
+	proxy: THREE.Mesh;
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -666,8 +674,31 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		addGodEffects(ex.id, piece);
 
 		group.add(unit);
-		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece });
+		const base = mountY + (ex.seat ?? 0);
+		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece, base, home0: home.clone(), size0: size.clone(), top0: top, proxy });
 	});
+
+	/**
+	 * Stand a figure at its own height or at the height everyone shares. The piece is made at its own;
+	 * the hall shrinks or grows it about its feet, then centres the pivot, the click box and the framing
+	 * on what now stands.
+	 */
+	function fitHeight(u: Unit, own: boolean): void {
+		const h = u.ex.height;
+		if (!h) return;
+		const k = own ? 1 : h.even / h.true;
+		u.holder.scale.setScalar(k);
+		u.home.set(u.home0.x * k, u.base + (u.home0.y - u.base) * k, u.home0.z * k);
+		u.size.copy(u.size0).multiplyScalar(k);
+		u.pivot.position.copy(u.home);
+		u.holder.position.set(-u.home.x, u.base - u.home.y, -u.home.z);
+		const top = u.base + (u.top0 - 0.04 - u.base) * k + 0.04;
+		u.proxy.scale.set(1, top / u.top0, 1);
+		u.proxy.position.y = top / 2;
+	}
+	/** Every figure at its own height, or all alike. */
+	let heights = false;
+	for (const u of units) fitHeight(u, heights);
 
 	/* ------------------------------------------------------------ rows */
 
@@ -1147,6 +1178,15 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		},
 		get posed() {
 			return posed;
+		},
+		heights: EXHIBITS.some((ex) => ex.height && ex.height.true !== ex.height.even),
+		get trueHeights() {
+			return heights;
+		},
+		setTrueHeights(on) {
+			if (on === heights) return;
+			heights = on;
+			for (const u of units) fitHeight(u, on);
 		},
 		setPosed(on) {
 			if (on === posed) return;

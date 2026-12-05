@@ -303,6 +303,162 @@ export function jougwanPlume(mats: RelicMats): THREE.Group {
 }
 
 /**
+ * The hwarang's jougwan, as the chronicle's boards draw it: a small silk cap over the topknot, in the
+ * wearer's own colour, set above the crescent headband, with two slim barred feathers rising from it
+ * and bowing in at the tips. Every hwarang wears one; the colour of the cap is his. Built at the cap
+ * seat like the rest, so `capMat` can be any silk.
+ */
+export function hwarangJougwanParts(g: THREE.Group, mats: RelicMats, capMat: THREE.Material, vane: THREE.Material = mats.pheasantMat): void {
+	const profile: Pt[] = [
+		[0.04, 0.026],
+		[0.042, 0.05],
+		[0.04, 0.08],
+		[0.033, 0.1],
+		[0.019, 0.113],
+		[0, 0.116]
+	];
+	const cap = latheCap(profile, capMat, 0.9, 1);
+	cap.position.z = -0.012;
+	g.add(cap);
+	// a darker silk tie round its foot, knotted behind
+	const tie = bandMesh(0.04, 0.0435, 0.012, mats.silk);
+	tie.position.set(0, 0.034, -0.012);
+	tie.scale.set(0.9, 1, 1);
+	g.add(tie);
+	for (const s of [1, -1] as const) {
+		const root = new THREE.Vector3(s * 0.022, 0.09, -0.014);
+		g.add(
+			feather({
+				spine: [
+					root,
+					new THREE.Vector3(s * 0.034, 0.17, -0.03),
+					new THREE.Vector3(s * 0.048, 0.26, -0.056),
+					new THREE.Vector3(s * 0.044, 0.34, -0.074),
+					new THREE.Vector3(s * 0.026, 0.4, -0.08)
+				],
+				width: 0.022,
+				face: new THREE.Vector3(s * 0.2, 0.15, 1),
+				vane,
+				quill: mats.quill,
+				twist: s * 0.25,
+				sway: 0.016
+			})
+		);
+		const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0045, 0.022, 10), mats.giltBronze);
+		socket.position.copy(root).add(new THREE.Vector3(0, -0.004, 0));
+		socket.rotation.z = -s * 0.15;
+		g.add(socket);
+	}
+}
+
+/** The hwarang's jougwan in crimson, the colour the hall shows it in alone. */
+export function hwarangJougwan(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-hwarang-jougwan';
+	hwarangJougwanParts(g, mats, mats.crimsonSilk);
+	return g;
+}
+
+/**
+ * Yeon Soryu's tall jougwan (the chronicle's board): a high peaked cap of black lacquer, cut in flat
+ * facets to a point a hand above the crown, on a gilt band, with two barred pheasant tails standing
+ * almost straight up from the temples to twice the height of the head. The tallest hat in the court
+ * of Pyongyang, worn by the man who writes its minutes.
+ */
+export function soryuJougwan(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-soryu-jougwan';
+	const profile: Pt[] = [
+		[0.073, 0],
+		[0.075, 0.03],
+		[0.066, 0.08],
+		[0.05, 0.14],
+		[0.032, 0.19],
+		[0.014, 0.228],
+		[0, 0.244]
+	];
+	// seven flat facets, a ridge to the front
+	const peak = new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 7, Math.PI / 7), mats.lacquer);
+	peak.geometry.computeVertexNormals();
+	peak.scale.set(0.9, 1, 1.1);
+	peak.castShadow = true;
+	g.add(peak);
+	const band = bandMesh(0.074, 0.079, 0.03, mats.giltBronze);
+	band.position.y = 0.015;
+	band.scale.set(0.9, 1, 1.12);
+	g.add(band);
+	// a gilt bead at the point
+	const tip = new THREE.Mesh(new THREE.SphereGeometry(0.007, 12, 8), mats.giltBronze);
+	tip.position.y = 0.246;
+	g.add(tip);
+	for (const s of [1, -1] as const) {
+		const root = new THREE.Vector3(s * 0.05, 0.07, -0.012);
+		g.add(
+			feather({
+				spine: [
+					root,
+					new THREE.Vector3(s * 0.062, 0.22, -0.02),
+					new THREE.Vector3(s * 0.076, 0.4, -0.036),
+					new THREE.Vector3(s * 0.07, 0.56, -0.056),
+					new THREE.Vector3(s * 0.05, 0.68, -0.07)
+				],
+				width: 0.034,
+				face: new THREE.Vector3(s * 0.15, 0.1, 1),
+				vane: mats.pheasantMat,
+				quill: mats.quill,
+				twist: s * 0.2,
+				sway: 0.02
+			})
+		);
+		const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0058, 0.04, 12), mats.giltBronze);
+		socket.position.copy(root).add(new THREE.Vector3(0, 0.004, 0));
+		socket.rotation.z = -s * 0.06;
+		g.add(socket);
+	}
+	chinCords(g, mats.silk, 0.067);
+	return g;
+}
+
+/**
+ * The joyi's cap (after the Jangcheon tomb 1 mural): the square-crowned black lacquer jougwan with a
+ * single short crimson plume streaming back from the crown. The chronicle gives it to the students in
+ * black at the Taehak of Pyongyang.
+ */
+export function joyiJougwan(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-joyi-jougwan';
+	jougwanBody(g, mats, 'square');
+	const root = new THREE.Vector3(0, 0.088, -0.03);
+	const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.02, 12), mats.giltBronze);
+	socket.position.copy(root);
+	socket.rotation.x = -0.6;
+	g.add(socket);
+	for (const [dx, len] of [
+		[0, 0.2],
+		[0.012, 0.16],
+		[-0.012, 0.17]
+	] as const) {
+		g.add(
+			feather({
+				spine: [
+					root.clone().add(new THREE.Vector3(dx * 0.2, 0.004, 0)),
+					root.clone().add(new THREE.Vector3(dx, 0.04, -len * 0.25)),
+					root.clone().add(new THREE.Vector3(dx * 1.6, 0.06, -len * 0.6)),
+					root.clone().add(new THREE.Vector3(dx * 2.2, 0.045, -len))
+				],
+				width: 0.05,
+				face: new THREE.Vector3(dx * 5, 1, 0.2),
+				vane: mats.featherCrimson,
+				quill: mats.quillDark,
+				camber: 0.22,
+				sway: 0.026
+			})
+		);
+	}
+	return g;
+}
+
+/**
  * Gilt-bronze feather cap (금동 조우형 관식, Goguryeo): the jougwan made in metal for the grave. A
  * gilt-bronze cap carries three tall feather-shaped uprights whose edges are cut into a fringe of
  * fine strips, each with a raised midrib and hung with spangles.

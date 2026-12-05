@@ -241,6 +241,8 @@ export type Outfit = {
 	beard?: number;
 	/** A cloth band tied round the brow, its ends left to fly behind. */
 	headband?: string;
+	/** A crescent moon at the brow of the headband, the hwarang's mark: `gold`, or a colour of silk. */
+	crescent?: string;
 	/** What is worn on the head: a model at true size and how it seats. */
 	head?: { make: (m: RelicMats) => THREE.Group; seat: 'cap' | 'crown' | 'helm'; lift?: number; scale?: number };
 	/** Colour of the under-robe showing at the collar. */
@@ -1482,6 +1484,31 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				silk
 			);
 			own.add(tail);
+		}
+		if (o.crescent) {
+			// a new moon: the lower rim of a disc, less a smaller disc set above its centre; horns up, as the flags fly it
+			const R = 0.0115;
+			const r = 0.0094;
+			const d = 0.0058;
+			const hy = (R * R - r * r + d * d) / (2 * d);
+			const outer = Math.atan2(hy, Math.sqrt(R * R - hy * hy));
+			const inner = Math.atan2(hy - d, Math.sqrt(R * R - hy * hy));
+			const pts: THREE.Vector2[] = [];
+			for (let i = 0; i <= 24; i++) {
+				const a = outer - (i / 24) * (Math.PI + 2 * outer);
+				pts.push(new THREE.Vector2(Math.cos(a) * R, Math.sin(a) * R));
+			}
+			for (let i = 0; i <= 24; i++) {
+				const a = Math.PI - inner + (i / 24) * (Math.PI + 2 * inner);
+				pts.push(new THREE.Vector2(Math.cos(a) * r, d + Math.sin(a) * r));
+			}
+			const moon = new THREE.Shape(pts);
+			const geo = new THREE.ExtrudeGeometry(moon, { depth: 0.0016, bevelEnabled: false, curveSegments: 28 });
+			const mark = new THREE.Mesh(geo, o.crescent === 'gold' ? m.gold : cloth(m, o.crescent, { rough: 0.35 }));
+			// on the front of the band, which leans back with it
+			mark.position.set(0, Y.head + 0.0545, -0.006 + 0.086 * 1.25 + 0.0006);
+			mark.rotation.x = -0.1;
+			own.add(mark);
 		}
 	}
 	if (o.head) {
