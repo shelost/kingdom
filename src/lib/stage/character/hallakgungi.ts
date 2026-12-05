@@ -9,7 +9,7 @@ import { BASKET, basket, flowers, leaves, strap, strapTuft } from './props';
 import { JOINTS, buildRig, skinGeometry, type Rig } from './rig';
 import { DRESS, collarBand, collarWhite, daenim, innerRobe, innerSleeve, phiAtX, robeBody, robePoint, rolledCuff, sashKnot, sashLoop, sashTail, seopEdge, sleeve, trouser, waistCord } from './robe';
 import { merge, thinned } from './sheet';
-import { Springs, type SpringSpec } from './spring';
+import { Hangings, Ring, body, type Body, type LinkSpec } from './hang';
 
 /**
  * Hallakgungi, the Gardener of the Western Flower Field, as a rigged figure.
@@ -30,7 +30,7 @@ import { Springs, type SpringSpec } from './spring';
 
 /** The sheet's own colours, read off the painting. */
 export const PALETTE = {
-	skin: { hi: '#f9cfa8', lit: '#e99b63', shade: '#d6723a', deep: '#8a4520' },
+	skin: { hi: '#fdebd8', lit: '#f6cfab', shade: '#e2a47c', deep: '#a8684a' },
 	hair: { hi: '#4f4031', lit: '#15110e', shade: '#0a0807', deep: '#040303' },
 	band: { hi: '#26313f', lit: '#151518', shade: '#0b0b0d', deep: '#050506' },
 	robe: { hi: '#a6ad84', lit: '#869163', shade: '#666730', deep: '#40431a' },
@@ -46,7 +46,7 @@ export const PALETTE = {
 } satisfies Record<string, Tones>;
 
 const INK = {
-	skin: '#5c2512',
+	skin: '#7a4630',
 	hair: '#050403',
 	band: '#040405',
 	robe: '#272b11',
@@ -89,6 +89,8 @@ export type Figure = {
 	hold(thing: THREE.Object3D): void;
 	/** Forget the momentum of everything that swings, after he has been moved somewhere else at a cut. */
 	settle(): void;
+	/** How far, in metres, anything that hangs is inside a body it should keep out of (0 when nothing is): for checking. */
+	inside(): number;
 	/** Seconds since the build, the frame time, and how much wind is blowing (0..1). */
 	tick(t: number, dt: number, wind: number): void;
 	/** Where the camera is, in the world, so his eyes can find it. */
@@ -118,8 +120,7 @@ const inFigure = (p: V3): V3 => [p[0] + HEAD_AT[0], p[1] + HEAD_AT[1], p[2] + HE
  */
 const EXTRA: BoneSpec[] = [
 	{ name: 'face', parent: 'Head', at: [0, HY + HEAD.pivot[1], HEAD.pivot[2]] },
-	// cloth that swings
-	{ name: 'skirt', parent: 'pelvis', at: [0, 0.99, 0] },
+	// cloth that swings (the skirt's own bones are made below, a ring of them)
 	{ name: 'sleeveL', parent: 'upperarm_l', at: [0.19, 1.165, -0.02] },
 	{ name: 'sleeveR', parent: 'upperarm_r', at: [-0.19, 1.165, -0.02] },
 	{ name: 'bow', parent: 'spine_02', at: KNOT },
@@ -142,9 +143,32 @@ const EXTRA: BoneSpec[] = [
 	{ name: 'bandTail', parent: 'Head', at: [0, HY + HEAD.band.back - 0.01, -0.118] }
 ];
 
+/**
+ * The skirt of the po hangs as a ring of columns, each a chain of four bones from the hips to the
+ * hem, so a knee can push the cloth in front of it out without the rest following.
+ */
+const SKIRT = {
+	columns: 18,
+	rows: [0.99, 0.82, 0.65, 0.47, DRESS.hem],
+	// return, drag, weight, sail for each bone down a column
+	swing: [
+		[3.6, 0.55, 0.2, 0.05],
+		[2.8, 0.52, 0.3, 0.06],
+		[2.2, 0.5, 0.4, 0.07],
+		[1.8, 0.48, 0.5, 0.08]
+	] as [number, number, number, number][]
+};
+const skirtBone = (k: number, j: number) => `skirt${(k + SKIRT.columns) % SKIRT.columns}_${j}`;
+const skirtAt = (k: number, j: number): V3 => robePoint(((k + 0.5) / SKIRT.columns) * Math.PI * 2 - Math.PI, SKIRT.rows[j], 0, [0, 0, 0], true);
+const SKIRT_ANGLE = Array.from({ length: SKIRT.columns }, (_, k) => {
+	const p = skirtAt(k, 0);
+	return Math.atan2(p[0], p[2]);
+});
+for (let k = 0; k < SKIRT.columns; k++)
+	for (let j = 0; j < SKIRT.rows.length - 1; j++) EXTRA.push({ name: skirtBone(k, j), parent: j ? skirtBone(k, j - 1) : 'pelvis', at: skirtAt(k, j) });
+
 /** Where each swinging bone's far end is, in figure space. */
 const TIPS: Record<string, V3> = {
-	skirt: [0, DRESS.hem, 0],
 	sleeveL: [0.218, 0.97, -0.02],
 	sleeveR: [-0.218, 0.97, -0.016],
 	bow: [KNOT[0] + 0.12, KNOT[1] - 0.04, KNOT[2] + 0.01],
@@ -167,7 +191,6 @@ const TIPS: Record<string, V3> = {
 
 /** How each swinging bone behaves: return, drag, weight, sail. */
 const SWING: Record<string, [number, number, number, number]> = {
-	skirt: [3.4, 0.55, 0, 0.2],
 	sleeveL: [2.2, 0.5, 0.25, 0.3],
 	sleeveR: [2.6, 0.55, 0.25, 0.22],
 	bow: [2.6, 0.5, 0.1, 0.16],
@@ -188,6 +211,11 @@ const SWING: Record<string, [number, number, number, number]> = {
 	strandR2: [0.7, 0.34, 0.34, 0.36],
 	bandTail: [0.9, 0.38, 0.3, 0.42]
 };
+for (let k = 0; k < SKIRT.columns; k++)
+	for (let j = 0; j < SKIRT.rows.length - 1; j++) {
+		TIPS[skirtBone(k, j)] = skirtAt(k, j + 1);
+		SWING[skirtBone(k, j)] = SKIRT.swing[j];
+	}
 
 /** Bone weights for a point of the bind pose: `[bone, weight]` pairs, the heaviest four kept. */
 type Weigh = (x: number, y: number, z: number) => [string, number][];
@@ -253,8 +281,8 @@ const weighHead: Weigh = (_x, y, z) => {
 
 /**
  * The po. Above the tie it follows the spine joint by joint, and over each shoulder the collarbone
- * and the upper arm; below the hips it swings as a skirt, and the front of each thigh carries a
- * share of it, so a leg that lifts takes the cloth with it.
+ * and the upper arm; below the hips it hangs as a skirt, on a ring of columns the legs push out
+ * of their way.
  */
 const weighRobe: Weigh = (x, y, z) => {
 	const a = ramp(y, 0.88, 0.98);
@@ -267,11 +295,24 @@ const weighRobe: Weigh = (x, y, z) => {
 	const arm = c * 0.45 * ramp(ax, 0.135, 0.185) * ramp(y, 1.18, 1.25);
 	out.push([`clavicle${side}`, clav], [`upperarm${side}`, arm], ['spine_03', c - clav - arm], ['spine_02', b * (1 - c)], ['spine_01', a * (1 - b)]);
 	const hips = 1 - a;
-	const skirt = 0.9 * ramp(0.99 - y, 0, 0.5);
-	// the cloth in front of a thigh, and behind it, goes where the thigh goes; below the knee it hangs freer
-	const near = 0.92 * Math.max(ramp(z, -0.03, 0.06), ramp(-z, 0.02, 0.09));
-	const thigh = hips * near * ramp(0.9 - y, 0, 0.12) * ramp(ax, 0, 0.03) * (1 - 0.4 * ramp(KNEE[0] + 0.05 - y, 0, 0.2));
-	out.push(['pelvis', (hips - thigh) * (1 - skirt)], ['skirt', (hips - thigh) * skirt], [`thigh${side}`, thigh]);
+	// the two columns of the skirt this point hangs between
+	const n = SKIRT.columns;
+	const th = Math.atan2(x, z);
+	let k = n - 1;
+	for (let i = 0; i < n; i++) if (SKIRT_ANGLE[i] <= th) k = i;
+	let span = SKIRT_ANGLE[(k + 1) % n] - SKIRT_ANGLE[k];
+	if (span <= 0) span += Math.PI * 2;
+	let off = th - SKIRT_ANGLE[k];
+	if (off < 0) off += Math.PI * 2;
+	const u = Math.min(1, off / span);
+	// and how far down them: each bone takes over from the one above at its own height
+	const rows = SKIRT.rows.length - 1;
+	const past = (j: number) => (j < rows ? 1 - ramp(y, SKIRT.rows[j] - 0.05, SKIRT.rows[j] + 0.05) : 0);
+	out.push(['pelvis', hips * (1 - past(0))]);
+	for (let j = 0; j < rows; j++) {
+		const w = hips * (past(j) - past(j + 1));
+		out.push([skirtBone(k, j), w * (1 - u)], [skirtBone(k + 1, j), w * u]);
+	}
 	return out;
 };
 
@@ -360,12 +401,12 @@ export function hallakgungi(): Figure {
 	const skinLook: Partial<CelOpts> = {
 		brushScale: 9,
 		brushAmt: 0.04,
-		edge: 0.035,
-		soft: 0.018,
-		turn: [0.02, -0.62, 0.86],
-		hiAmt: 0.45,
-		glow: '#e2552a',
-		glowAmt: 0.4,
+		edge: 0.02,
+		soft: 0.2,
+		turn: [0.1, -0.6, 0.9],
+		hiAmt: 0.35,
+		glow: '#ee8a62',
+		glowAmt: 0.22,
 		rim: '#ffe6c8',
 		rimAmt: 0.45,
 		crease: 0.75
@@ -528,13 +569,76 @@ export function hallakgungi(): Figure {
 	/* ---------------------------------------------------------------- life */
 
 	rig.pose('stand');
-	const springs = new Springs(
-		EXTRA.filter((b) => SWING[b.name]).map((b): SpringSpec => {
+	// The body, as what cloth and hair may not pass through: rounded rods that ride the bones. The
+	// trunk is wider than it is deep, so it is rods laid across; the legs carry the trousers' fullness.
+	const B = rig.bones;
+	const J = (n: string) => JOINTS[n] as THREE.Vector3Tuple;
+	const bar = (bone: string, half: number, y: number, z: number, r: number) => body(B[bone], [-half, y, z], r, B[bone], [half, y, z], r);
+	const hips = bar('pelvis', 0.065, 0.88, -0.008, 0.1);
+	const waist = bar('spine_02', 0.05, 1.06, 0, 0.092);
+	const chest = bar('spine_03', 0.075, 1.2, -0.004, 0.1);
+	const shoulders = bar('spine_03', 0.14, 1.265, -0.02, 0.052);
+	const neck = body(B.neck_01, [0, 1.31, -0.03], 0.046, B.Head, [0, HY - 0.07, -0.02], 0.046);
+	const skullBall = body(B.Head, [0, HY + 0.022, -0.008], 0.098);
+	const leg = (x: '_l' | '_r') => [body(B[`thigh${x}`], J(`thigh${x}`), 0.084, B[`calf${x}`], J(`calf${x}`), 0.094), body(B[`calf${x}`], J(`calf${x}`), 0.094, B[`foot${x}`], J(`foot${x}`), 0.052)];
+	const arm = (x: '_l' | '_r') => [
+		body(B[`upperarm${x}`], J(`upperarm${x}`), 0.044, B[`lowerarm${x}`], J(`lowerarm${x}`), 0.04),
+		body(B[`lowerarm${x}`], J(`lowerarm${x}`), 0.04, B[`hand${x}`], J(`hand${x}`), 0.034),
+		body(B[`hand${x}`], J(`hand${x}`), 0.036, B[`hand${x}`], J(`middle_01${x}`), 0.036)
+	];
+	const legL = leg('_l');
+	const legR = leg('_r');
+	const armL = arm('_l');
+	const armR = arm('_r');
+	const basketBall = body(B.basket, [BASKET.rim[0] - BASKET.up[0] * 0.05, BASKET.rim[1] - BASKET.up[1] * 0.05, BASKET.rim[2] - BASKET.up[2] * 0.05], BASKET.radius);
+	for (const c of [...armL, ...armR, basketBall]) c.outer = true;
+	const legs = [...legL, ...legR];
+	const trunk = [hips, waist, chest];
+	/** Which bodies each hanging thing keeps out of, and how much room it leaves: this is what makes the layers. */
+	const KEEP: [RegExp, Body[], number][] = [
+		[/^basket$/, [hips, waist, ...legR, armR[1], armR[2]], BASKET.radius],
+		[/^skirt/, [...legs, armL[1], armL[2], armR[1], armR[2]], 0.03],
+		[/^sleeveL$/, [...trunk, ...legL], 0.016],
+		[/^sleeveR$/, [...trunk, ...legR, basketBall], 0.016],
+		[/^(bow|tail)/, [...trunk, ...legs, basketBall], 0.014],
+		[/^lock/, [skullBall, neck, shoulders, chest], 0.016],
+		[/^strand/, [skullBall, neck, shoulders], 0.005],
+		[/^bandTail$/, [skullBall, neck, shoulders], 0.008]
+	];
+	// the skirt as a sheet, for what hangs over it
+	const skirtRing = new Ring(group);
+	// the skirt first, then what lies over it or against it
+	const order = (n: string) => (n.startsWith('skirt') ? 0 : 1);
+	const specs = EXTRA.filter((b) => SWING[b.name])
+		.sort((a, b) => order(a.name) - order(b.name))
+		.map((b): LinkSpec => {
 			const tip = TIPS[b.name];
 			const [stiff, drag, weight, sail] = SWING[b.name];
-			return { bone: rig.bones[b.name], tip: new THREE.Vector3(tip[0] - b.at[0], tip[1] - b.at[1], tip[2] - b.at[2]), stiff, drag, weight, sail };
-		})
-	);
+			const keep = KEEP.find((k) => k[0].test(b.name));
+			return {
+				bone: rig.bones[b.name],
+				tip: new THREE.Vector3(tip[0] - b.at[0], tip[1] - b.at[1], tip[2] - b.at[2]),
+				stiff,
+				drag,
+				weight,
+				sail,
+				keepOut: keep?.[1],
+				room: keep?.[2],
+				outFrom: /^(skirt|tail)/.test(b.name) ? group : undefined,
+				over: /^tail/.test(b.name) ? { ring: skirtRing, by: 0.012 } : b.name === 'basket' ? { ring: skirtRing, by: BASKET.radius } : undefined
+			};
+		});
+	const seams: [THREE.Bone, THREE.Bone][] = [];
+	for (let k = 0; k < SKIRT.columns; k++) for (let j = 0; j < SKIRT.rows.length - 1; j++) seams.push([B[skirtBone(k, j)], B[skirtBone(k + 1, j)]]);
+	const springs = new Hangings(specs, seams);
+	// the ring reads the same points the skirt's links move: the top of each column, then each bone's end
+	const tops = Array.from({ length: SKIRT.columns }, (_, k) => new THREE.Vector3(...skirtAt(k, 0)));
+	const placeTops = () => {
+		for (let k = 0; k < SKIRT.columns; k++) tops[k].copy(B[skirtBone(k, 0)].position).applyMatrix4(B.pelvis.matrixWorld);
+	};
+	for (let k = 0; k < SKIRT.columns; k++) skirtRing.add([tops[k], ...springs.points(SKIRT.rows.slice(1).map((_, j) => B[skirtBone(k, j)]))]);
+	placeTops();
+	springs.lay([skirtRing]);
 
 	const eye = new THREE.Vector3();
 	const cam = new THREE.Vector3(0.4, 1.5, 3);
@@ -656,6 +760,7 @@ export function hallakgungi(): Figure {
 			const gust = 0.5 + 0.5 * Math.sin(t * 0.9 + 1.3 * Math.sin(t * 0.37));
 			const blow = 0.1 + wind * (0.35 + 0.65 * gust);
 			air.set(-0.86, 0.05, 0.3 + 0.3 * Math.sin(t * 0.21)).multiplyScalar(blow);
+			placeTops();
 			springs.update(dt, air, t);
 
 			// the eyes find the camera, within what a glance allows
@@ -682,6 +787,7 @@ export function hallakgungi(): Figure {
 			}
 			face.uBlink.value = blink > 0 ? Math.sin(Math.min(1, blink) * Math.PI) : 0;
 		},
+		inside: () => springs.worst(),
 		dispose() {
 			gone = true;
 			for (const o of owned) o.dispose();

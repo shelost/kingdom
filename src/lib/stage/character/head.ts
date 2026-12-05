@@ -16,7 +16,7 @@ export const HEAD = {
 	/** The topknot, up and a little back of the crown. */
 	knot: [0, 0.136, -0.03] as V3,
 	/** The headband: its middle height at the brow and at the back of the head, and its half width. */
-	band: { front: 0.062, back: 0.05, half: 0.026 },
+	band: { front: 0.081, back: 0.058, half: 0.0165 },
 	/** Where the cut-off neck ends, hidden in the collar. */
 	neckEnd: -0.236
 };
@@ -64,7 +64,7 @@ export const headSkin: Field = (x, yTrue, z) => {
 	let d = skull(x, y, z);
 	// a small soft chin, and jaw corners that stay under the ears: the face is an egg, not a block
 	d = smin(d, sphere(x, y, z, 0, -0.094, 0.0555, 0.019), 0.024);
-	d = smin(d, sphere(ax, y, z, 0.043, -0.058, -0.008, 0.017), 0.03);
+	d = smin(d, sphere(ax, y, z, 0.041, -0.056, -0.008, 0.0145), 0.03);
 	// cheeks: a little fullness under the eyes, the youth of the face
 	d = smin(d, ellipsoid(ax, y, z, 0.044, -0.022, 0.05, 0.024, 0.024, 0.024), 0.03);
 	// brow bone, barely
@@ -87,7 +87,7 @@ export const headSkin: Field = (x, yTrue, z) => {
 	// the dip under the lower lip
 	d = smax(d, -ellipsoid(x, y, z, 0, -0.0838, 0.092, 0.013, 0.0046, 0.0042), 0.01);
 	// the neck: long and slim, set back under the skull, widening into the shoulders
-	let neck = cone(x, yTrue, z, 0, -0.064, -0.022, 0, -0.215, -0.04, 0.0365, 0.0405);
+	let neck = cone(x, yTrue, z, 0, -0.064, -0.022, 0, -0.215, -0.04, 0.039, 0.044);
 	neck = smin(neck, ellipsoid(x, yTrue, z, 0, -0.232, -0.036, 0.13, 0.034, 0.066), 0.045);
 	d = smin(d, neck, 0.028);
 	d = smin(d, ear(x, y, z, 1), 0.006);
