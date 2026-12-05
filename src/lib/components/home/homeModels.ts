@@ -15,7 +15,7 @@ function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', 
 		const d = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3());
 		const turn = new THREE.Group();
 		turn.add(group);
-		if (d.y >= d.x && d.y >= d.z) turn.rotation.z = Math.PI / 2;
+		if (d.y >= d.x && d.y >= d.z) turn.rotation.z = -Math.PI / 2;
 		else if (d.z >= d.x) turn.rotation.y = Math.PI / 2;
 		turn.updateMatrixWorld(true);
 		group = turn;
@@ -40,7 +40,8 @@ function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', 
 	const centre = fitted.getCenter(new THREE.Vector3());
 	group.position.x -= centre.x;
 	group.position.z -= centre.z;
-	group.position.y -= fitted.min.y;
+	/* A laid sword keeps its own axis at y = 0, so it rests on its cradles whatever hangs from it. */
+	if (!lay) group.position.y -= fitted.min.y;
 	const holder = new THREE.Group();
 	holder.add(group);
 	holder.traverse((o) => {
@@ -84,6 +85,46 @@ export async function loadRelics(want: { id: string; size: number; by: 'height' 
 			out.push({ id: w.id, group: fit(g, w.size, w.by, w.lay, w.face) });
 		} catch (err) {
 			console.warn(`home: no relic ${w.id}`, err);
+		}
+	}
+	return out;
+}
+
+/**
+ * The Seven-Branched Sword is cast satin-bright for the hall's dark cloth; against a paper wall its
+ * branches wash out, so the desk's copy is dulled toward old iron. Its materials are its own.
+ */
+function darken(g: THREE.Group, k: number): THREE.Group {
+	g.traverse((o) => {
+		const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+		if ((o as THREE.Mesh).isMesh && m?.userData?.owned && m.color) m.color.multiplyScalar(k);
+	});
+	return g;
+}
+
+/**
+ * The three swords on their stands, laid along x and `length` long: Yeon Gesomun's own Crow Blade
+ * (the East blade of his five, the one he was born to), Yushin's Tiger Sword, and the Seven-Branched
+ * Sword. Ids are the relic hall's, so each opens its own case there.
+ */
+export async function loadSwords(length: number): Promise<Piece[]> {
+	const [{ relic }, { crowBlade }, { castMats }] = await Promise.all([
+		import('$lib/stage/build/crownHall'),
+		import('$lib/stage/build/relicSwords'),
+		import('$lib/games/cast/kits')
+	]);
+	const mats = castMats();
+	const makers: [string, () => THREE.Group][] = [
+		['gesomun-swords', () => crowBlade(mats, 'east')],
+		['saingeom', () => relic('saingeom').make(mats)],
+		['chiljido', () => darken(relic('chiljido').make(mats), 0.42)]
+	];
+	const out: Piece[] = [];
+	for (const [id, make] of makers) {
+		try {
+			out.push({ id, group: fit(make(), length, 'max', true) });
+		} catch (err) {
+			console.warn(`home: no sword ${id}`, err);
 		}
 	}
 	return out;

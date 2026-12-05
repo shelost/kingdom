@@ -4,12 +4,15 @@
 	import { ACESFilmicToneMapping, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import type { HomeRomance, HomeShelf, HomeVolume } from '$lib/server/home';
+	import type { CalendarPage } from './homeMaterials';
 	import HomeScene from './HomeScene.svelte';
 
 	let {
 		volumes,
 		shelves,
 		romance,
+		poster,
+		calendar,
 		active,
 		hovered,
 		still,
@@ -20,6 +23,8 @@
 		volumes: HomeVolume[];
 		shelves: HomeShelf[];
 		romance: HomeRomance[];
+		poster: HomeRomance | null;
+		calendar: { page: CalendarPage; prev: CalendarPage | null; next: CalendarPage | null; year: number } | null;
 		active: string | null;
 		hovered: string | null;
 		still: boolean;
@@ -60,7 +65,7 @@
 
 <div class="home-gl" class:pointing={hovered} bind:this={host} role="presentation" onpointerleave={() => onhover(null)}>
 	<Canvas {createRenderer} renderMode="on-demand" dpr={narrow ? [1, 1.5] : [1, 2]} shadows={SCENE_SHADOWS} toneMapping={ACESFilmicToneMapping}>
-		<HomeScene {volumes} {shelves} {romance} {active} {hovered} {light} {still} {ko} {onhover} {onpick} />
+		<HomeScene {volumes} {shelves} {romance} {poster} {calendar} {active} {hovered} {light} {still} {ko} {onhover} {onpick} />
 	</Canvas>
 </div>
 
