@@ -17,7 +17,7 @@ The narrator is a third person who has watched this family a long time. He knows
 
 Above the world: Hannim, Class S, Creator. Mandate comes down Hwanung, then Dangun, into mortal land.
 
-Hwanung comes down on **Mount Taebek** (태백산, the Samguk Yusa's 太伯山): the snow mountain with Heaven Lake in its crater, at the roof of the north. That is its only name in this story. Never write Paektu, Pektu, Baekdu, Changbai, 백두 or 장백: not in prose, labels, alt text or image prompts. Ids and file names (`paektu`, `pl_baekdu.png`) stay as they are. `src/lib/canonNames.test.ts` fails on the old names.
+Hwanung comes down on **Mount Taebek** (태백산, the Samguk Yusa's 太伯山): the snow mountain with Heaven Lake in its crater, at the roof of the north. That is its only name in this story. Never write Paektu, Pektu, Baekdu, Changbai, 백두 or 장백: not in prose, labels, alt text or image prompts. Ids and file names (`paektu`, `pl_baekdu.png`) stay as they are. One exception: the mountain range that runs from it to Mt. Jiri keeps its real name, **Baekdu-daegan** (백두대간), the Great Spine. `src/lib/canonNames.test.ts` fails on the old names.
 
 Four realms. Three lie side by side, and Hanul sits above them. Hanul is the cloud court, not a peer country, and it does not fight over the dead or the living. Hannim is above even Hanul. He is not a resident of any realm and does not appear among its gods.
 

@@ -8,8 +8,9 @@ import { describe, expect, it } from 'vitest';
  * `pl_baekdu.png` and `PAEKTU` are not names a reader sees, and they pass.
  */
 const BANNED = [
-	{ say: 'Taebek', rx: /\b(?:Paektu|Pektu|Paekdu|Baekdu|Baektu|Changbai)\b/g },
-	{ say: '태백', rx: /백두|白頭|장백|長白/g }
+	// one exception, by the author's word (2026-12-05): the range keeps its real name, Baekdu-daegan / 백두대간
+	{ say: 'Taebek', rx: /\b(?:Paektu|Pektu|Paekdu|Baekdu(?!-daegan)|Baektu|Changbai)\b/g },
+	{ say: '태백', rx: /백두(?!대간)|白頭|장백|長白/g }
 ];
 
 const ROOTS = ['src', 'docs'];

@@ -531,8 +531,8 @@
 		);
 	});
 	/**
-	 * The land's own great forms, named on Samhan: the Great Spine (Taebek-daegan: the
-	 * range takes the mountain's chronicle name), the one unbroken watershed from Mt. Taebek to Mt. Jiri that every old Korean map
+	 * The land's own great forms, named on Samhan: the Great Spine (Baekdu-daegan, the
+	 * range's real name, though the mountain itself is Mt. Taebek here), the one unbroken watershed from Mt. Taebek to Mt. Jiri that every old Korean map
 	 * draws as the land's backbone, traced over its named summits (Duryu, the passes of Bujeon and
 	 * Chu-ga, Geumgang, Seorak, Odae, Taebaek, Sobaek, Songni, Deogyu), and the Gaema Plateau, the high
 	 * cold tableland of the north, home ground of the armoured horse that took its name.
@@ -559,7 +559,7 @@
 		return out;
 	});
 	const LANDFORMS = [
-		{ id: 'great_spine', en: 'The Great Spine', rom: 'Taebek-daegan', ko: '태백대간', lon: 128.62, lat: 37.62 },
+		{ id: 'great_spine', en: 'The Great Spine', rom: 'Baekdu-daegan', ko: '백두대간', lon: 128.62, lat: 37.62 },
 		{ id: 'gaema_plateau', en: 'Gaema Plateau', rom: 'Gaema-gowon', ko: '개마고원', lon: 127.95, lat: 40.95 }
 	];
 	const landforms = $derived.by(() => {

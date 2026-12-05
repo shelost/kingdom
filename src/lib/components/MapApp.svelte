@@ -1,7 +1,7 @@
 <script lang="ts">
 	import MapPreview from '$lib/components/MapPreview.svelte';
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
-	import { fly } from 'svelte/transition';
+	import { fly, slide } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { MAP_SCENE } from '$lib/components/diagrams/three/scenes';
@@ -64,11 +64,14 @@
 		nature: ['mountain', 'cave', 'river', 'realm']
 	} satisfies Record<string, PlaceKind[]>;
 
-	let layers = $state({ nations: true, cities: true, rivers: true, tribes: true, nature: true });
+	/** Cosmos sheets. Peoples, nature and myth each hide their own names and paint. */
+	let sheets = $state({ peoples: true, nature: true, myth: true });
+	let layers = $state({ nations: true, cities: true, rivers: true, tribes: true });
+	/* one Nature switch: the mountains', caves' and rivers' marks go with the land's own paint and names */
 	let kinds = $derived(
 		new Set<PlaceKind>([
 			...(layers.cities ? LAYER_KINDS.cities : []),
-			...(layers.nature ? LAYER_KINDS.nature : [])
+			...(sheets.nature ? LAYER_KINDS.nature : [])
 		])
 	);
 	let ko = $derived(reading.lang === 'ko');
@@ -78,8 +81,6 @@
 	let terrain = $state(true);
 	/** Civilization / Ten Peoples / Ten Hells colour washes. Off = bare topography. */
 	let washes = $state(true);
-	/** Cosmos sheets. Peoples, nature and myth each hide their own names and paint. */
-	let sheets = $state({ peoples: true, nature: true, myth: true });
 	/** Named 3D camera on the cosmos frame. */
 	let gaze = $state<CosmosGaze>('above');
 	/** Beginning: the two circles become one, and the land is Pangaea. */
@@ -130,9 +131,22 @@
 		{ id: 'nations', en: 'Nations', ko: '나라' },
 		{ id: 'cities', en: 'Cities', ko: '도성' },
 		{ id: 'rivers', en: 'Rivers', ko: '강' },
-		{ id: 'tribes', en: 'Tribes', ko: '종족' },
-		{ id: 'nature', en: 'Nature', ko: '산천' }
+		{ id: 'tribes', en: 'Tribes', ko: '종족' }
 	] as const;
+	/** The tribes are named on Samhan alone; elsewhere the switch would do nothing. */
+	let shownLayers = $derived(LAYERS.filter((l) => l.id !== 'tribes' || scope === 'samhan'));
+
+	/** The control panel folds to its first row; the choice is kept between visits. */
+	const FOLD_KEY = 'map-panel-folded';
+	let folded = $state(false);
+	function toggleFold() {
+		folded = !folded;
+		try {
+			localStorage.setItem(FOLD_KEY, folded ? '1' : '0');
+		} catch {
+			/* private mode */
+		}
+	}
 
 	/**
 	 * Exclusive name mode for the wide frames: Off · Labels · Rulers (rulers keep labels on).
@@ -187,6 +201,11 @@
 
 	onMount(() => {
 		warm3d();
+		try {
+			folded = localStorage.getItem(FOLD_KEY) === '1';
+		} catch {
+			/* private mode */
+		}
 		try {
 			const saved = localStorage.getItem(FISH_KEY);
 			if (saved && isFishEye(saved)) pickFish(saved);
@@ -302,153 +321,132 @@
 						<span class="material-symbols-outlined" aria-hidden="true">close</span>
 					</button>
 				{/if}
-				<div class="corner tl">
-					<div class="seg" style:--n={2} style:--i={viewIdx} role="group" aria-label={ko ? '지도 보기' : 'Map view'}>
-						<span class="seg-thumb" aria-hidden="true"></span>
-						<button type="button" class="seg-btn" aria-pressed={!view3d} onclick={() => (view3d = false)}>
-							<span class="material-symbols-outlined" aria-hidden="true">map</span><span class="chip-text">2D</span>
-						</button>
-						<button
-							type="button"
-							class="seg-btn"
-							aria-pressed={view3d}
-							title={ko
-								? '드래그: 회전·기울이기 · 오른쪽/Shift/스페이스+드래그: 이동 · 스크롤: 확대'
-								: 'Drag to rotate and tilt · Right / Shift / Space + drag to pan · Scroll to zoom'}
-							onpointerenter={warm3d}
-							onfocus={warm3d}
-							onclick={() => (view3d = true)}
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">landscape</span><span class="chip-text">3D</span>
-						</button>
-					</div>
-					<div
-						class="seg"
-						style:--n={COSMOS_SCOPES.length}
-						style:--i={scopeIdx}
-						role="group"
-						aria-label={ko ? '보는 범위' : 'Frame'}
-					>
-						<span class="seg-thumb" aria-hidden="true"></span>
-						{#each COSMOS_SCOPES as s (s.id)}
+				<div class={['corner', 'tl', 'panel', { folded }]}>
+					<div class="panel-head">
+						<div class="seg" style:--n={2} style:--i={viewIdx} role="group" aria-label={ko ? '지도 보기' : 'Map view'}>
+							<span class="seg-thumb" aria-hidden="true"></span>
+							<button type="button" class="seg-btn" aria-pressed={!view3d} onclick={() => (view3d = false)}>
+								<span class="material-symbols-outlined" aria-hidden="true">map</span><span class="chip-text">2D</span>
+							</button>
 							<button
 								type="button"
 								class="seg-btn"
-								aria-pressed={scope === s.id}
-								onclick={() => (scope = s.id)}
-								title={ko ? s.ko : s.en}
+								aria-pressed={view3d}
+								title={ko
+									? '드래그: 회전·기울이기 · 오른쪽/Shift/스페이스+드래그: 이동 · 스크롤: 확대'
+									: 'Drag to rotate and tilt · Right / Shift / Space + drag to pan · Scroll to zoom'}
+								onpointerenter={warm3d}
+								onfocus={warm3d}
+								onclick={() => (view3d = true)}
 							>
-								<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span><span class="chip-text"
-									>{ko ? s.ko : s.en}</span
-								>
-							</button>
-						{/each}
-					</div>
-					<div class="seg multi" role="group" aria-label={ko ? '지형과 이름' : 'Topography and labels'}>
-						<button type="button" class="seg-btn" aria-pressed={terrain} onclick={() => (terrain = !terrain)}>
-							<span class="material-symbols-outlined" aria-hidden="true">terrain</span><span class="chip-text"
-								>{ko ? '지형' : 'Topography'}</span
-							>
-						</button>
-						<span class="seg-split" aria-hidden="true"></span>
-						{#if showNames}
-							{#each NAME_MODES as m (m.id)}
-								<button
-									type="button"
-									class="seg-btn"
-									aria-pressed={nameMode === m.id}
-									onclick={() => setNameMode(m.id)}
-									title={ko ? m.ko : m.en}
-								>
-									<span class="material-symbols-outlined" aria-hidden="true">{m.icon}</span><span class="chip-text"
-										>{ko ? m.ko : m.en}</span
-									>
-								</button>
-							{/each}
-						{:else}
-							<button type="button" class="seg-btn" aria-pressed={labels} onclick={() => (labels = !labels)}>
-								<span class="material-symbols-outlined" aria-hidden="true">title</span><span class="chip-text"
-									>{ko ? '이름' : 'Labels'}</span
-								>
-							</button>
-						{/if}
-						{#if godsHere}
-							<span class="seg-split" aria-hidden="true"></span>
-							<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => (gods = !gods)}>
-								<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text"
-									>{ko ? '신들' : 'Gods'}</span
-								>
-							</button>
-						{/if}
-					</div>
-					{#if view3d && scope === 'cosmos' && !beginning}
-						<div class="seg" style:--n={COSMOS_GAZES.length} style:--i={Math.max(0, COSMOS_GAZES.findIndex((g) => g.id === gaze))} role="group" aria-label={ko ? '시점' : 'View'}>
-							<span class="seg-thumb" aria-hidden="true"></span>
-							{#each COSMOS_GAZES as g (g.id)}
-								<button type="button" class="seg-btn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>
-									{ko ? g.ko : g.en}
-								</button>
-							{/each}
-						</div>
-					{/if}
-					{#if scope === 'cosmos' && !beginning}
-						<div class="seg multi" role="group" aria-label={ko ? '천하 층' : 'Cosmos layers'}>
-							{#each COSMOS_SHEETS as layer (layer.id)}
-								<button
-									type="button"
-									class="seg-btn"
-									aria-pressed={sheets[layer.id]}
-									onclick={() => (sheets[layer.id] = !sheets[layer.id])}
-								>
-									{ko ? layer.ko : layer.en}
-								</button>
-							{/each}
-						</div>
-					{:else if showWashes}
-						<div class="seg multi solo" role="group" aria-label={ko ? '색' : 'Colors'}>
-							<button type="button" class="seg-btn" aria-pressed={washes} onclick={() => (washes = !washes)}>
-								<span class="material-symbols-outlined" aria-hidden="true">palette</span><span class="chip-text"
-									>{ko ? '색' : 'Colors'}</span
-								>
+								<span class="material-symbols-outlined" aria-hidden="true">landscape</span><span class="chip-text">3D</span>
 							</button>
 						</div>
-					{/if}
-					{#if showFish}
-						<div
-							class="seg"
-							style:--n={FISH_EYES.length}
-							style:--i={fishIdx}
-							role="group"
-							aria-label={ko ? '어안' : 'Fish-eye'}
+						<button
+							type="button"
+							class="fold"
+							aria-expanded={!folded}
+							aria-controls="map-panel-body"
+							title={folded ? (ko ? '지도 설정 펼치기' : 'Show the map settings') : ko ? '지도 설정 접기' : 'Hide the map settings'}
+							onclick={toggleFold}
 						>
-							<span class="seg-thumb" aria-hidden="true"></span>
-							{#each FISH_EYES as f (f.id)}
-								<button
-									type="button"
-									class="seg-btn"
-									aria-pressed={fish === f.id}
-									title={ko ? `어안 · ${f.ko}` : `Fish-eye · ${f.en}`}
-									onclick={() => pickFish(f.id)}
-								>
-									{ko ? f.ko : f.en}
+							<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+							<span class="material-symbols-outlined chev" aria-hidden="true">expand_less</span>
+						</button>
+					</div>
+					<div class="panel-body" id="map-panel-body" inert={folded}>
+						<div class="panel-inner">
+							<div class="seg" style:--n={COSMOS_SCOPES.length} style:--i={scopeIdx} role="group" aria-label={ko ? '보는 범위' : 'Frame'}>
+								<span class="seg-thumb" aria-hidden="true"></span>
+								{#each COSMOS_SCOPES as s (s.id)}
+									<button type="button" class="seg-btn" aria-pressed={scope === s.id} onclick={() => (scope = s.id)} title={ko ? s.ko : s.en}>
+										<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span><span class="chip-text">{ko ? s.ko : s.en}</span>
+									</button>
+								{/each}
+							</div>
+							<div class="seg multi" role="group" aria-label={ko ? '지형과 이름' : 'Topography and labels'}>
+								<button type="button" class="seg-btn" aria-pressed={terrain} onclick={() => (terrain = !terrain)}>
+									<span class="material-symbols-outlined" aria-hidden="true">terrain</span><span class="chip-text">{ko ? '지형' : 'Topography'}</span>
 								</button>
-							{/each}
+								{#if showWashes && scope !== 'cosmos'}
+									<button type="button" class="seg-btn" aria-pressed={washes} onclick={() => (washes = !washes)} title={ko ? '나라의 색' : 'The nations’ colours'}>
+										<span class="material-symbols-outlined" aria-hidden="true">palette</span><span class="chip-text">{ko ? '색' : 'Colors'}</span>
+									</button>
+								{/if}
+								{#if godsHere}
+									<button type="button" class="seg-btn" aria-pressed={gods} onclick={() => (gods = !gods)}>
+										<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span class="chip-text">{ko ? '신들' : 'Gods'}</span>
+									</button>
+								{/if}
+							</div>
+							<div class="row">
+								<span class="cap">{ko ? '이름' : 'Names'}</span>
+								{#if showNames}
+									<div class="seg" style:--n={NAME_MODES.length} style:--i={Math.max(0, NAME_MODES.findIndex((m) => m.id === nameMode))} role="group" aria-label={ko ? '이름' : 'Names'}>
+										<span class="seg-thumb" aria-hidden="true"></span>
+										{#each NAME_MODES as m (m.id)}
+											<button type="button" class="seg-btn" aria-pressed={nameMode === m.id} onclick={() => setNameMode(m.id)} title={ko ? m.ko : m.en}>
+												<span class="material-symbols-outlined" aria-hidden="true">{m.icon}</span><span class="chip-text">{ko ? m.ko : m.en}</span>
+											</button>
+										{/each}
+									</div>
+								{:else}
+									<div class="seg" style:--n={2} style:--i={labels ? 1 : 0} role="group" aria-label={ko ? '이름' : 'Names'}>
+										<span class="seg-thumb" aria-hidden="true"></span>
+										<button type="button" class="seg-btn" aria-pressed={!labels} onclick={() => (labels = false)}>
+											<span class="material-symbols-outlined" aria-hidden="true">visibility_off</span><span class="chip-text">{ko ? '숨김' : 'Off'}</span>
+										</button>
+										<button type="button" class="seg-btn" aria-pressed={labels} onclick={() => (labels = true)}>
+											<span class="material-symbols-outlined" aria-hidden="true">title</span><span class="chip-text">{ko ? '이름' : 'On'}</span>
+										</button>
+									</div>
+								{/if}
+							</div>
+							{#if showLayers}
+								<div class="row" transition:slide={{ duration: 220 }}>
+									<span class="cap">{ko ? '보이기' : 'Show'}</span>
+									<div class="seg multi wrap" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
+										{#each shownLayers as layer (layer.id)}
+											<button type="button" class="seg-btn" aria-pressed={layers[layer.id]} onclick={() => (layers[layer.id] = !layers[layer.id])}>
+												{ko ? layer.ko : layer.en}
+											</button>
+										{/each}
+										{#each COSMOS_SHEETS.filter((l) => l.id === 'nature' || scope === 'cosmos') as layer (layer.id)}
+											<button type="button" class="seg-btn" aria-pressed={sheets[layer.id]} onclick={() => (sheets[layer.id] = !sheets[layer.id])}>
+												{ko ? layer.ko : layer.en}
+											</button>
+										{/each}
+									</div>
+								</div>
+							{/if}
+							{#if view3d && scope === 'cosmos' && !beginning}
+								<div class="row" transition:slide={{ duration: 220 }}>
+									<span class="cap">{ko ? '시점' : 'Camera'}</span>
+									<div class="seg" style:--n={COSMOS_GAZES.length} style:--i={Math.max(0, COSMOS_GAZES.findIndex((g) => g.id === gaze))} role="group" aria-label={ko ? '시점' : 'Camera'}>
+										<span class="seg-thumb" aria-hidden="true"></span>
+										{#each COSMOS_GAZES as g (g.id)}
+											<button type="button" class="seg-btn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>
+												{ko ? g.ko : g.en}
+											</button>
+										{/each}
+									</div>
+								</div>
+							{/if}
+							{#if showFish}
+								<div class="row" transition:slide={{ duration: 220 }}>
+									<span class="cap" title={ko ? '어안: 가운데를 크게, 가장자리를 작게' : 'Fish-eye: how much the centre swells and the rim shrinks'}>{ko ? '어안' : 'Lens'}</span>
+									<div class="seg" style:--n={FISH_EYES.length} style:--i={fishIdx} role="group" aria-label={ko ? '어안' : 'Fish-eye'}>
+										<span class="seg-thumb" aria-hidden="true"></span>
+										{#each FISH_EYES as f (f.id)}
+											<button type="button" class="seg-btn" aria-pressed={fish === f.id} title={ko ? `어안 · ${f.ko}` : `Fish-eye · ${f.en}`} onclick={() => pickFish(f.id)}>
+												{ko ? f.ko : f.en}
+											</button>
+										{/each}
+									</div>
+								</div>
+							{/if}
 						</div>
-					{/if}
-					{#if showLayers}
-						<div class="seg multi" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
-							{#each LAYERS as layer (layer.id)}
-								<button
-									type="button"
-									class="seg-btn"
-									aria-pressed={layers[layer.id]}
-									onclick={() => (layers[layer.id] = !layers[layer.id])}
-								>
-									{ko ? layer.ko : layer.en}
-								</button>
-							{/each}
-						</div>
-					{/if}
+					</div>
 				</div>
 			</div>
 			<!-- One timeline on every frame. The cosmos adds the Beginning, before the years. -->
@@ -576,6 +574,108 @@
 		left: 0.45rem;
 	}
 
+	/* The settings panel: one card, its rows captioned, folding to its first row. */
+	.panel {
+		gap: 0;
+		width: max-content;
+		max-width: min(29rem, calc(100vw - 0.9rem));
+		padding: 0.3rem;
+		border: 1px solid var(--hairline);
+		border-radius: 1.15rem;
+		background: rgb(8 8 10 / 0.86);
+		backdrop-filter: blur(14px) saturate(1.2);
+		-webkit-backdrop-filter: blur(14px) saturate(1.2);
+		box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.7);
+		:global(html[data-theme='light']) & {
+			background: rgb(255 252 246 / 0.9);
+		}
+		& .seg {
+			background: rgb(255 255 255 / 0.035);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+			:global(html[data-theme='light']) & {
+				background: rgb(0 0 0 / 0.03);
+			}
+		}
+	}
+	.panel-head {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		& > .seg {
+			flex: 1;
+		}
+	}
+	.fold {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.05rem;
+		height: 2.1rem;
+		padding: 0 0.45rem 0 0.55rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg-faint);
+		cursor: pointer;
+		transition: color 200ms var(--ease);
+		&:hover {
+			color: var(--fg);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+		}
+		& .chev {
+			transition: rotate 320ms var(--ease);
+		}
+	}
+	.panel.folded .fold .chev {
+		rotate: 180deg;
+	}
+	.panel-body {
+		display: grid;
+		grid-template-rows: 1fr;
+		transition:
+			grid-template-rows 320ms var(--ease),
+			opacity 240ms var(--ease);
+	}
+	.panel.folded .panel-body {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	.panel-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		min-height: 0;
+		overflow: hidden;
+		padding-top: 0.35rem;
+		& > .seg.multi {
+			align-self: flex-start;
+		}
+	}
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		& > .seg {
+			flex: 1;
+		}
+	}
+	.cap {
+		flex: 0 0 3.9rem;
+		padding-left: 0.45rem;
+		white-space: nowrap;
+		font-size: 0.6rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
+	}
+	.seg.multi.wrap {
+		flex-wrap: wrap;
+		border-radius: 1rem;
+	}
+
 
 	.timepill {
 		position: absolute;
@@ -700,17 +800,6 @@
 		transition: left 280ms var(--ease), width 280ms var(--ease);
 	}
 
-	.seg.solo {
-		align-self: flex-start;
-	}
-
-	.seg-split {
-		align-self: stretch;
-		width: 1px;
-		margin: 0.28rem 0.12rem;
-		background: var(--hairline);
-	}
-
 	.seg.multi {
 		display: inline-flex;
 		grid-auto-flow: unset;
@@ -764,6 +853,8 @@
 	.frame {
 		position: absolute;
 		inset: 0;
+		/* its own layer, so map names never draw over the settings */
+		z-index: 0;
 	}
 
 	@media (max-width: 1040px) {
