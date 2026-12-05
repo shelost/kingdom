@@ -2,11 +2,15 @@ import * as THREE from 'three';
 import { startSite, assemble } from './common';
 import type { BuildOptions, SiteBuild, View } from './types';
 import { hallakgungi } from '../character/hallakgungi';
+import { loadSculpt, type Sculpt } from '../character/sculpt';
+import { FACE_LIST, type FaceId } from '../character/sculptFace';
+import { MOVE_LIST, type MoveId } from '../character/sculptMotion';
 
 /**
  * A studio for one figure: a low round plinth under an even paper-coloured sky, and the character
  * standing on it at true size. The cameras are the ones a character sheet needs: the whole figure,
- * the face, the sheet's own low angle, the side, the back, the flowers.
+ * the face, the sheet's own low angle, the side, the back, the basket. The page offers his moves
+ * and his faces (`site.figure`).
  */
 export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	const g = {
@@ -40,23 +44,54 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		group.add(m);
 	}
 
+	// He is the sculpt (Heewon's, made from the sheet with an image-to-3D tool), rigged by
+	// scripts/blender/rig-sculpt.py, with a painted face, the basket's flowers and his moves: see
+	// character/sculpt.ts. It loads after the studio stands.
+	let gone = false;
+	let him: Sculpt | null = null;
+	const ask: { move: MoveId; face: FaceId } = { move: 'idle', face: 'calm' };
+	loadSculpt()
+		.then((s2) => {
+			if (gone) {
+				s2.dispose();
+				return;
+			}
+			him = s2;
+			him.group.position.y = PLINTH;
+			him.play(ask.move);
+			him.feel(ask.face);
+			group.add(him.group);
+			if (import.meta.env.DEV) (globalThis as { __sculpt?: unknown }).__sculpt = him;
+		})
+		.catch((e) => console.warn('stage: the sculpt did not load', e));
+
+	// Beside him, on a plinth of its own: the figure built for the stage before the sculpt (a
+	// MakeHuman body fitted to the sheet, with hair, cloth and basket of its own), kept to compare.
+	const BUILT_X = 2.3;
+	const built = new THREE.Group();
+	built.name = 'built';
+	built.position.set(BUILT_X, 0, 0);
+	for (const m of [base, top]) built.add(m.clone());
 	const figure = hallakgungi();
 	// for trying poses from the console: `__figure.alive = false; __figure.rig.turn('upperarm_l', 0, 0, -1)`
 	if (import.meta.env.DEV) (globalThis as { __figure?: unknown }).__figure = figure;
 	figure.group.position.y = PLINTH;
-	group.add(figure.group);
+	built.add(figure.group);
+	group.add(built);
 	s.root.add(group);
 
-	const eyeY = figure.marks.eyes[1] + PLINTH;
-	const midY = PLINTH + figure.marks.top * 0.53;
-	const [fx, fy, fz] = figure.marks.flowers;
+	const seen = new THREE.Vector3();
+	// the sculpt's own marks, in figure space at the stage's size
+	const eyeY = PLINTH + 1.5;
+	const midY = PLINTH + 0.85;
 	const views: View[] = [
 		{ id: 'board', en: 'Figure', ko: '전신', pos: [0.75, midY + 0.28, 4.3], target: [0, midY, 0], fov: 28 },
-		{ id: 'face', en: 'Face', ko: '얼굴', pos: [0.22, eyeY + 0.012, 1.02], target: [0, eyeY - 0.006, 0.02], fov: 24 },
-		{ id: 'sheet', en: 'Sheet', ko: '설정화', pos: [0.62, 0.74, 2.5], target: [-0.02, PLINTH + 1.1, 0], fov: 30 },
+		{ id: 'face', en: 'Face', ko: '얼굴', pos: [0.22, eyeY + 0.02, 1.05], target: [0.03, eyeY - 0.03, 0.05], fov: 24 },
+		{ id: 'sheet', en: 'Sheet', ko: '설정화', pos: [0.62, 0.62, 2.4], target: [-0.02, PLINTH + 1.1, 0], fov: 30 },
 		{ id: 'profile', en: 'Side', ko: '옆', pos: [3.9, midY + 0.22, 0.4], target: [0, midY, 0], fov: 28 },
 		{ id: 'back', en: 'Back', ko: '뒤', pos: [-0.9, midY + 0.3, -4.2], target: [0, midY, 0], fov: 28 },
-		{ id: 'flowers', en: 'Flowers', ko: '꽃', pos: [fx - 0.62, PLINTH + fy + 0.24, fz + 0.98], target: [fx + 0.05, PLINTH + fy + 0.03, fz - 0.06], fov: 26 }
+		{ id: 'flowers', en: 'Basket', ko: '꽃바구니', pos: [-1.05, PLINTH + 1.75, -0.75], target: [-0.23, PLINTH + 1.22, -0.14], fov: 30 },
+		{ id: 'compare', en: 'Compare', ko: '비교', pos: [BUILT_X / 2, midY + 0.3, 6.4], target: [BUILT_X / 2, midY, 0], fov: 36 }
 	];
 
 	const site = assemble({
@@ -98,15 +133,32 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	};
 	site.view = (camera, detail) => {
 		baseView?.(camera, detail);
-		figure.watch(local.copy(camera));
+		figure.watch(local.copy(camera).sub(built.position));
+		seen.copy(camera);
 	};
 	site.tick = (t, dt) => {
 		baseTick(t, dt);
-		figure.tick(t, Math.max(0, Math.min(0.1, dt)), wind);
+		const step = Math.max(0, Math.min(0.1, dt));
+		figure.tick(t, step, wind);
+		him?.tick(t, step, seen);
 	};
 	// he never stands quite still, so his shadow is redrawn every frame
 	Object.defineProperty(site, 'live', { get: () => true });
+	site.figure = {
+		moves: MOVE_LIST,
+		faces: FACE_LIST,
+		play(id) {
+			ask.move = id as MoveId;
+			him?.play(ask.move);
+		},
+		feel(id) {
+			ask.face = id as FaceId;
+			him?.feel(ask.face);
+		}
+	};
 	site.dispose = () => {
+		gone = true;
+		him?.dispose();
 		figure.dispose();
 		baseDispose();
 	};

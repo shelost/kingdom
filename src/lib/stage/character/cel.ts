@@ -169,6 +169,7 @@ export type CelOpts = Tones & {
 const VERT = /* glsl */ `
 #include <common>
 #include <skinning_pars_vertex>
+#include <morphtarget_pars_vertex>
 #include <shadowmap_pars_vertex>
 attribute float shade;
 varying vec3 vNormal;
@@ -182,11 +183,13 @@ void main() {
 	vObj = position;
 	vObjN = normal;
 	vShade = shade;
+	#include <morphinstance_vertex>
 	#include <beginnormal_vertex>
 	#include <skinbase_vertex>
 	#include <skinnormal_vertex>
 	#include <defaultnormal_vertex>
 	#include <begin_vertex>
+	#include <morphtarget_vertex>
 	#include <skinning_vertex>
 	#include <project_vertex>
 	#include <worldpos_vertex>
@@ -327,17 +330,20 @@ export function celMaterial(o: CelOpts): THREE.ShaderMaterial {
 const INK_VERT = /* glsl */ `
 #include <common>
 #include <skinning_pars_vertex>
+#include <morphtarget_pars_vertex>
 uniform float uLine;
 uniform float uWide;
 attribute float thin;
 varying vec3 vObj;
 void main() {
 	vObj = position;
+	#include <morphinstance_vertex>
 	#include <beginnormal_vertex>
 	#include <skinbase_vertex>
 	#include <skinnormal_vertex>
 	#include <defaultnormal_vertex>
 	#include <begin_vertex>
+	#include <morphtarget_vertex>
 	#include <skinning_vertex>
 	vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
 	vec3 n = normalize(transformedNormal);

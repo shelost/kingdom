@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { noise3, type V3 } from './field';
-import { HEAD, hairMass, headSkin } from './head';
+import { HEAD, hairMass, headSkin, skull } from './head';
 import { curve, lerp, merge, patch, shell, spline, tube } from './sheet';
 
 /**
@@ -37,7 +37,8 @@ export function headband(): THREE.BufferGeometry {
 		// cloth, not a hoop: its edges wander a little and it wrinkles where it is pulled
 		const wander = 0.0011 * Math.sin(th * 5 + 0.7) + 0.0008 * Math.sin(th * 11 + 2.1);
 		const y = mid + (0.5 - v) * 2 * half + wander * (v < 0.5 ? 1 : 0.6);
-		const r = radiusAt(th, y) + 0.0014 + 0.001 * noise3(th * 7 + 1, y * 70, 2.2) + 0.0006 * Math.sin(v * Math.PI * 3 + th * 9);
+		// (one girth from edge to edge, taken at its middle: a tied band does not follow every swell of the hair)
+		const r = radiusAt(th, mid) + 0.0014 + 0.001 * noise3(th * 7 + 1, y * 70, 2.2) + 0.0006 * Math.sin(v * Math.PI * 3 + th * 9);
 		out[0] = Math.sin(th) * r;
 		out[1] = y;
 		out[2] = AXIS_Z + Math.cos(th) * r;
@@ -129,6 +130,41 @@ export function backLock(): THREE.BufferGeometry {
 	return lock(path, 0.019, 0.0095, taper, 14, 40, 0.7);
 }
 
+/** The front of the head at (x, y), stood off by `off`: where a lock that lies on the brow runs. */
+function onBrow(x: number, y: number, off: number): V3 {
+	let lo = 0;
+	let hi = 0.16;
+	for (let i = 0; i < 24; i++) {
+		const mid = (lo + hi) / 2;
+		if (skull(x, y, mid) < off) lo = mid;
+		else hi = mid;
+	}
+	return [x, y, lo];
+}
+
+/**
+ * The fringe: hair too short for the knot, parted in the middle and fallen out from under the band
+ * across the brow to each temple. Uneven: his left side is the fuller.
+ */
+export function fringe(): THREE.BufferGeometry {
+	const list: THREE.BufferGeometry[] = [];
+	const taper = curve([0, 0.15, 0.6, 1], [0.75, 1, 0.7, 0.06]);
+	const one = (pts: [number, number][], wide: number, off: number, seed: number) => {
+		const path = pts.map(([x, y], i) => onBrow(x, y, off + 0.0015 * i));
+		list.push(lock(path, wide, 0.0026, taper, 8, 22, seed));
+	};
+	for (const s of [1, -1]) {
+		const k = s > 0 ? 1 : 0.86;
+		// from the parting, over the end of the brow
+		one([[s * 0.01, 0.066], [s * 0.026, 0.05 ], [s * 0.046, 0.034 * k], [s * 0.06, 0.016 * k]], 0.0062 * k, 0.004, 1.3 + s);
+		// outside it, down in front of the temple
+		one([[s * 0.036, 0.064], [s * 0.052, 0.044], [s * 0.064, 0.02 * k], [s * 0.069, -0.012 * k]], 0.0055 * k, 0.0045, 2.1 + s);
+		// a thin one between them
+		one([[s * 0.024, 0.066], [s * 0.04, 0.05], [s * 0.054, 0.036 * k]], 0.003, 0.0062, 3.4 + s);
+	}
+	return merge(list);
+}
+
 /** The strand paths at one temple (`side` +1 his left), root to tip. */
 export function strandPaths(side: number): V3[][] {
 	const s = side;
@@ -138,7 +174,7 @@ export function strandPaths(side: number): V3[][] {
 	return [
 		// the long one, in front of the ear and down toward the jaw
 		[
-			[s * 0.066, 0.045, 0.044],
+			[s * 0.066, 0.068, 0.04],
 			[s * (0.076 + out), -0.004 * far, 0.052],
 			[s * (0.08 + out), -0.045 * far, 0.049],
 			[s * (0.083 + out * 2), -0.085 * far, 0.044],
@@ -153,7 +189,7 @@ export function strandPaths(side: number): V3[][] {
 		],
 		// behind the ear, to the neck
 		[
-			[s * 0.072, 0.043, 0.02],
+			[s * 0.072, 0.066, 0.016],
 			[s * (0.087 + out), 0.004, 0.02],
 			[s * (0.096 + out * 2), -0.04 * far, 0.014],
 			[s * (0.1 + out * 3), -0.088 * far, 0.011]
@@ -170,8 +206,10 @@ export function strandPaths(side: number): V3[][] {
 /** The loose strands at one temple, as thin tapering hairs. */
 export function templeStrands(side: number): THREE.BufferGeometry {
 	const list: THREE.BufferGeometry[] = [];
-	const thick = [0.0019, 0.0016, 0.0015, 0.0012];
+	const thick = [0.0015, 0.0016, 0.0012, 0.0012];
 	strandPaths(side).forEach((path, i) => {
+		// two a side: one in front of the ear, one behind it. (The others crossed the brow and the cheek like a comb's teeth.)
+		if (i !== 0 && i !== 2) return;
 		const s = tube(
 			6,
 			Math.max(10, path.length * 6),

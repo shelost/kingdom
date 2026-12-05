@@ -763,7 +763,8 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start } : undefined
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start } : undefined,
+			figure: b.figure
 		});
 	}
 

@@ -8,7 +8,7 @@
 	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, STATUS_LEGEND, eraOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { STAGE_QUALITIES, isStageQuality, type StageQuality } from '$lib/stage/quality';
 
@@ -132,6 +132,10 @@
 	let labels = $state(true);
 	let busy = $state(true);
 	let views = $state<View[]>([]);
+	/** A figure's studio offers his moves and faces; what he is doing now. */
+	let figure = $state<FigureControls | null>(null);
+	let move = $state('idle');
+	let mood = $state('calm');
 	let missing = $state(false);
 	/** The one dropdown open in the top bar, if any. */
 	let openMenu = $state<'look' | 'sim' | null>(null);
@@ -478,6 +482,11 @@
 					onbusy={(b) => (busy = b)}
 					onbuilt={(info) => {
 						views = info?.views ?? [];
+						if (info?.figure !== figure) {
+							figure = info?.figure ?? null;
+							move = figure?.moves[0]?.id ?? 'idle';
+							mood = figure?.faces[0]?.id ?? 'calm';
+						}
 						items = info?.gallery?.items ?? [];
 						// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 						const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
@@ -695,6 +704,21 @@
 					</div>
 				{/if}
 			</div>
+
+			{#if showGrounds && figure}
+				<div class="bar direct">
+					<div class="pill seg moves" role="group" aria-label="Moves">
+						{#each figure.moves as m (m.id)}
+							<button type="button" class={{ on: move === m.id }} onclick={() => ((move = m.id), figure?.play(m.id))} title={m.ko}>{m.en}</button>
+						{/each}
+					</div>
+					<div class="pill seg moves" role="group" aria-label="Faces">
+						{#each figure.faces as f (f.id)}
+							<button type="button" class={{ on: mood === f.id }} onclick={() => ((mood = f.id), figure?.feel(f.id))} title={f.ko}>{f.en}</button>
+						{/each}
+					</div>
+				</div>
+			{/if}
 
 			{#if showGrounds && views.length}
 				<div class="bar bottom">
@@ -1023,6 +1047,30 @@
 		-webkit-overflow-scrolling: touch;
 		&::-webkit-scrollbar {
 			display: none;
+		}
+	}
+
+	/* A figure's moves and faces, in two rows over the cameras */
+	.bar.direct {
+		bottom: 3.6rem;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.seg.moves {
+		flex-wrap: nowrap;
+		max-width: calc(100% - 1rem);
+		overflow-x: auto;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+		& button {
+			flex: 0 0 auto;
+			white-space: nowrap;
+			font-size: 0.74rem;
+			padding: 0 0.62rem;
+			min-height: 1.85rem;
 		}
 	}
 

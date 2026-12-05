@@ -8,15 +8,15 @@ import { cone, creases, ellipsoid, frame, noise3, sculpt, smax, smin, sphere, ty
 
 /** Where things sit on the head, for the paint, the hair and the rig. */
 export const HEAD = {
-	crown: 0.124,
+	crown: 0.1005,
 	brow: 0.02,
 	chin: -0.1044,
 	/** The neck's pivot, where the head nods from. */
 	pivot: [0, -0.092, -0.03] as V3,
 	/** The topknot, up and a little back of the crown. */
-	knot: [0, 0.136, -0.03] as V3,
+	knot: [0, 0.114, -0.03] as V3,
 	/** The headband: its middle height at the brow and at the back of the head, and its half width. */
-	band: { front: 0.081, back: 0.058, half: 0.0165 },
+	band: { front: 0.064, back: 0.046, half: 0.0155 },
 	/** Where the cut-off neck ends, hidden in the collar. */
 	neckEnd: -0.236
 };
@@ -51,7 +51,8 @@ function ear(x: number, y: number, z: number, s: number): number {
 
 /** The skull and the mass of the face, with nothing on it: what hair lies on. */
 export function skull(x: number, y: number, z: number): number {
-	let d = ellipsoid(x, y, z, 0, 0.03, -0.009, 0.0785, 0.094, 0.099);
+	// (fitted to the MakeHuman cranium as it stands on the figure: scripts/build-cast-body.mjs)
+	let d = ellipsoid(x, y, z, 0, 0.02, -0.0095, 0.068, 0.0805, 0.0965);
 	d = smin(d, ellipsoid(x, y, z, 0, -0.03, 0.019, 0.065, 0.074, 0.07), 0.04);
 	return d;
 }
@@ -145,9 +146,9 @@ export function sculptHead(cell = 0.0025): HeadMesh {
 function hairline(bearing: number): number {
 	const a = Math.abs(bearing);
 	const keys: [number, number][] = [
-		[0, 0.064],
-		[0.7, 0.062],
-		[1.05, 0.05],
+		[0, 0.054],
+		[0.7, 0.052],
+		[1.05, 0.044],
 		[1.32, 0.03],
 		[1.6, 0.03],
 		[2.0, 0.006],
@@ -172,7 +173,12 @@ const KZ = HEAD.knot[2];
 
 /** The hair drawn back over the skull to the topknot, and the knot itself. */
 export const hairMass: Field = (x, y, z) => {
-	let d = skull(x, y, z) - 0.0085;
+	// a full head of hair, standing well off the skull, and cinched where the band is tied round it:
+	// it swells above the band and below it, so the band reads as a thing tied on, not a stripe
+	const tied = 0.5 - 0.5 * Math.cos(Math.atan2(x, z + 0.006));
+	const bandY = HEAD.band.front + (HEAD.band.back - HEAD.band.front) * tied;
+	const cinch = Math.exp(-(((y - bandY) / 0.017) ** 2));
+	let d = skull(x, y, z) - (0.0145 - 0.0085 * cinch);
 	const line = hairline(Math.atan2(x, z + 0.01));
 	d = smax(d, line - y, 0.007);
 	// the hair gathers into a short stem and a small bun

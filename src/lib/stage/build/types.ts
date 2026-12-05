@@ -199,6 +199,14 @@ export type GalleryItem = {
 	rank: Record<GallerySort, number>;
 };
 
+/** A figure the page can direct: the moves and the faces it offers, and how to ask for one. */
+export type FigureControls = {
+	moves: { id: string; en: string; ko: string }[];
+	faces: { id: string; en: string; ko: string }[];
+	play(id: string): void;
+	feel(id: string): void;
+};
+
 /** How much of the canvas a panel covers on the right and at the bottom, as fractions of its width and height. */
 export type StageInset = { right: number; bottom: number };
 
@@ -210,6 +218,7 @@ export type StageBuilt = {
 	allViews?: View[];
 	allLabels?: Label[];
 	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean } };
+	figure?: FigureControls;
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
@@ -296,6 +305,8 @@ export type SiteBuild = {
 	gallery?: Gallery;
 	/** Set on a site with a part modelled to be walked through: the Moon Palace inside its crescent. */
 	walk?: Palace;
+	/** Set on a figure's studio: his moves and faces, for the page to offer. */
+	figure?: FigureControls;
 	dispose(): void;
 };
 
