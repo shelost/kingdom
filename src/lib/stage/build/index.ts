@@ -16,9 +16,9 @@ import { buildGeumgwan, buildBuyeo, buildJolbon } from './kingdoms';
 import { buildThreeRealms, buildFlowerField, buildUnderworld, buildSkyPalace } from './realms';
 import { buildThreefold } from './west';
 import { buildPaektu } from './paektu';
-import { buildCrowns } from './crownHall';
-import { buildAttire } from './attireHall';
-import { buildFlowers } from './flowerHall';
+import { buildCrowns, exhibitNames as crownNames } from './crownHall';
+import { buildAttire, exhibitNames as attireNames } from './attireHall';
+import { buildFlowers, exhibitNames as flowerNames } from './flowerHall';
 import { buildHallakgungi } from './cast';
 import { loadBodies } from './attireBody';
 import { loadSkin } from '../character/rig';
@@ -55,6 +55,16 @@ const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
 export function prepareSite(id: StageSiteId): Promise<unknown> | null {
 	if (id === 'hallakgungi' || id === 'paektu') return loadSkin();
 	return id === 'attire' ? loadBodies() : null;
+}
+
+/** Every hall's pieces by name, for the stage's one search box. Nothing is modelled. */
+export function hallIndex(): { site: StageSiteId; id: string; en: string; ko: string }[] {
+	const halls: [StageSiteId, () => { id: string; en: string; ko: string }[]][] = [
+		['attire', attireNames],
+		['crowns', crownNames],
+		['flowers', flowerNames]
+	];
+	return halls.flatMap(([site, names]) => names().map((x) => ({ site, ...x })));
 }
 
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {

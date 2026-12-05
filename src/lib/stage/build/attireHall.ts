@@ -7,7 +7,7 @@ import { cloth } from './attireCloth';
 import { lump } from './attireShape';
 import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
-import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
+import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
 
@@ -372,11 +372,14 @@ export type Kit = Omit<Outfit, 'head'> & {
 	signature?: Signature;
 };
 
+/** The one height every grown figure takes when the hall does not stand each at its own, metres. */
+const EVEN_HEIGHT = 1.72;
+
 /** Each figure's kit by its maker, so the same dress can be read outside the hall (`castKit`). */
 const KITS = new Map<ExhibitSpec['make'], Kit>();
 
 /** A figure for the hall: its maker, whose dress it is, and which relics it shares with the relic hall. */
-function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender'> {
+function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender' | 'height'> {
 	const { head, hat, carry = [], extras, signature, ...rest } = o;
 	const wears = [...new Set([...(head ? [head.relic] : []), ...carry.map((c) => c.relic), ...(signature?.carry ?? []).map((c) => c.relic)])];
 	// fail when the hall is described, not when it is built, if a relic id is wrong
@@ -396,8 +399,11 @@ function fig(o: Kit): Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender'> {
 					: undefined,
 			extras: (mm, f) => [...held.map((c) => c.place((c.make ?? relic(c.relic).make)(mm), f)), ...(more ? more(mm, f) : [])]
 		});
-	const made: Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender'> = {
+	const own = o.height ?? EVEN_HEIGHT;
+	const made: Pick<ExhibitSpec, 'make' | 'posed' | 'wears' | 'gender' | 'height'> = {
 		wears,
+		// a child stays a child when the hall stands everyone alike
+		height: { true: own, even: o.build === 'child' ? own : EVEN_HEIGHT },
 		gender: o.woman ? 'f' : 'm',
 		make: (m) => dress(m, carry, extras),
 		// in its pose a figure carries what the pose names, or else its own things
@@ -444,7 +450,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '선덕여왕',
 		status: 'fictional',
 		date: 'r. 632–647',
-		size: 'Figure 1.50 m; crown 32.5 cm',
+		size: 'Figure 1.57 m; crown 32.5 cm',
 		where: 'The chronicle’s board, over the Cheonmachong crown and the Geumgwanchong gold belt (Gyeongju National Museum)',
 		note: 'No picture of a Silla queen survives, so the robe is the chronicle’s: crimson silk woven with gold phoenixes, a blue collar-cape edged in gold over the shoulders, and a red ribbon tied on the breast. What she wears with it is excavated. The gold crown with its three 出 trees and two antlers is the kind found in the fifth- and sixth-century royal mounds of Gyeongju, and the gold belt with its hanging chains of plaques, a fish, a knife and curved jades comes from the same tombs. Sleeves this wide belong to the throne: the law of 520 graded dress by rank.',
 		look: ['Roundels of gold in the crimson: the phoenix brocade', 'The belt’s pendants hang to different lengths and end in charms of gold and jade', 'The blue yoke over the shoulders is Silla’s own colour'],
@@ -454,7 +460,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			build: 'slight',
 			skin: '#f1d8c8',
 			woman: true,
-			height: 1.5,
+			height: 1.57,
 			hair: 'bare',
 			head: { relic: 'silla' },
 			inner: '#e3bd4a',
@@ -480,6 +486,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['Purple damask: only ranks one to five', 'A black leather belt set with gilt plaques', 'The cap is far smaller than a head: it sits on the topknot'],
 		board: '/ref_hanbok_silla.png',
 		...fig({
+			height: 1.7,
 			head: { relic: 'silla-hat' },
 			inner: WHITE,
 			trousers: { color: WHITE, wide: 0.11 },
@@ -504,6 +511,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The round collar closes at the wearer’s right with a narrow band', 'The futou’s two tails hang behind and move in the wind', 'Same rank colours as before; only the cut is new'],
 		board: '/research/silla-yonggang-dong-attendant.jpg',
 		...fig({
+			height: 1.7,
 			head: { relic: 'tang-hat' },
 			inner: WHITE,
 			trousers: { color: WHITE, wide: 0.1 },
@@ -621,7 +629,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'gwanchang',
 		unique: true,
 		nation: 'silla',
-		category: 'daily',
+		category: 'hwarang',
 		mount: 'mannequin',
 		en: 'Gwanchang the hwarang',
 		ko: '화랑 관창',
@@ -630,13 +638,16 @@ const EXHIBITS: ExhibitSpec[] = [
 		size: 'Figure 1.58 m',
 		where: 'The chronicle’s board; Samguk Sagi 47, Biography of Gwanchang',
 		note: 'The hwarang of the chronicle wear a white coat to the shin with the collar and sash in one colour of their own. Gwanchang’s is crimson. The cut is a young man’s: narrower sleeves than the court, trousers tucked into riding boots, a ring sword at the left hip. He is sixteen, and stands a head shorter than the generals.',
-		look: ['Crimson only at the collar, the cuffs and the sash', 'The plain ring sword all Samhan carries'],
+		look: ['Crimson only at the collar, the cuffs and the sash', 'The plain ring sword all Samhan carries', 'A crimson jougwan and a gold crescent at the brow'],
 		story: 'At Hwangsanbeol in 660 he rides alone into the Baekje line, is taken and sent back by Gyebek for his youth, drinks a handful of well water and rides in again. Gyebek sends his head home tied to his saddle. The Silla army breaks the line that day.',
 		board: '/ch_gwanchang.png',
 		...fig({
 			build: 'youth',
 			height: 1.58,
 			hair: 'topknot',
+			headband: '#c21f26',
+			crescent: 'gold',
+			hat: { make: hwarangCap('#c21f26') },
 			inner: '#c21f26',
 			trousers: { color: WHITE, wide: 0.1 },
 			robe: { color: WHITE, hem: 0.36, flare: 0.07, collar: 'right', trim: '#c21f26', trimW: 0.045, sleeve: 0.1 },
@@ -723,6 +734,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The helmet is made of some two dozen upright strips; count the rivet lines', 'A collar of lamellae stands round the neck and is open at the throat', 'Red cord and red cloth edging: Silla’s soldiers in the chronicle'],
 		board: '/research/silla-sara-ri-armor.jpg',
 		...fig({
+			height: 1.7,
 			head: { relic: 'silla-helm' },
 			inner: WHITE,
 			trousers: { color: '#7a2a26', wide: 0.1 },
@@ -936,7 +948,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'sadaham',
 		unique: true,
 		nation: 'silla',
-		category: 'armour',
+		category: 'hwarang',
 		mount: 'mannequin',
 		en: 'Sadaham the hwarang',
 		ko: '화랑 사다함',
@@ -945,7 +957,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		size: 'Figure 1.66 m',
 		where: 'The chronicle’s board; Samguk Sagi 44, Biography of Sadaham',
 		note: 'A sky-blue coat, dark splinted guards on the forearms, a cuirass of grey iron lamellae with shoulder rows, a dark blue band tied round the brow and a crimson sash knotted in front, its ends to the knee. The armour is the lamellar coat Silla’s riders wore in his century. He is fifteen or sixteen when he wears it.',
-		look: ['A crimson sash over grey iron', 'Blue at the brow and in the coat', 'A head shorter than the generals: he is a boy'],
+		look: ['A crimson sash over grey iron', 'Blue at the brow and in the coat', 'A head shorter than the generals: he is a boy', 'The crimson jougwan over the crescent headband'],
 		story: 'In 562 he begs leave to ride with Isabu against Daegaya, and is first through the gate with five thousand horse. He frees the three hundred captives given him as his reward, takes only poor land by the river, and dies at seventeen of grief for his friend Mugwan.',
 		board: '/ch_sadaham_armor.png',
 		...fig({
@@ -953,6 +965,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			height: 1.66,
 			hair: 'loose',
 			headband: '#1b2f6a',
+			crescent: '#f2efe6',
+			hat: { make: hwarangCap('#a0203a') },
 			inner: WHITE,
 			trousers: { color: '#2a7fc8', wide: 0.1 },
 			robe: { color: '#2f8bd6', hem: 0.4, flare: 0.07, collar: 'right', trim: '#1f5fa0', sleeve: 0.065 },
@@ -960,6 +974,159 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#b3203f', tails: 2 },
 			shoes: { color: BLACK, boot: 0.32 },
 			carry: [atHip('hwandudaedo', 1.08)]
+		})
+	},
+	{
+		id: 'silla-hwarang',
+		nation: 'silla',
+		category: 'hwarang',
+		mount: 'mannequin',
+		en: 'Hwarang of Seorabeol',
+		ko: '서라벌의 화랑',
+		status: 'fictional',
+		date: '576–7th century',
+		size: 'Figure 1.70 m; jougwan 40 cm',
+		where: 'Samguk Sagi 4 (Jinheung, year 37: handsome youths dressed and adorned, named hwarang); Samguk Yusa 3; the chronicle’s boards',
+		note: 'The hwarang as the chronicle dresses every one of them: a sky-blue coat to the shin over white trousers bound into riding boots, a crimson sash, a dark headband with a gold crescent moon at the brow, and above it the small silk jougwan with two barred feathers. The record says only that King Jinheung chose handsome youths of good family, dressed and adorned them, and called them hwarang, flower boys; that they roamed the mountains and rivers with songs and music; and that good ministers and brave generals came out of them. The colours, the crescent and the cap are the chronicle’s.',
+		look: ['The crescent moon at the brow: Silla’s banner worn on the head', 'The jougwan sits above the headband, never over it', 'A ring sword at the hip: they are soldiers too'],
+		story: 'A boy of True Bone or Head Rank Six joins a hwarang’s band at fourteen or fifteen and keeps the five commandments Wongwang gave: serve the king with loyalty, your parents with filial love, your friends with faith, never retreat in battle, and kill with discrimination.',
+		board: '/crest_hwarang.png',
+		...fig({
+			build: 'youth',
+			height: 1.7,
+			hair: 'topknot',
+			headband: '#1b2a52',
+			crescent: 'gold',
+			hat: { make: hwarangCap(SILLA_BLUE) },
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.1 },
+			robe: { color: '#5aa0d8', hem: 0.36, flare: 0.08, collar: 'right', trim: '#2f6fb6', trimW: 0.04, sleeve: 0.1 },
+			belt: { kind: 'sash', color: '#c21f26', tails: 2 },
+			shoes: { color: BLACK, boot: 0.3 },
+			carry: [atHip('hwandudaedo', 1.1)]
+		})
+	},
+	{
+		id: 'yushin-hwarang',
+		unique: true,
+		nation: 'silla',
+		category: 'hwarang',
+		mount: 'mannequin',
+		en: 'Kim Yushin the hwarang',
+		ko: '화랑 김유신',
+		status: 'fictional',
+		date: '609–c. 615',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Samguk Sagi 41 (a hwarang at fifteen, his band called the Yonghwa Hyangdo)',
+		note: 'Yushin before the beard: the Silla blue he wears all his life, a vest of dark lamellae strapped over it, wrapped forearms, a blue headband with a gold crescent and a blue jougwan over the topknot. The record: at fifteen he became a hwarang and his followers were called the Band of the Dragon Flower; at seventeen he went alone into a cave on Jungak to pray for the strength to drive out the enemies of the Three Kingdoms. The dress is the chronicle’s.',
+		look: ['Beardless: the general without the years', 'Blue at the cap, the brow and the coat', 'Plates only over the breast and back: a boy’s first armour'],
+		story: 'The Yonghwa band follow him into the hills. Bidam, Alchun and Chunchu train in the same yard.',
+		board: '/ch_kim_yushin_hwarang.png',
+		...fig({
+			build: 'heroic',
+			height: 1.78,
+			hair: 'topknot',
+			headband: SILLA_BLUE,
+			crescent: 'gold',
+			hat: { make: hwarangCap('#1b3f86') },
+			inner: WHITE,
+			trousers: { color: '#1b3f86', wide: 0.105 },
+			robe: { color: SILLA_BLUE, hem: 0.4, flare: 0.07, collar: 'right', trim: '#173a7c', sleeve: 0.07 },
+			armor: { kind: 'lamellar', look: 'blue', cord: '#3a2a1e', skirt: 1.0, arms: true },
+			belt: { kind: 'sash', color: '#16264a', tails: 2 },
+			shoes: { color: BLACK, boot: 0.34 },
+			carry: [atHip('hwandudaedo', 1.14)]
+		})
+	},
+	{
+		id: 'chunchu-hwarang',
+		unique: true,
+		nation: 'silla',
+		category: 'hwarang',
+		mount: 'mannequin',
+		en: 'Kim Chunchu the hwarang',
+		ko: '화랑 김춘추',
+		status: 'fictional',
+		date: 'c. 618',
+		size: 'Figure 1.72 m',
+		where: 'The chronicle’s board',
+		note: 'The magenta he will wear as king, cut short for the yard: a coat to the shin over white sleeves, iron guards on the shoulders, a black sash, a magenta headband with a gold crescent, and a magenta jougwan with two dark feathers. The record does not say Chunchu was a hwarang; the chronicle puts him in the yard with Yushin, Bidam and Alchun.',
+		look: ['Magenta, the colour of his house in the chronicle', 'Grey iron on the shoulders and nowhere else', 'Dark crow feathers, not pheasant'],
+		story: 'The grandson of a deposed king, the one in the yard who never needs to win a bout to be the one who wins.',
+		board: '/ch_chunchu_hwarang.png',
+		...fig({
+			height: 1.72,
+			hair: 'topknot',
+			headband: '#b0224f',
+			crescent: 'gold',
+			hat: { make: hwarangCap('#b0224f', 'crow') },
+			inner: '#1b2a52',
+			trousers: { color: '#b0224f', wide: 0.105 },
+			robe: { color: '#b0224f', damask: true, hem: 0.34, flare: 0.08, collar: 'right', trim: '#8a1a3e', sleeve: 0.08, sleeveColor: WHITE },
+			guards: { look: 'steel', cord: '#3a3a40' },
+			belt: { kind: 'sash', color: '#17151a', tails: 2 },
+			shoes: { color: BLACK, boot: 0.3 }
+		})
+	},
+	{
+		id: 'bidam-hwarang',
+		unique: true,
+		nation: 'silla',
+		category: 'hwarang',
+		mount: 'mannequin',
+		en: 'Bidam the hwarang',
+		ko: '화랑 비담',
+		status: 'fictional',
+		date: 'c. 618',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board',
+		note: 'A violet coat worn open over black, black trousers and a black sash, the long hair loose under a violet jougwan with two crimson feathers, and a violet headband with a white crescent. The record knows Bidam only as Sangdaedeung in 645 and a rebel in 647. His youth, the yard and the violet are the chronicle’s.',
+		look: ['Violet over black: his mother’s colour in the chronicle', 'Crimson feathers, the only red on him', 'The coat hangs open: he never closes it'],
+		story: 'Mishil’s son in the yard of the hwarang, quicker than Yushin with a blade and slower to be forgiven for it.',
+		board: '/ch_bidam_hwarang.png',
+		...fig({
+			height: 1.74,
+			hair: 'loose',
+			headband: '#5b2a86',
+			crescent: '#f2efe6',
+			hat: { make: hwarangCap('#5b2a86', 'crimson') },
+			inner: '#141318',
+			under: { color: '#141318', hem: 0.06 },
+			trousers: { color: '#141318', wide: 0.11 },
+			robe: { color: '#5b2a86', hem: 0.12, flare: 0.12, collar: 'open', trim: '#4a2070', trimW: 0.04, sleeve: 0.2 },
+			belt: { kind: 'sash', color: '#141318', tails: 2 },
+			shoes: { color: BLACK },
+			pose: 'rest'
+		})
+	},
+	{
+		id: 'alchun-hwarang',
+		unique: true,
+		nation: 'silla',
+		category: 'hwarang',
+		mount: 'mannequin',
+		en: 'Alchun the hwarang',
+		ko: '화랑 알천',
+		status: 'fictional',
+		date: 'c. 612',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board',
+		note: 'Teal silk with a crimson collar and a crimson sash, a teal headband with a white crescent and a green jougwan with two barred feathers. The record names Alcheon as a general in 636 and Sangdaedeung in 651; that he was a hwarang, and the teal, are the chronicle’s.',
+		look: ['Teal and crimson, the colours he keeps into old age', 'A green cap, a teal band'],
+		story: 'The one in the middle of the yard, between Yushin and Bidam, as he will be in the council.',
+		board: '/ch_alchun_hwarang.png',
+		...fig({
+			build: 'heroic',
+			height: 1.78,
+			hair: 'topknot',
+			headband: '#1e6f7a',
+			crescent: '#f2efe6',
+			hat: { make: hwarangCap('#2f7a4a') },
+			inner: '#c2244a',
+			trousers: { color: '#1e7f8c', wide: 0.11 },
+			robe: { color: '#1e7f8c', hem: 0.16, flare: 0.12, collar: 'right', trim: '#c2244a', trimW: 0.045, sleeve: 0.24 },
+			belt: { kind: 'sash', color: '#c2244a', tails: 2 },
+			shoes: { color: BLACK }
 		})
 	},
 
@@ -1030,6 +1197,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The silver flower stands at the front of a black cap on an iron frame', 'Purple and silver: no gold, which was the king’s', 'Trousers wider than Silla’s'],
 		board: '/research/abroad-liang-baekje-envoy.jpg',
 		...fig({
+			height: 1.7,
 			head: { relic: 'baekje-silver' },
 			inner: WHITE,
 			trousers: { color: '#e6dcc0', wide: 0.125 },
@@ -1114,6 +1282,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['Black, glossy and not metal: lacquer over hide', 'Yellow cord and yellow cloth edging: Baekje’s colour', 'A round helmet with a gilt knob in place of a plume'],
 		board: '/research/still-baekje-lacquer.jpg',
 		...fig({
+			height: 1.7,
 			head: { relic: 'baekje-lacquer-helm' },
 			inner: WHITE,
 			trousers: { color: '#c9a03a', wide: 0.105 },
@@ -1231,6 +1400,33 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
+		id: 'goguryeo-joyi',
+		nation: 'goguryeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Joyi of the Taehak',
+		ko: '태학의 조의',
+		status: 'fictional',
+		date: '7th century',
+		size: 'Figure 1.72 m; plume 20 cm',
+		where: 'Samguk Sagi 16 (Myeongnim Dapbu, a joyi of Yeonna, 165) and 18 (the Taehak founded in 372); the Jangcheon tomb 1 cap; the chronicle’s dress',
+		note: 'Black from cap to boot, and cut to be looked at: a long coat of black silk woven with a black figure, closed to the left in the old Goguryeo way, its collar, cuffs and hem banded in oxblood; a white under-collar at the throat; black trousers spotted in charcoal, the murals’ dots worn dark; a narrow oxblood sash; and the square black jougwan with one crimson plume streaming back. The record: joyi (皂衣, black robe) is a Goguryeo rank, held by Myeongnim Dapbu when he killed King Chadae, and King Sosurim founded the Taehak, the state academy, in 372. That the joyi are the Taehak’s students in black is the chronicle’s. So is the robe. (The reading of the joyi as Goguryeo’s answer to the hwarang is a twentieth-century one.)',
+		look: ['Black figure on black silk: it shows only when the light runs across it', 'Oxblood at collar, cuff and hem, and in the sash', 'The collar closes to the left, the older way', 'One crimson plume, streaming back'],
+		story: 'The young men of Pyongyang’s great houses read the classics and draw the bow at the Taehak. In the chronicle they are called by the colour they wear, and the city turns to watch them pass.',
+		board: '/pl_taehak.png',
+		...fig({
+			height: 1.72,
+			hair: 'topknot',
+			head: { relic: 'joyi-jougwan' },
+			inner: WHITE,
+			trousers: { color: '#141318', dots: '#34323c', wide: 0.12 },
+			robe: { color: '#121116', figure: { kind: 'brocade', color: '#2a2832' }, hem: 0.3, flare: 0.1, collar: 'left', trim: '#3c0e16', trimW: 0.05, cuff: '#3c0e16', sleeve: 0.11 },
+			belt: { kind: 'sash', color: '#5a1220', tails: 2 },
+			shoes: { color: '#0e0d10', boot: 0.28 },
+			pose: 'rest'
+		})
+	},
+	{
 		id: 'goguryeo-lady',
 		nation: 'goguryeo',
 		category: 'women',
@@ -1294,6 +1490,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['Two long plumes sweep back from a small cap that covers only the topknot', 'Narrow sleeves and narrow trousers: riding dress', 'The jacket closes to the left'],
 		board: '/research/goguryeo-muyongchong-hunting.jpg',
 		...fig({
+			height: 1.7,
 			skin: '#d6ad88',
 			head: { relic: 'jougwan-plume' },
 			inner: WHITE,
@@ -1366,6 +1563,35 @@ const EXHIBITS: ExhibitSpec[] = [
 					inHand('gesomun-swords', 'right', outward('right', [0.3, -0.36, 0.88]), (m) => crowBlade(m, CROW_BLADE_ORDER[CROW_BLADE_ORDER.length - 1]))
 				]
 			}
+		})
+	},
+	{
+		id: 'soryu',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Yeon Soryu',
+		ko: '연소류',
+		status: 'fictional',
+		date: 'Chancellor from 642',
+		size: 'Figure 1.76 m; jougwan 68 cm',
+		where: 'The chronicle’s board',
+		note: 'A rust-orange robe to the ankle with broad black bands at the collar, cuffs and hem, a black sash, a long black beard, and the tallest hat at court: a faceted black peak a hand above the crown, with two barred pheasant tails standing straight up from the temples. Yeon Soryu is the chronicle’s man. The office he holds, Daedaero (大對盧), the first of Goguryeo’s ranks, is recorded.',
+		look: ['The hat: twice the height of the head', 'Rust and black: the only orange in Pyongyang’s court', 'A beard to the breast'],
+		story: 'The old friend of the Yeon house, seated as Chancellor beside Gesomun after the massacre of 642. He writes the minutes the swords already wrote.',
+		board: '/ch_dosuryu.png',
+		...fig({
+			height: 1.76,
+			hair: 'topknot',
+			beard: 0.16,
+			head: { relic: 'soryu-jougwan' },
+			inner: BLACK,
+			trousers: { color: BLACK, wide: 0.11 },
+			robe: { color: '#a8521e', damask: true, hem: 0.06, flare: 0.14, collar: 'right', trim: BLACK, trimW: 0.07, cuff: BLACK, sleeve: 0.27 },
+			belt: { kind: 'sash', color: BLACK, tails: 2 },
+			shoes: { color: BLACK },
+			pose: 'rest'
 		})
 	},
 	{
@@ -3801,7 +4027,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '우레사자',
 		status: 'fictional',
 		date: 'The chronicle’s',
-		size: 'Figure 1.86 m',
+		size: 'Figure 2.00 m',
 		where: 'The chronicle’s board',
 		note: 'A blue helmet with a gilt trident standing on the brow, a black beard, an open sleeveless coat of blue to the hip over white, grey plates laced on the shoulders, a dark sash, and a pale skirt below. Each of the Three Divine Warriors wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is blue. 우레사자, the thunder envoy, is an old name in the Jeju rites; that he is the lightning’s husband, always a beat behind her, and his dress are the chronicle’s.',
 		look: ['A trident on the helmet, seen from far off', 'The helmet sits on the brow, clear of the eyes', 'Blue to the hip, white sleeves and white below: heaven’s white under his own colour', 'Grey plates on the shoulders alone'],
@@ -3809,7 +4035,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		board: '/ch_lightning_general_armor.png',
 		...fig({
 			build: 'heroic',
-			height: 1.86,
+			height: 2,
 			beard: 0.08,
 			hat: { make: tridentHelm() },
 			inner: WHITE,
@@ -3835,7 +4061,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '벼락장군',
 		status: 'fictional',
 		date: 'The chronicle’s',
-		size: 'Figure 1.64 m',
+		size: 'Figure 2.00 m',
 		where: 'The chronicle’s board',
 		note: 'A woman in gold, her black hair loose, a pale bolt in her hand. Byeorak is the lightning that strikes and lands; uré is the thunder that follows it. The chronicle makes them a married pair of generals. Her dress is invented: an open sleeveless coat of gold damask to the hip over a white robe, grey fur on the shoulders and a black sash over a white skirt, so she reads as lightning against her husband’s blue. Each of the Three Divine Warriors wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and hers is gold.',
 		look: ['Gold to the hip, white sleeves and white below', 'Grey fur on the shoulders, a black sash', 'Loose black hair', 'The bolt in her right hand'],
@@ -3844,7 +4070,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		...fig({
 			build: 'curvy',
 			woman: true,
-			height: 1.64,
+			height: 2,
 			hair: 'loose',
 			pose: 'rest',
 			inner: WHITE,
@@ -3869,7 +4095,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '화덕진군',
 		status: 'fictional',
 		date: 'The chronicle’s; the name is old',
-		size: 'Figure 1.80 m; hat 43 cm across',
+		size: 'Figure 2.00 m; hat 43 cm across',
 		where: 'The chronicle’s board; Korean folk religion (화덕진군, the god of fire)',
 		note: 'An open sleeveless coat of red to the hip over white, dark plates laced on the shoulders, a blue sash, a string of prayer beads, and a black hat whose crown is round, a low dome on a wide flat brim, never the tall cylinder of the later gat. His eyes are white. Hwadeok Jingun is an old name for the god of fire in Korean household religion, the one people pray to against burning. Making him one of the Three Divine Warriors, and a fire that will not stop where it is told, is the chronicle’s. Each of the three wears one colour over heaven’s white: a sleeveless coat (답호) worn open over a white robe, whose white sleeves, breast and skirt are the god’s ground, and his is red.',
 		look: ['A black hat with a round crown, like an overturned bowl, and a red streamer', 'Red to the hip, white sleeves and white below', 'Dark plates on the shoulders, a blue sash', 'White eyes', 'Beads, which he does not use'],
@@ -3878,7 +4104,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		...fig({
 			build: 'heroic',
 			eyes: '#f6f4ee',
-			height: 1.8,
+			height: 2,
 			hair: 'loose',
 			hat: { make: roundGat('#141216', '#c8281e') },
 			inner: WHITE,
@@ -3907,14 +4133,14 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '풍백',
 		status: 'fictional',
 		date: 'Before the founding',
-		size: 'Figure 1.74 m',
+		size: 'Figure 2.00 m',
 		where: 'Samguk Yusa 1, Gojoseon (the Earl of the Wind who comes down with Hwanung)',
 		note: 'A lean old man in sky-grey whose long white scarf is always in the wind. The Samguk Yusa names the Earl of the Wind (風伯) first of the three who come down with Hwanung to Mount Taebek; that is all the record gives. His face and dress are the chronicle’s, made to stand beside Hwanung’s palest blue: grey over white, a white scarf, a sash of slate.',
 		look: ['Sky-grey to the knee over white', 'A white scarf streaming off both shoulders'],
 		story: 'He goes down first, so the mountain knows who is coming.',
 		...fig({
 			build: 'elder',
-			height: 1.74,
+			height: 2,
 			hair: 'topknot',
 			hairColor: '#cfcac0',
 			beard: 0.12,
@@ -3937,14 +4163,14 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '우사',
 		status: 'fictional',
 		date: 'Before the founding',
-		size: 'Figure 1.62 m',
+		size: 'Figure 2.00 m',
 		where: 'Samguk Yusa 1, Gojoseon (the Master of Rain who comes down with Hwanung)',
 		note: 'A woman in rain-dark blue-green over white, her hair loose, a gourd at her hip that never empties. The Samguk Yusa names the Master of Rain (雨師) among the three who come down with Hwanung; it does not say what the Master of Rain looks like. That she is a woman, and her dress, are the chronicle’s.',
 		look: ['Rain-dark blue-green, white beneath', 'A gourd at the hip'],
 		story: 'She decides which fields drink. Not yet, and then all at once.',
 		...fig({
 			woman: true,
-			height: 1.62,
+			height: 2,
 			hair: 'loose',
 			inner: WHITE,
 			skirt: { color: '#2f6f86', hem: 0.03, flare: 0.3, pleats: 18, band: '#eef1f0' },
@@ -3965,14 +4191,14 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '운사',
 		status: 'fictional',
 		date: 'Before the founding',
-		size: 'Figure 1.70 m',
+		size: 'Figure 2.00 m',
 		where: 'Samguk Yusa 1, Gojoseon (the Master of Clouds who comes down with Hwanung)',
 		note: 'A broad, slow old man in white under a cloud-grey cape, a long white beard and a staff of pale wood. The Samguk Yusa names the Master of Clouds (雲師) among the three who come down with Hwanung. His look is the chronicle’s: the clouds of Hanul are his, so he is dressed as one.',
 		look: ['White under cloud-grey', 'A long white beard and a pale staff'],
 		story: 'He carries the others. Hanul is cloud, and he never says so.',
 		...fig({
 			build: 'large',
-			height: 1.7,
+			height: 2,
 			hair: 'topknot',
 			hairColor: '#ece8e0',
 			beard: 0.24,
@@ -4216,7 +4442,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '무장승',
 		status: 'fictional',
 		date: 'Living worship',
-		size: 'Figure 1.88 m',
+		size: 'Figure 2.50 m',
 		where: 'The chronicle’s board; the Bari-gongju song',
 		note: 'Black headband with a long black ribbon, a black robe whose one sleeve is green, a green sash, beads, and a glaive with a blue tassel. In the Bari song he is the keeper of the water of life at the edge of the western heaven, for whom Bari draws water, cuts wood and keeps the fire nine years, and to whom she bears seven sons before he lets her take the water. His left arm is drawn out of its sleeve and bare; on the board a tiger is tattooed down it. His dress is the chronicle’s.',
 		look: ['Black, the one sleeve and the sash green, the left arm bare', 'The glaive and its blue tassel', 'Tallest of the dead'],
@@ -4226,7 +4452,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			build: 'heroic',
 			skin: '#d9cfc8',
 			eyes: '#f8f8f4',
-			height: 1.88,
+			height: 2.5,
 			hair: 'loose',
 			headband: '#17151a',
 			pose: 'rest',
@@ -4337,7 +4563,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '진덕여왕',
 		status: 'fictional',
 		date: '600–654; r. 647–654',
-		size: 'Figure 1.54 m; crown 32.5 cm',
+		size: 'Figure 1.70 m; crown 32.5 cm',
 		where: 'The chronicle’s board; Samguk Sagi 5 (Jindeok weaves the Taipingsong in brocade for Gaozong, 650)',
 		note: 'Crimson silk worked all over with gold dragons, blue brocade on the shoulders, a white inner skirt and the gold crown. The queen the chronicle calls the one who held the seat: in her reign Silla takes up Tang court dress, and she weaves an ode for the emperor in silk with her own hands.',
 		look: ['Gold dragons over the crimson', 'Blue brocade over the shoulders', 'Long black hair loose down the back under the crown'],
@@ -4345,7 +4571,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		board: '/ch_jinduk.png',
 		...fig({
 			woman: true,
-			height: 1.54,
+			height: 1.7,
 			hair: 'loose',
 			head: { relic: 'silla' },
 			inner: WHITE,
@@ -4446,7 +4672,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'pumsuk',
 		unique: true,
 		nation: 'silla',
-		category: 'daily',
+		category: 'hwarang',
 		mount: 'mannequin',
 		en: 'Kim Pumsuk',
 		ko: '김품석',
@@ -4463,6 +4689,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			height: 1.7,
 			hair: 'topknot',
 			headband: '#2f6fb6',
+			crescent: '#f2efe6',
+			hat: { make: hwarangCap('#2f6fb6') },
 			inner: '#2b2a30',
 			trousers: { color: '#7fb4e0', wide: 0.1 },
 			robe: { color: '#7fb4e0', hem: 0.3, flare: 0.08, collar: 'right', trim: '#6aa0cf', sleeve: 0.1, sleeveColor: '#2b2a30' },
@@ -4475,13 +4703,13 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'jukji',
 		unique: true,
 		nation: 'silla',
-		category: 'daily',
+		category: 'hwarang',
 		mount: 'mannequin',
 		en: 'Kim Jukji',
 		ko: '김죽지',
 		status: 'fictional',
 		date: 'b. 620',
-		size: 'Figure 1.76 m; jougwan 30 cm',
+		size: 'Figure 1.76 m; jougwan 40 cm',
 		where: 'The chronicle’s board; Samguk Yusa 2 (Jukjirang, the hwarang of the song); Samguk Sagi 5 (Jukji, general and later premier)',
 		note: 'Coral-red silk over a dark-green robe and a long dark-green skirt, a green crescent-moon headband with a gold crescent at the brow, and the jougwan with two barred feathers. The hwarang the songs remember, before he is premier in a Tang hat.',
 		look: ['Two barred pheasant feathers on the jougwan', 'The gold crescent at the brow', 'Long hair loose past the shoulders'],
@@ -4491,7 +4719,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			height: 1.76,
 			hair: 'loose',
 			headband: '#1f5a46',
-			head: { relic: 'jougwan-plume' },
+			crescent: 'gold',
+			hat: { make: hwarangCap('#1f5a46') },
 			inner: '#1f5a46',
 			under: { color: '#1f5a46', hem: 0.04 },
 			trousers: { color: '#1f5a46', wide: 0.11 },
@@ -4733,12 +4962,14 @@ const FAMILY_OF: Record<string, string> = {
 	chunchu: 'gyeongju-kim', munmu: 'gyeongju-kim', gotaso: 'gyeongju-kim', pumsuk: 'gyeongju-kim', jukji: 'gyeongju-kim',
 	// the Kim of Gaya, Suro's line: Muryuk, his son Seohyeon, and Seohyeon's children Yushin and Munhee
 	suro: 'gaya-kim', heo: 'gaya-kim', muryuk: 'gaya-kim', seohyeon: 'gaya-kim', yushin: 'gaya-kim', munhee: 'gaya-kim',
-	mishil: 'mishil', bidam: 'mishil',
+	mishil: 'mishil', bidam: 'mishil', 'bidam-hwarang': 'mishil',
+	// the hwarang years of the same men, in the hwarang's own row
+	'yushin-hwarang': 'gaya-kim', 'chunchu-hwarang': 'gyeongju-kim',
 	hyukgose: 'park', alyoung: 'park', momal: 'park',
 	talhae: 'seok',
 	kingmu: 'buyeo', euija: 'buyeo', gunchogo: 'buyeo',
 	yeongnyu: 'go', bojang: 'go', gwanggeto: 'go',
-	gesomun: 'yeon', namseng: 'yeon',
+	gesomun: 'yeon', namseng: 'yeon', soryu: 'yeon',
 	geumwa: 'geumwa', daeso: 'geumwa', galsa: 'geumwa',
 	taizong: 'li', 'taizong-mian': 'li', gaozong: 'li', 'wu-zetian': 'li',
 	saimei: 'yamato', tenji: 'yamato', kotoku: 'yamato',
@@ -4769,13 +5000,15 @@ const ATTIRE: HallSpec = {
 		faith: { en: 'Monks & Shamans', ko: '승려와 무당', sign: { en: 'Faith', ko: '승려·무당' } },
 		court: { en: 'Court & Rank', ko: '관인과 귀족', sign: { en: 'Court', ko: '조정' } },
 		women: { en: 'Women’s Dress', ko: '여인의 옷', sign: { en: 'Women', ko: '여인' } },
-		daily: { en: 'Daily Dress & Youth', ko: '평민과 화랑', sign: { en: 'Daily', ko: '평민·화랑' } },
+		hwarang: { en: 'Hwarang', ko: '화랑', sign: { en: 'Hwarang', ko: '화랑' } },
+		daily: { en: 'Daily Dress', ko: '평민', sign: { en: 'Daily', ko: '평민' } },
 		armour: { en: 'Armour', ko: '갑옷', sign: { en: 'Armour', ko: '갑옷' } },
 		envoys: { en: 'Envoys', ko: '사신', sign: { en: 'Envoys', ko: '사신' } }
 	},
 	families: FAMILIES,
 	nationRows: [
 		{ nations: ['silla'], categories: ['royal', 'court', 'women'], en: 'Silla', ko: '신라' },
+		{ nations: ['silla'], categories: ['hwarang'], en: 'Hwarang', ko: '화랑' },
 		{ nations: ['silla'], categories: ['daily', 'armour', 'faith', 'envoys'], en: 'Silla', ko: '신라' },
 		{ nations: ['baekje'], en: 'Baekje', ko: '백제' },
 		{ nations: ['goguryeo'], en: 'Goguryeo', ko: '고구려' },
@@ -4797,10 +5030,11 @@ const ATTIRE: HallSpec = {
 		{ en: 'The Living', ko: '이승', unique: true, categories: ['spirits'] },
 		{ en: 'Heaven', ko: '하늘', unique: true, categories: ['gods'] },
 		{ en: 'Faith · Envoys', ko: '승려·사신', unique: true, categories: ['faith', 'envoys'] },
-		{ en: 'Court · Youth', ko: '조정·화랑', unique: true, categories: ['court', 'women', 'daily'] },
+		{ en: 'Hwarang', ko: '화랑', unique: true, categories: ['hwarang'] },
+		{ en: 'Court · Daily', ko: '조정·평민', unique: true, categories: ['court', 'women', 'daily'] },
 		{ en: 'Armour', ko: '갑옷', unique: true, categories: ['armour'] },
 		{ en: 'Types · Court', ko: '유형·조정', unique: false, categories: ['royal', 'court', 'women'] },
-		{ en: 'Types · Daily', ko: '유형·평민', unique: false, categories: ['daily', 'armour'] },
+		{ en: 'Types · Daily', ko: '유형·평민', unique: false, categories: ['hwarang', 'daily', 'armour'] },
 		{ en: 'Types · Envoys', ko: '유형·사신', unique: false, categories: ['envoys', 'faith'] }
 	],
 	genderRows: [
@@ -4812,7 +5046,7 @@ const ATTIRE: HallSpec = {
 		{ en: 'Men · Myth', ko: '남·이승·저승', gender: 'm', categories: ['spirits', 'underworld'] },
 		{ en: 'Men · Faith', ko: '남·승려·사신', gender: 'm', categories: ['faith', 'envoys'] },
 		{ en: 'Men · Court', ko: '남·조정', gender: 'm', categories: ['court', 'women'] },
-		{ en: 'Men · Daily', ko: '남·평민', gender: 'm', categories: ['daily'] },
+		{ en: 'Men · Hwarang', ko: '남·화랑', gender: 'm', categories: ['hwarang', 'daily'] },
 		{ en: 'Men · Armour', ko: '남·갑옷', gender: 'm', categories: ['armour'] }
 	],
 	wears: { site: 'crowns', find: (id) => relic(id) },
@@ -4877,3 +5111,6 @@ export function castIds(): string[] {
 export function buildAttire(opts: BuildOptions): SiteBuild {
 	return buildHall(ATTIRE, opts);
 }
+
+/** The hall's pieces by name, for the stage's search: no model is made. */
+export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));

@@ -20,14 +20,22 @@
 		site,
 		year,
 		ko = false,
+		groups,
+		growable = true,
 		onpick
 	}: {
 		site: StageSiteId;
 		/** The year the map shows (the stage's, or the last real one under a myth realm). */
 		year: number;
 		ko?: boolean;
+		/** Only these groups, on the map and in the list (the stage's Places shelf leaves the halls out). */
+		groups?: StageSite['group'][];
+		/** The map may open large over the page. Off inside a floating panel, whose glass would hold the large map inside it. */
+		growable?: boolean;
 		onpick: (s: StageSite) => void;
 	} = $props();
+
+	const shows = (s: StageSite) => !groups || groups.includes(s.group);
 
 	const MODE_KEY = 'stage-atlas-mode';
 	type Mode = 'map' | 'list';
@@ -47,7 +55,8 @@
 		localStorage.setItem(MODE_KEY, next);
 	}
 
-	const groups = SITE_GROUPS.map((g) => ({ ...g, sites: STAGE_SITES.filter((s) => s.ready && s.group === g.id) })).filter((g) => g.sites.length);
+	const listed = $derived(SITE_GROUPS.map((g) => ({ ...g, sites: STAGE_SITES.filter((s) => s.ready && s.group === g.id && shows(s)) })).filter((g) => g.sites.length));
+	const anchors = $derived(STAGE_ANCHORS.filter((a) => shows(a.site)));
 
 	const ORDER: CosmosScope[] = ['samhan', 'sphere', 'world', 'cosmos'];
 	const FRAME_OF = { sheet: 'samhan', sky: 'samhan', abroad: 'sphere', myth: 'cosmos' } as const;
@@ -88,7 +97,7 @@
 		kinds: ['city', 'harbor'],
 		scope,
 		layout,
-		select: { anchors: STAGE_ANCHORS, active: site, onselect: pick },
+		select: { anchors, active: site, onselect: pick },
 		onscope: (s: CosmosScope) => (scope = s)
 	});
 </script>
@@ -101,7 +110,7 @@
 
 {#snippet siteList()}
 	<nav class="picks" aria-label={ko ? '무대' : 'Sites'}>
-		{#each groups as g (g.id)}
+		{#each listed as g (g.id)}
 			<h3 class="group">{ko ? g.ko : g.en}</h3>
 			{#each g.sites as s (s.id)}
 				{@const flag = siteFlag(s, s.id === site ? year : undefined)}
@@ -154,7 +163,7 @@
 					{/each}
 				</div>
 				<span class="year">{formatYear(year, ko)}</span>
-				<button
+				{#if growable}<button
 					type="button"
 					class="grow"
 					aria-label={expanded ? (ko ? '작게' : 'Dock the map') : ko ? '크게 보기' : 'Open the map large'}
@@ -162,7 +171,7 @@
 					onclick={() => (expanded = !expanded)}
 				>
 					<span class="material-symbols-outlined" aria-hidden="true">{expanded ? 'close_fullscreen' : 'open_in_full'}</span>
-				</button>
+				</button>{/if}
 			{/if}
 		</header>
 

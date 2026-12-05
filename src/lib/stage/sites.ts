@@ -42,8 +42,8 @@ export type StageSite = {
 	ko: string;
 	/** Whose banner flies over it in the site's year: a KINGDOMS key, or a realm. */
 	flag: SiteFlagId;
-	/** Sidebar group. */
-	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'cast';
+	/** Sidebar group: grounds by where they stand, or a hall of exhibits, or one figure's studio. */
+	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'halls' | 'cast';
 	/** A studio for one figure: no townsfolk, boats or lamps to switch, and its own light. */
 	studio?: boolean;
 	/** A myth place with no hour: the time-of-day slider is off and the scene keeps the realm's own light. */
@@ -113,8 +113,18 @@ export const SITE_GROUPS: { id: StageSite['group']; en: string; ko: string }[] =
 	{ id: 'kingdoms', en: 'Kingdoms', ko: '나라' },
 	{ id: 'abroad', en: 'Abroad', ko: '바다 건너' },
 	{ id: 'realms', en: 'Realms', ko: '신화' },
+	{ id: 'halls', en: 'Halls', ko: '전시관' },
 	{ id: 'cast', en: 'Characters', ko: '인물' }
 ];
+
+/** The stage's two shelves: grounds you can stand on, and halls of things to look at. */
+export const SITE_SHELVES: { id: 'places' | 'halls'; en: string; ko: string; icon: string; groups: StageSite['group'][] }[] = [
+	{ id: 'places', en: 'Places', ko: '장소', icon: 'castle', groups: ['kingdoms', 'goguryeo', 'abroad', 'realms'] },
+	{ id: 'halls', en: 'Halls', ko: '전시관', icon: 'museum', groups: ['halls', 'cast'] }
+];
+
+/** The shelf a site sits on. */
+export const shelfOf = (s: StageSite) => (SITE_SHELVES.find((x) => x.groups.includes(s.group)) ?? SITE_SHELVES[0]).id;
 
 export const BASIS_LABEL: Record<StageSite['basis']['kind'], { en: string; ko: string }> = {
 	historical: { en: 'Historical', ko: '사실' },
@@ -502,7 +512,7 @@ export const STAGE_SITES: StageSite[] = [
 		id: 'flowers',
 		ready: true,
 		flag: 'gallery',
-		group: 'realms',
+		group: 'halls',
 		timeless: true,
 		basis: {
 			kind: 'fictional',
@@ -622,7 +632,7 @@ export const STAGE_SITES: StageSite[] = [
 		id: 'crowns',
 		ready: true,
 		flag: 'gallery',
-		group: 'kingdoms',
+		group: 'halls',
 		timeless: true,
 		basis: {
 			kind: 'historical',
@@ -664,7 +674,7 @@ export const STAGE_SITES: StageSite[] = [
 		id: 'attire',
 		ready: true,
 		flag: 'gallery',
-		group: 'kingdoms',
+		group: 'halls',
 		timeless: true,
 		basis: {
 			kind: 'mixed',

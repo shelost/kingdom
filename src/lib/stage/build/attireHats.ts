@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { cached, cloth, dotted } from './attireCloth';
 import { loft, lump, type Sec } from './attireShape';
+import { hwarangJougwanParts } from './relicModelsExtra';
 
 /**
  * Soft headwear for the hall of dress: caps of black silk, a felt hat, a hood, a kerchief, cloth wound
@@ -331,5 +332,19 @@ export const foldedCap =
 			g.add(lump(silk, r * 1.02, r, r * 0.96, p.x, p.y, p.z));
 		}
 		if (button) g.add(lump(cloth(m, button, { rough: 0.35 }), 0.011, 0.011, 0.005, 0, 0.022, (HEAD_RZ + 0.008) * 0.98 + HEAD_CZ));
+		return g;
+	};
+
+/**
+ * A hwarang's jougwan in his own colour: the small silk cap over the topknot with two slim feathers,
+ * barred pheasant or, for a few, crimson. The relic hall shows the same cap in crimson
+ * (`hwarang-jougwan`).
+ */
+export const hwarangCap =
+	(color: string, plume: 'pheasant' | 'crimson' | 'crow' = 'pheasant'): HatMaker =>
+	(m) => {
+		const g = new THREE.Group();
+		g.name = 'hat-hwarang-jougwan';
+		hwarangJougwanParts(g, m, cloth(m, color), plume === 'crimson' ? m.featherCrimson : plume === 'crow' ? m.featherCrow : m.pheasantMat);
 		return g;
 	};
