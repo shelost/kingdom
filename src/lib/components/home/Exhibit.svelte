@@ -21,6 +21,7 @@
 		order = 0,
 		still = false,
 		hit = true,
+		focused = false,
 		children
 	}: {
 		id: string;
@@ -38,6 +39,8 @@
 		still?: boolean;
 		/** Whether the piece catches the pointer as one box. Off when its parts take the pointer themselves. */
 		hit?: boolean;
+		/** Picked: it floats up and out toward the camera while the page tells its story. */
+		focused?: boolean;
 		children: Snippet;
 	} = $props();
 
@@ -63,9 +66,12 @@
 			const entering = still ? 1 : Math.min(1, Math.max(0, (age - 0.15 - order * 0.07) / 0.9));
 			/* Ease out of the floor, then settle on a spring while hovered. */
 			const up = 1 - Math.pow(1 - entering, 3);
-			const goal = (hovered === id ? lift : 0) - (1 - up) * rise;
+			const goal = (focused ? Math.max(lift * 2.4, 0.04) : hovered === id ? lift : 0) - (1 - up) * rise;
 			const gap = goal - raised.position.y;
-			if (Math.abs(gap) < 1e-5 && Math.abs(speed) < 1e-5 && entering >= 1) return;
+			const out = focused ? 0.06 : 0;
+			const drift = out - raised.position.z;
+			if (Math.abs(gap) < 1e-5 && Math.abs(speed) < 1e-5 && Math.abs(drift) < 1e-5 && entering >= 1) return;
+			raised.position.z += still ? drift : drift * Math.min(1, delta * 7);
 			if (still) {
 				raised.position.y = goal;
 			} else {

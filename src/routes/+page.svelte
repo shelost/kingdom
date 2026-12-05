@@ -78,28 +78,29 @@
 
 	let mounted = $state(false);
 	let hovered = $state<string | null>(null);
+	/** The piece in focus: the room brings it forward and the left column tells its story. */
+	let focus = $state<string | null>(null);
+	/** Which picture the sliding frame is showing. */
+	let slide = $state(0);
 	let doors = $state<HTMLDialogElement>();
 	const HomeCanvas = $derived(mounted ? import('$lib/components/home/HomeCanvas.svelte') : null);
 
-	type Exhibit = { title: string; lede: string; href: string };
+	type Card = {
+		/** What kind of thing it is, over the title. */
+		kicker: string;
+		title: string;
+		/** A second name (the Korean, a reign) under the title. */
+		sub?: string;
+		about: string;
+		href: string;
+		cta: string;
+		avatar?: string | null;
+	};
 
-	/** The episode being read, else the first. */
-	const readingEp = $derived(resume?.ep ?? data.first?.ep ?? null);
-
-	/** The calendar: turned to the part being read, the year of its episode ringed. */
-	const calendar = $derived.by(() => {
-		const pages = data.calendar.map((c) => {
-			const counts = new Map<number, number>();
-			for (const [, y] of c.eps) if (y != null && y >= c.from && y <= c.to) counts.set(y, (counts.get(y) ?? 0) + 1);
-			return { label: c.label, title: ko ? c.title.ko : c.title.en, hanja: c.hanja, from: c.from, to: c.to, counts };
-		});
-		let at = data.calendar.findIndex((c) => c.eps.some(([q]) => q === readingEp));
-		if (at < 0) at = 0;
-		const page = pages[at];
-		if (!page) return null;
-		const own = data.calendar[at].eps.find(([q]) => q === readingEp)?.[1];
-		const year = own != null && own >= page.from && own <= page.to ? own : page.from;
-		return { page, prev: pages[at - 1] ?? null, next: pages[at + 1] ?? null, year, index: at };
+	/** The love story's poster first, then the stills: the pictures the frame slides through. */
+	const slides = $derived.by(() => {
+		const seen = new Set<string>();
+		return [data.poster, ...data.romance].filter((s): s is NonNullable<typeof s> => !!s && !seen.has(s.src) && !!seen.add(s.src));
 	});
 
 	/** The volume holding the episode being read, else the first. */
@@ -108,94 +109,192 @@
 		return (ep && data.volumes.find((v) => v.eps.includes(ep))?.id) || (data.volumes[0]?.id ?? null);
 	});
 
-	/** The hall-of-dress figures on the desk, and the relic hall's pieces on the wall. */
-	const FIGURE_NAMES: Record<string, { en: string; ko: string }> = {
-		yushin: { en: 'Kim Yushin', ko: '김유신' },
-		chunchu: { en: 'Kim Chunchu', ko: '김춘추' },
-		sunduk: { en: 'Queen Sunduk', ko: '선덕여왕' },
-		gesomun: { en: 'Yeon Gesomun', ko: '연개소문' },
-		gyebek: { en: 'General Gyebek', ko: '계백' }
+	/**
+	 * The relic hall's pieces on the wall. `about` keeps apart what is real (excavated, recorded)
+	 * from what the chronicle made, since readers will learn from it.
+	 */
+	const RELICS: Record<string, { en: string; ko: string; about: { en: string; ko: string } }> = {
+		silla: {
+			en: 'Gold crown of Cheonmachong',
+			ko: '천마총 금관',
+			about: {
+				en: 'Real, excavated in 1973 from a Silla royal tomb in Gyeongju, about the 5th–6th century. Uprights shaped like trees and antlers, hung with jade comma-beads and gold spangles that shook as the wearer moved.',
+				ko: '1973년 경주의 신라 왕릉에서 출토된 실물, 5–6세기경. 나무와 사슴뿔 모양의 세움장식에 곱은옥과 달개가 달려, 쓴 이가 움직이면 흔들렸다.'
+			}
+		},
+		'incense-burner': {
+			en: 'Gilt-bronze incense burner of Baekje',
+			ko: '백제 금동대향로',
+			about: {
+				en: 'Real, found in 1993 at a temple site in Buyeo. A dragon holds up a lotus; on the lid rises a mountain world of hermits, beasts and five musicians, with a phoenix on the top.',
+				ko: '1993년 부여의 절터에서 나온 실물. 용이 연꽃을 받쳐 들고, 뚜껑에는 신선과 짐승과 다섯 악사가 사는 산이 솟았으며, 꼭대기에 봉황이 섰다.'
+			}
+		},
+		mirror: {
+			en: 'Fine-lined bronze mirror',
+			ko: '다뉴세문경 (잔무늬 거울)',
+			about: {
+				en: 'Real, from the Bronze Age, about the 4th century BC. More than thirteen thousand lines are cast into a disc a hand wide; how it was made is still argued over.',
+				ko: '청동기 시대, 기원전 4세기경의 실물. 손바닥만 한 원판에 일만 삼천 줄이 넘는 선을 부어 새겼다. 어떻게 만들었는지 아직도 논쟁거리다.'
+			}
+		},
+		'sun-crow': {
+			en: 'Sun-crow openwork of Goguryeo',
+			ko: '진파리 해뚫음무늬 금동장식',
+			about: {
+				en: 'Real, from a Goguryeo tomb at Jinpa-ri near Pyongyang. The three-legged crow stands in the sun’s disc, ringed with flame: the sun-bird Goguryeo painted on its tombs.',
+				ko: '평양 근처 진파리 고구려 무덤에서 나온 실물. 불꽃에 둘러싸인 해 속에 세발까마귀가 섰다. 고구려가 무덤에 그린 해의 새다.'
+			}
+		},
+		chiljido: {
+			en: 'Seven-Branched Sword',
+			ko: '백제 칠지도',
+			about: {
+				en: 'Real, kept at Isonokami Shrine in Japan. An iron blade with six branches, inlaid in gold with a text saying it was made in Baekje for the king of Wa. What the text means is still disputed.',
+				ko: '일본 이소노카미 신궁에 전하는 실물. 가지가 여섯 달린 쇠칼에 금으로 글을 새겨, 백제에서 왜왕을 위해 만들었다고 적었다. 그 뜻은 지금도 논쟁 중이다.'
+			}
+		},
+		saingeom: {
+			en: 'Tiger Sword of Yushin',
+			ko: '김유신의 사인검',
+			about: {
+				en: 'The chronicle’s invention. Real saingeom were Joseon swords, forged in the hour, day, month and year of the tiger to cut down evil; giving one to Yushin, eight centuries early, is this story’s choice.',
+				ko: '연대기의 창작. 실제 사인검은 범의 해·달·날·시에 벼려 사악함을 벤다는 조선의 칼이다. 여덟 세기 앞서 유신의 손에 쥐여 준 것은 이 이야기의 선택이다.'
+			}
+		},
+		'gesomun-swords': {
+			en: 'Crow Blade of Yeon Gesomun',
+			ko: '연개소문의 까마귀 환도',
+			about: {
+				en: 'Half record. The Tang histories say Gesomun wore five blades on his body and none dared look up at him. This ring-pommel sword, with the three-legged crow in its ring, is the chronicle’s.',
+				ko: '반은 기록. 당서는 연개소문이 몸에 칼 다섯 자루를 차서 아무도 감히 올려다보지 못했다고 적었다. 고리 안에 세발까마귀를 품은 이 환두대도는 연대기의 것이다.'
+			}
+		}
 	};
-	const RELIC_NAMES: Record<string, { en: string; ko: string; note: { en: string; ko: string } }> = {
-		silla: { en: 'Silla gold crown', ko: '신라 천마총 금관', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
-		'incense-burner': { en: 'Baekje gilt-bronze incense burner', ko: '백제 금동대향로', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
-		mirror: { en: 'Fine-lined bronze mirror', ko: '정문경 (잔무늬 거울)', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
-		'sun-crow': { en: 'Goguryeo sun-crow openwork plaque', ko: '진파리 해뚫음무늬 금동장식', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
-		chiljido: { en: 'Seven-Branched Sword', ko: '백제 칠지도', note: { en: 'Survives in Japan · the relic hall', ko: '일본에 전함 · 유물관' } },
-		saingeom: { en: 'Tiger Sword of Yushin', ko: '김유신의 사인검', note: { en: 'The chronicle’s own, not a find · the relic hall', ko: '연대기가 지은 칼, 출토품 아님 · 유물관' } },
-		'gesomun-swords': { en: 'Crow Blade of Yeon Gesomun', ko: '연개소문의 까마귀 환도', note: { en: 'Five blades are in the Tang histories; the crow is the chronicle’s · the relic hall', ko: '다섯 칼은 당서의 기록, 까마귀는 연대기의 것 · 유물관' } }
-	};
-	const SWORDS = new Set(['chiljido', 'saingeom', 'gesomun-swords']);
+	const SWORD_IDS = new Set(['chiljido', 'saingeom', 'gesomun-swords']);
 
-	/** What each piece in the room is, and where it leads. */
-	const exhibits = $derived.by(() => {
-		const m = new Map<string, Exhibit>();
+	/** Where each group of the room leads: the shelves, the relics, the figures, and the glass labels. */
+	const SECTIONS = $derived<Record<string, { title: string; lede: string; href: string }>>({
+		'section:books': { title: ko ? '서가' : 'The library', lede: t(LEDES['/books']), href: href('/books') },
+		'section:map': { title: ko ? '지도' : 'The atlas', lede: t(LEDES['/map']), href: href('/map') },
+		'section:wiki': { title: ko ? '삼한 백과' : 'The wiki', lede: t(LEDES['/wiki']), href: href('/wiki') },
+		'section:gallery': { title: ko ? '장면' : 'Scenes', lede: t(LEDES['/images']), href: href('/images') },
+		'section:relics': { title: ko ? '유물관' : 'The relic hall', lede: ko ? '3D로 보는 왕관, 칼, 향로.' : 'Crowns, swords and censers in 3D.', href: href('/stage?site=crowns') },
+		'section:figures': { title: ko ? '복식관' : 'The hall of dress', lede: ko ? '인물마다의 옷과 관.' : 'Every figure in their own dress.', href: href('/stage?site=attire') },
+		'section:read': { title: read?.label ?? (ko ? '읽기' : 'Read'), lede: read?.ep ?? '', href: read?.href ?? href('/read') }
+	});
+
+	/** What each piece in the room is, and where its page is. */
+	const cards = $derived.by(() => {
+		const m = new Map<string, Card>();
 		const reading = data.volumes.find((v) => v.id === active);
 		if (read)
 			m.set('book', {
-				title: reading ? `${read.label} · ${t(reading.title)}` : read.label,
-				lede: read.ep ?? '',
-				href: read.href
+				kicker: ko ? '읽는 중' : 'On the reading stand',
+				title: reading ? t(reading.title) : read.label,
+				sub: read.ep ?? undefined,
+				about: ko
+					? '지금 읽고 있는 권이 독서대에 펼쳐져 있다. 멈춘 데서 바로 이어진다.'
+					: 'The volume you are reading, open on its stand. The button picks up where you stopped.',
+				href: read.href,
+				cta: read.label
 			});
-		m.set('books', { title: ko ? '서가' : 'The library', lede: t(LEDES['/books']), href: href('/books') });
-		for (const v of data.volumes)
+		for (const v of data.volumes) {
+			const eps = ko ? `${n(v.eps.length)}화` : `${n(v.eps.length)} episodes`;
+			const part = data.shelves[v.row];
 			m.set(`vol:${v.id}`, {
-				title: `${n(v.number)} · ${t(v.title)}`,
-				lede: ko ? `${n(v.eps.length)}화` : `${n(v.eps.length)} episodes`,
-				href: href(`/books?v=${encodeURIComponent(v.id)}`)
+				kicker: part ? `${part.part} · ${t(part.title)}` : ko ? '서가' : 'The library',
+				title: t(v.title),
+				sub: ko ? `${n(v.number)}권 · ${eps}` : `Volume ${v.number} · ${eps}`,
+				about: ko ? '서가에서 이 권을 꺼내 차례를 펼친다.' : 'Take it down in the library and open its contents.',
+				href: href(`/books?v=${encodeURIComponent(v.id)}`),
+				cta: ko ? '이 권 펼치기' : 'Open this volume'
 			});
+		}
+		data.shelves.forEach((s, i) => {
+			const first = data.volumes.find((v) => v.row === i)?.eps[0];
+			m.set(`part:${i}`, {
+				kicker: ko ? '서가' : 'The library',
+				title: `${s.part} · ${t(s.title)}`,
+				about: ko ? `이 부의 ${n(data.volumes.filter((v) => v.row === i).length)}권이 이 칸에 꽂혀 있다.` : `This shelf holds the ${n(data.volumes.filter((v) => v.row === i).length)} volumes of this part.`,
+				href: first ? readHref(first) : href('/books'),
+				cta: ko ? '이 부의 첫 화부터' : 'Begin this part'
+			});
+		});
 		m.set('wiki', {
-			title: ko ? '삼한 백과' : 'The encyclopedia',
-			lede: t(LEDES['/wiki']),
-			href: href('/wiki')
+			kicker: ko ? '백과' : 'The wiki',
+			title: ko ? '삼한 백과' : 'Wiki of Samhan',
+			sub: ko ? `${n(data.stats.wiki)}개 항목` : `${n(data.stats.wiki)} entries`,
+			about: ko
+				? '이야기의 모든 이름, 땅, 칼, 인연. 사서(삼국사기, 삼국유사)의 기록과 전설, 연대기의 창작을 항목마다 갈라 적는다.'
+				: 'Every name, place, sword and bond in the story. Each entry keeps apart what the records say (Samguk Sagi, Samguk Yusa), what is legend, and what the chronicle made.',
+			href: href('/wiki'),
+			cta: ko ? '백과 펼치기' : 'Open the wiki'
 		});
 		m.set('map', {
-			title: ko ? '지도' : 'The atlas',
-			lede: ko ? `${n(data.stats.places)}곳의 땅, 해마다 바뀌는 국경.` : `${n(data.stats.places)} places, and borders that move with the years.`,
-			href: href('/map')
+			kicker: ko ? '지도' : 'The atlas',
+			title: ko ? '해마다 바뀌는 국경' : 'Borders through the years',
+			sub: ko ? `${n(data.stats.places)}곳` : `${n(data.stats.places)} places`,
+			about: ko
+				? '지도 페이지의 땅을 그대로 돋을새김한 족자. 황하 어귀에서 혼슈까지, 나라들의 국경이 해마다 움직인다.'
+				: 'The map page’s own ground, raised as a relief on a hanging scroll: from the Yellow River’s mouth to Honshu, with the kingdoms’ borders moving year by year.',
+			href: href('/map'),
+			cta: ko ? '지도 열기' : 'Open the map'
 		});
-		if (data.poster)
-			m.set('poster', { title: t(data.poster.title), lede: ko ? '사랑 이야기 · 이 화 읽기' : 'A love story · read the episode', href: readHref(data.poster.ep) });
-		if (calendar)
-			m.set('calendar', {
-				title: ko ? `${calendar.year}년 · ${calendar.page.title}` : `${calendar.year} · ${calendar.page.title}`,
-				lede: ko ? '지금 읽는 부의 달력 · 연표 보기' : 'The part you are reading · open the timeline',
-				href: href('/timeline')
+		const shown = slides[slide] ?? slides[0];
+		if (shown)
+			m.set('gallery', {
+				kicker: ko ? '장면' : 'A scene',
+				title: t(shown.title),
+				about: ko
+					? '연대기의 한 장면. 액자는 사랑 이야기들의 그림을 하나씩 넘긴다.'
+					: 'A still from the chronicle. The frame turns, one by one, through the love stories.',
+				href: readHref(shown.ep),
+				cta: ko ? '이 화 읽기' : 'Read the episode'
 			});
-		data.calendar.forEach((c, i) => {
-			const first = c.eps[0]?.[0];
-			if (first) m.set(`part:${i}`, { title: `${c.label} · ${t(c.title)}`, lede: ko ? '이 부의 첫 화부터' : 'Begin this part', href: readHref(first) });
-		});
-		data.romance.forEach((r, i) =>
-			m.set(`still:${i}`, { title: t(r.title), lede: ko ? '연대기의 한 장면' : 'A scene from the chronicle', href: readHref(r.ep) })
-		);
-		for (const [id, name] of Object.entries(FIGURE_NAMES))
-			m.set(`figure:${id}`, {
-				title: t(name),
-				lede: ko ? '복식관에서 보기' : 'See them in the hall of dress',
-				href: href(`/stage?site=attire&item=${id}`)
+		for (const f of data.figures)
+			m.set(`figure:${f.id}`, {
+				kicker: ko ? '복식관' : 'The hall of dress',
+				title: ko && f.korean ? f.korean : f.name,
+				sub: [ko ? f.name : f.korean, f.title].filter(Boolean).join(' · ') || undefined,
+				about: f.about,
+				href: href(`/stage?site=attire&item=${f.id}`),
+				cta: ko ? '복식관에서 보기' : 'See them in the hall of dress',
+				avatar: f.avatar
 			});
-		for (const [id, r] of Object.entries(RELIC_NAMES))
-			m.set(`${SWORDS.has(id) ? 'sword' : 'relic'}:${id}`, {
+		for (const [id, r] of Object.entries(RELICS))
+			m.set(`${SWORD_IDS.has(id) ? 'sword' : 'relic'}:${id}`, {
+				kicker: SWORD_IDS.has(id) ? (ko ? '세 자루의 칼' : 'The three swords') : ko ? '유물' : 'A relic',
 				title: ko ? r.ko : r.en,
-				lede: t(r.note),
-				href: href(`/stage?site=crowns&item=${id}`)
+				sub: ko ? r.en : r.ko,
+				about: t(r.about),
+				href: href(`/stage?site=crowns&item=${id}`),
+				cta: ko ? '유물관에서 보기' : 'See it in the relic hall'
 			});
 		return m;
 	});
-	const lit = $derived(hovered ? exhibits.get(hovered) : undefined);
+	const card = $derived(focus ? cards.get(focus) : undefined);
+	/** The caption over the room: the piece or group under the pointer. */
+	const lit = $derived.by(() => {
+		if (!hovered || hovered === focus) return undefined;
+		const s = SECTIONS[hovered];
+		if (s) return { title: s.title, lede: s.lede };
+		const c = cards.get(hovered);
+		return c ? { title: c.title, lede: c.kicker } : undefined;
+	});
 
-	/** On a touch screen the first tap names a piece and the second opens it; a mouse opens on the click. */
-	let armed: string | null = null;
+	/** A piece comes into focus; a group (or a glass label) goes to its page; the wall lets go. */
 	function pick(id: string) {
-		const e = exhibits.get(id);
-		if (!e) return;
-		if (matchMedia('(hover: none)').matches && armed !== id) {
-			armed = id;
-			hovered = id;
+		if (!id) {
+			focus = null;
 			return;
 		}
-		void goto(e.href);
+		const s = SECTIONS[id];
+		if (s) {
+			void goto(s.href);
+			return;
+		}
+		if (cards.has(id)) focus = focus === id ? null : id;
 	}
 
 	onMount(() => {
@@ -219,7 +318,33 @@
 	/>
 </svelte:head>
 
+<svelte:window onkeydown={(e) => e.key === 'Escape' && focus && (focus = null)} />
+
 <main class="home">
+	{#if card}
+		<section class="intro focus" aria-live="polite" aria-labelledby="focus-title">
+			<SiteNavSpace />
+			{#key focus}
+				<div class="card">
+					{#if card.avatar}<img class="avatar" src={card.avatar} alt="" width="72" height="72" />{/if}
+					<p class="kicker">{card.kicker}</p>
+					<h1 id="focus-title" class="f-title">{card.title}</h1>
+					{#if card.sub}<p class="f-sub">{card.sub}</p>{/if}
+					<p class="premise f-about">{card.about}</p>
+					<div class="actions">
+						<a class="primary" href={card.href}>
+							<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+							<span><span class="a-label">{card.cta}</span></span>
+						</a>
+						<button type="button" class="ghost" onclick={() => (focus = null)}>
+							<span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+							{ko ? '돌아가기' : 'Back'}
+						</button>
+					</div>
+				</div>
+			{/key}
+		</section>
+	{:else}
 	<section class="intro" aria-labelledby="home-title">
 		<SiteNavSpace />
 		<img class="seal" src="/samhan_logo.png" alt="" width="160" height="160" />
@@ -261,6 +386,7 @@
 			<div><dt>{ko ? '장면' : 'Stills'}</dt><dd>{n(data.stats.stills)}</dd></div>
 		</dl>
 	</section>
+	{/if}
 
 	<section class="room" aria-label={ko ? '전시실' : 'The gallery'}>
 		{#if HomeCanvas}
@@ -268,15 +394,15 @@
 				<Canvas3D
 					volumes={data.volumes}
 					shelves={data.shelves}
-					romance={data.romance}
-					poster={data.poster}
-					{calendar}
+					{slides}
 					{active}
 					{hovered}
+					{focus}
 					{ko}
 					still={prefersReducedMotion.current}
 					onhover={(id) => (hovered = id)}
 					onpick={pick}
+					onslide={(i) => (slide = i)}
 				/>
 			{/await}
 		{/if}
@@ -284,15 +410,18 @@
 			{#if lit}
 				<span class="c-title">{lit.title}</span>
 				{#if lit.lede}<span class="c-lede">{lit.lede}</span>{/if}
-			{:else}
-				<span class="c-hint c-wide">{ko ? '전시물을 눌러 들어가세요' : 'Touch anything in the room to go in'}</span>
-				<span class="c-hint c-narrow">{ko ? '밀어서 둘러보기 · 두 번 눌러 들어가기' : 'Swipe to look · tap twice to go in'}</span>
+			{:else if !focus}
+				<span class="c-hint c-wide">{ko ? '전시물을 눌러 가까이 보기' : 'Click anything to look closer'}</span>
+				<span class="c-hint c-narrow">{ko ? '밀어서 둘러보기 · 눌러서 가까이' : 'Swipe to look · tap to look closer'}</span>
 			{/if}
 		</p>
 		<!-- The room's doors, for keyboards and screen readers. -->
 		<ul class="sr-only">
-			{#each [...exhibits] as [id, e] (id)}
-				<li><a href={e.href}>{e.title}</a></li>
+			{#each Object.entries(SECTIONS) as [id, s] (id)}
+				<li><a href={s.href}>{s.title}</a></li>
+			{/each}
+			{#each [...cards] as [id, c] (id)}
+				<li><a href={c.href}>{c.title}</a></li>
 			{/each}
 		</ul>
 	</section>
@@ -411,6 +540,79 @@
 		font-size: clamp(1rem, 1.6vw, 1.3rem);
 		letter-spacing: 0.4em;
 		color: var(--fg-faint);
+	}
+
+	/* A piece in focus: its story takes the title's place. */
+	.intro.focus {
+		padding-right: 1.5rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		animation: card-in 0.45s var(--ease-out, ease) both;
+
+		@media (max-width: 860px) {
+			align-items: center;
+			gap: 0.35rem;
+		}
+	}
+
+	@keyframes card-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+
+	.avatar {
+		width: 4rem;
+		height: 4rem;
+		border-radius: 999px;
+		object-fit: cover;
+		box-shadow: 0 0 0 1px var(--hairline);
+
+		@media (max-width: 860px) {
+			width: 2.6rem;
+			height: 2.6rem;
+		}
+	}
+
+	.focus .kicker {
+		display: block;
+	}
+
+	.f-title {
+		font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		color: var(--fg-strong);
+
+		@media (max-width: 860px) {
+			font-size: 1.4rem;
+		}
+	}
+
+	.f-sub {
+		margin: 0;
+		font-size: 0.86rem;
+		color: var(--fg-faint);
+	}
+
+	.focus .f-about {
+		display: block;
+		max-width: 27rem;
+
+		@media (max-width: 860px) {
+			font-size: 0.84rem;
+			line-height: 1.45;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
 	}
 
 	.premise {

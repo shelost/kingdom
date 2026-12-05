@@ -5,33 +5,32 @@
 	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
 	import GlGate from '$lib/three/GlGate.svelte';
 	import type { HomeRomance, HomeShelf, HomeVolume } from '$lib/server/home';
-	import type { CalendarPage } from './homeMaterials';
 	import HomeScene from './HomeScene.svelte';
 
 	let {
 		volumes,
 		shelves,
-		romance,
-		poster,
-		calendar,
+		slides,
 		active,
 		hovered,
+		focus,
 		still,
 		ko,
 		onhover,
-		onpick
+		onpick,
+		onslide
 	}: {
 		volumes: HomeVolume[];
 		shelves: HomeShelf[];
-		romance: HomeRomance[];
-		poster: HomeRomance | null;
-		calendar: { page: CalendarPage; prev: CalendarPage | null; next: CalendarPage | null; year: number } | null;
+		slides: HomeRomance[];
 		active: string | null;
 		hovered: string | null;
+		focus: string | null;
 		still: boolean;
 		ko: boolean;
 		onhover: (id: string | null) => void;
 		onpick: (id: string) => void;
+		onslide?: (index: number) => void;
 	} = $props();
 
 	let renderer: WebGLRenderer | undefined;
@@ -67,7 +66,7 @@
 <div class="home-gl" class:pointing={hovered} bind:this={host} role="presentation" onpointerleave={() => onhover(null)}>
 <GlGate>
 		<Canvas {createRenderer} renderMode="on-demand" dpr={narrow ? [1, 1.5] : [1, 2]} shadows={SCENE_SHADOWS} toneMapping={ACESFilmicToneMapping}>
-			<HomeScene {volumes} {shelves} {romance} {poster} {calendar} {active} {hovered} {light} {still} {ko} {onhover} {onpick} />
+			<HomeScene {volumes} {shelves} {slides} {active} {hovered} {focus} {light} {still} {ko} {onhover} {onpick} {onslide} />
 		</Canvas>
 </GlGate>
 </div>

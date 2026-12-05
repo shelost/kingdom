@@ -9,7 +9,7 @@ import * as THREE from 'three';
 /** A built piece, scaled so its tallest (or longest) side is `size`, standing on y = 0, centred in x and z. */
 export type Piece = { id: string; group: THREE.Group };
 
-function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', lay = false, face = false): THREE.Group {
+function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', lay = false, face = false, receive = true): THREE.Group {
 	if (lay) {
 		/* Turn the piece so its longest side runs along x, as a sword lies on a rack. */
 		const d = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3());
@@ -47,7 +47,8 @@ function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', 
 	holder.traverse((o) => {
 		if ((o as THREE.Mesh).isMesh) {
 			o.castShadow = true;
-			o.receiveShadow = true;
+			/* Gold sheet a fraction of a millimetre thick shades itself black: small pieces only cast. */
+			o.receiveShadow = receive;
 		}
 	});
 	return holder;
@@ -82,7 +83,7 @@ export async function loadRelics(want: { id: string; size: number; by: 'height' 
 			const spec = relic(w.id);
 			const g = spec.make(mats);
 			if (spec.scale) g.scale.multiplyScalar(spec.scale);
-			out.push({ id: w.id, group: fit(g, w.size, w.by, w.lay, w.face) });
+			out.push({ id: w.id, group: fit(g, w.size, w.by, w.lay, w.face, false) });
 		} catch (err) {
 			console.warn(`home: no relic ${w.id}`, err);
 		}
@@ -91,38 +92,60 @@ export async function loadRelics(want: { id: string; size: number; by: 'height' 
 }
 
 /**
- * The Seven-Branched Sword is cast satin-bright for the hall's dark cloth; against a paper wall its
- * branches wash out, so the desk's copy is dulled toward old iron. Its materials are its own.
+ * The Seven-Branched Sword's own iron, as it is: dark and dull, so the gold of its inscription
+ * shows. The hall lights it bright to read the plate; on a wall it would read as white.
  */
-function darken(g: THREE.Group, k: number): THREE.Group {
+function rust(g: THREE.Group): THREE.Group {
 	g.traverse((o) => {
 		const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
-		if ((o as THREE.Mesh).isMesh && m?.userData?.owned && m.color) m.color.multiplyScalar(k);
+		if (!(o as THREE.Mesh).isMesh || !m?.userData?.owned || !m.color) return;
+		m.color.set('#4a423b');
+		m.metalness = 0.4;
+		m.roughness = 0.62;
 	});
 	return g;
 }
 
+/** Centre an upright sword on its blade, not on the ribbons that stream to one side of the hilt. */
+function onBlade(holder: THREE.Group): THREE.Group {
+	holder.updateMatrixWorld(true);
+	const top = new THREE.Box3().setFromObject(holder).max.y;
+	const blade = new THREE.Box3();
+	holder.traverse((o) => {
+		if (!(o as THREE.Mesh).isMesh) return;
+		/* The blade is what reaches the point. */
+		const b = new THREE.Box3().setFromObject(o);
+		if (b.max.y > top * 0.92) blade.union(b);
+	});
+	if (blade.isEmpty()) return holder;
+	const c = blade.getCenter(new THREE.Vector3());
+	const inner = holder.children[0];
+	inner.position.x -= c.x;
+	inner.position.z -= c.z;
+	return holder;
+}
+
 /**
- * The three swords on their stands, laid along x and `length` long: Yeon Gesomun's own Crow Blade
- * (the East blade of his five, the one he was born to), Yushin's Tiger Sword, and the Seven-Branched
- * Sword. Ids are the relic hall's, so each opens its own case there.
+ * The three swords for the wall rack, standing point up at their true lengths (the desk is built
+ * life size): Yeon Gesomun's own Crow Blade (the East blade of his five, the one he was born to),
+ * Yushin's Tiger Sword, and the Seven-Branched Sword (74.9 cm). Ids are the relic hall's.
  */
-export async function loadSwords(length: number): Promise<Piece[]> {
+export async function loadSwords(): Promise<Piece[]> {
 	const [{ relic }, { crowBlade }, { castMats }] = await Promise.all([
 		import('$lib/stage/build/crownHall'),
 		import('$lib/stage/build/relicSwords'),
 		import('$lib/games/cast/kits')
 	]);
 	const mats = castMats();
-	const makers: [string, () => THREE.Group][] = [
-		['gesomun-swords', () => crowBlade(mats, 'east')],
-		['saingeom', () => relic('saingeom').make(mats)],
-		['chiljido', () => darken(relic('chiljido').make(mats), 0.42)]
+	const makers: [string, number, () => THREE.Group][] = [
+		['gesomun-swords', 0.86, () => crowBlade(mats, 'east')],
+		['saingeom', 0.86, () => relic('saingeom').make(mats)],
+		['chiljido', 0.75, () => rust(relic('chiljido').make(mats))]
 	];
 	const out: Piece[] = [];
-	for (const [id, make] of makers) {
+	for (const [id, length, make] of makers) {
 		try {
-			out.push({ id, group: fit(make(), length, 'max', true) });
+			out.push({ id, group: onBlade(fit(make(), length, 'height', false, false, false)) });
 		} catch (err) {
 			console.warn(`home: no sword ${id}`, err);
 		}

@@ -107,52 +107,28 @@ export function hanji(): CanvasTexture {
 	});
 }
 
-/**
- * The encyclopedia's front board: deep indigo leather, a gilt rule round the edge, and its name,
- * Wiki, large in gold, with 百科 over it and the Samhan line under.
- */
+/** The encyclopedia's front board: plain indigo leather, one gilt rule, and its name, small. */
 export function encyclopediaCover(ko: boolean): CanvasTexture {
 	return painted(`encyclopedia:${ko ? 'ko' : 'en'}`, 768, 1024, (ctx, w, h) => {
 		const next = seeded(5);
-		ctx.fillStyle = '#1d2a44';
+		ctx.fillStyle = '#1f2c47';
 		ctx.fillRect(0, 0, w, h);
 		for (let i = 0; i < 5000; i++) {
-			ctx.fillStyle = `rgba(${next() < 0.5 ? '255,255,255' : '0,0,0'}, ${0.02 + next() * 0.04})`;
+			ctx.fillStyle = `rgba(${next() < 0.5 ? '255,255,255' : '0,0,0'}, ${0.015 + next() * 0.03})`;
 			ctx.fillRect(next() * w, next() * h, 2, 2);
 		}
-		const gold = '#e0bb68';
+		const gold = '#dcb766';
 		ctx.strokeStyle = gold;
-		ctx.lineWidth = 7;
-		ctx.strokeRect(34, 34, w - 68, h - 68);
-		ctx.lineWidth = 2;
-		ctx.strokeRect(54, 54, w - 108, h - 108);
-		/* Cloud corners. */
-		for (const [cx, cy, sx, sy] of [
-			[54, 54, 1, 1],
-			[w - 54, 54, -1, 1],
-			[54, h - 54, 1, -1],
-			[w - 54, h - 54, -1, -1]
-		]) {
-			ctx.beginPath();
-			ctx.arc(cx + sx * 38, cy + sy * 38, 26, 0, Math.PI * 2);
-			ctx.stroke();
-			ctx.beginPath();
-			ctx.arc(cx + sx * 38, cy + sy * 38, 12, 0, Math.PI * 2);
-			ctx.stroke();
-		}
+		ctx.lineWidth = 3;
+		ctx.strokeRect(44, 44, w - 88, h - 88);
 		ctx.fillStyle = gold;
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'alphabetic';
-		ctx.font = '700 92px "Noto Serif KR", Platypi, Georgia, serif';
-		ctx.fillText('百科', w / 2, h * 0.27);
-		ctx.fillRect(w * 0.3, h * 0.33, w * 0.4, 3);
-		ctx.font = '700 230px Platypi, Newsreader, Georgia, serif';
-		ctx.fillText('Wiki', w / 2, h * 0.6);
-		ctx.fillRect(w * 0.3, h * 0.67, w * 0.4, 3);
-		ctx.font = ko ? '700 58px "Noto Serif KR", serif' : '600 50px Platypi, Georgia, serif';
-		ctx.fillText(ko ? '삼한 백과' : 'of Samhan', w / 2, h * 0.76);
-		ctx.font = ko ? '500 32px "Noto Serif KR", serif' : '500 30px Platypi, Georgia, serif';
-		ctx.fillText(ko ? '이름 · 땅 · 칼 · 인연' : 'names · places · swords · bonds', w / 2, h * 0.82);
+		ctx.font = '600 104px Platypi, Newsreader, Georgia, serif';
+		ctx.fillText('Wiki', w / 2, h * 0.36);
+		ctx.fillRect(w / 2 - 40, h * 0.4, 80, 2);
+		ctx.font = ko ? '500 36px "Noto Serif KR", serif' : '500 32px Platypi, Georgia, serif';
+		ctx.fillText(ko ? '삼한 백과' : 'of Samhan', w / 2, h * 0.46);
 	});
 }
 
@@ -169,7 +145,7 @@ export function encyclopediaSpine(ko: boolean): CanvasTexture {
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.font = ko ? '700 92px "Noto Serif KR", serif' : '700 92px Platypi, Georgia, serif';
-		ctx.fillText(ko ? 'Wiki · 百科' : 'WIKI · 百科', 0, 4);
+		ctx.fillText(ko ? '삼한 백과' : 'WIKI', 0, 4);
 		ctx.restore();
 	});
 }
@@ -323,144 +299,37 @@ export function partLabel(part: string, title: string, ko: boolean): CanvasTextu
 	return t;
 }
 
-export type CalendarPage = {
-	label: string;
-	title: string;
-	hanja?: string;
-	from: number;
-	to: number;
-	/** Years with episodes, and how many each. */
-	counts: Map<number, number>;
-};
-
 /**
- * The wall calendar (달력) turned to the part being read, after the big Korean wall calendars:
- * the year huge in red at the head, the neighbouring parts small in the corners, the days of
- * the week across, and every year of the part laid out as a day. Years with episodes stand
- * black (red on 日, blue on 土); the year being read is ringed in red pen.
+ * Bojagi (보자기): a wrapping cloth pieced from scraps of ramie in the five directional colours
+ * (오방색), each patch outlined by its seam.
  */
-export function paintCalendar(c: HTMLCanvasElement, page: CalendarPage, prev: CalendarPage | null, after: CalendarPage | null, year: number, ko: boolean) {
-	const w = (c.width = 600);
-	const h = (c.height = 840);
-	const ctx = c.getContext('2d')!;
-	ctx.fillStyle = '#f8f6f1';
-	ctx.fillRect(0, 0, w, h);
-	const red = '#d42a1c';
-	const blue = '#1f64b5';
-	const ink = '#1a1715';
-	const grey = '#b9b4ab';
-	const sans = (weight: number, px: number) => `${weight} ${px}px Inter, "Noto Sans KR", "Helvetica Neue", Arial, sans-serif`;
-	const colour = (col: number, on: boolean) => (!on ? grey : col === 0 ? red : col === 6 ? blue : ink);
-	const offset = (p: CalendarPage) => ((p.from % 7) + 7) % 7;
-
-	/* The neighbouring parts, small, in the corners. */
-	const mini = (p: CalendarPage, x: number, y: number) => {
-		ctx.strokeStyle = '#d8d3ca';
-		ctx.lineWidth = 1.5;
-		ctx.strokeRect(x, y, 150, 120);
-		ctx.fillStyle = red;
-		ctx.font = sans(700, 18);
-		ctx.textAlign = 'center';
-		ctx.fillText(partName(p.label, ko), x + 75, y + 22);
-		ctx.font = sans(600, 11);
-		const o = offset(p);
-		for (let yr = p.from; yr <= p.to; yr++) {
-			const k = yr - p.from + o;
-			const col = k % 7;
-			const row = Math.floor(k / 7);
-			ctx.fillStyle = colour(col, p.counts.has(yr));
-			ctx.fillText(String(yr % 100).padStart(2, '0'), x + 14 + col * 20.5, y + 44 + row * 18);
-		}
-	};
-	if (prev) mini(prev, 22, 22);
-	if (after) mini(after, w - 172, 22);
-
-	/* The year, huge, in red. */
-	ctx.textAlign = 'center';
-	ctx.textBaseline = 'alphabetic';
-	ctx.fillStyle = red;
-	ctx.font = sans(800, 132);
-	ctx.fillText(String(year), w / 2, 140);
-	ctx.fillStyle = '#4a4540';
-	ctx.font = ko ? '600 21px "Noto Serif KR", serif' : sans(600, 19);
-	const sub = [partName(page.label, ko), page.title, page.hanja].filter(Boolean).join('  ·  ');
-	ctx.fillText(sub, w / 2, 178);
-
-	/* The days of the week. */
-	const gx = 22;
-	const gw = w - 44;
-	const cw = gw / 7;
-	const days = ['日', '月', '火', '水', '木', '金', '土'];
-	ctx.strokeStyle = '#cfc9bf';
-	ctx.lineWidth = 2;
-	ctx.strokeRect(gx, 198, gw, 54);
-	days.forEach((d, i) => {
-		ctx.fillStyle = i === 0 ? red : i === 6 ? blue : ink;
-		ctx.font = '800 34px "Noto Serif KR", serif';
-		ctx.fillText(d, gx + cw * i + cw / 2, 238);
+export function bojagi(): CanvasTexture {
+	return painted('bojagi', 512, 512, (ctx, w, h) => {
+		const next = seeded(19);
+		const colours = ['#1f5aa6', '#c8312b', '#e6c13c', '#f3eee2', '#25221f', '#2f8a6a', '#d77aa0'];
+		const cut = (x: number, y: number, cw: number, ch: number, depth: number) => {
+			if (depth > 3 || (depth > 1 && next() < 0.3)) {
+				ctx.fillStyle = colours[Math.floor(next() * colours.length)];
+				ctx.globalAlpha = 0.92;
+				ctx.fillRect(x, y, cw, ch);
+				ctx.globalAlpha = 1;
+				ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+				ctx.lineWidth = 2;
+				ctx.strokeRect(x + 1, y + 1, cw - 2, ch - 2);
+				return;
+			}
+			if (cw > ch) {
+				const k = 0.3 + next() * 0.4;
+				cut(x, y, cw * k, ch, depth + 1);
+				cut(x + cw * k, y, cw * (1 - k), ch, depth + 1);
+			} else {
+				const k = 0.3 + next() * 0.4;
+				cut(x, y, cw, ch * k, depth + 1);
+				cut(x, y + ch * k, cw, ch * (1 - k), depth + 1);
+			}
+		};
+		cut(0, 0, w, h, 0);
 	});
-
-	/* Every year of the part, laid out as days. */
-	const o = offset(page);
-	const n = page.to - page.from + 1;
-	const rows = Math.max(2, Math.ceil((o + n) / 7));
-	const top = 262;
-	const gh = 470;
-	const rh = gh / rows;
-	ctx.strokeRect(gx, top, gw, gh);
-	ctx.lineWidth = 1;
-	for (let r = 1; r < rows; r++) {
-		ctx.beginPath();
-		ctx.moveTo(gx, top + r * rh);
-		ctx.lineTo(gx + gw, top + r * rh);
-		ctx.stroke();
-	}
-	for (let i = 1; i < 7; i++) {
-		ctx.beginPath();
-		ctx.moveTo(gx + i * cw, top);
-		ctx.lineTo(gx + i * cw, top + gh);
-		ctx.stroke();
-	}
-	const big = Math.min(34, rh * 0.4);
-	for (let yr = page.from; yr <= page.to; yr++) {
-		const k = yr - page.from + o;
-		const col = k % 7;
-		const row = Math.floor(k / 7);
-		const cx = gx + col * cw + cw / 2;
-		const cy = top + row * rh + rh * 0.52;
-		const count = page.counts.get(yr) ?? 0;
-		ctx.fillStyle = colour(col, count > 0);
-		ctx.font = sans(count > 0 ? 800 : 600, big);
-		ctx.fillText(String(yr), cx, cy);
-		if (count) {
-			ctx.font = sans(600, 13);
-			ctx.fillStyle = '#6b655d';
-			ctx.fillText(ko ? `${count}화` : `${count} ep${count > 1 ? 's' : ''}`, cx, cy + 22);
-		}
-		if (yr === year) {
-			/* Red pen, round the year being read, a little off true. */
-			ctx.strokeStyle = 'rgba(214, 42, 28, 0.85)';
-			ctx.lineWidth = 4;
-			ctx.beginPath();
-			ctx.ellipse(cx, cy - big * 0.32, cw * 0.46, rh * 0.42, -0.12, 0.3, Math.PI * 2 + 0.1);
-			ctx.stroke();
-			ctx.lineWidth = 1;
-			ctx.strokeStyle = '#cfc9bf';
-		}
-	}
-	/* The memo strip along the foot. */
-	ctx.strokeStyle = '#cfc9bf';
-	ctx.strokeRect(gx, 748, gw, 70);
-	for (let i = 1; i < 30; i++) {
-		ctx.beginPath();
-		ctx.moveTo(gx + (gw / 30) * i, 748);
-		ctx.lineTo(gx + (gw / 30) * i, 818);
-		ctx.stroke();
-	}
-	ctx.beginPath();
-	ctx.moveTo(gx, 770);
-	ctx.lineTo(gx + gw, 770);
-	ctx.stroke();
 }
 
 /** Page edges: cream with the fine lines of a thousand leaves. */
