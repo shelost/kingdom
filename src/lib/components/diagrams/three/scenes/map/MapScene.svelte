@@ -907,7 +907,8 @@
 	function closeSquash(side: number): number {
 		if (scope === 'world' || scope === 'cosmos') return 1;
 		const fit = cameraBox(scope, false);
-		return Math.max(0.15, Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.6));
+		/* gently: Jeju already draws itself low, and a hard squash left every close view flat */
+		return Math.max(0.45, Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.3));
 	}
 	const closeAlpha = $derived.by(() => {
 		if (!inset) return 0;

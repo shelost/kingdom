@@ -75,7 +75,8 @@ export interface ReliefField {
  * sharp patch over it never disagree. Near Korea a world unit is ~70 km: Samhan is ~15× true height,
  * the Ecumene ~21×, the World ~120×, the Cosmos ~180×.
  */
-const VERT: Record<CosmosScope, number> = { samhan: 1.5e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+/* Samhan a third taller than it was: lit, its ranges should stand up from a tilt, not lie as a printed map */
+const VERT: Record<CosmosScope, number> = { samhan: 2.0e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
 /** World units per metre for a frame. */
 export const vertOf = (scope: CosmosScope) => (VERT[scope] * scopeFrame(scope).fit.w) / 50;
 /** The sea floor stands at this share of the land's scale, and no deeper than DEEP. */
@@ -921,7 +922,8 @@ const SUN = (() => {
 	return v.map((c) => c / l) as [number, number, number];
 })();
 /** Vertical exaggeration of the shading per scope: the farther out, the more a range must be pushed to read. */
-const EXAG: Record<CosmosScope, number> = { samhan: 4, sphere: 8, world: 22, cosmos: 26 };
+/* Samhan's hillshade as strong as the Ecumene's: at 4 the peninsula's ranges painted near white */
+const EXAG: Record<CosmosScope, number> = { samhan: 8, sphere: 8, world: 22, cosmos: 26 };
 /** Kilometres per flat sheet unit near Korea. */
 const KM_PER_UNIT = 2;
 
@@ -975,6 +977,12 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const ti = tint.getContext('2d')!.createImageData(nx, ny);
 	const si = shade.getContext('2d')!.createImageData(nx, ny);
 	const metresPerCell = ((f.box.w / (nx - 1)) * KM_PER_UNIT * 1000) / EXAG[f.scope];
+	/**
+	 * The bands are set for Asia's high ranges; Korea's mountains (1,000–1,900 m, Mt. Taebek 2,744) barely
+	 * touched the first. On a peninsula-sized window the tint reads the land at about twice its height,
+	 * so the Great Spine and the northern plateau colour as highlands.
+	 */
+	const tintK = f.scope === 'samhan' && f.box.w < 4000 ? 2.1 : 1;
 	const flat = SUN[2];
 	const deep: Rgb = light ? [40, 84, 132] : [2, 22, 40];
 	const shelf: Rgb = light ? [214, 234, 244] : [40, 120, 150];
@@ -996,7 +1004,7 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 				ti.data[o + 2] = light ? 16 : 6;
 				ti.data[o + 3] = (0.05 + 0.82 * depth) * 255;
 			} else if (v > 0) {
-				const b = band(v);
+				const b = band(v * tintK);
 				ti.data[o] = b.rgb[0];
 				ti.data[o + 1] = b.rgb[1];
 				ti.data[o + 2] = b.rgb[2];
