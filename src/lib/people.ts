@@ -379,6 +379,12 @@ export interface Person {
 	photo?: string; // real photograph (nations), e.g. "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/nations/silla.jpg?v=1794205434837"
 	photoCredit?: string;
 	tagline: string; // one line, shown in the hover card
+	/*
+	 * Profile prose — quote, first/last line, arc, lifeArc, nature, voice, events,
+	 * character, turns, object, ideologyNote — reaches the browser apart from the
+	 * rest (vite-plugin-people-detail.ts). A component that shows it waits for
+	 * `peopleDetail.ready` ($lib/peopleDetailState.svelte); the server has it all.
+	 */
 	/** Defining line shown large on the profile panel — prefer actual chronicle dialogue. */
 	quote?: string;
 	/**

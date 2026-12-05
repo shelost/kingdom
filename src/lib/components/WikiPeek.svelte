@@ -7,6 +7,8 @@
 	import { byId, colorOf } from '$lib/people';
 	import { profileNameOf } from '$lib/givenNames';
 	import WikiDetail from '$lib/components/WikiDetail.svelte';
+	import { loadPeopleDetail, peopleDetail, warmPeopleDetail } from '$lib/peopleDetailState.svelte';
+	import { onMount } from 'svelte';
 
 	let {
 		selectedId,
@@ -28,6 +30,14 @@
 
 	const selected = $derived(selectedId ? (byId.get(selectedId) ?? null) : null);
 	const missing = $derived(!!selectedId && !selected);
+
+	/* The profile prose loads apart from the page ($lib/peopleDetailState). Warm it
+	   while the page is idle; an entry opened before it lands waits a moment in a
+	   quiet placeholder rather than showing half an article. */
+	onMount(warmPeopleDetail);
+	$effect(() => {
+		if (selectedId) void loadPeopleDetail();
+	});
 </script>
 
 {#if selected}
@@ -41,15 +51,25 @@
 		aria-modal="true"
 		aria-label="{profileNameOf(selected)} wiki entry"
 	>
-		<WikiDetail
-			entry={selected}
-			{expanded}
-			{onBack}
-			{onOpen}
-			{onExpand}
-			{onCollapse}
-			onScrollEl={(el) => onScrollEl?.(el ?? undefined)}
-		/>
+		{#if peopleDetail.ready}
+			<WikiDetail
+				entry={selected}
+				{expanded}
+				{onBack}
+				{onOpen}
+				{onExpand}
+				{onCollapse}
+				onScrollEl={(el) => onScrollEl?.(el ?? undefined)}
+			/>
+		{:else}
+			<div class="peek-wait" aria-busy="true" aria-label="Loading entry">
+				<span class="bar head"></span>
+				<span class="bar title"></span>
+				<span class="bar"></span>
+				<span class="bar"></span>
+				<span class="bar short"></span>
+			</div>
+		{/if}
 	</div>
 {:else if missing}
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -67,6 +87,45 @@
 {/if}
 
 <style lang="scss">
+	/* Holds the panel's shape for the instant before the prose lands; fades in late so a quick load never shows it. */
+	.peek-wait {
+		display: grid;
+		gap: 0.85rem;
+		padding: 1.4rem 1.6rem;
+		animation: fade-in 0.3s ease 0.15s both;
+		.bar {
+			display: block;
+			height: 0.8rem;
+			border-radius: 0.4rem;
+			background: linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--k, var(--gold)) 10%, transparent),
+				color-mix(in srgb, var(--k, var(--gold)) 22%, transparent),
+				color-mix(in srgb, var(--k, var(--gold)) 10%, transparent)
+			);
+			background-size: 200% 100%;
+			animation: shimmer 1.4s ease-in-out infinite;
+			&.head {
+				height: 9rem;
+				border-radius: 0.6rem;
+			}
+			&.title {
+				height: 1.6rem;
+				width: 55%;
+			}
+			&.short {
+				width: 40%;
+			}
+		}
+	}
+	@keyframes shimmer {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: -100% 0;
+		}
+	}
 	.scrim {
 		position: fixed;
 		inset: 0;

@@ -5,6 +5,8 @@
 import { entryId, type Block } from '$lib/story';
 import { chapters } from '$lib/storyFull';
 import { byId } from '$lib/people';
+// Profile quotes are read at load: bring the profile prose with this module.
+import '$lib/peopleDetail';
 import { plainText } from '$lib/speech';
 
 export type QuoteKind = 'iconic' | 'record';

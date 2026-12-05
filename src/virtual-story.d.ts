@@ -16,3 +16,9 @@ declare module 'virtual:story/facts' {
 	const facts: unknown;
 	export default facts;
 }
+
+/** Profile prose the browser loads apart (vite-plugin-people-detail.ts). */
+declare module 'virtual:people/detail' {
+	const detail: Record<string, Record<string, unknown>>;
+	export default detail;
+}

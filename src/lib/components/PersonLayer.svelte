@@ -37,6 +37,7 @@
 	} from '$lib/wiki';
 	import Lifespan from '$lib/components/Lifespan.svelte';
 	import { profiles, openProfile, closeProfile } from '$lib/profiles.svelte';
+	import { loadPeopleDetail, peopleDetail, warmPeopleDetail } from '$lib/peopleDetailState.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { ui } from '$lib/uiLang';
 	import { resolve } from '$app/paths';
@@ -51,7 +52,12 @@
 	let y = $state(0);
 	let below = $state(false);
 
-	let peeked = $derived(profiles.peeked);
+	/* The panel shows the profile prose, which loads apart from the page
+	   ($lib/peopleDetailState): warmed while idle, awaited if a profile opens first. */
+	let peeked = $derived(peopleDetail.ready ? profiles.peeked : null);
+	$effect(() => {
+		if (profiles.peeked) void loadPeopleDetail();
+	});
 
 	let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 	let card: HTMLElement | undefined = $state();
@@ -70,6 +76,8 @@
 		x = Math.min(Math.max(r.left + r.width / 2, w / 2 + 12), window.innerWidth - w / 2 - 12);
 		y = below ? r.bottom + 10 : r.top - 10;
 	}
+
+	onMount(warmPeopleDetail);
 
 	onMount(() => {
 		const over = (e: Event) => {

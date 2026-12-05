@@ -13,6 +13,8 @@
 		type LifeMeet
 	} from '$lib/lifeIntersects';
 	import { koreanOf, type Person } from '$lib/people';
+	// Life events mark the lanes: bring the profile prose with the board.
+	import '$lib/peopleDetail';
 	import { TIMELINE, yearLabel, type TimelineEvent } from '$lib/timeline';
 
 	let {

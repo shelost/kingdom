@@ -5,6 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { compactStoryJson } from './vite-plugin-story-json.ts';
+import { peopleDetail } from './vite-plugin-people-detail.ts';
 import { staticAssetHmr } from './vite-plugin-static-hmr.ts';
 import { r2Proxy } from './vite-plugin-r2.ts';
 
@@ -48,6 +49,7 @@ export default defineConfig({
 	},
 	plugins: [
 		compactStoryJson(),
+		peopleDetail(),
 		sveltekit({
 			// Kit options live in vite.config (2.62+); without this, `<style lang="scss">` $vars fail compile.
 			preprocess: vitePreprocess(),
