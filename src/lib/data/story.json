@@ -98709,6 +98709,210 @@
 					},
 					{
 						"kind": "p",
+						"html": "Yushin drinks. Bidam pours again, and lays two fingers on the road that runs to the sea.",
+						"ko": "유신이 마신다. 비담이 다시 따르고, 바다로 이어지는 길 위에 손가락 두 개를 얹는다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"…그리고 춘추는 서국의 제도를 통째로 바다 건너 삼한에 들여올 작정이야.",
+							"공공연한 비밀이지. 서라벌 사람은 다 알아. 다들 무서워서 입을 못 열 뿐."
+						],
+						"en": [
+							"…and Chunchu means to carry the West’s whole system across the sea into Samhan.",
+							"It’s an open secret. Everyone in Surabol knows, and everyone is too afraid to say it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"서국에 무슨 원한이라도 있소, 비담공?"
+						],
+						"en": [
+							"Do you have something against the West, Lord Bidam?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"전혀.",
+							"아니, 사실은… 있을지도 모르지.",
+							"아니, 다시 생각해 보니… 정말 없다.",
+							"요는, 상관없다는 거야. 상관있어서도 안 되고.",
+							"황제가 서국을 어떻게 다스리든, 그건 그자 마음이지.",
+							"서국은 서국이 다스리고, 삼한은 삼한이 다스리면 돼.",
+							"하지만 이것만은 — 우리 사는 법, 우리 아이들, 우리 서라벌 — 너희의 그 신통한 새 계획을 우리한테 들이밀지 마."
+						],
+						"en": [
+							"Not at all.",
+							"Or actually… maybe I do.",
+							"Or on second thought… I really don’t.",
+							"Point is, it doesn’t matter. And it shouldn’t matter.",
+							"However the emperor chooses to govern the West, let him.",
+							"Let the West govern the West, and let Samhan govern Samhan.",
+							"But this — our ways, our children, our Surabol — don’t try to impose your fanciful new schemes on us."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"비담공… 언제나처럼 말은 잘하시오. 허나 그 이상이 공의 눈을 가리고 있소.",
+							"공의 그 귀한 신라를 무엇으로 지키겠소? 화백의 토론으로? 철학으로?",
+							"공도 나도 알지 않소. 이 평화로운 작은 마을은 가장 모진 쇠로 벼린 칼로만 지켜진다는 것을. 이 나라 아들들이 흘린 피로.",
+							"공의 말대로 해서, 세상이 다 앞으로 가는 동안 우리만 제자리에 서 있다고 칩시다—"
+						],
+						"en": [
+							"Lord Bidam… you’re as eloquent as ever. But your ideals blind you to what is in front of you.",
+							"How will you defend this precious Silla of yours? With council debates? With philosophy?",
+							"You and I both know this peaceful little village is kept by swords of the most brutal iron. By blood, spilled by the sons of our countrymen.",
+							"Say we take your advice, and we stand still while the rest of the world—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"그거 참 재미있지.",
+							"칠백 년을 우리가 우리 아닌 무엇이 될 필요 없이 살아왔는데, 갑자기 그 변화가 ‘살아남는 데 꼭 필요하다’고?",
+							"우리가 어제 생겨난 나라인 줄 알았네.",
+							"대장군… 전장에 너무 오래 있었어. 이제 사서를 다시 펼쳐 볼 때가 된 것 같은데."
+						],
+						"en": [
+							"Funny how that works.",
+							"Seven hundred years we haven’t needed to change who we are, and all of a sudden change is ‘critical to our survival’?",
+							"I suppose we only started existing yesterday.",
+							"Marshal… you’ve spent too many years on the field. It may be time you opened the annals again."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"시대가 변했소. 우리는 사방이 전에 없던 위협에 둘러싸여 있소.",
+							"고려는 칼에 미친 자가 다스리고, 백제는 우리에게 전면전을 선포했소.",
+							"동쪽은 새 나라로 탈바꿈하는 중이고, 서국에는 몇 대에 하나 날까 말까 한 황제가 앉았소."
+						],
+						"en": [
+							"Times have changed. We are surrounded on every side, as never before.",
+							"Goryeo is ruled by a madman of the sword. Baekje has declared all-out war on us.",
+							"The East is remaking itself into a new nation, and the West has its most formidable emperor in an age."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"수레바퀴는 돈다, 유신. 네가 말한 것들, 다 전에 한 번씩 돌아왔던 것들이야.",
+							"그저 우리 세대라는 이유로, 우리가 처음 겪는 일이라 여기는 건 — 오만 중의 오만이지.",
+							"그래도 우리는 신라를 지켜 왔다. 가장 높은 영광에서 가장 낮은 굴욕까지, 신라는 버텼어.",
+							"왕위가 이 집에서 저 집으로 넘어가도 버텼고, 임금이 굴욕을 당하고 왕자들이 볼모로 잡혀도 다 데려왔지. 백제의 배신도—"
+						],
+						"en": [
+							"The wheel turns, Yushin. Every one of those has come round before.",
+							"It is the height of arrogance to think our generation is the first to meet them, only because it is ours.",
+							"And still we kept Silla whole. From the highest glory to the lowest humiliation, Silla has lasted.",
+							"The throne passed from house to house, and we lasted. Our king was humbled and our princes held hostage, and we brought them home. The betrayal of Baekje—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"백제를 배신한 건 우리요."
+						],
+						"en": [
+							"We betrayed Baekje."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"…그것도 넘겼지.",
+							"삼한에 들어 본 적도 없는 첫 여왕도 세웠고.",
+							"나는 이 나라를 믿는다, 유신. 이 또한 지나간다. 우리가 우리를 잃지 않고도."
+						],
+						"en": [
+							"…And we handled that too.",
+							"We crowned the first woman king Samhan had ever heard of.",
+							"I believe in this country, Yushin. This too will pass, and we won’t have to lose who we are."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"공은 있지도 않았던 나라를 말하고 있소."
+						],
+						"en": [
+							"You speak of a country that never existed."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"있지도 않았다고? 있지도 않았던 나라라고, 유신?",
+							"너와 내가 함께 싸웠던 그 나라가?",
+							"내가 평생을 살아온 이 나라가?"
+						],
+						"en": [
+							"Never existed? Never existed, Yushin?",
+							"The country you and I fought for together?",
+							"The country I have spent my whole life in?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Yushin looks at the beads in Bidam’s hand, then at the map.",
+						"ko": "유신은 비담 손의 염주를 보고, 지도를 본다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"person": "yushin",
+						"lines": [
+							"그 염주도 공의 그 길로 들어왔소.",
+							"공은 아무리 애써도 돌아오지 않을 옛날을 미화하고 있는 것이오."
+						],
+						"en": [
+							"Those beads came up your road.",
+							"You’re romanticizing a past that will never come back, however hard you try."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7b5cd6",
+						"person": "bidam",
+						"lines": [
+							"그리고 너는, 천 년 내내 돌아올 길을 찾아 헤맬 미래를 미화하고 있고."
+						],
+						"en": [
+							"And you’re romanticizing a future that will spend a thousand years trying to find its way back."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Twelve hundred years on, men in this same land will have this argument again, in topknots and in frock coats. Each side will be sure it is the first.",
+						"ko": "천이백 년 뒤, 이 땅의 사내들은 상투를 틀고, 또 양복을 입고, 이 논쟁을 다시 한다. 양쪽 다 자기가 처음인 줄 안다."
+					},
+					{
+						"kind": "p",
 						"html": "On the wall Bidam looks west and remembers a cleaner war: Jade Gate Valley, when the enemy still had the courtesy to be foreign, and Alchun climbed a rock for him without being asked.",
 						"ko": "성벽 위에서 비담은 서쪽을 보며 더 깨끗했던 전쟁을 떠올린다. 옥문곡. 적이 아직 외국인이라는 예의를 지키던 때, 알천이 부탁받지 않고도 그를 위해 바위를 오르던 때."
 					},
