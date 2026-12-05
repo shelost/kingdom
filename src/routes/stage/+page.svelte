@@ -153,6 +153,12 @@
 	let poses = $state(false);
 	/** The hall whose starting sort and filter have been applied, so a rebuild of it does not undo the visitor's choice. */
 	let startedFor: string | null = null;
+	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
+	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
+	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean } = {};
+	/** What is typed in the hall's find box. */
+	let findText = $state('');
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -191,8 +197,10 @@
 		const mark = items.find((x) => x.unique)?.mark;
 		return SORTS.filter((s) => offered.includes(s.id)).map((s) => (s.id === 'kind' && mark ? { ...s, en: `${mark.en}s`, ko: `${mark.ko}·일반` } : s));
 	});
+	/** The open exhibit's own house, wherever in the hall they stand. */
+	let family = $derived(shown?.family ? walk.filter((x) => x.family?.id === shown?.family?.id && x.id !== shown?.id) : []);
 	/** Others of the same nation, to walk to from the open exhibit. */
-	let kin = $derived(shown ? walk.filter((x) => x.nation.id === shown?.nation.id && x.id !== shown?.id).slice(0, 8) : []);
+	let kin = $derived(shown ? walk.filter((x) => x.nation.id === shown?.nation.id && x.id !== shown?.id && !family.includes(x)).slice(0, 8) : []);
 	/** The part of the canvas the exhibit panel covers, so the picked piece is framed in what is left. */
 	let inset = $derived<StageInset>(
 		!viewW || !viewH ? { right: 0, bottom: 0 } : narrow ? { right: 0, bottom: (panelH + 8) / viewH } : { right: (panelW + 12) / viewW, bottom: 0 }
@@ -228,6 +236,17 @@
 		const next = id ? (items.find((x) => x.id === id) ?? null) : null;
 		selected = next?.id ?? null;
 		if (next) shown = next;
+	}
+
+	/** Bring forward the exhibit whose name was typed or picked in the find box. */
+	function findGo() {
+		const q = findText.trim().toLowerCase();
+		if (!q) return;
+		const named = (x: GalleryItem) => `${x.ko} · ${x.en}`.toLowerCase();
+		const hit = walk.find((x) => named(x) === q) ?? walk.find((x) => x.ko.toLowerCase().startsWith(q) || x.en.toLowerCase().startsWith(q)) ?? walk.find((x) => named(x).includes(q));
+		if (!hit) return;
+		choose(hit.id);
+		findText = '';
 	}
 
 	function step(by: number) {
@@ -282,8 +301,21 @@
 		let q = nextScene ? `site=${site}&scene=${nextScene}` : `site=${site}`;
 		if (!nextScene && year !== defaultYear(current)) q += `&year=${year}`;
 		if (!nextScene && view && view !== 'board') q += `&view=${view}`;
+		if (!nextScene && gallery && hallStart) {
+			if (sort !== hallStart.sort) q += `&sort=${sort}`;
+			if (only !== hallStart.only) q += `&only=${only ? 1 : 0}`;
+			if (poses) q += '&poses=1';
+		}
 		replaceState(resolve(`/stage?${q}`), {});
 	}
+
+	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
+	$effect(() => {
+		void [sort, only, poses];
+		untrack(() => {
+			if (gallery && hallStart && !scene) writeUrl(null);
+		});
+	});
 
 	/** Another era of the same ground: same camera, the model rebuilt for that year. */
 	function pickEra(y: number) {
@@ -356,6 +388,11 @@
 			const framed = alias?.view ?? params.get('view');
 			if (framed) view = framed;
 			linkedItem = params.get('item');
+			linkedHall = {
+				sort: params.get('sort') ?? undefined,
+				only: params.has('only') ? params.get('only') !== '0' : undefined,
+				poses: params.has('poses') ? params.get('poses') !== '0' : undefined
+			};
 		}
 		const wantedScene = params.get('scene');
 		const linked = wantedScene ? scenesFor(site).find((s) => s.id === wantedScene) : null;
@@ -450,9 +487,14 @@
 							const start = info?.gallery?.start;
 							if (start && startedFor !== site) {
 								startedFor = site;
-								sort = start.sort;
-								only = start.only;
+								hallStart = start;
+								const asked = next.find((x) => x === linkedHall.sort);
+								sort = asked ?? start.sort;
+								only = linkedHall.only ?? start.only;
+								if (linkedHall.poses != null) poses = linkedHall.poses;
+								linkedHall = {};
 							} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
+							if (!start) hallStart = null;
 						});
 						missing = !info;
 						if (selected && !items.some((x) => x.id === selected && (!only || x.unique))) selected = null;
@@ -513,6 +555,28 @@
 									<span class="lbl">{uniqueMark.en}s only</span>
 								</button>
 							</div>
+						{/if}
+						{#if items.length}
+							<label class="pill find" title="Find an exhibit by name · 이름으로 찾기">
+								<span class="material-symbols-outlined" aria-hidden="true">search</span>
+								<input
+									type="search"
+									list="hall-find"
+									placeholder="Find"
+									autocomplete="off"
+									aria-label="Find an exhibit by name"
+									bind:value={findText}
+									onchange={findGo}
+									onkeydown={(e) => {
+										if (e.key === 'Enter') findGo();
+									}}
+								/>
+								<datalist id="hall-find">
+									{#each walk as x (x.id)}
+										<option value={`${x.ko} · ${x.en}`}></option>
+									{/each}
+								</datalist>
+							</label>
 						{/if}
 					{/if}
 					{#if scenes.length}
@@ -672,6 +736,9 @@
 									{shown.category.en} · {shown.category.ko}
 								</p>
 								<h2>{shown.ko}<span>{shown.en}</span></h2>
+								{#if shown.family}
+									<p class="house" title="Family · 가문"><span class="material-symbols-outlined" aria-hidden="true">family_history</span>{shown.family.ko} · {shown.family.en}</p>
+								{/if}
 								<dl>
 									<dt>Date</dt>
 									<dd>{shown.date}</dd>
@@ -711,6 +778,16 @@
 										<div class="kin">
 											{#each shown.wears as piece (piece.id)}
 												<a href={`/stage?site=${piece.site}&item=${piece.id}`} data-sveltekit-reload title={piece.en}>{piece.ko}</a>
+											{/each}
+										</div>
+									</section>
+								{/if}
+								{#if family.length && shown.family}
+									<section class="more">
+										<h3>{shown.family.en} <span>{shown.family.ko}</span></h3>
+										<div class="kin">
+											{#each family as k (k.id)}
+												<button type="button" onclick={() => choose(k.id)} title={k.en}>{k.ko}</button>
 											{/each}
 										</div>
 									</section>
@@ -868,6 +945,36 @@
 		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 20px rgb(0 0 0 / 0.12);
 		pointer-events: auto;
 		font: inherit;
+	}
+
+	.find {
+		gap: 0.25rem;
+		padding: 0 0.7rem 0 0.6rem;
+		color: var(--glass-dim);
+		cursor: text;
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+		}
+		& input {
+			width: 6.5rem;
+			min-width: 0;
+			border: 0;
+			outline: 0;
+			background: transparent;
+			color: var(--glass-ink);
+			font: inherit;
+			font-size: 0.76rem;
+			font-weight: 590;
+			&::placeholder {
+				color: var(--glass-dim);
+			}
+			&::-webkit-search-cancel-button {
+				display: none;
+			}
+		}
+		&:focus-within {
+			box-shadow: inset 0 0 0 1.5px rgb(30 90 200 / 0.45), 0 6px 20px rgb(0 0 0 / 0.12);
+		}
 	}
 
 	.seg {
@@ -1218,6 +1325,20 @@
 			&.type {
 				border: 1px solid currentColor;
 				opacity: 0.75;
+			}
+		}
+		& .house {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			margin: 0.45rem 0 0;
+			padding: 0.18rem 0.55rem 0.18rem 0.4rem;
+			border-radius: 999px;
+			background: color-mix(in srgb, currentColor 8%, transparent);
+			font-size: 0.74rem;
+			font-weight: 600;
+			& .material-symbols-outlined {
+				font-size: 0.95rem;
 			}
 		}
 		& .kind {

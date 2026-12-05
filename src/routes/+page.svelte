@@ -83,33 +83,71 @@
 
 	type Exhibit = { title: string; lede: string; href: string };
 
+	/** The volume holding the episode being read, else the first. */
+	const active = $derived.by(() => {
+		const ep = resume?.ep ?? data.first?.ep;
+		return (ep && data.volumes.find((v) => v.eps.includes(ep))?.id) || (data.volumes[0]?.id ?? null);
+	});
+
+	/** The hall-of-dress figures on the desk, and the relic hall's pieces on the wall. */
+	const FIGURE_NAMES: Record<string, { en: string; ko: string }> = {
+		yushin: { en: 'Kim Yushin', ko: '김유신' },
+		chunchu: { en: 'Kim Chunchu', ko: '김춘추' },
+		sunduk: { en: 'Queen Sunduk', ko: '선덕여왕' },
+		gesomun: { en: 'Yeon Gesomun', ko: '연개소문' },
+		gyebek: { en: 'General Gyebek', ko: '계백' }
+	};
+	const RELIC_NAMES: Record<string, { en: string; ko: string; note: { en: string; ko: string } }> = {
+		silla: { en: 'Silla gold crown', ko: '신라 천마총 금관', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
+		'incense-burner': { en: 'Baekje gilt-bronze incense burner', ko: '백제 금동대향로', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
+		mirror: { en: 'Fine-lined bronze mirror', ko: '정문경 (잔무늬 거울)', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
+		'sun-crow': { en: 'Goguryeo sun-crow openwork plaque', ko: '진파리 해뚫음무늬 금동장식', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
+		chiljido: { en: 'Seven-Branched Sword', ko: '백제 칠지도', note: { en: 'Survives in Japan · the relic hall', ko: '일본에 전함 · 유물관' } },
+		'three-ring-sword': { en: 'Silla three-ring sword', ko: '신라 삼루환두대도', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } },
+		hwandudaedo: { en: 'Ring-pommel sword', ko: '삼한 환두대도', note: { en: 'Excavated · the relic hall', ko: '출토 유물 · 유물관' } }
+	};
+
 	/** What each piece in the room is, and where it leads. */
 	const exhibits = $derived.by(() => {
 		const m = new Map<string, Exhibit>();
-		m.set('crown', { title: ko ? '삼한의 왕관' : 'The crown of Samhan', lede: t(LEDES['/stage']), href: href('/stage') });
+		const reading = data.volumes.find((v) => v.id === active);
+		if (read)
+			m.set('book', {
+				title: reading ? `${read.label} · ${t(reading.title)}` : read.label,
+				lede: read.ep ?? '',
+				href: read.href
+			});
 		m.set('books', { title: ko ? '서가' : 'The library', lede: t(LEDES['/books']), href: href('/books') });
+		for (const v of data.volumes)
+			m.set(`vol:${v.id}`, {
+				title: `${n(v.number)} · ${t(v.title)}`,
+				lede: ko ? `${n(v.eps.length)}화` : `${n(v.eps.length)} episodes`,
+				href: href(`/books?v=${encodeURIComponent(v.id)}`)
+			});
+		m.set('wiki', {
+			title: ko ? '삼한 백과' : 'The encyclopedia',
+			lede: t(LEDES['/wiki']),
+			href: href('/wiki')
+		});
 		m.set('map', {
 			title: ko ? '지도' : 'The atlas',
 			lede: ko ? `${n(data.stats.places)}곳의 땅, 해마다 바뀌는 국경.` : `${n(data.stats.places)} places, and borders that move with the years.`,
 			href: href('/map')
 		});
-		for (const p of data.parts)
-			m.set(`part:${p.id}`, {
-				title: `${p.label} · ${t(p.title)}`,
-				lede: `${p.range} · ${n(p.episodes)} ${ko ? '화' : 'episodes'}`,
-				href: p.ep ? readHref(p.ep) : href('/books')
+		data.romance.forEach((r, i) =>
+			m.set(`still:${i}`, { title: t(r.title), lede: ko ? '연대기의 한 장면' : 'A scene from the chronicle', href: readHref(r.ep) })
+		);
+		for (const [id, name] of Object.entries(FIGURE_NAMES))
+			m.set(`figure:${id}`, {
+				title: t(name),
+				lede: ko ? '복식관에서 보기' : 'See them in the hall of dress',
+				href: href(`/stage?site=attire&item=${id}`)
 			});
-		for (const k of data.kingdoms)
-			m.set(`realm:${k.id}`, {
-				title: ko && k.korean ? k.korean : k.label,
-				lede: `${n(k.people)} ${ko ? '명' : 'people'}`,
-				href: href(`/wiki?id=nation-${k.id}`)
-			});
-		for (const f of data.cast)
-			m.set(`face:${f.id}`, {
-				title: ko && f.korean ? f.korean : f.name,
-				lede: f.title ?? '',
-				href: href(`/wiki?id=${encodeURIComponent(f.id)}`)
+		for (const [id, r] of Object.entries(RELIC_NAMES))
+			m.set(`${['chiljido', 'three-ring-sword', 'hwandudaedo'].includes(id) ? 'sword' : 'relic'}:${id}`, {
+				title: ko ? r.ko : r.en,
+				lede: t(r.note),
+				href: href(`/stage?site=crowns&item=${id}`)
 			});
 		return m;
 	});
@@ -188,10 +226,10 @@
 		{#if HomeCanvas}
 			{#await HomeCanvas then { default: Canvas3D }}
 				<Canvas3D
-					parts={data.parts}
-					kingdoms={data.kingdoms}
-					cast={data.cast}
 					volumes={data.volumes}
+					shelves={data.shelves}
+					romance={data.romance}
+					{active}
 					{hovered}
 					{ko}
 					still={prefersReducedMotion.current}

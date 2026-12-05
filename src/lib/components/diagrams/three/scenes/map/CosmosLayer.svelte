@@ -911,8 +911,9 @@
 		{#if insetGeo && insetTex && insetAlpha > 0.02}
 			<!-- The cosmos sheet paints Samhan as one colour and its relief sits in front of this grid. On Samhan the kingdom map is drawn over it. -->
 			<!-- The cosmos relief stands taller than this grid, so a depth test hides the sharp paint under the coarse sheet. Draw the paint on top. -->
+			<!-- Lit as the ground under it is: unlit, the close relief read flat from any tilt, the hills shaded only by the paint. -->
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
-				<T.MeshBasicMaterial
+				<T.MeshLambertMaterial
 					map={insetFace ?? insetTex}
 					transparent
 					opacity={fade.current * insetAlpha * split}

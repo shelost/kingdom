@@ -191,6 +191,8 @@ export type GalleryItem = {
 	story?: string;
 	/** Reference photo or board. */
 	board?: string;
+	/** The house it belongs to, for the halls of people. */
+	family?: { id: string; en: string; ko: string };
 	/** Pieces it wears or carries that stand in another hall as the same models. */
 	wears?: { site: string; id: string; en: string; ko: string }[];
 	/** Its place in the walk through the hall under each sort, front row first. */

@@ -31,7 +31,7 @@ export type CastLook = {
 	hairColor: string;
 	headband?: string;
 	cape?: { kind: 'cape' | 'shawl' | 'fur'; color: string; hem: number };
-	mask?: { kind: 'eyeband' | 'mouth'; color: string };
+	mask?: { kind: 'eyeband' | 'mouth' | 'patch'; color: string };
 	weapon?: { make: (m: RelicMats) => THREE.Group; kind: WeaponKind };
 	/** More blades worn across the back (Gesomun's other four). */
 	back?: ((m: RelicMats) => THREE.Group)[];

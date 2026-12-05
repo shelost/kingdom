@@ -4297,19 +4297,370 @@ const EXHIBITS: ExhibitSpec[] = [
 			shoes: { color: BLACK },
 			extras: basket
 		})
+	},
+	/* ---------------- the chronicle's people, added: Chunchu's house and its neighbours, the founders of the Seok and the Kim */
+	{
+		id: 'jinpyung',
+		unique: true,
+		nation: 'silla',
+		category: 'royal',
+		mount: 'mannequin',
+		en: 'King Jinpyung',
+		ko: '진평왕',
+		status: 'fictional',
+		date: '568–632; r. 579–632',
+		size: 'Figure 1.76 m; crown 32.5 cm',
+		where: 'The chronicle’s board; Samguk Sagi 4 (Jinpyeong, fifty-three years on the throne, father of Deokman)',
+		note: 'Red over red: a robe of scarlet silk with gold scrolls, a brocade panel down the front and a dark belt, the sleeves lined in blue. The gold crown is the hall’s Silla crown, the one his daughters wear after him. The longest reign in Silla, and the last king of Sacred Bone with a son of none: his crown goes to two women.',
+		look: ['Gold scrolls over the whole scarlet robe', 'The blue showing at the cuffs', 'A thick black moustache under the crown'],
+		story: 'Father of Sunduk and Chunmyung, uncle of Jinduk. He dies in 632 without a son and leaves Silla to his eldest daughter.',
+		board: '/ch_jinpyung.png',
+		...fig({
+			build: 'stout',
+			height: 1.76,
+			beard: 0.02,
+			head: { relic: 'silla' },
+			inner: WHITE,
+			trousers: { color: '#7a1a1c', wide: 0.11 },
+			robe: { color: '#b4231f', figure: { kind: 'brocade', color: '#d9a43a' }, hem: 0.1, flare: 0.14, collar: 'right', trim: '#c8962e', trimW: 0.06, cuff: '#5f7fae', sleeve: 0.29 },
+			belt: { kind: 'leather', color: '#3a2a20' },
+			shoes: { color: BLACK, toe: true }
+		})
+	},
+	{
+		id: 'jinduk',
+		unique: true,
+		nation: 'silla',
+		category: 'royal',
+		mount: 'mannequin',
+		en: 'Queen Jinduk',
+		ko: '진덕여왕',
+		status: 'fictional',
+		date: '600–654; r. 647–654',
+		size: 'Figure 1.54 m; crown 32.5 cm',
+		where: 'The chronicle’s board; Samguk Sagi 5 (Jindeok weaves the Taipingsong in brocade for Gaozong, 650)',
+		note: 'Crimson silk worked all over with gold dragons, blue brocade on the shoulders, a white inner skirt and the gold crown. The queen the chronicle calls the one who held the seat: in her reign Silla takes up Tang court dress, and she weaves an ode for the emperor in silk with her own hands.',
+		look: ['Gold dragons over the crimson', 'Blue brocade over the shoulders', 'Long black hair loose down the back under the crown'],
+		story: 'Sunduk’s cousin, queen in 647 after Bidam’s revolt. Seven years on the throne with Chunchu and Yushin beside her.',
+		board: '/ch_jinduk.png',
+		...fig({
+			woman: true,
+			height: 1.54,
+			hair: 'loose',
+			head: { relic: 'silla' },
+			inner: WHITE,
+			skirt: { color: '#f0e9dc', hem: 0.03, flare: 0.28 },
+			robe: { color: '#b2201f', figure: { kind: 'dragon', color: '#d9a43a' }, hem: 0.08, flare: 0.16, collar: 'right', trim: '#c8962e', trimW: 0.05, sleeve: 0.3, yoke: '#24427e' },
+			belt: { kind: 'sash', color: '#b2201f' },
+			shoes: { color: CRIMSON, toe: true }
+		})
+	},
+	{
+		id: 'chunmyung',
+		unique: true,
+		nation: 'silla',
+		category: 'women',
+		mount: 'mannequin',
+		en: 'Princess Chunmyung',
+		ko: '천명공주',
+		status: 'fictional',
+		date: '585–653',
+		size: 'Figure 1.56 m',
+		where: 'The chronicle’s board; Samguk Yusa 1 (Cheonmyeong, Jinpyeong’s daughter, wife of Yongsu and mother of Chunchu)',
+		note: 'A raspberry robe hung open over mauve silk and a long mauve skirt, silver coming in the black hair, dressed high with gold. The chronicle keeps her in one colour her whole life: the purple of Chunchu’s mother, never Sunduk’s crimson.',
+		look: ['The open raspberry over-robe falls to the floor behind', 'Gold set in the dressed hair, and grey in it', 'A wax tablet tucked in the sleeve'],
+		story: 'Sunduk’s younger sister, who married the madman of Surabol. Her son is king a year after she dies.',
+		board: '/ch_chunmyung.png',
+		...fig({
+			woman: true,
+			build: 'slight',
+			height: 1.56,
+			hair: 'updo',
+			hairColor: '#4a4746',
+			inner: '#6a2a4a',
+			skirt: { color: '#b9727a', top: 1.3, hem: 0.03, flare: 0.26, pleats: 18 },
+			robe: { color: '#9e2350', hem: 0.05, flare: 0.16, collar: 'open', trim: '#7a1a3c', trimW: 0.04, sleeve: 0.3 },
+			belt: { kind: 'sash', color: '#7a4a3a' },
+			shoes: { color: '#9e2350', toe: true },
+			extras: (m) => pins(m)
+		})
+	},
+	{
+		id: 'yongsu',
+		unique: true,
+		nation: 'silla',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Kim Yongsu',
+		ko: '김용수',
+		status: 'fictional',
+		date: '579–653',
+		size: 'Figure 1.70 m',
+		where: 'The chronicle’s board; Samguk Sagi 5 and Samguk Yusa 1 (Yongsu or Yongchun, son of King Jinji, father of Chunchu)',
+		note: 'A sleeveless coat of cream silk, gold scrolled on its panels, over a blue robe and a blue sash: the dress of the man the city called mad as a youth and made Chief Architect when he was old. White hair in a crooked topknot with one strand standing straight up out of it, on him from the first episode to the last.',
+		look: ['The one strand standing up out of the topknot', 'Blue sleeves out of a cream coat that has none', 'No cap and no rank colour'],
+		story: 'Son of a deposed king, who talks to ghosts and builds the great pagoda. Chunmyung’s husband and Chunchu’s father; he dies in 653, the year before his son is king.',
+		board: '/ch_yongsu.png',
+		...fig({
+			build: 'elder',
+			height: 1.7,
+			hair: 'topknot',
+			hairColor: '#d6d3cc',
+			strand: true,
+			inner: '#2f6fb6',
+			trousers: { color: '#2f6fb6', wide: 0.11 },
+			robe: { color: '#e9e3d4', figure: { kind: 'brocade', color: '#d2b56a' }, hem: 0.1, flare: 0.12, collar: 'right', trim: '#2f6fb6', trimW: 0.04, sleeve: 0.2, sleeveColor: '#2f6fb6' },
+			belt: { kind: 'sash', color: '#2f6fb6', tails: 2 },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'gotaso',
+		unique: true,
+		nation: 'silla',
+		category: 'women',
+		mount: 'mannequin',
+		en: 'Gotaso',
+		ko: '고타소',
+		status: 'fictional',
+		date: '627–642',
+		size: 'Figure 1.50 m',
+		where: 'The chronicle’s board; Samguk Sagi 5 and 41 (Chunchu’s daughter, killed with her husband Pumseok at Daeya, 642)',
+		note: 'A white jacket with a blue collar, a red sash ribbon and a pink skirt, a gilt butterfly pin in her hair: a girl of fifteen dressed as the daughter of a house in Surabol. She made a gold butterfly with her own hands; it is not on the stand.',
+		look: ['The blue collar and cuffs on the white jacket', 'The red ribbon tied at the breast', 'A gilt pin in the hair, wings out'],
+		story: 'Chunchu and Munhee’s eldest daughter, married to Pumsuk and sent with him to Daeya. When Baekje takes the fortress in 642 she dies there, and her father swears to take Baekje.',
+		board: '/ch_gotaso.png',
+		...fig({
+			woman: true,
+			build: 'youth',
+			height: 1.5,
+			hair: 'updo',
+			inner: WHITE,
+			skirt: { color: '#e8798c', top: 1.2, hem: 0.03, flare: 0.3, pleats: 20 },
+			robe: { color: '#f3efe6', hem: 0.98, flare: 0.04, collar: 'right', trim: '#2f7fd0', trimW: 0.045, cuff: '#2f7fd0', sleeve: 0.14 },
+			shoes: { color: '#e8798c', toe: true },
+			extras: (m, f) => [...bow(m, f, '#c21f26', 1.24), ...pins(m)]
+		})
+	},
+	{
+		id: 'pumsuk',
+		unique: true,
+		nation: 'silla',
+		category: 'daily',
+		mount: 'mannequin',
+		en: 'Kim Pumsuk',
+		ko: '김품석',
+		status: 'fictional',
+		date: '621–642',
+		size: 'Figure 1.70 m; sword 85 cm',
+		where: 'The chronicle’s board; Samguk Sagi 5 and 47 (Pumseok, Lord of Daeya, Chunchu’s son-in-law)',
+		note: 'Ice-blue silk belted in brown, dark inner sleeves and wrapped forearms, a crescent-moon headband: a hwarang of True Bone given a border fortress for his blood. The ring-pommel sword at his hip was never drawn until the last night.',
+		look: ['The crescent moon on the headband', 'Dark under-sleeves out of the short blue sleeves', 'A parade sword never blooded'],
+		story: 'Gotaso’s husband and Lord of Daeya. In 642 Baekje takes the fortress; he kills his wife and himself.',
+		board: '/ch_pumsuk.png',
+		...fig({
+			build: 'youth',
+			height: 1.7,
+			hair: 'topknot',
+			headband: '#2f6fb6',
+			inner: '#2b2a30',
+			trousers: { color: '#7fb4e0', wide: 0.1 },
+			robe: { color: '#7fb4e0', hem: 0.3, flare: 0.08, collar: 'right', trim: '#6aa0cf', sleeve: 0.1, sleeveColor: '#2b2a30' },
+			belt: { kind: 'sash', color: '#6a4a34', tails: 2 },
+			shoes: { color: BLACK, boot: 0.3 },
+			carry: [atHip('hwandudaedo', 1.1)]
+		})
+	},
+	{
+		id: 'jukji',
+		unique: true,
+		nation: 'silla',
+		category: 'daily',
+		mount: 'mannequin',
+		en: 'Kim Jukji',
+		ko: '김죽지',
+		status: 'fictional',
+		date: 'b. 620',
+		size: 'Figure 1.76 m; jougwan 30 cm',
+		where: 'The chronicle’s board; Samguk Yusa 2 (Jukjirang, the hwarang of the song); Samguk Sagi 5 (Jukji, general and later premier)',
+		note: 'Coral-red silk over a dark-green robe and a long dark-green skirt, a green crescent-moon headband with a gold crescent at the brow, and the jougwan with two barred feathers. The hwarang the songs remember, before he is premier in a Tang hat.',
+		look: ['Two barred pheasant feathers on the jougwan', 'The gold crescent at the brow', 'Long hair loose past the shoulders'],
+		story: 'A hwarang of the royal Kim who fights beside Yushin, then serves four kings as general and as premier.',
+		board: '/ch_jukji.png',
+		...fig({
+			height: 1.76,
+			hair: 'loose',
+			headband: '#1f5a46',
+			head: { relic: 'jougwan-plume' },
+			inner: '#1f5a46',
+			under: { color: '#1f5a46', hem: 0.04 },
+			trousers: { color: '#1f5a46', wide: 0.11 },
+			robe: { color: '#d4566a', hem: 0.38, flare: 0.08, collar: 'right', trim: '#1f5a46', trimW: 0.04, sleeve: 0.14, sleeveColor: '#24302a' },
+			belt: { kind: 'sash', color: '#1f5a46' },
+			shoes: { color: BLACK, boot: 0.3 }
+		})
+	},
+	{
+		id: 'alchun',
+		unique: true,
+		nation: 'silla',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Alchun',
+		ko: '알천',
+		status: 'fictional',
+		date: 'b. 596',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Samguk Sagi 5 (Alcheon, Sangdaedeung, who refused the throne in 654 and named Chunchu)',
+		note: 'Teal silk over a rust-red robe, a dark sash, and a dark band tied round the greying hair: the councillor’s dress, no cap. The chronicle gives him a red scar at the left temple, a tiger-catcher’s.',
+		look: ['Teal over rust red, the colours of no faction', 'The dark headband over grey hair', 'A thin goatee'],
+		story: 'Bidam and Yushin’s yard-mate, the one who stood in the middle. Offered the throne in 654, he gives it to Chunchu.',
+		board: '/ch_alchun.png',
+		...fig({
+			build: 'heroic',
+			height: 1.78,
+			hair: 'topknot',
+			hairColor: '#6e6c6a',
+			beard: 0.03,
+			headband: '#26303a',
+			inner: '#9a3a32',
+			trousers: { color: '#7a2e28', wide: 0.11 },
+			robe: { color: '#1e7f8c', hem: 0.1, flare: 0.14, collar: 'open', trim: '#18666f', trimW: 0.04, sleeve: 0.28 },
+			under: { color: '#9a3a32', hem: 0.08 },
+			belt: { kind: 'sash', color: '#22201f', tails: 2 },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'kingmu',
+		unique: true,
+		nation: 'baekje',
+		category: 'royal',
+		mount: 'mannequin',
+		en: 'King Mu',
+		ko: '무왕',
+		status: 'fictional',
+		date: '561–641; r. 600–641',
+		size: 'Figure 1.78 m',
+		where: 'The chronicle’s board; Samguk Sagi 27 (Mu, who built Mireuksa); Samguk Yusa 2 (Seodong and Princess Seonhwa)',
+		note: 'Crimson court robe over a cream inner collar, a dark sash and nothing on his head but a high topknot: the old king grinning at a gate he means to take. He rode at the front against Silla for forty years, and built the greatest temple of the age at Iksan.',
+		look: ['A bare topknot, no crown', 'The cream collar standing inside the crimson', 'A smiling moustache and a short pointed beard'],
+		story: 'Euija’s father. Forty-one years on the throne, most of them at war with Silla; in the Seodong song he wins a Silla princess by a children’s rhyme.',
+		board: '/ch_mu.png',
+		...fig({
+			build: 'heroic',
+			height: 1.78,
+			hair: 'topknot',
+			hairColor: '#7a7774',
+			beard: 0.06,
+			inner: '#ece3cc',
+			trousers: { color: '#5a1418', wide: 0.11 },
+			robe: { color: '#a8211f', hem: 0.08, flare: 0.14, collar: 'right', trim: '#ece3cc', trimW: 0.05, sleeve: 0.3 },
+			belt: { kind: 'sash', color: '#4a2a22', tails: 2 },
+			shoes: { color: BLACK }
+		})
+	},
+	{
+		id: 'namseng',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Yeon Namseng',
+		ko: '연남생',
+		status: 'fictional',
+		date: '634–679',
+		size: 'Figure 1.80 m; sword 90 cm',
+		where: 'The chronicle’s board; Samguk Sagi 49; his epitaph (Luoyang, 679)',
+		note: 'Grey steel lamellae laced in red, a red scarf knotted at the throat and a red sash: his father’s colours, and one ring-pommel sword where his father wore five. A tight high bun and two short strands at the temples.',
+		look: ['The red scarf knot at the throat', 'One sword, never five', 'Two short strands loose at the temples'],
+		story: 'Gesomun’s eldest and heir. Shut out of Pyongyang by his brothers in 666, he goes over to Tang and leads its armies home.',
+		yaw: 0.4,
+		board: '/ch_yeon_namseng.png',
+		...fig({
+			build: 'heroic',
+			height: 1.8,
+			hair: 'topknot',
+			beard: 0.025,
+			inner: '#a8191f',
+			trousers: { color: '#8d1217', wide: 0.11 },
+			robe: { color: '#8d1217', hem: 0.36, flare: 0.07, collar: 'right', trim: '#6a1014', sleeve: 0.08 },
+			armor: { kind: 'lamellar', look: 'steel', cord: '#a8191f', skirt: 0.52, shoulders: true, arms: true },
+			belt: { kind: 'sash', color: '#b3201f', tails: 2 },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [atHip('hwandudaedo', 1.14)]
+		})
+	},
+	{
+		id: 'talhae',
+		unique: true,
+		nation: 'myth',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Suk Talhae',
+		ko: '석탈해',
+		status: 'fictional',
+		date: 'Trad. r. 57–80',
+		size: 'Figure 1.76 m; crown 32.5 cm',
+		where: 'The chronicle’s board; Samguk Sagi 1 and Samguk Yusa 1 (Talhae, from Dapana, the chest at Ajinpo, the whetstones and charcoal)',
+		note: 'Purple over magenta, a white collar, gold-patterned panels down the front and the Silla gold crown, and a black patch over the right eye. The con man from beyond the sea who became the fourth king of Silla and never stopped enjoying the joke. The eye is the chronicle’s; the chest, the magpie and the smith-craft are the histories’.',
+		look: ['The patch over the right eye', 'Purple over-robe, magenta beneath, gold panels at the front', 'Hair tied low under the crown, a short goatee'],
+		story: 'Set adrift in a chest, raised by Grandma Ajin, taught the fire at Suro’s forges. He tricks Hogong out of his house, marries Namhae’s daughter and takes the throne in 57. The founder of the Seok, the third royal house.',
+		tie: 'silla',
+		board: '/ch_talhae_king.png',
+		...fig({
+			height: 1.76,
+			beard: 0.025,
+			head: { relic: 'silla' },
+			mask: { kind: 'patch', color: '#0e0d10' },
+			inner: '#f3efe6',
+			under: { color: '#b22a5c', hem: 0.05 },
+			trousers: { color: '#7a1a3c', wide: 0.11 },
+			robe: { color: '#4a2a7a', hem: 0.06, flare: 0.16, collar: 'open', trim: '#e3c4a0', trimW: 0.07, fret: '#c8962e', sleeve: 0.3 },
+			belt: { kind: 'sash', color: '#b22a5c' },
+			shoes: { color: BLACK, toe: true }
+		})
+	},
+	{
+		id: 'alji',
+		unique: true,
+		nation: 'myth',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Kim Alji',
+		ko: '김알지',
+		status: 'fictional',
+		date: 'Trad. found 65 CE',
+		size: 'Figure 1.02 m',
+		where: 'The chronicle’s description; Samguk Sagi 1 and Samguk Yusa 1 (the gold box in the Sirim wood, the white rooster, Gyerim)',
+		note: 'A small boy wrapped in white silk edged with gold thread, as he came out of the gold box under the white rooster: the smallest figure in the hall. From him come the Kim of Gyeongju, and so Sunduk, Chunchu and every king of Silla after.',
+		look: ['White silk with a thin gold edge, nothing else', 'A tiny tuft of hair on top'],
+		story: 'Found by Talhae’s men in a gold box in the Sirim wood in Talhae’s ninth year. Talhae raises him as a son; his name means child, and his house is named for the gold.',
+		tie: 'silla',
+		...fig({
+			build: 'child',
+			height: 1.02,
+			hair: 'topknot',
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.09 },
+			robe: { color: '#f4f0e6', hem: 0.08, flare: 0.1, collar: 'right', trim: '#d9b45a', trimW: 0.02, sleeve: 0.14 },
+			belt: { kind: 'sash', color: '#efe9da' },
+			shoes: { color: '#efe9da' }
+		})
 	}
 ];
+
 
 /** Who stands first among their neighbours in a row: the story's present (the wars of the 640s to 660s), then its flashbacks, then the gods by realm, each list the most important first. Types follow. */
 const NOW = [
 	// Silla: the king's house, the queen and her rebel, then the generals, father beside son
-	'chunchu', 'munhee', 'munmu', 'sunduk', 'bidam', 'yushin', 'seohyeon', 'gwanchang', 'sona',
-	'gesomun', 'bojang', 'yeongnyu', 'gyebek', 'euija',
+	'chunchu', 'munhee', 'munmu', 'sunduk', 'jinduk', 'yongsu', 'chunmyung', 'gotaso', 'bidam', 'alchun', 'yushin', 'seohyeon', 'gwanchang', 'sona', 'pumsuk', 'jukji',
+	'gesomun', 'namseng', 'bojang', 'yeongnyu', 'gyebek', 'euija',
 	'taizong', 'gaozong', 'wu-zetian', 'xue-rengui',
 	'saimei', 'tenji', 'kotoku', 'takutsu', 'abe', 'hayato-chief', 'hayato-spear', 'emishi',
 	'wonhyo', 'uisang', 'dochim', 'gukmu', 'yuridora', 'taizong-mian', 'tibetan-envoy', 'persian-envoy'
 ];
-const THEN = ['gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
+const THEN = ['jinpyung', 'kingmu', 'gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
 	// the North, each people together
 	'malgal-chief', 'malgal-warrior', 'sushen', 'khitan-chief', 'khitan-warrior'
 ];
@@ -4327,7 +4678,7 @@ const MYTH = [
 	'dragonking', 'rabbitking',
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
-	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
+	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
 	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
 	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
 ];
@@ -4354,10 +4705,56 @@ const TIES: Record<string, Nation> = {
 };
 /** Hard to place under any one kingdom: the peoples of the far west, Old Joseon, and the Samarkand envoys whom the scholars give to Goguryeo or to Silla. */
 const OTHER = ['afrasiyab-envoy', 'joseon-man', 'tibetan-envoy', 'persian-envoy'];
+/**
+ * The houses of the hall's people. Under the nation sort a family stands together in its row, where
+ * its first member would stand, with its name on the floor before it. The royal clans are named as
+ * the wiki names them; a house is a mother or father and their own.
+ */
+const FAMILIES: Record<string, { en: string; ko: string }> = {
+	'gyeongju-kim': { en: 'Surabol Kim', ko: '경주 김씨' },
+	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨' },
+	mishil: { en: 'Mishil’s House', ko: '미실 일가' },
+	park: { en: 'Park', ko: '박씨' },
+	seok: { en: 'Seok', ko: '석씨' },
+	buyeo: { en: 'Buyeo', ko: '부여씨' },
+	go: { en: 'Go', ko: '고씨' },
+	yeon: { en: 'Yeon', ko: '연씨' },
+	geumwa: { en: 'House of Geumwa', ko: '금와 일가' },
+	li: { en: 'House of Li', ko: '당 황실' },
+	yamato: { en: 'Yamato House', ko: '왜 왕실' },
+	jumong: { en: 'House of Jumong', ko: '주몽 일가' },
+	dangun: { en: 'House of Dangun', ko: '단군 일가' },
+	'three-clans': { en: 'The Three Clans', ko: '삼성' },
+	habek: { en: 'House of Habek', ko: '하백 일가' }
+};
+const FAMILY_OF: Record<string, string> = {
+	// Silla's royal Kim, from the boy in the gold box to Munmu; Pumsuk and Jukji are of the same blood
+	alji: 'gyeongju-kim', jinpyung: 'gyeongju-kim', sunduk: 'gyeongju-kim', jinduk: 'gyeongju-kim', chunmyung: 'gyeongju-kim', yongsu: 'gyeongju-kim',
+	chunchu: 'gyeongju-kim', munmu: 'gyeongju-kim', gotaso: 'gyeongju-kim', pumsuk: 'gyeongju-kim', jukji: 'gyeongju-kim',
+	// the Kim of Gaya, Suro's line: Muryuk, his son Seohyeon, and Seohyeon's children Yushin and Munhee
+	suro: 'gaya-kim', heo: 'gaya-kim', muryuk: 'gaya-kim', seohyeon: 'gaya-kim', yushin: 'gaya-kim', munhee: 'gaya-kim',
+	mishil: 'mishil', bidam: 'mishil',
+	hyukgose: 'park', alyoung: 'park', momal: 'park',
+	talhae: 'seok',
+	kingmu: 'buyeo', euija: 'buyeo', gunchogo: 'buyeo',
+	yeongnyu: 'go', bojang: 'go', gwanggeto: 'go',
+	gesomun: 'yeon', namseng: 'yeon',
+	geumwa: 'geumwa', daeso: 'geumwa', galsa: 'geumwa',
+	taizong: 'li', 'taizong-mian': 'li', gaozong: 'li', 'wu-zetian': 'li',
+	saimei: 'yamato', tenji: 'yamato', kotoku: 'yamato',
+	jumong: 'jumong', sosuno: 'jumong', onjo: 'jumong', biryu: 'jumong',
+	ungnyeo: 'dangun', dangun: 'dangun',
+	'go-eulna': 'three-clans', 'yang-eulna': 'three-clans', 'bu-eulna': 'three-clans',
+	habek: 'habek', yuhwa: 'habek', hwahye: 'habek', wihye: 'habek'
+};
+/** Silla stands in two rows; these stand in the other one than their dress would put them, so a family keeps to one row: Munhee beside her brother, Momal with the hwarang. */
+const SILLA_ROW: Record<string, string> = { munhee: 'armour', momal: 'daily' };
 for (const ex of EXHIBITS) {
 	if (CORNERS[ex.id]) ex.group = CORNERS[ex.id];
 	if (TIES[ex.id]) ex.tie = TIES[ex.id];
 	if (OTHER.includes(ex.id)) ex.realm = 'other';
+	if (SILLA_ROW[ex.id]) ex.realm = SILLA_ROW[ex.id];
+	if (FAMILY_OF[ex.id]) ex.family = FAMILY_OF[ex.id];
 }
 
 const ATTIRE: HallSpec = {
@@ -4376,6 +4773,7 @@ const ATTIRE: HallSpec = {
 		armour: { en: 'Armour', ko: '갑옷', sign: { en: 'Armour', ko: '갑옷' } },
 		envoys: { en: 'Envoys', ko: '사신', sign: { en: 'Envoys', ko: '사신' } }
 	},
+	families: FAMILIES,
 	nationRows: [
 		{ nations: ['silla'], categories: ['royal', 'court', 'women'], en: 'Silla', ko: '신라' },
 		{ nations: ['silla'], categories: ['daily', 'armour', 'faith', 'envoys'], en: 'Silla', ko: '신라' },

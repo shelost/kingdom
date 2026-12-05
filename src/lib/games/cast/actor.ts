@@ -215,7 +215,18 @@ export function makeActor(who: string | Dress, o: ActorOpts = {}): Actor {
 			tails2.rotation.x = 0.5;
 			J.head.add(band, tails, tails2);
 		}
-		if (look.mask) {
+		if (look.mask?.kind === 'patch') {
+			// a cord round the head and a patch over the right eye
+			const mat = cloth(look.mask.color, 0.7);
+			const cord = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.094, 0.093, 0.007, 28, 1, true)), mat);
+			cord.scale.set(1, 1, 1.1);
+			cord.position.set(0, 0.112, 0.002);
+			const patch = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 12, 8)), mat);
+			patch.scale.set(0.02, 0.017, 0.008);
+			patch.position.set(-0.034, 0.108, 0.094);
+			patch.rotation.y = -0.36;
+			J.head.add(cord, patch);
+		} else if (look.mask) {
 			const y = look.mask.kind === 'eyeband' ? 0.108 : 0.04;
 			const band = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.093, 0.091, look.mask.kind === 'eyeband' ? 0.034 : 0.06, 28, 1, true)), cloth(look.mask.color, 0.7));
 			band.scale.set(1, 1, 1.1);

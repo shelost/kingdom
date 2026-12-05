@@ -17,8 +17,10 @@
 		position = [0, 0, 0],
 		rotation = [0, 0, 0],
 		lift = 0.035,
+		rise = 0.22,
 		order = 0,
 		still = false,
+		hit = true,
 		children
 	}: {
 		id: string;
@@ -29,9 +31,13 @@
 		position?: [number, number, number];
 		rotation?: [number, number, number];
 		lift?: number;
+		/** How far below its place it starts its entrance. */
+		rise?: number;
 		/** Its place in the entrance, earliest first. */
 		order?: number;
 		still?: boolean;
+		/** Whether the piece catches the pointer as one box. Off when its parts take the pointer themselves. */
+		hit?: boolean;
 		children: Snippet;
 	} = $props();
 
@@ -56,8 +62,8 @@
 			age += delta;
 			const entering = still ? 1 : Math.min(1, Math.max(0, (age - 0.15 - order * 0.07) / 0.9));
 			/* Ease out of the floor, then settle on a spring while hovered. */
-			const rise = 1 - Math.pow(1 - entering, 3);
-			const goal = (hovered === id ? lift : 0) - (1 - rise) * 0.22;
+			const up = 1 - Math.pow(1 - entering, 3);
+			const goal = (hovered === id ? lift : 0) - (1 - up) * rise;
 			const gap = goal - raised.position.y;
 			if (Math.abs(gap) < 1e-5 && Math.abs(speed) < 1e-5 && entering >= 1) return;
 			if (still) {
@@ -66,7 +72,7 @@
 				speed += (170 * gap - 2 * Math.sqrt(170) * speed) * Math.min(delta, 1 / 30);
 				raised.position.y += speed * Math.min(delta, 1 / 30);
 			}
-			raised.scale.setScalar(0.92 + 0.08 * rise);
+			raised.scale.setScalar(0.92 + 0.08 * up);
 			invalidate();
 		},
 		{ autoInvalidate: false }
@@ -77,18 +83,20 @@
 	<T.Group bind:ref={raised}>
 		{@render children()}
 	</T.Group>
-	<T.Mesh
-		geometry={box}
-		material={hidden}
-		position.y={size[1] / 2}
-		onclick={(e: { stopPropagation: () => void }) => {
-			e.stopPropagation();
-			onpick(id);
-		}}
-		onpointerenter={(e: { stopPropagation: () => void }) => {
-			e.stopPropagation();
-			onhover(id);
-		}}
-		onpointerleave={() => hovered === id && onhover(null)}
-	/>
+	{#if hit}
+		<T.Mesh
+			geometry={box}
+			material={hidden}
+			position.y={size[1] / 2}
+			onclick={(e: { stopPropagation: () => void }) => {
+				e.stopPropagation();
+				onpick(id);
+			}}
+			onpointerenter={(e: { stopPropagation: () => void }) => {
+				e.stopPropagation();
+				onhover(id);
+			}}
+			onpointerleave={() => hovered === id && onhover(null)}
+		/>
+	{/if}
 </T.Group>

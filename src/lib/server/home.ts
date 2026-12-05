@@ -4,17 +4,20 @@
  * of the multi-megabyte story bundle. Built once per server instance.
  */
 import { dev } from '$app/environment';
-import { VOLUMES } from '$lib/books';
+import { SHELVES, VOLUMES, restPose } from '$lib/books';
 import { lineNear } from '$lib/comicSay';
+import { isLoveEpisode } from '$lib/loveEpisodes';
+import { stillMood } from '$lib/sceneMood';
 import { PARTS, EPISODE_TOTAL, STORY_RANGE } from '$lib/episodeDirectory';
 import { storyImg } from '$lib/img';
 import { avatarOf, byId, KINGDOMS, nameOf, PROFILES, type Person } from '$lib/people';
 import { volumeCover } from '$lib/posters.svelte';
 import { episodes, episodeNavLabel, episodeQueryId } from '$lib/reading.svelte';
+import { entryId } from '$lib/story';
 import { spineColor } from '$lib/spine.svelte';
 import { type Block } from '$lib/story';
 import { chapters } from '$lib/storyFull';
-import { partStills, storyStills } from '$lib/thumbnail.svelte';
+import { episodeStills, partStills, storyStills } from '$lib/thumbnail.svelte';
 import { WORLD_PLACES, WORLD_STILLS, WORLD_WIKI, WORLD_WORDS } from '$lib/worldAtlas';
 
 type Copy = { en: string; ko: string };
@@ -37,7 +40,27 @@ export type HomeFace = { id: string; name: string; korean?: string; title?: stri
 
 export type HomeKingdom = { id: string; label: string; korean?: string; color: string; flag?: string; people: number };
 
-export type HomeVolume = { id: string; number: number; title: Copy; cover?: string; spine: string; ink: string };
+export type HomeVolume = {
+	id: string;
+	number: number;
+	title: Copy;
+	cover?: string;
+	spine: string;
+	ink: string;
+	/** Width, height and spine depth, as the read page's shelf has them. */
+	size: [number, number, number];
+	/** Where the read page's shelf stands it (centre of the book), and its turn. */
+	at: [number, number, number];
+	yaw: number;
+	/** `?ep=` of every episode inside, so the page can find the volume being read. */
+	eps: string[];
+};
+
+/** One board of the read page's shelf: the top of the board, and how wide its row of books runs. */
+export type HomeShelf = { y: number; width: number };
+
+/** A still from a love scene the default experience can show, and the episode it opens. */
+export type HomeRomance = { src: string; ep: string; title: Copy };
 
 export type HomeData = {
 	stats: {
@@ -56,6 +79,8 @@ export type HomeData = {
 	cast: HomeFace[];
 	kingdoms: HomeKingdom[];
 	volumes: HomeVolume[];
+	shelves: HomeShelf[];
+	romance: HomeRomance[];
 };
 
 const still = (src: string) => storyImg(src, { kind: 'cue', widths: [640] }).src;
@@ -89,6 +114,33 @@ function leadCast(n: number): HomeFace[] {
 		if (faces.length === n) break;
 	}
 	return faces;
+}
+
+/**
+ * Love scenes the default experience can show: one landscape still from each love episode (♡),
+ * a romance still if it has one, then romance stills from the rest; never the Intimate art.
+ * Spread evenly across the chronicle.
+ */
+function romanceStills(n: number): HomeRomance[] {
+	const loves: HomeRomance[] = [];
+	const others: HomeRomance[] = [];
+	for (const chapter of chapters)
+		for (const entry of chapter.entries) {
+			const eid = entryId(chapter.id, entry.title);
+			const ep = episodes.find((e) => e.kind === 'entry' && e.id === eid);
+			const shown = episodeStills(entry, eid, 6).filter((t) => !t.slot.nsfw);
+			const love = isLoveEpisode(eid);
+			const pick = shown.find((t) => stillMood(t.slot) === 'romance') ?? (love ? shown[0] : undefined);
+			if (!pick) continue;
+			(love ? loves : others).push({
+				src: still(pick.src),
+				ep: ep ? episodeQueryId(ep) : eid,
+				title: ep ? { en: episodeNavLabel(ep, false), ko: episodeNavLabel(ep, true) } : { en: entry.title, ko: entry.title }
+			});
+		}
+	const found = [...loves, ...others];
+	if (found.length <= n) return found;
+	return Array.from({ length: n }, (_, i) => found[Math.floor(((i + 0.5) * found.length) / n)]);
 }
 
 function buildHome(): HomeData {
@@ -143,14 +195,23 @@ function buildHome(): HomeData {
 			flag: KINGDOMS[id].flag,
 			people: mortals.filter((p) => p.kingdom === id).length
 		})),
-		volumes: VOLUMES.slice(0, 12).map((v) => ({
-			id: v.id,
-			number: v.number,
-			title: { en: v.title, ko: v.ko || v.title },
-			cover: volumeCover(v.id),
-			spine: spineColor(v.id),
-			ink: v.spineInk
-		}))
+		volumes: VOLUMES.map((v) => {
+			const pose = restPose(v.id);
+			return {
+				id: v.id,
+				number: v.number,
+				title: { en: v.title, ko: v.ko || v.title },
+				cover: volumeCover(v.id),
+				spine: spineColor(v.id),
+				ink: v.spineInk,
+				size: [v.w, v.h, v.d] as [number, number, number],
+				at: pose.position,
+				yaw: pose.rotation[1],
+				eps: v.chapters.map((c) => c.queryId)
+			};
+		}),
+		shelves: SHELVES.map((b) => ({ y: b.y, width: b.width })),
+		romance: romanceStills(4)
 	};
 }
 
