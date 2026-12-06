@@ -2,20 +2,29 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { disposeFlowers, flowerBasket, GUDEOK } from '../build/flowerModels';
 import { humanFace } from './humanFace';
-import type { FaceId } from './sculptFace';
+import { facePainter, type FaceId, type FacePainter } from './sculptFace';
 import { mover, type MoveId, type Mover } from './sculptMotion';
 
 /**
- * Hallakgungi as the stage shows him: a real figure, the MakeHuman boy (CC0; a Korean boy of fifteen
- * with the sculpt's almond eyes), with his own skeleton, five-fingered hands and face, dressed to look
- * like Heewon's Rodin sculpt of him (scripts/blender/dress-human.py): white underwear (속바지), a white
- * inner robe (속포), the trousers (baji), the green po and the boots in the sculpt's own cut and
- * colours, the sculpt's hair and a cloth headband, each a mesh of its own on the one skeleton; with
+ * Hallakgungi as a figure that moves, in the two builds the stage keeps of him. Both stand on one
+ * skeleton and are driven the same way, so the stage can show either, or both side by side:
  *
- * - a face that moves: MakeHuman's expression units set for each face, a blink, and eyes on bones of
- *   their own that look toward the camera (humanFace.ts);
- * - hands that close: the fingers curl a little at rest and grip the flower he carries;
- * - poses and loops made by hand on its skeleton, and clips from Quaternius's Universal Animation
+ * - `layered`: Heewon's sculpt of him (made from the chronicle's sheet with the image-to-3D tool
+ *   Rodin), cleaned, reduced and rigged by scripts/blender/rig-sculpt.py, then dressed in layers by
+ *   scripts/blender/dress-sculpt.py: a body of his own in white underwear (속바지), the sculpt's head,
+ *   a white inner robe (속포), the trousers (baji), the green po, the boots and a cloth headband,
+ *   each a mesh of its own. His face is painted and repainted (sculptFace.ts).
+ * - `human`: the MakeHuman boy (CC0; a Korean boy of fifteen with the sculpt's almond eyes), with
+ *   five-fingered hands and a face of expression units, blink and eye bones (humanFace.ts), dressed
+ *   to look like the sculpt by scripts/blender/dress-human.py.
+ * - `tailored` and `tailored-human`: the MakeHuman body again, with garments cut for it as clean
+ *   sheets while it stands with its arms out, woven with a cloth texture and bound to the bones under
+ *   them (scripts/blender/tailor-human.py). `tailored` wears the sculpt's head and painted face on a
+ *   neck of its own; `tailored-human` the MakeHuman head with its expression units and eye bones.
+ *
+ * Either way he has:
+ *
+ * - poses and loops made by hand on the skeleton, and clips from Quaternius's Universal Animation
  *   Library (CC0) fitted to it (sculptMotion.ts, sculptClips.ts);
  * - the gardener's basket: the relic hall's own, a Jeju 구덕 full of the flowers of the Western
  *   Flower Field (the same flowers the hall of flowers stands), in place of the sculpt's basket;
@@ -26,7 +35,18 @@ import { mover, type MoveId, type Mover } from './sculptMotion';
  * Figure space throughout: x his left, y up, z forward, metres, the soles at 0.
  */
 
-const URL = '/models/cast/hallakgungi-boy.glb';
+export type SculptKind = 'layered' | 'human' | 'tailored' | 'tailored-human';
+
+const URLS: Record<SculptKind, string> = {
+	layered: '/models/cast/hallakgungi-dressed.glb',
+	human: '/models/cast/hallakgungi-boy.glb',
+	tailored: '/models/cast/hallakgungi-tailored.glb',
+	'tailored-human': '/models/cast/hallakgungi-tailored-human.glb'
+};
+/** Which builds wear the sculpt's head, with its painted face; the others have a face of expression units. */
+const PAINTED: readonly SculptKind[] = ['layered', 'tailored'];
+const FACE_REF = '/models/cast/hallakgungi-face.png';
+const FACE_MASK = '/models/cast/hallakgungi-face-mask.png';
 
 /** The 구덕 on his back, in figure space: where its foot sits and how it is turned. */
 const BASKET_ON_BACK = { at: new THREE.Vector3(-0.05, 0.86, -0.27), turn: new THREE.Euler(-0.32, 0, 0) };
@@ -61,12 +81,18 @@ export const DRESS_LIST: { id: DressLevel; en: string; ko: string }[] = [
 ];
 
 /**
- * The layers each level hides (mesh names written by dress-human.py). The skin that always shows
- * (head, neck and hands: `skin`) is a mesh apart from the rest of the body (`body`), which is hidden
- * while the clothes cover it, so no bare skin pokes through a robe as he moves.
+ * The layers each level hides (mesh names written by the dress scripts), so no bare skin pokes
+ * through a robe as he moves. `layered`: while he is dressed only the body's hands show (`hands`, a
+ * copy of them); in his underwear the whole body shows instead. `human`: the skin that always shows
+ * (head, neck and hands: `skin`) is a mesh apart from the rest of the body (`body`).
  */
-const OFF: Record<DressLevel, string[]> = { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] };
-const LAYERS = ['body', 'po', 'inner', 'baji'];
+const OFF: Record<SculptKind, Record<DressLevel, string[]>> = {
+	layered: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji', 'hands'] },
+	human: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] },
+	tailored: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] },
+	'tailored-human': { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] }
+};
+const LAYERS = ['body', 'hands', 'po', 'inner', 'baji'];
 
 /** How far each finger joint curls (radians, about the joint's own hinge): relaxed, and gripping. */
 const CURL_REST = [0.25, 0.3, 0.2];
@@ -95,7 +121,7 @@ export type Sculpt = {
  * it. A layer with no texture (the body, the underwear, the inner robe, the trousers under the po, the
  * headband) is one flat colour, lit a little from within the same way.
  */
-function skinMaterial(old: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+function skinMaterial(old: THREE.MeshStandardMaterial, face: FacePainter | null = null): THREE.MeshStandardMaterial {
 	const eye = old.name.startsWith('eye');
 	const mat = new THREE.MeshStandardMaterial({
 		map: old.map,
@@ -109,6 +135,51 @@ function skinMaterial(old: THREE.MeshStandardMaterial): THREE.MeshStandardMateri
 	});
 	mat.userData.owned = true;
 	if (mat.map) mat.map.userData.owned = true;
+	if (!face) return mat;
+	// the painted face, laid over the head's own paint where the head's mask allows it
+	const faceMap = { value: face.texture };
+	mat.onBeforeCompile = (shader) => {
+		shader.uniforms.faceMap = faceMap;
+		shader.vertexShader = shader.vertexShader
+			.replace(
+				'#include <common>',
+				'#include <common>\nattribute vec2 faceUv;\nattribute vec4 faceMask;\nvarying vec2 vFaceUv;\nvarying float vFaceMask;'
+			)
+			.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFaceUv = faceUv;\nvFaceMask = faceMask.r;');
+		shader.fragmentShader = shader.fragmentShader
+			.replace('#include <common>', '#include <common>\nuniform sampler2D faceMap;\nvarying vec2 vFaceUv;\nvarying float vFaceMask;\nfloat faceK;\nvec4 facePx;')
+			.replace(
+				'#include <map_fragment>',
+				[
+					'#include <map_fragment>',
+					'facePx = texture2D(faceMap, vFaceUv);',
+					'vec2 faceIn = step(vec2(0.0), vFaceUv) * step(vFaceUv, vec2(1.0));',
+					'faceK = facePx.a * smoothstep(0.55, 0.95, vFaceMask) * faceIn.x * faceIn.y;',
+					'diffuseColor.rgb = mix(diffuseColor.rgb, facePx.rgb, faceK);'
+				].join('\n')
+			)
+			.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance = mix(totalEmissiveRadiance, facePx.rgb * emissive, faceK);');
+	};
+	mat.customProgramCacheKey = () => 'sculpt-face';
+	return mat;
+}
+
+/** Woven cloth (the tailored builds): its weave is a tiling colour and a relief, lit by the stage. */
+function clothMaterial(old: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+	const mat = new THREE.MeshStandardMaterial({
+		map: old.map,
+		normalMap: old.normalMap,
+		roughness: 0.86,
+		metalness: 0,
+		emissive: '#ffffff',
+		emissiveMap: old.map,
+		emissiveIntensity: 0.12,
+		side: THREE.DoubleSide
+	});
+	mat.normalScale.copy(old.normalScale);
+	mat.userData.owned = true;
+	if (mat.map) mat.map.userData.owned = true;
+	if (mat.normalMap) mat.normalMap.userData.owned = true;
 	return mat;
 }
 
@@ -128,10 +199,18 @@ function bloomMaterial(old: THREE.MeshStandardMaterial): THREE.MeshStandardMater
 
 // --- the figure ---------------------------------------------------------------------------------
 
-export async function loadSculpt(): Promise<Sculpt> {
-	const gltf = await new GLTFLoader().loadAsync(URL);
+export async function loadSculpt(kind: SculptKind = 'layered'): Promise<Sculpt> {
+	const [gltf, painter] = await Promise.all([
+		new GLTFLoader().loadAsync(URLS[kind]),
+		PAINTED.includes(kind)
+			? facePainter(FACE_REF, FACE_MASK).catch((e) => {
+					console.warn('stage: the face did not paint', e);
+					return null;
+				})
+			: null
+	]);
 	const group = new THREE.Group();
-	group.name = 'hallakgungi-sculpt';
+	group.name = `hallakgungi-${kind}`;
 	const body = gltf.scene;
 	group.add(body);
 	let skeleton: THREE.Skeleton | null = null;
@@ -141,7 +220,18 @@ export async function loadSculpt(): Promise<Sculpt> {
 		if (!mesh.isMesh) return;
 		const old = mesh.material as THREE.MeshStandardMaterial;
 		olds.push(old);
-		mesh.material = old.name === 'bloom' ? bloomMaterial(old) : skinMaterial(old);
+		// the layered sculpt's head carries the painted face's projection and its mask
+		const g = mesh.geometry;
+		const uv1 = g.getAttribute('uv1');
+		const col = g.getAttribute('color');
+		const painted = !!(painter && uv1 && col);
+		if (painted) {
+			g.setAttribute('faceUv', uv1);
+			g.setAttribute('faceMask', col);
+			g.deleteAttribute('color');
+		}
+		mesh.material =
+			old.name === 'bloom' ? bloomMaterial(old) : old.name.startsWith('cloth-') ? clothMaterial(old) : skinMaterial(old, painted ? painter : null);
 		mesh.castShadow = true;
 		mesh.receiveShadow = true;
 		mesh.frustumCulled = false;
@@ -227,7 +317,9 @@ export async function loadSculpt(): Promise<Sculpt> {
 	};
 
 	const move: Mover = mover(sk, body);
-	const face = humanFace(body);
+	// the face: expression units and eye bones, or the painted face with its painted eyes
+	const units = PAINTED.includes(kind) ? null : humanFace(body);
+	let faceId: FaceId = 'calm';
 	// the finger joints, each with its rest turn and the hinge it bends on (its own x axis)
 	const hinge = new THREE.Vector3(1, 0, 0);
 	const fingers = (side: 'l' | 'r') =>
@@ -239,6 +331,7 @@ export async function loadSculpt(): Promise<Sculpt> {
 		).filter((x): x is { bone: THREE.Bone; joint: number } => !!x);
 	const thumbs = (side: 'l' | 'r') => [2, 3].map((j) => sk.getBoneByName(`thumb_0${j}_${side}`)).filter((b): b is THREE.Bone => !!b);
 	const hands = { l: { f: fingers('l'), t: thumbs('l') }, r: { f: fingers('r'), t: thumbs('r') } };
+	const fingered = hands.r.f.length > 0;
 	const qc = new THREE.Quaternion();
 	/** Curl a hand: 0 relaxed, 1 a closed grip. Runs after the move has posed the bones. */
 	const curl = (side: 'l' | 'r', grip: number) => {
@@ -259,7 +352,7 @@ export async function loadSculpt(): Promise<Sculpt> {
 			return move.id;
 		},
 		get face() {
-			return face.id;
+			return faceId;
 		},
 		get carrying() {
 			return carrying;
@@ -271,11 +364,15 @@ export async function loadSculpt(): Promise<Sculpt> {
 			dress = level;
 			for (const name of LAYERS) {
 				const o = layer(name);
-				if (o) o.visible = !OFF[level].includes(name);
+				if (o) o.visible = !OFF[kind][level].includes(name);
 			}
 		},
 		play: (id) => move.play(id),
-		feel: (id) => face.set(id),
+		feel(id) {
+			faceId = id;
+			units?.set(id);
+			painter?.set(id);
+		},
 		carry(on) {
 			carrying = on;
 		},
@@ -299,21 +396,32 @@ export async function loadSculpt(): Promise<Sculpt> {
 			const free = 1 - held * held * (3 - 2 * held);
 			if (free > 0 && move.byHand) move.add('lowerarm_r', ARM_DOWN.x * free, ARM_DOWN.y * free, ARM_DOWN.z * free);
 			// the eyes take what the head could not, and the face's own glance (shy looks down and away)
-			const own = face.tick(t, dt);
-			const eyeYaw = Math.max(-0.45, Math.min(0.45, (want - yaw) * lookW)) + own[1];
-			const eyeNod = Math.max(-0.25, Math.min(0.3, (wantNod - nod) * lookW)) + own[0];
-			move.add('eye_l', eyeNod, eyeYaw, 0);
-			move.add('eye_r', eyeNod, eyeYaw, 0);
+			if (units) {
+				const own = units.tick(t, dt);
+				const eyeYaw = Math.max(-0.45, Math.min(0.45, (want - yaw) * lookW)) + own[1];
+				const eyeNod = Math.max(-0.25, Math.min(0.3, (wantNod - nod) * lookW)) + own[0];
+				move.add('eye_l', eyeNod, eyeYaw, 0);
+				move.add('eye_r', eyeNod, eyeYaw, 0);
+			}
 			const root = move.tick(t, dt);
 			lookW = root.look;
 			// the right hand grips the flower while he carries it; both rest a little curled
-			curl('r', held * 0.85);
-			curl('l', 0);
+			if (fingered) {
+				curl('r', held * 0.85);
+				curl('l', 0);
+			}
 			body.position.set(0, root.y, root.z);
 			body.rotation.y = root.yaw;
 			place();
+			// painted eyes take what the head could not
+			if (painter) {
+				const left = (want - yaw) * root.look;
+				painter.gaze(Math.max(-9, Math.min(9, left * 22)), Math.max(-4, Math.min(5, (wantNod - nod) * 18)));
+				painter.tick(t, dt);
+			}
 		},
 		dispose() {
+			painter?.dispose();
 			// the basket's flowers share the flower kit's textures: they go the flower kit's way
 			basket.removeFromParent();
 			disposeFlowers(basket);
@@ -323,6 +431,7 @@ export async function loadSculpt(): Promise<Sculpt> {
 				mesh.geometry.dispose();
 				const m = mesh.material as THREE.MeshStandardMaterial;
 				m.map?.dispose();
+				m.normalMap?.dispose();
 				m.dispose();
 			});
 		}
