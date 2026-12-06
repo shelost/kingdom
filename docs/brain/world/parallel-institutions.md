@@ -16,7 +16,7 @@ order: 6
 | **The great houses** | Six Houses (육부) | Eight Great Clans (대성팔족) | Five Commanderies (오부) |
 | **Capital** | Surabol | Sabi | Pyongyang |
 | **Founder** | Hyukgose | Onjo | Jumong |
-| **What they are at heart** | Merchants | Scholars | Warriors |
+| **What they are at heart** | Scholars | Merchants | Warriors |
 | **How the council decides** | All must agree | A majority of houses | The king's last word, then Yeon's |
 
 The last row is not new: it restates the wiki entries for the three councils (`harmonycouncil`, `ministersassembly`, `highsummit` in `src/lib/people.ts`).
@@ -26,7 +26,7 @@ The last row is not new: it restates the wiki entries for the three councils (`h
 - **Signature craft**: Silla gold (the crowns), Baekje gilt bronze and tile, Goguryeo iron and horse armour.
 - **The court's new faith**: Silla makes Buddhism the state's, Baekje builds its temples abroad, Goguryeo turns to Daoism under Yeon.
 
-The heart row reads Silla merchants and Baekje scholars, in the order Heewon gave it. That sits against [The six layers](six-layers.md), which makes Baekje the richest. Check with Heewon before building on it.
+**The heart row** (Heewon, 2026-12-06): Baekje is the merchants, in keeping with [The six layers](six-layers.md), where Baekje is the richest. Goguryeo is the warriors. That leaves Silla the scholars.
 
 ## What is record and what is ours
 
