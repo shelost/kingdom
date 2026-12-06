@@ -35,7 +35,7 @@ export const DUELISTS: Duelist[] = [
 		cast: 'yushin',
 		name: { en: 'Kim Yushin', ko: '김유신' },
 		nation: { en: 'Silla', ko: '신라' },
-		trait: { en: 'The Tiger Sword: the thrust that ends his string bites deepest.', ko: '사인검: 연타를 맺는 찌르기가 가장 깊습니다.' },
+		trait: { en: 'The Treasure Sword: the thrust that ends his string bites deepest.', ko: '보검: 연타를 맺는 찌르기가 가장 깊습니다.' },
 		motif: 'yushin',
 		rank: 98,
 		health: 104,

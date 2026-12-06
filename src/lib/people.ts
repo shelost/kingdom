@@ -15,6 +15,7 @@ import { FLOWERS } from '$lib/flowers';
 import { INSTRUMENTS } from '$lib/instruments';
 import { CLOTHING } from '$lib/clothing';
 import { RELICS } from '$lib/relics';
+import { SAMHAN_CULTURE } from '$lib/samhanCulture';
 import { EVENT_PROFILES } from '$lib/events';
 import { CIVILIZATIONS } from '$lib/civilizations';
 import { PERSONA_META } from '$lib/personaMeta';
@@ -1677,7 +1678,7 @@ export const PEOPLE: Person[] = [
 			'Confident, extraverted, royal. Euija talks to the whole hall even when he is answering one man. He laughs at his own jokes first, praises and threatens in the same breath, and ends on a short order that nobody takes for a joke. He never hedges, apologises or explains himself twice. His humour is royal and earthy: proverbs, farmyard idioms, nicknames, toasts (“Why use an ox-cleaver to kill a chicken?”). When he teaches he makes a show of it, with a question (“Do you know what a country is?”), one bold answer and a grin (“Let us make an interesting one!”), and he does that once a scene at most. Bored, he cuts people off; drunk, he gets louder and sloppier. Korean: royal 반말 to his court and his generals (-느냐, -거라; 과인 on state occasions), a ringing 하오체 to the people and to foreign rulers until he decides they are beneath him. English prefers a Greek-rooted word when English has a pair (drama, crisis, harmony, method, monarch, chorus). His jokes stay farmyard. When he quotes, it is a Buddhist scripture or the Spring and Autumn, never a Tang edict and never Jumong’s myth as belief.',
 		personality: ['confident', 'extraverted', 'royal', 'story-weaver', 'openly sensual', 'mocks gods as props', 'soft spot for Gyebek'],
 		arc: 'Palace-raised into cynicism, Euija learns early that a kingdom is a story its people agree on — and that gods are props for obedience. He is the most calculating of the age: he teaches Gyebek and Gesomun how courts actually work, laughs when Gesomun cites Jumong’s sun-god blood as fact, keeps a soft spot for Gyebek as the one man unstained by the game, and indulges appetite the way only a prince who never had to wait can. Where Chunchu’s page keeps one heir in focus and Yeon leaves three, Euija breeds fifty-odd sons and five who matter — Yung, Tae, Hyo, Prince Yun, Pung — each already half-claimed by a mother’s clan. He takes Daeya, humiliates Silla, purges the Great Clans, seats forty-odd of his own sons — fifty-plus in the house by the wine years — then the story eats him. Of that swarm the chronicle keeps five: Yung, Tae, Hyo, Prince Yun (Buyeo Yun — not Yeon Gesomun), and Pung. The rest are Assembly furniture. With no rivals left he seals the palace — the clans having already shipped his truth-teller to Tamla while he mourned — starves the other, and dies in Chang’an screaming Chunchu’s name.',
-		blade: 'Ring-pommel tiger sword — gold tiger on the pommel; worn for ceremony more than blood.',
+		blade: 'Ring-pommel treasure sword (보검) — gold on the pommel; worn for ceremony more than blood.',
 		events: [
 			{ year: 640, label: 'Named crown prince at forty — after years of Satek favour for his younger half-brother Gyogi.' },
 			{ year: 640, label: 'Wins from Mu the right to name any royal condolence embassy to Yamato; writes Gyogi and Kimi on the list early.' },
@@ -5125,6 +5126,7 @@ export const PEOPLE: Person[] = [
 		kingdom: 'tang',
 		died: 655,
 		tagline: 'The Red Dragon: a prince of the Turkic royal house, riding for the Heavenly Qaghan.',
+		blade: 'The Red Dragon sabre (적룡도 · 刀) — second of the Four Great Weapons: one curved edge, a gold dragon let into the flat, red ribbons through the ring.',
 		quote: 'The steppe gives its word once.',
 		arc: 'Ashina She’er, a prince of the Ashina, the royal clan of the Turks. He loses a khanate of his own in the west, comes over to the West in 635, marries the emperor’s sister and keeps his felt tents inside the capital. To the steppe the Second Emperor is the Heavenly Qaghan as much as he is Son of Heaven to the Han, and in 645 he hangs the Red Dragon banner on a Turk; at Stallion Mountain the Red Dragon rides on with Goguryeo arrows in him. When the Second Emperor dies in 649, the Red Dragon petitions to be killed and buried beside him to guard the tomb; the young emperor refuses. Real-world figure: 阿史那社爾 / 아사나사이 (d. 655).',
 		events: [
@@ -5147,6 +5149,7 @@ export const PEOPLE: Person[] = [
 		kingdom: 'tang',
 		died: 677,
 		tagline: 'The White Dragon: a Tiele chieftain, speared at Begam and back in the saddle by evening.',
+		blade: 'The White Dragon spear (백룡창 · 槍) — first of the Four Great Weapons: white lacquer, a gold dragon wound up the shaft, white ribbons under the head.',
 		quote: 'Bind it tight. I can still ride.',
 		arc: 'Qibi Heli, chieftain of the Qibi, a Tiele people of the steppe, who brings his tribe over to the West as a boy-khan in 632 and marries into the imperial house. Taizong’s White Dragon in 645: at Begam a Goguryeo spear goes into his waist, and he has the wound bound and rides out again. In 649 he and the Red Dragon ask to be buried beside the Second Emperor. He rides east once more under Gaozong and is at Pyongyang in 668. Real-world figure: 契苾何力 / 계필하력 (d. 677).',
 		events: [
@@ -5172,6 +5175,7 @@ export const PEOPLE: Person[] = [
 		born: 592,
 		died: 667,
 		tagline: 'The Red Fowl: took three kingdoms’ capitals in one career.',
+		blade: 'The paired swords (쌍고검 · 雙股劍) — Liu Bei’s two blades made as one, half a guard each, red ribbons for the Red Fowl.',
 		quote: 'Three capitals. One career.',
 		voice:
 			'An old steppe cavalryman, blunt and on time. He talks about terrain the way other men talk about weather (“Snow is just cold sand”, “Mud is just wet road”), counts days aloud, and treats lateness as the only real sin. No flattery up or down; to Koreans he is curt rather than cruel. Korean: clipped 반말, short declaratives.',
@@ -5195,6 +5199,7 @@ export const PEOPLE: Person[] = [
 		born: 594,
 		died: 669,
 		tagline: 'The Blue Dragon: the old marshal who served both dragon and beast musters, and finally took Pyongyang.',
+		blade: 'As Taizong’s Blue Dragon, the staff (청룡곤 · 棍), fourth of the Four Great Weapons; as Gaozong’s, the Green Dragon crescent blade (청룡언월도 · 靑龍偃月刀), Guan Yu’s in the old tales.',
 		quote: 'Siege is weather. Wait for the season.',
 		arc: 'Xu Shiji, granted the imperial Li; later Li Ji, the 世 dropped for Taizong’s taboo. Taizong’s Blue Dragon in 645 — Liaodong Fortress under the emperor — and Gaozong’s Blue Dragon still, the only banner that answers both the Four Dragons and the Four Beasts. He commands the last campaign; Pyongyang falls in 668. Real-world figure: 徐世勣 / 李世勣 / 이세적 (594–669).',
 		events: [
@@ -5229,6 +5234,7 @@ export const PEOPLE: Person[] = [
 		born: 594,
 		died: 659,
 		tagline: 'The Black Dragon: the empress’s brother, the emperor’s oldest friend, the hidden wing at Stallion Mountain.',
+		blade: 'The Black Dragon straight sword (흑룡검 · 劍) — third of the Four Great Weapons: two edges, a gold dragon down each flat, a long black tassel.',
 		quote: 'The road behind the mountain is the one they forget.',
 		arc: 'Zhangsun Wuji, brother of Empress Zhangsun and Li Shimin’s friend since boyhood; he plans the Xuanwu Gate with him and heads the Lingyan Pavilion roll of founders. He argues against war with Goguryeo when Yeon kills his king, then rides it as the Black Dragon: at Stallion Mountain his eleven thousand come out of the gorge behind Go Yunsu’s line while the emperor raises the drums on the northern peak. Guardian of Gaozong’s accession, he is broken by Wu Zetian’s party in 659. Real-world figure: 長孫無忌 / 장손무기 (594–659).',
 		events: [
@@ -5253,6 +5259,7 @@ export const PEOPLE: Person[] = [
 		born: 601,
 		died: 685,
 		tagline: 'The Black Tortoise: burned four hundred eastern ships at the White River.',
+		blade: 'The serpent spear (장팔사모 · 丈八蛇矛) — Zhang Fei’s waved blade with a forked tip, on a black shaft wound with a gold serpent, for the tortoise that wears a snake.',
 		quote: 'Hold what the others break.',
 		voice:
 			'Dry, patient magistrate in armour. He governs by calendar, register and census, and enjoys the paperwork more than the battle. Mild jokes at his own expense (“Heaven means to make an old man rich”), never raises his voice, and writes everything down twice. Korean: measured 하오체.',
@@ -5277,6 +5284,7 @@ export const PEOPLE: Person[] = [
 		kingdom: 'tang',
 		died: 662,
 		tagline: 'The White Tiger, drowned at the Snake River with his thirteen sons.',
+		blade: 'The iron mace (철편 · 鐵鞭) — eleven joints like a bamboo cane, no edge at all, a grip in white with tiger stripes. It goes into the Snake River with him.',
 		quote: 'The first tiger dies loud. The second learns.',
 		arc: 'Gaozong’s White Tiger for the Eighth Invasion. In the second month of 662 he drives a Lingnan host into the Snake River — Salsu in the mouths of old men — and Yeon Gesomun kills him there with all thirteen sons. The seat does not stay empty: Xue Rengui, the man in white from Stallion Mountain, takes it as White Tiger II. Real-world figure: 龐孝泰 / 방효태 (d. 662).',
 		events: [
@@ -14005,7 +14013,7 @@ export const CONCEPTS: Person[] = [
 		title: 'The Second Emperor’s dragon generals',
 		tagline: 'White, Red, Blue, and Black Dragons — Taizong’s named blades for the Liao roads.',
 		nature:
-			'Second Emperor Taizong’s dragon banners, 645, known by their colours far more than their names. Red Dragon — Ashina She’er (阿史那社爾 / 아사나사이), a prince of the Turkic royal clan. Black Dragon — Zhangsun Wuji (長孫無忌 / 장손무기), the empress’s brother. White Dragon — Qibi Heli (契苾何力 / 계필하력), a Tiele chieftain. Blue Dragon — Li Shiji (李世勣 / 이세적), the sole overlap with the Four Beasts. Two of the four are Turks: the steppe calls Taizong the Heavenly Qaghan (天可汗), his six chargers carry steppe names and titles, and he trusts horsemen from beyond the Wall with his banners.',
+			'Second Emperor Taizong’s dragon banners, 645, known by their colours far more than their names. Red Dragon — Ashina She’er (阿史那社爾 / 아사나사이), a prince of the Turkic royal clan. Black Dragon — Zhangsun Wuji (長孫無忌 / 장손무기), the empress’s brother. White Dragon — Qibi Heli (契苾何力 / 계필하력), a Tiele chieftain. Blue Dragon — Li Shiji (李世勣 / 이세적), the sole overlap with the Four Beasts. Two of the four are Turks: the steppe calls Taizong the Heavenly Qaghan (天可汗), his six chargers carry steppe names and titles, and he trusts horsemen from beyond the Wall with his banners. Each carries one of the Four Great Weapons (四大兵器), tied with ribbons in his banner’s colour and worked with gold dragons: the White Dragon the spear (槍), the Red Dragon the sabre (刀), the Black Dragon the straight sword (劍), the Blue Dragon the staff (棍). INVENTION: the four great weapons are a saying of the later Chinese martial tradition; pairing them with these four men is the chronicle’s.',
 		arc: 'Taizong’s Seventh Invasion of Goguryeo seats four dragon generals: the Red Dragon Ashina She’er, the Black Dragon Zhangsun Wuji, the White Dragon Qibi Heli and the Blue Dragon Li Shiji. The Blue Dragon is the anvil at Stallion Mountain and the Black Dragon is the hammer out of the gorge behind it; the White Dragon takes a spear at Begam and rides on. When the Second Emperor dies in 649, the two Turkic dragons ask to be killed and buried beside him. Only the Blue Dragon is inherited into Gaozong’s Four Beasts.',
 		events: [
 			{ year: 645, label: 'Four Dragons named: Ashina She’er, Zhangsun Wuji, Qibi Heli, Li Shiji.' },
@@ -14031,7 +14039,7 @@ export const CONCEPTS: Person[] = [
 		title: 'The Third Emperor’s beast generals',
 		tagline: 'White Tiger, Red Fowl, Blue Dragon, Black Tortoise — Gaozong’s inherited war machine.',
 		nature:
-			'Third Emperor Gaozong’s beast banners, 661. White Tiger — Pang Xiaotai (龐孝泰 / 방효태), fallen at the Snake River in 662; Xue Rengui (薛仁貴 / 설인귀) succeeds as White Tiger II. Red Fowl — Su Dingfang (蘇定方 / 소정방), not Ashina She’er’s Red Dragon. Blue Dragon — Li Shiji (李世勣 / 이세적), the sole dragon who kept his seat. Black Tortoise — Liu Rengui (劉仁軌 / 유인궤), not Zhangsun Wuji’s Black Dragon. Eight offices, seven men; the Blue Dragon is the overlap, and Xue is the replacement after the river.',
+			'Third Emperor Gaozong’s beast banners, 661. White Tiger — Pang Xiaotai (龐孝泰 / 방효태), fallen at the Snake River in 662; Xue Rengui (薛仁貴 / 설인귀) succeeds as White Tiger II. Red Fowl — Su Dingfang (蘇定方 / 소정방), not Ashina She’er’s Red Dragon. Blue Dragon — Li Shiji (李世勣 / 이세적), the sole dragon who kept his seat. Black Tortoise — Liu Rengui (劉仁軌 / 유인궤), not Zhangsun Wuji’s Black Dragon. Eight offices, seven men; the Blue Dragon is the overlap, and Xue is the replacement after the river. Their arms are out of the Romance of the Three Kingdoms: the White Tiger an iron mace (鐵鞭), the Red Fowl Liu Bei’s paired swords (雙股劍), the Blue Dragon Guan Yu’s crescent blade (靑龍偃月刀), the Black Tortoise Zhang Fei’s serpent spear (丈八蛇矛). When the first tiger drowns with his mace, White Tiger II comes with Lü Bu’s halberd, so the four who win the war carry the arms of the three sworn brothers and of the one man they could not beat. INVENTION: none of these weapons is recorded for a Tang general, and the crescent blade and the waved spear are forms of Song and Ming books.',
 		arc: 'Gaozong’s Eighth Invasion inherits his father’s war and names a new zodiac: White Tiger Pang Xiaotai, Red Fowl Su Dingfang, Blue Dragon Li Shiji, Black Tortoise Liu Rengui. In the second month of 662 Yeon Gesomun kills the White Tiger and his thirteen sons at the Snake River (Salsu in old mouths). Xue Rengui — the man in white from Stallion Mountain — takes the dead man’s title as White Tiger II. Li Shiji alone sat both dragon and beast musters from the start. Liu Rengui’s tortoise holds Baekje and burns the eastern fleet at the White River. Pyongyang falls in 668 under the Blue Dragon, the Black Tortoise, and White Tiger II.',
 		events: [
 			{ year: 661, label: 'Four Beasts named: Pang, Su Dingfang, Li Shiji, Liu Rengui.' },
@@ -14210,6 +14218,8 @@ export const CONCEPTS: Person[] = [
 		family: [{ id: 'ondal', role: 'Son' }],
 		aliases: ["Ondal's Mother", '온달의 어머니']
 	},
+	// the south before the kingdoms: sodo, the Heaven Lord, iron, beads (samhanCulture.ts)
+	...SAMHAN_CULTURE
 ];
 
 // ————————————————————————— groups (named ensembles) —————————————————————————

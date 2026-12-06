@@ -169,9 +169,13 @@ export type BuildOptions = {
 };
 
 /** How a gallery lines its exhibits up. */
-export type GallerySort = 'category' | 'nation' | 'kind' | 'gender';
+/**
+ * How a hall lines its pieces up. `tier` sets relics, items and objects apart (a hall that names
+ * its tiers); `owner` stands each person's own things together and leaves out what belongs to no one.
+ */
+export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner';
 
-/** How a hall stands its rows: terraces one above the other, or one floor of rooms, a row to a room. */
+/** How a hall stands its rows: terraces one above the other, or one open floor, each row a section of its own with aisles between. */
 export type HallLayout = 'stairs' | 'museum';
 
 /** The hall seen from above, for the minimap: its outer walls, its rooms (or terraces) and where each piece stands. */
@@ -213,6 +217,10 @@ export type GalleryItem = {
 	board?: string;
 	/** The house it belongs to, for the halls of people. */
 	family?: { id: string; en: string; ko: string };
+	/** Which shelf of the hall it belongs on, where the hall names them: a relic of the wiki, a person's own item, or an object of its time. */
+	tier?: { id: string; en: string; ko: string };
+	/** Whose it is in the chronicle, where it is one person's own. */
+	owner?: { id: string; en: string; ko: string };
 	/** Pieces it wears or carries that stand in another hall as the same models. */
 	wears?: { site: string; id: string; en: string; ko: string }[];
 	/** Its place in the walk through the hall under each sort, front row first. */
@@ -347,6 +355,8 @@ export type SiteBuild = {
 	walk?: Palace;
 	/** Set on a figure's studio: his moves and faces, for the page to offer. */
 	figure?: FigureControls;
+	/** Set on a site that is a room: the box the camera stays inside, so a visitor cannot back out through a wall or the roof. */
+	bounds?: () => { min: [number, number, number]; max: [number, number, number] } | null;
 	/** Set on a site whose buildings open other sites (the museum's halls): the site under the ray, if any. */
 	doors?: (ray: THREE.Raycaster) => string | null;
 	dispose(): void;

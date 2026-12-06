@@ -26,7 +26,9 @@
 		{ id: 'category', en: 'Category', ko: '종류별', icon: 'category' },
 		{ id: 'nation', en: 'Nation', ko: '나라별', icon: 'flag' },
 		{ id: 'kind', en: 'Relics', ko: '유일품·일반', icon: 'verified' },
-		{ id: 'gender', en: 'Gender', ko: '성별', icon: 'wc' }
+		{ id: 'gender', en: 'Gender', ko: '성별', icon: 'wc' },
+		{ id: 'tier', en: 'Tier', ko: '유물·소지품·기물', icon: 'workspaces' },
+		{ id: 'owner', en: 'Person', ko: '인물별', icon: 'person' }
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
@@ -247,9 +249,11 @@
 	/** A hall of exhibits rather than a ground: known from the site itself, so its controls are there before it is built. */
 	let gallery = $derived(showGrounds && current.flag === 'gallery');
 	/** The exhibits in the order the hall is walked under the current sort. */
-	let walk = $derived(items.filter((x) => !only || x.unique).sort((a, b) => a.rank[sort] - b.rank[sort]));
+	let walk = $derived(items.filter((x) => (!only || x.unique) && x.rank[sort] >= 0).sort((a, b) => a.rank[sort] - b.rank[sort]));
 	/** The hall's word for its one-of-a-kind pieces, for the filter. */
 	let uniqueMark = $derived(items.find((x) => x.unique)?.mark ?? null);
+	/** The open hall shelves its pieces as relics, items and objects. */
+	let tiered = $derived(items.some((x) => x.tier));
 	let shownAt = $derived(shown ? walk.findIndex((x) => x.id === shown?.id) : -1);
 	/** The third sort sets the one-of-a-kind pieces apart; each hall has its own word for them (relics, characters). */
 	let sorts = $derived.by(() => {
@@ -346,6 +350,8 @@
 	/** Bring forward a piece of the open hall, letting the common pieces stand again if the filter hid it. */
 	function findItem(x: GalleryItem) {
 		if (only && !x.unique) only = false;
+		// a piece that sits the current sort out (a thing with no owner, under the sort by person) is found under the hall's first sort
+		if (x.rank[sort] < 0) sort = offered[0] ?? 'category';
 		choose(x.id);
 	}
 
@@ -417,7 +423,7 @@
 
 	const LAYOUTS: { id: HallLayout; en: string; icon: string; title: string }[] = [
 		{ id: 'stairs', en: 'Stairs', icon: 'stairs', title: 'One row to a terrace, each seen over the one in front · 계단' },
-		{ id: 'museum', en: 'Museum', icon: 'grid_view', title: 'All on one floor, each row in a room of its own · 전시실' }
+		{ id: 'museum', en: 'Museum', icon: 'grid_view', title: 'All on one open floor, each group in a section of its own · 전시실' }
 	];
 
 	/** Terraces or rooms: the picked piece is set down first, since everything is about to move. */
@@ -736,6 +742,7 @@
 					if (linked) {
 						linkedItem = null;
 						if (only && !linked.unique) only = false;
+						if (linked.rank[sort] < 0) sort = next[0] ?? 'category';
 						selected = linked.id;
 						shown = linked;
 						more = false;
@@ -853,14 +860,14 @@
 							type="button"
 							class={{ on: only }}
 							aria-pressed={only}
-							title={`Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
+							title={tiered ? 'Only the relics and the items that are one person’s own · 유물·소지품만' : `Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
 							onclick={() => {
 								only = true;
 								if (shown && !shown.unique) choose(null);
 							}}
 						>
 							<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
-							<span class="lbl">{uniqueMark.en}s</span>
+							<span class="lbl">{tiered ? 'Relics & items' : `${uniqueMark.en}s`}</span>
 						</button>
 					</div>
 				{/if}
@@ -1177,7 +1184,18 @@
 			{#if shown}
 				<header style:--nation={shown.nation.color}>
 					<span class="chip"><i aria-hidden="true"></i>{shown.nation.ko} · {shown.nation.en}</span>
-					<span class={['mark', shown.unique ? 'relic' : 'type']} title={shown.unique ? 'One of a kind' : 'A kind of thing many people wore or carried'}>
+					<span
+						class={['mark', shown.unique ? 'relic' : 'type', shown.tier?.id]}
+						title={shown.tier
+							? shown.tier.id === 'relic'
+								? 'A relic: one thing from history or myth, with a page in the wiki · 유물'
+								: shown.tier.id === 'item'
+									? 'An item: one person’s own, in the story · 소지품'
+									: 'An object: a thing of its time, from a tomb, a mural or a record · 기물'
+							: shown.unique
+								? 'One of a kind'
+								: 'A kind of thing many people wore or carried'}
+					>
 						{shown.mark.seal ?? ''}
 						{shown.mark.en}
 					</span>
@@ -1191,6 +1209,7 @@
 						<p class="kind">
 							{shown.category.en}
 							{#if shown.family}<span class="dot" aria-hidden="true">·</span>{shown.family.en}{/if}
+							{#if shown.owner}<span class="dot" aria-hidden="true">·</span>{shown.owner.ko} {shown.owner.en}{/if}
 							<span class="dot" aria-hidden="true">·</span>{shown.date}
 						</p>
 						<p class={['note', { clamp: !more }]}>{shown.note}</p>
@@ -2353,6 +2372,11 @@
 			&.relic {
 				background: #b3261a;
 				color: #f8e6c4;
+			}
+			/* a person's own item: indigo, as its seal on the stand is */
+			&.relic.item {
+				background: #1f3f7a;
+				color: #e6ecfa;
 			}
 			&.type {
 				border: 1px solid var(--glass-line);

@@ -6,7 +6,7 @@ import type { RelicMats } from '$lib/stage/build/relicModels';
 
 /**
  * A character on its feet. `makeActor('yushin')` gives the hall's Yushin: his colours, his headband,
- * the Tiger Sword in his hand. It walks and runs by itself from a speed, holds a stance, and plays
+ * the Treasure Sword in his hand. It walks and runs by itself from a speed, holds a stance, and plays
  * moves (`play('slash1')`). Games move `root` and say what the body is doing; the actor does the rest.
  *
  * The body under the clothes is the walk's jointed figure today. When the hall's own clothed body is

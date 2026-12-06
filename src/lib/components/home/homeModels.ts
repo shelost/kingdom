@@ -6,10 +6,10 @@
  */
 import * as THREE from 'three';
 
-/** A built piece, scaled so its tallest (or longest) side is `size`, standing on y = 0, centred in x and z. */
+/** A built piece standing on y = 0, centred in x and z: at its true size, or scaled so its tallest (or longest) side is `size`. */
 export type Piece = { id: string; group: THREE.Group };
 
-function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', lay = false, face = false, receive = true): THREE.Group {
+function fit(group: THREE.Group, size: number | undefined, by: 'height' | 'length' | 'max', lay = false, face = false, receive = true): THREE.Group {
 	if (lay) {
 		/* Turn the piece so its longest side runs along x, as a sword lies on a rack. */
 		const d = new THREE.Box3().setFromObject(group).getSize(new THREE.Vector3());
@@ -33,7 +33,7 @@ function fit(group: THREE.Group, size: number, by: 'height' | 'length' | 'max', 
 	const box = new THREE.Box3().setFromObject(group);
 	const dim = box.getSize(new THREE.Vector3());
 	const along = by === 'height' ? dim.y : by === 'length' ? Math.max(dim.x, dim.z) : Math.max(dim.x, dim.y, dim.z);
-	const k = along > 0 ? size / along : 1;
+	const k = size && along > 0 ? size / along : 1;
 	group.scale.multiplyScalar(k);
 	group.updateMatrixWorld(true);
 	const fitted = new THREE.Box3().setFromObject(group);
@@ -73,15 +73,16 @@ export async function loadFigures(ids: string[], height: number): Promise<Piece[
 	return out;
 }
 
-/** Relic-hall pieces by id, each fitted to its own size and measure. */
-export async function loadRelics(want: { id: string; size: number; by: 'height' | 'length' | 'max'; lay?: boolean; face?: boolean }[]): Promise<Piece[]> {
+/** Relic-hall pieces by id, at the hall's true size unless one is given a `size` to be fitted to. */
+export async function loadRelics(want: { id: string; size?: number; by: 'height' | 'length' | 'max'; lay?: boolean; face?: boolean }[]): Promise<Piece[]> {
 	const [{ relic }, { castMats }] = await Promise.all([import('$lib/stage/build/crownHall'), import('$lib/games/cast/kits')]);
 	const mats = castMats();
 	const out: Piece[] = [];
 	for (const w of want) {
 		try {
 			const spec = relic(w.id);
-			const g = spec.make(mats);
+			const g = deskGold(spec.make(mats));
+			if (spec.mount === 'crown') g.add(headForm(g, spec.seat ?? 0));
 			if (spec.scale) g.scale.multiplyScalar(spec.scale);
 			out.push({ id: w.id, group: fit(g, w.size, w.by, w.lay, w.face, false) });
 		} catch (err) {
@@ -89,6 +90,49 @@ export async function loadRelics(want: { id: string; size: number; by: 'height' 
 		}
 	}
 	return out;
+}
+
+/**
+ * Sheet gold as a lamp on a desk shows it. In the hall a pure metal has a bright studio room to
+ * reflect; in a shelf case it has only a dim study, and reads black. So the desk's copy keeps a
+ * little of its own colour under the lamp. The hall's materials are shared, so these are clones.
+ */
+const DESK_GOLD = new Map<THREE.Material, THREE.Material>();
+function deskGold(g: THREE.Group): THREE.Group {
+	g.traverse((o) => {
+		const mesh = o as THREE.Mesh;
+		const m = mesh.material as THREE.MeshPhysicalMaterial | undefined;
+		if (!mesh.isMesh || !m || Array.isArray(m) || !m.userData?.owned || !(m.metalness >= 0.95)) return;
+		let mine = DESK_GOLD.get(m) as THREE.MeshPhysicalMaterial | undefined;
+		if (!mine) {
+			mine = m.clone();
+			mine.userData = { ...m.userData };
+			mine.metalness = 0.62;
+			mine.envMapIntensity = 2.2;
+			DESK_GOLD.set(m, mine);
+		}
+		mesh.material = mine;
+	});
+	return g;
+}
+
+/**
+ * A dark silk head form under a crown, as in the hall: the band rests on its shoulder, `seat`
+ * above the crown's own origin, and the pendants hang clear down to the shelf.
+ */
+function headForm(crown: THREE.Group, seat: number): THREE.Group {
+	const foot = new THREE.Box3().setFromObject(crown).min.y;
+	const top = -seat;
+	const h = Math.max(0.04, top - foot);
+	const silk = new THREE.MeshStandardMaterial({ color: '#2b2433', roughness: 0.86 });
+	const form = new THREE.Group();
+	const col = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.096, h, 40), silk);
+	col.position.y = top - h / 2;
+	const dome = new THREE.Mesh(new THREE.SphereGeometry(0.082, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), silk);
+	dome.scale.y = 0.42;
+	dome.position.y = top;
+	form.add(col, dome);
+	return form;
 }
 
 /**
@@ -128,7 +172,7 @@ function onBlade(holder: THREE.Group): THREE.Group {
 /**
  * The three swords for the wall rack, standing point up at their true lengths (the desk is built
  * life size): Yeon Gesomun's own Crow Blade (the East blade of his five, the one he was born to),
- * Yushin's Tiger Sword, and the Seven-Branched Sword (74.9 cm). Ids are the relic hall's.
+ * Yushin's Treasure Sword, and the Seven-Branched Sword (74.9 cm). Ids are the relic hall's.
  */
 export async function loadSwords(): Promise<Piece[]> {
 	const [{ relic }, { crowBlade }, { castMats }] = await Promise.all([
