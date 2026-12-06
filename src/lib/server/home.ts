@@ -11,7 +11,7 @@ import { stillMood } from '$lib/sceneMood';
 import { PARTS, EPISODE_TOTAL, STORY_RANGE } from '$lib/episodeDirectory';
 import { storyImg } from '$lib/img';
 import { avatarOf, byId, KINGDOMS, nameOf, PROFILES, type Person } from '$lib/people';
-import { episodePosterSrc, volumeCover } from '$lib/posters.svelte';
+import { coverTextureSrc, episodePosterSrc, volumeCover } from '$lib/posters.svelte';
 import { episodes, episodeNavLabel, episodeQueryId } from '$lib/reading.svelte';
 import { entryId } from '$lib/story';
 import { spineColor } from '$lib/spine.svelte';
@@ -61,19 +61,6 @@ export type HomeVolume = {
 /** One board of the read page's shelf: the top of the board, how wide its row of books runs, and its part. */
 export type HomeShelf = { y: number; width: number; part: string; title: Copy };
 
-/**
- * A part as the desk calendar shows it: its years, and the year of each episode in it, so the
- * calendar can turn to the part being read and ring the year of the episode.
- */
-export type HomeCalendar = {
-	label: string;
-	title: Copy;
-	hanja?: string;
-	from: number;
-	to: number;
-	/** `?ep=` and year of every episode in the part; null where the year is not a number ("Long ago"). */
-	eps: [string, number | null][];
-};
 
 /** A still from a love scene the default experience can show, and the episode it opens. */
 export type HomeRomance = { src: string; ep: string; title: Copy };
@@ -97,10 +84,16 @@ export type HomeData = {
 	volumes: HomeVolume[];
 	shelves: HomeShelf[];
 	romance: HomeRomance[];
-	/** A love episode's 3:4 key art, for the large frame. */
+	/** A love episode's 3:4 key art, first in the desk's sliding frame. */
 	poster: HomeRomance | null;
-	calendar: HomeCalendar[];
+	/** The hall-of-dress figures on the desk: who they are, in a line. */
+	figures: HomeFigure[];
 };
+
+export type HomeFigure = { id: string; name: string; korean?: string; title?: string; about: string; avatar: string | null };
+
+/** The figures the desk stands up, from the hall of dress. */
+export const DESK_FIGURES = ['yushin', 'chunchu', 'sunduk', 'gesomun', 'gyebek'];
 
 const still = (src: string) => storyImg(src, { kind: 'cue', widths: [640] }).src;
 
@@ -160,12 +153,6 @@ function romanceStills(n: number): HomeRomance[] {
 	const found = [...loves, ...others];
 	if (found.length <= n) return found;
 	return Array.from({ length: n }, (_, i) => found[Math.floor(((i + 0.5) * found.length) / n)]);
-}
-
-/** The first year in an episode's date ("632", "540–576", "−59–−38"); null for "Long ago" and the like. */
-function yearOf(text: string): number | null {
-	const m = text.replace(/−/g, '-').match(/^\s*(-?\d+)/);
-	return m ? Number(m[1]) : null;
 }
 
 /** Love episodes whose key art the home desk hangs, best first. Gotaso's is the one painted for it. */
@@ -239,7 +226,8 @@ function buildHome(): HomeData {
 				id: v.id,
 				number: v.number,
 				title: { en: v.title, ko: v.ko || v.title },
-				cover: volumeCover(v.id),
+				/* The read page's own cover file, through this origin (the bucket sends no CORS). */
+				cover: coverTextureSrc(v.id) ?? volumeCover(v.id),
 				spine: spineColor(v.id),
 				ink: v.spineInk,
 				size: [v.w, v.h, v.d] as [number, number, number],
@@ -255,17 +243,19 @@ function buildHome(): HomeData {
 			part: b.part,
 			title: { en: b.partTitle ?? b.part, ko: b.partKorean ?? b.partTitle ?? b.part }
 		})),
-		romance: romanceStills(3),
+		romance: romanceStills(6),
 		poster: lovePoster(),
-		calendar: PARTS.map((part) => {
-			const [from, to] = (part.range.match(/-?\d+/g) ?? []).map(Number);
+		figures: DESK_FIGURES.map((id) => {
+			const p = byId.get(id);
+			const avatar = p ? avatarOf(p) : null;
 			return {
-				label: part.label,
-				title: { en: part.title ?? part.label, ko: part.korean ?? part.title ?? part.label },
-				hanja: part.hanja,
-				from: from ?? 0,
-				to: to ?? from ?? 0,
-				eps: part.arcs.flatMap((arc) => arc.episodes.map((e): [string, number | null] => [e.queryId, yearOf(e.year)]))
+				id,
+				name: p ? nameOf(p) : id,
+				korean: p?.korean,
+				title: [p?.title, p?.epithet].filter(Boolean).join(' · ') || undefined,
+				/* The hover card's line, written for readers; `nature` is a note for the writers. */
+				about: p?.tagline ?? '',
+				avatar: avatar ? storyImg(avatar, { kind: 'cue', widths: [384] }).src : null
 			};
 		})
 	};

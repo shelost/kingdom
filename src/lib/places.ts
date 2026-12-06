@@ -130,15 +130,15 @@ export const PLACES: Record<string, Place> = {
 		name: 'The Tehak',
 		korean: '태학',
 		hanja: '太學',
-		x: 258,
-		y: 456,
+		x: 281,
+		y: 345,
 		kind: 'city',
 		side: 'goguryeo',
-		cityId: 'pyongyang',
+		cityId: 'gungnae',
 		offMap: true,
 		avatar: '/pl_taehak.png',
 		blurb:
-			'Goguryeo’s Grand Academy on its walled hill above Pyongyang, where the noble sons learn the Analects in the morning and, until Yeon pays its debts, the sutras after lunch.',
+			'Goguryeo’s Grand Academy on its walled hill above Gungnae (modern Ji’an, Jilin), on the Amnok, where the noble sons learn the Analects in the morning and, until Yeon pays its debts, the sutras after lunch.',
 		aliases: ['The Tehak', 'Tehak', 'Taehak', '태학', 'Grand Academy']
 	},
 	yodong: {

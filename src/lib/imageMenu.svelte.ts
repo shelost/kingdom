@@ -10,7 +10,7 @@ import { isReferenceImage } from '$lib/imageStars';
 import { cueSlotOf, isStarred, starKey } from '$lib/imageStarsUi.svelte';
 import { isThumbnail, setThumbnail } from '$lib/thumbnail.svelte';
 import { setCueHidden } from '$lib/hiddenCues.svelte';
-import { lineNear, sayOf, type Say } from '$lib/comicSay';
+import type { Say } from '$lib/comicSay';
 import { STORY_FACTS } from '$lib/storyFacts';
 import { commitCrop, cueLayoutOf, cueMove, setCueSay, setCueWide } from '$lib/cueLayout.svelte';
 import { restoredIds, restoreOrphans } from '$lib/orphanRestore.svelte';
@@ -157,7 +157,12 @@ export async function downloadImage(src: string) {
  */
 export function cueMenuTarget(slotId: string, src?: string): ImageMenuTarget {
 	const { wide, crop, say } = cueLayoutOf(slotId);
-	const draft = (): Say | undefined => (say && typeof say === 'object' ? say : (sayOf(slotId) ?? lineNear(slotId)));
+	// the balloon helpers read the whole script: fetched when a balloon is set, not with every page that can show a still
+	const draft = async (): Promise<Say | undefined> => {
+		if (say && typeof say === 'object') return say;
+		const { lineNear, sayOf } = await import('$lib/comicSay');
+		return sayOf(slotId) ?? lineNear(slotId);
+	};
 	const locked = isStarred(slotId);
 	return {
 		label: slotId,
@@ -179,17 +184,17 @@ export function cueMenuTarget(slotId: string, src?: string): ImageMenuTarget {
 		setShape: (ratio) => commitCrop(slotId, ratio, crop),
 		resetCrop: crop ? () => commitCrop(slotId, null, crop) : undefined,
 		balloon: say === false ? 'off' : say ? 'on' : 'auto',
-		setBalloon: (mode) => {
+		setBalloon: async (mode) => {
 			if (mode === 'off') return setCueSay(slotId, false);
 			if (mode === 'on') {
-				const line = draft();
+				const line = await draft();
 				if (!line) {
 					window.alert('No spoken line sits near this still. Write one with Edit balloon.');
 					return;
 				}
 				return setCueSay(slotId, line);
 			}
-			const next = askBalloon(draft());
+			const next = askBalloon(await draft());
 			if (next == null) return;
 			return setCueSay(slotId, next);
 		}

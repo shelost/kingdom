@@ -2,8 +2,9 @@
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer } from '$lib/three/renderer';
+	import GlGate from '$lib/three/GlGate.svelte';
 	import type { StageSiteId } from '$lib/stage/sites';
-	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, type CastFactory, type GallerySort, type HallLayout, type Layers, type StageApi, type StageBuilt, type StageDrive, type StageInset } from '$lib/stage/build';
 	import type { StageStyle } from '$lib/stage/post';
 	import type { StageQuality } from '$lib/stage/quality';
 	import type { BattleFit } from '$lib/stage/battle3d';
@@ -27,6 +28,7 @@
 		cast,
 		refocus = 0,
 		sort = 'category',
+		layout = 'stairs',
 		only = false,
 		poses = false,
 		heights = false,
@@ -36,7 +38,8 @@
 		onbusy,
 		onbuilt,
 		onapi,
-		ongo
+		ongo,
+		onfail
 	}: {
 		site: StageSiteId;
 		year: number;
@@ -58,6 +61,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, the one brought forward, and the part of the canvas a panel covers. */
 		sort?: GallerySort;
+		/** Gallery sites: terraces, or rooms on one floor. */
+		layout?: HallLayout;
 		/** Gallery sites: only the one-of-a-kind pieces stand. */
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
@@ -72,6 +77,8 @@
 		onapi?: (api: StageApi) => void;
 		/** A door or a label that opens another site was clicked. */
 		ongo?: (site: string) => void;
+		/** The scene cannot be shown here (no WebGL, or it broke). */
+		onfail?: (reason: 'no-webgl' | 'error') => void;
 	} = $props();
 
 	let renderer: WebGLRenderer | undefined;
@@ -87,37 +94,40 @@
 </script>
 
 <div class="host">
-	<Canvas {createRenderer} renderMode="always" shadows={PCFShadowMap} toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
-		<GroundsScene
-			{site}
-			{year}
-			{hour}
-			{view}
-			{labels}
-			{style}
-			{people}
-			{boats}
-			{layers}
-			{quality}
-			{battle}
-			{phase}
-			{fit}
-			{drive}
-			{cast}
-			{refocus}
-			{sort}
-			{only}
-			{poses}
-			{heights}
-			{selected}
-			{inset}
-			{onselect}
-			{onbusy}
-			{onbuilt}
-			{onapi}
-			{ongo}
-		/>
-	</Canvas>
+	<GlGate {onfail}>
+		<Canvas {createRenderer} renderMode="always" shadows={PCFShadowMap} toneMapping={ACESFilmicToneMapping} dpr={[1, 2]}>
+			<GroundsScene
+				{site}
+				{year}
+				{hour}
+				{view}
+				{labels}
+				{style}
+				{people}
+				{boats}
+				{layers}
+				{quality}
+				{battle}
+				{phase}
+				{fit}
+				{drive}
+				{cast}
+				{refocus}
+				{sort}
+				{layout}
+				{only}
+				{poses}
+				{heights}
+				{selected}
+				{inset}
+				{onselect}
+				{onbusy}
+				{onbuilt}
+				{onapi}
+				{ongo}
+			/>
+		</Canvas>
+	</GlGate>
 </div>
 
 <style lang="scss">

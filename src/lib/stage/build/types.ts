@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { BuildDetail } from './detail';
 import type { Palace } from '../../walk/palace';
 
 /**
@@ -163,10 +164,25 @@ export type BuildOptions = {
 	light: LightPreset;
 	/** Built to be walked through: what stands on the site is also solid to a body (the Moon Palace walk). */
 	walk?: boolean;
+	/** How much is modelled (`./detail`); full unless the app runs at its Low level. */
+	detail?: BuildDetail;
 };
 
 /** How a gallery lines its exhibits up. */
 export type GallerySort = 'category' | 'nation' | 'kind' | 'gender';
+
+/** How a hall stands its rows: terraces one above the other, or one floor of rooms, a row to a room. */
+export type HallLayout = 'stairs' | 'museum';
+
+/** The hall seen from above, for the minimap: its outer walls, its rooms (or terraces) and where each piece stands. */
+export type HallPlan = {
+	layout: HallLayout;
+	/** The building's floor, metres: x east, z south. */
+	bounds: { x: number; z: number; w: number; d: number };
+	/** `view` is the camera that looks into it; `ids` the pieces in it, in walking order. */
+	rooms: { en: string; ko: string; x: number; z: number; w: number; d: number; count: number; view: string; ids: string[] }[];
+	items: { id: string; x: number; z: number; color: string }[];
+};
 
 /** One exhibit as the page describes it beside the stage. */
 export type GalleryItem = {
@@ -229,7 +245,7 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; layout?: HallLayout; plan?: HallPlan };
 	figure?: FigureControls;
 };
 
@@ -243,6 +259,12 @@ export type Gallery = {
 	start: { sort: GallerySort; only: boolean };
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
+	/** Terraces or rooms. */
+	readonly layout: HallLayout;
+	/** Stand the hall on terraces or in rooms on one floor; the building is raised again round it. */
+	setLayout(layout: HallLayout): void;
+	/** The hall from above as it now stands. */
+	plan(): HallPlan;
 	/** True while only the one-of-a-kind pieces stand. */
 	readonly only: boolean;
 	/** Show only the one-of-a-kind pieces (named people, single relics), or everything again. */

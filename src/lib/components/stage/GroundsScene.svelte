@@ -14,6 +14,7 @@
 		DEFAULT_LAYERS,
 		type Gallery,
 		type GallerySort,
+		type HallLayout,
 		type Label,
 		type Layers,
 		type LightMix,
@@ -33,6 +34,7 @@
 	import { parkSite, siteCacheEpoch, siteCacheKey, takeSite } from '$lib/stage/build/siteCache';
 	import { Post, composeLook, type Look, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, type StageQuality } from '$lib/stage/quality';
+	import { perfEnd, perfStart, perfTime } from '$lib/perf';
 	import { Atmosphere } from '$lib/stage/atmosphere';
 	import { studioRoom } from '$lib/stage/studio';
 	import { BATTLES } from '$lib/battles';
@@ -56,6 +58,7 @@
 		cast,
 		refocus = 0,
 		sort = 'category',
+		layout = 'stairs',
 		only = false,
 		poses = false,
 		heights = false,
@@ -89,6 +92,8 @@
 		refocus?: number;
 		/** Gallery sites: how the exhibits line up, and the one brought forward. */
 		sort?: GallerySort;
+		/** Gallery sites: terraces, or rooms on one floor. */
+		layout?: HallLayout;
 		/** Only the one-of-a-kind pieces stand. */
 		only?: boolean;
 		/** Gallery sites: the figures stand in their signature poses. */
@@ -118,6 +123,10 @@
 	let lastLight = -Infinity;
 	let shadowReady = false;
 	let built = $state.raw<SiteBuild | null>(null);
+	/** Low builds a simpler site (`build/detail`); only a change of this rebuilds, not every step of the switch. */
+	const buildDetail = $derived(QUALITY[quality].build);
+	/** The layers as switched, less what the level leaves out: on Low the water lies still. */
+	const liveLayers = $derived(QUALITY[quality].ripples ? layers : { ...layers, water: false });
 	let controls = $state.raw<OrbitControlsImpl | undefined>();
 	let post = $state.raw<Post | null>(null);
 
@@ -594,7 +603,7 @@
 	function showBuilt(made: SiteBuild) {
 		scene.add(made.root);
 		made.setEnv(envTarget?.texture ?? null);
-		made.setLayers(untrack(() => layers));
+		made.setLayers(untrack(() => liveLayers));
 		atmosphere.setSite(made.lamps, made.center, made.weather, !!made.realm?.bare);
 		// Close-range museum/gallery builds need a tighter near plane, orbit zoom and shadow depth range than 2 km fortresses
 		const close = made.radius <= CLOSE_RADIUS;
@@ -635,7 +644,7 @@
 		let made: SiteBuild | null = null;
 		let gone = false;
 		let timer: ReturnType<typeof setTimeout> | null = null;
-		const opts = { year: y, light: preset };
+		const opts = { year: y, light: preset, detail: buildDetail };
 		const key = siteCacheKey(id, opts);
 		const epoch = siteCacheEpoch();
 		const parked = takeSite(key);
@@ -644,13 +653,15 @@
 			showBuilt(parked);
 		} else {
 			onbusy?.(true);
+			perfStart('stage:ground');
 			// the workers sample the ground off the main thread; the rest of the site builds here
 			const ground = prepareGround(id, opts);
 			timer = setTimeout(async () => {
 				const [grids] = await Promise.all([Promise.race([ground, new Promise<null>((r) => setTimeout(() => r(null), GROUND_WAIT))]), prepareSite(id)]);
+				perfEnd('stage:ground', { site: id, detail: opts.detail, workers: !!grids });
 				if (gone) return;
 				try {
-					made = grids ? withGrids(grids, () => buildSite(id, opts)) : buildSite(id, opts);
+					made = perfTime('stage:build', () => (grids ? withGrids(grids, () => buildSite(id, opts)) : buildSite(id, opts)), { site: id, detail: opts.detail });
 				} catch (err) {
 					// a broken builder shows "still being rebuilt" instead of raising the walls forever
 					console.error(`stage: ${id} failed to build`, err);
@@ -769,7 +780,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights } : undefined,
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
 			figure: b.figure
 		});
 	}
@@ -793,7 +804,7 @@
 	});
 
 	$effect(() => {
-		const on = layers;
+		const on = liveLayers;
 		built?.setLayers(on);
 		atmosphere.setLayers(on);
 	});
@@ -981,6 +992,22 @@
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// the hall stands on its terraces or in its rooms; the building is raised again round it
+	$effect(() => {
+		const b = built;
+		const mode = layout;
+		const gallery = b?.gallery;
+		if (!b || !gallery || gallery.layout === mode) return;
+		untrack(() => {
+			gallery.setLayout(mode);
+			shadowKey = '';
+			emitBuilt(b, fight, troupe);
+			if (selected || !controls) return;
+			const v = b.activeViews.find((x) => x.id === view);
+			if (v) goTo(v, false, GLIDE);
 		});
 	});
 

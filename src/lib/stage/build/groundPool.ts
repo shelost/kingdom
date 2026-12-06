@@ -73,7 +73,7 @@ export function warmGroundPool(): void {
 
 /** The sampled ground for a site, shared by every caller asking for the same site, year and light. */
 export function prepareGround(id: StageSiteId, opts: BuildOptions): Promise<GridData[] | null> {
-	const key = `${id}|${opts.year}|${opts.light}`;
+	const key = `${id}|${opts.year}|${opts.light}|${opts.detail ?? 'full'}`;
 	const hit = cache.get(key);
 	if (hit) {
 		cache.delete(key);

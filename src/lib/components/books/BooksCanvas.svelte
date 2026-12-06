@@ -3,6 +3,7 @@
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, type WebGLRenderer } from 'three';
 	import { createGlRenderer, releaseGlRenderer, SCENE_SHADOWS } from '$lib/three/renderer';
+	import GlGate from '$lib/three/GlGate.svelte';
 	import type { BookMode, BookVolume, PointerNdc } from '$lib/books';
 	import BooksScene from './BooksScene.svelte';
 
@@ -96,31 +97,33 @@
 	onpointerleave={leave}
 	role="presentation"
 >
-	<Canvas
-		{createRenderer}
-		renderMode="always"
-		dpr={narrow ? [1, 1.25] : [1, 2]}
-		shadows={SCENE_SHADOWS}
-		toneMapping={ACESFilmicToneMapping}
-	>
-		<BooksScene
-			{hovered}
-			{selected}
-			{reduced}
-			{narrow}
-			{covers}
-			{pointer}
-			{mode}
-			{ko}
-			{compact}
-			{shelf}
-			{volumes}
-			{onhover}
-			{onopen}
-			{onback}
-			{onready}
-		/>
-	</Canvas>
+	<GlGate>
+		<Canvas
+			{createRenderer}
+			renderMode="always"
+			dpr={narrow ? [1, 1.25] : [1, 2]}
+			shadows={SCENE_SHADOWS}
+			toneMapping={ACESFilmicToneMapping}
+		>
+			<BooksScene
+				{hovered}
+				{selected}
+				{reduced}
+				{narrow}
+				{covers}
+				{pointer}
+				{mode}
+				{ko}
+				{compact}
+				{shelf}
+				{volumes}
+				{onhover}
+				{onopen}
+				{onback}
+				{onready}
+			/>
+		</Canvas>
+	</GlGate>
 </div>
 
 <style lang="scss">

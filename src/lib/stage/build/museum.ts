@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { at, court, hall, pavedCourt, stoneLantern, type HallSpec } from './kit';
+import { at, box, court, cylinder, pavedCourt, roof, stoneLantern, type Builder } from './kit';
+import { flowerModel, type FlowerId } from './flowerModels';
 import { startSite, assemble } from './common';
 import type { BuildOptions, SiteBuild, View } from './types';
 
@@ -10,7 +11,10 @@ import type { BuildOptions, SiteBuild, View } from './types';
  * a click on a hall, or on its name, opens it.
  *
  * Everything here is the chronicle's invention: no museum of these things stands anywhere. The
- * buildings are the stage's kit halls, dark tiles over red columns on dressed-stone platforms.
+ * buildings are modern, in the manner of the Blue House (청와대): white marble walls and square
+ * columns on a marble stylobate, under broad hip-and-gable roofs of blue-glazed tile. Each shows
+ * outside what it holds: gold crowns before the relics, a glasshouse in a garden for the flowers,
+ * armour stands before the objects, dressed mannequins before the characters.
  */
 
 /** One hall of the museum: which stage site it opens, where it stands and how it is built. */
@@ -25,10 +29,13 @@ type Wing = {
 	z: number;
 	/** Which way its front faces: the yard. */
 	rot: number;
-	spec: HallSpec;
+	/** Its walls' footprint (front width, depth) and height, metres. */
+	w: number;
+	d: number;
+	h: number;
+	/** What stands before it, and whether its walls are glass. */
+	theme: 'relics' | 'flowers' | 'objects' | 'characters';
 };
-
-const ROOF = { kind: 'hipgable' as const, h: 3.2 };
 
 const WINGS: Wing[] = [
 	{
@@ -40,7 +47,10 @@ const WINGS: Wing[] = [
 		x: 0,
 		z: -24,
 		rot: 0,
-		spec: { bays: [3.8, 4.4, 5.2, 4.4, 3.8], depth: [3.4, 4, 3.4], colH: 4.8, base: 1.4, tiers: 2, front: 'doors', back: 'red', sides: 'red', steps: ['s'], roof: { ...ROOF, h: 3.8 } }
+		w: 22,
+		d: 11,
+		h: 6,
+		theme: 'relics'
 	},
 	{
 		site: 'flowers',
@@ -51,7 +61,10 @@ const WINGS: Wing[] = [
 		x: 22,
 		z: -2,
 		rot: -Math.PI / 2,
-		spec: { bays: [3.6, 4.2, 4.6, 4.2, 3.6], depth: [3.2, 3.6, 3.2], colH: 4.2, base: 1, front: 'doors', back: 'red', sides: 'red', steps: ['s'], roof: ROOF }
+		w: 20,
+		d: 10,
+		h: 5.4,
+		theme: 'flowers'
 	},
 	{
 		site: 'attire',
@@ -62,7 +75,10 @@ const WINGS: Wing[] = [
 		x: -22,
 		z: -2,
 		rot: Math.PI / 2,
-		spec: { bays: [3.6, 4.2, 4.6, 4.2, 3.6], depth: [3.2, 3.6, 3.2], colH: 4.2, base: 1, front: 'doors', back: 'red', sides: 'red', steps: ['s'], roof: ROOF }
+		w: 20,
+		d: 10,
+		h: 5.4,
+		theme: 'objects'
 	},
 	{
 		site: 'hallakgungi',
@@ -73,9 +89,147 @@ const WINGS: Wing[] = [
 		x: 13,
 		z: 21,
 		rot: Math.PI,
-		spec: { bays: [3.4, 4, 3.4], depth: [3, 3.4, 3], colH: 3.8, base: 0.8, front: 'doors', back: 'red', sides: 'red', steps: ['s'], roof: ROOF }
+		w: 12,
+		d: 9,
+		h: 5,
+		theme: 'characters'
 	}
 ];
+
+const GLASS = new THREE.MeshStandardMaterial({ color: '#cfe4ee', roughness: 0.05, metalness: 0.25, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+GLASS.userData.owned = true;
+
+/** A mesh placed by a wing's own frame. */
+function placed(parent: THREE.Group, m: THREE.Matrix4, geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number): THREE.Mesh {
+	const mesh = new THREE.Mesh(geo, mat);
+	mesh.applyMatrix4(m.clone().multiply(at(x, y, z)));
+	parent.add(mesh);
+	return mesh;
+}
+
+/**
+ * A wing in the Blue House manner: a white stylobate with steps to the front, white walls with a portico
+ * of square columns before the doors (glass all round for the glasshouse), a white lintel band, and a
+ * hip-and-gable roof glazed blue. Returns its outer size and heights, as the kit's halls do.
+ */
+function modernWing(b: Builder, m: THREE.Matrix4, w: Wing, extra: THREE.Group): { w: number; d: number; top: number; ridge: number } {
+	const { w: W, d: D, h: H } = w;
+	const base = 0.9;
+	const glass = w.theme === 'flowers';
+	box(b, 'plaster', m, 0, base / 2, 0, W + 4, base, D + 5, { bevel: 0.06 });
+	for (let i = 0; i < 4; i++) box(b, 'plaster', m, 0, (i + 0.5) * (base / 4), D / 2 + 2.5 + (4 - i) * 0.4, 7, base / 4, 0.4);
+	const y0 = base;
+	const T = 0.4;
+	if (glass) {
+		// a glasshouse: slim white piers and glass between them on every side
+		const n = Math.round(W / 2.5);
+		for (let i = 0; i <= n; i++) {
+			const x = -W / 2 + (i * W) / n;
+			for (const z of [-D / 2, D / 2]) box(b, 'white', m, x, y0 + H / 2, z, 0.35, H, 0.35);
+			if (i < n) for (const z of [-D / 2, D / 2]) if (!(z > 0 && Math.abs(x + W / n / 2) < 1.4)) placed(extra, m, new THREE.BoxGeometry(W / n - 0.35, H - 0.3, 0.04), GLASS, x + W / n / 2, y0 + H / 2, z);
+		}
+		const k = Math.round(D / 2.5);
+		for (let i = 0; i <= k; i++) {
+			const z = -D / 2 + (i * D) / k;
+			for (const x of [-W / 2, W / 2]) box(b, 'white', m, x, y0 + H / 2, z, 0.35, H, 0.35);
+			if (i < k) for (const x of [-W / 2, W / 2]) placed(extra, m, new THREE.BoxGeometry(0.04, H - 0.3, D / k - 0.35), GLASS, x, y0 + H / 2, z + D / k / 2);
+		}
+		// green inside: a planted bed the length of the house
+		box(b, 'lawn', m, 0, y0 + 0.25, 0, W - 2, 0.5, D - 2.4);
+	} else {
+		box(b, 'plaster', m, 0, y0 + H / 2, -D / 2 + T / 2, W, H, T);
+		for (const s of [-1, 1]) box(b, 'plaster', m, (s * (W - T)) / 2, y0 + H / 2, 0, T, H, D);
+		// the front wall, its doors of dark glass in the middle
+		const door = 3.2;
+		const side = (W - door) / 2;
+		for (const s of [-1, 1]) box(b, 'plaster', m, s * (door / 2 + side / 2), y0 + H / 2, D / 2 - T / 2, side, H, T);
+		box(b, 'dark', m, 0, y0 + 1.6, D / 2 - T / 2, door, 3.2, T * 0.6);
+		box(b, 'plaster', m, 0, y0 + 3.2 + (H - 3.2) / 2, D / 2 - T / 2, door, H - 3.2, T);
+		// tall windows down the front
+		for (const s of [-1, 1]) for (let i = 0; i < 2; i++) box(b, 'dark', m, s * (door / 2 + 1.4 + i * 2.6), y0 + H * 0.5, D / 2 + 0.01, 1.1, H * 0.62, 0.06);
+	}
+	// the portico: square marble columns before the front, carrying the eaves
+	const cols = Math.max(4, Math.round(W / 3.4));
+	for (let i = 0; i <= cols; i++) box(b, 'white', m, -W / 2 + (i * W) / cols, y0 + H / 2, D / 2 + 1.6, 0.6, H, 0.6, { bevel: 0.04 });
+	// a white lintel band all round, the roof on it
+	box(b, 'plaster', m, 0, y0 + H + 0.3, 0.8, W + 0.8, 0.6, D + 2.4);
+	const top = y0 + H + 0.6;
+	const rh = THREE.MathUtils.clamp(Math.min(W, D) * 0.32, 3, 5);
+	roof(b, m, { kind: 'hipgable', w: W + 1.4, d: D + 3, over: 1.4, y0: top, h: rh, tint: '#2d66c4' });
+	return { w: W + 4, d: D + 5, top, ridge: top + rh };
+}
+
+/** What stands before a wing, in its own frame (front is +z): its things, at a glance. */
+function dressWing(b: Builder, m: THREE.Matrix4, w: Wing, extra: THREE.Group, forest: { add(kind: 'pine' | 'cherry' | 'maple' | 'willow' | 'zelkova', x: number, y: number, z: number, h: number): void }): void {
+	const front = w.d / 2 + 5.5;
+	const world = (x: number, z: number) => new THREE.Vector3(x, 0, z).applyMatrix4(m);
+	const plinth = (x: number, z: number, s = 1.4, h = 1) => {
+		box(b, 'plaster', m, x, h / 2, z, s, h, s, { bevel: 0.04 });
+		return h;
+	};
+	if (w.theme === 'relics') {
+		// two great gold crowns of Silla on marble plinths: the ring, three 出-shaped uprights and two antlers
+		for (const s of [-1, 1]) {
+			const x = s * 5.2;
+			const y = plinth(x, front, 2, 1.3);
+			cylinder(b, 'gold', m, x, y + 0.2, front, 0.75, 0.75, 0.4, 24);
+			for (const a of [-0.5, 0, 0.5]) {
+				const px = x + Math.sin(a) * 0.74;
+				const pz = front + Math.cos(a) * 0.74;
+				box(b, 'gold', m, px, y + 1.1, pz, 0.12, 1.6, 0.05, { rot: -a });
+				for (const t of [0.75, 1.15, 1.5]) box(b, 'gold', m, px, y + t, pz, 0.5, 0.08, 0.05, { rot: -a });
+			}
+			for (const a of [-1.4, 1.4]) box(b, 'gold', m, x + Math.sin(a) * 0.74, y + 0.95, front + Math.cos(a) * 0.74, 0.1, 1.3, 0.05, { rot: -a });
+		}
+	} else if (w.theme === 'flowers') {
+		// beds of the Field's flowers either side of the steps, cherries and pines round the glasshouse
+		const ids: FlowerId[] = ['bone', 'flesh', 'blood', 'breath', 'soul', 'laugh', 'flame', 'rich', 'kind', 'life'];
+		for (const s of [-1, 1]) {
+			box(b, 'stone', m, s * 6, 0.15, front, 5, 0.3, 3);
+			box(b, 'earth', m, s * 6, 0.31, front, 4.6, 0.04, 2.6);
+			for (let i = 0; i < 5; i++) {
+				const f = flowerModel(ids[(i + (s > 0 ? 5 : 0)) % ids.length], 1.6);
+				f.applyMatrix4(m.clone().multiply(at(s * 6 - 1.8 + i * 0.9, 0.33, front + (i % 2 ? 0.5 : -0.5))));
+				extra.add(f);
+			}
+		}
+		for (const [x, z, k] of [
+			[-w.w / 2 - 3, -w.d / 2, 'pine'],
+			[w.w / 2 + 3, -w.d / 2, 'pine'],
+			[-w.w / 2 - 3, w.d / 2, 'cherry'],
+			[w.w / 2 + 3, w.d / 2, 'cherry'],
+			[-w.w / 2 + 2, -w.d / 2 - 4, 'maple'],
+			[w.w / 2 - 2, -w.d / 2 - 4, 'maple'],
+			[0, -w.d / 2 - 5, 'pine']
+		] as [number, number, 'pine' | 'cherry' | 'maple'][]) {
+			const p = world(x, z);
+			forest.add(k, p.x, 0, p.z, k === 'pine' ? 9 : 6);
+		}
+	} else if (w.theme === 'objects') {
+		// two suits of lamellar armour on stands, as the hall shows them
+		for (const s of [-1, 1]) {
+			const x = s * 5;
+			const y = plinth(x, front, 1.3, 0.5);
+			cylinder(b, 'dark', m, x, y + 0.75, front, 0.28, 0.45, 1.5, 12);
+			for (let i = 0; i < 4; i++) cylinder(b, 'gold', m, x, y + 0.3 + i * 0.32, front, 0.4 - i * 0.03, 0.42 - i * 0.03, 0.05, 12);
+			cylinder(b, 'dark', m, x, y + 1.62, front, 0.38, 0.3, 0.25, 12);
+			b.push('gold', new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), m.clone().multiply(at(x, y + 1.85, front)));
+			box(b, 'gold', m, x, y + 2.15, front, 0.04, 0.45, 0.04);
+		}
+	} else {
+		// mannequins in each kingdom's dress before the door: blue Silla, red Goguryeo, gold Baekje, purple Gaya
+		const robes = ['blue', 'vermilion', 'yellow', 'purple'] as const;
+		robes.forEach((c, i) => {
+			const x = -3.9 + i * 2.6;
+			const y = plinth(x, front, 1.1, 0.45);
+			cylinder(b, c, m, x, y + 0.65, front, 0.2, 0.42, 1.3, 16);
+			cylinder(b, c, m, x, y + 1.45, front, 0.18, 0.22, 0.4, 12);
+			box(b, c, m, x, y + 1.32, front, 0.95, 0.12, 0.18);
+			b.push('plaster', new THREE.SphereGeometry(0.14, 12, 8), m.clone().multiply(at(x, y + 1.82, front)));
+			box(b, 'dark', m, x, y + 2, front, 0.3, 0.12, 0.3);
+		});
+	}
+}
 
 /** A signboard: gold letters on black lacquer in a red-and-green painted frame, as on a palace hall. */
 function signboard(ko: string, no: string): THREE.Mesh {
@@ -151,9 +305,12 @@ export function buildMuseum(_opts: BuildOptions): SiteBuild {
 	const boards = new THREE.Group();
 	boards.name = 'museum-boards';
 	const doors: { box: THREE.Box3; site: string }[] = [];
+	const extra = new THREE.Group();
+	extra.name = 'museum-glass';
 	for (const w of WINGS) {
 		const m = at(w.x, 0, w.z, w.rot);
-		const r = hall(b, m, w.spec);
+		const r = modernWing(b, m, w, extra);
+		dressWing(b, m, w, extra, s.forest);
 		// the board hangs centred under the front eaves, tipped out a little
 		const board = signboard(w.ko, w.no);
 		const front = new THREE.Vector3(0, r.top + 0.75, r.d / 2 + 0.35).applyMatrix4(m);
@@ -181,7 +338,7 @@ export function buildMuseum(_opts: BuildOptions): SiteBuild {
 			go: w.site
 		});
 	}
-	s.root.add(boards);
+	s.root.add(boards, extra);
 	labels.push({ id: 'gate', en: 'Gate', ko: '정문', at: [0, 6.5, 35], status: 'fictional', note: 'The way in, from the south' });
 
 	const views: View[] = [

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -75,14 +76,36 @@ function serveResizedStatic(req: NodeReq, res: NodeRes, next: () => void) {
 	}
 }
 
+/**
+ * The `?v=` every static image URL carries (`$lib/staticAsset`).
+ *
+ * A build takes it from the images git holds under `static/`: it changes when a picture is
+ * added, replaced or removed and at no other time. It used to be the build time, so every
+ * deploy gave every image a new URL, and each visitor's cache and the image optimizer's
+ * started again from nothing. Where git cannot answer, the build time is still the fallback.
+ * Dev keeps the start time; the watcher below bumps it as files change.
+ */
+function staticImageRev(command: string): string {
+	if (command === 'build') {
+		try {
+			const tree = execFileSync('git', ['ls-tree', '-r', 'HEAD', '--', 'static'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+			const images = tree.split('\n').filter((line) => IMAGE_RE.test(line));
+			if (images.length) return createHash('sha1').update(images.join('\n')).digest('hex').slice(0, 10);
+		} catch {
+			// no git here: fall through
+		}
+	}
+	return String(Date.now());
+}
+
 /** Notify the client when static art changes so image URLs can re-bust. */
 export function staticAssetHmr(): Plugin {
 	return {
 		name: 'static-asset-hmr',
-		config(_config, { command: _command }) {
+		config(_config, { command }) {
 			return {
 				define: {
-					'import.meta.env.VITE_STATIC_ASSET_REV': JSON.stringify(String(Date.now()))
+					'import.meta.env.VITE_STATIC_ASSET_REV': JSON.stringify(staticImageRev(command))
 				}
 			};
 		},
