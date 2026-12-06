@@ -211,6 +211,8 @@ export type FigureControls = {
 	feel(id: string): void;
 	/** If he carries things he can set down (a basket, a flower): whether he holds them, and how to ask. */
 	carry?: { holding: boolean; set(on: boolean): void };
+	/** If he is dressed in layers: the levels of dress he offers, the one he wears, and how to ask for another. */
+	dress?: { levels: { id: string; en: string; ko: string }[]; level: string; set(id: string): void };
 };
 
 /**

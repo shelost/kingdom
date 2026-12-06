@@ -38,6 +38,8 @@ WHO = {
     "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0},
 }
 
+if os.environ.get("STYLE") == "rodin":
+    WHO["age"] = 0.29   # fifteen
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=WHO)
@@ -57,6 +59,32 @@ STYLE = {
     "nose/nose-volume-decr": 0.2,
     "nose/nose-flaring-decr": 0.3,
 }
+# STYLE=rodin: the face of the Rodin sculpt (and the chronicle's stills) on a real fifteen-year-old
+# Korean boy: larger almond eyes, more open and lifted a little at the outer corners, a small soft nose
+# and mouth, a narrower young jaw and chin. Still a person, not a cartoon: each target well under 1.
+RODIN = {
+    "eyes/*-eye-scale-incr": 1.0,
+    "eyes/*-eye-height2-incr": 0.3,
+    "eyes/*-eye-epicanthus-in": 0.3,
+    "eyes/*-eye-bag-decr": 0.7,
+    "eyes/*-eye-corner2-up": 0.5,
+    "eyes/*-eye-trans-out": 0.25,
+    "eyes/*-eye-eyefold-angle-up": 0.3,
+    "nose/nose-scale-horiz-decr": 0.35,
+    "nose/nose-scale-vert-decr": 0.25,
+    "nose/nose-volume-decr": 0.4,
+    "nose/nose-flaring-decr": 0.4,
+    "mouth/mouth-scale-horiz-decr": 0.25,
+    "mouth/mouth-upperlip-volume-incr": 0.2,
+    "chin/chin-width-decr": 0.35,
+    "chin/chin-prominent-decr": 0.2,
+    "head/head-oval": 0.45,
+    "head/head-scale-vert-decr": 0.25,
+    "head/head-age-decr": 0.35,
+    "cheek/*-cheek-volume-decr": 0.2,
+}
+if os.environ.get("STYLE") == "rodin":
+    STYLE = RODIN
 targets = LocationService.get_mpfb_data("targets")
 if os.environ.get("PLAIN"):
     STYLE = {}

@@ -2,9 +2,24 @@ import * as THREE from 'three';
 import { startSite, assemble } from './common';
 import type { BuildOptions, SiteBuild, View } from './types';
 import { hallakgungi } from '../character/hallakgungi';
-import { loadSculpt, type Sculpt } from '../character/sculpt';
+import { DRESS_LIST, loadSculpt, type DressLevel, type Sculpt } from '../character/sculpt';
 import { FACE_LIST, type FaceId } from '../character/sculptFace';
 import { MOVE_LIST, type MoveId } from '../character/sculptMotion';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+/** Free a loaded model's geometry, materials and textures. */
+function disposeTree(root: THREE.Object3D) {
+	root.removeFromParent();
+	root.traverse((o) => {
+		const m = o as THREE.Mesh;
+		if (!m.isMesh) return;
+		m.geometry.dispose();
+		for (const mat of ([] as THREE.Material[]).concat(m.material)) {
+			for (const v of Object.values(mat)) if (v instanceof THREE.Texture) v.dispose();
+			mat.dispose();
+		}
+	});
+}
 
 /**
  * A studio for one figure: a low round plinth under an even paper-coloured sky, and the character
@@ -49,7 +64,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	// character/sculpt.ts. It loads after the studio stands.
 	let gone = false;
 	let him: Sculpt | null = null;
-	const ask: { move: MoveId; face: FaceId; holding: boolean } = { move: 'idle', face: 'calm', holding: true };
+	const ask: { move: MoveId; face: FaceId; holding: boolean; dress: DressLevel } = { move: 'idle', face: 'calm', holding: true, dress: 'full' };
 	loadSculpt()
 		.then((s2) => {
 			if (gone) {
@@ -61,6 +76,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 			him.play(ask.move);
 			him.feel(ask.face);
 			him.carry(ask.holding);
+			him.wear(ask.dress);
 			group.add(him.group);
 			if (import.meta.env.DEV) (globalThis as { __sculpt?: unknown }).__sculpt = him;
 		})
@@ -79,6 +95,28 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	figure.group.position.y = PLINTH;
 	built.add(figure.group);
 	group.add(built);
+
+	// On his other side: the sculpt as the image-to-3D tool made it (Rodin), uncut, unrigged, in its
+	// own painted colours (scripts/blender/rodin-original.py): the measure the figures are made to.
+	const RODIN_X = -2.3;
+	const rodin = new THREE.Group();
+	rodin.name = 'rodin';
+	rodin.position.set(RODIN_X, 0, 0);
+	for (const m of [base, top]) rodin.add(m.clone());
+	group.add(rodin);
+	let rodinScene: THREE.Object3D | null = null;
+	new GLTFLoader()
+		.loadAsync('/models/cast/hallakgungi-rodin.glb')
+		.then((gl) => {
+			if (gone) return disposeTree(gl.scene);
+			rodinScene = gl.scene;
+			gl.scene.position.y = PLINTH;
+			gl.scene.traverse((o) => {
+				if ((o as THREE.Mesh).isMesh) o.castShadow = o.receiveShadow = true;
+			});
+			rodin.add(gl.scene);
+		})
+		.catch((e) => console.warn('stage: the Rodin original did not load', e));
 	s.root.add(group);
 
 	const seen = new THREE.Vector3();
@@ -92,7 +130,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		{ id: 'profile', en: 'Side', ko: '옆', pos: [3.9, midY + 0.22, 0.4], target: [0, midY, 0], fov: 28 },
 		{ id: 'back', en: 'Back', ko: '뒤', pos: [-0.9, midY + 0.3, -4.2], target: [0, midY, 0], fov: 28 },
 		{ id: 'flowers', en: 'Basket', ko: '꽃바구니', pos: [-1.05, PLINTH + 1.75, -0.75], target: [-0.23, PLINTH + 1.22, -0.14], fov: 30 },
-		{ id: 'compare', en: 'Compare', ko: '비교', pos: [BUILT_X / 2, midY + 0.3, 6.4], target: [BUILT_X / 2, midY, 0], fov: 36 }
+		{ id: 'compare', en: 'Compare', ko: '비교', pos: [0, midY + 0.3, 8.2], target: [0, midY, 0], fov: 38 }
 	];
 
 	const site = assemble({
@@ -164,10 +202,21 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 				ask.holding = on;
 				him?.carry(on);
 			}
+		},
+		dress: {
+			levels: DRESS_LIST,
+			get level() {
+				return ask.dress;
+			},
+			set(id) {
+				ask.dress = id as DressLevel;
+				him?.wear(ask.dress);
+			}
 		}
 	};
 	site.dispose = () => {
 		gone = true;
+		if (rodinScene) disposeTree(rodinScene);
 		him?.dispose();
 		figure.dispose();
 		baseDispose();

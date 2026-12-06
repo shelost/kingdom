@@ -160,6 +160,7 @@
 	let mood = $state('calm');
 	/** Whether the figure has his things in hand (the basket, the flower) or has set them down. */
 	let holding = $state(true);
+	let dressLevel = $state('full');
 	let missing = $state(false);
 	/** The one dropdown open in the top bar, if any. */
 	let openMenu = $state<'look' | 'sim' | null>(null);
@@ -668,6 +669,7 @@
 						move = figure?.moves[0]?.id ?? 'idle';
 						mood = figure?.faces[0]?.id ?? 'calm';
 						holding = figure?.carry?.holding ?? true;
+						dressLevel = figure?.dress?.level ?? 'full';
 					}
 					items = info?.gallery?.items ?? [];
 					hasHeights = !!info?.gallery?.heights;
@@ -955,6 +957,18 @@
 				{#each figure.faces as f (f.id)}
 					<button type="button" class={{ on: mood === f.id }} onclick={() => ((mood = f.id), figure?.feel(f.id))} title={f.ko}>{f.en}</button>
 				{/each}
+				{#if figure.dress}
+					<span class="sep" aria-hidden="true"></span>
+					{#each figure.dress.levels as d (d.id)}
+						<button
+							type="button"
+							class={{ on: dressLevel === d.id }}
+							aria-pressed={dressLevel === d.id}
+							onclick={() => ((dressLevel = d.id), figure?.dress?.set(d.id))}
+							title={`${d.ko} · ${d.en}`}>{d.en}</button
+						>
+					{/each}
+				{/if}
 			</div>
 		</div>
 	{/if}
