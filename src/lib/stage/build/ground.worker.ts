@@ -21,7 +21,8 @@ const modules = Promise.all([import('./index'), import('./terrain')]);
 scope.onmessage = async (e: MessageEvent<GroundJob>) => {
 	const { rid, id, opts, part, parts } = e.data;
 	try {
-		const [{ buildSite }, { recordGrids, bandRows, gridBand }] = await modules;
+		const [{ buildSite, loadBuilder }, { recordGrids, bandRows, gridBand }] = await modules;
+		await loadBuilder(id);
 		const grids = recordGrids(() => buildSite(id, opts)?.dispose());
 		const bands = grids.map(({ spec, g, lift }) => {
 			const [j0, j1] = bandRows(spec, part, parts);

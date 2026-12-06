@@ -20,6 +20,15 @@ const PART_VIRTUAL = (part: Part) => `\0story-part-${part}`;
 const FACTS_ID = 'virtual:story/facts';
 const FACTS_VIRTUAL = '\0story-facts';
 const FACTS_SOURCE = 'src/lib/storyFacts.build.ts';
+/**
+ * The script one episode at a time, for the reader: `virtual:story/script` is a table of loaders
+ * aligned with the index (`null` where an entry has no script), each fetching
+ * `virtual:story/entry/<chapter>/<entry>`. A reader on one episode downloads that episode.
+ */
+const SCRIPT_ID = 'virtual:story/script';
+const SCRIPT_VIRTUAL = '\0story-script';
+const ENTRY_ID = 'virtual:story/entry/';
+const ENTRY_VIRTUAL = '\0story-entry/';
 /** One widget of each kind, for the pages that show specimens (`$lib/widgetSpecimens`). */
 const SPECIMENS_ID = 'virtual:story/specimens';
 const SPECIMENS_VIRTUAL = '\0story-specimens';
@@ -112,6 +121,8 @@ function slimStoryForClient(data: unknown): unknown {
 export function compactStoryJson(): Plugin {
 	let cachedCode: string | null = null;
 	let cachedParts: Record<Part, string> | null = null;
+	/** Every entry's script, chapter by entry, behind the per-episode modules. */
+	let cachedBlocks: unknown[][] | null = null;
 	let cachedMtime = 0;
 
 	function slim(): unknown {
@@ -136,7 +147,19 @@ export function compactStoryJson(): Plugin {
 			})
 		}));
 		const code = (v: unknown) => `export default ${JSON.stringify(v)}`;
+		cachedBlocks = blocks;
 		return { index: code(index), images: code(images), blocks: code(blocks) };
+	}
+
+	/** Build the parts when story.json has changed since they were last built. */
+	function freshParts(): Record<Part, string> {
+		const mtime = fs.statSync(STORY).mtimeMs;
+		if (!cachedParts || cachedMtime !== mtime) {
+			cachedParts = buildParts();
+			cachedCode = null;
+			cachedMtime = mtime;
+		}
+		return cachedParts;
 	}
 
 	const EMPTY_MAP = { version: 3, sources: [], names: [], mappings: '' };
@@ -154,6 +177,8 @@ export function compactStoryJson(): Plugin {
 		resolveId(source, importer) {
 			if (source === FACTS_ID) return FACTS_VIRTUAL;
 			if (source === SPECIMENS_ID) return SPECIMENS_VIRTUAL;
+			if (source === SCRIPT_ID) return SCRIPT_VIRTUAL;
+			if (source.startsWith(ENTRY_ID)) return ENTRY_VIRTUAL + source.slice(ENTRY_ID.length);
 			for (const part of PARTS) if (source === PART_ID(part)) return PART_VIRTUAL(part);
 			const bare = source.split('?')[0];
 			if (!bare.endsWith('story.json')) return;
@@ -179,16 +204,21 @@ export function compactStoryJson(): Plugin {
 				baked ??= bakeFacts(root);
 				return { code: (await baked).specimens, map: EMPTY_MAP };
 			}
-			const part = PARTS.find((p) => id === PART_VIRTUAL(p));
-			if (part) {
-				const mtime = fs.statSync(STORY).mtimeMs;
-				if (!cachedParts || cachedMtime !== mtime) {
-					cachedParts = buildParts();
-					cachedCode = null;
-					cachedMtime = mtime;
-				}
-				return { code: cachedParts[part], map: EMPTY_MAP };
+			if (id === SCRIPT_VIRTUAL) {
+				freshParts();
+				const rows = (cachedBlocks as unknown[][][]).map(
+					(chapter, i) =>
+						`[${chapter.map((blocks, j) => (blocks.length ? `() => import('${ENTRY_ID}${i}/${j}')` : 'null')).join(',')}]`
+				);
+				return { code: `export default [${rows.join(',\n')}]`, map: EMPTY_MAP };
 			}
+			if (id.startsWith(ENTRY_VIRTUAL)) {
+				freshParts();
+				const [i, j] = id.slice(ENTRY_VIRTUAL.length).split('/').map(Number);
+				return { code: `export default ${JSON.stringify((cachedBlocks as unknown[][][])[i]?.[j] ?? [])}`, map: EMPTY_MAP };
+			}
+			const part = PARTS.find((p) => id === PART_VIRTUAL(p));
+			if (part) return { code: freshParts()[part], map: EMPTY_MAP };
 			if (id !== VIRTUAL) return;
 			const mtime = fs.statSync(STORY).mtimeMs;
 			if (cachedCode && cachedMtime === mtime) {
@@ -212,7 +242,10 @@ export function compactStoryJson(): Plugin {
 			   by hand on every write or the next page load serves the old chronicle. */
 			const isStory = path.normalize(file) === path.normalize(STORY);
 			const mods = isStory
-				? [VIRTUAL, ...PARTS.map(PART_VIRTUAL)].map((id) => server.moduleGraph.getModuleById(id)).filter((m) => !!m)
+				? [
+						...[VIRTUAL, SCRIPT_VIRTUAL, ...PARTS.map(PART_VIRTUAL)].map((id) => server.moduleGraph.getModuleById(id)),
+						...[...server.moduleGraph.idToModuleMap].filter(([id]) => id.startsWith(ENTRY_VIRTUAL)).map(([, m]) => m)
+					].filter((m) => !!m)
 				: [];
 			if (isStory) {
 				cachedCode = null;

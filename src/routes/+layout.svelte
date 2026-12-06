@@ -18,6 +18,7 @@
 	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
 	import { afterPaint, perfDrop, perfEnd, perfStart } from '$lib/perf';
 	import { startLevel } from '$lib/level.svelte';
+	import iconNames from 'virtual:icon-names';
 
 	let { children } = $props();
 
@@ -177,10 +178,48 @@
 			invalidateAll: false
 		});
 	});
+
+	/* The icon font. A build asks for the icons the app draws and no others (232 KB, not 2.4 MB);
+	   dev takes the whole font, so a new icon shows as soon as it is written. GRAD stays at 0. */
+	const ICON_FONT =
+		'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0' +
+		(iconNames ? `&icon_names=${iconNames}` : '');
+
+	/* A piece of the app that failed to arrive (a dropped line, or a build replaced while the
+	   page sat open) is asked for again by loading the page afresh: once, not in a loop. */
+	onMount(() => {
+		const again = () => {
+			if (!navigator.onLine) return;
+			try {
+				const last = Number(sessionStorage.getItem('kingdom:reloaded') ?? 0);
+				if (Date.now() - last < 30_000) return;
+				sessionStorage.setItem('kingdom:reloaded', String(Date.now()));
+			} catch {
+				return;
+			}
+			location.reload();
+		};
+		window.addEventListener('vite:preloadError', again);
+		/* A remote plate's small sibling (`-256.jpg`, see $lib/img) that is not there: show the plate itself. */
+		const whole = (e: Event) => {
+			const img = e.target;
+			if (!(img instanceof HTMLImageElement)) return;
+			const src = img.dataset.src;
+			if (!src || img.dataset.whole || !/-256\.jpe?g(\?|$)/i.test(img.currentSrc || img.src)) return;
+			img.dataset.whole = '1';
+			img.src = src;
+		};
+		document.addEventListener('error', whole, true);
+		return () => {
+			window.removeEventListener('vite:preloadError', again);
+			document.removeEventListener('error', whole, true);
+		};
+	});
 </script>
 
 <svelte:head>
 	<link rel="icon" type="image/png" href="/crown.png" />
+	<link rel="stylesheet" href={ICON_FONT} />
 </svelte:head>
 
 <NavProgress />

@@ -16,8 +16,7 @@
 	import { ensureStars, isStarred, starKey } from '$lib/imageStarsUi.svelte';
 	import { openImageMenu } from '$lib/imageMenu.svelte';
 	import { entryId } from '$lib/story';
-	// Live chapters, so the gallery follows this session's edits to the script.
-	import { chapters as liveChapters } from '$lib/storyFull';
+	import type { Chapter } from '$lib/story';
 	import { husam } from '$lib/outlines/husam';
 	import type { Still } from '$lib/outlines/types';
 
@@ -115,7 +114,18 @@
 		};
 	}
 
-	let images = $state.raw(flattenStoryImages(liveChapters));
+	/* A reader's gallery comes from the facts baked at build ($lib/storyFacts), so the page never
+	   downloads the script. In edit mode the live script is fetched, and the gallery then follows
+	   this session's edits to it. */
+	let liveChapters: Chapter[] | undefined;
+	let images = $state.raw(flattenStoryImages());
+	$effect(() => {
+		if (!editUi.enabled || liveChapters) return;
+		void import('$lib/storyFull').then((m) => {
+			liveChapters = m.chapters;
+			reloadCatalog();
+		});
+	});
 	let orphans = $state.raw(findOrphanedImages());
 	let query = $state('');
 	let filter = $state<GalleryFilter>('all');

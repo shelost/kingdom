@@ -561,9 +561,19 @@
 		return () => io.disconnect();
 	});
 
+	/** Time since the last frame drawn, for the levels that cap how often one is. */
+	let undrawn = 0;
 	useTask(
 		(delta) => {
 			if (!post || !onScreen || drive?.idle) return;
+			// Low draws every other frame of a 60 Hz display: half the GPU's work, and the motion holds
+			const cap = QUALITY[quality].fps;
+			if (cap) {
+				undrawn += delta;
+				if (undrawn < 1 / cap - 0.004) return;
+				delta = undrawn;
+				undrawn = 0;
+			}
 			post.camera = camera.current;
 			// occlusion draws the whole scene a second time; the creases come back when the camera stops
 			post.paused = !!built?.rising || clock - lastMove < SETTLE;
@@ -1299,6 +1309,8 @@
 		cam.aspect = aspect;
 		cam.zoom = lens.z;
 		applyLens(cam);
+		// resizing emptied the canvas: draw the live view back at once, not a frame later
+		post.render(0);
 		return url;
 	}
 

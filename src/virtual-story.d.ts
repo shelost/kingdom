@@ -27,3 +27,15 @@ declare module 'virtual:story/specimens' {
 	const specimens: unknown[];
 	export default specimens;
 }
+
+/** The script one episode at a time: loaders aligned with the index, `null` where an entry has none. */
+declare module 'virtual:story/script' {
+	const loaders: ((() => Promise<{ default: unknown[] }>) | null)[][];
+	export default loaders;
+}
+
+/** The icons the app draws, as the font service's comma list; empty in dev, where the whole font loads (vite-plugin-icon-subset.ts). */
+declare module 'virtual:icon-names' {
+	const names: string;
+	export default names;
+}

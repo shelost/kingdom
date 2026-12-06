@@ -53,11 +53,7 @@
 		     swap in when ready and never hold up the first paint. -->
 		<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Yuji+Boku&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+Inscriptional+Pahlavi&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
 		<noscript><link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Yuji+Boku&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+Inscriptional+Pahlavi&family=Noto+Sans+Old+Turkic&display=swap" rel="stylesheet" /></noscript>
-		<!-- Icons use GRAD 0 only (font-variation-settings across src); the fixed axis makes the file lighter. -->
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0"
-			rel="stylesheet"
-		/>
+		<!-- The icon font is linked from the root layout: a build asks only for the icons the app draws (vite-plugin-icon-subset.ts). -->
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

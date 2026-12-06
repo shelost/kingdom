@@ -8,6 +8,7 @@ import { compactStoryJson } from './vite-plugin-story-json.ts';
 import { peopleDetail } from './vite-plugin-people-detail.ts';
 import { staticAssetHmr } from './vite-plugin-static-hmr.ts';
 import { r2Proxy } from './vite-plugin-r2.ts';
+import { iconSubset } from './vite-plugin-icon-subset.ts';
 
 const tweakpaneShim = fileURLToPath(new URL('./src/lib/shims/tweakpane.js', import.meta.url));
 const claudeDir = fileURLToPath(new URL('./.claude', import.meta.url));
@@ -44,12 +45,18 @@ export default defineConfig({
 		// Only the app's own tests (not agent worktrees under .claude/).
 		include: ['src/**/*.test.ts']
 	},
+	worker: {
+		// The ground workers fetch one site's builder each (stage/build/index.ts). As modules they
+		// download that site; bundled whole, every worker parsed all 28 sites (1.8 MB) to sample one.
+		format: 'es'
+	},
 	define: {
 		'import.meta.env.VERCEL': JSON.stringify(process.env.VERCEL ?? '')
 	},
 	plugins: [
 		compactStoryJson(),
 		peopleDetail(),
+		iconSubset(),
 		sveltekit({
 			// Kit options live in vite.config (2.62+); without this, `<style lang="scss">` $vars fail compile.
 			preprocess: vitePreprocess(),

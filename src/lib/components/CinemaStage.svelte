@@ -58,7 +58,7 @@
 	import { stinger, whoosh, closeStingers } from '$lib/stingers';
 	import Blocks from './Blocks.svelte';
 	import SpeakerPlate from './SpeakerPlate.svelte';
-	import { fullEntry } from '$lib/storyFull';
+	import { scripted } from '$lib/storyScript.svelte';
 	import SpeakerName from './SpeakerName.svelte';
 	import { storyImg, optimizeSrc } from '$lib/img';
 	import { cueMenuTarget, openImageMenu } from '$lib/imageMenu.svelte';
@@ -71,7 +71,9 @@
 	let episode = $derived(episodeContextOf(reading.entryId));
 	let place = $derived(reading.place ? (PLACES[reading.place] ?? null) : null);
 
-	let panels = $derived(episode ? panelsOf(fullEntry(episode.entry), reading.place) : []);
+	/* The live episode, once its script is in ($lib/storyScript): the reader page fetches it. */
+	let scriptEntry = $derived(scripted(episode?.entry));
+	let panels = $derived(scriptEntry ? panelsOf(scriptEntry, reading.place) : []);
 	let panelIndex = $derived(panelIndexAt(panels.length, reading.entryProgress));
 	let panel = $derived(panels[panelIndex] ?? null);
 	/** The card behind the cold open: location art, else the episode's own panel. */
@@ -87,7 +89,7 @@
 	   reading document under the stage: a click on a rail line activates the
 	   matching line in the page, and the page's live line lights the matching
 	   rail block. */
-	let beats = $derived(episode ? buildBeats(entryForReading(fullEntry(episode.entry))) : []);
+	let beats = $derived(scriptEntry ? buildBeats(entryForReading(scriptEntry)) : []);
 	let railEl: HTMLElement | undefined = $state();
 
 	/** Blocks of one prose tree, flashback containers unwrapped to their blocks. */

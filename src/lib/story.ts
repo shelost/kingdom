@@ -513,11 +513,31 @@ export const chapters: ChapterInfo[] = RAW.map((chapter) => ({
 	entries: chapter.entries.filter((entry) => !entry.hidden)
 }));
 
-/** Lay one heavy part of the chronicle onto the index's entries, in place. */
+/** Where each entry sits in the file, hidden ones counted: the heavy parts are aligned to that. */
+const SPOT = new Map<object, readonly [number, number]>();
+RAW.forEach((chapter, i) => chapter.entries.forEach((entry, j) => SPOT.set(entry, [i, j])));
+
+/** An entry's place in the unfiltered file (`virtual:story/script` is keyed by it). */
+export function entrySpot(entry: EntryInfo): readonly [number, number] | undefined {
+	return SPOT.get(entry);
+}
+
+/** Lay one episode's script onto its entry, in place. A script already there is kept (it may hold edits). */
+export function attachEntryBlocks(entry: EntryInfo, blocks: unknown[]): void {
+	const slot = entry as unknown as { blocks?: unknown[] };
+	slot.blocks ??= blocks;
+}
+
+/**
+ * Lay one heavy part of the chronicle onto the index's entries, in place. An episode whose
+ * script the reader already fetched on its own (`attachEntryBlocks`) keeps that copy.
+ */
 export function attachStoryPart(key: 'images' | 'blocks', part: unknown[][][]): void {
 	RAW.forEach((chapter, i) =>
 		chapter.entries.forEach((entry, j) => {
-			(entry as Record<string, unknown>)[key] = part[i]?.[j] ?? [];
+			const slot = entry as Record<string, unknown>;
+			if (key === 'blocks' && slot.blocks) return;
+			slot[key] = part[i]?.[j] ?? [];
 		})
 	);
 }

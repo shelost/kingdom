@@ -24,12 +24,14 @@ export type QualitySettings = {
 	build: BuildDetail;
 	/** Ripples drifting on the water. */
 	ripples: boolean;
+	/** Frames drawn a second at most; 0 draws every frame the display offers. The scene still moves at full rate. */
+	fps: number;
 };
 
 export const QUALITY: Record<StageQuality, QualitySettings> = {
-	low: { dpr: 1, ao: false, samples: 0, shadow: 2048, detail: 0.55, build: 'simple', ripples: false },
-	medium: { dpr: 1.5, ao: true, samples: 4, shadow: 4096, detail: 1, build: 'full', ripples: true },
-	high: { dpr: 2, ao: true, samples: 4, shadow: 4096, detail: 1.7, build: 'full', ripples: true }
+	low: { dpr: 1, ao: false, samples: 0, shadow: 2048, detail: 0.55, build: 'simple', ripples: false, fps: 30 },
+	medium: { dpr: 1.5, ao: true, samples: 4, shadow: 4096, detail: 1, build: 'full', ripples: true, fps: 0 },
+	high: { dpr: 2, ao: true, samples: 4, shadow: 4096, detail: 1.7, build: 'full', ripples: true, fps: 0 }
 };
 
 export const STAGE_QUALITIES: { id: StageQuality; en: string; ko: string }[] = [

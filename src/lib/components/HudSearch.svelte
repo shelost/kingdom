@@ -6,7 +6,7 @@
 	import { hrefWithNsfw } from '$lib/nsfwUi.svelte';
 	import { scriptUi } from '$lib/scriptUi.svelte';
 	import { tocUi } from '$lib/tocUi.svelte';
-	import { groupStoryHits, searchStory, type StorySearchHit } from '$lib/storySearch';
+	import type { StorySearchHit } from '$lib/storySearch';
 
 	let { placement = 'hud' }: { placement?: 'hud' | 'toc' } = $props();
 
@@ -17,8 +17,15 @@
 	let root: HTMLDivElement | undefined;
 	let debounce: ReturnType<typeof setTimeout> | undefined;
 
-	let hits = $derived.by(() => (query.trim() ? searchStory(query) : []));
-	let groups = $derived.by(() => groupStoryHits(hits));
+	/* Search reads the whole script, so it is fetched when the field is first used, not with the page. */
+	let search = $state.raw<typeof import('$lib/storySearch')>();
+	$effect(() => {
+		if (search || !(open || draft)) return;
+		void import('$lib/storySearch').then((m) => (search = m));
+	});
+
+	let hits = $derived.by(() => (search && query.trim() ? search.searchStory(query) : []));
+	let groups = $derived.by(() => (search ? search.groupStoryHits(hits) : []));
 	let flat = $derived(hits);
 	let showPanel = $derived(open && query.trim().length > 0);
 

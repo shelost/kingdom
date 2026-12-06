@@ -493,7 +493,7 @@
 		/>
 
 		{#if year !== null}
-			<BorderLayer {year} {detail} />
+			<BorderLayer {year} {detail} eager={pageMode} />
 		{/if}
 
 		{#if open && markers}

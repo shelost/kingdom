@@ -12,6 +12,8 @@
  * Later pass: recompress the on-disk PNGs (many are 1–4 MB) to WebP/AVIF.
  */
 
+import { currentLevel } from './level.svelte';
+
 export const IMG_WIDTHS = {
 	/** Sticky / cinema / gallery story plates. */
 	cue: [640, 828, 1200],
@@ -171,8 +173,14 @@ export function storyImg(src: string, opts: StoryImgOpts = {}): StoryImgAttrs {
 	const priority = opts.priority === true;
 	if (isRemote(src)) {
 		const largest = widths.reduce((m, w) => Math.max(m, w), 0);
+		/* A remote plate comes in two sizes: whole (some 200 KB, a few past 2 MB) and a 256 px
+		   sibling (some 15 KB). On Low every plate in the flow is the small one, soft but there
+		   in a moment; the lightbox and the cinema still open the whole picture (`priority`
+		   marks the one a view is about). Reading the level here makes the caller's markup
+		   follow it when the reader changes it. */
+		const small = largest <= 384 || (!priority && currentLevel() === 'low');
 		return {
-			src: largest <= 384 ? remoteThumb(src) : src,
+			src: small ? remoteThumb(src) : src,
 			alt: opts.alt ?? '',
 			loading: opts.loading ?? (priority ? 'eager' : 'lazy'),
 			decoding: 'async',

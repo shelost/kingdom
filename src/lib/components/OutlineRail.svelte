@@ -3,7 +3,8 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import type { Attachment } from 'svelte/attachments';
 	import { outlineOf } from '$lib/story';
-	import { chapters } from '$lib/storyFull';
+	import { chapters } from '$lib/story';
+	import { scripted } from '$lib/storyScript.svelte';
 	import { animating } from '$lib/motionUi.svelte';
 	import {
 		episodes,
@@ -23,8 +24,9 @@
 	let { live = true }: { live?: boolean } = $props();
 
 	let ep = $derived(episodes[reading.episodeIndex]);
+	/* The episode, once its script is in ($lib/storyScript). */
 	let entry = $derived(
-		ep?.kind === 'entry' ? chapters[ep.chapterIndex]?.entries[ep.entryIndex] : undefined
+		scripted(ep?.kind === 'entry' ? chapters[ep.chapterIndex]?.entries[ep.entryIndex] : undefined)
 	);
 	let outline = $derived(entry && ep ? outlineOf(entry.blocks, ep.id) : undefined);
 	let here = $state<string>();

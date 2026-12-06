@@ -908,3 +908,12 @@ html.native-app {
 		-webkit-touch-callout: none;
 	}
 }
+
+/* Low level ($lib/level, the corner indicator): the glass goes plain. A backdrop blur filters
+   everything behind it again on every frame that moves, which a weak GPU cannot keep up with. */
+html[data-level='low'] {
+	& *, & *::before, & *::after {
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+}

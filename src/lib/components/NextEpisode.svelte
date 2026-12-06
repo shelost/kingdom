@@ -4,7 +4,7 @@
 	import { storyImg } from '$lib/img';
 	import { realArtFramesOf } from '$lib/storyImages';
 	import { isNsfwCueImage } from '$lib/nsfwCue';
-	import { fullEntry } from '$lib/storyFull';
+	import type { EntryWithImages } from '$lib/story';
 
 	let { next, ko = false }: { next: EpisodeCue; ko?: boolean } = $props();
 
@@ -13,7 +13,8 @@
 
 	let frames = $derived.by(() => {
 		const info = episodeContextOf(next.id)?.entry;
-		const entry = info && fullEntry(info);
+		// the reader has every entry's stills on ($lib/storyWithImages); the strip needs no script
+		const entry = info as EntryWithImages | undefined;
 		return (entry?.images ?? [])
 			.filter((slot) => !isNsfwCueImage(slot))
 			.flatMap((slot) => realArtFramesOf(slot).slice(0, 1))

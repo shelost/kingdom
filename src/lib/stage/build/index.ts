@@ -1,77 +1,88 @@
-import { buildMuseum } from './museum';
 import type { StageSiteId } from '../sites';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildMoon } from './moon';
-import { buildSabi } from './sabi';
-import { buildDaeya } from './daeya';
-import { buildPyongyang } from './pyongyang';
-import { buildTaehak } from './taehak';
-import { buildAnsi } from './ansi';
-import { buildChek } from './chek';
-import { buildWirye } from './wirye';
-import { buildMugun } from './mugun';
-import { buildDaming } from './daming';
-import { buildAsuka } from './asuka';
-import { buildYodong } from './corners';
-import { buildGeumgwan, buildBuyeo, buildJolbon } from './kingdoms';
-import { buildThreeRealms, buildFlowerField, buildUnderworld, buildSkyPalace } from './realms';
-import { buildThreefold } from './west';
-import { buildPaektu } from './paektu';
-import { buildCrowns, exhibitNames as crownNames } from './crownHall';
-import { buildAttire, exhibitNames as attireNames } from './attireHall';
-import { buildFlowers, exhibitNames as flowerNames } from './flowerHall';
-import { buildHallakgungi } from './cast';
-import { loadBodies } from './attireBody';
-import { loadSkin } from '../character/rig';
 import { withBuildDetail } from './detail';
 
-const BUILDERS: Record<StageSiteId, (opts: BuildOptions) => SiteBuild> = {
-	moon: buildMoon,
-	sabi: buildSabi,
-	daeya: buildDaeya,
-	pyongyang: buildPyongyang,
-	taehak: buildTaehak,
-	ansi: buildAnsi,
-	chek: buildChek,
-	wirye: buildWirye,
-	mugun: buildMugun,
-	daming: buildDaming,
-	asuka: buildAsuka,
-	yodong: buildYodong,
-	geumgwan: buildGeumgwan,
-	buyeo: buildBuyeo,
-	jolbon: buildJolbon,
-	threerealms: buildThreeRealms,
-	flowerfield: buildFlowerField,
-	flowers: buildFlowers,
-	underworld: buildUnderworld,
-	skypalace: buildSkyPalace,
-	threefold: buildThreefold,
-	paektu: buildPaektu,
-	crowns: buildCrowns,
-	attire: buildAttire,
-	hallakgungi: buildHallakgungi,
-	museum: buildMuseum
+type Builder = (opts: BuildOptions) => SiteBuild;
+
+/**
+ * Each site's builder in its own file, fetched when that site is first opened: a reader who
+ * visits the Moon Palace downloads the Moon Palace, not the hall of dress and every other
+ * site with it. `prepareSite(id)` fetches it; `buildSite(id)` is then immediate.
+ */
+const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
+	moon: () => import('./moon').then((m) => m.buildMoon),
+	sabi: () => import('./sabi').then((m) => m.buildSabi),
+	daeya: () => import('./daeya').then((m) => m.buildDaeya),
+	pyongyang: () => import('./pyongyang').then((m) => m.buildPyongyang),
+	taehak: () => import('./taehak').then((m) => m.buildTaehak),
+	ansi: () => import('./ansi').then((m) => m.buildAnsi),
+	chek: () => import('./chek').then((m) => m.buildChek),
+	wirye: () => import('./wirye').then((m) => m.buildWirye),
+	mugun: () => import('./mugun').then((m) => m.buildMugun),
+	daming: () => import('./daming').then((m) => m.buildDaming),
+	asuka: () => import('./asuka').then((m) => m.buildAsuka),
+	yodong: () => import('./corners').then((m) => m.buildYodong),
+	geumgwan: () => import('./kingdoms').then((m) => m.buildGeumgwan),
+	buyeo: () => import('./kingdoms').then((m) => m.buildBuyeo),
+	jolbon: () => import('./kingdoms').then((m) => m.buildJolbon),
+	threerealms: () => import('./realms').then((m) => m.buildThreeRealms),
+	flowerfield: () => import('./realms').then((m) => m.buildFlowerField),
+	flowers: () => import('./flowerHall').then((m) => m.buildFlowers),
+	underworld: () => import('./realms').then((m) => m.buildUnderworld),
+	skypalace: () => import('./realms').then((m) => m.buildSkyPalace),
+	threefold: () => import('./west').then((m) => m.buildThreefold),
+	paektu: () => import('./paektu').then((m) => m.buildPaektu),
+	crowns: () => import('./crownHall').then((m) => m.buildCrowns),
+	attire: () => import('./attireHall').then((m) => m.buildAttire),
+	hallakgungi: () => import('./cast').then((m) => m.buildHallakgungi),
+	museum: () => import('./museum').then((m) => m.buildMuseum)
 };
 
-/** Whatever a site must fetch before it can be built. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands. */
-export function prepareSite(id: StageSiteId): Promise<unknown> | null {
-	if (id === 'hallakgungi' || id === 'paektu') return loadSkin();
-	return id === 'attire' ? loadBodies() : null;
+const READY = new Map<StageSiteId, Builder>();
+const loading = new Map<StageSiteId, Promise<void>>();
+
+/** Fetch a site's builder. Resolves at once when it is already here; a failed fetch can be asked again. */
+export function loadBuilder(id: StageSiteId): Promise<void> {
+	if (READY.has(id)) return Promise.resolve();
+	let run = loading.get(id);
+	if (!run) {
+		const load = LOADERS[id];
+		if (!load) return Promise.resolve();
+		run = load()
+			.then((build) => void READY.set(id, build))
+			.finally(() => loading.delete(id));
+		loading.set(id, run);
+	}
+	return run;
 }
 
-/** Every hall's pieces by name, for the stage's one search box. Nothing is modelled. */
-export function hallIndex(): { site: StageSiteId; id: string; en: string; ko: string }[] {
-	const halls: [StageSiteId, () => { id: string; en: string; ko: string }[]][] = [
-		['attire', attireNames],
-		['crowns', crownNames],
-		['flowers', flowerNames]
+/**
+ * Whatever a site must fetch before it can be built: its builder, and for some sites models
+ * too. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands.
+ */
+export function prepareSite(id: StageSiteId): Promise<unknown> {
+	const assets =
+		id === 'hallakgungi' || id === 'paektu'
+			? import('../character/rig').then((m) => m.loadSkin())
+			: id === 'attire'
+				? import('./attireBody').then((m) => m.loadBodies())
+				: null;
+	return Promise.all([loadBuilder(id), assets]);
+}
+
+/** Every hall's pieces by name, for the stage's one search box. Nothing is modelled. The server reads it for the page. */
+export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: string; ko: string }[]> {
+	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
+		['attire', await import('./attireHall')],
+		['crowns', await import('./crownHall')],
+		['flowers', await import('./flowerHall')]
 	];
-	return halls.flatMap(([site, names]) => names().map((x) => ({ site, ...x })));
+	return halls.flatMap(([site, hall]) => hall.exhibitNames().map((x) => ({ site, ...x })));
 }
 
+/** Build a site whose builder `prepareSite` (or `loadBuilder`) has fetched. Null before that, or for an unknown site. */
 export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null {
-	const build = BUILDERS[id];
+	const build = READY.get(id);
 	return build ? withBuildDetail(opts.detail ?? 'full', () => build(opts)) : null;
 }
 

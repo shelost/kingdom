@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { arcPageId, episodeChapterLabel, episodeNumber, isFlashEntry, isPlate, isPrologue, entryId } from '$lib/story';
-	import { chapters } from '$lib/storyFull';
+	import { chapters as withImages } from '$lib/storyWithImages';
+	import { loadEntryScript, loadWholeScript, scriptFailed, scriptPending } from '$lib/storyScript.svelte';
+	import { currentLevel } from '$lib/level.svelte';
 	import { chapterHeadedBy, episodeCrumbs, tocAnchor } from '$lib/tocTree';
 	import { reveal } from '$lib/reveal';
 	import ImageStack from '$lib/components/ImageStack.svelte';
@@ -22,7 +24,6 @@
 	import { widgetsPinned } from '$lib/pinnedWidgets.svelte';
 	import Blocks from '$lib/components/Blocks.svelte';
 	import MoviePlay from '$lib/components/MoviePlay.svelte';
-	import FilmPlayer from '$lib/components/film/FilmPlayer.svelte';
 	import Screenplay from '$lib/components/Screenplay.svelte';
 	import Storyboard from '$lib/components/Storyboard.svelte';
 	import EpisodeSwitch from '$lib/components/EpisodeSwitch.svelte';
@@ -69,6 +70,10 @@
 
 	let { data }: PageProps = $props();
 
+	/* The script arrives one episode at a time ($lib/storyScript). Every entry is here with
+	   its stills; an entry's `blocks` are read only once `scriptReady(entry)` says they are on. */
+	const chapters = withImages as unknown as Chapter[];
+
 	/** Set once `loadViewScope` has synced the reading state from the URL. */
 	let mounted = $state(false);
 	let episodesMode = $derived(reading.viewScope === 'episodes');
@@ -79,6 +84,33 @@
 	);
 	let currentEp = $derived(episodes[episodeIndex]);
 	let onPrologue = $derived(episodesMode && currentEp?.kind === 'prologue');
+
+	/* Fetch what the view reads: the episode on the page, or the whole script for the full
+	   scroll and for editing (an edit may reach into any episode). */
+	$effect(() => {
+		if (!episodesMode || editUi.enabled) {
+			void loadWholeScript();
+			return;
+		}
+		const at = episodeIndex;
+		const entryAt = (index: number) => {
+			const ep = episodes[index];
+			return ep?.kind === 'entry' ? chapters[ep.chapterIndex]?.entries[ep.entryIndex] : undefined;
+		};
+		void loadEntryScript(entryAt(at));
+		// the next page is the likeliest turn: have it in hand, unless the line is weak
+		if (currentLevel() === 'low') return;
+		const ahead = setTimeout(() => {
+			for (let i = at + 1; i < episodes.length && i <= at + 3; i++) {
+				const next = entryAt(i);
+				if (next) {
+					void loadEntryScript(next);
+					break;
+				}
+			}
+		}, 1200);
+		return () => clearTimeout(ahead);
+	});
 	/** The episode pill is up (and reachable by keyboard). */
 	let navLive = $derived(scriptUi.inScript && episodesMode);
 	let scriptEl = $state<HTMLElement>();
@@ -173,6 +205,7 @@
 		for (const ch of chapters) {
 			const entry = ch.entries.find((e) => entryId(ch.id, e.title) === id);
 			if (!entry) continue;
+			if (scriptPending(entry)) return null;
 			if (entry.title === 'Bihyung' || entry.title === 'Heaven–Earth King' || entry.title === 'Back When Tigers Smoked') {
 				return { id, entry };
 			}
@@ -437,6 +470,17 @@
 				<section class="chapter" data-story-id={chapter.id}>
 					{#each chapter.entries as entry, i (chapter.id + i)}
 							{#if !episodesMode || (chapter.id === currentEp?.chapterId && i === currentEp?.entryIndex)}
+							{#if scriptPending(entry)}
+							<!-- The episode's script is on its way: hold its place. -->
+							<article class="entry script-wait" data-story-id={entryId(chapter.id, entry.title)} aria-busy={!scriptFailed(entry)}>
+								{#if scriptFailed(entry)}
+									<p class="script-lost">
+										{koHead ? '이 편을 불러오지 못했습니다.' : 'This episode did not arrive.'}
+										<button type="button" onclick={() => loadEntryScript(entry)}>{koHead ? '다시 시도' : 'Try again'}</button>
+									</p>
+								{/if}
+							</article>
+							{:else}
 							{@const chapterHead = chapterHeadedBy(chapter.id, entry.title)}
 							{@const years = yearsByChapter.get(chapter.id) ?? []}
 							<!-- One sanitized copy of the entry per render: beats, the sticky
@@ -771,6 +815,7 @@
 								{/if}
 							</article>
 							{/if}
+							{/if}
 					{/each}
 				</section>
 				{/if}
@@ -826,7 +871,9 @@
 	{#if movie}
 		{#key movieRun}
 			{#if movie.title === 'Back When Tigers Smoked'}
-				<FilmPlayer entry={movie} onclose={() => (movie = null)} />
+				{#await import('$lib/components/film/FilmPlayer.svelte') then { default: FilmPlayer }}
+					<FilmPlayer entry={movie} onclose={() => (movie = null)} />
+				{/await}
 			{:else}
 				<MoviePlay entry={movie} onclose={() => (movie = null)} />
 			{/if}
@@ -866,6 +913,30 @@
 	}
 
 	/* ————— Entry: sticky header + text beats | sticky images ————— */
+
+	/* An episode whose script is still on its way holds the page open, so nothing jumps when it lands. */
+	.entry.script-wait {
+		min-height: 70vh;
+		display: grid;
+		place-items: center;
+	}
+	.script-lost {
+		display: grid;
+		gap: 0.8rem;
+		justify-items: center;
+		font-family: var(--ui);
+		font-size: 0.9rem;
+		color: var(--fg-dim);
+		& button {
+			padding: 0.45rem 1rem;
+			border: 1px solid var(--hairline);
+			border-radius: 999px;
+			background: transparent;
+			color: var(--fg-strong);
+			font: inherit;
+			cursor: pointer;
+		}
+	}
 
 	.entry {
 		position: relative;

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount, untrack, tick } from 'svelte';
+	import type { PageProps } from './$types';
+	import { fade } from 'svelte/transition';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import BattleMap from '$lib/components/BattleMap.svelte';
@@ -9,7 +11,7 @@
 	import { reading } from '$lib/reading.svelte';
 	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, hallIndex, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
 	import { currentLevel, setLevel, startLevel } from '$lib/level.svelte';
@@ -113,8 +115,9 @@
 	};
 
 	/** Every hall's pieces by name, read once: the search finds a figure or a relic in a hall that is not open. */
-	const HALL_INDEX = hallIndex();
-	const HALL_COUNT = HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {});
+	let { data }: PageProps = $props();
+	const HALL_INDEX = $derived(data.halls);
+	const HALL_COUNT = $derived(HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {}));
 	const SHELF_OF_HALLS = SITE_SHELVES.find((s) => s.id === 'halls')!;
 	const SHELF_OF_PLACES = SITE_SHELVES.find((s) => s.id === 'places')!;
 	const HALL_ORDER = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -173,6 +176,58 @@
 	/** A film's set brought onto the site (`?set=`). */
 	let cast = $state.raw<CastFactory | undefined>(undefined);
 	let api: StageApi | null = null;
+
+	/* The last view of each site is kept on this device and shown while its walls rise, so a
+	   return visit opens on a picture of the place and the model fades in over it. */
+	const POSTERS = 'stage-posters-v1';
+	const posterKey = (id: string) => `/__poster/${id}`;
+	let poster = $state<string | null>(null);
+	const postered = new Set<string>();
+
+	$effect(() => {
+		const id = site;
+		let url: string | null = null;
+		let gone = false;
+		poster = null;
+		if (!('caches' in window)) return;
+		void caches
+			.open(POSTERS)
+			.then((cache) => cache.match(posterKey(id)))
+			.then((kept) => kept?.blob())
+			.then((blob) => {
+				if (!blob || gone) return;
+				url = URL.createObjectURL(blob);
+				poster = url;
+			})
+			.catch(() => undefined);
+		return () => {
+			gone = true;
+			if (url) URL.revokeObjectURL(url);
+		};
+	});
+
+	$effect(() => {
+		const id = site;
+		if (busy || missing || !showGrounds || placesHome || playing || postered.has(id) || !('caches' in window)) return;
+		// once the walls have finished rising and the camera has come to rest
+		const wait = setTimeout(async () => {
+			const shot = api?.capture(640);
+			if (!shot) return;
+			postered.add(id);
+			try {
+				const bitmap = await createImageBitmap(await (await fetch(shot)).blob());
+				const canvas = document.createElement('canvas');
+				canvas.width = bitmap.width;
+				canvas.height = bitmap.height;
+				canvas.getContext('2d')?.drawImage(bitmap, 0, 0);
+				const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.7));
+				if (blob) await (await caches.open(POSTERS)).put(posterKey(id), new Response(blob, { headers: { 'content-type': 'image/jpeg' } }));
+			} catch {
+				// no room, or storage refused: the next visit opens on the plain loader
+			}
+		}, 4500);
+		return () => clearTimeout(wait);
+	});
 
 	/** The floating site panel: slides in on desktop once the page is up; a closed sheet on phones so the scene keeps the first screen. */
 	let panelOpen = $state(false);
@@ -752,6 +807,10 @@
 			<PlacesHome {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} onpick={pick} onclose={() => (placesHome = false)} />
 		{/if}
 
+		{#if poster && showGrounds && !placesHome && !noGl && (busy || !Stage)}
+			<img class="poster" src={poster} alt="" out:fade={{ duration: 520 }} />
+		{/if}
+
 		{#if showGrounds && !placesHome && noGl}
 			<p class="busy no-gl">
 				{reading.lang === 'ko'
@@ -1301,6 +1360,16 @@
 		.side-open & {
 			right: calc(var(--side-w) + var(--gap) * 2);
 		}
+	}
+
+	/* The site as it was last seen here, under the loader, until the walls are up. */
+	.poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		pointer-events: none;
 	}
 
 	.busy {

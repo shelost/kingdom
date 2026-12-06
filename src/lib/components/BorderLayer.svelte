@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { BORDER_SITES, borderLinesAt, holdingsAt, realmsAt, siteColor } from '$lib/borders';
 	import { polityBanner } from '$lib/banners';
 	import { MAP_OUTER, MAP_OUTER_BOX, MAP_SHEET_BOX, MAP_VIEW, MAP_VIEWBOX } from '$lib/places';
@@ -6,7 +7,25 @@
 	import { worldAt } from '$lib/worldLayer.svelte';
 	import riversNe from '$lib/data/rivers-ne.json';
 
-	let { year, detail = true }: { year: number; /** Statelet shades and internal seams. Off: one colour per kingdom. */ detail?: boolean } = $props();
+	let {
+		year,
+		detail = true,
+		eager = false
+	}: {
+		year: number;
+		/** Statelet shades and internal seams. Off: one colour per kingdom. */
+		detail?: boolean;
+		/** The map is what the page is for: send the territories in the page's HTML. */
+		eager?: boolean;
+	} = $props();
+
+	/* The territories are some 740 KB of path markup. Where the map is a tile beside other
+	   things (the reader's corner map, a map in an episode) they are drawn in the browser once
+	   the page is up, so the words never wait behind them. */
+	let drawn = $state(false);
+	onMount(() => {
+		drawn = true;
+	});
 	const uid = $props.id();
 	const filterId = `border-soft-${uid}`;
 	const landId = `border-land-${uid}`;
@@ -42,6 +61,7 @@
 	});
 </script>
 
+{#if eager || drawn}
 <!--
 	Beyond the sheet: Cliopatria's polities (via the marble repo) on Natural Earth land,
 	masked off the sites' own ground so the hand-dated borders always win.
@@ -166,6 +186,7 @@
 		</span>
 	{/each}
 </div>
+{/if}
 
 <style lang="scss">
 	/* So `fill: var(--c)` eases when a site changes hands, instead of snapping. */
