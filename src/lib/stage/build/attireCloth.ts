@@ -220,6 +220,90 @@ export function lamellae(m: RelicMats, look: PlateLook, cord: string): THREE.Mes
 	});
 }
 
+/**
+ * One lamella, full to its edges, for a coat in which every plate is its own piece of geometry (see
+ * `attireArmor.ts`): the two holes at its head, the lace that ties it to its neighbours across the
+ * middle, and the two that hang the next row from its foot. The head is at the top of the tile.
+ */
+export function lamella(m: RelicMats, look: PlateLook, cord: string): THREE.MeshPhysicalMaterial {
+	return cached(m, `lam1:${look}:${cord}`, () => {
+		const plate = PLATE[look];
+		const laces = (g: CanvasRenderingContext2D, w: number, h: number) => {
+			g.fillRect(w * 0.14, h * 0.4, w * 0.72, h * 0.05);
+			for (const x of [0.3, 0.7]) g.fillRect(w * x - w * 0.055, h * 0.58, w * 0.11, h * 0.25);
+		};
+		const holes = (g: CanvasRenderingContext2D, w: number, h: number) => {
+			for (const x of [0.3, 0.7]) {
+				g.beginPath();
+				g.arc(w * x, h * 0.13, w * 0.05, 0, Math.PI * 2);
+				g.fill();
+			}
+		};
+		const r = relief(m.kit, 64, 128, {
+			strength: 3.2,
+			height: (g, w, h) => {
+				g.fillStyle = '#808080';
+				g.fillRect(0, 0, w, h);
+				g.fillStyle = '#2c2c2c';
+				holes(g, w, h);
+				g.fillStyle = '#ffffff';
+				laces(g, w, h);
+			},
+			color: (g, w, h) => {
+				const grad = g.createLinearGradient(0, 0, 0, h);
+				grad.addColorStop(0, plate[0]);
+				grad.addColorStop(0.5, plate[0]);
+				grad.addColorStop(1, plate[1]);
+				g.fillStyle = grad;
+				g.fillRect(0, 0, w, h);
+				// worn bright along the edges, where plate rubs on plate
+				g.strokeStyle = 'rgba(255,255,255,0.16)';
+				g.lineWidth = w * 0.07;
+				g.strokeRect(0, 0, w, h);
+				g.fillStyle = '#0b0a0a';
+				holes(g, w, h);
+				g.fillStyle = cord;
+				laces(g, w, h);
+			}
+		});
+		const base = look === 'black' ? (m.lacquer as THREE.MeshPhysicalMaterial) : look === 'gilt' ? m.gold : m.greyIron;
+		const mat = chased(base, r, 1);
+		mat.metalness = look === 'black' ? 0.15 : look === 'blue' ? 0.55 : look === 'white' ? 0.5 : 0.72;
+		mat.roughness = look === 'black' ? 0.46 : 0.4;
+		if (look === 'black') soften(mat);
+		mat.side = THREE.DoubleSide;
+		return mat;
+	});
+}
+
+/** Lacquer on armour is rubbed, not a mirror: under the hall's lights a full clear coat burns a plate out to white. */
+const soften = (mat: THREE.MeshPhysicalMaterial): void => {
+	mat.clearcoat = 0.22;
+	mat.clearcoatRoughness = 0.4;
+};
+
+/** Plain plate in an armour's finish, for the pieces too large to be lamellae: a neck guard's uprights, a shoulder cop, splints. */
+export function plateMetal(m: RelicMats, look: PlateLook): THREE.MeshPhysicalMaterial {
+	return cached(m, `plate1:${look}`, () => {
+		const base = look === 'black' ? (m.lacquer as THREE.MeshPhysicalMaterial) : look === 'gilt' ? m.gold : m.greyIron;
+		const mat = base.clone();
+		mat.onBeforeCompile = base.onBeforeCompile;
+		mat.customProgramCacheKey = base.customProgramCacheKey;
+		if (look !== 'gilt') mat.color.set(new THREE.Color(PLATE[look][0]).lerp(new THREE.Color(PLATE[look][1]), 0.3));
+		mat.metalness = look === 'black' ? 0.15 : look === 'blue' ? 0.55 : look === 'white' ? 0.5 : 0.72;
+		mat.roughness = look === 'black' ? 0.46 : 0.4;
+		if (look === 'black') soften(mat);
+		mat.side = THREE.DoubleSide;
+		mat.userData.owned = true;
+		return mat;
+	});
+}
+
+/** The rivets and rolled rims that go with a finish: iron on iron, gilt on lacquer and on blued plate, silver on white. */
+export function trimMetal(m: RelicMats, look: PlateLook): THREE.MeshPhysicalMaterial {
+	return look === 'steel' ? m.greyIron : look === 'white' ? m.silver : look === 'gilt' ? m.gold : m.giltBronze;
+}
+
 /** Riveted plate (판갑): long iron strips, a row of rivet heads down each seam. */
 /** Riveted iron plate; `black` is lacquered over, as the Kofun-period cuirasses of Yamato often were. */
 export function riveted(m: RelicMats, across: boolean, look: 'iron' | 'black' = 'iron'): THREE.MeshPhysicalMaterial {

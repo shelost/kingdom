@@ -20,17 +20,47 @@ Heewon called a build with clothes shrink-wrapped onto the sculpt "a disaster", 
 
 As of 2026-12-05, code-built garments (`scripts/blender/tailor-human.py`) give clean deformation but not the sculpt's look. The route to both is an A-pose, basket-free regeneration in the image-to-3D tool plus its auto-rigging, which needs Heewon's own account. Stills have the same limit: see [Painting stills from a session](../working/painting-stills.md).
 
+## What has been tried (Hallakgungi, 2026-12-04 to 12-06)
+
+Read this before building a figure. Each attempt is still on the stage at `/stage?site=hallakgungi` or in the scripts under `scripts/blender/`.
+
+| Attempt | What it was | How it failed |
+|---|---|---|
+| Coded figure | The comic-pack man warped to a boy, hanbok cut in code, a painted face | A mannequin, not a character |
+| MakeHuman boy, restyled | About 35 face targets pushed hard, the head scaled unevenly, the eye sockets enlarged 30% | "Face and jawline completely deformed": egg head, crowded features |
+| The sculpt, rigged whole | Heewon's image-to-3D sculpt, 22 bones, automatic weights | The best look, but the robe is fused to the body: an arm raised tears it, a kneel turns it to spikes; eyes sculpted shut, no fingers |
+| The sculpt cut into layers | The shell cut by colour into robe, trousers, boots, over a MakeHuman body in white underwear | Keeps the look; torn wherever the basket or the arms hid the cloth |
+| Clothes shrink-wrapped onto MakeHuman | The body's own surface cast outward onto the sculpt | "A disaster": lumpy cloth, a bulky figure |
+| Tailored | Each garment a clean grid round the A-posed MakeHuman body, weights from the body under it | Deforms cleanly in every move; flat cloth, stockier than the sculpt, below it in style |
+
+What that leaves as rules:
+
+- **The plain MakeHuman head and body are sound.** What wrecked the face was stacking many targets at strength and scaling the head by different amounts on different axes. Touch the targets lightly, scale evenly, leave the eyes their size.
+- **Hair, headband and every layer of dress are separate items on top of the body** (Heewon, twice). Never one fused mesh, and never cloth made by pushing the body's skin outward.
+- **A garment takes its weights from the body under it**, and an inner layer copies the outer layer's weights where they overlap, or the two part at the knee.
+- **Ease makes or breaks the silhouette.** The tailored build looked stocky because of two centimetres of ease, not because of the body.
+- **A scan or an image-to-3D model of a dressed figure is always one shell** with nothing under the cloth. It can be a guide to the look, not a source of garments.
+- **Tools looked at and set aside:** Mixamo (rigs cannot be passed on), AccuRIG and Character Creator (Windows only; licence unclear for a web app), UniRig (needs an NVIDIA card), Hunyuan3D (its licence excludes South Korea), Ready Player Me (closed). Tripo and Rodin rig and split models on Heewon's own accounts; neither gives a body under the clothes.
+- **Clips:** Quaternius's Universal Animation Library (CC0) retargets onto the MakeHuman game skeleton (`src/lib/stage/character/sculptClips.ts`).
+
 ## The base body
 
 Heewon is willing to build on an open or CC0 base human. Looked at on 2026-12-06:
 
-- **MakeHuman, through MPFB in Blender** (CC0 body and core assets; installed on this machine). One mesh for every person, shaped by parameters (sex, age, build, face), about 14,000 vertices, real hands, eyes, teeth and expression shapes, and a game skeleton with the same bone names the hall of dress already uses. A trial showed the hall's costumes cut onto it with almost no change (`loadBodies('/models/mh-trial/')`; the bodies are made by a Blender script, not downloaded). It has no skin painting without its CC0 skin pack, which is a download.
-- **Quaternius Universal Base Characters** (CC0): what the hall of dress stands on now. Light, but drawn as a comic-book hero, with no face rig.
+- **MakeHuman, through MPFB in Blender** (CC0 body and core assets; installed on this machine). One mesh for every person, shaped by parameters (sex, age, build, face), about 14,000 vertices, real hands, eyes, teeth and expression shapes, and a game skeleton with the same bone names the hall of dress already uses. **The hall of dress stands on it since 2026-12-06** (`static/models/mh/`, made by `scripts/blender/make-hall-human.py`, not downloaded). It has no skin painting without its CC0 skin pack, which is a download, so the hall paints one even tone and linen underclothes itself.
+- **Quaternius Universal Base Characters** (CC0): what the hall of dress stood on before. Light, but drawn as a comic-book hero, with no face rig. Still loads with `loadBodies('/models/ubc/')`, and its build tables are kept beside the new ones.
 - **Blender Studio human base meshes** (CC0): good sculpting bases, no rig.
 - **MetaHuman**: the highest quality and free to use outside Unreal since 2025, but heavy, with no Blender route of its own, and it needs Heewon's Epic account.
 - **Ready Player Me** closed in January 2026. **Character Creator** is Windows only. **Mixamo** rigs cannot be passed on.
 
 The style rule above still decides: a better base is only better if the figure keeps the sculpt's look.
+
+What the move to MakeHuman settled, so the next agent does not have to find it again (CANON for the hall's builder, `attireBody.ts`):
+
+- **The body is set back so the skull sits where the hats are.** Every hat, crown, helmet and headband in the hall is placed for a head whose middle is at z -0.005. MakeHuman's head stands about 5 cm further forward, so the whole body is moved back to meet the hats, not the hats moved to the body.
+- **The head is scaled evenly to 0.9 (a man) and 0.91 (a woman)**, and the neck to 0.95. The hats were cut for a head 16.6 cm wide; scaling one axis alone is what deformed Hallakgungi's face.
+- **Each body has its own build table.** MakeHuman is already a plain adult, so `heroic`, `stout`, `elder` and the rest are small changes from 1; the Quaternius tables undo a comic-book hero and must not be used on it. A build's shoulder drop is added, not multiplied.
+- **Still to do:** `child` is an adult body with a larger head; a true MakeHuman child would be better. The faces are blank on purpose (mannequins).
 
 ## Every figure is an icon
 

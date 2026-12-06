@@ -3,7 +3,9 @@ import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
-import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamellae, leather, patched, riveted, splints, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
+import { Forge, turned } from './helmKit';
 
 /**
  * Dress and armour at true size on a museum mannequin (metres; the figure faces +Z and stands on y = 0).
@@ -186,10 +188,12 @@ export type ArmorSpec = {
 	skirt: number;
 	/** How far the skirt stands off the hips at its hem. */
 	bell?: number;
-	/** A standing collar of long plates round the neck (경갑). */
+	/** The neck guard (경갑): a trumpet of long upright plates standing on the shoulders, highest behind the head and open at the throat. */
 	collar?: boolean;
-	/** Rows of lamellae over the shoulder and upper arm (견갑·상박갑). */
+	/** A cupped plate over the point of the shoulder and rows of lamellae hung from it down the upper arm (견갑·상박갑). */
 	shoulders?: boolean;
+	/** An officer's: a boss on each shoulder cop and a bossed plate where each strap meets the breast. */
+	officer?: boolean;
 	/** Lamellar trousers to the ankle (대퇴갑), the gaemamusa's. */
 	legs?: boolean;
 	/** Splinted forearm guards (굉갑). */
@@ -902,65 +906,44 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		});
 	}
 
+	/** How high the robe lies over the point of a shoulder: a guard's cop must stand clear of it. */
+	const lidOver = (path: ArmPath): number => {
+		let top = path.shoulder.y;
+		if (o.robe) for (let y = 1.34; y <= 1.478; y += 0.004) if (surface(y).rx >= Math.abs(path.shoulder.x) - 0.045) top = Math.max(top, y);
+		return top;
+	};
+
 	/* -------- armour, over the robe */
 	if (o.armor && coat) {
 		const a = o.armor;
 		const look = a.look ?? 'steel';
-		const plates = lamellae(m, look, a.cord);
+		const plates = lamella(m, look, a.cord);
 		const edge = cloth(m, a.cord);
 		const strap = leather(m, '#3a2418');
 		const A = coat;
-		/** Rows of plates: each row hangs outside the foot of the row above it. */
-		const rows = (R: (y: number) => R2, yTop: number, yBot: number, mat: THREE.Material, rowH: number, plateW: number, arc?: [number, number], swayK = 0) => {
-			const step = rowH * 0.8;
-			const n = Math.max(1, Math.round((yTop - yBot - rowH * 0.2) / step));
-			const h = (yTop - yBot) / (n * 0.8 + 0.2);
-			for (let i = 0; i < n; i++) {
-				const y = yTop - i * h * 0.8;
-				const y1 = y - h;
-				const t0 = R(y);
-				const t1 = R(y1);
-				const frac = arc ? (arc[1] - arc[0]) / (Math.PI * 2) : 1;
-				const count = Math.max(6, Math.round((frac * Math.PI * (t0.rx + t0.rz)) / plateW));
-				own.add(loft([{ y, ...grow(t0, 0.008) }, { y: y1, ...grow(t1, -0.001) }], mat, { seg: 48, arc, uv: { u: count, v: 1 }, sway: swayK ? () => swayK : undefined }));
-			}
-		};
+		// every lamella is its own plate, lapped on its neighbour (see `attireArmor.ts`); the larger pieces are forged
+		const mail = new Mail();
+		const smith = new Forge();
+		const T = onRing(A);
+		const TAU = Math.PI * 2;
+		/** Half the gap down the front, where the coat opens under its leather binding. */
+		const GAP = 0.05;
 		if (a.kind === 'plate') {
 			// 종장판갑: a rigid shell of long upright strips riveted edge to edge. It does not follow the waist; it stands on the hips.
-			const lacquer = a.look === 'black' ? 'black' : 'iron';
-			const shell = riveted(m, false, lacquer);
+			const finish: PlateLook = a.look === 'black' ? 'black' : 'steel';
 			const S = coat;
-			own.add(drape(S, 1.42, a.skirt, shell, { uv: { u: 15, v: 3 } }));
-			// the rim plates at top and hem (도련판), riveted across
-			const rim = riveted(m, true, lacquer);
-			own.add(drape((yy) => grow(S(yy), 0.004), 1.425, 1.395, rim, { seg: 56, uv: { u: 14, v: 1 } }));
-			own.add(drape((yy) => grow(S(yy), 0.004), a.skirt + 0.04, a.skirt - 0.002, rim, { seg: 56, uv: { u: 16, v: 1 } }));
-			// it opens down the front: the right front plate laps the left
-			own.add(band(S, [[1.41, 0.02], [a.skirt + 0.03, 0.02]], 0.022, m.greyIron, 0.005));
+			// fifteen strips, every other one over its neighbours' edges, the rim plates at top and hem (도련판) riveted across
+			plateCuirass(smith, m, T, 1.42, a.skirt, finish);
 			// the tall plate that stands behind the neck (후경판), and a lower one at each side of it (측경판)
-			own.add(
-				loft(
-					[
-						{ y: 1.6, rx: 0.152, rz: 0.132, cz: -0.004 },
-						{ y: 1.52, rx: 0.132, rz: 0.114, cz: -0.004 },
-						{ y: 1.42, rx: 0.152, rz: 0.12, cz: -0.004 }
-					],
-					shell,
-					{ arc: [1.9, Math.PI * 2 - 1.9], seg: 28, uv: { u: 5, v: 1 } }
-				)
-			);
-			for (const s of [1, -1])
-				own.add(
-					loft(
-						[
-							{ y: 1.52, rx: 0.15, rz: 0.125, cz: -0.004 },
-							{ y: 1.47, rx: 0.14, rz: 0.116, cz: -0.004 },
-							{ y: 1.42, rx: 0.156, rz: 0.122, cz: -0.004 }
-						],
-						shell,
-						{ arc: s > 0 ? [0.95, 1.9] : [-1.9, -0.95], seg: 14, uv: { u: 3, v: 1 } }
-					)
-				);
+			const through = (secs: Sec[]) => (y: number): R2 => {
+				const i = secs.findIndex((c, k) => k > 0 && y >= c.y);
+				const hi = secs[Math.max(0, (i < 0 ? secs.length - 1 : i) - 1)];
+				const lo = secs[i < 0 ? secs.length - 1 : i];
+				const k = THREE.MathUtils.clamp((hi.y - y) / Math.max(1e-6, hi.y - lo.y), 0, 1);
+				return { cz: -0.004, rx: hi.rx + (lo.rx - hi.rx) * k, rz: hi.rz + (lo.rz - hi.rz) * k };
+			};
+			standPlate(smith, m, through([{ y: 1.6, rx: 0.166, rz: 0.158 }, { y: 1.52, rx: 0.14, rz: 0.126 }, { y: 1.42, rx: 0.152, rz: 0.12 }]), 1.9, Math.PI * 2 - 1.9, 1.42, 1.6, finish);
+			for (const s of [1, -1]) standPlate(smith, m, through([{ y: 1.52, rx: 0.15, rz: 0.125 }, { y: 1.47, rx: 0.14, rz: 0.116 }, { y: 1.42, rx: 0.156, rz: 0.122 }]), s > 0 ? 0.95 : -1.9, s > 0 ? 1.9 : -0.95, 1.42, 1.52, finish);
 			// the fern-curl ornaments (고사리무늬) riveted to the breast
 			for (const s of [1, -1]) {
 				const at = S(1.3);
@@ -979,17 +962,13 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			}
 		} else {
 			// the body: short plates from the collarbone to the ribs
-			rows(A, 1.405, 1.135, plates, 0.06, 0.027);
+			mail.rows(T, GAP, TAU - GAP, 1.405, 1.135, 0.06, 0.027);
 			// the waist: one row of long plates bowed in to the body (요찰)
-			const hi = A(1.14);
-			const mid = A(1.085);
-			const lo = A(1.03);
-			const count = Math.round((Math.PI * (mid.rx + mid.rz)) / 0.026);
-			own.add(loft([{ y: 1.145, ...grow(hi, 0.009) }, { y: 1.085, ...grow(mid, 0.001) }, { y: 1.03, ...grow(lo, 0.006) }], plates, { seg: 48, uv: { u: count, v: 1 } }));
+			mail.rowOn(T, GAP, TAU - GAP, 1.145, 1.03, 0.009, 0.006, 0.026, { curve: (k) => -0.0065 * Math.sin(Math.PI * k) });
 			// the skirt (상갑): larger plates, flaring over the hips and thighs
-			rows(A, 1.04, a.skirt, plates, 0.078, 0.031, undefined, 0.005);
+			mail.rows(T, GAP, TAU - GAP, 1.04, a.skirt, 0.078, 0.031);
 			own.add(drape((y) => grow(A(y), 0.004), a.skirt + 0.014, a.skirt - 0.024, edge, { sway: () => 0.012 }));
-			own.add(drape((y) => grow(A(y), 0.011), 1.425, 1.4, edge));
+			own.add(drape((y) => grow(A(y), 0.011), 1.418, 1.401, edge));
 			// it opens down the front, bound in leather and tied shut
 			own.add(band((y) => grow(A(y), y < 1.04 ? 0.01 : 0.008), [[1.4, 0], [1.2, 0], [1.085, 0], [a.skirt + 0.01, 0]], 0.026, strap, 0.004));
 			for (const y of [1.34, 1.24, 1.14]) {
@@ -1014,13 +993,32 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 						0.004
 					)
 				);
+			if (a.officer) for (const s of [1, -1]) strapPlate(smith, m, T, s * 0.43, 1.378, look);
 			if (a.kind === 'mingguang') {
-				// the two bright mirrors (圓護) that give the armour its name
+				// the two bright mirrors (圓護) that give the armour its name: each a polished disc, turned to a low dome
+				const mirror = (r: number, x: number, y: number, z: number, ry: number): THREE.Mesh => {
+					const g = turned(
+						[
+							[r, -0.004],
+							[r, 0],
+							[r * 0.95, 0.0045],
+							[r * 0.8, 0.0098],
+							[r * 0.55, 0.0142],
+							[r * 0.28, 0.0164],
+							[0.0003, 0.017]
+						],
+						{ seg: 48, axis: new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)) }
+					);
+					const mesh = new THREE.Mesh(g, m.blade);
+					mesh.position.set(x, y, z);
+					mesh.castShadow = true;
+					return mesh;
+				};
 				const mid = A(1.29);
 				for (const s of [1, -1]) {
 					const x = s * 0.076;
 					const z = (mid.cz ?? 0) + Math.sqrt(Math.max(0, 1 - Math.pow(x / mid.rx, 2))) * mid.rz + 0.012;
-					const disc = lump(m.blade, 0.064, 0.064, 0.017, x, 1.29, z, [0, s * 0.42, 0]);
+					const disc = mirror(0.064, x, 1.29, z, s * 0.42);
 					own.add(disc);
 					const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.0045, 8, 40), m.gold);
 					rim.position.copy(disc.position);
@@ -1050,7 +1048,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				own.add(ring);
 				// the belly guard and the broad cloth band over it
 				own.add(drape((y) => grow(A(y), 0.014), 1.17, 1.06, cloth(m, a.cord, { damask: true })));
-				const belly = lump(m.blade, 0.07, 0.07, 0.016, 0, 1.115, (ringAt.cz ?? 0) + A(1.115).rz + 0.016);
+				const belly = mirror(0.07, 0, 1.115, (ringAt.cz ?? 0) + A(1.115).rz + 0.016, 0);
 				own.add(belly);
 				const bellyRim = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.004, 8, 40), m.gold);
 				bellyRim.position.copy(belly.position);
@@ -1060,71 +1058,37 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			}
 		}
 		if (a.collar) {
-			// 경갑: a round collar of long upright plates, closed all the way round, standing on the shoulders
-			// and rising straight to the jaw, as the Samsilchong soldier wears it
-			const top = (shape ? shape.chin : Y.chin) + 0.03;
-			const foot = 1.405;
-			const C = (y: number): R2 => {
-				const k = THREE.MathUtils.clamp((y - foot) / (top - foot), 0, 1);
-				// a round column, flaring at its foot where it sits on the shoulders
-				const r = 0.098 + Math.pow(1 - k, 2.2) * 0.07;
-				return { cz: -0.01, rx: r, rz: r * 0.97 };
-			};
-			const ys = Array.from({ length: 9 }, (_, i) => top - ((top - foot) * i) / 8);
-			own.add(loft(ys.map((y) => ({ y, ...C(y) })), plates, { seg: 56, uv: { u: 30, v: 1 } }));
-			own.add(loft([{ y: top + 0.008, ...grow(C(top), 0.004) }, { y: top - 0.006, ...grow(C(top), 0.004) }], edge, { seg: 56 }));
-			own.add(loft([{ y: foot + 0.012, ...grow(C(foot + 0.012), 0.003) }, { y: foot, ...grow(C(foot), 0.003) }], edge, { seg: 56 }));
+			// 경갑: under a helmet, whose own nape guard hangs outside it, it stops at the jaw; bareheaded it stands to the top of the ear
+			const neck = body(1.46);
+			own.add(neckGuard(m, { foot: 1.438, cz: neck.cz ?? -0.01, chin: shape ? shape.chin : Y.chin, tall: o.head?.seat !== 'helm', look, cord: a.cord }));
 		}
 		arms.forEach((path, i) => {
 			const s = i === 0 ? 1 : -1;
-			if (a.shoulders || a.kind === 'mingguang') {
-				// rows from the point of the shoulder to above the elbow, each outside the one above
-				const broad = a.kind === 'mingguang' ? 0.012 : 0;
-				for (let k = 0; k < 5; k++) {
-					const t0 = -0.04 + k * 0.094;
-					const r0 = Math.max(0.083, armR(Math.max(0, t0)) + 0.016, armR(t0 + 0.118) + 0.016) + broad - k * 0.003;
-					own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
-				}
-				own.add(armTube(path, 0.43, 0.46, () => Math.max(0.074, armR(0.45) + 0.012) + broad, () => Math.max(0.074, armR(0.45) + 0.012) + broad, edge, { seg: 2, radial: 22 }));
-				if (a.kind === 'mingguang') {
-					const boss = lump(m.gold, 0.03, 0.03, 0.03, path.shoulder.x + s * 0.05, path.shoulder.y + 0.03, 0.03);
-					own.add(boss);
-				}
-			}
+			if (a.shoulders || a.kind === 'mingguang') own.add(shoulderGuard(m, mail, path, s, { look, cord: a.cord, arm: armR, over: lidOver(path), broad: a.kind === 'mingguang' ? 0.012 : 0, boss: a.officer || a.kind === 'mingguang' }));
 			if (a.arms) {
-				const guard = splints(m, look, a.cord);
 				const gr = (t: number) => Math.max(0.056 - (t - 0.58) * 0.032, armR(t) + 0.012);
-				own.add(armTube(path, 0.58, 0.985, gr, (t) => gr(t) + 0.002, guard, { uv: { u: 9, v: 1 }, seg: 8, radial: 18 }));
-				for (const t of [0.58, 0.97]) own.add(armTube(path, t, t + 0.022, () => gr(t) + 0.004, () => gr(t) + 0.006, edge, { seg: 2, radial: 18 }));
+				splintGuard(smith, m, onArm(path, s, gr), 9, 0.58, 0.985, look, a.cord);
 			}
 		});
 		if (a.legs) {
-			for (const s of [1, -1]) rows((y) => legAt(s, y, 0.028 + Math.max(0, y - 0.6) * 0.04), Math.min(0.84, a.skirt + 0.1), 0.13, plates, 0.064, 0.028);
+			for (const s of [1, -1]) mail.rows(onRing((y) => legAt(s, y, 0.028 + Math.max(0, y - 0.6) * 0.04)), 0, TAU, Math.min(0.84, a.skirt + 0.1), 0.13, 0.064, 0.028);
 		}
 		if (a.greaves) {
-			const guard = splints(m, look, a.cord);
-			for (const s of [1, -1]) {
-				own.add(drape((y) => legAt(s, y, 0.02), 0.47, 0.12, guard, { seg: 24, uv: { u: 10, v: 1 } }));
-				for (const y of [0.47, 0.14]) own.add(drape((yy) => legAt(s, yy, 0.024), y, y - 0.02, edge, { seg: 24 }));
-			}
+			for (const s of [1, -1]) splintGuard(smith, m, onRing((y) => legAt(s, y, 0.02)), 10, 0.47, 0.12, look, a.cord);
 		}
+		const laced = mail.mesh(plates);
+		if (laced) own.add(laced);
+		own.add(smith.build('armour'));
 	}
 
 	/* -------- guards on the shoulders alone */
 	if (o.guards && !o.armor) {
-		const plates = lamellae(m, o.guards.look ?? 'steel', o.guards.cord);
-		const edge = cloth(m, o.guards.cord);
-		arms.forEach((path) => {
-			// four rows from the point of the shoulder to above the elbow, each outside the one above, bound at the foot
-			let foot = 0.09;
-			for (let k = 0; k < 4; k++) {
-				const t0 = -0.05 + k * 0.094;
-				const r0 = Math.max(0.094, armR(Math.max(0, t0)) + 0.03, armR(t0 + 0.118) + 0.03) - k * 0.003;
-				foot = r0;
-				own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
-			}
-			own.add(armTube(path, 0.33, 0.36, () => foot + 0.002, () => foot + 0.002, edge, { seg: 2, radial: 22 }));
-		});
+		// a cop and rows of plates from the point of the shoulder to above the elbow, bound at the foot, standing off the sleeve
+		const look = o.guards.look ?? 'steel';
+		const mail = new Mail();
+		arms.forEach((path, i) => own.add(shoulderGuard(m, mail, path, i === 0 ? 1 : -1, { look, cord: o.guards!.cord, arm: armR, over: lidOver(path), to: 0.35, ease: 0.03 })));
+		const laced = mail.mesh(lamella(m, look, o.guards.cord));
+		if (laced) own.add(laced);
 		// a strap over each shoulder holds them, crossing the breast and the back
 		for (const s of [1, -1])
 			own.add(
@@ -1229,14 +1193,18 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const c = o.cape;
 		if (c.kind === 'cape') {
 			const hem = c.hem ?? 0.4;
-			const wrap = c.wrap ?? 1.25;
+			// over shoulder guards a cape hangs from behind them, off the shoulders; otherwise it lies over the shoulders
+			const guarded = !!o.armor && (!!o.armor.shoulders || o.armor.kind === 'mingguang');
+			const wrap = c.wrap ?? (guarded ? 2.2 : 1.25);
 			const R = (y: number): R2 => {
 				const k = (1.46 - y) / (1.46 - hem);
 				const under = outer(Math.min(y, 1.44));
-				return { cz: -0.01, rx: Math.max(0.2 + k * 0.1, under.rx + 0.03), rz: Math.max(0.13 + k * 0.1, under.rz + 0.03) };
+				// it hangs round what is under it, wherever that stands front to back
+				return { cz: under.cz ?? -0.01, rx: Math.max(0.2 + k * 0.1, under.rx + 0.03), rz: Math.max(0.13 + k * 0.1, under.rz + 0.03) };
 			};
 			own.add(drape(R, 1.46, hem, cloth(m, c.color), { arc: [wrap, Math.PI * 2 - wrap], seg: 40, sway: (t) => t * t * 0.07 }));
-			own.add(drape(() => ({ rx: 0.105, rz: 0.092, cz: -0.014 }), 1.475, 1.44, cloth(m, c.color), { seg: 32 }));
+			// its band round the neck; a neck guard stands where that would be, and the cape ties under it
+			if (!o.armor?.collar) own.add(drape(() => ({ rx: 0.105, rz: 0.092, cz: -0.014 }), 1.475, 1.44, cloth(m, c.color), { seg: 32 }));
 		} else if (c.kind === 'fur') {
 			const pelt = fur(m, c.color);
 			own.add(drape((y) => ({ cz: -0.012, rx: outer(Math.min(y, 1.44)).rx + 0.03 + (1.48 - y) * 0.16, rz: outer(Math.min(y, 1.44)).rz + 0.03 + (1.48 - y) * 0.12 }), 1.48, c.hem ?? 1.2, pelt, { pleat: { n: 34, depth: () => 0.035 } }));
