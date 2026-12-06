@@ -30,9 +30,16 @@ export type Brain = {
 	notes: BrainNote[];
 };
 
-/** Headings for the folders that have a Korean name; any other folder is its own name, capitalised. */
-const FOLDER_NAMES: Record<string, { label: string; korean?: string }> = {
-	dress: { label: 'Dress', korean: '복식' }
+/**
+ * Headings and places for the folders that have them; any other folder is its own name,
+ * capitalised, and stands after these in alphabetical order.
+ */
+const FOLDER_NAMES: Record<string, { label: string; korean?: string; order: number }> = {
+	world: { label: 'World', korean: '세계', order: 1 },
+	story: { label: 'Story', korean: '이야기', order: 2 },
+	dress: { label: 'Dress', korean: '복식', order: 3 },
+	art: { label: 'Art', korean: '그림', order: 4 },
+	working: { label: 'Working', korean: '작업', order: 5 }
 };
 
 const ROOT = /^.*?docs\/brain\//;
@@ -68,6 +75,8 @@ function parseNote(path: string, raw: string): BrainNote {
 	};
 }
 
+const folderOrder = (id: string) => FOLDER_NAMES[id]?.order ?? 100;
+
 const byOrder = (a: BrainNote, b: BrainNote) => a.order - b.order || a.title.localeCompare(b.title, 'en');
 
 /** Lay the files out: `files` maps each path under `docs/brain/` to its text. */
@@ -91,7 +100,7 @@ export function buildBrain(files: Record<string, string>): Brain {
 			korean: FOLDER_NAMES[id]?.korean,
 			notes: notes.sort(byOrder)
 		}))
-		.sort((a, b) => a.label.localeCompare(b.label, 'en'));
+		.sort((a, b) => folderOrder(a.id) - folderOrder(b.id) || a.label.localeCompare(b.label, 'en'));
 	return { intro, folders: out, notes: out.flatMap((f) => f.notes) };
 }
 

@@ -21,7 +21,7 @@ Readers will learn history from this project (see `AGENTS.md`), so every claim i
 
 When Heewon states a lasting rule, or you decide something that the next agent would otherwise have to guess, add a file in the same commit as the work:
 
-1. Put it in a folder under `docs/brain/` (`dress/`, or a new one). Folder names show on the page as headings.
+1. Put it in a folder under `docs/brain/`: `world/` (the cosmos, the faiths, what is invention), `story/` (voice, what is held back), `dress/`, `art/` (stills, 3D figures, the halls) or `working/` (how to check, preview, land and measure). Add a new folder only when none fits. Folder names show on the page as headings.
 2. Start it with a short header, then the note:
 
    ```

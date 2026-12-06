@@ -25,6 +25,16 @@ describe('the brain', () => {
 		expect(brain.notes).toHaveLength(3);
 	});
 
+	it('puts the named folders in their set order and the rest after them', () => {
+		const brain = buildBrain({
+			'/docs/brain/zebra/z.md': 'z',
+			'/docs/brain/working/w.md': 'w',
+			'/docs/brain/dress/d.md': 'd',
+			'/docs/brain/world/o.md': 'o'
+		});
+		expect(brain.folders.map((f) => f.id)).toEqual(['world', 'dress', 'working', 'zebra']);
+	});
+
 	it('searches every word, title matches first', () => {
 		const brain = buildBrain(FILES);
 		expect(searchBrain(brain, 'sky white').map((n) => n.id)).toEqual(['dress/a']);
