@@ -31,6 +31,7 @@ export type StageSiteId =
 	| 'paektu'
 	| 'crowns'
 	| 'attire'
+	| 'bodies'
 	| 'hallakgungi'
 	| 'museum'
 	| 'taehak';
@@ -732,7 +733,7 @@ export const STAGE_SITES: StageSite[] = [
 			{ src: '/research/abroad-takamatsuzuka-women.jpg', caption: 'Yamato: the women of Takamatsuzuka' }
 		],
 		facts: [
-			'A hundred and forty-four figures stand at true height, from Kim Alji, the boy out of the gold box, at 1.02 m to Seolmundae Halmang, the giant grandmother of Jeju, at 2.10 m. Each stands on a modelled human body with a face, and the body is built for the person: the old and the young are shorter and slighter, Queen Sunduk is a small woman, women stand shorter than men, the generals are broad, and Habek, the Dragon King and the Rabbit King are larger than anyone. Skin, hair and eyes follow the character where the chronicle says anything: the dead are ashen, the fury of fire has white eyes, Gusamsin green ones. The clothes are measured from the body and cut round it in layers the way they go on: trousers or skirt, the coat with its collar band, the belt, armour laced over that, a monk’s kasaya over the left shoulder, and the cap, crown or helmet last. After they are cut, every piece is checked against the body and let out wherever it would pass through it. Court dress stands with the hands joined before the belt; soldiers and travellers stand with their arms down.',
+			'A hundred and forty-four figures stand at true height, from Kim Alji, the boy out of the gold box, at 1.02 m to Seolmundae Halmang, the giant grandmother of Jeju, at 2.10 m. Each stands on a modelled human body, a man’s, a woman’s, a boy’s or a girl’s, at MakeHuman’s own body for that height (the hall of bodies shows them bare), and the body is built for the person: the old and the young are shorter and slighter, Queen Sunduk is a small woman, women stand shorter than men, the generals are broad, and Habek, the Dragon King and the Rabbit King are larger than anyone. Skin, hair and eyes follow the character where the chronicle says anything: the dead are ashen, the fury of fire has white eyes, Gusamsin green ones. The clothes are measured from the body and cut round it in layers the way they go on: trousers or skirt, the coat with its collar band, the belt, armour laced over that, a monk’s kasaya over the left shoulder, and the cap, crown or helmet last. After they are cut, every piece is checked against the body and let out wherever it would pass through it. Court dress stands with the hands joined before the belt; soldiers and travellers stand with their arms down.',
 			'Nothing on a head or in a hand is modelled twice. Every crown, cap, helmet, sword, bow and halberd that is a relic is the piece from the hall of crowns and relics, and the panel of each figure links to it: Haemosu wears the crow-feather cap and carries the dragon sword at his belt, Kim Yushin the Treasure Sword, King Gunchogo holds the Seven-Branched Sword, and the Heaven–Earth King wears the iron band on his brow.',
 			'Emperor Taizong stands twice: in the ochre-yellow robe and soft cap of every day, the colour no one else may wear, and in the gunmian of the Tang statute, the black robe and crimson skirt carrying the Twelve Ornaments under a crown of twelve bead strings. Wu Zetian stands as she was before she was empress, a consort of the second rank, red within and green over, with eight gold flower plaques in her hair. Gaozong, Taizong’s son, wears the same everyday robe a shade more orange. Across the sea stand the sovereigns of Yamato in the story: Prince Naka no Ōe, later Tenji, in the orange of his princely years and the small black cap of the Asuka court, Kōtoku, and Empress Saimei, who died in 661 at Tsukushi sending the fleet for Baekje. Her captains stand with them: Echi no Takutsu, his hair looped at the ears, who fell at Baekgang in 663, and the bearded Abe no Hirafu in his red cape, who had sailed against the Emishi in the north. Beyond the court stand two peoples Yamato fought and ruled: the Hayato of southern Kyushu with the scroll shields that were found at the Heijō palace, and an Emishi hunter of the north.',
 			'Envoys stand as the scrolls painted them. The Tang scroll of envoys sets Silla, Baekje and Goguryeo side by side: Silla’s man with long loose hair under a small black cap, Baekje’s in green banded red, Goguryeo’s in red with two feathers in his cap. The Liang scroll adds the barefoot envoy of Wa. The Samarkand mural’s two men with feathered caps and ring swords are usually read as Goguryeo’s and sometimes as Silla’s, so they stand in the row of Other, with the man of Old Joseon and the chronicle’s Tibetan and Persian envoys, who talk to Kim Chunchu in Chang’an in 648: the figures no one kingdom can claim.',
@@ -748,6 +749,33 @@ export const STAGE_SITES: StageSite[] = [
 		],
 		eras: [{ year: 600, en: 'Armour & dress', ko: '갑옷·복식' }],
 		credit: 'Sources: Samguk Sagi (Treatise on Dress; annals of Jindeok 3 and Munmu 4); Samguk Yusa 1–2; Book of Zhou 49; Book of Sui 81; Old Book of Tang 45 (carriages and dress), 83 and 199; Tang Huiyao 31; Records of the Three Kingdoms 30; Book of Jin 97; Tang Liu Dian 16; Nihon Shoki 7, 22 and 26–27; Yi Gyubo, Lay of King Dongmyeong. Murals: Anak 3, Deokheung-ri, Muyongchong, Ssangyeongchong, Susan-ri; Qianling tombs; Takamatsuzuka. Finds: Jjoksaem C10 and Yonggang-dong (Gyeongju), the Hayato shields of the Heijō palace (Nara), Gongsanseong (Gongju), Toerae-ri and Yangdong-ri (Gimhae), Jisan-dong 32 (Goryeong), the Ōta haniwa warrior (Tokyo National Museum). Body forms: MakeHuman (CC0), made with MPFB in Blender and reshaped for each figure.'
+	},
+	{
+		id: 'bodies',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'The bodies under the clothes of the hall of dress, shown bare: a man, a woman, a boy and a girl from MakeHuman, a present-day open model of the human figure, set to its East Asian measure. They are a tool for cutting clothes on, not a reconstruction: nothing here claims how tall or how built the people of the Three Kingdoms were. Click a figure to bring it forward.'
+		},
+		en: 'Bodies',
+		ko: '몸',
+		hall: { en: 'Bodies', ko: '몸', no: 'V' },
+		place: 'Open hall of the four bare bodies every dressed figure stands on, at their heights and in poses',
+		years: 'A present-day model',
+		refs: [],
+		facts: [
+			'Four bodies stand at the back: a man and a woman of twenty-five, a boy and a girl of ten. Every dressed figure in the hall of dress stands on one of them. They are MakeHuman’s, made with its broad measures only (sex, age, muscle, weight, proportion, height) and none of its fine face or body shapes, and they share one mesh of 13,774 points and one skeleton.',
+			'Height is MakeHuman’s own. Each body comes with MakeHuman’s shortest and tallest of itself, and a figure of any height between is the blend of the two that MakeHuman would make, in the mesh and in the joints of the skeleton. A tall body is longer in the leg and smaller in the head against its height; a short one is the other way. The row of heights shows each body from one end of the measure to the other. Past either end there is no more of the measure: the two figures of the hall of dress taller than MakeHuman’s tallest are that body made larger.',
+			'A figure’s clothes are still cut at one size. Each body is brought to 1.72 m to be measured and dressed, and the finished figure is then set to its own height, so the body that comes out is MakeHuman’s at that height. What is worn on the head is sized to the head: a child’s head is wider against its body than a grown man’s, and a cap made for one would not sit on the other.',
+			'They are rigged. The skeleton is MakeHuman’s game skeleton: 53 bones, a pelvis, three joints of spine, neck and head, collarbone, upper arm, forearm and hand each side with three joints to every finger, thigh, calf, foot and toes. The row of poses turns those bones: walking, kneeling, drawing a bow, a guard, a bow, both arms raised, running, waving. In the halls the poses are held still; the skin follows the bones by its weights and is then fixed. The same skeleton, bone for bone, is the one Hallakgungi moves on in the Characters hall.',
+			'The builds in the front row are the hall’s own and not MakeHuman’s: heroic, large, stout, slight, elder, youth and full are girths let out or taken in round the bones after the height is set.',
+			'The faces are as MakeHuman modelled them, in one tone, with eyes painted by angle and no lashes, eyebrows or hair. On the dressed figures the same faces are smoothed blank, as a shop mannequin’s.'
+		],
+		eras: [{ year: 600, en: 'The four bodies', ko: '네 몸' }],
+		credit: 'Body forms: MakeHuman (CC0), made with MPFB in Blender (scripts/blender/make-hall-human.py).'
 	},
 	{
 		id: 'hallakgungi',

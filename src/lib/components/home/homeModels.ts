@@ -61,7 +61,8 @@ export async function loadFigures(ids: string[], height: number): Promise<Piece[
 		import('$lib/stage/build/attireHall'),
 		import('$lib/games/cast/kits')
 	]);
-	await loadBodies();
+	// the children's bodies are fetched only if one of these figures is a child
+	await loadBodies(undefined, ids.some((id) => castKit(id)?.kit.build === 'child'));
 	const mats = castMats();
 	const out: Piece[] = [];
 	for (const id of ids) {

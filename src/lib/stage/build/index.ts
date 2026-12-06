@@ -34,6 +34,7 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	paektu: () => import('./paektu').then((m) => m.buildPaektu),
 	crowns: () => import('./crownHall').then((m) => m.buildCrowns),
 	attire: () => import('./attireHall').then((m) => m.buildAttire),
+	bodies: () => import('./bodyHall').then((m) => m.buildBodies),
 	hallakgungi: () => import('./cast').then((m) => m.buildHallakgungi),
 	museum: () => import('./museum').then((m) => m.buildMuseum)
 };
@@ -58,13 +59,13 @@ export function loadBuilder(id: StageSiteId): Promise<void> {
 
 /**
  * Whatever a site must fetch before it can be built: its builder, and for some sites models
- * too. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands.
+ * too. The hall of dress stands its clothes on modelled bodies, and the hall of bodies shows them bare; a cast figure has fitted arms and hands.
  */
 export function prepareSite(id: StageSiteId): Promise<unknown> {
 	const assets =
 		id === 'hallakgungi' || id === 'paektu'
 			? import('../character/rig').then((m) => m.loadSkin())
-			: id === 'attire'
+			: id === 'attire' || id === 'bodies'
 				? import('./attireBody').then((m) => m.loadBodies())
 				: null;
 	return Promise.all([loadBuilder(id), assets]);
@@ -75,7 +76,8 @@ export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: 
 	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
 		['attire', await import('./attireHall')],
 		['crowns', await import('./crownHall')],
-		['flowers', await import('./flowerHall')]
+		['flowers', await import('./flowerHall')],
+		['bodies', await import('./bodyHall')]
 	];
 	return halls.flatMap(([site, hall]) => hall.exhibitNames().map((x) => ({ site, ...x })));
 }
