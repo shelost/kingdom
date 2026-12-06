@@ -129285,6 +129285,16 @@
 						]
 					},
 					{
+						"kind": "p",
+						"html": "That winter Suulbu sends riders down to the reeds with torches, to count the ghosts for himself. The song says the madman was there first, with the goblins’ own cap: the dokkaebi gamtu, a soft black bokbalgun whose crown falls forward over the brow, with one square of red cloth patched on the side where an ember once burned through. Whatever is under it, no eye can see.",
+						"ko": "그해 겨울 수을부는 횃불 든 기병들을 갈대밭으로 내려보낸다. 귀신을 제 눈으로 세어 보겠다는 것이다. 노래는 미치광이가 먼저 와 있었다고 한다. 도깨비들의 감투를 들고서. 도깨비감투: 꼭대기가 이마 위로 접혀 내려오는 검고 부드러운 복발건, 언젠가 불똥이 뚫고 간 옆자리에 붉은 헝겊 한 조각을 덧댄 것. 그 아래 든 것은 어떤 눈에도 보이지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "He holds it over the ghost children, and it covers as many as he holds it over, the way a goblin’s things do. They go out like lamps. The riders search the reeds until dawn and find a madman with his hat in his hands, being very polite to them. All night the red patch drifts about the reeds where anyone can see it. Nobody thinks to ask what it is doing there.",
+						"ko": "그는 그것을 귀신 아이들 위로 든다. 드는 만큼 다 덮인다. 도깨비 물건이 원래 그렇다. 아이들은 등불처럼 꺼진다. 기병들은 새벽까지 갈대밭을 뒤지고, 찾은 것은 모자를 손에 든 채 그들에게 몹시 공손한 미치광이 하나뿐이다. 붉은 헝겊은 밤새 누구나 볼 수 있는 데서 갈대 사이를 떠다닌다. 그게 거기서 뭘 하는지 묻는 사람은 없다."
+					},
+					{
 						"kind": "scene",
 						"label": "Empty Gate",
 						"ko": "흥륜사 남문"
@@ -135948,6 +135958,21 @@
 						"kind": "p",
 						"html": "He never asks the other thing. Yongsu never gets to say it. That one is still his to carry.",
 						"ko": "다른 건 묻지 않는다. 용수도 끝내 말하지 못한다. 그건 여전히 그가 질 짐이다."
+					},
+					{
+						"kind": "p",
+						"html": "The song will give him a goblin’s cap for all this: the dokkaebi gamtu, the soft black bokbalgun with the red patch, that hides whatever it is held over. There was no cap. There was a clerk.",
+						"ko": "노래는 이 모든 일에 도깨비감투 하나를 내어줄 것이다. 붉은 헝겊을 덧댄 검고 부드러운 복발건, 무엇이든 그 아래 든 것은 감춰 주는 감투. 감투는 없었다. 서기가 있었다."
+					},
+					{
+						"kind": "p",
+						"html": "From that morning Yongsu stands at the king’s elbow with the brush. Every suspicion in Surabol has to come to the king’s door to be heard, and he is standing in it. Nobody searches a storehouse the king’s own man has written up as empty. Nobody accuses the king’s attendant of keeping children in a culvert, because that is accusing the king. For twenty years the Ghost Children live under that, the way the song’s children lived under the cap. In Korean a gamtu is also a post. To put one on is to take office.",
+						"ko": "그날 아침부터 용수는 붓을 들고 왕의 팔꿈치 곁에 선다. 서라벌의 의심은 무엇이든 왕의 문 앞까지 와야 들릴 수 있고, 그 문에 그가 서 있다. 왕의 사람이 비었다고 적어 둔 창고를 뒤지는 자는 없다. 왕을 모시는 자가 도랑 밑에 아이들을 숨긴다고 고하는 자도 없다. 그건 왕을 고하는 일이니까. 스무 해 동안 귀신 아이들은 그 아래서 산다. 노래 속 아이들이 감투 아래서 살았듯이. 감투를 쓴다는 말이 벼슬을 얻는다는 뜻인 데는 까닭이 있다."
+					},
+					{
+						"kind": "p",
+						"html": "And the red patch the riders watched drifting about the reeds all night was him: the madman, the one thing in the city everybody was looking at, so that nobody looked under.",
+						"ko": "그리고 기병들이 밤새 갈대 사이로 떠다니는 걸 지켜본 그 붉은 헝겊은 그였다. 미치광이. 온 서라벌이 쳐다보던 단 하나. 그래서 아무도 그 아래를 보지 않았다."
 					},
 					{
 						"kind": "scene",

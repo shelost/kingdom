@@ -11631,7 +11631,7 @@ export const CONCEPTS: Person[] = [
 		blade: 'Black iron death blade — ring pommel cold as red-book ink; drawn only as far as a cord needs.',
 		swordImage: '/sword_crysanthemum.png',
 		object:
-			'Red name warrant (적패지) — the cloth or paper he reads three times before the soul leaves. Death-gut halls paint him holding it; the living never see the book unless a mudang hangs the chasa.',
+			'Crimson Warrant (적패지) — a tablet of dark wood at his belt, where the name of the next soul he must fetch rises by itself in red ink that will not keep still, and drains away once the soul is fetched. He reads it three times before the soul leaves. (The kut songs make the warrant red cloth or paper; the wooden tablet and the moving ink are the chronicle’s.) The black gat is any chasa’s; the warrant is his. Death-gut halls paint him holding it; the living never see it unless a mudang hangs the chasa.',
 		events: [
 			{ label: 'Sent by Magistrate Kimchi to bring Yumla up. Fights Mujangsung for days at the western gate, crawls past him, and is revived in the flower field. Outwits Haewonmek with the belt-flower, binds Yumla with his wife’s red cord, and catches the bird as a fly. Soul taken; the nape-cord becomes the rite; seated as chasa after Samjogo tears the warrant.' },
 			{ year: 642, label: 'Collects Gotaso at Daeya — she knows only 저승사자; Haewonmek takes Pumsuk. Then Jukjuk at the inner gate.' },

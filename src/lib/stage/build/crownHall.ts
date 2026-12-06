@@ -11,6 +11,8 @@ import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairp
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
+import { crimsonWarrant } from './relicUnderworld';
+import { dokkaebiGamtu } from './attireHats';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
@@ -1159,18 +1161,17 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'reaper-gat',
-		unique: true,
 		nation: 'myth',
 		category: 'silk',
 		mount: 'cap',
-		en: 'Hat of the death-messenger',
+		en: 'Hat of the death-messengers',
 		ko: '저승차사의 갓',
 		status: 'fictional',
 		date: 'The kut tales',
 		size: 'Brim 50 cm across; crown 12.5 cm',
-		where: 'The chronicle’s board for Kangrim; Chasa bonpuri of Jeju',
-		note: 'A black horsehair hat with a brim wide enough to hide the eyes, tied with white strings. The gat is the hat of Joseon, a thousand years later than the wars. It is here because the gods of musok are dressed as the mudang dress them in the kut that is still danced, and there the messenger of the dead comes in black under this hat. The chronicle keeps that image and does not invent an older one.',
-		story: 'Kangrim wears it. Under its brim no one has seen his eyes.',
+		where: 'The chasa as the kut still dresses them; Chasa bonpuri of Jeju',
+		note: 'A black horsehair hat with a brim wide enough to hide the eyes, tied with white strings. The gat is the hat of Joseon, a thousand years later than the wars. It is here because the gods of musok are dressed as the mudang dress them in the kut that is still danced, and there every messenger of the dead comes in black under this hat. The chronicle keeps that image and does not invent an older one.',
+		story: 'Every chasa wears one: Kangrim, Haewonmek, and the ones with no names. Under the brim no one has seen their eyes. What tells Kangrim from the others is not the hat but what he carries, the Crimson Warrant.',
 		board: '/ch_kangrim.png',
 		make: reaperGat
 	},
@@ -1544,6 +1545,44 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'The one weapon Silla would not give its ally. Gu Jincheon built one for the emperor that flew thirty paces, then sixty with Silla wood, blamed the damp of the sea crossing, and took the secret with him.',
 		yaw: 0.5,
 		make: chunbono
+	},
+	{
+		id: 'crimson-warrant',
+		unique: true,
+		nation: 'myth',
+		category: 'ritual',
+		mount: 'easel',
+		rank: 1,
+		en: 'Crimson Warrant of Kangrim',
+		ko: '강림의 적패지 (赤牌旨)',
+		status: 'fictional',
+		date: 'The kut tales',
+		size: 'About 34 cm tall',
+		where: 'Chasa bonpuri of Jeju: the death-messenger carries a red warrant (적패지) with the name of the one he is sent for. In the songs it is red cloth or paper; the wooden tablet and the moving ink are the chronicle’s',
+		note: 'A tablet of dark wood, rounded at the head, with a red cord through it; 赤牌, red warrant, cut down the head and filled with cinnabar. Below, in a sunk black panel, a name in red ink. No hand writes it. It rises when Yumla’s court sends for someone, moves while Kangrim walks, and drains away when the soul is fetched, and the next one comes. Watch the panel: the names are the chronicle’s dead, one after another.',
+		look: ['The name in the panel, bleeding in from the top stroke and draining away from the bottom', '赤牌 cut into the head and filled with cinnabar', 'The red cord: he carries it at his belt'],
+		story: 'Kangrim opens it, says the name three times, and cuts the soul cord. He does not choose the name. He has looked at it more than once and wished it were another.',
+		yaw: 0.1,
+		make: crimsonWarrant
+	},
+	{
+		id: 'dokkaebi-gamtu',
+		unique: true,
+		nation: 'myth',
+		category: 'silk',
+		mount: 'cap',
+		rank: 1,
+		en: 'Invisibility Cap of the Dokkaebi',
+		ko: '도깨비감투',
+		status: 'fictional',
+		date: 'The folk tales; in the chronicle, the reign of Jinpyung',
+		size: 'Fits a man’s head',
+		where: 'The folk tale of the dokkaebi gamtu: a cap that makes whoever wears it unseen. When it is burned and patched with red, the red patch is seen moving on its own, and the thief is caught. The bokbalgun form and the Bihyung story are the chronicle’s',
+		note: 'A bokbalgun like any other, the soft black cap whose crown leans and falls forward over the brow, worn soft and gone brownish, and one square of red cloth stitched onto the side of the crown where an ember once burned through it. Whatever it is held over cannot be seen. Only the patch can.',
+		look: ['The red patch, stitched in pale thread: the one part of it anyone can see', 'An ordinary bokbalgun: nothing on it says goblin', 'Worn soft and brownish, as old black cloth goes'],
+		story: 'The song of Bihyung says he held it over the ghost children when Suulbu’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
+		yaw: 0.6,
+		make: dokkaebiGamtu
 	}
 ];
 
@@ -1596,7 +1635,8 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'paired-swords': { tier: 'item', owner: 'sudingfang' },
 	'serpent-spear': { tier: 'item', owner: 'liurengui' },
 	'fangtian-ji': { tier: 'item', owner: 'xuerengui' },
-	'reaper-gat': { tier: 'item', owner: 'kangrim' },
+	'crimson-warrant': { tier: 'relic', owner: 'kangrim' },
+	'dokkaebi-gamtu': { tier: 'relic', owner: 'yongsu' },
 	'bari-gat': { tier: 'item', owner: 'bari' },
 	'flower-basket': { tier: 'item', owner: 'hallakgungi' }
 };
@@ -1607,6 +1647,7 @@ const OWNERS: Record<string, { en: string; ko: string }> = {
 	yushin: { en: 'Kim Yushin', ko: '김유신' },
 	chunchu: { en: 'Kim Chunchu', ko: '김춘추' },
 	munmu: { en: 'Kim Bupmin · King Munmu', ko: '김법민 · 문무왕' },
+	yongsu: { en: 'Kim Yongsu · Bihyung', ko: '김용수 · 비형랑' },
 	gujincheon: { en: 'Gu Jincheon', ko: '구진천' },
 	hyukgose: { en: 'Hyukgosé', ko: '박혁거세' },
 	bidam: { en: 'Bidam', ko: '비담' },

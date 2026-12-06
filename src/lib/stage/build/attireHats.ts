@@ -336,6 +336,33 @@ export const foldedCap =
 	};
 
 /**
+ * The Invisibility Cap of the Dokkaebi (도깨비감투): a bokbalgun like any other, in a black worn soft
+ * and brownish, and one square of red cloth patched onto the side of its crown where an ember once
+ * burned through. The folk tale's patch is what gives the thief away; the chronicle keeps it.
+ */
+export const dokkaebiGamtu: HatMaker = (m) => {
+	const g = foldedCap('#221d1c', null)(m);
+	g.name = 'crown-dokkaebi-gamtu';
+	const red = cloth(m, '#b3201c', { rough: 0.8 });
+	// the patch, on his right side of the crown where it leans forward, with its four stitched edges
+	const patch = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.034, 0.03), red);
+	patch.position.set(-0.046, 0.168, 0.036);
+	patch.rotation.set(0, 0.35, 0.12);
+	patch.castShadow = true;
+	g.add(patch);
+	const thread = cloth(m, '#e9dcc0', { rough: 0.9 });
+	for (const [dy, dz] of [
+		[0.016, 0],
+		[-0.016, 0],
+		[0, 0.015],
+		[0, -0.015]
+	] as const) {
+		g.add(lump(thread, 0.0012, dy ? 0.0012 : 0.015, dz ? 0.0012 : 0.013, -0.0505, 0.168 + dy, 0.036 + dz, [0, 0.35, 0.12]));
+	}
+	return g;
+};
+
+/**
  * A hwarang's jougwan in his own colour: the small silk cap over the topknot with two slim feathers,
  * barred pheasant or, for a few, crimson. The relic hall shows the same cap in crimson
  * (`hwarang-jougwan`).

@@ -429,6 +429,47 @@ const RELIC_DEFS: RelicDef[] = [
 			{ year: 669, where: 'Chang’an', label: 'Silla wood is sent. Sixty paces. The damp of the sea, says Gu. He is threatened, and keeps the secret.' },
 			{ year: 676, where: 'Gibeolpo', label: 'The last battle of the war with the Tang. The record does not say which crossbows were there.' }
 		]
+	},
+	{
+		id: 'kangrim-crimson-warrant',
+		object: 'Crimson Warrant',
+		of: 'Kangrim',
+		koOf: '강림',
+		koObject: '적패지',
+		hanja: '赤牌旨',
+		altNames: ['적패지', '赤牌旨', 'Jeokpaeji', 'the Crimson Warrant', 'Crimson Warrant', 'red name warrant', 'red warrant', '강림의 적패지', 'Kangrim’s warrant'],
+		kingdom: 'underworld',
+		color: '#c8201a',
+		title: 'The wooden warrant where the next name rises in red',
+		build: 'A tablet of dark wood about 34 cm tall, rounded at the head, a red cord through it, 赤牌 cut into the head and filled with cinnabar; below, a sunk black panel where a name stands in red ink that moves. He carries it at his belt.',
+		tagline: 'Nobody writes the name. It comes up red, and he goes.',
+		arc: 'Legend: in the Chasa bonpuri of Jeju the death-messenger is sent out with a red warrant, 적패지, bearing the name of the one he is to bring, and he calls that name three times. The songs make it red cloth or paper. The chronicle makes it a tablet of dark wood, and nobody writes on it. When Yumla’s court sends for someone the name rises in the panel in red ink, stroke by stroke from the top, and while Kangrim walks the ink will not keep still. When the soul is fetched it drains away from the bottom, and the panel is black until the next. He opens it, says the name three times, cuts the cord. He does not choose. He has looked at it more than once on a road and wished it said something else. The gat on his head is any chasa’s; this is how the dead know which one has come.',
+		owners: ['kangrim'],
+		ownersLabel: 'Carried by',
+		events: [
+			{ where: 'Yumla’s court, the Land of the Dead', label: 'Given to him when he is seated as chasa. The first name rises before he is out of the hall.' },
+			{ where: 'Every road in Samhan', label: 'A name comes up red. He goes. It drains away when the soul is fetched.' }
+		]
+	},
+	{
+		id: 'dokkaebi-gamtu',
+		object: 'Invisibility Cap',
+		of: 'the Dokkaebi',
+		ko: '도깨비감투',
+		altNames: ['도깨비감투', 'Dokkaebi Gamtu', 'Dokkebi Gamtu', 'Invisibility Cap of the Dokkebi', 'the goblin’s cap', 'goblin cap', 'invisibility cap', '감투', 'Bihyung’s cap'],
+		kingdom: 'silla',
+		color: '#b3201c',
+		title: 'The goblins’ cap that hides whatever is under it',
+		build: 'A bokbalgun (복발건): the soft black cap whose crown leans and falls forward over the brow, worn soft and brownish, one square of red cloth stitched onto the side of the crown where an ember once burned through it.',
+		tagline: 'Nobody can see what is under it. Everybody can see the patch.',
+		arc: 'Folk tale: a man is given a dokkaebi’s cap, and whoever wears it cannot be seen. He uses it to steal. One day an ember burns a hole in it and his wife patches it with red cloth, and the town watches a red patch going about the market on its own, and catches him. The chronicle gives the cap to Bihyung. In the song of Bihyung the goblins of the reeds give it to the madman, and when Suulbu’s riders come down with torches to count the ghosts he holds it over the ghost children, and the riders find nothing all night but a madman holding his hat, and a red patch drifting about the reeds that nobody thinks to ask about. In the true story of Kim Yongsu there was no cap. There was a post. From the morning he became the king’s own attendant, every suspicion in Surabol had to come to the king’s door, and he was standing in it; nobody searches a storehouse the king’s man has written up as empty, and nobody accuses the king’s attendant without accusing the king. The Ghost Children lived under that for twenty years. In Korean a gamtu is also an office: to put one on is to take a post. And the red patch everybody watched was him, the madman, so that nobody looked under.',
+		owners: ['yongsu', 'gildal'],
+		ownersLabel: 'Held by',
+		events: [
+			{ year: 595, where: 'The reeds of the Hwangchun', label: 'In the song, the goblins give it to the madman.' },
+			{ where: 'The reeds, at night', label: 'In the song, Suulbu’s riders search till dawn. The ghost children are under the cap. The riders see only the red patch.' },
+			{ where: 'The king’s door, the Moon Palace', label: 'In the true story, the cap is the post: the king’s attendant, whom no one can accuse without accusing the king.' }
+		]
 	}
 ];
 
