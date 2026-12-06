@@ -18,6 +18,7 @@ export const APP_HIDDEN_PATHS = [
 	'/grade',
 	'/dashboard',
 	'/directory',
+	'/brain',
 	'/edit',
 	'/wikipedia',
 	'/namuwiki'

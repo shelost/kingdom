@@ -49,7 +49,8 @@ export const SITE_LINKS = [
 	{ href: '/widgets', label: 'Widgets', ko: '위젯', icon: 'widgets', tab: false, group: 'studio' },
 	{ href: '/grade', label: 'Grade', ko: '평가', icon: 'grading', tab: false, group: 'studio' },
 	{ href: '/dashboard', label: 'Dashboard', ko: '대시보드', icon: 'monitoring', tab: false, group: 'studio' },
-	{ href: '/directory', label: 'Directory', ko: '전체 목록', icon: 'list_alt', tab: false, group: 'studio' }
+	{ href: '/directory', label: 'Directory', ko: '전체 목록', icon: 'list_alt', tab: false, group: 'studio' },
+	{ href: '/brain', label: 'Brain', ko: '기억', icon: 'psychology', tab: false, group: 'studio' }
 ] as const satisfies readonly {
 	href: string;
 	label: string;

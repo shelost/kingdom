@@ -52,6 +52,14 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 - **Heat has a place.** Explicit material sits behind the Intimate toggle. The default experience stays something you could show anyone.
 - **Starred images** (`src/lib/data/image-stars.json`) are never deleted or overwritten.
 
+## The brain: read it, and feed it
+
+`docs/brain/` holds what no single file can: the lasting rules and the reasons behind them (how gods dress by realm, why the Samhan common people wear white and rulers wear dye), so they survive between sessions and between tools. Readers see the same files at `/brain`.
+
+- **Before you work**, open `docs/brain/index.md` and the folder for what you are touching.
+- **When Heewon states a lasting rule or fact, or you decide something the next agent would have to guess**, add or update a note in `docs/brain/` in the same commit. `docs/brain/index.md` says how, and marks each claim CANON, RECORD or INVENTION.
+- Names, dates and the cast stay in `src/lib/people.ts`; the brain keeps the rules and the why.
+
 ## Working in the repo
 
 See `README.md` for where things live and how to run, check, test and build (pnpm only). Image prompts for the vision plates are in `docs/vision-plates.md`.
