@@ -35,7 +35,7 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'One word changed. There is no nation yet to rejuvenate, only a house, and the house wants Liaodong back.',
 		nature:
-			'TODAY: the great rejuvenation of the Chinese nation is the governing promise of the People’s Republic, put at the centre of Xi Jinping’s “Chinese Dream” in 2012. The humiliation is over, and what was lost comes back. RECORD: the seventh century had the argument ready. China was one again in 589 after most of four centuries in pieces. In 607 the minister Pei Ju told the Sui emperor that Goguryeo’s land had been Chinese under the Han commanderies and ought to be again (Book of Sui, life of Pei Ju). In 645 the Second Emperor said it himself on the road east: “Liaodong was Chinese land. Sui sent out four armies and could not take it” (遼東本中國之地 隋氏四出師而不能得, Zizhi Tongjian, year 645). INVENTION: the eight characters. Nobody then spoke of a nation (民族), a word of the nineteenth century. The parody puts back what there was: a dynasty (王朝).',
+			'TODAY: the great rejuvenation of the Chinese nation is the governing promise of the People’s Republic, put at the centre of Xi Jinping’s “Chinese Dream” in 2012. The humiliation is over, and what was lost comes back. RECORD: the seventh century had the argument ready. China was one again in 589 after most of four centuries in pieces. In 607 the minister Pei Ju told the Sui emperor that Goguryeo’s land had been Chinese under the old commanderies and ought to be again (Book of Sui, life of Pei Ju). In 645 the Second Emperor said it himself on the road east: “Liaodong was Chinese land. Sui sent out four armies and could not take it” (遼東本中國之地 隋氏四出師而不能得, Zizhi Tongjian, year 645). INVENTION: the eight characters. Nobody then spoke of a nation (民族), a word of the nineteenth century. The parody puts back what there was: a dynasty (王朝).',
 		arc: 'Written on the banners that leave Luoyang in 645 and read out by heralds at every river crossing. It is barely a joke. The Second Emperor means every word, and so does every man on the far bank who calls the same land his by the same reasoning: see Damul.',
 		events: [
 			{ year: 607, label: 'Pei Ju argues to the Sui court that Goguryeo sits on old Chinese land.' },
@@ -240,7 +240,7 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'Hell has a king who judges the dead. Silla does the judging before you are born.',
 		nature:
-			'TODAY: Hell Joseon is what young South Koreans began calling their country about 2015: a place where birth decides the school, the job and the flat, named for the old kingdom to say that nothing has changed since. RECORD: Silla wrote it down as law. The Bone Rank System fixed by birth the office a man could reach, the width of his house and the colour of his coat. “Silla counts bones before it uses a man. If he is not of the kin, no talent and no deed will carry him over” (新羅用人論骨品 苟非其族 雖有鴻才傑功 不能踰越): Sul Gedu, in the Samguk Sagi. And Daeya fell in 642 because its True Bone governor, Kim Pumsuk, took the wife of his own officer Gumil, who fired the storehouses when Baekje came (Samguk Sagi, life of Jukjuk). INVENTION: the word. Yumla is the king who judges the dead. It rhymes in Korean, which is most of why it spread.',
+			'TODAY: 헬조선 is what young South Koreans began calling their country about 2015: a place where birth decides the school, the job and the flat, named for the last royal dynasty to say that nothing has changed since. RECORD: Silla wrote it down as law. The Bone Rank System fixed by birth the office a man could reach, the width of his house and the colour of his coat. “Silla counts bones before it uses a man. If he is not of the kin, no talent and no deed will carry him over” (新羅用人論骨品 苟非其族 雖有鴻才傑功 不能踰越): Sul Gedu, in the Samguk Sagi. And Daeya fell in 642 because its True Bone governor, Kim Pumsuk, took the wife of his own officer Gumil, who fired the storehouses when Baekje came (Samguk Sagi, life of Jukjuk). INVENTION: the word. Yumla is the king who judges the dead. It rhymes in Korean, which is most of why it spread.',
 		arc: 'Coined on the wall at Daeya by men of the fourth head rank, posted there because purple does not post itself to die. It is how they explain the Bone Rank System to a new man: you are already sentenced, and this is only where you serve it.',
 		events: [{ year: 642, label: 'Daeya falls, betrayed from inside over a True Bone’s appetite.' }],
 		aliases: ['Yumla Silla', '염라신라', '閻羅新羅', 'Hell Silla']
@@ -259,7 +259,7 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'If the bones cannot be changed, change the country. One man on record did.',
 		nature:
-			'TODAY: the companion of Hell Joseon: if the country cannot be fixed, emigrate. RECORD: Sul Gedu did it in 621. The Samguk Sagi has him at a drinking table with four friends, each naming his ambition. His was to go west, “do a deed the age has not seen”, and walk in and out at the Son of Heaven’s side. He hid aboard a merchant ship for Tang, served there for twenty-four years, and died in 645 at Stallion Mountain, fighting Goguryeo for the Second Emperor, who wept, laid his own robe over the body and made him a general after death. INVENTION: the two syllables put in front of the kingdom’s name.',
+			'TODAY: 탈조선 is the companion of 헬조선: if the country cannot be fixed, emigrate. RECORD: Sul Gedu did it in 621. The Samguk Sagi has him at a drinking table with four friends, each naming his ambition. His was to go west, “do a deed the age has not seen”, and walk in and out at the emperor’s side. He hid aboard a merchant ship for Tang, served there for twenty-four years, and died in 645 at Stallion Mountain, fighting Goguryeo for the Second Emperor, who wept, laid his own robe over the body and made him a general after death. INVENTION: the two syllables put in front of the kingdom’s name.',
 		arc: 'Said in Surabol’s wine shops by men who will not go, about the one who did. Yumla Silla names the place; this names the way out.',
 		events: [
 			{ year: 621, label: 'Sul Gedu stows away on a ship for Tang.' },
@@ -319,11 +319,11 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'The modern word read backwards. It unified the south, and left the north for another song.',
 		nature:
-			'TODAY: the song both Koreas know, written in 1947 and sung wherever the two halves of the peninsula are in one room. RECORD: the seventh century’s word was iltong (一統), one rule. King Sinmun, answering a Tang complaint in 692 about his grandfather’s temple name, wrote that Muyeol with Kim Yushin “made the Three Han one rule” (一統三韓, Samguk Sagi, Sinmun year 12). Yushin on his deathbed in 673: “Now the Three Han are one house” (三韓爲一家). The one rule stopped at the river under Pyongyang. The north became Balhae in 698, and Korean historians call what followed the age of the Northern and Southern States. INVENTION: the song. 일통 is only 통일 with its syllables changed round, which is the joke and also the difference.',
+			'TODAY: the song both Koreas know, written in 1947 and sung wherever the two halves of the peninsula are in one room. RECORD: the seventh century’s word was iltong (一統), one rule. King Sinmun, answering a Tang complaint in 692 about his grandfather’s temple name, wrote that Muyeol with Kim Yushin “made Samhan one rule” (一統三韓, Samguk Sagi, Sinmun year 12). Yushin on his deathbed in 673: “Now Samhan is one house” (三韓爲一家). The one rule stopped at the river under Pyongyang. The north became Balhae in 698, and Korean historians call what followed the age of the Northern and Southern States. INVENTION: the song. 일통 is only 통일 with its syllables changed round, which is the joke and also the difference.',
 		arc: 'Sung by Silla’s levies on the road to Sabi and again on the road to Pyongyang, to a tune that makes hard men look at their boots. The last verse is never quite finished.',
 		events: [
-			{ year: 673, label: 'Kim Yushin, dying: the Three Han are one house.' },
-			{ year: 692, label: 'King Sinmun writes “one rule over the Three Han” to the Tang.' },
+			{ year: 673, label: 'Kim Yushin, dying: Samhan is one house.' },
+			{ year: 692, label: 'King Sinmun writes “one rule over Samhan” to the Tang.' },
 			{ year: 698, label: 'Balhae rises in the north.' }
 		],
 		aliases: ['Our Wish Is One Rule', '우리의 소원은 일통', '일통삼한', '一統三韓', '삼한일통']
