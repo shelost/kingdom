@@ -944,8 +944,9 @@ export function crescentBlade(mats: RelicMats): THREE.Group {
 export function serpentSpear(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-serpent-spear';
-	// 丈八: eighteen spans (one zhang eight chi) of the Han foot of about 23 cm, 4.15 m from butt to tongue
-	const HEAD = 3.53;
+	// 丈八, eighteen spans, would be 4.15 m by the Han foot: a storyteller's boast. The hall's spear is
+	// one a horseman can swing, about 3.15 m from butt to tongue.
+	const HEAD = 2.45;
 	pole(g, mats, HEAD, 0.0155, coilLacquer(mats, 'black', 13, 'serpent'));
 	// a plain flared socket with three gold rings
 	g.add(mesh(new THREE.CylinderGeometry(0.011, 0.0185, 0.14, 18), mats.giltBronze, 0, HEAD + 0.05));
@@ -955,13 +956,17 @@ export function serpentSpear(mats: RelicMats): THREE.Group {
 		g.add(ring);
 	}
 	const B = HEAD + 0.11;
-	const LEN = 0.5;
+	const LEN = 0.55;
 	const left: Pt[] = [];
 	const right: Pt[] = [];
 	for (let i = 0; i <= 60; i++) {
 		const t = i / 60;
-		const cx = Math.sin(t * Math.PI * 4.5) * 0.02 * Math.min(1, t * 5) * (1 - t * 0.35);
-		const w = 0.0085 + 0.012 * Math.sin(Math.min(1, t * 6) * Math.PI * 0.5) * (1 - t * 0.55);
+		const cx = Math.sin(t * Math.PI * 4.5) * 0.02 * Math.min(1, t * 5) * (1 - t * 0.5);
+		// the blade broadens as it climbs and swells into a snake's head below the tongue, the way the
+		// Romance's pictures draw it, then narrows quickly to the fork
+		const rise = Math.sin(Math.min(1, t * 6) * Math.PI * 0.5);
+		const head = Math.exp(-((t - 0.8) ** 2) / 0.012);
+		const w = (0.009 + 0.008 * rise + 0.008 * t + 0.016 * head) * (t > 0.93 ? 1 - (t - 0.93) * 8 : 1);
 		left.push([cx - w, B + t * LEN]);
 		right.push([cx + w, B + t * LEN]);
 	}
@@ -977,8 +982,9 @@ export function serpentSpear(mats: RelicMats): THREE.Group {
 		[tip[0] - 0.006, B + LEN + 0.05]
 	];
 	// the ridge follows the snake down the middle of the blade
-	const spine: Pt[] = right.map((p, i) => [(p[0] + left[left.length - 1 - i][0]) / 2, p[1]]);
-	g.add(mesh(sheet(ribbon(spine.filter((_, i) => i % 3 === 0), (t) => 0.0022 * (1 - t * 0.7)), 0.0098, 4), mats.steel, 0, 0, -0.0049));
+	const spine: Pt[] = right.map((p, i) => [(p[0] + left[i][0]) / 2, p[1]]);
+	g.add(mesh(edgedPlate(poly([...right, ...fork, ...[...left].reverse()]), 0.0092, 0.0068, 4), mats.blade));
+	g.add(mesh(sheet(ribbon(spine.filter((_, i) => i % 3 === 0), (t) => 0.0026 * (1 - t * 0.5)), 0.0118, 4), mats.steel, 0, 0, -0.0059));
 	const black = plainSilk(mats, 'black');
 	tassel(g, HEAD - 0.03, 0.017, black, mats.gold, 663);
 	const silk = ribbonSilk(mats, 'black');

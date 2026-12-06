@@ -1390,7 +1390,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '현무 장팔사모 (丈八蛇矛)',
 		status: 'fictional',
 		date: 'Carried in 661–668',
-		size: '4.15 m, the eighteen spans of its name (丈八, one zhang eight chi of the Han foot); the blade 67 cm',
+		size: 'About 3.15 m; the blade 72 cm, broadening to a snake’s head below the forked tongue. Its name’s eighteen spans (丈八) would be 4.15 m by the Han foot, a storyteller’s boast',
 		where: 'The chronicle’s invention, after the spear the Romance of the Three Kingdoms gives Zhang Fei (丈八蛇矛, the eighteen-span serpent spear). The waved blade is a Ming picture of it',
 		note: 'The blade waves like a snake going through grass and ends in a forked tongue, on a black shaft wound with a gold serpent. Black tassel and black ribbons. The Black Tortoise of the north has always been drawn as a tortoise with a serpent wound round it, so the serpent spear goes to that banner.',
 		look: ['The blade waves five times and forks at the tip', 'The beast on the shaft has no legs: a serpent, not a dragon', 'Black lacquer, black ribbons: the Black Tortoise’s colour'],

@@ -13724,6 +13724,36 @@ export const CONCEPTS: Person[] = [
 		]
 	},
 	{
+		id: 'royalguilds',
+		name: 'The Royal Guilds',
+		korean: '궁중공방',
+		hanja: '宮中工房',
+		entity: 'organization',
+		kingdom: 'baekje',
+		title: 'The makers of Baekje',
+		tagline: 'Smiths, carpenters, tile masters, founders and weavers: the workshops that build other kingdoms’ temples and keep their own king’s secrets.',
+		ideology: 'Craft as statecraft',
+		ideologyNote: 'Silla makes officers in the Hwarang yard, Goguryeo makes scholars in the Taehak. Baekje makes things, and sells, sends and gives them until the whole sea owes it.',
+		nature: 'Not a school and not a brotherhood: a ladder of workshops under the palace at Sabi, from the boy who sweeps the forge floor to the master (공장, 工匠) whose mark goes on the king’s gifts. Each shop keeps its own secrets, the glaze, the temper, the joint without a nail, and sells them to no one. Its masters are lent abroad the way Silla lends hostages. They build the temples of Yamato and the tallest pagoda in Silla, and they come home richer than ministers.',
+		arc: 'Record: the Zhou Shu (636) lists Baekje’s twenty-two offices, and among them are a department of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, a master founder, tile masters and a painter, who built Asuka-dera. The Samguk Yusa says the Baekje master Abiji led two hundred workmen raising Silla’s nine-storey pagoda at Hwangnyong Temple in 645. The stone pagoda of Mireuksa (639), the gilt-bronze incense burner found at Neungsan-ri, and the Seven-Branched Sword kept at Isonokami are their kind of work. Invention: the chronicle gathers these offices into one guild with one name and one ladder, and makes it Baekje’s answer to the Hwarang and the Taehak. Silla’s Gu Jincheon learns what he can from its masters, and Silla’s pagoda is a Baekje pagoda.',
+		events: [
+			{ year: 588, label: 'Temple carpenters, a founder, tile masters and a painter sail to Yamato.' },
+			{ year: 639, label: 'The stone pagoda of Mireuksa rises for King Mu.' },
+			{ year: 645, label: 'Abiji and two hundred workmen raise Hwangnyong’s nine storeys for Silla.' },
+			{ year: 660, label: 'Sabi falls; the masters are carried off to the conquerors’ workshops.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King · patron', reportsTo: null },
+			{ id: '_guild-master', role: '공장 · Master of the Guilds', reportsTo: 'euija' },
+			{ id: '_guild-wood', role: '목부 · Wood: temples and palaces', reportsTo: '_guild-master' },
+			{ id: '_guild-blade', role: '도부 · Blades and armour', reportsTo: '_guild-master' },
+			{ id: '_guild-tile', role: '와박사 · Tile masters', reportsTo: '_guild-master' },
+			{ id: '_guild-founder', role: '노반박사 · Founders of bronze and gold', reportsTo: '_guild-master' },
+			{ id: '_guild-silk', role: '주부 · Silk and dye', reportsTo: '_guild-master' }
+		],
+		aliases: ['Royal Guilds', 'the Royal Guilds', 'Gongbang', '공방', '궁중공방', 'Gongjang', '공장', '工匠', 'guildmasters']
+	},
+	{
 		id: 'highsummit',
 		avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/org_highsummit.jpg?v=1794205163161',
 		name: 'The High Summit',

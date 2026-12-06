@@ -975,6 +975,22 @@ export const PLACES: Record<string, Place> = {
 		sobriquets: ['Capital of the Heavenly Deer'],
 		aliases: ['Sabi', '사비', 'Capital of the Heavenly Deer']
 	},
+	gudeurae: {
+		id: 'gudeurae',
+		name: 'Gudeurae',
+		korean: '구드래 나루',
+		x: 302,
+		y: 598,
+		kind: 'harbor',
+		side: 'baekje',
+		cityId: 'sabi',
+		offMap: true,
+		title: 'The river gate of Sabi',
+		blurb:
+			'The landing on the Baengma under Sabi’s western walls, where the ships of Yamato, the West and the southern isles tie up, and the guild workshops ship out what Baekje makes.',
+		arc: 'Everything Baekje sells leaves from here and everything it buys arrives here: tiles and gilt bronze going down the river, silk and books and Yamato silver coming up. The Assembly’s houses fight over its berths the way Silla’s fight over council chairs. Record and tradition: the riverside below Busosan at modern Buyeo is still called Gudeurae, and one old guess, never proved, says the Japanese name for Baekje, Kudara, comes from it. Invention: the chronicle makes it the busiest wharf in the Samhan.',
+		aliases: ['Gudeurae', '구드래', '구드래 나루', 'Gudeurae landing', 'Kudara']
+	},
 	sabi_tourney: {
 		id: 'sabi_tourney',
 		name: 'Sabi tournament yard',
