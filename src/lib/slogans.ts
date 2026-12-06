@@ -36,7 +36,7 @@ export const SLOGANS: Person[] = [
 		tagline: 'One word changed. There is no nation yet to rejuvenate, only a house, and the house wants Liaodong back.',
 		nature:
 			'TODAY: the great rejuvenation of the Chinese nation is the governing promise of the People’s Republic, put at the centre of Xi Jinping’s “Chinese Dream” in 2012. The humiliation is over, and what was lost comes back. RECORD: the seventh century had the argument ready. China was one again in 589 after most of four centuries in pieces. In 607 the minister Pei Ju told the Sui emperor that Goguryeo’s land had been Chinese under the old commanderies and ought to be again (Book of Sui, life of Pei Ju). In 645 the Second Emperor said it himself on the road east: “Liaodong was Chinese land. Sui sent out four armies and could not take it” (遼東本中國之地 隋氏四出師而不能得, Zizhi Tongjian, year 645). INVENTION: the eight characters. Nobody then spoke of a nation (民族), a word of the nineteenth century. The parody puts back what there was: a dynasty (王朝).',
-		arc: 'Written on the banners that leave Luoyang in 645 and read out by heralds at every river crossing. It is barely a joke. The Second Emperor means every word, and so does every man on the far bank who calls the same land his by the same reasoning: see Damul.',
+		arc: 'Written on the banners that leave Luoyang in 645 and read out by heralds at every river crossing. It is barely a joke. The Second Emperor means every word, and so does every man on the far bank who calls the same land his by the same reasoning: see Make Goguryeo Great Again.',
 		events: [
 			{ year: 607, label: 'Pei Ju argues to the Sui court that Goguryeo sits on old Chinese land.' },
 			{ year: 645, label: 'The Second Emperor says it on the march: Liaodong was Chinese land.' }
@@ -94,7 +94,7 @@ export const SLOGANS: Person[] = [
 			{ year: 668, label: 'The Andong Protectorate-General is set at Pyongyang.' },
 			{ year: 676, label: 'The protectorate leaves Pyongyang for Liaodong.' }
 		],
-		aliases: ['One Dynasty, Two Systems', '일조양제', '一朝兩制', 'the Eastern Protectorate', 'Eastern Protectorate', '안동도호부', '安東都護府']
+		aliases: ['One Dynasty, Two Systems', '일조양제', '一朝兩制']
 	}),
 	slogan({
 		id: 'slogan-pacified-baekje',
@@ -186,9 +186,8 @@ export const SLOGANS: Person[] = [
 	/* ------------------------------------------------------------ Goguryeo */
 	slogan({
 		id: 'slogan-damul',
-		name: 'Damul: Make Goguryeo Great Again',
-		korean: '다물',
-		hanja: '多勿',
+		name: 'Make Goguryeo Great Again',
+		korean: '고구려를 다시 위대하게',
 		kingdom: 'goguryeo',
 		title: 'Watchword of the war party',
 		parody: {
@@ -198,9 +197,10 @@ export const SLOGANS: Person[] = [
 		tagline: 'Four words on a red cap. Goguryeo needed one, and had it from its first reign.',
 		nature:
 			'TODAY: “Let’s make America great again” was Ronald Reagan’s line in 1980. Donald Trump cut it to four words and put it on a cap in 2016. RECORD: Goguryeo had the word from the start. When Song Yang yielded his country to Jumong, the land was renamed Damul, “for in the Goguryeo tongue, winning back old land is called damul” (麗語謂復舊土爲多勿, Samguk Sagi, Dongmyung year 2). INVENTION: that the war party of the 640s makes the founder’s word its whole programme. The cap is a feather cap.',
-		arc: 'Yeon Gesomun quotes only Goguryeo’s own kings, and this is the oldest word they left him. His men shout it across the Liao at an army whose banners say the same thing in more characters. Both sides are recovering the same ground.',
+		arc: 'Yeon Gesomun quotes only Goguryeo’s own kings, and this is the oldest word they left him. He named his horse for it. His men shout it across the Liao at an army whose banners say the same thing in more characters. Both sides are recovering the same ground.',
 		events: [{ year: -36, label: 'Song Yang yields. His land is renamed Damul.' }],
-		aliases: ['Make Goguryeo Great Again', 'Damul', '다물', '多勿']
+		// not 'Damul' or 다물: that name is his horse's (`animals.ts`), and 다물 is also inside a common verb
+		aliases: ['Make Goguryeo Great Again', '고구려를 다시 위대하게']
 	}),
 	slogan({
 		id: 'slogan-build-the-wall',
@@ -222,7 +222,8 @@ export const SLOGANS: Person[] = [
 			{ year: 642, label: 'Yeon Gesomun is sent to oversee it.' },
 			{ year: 647, label: 'The wall is finished.' }
 		],
-		aliases: ['Build the Wall', '장성을 쌓아라', '築長城']
+		// the English is an ordinary phrase in a story with a wall in it, so only the Korean links
+		aliases: ['장성을 쌓아라', '築長城']
 	}),
 
 	/* ------------------------------------------------------------ Silla */
@@ -265,7 +266,8 @@ export const SLOGANS: Person[] = [
 			{ year: 621, label: 'Sul Gedu stows away on a ship for Tang.' },
 			{ year: 645, label: 'He dies at Stallion Mountain and is made a general.' }
 		],
-		aliases: ['Leave Silla', '탈신라', '脫新羅']
+		// “leave Silla alone” is already in the story, so only the Korean links
+		aliases: ['탈신라', '脫新羅']
 	}),
 	slogan({
 		id: 'slogan-bone-spoon',
@@ -309,7 +311,6 @@ export const SLOGANS: Person[] = [
 		id: 'slogan-our-wish-is-one-rule',
 		name: 'Our Wish Is One Rule',
 		korean: '우리의 소원은 일통',
-		hanja: '一統三韓',
 		kingdom: 'silla',
 		title: 'Song of the Silla ranks',
 		parody: {
@@ -326,7 +327,8 @@ export const SLOGANS: Person[] = [
 			{ year: 692, label: 'King Sinmun writes “one rule over Samhan” to the Tang.' },
 			{ year: 698, label: 'Balhae rises in the north.' }
 		],
-		aliases: ['Our Wish Is One Rule', '우리의 소원은 일통', '일통삼한', '一統三韓', '삼한일통']
+		// 삼한일통 itself is said in earnest in the story and is not this entry's to link
+		aliases: ['Our Wish Is One Rule', '우리의 소원은 일통']
 	}),
 
 	/* ------------------------------------------------------------ all three kingdoms */
