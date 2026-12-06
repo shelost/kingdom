@@ -63,6 +63,7 @@
 		poses = false,
 		heights = false,
 		sheathed = false,
+		groups = [],
 		selected = null,
 		inset,
 		onselect,
@@ -103,6 +104,8 @@
 		heights?: boolean;
 		/** Gallery sites: every sword in its scabbard, not drawn beside it. */
 		sheathed?: boolean;
+		/** Gallery sites: the wiki groups chosen to stand whole under the sort by group. */
+		groups?: string[];
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -793,7 +796,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan(), groups: b.gallery.groups } : undefined,
 			figure: b.figure
 		});
 	}
@@ -1005,6 +1008,19 @@
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// under the sort by group, the groups the visitor chose stand whole
+	$effect(() => {
+		const b = built;
+		const want = groups;
+		const gallery = b?.gallery;
+		if (!b || !gallery?.setGroups || (gallery.picked ?? []).join() === want.join()) return;
+		untrack(() => {
+			gallery.setGroups!(want);
+			emitBuilt(b, fight, troupe);
+			shadowKey = '';
 		});
 	});
 

@@ -174,7 +174,9 @@ export type BuildOptions = {
  * its tiers); `owner` stands each person's own things together and leaves out what belongs to no one;
  * `truth` sets what was dug up or written down apart from what the chronicle placed or made up.
  */
-export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner' | 'truth';
+export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner' | 'truth' | 'group' | 'clan';
+/** A wiki group some of a hall's people belong to, and how many of them stand in the hall. */
+export type GalleryGroup = { id: string; en: string; ko: string; count: number };
 
 /** How a hall stands its rows: terraces one above the other, or one open floor, each row a section of its own with aisles between. */
 export type HallLayout = 'stairs' | 'museum';
@@ -254,7 +256,7 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan; groups?: GalleryGroup[] };
 	figure?: FigureControls;
 };
 
@@ -266,6 +268,11 @@ export type Gallery = {
 	sorts: GallerySort[];
 	/** How the hall stands when it is opened. */
 	start: { sort: GallerySort; only: boolean };
+	/** The wiki groups its people belong to, for the sort by group. */
+	groups?: GalleryGroup[];
+	/** The groups chosen to stand whole under the sort by group; none means every group. */
+	readonly picked?: string[];
+	setGroups?(ids: string[]): void;
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
 	/** Terraces or rooms. */

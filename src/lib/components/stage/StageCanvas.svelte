@@ -33,6 +33,7 @@
 		poses = false,
 		heights = false,
 		sheathed = false,
+		groups = [],
 		selected = null,
 		inset,
 		onselect,
@@ -71,6 +72,8 @@
 		/** Gallery sites: every figure at its own height, not all alike. */
 		heights?: boolean;
 		sheathed?: boolean;
+		/** Gallery sites: the wiki groups chosen to stand whole under the sort by group. */
+		groups?: string[];
 		selected?: string | null;
 		inset?: StageInset;
 		onselect?: (id: string | null) => void;
@@ -121,6 +124,7 @@
 				{poses}
 				{heights}
 				{sheathed}
+				{groups}
 				{selected}
 				{inset}
 				{onselect}

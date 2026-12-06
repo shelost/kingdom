@@ -11,6 +11,7 @@ import { forecourt, plinth, seat } from './hallGrounds';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
+import { castGroups, castKin } from './hallKin';
 
 /**
  * The hall of armour and dress: what each kingdom wore, by rank and by trade, and what the chronicle's
@@ -5131,7 +5132,9 @@ export function castIds(): string[] {
 }
 
 export function buildAttire(opts: BuildOptions): SiteBuild {
-	return buildHall(ATTIRE, opts);
+	// the wiki's groups and each profile's kin, read when the hall is built: the sorts by group and by clan stand on them
+	const ids = EXHIBITS.map((e) => e.id);
+	return buildHall({ ...ATTIRE, casts: castGroups(ids), kin: castKin(ids) }, opts);
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */

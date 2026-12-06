@@ -20,6 +20,18 @@ Heewon called a build with clothes shrink-wrapped onto the sculpt "a disaster", 
 
 As of 2026-12-05, code-built garments (`scripts/blender/tailor-human.py`) give clean deformation but not the sculpt's look. The route to both is an A-pose, basket-free regeneration in the image-to-3D tool plus its auto-rigging, which needs Heewon's own account. Stills have the same limit: see [Painting stills from a session](../working/painting-stills.md).
 
+## The base body
+
+Heewon is willing to build on an open or CC0 base human. Looked at on 2026-12-06:
+
+- **MakeHuman, through MPFB in Blender** (CC0 body and core assets; installed on this machine). One mesh for every person, shaped by parameters (sex, age, build, face), about 14,000 vertices, real hands, eyes, teeth and expression shapes, and a game skeleton with the same bone names the hall of dress already uses. A trial showed the hall's costumes cut onto it with almost no change (`loadBodies('/models/mh-trial/')`; the bodies are made by a Blender script, not downloaded). It has no skin painting without its CC0 skin pack, which is a download.
+- **Quaternius Universal Base Characters** (CC0): what the hall of dress stands on now. Light, but drawn as a comic-book hero, with no face rig.
+- **Blender Studio human base meshes** (CC0): good sculpting bases, no rig.
+- **MetaHuman**: the highest quality and free to use outside Unreal since 2025, but heavy, with no Blender route of its own, and it needs Heewon's Epic account.
+- **Ready Player Me** closed in January 2026. **Character Creator** is Windows only. **Mixamo** rigs cannot be passed on.
+
+The style rule above still decides: a better base is only better if the figure keeps the sculpt's look.
+
 ## Every figure is an icon
 
 The figure must also be recognisable from far away by its clothes alone (see [Every wardrobe readable from far away](../dress/iconic-wardrobes.md)).
