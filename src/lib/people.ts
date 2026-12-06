@@ -560,6 +560,12 @@ export interface Person {
 	 */
 	placeId?: string | string[];
 	/**
+	 * A worthy's own ground — one place that is his, not a capital.
+	 * Yushin the three goddess mountains, Chunchu his study, Bupmin the Yearning Stone,
+	 * Euija the rear garden, Gyebek Virtuous Flowers Cliff, Gesomun Jumong's cavern.
+	 */
+	space?: string;
+	/**
 	 * For sword profiles: person ids who wield or wielded this blade
 	 * (primary / most recent first). Reverse lookup via `swordsOf` in wiki.ts.
 	 * For animal profiles: the rider, or the people a guardian creature leads
@@ -1280,6 +1286,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'chunchu',
 		gender: 'm',
+		space: 'chunchu_study',
+		stills: ['/temp/space-chunchu.jpg'],
 		avatar: '/ch_chunchu.png',
 		name: 'King Muyeol',
 		korean: '김춘추',
@@ -1449,6 +1457,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'gesomun',
 		gender: 'm',
+		space: 'jolbon',
+		stills: ['/temp/space-gesomun.jpg'],
 		avatar: '/ch_yeon_gesomun.png',
 		name: 'Yeon Gesomun',
 		korean: '연개소문',
@@ -1628,6 +1638,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'euija',
 		gender: 'm',
+		space: 'euija_garden',
+		stills: ['/temp/space-euija.jpg'],
 		avatar: '/ch_buyeo_euija.png',
 		name: 'King Euija',
 		korean: '부여의자',
@@ -1796,6 +1808,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'yushin',
 		gender: 'm',
+		space: 'steam_cavern',
+		stills: ['/temp/white-yushin.jpg'],
 		avatar: '/ch_kim_yushin.png',
 		name: 'Kim Yushin',
 		korean: '김유신',
@@ -2235,6 +2249,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'munmu',
 		gender: 'm',
+		space: 'yearning_stone',
+		stills: ['/temp/space-bupmin.jpg'],
 		avatar: '/ch_bupmin.png',
 		name: 'King Munmu',
 		korean: '문무왕',
@@ -7791,6 +7807,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'gyebek',
 		gender: 'm',
+		space: 'virtuous_flowers',
+		stills: ['/temp/space-gyebek.jpg'],
 		avatar: '/ch_gyebek.png',
 		name: 'Gyebek',
 		korean: '계백',

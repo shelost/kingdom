@@ -1164,6 +1164,21 @@
 					<dd>{entry.ideology}</dd>
 				</div>
 			{/if}
+			{#if entry.space && byId.has(entry.space)}
+				{@const ground = byId.get(entry.space)!}
+				<div>
+					<dt>Space</dt>
+					<dd class="links">
+						<button type="button" class="linkish" onclick={() => onOpen(ground.id)}>
+							{ground.id === 'steam_cavern'
+								? 'Three Goddess Mountains'
+								: ground.id === 'jolbon'
+									? 'Jumong Cavern'
+									: nameOf(ground)}
+						</button>
+					</dd>
+				</div>
+			{/if}
 			{#if clanLabel}
 				<div>
 					<dt>{ui('Clan')}</dt>

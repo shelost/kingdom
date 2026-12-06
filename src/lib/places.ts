@@ -522,7 +522,6 @@ export const PLACES: Record<string, Place> = {
 		kind: 'cave',
 		side: 'jolbon',
 		avatar: '/pl_jumong_cave.png',
-		gallery: ['/pl_jolbon.png'],
 		title: 'Jumong Cavern — where the holy king prayed',
 		blurb:
 			'Every northern vow begins in the cave Jumong hollowed out — 국동대혈, where every Goguryeo heir renews the vow before blood.',
@@ -533,7 +532,8 @@ export const PLACES: Record<string, Place> = {
 			{ year: 300, label: 'A salt seller kneels here. The first king answers.' },
 			{ year: 642, label: 'Gesomun prays here after the Pyongyang massacre.' }
 		],
-		aliases: ['Jolbon', 'Jumong Cavern', '국동대혈', 'Jumong Cave', '졸본']
+		gallery: ['/pl_jolbon.png', '/temp/space-gesomun.jpg'],
+		aliases: ['Jolbon', 'Jumong Cavern', '국동대혈', 'Jumong Cave', '졸본', 'Jumong’s cavern']
 	},
 	pine_kingdom: {
 		id: 'pine_kingdom',
@@ -770,6 +770,7 @@ export const PLACES: Record<string, Place> = {
 			{ year: 418, label: 'Lady Chisul becomes the stone.' },
 			{ year: 644, label: 'Bupmin and Jahee walk the ridge. He tells the story. She corrects the sums.' }
 		],
+		gallery: ['/temp/space-bupmin.jpg'],
 		aliases: ['Yearning Stone', 'Mangbuseok', '망부석', '望夫石', 'Chisul stone', '치술망부석']
 	},
 	geumsansa: {
@@ -845,6 +846,7 @@ export const PLACES: Record<string, Place> = {
 		side: 'silla',
 		cityId: 'surabol',
 		avatar: '/pl_cave.png',
+		gallery: ['/temp/white-yushin.jpg'],
 		title: 'The cave in the gorge of the three mountains',
 		blurb:
 			'Where the valleys of Mount Narim, Mount Hyullé and Mount Golhwa run together into one gorge, a cave opens in the rock, and in it a bowl of black water under stone — the only room in Silla where no one asks Kim Yushin for a victory, and where the dead Kims sometimes come back.',
@@ -865,7 +867,10 @@ export const PLACES: Record<string, Place> = {
 			'동굴 호수',
 			'Steam Cavern Lake',
 			'Cave of the Three Mountains',
-			'삼산굴'
+			'삼산굴',
+			'Three Goddess Mountains',
+			'the three goddess mountains',
+			'삼산'
 		]
 	},
 	maeso: {
@@ -984,6 +989,56 @@ export const PLACES: Record<string, Place> = {
 		blurb:
 			'Packed earth in front of the palace. Once a year the court chalks a white square; Euija’s five named sons step on in white, and the clans keep score from the hall bar.',
 		aliases: ['Sabi tournament yard', '사비 시합뜰']
+	},
+	virtuous_flowers: {
+		id: 'virtuous_flowers',
+		name: 'Virtuous Flowers Cliff',
+		korean: '낙화암',
+		hanja: '落花巖',
+		x: 308,
+		y: 584,
+		kind: 'mountain',
+		side: 'baekje',
+		cityId: 'sabi',
+		avatar: '/temp/space-gyebek.jpg',
+		title: 'Gyebek’s cliff — later, Falling Flowers',
+		blurb:
+			'The lip above the Baengma at Sabi. While Baekje stands it is Virtuous Flowers Cliff. After the fall a later age calls it Falling Flowers Cliff, Nakhwaam.',
+		arc: 'Gyebek’s own ground, not the palace and not Yellow Mountain. He comes up here when the court is too loud. The flowers on the lip are the name. When Sabi falls, the cliff keeps the later name — Falling Flowers — for the women who go over it. The stone does not change. The worthy who kept it is already on the mountain.',
+		events: [
+			{ label: 'Gyebek keeps the cliff while the flowers are still virtuous.' },
+			{ year: 660, label: 'After Sabi falls, the same lip is called Falling Flowers Cliff.' }
+		],
+		aliases: [
+			'Virtuous Flowers Cliff',
+			'Falling Flowers Cliff',
+			'Nakhwaam',
+			'낙화암',
+			'落花巖',
+			'Nakhwa-am'
+		]
+	},
+	euija_garden: {
+		id: 'euija_garden',
+		name: 'Euija’s Garden',
+		korean: '사비 후원',
+		hanja: '泗沘後苑',
+		x: 305,
+		y: 596,
+		kind: 'room',
+		side: 'baekje',
+		cityId: 'sabi',
+		offMap: true,
+		avatar: '/temp/space-euija.jpg',
+		title: 'The pine, the board, the jar',
+		blurb:
+			'The walled rear garden of the Sabi palace. One old pine, a go board on a reed mat, a wine jar. Euija’s room before the throne is.',
+		arc: 'Not Deer Rock and not the Assembly. This is the garden where the prince lies on one elbow and lets the elders come to him. King Mu finds him here. The lamp is the only light that belongs to him. When he seals the palace, the garden is inside the seal.',
+		events: [
+			{ year: 640, label: 'Still the prince’s garden: the board, the jar, the pine.' },
+			{ year: 655, label: 'The palace closes. The garden closes with it.' }
+		],
+		aliases: ['Euija’s Garden', 'the rear garden', 'Sabi rear garden', '사비 후원', '泗沘後苑']
 	},
 	hwangsan: {
 		id: 'hwangsan',
@@ -2493,6 +2548,7 @@ export const PLACES: Record<string, Place> = {
 		blurb:
 			'Kim Chunchu’s private study in Surabol — not the Revenue Office. A writing desk, a lattice, the work that later becomes the Secretariat.',
 		arc: 'He drafts here what the Council will later be told it already voted. Munhee finds him at the desk. The magenta is the lamp, not a glow.',
+		gallery: ['/temp/space-chunchu.jpg'],
 		aliases: ['Chunchu’s Study', 'Chunchu’s study', '춘추의 서재']
 	},
 	revenue: {
