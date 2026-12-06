@@ -1056,7 +1056,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '4th–7th century',
 		size: 'Bowl 18 cm; wing plates 16 cm',
 		where: 'Murals of Samsilchong, Tonggou tomb 12 and Anak tomb 3 (357); iron helmet plates from the Achasan forts, Seoul',
-		note: 'The helmet most of Goguryeo’s painted soldiers wear: a peaked bowl of iron plates, a plume at the crown, and at each temple a plate standing up and out. The chronicle reads those plates as the cheek guards swung open on a hinge at the brow. In Samsilchong a foot soldier in it fights in a coat of lamellae with a round standing collar of plates (경갑) closed round his neck. The riders and the foot of the hall of dress wear this one, all iron.',
+		note: 'The helmet most of Goguryeo’s painted soldiers wear: a peaked bowl of iron plates, a plume at the crown, and at each temple a plate standing up and out. The chronicle reads those plates as the cheek guards swung open on a hinge at the brow. In Samsilchong a foot soldier in it fights in a coat of lamellae with a standing neck guard of plates (경갑) round his neck. The riders and the foot of the hall of dress wear this one, all iron.',
 		look: ['Plain iron wing plates with gilt edges', 'Black plume'],
 		seat: -0.07,
 		make: goguryeoIronWingHelm

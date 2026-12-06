@@ -1,15 +1,17 @@
 """
-A trial base body for the hall of dress: an adult MakeHuman man or woman (MPFB) with the game-engine
+The base bodies of the hall of dress: an adult MakeHuman man or woman (MPFB) on the game-engine
 skeleton, written as one GLB in the shape src/lib/stage/build/attireBody.ts loads.
 
-    /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/make-hall-human.py -- <out.glb> <man|woman>
+    B=/Applications/Blender.app/Contents/MacOS/Blender
+    $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/man.glb man
+    $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/woman.glb woman
 
-Put the two files as man.gltf and woman.gltf (the loader reads a binary file under either name) in a
-folder with a flat skin tone as man.jpg and woman.jpg (RGB 203, 142, 100, the tone the hall's skin
-painter takes as its middle) and an eye.png, and pass that folder to loadBodies().
-
-The skeleton's bones carry the names the hall already poses by; only `head` is renamed `Head`. The
-materials are named Skin, Eye and Hair (the lashes), which is how the loader tells the parts apart.
+The body is MakeHuman's own, shaped only by its broad measures (sex, age, muscle, weight, proportion)
+and never by its fine face and body targets: pushed hard or stacked, those are what deformed the first
+Hallakgungi (docs/brain/art/character-model-bar.md). The skeleton's bones carry the names the hall
+already poses by; only `head` is renamed `Head`. The materials are named Skin, Eye and Hair (the
+lashes), which is how the loader tells the parts apart; teeth and tongue are left out, since a
+mannequin's mouth is shut. The skin is painted by the loader, so no image goes with the file.
 MakeHuman's core assets are CC0. Needs Blender 4.2+ with the MPFB extension.
 """
 import bpy, sys, importlib
