@@ -387,6 +387,48 @@ const RELIC_DEFS: RelicDef[] = [
 			{ year: 371, where: 'Pyongyang', label: 'Gogugwon dies by a stray arrow. The south still has wealth to spend.' },
 			{ year: 372, where: 'Baekje, then Wa', label: 'The Seven-Branched Sword goes east with the embassy. Wa keeps the steel.' }
 		]
+	},
+	{
+		id: 'hyukgose-golden-ruler',
+		object: 'Golden Ruler',
+		of: 'Hyukgosé',
+		koOf: '혁거세',
+		koObject: '금척',
+		hanjaOf: '赫居世',
+		hanjaObject: '金尺',
+		altNames: ['금척', '金尺', 'Geumcheok', 'the Golden Ruler', 'Golden Ruler', 'Gold Ruler of Hyukgose', '혁거세의 금척', '금자'],
+		kingdom: 'silla',
+		color: '#d4a640',
+		title: 'The gold measure that gave back the dead',
+		build: 'One Tang foot (about 30 cm) of beaten gold, its ten inches marked by studs, a small gold flower with a jade heart at the half, a red silk cord through the ring at its head. (The legend gives no form: this one is the chronicle’s.)',
+		tagline: 'It measured a life and gave it back. The founder buried it rather than hand it to an emperor.',
+		arc: 'Legend, not record: the story is told at Geoncheon in Gyeongju, not in the Samguk Sagi or the Samguk Yusa. A spirit puts a ruler of gold into Hyukgosé’s hands in a dream. Laid along the sick it heals them; laid along the dead it brings them back. Word reaches the emperor in the west, and he sends for it. The Egg King does not refuse. He buries it, and raises mound after mound over the plain of Geoncheon so that no one can say which grave holds it. The village there is still called Geumcheok-ri, Golden Ruler village, and its forty-odd mounds are real Silla graves of the fifth and sixth centuries. No one has found the ruler. In the chronicle it is the first of Silla’s refusals: the treasure the kingdom will not give an empire, as Gu Jincheon’s crossbow will be the last. It is also the first of its longings. Silla has a ruler that can measure out a life and return it, and it keeps it in the dark, and its founder still dies.',
+		owners: ['hyukgose'],
+		ownersLabel: 'Given to',
+		events: [
+			{ where: 'A dream, Surabol', label: 'A spirit puts the ruler in his hands. The sick it is laid along get up; so do the dead.' },
+			{ where: 'Geoncheon, west of Surabol', label: 'The emperor sends for it. The king buries it and raises many mounds over it. None can say which.' }
+		]
+	},
+	{
+		id: 'chunbono',
+		name: 'Thousand-Pace Crossbow',
+		ko: '천보노',
+		hanja: '千步弩',
+		altNames: ['Chunbono', 'Cheonbono', '천보노', '千步弩', 'Thousand Pace Crossbow', 'the Silla crossbow', '신라 쇠뇌', '신라노', 'Gu Jincheon’s crossbow', '구진천의 쇠뇌'],
+		kingdom: 'silla',
+		color: '#7a5a34',
+		title: 'The crossbow Silla would not give its ally',
+		build: 'A heavy crossbow on a trestle: a composite bow of wood, horn and sinew about 1.4 m across with black horn ears, a metre-long stock, a bronze lock with two teeth and a hanging trigger, a long square-headed bolt. (The record gives only its range; the form is drawn from the heavy crossbows of the age.)',
+		tagline: 'A thousand paces in Silla. Thirty in Chang’an.',
+		arc: 'Record: in the winter of 669 a Tang envoy arrives with an order and goes home with Silla’s crossbow master, Gu Jincheon. In Chang’an the emperor has him make a crossbow. It shoots thirty paces. “I hear that in your country the crossbows you make shoot a thousand paces. Why only thirty?” The wood is poor, says Gu; with wood from Silla he could do it. The emperor sends for the wood, and Silla sends it. The new crossbow shoots sixty paces. Gu says he cannot tell why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and Gu never shows him what he can do. (Samguk Sagi 6.) The name 천보노 is a modern one made from the record’s words. In the chronicle it is the weapon in the shadow of the alliance: Silla is fighting beside the Tang against Goguryeo and already making ready to fight the Tang, and the crossbow’s range is the secret it keeps. Seven years later the Tang are driven out of the peninsula, at Maeso and at Gibeolpo.',
+		owners: ['gujincheon'],
+		ownersLabel: 'Made by',
+		events: [
+			{ year: 669, where: 'Surabol, then Chang’an', label: 'The Tang emperor sends for the crossbow master. A thousand paces at home; thirty in Chang’an.' },
+			{ year: 669, where: 'Chang’an', label: 'Silla wood is sent. Sixty paces. The damp of the sea, says Gu. He is threatened, and keeps the secret.' },
+			{ year: 676, where: 'Gibeolpo', label: 'The last battle of the war with the Tang. The record does not say which crossbows were there.' }
+		]
 	}
 ];
 

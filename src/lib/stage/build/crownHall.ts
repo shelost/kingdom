@@ -10,6 +10,7 @@ import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFea
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairpins, gesomunWingHelm, goguryeoHornHelm, goguryeoIronWingHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
+import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
@@ -1484,6 +1485,65 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['Three blue to one red along the string', 'A curved jade at the breast: the same gogok that later hangs on the gold crowns', 'No gold anywhere'],
 		yaw: 0.2,
 		make: beadNecklace
+	},
+	{
+		id: 'golden-ruler',
+		unique: true,
+		nation: 'silla',
+		category: 'gold',
+		mount: 'sword',
+		rest: 0.12,
+		rank: 1,
+		en: 'Golden Ruler of Hyukgosé',
+		ko: '혁거세의 금척 (金尺)',
+		status: 'fictional',
+		date: 'The founding legend',
+		size: 'One foot (尺), about 30 cm',
+		where: 'A legend of Geoncheon, Gyeongju, not in the Samguk Sagi or the Samguk Yusa: the ruler lies under one of the mounds of Geumcheok-ri (금척리 고분군, Historic Site 43), whose name means Golden Ruler village. The mounds themselves are real Silla graves of the 5th–6th century. The form here is the chronicle’s',
+		note: 'The legend says a spirit gave Hyukgosé a ruler of gold in a dream. Laid along the body of someone sick it healed them; laid along someone dead it brought them back. When the emperor of China heard of it and sent for it, the king buried it and raised many mounds over the plain so that no one could tell which one held it. Here it is one Tang foot of beaten gold, its ten inches marked by studs, the fifth by a gold flower set with jade, a red silk cord through the ring at its head.',
+		look: ['Ten inches marked down the face, as on any ruler', 'A small gold flower with a jade heart at the half', 'The red cord: the only colour on it that is not gold'],
+		story: 'It measures a life and gives it back, and the founder of Silla hides it under a field of graves rather than hand it to an emperor. The chronicle keeps its longing in view: a ruler that can return the dead, buried where no one can find it, and a king who will still die.',
+		yaw: 0.1,
+		make: goldenRuler
+	},
+	{
+		id: 'chunchu-daegeum',
+		unique: true,
+		nation: 'silla',
+		category: 'folk',
+		mount: 'sword',
+		rest: 0.12,
+		rank: 1,
+		en: 'Daegeum of Chunchu',
+		ko: '춘추의 대금 (大笒)',
+		status: 'fictional',
+		date: '7th century',
+		size: 'About 80 cm',
+		where: 'The chronicle’s: no flute of Kim Chunchu is recorded. The daegeum is real, one of Silla’s three bamboos (삼죽) in the music treatise of the Samguk Sagi (32)',
+		note: 'The great transverse flute of Silla, a yellow bamboo with its nodes standing out: a blowing hole near the closed head, the membrane hole behind it under a skin of reed that makes the low notes buzz, six finger holes, and open holes at the foot. Chunchu’s is bound in blue silk at three places, the blue of the chronicle’s stills.',
+		look: ['The reed skin over the second hole: why the daegeum buzzes', 'Six finger holes, then three open ones near the foot', 'Blue silk at the head, the waist and the foot'],
+		story: 'Chunchu plays it alone, in a dark corridor, with the timing worked out in advance. His grandson’s reign will tell of another flute, Manpasikjeok, cut from a bamboo his son and Yushin sent up from the sea: the flute that calms ten thousand waves.',
+		yaw: 0.1,
+		make: chunchuDaegeum
+	},
+	{
+		id: 'chunbono',
+		unique: true,
+		nation: 'silla',
+		category: 'weapons',
+		mount: 'floor',
+		rank: 1,
+		en: 'Thousand-Pace Crossbow · Chunbono',
+		ko: '천보노 (千步弩)',
+		status: 'recorded',
+		date: '7th century',
+		size: 'Bow about 1.4 m across; stock about 1 m',
+		where: 'Samguk Sagi 6, King Munmu, year 9 (669): the Tang emperor sends for the crossbow master Gu Jincheon (仇珍川) and asks why a crossbow that shoots a thousand paces in Silla shoots thirty in Chang’an. No Silla crossbow survives: the bow, stock and trestle are drawn from the heavy crossbows of the age, the bronze lock from the Han-type trigger mechanisms',
+		note: 'A heavy crossbow laid on its own trestle. The bow is wood, horn and sinew, with black horn ears, lashed into the head of a metre-long stock; a bronze lock is set into the stock with two teeth to hold the string, a sight, and a trigger hanging below; a long bolt lies in the groove. The record does not give its form, only its range, and that is what it is named for. A thousand paces of the Tang is nearly a kilometre and a half; the name 천보노 is a modern one, made from the record’s own words (射一千步).',
+		look: ['The bronze lock: two teeth hold the string, the trigger drops them', 'A composite bow, recurved at the ears', 'The bolt’s iron head, square, to punch through armour'],
+		story: 'The one weapon Silla would not give its ally. Gu Jincheon built one for the emperor that flew thirty paces, then sixty with Silla wood, blamed the damp of the sea crossing, and took the secret with him.',
+		yaw: 0.5,
+		make: chunbono
 	}
 ];
 
@@ -1506,6 +1566,8 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'crow-cap': { tier: 'relic', owner: 'haemosu' },
 	'jumong-bow': { tier: 'relic', owner: 'jumong' },
 	'chunji-band': { tier: 'relic', owner: 'chunji' },
+	'golden-ruler': { tier: 'relic', owner: 'hyukgose' },
+	chunbono: { tier: 'relic', owner: 'gujincheon' },
 	// items
 	'silla-butterfly': { tier: 'item', owner: 'chunchu' },
 	'jesang-wings': { tier: 'item', owner: 'jesang' },
@@ -1515,6 +1577,7 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'gesomun-swords': { tier: 'item', owner: 'gesomun' },
 	'soryu-jougwan': { tier: 'item', owner: 'soryu' },
 	'chunchu-sword': { tier: 'item', owner: 'chunchu' },
+	'chunchu-daegeum': { tier: 'item', owner: 'chunchu' },
 	'horse-sword': { tier: 'item', owner: 'bidam' },
 	'three-ring-sword': { tier: 'item', owner: 'munmu' },
 	'sea-dragon-sword': { tier: 'item', owner: 'munmu' },
@@ -1544,6 +1607,8 @@ const OWNERS: Record<string, { en: string; ko: string }> = {
 	yushin: { en: 'Kim Yushin', ko: '김유신' },
 	chunchu: { en: 'Kim Chunchu', ko: '김춘추' },
 	munmu: { en: 'Kim Bupmin · King Munmu', ko: '김법민 · 문무왕' },
+	gujincheon: { en: 'Gu Jincheon', ko: '구진천' },
+	hyukgose: { en: 'Hyukgosé', ko: '박혁거세' },
 	bidam: { en: 'Bidam', ko: '비담' },
 	jesang: { en: 'Park Jesang', ko: '박제상' },
 	gyebek: { en: 'Gyebek', ko: '계백' },
