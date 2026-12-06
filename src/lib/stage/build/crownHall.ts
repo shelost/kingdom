@@ -12,6 +12,7 @@ import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSh
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
 import { crimsonWarrant } from './relicUnderworld';
+import { fiveDragonChariot } from './relicHeaven';
 import { dokkaebiGamtu } from './attireHats';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
@@ -614,7 +615,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '유신 보검 (寶劍)',
 		status: 'recorded',
 		date: '7th century',
-		size: 'About 86 cm',
+		size: 'About 1.04 m; the blade 78 cm',
 		where: 'Samguk Sagi 41, Life of Kim Yushin: 獨携寶劍 … 虛角二星光芒赫然下垂, 劒若動搖然 (he took his treasure sword alone … the light of two stars came down, and the sword seemed to shake); the form is the chronicle’s board',
 		note: 'The record names the sword and says nothing of how it looked: in 612 Yushin carried it into the valley of Mount Inbak and prayed, and on the third night starlight fell on it. The chronicle makes it the Kim line’s fish sword made a king’s. A straight double-edged blade of blued steel with bright edges; the Seven Stars of the Dipper are let into one face in gold and joined by a gold line, and the sword’s incantation runs down the other. Gaya’s twin fish chase each other inside a beaded ring and again in a gold roundel at the root of the blade. A lotus cup of two rows of petals guards the hand and the grip is rose gold chased with tiger stripes. Nothing hangs from it to catch in a fight: three bands of silk are wound tight round the root of the blade, nearest the guard purple for his grandfather Muryuk, then light blue for his father Seohyeon, then Silla blue for Yushin himself. The scabbard is Silla blue lacquer and stops short of the bands, so they show when it is sheathed.',
 		yaw: 0.08,
@@ -1389,7 +1390,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '현무 장팔사모 (丈八蛇矛)',
 		status: 'fictional',
 		date: 'Carried in 661–668',
-		size: '2.83 m; the blade 67 cm',
+		size: '4.15 m, the eighteen spans of its name (丈八, one zhang eight chi of the Han foot); the blade 67 cm',
 		where: 'The chronicle’s invention, after the spear the Romance of the Three Kingdoms gives Zhang Fei (丈八蛇矛, the eighteen-span serpent spear). The waved blade is a Ming picture of it',
 		note: 'The blade waves like a snake going through grass and ends in a forked tongue, on a black shaft wound with a gold serpent. Black tassel and black ribbons. The Black Tortoise of the north has always been drawn as a tortoise with a serpent wound round it, so the serpent spear goes to that banner.',
 		look: ['The blade waves five times and forks at the tip', 'The beast on the shaft has no legs: a serpent, not a dragon', 'Black lacquer, black ribbons: the Black Tortoise’s colour'],
@@ -1583,6 +1584,26 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'The song of Bihyung says he held it over the ghost children when Suulbu’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
 		yaw: 0.6,
 		make: dokkaebiGamtu
+	},
+	{
+		id: 'five-dragon-chariot',
+		unique: true,
+		nation: 'myth',
+		category: 'gold',
+		mount: 'floor',
+		rank: 0,
+		en: 'Five-Dragon Chariot of Haemosu',
+		ko: '해모수의 오룡거 (五龍車)',
+		status: 'fictional',
+		date: 'The founding myth',
+		size: 'Wheels 1.2 m high; about 4.4 m from the back of the car to the yoke; the yoke 2.6 m across',
+		where: 'Samguk Yusa, Northern Buyeo: the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo’s Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms: he came down every morning with a hundred followers on white swans and went back up at evening. The records give no form; this one is the chronicle’s board',
+		note: 'The car is gold on two spoked wheels, crimson-floored and open at the back, its sides cut through with cloud windows and rising to a prow with the sun on it. A single curved pole of crimson lacquer runs forward to a yoke for five, and the five saddles hang empty. The dragons are not here. Their reins are: jade, azure, crimson, gold and white, sagging back to the driver’s bar.',
+		look: ['Five empty saddles on the yoke', 'Reins in the five dragons’ colours', 'The sun on the prow, and on each hub'],
+		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
+		board: '/obj_haemosu_chariot.png',
+		yaw: 0.7,
+		make: fiveDragonChariot
 	}
 ];
 
@@ -1637,6 +1658,7 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'fangtian-ji': { tier: 'item', owner: 'xuerengui' },
 	'crimson-warrant': { tier: 'relic', owner: 'kangrim' },
 	'dokkaebi-gamtu': { tier: 'relic', owner: 'yongsu' },
+	'five-dragon-chariot': { tier: 'relic', owner: 'haemosu' },
 	'bari-gat': { tier: 'item', owner: 'bari' },
 	'flower-basket': { tier: 'item', owner: 'hallakgungi' }
 };

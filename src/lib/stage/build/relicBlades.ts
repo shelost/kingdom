@@ -52,7 +52,7 @@ export function namedRingSheath(mats: RelicMats, id: 'hwandudaedo' | 'muryeong' 
  * guard so the three ribbons on the root of the blade still show when the sword is sheathed.
  */
 export function treasureSheath(mats: RelicMats): THREE.Group {
-	return scabbard(mats, { y0: 0.2915, y1: 0.856, half: 0.0215, tipHalf: 0.019, thick: 0.0082, body: lacquerOf(mats, '#1f4c9e'), metal: mats.gold, style: 'ring', bands: 2 });
+	return scabbard(mats, { y0: 0.2915, y1: 1.036, half: 0.0215, tipHalf: 0.019, thick: 0.0082, body: lacquerOf(mats, '#1f4c9e'), metal: mats.gold, style: 'ring', bands: 2 });
 }
 
 /** The Dragon-Light Sword's scabbard: white lacquer and gold; the Myeong-gwang sword's is black and iron. */

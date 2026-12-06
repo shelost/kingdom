@@ -386,19 +386,64 @@ const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 
 	return m;
 };
 
-/** A pole: a lacquered shaft with its dragon, an iron butt spike in a gilt ferrule, and gilt rings where the head begins. */
+/**
+ * A pole: a lacquered shaft with its dragon, thicker at the butt as a real shaft is; the butt shod with
+ * an iron spike (鐏), four-sided and drawn out to a point, so the weapon can be planted upright or used
+ * backhand, in a gilt ferrule with two raised rings; gilt rings where the head begins.
+ */
 function pole(g: THREE.Group, mats: RelicMats, head: number, r: number, lacquer: THREE.Material): void {
-	const shaft = mesh(new THREE.CylinderGeometry(r, r + 0.0015, head - 0.07, 24, 1, true), lacquer, 0, 0.07 + (head - 0.07) / 2);
+	const ZUN = 0.11;
+	const shaft = mesh(new THREE.CylinderGeometry(r, r + 0.003, head - ZUN, 24, 1, true), lacquer, 0, ZUN + (head - ZUN) / 2);
 	g.add(shaft);
-	g.add(mesh(new THREE.CylinderGeometry(r + 0.003, r + 0.002, 0.07, 18), mats.giltBronze, 0, 0.095));
-	const spike = mesh(new THREE.ConeGeometry(r, 0.07, 14), mats.darkIron, 0, 0.035);
+	// the ferrule, swelling a little at its mouth, with two raised rings
+	g.add(mesh(new THREE.CylinderGeometry(r + 0.0045, r + 0.0025, 0.08, 20), mats.giltBronze, 0, ZUN + 0.03));
+	for (const y of [ZUN + 0.004, ZUN + 0.062]) {
+		const ring = mesh(new THREE.TorusGeometry(r + 0.005, 0.0024, 8, 22), mats.gold, 0, y);
+		ring.rotation.x = Math.PI / 2;
+		g.add(ring);
+	}
+	// the spike: a short round neck, then four faces drawn to a point
+	g.add(mesh(new THREE.CylinderGeometry(r + 0.0025, r * 0.9, 0.022, 16), mats.darkIron, 0, ZUN - 0.011));
+	const spike = mesh(new THREE.ConeGeometry(r * 1.05, ZUN - 0.022, 4), mats.darkIron, 0, (ZUN - 0.022) / 2);
 	spike.rotation.x = Math.PI;
+	spike.rotation.y = Math.PI / 4;
 	g.add(spike);
-	for (const y of [0.135, head - 0.012]) {
+	for (const y of [ZUN + 0.115, head - 0.012]) {
 		const ring = mesh(new THREE.TorusGeometry(r + 0.003, 0.003, 8, 22), mats.giltBronze, 0, y);
 		ring.rotation.x = Math.PI / 2;
 		g.add(ring);
 	}
+}
+
+/**
+ * A blood groove (血槽): a narrow fuller let into both flats, from `y0` to `y1` at `x`, as a dark
+ * channel with a bright lip either side.
+ */
+function fuller(g: THREE.Group, mats: RelicMats, x: number, y0: number, y1: number, w: number, z: number, lean = 0): void {
+	for (const sz of [1, -1]) {
+		const groove = mesh(new THREE.BoxGeometry(w, y1 - y0, 0.0006), mats.bluedSteel, x, (y0 + y1) / 2, sz * z);
+		groove.rotation.z = lean;
+		groove.castShadow = false;
+		g.add(groove);
+		for (const sx of [-1, 1]) {
+			const lip = mesh(new THREE.BoxGeometry(0.0007, y1 - y0, 0.0008), mats.steel, x + (sx * w) / 2, (y0 + y1) / 2, sz * (z + 0.0002));
+			lip.rotation.z = lean;
+			lip.castShadow = false;
+			g.add(lip);
+		}
+	}
+}
+
+/** The waisted collar (銎首) forged between a spear's socket and its blade: eight-sided, pinched in the middle. */
+function collar(g: THREE.Group, mats: RelicMats, y: number, r: number, h: number): void {
+	const pts = [
+		[r * 1.05, 0],
+		[r * 0.8, h * 0.35],
+		[r * 0.7, h * 0.5],
+		[r * 0.8, h * 0.65],
+		[r * 0.62, h]
+	].map(([a, b]) => new THREE.Vector2(a, b));
+	g.add(mesh(new THREE.LatheGeometry(pts, 8), mats.steel, 0, y));
 }
 
 /** A socket in gilt bronze cast as a dragon's head, the blade coming out of its mouth: a flared throat, two eyes, two horns swept back. */
@@ -472,6 +517,8 @@ export function dragonSpear(mats: RelicMats): THREE.Group {
 	leaf.bezierCurveTo(-0.022, HEAD + 0.34, -0.03, HEAD + 0.18, -0.008, HEAD + 0.11);
 	g.add(mesh(edgedPlate(leaf, 0.0075, 0.006), mats.steel));
 	g.add(ridge(HEAD + 0.11, HEAD + 0.43, 0.0026, 0.0104, mats.steel));
+	collar(g, mats, HEAD + 0.09, 0.011, 0.03);
+	for (const sx of [-1, 1]) fuller(g, mats, sx * 0.0068, HEAD + 0.13, HEAD + 0.21, 0.0028, 0.0041, -sx * 0.06);
 	const inlay = bladeInlay(0.03, 0.2, 'white', 'dragon');
 	inlay.position.set(0, HEAD + 0.25, 0);
 	inlay.children[0].position.z = 0.0058;
@@ -494,19 +541,27 @@ export function dragonStaff(mats: RelicMats): THREE.Group {
 	g.name = 'crown-dragon-staff';
 	const L = 1.92;
 	const r = 0.0158;
-	g.add(mesh(new THREE.CylinderGeometry(r, r, L - 0.24, 24, 1, true), coilLacquer(mats, 'blue', 7.5), 0, L / 2));
+	// a staff is cut from one tapering trunk of white wax-wood (白蠟杆): thicker at the butt, a little
+	// lighter at the head, so it whips
+	g.add(mesh(new THREE.CylinderGeometry(r * 0.86, r * 1.06, L - 0.24, 24, 1, true), coilLacquer(mats, 'blue', 7.5), 0, L / 2));
+	// iron bands a hand's breadth inside each cap, where it strikes and is struck
+	for (const y of [0.2, 0.26, L - 0.26, L - 0.2]) {
+		const k = y / L;
+		g.add(mesh(new THREE.CylinderGeometry(r * (1.06 - 0.2 * k) + 0.0022, r * (1.06 - 0.2 * k) + 0.0022, 0.016, 24), mats.darkIron, 0, y));
+	}
 	for (const [y0, flip] of [
 		[0, false],
 		[L - 0.12, true]
 	] as const) {
-		const cap = mesh(new THREE.CylinderGeometry(r + 0.003, r + 0.003, 0.12, 24), mats.gold, 0, y0 + 0.06);
+		const rr = flip ? r * 0.86 : r * 1.06;
+		const cap = mesh(new THREE.CylinderGeometry(rr + 0.003, rr + 0.003, 0.12, 24), mats.gold, 0, y0 + 0.06);
 		g.add(cap);
 		for (const k of [0.012, 0.034, 0.108]) {
-			const ring = mesh(new THREE.TorusGeometry(r + 0.0036, 0.0026, 8, 24), mats.giltBronze, 0, y0 + (flip ? 0.12 - k : k));
+			const ring = mesh(new THREE.TorusGeometry(rr + 0.0036, 0.0026, 8, 24), mats.giltBronze, 0, y0 + (flip ? 0.12 - k : k));
 			ring.rotation.x = Math.PI / 2;
 			g.add(ring);
 		}
-		const end = mesh(new THREE.SphereGeometry(r + 0.003, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mats.gold, 0, flip ? L : 0);
+		const end = mesh(new THREE.SphereGeometry(rr + 0.003, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mats.gold, 0, flip ? L : 0);
 		end.scale.y = 0.45;
 		if (!flip) end.rotation.x = Math.PI;
 		g.add(end);
@@ -590,8 +645,21 @@ export function dragonSabre(mats: RelicMats): THREE.Group {
 		edge.push([cx - 0.012 + w, y]);
 	}
 	sword.add(mesh(edgedPlate(poly([...back, ...edge.reverse()]), 0.0062, 0.0055, 4), mats.blade));
+	// a fuller just under the back from the ricasso to two thirds down, following the curve
+	for (let i = 0; i < 10; i++) {
+		const s0 = 0.06 + i * 0.06;
+		const s1 = s0 + 0.06;
+		const x0 = -0.085 * s0 * s0 - 0.012 + 0.0055;
+		const x1 = -0.085 * s1 * s1 - 0.012 + 0.0055;
+		const y0 = TIP + LB * (1 - s1);
+		const y1 = TIP + LB * (1 - s0);
+		fuller(sword, mats, (x0 + x1) / 2, y0, y1, 0.0032, 0.0033, Math.atan2(x0 - x1, y1 - y0));
+	}
+	// the ricasso: a plain collar of steel (吞口) where the blade meets the guard
+	sword.add(mesh(new THREE.BoxGeometry(0.036, 0.022, 0.009), mats.steel, 0.002, TIP + LB - 0.028));
 	const inlay = bladeInlay(0.03, 0.46, 'red', 'dragon');
-	inlay.position.set(-0.012, TIP + LB * 0.62, 0);
+	inlay.position.set(0.004, TIP + LB * 0.5, 0);
+	inlay.scale.set(0.8, 0.8, 1);
 	inlay.rotation.z = -0.07;
 	inlay.children[0].position.z = 0.0036;
 	inlay.children[1].position.z = -0.0036;
@@ -642,6 +710,18 @@ function straightBlade(mats: RelicMats, y0: number, y1: number, w: number, color
 	return g;
 }
 
+/**
+ * The jian's medial ridge (脊): the blade is diamond in section, so a bright line runs down the middle
+ * of each flat from the guard to the point, where the two bevels meet.
+ */
+function jianRidge(g: THREE.Group, mats: RelicMats, y0: number, y1: number, z: number): void {
+	for (const sz of [1, -1]) {
+		const line = mesh(new THREE.BoxGeometry(0.0011, (y1 - y0) * 0.94, 0.0012), mats.steel, 0, y0 + (y1 - y0) * 0.53, sz * z);
+		line.castShadow = false;
+		g.add(line);
+	}
+}
+
 const JIAN = { TIP: 0.056, LB: 0.78, GRIP: 0.15 };
 const JIAN_TOP = JIAN.TIP + JIAN.LB + 0.012 + JIAN.GRIP + 0.04;
 
@@ -655,6 +735,7 @@ export function dragonJian(mats: RelicMats): THREE.Group {
 	const { TIP, LB, GRIP } = JIAN;
 	const sword = new THREE.Group();
 	sword.add(straightBlade(mats, TIP, TIP + LB, 0.038, 'black', mats.blade));
+	jianRidge(sword, mats, TIP, TIP + LB, 0.0046);
 	// the guard: a brow that sweeps down to two points either side of the blade
 	const gy = TIP + LB;
 	const brow = poly([
@@ -759,6 +840,7 @@ export function pairedSwords(mats: RelicMats): THREE.Group {
 	for (const s of [1, -1]) {
 		const sword = new THREE.Group();
 		sword.add(straightBlade(mats, TIP, TIP + LB, 0.03, 'red', mats.blade));
+		jianRidge(sword, mats, TIP, TIP + LB, 0.0044);
 		const gy = TIP + LB;
 		// half a guard: a wing on the outer side
 		const wing = poly([
@@ -826,6 +908,15 @@ export function crescentBlade(mats: RelicMats): THREE.Group {
 		[-0.012, B]
 	];
 	g.add(mesh(edgedPlate(poly([...edge, ...back]), 0.0078, 0.007, 6), mats.blade));
+	// a groove along the back of the blade, the length of the shaft's line
+	fuller(g, mats, -0.006, B + 0.05, B + 0.38, 0.004, 0.0043, 0.02);
+	// the back's saw teeth below the spur, as the Ming pictures cut them
+	for (let i = 0; i < 4; i++) {
+		const tooth = mesh(new THREE.ConeGeometry(0.006, 0.014, 3), mats.blade, -0.026 - (i % 2) * 0.001, B + 0.33 + i * 0.022, 0);
+		tooth.rotation.z = Math.PI / 2 + 0.4;
+		tooth.scale.z = 0.5;
+		g.add(tooth);
+	}
 	const inlay = bladeInlay(0.07, 0.36, 'blue', 'dragon');
 	inlay.position.set(0.03, B + 0.24, 0);
 	inlay.children[0].position.z = 0.0046;
@@ -853,8 +944,9 @@ export function crescentBlade(mats: RelicMats): THREE.Group {
 export function serpentSpear(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-serpent-spear';
-	const HEAD = 2.16;
-	pole(g, mats, HEAD, 0.0145, coilLacquer(mats, 'black', 8, 'serpent'));
+	// 丈八: eighteen spans (one zhang eight chi) of the Han foot of about 23 cm, 4.15 m from butt to tongue
+	const HEAD = 3.53;
+	pole(g, mats, HEAD, 0.0155, coilLacquer(mats, 'black', 13, 'serpent'));
 	// a plain flared socket with three gold rings
 	g.add(mesh(new THREE.CylinderGeometry(0.011, 0.0185, 0.14, 18), mats.giltBronze, 0, HEAD + 0.05));
 	for (const y of [HEAD - 0.004, HEAD + 0.05, HEAD + 0.11]) {
@@ -884,7 +976,9 @@ export function serpentSpear(mats: RelicMats): THREE.Group {
 		[mid - 0.002, B + LEN + 0.012],
 		[tip[0] - 0.006, B + LEN + 0.05]
 	];
-	g.add(mesh(edgedPlate(poly([...right, ...fork, ...left.reverse()]), 0.0074, 0.0055, 4), mats.blade));
+	// the ridge follows the snake down the middle of the blade
+	const spine: Pt[] = right.map((p, i) => [(p[0] + left[left.length - 1 - i][0]) / 2, p[1]]);
+	g.add(mesh(sheet(ribbon(spine.filter((_, i) => i % 3 === 0), (t) => 0.0022 * (1 - t * 0.7)), 0.0098, 4), mats.steel, 0, 0, -0.0049));
 	const black = plainSilk(mats, 'black');
 	tassel(g, HEAD - 0.03, 0.017, black, mats.gold, 663);
 	const silk = ribbonSilk(mats, 'black');

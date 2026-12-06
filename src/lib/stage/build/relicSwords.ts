@@ -1115,7 +1115,8 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 	}
 	g.add(guard);
 
-	const LEN = 0.6;
+	// a long sword of state: 78 cm of blade, as long as the Tang jian beside it in the hall
+	const LEN = 0.78;
 	const Y0 = guardY + 0.03;
 	const blade = new THREE.Mesh(bladeGeo({ len: LEN, half: 0.017, thick: 0.0078, tip: 0.06, kind: 'diamond', taper: 0.86 }), mats.bluedSteel);
 	blade.position.y = Y0;
@@ -1212,8 +1213,8 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 		inlay.polygonOffsetFactor = -2;
 		inlay.polygonOffsetUnits = -2;
 		inlay.side = THREE.FrontSide;
-		const face = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.44), inlay);
-		face.position.set(0, Y0 + 0.285, (i ? -1 : 1) * 0.0041);
+		const face = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.59), inlay);
+		face.position.set(0, Y0 + 0.365, (i ? -1 : 1) * 0.0041);
 		if (i) face.rotation.y = Math.PI;
 		g.add(face);
 	});
