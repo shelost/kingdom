@@ -1,7 +1,8 @@
 <script lang="ts">
 	import '../app.scss';
 	import '$lib/components/diagrams/orgChartTheme.scss';
-	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
+	import { dev } from '$app/environment';
+	import { afterNavigate, beforeNavigate, goto, preloadCode } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { navigating, page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
@@ -17,7 +18,7 @@
 	import { loadAnimated } from '$lib/motionUi.svelte';
 	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
 	import { afterPaint, perfDrop, perfEnd, perfStart } from '$lib/perf';
-	import { startLevel } from '$lib/level.svelte';
+	import { currentLevel, startLevel } from '$lib/level.svelte';
 	import iconNames from 'virtual:icon-names';
 
 	let { children } = $props();
@@ -120,6 +121,27 @@
 
 	/* Read the connection and the device once the page is up; the corner indicator shows the result. */
 	onMount(startLevel);
+
+	/* With bandwidth to spare, fetch the code of the pages on the nav pill while the reader is
+	   still on this one, so the first hop to each is as quick as the second. On Low nothing is
+	   fetched ahead. */
+	onMount(() => {
+		const warm = setTimeout(() => {
+			// (not in dev, where a page's code is thousands of unbundled files)
+			if (dev || currentLevel() === 'low' || document.visibilityState !== 'visible') return;
+			const pages = ['/books', '/wiki', '/images', '/map', '/stage'].filter((p) => p !== page.url.pathname);
+			const next = () => {
+				const to = pages.shift();
+				if (!to || currentLevel() === 'low') return;
+				void preloadCode(to).then(
+					() => (window.requestIdleCallback ?? setTimeout)(next),
+					() => undefined
+				);
+			};
+			(window.requestIdleCallback ?? setTimeout)(next);
+		}, 5000);
+		return () => clearTimeout(warm);
+	});
 
 	/** Carry reader flags across same-origin in-app navigations. */
 	beforeNavigate((nav) => {

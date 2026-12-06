@@ -701,6 +701,8 @@
 			const lk = params.get('style');
 			if (lk && STAGE_LOOKS.some((x) => x.id === lk)) style = lk as StageStyle;
 			const opening = { id: site, year, hour };
+			// the site's own builder, fetched alongside the canvas so neither waits for the other
+			void import('$lib/stage/build').then((m) => m.loadBuilder(opening.id));
 			void import('$lib/stage/build/groundPool').then((m) => {
 				m.warmGroundPool();
 				m.prepareGround(opening.id, { year: opening.year, light: lightBucket(opening.hour), detail: QUALITY[quality].build });

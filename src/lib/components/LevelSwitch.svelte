@@ -22,7 +22,7 @@
 	const NOTE: Record<Level, { en: string; ko: string }> = {
 		high: { en: 'Everything at full detail', ko: '모든 것을 가장 자세하게' },
 		medium: { en: 'Balanced', ko: '균형' },
-		low: { en: 'Simpler land, water and buildings; less fetched ahead', ko: '땅·물·건물을 간단하게, 미리 받는 양을 줄임' }
+		low: { en: 'Simpler 3D land and buildings, smaller pictures, nothing fetched ahead', ko: '3D 땅과 건물을 간단하게, 그림은 작게, 미리 받지 않음' }
 	};
 	const WHY: Record<NonNullable<typeof levelUi.reading.why>, { en: string; ko: string }> = {
 		'save-data': { en: 'Data saver is on', ko: '데이터 절약 모드' },

@@ -32,6 +32,17 @@ pnpm build
 Edit mode (`?edit=true`) and the `/edit`, `/grade` and `/images` tools save to
 disk only under `pnpm dev`.
 
+## Keeping it fast
+
+The app has to stay usable on a weak connection and a small device. What holds that up:
+
+- **A page pays only for what it shows.** `pnpm budget` (after `npx vite build`) prints the JavaScript each page needs before it appears, against the saved baseline; `--check` fails when a page grows. The chronicle comes in parts: the index (`$lib/story`), the stills (`$lib/storyWithImages`), the whole script (`$lib/storyFull`, 1.3 MB over the wire), and one episode's script at a time (`$lib/storyScript`, what the reader uses). Import the lightest one that will do, and reach for `storyFull` only behind an `import()`.
+- **One level for the whole app** (`$lib/level.svelte.ts`): low, medium or high, read from the connection and the device or pinned from the corner indicator. On Low the 3D sites are built simpler, pictures in the flow come small, backdrop blurs are off and nothing is fetched ahead. Clothes and objects keep their detail at every level.
+- **3D sites load one at a time** (`$lib/stage/build/index.ts`): a new site goes in its own file and in `LOADERS`, never as a static import of the index.
+- **The icon font holds only the icons the app draws** (`vite-plugin-icon-subset.ts`). An icon named in plain quotes is found by the build; one whose name is put together at run time shows as letters in production until it is listed in `ALWAYS` there.
+- **The service worker** (`src/service-worker.ts`) keeps what a reader has already opened, so a page read once still opens on a dropped line. It is off in dev.
+- **Timing marks** (`$lib/perf.ts`): `__perf.table()` in the console lists page hops and 3D builds.
+
 ## Environment
 
 Copy `.env.example` to `.env.local` (git-ignored) and fill in what you need:
