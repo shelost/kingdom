@@ -9,6 +9,7 @@
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
 import { PHRASES } from '$lib/phrases';
+import { SLOGANS } from '$lib/slogans';
 import { SWORDS } from '$lib/swords';
 import { ANIMALS } from '$lib/animals';
 import { FLOWERS } from '$lib/flowers';
@@ -238,9 +239,16 @@ export interface Person {
 	 * Concept shelf: `idea` = system, rite, or abstract (default when omitted);
 	 * `era` = a span on the border timeline; `figure` = a prophesied office;
 	 * `belief` = a faith; `game` = Gyuku, Baduk, Janggi.
+	 * `slogan` = a modern political slogan in seventh-century dress (`slogans.ts`).
 	 * `idiom` / `alliance` stay in the data for story links but are hidden from the wiki.
 	 */
-	conceptKind?: 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game';
+	conceptKind?: 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game' | 'slogan';
+	/**
+	 * Slogans only: the modern original this one parodies. `of` is its English, `native` its own
+	 * wording where that is not English, `from` who said it and when. The original is real; the
+	 * seventh-century version is the chronicle's invention.
+	 */
+	parody?: { of: string; native?: string; from: string };
 	/** Which faith an Idea sits under when Concepts are sorted by belief. */
 	ideaFaith?: 'musok' | 'buddhism' | 'daoism' | 'confucianism' | 'christianity' | 'chundo';
 	/** KFA = King for All (Samhan). TGK = The God King / later age. */
@@ -17699,6 +17707,7 @@ function withProfileMeta(p: Person): Person {
 export const PROFILES: Person[] = [
 	...PEOPLE,
 	...PHRASES,
+	...SLOGANS,
 	...TRIBES,
 	...CONCEPTS,
 	...GROUPS,

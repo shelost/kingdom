@@ -117,7 +117,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 	concept: {
 		eyebrow: '리',
 		title: 'Concepts',
-		lede: 'The faiths, the ages, the figures they are waiting on, the games they play, and the ideas sorted by belief.',
+		lede: 'The faiths, the ages, the figures they are waiting on, the games they play, the slogans they shout, and the ideas sorted by belief.',
 		shelves: [
 			{
 				id: 'belief',
@@ -134,6 +134,11 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 				id: 'game',
 				label: 'Games',
 				body: 'Gyuku on horseback, Baduk on the board, Janggi across the river.'
+			},
+			{
+				id: 'slogan',
+				label: 'Slogans',
+				body: 'Modern political slogans in seventh-century dress. Each entry says which modern line it parodies, what the age really had, and what is made up.'
 			},
 			{
 				id: 'idea',

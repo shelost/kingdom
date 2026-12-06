@@ -196,6 +196,8 @@
 	/** Places built on the 3D stage get an orbitable preview. */
 	let stageSite = $derived(isPlace ? stageSiteOf(entry.id) : undefined);
 	let isPhrase = $derived(entry.conceptKind === 'idiom' || entry.id.startsWith('phrase-'));
+	/** A modern slogan in seventh-century dress (`$lib/slogans`): marked as parody wherever it is shown. */
+	let isSlogan = $derived(entry.conceptKind === 'slogan');
 	let isGod = $derived(entry.entity === 'god');
 	let domainMark = $derived(isGod || entry.godTier === 'demigod' ? domainMarkOf(entry) : null);
 	let godWiki = $derived(isGod || entry.godTier === 'demigod' ? godWikiOf(entry) : null);
@@ -739,6 +741,9 @@
 		{#if isSword}
 			<p class="phrase-mark">Ring-pommel blade · owner linked below</p>
 		{/if}
+		{#if isSlogan}
+			<p class="phrase-mark">{ui('Parody · a slogan of our own age in seventh-century dress. Nobody is recorded saying it.')}</p>
+		{/if}
 		{#if entry.tagline}
 			<p class="tagline"><WikiText text={entry.tagline} selfId={entry.id} {onOpen} /></p>
 		{/if}
@@ -754,6 +759,15 @@
 				<div>
 					<dt>{ui(isBond ? 'Bond' : isPlace ? 'Type' : 'Title')}</dt>
 					<dd>{role}</dd>
+				</div>
+			{/if}
+			{#if entry.parody}
+				<div>
+					<dt>{ui('After')}</dt>
+					<dd>
+						{entry.parody.of}{#if entry.parody.native}<span class="realm-ko"> · {entry.parody.native}</span>{/if}
+						<span class="realm-ko"> · {entry.parody.from}</span>
+					</dd>
 				</div>
 			{/if}
 			{#if tie}
@@ -1853,7 +1867,7 @@
 
 		{#if entry.nature}
 			<section>
-				<h2>Nature</h2>
+				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
 				<p class="prose"><WikiText text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} /></p>
 			</section>
 		{/if}
@@ -1921,7 +1935,9 @@
 			<section>
 				<h2>
 					{ui(
-						isBond
+						isSlogan
+							? 'In the chronicle'
+							: isBond
 							? 'Story of the bond'
 							: isPlace
 								? 'About this place'

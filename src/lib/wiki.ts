@@ -277,7 +277,7 @@ export function groupShelfOf(p: Person): GroupShelf {
 	return 'historical';
 }
 
-export type ConceptKindId = 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game';
+export type ConceptKindId = 'idiom' | 'idea' | 'era' | 'alliance' | 'figure' | 'belief' | 'game' | 'slogan';
 
 export function conceptKindOf(p: Person): ConceptKindId {
 	if (p.conceptKind === 'idiom' || p.id.startsWith('phrase-')) return 'idiom';
@@ -286,7 +286,8 @@ export function conceptKindOf(p: Person): ConceptKindId {
 		p.conceptKind === 'alliance' ||
 		p.conceptKind === 'figure' ||
 		p.conceptKind === 'belief' ||
-		p.conceptKind === 'game'
+		p.conceptKind === 'game' ||
+		p.conceptKind === 'slogan'
 	) {
 		return p.conceptKind;
 	}
@@ -357,6 +358,7 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'era', en: 'Eras', ko: '시대', icon: 'history' },
 		{ id: 'figure', en: 'Figures', ko: '인물', icon: 'person_pin' },
 		{ id: 'game', en: 'Games', ko: '놀이', icon: 'casino' },
+		{ id: 'slogan', en: 'Slogans', ko: '구호', icon: 'campaign' },
 		{ id: 'idea', en: 'Ideas', ko: '제도·사상', icon: 'lightbulb' },
 		{ id: 'idea-kfa', en: 'KFA Ideas', ko: 'KFA 사상', icon: 'auto_stories' }
 	],
@@ -700,7 +702,7 @@ export function wikiSubCount(kind: WikiKind | 'all', sub: string | 'all'): numbe
 	return pool.filter((p) => matchesWikiSub(p, kind, sub)).length;
 }
 
-/** Concepts index: Beliefs / Eras / Figures / Games, then Ideas split by faith. */
+/** Concepts index: Beliefs / Eras / Figures / Games / Slogans, then Ideas split by faith. */
 export function groupConceptShelf(
 	entries: Person[],
 	ko = false
@@ -715,7 +717,8 @@ export function groupConceptShelf(
 		},
 		{ key: 'era', en: 'Eras', ko: '시대', sub: 'Hegemonies and the centuries' },
 		{ key: 'figure', en: 'Figures', ko: '인물', sub: 'The ones the prophecy is waiting on' },
-		{ key: 'game', en: 'Games', ko: '놀이', sub: 'Gyuku, Baduk, Janggi' }
+		{ key: 'game', en: 'Games', ko: '놀이', sub: 'Gyuku, Baduk, Janggi' },
+		{ key: 'slogan', en: 'Slogans', ko: '구호', sub: 'The watchwords of our own age, in seventh-century dress' }
 	];
 	for (const s of top) {
 		const items = entries.filter((p) => conceptKindOf(p) === s.key);
