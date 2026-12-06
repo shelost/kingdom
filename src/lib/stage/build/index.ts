@@ -86,5 +86,5 @@ export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null
 	return build ? withBuildDetail(opts.detail ?? 'full', () => build(opts)) : null;
 }
 
-export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset, FigureControls } from './types';
+export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryGroup, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset, FigureControls } from './types';
 export { DEFAULT_LAYERS, LIGHT_MARKS, blend, weight, blendColor, lightBucket } from './types';

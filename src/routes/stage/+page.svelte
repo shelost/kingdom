@@ -11,7 +11,7 @@
 	import { reading } from '$lib/reading.svelte';
 	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
-	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
+	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryGroup, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
 	import { currentLevel, setLevel, startLevel } from '$lib/level.svelte';
@@ -31,7 +31,9 @@
 		{ id: 'gender', en: 'Gender', ko: '성별', icon: 'wc' },
 		{ id: 'tier', en: 'Tier', ko: '유물·소지품·기물', icon: 'workspaces' },
 		{ id: 'owner', en: 'Person', ko: '인물별', icon: 'person' },
-		{ id: 'truth', en: 'Fact', ko: '사실·창작', icon: 'fact_check' }
+		{ id: 'truth', en: 'Fact', ko: '사실·창작', icon: 'fact_check' },
+		{ id: 'group', en: 'Group', ko: '무리별', icon: 'groups' },
+		{ id: 'clan', en: 'Clan', ko: '가문·가계도', icon: 'account_tree' }
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
@@ -172,7 +174,8 @@
 	let dressLevel = $state('full');
 	let missing = $state(false);
 	/** The one dropdown open in the top bar, if any. */
-	let openMenu = $state<'look' | 'sim' | null>(null);
+	let openMenu = $state<'look' | 'sim' | 'groups' | null>(null);
+	let groupsEl = $state<HTMLElement | null>(null);
 	let lookEl = $state<HTMLElement | null>(null);
 	let simEl = $state<HTMLElement | null>(null);
 	let Stage = $state<StageCanvasComponent | null>(null);
@@ -254,6 +257,13 @@
 	let poses = $state(false);
 	/** Every sword in its scabbard, or drawn and stood beside it. */
 	let sheathed = $state(false);
+	/** The wiki groups the open hall's people belong to, and the ones chosen to stand whole under the sort by group. */
+	let hallGroups = $state<GalleryGroup[]>([]);
+	let pickedGroups = $state<string[]>([]);
+	function toggleGroup(id: string) {
+		choose(null);
+		pickedGroups = pickedGroups.includes(id) ? pickedGroups.filter((x) => x !== id) : [...pickedGroups, id];
+	}
 	/** The open hall has swords with scabbards, so the toggle has something to show. */
 	let hasSheaths = $state(false);
 	/** The figures stand each at their own height (Sunduk at 1.57 m, Mujangsung at 2.5 m), not all at one. */
@@ -265,7 +275,7 @@
 	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
 	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
 	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
-	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean; sheathed?: boolean; layout?: HallLayout } = {};
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean; sheathed?: boolean; groups?: string[]; layout?: HallLayout } = {};
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -514,6 +524,8 @@
 		if (id === sort) return;
 		choose(null);
 		sort = id;
+		// a family tree is drawn on one open floor, and the groups are too many for the terraces
+		if ((id === 'clan' || id === 'group') && layout !== 'museum') layout = 'museum';
 	}
 
 	function statusOf(item: GalleryItem) {
@@ -557,12 +569,12 @@
 		setLevel(id);
 	}
 
-	function toggleMenu(id: 'look' | 'sim') {
+	function toggleMenu(id: 'look' | 'sim' | 'groups') {
 		openMenu = openMenu === id ? null : id;
 	}
 
 	function closeMenus(e: PointerEvent) {
-		const el = openMenu === 'look' ? lookEl : openMenu === 'sim' ? simEl : null;
+		const el = openMenu === 'look' ? lookEl : openMenu === 'sim' ? simEl : openMenu === 'groups' ? groupsEl : null;
 		if (el && !el.contains(e.target as Node)) openMenu = null;
 	}
 
@@ -576,6 +588,7 @@
 			if (poses) qs += '&poses=1';
 			if (heights) qs += '&heights=1';
 			if (sheathed) qs += '&sheathed=1';
+			if (sort === 'group' && pickedGroups.length) qs += `&groups=${pickedGroups.join(',')}`;
 			if (layout !== 'stairs') qs += `&layout=${layout}`;
 		}
 		replaceState(resolve(`/stage?${qs}`), {});
@@ -583,7 +596,7 @@
 
 	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
 	$effect(() => {
-		void [sort, only, poses, heights, sheathed, layout];
+		void [sort, only, poses, heights, sheathed, layout, pickedGroups];
 		untrack(() => {
 			if (gallery && hallStart && !scene) writeUrl(null);
 		});
@@ -687,6 +700,7 @@
 				poses: params.has('poses') ? params.get('poses') !== '0' : undefined,
 				heights: params.has('heights') ? params.get('heights') !== '0' : undefined,
 				sheathed: params.has('sheathed') ? params.get('sheathed') !== '0' : undefined,
+				groups: params.get('groups')?.split(',').filter(Boolean),
 				layout: params.get('layout') === 'museum' ? 'museum' : params.get('layout') === 'stairs' ? 'stairs' : undefined
 			};
 		}
@@ -767,6 +781,7 @@
 				{poses}
 				{heights}
 				{sheathed}
+				groups={pickedGroups}
 				{selected}
 				{inset}
 				{cast}
@@ -785,6 +800,7 @@
 					plan = info?.gallery?.plan ?? null;
 					hasHeights = !!info?.gallery?.heights;
 					hasSheaths = !!info?.gallery?.sheaths;
+					hallGroups = info?.gallery?.groups ?? [];
 					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
 					untrack(() => {
@@ -800,6 +816,8 @@
 							if (linkedHall.poses != null) poses = linkedHall.poses;
 							if (linkedHall.heights != null) heights = linkedHall.heights;
 							if (linkedHall.sheathed != null) sheathed = linkedHall.sheathed;
+							pickedGroups = (linkedHall.groups ?? []).filter((g) => info?.gallery?.groups?.some((x) => x.id === g));
+							if ((sort === 'clan' || sort === 'group') && !linkedHall.layout) layout = 'museum';
 							if (linkedHall.layout) layout = linkedHall.layout;
 							linkedHall = {};
 						} else if (!next.includes(sort)) sort = start?.sort ?? 'category';
@@ -924,6 +942,38 @@
 						</button>
 					{/each}
 				</div>
+				{#if sort === 'group' && hallGroups.length}
+					<div class="look" bind:this={groupsEl}>
+						<button
+							type="button"
+							class={['pill', 'pick', { live: pickedGroups.length > 0 }]}
+							aria-haspopup="listbox"
+							aria-expanded={openMenu === 'groups'}
+							onclick={() => toggleMenu('groups')}
+							title="Choose which groups stand · 볼 무리 고르기"
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
+							<span class="lbl">{pickedGroups.length === 0 ? 'All groups' : pickedGroups.length === 1 ? (hallGroups.find((g) => g.id === pickedGroups[0])?.en ?? '1 group') : `${pickedGroups.length} groups`}</span>
+							<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
+						</button>
+						{#if openMenu === 'groups'}
+							<div class="menu groups" role="listbox" aria-multiselectable="true" aria-label="Groups">
+								<button type="button" role="option" aria-selected={pickedGroups.length === 0} class={{ on: pickedGroups.length === 0 }} onclick={() => (choose(null), (pickedGroups = []))}>
+									<span class="material-symbols-outlined" aria-hidden="true">groups</span>
+									<span class="name">All groups<small>모든 무리 · 한 사람은 한 무리에만 선다</small></span>
+									{#if pickedGroups.length === 0}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
+								</button>
+								{#each hallGroups as g (g.id)}
+									{@const on = pickedGroups.includes(g.id)}
+									<button type="button" role="option" aria-selected={on} class={{ on }} onclick={() => toggleGroup(g.id)}>
+										<span class="material-symbols-outlined" aria-hidden="true">{on ? 'check_box' : 'check_box_outline_blank'}</span>
+										<span class="name">{g.en}<small>{g.ko} · {g.count}</small></span>
+									</button>
+								{/each}
+							</div>
+						{/if}
+					</div>
+				{/if}
 				{#if uniqueMark}
 					<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
 						<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
@@ -2056,6 +2106,19 @@
 		}
 		& .tick {
 			color: var(--gold);
+		}
+	}
+
+	/* the groups of a hall of people: a long list, each name over its Korean and its count */
+	.menu.groups {
+		min-width: 17rem;
+		max-height: min(60svh, 26rem);
+		overflow: auto;
+		grid-auto-rows: max-content;
+		& .name {
+			display: grid;
+			gap: 0.05rem;
+			white-space: nowrap;
 		}
 	}
 

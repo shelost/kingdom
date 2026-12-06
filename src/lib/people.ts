@@ -1162,6 +1162,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'suro',
+		family: [{ id: 'heohwangok', role: 'Wife' }],
 		gender: 'm',
 		avatar: '/ch_suro.png',
 		name: 'King Suro',
@@ -1210,6 +1211,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'heohwangok',
+		family: [{ id: 'suro', role: 'Husband' }],
 		avatar: '/ch_heo.png',
 		name: 'Queen Hu',
 		korean: '허황옥',
@@ -1237,6 +1239,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'hwanung',
+		family: [{ id: 'ungnyeo', role: 'Wife' }, { id: 'dangun', role: 'Son' }],
 		avatar: '/ch_hwanung.png',
 		name: 'Hwanung',
 		korean: '환웅',
@@ -1261,6 +1264,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'ungnyeo',
+		family: [{ id: 'hwanung', role: 'Husband' }, { id: 'dangun', role: 'Son' }],
 		avatar: '/ch_ungnyeo.png',
 		name: 'Ungnyeo',
 		korean: '웅녀',
@@ -1508,7 +1512,7 @@ export const PEOPLE: Person[] = [
 			{ title: 'Eastern Commander', korean: '대가', hanja: '大加', org: 'highsummit', from: 634, to: 642, note: 'Crow tribe’s eastern 부 — in his father Yeon Tejo’s name until 642' },
 			{ title: 'Supreme Commander', korean: '대막리지', hanja: '大莫離支', org: 'highsummit', from: 642 }
 		],
-		family: [{ id: 'yeontaejo', role: 'Father' }],
+		family: [{ id: 'yeontaejo', role: 'Father' }, { id: 'namseng', role: 'Son' }],
 		stages: [
 			{
 				id: 'commander',
@@ -5353,6 +5357,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'saimei',
+		family: [{ id: 'tenji', role: 'Son' }, { id: 'kotoku', role: 'Younger brother' }],
 		avatar: '/ch_saimei.png',
 		name: 'The Eastern Empress',
 		korean: '사이메이 천황',
@@ -5453,6 +5458,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'tenji',
+		family: [{ id: 'saimei', role: 'Mother' }, { id: 'kotoku', role: 'Uncle' }],
 		gender: 'm',
 		avatar: '/ch_tenji_prince.png',
 		name: 'The Eastern Prince',
@@ -6561,6 +6567,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'hyukgose',
+		family: [{ id: 'alyoung', role: 'Wife' }],
 		gender: 'm',
 		avatar: '/ch_hyukgose.png',
 		stages: [
@@ -6594,6 +6601,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'alyoung',
+		family: [{ id: 'hyukgose', role: 'Husband' }],
 		gender: 'f',
 		avatar: '/ch_alyoung.png',
 		name: 'Lady Alyoung',
@@ -6621,6 +6629,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'dangun',
+		family: [{ id: 'hwanung', role: 'Father' }, { id: 'ungnyeo', role: 'Mother' }],
 		avatar: '/ch_dangun.png',
 		name: 'Dangun',
 		korean: '단군',
@@ -7471,6 +7480,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'kotoku',
+		family: [{ id: 'saimei', role: 'Elder sister' }, { id: 'tenji', role: 'Nephew' }],
 		gender: 'm',
 		avatar: '/ch_kotoku.png',
 		name: 'King Kōtoku',
@@ -8280,6 +8290,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'namseng',
+		family: [{ id: 'gesomun', role: 'Father' }],
 		avatar: '/ch_yeon_namseng.png',
 		name: 'Yeon Namseng',
 		korean: '연남생',
@@ -8465,6 +8476,7 @@ export const PEOPLE: Person[] = [
 	// ————————————————————————— the West & beyond —————————————————————————
 	{
 		id: 'taizong',
+		family: [{ id: 'gaozong', role: 'Son' }],
 		gender: 'm',
 		avatar: '/ch_taizong.png',
 		name: 'The Second Emperor',
@@ -8520,6 +8532,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'gaozong',
+		family: [{ id: 'taizong', role: 'Father' }, { id: 'wuzetian', role: 'Wife' }],
 		gender: 'm',
 		avatar: '/ch_gaozong.png',
 		name: 'The Third Emperor',
@@ -8578,6 +8591,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'wuzetian',
+		family: [{ id: 'gaozong', role: 'Husband' }],
 		avatar: '/ch_wu_zetian.png',
 		name: 'Wu Zetian',
 		korean: '무측천',

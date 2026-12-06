@@ -64,8 +64,13 @@ const BUILDS: Record<BuildName, Build> = {
 	curvy: { chest: 1.0, bust: 1.13, waist: 0.93, hips: 1.08, seat: 1.1, legs: 1.05 }
 };
 
+/** A body drawn as an ordinary person (MakeHuman) needs none of that: every build starts from the model as it is. */
+const PLAIN: Required<Build> = { chest: 1, chestDepth: 1, bust: 1, waist: 1, belly: 1, hips: 1, seat: 1, arms: 1, legs: 1, neck: 1, drop: 0, head: 1 };
+/** True while the bodies loaded are ordinary people and not the comic-book pack. */
+let plainBodies = false;
+
 function resolve(woman: boolean, build: BuildName | Build | undefined): Required<Build> {
-	const base = BASE[woman ? 'woman' : 'man'];
+	const base = plainBodies ? PLAIN : BASE[woman ? 'woman' : 'man'];
 	const over = typeof build === 'string' ? BUILDS[build] : (build ?? {});
 	const out = { ...base };
 	for (const k of Object.keys(over) as (keyof Build)[]) out[k] = base[k] * (over[k] ?? 1);
@@ -175,6 +180,7 @@ export function loadBodies(base = '/models/ubc/'): Promise<boolean> {
 	loading = Promise.all([gltf.loadAsync(`${base}man.gltf`), gltf.loadAsync(`${base}woman.gltf`), loadImage(`${base}man.jpg`), loadImage(`${base}woman.jpg`), loadImage(`${base}eye.png`)])
 		.then(([man, woman, manSkin, womanSkin, eye]) => {
 			RAW = { man: rawOf(man.scene, manSkin), woman: rawOf(woman.scene, womanSkin), eye };
+			plainBodies = !base.includes('/ubc/');
 			return true;
 		})
 		.catch((err) => {
@@ -241,7 +247,8 @@ function setPose(raw: Raw, b: Required<Build>, arms: ArmAim[] | null): void {
 			bone.updateMatrixWorld(true);
 		}
 		// the legs stand a little closer together than the model's
-		const lean = Math.atan2(Math.abs(at(thigh).x) * 0.2, at(thigh).y - at(foot).y);
+		// (a body modelled with its feet apart is brought in by as much as it takes to stand the same way)
+		const lean = Math.atan2(plainBodies ? Math.abs(at(foot).x) - Math.abs(at(thigh).x) * 0.8 : Math.abs(at(thigh).x) * 0.2, at(thigh).y - at(foot).y);
 		turn(thigh, _q.setFromAxisAngle(_a.set(0, 0, 1), -s * lean));
 		turn(foot, _q.setFromAxisAngle(_a.set(0, 0, 1), s * lean));
 		// the fingers lie a little curled, as a hand at rest
