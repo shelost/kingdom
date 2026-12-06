@@ -882,7 +882,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	EXHIBITS.forEach((ex) => {
 		const piece = ex.make(mats);
-		piece.scale.setScalar(ex.scale ?? 1);
+		// a figure comes from its maker already at its own height (`fitHeight` counts on that); anything else is sized here
+		if (ex.height) piece.scale.multiplyScalar(ex.scale ?? 1);
+		else piece.scale.setScalar(ex.scale ?? 1);
 
 		// a sword lies along its cradles, centred on its own length
 		let swordLength = 0;
