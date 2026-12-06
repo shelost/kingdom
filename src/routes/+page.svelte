@@ -155,11 +155,11 @@
 			}
 		},
 		saingeom: {
-			en: 'Tiger Sword of Yushin',
-			ko: '김유신의 사인검',
+			en: 'Treasure Sword of Yushin',
+			ko: '김유신의 보검',
 			about: {
-				en: 'The chronicle’s invention. Real saingeom were Joseon swords, forged in the hour, day, month and year of the tiger to cut down evil; giving one to Yushin, eight centuries early, is this story’s choice.',
-				ko: '연대기의 창작. 실제 사인검은 범의 해·달·날·시에 벼려 사악함을 벤다는 조선의 칼이다. 여덟 세기 앞서 유신의 손에 쥐여 준 것은 이 이야기의 선택이다.'
+				en: 'Half record. The Samguk Sagi says Yushin took his treasure sword (寶劍) alone into the mountains in 612, and on the third night the light of two stars came down on it and the blade shook. No such sword survives; its form here, with Gaya’s twin fish in the ring and the Seven Stars in the steel, is the chronicle’s.',
+				ko: '반은 기록. 삼국사기는 유신이 612년 보검을 들고 홀로 산에 들어가 빌자 사흘째 밤 두 별의 빛이 칼에 내려 칼이 흔들렸다고 적었다. 전하는 실물은 없다. 고리 안의 가야 쌍어와 칼몸의 북두칠성은 연대기의 것이다.'
 			}
 		},
 		'gesomun-swords': {

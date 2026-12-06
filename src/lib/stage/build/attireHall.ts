@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import { jumongBowStave, jumongQuiver, type RelicMats } from './relicModels';
-import { crowBlade, crowBladeLength, heavenlyHorseSword, lotusSword, seaDragonSword, CROW_BLADE_ORDER } from './relicSwords';
+import { crowBlade, crowBladeLength, heavenlyHorseSword, seaDragonSword, CROW_BLADE_ORDER } from './relicSwords';
 import { stripGeo } from './relicSurface';
 import { cloth } from './attireCloth';
 import { lump } from './attireShape';
@@ -1260,11 +1260,11 @@ const EXHIBITS: ExhibitSpec[] = [
 			armor: { kind: 'lamellar', look: 'steel', cord: '#a01c20', skirt: 0.6, shoulders: true, arms: true },
 			belt: { kind: 'sash', color: '#a01c20', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
-			carry: [atHip('pommel-rack', 1.12, lotusSword)],
+			carry: [atHip('muryeong-sword', 1.12)],
 			// the sword drawn and held reversed, the blade laid back along the right forearm; the left hand open, keeping the distance
 			signature: {
 				stance: { right: hold('right', ARMS.acrossFront), left: hold('left', ARMS.guardOpen) },
-				carry: [inHand('pommel-rack', 'right', outward('right', [0.8, -0.3, -0.5]), lotusSword)]
+				carry: [inHand('muryeong-sword', 'right', outward('right', [0.8, -0.3, -0.5]))]
 			}
 		})
 	},

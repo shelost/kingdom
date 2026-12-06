@@ -2,12 +2,14 @@ import type { BuildOptions, SiteBuild } from './types';
 import { baekjeCrown, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
 import { baekjeNobleCap, gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap } from './relicModels';
 import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
-import { gesomunFiveSwords, muryeongSword, pommelRack, ringPommelSword, sevenBranchedSword, threeRingSword, tigerSword } from './relicSwords';
+import { gesomunFiveSwords, muryeongSword, pommelRack, ringPommelSword, sevenBranchedSword, threeRingSword, treasureSword } from './relicSwords';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, hwarangJougwan, jesangWingCap, joyiJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, flowerHairpins, goguryeoHornHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { crescentBlade, dragonJian, dragonSabre, dragonSpear, dragonStaff, ironMace, pairedSwords, serpentSpear } from './relicChina';
+import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
+import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
 import type { WindField } from './flowerKit';
@@ -622,13 +624,14 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'baekje',
 		category: 'arms',
 		mount: 'sword',
-		en: 'Dragon ring sword of King Muryeong',
-		ko: '무령왕 용봉문 환두대도',
-		status: 'excavated',
-		date: 'c. 525, tomb of King Muryeong',
+		en: 'Gyebek’s sword',
+		ko: '계백의 검 (봉검)',
+		status: 'placed',
+		date: 'The sword is of c. 525; Gyebek carries it in 660',
 		size: 'About 82 cm',
-		where: 'Gongju National Museum',
-		note: 'The sword at the king’s left side. A single dragon’s head on a short neck fills a plain ring; the grip is wound in gold and silver wire by turns, between two gilt bands of tortoise-shell cells with a phoenix in each.',
+		where: 'The chronicle’s placement. The sword itself is the dragon ring sword from the tomb of King Muryeong (용봉문 환두대도, Gongju National Museum)',
+		note: 'A single dragon’s head on a short neck fills a plain ring; the grip is wound in gold and silver wire by turns, between two gilt bands of tortoise-shell cells with a phoenix in each. The real sword lay at King Muryeong’s left side when he was buried in 525 and stayed in the tomb until 1971. No sword of Gyebek survives and no record describes one. The chronicle puts the finest Baekje blade that does survive in the hand of the last Baekje general, as a royal sword of the old kings handed down to the man who dies for the house, and calls it the Phoenix blade (봉검) for the phoenixes on its grip.',
+		story: 'Gyebek wears it at Hwangsanbeol in 660. It is the sword he has already used at home, on his wife and children, so that they would not be taken alive.',
 		yaw: 0.08,
 		make: muryeongSword,
 		look: ['One dragon’s head, snout to the left, inside a plain brushed ring', 'Gold and silver wire wound by turns on the grip', 'Hexagonal tortoise-shell cells on the bands at each end of the grip'],
@@ -655,16 +658,16 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'silla',
 		category: 'arms',
 		mount: 'sword',
-		en: 'Tiger Sword of Yushin',
-		ko: '사인검',
+		en: 'Treasure Sword of Yushin',
+		ko: '유신 보검 (寶劍)',
 		status: 'recorded',
 		date: '7th century',
 		size: 'About 86 cm',
-		where: 'Chronicle board',
-		note: 'The Kim line’s fish sword made a king’s. A straight double-edged blade of blued steel with bright edges; the Seven Stars of the Dipper are let into one face in gold and joined by a gold line, and the sword’s incantation runs down the other. Gaya’s twin fish chase each other inside a beaded ring and again in a gold roundel at the root of the blade. A lotus cup of two rows of petals guards the hand, the grip is rose gold chased with tiger stripes, and ribbons of Silla blue are tied at the guard and through the ring.',
+		where: 'Samguk Sagi 41, Life of Kim Yushin: 獨携寶劍 … 虛角二星光芒赫然下垂, 劒若動搖然 (he took his treasure sword alone … the light of two stars came down, and the sword seemed to shake); the form is the chronicle’s board',
+		note: 'The record names the sword and says nothing of how it looked: in 612 Yushin carried it into the valley of Mount Inbak and prayed, and on the third night starlight fell on it. The chronicle makes it the Kim line’s fish sword made a king’s. A straight double-edged blade of blued steel with bright edges; the Seven Stars of the Dipper are let into one face in gold and joined by a gold line, and the sword’s incantation runs down the other. Gaya’s twin fish chase each other inside a beaded ring and again in a gold roundel at the root of the blade. A lotus cup of two rows of petals guards the hand, the grip is rose gold chased with tiger stripes, and ribbons of Silla blue are tied at the guard and through the ring.',
 		yaw: 0.08,
 		board: '/obj_treasure_sword.png',
-		make: tigerSword,
+		make: treasureSword,
 		rest: 0.38,
 		look: ['Two fish head to tail in the ring: the twin-fish emblem of Geumgwan Gaya, Yushin’s house', 'The same emblem as a gold roundel where the blade leaves the guard', 'Tiger stripes chased round the rose-gold grip', 'A lotus guard: ten petals laid back, ten standing', 'Seven gold stars joined by a line on the front; twenty-four characters on the back', 'Blue silk ribbons at guard and ring move in the wind'],
 		story: 'Kim Yushin is the great-grandson of Guhyeong, last king of Geumgwan Gaya. He carries the Gaya fish into Silla’s service; the stars are the ones he prayed to in the cave on Mount Danseok.',
@@ -733,7 +736,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'fangtian-ji',
 		unique: true,
 		nation: 'tang',
-		category: 'arms',
+		category: 'banner',
+		rank: 9,
 		mount: 'pole',
 		en: 'Fangtian huaji of Xue Rengui',
 		ko: '방천화극',
@@ -741,7 +745,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '7th century',
 		size: '2.34 m',
 		where: 'Chronicle canon, after Tang halberds',
-		note: 'The Tang general carries no ring sword at all. A leaf spearhead with a crescent blade braced on each side, on a red-lacquered shaft banded in gilt, with a horsehair tassel under the head. It stands taller than anything else in the hall.',
+		note: 'The Tang general carries no ring sword at all. A leaf spearhead with a crescent blade braced on each side, on a red-lacquered shaft banded in gilt, with a horsehair tassel under the head. The storytellers give this halberd to Lü Bu, the one man the three sworn brothers could not beat together. Xue Rengui takes the White Tiger’s seat after Pang Xiaotai dies, so of the four Tang generals who win the war, three carry the arms of Liu Bei, Guan Yu and Zhang Fei, and the fourth carries Lü Bu’s. The halberd in this form is of the Song and later; giving it to a Tang general follows the Xue Rengui tales, not a record.',
 		yaw: 0.2,
 		make: fangtianJi
 	},
@@ -959,12 +963,340 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'Bari, the seventh daughter who was thrown away, wears it when she leads the dead across.',
 		board: '/ch_bari.png',
 		make: bariGat
+	},
+	/* -------------------------------------------------- Gaya: the mounted warrior in clay */
+	{
+		id: 'rider-horn-cup',
+		nation: 'gaya',
+		category: 'ritual',
+		mount: 'vessel',
+		en: 'Horse-rider horn cup',
+		ko: '도기 기마인물형 뿔잔',
+		status: 'excavated',
+		date: '5th century',
+		size: '23.2 cm tall; the foot 9.2 cm across',
+		where: 'Gyeongju National Museum · National Treasure 275; said to be from Deoksan-ri, Gimhae',
+		note: 'A warrior on an armoured horse stands on a slab over a trumpet foot cut with slits. He wears a peaked helmet and neck armour, holds a spear upright in his right hand and a shield before him in his left. The horse wears a bard of plates that hangs to its knees, each plate scratched into the clay. Behind the rider two horn cups rise off the horse’s back in a V. It is grey stoneware, fired hard, and it was made for a grave. Nothing else shows so clearly what a Gaya heavy horseman and his horse wore, and the armour dug from the Gaya mounds matches it piece for piece.',
+		look: ['The bard on the horse is drawn plate by plate', 'A peaked helmet with a brim, and a shield wider at the top', 'Two horn cups in a V behind the saddle: the piece is a drinking vessel', 'The same slit trumpet foot as the Gaya pedestal dishes beside it'],
+		story: 'This is the gaema musa of the south: the armoured rider on the armoured horse, a hundred and fifty years before the wars of the chronicle. Kim Muryuk’s grandfathers rode like this.',
+		scale: 0.885,
+		yaw: 0.6,
+		board: '/research/gaya-rider-horn-cup.webp',
+		make: riderHornCup
+	},
+
+	/* -------------------------------------------------- the Four Great Weapons, one to each of Taizong's Four Dragons */
+	{
+		id: 'dragon-spear',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'pole',
+		rank: 1,
+		en: 'Spear of the White Dragon',
+		ko: '백룡창 (槍)',
+		status: 'fictional',
+		date: 'Carried in 645',
+		size: '2.57 m; the head 45 cm',
+		where: 'The chronicle’s invention. The Four Great Weapons (四大兵器: 槍 刀 劍 棍) are a saying of the later Chinese martial tradition, not a Tang list',
+		note: 'The spear is called the king of the hundred weapons (百兵之王). A leaf blade with a raised spine on a white-lacquered shaft, a gold dragon wound up the shaft from butt to socket, a white horsehair tassel and white silk ribbons under the head. The chronicle gives each of Taizong’s four dragon generals one of the four great weapons, tied in his banner’s colour and worked with dragons all round. That pairing is invented here; so is this spear.',
+		look: ['One gold dragon climbs the whole shaft among clouds', 'White ribbons and a white tassel: the White Dragon’s colour', 'The socket is a gilt dragon’s head with the blade in its mouth'],
+		story: 'Qibi Heli, the White Dragon, a Tiele chieftain. At Begam in 645 a Goguryeo spear goes into his waist; he has the wound bound and rides out again with this one.',
+		yaw: 0.2,
+		make: dragonSpear
+	},
+	{
+		id: 'dragon-sabre',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'rack',
+		rank: 2,
+		en: 'Sabre of the Red Dragon',
+		ko: '적룡도 (刀)',
+		status: 'fictional',
+		date: 'Carried in 645',
+		size: '95 cm; the blade 74 cm',
+		where: 'The chronicle’s invention, after the later Chinese sabre. Tang’s own sabres were straight',
+		note: 'The sabre is the marshal of the hundred weapons (百兵之帥). One edge, on a blade that curves and broadens toward the point; a gold dragon let into the flat; a cupped gilt guard; a grip bound in red cord and red silk ribbons through the ring of the pommel. It stands point down in its own stand. The curved sabre came into China from the steppe after Tang, which suits its owner, but in 645 no Tang officer wore one.',
+		look: ['A gold dragon down the flat of the blade', 'Red grip and red ribbons: the Red Dragon’s colour', 'The blade is widest a hand from the point'],
+		story: 'Ashina She’er, the Red Dragon, a prince of the Turkic royal house who rides for the Heavenly Qaghan.',
+		yaw: 0.3,
+		make: dragonSabre
+	},
+	{
+		id: 'dragon-jian',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'rack',
+		rank: 3,
+		en: 'Straight sword of the Black Dragon',
+		ko: '흑룡검 (劍)',
+		status: 'fictional',
+		date: 'Carried in 645',
+		size: '1 m; the blade 78 cm',
+		where: 'The chronicle’s invention, after the Chinese jian',
+		note: 'The straight sword is the gentleman of the hundred weapons (百兵之君): two edges and a point, the sword of a scholar and a courtier more than of a soldier. A gold dragon runs down each flat, the guard is cut as a dragon’s brow, the grip is bound in black, and a long black tassel and black ribbons hang from the pommel. It stands point down.',
+		look: ['Two edges: the only double-edged blade among the four', 'Black grip, black tassel, black ribbons: the Black Dragon’s colour', 'The guard is a dragon’s brow, horns swept back'],
+		story: 'Zhangsun Wuji, the Black Dragon, the empress’s brother and the emperor’s oldest friend. He argued against the war, then came out of the gorge behind Stallion Mountain with eleven thousand men.',
+		yaw: 0.3,
+		make: dragonJian
+	},
+	{
+		id: 'dragon-staff',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'pole',
+		rank: 4,
+		en: 'Staff of the Blue Dragon',
+		ko: '청룡곤 (棍)',
+		status: 'fictional',
+		date: 'Carried in 645',
+		size: '1.92 m',
+		where: 'The chronicle’s invention',
+		note: 'The staff is the forefather of the hundred weapons (百兵之祖), the first thing a man picked up and the one every other weapon grew from. Blue lacquer with a gold dragon the whole length, gilt caps ringed at both ends, blue silk ribbons under the upper cap. It has no edge and no point. The oldest of the four generals carries the oldest of the four weapons.',
+		look: ['No blade at all', 'Blue lacquer and blue ribbons: the Blue Dragon’s colour', 'The gold dragon turns five times round the wood'],
+		story: 'Li Shiji, the Blue Dragon, the only general who sits both the dragon muster of 645 and the beast muster of 661. Under the Third Emperor he trades it for the crescent blade that stands beside it.',
+		yaw: 0.2,
+		make: dragonStaff
+	},
+
+	/* -------------------------------------------------- the four weapons of Gaozong's Four Beasts, from the Romance of the Three Kingdoms */
+	{
+		id: 'iron-mace',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'rack',
+		rank: 5,
+		en: 'Iron mace of the White Tiger',
+		ko: '백호 철편 (鐵鞭)',
+		status: 'fictional',
+		date: 'Carried in 661–662',
+		size: '89 cm; the bar 66 cm, in eleven joints',
+		where: 'The chronicle’s invention. In the Romance of the Three Kingdoms the iron mace is Huang Gai’s; in the door-god pictures it is the Tang general Yuchi Gong’s. Surviving pieces are Song and later',
+		note: 'A bar of iron forged in eleven joints like a cane of bamboo, thick at the hand and narrowing to a blunt bud, on a hilt bound in white and striped like a tiger. It has no edge. It is a weapon for breaking men inside armour that turns a blade, and nothing like it was made in the Samhan. It stands tip down.',
+		look: ['Eleven joints, each a little narrower than the last', 'White cord with tiger stripes on the grip', 'White ribbons: the White Tiger’s colour'],
+		story: 'Pang Xiaotai, the White Tiger. In the second month of 662 he drives a southern host into the Snake River, and Yeon Gesomun kills him there with all thirteen of his sons. The mace is the one weapon of the four that does not go home.',
+		yaw: 0.3,
+		make: ironMace
+	},
+	{
+		id: 'paired-swords',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'rack',
+		rank: 6,
+		en: 'Paired swords of the Red Fowl',
+		ko: '주작 쌍고검 (雙股劍)',
+		status: 'fictional',
+		date: 'Carried in 660–667',
+		size: 'Each 89 cm; the blades 68 cm',
+		where: 'The chronicle’s invention, after the paired swords the Romance of the Three Kingdoms gives Liu Bei (雙股劍)',
+		note: 'Two slender straight swords made as one. Each is flat on its inner face and guarded on its outer side only, so the two lie together in a single scabbard and come out as a pair, one to a hand. Red grips and red ribbons. In the Romance they are forged for Liu Bei, the eldest of the three sworn brothers, at the oath in the peach garden.',
+		look: ['Each sword has half a guard: together they make one', 'The inner faces are flat, to lie against each other', 'Red ribbons: the Red Fowl’s colour'],
+		story: 'Su Dingfang, the Red Fowl, who took three kingdoms’ capitals in one career and ended Baekje in a single season in 660.',
+		yaw: 0.3,
+		make: pairedSwords
+	},
+	{
+		id: 'crescent-blade',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'pole',
+		rank: 7,
+		en: 'Green Dragon crescent blade',
+		ko: '청룡언월도 (靑龍偃月刀)',
+		status: 'fictional',
+		date: 'Carried in 661–668',
+		size: '2.37 m; the blade 62 cm',
+		where: 'The chronicle’s invention, after the blade the Romance of the Three Kingdoms gives Guan Yu. The crescent blade is first drawn in the Song manual Wujing Zongyao (1044)',
+		note: 'A great curved blade comes out of a gilt dragon’s mouth, on a blue shaft wound with a gold dragon. Its back is notched below the point and carries a spur with a ring, where a blue tassel hangs, and a gold dragon is let into the flat. The Romance names it the Green Dragon and weighs it at eighty-two catties. Neither Guan Yu nor any Tang general can have carried one: the weapon appears four hundred years after the wars. The chronicle gives it to the Blue Dragon because the name was already his.',
+		look: ['The blade is held in a dragon’s jaws', 'A spur and ring on the back of the blade, with a blue tassel', 'Blue shaft, blue ribbons: the same blue as the staff beside it'],
+		story: 'Li Shiji, the Blue Dragon, under the Third Emperor. He commands the last campaign, and Pyongyang falls to him in 668.',
+		yaw: 0.2,
+		make: crescentBlade
+	},
+	{
+		id: 'serpent-spear',
+		nation: 'tang',
+		category: 'banner',
+		mount: 'pole',
+		rank: 8,
+		en: 'Serpent spear of the Black Tortoise',
+		ko: '현무 장팔사모 (丈八蛇矛)',
+		status: 'fictional',
+		date: 'Carried in 661–668',
+		size: '2.83 m; the blade 67 cm',
+		where: 'The chronicle’s invention, after the spear the Romance of the Three Kingdoms gives Zhang Fei (丈八蛇矛, the eighteen-span serpent spear). The waved blade is a Ming picture of it',
+		note: 'The blade waves like a snake going through grass and ends in a forked tongue, on a black shaft wound with a gold serpent. Black tassel and black ribbons. The Black Tortoise of the north has always been drawn as a tortoise with a serpent wound round it, so the serpent spear goes to that banner.',
+		look: ['The blade waves five times and forks at the tip', 'The beast on the shaft has no legs: a serpent, not a dragon', 'Black lacquer, black ribbons: the Black Tortoise’s colour'],
+		story: 'Liu Rengui, the Black Tortoise, who holds Baekje after it falls and burns four hundred ships at the White River in 663.',
+		yaw: 0.2,
+		make: serpentSpear
+	},
+
+	/* -------------------------------------------------- the three Han: sodo and the Heaven Lord */
+	{
+		id: 'sodo-tree',
+		nation: 'hans',
+		category: 'sodo',
+		mount: 'floor',
+		rank: 1,
+		en: 'Great tree of a sodo',
+		ko: '소도의 큰 나무 (蘇塗)',
+		status: 'recorded',
+		date: '3rd century',
+		size: 'About 3.2 m tall',
+		where: 'Records of the Three Kingdoms 30, on the Han: 諸國各有別邑 名之爲蘇塗 立大木 縣鈴鼓 事鬼神. No sodo has been found; the birds follow the farming-scene bronze from Daejeon (National Museum of Korea)',
+		note: 'The Chinese record says that each of the Han countries had a separate town called a sodo, where the people set up a great tree, hung bells and a drum on it and served the spirits. Anyone who fled into it was not handed back, and the record complains that this made the Han fond of thieving. That is all that is written. Here it is a trimmed trunk three metres tall heaped round with stones, bronze bells on hemp cords, a hide drum, and a straw rope with white strips at shoulder height. The two wooden birds on the fork are the hall’s addition: a bronze of the same age found at Daejeon shows two birds on a forked pole, and the villages of later centuries raised the same thing and called it a sotdae.',
+		look: ['Bells and a drum: the only two things the record names', 'The straw rope marks the ground inside it as set apart', 'Two birds on the fork, facing the same way', 'Stones heaped at the foot, as at a village shrine'],
+		story: 'The sodo is the first sanctuary of the peninsula: ground a chief’s men may not enter. In the chronicle the bell of Dangun is what opens one, and the longing it kept, for a king no chief could be, is older than any of the kingdoms.',
+		yaw: 0.3,
+		make: sodoTree
+	},
+	{
+		id: 'pole-top-bells',
+		nation: 'hans',
+		category: 'sodo',
+		mount: 'vessel',
+		rank: 2,
+		en: 'Pole-top bells of the Heaven Lord',
+		ko: '천군의 간두령 (竿頭鈴)',
+		status: 'excavated',
+		date: '3rd–2nd century BCE',
+		size: 'Each about 15 cm tall',
+		where: 'After the pairs from Daegok-ri, Hwasun (Gwangju National Museum · National Treasure 143) and the hoard said to be from Nonsan (National Treasure 146)',
+		note: 'A pair of hollow bronzes shaped like pointed buds, each on a flanged socket and slit down its sides, with a pellet inside. They were fitted on the heads of staves and rattled when the staff was struck on the ground. They are found with the eight-branched bell and the fine-lined mirror that stand in this hall, in the graves of people who spoke to Heaven for their community. The record of the Han says each country set up one person to lead the offerings to the god of Heaven and called that person the Cheongun (天君), the Heaven Lord. The bells are four centuries older than that record; putting them on the Heaven Lord’s staff is the chronicle’s reading, and the wooden stubs are new.',
+		look: ['Four slits down each bell, and a pellet that still moves', 'A flange under the bud, where the bell sat on the staff', 'Bronze gone green: the same patina as the mirror and the daggers'],
+		story: 'The Cheongun is a priest, not a chief. The Han kept the two apart: one person for Heaven, another for taxes and war. The chronicle’s mudang come down from the first.',
+		yaw: 0.2,
+		make: poleTopBells
+	},
+	{
+		id: 'duck-vessel',
+		nation: 'hans',
+		category: 'sodo',
+		mount: 'vessel',
+		rank: 3,
+		en: 'Duck-shaped vessel',
+		ko: '오리모양 토기',
+		status: 'excavated',
+		date: '3rd century',
+		size: 'About 33 cm tall',
+		where: 'After the pair from Jungsan-ri, Ulsan and those from the Jinhan and Byeonhan graves of the Nakdong valley (Gyeongju and Gimhae National Museums)',
+		note: 'A hollow bird on a trumpet foot. Liquid went in through the mouth on its back and was poured from the cut tail, at the burial. The record says of the Byeonjin that they send off the dead with the feathers of great birds, wishing the dead to fly. The bird carried the soul, and the same bird sits on the pole of the sodo. Soft grey ware, fired lower than the Gaya stoneware that came after it.',
+		look: ['Filled at the back, poured from the tail', 'A comb down the crown of the head', 'The trumpet foot with four cut windows'],
+		scale: 0.89,
+		make: duckVessel
+	},
+	{
+		id: 'iron-ingots',
+		nation: 'hans',
+		category: 'sodo',
+		mount: 'vessel',
+		rank: 4,
+		en: 'Iron ingots, a bundle of ten',
+		ko: '덩이쇠 (鐵鋌)',
+		status: 'excavated',
+		date: '3rd–5th century',
+		size: 'Each plate about 30 cm long',
+		where: 'After the bundles from the Daeseong-dong mounds, Gimhae, and Bokcheon-dong, Busan. Records of the Three Kingdoms 30: 國出鐵 韓濊倭皆從取之 諸市買皆用鐵 如中國用錢',
+		note: 'Thin plates of forged iron, waisted in the middle and flared at both ends, laid in the graves in tens and tied. The record says the country of the Byeonjin produces iron; the Han, the Ye and the Wa all come to take it; every market buys with iron as China buys with coin; and it is supplied to the two commanderies. These plates are that money. They are also half-made goods: a smith could draw an axe, a spearhead or a set of armour plates out of one. Gaya grew rich on them. The cords are new.',
+		look: ['Ten plates, the count they are always found in', 'Waisted like a bow tie, so a cord holds', 'Rust-brown now; grey-blue when they were traded'],
+		story: 'The south’s wealth, and the reason every neighbour wanted it. The swords and the horse armour in this hall began as plates like these.',
+		yaw: 0.4,
+		make: ironIngots
+	},
+	{
+		id: 'bead-necklace',
+		nation: 'hans',
+		category: 'sodo',
+		mount: 'vessel',
+		rank: 5,
+		en: 'Necklace of glass and carnelian beads',
+		ko: '구슬 목걸이',
+		status: 'excavated',
+		date: '2nd–3rd century',
+		size: 'The string about 60 cm round',
+		where: 'After the strings from Yangdong-ri, Gimhae and the Mahan graves of the west coast. Records of the Three Kingdoms 30: 以瓔珠爲財寶 … 不以金銀錦繡爲珍',
+		note: 'Blue glass and red carnelian on one string, with a curved jade at the breast. The record says the Han treasure beads, sew them onto their clothes or hang them at the neck and ears, and do not think gold, silver or patterned silk worth having. The graves bear it out: beads by the thousand and almost no gold, in the same ground where three centuries later the kings of Silla were buried under gold crowns. The neck form is modern.',
+		look: ['Three blue to one red along the string', 'A curved jade at the breast: the same gogok that later hangs on the gold crowns', 'No gold anywhere'],
+		yaw: 0.2,
+		make: beadNecklace
 	}
 ];
+
+/**
+ * The hall's three shelves, in one place.
+ *
+ * A relic is one named thing of history or myth that stands on the wiki's relic shelf (`relics.ts`).
+ * An item is a thing that belongs to one person of the story: his sword, her hat. Everything else is
+ * an object: a find from a tomb, a thing from a painting or a record, a kind
+ * of cap many people wore. `owner` is a key of `OWNERS`, for the pieces that are one person's own.
+ */
+const SHELF: Record<string, { tier: Tier; owner?: string }> = {
+	// relics
+	saingeom: { tier: 'relic', owner: 'yushin' },
+	chiljido: { tier: 'relic' },
+	'muryuk-helm': { tier: 'relic', owner: 'muryuk' },
+	paljuryeong: { tier: 'relic', owner: 'dangun' },
+	'dragon-sword': { tier: 'relic', owner: 'haemosu' },
+	'crow-cap': { tier: 'relic', owner: 'haemosu' },
+	'jumong-bow': { tier: 'relic', owner: 'jumong' },
+	'chunji-band': { tier: 'relic', owner: 'chunji' },
+	// items
+	'silla-butterfly': { tier: 'item', owner: 'chunchu' },
+	'jesang-wings': { tier: 'item', owner: 'jesang' },
+	'baekje-helm': { tier: 'item', owner: 'gyebek' },
+	'muryeong-sword': { tier: 'item', owner: 'gyebek' },
+	geunchogo: { tier: 'item', owner: 'geunchogo' },
+	'gesomun-swords': { tier: 'item', owner: 'gesomun' },
+	'soryu-jougwan': { tier: 'item', owner: 'soryu' },
+	'pommel-rack': { tier: 'item' },
+	'dragon-spear': { tier: 'item', owner: 'qibiheli' },
+	'dragon-sabre': { tier: 'item', owner: 'ashinasheer' },
+	'dragon-jian': { tier: 'item', owner: 'zhangsunwuji' },
+	'dragon-staff': { tier: 'item', owner: 'lishiji' },
+	'crescent-blade': { tier: 'item', owner: 'lishiji' },
+	'iron-mace': { tier: 'item', owner: 'pangxiaotai' },
+	'paired-swords': { tier: 'item', owner: 'sudingfang' },
+	'serpent-spear': { tier: 'item', owner: 'liurengui' },
+	'fangtian-ji': { tier: 'item', owner: 'xuerengui' },
+	'reaper-gat': { tier: 'item', owner: 'kangrim' },
+	'bari-gat': { tier: 'item', owner: 'bari' },
+	'flower-basket': { tier: 'item', owner: 'hallakgungi' }
+};
+for (const ex of EXHIBITS) Object.assign(ex, SHELF[ex.id] ?? { tier: 'object' });
+
+/** The people whose own things stand in the hall, in the order they stand under the person sort. */
+const OWNERS: Record<string, { en: string; ko: string }> = {
+	yushin: { en: 'Kim Yushin', ko: '김유신' },
+	chunchu: { en: 'Kim Chunchu', ko: '김춘추' },
+	jesang: { en: 'Park Jesang', ko: '박제상' },
+	gyebek: { en: 'Gyebek', ko: '계백' },
+	geunchogo: { en: 'King Geunchogo', ko: '근초고왕' },
+	gesomun: { en: 'Yeon Gesomun', ko: '연개소문' },
+	soryu: { en: 'Yeon Soryu', ko: '연소류' },
+	muryuk: { en: 'Kim Muryuk', ko: '김무력' },
+	dangun: { en: 'Dangun', ko: '단군' },
+	qibiheli: { en: 'White Dragon · Qibi Heli', ko: '백룡 계필하력' },
+	ashinasheer: { en: 'Red Dragon · Ashina She’er', ko: '적룡 아사나사이' },
+	zhangsunwuji: { en: 'Black Dragon · Zhangsun Wuji', ko: '흑룡 장손무기' },
+	lishiji: { en: 'Blue Dragon · Li Shiji', ko: '청룡 이세적' },
+	pangxiaotai: { en: 'White Tiger · Pang Xiaotai', ko: '백호 방효태' },
+	sudingfang: { en: 'Red Fowl · Su Dingfang', ko: '주작 소정방' },
+	liurengui: { en: 'Black Tortoise · Liu Rengui', ko: '현무 유인궤' },
+	xuerengui: { en: 'White Tiger II · Xue Rengui', ko: '백호 설인귀' },
+	haemosu: { en: 'Haemosu', ko: '해모수' },
+	jumong: { en: 'Jumong', ko: '주몽' },
+	chunji: { en: 'Chunji, the Heavenly King', ko: '천지왕' },
+	kangrim: { en: 'Kangrim', ko: '강림' },
+	bari: { en: 'Bari', ko: '바리' },
+	hallakgungi: { en: 'Hallakgungi', ko: '할락궁이' }
+};
 
 const CROWNS: HallSpec = {
 	id: 'crowns',
 	exhibits: EXHIBITS,
+	sign: { en: 'Relics', ko: '유물관' },
 	categories: {
 		crown: { en: 'Royal Crowns', ko: '왕관' },
 		gilt: { en: 'Gold & Gilt Caps', ko: '금·금동 관모' },
@@ -973,21 +1305,46 @@ const CROWNS: HallSpec = {
 		helm: { en: 'Helmets', ko: '투구' },
 		gold: { en: 'Gold Work & Treasures', ko: '금공예·보물' },
 		ritual: { en: 'Ritual Bronze & Gaya Clay', ko: '청동 의기·가야 토기' },
-		arms: { en: 'Swords, Bow & Halberd', ko: '도검·활·극' },
+		sodo: { en: 'The Three Han: Sodo & the Heaven Lord', ko: '마한·진한·변한: 소도와 천군', sign: { en: 'Sodo', ko: '소도' } },
+		arms: { en: 'Swords & Bow', ko: '도검·활' },
+		banner: { en: 'Arms of the Four Dragons & Four Beasts', ko: '사룡·사신의 병기', sign: { en: 'Tang Arms', ko: '당 병기' } },
 		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' }
 	},
-	// the four kingdoms each take a row, the others share one, and the myths stand apart at the back
-	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['joseon', 'buyeo', 'samhan', 'tamla', 'tang', 'yamato'], ['myth']],
+	// the four kingdoms each take a row, the older and smaller peoples share one, Tang stands alone with its generals' arms, and the myths stand apart at the back
+	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['hans', 'joseon', 'buyeo', 'samhan', 'tamla', 'yamato'], ['tang'], ['myth']],
 	kindRows: [
 		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'silk', 'helm'] },
-		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual'] },
-		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['arms'] },
+		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual', 'sodo'] },
+		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['arms', 'banner'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'folk'] },
-		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms'] }
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'folk'] },
+		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['arms', 'banner'] }
 	],
-	marks: { unique: { en: 'Relic', ko: '유일품', seal: '寶' }, common: { en: 'Type', ko: '일반 유형' } },
+	marks: { unique: { en: 'Relic', ko: '유물', seal: '寶' }, common: { en: 'Object', ko: '기물' } },
+	tiers: {
+		relic: {
+			en: 'Relics',
+			one: 'Relic',
+			ko: '유물',
+			seal: '寶',
+			note: { en: 'One named thing of history or myth, with its own page among the wiki’s relics.', ko: '역사나 신화에 이름이 남은 단 하나의 물건. 위키 유물 항목에 실려 있다.' }
+		},
+		item: {
+			en: 'Items',
+			one: 'Item',
+			ko: '소지품',
+			seal: '持',
+			note: { en: 'A thing that belongs to one person of the story.', ko: '이야기 속 한 사람의 것.' }
+		},
+		object: {
+			en: 'Objects',
+			one: 'Object',
+			ko: '기물',
+			note: { en: 'A find from a tomb, a thing from a painting or a record, a kind of thing many people wore or carried.', ko: '무덤에서 나온 것, 그림이나 기록에 남은 것, 여러 사람이 쓰던 종류.' }
+		}
+	},
+	owners: OWNERS,
 	// a house of crowns: two great gold crowns of Silla stand either side of the walk, five times true size
 	grounds: (o) => {
 		forecourt(o);
@@ -1003,7 +1360,7 @@ const CROWNS: HallSpec = {
 			o.group.add(seat(c, x, 1.68, z));
 		}
 	},
-	// the relics-only filter already sets the single relics apart, so the hall has no sort for it
+	// the hall adds its own tier and person sorts to these
 	sorts: ['category', 'nation']
 };
 

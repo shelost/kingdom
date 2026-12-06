@@ -1212,6 +1212,15 @@
 			controls.update();
 			if (tween.t >= 1) tween = null;
 		}
+		// a hall is a room: once the camera has arrived, it stays inside the walls and under the ceiling
+		const room = !drive?.on && !tween && controls ? built?.bounds?.() : null;
+		if (room && controls) {
+			const p = cam.position;
+			const t = controls.target;
+			const clamp = THREE.MathUtils.clamp;
+			p.set(clamp(p.x, room.min[0], room.max[0]), clamp(p.y, room.min[1], room.max[1]), clamp(p.z, room.min[2], room.max[2]));
+			t.set(clamp(t.x, room.min[0], room.max[0]), clamp(t.y, 0, room.max[1]), clamp(t.z, room.min[2], room.max[2]));
+		}
 
 		// the lens slides so the scene centres in the part of the canvas the floating panels leave free
 		const wantX = drive?.on ? 0 : Math.min(0.35, Math.max(0, (inset?.right ?? 0) / 2));

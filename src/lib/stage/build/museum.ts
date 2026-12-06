@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { at, box, court, cylinder, pavedCourt, roof, stoneLantern, type Builder } from './kit';
 import { flowerModel, type FlowerId } from './flowerModels';
+import { crownMaterials, sillaCrown } from './crownModels';
+import { seat } from './hallGrounds';
+import { surfaceKit } from './relicSurface';
 import { startSite, assemble } from './common';
 import type { BuildOptions, SiteBuild, View } from './types';
 
@@ -168,18 +171,22 @@ function dressWing(b: Builder, m: THREE.Matrix4, w: Wing, extra: THREE.Group, fo
 		return h;
 	};
 	if (w.theme === 'relics') {
-		// two great gold crowns of Silla on marble plinths: the ring, three 出-shaped uprights and two antlers
+		// two great gold crowns of Silla on marble plinths: the hall's own Cheonmachong crown, five times true size
+		const gold = crownMaterials(surfaceKit());
 		for (const s of [-1, 1]) {
 			const x = s * 5.2;
 			const y = plinth(x, front, 2, 1.3);
-			cylinder(b, 'gold', m, x, y + 0.2, front, 0.75, 0.75, 0.4, 24);
-			for (const a of [-0.5, 0, 0.5]) {
-				const px = x + Math.sin(a) * 0.74;
-				const pz = front + Math.cos(a) * 0.74;
-				box(b, 'gold', m, px, y + 1.1, pz, 0.12, 1.6, 0.05, { rot: -a });
-				for (const t of [0.75, 1.15, 1.5]) box(b, 'gold', m, px, y + t, pz, 0.5, 0.08, 0.05, { rot: -a });
-			}
-			for (const a of [-1.4, 1.4]) box(b, 'gold', m, x + Math.sin(a) * 0.74, y + 0.95, front + Math.cos(a) * 0.74, 0.1, 1.3, 0.05, { rot: -a });
+			const crown = sillaCrown(gold);
+			crown.scale.multiplyScalar(5);
+			crown.rotation.y = -s * 0.4;
+			const stood = new THREE.Group();
+			stood.add(seat(crown, x, y + 0.04, front));
+			// a dark head form under the band, as in the hall, so the crown is worn and its pendants hang clear
+			const shoulder = crown.position.y - 0.115;
+			cylinder(b, 'dark', m, x, (y + shoulder) / 2, front, 0.41, 0.5, shoulder - y, 28);
+			cylinder(b, 'dark', m, x, shoulder + 0.07, front, 0.26, 0.41, 0.14, 28);
+			stood.applyMatrix4(m);
+			extra.add(stood);
 		}
 	} else if (w.theme === 'flowers') {
 		// beds of the Field's flowers either side of the steps, cherries and pines round the glasshouse

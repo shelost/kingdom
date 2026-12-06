@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { startSite, assemble } from './common';
 import type { BuildOptions, SiteBuild, View } from './types';
 import { hallakgungi } from '../character/hallakgungi';
-import { DRESS_LIST, loadSculpt, type DressLevel, type Sculpt } from '../character/sculpt';
+import { DRESS_LIST, loadSculpt, type DressLevel, type Sculpt, type SculptKind } from '../character/sculpt';
 import { FACE_LIST, type FaceId } from '../character/sculptFace';
 import { MOVE_LIST, type MoveId } from '../character/sculptMotion';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -59,28 +59,58 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		group.add(m);
 	}
 
-	// He is the sculpt (Heewon's, made from the sheet with an image-to-3D tool), rigged by
-	// scripts/blender/rig-sculpt.py, with a painted face, the basket's flowers and his moves: see
+	// He is the sculpt (Heewon's, made from the sheet with the image-to-3D tool Rodin), rigged by
+	// scripts/blender/rig-sculpt.py and dressed in layers over a body in white underwear
+	// (dress-sculpt.py), with a painted face, the basket's flowers and his moves: see
 	// character/sculpt.ts. It loads after the studio stands.
+	//
+	// At the two ends of the row stand the tailored builds (tailor-human.py): the MakeHuman body in
+	// garments cut for it as clean sheets, one under the sculpt's head and one under a MakeHuman head.
+	// The three share his skeleton, so the page's moves, faces and dress work them together.
 	let gone = false;
-	let him: Sculpt | null = null;
 	const ask: { move: MoveId; face: FaceId; holding: boolean; dress: DressLevel } = { move: 'idle', face: 'calm', holding: true, dress: 'full' };
-	loadSculpt()
-		.then((s2) => {
-			if (gone) {
-				s2.dispose();
-				return;
-			}
-			him = s2;
-			him.group.position.y = PLINTH;
-			him.play(ask.move);
-			him.feel(ask.face);
-			him.carry(ask.holding);
-			him.wear(ask.dress);
-			group.add(him.group);
-			if (import.meta.env.DEV) (globalThis as { __sculpt?: unknown }).__sculpt = him;
-		})
-		.catch((e) => console.warn('stage: the sculpt did not load', e));
+	type Stand = { kind: SculptKind; x: number; holder: THREE.Group; sculpt: Sculpt | null };
+	const stands: Stand[] = (
+		[
+			['layered', 0],
+			['tailored', -4.6],
+			['tailored-human', 4.6]
+		] as [SculptKind, number][]
+	).map(([kind, x]) => {
+		const holder = x === 0 ? group : new THREE.Group();
+		if (holder !== group) {
+			holder.name = kind;
+			holder.position.set(x, 0, 0);
+			for (const m of [base, top]) holder.add(m.clone());
+			group.add(holder);
+		}
+		return { kind, x, holder, sculpt: null };
+	});
+	for (const stand of stands) {
+		loadSculpt(stand.kind)
+			.then((s2) => {
+				if (gone) {
+					s2.dispose();
+					return;
+				}
+				stand.sculpt = s2;
+				s2.group.position.y = PLINTH;
+				s2.play(ask.move);
+				s2.feel(ask.face);
+				s2.carry(ask.holding);
+				s2.wear(ask.dress);
+				stand.holder.add(s2.group);
+				if (import.meta.env.DEV) {
+					const dev = globalThis as { __sculpt?: unknown; __sculpts?: Record<string, unknown> };
+					if (stand.kind === 'layered') dev.__sculpt = s2;
+					(dev.__sculpts ??= {})[stand.kind] = s2;
+				}
+			})
+			.catch((e) => console.warn(`stage: the ${stand.kind} figure did not load`, e));
+	}
+	const each = (f: (s2: Sculpt) => void) => {
+		for (const stand of stands) if (stand.sculpt) f(stand.sculpt);
+	};
 
 	// Beside him, on a plinth of its own: the figure built for the stage before the sculpt (a
 	// MakeHuman body fitted to the sheet, with hair, cloth and basket of its own), kept to compare.
@@ -130,14 +160,14 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		{ id: 'profile', en: 'Side', ko: '옆', pos: [3.9, midY + 0.22, 0.4], target: [0, midY, 0], fov: 28 },
 		{ id: 'back', en: 'Back', ko: '뒤', pos: [-0.9, midY + 0.3, -4.2], target: [0, midY, 0], fov: 28 },
 		{ id: 'flowers', en: 'Basket', ko: '꽃바구니', pos: [-1.05, PLINTH + 1.75, -0.75], target: [-0.23, PLINTH + 1.22, -0.14], fov: 30 },
-		{ id: 'compare', en: 'Compare', ko: '비교', pos: [0, midY + 0.3, 8.2], target: [0, midY, 0], fov: 38 }
+		{ id: 'compare', en: 'Compare', ko: '비교', pos: [0, midY + 0.5, 13.2], target: [0, midY, 0], fov: 38 }
 	];
 
 	const site = assemble({
 		...s,
 		views,
 		center: [0, 0],
-		radius: 7,
+		radius: 9,
 		haze: '#e6e0d4',
 		weather: { petals: true },
 		realm: {
@@ -179,7 +209,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		baseTick(t, dt);
 		const step = Math.max(0, Math.min(0.1, dt));
 		figure.tick(t, step, wind);
-		him?.tick(t, step, seen);
+		for (const stand of stands) stand.sculpt?.tick(t, step, local.set(seen.x - stand.x, seen.y, seen.z));
 	};
 	// he never stands quite still, so his shadow is redrawn every frame
 	Object.defineProperty(site, 'live', { get: () => true });
@@ -188,11 +218,11 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		faces: FACE_LIST,
 		play(id) {
 			ask.move = id as MoveId;
-			him?.play(ask.move);
+			each((s2) => s2.play(ask.move));
 		},
 		feel(id) {
 			ask.face = id as FaceId;
-			him?.feel(ask.face);
+			each((s2) => s2.feel(ask.face));
 		},
 		carry: {
 			get holding() {
@@ -200,7 +230,7 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 			},
 			set(on) {
 				ask.holding = on;
-				him?.carry(on);
+				each((s2) => s2.carry(on));
 			}
 		},
 		dress: {
@@ -210,14 +240,14 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 			},
 			set(id) {
 				ask.dress = id as DressLevel;
-				him?.wear(ask.dress);
+				each((s2) => s2.wear(ask.dress));
 			}
 		}
 	};
 	site.dispose = () => {
 		gone = true;
 		if (rodinScene) disposeTree(rodinScene);
-		him?.dispose();
+		each((s2) => s2.dispose());
 		figure.dispose();
 		baseDispose();
 	};

@@ -42,12 +42,17 @@
 		{ id: 'saingeom', x: 0 },
 		{ id: 'chiljido', x: 0.14 }
 	];
-	const CASE = { x: 1.5, w: 0.48, d: 0.17, ys: [1.45, 1.88], top: 2.18 };
+	/**
+	 * The étagère is built to the relics, which stand at their true size like everything else on the
+	 * desk: a tall bay for the incense burner (61.8 cm) and the gold crown (32.5 cm), a low one above
+	 * for the sun-crow plaque and the mirror (21.2 cm). `size` is each one's true height, for its frame.
+	 */
+	const CASE = { x: 1.54, w: 0.58, d: 0.26, ys: [1.2, 1.9], top: 2.2 };
 	const RELICS = [
-		{ id: 'silla', x: -0.115, shelf: 0, size: 0.27, by: 'height' as const, face: false },
-		{ id: 'incense-burner', x: 0.115, shelf: 0, size: 0.27, by: 'height' as const, face: false },
-		{ id: 'sun-crow', x: -0.115, shelf: 1, size: 0.18, by: 'max' as const, face: true },
-		{ id: 'mirror', x: 0.115, shelf: 1, size: 0.17, by: 'max' as const, face: true }
+		{ id: 'silla', x: -0.14, shelf: 0, size: 0.33, by: 'height' as const, face: false },
+		{ id: 'incense-burner', x: 0.14, shelf: 0, size: 0.62, by: 'height' as const, face: false },
+		{ id: 'sun-crow', x: -0.14, shelf: 1, size: 0.14, by: 'max' as const, face: true },
+		{ id: 'mirror', x: 0.14, shelf: 1, size: 0.22, by: 'max' as const, face: true }
 	];
 	/** The figures, small as action figures, on the desk under the relics. */
 	const FIGURES = ['yushin', 'chunchu', 'sunduk', 'gesomun', 'gyebek'];
@@ -312,7 +317,7 @@
 		}
 		if (kind === 'relic') {
 			const r = RELICS.find((x) => x.id === key);
-			return r ? { x: CASE.x + r.x, y: CASE.ys[r.shelf] + r.size / 2 + 0.02, z: HANG + 0.12, w: 0.5, h: 0.48 } : null;
+			return r ? { x: CASE.x + r.x, y: CASE.ys[r.shelf] + r.size / 2 + 0.02, z: HANG + 0.12, w: Math.max(0.5, r.size + 0.16), h: Math.max(0.48, r.size + 0.16) } : null;
 		}
 		if (kind === 'sword') {
 			const s = SWORDS.find((x) => x.id === key);
@@ -585,7 +590,7 @@
 			swords = got;
 			invalidate();
 		});
-		void loadRelics(RELICS.map((r) => ({ id: r.id, size: r.size, by: r.by, face: r.face }))).then((got) => {
+		void loadRelics(RELICS.map((r) => ({ id: r.id, by: r.by, face: r.face }))).then((got) => {
 			if (gone) return got.forEach(freePiece);
 			relics = got;
 			invalidate();
@@ -1043,7 +1048,7 @@
 </T.Group>
 {#each RELICS as r, i (r.id)}
 	{@const piece = relics.find((p) => p.id === r.id)}
-	<Exhibit id={`relic:${r.id}`} size={[0.22, r.size + 0.02, CASE.d - 0.02]} position={[CASE.x + r.x, CASE.ys[r.shelf], HANG + CASE.d / 2]} order={5 + i * 0.3} lift={0.02} rise={0.04} focused={focus === `relic:${r.id}`} {hovered} {onhover} onpick={pick} {still}>
+	<Exhibit id={`relic:${r.id}`} size={[0.26, r.size + 0.02, CASE.d - 0.02]} position={[CASE.x + r.x, CASE.ys[r.shelf], HANG + CASE.d / 2]} order={5 + i * 0.3} lift={0.02} rise={0.04} focused={focus === `relic:${r.id}`} {hovered} {onhover} onpick={pick} {still}>
 		{#if piece}
 			<T.Group is={piece.group} />
 		{/if}

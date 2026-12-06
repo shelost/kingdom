@@ -304,7 +304,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 
 	/* ---------------------------------------------------------- the player */
 
-	// Kim Yushin as the hall of dress has him: blue lamellar, the headband, the Tiger Sword at his hip
+	// Kim Yushin as the hall of dress has him: blue lamellar, the headband, the Treasure Sword at his hip
 	const hero: Actor = makeActor('yushin', { weapon: 'hip' });
 	scene.add(hero.root);
 	// far out a man is a speck, so a pin stands over him: the same size on any screen

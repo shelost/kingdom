@@ -29,6 +29,8 @@ export interface SwordDef {
 	owners: string[];
 	kingdom: Person['kingdom'];
 	swordImage?: string;
+	/** The plate under the name, when the weapon is not a ring-pommel blade. */
+	title?: string;
 	/** Mirrors the wielder’s `blade` line when singular; lineage blades use shared copy. */
 	tagline: string;
 	arc?: string;
@@ -163,7 +165,8 @@ export const SWORD_DEFS: SwordDef[] = [
 		kingdom: 'baekje',
 		swordImage: '/sword_lotus.png',
 		tagline: 'Single-edged phoenix blade — straight, held backwards along the forearm, phoenix on the ring pommel; one side only, as he is.',
-		arc: 'Gyebek’s phoenix blade — single-edged, curved, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages.'
+		arc: 'Gyebek’s phoenix blade — single-edged, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages. INVENTION: no sword of Gyebek survives. In the relic hall it is modelled on the dragon-and-phoenix ring sword buried with King Muryeong in 525, a royal blade of the old kings handed down to the last general.',
+		aliases: ['Gyebek’s sword', '계백의 검']
 	},
 	{
 		id: 'sword-seongchung',
@@ -192,8 +195,105 @@ export const SWORD_DEFS: SwordDef[] = [
 		hanja: '方天畫戟',
 		owners: ['xuerengui'],
 		kingdom: 'tang',
+		title: 'Lü Bu’s halberd · 方天畫戟',
 		tagline: 'No ring pommel at all — the fangtian ji, the storytellers’ heaven-halberd; the white coat is his crest.',
 		arc: 'Xue Rengui’s fangtian ji — no ring pommel, only the heaven-halberd and the white coat Taizong chose at Stallion Mountain. Tang’s unsung eastern blade.'
+	},
+	{
+		id: 'sword-qibiheli',
+		name: 'Spear of the White Dragon',
+		korean: '백룡창',
+		hanja: '白龍槍',
+		owners: ['qibiheli'],
+		kingdom: 'tang',
+		title: 'Four Great Weapons · 槍',
+		tagline: 'The spear, king of the hundred weapons — white lacquer, a gold dragon wound up the shaft, white ribbons under the head.',
+		arc: 'The first of the Four Great Weapons (四大兵器: 槍 刀 劍 棍), one to each of the Second Emperor’s Four Dragons. Qibi Heli takes a Goguryeo spear in the waist at Begam and rides out again with his own. INVENTION: the four great weapons are a saying of the later Chinese martial tradition, and giving them to the Four Dragons is the chronicle’s.',
+		aliases: ['White Dragon spear', 'Four Great Weapons', '사대병기', '四大兵器']
+	},
+	{
+		id: 'sword-ashinasheer',
+		name: 'Sabre of the Red Dragon',
+		korean: '적룡도',
+		hanja: '赤龍刀',
+		owners: ['ashinasheer'],
+		kingdom: 'tang',
+		title: 'Four Great Weapons · 刀',
+		tagline: 'The sabre, marshal of the hundred weapons — one curved edge, a gold dragon in the flat, red ribbons through the ring.',
+		arc: 'The second of the Four Great Weapons. A steppe prince’s blade for the Turk who rides under the red dragon banner. INVENTION: the curved sabre came into China after the Second Emperor’s time; in 645 a Western officer wore a straight one.',
+		aliases: ['Red Dragon sabre']
+	},
+	{
+		id: 'sword-zhangsunwuji',
+		name: 'Straight sword of the Black Dragon',
+		korean: '흑룡검',
+		hanja: '黑龍劍',
+		owners: ['zhangsunwuji'],
+		kingdom: 'tang',
+		title: 'Four Great Weapons · 劍',
+		tagline: 'The straight sword, gentleman of the hundred weapons — two edges, a gold dragon down each flat, a long black tassel.',
+		arc: 'The third of the Four Great Weapons, and the only one with two edges: a courtier’s sword for the empress’s brother, who argued against the war and then came out of the gorge behind Stallion Mountain. INVENTION.',
+		aliases: ['Black Dragon sword']
+	},
+	{
+		id: 'sword-lishiji-staff',
+		name: 'Staff of the Blue Dragon',
+		korean: '청룡곤',
+		hanja: '靑龍棍',
+		owners: ['lishiji'],
+		kingdom: 'tang',
+		title: 'Four Great Weapons · 棍',
+		tagline: 'The staff, forefather of the hundred weapons — blue lacquer, a gold dragon the whole length, no edge and no point.',
+		arc: 'The fourth of the Four Great Weapons. The oldest general carries the oldest weapon. Under the Third Emperor he trades it for the Green Dragon crescent blade. INVENTION.',
+		aliases: ['Blue Dragon staff']
+	},
+	{
+		id: 'sword-pangxiaotai',
+		name: 'Iron mace of the White Tiger',
+		korean: '백호철편',
+		hanja: '白虎鐵鞭',
+		owners: ['pangxiaotai'],
+		kingdom: 'tang',
+		title: 'Four Beast Weapons · 鐵鞭',
+		tagline: 'The iron mace — eleven joints like a bamboo cane, no edge at all, a grip in white with tiger stripes.',
+		arc: 'The first of the four weapons of the Third Emperor’s Four Beasts. It breaks what armour turns. It goes into the Snake River with Pang Xiaotai and his thirteen sons in 662, and is the one weapon of the four that does not go home. INVENTION: the storytellers give the iron mace to Huang Gai of the Three Kingdoms and to the door-god general Yuchi Gong.',
+		aliases: ['White Tiger mace', 'Iron mace', '철편', 'Four Beast Weapons', '사신병기']
+	},
+	{
+		id: 'sword-sudingfang',
+		name: 'Paired swords of the Red Fowl',
+		korean: '주작쌍고검',
+		hanja: '朱雀雙股劍',
+		owners: ['sudingfang'],
+		kingdom: 'tang',
+		title: 'Four Beast Weapons · 雙股劍',
+		tagline: 'Two slender swords made as one — half a guard each, one scabbard, red ribbons.',
+		arc: 'Liu Bei’s paired swords from the Romance of the Three Kingdoms, in the hands of the general who ends Baekje in one season. With the crescent blade, the serpent spear and Xue Rengui’s halberd, the four generals who win the war carry the arms of the three sworn brothers and of Lü Bu. INVENTION.',
+		aliases: ['Red Fowl swords', 'Paired swords', '쌍고검']
+	},
+	{
+		id: 'sword-lishiji',
+		name: 'Green Dragon crescent blade',
+		korean: '청룡언월도',
+		hanja: '靑龍偃月刀',
+		owners: ['lishiji'],
+		kingdom: 'tang',
+		title: 'Four Beast Weapons · 偃月刀',
+		tagline: 'A great curved blade out of a gilt dragon’s mouth, on a blue shaft wound with a gold dragon.',
+		arc: 'Guan Yu’s blade from the Romance of the Three Kingdoms. The Blue Dragon takes it because the name was already his, and Pyongyang falls under it in 668. INVENTION: the crescent blade is first drawn in a Song manual of 1044, four hundred years after the wars.',
+		aliases: ['Crescent blade', 'Moon blade', 'Yanyuedao', '언월도']
+	},
+	{
+		id: 'sword-liurengui',
+		name: 'Serpent spear of the Black Tortoise',
+		korean: '현무장팔사모',
+		hanja: '玄武丈八蛇矛',
+		owners: ['liurengui'],
+		kingdom: 'tang',
+		title: 'Four Beast Weapons · 蛇矛',
+		tagline: 'A blade that waves like a snake and forks at the tip, on a black shaft wound with a gold serpent.',
+		arc: 'Zhang Fei’s spear from the Romance of the Three Kingdoms. The Black Tortoise of the north is a tortoise with a serpent wound round it, so the serpent spear goes to that banner; Liu Rengui holds Baekje with it and burns the eastern fleet at the White River. INVENTION.',
+		aliases: ['Serpent spear', 'Shemao', '사모']
 	},
 	{
 		id: 'sword-kangrim',
@@ -232,7 +332,7 @@ export function toSwordPerson(s: SwordDef): Person {
 		hanja: s.hanja,
 		entity: 'sword',
 		kingdom: s.kingdom,
-		title: 'Ring-pommel blade',
+		title: s.title ?? 'Ring-pommel blade',
 		tagline: s.tagline,
 		arc: s.arc,
 		events: s.events,

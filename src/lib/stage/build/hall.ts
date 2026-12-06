@@ -5,22 +5,28 @@ import type { BuildOptions, Gallery, GalleryItem, GallerySort, HallLayout, HallP
 import { crownMaterials } from './crownModels';
 import { addGodEffects } from './godEffects';
 import { JUMONG_BOW, relicMaterials, type RelicMats } from './relicModels';
-import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit, tableclothGeo, windify } from './relicSurface';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit } from './relicSurface';
 
 /**
- * An open-air museum hall. Every piece stands at true size on a stand draped in its nation's silk,
- * one row to a terrace. The stands re-sort by category, by nation, or by whether a piece is one of a
- * kind, and a picked piece comes to the front, lifts off its mount and turns under a spot.
+ * A museum hall. Every piece stands at true size on a white marble pedestal, on a cushion of its
+ * nation's silk, one row to a terrace or one group to an open section of the floor. The stands
+ * re-sort by category, by nation, by tier (relic, item, object) or by whose they are, and a picked
+ * piece lifts off its mount and turns under a spot. The visitor stays inside the building.
  *
  * A hall is described by a `HallSpec`: its exhibits and how they group into rows under each sort.
  */
 
-export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
-export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin';
+export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'hans' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
+export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor';
+
+/** A hall's three shelves: a relic of the chronicle's wiki, one person's own item, or an object of its time. */
+export type Tier = 'relic' | 'item' | 'object';
 
 /**
  * Silk per nation (aligned with KINGDOMS in src/lib/people.ts). Buyeo keeps its white; what all of
  * Samhan shares stands on black; what belongs to no kingdom but to the myths stands on sky celadon.
+ * `hans` is the three Han of the south before the kingdoms (Mahan, Jinhan, Byeonhan), on undyed hemp.
  */
 export const NATIONS: Record<Nation, { en: string; ko: string; silk: string; sheen: string }> = {
 	silla: { en: 'Silla', ko: '신라', silk: '#1f4c9e', sheen: '#7fb0ff' },
@@ -28,6 +34,7 @@ export const NATIONS: Record<Nation, { en: string; ko: string; silk: string; she
 	goguryeo: { en: 'Goguryeo', ko: '고구려', silk: '#8d1217', sheen: '#f0646a' },
 	gaya: { en: 'Gaya', ko: '가야', silk: '#572da2', sheen: '#b99cff' },
 	buyeo: { en: 'Buyeo', ko: '부여', silk: '#e4decd', sheen: '#ffffff' },
+	hans: { en: 'The Three Han', ko: '마한·진한·변한', silk: '#8a6a3c', sheen: '#f0d6a0' },
 	samhan: { en: 'All Samhan', ko: '삼한 공통', silk: '#121216', sheen: '#7c7c92' },
 	tang: { en: 'Tang', ko: '당', silk: '#96391a', sheen: '#f39a62' },
 	yamato: { en: 'Yamato', ko: '왜', silk: '#952759', sheen: '#f58cbc' },
@@ -77,6 +84,10 @@ export type ExhibitSpec = {
 	family?: string;
 	/** The nation it is bound to when it belongs to none by birth (a god of the living world): a border in that nation's colour on its stand. */
 	tie?: Nation;
+	/** Its shelf, in a hall that names its tiers: defaults to an object. */
+	tier?: Tier;
+	/** Whose it is, as a key of the hall's `owners`: one person's own crown, sword or hat. */
+	owner?: string;
 	/** Ids of pieces in the hall named by `HallSpec.wears` that this one wears or carries, as the same models. */
 	wears?: string[];
 	board?: string;
@@ -101,6 +112,12 @@ export type HallSpec = {
 	nationRows: NationRow[];
 	/** The houses its people belong to, by key, named on the floor before them under the nation sort. */
 	families?: Record<string, { en: string; ko: string }>;
+	/** The hall's three shelves and what each is called. A hall that names them offers the tier sort, and seals its captions by tier. */
+	tiers?: Record<Tier, { en: string; one: string; ko: string; seal?: string; note: { en: string; ko: string } }>;
+	/** The people its pieces belong to, by key. A hall that names them offers the owner sort. */
+	owners?: Record<string, { en: string; ko: string }>;
+	/** The hall's name, set in brass on its back wall. */
+	sign?: { en: string; ko: string };
 	/** Rows under the gender sort, for halls of dress: women's and men's, by category. */
 	genderRows?: { en: string; ko: string; gender: 'f' | 'm'; categories: string[] }[];
 	/** The hall whose pieces these exhibits wear, and how to name one of them. */
@@ -123,7 +140,7 @@ export type HallSpec = {
 	live?: () => boolean;
 	/** Glass for the side walls as well as the front: a hall of living things stands in a glasshouse. */
 	glassSides?: boolean;
-	/** Inner width of a room when the hall stands as a museum of rooms, metres. */
+	/** Width of a section when the hall stands on one open floor, metres. */
 	roomW?: number;
 	/** What stands outside the building, so it looks like what it holds: a garden, figures by the door, a great crown. */
 	grounds?: (o: HallGrounds) => void;
@@ -144,7 +161,150 @@ export type HallGrounds = {
 
 type Foot = { x0: number; x1: number; z0: number; z1: number };
 
+/* ------------------------------------------------------------------ stone */
+
+/** A small repeatable random stream, so the stone is the same on every visit. */
+function stream(seed: number): () => number {
+	let v = seed;
+	return () => (v = (v * 16807) % 2147483647) / 2147483647;
+}
+
+/** Draw the same thing at every offset that can show across a tile's edges, so the tile repeats without a seam. */
+function wrapped(g: CanvasRenderingContext2D, S: number, draw: () => void): void {
+	for (const dx of [-S, 0, S])
+		for (const dy of [-S, 0, S]) {
+			g.save();
+			g.translate(dx, dy);
+			draw();
+			g.restore();
+		}
+}
+
+/** White marble: a warm white ground, soft clouds of grey and cream, and a few wandering veins. */
+function marbleTexture(): THREE.CanvasTexture {
+	const S = 1024;
+	const [c, g] = paintCanvas(S, S);
+	const rnd = stream(77);
+	g.fillStyle = '#f7f4ee';
+	g.fillRect(0, 0, S, S);
+	for (let i = 0; i < 70; i++) {
+		const x = rnd() * S;
+		const y = rnd() * S;
+		const r = 70 + rnd() * 200;
+		const tone = rnd() < 0.55 ? '132,136,146' : '196,184,160';
+		const a = 0.035 + rnd() * 0.05;
+		wrapped(g, S, () => {
+			const grad = g.createRadialGradient(x, y, 0, x, y, r);
+			grad.addColorStop(0, `rgba(${tone},${a})`);
+			grad.addColorStop(1, `rgba(${tone},0)`);
+			g.fillStyle = grad;
+			g.fillRect(x - r, y - r, r * 2, r * 2);
+		});
+	}
+	g.lineCap = 'round';
+	g.lineJoin = 'round';
+	for (let i = 0; i < 16; i++) {
+		let x = rnd() * S;
+		let y = rnd() * S;
+		let a = rnd() * Math.PI * 2;
+		const pts: [number, number][] = [[x, y]];
+		const steps = 30 + Math.floor(rnd() * 50);
+		for (let k = 0; k < steps; k++) {
+			a += (rnd() - 0.5) * 0.7;
+			x += Math.cos(a) * 16;
+			y += Math.sin(a) * 16;
+			pts.push([x, y]);
+		}
+		const alpha = 0.1 + rnd() * 0.2;
+		const wide = 0.7 + rnd() * 1.8;
+		const tone = rnd() < 0.7 ? '108,112,124' : '150,128,96';
+		wrapped(g, S, () => {
+			for (const [w, k] of [
+				[wide * 5, 0.16],
+				[wide, 1]
+			]) {
+				g.strokeStyle = `rgba(${tone},${alpha * k})`;
+				g.lineWidth = w;
+				g.beginPath();
+				pts.forEach(([px, py], n) => (n ? g.lineTo(px, py) : g.moveTo(px, py)));
+				g.stroke();
+			}
+		});
+	}
+	const tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+	tex.anisotropy = 8;
+	tex.userData.owned = true;
+	return tex;
+}
+
+/** The floor: four polished slabs of warm grey stone to a tile, each a shade of its own, with fine dark joints. */
+function floorTexture(): THREE.CanvasTexture {
+	const S = 1024;
+	const [c, g] = paintCanvas(S, S);
+	const rnd = stream(1909);
+	const tones = ['#cfc9bd', '#c8c2b6', '#d3cdc2', '#cbc5b8'];
+	for (let i = 0; i < 4; i++) {
+		g.fillStyle = tones[i];
+		g.fillRect((i % 2) * (S / 2), Math.floor(i / 2) * (S / 2), S / 2, S / 2);
+	}
+	for (let i = 0; i < 160; i++) {
+		const x = rnd() * S;
+		const y = rnd() * S;
+		const r = 20 + rnd() * 90;
+		const tone = rnd() < 0.5 ? '255,250,240' : '90,86,80';
+		const a = 0.03 + rnd() * 0.04;
+		wrapped(g, S, () => {
+			const grad = g.createRadialGradient(x, y, 0, x, y, r);
+			grad.addColorStop(0, `rgba(${tone},${a})`);
+			grad.addColorStop(1, `rgba(${tone},0)`);
+			g.fillStyle = grad;
+			g.fillRect(x - r, y - r, r * 2, r * 2);
+		});
+	}
+	g.fillStyle = 'rgba(60,56,50,0.55)';
+	for (const t of [0, S / 2]) {
+		g.fillRect(t - 1.5, 0, 3, S);
+		g.fillRect(0, t - 1.5, S, 3);
+	}
+	g.fillRect(S - 1.5, 0, 1.5, S);
+	g.fillRect(0, S - 1.5, S, 1.5);
+	const tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+	tex.anisotropy = 8;
+	return tex;
+}
+
+/** The ceiling: one coffer to a tile, a lit panel of frosted glass in a plaster frame. */
+function ceilingTexture(): THREE.CanvasTexture {
+	const S = 256;
+	const [c, g] = paintCanvas(S, S);
+	g.fillStyle = '#d9d4c8';
+	g.fillRect(0, 0, S, S);
+	g.fillStyle = '#c4bfb3';
+	g.fillRect(14, 14, S - 28, S - 28);
+	const grad = g.createRadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S * 0.62);
+	grad.addColorStop(0, '#ffffff');
+	grad.addColorStop(1, '#f1ead8');
+	g.fillStyle = grad;
+	g.fillRect(22, 22, S - 44, S - 44);
+	g.strokeStyle = 'rgba(160,150,130,0.5)';
+	g.lineWidth = 2;
+	g.strokeRect(S / 2, 22, 0.01, S - 44);
+	g.strokeRect(22, S / 2, S - 44, 0.01);
+	const tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+	tex.anisotropy = 8;
+	return tex;
+}
+
 /* ------------------------------------------------------------------ stands */
+
+/** Counts the stands made, so each takes its own part of the marble and no two show the same veins. */
+let standCount = 0;
 
 /** Table top width, depth and height by what stands on it. */
 const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
@@ -159,10 +319,13 @@ const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
 	vessel: { w: 0.56, d: 0.56, h: 0.9 },
 	hang: { w: 0.46, d: 0.46, h: 0.9 },
 	rack: { w: 0.86, d: 0.5, h: 0.9 },
-	mannequin: { w: 0.8, d: 0.8, h: 0.2 }
+	mannequin: { w: 0.8, d: 0.8, h: 0.2 },
+	floor: { w: 0.9, d: 0.9, h: 0.16 }
 };
 
 const SLAB = 0.05;
+/** The silk pad on a pedestal's top. */
+const CUSHION = 0.05;
 /** Swords lie on two cradles, point raised 20° to the right. */
 const SWORD_TILT = Math.PI * 0.11;
 const SWORD_REST = 0.2;
@@ -172,10 +335,14 @@ const EASEL_FOOT = 0.05;
 const HANG_H = 0.2;
 
 type StandMats = {
+	/** The cushion, in the nation's colour. */
 	silk: THREE.Material;
+	/** Gold cord round the cushion's seam. */
 	trim: THREE.Material;
 	brass: THREE.Material;
+	/** White marble: the pedestal itself. */
 	stone: THREE.Material;
+	/** The shadow gap under the pedestal's cap. */
 	core: THREE.Material;
 	/** The nation-coloured border round the foot of a stand, for a piece that has a `tie`. */
 	rim?: THREE.Material;
@@ -196,7 +363,10 @@ function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number
 }
 
 /** The caption plate on a stand: a nation bar, the Korean and English names, and the nation and date. */
-function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasTexture {
+/** The seal on a caption: its character, the word under it, and its colour. */
+type Seal = { seal: string; en: string; color: string };
+
+function plaqueTexture(ex: ExhibitSpec, seal: Seal | null): THREE.CanvasTexture {
 	const [c, g] = paintCanvas(768, 232);
 	const nation = NATIONS[ex.nation];
 	const grad = g.createLinearGradient(0, 0, 0, 232);
@@ -209,10 +379,10 @@ function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasT
 	g.strokeRect(9, 9, 750, 214);
 	g.fillStyle = nationColor(ex.tie ?? ex.nation);
 	g.fillRect(30, 32, 12, 168);
-	// a one-of-a-kind relic carries a vermilion seal (寶, treasure); a kind of thing many people wore carries none
-	const room = ex.unique ? 566 : 676;
-	if (ex.unique) {
-		g.fillStyle = '#b3261a';
+	// a relic carries a vermilion seal (寶, treasure) and a person's own item an indigo one; a kind of thing many people wore carries none
+	const room = seal ? 566 : 676;
+	if (seal) {
+		g.fillStyle = seal.color;
 		g.beginPath();
 		g.roundRect(646, 36, 92, 92, 10);
 		g.fill();
@@ -223,10 +393,10 @@ function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasT
 		g.textAlign = 'center';
 		g.textBaseline = 'middle';
 		g.font = '700 58px "Songti SC", "Noto Serif KR", "Apple SD Gothic Neo", serif';
-		g.fillText(marks.unique.seal, 692, 84);
+		g.fillText(seal.seal, 692, 84);
 		g.font = '600 19px -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
 		g.fillStyle = '#e0a79c';
-		g.fillText(marks.unique.en.toUpperCase(), 692, 150);
+		g.fillText(seal.en.toUpperCase(), 692, 150);
 		g.textAlign = 'left';
 	}
 	g.textBaseline = 'alphabetic';
@@ -244,10 +414,10 @@ function plaqueTexture(ex: ExhibitSpec, marks: HallSpec['marks']): THREE.CanvasT
 }
 
 /**
- * One stand: a stone slab, a table under a draped silk cloth with a gold-thread border, the mount
- * its piece needs, and a caption plate on the front of the top. Returns where the piece's origin sits.
+ * One stand: a white marble pedestal, a cushion of the nation's silk on its top, the mount its piece
+ * needs, and a brass caption plate on its front. Returns where the piece's origin sits.
  */
-function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], seed: number, swordLength: number, fit: THREE.Vector3): { group: THREE.Group; mountY: number } {
+function buildStand(ex: ExhibitSpec, m: StandMats, seal: Seal | null, swordLength: number, fit: THREE.Vector3): { group: THREE.Group; mountY: number } {
 	const grp = new THREE.Group();
 	const { w, d, h } = STAND[ex.mount];
 	const brass = (geo: THREE.BufferGeometry, x: number, y: number, z: number): THREE.Mesh => {
@@ -258,13 +428,37 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 		return mesh;
 	};
 
-	const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, SLAB, d + 0.12), m.stone);
-	slab.position.y = SLAB / 2;
-	slab.castShadow = true;
-	slab.receiveShadow = true;
-	grp.add(slab);
+	const veinAt = (++standCount * 0.3819) % 1;
+	const marble = (bw: number, bh: number, bd: number, y: number, r = 0.006): THREE.Mesh => {
+		const geo = new RoundedBoxGeometry(bw, bh, bd, 2, Math.min(r, bh * 0.45));
+		// the marble tile is two metres across: each block shows its own stretch of it
+		const uv = geo.attributes.uv;
+		const k = Math.max(bw, bh, bd) / 2;
+		for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * k + veinAt, uv.getY(i) * k + veinAt * 1.7 + y);
+		const mesh = new THREE.Mesh(geo, m.stone);
+		mesh.position.y = y + bh / 2;
+		mesh.castShadow = true;
+		mesh.receiveShadow = true;
+		grp.add(mesh);
+		return mesh;
+	};
+	// a low stand is a marble dais; a table is a pedestal: a foot, a shaft, a shadow gap and a cap
+	const low = h < 0.5;
+	const pad = low ? 0.026 : CUSHION;
+	const top = h - pad;
+	marble(w + 0.12, SLAB, d + 0.12, 0, 0.008);
+	if (low) marble(w + 0.04, top - SLAB, d + 0.04, SLAB, 0.01);
+	else {
+		const capH = 0.045;
+		const gap = 0.012;
+		marble(w - 0.05, top - SLAB - capH - gap, d - 0.05, SLAB);
+		const neck = new THREE.Mesh(new THREE.BoxGeometry(w - 0.085, gap, d - 0.085), m.core);
+		neck.position.y = top - capH - gap / 2;
+		grp.add(neck);
+		marble(w + 0.02, capH, d + 0.02, top - capH, 0.01);
+	}
 	if (m.rim) {
-		// a border of the nation's colour laid round the edge of the slab, outside the cloth, on a thin black frame so the pale nations show
+		// a border of the nation's colour laid round the edge of the foot, on a thin black frame so the pale nations show
 		const bw = 0.05;
 		const bh = 0.014;
 		const X = w + 0.12;
@@ -286,19 +480,51 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 			}
 		}
 	}
-	const core = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, h - SLAB - 0.01, d - 0.02), m.core);
-	core.position.y = SLAB + (h - SLAB - 0.01) / 2;
-	grp.add(core);
-
-	const { cloth, trim } = tableclothGeo(w / 2, d / 2, h - SLAB - 0.016, seed);
-	const silk = new THREE.Mesh(cloth, m.silk);
-	silk.position.y = h;
-	silk.castShadow = true;
-	silk.receiveShadow = true;
-	grp.add(silk);
-	const border = new THREE.Mesh(trim, m.trim);
-	border.position.y = h;
-	grp.add(border);
+	// the cushion: the only colour on the stand, a pad of the nation's silk with a gold cord round its seam
+	const cw = w - (low ? 0.1 : 0.07);
+	const cd = d - (low ? 0.1 : 0.07);
+	const cushion = new THREE.Mesh(new RoundedBoxGeometry(cw, pad, cd, 4, pad * 0.48), m.silk);
+	{
+		// plumper in the middle than at the seam, as a stuffed pad is
+		const pos = cushion.geometry.attributes.position;
+		for (let i = 0; i < pos.count; i++) {
+			const u = 1 - Math.pow(Math.abs(pos.getX(i)) / (cw / 2), 4);
+			const v = 1 - Math.pow(Math.abs(pos.getZ(i)) / (cd / 2), 4);
+			if (pos.getY(i) > 0) pos.setY(i, pos.getY(i) + pad * 0.16 * Math.max(0, u) * Math.max(0, v) - pad * 0.16);
+		}
+		cushion.geometry.computeVertexNormals();
+	}
+	cushion.position.y = top + pad / 2;
+	cushion.castShadow = true;
+	cushion.receiveShadow = true;
+	grp.add(cushion);
+	const cordR = low ? 0.0035 : 0.0045;
+	for (const [cx, cz, len, turn] of [
+		[0, cd / 2, cw - pad, true],
+		[0, -cd / 2, cw - pad, true],
+		[cw / 2, 0, cd - pad, false],
+		[-cw / 2, 0, cd - pad, false]
+	] as const) {
+		const cord = new THREE.Mesh(new THREE.CylinderGeometry(cordR, cordR, len, 8), m.trim);
+		cord.rotation.set(turn ? 0 : Math.PI / 2, 0, turn ? Math.PI / 2 : 0);
+		cord.position.set(cx, top + pad * 0.42, cz);
+		grp.add(cord);
+	}
+	if (!low) {
+		// a knot and a short tassel at each corner
+		for (const sx of [1, -1])
+			for (const sz of [1, -1]) {
+				const x = sx * (cw / 2 - pad * 0.3);
+				const z = sz * (cd / 2 - pad * 0.3);
+				const knot = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 10, 8), m.trim);
+				knot.position.set(x, top + pad * 0.42, z);
+				grp.add(knot);
+				const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.0075, 0.034, 8), m.trim);
+				tassel.position.set(x + sx * 0.008, top + pad * 0.42 - 0.02, z + sz * 0.008);
+				tassel.rotation.set(sz * 0.5, 0, -sx * 0.5);
+				grp.add(tassel);
+			}
+	}
 
 	const deck = h + 0.001;
 	let mountY = deck;
@@ -409,6 +635,9 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 		// a low dais with a brass floor plate under the figure's post
 		brass(new THREE.CylinderGeometry(0.21, 0.22, 0.012, 56), 0, deck + 0.006, 0);
 		mountY = deck + 0.012;
+	} else if (ex.mount === 'floor') {
+		// a thing that stands on the ground on its own foot: the dais only carries it
+		mountY = deck;
 	} else {
 		// a floor cup for the butt and a back post with two ring clamps for the shaft
 		brass(new THREE.CylinderGeometry(0.034, 0.042, 0.03, 24), 0, deck + 0.015, 0);
@@ -423,23 +652,21 @@ function buildStand(ex: ExhibitSpec, m: StandMats, marks: HallSpec['marks'], see
 		mountY = deck + 0.012;
 	}
 
-	// the caption plate: on a low stand it stands upright on the slab in front of the cloth, where it is
-	// read standing; on a table it leans back on a brass wedge at the front of the top
-	const low = h < 0.5;
-	const plateW = low ? Math.min(0.6, w * 0.74) : Math.min(0.34, w * 0.6);
+	// the caption plate: brass, set into the marble on the front of the pedestal; on a low dais it stands
+	// on the foot in front of it, leaning back, where it is read standing
+	const plateW = low ? Math.min(0.6, w * 0.74) : Math.min(0.46, w * 0.8);
 	const plateH = (plateW * 232) / 768;
 	const plate = new THREE.Group();
 	if (low) {
 		plate.position.set(0, SLAB + plateH / 2 + 0.006, d / 2 + 0.042);
 		plate.rotation.x = -0.1;
 	} else {
-		plate.position.set(ex.mount === 'bow' ? -w * 0.28 : ex.mount === 'rack' ? w * 0.26 : 0, deck + plateH * 0.42 + 0.004, d / 2 - 0.05);
-		plate.rotation.x = -0.62;
+		plate.position.set(0, h - CUSHION - 0.1 - plateH / 2, (d - 0.05) / 2 + 0.004);
 	}
 	const back = new THREE.Mesh(new THREE.BoxGeometry(plateW + 0.012, plateH + 0.012, 0.006), m.brass);
 	back.castShadow = true;
 	plate.add(back);
-	const faceMat = new THREE.MeshStandardMaterial({ map: plaqueTexture(ex, marks), roughness: 0.42, metalness: 0.25 });
+	const faceMat = new THREE.MeshStandardMaterial({ map: plaqueTexture(ex, seal), roughness: 0.42, metalness: 0.25 });
 	faceMat.userData.owned = true;
 	const face = new THREE.Mesh(new THREE.PlaneGeometry(plateW, plateH), faceMat);
 	face.position.z = 0.0036;
@@ -459,14 +686,19 @@ const FAMILY_GAP = 0.5;
 const SIGN_W = 0.3;
 const SIGN_ROOM = 0.5;
 
-/** Runs of one family standing side by side: the index of each run's first unit and its length (0 for no family). */
-function familyRuns(units: { ex: ExhibitSpec }[]): [number, number][] {
+/** What stands together under a sort and is named on a banner of its own: a house under the nation sort, a person under the owner sort. */
+const clanOf = (ex: ExhibitSpec, sort: GallerySort): string => (sort === 'nation' ? (ex.family ?? '') : sort === 'owner' ? (ex.owner ?? '') : '');
+/** How many must stand together before they get a banner: a house of two, a person even with one thing. */
+const clanMin = (sort: GallerySort): number => (sort === 'owner' ? 1 : 2);
+
+/** Runs of one clan standing side by side: the index of each run's first unit and its length (0 for no clan). */
+function familyRuns(units: { ex: ExhibitSpec }[], sort: GallerySort): [number, number][] {
 	const out: [number, number][] = [];
 	let i = 0;
 	while (i < units.length) {
-		const f = units[i].ex.family;
+		const f = clanOf(units[i].ex, sort);
 		let j = i;
-		while (f && j + 1 < units.length && units[j + 1].ex.family === f && units[j + 1].ex.nation === units[i].ex.nation) j++;
+		while (f && j + 1 < units.length && clanOf(units[j + 1].ex, sort) === f && units[j + 1].ex.nation === units[i].ex.nation) j++;
 		out.push([i, f ? j - i + 1 : 0]);
 		i = j + 1;
 	}
@@ -519,12 +751,21 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const EXHIBITS = cfg.exhibits;
 	const CATEGORIES = cfg.categories;
 	const CATEGORY_ORDER = Object.keys(CATEGORIES);
-	const rowCount = Math.max(CATEGORY_ORDER.length, cfg.nationRows.length, cfg.kindRows.length, cfg.genderRows?.length ?? 0);
 	const pitch = cfg.pitch ?? 1.7;
 	const step = cfg.step ?? 0.18;
 	const hallW = cfg.width ?? 12.6;
-	const ROW_Z = Array.from({ length: rowCount }, (_, i) => -i * pitch);
-	const ROW_Y = Array.from({ length: rowCount }, (_, i) => 0.06 + i * step);
+	/** The sorts the hall offers: its own, and one by tier and by owner where it names them. */
+	const sorts: GallerySort[] = [...(cfg.sorts ?? (cfg.genderRows ? (['category', 'nation', 'kind', 'gender'] as GallerySort[]) : (['category', 'nation', 'kind'] as GallerySort[]))), ...(cfg.tiers ? (['tier'] as GallerySort[]) : []), ...(cfg.owners ? (['owner'] as GallerySort[]) : [])];
+	const tierOf = (ex: ExhibitSpec): Tier => ex.tier ?? 'object';
+	/** One of a kind: in a hall of tiers, a relic or a person's own item; elsewhere as the piece says. */
+	const isUnique = (ex: ExhibitSpec): boolean => (cfg.tiers ? tierOf(ex) !== 'object' : !!ex.unique);
+	const sealOf = (ex: ExhibitSpec): Seal | null => {
+		if (cfg.tiers) {
+			const t = cfg.tiers[tierOf(ex)];
+			return t.seal ? { seal: t.seal, en: t.one, color: tierOf(ex) === 'relic' ? '#b3261a' : '#1f3f7a' } : null;
+		}
+		return ex.unique ? { seal: cfg.marks.unique.seal, en: cfg.marks.unique.en, color: '#b3261a' } : null;
+	};
 
 	// the building stands on a pale stone plaza in a lawn; its own floor covers the plaza inside
 	const g = {
@@ -552,9 +793,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		silkByNation[key] = silkMaterial(kit, spec.silk, spec.sheen, { roughness: key === 'samhan' ? 0.52 : 0.6, backed: true });
 	}
 	const stand: Omit<StandMats, 'silk'> = {
-		trim: windify(metalMaterial(kit, { color: '#f0c670', roughness: 0.5, bump: 0.5 }), true),
+		trim: metalMaterial(kit, { color: '#f0c670', roughness: 0.42, bump: 0.3 }),
 		brass: metalMaterial(kit, { color: '#d9b572', roughness: 0.34, bump: 0.08 }),
-		stone: new THREE.MeshStandardMaterial({ color: '#ece6da', roughness: 0.5, metalness: 0, roughnessMap: kit.wornR }),
+		stone: new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: marbleTexture(), roughness: 0.3, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.7 }),
 		core: new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.95, metalness: 0 })
 	};
 	stand.stone.userData.owned = true;
@@ -572,20 +813,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		return rim;
 	};
 
-	// Open terraces, one row to a step, so every row is seen over the one in front; they go when the hall stands as rooms
-	const BACK = ROW_Z[rowCount - 1] - 1.5;
-	const terraceB = new Builder();
-	box(terraceB, 'stone', at(0, 0.03, (3.4 + BACK - 1.5) / 2), 0, 0, 0, hallW + 2.4, 0.06, 3.4 - (BACK - 1.5), { bevel: 0.03 });
-	for (let i = 1; i < ROW_Z.length; i++) {
-		const front = ROW_Z[i] + 0.82;
-		box(terraceB, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, hallW, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
-	}
-	const terraces = terraceB.build(s.p);
-	terraces.name = 'terraces';
-
 	const group = new THREE.Group();
 	group.name = cfg.id;
-	group.add(terraces);
 
 	// A soft gallery key and a cool rim over the studio reflections; the picked piece gets its own spot
 	const fill = new THREE.DirectionalLight('#fff3e2', 0.55);
@@ -651,7 +880,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	proxyMat.userData.owned = true;
 	const bounds = new THREE.Box3();
 
-	EXHIBITS.forEach((ex, i) => {
+	EXHIBITS.forEach((ex) => {
 		const piece = ex.make(mats);
 		piece.scale.setScalar(ex.scale ?? 1);
 
@@ -671,7 +900,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 		const unit = new THREE.Group();
 		unit.name = `exhibit-${ex.id}`;
-		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation], rim: ex.tie ? rimFor(ex.tie) : undefined }, cfg.marks, 11 + i * 7.3, swordLength, fit);
+		const { group: standGroup, mountY } = buildStand(ex, { ...stand, silk: silkByNation[ex.nation], rim: ex.tie ? rimFor(ex.tie) : undefined }, sealOf(ex), swordLength, fit);
 		unit.add(standGroup);
 
 		// the piece hangs from a pivot at its own centre, so it can lift and turn in place
@@ -740,13 +969,38 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		while (rows.length < rowCount) rows.push({ en: '', ko: '', units: [] });
 		return rows;
 	};
+	/** A row too long for its terrace carries on along the next one, under the same name. */
+	function wrap(rows: Row[], next: GallerySort): Row[] {
+		const max = hallW - 1.3;
+		const out: Row[] = [];
+		for (const row of rows) {
+			const gaps = gapsOf(row, next);
+			let cur: Unit[] = [];
+			let w = 0;
+			let part = 1;
+			const push = () => {
+				out.push({ ...row, en: part > 1 ? `${row.en} · ${part}` : row.en, ko: part > 1 ? `${row.ko} · ${part}` : row.ko, units: cur });
+				part++;
+				cur = [];
+				w = 0;
+			};
+			row.units.forEach((u, i) => {
+				const gap = cur.length ? gaps[i] : 0;
+				if (cur.length && w + gap + u.width > max) push();
+				w += (cur.length ? gaps[i] : 0) + u.width;
+				cur.push(u);
+			});
+			if (cur.length || !row.units.length) push();
+		}
+		return out;
+	}
 	function rowsFor(sort: GallerySort): Row[] {
-		return pad(groupsFor(sort));
+		return pad(layout === 'stairs' ? wrap(groupsFor(sort), sort) : groupsFor(sort));
 	}
 	/** Only the one-of-a-kind pieces (named people, single relics) stand while this is on. */
 	let only = cfg.start?.only ?? false;
 	function groupsFor(sort: GallerySort): Row[] {
-		const units = only ? allUnits.filter((u) => u.ex.unique) : allUnits;
+		const units = only ? allUnits.filter((u) => isUnique(u.ex)) : allUnits;
 		if (sort === 'category') {
 			return CATEGORY_ORDER.map((c) => ({
 				...CATEGORIES[c],
@@ -758,9 +1012,37 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				en: row.en,
 				ko: row.ko,
 				units: units
-					.filter((u) => !!u.ex.unique === row.unique && row.categories.includes(u.ex.category))
+					.filter((u) => isUnique(u.ex) === row.unique && row.categories.includes(u.ex.category))
 					.sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
 			}));
+		}
+		if (sort === 'tier' && cfg.tiers) {
+			const tiers = cfg.tiers;
+			return (['relic', 'item', 'object'] as Tier[]).map((t) => ({
+				en: tiers[t].en,
+				ko: tiers[t].ko,
+				units: units.filter((u) => tierOf(u.ex) === t).sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
+			}));
+		}
+		if (sort === 'owner' && cfg.owners) {
+			// each person's own things stand together under their name, a nation (or a row of them) to a row; what belongs to no one sits this out
+			const who = Object.keys(cfg.owners);
+			const seen = new Set<string>();
+			const out: Row[] = [];
+			for (const spec of cfg.nationRows) {
+				const nations = Array.isArray(spec) ? spec : spec.nations;
+				const key = nations.join('+');
+				if (seen.has(key)) continue;
+				seen.add(key);
+				const mine = units.filter((u) => u.ex.owner && nations.includes(u.ex.nation));
+				const present = nations.filter((n) => mine.some((u) => u.ex.nation === n));
+				out.push({
+					en: present.map((n) => NATIONS[n].en).join(' · '),
+					ko: present.map((n) => NATIONS[n].ko).join(' · '),
+					units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || who.indexOf(a.ex.owner!) - who.indexOf(b.ex.owner!) || categoryRank(a.ex.category) - categoryRank(b.ex.category) || rankOf(a) - rankOf(b))
+				});
+			}
+			return out.filter((row) => row.units.length);
 		}
 		if (sort === 'gender' && cfg.genderRows) {
 			return cfg.genderRows.map((row) => ({
@@ -799,6 +1081,31 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			};
 		});
 	}
+
+	// the terraces are as many as the longest sort needs once its long rows have carried over
+	let layout: HallLayout = 'stairs';
+	let rowCount = 0;
+	{
+		const was = only;
+		only = false;
+		rowCount = Math.max(...sorts.map((so) => wrap(groupsFor(so), so).length), 1);
+		only = was;
+	}
+	const ROW_Z = Array.from({ length: rowCount }, (_, i) => -i * pitch);
+	const ROW_Y = Array.from({ length: rowCount }, (_, i) => 0.06 + i * step);
+
+	// Open terraces, one row to a step, so every row is seen over the one in front; they go when the hall stands as rooms
+	const BACK = ROW_Z[rowCount - 1] - 1.5;
+	const terraceB = new Builder();
+	box(terraceB, 'stone', at(0, 0.03, (3.4 + BACK - 1.5) / 2), 0, 0, 0, hallW + 2.4, 0.06, 3.4 - (BACK - 1.5), { bevel: 0.03 });
+	for (let i = 1; i < ROW_Z.length; i++) {
+		const front = ROW_Z[i] + 0.82;
+		box(terraceB, 'stone', at(0, (ROW_Y[i - 1] + ROW_Y[i]) / 2, (front + BACK) / 2), 0, 0, 0, hallW, ROW_Y[i] - ROW_Y[i - 1], front - BACK, { bevel: 0.02 });
+	}
+	const terraces = terraceB.build(s.p);
+	terraces.name = 'terraces';
+	group.add(terraces);
+
 
 	// Row titles on tall standing banners at the left end of each row, the Korean written down the
 	// banner and the English across its foot; they fade out, change and fade back on a re-sort
@@ -970,9 +1277,6 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		...ROW_Z.map((z, r): View => ({ id: `row-${r}`, en: '', ko: '', pos: [0, 3, z + 5], target: [0, ROW_Y[r] + 1.1, z], fov: 38 }))
 	];
 	const STAIRS_BOARD = { ...views[0] };
-	// the building from its forecourt, roof and all
-	const outside: View = { id: 'outside', en: 'The museum', ko: '박물관', pos: [14, 9, 40], target: [0, 3, 0], fov: 42 };
-	views.push(outside);
 
 	function frameRows(rows: { en: string; ko: string; units: Unit[] }[], widths: number[]): void {
 		rows.forEach((row, r) => {
@@ -1004,17 +1308,17 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	// a slim lacquered banner at the left of each family of two or more in a row, its name written down
 	// it as the row banners are; it fades with them and moves while they are out
-	type FamilyPlace = { family: string; nation: Nation; x: number; y: number; z: number; r: number };
+	type FamilyPlace = { family: string; nation: Nation; x: number; y: number; z: number; r: number; owner: boolean };
 	const signs = new Map<string, THREE.Group>();
 	const SIGN_H = 1.3;
 	const SCW = 160;
 	const SCH = Math.round((SCW * SIGN_H) / SIGN_W);
-	function signFor(family: string, nation: Nation, r: number): THREE.Group {
+	function signFor(family: string, nation: Nation, r: number, owner: boolean): THREE.Group {
 		// one per row: a family can stand in two rows of the same nation
-		const key = `${r}:${nation}:${family}`;
+		const key = `${owner ? 'o' : 'f'}:${r}:${nation}:${family}`;
 		let p = signs.get(key);
 		if (p) return p;
-		const name = cfg.families?.[family] ?? { en: family, ko: family };
+		const name = (owner ? cfg.owners?.[family] : cfg.families?.[family]) ?? { en: family, ko: family };
 		const [c, cg] = paintCanvas(SCW, SCH);
 		cg.fillStyle = '#121114';
 		cg.fillRect(0, 0, SCW, SCH);
@@ -1069,12 +1373,12 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		return p;
 	}
 	/** Where each family of two or more stands in the rows: just left of its first stand, and the row. */
-	function familyPlaces(rows: Row[]): FamilyPlace[] {
+	function familyPlaces(rows: Row[], next: GallerySort): FamilyPlace[] {
 		const out: FamilyPlace[] = [];
 		rows.forEach((row, r) => {
-			for (const [i, n] of familyRuns(row.units)) {
+			for (const [i, n] of familyRuns(row.units, next)) {
 				const first = row.units[i];
-				if (n > 1) out.push({ family: first.ex.family!, nation: first.ex.nation, x: first.slot.x - first.width / 2 - SIGN_ROOM / 2, y: first.slot.y, z: first.slot.z, r });
+				if (n >= clanMin(next)) out.push({ family: clanOf(first.ex, next), nation: first.ex.nation, x: first.slot.x - first.width / 2 - SIGN_ROOM / 2, y: first.slot.y, z: first.slot.z, r, owner: next === 'owner' });
 			}
 		});
 		return out;
@@ -1082,7 +1386,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	function placePlaques(places: FamilyPlace[]): void {
 		for (const p of signs.values()) p.visible = false;
 		for (const at of places) {
-			const p = signFor(at.family, at.nation, at.r);
+			const p = signFor(at.family, at.nation, at.r, at.owner);
 			p.position.set(at.x, at.y, at.z - 0.1);
 			p.visible = true;
 		}
@@ -1102,19 +1406,22 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			if (i === 0) return 0;
 			const before = row.units[i - 1].ex;
 			if (before.group !== u.ex.group) return CORNER_GAP;
-			if (next === 'nation' && before.nation === u.ex.nation && (before.family ?? '') !== (u.ex.family ?? '')) return FAMILY_GAP;
-			return (next === 'nation' && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
+			if ((next === 'nation' || next === 'owner') && before.nation === u.ex.nation && clanOf(before, next) !== clanOf(u.ex, next)) return FAMILY_GAP;
+			return ((next === 'nation' || next === 'owner') && before.nation !== u.ex.nation) || ((next === 'kind' || next === 'gender' || next === 'tier') && before.category !== u.ex.category) ? GROUP_GAP : GAP;
 		});
 		// a family of two or more keeps room at its left for its banner
-		if (next === 'nation') for (const [i, n] of familyRuns(row.units)) if (n > 1) gaps[i] += SIGN_ROOM;
+		if (next === 'nation' || next === 'owner') for (const [i, n] of familyRuns(row.units, next)) if (n >= clanMin(next)) gaps[i] += SIGN_ROOM;
 		return gaps;
 	}
 
 	type Room = { en: string; ko: string; x: number; z: number; w: number; d: number; count: number };
-	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; walls: [number, number, number, number][] };
+	/** `sections` are the floor rectangles of the open layout: x, z of the back-left corner, width and depth. */
+	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; sections: [number, number, number, number][] };
 
 	/** The front of the building, where its doors are: the same under either layout. */
-	const FRONT = 9.6;
+	const FRONT = 13;
+	/** Clear floor between what stands and the walls, so the room is never tight round its pieces. */
+	const MARGIN = 6.5;
 	/** The terraces: one row to a step, each row centred. */
 	function placeStairs(rows: Row[], next: GallerySort): Placement {
 		const slots = new Map<Unit, THREE.Vector3>();
@@ -1123,6 +1430,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const widths: number[] = [];
 		rows.forEach((row, r) => {
 			const gaps = gapsOf(row, next);
+			// a row's first stand keeps no gap before it but the room its banner needs
+			if (gaps.length) gaps[0] = gaps[0] >= SIGN_ROOM ? SIGN_ROOM : 0;
 			const total = row.units.reduce((sum, u, i) => sum + u.width + gaps[i], 0);
 			widths.push(total);
 			let x = -total / 2;
@@ -1134,32 +1443,35 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			rooms.push({ en: row.en, ko: row.ko, x: -Math.max(total, 1) / 2 - 0.4, z: ROW_Z[r] - 0.6, w: Math.max(total, 1) + 0.8, d: 1.2, count: row.units.length });
 			spots.push([Math.max(-hallW / 2 + 0.45, -total / 2 - 0.62), ROW_Y[r], ROW_Z[r]]);
 		});
-		return { slots, rooms, spots, widths, walls: [] };
+		return { slots, rooms, spots, widths, sections: [] };
 	}
 
-	/** Rooms on one floor: a row to a room, the rooms in a grid behind a lobby, a corridor before each line of rooms. */
+	/**
+	 * One open floor: a row to a section, each a rectangle of dark stone let into the floor with its
+	 * pieces in lines across it and its banner at the back corner. No walls stand between them, only
+	 * aisles; three or fewer sections stand side by side, more stand in a grid behind the lobby.
+	 */
 	const ROOM_W = cfg.roomW ?? 10.4;
 	const LINE = Math.max(1.5, pitch);
-	const CORRIDOR = 2.8;
-	const LOBBY = 4.2;
-	const PART = 0.16;
+	const AISLE = 3.6;
+	const LOBBY = 7.5;
 	function placeMuseum(rows: Row[], next: GallerySort): Placement {
 		const slots = new Map<Unit, THREE.Vector3>();
 		const rooms: Room[] = [];
 		const spots: [number, number, number][] = [];
 		const widths: number[] = [];
-		const walls: [number, number, number, number][] = [];
-		const full = rows.filter((row) => row.units.length);
-		const cols = full.length > 6 ? 3 : 2;
-		const total = cols * ROOM_W + (cols - 1) * PART;
-		// each room's pieces break into lines across it, the first line at the back
+		const sections: [number, number, number, number][] = [];
+		const order = rows.map((row, r) => r).filter((r) => rows[r].units.length);
+		const cols = order.length <= 3 ? Math.max(1, order.length) : order.length > 6 ? 3 : 2;
+		const total = cols * ROOM_W + (cols - 1) * AISLE;
+		// each section's pieces break into lines across it, the first line at the back, clear of the banner at its left
 		const lined = rows.map((row) => {
 			const gaps = gapsOf(row, next);
 			const lines: { units: Unit[]; gaps: number[]; w: number }[] = [];
 			let cur = { units: [] as Unit[], gaps: [] as number[], w: 0 };
 			row.units.forEach((u, i) => {
 				const gap = cur.units.length ? gaps[i] : 0;
-				if (cur.units.length && cur.w + gap + u.width > ROOM_W - 1.6) {
+				if (cur.units.length && cur.w + gap + u.width > ROOM_W - 2.6) {
 					lines.push(cur);
 					cur = { units: [], gaps: [], w: 0 };
 				}
@@ -1172,37 +1484,32 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			return lines;
 		});
 		let z = FRONT - LOBBY;
-		const order = rows.map((row, r) => r).filter((r) => rows[r].units.length);
 		for (let at = 0; at < order.length; at += cols) {
 			const line = order.slice(at, at + cols);
-			const depth = Math.max(...line.map((r) => lined[r].length)) * LINE + 2.6;
-			const front = z - CORRIDOR;
+			const depth = Math.max(...line.map((r) => lined[r].length)) * LINE + 1.5;
+			const front = z;
 			const back = front - depth;
 			line.forEach((r, c) => {
-				const x0 = -total / 2 + c * (ROOM_W + PART);
-				const room: Room = { en: rows[r].en, ko: rows[r].ko, x: x0, z: back, w: ROOM_W, d: depth, count: rows[r].units.length };
-				rooms[r] = room;
+				// each section is as wide and as deep as its own lines need, centred in its bay; the sections of a rank share one front line along the aisle
+				widths[r] = Math.max(...lined[r].map((ln) => ln.w), 0);
+				const wide = Math.min(ROOM_W, Math.max(4.4, widths[r] + 2.6));
+				const x0 = -total / 2 + c * (ROOM_W + AISLE) + (ROOM_W - wide) / 2;
+				const own = lined[r].length * LINE + 1.5;
+				const mine = front - own;
+				rooms[r] = { en: rows[r].en, ko: rows[r].ko, x: x0, z: mine, w: wide, d: own, count: rows[r].units.length };
 				lined[r].forEach((ln, li) => {
-					let x = x0 + (ROOM_W - ln.w) / 2;
-					const lz = back + 1.5 + li * LINE;
+					let x = x0 + 1.3 + (wide - 1.9 - ln.w) / 2;
+					const lz = mine + 1.0 + li * LINE;
 					ln.units.forEach((u, i) => {
 						x += ln.gaps[i];
 						slots.set(u, new THREE.Vector3(x + u.width / 2, ROW_Y[0], lz));
 						x += u.width;
 					});
 				});
-				widths[r] = Math.max(...lined[r].map((ln) => ln.w), 0);
-				spots[r] = [x0 + 0.6, ROW_Y[0], back + 0.45];
-				// its back wall, its west wall, the east wall for the last in the line, and a front wall with a door in it
-				walls.push([x0 + ROOM_W / 2, back - PART / 2, ROOM_W + PART * 2, PART]);
-				walls.push([x0 - PART / 2, back + depth / 2, PART, depth]);
-				if (c === line.length - 1) walls.push([x0 + ROOM_W + PART / 2, back + depth / 2, PART, depth]);
-				const door = 2.6;
-				const side = (ROOM_W - door) / 2;
-				walls.push([x0 + side / 2, front - PART / 2, side, PART]);
-				walls.push([x0 + ROOM_W - side / 2, front - PART / 2, side, PART]);
+				spots[r] = [x0 + 0.62, ROW_Y[0], mine + 0.5];
+				sections.push([x0, mine, wide, own]);
 			});
-			z = back - PART;
+			z = back - AISLE;
 		}
 		rows.forEach((row, r) => {
 			if (!rooms[r]) {
@@ -1211,22 +1518,21 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				widths[r] = 0;
 			}
 		});
-		return { slots, rooms, spots, widths, walls };
+		return { slots, rooms, spots, widths, sections };
 	}
 	const footOf = (P: Placement, lay: HallLayout): Foot => {
-		if (lay === 'stairs') return { x0: -hallW / 2 - 1.6, x1: hallW / 2 + 1.6, z0: BACK - 2, z1: FRONT };
+		if (lay === 'stairs') return { x0: -hallW / 2 - MARGIN, x1: hallW / 2 + MARGIN, z0: BACK - MARGIN, z1: FRONT };
 		let x = 0;
-		let z0 = FRONT - LOBBY - CORRIDOR;
+		let z0 = FRONT - LOBBY;
 		for (const r of P.rooms) {
 			if (!r.count) continue;
 			x = Math.max(x, Math.abs(r.x), Math.abs(r.x + r.w));
 			z0 = Math.min(z0, r.z);
 		}
-		return { x0: -x - 1.2, x1: x + 1.2, z0: z0 - 1.6, z1: FRONT };
+		return { x0: -x - MARGIN, x1: x + MARGIN, z0: z0 - MARGIN, z1: FRONT };
 	};
 	const unionFoot = (a: Foot, b: Foot): Foot => ({ x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1), z0: Math.min(a.z0, b.z0), z1: Math.max(a.z1, b.z1) });
 
-	let layout: HallLayout = 'stairs';
 	let placed: Placement | null = null;
 	let placedRows: Row[] = [];
 	/** The building's floor under each layout, wide enough for every sort. */
@@ -1251,7 +1557,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				order++;
 			});
 		});
-		raisePartitions(P.walls);
+		laySections(P.sections);
 		const widths = P.widths;
 		// the rest sink under the floor where they stand, and come up again in their new places
 		const standing = new Set(rows.flatMap((row) => row.units));
@@ -1277,7 +1583,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		if (layout === 'museum') frameRooms(P.rooms);
 		else frameRows(rows, widths);
 		frameBoard();
-		const places = next === 'nation' ? familyPlaces(rows) : [];
+		const places = next === 'nation' || next === 'owner' ? familyPlaces(rows, next) : [];
 		if (jump) {
 			paintTitles(rows, P.spots);
 			placePlaques(places);
@@ -1293,25 +1599,33 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	}
 	/* ------------------------------------------------------------ the building */
 
-	// A modern museum in the manner of the Blue House: white marble walls and columns, a broad hip-and-gable
-	// roof of blue-glazed tile, glass across the front. Inside, grey walls and a polished grey floor.
-	const wallGray = new THREE.MeshStandardMaterial({ color: '#7f848b', roughness: 0.85, metalness: 0 });
-	const marble = new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 0.34, metalness: 0, roughnessMap: kit.wornR });
-	const floorMat = new THREE.MeshStandardMaterial({ color: '#a6a5a2', roughness: 0.26, metalness: 0.04 });
+	// A modern museum in the manner of the Blue House: white marble walls and columns under a broad
+	// hip-and-gable roof of blue-glazed tile, glass across the front. Inside, one tall room: a floor of
+	// polished stone slabs, plastered walls over a stone dado with marble pilasters, and a coffered
+	// ceiling of lit panels. The visitor stays in it.
+	const marble = stand.stone;
+	const plaster = new THREE.MeshStandardMaterial({ color: '#efeae0', roughness: 0.92, metalness: 0 });
+	const dado = new THREE.MeshStandardMaterial({ color: '#8f8a80', roughness: 0.5, metalness: 0, roughnessMap: kit.wornR });
+	const floorTex = floorTexture();
+	const floorMat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: floorTex, roughness: 0.22, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.18, envMapIntensity: 0.8 });
+	const rugMat = new THREE.MeshPhysicalMaterial({ color: '#2a2c31', roughness: 0.3, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.6 });
+	const ceilTex = ceilingTexture();
+	const ceilMat = new THREE.MeshBasicMaterial({ map: ceilTex, color: '#f4f1ea' });
+	const beamMat = new THREE.MeshStandardMaterial({ color: '#e6e1d6', roughness: 0.9, metalness: 0 });
+	const leather = new THREE.MeshStandardMaterial({ color: '#3a2a22', roughness: 0.55, metalness: 0 });
 	const glass = new THREE.MeshStandardMaterial({ color: '#cfe4ee', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
 	const frameMat = new THREE.MeshStandardMaterial({ color: '#3b4048', roughness: 0.4, metalness: 0.6 });
-	for (const m of [wallGray, marble, floorMat, glass, frameMat]) m.userData.owned = true;
+	for (const m of [plaster, dado, floorMat, rugMat, ceilMat, beamMat, leather, glass, frameMat, floorTex, ceilTex]) m.userData.owned = true;
 
 	const shell = new THREE.Group();
 	shell.name = 'museum';
 	group.add(shell);
 	const partitions = new THREE.Group();
-	partitions.name = 'rooms';
+	partitions.name = 'sections';
 	group.add(partitions);
 	let roofGroup: THREE.Group | null = null;
-	/** Glass and roof show only from outside: inside, the hall is open to the light. */
-	let skin: THREE.Object3D[] = [];
-	let shellAt = { x: 0, z: 0, reach: 20 };
+	/** The room the camera keeps to: the inside of the walls, under the ceiling. */
+	let room: { min: [number, number, number]; max: [number, number, number] } | null = null;
 
 	function slab(parent: THREE.Group, mat: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number): THREE.Mesh {
 		const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -1323,6 +1637,24 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		parent.add(m);
 		return m;
 	}
+	/** Lay a box's texture at a true size on the floor or a wall, `per` metres to a repeat. */
+	function tileUV(mesh: THREE.Mesh, per: number): THREE.Mesh {
+		const g = mesh.geometry as THREE.BoxGeometry;
+		const { width: w, height: h, depth: d } = g.parameters;
+		const uv = g.attributes.uv;
+		// faces in order: +x, -x, +y, -y, +z, -z, four corners each
+		const size: [number, number][] = [
+			[d, h],
+			[d, h],
+			[w, d],
+			[w, d],
+			[w, h],
+			[w, h]
+		];
+		for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) uv.setXY(f * 4 + i, (uv.getX(f * 4 + i) * size[f][0]) / per, (uv.getY(f * 4 + i) * size[f][1]) / per);
+		uv.needsUpdate = true;
+		return mesh;
+	}
 	function clear(parent: THREE.Object3D): void {
 		for (const c of [...parent.children]) {
 			parent.remove(c);
@@ -1330,29 +1662,85 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		}
 	}
 
-	/** Partition walls between the rooms, a little lower than the outer walls. */
-	function raisePartitions(walls: [number, number, number, number][]): void {
+	/** The open floor's sections: a rectangle of dark polished stone let into the floor under each group, edged in brass. */
+	function laySections(sections: [number, number, number, number][]): void {
 		clear(partitions);
-		for (const [x, z, w, d] of walls) slab(partitions, wallGray, x, 1.75, z, w, 3.5, d);
+		const y = ROW_Y[0];
+		for (const [x, z, w, d] of sections) {
+			slab(partitions, rugMat, x + w / 2, y + 0.004, z + d / 2, w, 0.012, d);
+			const t = 0.045;
+			for (const [bx, bz, bw, bd] of [
+				[x + w / 2, z - t / 2, w + 2 * t, t],
+				[x + w / 2, z + d + t / 2, w + 2 * t, t],
+				[x - t / 2, z + d / 2, t, d],
+				[x + w + t / 2, z + d / 2, t, d]
+			])
+				slab(partitions, stand.brass, bx, y + 0.006, bz, bw, 0.014, bd);
+		}
 	}
 
 	/** A run of glass between columns, the door left open in the middle when `door` is set. */
-	function glazed(parent: THREE.Group, x0: number, x1: number, z: number, h: number, along: 'x' | 'z', door: boolean, sky: THREE.Object3D[]): void {
+	function glazed(parent: THREE.Group, x0: number, x1: number, z: number, h: number, along: 'x' | 'z', door: boolean): void {
 		const len = Math.abs(x1 - x0);
 		const n = Math.max(2, Math.round(len / 3.4));
 		const step = len / n;
 		for (let i = 0; i <= n; i++) {
 			const t = Math.min(x0, x1) + i * step;
-			const col = along === 'x' ? slab(parent, marble, t, h / 2, z, 0.6, h, 0.6) : slab(parent, marble, z, h / 2, t, 0.6, h, 0.6);
-			col.castShadow = false;
+			if (along === 'x') slab(parent, marble, t, h / 2, z, 0.6, h, 0.6);
+			else slab(parent, marble, z, h / 2, t, 0.6, h, 0.6);
 		}
 		for (let i = 0; i < n; i++) {
 			const mid = Math.min(x0, x1) + (i + 0.5) * step;
 			if (door && Math.abs(mid) < step * 0.6) continue;
-			const pane = along === 'x' ? slab(parent, glass, mid, h / 2, z, step - 0.6, h - 0.2, 0.04) : slab(parent, glass, z, h / 2, mid, 0.04, h - 0.2, step - 0.6);
-			sky.push(pane);
-			const rail = along === 'x' ? slab(parent, frameMat, mid, 2.6, z, step - 0.6, 0.06, 0.08) : slab(parent, frameMat, z, 2.6, mid, 0.08, 0.06, step - 0.6);
-			sky.push(rail);
+			if (along === 'x') slab(parent, glass, mid, h / 2, z, step - 0.6, h - 0.2, 0.04);
+			else slab(parent, glass, z, h / 2, mid, 0.04, h - 0.2, step - 0.6);
+			for (const y of [2.6, h * 0.62]) {
+				if (along === 'x') slab(parent, frameMat, mid, y, z, step - 0.6, 0.06, 0.08);
+				else slab(parent, frameMat, z, y, mid, 0.08, 0.06, step - 0.6);
+			}
+		}
+	}
+
+	/** The hall's name in brass on the back wall. */
+	function wallSign(parent: THREE.Group, x: number, y: number, z: number, wide: number): void {
+		if (!cfg.sign) return;
+		const [c, cg] = paintCanvas(2048, 640);
+		cg.clearRect(0, 0, 2048, 640);
+		cg.textAlign = 'center';
+		cg.textBaseline = 'middle';
+		const grad = cg.createLinearGradient(0, 80, 0, 560);
+		grad.addColorStop(0, '#f1d591');
+		grad.addColorStop(0.5, '#c79a45');
+		grad.addColorStop(1, '#e9c777');
+		cg.fillStyle = grad;
+		cg.font = '700 330px "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif';
+		cg.fillText(cfg.sign.ko, 1024, 250);
+		cg.font = '500 92px "Noto Serif", Georgia, serif';
+		const en = cfg.sign.en.toUpperCase().split('').join('  ');
+		cg.fillText(en, 1024, 520);
+		cg.fillRect(724, 440, 600, 5);
+		const tex = new THREE.CanvasTexture(c);
+		tex.colorSpace = THREE.SRGBColorSpace;
+		tex.anisotropy = 8;
+		tex.userData.owned = true;
+		const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.35, metalness: 0.55, emissive: '#6b4f1c', emissiveMap: tex, emissiveIntensity: 0.35, depthWrite: false });
+		mat.userData.owned = true;
+		const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, (wide * 640) / 2048), mat);
+		m.position.set(x, y, z);
+		m.raycast = () => {};
+		parent.add(m);
+	}
+
+	/** A museum bench: a leather seat on a brushed steel frame. */
+	function bench(parent: THREE.Group, x: number, z: number, turn = false): void {
+		const L = 1.9;
+		const D = 0.56;
+		const [sx, sz] = turn ? [D, L] : [L, D];
+		slab(parent, leather, x, 0.06 + 0.4, z, sx, 0.09, sz).castShadow = true;
+		slab(parent, frameMat, x, 0.06 + 0.345, z, sx - 0.04, 0.03, sz - 0.04);
+		for (const e of [-1, 1]) {
+			const leg = turn ? slab(parent, frameMat, x, 0.06 + 0.165, z + e * (L / 2 - 0.12), D - 0.1, 0.33, 0.04) : slab(parent, frameMat, x + e * (L / 2 - 0.12), 0.06 + 0.165, z, 0.04, 0.33, D - 0.1);
+			leg.castShadow = true;
 		}
 	}
 
@@ -1363,42 +1751,61 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			group.remove(roofGroup);
 			roofGroup.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
 		}
-		const sky: THREE.Object3D[] = [];
 		const W = f.x1 - f.x0;
 		const D = f.z1 - f.z0;
 		const cx = (f.x0 + f.x1) / 2;
 		const cz = (f.z0 + f.z1) / 2;
 		const T = 0.5;
-		// a white stylobate, the polished floor on it
+		// a white stylobate, the polished floor on it: slabs a metre and a half square
 		slab(shell, marble, cx, -0.12, cz, W + 2 * T + 2.4, 0.3, D + 2 * T + 2.4);
-		slab(shell, floorMat, cx, -0.02, cz, W, 0.16, D);
+		tileUV(slab(shell, floorMat, cx, -0.02, cz, W, 0.16, D), 3);
 		for (let i = 0; i < 3; i++) slab(shell, marble, cx, -0.2 + i * 0.07, f.z1 + T + 1.2 + (3 - i) * 0.45, 9, 0.14, 0.45);
-		// the back wall: marble outside, grey inside
+		// walls: marble outside; inside, plaster over a stone dado with a brass rail, marble pilasters and a cornice
+		const DADO = 1.05;
+		const inner = (x: number, z: number, w: number, d: number): void => {
+			slab(shell, plaster, x, wallH / 2, z, w, wallH, d);
+			const thick = 0.05;
+			slab(shell, dado, x, DADO / 2 + 0.06, z, w + (w > d ? 0 : thick), DADO, d + (d > w ? 0 : thick));
+			slab(shell, stand.brass, x, DADO + 0.075, z, w + (w > d ? 0 : thick + 0.02), 0.03, d + (d > w ? 0 : thick + 0.02));
+			slab(shell, marble, x, wallH - 0.3, z, w + (w > d ? 0 : 0.16), 0.6, d + (d > w ? 0 : 0.16));
+		};
 		slab(shell, marble, cx, wallH / 2, f.z0 - T / 2, W + 2 * T, wallH, T);
-		slab(shell, wallGray, cx, wallH / 2, f.z0 + 0.03, W, wallH, 0.06);
-		for (const [x, s] of [
+		inner(cx, f.z0 + 0.03, W, 0.06);
+		const pil = (n: number) => Math.max(2, Math.round(n / 6.5));
+		for (let i = 0, n = pil(W); i <= n; i++) slab(shell, marble, f.x0 + (i * W) / n, wallH / 2, f.z0 + 0.14, 0.72, wallH, 0.22);
+		for (const [x, sgn] of [
 			[f.x0, -1],
 			[f.x1, 1]
 		] as [number, number][]) {
-			if (cfg.glassSides) glazed(shell, f.z0, f.z1, x + (s * T) / 2, wallH, 'z', false, sky);
+			if (cfg.glassSides) glazed(shell, f.z0, f.z1, x + (sgn * T) / 2, wallH, 'z', false);
 			else {
-				slab(shell, marble, x + (s * T) / 2, wallH / 2, cz, T, wallH, D);
-				slab(shell, wallGray, x - s * 0.03, wallH / 2, cz, 0.06, wallH, D);
+				slab(shell, marble, x + (sgn * T) / 2, wallH / 2, cz, T, wallH, D);
+				inner(x - sgn * 0.03, cz, 0.06, D);
+				for (let i = 0, n = pil(D); i <= n; i++) slab(shell, marble, x - sgn * 0.14, wallH / 2, f.z0 + (i * D) / n, 0.22, wallH, 0.72);
 			}
 		}
 		// the front: marble columns, glass between, the doors open in the middle
-		glazed(shell, f.x0, f.x1, f.z1 + T / 2, wallH, 'x', true, sky);
+		glazed(shell, f.x0, f.x1, f.z1 + T / 2, wallH, 'x', true);
 		// a marble lintel round the top, which the roof sits on
-		const lintel = [
-			slab(shell, marble, cx, wallH + 0.25, f.z1 + T / 2, W + 2 * T, 0.5, T),
-			slab(shell, marble, cx, wallH + 0.25, f.z0 - T / 2, W + 2 * T, 0.5, T),
-			slab(shell, marble, f.x0 - T / 2, wallH + 0.25, cz, T, 0.5, D),
-			slab(shell, marble, f.x1 + T / 2, wallH + 0.25, cz, T, 0.5, D)
-		];
-		sky.push(lintel[0]);
-		// the roof: blue-glazed tile, hip and gable
+		slab(shell, marble, cx, wallH + 0.25, f.z1 + T / 2, W + 2 * T, 0.5, T);
+		slab(shell, marble, cx, wallH + 0.25, f.z0 - T / 2, W + 2 * T, 0.5, T);
+		slab(shell, marble, f.x0 - T / 2, wallH + 0.25, cz, T, 0.5, D);
+		slab(shell, marble, f.x1 + T / 2, wallH + 0.25, cz, T, 0.5, D);
+		// the ceiling: lit coffers two metres square, with deep beams across the room
+		const lid = tileUV(slab(shell, ceilMat, cx, wallH + 0.03, cz, W, 0.06, D), 2);
+		lid.receiveShadow = false;
+		for (let i = 1, n = Math.max(2, Math.round(D / 6)); i < n; i++) slab(shell, beamMat, cx, wallH - 0.22, f.z0 + (i * D) / n, W, 0.44, 0.34).receiveShadow = false;
+		for (let i = 1, n = Math.max(2, Math.round(W / 8)); i < n; i++) slab(shell, beamMat, f.x0 + (i * W) / n, wallH - 0.16, cz, 0.3, 0.32, D).receiveShadow = false;
+		// the hall's name on the back wall, above the dado
+		wallSign(shell, cx, Math.min(wallH - 2.2, Math.max(4.4, wallH * 0.62)), f.z0 + 0.075, Math.min(13, W * 0.4));
+		// benches in the lobby, either side of the way in, and along the side aisles
+		for (const sgn of [-1, 1]) {
+			bench(shell, cx + sgn * 4.2, f.z1 - 2.6);
+			bench(shell, f.x0 + (sgn > 0 ? W - 1.7 : 1.7), cz + 2, true);
+			bench(shell, f.x0 + (sgn > 0 ? W - 1.7 : 1.7), cz - 5, true);
+		}
+		// the roof: blue-glazed tile, hip and gable; the ridge runs the long way
 		const rb = new Builder();
-		// the ridge runs the long way: a hall deeper than it is wide turns its roof a quarter round
 		const deep = D > W;
 		roof(rb, at(cx, 0, cz, deep ? Math.PI / 2 : 0), { kind: 'hipgable', w: (deep ? D : W) + 2 * T, d: (deep ? W : D) + 2 * T, over: 1.6, y0: wallH + 0.5, h: THREE.MathUtils.clamp(Math.min(W, D) * 0.3, 3, 7.5), tint: '#2d66c4' });
 		roofGroup = rb.build(s.p);
@@ -1408,58 +1815,56 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			o.raycast = () => {};
 		});
 		group.add(roofGroup);
-		sky.push(roofGroup);
-		skin = sky;
-		shellAt = { x: cx, z: cz, reach: Math.max(W, D) * 0.62 + 6 };
-		// the outside view stands off the front corner, far enough to see the roof whole
-		const far = Math.max(W, D) * 1.05 + 14;
-		outside.pos = [cx + far * 0.42, wallH + far * 0.32, f.z1 + far * 0.85];
-		outside.target = [cx, wallH * 0.45, cz + D * 0.1];
+		room = { min: [f.x0 + 0.6, 0.4, f.z0 + 0.6], max: [f.x1 - 0.6, wallH - 0.75, f.z1 - 0.5] };
 	}
 
-	const wallFor = (lay: HallLayout) => (lay === 'stairs' ? ROW_Y[rowCount - 1] + 3.9 : 4.4);
+	const wallFor = (lay: HallLayout) => (lay === 'stairs' ? ROW_Y[rowCount - 1] + 7 : 8.4);
 
-	/** The whole-hall camera for the layout. */
+	/** The whole-hall camera for the layout: from just inside the doors, high under the ceiling. */
 	function frameBoard(): void {
 		const v = views[0];
+		const f = FEET[layout];
+		const D = f.z1 - f.z0;
+		const H = wallFor(layout);
 		if (layout === 'stairs') {
 			v.pos = [...STAIRS_BOARD.pos];
 			v.target = [...STAIRS_BOARD.target];
 			v.fov = STAIRS_BOARD.fov;
 			return;
 		}
-		const f = FEET.museum;
-		const D = f.z1 - f.z0;
-		v.pos = [0, Math.max(13, D * 0.62), f.z1 - 1];
-		v.target = [0, 0, f.z1 - D * 0.58];
-		v.fov = 50;
+		v.pos = [0, H - 1.6, f.z1 - 1.4];
+		v.target = [0, 0.4, f.z1 - D * 0.52];
+		v.fov = 58;
 	}
 
-	/** A room's camera: from the corridor before its door, above the partition, looking in. */
+	/** A section's camera: from the aisle before it, above head height, looking across its lines. */
 	function frameRooms(rooms: Room[]): void {
-		rooms.forEach((room, r) => {
+		const H = wallFor('museum');
+		rooms.forEach((sec, r) => {
 			const v = views[r + 1];
-			v.en = room.count ? room.en : '';
-			v.ko = room.count ? room.ko : '';
-			const cx = room.x + room.w / 2;
-			const front = room.z + room.d;
-			v.pos = [cx, 3.6 + room.d * 0.42, front + 2.2];
-			v.target = [cx, 0.9, room.z + room.d * 0.42];
+			v.en = sec.count ? sec.en : '';
+			v.ko = sec.count ? sec.ko : '';
+			const cx = sec.x + sec.w / 2;
+			const front = sec.z + sec.d;
+			v.pos = [cx, Math.min(H - 1.2, 2.9 + sec.d * 0.3), front + 3.4 + sec.d * 0.2];
+			v.target = [cx, 0.95, sec.z + sec.d * 0.46];
+			v.fov = 46;
 		});
 	}
 
-	// every sort's rooms fit in one building: measure them all once
+	// every sort's sections fit in one building: measure them all once
 	{
 		const was = only;
 		only = false;
 		let m: Foot | null = null;
-		for (const so of ['category', 'nation', 'kind', 'gender'] as GallerySort[]) {
-			if (so === 'gender' && !cfg.genderRows) continue;
+		layout = 'museum';
+		for (const so of sorts) {
 			const f = footOf(placeMuseum(rowsFor(so), so), 'museum');
 			m = m ? unionFoot(m, f) : f;
 		}
+		layout = 'stairs';
 		FEET.museum = m!;
-		FEET.stairs = footOf(placeStairs(rowsFor('category'), 'category'), 'stairs');
+		FEET.stairs = footOf(placeStairs(rowsFor(sorts[0]), sorts[0]), 'stairs');
 		only = was;
 	}
 	raiseShell(FEET.stairs, wallFor('stairs'));
@@ -1467,13 +1872,12 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	arrange(cfg.start?.sort ?? 'category', true);
 
 	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
-	const sorts: GallerySort[] = cfg.sorts ?? (cfg.genderRows ? ['category', 'nation', 'kind', 'gender'] : ['category', 'nation', 'kind']);
-	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category') };
+	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category'), tier: walk(cfg.tiers ? 'tier' : 'category'), owner: walk(cfg.owners ? 'owner' : 'category') };
 
 	const gallery: Gallery = {
 		items: EXHIBITS.map(
 			(ex): GalleryItem => ({
-				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id), kind: walks.kind.indexOf(ex.id), gender: walks.gender.indexOf(ex.id) },
+				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id), kind: walks.kind.indexOf(ex.id), gender: walks.gender.indexOf(ex.id), tier: walks.tier.indexOf(ex.id), owner: walks.owner.indexOf(ex.id) },
 				id: ex.id,
 				en: ex.en,
 				ko: ex.ko,
@@ -1484,9 +1888,11 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				size: ex.size,
 				where: ex.where,
 				note: ex.note,
-				unique: !!ex.unique,
+				unique: isUnique(ex),
 				posed: !!ex.posed,
-				mark: ex.unique ? cfg.marks.unique : cfg.marks.common,
+				mark: cfg.tiers ? { en: cfg.tiers[tierOf(ex)].one, ko: cfg.tiers[tierOf(ex)].ko, seal: cfg.tiers[tierOf(ex)].seal } : ex.unique ? cfg.marks.unique : cfg.marks.common,
+				tier: cfg.tiers ? { id: tierOf(ex), en: cfg.tiers[tierOf(ex)].one, ko: cfg.tiers[tierOf(ex)].ko } : undefined,
+				owner: ex.owner && cfg.owners?.[ex.owner] ? { id: ex.owner, ...cfg.owners[ex.owner] } : undefined,
 				look: ex.look,
 				story: ex.story,
 				board: ex.board,
@@ -1512,8 +1918,6 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			layout = next;
 			terraces.visible = next === 'stairs';
 			raiseShell(FEET[next], wallFor(next));
-			outdoors = null;
-			if (next === 'stairs') raisePartitions([]);
 			arrange(sort);
 		},
 		plan(): HallPlan {
@@ -1643,19 +2047,13 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		windOn = on.wind;
 	};
 
-	// the roof and the glass show from outside; from inside the hall stands open to the light
-	const baseView = site.view;
-	let outdoors: boolean | null = null;
-	site.view = (cam, detail) => {
-		baseView?.(cam, detail);
-		const out = Math.hypot(cam.x - shellAt.x, cam.z - shellAt.z) > shellAt.reach || cam.y > shellAt.reach * 1.4;
-		if (out === outdoors) return;
-		outdoors = out;
-		for (const o of skin) o.visible = out;
-	};
+	// the visitor stays in the room: the scene keeps the camera inside these walls and under this ceiling
+	site.bounds = () => room;
 
 	site.tick = (t, dt) => {
 		baseTick(t, dt);
+		// the site rises out of the ground when it opens; the roof comes up through the room, so it waits until the walls stand
+		if (roofGroup) roofGroup.visible = s.p.rise.uRise.value >= 1;
 		const d = Math.max(0, Math.min(0.1, dt));
 		WIND.t.value = t;
 		WIND.k.value += ((windOn ? 1 : 0) - WIND.k.value) * Math.min(1, d * 1.6);

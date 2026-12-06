@@ -192,7 +192,7 @@ const RELIC_DEFS: RelicDef[] = [
 		board: '/obj_jumong_bow.png',
 		build: 'Mulberry recurve, dark grain, a red-wrapped grip and trailing red tip-ribbons; tan quiver wrapped in red cloud-pattern. The limb that will not bend for another man’s hands.',
 		tagline: 'Tabal could not pull the string. A merchant’s son, centuries later, could.',
-		arc: 'Haemosu’s son carries it before the river of turtles. Tabal’s hall puts it in the chieftain’s hands and the limb does him no courtesy. Later halls hang it in the Holy King’s shrine. Gesomun kneels under it after the banquet and does not touch the string. When Pyongyang falls the bow is among what the north cannot keep, and it comes south. Two hundred years after Munmu it is on a stand at Songak. Men who claim Goguryeo’s blood try it and fail. Wang Geon strings it and draws it. That is the God King’s proof, and it is a man’s proof. 용광검 stays with the sun. 사인검 stays in a Silla tomb. The Iron Helmet of Chunjiwang stays in heaven. The completing king bends the one limb a hall once could not bend.',
+		arc: 'Haemosu’s son carries it before the river of turtles. Tabal’s hall puts it in the chieftain’s hands and the limb does him no courtesy. Later halls hang it in the Holy King’s shrine. Gesomun kneels under it after the banquet and does not touch the string. When Pyongyang falls the bow is among what the north cannot keep, and it comes south. Two hundred years after Munmu it is on a stand at Songak. Men who claim Goguryeo’s blood try it and fail. Wang Geon strings it and draws it. That is the God King’s proof, and it is a man’s proof. 용광검 stays with the sun. 보검 stays in a Silla tomb. The Iron Helmet of Chunjiwang stays in heaven. The completing king bends the one limb a hall once could not bend.',
 		owners: ['jumong', 'wanggun'],
 		ownersLabel: 'Drawn by',
 		events: [
@@ -335,35 +335,28 @@ const RELIC_DEFS: RelicDef[] = [
 	},
 	{
 		id: 'yushin-treasure-sword',
-		object: 'Tiger Sword',
+		object: 'Treasure Sword',
 		of: 'Yushin',
-		ko: '사인검',
-		hanja: '四寅劍',
-		altNames: [
-			'사인검',
-			'四寅劍',
-			'Tiger Sword of Yushin',
-			'the Tiger Sword',
-			'Saingeom',
-			'Treasure Sword',
-			'이성보검',
-			'二星寶劍'
-		],
+		koOf: '유신',
+		koObject: '보검',
+		hanjaOf: '庾信',
+		hanjaObject: '寶劍',
+		altNames: ['보검', '寶劍', 'Treasure Sword of Yushin', 'the Treasure Sword', 'Treasure Sword', '유신의 보검', '김유신 보검', '이성보검', '二星寶劍'],
 		kingdom: 'silla',
 		color: '#2A5FB8',
-		title: 'Ritual tiger blade of the Kim house',
+		title: 'Ritual blade of the Kim house',
 		board: '/obj_treasure_sword.png',
 		build:
-			'A straight ritual sword with a snarling tiger’s head for a pommel, gold on the guard and collar, a long dark blade. 사인검 — the Tiger Sword. Four tiger hours in the name; one tiger in the steel.',
+			'A straight double-edged ritual sword of blued steel: Gaya’s twin fish in the ring, a lotus guard, tiger stripes chased round a rose-gold grip, the Seven Stars let into the blade in gold. 보검 — the Treasure Sword. The house’s treasure, not its edge.',
 		tagline: 'The fish sword fights. This one keeps the house. The tomb keeps both names quiet.',
-		arc: 'The chronicle’s ring-pommel fish sword is the blade a hand draws. 사인검 is the ritual steel that sits beside it — tiger in the pommel, four tiger hours in the name, the house’s blade when a mudang or a marshal needs more than an edge. Muryuk keeps the house. Seohyun keeps the blue. Yushin wears the fish into Hwangsan and leaves the Tiger Sword for the rites that outlast a campaign. When he is buried at Gumsan the Tiger Sword goes in with the honours of a king. Songak does not send for it. The completing proof is a bow in another shrine.',
+		arc: 'The chronicle’s ring-pommel fish sword is the blade a hand draws. The Treasure Sword, 보검, is the ritual steel that sits beside it — tiger stripes on the grip, seven stars in the blade, the house’s blade when a mudang or a marshal needs more than an edge. Muryuk keeps the house. Seohyun keeps the blue. Yushin wears the fish into Hwangsan and leaves the Treasure Sword for the rites that outlast a campaign. When he is buried at Gumsan the Treasure Sword goes in with the honours of a king. Songak does not send for it. The completing proof is a bow in another shrine.',
 		owners: ['muryuk', 'seohyeon', 'yushin'],
 		ownersLabel: 'Kept by',
 		events: [
-			{ year: 532, where: 'Gaya, then Surabol', label: 'The house keeps a tiger blade beside the fish sword.' },
-			{ year: 595, where: 'Surabol', label: 'Seohyun’s keeping. The tiger stays on the stand.' },
-			{ year: 660, where: 'Hwangsan Field', label: 'Yushin draws the fish. The Tiger Sword waits for the rite.' },
-			{ year: 673, where: 'Gumsan', label: 'Buried with him as 사인검, the Tiger Sword. It is not taken to Songak.' }
+			{ year: 532, where: 'Gaya, then Surabol', label: 'The house keeps a treasure blade beside the fish sword.' },
+			{ year: 595, where: 'Surabol', label: 'Seohyun’s keeping. The treasure stays on the stand.' },
+			{ year: 660, where: 'Hwangsan Field', label: 'Yushin draws the fish. The Treasure Sword waits for the rite.' },
+			{ year: 673, where: 'Gumsan', label: 'Buried with him as 보검, the Treasure Sword. It is not taken to Songak.' }
 		]
 	},
 	{

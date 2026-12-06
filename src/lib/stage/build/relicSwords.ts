@@ -900,9 +900,9 @@ export function pommelRack(mats: RelicMats): THREE.Group {
 	]);
 }
 
-/* ------------------------------------------------------------------ the Tiger Sword of Yushin */
+/* ------------------------------------------------------------------ the Treasure Sword of Yushin */
 
-/** The saingeom's incantation, read down the blade in gold. */
+/** The sword's incantation, read down the blade in gold: the text the later Joseon tiger swords (사인검) carry. */
 const SAINGEOM_TEXT = '乾降精坤援靈日月象岡澶形撝雷電運玄坐推山惡玄斬貞';
 
 /**
@@ -935,14 +935,14 @@ function hangingRibbon(at: THREE.Vector3, drop: number, width: number, lean: num
 }
 
 /**
- * Tiger Sword of Yushin (사인검, `obj_treasure_sword.png`). The Kim line's fish sword made a king's: a
+ * Treasure Sword of Yushin (보검, `obj_treasure_sword.png`). The Kim line's fish sword made a king's: a
  * straight double-edged blade of blued steel with bright edges, the Seven Stars of the Dipper let into
  * one face in gold and joined by a gold line, and the sword's incantation down the other. Gaya's twin
  * fish stand in the ring and again in a gold roundel at the root of the blade. A lotus cup of two rows
  * of petals guards the hand, the grip is rose gold chased with tiger stripes, and ribbons of Silla blue
  * are tied at the guard and through the ring.
  */
-export function tigerSword(mats: RelicMats): THREE.Group {
+export function treasureSword(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-saingeom';
 	const gold = mats.gold;

@@ -768,10 +768,10 @@ export function incenseBurner(mats: RelicMats): THREE.Group {
 
 /* ------------------------------------------------------------------ Gaya stoneware */
 
-type Window = { y0: number; y1: number; count: number; turn?: number; half: (f: number) => number; lean?: number };
+export type Window = { y0: number; y1: number; count: number; turn?: number; half: (f: number) => number; lean?: number };
 
 /** A thrown pot wall from a profile, with openings cut through it (투창). Inner and outer skins, so the cuts show a thickness. */
-function thrown(profile: Pt[], mat: THREE.Material, windows: Window[] = [], wall = 0.004): THREE.Group {
+export function thrown(profile: Pt[], mat: THREE.Material, windows: Window[] = [], wall = 0.004): THREE.Group {
 	const g = new THREE.Group();
 	const curve = new THREE.SplineCurve(profile.map(([r, y]) => new THREE.Vector2(r, y)));
 	const ROWS = 72;
@@ -823,7 +823,7 @@ function thrown(profile: Pt[], mat: THREE.Material, windows: Window[] = [], wall
 }
 
 /** A raised cordon round a pot. */
-function cordon(r: number, y: number, mat: THREE.Material, tube = 0.0018): THREE.Mesh {
+export function cordon(r: number, y: number, mat: THREE.Material, tube = 0.0018): THREE.Mesh {
 	const m = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 96), mat);
 	m.rotation.x = Math.PI / 2;
 	m.position.y = y;
