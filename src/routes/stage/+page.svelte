@@ -30,7 +30,8 @@
 		{ id: 'kind', en: 'Relics', ko: '유일품·일반', icon: 'verified' },
 		{ id: 'gender', en: 'Gender', ko: '성별', icon: 'wc' },
 		{ id: 'tier', en: 'Tier', ko: '유물·소지품·기물', icon: 'workspaces' },
-		{ id: 'owner', en: 'Person', ko: '인물별', icon: 'person' }
+		{ id: 'owner', en: 'Person', ko: '인물별', icon: 'person' },
+		{ id: 'truth', en: 'Fact', ko: '사실·창작', icon: 'fact_check' }
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
@@ -251,6 +252,10 @@
 	let only = $state(false);
 	/** The figures of the dress hall stand in their signature poses: Gyebek's reversed sword, Gesomun's two blades, the Furies together. */
 	let poses = $state(false);
+	/** Every sword in its scabbard, or drawn and stood beside it. */
+	let sheathed = $state(false);
+	/** The open hall has swords with scabbards, so the toggle has something to show. */
+	let hasSheaths = $state(false);
 	/** The figures stand each at their own height (Sunduk at 1.57 m, Mujangsung at 2.5 m), not all at one. */
 	let heights = $state(false);
 	/** The open hall's figures differ in height, so the toggle has something to show. */
@@ -260,7 +265,7 @@
 	/** How the open hall stands when opened, so the link carries only what the visitor changed. */
 	let hallStart = $state.raw<{ sort: GallerySort; only: boolean } | null>(null);
 	/** Sort, filter and poses named in the link (`?sort=nation&only=0&poses=1`), applied once the hall stands. */
-	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean; layout?: HallLayout } = {};
+	let linkedHall: { sort?: string; only?: boolean; poses?: boolean; heights?: boolean; sheathed?: boolean; layout?: HallLayout } = {};
 	/** The sorts the open hall offers: a hall of dress adds one by gender. */
 	let offered = $state.raw<GallerySort[]>(['category', 'nation', 'kind']);
 	let selected = $state<string | null>(null);
@@ -430,6 +435,9 @@
 					...(gallery && items.some((x) => x.posed)
 						? [{ id: 'poses', en: 'Poses', icon: 'accessibility_new', on: poses, title: 'Signature poses: each figure as it is known, and the groups that stand together', flip: () => (poses = !poses) }]
 						: []),
+					...(gallery && hasSheaths
+						? [{ id: 'sheaths', en: 'Sheaths', icon: 'swords', on: sheathed, title: sheathed ? 'Every sword in its scabbard' : 'Each sword drawn, its scabbard beside it; turn on to sheathe them', flip: () => (sheathed = !sheathed) }]
+						: []),
 					...(gallery && hasHeights
 						? [{ id: 'heights', en: 'Heights', icon: 'height', on: heights, title: heights ? 'Each figure at its own height: Sunduk 1.57 m, the Furies 2 m, Mujangsung 2.5 m' : 'Every figure at one height; turn on to stand each at its own', flip: () => (heights = !heights) }]
 						: []),
@@ -567,6 +575,7 @@
 			if (only !== hallStart.only) qs += `&only=${only ? 1 : 0}`;
 			if (poses) qs += '&poses=1';
 			if (heights) qs += '&heights=1';
+			if (sheathed) qs += '&sheathed=1';
 			if (layout !== 'stairs') qs += `&layout=${layout}`;
 		}
 		replaceState(resolve(`/stage?${qs}`), {});
@@ -574,7 +583,7 @@
 
 	// the hall's sort, filter and poses ride in the link, so it opens again as it was left
 	$effect(() => {
-		void [sort, only, poses, heights, layout];
+		void [sort, only, poses, heights, sheathed, layout];
 		untrack(() => {
 			if (gallery && hallStart && !scene) writeUrl(null);
 		});
@@ -677,6 +686,7 @@
 				only: params.has('only') ? params.get('only') !== '0' : undefined,
 				poses: params.has('poses') ? params.get('poses') !== '0' : undefined,
 				heights: params.has('heights') ? params.get('heights') !== '0' : undefined,
+				sheathed: params.has('sheathed') ? params.get('sheathed') !== '0' : undefined,
 				layout: params.get('layout') === 'museum' ? 'museum' : params.get('layout') === 'stairs' ? 'stairs' : undefined
 			};
 		}
@@ -756,6 +766,7 @@
 				{only}
 				{poses}
 				{heights}
+				{sheathed}
 				{selected}
 				{inset}
 				{cast}
@@ -773,6 +784,7 @@
 					items = info?.gallery?.items ?? [];
 					plan = info?.gallery?.plan ?? null;
 					hasHeights = !!info?.gallery?.heights;
+					hasSheaths = !!info?.gallery?.sheaths;
 					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
 					untrack(() => {
@@ -787,6 +799,7 @@
 							only = linkedHall.only ?? start.only;
 							if (linkedHall.poses != null) poses = linkedHall.poses;
 							if (linkedHall.heights != null) heights = linkedHall.heights;
+							if (linkedHall.sheathed != null) sheathed = linkedHall.sheathed;
 							if (linkedHall.layout) layout = linkedHall.layout;
 							linkedHall = {};
 						} else if (!next.includes(sort)) sort = start?.sort ?? 'category';

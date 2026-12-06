@@ -32,6 +32,7 @@
 		only = false,
 		poses = false,
 		heights = false,
+		sheathed = false,
 		selected = null,
 		inset,
 		onselect,
@@ -69,6 +70,7 @@
 		poses?: boolean;
 		/** Gallery sites: every figure at its own height, not all alike. */
 		heights?: boolean;
+		sheathed?: boolean;
 		selected?: string | null;
 		inset?: StageInset;
 		onselect?: (id: string | null) => void;
@@ -118,6 +120,7 @@
 				{only}
 				{poses}
 				{heights}
+				{sheathed}
 				{selected}
 				{inset}
 				{onselect}

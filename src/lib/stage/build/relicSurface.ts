@@ -870,16 +870,28 @@ export type FeatherOpts = {
 	quill: THREE.Material;
 	camber?: number;
 	twist?: number;
+	/** `strip` keeps the vane one width from root to tip; the default gives it a feather's outline. */
+	outline?: 'feather' | 'strip';
 	/** Tip travel in metres at full wind. */
 	sway?: number;
 };
+
+/**
+ * A feather's width along its length, as a fraction of its widest: the bare quill at the root, the vane
+ * opening quickly to its full width a quarter of the way up, holding it, then closing to a rounded point.
+ */
+export function featherOutline(t: number): number {
+	const open = t < 0.06 ? 0.08 : 0.08 + 0.92 * Math.pow(Math.min(1, (t - 0.06) / 0.2), 0.7);
+	const close = t > 0.58 ? Math.sqrt(Math.max(0.012, 1 - Math.pow((t - 0.58) / 0.42, 2))) : 1;
+	return open * close;
+}
 
 /** One real feather: a cambered vane cut out by its barbs, on a tapering quill. Both move together. */
 export function feather(o: FeatherOpts): THREE.Group {
 	const g = new THREE.Group();
 	const sway = o.sway ?? o.width * 0.5;
 	const vane = new THREE.Mesh(
-		stripGeo({ spine: o.spine, width: o.width, face: o.face, camber: o.camber ?? 0.16, twist: o.twist, sway, segU: 8, segV: 30 }),
+		stripGeo({ spine: o.spine, width: o.outline === 'strip' ? o.width : (t) => o.width * featherOutline(t), face: o.face, camber: o.camber ?? 0.16, twist: o.twist, sway, segU: 8, segV: 30 }),
 		o.vane
 	);
 	vane.castShadow = true;

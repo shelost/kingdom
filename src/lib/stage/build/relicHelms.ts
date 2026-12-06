@@ -28,16 +28,23 @@ type HelmSpec = {
 	feathers?: string;
 	/** The domed cap that closes the top of a helm of upright strips (복발). */
 	cap?: boolean;
-	/** Gilt horns standing off the temples. */
-	horns?: boolean;
-	/** A wing of this colour at each temple, sweeping up and back (Goguryeo's). */
-	wings?: string;
+	/** Gilt horns standing off the temples: short ones, or great ones swept out and up like an ox's. */
+	horns?: 'short' | 'great';
 	/** A ridge over the crown that juts as a prow at the brow (衝角). */
 	beak?: boolean;
 	/** Side flaps turned up and out (Tang). */
 	flaps?: boolean;
 	/** Cheek guards of lamellae hanging beside the face (볼가리개). */
 	cheeks?: boolean;
+	/**
+	 * Goguryeo's wings: a solid cheek plate at each side, hinged at the brow band and swung up and out
+	 * like an opened visor, edged and studded in gilt. The colour is the plate's.
+	 */
+	flipFlaps?: 'red' | 'silver' | 'iron';
+	/** Tang's: a tall gilt spike over a red tassel, gilt ribs down the bowl, a brow peak, the ear flaps curled up like a phoenix's wings. */
+	tang?: boolean;
+	/** Yamato's neck guard (錣): broad bands of riveted plate, each flaring wider than the one above, in place of lamellae. */
+	shikoro?: boolean;
 };
 
 /** A helmet: a bowl of riveted plates, a brow band, and a neck guard of lamellae in rows, each row outside the one above. */
@@ -67,14 +74,29 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	g.add(brow);
 	const plates = lamellae(m, o.look ?? 'steel', o.cord);
 	const edge = cloth(m, o.cord);
-	// the neck guard (수미부 가리개): from temple to temple round the back, falling to the shoulders
-	for (let k = 0; k < 3; k++) {
-		const y = -k * 0.046;
-		const r0 = 0.106 + k * 0.02;
-		const r1 = r0 + 0.016;
-		g.add(loft([{ y, rx: r0, rz: r0 * SZ }, { y: y - 0.06, rx: r1, rz: r1 * SZ }], plates, { arc: [0.98 - k * 0.1, Math.PI * 2 - 0.98 + k * 0.1], seg: 36, uv: { u: 16 + k * 2, v: 1 } }));
+	if (o.shikoro) {
+		// four bands of plate, each riveted under the one above and flaring out past it: a skirt, not a curtain
+		const band = riveted(m, true);
+		const arc: [number, number] = [0.6, Math.PI * 2 - 0.6];
+		for (let k = 0; k < 4; k++) {
+			const y = -k * 0.03;
+			const r0 = 0.104 + k * 0.027;
+			const r1 = r0 + 0.032;
+			g.add(loft([{ y, rx: r0, rz: r0 * SZ }, { y: y - 0.04, rx: r1, rz: r1 * SZ }], band, { arc, seg: 40, uv: { u: 10, v: 1 } }));
+			g.add(loft([{ y: y - 0.037, rx: r1 - 0.001, rz: (r1 - 0.001) * SZ }, { y: y - 0.043, rx: r1 + 0.002, rz: (r1 + 0.002) * SZ }], m.giltBronze, { arc, seg: 40 }));
+		}
+	} else {
+		// the neck guard (수미부 가리개): from temple to temple round the back, falling to the shoulders
+		const flare = o.tang ? 0.034 : 0.02;
+		for (let k = 0; k < 3; k++) {
+			const y = -k * 0.046;
+			const r0 = 0.106 + k * flare;
+			const r1 = r0 + 0.016 + (o.tang ? 0.01 : 0);
+			g.add(loft([{ y, rx: r0, rz: r0 * SZ }, { y: y - 0.06, rx: r1, rz: r1 * SZ }], plates, { arc: [0.98 - k * 0.1, Math.PI * 2 - 0.98 + k * 0.1], seg: 36, uv: { u: 16 + k * 2, v: 1 } }));
+		}
+		const e = 0.164 + (o.tang ? 0.04 : 0);
+		g.add(loft([{ y: -0.15, rx: e, rz: e * SZ }, { y: -0.164, rx: e + 0.002, rz: (e + 0.002) * SZ }], edge, { arc: [0.78, Math.PI * 2 - 0.78], seg: 36 }));
 	}
-	g.add(loft([{ y: -0.15, rx: 0.164, rz: 0.164 * SZ }, { y: -0.164, rx: 0.166, rz: 0.166 * SZ }], edge, { arc: [0.78, Math.PI * 2 - 0.78], seg: 36 }));
 	if (o.cheeks) {
 		// two rows beside each cheek, tied under the chin
 		for (const s of [1, -1])
@@ -90,9 +112,41 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	}
 	const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.011, 0.034, 16), m.gold);
 	cup.position.y = H + (o.cap ? 0.026 : 0.008);
-	g.add(cup);
+	if (!o.tang) g.add(cup);
 	const tip = cup.position.y + 0.012;
-	if (o.plume) {
+	if (o.tang) {
+		// stacked gilt discs, a ring of short red horsehair falling from the lowest, and a tall spike over all
+		const y0 = H - 0.006;
+		for (const [r, h, y] of [
+			[0.03, 0.008, y0 + 0.004],
+			[0.022, 0.012, y0 + 0.014],
+			[0.014, 0.01, y0 + 0.025]
+		]) {
+			const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, h, 24), m.gold);
+			disc.position.y = y;
+			g.add(disc);
+		}
+		const hair = cloth(m, o.plume ?? '#b3201f', { rough: 0.8 });
+		for (let i = 0; i < 22; i++) {
+			const a = (i / 22) * Math.PI * 2;
+			const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a) * SZ);
+			const at = (r: number, y: number) => out.clone().multiplyScalar(r).setY(y);
+			g.add(new THREE.Mesh(stripGeo({ spine: [at(0.02, y0 + 0.016), at(0.04, y0 + 0.012), at(0.058, y0 - 0.012), at(0.066, y0 - 0.045)], width: 0.012, face: out, sway: 0.015, segU: 2, segV: 8, uv: 'metres' }), hair));
+		}
+		const spike = new THREE.Mesh(new THREE.ConeGeometry(0.0075, 0.13, 12), m.gold);
+		spike.position.y = y0 + 0.03 + 0.065;
+		spike.castShadow = true;
+		g.add(spike);
+		g.add(lump(m.gold, 0.011, 0.011, 0.011, 0, y0 + 0.05, 0));
+		// gilt ribs from the brow to the crown
+		for (let k = 0; k < 8; k++) {
+			const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+			const spine = pts.filter((_, i) => i % 2 === 0 && i <= 18).map((p) => new THREE.Vector3(Math.sin(a) * (p.x + 0.0015), p.y, Math.cos(a) * (p.x + 0.0015) * SZ));
+			g.add(new THREE.Mesh(stripGeo({ spine, width: 0.007, face: new THREE.Vector3(Math.sin(a), 0.3, Math.cos(a)), segU: 1, segV: 16, uv: 'metres' }), m.gold));
+		}
+		// a peak over the brow, the front of the band turned out and down
+		g.add(loft([{ y: 0.004, rx: RX + 0.004, rz: (RX + 0.004) * SZ }, { y: -0.014, rx: RX + 0.046, rz: (RX + 0.05) * SZ }], m.gold, { arc: [-0.95, 0.95], seg: 24 }));
+	} else if (o.plume) {
 		// horsehair standing in the cup and falling back
 		const hair = cloth(m, o.plume, { rough: 0.8 });
 		for (let i = 0; i < 18; i++) {
@@ -129,30 +183,41 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	if (o.horns) {
 		// a gilt horn at each temple, curving up and out
 		for (const s of [1, -1]) {
-			const spine = [new THREE.Vector3(s * 0.098, 0.04, 0.02), new THREE.Vector3(s * 0.125, 0.085, 0.024), new THREE.Vector3(s * 0.142, 0.15, 0.02), new THREE.Vector3(s * 0.136, 0.215, 0.012)];
-			const horn = new THREE.Mesh(stripGeo({ spine, width: (t) => 0.034 * (1 - t * 0.85) + 0.004, face: new THREE.Vector3(s * 0.3, 0, 1), camber: 0.3, segU: 4, segV: 18, uv: 'metres' }), m.gold);
+			const great = o.horns === 'great';
+			const spine = great
+				? [new THREE.Vector3(s * 0.098, 0.05, 0.02), new THREE.Vector3(s * 0.15, 0.08, 0.03), new THREE.Vector3(s * 0.2, 0.13, 0.03), new THREE.Vector3(s * 0.215, 0.21, 0.02), new THREE.Vector3(s * 0.196, 0.27, 0.01)]
+				: [new THREE.Vector3(s * 0.098, 0.04, 0.02), new THREE.Vector3(s * 0.125, 0.085, 0.024), new THREE.Vector3(s * 0.142, 0.15, 0.02), new THREE.Vector3(s * 0.136, 0.215, 0.012)];
+			const horn = new THREE.Mesh(stripGeo({ spine, width: (t) => (great ? 0.04 * (1 - t * 0.88) + 0.003 : 0.034 * (1 - t * 0.85) + 0.004), face: great ? new THREE.Vector3(s * 0.2, 0.2, 1) : new THREE.Vector3(s * 0.3, 0, 1), camber: great ? 0.45 : 0.3, segU: 5, segV: 22, uv: 'metres' }), m.gold);
 			horn.castShadow = true;
 			g.add(horn);
 		}
 	}
-	if (o.wings) {
-		// a wing at each temple, as the Samsilchong soldiers wear them: lacquered red, rising from the brow
-		// band and sweeping up and back past the crown, three broad round-ended feathers laid one over another
-		const red = cloth(m, o.wings, { rough: 0.45 });
+	if (o.flipFlaps) {
+		// each flap is the cheek guard of a Goguryeo helm, hinged at the brow band in front of the ear and
+		// swung up and out: a broad plate with a rounded end, edged in gilt, a gilt line down its middle
+		// and three gilt studs, the hinge a gilt bar
+		const plate = o.flipFlaps === 'red' ? cloth(m, '#b51a1e', { rough: 0.32 }) : o.flipFlaps === 'silver' ? m.silver : m.greyIron;
 		for (const s of [1, -1]) {
-			for (let k = 0; k < 3; k++) {
-				const len = 1 - k * 0.2;
-				const root = new THREE.Vector3(s * 0.098, 0.03 + k * 0.012, 0.03 - k * 0.022);
-				const spine = [root, new THREE.Vector3(s * 0.118, 0.07 + k * 0.01, 0.0 - k * 0.02), new THREE.Vector3(s * (0.132 + k * 0.004), 0.06 + 0.12 * len, -0.04 - 0.05 * len), new THREE.Vector3(s * (0.13 + k * 0.006), 0.05 + 0.19 * len, -0.09 - 0.11 * len)];
-				const feather = new THREE.Mesh(
-					stripGeo({ spine, width: (t) => (0.05 - k * 0.008) * (0.55 + 0.45 * Math.sin(Math.min(1, t * 1.6) * Math.PI * 0.5)) * Math.sqrt(Math.max(0.02, 1 - Math.pow(Math.max(0, t - 0.7) / 0.3, 2))), face: new THREE.Vector3(s, 0.1, 0.25), camber: 0.22, segU: 4, segV: 20, uv: 'metres' }),
-					red
-				);
-				feather.castShadow = true;
-				g.add(feather);
+			const spine = [new THREE.Vector3(s * 0.103, 0.006, 0.036), new THREE.Vector3(s * 0.13, 0.05, 0.032), new THREE.Vector3(s * 0.162, 0.1, 0.02), new THREE.Vector3(s * 0.186, 0.152, 0.004)];
+			const face = new THREE.Vector3(s * 0.88, -0.38, 0.3).normalize();
+			const shape = (t: number) => (0.084 * (0.82 + 0.18 * Math.sin(t * Math.PI)) * Math.sqrt(Math.max(0.03, 1 - Math.pow(Math.max(0, t - 0.74) / 0.26, 2))));
+			const lift = (d: number) => spine.map((p) => p.clone().addScaledVector(face, d));
+			const rim = spine.map((p) => p.clone());
+			rim[3] = rim[3].clone().add(rim[3].clone().sub(rim[2]).setLength(0.008));
+			g.add(new THREE.Mesh(stripGeo({ spine: rim, width: (t) => shape(t) + 0.009, face, camber: 0.16, segU: 6, segV: 22, uv: 'metres' }), m.gold));
+			const front = new THREE.Mesh(stripGeo({ spine: lift(0.0016), width: shape, face, camber: 0.16, segU: 6, segV: 22, uv: 'metres' }), plate);
+			front.castShadow = true;
+			g.add(front);
+			g.add(new THREE.Mesh(stripGeo({ spine: lift(0.0032).slice(1), width: 0.006, face, camber: 0.16, segU: 1, segV: 16, uv: 'metres' }), m.gold));
+			for (const t of [0.34, 0.6, 0.86]) {
+				const i = Math.min(2, Math.floor(t * 3));
+				const p = spine[i].clone().lerp(spine[i + 1], t * 3 - i).addScaledVector(face, 0.005);
+				g.add(lump(m.gold, 0.008, 0.008, 0.004, p.x, p.y, p.z));
 			}
-			// a gilt boss where the wing is riveted to the bowl
-			g.add(lump(m.gold, 0.012, 0.012, 0.006, s * 0.1, 0.035, 0.032, [0, s * 1.3, 0]));
+			const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.07, 10), m.gold);
+			hinge.position.set(s * 0.104, 0.006, 0.03);
+			hinge.rotation.set(Math.PI / 2, 0, s * 0.35);
+			g.add(hinge);
 		}
 	}
 	if (o.beak) {
@@ -161,8 +226,8 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 		const keel = new THREE.Mesh(stripGeo({ spine, width: (t) => 0.05 - t * 0.022, face: new THREE.Vector3(0, 1, 1), camber: 0.5, segU: 4, segV: 20, uv: 'metres' }), m.greyIron);
 		keel.castShadow = true;
 		g.add(keel);
-		const prow = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.05, 4), m.greyIron);
-		prow.position.set(0, 0.012, 0.13);
+		const prow = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.075, 4), m.greyIron);
+		prow.position.set(0, 0.014, 0.142);
 		prow.rotation.x = Math.PI / 2 + 0.5;
 		prow.scale.set(0.7, 1, 1.5);
 		g.add(prow);
@@ -170,8 +235,9 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	if (o.flaps) {
 		// the ear flaps of a Tang helm, rolled up and out
 		for (const s of [1, -1]) {
-			const spine = [new THREE.Vector3(s * 0.1, -0.03, 0), new THREE.Vector3(s * 0.122, -0.012, 0), new THREE.Vector3(s * 0.142, 0.022, 0), new THREE.Vector3(s * 0.146, 0.06, 0)];
-			const flap = new THREE.Mesh(stripGeo({ spine, width: (t) => 0.1 - t * 0.03, face: new THREE.Vector3(s, 0.4, 0), camber: 0.22, segU: 6, segV: 14, uv: 'metres' }), plates);
+			// out, up, and curling back over at the top like a phoenix's wing
+			const spine = [new THREE.Vector3(s * 0.1, -0.03, 0), new THREE.Vector3(s * 0.135, -0.016, 0), new THREE.Vector3(s * 0.172, 0.022, 0), new THREE.Vector3(s * 0.19, 0.075, 0), new THREE.Vector3(s * 0.17, 0.112, 0), new THREE.Vector3(s * 0.145, 0.1, 0)];
+			const flap = new THREE.Mesh(stripGeo({ spine, width: (t) => 0.11 - t * 0.06, face: new THREE.Vector3(s, 0.4, 0), camber: 0.22, segU: 6, segV: 24, uv: 'metres' }), m.gold);
 			flap.castShadow = true;
 			g.add(flap);
 		}
@@ -188,15 +254,31 @@ export function sillaPlateHelm(m: RelicMats): THREE.Group {
 
 /** Goguryeo's horned helmet, as the armoured riders of the murals wear it: a peaked bowl, a gilt horn at each temple, a red plume. */
 export function goguryeoHornHelm(m: RelicMats): THREE.Group {
-	return helmet(m, { name: 'crown-goguryeo-helm', shape: 'peak', cord: '#8d1217', plume: '#b3201f', horns: true, cheeks: true });
+	return helmet(m, { name: 'crown-goguryeo-helm', shape: 'peak', cord: '#8d1217', plume: '#b3201f', horns: 'short', cheeks: true });
+}
+
+/** Eulji Mundeok's: the horned helm made his own, its horns great gilt sweeps out and up like an ox's, the plume black, the lacing dark. */
+export function euljiHornHelm(m: RelicMats): THREE.Group {
+	return helmet(m, { name: 'crown-eulji-helm', shape: 'peak', cord: '#22232a', plume: '#1c1a1e', horns: 'great', cheeks: true });
 }
 
 /**
- * Goguryeo's winged helmet, the commonest in the murals: the same peaked bowl, a red lacquered wing at
- * each temple sweeping up and back, and a black plume at the crown (Samsilchong, Anak tomb 3).
+ * Goguryeo's winged helmet: a peaked bowl whose two cheek plates are hinged at the brow and swung up and
+ * out, so they stand off the temples like wings, edged and studded in gilt. The palace guard's are silver
+ * under a white plume.
  */
 export function goguryeoWingHelm(m: RelicMats): THREE.Group {
-	return helmet(m, { name: 'crown-goguryeo-wing-helm', shape: 'peak', cord: '#8d1217', plume: '#1c1a1e', wings: '#b81c20', cheeks: true });
+	return helmet(m, { name: 'crown-goguryeo-wing-helm', shape: 'peak', cord: '#2a2c33', plume: '#ece8de', flipFlaps: 'silver' });
+}
+
+/** Yeon Gesomun's: the same helm with its wing plates lacquered red, a black plume and red lacing. */
+export function gesomunWingHelm(m: RelicMats): THREE.Group {
+	return helmet(m, { name: 'crown-gesomun-helm', shape: 'peak', cord: '#8d1217', plume: '#1c1a1e', flipFlaps: 'red' });
+}
+
+/** The riders' helm in plain iron, its wing plates iron too (Tonggou tomb 12, Samsilchong). */
+export function goguryeoIronWingHelm(m: RelicMats): THREE.Group {
+	return helmet(m, { name: 'crown-goguryeo-iron-helm', shape: 'peak', cord: '#8d1217', plume: '#1c1a1e', flipFlaps: 'iron' });
 }
 
 /** The round helmet of the chronicle's Baekje, a spray of pheasant tail in its cup: Gyebek's. */
@@ -209,14 +291,21 @@ export function baekjeLacquerHelm(m: RelicMats): THREE.Group {
 	return helmet(m, { name: 'crown-baekje-lacquer-helm', shape: 'round', look: 'black', cord: '#c9981c' });
 }
 
-/** A Tang helmet: a round bowl, the ear flaps rolled up, a deep neck guard and a red tassel. */
+/**
+ * A Tang helmet (兜鍪), as the armoured guardians of the Tang tombs wear it: a round bowl ribbed in gilt
+ * under a tall spike and a ring of red horsehair, a peak over the brow, the ear flaps curled up and back
+ * in gilt, and a deep flaring neck guard.
+ */
 export function tangHelm(m: RelicMats): THREE.Group {
-	return helmet(m, { name: 'crown-tang-helm', shape: 'round', cord: '#96391a', plume: '#b3201f', flaps: true });
+	return helmet(m, { name: 'crown-tang-helm', shape: 'round', look: 'gilt', cord: '#96391a', plume: '#b3201f', flaps: true, tang: true });
 }
 
-/** Yamato's prowed helmet (衝角付冑): bands riveted round the bowl and a top plate that juts at the brow. */
+/**
+ * Yamato's prowed helmet (衝角付冑): bands riveted round the bowl, a top plate that juts at the brow
+ * like a ship's prow, and a neck guard of four broad plate bands flaring wider and wider, edged in gilt bronze.
+ */
 export function yamatoProwHelm(m: RelicMats): THREE.Group {
-	return helmet(m, { name: 'crown-yamato-helm', shape: 'round', cord: '#5a2a22', across: true, beak: true, cheeks: true });
+	return helmet(m, { name: 'crown-yamato-helm', shape: 'round', look: 'gilt', cord: '#5a2a22', across: true, beak: true, shikoro: true });
 }
 
 /* ------------------------------------------------------------------ court headdresses */

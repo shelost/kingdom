@@ -18,7 +18,7 @@ import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit } from './re
  */
 
 export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'hans' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
-export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor';
+export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'blade' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor';
 
 /** A hall's three shelves: a relic of the chronicle's wiki, one person's own item, or an object of its time. */
 export type Tier = 'relic' | 'item' | 'object';
@@ -94,6 +94,10 @@ export type ExhibitSpec = {
 	make: (mats: RelicMats) => THREE.Group;
 	/** The same figure in its signature pose, built only when the hall's poses are turned on. */
 	posed?: (mats: RelicMats) => THREE.Group;
+	/** A sword's scabbard, made in the sword's own frame to close over its blade: it stands beside the sword, or on it. */
+	sheath?: (mats: RelicMats) => THREE.Group;
+	/** A dressed figure brought in to stand beside its owner's things under the sort by person: it stands in no other sort, and is not picked. */
+	figure?: boolean;
 	/** A figure's own standing height as made, and the one it takes when the hall stands everyone alike, metres. */
 	height?: { true: number; even: number };
 };
@@ -107,7 +111,7 @@ export type HallSpec = {
 	exhibits: ExhibitSpec[];
 	/** Rows under the category sort, in order. */
 	/** `sign` is the short name painted on the row's banner, when the row's own name is long. */
-	categories: Record<string, { en: string; ko: string; sign?: { en: string; ko: string } }>;
+	categories: Record<string, { en: string; ko: string; sign?: { en: string; ko: string }; floor?: string }>;
 	/** Rows under the nation sort: each row holds one nation or several. */
 	nationRows: NationRow[];
 	/** The houses its people belong to, by key, named on the floor before them under the nation sort. */
@@ -144,6 +148,11 @@ export type HallSpec = {
 	roomW?: number;
 	/** What stands outside the building, so it looks like what it holds: a garden, figures by the door, a great crown. */
 	grounds?: (o: HallGrounds) => void;
+	/**
+	 * Dressed figures of the people the pieces belong to, from another hall: fetched the first time the
+	 * sort by person is asked for, then stood at the head of each person's things.
+	 */
+	figures?: { load: () => Promise<void>; make: (owner: string) => ExhibitSpec | null };
 };
 
 /** What a hall's grounds are given to dress the outside of its building. */
@@ -313,6 +322,7 @@ const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
 	helm: { w: 0.56, d: 0.56, h: 0.9 },
 	bell: { w: 0.5, d: 0.5, h: 0.9 },
 	sword: { w: 1.04, d: 0.5, h: 0.9 },
+	blade: { w: 0.5, d: 0.36, h: 0.6 },
 	bow: { w: 1.36, d: 0.56, h: 0.9 },
 	pole: { w: 0.6, d: 0.6, h: 0.26 },
 	easel: { w: 0.56, d: 0.5, h: 0.9 },
@@ -329,6 +339,8 @@ const CUSHION = 0.05;
 /** Swords lie on two cradles, point raised 20° to the right. */
 const SWORD_TILT = Math.PI * 0.11;
 const SWORD_REST = 0.2;
+/** An upright sword's point rests in a brass foot this high above the pedestal's top. */
+const BLADE_FOOT = 0.022;
 /** Flat pieces stand upright on a brass rail, this far above the cloth. */
 const EASEL_FOOT = 0.05;
 /** How far above the table the earrings' pegs stand. */
@@ -576,6 +588,23 @@ function buildStand(ex: ExhibitSpec, m: StandMats, seal: Seal | null, swordLengt
 			fork.rotation.z = Math.PI + SWORD_TILT;
 		}
 		mountY = deck + rest;
+	} else if (ex.mount === 'blade') {
+		// the sword stands point down in a slotted brass foot, its hilt up at eye level, held by a fork
+		// on a post behind it; the scabbard stands in the same foot beside it
+		const forkY = deck + BLADE_FOOT + swordLength * 0.62;
+		const foot = brass(new THREE.BoxGeometry(Math.min(w - 0.06, 0.34), BLADE_FOOT, 0.05), 0, deck + BLADE_FOOT / 2, 0);
+		foot.receiveShadow = true;
+		brass(new THREE.CylinderGeometry(0.008, 0.01, forkY - deck, 12), 0, deck + (forkY - deck) / 2, -0.07);
+		brass(new THREE.CylinderGeometry(0.032, 0.038, 0.01, 20), 0, deck + 0.005, -0.07);
+		const bar = brass(new THREE.CylinderGeometry(0.0045, 0.0045, Math.min(w - 0.1, 0.28), 10), 0, forkY, -0.07);
+		bar.rotation.z = Math.PI / 2;
+		for (const x of [-0.07, 0.07]) {
+			const arm = brass(new THREE.CylinderGeometry(0.004, 0.004, 0.058, 10), x, forkY, -0.041);
+			arm.rotation.x = Math.PI / 2;
+			const fork = brass(new THREE.TorusGeometry(0.016, 0.0032, 8, 18, Math.PI), x, forkY, -0.012);
+			fork.rotation.x = Math.PI / 2;
+		}
+		mountY = deck;
 	} else if (ex.mount === 'bow') {
 		// two forked posts under the limbs; the string hangs level below them
 		const top = deck + JUMONG_BOW.seat + JUMONG_BOW.restY - 0.026;
@@ -743,6 +772,8 @@ type Unit = {
 	size0: THREE.Vector3;
 	top0: number;
 	proxy: THREE.Mesh;
+	/** A sword's scabbard, and where it and the sword stand when it is beside the sword and when it is on it. */
+	sheath?: { group: THREE.Group; drawn: { blade: THREE.Vector3; sheath: THREE.Vector3 }; put: THREE.Vector3 };
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -755,7 +786,13 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const step = cfg.step ?? 0.18;
 	const hallW = cfg.width ?? 12.6;
 	/** The sorts the hall offers: its own, and one by tier and by owner where it names them. */
-	const sorts: GallerySort[] = [...(cfg.sorts ?? (cfg.genderRows ? (['category', 'nation', 'kind', 'gender'] as GallerySort[]) : (['category', 'nation', 'kind'] as GallerySort[]))), ...(cfg.tiers ? (['tier'] as GallerySort[]) : []), ...(cfg.owners ? (['owner'] as GallerySort[]) : [])];
+	const sorts: GallerySort[] = [...(cfg.sorts ?? (cfg.genderRows ? (['category', 'nation', 'kind', 'gender'] as GallerySort[]) : (['category', 'nation', 'kind'] as GallerySort[]))), ...(cfg.tiers ? (['tier'] as GallerySort[]) : []), ...(cfg.owners ? (['owner'] as GallerySort[]) : []), ...(cfg.tiers ? (['truth'] as GallerySort[]) : [])];
+	/** The sort by truth: what was dug up or written down, what is real but was given its owner by the chronicle, and what the chronicle made. */
+	const TRUTH: { en: string; ko: string; floor: string; status: LabelStatus[] }[] = [
+		{ en: 'Record · dug up, standing or written down', ko: '기록 · 출토·현존·문헌', floor: '#2c3a33', status: ['excavated', 'standing', 'recorded', 'survey'] },
+		{ en: 'Real kind, owner by the chronicle', ko: '실재한 종류 · 주인은 이야기가 정함', floor: '#33302a', status: ['placed'] },
+		{ en: 'Invention · the chronicle’s own', ko: '창작 · 이 연대기의 것', floor: '#3a2a35', status: ['fictional'] }
+	];
 	const tierOf = (ex: ExhibitSpec): Tier => ex.tier ?? 'object';
 	/** One of a kind: in a hall of tiers, a relic or a person's own item; elsewhere as the piece says. */
 	const isUnique = (ex: ExhibitSpec): boolean => (cfg.tiers ? tierOf(ex) !== 'object' : !!ex.unique);
@@ -880,8 +917,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	proxyMat.userData.owned = true;
 	const bounds = new THREE.Box3();
 
-	EXHIBITS.forEach((ex) => {
+	function addUnit(ex: ExhibitSpec): Unit {
 		const piece = ex.make(mats);
+		let sheath: Unit['sheath'];
 		// a figure comes from its maker already at its own height (`fitHeight` counts on that); anything else is sized here
 		if (ex.height) piece.scale.multiplyScalar(ex.scale ?? 1);
 		else piece.scale.setScalar(ex.scale ?? 1);
@@ -894,6 +932,28 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const mid = (local.max.y + local.min.y) / 2;
 			piece.rotation.z = SWORD_TILT - Math.PI / 2;
 			piece.position.set(-mid * Math.cos(SWORD_TILT), -mid * Math.sin(SWORD_TILT), 0);
+		} else if (ex.mount === 'blade') {
+			// it stands point down in the foot, hilt up; its scabbard stands beside it, to its right, in the same foot
+			piece.rotation.z = Math.PI;
+			const own = bounds.setFromObject(piece);
+			swordLength = own.max.y - own.min.y;
+			const at = new THREE.Vector3(-(own.min.x + own.max.x) / 2, BLADE_FOOT - own.min.y, -(own.min.z + own.max.z) / 2);
+			piece.position.copy(at);
+			if (ex.sheath) {
+				const group = ex.sheath(mats);
+				group.scale.copy(piece.scale);
+				group.rotation.z = Math.PI;
+				group.position.copy(at);
+				const pb = bounds.setFromObject(piece).clone();
+				const sb = bounds.setFromObject(group);
+				const gap = pb.max.x - sb.min.x + 0.03;
+				const lift = BLADE_FOOT - sb.min.y;
+				const blade = at.clone().add(new THREE.Vector3(-gap / 2, 0, 0));
+				const beside = new THREE.Vector3(at.x + gap / 2, at.y + lift, at.z);
+				sheath = { group, drawn: { blade, sheath: beside }, put: at.clone() };
+				piece.position.copy(blade);
+				group.position.copy(beside);
+			}
 		}
 
 		// a flat piece stands upright on its rail: centred, its foot on the brass
@@ -909,6 +969,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const holder = new THREE.Group();
 		holder.position.y = mountY + (ex.seat ?? 0);
 		holder.add(piece);
+		if (sheath) holder.add(sheath.group);
 		holder.updateMatrixWorld(true);
 		const pBox = new THREE.Box3().setFromObject(holder);
 		const home = pBox.getCenter(new THREE.Vector3());
@@ -926,14 +987,18 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		proxy.position.y = top / 2;
 		proxy.userData.exhibit = ex.id;
 		unit.add(proxy);
-		proxies.push(proxy);
+		// a mannequin beside its owner's things is there to be seen, not picked
+		if (!ex.figure) proxies.push(proxy);
 		// a god's fire, lightning or weather, added after the stand and the click box were fitted to the figure
 		addGodEffects(ex.id, piece);
 
 		group.add(unit);
 		const base = mountY + (ex.seat ?? 0);
-		units.push({ ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece, base, home0: home.clone(), size0: size.clone(), top0: top, proxy });
-	});
+		const made: Unit = { ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece, base, home0: home.clone(), size0: size.clone(), top0: top, proxy, sheath };
+		units.push(made);
+		return made;
+	}
+	EXHIBITS.forEach(addUnit);
 
 	/**
 	 * Stand a figure at its own height or at the height everyone shares. The piece is made at its own;
@@ -964,7 +1029,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/** Within a nation, who stands first: ranked pieces in their order, then the rest as listed. */
 	const rankOf = (u: Unit) => u.ex.rank ?? 1e6;
 
-	type Row = { en: string; ko: string; sign?: { en: string; ko: string }; units: Unit[] };
+	type Row = { en: string; ko: string; sign?: { en: string; ko: string }; floor?: string; units: Unit[] };
 	type Titled = Pick<Row, 'en' | 'ko' | 'sign' | 'units'>;
 	/** Every sort fills the same terraces; one with fewer groups leaves the back rows empty. */
 	const pad = (rows: Row[]): Row[] => {
@@ -1002,7 +1067,16 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/** Only the one-of-a-kind pieces (named people, single relics) stand while this is on. */
 	let only = cfg.start?.only ?? false;
 	function groupsFor(sort: GallerySort): Row[] {
-		const units = only ? allUnits.filter((u) => isUnique(u.ex)) : allUnits;
+		// the owners' mannequins stand only under the person sort
+		const units = allUnits.filter((u) => (u.ex.figure ? sort === 'owner' && !(layout === 'stairs' && figuresOff.has(u)) : !only || isUnique(u.ex)));
+		if (sort === 'truth') {
+			return TRUTH.map((t) => ({
+				en: t.en,
+				ko: t.ko,
+				floor: t.floor,
+				units: units.filter((u) => t.status.includes(u.ex.status)).sort((a, b) => categoryRank(a.ex.category) - categoryRank(b.ex.category) || nationRank(a.ex.nation) - nationRank(b.ex.nation) || rankOf(a) - rankOf(b))
+			}));
+		}
 		if (sort === 'category') {
 			return CATEGORY_ORDER.map((c) => ({
 				...CATEGORIES[c],
@@ -1041,7 +1115,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				out.push({
 					en: present.map((n) => NATIONS[n].en).join(' · '),
 					ko: present.map((n) => NATIONS[n].ko).join(' · '),
-					units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || who.indexOf(a.ex.owner!) - who.indexOf(b.ex.owner!) || categoryRank(a.ex.category) - categoryRank(b.ex.category) || rankOf(a) - rankOf(b))
+					units: mine.sort((a, b) => nationRank(a.ex.nation) - nationRank(b.ex.nation) || who.indexOf(a.ex.owner!) - who.indexOf(b.ex.owner!) || Number(!!b.ex.figure) - Number(!!a.ex.figure) || categoryRank(a.ex.category) - categoryRank(b.ex.category) || rankOf(a) - rankOf(b))
 				});
 			}
 			return out.filter((row) => row.units.length);
@@ -1298,6 +1372,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	let sort: GallerySort = 'category';
 	let posed = false;
+	/** Every sword in its scabbard, or each drawn and stood beside its own. */
+	let sheathed = false;
 	let selected: Unit | null = null;
 	let moving = false;
 	/** 0..2: titles fade out over the first half, swap at 1, fade in over the second. 2 is settled. */
@@ -1417,8 +1493,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	}
 
 	type Room = { en: string; ko: string; x: number; z: number; w: number; d: number; count: number };
+	/** A floor rectangle: x, z of its back-left corner, width, depth, and the stone it is laid in when its group has one. */
+	type Section = [number, number, number, number, string?];
 	/** `sections` are the floor rectangles of the open layout: x, z of the back-left corner, width and depth. */
-	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; sections: [number, number, number, number][] };
+	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; sections: Section[] };
 
 	/** The front of the building, where its doors are: the same under either layout. */
 	const FRONT = 13;
@@ -1455,14 +1533,14 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	 */
 	const ROOM_W = cfg.roomW ?? 10.4;
 	const LINE = Math.max(1.5, pitch);
-	const AISLE = 3.6;
-	const LOBBY = 7.5;
+	const AISLE = 1.9;
+	const LOBBY = 5;
 	function placeMuseum(rows: Row[], next: GallerySort): Placement {
 		const slots = new Map<Unit, THREE.Vector3>();
 		const rooms: Room[] = [];
 		const spots: [number, number, number][] = [];
 		const widths: number[] = [];
-		const sections: [number, number, number, number][] = [];
+		const sections: Section[] = [];
 		const order = rows.map((row, r) => r).filter((r) => rows[r].units.length);
 		const cols = order.length <= 3 ? Math.max(1, order.length) : order.length > 6 ? 3 : 2;
 		const total = cols * ROOM_W + (cols - 1) * AISLE;
@@ -1509,7 +1587,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 					});
 				});
 				spots[r] = [x0 + 0.62, ROW_Y[0], mine + 0.5];
-				sections.push([x0, mine, wide, own]);
+				sections.push([x0, mine, wide, own, rows[r].floor]);
 			});
 			z = back - AISLE;
 		}
@@ -1540,8 +1618,43 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/** The building's floor under each layout, wide enough for every sort. */
 	const FEET = {} as Record<HallLayout, Foot>;
 
+	/** The owners' mannequins: asked for the first time the person sort is, then stood at the head of each person's things. */
+	let figuresAsked = false;
+	function askFigures(): void {
+		const fig = cfg.figures;
+		if (figuresAsked || !fig) return;
+		figuresAsked = true;
+		fig.load().then(
+			() => {
+				if (disposed) return;
+				const owned = new Set(EXHIBITS.map((e) => e.owner).filter(Boolean) as string[]);
+				for (const who of Object.keys(cfg.owners ?? {})) {
+					if (!owned.has(who)) continue;
+					const spec = fig.make(who);
+					if (!spec) continue;
+					const u = addUnit({ ...spec, id: `figure-${who}`, owner: who, figure: true, tier: 'object' });
+					fitHeight(u, heights);
+					u.gone = true;
+					u.group.visible = false;
+					u.group.position.set(0, SUNK, 0);
+				}
+				// a long row of mannequins may overrun the terraces: then they stand only in the open hall
+				const over = wrap(groupsFor('owner'), 'owner').length > rowCount;
+				if (over) for (const u of units) if (u.ex.figure) figuresOff.add(u);
+				measure();
+				raiseShell(FEET[layout], wallFor(layout));
+				if (sort === 'owner') arrange('owner');
+			},
+			() => {}
+		);
+	}
+	/** Mannequins kept out of the terraces, where they would not fit. */
+	const figuresOff = new Set<Unit>();
+	let disposed = false;
+
 	function arrange(next: GallerySort, jump = false): void {
 		sort = next;
+		if (next === 'owner') askFigures();
 		const rows = rowsFor(next);
 		const P = layout === 'museum' ? placeMuseum(rows, next) : placeStairs(rows, next);
 		placed = P;
@@ -1665,11 +1778,24 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	}
 
 	/** The open floor's sections: a rectangle of dark polished stone let into the floor under each group, edged in brass. */
-	function laySections(sections: [number, number, number, number][]): void {
+	const floorOf = new Map<string, THREE.Material>();
+	function sectionMat(color?: string): THREE.Material {
+		if (!color) return rugMat;
+		let m = floorOf.get(color);
+		if (!m) {
+			const own = rugMat.clone();
+			own.color.set(color);
+			own.userData.owned = true;
+			floorOf.set(color, own);
+			m = own;
+		}
+		return m;
+	}
+	function laySections(sections: Section[]): void {
 		clear(partitions);
 		const y = ROW_Y[0];
-		for (const [x, z, w, d] of sections) {
-			slab(partitions, rugMat, x + w / 2, y + 0.004, z + d / 2, w, 0.012, d);
+		for (const [x, z, w, d, color] of sections) {
+			slab(partitions, sectionMat(color), x + w / 2, y + 0.004, z + d / 2, w, 0.012, d);
 			const t = 0.045;
 			for (const [bx, bz, bw, bd] of [
 				[x + w / 2, z - t / 2, w + 2 * t, t],
@@ -1854,9 +1980,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		});
 	}
 
-	// every sort's sections fit in one building: measure them all once
-	{
+	// every sort's sections fit in one building: measure them all once, and again when the mannequins come
+	function measure(): void {
 		const was = only;
+		const lay = layout;
 		only = false;
 		let m: Foot | null = null;
 		layout = 'museum';
@@ -1866,20 +1993,22 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		}
 		layout = 'stairs';
 		FEET.museum = m!;
-		FEET.stairs = footOf(placeStairs(rowsFor(sorts[0]), sorts[0]), 'stairs');
+		FEET.stairs = unionFoot(FEET.stairs ?? footOf(placeStairs(rowsFor(sorts[0]), sorts[0]), 'stairs'), footOf(placeStairs(rowsFor(sorts[0]), sorts[0]), 'stairs'));
+		layout = lay;
 		only = was;
 	}
+	measure();
 	raiseShell(FEET.stairs, wallFor('stairs'));
 
 	arrange(cfg.start?.sort ?? 'category', true);
 
 	const walk = (mode: GallerySort): string[] => rowsFor(mode).flatMap((row) => row.units.map((u) => u.ex.id));
-	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category'), tier: walk(cfg.tiers ? 'tier' : 'category'), owner: walk(cfg.owners ? 'owner' : 'category') };
+	const walks: Record<GallerySort, string[]> = { category: walk('category'), nation: walk('nation'), kind: walk('kind'), gender: walk(cfg.genderRows ? 'gender' : 'category'), tier: walk(cfg.tiers ? 'tier' : 'category'), owner: walk(cfg.owners ? 'owner' : 'category'), truth: walk(cfg.tiers ? 'truth' : 'category') };
 
 	const gallery: Gallery = {
 		items: EXHIBITS.map(
 			(ex): GalleryItem => ({
-				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id), kind: walks.kind.indexOf(ex.id), gender: walks.gender.indexOf(ex.id), tier: walks.tier.indexOf(ex.id), owner: walks.owner.indexOf(ex.id) },
+				rank: { category: walks.category.indexOf(ex.id), nation: walks.nation.indexOf(ex.id), kind: walks.kind.indexOf(ex.id), gender: walks.gender.indexOf(ex.id), tier: walks.tier.indexOf(ex.id), owner: walks.owner.indexOf(ex.id), truth: walks.truth.indexOf(ex.id) },
 				id: ex.id,
 				en: ex.en,
 				ko: ex.ko,
@@ -1950,6 +2079,21 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			if (on === heights) return;
 			heights = on;
 			for (const u of units) fitHeight(u, on);
+		},
+		sheaths: EXHIBITS.some((ex) => ex.sheath),
+		get sheathed() {
+			return sheathed;
+		},
+		setSheathed(on) {
+			if (on === sheathed) return;
+			sheathed = on;
+			for (const u of units) {
+				const sh = u.sheath;
+				if (!sh) continue;
+				// sheathed, the sword sits in its scabbard where the pair's middle was; drawn, they stand side by side
+				u.piece.position.copy(on ? sh.put : sh.drawn.blade);
+				sh.group.position.copy(on ? sh.put : sh.drawn.sheath);
+			}
 		},
 		setPosed(on) {
 			if (on === posed) return;
@@ -2132,6 +2276,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	site.gallery = gallery;
 
 	site.dispose = () => {
+		disposed = true;
+		for (const m of floorOf.values()) m.dispose();
 		kit.dispose();
 		baseDispose();
 	};

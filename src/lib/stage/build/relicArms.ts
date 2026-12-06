@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { aura, glowing } from './bladeKit';
 import { rng } from './geo';
 import { budShape, cubicPts, poly, ribbon, sheet, type Pt } from './crownModels';
 import { edgedPlate, type RelicMats } from './relicModels';
@@ -293,16 +294,23 @@ export function scaleSheath(mats: RelicMats, base: THREE.MeshPhysicalMaterial): 
 }
 
 /**
- * Dragon Sword of Haemosu (용광검, `obj_dragon_sword.png`): a straight double-edged blade of blued steel
- * with a bright ridge and edges, held in a gold dragon's mouth; a second dragon coils the grip and a
- * third is the pommel.
+ * Dragon Sword of Haemosu (용광검, `obj_dragon_sword.png`): a straight double-edged blade held in a gold
+ * dragon's mouth; a second dragon coils the grip and a third is the pommel. The blade gives off its own
+ * white light inside a yellow-orange glow, the sun's colour: the god it belongs to is the sun's son.
+ *
+ * With `look: 'dark'` it is Haewonmek's Myeong-gwang sword (명광검), the chronicle's own: the same
+ * three dragons cast in black iron, the blade black, and the light round it purple and blue, the
+ * colour of the night road of the dead.
  */
-export function dragonSword(mats: RelicMats): THREE.Group {
+export function dragonSword(mats: RelicMats, look: 'light' | 'dark' = 'light'): THREE.Group {
 	const g = new THREE.Group();
-	g.name = 'crown-dragon-sword';
-	const scales = scaleSheath(mats, mats.gold);
+	const dark = look === 'dark';
+	g.name = dark ? 'crown-myeonggwang-sword' : 'crown-dragon-sword';
+	const gold = dark ? mats.darkIron : mats.gold;
+	const eyes = dark ? mats.glassBlue : mats.jadeGreen;
+	const scales = scaleSheath(mats, gold);
 
-	const pommel = dragonHead(mats.gold, 0.05, mats.jadeGreen);
+	const pommel = dragonHead(gold, 0.05, eyes);
 	pommel.rotation.z = -Math.PI / 2;
 	pommel.position.set(0, 0.052, 0);
 	pommel.scale.z = 0.8;
@@ -325,7 +333,7 @@ export function dragonSword(mats: RelicMats): THREE.Group {
 	for (let i = 4; i < 80; i += 5) {
 		const p = coil[i];
 		const out = new THREE.Vector3(p.x, 0, p.z).normalize();
-		const fin = new THREE.Mesh(new THREE.ConeGeometry(0.0016, 0.0062, 5), mats.gold);
+		const fin = new THREE.Mesh(new THREE.ConeGeometry(0.0016, 0.0062, 5), gold);
 		fin.position.copy(p).addScaledVector(out, 0.0042);
 		fin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), out);
 		g.add(fin);
@@ -334,7 +342,7 @@ export function dragonSword(mats: RelicMats): THREE.Group {
 	// guard: the dragon's face seen from above, jaws parting round the blade
 	const guard = new THREE.Group();
 	guard.position.y = 0.2;
-	const brow = new THREE.Mesh(new THREE.SphereGeometry(0.02, 20, 14), mats.gold);
+	const brow = new THREE.Mesh(new THREE.SphereGeometry(0.02, 20, 14), gold);
 	brow.scale.set(1.5, 0.72, 0.8);
 	brow.position.y = 0.01;
 	brow.castShadow = true;
@@ -342,18 +350,18 @@ export function dragonSword(mats: RelicMats): THREE.Group {
 	for (const s of [1, -1]) {
 		// jaws flare out and up into cloud scrolls
 		const jaw = cubicPts([s * 0.012, 0.006], [s * 0.05, 0.002], [s * 0.058, 0.04], [s * 0.03, 0.038], 16);
-		const scroll = new THREE.Mesh(sheet(ribbon(jaw, (t) => 0.0062 - t * 0.0036), 0.011, 10), mats.gold);
+		const scroll = new THREE.Mesh(sheet(ribbon(jaw, (t) => 0.0062 - t * 0.0036), 0.011, 10), gold);
 		scroll.castShadow = true;
 		guard.add(scroll);
-		const curl = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0026, 8, 18, Math.PI * 1.5), mats.gold);
+		const curl = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0026, 8, 18, Math.PI * 1.5), gold);
 		curl.position.set(s * 0.032, 0.031, 0);
 		curl.rotation.z = s > 0 ? 0.6 : Math.PI - 0.6 - Math.PI * 1.5;
 		guard.add(curl);
 		for (const z of [1, -1]) {
-			const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 10, 8), mats.jadeGreen);
+			const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 10, 8), eyes);
 			eye.position.set(s * 0.016, 0.014, z * 0.0135);
 			guard.add(eye);
-			const fang = new THREE.Mesh(new THREE.ConeGeometry(0.0022, 0.012, 6), mats.gold);
+			const fang = new THREE.Mesh(new THREE.ConeGeometry(0.0022, 0.012, 6), gold);
 			fang.position.set(s * 0.0125, 0.03, z * 0.006);
 			guard.add(fang);
 		}
@@ -361,24 +369,36 @@ export function dragonSword(mats: RelicMats): THREE.Group {
 	g.add(guard);
 
 	const LEN = 0.66;
-	const core = new THREE.Mesh(bladeGeo({ len: LEN, half: 0.0185, thick: 0.0082, tip: 0.075, kind: 'diamond', taper: 0.84 }), mats.bluedSteel);
+	// the blade shines of itself: white for Haemosu, near black lit purple from within for Haewonmek
+	const coreMat = dark ? glowing('#2a1670', 0.55, '#09080f') : glowing('#fff1cf', 1.5, '#ffffff');
+	const edgeMat = dark ? glowing('#6a52ff', 1.3, '#16142a') : glowing('#ffffff', 2.2, '#ffffff');
+	const coreGeo = bladeGeo({ len: LEN, half: 0.0185, thick: 0.0082, tip: 0.075, kind: 'diamond', taper: 0.84 });
+	const core = new THREE.Mesh(coreGeo, coreMat);
 	core.position.y = 0.214;
 	core.castShadow = true;
 	g.add(core);
 	// the bright ground edges and the ridge stand a hair proud of the blued flats
-	const edge = new THREE.Mesh(bladeGeo({ len: LEN + 0.002, half: 0.0196, thick: 0.0022, tip: 0.077, kind: 'lens', taper: 0.84 }), mats.blade);
+	const edge = new THREE.Mesh(bladeGeo({ len: LEN + 0.002, half: 0.0196, thick: 0.0022, tip: 0.077, kind: 'lens', taper: 0.84 }), edgeMat);
 	edge.position.y = 0.214;
 	g.add(edge);
-	const ridge = new THREE.Mesh(bladeGeo({ len: LEN - 0.02, half: 0.0016, thick: 0.0094, tip: 0.06, kind: 'diamond', taper: 0.6 }), mats.blade);
+	const ridge = new THREE.Mesh(bladeGeo({ len: LEN - 0.02, half: 0.0016, thick: 0.0094, tip: 0.06, kind: 'diamond', taper: 0.6 }), edgeMat);
 	ridge.position.y = 0.214;
 	g.add(ridge);
+	// the glow: shells of the blade's shape, wider and fainter
+	g.add(
+		aura(coreGeo, dark ? '#5b3cff' : '#ffa53a', [
+			{ spread: 1.9, reach: 1.03, opacity: dark ? 0.42 : 0.38 },
+			{ spread: 3.6, reach: 1.07, opacity: dark ? 0.2 : 0.17 },
+			{ spread: 6.5, reach: 1.12, opacity: dark ? 0.09 : 0.07 }
+		], new THREE.Vector3(0, 0.214, 0))
+	);
 	return g;
 }
 
 /* ------------------------------------------------------------------ Old Joseon bronze */
 
 /** A cast dagger blade from its half outline (x ≥ 0, base to point), with a round midrib. */
-function castBlade(half: Pt[], ribR: number, ribTop: number, mat: THREE.Material): THREE.Group {
+export function castBlade(half: Pt[], ribR: number, ribTop: number, mat: THREE.Material): THREE.Group {
 	const g = new THREE.Group();
 	const outline = [...half, ...half.slice(0, -1).reverse().map(([x, y]): Pt => [-x, y])];
 	const blade = new THREE.Mesh(edgedPlate(poly(outline), 0.0036, 0.0026, 4), mat);

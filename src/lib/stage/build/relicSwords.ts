@@ -2,7 +2,10 @@ import * as THREE from 'three';
 import { budShape, poly, ribbon, sheet, type Pt } from './crownModels';
 import { CHILJIDO_BACK, CHILJIDO_FRONT, edgedPlate, type RelicMats } from './relicModels';
 import { bladeGeo, dragonHead, ovalRing, ovalTube, scaleSheath, tortoiseBand, wireWrap } from './relicArms';
+import { taperedTube } from './relicSurface';
 import { chased, planarUV, relief, silkMaterial, stripGeo } from './relicSurface';
+import { ribbonSilk, ribbonWrap, scabbard, type Sheath } from './bladeKit';
+import { cached } from './attireCloth';
 
 /**
  * The ring swords of the chronicle at true size (metres). Every sword is built along +Y from the butt
@@ -432,7 +435,7 @@ export function emblem(kind: Emblem, R: number, thick: number, mat: THREE.Materi
 /* ------------------------------------------------------------------ fittings */
 
 /** The ring itself: two rolled rims with a row of beads between them, or a plain brushed band. Centred at the origin in XY. */
-function ringBody(R: number, style: 'beaded' | 'plain', mat: THREE.Material): { group: THREE.Group; inner: number } {
+export function ringBody(R: number, style: 'beaded' | 'plain', mat: THREE.Material): { group: THREE.Group; inner: number } {
 	const g = new THREE.Group();
 	const band = style === 'beaded' ? 0.0078 : 0.0088;
 	const web = new THREE.Shape();
@@ -493,7 +496,7 @@ function tongues(g: THREE.Group, y: number, dir: number, halfW: number, len: num
 /** Cord crossed over foil: a grip wound in one colour of silk cord, the metal under it showing as diamonds. */
 const CORD_GRIPS = new WeakMap<RelicMats, Map<string, THREE.MeshPhysicalMaterial>>();
 
-function cordGrip(mats: RelicMats, cord: string, foil: string): THREE.MeshPhysicalMaterial {
+export function cordGrip(mats: RelicMats, cord: string, foil: string): THREE.MeshPhysicalMaterial {
 	let made = CORD_GRIPS.get(mats);
 	if (!made) CORD_GRIPS.set(mats, (made = new Map()));
 	const key = `${cord}:${foil}`;
@@ -542,7 +545,7 @@ function cordGripMaterial(mats: RelicMats, cord: string, foil: string): THREE.Me
 	return m;
 }
 
-type RingSwordSpec = {
+export type RingSwordSpec = {
 	name: string;
 	emblem: Emblem | 'dragonhead' | 'three' | 'none';
 	ring?: 'beaded' | 'plain';
@@ -557,6 +560,8 @@ type RingSwordSpec = {
 	fuller?: THREE.Material;
 	/** A beast mask on the pommel band (the Grand Commander's haetae). */
 	mask?: boolean;
+	/** Silk wound round the grip, its ends cut short. */
+	wrap?: { color: string; sheen: string };
 };
 
 /**
@@ -663,6 +668,7 @@ export function ringSword(mats: RelicMats, o: RingSwordSpec): THREE.Group {
 	const grip = ovalTube(0.0138, 0.0143, gripLen, SX, SZ, o.grip, 0.0008);
 	grip.position.y = gripY;
 	g.add(grip);
+	if (o.wrap) g.add(ribbonWrap(mats, { ...o.wrap, y0: gripY + 0.004, y1: gripY + gripLen - 0.003, rx: 0.0146 * SX, rz: 0.0146 * SZ }));
 
 	// the collar: a thin gold band with a tongue back over the grip, and no guard
 	const collarY = gripY + gripLen;
@@ -731,118 +737,54 @@ export function threeRingSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, { name: 'crown-three-ring', emblem: 'three', metal: mats.giltBronze, grip: scaleSheath(mats, mats.silver), length: 0.88, ringR: 0.0245 });
 }
 
-/* ------------------------------------------------------------------ racks */
+/* ------------------------------------------------------------------ scabbards and colours */
 
-type RackSword = { spec: RingSwordSpec; ribbon: string; sheen: string };
+const LACQUERS = new WeakMap<RelicMats, Map<string, THREE.MeshPhysicalMaterial>>();
 
-/**
- * Swords stood in a black lacquer rack, points down in a slotted foot and rings up at eye level, each
- * with a silk ribbon tied through its ring.
- */
-function swordRack(mats: RelicMats, name: string, swords: RackSword[]): THREE.Group {
-	const g = new THREE.Group();
-	g.name = name;
-	const PITCH = 0.125;
-	const width = PITCH * (swords.length - 1) + 0.16;
-	const lac = mats.lacquer;
-	const tallest = Math.max(...swords.map((s) => s.spec.length ?? 0.86));
-	const foot = new THREE.Mesh(new THREE.BoxGeometry(width, 0.05, 0.15), lac);
-	foot.position.y = 0.025;
-	foot.castShadow = true;
-	foot.receiveShadow = true;
-	g.add(foot);
-	const RAIL = tallest * 0.56;
-	for (const s of [1, -1]) {
-		const post = new THREE.Mesh(new THREE.BoxGeometry(0.026, RAIL + 0.03, 0.026), lac);
-		post.position.set(s * (width / 2 - 0.013), (RAIL + 0.03) / 2 + 0.04, -0.045);
-		post.castShadow = true;
-		g.add(post);
-		const cap = new THREE.Mesh(new THREE.SphereGeometry(0.017, 14, 10), mats.gold);
-		cap.position.set(s * (width / 2 - 0.013), RAIL + 0.082, -0.045);
-		g.add(cap);
+/** Lacquer of a colour over wood, glossy and deep: one per colour per material set. */
+export function lacquerOf(mats: RelicMats, color: string): THREE.MeshPhysicalMaterial {
+	let made = LACQUERS.get(mats);
+	if (!made) LACQUERS.set(mats, (made = new Map()));
+	let m = made.get(color);
+	if (!m) {
+		m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, metalness: 0, clearcoat: 0.85, clearcoatRoughness: 0.18, envMapIntensity: 0.8 });
+		m.userData.owned = true;
+		made.set(color, m);
 	}
-	const rail = new THREE.Mesh(new THREE.BoxGeometry(width, 0.022, 0.022), lac);
-	rail.position.set(0, RAIL + 0.04, -0.045);
-	rail.castShadow = true;
-	g.add(rail);
-	for (const y of [0.052, 0.002]) {
-		const trim = new THREE.Mesh(new THREE.BoxGeometry(width + 0.004, 0.004, 0.154), mats.gold);
-		trim.position.y = y;
-		g.add(trim);
-	}
-
-	swords.forEach((sw, i) => {
-		const x = (i - (swords.length - 1) / 2) * PITCH;
-		const L = sw.spec.length ?? 0.86;
-		const sword = ringSword(mats, sw.spec);
-		// point down into the foot, ring up
-		sword.rotation.z = Math.PI;
-		sword.position.set(x, L + 0.034, 0);
-		g.add(sword);
-		// a brass fork on the rail holds the blade
-		const fork = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.0034, 8, 20, Math.PI), mats.bronze);
-		fork.rotation.x = Math.PI / 2;
-		fork.position.set(x, RAIL + 0.04, -0.012);
-		g.add(fork);
-		const socket = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.006, 0.016), mats.bronze);
-		socket.position.set(x, 0.053, 0);
-		g.add(socket);
-		// the ribbon: knotted through the ring and left to hang beside the grip
-		const silk = silkMaterial(mats.kit, sw.ribbon, sw.sheen, { damask: false, roughness: 0.5 });
-		const top = L + 0.034 - 0.012;
-		for (const [side, drop, w] of [
-			[1, 0.24, 0.016],
-			[-1, 0.19, 0.014]
-		] as const) {
-			const tail = new THREE.Mesh(
-				stripGeo({
-					spine: [
-						new THREE.Vector3(x + side * 0.006, top, 0.006),
-						new THREE.Vector3(x + side * 0.03, top - drop * 0.18, 0.022),
-						new THREE.Vector3(x + side * 0.034, top - drop * 0.6, 0.026),
-						new THREE.Vector3(x + side * 0.03, top - drop, 0.024)
-					],
-					width: (t) => w * (0.6 + 0.4 * Math.min(1, t * 5)),
-					face: new THREE.Vector3(0, 0, 1),
-					camber: 0.12,
-					twist: side * 0.8,
-					sway: 0.02,
-					swayPow: 1.4,
-					segU: 4,
-					segV: 26,
-					uv: 'metres'
-				}),
-				silk
-			);
-			tail.castShadow = true;
-			g.add(tail);
-		}
-		const knot = new THREE.Mesh(new THREE.SphereGeometry(0.006, 10, 8), silk);
-		knot.position.set(x, top, 0.006);
-		knot.scale.set(1.3, 0.9, 0.9);
-		g.add(knot);
-	});
-	return g;
+	return m;
 }
+
+/** A ring sword's scabbard: lacquered wood from the collar to past the point, a metal mouth, two ring mounts and a chape. */
+export function ringSheath(mats: RelicMats, o: { length?: number; body: THREE.Material; metal: THREE.Material; bands?: number }): THREE.Group {
+	const L = o.length ?? 0.86;
+	const sheath: Sheath = { y0: L / 4 - 0.022, y1: L + 0.014, half: 0.0198, tipHalf: 0.0185, thick: 0.0082, body: o.body, metal: o.metal, style: 'ring', bands: o.bands ?? 2 };
+	return scabbard(mats, sheath);
+}
+
+/* ------------------------------------------------------------------ the Five Crow Blades */
+
+/** The red the Yeon house winds round its hilts. */
+const YEON_RED = { color: '#a8161c', sheen: '#ff7a6e' };
 
 /** The five Crow Blades by the direction each one keeps; `centre` is the Grand Commander's own. */
 export type CrowBladeId = 'east' | 'north' | 'centre' | 'south' | 'west';
 
-const CROW_BLADES: Record<CrowBladeId, { cord: string; ribbon: string; sheen: string; extra?: Partial<RingSwordSpec> }> = {
-	east: { cord: '#16263f', ribbon: '#1f55a8', sheen: '#8fbcff' },
-	north: { cord: '#0e0e12', ribbon: '#15151a', sheen: '#6a6a80' },
-	centre: { cord: '#3a2a10', ribbon: '#c9981c', sheen: '#ffe08a', extra: { mask: true, length: 0.92, ringR: 0.03 } },
-	south: { cord: '#4a1014', ribbon: '#a81c22', sheen: '#ff8478' },
-	west: { cord: '#d8d2c2', ribbon: '#ece6d6', sheen: '#ffffff' }
+/** The cord under each blade's red silk keeps its direction's colour. */
+const CROW_BLADES: Record<CrowBladeId, { cord: string; extra?: Partial<RingSwordSpec> }> = {
+	east: { cord: '#16263f' },
+	north: { cord: '#0e0e12' },
+	centre: { cord: '#3a2a10', extra: { mask: true, length: 0.92, ringR: 0.03 } },
+	south: { cord: '#4a1014' },
+	west: { cord: '#d8d2c2' }
 };
 export const CROW_BLADE_ORDER: CrowBladeId[] = ['east', 'north', 'centre', 'south', 'west'];
 
 function crowBladeSpec(mats: RelicMats, id: CrowBladeId): RingSwordSpec {
 	const b = CROW_BLADES[id];
-	return { name: `sword-${id}`, emblem: 'crow', metal: mats.gold, grip: cordGrip(mats, b.cord, '#c89b3c'), ...b.extra };
+	return { name: `sword-${id}`, emblem: 'crow', metal: mats.gold, grip: cordGrip(mats, b.cord, '#c89b3c'), wrap: YEON_RED, ...b.extra };
 }
 
-/** One of the five Crow Blades, as it stands in the rack and as Gesomun wears it. */
+/** One of the five Crow Blades, as it stands on the board and as Gesomun wears it. */
 export function crowBlade(mats: RelicMats, id: CrowBladeId): THREE.Group {
 	return ringSword(mats, crowBladeSpec(mats, id));
 }
@@ -855,49 +797,192 @@ export function crowBladeLength(id: CrowBladeId): number {
 /**
  * The five swords of Yeon Gesomun (오도, 身佩五刀). The Tang histories say he wore five blades on his
  * body and no one dared look up at him. In the chronicle they are the four cardinal Crow Blades of the
- * march commanders and the Grand Commander's own, taken at the banquet of 642. Every ring holds the
- * three-legged crow; the ribbons are the colours of the five directions. From the viewer's left: East
- * (blue, his own), North (black), the Grand Commander's (yellow, with the haetae mask on its band, the
- * longest), South (red), West (white).
+ * march commanders and the Grand Commander's own, taken at the banquet of 642, every hilt wound in the
+ * Yeon red. They stand as an emblem with nothing behind them: hilts up, the Grand Commander's blade
+ * upright in the middle and two leaning out on each side, all five crossed at one point a little below
+ * the middle and held there by a gold crow on a brass post, so the rings fan out at the top and the
+ * points at the foot. From the viewer's left: East (his own), North, the Grand Commander's, South, West.
  */
 export function gesomunFiveSwords(mats: RelicMats): THREE.Group {
-	return swordRack(
-		mats,
-		'crown-gesomun-swords',
-		CROW_BLADE_ORDER.map((id) => ({ spec: crowBladeSpec(mats, id), ribbon: CROW_BLADES[id].ribbon, sheen: CROW_BLADES[id].sheen }))
-	);
+	const g = new THREE.Group();
+	g.name = 'crown-gesomun-swords';
+	const FOOT = 0.04;
+	const brass = mats.gold;
+	// a low black lacquer foot and a brass post up to the crossing
+	const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, FOOT, 40), mats.lacquer);
+	foot.position.y = FOOT / 2;
+	foot.castShadow = true;
+	foot.receiveShadow = true;
+	g.add(foot);
+	const cross = new THREE.Vector3(0, FOOT + 0.56, 0);
+	const post = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, cross.y - FOOT, 14), brass);
+	post.position.set(0, FOOT + (cross.y - FOOT) / 2, -0.03);
+	post.castShadow = true;
+	g.add(post);
+	const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.05, 10), brass);
+	arm.rotation.x = Math.PI / 2;
+	arm.position.set(0, cross.y, -0.008);
+	g.add(arm);
+	// the five, hilts up, crossing a little below the middle of their length
+	const angles = [0.7, 0.35, 0, -0.35, -0.7];
+	CROW_BLADE_ORDER.forEach((id, i) => {
+		const L = crowBladeLength(id);
+		const sword = crowBlade(mats, id);
+		const a = angles[i];
+		const yc = L * 0.47;
+		sword.rotation.z = Math.PI + a;
+		sword.position.set(cross.x - Math.sin(a) * yc, cross.y + Math.cos(a) * yc, 0.004 + Math.abs(i - 2) * 0.012);
+		g.add(sword);
+	});
+	// a gold three-legged crow in a ring where they cross
+	const crow = emblem('crow', 0.04, 0.006, mats.gold, mats.jadeGreen);
+	crow.position.set(cross.x, cross.y, 0.05);
+	g.add(crow);
+	const boss = new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.005, 8, 40), mats.gold);
+	boss.position.set(cross.x, cross.y, 0.048);
+	g.add(boss);
+	return g;
 }
 
-const horseSpec = (mats: RelicMats): RingSwordSpec => ({ name: 'sword-horse', emblem: 'horse', ring: 'plain', metal: mats.gold, grip: cordGrip(mats, '#141318', '#c89b3c') });
-const seaDragonSpec = (mats: RelicMats): RingSwordSpec => ({ name: 'sword-dragon', emblem: 'dragon', ring: 'plain', metal: mats.gold, grip: cordGrip(mats, '#12203a', '#c89b3c'), length: 0.9, ringR: 0.03 });
-const lotusSpec = (mats: RelicMats): RingSwordSpec => ({ name: 'sword-lotus', emblem: 'lotus', ring: 'plain', metal: mats.gold, grip: cordGrip(mats, '#141318', '#c89b3c') });
+/* ------------------------------------------------------------------ the named ring swords */
 
-/** Bidam's heavenly-horse sword (천마검), as it stands in the pommel rack. */
+const horseSpec = (mats: RelicMats): RingSwordSpec => ({
+	name: 'sword-horse',
+	emblem: 'horse',
+	ring: 'plain',
+	metal: mats.silver,
+	grip: cordGrip(mats, '#f3efe4', '#d9d1bd'),
+	ends: mats.gold,
+	wrap: { color: '#f6f3ec', sheen: '#ffffff' }
+});
+const seaDragonSpec = (mats: RelicMats): RingSwordSpec => ({
+	name: 'sword-dragon',
+	emblem: 'dragon',
+	ring: 'plain',
+	metal: mats.gold,
+	grip: cordGrip(mats, '#12203a', '#c89b3c'),
+	length: 0.9,
+	ringR: 0.03,
+	wrap: { color: '#1a6aa6', sheen: '#9fe0ff' },
+	fuller: mats.glassBlue
+});
+const tideSpec = (mats: RelicMats): RingSwordSpec => ({
+	name: 'sword-tide',
+	emblem: 'lotus',
+	ring: 'beaded',
+	metal: mats.giltBronze,
+	grip: cordGrip(mats, '#141318', '#c89b3c'),
+	wrap: { color: '#c9861c', sheen: '#ffe08a' },
+	fuller: mats.glassBlue
+});
+const postingSpec = (mats: RelicMats): RingSwordSpec => ({
+	name: 'sword-posting',
+	emblem: 'lotus',
+	ring: 'plain',
+	metal: mats.silver,
+	grip: cordGrip(mats, '#3a2a1c', '#8a7a5a'),
+	length: 0.84
+});
+
+/** Bidam's heavenly-horse sword (천마검): a rearing horse in a plain silver ring, a white grip wound in white silk. */
 export function heavenlyHorseSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, horseSpec(mats));
 }
 
-/** Munmu's sea-dragon sword (해룡검), as it stands in the pommel rack. */
+/** Munmu's sea-dragon sword (해룡검): a dragon in a plain ring, sea-blue silk, blue glass let into the fuller. */
 export function seaDragonSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, seaDragonSpec(mats));
 }
 
-/** The lotus-ring sword of the Baekje court, as it stands in the pommel rack. */
+/** Seongchung's tide-table ring (물때환두): a lotus in a beaded gilt-bronze ring, amber silk, a blue line in the fuller. */
+export function tideRingSword(mats: RelicMats): THREE.Group {
+	return ringSword(mats, tideSpec(mats));
+}
+
+/** Heungsu's posting ring (유배환두): the same lotus in a plain silver ring, a brown cord worn smooth, no silk. */
+export function postingRingSword(mats: RelicMats): THREE.Group {
+	return ringSword(mats, postingSpec(mats));
+}
+
+/** The lotus-ring sword of the Baekje court, as Baekje's officials wear it. */
 export function lotusSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, lotusSpec(mats));
+	return tideRingSword(mats);
 }
 
 /**
- * Three named ring swords of the chronicle, to show their pommels side by side: Bidam's heavenly-horse
- * sword (천마검), Munmu's sea-dragon sword (해룡검) and the lotus ring of the Baekje court (the ring of
- * Sunchung and Hungsu). The horse, dragon and lotus stand in plain brushed rings.
+ * Kim Chunchu's dragon sword (용검). The most dressed sword in the hall: a dragon in a beaded gold ring
+ * with a second dragon's head breaking out of the butt of the ring, ruby-eyed; a black grip worked all
+ * over in magenta (magenta foil showing through the black cord, three magenta silk bands, magenta stones
+ * round the band) with a great magenta ruby set in the band on each face; a gold imugi climbing the
+ * grip toward the blade; two gold cloud scrolls at the collar in place of a guard; gold in the fuller.
  */
-export function pommelRack(mats: RelicMats): THREE.Group {
-	return swordRack(mats, 'crown-pommel-rack', [
-		{ spec: horseSpec(mats), ribbon: '#1f4c9e', sheen: '#7fb0ff' },
-		{ spec: seaDragonSpec(mats), ribbon: '#1f4c9e', sheen: '#7fb0ff' },
-		{ spec: lotusSpec(mats), ribbon: '#b8741a', sheen: '#ffd57e' }
-	]);
+export function chunchuDragonSword(mats: RelicMats): THREE.Group {
+	const L = 0.88;
+	const R = 0.029;
+	const SX = 1.2;
+	const SZ = 0.68;
+	const g = ringSword(mats, {
+		name: 'crown-chunchu-sword',
+		emblem: 'dragon',
+		metal: mats.gold,
+		grip: cordGrip(mats, '#0f0e12', '#c8157c'),
+		length: L,
+		ringR: R,
+		fuller: mats.gold
+	});
+	const ruby = cached(mats, 'gem:magenta-ruby', () => new THREE.MeshPhysicalMaterial({ color: '#d0126f', emissive: '#3c0022', roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, ior: 1.77, specularIntensity: 1 }));
+	const bandY = R * 2 - 0.0065;
+	const gripY = bandY + 0.021;
+	const collarY = L / 4 - 0.022;
+	// the crest: a dragon's head out of the butt of the ring
+	const head = dragonHead(mats.gold, 0.034, ruby);
+	head.rotation.z = -Math.PI / 2;
+	head.position.set(0, 0.004, 0);
+	head.scale.z = 0.6;
+	g.add(head);
+	// the great ruby on each face of the band, small magenta stones round it
+	for (const s of [1, -1]) {
+		const great = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 20, 14), ruby);
+		great.position.set(0, bandY + 0.0105, s * 0.0112);
+		great.scale.z = 0.55;
+		g.add(great);
+		const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.0064, 0.0011, 8, 24), mats.gold);
+		bezel.position.copy(great.position);
+		g.add(bezel);
+		for (const x of [-0.0125, 0.0125]) {
+			const stone = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 10, 8), ruby);
+			stone.position.set(x, bandY + 0.0105, s * 0.0118);
+			stone.scale.z = 0.6;
+			g.add(stone);
+		}
+	}
+	// three narrow bands of magenta silk across the black grip
+	const gripTop = collarY - 0.006;
+	for (const f of [0.12, 0.5, 0.88]) {
+		const y = gripY + (gripTop - gripY) * f;
+		g.add(ribbonWrap(mats, { color: '#c0187a', sheen: '#ff9ad6', y0: y - 0.006, y1: y + 0.006, rx: 0.0146 * SX, rz: 0.0146 * SZ, width: 0.006, tails: 0 }));
+	}
+	// the imugi: a gold body climbing the grip over the silk, its head at the collar
+	const coil: THREE.Vector3[] = [];
+	const turns = 2.25;
+	for (let i = 0; i <= 60; i++) {
+		const t = i / 60;
+		const a = t * Math.PI * 2 * turns;
+		coil.push(new THREE.Vector3(Math.cos(a) * (0.0146 * SX + 0.0034), gripY + 0.004 + t * (collarY - gripY - 0.01), Math.sin(a) * (0.0146 * SZ + 0.0034)));
+	}
+	g.add(new THREE.Mesh(taperedTube(coil, 0.0012, 0.0024, { segs: 90, radial: 8 }), mats.gold));
+	// two cloud scrolls standing off the collar, where another sword has nothing
+	for (const s of [1, -1]) {
+		const scroll = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0024, 8, 22, Math.PI * 1.6), mats.gold);
+		scroll.position.set(s * 0.027, collarY + 0.012, 0);
+		scroll.rotation.z = s > 0 ? -0.6 : Math.PI + 0.6 - Math.PI * 0.6;
+		scroll.castShadow = true;
+		g.add(scroll);
+		const curl = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 10, 8), ruby);
+		curl.position.set(s * 0.027, collarY + 0.012, 0);
+		g.add(curl);
+	}
+	return g;
 }
 
 /* ------------------------------------------------------------------ the Treasure Sword of Yushin */
@@ -906,48 +991,19 @@ export function pommelRack(mats: RelicMats): THREE.Group {
 const SAINGEOM_TEXT = '乾降精坤援靈日月象岡澶形撝雷電運玄坐推山惡玄斬貞';
 
 /**
- * Where "down" lies for a sword on the hall's cradles, in the sword's own frame: it rests with its
- * point raised 20°, so a ribbon tied to it falls toward +X and a little toward the butt.
- */
-const LYING_DOWN = new THREE.Vector3(0.94, -0.342, 0);
-
-/** A silk ribbon tied at `at` on a lying sword and left to hang. */
-function hangingRibbon(at: THREE.Vector3, drop: number, width: number, lean: number, twist: number, mat: THREE.Material): THREE.Mesh {
-	const side = new THREE.Vector3(-LYING_DOWN.y, LYING_DOWN.x, 0);
-	const p = (t: number, off: number, z: number) => at.clone().addScaledVector(LYING_DOWN, drop * t).addScaledVector(side, off).add(new THREE.Vector3(0, 0, z));
-	const m = new THREE.Mesh(
-		stripGeo({
-			spine: [p(0, 0, 0.012), p(0.25, lean * 0.6, 0.022), p(0.62, lean, 0.016), p(1, lean * 0.7, 0.02)],
-			width: (t) => width * (0.55 + 0.45 * Math.min(1, t * 4)) * (1 + 0.25 * t),
-			face: new THREE.Vector3(0, 0, 1),
-			camber: 0.14,
-			twist,
-			sway: 0.024,
-			swayPow: 1.3,
-			segU: 5,
-			segV: 30,
-			uv: 'metres'
-		}),
-		mat
-	);
-	m.castShadow = true;
-	return m;
-}
-
-/**
  * Treasure Sword of Yushin (보검, `obj_treasure_sword.png`). The Kim line's fish sword made a king's: a
  * straight double-edged blade of blued steel with bright edges, the Seven Stars of the Dipper let into
  * one face in gold and joined by a gold line, and the sword's incantation down the other. Gaya's twin
  * fish stand in the ring and again in a gold roundel at the root of the blade. A lotus cup of two rows
- * of petals guards the hand, the grip is rose gold chased with tiger stripes, and ribbons of Silla blue
- * are tied at the guard and through the ring.
+ * of petals guards the hand and the grip is rose gold chased with tiger stripes. Three ribbons are tied
+ * round the root of the blade, one for each generation that carried the house's sword: purple for
+ * Muryuk, pale blue for Seohyeon, Silla blue for Yushin.
  */
 export function treasureSword(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-saingeom';
 	const gold = mats.gold;
 	const rose = mats.giltBronze;
-	const blue = silkMaterial(mats.kit, '#1f4c9e', '#8fbcff', { damask: false, roughness: 0.5 });
 
 	const R = 0.03;
 	const ring = ringBody(R, 'beaded', gold);
@@ -1059,15 +1115,6 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 	}
 	g.add(guard);
 
-	// Silla-blue silk bound above the guard and through the ring, the ends left to hang
-	const wrap = ovalTube(0.0182, 0.0174, 0.022, 1.16, 0.78, blue);
-	wrap.position.y = guardY + 0.011;
-	g.add(wrap);
-	g.add(hangingRibbon(new THREE.Vector3(0.012, guardY + 0.022, 0), 0.2, 0.03, 0.03, 0.9, blue));
-	g.add(hangingRibbon(new THREE.Vector3(0.014, guardY + 0.016, 0), 0.16, 0.026, -0.035, -1.1, blue));
-	g.add(hangingRibbon(new THREE.Vector3(0.02, R * 0.6, 0), 0.14, 0.024, 0.02, 0.7, blue));
-	g.add(hangingRibbon(new THREE.Vector3(0.02, R * 0.5, 0), 0.1, 0.02, -0.03, -0.8, blue));
-
 	const LEN = 0.6;
 	const Y0 = guardY + 0.03;
 	const blade = new THREE.Mesh(bladeGeo({ len: LEN, half: 0.017, thick: 0.0078, tip: 0.06, kind: 'diamond', taper: 0.86 }), mats.bluedSteel);
@@ -1077,6 +1124,16 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 	const edge = new THREE.Mesh(bladeGeo({ len: LEN + 0.002, half: 0.018, thick: 0.002, tip: 0.062, kind: 'lens', taper: 0.86 }), mats.blade);
 	edge.position.y = Y0;
 	g.add(edge);
+	// three ribbons tied round the root of the blade, nearest the guard first: purple for Muryuk, his
+	// grandfather; pale blue for Seohyeon, his father; Silla blue for Yushin himself
+	[
+		{ color: '#6b3fa0', sheen: '#cfaeff' },
+		{ color: '#6fb4e2', sheen: '#dff4ff' },
+		{ color: '#1f4c9e', sheen: '#8fbcff' }
+	].forEach((silk, i) => {
+		const y0 = Y0 + 0.003 + i * 0.0148;
+		g.add(ribbonWrap(mats, { ...silk, y0, y1: y0 + 0.0128, rx: 0.0186, rz: 0.0046, width: 0.0068, tails: 0.05 - i * 0.004 }));
+	});
 	// a bright ridge down the middle of each face
 	for (const s of [1, -1]) {
 		const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.0012, LEN - 0.07, 0.0006), mats.blade);

@@ -52,14 +52,15 @@ export const SWORD_DEFS: SwordDef[] = [
 	},
 	{
 		id: 'sword-chunchu',
-		name: 'Imugi court sword',
-		korean: '이무기검',
+		name: 'Dragon sword',
+		korean: '용검',
+		hanja: '龍劍',
 		owners: ['chunchu'],
 		kingdom: 'silla',
 		swordImage: '/sword_dragon.png',
-		tagline: 'Ring-pommel court sword — imugi coiled on the grip; drawn rarely, remembered always.',
-		arc: 'Kim Chunchu’s court sword — an imugi on the grip, not a finished dragon. The same dragon-steel illustration as Munmu’s sea-dragon sword; a different blade. Drawn rarely, remembered always.',
-		aliases: ['Imugi court sword', '이무기검']
+		tagline: 'Ring-pommel court sword — a dragon’s head out of the ring, a black grip worked in magenta, a magenta ruby in the band, a gold imugi climbing toward the blade.',
+		arc: 'Kim Chunchu’s 용검, the most dressed sword at a plain court: a dragon in the ring and a second dragon’s head breaking out of its butt; a black grip covered in magenta foil, magenta silk and magenta stones, with a great magenta ruby set in the band; a gold imugi, the serpent not yet a dragon, climbing the grip. The imugi is Chunchu before the throne; the dragon in the ring is Chunchu after. Drawn rarely, remembered always. INVENTION: no sword of Kim Chunchu is recorded.',
+		aliases: ['Dragon sword', '용검', '龍劍', 'Imugi court sword', '이무기검']
 	},
 	{
 		id: 'sword-munmu',
@@ -70,8 +71,8 @@ export const SWORD_DEFS: SwordDef[] = [
 		kingdom: 'silla',
 		swordImage: '/sword_dragon.png',
 		tagline: 'Ring-pommel sea-dragon sword — forged for a king who asked to become a dragon in the strait.',
-		arc: 'Munmu’s 해룡검 — the chronicle’s dragon sword (용검). Not Yushin’s fish, not Tang’s Blue Dragon banner, not a Goguryeo crow. Forged for the king who asked to become a dragon in the East Sea strait.',
-		aliases: ['Sea-dragon sword', '해룡검', '海龍劍', 'Dragon Sword', '용검', 'dragon sword']
+		arc: 'Munmu’s 해룡검. Not his father’s 용검, not Yushin’s fish, not Tang’s Blue Dragon banner, not a Goguryeo crow. Forged for the king who asked to become a dragon in the East Sea strait. As the prince Bupmin he carries the old Silla three-ring sword; the sea dragon is the king’s. INVENTION: the sword is the chronicle’s; the sea burial is in Samguk Sagi 7.',
+		aliases: ['Sea-dragon sword', '해룡검', '海龍劍']
 	},
 	{
 		id: 'sword-gesomun',
@@ -155,7 +156,8 @@ export const SWORD_DEFS: SwordDef[] = [
 		kingdom: 'silla',
 		swordImage: '/sword_horse.png',
 		tagline: 'Ring-pommel heavenly-horse sword — white horse rearing on the pommel, old-hall steel.',
-		arc: 'Bidam’s heavenly-horse pommel — white horse rearing, old-hall steel. At Radiance’s tenth day it crosses the yard’s other best; the blade drops when the scoreboard becomes blood.'
+		arc: 'Bidam’s heavenly-horse pommel — white horse rearing, old-hall steel, a white handle of white cord under white silk. At Radiance’s tenth day it crosses the yard’s other best; the blade drops when the scoreboard becomes blood. INVENTION: the horse is the one on the Cheonmachong saddle flap; no ring pommel with a horse has been found.',
+		aliases: ['Heavenly-horse sword', '천검', '天劍']
 	},
 	{
 		id: 'sword-gyebek',
@@ -307,13 +309,16 @@ export const SWORD_DEFS: SwordDef[] = [
 	},
 	{
 		id: 'sword-haewonmek',
-		name: 'Death blade',
-		korean: '저승검',
+		name: 'Dark-Light Sword',
+		korean: '명광검',
+		hanja: '冥光劍',
 		owners: ['haewonmek'],
 		kingdom: 'underworld',
 		swordImage: '/sword_crysanthemum.png',
-		tagline: 'Black iron death blade — ring pommel cold as last words; drawn only as far as a cord needs.',
-		arc: 'Haewonmek’s night-road death blade — ring pommel cold as last words. The 적패지, the name three times, the cut; then he asks for 유언.'
+		title: 'Sword of the night road',
+		tagline: 'Black blade in the shape of Haemosu’s Dragon-Light Sword — three black iron dragons, a purple-blue aura that darkens what it lights.',
+		arc: 'Haewonmek’s night-road sword, the dark answer to Haemosu’s 용광검: the same three dragons at pommel, grip and guard, in black iron with blue glass eyes, and a black blade that gives a purple-blue light. Where the Dragon-Light Sword lights a face, this one deepens the shadow round it. The 적패지, the name three times, the cut; then he asks for 유언. INVENTION, WHOLLY: nothing in Korean myth or record gives Haewonmek a sword. 명광검 is the chronicle’s own, made for it.',
+		aliases: ['명광검', '冥光劍', 'Dark-Light Sword', 'Death blade', '저승검']
 	}
 ];
 

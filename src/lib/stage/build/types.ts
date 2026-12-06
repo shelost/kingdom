@@ -171,9 +171,10 @@ export type BuildOptions = {
 /** How a gallery lines its exhibits up. */
 /**
  * How a hall lines its pieces up. `tier` sets relics, items and objects apart (a hall that names
- * its tiers); `owner` stands each person's own things together and leaves out what belongs to no one.
+ * its tiers); `owner` stands each person's own things together and leaves out what belongs to no one;
+ * `truth` sets what was dug up or written down apart from what the chronicle placed or made up.
  */
-export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner';
+export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner' | 'truth';
 
 /** How a hall stands its rows: terraces one above the other, or one open floor, each row a section of its own with aisles between. */
 export type HallLayout = 'stairs' | 'museum';
@@ -253,7 +254,7 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; layout?: HallLayout; plan?: HallPlan };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan };
 	figure?: FigureControls;
 };
 
@@ -287,6 +288,12 @@ export type Gallery = {
 	readonly trueHeights: boolean;
 	/** Stand every figure at its own height, or all at the one height. */
 	setTrueHeights(on: boolean): void;
+	/** Its swords have scabbards: they can stand beside them or be put away in them. */
+	readonly sheaths?: boolean;
+	/** True while every sword is in its scabbard. */
+	readonly sheathed?: boolean;
+	/** Put every sword in its scabbard, or draw them all and stand the scabbards beside them. */
+	setSheathed?(on: boolean): void;
 	/** Lift one exhibit off its stand and turn it, or set it back with `null`. */
 	select(id: string | null): void;
 	/** The exhibit under a ray, if any. */

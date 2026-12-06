@@ -3,6 +3,8 @@ import { rng } from './geo';
 import { poly, ribbon, sheet, type Pt } from './crownModels';
 import { edgedPlate, type RelicMats } from './relicModels';
 import { paintCanvas, silkMaterial, stripGeo } from './relicSurface';
+import { scabbard } from './bladeKit';
+import { lacquerOf } from './relicSwords';
 
 /**
  * The arms of Tang's banner generals, at true size (metres).
@@ -515,29 +517,44 @@ export function dragonStaff(mats: RelicMats): THREE.Group {
 	return g;
 }
 
-/** The furniture a hand weapon stands in, point down: a lacquer foot with a gilt cup for each point and a forked post behind each blade. */
-function swordStand(mats: RelicMats, xs: number[], forkY: number, wide: number): THREE.Group {
+/**
+ * A built hand weapon stands point down with its hilt at `top`; turn it over so it is made like every
+ * other sword in the hall, from the butt at y = 0 to the point along +Y.
+ */
+function upright(name: string, weapon: THREE.Group, top: number): THREE.Group {
 	const g = new THREE.Group();
-	const foot = mesh(new THREE.BoxGeometry(wide, 0.04, 0.2), mats.lacquer, 0, 0.02);
-	foot.receiveShadow = true;
-	g.add(foot);
-	for (const z of [0.096, -0.096]) g.add(mesh(new THREE.BoxGeometry(wide + 0.006, 0.008, 0.008), mats.giltBronze, 0, 0.036, z));
-	for (const x of xs) {
-		g.add(mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.014, 20), mats.giltBronze, x, 0.047, 0));
-		g.add(mesh(new THREE.CylinderGeometry(0.0075, 0.009, forkY - 0.04, 12), mats.lacquer, x, 0.04 + (forkY - 0.04) / 2, -0.06));
-		const arm = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.05, 10), mats.giltBronze, x, forkY - 0.006, -0.036);
-		arm.rotation.x = Math.PI / 2;
-		g.add(arm);
-		const fork = mesh(new THREE.TorusGeometry(0.02, 0.0036, 8, 20, Math.PI), mats.giltBronze, x, forkY - 0.006, 0);
-		fork.rotation.x = Math.PI / 2;
-		fork.rotation.z = Math.PI;
-		g.add(fork);
-	}
+	g.name = name;
+	weapon.rotation.z = Math.PI;
+	weapon.position.y = top;
+	g.add(weapon);
 	return g;
 }
 
-/** A grip bound in cord of a banner colour between two gilt collars, and a gilt ring at the butt for the ribbons. */
-function hilt(g: THREE.Group, mats: RelicMats, y0: number, len: number, cord: THREE.Material): number {
+/**
+ * The end of a Chinese hilt: no ring. A flared gilt collar under a cap cast as a ruyi cloud, three
+ * lobes and a loop, and a short silk tassel (劍穗) from the loop. Returns the very end of the hilt.
+ */
+function pommel(g: THREE.Group, mats: RelicMats, y: number, silk: THREE.Material, seed: number): number {
+	g.add(mesh(new THREE.CylinderGeometry(0.0128, 0.0152, 0.012, 18), mats.gold, 0, y + 0.006));
+	for (const k of [-1, 0, 1]) {
+		const lobe = mesh(new THREE.SphereGeometry(0.0118, 16, 12), mats.gold, k * 0.0128, y + 0.02 + (k === 0 ? 0.006 : 0), 0);
+		lobe.scale.set(1, 0.82, 0.6);
+		g.add(lobe);
+	}
+	// a groove between the lobes, chased in, reads as the cloud's curl
+	for (const s of [1, -1]) {
+		const curl = mesh(new THREE.TorusGeometry(0.0062, 0.0013, 6, 16, Math.PI * 1.4), mats.giltBronze, s * 0.0128, y + 0.021, 0.0072);
+		curl.rotation.z = s > 0 ? 0.3 : Math.PI - 0.3;
+		g.add(curl);
+	}
+	const loop = mesh(new THREE.TorusGeometry(0.0042, 0.0013, 6, 14), mats.gold, 0, y + 0.036, 0);
+	g.add(loop);
+	tassel(g, y + 0.034, 0.003, silk, mats.gold, seed, 0.085);
+	return y + 0.04;
+}
+
+/** A grip bound in cord of a banner colour between two gilt collars, ending in the cloud pommel. Returns the end of the hilt. */
+function hilt(g: THREE.Group, mats: RelicMats, y0: number, len: number, cord: THREE.Material, seed = 640): number {
 	g.add(mesh(new THREE.CylinderGeometry(0.0135, 0.0125, len, 18), cord, 0, y0 + len / 2));
 	for (let i = 0; i < Math.floor(len / 0.012); i++) {
 		const wrap = mesh(new THREE.TorusGeometry(0.0134, 0.0016, 6, 18), cord, 0, y0 + 0.008 + i * 0.012);
@@ -545,23 +562,21 @@ function hilt(g: THREE.Group, mats: RelicMats, y0: number, len: number, cord: TH
 		g.add(wrap);
 	}
 	for (const y of [y0 + 0.004, y0 + len - 0.004]) g.add(mesh(new THREE.CylinderGeometry(0.0152, 0.0152, 0.01, 18), mats.gold, 0, y));
-	const top = y0 + len;
-	g.add(mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.018, 16), mats.gold, 0, top + 0.009));
-	const ring = mesh(new THREE.TorusGeometry(0.017, 0.0042, 10, 28), mats.gold, 0, top + 0.034);
-	g.add(ring);
-	return top + 0.034;
+	return pommel(g, mats, y0 + len, cord, seed);
 }
+
+/** The Red Dragon's sabre: guard, point and hilt end in the hall's frame, for its scabbard. */
+const SABRE = { TIP: 0.056, LB: 0.74, GRIP: 0.15 };
+const SABRE_TOP = SABRE.TIP + SABRE.LB + 0.002 + SABRE.GRIP + 0.04;
 
 /**
  * 刀, the sabre, marshal of the hundred weapons: the Red Dragon's. A single edge on a blade that
  * curves and broadens toward the point, a gold dragon let into the flat, a cupped gilt guard, a grip
- * bound in red and red ribbons through the ring. It stands point down.
+ * bound in red and a gilt cloud at its end with a short red tassel. No ring at the butt: that is the
+ * Samhan sword's.
  */
 export function dragonSabre(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-dragon-sabre';
-	const TIP = 0.056;
-	const LB = 0.74;
+	const { TIP, LB, GRIP } = SABRE;
 	const sword = new THREE.Group();
 	// the blade's back and edge, guard (s = 0) to point (s = 1): it leans back as it goes and is widest two thirds down
 	const back: Pt[] = [];
@@ -585,12 +600,26 @@ export function dragonSabre(mats: RelicMats): THREE.Group {
 	const guard = mesh(new THREE.SphereGeometry(0.036, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2.6), mats.gold, 0, TIP + LB - 0.012);
 	guard.scale.set(1, 0.7, 0.72);
 	sword.add(guard);
-	const top = hilt(sword, mats, TIP + LB + 0.002, 0.15, plainSilk(mats, 'red'));
-	const silk = ribbonSilk(mats, 'red');
-	sword.add(ribbons(new THREE.Vector3(0.012, top, 0), new THREE.Vector3(0.5, 0, 0.86).normalize(), 0.52, 0.04, silk));
-	g.add(sword);
-	g.add(swordStand(mats, [0], TIP + LB * 0.86, 0.3));
-	return g;
+	const top = hilt(sword, mats, TIP + LB + 0.002, GRIP, plainSilk(mats, 'red'), 641);
+	return upright('crown-dragon-sabre', sword, top);
+}
+
+/** The sabre's scabbard: red lacquer following the blade's curve, gold mounts and a cloud-cut chape. */
+export function dragonSabreSheath(mats: RelicMats): THREE.Group {
+	const { TIP, LB } = SABRE;
+	const guard = SABRE_TOP - (TIP + LB);
+	return scabbard(mats, {
+		y0: guard,
+		y1: SABRE_TOP - TIP + 0.014,
+		half: 0.023,
+		tipHalf: 0.03,
+		thick: 0.0085,
+		centre: (t) => 0.085 * t * t - 0.006 + 0.006 * t,
+		body: lacquerOf(mats, BANNER.red.lacquer),
+		metal: mats.gold,
+		style: 'tang',
+		bands: 2
+	});
 }
 
 /** A straight double-edged blade from the guard at `y1` down to a point at `y0`, `w` wide at the guard. */
@@ -613,16 +642,17 @@ function straightBlade(mats: RelicMats, y0: number, y1: number, w: number, color
 	return g;
 }
 
+const JIAN = { TIP: 0.056, LB: 0.78, GRIP: 0.15 };
+const JIAN_TOP = JIAN.TIP + JIAN.LB + 0.012 + JIAN.GRIP + 0.04;
+
 /**
  * 劍, the straight sword, gentleman of the hundred weapons: the Black Dragon's. Two edges and a
- * point, a gold dragon down each flat, a guard cut as a dragon's brow, a grip bound in black, a long
- * black tassel and black ribbons. It stands point down.
+ * point, a gold dragon down each flat, a guard cut as a dragon's brow, a grip bound in black, and the
+ * old jade fittings of a Chinese gentleman's sword (玉具劍): a jade disc at the end of the hilt and a
+ * jade slide and chape on its scabbard. A short black tassel.
  */
 export function dragonJian(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-dragon-jian';
-	const TIP = 0.056;
-	const LB = 0.78;
+	const { TIP, LB, GRIP } = JIAN;
 	const sword = new THREE.Group();
 	sword.add(straightBlade(mats, TIP, TIP + LB, 0.038, 'black', mats.blade));
 	// the guard: a brow that sweeps down to two points either side of the blade
@@ -642,27 +672,42 @@ export function dragonJian(mats: RelicMats): THREE.Group {
 		[-0.03, gy - 0.016]
 	]);
 	sword.add(mesh(edgedPlate(brow, 0.018, 0.003, 4), mats.gold));
-	for (const s of [1, -1]) sword.add(mesh(new THREE.SphereGeometry(0.0036, 10, 8), mats.garnet, s * 0.017, gy - 0.006, 0.0125));
+	for (const s of [1, -1]) sword.add(mesh(new THREE.SphereGeometry(0.0036, 10, 8), mats.jadeGreen, s * 0.017, gy - 0.006, 0.0125));
 	const cord = plainSilk(mats, 'black');
-	const top = hilt(sword, mats, gy + 0.012, 0.15, cord);
-	tassel(sword, top - 0.016, 0.006, cord, mats.gold, 649, 0.26);
-	const silk = ribbonSilk(mats, 'black');
-	sword.add(ribbons(new THREE.Vector3(0.012, top, 0), new THREE.Vector3(0.6, 0, 0.8).normalize(), 0.56, 0.04, silk));
-	g.add(sword);
-	g.add(swordStand(mats, [0], TIP + LB * 0.86, 0.3));
-	return g;
+	const end = hilt(sword, mats, gy + 0.012, GRIP, cord, 649);
+	// the jade disc (劍首) capping the hilt over the cloud
+	const disc = mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.007, 32), mats.jade, 0, end - 0.012);
+	sword.add(disc);
+	const bi = mesh(new THREE.TorusGeometry(0.012, 0.0016, 6, 28), mats.jadeGreen, 0, end - 0.0085);
+	bi.rotation.x = Math.PI / 2;
+	sword.add(bi);
+	return upright('crown-dragon-jian', sword, end);
+}
+
+/** The jian's scabbard: black lacquer with a jade slide on its face and a jade chape. */
+export function dragonJianSheath(mats: RelicMats): THREE.Group {
+	const { TIP, LB } = JIAN;
+	return scabbard(mats, {
+		y0: JIAN_TOP - (TIP + LB) + 0.002,
+		y1: JIAN_TOP - TIP + 0.014,
+		half: 0.024,
+		tipHalf: 0.02,
+		thick: 0.0082,
+		body: lacquerOf(mats, BANNER.black.lacquer),
+		metal: mats.gold,
+		jade: mats.jade,
+		style: 'jade'
+	});
 }
 
 /* ------------------------------------------------------------------ the arms of the Four Beasts */
 
 /**
  * 鐵鞭, the iron mace: the White Tiger's. A bar of iron in eleven joints like a bamboo cane, thick at
- * the hand and narrowing to a blunt bud, on a hilt bound in white with tiger stripes. No edge at all:
- * it breaks what armour turns. It stands tip down.
+ * the hand and narrowing to a blunt bud, on a hilt bound in white with tiger stripes and a gilt cloud
+ * at its end. No edge at all: it breaks what armour turns.
  */
 export function ironMace(mats: RelicMats): THREE.Group {
-	const g = new THREE.Group();
-	g.name = 'crown-iron-mace';
 	const TIP = 0.056;
 	const LB = 0.66;
 	const mace = new THREE.Group();
@@ -686,7 +731,7 @@ export function ironMace(mats: RelicMats): THREE.Group {
 	const gy = TIP + LB;
 	mace.add(mesh(new THREE.CylinderGeometry(0.034, 0.03, 0.012, 8), mats.gold, 0, gy + 0.006));
 	const white = plainSilk(mats, 'white');
-	const top = hilt(mace, mats, gy + 0.014, 0.16, white);
+	const top = hilt(mace, mats, gy + 0.014, 0.16, white, 662);
 	// tiger stripes: uneven black bands round the white grip
 	const stripe = plainSilk(mats, 'black');
 	const rand = rng(662);
@@ -695,24 +740,21 @@ export function ironMace(mats: RelicMats): THREE.Group {
 		band.rotation.z = (rand() - 0.5) * 0.3;
 		mace.add(band);
 	}
-	const silk = ribbonSilk(mats, 'white');
-	mace.add(ribbons(new THREE.Vector3(0.012, top, 0), new THREE.Vector3(0.55, 0, 0.84).normalize(), 0.5, 0.04, silk));
-	g.add(mace);
-	g.add(swordStand(mats, [0], TIP + LB * 0.84, 0.3));
-	return g;
+	return upright('crown-iron-mace', mace, top);
 }
+
+const PAIR = { TIP: 0.056, LB: 0.68, GRIP: 0.14, X: 0.021 };
+const PAIR_TOP = PAIR.TIP + PAIR.LB + 0.012 + PAIR.GRIP + 0.04;
 
 /**
  * 雙股劍, the paired swords: the Red Fowl's. Two slender straight swords made as one, each flat on
  * its inner face and guarded on its outer side only, so the two lie together in one scabbard. Red
- * grips and red ribbons. They stand point down, side by side.
+ * grips, gilt cloud pommels, short red tassels. They stand side by side as they are carried.
  */
 export function pairedSwords(mats: RelicMats): THREE.Group {
+	const { TIP, LB, GRIP, X } = PAIR;
 	const g = new THREE.Group();
 	g.name = 'crown-paired-swords';
-	const TIP = 0.056;
-	const LB = 0.68;
-	const silk = ribbonSilk(mats, 'red');
 	const cord = plainSilk(mats, 'red');
 	for (const s of [1, -1]) {
 		const sword = new THREE.Group();
@@ -730,13 +772,28 @@ export function pairedSwords(mats: RelicMats): THREE.Group {
 			[-s * 0.012, gy - 0.004]
 		]);
 		sword.add(mesh(edgedPlate(wing, 0.016, 0.003, 4), mats.gold));
-		const top = hilt(sword, mats, gy + 0.012, 0.14, cord);
-		sword.add(ribbons(new THREE.Vector3(0, top, 0.01), new THREE.Vector3(s * 0.6, 0, 0.8).normalize(), 0.44, 0.036, silk));
-		sword.position.x = s * 0.085;
-		g.add(sword);
+		hilt(sword, mats, gy + 0.012, GRIP, cord, s > 0 ? 710 : 711);
+		const up = upright('paired-sword', sword, PAIR_TOP);
+		up.position.x = s * X;
+		g.add(up);
 	}
-	g.add(swordStand(mats, [-0.085, 0.085], TIP + LB * 0.86, 0.42));
 	return g;
+}
+
+/** One red scabbard for the two, as wide as both blades laid together. */
+export function pairedSheath(mats: RelicMats): THREE.Group {
+	const { TIP, LB, X } = PAIR;
+	return scabbard(mats, {
+		y0: PAIR_TOP - (TIP + LB) + 0.002,
+		y1: PAIR_TOP - TIP + 0.014,
+		half: X + 0.021,
+		tipHalf: X + 0.012,
+		thick: 0.0088,
+		body: lacquerOf(mats, BANNER.red.lacquer),
+		metal: mats.gold,
+		style: 'tang',
+		bands: 3
+	});
 }
 
 /**

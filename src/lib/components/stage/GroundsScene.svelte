@@ -62,6 +62,7 @@
 		only = false,
 		poses = false,
 		heights = false,
+		sheathed = false,
 		selected = null,
 		inset,
 		onselect,
@@ -100,6 +101,8 @@
 		poses?: boolean;
 		/** Gallery sites: every figure at its own height, not all alike. */
 		heights?: boolean;
+		/** Gallery sites: every sword in its scabbard, not drawn beside it. */
+		sheathed?: boolean;
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -790,7 +793,7 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
 			figure: b.figure
 		});
 	}
@@ -1057,6 +1060,18 @@
 		if (!b || !gallery || !gallery.heights || gallery.trueHeights === on) return;
 		untrack(() => {
 			gallery.setTrueHeights(on);
+			shadowKey = '';
+		});
+	});
+
+	// every sword goes into its scabbard, or comes out and stands beside it
+	$effect(() => {
+		const b = built;
+		const on = sheathed;
+		const gallery = b?.gallery;
+		if (!b || !gallery?.sheaths || !gallery.setSheathed || gallery.sheathed === on) return;
+		untrack(() => {
+			gallery.setSheathed!(on);
 			shadowKey = '';
 		});
 	});

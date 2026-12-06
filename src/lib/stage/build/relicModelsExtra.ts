@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { rng } from './geo';
 import { bandMesh, beads, budShape, cubicPts, hang, poly, quadPts, ribbon, sheet, type OrientedPt, type Pt } from './crownModels';
 import { edgedPlate, type RelicMats } from './relicModels';
-import { feather, stripGeo, taperedTube } from './relicSurface';
+import { feather, paintCanvas, stripGeo, taperedTube } from './relicSurface';
+import { cached } from './attireCloth';
 
 /**
  * More of the Samhan wardrobe and armoury at true size (metres): feather caps beyond the twin-pheasant
@@ -54,6 +55,71 @@ function chinCords(g: THREE.Group, mat: THREE.Material, r: number): void {
 		);
 		g.add(cord);
 	}
+}
+
+/**
+ * A peaked cap (절풍), the Samhan cap of the topknot: from the front a pointed arch, from the side a
+ * round dome, so its top is a short ridge running front to back. Its seam is at the back; `u` runs
+ * round from the back (0) past the front (0.5), `v` from the foot to the peak.
+ */
+function peakedCapGeo(rx: number, rz: number, h: number, y0 = 0): THREE.BufferGeometry {
+	const U = 72;
+	const V = 28;
+	const pos: number[] = [];
+	const uv: number[] = [];
+	const idx: number[] = [];
+	for (let j = 0; j <= V; j++) {
+		const t = j / V;
+		const { kx, kz } = peakAt(t);
+		for (let i = 0; i <= U; i++) {
+			const a = Math.PI + (i / U) * Math.PI * 2;
+			pos.push(Math.sin(a) * rx * kx, y0 + h * t, Math.cos(a) * rz * kz);
+			uv.push(i / U, t);
+		}
+	}
+	for (let j = 0; j < V; j++)
+		for (let i = 0; i < U; i++) {
+			const a = j * (U + 1) + i;
+			const b = a + U + 1;
+			idx.push(a, a + 1, b, a + 1, b + 1, b);
+		}
+	const geo = new THREE.BufferGeometry();
+	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+	geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+	geo.setIndex(idx);
+	geo.computeVertexNormals();
+	return geo;
+}
+/** How far the peaked cap reaches across (`kx`) and front to back (`kz`) at height `t`, as fractions of its foot. */
+function peakAt(t: number): { kx: number; kz: number } {
+	return { kx: Math.max(0.004, Math.pow(1 - t, 0.82) * (1 + 0.12 * Math.sin(t * Math.PI))), kz: Math.max(0.004, Math.sqrt(Math.max(0, 1 - Math.pow(t, 3.2)))) };
+}
+/** The ridge of a peaked cap, from the foot at the front over the top to the foot at the back. */
+function peakRidge(rz: number, h: number, y0: number, lift = 0.0015): THREE.Vector3[] {
+	const pts: THREE.Vector3[] = [];
+	for (let j = 0; j <= 16; j++) pts.push(new THREE.Vector3(0, y0 + h * (j / 16) * 0.985, (rz * peakAt((j / 16) * 0.985).kz + lift)));
+	for (let j = 16; j >= 0; j--) pts.push(new THREE.Vector3(0, y0 + h * (j / 16) * 0.985, -(rz * peakAt((j / 16) * 0.985).kz + lift)));
+	return pts;
+}
+
+/** A metal laid over a cap where a painted canvas lets it through: openwork, or gold thread on silk. */
+function patterned(mats: RelicMats, key: string, color: string, metal: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void): THREE.MeshStandardMaterial {
+	return cached(mats, `pattern:${key}`, () => {
+		const W = 1024;
+		const H = 512;
+		const [c, g] = paintCanvas(W, H);
+		g.fillStyle = '#000';
+		g.fillRect(0, 0, W, H);
+		g.fillStyle = '#fff';
+		g.strokeStyle = '#fff';
+		draw(g, W, H);
+		const tex = new THREE.CanvasTexture(c);
+		tex.anisotropy = 8;
+		tex.userData.owned = true;
+		const m = new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: 0.34, alphaMap: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+		m.userData.owned = true;
+		return m;
+	});
 }
 
 /** Fold a flat ornament down its centre line, the way Baekje silver cap flowers were creased. */
@@ -242,7 +308,7 @@ export function jougwanFan(mats: RelicMats): THREE.Group {
 	g.add(socket);
 	for (let i = 0; i < 5; i++) {
 		const k = i - 2;
-		const len = 0.34 - Math.abs(k) * 0.035;
+		const len = 0.22 - Math.abs(k) * 0.022;
 		const side = k * 0.3;
 		g.add(
 			feather({
@@ -277,9 +343,9 @@ export function jougwanPlume(mats: RelicMats): THREE.Group {
 	socket.position.copy(root);
 	g.add(socket);
 	for (const [dx, len, back] of [
-		[0, 0.3, 0.2],
-		[0.03, 0.25, 0.17],
-		[-0.03, 0.26, 0.18]
+		[0, 0.2, 0.14],
+		[0.03, 0.17, 0.12],
+		[-0.03, 0.18, 0.125]
 	] as const) {
 		g.add(
 			feather({
@@ -303,52 +369,104 @@ export function jougwanPlume(mats: RelicMats): THREE.Group {
 }
 
 /**
- * The hwarang's jougwan, as the chronicle's boards draw it: a small silk cap over the topknot, in the
- * wearer's own colour, set above the crescent headband, with two slim barred feathers rising from it
- * and bowing in at the tips. Every hwarang wears one; the colour of the cap is his. Built at the cap
- * seat like the rest, so `capMat` can be any silk.
+ * The hwarang's jougwan. After the Silla caps of the Gyeongju mounds (the Cheonmachong cap of gold
+ * plates and the birch-bark caps covered in silk found with it): a peaked cap (절풍) over the topknot,
+ * in the wearer's own silk, worked all over in a gold-thread lattice of small diamonds with a dot in
+ * each, crossed by gold bands up the front, the back and both sides that meet at the ridge, on a gilt
+ * band. From its sides rise two slim barred feathers, short and upright, the way the Silla envoys wear
+ * them on the walls at Afrasiab. `capMat` can be any silk.
  */
 export function hwarangJougwanParts(g: THREE.Group, mats: RelicMats, capMat: THREE.Material, vane: THREE.Material = mats.pheasantMat): void {
-	const profile: Pt[] = [
-		[0.04, 0.026],
-		[0.042, 0.05],
-		[0.04, 0.08],
-		[0.033, 0.1],
-		[0.019, 0.113],
-		[0, 0.116]
-	];
-	const cap = latheCap(profile, capMat, 0.9, 1);
-	cap.position.z = -0.012;
+	const RX = 0.046;
+	const RZ = 0.058;
+	const H = 0.12;
+	const Y0 = 0.02;
+	const Z = -0.01;
+	const geo = peakedCapGeo(RX, RZ, H, Y0);
+	const cap = new THREE.Mesh(geo, capMat);
+	cap.position.z = Z;
+	cap.castShadow = true;
 	g.add(cap);
-	// a darker silk tie round its foot, knotted behind
-	const tie = bandMesh(0.04, 0.0435, 0.012, mats.silk);
-	tie.position.set(0, 0.034, -0.012);
-	tie.scale.set(0.9, 1, 1);
-	g.add(tie);
+	const thread = patterned(mats, 'hwarang-lattice', '#d9b158', 0.7, (c, W, Hh) => {
+		// the lattice: diamonds of thread with a dot in each
+		c.lineWidth = 5;
+		const n = 26;
+		const rows = 9;
+		const dx = W / n;
+		const dy = Hh / rows;
+		for (let i = -rows; i <= n + rows; i++) {
+			c.beginPath();
+			c.moveTo(i * dx, Hh);
+			c.lineTo(i * dx + rows * dx, 0);
+			c.stroke();
+			c.beginPath();
+			c.moveTo(i * dx, 0);
+			c.lineTo(i * dx + rows * dx, Hh);
+			c.stroke();
+		}
+		for (let i = 0; i < n; i++)
+			for (let j = 0; j < rows; j++) {
+				c.beginPath();
+				c.arc((i + 0.5) * dx, (j + 0.5) * dy * 1, 4.5, 0, Math.PI * 2);
+				c.fill();
+			}
+		// the four bands, wide at the front and back
+		for (const [u, w] of [
+			[0, 46],
+			[0.5, 46],
+			[1, 46],
+			[0.25, 26],
+			[0.75, 26]
+		]) c.fillRect(u * W - w / 2, 0, w, Hh);
+	});
+	const lattice = new THREE.Mesh(geo, thread);
+	lattice.scale.set(1.016, 1.004, 1.012);
+	lattice.position.z = Z;
+	g.add(lattice);
+	const band = bandMesh(RX + 0.0006, RX + 0.0042, 0.013, mats.giltBronze);
+	band.position.set(0, Y0 + 0.0065, Z);
+	band.scale.set(1, 1, RZ / RX);
+	g.add(band);
 	for (const s of [1, -1] as const) {
-		const root = new THREE.Vector3(s * 0.022, 0.09, -0.014);
+		const root = new THREE.Vector3(s * 0.034, Y0 + 0.05, Z + 0.016);
 		g.add(
 			feather({
-				spine: [
-					root,
-					new THREE.Vector3(s * 0.034, 0.17, -0.03),
-					new THREE.Vector3(s * 0.048, 0.26, -0.056),
-					new THREE.Vector3(s * 0.044, 0.34, -0.074),
-					new THREE.Vector3(s * 0.026, 0.4, -0.08)
-				],
+				spine: [root, new THREE.Vector3(s * 0.04, 0.13, Z + 0.012), new THREE.Vector3(s * 0.046, 0.19, Z + 0.004), new THREE.Vector3(s * 0.046, 0.245, Z - 0.008)],
 				width: 0.022,
-				face: new THREE.Vector3(s * 0.2, 0.15, 1),
+				face: new THREE.Vector3(s * 0.25, 0.1, 1),
 				vane,
 				quill: mats.quill,
-				twist: s * 0.25,
-				sway: 0.016
+				twist: s * 0.2,
+				sway: 0.012
 			})
 		);
 		const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0045, 0.022, 10), mats.giltBronze);
-		socket.position.copy(root).add(new THREE.Vector3(0, -0.004, 0));
-		socket.rotation.z = -s * 0.15;
+		socket.position.copy(root).add(new THREE.Vector3(0, 0.002, 0));
+		socket.rotation.z = -s * 0.1;
 		g.add(socket);
 	}
+}
+
+/** The envoy's jougwan of Afrasiyab: a plain peaked cap of black lacquer on a gilt band, two feathers standing straight up from its sides. */
+export function envoyJougwan(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-envoy-jougwan';
+	const RX = 0.048;
+	const RZ = 0.06;
+	const Y0 = 0.016;
+	const cap = new THREE.Mesh(peakedCapGeo(RX, RZ, 0.12, Y0), mats.lacquer);
+	cap.castShadow = true;
+	g.add(cap);
+	const band = bandMesh(RX + 0.0006, RX + 0.0042, 0.012, mats.giltBronze);
+	band.position.y = Y0 + 0.006;
+	band.scale.set(1, 1, RZ / RX);
+	g.add(band);
+	for (const s of [1, -1] as const) {
+		const root = new THREE.Vector3(s * 0.038, Y0 + 0.03, 0.004);
+		g.add(feather({ spine: [root, new THREE.Vector3(s * 0.041, 0.12, 0.002), new THREE.Vector3(s * 0.043, 0.18, -0.002), new THREE.Vector3(s * 0.044, 0.235, -0.006)], width: 0.02, face: new THREE.Vector3(s * 0.3, 0, 1), vane: mats.pheasantMat, quill: mats.quill, sway: 0.01 }));
+	}
+	chinCords(g, mats.silk, 0.05);
+	return g;
 }
 
 /** The hwarang's jougwan in crimson, the colour the hall shows it in alone. */
@@ -397,10 +515,10 @@ export function soryuJougwan(mats: RelicMats): THREE.Group {
 			feather({
 				spine: [
 					root,
-					new THREE.Vector3(s * 0.062, 0.22, -0.02),
-					new THREE.Vector3(s * 0.076, 0.4, -0.036),
-					new THREE.Vector3(s * 0.07, 0.56, -0.056),
-					new THREE.Vector3(s * 0.05, 0.68, -0.07)
+					new THREE.Vector3(s * 0.062, 0.18, -0.02),
+					new THREE.Vector3(s * 0.074, 0.31, -0.034),
+					new THREE.Vector3(s * 0.068, 0.42, -0.05),
+					new THREE.Vector3(s * 0.052, 0.5, -0.062)
 				],
 				width: 0.034,
 				face: new THREE.Vector3(s * 0.15, 0.1, 1),
@@ -420,13 +538,13 @@ export function soryuJougwan(mats: RelicMats): THREE.Group {
 }
 
 /**
- * The joyi's cap (after the Jangcheon tomb 1 mural): the square-crowned black lacquer jougwan with a
+ * The sunin's cap (after the Jangcheon tomb 1 mural): the square-crowned black lacquer jougwan with a
  * single short crimson plume streaming back from the crown. The chronicle gives it to the students in
  * black at the Taehak of Pyongyang.
  */
-export function joyiJougwan(mats: RelicMats): THREE.Group {
+export function suninJougwan(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
-	g.name = 'crown-joyi-jougwan';
+	g.name = 'crown-sunin-jougwan';
 	jougwanBody(g, mats, 'square');
 	const root = new THREE.Vector3(0, 0.088, -0.03);
 	const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.02, 12), mats.giltBronze);
@@ -434,9 +552,9 @@ export function joyiJougwan(mats: RelicMats): THREE.Group {
 	socket.rotation.x = -0.6;
 	g.add(socket);
 	for (const [dx, len] of [
-		[0, 0.2],
-		[0.012, 0.16],
-		[-0.012, 0.17]
+		[0, 0.15],
+		[0.012, 0.12],
+		[-0.012, 0.13]
 	] as const) {
 		g.add(
 			feather({
@@ -732,135 +850,221 @@ export function wrapWings(
 }
 
 /**
- * Winged crown of King Geunchogo (`ch_gunchogo.png`, after the Hanseong-period gilt-bronze caps of
- * Suchon-ri, Bujang-ri and Ipjeom-ri, whose ornaments are bird wings). It is a topknot crown, not a cap
- * for the whole head: a narrow black silk hood that tapers to a ridge, pinned through the topknot, with
- * a dot-pierced gilt plate at the front and a pale fan crest behind the ridge. Its gold wings do not
- * stand up in spikes: they wrap the hood from the front plate round to the back, and sweep back and up
- * past it in soft round feathers.
+ * The crown of King Geunchogo. The record (Old Book of Tang 199; Samguk Sagi 24) says the Baekje king
+ * wore a cap of black gauze (烏羅冠) ornamented with gold flowers (金花). The Hanseong-period caps dug up
+ * at Suchon-ri, Bujang-ri, Ipjeom-ri and Gildu-ri, thought to be the king's gifts to the lords of his
+ * provinces, show what such a crown was like in his day: a peaked cap of two openwork gilt-bronze side
+ * plates over a cloth cap, a gilt ridge band running front to back, a tall ornament standing at the
+ * front, and a tube at the back of the crown ending in a cup. So: black gauze under a gilt openwork
+ * shell of hexagonal cells, each with a four-petalled flower; a riveted ridge; a gold flower spray at
+ * the front; the tube and cup behind.
  */
 export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-geunchogo';
-	const SX = 1;
-	const SZ = 0.8;
-	const profile: Pt[] = [
-		[0.046, 0],
-		[0.0468, 0.028],
-		[0.044, 0.074],
-		[0.035, 0.112],
-		[0.019, 0.134],
-		[0, 0.14]
-	];
-	g.add(latheCap(profile, mats.silk, SX, SZ));
-	const band = bandMesh(0.0464, 0.0488, 0.013, mats.gold);
-	band.position.y = 0.003;
-	band.scale.set(SX, 1, SZ);
+	const RX = 0.05;
+	const RZ = 0.066;
+	const H = 0.15;
+	const Y0 = 0.004;
+	const gauze = cached(mats, 'gauze:black', () => {
+		const m = new THREE.MeshPhysicalMaterial({ color: '#141216', roughness: 0.72, sheen: 1, sheenColor: new THREE.Color('#6d6676'), sheenRoughness: 0.5, transparent: true, opacity: 0.9 });
+		m.userData.owned = true;
+		return m;
+	});
+	const inner = new THREE.Mesh(peakedCapGeo(RX * 0.975, RZ * 0.975, H * 0.975, Y0), gauze);
+	inner.castShadow = true;
+	g.add(inner);
+	const openwork = patterned(mats, 'hanseong-openwork', '#d2a64a', 0.82, (c, W, Hh) => {
+		// a lattice of hexagonal cells, each holding a four-petalled flower; solid along the foot
+		c.lineWidth = 7;
+		const r = 26;
+		const w = Math.sqrt(3) * r;
+		for (let row = -1; row * r * 1.5 < Hh + r; row++)
+			for (let col = -1; col * w < W + w; col++) {
+				const cx = col * w + (row % 2 ? w / 2 : 0);
+				const cy = row * r * 1.5;
+				c.beginPath();
+				for (let k = 0; k <= 6; k++) {
+					const a = Math.PI / 6 + (k * Math.PI) / 3;
+					const x = cx + Math.cos(a) * r;
+					const y = cy + Math.sin(a) * r;
+					if (k) c.lineTo(x, y);
+					else c.moveTo(x, y);
+				}
+				c.stroke();
+				for (let k = 0; k < 4; k++) {
+					c.beginPath();
+					c.ellipse(cx + Math.cos((k * Math.PI) / 2) * 7, cy + Math.sin((k * Math.PI) / 2) * 7, 6, 3.4, (k * Math.PI) / 2, 0, Math.PI * 2);
+					c.fill();
+				}
+			}
+		c.fillRect(0, Hh - 40, W, 40);
+		for (const u of [0, 0.5, 1]) c.fillRect(u * W - 18, 0, 36, Hh);
+	});
+	const shell = new THREE.Mesh(peakedCapGeo(RX, RZ, H, Y0), openwork);
+	shell.castShadow = true;
+	g.add(shell);
+	// the ridge band, riveted
+	const ridge = peakRidge(RZ, H, Y0, 0.002);
+	g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridge), 80, 0.0034, 8, false), mats.gold));
+	ridge.forEach((p, i) => {
+		if (i % 3 !== 1) return;
+		const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.0026, 8, 6), mats.gold);
+		rivet.position.copy(p).add(new THREE.Vector3(0, 0, Math.sign(p.z) * 0.002));
+		g.add(rivet);
+	});
+	const band = bandMesh(RX + 0.001, RX + 0.0045, 0.012, mats.gold);
+	band.position.y = Y0 + 0.006;
+	band.scale.set(1, 1, RZ / RX);
 	g.add(band);
-
-	// front plate: a round-topped gilt shield pierced with rows of dots, leaning back with the hood
-	const plate = new THREE.Shape();
-	plate.moveTo(-0.024, 0);
-	plate.lineTo(0.024, 0);
-	plate.lineTo(0.0255, 0.046);
-	plate.bezierCurveTo(0.0255, 0.066, 0.014, 0.078, 0, 0.078);
-	plate.bezierCurveTo(-0.014, 0.078, -0.0255, 0.066, -0.0255, 0.046);
-	plate.closePath();
-	for (let row = 0; row < 8; row++) {
-		const y = 0.008 + row * 0.0082;
-		const half = row < 5 ? 0.0185 : 0.0185 - (row - 4) * 0.0042;
-		const cols = row < 5 ? 6 : 6 - (row - 4);
-		for (let c = 0; c < cols; c++) {
-			const hole = new THREE.Path();
-			hole.absarc(cols === 1 ? 0 : -half + (c / (cols - 1)) * half * 2 + (row % 2 ? 0.0012 : -0.0012), y, 0.0017, 0, Math.PI * 2, true);
-			plate.holes.push(hole);
+	// the gold flowers at the front: a flame bud on a stem, a curling leaf and a flower to each side
+	const spray = new THREE.Group();
+	const bud = new THREE.Shape();
+	bud.moveTo(-0.005, 0);
+	bud.lineTo(-0.005, 0.062);
+	bud.bezierCurveTo(-0.02, 0.074, -0.02, 0.1, 0, 0.14);
+	bud.bezierCurveTo(0.02, 0.1, 0.02, 0.074, 0.005, 0.062);
+	bud.lineTo(0.005, 0);
+	bud.closePath();
+	for (const [x, y] of [
+		[0, 0.08],
+		[0, 0.097],
+		[0, 0.112]
+	]) {
+		const hole = new THREE.Path();
+		hole.absarc(x, y, 0.0028, 0, Math.PI * 2, true);
+		bud.holes.push(hole);
+	}
+	spray.add(new THREE.Mesh(sheet(bud, 0.001, 14), mats.gold));
+	for (const s of [1, -1]) {
+		const leaf = new THREE.Shape();
+		leaf.moveTo(0, 0.026);
+		leaf.bezierCurveTo(s * 0.02, 0.03, s * 0.04, 0.05, s * 0.036, 0.08);
+		leaf.bezierCurveTo(s * 0.03, 0.07, s * 0.016, 0.05, 0, 0.042);
+		leaf.closePath();
+		spray.add(new THREE.Mesh(sheet(leaf, 0.001, 12), mats.gold));
+		const flower = new THREE.Shape();
+		for (let k = 0; k <= 40; k++) {
+			const a = (k / 40) * Math.PI * 2;
+			const rr = 0.0085 * (0.62 + 0.38 * Math.abs(Math.cos(a * 2.5)));
+			const x = s * 0.036 + Math.cos(a) * rr;
+			const y = 0.088 + Math.sin(a) * rr;
+			if (k) flower.lineTo(x, y);
+			else flower.moveTo(x, y);
 		}
+		spray.add(new THREE.Mesh(sheet(flower, 0.001, 8), mats.gold));
 	}
-	const plateMesh = new THREE.Mesh(sheet(plate, 0.001, 12), mats.gold);
-	plateMesh.position.set(0, 0.015, 0.0478 * SZ);
-	plateMesh.rotation.x = -0.1;
-	plateMesh.castShadow = true;
-	g.add(plateMesh);
-
-	// fan crest: a pale pleated fan standing behind the ridge
-	const fan: Pt[] = [[0, 0]];
-	for (let i = 0; i <= 36; i++) {
-		const a = THREE.MathUtils.degToRad(24 + (i / 36) * 132);
-		const r = 0.034 * (1 + 0.07 * Math.abs(Math.sin(a * 9)));
-		fan.push([Math.cos(a) * r, Math.sin(a) * r]);
-	}
-	const crest = new THREE.Mesh(sheet(poly(fan), 0.0009, 8), mats.silver);
-	crest.position.set(0, 0.118, -0.008);
-	crest.rotation.x = -0.12;
-	crest.castShadow = true;
-	g.add(crest);
-
-	// the pin through the topknot: a gold knob at one temple and a point at the other
-	const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0012, 0.132, 10), mats.gold);
-	pin.rotation.z = Math.PI / 2;
-	pin.position.set(0.004, 0.024, -0.006);
-	pin.castShadow = true;
-	g.add(pin);
-	const knob = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 18, 12), mats.gold);
-	knob.position.set(-0.066, 0.024, -0.006);
-	knob.castShadow = true;
-	g.add(knob);
-
-	// the wings: from beside the plate round the hood, back and up behind it
-	const wings = wrapWings(mats, { r0: 0.05, r1: 0.084, a0: 0.42, a1: 2.75, y0: 0.012, h: 0.058, rise: 0.085, flare: 0.32, feathers: 5, spangles: 70, seed: 346 });
-	wings.scale.z = 0.86;
-	g.add(wings);
+	const discs: OrientedPt[] = [];
+	const rand = rng(347);
+	for (let k = 0; k < 16; k++) discs.push({ at: new THREE.Vector3((rand() - 0.5) * 0.06, 0.04 + rand() * 0.07, 0.003), s: 0.8 + rand() * 0.3 });
+	hang(spray, discs, mats.gold, 0.003, 348);
+	spray.position.set(0, Y0 + 0.006, RZ + 0.004);
+	spray.rotation.x = -0.16;
+	spray.traverse((o) => (o.castShadow = true));
+	g.add(spray);
+	// the tube at the back of the crown and the cup at its end
+	const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0048, 0.07, 12), mats.gold);
+	const foot = new THREE.Vector3(0, Y0 + H * 0.72, -RZ * peakAt(0.72).kz);
+	tube.position.copy(foot).add(new THREE.Vector3(0, 0.03, -0.018));
+	tube.rotation.x = -0.55;
+	g.add(tube);
+	const cup = new THREE.Mesh(new THREE.SphereGeometry(0.014, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mats.gold);
+	cup.position.copy(foot).add(new THREE.Vector3(0, 0.064, -0.038));
+	g.add(cup);
 	return g;
 }
 
 /**
- * Park Jesang's cap (`ch_park_momal.png`): a black silk cap on the topknot with a gold bird-wing
- * ornament, after the bird-wing ornaments of the Gyeongju mounds (Cheonmachong, Geumgwanchong). A
- * tongue-shaped plate stands at the front; from it the two wings run round the cap and sweep back and
- * up behind the head, as the memorial statue of Park Jesang wears them.
+ * Park Jesang's cap: a peaked black silk cap (절풍) on the topknot with the gold bird-wing ornament of
+ * the Gyeongju mounds (금제 조익형 관식, Cheonmachong and Geumgwanchong) slid into its front. The
+ * ornament is one sheet: a narrow tongue that goes into the cap, and from its head two wings spreading
+ * up and out in a V, their outer edges cut into feathers, pierced along the quill line and hung all over
+ * with spangles. It stands in front of the cap like the butterfly on Chunchu's, and rises above it.
  */
 export function jesangWingCap(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-jesang-wings';
-	const SX = 0.82;
-	const SZ = 1.06;
-	const profile: Pt[] = [
-		[0.06, 0],
-		[0.062, 0.03],
-		[0.056, 0.07],
-		[0.04, 0.1],
-		[0.02, 0.114],
-		[0, 0.118]
-	];
-	g.add(latheCap(profile, mats.silk, SX, SZ));
-	const band = bandMesh(0.0605, 0.064, 0.016, mats.velvet);
-	band.position.y = 0.006;
-	band.scale.set(SX, 1, SZ);
+	const RX = 0.05;
+	const RZ = 0.062;
+	const H = 0.13;
+	const Y0 = 0.004;
+	const cap = new THREE.Mesh(peakedCapGeo(RX, RZ, H, Y0), mats.silk);
+	cap.castShadow = true;
+	g.add(cap);
+	const band = bandMesh(RX + 0.0006, RX + 0.004, 0.014, mats.velvet);
+	band.position.y = Y0 + 0.007;
+	band.scale.set(1, 1, RZ / RX);
 	g.add(band);
-	// the front plate: a tongue rising to a round head, pierced with a column of hearts
+	const orn = new THREE.Group();
+	// the tongue, pierced with a column of hearts
 	const tongue = new THREE.Shape();
-	tongue.moveTo(-0.014, 0);
-	tongue.quadraticCurveTo(-0.018, 0.05, -0.026, 0.08);
-	tongue.quadraticCurveTo(0, 0.104, 0.026, 0.08);
-	tongue.quadraticCurveTo(0.018, 0.05, 0.014, 0);
+	tongue.moveTo(-0.008, 0);
+	tongue.lineTo(-0.009, 0.05);
+	tongue.quadraticCurveTo(0, 0.062, 0.009, 0.05);
+	tongue.lineTo(0.008, 0);
 	tongue.closePath();
-	for (let k = 0; k < 4; k++) {
+	for (let k = 0; k < 3; k++) {
 		const hole = new THREE.Path();
-		hole.absellipse(0, 0.016 + k * 0.018, 0.0045, 0.006, 0, Math.PI * 2, true, 0);
+		hole.absellipse(0, 0.012 + k * 0.014, 0.0028, 0.004, 0, Math.PI * 2, true, 0);
 		tongue.holes.push(hole);
 	}
-	const front = new THREE.Mesh(sheet(tongue, 0.0009, 14), mats.gold);
-	front.position.set(0, 0.01, 0.062 * SZ + 0.002);
-	front.rotation.x = -0.14;
-	front.castShadow = true;
-	g.add(front);
-	const discs: OrientedPt[] = [];
-	const rand = rng(418);
-	for (let k = 0; k < 14; k++) discs.push({ at: new THREE.Vector3((rand() - 0.5) * 0.034, 0.03 + rand() * 0.06, 0.062 * SZ + 0.006), s: 0.8 + rand() * 0.3 });
-	hang(g, discs, mats.gold, 0.0032, 419);
-	const wings = wrapWings(mats, { r0: 0.058, r1: 0.11, a0: 0.3, a1: 2.6, y0: 0.05, h: 0.07, rise: 0.11, flare: 0.42, feathers: 6, spangles: 90, seed: 418 });
-	wings.scale.z = 1.02;
-	g.add(wings);
+	orn.add(new THREE.Mesh(sheet(tongue, 0.0009, 12), mats.gold));
+	// the wings: each from the head of the tongue up and out, the outer edge cut in five round feathers
+	for (const s of [1, -1]) {
+		const pivot = new THREE.Group();
+		pivot.position.set(0, 0.046, 0);
+		const w = new THREE.Shape();
+		const P = (x: number, y: number) => new THREE.Vector2(s * x, y);
+		const start = P(0.004, 0);
+		w.moveTo(start.x, start.y);
+		const inner = P(0.03, 0.16);
+		const c1 = P(0.008, 0.09);
+		w.quadraticCurveTo(c1.x, c1.y, inner.x, inner.y);
+		// the feathered outer edge, from the tip down and out, then back to the root
+		const edge: [number, number][] = [
+			[0.03, 0.16],
+			[0.05, 0.15],
+			[0.068, 0.132],
+			[0.082, 0.11],
+			[0.09, 0.086],
+			[0.088, 0.062]
+		];
+		for (let k = 1; k < edge.length; k++) {
+			const [x0, y0] = edge[k - 1];
+			const [x1, y1] = edge[k];
+			const mx = (x0 + x1) / 2 + (y1 - y0) * -0.5;
+			const my = (y0 + y1) / 2 + (x1 - x0) * 0.5;
+			const cp = P(mx, my);
+			const to = P(x1, y1);
+			w.quadraticCurveTo(cp.x, cp.y, to.x, to.y);
+		}
+		const c2 = P(0.05, 0.02);
+		const end = P(0.009, 0.002);
+		w.quadraticCurveTo(c2.x, c2.y, end.x, end.y);
+		w.closePath();
+		for (let k = 0; k < 6; k++) {
+			const t = (k + 1) / 7;
+			const hole = new THREE.Path();
+			hole.absarc(s * (0.012 + t * 0.05), 0.02 + t * 0.1, 0.0022, 0, Math.PI * 2, true);
+			w.holes.push(hole);
+		}
+		pivot.add(new THREE.Mesh(sheet(w, 0.0009, 10), mats.gold));
+		const discs: OrientedPt[] = [];
+		const rand = rng(s > 0 ? 418 : 419);
+		for (let k = 0; k < 34; k++) {
+			const t = rand();
+			const v = rand();
+			discs.push({ at: new THREE.Vector3(s * (0.012 + t * 0.06 + v * 0.012), 0.012 + t * 0.11 + v * 0.03, 0.0024), s: 0.8 + rand() * 0.35 });
+		}
+		hang(pivot, discs, mats.gold, 0.0031, s > 0 ? 420 : 421);
+		// the wings bend back a little round the cap, as they were made to
+		pivot.rotation.y = -s * 0.32;
+		orn.add(pivot);
+	}
+	orn.position.set(0, Y0 + 0.008, RZ + 0.004);
+	orn.rotation.x = -0.12;
+	orn.traverse((o) => (o.castShadow = true));
+	g.add(orn);
 	return g;
 }
 

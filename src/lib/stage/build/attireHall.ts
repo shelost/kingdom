@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import { jumongBowStave, jumongQuiver, type RelicMats } from './relicModels';
-import { crowBlade, crowBladeLength, heavenlyHorseSword, seaDragonSword, CROW_BLADE_ORDER } from './relicSwords';
+import { crowBlade, crowBladeLength, CROW_BLADE_ORDER } from './relicSwords';
 import { stripGeo } from './relicSurface';
 import { cloth } from './attireCloth';
 import { lump } from './attireShape';
@@ -545,7 +545,8 @@ const EXHIBITS: ExhibitSpec[] = [
 			trousers: { color: WHITE, wide: 0.11 },
 			robe: { color: '#b0224f', damask: true, hem: 0.16, flare: 0.1, collar: 'right', trim: '#b0224f', sleeve: 0.24 },
 			belt: { kind: 'sash', color: CHARCOAL },
-			shoes: { color: BLACK }
+			shoes: { color: BLACK },
+			carry: [atHip('chunchu-sword', 1.12)]
 		})
 	},
 	{
@@ -573,7 +574,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#1b2a52' },
 			shoes: { color: BLACK },
 			pose: 'rest',
-			carry: [atHip('pommel-rack', 1.12, heavenlyHorseSword)]
+			carry: [atHip('horse-sword', 1.12)]
 		})
 	},
 	{
@@ -803,7 +804,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'gold', color: '#d9aa3a' },
 			shoes: { color: BLACK, toe: true },
 			pose: 'rest',
-			carry: [atHip('pommel-rack', 1.12, seaDragonSword)]
+			carry: [atHip('sea-dragon-sword', 1.12)]
 		})
 	},
 	{
@@ -1401,24 +1402,24 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
-		id: 'goguryeo-joyi',
+		id: 'goguryeo-sunin',
 		nation: 'goguryeo',
 		category: 'court',
 		mount: 'mannequin',
-		en: 'Joyi of the Taehak',
-		ko: '태학의 조의',
+		en: 'Sunin of the Taehak',
+		ko: '태학의 선인',
 		status: 'fictional',
 		date: '7th century',
 		size: 'Figure 1.72 m; plume 20 cm',
-		where: 'Samguk Sagi 16 (Myeongnim Dapbu, a joyi of Yeonna, 165) and 18 (the Taehak founded in 372); the Jangcheon tomb 1 cap; the chronicle’s dress',
-		note: 'Black from cap to boot, and cut to be looked at: a long coat of black silk woven with a black figure, closed to the left in the old Goguryeo way, its collar, cuffs and hem banded in oxblood; a white under-collar at the throat; black trousers spotted in charcoal, the murals’ dots worn dark; a narrow oxblood sash; and the square black jougwan with one crimson plume streaming back. The record: joyi (皂衣, black robe) is a Goguryeo rank, held by Myeongnim Dapbu when he killed King Chadae, and King Sosurim founded the Taehak, the state academy, in 372. That the joyi are the Taehak’s students in black is the chronicle’s. So is the robe. (The reading of the joyi as Goguryeo’s answer to the hwarang is a twentieth-century one.)',
+		where: 'Samguk Sagi 16 (Myeongnim Dapbu, a joyi of Yeonna, 165); the Goguryeo rank lists of the Chinese histories (先人, sunin) and 18 (the Taehak founded in 372); the Jangcheon tomb 1 cap; the chronicle’s dress',
+		note: 'Black from cap to boot, and cut to be looked at: a long coat of black silk woven with a black figure, closed to the left in the old Goguryeo way, its collar, cuffs and hem banded in oxblood; a white under-collar at the throat; black trousers spotted in charcoal, the murals’ dots worn dark; a narrow oxblood sash; and the square black jougwan with one crimson plume streaming back. The record: sunin (先人) and joyi (皂衣, black robe) are both Goguryeo ranks, joyi the one Myeongnim Dapbu held when he killed King Chadae, and King Sosurim founded the Taehak, the state academy, in 372. That the sunin are the Taehak’s students in black is the chronicle’s. So is the robe. (Joining the two as the black-robed sunin, 조의선인, and reading them as Goguryeo’s answer to the hwarang, is a twentieth-century idea, Shin Chaeho’s.)',
 		look: ['Black figure on black silk: it shows only when the light runs across it', 'Oxblood at collar, cuff and hem, and in the sash', 'The collar closes to the left, the older way', 'One crimson plume, streaming back'],
 		story: 'The young men of Pyongyang’s great houses read the classics and draw the bow at the Taehak. In the chronicle they are called by the colour they wear, and the city turns to watch them pass.',
 		board: '/pl_taehak.png',
 		...fig({
 			height: 1.72,
 			hair: 'topknot',
-			head: { relic: 'joyi-jougwan' },
+			head: { relic: 'sunin-jougwan' },
 			inner: WHITE,
 			trousers: { color: '#141318', dots: '#34323c', wide: 0.12 },
 			robe: { color: '#121116', figure: { kind: 'brocade', color: '#2a2832' }, hem: 0.3, flare: 0.1, collar: 'left', trim: '#3c0e16', trimW: 0.05, cuff: '#3c0e16', sleeve: 0.11 },
@@ -1518,7 +1519,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		yaw: 0.34,
 		...fig({
 			height: 1.76,
-			head: { relic: 'goguryeo-wing-helm' },
+			head: { relic: 'goguryeo-iron-helm' },
 			inner: WHITE,
 			trousers: { color: '#3a2a2a', wide: 0.1 },
 			robe: { color: '#7a1a1c', hem: 0.5, flare: 0.06, collar: 'right', trim: '#4a1012', sleeve: 0.06 },
@@ -1732,7 +1733,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		...fig({
 			height: 1.7,
 			pose: 'rest',
-			head: { relic: 'goguryeo-wing-helm' },
+			head: { relic: 'goguryeo-iron-helm' },
 			inner: WHITE,
 			trousers: { color: '#8d1217', wide: 0.1 },
 			robe: { color: GOGURYEO_RED, hem: 0.5, flare: 0.06, collar: 'right', trim: '#4a1012', sleeve: 0.06 },
@@ -2297,7 +2298,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			armor: { kind: 'plate', look: 'black', cord: '#c9a23a', skirt: 0.86 },
 			belt: { kind: 'sash', color: '#f1ede2', y: 0.94, tails: 2 },
 			shoes: { color: '#efebe2' },
-			carry: [atHip('hwandudaedo', 1.06)]
+			carry: [atHip('yamato-chokuto', 1.06)]
 		})
 	},
 	{
@@ -2328,7 +2329,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#b3201f', tails: 2 },
 			cape: { kind: 'cape', color: '#b3261e', hem: 0.16, wrap: 0.6 },
 			shoes: { color: '#2a2622', boot: 0.36 },
-			carry: [atHip('hwandudaedo', 1.12)],
+			carry: [atHip('hokuto', 1.12)],
 			extras: furCollar('#8e8a84', 0.055)
 		})
 	},
@@ -4333,6 +4334,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			robe: { color: '#141318', hem: 0.12, flare: 0.1, collar: 'right', trim: '#141318', trimW: 0.04, sleeve: 0.19 },
 			belt: { kind: 'sash', color: '#2a5fb0', tails: 2 },
 			shoes: { color: BLACK },
+			carry: [atHip('myeonggwang-sword', 1.1)],
 			// the second messenger's hand held out beside his partner's
 			signature: { stance: { left: hold('left', ARMS.forward) } }
 		})
