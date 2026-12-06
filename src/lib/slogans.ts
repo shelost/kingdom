@@ -86,12 +86,12 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'Your chiefs keep their seals. The seals are ours now. Nothing will change, for a while.',
 		nature:
-			'TODAY: Deng Xiaoping’s formula for taking back Hong Kong and Macau: one country, and inside it a place that keeps its own laws and markets, unchanged for fifty years. RECORD: Tang had a name for the arrangement, the loose rein (羈縻). A conquered land is cut into Tang prefectures on paper, and its own chiefs are named the governors. Baekje in 660 became five commanderies under Ungjin, later governed by Prince Yung, a son of its last king. In 663 Silla itself was written down as the Great Commandery of Gyerim, with its king as the governor. In 668 Goguryeo became nine commanderies, forty-two prefectures and a hundred counties under the Protectorate-General to Pacify the East (安東都護府) at Pyongyang, “its chiefs of merit made governors and magistrates, to rule the people together with Chinese officials” (Old Book of Tang). The protectorate left Pyongyang for Liaodong in 676, eight years later. INVENTION: the four characters.',
+			'TODAY: Deng Xiaoping’s formula for taking back Hong Kong and Macau: one country, and inside it a place that keeps its own laws and markets, unchanged for fifty years. RECORD: Tang had a name for the arrangement, the loose rein (羈縻). A conquered land is cut into Tang prefectures on paper, and its own chiefs are named the governors. Baekje in 660 became five commanderies under Ungjin, later governed by Prince Yung, a son of its last king. In 663 Silla itself was written down as the Great Commandery of Gyerim, with its king as the governor. In 668 Goguryeo became nine commanderies, forty-two prefectures and a hundred counties under the Andong Protectorate-General (安東都護府) at Pyongyang, “its chiefs of merit made governors and magistrates, to rule the people together with Chinese officials” (Old Book of Tang). The protectorate left Pyongyang for Liaodong in 676, eight years later. INVENTION: the four characters.',
 		arc: 'Read out at Pyongyang in 668 to the men who have just lost a kingdom. It is the offer Gum Mojam refuses. Hong Kong was promised fifty years; the Eastern Protectorate names no term at all, which the clerks who draft it consider the generous part.',
 		events: [
 			{ year: 660, label: 'Baekje is written down as five Tang commanderies.' },
 			{ year: 663, label: 'Silla is written down as the Great Commandery of Gyerim.' },
-			{ year: 668, label: 'The Protectorate-General to Pacify the East is set at Pyongyang.' },
+			{ year: 668, label: 'The Andong Protectorate-General is set at Pyongyang.' },
 			{ year: 676, label: 'The protectorate leaves Pyongyang for Liaodong.' }
 		],
 		aliases: ['One Dynasty, Two Systems', '일조양제', '一朝兩制', 'the Eastern Protectorate', 'Eastern Protectorate', '안동도호부', '安東都護府']
@@ -110,7 +110,7 @@ export const SLOGANS: Person[] = [
 		tagline: 'Cut into a Baekje pagoda in 660. The war had three years left.',
 		nature:
 			'TODAY: the banner hung behind an American president on an aircraft carrier six weeks into the Iraq war, which lasted eight more years. RECORD: this one is real, letter for letter. A month after Sabi fell in 660, the Tang command had its victory cut into the first storey of the stone pagoda at Jeongnim temple, in the middle of the Baekje capital: the Inscription of Great Tang Pacifying the Country of Baekje (大唐平百濟國碑銘), dated the fifteenth day of the eighth month, composed by He Suiliang and written out by Quan Huaisu. It is still there. The Baekje armies of restoration under Gwishil Boksin, the monk Dochim and Prince Pung rose the same year and held the field until 663. INVENTION: nothing but the comparison.',
-		arc: 'The masons are still on the scaffold when the first fortress in the west shuts its gates again. Baekje men learn to read the five characters as a date: the day the second war began.',
+		arc: 'The masons are still on the scaffold when the first western fortress shuts its gates again. Baekje men learn to read the five characters as a date: the day the second war began.',
 		events: [
 			{ year: 660, label: 'Sabi falls. A month later the inscription is cut into the pagoda.' },
 			{ year: 663, label: 'The Baekje restoration ends at the White River.' }
@@ -133,7 +133,7 @@ export const SLOGANS: Person[] = [
 		},
 		tagline: 'Keep the heart, copy the law codes. Meiji said it of Europe. The seventh century did it first, with Tang.',
 		nature:
-			'TODAY: Wakon Yōsai was Meiji Japan’s answer to the black ships: take the West’s guns, law and railways, and keep the Japanese heart. It was itself a rework of an older phrase, Wakon Kansai (和魂漢才), Japanese spirit with Chinese learning, which tradition credits to the ninth-century scholar Sugawara no Michizane. RECORD: the seventh century is when Yamato first did it. Embassies went to the Sui from 600 and to the Tang from 630, and the students who came home wrote the Taika reforms of 645 and 646: land and people to the throne, a census, taxes in kind, a capital on a grid, all on the Tang pattern. INVENTION: 唐 in place of 洋. The parody only moves the slogan back to the first time it was true.',
+			'TODAY: Wakon Yōsai was Meiji Japan’s answer to the black ships: take Europe’s guns, law and railways, and keep the Japanese heart. It was itself a rework of an older phrase, Wakon Kansai (和魂漢才), Japanese spirit with Chinese learning, which tradition credits to the ninth-century scholar Sugawara no Michizane. RECORD: the seventh century is when Yamato first did it. Embassies went to the Sui from 600 and to the Tang from 630, and the students who came home wrote the Taika reforms of 645 and 646: land and people to the throne, a census, taxes in kind, a capital on a grid, all on the Tang pattern. INVENTION: 唐 in place of 洋. The parody only moves the slogan back to the first time it was true.',
 		arc: 'What the Eastern Prince’s reformers say to the old clans when another shipload of law codes comes in. The clans notice that the technique arrives every year and the spirit is never itemised.',
 		events: [
 			{ year: 630, label: 'The first Yamato embassy to the Tang.' },
