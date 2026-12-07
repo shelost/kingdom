@@ -983,7 +983,7 @@ export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 		for (let i = 0; i < pos.count; i++) {
 			const x = pos.getX(i);
 			const y = pos.getY(i);
-			pos.setZ(i, pos.getZ(i) - (x * x) / (w * 0.9) + Math.pow(y / h, 2.4) * h * 0.06);
+			pos.setZ(i, pos.getZ(i) - (x * x) / (w * 0.9) + Math.pow(Math.max(0, y) / h, 2.4) * h * 0.06);
 		}
 		geo.computeVertexNormals();
 		const plate = new THREE.Mesh(geo, mats.gold);
