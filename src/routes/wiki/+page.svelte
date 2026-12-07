@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import ModelThumb from '$lib/components/ModelThumb.svelte';
+	import { modelsOf } from '$lib/hallModels';
 	import { page } from '$app/state';
 	import { pushState, replaceState, afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -1675,9 +1676,17 @@
 											</span>
 										{/if}
 									{/if}
-									{#if p.model}
+									{@const models = modelsOf(p)}
+									{#if models.length > 1}
+										<!-- an entry with several pieces shows them all, side by side -->
+										<span class={['avatar', 'model-avatar', 'model-grid', { 'model-showcase': isShowcase }]} data-n={Math.min(models.length, 6)} aria-hidden="true">
+											{#each models.slice(0, 6) as m (m)}
+												<span class="model-cell"><ModelThumb id={m} /></span>
+											{/each}
+										</span>
+									{:else if models.length}
 										<span class={['avatar', 'model-avatar', { 'model-showcase': isShowcase }]} aria-hidden="true">
-											<ModelThumb id={p.model} fallback={art ?? undefined} />
+											<ModelThumb id={models[0]} fallback={art ?? undefined} />
 										</span>
 									{:else if isShowcase && (showcaseArt || !roster.length)}
 										<span
@@ -2937,6 +2946,34 @@
 		width: 100%;
 		aspect-ratio: auto;
 		align-self: stretch;
+	}
+	/* several pieces: a grid of small stages, each its own still that turns with the card */
+	.model-avatar.model-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-auto-rows: 1fr;
+		gap: 1px;
+		place-items: stretch;
+		&[data-n='3'] {
+			grid-template-columns: 1fr 1fr;
+			& .model-cell:first-child {
+				grid-column: 1 / -1;
+			}
+		}
+		&[data-n='5'],
+		&[data-n='6'] {
+			grid-template-columns: 1fr 1fr 1fr;
+		}
+		&[data-n='5'] .model-cell:first-child {
+			grid-column: span 2;
+		}
+		& .model-cell {
+			position: relative;
+			min-width: 0;
+			min-height: 0;
+			overflow: hidden;
+			background: #1b1815;
+		}
 	}
 
 		.avatar {

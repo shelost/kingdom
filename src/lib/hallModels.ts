@@ -144,3 +144,13 @@ export const HALL_MODEL: Record<string, string> = {
 
 /** Pages shown by another piece until the hall has their own: the piece does not open them. */
 export const STAND_INS = new Set(['sword-fish', 'sword-kangrim']);
+
+/**
+ * Every hall model a wiki entry shows: its own first, then those of the examples it lists, once each.
+ * A card with more than one draws them all (asked, Heewon, 2026-12-07).
+ */
+export function modelsOf(p: { model?: string; examples?: { model?: string }[] }): string[] {
+	const out: string[] = [];
+	for (const m of [p.model, ...(p.examples ?? []).map((e) => e.model)]) if (m && !out.includes(m)) out.push(m);
+	return out;
+}

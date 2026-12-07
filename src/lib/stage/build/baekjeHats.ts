@@ -261,7 +261,7 @@ function gauze(owner: object): THREE.MeshPhysicalMaterial {
 		}
 		const alpha = new THREE.CanvasTexture(c);
 		alpha.wrapS = alpha.wrapT = THREE.RepeatWrapping;
-		alpha.repeat.set(56, 14);
+		alpha.repeat.set(120, 34);
 		alpha.userData.owned = true;
 		const [hc, hg] = paintCanvas(S, S);
 		hg.filter = 'blur(2px)';
@@ -354,51 +354,54 @@ function muryeongSheet(mats: CrownMats): Sheet {
 			])
 				p.bud(x, 0.155, 0.11, 0.075, Math.PI - l, 0.45);
 			p.vine([0, 0.18], [0.25, 0.17], [0.42, 0.19], [0.5, 0.2], 0.03, 0.018);
-			// four tiers of honeysuckle: each springs from the stem, swings out, climbs and turns in,
-			// ending in a flame of three tongues; a tendril curls inside each swing
+			// four tiers of honeysuckle: each springs from the stem, swings out and up, and turns in at
+			// the top as a flame of three tongues; a tendril curls inside each swing
 			const tiers: [number, number, number, number][] = [
 				// foot y, reach, height of climb, tip x
-				[0.21, 0.96, 0.36, 0.72],
-				[0.35, 0.86, 0.34, 0.6],
-				[0.5, 0.72, 0.3, 0.48],
-				[0.64, 0.52, 0.24, 0.32]
+				[0.2, 0.9, 0.34, 0.62],
+				[0.34, 0.84, 0.32, 0.52],
+				[0.49, 0.7, 0.28, 0.4],
+				[0.63, 0.5, 0.22, 0.26]
 			];
 			for (const [y0, reach, rise, tip] of tiers) {
 				const yt = y0 + rise;
-				p.vine([0.03, y0], [reach * 0.75, y0 + rise * 0.02], [reach * 1.02, y0 + rise * 0.45], [tip, yt], 0.034, 0.02);
-				// the flame at the end: a tall tongue up, a short one out
-				p.bud(tip - 0.02, yt + 0.035, 0.095, 0.1, 0.12, 0.4);
-				p.bud(tip + 0.07, yt + 0.0, 0.06, 0.07, 0.8, 0.35);
+				p.vine([0.04, y0], [reach * 0.55, y0 + rise * 0.05], [reach * 1.04, y0 + rise * 0.4], [tip, yt], 0.05, 0.034);
+				// the flame at the end: a tall tongue leaning in, a short one leaning out, a leaf under
+				p.bud(tip - 0.03, yt + 0.045, 0.2, 0.3, 0.22, 0.5);
+				p.bud(tip + 0.12, yt + 0.01, 0.12, 0.2, -0.75, 0.42);
 				// the curl inside
-				p.curl(reach * 0.6, y0 + rise * 0.42, 0.13, 1.1, Math.PI * 0.9, -1, 0.02);
-				// a leaf where the scroll leaves the stem, and one on the outer swing
-				p.bud(0.12, y0 + 0.035, 0.05, 0.055, 0.9, 0);
-				p.bud(reach * 0.98, y0 + rise * 0.3, 0.05, 0.06, -0.35, 0);
+				p.curl(reach * 0.58, y0 + rise * 0.45, 0.2, 1.15, Math.PI * 0.9, -1, 0.034);
+				// leaves where the scroll leaves the stem and along the outer swing
+				p.bud(0.16, y0 + 0.045, 0.11, 0.16, 0.95, 0.4);
+				p.bud(reach * 1.0, y0 + rise * 0.22, 0.1, 0.17, -0.5, 0.35);
+				p.bud(reach * 0.86, y0 + rise * 0.72, 0.1, 0.15, 0.6, 0.35);
 				for (const [x, y] of [
-					[tip, yt + 0.02],
-					[reach * 0.8, y0 + rise * 0.15],
-					[reach * 0.95, y0 + rise * 0.62],
-					[reach * 0.42, y0 + rise * 0.55],
-					[0.14, y0 + 0.03]
+					[tip - 0.03, yt + 0.0],
+					[tip + 0.1, yt - 0.02],
+					[reach * 0.78, y0 + rise * 0.1],
+					[reach * 0.98, y0 + rise * 0.52],
+					[reach * 0.4, y0 + rise * 0.6],
+					[0.18, y0 + 0.03]
 				]) {
-					p.hole(x, y, 0.009);
+					p.hole(x, y, 0.01);
 					spangle(x, y);
 				}
 			}
 			// rosettes on the stem
-			for (const y of [0.3, 0.52, 0.72]) {
-				p.rosette(0, y, 0.1, 8);
+			for (const y of [0.29, 0.5, 0.7]) {
+				p.rosette(0, y, 0.16, 8);
 				spangle(0.001, y + 0.02);
 			}
 			// the flame bud at the top: a big bud, hollow, with a smaller bud standing inside it
-			p.bud(0, 0.93, 0.22, 0.15, 0, 0.62);
-			p.bud(0, 0.925, 0.075, 0.08, 0, 0);
-			p.vine([0, 0.86], [0.12, 0.88], [0.16, 0.92], [0.12, 0.97], 0.02, 0.012);
+			p.bud(0, 0.95, 0.5, 0.5, 0, 0.66);
+			p.bud(0, 0.94, 0.18, 0.24, 0, 0);
+			p.vine([0, 0.86], [0.2, 0.88], [0.3, 0.93], [0.26, 0.99], 0.03, 0.018);
 			for (const [x, y] of [
-				[0.12, 0.95],
-				[0.06, 0.985]
+				[0.24, 0.96],
+				[0.12, 0.99],
+				[0.3, 0.9]
 			]) {
-				p.hole(x, y, 0.008);
+				p.hole(x, y, 0.009);
 				spangle(x, y);
 			}
 		})
@@ -455,7 +458,7 @@ function silverSheet(owner: object): Sheet {
 	return once(owner, 'baekje:silver-sheet', () =>
 		cutSheet({ W: 512, H: 1152, width: 0.088, height: 0.2, color: '#d9dde2', roughness: 0.2, mirror: true }, (p) => {
 			// the stem, its foot that slides into the cap, and the pointed swelling two-thirds up
-			p.vine([0, 0], [0, 0.3], [0, 0.55], [0, 0.82], 0.085, 0.06);
+			p.vine([0, 0], [0, 0.3], [0, 0.6], [0, 0.9], 0.09, 0.06);
 			const g = p.g;
 			g.beginPath();
 			g.moveTo(p.X(0), p.Y(0.54));
@@ -465,17 +468,16 @@ function silverSheet(owner: object): Sheet {
 			g.bezierCurveTo(p.X(-0.24), p.Y(0.63), p.X(-0.12), p.Y(0.58), p.X(0), p.Y(0.54));
 			g.fill();
 			// the flame bud at the top, its point drawn long
-			p.bud(0, 0.9, 0.22, 0.17, 0, 0);
-			p.vine([0, 0.95], [0, 0.97], [0, 0.985], [0, 1], 0.03, 0.006);
+			p.bud(0, 0.97, 0.46, 0.62, 0, 0);
 			// the lower branches: out from the foot, round and up to a bud leaning out
-			p.vine([0.06, 0.1], [0.62, 0.1], [0.98, 0.28], [0.74, 0.5], 0.06, 0.045);
-			p.bud(0.7, 0.56, 0.17, 0.13, 0.35, 0);
-			p.curl(0.56, 0.3, 0.16, 0.95, Math.PI * 1.05, -1, 0.04);
-			p.bud(0.33, 0.14, 0.1, 0.07, 1.2, 0);
+			p.vine([0.06, 0.1], [0.62, 0.1], [0.98, 0.28], [0.74, 0.48], 0.08, 0.06);
+			p.bud(0.68, 0.6, 0.34, 0.44, 0.3, 0);
+			p.curl(0.56, 0.3, 0.2, 0.95, Math.PI * 1.05, -1, 0.055);
+			p.bud(0.36, 0.15, 0.2, 0.22, 1.2, 0);
 			// the upper branches, smaller, from just under the swelling
-			p.vine([0.06, 0.38], [0.44, 0.38], [0.7, 0.5], [0.52, 0.66], 0.05, 0.038);
-			p.bud(0.48, 0.71, 0.14, 0.11, 0.28, 0);
-			p.curl(0.4, 0.5, 0.1, 0.9, Math.PI * 1.05, -1, 0.032);
+			p.vine([0.06, 0.38], [0.44, 0.38], [0.7, 0.5], [0.52, 0.64], 0.07, 0.05);
+			p.bud(0.46, 0.75, 0.28, 0.36, 0.24, 0);
+			p.curl(0.4, 0.5, 0.13, 0.9, Math.PI * 1.05, -1, 0.045);
 		})
 	);
 }
@@ -508,14 +510,14 @@ export function baekjeSilverCap(mats: CrownMats & { silver: THREE.MeshPhysicalMa
 	const sheet = silverSheet(mats);
 	const mat = sheet.mat;
 	mat.color.copy(mats.silver.color);
-	const flower = new THREE.Mesh(bent(sheet.geo, 0, 0.12, 0.38), mat);
+	const flower = new THREE.Mesh(bent(sheet.geo, 0, 0.1, 0.16), mat);
 	flower.castShadow = true;
-	flower.position.set(0, 0.012, 0.0905 * SZ + 0.006);
+	flower.position.set(0, 0.012, 0.0905 * SZ + 0.012);
 	flower.rotation.x = -0.24;
 	g.add(flower);
 	// the cord that ties the flower's foot to the frame
 	const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0062, 0.0011, 6, 20), mats.silk);
-	tie.position.set(0, 0.03, 0.0905 * SZ + 0.0095);
+	tie.position.set(0, 0.03, 0.0905 * SZ + 0.0145);
 	tie.rotation.x = Math.PI / 2 - 0.24;
 	tie.scale.set(1, 1, 0.6);
 	g.add(tie);
