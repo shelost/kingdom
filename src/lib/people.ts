@@ -2307,8 +2307,7 @@ export const PEOPLE: Person[] = [
 			'The traditional male lead, the younger one: earnest, plainspoken, brave before he is wise, stubbornly kind. As a boy he blurts out what he wants (“When I’m king everyone has to listen to me”); as a young man he is clumsy with Jahee and straight with everyone else; as king he gives short, clear orders and keeps his promises out loud. He asks honest questions (“Father. How do you know all of this?”) and says what he means without dressing it up. He is the one person in the chronicle who means exactly what he says, so no clever epigrams and no fox talk. Korean: 존댓말 to his father and his elders, 하오체 as king even to his uncle, gentle 반말 with Jahee once they are close.',
 		personality: ['traditional male lead', 'earnest', 'plainspoken', 'stubbornly kind', 'harbour-hearted', 'heir who finishes the sentence'],
 		arc: 'Chunchu’s story keeps one heir in focus — Bupmin — while brother Inmun stays mostly offstage in the West. As a boy he takes the words “a king for all” into his own mouth. He watches Gotaso not come home. Under Marshal Yushin he joins the Hwarang — horse, bow, the Five Precepts — then volunteers for a Gyebek-style countryside season as junior Pajinchan (Councillor of Ocean Trade) under Kim Sunpum, where he meets Jahee over a wet ledger. The courtship is the ridge. He walks her up to the Yearning Stone of Chisul and tells her, flirtatiously, about the wife who looked toward Wa until she was the rock. Jahee lets him finish. Then she tells him which column is wrong. He grows up in Chunchu’s shadow and Munhee’s packing lists. He inherits a half-won war and an alliance that wants the peninsula as furniture. He commands, waits, and finally expels the West — the road his father cleared as far as Baekje, walked to the end of Samhan on his own feet, with Jahee as queen and partner, not ornament.',
-		blade: 'Ring-pommel sea-dragon sword — forged for a king who asked to become a dragon in the strait.',
-		swordImage: '/sword_dragon.png',
+		blade: 'Silla three-ring sword — three rings joined as a clover at the butt, a silver grip punched into scales.',
 		stages: [
 			{
 				id: 'child',
@@ -4812,7 +4811,6 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Jwapyung', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 641, to: 656 }
 		],
-		blade: 'Baekje court 환두대도 — hollow ring worn smooth on a posting road.',
 		aliases: ['Heungsu', '흥수', '興首']
 	},
 	{
@@ -8033,7 +8031,6 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Jwapyung', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 641, to: 656 }
 		],
-		blade: 'Baekje court 환두대도 — hollow ring that hangs on a prison post after the belt is taken.',
 		family: [{ id: 'yunchung', role: 'Younger brother' }],
 		aliases: ['Sunchung', 'Sungchung', 'Seongchung', '성충', '成忠', '정충', '淨忠']
 	},
@@ -18402,6 +18399,11 @@ export const byId = new Map(PROFILES.map((p) => [p.id, p]));
 for (const id of ['sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd']) {
 	const five = byId.get('sword-gesomun');
 	if (five) byId.set(id, five);
+}
+/** Munmu has no sea-dragon sword of his own: he keeps the three-ring sword he carried as Bupmin. */
+{
+	const bupmin = byId.get('sword-bupmin');
+	if (bupmin) byId.set('sword-munmu', bupmin);
 }
 /** Legacy island-maker id → Sulmun (Class III Tamla). */
 {

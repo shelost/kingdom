@@ -791,7 +791,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '626–681; r. 661–681',
 		size: 'Figure 1.76 m; crown 32.5 cm',
 		where: 'The chronicle’s board, over the Cheonmachong crown; Samguk Sagi 6–7; Samguk Yusa 2, Manpasikjeok',
-		note: 'Crimson silk with a gold dragon climbing each sleeve, gold key-fret bands at the collar, and the blue yoke of Silla over the shoulders, the same yoke his aunt Sunduk wears. The robe is the chronicle’s. The crown is the excavated one, and the dragon is his by record: he asked to be burned and buried in the East Sea so that he could guard the coast as a dragon, and the rock of Daewangam off Gampo is still called his tomb. At his hip hangs the sea-dragon sword from the relic hall.',
+		note: 'Crimson silk with a gold dragon climbing each sleeve, gold key-fret bands at the collar, and the blue yoke of Silla over the shoulders, the same yoke his aunt Sunduk wears. The robe is the chronicle’s. The crown is the excavated one, and the dragon is his by record: he asked to be burned and buried in the East Sea so that he could guard the coast as a dragon, and the rock of Daewangam off Gampo is still called his tomb. At his hip hangs the three-ring sword he has carried since he was the prince Bupmin.',
 		look: ['A dragon in gold on each sleeve, head up', 'A sea dragon coiled in the ring of his sword', 'The blue yoke: the queen’s, a generation on'],
 		story: 'Bupmin, son of Chunchu and Munhee. He fights at Sabi in 660, takes the throne in 661, takes Pyongyang with Tang in 668 and then drives Tang out by 676. In 664 he orders the women of Silla into Tang dress.',
 		board: '/ch_munmu.png',
@@ -805,7 +805,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'gold', color: '#d9aa3a' },
 			shoes: { color: BLACK, toe: true },
 			pose: 'rest',
-			carry: [atHip('sea-dragon-sword', 1.12)]
+			carry: [atHip('three-ring-sword', 1.12)]
 		})
 	},
 	{

@@ -26,7 +26,7 @@ const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 
 /* ------------------------------------------------------------------ scabbards of the ring swords */
 
 /** Ring-sword scabbards, by the sword's id in the hall: lacquer colour, metal, length. */
-export function namedRingSheath(mats: RelicMats, id: 'hwandudaedo' | 'muryeong' | 'three-ring' | 'horse' | 'sea-dragon' | 'tide' | 'posting' | 'chunchu'): THREE.Group {
+export function namedRingSheath(mats: RelicMats, id: 'hwandudaedo' | 'muryeong' | 'three-ring' | 'horse' | 'chunchu'): THREE.Group {
 	switch (id) {
 		case 'hwandudaedo':
 			return ringSheath(mats, { body: mats.lacquer, metal: mats.gold });
@@ -36,12 +36,6 @@ export function namedRingSheath(mats: RelicMats, id: 'hwandudaedo' | 'muryeong' 
 			return ringSheath(mats, { length: 0.88, body: lacquerOf(mats, '#2a1712'), metal: mats.giltBronze, bands: 2 });
 		case 'horse':
 			return ringSheath(mats, { body: lacquerOf(mats, '#ece8de'), metal: mats.silver, bands: 2 });
-		case 'sea-dragon':
-			return ringSheath(mats, { length: 0.9, body: lacquerOf(mats, '#123a6a'), metal: mats.gold, bands: 2 });
-		case 'tide':
-			return ringSheath(mats, { body: mats.lacquer, metal: mats.giltBronze, bands: 3 });
-		case 'posting':
-			return ringSheath(mats, { length: 0.84, body: lacquerOf(mats, '#4a3424'), metal: mats.silver, bands: 1 });
 		case 'chunchu':
 			return ringSheath(mats, { length: 0.88, body: lacquerOf(mats, '#8c0f55'), metal: mats.gold, bands: 4 });
 	}

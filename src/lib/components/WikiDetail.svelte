@@ -95,7 +95,8 @@
 		chronological,
 		isSpoilerProfile,
 		type MemberBand,
-		cultureOriginTag
+		cultureOriginTag,
+		shelfKind
 	} from '$lib/wiki';
 	import { buildChatPrompt, isChatPersona } from '$lib/chatPrompt';
 	import { birthNameOf, groupMonarchCard, royalNameOf } from '$lib/givenNames';
@@ -104,6 +105,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
 	import ModelThumb from './ModelThumb.svelte';
+	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -184,6 +186,9 @@
 	let koMode = $derived(reading.lang === 'ko');
 	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
 	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
+	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
+	/** A thing on the Culture shelf the halls have built leads with the model; its stills go to the gallery. */
+	let heroModel = $derived(shelfKind(entry) === 'culture' ? entry.model : undefined);
 	let ko = $derived(birth?.korean ?? koreanOf(entry, null, previewLook));
 	let stagedName = $derived(resolveStage(entry, null, previewLook));
 	let hanja = $derived(birth?.hanja ?? stagedName?.hanja ?? entry.hanja);
@@ -304,6 +309,21 @@
 					title: who,
 					alt: `${who} — profile poster`,
 					art: posterArt,
+					episodeId: '',
+					nsfw: false
+				});
+			}
+		}
+		if (heroModel) {
+			for (const [i, art] of [heroArt, swordArt].entries()) {
+				if (!art || isPlaceholderArt(art)) continue;
+				const path = art.split('?')[0] ?? art;
+				if (seenPaths.includes(path) || extras.some((s) => (s.art.split('?')[0] ?? s.art) === path)) continue;
+				extras.push({
+					id: `board_${entry.id}_${i}`,
+					title: who,
+					alt: `${who} — ${i ? 'pommel' : 'board'}`,
+					art,
 					episodeId: '',
 					nsfw: false
 				});
@@ -644,7 +664,14 @@
 				</div>
 			{/snippet}
 
-			{#if (isPortraitHero || isSquareHero) && heroArt}
+			{#if heroModel}
+				<div class="hero portrait square model-hero">
+					{@render identity()}
+					<figure class="hero-art model-art" aria-label={koMode ? '3D 모형: 끌어서 돌려 보기' : '3D model: drag to turn'}>
+						<ModelThumb id={heroModel} fallback={heroArt ?? undefined} interactive />
+					</figure>
+				</div>
+			{:else if (isPortraitHero || isSquareHero) && heroArt}
 				<div class="hero portrait" class:square={isSquareHero}>
 					{@render identity()}
 					<figure
@@ -989,6 +1016,17 @@
 					</dd>
 				</div>
 			{/if}
+			{#if truth}
+				<div>
+					<dt>{koMode ? '진위' : 'Truth'}</dt>
+					<dd>
+						<span class="truth-tag" class:fiction={!truth.fact} class:myth={truth.myth}>
+							<span class="truth-a">{truth.label.split(' › ')[0]}</span>
+							<span class="truth-b">{truth.label.split(' › ')[1]}</span>
+						</span>
+					</dd>
+				</div>
+			{/if}
 			{#if showPolityRow && !civilization}
 				<div>
 					<dt>{ui(polityLabel)}</dt>
@@ -1055,7 +1093,7 @@
 				<div class={{ 'prop-art': swordArt }}>
 					<dt>Blade</dt>
 					<dd class={{ 'prop-art-row': swordArt }}>
-						{#if swordArt}
+						{#if swordArt && !heroModel}
 							<img class="prop-art-fig" {...storyImg(swordArt, { kind: 'hero', alt: '', sizes: '36rem' })} />
 						{/if}
 						{#if isSword && entry.tagline}
@@ -1916,6 +1954,15 @@
 								<span class="example-text">
 									<span class="example-name">{koMode && ex.ko ? ex.ko : ex.name}</span>
 									{#if ex.ko && !koMode}<span class="example-ko" lang="ko">{ex.ko}</span>{/if}
+									{#if ex.id && byId.has(ex.id)}
+										{@const exTruth = truthTag(byId.get(ex.id)!, koMode ? 'ko' : 'en')}
+										{#if exTruth}
+											<span class="truth-tag small" class:fiction={!exTruth.fact} class:myth={exTruth.myth}>
+												<span class="truth-a">{exTruth.label.split(' › ')[0]}</span>
+												<span class="truth-b">{exTruth.label.split(' › ')[1]}</span>
+											</span>
+										{/if}
+									{/if}
 									<span class="example-note">{ex.note}</span>
 								</span>
 							{/snippet}
@@ -2568,6 +2615,18 @@
 		object-position: center top;
 	}
 
+	.hero.portrait.square .hero-art.model-art {
+		width: 17rem;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
+		border-radius: 6px;
+		background: none;
+	}
+
+	.detail.expanded .hero.portrait.square .hero-art.model-art {
+		width: 20rem;
+	}
+
 	.hero.portrait.square .hero-art img {
 		object-fit: contain;
 		object-position: center;
@@ -3055,6 +3114,44 @@
 			border-color: color-mix(in srgb, var(--k) 65%, transparent);
 			background: color-mix(in srgb, var(--k) 22%, transparent);
 			transform: translateY(-1px);
+		}
+	}
+
+	/* Fact or fiction › mythical or historical: two halves of one tag. Fact is ink, fiction is red; mythical is gold, historical is stone. */
+	.truth-tag {
+		display: inline-flex;
+		align-items: stretch;
+		border-radius: 999px;
+		overflow: hidden;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+		& > span {
+			padding: 0.12rem 0.55rem;
+		}
+		& .truth-a {
+			background: #1f2a44;
+			color: #f3efe6;
+		}
+		&.fiction .truth-a {
+			background: #a3262a;
+		}
+		& .truth-b {
+			background: #e9e4da;
+			color: #3a3630;
+		}
+		&.myth .truth-b {
+			background: #e8c35a;
+			color: #3a2a08;
+		}
+		&.small {
+			font-size: 0.66rem;
+			margin: 0.15rem 0 0.2rem;
+			align-self: flex-start;
+			& > span {
+				padding: 0.05rem 0.4rem;
+			}
 		}
 	}
 

@@ -57,12 +57,10 @@ export const HALL_MODEL: Record<string, string> = {
 	'sword-chunchu': 'chunchu-sword',
 	'sword-gesomun': 'gesomun-swords',
 	'sword-haewonmek': 'myeonggwang-sword',
-	'sword-munmu': 'sea-dragon-sword',
+	'sword-bupmin': 'three-ring-sword',
 	'sword-bidam': 'horse-sword',
 	'sword-gyebek': 'muryeong-sword',
 	'sword-fish': 'hwandudaedo',
-	'sword-seongchung': 'hwandudaedo',
-	'sword-heungsu': 'hwandudaedo',
 	'sword-kangrim': 'hwandudaedo',
 	'sword-xuerengui': 'fangtian-ji',
 	'sword-qibiheli': 'dragon-spear',
@@ -81,5 +79,9 @@ export const HALL_MODEL: Record<string, string> = {
 	'clothing-leaf-crown': 'gaya',
 	'clothing-futou': 'tang-hat',
 	'clothing-jougwan': 'jougwan-plume',
-	'clothing-wing-helmet': 'goguryeo-wing-helm'
+	'clothing-wing-helmet': 'goguryeo-wing-helm',
+	'clothing-antler-crown': 'baekje',
+
+	// Instruments: one the hall holds
+	'instrument-daegeum': 'chunchu-daegeum'
 };

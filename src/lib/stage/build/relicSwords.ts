@@ -855,58 +855,9 @@ const horseSpec = (mats: RelicMats): RingSwordSpec => ({
 	ends: mats.gold,
 	wrap: { color: '#f6f3ec', sheen: '#ffffff' }
 });
-const seaDragonSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-dragon',
-	emblem: 'dragon',
-	ring: 'plain',
-	metal: mats.gold,
-	grip: cordGrip(mats, '#12203a', '#c89b3c'),
-	length: 0.9,
-	ringR: 0.03,
-	wrap: { color: '#1a6aa6', sheen: '#9fe0ff' },
-	fuller: mats.glassBlue
-});
-const tideSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-tide',
-	emblem: 'lotus',
-	ring: 'beaded',
-	metal: mats.giltBronze,
-	grip: cordGrip(mats, '#141318', '#c89b3c'),
-	wrap: { color: '#c9861c', sheen: '#ffe08a' },
-	fuller: mats.glassBlue
-});
-const postingSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-posting',
-	emblem: 'lotus',
-	ring: 'plain',
-	metal: mats.silver,
-	grip: cordGrip(mats, '#3a2a1c', '#8a7a5a'),
-	length: 0.84
-});
-
 /** Bidam's heavenly-horse sword (천마검): a rearing horse in a plain silver ring, a white grip wound in white silk. */
 export function heavenlyHorseSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, horseSpec(mats));
-}
-
-/** Munmu's sea-dragon sword (해룡검): a dragon in a plain ring, sea-blue silk, blue glass let into the fuller. */
-export function seaDragonSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, seaDragonSpec(mats));
-}
-
-/** Seongchung's tide-table ring (물때환두): a lotus in a beaded gilt-bronze ring, amber silk, a blue line in the fuller. */
-export function tideRingSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, tideSpec(mats));
-}
-
-/** Heungsu's posting ring (유배환두): the same lotus in a plain silver ring, a brown cord worn smooth, no silk. */
-export function postingRingSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, postingSpec(mats));
-}
-
-/** The lotus-ring sword of the Baekje court, as Baekje's officials wear it. */
-export function lotusSword(mats: RelicMats): THREE.Group {
-	return tideRingSword(mats);
 }
 
 /**

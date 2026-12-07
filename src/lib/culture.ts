@@ -63,12 +63,9 @@ const GORIKAL: Example[] = [
 	{ name: 'Treasure Sword of Yushin', ko: '유신 보검', note: 'The sword the starlight entered at Inbak in 612 (Samguk Sagi). The form is the hall’s.', model: 'saingeom', id: 'relic-yushin-treasure-sword' },
 	{ name: 'Fish sword', ko: '어검', note: 'Gaya’s fish in the ring, from Muryuk to Seohyun to Yushin. Invention; shown by the plain Gorikal until the hall has its own.', model: 'hwandudaedo', id: 'sword-fish' },
 	{ name: 'Dragon Sword of Chunchu', ko: '춘추의 용검', note: 'A dragon in the ring. Invention.', model: 'chunchu-sword', id: 'sword-chunchu' },
-	{ name: 'Three-ring sword of Kim Bupmin', ko: '법민의 삼루환두대도', note: 'Three rings joined, the Silla officer’s kind; placed with the crown prince.', model: 'three-ring-sword' },
-	{ name: 'Sea Dragon Sword of Munmu', ko: '문무왕의 해룡검', note: 'The king who would be a dragon in the East Sea. Invention.', model: 'sea-dragon-sword', id: 'sword-munmu' },
+	{ name: 'Three-ring sword of Kim Bupmin', ko: '법민의 삼루환두대도', note: 'Three rings joined, the royal form of the Gyeongju tombs; the chronicle gives it to Bupmin, prince and then King Munmu.', model: 'three-ring-sword', id: 'sword-bupmin' },
 	{ name: 'Heavenly Horse Sword of Bidam', ko: '비담의 천마검', note: 'Invention.', model: 'horse-sword', id: 'sword-bidam' },
 	{ name: 'Phoenix blade of Gyebek', ko: '계백의 봉검', note: 'A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.', model: 'muryeong-sword', id: 'sword-gyebek' },
-	{ name: 'Tide-table ring of Seongchung', ko: '성충의 물때환두', note: 'A Baekje minister’s plain court sword, hung on a prison post. Shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-seongchung' },
-	{ name: 'Posting ring of Heungsu', ko: '흥수의 유배환두', note: 'The same plain ring, worn smooth on an exile’s road. Shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-heungsu' },
 	{ name: 'The Five Crow Blades', ko: '연개소문의 오도', note: 'He wore five swords at once (Old Book of Tang, Samguk Sagi). One entry for all five: his own, and the four he took in 642.', model: 'gesomun-swords', id: 'sword-gesomun' },
 	{ name: 'Death blade of Kangrim', ko: '강림의 저승검', note: 'Black iron, a ring cold as the red warrant’s ink. Invention; shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-kangrim' }
 ];

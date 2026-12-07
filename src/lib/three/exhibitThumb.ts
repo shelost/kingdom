@@ -103,9 +103,10 @@ export function hasPiece(id: string): boolean {
 
 /**
  * Draw piece `id` into `target`, turned `turn` radians about the vertical and lifted by `lift`
- * (a fraction of its size). Returns false when WebGL or the piece is not there.
+ * (a fraction of its size), seen from `tilt` radians above (below, when negative) the level.
+ * Returns false when WebGL or the piece is not there.
  */
-export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, lift = 0): boolean {
+export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, lift = 0, tilt = 0): boolean {
 	if (!setup() || !renderer) return false;
 	const p = piece(id);
 	if (!p) return false;
@@ -119,7 +120,8 @@ export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, l
 	const fov = THREE.MathUtils.degToRad(camera.fov);
 	const fit = Math.max(p.half * 1.08, p.turn / camera.aspect);
 	const dist = fit / Math.tan(fov / 2) + p.turn;
-	camera.position.set(0, p.half * 0.12, dist);
+	// the camera orbits on the piece's centre: up and down by the tilt, never sideways off it
+	camera.position.set(0, p.half * 0.12 * Math.cos(tilt) + Math.sin(tilt) * dist, Math.cos(tilt) * dist);
 	camera.lookAt(0, 0, 0);
 	camera.near = dist / 50;
 	camera.far = dist * 4;

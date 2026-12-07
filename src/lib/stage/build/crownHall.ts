@@ -3,7 +3,7 @@ import { baekjeCrown, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels
 import { baekjeNobleCap, gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap } from './relicModels';
 import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { brokenSword, brokenSwordSheath, chineseDao, chineseDaoSheath, dragonSwordSheath, hokutoSheath, hokutoSword, namedRingSheath, swordOfJoseon, swordOfJoseonSheath, teyari, treasureSheath, yamatoChokuto, yamatoChokutoSheath } from './relicBlades';
-import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSword, ringPommelSword, seaDragonSword, sevenBranchedSword, threeRingSword, treasureSword } from './relicSwords';
+import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSword, ringPommelSword, sevenBranchedSword, threeRingSword, treasureSword } from './relicSwords';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
@@ -676,36 +676,16 @@ const EXHIBITS: ExhibitSpec[] = [
 		en: 'Three-ring sword of Kim Bupmin',
 		ko: '법민의 삼루환두대도',
 		status: 'placed',
-		date: 'The form is of the 5th–6th century; Bupmin carries it as a prince',
+		date: 'The form is of the 5th–6th century; Bupmin carries it as prince and as king',
 		size: 'About 88 cm',
 		where: 'The chronicle’s placement. The form is from the Gyeongju tombs: Hwangnam Daechong, Cheonmachong, Geumgwanchong',
-		note: 'Silla’s own form of the ring sword: three rings joined as a clover at the butt, one ring outermost and two against the band, and a grip sheathed in silver punched into scales. The highest tombs of Gyeongju each held one. No sword of Bupmin is recorded; the chronicle gives the old royal form to Chunchu’s eldest son while he is still a prince, before he is King Munmu and carries the sea dragon.',
+		note: 'Silla’s own form of the ring sword: three rings joined as a clover at the butt, one ring outermost and two against the band, and a grip sheathed in silver punched into scales. The highest tombs of Gyeongju each held one. No sword of Bupmin is recorded; the chronicle gives the old royal form to Chunchu’s eldest son, who carries it as the prince Bupmin and keeps it as King Munmu.',
 		yaw: 0.08,
 		make: threeRingSword,
 		sheath: (m) => namedRingSheath(m, 'three-ring'),
 		look: ['The single ring is at the very end; the pair sits against the hilt band', 'Each ring has a raised rim on both faces', 'Fish-scale punching on the silver grip']
 	},
-	{
-		id: 'sea-dragon-sword',
-		unique: true,
-		nation: 'silla',
-		category: 'swords',
-		mount: 'blade',
-		rank: 5,
-		en: 'Sea Dragon Sword of Munmu',
-		ko: '문무왕의 해룡검',
-		status: 'fictional',
-		date: '661–681',
-		size: 'About 90 cm',
-		where: 'The chronicle’s invention, after the record that Munmu asked to be buried in the East Sea to become a dragon and guard the kingdom (Samguk Sagi 7; Samguk Yusa 2, 萬波息笛)',
-		note: 'One dragon bent in an S inside a plain ring, flames along its back. Blue silk is wound over the grip and a line of blue glass runs down the fuller like water. The scabbard is deep blue lacquer. It is the king’s sword that Bupmin takes up when he is Munmu: the king who wanted to be a sea dragon after his death.',
-		yaw: 0.08,
-		board: '/sword_dragon.png',
-		make: seaDragonSword,
-		sheath: (m) => namedRingSheath(m, 'sea-dragon'),
-		look: ['One dragon in an S, flames along its back', 'Blue silk on the grip', 'Blue glass in the fuller'],
-		story: 'He is buried in the sea off Gampo, at Daewangam, so that he can turn back the Japanese as a dragon.'
-	},
+
 	{
 		id: 'muryeong-sword',
 		unique: true,
@@ -1733,7 +1713,6 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'chunchu-daegeum': { tier: 'item', owner: 'chunchu' },
 	'horse-sword': { tier: 'item', owner: 'bidam' },
 	'three-ring-sword': { tier: 'item', owner: 'munmu' },
-	'sea-dragon-sword': { tier: 'item', owner: 'munmu' },
 	'myeonggwang-sword': { tier: 'item', owner: 'haewonmek' },
 	'sword-of-joseon': { tier: 'item', owner: 'dangun' },
 	hokuto: { tier: 'item', owner: 'abe' },
