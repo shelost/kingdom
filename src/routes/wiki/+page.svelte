@@ -2538,7 +2538,7 @@
 			aspect-ratio: var(--thumb-ratio, 2 / 3);
 			padding: 0;
 			overflow: hidden;
-			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster {
+			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster, & .model-avatar.model-showcase {
 				position: absolute;
 				inset: 0;
 				width: 100%;
