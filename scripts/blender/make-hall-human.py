@@ -6,8 +6,9 @@ skeleton, written as one GLB in the shape src/lib/stage/build/attireBody.ts load
     for who in man woman boy girl; do $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/$who.glb $who; done
 
 The body is MakeHuman's own, shaped only by its broad measures (sex, age, muscle, weight, proportion,
-height) and never by its fine face and body targets: pushed hard or stacked, those are what deformed
-the first Hallakgungi (docs/brain/art/character-model-bar.md).
+height) and never by its fine body targets. The face alone is taken further, by the short table FACE
+below: pushed hard or stacked, the fine targets are what deformed the first Hallakgungi
+(docs/brain/art/character-model-bar.md).
 
 Height is MakeHuman's too. The file holds the body at MakeHuman's middle height, and the same body at
 its shortest and its tallest as two shape keys (`short`, `tall`); the joints of all three skeletons go
@@ -20,7 +21,7 @@ materials are named Skin, Eye and Hair (the lashes), which is how the loader tel
 teeth and tongue are left out, since a mannequin's mouth is shut. The skin is painted by the loader, so
 no image goes with the file. MakeHuman's core assets are CC0. Needs Blender 4.2+ with the MPFB extension.
 """
-import bpy, sys, importlib, json
+import bpy, sys, importlib, json, os
 args = sys.argv[sys.argv.index("--") + 1:]
 out, who = args[0], args[1]
 pkg = "bl_ext.blender_org.mpfb"
@@ -28,6 +29,7 @@ if pkg not in bpy.context.preferences.addons:
     bpy.ops.preferences.addon_enable(module=pkg)
 HumanService = importlib.import_module(pkg + ".services.humanservice").HumanService
 TargetService = importlib.import_module(pkg + ".services.targetservice").TargetService
+LocationService = importlib.import_module(pkg + ".services.locationservice").LocationService
 male = who in ("man", "boy")
 child = who in ("boy", "girl")
 WHO = {
@@ -42,6 +44,36 @@ WHO = {
     "firmness": 0.6,
     "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0},
 }
+# The face. MakeHuman's own is a true likeness; the chronicle's people are drawn (the stills of
+# Hallakgungi set the look): larger almond eyes, more open and lifted a little at the outer corner, a
+# small soft nose, a small mouth with its corners just turned up, a narrower jaw and chin on an oval
+# head. These are MakeHuman's own detail targets, and none is a scale of the whole head: pushed hard and
+# stacked, those are what deformed the first Hallakgungi. All stay within MakeHuman's own measure (1)
+# but one, the size of the eyes, which is carried past it on purpose: at its full measure the eye is a
+# fifth larger than life, and the drawn look wants more. It was checked from the front, the three-quarter
+# and the side at this size; the lids and sockets hold. "*-" is both sides.
+FACE = {
+    # a child's eyes are large already; a man's are narrower than a woman's
+    "eyes/*-eye-scale-incr": 1.5 if child else 1.5 if male else 2.0,
+    "eyes/*-eye-height2-incr": 0.25,
+    "eyes/*-eye-bag-decr": 0.6,
+    "eyes/*-eye-corner2-up": 0.4,
+    "nose/nose-scale-horiz-decr": 0.4,
+    "nose/nose-scale-vert-decr": 0.15,
+    "nose/nose-volume-decr": 0.45,
+    "nose/nose-flaring-decr": 0.45,
+    "mouth/mouth-scale-horiz-decr": 0.3,
+    "mouth/mouth-scale-vert-decr": 0.2,
+    "mouth/mouth-upperlip-volume-decr": 0.35,
+    "mouth/mouth-lowerlip-volume-decr": 0.35,
+    "chin/chin-width-decr": 0.4,
+    "head/head-oval": 0.4,
+    "cheek/*-cheek-volume-decr": 0.15,
+    "expression/units/asian/mouth-corner-puller": 0.2,
+}
+if os.environ.get("PLAIN_FACE"):
+    FACE = {}
+TARGETS = LocationService.get_mpfb_data("targets")
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 import bmesh
@@ -52,6 +84,17 @@ MATS = {part: bpy.data.materials.new(NAMES[part]) for part in ("skin", "eye", "l
 def make(height):
     """One body at a height of MakeHuman's, cut down to skin, eyes and lashes, on its own skeleton."""
     body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict={**WHO, "height": height})
+    for key, w in FACE.items():
+        for name in ([key.replace("*-", "l-"), key.replace("*-", "r-")] if "*-" in key else [key]):
+            path = os.path.join(TARGETS, name + ".target.gz")
+            if not os.path.exists(path):
+                raise SystemExit("no such target: " + name)
+            TargetService.load_target(body, path, weight=w, name=os.path.basename(name))
+            if w > 1:
+                # a shape key stops at 1 unless its slider is widened
+                key = body.data.shape_keys.key_blocks[os.path.basename(name)]
+                key.slider_max = w
+                key.value = w
     TargetService.bake_targets(body)
     rig = HumanService.add_builtin_rig(body, "game_engine", import_weights=True)
     rig.data.bones["head"].name = "Head"

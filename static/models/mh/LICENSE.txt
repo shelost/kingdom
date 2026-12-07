@@ -1,6 +1,6 @@
 These four bodies (man.glb, woman.glb, boy.glb, girl.glb) were made with MakeHuman, through the MPFB
 extension for Blender, by scripts/blender/make-hall-human.py: MakeHuman's base mesh shaped by its broad
-measures only, on its game-engine skeleton (53 bones, fingers included), with its eyes and lashes. Each
+measures and, in the face, sixteen of its own detail targets, on its game-engine skeleton (53 bones, fingers included), with its eyes and lashes. Each
 file holds the body at MakeHuman's middle height, and MakeHuman's shortest and tallest of the same body
 as two shape keys. Nothing was downloaded beyond the extension itself.
 

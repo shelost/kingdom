@@ -3,6 +3,7 @@ import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName } from './attireBody';
+import { paintEye, paintFace, IRIS } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -130,7 +131,8 @@ const POSES: Record<string, Turns> = {
 	]
 };
 
-const TONE: Record<BodyKind, string> = { man: '#e3bfa3', woman: '#ecccb6', boy: '#e8c6ab', girl: '#eccdb7' };
+// warmer than the dressed mannequins' plaster: these are shown as people
+const TONE: Record<BodyKind, string> = { man: '#c58b64', woman: '#d39c7c', boy: '#cb926c', girl: '#d59f81' };
 
 export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean };
 
@@ -147,7 +149,7 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 		return mat;
 	});
 	const eye = cached(m, 'bare:eye', () => {
-		const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0 });
+		const mat = new THREE.MeshStandardMaterial({ map: paintEye(IRIS), roughness: 0.2, metalness: 0 });
 		mat.userData.owned = true;
 		return mat;
 	});
@@ -160,6 +162,28 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 		mesh.userData.body = true;
 		mesh.castShadow = true;
 		mesh.receiveShadow = true;
+		g.add(mesh);
+	}
+	// the drawn face: brows, lashes, lips and the warmth of the cheeks, laid on the front of the head as a second skin
+	if (body.face && body.marks) {
+		const marks = body.marks;
+		const paint = cached(m, `bare:face:${o.kind}`, () => {
+			const mat = new THREE.MeshStandardMaterial({
+				map: paintFace(marks, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl' }),
+				transparent: true,
+				depthWrite: false,
+				roughness: 0.62,
+				metalness: 0,
+				polygonOffset: true,
+				polygonOffsetFactor: -2,
+				polygonOffsetUnits: -2
+			});
+			mat.userData.owned = true;
+			return mat;
+		});
+		const mesh = new THREE.Mesh(body.face, paint);
+		mesh.userData.body = true;
+		mesh.renderOrder = 1;
 		g.add(mesh);
 	}
 	// measured and baked at the hall's 1.72 m; shown at the body's own height
@@ -176,10 +200,10 @@ const NAME: Record<BodyKind, { en: string; ko: string }> = {
 
 /** MakeHuman's own heights of each body, metres: its shortest, its middle and its tallest (scripts/blender/make-hall-human.py prints them). */
 const STATURE: Record<BodyKind, [number, number, number]> = {
-	man: [1.273, 1.629, 2.33],
-	woman: [1.144, 1.5, 2.201],
-	boy: [0.964, 1.32, 1.881],
-	girl: [0.868, 1.224, 1.785]
+	man: [1.277, 1.633, 2.335],
+	woman: [1.148, 1.504, 2.205],
+	boy: [0.968, 1.324, 1.885],
+	girl: [0.872, 1.228, 1.789]
 };
 
 const SOURCE = 'MakeHuman (CC0), made with MPFB in Blender: scripts/blender/make-hall-human.py';
@@ -274,7 +298,7 @@ const EXHIBITS: ExhibitSpec[] = [
 				ko: `${NAME[kind].ko} 기본형`,
 				size: `Figure ${cm(STATURE[kind][1])}`,
 				note: AS_MADE[kind],
-				look: ['13,774 points of skin and eyes', 'A skeleton of 53 bones, with three joints to every finger', 'Linen is painted on; the body under it is whole'],
+				look: ['13,774 points of skin and eyes', 'A skeleton of 53 bones, with three joints to every finger', 'The face is drawn: brows, lashes, lips and irises are paint laid on the head', 'Linen is painted on; the body under it is whole'],
 				rank: i
 			}
 		)

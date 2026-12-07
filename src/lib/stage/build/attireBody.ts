@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { eyeUV, measureFace, type FaceMarks } from './bodyFace';
 
 /**
  * The body under the clothes in the hall of dress: a man, a woman, a boy and a girl from MakeHuman
@@ -1000,6 +1001,13 @@ export type PosedBody = {
 	arms: { S: THREE.Vector3; E: THREE.Vector3; W: THREE.Vector3 }[];
 	/** The arm's radius along its length: 0 at the shoulder, 1 at the wrist. */
 	armR: (t: number) => number;
+	/**
+	 * For a body shown with its face: the front of the head again, as a skin to carry the drawn face
+	 * (its texture coordinates are the face seen from straight ahead, over `marks.rect`), and what was
+	 * measured of the face. The eyes' texture coordinates are then the eye picture's (`paintEye`).
+	 */
+	face?: THREE.BufferGeometry;
+	marks?: FaceMarks;
 };
 
 function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: number, b: number, c: number) => boolean): THREE.BufferGeometry {
@@ -1046,7 +1054,16 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	const eyes = made(raw, raw.eyes, shape.build);
 	scale(eyes.pos, raw.eyes.count);
 	const eyeGeo = geometry(raw.eyes, eyes.pos, eyes.nor);
-	if (o.face) eyeGeo.setAttribute('color', new THREE.BufferAttribute(eyePaint(raw.base), 3));
+	const drawn = o.face ? faceOf(raw.base) : null;
+	let face: THREE.BufferGeometry | undefined;
+	if (drawn) {
+		eyeGeo.setAttribute('uv', new THREE.BufferAttribute(drawn.eyeUV, 2));
+		face = new THREE.BufferGeometry();
+		face.setAttribute('position', new THREE.BufferAttribute(skin.pos, 3));
+		face.setAttribute('normal', new THREE.BufferAttribute(skin.nor, 3));
+		face.setAttribute('uv', new THREE.BufferAttribute(drawn.uv, 2));
+		face.setIndex(new THREE.BufferAttribute(drawn.index, 1));
+	}
 	const J = (n: string) => {
 		const p = at(raw.bones[raw.byName.get(n)!]);
 		p.multiplyScalar(k);
@@ -1093,44 +1110,42 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	};
 	const ankle = shape.ankle.y - 0.012;
 	const keep = o.shod ? (a: number, b: number, c: number) => !(raw.footW[a] > 0.5 && raw.footW[b] > 0.5 && raw.footW[c] > 0.5 && Math.max(skin.pos[a * 3 + 1], skin.pos[b * 3 + 1], skin.pos[c * 3 + 1]) < ankle) : undefined;
-	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: eyeGeo, arms: joints, armR };
+	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: eyeGeo, arms: joints, armR, face, marks: drawn?.marks };
 }
 
-const EYES = new Map<Raw, Float32Array>();
+type Drawn = { marks: FaceMarks; uv: Float32Array; index: Uint32Array; eyeUV: Float32Array };
+const FACES = new Map<Raw, Drawn | null>();
+
+/** How wide the iris is drawn against the opening of the eye: wide enough that both lids touch it, as in the stills. */
+const IRIS_WIDE = 0.58;
 
 /**
- * The eyes of a body shown with its face: a colour for every point of the two eyeballs, by how far it
- * lies from straight ahead of its own ball as the model was drawn. A dark pupil, a brown iris, the
- * white. The file brings no painted eye, and a ball left white stares.
+ * What a drawn face needs of a body, measured once on the body as it was drawn: where its features
+ * are, the front of its head as a second skin whose texture coordinates are the face seen from
+ * straight ahead, and the eyes' coordinates on the eye picture.
  */
-function eyePaint(raw: Raw): Float32Array {
-	const hit = EYES.get(raw);
-	if (hit) return hit;
-	const { pos, count } = raw.eyes;
-	const out = new Float32Array(count * 3);
-	const white = new THREE.Color('#f1ede4');
-	const iris = new THREE.Color('#2e1c12');
-	const pupil = new THREE.Color('#050505');
-	for (const s of [1, -1]) {
-		const c = new THREE.Vector3();
-		let n = 0;
-		for (let i = 0; i < count; i++)
-			if (pos[i * 3] * s > 0) {
-				c.x += pos[i * 3];
-				c.y += pos[i * 3 + 1];
-				c.z += pos[i * 3 + 2];
-				n++;
-			}
-		if (!n) continue;
-		c.divideScalar(n);
-		for (let i = 0; i < count; i++) {
-			if (pos[i * 3] * s <= 0) continue;
-			const d = _a.set(pos[i * 3] - c.x, pos[i * 3 + 1] - c.y, pos[i * 3 + 2] - c.z).normalize();
-			const off = Math.acos(THREE.MathUtils.clamp(d.z, -1, 1));
-			(off < 0.2 ? pupil : off < 0.5 ? iris : white).toArray(out, i * 3);
+function faceOf(raw: Raw): Drawn | null {
+	const hit = FACES.get(raw);
+	if (hit !== undefined) return hit;
+	const { pos, nor, index } = raw.skin;
+	const marks = measureFace(pos, index, (v) => raw.headW[v] > 0.5, raw.eyes.pos);
+	let out: Drawn | null = null;
+	if (marks) {
+		const { rect } = marks;
+		const uv = new Float32Array(raw.skin.count * 2);
+		for (let i = 0; i < raw.skin.count; i++) {
+			uv[i * 2] = (pos[i * 3] - rect.x0) / rect.size;
+			uv[i * 2 + 1] = (pos[i * 3 + 1] - rect.y0) / rect.size;
 		}
+		// the face is the skin of the head that looks forward, in front of the ears
+		const earZ = Math.min(marks.eyes[0].c[2], marks.eyes[1].c[2]) - (marks.eyes[1].c[0] - marks.eyes[0].c[0]) * 0.75;
+		// and only its outer surface: not the inside of the mouth, the nostrils or the sockets behind the eyes
+		const front = (v: number) => raw.headW[v] > 0.5 && nor[v * 3 + 2] > -0.25 && pos[v * 3 + 2] > earZ && pos[v * 3 + 2] > marks.depthAt(pos[v * 3], pos[v * 3 + 1]) - 0.003 && uv[v * 2] > 0 && uv[v * 2] < 1 && uv[v * 2 + 1] > 0 && uv[v * 2 + 1] < 1;
+		const keep: number[] = [];
+		for (let t = 0; t < index.length; t += 3) if (front(index[t]) && front(index[t + 1]) && front(index[t + 2])) keep.push(index[t], index[t + 1], index[t + 2]);
+		out = { marks, uv, index: new Uint32Array(keep), eyeUV: eyeUV(raw.eyes.pos, marks, (eye) => Math.min(eye.r * 0.86, eye.high * IRIS_WIDE)) };
 	}
-	EYES.set(raw, out);
+	FACES.set(raw, out);
 	return out;
 }
 
