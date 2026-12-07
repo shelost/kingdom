@@ -325,7 +325,10 @@ export function fuse(group: THREE.Object3D): THREE.Group {
 		if (!geo.attributes.normal) geo.computeVertexNormals();
 		if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
 		if (!geo.attributes.sway) geo.setAttribute('sway', new THREE.Float32BufferAttribute(new Float32Array(count * 3), 3));
-		for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'sway'].includes(name)) geo.deleteAttribute(name);
+		// cel-painted skin also keeps where its second shade falls (`hollows` in attireBody.ts)
+		const cel = !!(mesh.material as THREE.Material).userData.flat;
+		if (cel && !geo.attributes.celUnder) geo.setAttribute('celUnder', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+		for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'sway'].includes(name) && !(cel && name === 'celUnder')) geo.deleteAttribute(name);
 		geo.morphAttributes = {};
 		geo.clearGroups();
 		const mat = mesh.material as THREE.Material;

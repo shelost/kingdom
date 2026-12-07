@@ -17,10 +17,14 @@ between the three, so the loader can stand a figure at any height with the propo
 that height, not as a scaled copy of one body.
 
 Build is MakeHuman's as well. A grown body also holds itself as MakeHuman makes it heroic, large, stout,
-slight, old and young (and, the woman, full): the same person with other measures of muscle, weight and
-age, one shape key each (BUILDS below), with that body's joints and stature beside the heights'. The
-children have none: a child is not given a build. The shape keys carry points only; the loader works
-out the surface's normals again for a body it has blended.
+slight, old and young (and, the woman, full and a mother): the same person with other measures of muscle,
+weight and age, one shape key each (BUILDS below), with that body's joints and stature beside the
+heights'. The children have none: a child is not given a build. The shape keys carry points only; the
+loader works out the surface's normals again for a body it has blended. It also goes part of the way
+along a shape, or past it (a fit man is some of the heroic one), so not every build is a key here.
+
+Other peoples are kept the same way (PEOPLES below): the grown body again as an Indian and as a Persian,
+a mix of MakeHuman's three broad measures with a face table of its own in place of the Korean one.
 
 The skeleton's bones carry the names the hall already poses by; only `head` is renamed `Head`. The
 materials are named Skin, Eye and Hair (the lashes), which is how the loader tells the parts apart;
@@ -121,6 +125,37 @@ BUILDS = {} if child else {
 if who == "woman":
     # a full figure
     BUILDS["curvy"] = {"cupsize": 0.85, "firmness": 0.7, "weight": 0.55, "proportions": 1.0}
+    # a mother of about forty who has borne children: heavier and softer, the breast fuller and lower, the
+    # hips and belly let out, less of the ideal in her proportions
+    BUILDS["mother"] = {"age": 0.62, "weight": 0.7, "muscle": 0.36, "cupsize": 0.7, "firmness": 0.42, "proportions": 0.5}
+# Other peoples who come into the story: the grown body again, as a shape key each. MakeHuman has three
+# broad measures of a people and no more (East Asian, European, African), so each of these is a mix of
+# them that we chose, with its own face in place of the Korean one: an invention to cut clothes on, not
+# a measurement of anyone. `face` is laid over FACE; a 0 takes a Korean measure out.
+NOT_KOREAN = {k: 0 for k in (
+    "nose/nose-scale-depth-decr", "nose/nose-curve-concave", "nose/nose-point-up", "nose/nose-point-width-incr",
+    "nose/nose-scale-vert-decr", "nose/nose-volume-decr", "nose/nose-scale-horiz-decr",
+    "head/head-back-scale-depth-decr", "forehead/forehead-trans-forward", "forehead/forehead-scale-vert-incr",
+    "eyebrows/eyebrows-trans-backward", "cheek/*-cheek-bones-incr")}
+PEOPLES = {} if child else {
+    # of the Indian subcontinent (the story's Ayuta): a straight nose of middle height with a fuller tip,
+    # full lips, large eyes, a skull of middle length
+    "indian": {"race": {"asian": 0.25, "caucasian": 0.5, "african": 0.25}, "face": {
+        **NOT_KOREAN,
+        "nose/nose-scale-depth-incr": 0.1, "nose/nose-scale-vert-incr": 0.1, "nose/nose-point-width-incr": 0.2,
+        "mouth/mouth-upperlip-volume-decr": 0.25, "mouth/mouth-lowerlip-volume-decr": 0.2, "mouth/mouth-scale-horiz-decr": 0.15,
+        "eyes/*-eye-corner2-up": 0.3, "cheek/*-cheek-bones-incr": 0.25, "head/head-back-scale-depth-decr": 0.2,
+    }},
+    # of Sasanian Persia: a long high nose with a curved bridge and a tip that turns down, a brow that
+    # stands over deep-set eyes, a strong chin, a long skull
+    "persian": {"race": {"asian": 0.1, "caucasian": 0.9, "african": 0.0}, "face": {
+        **NOT_KOREAN,
+        "nose/nose-scale-depth-incr": 0.35, "nose/nose-curve-convex": 0.45, "nose/nose-hump-incr": 0.4,
+        "nose/nose-scale-vert-incr": 0.3, "nose/nose-point-down": 0.35,
+        "eyebrows/eyebrows-trans-forward": 0.3, "eyebrows/eyebrows-trans-down": 0.3,
+        "head/head-back-scale-depth-incr": 0.2, "cheek/*-cheek-bones-incr": 0.2, "chin/chin-prominent-incr": 0.4,
+    }},
+}
 if os.environ.get("PLAIN_FACE"):
     FACE = {}
 TARGETS = LocationService.get_mpfb_data("targets")
@@ -132,9 +167,14 @@ MATS = {part: bpy.data.materials.new(NAMES[part]) for part in ("skin", "eye", "l
 
 
 def make(height, build=None):
-    """One body at a height of MakeHuman's and in one of its builds, cut down to skin, eyes and lashes, on its own skeleton."""
-    body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict={**WHO, **{k: v for k, v in BUILDS.get(build, {}).items() if k != "carry"}, "height": height})
-    for key, w in FACE.items():
+    """One body at a height of MakeHuman's and in one of its builds, or as another people, cut down to skin, eyes and lashes, on its own skeleton."""
+    people = PEOPLES.get(build)
+    macro = {**WHO, **{k: v for k, v in BUILDS.get(build, {}).items() if k != "carry"}, "height": height}
+    if people:
+        macro["race"] = people["race"]
+    face = {k: w for k, w in {**FACE, **(people["face"] if people and FACE else {})}.items() if w}
+    body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=macro)
+    for key, w in face.items():
         for name in ([key.replace("*-", "l-"), key.replace("*-", "r-")] if "*-" in key else [key]):
             path = os.path.join(TARGETS, name + ".target.gz")
             if not os.path.exists(path):
@@ -187,8 +227,8 @@ def stature(body):
 body, rig = make(0.5)
 extra = {"stature": {"mid": round(stature(body), 4)}, "joints": {"mid": joints(rig)}}
 body.shape_key_add(name="Basis")
-for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in BUILDS)):
-    other, other_rig = make(h, name if name in BUILDS else None)
+for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in (*BUILDS, *PEOPLES))):
+    other, other_rig = make(h, name if name in BUILDS or name in PEOPLES else None)
     assert len(other.data.vertices) == len(body.data.vertices), "the bodies must share their vertices"
     key = body.shape_key_add(name=name)
     carry = BUILDS.get(name, {}).get("carry", 1.0)

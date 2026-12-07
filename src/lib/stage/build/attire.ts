@@ -3,7 +3,7 @@ import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
 import { faceMeshes, skinMaterial } from './bodyFace';
-import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
+import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type People, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
 import { Forge, turned } from './helmKit';
@@ -224,6 +224,8 @@ export type Outfit = {
 	height?: number;
 	/** How the body is made: a named build, or its measures against the ordinary one. */
 	build?: BuildName | Build;
+	/** Another people's body and face, where the figure is not of the Samhan (see `People`). */
+	people?: People;
 	/** Skin, as a colour. */
 	skin?: string;
 	/** The iris. */
@@ -339,7 +341,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		mat.userData.owned = true;
 		return mat;
 	});
-	const shape = bodyShape(w, o.build, o.height ?? H0);
+	const shape = bodyShape(w, o.build, o.height ?? H0, o.people);
 	const TABLE = shape ? shape.trunk : w ? WOMAN : MAN;
 	const body = (y: number): R2 => {
 		const [rx, rz, cz] = profile(TABLE, THREE.MathUtils.clamp(y, 0.09, 1.475));
@@ -528,7 +530,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => skinMaterial(skinTexture(w, tone, shape.kind)));
 		// the face is drawn, as in the hall of bodies: painted eyes, and brows, lashes and lips on a second skin (`bodyFace.ts`).
 		// The brows take the colour of the hair. Only the comic pack's bodies are left a mannequin's blank face.
-		const face = faceMeshes(m, posed, shape.kind, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor });
+		const face = faceMeshes(m, posed, o.people ? `${shape.kind}:${o.people}` : shape.kind, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor, people: o.people });
 		for (const mesh of [new THREE.Mesh(posed.skin, skinMat), ...(posed.face ? [face.eyes] : [])]) {
 			mesh.userData.body = true;
 			mesh.castShadow = true;

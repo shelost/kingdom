@@ -46,7 +46,15 @@ export type Build = {
 	head?: number;
 };
 
-export type BuildName = 'average' | 'heroic' | 'large' | 'stout' | 'slight' | 'elder' | 'youth' | 'child' | 'curvy';
+export type BuildName = 'average' | 'heroic' | 'large' | 'stout' | 'slight' | 'elder' | 'youth' | 'child' | 'curvy' | 'fit' | 'mighty' | 'soft' | 'mother';
+
+/**
+ * A people other than the Samhan's own, where the body file brings its shape: the same grown body made
+ * again as a mix of MakeHuman's three broad measures, with a face of its own (PEOPLES in
+ * scripts/blender/make-hall-human.py). An invention to cut clothes on, not a measurement of anyone.
+ */
+export type People = 'indian' | 'persian';
+const PEOPLES = new Set<string>(['indian', 'persian']);
 
 /** The comic-book pack's models are drawn as heroes. These bring them to an ordinary person, the base every other build of theirs starts from. */
 const BASE: Record<'man' | 'woman', Required<Build>> = {
@@ -69,7 +77,11 @@ const HERO_BUILDS: Record<BuildName, Build> = {
 	/** A child: a larger head on a narrow body. */
 	child: { chest: 0.88, chestDepth: 0.92, bust: 0.7, waist: 1.02, hips: 0.9, seat: 0.95, arms: 0.84, legs: 0.9, neck: 0.9, drop: 1.2, head: 1.16 },
 	/** A full figure: the waist drawn in, the breast and hips left as the model has them. */
-	curvy: { chest: 1.0, bust: 1.13, waist: 0.93, hips: 1.08, seat: 1.1, legs: 1.05 }
+	curvy: { chest: 1.0, bust: 1.13, waist: 0.93, hips: 1.08, seat: 1.1, legs: 1.05 },
+	fit: { chest: 1.04, chestDepth: 1.03, arms: 1.06, legs: 1.03, neck: 1.04, drop: 0.85 },
+	mighty: { chest: 1.11, chestDepth: 1.08, arms: 1.18, legs: 1.1, neck: 1.12, drop: 0.6 },
+	soft: { chest: 1.02, chestDepth: 1.05, waist: 1.1, belly: 1.16, hips: 1.04, arms: 1.02, neck: 1.04 },
+	mother: { chest: 1.02, bust: 1.1, waist: 1.08, belly: 1.14, hips: 1.1, seat: 1.1, legs: 1.05 }
 };
 
 /** Which of the four bodies a figure stands on. */
@@ -89,7 +101,7 @@ const PLAIN: Record<BodyKind, Required<Build>> = {
 
 /**
  * Our own builds of a MakeHuman body: girths let out or taken in round its bones. They are used only
- * where the file does not bring MakeHuman's own shape for the build (`baked`): a body file made before
+ * where the file does not bring MakeHuman's own shape for the build (`mixOf`): a body file made before
  * the builds were baked, a man asked for the full figure, a grown body asked to stand in for a child.
  * `drop` is radians added to the slope, not a multiple of the model's.
  */
@@ -108,8 +120,31 @@ const BUILDS: Record<BuildName, Build> = {
 	/** A child stands on the boy's or the girl's body, which needs no build (see `bodyShape`); this is only for a grown body asked to stand in for one. */
 	child: { chest: 0.88, chestDepth: 0.92, bust: 0.7, waist: 1.02, hips: 0.9, seat: 0.95, arms: 0.86, legs: 0.9, neck: 0.9, drop: 0.03, head: 1.16 },
 	/** A full figure: the waist drawn in, the breast and hips let out. */
-	curvy: { chest: 1.0, bust: 1.1, waist: 0.94, hips: 1.07, seat: 1.08, legs: 1.04 }
+	curvy: { chest: 1.0, bust: 1.1, waist: 0.94, hips: 1.07, seat: 1.08, legs: 1.04 },
+	/** In training: some of the heroic build. */
+	fit: { chest: 1.04, chestDepth: 1.03, waist: 0.99, arms: 1.06, legs: 1.03, neck: 1.04 },
+	/** As strong as a body gets: past the heroic build. */
+	mighty: { chest: 1.1, chestDepth: 1.08, waist: 0.98, arms: 1.16, legs: 1.08, neck: 1.1 },
+	/** Out of training and a little heavy. */
+	soft: { chest: 1.02, chestDepth: 1.04, waist: 1.09, belly: 1.15, hips: 1.03, arms: 1.02, neck: 1.04 },
+	/** A mother of about forty: fuller and softer, the hips and belly let out. */
+	mother: { chest: 1.02, bust: 1.08, waist: 1.08, belly: 1.14, hips: 1.09, seat: 1.08, legs: 1.04 }
 };
+
+/**
+ * Builds that are part of the way along one of MakeHuman's shapes, or past it. MakeHuman's muscle and
+ * weight are straight blends between its least, its middle and its most, so six tenths of the heroic
+ * shape is the body MakeHuman itself makes with that much less muscle. Past 1 the same change is carried
+ * on beyond MakeHuman's own end, as the heavy builds are in the file.
+ */
+const BLENDS: Partial<Record<BuildName, [BuildName, number][]>> = {
+	fit: [['heroic', 0.6]],
+	mighty: [['heroic', 1.5]],
+	soft: [['stout', 0.4]]
+};
+
+/** Shapes of the file's, each with how much of it is taken. */
+type Mix = [name: string, weight: number][];
 /** True while the bodies loaded are the comic-book pack and not ordinary people. */
 let heroBodies = false;
 
@@ -136,7 +171,7 @@ export type Statures = { mid: number; short: number; tall: number };
 
 type Raw = {
 	kind: BodyKind;
-	/** The body as loaded, at MakeHuman's middle height: itself, or what this one was made taller or shorter from. */
+	/** The body the face is measured on: the body as loaded, at MakeHuman's middle height (itself, or what this one was made taller, shorter or built from); for another people, that people's body at the middle height. */
 	base: Raw;
 	/** MakeHuman's heights of this body, and how far each joint moves to its shortest and tallest (three numbers a bone, in the model's space). Null where the file brings none. */
 	stature: Statures | null;
@@ -158,6 +193,8 @@ type Raw = {
 	headW: Float32Array;
 	legW: Float32Array;
 	footW: Float32Array;
+	/** And to the trunk between the neck and the hips: where a cel's second shade is drawn (`hollows`). */
+	trunkW: Float32Array;
 	/** The painted skin, where the model comes with one. */
 	image: HTMLImageElement | null;
 };
@@ -284,6 +321,12 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 		headW: sum(/^Head/),
 		legW: sum(/^(thigh|calf|foot|ball)_l/),
 		footW: sum(/^(foot|ball)/),
+		// (less what the neck, the collarbones and the arms hold: the hollow round the base of the neck would shade as a collar)
+		trunkW: (() => {
+			const trunk = sum(/^spine_0[123]/);
+			const off = sum(/^(neck|clavicle|upperarm)/);
+			return trunk.map((w, i) => Math.max(0, w - 2 * off[i]));
+		})(),
 		image
 	};
 	raw.base = raw;
@@ -291,9 +334,27 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 }
 
 const TALLER = new Map<Raw, Map<string, Raw>>();
+/** The bodies of other peoples that a face is measured on (see `rawAt`). */
+const PEOPLE_FACES = new WeakSet<Raw>();
 
-/** True when the body comes with MakeHuman's own shape for a build. */
-const baked = (raw: Raw, build: BuildName | Build | undefined): build is BuildName => typeof build === 'string' && !!raw.builds[build] && !!raw.skin.builds?.[build];
+/**
+ * The shapes of the file that make a build and a people of this body. `own` is true when the build is
+ * MakeHuman's own shape (or some of one), so that nothing of ours is let out or taken in on top of it.
+ */
+function mixOf(raw: Raw, build: BuildName | Build | undefined, people?: People): { mix: Mix; own: boolean } {
+	const has = (name: string) => !!raw.builds[name] && !!raw.skin.builds?.[name];
+	const mix: Mix = [];
+	let own = false;
+	if (typeof build === 'string') {
+		const parts: Mix | undefined = has(build) ? [[build, 1]] : BLENDS[build];
+		if (parts?.every(([name]) => has(name))) {
+			mix.push(...parts);
+			own = true;
+		}
+	}
+	if (people && has(people)) mix.push([people, 1]);
+	return { mix, own };
+}
 
 /**
  * How far a body of this kind is toward MakeHuman's tallest (to +1) or shortest (to -1) when it stands at
@@ -301,10 +362,10 @@ const baked = (raw: Raw, build: BuildName | Build | undefined): build is BuildNa
  * end there is no more of it, and a figure is only made larger or smaller from there. A build stands
  * taller or shorter than the plain body (the young and the old are shorter), and its range moves with it.
  */
-function tallness(raw: Raw, metres: number | undefined, build?: string): number {
+function tallness(raw: Raw, metres: number | undefined, mix: Mix = []): number {
 	const s = raw.stature;
 	if (!s || !metres) return 0;
-	const mid = (build && raw.builds[build]?.stature) || s.mid;
+	const mid = mix.reduce((sum, [name, w]) => sum + w * (raw.builds[name].stature - s.mid), s.mid);
 	const k = mid / s.mid;
 	const t = metres >= mid ? (metres - mid) / ((s.tall - s.mid) * k) : -(mid - metres) / ((s.mid - s.short) * k);
 	return THREE.MathUtils.clamp(Math.round(t * 200) / 200, -1, 1);
@@ -315,7 +376,7 @@ function tallness(raw: Raw, metres: number | undefined, build?: string): number 
  * face counted by the angle it has there. Points the file split in two along a seam of its texture are
  * one point of the surface and share one normal.
  */
-function normalsOf(part: Part, pos: Float32Array): Float32Array {
+function weldOf(part: Part): Uint32Array {
 	if (!part.weld) {
 		const seen = new Map<string, number>();
 		const weld = new Uint32Array(part.count);
@@ -327,7 +388,95 @@ function normalsOf(part: Part, pos: Float32Array): Float32Array {
 		}
 		part.weld = weld;
 	}
-	const weld = part.weld;
+	return part.weld;
+}
+
+const RINGS = new WeakMap<Uint32Array, { at: Uint32Array; list: Uint32Array }>();
+
+/** Every point's neighbours along the edges of the surface, points split along a seam counted as one. */
+function ringsOf(part: Part): { at: Uint32Array; list: Uint32Array } {
+	const hit = RINGS.get(part.index);
+	if (hit) return hit;
+	const weld = weldOf(part);
+	const sets: Set<number>[] = Array.from({ length: part.count }, () => new Set());
+	const { index } = part;
+	for (let t = 0; t < index.length; t += 3)
+		for (let c = 0; c < 3; c++) {
+			const a = weld[index[t + c]];
+			const b = weld[index[t + ((c + 1) % 3)]];
+			sets[a].add(b);
+			sets[b].add(a);
+		}
+	const at = new Uint32Array(part.count + 1);
+	for (let i = 0; i < part.count; i++) at[i + 1] = at[i] + sets[i].size;
+	const list = new Uint32Array(at[part.count]);
+	sets.forEach((s, i) => {
+		let k = at[i];
+		for (const v of s) list[k++] = v;
+	});
+	const out = { at, list };
+	RINGS.set(part.index, out);
+	return out;
+}
+
+/** How many times the trunk is smoothed to find its hollows (each pass reaches one edge further), and how deep a hollow is shaded, metres. */
+const HOLLOW_PASSES = 7;
+const HOLLOW_DEEP = 0.0016;
+
+/**
+ * Where a cel-painted body takes its second shade, for each point of the skin: how much of it is trunk
+ * (the only place the shade is drawn: on a face, a knee or an elbow it would be a smudge), and how far
+ * it lies in a hollow, as a share of the depth at which the shade begins. A hollow is where the skin
+ * lies under the same skin smoothed over a few centimetres: the groove under and between the muscles of
+ * the chest, down the middle of the belly and the back, behind a collarbone. A body with little muscle
+ * has few; a strong one is drawn by them. Read by the skin's material (`skinMaterial` in bodyFace.ts).
+ */
+function hollows(raw: Raw, pos: Float32Array, nor: Float32Array, scale: number): Float32Array {
+	const part = raw.skin;
+	const weld = weldOf(part);
+	const { at, list } = ringsOf(part);
+	const w = raw.trunkW;
+	let a = Float32Array.from(pos);
+	let b = new Float32Array(pos.length);
+	for (let pass = 0; pass < HOLLOW_PASSES; pass++) {
+		b.set(a);
+		for (let i = 0; i < part.count; i++) {
+			if (weld[i] !== i || w[i] < 0.02) continue;
+			const n = at[i + 1] - at[i];
+			if (!n) continue;
+			let x = 0;
+			let y = 0;
+			let z = 0;
+			for (let k = at[i]; k < at[i + 1]; k++) {
+				const v = list[k] * 3;
+				x += a[v];
+				y += a[v + 1];
+				z += a[v + 2];
+			}
+			b[i * 3] = x / n;
+			b[i * 3 + 1] = y / n;
+			b[i * 3 + 2] = z / n;
+		}
+		[a, b] = [b, a];
+	}
+	// a woman is drawn softer: only her deepest hollows are shaded
+	const deep = HOLLOW_DEEP * scale * (isWoman(raw.kind) ? 2 : 1);
+	const out = new Float32Array(part.count * 2);
+	for (let i = 0; i < part.count; i++) {
+		const v = weld[i] * 3;
+		const p = i * 3;
+		// the back is one broad hollow between the shoulder blades: there only the furrow of the spine is deep enough
+		const front = THREE.MathUtils.smoothstep(nor[p + 2], -0.25, 0.25);
+		const back = 1 + 2.2 * (1 - front);
+		// the shade under a surface that faces down is for the chest and the belly: on the back it would fall under each shoulder blade
+		out[i * 2] = w[i] * front;
+		out[i * 2 + 1] = (w[i] < 0.5 ? 0 : (a[v] - pos[v]) * nor[p] + (a[v + 1] - pos[v + 1]) * nor[p + 1] + (a[v + 2] - pos[v + 2]) * nor[p + 2]) / (deep * back);
+	}
+	return out;
+}
+
+function normalsOf(part: Part, pos: Float32Array): Float32Array {
+	const weld = weldOf(part);
 	const sum = new Float32Array(part.count * 3);
 	const p = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
 	const e0 = new THREE.Vector3();
@@ -372,15 +521,15 @@ function normalsOf(part: Part, pos: Float32Array): Float32Array {
  * the way to the shortest or the tallest body, and the skeleton's joints moved the same share to that
  * body's own, so it is posed about its own elbows and knees. A build is MakeHuman's shape of the same
  * body with other measures of muscle, weight and age. The file holds each build at the middle height
- * only, so on a taller or shorter body its change is made larger or smaller with the body.
+ * only, so on a taller or shorter body its change is made larger or smaller with the body. Several shapes
+ * may be taken at once, each by its own measure (`mixOf`): a build, and a people.
  */
-function rawAt(base: Raw, t: number, build?: string): Raw {
-	const b = build && base.builds[build] && base.skin.builds?.[build] ? build : undefined;
+function rawAt(base: Raw, t: number, mix: Mix = []): Raw {
 	const tall = !!base.shift && !!base.stature && Math.abs(t) >= 1e-4;
-	if (!tall && !b) return base;
+	if (!tall && !mix.length) return base;
 	let all = TALLER.get(base);
 	if (!all) TALLER.set(base, (all = new Map()));
-	const key = `${tall ? t : 0}:${b ?? ''}`;
+	const key = `${tall ? t : 0}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}`;
 	const hit = all.get(key);
 	if (hit) return hit;
 	const which = t < 0 ? 'short' : 'tall';
@@ -390,27 +539,33 @@ function rawAt(base: Raw, t: number, build?: string): Raw {
 	const grow = tall && s ? 1 + (w * ((which === 'tall' ? s.tall : s.short) - s.mid)) / s.mid : 1;
 	const part = (p: Part): Part => {
 		const m = tall ? p[which] : undefined;
-		const shape = b ? p.builds?.[b] : undefined;
-		if (!m && !shape) return p;
+		const shapes = mix.flatMap(([name, k]) => (p.builds?.[name] ? [[p.builds[name].pos, grow * k] as const] : []));
+		if (!m && !shapes.length) return p;
 		const pos = new Float32Array(p.pos);
 		if (m) for (let i = 0; i < pos.length; i++) pos[i] += w * m.pos[i];
-		if (shape) for (let i = 0; i < pos.length; i++) pos[i] += grow * shape.pos[i];
+		for (const [shape, k] of shapes) for (let i = 0; i < pos.length; i++) pos[i] += k * shape[i];
 		return { ...p, pos, nor: normalsOf(p, pos), short: undefined, tall: undefined, builds: undefined };
 	};
 	const d = tall ? base.shift![which] : null;
-	const e = b ? base.builds[b].shift : null;
 	const world = base.world.map((m, i) => {
 		const out = m.clone();
-		for (let c = 0; c < 3; c++) out.elements[12 + c] += (d ? w * d[i * 3 + c] : 0) + (e ? grow * e[i * 3 + c] : 0);
+		for (let c = 0; c < 3; c++) {
+			if (d) out.elements[12 + c] += w * d[i * 3 + c];
+			for (const [name, k] of mix) out.elements[12 + c] += grow * k * base.builds[name].shift[i * 3 + c];
+		}
 		return out;
 	});
+	// the face is measured on the body as it was drawn, whatever its height and build; another people has a
+	// face of its own, measured on that people's body at the middle height
+	const people = mix.find(([name]) => PEOPLES.has(name));
+	const face = people ? (mix.length === 1 && !tall ? null : rawAt(base, 0, [people])) : base;
 	const index = new Map(base.bones.map((b, i) => [b as THREE.Object3D, i]));
 	const local = new THREE.Matrix4();
 	const scale = new THREE.Vector3();
 	const quat = new THREE.Quaternion();
 	const made: Raw = {
 		...base,
-		base,
+		base: face ?? base,
 		world,
 		skin: part(base.skin),
 		brows: part(base.brows),
@@ -425,6 +580,8 @@ function rawAt(base: Raw, t: number, build?: string): Raw {
 			return { p, q: base.rest[i].q.clone(), s: base.rest[i].s.clone() };
 		})
 	};
+	if (!face) made.base = made;
+	if (people) PEOPLE_FACES.add(made.base);
 	all.set(key, made);
 	return made;
 }
@@ -929,28 +1086,28 @@ const HAT_BAND = 0.06;
  * figure stands, metres: the body is MakeHuman's at that height. A child stands on the boy's or the
  * girl's body, as it is.
  */
-export function bodyShape(woman: boolean, build?: BuildName | Build, height?: number): BodyShape | null {
+export function bodyShape(woman: boolean, build?: BuildName | Build, height?: number, people?: People): BodyShape | null {
 	if (!RAW) return null;
 	const child = build === 'child' && !heroBodies && RAW.boy && RAW.girl;
-	return bodyShapeOf(child ? (woman ? 'girl' : 'boy') : woman ? 'woman' : 'man', child ? undefined : build, height);
+	return bodyShapeOf(child ? (woman ? 'girl' : 'boy') : woman ? 'woman' : 'man', child ? undefined : build, height, people);
 }
 
 /** The measures of one of the four bodies at a height of its own (MakeHuman's middle height if none is given). */
-export function bodyShapeOf(kind: BodyKind, build?: BuildName | Build, height?: number): BodyShape | null {
+export function bodyShapeOf(kind: BodyKind, build?: BuildName | Build, height?: number, people?: People): BodyShape | null {
 	if (!RAW) return null;
 	const model = RAW[kind];
 	if (!model) return null;
 	const woman = isWoman(kind);
 	// a build MakeHuman made is the body's own shape, and nothing of ours is let out or taken in on top of it
-	const own = !heroBodies && baked(model, build) ? build : undefined;
+	const { mix, own } = heroBodies ? { mix: [] as Mix, own: false } : mixOf(model, build, people);
 	const b = resolve(kind, own ? undefined : build);
-	const t = tallness(model, height, own);
-	const key = `${kind}:${t}:${own ?? ''}:${Object.values(b)
+	const t = tallness(model, height, mix);
+	const key = `${kind}:${t}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}:${Object.values(b)
 		.map((v) => v.toFixed(3))
 		.join(',')}`;
 	const hit = SHAPES.get(key);
 	if (hit !== undefined) return hit;
-	const raw = rawAt(model, t, own);
+	const raw = rawAt(model, t, mix);
 	// measured with the arms hanging: held out, the skin of the armpit draws the chest wide
 	setPose(raw, b, [1, -1].map(restAim));
 	const { pos } = made(raw, raw.skin, b);
@@ -1205,6 +1362,8 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	const ankle = shape.ankle.y - 0.012;
 	const keep = o.shod ? (a: number, b: number, c: number) => !(raw.footW[a] > 0.5 && raw.footW[b] > 0.5 && raw.footW[c] > 0.5 && Math.max(skin.pos[a * 3 + 1], skin.pos[b * 3 + 1], skin.pos[c * 3 + 1]) < ankle) : undefined;
 	const skinGeo = geometry(raw.skin, skin.pos, skin.nor, keep);
+	// a drawn body is painted as a cel: where its second shade falls on the trunk goes with the skin
+	if (wantFace) skinGeo.setAttribute('celUnder', new THREE.BufferAttribute(hollows(raw, skin.pos, skin.nor, k), 2));
 	let outline: THREE.BufferGeometry | undefined;
 	if (drawn) {
 		// the outline is the skin again, less the lids: inked, their inner faces would close over the eyes;
@@ -1219,6 +1378,8 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 		const pad = (lx1 - lx0) * 0.4;
 		const nose = drawn.marks.nose;
 		const apart = drawn.marks.eyes[1].c[0] - drawn.marks.eyes[0].c[0];
+		const high = PEOPLE_FACES.has(raw.base);
+		const browY = Math.max(drawn.marks.eyes[0].mid[1], drawn.marks.eyes[1].mid[1]) + apart * 0.45;
 		const lidded = (v: number) => {
 			const x = rest[v * 3];
 			const y = rest[v * 3 + 1];
@@ -1226,7 +1387,8 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 			const front = z > drawn.marks.depthAt(x, y) - 0.03;
 			if (front && x > lx0 - pad && x < lx1 + pad && y > ly - lips.lower * 2.4 && y < ly + lips.upper * 1.8) return true;
 			// nor the wings of the nose and the nostrils under them: the ridge alone is inked
-			if (front && Math.abs(x) > apart * 0.05 && Math.abs(x) < apart * 0.36 && y > nose.base - apart * 0.1 && y < nose.tip + apart * 0.22) return true;
+			// (on a high-bridged nose, its sides too, up to the brow: they would ink a line from each eye to the tip)
+			if (front && Math.abs(x) > apart * 0.05 && Math.abs(x) < apart * 0.36 && y > nose.base - apart * 0.1 && y < (high ? browY : nose.tip + apart * 0.22)) return true;
 			return balls.some((b) => Math.hypot(x - b.c[0], y - b.c[1], z - b.c[2]) < b.r * 1.5);
 		};
 		const whole = o.ink === 'body';

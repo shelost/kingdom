@@ -380,6 +380,12 @@ export type FaceLook = {
 	/** Heavier lashes and a thinner brow. */
 	woman?: boolean;
 	child?: boolean;
+	/**
+	 * Another people's face, drawn its own way: the nose's stroke, a heavier brow, and the lower lid lined
+	 * all the way round as kohl is worn. The drawing is ours and has not been set beside the art of either
+	 * people (Ajanta's wall paintings, the Sasanian reliefs and silver would be the place to check it).
+	 */
+	people?: 'indian' | 'persian';
 };
 
 const SIZE = 1024;
@@ -429,7 +435,9 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 	g.setTransform(k, 0, 0, -k, -rect.x0 * k, SIZE + rect.y0 * k);
 	const man = !look.woman && !look.child;
 	const ink = look.ink ?? INK;
-	const lips = look.lips ?? '#e0576a';
+	const lips = look.lips ?? (look.people === 'indian' ? '#b23f52' : look.people === 'persian' ? '#c94a5c' : '#e0576a');
+	/** How much heavier than a Korean face's the brows and the lid lines are drawn. */
+	const bold = look.people === 'persian' ? 1.3 : look.people === 'indian' ? 1.15 : 1;
 	const rouge = look.rouge ?? (look.child ? 0 : look.woman ? 0.75 : 0);
 	const blush = look.blush ?? 0;
 	g.lineCap = 'round';
@@ -468,9 +476,23 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.lineCap = 'round';
 		g.lineWidth = r * (man ? 0.17 : 0.13);
 		g.beginPath();
-		g.moveTo(r * 0.1, y + rise * (man ? 0.72 : 0.5));
-		g.lineTo(r * (man ? 0.48 : 0.4), y + r * 0.16);
-		g.lineTo(-r * (man ? 0.12 : 0.06), y - r * 0.04);
+		if (look.people === 'persian') {
+			// a long high nose: the stroke begins at the brow, bows out over the bridge, and the tip turns down below the hook
+			g.moveTo(r * 0.1, y + rise * (man ? 0.94 : 0.8));
+			g.lineTo(r * (man ? 0.4 : 0.32), y + rise * 0.5);
+			g.lineTo(r * (man ? 0.58 : 0.48), y - r * 0.04);
+			g.lineTo(-r * 0.1, y + r * 0.08);
+		} else if (look.people === 'indian') {
+			// a straight nose of middle height, its tip rounded and full
+			g.lineJoin = 'round';
+			g.moveTo(r * 0.1, y + rise * (man ? 0.8 : 0.6));
+			g.lineTo(r * (man ? 0.46 : 0.4), y + r * 0.12);
+			g.quadraticCurveTo(r * (man ? 0.5 : 0.42), y - r * 0.1, -r * 0.12, y - r * 0.04);
+		} else {
+			g.moveTo(r * 0.1, y + rise * (man ? 0.72 : 0.5));
+			g.lineTo(r * (man ? 0.48 : 0.4), y + r * 0.16);
+			g.lineTo(-r * (man ? 0.12 : 0.06), y - r * 0.04);
+		}
 		g.stroke();
 		g.lineJoin = 'round';
 		g.filter = 'none';
@@ -540,7 +562,7 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		[left, 1]
 	] as [EyeMark, number][]) {
 		const { wide, xAt, topAt, botAt } = along(eye, s);
-		const heavy = look.woman ? 1.3 : 1;
+		const heavy = (look.woman ? 1.3 : 1) * bold;
 		g.filter = crisp;
 
 		// the upper lid in ink: thin at the inner corner, heaviest past the middle, carried out and up beyond the outer corner
@@ -565,10 +587,12 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 
 		// the lower lid: a thin line, under the whole of a man's eye and the outer part of a woman's or a child's
 		g.strokeStyle = ink;
-		g.lineWidth = r * 0.05;
+		// (all the way round, and heavier, where kohl is worn)
+		const lined = man || !!look.people;
+		g.lineWidth = r * (look.people ? (man ? 0.07 : 0.09) : 0.05);
 		g.beginPath();
 		for (let i = 0; i <= 16; i++) {
-			const t = (man ? 0.04 : 0.5) + ((man ? 0.96 : 0.5) * i) / 16;
+			const t = (lined ? 0.04 : 0.5) + ((lined ? 0.96 : 0.5) * i) / 16;
 			const y = botAt(t) - r * 0.025;
 			if (i) g.lineTo(xAt(t), y);
 			else g.moveTo(xAt(t), y);
@@ -587,8 +611,8 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 			const peak = 0.66;
 			const lid = Math.max(...eye.top);
 			g.moveTo(xAt(t0), edge(t0) - r * 0.02);
-			g.lineTo(xAt(t0), edge(t0) + r * 0.34);
-			g.lineTo(xAt(peak), Math.max(edge(peak), lid) + r * 0.5);
+			g.lineTo(xAt(t0), edge(t0) + r * 0.34 * bold);
+			g.lineTo(xAt(peak), Math.max(edge(peak), lid) + r * 0.5 * bold);
 			g.lineTo(xAt(t1), edge(t1) + r * 0.04);
 			g.lineTo(xAt(1), edge(1) - r * 0.02);
 		} else {
@@ -596,7 +620,7 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 			const bx0 = xAt(0) - s * wide * 0.06;
 			const bx1 = xAt(1) + s * wide * (look.child ? 0.06 : 0.14);
 			const by = eye.mid[1] + eye.high * 0.5 + r * (look.child ? 0.44 : 0.52);
-			const thick = r * (look.child ? 0.3 : 0.17);
+			const thick = r * (look.child ? 0.3 : 0.17) * (look.people ? bold * 1.25 : 1);
 			const arch = look.child ? 0.06 : 0.16;
 			const climb = look.child ? 0.06 : 0.14;
 			const browY = (t: number) => by + r * (arch * Math.sin(Math.PI * Math.min(1, t * 1.2)) + climb * t - (0.5 * Math.max(0, t - 0.68) ** 2) / 0.32);
@@ -734,17 +758,17 @@ function cel<T extends THREE.Material>(mat: T, shaded: boolean): T {
 	const dim = { value: 0 };
 	mat.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, sceneUniforms(), { uCelDim: dim });
-		shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCelN;').replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvCelN = normalize(normalMatrix * normal);');
-		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vCelN;\nuniform float uAgainst;\nuniform float uCelDim;\n${TO_SCENE_GLSL}`).replace(
+		shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 celUnder;\nvarying vec3 vCelN;\nvarying vec2 vCelUnder;').replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvCelN = normalize(normalMatrix * normal);\n\tvCelUnder = celUnder;');
+		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vCelN;\nvarying vec2 vCelUnder;\nuniform float uAgainst;\nuniform float uCelDim;\n${TO_SCENE_GLSL}`).replace(
 			'#include <opaque_fragment>',
-			`${shaded ? 'outgoingLight *= mix(vec3(0.95, 0.79, 0.66), vec3(1.0), step(-0.22, dot(normalize(vCelN), normalize(vec3(-0.45, 0.6, 0.66)))));' : ''}
+			`${shaded ? 'outgoingLight *= mix(vec3(0.95, 0.79, 0.66), vec3(1.0), step(-0.22, dot(normalize(vCelN), normalize(vec3(-0.45, 0.6, 0.66)))) * (1.0 - max(step(0.5, vCelUnder.x) * (1.0 - step(-0.42, normalize(vCelN).y)), step(1.0, vCelUnder.y))));' : ''}
 	outgoingLight = mix(outgoingLight, vec3(0.085, 0.09, 0.12) + outgoingLight * 0.16, uAgainst);
 	// under a hall's veil the paint gives way to the plain colour a lit thing would have, which dims without turning orange
 	outgoingLight = mix(toScene(outgoingLight), outgoingLight * 2.0, smoothstep(0.0, 0.5, uCelDim));
 	#include <opaque_fragment>`
 		);
 	};
-	mat.customProgramCacheKey = () => `cel:${shaded}`;
+	mat.customProgramCacheKey = () => `cel4:${shaded}`;
 	// the paint is worked back from the screen, so it has to know the renderer's exposure
 	// and whether it is drawn under a hall's veil or after it, as the chosen piece (the veil's own draw comes
 	// between the two, so the value is sent again for the piece)
@@ -787,7 +811,7 @@ function inkMaterial(m: RelicMats): THREE.Material {
  * paint was measured on (the paint is kept, one picture a body and look).
  */
 export function faceMeshes(m: RelicMats, body: { eyes: THREE.BufferGeometry; face?: THREE.BufferGeometry; marks?: FaceMarks; outline?: THREE.BufferGeometry }, key: string, look: FaceLook = {}): { eyes: THREE.Mesh; paint: THREE.Mesh | null; ink: THREE.Mesh | null } {
-	const eye = cached(m, `face:eye:${body.marks ? key : ''}:${look.child ? 'c' : ''}`, () => {
+	const eye = cached(m, `face:eye:${body.marks ? key : ''}:${look.child ? 'c' : ''}${look.people ?? ''}`, () => {
 		// the eye is paint too: a modelled ball in a socket goes grey in its own shade
 		const map = body.marks ? paintEyes(body.marks, look) : null;
 		const mat = cel(new THREE.MeshBasicMaterial({ map, color: map ? '#ffffff' : '#e9e5df' }), false);
@@ -798,7 +822,7 @@ export function faceMeshes(m: RelicMats, body: { eyes: THREE.BufferGeometry; fac
 	let paint: THREE.Mesh | null = null;
 	if (body.face && body.marks) {
 		const marks = body.marks;
-		const mat = cached(m, `face:${key}:${look.woman ? 'w' : 'm'}${look.child ? 'c' : ''}:${look.ink ?? ''}:${look.brow ?? ''}:${look.rouge ?? ''}:${look.blush ?? ''}`, () => {
+		const mat = cached(m, `face:${key}:${look.woman ? 'w' : 'm'}${look.child ? 'c' : ''}:${look.ink ?? ''}:${look.brow ?? ''}:${look.rouge ?? ''}:${look.blush ?? ''}:${look.people ?? ''}:${look.lips ?? ''}`, () => {
 			const made = new THREE.MeshBasicMaterial({
 				map: paintFace(marks, look),
 				// blended, yet drawn with the solid things: see above

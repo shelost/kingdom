@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
-import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName } from './attireBody';
+import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type People } from './attireBody';
 import { faceMeshes, skinMaterial } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
@@ -10,8 +10,9 @@ import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 /**
  * The hall of bodies: the four figures every dressed figure in the stage stands on (a man, a woman, a
  * boy and a girl from MakeHuman, CC0), shown bare in their linen. Each stands as it was modelled, at
- * MakeHuman's own heights from its shortest to its tallest, in poses of the whole skeleton, and in the
- * builds the hall of dress gives it.
+ * MakeHuman's own heights from its shortest to its tallest, in poses of the whole skeleton, in the
+ * builds the hall of dress gives it, in a range of Korean skins, and as two other peoples who come
+ * into the story, an Indian and a Persian.
  *
  * Nothing here is a reconstruction of anyone: these are a present-day model of the human figure, and
  * the hall is where to look at it without clothes in the way.
@@ -137,17 +138,31 @@ const POSES: Record<string, Turns> = {
 // brightness where the stage's bloom begins.
 const TONE: Record<BodyKind, string> = { man: '#eed8bf', woman: '#f1dfca', boy: '#efdac1', girl: '#f1dfca' };
 
-export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean };
+/**
+ * Korean skins from fair to sun-dark, as paint (each lands warmer in a hall, as TONE does). No record
+ * says what colour the people of the Samhan were: these are the present-day range, there to tell a
+ * court lady who keeps out of the sun from a soldier after a summer in the field. INVENTION.
+ */
+export const KOREAN_SKIN = { light: '#f5e8da', average: '#eed8bf', tan: '#dfc09d', dark: '#c79f79' } as const;
+export type SkinTone = keyof typeof KOREAN_SKIN;
+
+/** The skin each other people is painted in, a man's and a woman's: one middle tone of a wide range. */
+const PEOPLE_SKIN: Record<People, [man: string, woman: string]> = {
+	indian: ['#a97a55', '#b3845e'],
+	persian: ['#d3ae88', '#dcbc9b']
+};
+
+export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People };
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
 export function bare(m: RelicMats, o: Bare): THREE.Group {
 	const g = new THREE.Group();
-	const shape = bodyShapeOf(o.kind, o.build, o.height);
+	const shape = bodyShapeOf(o.kind, o.build, o.height, o.people);
 	if (!shape) return g;
 	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined });
-	const tone = TONE[o.kind];
-	const skin = cached(m, `bare:${o.kind}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind)));
-	const face = faceMeshes(m, body, o.kind, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl' });
+	const tone = o.skin ?? (o.people ? PEOPLE_SKIN[o.people][shape.woman ? 1 : 0] : TONE[o.kind]);
+	const skin = cached(m, `bare:${o.kind}:${tone}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind)));
+	const face = faceMeshes(m, body, o.people ? `${o.kind}:${o.people}` : o.kind, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
 	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
@@ -172,10 +187,10 @@ const NAME: Record<BodyKind, { en: string; ko: string }> = {
 
 /** MakeHuman's own heights of each body, metres: its shortest, its middle and its tallest (scripts/blender/make-hall-human.py prints them). */
 const STATURE: Record<BodyKind, [number, number, number]> = {
-	man: [1.277, 1.633, 2.335],
-	woman: [1.148, 1.504, 2.205],
-	boy: [0.968, 1.324, 1.885],
-	girl: [0.872, 1.228, 1.789]
+	man: [1.277, 1.632, 2.334],
+	woman: [1.153, 1.509, 2.21],
+	boy: [0.973, 1.329, 1.89],
+	girl: [0.877, 1.233, 1.794]
 };
 
 const SOURCE = 'MakeHuman (CC0), made with MPFB in Blender: scripts/blender/make-hall-human.py';
@@ -248,21 +263,54 @@ const POSED: [id: keyof typeof POSES, kind: BodyKind, en: string, ko: string, no
 	['wave', 'girl', 'Waving', '손 흔들기', 'The right hand up beside the head, the weight on one leg and the head tipped.']
 ];
 
-/** What MakeHuman is asked for to make each build: its own measures, as scripts/blender/make-hall-human.py sets them. */
+/**
+ * The builds, a man's and then a woman's, each from the thinnest to the heaviest and then the old and
+ * the young. `average` is the body as it is made, stood in the row to measure the others by.
+ */
 const BUILT: [build: BuildName, kind: BodyKind, en: string, ko: string, note: string][] = [
-	['heroic', 'man', 'Heroic build', '장수 체형', 'A fighting man or a god in his strength: MakeHuman’s muscle near its most (0.92), its weight at the middle.'],
+	['slight', 'man', 'Skinny build', '마른 체형', 'A thin man: weight 0.22, muscle 0.38.'],
+	['average', 'man', 'Average build', '보통 체형', 'The man as he is made, to measure the others by: muscle 0.62, a little over MakeHuman’s average, and weight at the middle.'],
+	['fit', 'man', 'Fit build', '탄탄한 체형', 'A man in training, with a chest and shoulders that show it: six tenths of the way from the average body to the heroic one, which is MakeHuman’s muscle at about 0.8.'],
+	['heroic', 'man', 'Heroic build', '장수 체형', 'Very fit, a fighting man or a god in his strength: MakeHuman’s muscle near its most (0.92), its weight at the middle.'],
+	['mighty', 'man', 'Mighty build', '근육질 체형', 'As strong as a body gets, for a wrestler or a guardian king: the change from the average body to the heroic one carried half as far again, past MakeHuman’s own most.'],
+	['soft', 'man', 'Soft build', '살집 있는 체형', 'Out of training and a little heavy, the belly forward of the chest: four tenths of the way to the stout body.'],
 	['large', 'man', 'Large build', '큰 체형', 'Big and heavy, for a river god or a dragon king: muscle 0.8 and weight 0.85, and MakeHuman’s change carried on by a third.'],
 	['stout', 'man', 'Stout build', '뚱뚱한 체형', 'Round: MakeHuman’s heaviest man with little muscle. Its heaviest is solid, not round, so its change is carried on by seven tenths.'],
-	['slight', 'man', 'Slight build', '마른 체형', 'A thin man: weight 0.22, muscle 0.38.'],
 	['elder', 'man', 'Elder build', '노인 체형', 'About seventy: MakeHuman’s age 0.83, with less muscle. The trunk settles, the limbs thin, and the face ages with the body.'],
 	['youth', 'man', 'Youth build', '소년 체형', 'About sixteen: MakeHuman’s age 0.32. Not yet filled out, the head a little larger against the body. He stands here at a grown man’s height, so he is a tall youth.'],
-	['heroic', 'woman', 'Heroic build', '장수 체형', 'A woman who fights: muscle 0.74, weight just under the middle.'],
+	['slight', 'woman', 'Skinny build', '마른 체형', 'A thin woman: weight 0.18, muscle 0.3.'],
+	['average', 'woman', 'Average build', '보통 체형', 'The woman as she is made, to measure the others by: a little lighter than MakeHuman’s average, muscle 0.45 and weight 0.42.'],
+	['fit', 'woman', 'Fit build', '탄탄한 체형', 'A woman in training: six tenths of the way from the average body to the heroic one.'],
+	['heroic', 'woman', 'Heroic build', '장수 체형', 'Very fit, a woman who fights: muscle 0.74, weight just under the middle.'],
+	['curvy', 'woman', 'Curvy build', '풍만한 체형', 'A full figure: MakeHuman’s breast measure at 0.85, a little more weight, and its proportions set to the ideal.'],
+	['mother', 'woman', 'Mother’s build', '어머니 체형', 'A woman of about forty who has borne children: heavier and softer (weight 0.7, muscle 0.36), the breast fuller and lower, the belly and hips let out, and less of the ideal in her proportions.'],
+	['soft', 'woman', 'Soft build', '살집 있는 체형', 'A little heavy: four tenths of the way to the stout body.'],
 	['large', 'woman', 'Large build', '큰 체형', 'Big and heavy, for a giantess or a mountain grandmother: muscle 0.62, weight 0.8, carried on by a third.'],
 	['stout', 'woman', 'Stout build', '뚱뚱한 체형', 'Round: MakeHuman’s heaviest woman, carried on by seven tenths.'],
-	['slight', 'woman', 'Slight build', '마른 체형', 'A slight woman: weight 0.18, muscle 0.3.'],
 	['elder', 'woman', 'Elder build', '노인 체형', 'About seventy: MakeHuman’s age 0.83, with less muscle.'],
-	['youth', 'woman', 'Youth build', '소녀 체형', 'About sixteen: MakeHuman’s age 0.32.'],
-	['curvy', 'woman', 'Full build', '풍만한 체형', 'A full figure: MakeHuman’s breast measure at 0.85, a little more weight, and its proportions set to the ideal.']
+	['youth', 'woman', 'Youth build', '소녀 체형', 'About sixteen: MakeHuman’s age 0.32.']
+];
+
+const TONED: [tone: SkinTone, en: string, ko: string, note: string][] = [
+	['light', 'Fair skin', '흰 피부', 'The fairest: someone who lives indoors and under a veil or a hat, a court lady, a queen, a scholar.'],
+	['average', 'Average skin', '보통 피부', 'The middle tone, and the one every figure in the hall of dress wears unless it is given another: the flat peach of the author’s concept art.'],
+	['tan', 'Tanned skin', '그을린 피부', 'Browned by a season out of doors: a hwarang on the road, a sailor, a farmer’s wife.'],
+	['dark', 'Sun-dark skin', '검게 탄 피부', 'The darkest of the range: years in the sun, a soldier on the frontier, a diver of Tamla, a salt-maker.']
+];
+
+const PEOPLED: [people: People, en: string, ko: string, note: string][] = [
+	[
+		'indian',
+		'Indian',
+		'인도',
+		'A body and a face for the people of India. The Samguk Yusa says Heo Hwangok, queen of Geumgwan Gaya, came by sea from Ayuta, which later tradition places in India (legend, and the placing is disputed); the Buddha’s teaching and the monks who carried it came from there (record). The body is half MakeHuman’s Caucasian measure, a quarter its Asian and a quarter its African, with a face table of ours: a straight nose of middle height, full lips, large eyes. The drawing is ours too: a fuller lip, an eye lined all round as kohl is worn. The skin is one middle brown of a very wide range.'
+	],
+	[
+		'persian',
+		'Persian',
+		'페르시아',
+		'A body and a face for the people of Sasanian Persia. Glass and metalwork from the far west lie in the royal tombs of Gyeongju, and the stone guardians of Gwaereung, carved more than a century after the wars, have the deep eyes, high nose and curled beard of men from the west (record). The Persian epic Kushnama sends its prince Abtin to refuge in a land it calls Basila, which some read as Silla (legend, and the reading is disputed). The body is nine tenths MakeHuman’s Caucasian measure, with a face table of ours: a long high nose with a curved bridge, a brow that stands over the eyes, a strong chin, a long skull. The drawing is ours too: a long hooked stroke for the nose, a heavier brow, a lined eye. The skin is one middle tone of a wide range.'
+	]
 ];
 
 const EXHIBITS: ExhibitSpec[] = [
@@ -313,9 +361,44 @@ const EXHIBITS: ExhibitSpec[] = [
 				en: `${en} (${NAME[kind].en.toLowerCase()})`,
 				ko: `${ko} (${NAME[kind].ko})`,
 				size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
-				note: `${note} The builds are MakeHuman’s own: the same body made again with other measures of muscle, weight and age, and kept in the file as a shape the body moves to. Muscle and weight run from 0 to 1 with the average at 0.5.`,
+				note: `${note} The builds are MakeHuman’s own: the same body made again with other measures of muscle, weight and age, and kept in the file as a shape the body moves to, or goes part of the way to. Muscle and weight run from 0 to 1 with the average at 0.5.`,
+				look: ['Skin is painted flat, as a cel: muscle shows in the outline and in the one shade under it', 'Set beside the average body of the same row'],
 				rank: i
 			}
+		)
+	),
+	...(['man', 'woman'] as BodyKind[]).flatMap((kind, k) =>
+		TONED.map(([tone, en, ko, note], i) =>
+			entry(
+				`skin-${kind}-${tone}`,
+				'tones',
+				{ kind, skin: KOREAN_SKIN[tone], height: kind === 'man' ? 1.72 : 1.6 },
+				{
+					en: `${en} (${NAME[kind].en.toLowerCase()})`,
+					ko: `${ko} (${NAME[kind].ko})`,
+					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					note: `${note} No record says what colour the people of the Three Kingdoms were. These four are the range of Korean skin today, chosen to tell a life indoors from a life in the sun: an invention, like the bodies.`,
+					look: ['One flat tone in the light and one in the shade', 'The same body and face in every tone: only the paint differs'],
+					rank: k * 10 + i
+				}
+			)
+		)
+	),
+	...PEOPLED.flatMap(([people, en, ko, note], k) =>
+		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
+			entry(
+				`people-${people}-${kind}`,
+				'peoples',
+				{ kind, people, height: kind === 'man' ? 1.72 : 1.6 },
+				{
+					en: `${en} ${NAME[kind].en.toLowerCase()}`,
+					ko: `${ko} ${NAME[kind].ko}`,
+					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					note: `${note} MakeHuman has three broad measures of a people and no more, so this is an approximation to cut clothes on, not a measurement of anyone.`,
+					look: ['The same mesh and skeleton as the four bodies, moved to another shape', 'The face is measured and drawn on this body, not on the Korean one', 'Any build and any height can be taken with it'],
+					rank: k * 10 + i
+				}
+			)
 		)
 	)
 ];
@@ -327,10 +410,12 @@ const BODY_HALL: HallSpec = {
 		four: { en: 'The Four Bodies', ko: '네 몸', sign: { en: 'Bodies', ko: '몸' } },
 		heights: { en: 'Heights', ko: '키', sign: { en: 'Heights', ko: '키' } },
 		poses: { en: 'Poses', ko: '자세', sign: { en: 'Poses', ko: '자세' } },
-		builds: { en: 'Builds', ko: '체형', sign: { en: 'Builds', ko: '체형' } }
+		builds: { en: 'Builds', ko: '체형', sign: { en: 'Builds', ko: '체형' } },
+		tones: { en: 'Skin Tones', ko: '피부색', sign: { en: 'Skin', ko: '피부' } },
+		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } }
 	},
 	nationRows: [['samhan']],
-	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds'] }],
+	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples'] }],
 	marks: { unique: { en: 'Body', ko: '몸', seal: '本' }, common: { en: 'Body', ko: '몸' } },
 	sign: { en: 'Bodies', ko: '몸' },
 	sorts: ['category'],
