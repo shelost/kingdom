@@ -4,7 +4,7 @@ import { baekjeNobleCap, gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumon
 import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { brokenSword, brokenSwordSheath, chineseDao, chineseDaoSheath, dragonSwordSheath, hokutoSheath, hokutoSword, namedRingSheath, swordOfJoseon, swordOfJoseonSheath, teyari, treasureSheath, yamatoChokuto, yamatoChokutoSheath } from './relicBlades';
 import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSword, ringPommelSword, sevenBranchedSword, threeLeafSword, threeRingSword, treasureSword } from './relicSwords';
-import { badukBoard, bipa, blueFire, blueHeadband, bugyeong, crescentHeadband, gayageum, geomungo, giltShoes, gonghu, haegeum, janggiBoard, janggu, jangCrocks, kofunModel, paeraengi, poloStick, redSkein, sotdae, steppedTombModel, stoneMoundModel, stonePagodaModel, wolgeum, yearningStone } from './relicCulture';
+import { badukBoard, bipa, blueFire, blueHeadband, bugyeong, crescentHeadband, gayageum, geomungo, giltShoes, gonghu, haegeum, janggiBoard, janggu, jangCrocks, kofunModel, kugatachiCauldron, oxHoof, threeRegalia, onusa, gabaeHemp, pressingStone, ropeYouthsPole, hyanggaScroll, paeraengi, poloStick, redSkein, sotdae, steppedTombModel, stoneMoundModel, stonePagodaModel, wolgeum, yearningStone } from './relicCulture';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
 import { baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
@@ -2085,6 +2085,134 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The crescent heads', 'The wrist loops'],
 		yaw: 0.3,
 		make: poloStick
+	},
+	{
+		id: 'kugatachi-cauldron',
+		nation: 'yamato',
+		category: 'ritual',
+		mount: 'floor',
+		en: 'The cauldron of kugatachi',
+		ko: '구가타치의 솥 (盟神探湯)',
+		status: 'recorded',
+		date: 'Nihon Shoki, the reign of Ingyō (5th century) and after',
+		size: 'The cauldron about 55 cm across',
+		where: 'Nihon Shoki: under Ingyō the clans who had falsified their names were made to put their hands into boiling water by the Amakashi hill, and the true came out unhurt (盟神探湯)',
+		note: 'An iron cauldron at the boil on three stones, a sprig of sakaki before it. Swear by the gods, and reach in. The form of the cauldron and the sprig are the hall’s.',
+		look: ['The water at the boil', 'The sakaki sprig laid on the ground'],
+		yaw: 0.3,
+		make: kugatachiCauldron
+	},
+	{
+		id: 'ox-hoof',
+		nation: 'buyeo',
+		category: 'ritual',
+		mount: 'floor',
+		en: 'The ox’s hoof of the war omen',
+		ko: '우제점 (牛蹄占)',
+		status: 'recorded',
+		date: 'Records of the Three Kingdoms (3rd century), of Buyeo',
+		size: 'The stone about 62 cm long',
+		where: 'Records of the Three Kingdoms 30, Buyeo: when there is a war they sacrifice to Heaven, kill an ox and look at its hoof to divine; split is ill, closed is good (殺牛觀蹄以占吉凶 蹄解者爲凶 合者爲吉)',
+		note: 'An ox’s foreleg laid on the stone of the rite, the hoof turned to the seer. Its two toes stand a little apart. The stone and the bronze knife are the hall’s.',
+		look: ['The cleft between the two toes', 'The bronze knife'],
+		yaw: 0.5,
+		make: oxHoof
+	},
+	{
+		id: 'three-regalia',
+		nation: 'yamato',
+		category: 'ritual',
+		mount: 'floor',
+		en: 'The mirror, the jewel and the sword',
+		ko: '세 가지 신기 (三種の神器)',
+		status: 'recorded',
+		date: 'Kojiki (712) and Nihon Shoki (720); the myth of the Descent',
+		size: 'The stand 90 cm wide',
+		where: 'Kojiki and Nihon Shoki: Amaterasu gives her grandson Ninigi the mirror Yata, the jewel Yasakani and the sword Kusanagi when he goes down to Hyuga. The real ones have never been shown; these are the kinds dug up from Kofun tombs',
+		note: 'A bronze mirror on its stand, a curved jade jewel (magatama) on red silk, a straight iron sword in a black scabbard. Every Yamato king after Ninigi claims them; the chronicle lets a Samhan reader see how near the jewel is to the gogok on a Silla crown.',
+		look: ['The pattern on the mirror’s back', 'The curve of the magatama, kin to the gogok'],
+		yaw: 0.3,
+		make: threeRegalia
+	},
+	{
+		id: 'onusa',
+		nation: 'yamato',
+		category: 'ritual',
+		mount: 'floor',
+		en: 'Ōnusa, the wand of harae',
+		ko: '오누사 (大麻)',
+		status: 'placed',
+		date: 'Harae is in the Kojiki; the wand’s form is recorded later',
+		size: 'About 95 cm tall',
+		where: 'Kojiki: Izanagi washes off the land of the dead in a river (misogi). Harae, the sweeping away of what defiles, is in the early laws; the paper-hung wand is the later shrine’s, carried back here',
+		note: 'A staff hung with zigzag paper and loose hemp, waved over a person or a place to sweep it clean.',
+		look: ['The paper cut in zigzags', 'The hemp hanging loose'],
+		yaw: 0,
+		make: onusa
+	},
+	{
+		id: 'gabae-hemp',
+		nation: 'silla',
+		category: 'folk',
+		mount: 'floor',
+		en: 'The hemp of Gabae',
+		ko: '가배의 삼베',
+		status: 'recorded',
+		date: 'Samguk Sagi, the reign of Yuri (1st century)',
+		size: 'The bolt 40 cm long',
+		where: 'Samguk Sagi 1, Yuri year 9: two princesses lead the women of the six quarters in weaving hemp from the sixteenth of the seventh month; on the fifteenth of the eighth the losing side feasts the winners (嘉俳). Stone spindle whorls are dug up all over the Samhan',
+		note: 'A basket of hemp skeins, a drop spindle with its stone whorl, and a finished bolt of hemp cloth unrolled. A month of evenings, measured in cloth.',
+		look: ['The stone whorl', 'The weave of the bolt'],
+		yaw: 0.4,
+		make: gabaeHemp
+	},
+	{
+		id: 'pressing-stone',
+		nation: 'samhan',
+		category: 'folk',
+		mount: 'floor',
+		en: 'The pressing stone',
+		ko: '편두의 돌',
+		status: 'recorded',
+		date: 'Records of the Three Kingdoms (3rd century), of the Jinhan',
+		size: 'The board 70 cm long',
+		where: 'Records of the Three Kingdoms 30, Jinhan: when a child is born they press its head with a stone, wanting it narrow, so the Jinhan all have narrow heads (兒生 便以石厭其頭 欲其褊). Skulls shaped so are dug up at Yean-ri in Gimhae',
+		note: 'A cradle board, its pad and pillow, and a flat river stone laid where the brow would be. The board and the stone’s shape are the hall’s.',
+		look: ['The flat stone', 'The swaddling bands'],
+		yaw: 0.6,
+		make: pressingStone
+	},
+	{
+		id: 'rope-pole',
+		nation: 'samhan',
+		category: 'folk',
+		mount: 'floor',
+		en: 'The rope and the pole of the strong youths',
+		ko: '마한 소년들의 밧줄과 나무',
+		status: 'recorded',
+		date: 'Records of the Three Kingdoms (3rd century), of Mahan',
+		size: 'The pole about 3 m (丈許)',
+		where: 'Records of the Three Kingdoms 30, Mahan: when a wall is built, the strong young men cut the skin of their backs, thread a great rope through, hang a pole of about ten feet on it, and work all day shouting (鑿脊皮 以大繩貫之 又以丈許木鍤之 通日嚾呼作力)',
+		note: 'A straw rope knotted round a ten-foot pole, laid on trestles at the day’s end, its loop empty. The trestles are the hall’s.',
+		look: ['The loop where the back was', 'The length of the pole'],
+		yaw: 0.2,
+		make: ropeYouthsPole
+	},
+	{
+		id: 'hyangga-scroll',
+		nation: 'silla',
+		category: 'folk',
+		mount: 'floor',
+		en: 'Seodong’s song, written out',
+		ko: '서동요 (薯童謠)',
+		status: 'recorded',
+		date: 'Samguk Yusa (13th century), of the reign of Jinpyeong',
+		size: 'The desk 70 cm wide',
+		where: 'Samguk Yusa 2: the song the boy Seodong taught Silla’s children, so that Princess Seonhwa was driven out to him. Its four lines are written here as the Samguk Yusa keeps them, Korean words in borrowed characters (hyangchal)',
+		note: 'A sheet of paper on a low black desk with the four lines in columns from the right, the brush and the inkstone by it. The writing out is the hall’s; the words are the record’s.',
+		look: ['The borrowed characters: 隱, 乙 and 如 are Korean endings', 'The title, 薯童謠'],
+		yaw: 0.2,
+		make: hyanggaScroll
 	}
 ];
 

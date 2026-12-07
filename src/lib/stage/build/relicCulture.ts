@@ -984,3 +984,337 @@ export function poloStick(_mats: RelicMats): THREE.Group {
 	g.add(ball);
 	return g;
 }
+
+/* ------------------------------------------------------------------ rites and customs */
+
+/** A low stand of black lacquer, w × d, h tall, its top at y = h. */
+function lacquerStand(g: THREE.Group, w: number, d: number, h: number) {
+	const lac = phys({ color: '#15100d', roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.2 });
+	g.add(mesh(new THREE.BoxGeometry(w, 0.02, d), lac, 0, h - 0.01, 0));
+	for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.03, h - 0.02, d * 0.9), lac, sx * (w / 2 - 0.04), (h - 0.02) / 2, 0));
+}
+
+/** Kugatachi (盟神探湯): an iron cauldron boiling over three stones, a sakaki sprig laid by it. */
+export function kugatachiCauldron(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-kugatachi';
+	const iron = phys({ color: '#2b2826', roughness: 0.7, metalness: 0.6 });
+	const prof: THREE.Vector2[] = [];
+	for (let i = 0; i <= 16; i++) {
+		const t = i / 16;
+		prof.push(new THREE.Vector2(0.05 + 0.24 * Math.sin((Math.PI / 2) * Math.min(1, t * 1.25)) - (t > 0.85 ? (t - 0.85) * 0.3 : 0), t * 0.36));
+	}
+	const pot = mesh(new THREE.LatheGeometry(prof, 40), iron, 0, 0.2, 0);
+	(pot.material as THREE.Material).side = THREE.DoubleSide;
+	g.add(pot);
+	g.add(mesh(new THREE.TorusGeometry(0.26, 0.014, 8, 40), iron, 0, 0.56, 0).rotateX(Math.PI / 2));
+	// the water, at the boil
+	const water = mesh(new THREE.CircleGeometry(0.255, 40), phys({ color: '#b9c9c4', roughness: 0.05, transmission: 0.3, emissive: '#30403c', emissiveIntensity: 0.3 }), 0, 0.52, 0);
+	water.rotation.x = -Math.PI / 2;
+	g.add(water);
+	const bubble = std('#e8f0ec', 0.2, 0, { transparent: true, opacity: 0.7 });
+	for (let i = 0; i < 14; i++) {
+		const a = i * 2.4;
+		const r = 0.04 + (i % 5) * 0.04;
+		g.add(mesh(new THREE.SphereGeometry(0.008 + (i % 3) * 0.006, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), bubble, Math.cos(a) * r, 0.52, Math.sin(a) * r));
+	}
+	// three stones, and the fire between them
+	for (let i = 0; i < 3; i++) {
+		const a = (i / 3) * Math.PI * 2 + 0.3;
+		const s = mesh(new THREE.DodecahedronGeometry(0.11, 1), stoneMat('#6d665c'), Math.cos(a) * 0.24, 0.1, Math.sin(a) * 0.24);
+		s.scale.set(1, 0.95, 0.8);
+		g.add(s);
+	}
+	const wood = std('#3a2716', 0.9);
+	for (let i = 0; i < 4; i++) {
+		const log = mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.42, 8), wood, 0, 0.04, 0);
+		log.rotation.set(Math.PI / 2, 0, (i / 4) * Math.PI);
+		g.add(log);
+	}
+	const ember = owned(new THREE.MeshBasicMaterial({ color: '#ff7a1e', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+	for (let i = 0; i < 5; i++) {
+		const f = mesh(new THREE.ConeGeometry(0.05 - i * 0.006, 0.16 + (i % 2) * 0.05, 10), ember, Math.cos(i * 1.3) * 0.06, 0.12, Math.sin(i * 1.3) * 0.06);
+		f.castShadow = false;
+		g.add(f);
+	}
+	const light = new THREE.PointLight('#ff8a3a', 0.6, 1.2);
+	light.position.set(0, 0.12, 0);
+	g.add(light);
+	// a sprig of sakaki, the gods' tree, laid on the ground before it
+	const leaf = std('#2f4a24', 0.6);
+	const sprig = new THREE.Group();
+	sprig.add(mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.34, 6), std('#4a3420', 0.8)).rotateZ(Math.PI / 2));
+	for (let i = 0; i < 8; i++) {
+		const l = mesh(new THREE.SphereGeometry(0.03, 10, 6), leaf, -0.14 + i * 0.04, 0, (i % 2 ? 1 : -1) * 0.02);
+		l.scale.set(1, 0.18, 0.5);
+		sprig.add(l);
+	}
+	sprig.position.set(0.05, 0.01, 0.42);
+	g.add(sprig);
+	return g;
+}
+
+/** The ox's hoof read before a war (殺牛觀蹄): a foreleg on the stone of the rite, its cleft hoof turned up. */
+export function oxHoof(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-ox-hoof';
+	g.add(mesh(new THREE.BoxGeometry(0.62, 0.08, 0.42), stoneMat('#7c776d'), 0, 0.04, 0));
+	const hide = std('#4a2e1c', 0.85);
+	const horn = phys({ color: '#2a2320', roughness: 0.35, clearcoat: 0.4 });
+	const leg = new THREE.Group();
+	leg.add(mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.34, 14), hide, 0, 0.17, 0));
+	leg.add(mesh(new THREE.SphereGeometry(0.055, 14, 10), hide, 0, 0.0, 0));
+	// two toes of the cleft hoof, a little apart: the sign the seers looked for
+	for (const s of [-1, 1]) {
+		const toe = mesh(new THREE.SphereGeometry(0.04, 16, 12), horn, s * 0.032, -0.05, 0.01);
+		toe.scale.set(0.75, 1.3, 1.1);
+		toe.rotation.z = s * 0.12;
+		leg.add(toe);
+	}
+	leg.rotation.z = Math.PI / 2 - 0.15;
+	leg.position.set(0.04, 0.14, 0);
+	g.add(leg);
+	// the bronze knife of the rite laid beside it
+	const knife = mesh(new THREE.BoxGeometry(0.26, 0.004, 0.03), mats.bronze, -0.12, 0.084, 0.14);
+	knife.rotation.y = 0.3;
+	g.add(knife);
+	return g;
+}
+
+/** The three regalia of the Descent (三種の神器): the mirror, the curved jewel and the sword, on a lacquer stand. */
+export function threeRegalia(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-three-regalia';
+	lacquerStand(g, 0.9, 0.42, 0.24);
+	const top = 0.24;
+	// the mirror, upright on its own stand, its back to the room so its pattern shows
+	const back = painted(256, 256, (c, w) => {
+		c.fillStyle = '#6f6a4c';
+		c.fillRect(0, 0, w, w);
+		c.strokeStyle = '#3e4a34';
+		c.lineWidth = 6;
+		for (const r of [120, 96, 60, 24]) {
+			c.beginPath();
+			c.arc(w / 2, w / 2, r, 0, Math.PI * 2);
+			c.stroke();
+		}
+		for (let i = 0; i < 8; i++) {
+			const a = (i / 8) * Math.PI * 2;
+			c.beginPath();
+			c.arc(w / 2 + Math.cos(a) * 78, w / 2 + Math.sin(a) * 78, 9, 0, Math.PI * 2);
+			c.stroke();
+		}
+	});
+	const disc = new THREE.Group();
+	const face = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.008, 48), phys({ color: '#d8d2c0', metalness: 1, roughness: 0.12 }));
+	face.rotation.x = Math.PI / 2;
+	disc.add(face);
+	const bk = mesh(new THREE.CircleGeometry(0.108, 48), std('#ffffff', 0.6, 0.5, { map: back }), 0, 0, -0.0045);
+	bk.rotation.y = Math.PI;
+	disc.add(bk);
+	disc.add(mesh(new THREE.SphereGeometry(0.014, 12, 8), mats.bronze, 0, 0, -0.008));
+	disc.position.set(-0.28, top + 0.16, -0.02);
+	disc.rotation.y = 0.15;
+	g.add(disc);
+	const stand = mats.giltBronze;
+	g.add(mesh(new THREE.BoxGeometry(0.16, 0.02, 0.08), stand, -0.28, top + 0.01, -0.02));
+	g.add(mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 8), stand, -0.28, top + 0.04, -0.02));
+	// the curved jewel (magatama) on a red cushion
+	g.add(mesh(new THREE.BoxGeometry(0.14, 0.03, 0.12), mats.crimsonSilk, 0, top + 0.015, 0.02));
+	const jewel = new THREE.Group();
+	const tail = mesh(new THREE.TorusGeometry(0.028, 0.016, 14, 30, Math.PI * 0.95), mats.jadeGreen);
+	tail.rotation.z = Math.PI * 0.55;
+	jewel.add(tail);
+	jewel.add(mesh(new THREE.SphereGeometry(0.024, 18, 14), mats.jadeGreen, 0.006, 0.026, 0));
+	jewel.rotation.x = -Math.PI / 2;
+	jewel.position.set(0, top + 0.05, 0.02);
+	g.add(jewel);
+	// the sword, a straight iron blade in its black scabbard, on a rack
+	const sword = new THREE.Group();
+	sword.add(mesh(new THREE.BoxGeometry(0.5, 0.012, 0.03), std('#14110f', 0.35), 0.06, 0, 0));
+	sword.add(mesh(new THREE.BoxGeometry(0.14, 0.022, 0.026), std('#3a2a1c', 0.8), -0.26, 0, 0));
+	sword.add(mesh(new THREE.TorusGeometry(0.02, 0.005, 8, 20), mats.giltBronze, -0.345, 0, 0).rotateX(Math.PI / 2));
+	sword.add(mesh(new THREE.BoxGeometry(0.012, 0.03, 0.05), mats.giltBronze, -0.19, 0, 0));
+	sword.position.set(0.18, top + 0.08, -0.08);
+	sword.rotation.y = -0.15;
+	g.add(sword);
+	for (const x of [0.0, 0.36]) g.add(mesh(new THREE.BoxGeometry(0.02, 0.07, 0.05), std('#15100d', 0.3), x, top + 0.035, -0.09 + (x ? -0.05 : 0)));
+	return g;
+}
+
+/** The ōnusa (大麻), the wand of harae: a sakaki staff hung with zigzag paper and hemp, in its stand. */
+export function onusa(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-onusa';
+	const wood = woodMat('#d8c49a', '#a48a5a', 0.6, 4);
+	g.add(mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.05, 24), wood, 0, 0.025, 0));
+	g.add(mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 10), wood, 0, 0.47, 0));
+	const paper = std('#f7f4ec', 0.8, 0, { side: THREE.DoubleSide });
+	const hemp = std('#e2d6b2', 0.95);
+	// the shide: strips of paper cut and folded in a zigzag, hung all round the head
+	for (let k = 0; k < 10; k++) {
+		const strip = new THREE.Group();
+		let y = 0;
+		for (let i = 0; i < 4; i++) {
+			const p = mesh(new THREE.PlaneGeometry(0.035, 0.07), paper, (i % 2 ? 0.012 : -0.012), -y - 0.035, 0);
+			strip.add(p);
+			y += 0.07;
+		}
+		const a = (k / 10) * Math.PI * 2;
+		strip.position.set(Math.cos(a) * 0.03, 0.9, Math.sin(a) * 0.03);
+		strip.rotation.y = -a + Math.PI / 2;
+		strip.rotation.z = 0.12 * Math.cos(a);
+		g.add(strip);
+	}
+	// and the hemp fibres among them, longer and loose
+	for (let k = 0; k < 14; k++) {
+		const a = (k / 14) * Math.PI * 2 + 0.2;
+		g.add(tube([new THREE.Vector3(0, 0.92, 0), new THREE.Vector3(Math.cos(a) * 0.04, 0.8, Math.sin(a) * 0.04), new THREE.Vector3(Math.cos(a) * 0.05, 0.6, Math.sin(a) * 0.05)], 0.0025, hemp, 12, 4));
+	}
+	g.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 10), paper, 0, 0.92, 0));
+	return g;
+}
+
+/** Gabae (嘉俳): the hemp of the weaving contest: a basket of skeins, a spindle with its stone whorl, and a finished bolt. */
+export function gabaeHemp(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-gabae';
+	const weave = painted(256, 256, (c, w) => {
+		c.fillStyle = '#e4d8b8';
+		c.fillRect(0, 0, w, w);
+		c.globalAlpha = 0.25;
+		c.strokeStyle = '#8a7a58';
+		for (let i = 0; i < w; i += 3) {
+			c.beginPath();
+			c.moveTo(i, 0);
+			c.lineTo(i, w);
+			c.stroke();
+			c.beginPath();
+			c.moveTo(0, i + 1);
+			c.lineTo(w, i + 1);
+			c.stroke();
+		}
+	}, [3, 3]);
+	const cloth = std('#ffffff', 0.9, 0, { map: weave });
+	// the bolt of hemp cloth, lying, its end unrolled
+	const bolt = mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.4, 32), cloth, 0.12, 0.07, -0.05);
+	bolt.rotation.z = Math.PI / 2;
+	g.add(bolt);
+	const tongue = mesh(new THREE.PlaneGeometry(0.38, 0.3), cloth, 0.12, 0.002, 0.13);
+	tongue.rotation.x = -Math.PI / 2;
+	g.add(tongue);
+	// a shallow basket of skeins
+	const basketMat = std('#9a7a44', 0.9);
+	const bp: THREE.Vector2[] = [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.12, 0), new THREE.Vector2(0.15, 0.08), new THREE.Vector2(0.155, 0.085)];
+	const basket = mesh(new THREE.LatheGeometry(bp, 32), basketMat, -0.25, 0, 0.02);
+	(basket.material as THREE.Material).side = THREE.DoubleSide;
+	g.add(basket);
+	const skein = std('#d9cba4', 0.95);
+	for (const [x, z, r] of [[-0.29, -0.02, 0.3], [-0.21, 0.06, 1.4], [-0.25, 0.04, 2.2]] as const) {
+		const s = mesh(new THREE.TorusGeometry(0.05, 0.018, 10, 24), skein, x, 0.06, z);
+		s.rotation.set(Math.PI / 2 - 0.3, r, 0);
+		g.add(s);
+	}
+	// the drop spindle, its stone whorl, thread wound on its shaft
+	const spindle = new THREE.Group();
+	spindle.add(mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.28, 8), std('#7a5a34', 0.7)));
+	spindle.add(mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.014, 20), stoneMat('#5f5a52'), 0, -0.08, 0));
+	spindle.add(mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 12), skein, 0, 0.01, 0));
+	spindle.rotation.z = Math.PI / 2 - 0.2;
+	spindle.position.set(0.02, 0.035, 0.22);
+	spindle.rotation.y = 0.5;
+	g.add(spindle);
+	return g;
+}
+
+/** The pressing stone of the Jinhan (以石厭其頭): a baby's cradle board, its cloth pad, the flat stone at its head. */
+export function pressingStone(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-pressing-stone';
+	const wood = woodMat('#8a6a42', '#5a4026', 0.7, 6);
+	g.add(mesh(new THREE.BoxGeometry(0.34, 0.025, 0.7), wood, 0, 0.0125, 0));
+	for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.02, 0.06, 0.7), wood, sx * 0.16, 0.055, 0));
+	// the pad, and the hollow where the head lies
+	const pad = std('#e9e2d0', 0.95);
+	g.add(mesh(new THREE.BoxGeometry(0.28, 0.03, 0.5), pad, 0, 0.04, 0.08));
+	const pillow = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.22, 16), pad, 0, 0.07, -0.2);
+	pillow.rotation.z = Math.PI / 2;
+	g.add(pillow);
+	// the stone: flat, smooth from the river, laid where the brow would be
+	const stone = mesh(new THREE.SphereGeometry(0.075, 24, 14), stoneMat('#706b63'), 0, 0.1, -0.1);
+	stone.scale.set(1.1, 0.32, 0.85);
+	g.add(stone);
+	// the swaddling bands, untied
+	const band = std('#c8b48a', 0.9);
+	for (const z of [0.05, 0.2]) g.add(mesh(new THREE.BoxGeometry(0.42, 0.006, 0.04), band, 0, 0.058, z));
+	return g;
+}
+
+/** What the Rope Youths carried (鑿脊皮 以大繩貫之 又以丈許木鍤之): a straw rope and the ten-foot pole hung on it. */
+export function ropeYouthsPole(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-rope-youths';
+	const straw = std('#b9a064', 0.95);
+	const pole = mesh(new THREE.CylinderGeometry(0.045, 0.055, 3, 14), woodMat('#6e5434', '#3e2c18', 0.8, 9), 0, 0.3, 0);
+	pole.rotation.z = Math.PI / 2;
+	g.add(pole);
+	// on two trestles, as it would rest at the day's end
+	const trestle = std('#4a3826', 0.85);
+	for (const x of [-1.1, 1.1])
+		for (const s of [-1, 1]) {
+			const leg = mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.36, 8), trestle, x, 0.16, s * 0.08);
+			leg.rotation.x = s * 0.45;
+			g.add(leg);
+		}
+	// the great rope, twisted, knotted round the middle of the pole and rising to an empty loop
+	const pts: THREE.Vector3[] = [];
+	for (let i = 0; i <= 40; i++) {
+		const t = i / 40;
+		pts.push(new THREE.Vector3(Math.sin(t * Math.PI * 2) * 0.08, 0.3 + Math.sin(t * Math.PI) * 0.75, Math.cos(t * Math.PI * 2) * 0.06 - 0.06));
+	}
+	g.add(tube(pts, 0.022, straw, 80, 10));
+	g.add(mesh(new THREE.TorusGeometry(0.07, 0.025, 10, 20), straw, 0, 0.3, 0).rotateY(Math.PI / 2));
+	return g;
+}
+
+/** A hyangga written out (鄕歌): Seodong's song in hyangchal on a paper scroll, unrolled on a low desk, the brush by it. */
+export function hyanggaScroll(_mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'culture-hyangga';
+	lacquerStand(g, 0.7, 0.52, 0.2);
+	const top = 0.2;
+	// Seodong's song (薯童謠), the hyangchal as the Samguk Yusa keeps it, in columns from the right
+	const cols = ['善化公主主隱', '他密只嫁良置古', '薯童房乙', '夜矣卯乙抱遣去如'];
+	const text = painted(1024, 512, (c, w, h) => {
+		c.fillStyle = '#efe6cf';
+		c.fillRect(0, 0, w, h);
+		c.fillStyle = '#1c1712';
+		c.font = '52px serif';
+		c.textAlign = 'center';
+		cols.forEach((col, i) => {
+			const x = w - 220 - i * 120;
+			[...col].forEach((ch, j) => c.fillText(ch, x, 80 + j * 56));
+		});
+		c.font = '30px serif';
+		c.fillText('薯童謠', w - 110, 80);
+	});
+	const sheet = mesh(new THREE.PlaneGeometry(0.56, 0.28), std('#ffffff', 0.85, 0, { map: text }), 0, top + 0.003, 0);
+	sheet.rotation.x = -Math.PI / 2;
+	g.add(sheet);
+	const roller = std('#5a3a20', 0.5);
+	for (const x of [-0.29, 0.29]) {
+		const r = mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.31, 12), std('#e8dfc6', 0.85), x, top + 0.014, 0);
+		r.rotation.x = Math.PI / 2;
+		g.add(r);
+		for (const z of [-0.16, 0.16]) g.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.012, 10), roller, x, top + 0.014, z).rotateX(Math.PI / 2));
+	}
+	// the brush and the inkstone
+	const brush = new THREE.Group();
+	brush.add(mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.2, 8), std('#3a2a18', 0.5)));
+	brush.add(mesh(new THREE.ConeGeometry(0.007, 0.03, 8), std('#111', 0.9), 0, -0.115, 0).rotateX(Math.PI));
+	brush.rotation.z = Math.PI / 2;
+	brush.position.set(0.05, top + 0.008, 0.2);
+	g.add(brush);
+	g.add(mesh(new THREE.BoxGeometry(0.08, 0.018, 0.11), stoneMat('#26241f'), -0.22, top + 0.009, 0.24));
+	return g;
+}

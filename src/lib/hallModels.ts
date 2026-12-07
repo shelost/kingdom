@@ -130,6 +130,14 @@ export const HALL_MODEL: Record<string, string> = {
 	cheonbuin: 'mirror',
 	saja: 'reaper-gat',
 	gudeok: 'gudeok',
+	kugatachi: 'kugatachi-cauldron',
+	oxhoof: 'ox-hoof',
+	tenson: 'three-regalia',
+	misogi: 'onusa',
+	gabae: 'gabae-hemp',
+	pyeondu: 'pressing-stone',
+	ropeyouths: 'rope-pole',
+	hyangga: 'hyangga-scroll',
 	gyerimdagger: 'gyerim-dagger'
 };
 
