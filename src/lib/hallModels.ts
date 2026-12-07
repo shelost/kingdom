@@ -26,6 +26,12 @@ export const HALL_MODEL: Record<string, string> = {
 	beadsovergold: 'bead-necklace',
 	tangdress: 'tang-hat',
 	yamatodress: 'yamato-hat',
+	descentfromheaven: 'five-dragon-chariot',
+	silverflowers: 'baekje-silver',
+	goldearrings: 'silla-earrings',
+	incenseburner: 'incense-burner',
+	wheelcup: 'gaya-wheel-cup',
+	mudang: 'paljuryeong',
 
 	// Relics: the one object
 	'relic-jumong-bow': 'jumong-bow',
@@ -42,10 +48,27 @@ export const HALL_MODEL: Record<string, string> = {
 	'relic-chunji-iron-band': 'chunji-band',
 	'relic-muryuk-cone-helm': 'muryuk-helm',
 
-	// Swords
+	// Named blades: they live inside their kind's entry as examples, and open on their own
 	'sword-chunchu': 'chunchu-sword',
 	'sword-gesomun': 'gesomun-swords',
 	'sword-haewonmek': 'myeonggwang-sword',
+	'sword-munmu': 'sea-dragon-sword',
+	'sword-bidam': 'horse-sword',
+	'sword-gyebek': 'muryeong-sword',
+	'sword-fish': 'hwandudaedo',
+	'sword-seongchung': 'hwandudaedo',
+	'sword-heungsu': 'hwandudaedo',
+	'sword-kangrim': 'hwandudaedo',
+	'sword-xuerengui': 'fangtian-ji',
+	'sword-qibiheli': 'dragon-spear',
+	'sword-ashinasheer': 'dragon-sabre',
+	'sword-zhangsunwuji': 'dragon-jian',
+	'sword-lishiji-staff': 'dragon-staff',
+	'sword-pangxiaotai': 'iron-mace',
+	'sword-sudingfang': 'paired-swords',
+	'sword-lishiji': 'crescent-blade',
+	'sword-liurengui': 'serpent-spear',
+	byeonhaniron: 'iron-ingots',
 
 	// Crowns, caps and helms
 	'clothing-tree-crown': 'silla',

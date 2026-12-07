@@ -348,4 +348,34 @@ export function toSwordPerson(s: SwordDef): Person {
 	};
 }
 
-export const SWORDS: Person[] = SWORD_DEFS.map(toSwordPerson);
+/**
+ * Yeon Gesomun's five crow blades are one wiki entry, `sword-gesomun` (Heewon, 2026-12-07).
+ * The four others stay in `SWORD_DEFS` for the image prompts (`scripts/visual-canon.mjs`
+ * picks the blade by year) and resolve to the one entry through `byId`.
+ */
+export const CROW_BLADE_IDS = ['sword-gesomun', 'sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd'] as const;
+const FOLDED_INTO_FIVE = new Set<string>(CROW_BLADE_IDS.slice(1));
+
+function fiveCrowBlades(): Person {
+	const defs = CROW_BLADE_IDS.map((id) => SWORD_DEFS.find((d) => d.id === id)!);
+	const base = toSwordPerson(defs[0]);
+	return {
+		...base,
+		name: 'The Five Crow Blades',
+		korean: '오도',
+		hanja: '五刀',
+		title: 'Yeon Gesomun’s five ring-pommel swords',
+		tagline: 'Four crow blades in a fan on his back and one at his hip: the swords of the four commanders and the Grand Commander, all on one man after 642.',
+		arc: [
+			'RECORD: Yeon Gesomun “wore five swords on his body, and none about him dared look up” (身佩五刀，左右莫敢仰視, Old Book of Tang 199; Samguk Sagi 49). INVENTION: whose the five were.',
+			...defs.map((d) => `${d.name} (${d.korean}): ${d.arc ?? d.tagline}`)
+		].join('\n\n'),
+		events: defs.flatMap((d) => d.events ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+		owners: [...new Set(defs.flatMap((d) => d.owners))],
+		aliases: [...new Set(defs.flatMap((d) => toSwordPerson(d).aliases ?? []).concat(['Five Crow Blades', 'Five swords', '오도', '五刀', '身佩五刀']))]
+	};
+}
+
+export const SWORDS: Person[] = SWORD_DEFS.filter((d) => !FOLDED_INTO_FIVE.has(d.id)).map((d) =>
+	d.id === 'sword-gesomun' ? fiveCrowBlades() : toSwordPerson(d)
+);

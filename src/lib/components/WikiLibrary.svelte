@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { reading } from '$lib/readingState.svelte';
+	import { staticAsset } from '$lib/staticAsset.svelte';
 	import { ui } from '$lib/uiLang';
 	import {
 		wikiBookCount,
@@ -174,7 +175,9 @@
 						class:empty={n === 0}
 						onclick={() => pickSub(spec.id)}
 					>
-						{#if spec.icon}
+						{#if spec.img}
+							<img class="chip-flag" src={staticAsset(spec.img) ?? spec.img} alt="" />
+						{:else if spec.icon}
 							<span class="material-symbols-outlined chip-icon" aria-hidden="true">{spec.icon}</span>
 						{/if}
 						{subLabel(spec)}
@@ -351,6 +354,13 @@
 		border-style: dashed;
 	}
 
+	.chip-flag {
+		width: 1.15em;
+		height: 0.85em;
+		object-fit: contain;
+		vertical-align: -0.1em;
+		margin-right: 0.3em;
+	}
 	.chip-icon {
 		font-size: 0.85rem;
 		line-height: 1;

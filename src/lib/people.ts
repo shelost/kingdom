@@ -257,14 +257,19 @@ export interface Person {
 	ideaFaith?: 'musok' | 'buddhism' | 'daoism' | 'confucianism' | 'christianity' | 'chundo';
 	/** KFA = King for All (Samhan). TGK = The God King / later age. */
 	ideaBook?: 'kfa' | 'tgk';
-	/** Culture shelf: hair and body, dress, arms, rites, customs, house and table. */
-	cultureKind?: 'hair' | 'dress' | 'arms' | 'rite' | 'custom' | 'home';
 	/**
-	 * Culture shelf: whose it is. One entry means that people's alone among the three
-	 * (Korea = the Samhan kingdoms); more than one means shared. Set honestly: the entry's
-	 * `nature` says where the line is not clean.
+	 * Culture shelf: hair and body, dress, arms, callings (the warrior, the priest), rites,
+	 * myths, sacred ground, customs, house and table.
 	 */
-	sphere?: ('korea' | 'china' | 'japan')[];
+	cultureKind?: 'hair' | 'dress' | 'arms' | 'role' | 'rite' | 'myth' | 'site' | 'custom' | 'home';
+	/**
+	 * Culture shelf: where the thing comes from, one people only (Heewon, 2026-12-07: no
+	 * "shared"). Korea = the Samhan kingdoms. The `nature` says where the line is not clean.
+	 * Objects take it from their kingdom when it is unset (`cultureOriginOf` in `wiki.ts`).
+	 */
+	origin?: 'korea' | 'china' | 'japan';
+	/** A finer place inside the origin, the breadcrumb's second step: Korean › Northern. */
+	region?: 'north' | 'south' | 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'tamla';
 	/** A relic-hall piece id: the card shows the real 3D piece, turning on hover (`hallModels.ts`). */
 	model?: string;
 	/**
@@ -16576,10 +16581,6 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	'gap-human-spirit': ['gaps'],
 	'gap-human-nature': ['gaps'],
 	'sword-gesomun': ['crowblades'],
-	'sword-gusesa': ['crowblades'],
-	'sword-northcmd': ['crowblades'],
-	'sword-southcmd': ['crowblades'],
-	'sword-westcmd': ['crowblades'],
 	hwanung: ['musokgods'],
 	dangun: ['musokgods'],
 	heavenearthking: ['pantheon'],
@@ -16798,7 +16799,7 @@ export const GROUP_ROSTERS: Record<string, readonly string[]> = {
 	// Belief pantheons — tier order (higher first; slash bands kept)
 	musokgods: ['hwanin', 'hwanung', 'dangun', 'daebyeol', 'sobyeol', 'sara'],
 	gaps: ['gap-heaven-earth', 'gap-over-under', 'gap-birth-death', 'gap-human-spirit', 'gap-human-nature'],
-	crowblades: ['sword-gesomun', 'sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd'],
+	crowblades: ['sword-gesomun'],
 	buddhistgods: ['buddha', 'amitabha', 'miruk'],
 	daoistgods: ['yuanshi', 'lingbao', 'daode', 'jadeemperor'],
 	christiangods: ['godfather', 'holyspirit', 'jesus'],
@@ -18396,6 +18397,11 @@ export const byId = new Map(PROFILES.map((p) => [p.id, p]));
 {
 	const hwanin = byId.get('hwanin');
 	if (hwanin) byId.set('creator', hwanin);
+}
+/** The four crow blades folded into one entry: the Five Crow Blades (`swords.ts`). */
+for (const id of ['sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd']) {
+	const five = byId.get('sword-gesomun');
+	if (five) byId.set(id, five);
 }
 /** Legacy island-maker id → Sulmun (Class III Tamla). */
 {

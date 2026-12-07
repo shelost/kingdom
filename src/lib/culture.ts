@@ -7,8 +7,9 @@
  * the topknot against the faji and the mizura, the ring sword against the dao and the chokuto.
  *
  * Every entry keeps the record apart from the chronicle's reading. `nature` says RECORD (with
- * the source), FINDS, LEGEND, and INVENTION; `arc` says what the chronicle does with it. Where a
- * thing was not the Samhan's alone, the entry says so (see `docs/brain/world/shared-samhan.md`).
+ * the source), FINDS, LEGEND, and INVENTION; `arc` says what the chronicle does with it. Each
+ * entry has one `origin` (no "shared") and may narrow it with a `region`; where the line is not
+ * clean the `nature` says so (see `docs/brain/world/culture-shelf.md`).
  * Many have a model in the relic or attire hall; the entry names it. Boards are existing museum
  * photos in `static/research` only; an entry with no fitting photo has none.
  *
@@ -32,18 +33,22 @@ type Example = NonNullable<Person['examples']>[number];
 const GORIKAL: Example[] = [
 	{ name: 'Gorikal of the tombs', ko: '삼한 고리칼', note: 'The plain kind dug from every kingdom’s graves: an iron ring, a long straight blade. Excavated.', model: 'hwandudaedo' },
 	{ name: 'Treasure Sword of Yushin', ko: '유신 보검', note: 'The sword the starlight entered at Inbak in 612 (Samguk Sagi). The form is the hall’s.', model: 'saingeom', id: 'relic-yushin-treasure-sword' },
+	{ name: 'Fish sword', ko: '어검', note: 'Gaya’s fish in the ring, from Muryuk to Seohyun to Yushin. Invention; shown by the plain Gorikal until the hall has its own.', model: 'hwandudaedo', id: 'sword-fish' },
 	{ name: 'Dragon Sword of Chunchu', ko: '춘추의 용검', note: 'A dragon in the ring. Invention.', model: 'chunchu-sword', id: 'sword-chunchu' },
 	{ name: 'Three-ring sword of Kim Bupmin', ko: '법민의 삼루환두대도', note: 'Three rings joined, the Silla officer’s kind; placed with the crown prince.', model: 'three-ring-sword' },
 	{ name: 'Sea Dragon Sword of Munmu', ko: '문무왕의 해룡검', note: 'The king who would be a dragon in the East Sea. Invention.', model: 'sea-dragon-sword', id: 'sword-munmu' },
 	{ name: 'Heavenly Horse Sword of Bidam', ko: '비담의 천마검', note: 'Invention.', model: 'horse-sword', id: 'sword-bidam' },
-	{ name: 'Gyebek’s sword', ko: '계백의 검', note: 'A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.', model: 'muryeong-sword', id: 'sword-gyebek' },
-	{ name: 'Five swords of Yeon Gesomun', ko: '연개소문의 오도', note: 'He wore five swords at once (Samguk Sagi, the Tang histories).', model: 'gesomun-swords', id: 'sword-gesomun' }
+	{ name: 'Phoenix blade of Gyebek', ko: '계백의 봉검', note: 'A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.', model: 'muryeong-sword', id: 'sword-gyebek' },
+	{ name: 'Tide-table ring of Seongchung', ko: '성충의 물때환두', note: 'A Baekje minister’s plain court sword, hung on a prison post. Shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-seongchung' },
+	{ name: 'Posting ring of Heungsu', ko: '흥수의 유배환두', note: 'The same plain ring, worn smooth on an exile’s road. Shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-heungsu' },
+	{ name: 'The Five Crow Blades', ko: '연개소문의 오도', note: 'He wore five swords at once (Old Book of Tang, Samguk Sagi). One entry for all five: his own, and the four he took in 642.', model: 'gesomun-swords', id: 'sword-gesomun' },
+	{ name: 'Death blade of Kangrim', ko: '강림의 저승검', note: 'Black iron, a ring cold as the red warrant’s ink. Invention; shown by the plain Gorikal.', model: 'hwandudaedo', id: 'sword-kangrim' }
 ];
 
 const DAO: Example[] = [
 	{ name: 'Tang sabre', ko: '당 도', note: 'The chronicle’s sign for a Chinese blade: curved, cloud pommel, no ring.', model: 'tang-dao' },
-	{ name: 'Sabre of the Red Dragon', ko: '적룡도', note: 'Invention.', model: 'dragon-sabre' },
-	{ name: 'Green Dragon crescent blade', ko: '청룡언월도', note: 'The great pole-sabre of Guan Yu in Romance of the Three Kingdoms. The form is Song or later; the hall carries it as legend.', model: 'crescent-blade' }
+	{ name: 'Sabre of the Red Dragon', ko: '적룡도', note: 'Ashina Sheer’s. Invention.', model: 'dragon-sabre', id: 'sword-ashinasheer' },
+	{ name: 'Green Dragon crescent blade', ko: '청룡언월도', note: 'The great pole-sabre of Guan Yu in Romance of the Three Kingdoms. The form is Song or later; the hall carries it as legend.', model: 'crescent-blade', id: 'sword-lishiji' }
 ];
 
 const CHOKUTO: Example[] = [
@@ -62,8 +67,8 @@ const BOWS: Example[] = [
 ];
 
 const JIAN: Example[] = [
-	{ name: 'Straight sword of the Black Dragon', ko: '흑룡검', note: 'Invention.', model: 'dragon-jian' },
-	{ name: 'Paired swords of the Red Fowl', ko: '주작 쌍고검', note: 'Two blades in one scabbard, as Liu Bei carries in Romance of the Three Kingdoms.', model: 'paired-swords' },
+	{ name: 'Straight sword of the Black Dragon', ko: '흑룡검', note: 'Zhangsun Wuji’s. Invention.', model: 'dragon-jian', id: 'sword-zhangsunwuji' },
+	{ name: 'Paired swords of the Red Fowl', ko: '주작 쌍고검', note: 'Two blades in one scabbard, as Liu Bei carries in Romance of the Three Kingdoms.', model: 'paired-swords', id: 'sword-sudingfang' },
 	{ name: 'Seven-Branched Sword', ko: '칠지도', note: 'Baekje’s double-edged ritual blade with six branches, kept at Isonokami Shrine. Record.', model: 'chiljido', id: 'relic-chiljido' },
 	{ name: 'Dragon-Light Sword of Haemosu', ko: '용광검', note: 'The sun god’s sword (legend, in Yi Gyubo’s lay of King Dongmyeong). The form is the hall’s.', model: 'dragon-sword', id: 'relic-haemosu-dragon-sword' },
 	{ name: 'Dark-Light Sword of Haewonmek', ko: '명광검', note: 'Wholly the chronicle’s. Invention.', model: 'myeonggwang-sword', id: 'sword-haewonmek' },
@@ -71,25 +76,25 @@ const JIAN: Example[] = [
 ];
 
 const QIANG: Example[] = [
-	{ name: 'Spear of the White Dragon', ko: '백룡창', note: 'Invention.', model: 'dragon-spear' },
-	{ name: 'Serpent spear of the Black Tortoise', ko: '현무 장팔사모', note: 'Zhang Fei’s spear in Romance of the Three Kingdoms: a wavy blade that widens to a snake’s head below a forked tongue. About 3.15 m here; its name’s eighteen spans is a storyteller’s boast.', model: 'serpent-spear' },
+	{ name: 'Spear of the White Dragon', ko: '백룡창', note: 'Qibi Heli’s. Invention.', model: 'dragon-spear', id: 'sword-qibiheli' },
+	{ name: 'Serpent spear of the Black Tortoise', ko: '현무 장팔사모', note: 'Zhang Fei’s spear in Romance of the Three Kingdoms: a wavy blade that widens to a snake’s head below a forked tongue. About 3.15 m here; its name’s eighteen spans is a storyteller’s boast.', model: 'serpent-spear', id: 'sword-liurengui' },
 	{ name: 'Hand spear of Echi', ko: '에치의 데야리', note: 'A short spear for one hand (手槍). The form is of much later Japan; the chronicle gives it to Echi no Takutsu as his sign. His death at Baekgang is in the Nihon Shoki.', model: 'teyari' }
 ];
 
 const JI: Example[] = [
-	{ name: 'Fangtian huaji of Xue Rengui', ko: '방천화극', note: 'The halberd the storytellers give Xue Rengui: a spear point with a crescent blade on each side. The Old Book of Tang says only that he fought with a ji.', model: 'fangtian-ji' }
+	{ name: 'Fangtian huaji of Xue Rengui', ko: '방천화극', note: 'The halberd the storytellers give Xue Rengui: a spear point with a crescent blade on each side. The Old Book of Tang says only that he fought with a ji.', model: 'fangtian-ji', id: 'sword-xuerengui' }
 ];
 
 const BLUNT: Example[] = [
-	{ name: 'Staff of the Blue Dragon', ko: '청룡곤', note: 'Invention.', model: 'dragon-staff' },
-	{ name: 'Iron mace of the White Tiger', ko: '백호 철편', note: 'The jointed iron bar (鐵鞭), a later weapon of the storytellers. Invention.', model: 'iron-mace' }
+	{ name: 'Staff of the Blue Dragon', ko: '청룡곤', note: 'Li Shiji’s. Invention.', model: 'dragon-staff', id: 'sword-lishiji-staff' },
+	{ name: 'Iron mace of the White Tiger', ko: '백호 철편', note: 'The jointed iron bar (鐵鞭), a later weapon of the storytellers. Invention.', model: 'iron-mace', id: 'sword-pangxiaotai' }
 ];
 
 export const CULTURE: Person[] = [
 	// ── Hair and body ────────────────────────────────────────────────────────────
 	c('hair', {
 		id: 'sangtu',
-		sphere: ['korea'],
+		origin: 'korea',
 		name: 'Sangtu',
 		korean: '상투',
 		hanja: '髻',
@@ -105,7 +110,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'braidedhair',
-		sphere: ['korea'],
+		origin: 'korea', region: 'north',
 		name: 'The Wound Braid',
 		korean: '얹은머리',
 		hanja: '辮髮繞頭',
@@ -121,7 +126,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'faji',
-		sphere: ['china'],
+		origin: 'china',
 		name: 'Faji',
 		korean: '발계',
 		hanja: '髮髻',
@@ -137,7 +142,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'mizura',
-		sphere: ['japan'],
+		origin: 'japan',
 		name: 'Mizura',
 		korean: '미즈라',
 		hanja: '美豆良',
@@ -153,7 +158,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'tattoo',
-		sphere: ['korea', 'japan'],
+		origin: 'korea', region: 'south',
 		name: 'The Tattooed South',
 		korean: '문신',
 		hanja: '文身',
@@ -170,7 +175,7 @@ export const CULTURE: Person[] = [
 	// ── Dress ────────────────────────────────────────────────────────────────────
 	c('dress', {
 		id: 'baegui',
-		sphere: ['korea'],
+		origin: 'korea', region: 'north',
 		name: 'White Clothes',
 		korean: '백의',
 		hanja: '白衣',
@@ -186,7 +191,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'jeogoribaji',
-		sphere: ['korea'],
+		origin: 'korea', region: 'north',
 		name: 'Jacket and Trousers',
 		korean: '저고리·바지',
 		hanja: '襦·袴',
@@ -202,7 +207,6 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'rankcolours',
-		sphere: ['korea', 'china', 'japan'],
 		name: 'The Colours of Rank',
 		korean: '공복의 빛깔',
 		hanja: '公服色',
@@ -218,7 +222,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'tangdress',
-		sphere: ['korea', 'china'],
+		origin: 'china',
 		name: 'Tang Dress at Silla’s Court',
 		korean: '중국 의관',
 		hanja: '中朝衣冠',
@@ -234,7 +238,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'yamatodress',
-		sphere: ['japan'],
+		origin: 'japan',
 		name: 'Yamato Court Dress',
 		korean: '아스카의 옷',
 		hanja: '冠位十二階',
@@ -252,7 +256,7 @@ export const CULTURE: Person[] = [
 	// ── Arms ─────────────────────────────────────────────────────────────────────
 	c('arms', {
 		id: 'hwandudaedo',
-		sphere: ['korea'],
+		origin: 'korea',
 		name: 'Gorikal',
 		korean: '고리칼',
 		hanja: '環頭大刀',
@@ -269,7 +273,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'dao',
-		sphere: ['china'],
+		origin: 'china',
 		name: 'Dao',
 		korean: '도',
 		hanja: '刀',
@@ -286,7 +290,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'chokuto',
-		sphere: ['japan'],
+		origin: 'japan',
 		name: 'Chokutō',
 		korean: '직도',
 		hanja: '直刀',
@@ -302,7 +306,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'sevenstarsblade',
-		sphere: ['korea', 'china', 'japan'],
+		origin: 'china',
 		name: 'The Seven Stars on the Blade',
 		korean: '칠성검',
 		hanja: '七星劍',
@@ -318,7 +322,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'maekgung',
-		sphere: ['korea'],
+		origin: 'korea', region: 'north',
 		name: 'The Maek Bow',
 		korean: '맥궁',
 		hanja: '貊弓',
@@ -333,9 +337,9 @@ export const CULTURE: Person[] = [
 		examples: BOWS,
 		aliases: ['Maek Bow', '맥궁', '貊弓', '檀弓', 'Korean horn bow', 'Goguryeo bow', 'composite bow', 'horn bow']
 	}),
-	c('arms', {
+	c('role', {
 		id: 'gaemamusa',
-		sphere: ['korea'],
+		origin: 'korea', region: 'goguryeo',
 		name: 'Gaema Musa',
 		korean: '개마무사',
 		hanja: '鎧馬武士',
@@ -352,7 +356,7 @@ export const CULTURE: Person[] = [
 
 	c('arms', {
 		id: 'jian',
-		sphere: ['korea', 'china', 'japan'],
+		origin: 'china',
 		name: 'Jian',
 		korean: '검',
 		hanja: '劍',
@@ -361,14 +365,14 @@ export const CULTURE: Person[] = [
 		title: 'The straight double-edged sword',
 		tagline: 'Two edges and a point. By the seventh century the soldier has left it, and the gentleman, the priest and the god have kept it.',
 		nature:
-			'RECORD: the jian (劍) is the straight sword with two edges. It was the sword of the Zhou and Han; by Tang the single-edged dao had replaced it in the ranks, and it stayed as the sword of ceremony, of Daoist rites and of rank. On the peninsula the oldest blades are double-edged too: the bronze daggers of Old Joseon. Baekje’s Seven-Branched Sword is a double-edged ritual blade. SHARED: all three worlds have it, and in all three it is the older and the more sacred shape. INVENTION: the dragon swords of the hall.',
+			'RECORD: the jian (劍) is the straight sword with two edges. It was the sword of the Zhou and Han; by Tang the single-edged dao had replaced it in the ranks, and it stayed as the sword of ceremony, of Daoist rites and of rank. On the peninsula the oldest blades are double-edged too: the bronze daggers of Old Joseon. Baekje’s Seven-Branched Sword is a double-edged ritual blade. ORIGIN: Chinese. The peninsula’s two-edged blades are their own lines (the bronze daggers, Baekje’s branched sword) and have their own entries; the jian as the chronicle draws it, with its guard and long grip and its place in Daoist rite, is China’s. INVENTION: the dragon swords of the hall.',
 		arc: 'In the chronicle a jian means the bearer is not a common soldier. Gods carry them: Haemosu’s Dragon-Light Sword, Haewonmek’s Dark-Light. So do Daoist masters at Yeon Gesomun’s court, and Tang envoys who will never draw one. A reader who sees two edges should think of rites before war.',
 		examples: JIAN,
 		aliases: ['Jian', '劍', '검', 'double-edged sword', 'straight sword', 'geom']
 	}),
 	c('arms', {
 		id: 'qiang',
-		sphere: ['korea', 'china', 'japan'],
+		origin: 'china',
 		name: 'Qiang',
 		korean: '창',
 		hanja: '槍',
@@ -377,14 +381,14 @@ export const CULTURE: Person[] = [
 		title: 'The spear',
 		tagline: 'The weapon that actually wins the battles. Every army of the age is mostly spears.',
 		nature:
-			'RECORD: the spear is the common arm of every army in the wars: Tang’s infantry, Goguryeo’s fortress lines, the long lance of the armoured rider (the 矟, shuo) in the murals. The older Chinese word is 矛 (mao); 槍 (qiang) is the usual word from Tang on. FINDS: iron spearheads by the hundred from the tombs and forts of all the Samhan kingdoms, some with a side hook for pulling riders down. Yamato’s is the hoko. SHARED: by all. INVENTION: the named spears of the hall. The serpent spear is from Romance of the Three Kingdoms, a story of a later age.',
+			'RECORD: the spear is the common arm of every army in the wars: Tang’s infantry, Goguryeo’s fortress lines, the long lance of the armoured rider (the 矟, shuo) in the murals. The older Chinese word is 矛 (mao); 槍 (qiang) is the usual word from Tang on. FINDS: iron spearheads by the hundred from the tombs and forts of all the Samhan kingdoms, some with a side hook for pulling riders down. Yamato’s is the hoko. ORIGIN: every army had spears; this entry is the Chinese qiang, its word and its place in the Tang ranks, and the named spears of the Tang generals. INVENTION: the named spears of the hall. The serpent spear is from Romance of the Three Kingdoms, a story of a later age.',
 		arc: 'Swords are for the names; spears are for the men. The chronicle keeps the proportion honest in its battles: at Ansi and Hwangsan the lines are spears, and the hero with the sword is one man among them. The long lance is the gaema musa’s, couched under the arm.',
 		examples: QIANG,
 		aliases: ['Qiang', '槍', '창', 'spear', 'lance', '矛', 'mao', '矟', 'shuo', 'hoko', 'serpent spear', '蛇矛']
 	}),
 	c('arms', {
 		id: 'ji',
-		sphere: ['china'],
+		origin: 'china',
 		name: 'Ji',
 		korean: '극',
 		hanja: '戟',
@@ -400,7 +404,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'gunbian',
-		sphere: ['china'],
+		origin: 'china',
 		name: 'Staff and Mace',
 		korean: '곤과 편',
 		hanja: '棍·鞭',
@@ -418,7 +422,7 @@ export const CULTURE: Person[] = [
 	// ── Rites ────────────────────────────────────────────────────────────────────
 	c('rite', {
 		id: 'heavenfestivals',
-		sphere: ['korea'],
+		origin: 'korea',
 		name: 'The Heaven Festivals',
 		korean: '제천행사',
 		hanja: '祭天',
@@ -431,9 +435,9 @@ export const CULTURE: Person[] = [
 		arc: 'Here the whole people stands before Heaven, not a king on their behalf. The chronicle keeps the festivals alive through the wars: Goguryeo’s Dongmaeng goes on in the tenth month while Tang is on the Liao, and the dancing is defiance. They are also where the longing for the King for All is loudest, in a crowd that has offered to Heaven for a thousand years and is still waiting for an answer.',
 		aliases: ['Heaven Festivals', '제천행사', '祭天', 'Yeonggo', '영고', '迎鼓', 'Welcoming Drums', 'Dongmaeng', '동맹', '東盟', 'Mucheon', '무천', '舞天', 'Dancing to Heaven']
 	}),
-	c('rite', {
+	c('site', {
 		id: 'goindol',
-		sphere: ['korea'],
+		origin: 'korea',
 		name: 'Dolmens',
 		korean: '고인돌',
 		hanja: '支石墓',
@@ -446,9 +450,9 @@ export const CULTURE: Person[] = [
 		arc: 'By the seventh century the dolmens are already a thousand years old, and nobody remembers who is under them. The chronicle’s people know only that they are the ancestors’, and they leave rice on the capstones. A general camps beside one and sleeps well. A Tang officer orders one pulled down for a wall and his men will not. They are the land’s oldest proof that the blood was here first. The relic hall has a table dolmen under “The Shared Samhan”.',
 		aliases: ['Dolmen', 'Dolmens', '고인돌', '支石墓', 'table dolmen', 'goindol', 'Ganghwa dolmen']
 	}),
-	c('rite', {
+	c('myth', {
 		id: 'eggbirth',
-		sphere: ['korea'],
+		origin: 'korea',
 		name: 'Founders Born of Eggs',
 		korean: '난생 신화',
 		hanja: '卵生',
@@ -463,7 +467,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('rite', {
 		id: 'giltshoes',
-		sphere: ['korea', 'japan'],
+		origin: 'korea',
 		name: 'Gilt Shoes for the Dead',
 		korean: '금동신발',
 		hanja: '金銅履',
@@ -481,7 +485,7 @@ export const CULTURE: Person[] = [
 	// ── Customs ──────────────────────────────────────────────────────────────────
 	c('custom', {
 		id: 'bonhyang',
-		sphere: ['korea', 'china'],
+		origin: 'korea',
 		name: 'Bonhyang',
 		korean: '본향',
 		hanja: '本鄕',
@@ -496,7 +500,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'seook',
-		sphere: ['korea'],
+		origin: 'korea', region: 'goguryeo',
 		name: 'The Son-in-Law’s House',
 		korean: '서옥제',
 		hanja: '壻屋',
@@ -511,7 +515,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'levirate',
-		sphere: ['korea'],
+		origin: 'korea', region: 'buyeo',
 		name: 'The Brother’s Widow',
 		korean: '형사취수',
 		hanja: '兄死妻嫂',
@@ -526,7 +530,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'ssireum',
-		sphere: ['korea', 'china', 'japan'],
+		origin: 'korea', region: 'north',
 		name: 'Ssireum',
 		korean: '씨름',
 		hanja: '角抵',
@@ -544,7 +548,7 @@ export const CULTURE: Person[] = [
 	// ── House and table ──────────────────────────────────────────────────────────
 	c('home', {
 		id: 'ondol',
-		sphere: ['korea'],
+		origin: 'korea', region: 'north',
 		name: 'Gudeul',
 		korean: '구들',
 		hanja: '溫突',
@@ -559,7 +563,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('home', {
 		id: 'bugyeong',
-		sphere: ['korea'],
+		origin: 'korea', region: 'goguryeo',
 		name: 'Bugyeong',
 		korean: '부경',
 		hanja: '桴京',
@@ -574,7 +578,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('home', {
 		id: 'jang',
-		sphere: ['korea', 'china'],
+		origin: 'korea', region: 'north',
 		name: 'Jang and the Crock',
 		korean: '장',
 		hanja: '醬',
@@ -587,5 +591,351 @@ export const CULTURE: Person[] = [
 			'RECORD: Records of the Three Kingdoms 30 says the people of Goguryeo “are good at storing and fermenting” (善藏釀). The Samguk Sagi lists the wedding gifts King Sinmun sent in 683: rice, wine, oil, honey, jang (醬), fermented soybeans (豉), dried meat and salted fish, by the cartload. FINDS: the Anak No. 3 tomb mural (357) shows a kitchen and storehouse with women at the fire and great jars. NOT THE SAMHAN’S ALONE: China fermented too; the soybean crock at the centre of every house is the peninsula’s mark. INVENTION: the chronicle’s scenes. Kimchi as it is known now, with red pepper, is a thousand years later; the age salted and pickled vegetables.',
 		arc: 'Every house in the chronicle has its yard of crocks, and the crocks are its wealth and its memory. A woman who runs a house knows each jar’s year. When an army marches through, the first thing taken is the jang, and a family that has lost its crocks has lost its winter. In a wedding the jang goes with the bride.',
 		aliases: ['Jang', '장', '醬', 'soy paste', 'fermented soybean', '豉', 'crock', '장독', 'fermenting', '善藏釀']
+	}),
+	// ── Added 2026-12-07: more of each kingdom's own ─────────────────────────────
+	c('role', {
+		id: 'mudang',
+		origin: 'korea',
+		name: 'Mudang',
+		korean: '무당',
+		hanja: '巫堂',
+		kingdom: 'other',
+		color: '#c8423a',
+		title: 'The shaman, who speaks for the spirits',
+		tagline: 'She dances until the god comes into her, and then the god talks.',
+		nature:
+			'RECORD: the Samguk Sagi says Silla’s second king, Namhae, was called chachaung, and that in the native speech this means a shaman (次次雄 … 方言謂巫也): “the people served the spirits through shamans and honoured the sacrifices, so they feared and revered them, and called their elders by the name.” Goguryeo’s annals have kings ask shamans (巫) about illness and omens. LATER RECORD: the gut, its songs and its gods are written down from living mudang in modern times. INVENTION: the chronicle’s named mudang and what the gods say through them.',
+		arc: 'In the chronicle the mudang is the one person who can walk between the realms and come back. Kings send for her and then fear what she says. She is never only a fortune-teller: in a gut she becomes the god, in front of everyone, and the god may be angry. Musok is a living faith through all the wars, and she is its priest. See Musok and Gut.',
+		aliases: ['Mudang', '무당', '巫堂', '巫', 'shaman', 'chachaung', '次次雄', 'mansin', '만신']
+	}),
+	c('rite', {
+		id: 'nangnanghunt',
+		origin: 'korea', region: 'goguryeo',
+		name: 'The Hunt on Nangnang Hill',
+		korean: '낙랑 언덕의 사냥',
+		hanja: '會獵樂浪之丘',
+		kingdom: 'goguryeo',
+		color: '#5e7a3a',
+		title: 'Goguryeo’s spring hunt for Heaven',
+		tagline: 'On the third day of the third month the king and his men hunt, and offer what they take to Heaven and the mountains.',
+		nature:
+			'RECORD: “Goguryeo always gathered to hunt on the hill of Nangnang on the third day of the third month of spring, and with the boar and deer they took offered to Heaven and to the spirits of the mountains and rivers” (Samguk Sagi 45, the life of Ondal). In that hunt the unknown Ondal rides first and takes the most, and the king learns his name. FINDS: the hunting murals of the Muyongchong, riders turning in the saddle to shoot. INVENTION: the hunts of the chronicle’s own years.',
+		arc: 'The hunt is where a Goguryeo man is seen. A nobody who shoots well in front of the king is a nobody no longer, and Ondal is the proof every young rider knows. The chronicle stages its rivalries there: who rides beside the king, who takes the first deer, who brings home nothing.',
+		aliases: ['Nangnang hunt', '낙랑 언덕', '樂浪之丘', 'spring hunt', 'third day of the third month', '삼월 삼짇날 사냥', 'Ondal’s hunt']
+	}),
+	c('rite', {
+		id: 'oxhoof',
+		origin: 'korea', region: 'buyeo',
+		name: 'Reading the Ox’s Hoof',
+		korean: '우제점',
+		hanja: '牛蹄占',
+		kingdom: 'buyeo',
+		color: '#7a5a3a',
+		title: 'Buyeo asks Heaven before a war',
+		tagline: 'Kill an ox and look at its hoof: split, and the war goes ill; closed, and it goes well.',
+		nature:
+			'RECORD: “When there is war they also offer to Heaven, kill an ox and look at its hoof to divine good or ill: if the hoof is split it is ill, if it is closed it is good” (有軍事亦祭天 殺牛觀蹄以占吉凶 蹄解者為凶 合者為吉, Records of the Three Kingdoms 30, on Buyeo). INVENTION: who reads it in the chronicle.',
+		arc: 'The oldest war council of the north is a dead ox and a crowd bending over its feet. Goguryeo’s kings come from Buyeo and the chronicle lets the old way survive among them: a general who will not march until the hoof is read, and a king who has it read again when he dislikes the answer.',
+		aliases: ['Ox hoof divination', '우제점', '牛蹄占', 'hoof divination', 'Buyeo divination']
+	}),
+	c('rite', {
+		id: 'horsesforthedead',
+		origin: 'korea', region: 'south',
+		name: 'Oxen and Horses for the Dead',
+		korean: '소와 말은 죽은 이에게',
+		hanja: '牛馬盡於送死',
+		kingdom: 'other',
+		color: '#6a5a48',
+		title: 'Mahan does not ride',
+		tagline: 'They do not ride their oxen or their horses. They keep them all to send off the dead.',
+		nature:
+			'RECORD: on Mahan, “they do not know how to ride oxen or horses; their oxen and horses are all used up in sending off the dead” (不知乘牛馬 牛馬盡於送死, Records of the Three Kingdoms 30). NOT CLEAN: the north rode, and Baekje, which grew out of Mahan, rode by the fifth century. INVENTION: none in the record; the scenes are the chronicle’s.',
+		arc: 'The south and the north are different peoples in the oldest books: the north on horseback, the south on foot with its herds kept for the grave. The chronicle uses it as a first picture of the Southern Han, and lets Baekje’s cavalry be something its kings had to learn.',
+		aliases: ['Mahan burial', '牛馬盡於送死', 'horses for the dead', 'Mahan does not ride']
+	}),
+	c('rite', {
+		id: 'misogi',
+		origin: 'japan',
+		name: 'Misogi and Harae',
+		korean: '미소기·하라에',
+		hanja: '禊·祓',
+		kingdom: 'yamato',
+		color: '#4f7f9a',
+		title: 'Yamato washes the pollution away',
+		tagline: 'A god came back from the land of the dead and washed in a river, and new gods were born from the water.',
+		nature:
+			'LEGEND: Izanagi returns from Yomi, the land of the dead, and washes himself in a river mouth; Amaterasu, the Moon and Susanoo are born from the washing (Kojiki; Nihon Shoki). RECORD: in 676 Tenmu orders a great purification in all the provinces (四方爲大解除, Nihon Shoki); the codes of the 700s make the Great Purification of the sixth and twelfth months a state rite. INVENTION: the chronicle’s Yamato scenes.',
+		arc: 'Where the Samhan calls a mudang to bargain with the dead, Yamato washes them off. The chronicle sets the two side by side: after Baekgang the Samhan survivors grieve with a gut, the Yamato survivors with water.',
+		aliases: ['Misogi', 'Harae', '禊', '祓', 'Oharae', '大祓', '大解除', 'purification']
+	}),
+	c('rite', {
+		id: 'hanshi',
+		origin: 'china',
+		name: 'Cold Food',
+		korean: '한식',
+		hanja: '寒食',
+		kingdom: 'tang',
+		color: '#8a8f6a',
+		title: 'Days without fire before Qingming',
+		tagline: 'No fire is lit for days, the food is eaten cold, and then the new fire is handed out from the palace.',
+		nature:
+			'RECORD: the Cold Food days before the Qingming festival, when no fire is kindled, are kept across China by the sixth century (Jingchu suishiji). LEGEND: they remember Jie Zitui, who served his lord in exile and burned to death on a mountain rather than come down to be rewarded. RECORD: under Tang the court kept them, gave officials leave, and at the end sent new fire from the palace to the great households. INVENTION: the chronicle’s scenes in Chang’an.',
+		arc: 'A Samhan envoy in Chang’an in spring finds a city of cold stoves, and has to be told why. It is the kind of thing the chronicle uses to make Tang foreign: a whole capital keeping faith with a dead loyal servant, the same capital that is planning to swallow the envoy’s country.',
+		aliases: ['Cold Food', '寒食', '한식', 'Hanshi', 'Jie Zitui', '介子推']
+	}),
+	c('myth', {
+		id: 'descentfromheaven',
+		origin: 'korea',
+		name: 'Descent from Heaven',
+		korean: '하늘에서 내려옴',
+		hanja: '天降',
+		kingdom: 'other',
+		color: '#3f6fb0',
+		title: 'The first king is sent down',
+		tagline: 'Hwanung comes down to the sandalwood on Taebaek, Haemosu in a chariot of five dragons, Suro’s eggs on a purple rope.',
+		nature:
+			'LEGEND, AS RECORDED: Hwanung, son of the Lord of Heaven, comes down with three thousand followers to the sacred sandalwood on Mount Taebaek (Samguk Yusa, quoting the Gogi). Haemosu, Son of Heaven, comes down to Buyeo in a chariot of five dragons, with a hundred followers on white swans (Yi Gyubo’s Lay of King Dongmyeong, after the lost Old Samguk Sagi). At Gujibong a purple rope comes down from the sky to a gold box of six eggs, and Suro is the first to hatch (Samguk Yusa, Garak). NOT CHINA’S PATTERN: Chinese founders are given the Mandate; they do not come down. INVENTION: the chronicle’s telling.',
+		arc: 'Every royal line of the Samhan says it came down from the sky, and the chronicle takes them at their word. It is also the great longing of the story: kings who came from Heaven and cannot return there, and a promise, older than any of them, of one who will.',
+		aliases: ['Descent from Heaven', '천강', '天降', 'Hwanung’s descent', 'Gujibong', 'five-dragon chariot']
+	}),
+	c('myth', {
+		id: 'tenson',
+		origin: 'japan',
+		name: 'The Descent of the Heavenly Grandson',
+		korean: '천손강림',
+		hanja: '天孫降臨',
+		kingdom: 'yamato',
+		color: '#9a5a8a',
+		title: 'Yamato’s own coming-down',
+		tagline: 'Amaterasu’s grandson comes down to a peak in Hyuga with the mirror, the jewel and the sword.',
+		nature:
+			'LEGEND, AS RECORDED: Ninigi, grandson of Amaterasu, comes down from the High Plain of Heaven to the peak of Takachiho in Hyuga, with the mirror, the jewel and the sword (Kojiki 712; Nihon Shoki 720). READING: the Kojiki names the peak Kujifuru, and scholars have long set it beside Gujibong, the peak where Gaya’s Suro came down; how much the myths share is argued. INVENTION: none.',
+		arc: 'Yamato tells the Samhan’s kind of founding, and the chronicle lets a Samhan reader notice. When Chunchu goes to Asuka he hears that their sovereign’s line came down from the sky onto a mountain, as his own did, and the likeness is a bond and a rivalry at once.',
+		aliases: ['Tenson kōrin', '天孫降臨', 'Ninigi', 'Takachiho', 'Kujifuru', 'Heavenly Grandson']
+	}),
+	c('site', {
+		id: 'kofun',
+		origin: 'japan',
+		name: 'The Keyhole Mounds',
+		korean: '전방후원분',
+		hanja: '前方後圓墳',
+		kingdom: 'yamato',
+		color: '#5a7a4a',
+		title: 'Yamato’s great tombs, and the law that ended them',
+		tagline: 'Square in front, round behind, ringed with moats. The largest is longer than any palace.',
+		nature:
+			'FINDS: from the middle of the third century to about the end of the sixth, Yamato’s rulers were buried under keyhole-shaped mounds, ringed with clay figures (haniwa) and moats; the Daisen mound in Sakai is about 486 m long. RECORD: in 646 the Burial Edict limits tombs by rank and forbids the great mounds (Nihon Shoki, Taika 2). READING: the end of the mounds marks the turn to a Tang-style state. INVENTION: none.',
+		arc: 'By the chronicle’s years the keyhole mounds are old hills with trees on them, and the new law has forbidden more. A Samhan envoy riding past them in Kawachi is looking at the age before Buddhism and before the codes, the Yamato of great chiefs.',
+		aliases: ['Kofun', '古墳', 'keyhole mound', '前方後円墳', '전방후원분', 'haniwa', 'Daisen', 'Burial Edict', '薄葬令']
+	}),
+	c('site', {
+		id: 'stonemoundtombs',
+		origin: 'korea', region: 'silla',
+		name: 'Silla’s Stone-Mound Tombs',
+		korean: '돌무지덧널무덤',
+		hanja: '積石木槨墳',
+		kingdom: 'silla',
+		color: '#7a6a4a',
+		title: 'Why Silla’s gold survived',
+		tagline: 'A wooden chamber, buried under a heap of river stones, under a hill of earth. No robber could dig it.',
+		nature:
+			'FINDS: Silla’s kings and great nobles of the fifth and sixth centuries were laid in a wooden chamber with their gold, covered with tons of river stones and then a mound of earth. When the wood rotted the stones fell in and sealed it, so the gold crowns, belts and shoes of Hwangnam Daechong, Cheonmachong and Geumgwanchong came out of the ground whole. Hwangnam Daechong is a double mound about 120 m long and over 20 m high. RECORD: by the seventh century Silla had turned to stone-chamber tombs that could be reopened. INVENTION: none.',
+		arc: 'Gyeongju in the chronicle is a city among hills that are tombs. Children play on the old kings. The gold crowns the reader sees in the relic hall came out of these, and the chronicle lets its characters walk past their own ancestors every day.',
+		aliases: ['Stone-mound tombs', '적석목곽분', '돌무지덧널무덤', '積石木槨墳', 'Hwangnam Daechong', 'Cheonmachong', 'Daereungwon']
+	}),
+	c('site', {
+		id: 'steppedtombs',
+		origin: 'korea', region: 'goguryeo',
+		name: 'Goguryeo’s Stepped Stone Tombs',
+		korean: '돌무지무덤',
+		hanja: '積石塚',
+		kingdom: 'goguryeo',
+		color: '#6a6a6a',
+		title: 'Pyramids by the Yalu',
+		tagline: 'Cut stone in steps, seven high, with the king’s chamber near the top.',
+		nature:
+			'FINDS: Goguryeo built its royal tombs of stone in steps. The General’s Tomb at Ji’an, of about the early fifth century, is seven tiers of dressed granite about 31.6 m a side and over 12 m high, with the burial chamber in the upper tiers. Nearby stands the stele of King Gwanggaeto (414). Later Goguryeo tombs are earth mounds over stone chambers painted inside: the murals of hunts, wrestlers, the four guardian beasts. The Capital Cities and Tombs of the Ancient Koguryo Kingdom are a UNESCO site (2004). INVENTION: none.',
+		arc: 'The old capital on the Yalu is a field of stone steps, and every Goguryeo noble in the chronicle knows whose bones are in which. The painted tombs are the closest thing the age has to a photograph: the chronicle’s Goguryeo dress, horses and houses are taken from their walls.',
+		aliases: ['General’s Tomb', '장군총', '將軍塚', 'stepped tomb', '적석총', 'Ji’an', 'Goguryeo tombs', 'Goguryeo murals']
+	}),
+	c('site', {
+		id: 'stonepagoda',
+		origin: 'korea', region: 'baekje',
+		name: 'The Stone Pagoda',
+		korean: '석탑',
+		hanja: '石塔',
+		kingdom: 'baekje',
+		color: '#8a8478',
+		title: 'Baekje builds a wooden tower in stone',
+		tagline: 'The pagodas of China and Yamato are of wood and brick. Baekje carved one in granite, beam by beam.',
+		nature:
+			'FINDS: the west pagoda of Mireuksa in Iksan copies a wooden pagoda in stone, down to the posts and brackets; in 2009 its relic deposit was found with a gold plate dated 639, saying it was given by Baekje’s queen, a daughter of Sataek Jeokdeok. The five-storey pagoda of Jeongnimsa in Buyeo still stands; after 660 Su Dingfang had his victory carved on it. READING: the stone pagoda begins in Baekje and becomes the Korean form. NOT CLEAN: the gold plate names the queen a Sataek, where the Samguk Yusa tells of Princess Seonhwa of Silla. INVENTION: none.',
+		arc: 'Baekje’s beauty is in its stonework, and the chronicle makes the pagoda its sign: a wooden tower that will not burn. When Sabi falls the pagoda stands, and Tang carves its boast on it, and the stone outlasts the boast.',
+		aliases: ['Stone pagoda', '석탑', '石塔', 'Mireuksa', '미륵사지 석탑', 'Jeongnimsa', '정림사지 오층석탑', 'Sataek queen']
+	}),
+	c('custom', {
+		id: 'gyeongdang',
+		origin: 'korea', region: 'goguryeo',
+		name: 'Gyeongdang',
+		korean: '경당',
+		hanja: '扃堂',
+		kingdom: 'goguryeo',
+		color: '#4a5a7a',
+		title: 'The street halls where the young read and shoot',
+		tagline: 'In every quarter a great hall where the unmarried boys read by day and night and practise archery.',
+		nature:
+			'RECORD: “They love books. Even in the houses of gatekeepers and grooms, they build great halls at the crossroads called gyeongdang, where the young men read and practise archery day and night until they marry” (Old Book of Tang 199). INVENTION: the chronicle’s gyeongdang scenes and teachers.',
+		arc: 'Goguryeo is not only riders. The chronicle’s Goguryeo boys learn the classics and the bow in the same hall, and the poorest of them can. It is the north’s answer to Silla’s hwarang: no bone rank at the door.',
+		aliases: ['Gyeongdang', '경당', '扃堂', 'Goguryeo school', 'street hall']
+	}),
+	c('custom', {
+		id: 'onelegbow',
+		origin: 'korea', region: 'goguryeo',
+		name: 'Kneeling on One Leg',
+		korean: '한 다리를 펴고 절함',
+		hanja: '跪拜申一脚',
+		kingdom: 'goguryeo',
+		color: '#6a4a3a',
+		title: 'How a Goguryeo man bows, and walks',
+		tagline: 'He kneels with one leg stretched out behind him, and he never walks when he can run.',
+		nature:
+			'RECORD: in Goguryeo, “when they kneel to bow they stretch out one leg, unlike Buyeo; they go everywhere at a run” (跪拜申一脚 與夫餘異 行步皆走, Records of the Three Kingdoms 30). INVENTION: how the chronicle draws it.',
+		arc: 'A bow tells a reader who someone is before a word is said. The chronicle’s Goguryeo men drop to one knee with the other leg flung back, ready to stand, and cross a courtyard at a trot; a Silla courtier bowing beside them looks slow and soft.',
+		aliases: ['Goguryeo bow', '跪拜申一脚', 'one-legged bow', '行步皆走']
+	}),
+	c('custom', {
+		id: 'blamedking',
+		origin: 'korea', region: 'buyeo',
+		name: 'The King Who Answers for the Harvest',
+		korean: '흉년의 책임을 진 왕',
+		hanja: '歸咎於王',
+		kingdom: 'buyeo',
+		color: '#8a6a2a',
+		title: 'In Buyeo a bad year is the king’s fault',
+		tagline: 'When rain and drought go wrong and the grain fails, they say the king must be changed, or killed.',
+		nature:
+			'RECORD: “By the old custom of Buyeo, when floods and droughts come out of season and the five grains do not ripen, they lay the blame on the king; some say he should be replaced, some that he should be killed” (舊夫餘俗 水旱不調 五穀不熟 輒歸咎於王 或言當易 或言當殺, Records of the Three Kingdoms 30). INVENTION: the chronicle’s scenes.',
+		arc: 'The northern king is a man Heaven answers through, and when Heaven stops answering he is the one who pays. The chronicle keeps the old fear alive among Goguryeo’s nobles: a king in a famine year counts his friends.',
+		aliases: ['Buyeo king blamed', '歸咎於王', 'sacral king', 'king and harvest']
+	}),
+	c('custom', {
+		id: 'gabae',
+		origin: 'korea', region: 'silla',
+		name: 'Gabae, the Weaving Contest',
+		korean: '가배',
+		hanja: '嘉俳',
+		kingdom: 'silla',
+		color: '#b0703a',
+		title: 'The first Hangawi',
+		tagline: 'Two princesses lead the women of the six quarters in a month of weaving; the losers feast the winners on the fifteenth of the eighth month.',
+		nature:
+			'RECORD (with a legendary date): King Yuri divides the women of the six quarters into two teams under two princesses; from the sixteenth of the seventh month they spin hemp every day until late at night, and on the fifteenth of the eighth the losing side provides wine and food for the winners, with songs, dances and games, “and this was called gabae”. A woman of the losing side dances and sighs “hoeso, hoeso”, and the song made from it is the Hoesogok (Samguk Sagi 1, Yuri 9). The Book of Sui says that on the fifteenth of the eighth month Silla’s king holds music and has his officials shoot for prizes. INVENTION: the chronicle’s gabae of its own years.',
+		arc: 'The full moon of the eighth month is Silla’s night. The chronicle puts its lovers and its plots in the crowd: the losing team’s laughter, the princesses keeping score, a girl singing hoeso, hoeso while a man she will never marry watches her.',
+		aliases: ['Gabae', '가배', '嘉俳', 'Hoesogok', '회소곡', '會蘇曲', 'Hangawi', '한가위', 'Chuseok', 'weaving contest']
+	}),
+	c('custom', {
+		id: 'hyangga',
+		origin: 'korea', region: 'silla',
+		name: 'Hyangga',
+		korean: '향가',
+		hanja: '鄕歌',
+		kingdom: 'silla',
+		color: '#9a4a6a',
+		title: 'Songs in Silla’s own words',
+		tagline: 'Korean songs written with borrowed Chinese characters, sung by monks, hwarang and lovers.',
+		nature:
+			'RECORD: Silla wrote its own songs in Chinese characters used for their sound and sense (hyangchal). Fourteen survive in the Samguk Yusa and eleven in the life of the monk Gyunyeo. In 888 Queen Jinseong had a collection made, the Samdaemok; it is lost (Samguk Sagi 11). LEGEND: the Song of Seodong, with which the Baekje prince wins Silla’s Princess Seonhwa, and the Song of the Comet, which clears a comet from the sky in King Jinpyeong’s reign (Samguk Yusa). INVENTION: the chronicle’s own songs.',
+		arc: 'Silla’s court speaks Chinese and sings Korean. A hyangga is how a monk mourns his sister and a hwarang praises his master, and the chronicle uses the songs as spells: a song that moves a comet, a song that spreads a rumour through the capital until it comes true.',
+		aliases: ['Hyangga', '향가', '鄕歌', 'Seodongyo', '서동요', 'Hyeseongga', '혜성가', 'Samdaemok', '삼대목', 'hyangchal']
+	}),
+	c('custom', {
+		id: 'polo',
+		origin: 'china',
+		name: 'Polo',
+		korean: '격구',
+		hanja: '擊鞠',
+		kingdom: 'tang',
+		color: '#a07a3a',
+		title: 'The Tang court’s game on horseback',
+		tagline: 'Riders with crooked sticks after a ball the size of a fist, on a field rolled flat and oiled.',
+		nature:
+			'RECORD: Taizong is said to have heard that the westerners loved polo and to have watched it played in Chang’an (Feng Yan’s record of the eighth century). FINDS: the mural of Prince Zhanghuai’s tomb (706) shows a match of riders in futou on galloping horses. READING: the game came east from Persia and Central Asia. INVENTION: the chronicle’s matches. Korea took up gyeokgu later; in the seventh century it is Tang’s.',
+		arc: 'In Chang’an the princes play polo, and a game is where a young man is noticed, and sometimes where he breaks his neck. The chronicle sends a Samhan hostage onto the field, and how he plays is the first thing the Tang court knows of him.',
+		aliases: ['Polo', '擊鞠', '擊毬', '격구', 'jiju', 'Tang polo']
+	}),
+	c('custom', {
+		id: 'kugatachi',
+		origin: 'japan',
+		name: 'Kugatachi, the Trial by Boiling Water',
+		korean: '구가타치',
+		hanja: '盟神探湯',
+		kingdom: 'yamato',
+		color: '#6a8a9a',
+		title: 'Yamato settles a lie with a cauldron',
+		tagline: 'Each man swears by the gods and puts his hand into boiling water. The true are not burned.',
+		nature:
+			'RECORD (of the legendary age): in the reign of Ingyō the clans had confused their names and ranks, so each was made to swear and put his hand into boiling water at Amakashi Hill; the true came out unharmed, the false were scalded, and the names were set right (Nihon Shoki, Ingyō 4). The Book of Sui says the Wa test suspects with boiling water and with snakes in a jar. INVENTION: the chronicle’s scene.',
+		arc: 'Where Silla argues a matter until no one dissents, and Goguryeo fights it out, Yamato puts its hand in the pot. The chronicle keeps it as a memory that Asuka is trying to forget while it writes its new codes.',
+		aliases: ['Kugatachi', '盟神探湯', 'trial by boiling water', 'ordeal', 'Amakashi']
+	}),
+	c('dress', {
+		id: 'silverflowers',
+		origin: 'korea', region: 'baekje',
+		name: 'Silver Flowers',
+		korean: '은꽃 관식',
+		hanja: '銀花冠飾',
+		kingdom: 'baekje',
+		color: '#9aa2ad',
+		title: 'The ornament of a Baekje minister’s cap',
+		tagline: 'A stem of silver with budding branches, standing at the front of a black cap. The king’s are gold.',
+		nature:
+			'RECORD: ranks one to six “wear purple and adorn the cap with silver flowers” (Samguk Sagi 24); the Tang histories say the same. FINDS: silver ornaments of one stem with budding side branches, folded from a single sheet, from Baekje tombs at Nonsan, Buyeo and Namwon and elsewhere; King Muryeong’s gold pair (Gongju, 525) stands 30.7 and 29.2 cm, pierced like flame. INVENTION: whose flowers are whose in the chronicle.',
+		arc: 'A Baekje minister is a black cap with a small silver tree on it. In a crowd the chronicle’s reader can count Baekje’s great men by the glints. When Sabi falls the flowers are pulled off the caps and kept.',
+		aliases: ['Silver flower ornament', '은화관식', '銀花冠飾', '은제관식', 'Muryeong gold ornaments', '무령왕 금제관식']
+	}),
+	c('dress', {
+		id: 'goldearrings',
+		origin: 'korea', region: 'silla',
+		name: 'Silla’s Gold Earrings',
+		korean: '신라 금귀걸이',
+		hanja: '太環耳飾',
+		kingdom: 'silla',
+		color: '#d4a017',
+		title: 'Thick rings and long drops, for men too',
+		tagline: 'A hollow gold ring as thick as a finger, and below it leaves and granules on chains.',
+		nature:
+			'FINDS: the tombs of Gyeongju are full of gold earrings: a thick hollow ring (태환) or a thin one, a middle ball, and a pendant of leaves, made with granulation and filigree. Earrings come from men’s graves as well as women’s. READING: in Silla a pair of gold earrings went with rank, not only with beauty. INVENTION: the chronicle’s pairs.',
+		arc: 'Silla glints. Its men wear gold at the ear, and the chronicle uses it: Chunchu’s earrings catch the light in the Tang court, where men do not wear them, and he is laughed at, and he does not take them off.',
+		aliases: ['Silla earrings', '태환이식', '太環耳飾', 'gold earrings', '금귀걸이', 'Bomun-dong earrings']
+	}),
+	c('rite', {
+		id: 'incenseburner',
+		origin: 'korea', region: 'baekje',
+		name: 'The Gilt-Bronze Incense Burner of Baekje',
+		korean: '백제 금동대향로',
+		hanja: '百濟金銅大香爐',
+		kingdom: 'baekje',
+		color: '#b08d3a',
+		title: 'A mountain of the immortals, with a phoenix on top',
+		tagline: 'A dragon holds up a lotus; the lid is a mountain full of men, beasts and five musicians; the smoke comes out of the hills.',
+		nature:
+			'FINDS: found in 1993 in a pit at the temple site of Neungsan-ri, Buyeo, beside the royal tombs: a gilt-bronze burner 61.8 cm high. A dragon holds the bowl, a lotus; the lid is a mountain of seventy-four peaks with figures and animals and five musicians, and a phoenix stands on top. National Treasure. READING: it belongs to the royal temple of the late sixth century, and its mountain of immortals joins Daoist and Buddhist images. INVENTION: its place in the chronicle.',
+		arc: 'The finest thing Baekje left. The chronicle sets it burning in the royal temple at Sabi, and in 660 someone buries it in a pit of mud so Tang will not take it, where it lies for thirteen hundred years. In the relic hall it stands among the crowns.',
+		aliases: ['Baekje incense burner', '금동대향로', '百濟金銅大香爐', 'Neungsan-ri', 'gilt-bronze incense burner']
+	}),
+	c('home', {
+		id: 'wheelcup',
+		origin: 'korea', region: 'gaya',
+		name: 'Gaya’s Cups on Wheels',
+		korean: '가야 수레바퀴 토기',
+		hanja: '車輪附角杯',
+		kingdom: 'gaya',
+		color: '#6a5a4a',
+		title: 'Grey stoneware made for the dead',
+		tagline: 'A drinking horn set on two wheels, fired hard and grey.',
+		nature:
+			'FINDS: Gaya’s potters made hard grey stoneware fired in tunnel kilns, and some of it in strange shapes for the grave: horn cups set on wheels, vessels in the shape of a horse and rider, a boat, a house. The same stoneware went to Yamato, where it became Sue ware. INVENTION: their use in the chronicle.',
+		arc: 'Gaya is gone before the chronicle’s wars, but its potters are not. The chronicle lets a Gaya-born general keep a wheeled cup from his grandfather’s tomb country, and drink from it once, the night before a battle.',
+		aliases: ['Gaya wheel cup', '수레바퀴 토기', 'horn cup on wheels', 'Gaya stoneware', 'Sue ware', '스에키']
 	})
 ];

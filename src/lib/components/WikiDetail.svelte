@@ -95,6 +95,7 @@
 		chronological,
 		isSpoilerProfile,
 		type MemberBand
+		cultureOriginTag,
 	} from '$lib/wiki';
 	import { buildChatPrompt, isChatPersona } from '$lib/chatPrompt';
 	import { birthNameOf, groupMonarchCard, royalNameOf } from '$lib/givenNames';
@@ -166,6 +167,8 @@
 	let ensembleStills = $derived(stillsArtOf(entry));
 	let worldIcons = $derived(iconsOf(entry.id));
 	let flag = $derived(kingdomFlag(entry.kingdom));
+	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
+	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let bookFirsts = $derived(firstsOf(entry.id));
 
 	function iconSrc(icon: WorldIcon): string | undefined {
@@ -972,6 +975,17 @@
 						<button type="button" class="linkish" onclick={() => onOpen(parent.id)}
 							>{nameOf(parent)}</button
 						>
+					</dd>
+				</div>
+			{/if}
+			{#if originTag}
+				<div>
+					<dt>{koMode ? '유래' : 'Origin'}</dt>
+					<dd>
+						<span class="pill" style:--pill={originTag.color}>
+							{#if originTag.flag}<img class="pill-flag" src={originTag.flag} alt="" />{/if}
+							{originTag.label}
+						</span>
 					</dd>
 				</div>
 			{/if}

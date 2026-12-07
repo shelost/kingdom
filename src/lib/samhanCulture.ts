@@ -46,9 +46,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		],
 		aliases: ['Three Han', 'The Three Han', 'Mahan', 'Jinhan', 'Byeonhan', 'Byeonjin', '마한', '진한', '변한', '변진', '원삼국', 'Samhan confederacy', 'Proto–Three Kingdoms']
 	}),
-	custom('rite', {
+	custom('site', {
 		id: 'sodo',
-		sphere: ['korea'],
+		origin: 'korea', region: 'south',
 		name: 'Sodo',
 		korean: '소도',
 		hanja: '蘇塗',
@@ -98,9 +98,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		arc: 'The line dance of the record is still danced: a ring of people stamping the ground in step is ganggangsullae and the farmers’ band both. In the chronicle it is why a mudang’s rite is never quiet, and why the armies of the south stop for the tenth month whether their generals like it or not.',
 		aliases: ['Fifth-month rite', 'Tenth-month rite', '오월제', '시월제', '수릿날', '상달', 'Dongmaeng', 'Yeonggo', 'Mucheon', '동맹', '영고', '무천']
 	}),
-	custom('rite', {
+	custom('site', {
 		id: 'sotdae',
-		sphere: ['korea'],
+		origin: 'korea', region: 'south',
 		name: 'Sotdae',
 		korean: '솟대',
 		ideaFaith: 'musok',
@@ -125,7 +125,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('rite', {
 		id: 'wingsforthedead',
-		sphere: ['korea'],
+		origin: 'korea', region: 'south',
 		name: 'Wings for the Dead',
 		korean: '큰 새의 깃',
 		ideaFaith: 'musok',
@@ -138,7 +138,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('dress', {
 		id: 'beadsovergold',
-		sphere: ['korea'],
+		origin: 'korea', region: 'south',
 		name: 'Beads over Gold',
 		korean: '구슬',
 		hanja: '瓔珠',
@@ -151,7 +151,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('hair', {
 		id: 'pyeondu',
-		sphere: ['korea'],
+		origin: 'korea', region: 'south',
 		name: 'The Bound Head',
 		korean: '편두',
 		hanja: '褊頭',

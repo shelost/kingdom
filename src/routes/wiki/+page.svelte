@@ -59,10 +59,11 @@
 		powerOf,
 		groupByObjectKind,
 		groupByCultureKind,
-		cultureSphereTag,
+		cultureOriginTag,
 		groupPlaces,
 		groupPeoples,
 		foldWikiKind,
+		LEGACY_OBJECT_SHELF,
 		godTierLabel,
 		godWikiOf,
 		domainMarkOf,
@@ -169,8 +170,8 @@
 		const k = get('kind');
 		const folded = k ? foldWikiKind(k) : null;
 		if (k && isLegacyObjectKind(k)) {
-			out.kind = 'object';
-			out.sub = k;
+			out.kind = 'culture';
+			out.sub = LEGACY_OBJECT_SHELF[k] ?? 'all';
 		} else if (folded) {
 			out.kind = folded.kind;
 			if (folded.sub) out.sub = folded.sub;
@@ -474,8 +475,8 @@
 			const v = JSON.parse(raw) as Partial<WikiFilters> & { cast?: unknown };
 			const folded = v.kind ? foldWikiKind(v.kind) : null;
 			if (v.kind && isLegacyObjectKind(v.kind)) {
-				kind = 'object';
-				sub = v.kind;
+				kind = 'culture';
+				sub = LEGACY_OBJECT_SHELF[v.kind] ?? 'all';
 			} else if (folded) {
 				kind = folded.kind;
 				sub = folded.sub ?? 'all';
@@ -1288,6 +1289,7 @@
 						class:dense={compressed}
 						class:thumbs-wide={compressed &&
 							(kind === 'concept' ||
+								kind === 'culture' ||
 								kind === 'group' ||
 								WIDE_THUMB_KIND.has(section.key))}
 					>
@@ -1306,7 +1308,7 @@
 								cardKind === 'concept' && conceptKindOf(p) === 'belief'
 									? originCivilizationOf(p)
 									: undefined}
-							{@const sphereTag = cardKind === 'culture' ? cultureSphereTag(p, koMode ? 'ko' : 'en') : undefined}
+							{@const sphereTag = shelfKind(p) === 'culture' ? cultureOriginTag(p, koMode ? 'ko' : 'en') : undefined}
 							{@const originTag = originCiv
 								? originLabelOf(p, koMode ? 'ko' : 'en')
 								: sphereTag?.label}
@@ -1923,7 +1925,9 @@
 													class:kingdom-present={compressed && storyPresent}
 													class:origin-pill={!!originTag}
 												>
-													{#if !originTag && kingdomFlag(p.kingdom)}
+													{#if sphereTag?.flag && !originCiv}
+														<img class="flag" src={sphereTag.flag} alt="" />
+													{:else if !originTag && kingdomFlag(p.kingdom)}
 														<img class="flag" src={kingdomFlag(p.kingdom)} alt="" />
 													{/if}
 													<span class="kingdom-label">{originTag ?? kc.label}</span>

@@ -1,0 +1,61 @@
+---
+title: The culture shelf
+korean: 문화 서가
+eyebrow: How the wiki files a way of living, an object or an idea, and how it says where each came from
+order: 10
+---
+
+**CANON** (Heewon, 2026-12-07). Objects, Concepts and Culture are **one tab**, Culture. The wiki and the 3D halls are meant to cross-pollinate: a kind of thing has one entry, and its particular pieces live inside that entry as 3D examples.
+
+## One origin, no "shared"
+
+- Every entry is labelled by **where it comes from**: Korean, Chinese or Japanese. There is no "shared" label.
+- When the line is not clean, the entry says so in its `nature`, but the label still names one origin.
+  - **Gorikal is Korean.** The plain iron ring pommel was Han China's too, but the hwandu daedo as a sword type is the peninsula's.
+  - **The jian and the futou are Chinese.**
+- **Flags.** Korea shows the **musok crest** (`/crest_musok.svg`), China the **Tang flag**, Japan the **Yamato flag**.
+- **A breadcrumb narrows the origin**, for example:
+  - **Korean › Northern** for the Buyeo–Goguryeo line, such as white clothes, the warm floor and the maek bow.
+  - **Korean › Southern** for the Samhan of the south, such as tattoos, the sodo and the bound head.
+  - **Korean › Silla, › Baekje, › Goguryeo, › Gaya or › Buyeo** where the thing belongs to one kingdom.
+- The data is `origin` and `region` on the entry (`src/lib/culture.ts`, `samhanCulture.ts`).
+  - Objects take their origin from their kingdom.
+  - A few kingdomless concepts are named in `ORIGIN_OF_ID` in `src/lib/wiki.ts`.
+  - The breadcrumb is built by `cultureOriginTag`.
+
+## The sections
+
+The tab is split into these sections:
+- Hair & body
+- Dress
+- Arms
+- Callings
+- Rites
+- Myths
+- Sacred ground
+- Customs
+- House & table
+- Music
+- Relics
+- Beliefs
+- Games
+- Ideas
+- Eras
+- Figures
+- Slogans
+
+A thing goes where it **is**, not where it is used:
+- **Callings** are kinds of person: the gaema musa (an armoured rider, not a weapon), the cheongun (the Heaven Lord, the priest), the sinji, the mudang.
+- **Founders born of eggs** is a myth, not a rite.
+- **Dolmens, the sodo and the bird pole** are sacred ground, not rites.
+
+## Named pieces live inside their kind
+
+- Named blades are not shelf cards. Each one is a 3D example inside its kind:
+  - Gorikal holds every Samhan ring-pommel sword.
+  - The Tang generals' weapons sit under Dao, Jian, Qiang, Ji, and Staff and Mace.
+- The blades keep their own pages, and an example card opens them.
+- A blade with no hall piece of its own shows the plain Gorikal of the tombs until one is made. Its note says so.
+- **Yeon Gesomun's five crow blades are one entry**, `sword-gesomun`, "The Five Crow Blades".
+  - The four others stay in `SWORD_DEFS` for the image prompts.
+  - Their ids resolve to the one entry.
