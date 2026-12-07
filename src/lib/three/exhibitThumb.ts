@@ -18,7 +18,7 @@ let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
 let mats: RelicMats;
-const pieces = new Map<string, { group: THREE.Group; radius: number }>();
+const pieces = new Map<string, { group: THREE.Group; radius: number; half: number; turn: number }>();
 
 function setup(): boolean {
 	if (renderer) return true;
@@ -48,7 +48,7 @@ function setup(): boolean {
 }
 
 /** The piece, centred on the origin and stood upright, with its bounding radius. */
-function piece(id: string): { group: THREE.Group; radius: number } | null {
+function piece(id: string): { group: THREE.Group; radius: number; half: number; turn: number } | null {
 	const have = pieces.get(id);
 	if (have) return have;
 	let built: THREE.Group;
@@ -65,9 +65,11 @@ function piece(id: string): { group: THREE.Group; radius: number } | null {
 	const centre = box.getCenter(new THREE.Vector3());
 	built.position.sub(centre);
 	const size = box.getSize(new THREE.Vector3());
-	// a long thing lying down (a drawn bow, a chariot pole) still turns about the vertical
-	const radius = Math.max(size.x, size.y, size.z) / 2 || 1;
-	const out = { group: holder, radius };
+	// half its height, and the radius it sweeps as it turns about the vertical
+	const half = size.y / 2 || 0.5;
+	const turn = Math.hypot(size.x, size.z) / 2 || 0.5;
+	const radius = Math.max(half, turn);
+	const out = { group: holder, radius, half, turn };
 	pieces.set(id, out);
 	return out;
 }
@@ -95,17 +97,18 @@ export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, l
 	if (!w || !h) return false;
 	if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false);
 	camera.aspect = w / h;
-	// frame the whole turning piece: its radius fits the narrower side, with a margin
+	// frame the whole turning piece: its height fits the card's height and its sweep the width,
+	// so a tall sword fills a tall card instead of shrinking to its own length on every side
 	const fov = THREE.MathUtils.degToRad(camera.fov);
-	const fit = camera.aspect < 1 ? p.radius / camera.aspect : p.radius;
-	const dist = (fit * 1.18) / Math.tan(fov / 2);
-	camera.position.set(0, p.radius * 0.18, dist);
+	const fit = Math.max(p.half * 1.08, p.turn / camera.aspect);
+	const dist = fit / Math.tan(fov / 2) + p.turn;
+	camera.position.set(0, p.half * 0.12, dist);
 	camera.lookAt(0, 0, 0);
 	camera.near = dist / 50;
 	camera.far = dist * 4;
 	camera.updateProjectionMatrix();
 	p.group.rotation.y = turn;
-	p.group.position.y = lift * p.radius;
+	p.group.position.y = lift * p.half;
 	scene.add(p.group);
 	renderer.render(scene, camera);
 	scene.remove(p.group);
