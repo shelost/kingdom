@@ -1,5 +1,6 @@
 import type { BuildOptions, SiteBuild } from './types';
-import { baekjeCrown, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
+import { baekjeCrown, baekjeSilverCap } from './baekjeHats';
+import { gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
 import { gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap, type RelicMats } from './relicModels';
 import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { brokenSword, brokenSwordSheath, chineseDao, chineseDaoSheath, dragonSwordSheath, hokutoSheath, hokutoSword, namedRingSheath, swordOfJoseon, swordOfJoseonSheath, teyari, treasureSheath, yamatoChokuto, yamatoChokutoSheath } from './relicBlades';
@@ -7,7 +8,7 @@ import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSwor
 import { badukBoard, bipa, blueFire, blueHeadband, bugyeong, crescentHeadband, gayageum, geomungo, giltShoes, gonghu, haegeum, janggiBoard, janggu, jangCrocks, kofunModel, kugatachiCauldron, oxHoof, threeRegalia, onusa, gabaeHemp, pressingStone, ropeYouthsPole, hyanggaScroll, paeraengi, poloStick, redSkein, sotdae, steppedTombModel, stoneMoundModel, stonePagodaModel, wolgeum, yearningStone } from './relicCulture';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
-import { baekjeGiltHood, baekjeSilverCap, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
+import { baekjeGiltHood, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairpins, gesomunWingHelm, goguryeoHornHelm, goguryeoIronWingHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
