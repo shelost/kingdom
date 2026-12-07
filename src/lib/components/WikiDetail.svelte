@@ -315,14 +315,14 @@
 			}
 		}
 		if (heroModel) {
-			for (const [i, art] of [heroArt, swordArt].entries()) {
+			for (const [i, art] of [heroArt, swordArt, objectArt].entries()) {
 				if (!art || isPlaceholderArt(art)) continue;
 				const path = art.split('?')[0] ?? art;
 				if (seenPaths.includes(path) || extras.some((s) => (s.art.split('?')[0] ?? s.art) === path)) continue;
 				extras.push({
 					id: `board_${entry.id}_${i}`,
 					title: who,
-					alt: `${who} — ${i ? 'pommel' : 'board'}`,
+					alt: `${who} — ${['board', 'pommel', 'object'][i]}`,
 					art,
 					episodeId: '',
 					nsfw: false
@@ -1160,11 +1160,11 @@
 					</dd>
 				</div>
 			{/if}
-			{#if entry.object || objectArt}
-				<div class={{ 'prop-art': objectArt }}>
+			{#if entry.object || (objectArt && !heroModel)}
+				<div class={{ 'prop-art': objectArt && !heroModel }}>
 					<dt>{isAnimal ? 'Coat' : isInstrument ? 'Build' : 'Object'}</dt>
-					<dd class={{ 'prop-art-row': objectArt }}>
-						{#if objectArt}
+					<dd class={{ 'prop-art-row': objectArt && !heroModel }}>
+						{#if objectArt && !heroModel}
 							<img class="prop-art-fig" {...storyImg(objectArt, { kind: 'hero', alt: '', sizes: '36rem' })} />
 						{/if}
 						{#if entry.object}
