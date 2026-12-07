@@ -31,6 +31,8 @@ interface ClothingDef {
 	/** Person ids who wear it in the chronicle (most prominent first). */
 	wearers: string[];
 	events?: LifeEvent[];
+	/** Particular pieces of the kind, each a model in the relic hall (and its own page, when it has one). */
+	examples?: Person['examples'];
 }
 
 const CLOTHING_DEFS: ClothingDef[] = [
@@ -48,6 +50,10 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Gilt-bronze band crowded with upright flame and branch sprays cut in openwork, hung with small round spangles that shiver when the head turns.',
 		tagline: 'A ring of fire for the children of the sun.',
 		arc: 'Goguryeo says its first king was a son of the sun, and its kings dress like they believe it. The crown is a band of gilt bronze with flames standing up all the way round, cut so thin that light comes through them. On a bright day it looks less like metal than like a small fire someone has agreed to wear. Few Goguryeo crowns survive, because Goguryeo tombs were robbed early and often, and the court mostly prefers the tall silk cap in front of its own people. The flame comes out for heaven, for envoys, and for anyone who needs reminding whose grandson the king is.',
+		examples: [
+			{ name: 'Goguryeo flame crown', ko: '고구려 불꽃관', note: 'Gilt-bronze flames standing all round a band. Recorded; the few that survive are small.', model: 'goguryeo' },
+			{ name: 'Goguryeo gilt-bronze feather cap', ko: '고구려 금동 조우관', note: 'The feather cap made in gilt bronze for a lord. The form is placed.', model: 'gilt-feather' }
+		],
 		wearers: ['yeongnyu', 'bojang']
 	},
 	{
@@ -68,6 +74,11 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Open crown on a narrow gold band: three flat tree uprights branching like 出 at the front and over the ears, two shorter antlers at the back, hundreds of trembling spangles and curved green jade gogok, long leaf pendants at the temples.',
 		tagline: 'A forest in sheet gold, so thin it was never meant to fight anything.',
 		arc: 'Silla buries more gold than its neighbours own. Its crowns are trees: three flat trunks rising from the band, branches turned up in stacked tiers, every tip a bud. Behind them stand two small antlers, because the shaman kings who first wore this were also the ones who talked to the forest. The whole thing is gold leaf on wire. It trembles when the wearer breathes and would fold in a light wind. Nobody wore it to war. Sunduk wore it to be looked at, which in Silla was a harder job.',
+		examples: [
+			{ name: 'Silla gold crown', ko: '신라 금관', note: 'Three trunks shaped like 出 and two antlers, hung with jade and spangles. Excavated (Cheonmachong).', model: 'silla' },
+			{ name: 'Silla gold cap and wing ornament', ko: '신라 금모와 관식', note: 'The inner cap, and the wings that stood on it. Excavated.', model: 'silla-hat' },
+			{ name: 'Silla butterfly cap ornament', ko: '신라 나비 관식', note: 'Gold butterfly wings for the cap. Excavated.', model: 'silla-butterfly' }
+		],
 		wearers: ['sunduk', 'jinduk', 'chunchu', 'munmu']
 	},
 	{
@@ -84,6 +95,11 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Tall black silk cap with a pair of openwork gold ornaments pinned to its sides, thin blades fanning up and out like a stag’s antlers, curling into leaf buds at the tips.',
 		tagline: 'Black silk, and two gold antlers for the heavenly deer.',
 		arc: 'Baekje does not make a ring of gold and put it on a head. It makes a black silk cap and pins two gold ornaments to the sides, so the king grows antlers when he dresses. The museum labels call them flame-and-honeysuckle. Sabi calls them antlers, after the heavenly deer on its banners, and nobody at court argues with Sabi about its own animals. The pair from King Muryeong’s tomb came out of the ground with their silk long rotted away, still standing up as if the head were there. Euija wears his tipped forward a little. It suits the expression.',
+		examples: [
+			{ name: 'Baekje flame crown', ko: '백제 관식', note: 'Gold flame ornaments pinned to a black silk cap, as in Muryeong’s tomb. Excavated.', model: 'baekje' },
+			{ name: 'Baekje queen’s cap ornaments', ko: '백제 왕비 관식', note: 'The queen’s pair from the same tomb. Excavated.', model: 'baekje-queen' },
+			{ name: 'Crown of Geunchogo', ko: '근초고왕의 관', note: 'The great king’s, as the chronicle gives it. Placed.', model: 'geunchogo' }
+		],
 		wearers: ['euija', 'kingmu'],
 		events: [{ label: 'The pair from King Muryeong’s tomb is the best surviving set.' }]
 	},
@@ -101,6 +117,10 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Gold band with four or five tall uprights shaped like grass blades or unfolding leaves, plain edges, small jade gogok hanging from the band.',
 		tagline: 'Grass in gold: the plainest crown on the peninsula, from the country that made the best iron.',
 		arc: 'Gaya’s crowns are the simplest in Samhan. A band, and a few tall leaves of gold standing up from it like grass in a field. No branches, no antlers, no flames. A league of iron towns does not need its king to look like a forest. It needs him to look like the harvest. When the last king of Golden Gaya walked into Silla with his sons, he took the crown off and kept the iron. His grandsons would wear Silla’s trees.',
+		examples: [
+			{ name: 'Daegaya gold crown', ko: '대가야 금관', note: 'A band and a few tall leaves of gold. Excavated.', model: 'gaya' },
+			{ name: 'Gaya gilt-bronze crown', ko: '가야 금동관', note: 'The gilt-bronze kind of a lesser lord. Excavated.', model: 'gaya-hat' }
+		],
 		wearers: ['ijinasi', 'guhae']
 	},
 	{
@@ -116,6 +136,16 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Small black lacquered gauze cap set high over the topknot, a thin band with a square opening at the front, cords tied under the chin, and two long barred pheasant feathers rising from the sides.',
 		tagline: 'Two feathers on a black cap, and every foreign court knew where you were from.',
 		arc: 'Silla, Goguryeo, Baekje and Gaya fight about everything except this. Their men all wear the same small black cap with two bird feathers standing up from it, and they have since before any of them were kingdoms. The feathers are for the bird that carries a man’s soul up to heaven. To an outsider they are simply the uniform of the peninsula. A Tang painter lining up the envoys of the world draws the Koreans by their feathers. A painter in faraway Samarkand, who had probably never heard of any of the four kingdoms, puts two men with feathered caps at the back of a royal audience, and that is how you know they came from the east. Tang men wear the soft black futou. Yamato men wear cloth caps in the twelve colours. Nobody else wears the feathers. Rank changes the cap: lacquer and plain feathers for most men, gold and silver plumes for the great, a crown for the king. Take it off and a Samhan man is half undressed.',
+		examples: [
+			{ name: 'Plume jougwan', ko: '깃털 조우관', note: 'The common kind: a peaked cap and a plume. Recorded.', model: 'jougwan-plume' },
+			{ name: 'Twin-feather jougwan', ko: '쌍깃 조우관', note: 'Two feathers stood either side. Recorded in the murals.', model: 'goguryeo-hat' },
+			{ name: 'Fan-feather jougwan', ko: '부채깃 조우관', note: 'The feathers spread like a fan. Recorded.', model: 'jougwan-fan' },
+			{ name: 'Envoy’s jougwan of Afrasiyab', ko: '아프라시압 사절의 조우관', note: 'The two Korean envoys painted at Samarkand wear it. Recorded.', model: 'envoy-jougwan' },
+			{ name: 'Hwarang jougwan', ko: '화랑 조우관', note: 'The chronicle’s hwarang wear it, and Sadaham’s is one. Invention.', model: 'hwarang-jougwan', id: 'relic-sadaham-feather-cap' },
+			{ name: 'Tall jougwan of Yeon Soryu', ko: '연소류의 높은 조우관', note: 'Invention.', model: 'soryu-jougwan' },
+			{ name: 'Sunin’s jougwan', ko: '순인의 조우관', note: 'Recorded.', model: 'sunin-jougwan' },
+			{ name: 'Park Jesang’s bird-wing cap', ko: '박제상의 새날개 관', note: 'Placed.', model: 'jesang-wings' }
+		],
 		wearers: ['yushin', 'bidam', 'gyebek', 'gesomun', 'seohyeon', 'muryuk']
 	},
 	{
@@ -175,6 +205,11 @@ const CLOTHING_DEFS: ClothingDef[] = [
 		build: 'Black gauze kerchief wrapped over the topknot and stiffened into a rounded crown, with two tails hanging or standing out behind.',
 		tagline: 'Black gauze and two tails: the cap of a man who answers to Chang’an.',
 		arc: 'Every man in Chang’an who matters ties his hair under the same black gauze, the emperor included when he is not on a throne. It is soft, round, and very sure of itself. Next to a Samhan feather cap it looks like a different idea of what a head is for. Which is why Chunchu’s decision to put Silla’s court into Tang dress lands the way it does. The feathers come off. The futou goes on. Old men in Surabol take it personally.',
+		examples: [
+			{ name: 'Tang court futou', ko: '당 복두', note: 'Black gauze over the knot, two stiff tails. Recorded.', model: 'tang-hat' },
+			{ name: 'Mian crown of the Tang emperor', ko: '당 황제의 면류관', note: 'A board on a cap, strings of jade before the eyes. Recorded.', model: 'mian' },
+			{ name: 'Flower hairpins of a Tang consort', ko: '당 비빈의 꽃비녀', note: 'Recorded in the paintings of Tang court women.', model: 'flower-hairpins' }
+		],
 		wearers: ['taizong', 'gaozong']
 	},
 	{
@@ -217,6 +252,7 @@ function toClothingPerson(def: ClothingDef): Person {
 		tagline: def.tagline,
 		arc: def.arc,
 		events: def.events,
+		examples: def.examples,
 		owners: def.wearers,
 		ownersLabel: 'Worn by',
 		avatar: def.board,

@@ -62,6 +62,8 @@ const TRUTH_OF_ID: Record<string, Truth> = {
 	'relic-hyukgose-golden-ruler': FM,
 	'relic-chunbono': FH,
 	'relic-dokkaebi-gamtu': FM,
+	'relic-jumong-broken-sword': FM,
+	saja: FM,
 	// dress the chronicle made
 	'clothing-hwarang-headband': XH,
 	'clothing-wing-helmet': XH,

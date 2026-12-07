@@ -87,7 +87,7 @@ class Figure {
 	}
 }
 
-export type Emblem = 'crow' | 'phoenix' | 'fish' | 'dragon' | 'horse' | 'lotus';
+export type Emblem = 'crow' | 'phoenix' | 'fish' | 'dragon' | 'horse' | 'lotus' | 'leaf';
 
 /**
  * The figure inside a ring, `R` being the ring's inner radius. All face the viewer's left with the
@@ -399,6 +399,13 @@ export function emblem(kind: Emblem, R: number, thick: number, mat: THREE.Materi
 			f.stroke(pts, [0.012, 0.02, 0.02, 0.012], 0.6, 0.5);
 		}
 		f.eye(-0.44, 0.5, eye, 0.035);
+	} else if (kind === 'leaf') {
+		// the three-leaf ring (삼엽문) of Silla and Gaya: three broad leaves spring from one stem on the band,
+		// the middle one standing up the ring, the outer two bent out along it, a bead where they meet
+		f.flame(0, -0.88, 0.42, 1.6, 0, 1.15);
+		f.flame(-0.1, -0.86, 0.34, 0.92, 0.95, 1.1);
+		f.flame(0.1, -0.86, 0.34, 0.92, -0.95, 1.1);
+		f.boss(0, -0.78, 0.13, 0.1, 0, 1.3);
 	} else {
 		// Baekje's lotus: a bud between four opening petals, and a curl of flame rising from it
 		for (const [x, turn, w, h] of [
@@ -735,6 +742,11 @@ export function muryeongSword(mats: RelicMats): THREE.Group {
 /** Silla three-ring sword (삼루환두대도): a clover of three rings at the butt and a grip sheathed in punched silver scales. */
 export function threeRingSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, { name: 'crown-three-ring', emblem: 'three', metal: mats.giltBronze, grip: scaleSheath(mats, mats.silver), length: 0.88, ringR: 0.0245 });
+}
+
+/** The three-leaf ring sword (삼엽환두대도) of Silla and Gaya: three leaves in a plain gilt ring, black cord over gold. */
+export function threeLeafSword(mats: RelicMats): THREE.Group {
+	return ringSword(mats, { name: 'crown-three-leaf', emblem: 'leaf', ring: 'plain', metal: mats.giltBronze, grip: cordGrip(mats, '#141318', '#c89b3c'), length: 0.86, ringR: 0.028 });
 }
 
 /* ------------------------------------------------------------------ scabbards and colours */

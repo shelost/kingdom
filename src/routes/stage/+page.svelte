@@ -19,6 +19,7 @@
 	const PANEL_KEY = 'stage-panel';
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
+	type WikiPeekComponent = typeof import('$lib/components/WikiPeek.svelte').default;
 	type Shelf = (typeof SITE_SHELVES)[number]['id'];
 
 	/** The Nature switch carries every living layer of the world at once; the wind has a switch of its own. */
@@ -334,6 +335,32 @@
 	let family = $derived(shown?.family ? walk.filter((x) => x.family?.id === shown?.family?.id && x.id !== shown?.id) : []);
 	/** Others of the same nation, to walk to from the open exhibit. */
 	let kin = $derived(shown ? walk.filter((x) => x.nation.id === shown?.nation.id && x.id !== shown?.id && !family.includes(x)).slice(0, 8) : []);
+	/* ---------------------------------------------------------- the piece's wiki page */
+
+	/** The wiki page of the piece brought forward, which comes up from the right in place of the card (loaded only then). */
+	let wikiFor = $state<string | null>(null);
+	/** The visitor folded the page away to read the hall's own card. */
+	let wikiFolded = $state(false);
+	let wikiExpanded = $state(false);
+	let WikiPeekC = $state<WikiPeekComponent | null>(null);
+	let hallWiki: typeof import('$lib/hallWiki') | null = null;
+	$effect(() => {
+		const id = selected;
+		const s = site;
+		if (!id || !gallery) {
+			wikiFor = null;
+			wikiExpanded = false;
+			return;
+		}
+		void (async () => {
+			hallWiki ??= await import('$lib/hallWiki');
+			WikiPeekC ??= (await import('$lib/components/WikiPeek.svelte')).default;
+			if (untrack(() => selected) === id) wikiFor = hallWiki.wikiIdForExhibit(s, id);
+		})();
+	});
+	/** The page is up beside the piece. */
+	let wikiShown = $derived(!!wikiFor && !wikiFolded && !!WikiPeekC);
+
 	/** The card is up: it takes the panel's place on the right (or at the foot, on a phone). */
 	let carding = $derived(gallery && !!selected);
 	/** The panel stands aside while the card is up. */
@@ -343,10 +370,11 @@
 		if (!viewW || !viewH) return { right: 0, bottom: 0 };
 		const top = barEl ? (barEl.offsetTop + barH + 8) / viewH : 0;
 		if (narrow) {
-			const h = carding ? cardH : sideShown ? sideH : 0;
+			const h = carding && wikiShown ? viewH * 0.54 : carding ? cardH : sideShown ? sideH : 0;
 			return { right: 0, bottom: h ? (h + 10) / viewH : 0, top };
 		}
-		const w = carding ? cardW : sideShown ? sideW : 0;
+		// the wiki page is min(32rem, 44vw) wide, standing 0.85rem in from the edge
+		const w = carding && wikiShown ? Math.min(32 * 16, viewW * 0.44) + 4 : carding ? cardW : sideShown ? sideW : 0;
 		return { right: w ? (w + 16) / viewW : 0, bottom: 0, top };
 	});
 
@@ -1297,11 +1325,11 @@
 	{#if gallery}
 		<!-- Always mounted: it only rises and fades, so nothing around it moves -->
 		<div
-			class={['card', 'glass', { open: carding }]}
+			class={['card', 'glass', { open: carding && !wikiShown }]}
 			role="region"
 			aria-label="Exhibit"
-			aria-hidden={carding ? undefined : 'true'}
-			inert={!carding}
+			aria-hidden={carding && !wikiShown ? undefined : 'true'}
+			inert={!carding || wikiShown}
 			bind:clientWidth={cardW}
 			bind:clientHeight={cardH}
 		>
@@ -1323,6 +1351,11 @@
 						{shown.mark.seal ?? ''}
 						{shown.mark.en}
 					</span>
+					{#if wikiFor && wikiFolded}
+						<button type="button" class="x" onclick={() => (wikiFolded = false)} aria-label="Open its wiki page" title="Its wiki page">
+							<span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+						</button>
+					{/if}
 					<button type="button" class="x" onclick={() => choose(null)} aria-label="Close" title="Close (Esc)">
 						<span class="material-symbols-outlined" aria-hidden="true">close</span>
 					</button>
@@ -1401,6 +1434,40 @@
 				</footer>
 			{/if}
 		</div>
+	{/if}
+
+	<!-- ———————————————————————————— the piece's wiki page, from the right ———————————————————————————— -->
+
+	{#if WikiPeekC && carding && wikiFor && !wikiFolded}
+		<WikiPeekC
+			docked
+			selectedId={wikiFor}
+			expanded={wikiExpanded}
+			onBack={() => {
+				if (wikiExpanded) wikiExpanded = false;
+				else wikiFolded = true;
+			}}
+			onOpen={(id) => (wikiFor = id)}
+			onExpand={() => (wikiExpanded = true)}
+			onCollapse={() => (wikiExpanded = false)}
+		/>
+		{#if !wikiExpanded}
+			<nav class="wiki-walk glass" aria-label="Walk the hall">
+				<button type="button" onclick={() => step(-1)} aria-label="Previous exhibit" title="Previous (←)">
+					<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+				</button>
+				<span class="count">{shownAt + 1} / {walk.length}</span>
+				<button type="button" onclick={() => step(1)} aria-label="Next exhibit" title="Next (→)">
+					<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+				</button>
+				<button type="button" class="label" onclick={() => (wikiFolded = true)} title="The hall’s own card: size, source, what to look for">
+					<span class="material-symbols-outlined" aria-hidden="true">museum</span>Hall card
+				</button>
+				<button type="button" onclick={() => choose(null)} aria-label="Set it down" title="Set it down (Esc)">
+					<span class="material-symbols-outlined" aria-hidden="true">close</span>
+				</button>
+			</nav>
+		{/if}
 	{/if}
 </main>
 
@@ -2463,6 +2530,48 @@
 	}
 
 	/* ---------------------------------------------------------- the exhibit card */
+
+	/* walking the hall while the wiki page is up: a small bar at the foot of the scene, left of the page */
+	.wiki-walk {
+		position: absolute;
+		z-index: 30;
+		bottom: var(--foot);
+		right: calc(min(32rem, 44vw) + 1.7rem);
+		display: flex;
+		align-items: center;
+		gap: 0.15rem;
+		padding: 0.3rem;
+		border-radius: 999px;
+		font-size: 0.8rem;
+		& button {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			border: 0;
+			background: none;
+			color: inherit;
+			padding: 0.35rem 0.5rem;
+			border-radius: 999px;
+			cursor: pointer;
+			&:hover {
+				background: var(--glass-hover);
+			}
+		}
+		& .count {
+			padding: 0 0.4rem;
+			font-variant-numeric: tabular-nums;
+			color: var(--glass-dim);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.15rem;
+		}
+		@media (max-width: 760px) {
+			right: auto;
+			left: 50%;
+			transform: translateX(-50%);
+			bottom: calc(54vh + 0.6rem);
+		}
+	}
 
 	.card {
 		position: absolute;

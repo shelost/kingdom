@@ -65,6 +65,7 @@ const GORIKAL: Example[] = [
 	{ name: 'Fish sword', ko: '어검', note: 'Gaya’s fish in the ring, from Muryuk to Seohyun to Yushin. Invention; shown by the plain Gorikal until the hall has its own.', model: 'hwandudaedo', id: 'sword-fish' },
 	{ name: 'Dragon Sword of Chunchu', ko: '춘추의 용검', note: 'A dragon in the ring. Invention.', model: 'chunchu-sword', id: 'sword-chunchu' },
 	{ name: 'Three-ring sword of Kim Bupmin', ko: '법민의 삼루환두대도', note: 'Three rings joined, the royal form of the Gyeongju tombs; the chronicle gives it to Bupmin, prince and then King Munmu.', model: 'three-ring-sword', id: 'sword-bupmin' },
+	{ name: 'Three-leaf ring sword', ko: '삼엽환두대도', note: 'Three leaves in a plain ring, the commoner form of Silla and Gaya. Excavated kind; its bearer in the chronicle is kept for later.', model: 'three-leaf-sword' },
 	{ name: 'Heavenly Horse Sword of Bidam', ko: '비담의 천마검', note: 'Invention.', model: 'horse-sword', id: 'sword-bidam' },
 	{ name: 'Phoenix blade of Gyebek', ko: '계백의 봉검', note: 'A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.', model: 'muryeong-sword', id: 'sword-gyebek' },
 	{ name: 'The Five Crow Blades', ko: '연개소문의 오도', note: 'He wore five swords at once (Old Book of Tang, Samguk Sagi). One entry for all five: his own, and the four he took in 642.', model: 'gesomun-swords', id: 'sword-gesomun' },
@@ -981,6 +982,132 @@ export const CULTURE: Person[] = [
 		nature:
 			'FINDS: Gaya’s potters made hard grey stoneware fired in tunnel kilns, and some of it in strange shapes for the grave: horn cups set on wheels, vessels in the shape of a horse and rider, a boat, a house. The same stoneware went to Yamato, where it became Sue ware. INVENTION: their use in the chronicle.',
 		arc: 'Gaya is gone before the chronicle’s wars, but its potters are not. The chronicle lets a Gaya-born general keep a wheeled cup from his grandfather’s tomb country, and drink from it once, the night before a battle.',
+		examples: [
+			{ name: 'Gaya wheel cup', ko: '가야 수레바퀴 뿔잔', note: 'Two horn cups on two wheels. Excavated.', model: 'gaya-wheel-cup' },
+			{ name: 'Ara Gaya flame-window pedestal dish', ko: '아라가야 불꽃무늬 굽다리접시', note: 'Flame-shaped windows cut in the foot. Excavated.', model: 'gaya-flame-cup' },
+			{ name: 'Horse-rider horn cup', ko: '기마인물형 뿔잔', note: 'An armoured rider on an armoured horse. Excavated.', model: 'rider-horn-cup' }
+		],
 		aliases: ['Gaya wheel cup', '수레바퀴 토기', 'horn cup on wheels', 'Gaya stoneware', 'Sue ware', '스에키']
+	}),
+	c('arms', {
+		id: 'helmets',
+		origin: 'korea',
+		name: 'Helmets',
+		korean: '투구',
+		hanja: '冑',
+		kingdom: 'other',
+		color: '#5a5f66',
+		title: 'Iron for the head, from the four shores',
+		tagline: 'Silla rivets upright plates; Goguryeo puts horns and wings on its riders; Tang and Yamato each have their own.',
+		nature:
+			'FINDS: Samhan helmets are built of long iron plates riveted upright into a bowl (종장판주), with a neck guard of lames; they come from the tombs of Silla and Gaya above all. Goguryeo’s are painted in the tomb murals, some with horns or a crest of wings. Tang’s are a round bowl with flaps at the ears; Yamato’s have a prow at the front (衝角付冑). NOT CLEAN: the entry is filed as Korean because most of its pieces are; the Tang and Yamato helmets are their own, and their notes say so. INVENTION: the named helmets of Eulji, Yeon Gesomun and Gyebek.',
+		arc: 'In the chronicle a helmet tells a rider’s country before his banner does. The relic hall stands them all in one row so a reader learns them at a glance.',
+		examples: [
+			{ name: 'Silla helmet of upright plates', ko: '신라 종장판주', note: 'Long plates riveted upright. Excavated.', model: 'silla-helm' },
+			{ name: 'Cone helmet of Muryuk', ko: '무력의 투구', note: 'The Gaya helm with its purple plume. Placed with Kim Muryuk.', model: 'muryuk-helm', id: 'relic-muryuk-cone-helm' },
+			{ name: 'Goguryeo horned helmet', ko: '고구려 뿔 투구', note: 'Recorded in the murals.', model: 'goguryeo-helm' },
+			{ name: 'Goguryeo winged helmet', ko: '고구려 날개 투구', note: 'Recorded in the murals.', model: 'goguryeo-iron-helm' },
+			{ name: 'Winged helmet of the palace guard', ko: '고구려 근위 날개 투구', note: 'Placed.', model: 'goguryeo-wing-helm', id: 'clothing-wing-helmet' },
+			{ name: 'Eulji Mundeok’s horned helmet', ko: '을지문덕의 뿔 투구', note: 'Invention.', model: 'eulji-helm' },
+			{ name: 'Yeon Gesomun’s winged helmet', ko: '연개소문의 날개 투구', note: 'Invention.', model: 'gesomun-helm' },
+			{ name: 'Gyebek’s helmet', ko: '계백의 투구', note: 'Invention.', model: 'baekje-helm' },
+			{ name: 'Baekje lacquered helmet', ko: '백제 옻칠 투구', note: 'Placed, after the lacquered armour of Gongsanseong.', model: 'baekje-lacquer-helm' },
+			{ name: 'Tang helmet', ko: '당 투구', note: 'Chinese, not Samhan. Recorded.', model: 'tang-helm' },
+			{ name: 'Yamato prowed helmet', ko: '왜 충각부주', note: 'Japanese, not Samhan. Excavated.', model: 'yamato-helm' }
+		],
+		aliases: ['Helmet', 'Helmets', '투구', '冑', 'jongjangpanju', '종장판주']
+	}),
+	c('myth', {
+		id: 'samjogo',
+		origin: 'korea', region: 'goguryeo',
+		name: 'The Three-Legged Crow',
+		korean: '삼족오',
+		hanja: '三足烏',
+		kingdom: 'goguryeo',
+		color: '#1a1a1a',
+		title: 'The bird that lives in the sun',
+		tagline: 'A black crow with three legs inside a gold disc: Goguryeo’s sun.',
+		nature:
+			'FINDS: the three-legged crow inside the sun is painted in the Goguryeo tombs (Ohoe tomb 4 and others), opposite the toad in the moon, and cut in gilt-bronze openwork from Jinpa-ri. NOT CLEAN: China has the crow in the sun too, from the Han; Goguryeo made it its own sign. INVENTION: its place on the chronicle’s banners and blades.',
+		arc: 'In the chronicle the crow is Goguryeo’s sun and its pride: on the crown, on the Five Crow Blades, on Haemosu’s cap in feathers. When Goguryeo falls, the crow is the last thing taken down.',
+		examples: [
+			{ name: 'Sun-crow openwork plaque', ko: '진파리 해뚫음무늬 금동장식', note: 'Gilt-bronze, the crow in a ring of flame. Excavated.', model: 'sun-crow' },
+			{ name: 'The Five Crow Blades', ko: '연개소문의 오도', note: 'The crow on every pommel. Invention.', model: 'gesomun-swords', id: 'sword-gesomun' },
+			{ name: 'Crow Cap of Haemosu', ko: '해모수의 오우관', note: 'The crow in feathers. Recorded as myth.', model: 'crow-cap', id: 'relic-haemosu-crow-cap' }
+		],
+		aliases: ['Samjogo', 'Samjok-o', '삼족오', '三足烏', 'three-legged crow', 'sun crow']
+	}),
+	c('myth', {
+		id: 'cheonbuin',
+		origin: 'korea',
+		name: 'The Three Heavenly Seals',
+		korean: '천부인',
+		hanja: '天符印',
+		kingdom: 'joseon',
+		color: '#2f6b5a',
+		title: 'What Hwanung brought down from Heaven',
+		tagline: 'Three seals of Heaven, never named: the chronicle reads them as a sword, a mirror and a bell.',
+		nature:
+			'RECORD (Samguk Yusa 1, quoting the lost Gogi): Hwanin gave his son Hwanung three heavenly seals (天符印三箇) and sent him down to Mount Taebek. The record does not say what they were. FINDS: the bronze age of Old Joseon buries its chiefs with a bronze dagger, a fine-lined mirror and bells, and scholars read the seals as these. INVENTION: the chronicle’s three.',
+		arc: 'The founder’s regalia: a sword to rule, a mirror to see, a bell to call. The chronicle keeps the bell (the Octagonal Bell of Hwanung) as the one you hear.',
+		examples: [
+			{ name: 'Sword of Joseon', ko: '조선의 검', note: 'Dangun’s sword. Invention, after the bronze daggers.', model: 'sword-of-joseon' },
+			{ name: 'Fine-lined bronze mirror', ko: '다뉴세문경', note: 'Thirteen thousand lines on a hand’s breadth of bronze. Excavated.', model: 'mirror' },
+			{ name: 'Octagonal Bell of Hwanung', ko: '환웅의 팔주령', note: 'Eight bells on a star. Excavated kind; the owner is myth.', model: 'paljuryeong', id: 'relic-dangun-paljuryeong' },
+			{ name: 'Bronze daggers of Old Joseon', ko: '비파형·세형동검', note: 'The lute-shaped and the slender. Excavated.', model: 'bronze-daggers' }
+		],
+		aliases: ['Cheonbuin', '천부인', '天符印', 'Three Heavenly Seals', 'Three Seals']
+	}),
+	c('role', {
+		id: 'saja',
+		origin: 'korea',
+		name: 'The Death Messengers',
+		korean: '저승사자',
+		hanja: '差使',
+		kingdom: 'underworld',
+		color: '#1b1b22',
+		title: 'The ones sent to fetch the dead',
+		tagline: 'A black hat, a red warrant with a name on it, and no arguing.',
+		nature:
+			'LEGEND (the bonpuri of Jeju, Chasa bonpuri): the death-messenger Kangrim is sent from the Land of the Dead with a red warrant (적패지) to fetch a soul, and the messengers go in threes. The tall black gat they wear on the stage and screen is later. INVENTION: the chronicle’s messengers, their hat and Kangrim’s red skein.',
+		arc: 'In the chronicle they are the Land of the Dead’s officers: Kangrim at their head, his warrant in his sleeve. The living call them 저승사자; the court calls him 강림.',
+		examples: [
+			{ name: 'Hat of the death-messengers', ko: '저승사자의 갓', note: 'Invention.', model: 'reaper-gat' },
+			{ name: 'Crimson Warrant of Kangrim', ko: '강림의 적패지', note: 'Legend, in the bonpuri.', model: 'crimson-warrant', id: 'relic-kangrim-crimson-warrant' },
+			{ name: 'Red String of Kangrim', ko: '강림의 적실타래', note: 'Invention.', model: 'red-skein', id: 'relic-kangrim-red-string' }
+		],
+		aliases: ['Jeoseung saja', '저승사자', 'death messenger', 'reaper', '차사']
+	}),
+	c('home', {
+		id: 'gudeok',
+		origin: 'korea', region: 'tamla',
+		name: 'The Gudeok',
+		korean: '구덕',
+		kingdom: 'tamla',
+		color: '#b08a4a',
+		title: 'Jeju’s bamboo basket',
+		tagline: 'Split bamboo, a low oblong, carried on the back; water jars, babies and offerings go in it.',
+		nature:
+			'RECORD: the 구덕 is Jeju’s own basket, kept in the island’s folk museums; the surviving pieces are of the 19th and 20th centuries. PLACED: no record shows it in Tamla’s time; standing it among Tamla’s things is the chronicle’s guess.',
+		arc: 'Hallakgungi carries the flowers of the Western Flower Field in one.',
+		examples: [
+			{ name: 'Jeju bamboo basket', ko: '제주 구덕', note: 'Placed.', model: 'gudeok' },
+			{ name: 'Basket of the Western Flower Field', ko: '서천꽃밭의 구덕', note: 'Hallakgungi’s. Invention.', model: 'flower-basket' }
+		],
+		aliases: ['Gudeok', '구덕', 'Jeju basket']
+	}),
+	c('dress', {
+		id: 'gyerimdagger',
+		name: 'The Gyerim-ro Dagger',
+		korean: '계림로 보검',
+		hanja: '鷄林路寶劍',
+		kingdom: 'other',
+		color: '#c9a23a',
+		title: 'A jewelled dagger from the far west, in a Silla grave',
+		tagline: 'Gold, garnets and a scabbard of cells: made a long way west of Silla.',
+		nature:
+			'FINDS: found in 1973 in tomb 14 on Gyerim-ro, Gyeongju: a short dagger in a gold scabbard set with garnets in cloisonné cells, 36 cm long. Treasure 635. NOT CLEAN: it was not made in Silla or China; its goldwork matches pieces from Kazakhstan and the Black Sea, and it came east along the steppe. It is filed here with no origin flag because none of the three fits.',
+		arc: 'The chronicle uses it as proof that Silla’s gold road ran far past Chang’an.',
+		aliases: ['Gyerim-ro dagger', '계림로 보검', '鷄林路寶劍', 'jewelled dagger']
 	})
 ];

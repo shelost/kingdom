@@ -313,6 +313,26 @@ const RELIC_DEFS: RelicDef[] = [
 		]
 	},
 	{
+		id: 'jumong-broken-sword',
+		object: 'Broken Sword',
+		of: 'Jumong',
+		ko: '주몽의 부러진 칼',
+		hanja: '斷劍',
+		altNames: ['Broken Sword of Jumong', '부러진 칼', '斷劍', 'the half sword', 'Yuri’s token'],
+		kingdom: 'goguryeo',
+		color: '#6b6f73',
+		title: 'Half a sword under a pine on seven-ridged stone',
+		build: 'A plain Buyeo sword of the founder’s age: a short, broad two-edged iron blade with a raised rib and a bronze crossbar, snapped across the middle. The two halves fit.',
+		tagline: 'He left half a sword for a son he would never see. The son brought it back.',
+		arc: 'RECORD (Samguk Sagi 13): when Jumong fled Buyeo he told his wife that their son should look for a token under a pine on a stone of seven ridges. The boy Yuri found half a sword under a pillar of the house, brought it to Jolbon, and his father joined it to the half he kept, and made him crown prince. The chronicle keeps the two halves together after that, and the sword is never mended.',
+		owners: ['yuri', 'jumong'],
+		ownersLabel: 'Kept by',
+		events: [
+			{ where: 'Buyeo', label: 'Broken in two. Jumong takes one half south and hides the other.' },
+			{ where: 'Jolbon', label: 'Yuri brings his half. The pieces fit, and he is named heir.' }
+		]
+	},
+	{
 		id: 'kangrim-red-string',
 		object: 'Red String',
 		of: 'Kangrim',

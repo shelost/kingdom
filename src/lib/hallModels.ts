@@ -84,5 +84,54 @@ export const HALL_MODEL: Record<string, string> = {
 	'clothing-antler-crown': 'baekje',
 
 	// Instruments: one the hall holds
-	'instrument-daegeum': 'chunchu-daegeum'
+	'instrument-daegeum': 'chunchu-daegeum',
+	// Instruments
+	'instrument-gayageum': 'gayageum',
+	'instrument-geomungo': 'geomungo',
+	'instrument-wolgeum': 'wolgeum',
+	'instrument-gonghu': 'gonghu',
+	'instrument-bipa': 'bipa',
+	'instrument-haegeum': 'haegeum',
+
+	// Dress and relics the halls now hold
+	'clothing-hwarang-headband': 'crescent-headband',
+	'clothing-gilt-hood': 'baekje-hat',
+	'clothing-gaya-helm': 'muryuk-helm',
+	'relic-sadaham-feather-cap': 'hwarang-jougwan',
+	'relic-momal-fire': 'blue-fire',
+	'relic-ulbul-paeraengi': 'paeraengi',
+	'relic-seohyun-blue-headband': 'seohyun-band',
+	'relic-yearning-stone': 'yearning-stone',
+	'relic-kangrim-red-string': 'red-skein',
+	'relic-jumong-broken-sword': 'broken-sword',
+
+	// Culture: kinds shown by a piece
+	sotdae: 'sotdae',
+	giltshoes: 'gilt-shoes',
+	jang: 'jang-crocks',
+	bugyeong: 'bugyeong',
+	kofun: 'kofun-model',
+	stonemoundtombs: 'stone-mound-model',
+	steppedtombs: 'stepped-tomb-model',
+	stonepagoda: 'stone-pagoda-model',
+	buddhism: 'stone-pagoda-model',
+	baduk: 'baduk-board',
+	janggi: 'janggi-board',
+	polo: 'polo-stick',
+	gyuku: 'polo-stick',
+	gut: 'janggu',
+	musok: 'paljuryeong',
+	cheongun: 'pole-top-bells',
+	sinji: 'bronze-daggers',
+	gaemamusa: 'rider-horn-cup',
+	horsesforthedead: 'rider-horn-cup',
+	helmets: 'silla-helm',
+	samjogo: 'sun-crow',
+	cheonbuin: 'mirror',
+	saja: 'reaper-gat',
+	gudeok: 'gudeok',
+	gyerimdagger: 'gyerim-dagger'
 };
+
+/** Pages shown by another piece until the hall has their own: the piece does not open them. */
+export const STAND_INS = new Set(['sword-fish', 'sword-kangrim']);

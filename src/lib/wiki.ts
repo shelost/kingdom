@@ -2171,7 +2171,8 @@ const SHELF_OF_ID: Record<string, CultureShelf> = {
 	gut: 'rite',
 	ropeyouths: 'custom',
 	incenseburner: 'relic',
-	wheelcup: 'relic'
+	wheelcup: 'relic',
+	gyerimdagger: 'relic'
 };
 
 /**
