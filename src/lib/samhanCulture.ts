@@ -48,6 +48,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('rite', {
 		id: 'sodo',
+		sphere: ['korea'],
 		name: 'Sodo',
 		korean: '소도',
 		hanja: '蘇塗',
@@ -99,6 +100,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('rite', {
 		id: 'sotdae',
+		sphere: ['korea'],
 		name: 'Sotdae',
 		korean: '솟대',
 		ideaFaith: 'musok',
@@ -123,6 +125,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('rite', {
 		id: 'wingsforthedead',
+		sphere: ['korea'],
 		name: 'Wings for the Dead',
 		korean: '큰 새의 깃',
 		ideaFaith: 'musok',
@@ -135,6 +138,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('dress', {
 		id: 'beadsovergold',
+		sphere: ['korea'],
 		name: 'Beads over Gold',
 		korean: '구슬',
 		hanja: '瓔珠',
@@ -147,6 +151,7 @@ export const SAMHAN_CULTURE: Person[] = [
 	}),
 	custom('hair', {
 		id: 'pyeondu',
+		sphere: ['korea'],
 		name: 'The Bound Head',
 		korean: '편두',
 		hanja: '褊頭',

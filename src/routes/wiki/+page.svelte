@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
+	import ModelThumb from '$lib/components/ModelThumb.svelte';
 	import { page } from '$app/state';
 	import { pushState, replaceState, afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -58,6 +59,7 @@
 		powerOf,
 		groupByObjectKind,
 		groupByCultureKind,
+		cultureSphereTag,
 		groupPlaces,
 		groupPeoples,
 		foldWikiKind,
@@ -1304,10 +1306,11 @@
 								cardKind === 'concept' && conceptKindOf(p) === 'belief'
 									? originCivilizationOf(p)
 									: undefined}
+							{@const sphereTag = cardKind === 'culture' ? cultureSphereTag(p, koMode ? 'ko' : 'en') : undefined}
 							{@const originTag = originCiv
 								? originLabelOf(p, koMode ? 'ko' : 'en')
-								: undefined}
-							{@const originTint = originCiv?.color}
+								: sphereTag?.label}
+							{@const originTint = originCiv?.color ?? sphereTag?.color}
 							{@const bondStill =
 								cardKind === 'relationship' && !p.avatar ? bondStillOf(p) : undefined}
 							{@const monarch = isMonarch(p)}
@@ -1670,7 +1673,11 @@
 											</span>
 										{/if}
 									{/if}
-									{#if isShowcase && (showcaseArt || !roster.length)}
+									{#if p.model}
+										<span class={['avatar', 'model-avatar', { 'model-showcase': isShowcase }]} aria-hidden="true">
+											<ModelThumb id={p.model} fallback={art ?? undefined} />
+										</span>
+									{:else if isShowcase && (showcaseArt || !roster.length)}
 										<span
 											class="showcase"
 											class:showcase-flag={cardKind === 'nation' && !!flagArt && !peopleCover}
@@ -2914,7 +2921,17 @@
 
 	/* Portrait frame (2:3) — match asset ratio so full figure fits, no square crop. */
 
-	.avatar {
+.model-avatar {
+		padding: 0;
+		background: #1b1815;
+	}
+	.model-avatar.model-showcase {
+		width: 100%;
+		aspect-ratio: auto;
+		align-self: stretch;
+	}
+
+		.avatar {
 		display: grid;
 		place-items: center;
 		flex-shrink: 0;

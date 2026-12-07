@@ -30,6 +30,7 @@ export const CULTURE: Person[] = [
 	// ── Hair and body ────────────────────────────────────────────────────────────
 	c('hair', {
 		id: 'sangtu',
+		sphere: ['korea'],
 		name: 'Sangtu',
 		korean: '상투',
 		hanja: '髻',
@@ -45,6 +46,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'braidedhair',
+		sphere: ['korea'],
 		name: 'The Wound Braid',
 		korean: '얹은머리',
 		hanja: '辮髮繞頭',
@@ -60,6 +62,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'faji',
+		sphere: ['china'],
 		name: 'Faji',
 		korean: '발계',
 		hanja: '髮髻',
@@ -75,6 +78,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'mizura',
+		sphere: ['japan'],
 		name: 'Mizura',
 		korean: '미즈라',
 		hanja: '美豆良',
@@ -90,6 +94,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('hair', {
 		id: 'tattoo',
+		sphere: ['korea', 'japan'],
 		name: 'The Tattooed South',
 		korean: '문신',
 		hanja: '文身',
@@ -106,6 +111,7 @@ export const CULTURE: Person[] = [
 	// ── Dress ────────────────────────────────────────────────────────────────────
 	c('dress', {
 		id: 'baegui',
+		sphere: ['korea'],
 		name: 'White Clothes',
 		korean: '백의',
 		hanja: '白衣',
@@ -121,6 +127,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'jeogoribaji',
+		sphere: ['korea'],
 		name: 'Jacket and Trousers',
 		korean: '저고리·바지',
 		hanja: '襦·袴',
@@ -136,6 +143,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'rankcolours',
+		sphere: ['korea', 'china', 'japan'],
 		name: 'The Colours of Rank',
 		korean: '공복의 빛깔',
 		hanja: '公服色',
@@ -151,6 +159,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'tangdress',
+		sphere: ['korea', 'china'],
 		name: 'Tang Dress at Silla’s Court',
 		korean: '중국 의관',
 		hanja: '中朝衣冠',
@@ -166,6 +175,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('dress', {
 		id: 'yamatodress',
+		sphere: ['japan'],
 		name: 'Yamato Court Dress',
 		korean: '아스카의 옷',
 		hanja: '冠位十二階',
@@ -183,6 +193,7 @@ export const CULTURE: Person[] = [
 	// ── Arms ─────────────────────────────────────────────────────────────────────
 	c('arms', {
 		id: 'hwandudaedo',
+		sphere: ['korea'],
 		name: 'The Ring-Pommel Sword',
 		korean: '환두대도',
 		hanja: '環頭大刀',
@@ -198,6 +209,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'dao',
+		sphere: ['china'],
 		name: 'Dao',
 		korean: '도',
 		hanja: '刀',
@@ -213,6 +225,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'chokuto',
+		sphere: ['japan'],
 		name: 'Chokutō',
 		korean: '직도',
 		hanja: '直刀',
@@ -227,6 +240,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'sevenstarsblade',
+		sphere: ['korea', 'china', 'japan'],
 		name: 'The Seven Stars on the Blade',
 		korean: '칠성검',
 		hanja: '七星劍',
@@ -241,6 +255,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'maekgung',
+		sphere: ['korea'],
 		name: 'The Maek Bow',
 		korean: '맥궁',
 		hanja: '貊弓',
@@ -256,6 +271,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('arms', {
 		id: 'gaemamusa',
+		sphere: ['korea'],
 		name: 'Gaema Musa',
 		korean: '개마무사',
 		hanja: '鎧馬武士',
@@ -273,6 +289,7 @@ export const CULTURE: Person[] = [
 	// ── Rites ────────────────────────────────────────────────────────────────────
 	c('rite', {
 		id: 'heavenfestivals',
+		sphere: ['korea'],
 		name: 'The Heaven Festivals',
 		korean: '제천행사',
 		hanja: '祭天',
@@ -287,6 +304,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('rite', {
 		id: 'goindol',
+		sphere: ['korea'],
 		name: 'Dolmens',
 		korean: '고인돌',
 		hanja: '支石墓',
@@ -301,6 +319,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('rite', {
 		id: 'eggbirth',
+		sphere: ['korea'],
 		name: 'Founders Born of Eggs',
 		korean: '난생 신화',
 		hanja: '卵生',
@@ -315,6 +334,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('rite', {
 		id: 'giltshoes',
+		sphere: ['korea', 'japan'],
 		name: 'Gilt Shoes for the Dead',
 		korean: '금동신발',
 		hanja: '金銅履',
@@ -332,6 +352,7 @@ export const CULTURE: Person[] = [
 	// ── Customs ──────────────────────────────────────────────────────────────────
 	c('custom', {
 		id: 'bonhyang',
+		sphere: ['korea', 'china'],
 		name: 'Bonhyang',
 		korean: '본향',
 		hanja: '本鄕',
@@ -346,6 +367,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'seook',
+		sphere: ['korea'],
 		name: 'The Son-in-Law’s House',
 		korean: '서옥제',
 		hanja: '壻屋',
@@ -360,6 +382,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'levirate',
+		sphere: ['korea'],
 		name: 'The Brother’s Widow',
 		korean: '형사취수',
 		hanja: '兄死妻嫂',
@@ -374,6 +397,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('custom', {
 		id: 'ssireum',
+		sphere: ['korea', 'china', 'japan'],
 		name: 'Ssireum',
 		korean: '씨름',
 		hanja: '角抵',
@@ -391,6 +415,7 @@ export const CULTURE: Person[] = [
 	// ── House and table ──────────────────────────────────────────────────────────
 	c('home', {
 		id: 'ondol',
+		sphere: ['korea'],
 		name: 'Gudeul',
 		korean: '구들',
 		hanja: '溫突',
@@ -405,6 +430,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('home', {
 		id: 'bugyeong',
+		sphere: ['korea'],
 		name: 'Bugyeong',
 		korean: '부경',
 		hanja: '桴京',
@@ -419,6 +445,7 @@ export const CULTURE: Person[] = [
 	}),
 	c('home', {
 		id: 'jang',
+		sphere: ['korea', 'china'],
 		name: 'Jang and the Crock',
 		korean: '장',
 		hanja: '醬',

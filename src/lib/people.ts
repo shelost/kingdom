@@ -17,6 +17,7 @@ import { INSTRUMENTS } from '$lib/instruments';
 import { CLOTHING } from '$lib/clothing';
 import { RELICS } from '$lib/relics';
 import { CULTURE } from '$lib/culture';
+import { HALL_MODEL } from '$lib/hallModels';
 import { SAMHAN_CULTURE } from '$lib/samhanCulture';
 import { EVENT_PROFILES } from '$lib/events';
 import { CIVILIZATIONS } from '$lib/civilizations';
@@ -258,6 +259,14 @@ export interface Person {
 	ideaBook?: 'kfa' | 'tgk';
 	/** Culture shelf: hair and body, dress, arms, rites, customs, house and table. */
 	cultureKind?: 'hair' | 'dress' | 'arms' | 'rite' | 'custom' | 'home';
+	/**
+	 * Culture shelf: whose it is. One entry means that people's alone among the three
+	 * (Korea = the Samhan kingdoms); more than one means shared. Set honestly: the entry's
+	 * `nature` says where the line is not clean.
+	 */
+	sphere?: ('korea' | 'china' | 'japan')[];
+	/** A relic-hall piece id: the card shows the real 3D piece, turning on hover (`hallModels.ts`). */
+	model?: string;
 	/**
 	 * Flower shelf: `revive` = the six that raise the dead;
 	 * `curse` = laugh / weep / fight / flame / rich / kind / ruin;
@@ -17749,6 +17758,7 @@ function withProfileMeta(p: Person): Person {
 	const poster = POSTERS_BY_ID[p.id];
 	const stills = STILLS_BY_ID[p.id];
 	let next = p;
+	if (HALL_MODEL[p.id] && !p.model) next = { ...next, model: HALL_MODEL[p.id] };
 	if (extraTags?.length) {
 		next = { ...next, tags: [...new Set([...(next.tags ?? []), ...extraTags])] };
 	}

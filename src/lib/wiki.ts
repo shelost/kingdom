@@ -393,7 +393,11 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'arms', en: 'Arms', ko: '무기', icon: 'swords' },
 		{ id: 'rite', en: 'Rites', ko: '제의', icon: 'candle' },
 		{ id: 'custom', en: 'Customs', ko: '풍속', icon: 'diversity_1' },
-		{ id: 'home', en: 'House & table', ko: '살림', icon: 'cottage' }
+		{ id: 'home', en: 'House & table', ko: '살림', icon: 'cottage' },
+		{ id: 'sphere-korea', en: 'Korean', ko: '한국', icon: 'flag' },
+		{ id: 'sphere-china', en: 'Chinese', ko: '중국', icon: 'flag' },
+		{ id: 'sphere-japan', en: 'Japanese', ko: '일본', icon: 'flag' },
+		{ id: 'sphere-shared', en: 'Shared', ko: '공유', icon: 'join' }
 	],
 	flower: [
 		{ id: 'revive', en: 'Resurrection', ko: '환생', icon: 'spa' },
@@ -691,6 +695,7 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 		case 'object':
 			return objectKindOf(p) === sub;
 		case 'culture':
+			if (sub.startsWith('sphere-')) return cultureSphereOf(p) === sub.slice(7);
 			return p.cultureKind === sub;
 		case 'flower':
 			return flowerKindOf(p) === sub;
@@ -2083,6 +2088,28 @@ const OBJECT_KIND_LABEL: Record<ObjectKind, { en: string; ko: string }> = {
 	clothing: { en: 'Clothing', ko: '옷과 관' },
 	relic: { en: 'Relics', ko: '장승·유물' }
 };
+
+const SPHERE_LABEL = {
+	korea: { en: 'Korean', ko: '한국', short: 'Korea', color: '#2f5fb3' },
+	china: { en: 'Chinese', ko: '중국', short: 'China', color: '#b8322a' },
+	japan: { en: 'Japanese', ko: '일본', short: 'Japan', color: '#8a3f8f' }
+} as const;
+
+/** Whose a culture entry is: one people's alone, or `shared`. */
+export function cultureSphereOf(p: Person): 'korea' | 'china' | 'japan' | 'shared' | undefined {
+	const s = p.sphere;
+	if (!s?.length) return undefined;
+	return s.length === 1 ? s[0] : 'shared';
+}
+
+/** The tag a culture card wears: "Korean", or "Shared · Korea, China". */
+export function cultureSphereTag(p: Person, lang: 'en' | 'ko' = 'en'): { label: string; color: string } | undefined {
+	const s = p.sphere;
+	if (!s?.length) return undefined;
+	if (s.length === 1) return { label: SPHERE_LABEL[s[0]][lang], color: SPHERE_LABEL[s[0]].color };
+	const names = s.map((x) => (lang === 'ko' ? SPHERE_LABEL[x].ko : SPHERE_LABEL[x].short)).join(lang === 'ko' ? '·' : ', ');
+	return { label: lang === 'ko' ? `공유 · ${names}` : `Shared · ${names}`, color: '#7d776b' };
+}
 
 export type CultureKind = NonNullable<Person['cultureKind']>;
 const CULTURE_KIND_ORDER: CultureKind[] = ['hair', 'dress', 'arms', 'rite', 'custom', 'home'];

@@ -1,0 +1,117 @@
+/**
+ * Hall pieces as wiki thumbnails. One WebGL renderer for the whole page draws a piece from the
+ * relic hall (the real model, built by the same `make` the hall uses) and copies the frame into
+ * each card's own 2D canvas. A grid of thirty cards holds one GL context, not thirty: browsers
+ * keep only about sixteen (see `renderer.ts`).
+ *
+ * Loaded by dynamic import from `ModelThumb.svelte`, so three.js and the hall's builders never
+ * ship with the wiki bundle until a card that has a model scrolls into view.
+ */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { relic } from '$lib/stage/build/crownHall';
+import { crownMaterials } from '$lib/stage/build/crownModels';
+import { relicMaterials, type RelicMats } from '$lib/stage/build/relicModels';
+import { surfaceKit } from '$lib/stage/build/relicSurface';
+
+let renderer: THREE.WebGLRenderer | null = null;
+let scene: THREE.Scene;
+let camera: THREE.PerspectiveCamera;
+let mats: RelicMats;
+const pieces = new Map<string, { group: THREE.Group; radius: number }>();
+
+function setup(): boolean {
+	if (renderer) return true;
+	try {
+		renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+	} catch {
+		return false;
+	}
+	renderer.setPixelRatio(1);
+	renderer.outputColorSpace = THREE.SRGBColorSpace;
+	renderer.toneMapping = THREE.ACESFilmicToneMapping;
+	renderer.toneMappingExposure = 1.05;
+	scene = new THREE.Scene();
+	const pmrem = new THREE.PMREMGenerator(renderer);
+	scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+	scene.environmentIntensity = 0.9;
+	pmrem.dispose();
+	const key = new THREE.DirectionalLight('#fff4e0', 2.2);
+	key.position.set(2, 3, 4);
+	const rim = new THREE.DirectionalLight('#cfe0ff', 1.2);
+	rim.position.set(-3, 1.5, -2);
+	scene.add(key, rim, new THREE.AmbientLight('#ffffff', 0.35));
+	camera = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
+	const kit = surfaceKit();
+	mats = relicMaterials(crownMaterials(kit), kit);
+	return true;
+}
+
+/** The piece, centred on the origin and stood upright, with its bounding radius. */
+function piece(id: string): { group: THREE.Group; radius: number } | null {
+	const have = pieces.get(id);
+	if (have) return have;
+	let built: THREE.Group;
+	try {
+		const ex = relic(id);
+		built = ex.make(mats);
+		built.scale.setScalar(ex.height ? 1 : (ex.scale ?? 1));
+	} catch {
+		return null;
+	}
+	const holder = new THREE.Group();
+	holder.add(built);
+	const box = new THREE.Box3().setFromObject(built);
+	const centre = box.getCenter(new THREE.Vector3());
+	built.position.sub(centre);
+	const size = box.getSize(new THREE.Vector3());
+	// a long thing lying down (a drawn bow, a chariot pole) still turns about the vertical
+	const radius = Math.max(size.x, size.y, size.z) / 2 || 1;
+	const out = { group: holder, radius };
+	pieces.set(id, out);
+	return out;
+}
+
+/** Whether the hall has a piece by this id. */
+export function hasPiece(id: string): boolean {
+	try {
+		relic(id);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * Draw piece `id` into `target`, turned `turn` radians about the vertical and lifted by `lift`
+ * (a fraction of its size). Returns false when WebGL or the piece is not there.
+ */
+export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, lift = 0): boolean {
+	if (!setup() || !renderer) return false;
+	const p = piece(id);
+	if (!p) return false;
+	const w = target.width;
+	const h = target.height;
+	if (!w || !h) return false;
+	if (renderer.domElement.width !== w || renderer.domElement.height !== h) renderer.setSize(w, h, false);
+	camera.aspect = w / h;
+	// frame the whole turning piece: its radius fits the narrower side, with a margin
+	const fov = THREE.MathUtils.degToRad(camera.fov);
+	const fit = camera.aspect < 1 ? p.radius / camera.aspect : p.radius;
+	const dist = (fit * 1.18) / Math.tan(fov / 2);
+	camera.position.set(0, p.radius * 0.18, dist);
+	camera.lookAt(0, 0, 0);
+	camera.near = dist / 50;
+	camera.far = dist * 4;
+	camera.updateProjectionMatrix();
+	p.group.rotation.y = turn;
+	p.group.position.y = lift * p.radius;
+	scene.add(p.group);
+	renderer.render(scene, camera);
+	scene.remove(p.group);
+	const ctx = target.getContext('2d');
+	if (!ctx) return false;
+	ctx.clearRect(0, 0, w, h);
+	ctx.drawImage(renderer.domElement, 0, 0);
+	return true;
+}
