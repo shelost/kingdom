@@ -510,7 +510,84 @@ function noise(x: number, y: number, z: number, seed: number): number {
 	return Math.sin(x * 3.1 + seed) * Math.cos(z * 2.7 - seed * 0.7) * 0.5 + Math.sin(y * 4.3 + z * 1.9 + seed * 1.3) * 0.3 + Math.sin(x * 9.7 + y * 7.1 + z * 8.3 + seed * 2.1) * 0.2;
 }
 
-const stoneMat = (color: string) => std(color, 0.92);
+const TEX = new Map<string, THREE.CanvasTexture>();
+const texOnce = (key: string, make: () => THREE.CanvasTexture): THREE.CanvasTexture => {
+	let t = TEX.get(key);
+	if (!t) TEX.set(key, (t = make()));
+	return t;
+};
+/** Grey grain for stone: flecks of dark and light mineral and a few glints, used as colour and as relief. */
+const grainTex = () =>
+	texOnce('grain', () =>
+		painted(
+			256,
+			256,
+			(c, w) => {
+				c.fillStyle = '#c9c6c0';
+				c.fillRect(0, 0, w, w);
+				let s = 7;
+				const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+				for (let i = 0; i < 5200; i++) {
+					const v = r();
+					c.fillStyle = v < 0.5 ? `rgba(40,38,36,${0.1 + r() * 0.3})` : v < 0.93 ? `rgba(255,252,245,${0.1 + r() * 0.3})` : `rgba(120,90,70,${0.2 + r() * 0.3})`;
+					const d = 0.6 + r() * 2.2;
+					c.fillRect(r() * w, r() * w, d, d * (0.6 + r()));
+				}
+				// soft stains, so no two faces are the same grey
+				for (let i = 0; i < 26; i++) {
+					c.fillStyle = r() < 0.5 ? `rgba(60,58,50,${0.04 + r() * 0.06})` : `rgba(255,255,250,${0.04 + r() * 0.05})`;
+					c.beginPath();
+					c.arc(r() * w, r() * w, 10 + r() * 50, 0, Math.PI * 2);
+					c.fill();
+				}
+			},
+			[1, 1]
+		)
+	);
+/** Stone: matt, grained and a little rough to the light, never a flat white. */
+const stoneMat = (color: string): THREE.MeshStandardMaterial => {
+	const m = std(color, 0.94);
+	m.color.multiplyScalar(0.78);
+	m.map = grainTex();
+	m.bumpMap = grainTex();
+	m.bumpScale = 0.6;
+	return m;
+};
+/** Dressed stone laid in courses: `rows` courses with staggered joints `cols` blocks long, cut into the grain. */
+const ashlarMat = (color: string, cols: number, rows: number): THREE.MeshStandardMaterial => {
+	const tex = texOnce(`ashlar:${cols}:${rows}`, () =>
+		painted(512, 256, (c, w, h) => {
+			c.drawImage(grainTex().image as HTMLCanvasElement, 0, 0, w, h);
+			let s = cols * 31 + rows;
+			const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+			for (let j = 0; j < rows; j++) {
+				const y0 = (j / rows) * h;
+				for (let i = 0; i < cols; i++) {
+					// each block a shade of its own
+					c.fillStyle = r() < 0.5 ? `rgba(30,28,24,${r() * 0.12})` : `rgba(255,255,250,${r() * 0.1})`;
+					c.fillRect(((i + (j % 2) * 0.5) / cols) * w, y0, w / cols, h / rows);
+				}
+				c.strokeStyle = 'rgba(28,25,22,0.75)';
+				c.lineWidth = 2.2;
+				c.beginPath();
+				c.moveTo(0, y0);
+				c.lineTo(w, y0);
+				for (let i = 0; i <= cols; i++) {
+					const x = ((i + (j % 2) * 0.5) / cols) * w + (r() - 0.5) * 4;
+					c.moveTo(x, y0);
+					c.lineTo(x, y0 + h / rows);
+				}
+				c.stroke();
+			}
+		})
+	);
+	const m = std(color, 0.93);
+	m.color.multiplyScalar(0.8);
+	m.map = tex;
+	m.bumpMap = tex;
+	m.bumpScale = 1.1;
+	return m;
+};
 
 /** The Yearning Stone of Chisul: a standing rock the height of a woman, grass at its foot, facing the sea. */
 export function yearningStone(_mats: RelicMats): THREE.Group {
@@ -717,114 +794,340 @@ function board(g: THREE.Group, w: number, d: number) {
 	g.add(mesh(new THREE.BoxGeometry(w, 0.03, d), woodMat('#4a3220', '#1f120a', 0.6, 41), 0, 0.015, 0));
 }
 
-const turf = () => std('#5d7a3c', 0.95);
+/** Mown turf: short grass in many greens, with a nap the light catches. */
+const turf = (): THREE.MeshStandardMaterial => {
+	const tex = texOnce('turf', () =>
+		painted(
+			256,
+			256,
+			(c, w) => {
+				c.fillStyle = '#55703a';
+				c.fillRect(0, 0, w, w);
+				let s = 19;
+				const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+				for (let i = 0; i < 7000; i++) {
+					const v = r();
+					c.strokeStyle = v < 0.4 ? `rgba(38,60,26,${0.25 + r() * 0.35})` : v < 0.85 ? `rgba(120,150,70,${0.2 + r() * 0.3})` : `rgba(170,160,90,${0.15 + r() * 0.25})`;
+					c.lineWidth = 0.7;
+					const x = r() * w;
+					const y = r() * w;
+					c.beginPath();
+					c.moveTo(x, y);
+					c.lineTo(x + (r() - 0.5) * 3, y - 2 - r() * 4);
+					c.stroke();
+				}
+			},
+			[3, 3]
+		)
+	);
+	const m = std('#ffffff', 0.97);
+	m.map = tex;
+	m.bumpMap = tex;
+	m.bumpScale = 0.8;
+	return m;
+};
+/** The ground a model stands in: turf or gravel laid over the board, a hair inside its edge. */
+function ground(g: THREE.Group, w: number, d: number, mat: THREE.Material) {
+	const p = mesh(new THREE.BoxGeometry(w - 0.02, 0.006, d - 0.02), mat, 0, 0.033, 0);
+	p.castShadow = false;
+	g.add(p);
+}
 
 /** The keyhole mound (前方後円墳) of Yamato, as a model at 1 : 1000: a round mound and a square fore-mound in a moat. */
 export function kofunModel(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-kofun';
 	board(g, 0.7, 0.5);
-	const water = phys({ color: '#3d6a7a', roughness: 0.1, clearcoat: 1 });
+	ground(g, 0.7, 0.5, turf());
+	const water = phys({ color: '#24424c', roughness: 0.06, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 });
 	const outline = new THREE.Shape();
 	outline.absarc(-0.08, 0, 0.17, Math.PI * 0.3, -Math.PI * 0.3, false);
 	outline.lineTo(0.26, -0.15);
 	outline.lineTo(0.26, 0.15);
 	outline.closePath();
-	const moat = mesh(new THREE.ShapeGeometry(outline, 32), water, 0, 0.031, 0);
+	const moat = mesh(new THREE.ShapeGeometry(outline, 48), water, 0, 0.0368, 0);
 	moat.rotation.x = -Math.PI / 2;
-	moat.scale.setScalar(1.15);
+	moat.scale.setScalar(1.17);
+	moat.castShadow = false;
 	g.add(moat);
-	// three terraces, each a little smaller, the round one taller
+	// three terraces, each a little smaller; their slopes are faced with river stones (葺石), their flats are turf
+	const pebble = stoneMat('#b7b0a2');
+	const clay = std('#a5593a', 0.85);
+	const edge = outline.getPoints(40);
 	for (let k = 0; k < 3; k++) {
-		const s = 1 - k * 0.22;
-		const t = mesh(new THREE.ExtrudeGeometry(outline, { depth: 0.022, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.008, curveSegments: 32 }), turf(), 0, 0.032 + k * 0.03, 0);
+		const sc = 1 - k * 0.22;
+		const t = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: 0.02, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.009, bevelSegments: 3, curveSegments: 48 }), [turf(), pebble]);
+		t.position.set(0, 0.036 + k * 0.03, 0);
+		t.castShadow = t.receiveShadow = true;
 		t.rotation.x = -Math.PI / 2;
-		t.scale.set(s * 0.9, s * 0.9, 1);
-		t.position.x = (1 - s) * 0.03;
+		t.scale.set(sc * 0.9, sc * 0.9, 1);
+		t.position.x = (1 - sc) * 0.03;
 		g.add(t);
+		// haniwa: a row of clay cylinders standing shoulder to shoulder round the edge of each terrace
+		const n = edge.length;
+		const pots = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0021, 0.0024, 0.007, 6), clay, n * 3);
+		const m4 = new THREE.Matrix4();
+		let c = 0;
+		for (let i = 0; i < n; i++) {
+			const a2 = edge[i];
+			const b2 = edge[(i + 1) % n];
+			for (let j = 0; j < 3; j++) {
+				const u = j / 3;
+				const x = (a2.x + (b2.x - a2.x) * u) * sc * 0.9 * 0.97 + (1 - sc) * 0.03;
+				const z = -(a2.y + (b2.y - a2.y) * u) * sc * 0.9 * 0.97;
+				m4.makeTranslation(x, 0.036 + k * 0.03 + 0.031, z);
+				pots.setMatrixAt(c++, m4);
+			}
+		}
+		pots.castShadow = true;
+		g.add(pots);
 	}
-	const top = mesh(new THREE.SphereGeometry(0.08, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), turf(), -0.06, 0.11, 0);
-	top.scale.y = 0.5;
+	const top = mesh(new THREE.SphereGeometry(0.08, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), turf(), -0.06, 0.122, 0);
+	top.scale.y = 0.42;
 	g.add(top);
+	// the fore-mound's own low rise, and the bridge of earth across the moat
+	const fore = mesh(new THREE.BoxGeometry(0.07, 0.012, 0.12), turf(), 0.13, 0.128, 0);
+	g.add(fore);
+	g.add(mesh(new THREE.BoxGeometry(0.05, 0.004, 0.03), turf(), 0.315, 0.038, 0));
 	return g;
 }
 
-/** Silla's stone-mound tombs (적석목곽분) at Gyeongju, as a model at 1 : 500: the twin mound of Hwangnam Daechong, one half cut away. */
+/** Silla's stone-mound tombs (적석목곽분) at Gyeongju, as a model at 1 : 500: the twin mound of Hwangnam Daechong, a quarter of one cut away. */
 export function stoneMoundModel(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-stone-mound';
 	board(g, 0.72, 0.46);
-	for (const [x, r] of [[-0.12, 0.17], [0.13, 0.16]] as const) {
-		const dome = mesh(new THREE.SphereGeometry(r, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), turf(), x, 0.03, 0);
-		dome.scale.y = 0.55;
-		g.add(dome);
+	ground(g, 0.72, 0.46, turf());
+	const grass = turf();
+	grass.side = THREE.DoubleSide;
+	const R = 0.17;
+	const K = 0.55;
+	// the south mound, whole
+	const whole = mesh(new THREE.SphereGeometry(0.16, 56, 24, 0, Math.PI * 2, 0, Math.PI / 2), grass, 0.13, 0.034, 0);
+	whole.scale.y = K;
+	g.add(whole);
+	// the north mound with its front quarter lifted off: the turf and clay are only a skin over a hill of river stones
+	const cutM = mesh(new THREE.SphereGeometry(R, 56, 24, Math.PI / 2, Math.PI * 1.5, 0, Math.PI / 2), grass, -0.12, 0.034, 0);
+	cutM.scale.y = K;
+	g.add(cutM);
+	// the section, painted once: turf, a seal of clay, the heap of stones, and the wooden chamber on the ground
+	const section = painted(512, 512, (c, w, h) => {
+		c.clearRect(0, 0, w, h);
+		const arc = (r: number, fill: string) => {
+			c.fillStyle = fill;
+			c.beginPath();
+			c.moveTo(0, h);
+			c.ellipse(0, h, r * w, r * h, 0, -Math.PI / 2, 0);
+			c.closePath();
+			c.fill();
+		};
+		arc(1, '#4e6a36');
+		arc(0.965, '#8a5a3a');
+		arc(0.9, '#8d877c');
+		let s2 = 5;
+		const r = () => ((s2 = (s2 * 9301 + 49297) % 233280) / 233280);
+		for (let i = 0; i < 1500; i++) {
+			const a = r() * Math.PI * 0.5;
+			const d = Math.sqrt(r()) * 0.88;
+			const x = Math.cos(a) * d * w;
+			const y = h - Math.sin(a) * d * h;
+			const v = 110 + r() * 90;
+			c.fillStyle = `rgb(${v},${v - 6},${v - 16})`;
+			c.strokeStyle = 'rgba(30,26,22,0.6)';
+			c.beginPath();
+			c.ellipse(x, y, 5 + r() * 6, 4 + r() * 4, r() * 3, 0, Math.PI * 2);
+			c.fill();
+			c.stroke();
+		}
+		// the chamber: an outer and an inner box of timber, the coffin and the chest of grave goods inside
+		c.fillStyle = '#5a3c20';
+		c.fillRect(0, h * 0.72, w * 0.36, h * 0.28);
+		c.fillStyle = '#1c1410';
+		c.fillRect(0, h * 0.76, w * 0.32, h * 0.24);
+		c.fillStyle = '#7a5630';
+		c.fillRect(0, h * 0.86, w * 0.2, h * 0.14);
+		c.fillStyle = '#c9a43c';
+		c.fillRect(w * 0.03, h * 0.9, w * 0.06, h * 0.03);
+	});
+	const secMat = owned(new THREE.MeshStandardMaterial({ map: section, roughness: 0.9, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }));
+	for (const turn of [0, Math.PI / 2]) {
+		const face = mesh(new THREE.PlaneGeometry(R, R * K), secMat, 0, 0, 0);
+		face.geometry.translate(R / 2, (R * K) / 2, 0);
+		const holder = new THREE.Group();
+		holder.position.set(-0.12, 0.034, 0);
+		holder.rotation.y = -turn;
+		if (turn) face.scale.x = 1;
+		holder.add(face);
+		g.add(holder);
 	}
-	// the cut: the river stones heaped over the wooden chamber, and the chamber in the middle
-	const cut = mesh(new THREE.CircleGeometry(0.17, 32, 0, Math.PI), stoneMat('#a39a8c'), -0.12, 0.03, 0.001);
-	cut.scale.y = 0.55;
-	g.add(cut);
-	const chamber = mesh(new THREE.BoxGeometry(0.08, 0.035, 0.01), woodMat('#6a4a2a', '#2a180a', 0.8, 43), -0.12, 0.05, 0.004);
-	g.add(chamber);
-	for (let k = 0; k < 40; k++) g.add(mesh(new THREE.SphereGeometry(0.006 + (k % 3) * 0.002, 6, 5), stoneMat('#8f877a'), -0.12 + Math.sin(k * 7.3) * 0.13, 0.04 + Math.abs(Math.cos(k * 3.1)) * 0.05, 0.004));
+	// the floor of the opened quarter: the stones spilling, the chamber's lid
+	const cobble = stoneMat('#a39a8c');
+	for (let k = 0; k < 90; k++) {
+		const a = (Math.abs(Math.sin(k * 12.9898)) * Math.PI) / 2;
+		const d = 0.03 + Math.abs(Math.sin(k * 78.233)) * 0.12;
+		const st = mesh(new THREE.IcosahedronGeometry(0.004 + (k % 4) * 0.0012, 0), cobble, -0.12 + Math.cos(a) * d, 0.038, Math.sin(a) * d);
+		st.scale.y = 0.6;
+		g.add(st);
+	}
+	g.add(mesh(new THREE.BoxGeometry(0.06, 0.012, 0.05), woodMat('#6a4a2a', '#2a180a', 0.8, 43), -0.088, 0.041, 0.027));
+	// the kerb of stones round the foot of both mounds (호석)
+	for (const [cx, r2, from, to] of [
+		[-0.12, R + 0.004, Math.PI / 2, Math.PI * 2],
+		[0.13, 0.164, 0, Math.PI * 2]
+	] as const)
+		for (let a = from; a < to; a += 0.09) {
+			const x = cx + Math.cos(a) * r2;
+			const z = -Math.sin(a) * r2;
+			if (Math.hypot(x - (cx < 0 ? 0.13 : -0.12), z) < (cx < 0 ? 0.16 : R)) continue;
+			const st = mesh(new THREE.BoxGeometry(0.012, 0.007, 0.007), cobble, x, 0.039, z);
+			st.rotation.y = a + Math.PI / 2;
+			g.add(st);
+		}
 	return g;
 }
 
-/** Goguryeo's stepped stone tomb (Janggunchong, 장군총), as a model at 1 : 50: seven courses of dressed granite. */
+/** Goguryeo's stepped stone tomb (Janggunchong, 장군총), as a model at 1 : 50: seven tiers of dressed granite, great stones leaning on every side. */
 export function steppedTombModel(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-stepped-tomb';
 	board(g, 0.8, 0.8);
-	const granite = stoneMat('#a7a198');
+	const gravel = stoneMat('#8c8579');
+	(gravel.map = gravel.map!.clone()).repeat.set(6, 6);
+	gravel.map.wrapS = gravel.map.wrapT = THREE.RepeatWrapping;
+	gravel.map.needsUpdate = true;
+	ground(g, 0.8, 0.8, gravel);
 	const side = 31.6 / 50;
-	let y = 0.03;
+	let y = 0.036;
+	// a footing course wider than the first tier
+	g.add(mesh(new THREE.BoxGeometry(side + 0.03, 0.008, side + 0.03), ashlarMat('#a39c90', 14, 1), 0, y + 0.004, 0));
+	y += 0.008;
+	let doorY = 0;
 	for (let k = 0; k < 7; k++) {
-		const w = side * (1 - k * 0.1);
-		const h = (k ? 1.6 : 2.2) / 50;
-		g.add(mesh(new THREE.BoxGeometry(w, h, w), granite, 0, y + h / 2, 0));
+		const w = side * (1 - k * 0.092);
+		const h = (k ? 1.65 : 2.3) / 50;
+		// each tier is three or four courses of long blocks, every course set back a finger from the one below
+		const courses = k ? 3 : 4;
+		for (let c2 = 0; c2 < courses; c2++) {
+			const cw = w - c2 * 0.004;
+			g.add(mesh(new THREE.BoxGeometry(cw, h / courses, cw), ashlarMat('#a8a196', Math.max(4, Math.round(12 - k * 1.2)) + (c2 % 2), 1), 0, y + (c2 + 0.5) * (h / courses), 0));
+		}
+		if (k === 4) doorY = y + h * 0.5;
 		y += h;
 	}
-	// the great stones leaning on each side, three to a side
+	// the top: a low cap of earth and pebbles, and the sockets of a lost railing along its edge
+	const topW = side * (1 - 6 * 0.092);
+	const cap = mesh(new THREE.SphereGeometry(topW * 0.52, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2), gravel, 0, y, 0);
+	cap.scale.y = 0.16;
+	g.add(cap);
+	const hole = std('#14110f', 1);
+	for (let s = 0; s < 4; s++)
+		for (let i = -3; i <= 3; i++) {
+			const a = (s * Math.PI) / 2;
+			const r = topW / 2 - 0.008;
+			const hm = mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.002, 8), hole, Math.cos(a) * r - Math.sin(a) * i * (topW / 8), y + 0.0006, Math.sin(a) * r + Math.cos(a) * i * (topW / 8));
+			hm.castShadow = false;
+			g.add(hm);
+		}
+	// the great stones leaning on each side, three to a side, each a rough slab taller than a man
+	const boulder = stoneMat('#9a9488');
 	for (let s = 0; s < 4; s++)
 		for (let i = -1; i <= 1; i++) {
 			const a = (s * Math.PI) / 2;
-			const r = side / 2 + 0.02;
-			const st = mesh(new THREE.BoxGeometry(0.04, 0.1, 0.03), granite, Math.cos(a) * r + -Math.sin(a) * i * 0.18, 0.08, Math.sin(a) * r + Math.cos(a) * i * 0.18);
-			st.rotation.y = -a;
-			st.rotation.x = -0.2;
+			const r = side / 2 + 0.03;
+			const geo = new THREE.DodecahedronGeometry(1, 1);
+			const pos = geo.getAttribute('position');
+			for (let v = 0; v < pos.count; v++) {
+				const n2 = 1 + noise(pos.getX(v) * 2, pos.getY(v) * 2, pos.getZ(v) * 2, s * 3 + i) * 0.16;
+				pos.setXYZ(v, pos.getX(v) * n2, pos.getY(v) * n2, pos.getZ(v) * n2);
+			}
+			geo.computeVertexNormals();
+			const st = mesh(geo, boulder, Math.cos(a) * r - Math.sin(a) * i * 0.19, 0.036 + 0.05, Math.sin(a) * r + Math.cos(a) * i * 0.19);
+			st.scale.set(0.036 + (i ? 0 : 0.006), 0.062 + ((s + i + 4) % 3) * 0.006, 0.02);
+			st.rotation.order = 'YXZ';
+			st.rotation.y = -a + Math.PI / 2;
+			st.rotation.x = -0.24;
 			g.add(st);
 		}
-	// the burial chamber's door, high on the face
-	g.add(mesh(new THREE.BoxGeometry(0.05, 0.03, 0.01), std('#1a1714', 0.9), 0, y - 0.06, side * 0.36));
+	// the burial chamber's door, high on the fifth tier: jambs, a lintel, and the dark of the passage
+	const frame = ashlarMat('#b0a99d', 1, 1);
+	g.add(mesh(new THREE.BoxGeometry(0.052, 0.03, 0.012), std('#0d0b0a', 1), 0, doorY, (side * (1 - 4 * 0.092)) / 2 - 0.004));
+	for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.008, 0.032, 0.008), frame, sx * 0.03, doorY, (side * (1 - 4 * 0.092)) / 2 + 0.002));
+	g.add(mesh(new THREE.BoxGeometry(0.076, 0.007, 0.01), frame, 0, doorY + 0.019, (side * (1 - 4 * 0.092)) / 2 + 0.002));
+	// a companion tomb at the corner (배총): a small dolmen-like box of slabs
+	const small = stoneMat('#a09a8e');
+	const bx = side / 2 + 0.02;
+	g.add(mesh(new THREE.BoxGeometry(0.07, 0.008, 0.06), small, bx - 0.02, 0.07, -bx + 0.02));
+	for (const [dx, dz, w2, d2] of [[-0.028, 0, 0.008, 0.05], [0.028, 0, 0.008, 0.05], [0, -0.022, 0.05, 0.008]] as const) g.add(mesh(new THREE.BoxGeometry(w2, 0.03, d2), small, bx - 0.02 + dx, 0.051, -bx + 0.02 + dz));
 	return g;
+}
+
+/** A roof stone of a Baekje pagoda: thin and wide, its underside sloped, its four corners lifted lightly. */
+function roofStone(w: number, t: number, lift: number): THREE.BufferGeometry {
+	const geo = new THREE.BoxGeometry(w, t, w, 16, 1, 16);
+	const pos = geo.getAttribute('position');
+	for (let i = 0; i < pos.count; i++) {
+		const x = pos.getX(i) / (w / 2);
+		const z = pos.getZ(i) / (w / 2);
+		const corner = Math.pow(Math.abs(x) * Math.abs(z), 2.2);
+		const out = Math.max(Math.abs(x), Math.abs(z));
+		// the underside rises toward the eaves, so the slab thins to an edge; the corners turn up
+		const under = pos.getY(i) < 0 ? out * out * t * 0.55 : 0;
+		pos.setY(i, pos.getY(i) + under + corner * lift);
+	}
+	geo.computeVertexNormals();
+	return geo;
 }
 
 /** The five-storey stone pagoda of Jeongnimsa (정림사지 오층석탑), Buyeo, as a model at 1 : 10: thin wide roof stones over posts. */
 export function stonePagodaModel(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-stone-pagoda';
-	const granite = stoneMat('#b3ada2');
-	let y = 0;
-	// the two-tier base
-	g.add(mesh(new THREE.BoxGeometry(0.37, 0.04, 0.37), granite, 0, 0.02, 0));
-	g.add(mesh(new THREE.BoxGeometry(0.3, 0.06, 0.3), granite, 0, 0.07, 0));
-	y = 0.1;
+	const granite = stoneMat('#aca598');
+	const panel = stoneMat('#a29b8e');
+	// the ground stone and the low base: a foot slab, face stones between corner and middle posts, a cover slab
+	g.add(mesh(new THREE.BoxGeometry(0.4, 0.014, 0.4), ashlarMat('#a49d90', 6, 1), 0, 0.007, 0));
+	g.add(mesh(new THREE.BoxGeometry(0.33, 0.012, 0.33), granite, 0, 0.02, 0));
+	g.add(mesh(new THREE.BoxGeometry(0.29, 0.05, 0.29), panel, 0, 0.051, 0));
+	for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) g.add(mesh(new THREE.BoxGeometry(0.02, 0.05, 0.02), granite, x * 0.14, 0.051, z * 0.14));
+	g.add(mesh(new THREE.BoxGeometry(0.34, 0.012, 0.34), granite, 0, 0.082, 0));
+	let y = 0.088;
 	for (let k = 0; k < 5; k++) {
-		const s = 1 - k * 0.1;
-		const body = (k ? 0.06 : 0.11) * s;
-		const w = 0.2 * s;
-		g.add(mesh(new THREE.BoxGeometry(w, body, w), granite, 0, y + body / 2, 0));
-		// corner posts, a little entasis
-		for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(mesh(new THREE.CylinderGeometry(0.008 * s, 0.009 * s, body, 8), granite, (x * w) / 2, y + body / 2, (z * w) / 2));
+		const s = 1 - k * 0.095;
+		const body = (k ? 0.05 : 0.12) * (k ? s : 1);
+		const w = 0.19 * s;
+		// the body: face stones set back between corner posts that swell a little toward the foot
+		g.add(mesh(new THREE.BoxGeometry(w - 0.006, body, w - 0.006), panel, 0, y + body / 2, 0));
+		for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+			const post = mesh(new THREE.BoxGeometry(0.016 * s, body, 0.016 * s, 1, 6, 1), granite, (x * (w - 0.012 * s)) / 2, y + body / 2, (z * (w - 0.012 * s)) / 2);
+			const pp = post.geometry.getAttribute('position');
+			for (let i = 0; i < pp.count; i++) {
+				const t = pp.getY(i) / body + 0.5;
+				const k2 = 1 + 0.16 * (1 - t);
+				pp.setX(i, pp.getX(i) * k2);
+				pp.setZ(i, pp.getZ(i) * k2);
+			}
+			post.geometry.computeVertexNormals();
+			g.add(post);
+		}
+		// the first storey's face carries a faint cut panel where the inscription is
+		if (k === 0) g.add(mesh(new THREE.BoxGeometry(w * 0.5, body * 0.6, 0.002), stoneMat('#958e82'), 0, y + body / 2, w / 2 - 0.002));
 		y += body;
-		// the roof stone: wide, thin, its corners turned up a little
-		const rw = 0.36 * s;
-		const roof = mesh(new THREE.BoxGeometry(rw, 0.016, rw), granite, 0, y + 0.008, 0);
-		g.add(roof);
-		g.add(mesh(new THREE.BoxGeometry(rw * 0.86, 0.012, rw * 0.86), granite, 0, y + 0.022, 0));
-		y += 0.028;
+		// under the roof: a bearing stone and two courses stepping out, the stone memory of wooden brackets
+		g.add(mesh(new THREE.BoxGeometry(w + 0.012, 0.007, w + 0.012), granite, 0, y + 0.0035, 0));
+		g.add(mesh(new THREE.BoxGeometry(w + 0.04 * s, 0.007, w + 0.04 * s), granite, 0, y + 0.0105, 0));
+		y += 0.014;
+		const rw = 0.37 * s;
+		g.add(mesh(roofStone(rw, 0.016, 0.012 * s), granite, 0, y + 0.008, 0));
+		// and above it the seat for the next storey
+		g.add(mesh(new THREE.BoxGeometry(w * 1.12, 0.007, w * 1.12), granite, 0, y + 0.0195, 0));
+		y += 0.023;
 	}
-	// the finial's stump
-	g.add(mesh(new THREE.BoxGeometry(0.05, 0.03, 0.05), granite, 0, y + 0.015, 0));
+	// the finial: the dew basin (노반), the upturned bowl, and the stump of the mast
+	g.add(mesh(new THREE.BoxGeometry(0.056, 0.022, 0.056), granite, 0, y + 0.011, 0));
+	g.add(mesh(new THREE.BoxGeometry(0.068, 0.006, 0.068), granite, 0, y + 0.025, 0));
+	const bowl = mesh(new THREE.SphereGeometry(0.024, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), granite, 0, y + 0.028, 0);
+	g.add(bowl);
+	g.add(mesh(new THREE.CylinderGeometry(0.004, 0.006, 0.05, 10), granite, 0, y + 0.07, 0));
 	return g;
 }
 
