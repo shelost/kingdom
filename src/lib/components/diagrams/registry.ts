@@ -28,6 +28,7 @@ import TierLadder from './TierLadder.svelte';
 import KangrimRoad from './KangrimRoad.svelte';
 import Wives from './Wives.svelte';
 import SillaGovernment from './SillaGovernment.svelte';
+import CourtLayout from './CourtLayout.svelte';
 
 export interface DiagramProps {
 	step?: string;
@@ -79,5 +80,7 @@ export const DIAGRAMS: Record<string, Component<DiagramProps>> = {
 	/** Wang Geon's twenty-nine wives and the father of each house. */
 	wives: Wives,
 	/** Silla in 632: five rooms, none of them the parent of another. */
-	'silla-government': SillaGovernment
+	'silla-government': SillaGovernment,
+	/** A court at a great audience, from above (steps: silla · baekje · goguryeo · tang · yamato). */
+	'court-layout': CourtLayout
 };

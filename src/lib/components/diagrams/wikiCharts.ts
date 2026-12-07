@@ -14,6 +14,13 @@ export type WikiChartSpec = {
 };
 
 const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
+	rankcolours: [
+		{ diagram: 'court-layout', step: 'silla', title: 'Silla at the New Year audience · 신라 조원전', caption: 'Colour follows bone: only True Bone reaches purple. The king’s red and the Council’s white overcoat are ours; the scale is Beopheung’s.', ko: '빛깔은 뼈를 따른다. 자색은 진골만. 왕의 붉은 옷과 화백의 흰 겉옷은 우리 것이고, 등급의 빛깔은 법흥왕의 것이다.' },
+		{ diagram: 'court-layout', step: 'baekje', title: 'Baekje in the South Hall · 백제 남당', caption: 'The king in purple with blue brocade trousers and gold flowers; his ministers in purple with silver flowers; belts in six colours below.', ko: '왕은 자포에 청금고, 금꽃. 좌평은 자색에 은꽃. 그 아래는 띠의 빛깔로 갈린다.' },
+		{ diagram: 'court-layout', step: 'goguryeo', title: 'Goguryeo in Pyongyang · 고구려', caption: 'Only the king wears five colours, under white gauze. Below him the cap is the code: blue gauze, then scarlet with two feathers.', ko: '왕만이 오색에 흰 비단관. 그 아래는 관이 등급이다: 청라관, 그다음 깃 둘 꽂은 비라관.' },
+		{ diagram: 'court-layout', step: 'tang', title: 'Tang in the Hall of the Supreme Ultimate · 당 태극전', caption: 'The emperor in red-yellow, the crown prince in crimson gauze, then purple, scarlet, green and blue down the nine ranks (630).', ko: '황제는 적황, 황태자는 강사포, 그 아래 아홉 품이 자·비·녹·청 (630년).' },
+		{ diagram: 'court-layout', step: 'yamato', title: 'Yamato at Oharida · 왜 오하리다궁', caption: 'The thirteen caps of 647, the year Chunchu came to Asuka: deep purple, light purple, true scarlet, dark blue, green.', ko: '춘추가 아스카에 온 647년의 열세 관: 심자, 천자, 진비, 감, 녹.' }
+	],
 	'nation-silla': [
 		{
 			diagram: 'silla-government',
