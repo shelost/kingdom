@@ -340,7 +340,8 @@ export function fuse(group: THREE.Object3D): THREE.Group {
 		if (!merged) continue;
 		const mesh = new THREE.Mesh(merged, mat);
 		mesh.castShadow = true;
-		mesh.receiveShadow = true;
+		// cel-painted skin takes no cast shadow (skinMaterial in bodyFace.ts)
+		mesh.receiveShadow = !mat.userData.flat;
 		out.add(mesh);
 	}
 	for (const o of keep) {

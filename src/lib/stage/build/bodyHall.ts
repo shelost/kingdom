@@ -3,7 +3,7 @@ import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName } from './attireBody';
-import { faceMeshes } from './bodyFace';
+import { faceMeshes, skinMaterial } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -131,8 +131,11 @@ const POSES: Record<string, Turns> = {
 	]
 };
 
-// warmer than the dressed mannequins' plaster: these are shown as people
-const TONE: Record<BodyKind, string> = { man: '#c58b64', woman: '#d39c7c', boy: '#cb926c', girl: '#d59f81' };
+// The flat peach of the concept art's skins (sampled there as #fcdcac for a man, #fce4bc for a woman), as it
+// comes out on the stage. The paint itself is paler: the stage's grade warms every light colour (it takes
+// about a quarter of the blue and a little green), so these land near #f7cd96 in a hall. They stay under the
+// brightness where the stage's bloom begins.
+const TONE: Record<BodyKind, string> = { man: '#eed8bf', woman: '#f1dfca', boy: '#efdac1', girl: '#f1dfca' };
 
 export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean };
 
@@ -141,23 +144,20 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 	const g = new THREE.Group();
 	const shape = bodyShapeOf(o.kind, o.build, o.height);
 	if (!shape) return g;
-	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, turns: o.pose ? POSES[o.pose] : undefined });
+	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined });
 	const tone = TONE[o.kind];
-	const skin = cached(m, `bare:${o.kind}`, () => {
-		const mat = new THREE.MeshStandardMaterial({ map: skinTexture(shape.woman, tone, o.kind), roughness: 0.62, metalness: 0 });
-		mat.userData.owned = true;
-		return mat;
-	});
+	const skin = cached(m, `bare:${o.kind}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind)));
 	const face = faceMeshes(m, body, o.kind, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl' });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
 	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
 		mesh.castShadow = true;
-		mesh.receiveShadow = true;
 		g.add(mesh);
 	}
 	// the drawn face: brows, lashes, lips and the warmth of the cheeks, laid on the front of the head as a second skin
 	if (face.paint) g.add(face.paint);
+	// and the whole body's inked outline
+	if (face.ink) g.add(face.ink);
 	// measured and baked at the hall's 1.72 m; shown at the body's own height
 	g.scale.setScalar(shape.stature / 1.72);
 	return g;
