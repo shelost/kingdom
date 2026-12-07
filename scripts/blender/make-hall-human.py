@@ -51,13 +51,16 @@ WHO = {
     "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0},
 }
 # The face. MakeHuman's own is a true likeness; the chronicle's people are drawn (the stills of
-# Hallakgungi set the look): larger almond eyes, more open and lifted a little at the outer corner, a
-# small soft nose, a small mouth with its corners just turned up, a narrower jaw and chin on an oval
-# head. These are MakeHuman's own detail targets, and none is a scale of the whole head: pushed hard and
+# Hallakgungi set the look, with the drawn faces of webtoon and animated film): a younger head, more
+# skull over a smaller face, larger almond eyes, more open and lifted a little at the outer corner, a
+# small soft nose, a small mouth with its corners just turned up, a short narrow chin on an oval head.
+# These are MakeHuman's own detail targets, and none is a scale of the whole head: pushed hard and
 # stacked, those are what deformed the first Hallakgungi. All stay within MakeHuman's own measure (1)
 # but one, the size of the eyes, which is carried past it on purpose: at its full measure the eye is a
 # fifth larger than life, and the drawn look wants more. It was checked from the front, the three-quarter
 # and the side at this size; the lids and sockets hold. "*-" is both sides.
+# This is the first of three layers. The loader then melts what relief is left into a simple surface and
+# opens the eyes wider still (drawnRaw in attireBody.ts), and the features are painted (bodyFace.ts).
 FACE = {
     # a child's eyes are large already; a man's are narrower than a woman's
     "eyes/*-eye-scale-incr": 1.5 if child else 1.5 if male else 2.0,
@@ -65,7 +68,7 @@ FACE = {
     "eyes/*-eye-bag-decr": 0.6,
     "eyes/*-eye-corner2-up": 0.4,
     "nose/nose-scale-horiz-decr": 0.4,
-    "nose/nose-scale-vert-decr": 0.15,
+    "nose/nose-scale-vert-decr": 0.35,
     "nose/nose-volume-decr": 0.45,
     "nose/nose-flaring-decr": 0.45,
     "mouth/mouth-scale-horiz-decr": 0.3,
@@ -73,7 +76,11 @@ FACE = {
     "mouth/mouth-upperlip-volume-decr": 0.35,
     "mouth/mouth-lowerlip-volume-decr": 0.35,
     "chin/chin-width-decr": 0.4,
+    "chin/chin-height-decr": 0.4,
     "head/head-oval": 0.4,
+    # a younger head: more skull over a smaller face, as a drawn face has at any age
+    "head/head-age-decr": 0.5,
+    "mouth/mouth-trans-up": 0.3,
     "cheek/*-cheek-volume-decr": 0.15,
     "expression/units/asian/mouth-corner-puller": 0.2,
 }

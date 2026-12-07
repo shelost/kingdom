@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
+import { faceMeshes } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
@@ -478,6 +479,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const arms: ArmPath[] = [];
 	const wristOf = { left: new THREE.Vector3(), right: new THREE.Vector3() };
 	let posed: PosedBody | null = null;
+	let facePaint: THREE.Mesh | null = null;
 	/** The arms as finally held, left then right, and the hand's length: where the palms come to. */
 	let finalAims: ArmAim[] = [];
 	let handLen = 0.18;
@@ -518,20 +520,22 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		}
 		finalAims = [aimOf(1, out), aimOf(-1, out)];
 		handLen = shape.hand;
-		posed = bodyPosed(shape, finalAims, { shod: true });
-		const tone = o.skin ?? (w ? '#ecccb6' : '#e3bfa3');
+		posed = bodyPosed(shape, finalAims, { shod: true, face: true });
+		const tone = o.skin ?? (w ? '#e2b89c' : '#d6a988');
 		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => {
 			const mat = new THREE.MeshStandardMaterial({ map: skinTexture(w, tone, shape.kind), roughness: 0.6, metalness: 0 });
 			mat.userData.owned = true;
 			return mat;
 		});
-		// a mannequin's face is blank: smoothed into the skull (see `blankFace`), no eyes, no brows, the lips painted out (see `skinTexture`)
-		for (const [geo, mat] of [[posed.skin, skinMat]] as [THREE.BufferGeometry, THREE.Material][]) {
-			const mesh = new THREE.Mesh(geo, mat);
+		// the face is drawn, as in the hall of bodies: painted eyes, and brows, lashes and lips on a second skin (`bodyFace.ts`).
+		// The brows take the colour of the hair. Only the comic pack's bodies are left a mannequin's blank face.
+		const face = faceMeshes(m, posed, shape.kind, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor });
+		for (const mesh of [new THREE.Mesh(posed.skin, skinMat), ...(posed.face ? [face.eyes] : [])]) {
 			mesh.userData.body = true;
 			mesh.castShadow = true;
 			own.add(mesh);
 		}
+		facePaint = posed.face ? face.paint : null;
 		posed.arms.forEach((j, i) => {
 			arms.push(armPath(j.S, j.E, j.W));
 			(i === 0 ? wristOf.left : wristOf.right).copy(j.W);
@@ -1506,6 +1510,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	if (shape) fitToBody(own, shape);
 	// the clothes, the crown and what is carried go to the card as one mesh per material: a hall of a hundred figures is a few thousand draws, not tens of thousands
 	g.add(fuse(own));
+	// the paint of the face stays its own mesh: it is drawn in its own turn, after the skin it lies on
+	if (facePaint) g.add(facePaint);
 
 	g.scale.setScalar((o.height ?? H0) / H0);
 	return g;

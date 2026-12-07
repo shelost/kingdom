@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { eyeUV, measureFace, type FaceMarks } from './bodyFace';
+import { eyeUV, measureFace, softenFace, type FaceMarks } from './bodyFace';
 
 /**
  * The body under the clothes in the hall of dress: a man, a woman, a boy and a girl from MakeHuman
@@ -1109,6 +1109,8 @@ function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: n
  */
 export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean } = {}): PosedBody {
 	const raw = shape.raw;
+	// the comic pack's bodies keep a mannequin's blank face: the drawn one is made for MakeHuman's head
+	const wantFace = !!o.face && !heroBodies;
 	setPose(raw, shape.build, arms, o.turns);
 	const { k, back } = shape;
 	let lift = shape.lift;
@@ -1119,26 +1121,38 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 			pos[i * 3 + 2] = pos[i * 3 + 2] * k - back;
 		}
 	};
-	const skin = made(raw, raw.skin, shape.build);
+	const styled = wantFace ? drawnRaw(raw) : raw;
+	const skin = made(raw, styled.skin, shape.build);
 	if (o.turns?.length) {
 		let lo = Infinity;
 		for (let i = 0; i < raw.skin.count; i++) lo = Math.min(lo, skin.pos[i * 3 + 1]);
 		lift = -lo * k;
 	}
 	scale(skin.pos, raw.skin.count);
-	if (!o.face) blankFace(skin.pos, skin.nor, raw.headW, shape);
-	const brows = made(raw, raw.brows, shape.build);
+	if (!wantFace) blankFace(skin.pos, skin.nor, raw.headW, shape);
+	const brows = made(raw, styled.brows, shape.build);
 	scale(brows.pos, raw.brows.count);
-	const eyes = made(raw, raw.eyes, shape.build);
+	const eyes = made(raw, styled.eyes, shape.build);
 	scale(eyes.pos, raw.eyes.count);
 	const eyeGeo = geometry(raw.eyes, eyes.pos, eyes.nor);
-	const drawn = o.face ? faceOf(raw.base) : null;
+	const drawn = wantFace ? faceOf(raw.base) : null;
 	let face: THREE.BufferGeometry | undefined;
 	if (drawn) {
 		eyeGeo.setAttribute('uv', new THREE.BufferAttribute(drawn.eyeUV, 2));
+		// the second skin is its own small mesh: only the points of the face, where they stand in this pose
+		const n = drawn.verts.length;
+		const fp = new Float32Array(n * 3);
+		const fn = new Float32Array(n * 3);
+		for (let v = 0; v < n; v++) {
+			const from = drawn.verts[v] * 3;
+			for (let c = 0; c < 3; c++) {
+				fp[v * 3 + c] = skin.pos[from + c];
+				fn[v * 3 + c] = skin.nor[from + c];
+			}
+		}
 		face = new THREE.BufferGeometry();
-		face.setAttribute('position', new THREE.BufferAttribute(skin.pos, 3));
-		face.setAttribute('normal', new THREE.BufferAttribute(skin.nor, 3));
+		face.setAttribute('position', new THREE.BufferAttribute(fp, 3));
+		face.setAttribute('normal', new THREE.BufferAttribute(fn, 3));
 		face.setAttribute('uv', new THREE.BufferAttribute(drawn.uv, 2));
 		face.setIndex(new THREE.BufferAttribute(drawn.index, 1));
 	}
@@ -1191,11 +1205,12 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: eyeGeo, arms: joints, armR, face, marks: drawn?.marks };
 }
 
-type Drawn = { marks: FaceMarks; uv: Float32Array; index: Uint32Array; eyeUV: Float32Array };
+/** `verts` are the points of the skin the face is made of; `uv` and `index` are of those points alone. */
+type Drawn = { marks: FaceMarks; verts: Uint32Array; uv: Float32Array; index: Uint32Array; eyeUV: Float32Array };
 const FACES = new Map<Raw, Drawn | null>();
 
 /** How wide the iris is drawn against the opening of the eye: wide enough that both lids touch it, as in the stills. */
-const IRIS_WIDE = 0.58;
+const IRIS_WIDE = 0.7;
 
 /**
  * What a drawn face needs of a body, measured once on the body as it was drawn: where its features
@@ -1221,9 +1236,124 @@ function faceOf(raw: Raw): Drawn | null {
 		const front = (v: number) => raw.headW[v] > 0.5 && nor[v * 3 + 2] > -0.25 && pos[v * 3 + 2] > earZ && pos[v * 3 + 2] > marks.depthAt(pos[v * 3], pos[v * 3 + 1]) - 0.003 && uv[v * 2] > 0 && uv[v * 2] < 1 && uv[v * 2 + 1] > 0 && uv[v * 2 + 1] < 1;
 		const keep: number[] = [];
 		for (let t = 0; t < index.length; t += 3) if (front(index[t]) && front(index[t + 1]) && front(index[t + 2])) keep.push(index[t], index[t + 1], index[t + 2]);
-		out = { marks, uv, index: new Uint32Array(keep), eyeUV: eyeUV(raw.eyes.pos, marks, (eye) => Math.min(eye.r * 0.86, eye.high * IRIS_WIDE)) };
+		const slot = new Map<number, number>();
+		const verts: number[] = [];
+		const tri = keep.map((v) => {
+			let to = slot.get(v);
+			if (to === undefined) {
+				slot.set(v, (to = verts.length));
+				verts.push(v);
+			}
+			return to;
+		});
+		const own = new Float32Array(verts.length * 2);
+		verts.forEach((v, k) => {
+			own[k * 2] = uv[v * 2];
+			own[k * 2 + 1] = uv[v * 2 + 1];
+		});
+		out = { marks, verts: new Uint32Array(verts), uv: own, index: new Uint32Array(tri), eyeUV: eyeUV(raw.eyes.pos, marks, (eye) => Math.min(eye.r * 0.86, eye.high * IRIS_WIDE)) };
 	}
 	FACES.set(raw, out);
+	return out;
+}
+
+const DRAWN = new WeakMap<Raw, Raw>();
+/** How much of the way to the simple surface the face is moved, and how much of that surface's light it takes. */
+const FACE_FLAT = 0.7;
+const FACE_LIGHT = 0.92;
+/** How many times larger than MakeHuman made them the eyes of a drawn face are. */
+const EYE_GROW: Record<BodyKind, number> = { man: 1.28, woman: 1.32, boy: 1.3, girl: 1.34 };
+
+/**
+ * A body with the face of a drawing: the same body, its face moved most of the way to the simple
+ * surface `softenFace` finds (a small nose, lips that are hardly modelled, no hollows), and lit almost
+ * wholly as that surface is. The head's outline, the ears, the lids and everything behind the face are
+ * as they were. Done on the body at rest, so it holds in any pose.
+ */
+function drawnRaw(raw: Raw): Raw {
+	const hit = DRAWN.get(raw);
+	if (hit) return hit;
+	const { skin } = raw;
+	const relief = softenFace(skin.pos, skin.index, (v) => raw.headW[v] > 0.5, raw.eyes.pos);
+	let out = raw;
+	if (relief) {
+		const { rect, n } = relief;
+		const px = rect.size / n;
+		const pos = new Float32Array(skin.pos);
+		const nor = new Float32Array(skin.nor);
+		const at = (f: Float32Array, x: number, y: number): number => {
+			const i = Math.max(0, Math.min(n - 2, Math.floor(x)));
+			const j = Math.max(0, Math.min(n - 2, Math.floor(y)));
+			const u = Math.max(0, Math.min(1, x - i));
+			const v = Math.max(0, Math.min(1, y - j));
+			return (f[j * n + i] * (1 - u) + f[j * n + i + 1] * u) * (1 - v) + (f[(j + 1) * n + i] * (1 - u) + f[(j + 1) * n + i + 1] * u) * v;
+		};
+		const near = (f: Float32Array, x: number, y: number): number => f[Math.max(0, Math.min(n - 1, Math.round(y))) * n + Math.max(0, Math.min(n - 1, Math.round(x)))];
+		for (let v = 0; v < skin.count; v++) {
+			if (raw.headW[v] < 0.5) continue;
+			const x = (skin.pos[v * 3] - rect.x0) / px;
+			const y = (skin.pos[v * 3 + 1] - rect.y0) / px;
+			if (x < 1 || y < 1 || x > n - 2 || y > n - 2) continue;
+			const w = at(relief.weight, x, y);
+			const soft = at(relief.soft, x, y);
+			const lit = at(relief.light, x, y);
+			if (!(lit > 0.001) || !Number.isFinite(soft)) continue;
+			const z = skin.pos[v * 3 + 2];
+			const front = near(relief.depth, x, y);
+			// the skin a viewer sees goes to the simple surface; what lies behind it (the mouth, the nostrils) goes back with the skin in front of it
+			const outer = skin.nor[v * 3 + 2] > -0.2 && z > front - 0.006;
+			// (the measure can miss the crease at a corner of the lips and see through to the back of the mouth: a point is never behind itself)
+			const move = outer ? soft - z : Number.isFinite(front) && z > front - 0.03 ? THREE.MathUtils.clamp(soft - Math.max(front, z), -0.012, 0.012) : 0;
+			pos[v * 3 + 2] = z + move * FACE_FLAT * w;
+			if (!outer) continue;
+			const k = FACE_LIGHT * lit;
+			const a = skin.nor[v * 3] * (1 - k) + at(relief.nx, x, y) * k;
+			const b = skin.nor[v * 3 + 1] * (1 - k) + at(relief.ny, x, y) * k;
+			const c = skin.nor[v * 3 + 2] * (1 - k) + at(relief.nz, x, y) * k;
+			const l = Math.hypot(a, b, c) || 1;
+			nor[v * 3] = a / l;
+			nor[v * 3 + 1] = b / l;
+			nor[v * 3 + 2] = c / l;
+		}
+		// then the eyes are opened wide: everything about each eye (the ball, the lids, the lashes) grown about the
+		// ball's middle by one measure in every direction, the growth dying away into the cheek and the brow
+		const grow = EYE_GROW[raw.kind] - 1;
+		const eyes = new Float32Array(raw.eyes.pos);
+		const lash = new Float32Array(raw.brows.pos);
+		const balls = [-1, 1].map((side) => {
+			const lo = [Infinity, Infinity, Infinity];
+			const hi = [-Infinity, -Infinity, -Infinity];
+			for (let i = 0; i < raw.eyes.pos.length; i += 3) {
+				if (raw.eyes.pos[i] * side <= 0) continue;
+				for (let c = 0; c < 3; c++) {
+					lo[c] = Math.min(lo[c], raw.eyes.pos[i + c]);
+					hi[c] = Math.max(hi[c], raw.eyes.pos[i + c]);
+				}
+			}
+			return { c: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], r: (hi[0] - lo[0] + hi[1] - lo[1]) / 4 };
+		});
+		const widen = (from: Float32Array, to: Float32Array, count: number, pick?: (v: number) => boolean) => {
+			for (let v = 0; v < count; v++) {
+				if (pick && !pick(v)) continue;
+				for (const ball of balls) {
+					const dx = from[v * 3] - ball.c[0];
+					const dy = from[v * 3 + 1] - ball.c[1];
+					const dz = from[v * 3 + 2] - ball.c[2];
+					const w = grow * (1 - THREE.MathUtils.smoothstep(Math.hypot(dx, dy, dz) / ball.r, 1.35, 2.9));
+					if (!(w > 0)) continue;
+					to[v * 3] += dx * w;
+					to[v * 3 + 1] += dy * w;
+					to[v * 3 + 2] += dz * w;
+				}
+			}
+		};
+		const flat = Float32Array.from(pos);
+		widen(flat, pos, skin.count, (v) => raw.headW[v] > 0.5);
+		widen(raw.eyes.pos, eyes, raw.eyes.count);
+		widen(raw.brows.pos, lash, raw.brows.count);
+		out = { ...raw, skin: { ...skin, pos, nor }, eyes: { ...raw.eyes, pos: eyes }, brows: { ...raw.brows, pos: lash } };
+	}
+	DRAWN.set(raw, out);
 	return out;
 }
 

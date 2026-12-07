@@ -3,7 +3,7 @@ import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName } from './attireBody';
-import { paintEye, paintFace, IRIS } from './bodyFace';
+import { faceMeshes } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -148,44 +148,16 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 		mat.userData.owned = true;
 		return mat;
 	});
-	const eye = cached(m, 'bare:eye', () => {
-		const mat = new THREE.MeshStandardMaterial({ map: paintEye(IRIS), roughness: 0.2, metalness: 0 });
-		mat.userData.owned = true;
-		return mat;
-	});
+	const face = faceMeshes(m, body, o.kind, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl' });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
-	for (const [geo, mat] of [
-		[body.skin, skin],
-		[body.eyes, eye]
-	] as [THREE.BufferGeometry, THREE.Material][]) {
-		const mesh = new THREE.Mesh(geo, mat);
+	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
 		mesh.castShadow = true;
 		mesh.receiveShadow = true;
 		g.add(mesh);
 	}
 	// the drawn face: brows, lashes, lips and the warmth of the cheeks, laid on the front of the head as a second skin
-	if (body.face && body.marks) {
-		const marks = body.marks;
-		const paint = cached(m, `bare:face:${o.kind}`, () => {
-			const mat = new THREE.MeshStandardMaterial({
-				map: paintFace(marks, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl' }),
-				transparent: true,
-				depthWrite: false,
-				roughness: 0.62,
-				metalness: 0,
-				polygonOffset: true,
-				polygonOffsetFactor: -2,
-				polygonOffsetUnits: -2
-			});
-			mat.userData.owned = true;
-			return mat;
-		});
-		const mesh = new THREE.Mesh(body.face, paint);
-		mesh.userData.body = true;
-		mesh.renderOrder = 1;
-		g.add(mesh);
-	}
+	if (face.paint) g.add(face.paint);
 	// measured and baked at the hall's 1.72 m; shown at the body's own height
 	g.scale.setScalar(shape.stature / 1.72);
 	return g;

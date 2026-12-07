@@ -1,10 +1,17 @@
 import * as THREE from 'three';
+import type { RelicMats } from './relicModels';
+import { cached } from './attireCloth';
 
 /**
- * A drawn face for a bare body: what the chronicle's stills paint rather than model. The look is the
- * stills of Hallakgungi: almond eyes under a heavy upper lash line that lifts at the outer corner, large
- * dark irises with one hard catchlight, a fold above the lid, straight dark brows, a small soft mouth,
- * warmth in the cheeks.
+ * A drawn face for a body: what the chronicle's stills paint rather than model. The look is the stills
+ * of Hallakgungi and the drawn faces of webtoon and animated film: almond eyes under a heavy upper lash
+ * line that lifts at the outer corner, large dark irises glowing along their lower edge with one round
+ * catchlight, a fold above the lid, one stroke of brow, a mouth that is one line, warmth in the cheeks.
+ *
+ * Paint alone does not make a drawn face. Lines laid over a head modelled true to life read as a
+ * likeness gone wrong, so the head is first made simple (`softenFace`): its relief melted into one
+ * smooth surface and lit as that surface. The loader does that, and opens the eyes wider (`drawnRaw` in
+ * attireBody.ts).
  *
  * Nothing is placed by a table of numbers. The face is measured first (`measureFace`): the head is seen
  * from straight ahead as a field of depths, and the opening of each eye, the tip of the nose and the
@@ -200,9 +207,158 @@ export function measureFace(pos: Float32Array, index: Uint32Array, pick: (v: num
 	return { rect, eyes: marks, mouth: { line, upper: Math.min(upper, apart * 0.16), lower: Math.min(lower, apart * 0.18) }, nose: { tip: tipY, base: baseY }, depthAt: (x, y) => at(X(x), Y(y)) };
 }
 
+/**
+ * The front of a head made simple, as a drawn face is: the relief a likeness has (the wings of the nose,
+ * the modelling of the lips, the hollows under the brow and beside the nose) melted into one smooth
+ * surface. Seen from straight ahead over `rect`, on a grid `n` across: `soft` is how far forward that
+ * smooth surface stands, `depth` how far the head itself does, `nx, ny, nz` the smooth surface's
+ * normal, and `weight` how much of it a place takes (nothing at the eyes, whose lids must still meet
+ * the eyeballs, and nothing where the head turns away to its sides). `light` is the same for the light
+ * alone: the lids keep their place but are lit as the smooth surface is, so no bag or socket shows.
+ *
+ * This is what makes a modelled face read as drawn and not as a likeness gone wrong: light falls on it
+ * as on an egg, the nose is a small rise, and the features are left to the paint.
+ */
+export type FaceRelief = { rect: FaceRect; n: number; depth: Float32Array; soft: Float32Array; nx: Float32Array; ny: Float32Array; nz: Float32Array; weight: Float32Array; light: Float32Array };
+
+/** `blur` is how far the relief is melted, metres (the nose is about 35 mm wide). */
+export function softenFace(pos: Float32Array, index: Uint32Array, pick: (v: number) => boolean, eyes: Float32Array, blur = 0.014): FaceRelief | null {
+	const balls: { c: [number, number, number]; r: number }[] = [];
+	for (const s of [-1, 1]) {
+		const lo = [Infinity, Infinity, Infinity];
+		const hi = [-Infinity, -Infinity, -Infinity];
+		let count = 0;
+		for (let i = 0; i < eyes.length; i += 3) {
+			if (eyes[i] * s <= 0) continue;
+			for (let c = 0; c < 3; c++) {
+				lo[c] = Math.min(lo[c], eyes[i + c]);
+				hi[c] = Math.max(hi[c], eyes[i + c]);
+			}
+			count++;
+		}
+		if (!count) return null;
+		balls.push({ c: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], r: (hi[0] - lo[0] + hi[1] - lo[1]) / 4 });
+	}
+	const n = 256;
+	const eyeY = (balls[0].c[1] + balls[1].c[1]) / 2;
+	const apart = balls[1].c[0] - balls[0].c[0];
+	const size = apart * 3.3;
+	const rect: FaceRect = { x0: -size / 2, y0: eyeY - size * 0.64, size };
+	const px = size / n;
+	const depth = new Float32Array(n * n).fill(-Infinity);
+	for (let t = 0; t < index.length; t += 3) {
+		const a = index[t];
+		const b = index[t + 1];
+		const c = index[t + 2];
+		if (!pick(a) || !pick(b) || !pick(c)) continue;
+		const ax = (pos[a * 3] - rect.x0) / px;
+		const ay = (pos[a * 3 + 1] - rect.y0) / px;
+		const bx = (pos[b * 3] - rect.x0) / px;
+		const by = (pos[b * 3 + 1] - rect.y0) / px;
+		const cx = (pos[c * 3] - rect.x0) / px;
+		const cy = (pos[c * 3 + 1] - rect.y0) / px;
+		const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+		if (Math.abs(area) < 1e-9) continue;
+		const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+		const x1 = Math.min(n - 1, Math.ceil(Math.max(ax, bx, cx)));
+		const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+		const y1 = Math.min(n - 1, Math.ceil(Math.max(ay, by, cy)));
+		for (let y = y0; y <= y1; y++)
+			for (let x = x0; x <= x1; x++) {
+				const wa = ((bx - x) * (cy - y) - (by - y) * (cx - x)) / area;
+				const wb = ((cx - x) * (ay - y) - (cy - y) * (ax - x)) / area;
+				const wc = 1 - wa - wb;
+				if (wa < -0.01 || wb < -0.01 || wc < -0.01) continue;
+				const z = wa * pos[a * 3 + 2] + wb * pos[b * 3 + 2] + wc * pos[c * 3 + 2];
+				if (z > depth[y * n + x]) depth[y * n + x] = z;
+			}
+	}
+	// the eyes are closed over for the melting: where a ball stands in front of the skin, it is the surface
+	const filled = Float32Array.from(depth);
+	const guard = new Float32Array(n * n).fill(1);
+	const step = THREE.MathUtils.smoothstep;
+	for (const ball of balls) {
+		const [cx, cy, cz] = ball.c;
+		for (let y = Math.max(0, Math.floor((cy - ball.r * 2.6 - rect.y0) / px)); y <= Math.min(n - 1, Math.ceil((cy + ball.r * 2.6 - rect.y0) / px)); y++)
+			for (let x = Math.max(0, Math.floor((cx - ball.r * 3 - rect.x0) / px)); x <= Math.min(n - 1, Math.ceil((cx + ball.r * 3 - rect.x0) / px)); x++) {
+				const dx = rect.x0 + x * px - cx;
+				const dy = rect.y0 + y * px - cy;
+				const in2 = ball.r * ball.r - dx * dx - dy * dy;
+				if (in2 > 0) filled[y * n + x] = Math.max(filled[y * n + x], cz + Math.sqrt(in2));
+				// the lids keep their place: nothing moves at the eye, and the change comes in over the next centimetre
+				guard[y * n + x] = Math.min(guard[y * n + x], step(Math.hypot(dx / 1.35, dy) / ball.r, 0.95, 1.75));
+			}
+	}
+	// three passes of a running mean are a soft blur; places outside the head count for nothing
+	const radius = Math.max(1, Math.round((blur / px) * 0.58));
+	const pass = (src: Float32Array, dst: Float32Array, stride: number, lines: number, other: number) => {
+		for (let l = 0; l < lines; l++) {
+			let sum = 0;
+			const at = (k: number) => src[l * other + Math.max(0, Math.min(n - 1, k)) * stride];
+			for (let k = -radius; k <= radius; k++) sum += at(k);
+			for (let k = 0; k < n; k++) {
+				dst[l * other + k * stride] = sum / (radius * 2 + 1);
+				sum += at(k + radius + 1) - at(k - radius);
+			}
+		}
+	};
+	const blurred = (src: Float32Array): Float32Array => {
+		const a = Float32Array.from(src);
+		const b = new Float32Array(n * n);
+		for (let i = 0; i < 3; i++) {
+			pass(a, b, 1, n, n);
+			pass(b, a, n, n, 1);
+		}
+		return a;
+	};
+	const valid = new Float32Array(n * n);
+	const value = new Float32Array(n * n);
+	for (let i = 0; i < n * n; i++)
+		if (Number.isFinite(filled[i])) {
+			valid[i] = 1;
+			value[i] = filled[i];
+		}
+	const bv = blurred(valid);
+	const bz = blurred(value);
+	const soft = new Float32Array(n * n);
+	for (let i = 0; i < n * n; i++) soft[i] = bv[i] > 0.02 ? bz[i] / bv[i] : NaN;
+	const nx = new Float32Array(n * n);
+	const ny = new Float32Array(n * n);
+	const nz = new Float32Array(n * n).fill(1);
+	const weight = new Float32Array(n * n);
+	const light = new Float32Array(n * n);
+	const d = 3;
+	for (let y = d; y < n - d; y++)
+		for (let x = d; x < n - d; x++) {
+			const i = y * n + x;
+			const l = soft[i - d];
+			const r = soft[i + d];
+			const u = soft[i + d * n];
+			const dn = soft[i - d * n];
+			if (!(valid[i] && Number.isFinite(l) && Number.isFinite(r) && Number.isFinite(u) && Number.isFinite(dn))) continue;
+			const gx = -(r - l) / (2 * d * px);
+			const gy = -(u - dn) / (2 * d * px);
+			const len = Math.hypot(gx, gy, 1);
+			nx[i] = gx / len;
+			ny[i] = gy / len;
+			nz[i] = 1 / len;
+			// all of it where the face looks forward, none where the head has turned to its side, and none at its very edge
+			light[i] = step(nz[i], 0.42, 0.74) * step(bv[i], 0.8, 0.97);
+			weight[i] = light[i] * guard[i];
+		}
+	// the change comes in softly, and never reaches a place that was to be left alone
+	const eased = blurred(weight);
+	for (let i = 0; i < n * n; i++) if (!(weight[i] > 0)) eased[i] = 0;
+	const lit = blurred(light);
+	for (let i = 0; i < n * n; i++) if (!(light[i] > 0)) lit[i] = 0;
+	return { rect, n, depth, soft, nx, ny, nz, weight: eased, light: lit };
+}
+
 export type FaceLook = {
-	/** Brows and lashes. */
+	/** Lashes, and the brows unless `brow` says otherwise. */
 	ink?: string;
+	/** The brows alone: they take the colour of the hair. */
+	brow?: string;
 	lips?: string;
 	/** How strongly the lips are coloured and the cheeks warmed, 0 to 1. */
 	rouge?: number;
@@ -224,14 +380,18 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 	// the canvas is drawn in the model's metres, y up
 	g.setTransform(k, 0, 0, -k, -rect.x0 * k, SIZE + rect.y0 * k);
 	const ink = look.ink ?? '#241713';
-	const lips = look.lips ?? '#c66a62';
-	const rouge = look.rouge ?? (look.woman ? (look.child ? 0.5 : 0.72) : 0.36);
-	const blush = look.blush ?? (look.child ? 0.3 : 0.2);
+	const lips = look.lips ?? '#d0736c';
+	const rouge = look.rouge ?? (look.woman ? (look.child ? 0.34 : 0.55) : 0.16);
+	const blush = look.blush ?? (look.child ? 0.34 : look.woman ? 0.26 : 0.16);
 	g.lineCap = 'round';
 	g.lineJoin = 'round';
 
 	const [right, left] = marks.eyes;
 	const r = (right.r + left.r) / 2;
+	// white brows would be lost on the skin: a pale brow is drawn a shade greyer than the hair it goes with
+	const browCol = new THREE.Color(look.brow ?? ink);
+	const pale = THREE.MathUtils.smoothstep(Math.max(browCol.r, browCol.g, browCol.b), 0.45, 0.85);
+	const browInk = `#${browCol.lerp(new THREE.Color('#8f8580'), pale * 0.55).getHexString(THREE.SRGBColorSpace)}`;
 
 	// warmth in the cheeks, under the outer half of each eye
 	for (const [eye, s] of [
@@ -254,38 +414,71 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.restore();
 	}
 
-	// the nose is not drawn at all: the stills leave it to the light
+	// the nose is one small soft shadow under its tip, as a drawing gives it; its bridge and wings are not drawn
+	{
+		const { tip, base } = marks.nose;
+		const y = base + (tip - base) * 0.3;
+		g.save();
+		g.filter = `blur(${Math.max(1, (r * k) / 12)}px)`;
+		g.strokeStyle = 'rgba(150, 84, 62, 0.34)';
+		g.lineWidth = r * 0.1;
+		g.beginPath();
+		g.moveTo(-r * 0.3, y + r * 0.05);
+		g.quadraticCurveTo(0, y - r * 0.14, r * 0.3, y + r * 0.05);
+		g.stroke();
+		g.restore();
+	}
 
-	// the lips: a tint above and below the line where they meet, and the line itself, darker at its middle
-	const line = marks.mouth.line;
+	// the mouth is one drawn line, its corners just lifted, with a wash of colour on the lips: stronger on
+	// the lower lip, and on a woman's
+	const all = marks.mouth.line;
+	const mx = (all[0][0] + all[all.length - 1][0]) / 2;
+	const half = ((all[all.length - 1][0] - all[0][0]) / 2) * 0.86;
+	const line = all.filter(([x]) => Math.abs(x - mx) <= half).map(([x, y]) => [x, y + r * 0.05 * ((x - mx) / half) ** 2] as [number, number]);
 	const x0 = line[0][0];
 	const x1 = line[line.length - 1][0];
 	const bow = (x: number) => Math.max(0, 1 - ((x - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2);
 	g.fillStyle = lips;
 	g.globalAlpha = rouge;
-	g.filter = `blur(${Math.max(1, (r * k) / 14)}px)`;
+	g.filter = `blur(${Math.max(1, (r * k) / 9)}px)`;
 	g.beginPath();
 	line.forEach(([x, y], i) => {
-		// the upper lip dips at its middle, the bow
-		const dip = 1 - 0.2 * Math.max(0, 1 - Math.abs(x - (x0 + x1) / 2) / (r * 0.3));
-		const yy = y + marks.mouth.upper * Math.sqrt(bow(x)) * dip;
+		const yy = y + marks.mouth.upper * 0.62 * bow(x);
 		if (i) g.lineTo(x, yy);
 		else g.moveTo(x, yy);
 	});
-	for (let i = line.length - 1; i >= 0; i--) g.lineTo(line[i][0], line[i][1] - marks.mouth.lower * Math.sqrt(bow(line[i][0])) * 0.92);
+	for (let i = line.length - 1; i >= 0; i--) g.lineTo(line[i][0], line[i][1] - marks.mouth.lower * 0.9 * bow(line[i][0]));
 	g.closePath();
 	g.fill();
-	g.filter = 'none';
-	// the line is a brush stroke: full at the middle, running out to nothing at each corner, and wide
-	// enough to cover the crease from whichever side the face is seen
-	g.globalAlpha = 0.9;
-	g.fillStyle = '#5a2a24';
+	// the light on the lower lip
+	g.globalAlpha = rouge * 0.5;
+	g.fillStyle = '#ffe9e2';
 	g.beginPath();
-	const brush = (x: number) => r * (0.03 + 0.075 * Math.sqrt(bow(x)));
+	g.ellipse(mx - r * 0.08, line[Math.floor(line.length / 2)][1] - marks.mouth.lower * 0.48, r * 0.2, marks.mouth.lower * 0.16, 0, 0, Math.PI * 2);
+	g.fill();
+	g.filter = 'none';
+	// the line is a brush stroke: full at the middle, running out to nothing at each corner
+	g.globalAlpha = 0.88;
+	g.fillStyle = '#7c3a34';
+	g.beginPath();
+	const brush = (x: number) => r * (0.022 + 0.055 * Math.sqrt(bow(x)));
 	line.forEach(([x, y], i) => (i ? g.lineTo(x, y + brush(x)) : g.moveTo(x, y + brush(x))));
 	for (let i = line.length - 1; i >= 0; i--) g.lineTo(line[i][0], line[i][1] - brush(line[i][0]));
 	g.closePath();
 	g.fill();
+	// and the small shadow a drawing puts under the lower lip
+	g.globalAlpha = 0.2;
+	g.filter = `blur(${Math.max(1, (r * k) / 14)}px)`;
+	g.strokeStyle = 'rgb(150, 84, 62)';
+	g.lineWidth = r * 0.07;
+	g.beginPath();
+	{
+		const y = line[Math.floor(line.length / 2)][1] - marks.mouth.lower * 1.25;
+		g.moveTo(mx - r * 0.3, y + r * 0.03);
+		g.quadraticCurveTo(mx, y - r * 0.05, mx + r * 0.3, y + r * 0.03);
+	}
+	g.stroke();
+	g.filter = 'none';
 	g.globalAlpha = 1;
 
 	for (const [eye, s] of [
@@ -307,8 +500,8 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		const heavy = look.woman ? 1.25 : 1;
 
 		// the fold above the lid
-		g.strokeStyle = 'rgba(120, 70, 56, 0.5)';
-		g.lineWidth = r * 0.055;
+		g.strokeStyle = 'rgba(130, 76, 60, 0.42)';
+		g.lineWidth = r * 0.045;
 		g.beginPath();
 		for (let i = 0; i <= 20; i++) {
 			const t = 0.16 + (0.74 * i) / 20;
@@ -321,8 +514,8 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		// the upper lash line: thin at the inner corner, heaviest past the middle, carried out and up beyond the outer corner
 		g.fillStyle = ink;
 		g.beginPath();
-		const outX = xAt(1) + s * wide * 0.17;
-		const outY = topAt(1) + r * 0.3;
+		const outX = xAt(1) + s * wide * (look.woman ? 0.2 : 0.14);
+		const outY = topAt(1) + r * (look.woman ? 0.34 : 0.22);
 		for (let i = 0; i <= 24; i++) {
 			const t = i / 24;
 			const y = topAt(t) - r * 0.03;
@@ -332,19 +525,19 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.lineTo(outX, outY);
 		for (let i = 24; i >= 0; i--) {
 			const t = i / 24;
-			const thick = r * heavy * (0.06 + 0.21 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.62 + 0.1)), 1.4) * (0.35 + 0.65 * t));
+			const thick = r * heavy * (0.07 + 0.25 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.62 + 0.1)), 1.4) * (0.35 + 0.65 * t));
 			g.lineTo(xAt(t), topAt(t) + thick);
 		}
 		g.closePath();
 		g.fill();
 
 		// the lower lid: a thin line under the outer part of the eye only
-		g.strokeStyle = ink;
-		g.globalAlpha = 0.55;
-		g.lineWidth = r * 0.045 * heavy;
+		g.strokeStyle = '#6b3d30';
+		g.globalAlpha = 0.5;
+		g.lineWidth = r * 0.04 * heavy;
 		g.beginPath();
 		for (let i = 0; i <= 12; i++) {
-			const t = 0.55 + (0.45 * i) / 12;
+			const t = 0.62 + (0.38 * i) / 12;
 			const y = botAt(t) - r * 0.02;
 			if (i) g.lineTo(xAt(t), y);
 			else g.moveTo(xAt(t), y);
@@ -352,29 +545,30 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.stroke();
 		g.globalAlpha = 1;
 
-		// the brow: straight, dark, close over the eye, tapering to its outer end
-		const bx0 = xAt(0) - s * wide * 0.1;
-		const bx1 = xAt(1) + s * wide * 0.2;
-		const by = eye.mid[1] + eye.high * 0.5 + r * (look.child ? 0.7 : 0.62);
-		const thick = r * (look.woman ? 0.34 : look.child ? 0.4 : 0.52);
-		g.fillStyle = ink;
+		// the brow: one clean stroke of the brush, soft at its edge, fullest a third of the way out and
+		// running to a point at its outer end. A man's is straighter, heavier and closer over the eye.
+		const bx0 = xAt(0) - s * wide * 0.06;
+		const bx1 = xAt(1) + s * wide * 0.16;
+		const by = eye.mid[1] + eye.high * 0.5 + r * (look.child ? 0.56 : look.woman ? 0.54 : 0.4);
+		const thick = r * (look.child ? 0.3 : look.woman ? 0.26 : 0.46);
+		const arch = look.woman || look.child ? 0.16 : 0.07;
+		g.fillStyle = browInk;
 		g.globalAlpha = 0.92;
-		g.filter = `blur(${Math.max(0.6, (r * k) / 40)}px)`;
+		g.filter = `blur(${Math.max(0.8, (r * k) / 34)}px)`;
 		g.beginPath();
 		const steps = 24;
-		const browY = (t: number) => by + r * (0.1 * Math.sin(Math.PI * Math.min(1, t * 1.15)) - 0.2 * Math.max(0, t - 0.7) / 0.3 * (t - 0.7));
+		// it rises a little from its inner end, and its tail comes down
+		const browY = (t: number) => by + r * (arch * Math.sin(Math.PI * Math.min(1, t * 1.2)) + 0.1 * t - (0.5 * Math.max(0, t - 0.68) ** 2) / 0.32);
+		const browW = (t: number) => thick * Math.min(1, 0.4 + t * 3) * (1 - 0.8 * Math.max(0, (t - 0.45) / 0.55) ** 1.5);
 		for (let i = 0; i <= steps; i++) {
 			const t = i / steps;
 			const x = bx0 + (bx1 - bx0) * t;
-			const w = thick * (0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, t * 1.6))) * (1 - 0.75 * Math.max(0, t - 0.55) / 0.45) * Math.min(1, 0.45 + t * 6);
-			if (i) g.lineTo(x, browY(t) + w / 2);
-			else g.moveTo(x, browY(t) + w / 2);
+			if (i) g.lineTo(x, browY(t) + browW(t) / 2);
+			else g.moveTo(x, browY(t) + browW(t) / 2);
 		}
 		for (let i = steps; i >= 0; i--) {
 			const t = i / steps;
-			const x = bx0 + (bx1 - bx0) * t;
-			const w = thick * (0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, t * 1.6))) * (1 - 0.75 * Math.max(0, t - 0.55) / 0.45) * Math.min(1, 0.45 + t * 6);
-			g.lineTo(x, browY(t) - w / 2);
+			g.lineTo(bx0 + (bx1 - bx0) * t, browY(t) - browW(t) / 2);
 		}
 		g.closePath();
 		g.fill();
@@ -392,59 +586,76 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 
 /**
  * The eye as a picture of the ball seen from straight ahead: the iris at the middle, as wide as `iris`
- * of the picture's half width. A dark brown iris, lighter toward its lower edge, a dark rim, the pupil,
- * the lid's shadow across the top, and one hard catchlight up and to one side.
+ * of the picture's half width. It is the eye of a drawing: a large dark iris, darkest under the lid and
+ * glowing warm along its lower edge, a soft wide pupil, the lid's shadow across the white, one large
+ * round catchlight up and to one side and a small one opposite.
  */
-export function paintEye(iris: number, colour = '#6a3c20'): THREE.CanvasTexture {
-	const S = 256;
+export function paintEye(iris: number, colour = '#70401f'): THREE.CanvasTexture {
+	const S = 512;
 	const c = document.createElement('canvas');
 	c.width = c.height = S;
 	const g = c.getContext('2d')!;
 	const m = S / 2;
 	const R = iris * m;
-	// the white, shaded warm toward the top where the lid stands over it
-	const white = g.createLinearGradient(0, m - R * 1.4, 0, m + R * 1.2);
-	white.addColorStop(0, '#d0c5bf');
-	white.addColorStop(0.45, '#f1ebe4');
-	white.addColorStop(1, '#f6f1ea');
-	g.fillStyle = white;
+	// the white: clean, with the lid's shadow lying across its top
+	g.fillStyle = '#f7f2ec';
+	g.fillRect(0, 0, S, S);
+	const shade = g.createLinearGradient(0, m - R * 1.25, 0, m + R * 0.1);
+	shade.addColorStop(0, 'rgba(150, 126, 128, 0.9)');
+	shade.addColorStop(0.55, 'rgba(176, 150, 150, 0.35)');
+	shade.addColorStop(1, 'rgba(176, 150, 150, 0)');
+	g.fillStyle = shade;
 	g.fillRect(0, 0, S, S);
 	const base = new THREE.Color(colour);
-	const css = (col: THREE.Color, mul: number) => `rgb(${Math.round(Math.min(1, col.r * mul) * 255)}, ${Math.round(Math.min(1, col.g * mul) * 255)}, ${Math.round(Math.min(1, col.b * mul) * 255)})`;
+	const css = (col: THREE.Color, mul: number, a = 1) => `rgba(${Math.round(Math.min(1, col.r * mul) * 255)}, ${Math.round(Math.min(1, col.g * mul) * 255)}, ${Math.round(Math.min(1, col.b * mul) * 255)}, ${a})`;
+	g.save();
+	g.beginPath();
+	g.arc(m, m, R, 0, Math.PI * 2);
+	g.clip();
+	// dark above, warm below
 	const body = g.createLinearGradient(0, m - R, 0, m + R);
-	body.addColorStop(0, css(base, 0.22));
-	body.addColorStop(0.4, css(base, 0.6));
-	body.addColorStop(0.72, css(base, 1.25));
-	body.addColorStop(1, css(base, 2.1));
+	body.addColorStop(0, css(base, 0.18));
+	body.addColorStop(0.42, css(base, 0.5));
+	body.addColorStop(0.75, css(base, 1.1));
+	body.addColorStop(1, css(base, 1.7));
 	g.fillStyle = body;
-	g.beginPath();
-	g.arc(m, m, R, 0, Math.PI * 2);
-	g.fill();
-	g.strokeStyle = css(base, 0.22);
-	g.lineWidth = R * 0.12;
-	g.beginPath();
-	g.arc(m, m, R * 0.94, 0, Math.PI * 2);
-	g.stroke();
-	g.fillStyle = '#0b0706';
-	g.beginPath();
-	g.arc(m, m, R * 0.34, 0, Math.PI * 2);
-	g.fill();
+	g.fillRect(0, 0, S, S);
+	// the glow along the lower edge
+	const glow = g.createRadialGradient(m, m + R * 0.62, 0, m, m + R * 0.62, R * 0.7);
+	glow.addColorStop(0, 'rgba(255, 196, 120, 0.5)');
+	glow.addColorStop(1, 'rgba(255, 196, 120, 0)');
+	g.fillStyle = glow;
+	g.fillRect(0, 0, S, S);
+	// the rim, soft on its inside
+	const rim = g.createRadialGradient(m, m, R * 0.74, m, m, R);
+	rim.addColorStop(0, css(base, 0.14, 0));
+	rim.addColorStop(0.75, css(base, 0.14, 0.75));
+	rim.addColorStop(1, css(base, 0.1, 1));
+	g.fillStyle = rim;
+	g.fillRect(0, 0, S, S);
+	// the pupil, wide and soft
+	const pupil = g.createRadialGradient(m, m, 0, m, m, R * 0.5);
+	pupil.addColorStop(0, 'rgba(8, 5, 5, 1)');
+	pupil.addColorStop(0.74, 'rgba(8, 5, 5, 0.96)');
+	pupil.addColorStop(1, 'rgba(8, 5, 5, 0)');
+	g.fillStyle = pupil;
+	g.fillRect(0, 0, S, S);
 	// the lid's shadow lies across the top of the iris
-	const lid = g.createLinearGradient(0, m - R, 0, m - R * 0.1);
-	lid.addColorStop(0, 'rgba(10, 6, 5, 0.75)');
-	lid.addColorStop(1, 'rgba(10, 6, 5, 0)');
+	const lid = g.createLinearGradient(0, m - R, 0, m + R * 0.05);
+	lid.addColorStop(0, 'rgba(8, 5, 6, 0.85)');
+	lid.addColorStop(0.5, 'rgba(8, 5, 6, 0.4)');
+	lid.addColorStop(1, 'rgba(8, 5, 6, 0)');
 	g.fillStyle = lid;
-	g.beginPath();
-	g.arc(m, m, R, 0, Math.PI * 2);
-	g.fill();
+	g.fillRect(0, 0, S, S);
+	g.restore();
 	// the catchlight, and a small second one opposite it
 	g.fillStyle = '#ffffff';
 	g.beginPath();
-	g.ellipse(m - R * 0.36, m - R * 0.36, R * 0.17, R * 0.13, -0.5, 0, Math.PI * 2);
+	g.ellipse(m - R * 0.36, m - R * 0.3, R * 0.25, R * 0.21, -0.4, 0, Math.PI * 2);
 	g.fill();
-	g.globalAlpha = 0.55;
+	g.globalAlpha = 0.8;
 	g.beginPath();
-	g.arc(m + R * 0.34, m + R * 0.42, R * 0.07, 0, Math.PI * 2);
+	g.arc(m + R * 0.4, m + R * 0.42, R * 0.09, 0, Math.PI * 2);
 	g.fill();
 	g.globalAlpha = 1;
 	const tex = new THREE.CanvasTexture(c);
@@ -457,6 +668,8 @@ export function paintEye(iris: number, colour = '#6a3c20'): THREE.CanvasTexture 
 
 /** How wide the iris is drawn, as a share of the eye picture's half width; `eyeUV` and `paintEye` share it. */
 export const IRIS = 0.5;
+/** How far above the middle of the opening the iris is drawn, as a share of the opening's height. */
+const IRIS_LIFT = 0.08;
 
 /**
  * Where each point of the eyeballs falls on the eye picture: the ball seen from straight ahead, its
@@ -470,10 +683,57 @@ export function eyeUV(eyes: Float32Array, marks: FaceMarks, irisR: (eye: EyeMark
 		const back = eyes[i * 3 + 2] < eye.c[2];
 		// behind the ball's middle nothing shows: those points take the white at the picture's edge
 		const dx = (eyes[i * 3] - eye.mid[0]) * k;
-		const dy = (eyes[i * 3 + 1] - eye.mid[1] - eye.high * 0.03) * k;
+		// the iris sits a little high in the opening: the upper lid cuts across it and the lower lid just meets it
+		const dy = (eyes[i * 3 + 1] - eye.mid[1] - eye.high * IRIS_LIFT) * k;
 		const far = back ? 0.98 / Math.max(0.001, Math.hypot(dx, dy)) : 1;
 		uv[i * 2] = 0.5 + 0.5 * THREE.MathUtils.clamp(dx * (back ? Math.max(1, far) : 1), -0.99, 0.99);
 		uv[i * 2 + 1] = 0.5 + 0.5 * THREE.MathUtils.clamp(dy * (back ? Math.max(1, far) : 1), -0.99, 0.99);
 	}
 	return uv;
+}
+
+/**
+ * The meshes of a drawn face for a posed body: the eyeballs with their painted irises, and the paint of
+ * the face on its second skin. The eyes are ordinary solid things and may be fused with the rest of a
+ * figure. The paint is not: it is see-through, and it is drawn in its own turn straight after every
+ * solid thing (`renderOrder` 1, blended, but not in the see-through pass), so that it always lies on
+ * the skin under it, and a veil or a gauze drawn later still falls over it. `key` names the body the
+ * paint was measured on (the paint is kept, one picture a body and look).
+ */
+export function faceMeshes(m: RelicMats, body: { eyes: THREE.BufferGeometry; face?: THREE.BufferGeometry; marks?: FaceMarks }, key: string, look: FaceLook = {}): { eyes: THREE.Mesh; paint: THREE.Mesh | null } {
+	const eye = cached(m, 'face:eye', () => {
+		// the eye is lit mostly by itself, as a drawn eye is: a modelled ball in a socket goes grey in its own shade, and that is the stare of a doll
+		const map = paintEye(IRIS);
+		const mat = new THREE.MeshStandardMaterial({ map, color: '#8c8c8c', emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.5, roughness: 0.35, metalness: 0 });
+		mat.userData.owned = true;
+		return mat;
+	});
+	const eyes = new THREE.Mesh(body.eyes, eye);
+	eyes.userData.body = true;
+	let paint: THREE.Mesh | null = null;
+	if (body.face && body.marks) {
+		const marks = body.marks;
+		const mat = cached(m, `face:${key}:${look.woman ? 'w' : 'm'}${look.child ? 'c' : ''}:${look.ink ?? ''}:${look.brow ?? ''}:${look.rouge ?? ''}:${look.blush ?? ''}`, () => {
+			const made = new THREE.MeshStandardMaterial({
+				map: paintFace(marks, look),
+				// blended, yet drawn with the solid things: see above
+				transparent: false,
+				blending: THREE.CustomBlending,
+				blendSrc: THREE.SrcAlphaFactor,
+				blendDst: THREE.OneMinusSrcAlphaFactor,
+				depthWrite: false,
+				roughness: 0.62,
+				metalness: 0,
+				polygonOffset: true,
+				polygonOffsetFactor: -2,
+				polygonOffsetUnits: -2
+			});
+			made.userData.owned = true;
+			return made;
+		});
+		paint = new THREE.Mesh(body.face, mat);
+		paint.userData.body = true;
+		paint.renderOrder = 1;
+	}
+	return { eyes, paint };
 }
