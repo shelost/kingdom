@@ -786,8 +786,10 @@ export function groupConceptShelf(
 }
 
 export function kindLabel(p: Person): string {
-	const k = kindOf(p);
-	if (k === 'relationship') return TIE_META[tieOf(p)].label;
+	const raw = kindOf(p);
+	if (raw === 'relationship') return TIE_META[tieOf(p)].label;
+	// Objects and concepts sit on the Culture shelf now, so they wear its label.
+	const k = raw === 'object' || raw === 'concept' ? 'culture' : raw;
 	return WIKI_KINDS.find((w) => w.id === k)?.label ?? 'Entry';
 }
 
