@@ -1287,9 +1287,9 @@
 						class:event-board={kind === 'event'}
 						class:id-cards={kind === 'god' && godView === 'cards'}
 						class:dense={compressed}
+						class:culture-thumbs={compressed && kind === 'culture'}
 						class:thumbs-wide={compressed &&
 							(kind === 'concept' ||
-								kind === 'culture' ||
 								kind === 'group' ||
 								WIDE_THUMB_KIND.has(section.key))}
 					>
@@ -2526,6 +2526,10 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.65rem;
 		}
+		&.culture-thumbs {
+			/* Culture tiles are portrait models and objects: a row of five or six, not three giants. */
+			grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		}
 		& .card.card-dense {
 			flex-direction: column;
 			align-items: stretch;
@@ -3677,6 +3681,9 @@
 				gap: 0.45rem;
 				&.thumbs-wide {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+				&.culture-thumbs {
+					grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
 				}
 			}
 		}
