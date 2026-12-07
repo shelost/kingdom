@@ -16,6 +16,12 @@ with it as a custom property on the armature (`mh`, read as glTF extras), with t
 between the three, so the loader can stand a figure at any height with the proportions MakeHuman gives
 that height, not as a scaled copy of one body.
 
+Build is MakeHuman's as well. A grown body also holds itself as MakeHuman makes it heroic, large, stout,
+slight, old and young (and, the woman, full): the same person with other measures of muscle, weight and
+age, one shape key each (BUILDS below), with that body's joints and stature beside the heights'. The
+children have none: a child is not given a build. The shape keys carry points only; the loader works
+out the surface's normals again for a body it has blended.
+
 The skeleton's bones carry the names the hall already poses by; only `head` is renamed `Head`. The
 materials are named Skin, Eye and Hair (the lashes), which is how the loader tells the parts apart;
 teeth and tongue are left out, since a mannequin's mouth is shut. The skin is painted by the loader, so
@@ -71,6 +77,27 @@ FACE = {
     "cheek/*-cheek-volume-decr": 0.15,
     "expression/units/asian/mouth-corner-puller": 0.2,
 }
+# The builds of a grown body, in MakeHuman's own measures (what is not named stays as WHO has it).
+# Muscle and weight run 0 to 1 with the average at 0.5; age 0.5 is twenty-five, 0.1875 ten, 1 ninety.
+# MakeHuman's heaviest body is a solid one, not a round one, so the two heavy builds are carried on past
+# it: `carry` is how many times MakeHuman's own change from the plain body is applied, in the same
+# direction, to the points and to the joints alike.
+BUILDS = {} if child else {
+    # a fighting man or a god in his strength
+    "heroic": {"muscle": 0.92 if male else 0.74, "weight": 0.52 if male else 0.46},
+    # tall and heavy: a river god, a dragon king
+    "large": {"muscle": 0.8 if male else 0.62, "weight": 0.85 if male else 0.8, "carry": 1.3},
+    # short and round
+    "stout": {"muscle": 0.45 if male else 0.38, "weight": 1.0, "carry": 1.7},
+    "slight": {"muscle": 0.38 if male else 0.3, "weight": 0.22 if male else 0.18},
+    # old: about seventy
+    "elder": {"age": 0.83, "muscle": 0.4 if male else 0.34, "weight": 0.42 if male else 0.4},
+    # about sixteen
+    "youth": {"age": 0.32, "muscle": 0.5 if male else 0.42, "weight": 0.42 if male else 0.4},
+}
+if who == "woman":
+    # a full figure
+    BUILDS["curvy"] = {"cupsize": 0.85, "firmness": 0.7, "weight": 0.55, "proportions": 1.0}
 if os.environ.get("PLAIN_FACE"):
     FACE = {}
 TARGETS = LocationService.get_mpfb_data("targets")
@@ -81,9 +108,9 @@ NAMES = {"skin": "Skin", "eye": "Eye", "lash": "Hair"}
 MATS = {part: bpy.data.materials.new(NAMES[part]) for part in ("skin", "eye", "lash")}
 
 
-def make(height):
-    """One body at a height of MakeHuman's, cut down to skin, eyes and lashes, on its own skeleton."""
-    body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict={**WHO, "height": height})
+def make(height, build=None):
+    """One body at a height of MakeHuman's and in one of its builds, cut down to skin, eyes and lashes, on its own skeleton."""
+    body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict={**WHO, **{k: v for k, v in BUILDS.get(build, {}).items() if k != "carry"}, "height": height})
     for key, w in FACE.items():
         for name in ([key.replace("*-", "l-"), key.replace("*-", "r-")] if "*-" in key else [key]):
             path = os.path.join(TARGETS, name + ".target.gz")
@@ -137,14 +164,16 @@ def stature(body):
 body, rig = make(0.5)
 extra = {"stature": {"mid": round(stature(body), 4)}, "joints": {"mid": joints(rig)}}
 body.shape_key_add(name="Basis")
-for name, h in (("short", 0.0), ("tall", 1.0)):
-    other, other_rig = make(h)
+for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in BUILDS)):
+    other, other_rig = make(h, name if name in BUILDS else None)
     assert len(other.data.vertices) == len(body.data.vertices), "the bodies must share their vertices"
     key = body.shape_key_add(name=name)
+    carry = BUILDS.get(name, {}).get("carry", 1.0)
     for i, v in enumerate(other.data.vertices):
-        key.data[i].co = v.co
-    extra["stature"][name] = round(stature(other), 4)
-    extra["joints"][name] = joints(other_rig)
+        key.data[i].co = body.data.vertices[i].co + (v.co - body.data.vertices[i].co) * carry
+    there = joints(other_rig)
+    extra["joints"][name] = {b: [round(m + (j - m) * carry, 5) for m, j in zip(extra["joints"]["mid"][b], there[b])] for b in there}
+    extra["stature"][name] = round(max(d.co.z for d in key.data) - min(d.co.z for d in key.data), 4)
     bpy.data.objects.remove(other, do_unlink=True)
     bpy.data.objects.remove(other_rig, do_unlink=True)
 rig["mh"] = json.dumps(extra, separators=(",", ":"))
@@ -153,5 +182,5 @@ body.select_set(True); rig.select_set(True)
 bpy.context.view_layer.objects.active = body
 print("VERTS", len(body.data.vertices), "FACES", len(body.data.polygons), "BONES", len(rig.data.bones))
 print("STATURE", who, extra["stature"])
-bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=False, export_skins=True, export_yup=True, export_animations=False, export_texcoords=True, export_normals=True, export_morph=True, export_morph_normal=True, export_extras=True)
+bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=False, export_skins=True, export_yup=True, export_animations=False, export_texcoords=True, export_normals=True, export_morph=True, export_morph_normal=False, export_extras=True)
 print("WROTE", out)

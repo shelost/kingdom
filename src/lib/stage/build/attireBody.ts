@@ -88,8 +88,10 @@ const PLAIN: Record<BodyKind, Required<Build>> = {
 };
 
 /**
- * The builds of a MakeHuman body. It is an ordinary person already, so these are smaller steps than the
- * comic pack's, and `drop` is radians added to the slope, not a multiple of the model's.
+ * Our own builds of a MakeHuman body: girths let out or taken in round its bones. They are used only
+ * where the file does not bring MakeHuman's own shape for the build (`baked`): a body file made before
+ * the builds were baked, a man asked for the full figure, a grown body asked to stand in for a child.
+ * `drop` is radians added to the slope, not a multiple of the model's.
  */
 const BUILDS: Record<BuildName, Build> = {
 	average: {},
@@ -124,9 +126,10 @@ function resolve(kind: BodyKind, build: BuildName | Build | undefined): Required
 /* ------------------------------------------------------------------ the models */
 
 /** How far every point and normal of a part moves to become MakeHuman's shortest or tallest of the same body. */
-type Morph = { pos: Float32Array; nor: Float32Array };
+/** A shape the file brings for a part: how far each point moves to it. */
+type Morph = { pos: Float32Array };
 
-type Part = { pos: Float32Array; nor: Float32Array; uv: Float32Array; index: Uint32Array; ji: Uint16Array; jw: Float32Array; count: number; short?: Morph; tall?: Morph };
+type Part = { pos: Float32Array; nor: Float32Array; uv: Float32Array; index: Uint32Array; ji: Uint16Array; jw: Float32Array; count: number; short?: Morph; tall?: Morph; builds?: Record<string, Morph>; weld?: Uint32Array };
 
 /** A body's standing height in metres as MakeHuman makes it: at its middle height, its shortest and its tallest. */
 export type Statures = { mid: number; short: number; tall: number };
@@ -138,6 +141,8 @@ type Raw = {
 	/** MakeHuman's heights of this body, and how far each joint moves to its shortest and tallest (three numbers a bone, in the model's space). Null where the file brings none. */
 	stature: Statures | null;
 	shift: { short: Float32Array; tall: Float32Array } | null;
+	/** MakeHuman's builds of this body, where the file brings them: how tall each stands at the middle height, and how far each joint moves to it. */
+	builds: Record<string, { stature: number; shift: Float32Array }>;
 	/** Every bone as the model was drawn, in the model's space. */
 	world: THREE.Matrix4[];
 	root: THREE.Object3D;
@@ -188,16 +193,17 @@ function partOf(mesh: THREE.SkinnedMesh): Part {
 		const at = mesh.morphTargetDictionary?.[name];
 		const p = at === undefined ? undefined : g.morphAttributes.position?.[at];
 		if (at === undefined || !p) return undefined;
-		const n = g.morphAttributes.normal?.[at];
-		const out = { pos: new Float32Array(count * 3), nor: new Float32Array(count * 3) };
-		for (let i = 0; i < count; i++)
-			for (let c = 0; c < 3; c++) {
-				out.pos[i * 3 + c] = p.getComponent(i, c);
-				if (n) out.nor[i * 3 + c] = n.getComponent(i, c);
-			}
+		const out = { pos: new Float32Array(count * 3) };
+		for (let i = 0; i < count; i++) for (let c = 0; c < 3; c++) out.pos[i * 3 + c] = p.getComponent(i, c);
 		return out;
 	};
-	return { pos: read('position', 3), nor: read('normal', 3), uv: read('uv', 2), index, ji, jw, count, short: morph('short'), tall: morph('tall') };
+	// every other shape the file brings is a build
+	const builds: Record<string, Morph> = {};
+	for (const name of Object.keys(mesh.morphTargetDictionary ?? {})) {
+		const m = name === 'short' || name === 'tall' ? undefined : morph(name);
+		if (m) builds[name] = m;
+	}
+	return { pos: read('position', 3), nor: read('normal', 3), uv: read('uv', 2), index, ji, jw, count, short: morph('short'), tall: morph('tall'), builds };
 }
 
 function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: BodyKind): Raw {
@@ -222,14 +228,15 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 	// MakeHuman's heights come with the file: the three statures, and the joints of the three skeletons
 	let stature: Statures | null = null;
 	let shift: Raw['shift'] = null;
+	const builds: Raw['builds'] = {};
 	scene.traverse((o) => {
 		if (stature || typeof o.userData?.mh !== 'string') return;
 		try {
-			const mh = JSON.parse(o.userData.mh) as { stature: Statures; joints: Record<'mid' | 'short' | 'tall', Record<string, number[]>> };
+			const mh = JSON.parse(o.userData.mh) as { stature: Statures & Record<string, number>; joints: Record<string, Record<string, number[]>> };
 			const turn = new THREE.Matrix3().setFromMatrix4(o.matrixWorld);
 			const v = new THREE.Vector3();
 			let off = 0;
-			const delta = (which: 'short' | 'tall') => {
+			const delta = (which: string) => {
 				const out = new Float32Array(bones.length * 3);
 				bones.forEach((b, i) => {
 					const m = mh.joints.mid[b.name];
@@ -246,8 +253,14 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 			});
 			const got = { short: delta('short'), tall: delta('tall') };
 			if (off > 0.003 || !skin.short || !skin.tall) throw new Error(`joints ${off.toFixed(4)} m off`);
-			stature = mh.stature;
+			stature = { mid: mh.stature.mid, short: mh.stature.short, tall: mh.stature.tall };
 			shift = got;
+			for (const name of Object.keys(skin.builds ?? {})) {
+				if (!mh.joints[name] || !mh.stature[name]) continue;
+				off = 0;
+				const moved = delta(name);
+				if (off === 0) builds[name] = { stature: mh.stature[name], shift: moved };
+			}
 		} catch (err) {
 			console.warn(`stage: the ${kind}'s heights could not be read; it stands at one height, made larger or smaller`, err);
 		}
@@ -257,6 +270,7 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 		base: null as unknown as Raw,
 		stature,
 		shift,
+		builds,
 		world: bones.map((b) => b.matrixWorld.clone()),
 		root: scene,
 		bones,
@@ -276,56 +290,118 @@ function rawOf(scene: THREE.Object3D, image: HTMLImageElement | null, kind: Body
 	return raw;
 }
 
-const TALLER = new Map<Raw, Map<number, Raw>>();
+const TALLER = new Map<Raw, Map<string, Raw>>();
+
+/** True when the body comes with MakeHuman's own shape for a build. */
+const baked = (raw: Raw, build: BuildName | Build | undefined): build is BuildName => typeof build === 'string' && !!raw.builds[build] && !!raw.skin.builds?.[build];
 
 /**
  * How far a body of this kind is toward MakeHuman's tallest (to +1) or shortest (to -1) when it stands at
  * `metres`. MakeHuman's height runs straight between its shortest, middle and tallest body; past either
- * end there is no more of it, and a figure is only made larger or smaller from there.
+ * end there is no more of it, and a figure is only made larger or smaller from there. A build stands
+ * taller or shorter than the plain body (the young and the old are shorter), and its range moves with it.
  */
-function tallness(raw: Raw, metres: number | undefined): number {
+function tallness(raw: Raw, metres: number | undefined, build?: string): number {
 	const s = raw.stature;
 	if (!s || !metres) return 0;
-	const t = metres >= s.mid ? (metres - s.mid) / (s.tall - s.mid) : -(s.mid - metres) / (s.mid - s.short);
+	const mid = (build && raw.builds[build]?.stature) || s.mid;
+	const k = mid / s.mid;
+	const t = metres >= mid ? (metres - mid) / ((s.tall - s.mid) * k) : -(mid - metres) / ((s.mid - s.short) * k);
 	return THREE.MathUtils.clamp(Math.round(t * 200) / 200, -1, 1);
 }
 
 /**
- * The body at another of MakeHuman's heights: every point moved its share of the way to the shortest or
- * the tallest body, and the skeleton's joints moved the same share to that body's own, so it is posed
- * about its own elbows and knees.
+ * The normals of a part whose points have moved: each point takes the mean of the faces round it, every
+ * face counted by the angle it has there. Points the file split in two along a seam of its texture are
+ * one point of the surface and share one normal.
  */
-function rawAt(base: Raw, t: number): Raw {
-	if (!base.shift || !base.stature || Math.abs(t) < 1e-4) return base;
+function normalsOf(part: Part, pos: Float32Array): Float32Array {
+	if (!part.weld) {
+		const seen = new Map<string, number>();
+		const weld = new Uint32Array(part.count);
+		for (let i = 0; i < part.count; i++) {
+			const key = `${part.pos[i * 3]},${part.pos[i * 3 + 1]},${part.pos[i * 3 + 2]}`;
+			let to = seen.get(key);
+			if (to === undefined) seen.set(key, (to = i));
+			weld[i] = to;
+		}
+		part.weld = weld;
+	}
+	const weld = part.weld;
+	const sum = new Float32Array(part.count * 3);
+	const p = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+	const e0 = new THREE.Vector3();
+	const e1 = new THREE.Vector3();
+	const n = new THREE.Vector3();
+	const { index } = part;
+	for (let t = 0; t < index.length; t += 3) {
+		for (let c = 0; c < 3; c++) p[c].fromArray(pos, index[t + c] * 3);
+		n.subVectors(p[1], p[0]).cross(e0.subVectors(p[2], p[0]));
+		if (n.lengthSq() < 1e-20) continue;
+		n.normalize();
+		for (let c = 0; c < 3; c++) {
+			e0.subVectors(p[(c + 1) % 3], p[c]);
+			e1.subVectors(p[(c + 2) % 3], p[c]);
+			const angle = e0.angleTo(e1);
+			const v = weld[index[t + c]] * 3;
+			sum[v] += n.x * angle;
+			sum[v + 1] += n.y * angle;
+			sum[v + 2] += n.z * angle;
+		}
+	}
+	const out = new Float32Array(part.count * 3);
+	for (let i = 0; i < part.count; i++) {
+		const v = weld[i] * 3;
+		const l = Math.hypot(sum[v], sum[v + 1], sum[v + 2]);
+		// a point no face stands on keeps the normal it came with
+		if (l < 1e-12) {
+			out[i * 3] = part.nor[i * 3];
+			out[i * 3 + 1] = part.nor[i * 3 + 1];
+			out[i * 3 + 2] = part.nor[i * 3 + 2];
+			continue;
+		}
+		out[i * 3] = sum[v] / l;
+		out[i * 3 + 1] = sum[v + 1] / l;
+		out[i * 3 + 2] = sum[v + 2] / l;
+	}
+	return out;
+}
+
+/**
+ * The body at another of MakeHuman's heights, and in one of its builds: every point moved its share of
+ * the way to the shortest or the tallest body, and the skeleton's joints moved the same share to that
+ * body's own, so it is posed about its own elbows and knees. A build is MakeHuman's shape of the same
+ * body with other measures of muscle, weight and age. The file holds each build at the middle height
+ * only, so on a taller or shorter body its change is made larger or smaller with the body.
+ */
+function rawAt(base: Raw, t: number, build?: string): Raw {
+	const b = build && base.builds[build] && base.skin.builds?.[build] ? build : undefined;
+	const tall = !!base.shift && !!base.stature && Math.abs(t) >= 1e-4;
+	if (!tall && !b) return base;
 	let all = TALLER.get(base);
 	if (!all) TALLER.set(base, (all = new Map()));
-	const hit = all.get(t);
+	const key = `${tall ? t : 0}:${b ?? ''}`;
+	const hit = all.get(key);
 	if (hit) return hit;
 	const which = t < 0 ? 'short' : 'tall';
-	const w = Math.abs(t);
+	const w = tall ? Math.abs(t) : 0;
+	// how much taller this body stands than the middle one, which is how much larger a build's change is on it
+	const s = base.stature;
+	const grow = tall && s ? 1 + (w * ((which === 'tall' ? s.tall : s.short) - s.mid)) / s.mid : 1;
 	const part = (p: Part): Part => {
-		const m = p[which];
-		if (!m) return p;
-		const pos = new Float32Array(p.pos.length);
-		const nor = new Float32Array(p.nor.length);
-		for (let i = 0; i < pos.length; i++) {
-			pos[i] = p.pos[i] + w * m.pos[i];
-			nor[i] = p.nor[i] + w * m.nor[i];
-		}
-		for (let i = 0; i < nor.length; i += 3) {
-			const l = Math.hypot(nor[i], nor[i + 1], nor[i + 2]) || 1;
-			nor[i] /= l;
-			nor[i + 1] /= l;
-			nor[i + 2] /= l;
-		}
-		return { ...p, pos, nor, short: undefined, tall: undefined };
+		const m = tall ? p[which] : undefined;
+		const shape = b ? p.builds?.[b] : undefined;
+		if (!m && !shape) return p;
+		const pos = new Float32Array(p.pos);
+		if (m) for (let i = 0; i < pos.length; i++) pos[i] += w * m.pos[i];
+		if (shape) for (let i = 0; i < pos.length; i++) pos[i] += grow * shape.pos[i];
+		return { ...p, pos, nor: normalsOf(p, pos), short: undefined, tall: undefined, builds: undefined };
 	};
-	const d = base.shift[which];
+	const d = tall ? base.shift![which] : null;
+	const e = b ? base.builds[b].shift : null;
 	const world = base.world.map((m, i) => {
 		const out = m.clone();
-		out.elements[12] += w * d[i * 3];
-		out.elements[13] += w * d[i * 3 + 1];
-		out.elements[14] += w * d[i * 3 + 2];
+		for (let c = 0; c < 3; c++) out.elements[12 + c] += (d ? w * d[i * 3 + c] : 0) + (e ? grow * e[i * 3 + c] : 0);
 		return out;
 	});
 	const index = new Map(base.bones.map((b, i) => [b as THREE.Object3D, i]));
@@ -349,7 +425,7 @@ function rawAt(base: Raw, t: number): Raw {
 			return { p, q: base.rest[i].q.clone(), s: base.rest[i].s.clone() };
 		})
 	};
-	all.set(t, made);
+	all.set(key, made);
 	return made;
 }
 
@@ -865,14 +941,16 @@ export function bodyShapeOf(kind: BodyKind, build?: BuildName | Build, height?: 
 	const model = RAW[kind];
 	if (!model) return null;
 	const woman = isWoman(kind);
-	const b = resolve(kind, build);
-	const t = tallness(model, height);
-	const key = `${kind}:${t}:${Object.values(b)
+	// a build MakeHuman made is the body's own shape, and nothing of ours is let out or taken in on top of it
+	const own = !heroBodies && baked(model, build) ? build : undefined;
+	const b = resolve(kind, own ? undefined : build);
+	const t = tallness(model, height, own);
+	const key = `${kind}:${t}:${own ?? ''}:${Object.values(b)
 		.map((v) => v.toFixed(3))
 		.join(',')}`;
 	const hit = SHAPES.get(key);
 	if (hit !== undefined) return hit;
-	const raw = rawAt(model, t);
+	const raw = rawAt(model, t, own);
 	// measured with the arms hanging: held out, the skin of the armpit draws the chest wide
 	setPose(raw, b, [1, -1].map(restAim));
 	const { pos } = made(raw, raw.skin, b);

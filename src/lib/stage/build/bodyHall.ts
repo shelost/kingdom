@@ -276,15 +276,21 @@ const POSED: [id: keyof typeof POSES, kind: BodyKind, en: string, ko: string, no
 	['wave', 'girl', 'Waving', '손 흔들기', 'The right hand up beside the head, the weight on one leg and the head tipped.']
 ];
 
+/** What MakeHuman is asked for to make each build: its own measures, as scripts/blender/make-hall-human.py sets them. */
 const BUILT: [build: BuildName, kind: BodyKind, en: string, ko: string, note: string][] = [
-	['heroic', 'man', 'Heroic build', '장수 체형', 'A fighting man or a god in his strength: the chest, arms and legs let out, the waist held.'],
-	['large', 'man', 'Large build', '큰 체형', 'Tall and heavy, for a river god or a dragon king: everything let out, the belly most.'],
-	['stout', 'man', 'Stout build', '뚱뚱한 체형', 'Short and round: the waist and the belly let out.'],
-	['slight', 'man', 'Slight build', '마른 체형', 'A thin man: taken in everywhere a little, the shoulders let down.'],
-	['elder', 'man', 'Elder build', '노인 체형', 'Old: thin in the limbs, a little belly, the shoulders fallen.'],
-	['youth', 'man', 'Youth build', '소년 체형', 'A young man not yet filled out: narrower, a slightly larger head.'],
-	['curvy', 'woman', 'Full build', '풍만한 체형', 'A full figure: the waist drawn in, the breast and the hips let out.'],
-	['slight', 'woman', 'Slight build', '마른 체형', 'A slight woman: taken in everywhere a little.']
+	['heroic', 'man', 'Heroic build', '장수 체형', 'A fighting man or a god in his strength: MakeHuman’s muscle near its most (0.92), its weight at the middle.'],
+	['large', 'man', 'Large build', '큰 체형', 'Big and heavy, for a river god or a dragon king: muscle 0.8 and weight 0.85, and MakeHuman’s change carried on by a third.'],
+	['stout', 'man', 'Stout build', '뚱뚱한 체형', 'Round: MakeHuman’s heaviest man with little muscle. Its heaviest is solid, not round, so its change is carried on by seven tenths.'],
+	['slight', 'man', 'Slight build', '마른 체형', 'A thin man: weight 0.22, muscle 0.38.'],
+	['elder', 'man', 'Elder build', '노인 체형', 'About seventy: MakeHuman’s age 0.83, with less muscle. The trunk settles, the limbs thin, and the face ages with the body.'],
+	['youth', 'man', 'Youth build', '소년 체형', 'About sixteen: MakeHuman’s age 0.32. Not yet filled out, the head a little larger against the body. He stands here at a grown man’s height, so he is a tall youth.'],
+	['heroic', 'woman', 'Heroic build', '장수 체형', 'A woman who fights: muscle 0.74, weight just under the middle.'],
+	['large', 'woman', 'Large build', '큰 체형', 'Big and heavy, for a giantess or a mountain grandmother: muscle 0.62, weight 0.8, carried on by a third.'],
+	['stout', 'woman', 'Stout build', '뚱뚱한 체형', 'Round: MakeHuman’s heaviest woman, carried on by seven tenths.'],
+	['slight', 'woman', 'Slight build', '마른 체형', 'A slight woman: weight 0.18, muscle 0.3.'],
+	['elder', 'woman', 'Elder build', '노인 체형', 'About seventy: MakeHuman’s age 0.83, with less muscle.'],
+	['youth', 'woman', 'Youth build', '소녀 체형', 'About sixteen: MakeHuman’s age 0.32.'],
+	['curvy', 'woman', 'Full build', '풍만한 체형', 'A full figure: MakeHuman’s breast measure at 0.85, a little more weight, and its proportions set to the ideal.']
 ];
 
 const EXHIBITS: ExhibitSpec[] = [
@@ -335,7 +341,7 @@ const EXHIBITS: ExhibitSpec[] = [
 				en: `${en} (${NAME[kind].en.toLowerCase()})`,
 				ko: `${ko} (${NAME[kind].ko})`,
 				size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
-				note: `${note} The builds are the hall’s own: girths let out or taken in round the bones of MakeHuman’s body, after its height is set. They are not MakeHuman’s weight and muscle measures.`,
+				note: `${note} The builds are MakeHuman’s own: the same body made again with other measures of muscle, weight and age, and kept in the file as a shape the body moves to. Muscle and weight run from 0 to 1 with the average at 0.5.`,
 				rank: i
 			}
 		)
