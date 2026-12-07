@@ -3,7 +3,7 @@ import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type FaceType, type People } from './attireBody';
-import { STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
+import { MOOD_EYES, PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType, type Mood } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -153,15 +153,44 @@ const PEOPLE_SKIN: Record<People, [man: string, woman: string]> = {
 	persian: ['#d3ae88', '#dcbc9b'],
 	// (pinker than any Korean skin, asked 2026-12-07)
 	european: ['#f2cabf', '#f6d6cd'],
-	turk: ['#e2c2a0', '#e9ceb2'],
-	arab: ['#c99a72', '#d3a982'],
-	southeast: ['#b98a62', '#c4966e'],
-	tibetan: ['#cfa07a', '#d8ad8a']
+	turk: ['#dcb28a', '#e6c3a2'],
+	arab: ['#a9754f', '#e2c2a2'],
+	southeast: ['#8c5f40', '#986b4b'],
+	tibetan: ['#c8906c', '#d29d7c']
 };
 /** And the brow and the iris, where they are not the story's own black: a brown brow and a grey-blue eye for the far west. */
 const PEOPLE_LOOK: Partial<Record<People, { brow: string; iris: string }>> = { european: { brow: '#5a3d26', iris: '#6f93ad' } };
 
-export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People; eyes?: EyeType; face?: FaceType; painted?: boolean };
+export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People; eyes?: EyeType; face?: FaceType; painted?: boolean; bust?: boolean; mood?: Mood };
+
+/**
+ * Where a bust is cut, on the 1.72 m body every figure is measured on: lowest on the breastbone and rising to
+ * either side, so it crosses the shoulders' caps, as the author's concept art cuts its portraits.
+ */
+const bustCut = (x: number) => 1.29 + 1.05 * x * x;
+/** A bust is shown larger than life, so a face can be read from the hall's floor; and how tall the socle under it is, metres. */
+const BUST_SCALE = 1.7;
+const SOCLE = 0.3;
+
+/** A body's skin or outline cut off as a bust: what lies wholly under the cut is left out, and the skin that crosses it ends on it. */
+function cutToBust(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+	const index = geo.getIndex();
+	if (!index) return geo;
+	const from = geo.getAttribute('position').array as Float32Array;
+	const pos = Float32Array.from(from);
+	const under = (v: number) => from[v * 3 + 1] < bustCut(from[v * 3]);
+	const idx: number[] = [];
+	for (let t = 0; t < index.count; t += 3) {
+		const tri = [index.getX(t), index.getX(t + 1), index.getX(t + 2)];
+		if (tri.every(under)) continue;
+		idx.push(...tri);
+		for (const v of tri) if (under(v)) pos[v * 3 + 1] = bustCut(from[v * 3]);
+	}
+	const out = new THREE.BufferGeometry();
+	for (const name of Object.keys(geo.attributes)) out.setAttribute(name, name === 'position' ? new THREE.BufferAttribute(pos, 3) : geo.getAttribute(name));
+	out.setIndex(idx);
+	return out;
+}
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
 export function bare(m: RelicMats, o: Bare): THREE.Group {
@@ -169,11 +198,11 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 	const shape = bodyShapeOf(o.kind, o.build, o.height, o.people, o.face);
 	if (!shape) return g;
 	const painted = o.painted ?? STYLE.painted;
-	const eyes = o.eyes ?? (painted ? 'smile' : undefined);
+	const eyes = o.eyes ?? (o.mood ? MOOD_EYES[o.mood] : painted ? 'smile' : o.people ? PEOPLE_DRAWN[o.people].eyes : undefined);
 	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined, eyes, painted });
 	const tone = o.skin ?? (o.people ? PEOPLE_SKIN[o.people][shape.woman ? 1 : 0] : TONE[o.kind]);
 	const skin = cached(m, `bare:${o.kind}:${tone}:${painted ? 'p' : ''}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind), painted));
-	const face = faceMeshes(m, body, `${o.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people, eyes, skin: tone, painted, ...(o.people ? PEOPLE_LOOK[o.people] : undefined) });
+	const face = faceMeshes(m, body, `${o.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people, eyes, skin: tone, painted, mood: o.mood, ...(o.people ? PEOPLE_LOOK[o.people] : undefined) });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
 	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
@@ -184,6 +213,33 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 	if (face.paint) g.add(face.paint);
 	// and the whole body's inked outline
 	if (face.ink) g.add(face.ink);
+	if (o.bust) {
+		// head and shoulders, larger than life, on a turned socle
+		for (const child of g.children) {
+			const mesh = child as THREE.Mesh;
+			mesh.geometry = cutToBust(mesh.geometry);
+		}
+		g.scale.setScalar(BUST_SCALE);
+		g.position.y = SOCLE - bustCut(0) * BUST_SCALE;
+		const out = new THREE.Group();
+		out.add(g);
+		const wood = cached(m, 'bust:socle', () => new THREE.MeshStandardMaterial({ color: '#2b2420', roughness: 0.5, metalness: 0.15 }));
+		const turned = [
+			[0.001, 0],
+			[0.15, 0],
+			[0.15, 0.03],
+			[0.12, 0.05],
+			[0.065, 0.1],
+			[0.055, 0.2],
+			[0.09, 0.27],
+			[0.1, SOCLE + 0.012],
+			[0.001, SOCLE + 0.012]
+		].map(([x, y]) => new THREE.Vector2(x, y));
+		const socle = new THREE.Mesh(new THREE.LatheGeometry(turned, 40), wood);
+		socle.castShadow = true;
+		out.add(socle);
+		return out;
+	}
 	// measured and baked at the hall's 1.72 m; shown at the body's own height
 	g.scale.setScalar(shape.stature / 1.72);
 	return g;
@@ -224,12 +280,13 @@ function entry(id: string, category: string, o: Bare, text: { en: string; ko: st
 		rank: text.rank,
 		gender: o.kind === 'woman' || o.kind === 'girl' ? 'f' : 'm',
 		// a figure with a height keeps the size its maker gave it; these have one height each, so the hall offers no switch
-		height: { true: o.height ?? STATURE[o.kind][1], even: o.height ?? STATURE[o.kind][1] },
+		height: o.bust ? undefined : { true: o.height ?? STATURE[o.kind][1], even: o.height ?? STATURE[o.kind][1] },
 		make: (m) => bare(m, o)
 	};
 }
 
 const KINDS: BodyKind[] = ['man', 'woman', 'boy', 'girl'];
+const BUST_SIZE = `Bust, ${BUST_SCALE} times life`;
 
 const AS_MADE: Record<BodyKind, string> = {
 	man: 'A grown man of twenty-five as MakeHuman makes him at its middle height, with its East Asian measure, a little more muscle than its average and its proportions set toward the ideal. He stands as the model was drawn, the arms held out from the sides: the pose a skeleton is bound in.',
@@ -354,6 +411,17 @@ const PEOPLED: [people: People, en: string, ko: string, note: string][] = [
 	]
 ];
 
+/** What marks each people's face beyond its shape, and where each mark comes from: said in every one of its exhibits. */
+const PEOPLE_MARKS: Record<People, string> = {
+	turk: 'He wears a long drooping moustache over a tuft under the lip, on a broad face with a narrowed eye: ours. Of their hair, writing about the Chinese sources says it was worn loose, and a gold belt buckle found in Kazakhstan shows a khagan with long hair (record, read about and not seen).',
+	tibetan: 'The red patches on cheek, brow and chin are the red face (赭面). Later accounts say Princess Wencheng disliked the Tibetans’ red-painted faces and Songtsen Gampo stopped the custom for a time; painted coffin boards from Guolimu in Qinghai show men and women with red marks on their faces (record, read about and not seen; the boards may show the Azha, a people inside the empire). The pattern here is ours.',
+	southeast: 'The Old Book of Tang says that south of Linyi all have curly hair and dark bodies and are together called Kunlun (record; scholars doubt how well it fits the peoples of these seas). For that line the skin here is the darkest in the hall; the round eye is ours.',
+	indian: 'The red mark on the brow and a man’s upturned moustache are ours, after present custom, and are not checked against the wall paintings of Ajanta.',
+	arab: 'The man is dark and full-bearded with a long, large nose and the woman is fair: after a line remembered from the Old Book of Tang’s account of Dashi. The passage was not found again when it was searched for, so it stands unchecked until the text is opened.',
+	persian: 'A man’s full beard and moustache are ours, after the kings on Sasanian silver and rock reliefs in general, which were not looked at for this.',
+	european: 'A man’s brown beard is ours.'
+};
+
 /** The peoples as they stand in their row: from the nearest neighbours to the far west. */
 const PEOPLE_ORDER: People[] = ['turk', 'tibetan', 'southeast', 'indian', 'arab', 'persian', 'european'];
 
@@ -362,6 +430,15 @@ const EYED: [eyes: EyeType, en: string, ko: string, note: string][] = [
 	['round', 'Round eyes', '둥근 눈', 'Wide open all round, with no point at the corner: the young, the guileless, the startled.'],
 	['sleepy', 'Sleepy eyes', '졸린 눈', 'The upper lid half down with a fold over it, the outer corner dropped: the gentle, the weary, the sly.'],
 	['hawk', 'Hawk eyes', '매눈', 'Both lids drawn in and the outer corner lifted hard: the fierce, the watchful, a general on the wall.']
+];
+
+const MOODS: [mood: Mood | undefined, en: string, ko: string, note: string][] = [
+	[undefined, 'Calm', '평온', 'The face at rest: a man’s is stern, his brow sitting on his eye.'],
+	['smile', 'Smile', '미소', 'The lower lids lifted a little and the mouth’s line turned up and widened.'],
+	['laugh', 'Laugh', '웃음', 'The eyes shut into arches, the lower lid carried up to the upper, the brows lifted clear of them and the mouth open under its line.'],
+	['angry', 'Anger', '분노', 'The brows driven down toward the nose and up at their outer ends, the eyes narrowed to the hawk’s cut, the mouth’s line turned down.'],
+	['sad', 'Sorrow', '슬픔', 'The brows lifted at their inner ends, the upper lids heavy, the mouth’s line turned down.'],
+	['surprise', 'Surprise', '놀람', 'The eyes opened round, the brows lifted high off them and the mouth a small open oval.']
 ];
 
 const FACED: [face: FaceType, en: string, ko: string, note: string][] = [
@@ -447,13 +524,13 @@ const EXHIBITS: ExhibitSpec[] = [
 			entry(
 				`people-${people}-${kind}`,
 				'peoples',
-				{ kind, people, height: kind === 'man' ? 1.72 : 1.6 },
+				{ kind, people, bust: true },
 				{
 					en: `${en} ${NAME[kind].en.toLowerCase()}`,
 					ko: `${ko} ${NAME[kind].ko}`,
-					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
-					note: `${note} MakeHuman has three broad measures of a people and no more, so this is an approximation to cut clothes on, not a measurement of anyone.`,
-					look: ['The same mesh and skeleton as the four bodies, moved to another shape', 'The face is measured and drawn on this body, not on the Korean one', 'Any build and any height can be taken with it'],
+					size: BUST_SIZE,
+					note: `${note} ${PEOPLE_MARKS[people]} MakeHuman has three broad measures of a people and no more, so this is an approximation to cut clothes on, not a measurement of anyone.`,
+					look: ['The same mesh and skeleton as the four bodies, moved to another shape', 'The face is measured and drawn on this body, not on the Korean one', 'Shown as a bust; any build and any height can be taken with it'],
 					rank: k * 10 + i
 				}
 			)
@@ -464,11 +541,11 @@ const EXHIBITS: ExhibitSpec[] = [
 			entry(
 				`eyes-${eyes}-${kind}`,
 				'eyes',
-				{ kind, eyes, height: kind === 'man' ? 1.72 : 1.6 },
+				{ kind, eyes, bust: true },
 				{
 					en: `${en} (${NAME[kind].en.toLowerCase()})`,
 					ko: `${ko} (${NAME[kind].ko})`,
-					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					size: BUST_SIZE,
 					note: `${note} A cut of eye is the plain eye with its lids set otherwise: each lid is turned about the eyeball’s middle, toward the eye’s level or away from it, and the whole opening is turned so its outer corner lifts or drops. The paint rides the lids. The cuts are ours: a drawing’s shorthand for a temper, and no claim about anyone’s face.`,
 					look: ['The same head as the plain one: only the lids are set otherwise', 'Any figure in the hall of dress can be given it'],
 					rank: k * 10 + i
@@ -481,13 +558,31 @@ const EXHIBITS: ExhibitSpec[] = [
 			entry(
 				`face-${face}-${kind}`,
 				'faces',
-				{ kind, face, height: kind === 'man' ? 1.72 : 1.6 },
+				{ kind, face, bust: true },
 				{
 					en: `${en} (${NAME[kind].en.toLowerCase()})`,
 					ko: `${ko} (${NAME[kind].ko})`,
-					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					size: BUST_SIZE,
 					note: `${note} A cut of face is the outline of the head seen from the front: MakeHuman’s own shapes of the head and the chin, kept in the file as a shape that moves the head alone. The cuts are ours, to tell one figure from the next at a glance.`,
 					look: ['The same body: only the head’s outline differs', 'Any build, height and cut of eye can be taken with it'],
+					rank: k * 10 + i
+				}
+			)
+		)
+	),
+	// expressions, as busts: every one is lids and paint on the same head
+	...MOODS.flatMap(([mood, en, ko, note], k) =>
+		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
+			entry(
+				`mood-${mood ?? 'calm'}-${kind}`,
+				'moods',
+				{ kind, mood, bust: true },
+				{
+					en: `${en} (${NAME[kind].en.toLowerCase()})`,
+					ko: `${ko} (${NAME[kind].ko})`,
+					size: BUST_SIZE,
+					note: `${note} An expression here is a drawing’s: the lids are turned about the eyeball, the brows are set and the mouth is drawn. Nothing under the skin moves, so the cheeks and the jaw stay as they were. Ours, after the faces of the author’s concept art.`,
+					look: ['The same head as the plain one', 'Lids turned, brows set, mouth drawn: no muscle moves'],
 					rank: k * 10 + i
 				}
 			)
@@ -532,10 +627,11 @@ const BODY_HALL: HallSpec = {
 		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } },
 		eyes: { en: 'Cuts of Eye', ko: '눈매', sign: { en: 'Eyes', ko: '눈매' } },
 		faces: { en: 'Cuts of Face', ko: '얼굴형', sign: { en: 'Faces', ko: '얼굴' } },
+		moods: { en: 'Expressions', ko: '표정', sign: { en: 'Moods', ko: '표정' } },
 		painted: { en: 'Painted Look (trial)', ko: '채색풍 (시험)', sign: { en: 'Painted', ko: '채색' } }
 	},
 	nationRows: [['samhan']],
-	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces', 'painted'] }],
+	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces', 'moods', 'painted'] }],
 	marks: { unique: { en: 'Body', ko: '몸', seal: '本' }, common: { en: 'Body', ko: '몸' } },
 	sign: { en: 'Bodies', ko: '몸' },
 	sorts: ['category'],

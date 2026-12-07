@@ -67,10 +67,11 @@ const PEOPLE_MIX: Record<People, Mix> = {
 	indian: [['indian', 1]],
 	persian: [['persian', 1]],
 	european: [['european', 1]],
-	turk: [['european', 0.4]],
-	arab: [['persian', 0.7], ['indian', 0.25]],
-	southeast: [['indian', 0.4]],
-	tibetan: [['european', 0.15]]
+	// (each with a cut of face: the steppe's broad face, a long Arab one, a round southern one, a long Tibetan one)
+	turk: [['european', 0.4], ['round', 0.55]],
+	arab: [['persian', 0.7], ['indian', 0.25], ['long', 0.3]],
+	southeast: [['indian', 0.4], ['round', 0.4]],
+	tibetan: [['european', 0.15], ['long', 0.4]]
 };
 /**
  * Cuts of face a Korean head may have instead of the plain one: the outline of the head from the front.

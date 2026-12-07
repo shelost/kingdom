@@ -50,6 +50,14 @@ All of it is **INVENTION** on a present-day model (MakeHuman, CC0). No record sa
 
 **Rule:** a people's drawn face is measured on that people's own body, not on the Korean one (`rawAt` sets it; `faceOf` reads it), and is drawn and cut its own way (`FaceLook.people`, and the people's own `Cut`): see [The drawn profile, cuts of eye and face](drawn-profile-eyes-faces.md), which also lists the peoples suggested next from the Sui and Tang envoy paintings. One middle skin each (`PEOPLE_SKIN`), of a wide range; the Westerner's is pinker than any Korean one, and the Westerner alone has a brow and an iris of another colour (`PEOPLE_LOOK`). Judge the pink on the real hall page: the stage's warm grade takes a quarter of the blue.
 
+**Marks, and what they rest on** (2026-12-07, after Heewon's "the different races need to be more disintctie. look online for more resources if necssary"):
+
+- **Tibetan, the red face (赭面)**: RECORD, read about and not seen. Later accounts say Princess Wencheng disliked the red-painted faces and Songtsen Gampo stopped the custom for a time; coffin boards from Guolimu (Qinghai) show red marks on men's and women's faces, perhaps of the Azha inside the empire. The pattern of patches is ours.
+- **Southern Seas, dark skin**: RECORD. Old Book of Tang, ch. 197, end of the account of Linyi: south of Linyi all have curly hair and dark bodies and are called Kunlun. Scholars doubt how well it fits. Curly hair is not drawn (no hair is).
+- **Arab, dark bearded man and fair woman**: UNCHECKED. A line remembered from the Old Book of Tang's account of Dashi (ch. 198); a search on 2026-12-07 did not find it. Open the text before leaning on it.
+- **Turk**: long hair is RECORD at second hand (a gold belt buckle from Kazakhstan; Chinese sources as reported). The drooping moustache, broad face and narrowed eye are ours.
+- **Indian** brow mark and moustache, **Persian** and **Westerner** beards: ours.
+
 **Not checked against sources:** what the hall's notes say of the Göktürks, Tubo, Dashi and the southern seas was written from general knowledge on 2026-12-07 and is marked record there; open the Old Book of Tang and the Orkhon inscriptions before leaning on any of it.
 
 ## What these are not

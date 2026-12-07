@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
-import { STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
+import { PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
@@ -529,7 +529,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		finalAims = [aimOf(1, out), aimOf(-1, out)];
 		handLen = shape.hand;
 		const painted = o.painted ?? STYLE.painted;
-		const eyeCut = o.eyeCut ?? (painted ? 'smile' : undefined);
+		const eyeCut = o.eyeCut ?? (painted ? 'smile' : o.people ? PEOPLE_DRAWN[o.people].eyes : undefined);
 		posed = bodyPosed(shape, finalAims, { shod: true, face: true, eyes: eyeCut, painted });
 		// the concept art's flat peach as the stage's warm grade brings it out: see TONE in bodyHall.ts
 		const tone = o.skin ?? (w ? '#f1dfca' : '#eed8bf');
