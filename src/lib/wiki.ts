@@ -80,6 +80,7 @@ export type WikiKind =
 	| 'nation'
 	| 'concept'
 	| 'object'
+	| 'culture'
 	| 'animal'
 	| 'flower'
 	| 'organization'
@@ -110,6 +111,7 @@ export const WIKI_KINDS: {
 	{ id: 'clan', label: 'Clan', plural: 'Clans' },
 	{ id: 'concept', label: 'Concept', plural: 'Concepts' },
 	{ id: 'object', label: 'Object', plural: 'Objects' },
+	{ id: 'culture', label: 'Culture', plural: 'Culture' },
 	{ id: 'relationship', label: 'Relationship', plural: 'Relationships' },
 	{ id: 'other', label: 'Other', plural: 'Other' },
 	{ id: 'event', label: 'Event', plural: 'Events' }
@@ -165,6 +167,7 @@ export function kindOf(p: Person): WikiKind {
 	if (p.entity === 'concept') return 'concept';
 	if (p.entity === 'sword' || p.entity === 'instrument' || p.entity === 'clothing' || p.entity === 'relic')
 		return 'object';
+	if (p.entity === 'culture') return 'culture';
 	if (p.entity === 'animal') return 'animal';
 	if (p.entity === 'flower') return 'flower';
 	if (p.entity === 'relationship') return 'relationship';
@@ -384,6 +387,14 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'clothing', en: 'Clothing', ko: '옷과 관', icon: 'checkroom' },
 		{ id: 'relic', en: 'Relics', ko: '유물', icon: 'diamond' }
 	],
+	culture: [
+		{ id: 'hair', en: 'Hair & body', ko: '머리와 몸', icon: 'face' },
+		{ id: 'dress', en: 'Dress', ko: '옷차림', icon: 'checkroom' },
+		{ id: 'arms', en: 'Arms', ko: '무기', icon: 'swords' },
+		{ id: 'rite', en: 'Rites', ko: '제의', icon: 'candle' },
+		{ id: 'custom', en: 'Customs', ko: '풍속', icon: 'diversity_1' },
+		{ id: 'home', en: 'House & table', ko: '살림', icon: 'cottage' }
+	],
 	flower: [
 		{ id: 'revive', en: 'Resurrection', ko: '환생', icon: 'spa' },
 		{ id: 'curse', en: 'Curse blooms', ko: '주화', icon: 'local_fire_department' },
@@ -466,6 +477,10 @@ export const WIKI_SORTS: Partial<Record<WikiKind | 'all', readonly WikiSortSpec[
 		SORT_NATION
 	],
 	object: [
+		{ id: 'default', en: 'Kind', ko: '종류' },
+		SORT_NATION
+	],
+	culture: [
 		{ id: 'default', en: 'Kind', ko: '종류' },
 		SORT_NATION
 	],
@@ -675,6 +690,8 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 			return true;
 		case 'object':
 			return objectKindOf(p) === sub;
+		case 'culture':
+			return p.cultureKind === sub;
 		case 'flower':
 			return flowerKindOf(p) === sub;
 		case 'tribe':
@@ -2067,6 +2084,30 @@ const OBJECT_KIND_LABEL: Record<ObjectKind, { en: string; ko: string }> = {
 	relic: { en: 'Relics', ko: '장승·유물' }
 };
 
+export type CultureKind = NonNullable<Person['cultureKind']>;
+const CULTURE_KIND_ORDER: CultureKind[] = ['hair', 'dress', 'arms', 'rite', 'custom', 'home'];
+const CULTURE_KIND_LABEL: Record<CultureKind, { en: string; ko: string; sub: string }> = {
+	hair: { en: 'Hair & body', ko: '머리와 몸', sub: 'How a head of hair or a face says where a man is from' },
+	dress: { en: 'Dress', ko: '옷차림', sub: 'White for the people, dye for rank, and what the neighbours wore' },
+	arms: { en: 'Arms', ko: '무기', sub: 'The blades and bows of the four shores, told by their hilts' },
+	rite: { en: 'Rites', ko: '제의', sub: 'Heaven, the dead, and the ground the spirits keep' },
+	custom: { en: 'Customs', ko: '풍속', sub: 'Marriage, kin and the ancestral home' },
+	home: { en: 'House & table', ko: '살림', sub: 'The warm floor, the storehouse and the crock' }
+};
+
+/** Culture page — hair, dress, arms, rites, customs and the house under their own headers. */
+export function groupByCultureKind(
+	entries: Person[]
+): { key: CultureKind; title: string; titleKo: string; sub: string; items: Person[] }[] {
+	return CULTURE_KIND_ORDER.map((k) => ({
+		key: k,
+		title: CULTURE_KIND_LABEL[k].en,
+		titleKo: CULTURE_KIND_LABEL[k].ko,
+		sub: CULTURE_KIND_LABEL[k].sub,
+		items: entries.filter((p) => p.cultureKind === k)
+	})).filter((s) => s.items.length > 0);
+}
+
 /** Objects page — swords / instruments / clothing as separate section headers. */
 export function groupByObjectKind(
 	entries: Person[]
@@ -2244,7 +2285,8 @@ export const WIKI_WIDE_THUMB_KINDS: WikiKind[] = [
 	'people',
 	'nation',
 	'animal',
-	'object'
+	'object',
+	'culture'
 ];
 
 /** People listed in a profile's `owners` — a sword's wielders, an animal's rider or guided, an instrument's players. */

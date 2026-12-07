@@ -235,6 +235,7 @@
 			kind === 'animal' ||
 			kind === 'flower' ||
 			kind === 'object' ||
+			kind === 'culture' ||
 			kind === 'relationship' ||
 			kind === 'place' ||
 			kind === 'city' ||

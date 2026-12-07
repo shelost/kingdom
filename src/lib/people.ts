@@ -16,6 +16,7 @@ import { FLOWERS } from '$lib/flowers';
 import { INSTRUMENTS } from '$lib/instruments';
 import { CLOTHING } from '$lib/clothing';
 import { RELICS } from '$lib/relics';
+import { CULTURE } from '$lib/culture';
 import { SAMHAN_CULTURE } from '$lib/samhanCulture';
 import { EVENT_PROFILES } from '$lib/events';
 import { CIVILIZATIONS } from '$lib/civilizations';
@@ -166,6 +167,7 @@ export interface Person {
 	 * `instrument` = instruments the cast plays (gayageum, geomungo, …);
 	 * `clothing` = crowns, caps and helms (Tree Crown, Jougwan, …);
 	 * `relic` = carved posts and kept objects that are not blades or cloth (jangseung, …);
+	 * `culture` = how people lived: hair, dress, arms, rites, customs and the house (Sangtu, Sodo, Gudeul, …);
 	 * `nation` / `relationship` / `place` / `sword` / `event` as named.
 	 * Household idioms are `concept` with `conceptKind: 'idiom'`.
 	 * Map eras are `era`. The great pacts (Love, Blood, Iron, the West) are `alliance`.
@@ -188,6 +190,7 @@ export interface Person {
 		| 'instrument'
 		| 'clothing'
 		| 'relic'
+		| 'culture'
 		| 'event';
 	/**
 	 * Offensive record. `battle` is one clash, `phase` is one of the five fronts,
@@ -253,6 +256,8 @@ export interface Person {
 	ideaFaith?: 'musok' | 'buddhism' | 'daoism' | 'confucianism' | 'christianity' | 'chundo';
 	/** KFA = King for All (Samhan). TGK = The God King / later age. */
 	ideaBook?: 'kfa' | 'tgk';
+	/** Culture shelf: hair and body, dress, arms, rites, customs, house and table. */
+	cultureKind?: 'hair' | 'dress' | 'arms' | 'rite' | 'custom' | 'home';
 	/**
 	 * Flower shelf: `revive` = the six that raise the dead;
 	 * `curse` = laugh / weep / fight / flame / rich / kind / ruin;
@@ -17808,6 +17813,7 @@ export const PROFILES: Person[] = [
 	...INSTRUMENTS,
 	...CLOTHING,
 	...RELICS,
+	...CULTURE,
 	...EVENT_PROFILES
 ].map(withProfileMeta);
 

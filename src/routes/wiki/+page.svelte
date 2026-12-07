@@ -57,6 +57,7 @@
 		compareByPower,
 		powerOf,
 		groupByObjectKind,
+		groupByCultureKind,
 		groupPlaces,
 		groupPeoples,
 		foldWikiKind,
@@ -260,6 +261,7 @@
 		'group',
 		'relationship',
 		'object',
+		'culture',
 		'people',
 		'event'
 	]);
@@ -427,6 +429,15 @@
 				key: s.key,
 				title: ko ? s.titleKo : s.title,
 				subtitle: '',
+				items: s.items
+			}));
+		}
+		if (kind === 'culture') {
+			const ko = reading.lang === 'ko';
+			return groupByCultureKind(filtered).map((s) => ({
+				key: s.key,
+				title: ko ? s.titleKo : s.title,
+				subtitle: ko ? '' : s.sub,
 				items: s.items
 			}));
 		}
@@ -1184,7 +1195,7 @@
 									? '· by members'
 									: kind === 'character'
 										? '· by episodes'
-										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'people'
+										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'culture' || kind === 'people'
 											? '· by shelf'
 											: '· by relevance'}</span
 				>
