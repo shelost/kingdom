@@ -59,3 +59,25 @@ A thing goes where it **is**, not where it is used:
 - **Yeon Gesomun's five crow blades are one entry**, `sword-gesomun`, "The Five Crow Blades".
   - The four others stay in `SWORD_DEFS` for the image prompts.
   - Their ids resolve to the one entry.
+
+## Fact or fiction, mythical or historical
+
+**CANON** (Heewon, 2026-12-07). Every thing on the shelf carries a two-part truth tag, shown as **Truth** on its page and under each example card:
+- **Fact** means it is in the record (the histories, the bonpuri) or out of the ground. **Fiction** means the chronicle made it, or made it someone's.
+- **Mythical** means it belongs to the gods, the realms and the founders' wonders. **Historical** means it belongs to the human world.
+- Examples:
+  - **Fact › Mythical:** Haemosu's crow cap, dragon sword and five-dragon chariot (recorded, as myth); Yushin's treasure sword (the record says starlight came down into it).
+  - **Fiction › Historical:** Gyebek's sword (the sword is King Muryeong's, really excavated; that it was Gyebek's is ours); Bupmin's three-ring sword (a real Gyeongju form, given to him by us).
+  - **Fact › Historical:** the excavated Gorikal, the Seven-Branched Sword, the Five Crow Blades (身佩五刀).
+  - **Fiction › Mythical:** Haewonmek's sword, Kangrim's death blade, the Gȧp.
+- The data is `TRUTH_OF_ID` and the shelf rules in `src/lib/truth.ts`.
+
+## Who carries what
+
+- **Munmu has no sword of his own.** He keeps the three-ring sword he carried as the prince Bupmin (`sword-bupmin`; the old id `sword-munmu` opens it). The sea-dragon sword is gone from the wiki and the hall.
+- **Seongchung and Heungsu carry no swords.** They are ministers.
+
+## The model leads
+
+- On a culture page whose thing the halls have built (`HALL_MODEL` in `src/lib/hallModels.ts`), the **3D model is the header**: it turns on hover like a card, and a drag turns it and tilts the camera (never pans).
+- The page's stills (its board, its pommel, its object plate) go to the **gallery** below.
