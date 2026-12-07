@@ -9,28 +9,70 @@ order: 4
 
 The chronicle's great prophecy, the way *Percy Jackson* has one: sung early, half understood, misread by everyone who hears it, and true in a way none of them expect. In one song it holds the thesis of the whole story: where the people came from (ethnogenesis), how they fell to fighting (the politics), and what they are waiting for (the King for All).
 
-## The short song
+## The prologue song
 
-The few lines the story repeats: what people half-remember of the long song, sung by a mudang, hummed by a mother, chanted by boys at war. One line each for the people's origin, their war, the three kingdoms made one, and the king still to come.
+The whole chronicle in sixteen lines: the song the story repeats. It follows the written prologue (`prologue-samhan` in `src/lib/data/story.json`) beat for beat:
+- heaven's son and the first Wanggeom, at peace with every people;
+- the empire from the west, the fall and the scattering;
+- the many small kingdoms, then the three;
+- centuries apart, brother against brother;
+- the prologue's seven passions;
+- a new generation, and the wait for the King for All.
+
+A mudang can sing it whole. A mother can hum two lines of it, and boys can chant the last two at war.
 
 > 하늘이 아들을 보내시니
-> 한 피 받은 형제끼리 칼을 겨누네
-> 세 솥발이 한 솥 되어도
-> 왕검은 관도 칼도 없이 오시리
-> 에헤이야 왕검을 기다리세
+> 한 여인과 정을 맺어 왕검이 나시었네
+> 동서남북 온 백성이 한 임금을 섬기더니
+> 서쪽에서 황제 일어 옛조선이 멸망하니
+> 사방으로 흩어진 백성 열국 나라를 세우네
+> 부여 동예 옥저 낙랑 마한 진한 변한 가락 탐라
+> 북쪽 산골 다섯 부족 주몽 따라 고구려요
+> 동남 들녘 여섯 촌장 혁거세 받들어 신라로다
+> 서남 바다 열 신하는 온조 따라 백제로다
+> 고구려 백제 신라를 삼한이라 이르더라
+> 칠백 년을 갈라 서서 벗과 형제까지 적이 되니
+> 사랑 복수 배신 탐욕 충성 긍지 분노로다
+> 새 세대가 일어서니 이것이 하늘 뜻이런가
+> 삼한일통 우리 꿈이 언제나 오시려나
+> 에헤이야 데헤이야 왕검을 기다리세
+> 에헤이야 데헤이야 왕검을 기다리세
 
 > *Heaven sent its son;*
-> *brothers of one blood draw their swords.*
-> *Three feet become one cauldron,*
-> *yet the Wanggeom comes with no crown and no sword.*
-> *Ehe-iya, wait for the Wanggeom.*
+> *he loved a woman, and the Wanggeom was born.*
+> *North, south, east and west, all the people served one king,*
+> *till an emperor rose in the west, and Old Joseon fell.*
+> *The people scattered every way and raised a host of kingdoms:*
+> *Buyeo, Dongye, Okjeo, Nangnang, Mahan, Jinhan, Byeonhan, Garak, Tamna.*
+> *In the northern hills five tribes followed Jumong: Goguryeo.*
+> *On the southeast plain six elders raised Hyukgose: Silla.*
+> *By the southwest sea ten followers came with Onjo: Baekje.*
+> *Goguryeo, Baekje, Silla: these they called the Samhan.*
+> *Seven hundred years apart, till friend and brother both are foes:*
+> *love, revenge, betrayal, greed, loyalty, pride and rage.*
+> *A new generation rises. Is this heaven's will?*
+> *One Samhan is our dream. When will it come?*
+> *Ehe-iya, dehe-iya, wait for the Wanggeom.*
+> *Ehe-iya, dehe-iya, wait for the Wanggeom.*
 
-**How to repeat it.** It does not have to be sung whole. A scene can carry one line, and the line changes weight as the story moves:
-- **The first line** sounds like Hwanung in the opening parts, and like the ending at the end.
-- **"Brothers of one blood draw their swords"** is sung in every kingdom's camp, on both sides of the same battle.
-- **"Three feet become one cauldron"** is what Chunchu, Gesomun and Munmu each hope is about them.
-- **The fourth line** is the riddle no one can solve: every king who takes the title comes with a crown and a sword.
-- **The refrain** alone is what children chant in the streets.
+**How it repeats.**
+- **The last two lines** are the refrain: what children chant and what a dying soldier says.
+- **Any single line** can stand alone in a scene. "벗과 형제까지 적이 되니" (friend and brother both are foes) is sung in both camps before the same battle.
+- **The first line** sounds like Hwanung at the start, and like the ending at the end.
+
+**What changed from Heewon's lines.**
+- 고려 is now 고구려; 고려 is right for the period, see the questions below.
+- "벗과 형제까지 ㅈ" now ends "적이 되니".
+- "삼한일통운" is now "삼한일통 우리 꿈이".
+- The three founding lines (five tribes, six elders, ten followers) and the seven passions come from the prologue, so the song and the prologue tell the same story.
+
+**RECORD under it:**
+- The five tribes of Goguryeo (五部).
+- The six village heads of Saro who raise Hyukgose (Samguk Sagi, Silla annals, year 1).
+- Onjo's ten ministers (十臣), from which Baekje's first name Sipje (十濟) comes (Samguk Sagi, Baekje annals, year 1).
+- The fall of Wiman Joseon to Han Wudi in 108 BC (Records of the Grand Historian).
+
+The longer gut below keeps the riddles; this song keeps the story.
 
 ## The form, and why
 
