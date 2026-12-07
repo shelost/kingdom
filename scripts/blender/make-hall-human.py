@@ -137,6 +137,8 @@ NOT_KOREAN = {k: 0 for k in (
     "nose/nose-scale-vert-decr", "nose/nose-volume-decr", "nose/nose-scale-horiz-decr",
     "head/head-back-scale-depth-decr", "forehead/forehead-trans-forward", "forehead/forehead-scale-vert-incr",
     "eyebrows/eyebrows-trans-backward", "cheek/*-cheek-bones-incr")}
+# (and the outline of the head that FACE gives a man or a woman)
+NOT_SQUARE = {k: 0 for k in ("head/head-square", "head/head-invertedtriangular", "head/head-oval", "chin/chin-bones-incr", "chin/chin-width-decr")}
 PEOPLES = {} if child else {
     # of the Indian subcontinent (the story's Ayuta): a straight nose of middle height with a fuller tip,
     # full lips, large eyes, a skull of middle length
@@ -147,14 +149,38 @@ PEOPLES = {} if child else {
         "eyes/*-eye-corner2-up": 0.3, "cheek/*-cheek-bones-incr": 0.25, "head/head-back-scale-depth-decr": 0.2,
     }},
     # of Sasanian Persia: a long high nose with a curved bridge and a tip that turns down, a brow that
-    # stands over deep-set eyes, a strong chin, a long skull
+    # stands over deep-set eyes, a strong chin, and a long head (장두형, asked 2026-12-07 to be carried a
+    # little past life): long from brow to nape, the face long and narrow. The length is in the back of
+    # the skull and the cut of the face, MakeHuman's own measures, never a scale of the whole head.
     "persian": {"race": {"asian": 0.1, "caucasian": 0.9, "african": 0.0}, "face": {
-        **NOT_KOREAN,
+        **NOT_KOREAN, **NOT_SQUARE,
         "nose/nose-scale-depth-incr": 0.35, "nose/nose-curve-convex": 0.45, "nose/nose-hump-incr": 0.4,
         "nose/nose-scale-vert-incr": 0.3, "nose/nose-point-down": 0.35,
-        "eyebrows/eyebrows-trans-forward": 0.3, "eyebrows/eyebrows-trans-down": 0.3,
-        "head/head-back-scale-depth-incr": 0.2, "cheek/*-cheek-bones-incr": 0.2, "chin/chin-prominent-incr": 0.4,
+        "eyebrows/eyebrows-trans-forward": 0.4, "eyebrows/eyebrows-trans-down": 0.3,
+        "head/head-back-scale-depth-incr": 0.7, "head/head-rectangular": 0.45, "forehead/forehead-trans-backward": 0.2,
+        "cheek/*-cheek-bones-incr": 0.2, "chin/chin-prominent-incr": 0.4, "chin/chin-height-incr": 0.3,
     }},
+    # of the far west (the Tang's Fulin, the Eastern Romans): the long head again, a long straight nose
+    # standing high from the brow, a heavy brow over deep-set eyes, flat cheeks, a long strong chin
+    "european": {"race": {"asian": 0.0, "caucasian": 1.0, "african": 0.0}, "face": {
+        **NOT_KOREAN, **NOT_SQUARE,
+        "nose/nose-scale-depth-incr": 0.4, "nose/nose-scale-vert-incr": 0.3, "nose/nose-greek-incr": 0.3,
+        "eyebrows/eyebrows-trans-forward": 0.5, "eyebrows/eyebrows-trans-down": 0.2,
+        "head/head-back-scale-depth-incr": 0.75, "head/head-rectangular": 0.5, "forehead/forehead-trans-backward": 0.15,
+        "cheek/*-cheek-bones-decr": 0.3, "chin/chin-prominent-incr": 0.5, "chin/chin-height-incr": 0.4,
+    }},
+}
+# Cuts of face a Korean head may have instead of the plain one: the outline of the head seen from the
+# front. Each is a shape key that moves the head alone. `face` is laid over FACE as a people's is.
+FACE_TYPES = {} if child else {
+    # full and soft: a round outline, full cheeks, a short chin
+    "round": {"face": {**NOT_SQUARE, "head/head-round": 0.7, "cheek/*-cheek-volume-incr": 0.5, "chin/chin-height-decr": 0.35, "chin/chin-width-incr": 0.2}},
+    # long and narrow: a long jaw and chin
+    "long": {"face": {**NOT_SQUARE, "head/head-rectangular": 0.7, "chin/chin-height-incr": 0.45}},
+    # broad and heavy in the jaw
+    "square": {"face": {**NOT_SQUARE, "head/head-square": 0.95, "chin/chin-width-incr": 0.6, "chin/chin-bones-incr": 0.7, "chin/chin-jaw-drop-incr": 0.3}},
+    # wide at the cheekbones and drawn to a pointed chin
+    "sharp": {"face": {**NOT_SQUARE, "head/head-invertedtriangular": 0.95, "chin/chin-triangle": 0.6, "chin/chin-width-decr": 0.7, "cheek/*-cheek-volume-decr": 0.3}},
 }
 if os.environ.get("PLAIN_FACE"):
     FACE = {}
@@ -168,9 +194,9 @@ MATS = {part: bpy.data.materials.new(NAMES[part]) for part in ("skin", "eye", "l
 
 def make(height, build=None):
     """One body at a height of MakeHuman's and in one of its builds, or as another people, cut down to skin, eyes and lashes, on its own skeleton."""
-    people = PEOPLES.get(build)
+    people = PEOPLES.get(build) or FACE_TYPES.get(build)
     macro = {**WHO, **{k: v for k, v in BUILDS.get(build, {}).items() if k != "carry"}, "height": height}
-    if people:
+    if people and "race" in people:
         macro["race"] = people["race"]
     face = {k: w for k, w in {**FACE, **(people["face"] if people and FACE else {})}.items() if w}
     body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=macro)
@@ -227,8 +253,8 @@ def stature(body):
 body, rig = make(0.5)
 extra = {"stature": {"mid": round(stature(body), 4)}, "joints": {"mid": joints(rig)}}
 body.shape_key_add(name="Basis")
-for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in (*BUILDS, *PEOPLES))):
-    other, other_rig = make(h, name if name in BUILDS or name in PEOPLES else None)
+for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in (*BUILDS, *PEOPLES, *FACE_TYPES))):
+    other, other_rig = make(h, name if name in BUILDS or name in PEOPLES or name in FACE_TYPES else None)
     assert len(other.data.vertices) == len(body.data.vertices), "the bodies must share their vertices"
     key = body.shape_key_add(name=name)
     carry = BUILDS.get(name, {}).get("carry", 1.0)

@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
-import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type People } from './attireBody';
-import { faceMeshes, skinMaterial } from './bodyFace';
+import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type FaceType, type People } from './attireBody';
+import { faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -11,8 +11,9 @@ import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
  * The hall of bodies: the four figures every dressed figure in the stage stands on (a man, a woman, a
  * boy and a girl from MakeHuman, CC0), shown bare in their linen. Each stands as it was modelled, at
  * MakeHuman's own heights from its shortest to its tallest, in poses of the whole skeleton, in the
- * builds the hall of dress gives it, in a range of Korean skins, and as two other peoples who come
- * into the story, an Indian and a Persian.
+ * builds the hall of dress gives it, in a range of Korean skins, as the seven other peoples of the
+ * story's ten (a Turk, a Tibetan, a man of the southern seas, an Indian, an Arab, a Persian and a Westerner), and with the cuts of eye and of face a figure
+ * may be given in place of the plain ones.
  *
  * Nothing here is a reconstruction of anyone: these are a present-day model of the human figure, and
  * the hall is where to look at it without clothes in the way.
@@ -149,20 +150,28 @@ export type SkinTone = keyof typeof KOREAN_SKIN;
 /** The skin each other people is painted in, a man's and a woman's: one middle tone of a wide range. */
 const PEOPLE_SKIN: Record<People, [man: string, woman: string]> = {
 	indian: ['#a97a55', '#b3845e'],
-	persian: ['#d3ae88', '#dcbc9b']
+	persian: ['#d3ae88', '#dcbc9b'],
+	// (pinker than any Korean skin, asked 2026-12-07)
+	european: ['#f2cabf', '#f6d6cd'],
+	turk: ['#e2c2a0', '#e9ceb2'],
+	arab: ['#c99a72', '#d3a982'],
+	southeast: ['#b98a62', '#c4966e'],
+	tibetan: ['#cfa07a', '#d8ad8a']
 };
+/** And the brow and the iris, where they are not the story's own black: a brown brow and a grey-blue eye for the far west. */
+const PEOPLE_LOOK: Partial<Record<People, { brow: string; iris: string }>> = { european: { brow: '#5a3d26', iris: '#6f93ad' } };
 
-export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People };
+export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People; eyes?: EyeType; face?: FaceType };
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
 export function bare(m: RelicMats, o: Bare): THREE.Group {
 	const g = new THREE.Group();
-	const shape = bodyShapeOf(o.kind, o.build, o.height, o.people);
+	const shape = bodyShapeOf(o.kind, o.build, o.height, o.people, o.face);
 	if (!shape) return g;
-	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined });
+	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined, eyes: o.eyes });
 	const tone = o.skin ?? (o.people ? PEOPLE_SKIN[o.people][shape.woman ? 1 : 0] : TONE[o.kind]);
 	const skin = cached(m, `bare:${o.kind}:${tone}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind)));
-	const face = faceMeshes(m, body, o.people ? `${o.kind}:${o.people}` : o.kind, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people });
+	const face = faceMeshes(m, body, `${o.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people, eyes: o.eyes, skin: tone, ...(o.people ? PEOPLE_LOOK[o.people] : undefined) });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
 	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
@@ -309,8 +318,55 @@ const PEOPLED: [people: People, en: string, ko: string, note: string][] = [
 		'persian',
 		'Persian',
 		'페르시아',
-		'A body and a face for the people of Sasanian Persia. Glass and metalwork from the far west lie in the royal tombs of Gyeongju, and the stone guardians of Gwaereung, carved more than a century after the wars, have the deep eyes, high nose and curled beard of men from the west (record). The Persian epic Kushnama sends its prince Abtin to refuge in a land it calls Basila, which some read as Silla (legend, and the reading is disputed). The body is nine tenths MakeHuman’s Caucasian measure, with a face table of ours: a long high nose with a curved bridge, a brow that stands over the eyes, a strong chin, a long skull. The drawing is ours too: a long hooked stroke for the nose, a heavier brow, a lined eye. The skin is one middle tone of a wide range.'
+		'A body and a face for the people of Sasanian Persia. Glass and metalwork from the far west lie in the royal tombs of Gyeongju, and the stone guardians of Gwaereung, carved more than a century after the wars, have the deep eyes, high nose and curled beard of men from the west (record). The Persian epic Kushnama sends its prince Abtin to refuge in a land it calls Basila, which some read as Silla (legend, and the reading is disputed). The body is nine tenths MakeHuman’s Caucasian measure, with a face table of ours: a long high nose with a curved bridge, a brow that stands over the eyes, a strong chin, and a long head (장두형): long from brow to nape, the face long and narrow. Nose and head are carried a little past life, as a drawing does, so the people is told at a glance. The drawing is ours too: the shaded side of the nose, its wing and the line under its hanging tip; eyes set deep under a brow that stands clear of them, with the socket shaded and a fold in the lid. The skin is one middle tone of a wide range.'
+	],
+	[
+		'european',
+		'Westerner',
+		'서양',
+		'A body and a face for the people of the far west: the Tang called the Eastern Roman empire Fulin (拂菻), and its coins and glass reached the Three Kingdoms along the Silk Road (record). The mural of guest envoys in the tomb of the Tang prince Li Xian, of 706, shows three foreign envoys, whom scholars generally read as a man of the Eastern Roman empire, a man of Silla in a feathered cap, and a man of a north-eastern people (record; the readings are scholars’). The body is MakeHuman’s Caucasian measure, with a face table of ours: the long head (장두형) again, a long straight nose standing high from the brow, a heavy brow over deep-set eyes, flat cheeks, a long chin. Nose and head are carried a little past life, as the Persian’s are. The drawing is ours: a brown brow and a grey-blue eye, and a skin pinker than any Korean one, chosen to tell the people apart and standing for no one in particular.'
+	],
+	[
+		'turk',
+		'Turk of the steppe',
+		'돌궐',
+		'A body and a face for the Turks of the sixth and seventh centuries (突厥, the Göktürks), whose khaganate lay on the Mongolian steppe north of Tang: not the people of present-day Turkey. Their own stone inscriptions stand in the Orkhon valley, and the Chinese histories record their wars and marriages with Sui and Tang and their dealings with Goguryeo (record). No record measures their faces. Ours stands between a Korean and a Westerner: four tenths of the way to MakeHuman’s Caucasian body, a nose a little larger and straighter than a Korean’s, a heavier brow, a wind-browned skin.'
+	],
+	[
+		'tibetan',
+		'Tibetan',
+		'토번',
+		'A body and a face for the people of Tubo (吐蕃), the Tibetan empire that rose under Songtsen Gampo in these same years and became Tang’s rival in the west (record). Yan Liben’s scroll of the imperial sedan chair shows its minister Gar Tongtsen before Taizong (record; the scroll was not looked at for this). Ours is the Korean body a little way toward the Caucasian one, with a nose of middle height and a ruddy sun-dark skin: an invention.'
+	],
+	[
+		'southeast',
+		'Southern Seas',
+		'남양',
+		'A body and a face for the peoples of the southern seas: Linyi and Funan on the mainland, Srivijaya among the islands, whose ships carried pepper, incense and monks between India and Tang (record). Tang writers called dark-skinned people from the south Kunlun (record). Ours is the Korean body four tenths of the way to the Indian one, with a low broad nose, a full lip, a fold in the lid and a brown skin: an invention, one face for a very wide sea.'
+	],
+	[
+		'arab',
+		'Arab',
+		'대식',
+		'A body and a face for the Arabs, whom Tang called Dashi (大食, read Daesik here). The Old Book of Tang dates their first embassy to 651, as the Sasanian empire fell to them (record). Ours stands between the Persian and the Indian body: a high curved nose, less hung than the Persian’s, deep-set eyes with a fold in the lid and lined all round, a strong brow, a brown skin. An invention.'
 	]
+];
+
+/** The peoples as they stand in their row: from the nearest neighbours to the far west. */
+const PEOPLE_ORDER: People[] = ['turk', 'tibetan', 'southeast', 'indian', 'arab', 'persian', 'european'];
+
+const EYED: [eyes: EyeType, en: string, ko: string, note: string][] = [
+	['fox', 'Fox eyes', '여우눈', 'Hallakgungi’s eyes: long and narrow, the lower edge nearly straight, the upper one an arch, the outer corner lifted and run out to a point. The cunning, the beautiful, the not quite human.'],
+	['round', 'Round eyes', '둥근 눈', 'Wide open all round, with no point at the corner: the young, the guileless, the startled.'],
+	['sleepy', 'Sleepy eyes', '졸린 눈', 'The upper lid half down with a fold over it, the outer corner dropped: the gentle, the weary, the sly.'],
+	['hawk', 'Hawk eyes', '매눈', 'Both lids drawn in and the outer corner lifted hard: the fierce, the watchful, a general on the wall.']
+];
+
+const FACED: [face: FaceType, en: string, ko: string, note: string][] = [
+	['round', 'Round face', '둥근 얼굴', 'Full and soft: a round outline, full cheeks, a short chin.'],
+	['long', 'Long face', '긴 얼굴', 'Narrow, with a long jaw and chin.'],
+	['square', 'Square face', '각진 얼굴', 'Broad and heavy in the jaw.'],
+	['sharp', 'Sharp face', '갸름한 얼굴', 'Wide at the cheekbones and drawn to a pointed chin.']
 ];
 
 const EXHIBITS: ExhibitSpec[] = [
@@ -384,7 +440,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			)
 		)
 	),
-	...PEOPLED.flatMap(([people, en, ko, note], k) =>
+	...PEOPLE_ORDER.map((p) => PEOPLED.find((row) => row[0] === p)!).flatMap(([people, en, ko, note], k) =>
 		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
 			entry(
 				`people-${people}-${kind}`,
@@ -396,6 +452,40 @@ const EXHIBITS: ExhibitSpec[] = [
 					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
 					note: `${note} MakeHuman has three broad measures of a people and no more, so this is an approximation to cut clothes on, not a measurement of anyone.`,
 					look: ['The same mesh and skeleton as the four bodies, moved to another shape', 'The face is measured and drawn on this body, not on the Korean one', 'Any build and any height can be taken with it'],
+					rank: k * 10 + i
+				}
+			)
+		)
+	),
+	...EYED.flatMap(([eyes, en, ko, note], k) =>
+		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
+			entry(
+				`eyes-${eyes}-${kind}`,
+				'eyes',
+				{ kind, eyes, height: kind === 'man' ? 1.72 : 1.6 },
+				{
+					en: `${en} (${NAME[kind].en.toLowerCase()})`,
+					ko: `${ko} (${NAME[kind].ko})`,
+					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					note: `${note} A cut of eye is the plain eye with its lids set otherwise: each lid is turned about the eyeball’s middle, toward the eye’s level or away from it, and the whole opening is turned so its outer corner lifts or drops. The paint rides the lids. The cuts are ours: a drawing’s shorthand for a temper, and no claim about anyone’s face.`,
+					look: ['The same head as the plain one: only the lids are set otherwise', 'Any figure in the hall of dress can be given it'],
+					rank: k * 10 + i
+				}
+			)
+		)
+	),
+	...FACED.flatMap(([face, en, ko, note], k) =>
+		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
+			entry(
+				`face-${face}-${kind}`,
+				'faces',
+				{ kind, face, height: kind === 'man' ? 1.72 : 1.6 },
+				{
+					en: `${en} (${NAME[kind].en.toLowerCase()})`,
+					ko: `${ko} (${NAME[kind].ko})`,
+					size: `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}`,
+					note: `${note} A cut of face is the outline of the head seen from the front: MakeHuman’s own shapes of the head and the chin, kept in the file as a shape that moves the head alone. The cuts are ours, to tell one figure from the next at a glance.`,
+					look: ['The same body: only the head’s outline differs', 'Any build, height and cut of eye can be taken with it'],
 					rank: k * 10 + i
 				}
 			)
@@ -412,10 +502,12 @@ const BODY_HALL: HallSpec = {
 		poses: { en: 'Poses', ko: '자세', sign: { en: 'Poses', ko: '자세' } },
 		builds: { en: 'Builds', ko: '체형', sign: { en: 'Builds', ko: '체형' } },
 		tones: { en: 'Skin Tones', ko: '피부색', sign: { en: 'Skin', ko: '피부' } },
-		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } }
+		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } },
+		eyes: { en: 'Cuts of Eye', ko: '눈매', sign: { en: 'Eyes', ko: '눈매' } },
+		faces: { en: 'Cuts of Face', ko: '얼굴형', sign: { en: 'Faces', ko: '얼굴' } }
 	},
 	nationRows: [['samhan']],
-	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples'] }],
+	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces'] }],
 	marks: { unique: { en: 'Body', ko: '몸', seal: '本' }, common: { en: 'Body', ko: '몸' } },
 	sign: { en: 'Bodies', ko: '몸' },
 	sorts: ['category'],

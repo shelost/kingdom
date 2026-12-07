@@ -4487,6 +4487,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		...fig({
 			build: 'child',
 			height: 1.26,
+			eyeCut: 'fox',
 			hair: 'braid',
 			ribbon: '#c8281e',
 			pose: 'rest',

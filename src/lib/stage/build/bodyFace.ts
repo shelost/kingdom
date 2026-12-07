@@ -44,6 +44,8 @@ export type FaceMarks = {
 	/** The line where the lips meet, from the model's -x corner to its +x corner, and how tall each lip is. */
 	mouth: { line: [number, number][]; upper: number; lower: number };
 	nose: { tip: number; base: number };
+	/** How high the chin's foremost point stands. */
+	chin: number;
 	/** How far forward the nearest skin of the head stands at a place on the square. */
 	depthAt: (x: number, y: number) => number;
 };
@@ -172,6 +174,8 @@ export function measureFace(pos: Float32Array, index: Uint32Array, pick: (v: num
 	const upperLip = next(base, false);
 	const meet = next(upperLip, true);
 	const lowerLip = next(meet, false);
+	// and on down: the hollow under the lower lip, then the chin's foremost point
+	let chinY = rect.y0 + next(next(lowerLip, true), false) * px;
 	const tipY = rect.y0 + tip * px;
 	const baseY = rect.y0 + base * px;
 	let meetY = rect.y0 + meet * px;
@@ -184,6 +188,7 @@ export function measureFace(pos: Float32Array, index: Uint32Array, pick: (v: num
 		upper = apart * 0.1;
 		lower = apart * 0.12;
 	}
+	if (!(chinY < meetY - apart * 0.25 && chinY > meetY - apart * 0.7)) chinY = meetY - apart * 0.44;
 	// follow the meeting of the lips out to each corner: the deepest point near where it was a step ago
 	const line: [number, number][] = [[0, meetY]];
 	const half = apart * 0.44;
@@ -206,7 +211,7 @@ export function measureFace(pos: Float32Array, index: Uint32Array, pick: (v: num
 		const ys = line.map((p) => p[1]);
 		for (let i = 1; i < line.length - 1; i++) line[i][1] = (ys[Math.max(0, i - 2)] + ys[i - 1] * 2 + ys[i] * 2 + ys[i + 1] * 2 + ys[Math.min(line.length - 1, i + 2)]) / 8;
 	}
-	return { rect, eyes: marks, mouth: { line, upper: Math.min(upper, apart * 0.16), lower: Math.min(lower, apart * 0.18) }, nose: { tip: tipY, base: baseY }, depthAt: (x, y) => at(X(x), Y(y)) };
+	return { rect, eyes: marks, mouth: { line, upper: Math.min(upper, apart * 0.16), lower: Math.min(lower, apart * 0.18) }, nose: { tip: tipY, base: baseY }, chin: chinY, depthAt: (x, y) => at(X(x), Y(y)) };
 }
 
 /**
@@ -329,18 +334,6 @@ export function softenFace(pos: Float32Array, index: Uint32Array, pick: (v: numb
 	const nz = new Float32Array(n * n).fill(1);
 	const weight = new Float32Array(n * n);
 	const light = new Float32Array(n * n);
-	// the nose keeps its place too: a drawn face has a nose that stands out in profile, however flatly it is lit
-	const col = (y: number) => filled[y * n + n / 2];
-	const eyeRow = Math.round((eyeY - rect.y0) / px);
-	let tipRow = eyeRow - 4;
-	for (let y = eyeRow - 4; y > 2; y--) if (Number.isFinite(col(y)) && col(y) > col(tipRow)) tipRow = y;
-	const noseTop = eyeY + apart * 0.1;
-	const noseLow = rect.y0 + tipRow * px - apart * 0.16;
-	const nose = (x: number, y: number) => {
-		const wy = rect.y0 + y * px;
-		const wx = rect.x0 + x * px;
-		return step(wy, noseLow - apart * 0.06, noseLow + apart * 0.04) * (1 - step(wy, noseTop - apart * 0.05, noseTop + apart * 0.1)) * (1 - step(Math.abs(wx), apart * 0.1, apart * 0.22));
-	};
 	const d = 3;
 	for (let y = d; y < n - d; y++)
 		for (let x = d; x < n - d; x++) {
@@ -358,7 +351,7 @@ export function softenFace(pos: Float32Array, index: Uint32Array, pick: (v: numb
 			nz[i] = 1 / len;
 			// all of it where the face looks forward, none where the head has turned to its side, and none at its very edge
 			light[i] = step(nz[i], 0.42, 0.74) * step(bv[i], 0.8, 0.97);
-			weight[i] = light[i] * guard[i] * (1 - nose(x, y));
+			weight[i] = light[i] * guard[i];
 		}
 	// the change comes in softly, and never reaches a place that was to be left alone
 	const eased = blurred(weight);
@@ -385,7 +378,65 @@ export type FaceLook = {
 	 * all the way round as kohl is worn. The drawing is ours and has not been set beside the art of either
 	 * people (Ajanta's wall paintings, the Sasanian reliefs and silver would be the place to check it).
 	 */
-	people?: 'indian' | 'persian';
+	people?: People;
+	/** The iris, where it is not the story's own dark one. */
+	iris?: string;
+	/** The cut of the eyes, where it is not the plain one. */
+	eyes?: EyeType;
+	/** The skin's own colour, so what is shaded on the face (a deep socket, the side of a high nose) is its second tone. */
+	skin?: string;
+};
+
+/**
+ * Cuts of eye a face may have instead of the plain one. Each is the same eye with its lids set otherwise:
+ * `top` and `bottom` are how far the upper and the lower lid stand from the eye's level against the plain
+ * eye's (below 1 a lid is closed toward it and its edge is flatter), `roll` is how far the outer corner is
+ * lifted and the inner one dropped, in radians. The lids are turned about the eyeball's middle, so they
+ * stay on the ball (`drawnRaw` in attireBody.ts); the paint rides them.
+ *
+ * - `fox`: Hallakgungi's. Long and narrow, the lower edge nearly straight, the upper one an arch, the
+ *   outer corner lifted.
+ * - `round`: wide open all round; the young, the guileless.
+ * - `sleepy`: the upper lid half down and the outer corner dropped; the gentle, the weary, the sly.
+ * - `hawk`: both lids drawn in and the outer corner lifted hard; the fierce.
+ */
+export type EyeType = 'fox' | 'round' | 'sleepy' | 'hawk';
+export type Lids = { top: number; bottom: number; roll: number };
+/** A man whose brow stands clear of his eyes has hooded eyes under it, where no cut is asked for. */
+const HOODED: Lids = { top: 0.72, bottom: 0.86, roll: 0 };
+/** How a face's lids are set, or null for the plain eye. */
+export const lidsOf = (eyes: EyeType | undefined, hooded: boolean): Lids | null => (eyes ? EYE_TYPES[eyes] : hooded ? HOODED : null);
+
+/**
+ * The peoples a body and a face can be made as, besides the story's own. They are the ten peoples of
+ * the map less three: the people of the Samhan, of Hwa and of Wa stand on one body and one face.
+ */
+export type People = 'indian' | 'persian' | 'european' | 'turk' | 'arab' | 'southeast' | 'tibetan';
+
+/**
+ * How each people's face is drawn. `bold` is how much heavier than a Korean face's the brows and lid lines
+ * are; `deep` how much of a socket's shade lies under the brow; `fold` a double eyelid's line; `kohl` the
+ * lower lid lined all round; `clear` a man's brow standing clear of his eye instead of sitting on it.
+ * `nose` is a high nose as it shows from the front, in distances between the eyes: where its line begins
+ * above the eyes, how far its tip hangs below the model's, half its width at the wings, how far under the
+ * tip its lower line lies, how much its bridge bows out (0 straight, 1 hooked), and its line's weight.
+ * Without one, the nose is the Korean stroke. All of it is ours, a drawing's shorthand.
+ */
+type Drawing = { lips: string; bold: number; deep: number; fold: boolean; kohl: boolean; clear: boolean; nose: { top: number; tip: number; wing: number; low: number; bow: number; heavy: number } | null };
+export const PEOPLE_DRAWN: Record<People, Drawing> = {
+	indian: { lips: '#b23f52', bold: 1.15, deep: 0.6, fold: true, kohl: true, clear: true, nose: { top: 0.12, tip: 0.02, wing: 0.19, low: 0.085, bow: 0, heavy: 1 } },
+	persian: { lips: '#c94a5c', bold: 1.3, deep: 1, fold: true, kohl: true, clear: true, nose: { top: 0.26, tip: 0.09, wing: 0.22, low: 0.12, bow: 1, heavy: 1.15 } },
+	european: { lips: '#d9606a', bold: 1.1, deep: 1, fold: true, kohl: false, clear: true, nose: { top: 0.26, tip: 0.03, wing: 0.18, low: 0.085, bow: 0, heavy: 1.15 } },
+	turk: { lips: '#d9566a', bold: 1.1, deep: 0.3, fold: false, kohl: false, clear: false, nose: { top: 0.1, tip: 0, wing: 0.17, low: 0.08, bow: 0, heavy: 1 } },
+	arab: { lips: '#c0485a', bold: 1.3, deep: 0.9, fold: true, kohl: true, clear: true, nose: { top: 0.22, tip: 0.06, wing: 0.2, low: 0.11, bow: 0.6, heavy: 1.1 } },
+	southeast: { lips: '#c24a5a', bold: 1.05, deep: 0.25, fold: true, kohl: false, clear: true, nose: { top: 0.02, tip: -0.01, wing: 0.2, low: 0.07, bow: 0, heavy: 1 } },
+	tibetan: { lips: '#cf5565', bold: 1.1, deep: 0.2, fold: false, kohl: false, clear: false, nose: null }
+};
+export const EYE_TYPES: Record<EyeType, Lids> = {
+	fox: { top: 0.92, bottom: 0.38, roll: 0.17 },
+	round: { top: 1.2, bottom: 1.2, roll: 0 },
+	sleepy: { top: 0.58, bottom: 0.92, roll: -0.12 },
+	hawk: { top: 0.72, bottom: 0.55, roll: 0.24 }
 };
 
 const SIZE = 1024;
@@ -435,9 +486,10 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 	g.setTransform(k, 0, 0, -k, -rect.x0 * k, SIZE + rect.y0 * k);
 	const man = !look.woman && !look.child;
 	const ink = look.ink ?? INK;
-	const lips = look.lips ?? (look.people === 'indian' ? '#b23f52' : look.people === 'persian' ? '#c94a5c' : '#e0576a');
+	const P = look.people ? PEOPLE_DRAWN[look.people] : null;
+	const lips = look.lips ?? P?.lips ?? '#e0576a';
 	/** How much heavier than a Korean face's the brows and the lid lines are drawn. */
-	const bold = look.people === 'persian' ? 1.3 : look.people === 'indian' ? 1.15 : 1;
+	const bold = P?.bold ?? 1;
 	const rouge = look.rouge ?? (look.child ? 0 : look.woman ? 0.75 : 0);
 	const blush = look.blush ?? 0;
 	g.lineCap = 'round';
@@ -451,6 +503,14 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 	const pale = THREE.MathUtils.smoothstep(Math.max(browCol.r, browCol.g, browCol.b), 0.45, 0.85);
 	const browInk = `#${browCol.lerp(new THREE.Color('#8f8580'), pale * 0.55).getHexString(THREE.SRGBColorSpace)}`;
 	const crisp = `blur(${Math.max(0.4, (r * k) / 90)}px)`;
+	const apart = left.c[0] - right.c[0];
+	// the skin's second tone, as the cel shades it (bodyFace's `cel`); where the skin's colour is not told, a warm darkening
+	const shade = look.skin ? `#${new THREE.Color(look.skin).multiply(new THREE.Color().setRGB(0.95, 0.79, 0.66)).getHexString(THREE.SRGBColorSpace)}` : 'rgba(170, 96, 52, 0.3)';
+	// another people's eyes are deep set under a brow that stands clear of them, with a fold in the upper lid
+	const deep = P?.deep ?? 0;
+	const sitting = man && !P?.clear;
+	/** Nothing drawn about an eye comes nearer the face's middle line than this: seen from beside, it would show on the outline. */
+	const off = (x: number, s: number) => s * Math.max(s * x, apart * 0.1);
 
 	// warmth in the cheeks, only where a look asks for it: a flat oval, as a cel is painted
 	if (blush > 0)
@@ -476,24 +536,49 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.lineCap = 'round';
 		g.lineWidth = r * (man ? 0.17 : 0.13);
 		g.beginPath();
-		if (look.people === 'persian') {
-			// a long high nose: the stroke begins at the brow, bows out over the bridge, and the tip turns down below the hook
-			g.moveTo(r * 0.1, y + rise * (man ? 0.94 : 0.8));
-			g.lineTo(r * (man ? 0.4 : 0.32), y + rise * 0.5);
-			g.lineTo(r * (man ? 0.58 : 0.48), y - r * 0.04);
-			g.lineTo(-r * 0.1, y + r * 0.08);
-		} else if (look.people === 'indian') {
-			// a straight nose of middle height, its tip rounded and full
+		const N = P?.nose;
+		if (N) {
+			// a high nose shows from the front as a drawing shows it: the shaded plane of its far side, a line down
+			// that side from the brow, the wing's curve, the line under the tip and the other nostril
+			const tipY = tip - apart * N.tip;
+			const top = eyeY + apart * N.top;
+			const wing = apart * N.wing * (man ? 1 : 0.85);
+			const low = tipY - apart * N.low;
+			g.filter = 'none';
+			g.fillStyle = shade;
+			g.beginPath();
+			g.moveTo(apart * 0.01, top);
+			g.quadraticCurveTo(apart * (0.08 + 0.08 * N.bow), (top + tipY) / 2, wing, tipY - apart * 0.02);
+			g.lineTo(apart * 0.02, low);
+			g.closePath();
+			g.fill();
+			g.filter = crisp;
 			g.lineJoin = 'round';
-			g.moveTo(r * 0.1, y + rise * (man ? 0.8 : 0.6));
-			g.lineTo(r * (man ? 0.46 : 0.4), y + r * 0.12);
-			g.quadraticCurveTo(r * (man ? 0.5 : 0.42), y - r * 0.1, -r * 0.12, y - r * 0.04);
+			// (the line down the nose's side lies on a steep plane, and is drawn thin: seen from beside, it is as wide again)
+			const heavy = r * (man ? 0.17 : 0.13) * N.heavy;
+			g.lineWidth = heavy * 0.42;
+			g.beginPath();
+			g.moveTo(apart * 0.05, top);
+			g.quadraticCurveTo(apart * (0.09 + 0.11 * N.bow), (top + tipY) / 2 + apart * 0.06 * N.bow, wing * 0.86, tipY + apart * 0.05);
+			g.stroke();
+			g.lineWidth = heavy;
+			g.beginPath();
+			g.moveTo(wing * 0.86, tipY + apart * 0.05);
+			g.quadraticCurveTo(wing * 1.12, tipY - apart * 0.03, wing * 0.8, low + apart * 0.015);
+			g.quadraticCurveTo(apart * 0.02, low - apart * (0.015 + 0.02 * N.bow), -wing * 0.62, low + apart * 0.02);
+			g.stroke();
+			// the near nostril's wing: a short hook
+			g.lineWidth *= 0.7;
+			g.beginPath();
+			g.moveTo(-wing * 0.62, low + apart * 0.02);
+			g.quadraticCurveTo(-wing * 1.05, low + apart * 0.03, -wing * 0.9, tipY + apart * 0.01);
+			g.stroke();
 		} else {
 			g.moveTo(r * 0.1, y + rise * (man ? 0.72 : 0.5));
 			g.lineTo(r * (man ? 0.48 : 0.4), y + r * 0.16);
 			g.lineTo(-r * (man ? 0.12 : 0.06), y - r * 0.04);
+			g.stroke();
 		}
-		g.stroke();
 		g.lineJoin = 'round';
 		g.filter = 'none';
 	}
@@ -563,13 +648,47 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 	] as [EyeMark, number][]) {
 		const { wide, xAt, topAt, botAt } = along(eye, s);
 		const heavy = (look.woman ? 1.3 : 1) * bold;
+		const cutOf = look.eyes;
+		/** How thick the upper lid's ink is along the eye. */
+		const lidInk = (t: number) => r * heavy * (0.1 + 0.24 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.62 + 0.1)), 1.4) * (0.35 + 0.65 * t));
+		if (deep > 0) {
+			// the socket's shade: one flat crescent between the lid and the brow, dying away at both corners
+			g.filter = 'none';
+			g.fillStyle = shade;
+			g.beginPath();
+			const reach = r * (man ? 0.46 : 0.4) * Math.sqrt(deep);
+			for (let i = 0; i <= 14; i++) {
+				const t = (0.96 * i) / 14;
+				const x = off(xAt(t), s);
+				if (i) g.lineTo(x, topAt(t) + r * 0.02 + reach * Math.pow(Math.sin(Math.PI * (i / 14)), 0.6));
+				else g.moveTo(x, topAt(t) + r * 0.02);
+			}
+			for (let i = 14; i >= 0; i--) g.lineTo(off(xAt((0.96 * i) / 14), s), topAt((0.96 * i) / 14) + r * 0.02);
+			g.closePath();
+			g.fill();
+		}
 		g.filter = crisp;
+		if (P?.fold || cutOf === 'sleepy') {
+			// the fold of a double eyelid: a thin line over the lid, following it
+			g.strokeStyle = ink;
+			g.lineWidth = r * 0.04;
+			g.beginPath();
+			for (let i = 0; i <= 16; i++) {
+				const t = 0.08 + (0.9 * i) / 16;
+				const y = topAt(t) + lidInk(t) + r * (0.07 + 0.09 * Math.sin(Math.PI * t));
+				if (i) g.lineTo(xAt(t), y);
+				else g.moveTo(xAt(t), y);
+			}
+			g.stroke();
+		}
 
 		// the upper lid in ink: thin at the inner corner, heaviest past the middle, carried out and up beyond the outer corner
 		g.fillStyle = ink;
 		g.beginPath();
-		const outX = xAt(1) + s * wide * (look.woman ? 0.2 : 0.1);
-		const outY = topAt(1) + r * (look.woman ? 0.36 : 0.16);
+		// (a fox's eye and a hawk's run out to a long point; a round eye has none)
+		const tail = cutOf === 'fox' ? 1.7 : cutOf === 'hawk' ? 1.4 : cutOf === 'round' ? 0.3 : 1;
+		const outX = xAt(1) + s * wide * (look.woman ? 0.2 : 0.1) * tail;
+		const outY = topAt(1) + r * (look.woman ? 0.36 : 0.16) * Math.sqrt(tail);
 		for (let i = 0; i <= 24; i++) {
 			const t = i / 24;
 			const y = topAt(t) - r * 0.04;
@@ -579,8 +698,7 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.lineTo(outX, outY);
 		for (let i = 24; i >= 0; i--) {
 			const t = i / 24;
-			const thick = r * heavy * (0.1 + 0.24 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.62 + 0.1)), 1.4) * (0.35 + 0.65 * t));
-			g.lineTo(xAt(t), topAt(t) + thick);
+			g.lineTo(xAt(t), topAt(t) + lidInk(t));
 		}
 		g.closePath();
 		g.fill();
@@ -588,8 +706,8 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		// the lower lid: a thin line, under the whole of a man's eye and the outer part of a woman's or a child's
 		g.strokeStyle = ink;
 		// (all the way round, and heavier, where kohl is worn)
-		const lined = man || !!look.people;
-		g.lineWidth = r * (look.people ? (man ? 0.07 : 0.09) : 0.05);
+		const lined = man || !!P?.kohl || cutOf === 'fox' || cutOf === 'hawk';
+		g.lineWidth = r * (P?.kohl ? (man ? 0.07 : 0.09) : cutOf === 'fox' || cutOf === 'hawk' ? 0.065 : 0.05);
 		g.beginPath();
 		for (let i = 0; i <= 16; i++) {
 			const t = (lined ? 0.04 : 0.5) + ((lined ? 0.96 : 0.5) * i) / 16;
@@ -602,7 +720,7 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		g.fillStyle = browInk;
 		g.beginPath();
 		const steps = 28;
-		if (man) {
+		if (sitting) {
 			// a man's brow: a heavy wedge of ink standing on the eye. Blunt beside the nose, it thickens to a peak past
 			// the middle and runs out to a point beyond the outer corner.
 			const edge = browEdge(eye, s);
@@ -610,19 +728,20 @@ export function paintFace(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 			const t1 = 1.3;
 			const peak = 0.66;
 			const lid = Math.max(...eye.top);
-			g.moveTo(xAt(t0), edge(t0) - r * 0.02);
-			g.lineTo(xAt(t0), edge(t0) + r * 0.34 * bold);
+			g.moveTo(off(xAt(t0), s), edge(t0) - r * 0.02);
+			g.lineTo(off(xAt(t0), s), edge(t0) + r * 0.34 * bold);
 			g.lineTo(xAt(peak), Math.max(edge(peak), lid) + r * 0.5 * bold);
 			g.lineTo(xAt(t1), edge(t1) + r * 0.04);
 			g.lineTo(xAt(1), edge(1) - r * 0.02);
 		} else {
-			// a woman's is a thin arch well above the lid; a child's is short, thick and level
-			const bx0 = xAt(0) - s * wide * 0.06;
+			// a woman's is a thin arch well above the lid; a child's is short, thick and level; and the brow of a man
+			// whose eyes are deep set is a heavy bar standing clear of the eye, climbing outward
+			const bx0 = off(xAt(0) - s * wide * (man ? 0.16 : 0.06), s);
 			const bx1 = xAt(1) + s * wide * (look.child ? 0.06 : 0.14);
-			const by = eye.mid[1] + eye.high * 0.5 + r * (look.child ? 0.44 : 0.52);
-			const thick = r * (look.child ? 0.3 : 0.17) * (look.people ? bold * 1.25 : 1);
-			const arch = look.child ? 0.06 : 0.16;
-			const climb = look.child ? 0.06 : 0.14;
+			const by = eye.mid[1] + eye.high * 0.5 + r * (look.child ? 0.44 : man ? 0.5 : 0.52);
+			const thick = r * (look.child ? 0.3 : man ? 0.34 : 0.17) * (look.people ? bold * (man ? 1 : 1.25) : 1);
+			const arch = look.child ? 0.06 : man ? 0.08 : 0.16;
+			const climb = look.child ? 0.06 : man ? 0.3 : 0.14;
 			const browY = (t: number) => by + r * (arch * Math.sin(Math.PI * Math.min(1, t * 1.2)) + climb * t - (0.5 * Math.max(0, t - 0.68) ** 2) / 0.32);
 			const browW = (t: number) => thick * Math.min(1, 0.45 + t * 3) * (1 - 0.82 * Math.max(0, (t - 0.45) / 0.55) ** 1.5);
 			for (let i = 0; i <= steps; i++) {
@@ -685,21 +804,36 @@ export function paintEyes(marks: FaceMarks, look: FaceLook = {}): THREE.CanvasTe
 		// where the iris stands along the eye, and the lids above and below it there
 		const at = 0.5;
 		const cx = xAt(at);
-		const edge = man ? browEdge(eye, s) : null;
-		const top = edge ? Math.min(edge(at), topAt(at)) : topAt(at);
-		const bot = botAt(at);
+		// (a brow that stands clear of the eye does not cut it)
+		const edge = man && !(look.people && PEOPLE_DRAWN[look.people].clear) ? browEdge(eye, s) : null;
+		// lids set otherwise than the plain eye's open on more or less of the ball: the iris is fitted to what shows
+		const lids = lidsOf(look.eyes, man && !!look.people && PEOPLE_DRAWN[look.people].clear);
+		const level = eye.c[1];
+		const lidTop = lids ? level + (topAt(at) - level) * Math.min(1.1, lids.top) : topAt(at);
+		const top = edge ? Math.min(edge(at), lidTop) : lidTop;
+		const bot = lids ? level + (botAt(at) - level) * Math.min(1.1, lids.bottom) : botAt(at);
 		const open = Math.max(top - bot, eye.high * 0.4);
-		const ry = open * (man ? 0.47 : 0.56);
-		const rx = Math.min(wide * (man ? 0.2 : look.child ? 0.22 : 0.24), ry * (man ? 0.86 : look.child ? 0.8 : 0.92));
-		const cy = man ? top - ry * 0.9 : bot + open * 0.57;
+		// (a man's iris is hung from the brow that cuts his eye; where no brow cuts it, it sits in the opening as a woman's does)
+		const hung = !!edge;
+		const ry = open * (hung ? 0.47 : 0.56);
+		const rx = Math.min(wide * (hung ? 0.2 : look.child ? 0.22 : 0.24), ry * (hung ? 0.86 : look.child ? 0.8 : 0.92));
+		const cy = hung ? top - ry * 0.9 : bot + open * 0.57;
 		g.save();
 		g.beginPath();
 		g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
 		g.clip();
 		// flat, as a cel: dark, with a paler crescent along the lower edge
-		g.fillStyle = '#1d1919';
+		// (a coloured iris is that colour darkened, with the colour itself in the crescent and a dark pupil)
+		const hue = look.iris ? new THREE.Color(look.iris) : null;
+		g.fillStyle = hue ? `#${hue.clone().multiplyScalar(0.45).getHexString(THREE.SRGBColorSpace)}` : '#1d1919';
 		g.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
-		g.fillStyle = '#6f696a';
+		if (hue) {
+			g.fillStyle = '#161313';
+			g.beginPath();
+			g.ellipse(cx, cy + ry * 0.1, rx * 0.42, ry * 0.42, 0, 0, Math.PI * 2);
+			g.fill();
+		}
+		g.fillStyle = hue ? `#${hue.getHexString(THREE.SRGBColorSpace)}` : '#6f696a';
 		g.beginPath();
 		g.ellipse(cx + rx * 0.1, cy - ry * 0.62, rx * 0.66, ry * 0.3, 0, 0, Math.PI * 2);
 		g.fill();
@@ -811,7 +945,7 @@ function inkMaterial(m: RelicMats): THREE.Material {
  * paint was measured on (the paint is kept, one picture a body and look).
  */
 export function faceMeshes(m: RelicMats, body: { eyes: THREE.BufferGeometry; face?: THREE.BufferGeometry; marks?: FaceMarks; outline?: THREE.BufferGeometry }, key: string, look: FaceLook = {}): { eyes: THREE.Mesh; paint: THREE.Mesh | null; ink: THREE.Mesh | null } {
-	const eye = cached(m, `face:eye:${body.marks ? key : ''}:${look.child ? 'c' : ''}${look.people ?? ''}`, () => {
+	const eye = cached(m, `face:eye:${body.marks ? key : ''}:${look.child ? 'c' : ''}${look.people ?? ''}:${look.eyes ?? ''}:${look.iris ?? ''}`, () => {
 		// the eye is paint too: a modelled ball in a socket goes grey in its own shade
 		const map = body.marks ? paintEyes(body.marks, look) : null;
 		const mat = cel(new THREE.MeshBasicMaterial({ map, color: map ? '#ffffff' : '#e9e5df' }), false);
@@ -822,7 +956,7 @@ export function faceMeshes(m: RelicMats, body: { eyes: THREE.BufferGeometry; fac
 	let paint: THREE.Mesh | null = null;
 	if (body.face && body.marks) {
 		const marks = body.marks;
-		const mat = cached(m, `face:${key}:${look.woman ? 'w' : 'm'}${look.child ? 'c' : ''}:${look.ink ?? ''}:${look.brow ?? ''}:${look.rouge ?? ''}:${look.blush ?? ''}:${look.people ?? ''}:${look.lips ?? ''}`, () => {
+		const mat = cached(m, `face:${key}:${look.woman ? 'w' : 'm'}${look.child ? 'c' : ''}:${look.ink ?? ''}:${look.brow ?? ''}:${look.rouge ?? ''}:${look.blush ?? ''}:${look.people ?? ''}:${look.lips ?? ''}:${look.eyes ?? ''}:${look.skin ?? ''}`, () => {
 			const made = new THREE.MeshBasicMaterial({
 				map: paintFace(marks, look),
 				// blended, yet drawn with the solid things: see above

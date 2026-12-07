@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { eyeUV, measureFace, softenFace, type FaceMarks } from './bodyFace';
+import { PEOPLE_DRAWN, eyeUV, lidsOf, measureFace, softenFace, type EyeType, type FaceMarks, type People } from './bodyFace';
 
 /**
  * The body under the clothes in the hall of dress: a man, a woman, a boy and a girl from MakeHuman
@@ -53,8 +53,33 @@ export type BuildName = 'average' | 'heroic' | 'large' | 'stout' | 'slight' | 'e
  * again as a mix of MakeHuman's three broad measures, with a face of its own (PEOPLES in
  * scripts/blender/make-hall-human.py). An invention to cut clothes on, not a measurement of anyone.
  */
-export type People = 'indian' | 'persian';
-const PEOPLES = new Set<string>(['indian', 'persian']);
+export type { People };
+/** The peoples the file holds a shape of. */
+const PEOPLES = new Set<string>(['indian', 'persian', 'european']);
+/**
+ * The shapes of the file each people is made of. Three are a shape of their own; the others stand
+ * between peoples the file has and are part of the way to them, with a cut of face and a drawing of
+ * their own (`CUTS`, and `PEOPLE_DRAWN` in bodyFace.ts): a Turk of the steppe between a Korean and a
+ * Westerner, an Arab between a Persian and an Indian, a man of the southern seas part of the way to an
+ * Indian, a Tibetan a little way toward a Westerner. Ours, like the three: see the brain's note.
+ */
+const PEOPLE_MIX: Record<People, Mix> = {
+	indian: [['indian', 1]],
+	persian: [['persian', 1]],
+	european: [['european', 1]],
+	turk: [['european', 0.4]],
+	arab: [['persian', 0.7], ['indian', 0.25]],
+	southeast: [['indian', 0.4]],
+	tibetan: [['european', 0.15]]
+};
+/**
+ * Cuts of face a Korean head may have instead of the plain one: the outline of the head from the front.
+ * `round` is full and soft with a short chin, `long` narrow with a long jaw, `square` broad and heavy in
+ * the jaw, `sharp` wide at the cheekbones and drawn to a pointed chin. Each is MakeHuman's shape of the
+ * head, kept in the file as the peoples are.
+ */
+export type FaceType = 'round' | 'long' | 'square' | 'sharp';
+const FACE_TYPES = new Set<string>(['round', 'long', 'square', 'sharp']);
 
 /** The comic-book pack's models are drawn as heroes. These bring them to an ordinary person, the base every other build of theirs starts from. */
 const BASE: Record<'man' | 'woman', Required<Build>> = {
@@ -197,6 +222,8 @@ type Raw = {
 	trunkW: Float32Array;
 	/** The painted skin, where the model comes with one. */
 	image: HTMLImageElement | null;
+	/** The people this body is of, where it is not the story's own. */
+	people?: People;
 };
 
 let RAW: { man: Raw; woman: Raw; boy: Raw | null; girl: Raw | null; eye: HTMLImageElement | null } | null = null;
@@ -341,7 +368,7 @@ const PEOPLE_FACES = new WeakSet<Raw>();
  * The shapes of the file that make a build and a people of this body. `own` is true when the build is
  * MakeHuman's own shape (or some of one), so that nothing of ours is let out or taken in on top of it.
  */
-function mixOf(raw: Raw, build: BuildName | Build | undefined, people?: People): { mix: Mix; own: boolean } {
+function mixOf(raw: Raw, build: BuildName | Build | undefined, people?: People, face?: FaceType): { mix: Mix; own: boolean; people?: People } {
 	const has = (name: string) => !!raw.builds[name] && !!raw.skin.builds?.[name];
 	const mix: Mix = [];
 	let own = false;
@@ -352,8 +379,11 @@ function mixOf(raw: Raw, build: BuildName | Build | undefined, people?: People):
 			own = true;
 		}
 	}
-	if (people && has(people)) mix.push([people, 1]);
-	return { mix, own };
+	if (people && PEOPLE_MIX[people].every(([name]) => has(name))) mix.push(...PEOPLE_MIX[people]);
+	else people = undefined;
+	// (a woman's square jaw is taken part of the way: the whole of it is a man's)
+	if (face && has(face)) mix.push([face, face === 'square' && raw.kind === 'woman' ? 0.6 : 1]);
+	return { mix, own, people };
 }
 
 /**
@@ -524,12 +554,12 @@ function normalsOf(part: Part, pos: Float32Array): Float32Array {
  * only, so on a taller or shorter body its change is made larger or smaller with the body. Several shapes
  * may be taken at once, each by its own measure (`mixOf`): a build, and a people.
  */
-function rawAt(base: Raw, t: number, mix: Mix = []): Raw {
+function rawAt(base: Raw, t: number, mix: Mix = [], people?: People): Raw {
 	const tall = !!base.shift && !!base.stature && Math.abs(t) >= 1e-4;
 	if (!tall && !mix.length) return base;
 	let all = TALLER.get(base);
 	if (!all) TALLER.set(base, (all = new Map()));
-	const key = `${tall ? t : 0}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}`;
+	const key = `${tall ? t : 0}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}:${people ?? ''}`;
 	const hit = all.get(key);
 	if (hit) return hit;
 	const which = t < 0 ? 'short' : 'tall';
@@ -557,8 +587,9 @@ function rawAt(base: Raw, t: number, mix: Mix = []): Raw {
 	});
 	// the face is measured on the body as it was drawn, whatever its height and build; another people has a
 	// face of its own, measured on that people's body at the middle height
-	const people = mix.find(([name]) => PEOPLES.has(name));
-	const face = people ? (mix.length === 1 && !tall ? null : rawAt(base, 0, [people])) : base;
+	// (so has a face of another cut)
+	const faced = mix.filter(([name]) => PEOPLES.has(name) || FACE_TYPES.has(name));
+	const face = faced.length ? (mix.length === faced.length && !tall ? null : rawAt(base, 0, faced, people)) : base;
 	const index = new Map(base.bones.map((b, i) => [b as THREE.Object3D, i]));
 	const local = new THREE.Matrix4();
 	const scale = new THREE.Vector3();
@@ -566,6 +597,7 @@ function rawAt(base: Raw, t: number, mix: Mix = []): Raw {
 	const made: Raw = {
 		...base,
 		base: face ?? base,
+		people,
 		world,
 		skin: part(base.skin),
 		brows: part(base.brows),
@@ -1086,28 +1118,28 @@ const HAT_BAND = 0.06;
  * figure stands, metres: the body is MakeHuman's at that height. A child stands on the boy's or the
  * girl's body, as it is.
  */
-export function bodyShape(woman: boolean, build?: BuildName | Build, height?: number, people?: People): BodyShape | null {
+export function bodyShape(woman: boolean, build?: BuildName | Build, height?: number, people?: People, face?: FaceType): BodyShape | null {
 	if (!RAW) return null;
 	const child = build === 'child' && !heroBodies && RAW.boy && RAW.girl;
-	return bodyShapeOf(child ? (woman ? 'girl' : 'boy') : woman ? 'woman' : 'man', child ? undefined : build, height, people);
+	return bodyShapeOf(child ? (woman ? 'girl' : 'boy') : woman ? 'woman' : 'man', child ? undefined : build, height, people, child ? undefined : face);
 }
 
 /** The measures of one of the four bodies at a height of its own (MakeHuman's middle height if none is given). */
-export function bodyShapeOf(kind: BodyKind, build?: BuildName | Build, height?: number, people?: People): BodyShape | null {
+export function bodyShapeOf(kind: BodyKind, build?: BuildName | Build, height?: number, people?: People, face?: FaceType): BodyShape | null {
 	if (!RAW) return null;
 	const model = RAW[kind];
 	if (!model) return null;
 	const woman = isWoman(kind);
 	// a build MakeHuman made is the body's own shape, and nothing of ours is let out or taken in on top of it
-	const { mix, own } = heroBodies ? { mix: [] as Mix, own: false } : mixOf(model, build, people);
+	const { mix, own, people: of } = heroBodies ? { mix: [] as Mix, own: false, people: undefined } : mixOf(model, build, people, face);
 	const b = resolve(kind, own ? undefined : build);
 	const t = tallness(model, height, mix);
-	const key = `${kind}:${t}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}:${Object.values(b)
+	const key = `${kind}:${t}:${of ?? ''}:${mix.map(([name, w]) => `${name}*${w}`).join('+')}:${Object.values(b)
 		.map((v) => v.toFixed(3))
 		.join(',')}`;
 	const hit = SHAPES.get(key);
 	if (hit !== undefined) return hit;
-	const raw = rawAt(model, t, mix);
+	const raw = rawAt(model, t, mix, of);
 	// measured with the arms hanging: held out, the skin of the armpit draws the chest wide
 	setPose(raw, b, [1, -1].map(restAim));
 	const { pos } = made(raw, raw.skin, b);
@@ -1266,7 +1298,7 @@ function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: n
  * on whatever of it is lowest. `face` keeps the face as MakeHuman modelled it; without it the face is
  * smoothed blank, as a mannequin's.
  */
-export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean; ink?: 'head' | 'body' } = {}): PosedBody {
+export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean; ink?: 'head' | 'body'; eyes?: EyeType } = {}): PosedBody {
 	const raw = shape.raw;
 	// the comic pack's bodies keep a mannequin's blank face: the drawn one is made for MakeHuman's head
 	const wantFace = !!o.face && !heroBodies;
@@ -1280,7 +1312,7 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 			pos[i * 3 + 2] = pos[i * 3 + 2] * k - back;
 		}
 	};
-	const styled = wantFace ? drawnRaw(raw) : raw;
+	const styled = wantFace ? drawnRaw(raw, o.eyes) : raw;
 	const skin = made(raw, styled.skin, shape.build);
 	if (o.turns?.length) {
 		let lo = Infinity;
@@ -1370,7 +1402,6 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 		// read where the face was measured: on the body's base, whatever its build
 		const rest = raw.base.skin.pos;
 		const balls = eyeBalls(raw.base.eyes.pos);
-		// nor the lips: the crease between them would ink itself at the corners of the mouth
 		const lips = drawn.marks.mouth;
 		const lx0 = lips.line[0][0];
 		const lx1 = lips.line[lips.line.length - 1][0];
@@ -1379,16 +1410,26 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 		const nose = drawn.marks.nose;
 		const apart = drawn.marks.eyes[1].c[0] - drawn.marks.eyes[0].c[0];
 		const high = PEOPLE_FACES.has(raw.base);
+		const eyeLevel = (drawn.marks.eyes[0].c[1] + drawn.marks.eyes[1].c[1]) / 2;
 		const browY = Math.max(drawn.marks.eyes[0].mid[1], drawn.marks.eyes[1].mid[1]) + apart * 0.45;
 		const lidded = (v: number) => {
 			const x = rest[v * 3];
 			const y = rest[v * 3 + 1];
 			const z = rest[v * 3 + 2];
-			const front = z > drawn.marks.depthAt(x, y) - 0.03;
-			if (front && x > lx0 - pad && x < lx1 + pad && y > ly - lips.lower * 2.4 && y < ly + lips.upper * 1.8) return true;
-			// nor the wings of the nose and the nostrils under them: the ridge alone is inked
-			// (on a high-bridged nose, its sides too, up to the brow: they would ink a line from each eye to the tip)
-			if (front && Math.abs(x) > apart * 0.05 && Math.abs(x) < apart * 0.36 && y > nose.base - apart * 0.1 && y < (high ? browY : nose.tip + apart * 0.22)) return true;
+			// nor what lies inside the mouth and the nostrils, behind the skin a viewer sees
+			const behind = drawn.marks.depthAt(x, y) - z;
+			if (behind > 0.004 && behind < 0.03 && Math.abs(x) < Math.max(lx1 - lx0 + pad, apart * 0.4) && y > ly - lips.lower * 2.4 && y < nose.tip + apart * 0.22) return true;
+			// nor the corners of the mouth, where the crease between the lips would ink itself; nor the underside of the
+			// nose to either side of its ridge. The face's middle line is inked: it is its profile.
+			// nor, on a high-nosed face, the walls of the deep sockets and the fold from the nose's wing to the mouth: so
+			// steep that they would ink themselves as lines down the face. The ridge is inked.
+			// (beside the nose, and above it between the eyes; the nose itself is inked whole, or it has no outline from the side)
+			if (high && behind < 0.03 && Math.abs(x) > apart * (y > eyeLevel - apart * 0.1 ? 0.14 : 0.28) && Math.abs(x) < apart * 0.5 && y > ly - apart * 0.1 && y < browY) return true;
+			if (behind < 0.03) {
+				const mx = (lx0 + lx1) / 2;
+				if (Math.abs(x - mx) > (lx1 - lx0) * 0.36 && x > lx0 - pad && x < lx1 + pad && y > ly - lips.lower * 1.2 && y < ly + lips.upper * 1.1) return true;
+				if (Math.abs(x) > apart * 0.09 && Math.abs(x) < apart * 0.36 && y > nose.base - apart * 0.03 && y < nose.tip - apart * 0.02) return true;
+			}
 			return balls.some((b) => Math.hypot(x - b.c[0], y - b.c[1], z - b.c[2]) < b.r * 1.5);
 		};
 		const whole = o.ink === 'body';
@@ -1477,7 +1518,7 @@ function eyeBalls(eyes: Float32Array): { c: number[]; r: number }[] {
 	});
 }
 
-const DRAWN = new WeakMap<Raw, Raw>();
+const DRAWN = new WeakMap<Raw, Map<string, Raw>>();
 /** How much of the way to the simple surface the face is moved, and how much of that surface's light it takes. */
 const FACE_FLAT = 0.8;
 const FACE_LIGHT = 0.9;
@@ -1485,22 +1526,89 @@ const FACE_LIGHT = 0.9;
 const EYE_GROW: Record<BodyKind, number> = { man: 1.45, woman: 1.45, boy: 1.38, girl: 1.4 };
 
 /**
- * A body with the face of a drawing: the same body, its face moved most of the way to the simple
- * surface `softenFace` finds (a small nose, lips that are hardly modelled, no hollows), and lit almost
- * wholly as that surface is. The head's outline, the ears, the lids and everything behind the face are
- * as they were. Done on the body at rest, so it holds in any pose.
+ * The profile a drawn face is cut to, once its modelled relief has been melted away. A likeness's nose,
+ * with its wings and nostrils, inks itself into blots; a drawing's is a wedge: one ridge from between
+ * the eyes out to a point, two flat sides, and a short plane back under the tip. Lengths are in the
+ * distance between the eyes' middles.
  */
-function drawnRaw(raw: Raw): Raw {
-	const hit = DRAWN.get(raw);
+type Cut = {
+	nose: {
+		/** Where the ridge begins, above the eyes' level, and how far the tip is moved up from the model's own. */
+		top: number;
+		tip: number;
+		/** How far the tip stands out, and the ridge where it begins. */
+		high: number;
+		bridge: number;
+		/** The ridge's line from its beginning to the tip: above 1 it is scooped, below 1 it bows out; `hump` is a rise in its middle. */
+		curve: number;
+		hump: number;
+		/** Half the nose's width where the ridge begins, and at the tip. */
+		wide: [number, number];
+		/** How far below the tip the plane under it meets the face: short is a sharp upturned tip, long a drooping one. */
+		under: number;
+	};
+	/** How far the eyes are set back into the head, in eyeballs' radii. */
+	sink: number;
+	/** How far the brow stands out over the eyes. */
+	brow: number;
+	/** The modelling of the lips against a plain face's, and how far the chin stands out. */
+	lips: number;
+	chin: number;
+};
+
+// (the ridge begins above the eyes on every face: begun at their level, the far brow showed over it from the side)
+const CUTS: Record<BodyKind | People, Cut> = {
+	man: { nose: { top: 0.2, tip: 0.02, high: 0.22, bridge: 0.055, curve: 1.3, hump: 0, wide: [0.06, 0.17], under: 0.08 }, sink: 0.3, brow: 0, lips: 1, chin: 0.05 },
+	woman: { nose: { top: 0.15, tip: 0.03, high: 0.18, bridge: 0.04, curve: 1.5, hump: 0, wide: [0.05, 0.14], under: 0.07 }, sink: 0.25, brow: 0, lips: 1.2, chin: 0.035 },
+	boy: { nose: { top: 0.1, tip: 0.03, high: 0.14, bridge: 0.03, curve: 1.6, hump: 0, wide: [0.05, 0.14], under: 0.06 }, sink: 0.2, brow: 0, lips: 0.9, chin: 0.025 },
+	girl: { nose: { top: 0.1, tip: 0.03, high: 0.13, bridge: 0.03, curve: 1.6, hump: 0, wide: [0.05, 0.13], under: 0.06 }, sink: 0.2, brow: 0, lips: 0.9, chin: 0.025 },
+	indian: { nose: { top: 0.14, tip: -0.02, high: 0.31, bridge: 0.08, curve: 1, hump: 0, wide: [0.07, 0.22], under: 0.1 }, sink: 0.5, brow: 0.03, lips: 1.7, chin: 0.045 },
+	// (the nose of a Persian and of a European is carried a little past life, asked 2026-12-07: the one hooked, the other long and straight)
+	persian: { nose: { top: 0.24, tip: -0.09, high: 0.5, bridge: 0.17, curve: 0.8, hump: 0.07, wide: [0.08, 0.24], under: 0.14 }, sink: 0.8, brow: 0.08, lips: 1.1, chin: 0.07 },
+	european: { nose: { top: 0.26, tip: -0.03, high: 0.52, bridge: 0.2, curve: 1.05, hump: 0, wide: [0.07, 0.2], under: 0.09 }, sink: 0.85, brow: 0.1, lips: 0.8, chin: 0.09 },
+	// (a Turk of the steppe stands between a Korean and a Westerner: the nose a little larger and straighter than a Korean's)
+	turk: { nose: { top: 0.12, tip: 0, high: 0.31, bridge: 0.08, curve: 1.1, hump: 0.015, wide: [0.065, 0.19], under: 0.09 }, sink: 0.45, brow: 0.03, lips: 1, chin: 0.06 },
+	arab: { nose: { top: 0.2, tip: -0.06, high: 0.44, bridge: 0.14, curve: 0.9, hump: 0.04, wide: [0.075, 0.22], under: 0.12 }, sink: 0.7, brow: 0.06, lips: 1.2, chin: 0.06 },
+	southeast: { nose: { top: 0.03, tip: 0.01, high: 0.2, bridge: 0.02, curve: 1.3, hump: 0, wide: [0.07, 0.23], under: 0.08 }, sink: 0.3, brow: 0, lips: 1.6, chin: 0.035 },
+	tibetan: { nose: { top: 0.1, tip: 0, high: 0.27, bridge: 0.06, curve: 1.1, hump: 0.01, wide: [0.06, 0.19], under: 0.09 }, sink: 0.35, brow: 0.02, lips: 1, chin: 0.05 }
+};
+
+/** A woman of another people has that people's face, cut finer. */
+function cutOf(raw: Raw): Cut {
+	const own = CUTS[raw.kind];
+	if (!raw.people) return own;
+	const c = CUTS[raw.people];
+	if (raw.kind === 'man') return c;
+	return { ...c, nose: { ...c.nose, high: c.nose.high * 0.8, bridge: c.nose.bridge * 0.8, wide: [c.nose.wide[0] * 0.85, c.nose.wide[1] * 0.85] }, sink: c.sink * 0.8, brow: c.brow * 0.5, chin: c.chin * 0.7, lips: c.lips * 1.15 };
+}
+
+/**
+ * A body with the face of a drawing: the same body, its face moved most of the way to the simple
+ * surface `softenFace` finds (no wings to the nose, lips that are hardly modelled, no hollows), lit almost
+ * wholly as that surface is, and then cut to a drawing's profile (`Cut`): a wedge of a nose, a little of
+ * the lips and the chin, and the eyes set back into the head so they do not stand on its outline. The
+ * head's own outline, the ears and everything behind the face are as they were. Done on the body at
+ * rest, so it holds in any pose.
+ */
+function drawnRaw(raw: Raw, eyeCut?: EyeType): Raw {
+	let kept = DRAWN.get(raw);
+	if (!kept) DRAWN.set(raw, (kept = new Map()));
+	const hit = kept.get(eyeCut ?? '');
 	if (hit) return hit;
 	const { skin } = raw;
-	const relief = softenFace(skin.pos, skin.index, (v) => raw.headW[v] > 0.5, raw.eyes.pos);
+	const head = (v: number) => raw.headW[v] > 0.5;
+	const relief = softenFace(skin.pos, skin.index, head, raw.eyes.pos);
+	const marks = relief ? measureFace(skin.pos, skin.index, head, raw.eyes.pos) : null;
 	let out = raw;
-	if (relief) {
+	if (relief && marks) {
 		const { rect, n } = relief;
 		const px = rect.size / n;
 		const pos = new Float32Array(skin.pos);
 		const nor = new Float32Array(skin.nor);
+		const step = THREE.MathUtils.smoothstep;
+		const cut = cutOf(raw);
+		const a = marks.eyes[1].c[0] - marks.eyes[0].c[0];
+		const eyeY = (marks.eyes[0].c[1] + marks.eyes[1].c[1]) / 2;
 		const at = (f: Float32Array, x: number, y: number): number => {
 			const i = Math.max(0, Math.min(n - 2, Math.floor(x)));
 			const j = Math.max(0, Math.min(n - 2, Math.floor(y)));
@@ -1509,6 +1617,8 @@ function drawnRaw(raw: Raw): Raw {
 			return (f[j * n + i] * (1 - u) + f[j * n + i + 1] * u) * (1 - v) + (f[(j + 1) * n + i] * (1 - u) + f[(j + 1) * n + i + 1] * u) * v;
 		};
 		const near = (f: Float32Array, x: number, y: number): number => f[Math.max(0, Math.min(n - 1, Math.round(y))) * n + Math.max(0, Math.min(n - 1, Math.round(x)))];
+		// the nose is melted altogether: it is cut anew below
+		const noseBox = (x: number, y: number) => (1 - step(Math.abs(x), a * 0.3, a * 0.44)) * step(y, marks.nose.base - a * 0.2, marks.nose.base - a * 0.08) * (1 - step(y, eyeY + a * 0.05, eyeY + a * 0.2));
 		for (let v = 0; v < skin.count; v++) {
 			if (raw.headW[v] < 0.5) continue;
 			const x = (skin.pos[v * 3] - rect.x0) / px;
@@ -1524,19 +1634,22 @@ function drawnRaw(raw: Raw): Raw {
 			const outer = skin.nor[v * 3 + 2] > -0.2 && z > front - 0.006;
 			// (the measure can miss the crease at a corner of the lips and see through to the back of the mouth: a point is never behind itself)
 			const move = outer ? soft - z : Number.isFinite(front) && z > front - 0.03 ? THREE.MathUtils.clamp(soft - Math.max(front, z), -0.012, 0.012) : 0;
-			pos[v * 3 + 2] = z + move * FACE_FLAT * w;
+			const flat = FACE_FLAT + (0.97 - FACE_FLAT) * noseBox(skin.pos[v * 3], skin.pos[v * 3 + 1]);
+			pos[v * 3 + 2] = z + move * flat * w;
 			if (!outer) continue;
 			const k = FACE_LIGHT * lit;
-			const a = skin.nor[v * 3] * (1 - k) + at(relief.nx, x, y) * k;
-			const b = skin.nor[v * 3 + 1] * (1 - k) + at(relief.ny, x, y) * k;
-			const c = skin.nor[v * 3 + 2] * (1 - k) + at(relief.nz, x, y) * k;
-			const l = Math.hypot(a, b, c) || 1;
-			nor[v * 3] = a / l;
-			nor[v * 3 + 1] = b / l;
-			nor[v * 3 + 2] = c / l;
+			const na = skin.nor[v * 3] * (1 - k) + at(relief.nx, x, y) * k;
+			const nb = skin.nor[v * 3 + 1] * (1 - k) + at(relief.ny, x, y) * k;
+			const nc = skin.nor[v * 3 + 2] * (1 - k) + at(relief.nz, x, y) * k;
+			const l = Math.hypot(na, nb, nc) || 1;
+			nor[v * 3] = na / l;
+			nor[v * 3 + 1] = nb / l;
+			nor[v * 3 + 2] = nc / l;
 		}
 		// then the eyes are opened wide: everything about each eye (the ball, the lids, the lashes) grown about the
-		// ball's middle by one measure in every direction, the growth dying away into the cheek and the brow
+		// ball's middle by one measure in every direction, the growth dying away into the cheek and the brow.
+		// Grown so, an eye would stand out of the head and show on its outline from the side; so it is set back
+		// as it grows, by all it grew forward and a little more. The nose's bridge between the eyes stays.
 		const grow = EYE_GROW[raw.kind] - 1;
 		const eyes = new Float32Array(raw.eyes.pos);
 		const lash = new Float32Array(raw.brows.pos);
@@ -1548,21 +1661,94 @@ function drawnRaw(raw: Raw): Raw {
 					const dx = from[v * 3] - ball.c[0];
 					const dy = from[v * 3 + 1] - ball.c[1];
 					const dz = from[v * 3 + 2] - ball.c[2];
-					const w = grow * (1 - THREE.MathUtils.smoothstep(Math.hypot(dx, dy, dz) / ball.r, 1.35, 2.9));
-					if (!(w > 0)) continue;
+					const reach = 1 - step(Math.hypot(dx, dy, dz) / ball.r, 1.35, 2.9);
+					if (!(reach > 0)) continue;
+					const w = grow * reach;
 					to[v * 3] += dx * w;
 					to[v * 3 + 1] += dy * w;
-					to[v * 3 + 2] += dz * w;
+					to[v * 3 + 2] += dz * w - (grow + cut.sink) * ball.r * reach * (pick ? step(Math.abs(from[v * 3]), a * 0.05, a * 0.2) : 1);
 				}
 			}
 		};
 		const flat = Float32Array.from(pos);
-		widen(flat, pos, skin.count, (v) => raw.headW[v] > 0.5);
+		widen(flat, pos, skin.count, head);
 		widen(raw.eyes.pos, eyes, raw.eyes.count);
 		widen(raw.brows.pos, lash, raw.brows.count);
+
+		// another cut of eye is the same eye with its lids set otherwise: each lid turned about the ball's middle,
+		// toward the eye's level or away from it, and the whole opening turned so its outer corner lifts or drops
+		const lids = lidsOf(eyeCut, raw.kind === 'man' && !!raw.people && PEOPLE_DRAWN[raw.people].clear);
+		if (lids) {
+			const set = (p: Float32Array, count: number, pick?: (v: number) => boolean) => {
+				for (let v = 0; v < count; v++) {
+					if (pick && !pick(v)) continue;
+					for (const ball of balls) {
+						const big = ball.r * (1 + grow);
+						const cz = ball.c[2] - (grow + cut.sink) * ball.r;
+						const dx = p[v * 3] - ball.c[0];
+						const dy = p[v * 3 + 1] - ball.c[1];
+						const dz = p[v * 3 + 2] - cz;
+						const m = (1 - step(Math.hypot(dx, dy, dz) / big, 1.12, 1.9)) * step(dz / big, 0, 0.35);
+						if (!(m > 0)) continue;
+						const far = Math.hypot(dy, dz);
+						const th = Math.atan2(dy, dz);
+						const to = th * (1 + ((th > 0 ? lids.top : lids.bottom) - 1) * m);
+						const y = far * Math.sin(to);
+						const turn = lids.roll * (ball.c[0] > 0 ? 1 : -1) * m;
+						p[v * 3] = ball.c[0] + dx * Math.cos(turn) - y * Math.sin(turn);
+						p[v * 3 + 1] = ball.c[1] + dx * Math.sin(turn) + y * Math.cos(turn);
+						p[v * 3 + 2] = cz + far * Math.cos(to);
+					}
+				}
+			};
+			set(pos, skin.count, head);
+			set(lash, raw.brows.count);
+		}
+
+		// and the face is cut to a drawing's profile
+		const N = cut.nose;
+		const yTop = eyeY + N.top * a;
+		const yTip = marks.nose.tip + N.tip * a;
+		const meet = marks.mouth.line[Math.floor(marks.mouth.line.length / 2)][1];
+		const bell = (y: number, c: number, s: number) => Math.exp(-(((y - c) / (s * a)) ** 2));
+		const noseAt = (x: number, y: number): number => {
+			let h: number;
+			let wide: number;
+			if (y > yTop) {
+				h = N.bridge * (1 - step(y, yTop, yTop + a * 0.3));
+				wide = N.wide[0] * 1.4;
+			} else if (y >= yTip) {
+				const t = (yTop - y) / (yTop - yTip);
+				h = N.bridge + (N.high - N.bridge) * Math.pow(t, N.curve) + N.hump * Math.sin(Math.PI * t);
+				wide = N.wide[0] * 1.4 + (N.wide[1] - N.wide[0] * 1.4) * Math.min(1, t * 1.5);
+			} else {
+				h = N.high * Math.max(0, 1 - (yTip - y) / (N.under * a));
+				wide = N.wide[1];
+			}
+			if (!(h > 0)) return 0;
+			// two flat sides meeting in a ridge that is only just rounded
+			const u = Math.abs(x) / (wide * a);
+			return h * a * Math.max(0, 1 + 0.1 - Math.sqrt(u * u + 0.01));
+		};
+		for (let v = 0; v < skin.count; v++) {
+			if (raw.headW[v] < 0.5) continue;
+			const x = pos[v * 3];
+			const y = pos[v * 3 + 1];
+			const gx = (x - rect.x0) / px;
+			const gy = (y - rect.y0) / px;
+			if (gx < 1 || gy < 1 || gx > n - 2 || gy > n - 2) continue;
+			const lit = at(relief.light, gx, gy);
+			if (!(lit > 0.001)) continue;
+			const mid = Math.exp(-((x / (a * 0.26)) ** 2));
+			let dz = noseAt(x, y);
+			dz += cut.lips * a * mid * (0.02 * bell(y, meet + a * 0.05, 0.035) - 0.016 * bell(y, meet, 0.016) + 0.026 * bell(y, meet - a * 0.06, 0.04));
+			dz += cut.chin * a * bell(y, marks.chin, 0.13) * Math.exp(-((x / (a * 0.34)) ** 2));
+			if (cut.brow) dz += cut.brow * a * bell(y, eyeY + a * 0.36, 0.14) * (1 - step(Math.abs(x), a * 0.7, a * 1.0));
+			pos[v * 3 + 2] += dz * Math.min(1, lit * 1.5);
+		}
 		out = { ...raw, skin: { ...skin, pos, nor }, eyes: { ...raw.eyes, pos: eyes }, brows: { ...raw.brows, pos: lash } };
 	}
-	DRAWN.set(raw, out);
+	kept.set(eyeCut ?? '', out);
 	return out;
 }
 
