@@ -18,7 +18,7 @@
 	const SEAT_W = 18;
 	const SEAT_H = 22;
 	const PITCH = 24;
-	const ROW = 46;
+	const ROW = 56;
 	const LABEL_X = 556;
 
 	const TAG: Record<Tag, { c: string; en: string }> = {
@@ -40,7 +40,7 @@
 	const gid = $derived(`court-${court.id}`);
 </script>
 
-<svg viewBox="0 0 860 {height}" class="court" class:play={active} role="img" aria-label="{court.en} court layout">
+<svg viewBox="0 0 1000 {height}" class="court" class:play={active} role="img" aria-label="{court.en} court layout">
 	<defs>
 		{#if court.ruler.stripes}
 			<linearGradient id="{gid}-stripes" x1="0" x2="1" y1="0" y2="0">
@@ -58,7 +58,7 @@
 		<tspan class="han" dx="8">{court.hall.han}</tspan>
 		{#if !ko}<tspan class="ko-s" dx="8">{court.hall.ko}</tspan>{/if}
 	</text>
-	<g transform="translate(826 10)">
+	<g transform="translate(966 10)">
 		<rect width="16" height="16" rx="4" fill={TAG[court.hall.tag].c} />
 		<text class="tag" x="8" y="12">{court.hall.tag}</text>
 	</g>
@@ -88,14 +88,14 @@
 	<!-- labels for the throne seats -->
 	<g class="row-lab">
 		<text x={LABEL_X} y="70"><tspan class="strong">{ko ? court.ruler.ko : court.ruler.en}</tspan></text>
-		<text x={LABEL_X} y="84" class="note">{court.ruler.note}</text>
+		<text x={LABEL_X} y="88" class="note">{court.ruler.note}</text>
 		<g transform="translate({LABEL_X - 20} 60)">
 			<rect width="13" height="13" rx="3" fill={TAG[court.ruler.tag].c} /><text class="tag sm" x="6.5" y="10">{court.ruler.tag}</text>
 		</g>
 		{#if court.second}
-			<text x={LABEL_X} y="104"><tspan class="strong">{ko ? court.second.ko : court.second.en}</tspan></text>
-			<text x={LABEL_X} y="118" class="note">{court.second.note}</text>
-			<g transform="translate({LABEL_X - 20} 94)">
+			<text x={LABEL_X} y="112"><tspan class="strong">{ko ? court.second.ko : court.second.en}</tspan></text>
+			<text x={LABEL_X} y="130" class="note">{court.second.note}</text>
+			<g transform="translate({LABEL_X - 20} 101)">
 				<rect width="13" height="13" rx="3" fill={TAG[court.second.tag].c} /><text class="tag sm" x="6.5" y="10">{court.second.tag}</text>
 			</g>
 			<line class="lead" x1={CX + 88} y1="92" x2={LABEL_X - 24} y2="100" />
@@ -131,8 +131,8 @@
 			</g>
 			<rect x={LABEL_X} y={y + 1} width="10" height="10" rx="2" fill={row.color} />
 			<text x={LABEL_X + 15} y={y + 10}><tspan class="strong">{ko ? row.ko : row.en}</tspan></text>
-			{#if !ko}<text x={LABEL_X} y={y + 24} class="ko-s">{row.ko}</text>{/if}
-			<text x={LABEL_X} y={y + (ko ? 24 : 37)} class="note">{row.note}</text>
+			{#if !ko}<text x={LABEL_X} y={y + 28} class="ko-s">{row.ko}</text>{/if}
+			<text x={LABEL_X} y={y + (ko ? 28 : 45)} class="note">{row.note}</text>
 		</g>
 	{/each}
 
@@ -147,7 +147,7 @@
 				<rect width="13" height="13" rx="3" fill={TAG[court.south.tag].c} /><text class="tag sm" x="6.5" y="10">{court.south.tag}</text>
 			</g>
 			<text x={LABEL_X} y={southY + 10}><tspan class="strong">{ko ? court.south.ko : court.south.en}</tspan></text>
-			<text x={LABEL_X} y={southY + 24} class="note">{court.south.note}</text>
+			<text x={LABEL_X} y={southY + 30} class="note">{court.south.note}</text>
 		</g>
 	{/if}
 
@@ -163,7 +163,7 @@
 				<text class="note" x="19" y="10.5">{t.en}</text>
 			</g>
 		{/each}
-		<text class="note" x="340" y="10.5">Seat colour is the robe; the band on top is the cap or overcoat.</text>
+		<text class="note" x="350" y="10.5">Seat colour is the robe; the band on top is the cap or overcoat.</text>
 	</g>
 </svg>
 
@@ -179,12 +179,12 @@
 	}
 	.hall {
 		font-family: var(--serif, serif);
-		font-size: 17px;
+		font-size: 21px;
 		font-weight: 700;
 	}
 	.han,
 	.ko-s {
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 400;
 		opacity: 0.65;
 	}
@@ -219,19 +219,19 @@
 	}
 	.seat-lab,
 	.side {
-		font-size: 10.5px;
+		font-size: 13px;
 		text-anchor: middle;
 		opacity: 0.75;
 		letter-spacing: 0.04em;
 	}
 	.row-lab text {
-		font-size: 11.5px;
+		font-size: 15px;
 	}
 	.row-lab .strong {
 		font-weight: 650;
 	}
 	.note {
-		font-size: 10.5px;
+		font-size: 13px;
 		opacity: 0.72;
 	}
 	.tag {
