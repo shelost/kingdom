@@ -9,6 +9,29 @@ order: 4
 
 The chronicle's great prophecy, the way *Percy Jackson* has one: sung early, half understood, misread by everyone who hears it, and true in a way none of them expect. In one song it holds the thesis of the whole story: where the people came from (ethnogenesis), how they fell to fighting (the politics), and what they are waiting for (the King for All).
 
+## The short song
+
+The few lines the story repeats: what people half-remember of the long song, sung by a mudang, hummed by a mother, chanted by boys at war. One line each for the people's origin, their war, the three kingdoms made one, and the king still to come.
+
+> 하늘이 아들을 보내시니
+> 한 피 받은 형제끼리 칼을 겨누네
+> 세 솥발이 한 솥 되어도
+> 왕검은 관도 칼도 없이 오시리
+> 에헤이야 왕검을 기다리세
+
+> *Heaven sent its son;*
+> *brothers of one blood draw their swords.*
+> *Three feet become one cauldron,*
+> *yet the Wanggeom comes with no crown and no sword.*
+> *Ehe-iya, wait for the Wanggeom.*
+
+**How to repeat it.** It does not have to be sung whole. A scene can carry one line, and the line changes weight as the story moves:
+- **The first line** sounds like Hwanung in the opening parts, and like the ending at the end.
+- **"Brothers of one blood draw their swords"** is sung in every kingdom's camp, on both sides of the same battle.
+- **"Three feet become one cauldron"** is what Chunchu, Gesomun and Munmu each hope is about them.
+- **The fourth line** is the riddle no one can solve: every king who takes the title comes with a crown and a sword.
+- **The refrain** alone is what children chant in the streets.
+
 ## The form, and why
 
 A gut runs in parts, and the song keeps them:
