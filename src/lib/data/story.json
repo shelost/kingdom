@@ -194262,6 +194262,18 @@
 					},
 					{
 						"kind": "p",
+						"html": "It goes north sealed in oilcloth, to be handed across at the river. When the brush is rinsed, the king has the black water poured out on the palace dirt, not into the stream, and the bowl broken.",
+						"ko": "사죄문은 기름종이에 봉해져 북으로 간다. 강에서 건네질 것이다. 붓을 헹구고 나자 왕은 그 검은 물을 개울이 아니라 궁 마당 흙에 붓게 하고, 그릇을 깨게 한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"en": ["Since time immemorial, our nation has been a land of abundant beauty.", "Not even one drop of ink must be allowed to fall into the Han River."],
+						"lines": ["예로부터 우리 나라는 아름다움이 넘치는 땅이오.", "한강에는 먹물 한 방울도 떨어져서는 아니 되오."]
+					},
+					{
+						"kind": "p",
 						"html": "Every month a sack of rice goes up into the hills, to a man who farms badly. Nobody tells him who sends it. He knows.",
 						"ko": "달마다 쌀 한 섬이 산으로 올라간다. 농사를 서툴게 짓는 사내에게. 누가 보내는지 아무도 말해 주지 않는다. 그는 안다."
 					},

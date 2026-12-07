@@ -19,6 +19,7 @@ import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
 import type { WindField } from './flowerKit';
 import { WIND } from './relicSurface';
+import { dolmen, foundersEggs, gudeul, heavenDrum, whiteClothes } from './relicShared';
 import * as THREE from 'three';
 
 /**
@@ -1488,6 +1489,98 @@ const EXHIBITS: ExhibitSpec[] = [
 		yaw: 0.2,
 		make: beadNecklace
 	},
+
+	/* -------------------------------------------------- what every Samhan people shared, and the neighbours did not */
+	{
+		id: 'white-clothes',
+		nation: 'samhan',
+		category: 'heritage',
+		mount: 'floor',
+		rank: 1,
+		en: 'The white clothes',
+		ko: '백의 (白衣)',
+		status: 'recorded',
+		date: '3rd–7th century',
+		size: 'The jacket about 70 cm long; the trousers 90 cm',
+		where: 'Records of the Three Kingdoms 30, on Buyeo: 在國衣尚白 (at home they prize white clothes). Book of Sui, on Silla: 服色尚素 (in dress they prize the undyed). The cut follows the tomb murals of Goguryeo (Muyongchong, Anak No. 3). No garment of the age survives; this one is the hall’s',
+		note: 'A hip-length jacket of undyed hemp, wrapped and belted, its sleeves narrowing to the cuff and its edges banded in the same cloth a shade darker, over wide trousers tied at the ankle. The Chinese wore long robes, the Wa wore wrapped cloth: the jacket and the trousers, cut for riding and for work, are the north’s, and every Samhan kingdom wore them. The records notice one thing above all: the colour. Buyeo prized white at home, Silla the undyed. The kings and the ranks wore dye; the people wore the cloth as it came off the loom, bleached in the sun.',
+		look: ['No colour anywhere: the bands are the same hemp, only older', 'The jacket stops at the hip, and the belt ties in front', 'Sleeves wide at the shoulder and narrow at the cuff, for the bow', 'Trousers tied at the ankle, for the saddle and the paddy'],
+		story: 'In the chronicle the white is the people’s, in every kingdom, under every king: the woman at the well in Baekje, the boy walking south from Goguryeo, the old woman singing at Suro’s mound. When Munmu looks into the water and sees the kingdom he is for, it is dressed in this.',
+		yaw: 0.25,
+		make: whiteClothes
+	},
+	{
+		id: 'gudeul',
+		nation: 'samhan',
+		category: 'heritage',
+		mount: 'floor',
+		rank: 2,
+		en: 'The heated floor (gudeul)',
+		ko: '구들 (온돌)',
+		status: 'excavated',
+		date: 'From the 1st century BCE',
+		size: 'This section 1.5 by 0.9 m; the chimney 1.25 m',
+		where: 'Old Book of Tang 199, on Goguryeo: 冬月皆作長坑 下然熅火以取暖 (in winter they make long flues and light a slow fire under them for warmth). Flues of the age are found at Okjeo and in the Samhan villages of the south; the cutaway is the hall’s',
+		note: 'A fire at the mouth, three flues of laid stone running back under the floor, flat stones over the flues, clay over the stones, oiled paper over the clay, and a chimney at the far end. The smoke goes the long way and gives up its heat to the stone, which keeps it all night. The first gudeul warmed a strip of floor along the wall; floors heated from wall to wall came centuries later. North China’s kang warms a raised platform, a bed of brick; the peninsula warmed the floor itself and sat, ate and slept on it, and Japan, which took so much else across the strait, never took this. Here the near half of the floor is cut away to show the flues, and the fire is lit.',
+		look: ['The firebox mouth, and the embers in it', 'Three channels black with soot, between rows of stones', 'Flat stones, then clay, then yellow oiled paper', 'The chimney at the far corner, away from the fire'],
+		story: 'The warm floor is where the chronicle’s people sit together to eat, to argue and to decide, from the Sacred Bone halls to the huts. The Six Houses pull up their mats to choose a king; the Han emperors sit on thrones.',
+		yaw: 0.5,
+		make: gudeul
+	},
+	{
+		id: 'dolmen',
+		nation: 'samhan',
+		category: 'heritage',
+		mount: 'floor',
+		rank: 3,
+		en: 'Table dolmen',
+		ko: '탁자식 고인돌',
+		status: 'standing',
+		date: '1st millennium BCE',
+		size: 'About 1.7 m tall; the capstone 2.5 by 2.0 m',
+		where: 'After the table dolmens of Ganghwa (Bugeun-ri: 2.6 m tall, capstone 6.4 m) and the fields of Gochang and Hwasun, a UNESCO World Heritage Site since 2000. The peninsula keeps more dolmens than anywhere else on earth, some thirty thousand by the usual count. This one is the hall’s, smaller',
+		note: 'Two great slabs on edge, a smaller one closing the back, and a capstone laid across: a chamber for the dead of a chief’s house, raised by the whole village with ropes, rollers and earth ramps. They stand from the Liao to the southern coast, in the old lands of Joseon, Buyeo and the Han alike, in numbers nowhere else comes near. Beyond that ground there are only scattered groups: the ones in northern Kyushu were built in the peninsula’s way, by people who crossed from it.',
+		look: ['The capstone is one stone: no mortar, nothing cut square', 'The chamber is open at the front', 'Lichen on the top, where no one has stood'],
+		story: 'The oldest thing the kingdoms share, older than any of their names: the graves of the ancestors they all claim, standing in every kingdom’s fields.',
+		yaw: 0.6,
+		make: dolmen
+	},
+	{
+		id: 'founders-eggs',
+		nation: 'samhan',
+		category: 'heritage',
+		mount: 'vessel',
+		rank: 4,
+		en: 'The founders’ eggs',
+		ko: '시조의 알',
+		status: 'recorded',
+		date: 'Legend',
+		size: 'The purple egg 22 cm; Jumong’s 17 cm; Suro’s six each 5.5 cm',
+		where: 'Legend, as the records tell it. Samguk Yusa: Hyukgose came out of a purple egg (紫卵) found under a white horse at Najeong. Samguk Sagi: Yuhwa bore Jumong as an egg as large as five sheng (一卵大如五升). Samguk Yusa, the Garak-gukgi: a gold box (金合) came down on a red cord to Gujibong with six gold eggs, and Suro was the first to hatch. The forms are the hall’s',
+		note: 'Three founders of three kingdoms, and each came out of an egg. Hyukgose’s was purple, and a white horse knelt beside it. Jumong’s was thrown to the dogs and the pigs, and the beasts would not touch it. Suro’s came down from the sky in a gold box with five brothers, one for each Gaya. The northern line of Buyeo and the southern Han tell the same story of their first kings: heaven sends down a sign, and the king hatches. China’s first ancestor of Shang was conceived when his mother swallowed a bird’s egg; no Chinese or Japanese founder himself hatches from one.',
+		look: ['Purple on red for Silla’s first king', 'White on white for Goguryeo’s', 'Six of gold in a gold box for Gaya’s six', 'The box’s lid is open: they have hatched'],
+		story: 'Haemosu comes down from heaven; Hwanung comes down from heaven; the founders come out of eggs that heaven sends. Every kingdom of the Samhan believes its first king was given, not made. The chronicle lets each believe it at full strength, and keeps for the end the question of who was giving.',
+		yaw: 0.2,
+		make: foundersEggs
+	},
+	{
+		id: 'heaven-drum',
+		nation: 'samhan',
+		category: 'heritage',
+		mount: 'floor',
+		rank: 5,
+		en: 'Drum of the heaven festivals',
+		ko: '제천 북 (迎鼓·東盟·舞天)',
+		status: 'recorded',
+		date: '3rd century',
+		size: 'The drum 74 cm across; the frame 1.55 m tall',
+		where: 'Records of the Three Kingdoms 30. Buyeo: 以殷正月祭天 國中大會 連日飲食歌舞 名曰迎鼓. Goguryeo: 以十月祭天 國中大會 名曰東盟. Ye: 常用十月節祭天 晝夜飲酒歌舞 名之爲舞天. Mahan: in the fifth month after sowing and the tenth after harvest, they gather to sing and dance day and night. The drum is the hall’s',
+		note: 'A barrel drum of red-lacquered wood with heads of ox hide nailed round in bronze, hung in a frame. The records name no drum, but they describe the same festival in every country of the north and the south: once or twice a year the whole country gathers to offer to Heaven, and drinks, sings and dances for days and nights together. Buyeo called its festival the Welcoming Drums. China’s Son of Heaven offered to Heaven alone, for everyone; here the whole people offered together.',
+		look: ['Bronze nails round both heads', 'Red lacquer, the colour of offerings', 'The beaters left on the floor of the frame, for anyone'],
+		story: 'The festival is the oldest rite that every kingdom keeps, and musok keeps it in the gut. The whole people offering to Heaven together, and not knowing quite whom they are offering to, is one of the longings the chronicle seeds for its end.',
+		yaw: 0.35,
+		make: heavenDrum
+	},
 	{
 		id: 'golden-ruler',
 		unique: true,
@@ -1720,7 +1813,8 @@ const CROWNS: HallSpec = {
 		// each sword stands point down beside its scabbard, so they read as one line to compare
 		swords: { en: 'Swords', ko: '도검', floor: '#1b2029' },
 		weapons: { en: 'Other Weapons', ko: '병기', sign: { en: 'Weapons', ko: '병기' }, floor: '#2b231e' },
-		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' }
+		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' },
+		heritage: { en: 'The Shared Samhan: what every kingdom kept', ko: '삼한의 공통 유산', sign: { en: 'Samhan', ko: '삼한' }, floor: '#24242a' }
 	},
 	// the four kingdoms each take a row, the older and smaller peoples share one, Tang stands alone with its generals' arms, and the myths stand apart at the back
 	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['hans', 'joseon', 'buyeo', 'samhan', 'tamla', 'yamato'], ['tang'], ['myth']],
@@ -1730,7 +1824,7 @@ const CROWNS: HallSpec = {
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['swords', 'weapons'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'folk'] },
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'heritage', 'folk'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['swords', 'weapons'] }
 	],
 	marks: { unique: { en: 'Relic', ko: '유물', seal: '寶' }, common: { en: 'Object', ko: '기물' } },
