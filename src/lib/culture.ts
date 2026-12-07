@@ -32,8 +32,8 @@ type Example = NonNullable<Person['examples']>[number];
 /** Particular pieces of each kind. `model` is the piece in the relic hall; `id` its wiki profile. */
 /** Heads of hair: `model` is a bust in the hall of bodies (`hair-<style>-<body>` in `stage/build/bodyHall.ts`). */
 const HAIR_SAMHAN_MEN: Example[] = [
-	{ name: 'Sangtu, the topknot', ko: '상투', note: 'Wound up on the crown and tied; worn bare, or under the feather cap. Record and murals.', model: 'hair-topknot-man' },
-	{ name: 'Twin knots of a boy', ko: '쌍상투', note: 'A knot at either side of the crown, before the day the hair is wound up. Named in studies of the Goguryeo murals; giving it to boys in general is ours.', model: 'hair-horns-boy' },
+	{ name: 'Sangtu, the topknot', ko: '상투', note: 'Twisted into one rope, wound up on the crown, and bound at its foot with a strip of white cloth; worn bare, or under the feather cap. The knot is record and murals; the white binding is the chronicle’s sign.', model: 'hair-topknot-man' },
+	{ name: 'A boy’s braid', ko: '총각의 땋은머리', note: 'One braid down the back, until the day the hair is wound up. Ours for this century, from the let-down hair the murals give the young.', model: 'hair-braid-boy' },
 	{ name: 'Loose hair', ko: '풀어헤친 머리', note: 'A mourner’s, a shaman’s, or a man’s whose topknot has been cut. Invention.', model: 'hair-loose-man' },
 	{ name: 'A monk’s shaven head', ko: '삭발', note: 'The one Samhan man with no topknot: he gave the hair up with the world.', model: 'hair-none-man' }
 ];
@@ -48,15 +48,27 @@ const HAIR_SAMHAN_WOMEN: Example[] = [
 ];
 
 const HAIR_TANG: Example[] = [
-	{ name: 'Ji, a man’s knot', ko: '계 (髻)', note: 'Fuller and rounder than the sangtu, bound at its foot, a pin (簪) through it from side to side. The knot and the pin are record; the pin’s lie is the chronicle’s sign.', model: 'hair-ji-man' },
+	{ name: 'Ji under a small crown', ko: '계와 소관 (髻, 小冠)', note: 'Fuller and rounder than the sangtu and never tied with cloth: a small lacquered crown with a gilt fret band sits over it, and a jade pin (簪) goes through crown and knot from side to side. The knot and the pin are record; the crown’s form is ours.', model: 'hair-ji-man' },
+	{ name: 'An emperor at ease', ko: '황제의 평상 머리 (복두)', note: 'No hair shows: the knot is under the black gauze futou, two tails tied behind. Remembered from the painting of Taizong receiving the Tibetan envoy; not confirmed for this.', model: 'hair-futou-man' },
+	{ name: 'Twin knots of a boy', ko: '총각 (總角)', note: 'A knot at either side of the crown, tied with red silk. The Goguryeo murals are read as showing a twin knot too; the chronicle keeps it for Tang children.', model: 'hair-horns-boy' },
+	{ name: 'Twin loops of a girl', ko: '쌍아계 (雙丫髻)', note: 'Two small rings of hair at either side of the crown: a girl’s or a maid’s. Read about; the form is ours.', model: 'hair-rings-girl' },
 	{ name: 'The high knot', ko: '고계 (高髻)', note: 'One tall knot on the crown, filled out with false hair. Kept modest: the towering shapes come in the next century.', model: 'hair-high-woman' },
 	{ name: 'The half-turned knot', ko: '반번계 (半翻髻)', note: 'A tall knot whose top is turned over: read as the early Tang court’s fashion. The form is ours from descriptions.', model: 'hair-flip-woman' },
-	{ name: 'The twin-ring knot', ko: '쌍환계 (雙環望仙髻)', note: 'Two tall rings standing on the crown, pinned with a comb. Goguryeo’s noblewomen wore ringed hair too.', model: 'hair-chignon-woman' }
+	{ name: 'The twin-ring knot', ko: '쌍환계 (雙環望仙髻)', note: 'Two tall rings standing on the crown, pinned with a comb. Goguryeo’s noblewomen are read as wearing ringed hair too; the chronicle keeps rings for Tang and Yamato heads.', model: 'hair-chignon-woman' },
+	{ name: 'A consort’s flower pins', ko: '내명부의 화채 (鈿釵)', note: 'The high knot under gold flower plaques counted by rank, a wing-shaped plate at each temple (Old Book of Tang; the crown of Empress Xiao of Sui). Eight plaques: the second rank.', model: 'hair-consort-woman' }
 ];
 
 const HAIR_YAMATO: Example[] = [
 	{ name: 'Mizura', ko: '미즈라', note: 'A loop bound at each ear (Kojiki, haniwa, the Shotoku portrait).', model: 'hair-mizura-man' },
-	{ name: 'An Asuka lady’s hair', ko: '아스카 여인 머리', note: 'Full over the brow, the tail turned up behind. From a general account, not checked against the Takamatsuzuka murals: the form is ours.', model: 'hair-sickle-woman' }
+	{ name: 'A courtier’s lacquered cap', ko: '칠사관', note: 'The hair tied up on the crown under a small cap of black lacquered gauze: the men of the Takamatsuzuka walls, and the cap ordered in 682 (read about).', model: 'hair-kanmuri-man' },
+	{ name: 'An Asuka lady’s hair', ko: '아스카 여인 머리', note: 'Full over the brow, the tail turned up behind. From a general account, not checked against the Takamatsuzuka murals: the form is ours.', model: 'hair-sickle-woman' },
+	{ name: 'Hair let down the back', ko: '드리운 머리 (垂髮)', note: 'Parted and let fall: the older fashion of Yamato’s women. Remembered from the Nihon Shoki (tied up by order in 682, let down again in 686); not checked.', model: 'hair-loose-woman' }
+];
+
+const HAIR_NORTH: Example[] = [
+	{ name: 'A shaven crown and one braid', ko: '말갈의 변발', note: 'The brow and crown shaved, the hair of the back of the head plaited into one braid down the back. The plait is remembered from the Old Book of Tang; the shaven crown is ours.', model: 'hair-queue-man' },
+	{ name: 'Kun, the Khitan’s temple locks', ko: '곤발 (髡髮)', note: 'The head shaved, a tuft left at each temple and plaited to the breast. Record for the Khitan of later centuries; carried back, it is ours.', model: 'hair-kun-man' },
+	{ name: 'Plaits of the Turks', ko: '돌궐의 변발', note: 'Unshaven: the hair combed back and let down in five long plaits (the envoys at Afrasiab, about 650: read about).', model: 'hair-plaits-man' }
 ];
 
 const GORIKAL: Example[] = [
@@ -131,8 +143,8 @@ export const CULTURE: Person[] = [
 		title: 'The Samhan man’s topknot',
 		tagline: 'The hair is never cut. It is wound up on the crown, and the feathers go over it.',
 		nature:
-			'RECORD: the account of the Han in Records of the Three Kingdoms 30 says the men go “bare-headed, with the topknot showing” (魁頭露紒), which struck the Chinese writer as wild. The Shiji says that when Wiman came east to Old Joseon he “wound his hair up in a topknot and put on the clothes of the barbarians” (魋結蠻夷服): the topknot was how he passed for one of them. FINDS: the Goguryeo tomb murals show it on wrestlers, hunters and servants, bare or under the feather cap. NOT THE SAMHAN’S ALONE: Chinese men also gathered their hair on the crown, but kept it under a cap or the futou; going out with the knot bare was what marked the Samhan. INVENTION: the chronicle’s reading of it as a vow.',
-		arc: 'Hair is a gift from the parents and is not cut. A boy’s is let down and braided; on the day he is a man it is wound up on the crown and pinned, and from then on he is counted. The jougwan sits over it, its feathers standing up from the knot. In the chronicle a man whose topknot is cut has lost his place, and no one needs to be told what it means. In the attire hall the topknot is the default head of every Samhan man.',
+			'RECORD: the account of the Han in Records of the Three Kingdoms 30 says the men go “bare-headed, with the topknot showing” (魁頭露紒), which struck the Chinese writer as wild. The Shiji says that when Wiman came east to Old Joseon he “wound his hair up in a topknot and put on the clothes of the barbarians” (魋結蠻夷服): the topknot was how he passed for one of them. FINDS: the Goguryeo tomb murals show it on wrestlers, hunters and servants, bare or under the feather cap. NOT THE SAMHAN’S ALONE: Chinese men also gathered their hair on the crown, but kept it under a cap or the futou; going out with the knot bare was what marked the Samhan. INVENTION: the chronicle’s reading of it as a vow, and the strip of white cloth that binds the knot at its foot in every picture and model: no record gives the binding a colour, and white is the Samhan people’s own (the author’s rule, 2026-12-07).',
+		arc: 'Hair is a gift from the parents and is not cut. A boy’s is let down and braided; on the day he is a man it is twisted, wound up on the crown and bound with white cloth, and from then on he is counted. The jougwan sits over it, its feathers standing up from the knot. In the chronicle a man whose topknot is cut has lost his place, and no one needs to be told what it means. In the attire hall the topknot is the default head of every Samhan man.',
 		aliases: ['Sangtu', '상투', 'topknot', 'Korean topknot', '魁頭露紒', '魋結'],
 		examples: HAIR_SAMHAN_MEN
 	}),
@@ -165,7 +177,7 @@ export const CULTURE: Person[] = [
 		title: 'The Chinese bun, and the Tang court’s towering hair',
 		tagline: 'A man’s knot under black gauze; a court lady’s hair built up like a cloud.',
 		nature:
-			'THE DIFFERENCE FROM THE SANGTU, as the chronicle draws it: the knot is fuller and rounder on top, and a pin (簪) goes through it from side to side. RECORD: a Chinese man of the Tang gathered his hair into a knot on the crown (髻), held it with a pin, and covered it: with the black gauze futou at work, a cap at court. He was not seen bare-headed in public. Tang women wore the hair high: the tomb murals and figurines of the seventh and early eighth centuries (Princess Yongtai’s tomb, 706) show tall knots, half-turned buns (半翻髻) and towering cloud shapes, filled out with false hair and pins of gold and jade. NOT CHECKED: which way the pin lay through a man’s knot; the pin from side to side is the chronicle’s sign. The ladies’ knots in the hall are kept modest, since the towering shapes belong to the eighth century.',
+			'THE DIFFERENCE FROM THE SANGTU, as the chronicle draws it: the Samhan knot is tall, bare and bound with white cloth; the Chinese knot is fuller and rounder, is never tied with cloth, and sits under a small patterned crown with a pin (簪) through crown and knot from side to side. RECORD: a Chinese man of the Tang gathered his hair into a knot on the crown (髻), held it with a pin, and covered it: with the black gauze futou at work, a cap at court. He was not seen bare-headed in public. Tang women wore the hair high: the tomb murals and figurines of the seventh and early eighth centuries (Princess Yongtai’s tomb, 706) show tall knots, half-turned buns (半翻髻) and towering cloud shapes, filled out with false hair and pins of gold and jade. THE COURT: in daily dress an emperor’s hair does not show, for the futou covers the knot (so Taizong is painted receiving the Tibetan envoy, as remembered); a consort’s rank is counted on her head, in gold flower plaques across the high knot with a wing-shaped plate at each temple (Old Book of Tang, treatise on dress; the crown of Empress Xiao of Sui, found in 2013). NOT CHECKED: which way the pin lay through a man’s knot, and the small crown’s form: both are the chronicle’s sign. The ladies’ knots in the hall are kept modest, since the towering shapes belong to the eighth century.',
 		arc: 'In the chronicle the faji is the first thing a Samhan eye sees of Chang’an. The men are all covered; the women’s hair stands a hand higher than any in Surabol. When Silla’s court takes Tang dress in 649, the men’s futou comes with it, and for a generation the halls of Surabol are divided by what sits on a head.',
 		aliases: ['Faji', '髮髻', 'Chinese topknot', 'Tang hair', 'high bun', '高髻', '半翻髻', 'cloud hair'],
 		examples: HAIR_TANG
@@ -201,6 +213,21 @@ export const CULTURE: Person[] = [
 		arc: 'The mizura is how the chronicle marks a Yamato man before he speaks. Lord Abe wears his under a white band at Baekgang. The princes Chunchu meets in Asuka wear theirs; so does Pung, Baekje’s prince, after thirty years at the Yamato court, and when he comes home to be king the court sees the loops before it sees the face. In the attire hall the Yamato figures wear it (the hair called `mizura`).',
 		aliases: ['Mizura', '美豆良', '角髪', 'Yamato hair', 'Wa hair', 'hair looped at the ears', 'ear loops'],
 		examples: HAIR_YAMATO
+	}),
+	c('hair', {
+		id: 'byeonbal',
+		name: 'Byeonbal',
+		korean: '변발',
+		hanja: '辮髮 · 髡髮',
+		kingdom: 'other',
+		color: '#3a332c',
+		title: 'The shaven head and the plait: hair of the north',
+		tagline: 'Where a Samhan man winds his hair up, the peoples of the north shave it, or plait it and let it hang.',
+		nature:
+			'RECORD: the Tongdian (196) says of the Wuhuan that they all shave the head (髡頭), and that a woman grows her hair when she marries and dresses it in knots. FINDS, read about and not looked at: the Turkic envoys painted at Afrasiab in Samarkand about 650 are known by their long plaits, three or five down the back, on an unshaven head. LATER CENTURIES: the Khitan left a tuft at each temple on a shaven head, as their tomb murals show, and the Jurchen shaved the front and wore the rest in a queue; both are after this story. UNCHECKED: how the Malgal of the seventh century wore theirs; the Old Book of Tang is remembered as saying they plait it. INVENTION: the Malgal’s shaven crown with one braid, and the Khitan’s temple locks carried back four hundred years, so that each northern people is known at a glance.',
+		arc: 'In the chronicle a shaven crown with a braid behind is the Malgal horseman riding with Goguryeo; temple locks are the Khitan; a curtain of plaits is a Turk. None of them is ever taken for a Samhan man, whose hair is all on his head and tied in white.',
+		aliases: ['Byeonbal', '변발', '辮髮', '髡髮', '곤발', 'queue', 'Malgal hair', 'Khitan hair', 'Turk plaits', 'northern hair'],
+		examples: HAIR_NORTH
 	}),
 	c('hair', {
 		id: 'tattoo',

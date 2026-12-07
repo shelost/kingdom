@@ -12,6 +12,7 @@ export const HALL_MODEL: Record<string, string> = {
 	faji: 'hair-ji-man',
 	binyeo: 'hair-nape-woman',
 	mizura: 'hair-mizura-man',
+	byeonbal: 'hair-queue-man',
 	hwandudaedo: 'hwandudaedo',
 	dao: 'tang-dao',
 	chokuto: 'yamato-chokuto',
