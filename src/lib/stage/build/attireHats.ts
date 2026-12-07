@@ -305,8 +305,8 @@ export const falconHat =
 
 /** The line a flopped crown follows, from the bowl up, over and down to its hanging tip. */
 const FLOP = new THREE.CatmullRomCurve3([
-	new THREE.Vector3(0, 0.035, -0.014),
-	new THREE.Vector3(0, 0.105, -0.022),
+	new THREE.Vector3(0, 0.012, -0.008),
+	new THREE.Vector3(0, 0.1, -0.02),
 	new THREE.Vector3(0, 0.168, -0.004),
 	new THREE.Vector3(0, 0.196, 0.046),
 	new THREE.Vector3(0, 0.176, 0.098),
@@ -332,7 +332,7 @@ function flopGeo(): THREE.BufferGeometry {
 		const T = FLOP.getTangent(t);
 		const Nn = new THREE.Vector3().crossVectors(T, X).normalize();
 		// full at the bowl, slimming steadily, with a small soft knob of a tip
-		const r = (0.07 - 0.05 * Math.pow(t, 0.8)) * (t > 0.94 ? Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.94) / 0.06, 2))) * 0.9 + 0.1 : 1);
+		const r = (0.079 - 0.058 * Math.pow(t, 0.75)) * (t > 0.94 ? Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.94) / 0.06, 2))) * 0.9 + 0.1 : 1);
 		// how hard the cloth is folding here, and how far along the hanging part it is
 		const fold = Math.exp(-Math.pow((t - 0.5) / 0.16, 2));
 		const hang = THREE.MathUtils.smoothstep(t, 0.5, 1);
@@ -342,7 +342,7 @@ function flopGeo(): THREE.BufferGeometry {
 			const inner = Math.max(0, -Math.sin(a));
 			const crease = 1 + fold * inner * 0.16 * Math.sin(a * 7 + t * 9) - fold * inner * 0.12 + 0.025 * Math.sin(a * 3 + t * 14) * (0.3 + hang);
 			const rx = r * crease * (1 + 0.1 * hang);
-			const rn = r * crease * (1 - 0.14 * hang);
+			const rn = r * crease * (1 - 0.14 * hang) * (1 + 0.26 * Math.max(0, 1 - t / 0.3));
 			const v = p.clone().addScaledVector(X, Math.cos(a) * rx).addScaledVector(Nn, Math.sin(a) * rn);
 			pos.push(v.x, v.y, v.z);
 			// the hanging end swings; the standing part does not

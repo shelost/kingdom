@@ -973,13 +973,13 @@ export function baekjeGiltHood(mats: RelicMats): THREE.Group {
 		mesh.castShadow = true;
 		return mesh;
 	};
-	const front = trefoil(0.115, 0.07);
-	front.position.set(0, Y0 + 0.012, RZ + 0.003);
-	front.rotation.x = -0.24;
+	const front = trefoil(0.125, 0.085);
+	front.position.set(0, Y0 + 0.012, RZ + 0.004);
+	front.rotation.x = -0.05;
 	g.add(front);
 	const back = trefoil(0.085, 0.056);
-	back.position.set(0, Y0 + 0.012, -RZ - 0.003);
-	back.rotation.set(0.2, Math.PI, 0);
+	back.position.set(0, Y0 + 0.012, -RZ - 0.004);
+	back.rotation.set(0.05, Math.PI, 0);
 	g.add(back);
 	// the tube and cup: from the back of the crown a long slender tube curves up and back to an open bowl
 	const tubeFoot = new THREE.Vector3(0, Y0 + H * 0.62, -RZ * peakAt(0.62).kz);
