@@ -724,9 +724,9 @@ export const CULTURE: Person[] = [
 		kingdom: 'other',
 		color: '#3f6fb0',
 		title: 'The first king is sent down',
-		tagline: 'Hwanung comes down to the sandalwood on Taebaek, Haemosu in a chariot of five dragons, Suro’s eggs on a purple rope.',
+		tagline: 'Hwanung comes down to the sandalwood on Taebek, Haemosu in a chariot of five dragons, Suro’s eggs on a purple rope.',
 		nature:
-			'LEGEND, AS RECORDED: Hwanung, son of the Lord of Heaven, comes down with three thousand followers to the sacred sandalwood on Mount Taebaek (Samguk Yusa, quoting the Gogi). Haemosu, Son of Heaven, comes down to Buyeo in a chariot of five dragons, with a hundred followers on white swans (Yi Gyubo’s Lay of King Dongmyeong, after the lost Old Samguk Sagi). At Gujibong a purple rope comes down from the sky to a gold box of six eggs, and Suro is the first to hatch (Samguk Yusa, Garak). NOT CHINA’S PATTERN: Chinese founders are given the Mandate; they do not come down. INVENTION: the chronicle’s telling.',
+			'LEGEND, AS RECORDED: Hwanung, son of the Lord of Heaven, comes down with three thousand followers to the sacred sandalwood on Mount Taebek (Samguk Yusa, quoting the Gogi). Haemosu, Son of Heaven, comes down to Buyeo in a chariot of five dragons, with a hundred followers on white swans (Yi Gyubo’s Lay of King Dongmyeong, after the lost Old Samguk Sagi). At Gujibong a purple rope comes down from the sky to a gold box of six eggs, and Suro is the first to hatch (Samguk Yusa, Garak). NOT CHINA’S PATTERN: Chinese founders are given the Mandate; they do not come down. INVENTION: the chronicle’s telling.',
 		arc: 'Every royal line of the Samhan says it came down from the sky, and the chronicle takes them at their word. It is also the great longing of the story: kings who came from Heaven and cannot return there, and a promise, older than any of them, of one who will.',
 		aliases: ['Descent from Heaven', '천강', '天降', 'Hwanung’s descent', 'Gujibong', 'five-dragon chariot']
 	}),

@@ -94,8 +94,8 @@
 		membersByKingdom,
 		chronological,
 		isSpoilerProfile,
-		type MemberBand
-		cultureOriginTag,
+		type MemberBand,
+		cultureOriginTag
 	} from '$lib/wiki';
 	import { buildChatPrompt, isChatPersona } from '$lib/chatPrompt';
 	import { birthNameOf, groupMonarchCard, royalNameOf } from '$lib/givenNames';
@@ -167,8 +167,6 @@
 	let ensembleStills = $derived(stillsArtOf(entry));
 	let worldIcons = $derived(iconsOf(entry.id));
 	let flag = $derived(kingdomFlag(entry.kingdom));
-	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
-	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let bookFirsts = $derived(firstsOf(entry.id));
 
 	function iconSrc(icon: WorldIcon): string | undefined {
@@ -184,6 +182,8 @@
 	let birth = $derived(birthNameOf(entry));
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
+	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
+	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let ko = $derived(birth?.korean ?? koreanOf(entry, null, previewLook));
 	let stagedName = $derived(resolveStage(entry, null, previewLook));
 	let hanja = $derived(birth?.hanja ?? stagedName?.hanja ?? entry.hanja);
