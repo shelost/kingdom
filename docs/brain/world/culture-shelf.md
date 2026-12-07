@@ -75,6 +75,7 @@ A thing goes where it **is**, not where it is used:
 ## Who carries what
 
 - **Munmu has no sword of his own.** He keeps the three-ring sword he carried as the prince Bupmin (`sword-bupmin`; the old id `sword-munmu` opens it). The sea-dragon sword is gone from the wiki and the hall.
+- **Bupmin's sword is the three-ring kind (삼루), not the three-leaf (삼엽).** The three-leaf ring is reserved for another character (Heewon, 2026-12-07); do not give it to Bupmin or Munmu.
 - **Seongchung and Heungsu carry no swords.** They are ministers.
 
 ## The model leads
