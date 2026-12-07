@@ -1,20 +1,33 @@
 """
-The base bodies of the hall of dress: an adult MakeHuman man or woman (MPFB) on the game-engine
+The base bodies of the hall of dress: a MakeHuman man, woman, boy or girl (MPFB) on the game-engine
 skeleton, written as one GLB in the shape src/lib/stage/build/attireBody.ts loads.
 
     B=/Applications/Blender.app/Contents/MacOS/Blender
-    $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/man.glb man
-    $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/woman.glb woman
+    for who in man woman boy girl; do $B -b --python scripts/blender/make-hall-human.py -- static/models/mh/$who.glb $who; done
 
-The body is MakeHuman's own, shaped only by its broad measures (sex, age, muscle, weight, proportion)
-and never by its fine face and body targets: pushed hard or stacked, those are what deformed the first
-Hallakgungi (docs/brain/art/character-model-bar.md). The skeleton's bones carry the names the hall
-already poses by; only `head` is renamed `Head`. The materials are named Skin, Eye and Hair (the
-lashes), which is how the loader tells the parts apart; teeth and tongue are left out, since a
-mannequin's mouth is shut. The skin is painted by the loader, so no image goes with the file.
-MakeHuman's core assets are CC0. Needs Blender 4.2+ with the MPFB extension.
+The body is MakeHuman's own, shaped only by its broad measures (sex, age, muscle, weight, proportion,
+height) and never by its fine body targets. The face alone is taken further, by the short table FACE
+below: pushed hard or stacked, the fine targets are what deformed the first Hallakgungi
+(docs/brain/art/character-model-bar.md).
+
+Height is MakeHuman's too. The file holds the body at MakeHuman's middle height, and the same body at
+its shortest and its tallest as two shape keys (`short`, `tall`); the joints of all three skeletons go
+with it as a custom property on the armature (`mh`, read as glTF extras), with the three statures. MakeHuman's height is linear
+between the three, so the loader can stand a figure at any height with the proportions MakeHuman gives
+that height, not as a scaled copy of one body.
+
+Build is MakeHuman's as well. A grown body also holds itself as MakeHuman makes it heroic, large, stout,
+slight, old and young (and, the woman, full): the same person with other measures of muscle, weight and
+age, one shape key each (BUILDS below), with that body's joints and stature beside the heights'. The
+children have none: a child is not given a build. The shape keys carry points only; the loader works
+out the surface's normals again for a body it has blended.
+
+The skeleton's bones carry the names the hall already poses by; only `head` is renamed `Head`. The
+materials are named Skin, Eye and Hair (the lashes), which is how the loader tells the parts apart;
+teeth and tongue are left out, since a mannequin's mouth is shut. The skin is painted by the loader, so
+no image goes with the file. MakeHuman's core assets are CC0. Needs Blender 4.2+ with the MPFB extension.
 """
-import bpy, sys, importlib
+import bpy, sys, importlib, json, os
 args = sys.argv[sys.argv.index("--") + 1:]
 out, who = args[0], args[1]
 pkg = "bl_ext.blender_org.mpfb"
@@ -22,56 +35,159 @@ if pkg not in bpy.context.preferences.addons:
     bpy.ops.preferences.addon_enable(module=pkg)
 HumanService = importlib.import_module(pkg + ".services.humanservice").HumanService
 TargetService = importlib.import_module(pkg + ".services.targetservice").TargetService
+LocationService = importlib.import_module(pkg + ".services.locationservice").LocationService
+male = who in ("man", "boy")
+child = who in ("boy", "girl")
 WHO = {
-    "gender": 1.0 if who == "man" else 0.0,
-    "age": 0.5,
-    "muscle": 0.62 if who == "man" else 0.45,
-    "weight": 0.5 if who == "man" else 0.42,
+    "gender": 1.0 if male else 0.0,
+    # MakeHuman's ages: 0.1875 is a child of ten, 0.5 a grown adult of twenty-five
+    "age": 0.1875 if child else 0.5,
+    "muscle": 0.5 if child else 0.62 if male else 0.45,
+    "weight": 0.5 if child else 0.5 if male else 0.42,
     "proportions": 0.75,
     "height": 0.5,
     "cupsize": 0.5,
     "firmness": 0.6,
     "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0},
 }
+# The face. MakeHuman's own is a true likeness; the chronicle's people are drawn (the stills of
+# Hallakgungi set the look, with the drawn faces of webtoon and animated film): a younger head, more
+# skull over a smaller face, larger almond eyes, more open and lifted a little at the outer corner, a
+# small soft nose, a small mouth with its corners just turned up, a short narrow chin on an oval head.
+# These are MakeHuman's own detail targets, and none is a scale of the whole head: pushed hard and
+# stacked, those are what deformed the first Hallakgungi. All stay within MakeHuman's own measure (1)
+# but one, the size of the eyes, which is carried past it on purpose: at its full measure the eye is a
+# fifth larger than life, and the drawn look wants more. It was checked from the front, the three-quarter
+# and the side at this size; the lids and sockets hold. "*-" is both sides.
+# This is the first of three layers. The loader then melts what relief is left into a simple surface and
+# opens the eyes wider still (drawnRaw in attireBody.ts), and the features are painted (bodyFace.ts).
+FACE = {
+    # a child's eyes are large already; a man's are narrower than a woman's
+    "eyes/*-eye-scale-incr": 1.5 if child else 1.5 if male else 2.0,
+    "eyes/*-eye-height2-incr": 0.25,
+    "eyes/*-eye-bag-decr": 0.6,
+    "eyes/*-eye-corner2-up": 0.4,
+    "nose/nose-scale-horiz-decr": 0.4,
+    "nose/nose-scale-vert-decr": 0.35,
+    "nose/nose-volume-decr": 0.45,
+    "nose/nose-flaring-decr": 0.45,
+    "mouth/mouth-scale-horiz-decr": 0.3,
+    "mouth/mouth-scale-vert-decr": 0.2,
+    "mouth/mouth-upperlip-volume-decr": 0.35,
+    "mouth/mouth-lowerlip-volume-decr": 0.35,
+    "chin/chin-width-decr": 0.4,
+    "chin/chin-height-decr": 0.4,
+    "head/head-oval": 0.4,
+    # a younger head: more skull over a smaller face, as a drawn face has at any age
+    "head/head-age-decr": 0.5,
+    "mouth/mouth-trans-up": 0.3,
+    "cheek/*-cheek-volume-decr": 0.15,
+    "expression/units/asian/mouth-corner-puller": 0.2,
+}
+# The builds of a grown body, in MakeHuman's own measures (what is not named stays as WHO has it).
+# Muscle and weight run 0 to 1 with the average at 0.5; age 0.5 is twenty-five, 0.1875 ten, 1 ninety.
+# MakeHuman's heaviest body is a solid one, not a round one, so the two heavy builds are carried on past
+# it: `carry` is how many times MakeHuman's own change from the plain body is applied, in the same
+# direction, to the points and to the joints alike.
+BUILDS = {} if child else {
+    # a fighting man or a god in his strength
+    "heroic": {"muscle": 0.92 if male else 0.74, "weight": 0.52 if male else 0.46},
+    # tall and heavy: a river god, a dragon king
+    "large": {"muscle": 0.8 if male else 0.62, "weight": 0.85 if male else 0.8, "carry": 1.3},
+    # short and round
+    "stout": {"muscle": 0.45 if male else 0.38, "weight": 1.0, "carry": 1.7},
+    "slight": {"muscle": 0.38 if male else 0.3, "weight": 0.22 if male else 0.18},
+    # old: about seventy
+    "elder": {"age": 0.83, "muscle": 0.4 if male else 0.34, "weight": 0.42 if male else 0.4},
+    # about sixteen
+    "youth": {"age": 0.32, "muscle": 0.5 if male else 0.42, "weight": 0.42 if male else 0.4},
+}
+if who == "woman":
+    # a full figure
+    BUILDS["curvy"] = {"cupsize": 0.85, "firmness": 0.7, "weight": 0.55, "proportions": 1.0}
+if os.environ.get("PLAIN_FACE"):
+    FACE = {}
+TARGETS = LocationService.get_mpfb_data("targets")
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
-body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=WHO)
-TargetService.bake_targets(body)
-rig = HumanService.add_builtin_rig(body, "game_engine", import_weights=True)
-rig.data.bones["head"].name = "Head"
-KEEP = {"body": "skin"}
-for g in body.vertex_groups:
-    n = g.name
-    if n in ("helper-l-eye", "helper-r-eye"): KEEP[n] = "eye"
-    elif "eyelash" in n: KEEP[n] = "lash"
-mats = {}
-NAMES = {"skin": "Skin", "eye": "Eye", "lash": "Hair"}
-for part in ("skin", "eye", "lash"):
-    m = bpy.data.materials.new(NAMES[part])
-    mats[part] = len(body.data.materials)
-    body.data.materials.append(m)
-index = {g.index: KEEP[g.name] for g in body.vertex_groups if g.name in KEEP}
-part_of = {}
-for v in body.data.vertices:
-    for g in v.groups:
-        if g.group in index and g.weight > 0.5 and part_of.get(v.index, "skin") == "skin":
-            part_of[v.index] = index[g.group]
-for poly in body.data.polygons:
-    parts = [part_of.get(v) for v in poly.vertices]
-    poly.material_index = mats[parts[0]] if parts[0] and all(p == parts[0] for p in parts) else 255
 import bmesh
-bm = bmesh.new(); bm.from_mesh(body.data)
-bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 255], context="FACES")
-bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-bm.to_mesh(body.data); bm.free()
-for m in list(body.modifiers):
-    if m.type == "MASK": body.modifiers.remove(m)
+NAMES = {"skin": "Skin", "eye": "Eye", "lash": "Hair"}
+MATS = {part: bpy.data.materials.new(NAMES[part]) for part in ("skin", "eye", "lash")}
+
+
+def make(height, build=None):
+    """One body at a height of MakeHuman's and in one of its builds, cut down to skin, eyes and lashes, on its own skeleton."""
+    body = HumanService.create_human(mask_helpers=False, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict={**WHO, **{k: v for k, v in BUILDS.get(build, {}).items() if k != "carry"}, "height": height})
+    for key, w in FACE.items():
+        for name in ([key.replace("*-", "l-"), key.replace("*-", "r-")] if "*-" in key else [key]):
+            path = os.path.join(TARGETS, name + ".target.gz")
+            if not os.path.exists(path):
+                raise SystemExit("no such target: " + name)
+            TargetService.load_target(body, path, weight=w, name=os.path.basename(name))
+            if w > 1:
+                # a shape key stops at 1 unless its slider is widened
+                key = body.data.shape_keys.key_blocks[os.path.basename(name)]
+                key.slider_max = w
+                key.value = w
+    TargetService.bake_targets(body)
+    rig = HumanService.add_builtin_rig(body, "game_engine", import_weights=True)
+    rig.data.bones["head"].name = "Head"
+    KEEP = {"body": "skin"}
+    for g in body.vertex_groups:
+        n = g.name
+        if n in ("helper-l-eye", "helper-r-eye"): KEEP[n] = "eye"
+        elif "eyelash" in n: KEEP[n] = "lash"
+    mats = {}
+    for part in ("skin", "eye", "lash"):
+        mats[part] = len(body.data.materials)
+        body.data.materials.append(MATS[part])
+    index = {g.index: KEEP[g.name] for g in body.vertex_groups if g.name in KEEP}
+    part_of = {}
+    for v in body.data.vertices:
+        for g in v.groups:
+            if g.group in index and g.weight > 0.5 and part_of.get(v.index, "skin") == "skin":
+                part_of[v.index] = index[g.group]
+    for poly in body.data.polygons:
+        parts = [part_of.get(v) for v in poly.vertices]
+        poly.material_index = mats[parts[0]] if parts[0] and all(p == parts[0] for p in parts) else 255
+    bm = bmesh.new(); bm.from_mesh(body.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == 255], context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(body.data); bm.free()
+    for m in list(body.modifiers):
+        if m.type == "MASK": body.modifiers.remove(m)
+    return body, rig
+
+
+def joints(rig):
+    """Where each bone begins, in the file's own axes (y up)."""
+    return {b.name: [round(b.head_local.x, 5), round(b.head_local.z, 5), round(-b.head_local.y, 5)] for b in rig.data.bones}
+
+
+def stature(body):
+    return max(v.co.z for v in body.data.vertices) - min(v.co.z for v in body.data.vertices)
+
+
+body, rig = make(0.5)
+extra = {"stature": {"mid": round(stature(body), 4)}, "joints": {"mid": joints(rig)}}
+body.shape_key_add(name="Basis")
+for name, h in (("short", 0.0), ("tall", 1.0), *((b, 0.5) for b in BUILDS)):
+    other, other_rig = make(h, name if name in BUILDS else None)
+    assert len(other.data.vertices) == len(body.data.vertices), "the bodies must share their vertices"
+    key = body.shape_key_add(name=name)
+    carry = BUILDS.get(name, {}).get("carry", 1.0)
+    for i, v in enumerate(other.data.vertices):
+        key.data[i].co = body.data.vertices[i].co + (v.co - body.data.vertices[i].co) * carry
+    there = joints(other_rig)
+    extra["joints"][name] = {b: [round(m + (j - m) * carry, 5) for m, j in zip(extra["joints"]["mid"][b], there[b])] for b in there}
+    extra["stature"][name] = round(max(d.co.z for d in key.data) - min(d.co.z for d in key.data), 4)
+    bpy.data.objects.remove(other, do_unlink=True)
+    bpy.data.objects.remove(other_rig, do_unlink=True)
+rig["mh"] = json.dumps(extra, separators=(",", ":"))
 bpy.ops.object.select_all(action="DESELECT")
 body.select_set(True); rig.select_set(True)
 bpy.context.view_layer.objects.active = body
 print("VERTS", len(body.data.vertices), "FACES", len(body.data.polygons), "BONES", len(rig.data.bones))
-print("BONENAMES", sorted(b.name for b in rig.data.bones))
-dims = [max(v.co[i] for v in body.data.vertices) - min(v.co[i] for v in body.data.vertices) for i in range(3)]
-print("SIZE", dims)
-bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=False, export_skins=True, export_yup=True, export_animations=False, export_texcoords=True, export_normals=True)
+print("STATURE", who, extra["stature"])
+bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=False, export_skins=True, export_yup=True, export_animations=False, export_texcoords=True, export_normals=True, export_morph=True, export_morph_normal=False, export_extras=True)
 print("WROTE", out)
