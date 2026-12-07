@@ -29,6 +29,34 @@ const c = (kind: NonNullable<Person['cultureKind']>, p: CultureDef): Person => (
 type Example = NonNullable<Person['examples']>[number];
 
 /** Particular pieces of each kind. `model` is the piece in the relic hall; `id` its wiki profile. */
+/** Heads of hair: `model` is a bust in the hall of bodies (`hair-<style>-<body>` in `stage/build/bodyHall.ts`). */
+const HAIR_SAMHAN_MEN: Example[] = [
+	{ name: 'Sangtu, the topknot', ko: '상투', note: 'Wound up on the crown and tied; worn bare, or under the feather cap. Record and murals.', model: 'hair-topknot-man' },
+	{ name: 'Twin knots of a boy', ko: '쌍상투', note: 'A knot at either side of the crown, before the day the hair is wound up. Named in studies of the Goguryeo murals; giving it to boys in general is ours.', model: 'hair-horns-boy' },
+	{ name: 'Loose hair', ko: '풀어헤친 머리', note: 'A mourner’s, a shaman’s, or a man’s whose topknot has been cut. Invention.', model: 'hair-loose-man' },
+	{ name: 'A monk’s shaven head', ko: '삭발', note: 'The one Samhan man with no topknot: he gave the hair up with the world.', model: 'hair-none-man' }
+];
+
+const HAIR_SAMHAN_WOMEN: Example[] = [
+	{ name: 'The wound braid of Silla', ko: '얹은머리', note: 'Braided, wound round the head, dressed with coloured silk and pearls (Book of Sui).', model: 'hair-wound-woman' },
+	{ name: 'A Baekje maiden’s coil', ko: '백제 처녀 머리', note: 'Coiled on the crown with one tail left behind; parted in two when she marries (Zhou Shu).', model: 'hair-coil-woman' },
+	{ name: 'A girl’s braid', ko: '땋은머리', note: 'One braid down the back, a ribbon at its end. Let-down hair is a girl’s in the murals.', model: 'hair-braid-girl' },
+	{ name: 'Jjok, the knot on the nape', ko: '쪽머리', note: 'Drawn back smooth and pinned low. Named among the women’s hair of the Goguryeo murals (read about, not looked at).', model: 'hair-nape-woman' },
+	{ name: 'Dressed hair with side locks', ko: '푼기명머리', note: 'Raised, with one lock let down before each ear. Named in the same studies; the form is ours.', model: 'hair-locks-woman' },
+	{ name: 'Raised hair', ko: '올린머리', note: 'Piled on the crown and behind it: a wife’s. The plain form is the hall’s.', model: 'hair-updo-woman' }
+];
+
+const HAIR_TANG: Example[] = [
+	{ name: 'The high knot', ko: '고계 (高髻)', note: 'One tall knot on the crown, filled out with false hair. Tomb murals and figurines.', model: 'hair-high-woman' },
+	{ name: 'The half-turned knot', ko: '반번계 (半翻髻)', note: 'A tall knot whose top is turned over: read as the early Tang court’s fashion. The form is ours from descriptions.', model: 'hair-flip-woman' },
+	{ name: 'The twin-ring knot', ko: '쌍환계 (雙環望仙髻)', note: 'Two tall rings standing on the crown, pinned with a comb. Goguryeo’s noblewomen wore ringed hair too.', model: 'hair-chignon-woman' }
+];
+
+const HAIR_YAMATO: Example[] = [
+	{ name: 'Mizura', ko: '미즈라', note: 'A loop bound at each ear (Kojiki, haniwa, the Shotoku portrait).', model: 'hair-mizura-man' },
+	{ name: 'An Asuka lady’s hair', ko: '아스카 여인 머리', note: 'Full over the brow, the tail turned up behind. From a general account, not checked against the Takamatsuzuka murals: the form is ours.', model: 'hair-sickle-woman' }
+];
+
 const GORIKAL: Example[] = [
 	{ name: 'Gorikal of the tombs', ko: '삼한 고리칼', note: 'The plain kind dug from every kingdom’s graves: an iron ring, a long straight blade. Excavated.', model: 'hwandudaedo' },
 	{ name: 'Treasure Sword of Yushin', ko: '유신 보검', note: 'The sword the starlight entered at Inbak in 612 (Samguk Sagi). The form is the hall’s.', model: 'saingeom', id: 'relic-yushin-treasure-sword' },
@@ -101,7 +129,8 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: the account of the Han in Records of the Three Kingdoms 30 says the men go “bare-headed, with the topknot showing” (魁頭露紒), which struck the Chinese writer as wild. The Shiji says that when Wiman came east to Old Joseon he “wound his hair up in a topknot and put on the clothes of the barbarians” (魋結蠻夷服): the topknot was how he passed for one of them. FINDS: the Goguryeo tomb murals show it on wrestlers, hunters and servants, bare or under the feather cap. NOT THE SAMHAN’S ALONE: Chinese men also gathered their hair on the crown, but kept it under a cap or the futou; going out with the knot bare was what marked the Samhan. INVENTION: the chronicle’s reading of it as a vow.',
 		arc: 'Hair is a gift from the parents and is not cut. A boy’s is let down and braided; on the day he is a man it is wound up on the crown and pinned, and from then on he is counted. The jougwan sits over it, its feathers standing up from the knot. In the chronicle a man whose topknot is cut has lost his place, and no one needs to be told what it means. In the attire hall the topknot is the default head of every Samhan man.',
-		aliases: ['Sangtu', '상투', 'topknot', 'Korean topknot', '魁頭露紒', '魋結']
+		aliases: ['Sangtu', '상투', 'topknot', 'Korean topknot', '魁頭露紒', '魋結'],
+		examples: HAIR_SAMHAN_MEN
 	}),
 	c('hair', {
 		id: 'braidedhair',
@@ -117,7 +146,8 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: of Silla, the Book of Sui says the women “braid their hair and wind it round the head, and dress it with coloured silk and pearls” (婦人辮髮繞頭 以雜綵及珠爲飾). Of Baekje, the Zhou Shu says an unmarried girl braids her hair and coils it on her head with one braid hanging behind; when she marries it is parted into two. FINDS: the Goguryeo murals (Susan-ri, Anak No. 3) show the hair piled and wound high, sometimes with locks loose at the temples. INVENTION: the colours of the silk in each kingdom.',
 		arc: 'A reader can tell a girl from a wife across a courtyard, and the chronicle uses it. A braid that hangs single when it should be parted, or parted when it should be single, is a story the whole yard already knows. The pins are where the wealth shows: Baekje’s gold flower pins from Muryeong’s tomb, Silla’s pearls. Unwinding the braid is the most private thing a woman does in the chronicle, and it happens behind the Intimate toggle or not at all.',
-		aliases: ['Wound Braid', '얹은머리', '땋은머리', 'braided hair', '辮髮繞頭', 'Samhan women’s hair']
+		aliases: ['Wound Braid', '얹은머리', '땋은머리', 'braided hair', '辮髮繞頭', 'Samhan women’s hair'],
+		examples: HAIR_SAMHAN_WOMEN
 	}),
 	c('hair', {
 		id: 'faji',
@@ -133,7 +163,8 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: a Chinese man of the Tang gathered his hair into a knot on the crown (髻), held it with a pin, and covered it: with the black gauze futou at work, a cap at court. He was not seen bare-headed in public. Tang women wore the hair high: the tomb murals and figurines of the seventh and early eighth centuries (Princess Yongtai’s tomb, 706) show tall knots, half-turned buns (半翻髻) and towering cloud shapes, filled out with false hair and pins of gold and jade. INVENTION: none in the form; the chronicle only sets it beside the Samhan styles.',
 		arc: 'In the chronicle the faji is the first thing a Samhan eye sees of Chang’an. The men are all covered; the women’s hair stands a hand higher than any in Surabol. When Silla’s court takes Tang dress in 649, the men’s futou comes with it, and for a generation the halls of Surabol are divided by what sits on a head.',
-		aliases: ['Faji', '髮髻', 'Chinese topknot', 'Tang hair', 'high bun', '高髻', '半翻髻', 'cloud hair']
+		aliases: ['Faji', '髮髻', 'Chinese topknot', 'Tang hair', 'high bun', '高髻', '半翻髻', 'cloud hair'],
+		examples: HAIR_TANG
 	}),
 	c('hair', {
 		id: 'mizura',
@@ -149,7 +180,8 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: the Kojiki names the mizura (美豆良): Izanagi wears his comb in it when he flees the land of the dead. FINDS: the haniwa figures of the Kofun tombs show men with the hair parted down the middle and gathered into a loop or a hanging bunch at each ear; the two princes in the portrait of Prince Shōtoku wear it. Young men and boys kept it longest. NOT A SAMHAN STYLE: Korea did not wear it. INVENTION: none in the form.',
 		arc: 'The mizura is how the chronicle marks a Yamato man before he speaks. Lord Abe wears his under a white band at Baekgang. The princes Chunchu meets in Asuka wear theirs; so does Pung, Baekje’s prince, after thirty years at the Yamato court, and when he comes home to be king the court sees the loops before it sees the face. In the attire hall the Yamato figures wear it (the hair called `mizura`).',
-		aliases: ['Mizura', '美豆良', '角髪', 'Yamato hair', 'Wa hair', 'hair looped at the ears', 'ear loops']
+		aliases: ['Mizura', '美豆良', '角髪', 'Yamato hair', 'Wa hair', 'hair looped at the ears', 'ear loops'],
+		examples: HAIR_YAMATO
 	}),
 	c('hair', {
 		id: 'tattoo',

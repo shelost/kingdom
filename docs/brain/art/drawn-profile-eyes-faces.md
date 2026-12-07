@@ -13,7 +13,7 @@ Everything here is **INVENTION**: a drawing's shorthand, and no record of any fa
 
 ## Faces are shown as busts
 
-**Rule:** whatever is about a face (a people, a cut of eye or of face, an expression) stands in the hall of bodies as a **bust**, not a whole figure: head and shoulders cut in a curve across the chest, lowest on the breastbone, as the concept art cuts Kim Chunchu and the kings (`bust` on a bare body, `bustCut` in `bodyHall.ts`). It is 1.7 times life on a turned socle so a face reads from the floor. Heights, poses, builds and skins stay whole figures.
+**Rule:** whatever is about a face (a people, a cut of eye or of face, an expression) stands in the hall of bodies as a **bust**, not a whole figure: head and shoulders cut in a curve across the chest, lowest on the breastbone, as the concept art cuts Kim Chunchu and the kings (`bust` on a bare body, `bustCut` in `bodyHall.ts`). It is 1.7 times life on a turned socle so a face reads from the floor. Heights, poses, builds and skins stay whole figures. Heads of hair are busts too, dressed in a white collar: see [Heads of hair](hair-of-the-seventh-century.md).
 
 ## Expressions
 
@@ -70,4 +70,4 @@ Built since, at Heewon's word: the **Turks** and the **Tibetans**; the **Wa** sh
 
 ## What it is not
 
-A procedural cel face on a MakeHuman head. It has a readable profile and several faces now; it does not have the hand of the concept art or the sculpt of the Rodin Hallakgungi, and must not be presented as meeting [the bar for characters](character-model-bar.md). Hair, beards and a character's own features are still not drawn; the peoples have one man and one woman each and no children, and four of the seven are blends of the other three with a nose and a drawing of their own.
+A procedural cel face on a MakeHuman head. It has a readable profile and several faces now; it does not have the hand of the concept art or the sculpt of the Rodin Hallakgungi, and must not be presented as meeting [the bar for characters](character-model-bar.md). Beards and a character's own features are still not drawn, and hair is modelled plainly, not drawn; the peoples have one man and one woman each and no children, and four of the seven are blends of the other three with a nose and a drawing of their own.

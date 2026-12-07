@@ -1,8 +1,8 @@
 <script lang="ts">
 	/**
 	 * A hall piece as a card's picture. Still at rest; while the card is hovered (or focused)
-	 * the piece floats and turns. The drawing is done by one shared renderer in
-	 * `$lib/three/exhibitThumb`, loaded only once a card with a model comes into view.
+	 * the piece floats and turns, and when the hover ends it turns back to where it rested. The
+	 * drawing is done by one shared renderer in `$lib/three/exhibitThumb`, loaded only once a card with a model comes into view.
 	 * Without WebGL, the card keeps its photo (`fallback`) or its initial.
 	 */
 	import { onMount } from 'svelte';
@@ -51,14 +51,38 @@
 		const card = el.closest('button, a, li') ?? el;
 		const enter = () => {
 			if (!draw || reduce || spinning) return;
+			cancelAnimationFrame(raf);
 			spinning = true;
 			t0 = performance.now();
 			raf = requestAnimationFrame(frame);
 		};
 		const leave = () => {
+			// only a turn in flight is ended: a second leave (focus going after the pointer) must not cut the way home short
+			if (!spinning) return;
 			spinning = false;
 			cancelAnimationFrame(raf);
-			still();
+			if (!draw || reduce) return still();
+			// turn back to rest by the shorter way round, and settle, rather than stop wherever the turn had got to
+			const TAU = Math.PI * 2;
+			const from = turn;
+			let by = (REST - from) % TAU;
+			if (by > Math.PI) by -= TAU;
+			if (by < -Math.PI) by += TAU;
+			const lift = Math.sin(((performance.now() - t0) / 1000) * 2.2) * 0.05;
+			const start = performance.now();
+			const ms = 280 + 320 * (Math.abs(by) / Math.PI);
+			const home = (now: number) => {
+				const k = Math.min(1, (now - start) / ms);
+				const ease = 1 - (1 - k) ** 3;
+				turn = from + by * ease;
+				draw?.(id, el, turn, lift * (1 - ease));
+				if (k < 1) raf = requestAnimationFrame(home);
+				else {
+					turn = REST;
+					still();
+				}
+			};
+			raf = requestAnimationFrame(home);
 		};
 
 		const io = new IntersectionObserver(
@@ -71,6 +95,7 @@
 						failed = true;
 						return;
 					}
+					await mod.ready(id);
 					draw = mod.drawPiece;
 					still();
 				} catch {
