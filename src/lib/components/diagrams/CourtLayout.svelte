@@ -51,8 +51,8 @@
 	let top = $derived(court.plan === 'rows' ? 196 : 214);
 	let rowsEnd = $derived(top + court.rows.length * ROW);
 	let hallBottom = $derived(rowsEnd + (court.guests ? 50 : 4));
-	let scaleY = $derived(hallBottom + 50);
-	let height = $derived(scaleY + 170);
+	let scaleY = $derived(hallBottom + 78);
+	let height = $derived(scaleY + 200);
 
 	let maxCount = $derived(Math.max(...court.rows.map((r) => r.count)));
 	let besideLines = $derived(wrap(court.besideNote.en, 62));
@@ -262,8 +262,8 @@
 	<rect class="door" x={CX - 30} y={hallBottom - 4} width="60" height="8" rx="2" />
 	<text class="side" x={CX} y={hallBottom + 20}>{ko ? '남문' : 'South gate'}</text>
 	<g class="row-lab">
-		{@render chip(court.posture.tag, 40, hallBottom + 9)}
-		<text x="58" y={hallBottom + 20} class="note">{ko ? court.posture.ko : court.posture.en}</text>
+		{@render chip(court.posture.tag, 40, hallBottom + 31)}
+		<text x="58" y={hallBottom + 42} class="note">{ko ? court.posture.ko : court.posture.en}</text>
 	</g>
 
 	<!-- the halls to one scale -->
@@ -283,14 +283,14 @@
 			{/if}
 			<text class="foot-name" class:here {x} y="110">{ko ? c.ko : c.en}</text>
 		{/each}
-		<text class="note" x="0" y="144">
+		<text class="note" x="0" y="146">
 			{court.size ? `${court.en}: ${court.size.of}.` : (court.sizeNote ?? '')}
 			{court.size ? `(${TAG[court.size.tag].en})` : ''}
 		</text>
 	</g>
 
 	<!-- key -->
-	<g transform="translate(40 {height - 16})" class="key">
+	<g transform="translate(40 {height - 10})" class="key">
 		{#each Object.entries(TAG) as [k, t], i (k)}
 			<g transform="translate({i * 104} -11)">
 				<rect width="13" height="13" rx="3" fill={t.c} /><text class="tag sm" x="6.5" y="10">{k}</text>

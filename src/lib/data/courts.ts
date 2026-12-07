@@ -636,7 +636,7 @@ export const COURTS: Court[] = [
 		},
 		size: { w: 36, d: 19, of: 'the front hall of the Naniwa palace (652)', tag: 'R' },
 		gov: {
-			balance: 0.66,
+			balance: 0.6,
 			verdict: { en: 'The great house rules for the throne', ko: '큰 가문이 왕을 대신한다' },
 			tiers: [
 				[

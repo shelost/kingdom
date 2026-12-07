@@ -84,7 +84,7 @@
 					<text class="note" x={b.x + 10} y={tier.y + 53 + k * 14}>{line}</text>
 				{/each}
 				<g transform="translate({b.x + tier.w - 19} {tier.y + 6})">
-					<rect width="13" height="13" rx="3" fill={TAG[b.n.tag]} /><text class="tag" x="6.5" y="10">{b.n.tag}</text>
+					<rect class="chip" width="13" height="13" rx="3" style:fill={TAG[b.n.tag]} style:stroke="none" /><text class="tag" x="6.5" y="10">{b.n.tag}</text>
 				</g>
 			</g>
 		{/each}
