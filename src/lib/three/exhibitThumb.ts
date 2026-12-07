@@ -1,6 +1,7 @@
 /**
  * Hall pieces as wiki thumbnails. One WebGL renderer for the whole page draws a piece from the
- * relic hall (the real model, built by the same `make` the hall uses) and copies the frame into
+ * relic hall or a bust from the hall of bodies (the real model, built by the same `make` the hall
+ * uses) and copies the frame into
  * each card's own 2D canvas. A grid of thirty cards holds one GL context, not thirty: browsers
  * keep only about sixteen (see `renderer.ts`).
  *
@@ -10,6 +11,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { relic } from '$lib/stage/build/crownHall';
+import { BUST_COLLAR, bodyPiece } from '$lib/stage/build/bodyHall';
+import { loadBodies } from '$lib/stage/build/attireBody';
 import { crownMaterials } from '$lib/stage/build/crownModels';
 import { relicMaterials, type RelicMats } from '$lib/stage/build/relicModels';
 import { surfaceKit } from '$lib/stage/build/relicSurface';
@@ -52,8 +55,9 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	const have = pieces.get(id);
 	if (have) return have;
 	let built: THREE.Group;
+	const body = bodyPiece(id);
 	try {
-		const ex = relic(id);
+		const ex = body ?? relic(id);
 		built = ex.make(mats);
 		built.scale.setScalar(ex.height ? 1 : (ex.scale ?? 1));
 	} catch {
@@ -62,20 +66,33 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	const holder = new THREE.Group();
 	holder.add(built);
 	const box = new THREE.Box3().setFromObject(built);
+	// a bust is there for its head: the card frames it from the collar up and lets the shoulders run off the sides
+	const head = !!body && id.startsWith('hair-');
+	if (head) {
+		box.min.y = BUST_COLLAR;
+		box.min.x = box.min.z = -0.24;
+		box.max.x = box.max.z = 0.24;
+	}
 	const centre = box.getCenter(new THREE.Vector3());
 	built.position.sub(centre);
 	const size = box.getSize(new THREE.Vector3());
 	// half its height, and the radius it sweeps as it turns about the vertical
 	const half = size.y / 2 || 0.5;
-	const turn = Math.hypot(size.x, size.z) / 2 || 0.5;
+	const turn = (head ? size.x : Math.hypot(size.x, size.z)) / 2 || 0.5;
 	const radius = Math.max(half, turn);
 	const out = { group: holder, radius, half, turn };
 	pieces.set(id, out);
 	return out;
 }
 
-/** Whether the hall has a piece by this id. */
+/** Bring in what piece `id` needs before it can be made: a bust of the hall of bodies needs the bodies' files. */
+export async function ready(id: string): Promise<void> {
+	if (bodyPiece(id)) await loadBodies();
+}
+
+/** Whether a hall has a piece by this id. */
 export function hasPiece(id: string): boolean {
+	if (bodyPiece(id)) return true;
 	try {
 		relic(id);
 		return true;

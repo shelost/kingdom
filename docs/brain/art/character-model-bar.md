@@ -71,4 +71,5 @@ What the move to MakeHuman settled, so the next agent does not have to find it a
 
 The figure must also be recognisable from far away by its clothes alone (see [Every wardrobe readable from far away](../dress/iconic-wardrobes.md)).
 
+- **Heads of hair** (2026-12-07) have their own note: [Heads of hair, seventh-century East Asia](hair-of-the-seventh-century.md): which style is whose, what each rests on, and the rule that a wiki card's model turns back when the hover ends.
 - **A painted look is on trial beside the drawn one** (2026-12-07): see [The painted look, after the Rodin](painted-look-after-rodin.md). It changes nothing above until Heewon chooses.

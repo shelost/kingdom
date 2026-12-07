@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
+import { dressFigure, type Hair } from './attire';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type FaceType, type People } from './attireBody';
 import { MOOD_EYES, PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType, type Mood } from './bodyFace';
 import { forecourt } from './hallGrounds';
@@ -171,25 +172,88 @@ const bustCut = (x: number) => 1.29 + 1.05 * x * x;
 /** A bust is shown larger than life, so a face can be read from the hall's floor; and how tall the socle under it is, metres. */
 const BUST_SCALE = 1.7;
 const SOCLE = 0.3;
+/** Where the collar is on a bust, above its foot: a small picture of a head (a wiki card) is framed from here up. */
+export const BUST_COLLAR = SOCLE + (1.43 - 1.29) * BUST_SCALE;
 
-/** A body's skin or outline cut off as a bust: what lies wholly under the cut is left out, and the skin that crosses it ends on it. */
-function cutToBust(geo: THREE.BufferGeometry): THREE.BufferGeometry {
-	const index = geo.getIndex();
-	if (!index) return geo;
-	const from = geo.getAttribute('position').array as Float32Array;
-	const pos = Float32Array.from(from);
-	const under = (v: number) => from[v * 3 + 1] < bustCut(from[v * 3]);
-	const idx: number[] = [];
-	for (let t = 0; t < index.count; t += 3) {
-		const tri = [index.getX(t), index.getX(t + 1), index.getX(t + 2)];
-		if (tri.every(under)) continue;
-		idx.push(...tri);
-		for (const v of tri) if (under(v)) pos[v * 3 + 1] = bustCut(from[v * 3]);
-	}
-	const out = new THREE.BufferGeometry();
-	for (const name of Object.keys(geo.attributes)) out.setAttribute(name, name === 'position' ? new THREE.BufferAttribute(pos, 3) : geo.getAttribute(name));
-	out.setIndex(idx);
+/**
+ * A figure cut off as a bust and stood on its socle. The cut is made where each point stands in the figure,
+ * whatever mesh it belongs to: what lies wholly under the cut is left out, and whatever crosses it ends on it.
+ */
+function bustOf(m: RelicMats, g: THREE.Group): THREE.Group {
+	g.scale.setScalar(1);
+	g.position.set(0, 0, 0);
+	g.updateMatrixWorld(true);
+	const inv = g.matrixWorld.clone().invert();
+	const v = new THREE.Vector3();
+	// what lies wholly under the cut is taken off, not hidden: a hidden mesh still counts in the bust's bounds
+	const gone: THREE.Object3D[] = [];
+	g.traverse((o) => {
+		const mesh = o as THREE.Mesh;
+		if (!mesh.isMesh) return;
+		const rel = inv.clone().multiply(mesh.matrixWorld);
+		const back = rel.clone().invert();
+		const geo = mesh.geometry;
+		const src = geo.getAttribute('position');
+		const pos = Float32Array.from(src.array as Float32Array);
+		const under = new Uint8Array(src.count);
+		let some = 0;
+		for (let i = 0; i < src.count; i++) {
+			v.fromBufferAttribute(src, i).applyMatrix4(rel);
+			const cut = bustCut(v.x);
+			if (v.y >= cut) continue;
+			under[i] = 1;
+			some++;
+			v.y = cut;
+			v.applyMatrix4(back);
+			pos.set([v.x, v.y, v.z], i * 3);
+		}
+		if (!some) return;
+		if (some === src.count) {
+			gone.push(mesh);
+			return;
+		}
+		const index = geo.getIndex();
+		const at = (t: number) => (index ? index.getX(t) : t);
+		const idx: number[] = [];
+		for (let t = 0; t < (index ? index.count : src.count); t += 3) {
+			const [a, b, c] = [at(t), at(t + 1), at(t + 2)];
+			if (!(under[a] && under[b] && under[c])) idx.push(a, b, c);
+		}
+		const cutGeo = new THREE.BufferGeometry();
+		for (const name of Object.keys(geo.attributes)) cutGeo.setAttribute(name, name === 'position' ? new THREE.BufferAttribute(pos, 3) : geo.getAttribute(name));
+		cutGeo.setIndex(idx);
+		mesh.geometry = cutGeo;
+	});
+	for (const o of gone) o.removeFromParent();
+	// head and shoulders, larger than life, on a turned socle
+	g.scale.setScalar(BUST_SCALE);
+	g.position.y = SOCLE - bustCut(0) * BUST_SCALE;
+	const out = new THREE.Group();
+	out.add(g);
+	const wood = cached(m, 'bust:socle', () => new THREE.MeshStandardMaterial({ color: '#2b2420', roughness: 0.5, metalness: 0.15 }));
+	const turned = [
+		[0.001, 0],
+		[0.15, 0],
+		[0.15, 0.03],
+		[0.12, 0.05],
+		[0.065, 0.1],
+		[0.055, 0.2],
+		[0.09, 0.27],
+		[0.1, SOCLE + 0.012],
+		[0.001, SOCLE + 0.012]
+	].map(([x, y]) => new THREE.Vector2(x, y));
+	const socle = new THREE.Mesh(new THREE.LatheGeometry(turned, 40), wood);
+	socle.castShadow = true;
+	out.add(socle);
 	return out;
+}
+
+/** A head of hair, shown as a bust in a plain white collar: the hall of dress's own figure and hair, cut at the chest. */
+export function hairBust(m: RelicMats, o: { kind: BodyKind; hair: Hair; people?: People; ribbon?: string }): THREE.Group {
+	const woman = o.kind === 'woman' || o.kind === 'girl';
+	const child = o.kind === 'boy' || o.kind === 'girl';
+	const robe = { color: '#ece6d6', trim: '#d9d0ba', hem: 0.95, collar: 'right' as const, sleeve: 0.05 };
+	return bustOf(m, dressFigure(m, { woman, build: child ? 'child' : undefined, height: child ? undefined : 1.72, hair: o.hair, people: o.people, ribbon: o.ribbon, robe, inner: '#f4f0e6' }));
 }
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
@@ -213,33 +277,7 @@ export function bare(m: RelicMats, o: Bare): THREE.Group {
 	if (face.paint) g.add(face.paint);
 	// and the whole body's inked outline
 	if (face.ink) g.add(face.ink);
-	if (o.bust) {
-		// head and shoulders, larger than life, on a turned socle
-		for (const child of g.children) {
-			const mesh = child as THREE.Mesh;
-			mesh.geometry = cutToBust(mesh.geometry);
-		}
-		g.scale.setScalar(BUST_SCALE);
-		g.position.y = SOCLE - bustCut(0) * BUST_SCALE;
-		const out = new THREE.Group();
-		out.add(g);
-		const wood = cached(m, 'bust:socle', () => new THREE.MeshStandardMaterial({ color: '#2b2420', roughness: 0.5, metalness: 0.15 }));
-		const turned = [
-			[0.001, 0],
-			[0.15, 0],
-			[0.15, 0.03],
-			[0.12, 0.05],
-			[0.065, 0.1],
-			[0.055, 0.2],
-			[0.09, 0.27],
-			[0.1, SOCLE + 0.012],
-			[0.001, SOCLE + 0.012]
-		].map(([x, y]) => new THREE.Vector2(x, y));
-		const socle = new THREE.Mesh(new THREE.LatheGeometry(turned, 40), wood);
-		socle.castShadow = true;
-		out.add(socle);
-		return out;
-	}
+	if (o.bust) return bustOf(m, g);
 	// measured and baked at the hall's 1.72 m; shown at the body's own height
 	g.scale.setScalar(shape.stature / 1.72);
 	return g;
@@ -432,6 +470,31 @@ const EYED: [eyes: EyeType, en: string, ko: string, note: string][] = [
 	['hawk', 'Hawk eyes', '매눈', 'Both lids drawn in and the outer corner lifted hard: the fierce, the watchful, a general on the wall.']
 ];
 
+/**
+ * Heads of hair of seventh-century East Asia, each on the body that wore it. The forms are the hall of dress's
+ * own (`Hair` in attire.ts); the notes say what each rests on. `who` is whose it is, for the caption.
+ */
+const HAIRS: [hair: Hair, kind: BodyKind, en: string, ko: string, note: string, people?: People][] = [
+	['topknot', 'man', 'Sangtu, the Samhan topknot', '상투', 'The hair is never cut: it is wound up on the crown and tied. RECORD: the account of the Han in the Records of the Three Kingdoms says the men go bare-headed with the topknot showing (魁頭露紒); the Goguryeo tomb murals show it on wrestlers and hunters. A Chinese man of the Tang wore a knot on the crown too (髻), but kept it under the black gauze futou or a cap.'],
+	['horns', 'boy', 'Twin knots of a boy', '쌍상투', 'A knot at either side of the crown, each tied. Studies of the Goguryeo murals name a twin knot (쌍상투) among the hair shown there, and China’s children wore the same (總角, 雙髻): read about, and the murals not looked at for this. Giving it to Samhan boys in general is ours.'],
+	['loose', 'man', 'Loose hair', '풀어헤친 머리', 'The hair let down unbound. Chinese writers used the phrase (被髮) for peoples they thought wild. In the chronicle it is a mourner’s hair, a shaman’s, or a man’s whose topknot has been cut: ours.'],
+	['none', 'man', 'A monk’s shaven head', '삭발', 'RECORD: a Buddhist monk shaves the head on leaving the world, in every kingdom that took the teaching. Wonhyo and Uisang shaved theirs.'],
+	['mizura', 'man', 'Mizura of Yamato', '미즈라', 'Parted in the middle and tied in a loop at each ear. RECORD: the Kojiki names it (美豆良); the haniwa figures of the Kofun tombs and the two princes in the portrait of Prince Shotoku wear it. Korea did not.'],
+	['plaits', 'man', 'Plaits of the steppe', '변발', 'Many thin plaits hanging down the back. Chinese histories say of several northern and western peoples that they plait their hair (辮髮), and writing about the sources says the Turks wore theirs long and loose; a gold belt buckle found in Kazakhstan shows a khagan with long hair. Remembered and read about, not checked: the form is ours.', 'turk'],
+	['queue', 'man', 'A shaven crown and one braid', '변발 (한 가닥)', 'The crown shaved and one braid left behind. The hall of dress gives it to the peoples of the north-east; the Old Book of Tang is remembered as saying the Malgal plait their hair. Unchecked, and the shaven crown is ours.'],
+	['kun', 'man', 'Kun, the shaven head of the Khitan', '곤발', 'The crown shaved and a lock left hanging at each temple (髡髮). RECORD for the Khitan of later centuries, whose tomb murals show it; carried back to the seventh century it is ours.'],
+	['wound', 'woman', 'The wound braid of Silla', '얹은머리', 'Braided and wound round the head, dressed with coloured silk and pearls. RECORD: the Book of Sui says so of Silla’s women (婦人辮髮繞頭 以雜綵及珠爲飾). The Goguryeo murals show it too, and studies of them give it to ordinary married women.'],
+	['coil', 'woman', 'A Baekje maiden’s coil', '백제 처녀 머리', 'A braid coiled on the crown with one tail left down the back. RECORD: the Zhou Shu says an unmarried girl of Baekje wears it so, and parts it in two when she marries.'],
+	['braid', 'girl', 'A girl’s braid', '땋은머리', 'One braid down the back. Writing on the Goguryeo murals divides women’s hair into raised hair for a wife and let-down hair for girls and children. A reader can tell a girl from a wife across a courtyard.'],
+	['nape', 'woman', 'Jjok, the knot on the nape', '쪽머리', 'Drawn back smooth and knotted low on the nape, a pin through the knot. Studies of the Goguryeo murals name it among the eight kinds of women’s hair shown there (read about; the murals not looked at for this).'],
+	['locks', 'woman', 'Dressed hair with side locks', '푼기명머리', 'The hair dressed up, with one lock let down before each ear. Named in the same studies of the Goguryeo murals; the form here is ours from the name and the description.'],
+	['updo', 'woman', 'Raised hair', '올린머리', 'The hair piled on the crown and behind it. Raised hair is a married woman’s in the murals; this plain form is the hall’s.'],
+	['chignon', 'woman', 'The twin-ring knot', '쌍환계', 'Two tall rings of hair standing on the crown, pinned with a comb. Tang figurines and tomb murals show it (雙環望仙髻), and the Goguryeo murals show noble and royal women with hair dressed in rings (고리 튼 머리): read about, not looked at.'],
+	['high', 'woman', 'The high knot of Tang', '고계', 'The hair drawn up into one tall knot (高髻), filled out with false hair. RECORD: early Tang hair rose higher than any before it, and the court ladies of the tomb murals wear it.'],
+	['flip', 'woman', 'The half-turned knot', '반번계', 'A tall knot whose top is turned over (半翻髻). Read as the fashion of the early Tang court, in the seventh century itself; the form here is ours from descriptions.'],
+	['sickle', 'woman', 'An Asuka lady’s hair', '아스카 여인 머리', 'Full and square over the brow, the tail turned up behind in a hook. A general account of Japanese women’s hair gives this for noblewomen of the early seventh century; the women of the Takamatsuzuka murals (about 700) are the picture to check it against, and were not looked at.']
+];
+
 const MOODS: [mood: Mood | undefined, en: string, ko: string, note: string][] = [
 	[undefined, 'Calm', '평온', 'The face at rest: a man’s is stern, his brow sitting on his eye.'],
 	['smile', 'Smile', '미소', 'The lower lids lifted a little and the mouth’s line turned up and widened.'],
@@ -570,6 +633,23 @@ const EXHIBITS: ExhibitSpec[] = [
 			)
 		)
 	),
+	// heads of hair, as busts in the hall of dress's own hair
+	...HAIRS.map(([hair, kind, en, ko, note, people], i) => ({
+		...entry(
+			`hair-${hair}-${kind}`,
+			'hair',
+			{ kind, bust: true },
+			{
+				en,
+				ko,
+				size: BUST_SIZE,
+				note: `${note} The hair is a separate thing set on the head, as every figure’s is, and it is modelled plainly: a cap of hair and its knots, with no strands.`,
+				look: ['The hall of dress’s own hair, on a bust', 'Any figure can be given it'],
+				rank: i
+			}
+		),
+		make: (m: RelicMats) => hairBust(m, { kind, hair, people, ribbon: hair === 'braid' ? '#b3261a' : undefined })
+	})),
 	// expressions, as busts: every one is lids and paint on the same head
 	...MOODS.flatMap(([mood, en, ko, note], k) =>
 		(['man', 'woman'] as BodyKind[]).map((kind, i) =>
@@ -627,11 +707,12 @@ const BODY_HALL: HallSpec = {
 		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } },
 		eyes: { en: 'Cuts of Eye', ko: '눈매', sign: { en: 'Eyes', ko: '눈매' } },
 		faces: { en: 'Cuts of Face', ko: '얼굴형', sign: { en: 'Faces', ko: '얼굴' } },
+		hair: { en: 'Hair', ko: '머리 모양', sign: { en: 'Hair', ko: '머리' } },
 		moods: { en: 'Expressions', ko: '표정', sign: { en: 'Moods', ko: '표정' } },
 		painted: { en: 'Painted Look (trial)', ko: '채색풍 (시험)', sign: { en: 'Painted', ko: '채색' } }
 	},
 	nationRows: [['samhan']],
-	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces', 'moods', 'painted'] }],
+	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces', 'hair', 'moods', 'painted'] }],
 	marks: { unique: { en: 'Body', ko: '몸', seal: '本' }, common: { en: 'Body', ko: '몸' } },
 	sign: { en: 'Bodies', ko: '몸' },
 	sorts: ['category'],
@@ -647,4 +728,7 @@ export function buildBodies(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
+/** A piece of this hall by its id: the wiki's cards draw the busts as their pictures (`three/exhibitThumb.ts`). */
+export const bodyPiece = (id: string): ExhibitSpec | undefined => EXHIBITS.find((ex) => ex.id === id);
+
 export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
