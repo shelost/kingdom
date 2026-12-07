@@ -50,42 +50,56 @@ WHO = {
     "firmness": 0.6,
     "race": {"asian": 1.0, "caucasian": 0.0, "african": 0.0},
 }
-# The face. MakeHuman's own is a true likeness; the chronicle's people are drawn, and the chronicle's
-# own stills set the look: a grown face, only slightly younger in the head, with long narrow eyes (the
-# upper lid brought down, the outer corner lifted a little), a small soft nose, a small mouth with its
-# corners just turned up, a narrow chin on an oval head. A child's head with wide-open eyes was tried and
-# read as a doll.
+# The face. MakeHuman's own is a true likeness; the chronicle's people are drawn, and the author's
+# concept art for the comic sets the look, a shonen manga's: large open eyes, a small thin-lipped
+# mouth. A man's jaw is broad and square; a woman's face and a child's are an oval that comes to a
+# small point. The head under the drawing is a Korean one (asked 2026-12-06, of a first try whose
+# profile had a jutting pointed nose, a brow ridge and a long skull): short from front to back with a
+# flat back, a full upright forehead, high broad cheekbones, and a short nose with a low bridge and a
+# rounded tip. The nose therefore shows from the front by its ink stroke, not by its relief.
 # These are MakeHuman's own detail targets, and none is a scale of the whole head: pushed hard and
 # stacked, those are what deformed the first Hallakgungi. All stay within MakeHuman's own measure (1)
-# but one, the size of the eyes, which is carried a little past it. It was checked from the front, the
-# three-quarter and the side at this size; the lids and sockets hold. "*-" is both sides.
-# This is the first of three layers. The loader then melts what relief is left into a simple surface and
-# opens the eyes wider still (drawnRaw in attireBody.ts), and the features are painted (bodyFace.ts).
+# but one, the size of the eyes, which is carried past it. "*-" is both sides.
+# This is the first layer. The loader then melts what relief is left into a simple surface and opens the
+# eyes wider still (drawnRaw in attireBody.ts), and skin and features are painted (bodyFace.ts).
 FACE = {
-    # a child's eyes are large already; a man's are narrower than a woman's
-    "eyes/*-eye-scale-incr": 1.3 if child else 1.2 if male else 1.5,
-    # the upper lid comes down a little: a long narrow eye, its iris cut by the lid
-    "expression/units/asian/eye-left-closure": 0.25,
-    "expression/units/asian/eye-right-closure": 0.25,
+    "eyes/*-eye-scale-incr": 1.6 if child else 1.7 if male else 1.8,
+    "eyes/*-eye-height2-incr": 0.3 if child else 1.0 if male else 0.3,
     "eyes/*-eye-bag-decr": 0.6,
-    "eyes/*-eye-corner2-up": 0.4,
-    "nose/nose-scale-horiz-decr": 0.4,
+    "eyes/*-eye-corner2-up": 0.5,
+    # a Korean nose: a low bridge that dips a little, a short rounded tip that does not jut, narrow wings
+    "nose/nose-scale-depth-decr": 0.12,
+    "nose/nose-curve-concave": 0.35,
+    "nose/nose-point-up": 0.2,
+    "nose/nose-point-width-incr": 0.3,
+    "nose/nose-scale-horiz-decr": 0.2,
     "nose/nose-scale-vert-decr": 0.2,
-    "nose/nose-volume-decr": 0.45,
-    "nose/nose-flaring-decr": 0.45,
+    "nose/nose-volume-decr": 0.3,
+    "nose/nose-flaring-decr": 1.0,
+    "nose/nose-nostrils-width-decr": 0.8,
     "mouth/mouth-scale-horiz-decr": 0.3,
-    "mouth/mouth-scale-vert-decr": 0.2,
-    "mouth/mouth-upperlip-volume-decr": 0.35,
-    "mouth/mouth-lowerlip-volume-decr": 0.35,
-    "chin/chin-width-decr": 0.4,
-    "chin/chin-height-decr": 0.15,
-    "head/head-oval": 0.4,
-    # a younger head: more skull over a smaller face, as a drawn face has at any age
-    "head/head-age-decr": 0.2,
+    "mouth/mouth-scale-vert-decr": 0.3,
+    "mouth/mouth-upperlip-volume-decr": 0.7,
+    "mouth/mouth-lowerlip-volume-decr": 0.7,
     "mouth/mouth-trans-up": 0.15,
-    "cheek/*-cheek-volume-decr": 0.15,
-    "expression/units/asian/mouth-corner-puller": 0.2,
+    "mouth/mouth-trans-backward": 0.25,
+    "chin/chin-prominent-incr": 0.2,
+    "head/head-age-decr": 0.2,
+    # a Korean skull: short from front to back with a flat back, a full upright forehead with no ridge
+    # over the eyes, and high broad cheekbones on a flat face
+    "head/head-back-scale-depth-decr": 0.8,
+    "forehead/forehead-trans-forward": 0.45,
+    "forehead/forehead-scale-vert-incr": 0.2,
+    "eyebrows/eyebrows-trans-backward": 0.7,
+    "cheek/*-cheek-bones-incr": 0.6,
 }
+if male and not child:
+    # a man's jaw is broad and cut square, his chin blunt
+    FACE.update({"eyes/*-eye-height1-incr": 0.6, "eyes/*-eye-height3-incr": 0.8, "head/head-square": 0.35, "head/head-invertedtriangular": 0.15, "chin/chin-bones-incr": 0.4})
+else:
+    # a woman's face and a child's are an oval that comes to a small pointed chin, the mouth just smiling
+    FACE.update({"head/head-oval": 0.2, "head/head-invertedtriangular": 0.4, "chin/chin-width-decr": 0.5,
+                 "expression/units/asian/mouth-corner-puller": 0.2})
 # The builds of a grown body, in MakeHuman's own measures (what is not named stays as WHO has it).
 # Muscle and weight run 0 to 1 with the average at 0.5; age 0.5 is twenty-five, 0.1875 ten, 1 ninety.
 # MakeHuman's heaviest body is a solid one, not a round one, so the two heavy builds are carried on past

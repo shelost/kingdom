@@ -1085,6 +1085,8 @@ export type PosedBody = {
 	 * measured of the face. The eyes' texture coordinates are then the eye picture's (`paintEyes`).
 	 */
 	face?: THREE.BufferGeometry;
+	/** With a face: the skin again for an inked outline (the head, or the whole body), its eyes left open. It shares the skin's points. */
+	outline?: THREE.BufferGeometry;
 	marks?: FaceMarks;
 };
 
@@ -1107,7 +1109,7 @@ function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: n
  * on whatever of it is lowest. `face` keeps the face as MakeHuman modelled it; without it the face is
  * smoothed blank, as a mannequin's.
  */
-export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean } = {}): PosedBody {
+export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean; ink?: 'head' | 'body' } = {}): PosedBody {
 	const raw = shape.raw;
 	// the comic pack's bodies keep a mannequin's blank face: the drawn one is made for MakeHuman's head
 	const wantFace = !!o.face && !heroBodies;
@@ -1202,7 +1204,49 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	};
 	const ankle = shape.ankle.y - 0.012;
 	const keep = o.shod ? (a: number, b: number, c: number) => !(raw.footW[a] > 0.5 && raw.footW[b] > 0.5 && raw.footW[c] > 0.5 && Math.max(skin.pos[a * 3 + 1], skin.pos[b * 3 + 1], skin.pos[c * 3 + 1]) < ankle) : undefined;
-	return { skin: geometry(raw.skin, skin.pos, skin.nor, keep), brows: geometry(raw.brows, brows.pos, brows.nor), eyes: eyeGeo, arms: joints, armR, face, marks: drawn?.marks };
+	const skinGeo = geometry(raw.skin, skin.pos, skin.nor, keep);
+	let outline: THREE.BufferGeometry | undefined;
+	if (drawn) {
+		// the outline is the skin again, less the lids: inked, their inner faces would close over the eyes;
+		// read where the face was measured: on the body's base, whatever its build
+		const rest = raw.base.skin.pos;
+		const balls = eyeBalls(raw.base.eyes.pos);
+		// nor the lips: the crease between them would ink itself at the corners of the mouth
+		const lips = drawn.marks.mouth;
+		const lx0 = lips.line[0][0];
+		const lx1 = lips.line[lips.line.length - 1][0];
+		const ly = lips.line[Math.floor(lips.line.length / 2)][1];
+		const pad = (lx1 - lx0) * 0.4;
+		const nose = drawn.marks.nose;
+		const apart = drawn.marks.eyes[1].c[0] - drawn.marks.eyes[0].c[0];
+		const lidded = (v: number) => {
+			const x = rest[v * 3];
+			const y = rest[v * 3 + 1];
+			const z = rest[v * 3 + 2];
+			const front = z > drawn.marks.depthAt(x, y) - 0.03;
+			if (front && x > lx0 - pad && x < lx1 + pad && y > ly - lips.lower * 2.4 && y < ly + lips.upper * 1.8) return true;
+			// nor the wings of the nose and the nostrils under them: the ridge alone is inked
+			if (front && Math.abs(x) > apart * 0.05 && Math.abs(x) < apart * 0.36 && y > nose.base - apart * 0.1 && y < nose.tip + apart * 0.22) return true;
+			return balls.some((b) => Math.hypot(x - b.c[0], y - b.c[1], z - b.c[2]) < b.r * 1.5);
+		};
+		const whole = o.ink === 'body';
+		const idx: number[] = [];
+		const index = raw.skin.index;
+		for (let t = 0; t < index.length; t += 3) {
+			const a = index[t];
+			const b = index[t + 1];
+			const c = index[t + 2];
+			if (keep && !keep(a, b, c)) continue;
+			if (!whole && !(raw.headW[a] > 0.5 && raw.headW[b] > 0.5 && raw.headW[c] > 0.5)) continue;
+			if (lidded(a) || lidded(b) || lidded(c)) continue;
+			idx.push(a, b, c);
+		}
+		outline = new THREE.BufferGeometry();
+		outline.setAttribute('position', skinGeo.getAttribute('position'));
+		outline.setAttribute('normal', skinGeo.getAttribute('normal'));
+		outline.setIndex(idx);
+	}
+	return { skin: skinGeo, brows: geometry(raw.brows, brows.pos, brows.nor), eyes: eyeGeo, arms: joints, armR, face, marks: drawn?.marks, outline };
 }
 
 /** `verts` are the points of the skin the face is made of; `uv` and `index` are of those points alone. */
@@ -1255,12 +1299,28 @@ function faceOf(raw: Raw): Drawn | null {
 	return out;
 }
 
+/** The two eyeballs of a body at rest: the middle and the radius of each, the one on the model's -x side first. */
+function eyeBalls(eyes: Float32Array): { c: number[]; r: number }[] {
+	return [-1, 1].map((side) => {
+		const lo = [Infinity, Infinity, Infinity];
+		const hi = [-Infinity, -Infinity, -Infinity];
+		for (let i = 0; i < eyes.length; i += 3) {
+			if (eyes[i] * side <= 0) continue;
+			for (let c = 0; c < 3; c++) {
+				lo[c] = Math.min(lo[c], eyes[i + c]);
+				hi[c] = Math.max(hi[c], eyes[i + c]);
+			}
+		}
+		return { c: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], r: (hi[0] - lo[0] + hi[1] - lo[1]) / 4 };
+	});
+}
+
 const DRAWN = new WeakMap<Raw, Raw>();
 /** How much of the way to the simple surface the face is moved, and how much of that surface's light it takes. */
-const FACE_FLAT = 0.55;
-const FACE_LIGHT = 0.85;
+const FACE_FLAT = 0.8;
+const FACE_LIGHT = 0.9;
 /** How many times larger than MakeHuman made them the eyes of a drawn face are. */
-const EYE_GROW: Record<BodyKind, number> = { man: 1.26, woman: 1.32, boy: 1.32, girl: 1.34 };
+const EYE_GROW: Record<BodyKind, number> = { man: 1.45, woman: 1.45, boy: 1.38, girl: 1.4 };
 
 /**
  * A body with the face of a drawing: the same body, its face moved most of the way to the simple
@@ -1318,18 +1378,7 @@ function drawnRaw(raw: Raw): Raw {
 		const grow = EYE_GROW[raw.kind] - 1;
 		const eyes = new Float32Array(raw.eyes.pos);
 		const lash = new Float32Array(raw.brows.pos);
-		const balls = [-1, 1].map((side) => {
-			const lo = [Infinity, Infinity, Infinity];
-			const hi = [-Infinity, -Infinity, -Infinity];
-			for (let i = 0; i < raw.eyes.pos.length; i += 3) {
-				if (raw.eyes.pos[i] * side <= 0) continue;
-				for (let c = 0; c < 3; c++) {
-					lo[c] = Math.min(lo[c], raw.eyes.pos[i + c]);
-					hi[c] = Math.max(hi[c], raw.eyes.pos[i + c]);
-				}
-			}
-			return { c: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], r: (hi[0] - lo[0] + hi[1] - lo[1]) / 4 };
-		});
+		const balls = eyeBalls(raw.eyes.pos);
 		const widen = (from: Float32Array, to: Float32Array, count: number, pick?: (v: number) => boolean) => {
 			for (let v = 0; v < count; v++) {
 				if (pick && !pick(v)) continue;

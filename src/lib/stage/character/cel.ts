@@ -21,8 +21,17 @@ export const CEL = {
 	/** Where the back light comes from, in the world. */
 	rimDir: { value: new THREE.Vector3(0.72, 0.38, -0.58).normalize() },
 	/** 0…1: every figure sunk toward one dark tone, as someone seen against the sun. The back light stays. */
-	against: { value: 0 }
+	against: { value: 0 },
+	/**
+	 * 0…1: how much of the light a hall's veil is taking from everything but its chosen piece (hall.ts
+	 * sets it). Paint worked back from the screen is too strong a colour to take light from: it goes a
+	 * hot orange. A painted material drawn under the veil reads this and dims as a lit thing would.
+	 */
+	veil: { value: 0 }
 };
+
+/** A hall's veil is drawn at this render order; the meshes of its chosen piece come after it. */
+export const VEIL_ORDER = 999;
 
 /** Hang on any one mesh of the figure: reads the exposure and the frame size off the live renderer. */
 export function celSync(mesh: THREE.Object3D, px = 1.5): void {
@@ -54,6 +63,13 @@ vec3 toScene(vec3 c) {
 	vec3 x = (-qb + sqrt(max(qb * qb - 4.0 * qa * qc, 0.0))) / (2.0 * qa);
 	return max(uAcesInInv * x, 0.0) * (0.6 / max(uExposure, 0.01));
 }`;
+
+/**
+ * For a material of three's own that is to keep its painted colour as these do (the halls' cel skins):
+ * the GLSL of `toScene`, and the uniforms it reads.
+ */
+export const TO_SCENE_GLSL = TO_SCENE;
+export const sceneUniforms = (): Record<string, THREE.IUniform> => ({ uExposure: CEL.exposure, uAcesInInv: { value: ACES_IN_INV }, uAcesOutInv: { value: ACES_OUT_INV }, uAgainst: CEL.against });
 
 /* ------------------------------------------------------------------ brush texture */
 

@@ -7,6 +7,7 @@ import { addGodEffects } from './godEffects';
 import { JUMONG_BOW, relicMaterials, type RelicMats } from './relicModels';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { WIND, metalMaterial, paintCanvas, silkMaterial, surfaceKit } from './relicSurface';
+import { CEL, VEIL_ORDER } from '../character/cel';
 
 /**
  * A museum hall. Every piece stands at true size on a white marble pedestal, on a cushion of its
@@ -871,8 +872,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	// The veil: a sheet over the whole frame, drawn after the hall and before the picked piece, so
 	// everything but that piece dims. It sits in the opaque list (custom blending keeps it see-through)
 	// and the piece's meshes are ordered after it; no material is touched, so nothing recompiles.
-	const VEIL_ORDER = 999;
-	const LIT_ORDER = 1000;
+	const LIT_ORDER = VEIL_ORDER + 1;
 	const veilMat = new THREE.ShaderMaterial({
 		uniforms: { uA: { value: 0 }, uC: { value: new THREE.Color('#0c0b0a') } },
 		vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -2638,6 +2638,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			veilK += (veilWant - veilK) * Math.min(1, d * 3.4);
 			if (Math.abs(veilWant - veilK) < 0.002) veilK = veilWant;
 			veilMat.uniforms.uA.value = VEIL_DARK * veilK;
+			// painted (cel) skins under the veil dim by this; see CEL.veil
+			CEL.veil.value = VEIL_DARK * veilK;
 			veil.visible = veilK > 0;
 		}
 		if (titlePhase < 2 || veilMoving) {
@@ -2686,6 +2688,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	site.dispose = () => {
 		disposed = true;
+		CEL.veil.value = 0;
 		for (const m of floorOf.values()) m.dispose();
 		kit.dispose();
 		baseDispose();
