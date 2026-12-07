@@ -70,3 +70,5 @@ What the move to MakeHuman settled, so the next agent does not have to find it a
 ## Every figure is an icon
 
 The figure must also be recognisable from far away by its clothes alone (see [Every wardrobe readable from far away](../dress/iconic-wardrobes.md)).
+
+- **A painted look is on trial beside the drawn one** (2026-12-07): see [The painted look, after the Rodin](painted-look-after-rodin.md). It changes nothing above until Heewon chooses.

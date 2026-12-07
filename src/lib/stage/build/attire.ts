@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
-import { faceMeshes, skinMaterial, type EyeType } from './bodyFace';
+import { STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
@@ -228,6 +228,8 @@ export type Outfit = {
 	people?: People;
 	/** The cut of the eyes and of the face, where they are not the plain ones (see `EyeType`, `FaceType`). */
 	eyeCut?: EyeType;
+	/** The painted look, after the Rodin Hallakgungi, in place of the drawn one (`STYLE` in bodyFace.ts). */
+	painted?: boolean;
 	face?: FaceType;
 	/** Skin, as a colour. */
 	skin?: string;
@@ -526,14 +528,16 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		}
 		finalAims = [aimOf(1, out), aimOf(-1, out)];
 		handLen = shape.hand;
-		posed = bodyPosed(shape, finalAims, { shod: true, face: true, eyes: o.eyeCut });
+		const painted = o.painted ?? STYLE.painted;
+		const eyeCut = o.eyeCut ?? (painted ? 'smile' : undefined);
+		posed = bodyPosed(shape, finalAims, { shod: true, face: true, eyes: eyeCut, painted });
 		// the concept art's flat peach as the stage's warm grade brings it out: see TONE in bodyHall.ts
 		const tone = o.skin ?? (w ? '#f1dfca' : '#eed8bf');
 		// the skin is painted flat, as a cel: one tone in the light and one in the shade
-		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => skinMaterial(skinTexture(w, tone, shape.kind)));
+		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}:${painted ? 'p' : ''}`, () => skinMaterial(skinTexture(w, tone, shape.kind), painted));
 		// the face is drawn, as in the hall of bodies: painted eyes, and brows, lashes and lips on a second skin (`bodyFace.ts`).
 		// The brows take the colour of the hair. Only the comic pack's bodies are left a mannequin's blank face.
-		const face = faceMeshes(m, posed, `${shape.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor, people: o.people, eyes: o.eyeCut, iris: o.eyes, skin: o.people ? tone : undefined });
+		const face = faceMeshes(m, posed, `${shape.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor, people: o.people, eyes: eyeCut, iris: o.eyes, skin: o.people ? tone : undefined, painted });
 		for (const mesh of [new THREE.Mesh(posed.skin, skinMat), ...(posed.face ? [face.eyes] : [])]) {
 			mesh.userData.body = true;
 			mesh.castShadow = true;

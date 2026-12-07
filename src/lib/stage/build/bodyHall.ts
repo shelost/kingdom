@@ -3,7 +3,7 @@ import type { BuildOptions, SiteBuild } from './types';
 import type { RelicMats } from './relicModels';
 import { cached } from './attireCloth';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type FaceType, type People } from './attireBody';
-import { faceMeshes, skinMaterial, type EyeType } from './bodyFace';
+import { STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { forecourt } from './hallGrounds';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 
@@ -161,17 +161,19 @@ const PEOPLE_SKIN: Record<People, [man: string, woman: string]> = {
 /** And the brow and the iris, where they are not the story's own black: a brown brow and a grey-blue eye for the far west. */
 const PEOPLE_LOOK: Partial<Record<People, { brow: string; iris: string }>> = { european: { brow: '#5a3d26', iris: '#6f93ad' } };
 
-export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People; eyes?: EyeType; face?: FaceType };
+export type Bare = { kind: BodyKind; height?: number; build?: BuildName; pose?: keyof typeof POSES; drawn?: boolean; skin?: string; people?: People; eyes?: EyeType; face?: FaceType; painted?: boolean };
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
 export function bare(m: RelicMats, o: Bare): THREE.Group {
 	const g = new THREE.Group();
 	const shape = bodyShapeOf(o.kind, o.build, o.height, o.people, o.face);
 	if (!shape) return g;
-	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined, eyes: o.eyes });
+	const painted = o.painted ?? STYLE.painted;
+	const eyes = o.eyes ?? (painted ? 'smile' : undefined);
+	const body = bodyPosed(shape, o.drawn ? null : [1, -1].map(restAim), { face: true, ink: 'body', turns: o.pose ? POSES[o.pose] : undefined, eyes, painted });
 	const tone = o.skin ?? (o.people ? PEOPLE_SKIN[o.people][shape.woman ? 1 : 0] : TONE[o.kind]);
-	const skin = cached(m, `bare:${o.kind}:${tone}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind)));
-	const face = faceMeshes(m, body, `${o.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people, eyes: o.eyes, skin: tone, ...(o.people ? PEOPLE_LOOK[o.people] : undefined) });
+	const skin = cached(m, `bare:${o.kind}:${tone}:${painted ? 'p' : ''}`, () => skinMaterial(skinTexture(shape.woman, tone, o.kind), painted));
+	const face = faceMeshes(m, body, `${o.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: shape.woman, child: o.kind === 'boy' || o.kind === 'girl', people: o.people, eyes, skin: tone, painted, ...(o.people ? PEOPLE_LOOK[o.people] : undefined) });
 	// the lashes are left off: MakeHuman draws them as cards for a painted picture the file does not bring
 	for (const mesh of [new THREE.Mesh(body.skin, skin), face.eyes]) {
 		mesh.userData.body = true;
@@ -490,6 +492,31 @@ const EXHIBITS: ExhibitSpec[] = [
 				}
 			)
 		)
+	),
+	// the same bodies in the other look, to be judged beside the drawn one
+	...(
+		[
+			['man', undefined, 'Man'],
+			['woman', undefined, 'Woman'],
+			['boy', undefined, 'Boy'],
+			['girl', undefined, 'Girl'],
+			['man', 'persian', 'Persian man'],
+			['woman', 'indian', 'Indian woman']
+		] as [BodyKind, People | undefined, string][]
+	).map(([kind, people, en], i) =>
+		entry(
+			`painted-${people ?? 'plain'}-${kind}`,
+			'painted',
+			{ kind, people, painted: true, height: kind === 'man' ? 1.72 : kind === 'woman' ? 1.6 : undefined },
+			{
+				en: `${en}, painted look`,
+				ko: `${people ? PEOPLED.find((row) => row[0] === people)![2] + ' ' : ''}${NAME[kind].ko}, 채색풍`,
+				size: kind === 'man' || kind === 'woman' ? `Figure ${cm(kind === 'man' ? 1.72 : 1.6)}` : 'Figure, as modelled',
+				note: 'A trial of a second look for every figure, after the Hallakgungi made by Rodin from the story’s own stills: no ink at all, skin shaded softly from the light through a saturated warm band into terracotta, the edge of the shade wavering like a brush’s, and the features brushed on: thin brows, a brown eye under the lid’s shadow, a shadow under the nose in place of a line, a closed smile. The body, the cut profile and the rig are the same as the drawn look’s. It is ours, and it is a trial: the Rodin’s life is in its sculpted hair and face and its painted texture, and a shade laid on this head does not reach that. Open any hall with ?look=painted in its address to see every figure this way.',
+				look: ['The same body and skeleton as the drawn look', 'No ink outline; the shade is soft and warm', 'Hair and clothes are not painted yet'],
+				rank: i
+			}
+		)
 	)
 ];
 
@@ -504,10 +531,11 @@ const BODY_HALL: HallSpec = {
 		tones: { en: 'Skin Tones', ko: '피부색', sign: { en: 'Skin', ko: '피부' } },
 		peoples: { en: 'Other Peoples', ko: '다른 민족', sign: { en: 'Peoples', ko: '민족' } },
 		eyes: { en: 'Cuts of Eye', ko: '눈매', sign: { en: 'Eyes', ko: '눈매' } },
-		faces: { en: 'Cuts of Face', ko: '얼굴형', sign: { en: 'Faces', ko: '얼굴' } }
+		faces: { en: 'Cuts of Face', ko: '얼굴형', sign: { en: 'Faces', ko: '얼굴' } },
+		painted: { en: 'Painted Look (trial)', ko: '채색풍 (시험)', sign: { en: 'Painted', ko: '채색' } }
 	},
 	nationRows: [['samhan']],
-	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces'] }],
+	kindRows: [{ en: 'Bodies', ko: '몸', unique: false, categories: ['four', 'heights', 'poses', 'builds', 'tones', 'peoples', 'eyes', 'faces', 'painted'] }],
 	marks: { unique: { en: 'Body', ko: '몸', seal: '本' }, common: { en: 'Body', ko: '몸' } },
 	sign: { en: 'Bodies', ko: '몸' },
 	sorts: ['category'],

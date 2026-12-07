@@ -1298,7 +1298,7 @@ function geometry(part: Part, pos: Float32Array, nor: Float32Array, keep?: (a: n
  * on whatever of it is lowest. `face` keeps the face as MakeHuman modelled it; without it the face is
  * smoothed blank, as a mannequin's.
  */
-export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean; ink?: 'head' | 'body'; eyes?: EyeType } = {}): PosedBody {
+export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: boolean; turns?: BodyPose['turns']; face?: boolean; ink?: 'head' | 'body'; eyes?: EyeType; painted?: boolean } = {}): PosedBody {
 	const raw = shape.raw;
 	// the comic pack's bodies keep a mannequin's blank face: the drawn one is made for MakeHuman's head
 	const wantFace = !!o.face && !heroBodies;
@@ -1312,7 +1312,7 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 			pos[i * 3 + 2] = pos[i * 3 + 2] * k - back;
 		}
 	};
-	const styled = wantFace ? drawnRaw(raw, o.eyes) : raw;
+	const styled = wantFace ? drawnRaw(raw, o.eyes, !!o.painted) : raw;
 	const skin = made(raw, styled.skin, shape.build);
 	if (o.turns?.length) {
 		let lo = Infinity;
@@ -1397,7 +1397,8 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 	// a drawn body is painted as a cel: where its second shade falls on the trunk goes with the skin
 	if (wantFace) skinGeo.setAttribute('celUnder', new THREE.BufferAttribute(hollows(raw, skin.pos, skin.nor, k), 2));
 	let outline: THREE.BufferGeometry | undefined;
-	if (drawn) {
+	// (the painted look has no ink round it)
+	if (drawn && !o.painted) {
 		// the outline is the skin again, less the lids: inked, their inner faces would close over the eyes;
 		// read where the face was measured: on the body's base, whatever its build
 		const rest = raw.base.skin.pos;
@@ -1521,6 +1522,8 @@ function eyeBalls(eyes: Float32Array): { c: number[]; r: number }[] {
 const DRAWN = new WeakMap<Raw, Map<string, Raw>>();
 /** How much of the way to the simple surface the face is moved, and how much of that surface's light it takes. */
 const FACE_FLAT = 0.8;
+/** And in the painted look. */
+const FACE_SOFT = 0.6;
 const FACE_LIGHT = 0.9;
 /** How many times larger than MakeHuman made them the eyes of a drawn face are. */
 const EYE_GROW: Record<BodyKind, number> = { man: 1.45, woman: 1.45, boy: 1.38, girl: 1.4 };
@@ -1590,10 +1593,11 @@ function cutOf(raw: Raw): Cut {
  * head's own outline, the ears and everything behind the face are as they were. Done on the body at
  * rest, so it holds in any pose.
  */
-function drawnRaw(raw: Raw, eyeCut?: EyeType): Raw {
+function drawnRaw(raw: Raw, eyeCut?: EyeType, painted = false): Raw {
 	let kept = DRAWN.get(raw);
 	if (!kept) DRAWN.set(raw, (kept = new Map()));
-	const hit = kept.get(eyeCut ?? '');
+	const kind = `${eyeCut ?? ''}:${painted ? 'p' : ''}`;
+	const hit = kept.get(kind);
 	if (hit) return hit;
 	const { skin } = raw;
 	const head = (v: number) => raw.headW[v] > 0.5;
@@ -1634,7 +1638,8 @@ function drawnRaw(raw: Raw, eyeCut?: EyeType): Raw {
 			const outer = skin.nor[v * 3 + 2] > -0.2 && z > front - 0.006;
 			// (the measure can miss the crease at a corner of the lips and see through to the back of the mouth: a point is never behind itself)
 			const move = outer ? soft - z : Number.isFinite(front) && z > front - 0.03 ? THREE.MathUtils.clamp(soft - Math.max(front, z), -0.012, 0.012) : 0;
-			const flat = FACE_FLAT + (0.97 - FACE_FLAT) * noseBox(skin.pos[v * 3], skin.pos[v * 3 + 1]);
+			// (softly shaded, the painted look keeps more of the lips' and the cheeks' modelling)
+			const flat = (painted ? FACE_SOFT : FACE_FLAT) + (0.97 - (painted ? FACE_SOFT : FACE_FLAT)) * noseBox(skin.pos[v * 3], skin.pos[v * 3 + 1]);
 			pos[v * 3 + 2] = z + move * flat * w;
 			if (!outer) continue;
 			const k = FACE_LIGHT * lit;
@@ -1748,7 +1753,7 @@ function drawnRaw(raw: Raw, eyeCut?: EyeType): Raw {
 		}
 		out = { ...raw, skin: { ...skin, pos, nor }, eyes: { ...raw.eyes, pos: eyes }, brows: { ...raw.brows, pos: lash } };
 	}
-	kept.set(eyeCut ?? '', out);
+	kept.set(kind, out);
 	return out;
 }
 
