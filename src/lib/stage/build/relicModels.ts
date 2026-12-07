@@ -16,7 +16,7 @@ import {
 	type OrientedPt,
 	type Pt
 } from './crownModels';
-import { feather, featherMaterial, metalMaterial, silkMaterial, stripGeo, taperedTube, windify, type SurfaceKit } from './relicSurface';
+import { feather, featherMaterial, metalMaterial, normalFromHeight, paintCanvas, silkMaterial, stripGeo, taperedTube, windify, type SurfaceKit } from './relicSurface';
 
 /**
  * Museum-grade 3D noble hats & historical/chronicle relics at true scale (metres).
@@ -202,6 +202,75 @@ function quiverTexture(): THREE.CanvasTexture {
 	return ownedTex(c, true);
 }
 
+/** Wood grain: long streaks of early and late wood with a knot or two, as a pale tint map and its relief. */
+function woodGrain(kit: SurfaceKit): { map: THREE.CanvasTexture; normal: THREE.CanvasTexture } {
+	const S = 512;
+	const [c, g] = paintCanvas(S, S);
+	const [hc, hg] = paintCanvas(S, S);
+	const rand = rng(733);
+	g.fillStyle = '#ffffff';
+	g.fillRect(0, 0, S, S);
+	hg.fillStyle = '#808080';
+	hg.fillRect(0, 0, S, S);
+	for (let i = 0; i < 150; i++) {
+		const x = rand() * S;
+		const wv = 2 + rand() * 7;
+		const ph = rand() * 6;
+		const dark = rand();
+		g.strokeStyle = `rgba(${60 + dark * 40}, ${36 + dark * 30}, ${20 + dark * 20}, ${0.12 + rand() * 0.3})`;
+		hg.strokeStyle = `rgba(${dark < 0.5 ? 40 : 210}, ${dark < 0.5 ? 40 : 210}, ${dark < 0.5 ? 40 : 210}, ${0.15 + rand() * 0.25})`;
+		g.lineWidth = hg.lineWidth = 0.8 + rand() * 2.6;
+		for (const ctx of [g, hg]) {
+			ctx.beginPath();
+			for (let y = -S; y <= S * 2; y += 16) {
+				const px = x + Math.sin(y * 0.011 + ph) * wv;
+				if (y === -S) ctx.moveTo(px, y);
+				else ctx.lineTo(px, y);
+			}
+			ctx.stroke();
+			// drawn again a tile to either side, so the grain wraps
+			ctx.translate(S, 0);
+			ctx.stroke();
+			ctx.translate(-2 * S, 0);
+			ctx.stroke();
+			ctx.translate(S, 0);
+		}
+	}
+	const map = kit.own(new THREE.CanvasTexture(c));
+	map.colorSpace = THREE.SRGBColorSpace;
+	const normal = kit.own(new THREE.CanvasTexture(normalFromHeight(hc, 2.2, true)));
+	for (const t of [map, normal]) {
+		t.wrapS = t.wrapT = THREE.RepeatWrapping;
+		t.anisotropy = 8;
+	}
+	return { map, normal };
+}
+
+/** Leather: a close pebble of pores and creases. */
+function leatherGrain(kit: SurfaceKit): THREE.CanvasTexture {
+	const S = 256;
+	const [hc, hg] = paintCanvas(S, S);
+	const rand = rng(911);
+	hg.fillStyle = '#909090';
+	hg.fillRect(0, 0, S, S);
+	for (let i = 0; i < 2600; i++) {
+		const x = rand() * S;
+		const y = rand() * S;
+		const r = 1.5 + rand() * 3.5;
+		const grad = hg.createRadialGradient(x, y, 0, x, y, r);
+		grad.addColorStop(0, 'rgba(235,235,235,0.55)');
+		grad.addColorStop(1, 'rgba(40,40,40,0)');
+		hg.fillStyle = grad;
+		hg.beginPath();
+		hg.arc(x, y, r, 0, Math.PI * 2);
+		hg.fill();
+	}
+	const normal = kit.own(new THREE.CanvasTexture(normalFromHeight(hc, 2.4, true)));
+	normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
+	normal.repeat.set(3, 3);
+	return normal;
+}
+
 export function relicMaterials(base: CrownMats, kit: SurfaceKit): RelicMats {
 	const steel = new THREE.MeshPhysicalMaterial({
 		color: '#c9ced6',
@@ -277,15 +346,8 @@ export function relicMaterials(base: CrownMats, kit: SurfaceKit): RelicMats {
 	});
 	const crimsonSilk = silkMaterial(kit, '#a81c22', '#ff7d72', { damask: false, roughness: 0.5 });
 	const gayaPlume = silkMaterial(kit, '#6c3ade', '#cdb6ff', { damask: false, roughness: 0.46 });
-	const sillaBlueSilk = new THREE.MeshPhysicalMaterial({
-		color: '#255cc2',
-		roughness: 0.62,
-		metalness: 0,
-		sheen: 0.82,
-		sheenColor: new THREE.Color('#80b4ff'),
-		sheenRoughness: 0.42,
-		side: THREE.DoubleSide
-	});
+	// silk is woven and it moves: satin threads, a sheen where the light skims it, and the hall's wind in whatever hangs free
+	const sillaBlueSilk = silkMaterial(kit, '#255cc2', '#80b4ff', { damask: false, roughness: 0.62 });
 	const copperFeather = new THREE.MeshPhysicalMaterial({
 		color: '#d47436',
 		roughness: 0.52,
@@ -295,15 +357,7 @@ export function relicMaterials(base: CrownMats, kit: SurfaceKit): RelicMats {
 		sheenRoughness: 0.4,
 		side: THREE.DoubleSide
 	});
-	const yamatoPlum = new THREE.MeshPhysicalMaterial({
-		color: '#2e1b2c',
-		roughness: 0.76,
-		metalness: 0,
-		sheen: 0.75,
-		sheenColor: new THREE.Color('#9c5686'),
-		sheenRoughness: 0.48,
-		side: THREE.DoubleSide
-	});
+	const yamatoPlum = silkMaterial(kit, '#2e1b2c', '#9c5686', { damask: false, roughness: 0.76 });
 	const pheasantMat = featherMaterial(kit.feather.pheasant, { sheen: '#ffe1ae', roughness: 0.58 });
 	const diamondGripMat = new THREE.MeshStandardMaterial({
 		map: diamondGripTexture(),
@@ -338,10 +392,16 @@ export function relicMaterials(base: CrownMats, kit: SurfaceKit): RelicMats {
 		m.roughnessMap = kit.wornR;
 		m.clearcoat = 0;
 	}
-	for (const m of [sillaBlueSilk, yamatoPlum, crimsonLeather, wood]) {
-		m.normalMap = m === wood || m === crimsonLeather ? kit.forgedN : kit.weaveN;
-		m.normalScale.set(0.3, 0.3);
-	}
+	// wood has grain that runs one way and drinks the light; leather has pores and a dull polish on its high spots
+	const grain = woodGrain(kit);
+	wood.map = grain.map;
+	wood.normalMap = grain.normal;
+	wood.normalScale.set(0.5, 0.5);
+	wood.roughness = 0.62;
+	const hide = leatherGrain(kit);
+	crimsonLeather.normalMap = hide;
+	crimsonLeather.normalScale.set(0.55, 0.55);
+	crimsonLeather.roughnessMap = kit.wornR;
 	copperFeather.normalMap = kit.feather.pheasant.normal;
 	copperFeather.normalScale.set(0.5, 0.5);
 

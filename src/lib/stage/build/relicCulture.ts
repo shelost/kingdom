@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { halo } from './bladeKit';
+import { silkMaterial } from './relicSurface';
 
 /**
  * The things of the wiki's Culture shelf that had no piece in the halls, at true size (metres) unless a
@@ -23,8 +24,15 @@ const owned = <M extends THREE.Material>(m: M): M => {
 	return m;
 };
 
-const std = (color: string, roughness: number, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) =>
-	owned(new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra }));
+const std = (color: string, roughness: number, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) => {
+	const m = owned(new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra }));
+	// every matt thing has a tooth to it (clay, straw, bark, plaster): a faint grain in the light, never a flat fill
+	if (roughness >= 0.6 && !m.map && !m.transparent && typeof document !== 'undefined') {
+		m.bumpMap = grainTex();
+		m.bumpScale = 0.35;
+	}
+	return m;
+};
 
 const phys = (o: THREE.MeshPhysicalMaterialParameters) => owned(new THREE.MeshPhysicalMaterial(o));
 
@@ -372,6 +380,9 @@ export function janggu(_mats: RelicMats): THREE.Group {
 
 /* ------------------------------------------------------------------ bands, hats and the red skein */
 
+/** Woven silk of one colour that moves in the hall's wind wherever its cloth hangs free. */
+const silkOf = (mats: RelicMats, color: string, sheen: string) => owned(silkMaterial(mats.kit, color, sheen, { damask: false, roughness: 0.5 }));
+
 /** A band of silk round a head of `r`, knotted behind with two tails. */
 function band(g: THREE.Group, silk: THREE.Material, r = 0.095, h = 0.03, tails = 0.36) {
 	const b = mesh(new THREE.CylinderGeometry(r, r, h, 48, 1, true), silk, 0, 0.12, 0);
@@ -381,8 +392,18 @@ function band(g: THREE.Group, silk: THREE.Material, r = 0.095, h = 0.03, tails =
 	g.add(mesh(new THREE.SphereGeometry(0.018, 12, 10), silk, 0, 0.12, -r - 0.008));
 	for (const s of [1, -1]) {
 		const pts = [new THREE.Vector3(s * 0.01, 0.12, -r - 0.01), new THREE.Vector3(s * 0.04, 0.05, -r - 0.05), new THREE.Vector3(s * 0.03, 0.12 - tails * 0.6, -r - 0.07), new THREE.Vector3(s * 0.05, 0.12 - tails, -r - 0.04)];
-		const tail = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.012, 6, false), silk);
-		tail.scale.x = 1.6;
+		const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.012, 8, false);
+		// a tail is flat ribbon, not rope, and it swings more the farther it hangs from the knot
+		const uvs = geo.getAttribute('uv');
+		const sway = new Float32Array(uvs.count * 3);
+		for (let i = 0; i < uvs.count; i++) {
+			const t = uvs.getX(i);
+			sway.set([0.03 * t * t, 0, 0.022 * t * t], i * 3);
+		}
+		geo.setAttribute('sway', new THREE.BufferAttribute(sway, 3));
+		const tail = mesh(geo, silk);
+		tail.scale.set(1.9, 1, 0.35);
+		tail.position.z = (-r - 0.03) * 0.65;
 		g.add(tail);
 	}
 }
@@ -400,7 +421,7 @@ export function crescentHeadband(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-crescent-band';
 	headForm(g);
-	band(g, owned(mats.sillaBlueSilk.clone()), 0.096, 0.03, 0.4);
+	band(g, silkOf(mats, '#255cc2', '#80b4ff'), 0.096, 0.03, 0.4);
 	const moon = new THREE.Shape();
 	moon.absarc(0, 0, 0.026, -Math.PI / 2 - 1.1, Math.PI / 2 + 1.1, true);
 	moon.absarc(0.012, 0.004, 0.02, Math.PI / 2 + 1.3, -Math.PI / 2 - 1.3, false);
@@ -411,11 +432,11 @@ export function crescentHeadband(mats: RelicMats): THREE.Group {
 }
 
 /** Seohyun's sky-blue band: silk tied across the brow, its tails trailing. */
-export function blueHeadband(_mats: RelicMats): THREE.Group {
+export function blueHeadband(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-blue-band';
 	headForm(g);
-	band(g, phys({ color: '#3e8ef0', roughness: 0.4, sheen: 1, sheenColor: new THREE.Color('#bfe0ff'), side: THREE.DoubleSide }), 0.096, 0.034, 0.46);
+	band(g, silkOf(mats, '#3e8ef0', '#bfe0ff'), 0.096, 0.034, 0.46);
 	return g;
 }
 
@@ -547,7 +568,7 @@ const grainTex = () =>
 /** Stone: matt, grained and a little rough to the light, never a flat white. */
 const stoneMat = (color: string): THREE.MeshStandardMaterial => {
 	const m = std(color, 0.94);
-	m.color.multiplyScalar(0.78);
+	m.color.multiplyScalar(0.66);
 	m.map = grainTex();
 	m.bumpMap = grainTex();
 	m.bumpScale = 0.6;
@@ -582,7 +603,7 @@ const ashlarMat = (color: string, cols: number, rows: number): THREE.MeshStandar
 		})
 	);
 	const m = std(color, 0.93);
-	m.color.multiplyScalar(0.8);
+	m.color.multiplyScalar(0.68);
 	m.map = tex;
 	m.bumpMap = tex;
 	m.bumpScale = 1.1;
@@ -801,7 +822,7 @@ const turf = (): THREE.MeshStandardMaterial => {
 			256,
 			256,
 			(c, w) => {
-				c.fillStyle = '#55703a';
+				c.fillStyle = '#4c6534';
 				c.fillRect(0, 0, w, w);
 				let s = 19;
 				const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
@@ -817,13 +838,13 @@ const turf = (): THREE.MeshStandardMaterial => {
 					c.stroke();
 				}
 			},
-			[3, 3]
+			[1, 1]
 		)
 	);
-	const m = std('#ffffff', 0.97);
+	const m = std('#b9c2a4', 0.97);
 	m.map = tex;
 	m.bumpMap = tex;
-	m.bumpScale = 0.8;
+	m.bumpScale = 0.25;
 	return m;
 };
 /** The ground a model stands in: turf or gravel laid over the board, a hair inside its edge. */
