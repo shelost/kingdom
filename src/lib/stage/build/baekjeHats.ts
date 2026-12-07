@@ -393,13 +393,13 @@ function muryeongSheet(mats: CrownMats): Sheet {
 				spangle(0.001, y + 0.02);
 			}
 			// the flame bud at the top: a big bud, hollow, with a smaller bud standing inside it
-			p.bud(0, 0.95, 0.5, 0.5, 0, 0.66);
-			p.bud(0, 0.94, 0.18, 0.24, 0, 0);
-			p.vine([0, 0.86], [0.2, 0.88], [0.3, 0.93], [0.26, 0.99], 0.03, 0.018);
+			p.bud(0, 0.86, 0.48, 0.42, 0, 0.64);
+			p.bud(0, 0.85, 0.17, 0.2, 0, 0);
+			p.vine([0, 0.8], [0.2, 0.82], [0.32, 0.88], [0.28, 0.94], 0.03, 0.018);
 			for (const [x, y] of [
-				[0.24, 0.96],
-				[0.12, 0.99],
-				[0.3, 0.9]
+				[0.27, 0.92],
+				[0.1, 0.95],
+				[0.3, 0.85]
 			]) {
 				p.hole(x, y, 0.009);
 				spangle(x, y);
@@ -468,7 +468,7 @@ function silverSheet(owner: object): Sheet {
 			g.bezierCurveTo(p.X(-0.24), p.Y(0.63), p.X(-0.12), p.Y(0.58), p.X(0), p.Y(0.54));
 			g.fill();
 			// the flame bud at the top, its point drawn long
-			p.bud(0, 0.97, 0.46, 0.62, 0, 0);
+			p.bud(0, 0.86, 0.44, 0.5, 0, 0);
 			// the lower branches: out from the foot, round and up to a bud leaning out
 			p.vine([0.06, 0.1], [0.62, 0.1], [0.98, 0.28], [0.74, 0.48], 0.08, 0.06);
 			p.bud(0.68, 0.6, 0.34, 0.44, 0.3, 0);
@@ -509,7 +509,8 @@ export function baekjeSilverCap(mats: CrownMats & { silver: THREE.MeshPhysicalMa
 	}
 	const sheet = silverSheet(mats);
 	const mat = sheet.mat;
-	mat.color.copy(mats.silver.color);
+	mat.color.copy(mats.silver.color).multiplyScalar(0.86);
+	mat.roughness = 0.32;
 	const flower = new THREE.Mesh(bent(sheet.geo, 0, 0.1, 0.16), mat);
 	flower.castShadow = true;
 	flower.position.set(0, 0.012, 0.0905 * SZ + 0.012);
