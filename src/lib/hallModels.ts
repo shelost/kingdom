@@ -9,7 +9,8 @@ export const HALL_MODEL: Record<string, string> = {
 	// (hair: a bust from the hall of bodies)
 	sangtu: 'hair-topknot-man',
 	braidedhair: 'hair-wound-woman',
-	faji: 'hair-flip-woman',
+	faji: 'hair-ji-man',
+	binyeo: 'hair-nape-woman',
 	mizura: 'hair-mizura-man',
 	hwandudaedo: 'hwandudaedo',
 	dao: 'tang-dao',

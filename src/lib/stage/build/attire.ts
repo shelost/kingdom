@@ -4,6 +4,7 @@ import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
 import { PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
+import { comb, hairCap, hairMaterials, type Hairline } from './attireHair';
 import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
 import { Forge, turned } from './helmKit';
@@ -210,7 +211,7 @@ export type ArmorSpec = {
  * top turned over (半翻髻); `locks` hair dressed up with a lock let down before each ear (푼기명머리); `sickle` the Asuka
  * lady's hair, full over the brow with the tail hooked up behind; `plaits` many thin plaits down the back (辮髮).
  */
-export type Hair = 'topknot' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'horns' | 'nape' | 'flip' | 'locks' | 'sickle' | 'plaits' | 'none';
+export type Hair = 'topknot' | 'ji' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'horns' | 'nape' | 'flip' | 'locks' | 'sickle' | 'plaits' | 'none';
 
 /** A direction in the figure's own frame: +X its left, +Y up, +Z the way it faces. */
 export type Dir3 = [number, number, number];
@@ -248,6 +249,8 @@ export type Outfit = {
 	stance?: Stance;
 	hair?: Hair;
 	hairColor?: string;
+	/** The hairline across the brow: a widow's peak (the usual one), rounded (a child's), or cut straight. */
+	hairline?: Hairline;
 	/** One strand standing straight up out of a topknot, never combed down. */
 	strand?: boolean;
 	/** A ribbon tied at the end of a braid. */
@@ -344,11 +347,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const w = !!o.woman;
 	const limb = w ? 0.88 : 1;
 	const linen = cloth(m, '#d9d1c1', { rough: 0.85 });
-	const hairMat = cached(m, `hair:${o.hairColor ?? ''}`, () => {
-		const mat = new THREE.MeshStandardMaterial({ color: o.hairColor ?? '#0d0c0e', roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
-		mat.userData.owned = true;
-		return mat;
-	});
+	const { hair: hairMat, edge: hairEdge } = hairMaterials(m, o.hairColor);
 	const shape = bodyShape(w, o.build, o.height ?? H0, o.people, o.face);
 	const TABLE = shape ? shape.trunk : w ? WOMAN : MAN;
 	const body = (y: number): R2 => {
@@ -1337,14 +1336,50 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		// the hair lies on the skull: over the crown to a hairline across the brow, and down the back and sides to the nape
 		const shaved = hair === 'sides' || hair === 'queue' || hair === 'kun';
 		if (!shaved) {
-			const cap: Sec[] = [];
-			for (let i = 0; i <= 12; i++) cap.push(headAt(0.2315 - (0.2315 - 0.166) * (i / 12), 0.006));
-			own.add(loft(cap, hairMat, { seg: 36 }));
+			// parted hair lies from the middle to either side and back; the rest is combed up to the crown
+			const parted = ['wound', 'coil', 'braid', 'nape', 'locks', 'updo', 'chignon', 'high', 'flip', 'sickle', 'mizura', 'loose', 'horns'].includes(hair);
+			const line = o.hairline ?? (o.build === 'child' ? 'round' : 'peak');
+			if (parted) {
+				// the hair of the brow and the sides lies across the head from the parting; behind, it runs straight to the knot
+				own.add(hairCap(headAt, hairEdge, { line, flow: 'side', arc: [-2.05, 2.05] }));
+				own.add(hairCap(headAt, hairEdge, { line, flow: 'up', arc: [2.05, Math.PI * 2 - 2.05] }));
+			} else own.add(hairCap(headAt, hairEdge, { line, flow: 'up' }));
+		} else if (hair !== 'kun') {
+			const back: Sec[] = [];
+			for (let i = 0; i <= 10; i++) back.push(headAt(0.17 - (0.17 - 0.052) * (i / 10), 0.006));
+			own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
 		}
-		const back: Sec[] = [];
-		for (let i = 0; i <= 10; i++) back.push(headAt(0.17 - (0.17 - 0.052) * (i / 10), 0.006));
-		if (hair !== 'kun') own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
-		const bun = (x: number, y: number, z: number, r: number, sy = 1) => onHead.add(lump(hairMat, r, r * sy, r, x, y, z));
+		// a knot is hair wound about itself; a turn of a braid or a lock is hair running down it
+		const ball = (way: 'round' | 'down', rx: number, ry: number, rz: number, x: number, y: number, z: number, rot?: [number, number, number]) => {
+			const mesh = lump(hairMat, rx, ry, rz, x, y, z, rot);
+			// a large knot is turned finer, so its outline is round
+			if (Math.max(rx, ry, rz) > 0.028) mesh.geometry = new THREE.SphereGeometry(1, 30, 20);
+			return comb(mesh, way, Math.PI * (rx + rz), Math.PI * ry);
+		};
+		const ring = (R: number, r: number, seg: number) => comb(new THREE.Mesh(new THREE.TorusGeometry(R, r, 12, seg), hairMat), 'round', Math.PI * 2 * R, Math.PI * 2 * r);
+		const bun = (x: number, y: number, z: number, r: number, sy = 1) => onHead.add(ball('round', r, r * sy, r, x, y, z));
+		// one turn of a plait: two strands cross, so the turns lean one way and then the other
+		const plait = (into: THREE.Object3D, i: number, r: number, x: number, y: number, z: number) => {
+			const s = i % 2 ? 1 : -1;
+			into.add(ball('down', r * 0.7, r * 1.3, r * 0.8, x + s * r * 0.4, y, z, [0, 0, s * 0.6]));
+		};
+		// a long pin through a knot, lying across the head: its shaft, and a head at the wearer's left
+		const pin = (y: number, z: number, len: number, mat: THREE.Material, head: 'bud' | 'flat') => {
+			const g = new THREE.Group();
+			const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0017, 0.003, len, 10), mat);
+			shaft.rotation.z = -Math.PI / 2;
+			g.add(shaft);
+			if (head === 'bud') {
+				// 잠두: a rounded bud on a collar
+				g.add(lump(mat, 0.0085, 0.0065, 0.0065, len / 2 + 0.004, 0, 0));
+				const collar = new THREE.Mesh(new THREE.TorusGeometry(0.0042, 0.0014, 6, 14), mat);
+				collar.rotation.y = Math.PI / 2;
+				collar.position.x = len / 2 - 0.004;
+				g.add(collar);
+			} else g.add(lump(mat, 0.003, 0.0055, 0.0055, len / 2, 0, 0));
+			g.position.set(0, y, z);
+			onHead.add(g);
+		};
 		if (hair === 'topknot') {
 			bun(0, Y.top + 0.022, -0.012, 0.03, 1.25);
 			const tie = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 8, 20), cloth(m, o.inner ?? '#8d1217'));
@@ -1357,18 +1392,28 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				strand.castShadow = true;
 				onHead.add(strand);
 			}
+		} else if (hair === 'ji') {
+			// 髻: a Chinese man's knot. Fuller and rounder than the sangtu, bound at its foot, and a pin (簪) through it from side to side
+			bun(0, Y.top + 0.03, -0.014, 0.041, 0.92);
+			const foot = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.0065, 8, 22), cloth(m, '#17161a'));
+			foot.rotation.x = Math.PI / 2;
+			foot.position.set(0, Y.top + 0.004, -0.014);
+			onHead.add(foot);
+			pin(Y.top + 0.03, -0.014, 0.15, m.jade, 'flat');
 		} else if (hair === 'updo') {
 			bun(0, Y.top + 0.03, -0.02, 0.055, 0.8);
 			bun(0, Y.top - 0.01, -0.07, 0.05, 0.9);
+			// a binyeo through the knot behind
+			pin(Y.top - 0.012, -0.078, 0.16, m.gold, 'bud');
 		} else if (hair === 'high') {
 			// 高髻: the hair drawn up into one tall knot on the crown
-			bun(0, Y.top + 0.012, -0.02, 0.058, 0.7);
-			bun(0, Y.top + 0.075, -0.024, 0.05, 1.35);
+			bun(0, Y.top + 0.012, -0.02, 0.052, 0.62);
+			bun(0, Y.top + 0.058, -0.024, 0.042, 1.1);
 		} else if (hair === 'chignon') {
 			// the tall looped chignon of a Tang lady, pinned with a gold comb
 			for (const s of [1, -1]) {
-				const loop = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.02, 10, 24), hairMat);
-				loop.position.set(s * 0.03, Y.top + 0.07, -0.02);
+				const loop = ring(0.038, 0.017, 24);
+				loop.position.set(s * 0.026, Y.top + 0.058, -0.02);
 				loop.rotation.y = s * 0.5;
 				onHead.add(loop);
 			}
@@ -1383,7 +1428,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			const ringAt = (ang: number, r: number) => new THREE.Vector3(Math.sin(ang) * r, Y.top - 0.014 - Math.cos(ang) * 0.016, -0.014 + Math.cos(ang) * r * 1.12);
 			for (let i = 0; i < 22; i++) {
 				const p = ringAt((i / 22) * Math.PI * 2, 0.066 + (i % 2 ? 0.004 : -0.004));
-				onHead.add(lump(hairMat, 0.023, 0.021, 0.023, p.x, p.y + (i % 2 ? 0.004 : -0.002), p.z));
+				onHead.add(ball('down', 0.023, 0.021, 0.023, p.x, p.y + (i % 2 ? 0.004 : -0.002), p.z, [0, 0, i % 2 ? 0.5 : -0.5]));
 			}
 			for (let i = 0; i < 11; i++) {
 				const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 10, 8), i % 3 === 0 ? cloth(m, '#b3261a') : m.jade);
@@ -1393,11 +1438,11 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		} else if (hair === 'mizura') {
 			// a loop of hair bound at each ear, the rest drawn up to a small knot
 			for (const s of [1, -1]) {
-				const loop = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.013, 10, 22), hairMat);
+				const loop = ring(0.03, 0.013, 22);
 				loop.position.set(s * 0.098, Y.head - 0.005, -0.012);
 				loop.rotation.set(0, Math.PI / 2, 0);
 				onHead.add(loop);
-				onHead.add(lump(hairMat, 0.018, 0.022, 0.018, s * 0.094, Y.head + 0.028, -0.012));
+				onHead.add(ball('down', 0.018, 0.022, 0.018, s * 0.094, Y.head + 0.028, -0.012));
 				const tie = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.004, 6, 16), cloth(m, '#ece7da'));
 				tie.position.set(s * 0.094, Y.head + 0.024, -0.012);
 				tie.rotation.x = Math.PI / 2;
@@ -1409,26 +1454,26 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			for (const s of [1, -1]) {
 				for (let i = 0; i < 9; i++) {
 					const y = Y.head + 0.06 - i * 0.03;
-					onHead.add(lump(hairMat, 0.012 - i * 0.0004, 0.018, 0.011, s * (0.088 + Math.min(i, 3) * 0.004), y, 0.03 - Math.min(i, 4) * 0.006));
+					onHead.add(ball('down', 0.012 - i * 0.0004, 0.018, 0.011, s * (0.088 + Math.min(i, 3) * 0.004), y, 0.03 - Math.min(i, 4) * 0.006, [0, 0, i % 2 ? 0.35 : -0.35]));
 				}
 			}
 		} else if (hair === 'coil' || hair === 'braid' || hair === 'queue') {
 			if (hair === 'coil') {
 				// Baekje: an unmarried woman's braid coiled on the crown with one tail left down the back
-				const coil = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.02, 10, 28), hairMat);
+				const coil = ring(0.04, 0.02, 28);
 				coil.rotation.x = Math.PI / 2;
 				coil.position.set(0, Y.top + 0.002, -0.012);
 				onHead.add(coil);
 			}
 			// one braid down the back, lying on what is worn
-			const n = hair === 'coil' ? 12 : hair === 'queue' ? 20 : 16;
+			const n = (hair === 'coil' ? 12 : hair === 'queue' ? 20 : 16) * 2;
 			let end = new THREE.Vector3();
 			for (let i = 0; i < n; i++) {
-				const y = 1.52 - i * 0.034;
+				const y = 1.52 - i * 0.017;
 				const s = outer(Math.min(y, 1.46));
 				const z = Math.min(-0.1, (s.cz ?? 0) - s.rz - 0.02);
-				end = new THREE.Vector3((i % 2 ? 1 : -1) * 0.004, y, z);
-				own.add(lump(hairMat, 0.02 - i * 0.0006, 0.022, 0.017, end.x, end.y, end.z));
+				end = new THREE.Vector3(0, y, z);
+				plait(own, i, 0.02 - i * 0.0003, end.x, end.y, end.z);
 			}
 			if (o.ribbon) {
 				const silk = cloth(m, o.ribbon);
@@ -1450,35 +1495,31 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		} else if (hair === 'nape') {
 			// 쪽머리: drawn back smooth and knotted low on the nape, a pin through the knot
 			bun(0, Y.head - 0.035, -0.112, 0.036, 0.85);
-			const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.13, 8), m.gold);
-			pin.rotation.z = Math.PI / 2;
-			pin.position.set(0, Y.head - 0.035, -0.118);
-			onHead.add(pin);
+			pin(Y.head - 0.035, -0.12, 0.15, m.gold, 'bud');
 		} else if (hair === 'flip') {
 			// 半翻髻: one tall knot rising off the crown, its top turned over forward
-			bun(0, Y.top + 0.01, -0.02, 0.055, 0.7);
-			bun(0, Y.top + 0.062, -0.03, 0.04, 1.5);
-			bun(0, Y.top + 0.118, -0.014, 0.036, 0.9);
-			bun(0, Y.top + 0.12, 0.022, 0.026, 0.8);
+			bun(0, Y.top + 0.01, -0.02, 0.05, 0.62);
+			bun(0, Y.top + 0.05, -0.026, 0.037, 1.0);
+			bun(0, Y.top + 0.07, 0.004, 0.025, 0.8);
 		} else if (hair === 'locks') {
 			// 푼기명머리: the hair dressed up, with one lock let down before each ear
 			bun(0, Y.top + 0.02, -0.03, 0.05, 0.8);
-			for (const s of [1, -1]) for (let i = 0; i < 7; i++) onHead.add(lump(hairMat, 0.011 - i * 0.0008, 0.018, 0.01, s * 0.087, Y.head + 0.03 - i * 0.026, 0.022));
+			for (const s of [1, -1]) for (let i = 0; i < 7; i++) onHead.add(ball('down', 0.011 - i * 0.0008, 0.018, 0.01, s * 0.087, Y.head + 0.03 - i * 0.026, 0.022));
 		} else if (hair === 'sickle') {
 			// Asuka: full and square over the brow, and the tail turned up behind in a hook
 			bun(0, Y.top - 0.014, 0.014, 0.07, 0.5);
 			for (let i = 0; i < 9; i++) {
 				const a = (i / 8) * Math.PI * 1.15;
-				onHead.add(lump(hairMat, 0.022 - i * 0.0014, 0.022, 0.02, 0, Y.head - 0.07 - Math.sin(a) * 0.05, -0.112 - (1 - Math.cos(a)) * 0.032));
+				onHead.add(ball('down', 0.022 - i * 0.0014, 0.022, 0.02, 0, Y.head - 0.07 - Math.sin(a) * 0.05, -0.112 - (1 - Math.cos(a)) * 0.032));
 			}
 		} else if (hair === 'plaits') {
 			// 辮髮: many thin plaits hanging down the back, lying on what is worn
-			for (let k = -3; k <= 3; k++)
+			for (let k = -2; k <= 2; k++)
 				for (let i = 0; i < 13; i++) {
 					const y = 1.56 - i * 0.026;
 					const s = outer(Math.min(y, 1.46));
 					const back = Math.min(-0.104, (s.cz ?? 0) - s.rz - 0.02);
-					own.add(lump(hairMat, 0.0085, 0.02, 0.0085, k * (0.017 + Math.min(i, 8) * 0.0012), y, back + k * k * 0.003));
+					own.add(ball('down', 0.0095, 0.02, 0.0095, k * (0.021 + Math.min(i, 8) * 0.0012), y, back + k * k * 0.003, [0, 0, i % 2 ? 0.3 : -0.3]));
 				}
 		} else if (hair === 'loose') {
 			own.add(drape((y) => ({ cz: -0.012, rx: 0.087 * headK + (Y.head - y) * 0.07, rz: 0.099 * headK + (Y.head - y) * 0.09 }), Y.head + 0.01, 1.2, hairMat, { arc: [1.5, Math.PI * 2 - 1.5], seg: 24, sway: (t) => t * t * 0.012 }));

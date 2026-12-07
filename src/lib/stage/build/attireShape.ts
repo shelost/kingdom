@@ -328,7 +328,10 @@ export function fuse(group: THREE.Object3D): THREE.Group {
 		// cel-painted skin also keeps where its second shade falls (`hollows` in attireBody.ts)
 		const cel = !!(mesh.material as THREE.Material).userData.flat;
 		if (cel && !geo.attributes.celUnder) geo.setAttribute('celUnder', new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
-		for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'sway'].includes(name) && !(cel && name === 'celUnder')) geo.deleteAttribute(name);
+		// the cap of hair keeps how far each point is from its hairline, where the hair thins out (`hairCap` in attireHair.ts)
+		const frays = !!(mesh.material as THREE.Material).userData.hairEdge;
+		if (frays && !geo.attributes.uv1) geo.setAttribute('uv1', new THREE.Float32BufferAttribute(new Float32Array(count * 2).fill(1), 2));
+		for (const name of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv', 'sway'].includes(name) && !(cel && name === 'celUnder') && !(frays && name === 'uv1')) geo.deleteAttribute(name);
 		geo.morphAttributes = {};
 		geo.clearGroups();
 		const mat = mesh.material as THREE.Material;
