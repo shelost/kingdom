@@ -92,3 +92,14 @@ A thing goes where it **is**, not where it is used:
 - **Ideas, phrases, slogans, eras and beliefs get no model.** Nor do customs with no object (the levirate, the son-in-law's house, kneeling on one leg).
 - The three-leaf ring sword (`three-leaf-sword`) stands in the hall with **no owner**; its bearer is reserved.
 - Tombs, the pagoda and the bugyeong are **scale models**, and say so in their names.
+
+## How the hall's things are made
+
+**CANON** (Heewon, 2026-12-07, a sweep of the objects).
+- **Each material answers the light and the wind in its own way.** Gold and gilt are hammered sheet with spangles that tremble; iron is forged and pitted; bronze is cast; wood has grain; leather has pores; stone is grained and never a flat white; silk is woven, sheens at a glancing angle, and **moves in the wind wherever it hangs free**. A new piece takes its material from `RelicMats` (or `silkMaterial`, `stoneMat`, `woodMat`), not a flat colour.
+- **Silk flops.** A silk cap cannot stand: the dokkaebi cap and every bokbalgun rise, fold over and hang, like a Phrygian cap (`flopGeo` in `attireHats.ts`).
+- **Light has no edge.** A glow is a soft halo that fades to nothing and turns to face the viewer (`halo` and `aura` in `bladeKit.ts`), never stacked shells or cones.
+- **Two states of one thing.** A piece that was dug up or handed down is shown **as it survives** and, beside it, **as it was made**: the Seven-Branched Sword rusted with a bare tang and the sword new; the Old Joseon bronzes green and as cast (bronze is gold-coloured when new). The twin's id ends `-found` or `-asmade`, is made by `twin()` in `crownHall.ts`, and opens the same wiki page. RECORD for the form; the as-made colour is how the metal looks fresh.
+- **Geunchogo's crown** (INVENTION of form on a RECORD line, 烏羅冠 飾以金花): a tall black gauze point in a gilt openwork collar, a gold flame at each side, a crest behind. It is his icon; keep the silhouette.
+- **The Baekje gilt hood** follows the excavated caps (Suchon-ri, Bujang-ri, Ipjeom-ri): round from the side, pointed from the front, a riveted ridge band, an ornament front and back, the tube and cup behind.
+- **Models of tombs and buildings carry their structure**: courses of stone, kerb stones, haniwa, a cut quarter to show what is inside.
