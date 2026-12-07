@@ -1,7 +1,7 @@
 ---
 title: Blood, ancestry and land
 korean: 피와 조상과 땅
-eyebrow: The story's oldest themes, and the north and the south becoming one people
+eyebrow: One blood, the bonhyang, and the line that brings the King for All
 order: 3
 ---
 
@@ -39,14 +39,38 @@ Every kingdom is a northern line ruling a southern land. That is the oldest stor
 - **Silla:** the Samguk Sagi says the six villages of Saro were settled by people who came down from Joseon (朝鮮遺民), among the Jinhan.
 - **Gaya:** Byeonhan's, the southernmost. It goes into Silla through Guhae's surrender and Munmyeong's son.
 
-**In the chronicle:** the war is the two strands being pulled together, by force, into one.
+**In the chronicle:** the war brings the two strands back together, by force, into the one blood they always were.
 - **Munmu's episode is where they meet:** Gaya's founder becomes his ancestor, Baekje's ranks are written into Silla's man for man, and the boy from Goguryeo walks south.
 - **The shared inheritance** of the white clothes, the warm floor, musok and the festivals is what the two strands already had in common (see [What the Samhan shared](../world/shared-samhan.md)).
 
-## How the themes reach the end (a reading, not yet canon)
+## Blood is what unites the Samhan
 
-Under the Renaissance model in `AGENTS.md`, blood and land are like the gods: glorious, and not the last word.
-- **Munmu has already gone past blood.** He claims the enemy's graves as his own ancestors' ("…Mine.").
-- **The title answers it.** The King for All is a king for **all**, beyond any one blood.
+**CANON** (Heewon, 2026-12-06). The Samhan are one people because they are one blood. The kingdoms war as brothers war. The white clothes, the warm floor and musok are what one blood looks like from outside (see [What the Samhan shared](../world/shared-samhan.md)); the blood comes first.
 
-Check with Heewon before writing the ending toward this.
+- **Munmu does not go past blood; he finds it.** When he says the graves of Baekje and the north are his ancestors' ("…Mine."), he is saying they always were. The enemy's dead are his dead.
+- **The war does not make one people; it reveals one.** The north and the south were one blood before the first king came down. Unification is a family coming back to its own house.
+
+## The King for All comes by the bloodline
+
+**CANON** (Heewon, 2026-12-06). The King for All is **inevitable because of the bloodline**. The line runs from the founders through the kings of every kingdom, and it cannot fail to bring him. Prophecy, genealogy and the founders' heaven-descent all point down the same line.
+
+- **Write the genealogies as a promise.** Every "fifteen back, on my mother's side" is the line being kept. Births, marriages between houses and the founders' eggs are the story's way of saying the line goes on.
+- **No one can stop it.** Rivals can kill kings and burn capitals; they cannot break the line. That is what makes the King for All certain rather than hoped for.
+- **Not settled yet:** whose line he is in, and how the bloodline meets Hannim at the end. Ask Heewon before writing either.
+
+## The bonhyang: the ancestral home
+
+**CANON** (Heewon, 2026-12-06). Every person and every house has a **bonhyang** (본향, 本鄕): the place their line comes from. **The closer people are to their bonhyang, the more they are themselves: at peace, and at their full power.** Far from it they are weaker, restless, half-awake.
+
+How to use it:
+- **Heroes come home to win.** A general fights best on his ancestors' ground. A queen is surest in the hall her line built.
+- **Exile drains.** Those carried off to Tang, to Yamato or to a captor's court fade, and long for the mountain or river of their house. Captives taken west after 660 and 668 are the story's great exiles.
+- **The land knows its own.** Wells, mountains and mounds answer the blood of the line that came from them; the musok gods of a place favour its own people. This is where the land theme and the blood theme meet.
+- **Show it in the body.** Sleep comes easier, wounds close, the voice is steadier, the face in the water is clearer. Let a reader feel the change before anyone names it.
+- **The founders' places are every Samhan person's bonhyang behind their own:** Heulseunggol, the egg at Najeong, Gujibong. Coming back to them is coming back to the whole blood.
+
+**What is real.**
+- **RECORD:** 본향 means one's original home. The clan seat (본관, 本貫), as in the Gimhae Kim or the Gyeongju Kim, is a real and lasting Korean idea, and families still keep it. But the 본관 system as we know it takes shape under **Goryeo**. In the Three Kingdoms, surnames and recorded seats belong mostly to royal and noble houses.
+- **RECORD:** the ancestral cults are real. Munmu's rites at Suro's tomb (Samguk Yusa), and kings going back to the founder's shrine (Silla's Sijo shrine, Goguryeo's rites for Jumong) on their accession (Samguk Sagi).
+- **Not unique to Korea:** China has 籍貫 and 郡望, the ancestral seat of a family. So the bonhyang stays out of the shared-Samhan list; what is ours is the power the land gives its own blood.
+- **INVENTION:** the bonhyang as a source of peace and strength, and the land answering its own blood.

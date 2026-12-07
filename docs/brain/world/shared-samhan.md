@@ -32,4 +32,4 @@ order: 8
 - **Show the same thing in two kingdoms in one episode.** When Baekje and Silla are at war and both wear white, both sit on warm floors and both send for the mudang, the reader sees one people fighting itself.
 - **Mark what is invention when you add to the list.** A thing goes on the list only if it passes the test above, or if the note says plainly where it does not.
 
-See [Blood, ancestry and land](../story/blood-ancestry-land.md) for what the story does with this inheritance, and [The three kingdoms side by side](parallel-institutions.md) for where the kingdoms differ.
+Under all of these is the one blood: it is what makes the Samhan one people, and these things are how it shows (Heewon, 2026-12-06). See [Blood, ancestry and land](../story/blood-ancestry-land.md) for the blood, the bonhyang and the line that brings the King for All, and [The three kingdoms side by side](parallel-institutions.md) for where the kingdoms differ.
