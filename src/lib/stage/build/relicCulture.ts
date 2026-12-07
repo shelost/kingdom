@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
+import { halo } from './bladeKit';
 
 /**
  * The things of the wiki's Culture shelf that had no piece in the halls, at true size (metres) unless a
@@ -484,25 +485,18 @@ export function blueFire(_mats: RelicMats): THREE.Group {
 		s.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25);
 		g.add(s);
 	}
-	// the blue fire: nested tongues, bright at the core
-	const flames: [number, string, number][] = [
-		[0.3, '#1a3cff', 0.45],
-		[0.22, '#3f7bff', 0.7],
-		[0.12, '#bfe0ff', 0.9]
-	];
-	for (const [r, color, op] of flames)
-		for (let k = 0; k < 5; k++) {
-			const f = mesh(
-				new THREE.ConeGeometry(r * (0.7 + (k % 2) * 0.3), 0.9 + k * 0.15, 12, 1, true),
-				owned(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op * 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })),
-				Math.sin(k * 2.1) * 0.05,
-				0.75 + k * 0.08,
-				Math.cos(k * 1.3) * 0.05
-			);
-			f.castShadow = false;
-			f.rotation.y = k;
-			g.add(f);
-		}
+	// the blue fire: soft tongues of light, pale at the heart and deep blue at the skirt, each fading into the air
+	for (const [w, h, y, color, op, dx] of [
+		[0.95, 1.7, 0.95, '#1a3cff', 0.5, 0],
+		[0.6, 1.5, 0.95, '#3f7bff', 0.6, 0.03],
+		[0.42, 1.15, 0.8, '#7fb0ff', 0.6, -0.05],
+		[0.36, 1.0, 0.95, '#7fb0ff', 0.5, 0.08],
+		[0.2, 0.85, 0.72, '#dcefff', 0.85, 0]
+	] as const) {
+		const tongue = halo(w, h, color, op);
+		tongue.position.set(dx, y, 0);
+		g.add(tongue);
+	}
 	const light = new THREE.PointLight('#5a8cff', 2.5, 3, 2);
 	light.position.set(0, 0.9, 0.2);
 	g.add(light);
@@ -1031,10 +1025,13 @@ export function kugatachiCauldron(_mats: RelicMats): THREE.Group {
 		log.rotation.set(Math.PI / 2, 0, (i / 4) * Math.PI);
 		g.add(log);
 	}
-	const ember = owned(new THREE.MeshBasicMaterial({ color: '#ff7a1e', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
-	for (let i = 0; i < 5; i++) {
-		const f = mesh(new THREE.ConeGeometry(0.05 - i * 0.006, 0.16 + (i % 2) * 0.05, 10), ember, Math.cos(i * 1.3) * 0.06, 0.12, Math.sin(i * 1.3) * 0.06);
-		f.castShadow = false;
+	for (const [w, h, color, op] of [
+		[0.5, 0.34, '#ff5a10', 0.55],
+		[0.3, 0.3, '#ffa040', 0.7],
+		[0.14, 0.22, '#ffe2a0', 0.8]
+	] as const) {
+		const f = halo(w, h, color, op);
+		f.position.set(0, 0.13, 0);
 		g.add(f);
 	}
 	const light = new THREE.PointLight('#ff8a3a', 0.6, 1.2);

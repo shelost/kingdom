@@ -1,9 +1,9 @@
 import type { BuildOptions, SiteBuild } from './types';
 import { baekjeCrown, gayaCrown, goguryeoCrown, sillaCrown } from './crownModels';
-import { gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap } from './relicModels';
+import { gayaConeHelmet, gayaNobleCrown, goguryeoNobleHat, jumongBow, sillaNobleCap, tangFutou, yamatoCap, type RelicMats } from './relicModels';
 import { bronzeDaggers, dragonSword, gyerimDagger } from './relicArms';
 import { brokenSword, brokenSwordSheath, chineseDao, chineseDaoSheath, dragonSwordSheath, hokutoSheath, hokutoSword, namedRingSheath, swordOfJoseon, swordOfJoseonSheath, teyari, treasureSheath, yamatoChokuto, yamatoChokutoSheath } from './relicBlades';
-import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSword, ringPommelSword, sevenBranchedSword, threeLeafSword, threeRingSword, treasureSword } from './relicSwords';
+import { chunchuDragonSword, gesomunFiveSwords, heavenlyHorseSword, muryeongSword, ringPommelSword, sevenBranchedSword, sevenBranchedSwordFound, threeLeafSword, threeRingSword, treasureSword } from './relicSwords';
 import { badukBoard, bipa, blueFire, blueHeadband, bugyeong, crescentHeadband, gayageum, geomungo, giltShoes, gonghu, haegeum, janggiBoard, janggu, jangCrocks, kofunModel, kugatachiCauldron, oxHoof, threeRegalia, onusa, gabaeHemp, pressingStone, ropeYouthsPole, hyanggaScroll, paeraengi, poloStick, redSkein, sotdae, steppedTombModel, stoneMoundModel, stonePagodaModel, wolgeum, yearningStone } from './relicCulture';
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
@@ -722,7 +722,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'Dated 369 by its inscription',
 		size: '74.9 cm; blade 65.5 cm',
 		where: 'Isonokami Shrine, Nara · National Treasure of Japan',
-		note: 'Shown as it was made, not as it survives: bright grey iron ground to an edge all round. Six branches leave the straight blade at right angles, three a side and staggered, and each bends up to stand beside it; with the point they make seven. Gold wire is hammered into both faces between ruled lines. The front (34 characters) reads 泰△四年五月十六日丙午正陽 造百練銕七支刀 出辟百兵 宜供供侯王: made at noon of a hundred-times-forged iron, it turns aside a hundred soldiers and is fit for a king. The back (27) reads 先世以來未有此刀 百濟王世子奇生聖音 故爲倭王旨造 傳示後世: no such sword since ancient times; Baekje’s crown prince had it made for the king of Wa, to be shown to later ages. The original has a bare tang and is now rusted dark; the black lacquer hilt with its gold collar and cap is the chronicle’s. It was never meant to be worn, so it has no scabbard.',
+		note: 'Shown as it was made (the sword as it survives stands beside it): bright grey iron ground to an edge all round. Six branches leave the straight blade at right angles, three a side and staggered, and each bends up to stand beside it; with the point they make seven. Gold wire is hammered into both faces between ruled lines. The front (34 characters) reads 泰△四年五月十六日丙午正陽 造百練銕七支刀 出辟百兵 宜供供侯王: made at noon of a hundred-times-forged iron, it turns aside a hundred soldiers and is fit for a king. The back (27) reads 先世以來未有此刀 百濟王世子奇生聖音 故爲倭王旨造 傳示後世: no such sword since ancient times; Baekje’s crown prince had it made for the king of Wa, to be shown to later ages. The original has a bare tang and is now rusted dark; the black lacquer hilt with its gold collar and cap is the chronicle’s. It was never meant to be worn, so it has no scabbard.',
 		yaw: 0.08,
 		board: '/obj_chiljido.png',
 		make: sevenBranchedSword,
@@ -2215,6 +2215,42 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: hyanggaScroll
 	}
 ];
+
+/**
+ * Two states of one thing (canon, Heewon, 2026-12-07): a piece dug up or handed down is shown as it
+ * survives, and beside it as it left its maker's hands. The twin takes the same builder with the aged
+ * metal changed for the new: green bronze for bright bronze, rust for ground iron. Its id is the
+ * piece's with `-asmade` or `-found`, and it opens the same wiki page.
+ */
+const asCast =
+	(make: (mats: RelicMats) => THREE.Group) =>
+	(mats: RelicMats): THREE.Group =>
+		make({ ...mats, patina: mats.bronze });
+
+function twin(id: string, suffix: 'asmade' | 'found', over: Partial<ExhibitSpec>): void {
+	const at = EXHIBITS.findIndex((ex) => ex.id === id);
+	if (at < 0) return;
+	const src = EXHIBITS[at];
+	EXHIBITS.splice(at + 1, 0, { ...src, unique: false, board: undefined, ...over, id: `${id}-${suffix}` });
+}
+const CAST_NOTE = 'The same piece as it left the mould and the polishing stone two thousand years ago: bronze is the colour of gold when it is new, and the green is what the ground did to it. The form is the excavated one; the colour is how tin bronze looks fresh.';
+twin('chiljido', 'found', {
+	en: 'Seven-Branched Sword, as it survives',
+	ko: '칠지도 (현재 모습)',
+	status: 'excavated',
+	note: 'As it is kept at Isonokami Shrine in Nara: 74.9 cm of iron rusted black-brown, the edges gone, the gold of the inscription still lying dull in its grooves and lost in places, which is why scholars still argue over the year. It has a bare tang and no hilt. Beside it stands the sword as it was made.',
+	look: ['The gold still in the rust', 'The bare tang and its peg hole'],
+	make: sevenBranchedSwordFound
+});
+for (const [id, en, ko] of [
+	['bronze-daggers', 'Bronze daggers of Old Joseon, as cast', '비파형 동검·세형 동검 (제작 당시)'],
+	['mirror', 'Fine-lined bronze mirror, as cast', '정문경 (제작 당시)'],
+	['paljuryeong', 'Eight-branched bronze bell, as cast', '팔주령 (제작 당시)'],
+	['pole-top-bells', 'Pole-top bells of the Heaven Lord, as cast', '간두령 (제작 당시)']
+] as const) {
+	const src = EXHIBITS.find((ex) => ex.id === id);
+	if (src) twin(id, 'asmade', { en, ko, note: CAST_NOTE, make: asCast(src.make), sheath: undefined });
+}
 
 /**
  * The hall's three shelves, in one place.

@@ -1235,16 +1235,24 @@ function chiljidoOutline(): Pt[] {
  * the front, 27 on the back. The original is a bare 74.9 cm with a tang and no fitting; the chronicle
  * gives it a short black lacquer hilt with a gold collar and cap.
  */
-export function sevenBranchedSword(mats: RelicMats): THREE.Group {
+export function sevenBranchedSword(mats: RelicMats, found = false): THREE.Group {
 	const g = new THREE.Group();
-	g.name = 'crown-chiljido';
+	g.name = found ? 'crown-chiljido-found' : 'crown-chiljido';
 	const THICK = 0.0054;
-	const iron = mats.greyIron.clone();
-	// satin, not mirror: a flat plate of pure metal shows only the dark of the room, so some of its light is its own
-	iron.color.set('#dfe3e7');
-	iron.metalness = 0.58;
-	iron.roughness = 0.38;
-	iron.normalScale.multiplyScalar(0.5);
+	const iron = (found ? mats.rustIron : mats.greyIron).clone();
+	if (found) {
+		// sixteen centuries in a shrine's store: black-brown rust, scaled and pitted, no edge left
+		iron.color.set('#3b2c24');
+		iron.metalness = 0.35;
+		iron.roughness = 0.94;
+		iron.normalScale.multiplyScalar(1.5);
+	} else {
+		// satin, not mirror: new-ground iron, grey with a soft light of its own so the flat plate is not a black mirror
+		iron.color.set('#b4bbc2');
+		iron.metalness = 0.7;
+		iron.roughness = 0.36;
+		iron.normalScale.multiplyScalar(0.5);
+	}
 	iron.userData.owned = true;
 
 	const geo = edgedPlate(poly(chiljidoOutline()), THICK, 0.0034, 6);
@@ -1285,7 +1293,12 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 		});
 		const wire = chased(mats.gold, r, 0);
 		wire.emissive = new THREE.Color('#7a5410');
-		wire.emissiveIntensity = 0.5;
+		wire.emissiveIntensity = found ? 0.12 : 0.5;
+		if (found) {
+			// most of the gold is still in its grooves, dulled, and lost where the rust has lifted
+			wire.color.set('#9a7a3a');
+			wire.roughness = 0.7;
+		}
 		wire.side = THREE.FrontSide;
 		wire.polygonOffset = true;
 		wire.polygonOffsetFactor = -2;
@@ -1296,6 +1309,19 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 		g.add(inlay);
 	});
 
+	if (found) {
+		// what survives has no fitting: a bare tang, rusted like the rest, with its one peg hole
+		const tang = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.085, THICK * 0.8), iron);
+		tang.position.y = -0.04;
+		tang.castShadow = true;
+		g.add(tang);
+		const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, THICK, 10), new THREE.MeshBasicMaterial({ color: '#0a0807' }));
+		peg.material.userData.owned = true;
+		peg.rotation.x = Math.PI / 2;
+		peg.position.y = -0.05;
+		g.add(peg);
+		return g;
+	}
 	// the chronicle's hilt: black lacquer, a gold collar at the blade and a gold cap
 	const SX = 1.25;
 	const SZ = 0.66;
@@ -1337,3 +1363,6 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 	}
 	return g;
 }
+
+/** The Seven-Branched Sword as it survives at Isonokami: rusted dark, its gold dulled, a bare tang and no hilt. */
+export const sevenBranchedSwordFound = (mats: RelicMats): THREE.Group => sevenBranchedSword(mats, true);

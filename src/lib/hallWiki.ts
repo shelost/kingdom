@@ -46,5 +46,6 @@ function modelIndex(): Map<string, string> {
 /** The wiki profile a hall's exhibit opens, or null when the wiki has none for it. */
 export function wikiIdForExhibit(site: string, exhibit: string): string | null {
 	if (PEOPLE_HALLS.has(site)) return byId.has(exhibit) ? exhibit : null;
-	return modelIndex().get(exhibit) ?? null;
+	// a piece's other state (as made, as found) opens the piece's own page
+	return modelIndex().get(exhibit) ?? modelIndex().get(exhibit.replace(/-(asmade|found)$/, '')) ?? null;
 }
