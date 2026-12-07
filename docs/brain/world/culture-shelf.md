@@ -82,3 +82,13 @@ A thing goes where it **is**, not where it is used:
 
 - On a culture page whose thing the halls have built (`HALL_MODEL` in `src/lib/hallModels.ts`), the **3D model is the header**: it turns on hover like a card, and a drag turns it and tilts the camera (never pans).
 - The page's stills (its board, its pommel, its object plate) go to the **gallery** below.
+
+## The halls and the wiki open each other
+
+**CANON** (Heewon, 2026-12-07). A piece brought forward in a 3D hall brings up its wiki profile from the right; a wiki page whose thing is built shows that model.
+- The link is `wikiIdForExhibit` in `src/lib/hallWiki.ts`: a person's figure opens the person; a model opens the most particular page that names it (a relic or named blade before the kind), else the page that shows it among its examples.
+- **Every hall piece needs a wiki home, and every culture entry that is a thing needs a piece.** When you add one, add the other and the line in `HALL_MODEL`.
+- **A rite or custom is shown by the thing at its centre** (INVENTION of form, RECORD of the practice): the cauldron for kugatachi, the ox's hoof for the Buyeo war omen, the mirror, jewel and sword for the Descent, the ōnusa for harae, hemp and spindle for Gabae, the pressing stone for the bound head, the rope and ten-foot pole for the Rope Youths, Seodong's song written out for hyangga.
+- **Ideas, phrases, slogans, eras and beliefs get no model.** Nor do customs with no object (the levirate, the son-in-law's house, kneeling on one leg).
+- The three-leaf ring sword (`three-leaf-sword`) stands in the hall with **no owner**; its bearer is reserved.
+- Tombs, the pagoda and the bugyeong are **scale models**, and say so in their names.
