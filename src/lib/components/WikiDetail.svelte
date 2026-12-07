@@ -102,6 +102,7 @@
 	import StarBadge from './StarBadge.svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
+	import ModelThumb from './ModelThumb.svelte';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -1885,6 +1886,34 @@
 			<section>
 				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
 				<p class="prose"><WikiText text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} /></p>
+			</section>
+		{/if}
+
+		{#if entry.examples?.length}
+			<section>
+				<h2>{koMode ? '실례' : 'Examples'}</h2>
+				<ul class="examples">
+					{#each entry.examples as ex (ex.name)}
+						<li>
+							{#snippet exampleBody()}
+								<span class="example-art">
+									{#if ex.model}<ModelThumb id={ex.model} />{/if}
+								</span>
+								<span class="example-text">
+									<span class="example-name">{koMode && ex.ko ? ex.ko : ex.name}</span>
+									{#if ex.ko && !koMode}<span class="example-ko" lang="ko">{ex.ko}</span>{/if}
+									<span class="example-note">{ex.note}</span>
+								</span>
+							{/snippet}
+							{#if ex.id}
+								{@const target = ex.id}
+								<button type="button" class="example link" onclick={() => onOpen(target)}>{@render exampleBody()}</button>
+							{:else}
+								<div class="example">{@render exampleBody()}</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
 			</section>
 		{/if}
 
@@ -4136,4 +4165,60 @@
 		padding: 0.5rem 0.5rem 1rem;
 	}
 
+
+	.examples {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.7rem;
+	}
+	.example {
+		display: flex;
+		gap: 0.75rem;
+		align-items: stretch;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		text-align: left;
+		font: inherit;
+		color: inherit;
+		background: var(--surface, transparent);
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius);
+		overflow: hidden;
+		&.link {
+			cursor: pointer;
+			&:hover {
+				border-color: var(--gold);
+			}
+		}
+	}
+	.example-art {
+		flex: 0 0 5.2rem;
+		min-height: 8.4rem;
+		background: #1b1815;
+	}
+	.example-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.6rem 0.7rem 0.6rem 0;
+		min-width: 0;
+	}
+	.example-name {
+		font-family: var(--serif);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	.example-ko {
+		font-size: 0.8rem;
+		color: var(--fg-dim);
+	}
+	.example-note {
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--fg-dim);
+	}
 </style>

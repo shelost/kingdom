@@ -268,6 +268,11 @@ export interface Person {
 	/** A relic-hall piece id: the card shows the real 3D piece, turning on hover (`hallModels.ts`). */
 	model?: string;
 	/**
+	 * Culture shelf: particular pieces of this kind, shown under the entry. `model` is a relic-hall
+	 * piece (drawn in 3D); `id` a wiki profile to open, when the piece has one.
+	 */
+	examples?: { name: string; ko?: string; note: string; model?: string; id?: string }[];
+	/**
 	 * Flower shelf: `revive` = the six that raise the dead;
 	 * `curse` = laugh / weep / fight / flame / rich / kind / ruin;
 	 * `life` = Samsin’s one-bloom-one-person flower.

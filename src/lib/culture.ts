@@ -26,6 +26,65 @@ const c = (kind: NonNullable<Person['cultureKind']>, p: CultureDef): Person => (
 	cultureKind: kind
 });
 
+type Example = NonNullable<Person['examples']>[number];
+
+/** Particular pieces of each kind. `model` is the piece in the relic hall; `id` its wiki profile. */
+const GORIKAL: Example[] = [
+	{ name: 'Gorikal of the tombs', ko: '삼한 고리칼', note: 'The plain kind dug from every kingdom’s graves: an iron ring, a long straight blade. Excavated.', model: 'hwandudaedo' },
+	{ name: 'Treasure Sword of Yushin', ko: '유신 보검', note: 'The sword the starlight entered at Inbak in 612 (Samguk Sagi). The form is the hall’s.', model: 'saingeom', id: 'relic-yushin-treasure-sword' },
+	{ name: 'Dragon Sword of Chunchu', ko: '춘추의 용검', note: 'A dragon in the ring. Invention.', model: 'chunchu-sword', id: 'sword-chunchu' },
+	{ name: 'Three-ring sword of Kim Bupmin', ko: '법민의 삼루환두대도', note: 'Three rings joined, the Silla officer’s kind; placed with the crown prince.', model: 'three-ring-sword' },
+	{ name: 'Sea Dragon Sword of Munmu', ko: '문무왕의 해룡검', note: 'The king who would be a dragon in the East Sea. Invention.', model: 'sea-dragon-sword', id: 'sword-munmu' },
+	{ name: 'Heavenly Horse Sword of Bidam', ko: '비담의 천마검', note: 'Invention.', model: 'horse-sword', id: 'sword-bidam' },
+	{ name: 'Gyebek’s sword', ko: '계백의 검', note: 'A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.', model: 'muryeong-sword', id: 'sword-gyebek' },
+	{ name: 'Five swords of Yeon Gesomun', ko: '연개소문의 오도', note: 'He wore five swords at once (Samguk Sagi, the Tang histories).', model: 'gesomun-swords', id: 'sword-gesomun' }
+];
+
+const DAO: Example[] = [
+	{ name: 'Tang sabre', ko: '당 도', note: 'The chronicle’s sign for a Chinese blade: curved, cloud pommel, no ring.', model: 'tang-dao' },
+	{ name: 'Sabre of the Red Dragon', ko: '적룡도', note: 'Invention.', model: 'dragon-sabre' },
+	{ name: 'Green Dragon crescent blade', ko: '청룡언월도', note: 'The great pole-sabre of Guan Yu in Romance of the Three Kingdoms. The form is Song or later; the hall carries it as legend.', model: 'crescent-blade' }
+];
+
+const CHOKUTO: Example[] = [
+	{ name: 'Hokuto, the Dipper sword of Abe', ko: '아베의 북두검', note: 'Lord Abe’s chokutō, with the Northern Dipper in gold down the blade. After the Seven Stars Sword of Shitennō-ji; placed with Abe by the chronicle.', model: 'hokuto' },
+	{ name: 'Yamato straight sword', ko: '왜 직도', note: 'The common kind: short, small square guard, the diamond cord grip that is the chronicle’s sign.', model: 'yamato-chokuto' }
+];
+
+const SEVEN_STARS: Example[] = [
+	{ name: 'Hokuto, the Dipper sword of Abe', ko: '아베의 북두검', note: 'Yamato’s. Seven gold stars down the blade and the scabbard.', model: 'hokuto' },
+	{ name: 'Treasure Sword of Yushin', ko: '유신 보검', note: 'Silla’s. The stars’ light came down into it (Samguk Sagi).', model: 'saingeom', id: 'relic-yushin-treasure-sword' }
+];
+
+const BOWS: Example[] = [
+	{ name: 'Mulberry bow of Jumong', ko: '주몽의 각궁', note: 'The founder’s own. Legend; the form is the hall’s.', model: 'jumong-bow', id: 'relic-jumong-bow' },
+	{ name: 'Chunbono, the Thousand-Pace Crossbow', ko: '천보노', note: 'Gu Jinchun’s crossbow, which Tang asked for and Silla would not give whole (Samguk Sagi, 669).', model: 'chunbono', id: 'relic-chunbono' }
+];
+
+const JIAN: Example[] = [
+	{ name: 'Straight sword of the Black Dragon', ko: '흑룡검', note: 'Invention.', model: 'dragon-jian' },
+	{ name: 'Paired swords of the Red Fowl', ko: '주작 쌍고검', note: 'Two blades in one scabbard, as Liu Bei carries in Romance of the Three Kingdoms.', model: 'paired-swords' },
+	{ name: 'Seven-Branched Sword', ko: '칠지도', note: 'Baekje’s double-edged ritual blade with six branches, kept at Isonokami Shrine. Record.', model: 'chiljido', id: 'relic-chiljido' },
+	{ name: 'Dragon-Light Sword of Haemosu', ko: '용광검', note: 'The sun god’s sword (legend, in Yi Gyubo’s lay of King Dongmyeong). The form is the hall’s.', model: 'dragon-sword', id: 'relic-haemosu-dragon-sword' },
+	{ name: 'Dark-Light Sword of Haewonmek', ko: '명광검', note: 'Wholly the chronicle’s. Invention.', model: 'myeonggwang-sword', id: 'sword-haewonmek' },
+	{ name: 'Bronze daggers of Old Joseon', ko: '비파형·세형 동검', note: 'The double-edged bronze blades of the first kingdom. Excavated.', model: 'bronze-daggers' }
+];
+
+const QIANG: Example[] = [
+	{ name: 'Spear of the White Dragon', ko: '백룡창', note: 'Invention.', model: 'dragon-spear' },
+	{ name: 'Serpent spear of the Black Tortoise', ko: '현무 장팔사모', note: 'Zhang Fei’s spear in Romance of the Three Kingdoms: a wavy blade that widens to a snake’s head below a forked tongue. About 3.15 m here; its name’s eighteen spans is a storyteller’s boast.', model: 'serpent-spear' },
+	{ name: 'Hand spear of Echi', ko: '에치의 데야리', note: 'A short spear for one hand (手槍). The form is of much later Japan; the chronicle gives it to Echi no Takutsu as his sign. His death at Baekgang is in the Nihon Shoki.', model: 'teyari' }
+];
+
+const JI: Example[] = [
+	{ name: 'Fangtian huaji of Xue Rengui', ko: '방천화극', note: 'The halberd the storytellers give Xue Rengui: a spear point with a crescent blade on each side. The Old Book of Tang says only that he fought with a ji.', model: 'fangtian-ji' }
+];
+
+const BLUNT: Example[] = [
+	{ name: 'Staff of the Blue Dragon', ko: '청룡곤', note: 'Invention.', model: 'dragon-staff' },
+	{ name: 'Iron mace of the White Tiger', ko: '백호 철편', note: 'The jointed iron bar (鐵鞭), a later weapon of the storytellers. Invention.', model: 'iron-mace' }
+];
+
 export const CULTURE: Person[] = [
 	// ── Hair and body ────────────────────────────────────────────────────────────
 	c('hair', {
@@ -194,18 +253,19 @@ export const CULTURE: Person[] = [
 	c('arms', {
 		id: 'hwandudaedo',
 		sphere: ['korea'],
-		name: 'The Ring-Pommel Sword',
-		korean: '환두대도',
+		name: 'Gorikal',
+		korean: '고리칼',
 		hanja: '環頭大刀',
 		kingdom: 'other',
 		color: '#b08a3e',
 		avatar: '/research/silla-ring-pommel-swords.jpg',
-		title: 'The Samhan sword, known by its ring',
+		title: 'The ring sword of the Samhan',
 		tagline: 'A long straight blade with a ring at the end of the grip, and in the ring, whose it is.',
 		nature:
-			'FINDS: from the tombs of every Samhan kingdom and Gaya: long straight single-edged swords whose grip ends in a ring. Plain rings, three rings (三累), three leaves (三葉), and rings holding a dragon or phoenix head in gilt bronze, the richest from Silla’s gold-crown tombs and Muryeong’s. NOT CLEAN: the plain iron ring sword was Han China’s too, and it reached the peninsula from there. The ornamented ring, made into a sign of the owner, is the Samhan’s own, and many of the ornamented ones found in Japan came from the peninsula. INVENTION: the chronicle’s rule of reading a man’s house in his ring.',
-		arc: 'In the chronicle the ring is a name. Three leaves for a Silla officer, a dragon for a king’s man, a phoenix in Baekje’s gold, and a reader knows the side before the face. Beside the Tang dao, which has no ring, and the Yamato straight sword, whose grip is wrapped, the ring sword is how the reader learns which shore a blade came from. The relic hall’s swords row holds a dozen.',
-		aliases: ['Ring-Pommel Sword', 'ring-pommel sword', 'ring sword', '환두대도', '環頭大刀', 'hwandu daedo', 'hwandudaedo', 'three-leaf ring', 'dragon ring sword']
+			'THE NAME: gorikal (고리칼) is the plain Korean for “ring sword”; the scholars’ name is hwandu daedo (환두대도, 環頭大刀), the great sword with a ring head. The chronicle uses the Korean word. FINDS: from the tombs of every Samhan kingdom and Gaya: long straight single-edged swords whose grip ends in a ring. Plain rings, three rings (三累), three leaves (三葉), and rings holding a dragon or phoenix head in gilt bronze, the richest from Silla’s gold-crown tombs and Muryeong’s. NOT CLEAN: the plain iron ring sword was Han China’s too, and it reached the peninsula from there. The ornamented ring, made into a sign of the owner, is the Samhan’s own, and many of the ornamented ones found in Japan came from the peninsula. INVENTION: the chronicle’s rule of reading a man’s house in his ring.',
+		arc: 'In the chronicle the ring on a gorikal is a name. Three leaves for a Silla officer, a dragon for a king’s man, a phoenix in Baekje’s gold, and a reader knows the side before the face. Beside the Tang dao, which has no ring, and the Yamato straight sword, whose grip is wrapped, the gorikal is how the reader learns which shore a blade came from.',
+		examples: GORIKAL,
+		aliases: ['Gorikal', '고리칼', 'Ring-Pommel Sword', 'ring-pommel sword', 'ring sword', '환두대도', '環頭大刀', 'hwandu daedo', 'hwandudaedo', 'three-leaf ring', 'dragon ring sword']
 	}),
 	c('arms', {
 		id: 'dao',
@@ -221,6 +281,7 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: the Tang Six Statutes (唐六典) list four kinds of dao: the ceremonial sword (儀刀), the screen sword (鄣刀), the cross sword carried at the belt (橫刀), and the long two-handed modao (陌刀) of the infantry who stopped cavalry. The hengdao was straight and single-edged, about the length of the Samhan sword, and early ones still had a ring. THE CHRONICLE’S SIGN: the curved, widening blade with the cloud-shaped pommel in the relic hall belongs to the later dao, and is used as the sign for a Chinese blade so that a reader knows it at once. That choice is invention and the label says so.',
 		arc: 'The dao is Tang in the hand. The chronicle’s Tang officers wear it, and at Ansi and on the Han River the reader sees the cloud pommel come up against the ring. The modao gets its own moment: a wall of long blades that horse will not charge, which is why the gaema musa breaks itself on Tang’s line and the Goguryeo spearmen do not.',
+		examples: DAO,
 		aliases: ['Dao', '刀', 'Chinese sabre', 'Tang sabre', 'hengdao', '橫刀', 'modao', '陌刀', '儀刀', '鄣刀']
 	}),
 	c('arms', {
@@ -235,7 +296,8 @@ export const CULTURE: Person[] = [
 		tagline: 'Straight, single-edged, shorter than the Samhan sword, with a small guard and no ring.',
 		nature:
 			'FINDS: the Kofun and Asuka tombs give straight single-edged swords (直刀), many with ring pommels or round pommels that came from the peninsula; the Shōsōin keeps eighth-century ones in their fittings. The curved Japanese sword is centuries later. THE CHRONICLE’S SIGN: the grip wrapped in black cord over white, crossed so a row of diamonds runs down it. That wrap belongs to the later Japanese sword; it is used so a reader knows a Yamato blade at a glance, and the hall’s label says so.',
-		arc: 'Yamato’s sword is the Samhan’s sword grown up in another country. Its smiths learned from Baekje and Gaya, and the earliest are hard to tell apart. The chronicle marks the difference by the grip, and by how the Wa hold it: often backwards along the forearm, edge out. At Baekgang the reader sees four hundred ships of them.',
+		arc: 'Lord Abe’s Hokuto is a chokutō. Yamato’s sword is the Samhan’s sword grown up in another country. Its smiths learned from Baekje and Gaya, and the earliest are hard to tell apart. The chronicle marks the difference by the grip, and by how the Wa hold it: often backwards along the forearm, edge out. At Baekgang the reader sees four hundred ships of them.',
+		examples: CHOKUTO,
 		aliases: ['Chokuto', 'Chokutō', '直刀', 'Yamato sword', 'Japanese straight sword', 'Wa sword']
 	}),
 	c('arms', {
@@ -251,6 +313,7 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: the Seven Stars Sword (七星剣) of Shitennō-ji in Osaka, a straight sword of the Asuka age with the Dipper inlaid in gold on the blade, is a National Treasure of Japan; the Dipper on a blade comes from the Daoist belief that the seven stars rule life, death and war. RECORD: the Samguk Sagi says that in 612 Kim Yushin took his treasure sword into the hills of Inbak to pray, and the light of the stars came down into the blade (天官垂光 降靈於寶劍). INVENTION: Lord Abe’s Hokuto, the Dipper sword of the relic hall, and that it meets Yushin’s.',
 		arc: 'The Dipper is the one sky every kingdom and both empires agree on, and the chronicle puts it on a blade on each side of the sea. Hokuto is Abe’s; seven stars run down it and down its scabbard. Yushin’s treasure sword carries the same seven on the other side of the water. At Baekgang the two meet, and the stars choose. In the relic hall the Hokuto stands among the swords.',
+		examples: SEVEN_STARS,
 		aliases: ['Seven Stars Sword', 'Hokuto', '北斗', '七星剣', '七星劍', '칠성검', 'Dipper sword', 'Northern Dipper', 'Seven Stars']
 	}),
 	c('arms', {
@@ -267,6 +330,7 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: Records of the Three Kingdoms 30 says Goguryeo’s country “gives good bows, the so-called maek bows” (出好弓 所謂貊弓是也), and that the Ye country gives the “sandalwood bow” of Lelang (檀弓). The Samguk Sagi says that in Buyeo speech a good archer was called Jumong (扶餘俗語善射爲朱蒙). FINDS: the Muyongchong hunting mural shows riders turned in the saddle loosing the short recurved bow at deer and tigers. NOT CLEAN: the composite bow is the steppe’s and China’s too; the founding of a kingdom on archery is the Samhan’s own.',
 		arc: 'The bow is the founder’s virtue, and the chronicle gives it to the best and the worst alike: Jumong, who as a boy shot flies off a spinning wheel; the Hwarang who learn it before they learn letters. Archery is how a man is judged at the festivals. Jumong’s own bow is a relic in the hall; this is every other one.',
+		examples: BOWS,
 		aliases: ['Maek Bow', '맥궁', '貊弓', '檀弓', 'Korean horn bow', 'Goguryeo bow', 'composite bow', 'horn bow']
 	}),
 	c('arms', {
@@ -284,6 +348,71 @@ export const CULTURE: Person[] = [
 			'FINDS: the Goguryeo murals (Anak No. 3, Samsil-chong, Ssangyeongchong) show riders in lamellar from head to ankle on horses barded in scales, with a horse mask and long lance. Horse armour and masks have been dug from Gaya (Haman) and Silla (Jjoksaem, Gyeongju), and the masks reached Japan. RECORD: the Gwanggaeto Stele (414) boasts of more than ten thousand suits of armour taken in the campaign of 407. NOT CLEAN: armoured cavalry was the steppe’s and northern China’s too in the fourth to sixth centuries; Goguryeo kept it longest and made it its sign. INVENTION: the name gaema musa as a corps, which is modern.',
 		arc: 'The chronicle’s Goguryeo charges in iron. The gaema musa are what Tang has to break before it can take a single fort, and at Ansi and Juphil the reader learns what they can do on open ground and what they cannot do against a wall of modao. Every kingdom wants them and only Goguryeo can feed the horses. The attire hall dresses one; the relic hall shows the masks.',
 		aliases: ['Gaema Musa', '개마무사', '鎧馬武士', 'armoured cavalry', 'Goguryeo heavy cavalry', 'cataphract', 'barded horse']
+	}),
+
+	c('arms', {
+		id: 'jian',
+		sphere: ['korea', 'china', 'japan'],
+		name: 'Jian',
+		korean: '검',
+		hanja: '劍',
+		kingdom: 'tang',
+		color: '#3a4a5c',
+		title: 'The straight double-edged sword',
+		tagline: 'Two edges and a point. By the seventh century the soldier has left it, and the gentleman, the priest and the god have kept it.',
+		nature:
+			'RECORD: the jian (劍) is the straight sword with two edges. It was the sword of the Zhou and Han; by Tang the single-edged dao had replaced it in the ranks, and it stayed as the sword of ceremony, of Daoist rites and of rank. On the peninsula the oldest blades are double-edged too: the bronze daggers of Old Joseon. Baekje’s Seven-Branched Sword is a double-edged ritual blade. SHARED: all three worlds have it, and in all three it is the older and the more sacred shape. INVENTION: the dragon swords of the hall.',
+		arc: 'In the chronicle a jian means the bearer is not a common soldier. Gods carry them: Haemosu’s Dragon-Light Sword, Haewonmek’s Dark-Light. So do Daoist masters at Yeon Gesomun’s court, and Tang envoys who will never draw one. A reader who sees two edges should think of rites before war.',
+		examples: JIAN,
+		aliases: ['Jian', '劍', '검', 'double-edged sword', 'straight sword', 'geom']
+	}),
+	c('arms', {
+		id: 'qiang',
+		sphere: ['korea', 'china', 'japan'],
+		name: 'Qiang',
+		korean: '창',
+		hanja: '槍',
+		kingdom: 'tang',
+		color: '#6b5a44',
+		title: 'The spear',
+		tagline: 'The weapon that actually wins the battles. Every army of the age is mostly spears.',
+		nature:
+			'RECORD: the spear is the common arm of every army in the wars: Tang’s infantry, Goguryeo’s fortress lines, the long lance of the armoured rider (the 矟, shuo) in the murals. The older Chinese word is 矛 (mao); 槍 (qiang) is the usual word from Tang on. FINDS: iron spearheads by the hundred from the tombs and forts of all the Samhan kingdoms, some with a side hook for pulling riders down. Yamato’s is the hoko. SHARED: by all. INVENTION: the named spears of the hall. The serpent spear is from Romance of the Three Kingdoms, a story of a later age.',
+		arc: 'Swords are for the names; spears are for the men. The chronicle keeps the proportion honest in its battles: at Ansi and Hwangsan the lines are spears, and the hero with the sword is one man among them. The long lance is the gaema musa’s, couched under the arm.',
+		examples: QIANG,
+		aliases: ['Qiang', '槍', '창', 'spear', 'lance', '矛', 'mao', '矟', 'shuo', 'hoko', 'serpent spear', '蛇矛']
+	}),
+	c('arms', {
+		id: 'ji',
+		sphere: ['china'],
+		name: 'Ji',
+		korean: '극',
+		hanja: '戟',
+		kingdom: 'tang',
+		color: '#7a2f2f',
+		title: 'The Chinese halberd',
+		tagline: 'A spear with a blade at its side. By Tang it stands at the gates of the great more than it fights.',
+		nature:
+			'RECORD: the ji (戟) joins a spear point to a side blade, and was the chief polearm of the Han armies. By Tang it was mostly a mark of rank: rows of ji stood at the gates of palaces and high officials, so many by grade (the 列戟 or 門戟). The Old Book of Tang says Xue Rengui fought with a ji. LEGEND: the fangtian huaji (方天畫戟), with a crescent on each side, is the storytellers’ halberd, Lü Bu’s in Romance of the Three Kingdoms, and they give it to Xue Rengui too; the form is later than Tang. NOT A SAMHAN WEAPON: the peninsula’s hooked spears are a different thing.',
+		arc: 'In the chronicle the ji is Xue Rengui’s sign, the white-robed general Silla and Goguryeo both learn to dread. Rows of ji at a gate tell a Samhan envoy in Chang’an how great the house is before he sees its master.',
+		examples: JI,
+		aliases: ['Ji', '戟', '극', 'halberd', 'Chinese halberd', 'fangtian ji', '方天畫戟', '방천화극', '門戟']
+	}),
+	c('arms', {
+		id: 'gunbian',
+		sphere: ['china'],
+		name: 'Staff and Mace',
+		korean: '곤과 편',
+		hanja: '棍·鞭',
+		kingdom: 'tang',
+		color: '#4a4a4a',
+		title: 'The weapons with no edge',
+		tagline: 'A staff of hard wood and a jointed bar of iron: what a man carries against armour, or when he may not shed blood.',
+		nature:
+			'RECORD: the staff (棍, gun) is the oldest arm there is, and the monks of Shaolin are praised on a stele of 728 for the help they gave the first Tang emperor. The iron mace or hard whip (鐵鞭, 鐧) is a bar for breaking armour; it belongs to the Song and after, and to the door gods and storytellers’ generals. INVENTION: both pieces in the hall, and their dragon and tiger names.',
+		arc: 'The chronicle gives the staff to monks and the mace to Tang’s heavy men, the ones sent against the gaema musa’s iron. They are here so the set is whole: every Chinese arm a reader of Romance of the Three Kingdoms would look for.',
+		examples: BLUNT,
+		aliases: ['Staff and Mace', '棍', '곤', '鐵鞭', '철편', 'gun staff', 'iron mace', 'hard whip', '鐧']
 	}),
 
 	// ── Rites ────────────────────────────────────────────────────────────────────

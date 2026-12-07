@@ -14,7 +14,7 @@ order: 8
 | **White clothes** (백의) | The people of every kingdom wear undyed white. Rulers and ranks wear dye. RECORD: Buyeo 衣尚白 (Records of the Three Kingdoms), Silla 服色尚素 (Book of Sui) | Neither made white the people's colour | `white-clothes` |
 | **Jacket and trousers** (저고리·바지) | A short belted jacket over wide trousers, for riding and work. RECORD: the Goguryeo tomb murals | China's dress was the long robe; the Wa wrapped cloth (Wei book) | `white-clothes` |
 | **The feather cap** (조우관) | Feathers standing in a cap, in all three kingdoms. RECORD: Book of Wei on Goguryeo; the envoys of Afrasiab and the Liang and Tang envoy paintings | Not worn in either | the feather-cap row |
-| **The ring-pommel sword** (환두대도) | The ring as its owner's sign: three leaves, three rings, dragon, phoenix | **Not clean.** The plain iron ring-pommel sword was Han China's too. The ornamented ring is the Samhan's own, and Japan's came from the peninsula | `hwandudaedo` and the swords row |
+| **Gorikal**, the ring-pommel sword (고리칼, 환두대도) | The ring as its owner's sign: three leaves, three rings, dragon, phoenix | **Not clean.** The plain iron ring-pommel sword was Han China's too. The ornamented ring is the Samhan's own, and Japan's came from the peninsula | `hwandudaedo` and the swords row |
 | **The maek bow** (맥궁) | The short horn bow. Archery is the founder's virtue: in Buyeo speech "Jumong" meant a good archer. RECORD: Records of the Three Kingdoms (貊弓); Samguk Sagi (善射爲朱蒙) | Both had bows. The peninsula's composite horn bow and its place in the founding myths are its own | `jumong-bow` |
 | **Musok and the mudang** | The shaman who speaks for the spirits, the gut, the gods of the realms above and below. In every kingdom, through all the wars | **Not clean.** Shamanism runs across Siberia, and Japan has its own spirit-mediums. Musok's gods, its gut and its bonpuri are the peninsula's | `paljuryeong`, `reaper-gat`, `bari-gat` |
 | **The bronze kit of the Heaven Lord** | The fine-lined mirror, the eight-branched bell and the pole-top bells, buried together. RECORD: the finds from Hwasun and Nonsan | Not made in either. A few mirrors reached Kyushu from the peninsula | `mirror`, `paljuryeong`, `pole-top-bells` |
@@ -25,6 +25,8 @@ order: 8
 | **The warm floor** (구들) | Fire under the floor; people sit, eat and sleep on it. RECORD: Old Book of Tang on Goguryeo; flues in the Samhan villages | **Partly.** North China's kang heats a raised brick bed, not the floor. Japan never took it. The early gudeul heated a strip along the wall; whole floors came later | `gudeul` |
 | **Dolmens** (고인돌) | Tens of thousands, from the Liao to the south coast: the graves the kingdoms' ancestors raised. RECORD: Ganghwa, Gochang, Hwasun (UNESCO, 2000) | Only scattered groups; Kyushu's were built by people from the peninsula | `dolmen` |
 | **Antler-and-tree crowns** | The gold crowns with tree and antler uprights, a shaman's crown in gold | **Silla and Gaya only**, not all the Samhan. Neither China nor Japan made them | the crowns row |
+
+**The sword's name** (Heewon, 2026-12-07): the chronicle and the wiki call the ring-pommel sword **Gorikal** (고리칼), the plain Korean for "ring sword". Hwandu daedo (환두대도, 環頭大刀) is the scholars' name and stays as an alias. Named swords are listed under it as examples (the wiki's `examples` field in `src/lib/culture.ts`), as Abe's Hokuto is under the Chokutō.
 
 ## How to use it
 
