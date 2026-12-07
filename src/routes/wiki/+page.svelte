@@ -1676,17 +1676,16 @@
 											</span>
 										{/if}
 									{/if}
-									{@const models = modelsOf(p)}
-									{#if models.length > 1}
+									{#if modelsOf(p).length > 1}
 										<!-- an entry with several pieces shows them all, side by side -->
-										<span class={['avatar', 'model-avatar', 'model-grid', { 'model-showcase': isShowcase }]} data-n={Math.min(models.length, 6)} aria-hidden="true">
-											{#each models.slice(0, 6) as m (m)}
+										<span class={['avatar', 'model-avatar', 'model-grid', { 'model-showcase': isShowcase }]} data-n={Math.min(modelsOf(p).length, 6)} aria-hidden="true">
+											{#each modelsOf(p).slice(0, 6) as m (m)}
 												<span class="model-cell"><ModelThumb id={m} /></span>
 											{/each}
 										</span>
-									{:else if models.length}
+									{:else if p.model}
 										<span class={['avatar', 'model-avatar', { 'model-showcase': isShowcase }]} aria-hidden="true">
-											<ModelThumb id={models[0]} fallback={art ?? undefined} />
+											<ModelThumb id={p.model} fallback={art ?? undefined} />
 										</span>
 									{:else if isShowcase && (showcaseArt || !roster.length)}
 										<span
