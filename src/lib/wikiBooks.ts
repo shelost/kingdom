@@ -4,7 +4,7 @@
  */
 import { BOOK_RATIO } from '$lib/books';
 import { PROFILES } from '$lib/people';
-import { shelfKind, type WikiKind } from '$lib/wiki';
+import { isWikiHiddenConcept, shelfKind, type WikiKind } from '$lib/wiki';
 
 export type WikiBookId = WikiKind | 'all';
 
@@ -61,5 +61,5 @@ export const WIKI_BOOKS: WikiBookSpec[] = [
 
 export function wikiBookCount(id: WikiBookId): number {
 	if (id === 'all') return PROFILES.length;
-	return PROFILES.filter((p) => shelfKind(p) === id).length;
+	return PROFILES.filter((p) => !isWikiHiddenConcept(p) && shelfKind(p) === id).length;
 }
