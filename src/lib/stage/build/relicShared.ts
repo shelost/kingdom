@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
+import { stoneMat } from './relicCulture';
 
 /**
  * Things every Samhan people shared and its neighbours did not, at true size (metres). Each stands on
@@ -184,8 +185,8 @@ export function gudeul(mats: RelicMats): THREE.Group {
 	const L = 1.5;
 	const W = 0.9;
 	const H = 0.42;
-	const stone = std('#7d776c', 0.95);
-	const flagstone = std('#5e5a52', 0.9);
+	const stone = stoneMat('#8f887b');
+	const flagstone = stoneMat('#6b665d');
 	const clay = std('#a07a52', 0.95);
 	const paper = std('#c99a4e', 0.35, 0, { emissive: '#2a1a06', emissiveIntensity: 0.15 });
 	const soot = std('#1b1816', 0.95);
@@ -250,7 +251,7 @@ export function gudeul(mats: RelicMats): THREE.Group {
 export function dolmen(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-dolmen';
-	const granite = std('#8a857a', 0.95);
+	const granite = stoneMat('#958f83');
 	const lichen = std('#9a9a6a', 1);
 	const H = 1.25;
 	for (const s of [-1, 1]) {

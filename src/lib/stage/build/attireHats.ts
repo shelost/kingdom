@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
-import { cached, cloth, dotted } from './attireCloth';
+import { cached, cloth, dotted, lighten } from './attireCloth';
+import { silkMaterial } from './relicSurface';
 import { loft, lump, type Sec } from './attireShape';
 import { hwarangJougwanParts } from './relicModelsExtra';
 
@@ -377,7 +378,13 @@ export const foldedCap =
 	(color = '#17151a', button: string | null = '#c9c4b8'): HatMaker =>
 	(m) => {
 		const g = new THREE.Group();
-		const silk = cloth(m, color);
+		// soft silk worn matt: black stays black, with only a low sheen where the light skims a fold
+		const silk = cached(m, `cloth:flop:${color}`, () => {
+			const mat = silkMaterial(m.kit, color, lighten(color, 0.22), { damask: false, roughness: 0.82 });
+			mat.sheen = 0.45;
+			mat.sheenRoughness = 0.6;
+			return mat;
+		});
 		// the band and the bowl over the skull
 		g.add(loft(dome(-0.02, 0.08, 0.008, 1.08), silk, { seg: 36 }));
 		// the crown: one soft sock of silk rising off the bowl, folding over and hanging before the brow

@@ -566,7 +566,7 @@ const grainTex = () =>
 		)
 	);
 /** Stone: matt, grained and a little rough to the light, never a flat white. */
-const stoneMat = (color: string): THREE.MeshStandardMaterial => {
+export const stoneMat = (color: string): THREE.MeshStandardMaterial => {
 	const m = std(color, 0.94);
 	m.color.multiplyScalar(0.66);
 	m.map = grainTex();
@@ -693,55 +693,120 @@ export function sotdae(_mats: RelicMats): THREE.Group {
 export function giltShoes(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-gilt-shoes';
-	// openwork: hexagons (거북등) pierced through the sheet
-	const alpha = painted(256, 128, (c, w, h) => {
-		c.fillStyle = '#fff';
-		c.fillRect(0, 0, w, h);
+	// openwork: a lattice of hexagons (거북등) cut through the sheet, a small flower left standing in each, solid at foot and rim
+	const alpha = painted(1024, 256, (c, w, h) => {
 		c.fillStyle = '#000';
-		const R = 9;
-		for (let row = 0; row < 10; row++)
-			for (let col = 0; col < 20; col++) {
-				const x = col * R * 1.6 + (row % 2) * R * 0.8;
-				const y = row * R * 1.4 + 6;
+		c.fillRect(0, 0, w, h);
+		c.strokeStyle = '#fff';
+		c.fillStyle = '#fff';
+		c.lineWidth = 7;
+		const R = 30;
+		const dx = Math.sqrt(3) * R;
+		for (let row = -1; row * R * 1.5 < h + R; row++)
+			for (let col = -1; col * dx < w + dx; col++) {
+				const x = col * dx + (row % 2 ? dx / 2 : 0);
+				const y = row * R * 1.5;
 				c.beginPath();
-				for (let k = 0; k < 6; k++) {
-					const a = (k / 6) * Math.PI * 2;
-					c.lineTo(x + Math.cos(a) * R * 0.55, y + Math.sin(a) * R * 0.55);
+				for (let k = 0; k <= 6; k++) {
+					const a2 = Math.PI / 6 + (k * Math.PI) / 3;
+					if (k) c.lineTo(x + Math.cos(a2) * R, y + Math.sin(a2) * R);
+					else c.moveTo(x + Math.cos(a2) * R, y + Math.sin(a2) * R);
 				}
-				c.fill();
+				c.stroke();
+				for (let k = 0; k < 4; k++) {
+					c.beginPath();
+					c.ellipse(x + Math.cos((k * Math.PI) / 2) * 8, y + Math.sin((k * Math.PI) / 2) * 8, 7, 4, (k * Math.PI) / 2, 0, Math.PI * 2);
+					c.fill();
+				}
 			}
+		c.fillRect(0, 0, w, 26);
+		c.fillRect(0, h - 26, w, 26);
 	});
-	const sheet = mats.giltWorn.clone();
+	alpha.wrapS = THREE.RepeatWrapping;
+	const gilt = mats.giltBronze;
+	const sheet = owned(mats.giltBronze.clone());
+	sheet.onBeforeCompile = mats.giltBronze.onBeforeCompile;
+	sheet.customProgramCacheKey = mats.giltBronze.customProgramCacheKey;
 	sheet.alphaMap = alpha;
 	sheet.alphaTest = 0.5;
 	sheet.side = THREE.DoubleSide;
-	owned(sheet);
+	const L = 0.3;
+	/** The sole's edge at `t` round it (0 at the heel, 0.5 at the toe): narrow heel, broad ball, a point at the toe. */
+	const edge = (t: number): [number, number] => {
+		const a2 = t * Math.PI * 2;
+		const z = -Math.cos(a2) * (L / 2);
+		const along = (z + L / 2) / L;
+		const half = 0.047 * Math.pow(Math.sin(Math.PI * Math.pow(along, 0.8)), 0.55) * (0.78 + 0.3 * along) * (along > 0.86 ? 1 - Math.pow((along - 0.86) / 0.14, 1.6) * 0.9 : 1);
+		return [Math.sin(a2) >= 0 ? half : -half, z];
+	};
+	/** The toe turns up like a boat's prow. */
+	const liftAt = (z: number) => Math.pow(Math.max(0, z / (L / 2)), 3) * 0.035;
+	const wallH = (z: number) => 0.062 + 0.02 * Math.pow(Math.abs(z) / (L / 2), 2);
 	for (const s of [-1, 1]) {
 		const shoe = new THREE.Group();
-		shoe.position.x = s * 0.075;
-		shoe.rotation.y = s * 0.06;
-		// the sole and the two sides, from an outline of the shoe seen from the side
-		const L = 0.32;
-		const side = new THREE.Shape();
-		side.moveTo(-L / 2, 0);
-		side.lineTo(L / 2 - 0.04, 0);
-		side.quadraticCurveTo(L / 2 + 0.02, 0.01, L / 2 + 0.03, 0.07);
-		side.lineTo(L / 2 - 0.03, 0.065);
-		side.quadraticCurveTo(0.0, 0.045, -L / 2 + 0.02, 0.085);
-		side.lineTo(-L / 2, 0.08);
-		side.closePath();
-		for (const x of [-0.045, 0.045]) {
-			const wall = mesh(new THREE.ShapeGeometry(side, 16), sheet, x, 0.012, 0);
-			wall.rotation.y = -Math.PI / 2;
-			shoe.add(wall);
+		shoe.position.x = s * 0.07;
+		shoe.rotation.y = s * 0.1;
+		// the two side plates as one wall round the sole, leaning in a little toward the mouth
+		const N = 96;
+		const pos: number[] = [];
+		const uv: number[] = [];
+		const idx: number[] = [];
+		const rim: THREE.Vector3[] = [];
+		for (let i = 0; i <= N; i++) {
+			const [x, z] = edge(i / N);
+			const y0 = 0.012 + liftAt(z);
+			const hgt = wallH(z);
+			pos.push(x, y0, z, x * 0.86, y0 + hgt, z * 0.97);
+			uv.push((i / N) * 3, 0, (i / N) * 3, 1);
+			if (i < N) rim.push(new THREE.Vector3(x * 0.86, y0 + hgt, z * 0.97));
+			if (i < N) idx.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3);
 		}
-		const sole = mesh(new THREE.BoxGeometry(0.09, 0.004, L), mats.giltWorn, 0, 0.012, 0);
+		const wallGeo = new THREE.BufferGeometry();
+		wallGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+		wallGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+		wallGeo.setIndex(idx);
+		wallGeo.computeVertexNormals();
+		shoe.add(mesh(wallGeo, sheet));
+		// the rolled rim of the mouth
+		shoe.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 120, 0.0016, 6, true), gilt));
+		// the sole plate, turned up with the toe, and its spikes
+		const soleShape = new THREE.Shape();
+		for (let i = 0; i <= N; i++) {
+			const [x, z] = edge(i / N);
+			if (i) soleShape.lineTo(x, z);
+			else soleShape.moveTo(x, z);
+		}
+		const soleGeo = new THREE.ShapeGeometry(soleShape, 4);
+		const sp = soleGeo.getAttribute('position');
+		for (let i = 0; i < sp.count; i++) {
+			const z = sp.getY(i);
+			sp.setXYZ(i, sp.getX(i), 0.012 + liftAt(z), z);
+		}
+		soleGeo.computeVertexNormals();
+		const sole = mesh(soleGeo, gilt);
+		(sole.material as THREE.Material).side = THREE.DoubleSide;
 		shoe.add(sole);
-		// spikes under the sole, as on the Sikri-san shoes
-		for (let i = 0; i < 9; i++) {
-			const spike = mesh(new THREE.ConeGeometry(0.004, 0.012, 6), mats.giltWorn, ((i % 3) - 1) * 0.026, 0.006, (Math.floor(i / 3) - 1) * 0.09);
+		for (let i = 0; i < 12; i++) {
+			const z = -L / 2 + 0.03 + Math.floor(i / 2) * 0.042;
+			const spike = mesh(new THREE.ConeGeometry(0.0035, 0.012, 8), gilt, (i % 2 ? 1 : -1) * 0.018, 0.006 + liftAt(z), z);
 			spike.rotation.x = Math.PI;
 			shoe.add(spike);
+		}
+		// the seams at toe and heel: a riveted strap where the two plates meet
+		for (const [z, lean] of [[L / 2 - 0.002, -0.45], [-L / 2 + 0.001, 0.05]] as const) {
+			const strap = mesh(new THREE.BoxGeometry(0.008, wallH(z) + 0.004, 0.0016), gilt, 0, 0.012 + liftAt(z) + wallH(z) / 2, z * 0.985);
+			strap.rotation.x = lean * 0.2;
+			shoe.add(strap);
+			for (let k = 0; k < 5; k++) shoe.add(mesh(new THREE.SphereGeometry(0.0016, 8, 6), gilt, 0, 0.02 + liftAt(z) + k * 0.014, z * 0.985 + Math.sign(z) * 0.0015));
+		}
+		// spangles wired along the sides
+		for (let k = 0; k < 14; k++) {
+			const [x, z] = edge(0.08 + (k / 14) * 0.34);
+			for (const sx of [1, -1]) {
+				const sp2 = mesh(new THREE.CircleGeometry(0.0045, 12), gilt, sx * (Math.abs(x) * 0.93 + 0.002), 0.012 + liftAt(z) + wallH(z) * 0.55, z);
+				sp2.rotation.y = (sx * Math.PI) / 2;
+				shoe.add(sp2);
+			}
 		}
 		g.add(shoe);
 	}
@@ -785,26 +850,104 @@ export function bugyeong(_mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-bugyeong';
 	const wood = woodMat('#8a6a48', '#3a2818', 0.85, 31);
+	const dark = woodMat('#6a4e32', '#2a1a0e', 0.9, 33);
 	const S = 0.25;
-	// four posts, a floor high off the ground, plank walls, a gabled roof of bark shingles
-	for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(mesh(new THREE.CylinderGeometry(0.06 * S, 0.07 * S, 1.2 * S, 8), wood, x * 0.9 * S, 0.6 * S, z * 0.7 * S));
-	g.add(mesh(new THREE.BoxGeometry(2.1 * S, 0.08 * S, 1.7 * S), wood, 0, 1.24 * S, 0));
-	for (let k = 0; k < 8; k++) g.add(mesh(new THREE.BoxGeometry(1.9 * S, 0.14 * S, 1.5 * S), wood, 0, (1.36 + k * 0.15) * S, 0));
-	const roof = std('#5a4632', 0.95);
-	for (const s of [1, -1]) {
-		const r = mesh(new THREE.BoxGeometry(2.5 * S, 0.06 * S, 1.25 * S), roof, 0, 2.85 * S, s * 0.47 * S);
-		r.rotation.x = s * 0.62;
-		g.add(r);
+	// four posts on padstones, each with a rat guard under the floor: a flat board no mouse can pass
+	for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+		g.add(mesh(new THREE.CylinderGeometry(0.06 * S, 0.075 * S, 1.2 * S, 10), dark, x * 0.9 * S, 0.6 * S, z * 0.7 * S));
+		g.add(mesh(new THREE.CylinderGeometry(0.13 * S, 0.15 * S, 0.06 * S, 10), stoneMat('#8d867a'), x * 0.9 * S, 0.03 * S, z * 0.7 * S));
+		g.add(mesh(new THREE.CylinderGeometry(0.2 * S, 0.2 * S, 0.035 * S, 16), wood, x * 0.9 * S, 1.15 * S, z * 0.7 * S));
 	}
-	// the ladder up to its door, and the door
-	g.add(mesh(new THREE.BoxGeometry(0.5 * S, 0.7 * S, 0.02 * S), std('#3a2818', 0.8), 0.3 * S, 1.8 * S, 0.76 * S));
+	// floor joists and the floor
+	for (const z of [-0.7, 0, 0.7]) g.add(mesh(new THREE.BoxGeometry(2.2 * S, 0.09 * S, 0.1 * S), dark, 0, 1.22 * S, z * S));
+	g.add(mesh(new THREE.BoxGeometry(2.1 * S, 0.05 * S, 1.7 * S), wood, 0, 1.29 * S, 0));
+	// log walls: round logs laid in courses, crossing and standing proud at the corners (귀틀)
+	const LW = 1.9 * S;
+	const LD = 1.5 * S;
+	const r = 0.075 * S;
+	for (let k = 0; k < 8; k++) {
+		const y = (1.38 + k * 0.15) * S;
+		for (const z of [-1, 1]) {
+			if (z === 1 && k >= 2 && k <= 6) {
+				// the door's opening in the front wall: short logs to either side of it
+				for (const [x0, len] of [[-0.56, 0.86], [0.8, 0.3]] as const) g.add(mesh(new THREE.CylinderGeometry(r, r, len * S, 8), wood, x0 * S, y, (z * LD) / 2).rotateZ(Math.PI / 2));
+				continue;
+			}
+			g.add(mesh(new THREE.CylinderGeometry(r, r, LW + 0.24 * S, 8), wood, 0, y, (z * LD) / 2).rotateZ(Math.PI / 2));
+		}
+		for (const x of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(r, r, LD + 0.24 * S, 8), dark, (x * LW) / 2, y + r, 0).rotateX(Math.PI / 2));
+	}
+	// the gables: planks closing the triangle under the roof
+	for (const x of [-1, 1]) {
+		const tri = new THREE.Shape();
+		tri.moveTo(-LD / 2, 0);
+		tri.lineTo(LD / 2, 0);
+		tri.lineTo(0, 0.52 * S);
+		tri.closePath();
+		const gm = mesh(new THREE.ShapeGeometry(tri), dark, (x * LW) / 2, 2.56 * S, 0);
+		gm.rotation.y = Math.PI / 2;
+		(gm.material as THREE.Material).side = THREE.DoubleSide;
+		g.add(gm);
+	}
+	// the roof: thatch laid thick in overlapping courses, a ridge roll tied down with straw rope
+	const thatchTex = texOnce('thatch', () =>
+		painted(256, 256, (c, w) => {
+			c.fillStyle = '#a58a52';
+			c.fillRect(0, 0, w, w);
+			let sd = 3;
+			const rr = () => ((sd = (sd * 9301 + 49297) % 233280) / 233280);
+			for (let i = 0; i < 2600; i++) {
+				const v = rr();
+				c.strokeStyle = v < 0.45 ? `rgba(70,52,26,${0.25 + rr() * 0.4})` : `rgba(226,204,140,${0.2 + rr() * 0.4})`;
+				c.lineWidth = 0.8 + rr();
+				const x = rr() * w;
+				const y = rr() * w;
+				c.beginPath();
+				c.moveTo(x, y);
+				c.lineTo(x + (rr() - 0.5) * 5, y + 14 + rr() * 26);
+				c.stroke();
+			}
+		})
+	);
+	const thatch = std('#ffffff', 0.98);
+	thatch.map = thatchTex;
+	thatch.bumpMap = thatchTex;
+	thatch.bumpScale = 1.4;
+	for (const s2 of [1, -1])
+		for (let c2 = 0; c2 < 5; c2++) {
+			// each course a little lower and farther out than the one above, its butt end thick
+			const t = c2 / 4;
+			const course = mesh(new THREE.BoxGeometry(2.55 * S, 0.075 * S, 0.34 * S), thatch, 0, (3.07 - t * 0.62) * S, s2 * (0.12 + t * 0.78) * S);
+			course.rotation.x = s2 * 0.66;
+			g.add(course);
+		}
+	const ridge = mesh(new THREE.CylinderGeometry(0.1 * S, 0.1 * S, 2.6 * S, 12), thatch, 0, 3.16 * S, 0);
+	ridge.rotation.z = Math.PI / 2;
+	g.add(ridge);
+	const rope = std('#c9b073', 0.95);
+	for (let k = -2; k <= 2; k++) g.add(mesh(new THREE.TorusGeometry(0.105 * S, 0.012 * S, 6, 16), rope, k * 0.52 * S, 3.16 * S, 0).rotateY(Math.PI / 2));
+	// the door, a plank leaf on a wooden bar, and the ladder up to it: a notched log, as the old storehouses had
+	g.add(mesh(new THREE.BoxGeometry(0.5 * S, 0.72 * S, 0.03 * S), dark, 0.3 * S, 1.98 * S, 0.78 * S));
+	g.add(mesh(new THREE.BoxGeometry(0.62 * S, 0.05 * S, 0.04 * S), wood, 0.3 * S, 1.98 * S, 0.8 * S));
 	const lad = new THREE.Group();
-	for (const x of [-0.15, 0.15]) lad.add(mesh(new THREE.CylinderGeometry(0.02 * S, 0.02 * S, 1.6 * S, 6), wood, x * S, 0.8 * S, 0));
-	for (let k = 0; k < 5; k++) lad.add(mesh(new THREE.CylinderGeometry(0.015 * S, 0.015 * S, 0.3 * S, 6), wood, 0, (0.2 + k * 0.28) * S, 0).rotateZ(Math.PI / 2));
-	lad.position.set(0.3 * S, 0, 1.15 * S);
-	lad.rotation.x = -0.35;
+	lad.add(mesh(new THREE.CylinderGeometry(0.07 * S, 0.08 * S, 1.75 * S, 10), wood, 0, 0.87 * S, 0));
+	for (let k = 0; k < 6; k++) lad.add(mesh(new THREE.BoxGeometry(0.13 * S, 0.05 * S, 0.07 * S), dark, 0, (0.22 + k * 0.26) * S, 0.05 * S));
+	lad.position.set(0.3 * S, 0, 1.36 * S);
+	lad.rotation.x = -0.36;
 	g.add(lad);
-	// grain sacks inside the open door
+	// what it keeps: sacks of grain seen through the gap, and a string of dried fish under the eave
+	const sack = std('#b79d6e', 0.95);
+	for (const [x, y] of [[-0.3, 1.5], [-0.05, 1.5], [-0.18, 1.72]] as const) {
+		const sk = mesh(new THREE.SphereGeometry(0.16 * S, 12, 10), sack, x * S, y * S, 0.2 * S);
+		sk.scale.set(1, 0.75, 0.9);
+		g.add(sk);
+	}
+	const fish = std('#8f8468', 0.8);
+	for (let k = 0; k < 5; k++) {
+		const f = mesh(new THREE.SphereGeometry(0.03 * S, 8, 6), fish, (-0.85 + k * 0.1) * S, 2.3 * S, 0.9 * S);
+		f.scale.set(0.5, 2.6, 0.3);
+		g.add(f);
+	}
 	return g;
 }
 
@@ -1380,20 +1523,39 @@ export function oxHoof(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'culture-ox-hoof';
 	g.add(mesh(new THREE.BoxGeometry(0.62, 0.08, 0.42), stoneMat('#7c776d'), 0, 0.04, 0));
-	const hide = std('#4a2e1c', 0.85);
-	const horn = phys({ color: '#2a2320', roughness: 0.35, clearcoat: 0.4 });
+	const hide = std('#6b4a2c', 0.9);
+	const pale = std('#cdbb9a', 0.9);
+	const horn = phys({ color: '#1f1a17', roughness: 0.32, clearcoat: 0.5 });
 	const leg = new THREE.Group();
-	leg.add(mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.34, 14), hide, 0, 0.17, 0));
-	leg.add(mesh(new THREE.SphereGeometry(0.055, 14, 10), hide, 0, 0.0, 0));
-	// two toes of the cleft hoof, a little apart: the sign the seers looked for
+	// from the knee down: the cannon bone, the swell of the fetlock with its two dewclaws, the pastern, the cleft hoof
+	const prof = [
+		[0.34, 0.036],
+		[0.3, 0.03],
+		[0.2, 0.024],
+		[0.12, 0.026],
+		[0.085, 0.036],
+		[0.06, 0.034],
+		[0.035, 0.03],
+		[0.02, 0.034]
+	].map(([y, r]) => new THREE.Vector2(r, y));
+	leg.add(mesh(new THREE.LatheGeometry(prof.reverse(), 20), hide));
+	leg.add(mesh(new THREE.SphereGeometry(0.036, 14, 10), hide, 0, 0.34, 0));
+	// a pale sock above the hoof, as on a yellow ox
+	leg.add(mesh(new THREE.CylinderGeometry(0.0345, 0.031, 0.02, 20, 1, true), pale, 0, 0.03, 0));
 	for (const s of [-1, 1]) {
-		const toe = mesh(new THREE.SphereGeometry(0.04, 16, 12), horn, s * 0.032, -0.05, 0.01);
-		toe.scale.set(0.75, 1.3, 1.1);
-		toe.rotation.z = s * 0.12;
+		// each toe a half-cone of horn, flat where it meets its twin, the cleft open between them
+		const toe = mesh(new THREE.SphereGeometry(0.03, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), horn, s * 0.019, -0.022, 0.006);
+		toe.scale.set(0.62, 1.5, 1.05);
+		toe.rotation.set(Math.PI, 0, s * -0.1);
+		toe.position.y = 0.022;
 		leg.add(toe);
+		const dew = mesh(new THREE.ConeGeometry(0.008, 0.018, 8), horn, s * 0.016, 0.07, -0.03);
+		dew.rotation.x = -2.4;
+		leg.add(dew);
 	}
-	leg.rotation.z = Math.PI / 2 - 0.15;
-	leg.position.set(0.04, 0.14, 0);
+	// laid on its side with the hoof toward the seer, sole up
+	leg.rotation.set(0, 0, Math.PI / 2 - 0.08);
+	leg.position.set(0.2, 0.118, 0.02);
 	g.add(leg);
 	// the bronze knife of the rite laid beside it
 	const knife = mesh(new THREE.BoxGeometry(0.26, 0.004, 0.03), mats.bronze, -0.12, 0.084, 0.14);
