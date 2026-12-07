@@ -50,7 +50,7 @@
 	{#if Diagram}
 		<figure class="diagram" {@attach play}>
 			{#if chart.title}<figcaption class="dg-title">{chart.title}</figcaption>{/if}
-			<div class="dg-canvas" class:wide={chart.step === 'house'} class:full={chart.diagram === 'court-layout'}>
+			<div class="dg-canvas" class:wide={chart.step === 'house'} class:full={chart.diagram === 'court-layout' || chart.diagram === 'court-government'}>
 				<Diagram step={chart.step} realm={chart.realm} {active} />
 			</div>
 			{#if chart.ko || chart.caption}

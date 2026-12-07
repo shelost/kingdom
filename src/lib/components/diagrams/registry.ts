@@ -29,6 +29,7 @@ import KangrimRoad from './KangrimRoad.svelte';
 import Wives from './Wives.svelte';
 import SillaGovernment from './SillaGovernment.svelte';
 import CourtLayout from './CourtLayout.svelte';
+import CourtGovernment from './CourtGovernment.svelte';
 
 export interface DiagramProps {
 	step?: string;
@@ -82,5 +83,7 @@ export const DIAGRAMS: Record<string, Component<DiagramProps>> = {
 	/** Silla in 632: five rooms, none of them the parent of another. */
 	'silla-government': SillaGovernment,
 	/** A court at a great audience, from above (steps: silla · baekje · goguryeo · tang · yamato). */
-	'court-layout': CourtLayout
+	'court-layout': CourtLayout,
+	/** A court's government in brief, with a meter of who decides (same steps). */
+	'court-government': CourtGovernment
 };
