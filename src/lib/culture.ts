@@ -42,13 +42,14 @@ const HAIR_SAMHAN_WOMEN: Example[] = [
 	{ name: 'The wound braid of Silla', ko: '얹은머리', note: 'Braided, wound round the head, dressed with coloured silk and pearls (Book of Sui).', model: 'hair-wound-woman' },
 	{ name: 'A Baekje maiden’s coil', ko: '백제 처녀 머리', note: 'Coiled on the crown with one tail left behind; parted in two when she marries (Zhou Shu).', model: 'hair-coil-woman' },
 	{ name: 'A girl’s braid', ko: '땋은머리', note: 'One braid down the back, a ribbon at its end. Let-down hair is a girl’s in the murals.', model: 'hair-braid-girl' },
-	{ name: 'Jjok, the knot on the nape', ko: '쪽머리', note: 'Drawn back smooth and pinned low. Named among the women’s hair of the Goguryeo murals (read about, not looked at).', model: 'hair-nape-woman' },
+	{ name: 'Jjok and binyeo', ko: '쪽머리와 비녀', note: 'Drawn back smooth from a parting, knotted on the nape, a binyeo through the knot. The knot is named among the women’s hair of the Goguryeo murals (read about); the bud-headed pin is a later look carried back.', model: 'hair-nape-woman', id: 'binyeo' },
 	{ name: 'Dressed hair with side locks', ko: '푼기명머리', note: 'Raised, with one lock let down before each ear. Named in the same studies; the form is ours.', model: 'hair-locks-woman' },
-	{ name: 'Raised hair', ko: '올린머리', note: 'Piled on the crown and behind it: a wife’s. The plain form is the hall’s.', model: 'hair-updo-woman' }
+	{ name: 'Raised hair, with a binyeo', ko: '올린머리와 비녀', note: 'Piled on the crown and behind it, pinned: a wife’s. The form is the hall’s.', model: 'hair-updo-woman' }
 ];
 
 const HAIR_TANG: Example[] = [
-	{ name: 'The high knot', ko: '고계 (高髻)', note: 'One tall knot on the crown, filled out with false hair. Tomb murals and figurines.', model: 'hair-high-woman' },
+	{ name: 'Ji, a man’s knot', ko: '계 (髻)', note: 'Fuller and rounder than the sangtu, bound at its foot, a pin (簪) through it from side to side. The knot and the pin are record; the pin’s lie is the chronicle’s sign.', model: 'hair-ji-man' },
+	{ name: 'The high knot', ko: '고계 (高髻)', note: 'One tall knot on the crown, filled out with false hair. Kept modest: the towering shapes come in the next century.', model: 'hair-high-woman' },
 	{ name: 'The half-turned knot', ko: '반번계 (半翻髻)', note: 'A tall knot whose top is turned over: read as the early Tang court’s fashion. The form is ours from descriptions.', model: 'hair-flip-woman' },
 	{ name: 'The twin-ring knot', ko: '쌍환계 (雙環望仙髻)', note: 'Two tall rings standing on the crown, pinned with a comb. Goguryeo’s noblewomen wore ringed hair too.', model: 'hair-chignon-woman' }
 ];
@@ -166,10 +167,25 @@ export const CULTURE: Person[] = [
 		title: 'The Chinese bun, and the Tang court’s towering hair',
 		tagline: 'A man’s knot under black gauze; a court lady’s hair built up like a cloud.',
 		nature:
-			'RECORD: a Chinese man of the Tang gathered his hair into a knot on the crown (髻), held it with a pin, and covered it: with the black gauze futou at work, a cap at court. He was not seen bare-headed in public. Tang women wore the hair high: the tomb murals and figurines of the seventh and early eighth centuries (Princess Yongtai’s tomb, 706) show tall knots, half-turned buns (半翻髻) and towering cloud shapes, filled out with false hair and pins of gold and jade. INVENTION: none in the form; the chronicle only sets it beside the Samhan styles.',
+			'THE DIFFERENCE FROM THE SANGTU, as the chronicle draws it: the knot is fuller and rounder on top, and a pin (簪) goes through it from side to side. RECORD: a Chinese man of the Tang gathered his hair into a knot on the crown (髻), held it with a pin, and covered it: with the black gauze futou at work, a cap at court. He was not seen bare-headed in public. Tang women wore the hair high: the tomb murals and figurines of the seventh and early eighth centuries (Princess Yongtai’s tomb, 706) show tall knots, half-turned buns (半翻髻) and towering cloud shapes, filled out with false hair and pins of gold and jade. NOT CHECKED: which way the pin lay through a man’s knot; the pin from side to side is the chronicle’s sign. The ladies’ knots in the hall are kept modest, since the towering shapes belong to the eighth century.',
 		arc: 'In the chronicle the faji is the first thing a Samhan eye sees of Chang’an. The men are all covered; the women’s hair stands a hand higher than any in Surabol. When Silla’s court takes Tang dress in 649, the men’s futou comes with it, and for a generation the halls of Surabol are divided by what sits on a head.',
 		aliases: ['Faji', '髮髻', 'Chinese topknot', 'Tang hair', 'high bun', '高髻', '半翻髻', 'cloud hair'],
 		examples: HAIR_TANG
+	}),
+	c('hair', {
+		id: 'binyeo',
+		origin: 'korea',
+		name: 'Binyeo',
+		korean: '비녀',
+		hanja: '簪',
+		kingdom: 'other',
+		color: '#8a6a2a',
+		title: 'The long pin through a woman’s knot',
+		tagline: 'One rod of gold, silver, jade or wood holds the whole head of hair.',
+		nature:
+			'RECORD, read about: a study of the hair ornaments of the Three Kingdoms (Kim Moonja, 2001) sorts what has been found and pictured into combs, rod pins (簪), two-pronged pins (釵) and dangling pins (步搖), and says a married woman most often wore a high knot on the crown, which such pins held. FINDS: the queen in the tomb of King Muryeong of Baekje (buried 529) had a gold ornament pin for the back of the hair, shaped like a bird in flight. NOT OF THIS AGE: the long binyeo with a carved head through a knot on the nape, as every Korean knows it, is the look of the late Joseon centuries, after wigs were forbidden. INVENTION: the chronicle carries that binyeo back to the seventh century as a sign, with a plain bud for its head.',
+		arc: 'A girl wears her braid down and has no use for a pin. On the day her hair goes up, the binyeo goes through it, and it stays until she is widowed or undone. In the chronicle a woman drawing the pin out is the end of something: the hair falls, and the scene belongs behind the Intimate toggle or to grief.',
+		aliases: ['Binyeo', '비녀', '簪', 'hairpin', 'Korean hairpin', '뒤꽂이']
 	}),
 	c('hair', {
 		id: 'mizura',

@@ -249,11 +249,11 @@ function bustOf(m: RelicMats, g: THREE.Group): THREE.Group {
 }
 
 /** A head of hair, shown as a bust in a plain white collar: the hall of dress's own figure and hair, cut at the chest. */
-export function hairBust(m: RelicMats, o: { kind: BodyKind; hair: Hair; people?: People; ribbon?: string }): THREE.Group {
+export function hairBust(m: RelicMats, o: { kind: BodyKind; hair: Hair; people?: People; ribbon?: string; hairline?: 'peak' | 'round' | 'straight' }): THREE.Group {
 	const woman = o.kind === 'woman' || o.kind === 'girl';
 	const child = o.kind === 'boy' || o.kind === 'girl';
 	const robe = { color: '#ece6d6', trim: '#d9d0ba', hem: 0.95, collar: 'right' as const, sleeve: 0.05 };
-	return bustOf(m, dressFigure(m, { woman, build: child ? 'child' : undefined, height: child ? undefined : 1.72, hair: o.hair, people: o.people, ribbon: o.ribbon, robe, inner: '#f4f0e6' }));
+	return bustOf(m, dressFigure(m, { woman, build: child ? 'child' : undefined, height: child ? undefined : 1.72, hair: o.hair, hairline: o.hairline, people: o.people, ribbon: o.ribbon, robe, inner: '#f4f0e6' }));
 }
 
 /** One of the bodies, bare, at its own height. `drawn` leaves the arms as the model was drawn, held out from the sides. */
@@ -474,24 +474,30 @@ const EYED: [eyes: EyeType, en: string, ko: string, note: string][] = [
  * Heads of hair of seventh-century East Asia, each on the body that wore it. The forms are the hall of dress's
  * own (`Hair` in attire.ts); the notes say what each rests on. `who` is whose it is, for the caption.
  */
+/** Heads in the row with a rounded hairline, so the widow's peak of the others is seen against them. */
+const HAIR_ROUND = new Set<Hair>(['coil', 'mizura', 'chignon', 'sickle']);
+/** Heads whose style is behind: a small picture of one (a wiki card) is turned to show it. */
+export const HAIR_BEHIND = new Set(['hair-nape-woman', 'hair-braid-girl', 'hair-coil-woman', 'hair-plaits-man', 'hair-queue-man', 'hair-sickle-woman', 'hair-updo-woman']);
+
 const HAIRS: [hair: Hair, kind: BodyKind, en: string, ko: string, note: string, people?: People][] = [
 	['topknot', 'man', 'Sangtu, the Samhan topknot', '상투', 'The hair is never cut: it is wound up on the crown and tied. RECORD: the account of the Han in the Records of the Three Kingdoms says the men go bare-headed with the topknot showing (魁頭露紒); the Goguryeo tomb murals show it on wrestlers and hunters. A Chinese man of the Tang wore a knot on the crown too (髻), but kept it under the black gauze futou or a cap.'],
+	['ji', 'man', 'Ji, the Chinese man’s knot', '계 (髻)', 'A knot on the crown like the sangtu, but fuller and rounder on top, bound at its foot, with a pin (簪) through it from side to side: that is how the chronicle tells a Chinese head from a Samhan one (the author’s reading, 2026-12-07). RECORD, read about: a Tang man tied his hair in a knot on the crown and covered it, with the black gauze futou at work; men and women both used the pin (簪), and the two-pronged pin (釵) was a woman’s. Which way the pin lay through a Tang man’s knot was searched for and not found, so the pin from side to side is ours.'],
 	['horns', 'boy', 'Twin knots of a boy', '쌍상투', 'A knot at either side of the crown, each tied. Studies of the Goguryeo murals name a twin knot (쌍상투) among the hair shown there, and China’s children wore the same (總角, 雙髻): read about, and the murals not looked at for this. Giving it to Samhan boys in general is ours.'],
 	['loose', 'man', 'Loose hair', '풀어헤친 머리', 'The hair let down unbound. Chinese writers used the phrase (被髮) for peoples they thought wild. In the chronicle it is a mourner’s hair, a shaman’s, or a man’s whose topknot has been cut: ours.'],
 	['none', 'man', 'A monk’s shaven head', '삭발', 'RECORD: a Buddhist monk shaves the head on leaving the world, in every kingdom that took the teaching. Wonhyo and Uisang shaved theirs.'],
 	['mizura', 'man', 'Mizura of Yamato', '미즈라', 'Parted in the middle and tied in a loop at each ear. RECORD: the Kojiki names it (美豆良); the haniwa figures of the Kofun tombs and the two princes in the portrait of Prince Shotoku wear it. Korea did not.'],
-	['plaits', 'man', 'Plaits of the steppe', '변발', 'Many thin plaits hanging down the back. Chinese histories say of several northern and western peoples that they plait their hair (辮髮), and writing about the sources says the Turks wore theirs long and loose; a gold belt buckle found in Kazakhstan shows a khagan with long hair. Remembered and read about, not checked: the form is ours.', 'turk'],
+	['plaits', 'man', 'Plaits of the Turks', '돌궐의 변발', 'Five long plaits hanging down the back. RECORD, read about: the Turkic envoys in the Afrasiab mural at Samarkand (about 650) are known by their three or five long plaits, often gathered at the ends, and a study of Göktürk-period finds says the men wore one braid or several. Chinese histories use the word 辮髮 of several northern peoples (remembered, not checked). The murals were not looked at: the form is ours.', 'turk'],
 	['queue', 'man', 'A shaven crown and one braid', '변발 (한 가닥)', 'The crown shaved and one braid left behind. The hall of dress gives it to the peoples of the north-east; the Old Book of Tang is remembered as saying the Malgal plait their hair. Unchecked, and the shaven crown is ours.'],
 	['kun', 'man', 'Kun, the shaven head of the Khitan', '곤발', 'The crown shaved and a lock left hanging at each temple (髡髮). RECORD for the Khitan of later centuries, whose tomb murals show it; carried back to the seventh century it is ours.'],
 	['wound', 'woman', 'The wound braid of Silla', '얹은머리', 'Braided and wound round the head, dressed with coloured silk and pearls. RECORD: the Book of Sui says so of Silla’s women (婦人辮髮繞頭 以雜綵及珠爲飾). The Goguryeo murals show it too, and studies of them give it to ordinary married women.'],
 	['coil', 'woman', 'A Baekje maiden’s coil', '백제 처녀 머리', 'A braid coiled on the crown with one tail left down the back. RECORD: the Zhou Shu says an unmarried girl of Baekje wears it so, and parts it in two when she marries.'],
 	['braid', 'girl', 'A girl’s braid', '땋은머리', 'One braid down the back. Writing on the Goguryeo murals divides women’s hair into raised hair for a wife and let-down hair for girls and children. A reader can tell a girl from a wife across a courtyard.'],
-	['nape', 'woman', 'Jjok, the knot on the nape', '쪽머리', 'Drawn back smooth and knotted low on the nape, a pin through the knot. Studies of the Goguryeo murals name it among the eight kinds of women’s hair shown there (read about; the murals not looked at for this).'],
+	['nape', 'woman', 'Jjok and binyeo: the knot on the nape, pinned', '쪽머리와 비녀', 'Drawn back smooth from a parting and knotted low on the nape, with a binyeo (비녀) through the knot. Studies of the Goguryeo murals name the knot among the women’s hair shown there. Rod pins are among the hair ornaments of the Three Kingdoms (a study of 2001 sorts them into combs, rod pins, two-pronged pins and dangling pins), and the queen in Muryeong’s tomb wore a gold ornament pin. The bud-headed binyeo through a jjok is the look of later centuries carried back: the form is ours.'],
 	['locks', 'woman', 'Dressed hair with side locks', '푼기명머리', 'The hair dressed up, with one lock let down before each ear. Named in the same studies of the Goguryeo murals; the form here is ours from the name and the description.'],
-	['updo', 'woman', 'Raised hair', '올린머리', 'The hair piled on the crown and behind it. Raised hair is a married woman’s in the murals; this plain form is the hall’s.'],
+	['updo', 'woman', 'Raised hair, with a binyeo', '올린머리와 비녀', 'The hair piled on the crown and behind it, a binyeo through the knot behind. A study of Three Kingdoms hair says a married woman most often wore a high knot on the crown, much as a man wore his topknot, in Goguryeo, Baekje and Silla alike (read about). This form and its pin are the hall’s.'],
 	['chignon', 'woman', 'The twin-ring knot', '쌍환계', 'Two tall rings of hair standing on the crown, pinned with a comb. Tang figurines and tomb murals show it (雙環望仙髻), and the Goguryeo murals show noble and royal women with hair dressed in rings (고리 튼 머리): read about, not looked at.'],
-	['high', 'woman', 'The high knot of Tang', '고계', 'The hair drawn up into one tall knot (高髻), filled out with false hair. RECORD: early Tang hair rose higher than any before it, and the court ladies of the tomb murals wear it.'],
-	['flip', 'woman', 'The half-turned knot', '반번계', 'A tall knot whose top is turned over (半翻髻). Read as the fashion of the early Tang court, in the seventh century itself; the form here is ours from descriptions.'],
+	['high', 'woman', 'The high knot of Tang', '고계', 'The hair drawn up into one tall knot (高髻), filled out with false hair. Tomb murals and figurines show the court ladies in it. It is kept modest here: early Tang hair was still fairly plain and grew taller through the century (read about), and the towering shapes belong to the next one.'],
+	['flip', 'woman', 'The half-turned knot', '반번계', 'A knot whose top is turned over (半翻髻). Read as a fashion of the early Tang court, in the seventh century itself; the form here is ours from descriptions, and kept modest.'],
 	['sickle', 'woman', 'An Asuka lady’s hair', '아스카 여인 머리', 'Full and square over the brow, the tail turned up behind in a hook. A general account of Japanese women’s hair gives this for noblewomen of the early seventh century; the women of the Takamatsuzuka murals (about 700) are the picture to check it against, and were not looked at.']
 ];
 
@@ -643,12 +649,12 @@ const EXHIBITS: ExhibitSpec[] = [
 				en,
 				ko,
 				size: BUST_SIZE,
-				note: `${note} The hair is a separate thing set on the head, as every figure’s is, and it is modelled plainly: a cap of hair and its knots, with no strands.`,
-				look: ['The hall of dress’s own hair, on a bust', 'Any figure can be given it'],
+				note: `${note} The hair is a separate thing set on the head, as every figure’s is: a combed surface that shows its strands and thins out at the hairline, not single hairs.`,
+				look: ['The hall of dress’s own hair, on a bust', 'Any figure can be given it', HAIR_ROUND.has(hair) || kind === 'boy' || kind === 'girl' ? 'A rounded hairline' : 'A widow’s peak at the brow'],
 				rank: i
 			}
 		),
-		make: (m: RelicMats) => hairBust(m, { kind, hair, people, ribbon: hair === 'braid' ? '#b3261a' : undefined })
+		make: (m: RelicMats) => hairBust(m, { kind, hair, people, ribbon: hair === 'braid' ? '#b3261a' : undefined, hairline: HAIR_ROUND.has(hair) ? 'round' : undefined })
 	})),
 	// expressions, as busts: every one is lids and paint on the same head
 	...MOODS.flatMap(([mood, en, ko, note], k) =>

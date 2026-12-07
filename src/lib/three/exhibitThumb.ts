@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { relic } from '$lib/stage/build/crownHall';
-import { BUST_COLLAR, bodyPiece } from '$lib/stage/build/bodyHall';
+import { BUST_COLLAR, HAIR_BEHIND, bodyPiece } from '$lib/stage/build/bodyHall';
 import { loadBodies } from '$lib/stage/build/attireBody';
 import { crownMaterials } from '$lib/stage/build/crownModels';
 import { relicMaterials, type RelicMats } from '$lib/stage/build/relicModels';
@@ -65,6 +65,11 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	}
 	const holder = new THREE.Group();
 	holder.add(built);
+	// a knot on the nape or a braid is turned toward the reader: three-quarters from behind
+	if (HAIR_BEHIND.has(id)) {
+		built.rotation.y = 2.25;
+		built.updateMatrixWorld(true);
+	}
 	const box = new THREE.Box3().setFromObject(built);
 	// a bust is there for its head: the card frames it from the collar up and lets the shoulders run off the sides
 	const head = !!body && id.startsWith('hair-');
