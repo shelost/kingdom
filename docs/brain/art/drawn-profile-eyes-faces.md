@@ -7,7 +7,17 @@ order: 8
 
 **CANON** (Heewon, 2026-12-07, of the faces after [the concept art](character-model-bar.md)): "the default side profile still needs work, still too uncanny valley, look at the rodin model side profile for reference, also the attached goku and midoriya faces for slight but not too much inspiration. the other tribes faces also need to be more distint, persians with much larger noses (visible from the front too via the strokes), deeper eye sockets, double eyelids, etc. currently they just like the same as everyone else. add a few generic different eye and face types, starting with the hallakgungi fox style eyes (flatter bottom and more curved top edge). we need pixar level style friendly animated anime webtoon style images." And the same day: "include westerners / europeans. for persians and europeans exaggerate the nose and face 장두형 a bit more while remaining sensible. suggest others from the sui tang tribute envoy paintings". And, of a Persian seen from behind the shoulder on the hall page: "add Turks, who look somewhere between korean and european with slightly larger noses etc. remember this is the gokturks who lived in mongolia, not modern turks. also southeast asians. basically one for each member of the ten tribes except the chinese koreans and japanese basically look the same. make the westerners slightly more pink. also fix the side profiles in the images above".
 
+And later that day, of the hall of bodies: "in the bodies hall some of them should be busts, such as the faces and eyes and expressions sections. reference my ahnheewon portfolio site again for the drawing and art styles. the different races need to be more disintctie. look online for more resources if necssary."
+
 Everything here is **INVENTION**: a drawing's shorthand, and no record of any face.
+
+## Faces are shown as busts
+
+**Rule:** whatever is about a face (a people, a cut of eye or of face, an expression) stands in the hall of bodies as a **bust**, not a whole figure: head and shoulders cut in a curve across the chest, lowest on the breastbone, as the concept art cuts Kim Chunchu and the kings (`bust` on a bare body, `bustCut` in `bodyHall.ts`). It is 1.7 times life on a turned socle so a face reads from the floor. Heights, poses, builds and skins stay whole figures.
+
+## Expressions
+
+`Mood` in `bodyFace.ts`: **smile, laugh, angry, sad, surprise** (calm is none). Each is a cut of eye (`MOOD_EYES`; laughter's is `shut`, the lower lid carried up to the upper), a set of the brows (`MOOD_BROW`: lift and tilt) and a drawn mouth (turned up or down, open under its line in laughter, a small oval in surprise). **Nothing under the skin moves**: no cheek, no jaw. A man's brow and the ink over his eye share one edge, so the mood moves both together (`browEdge`).
 
 ## The profile is cut, not kept
 
@@ -45,6 +55,8 @@ See [Builds, skins and other peoples](bodies-builds-skins-peoples.md) for who th
 - **Turk** (Göktürk): between a Korean and a Westerner: a nose a little larger and straighter, a heavier brow sitting on the eye, a single lid.
 - **Tibetan**: a nose of middle height, the Korean eye, a ruddy sun-dark skin.
 - **Southern Seas**: a low broad nose, a full lip, a fold in the lid, a brown skin.
+
+**A people is marked by more than its shape** (`PEOPLE_DRAWN`: `beard`, `mark`, `eyes`; `PEOPLE_MIX` adds a cut of face; `PEOPLE_SKIN`): a man's beard or moustache as one flat shape in the brow's colour, the way the concept art draws a king's; a red mark on an Indian brow; the red-painted face of Tibet; the Turk's narrowed eye on a broad face; skins set further apart. Which of these is record is said in each bust's note (`PEOPLE_MARKS` in `bodyHall.ts`) and in [Builds, skins and other peoples](bodies-builds-skins-peoples.md). A beard is paint laid from the front, so from beside it ends where the face's second skin ends, at mid-jaw: a known fault.
 
 **Rule:** a high nose shows from the front as a drawing shows it: the shaded plane of its far side, a thin line down that side from the brow, the wing's curve, the line under the tip and the other nostril. The line down a steep side is drawn thin, because it is as wide again seen from beside. A deep socket is one flat shade under the brow.
 
