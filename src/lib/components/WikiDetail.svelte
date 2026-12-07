@@ -592,8 +592,8 @@
 
 		<div class="expo">
 			{#snippet identity()}
-				<div class="hero-id" class:text-only={!heroArt && !photo}>
-					{#if !heroArt && !photo}
+				<div class="hero-id" class:text-only={!heroArt && !photo && !heroModel}>
+					{#if !heroArt && !photo && !heroModel}
 						<span
 							class={['initial', { seal: !!entry.seal, long: (entry.seal?.length ?? 0) > 1 }]}
 							aria-hidden="true">{hangulInitial(entry)}</span>
