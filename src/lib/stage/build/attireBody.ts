@@ -1082,7 +1082,7 @@ export type PosedBody = {
 	/**
 	 * For a body shown with its face: the front of the head again, as a skin to carry the drawn face
 	 * (its texture coordinates are the face seen from straight ahead, over `marks.rect`), and what was
-	 * measured of the face. The eyes' texture coordinates are then the eye picture's (`paintEye`).
+	 * measured of the face. The eyes' texture coordinates are then the eye picture's (`paintEyes`).
 	 */
 	face?: THREE.BufferGeometry;
 	marks?: FaceMarks;
@@ -1209,8 +1209,6 @@ export function bodyPosed(shape: BodyShape, arms: ArmAim[] | null, o: { shod?: b
 type Drawn = { marks: FaceMarks; verts: Uint32Array; uv: Float32Array; index: Uint32Array; eyeUV: Float32Array };
 const FACES = new Map<Raw, Drawn | null>();
 
-/** How wide the iris is drawn against the opening of the eye: wide enough that both lids touch it, as in the stills. */
-const IRIS_WIDE = 0.7;
 
 /**
  * What a drawn face needs of a body, measured once on the body as it was drawn: where its features
@@ -1251,7 +1249,7 @@ function faceOf(raw: Raw): Drawn | null {
 			own[k * 2] = uv[v * 2];
 			own[k * 2 + 1] = uv[v * 2 + 1];
 		});
-		out = { marks, verts: new Uint32Array(verts), uv: own, index: new Uint32Array(tri), eyeUV: eyeUV(raw.eyes.pos, marks, (eye) => Math.min(eye.r * 0.86, eye.high * IRIS_WIDE)) };
+		out = { marks, verts: new Uint32Array(verts), uv: own, index: new Uint32Array(tri), eyeUV: eyeUV(raw.eyes.pos, marks) };
 	}
 	FACES.set(raw, out);
 	return out;
@@ -1259,10 +1257,10 @@ function faceOf(raw: Raw): Drawn | null {
 
 const DRAWN = new WeakMap<Raw, Raw>();
 /** How much of the way to the simple surface the face is moved, and how much of that surface's light it takes. */
-const FACE_FLAT = 0.7;
-const FACE_LIGHT = 0.92;
+const FACE_FLAT = 0.55;
+const FACE_LIGHT = 0.85;
 /** How many times larger than MakeHuman made them the eyes of a drawn face are. */
-const EYE_GROW: Record<BodyKind, number> = { man: 1.28, woman: 1.32, boy: 1.3, girl: 1.34 };
+const EYE_GROW: Record<BodyKind, number> = { man: 1.26, woman: 1.32, boy: 1.32, girl: 1.34 };
 
 /**
  * A body with the face of a drawing: the same body, its face moved most of the way to the simple

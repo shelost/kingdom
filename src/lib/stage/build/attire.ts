@@ -521,7 +521,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		finalAims = [aimOf(1, out), aimOf(-1, out)];
 		handLen = shape.hand;
 		posed = bodyPosed(shape, finalAims, { shod: true, face: true });
-		const tone = o.skin ?? (w ? '#e2b89c' : '#d6a988');
+		// a warm skin, as the stills paint it and as the hall of bodies has it: with a drawn face, a plaster-pale skin reads as a doll's
+		const tone = o.skin ?? (w ? '#d39c7c' : '#c58b64');
 		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => {
 			const mat = new THREE.MeshStandardMaterial({ map: skinTexture(w, tone, shape.kind), roughness: 0.6, metalness: 0 });
 			mat.userData.owned = true;
