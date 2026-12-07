@@ -53,7 +53,7 @@ export const WIKI_BOOKS: WikiBookSpec[] = [
 	book('clan', 'Clans', '씨족', '#8B5CF6', 8.8, 0.62, 0.135, '氏', 'diversity_3'),
 	book('concept', 'Concepts', '개념', '#b8a36a', 6.8, 0.65, 0.075, '理', 'lightbulb'),
 	book('object', 'Objects', '물건', '#2c241c', 8.6, 0.62, 0.1, '物', 'inventory_2'),
-	book('culture', 'Culture', '문화', '#8a5a2b', 7.8, 0.7, 0.11, '俗', 'diversity_3'),
+	book('culture', 'Culture', '문화', '#8a5a2b', 7.8, 0.7, 0.11, '俗', 'festival'),
 	book('relationship', 'Relationships', '인연', '#D8258C', 6.6, 0.69, 0.07, '緣', 'favorite'),
 	book('other', 'Other', '그 밖', '#3a2a1c', 7.4, 0.68, 0.09, '外', 'more_horiz'),
 	book('event', 'Events', '사건', '#6e2b2b', 8.2, 0.7, 0.11, '戰', 'swords')
