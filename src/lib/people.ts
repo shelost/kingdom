@@ -4578,6 +4578,14 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'five_maidens',
+		model: 'hwangnyeo',
+		examples: [
+			{ name: 'Hwangnyeo, yellow, the Gyeru', ko: '황녀', note: 'The centre, and the royal house.', model: 'hwangnyeo' },
+			{ name: 'Cheongnyeo, blue, the Sunno', ko: '청녀', note: 'The east.', model: 'cheongnyeo' },
+			{ name: 'Jeongnyeo, red, the Gwanno', ko: '적녀', note: 'The south.', model: 'jeongnyeo' },
+			{ name: 'Baengnyeo, white, the Sono', ko: '백녀', note: 'The west.', model: 'baengnyeo' },
+			{ name: 'Heungnyeo, black, the Jeollo', ko: '흑녀', note: 'The north.', model: 'heungnyeo' }
+		],
 		name: 'The Five Maidens',
 		korean: '오녀',
 		hanja: '五女',

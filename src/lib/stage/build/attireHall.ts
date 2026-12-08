@@ -4033,17 +4033,18 @@ const EXHIBITS: ExhibitSpec[] = [
 			size: 'Figure 1.60 m',
 			where: 'The chronicle’s; Records of the Three Kingdoms (Wei book) for the five tribes; Susan-ri and Muyongchong murals for the dress',
 			note: `${line} The Five Maidens of Five Maidens Mountain (Onyeosan), the cliff-walled mesa over the Hun river where Jumong is said to have raised his first fortress: one goddess for each of Goguryeo’s five tribes, each in the colour of her tribe’s direction (${dir}). They wear what the Goguryeo tomb murals show a woman wearing: a hip-length jacket dotted all over and banded at collar and cuffs, sleeves cut long past the hands as the dancers of Muyongchong wear them, over a skirt pleated in stripes. The mountain is real and its name is said to come from five maidens; who they are, and their colours, are the chronicle’s.`,
-			look: ['A dotted jacket to the hip, banded, its sleeves long past the hands', 'A striped pleated skirt in her colour and cream', `The colour is the tribe: ${bu}, ${dir}`],
+			look: ['A dotted jacket to the hip, banded, its sleeves long past the hands', 'An ochre, brown and grey pleated skirt, the same on all five', `Only the jacket carries the tribe’s colour: ${bu}, ${dir}`],
 			story: 'Five sisters on one rock, for a kingdom of five tribes that has to stand as one.',
 			...fig({
 				woman: true,
 				height: 1.6,
 				hair,
 				inner: WHITE,
-				skirt: { color: colour, stripes: [colour, pale, colour, '#efe6d0'], hem: 0.03, flare: 0.28, pleats: 30, band: dots },
-				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: dots, trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
-				belt: { kind: 'sash', color: pale, tails: 2 },
-				shoes: { color: dots, toe: true }
+				// the five wear the same earth: ochre, brown, red-brown and grey in the skirt, sash and shoes; only the jeogori carries the tribe's colour
+				skirt: { color: '#a8743a', stripes: ['#a8743a', '#7a4a2a', '#8a8378', '#b4552e'], hem: 0.03, flare: 0.28, pleats: 30, band: '#5a3d28' },
+				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: '#5a3d28', trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
+				belt: { kind: 'sash', color: '#8a8378', tails: 2 },
+				shoes: { color: '#5a3d28', toe: true }
 			})
 		})
 	),
