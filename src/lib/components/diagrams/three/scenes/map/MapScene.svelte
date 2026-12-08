@@ -8,6 +8,7 @@
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
 	import { holdingsAt, hojokBox, hojokMarks, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
+	import { districtsAt } from '$lib/districts';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -1207,6 +1208,15 @@
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.006) }));
 	});
+	/** The kingdoms' inner divisions in the story's years (five bu, clan seats, ju). Small, and only up close. */
+	const districtsOn = $derived(realmsOn && scope === 'samhan' && stateletsOn);
+	const districts = $derived.by(() => {
+		setFishEye(fish);
+		if (!districtsOn) return [];
+		return districtsAt(settled)
+			.filter((t) => inSheet(t.x, t.y))
+			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.005) }));
+	});
 	/** Castle lords still holding their own town. One name per lord, seated on his own land. */
 	const hojok = $derived.by(() => {
 		setFishEye(fish);
@@ -1460,6 +1470,12 @@
 	</KitLabel>
 {/each}
 
+{#each districts as t (t.id)}
+	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn}>
+		<span class="district" title={t.note}>{ko ? t.ko : t.en}</span>
+	</KitLabel>
+{/each}
+
 {#each hojok as h (h.id)}
 	<KitLabel at={h.at} tone="note" size="sm" moveDelay={0} show={realmsOn && room.has(`hojok:${h.id}`)}>
 		<HojokMark hanja={h.hanja} name={ko ? h.ko : h.en} epithet={ko ? h.epiKo : h.epi} color={h.color} />
@@ -1615,6 +1631,17 @@
 			background: rgb(255 252 246 / 0.88);
 			color: #1a140c;
 		}
+	}
+
+	/* a kingdom's inner division: faint italic, under the realm names and the lords */
+	.district {
+		font-style: italic;
+		font-size: 0.82em;
+		font-weight: 550;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: color-mix(in srgb, var(--fg) 62%, transparent);
+		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
 	}
 
 	.river-name {

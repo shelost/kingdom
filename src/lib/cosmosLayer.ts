@@ -25,6 +25,7 @@ import {
 	type MapColorMode,
 	type PolityId
 } from '$lib/borders';
+import { districtShade } from '$lib/districts';
 import { MAP_VIEWBOX, RIVERS } from '$lib/places';
 import { chineseCourts, worldLoaded } from '$lib/worldLayer.svelte';
 import { realmKeeper, realmRuler, type RealmRuler } from '$lib/realmRulers';
@@ -2292,7 +2293,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			/** Ordinary Chinese ground is the wash. A second fill was the darker Northern Yan disc. */
 			if (!oneSamhan && hold.polity === 'china' && !cmd) return;
 			const raw = oneSamhan ? REGION_COLOR.samhan : siteColor(site, hold, year, true, colorMode);
-			const c = raw;
+			/** In the story's years a kingdom's inner divisions show as faint shade steps. */
+			const c = oneSamhan ? raw : districtShade(site, hold.polity, year, raw);
 			const foreign =
 				hold.polity === 'china' ||
 				hold.polity === 'wa' ||
