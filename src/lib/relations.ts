@@ -1720,6 +1720,25 @@ export const RELATIONSHIPS: Person[] = [
 		aliases: ['Chunchu & On Gunhae', 'On Gunhae & Chunchu']
 	},
 	{
+		id: 'rel-chunchu-gujincheon',
+		placeId: 'surabol',
+		summary: { en: 'The King’s Armourer', ko: '왕의 장인' },
+		name: 'Chunchu & Gu Jincheon',
+		korean: '춘추 · 구진천',
+		entity: 'relationship',
+		kingdom: 'silla',
+		bond: 'sworn',
+		between: ['chunchu', 'gujincheon'],
+		title: 'A bow the West cannot copy',
+		tagline: 'One talks in verse. One answers in wood.',
+		arc: 'The chronicle’s. They have known each other since Chunchu was a prince nobody wanted and Gu a smith’s boy with a burnt face. Chunchu trusts him with the house’s weapons and its secrets; Gu is the one man at court who never flatters him. In 661 Chunchu asks him for a bow the West cannot copy. Eight years later, before the Tang emperor, Gu keeps that secret for a king who is already dead.',
+		events: [
+			{ year: 661, label: 'Chunchu orders the Thousand-Pace Crossbow.' },
+			{ year: 669, label: 'In Chang’an, Gu keeps the secret.' }
+		],
+		aliases: ['Chunchu & Gu Jincheon', 'Gu Jincheon & Chunchu']
+	},
+	{
 		id: 'rel-kingmu-euija',
 		placeId: 'sabi',
 		summary: { en: 'Father’s Lesson', ko: '아버지의 가르침' },

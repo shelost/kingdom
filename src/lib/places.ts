@@ -770,7 +770,8 @@ export const PLACES: Record<string, Place> = {
 			{ year: 418, label: 'Lady Chisul becomes the stone.' },
 			{ year: 644, label: 'Bupmin and Jahee walk the ridge. He tells the story. She corrects the sums.' }
 		],
-		gallery: ['/temp/space-bupmin.jpg'],
+		avatar: '/pl_yearning_stone.png',
+		gallery: ['/temp/space-bupmin.jpg', '/research/silla-chisullyeong-mangbuseok.jpg', '/research/silla-chisul-lady-statue.jpg'],
 		aliases: ['Yearning Stone', 'Mangbuseok', '망부석', '望夫石', 'Chisul stone', '치술망부석']
 	},
 	geumsansa: {
