@@ -2617,6 +2617,31 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
+		id: 'utae',
+		unique: true,
+		nation: 'myth',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Utae, Biryu’s father',
+		ko: '우태',
+		status: 'fictional',
+		date: 'Trad. 1st century BCE',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Samguk Sagi 23, Annals of Baekje (Biryu’s father, a grandson of King Haebuyeo of North Buyeo)',
+		note: 'A placeholder: the dress has not been designed yet. The figure stands in a plain hemp coat with a dark sash and a topknot. The record gives him one line: Sosuno’s first husband, a grandson of Haeburu of North Buyeo, and the father of Biryu. His own parents are not named; the chronicle leaves them unnamed too.',
+		look: ['A plain hemp coat and a dark sash', 'A placeholder: no dress of his own yet'],
+		story: 'Sosuno’s first husband, who dies young and leaves her a son, Biryu, and a name that is not quite her own.',
+		...fig({
+			height: 1.76,
+			hair: 'topknot',
+			inner: WHITE,
+			trousers: { color: '#d9d2c0', wide: 0.1 },
+			robe: { color: '#e2dccb', hem: 0.3, flare: 0.1, collar: 'right', trim: '#cfc8b3', trimW: 0.04, sleeve: 0.14 },
+			belt: { kind: 'sash', color: '#3b3a40', tails: 2 },
+			shoes: { color: '#2a2e32', toe: true }
+		})
+	},
+	{
 		id: 'yuhwa',
 		unique: true,
 		nation: 'myth',
@@ -3028,6 +3053,33 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	/* -------------------------------------------------- Buyeo */
+	{
+		id: 'haeburu',
+		unique: true,
+		nation: 'buyeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Hae Buru, king of Buyeo',
+		ko: '해부루',
+		status: 'fictional',
+		date: 'Legend; 1st century BC',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Samguk Sagi 13 and Samguk Yusa 1 (Haebuyeo, who moved Buyeo’s court east to Gaseopwon and found Gumwa under the weeping rock)',
+		note: 'A placeholder: the dress has not been designed yet. The figure stands in undyed hemp, long and plain, as the record says Buyeo dressed at home, with grey hair in a topknot and a short grey beard. The record knows him: the old king who prays at the mountain streams for an heir and takes in the golden-frog child he finds under a weeping rock. That he is Haemosu’s son, and Gumwa’s father by birth, is the chronicle’s own.',
+		look: ['Undyed white hemp, as Buyeo wore at home', 'A placeholder: no dress of his own yet'],
+		story: 'He prays at the mountain streams for a son, finds a child shaped like a golden frog under a rock that weeps, and names him Geumwa.',
+		...fig({
+			height: 1.74,
+			hair: 'topknot',
+			hairColor: '#9a9894',
+			beard: 0.07,
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#e6e0d0', hem: 0.07, flare: 0.14, collar: 'right', trim: '#d8d1be', trimW: 0.045, sleeve: 0.26 },
+			belt: { kind: 'sash', color: '#cfc7b2', tails: 2 },
+			shoes: { color: '#e0dac8', toe: true }
+		})
+	},
 	{
 		id: 'geumwa',
 		unique: true,
@@ -4894,7 +4946,7 @@ const NOW = [
 	'saimei', 'tenji', 'kotoku', 'takutsu', 'abe', 'hayato-chief', 'hayato-spear', 'emishi',
 	'wonhyo', 'uisang', 'dochim', 'gukmu', 'yuridora', 'taizong-mian', 'tibetan-envoy', 'persian-envoy'
 ];
-const THEN = ['jinpyung', 'kingmu', 'gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
+const THEN = ['jinpyung', 'kingmu', 'gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'haeburu', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
 	// the North, each people together
 	'malgal-chief', 'malgal-warrior', 'sushen', 'khitan-chief', 'khitan-warrior'
 ];
@@ -4912,7 +4964,7 @@ const MYTH = [
 	'dragonking', 'rabbitking',
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
-	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
+	'dangun', 'jumong', 'sosuno', 'utae', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
 	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
 	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
 ];
@@ -4944,23 +4996,26 @@ const OTHER = ['afrasiyab-envoy', 'joseon-man', 'tibetan-envoy', 'persian-envoy'
  * its first member would stand, with its name on the floor before it. The royal clans are named as
  * the wiki names them; a house is a mother or father and their own.
  */
-const FAMILIES: Record<string, { en: string; ko: string }> = {
+const FAMILIES: Record<string, { en: string; ko: string; in?: string }> = {
+	// Silla's royal Kim: Gaya's Kim line and Mishil's house are parts of it
 	'gyeongju-kim': { en: 'Surabol Kim', ko: '경주 김씨' },
-	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨' },
-	mishil: { en: 'Mishil’s House', ko: '미실 일가' },
+	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨', in: 'gyeongju-kim' },
+	mishil: { en: 'Mishil’s House', ko: '미실 일가', in: 'gyeongju-kim' },
 	park: { en: 'Park', ko: '박씨' },
 	seok: { en: 'Seok', ko: '석씨' },
-	buyeo: { en: 'Buyeo', ko: '부여씨' },
-	go: { en: 'Go', ko: '고씨' },
+	// Haemosu's house: the Go of Goguryeo are a part of it, and Baekje's Buyeo a part of the Go; Gumwa's Buyeo are Haemosu's by his other son
+	haemosu: { en: 'House of Haemosu', ko: '해모수 일가' },
+	geumwa: { en: 'House of Geumwa', ko: '금와 일가', in: 'haemosu' },
+	go: { en: 'Go', ko: '고씨', in: 'haemosu' },
+	buyeo: { en: 'Buyeo', ko: '부여씨', in: 'go' },
 	yeon: { en: 'Yeon', ko: '연씨' },
-	geumwa: { en: 'House of Geumwa', ko: '금와 일가' },
 	li: { en: 'House of Li', ko: '당 황실' },
 	yamato: { en: 'Yamato House', ko: '왜 왕실' },
-	jumong: { en: 'House of Jumong', ko: '주몽 일가' },
 	dangun: { en: 'House of Dangun', ko: '단군 일가' },
-	'three-clans': { en: 'The Three Clans', ko: '삼성' },
-	habek: { en: 'House of Habek', ko: '하백 일가' }
+	'three-clans': { en: 'The Three Clans', ko: '삼성' }
 };
+/** Under the sort by clan, kindred houses stand side by side: the founders' houses, then the royal houses of Goguryeo, Silla's three surnames in the order they reigned, Tamla, and last the houses abroad. */
+const CLAN_ORDER = ['dangun', 'haemosu', 'yeon', 'park', 'seok', 'gyeongju-kim', 'three-clans', 'li', 'yamato'];
 const FAMILY_OF: Record<string, string> = {
 	// Silla's royal Kim, from the boy in the gold box to Munmu; Pumsuk and Jukji are of the same blood
 	alji: 'gyeongju-kim', jinpyung: 'gyeongju-kim', sunduk: 'gyeongju-kim', jinduk: 'gyeongju-kim', chunmyung: 'gyeongju-kim', yongsu: 'gyeongju-kim',
@@ -4978,10 +5033,11 @@ const FAMILY_OF: Record<string, string> = {
 	geumwa: 'geumwa', daeso: 'geumwa', galsa: 'geumwa',
 	taizong: 'li', 'taizong-mian': 'li', gaozong: 'li', 'wu-zetian': 'li',
 	saimei: 'yamato', tenji: 'yamato', kotoku: 'yamato',
-	jumong: 'jumong', sosuno: 'jumong', onjo: 'jumong', biryu: 'jumong',
+	// Haemosu's house: his own, his wife's father's, and Haeburu's line down to Utae and Biryu; Jumong and Sosuno are the Go, Onjo the Buyeo
+	haemosu: 'haemosu', haewonmek: 'haemosu', habek: 'haemosu', yuhwa: 'haemosu', hwahye: 'haemosu', wihye: 'haemosu', haeburu: 'haemosu', utae: 'haemosu', biryu: 'haemosu',
+	jumong: 'go', sosuno: 'go', ladyye: 'go', ulbul: 'go', onjo: 'buyeo',
 	ungnyeo: 'dangun', dangun: 'dangun',
 	'go-eulna': 'three-clans', 'yang-eulna': 'three-clans', 'bu-eulna': 'three-clans',
-	habek: 'habek', yuhwa: 'habek', hwahye: 'habek', wihye: 'habek'
 };
 /** Silla stands in two rows; these stand in the other one than their dress would put them, so a family keeps to one row: Munhee beside her brother, Momal with the hwarang. */
 const SILLA_ROW: Record<string, string> = { munhee: 'armour', momal: 'daily' };
@@ -5011,6 +5067,7 @@ const ATTIRE: HallSpec = {
 		envoys: { en: 'Envoys', ko: '사신', sign: { en: 'Envoys', ko: '사신' } }
 	},
 	families: FAMILIES,
+	clanOrder: CLAN_ORDER,
 	nationRows: [
 		{ nations: ['silla'], categories: ['royal', 'court', 'women'], en: 'Silla', ko: '신라' },
 		{ nations: ['silla'], categories: ['hwarang'], en: 'Hwarang', ko: '화랑' },

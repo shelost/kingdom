@@ -759,7 +759,8 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'haewonmek', role: 'Brother' },
 			{ id: 'yuhwa', role: 'Consort' },
-			{ id: 'jumong', role: 'Son' }
+			{ id: 'jumong', role: 'Son' },
+			{ id: 'haeburu', role: 'Son' }
 		]
 	},
 	{
@@ -1186,7 +1187,10 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'suro',
-		family: [{ id: 'heohwangok', role: 'Wife' }],
+		family: [
+			{ id: 'heohwangok', role: 'Wife' },
+			{ id: 'muryuk', role: 'Descendant' }
+		],
 		gender: 'm',
 		avatar: '/ch_suro.png',
 		name: 'King Suro',
@@ -3976,6 +3980,12 @@ export const PEOPLE: Person[] = [
 				avatar: '/ch_sosuno_queen.png'
 			}
 		],
+		family: [
+			{ id: 'utae', role: 'First husband' },
+			{ id: 'jumong', role: 'Husband' },
+			{ id: 'biryu', role: 'Son' },
+			{ id: 'onjo', role: 'Son' }
+		],
 		aliases: ['Sosuno', 'Queen Sosuno', '소서노왕비']
 	},
 	{
@@ -4071,6 +4081,40 @@ export const PEOPLE: Person[] = [
 		aliases: ['Wihwa', '위화', 'Wihye', '위혜']
 	},
 	{
+		id: 'haeburu',
+		gender: 'm',
+		name: 'Hae Buru',
+		korean: '해부루',
+		hanja: '解夫婁',
+		kingdom: 'buyeo',
+		title: 'King of Buyeo · Haemosu’s other son',
+		tagline: 'Prayed at the mountain streams for an heir, and found a golden child under a weeping rock.',
+		arc: 'RECORD (Samguk Sagi 13, Samguk Yusa 1): the king of Buyeo who moves his court east to Gaseopwon, prays for a son, and on the road finds a child shaped like a golden frog under a rock that weeps; he calls him Geumwa and names him heir. INVENTION: the chronicle makes him a son of Haemosu, the sun’s other son beside Jumong, so that Buyeo’s kings and Goguryeo’s share one father. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haemosu', role: 'Father' },
+			{ id: 'geumwa', role: 'Son' },
+			{ id: 'utae', role: 'Grandson' }
+		],
+		aliases: ['Haeburu', 'Hae Buru', '해부루', '解夫婁', 'Haebuyeo', '해부여']
+	},
+	{
+		id: 'utae',
+		gender: 'm',
+		name: 'Utae',
+		korean: '우태',
+		hanja: '優台',
+		kingdom: 'baekje',
+		title: 'Sosuno’s first husband',
+		tagline: 'Sosuno’s first husband and Biryu’s father: Hae Buru’s grandson, by parents no record names.',
+		arc: 'RECORD (Samguk Sagi 23, Baekje): Biryu’s father is Utae, a grandson of King Haeburu of North Buyeo; his mother is Sosuno, Yeon Tabal’s daughter of Jolbon. He dies young, and Sosuno later marries Jumong. INVENTION: his own parents, and everything of his life. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haeburu', role: 'Grandfather' },
+			{ id: 'sosuno', role: 'First wife' },
+			{ id: 'biryu', role: 'Son' }
+		],
+		aliases: ['Utae', '우태', '優台']
+	},
+	{
 		id: 'geumwa',
 		gender: 'm',
 		avatar: '/ch_geumwa.png',
@@ -4083,6 +4127,7 @@ export const PEOPLE: Person[] = [
 		nature:
 			'Warm laconic host-king. Short lines that still sound spoken — dry humor, no court lecture. Offers a room before he offers a category. Korean: gentle 하게체.',
 		family: [
+			{ id: 'haeburu', role: 'Father' },
 			{ id: 'daeso', role: 'Son' },
 			{ id: 'galsa', role: 'Son' },
 			{ id: 'jumong', role: 'Foster son' }
@@ -6391,7 +6436,9 @@ export const PEOPLE: Person[] = [
 			{ id: 'galsa', role: 'Stepbrother' },
 			{ id: 'ladyye', role: 'Wife' },
 			{ id: 'yuri', role: 'Son' },
-			{ id: 'sosuno', role: 'Wife' }
+			{ id: 'sosuno', role: 'Wife' },
+			{ id: 'gwanggaeto', role: 'Descendant' },
+			{ id: 'yeongnyu', role: 'Descendant' }
 		],
 		stages: [
 			{
@@ -6440,7 +6487,9 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'jumong', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
-			{ id: 'biryu', role: 'Elder brother (maternal)' }
+			{ id: 'biryu', role: 'Elder brother (maternal)' },
+			{ id: 'kingmu', role: 'Descendant' },
+			{ id: 'gyeonggeunchogo', role: 'Descendant' }
 		],
 		aliases: ['Onjo', 'Go Onjo', '고 온조', 'Buyeo Onjo', '부여 온조']
 	},
@@ -6456,6 +6505,7 @@ export const PEOPLE: Person[] = [
 		quote: "Wrong shores still make kingdoms.",
 		nature: 'Packs first. Hates speeches. If someone cries he leaves faster. Salt later. Sosuno’s boy from before Jumong — Onjo’s elder by the yard’s count, not by Jumong’s blood.',
 		family: [
+			{ id: 'utae', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
 			{ id: 'onjo', role: 'Younger brother (maternal)' }
 		],
@@ -7487,6 +7537,7 @@ export const PEOPLE: Person[] = [
 		hanja: '廣開土王',
 		epithet: 'The Conqueror',
 		kingdom: 'goguryeo',
+		family: [{ id: 'jumong', role: 'Ancestor' }],
 		born: 374,
 		died: 413,
 		tagline: 'Sixty-four fortresses, and a stele to list them.',
@@ -7994,6 +8045,7 @@ export const PEOPLE: Person[] = [
 			{ year: 641, label: 'Dies; Euija takes the throne vowing to finish his war.' }
 		],
 		family: [
+			{ id: 'onjo', role: 'Ancestor' },
 			{ id: 'sunhwa', role: 'Spouse' },
 			{ id: 'queensatek', role: 'Spouse' },
 			{ id: 'euija', role: 'Son' },
@@ -8250,6 +8302,10 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Builder',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [
+			{ id: 'jumong', role: 'Ancestor' },
+			{ id: 'bojang', role: 'Nephew' }
+		],
 		born: 583,
 		bornInvented: true,
 		died: 642,
@@ -8276,6 +8332,7 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Puppet',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [{ id: 'yeongnyu', role: 'Uncle' }],
 		died: 682,
 		tagline: '“M-my name? My surname is Go—”',
 		ideology: 'Puppet monarchism',

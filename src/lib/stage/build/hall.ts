@@ -115,8 +115,14 @@ export type HallSpec = {
 	categories: Record<string, { en: string; ko: string; sign?: { en: string; ko: string }; floor?: string }>;
 	/** Rows under the nation sort: each row holds one nation or several. */
 	nationRows: NationRow[];
-	/** The houses its people belong to, by key, named on the floor before them under the nation sort. */
-	families?: Record<string, { en: string; ko: string }>;
+	/**
+	 * The houses its people belong to, by key, named on the floor before them under the nation sort.
+	 * `in` names the house this one is a part of: under the sort by clan the houses stand concentric,
+	 * the smaller drawn inside the larger, and a larger house is one family tree with all that is in it.
+	 */
+	families?: Record<string, { en: string; ko: string; in?: string }>;
+	/** Under the sort by clan, the order of the houses on the floor, so that kindred houses stand side by side. Trees with no house come first. */
+	clanOrder?: string[];
 	/** The hall's three shelves and what each is called. A hall that names them offers the tier sort, and seals its captions by tier. */
 	tiers?: Record<Tier, { en: string; one: string; ko: string; seal?: string; note: { en: string; ko: string } }>;
 	/** The people its pieces belong to, by key. A hall that names them offers the owner sort. */
@@ -157,7 +163,7 @@ export type HallSpec = {
 	/** The wiki's groups among its people, each with its members' ids: a hall that gives them offers the sort by group. */
 	casts?: { id: string; en: string; ko: string; members: string[] }[];
 	/** Kin among its people, by id: a hall that gives them offers the sort by clan, each family standing as its own tree. */
-	kin?: { parents: Record<string, string[]>; spouses: [string, string][]; siblings: [string, string][]; fosters?: [string, string][]; steps?: [string, string][]; born: Record<string, number> };
+	kin?: { parents: Record<string, string[]>; spouses: [string, string][]; siblings: [string, string][]; fosters?: [string, string][]; steps?: [string, string][]; far?: [string, string][]; people?: string[]; born: Record<string, number> };
 };
 
 /** What a hall's grounds are given to dress the outside of its building. */
@@ -738,6 +744,48 @@ function familyRuns(units: { ex: ExhibitSpec }[], sort: GallerySort): [number, n
 	}
 	return out;
 }
+/** The outline of a union of rectangles [x0, z0, x1, z1], as straight runs [x1, z1, x2, z2]: a house drawn round its people. */
+function outlineOf(rects: [number, number, number, number][]): [number, number, number, number][] {
+	const R = (n: number) => Math.round(n * 1000) / 1000;
+	const xs = [...new Set(rects.flatMap((r) => [R(r[0]), R(r[2])]))].sort((a, b) => a - b);
+	const zs = [...new Set(rects.flatMap((r) => [R(r[1]), R(r[3])]))].sort((a, b) => a - b);
+	const nx = xs.length - 1;
+	const nz = zs.length - 1;
+	if (nx < 1 || nz < 1) return [];
+	const cover = Array.from({ length: nx }, (_, i) =>
+		Array.from({ length: nz }, (_, j) => {
+			const cx = (xs[i] + xs[i + 1]) / 2;
+			const cz = (zs[j] + zs[j + 1]) / 2;
+			return rects.some((r) => cx > r[0] && cx < r[2] && cz > r[1] && cz < r[3]);
+		})
+	);
+	const on = (i: number, j: number) => i >= 0 && j >= 0 && i < nx && j < nz && cover[i][j];
+	const out: [number, number, number, number][] = [];
+	// the edges where a cell inside meets one outside, joined into runs
+	for (let i = 0; i <= nx; i++) {
+		let run = -1;
+		for (let j = 0; j <= nz; j++) {
+			const edge = j < nz && on(i - 1, j) !== on(i, j);
+			if (edge && run < 0) run = j;
+			if (!edge && run >= 0) {
+				out.push([xs[i], zs[run], xs[i], zs[j]]);
+				run = -1;
+			}
+		}
+	}
+	for (let j = 0; j <= nz; j++) {
+		let run = -1;
+		for (let i = 0; i <= nx; i++) {
+			const edge = i < nx && on(i, j - 1) !== on(i, j);
+			if (edge && run < 0) run = i;
+			if (!edge && run >= 0) {
+				out.push([xs[run], zs[j], xs[i], zs[j]]);
+				run = -1;
+			}
+		}
+	}
+	return out;
+}
 /** Between a corner of a row (a `group`) and what stands beside it. */
 const CORNER_GAP = 1.2;
 /** Seconds a stand takes to glide to a new place. */
@@ -1086,7 +1134,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				}
 			};
 			for (const id of ids) for (const parent of kin.parents[id] ?? []) if (here.has(parent)) lift(id, gen.get(parent)! + 1);
-			for (const [young, elder] of kin.fosters ?? []) if (here.has(young) && here.has(elder)) lift(young, gen.get(elder)! + 1);
+			for (const [young, elder] of [...(kin.fosters ?? []), ...(kin.far ?? [])]) if (here.has(young) && here.has(elder)) lift(young, gen.get(elder)! + 1);
 			for (const [a, b] of [...kin.spouses, ...kin.siblings, ...(kin.steps ?? [])]) {
 				if (!here.has(a) || !here.has(b)) continue;
 				const g = Math.max(gen.get(a)!, gen.get(b)!);
@@ -1097,7 +1145,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const young = new Map<string, number>();
 			const under = (elder: string, child: string) => young.set(elder, Math.min(young.get(elder) ?? Infinity, gen.get(child)!));
 			for (const id of ids) for (const parent of kin.parents[id] ?? []) if (here.has(parent)) under(parent, id);
-			for (const [child, elder] of kin.fosters ?? []) if (here.has(child) && here.has(elder)) under(elder, child);
+			for (const [child, elder] of [...(kin.fosters ?? []), ...(kin.far ?? [])]) if (here.has(child) && here.has(elder)) under(elder, child);
 			for (const [elder, g] of young) if (!(kin.parents[elder] ?? []).some((p) => here.has(p))) lift(elder, g - 1);
 			if (!moved) break;
 		}
@@ -1132,6 +1180,13 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		if (sort === 'clan' && cfg.kin) {
 			// everyone tied by birth or marriage is one family; who has no kin in the hall sits this out
 			const kin = cfg.kin;
+			const houses = cfg.families ?? {};
+			/** The largest house a house is part of: Buyeo is of Go, and Go of Haemosu. */
+			const topOf = (key?: string): string => {
+				let k = key;
+				for (let i = 0; i < 8 && k && houses[k]?.in; i++) k = houses[k].in;
+				return k && houses[k] ? k : '';
+			};
 			const by = new Map(units.map((u) => [u.ex.id, u]));
 			const head = new Map<string, string>();
 			const find = (id: string): string => {
@@ -1146,31 +1201,52 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				head.set(find(a), find(b));
 			};
 			for (const [child, ps] of Object.entries(kin.parents)) for (const parent of ps) tie(child, parent);
-			for (const [a, b] of [...kin.spouses, ...kin.siblings, ...(kin.fosters ?? []), ...(kin.steps ?? [])]) tie(a, b);
+			for (const [a, b] of [...kin.spouses, ...kin.siblings, ...(kin.fosters ?? []), ...(kin.steps ?? []), ...(kin.far ?? [])]) tie(a, b);
+			// a house that has houses inside it stands as one tree, whether or not the wiki ties every one of its people by kin
+			const people = new Set(kin.people ?? units.map((u) => u.ex.id));
+			const roots = new Set(Object.values(houses).map((h) => topOf(h.in)).filter(Boolean));
+			const first = new Map<string, string>();
+			for (const u of units) {
+				const t = topOf(u.ex.family);
+				if (!t || !roots.has(t) || !people.has(u.ex.id)) continue;
+				if (!first.has(t)) first.set(t, u.ex.id);
+				else tie(u.ex.id, first.get(t)!);
+			}
 			const fams = new Map<string, Unit[]>();
 			for (const u of units) {
 				if (!head.has(u.ex.id)) continue;
 				const k = find(u.ex.id);
 				fams.set(k, [...(fams.get(k) ?? []), u]);
 			}
-			const out: Row[] = [];
-			for (const list of [...fams.values()].filter((l) => l.length >= 2).sort((a, b) => b.length - a.length)) {
+			const made: { row: Row; at: number; size: number }[] = [];
+			for (const list of [...fams.values()].filter((l) => l.length >= 2)) {
 				const gen = kinGen(list.map((u) => u.ex.id));
 				list.sort((a, b) => gen.get(a.ex.id)! - gen.get(b.ex.id)! || allUnits.indexOf(a) - allUnits.indexOf(b));
-				// a tree is named for the houses in it, the largest first; one with no named house, for its eldest
+				// a tree is named for the largest houses in it, the largest first; one with no named house, for its eldest
 				const count = new Map<string, number>();
-				for (const u of list) if (u.ex.family && cfg.families?.[u.ex.family]) count.set(u.ex.family, (count.get(u.ex.family) ?? 0) + 1);
-				const houses = [...count].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([k]) => cfg.families![k]);
+				for (const u of list) {
+					const t = topOf(u.ex.family);
+					if (t) count.set(t, (count.get(t) ?? 0) + 1);
+				}
+				const ranked = [...count].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+				const named = ranked.map(([k]) => houses[k]);
 				const eldest = { en: list[0].ex.en.split(/[,(]| of the /)[0].trim().replace(/^The /, 'the '), ko: list[0].ex.ko.split(/[\s(,]/)[0] };
-				out.push({
-					en: houses.length ? houses.map((h) => h.en).join(' · ') : `House of ${eldest.en}`,
-					ko: houses.length ? houses.map((h) => h.ko).join('·') : `${eldest.ko} 일가`,
-					sign: houses.length ? houses[0] : { en: eldest.en.replace(/^the /, ''), ko: `${eldest.ko} 일가` },
-					units: list
+				// kindred houses stand side by side; trees of no house (the gods') stand first, houses the hall does not place last
+				const order = cfg.clanOrder ?? [];
+				const at = ranked.length ? (order.indexOf(ranked[0][0]) >= 0 ? order.indexOf(ranked[0][0]) : order.length) : list.every((u) => u.ex.nation === 'myth') ? -1 : order.length;
+				made.push({
+					at,
+					size: list.length,
+					row: {
+						en: named.length ? named.map((h) => h.en).join(' · ') : `House of ${eldest.en}`,
+						ko: named.length ? named.map((h) => h.ko).join('·') : `${eldest.ko} 일가`,
+						sign: named.length ? named[0] : { en: eldest.en.replace(/^the /, ''), ko: `${eldest.ko} 일가` },
+						units: list
+					}
 				});
-				if (rowCount && out.length >= rowCount) break;
 			}
-			return out;
+			made.sort((a, b) => a.at - b.at || b.size - a.size);
+			return (rowCount ? made.slice(0, rowCount) : made).map((m) => m.row);
 		}
 		if (sort === 'category') {
 			return CATEGORY_ORDER.map((c) => ({
@@ -1594,8 +1670,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	/** `sections` are the floor rectangles of the open layout: x, z of the back-left corner, width and depth. */
 	/** A line let into the floor between two stands: x and z of each end, and what it says. */
 	/** `soft` is a tie a tree draws with a broken line: a foster child, a niece or nephew, a step-brother. */
-	type Line = [number, number, number, number, 'descent' | 'wed' | 'sib' | 'soft'];
-	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; sections: Section[]; lines?: Line[] };
+	/** `far` is descent that is not from a parent: a dotted line. `house` is the outline of a house drawn round its members. */
+	type Line = [number, number, number, number, 'descent' | 'wed' | 'sib' | 'soft' | 'far' | 'house'];
+	type Placement = { slots: Map<Unit, THREE.Vector3>; rooms: Room[]; spots: [number, number, number][]; widths: number[]; sections: Section[]; lines?: Line[]; places?: FamilyPlace[] };
 
 	/** The front of the building, where its doors are: the same under either layout. */
 	const FRONT = 13;
@@ -1706,38 +1783,61 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	 * marriage, a single one down from the parents to a bar and from the bar to each child.
 	 */
 	const GEN = LINE + 0.6;
-	function clanTree(list: Unit[]): { at: Map<Unit, [number, number]>; w: number; d: number; lines: Line[] } {
+	/** A house drawn on the floor: its name, the nation to colour its banner, and where the banner stands (tree cells, metres). */
+	type HouseMark = { key: string; nation: Nation; x: number; z: number };
+	function clanTree(list: Unit[]): { at: Map<Unit, [number, number]>; w: number; d: number; lines: Line[]; houses: HouseMark[]; bounds: [number, number, number, number] | null } {
 		const kin = cfg.kin!;
+		const fam = cfg.families ?? {};
 		const by = new Map(list.map((u) => [u.ex.id, u]));
 		const ids = list.map((u) => u.ex.id);
 		const order = new Map(ids.map((id, i) => [id, i]));
 		const P = (id: string) => (kin.parents[id] ?? []).filter((p) => by.has(p));
 		const gen = kinGen(ids);
-		// a wife or husband with no parents here stands as a guest beside the one they married
+		// a wife or husband with no parents here stands as a guest beside the one they married; one who married twice
+		// stands between the two, and a guest's own first marriage stands beyond them
 		const guestOf = new Map<string, string>();
 		const guests = new Map<string, string[]>();
-		const far: [string, string][] = [];
-		for (const [a, b] of kin.spouses) {
-			if (!by.has(a) || !by.has(b)) continue;
-			const free = (g: string, h: string) => !P(g).length && !guestOf.has(g) && !guests.has(g) && !guestOf.has(h);
-			const [g, h] = free(b, a) ? [b, a] : free(a, b) ? [a, b] : ['', ''];
-			if (!g) {
-				far.push([a, b]);
-				continue;
-			}
+		const wedFar: [string, string][] = [];
+		const marry = (g: string, h: string) => {
 			guestOf.set(g, h);
 			guests.set(h, [...(guests.get(h) ?? []), g]);
+		};
+		// first those where one was born into the tree and the other married in, so the order the wiki lists them in does not matter
+		const later: [string, string][] = [];
+		for (const [a, b] of kin.spouses) {
+			if (!by.has(a) || !by.has(b)) continue;
+			const [g, h] = P(a).length && !P(b).length ? [b, a] : P(b).length && !P(a).length ? [a, b] : ['', ''];
+			if (g && !guestOf.has(g) && !guests.has(g) && !guestOf.has(h)) marry(g, h);
+			else later.push([a, b]);
 		}
-		const hostOf = (id: string) => guestOf.get(id) ?? id;
-		// a foster child, niece or nephew with no parent of their own here stands under the elder as a child would; the line down is broken
+		const free = (g: string, h: string) => !P(g).length && !guestOf.has(g) && !guests.has(g) && !guestOf.has(h);
+		const beyond = (g: string, h: string) => !P(g).length && !guestOf.has(g) && !guests.has(g) && guestOf.has(h);
+		for (const [a, b] of later) {
+			if (free(b, a)) marry(b, a);
+			else if (free(a, b)) marry(a, b);
+			else if (beyond(b, a)) marry(b, a);
+			else if (beyond(a, b)) marry(a, b);
+			else wedFar.push([a, b]);
+		}
+		const hostOf = (id: string) => {
+			let at = id;
+			for (let i = 0; i < 8 && guestOf.has(at); i++) at = guestOf.get(at)!;
+			return at;
+		};
+		// a foster child, niece or nephew, or a descendant who is not a son, with no parent of their own here stands under the elder as a child would; the line down is broken or dotted
 		const raisedBy = new Map<string, string>();
-		const fosterFar: [string, string][] = [];
-		for (const [young, elder] of kin.fosters ?? []) {
-			if (!by.has(young) || !by.has(elder)) continue;
-			if (!P(young).length && !guestOf.has(young) && !raisedBy.has(young)) raisedBy.set(young, elder);
-			else fosterFar.push([young, elder]);
+		const raisedKind = new Map<string, 'soft' | 'far'>();
+		const apart: [string, string, 'soft' | 'far'][] = [];
+		for (const [kind, ties] of [['soft', kin.fosters ?? []], ['far', kin.far ?? []]] as const) {
+			for (const [young, elder] of ties) {
+				if (!by.has(young) || !by.has(elder)) continue;
+				if (!P(young).length && !guestOf.has(young) && !raisedBy.has(young)) {
+					raisedBy.set(young, elder);
+					raisedKind.set(young, kind);
+				} else apart.push([young, elder, kind]);
+			}
 		}
-		const elders = (id: string) => [...P(id), ...(kin.fosters ?? []).filter(([y, e]) => y === id && by.has(e)).map(([, e]) => e)];
+		const elders = (id: string) => [...P(id), ...(raisedBy.has(id) ? [raisedBy.get(id)!] : []), ...apart.filter(([y]) => y === id).map(([, e]) => e)];
 		const kids = new Map<string, string[]>();
 		const roots: string[] = [];
 		for (const id of ids) {
@@ -1746,18 +1846,22 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			if (!first) roots.push(id);
 			else kids.set(hostOf(first), [...(kids.get(hostOf(first)) ?? []), id]);
 		}
-		// a couple stands side by side; one with two marriages stands between them
+		// a couple stands side by side; one with two marriages stands between them, the one who has a marriage of their own beyond to the right
+		const chainOf = (m: string, depth = 0): string[] => (depth > 6 ? [] : (guests.get(m) ?? []).flatMap((y) => [y, ...chainOf(y, depth + 1)]));
 		const pairOf = (h: string): string[] => {
-			const g = guests.get(h) ?? [];
-			return g.length >= 2 ? [g[0], h, ...g.slice(1)] : [h, ...g];
+			const g = [...(guests.get(h) ?? [])].sort((a, b) => chainOf(a).length - chainOf(b).length);
+			const left = g.length >= 2 ? [g[0]] : [];
+			const right = g.length >= 2 ? g.slice(1) : g;
+			return [...left.flatMap((m) => [...chainOf(m).reverse(), m]), h, ...right.flatMap((m) => [m, ...chainOf(m)])];
 		};
 		// a brother or sister of one who married in, with no one else of their own here, stands beside them
 		const tails = new Map<string, string[]>();
 		const tailOf = new Map<string, string>();
 		for (const [a, b] of kin.siblings) {
 			for (const [g, lone] of [[a, b], [b, a]]) {
-				const h = guestOf.get(g);
-				if (!h || !roots.includes(lone) || kids.has(lone) || guests.has(lone) || tailOf.has(lone)) continue;
+				if (!guestOf.has(g)) continue;
+				const h = hostOf(g);
+				if (!roots.includes(lone) || kids.has(lone) || guests.has(lone) || tailOf.has(lone)) continue;
 				const pair = pairOf(h);
 				if (pair[pair.length - 1] !== g) continue;
 				tailOf.set(lone, g);
@@ -1788,7 +1892,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		};
 		// one married into another tree of this family is drawn toward it, and their line with them
 		const partner = new Map<string, string>();
-		for (const [a, b] of [...far, ...fosterFar]) {
+		for (const [a, b] of [...wedFar, ...apart.map(([y, e]) => [y, e] as [string, string])]) {
 			if (!partner.has(a)) partner.set(a, b);
 			if (!partner.has(b)) partner.set(b, a);
 		}
@@ -1843,7 +1947,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			cols += width.get(r)! + 0.35;
 		}
 		cols = Math.max(1, cols - 0.35);
-		const cell = Math.max(...list.map((u) => u.width)) + 0.38;
+		const cell = Math.max(...list.map((u) => u.width)) + 0.46;
 		const gens = Math.max(...gen.values()) + 1;
 		const X = (id: string) => (x.get(id) ?? 0) * cell;
 		const Z = (id: string) => gen.get(id)! * GEN;
@@ -1858,36 +1962,49 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const all = (kids.get(h) ?? []).filter((k) => x.has(k));
 			if (!all.length) continue;
 			const bar = Z(h) + GEN / 2;
-			// a child of one who married in, and not of the one they married, hangs from that parent's own stand
-			const own = (k: string): string | null => {
-				const ps = P(k).filter((p) => block.includes(p));
-				return ps.length === 1 && ps[0] !== h && block.length > 1 ? ps[0] : null;
-			};
-			const list = all.filter((k) => !own(k));
+			// the children of each couple hang from that couple's line, one of a single parent from that parent's own stand, the rest from the middle of the block
+			const centre = (X(block[0]) + X(block[block.length - 1])) / 2;
+			const hangs = new Map<string, { px: number; py: number; ks: string[] }>();
 			for (const k of all) {
-				const g = own(k);
-				if (!g) continue;
-				const lane = bar - 0.34;
-				if (Math.abs(X(k) - X(g)) < 0.05) lines.push([X(g), Z(h) + EDGE, X(g), Z(k) - EDGE, 'descent']);
-				else lines.push([X(g), Z(h) + EDGE, X(g), lane, 'descent'], [X(g), lane, X(k), lane, 'descent'], [X(k), lane, X(k), Z(k) - EDGE, 'descent']);
+				const ps = P(k).filter((p) => block.includes(p));
+				let key = 'centre';
+				let at: [number, number] = [centre, Z(h) + (block.length > 1 && block.length % 2 === 0 ? 0 : EDGE)];
+				if (ps.length === 2 && Math.abs(block.indexOf(ps[0]) - block.indexOf(ps[1])) === 1) {
+					key = [...ps].sort().join('|');
+					at = [(X(ps[0]) + X(ps[1])) / 2, Z(h)];
+				} else if (ps.length === 1 && block.length > 1 && (ps[0] !== h || block.length > 2)) {
+					key = `own:${ps[0]}`;
+					at = [X(ps[0]), Z(h) + EDGE];
+				}
+				const g = hangs.get(key) ?? { px: at[0], py: at[1], ks: [] };
+				g.ks.push(k);
+				hangs.set(key, g);
 			}
-			if (!list.length) continue;
-			// from the pair's line (or the one parent's stand) down to a bar, and from the bar to each child
-			const px = (X(block[0]) + X(block[block.length - 1])) / 2;
-			lines.push([px, Z(h) + (block.length > 1 && block.length % 2 === 0 ? 0 : EDGE), px, bar, 'descent']);
-			const xs = [px, ...list.map(X)];
-			lines.push([Math.min(...xs), bar, Math.max(...xs), bar, 'descent']);
-			for (const k of list) lines.push([X(k), bar, X(k), Z(k) - EDGE, raisedBy.get(k) && !P(k).length ? 'soft' : 'descent']);
+			// the middle of the block takes the first lane; the rest take the lanes either side of it
+			const groups = [...hangs].sort(([a], [b]) => Number(b === 'centre') - Number(a === 'centre')).map(([, g]) => g);
+			const lanes = [0, -0.34, 0.34, -0.68, 0.68, -1.02];
+			groups.forEach((g, i) => {
+				const lane = bar + (lanes[i] ?? 0);
+				const own = g.ks.every((k) => raisedKind.has(k) && !P(k).length);
+				const kind = own ? (g.ks.every((k) => raisedKind.get(k) === 'far') ? 'far' : 'soft') : 'descent';
+				lines.push([g.px, g.py, g.px, lane, kind]);
+				const xs = [g.px, ...g.ks.map(X)];
+				if (Math.max(...xs) - Math.min(...xs) > 1e-6) lines.push([Math.min(...xs), lane, Math.max(...xs), lane, kind]);
+				for (const k of g.ks) lines.push([X(k), lane, X(k), Z(k) - EDGE, raisedKind.has(k) && !P(k).length ? raisedKind.get(k)! : 'descent']);
+			});
 		}
-		// one raised in another house than their parents': a broken line from that elder, run a little under the bars
-		for (const [young, elder] of fosterFar) {
+		// one raised in another house than their parents', or a descendant with a father of their own: a broken or dotted line from that elder, run a little under the bars
+		for (const [young, elder, kind] of apart) {
 			if (!x.has(young) || !x.has(elder)) continue;
-			const lane = Z(elder) + GEN / 2 + 0.3;
-			const side = X(young) + (X(elder) < X(young) ? -0.2 : 0.2);
-			lines.push([X(elder) + (X(elder) < X(young) ? 0.2 : -0.2), Z(elder) + EDGE, X(elder) + (X(elder) < X(young) ? 0.2 : -0.2), lane, 'soft'], [X(elder) + (X(elder) < X(young) ? 0.2 : -0.2), lane, side, lane, 'soft'], [side, lane, side, Z(young) - EDGE, 'soft']);
+			const [up, down] = Z(elder) <= Z(young) ? [elder, young] : [young, elder];
+			const lane = Z(up) + GEN / 2 + 0.3;
+			const dir = X(up) < X(down) ? 1 : -1;
+			const ux = X(up) + dir * 0.2;
+			const dx = X(down) - dir * 0.2;
+			lines.push([ux, Z(up) + EDGE, ux, lane, kind], [ux, lane, dx, lane, kind], [dx, lane, dx, Z(down) + (Z(up) === Z(down) ? EDGE : -EDGE), kind]);
 		}
 		// a marriage across two trees: a double line run along the floor before the two stands
-		for (const [a, b] of far) {
+		for (const [a, b] of wedFar) {
 			if (!x.has(a) || !x.has(b)) continue;
 			const lane = Math.max(Z(a), Z(b)) + 0.8;
 			lines.push([X(a), Z(a) + EDGE, X(a), lane, 'wed'], [X(a), lane, X(b), lane, 'wed'], [X(b), lane, X(b), Z(b) + EDGE, 'wed']);
@@ -1900,9 +2017,88 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			const kind = steps.some(([p, q]) => p === a && q === b) ? 'soft' : 'sib';
 			lines.push([X(a), Z(a) - EDGE, X(a), lane, kind], [X(a), lane, X(b), lane, kind], [X(b), lane, X(b), Z(b) - EDGE, kind]);
 		}
+		// houses inside houses: each drawn as an outline round its people, the smaller inside the larger
+		const houseChain = (key?: string): string[] => {
+			const out: string[] = [];
+			for (let k = key, i = 0; k && fam[k] && i < 8; k = fam[k].in, i++) out.push(k);
+			return out;
+		};
+		const topCount = new Map<string, number>();
+		for (const id of ids) {
+			const c = houseChain(by.get(id)!.ex.family);
+			if (c.length) topCount.set(c[c.length - 1], (topCount.get(c[c.length - 1]) ?? 0) + 1);
+		}
+		const domTop = [...topCount].sort((a, b) => b[1] - a[1])[0]?.[0];
+		// whoever stands in the tree with no house of their own belongs to its largest house
+		const members = new Map<string, string[]>();
+		for (const id of ids) {
+			const c = houseChain(by.get(id)!.ex.family);
+			for (const k of c.length ? c : domTop ? [domTop] : []) members.set(k, [...(members.get(k) ?? []), id]);
+		}
+		const inside = (k: string) => (fam[k].in && members.has(fam[k].in!) ? fam[k].in! : '');
+		const heights = new Map<string, number>();
+		const height = (k: string, depth = 0): number => {
+			if (heights.has(k)) return heights.get(k)!;
+			let h = 0;
+			if (depth < 8) for (const c of members.keys()) if (inside(c) === k) h = Math.max(h, height(c, depth + 1) + 1);
+			heights.set(k, h);
+			return h;
+		};
+		for (const k of members.keys()) height(k);
+		const tops = [...members.keys()].filter((k) => !inside(k));
+		const marked: string[] = [...members].filter(([, m]) => m.length >= 2).map(([k]) => k);
+		const drawn = tops.length > 1 || marked.some((k) => inside(k) || [...members.keys()].some((c) => inside(c) === k));
+		const marks: HouseMark[] = [];
+		let bounds: [number, number, number, number] | null = null;
+		if (drawn) {
+			// each in its row: who stands beside whom, to leave the side of an outline that has a stranger on it at the middle of the gap
+			const rowOf = new Map<number, string[]>();
+			for (const id of ids) rowOf.set(gen.get(id)!, [...(rowOf.get(gen.get(id)!) ?? []), id]);
+			for (const r of rowOf.values()) r.sort((a, b) => X(a) - X(b));
+			const ZH = [0.9, 1.2, 1.7, 2.1];
+			for (const key of marked) {
+				const set = new Set(members.get(key)!);
+				const lv = height(key);
+				const extra = 0.28 * lv;
+				const rects: [number, number, number, number][] = [];
+				const body: [number, number, number, number][] = [];
+				const band = new Map<number, [number, number]>();
+				for (const id of set) {
+					const row = rowOf.get(gen.get(id)!)!;
+					const at = row.indexOf(id);
+					const near = (j: number) => (j >= 0 && j < row.length && Math.abs(X(row[j]) - X(id)) < cell * 1.6 ? row[j] : null);
+					const l = near(at - 1);
+					const r = near(at + 1);
+					// a side with another stand on it stops at the middle of the gap; a free side stands off by the level of the house
+					const left = X(id) - cell / 2 - (l ? 0 : extra);
+					const right = X(id) + cell / 2 + (r ? 0 : extra);
+					const zh = ZH[Math.min(lv, ZH.length - 1)];
+					rects.push([left, Z(id) - zh, right, Z(id) + zh]);
+					body.push([left, Z(id) - zh, right, Z(id) + zh]);
+					const g = gen.get(id)!;
+					const b = band.get(g);
+					band.set(g, b ? [Math.min(b[0], left), Math.max(b[1], right)] : [left, right]);
+				}
+				// rows one after another stand joined: the strip between them takes the wider of the two
+				const zh = ZH[Math.min(lv, ZH.length - 1)];
+				for (const [g, b] of band) {
+					const n = band.get(g + 1);
+					if (!n || GEN - 2 * zh <= 0) continue;
+					rects.push([Math.min(b[0], n[0]), g * GEN + zh, Math.max(b[1], n[1]), (g + 1) * GEN - zh]);
+				}
+				for (const [x1, z1, x2, z2] of outlineOf(rects)) lines.push([x1, z1, x2, z2, 'house']);
+				for (const r of rects) bounds = bounds ? [Math.min(bounds[0], r[0]), Math.min(bounds[1], r[1]), Math.max(bounds[2], r[2]), Math.max(bounds[3], r[3])] : [...r];
+				// its name stands at the top left of its outline; the largest house alone in a tree is named by the tree's own banner
+				if (tops.length === 1 && tops[0] === key) continue;
+				const first = [...body].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0];
+				const mine = [...set].map((id) => by.get(id)!.ex.nation);
+				const nation = mine.sort((a, b) => mine.filter((n) => n === b).length - mine.filter((n) => n === a).length)[0];
+				if (first) marks.push({ key, nation, x: first[0] + 0.3, z: first[1] + 0.14 });
+			}
+		}
 		const at = new Map<Unit, [number, number]>();
 		for (const u of list) at.set(u, [X(u.ex.id), Z(u.ex.id)]);
-		return { at, w: cols * cell, d: (gens - 1) * GEN, lines };
+		return { at, w: cols * cell, d: (gens - 1) * GEN, lines, houses: marks, bounds };
 	}
 
 	/** The open floor under the sort by clan: a section to a family, its stands set out as its tree and the tree drawn on the floor between them. */
@@ -1913,11 +2109,13 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const widths: number[] = [];
 		const sections: Section[] = [];
 		const lines: Line[] = [];
+		const places: FamilyPlace[] = [];
 		const trees = rows.map((row) => (row.units.length ? clanTree(row.units) : null));
-		const PAD_L = 1.7;
-		const PAD = 0.9;
-		const BACK_PAD = 1.5;
-		const FRONT_PAD = 1.3;
+		// the floor under a tree reaches past its outlines, so a house is never drawn off its stone
+		const PAD_L = trees.map((t) => Math.max(1.7, t?.bounds ? 0.6 - t.bounds[0] : 0));
+		const PAD = trees.map((t) => Math.max(0.9, t?.bounds ? t.bounds[2] - t.w + 0.6 : 0));
+		const BACK_PAD = trees.map((t) => Math.max(1.5, t?.bounds ? 0.6 - t.bounds[1] : 0));
+		const FRONT_PAD = trees.map((t) => Math.max(1.3, t?.bounds ? t.bounds[3] - t.d + 0.6 : 0));
 		const MAXW = 3 * ROOM_W + 2 * AISLE;
 		// fill a rank with sections left to right, then start the next behind it
 		const ranks: number[][] = [[]];
@@ -1925,7 +2123,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		rows.forEach((row, r) => {
 			const t = trees[r];
 			if (!t) return;
-			const w = t.w + PAD_L + PAD;
+			const w = t.w + PAD_L[r] + PAD[r];
 			if (ranks[ranks.length - 1].length && used + AISLE + w > MAXW) {
 				ranks.push([]);
 				used = 0;
@@ -1936,16 +2134,17 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		let front = FRONT - LOBBY;
 		for (const rank of ranks) {
 			if (!rank.length) continue;
-			const total = rank.reduce((sum, r) => sum + trees[r]!.w + PAD_L + PAD, 0) + (rank.length - 1) * AISLE;
-			const depth = Math.max(...rank.map((r) => trees[r]!.d)) + BACK_PAD + FRONT_PAD;
+			const total = rank.reduce((sum, r) => sum + trees[r]!.w + PAD_L[r] + PAD[r], 0) + (rank.length - 1) * AISLE;
+			const depth = Math.max(...rank.map((r) => trees[r]!.d + BACK_PAD[r] + FRONT_PAD[r]));
 			let x0 = -total / 2;
 			for (const r of rank) {
 				const t = trees[r]!;
-				const w = t.w + PAD_L + PAD;
-				const d = t.d + BACK_PAD + FRONT_PAD;
+				const w = t.w + PAD_L[r] + PAD[r];
+				const d = t.d + BACK_PAD[r] + FRONT_PAD[r];
 				const back = front - d;
-				for (const [u, [x, z]] of t.at) slots.set(u, new THREE.Vector3(x0 + PAD_L + x, ROW_Y[0], back + BACK_PAD + z));
-				for (const [x1, z1, x2, z2, kind] of t.lines) lines.push([x0 + PAD_L + x1, back + BACK_PAD + z1, x0 + PAD_L + x2, back + BACK_PAD + z2, kind]);
+				for (const [u, [x, z]] of t.at) slots.set(u, new THREE.Vector3(x0 + PAD_L[r] + x, ROW_Y[0], back + BACK_PAD[r] + z));
+				for (const [x1, z1, x2, z2, kind] of t.lines) lines.push([x0 + PAD_L[r] + x1, back + BACK_PAD[r] + z1, x0 + PAD_L[r] + x2, back + BACK_PAD[r] + z2, kind]);
+				for (const m of t.houses) places.push({ family: m.key, nation: m.nation, x: x0 + PAD_L[r] + m.x, y: ROW_Y[0], z: back + BACK_PAD[r] + m.z, r, owner: false });
 				rooms[r] = { en: rows[r].en, ko: rows[r].ko, x: x0, z: back, w, d, count: rows[r].units.length };
 				spots[r] = [x0 + 0.62, ROW_Y[0], back + 0.5];
 				widths[r] = t.w;
@@ -1961,7 +2160,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				widths[r] = 0;
 			}
 		});
-		return { slots, rooms, spots, widths, sections, lines };
+		return { slots, rooms, spots, widths, sections, lines, places };
 	}
 	/** Where everything stands on the open floor under a sort. */
 	const placeFloor = (rows: Row[], so: GallerySort): Placement => (so === 'clan' && cfg.kin ? placeClan(rows) : placeMuseum(rows, so));
@@ -2065,7 +2264,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		if (layout === 'museum') frameRooms(P.rooms);
 		else frameRows(rows, widths);
 		frameBoard();
-		const places = next === 'nation' || next === 'owner' ? familyPlaces(rows, next) : [];
+		const places = next === 'nation' || next === 'owner' ? familyPlaces(rows, next) : (P.places ?? []);
 		if (jump) {
 			paintTitles(rows, P.spots);
 			placePlaques(places);
@@ -2176,18 +2375,33 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	/** A family tree's lines, let into the floor: brass for descent, a double line of red lacquer for a marriage. */
 	let wedMat: THREE.MeshStandardMaterial | null = null;
+	let houseMat: THREE.MeshStandardMaterial | null = null;
 	function layLines(lines: Line[]): void {
 		if (!lines.length) return;
 		wedMat ??= new THREE.MeshStandardMaterial({ color: '#b3202a', roughness: 0.35, metalness: 0.2 });
 		wedMat.userData.owned = true;
+		// a house's outline is pale stone-white, to read apart from the brass of descent and the red of marriage
+		houseMat ??= new THREE.MeshStandardMaterial({ color: '#efe6cf', roughness: 0.4, metalness: 0.1 });
+		houseMat.userData.owned = true;
 		const y = ROW_Y[0] + 0.016;
 		for (const [x1, z1, x2, z2, kind] of lines) {
 			const flat = Math.abs(z2 - z1) < 1e-6;
 			const len = flat ? Math.abs(x2 - x1) : Math.abs(z2 - z1);
 			const cx = (x1 + x2) / 2;
 			const cz = (z1 + z2) / 2;
-			const T = kind === 'descent' ? 0.055 : kind === 'sib' ? 0.035 : kind === 'soft' ? 0.04 : 0.032;
-			const mat = kind === 'wed' ? wedMat : stand.brass;
+			const T = kind === 'descent' ? 0.055 : kind === 'sib' ? 0.035 : kind === 'soft' ? 0.04 : kind === 'far' ? 0.06 : kind === 'house' ? 0.05 : 0.032;
+			const mat = kind === 'wed' ? wedMat : kind === 'house' ? houseMat : stand.brass;
+			if (kind === 'far') {
+				// descent that is not from a parent: round dots, close set
+				const n = Math.max(1, Math.round(len / 0.2));
+				const step = n > 1 ? len / n : 0;
+				for (let i = 0; i <= (n > 1 ? n : 0); i++) {
+					const t = n > 1 ? -len / 2 + i * step : 0;
+					const mesh = flat ? slab(partitions, mat, cx + t, y, cz, T, 0.012, T) : slab(partitions, mat, cx, y, cz + t, T, 0.012, T);
+					mesh.castShadow = false;
+				}
+				continue;
+			}
 			if (kind === 'soft') {
 				// a broken line: short bars with gaps, a bar at each end
 				const n = Math.max(1, Math.round((len + 0.14) / 0.36));

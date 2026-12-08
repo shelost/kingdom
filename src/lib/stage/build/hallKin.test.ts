@@ -31,4 +31,24 @@ describe('the hall reads kin and groups from the wiki', () => {
 		expect(groups.every((g) => g.members.length >= 2)).toBe(true);
 		expect(groups.find((g) => g.id === 'threeunifiers')?.members).toEqual(expect.arrayContaining(['chunchu', 'yushin']));
 	});
+
+	it('ties Haemosu’s two sons, Utae’s marriage and the descent that is not from a father', () => {
+		const clan = ['haemosu', 'haeburu', 'jumong', 'geumwa', 'utae', 'sosuno', 'biryu', 'onjo', 'kingmu', 'euija', 'gunchogo', 'gwanggeto', 'yeongnyu', 'bojang'];
+		const k = castKin(clan);
+		// Hae Buru is Haemosu's son and Gumwa's father
+		expect(k.parents.haeburu).toEqual(['haemosu']);
+		expect(k.parents.geumwa).toEqual(['haeburu']);
+		// Biryu is Utae's and Sosuno's, not Jumong's; Onjo is Jumong's and Sosuno's
+		expect(k.parents.biryu).toEqual(expect.arrayContaining(['utae', 'sosuno']));
+		expect(k.parents.biryu).not.toContain('jumong');
+		expect(k.parents.onjo).toEqual(expect.arrayContaining(['jumong', 'sosuno']));
+		expect(k.spouses.some(([a, b]) => [a, b].sort().join() === 'sosuno,utae')).toBe(true);
+		expect(k.spouses.some(([a, b]) => [a, b].sort().join() === 'jumong,sosuno')).toBe(true);
+		// a grandson with no named parents, and kings many generations on, are descendants and not sons
+		expect(k.far).toEqual(expect.arrayContaining([['utae', 'haeburu'], ['kingmu', 'onjo'], ['gunchogo', 'onjo'], ['gwanggeto', 'jumong'], ['yeongnyu', 'jumong']]));
+		expect(k.parents.kingmu ?? []).not.toContain('onjo');
+		// Euija is Mu's son, so only Mu is tied to Onjo by a dotted line
+		expect(k.parents.euija).toEqual(['kingmu']);
+		expect(k.far.some(([y]) => y === 'euija')).toBe(false);
+	});
 });
