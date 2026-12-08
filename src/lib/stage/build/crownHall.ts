@@ -13,6 +13,7 @@ import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairp
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
+import { jadeBelt, jadeWhip, pasaPagoda } from './relicTreasures';
 import { crimsonWarrant } from './relicUnderworld';
 import { dokkaebiGamtu } from './attireHats';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
@@ -1583,6 +1584,64 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: goldenRuler
 	},
 	{
+		id: 'jade-belt',
+		unique: true,
+		nation: 'silla',
+		category: 'gold',
+		mount: 'floor',
+		rank: 1,
+		en: 'Jade Belt of Jinpyeong',
+		ko: '진평왕의 천사옥대 (天賜玉帶)',
+		status: 'recorded',
+		date: '579, the first year of King Jinpyeong',
+		size: 'Ten spans round; sixty-two plaques',
+		where: 'Samguk Yusa 1, 天賜玉帶: an angel came down to the palace in the king’s first year and gave him a jade belt from the Lord on High (上皇); sixty-two plaques (鈒帶六十二). Samguk Sagi 12: King Gyeongsun gave it to Wang Geon in 937. The form follows Silla’s excavated gold belts, done in jade, and is the hall’s',
+		note: 'Laid out for a rite on black lacquer: a band of dark leather with sixty-two square jade plaques, each in a thin gold frame, a gold buckle, and the hanging pendants every Silla king’s belt carried: gold chains ending in comma-shaped jades, a fish, a leaf.',
+		look: ['Sixty-two jade squares, the record’s count', 'Pendants on gold chains, as on the gold belts from the tombs', 'Worn only at the rites of Heaven and the ancestral temple'],
+		story: 'One of Silla’s three treasures, with Hwangnyongsa’s great Buddha and its nine-storey pagoda. Goguryeo is said to have given up a war on Silla when it heard of them. A gift from heaven to the kingdom that will end the wars, worn by the father of Seondeok, and handed at the very end to the king who unites the land again.',
+		yaw: 0.15,
+		make: jadeBelt
+	},
+	{
+		id: 'jade-whip',
+		unique: true,
+		nation: 'goguryeo',
+		category: 'gold',
+		mount: 'sword',
+		rest: 0.1,
+		rank: 2,
+		en: 'Jade Whip of Jumong',
+		ko: '주몽의 옥편 (玉鞭)',
+		status: 'recorded',
+		date: 'The founding myth',
+		size: 'Grip 46 cm; the lash about as long again',
+		where: 'Yi Gyu-bo, the Lay of King Dongmyeong (東明王篇, 1193), quoting the old Samguk-sa now lost: when the flood stood over Songyang’s city, the king drew a line across the water with his jade whip (以玉鞭畫水) and the water went down. The form is the hall’s',
+		note: 'A rider’s whip: a grip of pale green jade carved in bamboo joints, gold ferrules at both ends, a gold ring at the butt with a red silk cord and tassel, and a lash of braided rawhide.',
+		look: ['Jade carved in bamboo joints', 'The red cord, Jumong’s colour', 'A horseman’s whip, not a sceptre: he rules from the saddle'],
+		story: 'Jumong does not win Songyang’s submission with an army. He makes heaven rain on Biryu for seven days, and when Songyang’s people beg, he lays the whip on the flood and it falls. The founder commands the water with what he rides with.',
+		yaw: 0.05,
+		make: jadeWhip
+	},
+	{
+		id: 'pasa-pagoda',
+		unique: true,
+		nation: 'gaya',
+		category: 'heritage',
+		mount: 'floor',
+		rank: 3,
+		en: 'Pasa stone pagoda of Heo Hwang-ok',
+		ko: '허황옥의 파사석탑 (婆娑石塔)',
+		status: 'standing',
+		date: 'AD 48, by the Samguk Yusa’s count',
+		size: 'About a metre; five storeys',
+		where: 'Samguk Yusa 3, 金官城婆娑石塔: four-sided, five storeys, of a strange faintly red stone, brought on the queen’s ship from Ayuta to still the waves. Its worn remains stand at Heo Hwang-ok’s tomb in Gimhae (Gyeongsangnam-do Cultural Heritage). The hall shows it whole',
+		note: 'Five storeys of reddish stone speckled pale, each a body stone and a flat roof stone stepping in, on a broad base. The record says the sea would not let her ship pass until the pagoda was loaded, and then it carried her across.',
+		look: ['Reddish stone with pale flecks, as the record says (赤斑色)', 'Four-sided, five storeys', 'Small enough to load on a ship'],
+		story: 'The queen who came by sea from the far south-west brings a stone to make the sea lie down. Gaya keeps it at her grave. It stands beside the ships of Hall V in the telling: what she carried, not what carried her.',
+		yaw: 0.3,
+		make: pasaPagoda
+	},
+	{
 		id: 'chunchu-daegeum',
 		unique: true,
 		nation: 'silla',
@@ -2252,6 +2311,9 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'jumong-bow': { tier: 'relic', owner: 'jumong' },
 	'chunji-band': { tier: 'relic', owner: 'chunji' },
 	'golden-ruler': { tier: 'relic', owner: 'hyukgose' },
+	'jade-belt': { tier: 'relic', owner: 'jinpyung' },
+	'jade-whip': { tier: 'relic', owner: 'jumong' },
+	'pasa-pagoda': { tier: 'relic', owner: 'heohwangok' },
 	chunbono: { tier: 'relic', owner: 'gujincheon' },
 	// items
 	'silla-butterfly': { tier: 'item', owner: 'chunchu' },
@@ -2324,6 +2386,8 @@ const OWNERS: Record<string, { en: string; ko: string }> = {
 	xuerengui: { en: 'White Tiger II · Xue Rengui', ko: '백호 설인귀' },
 	haemosu: { en: 'Haemosu', ko: '해모수' },
 	jumong: { en: 'Jumong', ko: '주몽' },
+	jinpyung: { en: 'King Jinpyeong', ko: '진평왕' },
+	heohwangok: { en: 'Heo Hwang-ok', ko: '허황옥' },
 	chunji: { en: 'Chunji, the Heavenly King', ko: '천지왕' },
 	kangrim: { en: 'Kangrim', ko: '강림' },
 	haewonmek: { en: 'Haewonmek', ko: '해원맥' },

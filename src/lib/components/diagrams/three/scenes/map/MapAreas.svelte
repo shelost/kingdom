@@ -1,0 +1,211 @@
+<script lang="ts">
+	/**
+	 * Ground the Military layer tints: a battlefield in old blood with a faint hatch (the Hwangsan
+	 * Plain, Jupil Mountain), the Liao marsh in reed olive, a ford's shallows and a landing shore in
+	 * river teal. Each is a disc laid on the relief, soft at its rim, so it reads as ground, not a
+	 * sticker. Rebuilt only when the ground under it changes.
+	 */
+	import { T, useThrelte } from '@threlte/core';
+	import { BufferAttribute, BufferGeometry, Color, DoubleSide, ShaderMaterial } from 'three';
+	import { onDestroy } from 'svelte';
+
+	type Tint = 'battle' | 'marsh' | 'ford' | 'shore';
+	let {
+		areas,
+		strips = [],
+		ground,
+		up
+	}: {
+		/** Each area's centre on the world plane, radius in world units, and tint. */
+		areas: { key: string; c: [number, number]; r: number; tint: Tint }[];
+		/** A pass's road: a dark band laid on the ground along world x, z points, `w` its half-width, the road dashed down its middle. */
+		strips?: { key: string; pts: [number, number][]; w: number; warned: boolean }[];
+		/** World height of the drawn ground at a world x, z. A new function means the ground moved. */
+		ground: (wx: number, wz: number) => number;
+		/** How far over the ground the disc floats, against flicker. */
+		up: number;
+	} = $props();
+
+	const { invalidate } = useThrelte();
+
+	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number }> = {
+		battle: { color: '#9a2414', alpha: 0.5, hatch: 1 },
+		marsh: { color: '#6b7a2c', alpha: 0.45, hatch: 0.5 },
+		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
+		shore: { color: '#3cc0c0', alpha: 0.4, hatch: 0 }
+	};
+
+	const mats = new Map<Tint, ShaderMaterial>();
+	function matFor(t: Tint): ShaderMaterial {
+		let m = mats.get(t);
+		if (m) return m;
+		const look = LOOK[t];
+		m = new ShaderMaterial({
+			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch } },
+			vertexShader: /* glsl */ `
+				attribute float rr;
+				attribute vec2 flat2;
+				varying float vR;
+				varying vec2 vFlat;
+				void main() {
+					vR = rr;
+					vFlat = flat2;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+				}
+			`,
+			fragmentShader: /* glsl */ `
+				uniform vec3 color;
+				uniform float alpha;
+				uniform float hatch;
+				varying float vR;
+				varying vec2 vFlat;
+				void main() {
+					float body = 1.0 - smoothstep(0.55, 1.0, vR);
+					float edge = smoothstep(0.78, 0.9, vR) * (1.0 - smoothstep(0.9, 1.0, vR));
+					/* diagonal hatching, a fixed count across the disc */
+					float h = step(0.62, fract((vFlat.x + vFlat.y) * 7.0)) * hatch;
+					float a = alpha * (body * (0.75 + 0.25 * h) + edge * 0.6);
+					gl_FragColor = vec4(mix(color, color * 0.55, h * 0.6), a);
+				}
+			`,
+			transparent: true,
+			depthWrite: false,
+			side: DoubleSide,
+			toneMapped: false
+		});
+		mats.set(t, m);
+		return m;
+	}
+
+	const RINGS = 10;
+	const SEGS = 40;
+	const built = $derived.by(() =>
+		areas.map((a) => {
+			const n = (RINGS + 1) * SEGS;
+			const pos = new Float32Array(n * 3);
+			const rr = new Float32Array(n);
+			const flat = new Float32Array(n * 2);
+			for (let i = 0; i <= RINGS; i++) {
+				const f = i / RINGS;
+				for (let j = 0; j < SEGS; j++) {
+					const t = (j / SEGS) * Math.PI * 2;
+					const x = a.c[0] + Math.cos(t) * a.r * f;
+					const z = a.c[1] + Math.sin(t) * a.r * f;
+					const v = i * SEGS + j;
+					pos.set([x, ground(x, z) + up, z], v * 3);
+					rr[v] = f;
+					flat.set([Math.cos(t) * f, Math.sin(t) * f], v * 2);
+				}
+			}
+			const idx: number[] = [];
+			for (let i = 0; i < RINGS; i++)
+				for (let j = 0; j < SEGS; j++) {
+					const a0 = i * SEGS + j;
+					const a1 = i * SEGS + ((j + 1) % SEGS);
+					const b0 = a0 + SEGS;
+					const b1 = a1 + SEGS;
+					idx.push(a0, b0, a1, a1, b0, b1);
+				}
+			const g = new BufferGeometry();
+			g.setAttribute('position', new BufferAttribute(pos, 3));
+			g.setAttribute('rr', new BufferAttribute(rr, 1));
+			g.setAttribute('flat2', new BufferAttribute(flat, 2));
+			g.setIndex(idx);
+			g.computeBoundingSphere();
+			return { key: a.key, geo: g, mat: matFor(a.tint) };
+		})
+	);
+	$effect(() => {
+		const list = built;
+		invalidate();
+		return () => list.forEach((b) => b.geo.dispose());
+	});
+	onDestroy(() => mats.forEach((m) => m.dispose()));
+
+	const stripMat = (warned: boolean) =>
+		new ShaderMaterial({
+			uniforms: { warned: { value: warned ? 1 : 0 } },
+			vertexShader: /* glsl */ `
+				attribute vec2 sv;
+				varying vec2 vS;
+				void main() {
+					vS = sv;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+				}
+			`,
+			fragmentShader: /* glsl */ `
+				uniform float warned;
+				varying vec2 vS;
+				void main() {
+					/* vS.x runs along the road in half-widths, vS.y across it, −1 to 1 */
+					float across = abs(vS.y);
+					float band = 1.0 - smoothstep(0.55, 1.0, across);
+					float ends = smoothstep(0.0, 2.0, vS.x) ;
+					vec3 dark = mix(vec3(0.09, 0.06, 0.04), vec3(0.24, 0.04, 0.02), warned);
+					float road = (1.0 - smoothstep(0.08, 0.16, across)) * step(0.45, fract(vS.x * 0.25));
+					vec3 lit = mix(vec3(0.95, 0.86, 0.68), vec3(1.0, 0.55, 0.42), warned);
+					vec3 c = mix(dark, lit, road);
+					gl_FragColor = vec4(c, max(band * 0.62, road * 0.95) * ends);
+				}
+			`,
+			transparent: true,
+			depthWrite: false,
+			side: DoubleSide,
+			toneMapped: false
+		});
+	const stripMats = [stripMat(false), stripMat(true)];
+	onDestroy(() => stripMats.forEach((m) => m.dispose()));
+	const builtStrips = $derived.by(() =>
+		strips
+			.filter((s) => s.pts.length > 1)
+			.map((s) => {
+				const n = s.pts.length;
+				const pos = new Float32Array(n * 2 * 3);
+				const sv = new Float32Array(n * 2 * 2);
+				let run = 0;
+				for (let i = 0; i < n; i++) {
+					const [x, z] = s.pts[i];
+					const [px, pz] = s.pts[Math.max(0, i - 1)];
+					const [nx, nz] = s.pts[Math.min(n - 1, i + 1)];
+					const dx = nx - px;
+					const dz = nz - pz;
+					const len = Math.hypot(dx, dz) || 1;
+					const ox = (-dz / len) * s.w;
+					const oz = (dx / len) * s.w;
+					if (i) run += Math.hypot(x - s.pts[i - 1][0], z - s.pts[i - 1][1]) / s.w;
+					for (const [k, side] of [[0, -1], [1, 1]] as const) {
+						const wx = x + ox * side;
+						const wz = z + oz * side;
+						pos.set([wx, ground(wx, wz) + up * 1.5, wz], (i * 2 + k) * 3);
+						sv.set([run, side], (i * 2 + k) * 2);
+					}
+				}
+				/* fade in at both ends: `ends` reads the distance from the nearer end */
+				const total = run;
+				for (let i = 0; i < n * 2; i++) sv[i * 2] = Math.min(sv[i * 2], total - sv[i * 2]);
+				const idx: number[] = [];
+				for (let i = 0; i < n - 1; i++) {
+					const a = i * 2;
+					idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+				}
+				const g = new BufferGeometry();
+				g.setAttribute('position', new BufferAttribute(pos, 3));
+				g.setAttribute('sv', new BufferAttribute(sv, 2));
+				g.setIndex(idx);
+				g.computeBoundingSphere();
+				return { key: s.key, geo: g, mat: stripMats[s.warned ? 1 : 0] };
+			})
+	);
+	$effect(() => {
+		const list = builtStrips;
+		invalidate();
+		return () => list.forEach((b) => b.geo.dispose());
+	});
+</script>
+
+{#each built as b (b.key)}
+	<T.Mesh geometry={b.geo} material={b.mat} renderOrder={6} />
+{/each}
+{#each builtStrips as b (b.key)}
+	<T.Mesh geometry={b.geo} material={b.mat} renderOrder={6} />
+{/each}

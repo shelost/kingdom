@@ -68,6 +68,35 @@ export const FORT_IDS = new Set([
 	'radiance', 'nangbi', 'maeso', 'daeya', 'amak', 'ungjin', 'juryu', 'imjon', 'gwansan', 'danghang'
 ]);
 
+/**
+ * How much each fortress weighs in the wars, so the map can show it: 1, a fortress a war turned on
+ * (its name on a plaque, its 3D model largest); 2, one the record names in a campaign; 3, the rest.
+ * `note` is why, from the record (Samguk Sagi unless said), shown on hover.
+ */
+export const FORT_RANK: Record<string, { rank: 1 | 2 | 3; note?: string }> = {
+	yodong: { rank: 1, note: 'Liaodong Fortress, the heart of Goguryeo’s west. It held against Sui in 612 and fell to Taizong in 645.' },
+	ansi: { rank: 1, note: 'Held against Taizong through the summer of 645. When it would not fall, the Tang army turned for home.' },
+	sinseong: { rank: 1, note: 'The New Fortress, the north-west gate on the road to Pyongyang. Its fall in 667 opened the road.' },
+	daeya: { rank: 1, note: 'Silla’s western bastion. It fell to Baekje in 642 and Chunchu’s daughter died in it; from that grief came his road to Pyongyang and to Tang.' },
+	gwansan: { rank: 1, note: 'Where King Seong of Baekje was taken and beheaded in 554. Baekje and Silla were enemies from that day.' },
+	juryu: { rank: 1, note: 'The seat of the Baekje restoration, 661–663. Its fall after the White River ended Baekje.' },
+	maeso: { rank: 1, note: 'Where Silla broke Li Jinxing’s army in 675 and took 30,380 horses: the war with Tang turned here.' },
+	baegam: { rank: 2, note: 'Baegam, Liaodong’s white-rock fortress; surrendered to Taizong in 645.' },
+	gaemo: { rank: 2, note: 'Gaemo, the first fortress Taizong’s army took in 645.' },
+	bisa: { rank: 2, note: 'Bisa on its sea cliff at the tip of Liaodong; taken from the sea by Zhang Liang’s fleet in 645.' },
+	geonan: { rank: 2, note: 'Geonan, the southern fortress of Liaodong that held in 645.' },
+	hwando: { rank: 2, note: 'The mountain fortress over the old capital; sacked by Wei in 244 and by Former Yan in 342.' },
+	gungnae: { rank: 2, note: 'Goguryeo’s walled capital from AD 3 until the move to Pyongyang in 427.' },
+	ungjin: { rank: 2, note: 'Baekje’s capital 475–538, after Hanseong fell; Tang’s commandery seat after 660.' },
+	imjon: { rank: 2, note: 'Where Heukchi Sangji held for the Baekje restoration, 660–663.' },
+	nangbi: { rank: 2, note: 'Taken in 629, when the young Yushin rode alone into the Goguryeo line three times.' },
+	danghang: { rank: 2, note: 'Silla’s harbour fortress on the west sea, its one door to Tang; Goguryeo and Baekje struck at it in 643.' },
+	amak: { rank: 2, note: 'Where Baekje’s attack failed in 602, and the hwarang Gwisan and Chuhang died keeping the lesson of the five commandments.' },
+	buyeo_fort: { rank: 2, note: 'Buyeo Fortress, the north end of the Western Wall.' },
+	chek_fort: { rank: 3 },
+	radiance: { rank: 3 }
+};
+
 /** Sub-sites that wait for a close view on the map, though their parent city shows from afar. */
 export const SUB_SITE_IDS = new Set([
 	'virtuous_flowers', 'gudeurae', 'gibeolpo', 'geumsansa', 'hwangsan',
@@ -96,6 +125,10 @@ export type Pass = {
 	/** Years it matters, for the timeline; open-ended without. */
 	from?: number;
 	to?: number;
+	/** The road through it (a pass or a valley), drawn on the ground as a dark cut. Approx, along the modern road. */
+	corridor?: LonLat[];
+	/** Ground it covers, tinted: a battlefield, a marsh, a ford's shallows, a landing shore. `km` is its radius. */
+	area?: { km: number; tint: 'battle' | 'marsh' | 'ford' | 'shore' };
 };
 const SEONGCHUNG = 'Seongchung, from prison, 656: “By land, let them not pass Chimhyeon; by water, let their ships not reach the shore at Gibeolpo.” Heungsu, from exile, 660: “Hold the White River and the Charcoal Pass.”';
 export const PASSES: Pass[] = [
@@ -106,6 +139,7 @@ export const PASSES: Pass[] = [
 		at: [127.43, 36.3],
 		sure: 'approx',
 		kind: 'pass',
+		corridor: [[127.31, 36.33], [127.38, 36.315], [127.43, 36.3], [127.5, 36.3], [127.58, 36.305]],
 		note: 'Baekje’s eastern door. The record glosses Heungsu’s Charcoal Pass (炭峴) as Seongchung’s Chimhyeon (沈峴): one pass, two names. In 660 Silla’s army walks through it unopposed. Where it was is argued; the Daejeon–Okcheon road is the leading reading.',
 		warned: SEONGCHUNG,
 		wiki: 'tanhyeon'
@@ -117,6 +151,7 @@ export const PASSES: Pass[] = [
 		at: [126.66, 36.02],
 		sure: 'approx',
 		kind: 'shore',
+		area: { km: 7, tint: 'shore' },
 		note: 'The Geum’s mouth, where a fleet must come in to reach Sabi. The record glosses the White River as Gibeolpo. In 660 Su Dingfang lands here on the mudflats and wins in a day; in 676 Silla’s last sea fight with Tang is fought on the same water.',
 		warned: SEONGCHUNG,
 		wiki: 'baekgang'
@@ -128,6 +163,7 @@ export const PASSES: Pass[] = [
 		at: [129.087, 35.8705],
 		sure: 'approx',
 		kind: 'gorge',
+		corridor: [[129.045, 35.878], [129.087, 35.8705], [129.125, 35.862]],
 		note: 'Yeogeun-gok under Obongsan, a day west of the capital. In 636 Queen Seondeok hears frogs croaking at the Jade Gate Pond in winter and sends two thousand men straight here, where five hundred Baekje soldiers lie hidden (Samguk Yusa).',
 		warned: 'Queen Seondeok, 636: white frogs, angry at the Jade Gate in winter.',
 		wiki: 'jade_gate_valley'
@@ -139,6 +175,7 @@ export const PASSES: Pass[] = [
 		at: [128.095, 36.785],
 		sure: 'record',
 		kind: 'pass',
+		corridor: [[128.2, 36.72], [128.14, 36.76], [128.095, 36.785], [128.06, 36.83], [128.02, 36.87]],
 		note: 'Haneuljae, the first road Silla cut over the Sobaek range (Samguk Sagi, 156). Whoever held it held the way from the Han basin down into Silla.'
 	},
 	{
@@ -148,6 +185,7 @@ export const PASSES: Pass[] = [
 		at: [128.43, 36.865],
 		sure: 'record',
 		kind: 'pass',
+		corridor: [[128.36, 36.97], [128.4, 36.91], [128.43, 36.865], [128.48, 36.855], [128.54, 36.86]],
 		note: 'Jungnyeong, opened two years after Gyerip (Samguk Sagi, 158); the road Silla took north to the Han. Goguryeo wanted it back: Ondal swore in 590 not to come home until the land west of it was Goguryeo’s again.'
 	},
 	{
@@ -157,6 +195,7 @@ export const PASSES: Pass[] = [
 		at: [127.997, 36.217],
 		sure: 'approx',
 		kind: 'pass',
+		corridor: [[128.11, 36.14], [128.05, 36.19], [127.997, 36.217], [127.93, 36.2], [127.84, 36.18]],
 		note: 'The low gap between Baekje’s east and Silla’s west, the way armies took to Gwansan.'
 	},
 	{
@@ -166,6 +205,7 @@ export const PASSES: Pass[] = [
 		at: [125.66, 39.6],
 		sure: 'approx',
 		kind: 'ford',
+		area: { km: 8, tint: 'ford' },
 		note: 'The Cheongcheon at Anju, the usual reading of the Salsu. In 612 Eulji Mundeok lets the Sui army cross, then catches it half over on the way back; of 305,000, 2,700 reach the Liao (Samguk Sagi).',
 		wiki: 'salsu',
 		to: 700
@@ -177,6 +217,7 @@ export const PASSES: Pass[] = [
 		at: [122.83, 41.98],
 		sure: 'approx',
 		kind: 'ford',
+		area: { km: 7, tint: 'ford' },
 		note: 'A ford on the upper Liao near Xinmin. In 645 Li Shiji feints at Huaiyuan and crosses here in the night, behind Goguryeo’s watch.',
 		wiki: 'tongding',
 		from: 600,
@@ -189,6 +230,7 @@ export const PASSES: Pass[] = [
 		at: [122.55, 41.45],
 		sure: 'approx',
 		kind: 'ford',
+		area: { km: 30, tint: 'marsh' },
 		note: 'Two hundred li of reed and mud on the lower Liao, Goguryeo’s moat. Taizong’s army bridges it with earth in 645 and has to bridge it again on the way home in the snow.',
 		wiki: 'huaiyuan',
 		from: 590,
@@ -201,6 +243,7 @@ export const PASSES: Pass[] = [
 		at: [122.93, 40.82],
 		sure: 'approx',
 		kind: 'gorge',
+		area: { km: 9, tint: 'battle' },
 		note: 'The hills outside Ansi. In 645 the relief army of 150,000 under Go Yeonsu is drawn onto the plain here and broken; Taizong renames the mountain for the day he halted his carriage.',
 		wiki: 'jupil',
 		from: 600,
@@ -213,6 +256,7 @@ export const PASSES: Pass[] = [
 		at: [127.214, 36.205],
 		sure: 'approx',
 		kind: 'gorge',
+		area: { km: 6, tint: 'battle' },
 		note: 'The plain past the Charcoal Pass where Gyebaek’s five thousand made their stand in 660, four fights won and the fifth lost, once Silla was already through the door Seongchung warned of.',
 		wiki: 'hwangsan',
 		from: 600,

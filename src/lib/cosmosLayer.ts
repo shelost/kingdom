@@ -2507,13 +2507,17 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 				if (n) ctx.lineTo(fx, fy);
 				else ctx.moveTo(fx, fy);
 			});
-			ctx.globalAlpha = light ? 0.62 : 0.75;
-			ctx.strokeStyle = pal.river;
-			ctx.lineWidth = 4.4 * hair;
+			/* a dark casing first, so a river reads on any kingdom's colour, then the water, then its bright core */
+			ctx.globalAlpha = light ? 0.5 : 0.7;
+			ctx.strokeStyle = light ? '#0e2a44' : '#06121f';
+			ctx.lineWidth = 7.4 * hair;
 			ctx.stroke();
-			ctx.globalAlpha = light ? 0.95 : 0.98;
-			ctx.strokeStyle = light ? '#3d8ec9' : '#8ec4ea';
-			ctx.lineWidth = 2.2 * hair;
+			ctx.globalAlpha = 1;
+			ctx.strokeStyle = light ? '#2f86c8' : '#3a9be0';
+			ctx.lineWidth = 4.6 * hair;
+			ctx.stroke();
+			ctx.strokeStyle = light ? '#8fd0ff' : '#b8e4ff';
+			ctx.lineWidth = 1.8 * hair;
 			ctx.stroke();
 		}
 		ctx.restore();
