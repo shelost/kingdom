@@ -7,8 +7,8 @@
 	 * and the myth stations. Realm and place labels ride the relief in the DOM. With
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
-	import { holdingsAt, hojokBox, hojokMarks, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
 	import { districtsAt } from '$lib/districts';
+	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -49,8 +49,12 @@
 	import MapLine from './MapLine.svelte';
 	import PeakGlow from './PeakGlow.svelte';
 	import MODERN from '$lib/data/modern-map.json';
-	import { FORT_IDS, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
+	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
+	import MapForts from './MapForts.svelte';
+	import MapAreas from './MapAreas.svelte';
+	import BorderWalls from './BorderWalls.svelte';
+	import SkyRope from './SkyRope.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
@@ -389,15 +393,15 @@
 	 * palaces here, only the gods who keep a place on the earth, standing on the real
 	 * ground: Habek up the Amnok toward Taebek and his three daughters (Yuhwa, Hwonhwa, Wihwa)
 	 * downstream, Ungnyeo on Taebek, the sea kings off the two coasts, Sulmun wading off
-	 * Jeju, the Lady of the Right View on Mount Gaya, the three mountain goddesses at
-	 * their cave in the gorge where their mountains' valleys meet, and Haemosu flying
+	 * Jeju, the Lady of the Right View on Mount Gaya, the three mountain goddesses each
+	 * on her own mountain, Talhae on Mt. Toham, and Haemosu flying
 	 * over Buyeo in his sun-chariot. The wider the frame, the fewer stay, so they do not
 	 * pile on one peninsula.
 	 */
 	/** Goguryeo's five maidens, centre, east, south, west, north. */
 	const FIVE_MAIDENS = ['hwangnyeo', 'cheongnyeo', 'jeongnyeo', 'baengnyeo', 'heungnyeo'];
 	const EARTH_GODS: Record<Exclude<CosmosScope, 'cosmos'>, string[]> = {
-		samhan: ['haemosu', 'habek', 'yuhwa', 'hwahye', 'wihye', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', ...FIVE_MAIDENS],
+		samhan: ['haemosu', 'habek', 'yuhwa', 'hwahye', 'wihye', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', 'talhae', ...FIVE_MAIDENS],
 		sphere: ['haemosu', 'habek', 'yuhwa', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'narim'],
 		world: ['haemosu', 'dragonking', 'rabbitking', 'habek']
 	};
@@ -410,7 +414,7 @@
 		 * it shrinks on the ground (growing a little on screen), so the gods do not bury the sites.
 		 */
 		const near = (1 / Math.max(1, kit.zoom.k)) ** 0.8;
-		const height = fitWidth * (scope === 'samhan' ? 0.16 : scope === 'sphere' ? 0.12 : 0.09) * near;
+		const height = fitWidth * (scope === 'samhan' ? 0.125 : scope === 'sphere' ? 0.1 : 0.075) * near;
 		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
@@ -450,11 +454,17 @@
 		put('sulmun', wading(126.1, 33.22, 0));
 		/* Jeonggyeon Moju on Gayasan's summit, Sangwangbong */
 		put('jeonggyeon', at(128.1208, 35.8231));
-		/* the cave where the three valleys meet: each sister stands toward her own mountain */
-		const one = scope !== 'samhan';
-		put('narim', atPlace('steam_cavern', one ? 0 : h * 0.24, one ? 0 : h * 0.1));
-		put('golhwa', atPlace('steam_cavern', -h * 0.24, -h * 0.08));
-		put('hyulle', atPlace('steam_cavern', -h * 0.04, h * 0.22));
+		/*
+		 * Each of the three goddesses on her own mountain (Samguk Sagi's three great rites: Narim in the
+		 * capital, Golhwa at Yeongcheon, Hyeollye toward Cheongdo); on the Ecumene, Narim alone for the three.
+		 */
+		if (scope === 'samhan') {
+			put('narim', at(129.2386, 35.8325), { scale: LOCAL });
+			put('golhwa', at(128.943, 35.958), { scale: LOCAL });
+			put('hyulle', at(128.78, 35.68), { scale: LOCAL });
+		} else put('narim', atPlace('steam_cavern'));
+		/* Talhae on Mt. Toham: buried there, he became the mountain's god, the god of the Eastern Peak (Samguk Yusa) */
+		put('talhae', at(129.3452, 35.8018), { scale: LOCAL });
 		/* the Five Maidens on their mesa: the yellow maiden in the middle, each sister toward her own quarter */
 		const [mx, my] = [125.4142, 41.3268];
 		put('hwangnyeo', at(mx, my, 0, 0), { scale: LOCAL });
@@ -866,10 +876,25 @@
 				p,
 				at: geo && !pillIds.has(p.id) ? geoAt(geo.at[0], geo.at[1], fitWidth * 0.002) : lifted(p.x, p.y, fitWidth * 0.002),
 				name: ko ? (p.korean ?? p.name) : mapLabel(p),
-				mark: markOf(p)
+				mark: markOf(p),
+				rank: FORT_RANK[p.id]?.rank ?? 3,
+				note: FORT_RANK[p.id]?.note ?? PLACE_GEO[p.id]?.note
 			};
 		})
 	);
+
+	/**
+	 * Which names lead. With the Military, Economic or Mythical layer on, that layer's names come
+	 * forward and the plain towns and peaks step back (smaller, fainter), so the eye goes first to
+	 * what the reader asked to see. Capitals never step back.
+	 */
+	const focus = $derived(!!(military?.forts || military?.passes || economic?.ports || gods));
+	function stepsBack(mark: string, capital: boolean): boolean {
+		if (!focus || capital) return false;
+		if (mark === 'fort' && military?.forts) return false;
+		if (mark === 'port' && economic?.ports) return false;
+		return true;
+	}
 
 	/* —— the Military layer: the passes and the Western Wall; the Economic layer: the sea roads —— */
 	const passes = $derived.by(() => {
@@ -910,6 +935,134 @@
 		const pts = alongGround(WESTERN_WALL.line, fitWidth * 0.0016, false);
 		return { pts, label: pts[Math.floor(pts.length * 0.42)] };
 	});
+	/** The ground under a thing that stands on it: the higher of the wide field and the close relief, never under the sea. */
+	const standOn = (wx: number, wz: number) => {
+		const [x, y] = fromMapWorld(wx, wz);
+		return lift + Math.max(0, field ? heightAt(field, x, y) : 0, groundAt(x, y));
+	};
+	/** The 3D layers stand on the peninsula and the Ecumene in 3D, never under the stage picker or the beginning. */
+	const layersOn = $derived(view3d && !beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
+	/** A sign's size on the ground: a share of the frame, shrinking on the ground as the view comes in (growing a little on screen). */
+	const nearK = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.75);
+
+	/**
+	 * The Military layer's fortresses as small castles, each flying its holder's colour this year,
+	 * the forts a war turned on largest. Where the record has the site, on the site.
+	 */
+	const forts = $derived.by(() => {
+		if (!layersOn || !military?.forts) return [];
+		void closeOn;
+		setFishEye(fish);
+		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
+			const geo = PLACE_GEO[p.id];
+			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
+			const [wx, wz] = toMapWorld(sx, sy);
+			const hold = placeHolding(p.x, p.y, settled);
+			const color = hold?.polity ? mapColor(hold.polity, 'near') : '#d8d0c0';
+			return { id: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: FORT_RANK[p.id]?.rank ?? 3, color };
+		});
+	});
+	const fortSize = $derived(fitWidth * 0.03 * nearK);
+
+	/** A strategic place's ground: a pass's road as a dark cut through the range, a battlefield or marsh tinted. */
+	const corridors = $derived.by(() => {
+		if (!layersOn || !military?.passes) return [];
+		void closeOn;
+		setFishEye(fish);
+		/* points every half sheet unit along the road, on the world plane; the band is draped on the ground by MapAreas */
+		return passes
+			.filter((q) => q.corridor)
+			.map((q) => {
+				const pts: [number, number][] = [];
+				const line = q.corridor!.map(([lon, lat]) => cosmosProject(lon, lat));
+				for (let i = 0; i < line.length - 1; i++) {
+					const [ax, ay] = line[i];
+					const [bx, by] = line[i + 1];
+					const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.5));
+					for (let k = 0; k < n; k++) pts.push(toMapWorld(ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n));
+				}
+				pts.push(toMapWorld(...line[line.length - 1]));
+				return { key: q.id, pts, w: Math.max(kmWorld * 1.4, fitWidth * 0.0022 * nearK), warned: !!q.warned };
+			});
+	});
+	/** Sheet units per km near the peninsula: one degree of latitude is 111 km. */
+	const kmSheet = $derived.by(() => {
+		setFishEye(fish);
+		const [, a] = cosmosProject(127.5, 36);
+		const [, b] = cosmosProject(127.5, 37);
+		return Math.abs(a - b) / 111;
+	});
+	/** World units per km (the sheet is fifty to one). */
+	const kmWorld = $derived(kmSheet / 50);
+	const areas = $derived.by(() => {
+		if (!layersOn || !military?.passes) return [];
+		setFishEye(fish);
+		return passes
+			.filter((q) => q.area)
+			.map((q) => {
+				const [x, y] = cosmosProject(q.at[0], q.at[1]);
+				const c = toMapWorld(x, y);
+				const [ex] = toMapWorld(x + q.area!.km * kmSheet, y);
+				/* never smaller than a mark can find on the Samhan frame */
+				return { key: q.id, c, r: Math.max(ex - c[0], fitWidth * 0.006), tint: q.area!.tint };
+			});
+	});
+	const areaGround = $derived.by(() => {
+		void closeOn;
+		void inset;
+		const f = field;
+		return (wx: number, wz: number) =>
+			untrack(() => {
+				const [x, y] = fromMapWorld(wx, wz);
+				/* the wide field still holds the depth under the see-through close relief, so lie on the higher of the two */
+				return lift + Math.max(0, groundAt(x, y), f ? heightAt(f, x, y) : 0);
+			});
+	});
+
+	/**
+	 * Glass walls on the frontiers between kingdoms, each face its own side's colour. They stand with the
+	 * nations' colours off too, so the bare relief still shows where one realm ends.
+	 */
+	const borderWalls = $derived.by(() => {
+		if (!layersOn) return [];
+		void closeOn;
+		setFishEye(fish);
+		const out: { pts: Vec3[]; left: string; right: string }[] = [];
+		for (const w of borderWallsAt(settled)) {
+			if (!w.pts.some(([x, y]) => inSheet(x, y))) continue;
+			/* a frontier runs on land: where the line crosses the sea (Silla and Wa across the strait), the wall breaks off */
+			let pts: Vec3[] = [];
+			const flush = () => {
+				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right });
+				pts = [];
+			};
+			const step = (x: number, y: number) => {
+				const [fx, fy] = fishEye(x, y);
+				const g = groundAt(fx, fy);
+				if (g <= 0) return flush();
+				const [wx, wz] = toMapWorld(fx, fy);
+				pts.push([wx, lift + Math.max(g, field ? heightAt(field, fx, fy) : 0), wz]);
+			};
+			for (let i = 0; i < w.pts.length - 1; i++) {
+				const [ax, ay] = w.pts[i];
+				const [bx, by] = w.pts[i + 1];
+				const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 1.5));
+				for (let k = 0; k < n; k++) step(ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n);
+			}
+			step(...w.pts[w.pts.length - 1]);
+			flush();
+		}
+		return out;
+	});
+	const wallH = $derived(fitWidth * 0.045 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
+
+	/** Over Turtle Peak, the purple rope that let down the golden box (the Gods view, Samhan). */
+	const rope = $derived.by(() => {
+		const g = holy.find((h) => h.id === 'gujibong');
+		if (!g || !anyGods || scope !== 'samhan') return null;
+		return { at: g.at, height: anyGods.height * 2.6 };
+	});
+
 	const routes = $derived.by(() => {
 		if (!economic?.routes || beginning || select) return [];
 		void closeOn;
@@ -1160,7 +1313,8 @@
 		return list.map((p) => {
 			const place = PLACES[p.placeId];
 			const flag = siteFlag(p.site, p.site.timeless ? undefined : year);
-			const [dx, dy] = labelNudge(p.placeId);
+			/* the nudge clears a small island's dot on the flat map; on the relief it would carry the name off its island */
+			const [dx, dy] = view3d ? [0, 0] : labelNudge(p.placeId);
 			const at =
 				p.where === 'sheet'
 					? lifted(p.x + dx, p.y + dy, fitWidth * 0.004)
@@ -1260,7 +1414,9 @@
 			const lord = hojokSites.has(p.id);
 			if (p.kind !== 'river' && !lord && (piled || !labels)) pin(at, `dot:${p.id}`, 12, 12, 0);
 			if (!labels || piled || lord) continue;
-			pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
+			const fortRank = military?.forts && FORT_IDS.has(p.id) ? (FORT_RANK[p.id]?.rank ?? 3) : 0;
+			if (fortRank) pin(at, p.id, fortRank === 1 ? 132 : 96, fortRank === 1 ? 24 : 20, fortRank === 1 ? 0 : 1);
+			else pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
 		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
@@ -1336,6 +1492,20 @@
 {/if}
 
 <MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
+
+{#if borderWalls.length}
+	<BorderWalls walls={borderWalls} height={wallH} />
+{/if}
+{#if forts.length}
+	<MapForts {forts} size={fortSize} />
+{/if}
+{#if areas.length || corridors.length}
+	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
+	<MapAreas {areas} strips={corridors} ground={areaGround} up={fitWidth * 0.0006} />
+{/if}
+{#if rope}
+	<SkyRope at={rope.at} height={rope.height} />
+{/if}
 
 {#if anyGods}
 	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} bind:nameBoxes={godNames} />
@@ -1426,7 +1596,7 @@
 	</KitLabel>
 {/if}
 
-{#each places as { p, at, name, mark } (p.id)}
+{#each places as { p, at, name, mark, rank, note } (p.id)}
 	{#if select}
 		<KitLabel {at} tone="note" size="xs" minor show={scope === 'samhan'}>
 			<span class="place quiet" title={name}><i></i></span>
@@ -1439,14 +1609,15 @@
 			tone="note"
 			size="xs"
 			minor={!capitalIn(p.id, year)}
-			title={name}
+			title={note ? `${name}\n\n${note}` : name}
 			show={labels && room.has(p.id) && !beginning}
 			onclick={p.kind === 'river' ? undefined : () => openPlace(p)}
 		>
 			{#if p.kind === 'river'}
-				<span class="river-name">{name}</span>
+				<span class={['river-name', { back: focus }]}>{name}</span>
 			{:else}
-				<span class={['place', mark, { capital: capitalIn(p.id, year) }]}><i></i>{name}</span>
+				{@const cap = capitalIn(p.id, year)}
+				<span class={['place', mark, mark === 'fort' && military?.forts ? `rank${rank}` : '', { capital: cap, back: stepsBack(mark, cap) }]}><i></i>{name}</span>
 			{/if}
 		</KitLabel>
 	{/if}
@@ -1882,10 +2053,7 @@
 		height: 0.7em;
 		--mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M6.3 0h1.4v6.2L10 4.4l.9 1L7 8.6 3.1 5.4l.9-1 2.3 1.8ZM0 9.2c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0V11c-2.3 1.4-4.7 1.4-7 0s-4.7-1.4-7 0Z'/%3E%3C/svg%3E");
 	}
-	/* a gate someone warned must be held: the mark in alarm red */
-	.place.pass.warned i {
-		background: #e0442e;
-	}
+	/* a gate someone warned must be held: an alarm-red plaque (below) */
 	.place.pass.warned {
 		font-weight: 650;
 	}
@@ -1901,6 +2069,115 @@
 		font-style: italic;
 		font-size: 0.92em;
 		letter-spacing: 0.02em;
+	}
+
+	/*
+	 * One look per layer, so a reader tells the kinds apart before reading them:
+	 * Political, a town upright in warm white (a capital bold, its dot gold-ringed);
+	 * Topographical, a peak in earth italic and a river in blue italic;
+	 * Economic, a port in a sea-teal sans; Military, a fortress in small caps, on a red plaque by
+	 * its weight in the wars, and a strategic place in ember italic; Mythical, the gold of the holy sites.
+	 */
+	.place.city {
+		font-style: normal;
+		letter-spacing: 0.01em;
+		color: #f6ecdb;
+		:global(html[data-theme='light']) & {
+			color: #1f1810;
+		}
+	}
+	.place.mountain {
+		font-style: italic;
+		color: #ecc995;
+		:global(html[data-theme='light']) & {
+			color: #6b4219;
+		}
+	}
+	.place.site {
+		font-style: normal;
+		font-size: 0.88em;
+	}
+	.place.port {
+		font-family: var(--ui, sans-serif);
+		font-style: normal;
+		font-weight: 600;
+		font-size: 0.88em;
+		letter-spacing: 0.02em;
+		color: #7fe3d4;
+		:global(html[data-theme='light']) & {
+			color: #0d6457;
+		}
+	}
+	.place.fort {
+		font-family: var(--ui, sans-serif);
+		font-style: normal;
+		font-variant: small-caps;
+		font-weight: 650;
+		letter-spacing: 0.05em;
+		color: #f3cdb9;
+		:global(html[data-theme='light']) & {
+			color: #7a2414;
+		}
+		/* a fortress a war turned on: a lacquer-red plaque with a gilt rim, larger than any town's name */
+		&.rank1,
+		:global(html[data-theme='light']) &.rank1 {
+			padding: 0.2em 0.62em 0.26em 0.48em;
+			border-radius: 3px;
+			background: linear-gradient(#7a2114, #4c130b);
+			color: #fff3e6;
+			font-size: 1.2em;
+			font-weight: 750;
+			letter-spacing: 0.06em;
+			text-shadow: none;
+			box-shadow: 0 0 0 1px #d9a35a, 0 2px 8px rgb(0 0 0 / 0.55);
+			& i {
+				background: #ffd27a;
+				filter: none;
+			}
+		}
+		/* one the record names in a campaign: a smaller plaque */
+		&.rank2,
+		:global(html[data-theme='light']) &.rank2 {
+			padding: 0.12em 0.5em 0.16em 0.4em;
+			border-radius: 3px;
+			background: rgb(76 19 11 / 0.84);
+			color: #ffe8d9;
+			text-shadow: none;
+			box-shadow: 0 0 0 1px rgb(217 163 90 / 0.5);
+			& i {
+				background: #f0b877;
+				filter: none;
+			}
+		}
+		&.rank3 {
+			opacity: 0.85;
+		}
+	}
+	.place.pass {
+		color: #ffb48f;
+		:global(html[data-theme='light']) & {
+			color: #8a2e12;
+		}
+		&.warned,
+		:global(html[data-theme='light']) &.warned {
+			padding: 0.1em 0.5em 0.14em 0.38em;
+			border-radius: 3px;
+			background: rgb(118 20 10 / 0.88);
+			color: #fff;
+			text-shadow: none;
+			box-shadow: 0 0 0 1px #ff6a4a;
+			& i {
+				background: #ffb08a;
+				filter: none;
+			}
+		}
+	}
+	/* the names of the layers not asked for step back */
+	.place.back,
+	.river-name.back {
+		opacity: 0.5;
+		font-size: 0.88em;
+		font-weight: 500;
 	}
 
 	/* the Western Wall's name: small caps in stone colour, with the castle mark */

@@ -434,6 +434,70 @@ const RELIC_DEFS: RelicDef[] = [
 		]
 	},
 	{
+		id: 'jinpyung-jade-belt',
+		object: 'Jade Belt',
+		of: 'Jinpyeong',
+		koOf: '진평',
+		koObject: '천사옥대',
+		hanja: '天賜玉帶',
+		altNames: ['천사옥대', '天賜玉帶', 'Heaven-sent Jade Belt', 'Cheonsa Okdae', 'Jade Belt of King Jinpyeong', 'Jinpyeong’s jade belt', '진평왕의 옥대', '성대', '聖帶', 'the jade belt'],
+		kingdom: 'silla',
+		color: '#5fae8a',
+		title: 'The belt heaven sent down to Silla',
+		build: 'A band of dark leather set with sixty-two square jade plaques in thin gold frames, a gold buckle, and hanging pendants on gold chains: comma-shaped jades, a fish, a leaf. (The record gives the count; the form follows Silla’s excavated gold belts.)',
+		tagline: 'An angel brought it. The last king of Silla gave it away.',
+		arc: 'Record (Samguk Yusa 1, 天賜玉帶): in the first year of King Jinpyeong, 579, an angel comes down into the palace and tells the king that the Lord on High (上皇) sends him a jade belt. The king kneels to take it, and the angel goes back up. From then on he wears it at the great rites, to Heaven and in the ancestral temple. Silla counts it among its three treasures, with Hwangnyongsa’s great Buddha and its nine-storey pagoda; Goguryeo, the story goes, gave up a war on Silla when it heard of them. Jinpyeong is the father of Seondeok, the first queen, and the belt is the sign under which the women of his house rule. At the very end, in 937, King Gyeongsun hands it to Wang Geon with the kingdom (Samguk Sagi 12). In the chronicle it is heaven’s gift that keeps changing hands, and the question it leaves open is the one the whole story asks: which Lord on High sent it, and to whom it was really meant to go.',
+		owners: ['jinpyung', 'sunduk', 'gyeongsun', 'wanggun'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 579, where: 'The palace, Surabol', label: 'An angel brings it down from the Lord on High. The king kneels for it.' },
+			{ where: 'The rites of Heaven, the ancestral temple', label: 'Worn only at the great rites. One of Silla’s three treasures.' },
+			{ year: 937, where: 'Songak', label: 'Gyeongsun gives it to Wang Geon. Silla’s gift from heaven goes with the kingdom.' }
+		]
+	},
+	{
+		id: 'jumong-jade-whip',
+		object: 'Jade Whip',
+		of: 'Jumong',
+		koOf: '주몽',
+		koObject: '옥편',
+		hanjaOf: '朱蒙',
+		hanjaObject: '玉鞭',
+		altNames: ['옥편', '玉鞭', 'Okpyeon', 'Jade Whip of Jumong', 'Jumong’s whip', '동명왕의 옥편', '주몽의 채찍'],
+		kingdom: 'goguryeo',
+		color: '#8fc9a8',
+		title: 'The whip that drew a line on the flood',
+		build: 'A rider’s whip: a grip of pale green jade carved in bamboo joints, gold ferrules, a gold ring at the butt with a red silk cord and tassel, and a lash of braided rawhide. (The form is the chronicle’s.)',
+		tagline: 'He drew a line on the water. The water went down.',
+		arc: 'Record, as myth (Yi Gyu-bo, Lay of King Dongmyeong, 1193, quoting the lost old Samguk-sa): Songyang of Biryu will not yield to the newcomer from Buyeo. Jumong catches a white deer, hangs it upside down, and tells it to cry to heaven until heaven floods Songyang’s city. It rains seven days. The people of Biryu, up to their necks, hold a rope across the water. Jumong draws a line on the flood with his jade whip (以玉鞭畫水), and the water goes down. In the next month Songyang surrenders. In the chronicle the whip is the founder’s hand on the world: not a sword, not a seal, the thing a horseman holds. The bow proves him; the whip rules.',
+		owners: ['jumong'],
+		ownersLabel: 'Held by',
+		events: [
+			{ year: -36, where: 'Biryu, Songyang’s city', label: 'Seven days of rain. He draws a line on the water with the jade whip, and the flood falls. Songyang yields.' }
+		]
+	},
+	{
+		id: 'heo-pasa-pagoda',
+		object: 'Stone Pagoda',
+		of: 'Heo Hwang-ok',
+		koOf: '허황옥',
+		koObject: '파사석탑',
+		hanja: '婆娑石塔',
+		altNames: ['파사석탑', '婆娑石塔', 'Pasa Seoktap', 'Pasa stone pagoda', 'the queen’s pagoda', '허왕후 파사석탑', 'Heo Hwang-ok’s pagoda'],
+		kingdom: 'gaya',
+		color: '#a8705e',
+		title: 'The stone that made the sea lie down',
+		build: 'Four-sided, five storeys, about a metre: reddish stone flecked pale, each storey a body stone and a flat roof stone stepping in, on a broad base. (Record gives the form; the worn remains stand at her tomb.)',
+		tagline: 'The sea would not let her cross until she loaded it.',
+		arc: 'Record (Samguk Yusa 3, 金官城婆娑石塔): when the princess of Ayuta sets out for Gaya in AD 48, the sea will not let her ship pass. She goes back and tells her father, and he has her load this stone pagoda. Then the crossing is calm. It is four-sided and five storeys, the record says, of a strange faintly red stone not found in this country. She marries Suro, the king out of the golden egg, and bears him ten sons. The pagoda stands now at her tomb in Gimhae, worn down and broken, and people still come to look at its colour. In the chronicle it belongs with the ships of Hall V: what she carried, not what carried her.',
+		owners: ['heohwangok', 'suro'],
+		ownersLabel: 'Brought by',
+		events: [
+			{ year: 48, where: 'The sea from Ayuta', label: 'The waves turn her back. She loads the pagoda. The sea lies down.' },
+			{ where: 'Her tomb, Gimhae', label: 'It stands there still, worn and broken.' }
+		]
+	},
+	{
 		id: 'chunbono',
 		name: 'Thousand-Pace Crossbow',
 		ko: '천보노',

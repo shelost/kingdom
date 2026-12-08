@@ -2080,6 +2080,61 @@ export function borderLinesAt(year: number, detail = true, mode: MapColorMode = 
 	return hit;
 }
 
+/** One run of frontier between two kingdoms: sheet points, and each side's colour. `a` is the side of the run's left hand. */
+export interface BorderWall {
+	pts: Pt[];
+	/** Colour of the kingdom on the left of the run, walking from its first point to its last. */
+	left: string;
+	right: string;
+	key: string;
+}
+
+const wallsCache = new Map<number, BorderWall[]>();
+
+/**
+ * Where one kingdom meets another on land, as runs of points with each side's colour, for the glass
+ * walls the 3D map stands on its frontiers. Kingdom against kingdom only: no seams inside a league
+ * or between castle lords, no coast, and China against China is one wash, not a wall.
+ */
+export function borderWallsAt(year: number): BorderWall[] {
+	const settled = settledYear(year);
+	const hit = wallsCache.get(settled);
+	if (hit) return hit;
+	const holdings = holdingsAt(settled);
+	const polity = (i: number) => {
+		const p = holdings[i].polity;
+		return p && p !== 'local' ? p : null;
+	};
+	const out: BorderWall[] = [];
+	const parse = (seg: string): Pt[] =>
+		seg
+			.slice(1)
+			.split('L')
+			.map((t) => t.split(',').map(Number) as Pt);
+	BORDER_SITES.forEach((site, i) => {
+		const own = polity(i);
+		if (!own) return;
+		for (const { seg, across } of site.edges) {
+			if (across <= i) continue;
+			const other = polity(across);
+			if (!other || other === own) continue;
+			const pts = parse(seg);
+			if (pts.length < 2) continue;
+			/* which hand the site is on, walking the run */
+			const [a, b] = [pts[0], pts[pts.length - 1]];
+			const cross = (b[0] - a[0]) * (site.y - a[1]) - (b[1] - a[1]) * (site.x - a[0]);
+			const mine = mapColor(own, 'near');
+			const theirs = mapColor(other, 'near');
+			/* on the sheet y runs down, so a positive cross is the right hand */
+			const left = cross > 0 ? theirs : mine;
+			const right = cross > 0 ? mine : theirs;
+			out.push({ pts, left, right, key: `${site.id}|${BORDER_SITES[across].id}` });
+		}
+	});
+	wallsCache.set(settled, out);
+	return out;
+}
+
 const siteCache = new Map<string, number>();
 
 /** The site whose land covers sheet point (x, y): its nearest site, if within that site's reach; −1 on open ground. */

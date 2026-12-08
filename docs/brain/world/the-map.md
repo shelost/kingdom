@@ -19,6 +19,27 @@ The 3D map is where a reader learns where things were. These are the rules that 
 
 Every kind of place has its own mark: a triangle for a mountain, a castle for a fort, an anchor for a port, a saddle for a pass, wave strokes for a ford, crossed swords for a field or ambush valley, a small diamond for a site inside a city.
 
+## One look per layer
+
+**CANON** (Heewon, 2026-12-08: "different layers / categories should look different"; too many names competed). Each layer has its own type, so a reader tells the kinds apart before reading them:
+
+- **Political**: a town upright in warm white; a capital bold, its dot ringed in gold.
+- **Topographical**: a peak in earth-brown italic, a river in blue italic, a range in spaced capitals.
+- **Economic**: a port in a sea-teal sans.
+- **Military**: a fortress in small caps. With the layer on, its name sits on a lacquer-red plaque sized by its weight in the wars (`FORT_RANK` in `mapFeatures.ts`: 1, a fort a war turned on; 2, one the record names in a campaign; 3, the rest), and hovering it says why. A strategic place is in ember italic; one someone warned of, on a red plaque.
+- **Mythical**: the gold of the holy sites.
+
+With the Military, Economic or Mythical layer on, the plain towns and peaks step back (smaller, fainter). Capitals never step back.
+
+## The ground speaks too
+
+**CANON** (Heewon, 2026-12-08: "bias toward 3D dioramas in addition to labels").
+
+- **Fortresses are little castles** with the Military layer on: a stone ring with battlements, a gate tower, a command hall, and a flag in the colour of whoever holds the fort that year. A rank-1 fort stands largest. Like the gods they are signs, far larger than the real walls from afar, shrinking on the ground as the view comes in (`MapForts.svelte`).
+- **A pass's road is cut dark through its range**, the road dashed light down the middle, red where someone warned of it. The corridors run along the modern roads through each pass (**approx**). A battlefield is tinted old blood with a hatch (the Hwangsan Plain, Jupil Mountain), the Liao marsh reed olive, a ford's shallows and a landing shore teal (`MapAreas.svelte`; `corridor` and `area` on each strategic place).
+- **Glass walls stand on the frontiers** between kingdoms, each face in the colour of the kingdom it faces: the Silla–Baekje line is Baekje yellow from the Baekje side and Silla blue from the Silla side. They stand with the nations' colours off, so the bare relief still shows where a realm ends. Only on land: a frontier across the sea is no wall (`BorderWalls.svelte`, `borderWallsAt` in `borders.ts`).
+- **Rivers** are painted with a dark casing under the water, so they read on any kingdom's colour.
+
 ## Places stand where they were
 
 Each place with a known site has a lon/lat in `PLACE_GEO`. A place is tagged **record** (surveyed, standing or dug), **approx** (scholars disagree; this is the leading reading) or **story** (the chronicle's own). The note shows on hover. A city's own sites stand apart from it, but appear only when the view comes close (`SUB_K`): the Falling Flowers Cliff and Gudeurae under Busosan in Sabi, and the Moon Palace and Radiance Fortress in Surabol. From afar, the city's one mark speaks for them. The wiki lists them on the city's page.
@@ -34,6 +55,13 @@ Close views load terrain tiles of about 280 m (`static/terrain/`, `scripts/bake-
 ## Today's map on top
 
 The Modern toggle on the map panel's head lays today's borders (Natural Earth, `src/lib/data/modern-map.json`, `scripts/build-modern-layer.mjs`) and city names over the old map. They are drawn in a plain sans in cool grey, so they are never mistaken for the chronicle's names.
+
+## The gods stand on their own ground
+
+- **The three goddesses each stand on her own mountain**, not together at their cave: Narim on Nangsan in Gyeongju, Golhwa on Yeongcheon's Geumgangsan, Hyeollye toward Cheongdo (the least sure). **RECORD**: Samguk Sagi, the three great rites (奈歷, 骨火, 穴禮).
+- **Talhae stands on Mt. Toham.** **RECORD**: Samguk Yusa, he was buried there and became the god of the Eastern Peak (東岳神).
+- **A purple rope hangs over Turtle Peak**, fading in out of the sky, with the red-wrapped golden box at its foot. **RECORD**: Samguk Yusa, Garakguk-gi (紫繩自天垂而著地).
+- The gods stand a little smaller than before (2026-12-08), so the sites under them show.
 
 ## The Five Maidens
 
