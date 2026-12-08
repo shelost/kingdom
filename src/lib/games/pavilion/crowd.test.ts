@@ -33,7 +33,7 @@ describe('the gods at the meeting', () => {
 
 	it('every court comes, in the brief’s numbers, and Hannim is not among them', () => {
 		const by = (c: string) => GODS.filter((g) => g.court === c).map((g) => g.id);
-		expect(by('living')).toEqual(expect.arrayContaining(['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'jeonggyeon', 'sulmun', 'pungudosa', 'beongae', 'byeorak', 'hwadeok', 'rabbitking']));
+		expect(by('living')).toEqual(expect.arrayContaining(['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'jeonggyeon', 'sulmun', 'pungbaek', 'beongae', 'byeorak', 'hwadeok', 'rabbitking']));
 		expect(by('dead')).toEqual(expect.arrayContaining(['daebyul', 'yumla', 'bari', 'gusamsin', 'kangrim', 'haewonmek', 'taripa', 'hyuniong']));
 		expect(by('flower')).toEqual(expect.arrayContaining(['hallakgungi', 'saradoryeong']));
 		expect(new Set(GODS.map((g) => g.id)).size).toBe(GODS.length);

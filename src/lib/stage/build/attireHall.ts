@@ -4033,17 +4033,18 @@ const EXHIBITS: ExhibitSpec[] = [
 			size: 'Figure 1.60 m',
 			where: 'The chronicle’s; Records of the Three Kingdoms (Wei book) for the five tribes; Susan-ri and Muyongchong murals for the dress',
 			note: `${line} The Five Maidens of Five Maidens Mountain (Onyeosan), the cliff-walled mesa over the Hun river where Jumong is said to have raised his first fortress: one goddess for each of Goguryeo’s five tribes, each in the colour of her tribe’s direction (${dir}). They wear what the Goguryeo tomb murals show a woman wearing: a hip-length jacket dotted all over and banded at collar and cuffs, sleeves cut long past the hands as the dancers of Muyongchong wear them, over a skirt pleated in stripes. The mountain is real and its name is said to come from five maidens; who they are, and their colours, are the chronicle’s.`,
-			look: ['A dotted jacket to the hip, banded, its sleeves long past the hands', 'A striped pleated skirt in her colour and cream', `The colour is the tribe: ${bu}, ${dir}`],
+			look: ['A dotted jacket to the hip, banded, its sleeves long past the hands', 'An ochre, brown and grey pleated skirt, the same on all five', `Only the jacket carries the tribe’s colour: ${bu}, ${dir}`],
 			story: 'Five sisters on one rock, for a kingdom of five tribes that has to stand as one.',
 			...fig({
 				woman: true,
 				height: 1.6,
 				hair,
 				inner: WHITE,
-				skirt: { color: colour, stripes: [colour, pale, colour, '#efe6d0'], hem: 0.03, flare: 0.28, pleats: 30, band: dots },
-				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: dots, trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
-				belt: { kind: 'sash', color: pale, tails: 2 },
-				shoes: { color: dots, toe: true }
+				// the five wear the same earth: ochre, brown, red-brown and grey in the skirt, sash and shoes; only the jeogori carries the tribe's colour
+				skirt: { color: '#a8743a', stripes: ['#a8743a', '#7a4a2a', '#8a8378', '#b4552e'], hem: 0.03, flare: 0.28, pleats: 30, band: '#5a3d28' },
+				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: '#5a3d28', trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
+				belt: { kind: 'sash', color: '#8a8378', tails: 2 },
+				shoes: { color: '#5a3d28', toe: true }
 			})
 		})
 	),
@@ -4074,38 +4075,6 @@ const EXHIBITS: ExhibitSpec[] = [
 			robe: { color: '#f0c43a', hem: 0.92, flare: 0.04, collar: 'right', trim: '#c95a18', trimW: 0.04, sleeve: 0.1 },
 			belt: { kind: 'sash', color: '#c95a18', y: 1.26, tails: 2 },
 			shoes: { color: '#c95a18', toe: true }
-		})
-	},
-	{
-		id: 'pungudosa',
-		unique: true,
-		nation: 'myth',
-		category: 'gods',
-		mount: 'mannequin',
-		en: 'Pung-Woo, the wind sage',
-		ko: '풍우도사',
-		status: 'fictional',
-		date: 'The chronicle’s',
-		size: 'Figure 1.60 m',
-		where: 'The chronicle’s board; Samguk Yusa 1 (the Lord of Wind, Master of Rain and Master of Clouds who come down with Hwanung)',
-		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. He is the chronicle’s: a sage of the heavenly assault, not one of the Three Divine Warriors. The wind, rain and clouds that come down with Hwanung in the Samguk Yusa are Hwanung’s own three ministers, who have their own figures.',
-		look: ['White, and moving: the scarf is always in the wind', 'Dark blue only at the sash'],
-		story: 'He is the weather the beasts cannot stand in. He does not touch the roofs.',
-		board: '/ch_wind_sage.png',
-		...fig({
-			build: 'elder',
-			height: 1.6,
-			hair: 'none',
-			hairColor: '#ece8e0',
-			beard: 0.26,
-			inner: WHITE,
-			trousers: { color: '#f3efe6', wide: 0.12 },
-			robe: { color: '#f3efe6', hem: 0.06, flare: 0.16, collar: 'right', trim: '#dfe7ea', trimW: 0.04, sleeve: 0.26, loose: true },
-			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
-			cape: { kind: 'shawl', color: '#e8f0f4', hem: 0.4 },
-			shoes: { color: '#efe7d2', toe: true },
-			// both arms flung up: the wind and the rain called down
-			signature: { stance: both(ARMS.reachUp) }
 		})
 	},
 	{
@@ -4229,6 +4198,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A lean old man in sky-grey whose long white scarf is always in the wind. The Samguk Yusa names the Earl of the Wind (風伯) first of the three who come down with Hwanung to Mount Taebek; that is all the record gives. His face and dress are the chronicle’s, made to stand beside Hwanung’s palest blue: grey over white, a white scarf, a sash of slate.',
 		look: ['Sky-grey to the knee over white', 'A white scarf streaming off both shoulders'],
 		story: 'He goes down first, so the mountain knows who is coming.',
+		board: '/ch_wind_sage.png',
 		...fig({
 			build: 'elder',
 			height: 2,
@@ -5004,7 +4974,7 @@ const MYTH = [
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
 	'dangun', 'jumong', 'sosuno', 'utae', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
 	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
-	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
+	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin'
 ];
 for (const ex of EXHIBITS) {
 	const at = [NOW, THEN, MYTH].map((list) => list.indexOf(ex.id));

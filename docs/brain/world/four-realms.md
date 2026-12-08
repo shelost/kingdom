@@ -11,7 +11,7 @@ Three realms lie side by side, and a fourth sits above them. Hannim is above eve
 
 | # | Realm | Who | What it is |
 |---|---|---|---|
-| 0 | **Hanul** (하늘) | The Heaven–Earth King, with Hwanung and the Four Furies: Pung-Woo, Bungé, Byurak, Hwaduk | A round of cloud over the Western Flower Field. A court, not a peer country: it does not fight over the dead or the living. |
+| 0 | **Hanul** (하늘) | The Heaven–Earth King, with Hwanung and the Three Furies: Bungé, Byurak, Hwaduk | A round of cloud over the Western Flower Field. A court, not a peer country: it does not fight over the dead or the living. |
 | 1 | **The Land of the Living** (이승) | Sobyul. With him Ibiga (sky), Haemosu (sun), Samsin (life). Yuhwa keeps the moon after death | Where the wars are fought. |
 | 2 | **The Land of the Dead** (저승) | Daebyul. Yumla judges, Bari walks the road, Gusamsin keeps the children who never reach fifteen, Kangrim and Haewonmek fetch, Taripa tears the clothes, Hyuniong weighs them | The road after death. |
 | 3 | **The Western Flower Field** (서천꽃밭) | Hallakgungi, a boy, younger than the grown twins | Resurrection and ruin in the same rows. |
