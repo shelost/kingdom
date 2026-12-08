@@ -1346,7 +1346,8 @@
 								isObjectCard ||
 								isBondCard ||
 								isConceptCard ||
-								isGroupStill}
+								isGroupStill ||
+								(isGroupCard && modelsOf(p).length > 1)}
 							{@const flagArt = cardKind === 'nation' ? kingdomFlag(p.kingdom) : undefined}
 							{@const peopleCover =
 								cardKind === 'people' ? civilizationCoverOf(p) ?? photoOf(p) : undefined}
@@ -2965,6 +2966,13 @@
 		}
 		&[data-n='5'] .model-cell:first-child {
 			grid-column: span 2;
+		}
+		/* a showcase card with five: one row, one stage each */
+		&.model-showcase[data-n='5'] {
+			grid-template-columns: repeat(5, 1fr);
+			& .model-cell:first-child {
+				grid-column: auto;
+			}
 		}
 		& .model-cell {
 			position: relative;
