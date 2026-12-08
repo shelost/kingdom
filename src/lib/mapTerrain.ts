@@ -55,6 +55,31 @@ export const MAP_TERRAIN_DETAIL = (() => {
 	return { boxes, length: at };
 })();
 
+/**
+ * The close relief in tiles: the fine bake's window cut into squares of TILE sheet units, each
+ * sampled every STEP sheet units (~280 m, from ~120 m terrain pixels), averaged rather than pulled
+ * toward the peaks, so valleys stay valleys and a range keeps its real width
+ * (scripts/bake-map-terrain-tiles.mjs → static/terrain/<i>_<j>.bin, Int16 metres, row-major from
+ * the north-west, edges shared with the next tile). Only tiles that hold land are baked, and a
+ * close view fetches just the ones under it. `static/terrain/index.json` lists them.
+ */
+export const MAP_TERRAIN_TILES = (() => {
+	const TILE = 24;
+	const STEP = 0.2;
+	const n = Math.round(TILE / STEP) + 1;
+	const f = MAP_TERRAIN_FINE;
+	return {
+		x: f.x,
+		y: f.y,
+		tile: TILE,
+		step: STEP,
+		/** Samples along a tile's side, its edges included. */
+		n,
+		cols: Math.ceil(f.w / TILE),
+		rows: Math.ceil(f.h / TILE)
+	};
+})();
+
 const UNIT = 50;
 
 /**

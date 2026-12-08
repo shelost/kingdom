@@ -37,7 +37,7 @@ type Wing = {
 	d: number;
 	h: number;
 	/** What stands before it, and whether its walls are glass. */
-	theme: 'relics' | 'flowers' | 'objects' | 'characters';
+	theme: 'relics' | 'flowers' | 'objects' | 'characters' | 'vehicles';
 };
 
 const WINGS: Wing[] = [
@@ -96,6 +96,20 @@ const WINGS: Wing[] = [
 		d: 9,
 		h: 5,
 		theme: 'characters'
+	},
+	{
+		site: 'vehicles',
+		en: 'Vehicles',
+		ko: '탈것',
+		no: 'V',
+		note: 'The gods’ chariot and dragon boat, and every kingdom’s ships, at true size',
+		x: -13,
+		z: 21,
+		rot: Math.PI,
+		w: 12,
+		d: 9,
+		h: 5,
+		theme: 'vehicles'
 	}
 ];
 
@@ -223,6 +237,15 @@ function dressWing(b: Builder, m: THREE.Matrix4, w: Wing, extra: THREE.Group, fo
 			b.push('gold', new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), m.clone().multiply(at(x, y + 1.85, front)));
 			box(b, 'gold', m, x, y + 2.15, front, 0.04, 0.45, 0.04);
 		}
+	} else if (w.theme === 'vehicles') {
+		// a flat-bottomed boat on two timber chocks before the door, its mast stepped, as a boat shed shows one
+		const y = plinth(0, front, 6.4, 0.4);
+		for (const x of [-1.6, 1.6]) box(b, 'dark', m, x, y + 0.2, front, 0.3, 0.4, 1.4);
+		const hull = m.clone().multiply(at(0, y + 0.75, front));
+		b.push('wood', new THREE.CylinderGeometry(0.75, 0.75, 5.6, 16, 1, false, Math.PI / 2, Math.PI).rotateZ(Math.PI / 2).rotateX(Math.PI / 2).scale(1, 0.75, 1), hull);
+		box(b, 'wood', m, 0, y + 0.78, front, 5.2, 0.06, 1.4);
+		cylinder(b, 'dark', m, 0.4, y + 2.8, front, 0.06, 0.07, 4, 8);
+		box(b, 'plaster', m, 0.4, y + 3, front, 0.05, 2.6, 1.8);
 	} else {
 		// mannequins in each kingdom's dress before the door: blue Silla, red Goguryeo, gold Baekje, purple Gaya
 		const robes = ['blue', 'vermilion', 'yellow', 'purple'] as const;
@@ -355,6 +378,7 @@ export function buildMuseum(_opts: BuildOptions): SiteBuild {
 		{ id: 'flowers', en: 'II · Flowers', ko: '꽃관', pos: [-2, 6, -2], target: [22, 5, -2], fov: 46 },
 		{ id: 'objects', en: 'III · Objects', ko: '기물관', pos: [2, 6, -2], target: [-22, 5, -2], fov: 46 },
 		{ id: 'characters', en: 'IV · Characters', ko: '인물관', pos: [6, 6, 2], target: [13, 4, 21], fov: 46 },
+		{ id: 'vehicles', en: 'V · Vehicles', ko: '탈것관', pos: [-6, 6, 2], target: [-13, 4, 21], fov: 46 },
 		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 120, 4], target: [0, 0, 0], fov: 42 }
 	];
 

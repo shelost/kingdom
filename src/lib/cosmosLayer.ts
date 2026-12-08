@@ -1925,7 +1925,8 @@ export const paintHeight = (frame: SheetBox, w: number) => Math.round((w * frame
 export const paintWidth = (frame: SheetBox, long: number) => (frame.w >= frame.h ? long : Math.round((long * frame.w) / frame.h));
 
 /** The relief's own rasters over the frame (worldRelief.ts `reliefPaint`). */
-export type ReliefLayers = { key: string; tint: HTMLCanvasElement; shade: HTMLCanvasElement };
+/** `lift`: land lightened by its height, laid over the washes and the hillshade (Topography's elevation read). */
+export type ReliefLayers = { key: string; tint: HTMLCanvasElement; shade: HTMLCanvasElement; lift?: HTMLCanvasElement };
 
 export interface CosmosPaint {
 	year: number;
@@ -2474,6 +2475,15 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = Math.min(1, shade);
 		ctx.drawImage(relief.shade, 0, 0, w, h);
+		ctx.restore();
+	}
+	/** Higher ground lighter, over the nations' colours: the height of the land at a glance. */
+	if (relief?.lift) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(relief.lift, 0, 0, w, h);
 		ctx.restore();
 	}
 	if (hegemonHalo) {

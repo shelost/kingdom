@@ -1300,7 +1300,7 @@
 								<span class="no">{h.hall ? `제${HALL_ORDER.indexOf(h.hall.no) + 1}전시실 · Hall ${h.hall.no}` : '정문 · The court'}</span>
 								<span class="ko">{h.hall ? `${h.hall.ko}관` : h.ko}</span>
 								<span class="en">{h.hall?.en ?? h.en}</span>
-								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figures that move' : h.id === 'museum' ? 'Four halls round a court' : ''}</span>
+								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figures that move' : h.id === 'museum' ? 'Five halls round a court' : ''}</span>
 							</span>
 						</button>
 					{/each}

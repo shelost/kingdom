@@ -1,0 +1,438 @@
+import * as THREE from 'three';
+import type { BuildOptions, SiteBuild } from './types';
+import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { forecourt } from './hallGrounds';
+import { fiveDragonChariot } from './relicHeaven';
+import { boatModel, type BoatKind } from './boats';
+import type { Dress } from './people';
+import type { RigUniforms } from './rig';
+
+/**
+ * The hall of vehicles: the gods' cars and boats, and the ships of every kingdom on the sea, each at
+ * true size on timber cradles, so a reader sees a Yamato boat beside a Tang tower ship and knows why
+ * Baekje's allies lost at the White River. The ships are the fleets' own models (`boats.ts`), cut to
+ * the canon's boards and sizes (visual-canon.json → ships); the hall is `hall.ts`.
+ */
+
+/** The flags on the ships wave on this clock. */
+const RIG: RigUniforms = { time: { value: 0 }, show: { value: 1 } };
+
+/** One ship of the fleets as a hall piece. */
+function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
+	return () => boatModel(kind, dress, RIG, { row });
+}
+
+/**
+ * Bari's Soul Dragon Boat, the Banya Yongseon (반야용선, 般若龍船): the ship of wisdom that carries the
+ * dead over the sea of suffering to the other shore. RECORD of the image: Korean temple paintings
+ * and the musok songs of Princess Bari both give the dead a dragon ship; its form here is the
+ * chronicle's. A black-lacquered hull with a gold gunwale, the prow a dragon's neck and head and the
+ * stern its tail curling up; a red pavilion amidships under a green-tiled hip roof, lotus lanterns
+ * hung at its eaves, and streamers in the five colours. About 14 m long.
+ */
+function banyaYongseon(): THREE.Group {
+	const g = new THREE.Group();
+	const mat = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => {
+		const m = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0, ...o });
+		m.userData.owned = true;
+		return m;
+	};
+	const lacquer = mat('#1d1b2a', { roughness: 0.28 });
+	const gold = mat('#d9ab45', { roughness: 0.32, metalness: 0.75 });
+	const scale = mat('#2f6b52', { roughness: 0.4, metalness: 0.25 });
+	const red = mat('#a3231e', { roughness: 0.5 });
+	const tile = mat('#2b5b4a', { roughness: 0.6 });
+	const deckMat = mat('#6a4a2e', { roughness: 0.85 });
+	const lotus = mat('#f3b8c4', { roughness: 0.6, emissive: new THREE.Color('#ff9ab0'), emissiveIntensity: 0.35 });
+	const add = (geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh => {
+		const mesh = new THREE.Mesh(geo, m);
+		mesh.position.set(x, y, z);
+		mesh.castShadow = true;
+		mesh.receiveShadow = true;
+		g.add(mesh);
+		return mesh;
+	};
+	const L = 14;
+	const B = 3.4;
+	const D = 1.5;
+	// the hull: the lower half of a long ellipsoid, flattened under the keel so it sits on the cradles
+	const hullGeo = new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+	const pos = hullGeo.attributes.position;
+	for (let i = 0; i < pos.count; i++) pos.setY(i, Math.max(pos.getY(i), -0.82));
+	hullGeo.computeVertexNormals();
+	const hull = add(hullGeo, lacquer, 0, D, 0);
+	hull.scale.set(L / 2, D, B / 2);
+	// the gunwale and the deck
+	const rim = add(new THREE.TorusGeometry(1, 0.045, 8, 64), gold, 0, D, 0);
+	rim.rotation.x = Math.PI / 2;
+	rim.scale.set(L / 2, B / 2, 1);
+	const deck = add(new THREE.CircleGeometry(1, 48), deckMat, 0, D - 0.06, 0);
+	deck.rotation.x = -Math.PI / 2;
+	deck.scale.set(L / 2 - 0.15, B / 2 - 0.12, 1);
+	// a band of gold cloud scrolls along each side, below the rim
+	for (const s of [1, -1]) {
+		const band = add(new THREE.TorusGeometry(1, 0.025, 6, 64, Math.PI * 0.7), gold, 0, D - 0.32, 0);
+		band.rotation.x = Math.PI / 2;
+		band.rotation.z = s > 0 ? Math.PI * 0.15 : Math.PI * 1.15;
+		band.scale.set(L / 2 - 0.1, B / 2 - 0.05, 1);
+	}
+
+	// the dragon: its neck rises off the bow in an S and the head looks forward and a little down
+	const neck = new THREE.CatmullRomCurve3([
+		new THREE.Vector3(L / 2 - 0.9, D - 0.2, 0),
+		new THREE.Vector3(L / 2 + 0.2, D + 0.6, 0),
+		new THREE.Vector3(L / 2 + 0.4, D + 1.9, 0),
+		new THREE.Vector3(L / 2 + 0.05, D + 3.0, 0),
+		new THREE.Vector3(L / 2 + 0.5, D + 3.7, 0)
+	]);
+	const neckGeo = new THREE.TubeGeometry(neck, 40, 0.34, 12, false);
+	{
+		// thicker at the root than under the jaw
+		const p = neckGeo.attributes.position;
+		const c = new THREE.Vector3();
+		for (let i = 0; i < p.count; i++) {
+			const ring = Math.floor(i / 13) / 40;
+			neck.getPointAt(Math.min(1, ring), c);
+			const k = 1.35 - ring * 0.6;
+			p.setXYZ(i, c.x + (p.getX(i) - c.x) * k, c.y + (p.getY(i) - c.y) * k, c.z + (p.getZ(i) - c.z) * k);
+		}
+		neckGeo.computeVertexNormals();
+	}
+	add(neckGeo, scale);
+	// a gold crest of spines down the back of the neck
+	for (let i = 0; i < 9; i++) {
+		const t = 0.12 + i * 0.09;
+		const p = neck.getPointAt(t);
+		const tan = neck.getTangentAt(t);
+		const fin = add(new THREE.ConeGeometry(0.1, 0.42 - i * 0.02, 4), gold, p.x - tan.y * 0.32, p.y + tan.x * 0.32, 0);
+		fin.rotation.z = Math.atan2(tan.x, -tan.y) * -1 + Math.PI / 2 - 0.4;
+	}
+	// the head: a long snout, the jaw open on a pearl, horns swept back, whiskers trailing
+	const hx = L / 2 + 0.6;
+	const hy = D + 3.8;
+	const skull = add(new THREE.SphereGeometry(0.5, 20, 14), scale, hx, hy, 0);
+	skull.scale.set(1.1, 0.8, 0.85);
+	const snout = add(new THREE.BoxGeometry(0.9, 0.34, 0.5), scale, hx + 0.65, hy - 0.06, 0);
+	snout.rotation.z = -0.12;
+	const jaw = add(new THREE.BoxGeometry(0.8, 0.14, 0.44), scale, hx + 0.55, hy - 0.42, 0);
+	jaw.rotation.z = -0.38;
+	add(new THREE.SphereGeometry(0.15, 16, 12), mat('#f4efe2', { roughness: 0.15, emissive: new THREE.Color('#bfe6ff'), emissiveIntensity: 0.6 }), hx + 0.85, hy - 0.32, 0);
+	for (const s of [1, -1]) {
+		add(new THREE.SphereGeometry(0.08, 10, 8), gold, hx + 0.25, hy + 0.14, s * 0.33);
+		const horn = add(new THREE.ConeGeometry(0.07, 0.9, 8), gold, hx - 0.35, hy + 0.5, s * 0.22);
+		horn.rotation.set(s * 0.25, 0, 0.95);
+		const whisker = new THREE.CatmullRomCurve3([
+			new THREE.Vector3(hx + 0.95, hy - 0.05, s * 0.2),
+			new THREE.Vector3(hx + 0.6, hy - 0.3, s * 0.7),
+			new THREE.Vector3(hx - 0.2, hy - 0.5, s * 0.9),
+			new THREE.Vector3(hx - 0.9, hy - 0.2, s * 1.0)
+		]);
+		add(new THREE.TubeGeometry(whisker, 16, 0.025, 5, false), gold);
+	}
+	// the tail curls up off the stern and over, thinning to a gold flame
+	const tail = new THREE.CatmullRomCurve3([
+		new THREE.Vector3(-L / 2 + 0.8, D - 0.1, 0),
+		new THREE.Vector3(-L / 2 - 0.3, D + 0.9, 0),
+		new THREE.Vector3(-L / 2 - 0.4, D + 2.2, 0),
+		new THREE.Vector3(-L / 2 + 0.4, D + 2.8, 0),
+		new THREE.Vector3(-L / 2 + 0.7, D + 2.2, 0)
+	]);
+	const tailGeo = new THREE.TubeGeometry(tail, 40, 0.3, 10, false);
+	{
+		const p = tailGeo.attributes.position;
+		const c = new THREE.Vector3();
+		for (let i = 0; i < p.count; i++) {
+			const ring = Math.floor(i / 11) / 40;
+			tail.getPointAt(Math.min(1, ring), c);
+			const k = 1.2 - ring * 1.05;
+			p.setXYZ(i, c.x + (p.getX(i) - c.x) * k, c.y + (p.getY(i) - c.y) * k, c.z + (p.getZ(i) - c.z) * k);
+		}
+		tailGeo.computeVertexNormals();
+	}
+	add(tailGeo, scale);
+	const flame = add(new THREE.ConeGeometry(0.22, 0.8, 10), gold, -L / 2 + 0.75, D + 1.85, 0);
+	flame.rotation.z = Math.PI;
+
+	// the pavilion amidships: four red pillars, a dancheong lintel, a green hip roof with upturned eaves
+	const px = -0.6;
+	const ph = 2.4;
+	for (const sx of [1, -1])
+		for (const sz of [1, -1]) add(new THREE.CylinderGeometry(0.1, 0.11, ph, 12), red, px + sx * 1.6, D + ph / 2, sz * 0.95);
+	add(new THREE.BoxGeometry(3.5, 0.22, 2.2), mat('#2f7a6a'), px, D + ph, 0);
+	add(new THREE.BoxGeometry(3.52, 0.06, 2.22), red, px, D + ph - 0.14, 0);
+	// a four-sided cone turned square to the hull first, then stretched: a hip roof 4.4 m by 2.9 m
+	const roof = add(new THREE.ConeGeometry(Math.SQRT2, 1.1, 4, 1).rotateY(Math.PI / 4), tile, px, D + ph + 0.66, 0);
+	roof.scale.set(2.2, 1, 1.45);
+	add(new THREE.SphereGeometry(0.12, 12, 10), gold, px, D + ph + 1.15, 0);
+	// a seat for the souls under it: a low dais with a gold rail
+	add(new THREE.BoxGeometry(2.8, 0.3, 1.5), red, px, D + 0.15, 0);
+	// lotus lanterns at the four eaves, and two more along each rail
+	const lantern = (x: number, y: number, z: number) => {
+		const l = add(new THREE.SphereGeometry(0.2, 12, 10), lotus, x, y, z);
+		l.scale.set(1, 0.82, 1);
+		add(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 4), gold, x, y + 0.3, z);
+	};
+	for (const sx of [1, -1]) for (const sz of [1, -1]) lantern(px + sx * 1.75, D + ph - 0.5, sz * 1.1);
+	for (const x of [2.8, 4.4, -3.6, -4.8]) for (const sz of [1, -1]) lantern(x, D + 0.55, sz * (B / 2 - 0.35) * Math.sqrt(1 - (x / (L / 2)) ** 2));
+	// a mast behind the pavilion, and the five-colour streamers down it
+	add(new THREE.CylinderGeometry(0.08, 0.1, 6.2, 10), red, -3.2, D + 3.1, 0);
+	add(new THREE.SphereGeometry(0.16, 12, 10), gold, -3.2, D + 6.3, 0);
+	['#2f6db8', '#c2361f', '#d9a826', '#ece6d6', '#22201f'].forEach((c, i) => {
+		const streamer = add(new THREE.PlaneGeometry(0.22, 3.4 - i * 0.25), mat(c, { side: THREE.DoubleSide, roughness: 0.8 }), -3.2 - 0.25 - i * 0.02, D + 4.4 - i * 0.12, (i - 2) * 0.16);
+		streamer.rotation.set(0, Math.PI / 2, -0.35 - i * 0.06);
+	});
+	return g;
+}
+
+const EXHIBITS: ExhibitSpec[] = [
+	/* -------------------------------------------------- the gods' vehicles */
+	{
+		id: 'five-dragon-chariot',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'dock',
+		rank: 0,
+		en: 'Five-Dragon Chariot of Haemosu',
+		ko: '해모수의 오룡거 (五龍車)',
+		status: 'fictional',
+		date: 'The founding myth',
+		size: 'Wheels 1.2 m high; about 4.4 m from the back of the car to the yoke; the yoke 2.6 m across',
+		where: 'Samguk Yusa, Northern Buyeo: the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo’s Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms: he came down every morning with a hundred followers on white swans and went back up at evening. The records give no form; this one is the chronicle’s board',
+		note: 'The car is gold on two spoked wheels, crimson-floored and open at the back, its sides cut through with cloud windows and rising to a prow with the sun on it. A single curved pole of crimson lacquer runs forward to a yoke for five, and the five saddles hang empty. The dragons are not here. Their reins are: jade, azure, crimson, gold and white, sagging back to the driver’s bar.',
+		look: ['Five empty saddles on the yoke', 'Reins in the five dragons’ colours', 'The sun on the prow, and on each hub'],
+		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
+		board: '/obj_haemosu_chariot.png',
+		yaw: 0.7,
+		make: fiveDragonChariot
+	},
+	{
+		id: 'banya-yongseon',
+		unique: true,
+		nation: 'myth',
+		category: 'gods',
+		mount: 'dock',
+		rank: 1,
+		en: 'The Soul Dragon Boat of Bari',
+		ko: '바리공주의 반야용선 (般若龍船)',
+		status: 'fictional',
+		date: 'The song of Princess Bari; the temple paintings of the dragon ship',
+		size: 'About 14 m from tail to snout; the dragon’s head 5 m over the cradles',
+		where: 'RECORD of the image: the dragon ship of wisdom that ferries the dead to the Pure Land is painted on Korean temple walls (the outer wall of Tongdosa’s Geungnak-jeon is the best known) and sung in the musok rites for the dead, where Bari, the abandoned princess who brought back the water of life, leads the dead on their way. Its form here is the chronicle’s',
+		note: 'A black-lacquered hull with a gold gunwale. The prow is a dragon: its scaled neck rises off the bow in an S, the jaw open on a pale pearl, gold horns swept back and whiskers trailing; the stern is its tail, curling up and over into a gold flame. Amidships a red pavilion under a green hip roof shelters a low dais for the souls, lotus lanterns hang at its eaves and along the rails, and five streamers in the five colours run down the mast behind it.',
+		look: ['The dragon is the ship: head at the bow, tail at the stern', 'Lotus lanterns, lit pink, at the eaves and the rails', 'Five streamers: blue, red, yellow, white, black'],
+		story: 'Bari’s boat. Where it goes, land and sky turn to water under it, so she can carry the dead anywhere: over the sea of suffering, over the fields, through the air.',
+		yaw: 0.6,
+		make: banyaYongseon
+	},
+	/* -------------------------------------------------- the kingdoms' ships */
+	{
+		id: 'ship-tang-tower',
+		nation: 'tang',
+		category: 'war',
+		mount: 'dock',
+		rank: 0,
+		en: 'Tang tower ship (louchuan)',
+		ko: '당 누선 (樓船)',
+		status: 'recorded',
+		date: '7th century; the type is Han',
+		size: '35 m long, 8.6 m in the beam; a three-storey castle 12 m over the deck; up to two hundred men',
+		where: 'Du You’s Tongdian (801) lists the tower ship first among Tang warships: storeys of castle on the deck, walls with arrow ports, flags and drums. Su Dingfang’s fleet of 660 crossed to the White River in them. No hull survives; the size is the canon’s reading',
+		note: 'The largest ship on any sea in the chronicle: a dark timber hull with a gallery of oar ports, three storeys of castle at the stern, two and a half masts of deep red battened sails. Its broadside looks like a city wall.',
+		look: ['Three storeys of castle, roofed in grey tile', 'Deep red battened sails', 'A man on its deck is a twentieth of its length'],
+		board: '/ship_tang.png',
+		yaw: 0.5,
+		make: ship('tangTower', 'tang')
+	},
+	{
+		id: 'ship-tang',
+		nation: 'tang',
+		category: 'war',
+		mount: 'dock',
+		rank: 1,
+		en: 'Tang junk',
+		ko: '당 전선',
+		status: 'recorded',
+		date: '7th century',
+		size: '24 m long, 6 m in the beam; forty to ninety men',
+		where: 'The ordinary Tang sea-going warship, after the Tongdian’s fighting ships and the Tang hull found at Rugao (bulkheaded, flat-floored). Size from the canon',
+		note: 'A junk: flat-floored, transom-ended, its hull divided by bulkheads, with battened red lug sails and a deckhouse aft. Its deck stands a man’s height higher than any Yamato or Baekje boat.',
+		look: ['Battened lug sails, red', 'A transom stern, not a pointed one', 'The deck a man’s height over a Baekje boat'],
+		board: '/ship_tang.png',
+		yaw: 0.5,
+		make: ship('tang', 'tang')
+	},
+	{
+		id: 'ship-goguryeo',
+		nation: 'goguryeo',
+		category: 'war',
+		mount: 'dock',
+		rank: 0,
+		en: 'Goguryeo warship',
+		ko: '고구려 전선',
+		status: 'placed',
+		date: '5th–7th century',
+		size: '25 m long, 6 m in the beam; about sixty men',
+		where: 'Goguryeo’s navy is in the record (Gwanggaeto’s stele: the king led a fleet against Baekje in 396), its ships are not. Flat-bottomed like every Korean hull that survives; the rest is the canon’s board',
+		note: 'A long, high-sided timber hull with a gallery of oar ports, a two-storey stern castle and three masts of cream battened sails, red Goguryeo banners at the stern. About the size of a Tang ordinary warship.',
+		look: ['Three masts, cream sails', 'A two-storey stern castle', 'Oar ports all along the side'],
+		board: '/ship_goguryeo.png',
+		yaw: 0.5,
+		make: ship('goguryeo', 'goguryeo', true)
+	},
+	{
+		id: 'ship-baekje',
+		nation: 'baekje',
+		category: 'sea',
+		mount: 'dock',
+		rank: 0,
+		en: 'Baekje sea-going ship',
+		ko: '백제 배',
+		status: 'placed',
+		date: '4th–7th century',
+		size: '18 m long, 4 m in the beam; about thirty men',
+		where: 'Baekje’s ships carried monks, builders and the Seven-Branched Sword to Yamato (Nihon Shoki); none survives. The flat bottom and the transoms are those of every excavated Korean hull, from the Yeongheungdo wreck on; the rest is the canon’s board',
+		note: 'The flat-bottomed ships of Samhan: no keel, a broad flat floor that sits upright on a tidal flat at low water, the ends cut square as raked transoms. Baekje’s is the elegant one: golden timber, an upswept prow, one great cream battened sail and yellow pennant-sails.',
+		look: ['A flat floor and square transoms, no keel', 'One great cream sail', 'The prow swept up'],
+		board: '/ship_baekje.png',
+		yaw: 0.5,
+		make: ship('baekje', 'baekje')
+	},
+	{
+		id: 'ship-silla',
+		nation: 'silla',
+		category: 'sea',
+		mount: 'dock',
+		rank: 0,
+		en: 'Silla ship',
+		ko: '신라 배',
+		status: 'placed',
+		date: '6th–8th century',
+		size: '20 m long, 5 m in the beam; forty to fifty men',
+		where: 'Silla’s ships to Tang left from Danghang (Samguk Sagi); the hull is the flat-bottomed Korean type of the Yeongheungdo wreck. The rest is the canon’s board',
+		note: 'A plain, broad, flat-bottomed timber hull with a low deck cabin and two masts of cream battened square sails, a small blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
+		look: ['Broad and plain, a low cabin', 'Two masts of square cream sails', 'A blue pennant'],
+		board: '/ship_silla.png',
+		yaw: 0.5,
+		make: ship('silla', 'silla')
+	},
+	{
+		id: 'ship-ayuta',
+		unique: true,
+		nation: 'gaya',
+		category: 'sea',
+		mount: 'dock',
+		rank: 0,
+		en: 'Heo Hwang-ok’s Ayuta ship',
+		ko: '허황옥의 아유타 배',
+		status: 'fictional',
+		date: 'The founding of Gaya, 48 by the legend',
+		size: '18 m long, 4.4 m in the beam',
+		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag at the stern. The ship’s form is the chronicle’s',
+		note: 'The only red sail on the southern sea: an ornate hull lacquered red and gold in painted panels, one great crimson battened sail and a small red mizzen.',
+		look: ['Red and gold panels on the hull', 'A crimson sail, as the legend gives it'],
+		board: '/ship_ayuta.png',
+		yaw: 0.5,
+		make: ship('ayuta', 'gaya')
+	},
+	{
+		id: 'ship-tamla',
+		nation: 'tamla',
+		category: 'sea',
+		mount: 'dock',
+		rank: 0,
+		en: 'Tamla island boat',
+		ko: '탐라 배',
+		status: 'placed',
+		date: '5th–7th century',
+		size: '10 m long; a dozen men',
+		where: 'Tamla sent envoys to Baekje, Silla, Tang and Yamato (Samguk Sagi, Nihon Shoki); the boat is the canon’s board',
+		note: 'A small single-mast island boat in golden timber, flat-floored, under one cream lug sail.',
+		board: '/ship_tamla.png',
+		yaw: 0.5,
+		make: ship('tamla', 'tamla')
+	},
+	{
+		id: 'ship-teu',
+		nation: 'tamla',
+		category: 'craft',
+		mount: 'dock',
+		rank: 1,
+		en: 'Teu, the Jeju log raft',
+		ko: '테우',
+		status: 'recorded',
+		date: 'Still built on Jeju',
+		size: 'About 5 m long, 2.4 m wide',
+		where: 'The teu is Jeju’s own: logs of Korean pine pegged side by side, still made for the island’s festivals',
+		note: 'Seven or more logs side by side, the thick ends at the stern, a short mast and a sail; it rides over the reef where a hull would break.',
+		yaw: 0.5,
+		make: ship('teu', 'tamla')
+	},
+	{
+		id: 'ship-yamato',
+		nation: 'yamato',
+		category: 'sea',
+		mount: 'dock',
+		rank: 0,
+		en: 'Yamato ship',
+		ko: '왜 배',
+		status: 'placed',
+		date: '7th century',
+		size: '15 m long, 3 m in the beam; ten to thirty men rowing',
+		where: 'Yamato sent its fleet to Baekje’s aid and lost it at the White River in 663 (Nihon Shoki, Old Book of Tang). The white hull is the canon’s board',
+		note: 'Long, low and painted white, with a red band under the gunwale: two masts of pale yellow battened sails and an open oared deck, the gunwale only knee-to-waist high over the water. A Tang hull towers over it like a wall.',
+		look: ['Painted white, a red band at the rail', 'Rowers standing at an open deck', 'Low enough to step aboard from the water'],
+		board: '/ship_yamato.png',
+		yaw: 0.5,
+		make: ship('yamato', 'yamato', true)
+	}
+];
+
+const BY_ID = new Map(EXHIBITS.map((e) => [e.id, e]));
+
+/** A piece of this hall by id, for the wiki's cards; throws when there is none. */
+export function vehicle(id: string): ExhibitSpec {
+	const ex = BY_ID.get(id);
+	if (!ex) throw new Error(`No vehicle '${id}'`);
+	return ex;
+}
+
+const VEHICLES: HallSpec = {
+	id: 'vehicles',
+	exhibits: EXHIBITS,
+	sign: { en: 'Vehicles', ko: '탈것' },
+	categories: {
+		war: { en: 'Warships', ko: '전선', floor: '#22262c' },
+		sea: { en: 'Sea-going Ships', ko: '바다 배', sign: { en: 'Ships', ko: '배' }, floor: '#232a2e' },
+		craft: { en: 'Rafts and River Craft', ko: '뗏목·강배', sign: { en: 'Craft', ko: '강배' }, floor: '#2a2822' },
+		// the gods' at the back, behind every kingdom's hulls
+		gods: { en: 'The Gods’ Vehicles', ko: '신들의 탈것', sign: { en: 'Gods', ko: '신' }, floor: '#26232c' },
+	},
+	// each sea's ships by their kingdom; Tang's hulls stand beside the peninsula's so the sizes compare, and the gods' at the back
+	nationRows: [['goguryeo', 'baekje', 'silla'], ['gaya', 'tamla', 'yamato'], ['tang'], ['myth']],
+	kindRows: [
+		{ en: 'Types of ship', ko: '배의 유형', unique: false, categories: ['war', 'sea', 'craft'] },
+		{ en: 'One of a kind', ko: '단 하나', unique: true, categories: ['sea', 'gods'] }
+	],
+	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },
+	sorts: ['nation', 'category'],
+	pitch: 13,
+	step: 0.5,
+	width: 90,
+	// from up among the rafters over the doors, above the masts, down the length of the shed
+	board: { pos: [0, 24, 14], target: [0, 0, -34], fov: 62 },
+	grounds: (o) => forecourt(o)
+};
+
+export function buildVehicles(opts: BuildOptions): SiteBuild {
+	const site = buildHall(VEHICLES, opts);
+	const baseTick = site.tick;
+	site.tick = (t, dt) => {
+		baseTick(t, dt);
+		RIG.time.value = t;
+	};
+	return site;
+}
+
+/** The hall's pieces by name, for the stage's search: no model is made. */
+export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));

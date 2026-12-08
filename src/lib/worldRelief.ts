@@ -11,7 +11,7 @@
 import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
-import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE } from '$lib/mapTerrain';
+import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES } from '$lib/mapTerrain';
 
 export interface WorldDem {
 	world: Int16Array;
@@ -75,8 +75,11 @@ export interface ReliefField {
  * sharp patch over it never disagree. Near Korea a world unit is ~70 km: Samhan is ~15× true height,
  * the Ecumene ~21×, the World ~120×, the Cosmos ~180×.
  */
-/* Samhan a third taller than it was: lit, its ranges should stand up from a tilt, not lie as a printed map */
-const VERT: Record<CosmosScope, number> = { samhan: 2.0e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+/*
+ * Samhan at ~9× true height (it stood at ~15×, and Korea's ranges, few above 2,000 m, rose as spikes);
+ * the elevation tint carries the rest. A close view eases further toward true slopes (`closeSquash`).
+ */
+const VERT: Record<CosmosScope, number> = { samhan: 1.2e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
 /** World units per metre for a frame. */
 export const vertOf = (scope: CosmosScope) => (VERT[scope] * scopeFrame(scope).fit.w) / 50;
 /** The sea floor stands at this share of the land's scale, and no deeper than DEEP. */
@@ -147,7 +150,97 @@ function realAt(dem: WorldDem, fx: number, fy: number): number {
 	const fc = f.w / (f.nx - 1);
 	const fine = sampleSmooth(dem.fine, f.nx, f.ny, (fx - f.x) / fc, (fy - f.y) / fc);
 	const close = edgeF >= FINE_BLEND ? fine : near * (1 - smooth(edgeF / FINE_BLEND)) + fine * smooth(edgeF / FINE_BLEND);
-	return detailAt(dem, fx, fy, close);
+	return detailAt(dem, fx, fy, tileAt(fx, fy, close));
+}
+
+/* —— the close relief in tiles (MAP_TERRAIN_TILES), fetched only under a close view —— */
+
+let tileIndex: Set<string> | null = null;
+let tileIndexLoading: Promise<Set<string> | null> | null = null;
+const tileData = new Map<string, Int16Array>();
+const tileLoads = new Map<string, Promise<void>>();
+let tileVer = 0;
+
+function loadTileIndex(): Promise<Set<string> | null> {
+	tileIndexLoading ??= fetch('/terrain/index.json')
+		.then((r) => (r.ok ? r.json() : null))
+		.then((j: { n: number; tiles: string[] } | null) => {
+			tileIndex = j && j.n === MAP_TERRAIN_TILES.n ? new Set(j.tiles) : new Set();
+			return tileIndex;
+		})
+		.catch(() => (tileIndex = new Set()));
+	return tileIndexLoading;
+}
+
+/** Bumped each time a tile arrives: a relief window built before it is stale. */
+export const terrainTilesVersion = () => tileVer;
+
+/**
+ * Fetches the baked tiles under a sheet box. Resolves true once any new tile has arrived, so the
+ * caller rebuilds its close relief; false when every tile there was already in (or none exists).
+ */
+export async function loadTerrainTiles(box: SheetBox): Promise<boolean> {
+	const index = await loadTileIndex();
+	if (!index?.size) return false;
+	const T = MAP_TERRAIN_TILES;
+	const i0 = Math.max(0, Math.floor((box.x - T.x) / T.tile));
+	const i1 = Math.min(T.cols - 1, Math.floor((box.x + box.w - T.x) / T.tile));
+	const j0 = Math.max(0, Math.floor((box.y - T.y) / T.tile));
+	const j1 = Math.min(T.rows - 1, Math.floor((box.y + box.h - T.y) / T.tile));
+	const want: Promise<void>[] = [];
+	const before = tileVer;
+	for (let j = j0; j <= j1; j++)
+		for (let i = i0; i <= i1; i++) {
+			const name = `${i}_${j}`;
+			if (!index.has(name) || tileData.has(name)) continue;
+			let p = tileLoads.get(name);
+			if (!p) {
+				p = fetch(`/terrain/${name}.bin`)
+					.then((r) => (r.ok ? r.arrayBuffer() : null))
+					.then((b) => {
+						if (b && b.byteLength === T.n * T.n * 2) {
+							tileData.set(name, new Int16Array(b));
+							tileVer++;
+						}
+					})
+					.catch(() => {})
+					.finally(() => tileLoads.delete(name));
+				tileLoads.set(name, p);
+			}
+			want.push(p);
+		}
+	if (!want.length) return false;
+	await Promise.all(want);
+	return tileVer !== before;
+}
+
+/** Sheet units over which a tile eases into the fine bake where its neighbour holds no land. */
+const TILE_BLEND = 1.5;
+
+/** The tiled relief over a sheet point, eased toward `under` beside sea tiles; `under` where no tile is in. */
+function tileAt(fx: number, fy: number, under: number): number {
+	if (!tileData.size) return under;
+	const T = MAP_TERRAIN_TILES;
+	const u = (fx - T.x) / T.tile;
+	const v = (fy - T.y) / T.tile;
+	const i = Math.floor(u);
+	const j = Math.floor(v);
+	const g = tileData.get(`${i}_${j}`);
+	if (!g) return under;
+	const cells = T.n - 1;
+	const value = sampleSmooth(g, T.n, T.n, (u - i) * cells, (v - j) * cells);
+	/* beside a tile that was never baked (all sea) or is not in yet, ease into the fine bake */
+	const lx = (u - i) * T.tile;
+	const ly = (v - j) * T.tile;
+	let w = 1;
+	const side = (name: string, d: number) => {
+		if (d < TILE_BLEND && !tileData.has(name)) w = Math.min(w, smooth(d / TILE_BLEND));
+	};
+	side(`${i - 1}_${j}`, lx);
+	side(`${i + 1}_${j}`, T.tile - lx);
+	side(`${i}_${j - 1}`, ly);
+	side(`${i}_${j + 1}`, T.tile - ly);
+	return w >= 1 ? value : under + (value - under) * w;
 }
 
 /** The detail bakes, eased in over the outer tenth of their boxes. */
@@ -235,7 +328,7 @@ function westEase(x: number): number {
  * a wide dome with the summit on top. Sheet box of the island (base, unwarped), eased to nothing at its rim.
  */
 const JEJU = { x: 289, y: 748, rx: 24, ry: 19 };
-const JEJU_HEIGHT = 0.4;
+const JEJU_HEIGHT = 0.65;
 function jejuShield(fx: number, fy: number): number {
 	const e = ((fx - JEJU.x) / JEJU.rx) ** 2 + ((fy - JEJU.y) / JEJU.ry) ** 2;
 	if (e >= 1) return 1;
@@ -784,7 +877,7 @@ export function reliefWindow(
 	squash = 1
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r22|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r23|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}t${tileVer}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();
@@ -972,10 +1065,20 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const { nx, ny, m } = f;
 	const tint = document.createElement('canvas');
 	const shade = document.createElement('canvas');
-	tint.width = shade.width = nx;
-	tint.height = shade.height = ny;
+	const lift = document.createElement('canvas');
+	tint.width = shade.width = lift.width = nx;
+	tint.height = shade.height = lift.height = ny;
 	const ti = tint.getContext('2d')!.createImageData(nx, ny);
 	const si = shade.getContext('2d')!.createImageData(nx, ny);
+	const li = lift.getContext('2d')!.createImageData(nx, ny);
+	/**
+	 * The height wash: land lightens as it climbs, over the nations' colours too, so a coastal plain and
+	 * a ridge of the same kingdom no longer read alike. Set for Korea's own heights on Samhan and the
+	 * Ecumene (white by ~1,800 m), for Asia's on the wide frames.
+	 */
+	const liftTop = f.scope === 'samhan' || f.scope === 'sphere' ? 1800 : 4800;
+	const liftRgb: Rgb = light ? [255, 255, 255] : [246, 238, 222];
+	const LIFT_MAX = light ? 0.5 : 0.4;
 	const metresPerCell = ((f.box.w / (nx - 1)) * KM_PER_UNIT * 1000) / EXAG[f.scope];
 	/**
 	 * The bands are set for Asia's high ranges; Korea's mountains (1,000–1,900 m, Mt. Taebek 2,744) barely
@@ -1039,11 +1142,18 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 			if (v > 0 && west > 0.05) {
 				ti.data[o + 3] *= 1 - 0.45 * west;
 			}
+			if (v > 0 && !abyss) {
+				li.data[o] = liftRgb[0];
+				li.data[o + 1] = liftRgb[1];
+				li.data[o + 2] = liftRgb[2];
+				li.data[o + 3] = Math.min(1, v / liftTop) ** 0.75 * LIFT_MAX * (1 - 0.6 * west) * 255;
+			}
 		}
 	}
 	tint.getContext('2d')!.putImageData(ti, 0, 0);
 	shade.getContext('2d')!.putImageData(si, 0, 0);
-	const out = { key, tint, shade };
+	lift.getContext('2d')!.putImageData(li, 0, 0);
+	const out = { key, tint, shade, lift };
 	shades.set(key, out);
 	return out;
 }

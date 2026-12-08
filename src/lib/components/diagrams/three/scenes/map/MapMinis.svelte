@@ -119,9 +119,11 @@
 	function bring(a: Anchor): Live {
 		let l = live.get(a.site.id);
 		if (l) return l;
-		const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0, transparent: true, opacity: 0, side: THREE.DoubleSide });
+		/* a warm grey over the models' own colours, so painted toys settle into the land's tones instead of standing on it */
+		const material = new THREE.MeshStandardMaterial({ vertexColors: true, color: '#efe8da', roughness: 0.9, metalness: 0, transparent: true, opacity: 0, side: THREE.DoubleSide });
 		const shade = new THREE.MeshBasicMaterial({
-			color: '#101a26',
+			/* a contact shadow in the earth's own brown, not a dark plate under the model */
+			color: '#3a2e20',
 			vertexColors: true,
 			transparent: true,
 			opacity: 0,
@@ -159,10 +161,10 @@
 		if (!bb) return null;
 		const cx = (bb.min.x + bb.max.x) / 2;
 		const cz = (bb.min.z + bb.max.z) / 2;
-		const rx = ((bb.max.x - bb.min.x) / 2) * 1.2 + 3;
-		const rz = ((bb.max.z - bb.min.z) / 2) * 1.2 + 3;
-		const rings = [0, 0.5, 0.78, 1];
-		const alpha = [0.7, 0.55, 0.24, 0];
+		const rx = ((bb.max.x - bb.min.x) / 2) * 1.45 + 4;
+		const rz = ((bb.max.z - bb.min.z) / 2) * 1.45 + 4;
+		const rings = [0, 0.45, 0.75, 1];
+		const alpha = [0.6, 0.42, 0.15, 0];
 		const seg = 28;
 		const pos: number[] = [];
 		const col: number[] = [];
@@ -209,6 +211,28 @@
 		mesh.geometry.computeBoundingBox();
 	}
 
+	/**
+	 * Where a model's foot goes: the lowest ground under its footprint (its four corners and its middle),
+	 * a little lower still, so on a slope it is cut into the hill the way a real terrace is, and no corner
+	 * of it ever hangs in the air.
+	 */
+	function seat(g: THREE.BufferGeometry, wx: number, wz: number, rot: number, k: number): number {
+		const bb = g.boundingBox;
+		let low = ground(wx, wz);
+		if (bb) {
+			const cr = Math.cos(rot);
+			const sr = Math.sin(rot);
+			for (const [x, z] of [
+				[bb.min.x, bb.min.z],
+				[bb.max.x, bb.min.z],
+				[bb.min.x, bb.max.z],
+				[bb.max.x, bb.max.z]
+			])
+				low = Math.min(low, ground(wx + (x * cr + z * sr) * k, wz + (-x * sr + z * cr) * k));
+		}
+		return low - k * 1.2;
+	}
+
 	/** Stand a site's pieces on the ground: buildings at their point, walls and ponds vertex by vertex. */
 	function place(l: Live, a: Anchor, parts = l.parts) {
 		for (const p of parts) {
@@ -217,7 +241,7 @@
 			const rot = ((180 - (p.piece.face ?? 180)) * Math.PI) / 180;
 			if (!p.base) {
 				const k = a.model * (p.piece.scale ?? 1);
-				p.mesh.position.set(wx, ground(wx, wz), wz);
+				p.mesh.position.set(wx, seat(p.mesh.geometry, wx, wz, rot, k), wz);
 				p.mesh.rotation.y = rot;
 				p.mesh.scale.setScalar(k);
 				if (p.shadow && p.sbase) conform(p.shadow, p.sbase, wx, wz, rot, k, 0, k * 0.4);
@@ -292,7 +316,7 @@
 				}
 				const e = 1 - (1 - l.fade) ** 3;
 				l.material.opacity = e;
-				l.shade.opacity = e * 0.7;
+				l.shade.opacity = e * 0.42;
 				l.group.visible = l.fade > 0.001;
 				const a = anchors.find((x) => x.site.id === l.id);
 				l.group.position.y = a ? -(1 - e) * a.model * 14 : 0;

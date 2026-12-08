@@ -11,7 +11,7 @@
 	 */
 	export const GOD_REALMS = {
 		hanul: ['hwanin', 'hwanung', 'pungbaek', 'usa', 'unsa', 'chunjiwang', 'byeorak', 'beongae', 'hwadeok'],
-		living: ['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'rabbitking', 'jeonggyeon', 'sulmun', 'narim', 'hyulle', 'golhwa'],
+		living: ['sobyul', 'ibiga', 'haemosu', 'samsin', 'yuhwa', 'habek', 'dragonking', 'rabbitking', 'jeonggyeon', 'sulmun', 'narim', 'hyulle', 'golhwa', 'hwangnyeo', 'cheongnyeo', 'jeongnyeo', 'baengnyeo', 'heungnyeo'],
 		heavens: ['hallakgungi'],
 		dead: ['daebyul', 'yumla', 'bari', 'gusamsin', 'kangrim', 'haewonmek', 'taripa', 'hyuniong', 'mujangsung']
 	} as const;

@@ -435,22 +435,46 @@ const SITE_DEFS: SiteDef[] = [
 		h: [[-999, null], [-200, 'buyeo', '?'], [346, 'china', '?'], [404, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?']]
 	},
 
-	// ——— Buyeo and the northern plain ———
+	/*
+	 * ——— Buyeo and the northern plain ———
+	 * Goguryeo's north stops on the Songhua plain, not beyond it. The widest reading (Im Gi-hwan) takes in
+	 * Nong'an and Changchun once Buyeo surrendered in 494; the Northeast Asian History Foundation's map
+	 * (Song Ki-ho) stops nearer Jilin, where Goguryeo's Longtanshan fort stands. Neither carries it to
+	 * Harbin or the Amur, as some later maps do. So the Jilin basin is drawn as held, the Nong'an plain
+	 * as disputed, and north of them the upper Songhua and the Lalin river stay Buyeo’s, then the Mulgil’s: the line tops out near 45°N.
+	 */
 	{
 		id: 'buyeo_fort',
 		name: 'Buyeo Fortress (Nong’an)',
 		lon: 125.17,
 		lat: 44.43,
-		r: 76,
-		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
+		r: 22,
+		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo', '?'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'buyeo_jilin',
 		name: 'Buyeo (Jilin)',
 		lon: 126.55,
 		lat: 43.85,
-		r: 76,
+		r: 40,
 		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
+	},
+	/* North of Goguryeo's line: Buyeo's own until 494, the Mulgil's (Wuji) after, Balhae's Buyeo province later. */
+	{
+		id: 'songyuan',
+		name: 'The upper Songhua (Songyuan)',
+		lon: 124.83,
+		lat: 45.15,
+		r: 52,
+		h: [[-999, null], [-200, 'buyeo', '?'], [494, null], [720, 'balhae', '?']]
+	},
+	{
+		id: 'yushu',
+		name: 'The Lalin river (Yushu)',
+		lon: 126.53,
+		lat: 44.83,
+		r: 44,
+		h: [[-999, null], [-200, 'buyeo', '?'], [494, null], [762, 'balhae', '?']]
 	},
 	{
 		id: 'liuhe',
@@ -465,7 +489,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Dongmo Mountain (Dunhua)',
 		lon: 128.23,
 		lat: 43.37,
-		r: 62,
+		r: 40,
 		h: [[-999, null], [-59, 'dongbuyeo', '?'], [410, 'goguryeo', '?'], [668, null], [698, 'balhae']]
 	},
 	{

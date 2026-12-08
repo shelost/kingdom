@@ -19,7 +19,7 @@ import { CEL, VEIL_ORDER } from '../character/cel';
  */
 
 export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'hans' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
-export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'blade' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor';
+export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'blade' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor' | 'dock';
 
 /** A hall's three shelves: a relic of the chronicle's wiki, one person's own item, or an object of its time. */
 export type Tier = 'relic' | 'item' | 'object';
@@ -341,10 +341,20 @@ const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
 	hang: { w: 0.46, d: 0.46, h: 0.9 },
 	rack: { w: 0.86, d: 0.5, h: 0.9 },
 	mannequin: { w: 0.8, d: 0.8, h: 0.2 },
-	floor: { w: 0.9, d: 0.9, h: 0.16 }
+	floor: { w: 0.9, d: 0.9, h: 0.16 },
+	/** A ship or a car on timber cradles: the least it takes; the dock grows to what stands on it (`dockSize`). */
+	dock: { w: 2, d: 2, h: 0.08 }
 };
 
+/** A dock's footprint: the piece's own, with a walk round it. Every other stand keeps its table size. */
+function standSize(mount: MountKind, fit: THREE.Vector3): { w: number; d: number; h: number } {
+	const s = STAND[mount];
+	return mount === 'dock' ? { ...s, w: Math.max(s.w, fit.x + 1.4), d: Math.max(s.d, fit.z + 1.2) } : s;
+}
+
 const SLAB = 0.05;
+/** How high a dock's cradles hold a hull's bottom off the floor. */
+const DOCK_LIFT = 0.32;
 /** The silk pad on a pedestal's top. */
 const CUSHION = 0.05;
 /** Swords lie on two cradles, point raised 20° to the right. */
@@ -442,7 +452,7 @@ function plaqueTexture(ex: ExhibitSpec, seal: Seal | null): THREE.CanvasTexture 
  */
 function buildStand(ex: ExhibitSpec, m: StandMats, seal: Seal | null, swordLength: number, fit: THREE.Vector3): { group: THREE.Group; mountY: number } {
 	const grp = new THREE.Group();
-	const { w, d, h } = STAND[ex.mount];
+	const { w, d, h } = standSize(ex.mount, fit);
 	const brass = (geo: THREE.BufferGeometry, x: number, y: number, z: number): THREE.Mesh => {
 		const mesh = new THREE.Mesh(geo, m.brass);
 		mesh.position.set(x, y, z);
@@ -465,6 +475,23 @@ function buildStand(ex: ExhibitSpec, m: StandMats, seal: Seal | null, swordLengt
 		grp.add(mesh);
 		return mesh;
 	};
+	if (ex.mount === 'dock') {
+		// a slipway in the hall: one low marble floor slab, and on it dark timber cradles across the keel's line,
+		// where a ship or a car is set down on its own bottom, as in a boat shed
+		marble(w, SLAB, d, 0, 0.01);
+		const timber = new THREE.MeshStandardMaterial({ color: '#4a3424', roughness: 0.9 });
+		timber.userData.owned = true;
+		const n = Math.max(2, Math.round(fit.x / 3.2));
+		for (let i = 0; i < n; i++) {
+			const x = (i / (n - 1) - 0.5) * fit.x * 0.7;
+			const chock = new THREE.Mesh(new THREE.BoxGeometry(0.28, DOCK_LIFT - SLAB, Math.min(d - 0.4, Math.max(0.8, fit.z * 0.55))), timber);
+			chock.position.set(x, SLAB + (DOCK_LIFT - SLAB) / 2, 0);
+			chock.castShadow = true;
+			chock.receiveShadow = true;
+			grp.add(chock);
+		}
+		return { group: grp, mountY: DOCK_LIFT };
+	}
 	// a low stand is a marble dais; a table is a pedestal: a foot, a shaft, a shadow gap and a cap
 	const low = h < 0.5;
 	const pad = low ? 0.026 : CUSHION;
@@ -1033,7 +1060,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		pivot.add(holder);
 		unit.add(pivot);
 
-		const { w, d } = STAND[ex.mount];
+		const { w, d } = standSize(ex.mount, fit);
 		const top = pBox.max.y + 0.04;
 		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top, Math.max(d, size.z) + 0.06), proxyMat);
 		proxy.position.y = top / 2;
@@ -2559,7 +2586,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		room = { min: [f.x0 + 0.6, 0.4, f.z0 + 0.6], max: [f.x1 - 0.6, wallH - 0.75, f.z1 - 0.5] };
 	}
 
-	const wallFor = (lay: HallLayout) => (lay === 'stairs' ? ROW_Y[rowCount - 1] + 7 : 8.4);
+	/** Walls clear the tallest piece: a hall of ships stands as high as their masts. */
+	const tallest = units.reduce((m, u) => Math.max(m, u.top0), 0);
+	const wallFor = (lay: HallLayout) => Math.max(lay === 'stairs' ? ROW_Y[rowCount - 1] + 7 : 8.4, tallest + 2.5);
 
 	/** The whole-hall camera for the layout: from just inside the doors, high under the ceiling. */
 	function frameBoard(): void {

@@ -77,6 +77,8 @@
 	let ko = $derived(reading.lang === 'ko');
 	/** Overhead of the cosmos model, or the same model from its angled orbit. */
 	let view3d = $state(false);
+	/** Today's borders and city names over the chronicle's map, on every view that has them. */
+	let modern = $state(false);
 	/** Topography: the relief's heights, tint, hillshade and sea surface, in both views. */
 	let terrain = $state(true);
 	/** Civilization / Ten Peoples / Ten Hells colour washes. Off = bare topography. */
@@ -163,13 +165,19 @@
 	 * (realms, seats, tribes, peoples) and the myths' (the gods and their holy places, the myth sheet).
 	 * A type is on while any of its parts is; the Show row below holds the parts of the types that are on.
 	 */
-	type MapType = 'topo' | 'political' | 'myth';
+	type MapType = 'topo' | 'political' | 'military' | 'economic' | 'myth';
+	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
+	let military = $state({ forts: false, walls: false, passes: false });
+	let economic = $state({ ports: false, routes: false });
+	let groundHere = $derived(view3d && !beginning && (scope === 'samhan' || scope === 'sphere'));
 	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
 	let colorsHere = $derived(!beginning && scope !== 'cosmos');
 	let mythHere = $derived(godsHere || scope === 'cosmos');
 	let typeOn = $derived<Record<MapType, boolean>>({
 		topo: terrain || sheets.nature || layers.rivers,
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
+		military: groundHere && (military.forts || military.walls || military.passes),
+		economic: groundHere && (economic.ports || economic.routes),
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
@@ -182,6 +190,10 @@
 			layers.nations = layers.cities = layers.tribes = on;
 			if (colorsHere) washes = on;
 			sheets.peoples = on;
+		} else if (t === 'military') {
+			military.forts = military.walls = military.passes = on;
+		} else if (t === 'economic') {
+			economic.ports = economic.routes = on;
 		} else {
 			sheets.myth = on;
 			gods = on && godsHere;
@@ -192,9 +204,11 @@
 			[
 				{ id: 'topo', en: 'Topographical', ko: '지리', icon: 'landscape' },
 				{ id: 'political', en: 'Political', ko: '정치', icon: 'flag' },
+				{ id: 'military', en: 'Military', ko: '군사', icon: 'castle' },
+				{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing' },
 				{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome' }
 			] as const
-		).filter((t) => t.id !== 'myth' || mythHere)
+		).filter((t) => (t.id !== 'myth' || mythHere) && ((t.id !== 'military' && t.id !== 'economic') || groundHere))
 	);
 	/** The finer switches, only for the types that are on and only where each acts. */
 	type Part = { id: string; en: string; ko: string; on: boolean; flip: () => void };
@@ -211,6 +225,15 @@
 			out.push({ id: 'terrain', en: 'Relief', ko: '지형', on: terrain, flip: () => (terrain = !terrain) });
 			out.push({ id: 'nature', en: 'Mountains', ko: '산', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
 			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
+		}
+		if (typeOn.military) {
+			out.push({ id: 'forts', en: 'Fortresses', ko: '성', on: military.forts, flip: () => (military.forts = !military.forts) });
+			out.push({ id: 'walls', en: 'Walls', ko: '장성', on: military.walls, flip: () => (military.walls = !military.walls) });
+			out.push({ id: 'passes', en: 'Strategic places', ko: '요충지', on: military.passes, flip: () => (military.passes = !military.passes) });
+		}
+		if (typeOn.economic) {
+			out.push({ id: 'ports', en: 'Ports', ko: '항구', on: economic.ports, flip: () => (economic.ports = !economic.ports) });
+			out.push({ id: 'routes', en: 'Trade routes', ko: '교역로', on: economic.routes, flip: () => (economic.routes = !economic.routes) });
 		}
 		if (typeOn.myth && scope === 'cosmos' && godsHere) {
 			out.push({ id: 'myth', en: 'Myth', ko: '신화', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
@@ -352,6 +375,9 @@
 						split,
 						view3d,
 						gods: gods && godsHere,
+						military: groundHere ? military : null,
+						economic: groundHere ? economic : null,
+						modern,
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
@@ -390,6 +416,15 @@
 								<span class="material-symbols-outlined" aria-hidden="true">landscape</span><span class="chip-text">3D</span>
 							</button>
 						</div>
+						<button
+							type="button"
+							class="modern-btn"
+							aria-pressed={modern}
+							title={ko ? '오늘의 국경과 도시 이름을 겹쳐 봅니다' : 'Lay today’s borders and city names over the map'}
+							onclick={() => (modern = !modern)}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">public</span><span class="chip-text">{ko ? '현대' : 'Modern'}</span>
+						</button>
 						<button
 							type="button"
 							class="fold"
@@ -438,7 +473,7 @@
 							{#if showLayers}
 								<div class="row" transition:slide={{ duration: 220 }}>
 									<span class="cap">{ko ? '갈래' : 'Type'}</span>
-									<div class="seg multi" role="group" aria-label={ko ? '갈래' : 'Type'}>
+									<div class="seg multi wrap" role="group" aria-label={ko ? '갈래' : 'Type'}>
 										{#each MAP_TYPES as t (t.id)}
 											<button type="button" class="seg-btn" aria-pressed={typeOn[t.id]} onclick={() => toggleType(t.id)} title={ko ? t.ko : t.en}>
 												<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span><span class="chip-text">{ko ? t.ko : t.en}</span>
@@ -666,6 +701,35 @@
 		}
 		& .chev {
 			transition: rotate 320ms var(--ease);
+		}
+	}
+	/* the Modern toggle: today's map over the old one, kept out on the panel's head so it is one click from every view */
+	.modern-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		height: 2.1rem;
+		padding: 0 0.7rem 0 0.55rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg-faint);
+		font: inherit;
+		font-size: 0.82rem;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			color 200ms var(--ease),
+			background-color 200ms var(--ease);
+		&:hover {
+			color: var(--fg);
+		}
+		&[aria-pressed='true'] {
+			color: var(--fg);
+			background: color-mix(in srgb, var(--fg) 12%, transparent);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
 		}
 	}
 	.panel.folded .fold .chev {

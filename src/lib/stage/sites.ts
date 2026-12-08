@@ -30,6 +30,7 @@ export type StageSiteId =
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
+	| 'vehicles'
 	| 'attire'
 	| 'bodies'
 	| 'hallakgungi'
@@ -525,16 +526,48 @@ export const STAGE_SITES: StageSite[] = [
 		},
 		en: 'The Museum',
 		ko: '박물관',
-		place: 'A walled court of four halls: Relics, Flowers, Objects and Characters',
+		place: 'A walled court of five halls: Relics, Flowers, Objects, Characters and Vehicles',
 		years: 'Open every day',
 		refs: [],
 		facts: [
-			'Four halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters beside the gate.',
-			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to IV.',
+			'Five halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters and Vehicles either side of the gate.',
+			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to V.',
 			'Click a hall or its name to go in. Every hall has its own way back to the court on the Halls shelf.'
 		],
 		eras: [{ year: 600, en: 'The museum', ko: '박물관' }],
 		light: 'day'
+	},
+	{
+		id: 'vehicles',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'mixed',
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+		},
+		en: 'Vehicles',
+		ko: '탈것',
+		hall: { en: 'Vehicles', ko: '탈것', no: 'V' },
+		place: 'A boat shed of a hall: the gods’ vehicles and every kingdom’s ships on timber cradles, at true size',
+		years: 'The founding myths through 676',
+		refs: [
+			{ src: '/obj_haemosu_chariot.png', caption: 'Haemosu’s Five-Dragon Chariot (오룡거)' },
+			{ src: '/ship_tang.png', caption: 'Tang tower ship' },
+			{ src: '/ship_goguryeo.png', caption: 'Goguryeo warship' },
+			{ src: '/ship_baekje.png', caption: 'Baekje ship' },
+			{ src: '/ship_silla.png', caption: 'Silla ship' },
+			{ src: '/ship_yamato.png', caption: 'Yamato ship' },
+			{ src: '/ship_ayuta.png', caption: 'Heo Hwang-ok’s Ayuta ship' },
+			{ src: '/ship_tamla.png', caption: 'Tamla boat' }
+		],
+		facts: [
+			'Everything here stands at true size, so the sizes argue with each other: the Tang tower ship is 35 m and its castle rises 12 m over the deck; the Yamato boat beside it is 15 m with a rail at a rower’s knee. That difference is the battle of the White River in 663.',
+			'The ships of Samhan are flat-bottomed: no keel, a broad floor that sits upright on a tidal flat when the sea goes out, the ends cut square. Every Korean hull ever dug up is built so, from the 8th-century Yeongheungdo wreck to the Goryeo cargo ships.',
+			'At the back stand the gods’ vehicles: Haemosu’s gold chariot with its five empty saddles, and Bari’s dragon boat, which turns land and sky to water under it.'
+		],
+		eras: [{ year: 600, en: 'The shed', ko: '배 창고' }]
 	},
 	{
 		id: 'flowers',

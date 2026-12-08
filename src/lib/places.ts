@@ -815,6 +815,7 @@ export const PLACES: Record<string, Place> = {
 		y: 617,
 		kind: 'city',
 		side: 'silla',
+		cityId: 'surabol',
 		avatar: '/pl_radiance_fortress.png',
 		blurb:
 			'The mountain fort just east of Surabol, close enough to see the palace roofs. In 647 Bidam raises his banners on its wall, and the capital watches him do it.',
@@ -1645,10 +1646,9 @@ export const PLACES: Record<string, Place> = {
 		korean: '월성',
 		x: 395,
 		y: 625,
-		kind: 'cave',
+		kind: 'building',
 		side: 'silla',
 		cityId: 'surabol',
-		offMap: true,
 		avatar: '/pl_moon_palace.png',
 		blurb:
 			'Surabol’s moonlit court rooms. Nulji names Jesang a traitor here, loud enough for the yard to hear.'

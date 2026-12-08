@@ -1048,15 +1048,12 @@ export function parentPlaceOf(p: Person): Person | undefined {
 	return parent;
 }
 
-/** Non-city, non-room places that list this id as `cityId` (city or containing realm). */
+/**
+ * Non-room places that list this id as `cityId` (city or containing realm): its sites, and the
+ * fortresses that belong to it (Radiance Fortress to Surabol).
+ */
 export function placesInCity(cityId: string): Person[] {
-	return PROFILES.filter(
-		(p) =>
-			p.entity === 'place' &&
-			p.placeKind !== 'city' &&
-			p.placeKind !== 'room' &&
-			p.cityId === cityId
-	).sort(compareWikiEntries);
+	return PROFILES.filter((p) => p.entity === 'place' && p.placeKind !== 'room' && p.cityId === cityId).sort(compareWikiEntries);
 }
 
 /** Interiors (`placeKind: 'room'`) nested under a city. */
