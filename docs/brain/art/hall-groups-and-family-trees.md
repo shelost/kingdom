@@ -25,7 +25,16 @@ A hall figure whose id is not its wiki id (대별왕 is `daebyul` in the hall an
 - **Broken brass line**: a tie that is not birth: a foster child, a niece or nephew whose own parent does not stand in the hall, step-brothers.
 - One who married twice stands **between** the two. A child of only one of them hangs from that parent's own stand (Biryu from Sosuno, not from Jumong).
 - A brother or sister of one who married in stands beside them (Haewonmek beside Haemosu).
+- **Dotted brass line**: descent that is not from a father to a son: a descendant several generations down (wiki rows `Descendant`, `Ancestor`, `Grandson`). Onjo to King Mu and to Geunchogo, Jumong to Gwanggaeto and Yeongnyu, Hae Buru to Utae, Suro to Muryuk. A person tied only this way hangs a generation below the elder, not directly under them.
 - Cousins are not drawn: the line would need a parent who is not there.
+
+## Houses inside houses
+
+**CANON** (Heewon, 2026-12-08). Clans nest. Each is a cream outline on the floor with its own banner at the top-left corner; an inner house sits inside the outer one, so the nesting reads at a glance.
+
+- **House of Haemosu** (해모수 일가) holds the **House of Geumwa** (Hae Buru's line) and the **House of Go** (고씨, Jumong's), which in turn holds the **House of Buyeo** (부여씨: Onjo, Mu, Euija, Geunchogo). Hae Buru and Utae are **placeholders**: figures with a plain hemp dress and no portrait yet, kept so the tree has its two missing links (Haemosu's other son; Sosuno's first husband, father of Biryu). Their names and Utae's marriage are **RECORD** (Samguk Sagi 13, 23; Samguk Yusa 1); everything about how they look is **INVENTION**.
+- **Surabol Kim** (경주 김씨) holds **Gaya Kim** (Suro's line) and the **Mishil line**.
+- In the code: `families[key].in` names the parent house in `attireHall.ts`, and `clanOrder` sets which sections stand beside which (the gods first, then the northern houses, then the Samhan clans, Tang, Yamato) so kindred clans are neighbours.
 
 ## A limit to know
 
