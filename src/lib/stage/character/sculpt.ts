@@ -21,6 +21,9 @@ import { mover, type MoveId, type Mover } from './sculptMotion';
  *   sheets while it stands with its arms out, woven with a cloth texture and bound to the bones under
  *   them (scripts/blender/tailor-human.py). `tailored` wears the sculpt's head and painted face on a
  *   neck of its own; `tailored-human` the MakeHuman head with its expression units and eye bones.
+ * - `tailored-quaternius`: the same garments and sculpt's head, cut for Quaternius's Universal Base
+ *   Character (CC0) moved onto his skeleton in place of the MakeHuman body
+ *   (scripts/blender/quaternius-body.py, then tailor-human.py).
  *
  * Either way he has:
  *
@@ -35,16 +38,17 @@ import { mover, type MoveId, type Mover } from './sculptMotion';
  * Figure space throughout: x his left, y up, z forward, metres, the soles at 0.
  */
 
-export type SculptKind = 'layered' | 'human' | 'tailored' | 'tailored-human';
+export type SculptKind = 'layered' | 'human' | 'tailored' | 'tailored-human' | 'tailored-quaternius';
 
 const URLS: Record<SculptKind, string> = {
 	layered: '/models/cast/hallakgungi-dressed.glb',
 	human: '/models/cast/hallakgungi-boy.glb',
 	tailored: '/models/cast/hallakgungi-tailored.glb',
-	'tailored-human': '/models/cast/hallakgungi-tailored-human.glb'
+	'tailored-human': '/models/cast/hallakgungi-tailored-human.glb',
+	'tailored-quaternius': '/models/cast/hallakgungi-tailored-quaternius.glb'
 };
 /** Which builds wear the sculpt's head, with its painted face; the others have a face of expression units. */
-const PAINTED: readonly SculptKind[] = ['layered', 'tailored'];
+const PAINTED: readonly SculptKind[] = ['layered', 'tailored', 'tailored-quaternius'];
 const FACE_REF = '/models/cast/hallakgungi-face.png';
 const FACE_MASK = '/models/cast/hallakgungi-face-mask.png';
 
@@ -90,7 +94,8 @@ const OFF: Record<SculptKind, Record<DressLevel, string[]>> = {
 	layered: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji', 'hands'] },
 	human: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] },
 	tailored: { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] },
-	'tailored-human': { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] }
+	'tailored-human': { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] },
+	'tailored-quaternius': { full: ['body'], inner: ['po', 'body'], under: ['po', 'inner', 'baji'] }
 };
 const LAYERS = ['body', 'hands', 'po', 'inner', 'baji'];
 
