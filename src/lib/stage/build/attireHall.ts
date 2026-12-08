@@ -3989,38 +3989,6 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
-		id: 'pungudosa',
-		unique: true,
-		nation: 'myth',
-		category: 'gods',
-		mount: 'mannequin',
-		en: 'Pung-Woo, the wind sage',
-		ko: '풍우도사',
-		status: 'fictional',
-		date: 'The chronicle’s',
-		size: 'Figure 1.60 m',
-		where: 'The chronicle’s board; Samguk Yusa 1 (the Lord of Wind, Master of Rain and Master of Clouds who come down with Hwanung)',
-		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. He is the chronicle’s: a sage of the heavenly assault, not one of the Three Divine Warriors. The wind, rain and clouds that come down with Hwanung in the Samguk Yusa are Hwanung’s own three ministers, who have their own figures.',
-		look: ['White, and moving: the scarf is always in the wind', 'Dark blue only at the sash'],
-		story: 'He is the weather the beasts cannot stand in. He does not touch the roofs.',
-		board: '/ch_wind_sage.png',
-		...fig({
-			build: 'elder',
-			height: 1.6,
-			hair: 'none',
-			hairColor: '#ece8e0',
-			beard: 0.26,
-			inner: WHITE,
-			trousers: { color: '#f3efe6', wide: 0.12 },
-			robe: { color: '#f3efe6', hem: 0.06, flare: 0.16, collar: 'right', trim: '#dfe7ea', trimW: 0.04, sleeve: 0.26, loose: true },
-			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
-			cape: { kind: 'shawl', color: '#e8f0f4', hem: 0.4 },
-			shoes: { color: '#efe7d2', toe: true },
-			// both arms flung up: the wind and the rain called down
-			signature: { stance: both(ARMS.reachUp) }
-		})
-	},
-	{
 		id: 'beongae',
 		unique: true,
 		nation: 'myth',
@@ -4141,6 +4109,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A lean old man in sky-grey whose long white scarf is always in the wind. The Samguk Yusa names the Earl of the Wind (風伯) first of the three who come down with Hwanung to Mount Taebek; that is all the record gives. His face and dress are the chronicle’s, made to stand beside Hwanung’s palest blue: grey over white, a white scarf, a sash of slate.',
 		look: ['Sky-grey to the knee over white', 'A white scarf streaming off both shoulders'],
 		story: 'He goes down first, so the mountain knows who is coming.',
+		board: '/ch_wind_sage.png',
 		...fig({
 			build: 'elder',
 			height: 2,
@@ -4914,7 +4883,7 @@ const MYTH = [
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
 	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
 	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
-	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
+	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin'
 ];
 for (const ex of EXHIBITS) {
 	const at = [NOW, THEN, MYTH].map((list) => list.indexOf(ex.id));

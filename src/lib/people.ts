@@ -11325,36 +11325,6 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Sumyung Jangja', 'Sumyeongjangja', 'Sumyeong Jangja', '수명장자', 'the scoundrel']
 	},
 	{
-		id: 'pungudosa',
-		avatar: '/ch_wind_sage.png',
-		name: 'Pung-Woo',
-		korean: '풍우도사',
-		entity: 'god',
-		godTier: 'III',
-		gender: 'm',
-		kingdom: 'tamla',
-		color: '#d8d2c4',
-		epithet: 'Wind-Rain Sage',
-		title: 'Sage of the heavenly assault',
-		realm: { en: 'The heavenly assault', ko: '천지왕의 군세' },
-		tagline: 'Asked for the beasts. He put rain on their snouts and wind under their feet.',
-		quote: 'Beasts first.',
-		nature:
-			'Pungu Dosa. Bald, a blue-black tattoo curling across the scalp, a long white beard, a dark blue sash in a white robe that the wind keeps moving. He is the weather the beasts cannot stand in. He does not touch the roofs.',
-		voice:
-			'Unhurried and exact, one job and no more. Korean: short 반말 to the line, never a speech.',
-		arc: '「천지왕본풀이」: comes down with Heaven–Earth King against Sumyung Jangja’s men and beasts. Wind and rain take the beasts. He leaves the roofs to the fire, and does not follow the fire into the field.',
-		events: [{ label: 'Puts rain and wind on Sumyung Jangja’s beasts.' }],
-		aliases: [
-			'Pung-Woo',
-			'Pung Woo',
-			'Wind-Rain Sage',
-			'Pungu Dosa',
-			'풍우도사',
-			'the wind sage'
-		]
-	},
-	{
 		id: 'beongae',
 		avatar: '/ch_lightning_general_armor.png',
 		name: 'Uré',
@@ -11455,6 +11425,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'pungbaek',
+		avatar: '/ch_wind_sage.png',
 		name: 'Pungbek',
 		korean: '풍백',
 		hanja: '風伯',
@@ -15885,7 +15856,7 @@ const POSTERS_BY_ID: Record<string, string> = {
 	taizong: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_taizong.jpg?v=1794202326046',
 	haemosu: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jumong-poster_haemosu.jpg?v=1794202349248',
 	ibiga: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_ibiga.jpg?v=1794202505507',
-	pungudosa: '/temp/worm-pungudosa.jpg',
+	pungbaek: '/temp/worm-pungudosa.jpg',
 	beongae: '/temp/worm-beongae.jpg',
 	byeorak: '/temp/worm-byeorak.jpg',
 	hwadeok: '/temp/worm-fb-hwadeok-round.jpg',
@@ -16055,7 +16026,7 @@ const STILLS_BY_ID: Record<string, string[]> = {
 		'/temp/worm-fb-haewonmek-sun.jpg'
 	],
 	sulmun: ['/temp/worm-sulmun.jpg', '/temp/worm-sulmun-earth.jpg'],
-	pungudosa: [
+	pungbaek: [
 		'/temp/worm-pungudosa.jpg',
 		'/temp/worm-pungu-rain.jpg',
 		'/temp/worm-pungu-aerial.jpg',
@@ -16341,7 +16312,6 @@ const CHARACTER_COLORS: Record<string, { color: string; colorSecondary?: string 
 	sobyeol: { color: '#C94040' },
 	chongmyeong: { color: '#c9b18f' },
 	sumyeongjangja: { color: '#8a7a3a' },
-	pungudosa: { color: '#d8d2c4' },
 	beongae: { color: '#3E79E4' },
 	byeorak: { color: '#c4a04a' },
 	hwadeok: { color: '#C30000' },
@@ -18169,7 +18139,6 @@ const GOD_DOMAIN: Record<string, GodDomain> = {
 	mujangsung: 'flower',
 	sobyeol: 'living',
 	heavenearthking: 'living',
-	pungudosa: 'sky',
 	beongae: 'sky',
 	byeorak: 'sky',
 	hwadeok: 'sky',

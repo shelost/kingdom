@@ -6,7 +6,7 @@
  *   S      → Hannim, Hwanung, Dangun
  *   1급    → the four realm lords and Sara, the retired master of the garden
  *   2–3급  → the great domains: judge, birth, death, sun, sky, the guide
- *   4–6급  → warriors and ministers (4), the Rabbit and Dragon Kings (5),
+ *   4–6급  → warriors and ministers (4), the Rabbit and Dragon Kings and Mujangsung (5),
  *            the reapers and the two elders (6)
  *   7–8급  → mountain and river gods (7), everyone else (8)
  *   9급    → the founders and demigods
@@ -95,11 +95,9 @@ const POSTS: Record<string, Post> = {
 	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Wind', ko: '신하 · 바람' } },
 	usa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Rain', ko: '신하 · 비' } },
 	unsa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Clouds', ko: '신하 · 구름' } },
-	pungudosa: { dept: 'hanul', grade: 8, role: { en: 'Storm Spirit · Wind and Rain', ko: '정령 · 바람과 비' } },
-
-	mujangsung: { dept: 'seochun', grade: 4, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
 
 	// ── 5급 ─────────────────────────────────────
+	mujangsung: { dept: 'seochun', grade: 5, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
 	rabbitking: { dept: 'seochun', grade: 5, role: { en: 'Warden of the West End', ko: '서쪽 끝 관리' } },
 	dragonking: { dept: 'isung', grade: 5, role: { en: 'Warden of the East Sea', ko: '동해 관리' } },
 
@@ -157,7 +155,6 @@ export const JOINED: string[] = [
 	'haemosu',
 	'haewonmek',
 	'saradoryeong',
-	'pungudosa',
 	'byeorak',
 	'beongae',
 	'hwadeok',

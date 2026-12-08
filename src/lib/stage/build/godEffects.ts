@@ -4,7 +4,7 @@ import * as THREE from 'three';
  * What some gods carry around them, as live effects on the figure itself, so the
  * hall of dress and the 3D cosmos show the same thing: the Three Divine Warriors each
  * in their element (Byurak's lightning, Uré's thunder, Hwaduk's fire), Hwanung's three
- * ministers in theirs (Pungbek's wind, Usa's rain, Unsa's clouds), Pung-Woo's storm,
+ * ministers in theirs (Pungbek's wind, Usa's rain, Unsa's clouds),
  * Haemosu's sun, the two stars' glitter, the water gods' spray, the three mountain
  * goddesses' leaves, water and heat, Yumla's smoke, and a little light about Hannim.
  *
@@ -340,19 +340,6 @@ const thunder: Effect = (f) => {
 	return [aura(f, '#3f7cff', 0.4, 1.2), ...cap, glow, strike, ...rings];
 };
 
-/** Pung-Woo: the weather the beasts cannot stand in. Clouds round him, wind circling, rain from a cloud over his head. */
-const storm: Effect = (f) => {
-	const cloud = cloudTex();
-	const ring = orbit(f, cloud, '#eef3f7', 5, { y: 0.62, r: 0.36, size: 0.42, speed: 0.6, opacity: 0.85, wobble: 0.05, additive: false, flat: 0.6 });
-	const low = orbit(f, cloud, '#dfe7ee', 4, { y: 0.12, r: 0.3, size: 0.36, speed: -0.45, opacity: 0.75, wobble: 0.03, additive: false, flat: 0.55 });
-	const cap = moving(sprite(cloud, '#c9d3de', 0.95, false), (t, s) => {
-		s.position.set(f.x + Math.sin(t * 0.5) * f.h * 0.04, f.h * 1.28, f.z);
-		s.scale.set(f.h * 0.78, f.h * 0.38, 1);
-	});
-
-	return [...low, ...ring, cap, rainFall(f, 1.2, 0.6), ...[0.3, 0.7, 1.0].map((y, j) => windRing(f, y, j))];
-};
-
 /** Haemosu: the sun behind his head, its rays turning. */
 const sun: Effect = (f) => {
 	const disc = moving(sprite(glowTex(), '#ffd25a', 0.85), (t, s) => {
@@ -579,7 +566,6 @@ const EFFECTS: Record<string, Effect> = {
 	hwadeok: fire,
 	byeorak: lightning,
 	beongae: thunder,
-	pungudosa: storm,
 	pungbaek: wind,
 	usa: rain,
 	unsa: clouds,

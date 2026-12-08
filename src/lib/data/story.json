@@ -153404,7 +153404,7 @@
 						"at": "Rain on the snouts",
 						"alt": "Wind-Rain Sage drives rain down onto the beasts.",
 						"people": [
-							"pungudosa"
+							"pungbaek"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hek-wind-rain.jpg?v=1794202718724"
 					},
@@ -153420,7 +153420,7 @@
 							"/ch_wind_sage.png"
 						],
 						"people": [
-							"pungudosa"
+							"pungbaek"
 						],
 						"style": "ink",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hek-wind-cut.jpg?v=1794208258210"
@@ -153637,7 +153637,7 @@
 						"at": "Heaven comes back with four.",
 						"alt": "Wind, lightning, thunder, and fire come down the road.",
 						"people": [
-							"pungudosa",
+							"pungbaek",
 							"beongae",
 							"byeorak",
 							"hwadeok"
@@ -154272,7 +154272,7 @@
 						"alt": "x",
 						"at": "Beasts first.",
 						"people": [
-							"pungudosa"
+							"pungbaek"
 						],
 						"refs": [
 							"/ch_wind_sage.png"
@@ -154402,7 +154402,7 @@
 						"at": "The men go down under the thunder.",
 						"alt": "The four heroes break the scoundrel’s yard: rain, lightning, thunder, and a fire past the gate",
 						"people": [
-							"pungudosa",
+							"pungbaek",
 							"beongae",
 							"byeorak",
 							"hwadeok"
@@ -154495,7 +154495,7 @@
 							"heavenearthking",
 							"sobyeol",
 							"daebyeol",
-							"pungudosa",
+							"pungbaek",
 							"beongae",
 							"byeorak",
 							"hwadeok"
@@ -154518,7 +154518,7 @@
 						"at": "The nine roofs go up.",
 						"alt": "Rain, lightning, thunder, and fire take the nine roofs, the four heroes large",
 						"people": [
-							"pungudosa",
+							"pungbaek",
 							"beongae",
 							"byeorak",
 							"hwadeok"
@@ -155191,14 +155191,14 @@
 					},
 					{
 						"kind": "card",
-						"person": "pungudosa",
+						"person": "pungbaek",
 						"caption": "Wind and rain. He was asked for the beasts, and he left the roofs alone.",
 						"ko": "바람과 비. 짐승을 맡았고, 지붕은 두지 않았다.",
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hek-wind-rain.jpg?v=1794202718724"
 					},
 					{
 						"kind": "dialogue",
-						"person": "pungudosa",
+						"person": "pungbaek",
 						"chip": "#d8d2c4",
 						"en": [
 							"Beasts first.",

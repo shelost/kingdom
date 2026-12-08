@@ -16,8 +16,8 @@ describe('god ranks', () => {
 		for (const id of ['hwanin', 'hwanung', 'dangun']) expect(g(id)).toBe('S');
 		for (const id of ['yumla', 'samsin', 'yongnyeo']) expect(g(id)).toBe(2);
 		for (const id of ['haemosu', 'ibiga', 'bari']) expect(g(id)).toBe(3);
-		for (const id of ['byeorak', 'beongae', 'hwadeok', 'pungbaek', 'usa', 'unsa', 'mujangsung']) expect(g(id)).toBe(4);
-		for (const id of ['rabbitking', 'dragonking']) expect(g(id)).toBe(5);
+		for (const id of ['byeorak', 'beongae', 'hwadeok', 'pungbaek', 'usa', 'unsa']) expect(g(id)).toBe(4);
+		for (const id of ['rabbitking', 'dragonking', 'mujangsung']) expect(g(id)).toBe(5);
 		for (const id of ['kangrim', 'haewonmek', 'taripa', 'hyuniong']) expect(g(id)).toBe(6);
 		for (const id of ['habek', 'jeonggyeon', 'ungnyeo', 'narim', 'hyulle', 'golhwa']) expect(g(id)).toBe(7);
 		for (const id of ['jumong', 'hyukgose', 'go_tamla']) expect(g(id)).toBe(9);

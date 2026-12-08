@@ -52,8 +52,8 @@ export const GODS: God[] = [
 	// the mountain mothers of Gaya and Tamla
 	g('jeonggyeon', 'jeonggyeon', 'living', 'mothers', T('Lady of the Right View', '정견모주'), T('Goddess of Mount Gaya', '가야산의 여신'), T('Nights when heaven kneels are not so common.', '하늘이 무릎 꿇는 밤은 그리 흔하지 않지.')),
 	g('sulmun', 'sulmun', 'living', 'mothers', T('Sulmun', '설문대할망'), T('The grandmother who made the island', '섬을 지은 할망'), T('They found ninety-nine. The collar was never finished.', '아흔아홉 개를 찾았지. 옷깃은 끝내 다 짓지 못했어.')),
-	// the wind sage, and the three divine warriors: lightning, thunder and fire
-	g('pungudosa', 'pungudosa', 'living', 'furies', T('Pung-Woo', '풍우도사'), T('The wind sage', '바람과 비의 도사'), T('Beasts first.', '짐승이 먼저다.')),
+	// the wind minister, and the three divine warriors: lightning, thunder and fire
+	g('pungbaek', 'pungbaek', 'living', 'furies', T('Pungbek', '풍백'), T('The wind', '바람의 신하'), T('Hold your hats.', '모자 꽉 잡아라.')),
 	g('beongae', 'beongae', 'living', 'furies', T('Uré', '우레사자'), T('The thunder', '우레의 사자'), T('The left side is mine.', '왼쪽은 내 자리야.')),
 	g('byeorak', 'byeorak', 'living', 'furies', T('Byurak', '벼락장군'), T('The lightning', '벼락의 장군'), T('You are late. Again.', '늦었군. 또.')),
 	g('hwadeok', 'hwadeok', 'living', 'furies', T('Hwaduk', '화덕진군'), T('The fire', '불의 장수'), T('They were all touching.', '다 맞닿아 있었다니까.')),
