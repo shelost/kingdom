@@ -816,7 +816,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 		dirty = true;
 	};
 
-	const clock = new THREE.Clock();
+	const timer = new THREE.Timer();
 	let acc = 0;
 	let time = 0;
 	let raf = 0;
@@ -835,10 +835,13 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 	const byTimer = new URLSearchParams(location.search).get('tick') === 'timer';
 	const nextFrame = (cb: () => void): number => (byTimer ? window.setTimeout(cb, 16) : requestAnimationFrame(cb));
 	const cancelFrame = (id: number) => (byTimer ? clearTimeout(id) : cancelAnimationFrame(id));
+	// the Page Visibility hook zeroes the step while the tab is hidden, which would stop the `?tick=timer` check
+	if (!byTimer) timer.connect(document);
 
 	const frame = () => {
 		raf = nextFrame(frame);
-		const dt = Math.min(0.05, clock.getDelta());
+		timer.update();
+		const dt = Math.min(0.05, timer.getDelta());
 		time += dt;
 		const busy = !!hud.card || held;
 
@@ -1200,6 +1203,7 @@ export async function startGame(canvas: HTMLCanvasElement, map: HTMLCanvasElemen
 		},
 		dispose() {
 			cancelFrame(raf);
+			timer.dispose();
 			ro.disconnect();
 			window.removeEventListener('keydown', onKey);
 			window.removeEventListener('keyup', onKey);

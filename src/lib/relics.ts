@@ -539,7 +539,9 @@ const STILLS: Record<string, string[]> = {
 		'/temp/yushin-treasure-tomb.jpg',
 		'/temp/saingeom-board-alt.png'
 	],
-	chiljido: ['/temp/chiljido-forge.jpg', '/temp/chiljido.jpg']
+	chiljido: ['/temp/chiljido-forge.jpg', '/temp/chiljido.jpg'],
+	'yearning-stone': ['/pl_yearning_stone.png', '/research/silla-chisullyeong-mangbuseok.jpg', '/research/silla-chisul-lady-statue.jpg'],
+	chunbono: ['/ch_gujincheon.png']
 };
 
 const PLATES = new Map<string, RelicPlates>();

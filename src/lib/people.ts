@@ -759,7 +759,8 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'haewonmek', role: 'Brother' },
 			{ id: 'yuhwa', role: 'Consort' },
-			{ id: 'jumong', role: 'Son' }
+			{ id: 'jumong', role: 'Son' },
+			{ id: 'haeburu', role: 'Son' }
 		]
 	},
 	{
@@ -1186,7 +1187,10 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'suro',
-		family: [{ id: 'heohwangok', role: 'Wife' }],
+		family: [
+			{ id: 'heohwangok', role: 'Wife' },
+			{ id: 'muryuk', role: 'Descendant' }
+		],
 		gender: 'm',
 		avatar: '/ch_suro.png',
 		name: 'King Suro',
@@ -2395,6 +2399,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'gujincheon',
+		avatar: '/ch_gujincheon.png',
 		gender: 'm',
 		name: 'Gu Jincheon',
 		korean: '구진천',
@@ -2404,10 +2409,12 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Crossbow Master',
 		tagline: 'He built the crossbow that shoots a thousand paces. For the Tang emperor he built one that shot thirty.',
 		quote: 'Perhaps the wood took damp, crossing the sea.',
-		nature: 'The record gives a rank, a trade and one exchange with an emperor; the rest is the chronicle’s. He is Silla’s Q: the man in the back room who makes the things the heroes carry, and who has no patience with any of them. Fussy about wood, glue, sinew, the season of the year a bow is cut; deaf to rank; delighted by a mechanism and bored by a battle. He talks to generals the way a craftsman talks to a man holding his work wrong. He is also braver than most of them. In Chang’an, with the emperor’s punishment in the room, he lies straight-faced about the weather.',
+		nature: 'The record gives a rank, a trade and one exchange with an emperor; the rest is the chronicle’s. He is Silla’s Q: the man in the back room who makes and invents every weapon the heroes carry, and who has no patience with any of them, except one. Chunchu is his friend, from before either of them mattered, and the royal house trusts him as it trusts few True Bones. Fussy about wood, glue, sinew, the season of the year a bow is cut; deaf to rank; delighted by a mechanism and bored by a battle. He talks to generals the way a craftsman talks to a man holding his work wrong. He is also braver than most of them. In Chang’an, with the emperor’s punishment in the room, he lies straight-faced about the weather.',
 		voice: 'Dry, precise, impatient: short answers, a craftsman’s nouns, the occasional pained sigh at someone touching the lock. Korean: plain 하오체 to his betters, 반말 to the wood.',
-		arc: 'Record (Samguk Sagi 6, King Munmu, year 9): in the winter of 669 a Tang envoy brings an order and takes Gu Jincheon, crossbow master, of the rank of sachan, back with him. The emperor has him make a wooden crossbow, and it shoots thirty paces. In Silla, the emperor says, your crossbows shoot a thousand. Why thirty? The wood is poor, says Gu; Silla wood would do it. Silla sends wood with the official Bokhan. The new crossbow shoots sixty paces. Gu says he does not know why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and to the end Gu does not show him all he can do. What became of him is not written.\n\nThe chronicle’s: before the alliance turns, he is the workshop behind the Silla army, the one Yushin and Munmu go to when they need something no one has made. He sees the turn coming before the generals do. The Thousand-Pace Crossbow is the secret Silla keeps from its ally, and he is the secret’s keeper.',
+		arc: 'Record (Samguk Sagi 6, King Munmu, year 9): in the winter of 669 a Tang envoy brings an order and takes Gu Jincheon, crossbow master, of the rank of sachan, back with him. The emperor has him make a wooden crossbow, and it shoots thirty paces. In Silla, the emperor says, your crossbows shoot a thousand. Why thirty? The wood is poor, says Gu; Silla wood would do it. Silla sends wood with the official Bokhan. The new crossbow shoots sixty paces. Gu says he does not know why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and to the end Gu does not show him all he can do. What became of him is not written.\n\nThe chronicle’s: before the alliance turns, he is the workshop behind the Silla army, the one Yushin and Munmu go to when they need something no one has made. A trusted friend of Chunchu and the royal house, he makes and invents all their weapons: the burning kite Yushin flies in 647, the bronze lock Chunchu asks him for in 661, the Thousand-Pace Crossbow. Where Baekje has royal guilds of hundreds, Silla has one man with a hammer and a mask over half his face. He sees the turn coming before the generals do. The Thousand-Pace Crossbow is the secret Silla keeps from its ally, and he is the secret’s keeper.',
 		events: [
+			{ year: 647, where: 'Surabol', label: 'Builds Yushin the burning kite that brings the star back up over Wolseong (the chronicle’s).' },
+			{ year: 661, where: 'Surabol', label: 'Chunchu asks him for a bow the West cannot copy. The Thousand-Pace Crossbow (the chronicle’s).' },
 			{ year: 669, where: 'Surabol, then Chang’an', label: 'Sent to the Tang court at the emperor’s order. His crossbow shoots thirty paces.' },
 			{ year: 669, where: 'Chang’an', label: 'With Silla wood, sixty. He blames the sea air, is threatened, and keeps the secret.' }
 		],
@@ -3976,6 +3983,12 @@ export const PEOPLE: Person[] = [
 				avatar: '/ch_sosuno_queen.png'
 			}
 		],
+		family: [
+			{ id: 'utae', role: 'First husband' },
+			{ id: 'jumong', role: 'Husband' },
+			{ id: 'biryu', role: 'Son' },
+			{ id: 'onjo', role: 'Son' }
+		],
 		aliases: ['Sosuno', 'Queen Sosuno', '소서노왕비']
 	},
 	{
@@ -4071,6 +4084,40 @@ export const PEOPLE: Person[] = [
 		aliases: ['Wihwa', '위화', 'Wihye', '위혜']
 	},
 	{
+		id: 'haeburu',
+		gender: 'm',
+		name: 'Hae Buru',
+		korean: '해부루',
+		hanja: '解夫婁',
+		kingdom: 'buyeo',
+		title: 'King of Buyeo · Haemosu’s other son',
+		tagline: 'Prayed at the mountain streams for an heir, and found a golden child under a weeping rock.',
+		arc: 'RECORD (Samguk Sagi 13, Samguk Yusa 1): the king of Buyeo who moves his court east to Gaseopwon, prays for a son, and on the road finds a child shaped like a golden frog under a rock that weeps; he calls him Geumwa and names him heir. INVENTION: the chronicle makes him a son of Haemosu, the sun’s other son beside Jumong, so that Buyeo’s kings and Goguryeo’s share one father. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haemosu', role: 'Father' },
+			{ id: 'geumwa', role: 'Son' },
+			{ id: 'utae', role: 'Grandson' }
+		],
+		aliases: ['Haeburu', 'Hae Buru', '해부루', '解夫婁', 'Haebuyeo', '해부여']
+	},
+	{
+		id: 'utae',
+		gender: 'm',
+		name: 'Utae',
+		korean: '우태',
+		hanja: '優台',
+		kingdom: 'baekje',
+		title: 'Sosuno’s first husband',
+		tagline: 'Sosuno’s first husband and Biryu’s father: Hae Buru’s grandson, by parents no record names.',
+		arc: 'RECORD (Samguk Sagi 23, Baekje): Biryu’s father is Utae, a grandson of King Haeburu of North Buyeo; his mother is Sosuno, Yeon Tabal’s daughter of Jolbon. He dies young, and Sosuno later marries Jumong. INVENTION: his own parents, and everything of his life. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haeburu', role: 'Grandfather' },
+			{ id: 'sosuno', role: 'First wife' },
+			{ id: 'biryu', role: 'Son' }
+		],
+		aliases: ['Utae', '우태', '優台']
+	},
+	{
 		id: 'geumwa',
 		gender: 'm',
 		avatar: '/ch_geumwa.png',
@@ -4083,6 +4130,7 @@ export const PEOPLE: Person[] = [
 		nature:
 			'Warm laconic host-king. Short lines that still sound spoken — dry humor, no court lecture. Offers a room before he offers a category. Korean: gentle 하게체.',
 		family: [
+			{ id: 'haeburu', role: 'Father' },
 			{ id: 'daeso', role: 'Son' },
 			{ id: 'galsa', role: 'Son' },
 			{ id: 'jumong', role: 'Foster son' }
@@ -4526,6 +4574,149 @@ export const PEOPLE: Person[] = [
 			{ id: 'samsin', role: 'Mother' },
 			{ id: 'narim', role: 'Sister' },
 			{ id: 'hyulle', role: 'Sister' }
+		]
+	},
+	{
+		id: 'five_maidens',
+		name: 'The Five Maidens',
+		korean: '오녀',
+		hanja: '五女',
+		entity: 'group',
+		kingdom: 'goguryeo',
+		color: '#d9a826',
+		title: 'The goddesses of Five Maidens Mountain, one for each tribe of Goguryeo',
+		tagline: 'Five sisters on a cliff-walled mountain, one for each of Goguryeo’s tribes, in the five colours of the directions.',
+		arc: 'Five Maidens Mountain (Onyeosan) is the mesa over the Hun river at Huanren, ringed by cliffs on every side but one, where Jumong is said to have built his first fortress. The chronicle gives it five goddesses: Hwangnyeo in yellow for the Gyeru at the centre, the royal house; Cheongnyeo in blue for the Sunno in the east; Jeongnyeo in red for the Gwanno in the south; Baengnyeo in white for the Sono in the west; Heungnyeo in black for the Jeollo in the north. Where Silla has three goddesses on three hills, Goguryeo has five on one: a kingdom of five tribes held together on one rock. Record: the five tribes (Records of the Three Kingdoms, Wei book); the mountain fort at Onyeosan, identified with Jumong’s first capital and on the World Heritage list with the Ji’an sites since 2004. Legend: the mountain named for five maidens. Invention: the maidens themselves, their tribes and their colours.',
+		aliases: ['Five Maidens', 'The Five Maidens', '오녀', '五女', 'Five Maidens of Goguryeo', '오녀산 오녀']
+	},
+	{
+		id: 'hwangnyeo',
+		name: 'Hwangnyeo',
+		korean: '황녀',
+		hanja: '黃女',
+		kingdom: 'goguryeo',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'f',
+		wikiName: 'The Yellow Maiden',
+		title: 'Maiden of the Gyeru · The centre',
+		realm: { en: 'Five Maidens Mountain', ko: '오녀산' },
+		color: '#d9a826',
+		groups: ['five_maidens'],
+		tagline: 'The eldest, and the royal one: the maiden of the Gyeru, the house the kings come from, in the yellow of the centre.',
+		quote: 'The crown sits in the middle.',
+		nature: 'Keeps the mesa’s gate and speaks for the five. Gold at the hem and the crown; she does not raise her voice, because she has never needed to.',
+		arc: 'One of the Five Maidens of the cliff-walled mountain over the Hun river, where Jumong raised his first fortress. Each maiden guards one of Goguryeo’s five tribes and wears its direction’s colour. Record: the five tribes are in the Records of the Three Kingdoms (Wei book): the Sono, Jeollo, Sunno, Gwanno and Gyeru; the Sono gave the kings first and the Gyeru after them, and the Jeollo married their daughters to the throne. Later the five were named by direction. Legend: the mountain’s name, Onyeosan, is said to come from five maidens who lived on it. Invention: who they are, which maiden keeps which tribe (Gyeru, 계루부), and their colours, which follow the five directional colours.',
+		aliases: ['Hwangnyeo', '황녀', 'The Yellow Maiden', 'Yellow Maiden', 'Yellow Maiden of the Gyeru'],
+		family: [
+			{ id: 'cheongnyeo', role: 'Sister' },
+			{ id: 'jeongnyeo', role: 'Sister' },
+			{ id: 'baengnyeo', role: 'Sister' },
+			{ id: 'heungnyeo', role: 'Sister' }
+		]
+	},
+	{
+		id: 'cheongnyeo',
+		name: 'Cheongnyeo',
+		korean: '청녀',
+		hanja: '靑女',
+		kingdom: 'goguryeo',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'f',
+		wikiName: 'The Blue Maiden',
+		title: 'Maiden of the Sunno · The east',
+		realm: { en: 'Five Maidens Mountain', ko: '오녀산' },
+		color: '#2f6db8',
+		groups: ['five_maidens'],
+		tagline: 'The maiden of the Sunno, the eastern tribe, in the blue of the east and of spring.',
+		quote: 'Dawn comes up my side first.',
+		nature: 'First up at dawn on the cliff’s east lip, counting the river’s boats. The planner of the five.',
+		arc: 'One of the Five Maidens of the cliff-walled mountain over the Hun river, where Jumong raised his first fortress. Each maiden guards one of Goguryeo’s five tribes and wears its direction’s colour. Record: the five tribes are in the Records of the Three Kingdoms (Wei book): the Sono, Jeollo, Sunno, Gwanno and Gyeru; the Sono gave the kings first and the Gyeru after them, and the Jeollo married their daughters to the throne. Later the five were named by direction. Legend: the mountain’s name, Onyeosan, is said to come from five maidens who lived on it. Invention: who they are, which maiden keeps which tribe (Sunno, 순노부), and their colours, which follow the five directional colours.',
+		aliases: ['Cheongnyeo', '청녀', 'The Blue Maiden', 'Blue Maiden', 'Blue Maiden of the Sunno'],
+		family: [
+			{ id: 'hwangnyeo', role: 'Sister' },
+			{ id: 'jeongnyeo', role: 'Sister' },
+			{ id: 'baengnyeo', role: 'Sister' },
+			{ id: 'heungnyeo', role: 'Sister' }
+		]
+	},
+	{
+		id: 'jeongnyeo',
+		name: 'Jeongnyeo',
+		korean: '적녀',
+		hanja: '赤女',
+		kingdom: 'goguryeo',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'f',
+		wikiName: 'The Red Maiden',
+		title: 'Maiden of the Gwanno · The south',
+		realm: { en: 'Five Maidens Mountain', ko: '오녀산' },
+		color: '#c2361f',
+		groups: ['five_maidens'],
+		tagline: 'The maiden of the Gwanno, the southern tribe, in the red of the south and of summer.',
+		quote: 'South is where the trouble is. Good.',
+		nature: 'The warm one and the quick one: the five’s temper and its laughter. She faces south, toward the Samhan, and wants to go there.',
+		arc: 'One of the Five Maidens of the cliff-walled mountain over the Hun river, where Jumong raised his first fortress. Each maiden guards one of Goguryeo’s five tribes and wears its direction’s colour. Record: the five tribes are in the Records of the Three Kingdoms (Wei book): the Sono, Jeollo, Sunno, Gwanno and Gyeru; the Sono gave the kings first and the Gyeru after them, and the Jeollo married their daughters to the throne. Later the five were named by direction. Legend: the mountain’s name, Onyeosan, is said to come from five maidens who lived on it. Invention: who they are, which maiden keeps which tribe (Gwanno, 관노부), and their colours, which follow the five directional colours.',
+		aliases: ['Jeongnyeo', '적녀', 'The Red Maiden', 'Red Maiden', 'Red Maiden of the Gwanno'],
+		family: [
+			{ id: 'hwangnyeo', role: 'Sister' },
+			{ id: 'cheongnyeo', role: 'Sister' },
+			{ id: 'baengnyeo', role: 'Sister' },
+			{ id: 'heungnyeo', role: 'Sister' }
+		]
+	},
+	{
+		id: 'baengnyeo',
+		name: 'Baengnyeo',
+		korean: '백녀',
+		hanja: '白女',
+		kingdom: 'goguryeo',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'f',
+		wikiName: 'The White Maiden',
+		title: 'Maiden of the Sono · The west',
+		realm: { en: 'Five Maidens Mountain', ko: '오녀산' },
+		color: '#e9e4d6',
+		groups: ['five_maidens'],
+		tagline: 'The maiden of the Sono, the western tribe that once gave the kings, in the white of the west and of autumn.',
+		quote: 'We had the crown first.',
+		nature: 'The oldest grievance of the five: her tribe held the throne before the Gyeru took it. She keeps the west wall and watches the steppe.',
+		arc: 'One of the Five Maidens of the cliff-walled mountain over the Hun river, where Jumong raised his first fortress. Each maiden guards one of Goguryeo’s five tribes and wears its direction’s colour. Record: the five tribes are in the Records of the Three Kingdoms (Wei book): the Sono, Jeollo, Sunno, Gwanno and Gyeru; the Sono gave the kings first and the Gyeru after them, and the Jeollo married their daughters to the throne. Later the five were named by direction. Legend: the mountain’s name, Onyeosan, is said to come from five maidens who lived on it. Invention: who they are, which maiden keeps which tribe (Sono, 소노부), and their colours, which follow the five directional colours.',
+		aliases: ['Baengnyeo', '백녀', 'The White Maiden', 'White Maiden', 'White Maiden of the Sono'],
+		family: [
+			{ id: 'hwangnyeo', role: 'Sister' },
+			{ id: 'cheongnyeo', role: 'Sister' },
+			{ id: 'jeongnyeo', role: 'Sister' },
+			{ id: 'heungnyeo', role: 'Sister' }
+		]
+	},
+	{
+		id: 'heungnyeo',
+		name: 'Heungnyeo',
+		korean: '흑녀',
+		hanja: '黑女',
+		kingdom: 'goguryeo',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'f',
+		wikiName: 'The Black Maiden',
+		title: 'Maiden of the Jeollo · The north',
+		realm: { en: 'Five Maidens Mountain', ko: '오녀산' },
+		color: '#22201f',
+		groups: ['five_maidens'],
+		tagline: 'The maiden of the Jeollo, the northern tribe whose daughters married the kings, in the black of the north and of winter.',
+		quote: 'Every queen walks past me first.',
+		nature: 'The quiet watcher on the north face, where the cliff is sheerest. Queens come from her house; she knows every marriage before the court does.',
+		arc: 'One of the Five Maidens of the cliff-walled mountain over the Hun river, where Jumong raised his first fortress. Each maiden guards one of Goguryeo’s five tribes and wears its direction’s colour. Record: the five tribes are in the Records of the Three Kingdoms (Wei book): the Sono, Jeollo, Sunno, Gwanno and Gyeru; the Sono gave the kings first and the Gyeru after them, and the Jeollo married their daughters to the throne. Later the five were named by direction. Legend: the mountain’s name, Onyeosan, is said to come from five maidens who lived on it. Invention: who they are, which maiden keeps which tribe (Jeollo, 절노부), and their colours, which follow the five directional colours.',
+		aliases: ['Heungnyeo', '흑녀', 'The Black Maiden', 'Black Maiden', 'Black Maiden of the Jeollo'],
+		family: [
+			{ id: 'hwangnyeo', role: 'Sister' },
+			{ id: 'cheongnyeo', role: 'Sister' },
+			{ id: 'jeongnyeo', role: 'Sister' },
+			{ id: 'baengnyeo', role: 'Sister' }
 		]
 	},
 	{
@@ -6391,7 +6582,9 @@ export const PEOPLE: Person[] = [
 			{ id: 'galsa', role: 'Stepbrother' },
 			{ id: 'ladyye', role: 'Wife' },
 			{ id: 'yuri', role: 'Son' },
-			{ id: 'sosuno', role: 'Wife' }
+			{ id: 'sosuno', role: 'Wife' },
+			{ id: 'gwanggaeto', role: 'Descendant' },
+			{ id: 'yeongnyu', role: 'Descendant' }
 		],
 		stages: [
 			{
@@ -6440,7 +6633,9 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'jumong', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
-			{ id: 'biryu', role: 'Elder brother (maternal)' }
+			{ id: 'biryu', role: 'Elder brother (maternal)' },
+			{ id: 'kingmu', role: 'Descendant' },
+			{ id: 'gyeonggeunchogo', role: 'Descendant' }
 		],
 		aliases: ['Onjo', 'Go Onjo', '고 온조', 'Buyeo Onjo', '부여 온조']
 	},
@@ -6456,6 +6651,7 @@ export const PEOPLE: Person[] = [
 		quote: "Wrong shores still make kingdoms.",
 		nature: 'Packs first. Hates speeches. If someone cries he leaves faster. Salt later. Sosuno’s boy from before Jumong — Onjo’s elder by the yard’s count, not by Jumong’s blood.',
 		family: [
+			{ id: 'utae', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
 			{ id: 'onjo', role: 'Younger brother (maternal)' }
 		],
@@ -7487,6 +7683,7 @@ export const PEOPLE: Person[] = [
 		hanja: '廣開土王',
 		epithet: 'The Conqueror',
 		kingdom: 'goguryeo',
+		family: [{ id: 'jumong', role: 'Ancestor' }],
 		born: 374,
 		died: 413,
 		tagline: 'Sixty-four fortresses, and a stele to list them.',
@@ -7994,6 +8191,7 @@ export const PEOPLE: Person[] = [
 			{ year: 641, label: 'Dies; Euija takes the throne vowing to finish his war.' }
 		],
 		family: [
+			{ id: 'onjo', role: 'Ancestor' },
 			{ id: 'sunhwa', role: 'Spouse' },
 			{ id: 'queensatek', role: 'Spouse' },
 			{ id: 'euija', role: 'Son' },
@@ -8250,6 +8448,10 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Builder',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [
+			{ id: 'jumong', role: 'Ancestor' },
+			{ id: 'bojang', role: 'Nephew' }
+		],
 		born: 583,
 		bornInvented: true,
 		died: 642,
@@ -8276,6 +8478,7 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Puppet',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [{ id: 'yeongnyu', role: 'Uncle' }],
 		died: 682,
 		tagline: '“M-my name? My surname is Go—”',
 		ideology: 'Puppet monarchism',

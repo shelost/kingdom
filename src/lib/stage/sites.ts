@@ -30,6 +30,7 @@ export type StageSiteId =
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
+	| 'vehicles'
 	| 'attire'
 	| 'bodies'
 	| 'hallakgungi'
@@ -525,16 +526,48 @@ export const STAGE_SITES: StageSite[] = [
 		},
 		en: 'The Museum',
 		ko: '박물관',
-		place: 'A walled court of four halls: Relics, Flowers, Objects and Characters',
+		place: 'A walled court of five halls: Relics, Flowers, Objects, Characters and Vehicles',
 		years: 'Open every day',
 		refs: [],
 		facts: [
-			'Four halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters beside the gate.',
-			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to IV.',
+			'Five halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters and Vehicles either side of the gate.',
+			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to V.',
 			'Click a hall or its name to go in. Every hall has its own way back to the court on the Halls shelf.'
 		],
 		eras: [{ year: 600, en: 'The museum', ko: '박물관' }],
 		light: 'day'
+	},
+	{
+		id: 'vehicles',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'mixed',
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+		},
+		en: 'Vehicles',
+		ko: '탈것',
+		hall: { en: 'Vehicles', ko: '탈것', no: 'V' },
+		place: 'A boat shed of a hall: the gods’ vehicles and every kingdom’s ships on timber cradles, at true size',
+		years: 'The founding myths through 676',
+		refs: [
+			{ src: '/obj_haemosu_chariot.png', caption: 'Haemosu’s Five-Dragon Chariot (오룡거)' },
+			{ src: '/ship_tang.png', caption: 'Tang tower ship' },
+			{ src: '/ship_goguryeo.png', caption: 'Goguryeo warship' },
+			{ src: '/ship_baekje.png', caption: 'Baekje ship' },
+			{ src: '/ship_silla.png', caption: 'Silla ship' },
+			{ src: '/ship_yamato.png', caption: 'Yamato ship' },
+			{ src: '/ship_ayuta.png', caption: 'Heo Hwang-ok’s Ayuta ship' },
+			{ src: '/ship_tamla.png', caption: 'Tamla boat' }
+		],
+		facts: [
+			'Everything here stands at true size, so the sizes argue with each other: the Tang tower ship is 35 m and its castle rises 12 m over the deck; the Yamato boat beside it is 15 m with a rail at a rower’s knee. That difference is the battle of the White River in 663.',
+			'The ships of Samhan are flat-bottomed: no keel, a broad floor that sits upright on a tidal flat when the sea goes out, the ends cut square. Every Korean hull ever dug up is built so, from the 8th-century Yeongheungdo wreck to the Goryeo cargo ships.',
+			'At the back stand the gods’ vehicles: Haemosu’s gold chariot with its five empty saddles, and Bari’s dragon boat, which turns land and sky to water under it.'
+		],
+		eras: [{ year: 600, en: 'The shed', ko: '배 창고' }]
 	},
 	{
 		id: 'flowers',
@@ -812,11 +845,12 @@ export const STAGE_SITES: StageSite[] = [
 		facts: [
 			'An oval Korean face, fair and softly shaded, dark brown eyes and a small smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is about fifteen and 1.60 m tall.',
 			'A sage-green po over a white inner collar, a dark teal git and goreum, dark trousers bound above the ankle, and straw shoes. On his back is the gardener’s basket, the relic of his office: a 구덕, the low oval bamboo basket of Jeju, slung on a braided rope, since the song of Hallakgungi (이공본풀이) is a Jeju song. In it are the flowers of the Western Field from the Flowers hall. The 구덕 itself stands in the Relics hall among the things of daily life.',
-			'Five figures of him stand in a row, so the ways of building him can be compared; the Compare view shows them all. In the middle is Heewon’s sculpt (made from the chronicle’s sheet with the image-to-3D tool Rodin), cut into layers and rigged. On its left is the sculpt as Rodin made it, uncut and unrigged, in its own painted colours: the measure the others are made to. On its right is the first figure built for the stage, a MakeHuman body with hair and cloth cut in code. At the two ends stand the tailored figures. The moves, faces and dress buttons work the three that share his skeleton: the middle one and the two tailored ones.',
+			'Six figures of him stand in a row, so the ways of building him can be compared; the Compare view shows them all. In the middle is Heewon’s sculpt (made from the chronicle’s sheet with the image-to-3D tool Rodin), cut into layers and rigged. On its left is the sculpt as Rodin made it, uncut and unrigged, in its own painted colours: the measure the others are made to. On its right is the first figure built for the stage, a MakeHuman body with hair and cloth cut in code. Beyond those stand the tailored figures, two on the left and one on the right. The moves, faces and dress buttons work the four that share his skeleton: the middle one and the three tailored ones.',
 			'Ten faces can be chosen below the view (calm, smile, laugh, wink, shy, surprised, sad, crying, angry, asleep). On the sculpt’s head the face is painted and repainted; on the MakeHuman head it is set from expression units, and the eyes turn on bones of their own. He blinks, and looks at the camera.',
 			'He stands on a skeleton with the bone names animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot). Eleven moves can be chosen, each a loop or a pose he eases into. Standing, talking, walking, a stately walk, running and dancing are clips from Quaternius’s Universal Animation Library (CC0), fitted to his skeleton; the wave, the bow, the jump, kneeling and kneeling to plant a flower were made by hand. The run is held a little nearer the body than the library’s. Set down lays the basket on the ground with the flower in it and frees his right arm; Pick up puts them back.',
 			'The middle figure is the sculpt dressed in layers, each a mesh of its own on the one skeleton: a body in white underwear (속바지), the sculpt’s head, a white inner robe (속포), the teal trousers, the green po, the boots and a black cloth headband. The robes are the sculpt’s own surface cut apart by colour, so they keep its look, and they are torn where the basket and the arms hid the cloth from the tool that made it. The Dress buttons beside the faces take the layers off: Dressed, Inner robe, Underwear.',
-			'The two tailored figures are made the other way round, the way a studio builds a character. The public-domain MakeHuman body (CC0), a Korean boy of fifteen at the sculpt’s height, stands with his arms out, and each garment is cut for him as a clean sheet: the po with its crossed git, white 동정 and sash, an inner robe with long sleeves and black cuffs, and trousers gathered into the boots. The cloth carries a plain-weave texture and is bound to the bones under it, and the skirt swings from the thighs. The one at the left end wears the sculpt’s head and painted face on a neck of its own; the one at the right end wears the MakeHuman head. Both have five jointed fingers: the hands rest a little curled, and the right closes round the flower he carries.'
+			'The two tailored figures are made the other way round, the way a studio builds a character. The public-domain MakeHuman body (CC0), a Korean boy of fifteen at the sculpt’s height, stands with his arms out, and each garment is cut for him as a clean sheet: the po with its crossed git, white 동정 and sash, an inner robe with long sleeves and black cuffs, and trousers gathered into the boots. The cloth carries a plain-weave texture and is bound to the bones under it, and the skirt swings from the thighs. The one at the left end wears the sculpt’s head and painted face on a neck of its own; the one at the right end wears the MakeHuman head. Both have five jointed fingers: the hands rest a little curled, and the right closes round the flower he carries.',
+			'The figure at the far left wears the same garments and the sculpt’s head on another body: Quaternius’s Universal Base Character (public domain, CC0), a stylized game body with its own hands, moved onto his skeleton bone by bone, stretched to his limbs’ lengths and thinned to his girth, its painted shorts turned white as his underwear. Its robe falls straighter than the MakeHuman one’s. The free kit has only grown, heroically muscled bodies, so under the clothes he is a man’s build made slight, not a boy of fifteen; the kit’s teen bodies are in its paid edition.'
 		],
 		eras: [{ year: 600, en: 'The Gardener', ko: '꽃감관' }],
 		light: 'day'

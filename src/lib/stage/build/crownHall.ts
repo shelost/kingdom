@@ -14,7 +14,6 @@ import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSh
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
 import { crimsonWarrant } from './relicUnderworld';
-import { fiveDragonChariot } from './relicHeaven';
 import { dokkaebiGamtu } from './attireHats';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
@@ -1660,26 +1659,6 @@ const EXHIBITS: ExhibitSpec[] = [
 		yaw: 0.6,
 		make: dokkaebiGamtu
 	},
-	{
-		id: 'five-dragon-chariot',
-		unique: true,
-		nation: 'myth',
-		category: 'gold',
-		mount: 'floor',
-		rank: 0,
-		en: 'Five-Dragon Chariot of Haemosu',
-		ko: '해모수의 오룡거 (五龍車)',
-		status: 'fictional',
-		date: 'The founding myth',
-		size: 'Wheels 1.2 m high; about 4.4 m from the back of the car to the yoke; the yoke 2.6 m across',
-		where: 'Samguk Yusa, Northern Buyeo: the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo’s Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms: he came down every morning with a hundred followers on white swans and went back up at evening. The records give no form; this one is the chronicle’s board',
-		note: 'The car is gold on two spoked wheels, crimson-floored and open at the back, its sides cut through with cloud windows and rising to a prow with the sun on it. A single curved pole of crimson lacquer runs forward to a yoke for five, and the five saddles hang empty. The dragons are not here. Their reins are: jade, azure, crimson, gold and white, sagging back to the driver’s bar.',
-		look: ['Five empty saddles on the yoke', 'Reins in the five dragons’ colours', 'The sun on the prow, and on each hub'],
-		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
-		board: '/obj_haemosu_chariot.png',
-		yaw: 0.7,
-		make: fiveDragonChariot
-	},
 	/* -------------------------------------------------- the Culture shelf's things (relicCulture.ts) */
 	{
 		id: 'three-leaf-sword',
@@ -2303,7 +2282,6 @@ const SHELF: Record<string, { tier: Tier; owner?: string }> = {
 	'fangtian-ji': { tier: 'item', owner: 'xuerengui' },
 	'crimson-warrant': { tier: 'relic', owner: 'kangrim' },
 	'dokkaebi-gamtu': { tier: 'relic', owner: 'yongsu' },
-	'five-dragon-chariot': { tier: 'relic', owner: 'haemosu' },
 	'bari-gat': { tier: 'item', owner: 'bari' },
 	'seohyun-band': { tier: 'relic', owner: 'seohyeon' },
 	paeraengi: { tier: 'relic', owner: 'micheon' },

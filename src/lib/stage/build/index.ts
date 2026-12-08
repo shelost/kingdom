@@ -33,6 +33,7 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	threefold: () => import('./west').then((m) => m.buildThreefold),
 	paektu: () => import('./paektu').then((m) => m.buildPaektu),
 	crowns: () => import('./crownHall').then((m) => m.buildCrowns),
+	vehicles: () => import('./vehicleHall').then((m) => m.buildVehicles),
 	attire: () => import('./attireHall').then((m) => m.buildAttire),
 	bodies: () => import('./bodyHall').then((m) => m.buildBodies),
 	hallakgungi: () => import('./cast').then((m) => m.buildHallakgungi),
@@ -76,6 +77,7 @@ export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: 
 	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
 		['attire', await import('./attireHall')],
 		['crowns', await import('./crownHall')],
+		['vehicles', await import('./vehicleHall')],
 		['flowers', await import('./flowerHall')],
 		['bodies', await import('./bodyHall')]
 	];

@@ -1,0 +1,390 @@
+/**
+ * What the map's Military and Economic layers draw, and where the places of the chronicle really are.
+ *
+ * Coordinates are lon/lat (WGS84), so the 3D map sets them through `cosmosProject` on the same
+ * ground as its elevation bakes, not on the hand-drawn sheet's points. Each entry says how sure
+ * it is: `record` for a surveyed site (a standing wall, an excavated palace), `approx` where the
+ * scholars disagree and the point is the leading reading, `story` where the place is the
+ * chronicle's own.
+ */
+
+export type Sure = 'record' | 'approx' | 'story';
+export type LonLat = [number, number];
+
+/** Exact places for the map's sites and sub-sites, by place id. */
+export const PLACE_GEO: Record<string, { at: LonLat; sure: Sure; note?: string }> = {
+	/* —— Sabi (Buyeo) —— */
+	sabi: { at: [126.9131, 36.2797], sure: 'record', note: 'The royal quarter at Gwanbuk-ri, under Busosan.' },
+	virtuous_flowers: { at: [126.9129, 36.2913], sure: 'record', note: 'Nakhwaam, the river cliff on the north-west face of Busosan.' },
+	gudeurae: { at: [126.9058, 36.2842], sure: 'record', note: 'The riverbank below Busosan that still bears the name.' },
+	gibeolpo: { at: [126.705, 36.035], sure: 'approx', note: 'Somewhere on the Geum estuary; the old guesses run from Seocheon to Janghang.' },
+	hwangsan: { at: [127.214, 36.205], sure: 'approx', note: 'The Yeonsan plain at Nonsan, the leading reading of Hwangsanbeol.' },
+	geumsansa: { at: [127.0453, 35.7226], sure: 'record', note: 'Geumsansa under Moaksan, Gimje.' },
+	/* —— Surabol (Gyeongju) —— */
+	surabol: { at: [129.2247, 35.8338], sure: 'record', note: 'The palace and tomb quarter of Gyeongju.' },
+	moon_palace: { at: [129.2236, 35.8297], sure: 'record', note: 'Wolseong, the crescent palace mound on the Namcheon.' },
+	radiance: { at: [129.2618, 35.8396], sure: 'record', note: 'Myeonghwal Sanseong, on the hill east of the city.' },
+	cheomseongdae: { at: [129.219, 35.8347], sure: 'record', note: 'The star tower, standing.' },
+	wolji: { at: [129.2266, 35.8346], sure: 'record', note: 'Wolji pond and the East Palace.' },
+	alyoung_well: { at: [129.213, 35.824], sure: 'record', note: 'Aryeongjeong, by the Five Tombs.' },
+	jade_gate_valley: { at: [129.087, 35.8705], sure: 'approx', note: 'Yeogeun-gok under Obongsan, Geoncheon, the valley the record names.' },
+	ghost_bridge: { at: [129.2187, 35.8292], sure: 'story', note: 'The legend gives no place; set by the Woljeong bridge site, west of the Moon Palace.' },
+	/* —— Ungjin, Gongju —— */
+	ungjin: { at: [127.1255, 36.4645], sure: 'record', note: 'Gongsanseong on the Geum.' },
+	/* —— fortresses —— */
+	yodong: { at: [123.17, 41.27], sure: 'approx', note: 'Under modern Liaoyang.' },
+	sinseong: { at: [123.92, 41.88], sure: 'approx', note: 'Gaoerlin hill fort, Fushun, the usual reading.' },
+	gaemo: { at: [123.62, 41.72], sure: 'approx', note: 'Taken near Shenyang; the site is argued.' },
+	baegam: { at: [123.39, 41.4], sure: 'record', note: 'Yanzhou hill fort at Dengta, its stone wall standing.' },
+	ansi: { at: [122.86, 40.75], sure: 'approx', note: 'Yingchengzi at Haicheng, the leading reading.' },
+	geonan: { at: [122.43, 40.38], sure: 'approx', note: 'Qingshishan fort at Gaizhou.' },
+	bisa: { at: [121.98, 39.1], sure: 'approx', note: 'Dahei Shan fort over Jinzhou Bay, Dalian.' },
+	buyeo_fort: { at: [124.82, 43.48], sure: 'approx', note: 'The northern anchor of the wall; placed from Changtu to Nong’an by different scholars.' },
+	gungnae: { at: [126.183, 41.13], sure: 'record', note: 'Ji’an, its stone circuit standing in the town.' },
+	hwando: { at: [126.163, 41.16], sure: 'record', note: 'Wandu Shancheng, the mountain fort above Ji’an.' },
+	chek_fort: { at: [130.36, 42.87], sure: 'approx', note: 'Near Hunchun.' },
+	pyongyang: { at: [125.745, 39.025], sure: 'record', note: 'Jangan-seong, the walled city on the Taedong.' },
+	maeso: { at: [127.05, 38.03], sure: 'approx', note: 'Daejeon-ri fort at Yeoncheon, the usual reading.' },
+	daeya: { at: [128.166, 35.568], sure: 'record', note: 'The fort over the Hwang river at Hapcheon.' },
+	amak: { at: [127.515, 35.473], sure: 'approx', note: 'Ageumseong at Unbong, Namwon.' },
+	juryu: { at: [126.67, 35.75], sure: 'approx', note: 'Ugeumsan at Buan is one reading of several.' },
+	imjon: { at: [126.84, 36.66], sure: 'record', note: 'Bonggusan fort, Yesan.' },
+	gwansan: { at: [127.572, 36.307], sure: 'approx', note: 'Okcheon; the battlefield lies round the hill forts there.' },
+	nangbi: { at: [127.48, 36.65], sure: 'approx', note: 'Cheongju is one reading; Pocheon another.' },
+	danghang: { at: [126.733, 37.189], sure: 'record', note: 'Danghangseong at Hwaseong, over the bay Silla sailed from.' },
+	/* —— ports and their sea —— */
+	ajinpo: { at: [129.47, 35.665], sure: 'approx', note: 'The east-coast landing of the Talhae legend, south of Gampo.' },
+	deokmul: { at: [126.14, 37.23], sure: 'record', note: 'Deokjeok Island, where the Tang fleet came in to the Silla prince in 660.' },
+	dengzhou: { at: [120.75, 37.81], sure: 'record', note: 'Penglai, Tang’s harbour for the sea road east.' },
+	laizhou: { at: [119.94, 37.18], sure: 'record' },
+	chengshan: { at: [122.69, 37.39], sure: 'record', note: 'The Shandong headland, the shortest crossing to the peninsula.' },
+	tsukushi: { at: [130.4, 33.6], sure: 'record', note: 'Na no Tsu at Hakata, Yamato’s gate to the west.' },
+	geumgwan: { at: [128.875, 35.232], sure: 'record', note: 'Gimhae, the Golden Gaya harbour on the old Nakdong mouth.' }
+};
+
+/** Place ids drawn as fortresses (a castle mark) and shown by the Military layer. */
+export const FORT_IDS = new Set([
+	'yodong', 'buyeo_fort', 'chek_fort', 'sinseong', 'gaemo', 'baegam', 'geonan', 'bisa', 'hwando', 'ansi', 'gungnae',
+	'radiance', 'nangbi', 'maeso', 'daeya', 'amak', 'ungjin', 'juryu', 'imjon', 'gwansan', 'danghang'
+]);
+
+/** Sub-sites that wait for a close view on the map, though their parent city shows from afar. */
+export const SUB_SITE_IDS = new Set([
+	'virtuous_flowers', 'gudeurae', 'gibeolpo', 'geumsansa', 'hwangsan',
+	'moon_palace', 'radiance', 'cheomseongdae', 'wolji', 'alyoung_well', 'jade_gate_valley', 'ghost_bridge'
+]);
+
+/**
+ * A strategic place, as the Military layer marks it: the narrow ground a war turns on, the way the
+ * goat path at Thermopylae decided that pass. A pass over a range, a ford on a river, a valley made for
+ * an ambush, a shore where a fleet must land. `warned` keeps who saw it coming, in the record's words
+ * (Samguk Sagi, Baekje Annals: Seongchung from prison in 656, Heungsu from exile in 660, both naming
+ * the same two gates, the Charcoal Pass by land and the White River's shore by water).
+ */
+export type StrategicKind = 'pass' | 'ford' | 'gorge' | 'shore';
+export type Pass = {
+	id: string;
+	en: string;
+	ko: string;
+	at: LonLat;
+	sure: Sure;
+	kind: StrategicKind;
+	note: string;
+	/** Who warned that it must be held, and when. */
+	warned?: string;
+	wiki?: string;
+	/** Years it matters, for the timeline; open-ended without. */
+	from?: number;
+	to?: number;
+};
+const SEONGCHUNG = 'Seongchung, from prison, 656: “By land, let them not pass Chimhyeon; by water, let their ships not reach the shore at Gibeolpo.” Heungsu, from exile, 660: “Hold the White River and the Charcoal Pass.”';
+export const PASSES: Pass[] = [
+	{
+		id: 'tanhyeon',
+		en: 'Charcoal Pass',
+		ko: '탄현',
+		at: [127.43, 36.3],
+		sure: 'approx',
+		kind: 'pass',
+		note: 'Baekje’s eastern door. The record glosses Heungsu’s Charcoal Pass (炭峴) as Seongchung’s Chimhyeon (沈峴): one pass, two names. In 660 Silla’s army walks through it unopposed. Where it was is argued; the Daejeon–Okcheon road is the leading reading.',
+		warned: SEONGCHUNG,
+		wiki: 'tanhyeon'
+	},
+	{
+		id: 'baekgang_shore',
+		en: 'White River shore',
+		ko: '백강 기벌포',
+		at: [126.66, 36.02],
+		sure: 'approx',
+		kind: 'shore',
+		note: 'The Geum’s mouth, where a fleet must come in to reach Sabi. The record glosses the White River as Gibeolpo. In 660 Su Dingfang lands here on the mudflats and wins in a day; in 676 Silla’s last sea fight with Tang is fought on the same water.',
+		warned: SEONGCHUNG,
+		wiki: 'baekgang'
+	},
+	{
+		id: 'jade_gate_gorge',
+		en: 'Jade Gate Valley',
+		ko: '옥문곡',
+		at: [129.087, 35.8705],
+		sure: 'approx',
+		kind: 'gorge',
+		note: 'Yeogeun-gok under Obongsan, a day west of the capital. In 636 Queen Seondeok hears frogs croaking at the Jade Gate Pond in winter and sends two thousand men straight here, where five hundred Baekje soldiers lie hidden (Samguk Yusa).',
+		warned: 'Queen Seondeok, 636: white frogs, angry at the Jade Gate in winter.',
+		wiki: 'jade_gate_valley'
+	},
+	{
+		id: 'gyerip',
+		en: 'Gyerip Pass',
+		ko: '계립령',
+		at: [128.095, 36.785],
+		sure: 'record',
+		kind: 'pass',
+		note: 'Haneuljae, the first road Silla cut over the Sobaek range (Samguk Sagi, 156). Whoever held it held the way from the Han basin down into Silla.'
+	},
+	{
+		id: 'jungnyeong',
+		en: 'Bamboo Pass',
+		ko: '죽령',
+		at: [128.43, 36.865],
+		sure: 'record',
+		kind: 'pass',
+		note: 'Jungnyeong, opened two years after Gyerip (Samguk Sagi, 158); the road Silla took north to the Han. Goguryeo wanted it back: Ondal swore in 590 not to come home until the land west of it was Goguryeo’s again.'
+	},
+	{
+		id: 'chupungnyeong',
+		en: 'Autumn Wind Pass',
+		ko: '추풍령',
+		at: [127.997, 36.217],
+		sure: 'approx',
+		kind: 'pass',
+		note: 'The low gap between Baekje’s east and Silla’s west, the way armies took to Gwansan.'
+	},
+	{
+		id: 'salsu_ford',
+		en: 'Salsu crossing',
+		ko: '살수',
+		at: [125.66, 39.6],
+		sure: 'approx',
+		kind: 'ford',
+		note: 'The Cheongcheon at Anju, the usual reading of the Salsu. In 612 Eulji Mundeok lets the Sui army cross, then catches it half over on the way back; of 305,000, 2,700 reach the Liao (Samguk Sagi).',
+		wiki: 'salsu',
+		to: 700
+	},
+	{
+		id: 'tongding_ford',
+		en: 'Tongding ford',
+		ko: '통정진',
+		at: [122.83, 41.98],
+		sure: 'approx',
+		kind: 'ford',
+		note: 'A ford on the upper Liao near Xinmin. In 645 Li Shiji feints at Huaiyuan and crosses here in the night, behind Goguryeo’s watch.',
+		wiki: 'tongding',
+		from: 600,
+		to: 700
+	},
+	{
+		id: 'liao_marsh',
+		en: 'Liao marsh',
+		ko: '요택',
+		at: [122.55, 41.45],
+		sure: 'approx',
+		kind: 'ford',
+		note: 'Two hundred li of reed and mud on the lower Liao, Goguryeo’s moat. Taizong’s army bridges it with earth in 645 and has to bridge it again on the way home in the snow.',
+		wiki: 'huaiyuan',
+		from: 590,
+		to: 700
+	},
+	{
+		id: 'jupil_field',
+		en: 'Jupil Mountain',
+		ko: '주필산',
+		at: [122.93, 40.82],
+		sure: 'approx',
+		kind: 'gorge',
+		note: 'The hills outside Ansi. In 645 the relief army of 150,000 under Go Yeonsu is drawn onto the plain here and broken; Taizong renames the mountain for the day he halted his carriage.',
+		wiki: 'jupil',
+		from: 600,
+		to: 700
+	},
+	{
+		id: 'hwangsan_field',
+		en: 'Hwangsan Plain',
+		ko: '황산벌',
+		at: [127.214, 36.205],
+		sure: 'approx',
+		kind: 'gorge',
+		note: 'The plain past the Charcoal Pass where Gyebaek’s five thousand made their stand in 660, four fights won and the fifth lost, once Silla was already through the door Seongchung warned of.',
+		wiki: 'hwangsan',
+		from: 600,
+		to: 700
+	}
+];
+
+/** Ids of places that the strategic list marks, so the plain place mark does not stand on top of it. */
+export const STRATEGIC_PLACE_IDS = new Set(PASSES.map((q) => q.wiki).filter((w): w is string => !!w));
+
+/**
+ * The Western Wall (천리장성): RECORD, Samguk Sagi: begun in 631 on Yeongnyu’s order, sixteen years in
+ * the building, “from Buyeo Fortress in the north-east to the sea in the south-west”, a thousand li.
+ * Modern readings make it a chain of hill forts and earthworks, not one rampart; the line here runs
+ * fort to fort along that reading (approx).
+ */
+export const WESTERN_WALL: { id: string; en: string; ko: string; wiki: string; line: LonLat[] } = {
+	id: 'western_wall',
+	en: 'The Western Wall',
+	ko: '천리장성',
+	wiki: 'western_wall',
+	line: [
+		[124.82, 43.48],
+		[124.35, 42.95],
+		[124.02, 42.45],
+		[123.92, 41.88],
+		[123.62, 41.72],
+		[123.39, 41.4],
+		[123.17, 41.27],
+		[122.86, 40.75],
+		[122.43, 40.38],
+		[122.18, 39.82],
+		[121.98, 39.1]
+	]
+};
+
+/** A sea or river road the Economic layer draws. */
+export type TradeRoute = {
+	id: string;
+	en: string;
+	ko: string;
+	/** whose ships keep it */
+	side: 'baekje' | 'silla' | 'gaya' | 'goguryeo';
+	from: number;
+	to: number;
+	line: LonLat[];
+	sure: Sure;
+	note: string;
+};
+export const TRADE_ROUTES: TradeRoute[] = [
+	{
+		id: 'baekje_yamato',
+		en: 'Baekje–Yamato sea road',
+		ko: '백제–왜 바닷길',
+		side: 'baekje',
+		from: 370,
+		to: 663,
+		line: [
+			[126.9058, 36.2842],
+			[126.78, 36.14],
+			[126.62, 36.0],
+			[126.35, 35.6],
+			[126.2, 35.0],
+			[126.3, 34.55],
+			[126.9, 34.4],
+			[127.75, 34.55],
+			[128.55, 34.7],
+			[129.2, 34.55],
+			[129.55, 34.0],
+			[130.4, 33.62]
+		],
+		sure: 'record',
+		note: 'Down the Baengma from Gudeurae, round the south-west, along the south coast to Tsushima and Tsukushi: the road of Baekje’s envoys, monks and builders (Nihon Shoki). The coastal track is approximate.'
+	},
+	{
+		id: 'baekje_west',
+		en: 'Baekje’s road to the West',
+		ko: '백제의 서쪽 바닷길',
+		side: 'baekje',
+		from: 372,
+		to: 660,
+		line: [
+			[126.62, 36.0],
+			[126.2, 36.3],
+			[125.3, 36.9],
+			[123.8, 37.3],
+			[122.69, 37.39]
+		],
+		sure: 'approx',
+		note: 'Across the Yellow Sea to the Shandong headland and the courts beyond (Baekje’s embassies to the Southern Dynasties are RECORD; the line is a reading).'
+	},
+	{
+		id: 'silla_tang',
+		en: 'Silla’s road to Tang',
+		ko: '신라–당 바닷길',
+		side: 'silla',
+		from: 553,
+		to: 900,
+		line: [
+			[126.733, 37.189],
+			[126.45, 37.22],
+			[126.14, 37.23],
+			[125.2, 37.45],
+			[123.6, 37.7],
+			[122.2, 37.75],
+			[120.75, 37.81]
+		],
+		sure: 'record',
+		note: 'From Danghang by Deokmul Island to Dengzhou: Silla’s one door to the West once it held the Han (553), and the way Chunchu sailed in 648.'
+	},
+	{
+		id: 'gaya_iron',
+		en: 'The iron road',
+		ko: '쇠의 바닷길',
+		side: 'gaya',
+		from: 42,
+		to: 562,
+		line: [
+			[128.875, 35.2],
+			[128.95, 34.95],
+			[129.2, 34.55],
+			[129.55, 34.0],
+			[130.4, 33.62]
+		],
+		sure: 'record',
+		note: 'Gimhae’s iron by Tsushima to Wa: “the country makes iron; Han, Ye and Wa all come to take it” (Records of the Three Kingdoms, Wei book).'
+	},
+	{
+		id: 'silla_yamato',
+		en: 'Silla’s road to Yamato',
+		ko: '신라–왜 바닷길',
+		side: 'silla',
+		from: 400,
+		to: 900,
+		line: [
+			[129.39, 35.49],
+			[129.5, 35.2],
+			[129.55, 34.75],
+			[129.45, 34.35],
+			[129.9, 33.95],
+			[130.4, 33.62]
+		],
+		sure: 'approx',
+		note: 'From the harbour at Ulsan, a day from Surabol, past Tsushima to Tsukushi: the road of Silla’s envoys, hostages and raiders (Samguk Sagi and Nihon Shoki both keep the traffic; the line is a reading).'
+	},
+	{
+		id: 'goguryeo_sea',
+		en: 'Goguryeo’s sea road south',
+		ko: '고구려 바닷길',
+		side: 'goguryeo',
+		from: 427,
+		to: 668,
+		line: [
+			[125.745, 39.025],
+			[125.3, 38.75],
+			[124.7, 38.6],
+			[123.6, 38.3],
+			[122.4, 37.9],
+			[120.75, 37.81]
+		],
+		sure: 'approx',
+		note: 'Down the Taedong and across to Shandong, the way Goguryeo’s envoys reached the Southern courts (embassies RECORD; the line a reading).'
+	}
+];
+
+/** Ports the Economic layer marks: the harbour places, and Danghang, Gimhae and Ungjin’s landings. */
+export const PORT_IDS = new Set(['gudeurae', 'gibeolpo', 'danghang', 'ajinpo', 'deokmul', 'dengzhou', 'laizhou', 'chengshan', 'tsukushi', 'eastern_harbor', 'geumgwan']);
+
+/** Each trade route's colour: its kingdom's, a shade lighter so it reads on the sea. */
+export const ROUTE_TINT: Record<TradeRoute['side'], string> = {
+	baekje: '#f2c14e',
+	silla: '#6fa8ff',
+	gaya: '#c58cff',
+	goguryeo: '#ff7a6a'
+};

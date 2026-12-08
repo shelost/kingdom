@@ -12,7 +12,8 @@ export type CastGroup = { id: string; en: string; ko: string; members: string[] 
  * Kin among the hall's figures, by figure id: each one's parents, the married pairs, brothers and
  * sisters, and the looser ties a tree draws with a broken line. `fosters` is [younger, elder]: a
  * foster child, or a niece or nephew whose own parent does not stand in the hall. `steps` are
- * step-brothers and step-sisters.
+ * step-brothers and step-sisters. `far` is [descendant, ancestor]: a line of descent that is not a
+ * father's or a mother's, a grandson or a king many generations on, drawn dotted.
  */
 export type CastKin = {
 	parents: Record<string, string[]>;
@@ -20,6 +21,9 @@ export type CastKin = {
 	siblings: [string, string][];
 	fosters: [string, string][];
 	steps: [string, string][];
+	far: [string, string][];
+	/** The figures that stand for a person in the wiki: only these have kin to read. */
+	people: string[];
 	born: Record<string, number>;
 };
 
@@ -53,6 +57,10 @@ const SIBLING = /^((elder|older|younger|twin|half-?)\s*)?(brother|sister|twin)\b
 const ELDER = /^(foster (father|mother)|step-?(father|mother)|uncle|aunt)\b/i;
 const YOUNGER = /^(foster (son|daughter)|step-?(son|daughter)|niece|nephew)\b/i;
 const STEP = /^step-?(brother|sister)\b/i;
+/** A descendant who is not a son or daughter: a grandson, or one many generations on. */
+const FAR_YOUNG = /^(descendant|distant descendant|(great-)*grand(son|daughter|child))\b/i;
+/** The ancestor of such a one. */
+const FAR_ELDER = /^(ancestor|forefather|distant ancestor|(great-)*grand(father|mother|parent))\b/i;
 
 /** The wiki groups with two or more of these figures in them, largest first. */
 export function castGroups(ids: string[]): CastGroup[] {
@@ -83,6 +91,7 @@ export function castKin(ids: string[]): CastKin {
 	const siblings: [string, string][] = [];
 	const fosters: [string, string][] = [];
 	const steps: [string, string][] = [];
+	const far: [string, string][] = [];
 	const born: Record<string, number> = {};
 	const addParent = (child: string, parent: string) => {
 		if (child === parent) return;
@@ -94,6 +103,9 @@ export function castKin(ids: string[]): CastKin {
 	};
 	const foster = (young: string, elder: string) => {
 		if (young !== elder && !fosters.some(([y, e]) => y === young && e === elder)) fosters.push([young, elder]);
+	};
+	const farTie = (young: string, elder: string) => {
+		if (young !== elder && !far.some(([y, e]) => y === young && e === elder)) far.push([young, elder]);
 	};
 	for (const [wiki, id] of figure) {
 		const p = byId.get(wiki) as Person;
@@ -109,7 +121,9 @@ export function castKin(ids: string[]): CastKin {
 			else if (ELDER.test(role)) foster(id, other);
 			else if (YOUNGER.test(role)) foster(other, id);
 			else if (STEP.test(role)) pair(steps, id, other);
+			else if (FAR_ELDER.test(role)) farTie(id, other);
+			else if (FAR_YOUNG.test(role)) farTie(other, id);
 		}
 	}
-	return { parents, spouses, siblings, fosters: fosters.filter(([y, e]) => !(parents[y] ?? []).includes(e)), steps, born };
+	return { parents, spouses, siblings, fosters: fosters.filter(([y, e]) => !(parents[y] ?? []).includes(e)), steps, far: far.filter(([y, e]) => !(parents[y] ?? []).includes(e)), people: [...figure.values()], born };
 }

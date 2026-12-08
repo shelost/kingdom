@@ -472,6 +472,35 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	return { parts: p, L: 5, B: 2.4, draft: 0.2, bob: 0.14 };
 }
 
+/* ------------------------------------------------------------------ one ship, on its own */
+
+/**
+ * One ship as a single model, for a hall: the same hull, sails and crew the fleets are made of, set
+ * down on its bottom (its keel at y 0), its length along x. `u` drives the flags; the oars rest unless
+ * `row` is set.
+ */
+export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row?: boolean } = {}): THREE.Group {
+	const def = buildBoat(kind, dress);
+	const geo = merge(def.parts);
+	const n = geo.attributes.position.count;
+	const folk = new Float32Array(n * 4);
+	for (let i = 0; i < n; i++) folk.set([0.7, o.row ? 1 : 0, 1.7, 0], i * 4);
+	geo.setAttribute('aFolk', new THREE.BufferAttribute(folk, 4));
+	geo.setAttribute('aCloth', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3));
+	const mesh = new THREE.Mesh(geo, rigMaterial(u, `boat-${kind}`, { figure: false, side: THREE.DoubleSide, rim: 0.18 }));
+	mesh.name = `boat-${kind}`;
+	mesh.castShadow = true;
+	mesh.receiveShadow = true;
+	geo.computeBoundingBox();
+	const box = geo.boundingBox!;
+	const g = new THREE.Group();
+	// the fleets sail along z; a hall's rows run along x
+	mesh.rotation.y = Math.PI / 2;
+	mesh.position.y = -box.min.y;
+	g.add(mesh);
+	return g;
+}
+
 /* ------------------------------------------------------------------ the collector */
 
 type BoatSlot = { kind: BoatKind; x: number; z: number; yaw: number; row: boolean; path?: Course; len: number; d: number; speed: number; dir: 1 | -1; closed: boolean; lane: number; phase: number; water: number };

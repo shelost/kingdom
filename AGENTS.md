@@ -64,6 +64,8 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 
 See `README.md` for where things live and how to run, check, test and build (pnpm only). Image prompts for the vision plates are in `docs/vision-plates.md`.
 
+**Skills.** `.claude/skills/` holds skills by other people (Svelte, three.js, stop-slop); `docs/brain/working/agent-skills.md` says where each came from and where it gives way. This file, the brain and `.cursor/rules/` always win over any skill. `stop-slop` never touches dialogue.
+
 **One branch: `main`.** Unless the author says otherwise for a task, all work from every session lands on `main`; no long-lived side branches.
 
 - Working in the main checkout: commit straight to `main`.

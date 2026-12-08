@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { relic } from '$lib/stage/build/crownHall';
+import { vehicle } from '$lib/stage/build/vehicleHall';
 import { BUST_COLLAR, HAIR_BEHIND, bodyPiece } from '$lib/stage/build/bodyHall';
 import { loadBodies } from '$lib/stage/build/attireBody';
 import { crownMaterials } from '$lib/stage/build/crownModels';
@@ -51,13 +52,22 @@ function setup(): boolean {
 }
 
 /** The piece, centred on the origin and stood upright, with its bounding radius. */
+/** A relic hall piece, or one of the vehicles hall's (Haemosu's chariot moved there). */
+function relicOrVehicle(id: string) {
+	try {
+		return relic(id);
+	} catch {
+		return vehicle(id);
+	}
+}
+
 function piece(id: string): { group: THREE.Group; radius: number; half: number; turn: number } | null {
 	const have = pieces.get(id);
 	if (have) return have;
 	let built: THREE.Group;
 	const body = bodyPiece(id);
 	try {
-		const ex = body ?? relic(id);
+		const ex = body ?? relicOrVehicle(id);
 		built = ex.make(mats);
 		built.scale.setScalar(ex.height ? 1 : (ex.scale ?? 1));
 	} catch {
@@ -99,7 +109,7 @@ export async function ready(id: string): Promise<void> {
 export function hasPiece(id: string): boolean {
 	if (bodyPiece(id)) return true;
 	try {
-		relic(id);
+		relicOrVehicle(id);
 		return true;
 	} catch {
 		return false;

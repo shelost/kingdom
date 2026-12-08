@@ -770,7 +770,8 @@ export const PLACES: Record<string, Place> = {
 			{ year: 418, label: 'Lady Chisul becomes the stone.' },
 			{ year: 644, label: 'Bupmin and Jahee walk the ridge. He tells the story. She corrects the sums.' }
 		],
-		gallery: ['/temp/space-bupmin.jpg'],
+		avatar: '/pl_yearning_stone.png',
+		gallery: ['/temp/space-bupmin.jpg', '/research/silla-chisullyeong-mangbuseok.jpg', '/research/silla-chisul-lady-statue.jpg'],
 		aliases: ['Yearning Stone', 'Mangbuseok', '망부석', '望夫石', 'Chisul stone', '치술망부석']
 	},
 	geumsansa: {
@@ -815,6 +816,7 @@ export const PLACES: Record<string, Place> = {
 		y: 617,
 		kind: 'city',
 		side: 'silla',
+		cityId: 'surabol',
 		avatar: '/pl_radiance_fortress.png',
 		blurb:
 			'The mountain fort just east of Surabol, close enough to see the palace roofs. In 647 Bidam raises his banners on its wall, and the capital watches him do it.',
@@ -1645,10 +1647,9 @@ export const PLACES: Record<string, Place> = {
 		korean: '월성',
 		x: 395,
 		y: 625,
-		kind: 'cave',
+		kind: 'building',
 		side: 'silla',
 		cityId: 'surabol',
-		offMap: true,
 		avatar: '/pl_moon_palace.png',
 		blurb:
 			'Surabol’s moonlit court rooms. Nulji names Jesang a traitor here, loud enough for the yard to hear.'

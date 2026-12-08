@@ -140,6 +140,23 @@
 		}
 	},
 	"characters": {
+		"gujincheon": {
+			"look": "Big, broad Silla craftsman in his forties: a thick black beard, a sun-browned face, heavy brows, calm black eyes. A white cloth wrapped round his head and knotted at the back, tails hanging. Over the left half of his face a plain polished-steel half-mask he made himself, the mark of a forge accident he does not talk about (attached /ch_gujincheon.png).",
+			"dress": "Undyed white hemp work robe with the sleeves torn off or rolled to the shoulder, a dark collar band, a rope or dark cloth belt, a rust-brown bundle cloth slung over one shoulder, a leather strap across the chest. Both forearms and the right arm tattooed with carp (잉어) swimming up through waves, the craftsman’s charm against fire. Never court silk: he is called to the palace in his work clothes.",
+			"carry": "A long-handled square-headed sledgehammer, and on his back the Thousand-Pace Crossbow or a quiver of its long bolts.",
+			"demeanor": "Patient, unimpressed, a craftsman looking at a general the way he looks at a badly made joint. Stands square, hammer grounded, like a man who will not be hurried.",
+			"hat": false,
+			"dressRefs": [
+				"/ref_gujincheon_wrap.jpg",
+				"/ref_gujincheon_mask.jpg"
+			],
+			"never": [
+				"armour or a helmet",
+				"a jougwan or a court cap",
+				"a clean-shaven face",
+				"a full mask that hides both eyes"
+			]
+		},
 		"yushin": {
 			"look": "Tall, broad-shouldered, long black hair in a high topknot-ponytail with trailing Silla-blue cloth tails; level hard brows. Unmistakably Korean face: BLACK eyes (never brown, blue or grey), a low soft Korean nasal bridge, never a high European nose.",
 			"dress": "Silla-blue po and trousers, plum-violet sash knotted at the waist, white inner collar, dark wrapped forearms. Off duty: plain blue po, no jewelry.",
@@ -2749,6 +2766,14 @@
 		}
 	},
 	"places": {
+		"yearning_stone": {
+			"board": "/pl_yearning_stone.png",
+			"dna": "The Yearning Stone of Chisul (망부석): a tall weathered granite crag on the sea ridge east of Surabol, grass and low scrub at its foot, facing the water toward Wa. In the chronicle’s plate a woman in a plain jeogori and long skirt, hands clasped at her breast, and a small daughter beside her, stand worked into the rock face as if the stone grew round them (attached /pl_yearning_stone.png). The real rock on Chisullyeong is uncarved (attached photo); the modern statue of the lady stands with clasped hands, hair drawn back.",
+			"refs": [
+				"/research/silla-chisullyeong-mangbuseok.jpg",
+				"/research/silla-chisul-lady-statue.jpg"
+			]
+		},
 		"hwangsan": {
 			"dna": "Low rolling yellow-dust plain under a vast sky, Baekje stockade on a rise; few trees; dust is the weather."
 		},
