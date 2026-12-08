@@ -68,6 +68,8 @@ interface RelicDef {
 	/** Person ids who kept, wore, or proved themselves on this object. */
 	owners?: string[];
 	ownersLabel?: string;
+	/** Guild and/or maker ids, guild first. */
+	madeBy?: string[];
 	events?: LifeEvent[];
 }
 
@@ -403,6 +405,7 @@ const RELIC_DEFS: RelicDef[] = [
 		arc: 'After Pyongyang’s wall takes a stray arrow, Geunchogo sends a sword east that no other Samhan court can match: 칠지도, six living branches off one spine, gold letters down both faces. Wa receives it as friendship. The chronicle keeps it as proof — Baekje at high tide could give away a national treasure and still look rich. The forge still smells of that gift. The branches do not fight. They declare.',
 		owners: ['geunchogo'],
 		ownersLabel: 'Sent by',
+		madeBy: ['guild-sword'],
 		events: [
 			{ year: 371, where: 'Pyongyang', label: 'Gogugwon dies by a stray arrow. The south still has wealth to spend.' },
 			{ year: 372, where: 'Baekje, then Wa', label: 'The Seven-Branched Sword goes east with the embassy. Wa keeps the steel.' }
@@ -442,14 +445,46 @@ const RELIC_DEFS: RelicDef[] = [
 		build: 'A heavy crossbow on a trestle: a composite bow of wood, horn and sinew about 1.4 m across with black horn ears, a metre-long stock, a bronze lock with two teeth and a hanging trigger, a long square-headed bolt. (The record gives only its range; the form is drawn from the heavy crossbows of the age.)',
 		tagline: 'A thousand paces in Silla. Thirty in Chang’an.',
 		arc: 'Record: in the winter of 669 a Tang envoy arrives with an order and goes home with Silla’s crossbow master, Gu Jincheon. In Chang’an the emperor has him make a crossbow. It shoots thirty paces. “I hear that in your country the crossbows you make shoot a thousand paces. Why only thirty?” The wood is poor, says Gu; with wood from Silla he could do it. The emperor sends for the wood, and Silla sends it. The new crossbow shoots sixty paces. Gu says he cannot tell why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and Gu never shows him what he can do. (Samguk Sagi 6.) The name 천보노 is a modern one made from the record’s words. In the chronicle it is the weapon in the shadow of the alliance: Silla is fighting beside the Tang against Goguryeo and already making ready to fight the Tang, and the crossbow’s range is the secret it keeps. Seven years later the Tang are driven out of the peninsula, at Maeso and at Gibeolpo.',
-		owners: ['gujincheon'],
-		ownersLabel: 'Made by',
+		madeBy: ['gujincheon'],
 		events: [
 			{ year: 669, where: 'Surabol, then Chang’an', label: 'The Tang emperor sends for the crossbow master. A thousand paces at home; thirty in Chang’an.' },
 			{ year: 669, where: 'Chang’an', label: 'Silla wood is sent. Sixty paces. The damp of the sea, says Gu. He is threatened, and keeps the secret.' },
 			{ year: 676, where: 'Gibeolpo', label: 'The last battle of the war with the Tang. The record does not say which crossbows were there.' }
 		]
+	},	{
+		id: 'sansumunjeon',
+		name: 'Landscape Brick',
+		ko: '산수문전',
+		hanja: '山水文塼',
+		altNames: ['Sansumunjeon', 'landscape brick', 'Baekje landscape tile', '백제 산수문전', '산수문 벽돌', 'Oe-ri landscape brick'],
+		kingdom: 'baekje',
+		color: '#8c8a80',
+		title: 'A whole country of mountains in a square of grey clay',
+		build: 'A square brick of grey fired clay, about 29 cm a side and 4 cm thick, with a raised beaded border. Inside, three rows of rounded peaks with pines on their crests rise over a band of rocks and water; clouds drift above; a small pavilion stands at the foot of the hills and a monk walks toward it.',
+		tagline: 'Baekje’s idea of paradise is a quiet mountain with one man walking home.',
+		arc: 'Record: in 1937 eight kinds of patterned brick were dug up at a temple site at Oe-ri, Gyuam-myeon, Buyeo, among them this one, the landscape (산수문전). It is of the seventh century, Treasure 343, in the Buyeo National Museum, and it is one of the first landscape pictures in Korean art: rounded peaks, pines, rocks, water, clouds, a building and a walking figure, all pressed from a mould. Invention: the chronicle gives it to the Tile Masters under Manamun, and lays it in the floors of Sabi where Euija walks.',
+		madeBy: ['guild-tile', 'manamun'],
+		events: [
+			{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' },
+			{ year: 660, where: 'Sabi', label: 'The temple falls; the bricks lie under ash until 1937.' }
+		]
 	},
+	{
+		id: 'banryongmunjeon',
+		name: 'Coiled-Dragon Brick',
+		ko: '반룡문전',
+		hanja: '蟠龍文塼',
+		altNames: ['Banryongmunjeon', 'coiled dragon brick', 'Baekje dragon brick', '백제 반룡문전', '용무늬 벽돌', 'Oe-ri dragon brick'],
+		kingdom: 'baekje',
+		color: '#7d8590',
+		title: 'A dragon wound in a ring, inside a ring of pearls',
+		build: 'A square brick of grey fired clay, about 29 cm a side, with a beaded border at its corners and a large beaded roundel in the middle. Inside the roundel a dragon coils on itself, head turned back over its shoulder, mouth open, legs flung out, flames trailing from its limbs.',
+		tagline: 'Underfoot in Sabi, a dragon chases its own tail for ever.',
+		arc: 'Record: from the same find of 1937 at Oe-ri, Buyeo: the coiled dragon (반룡문전), a dragon wound into a pearl-bordered roundel, pressed from a mould and fired grey. Seventh century, Buyeo National Museum. Invention: the Tile Masters’ work under Manamun, and its place in the chronicle as the floor of a royal temple.',
+		madeBy: ['guild-tile', 'manamun'],
+		events: [{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' }]
+	},
+
 	{
 		id: 'haemosu-five-dragon-chariot',
 		object: 'Five-Dragon Chariot',
@@ -601,6 +636,7 @@ function toRelicPerson(def: RelicDef): Person {
 		events: def.events,
 		owners: def.owners,
 		ownersLabel: def.ownersLabel ?? (def.owners?.length ? 'Keepers' : undefined),
+		madeBy: def.madeBy,
 		avatar: def.board,
 		objectImage: def.board,
 		stills: STILLS[def.id],

@@ -834,6 +834,7 @@ export const CULTURE: Person[] = [
 	c('site', {
 		id: 'stonepagoda',
 		origin: 'korea', region: 'baekje',
+		madeBy: ['guild-builders'],
 		name: 'The Stone Pagoda',
 		korean: '석탑',
 		hanja: '石塔',
@@ -984,6 +985,7 @@ export const CULTURE: Person[] = [
 	c('rite', {
 		id: 'incenseburner',
 		origin: 'korea', region: 'baekje',
+		madeBy: ['guild-founders', 'baekyeonsu'],
 		name: 'The Gilt-Bronze Incense Burner of Baekje',
 		korean: '백제 금동대향로',
 		hanja: '百濟金銅大香爐',

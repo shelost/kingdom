@@ -142,7 +142,7 @@ export function chunchuDaegeum(mats: RelicMats): THREE.Group {
  * Gu Jincheon's Thousand-Pace Crossbow (천보노), cocked and laid on its trestle, at true size.
  *
  * The bow is a horn bow of the Korean kind (각궁), made big: a bamboo and mulberry core with water-buffalo
- * horn on the belly (the side toward the shooter), sinew on the back, and birch bark over the sinew. Strung
+ * horn on the belly (the side toward the shooter), sinew on the back, and cherry bark over the sinew. Strung
  * and drawn, both limbs sweep back toward the shooter in one steady curve, and the stiff ears (고자) at the
  * tips turn the other way, forward and out, so the string leaves them at an angle. That is how a strung
  * Korean bow stands: deep reflex unstrung, then bent back past straight. The string runs from the ears to
@@ -192,17 +192,22 @@ function crossbowSkinsFor(mats: RelicMats): CrossbowSkins {
 	grain.colorSpace = THREE.SRGBColorSpace;
 	grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
 	grain.anisotropy = 4;
-	// birch bark over the sinew: warm cream, with the dark lenticels running along the limb
+	// cherry bark (화피) over the sinew, as on every Korean bow: dark red-brown, a soft sheen, and the pale
+	// lenticel dashes that ring the tree running across the limb
 	const [bc, b] = canvas(1024, 128);
-	b.fillStyle = '#c99d63';
+	b.fillStyle = '#4a1c13';
 	b.fillRect(0, 0, 1024, 128);
-	for (let i = 0; i < 40; i++) {
-		b.fillStyle = `rgba(${200 + rand() * 40}, ${150 + rand() * 40}, ${90 + rand() * 30}, 0.35)`;
-		b.fillRect(rand() * 1024, 0, 20 + rand() * 120, 128);
+	for (let i = 0; i < 60; i++) {
+		b.fillStyle = `rgba(${90 + rand() * 50}, ${34 + rand() * 20}, ${22 + rand() * 12}, 0.35)`;
+		b.fillRect(rand() * 1024, 0, 10 + rand() * 80, 128);
 	}
-	for (let i = 0; i < 420; i++) {
-		b.fillStyle = `rgba(${40 + rand() * 30}, ${24 + rand() * 16}, 14, ${0.45 + rand() * 0.4})`;
-		b.fillRect(rand() * 1024, rand() * 128, 6 + rand() * 26, 1 + rand() * 2.2);
+	for (let i = 0; i < 240; i++) {
+		b.fillStyle = `rgba(${186 + rand() * 30}, ${150 + rand() * 24}, ${112 + rand() * 24}, ${0.18 + rand() * 0.3})`;
+		b.fillRect(rand() * 1024, rand() * 128, 1.2 + rand() * 2, 6 + rand() * 22);
+	}
+	for (let i = 0; i < 200; i++) {
+		b.fillStyle = `rgba(24, 8, 6, ${0.3 + rand() * 0.4})`;
+		b.fillRect(rand() * 1024, rand() * 128, 1 + rand() * 1.5, 4 + rand() * 12);
 	}
 	const bark = mats.kit.own(new THREE.CanvasTexture(bc));
 	bark.colorSpace = THREE.SRGBColorSpace;
@@ -245,6 +250,11 @@ function sweptBar(
 	const uv: number[] = [];
 	const idx: number[] = [];
 	const Y = new THREE.Vector3(0, 1, 0);
+	// a path that runs the other way round flips the section's winding: turn the faces back out
+	const T0 = pts[1].clone().sub(pts[0]).normalize();
+	const N0 = new THREE.Vector3().crossVectors(T0, Y).normalize();
+	if (N0.z < 0) N0.negate();
+	const flip = new THREE.Vector3().crossVectors(N0, Y).dot(T0) > 0;
 	for (let i = 0; i <= n; i++) {
 		const t = i / n;
 		const T = pts[Math.min(n, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize();
@@ -265,7 +275,8 @@ function sweptBar(
 		for (let j = 0; j < K; j++) {
 			const a = i * (K + 1) + j;
 			const b = a + K + 1;
-			idx.push(a, b, a + 1, b, b + 1, a + 1);
+			if (flip) idx.push(a, a + 1, b, b, a + 1, b + 1);
+			else idx.push(a, b, a + 1, b, b + 1, a + 1);
 		}
 	const geo = new THREE.BufferGeometry();
 	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -284,11 +295,12 @@ export function chunbono(mats: RelicMats): THREE.Group {
 		new THREE.MeshPhysicalMaterial({ color: '#8a4a2c', map: skins.grain, roughness: 0.34, metalness: 0.02, clearcoat: 0.7, clearcoatRoughness: 0.22 })
 	);
 	const trestleWood = owned(new THREE.MeshPhysicalMaterial({ color: '#6a4a33', map: skins.grain, roughness: 0.5, clearcoat: 0.25 }));
-	const barkMat = owned(new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: skins.bark, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.4 }));
-	const horn = owned(new THREE.MeshPhysicalMaterial({ color: '#17110d', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.1 }));
-	const hornPale = owned(new THREE.MeshPhysicalMaterial({ color: '#d8cdb4', roughness: 0.3, clearcoat: 0.8 }));
+	const barkMat = owned(new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: skins.bark, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25 }));
+	// deep crimson silk cord for the bindings, not a flat red
+	const lashing = owned(new THREE.MeshPhysicalMaterial({ color: '#8a1a28', map: skins.cord, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color('#ff8a8a'), sheenRoughness: 0.4 }));
+	const horn = owned(new THREE.MeshPhysicalMaterial({ color: '#1a120d', roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.38 }));
+	const hornPale = owned(new THREE.MeshPhysicalMaterial({ color: '#b9a888', roughness: 0.45, clearcoat: 0.3 }));
 	const silkCord = owned(new THREE.MeshStandardMaterial({ color: '#ffffff', map: skins.cord, roughness: 0.75 }));
-	const lashing = mats.crimsonSilk;
 	const gilt = mats.giltBronze;
 	const groove = owned(new THREE.MeshStandardMaterial({ color: '#1a0c06', roughness: 0.8 }));
 
@@ -349,12 +361,26 @@ export function chunbono(mats: RelicMats): THREE.Group {
 			// out along x, and back along -z faster toward the tip: the drawn limb
 			limb.push(new THREE.Vector3(s * (0.03 + t * SPAN), BOW_Y, BOW_Z - 0.2 * t ** 1.7));
 		}
-		const tall = (t: number) => 0.046 - 0.02 * t;
-		const thick = (t: number) => 0.028 - 0.01 * t;
-		// birch bark on the back, then the horn belly toward the shooter, with a pale horn edge
+		const tall = (t: number) => 0.04 - 0.016 * t;
+		const thick = (t: number) => 0.024 - 0.009 * t;
+		// cherry bark on the back, then the horn belly toward the shooter, with a pale horn edge
 		g.add(mesh(sweptBar(limb, tall, thick, () => 0.002, 3), barkMat));
 		g.add(mesh(sweptBar(limb, (t) => tall(t) * 0.86, (t) => thick(t) * 0.45, (t) => -thick(t) * 0.42, 3), horn));
 		g.add(mesh(sweptBar(limb, (t) => tall(t) * 0.94, () => 0.003, (t) => -thick(t) * 0.12, 3), hornPale));
+		// silk bindings at the limb's working joints (대림), each edged in gilt
+		for (const [a, w] of [
+			[0.18, 0.05],
+			[0.62, 0.035]
+		] as const) {
+			const span = limb.filter((_, i) => Math.abs(i / 30 - a) <= w / 2 + 1e-6);
+			if (span.length < 2) continue;
+			g.add(mesh(sweptBar(span, () => tall(a) * 1.08, () => thick(a) * 1.25, () => -0.002, 4), lashing));
+			for (const e of [span[0], span[span.length - 1]]) {
+				const ring = mesh(new THREE.BoxGeometry(0.004, tall(a) * 1.16, thick(a) * 1.4), gilt, e.x, e.y, e.z - 0.002);
+				ring.rotation.y = s * Math.atan2(0.2 * 1.7 * a ** 0.7, SPAN);
+				g.add(ring);
+			}
+		}
 		// the ear (고자): stiff, lacquered, angled forward and out from the limb's end
 		const end = limb[limb.length - 1];
 		const dir = new THREE.Vector3(s * 0.5, 0, 0.87).normalize();
@@ -373,13 +399,24 @@ export function chunbono(mats: RelicMats): THREE.Group {
 		g.add(mesh(new THREE.BoxGeometry(0.03, 0.03, 0.012), hornPale, end.x + s * 0.01, end.y, end.z - 0.012));
 		tips.push(tip.clone().addScaledVector(dir, -0.006));
 	}
-	// the grip, where the bow goes through the head: horn centre, bound in crimson silk
-	g.add(mesh(new THREE.BoxGeometry(0.1, 0.05, 0.034), horn, 0, BOW_Y, BOW_Z));
-	for (const x of [-0.074, -0.06, -0.046, 0.046, 0.06, 0.074]) {
-		const wrap = mesh(new THREE.BoxGeometry(0.008, 0.056, 0.04), lashing, x, BOW_Y, BOW_Z - 0.003);
+	// the grip, where the bow goes through the head: horn centre, bound in crimson silk cord, gilt at each end
+	g.add(mesh(new THREE.BoxGeometry(0.1, 0.044, 0.03), horn, 0, BOW_Y, BOW_Z));
+	for (const s of [-1, 1]) {
+		const wrapGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.05, 16, 1, false);
+		const wuv = wrapGeo.getAttribute('uv') as THREE.BufferAttribute;
+		for (let i = 0; i < wuv.count; i++) wuv.setXY(i, wuv.getX(i) * 3, wuv.getY(i) * 2);
+		const wrap = mesh(wrapGeo, lashing, s * 0.075, BOW_Y, BOW_Z - 0.003);
+		wrap.rotation.z = Math.PI / 2;
+		wrap.scale.set(1, 1, 0.8);
 		g.add(wrap);
+		for (const x of [0.048, 0.102]) {
+			const ring = mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.004, 16), gilt, s * x, BOW_Y, BOW_Z - 0.003);
+			ring.rotation.z = Math.PI / 2;
+			ring.scale.set(1, 1, 0.8);
+			g.add(ring);
+		}
 	}
-	for (const z of [BOW_Z - 0.03, BOW_Z + 0.03]) g.add(mesh(new THREE.BoxGeometry(W + 0.03, 0.012, 0.01), lashing, 0, BOW_Y, z));
+	for (const z of [BOW_Z - 0.03, BOW_Z + 0.03]) g.add(mesh(new THREE.BoxGeometry(W + 0.03, 0.01, 0.008), gilt, 0, BOW_Y, z));
 
 	/* ---------------- the string, drawn back to the lock and held by its teeth */
 	const nut = new THREE.Vector3(0, H + 0.014, LOCK_Z + 0.022);

@@ -19,6 +19,9 @@ export const PLACE_GEO: Record<string, { at: LonLat; sure: Sure; note?: string }
 	gudeurae: { at: [126.9058, 36.2842], sure: 'record', note: 'The riverbank below Busosan that still bears the name.' },
 	gibeolpo: { at: [126.705, 36.035], sure: 'approx', note: 'Somewhere on the Geum estuary; the old guesses run from Seocheon to Janghang.' },
 	hwangsan: { at: [127.214, 36.205], sure: 'approx', note: 'The Yeonsan plain at Nonsan, the leading reading of Hwangsanbeol.' },
+	usul: { at: [127.429, 36.366], sure: 'approx', note: 'Hoedeok, Daedeok-gu, Daejeon: the usual seat given for Usul County (雨述郡).' },
+	gyejoksan: { at: [127.4466, 36.3923], sure: 'record', note: 'The stone fortress on Gyejoksan, Daedeok-gu, Daejeon.' },
+	yuseong: { at: [127.343, 36.354], sure: 'record', note: 'The Yuseong hot springs, Daejeon.' },
 	geumsansa: { at: [127.0453, 35.7226], sure: 'record', note: 'Geumsansa under Moaksan, Gimje.' },
 	/* —— Surabol (Gyeongju) —— */
 	surabol: { at: [129.2247, 35.8338], sure: 'record', note: 'The palace and tomb quarter of Gyeongju.' },

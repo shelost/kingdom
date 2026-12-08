@@ -91,6 +91,8 @@
 		instrumentsOf,
 		clothingOf,
 		relicsOf,
+		worksOf,
+		makersOf,
 		membersByKingdom,
 		chronological,
 		isSpoilerProfile,
@@ -441,6 +443,9 @@
 				].filter((row) => row.items.length)
 			: []
 	);
+	/** A piece's makers (guild first), and what a guild or a maker made. */
+	let makers = $derived(makersOf(entry));
+	let works = $derived(worksOf(entry.id));
 	let isHwarang = $derived(entry.id === 'hwarang');
 	let orgRoster = $derived(isHwarang ? sortHwarangMembers(orgMembers) : orgMembers);
 	/** A group whose whole roster sits a throne: birth name, reign title, numbered seat. */
@@ -1122,6 +1127,18 @@
 					</dd>
 				</div>
 			{/if}
+			{#each [{ label: 'Made by', items: makers }, { label: 'Works', items: works }].filter((r) => r.items.length) as row (row.label)}
+				<div>
+					<dt>{row.label}</dt>
+					<dd class="pill-row">
+						{#each row.items as made (made.id)}
+							<button type="button" class="pill link-pill" style:--pill={colorOf(made)} onclick={() => onOpen(made.id)}>
+								{nameOf(made)}{#if made.korean}<span class="realm-ko"> · {made.korean}</span>{/if}
+							</button>
+						{/each}
+					</dd>
+				</div>
+			{/each}
 			{#each personOwned as row (row.label)}
 				<div>
 					<dt>{row.label}</dt>

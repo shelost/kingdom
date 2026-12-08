@@ -1517,6 +1517,57 @@ export const PLACES: Record<string, Place> = {
 		blurb: 'The hill fort where King Muyeol stops in 660 and hands the field to his son and Yushin.',
 		aliases: ['Geumdol Fortress', 'Geumdol', '금돌성', '今突城']
 	},
+	usul: {
+		id: 'usul',
+		name: 'Usul (Hanbat)',
+		korean: '우술 (한밭)',
+		hanja: '雨述',
+		x: 324,
+		y: 593,
+		kind: 'city',
+		side: 'baekje',
+		title: 'The county of the big field, on Baekje’s eastern road',
+		blurb: 'Usul County, at the crossing of the roads from Sabi and Ungjin to the Charcoal Pass. The people call the plain Hanbat, the big field. Gyebek was born here; the Ahn have their seat here.',
+		arc: 'Record: the Samguk Sagi’s geography lists Usul County (雨述郡) among Baekje’s lands, with Nosaji (奴斯只縣, Yuseong) and Jiljapo (Jinjam) round it; Silla renamed it Bipung (比豊郡). It lies under modern Daejeon, at Hoedeok in Daedeok-gu. Hanbat (한밭, “big field”) is the native name that Daejeon (大田) puts into characters; when it was first used is not recorded, and the chronicle lets the seventh century use it. Invention: Gyebek’s birth here, and the Ahn clan’s seat.',
+		events: [
+			{ year: 620, label: 'Gyebek is born at Hanbat, in a small house that keeps the hill fort above the field (the chronicle’s).' },
+			{ year: 660, label: 'The Silla army comes over the Charcoal Pass and down past Usul toward Hwangsan.' },
+			{ year: 661, label: 'Silla attacks the restoration armies at Usul fortress (雨述城) (Samguk Sagi).' }
+		],
+		aliases: ['Usul', '우술', '雨述', 'Usul County', '우술군', '雨述郡', 'Hanbat', '한밭', 'Daejeon', '대전', '大田', 'Hoedeok']
+	},
+	gyejoksan: {
+		id: 'gyejoksan',
+		name: 'Gyejoksan Fortress',
+		korean: '계족산성',
+		hanja: '鷄足山城',
+		x: 325,
+		y: 592,
+		kind: 'mountain',
+		side: 'baekje',
+		cityId: 'usul',
+		offMap: true,
+		title: 'The stone fort on Cockspur Mountain above Hanbat',
+		blurb: 'A ring of dressed stone on the ridge east of the big field, looking down the road to the Charcoal Pass. In the chronicle, the fort Gyebek’s house kept, until the clan war that ended it.',
+		arc: 'Record: a stone fortress about 1 km round on Gyejoksan in Daedeok-gu, Daejeon, still standing in long stretches. Excavations date its walls to the Three Kingdoms; whether Baekje or Silla first built them is argued. It is the usual candidate for Usul fortress (雨述城), where the Samguk Sagi has Silla fight the Baekje restoration armies in 661. Invention: Gyebek’s house as its keepers.',
+		aliases: ['Gyejoksan', '계족산', '계족산성', '鷄足山城', 'Cockspur Mountain', 'Usul fortress', '우술성', '雨述城']
+	},
+	yuseong: {
+		id: 'yuseong',
+		name: 'Yuseong Hot Spring',
+		korean: '유성 온천',
+		hanja: '儒城',
+		x: 322,
+		y: 593,
+		kind: 'river',
+		side: 'baekje',
+		cityId: 'usul',
+		offMap: true,
+		title: 'Where the crane bathed its wing',
+		blurb: 'A hot spring on the west of the big field. A mother whose son came home wounded from the Silla war saw a crane hold its hurt wing in the warm water, and bathed her son there until he healed.',
+		arc: 'Record: Yuseong was Baekje’s Nosaji County (奴斯只縣) in the Samguk Sagi’s geography; its hot spring is still the best known in central Korea. Legend: the crane story above, told in Daejeon as a tale of the Baekje–Silla wars. Invention: its use in the chronicle.',
+		aliases: ['Yuseong', '유성', '儒城', 'Yuseong hot spring', '유성온천', 'Nosaji', '노사지', '奴斯只', 'crane spring']
+	},
 	tanhyeon: {
 		id: 'tanhyeon',
 		name: 'Charcoal Pass',

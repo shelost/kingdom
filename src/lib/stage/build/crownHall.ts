@@ -13,6 +13,7 @@ import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairp
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
+import { dragonBrick, landscapeBrick } from './relicBaekjeTiles';
 import { crimsonWarrant } from './relicUnderworld';
 import { dokkaebiGamtu } from './attireHats';
 import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
@@ -504,7 +505,44 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'Buyeo National Museum · National Treasure 287',
 		note: 'Found in 1993 in the mud of a workshop tank at the Neungsan-ri temple site. A dragon rears out of the waves with a lotus bud in its mouth: that is the bowl. The lid is the mountain of the immortals, seventy-four peaks in five tiers with five musicians seated among the highest, and the smoke leaves by holes hidden behind the ridges. A phoenix stands on the summit with a pearl under its chin.',
 		yaw: 0.3,
-		make: incenseBurner
+		make: incenseBurner,
+		story: 'Made by the Founders’ Guild, under its master Baek Yeonsu (the chronicle’s). In 660, with Sabi burning, he sinks it in the mud of his own workshop tank.'
+	},
+	{
+		id: 'sansumunjeon',
+		unique: true,
+		nation: 'baekje',
+		category: 'gold',
+		mount: 'easel',
+		en: 'Baekje landscape brick',
+		ko: '백제 산수문전',
+		status: 'excavated',
+		date: '7th century, Sabi period',
+		size: '29 cm square, 4 cm thick',
+		where: 'Buyeo National Museum · Treasure 343 (Oe-ri, Gyuam-myeon, Buyeo, found 1937)',
+		note: 'A brick pressed from a mould and fired grey: three ranks of round-topped hills with pines on their crests, rocks and rippling water below, scrolling clouds above, and at the foot of the hills a pavilion with a monk walking to it. One of the first landscapes in Korean art, made to be walked on.',
+		look: ['Each hill is a dome of stacked scallops, ridged inside', 'Pines on the crests, tier on tier of needles', 'The pavilion and the walking monk, low on the left'],
+		story: 'Made by the Tile Masters under Manamun (the chronicle’s). The floors of Sabi are laid with them.',
+		yaw: 0.18,
+		make: landscapeBrick
+	},
+	{
+		id: 'banryongmunjeon',
+		unique: true,
+		nation: 'baekje',
+		category: 'gold',
+		mount: 'easel',
+		en: 'Baekje coiled-dragon brick',
+		ko: '백제 반룡문전',
+		status: 'excavated',
+		date: '7th century, Sabi period',
+		size: '29 cm square, 4 cm thick',
+		where: 'Buyeo National Museum (Oe-ri, Gyuam-myeon, Buyeo, found 1937)',
+		note: 'From the same find as the landscape: inside a ring of pearls a dragon coils on itself, head turned back over its shoulder, jaws open, its four legs flung out with flames streaming from them. A quarter-ring of pearls fills each corner, so four bricks laid together make a full ring where they meet.',
+		look: ['The head turned back over the coil', 'Three claws on each foot', 'Quarter-rings of pearls in the corners: four bricks make a circle'],
+		story: 'Made by the Tile Masters under Manamun (the chronicle’s).',
+		yaw: -0.18,
+		make: dragonBrick
 	},
 
 	/* -------------------------------------------------- ritual bronze and clay */
@@ -701,7 +739,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		size: 'About 82 cm',
 		where: 'The chronicle’s placement. The sword itself is the dragon ring sword from the tomb of King Muryeong (용봉문 환두대도, Gongju National Museum)',
 		note: 'A single dragon’s head on a short neck fills a plain ring; the grip is wound in gold and silver wire by turns, between two gilt bands of tortoise-shell cells with a phoenix in each. The real sword lay at King Muryeong’s left side when he was buried in 525 and stayed in the tomb until 1971. No sword of Gyebek survives and no record describes one. The chronicle puts the finest Baekje blade that does survive in the hand of the last Baekje general, as a royal sword of the old kings handed down to the man who dies for the house, and calls it the Phoenix blade (봉검) for the phoenixes on its grip.',
-		story: 'Gyebek wears it at Hwangsanbeol in 660. It is the sword he has already used at home, on his wife and children, so that they would not be taken alive.',
+		story: 'Made by the Sword Guild of Baekje; its master Gwangmo re-hilts it for Gyebek before Hwangsan (the chronicle’s). Gyebek wears it at Hwangsanbeol in 660. It is the sword he has already used at home, on his wife and children, so that they would not be taken alive.',
 		yaw: 0.08,
 		make: muryeongSword,
 		sheath: (m) => namedRingSheath(m, 'muryeong'),
@@ -727,7 +765,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		board: '/obj_chiljido.png',
 		make: sevenBranchedSword,
 		look: ['Each branch is a hook: out at a right angle, then up, ending in a blunt point', 'Left and right branches are staggered, never opposite', 'A bright bevel runs round every edge, branches included', 'Gold characters between two ruled gold lines on both faces; lost characters are flecks', 'Black lacquer hilt, gold collar and cap, a small gold seven-branched sword on the grip'],
-		story: 'Geunchogo’s crown prince Geungusu has it forged in 369 for the king of Wa. It was never meant to cut: it is a patent of alliance.'
+		story: 'Made by the Sword Guild of Baekje (the chronicle’s). Geunchogo’s crown prince Geungusu has it forged in 369 for the king of Wa. It was never meant to cut: it is a patent of alliance.'
 	},
 	{
 		id: 'gesomun-swords',
@@ -1615,9 +1653,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '7th century',
 		size: 'Bow about 1.4 m across; stock about 1 m',
 		where: 'Samguk Sagi 6, King Munmu, year 9 (669): the Tang emperor sends for the crossbow master Gu Jincheon (仇珍川) and asks why a crossbow that shoots a thousand paces in Silla shoots thirty in Chang’an. No Silla crossbow survives: the bow, stock and trestle are drawn from the heavy crossbows of the age, the bronze lock from the Han-type trigger mechanisms',
-		note: 'A heavy crossbow laid on its own trestle. The bow is wood, horn and sinew, with black horn ears, lashed into the head of a metre-long stock; a bronze lock is set into the stock with two teeth to hold the string, a sight, and a trigger hanging below; a long bolt lies in the groove. The record does not give its form, only its range, and that is what it is named for. A thousand paces of the Tang is nearly a kilometre and a half; the name 천보노 is a modern one, made from the record’s own words (射一千步).',
+		note: 'A heavy crossbow laid on its own trestle. The bow is a Korean horn bow made big: black horn on the belly, cherry bark on the back, bound in crimson silk at the grip and the working joints, the limbs sweeping back toward the shooter and the ears turning forward. It goes through the head of a metre-long stock of lacquered wood with gilt furniture and silver inlay; a bronze lock is set into the stock with two teeth to hold the string, a sight, and a trigger hanging below; a long bolt lies in the groove. The record does not give its form, only its range, and that is what it is named for. A thousand paces of the Tang is nearly a kilometre and a half; the name 천보노 is a modern one, made from the record’s own words (射一千步).',
 		look: ['The bronze lock: two teeth hold the string, the trigger drops them', 'A composite bow, recurved at the ears', 'The bolt’s iron head, square, to punch through armour'],
-		story: 'The one weapon Silla would not give its ally. Gu Jincheon built one for the emperor that flew thirty paces, then sixty with Silla wood, blamed the damp of the sea crossing, and took the secret with him.',
+		story: 'Made by Gu Jincheon, Chunchu’s friend and the maker of all Silla’s weapons. The one weapon Silla would not give its ally. Gu Jincheon built one for the emperor that flew thirty paces, then sixty with Silla wood, blamed the damp of the sea crossing, and took the secret with him.',
 		yaw: 0.5,
 		make: chunbono
 	},

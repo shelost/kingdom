@@ -599,6 +599,11 @@ export interface Person {
 	owners?: string[];
 	/** Wiki roster heading for `owners` — defaults to “Owners” (animals: “Rider”, “Guided”). */
 	ownersLabel?: string;
+	/**
+	 * Who made it: a guild (`guild-sword`) and/or a maker (`gujincheon`), guild first. Shown as “Made by”
+	 * on the piece, and as “Works” on the maker’s page (`worksOf` in wiki.ts).
+	 */
+	madeBy?: string[];
 	/** Group profiles: split the wiki Members grid into bands by each member’s kingdom. */
 	rosterBy?: 'kingdom';
 	/** Chart layout hint (people nodes that appear on the relationship graph). */
@@ -2419,6 +2424,132 @@ export const PEOPLE: Person[] = [
 			{ year: 669, where: 'Chang’an', label: 'With Silla wood, sixty. He blames the sea air, is threatened, and keeps the secret.' }
 		],
 		aliases: ['Gu Jincheon', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
+	},
+	{
+		id: 'gwangmo',
+		gender: 'm',
+		name: 'Gwangmo',
+		korean: '광모',
+		hanja: '光毛',
+		kingdom: 'baekje',
+		born: 598,
+		bornApprox: true,
+		bornInvented: true,
+		died: 660,
+		diedInvented: true,
+		title: 'Guildmaster of the Sword Guild (도부 공장)',
+		epithet: 'The Hundred Folds',
+		orgs: ['royalguilds', 'guild-sword'],
+		tagline: 'He folds the iron a hundred times, and he has never once been thanked by a clan.',
+		nature: 'Invention, all of him. A commoner raised by the crown, so he owes the Eight Clans nothing and lets them know it. Slow, enormous, burnt up both forearms, gentle with apprentices and rude to ministers. He thinks a sword is a sentence that has to be true at both ends. He likes Gyebek, who also owes the clans nothing.',
+		voice: 'Slow and plain. Few words, heavy ones; talks about iron as if it were alive and about nobles as if they were weather. Korean: 하게체 to the young and to soldiers, a stiff 하오체 to the clans, 하십시오체 only to the king.',
+		arc: 'Invention: master of Baekje’s Sword Guild in the reign of Euija, in the line of the smiths who made the Seven-Branched Sword. He keeps the old dragon-and-phoenix sword of the kings in repair, and before Hwangsan in 660 he re-hilts it for Gyebek. When Sabi falls he is not found.',
+		events: [
+			{ year: 650, where: 'Sabi, the forges under Busosan', label: 'Master of the Sword Guild.' },
+			{ year: 660, where: 'Sabi', label: 'Re-hilts the Phoenix blade for Gyebek before Hwangsan.' }
+		],
+		aliases: ['Gwangmo', '광모', '光毛', 'the swordsmith', 'master of the Sword Guild']
+	},
+	{
+		id: 'baekyeonsu',
+		gender: 'm',
+		name: 'Baek Yeonsu',
+		korean: '백연수',
+		hanja: '白延須',
+		kingdom: 'baekje',
+		born: 605,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Founders (노반 공장)',
+		orgs: ['royalguilds', 'guild-founders'],
+		family: [{ id: 'baekmaesun', role: 'Grandfather' }],
+		tagline: 'Grandson of the man who crowned Japan’s first pagoda. He cast a mountain in one pour.',
+		nature: 'Invention. Fastidious, devout, a little vain. He thinks the incense burner is the best thing anyone in the world has made, and he may be right.',
+		arc: 'Invention: grandson of Baek Maesun (record, 588) and master of the Founders under Euija. The chronicle gives him the incense burner. In 660, with Sabi burning, he sinks it in the mud of his own workshop tank, where it waits thirteen hundred years.',
+		events: [{ year: 660, where: 'Neungsan-ri, the founders’ tank', label: 'Buries the incense burner in the mud so Tang will not take it.' }],
+		aliases: ['Baek Yeonsu', '백연수', '白延須', 'master founder']
+	},
+	{
+		id: 'baekmaesun',
+		gender: 'm',
+		name: 'Baek Maesun',
+		korean: '백매순',
+		hanja: '白昧淳',
+		kingdom: 'baekje',
+		title: 'Master of pagoda finials (노반박사), of the rank jangdeok',
+		orgs: ['royalguilds', 'guild-founders'],
+		tagline: 'Sent to Yamato in 588 to put the crown on its first pagoda.',
+		arc: 'Record: the Nihon Shoki names the jangdeok Baek Maesun (將德 白昧淳), master of pagoda finials (鑪盤博士), among the Baekje craftsmen sent to Yamato in 588 to build Asuka-dera (Hōkō-ji). Invention: grandfather of Baek Yeonsu.',
+		events: [{ year: 588, where: 'Yamato', label: 'Sent with the temple-builders to raise Asuka-dera.' }],
+		aliases: ['Baek Maesun', '백매순', '白昧淳']
+	},
+	{
+		id: 'manamun',
+		gender: 'm',
+		name: 'Manamun',
+		korean: '마나문',
+		hanja: '麻奈文',
+		kingdom: 'baekje',
+		born: 610,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Tile Masters (와박사 공장)',
+		orgs: ['royalguilds', 'guild-tile'],
+		tagline: 'He fires mountains, dragons and pines into squares of grey clay, and walks on them.',
+		nature: 'Invention. Quiet, funny, a gambler. He draws on everything, including other people’s letters.',
+		arc: 'Invention: heir of the tile master Manamunno (record, 588) and master of the Tile Masters under Euija. The chronicle gives him the patterned bricks of Oe-ri, the landscape and the coiled dragon.',
+		events: [{ year: 650, where: 'Sabi', label: 'Fires the landscape bricks and the coiled-dragon bricks.' }],
+		aliases: ['Manamun', '마나문', '麻奈文', 'the tile master']
+	},
+	{
+		id: 'abiji',
+		gender: 'm',
+		name: 'Abiji',
+		korean: '아비지',
+		hanja: '阿非知',
+		kingdom: 'baekje',
+		title: 'Guildmaster of the Builders (사공부 공장)',
+		orgs: ['royalguilds', 'guild-builders'],
+		tagline: 'Silla asked Baekje for a pagoda. He built it nine storeys high, and dreamed it would fall.',
+		nature: 'The record gives a name, a commission and a dream; the rest is the chronicle’s. A builder who works for whoever pays and grieves for whoever loses.',
+		arc: 'Record (Samguk Yusa 3, Hwangnyongsa nine-storey pagoda): Silla, on the advice of Jajang, asked Baekje for a master builder, and Abiji came with two hundred workmen. The day the main pillar went up he dreamed his own country was falling, and stopped work; an old monk and a giant came out of the hall and raised the pillar, and he finished it. It stood from 645 until the Mongols burned it in 1238. Invention: master of the Builders’ Guild.',
+		events: [{ year: 645, where: 'Hwangnyong Temple, Surabol', label: 'Finishes the nine-storey wooden pagoda for Silla.' }],
+		aliases: ['Abiji', '아비지', '阿非知', 'Abiji of Baekje']
+	},
+	{
+		id: 'mojin',
+		gender: 'f',
+		name: 'Mojin',
+		korean: '모진',
+		hanja: '毛津',
+		kingdom: 'baekje',
+		born: 612,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmistress of the Silk Guild (주부 공장)',
+		orgs: ['royalguilds', 'guild-silk'],
+		tagline: 'She decides what colour power is, and charges for it.',
+		nature: 'Invention. Elegant, merciless about a seam, the only guildmaster who dines with clan ladies, and the one who knows every family’s debts from what they order.',
+		arc: 'Invention: the mistresses of the Silk Guild take the name Mojin after the seamstress Jinmojin, sent to Yamato in 403 (record). This Mojin dresses Euija’s forty-one new princes in purple for the Assembly of 655, in one season.',
+		events: [{ year: 655, where: 'Sabi', label: 'Dresses forty-one princes in purple in one season.' }],
+		aliases: ['Mojin', '모진', '毛津', 'the silk mistress']
+	},
+	{
+		id: 'insa',
+		gender: 'm',
+		name: 'Insa',
+		korean: '인사',
+		hanja: '因斯',
+		kingdom: 'baekje',
+		born: 615,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Painters (화부 공장)',
+		orgs: ['royalguilds', 'guild-painters'],
+		tagline: 'The gods of Yamato have his family’s faces.',
+		nature: 'Invention. Dreamy and exact. Paints gods from the dancers of Sabi and will not say which.',
+		arc: 'Invention: descended from the painter Insaraa, sent to Yamato in 463 (record), and master of the Painters under Euija.',
+		aliases: ['Insa', '인사', '因斯', 'the painter']
 	},
 	{
 		id: 'jayi',
@@ -8132,10 +8263,11 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Extremely direct, simple, minimal words, and somewhat autistic in the way he listens. Gyebek answers exactly the question asked and stops: a number, a yes, a name, one short sentence. He takes words literally, misses or ignores flattery, hints and irony, and says plainly when he cannot follow (“I have never learned to read a face.”). He asks only for facts (“How many days.”) and would rather repeat the same words than find nicer ones. No metaphors, jokes, rhetorical questions or speeches. Feeling arrives late and flat, as a plain statement, and silence is a valid reply. Korean: plain 합쇼체 upward (예. 아닙니다. 며칠입니까.), short 하오체 to equals and enemies, no slang and no flourishes. English stays that short. If a borrowed word is unavoidable it is Greek-rooted, and it does not buy him a second sentence. The only books he will quote are a sutra or the Spring and Autumn, one line, then he stops. He does not quote Tang.',
 		personality: ['extremely direct', 'simple', 'minimal words', 'somewhat autistic', 'literal listener', 'epitome of focus', 'loyal to duty'],
-		arc: 'The last child of a house purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and the elders still running the feud, and kills them. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
+		arc: 'Born at Hanbat, the big field of Usul County (today’s Daejeon), the last child of a small house that kept the stone fort on Gyejoksan and was purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and the elders still running the feud, and kills them. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
 		blade: 'Single-edged phoenix blade — curved like an eastern sword, phoenix on the ring pommel; one side only, as he is.',
 		swordImage: '/sword_lotus.png',
 		events: [
+			{ year: 620, where: 'Hanbat (Usul County)', label: 'Born under Gyejoksan, in a house that will not last the decade (the chronicle’s).' },
 			{ year: 632, label: 'Named by the crown prince Euija.' },
 			{ year: 655, label: 'Clans exile him to Tamla while Euija mourns; Euija learns and rages.' },
 			{ year: 660, label: 'Returns from Tamla. Finds Sunchung dead, Hungsu posted. Kills Elder Satek and Elder Yunbi. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.' }
@@ -13955,27 +14087,168 @@ export const CONCEPTS: Person[] = [
 		entity: 'organization',
 		kingdom: 'baekje',
 		title: 'The makers of Baekje',
-		tagline: 'Smiths, carpenters, tile masters, founders and weavers: the workshops that build other kingdoms’ temples and keep their own king’s secrets.',
+		tagline: 'Six royal guilds, one family’s monopoly: the swords, bronzes, tiles, temples, silks and paintings the whole sea wants and only Baekje can make.',
 		ideology: 'Craft as statecraft',
-		ideologyNote: 'Silla makes officers in the Hwarang yard, Goguryeo makes scholars in the Taehak. Baekje makes things, and sells, sends and gives them until the whole sea owes it.',
-		nature: 'Not a school and not a brotherhood: a ladder of workshops under the palace at Sabi, from the boy who sweeps the forge floor to the master (공장, 工匠) whose mark goes on the king’s gifts. Each shop keeps its own secrets, the glaze, the temper, the joint without a nail, and sells them to no one. Its masters are lent abroad the way Silla lends hostages. They build the temples of Yamato and the tallest pagoda in Silla, and they come home richer than ministers.',
-		arc: 'Record: the Zhou Shu (636) lists Baekje’s twenty-two offices, and among them are a department of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, a master founder, tile masters and a painter, who built Asuka-dera. The Samguk Yusa says the Baekje master Abiji led two hundred workmen raising Silla’s nine-storey pagoda at Hwangnyong Temple in 645. The stone pagoda of Mireuksa (639), the gilt-bronze incense burner found at Neungsan-ri, and the Seven-Branched Sword kept at Isonokami are their kind of work. Invention: the chronicle gathers these offices into one guild with one name and one ladder, and makes it Baekje’s answer to the Hwarang and the Taehak. Silla’s Gu Jincheon learns what he can from its masters, and Silla’s pagoda is a Baekje pagoda.',
+		ideologyNote: 'Think of the chaebol of modern Korea, or the fame of Japanese craftsmanship today. A handful of houses hold the trade, the court backs them, and the name on the work is worth more than the work.',
+		nature: 'Baekje’s superpower is its hands. The Royal Guilds are a ladder of workshops under the palace at Sabi, from the boy who sweeps the forge floor to the guildmaster (공장, 工匠) whose mark goes on the king’s gifts. There are six: the Sword Guild, the Founders, the Tile Masters, the Builders, the Silk Guild and the Painters. Each keeps its own secrets (the temper, the glaze, the joint without a nail) and sells them to no one. Like the chaebol, they are an oligopoly with royal backing: high craft and fine art at once, a few houses that own the trade, the court’s money behind them and the court’s door open to them.\n\nThey are also the one part of Baekje the royal Buyeo house truly holds. Everywhere else the king must bargain with the Eight Great Clans: for land, for soldiers, for the vote on Deer Rock. The guilds answer to the palace alone. Their masters are commoners and foreigners’ grandsons, raised by the king and owing the clans nothing, and their work is the gift no clan can give. Baekje lends its masters abroad the way Silla lends hostages. They build the temples of Yamato and the tallest pagoda in Silla, and they come home richer than ministers.',
+		arc: 'Record: the Zhou Shu (636) lists Baekje’s twenty-two offices, among them departments of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, a master founder (노반박사 백매순), four tile masters and a painter (백가), who built Asuka-dera; in 463 a Baekje painter, Insaraa, and in 403 a seamstress, Jinmojin, had gone the same way. The Samguk Yusa says the Baekje master Abiji led two hundred workmen raising Silla’s nine-storey pagoda at Hwangnyong Temple in 645. The stone pagoda of Mireuksa (639), the gilt-bronze incense burner found at Neungsan-ri, the patterned tiles of Oe-ri and the Seven-Branched Sword kept at Isonokami are their kind of work.\n\nInvention: the chronicle gathers these offices into six guilds under one name, gives each a guildmaster in the 650s, makes them the crown’s own estate against the Eight Clans, and says who made what. Silla’s Gu Jincheon learns what he can from their masters, and Silla’s greatest pagoda is a Baekje pagoda.',
 		events: [
+			{ year: 369, label: 'The Sword Guild forges the Seven-Branched Sword for the king of Wa.' },
 			{ year: 588, label: 'Temple carpenters, a founder, tile masters and a painter sail to Yamato.' },
 			{ year: 639, label: 'The stone pagoda of Mireuksa rises for King Mu.' },
 			{ year: 645, label: 'Abiji and two hundred workmen raise Hwangnyong’s nine storeys for Silla.' },
-			{ year: 660, label: 'Sabi falls; the masters are carried off to the conquerors’ workshops.' }
+			{ year: 660, label: 'Sabi falls; the masters are carried off to the conquerors’ workshops, or bury their work in the mud.' }
 		],
 		orgChart: [
-			{ id: 'euija', role: 'King · patron', reportsTo: null },
-			{ id: '_guild-master', role: '공장 · Master of the Guilds', reportsTo: 'euija' },
-			{ id: '_guild-wood', role: '목부 · Wood: temples and palaces', reportsTo: '_guild-master' },
-			{ id: '_guild-blade', role: '도부 · Blades and armour', reportsTo: '_guild-master' },
-			{ id: '_guild-tile', role: '와박사 · Tile masters', reportsTo: '_guild-master' },
-			{ id: '_guild-founder', role: '노반박사 · Founders of bronze and gold', reportsTo: '_guild-master' },
-			{ id: '_guild-silk', role: '주부 · Silk and dye', reportsTo: '_guild-master' }
+			{ id: 'euija', role: 'King · patron and owner', reportsTo: null },
+			{ id: 'guild-sword', role: '도부 · Sword Guild', reportsTo: 'euija' },
+			{ id: 'guild-founders', role: '노반 · Founders’ Guild', reportsTo: 'euija' },
+			{ id: 'guild-tile', role: '와박사 · Tile Masters', reportsTo: 'euija' },
+			{ id: 'guild-builders', role: '사공부 · Builders’ Guild', reportsTo: 'euija' },
+			{ id: 'guild-silk', role: '주부 · Silk Guild', reportsTo: 'euija' },
+			{ id: 'guild-painters', role: '화부 · Painters’ Guild', reportsTo: 'euija' },
+			{ id: 'gwangmo', role: '공장 · Sword Guild', reportsTo: 'guild-sword' },
+			{ id: 'baekyeonsu', role: '공장 · Founders', reportsTo: 'guild-founders' },
+			{ id: 'manamun', role: '공장 · Tile Masters', reportsTo: 'guild-tile' },
+			{ id: 'abiji', role: '공장 · Builders', reportsTo: 'guild-builders' },
+			{ id: 'mojin', role: '공장 · Silk Guild', reportsTo: 'guild-silk' },
+			{ id: 'insa', role: '공장 · Painters', reportsTo: 'guild-painters' }
 		],
-		aliases: ['Royal Guilds', 'the Royal Guilds', 'Gongbang', '공방', '궁중공방', 'Gongjang', '공장', '工匠', 'guildmasters']
+		aliases: ['Royal Guilds', 'the Royal Guilds', 'Gongbang', '공방', '궁중공방', 'Gongjang', '공장', '工匠', 'guildmasters', 'Baekje guilds', 'the guilds']
+	},
+	{
+		id: 'guild-sword',
+		name: 'The Sword Guild',
+		korean: '도부',
+		hanja: '刀部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#8f9aa6',
+		title: 'Royal Guild of blades and armour',
+		tagline: 'Iron folded a hundred times. Gold hammered into the line.',
+		nature: 'The oldest and proudest of the six. The Sword Guild makes the king’s blades and the gifts that blades become: ring-pommel swords with dragons and phoenixes in the ring, armour of laced scales, the iron that goes abroad as a treaty. Its boast is in the Seven-Branched Sword’s own words, 百練, a hundred times forged. Its forges stand below Busosan, where the river cools the quench.',
+		arc: 'Record: a department of blades (刀部) is among Baekje’s twenty-two offices in the Zhou Shu. The Seven-Branched Sword, inscribed as made of hundred-times-forged iron in 369 for the king of Wa, survives at Isonokami Shrine; King Muryeong’s dragon-and-phoenix ring sword survives from his tomb. Invention: that one guild made both, and that its master in the 650s is Gwangmo.',
+		events: [
+			{ year: 369, label: 'Forges the Seven-Branched Sword for the king of Wa.' },
+			{ year: 525, label: 'The dragon-and-phoenix ring sword goes into King Muryeong’s tomb. The chronicle’s Phoenix blade is its twin.' },
+			{ year: 660, label: 'Gwangmo re-hilts the Phoenix blade for Gyebek before Hwangsan.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'gwangmo', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Sword Guild', 'the Sword Guild', '도부', '刀部', 'Baekje Sword Guild', 'department of blades']
+	},
+	{
+		id: 'guild-founders',
+		name: 'The Founders’ Guild',
+		korean: '노반',
+		hanja: '鑪盤',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#b08d3a',
+		title: 'Royal Guild of bronze and gold',
+		tagline: 'They cast the mountain of the immortals in one pour.',
+		nature: 'Casters of bronze and workers of gold: temple bells, the finials of pagodas (노반, the dish at a pagoda’s top, gives the guild its name), gilt-bronze Buddhas, crown ornaments, and the incense burner. Their secret is the lost wax and the gilding: mercury and gold painted on and burnt off, so the bronze comes out of the fire as gold.',
+		arc: 'Record: the Nihon Shoki names a 노반박사 (鑪盤博士), master of pagoda finials, among the Baekje craftsmen sent to Yamato in 588: the jangdeok Baek Maesun (白昧淳). The gilt-bronze incense burner of Baekje was found in 1993 in a workshop pit at the Neungsan-ri temple site, beside the royal tombs at Buyeo. Invention: the guild under one name, its master Baek Yeonsu as Baek Maesun’s grandson, and that the burner is its work.',
+		events: [
+			{ year: 588, label: 'Baek Maesun sails to Yamato to crown the pagoda of Asuka-dera.' },
+			{ year: 660, label: 'With Sabi burning, the founders sink the incense burner in the mud of their own tank.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'baekyeonsu', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Founders’ Guild', 'Founders Guild', 'the Founders', '노반', '노반박사', '鑪盤博士', 'bronze casters', 'Baekje founders']
+	},
+	{
+		id: 'guild-tile',
+		name: 'The Tile Masters',
+		korean: '와박사',
+		hanja: '瓦博士',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#a4724e',
+		title: 'Royal Guild of tiles and patterned bricks',
+		tagline: 'A landscape in a square of clay, fired grey, laid underfoot.',
+		nature: 'Roof tiles with lotus faces, ridge-end owls, and the patterned bricks that floor and face the halls of Sabi: mountains and pines, dragons coiled in a ring, phoenixes, ghouls with a belt of flame. They are what Baekje walked on. Their secret is the mould and the reduction kiln, which fires the clay a smoky blue-grey no other kingdom matches.',
+		arc: 'Record: the Nihon Shoki names four tile masters (瓦博士) among the Baekje craftsmen of 588: Manamunno, Yanggwimun, Neunggwimun and Seokmajemi. In 1937 eight kinds of patterned brick, with landscapes, dragons, phoenixes and demon faces, were found at a temple site at Gyuam-myeon, Oe-ri, Buyeo; they are of the seventh century. Invention: the guild under one name, its master Manamun as Manamunno’s heir, and that the Oe-ri bricks are its work.',
+		events: [
+			{ year: 588, label: 'Four tile masters sail to Yamato and roof Asuka-dera.' },
+			{ year: 650, label: 'The patterned bricks of the landscape and the coiled dragon are fired for a temple at Sabi.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'manamun', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Tile Masters', 'the Tile Masters', 'Tile Guild', '와박사', '瓦博士', 'Baekje tile masters']
+	},
+	{
+		id: 'guild-builders',
+		name: 'The Builders’ Guild',
+		korean: '사공부',
+		hanja: '司空部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#6e5a44',
+		title: 'Royal Guild of temple carpenters and masons',
+		tagline: 'Wood without a nail. Stone cut like wood.',
+		nature: 'Temple carpenters (사공, 寺工) and masons. They raise halls and pagodas, wooden ones in nine storeys and stone ones that copy wood beam by beam, and they are lent abroad more than any other guild. A Baekje pagoda stands in the capital of every kingdom that can pay for one.',
+		arc: 'Record: a department of works (司空部) is among Baekje’s offices in the Zhou Shu. The Nihon Shoki names Baekje temple carpenters (寺工) Taeryang Mita and Mun’ga Goja among the craftsmen of 588. The Samguk Yusa says Silla asked Baekje for a master to raise the nine-storey wooden pagoda at Hwangnyong Temple, and the master Abiji came with two hundred workmen; it was finished in 645. The west stone pagoda of Mireuksa (639) and the five-storey pagoda of Jeongnimsa still stand. Invention: the guild under one name, with Abiji as its master.',
+		events: [
+			{ year: 588, label: 'Temple carpenters sail to Yamato and frame Asuka-dera.' },
+			{ year: 639, label: 'The stone pagoda of Mireuksa is raised for King Mu and his queen.' },
+			{ year: 645, label: 'Abiji raises Hwangnyong’s nine storeys for Silla.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'abiji', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Builders’ Guild', 'Builders Guild', 'the Builders', '사공부', '司空部', '사공', '寺工', 'temple carpenters', 'Baekje masons']
+	},
+	{
+		id: 'guild-silk',
+		name: 'The Silk Guild',
+		korean: '주부',
+		hanja: '綢部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#8a3a5a',
+		title: 'Royal Guild of silk, dye and the needle',
+		tagline: 'Purple for the six top ranks, crimson for the next, blue below. They decide what colour power is.',
+		nature: 'Weavers, dyers and seamstresses. The Silk Guild makes the court’s robes in the colours the law sets for each rank, the king’s purple and the crimson sleeves, and the banners. Its secret is the dye: the purple and the safflower red that hold after a hundred washings. It is the one guild whose masters are women.',
+		arc: 'Record: a department of silk (綢部) is among Baekje’s offices in the Zhou Shu. The Nihon Shoki says that in 403 Baekje sent Yamato a seamstress, Jinmojin (眞毛津), whose line became the seamstresses’ corporation there (衣縫部). The Zhou Shu and Book of Sui give the colours of Baekje’s court ranks. Invention: the guild under one name, its mistresses taking the name Mojin after the seamstress of 403, and Mojin of the 650s.',
+		events: [
+			{ year: 403, label: 'The seamstress Jinmojin sails to Yamato and founds a line of needlewomen there.' },
+			{ year: 655, label: 'Dresses forty-one new princes in purple for the Assembly, in one season.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'mojin', role: '공장 · Guildmistress', reportsTo: 'euija' }
+		],
+		aliases: ['Silk Guild', 'the Silk Guild', '주부', '綢部', 'seamstresses', 'Baekje weavers', 'dyers']
+	},
+	{
+		id: 'guild-painters',
+		name: 'The Painters’ Guild',
+		korean: '화부',
+		hanja: '畫部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#3f6f73',
+		title: 'Royal Guild of painters',
+		tagline: 'They paint the temples, the tombs and the lacquer, and the gods look like them.',
+		nature: 'Painters of temple walls, tomb ceilings, lacquer and banners. They give Baekje’s gods and Buddhas their faces, soft and smiling, and lend the same faces abroad. Their secret is pigment: cinnabar, malachite, lapis, and the gold leaf they lay over lacquer.',
+		arc: 'Record: the Nihon Shoki says a Baekje painter of the painters’ corporation (畫部), Insaraa (因斯羅我), went to Yamato in 463, and names the painter Baekga (白加) among the craftsmen of 588. The four guardians on the walls of the Neungsan-ri tomb are painted in the Baekje way. Invention: the guild under one name, and its master Insa as Insaraa’s descendant.',
+		events: [
+			{ year: 463, label: 'The painter Insaraa sails to Yamato.' },
+			{ year: 588, label: 'The painter Baekga sails to Yamato with the temple-builders.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'insa', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Painters’ Guild', 'Painters Guild', 'the Painters', '화부', '畫部', 'Baekje painters']
 	},
 	{
 		id: 'highsummit',
@@ -15554,7 +15827,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'One of the eight sleeves on Deer Rock.',
-		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes.',
+		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes. Their seat is Usul, the big field of Hanbat (today’s Daejeon), astride the eastern road to the Charcoal Pass. Invention, house and seat both: the Ahn are not among the eight surnames the Chinese histories give.',
 		aliases: ['Ahn', '안', 'Ahn clan']
 	},
 	{

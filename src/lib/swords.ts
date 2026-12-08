@@ -36,6 +36,8 @@ export interface SwordDef {
 	arc?: string;
 	events?: LifeEvent[];
 	aliases?: string[];
+	/** Guild and/or maker ids, guild first. */
+	madeBy?: string[];
 }
 
 export const SWORD_DEFS: SwordDef[] = [
@@ -164,10 +166,11 @@ export const SWORD_DEFS: SwordDef[] = [
 		name: 'Phoenix blade',
 		korean: '봉검',
 		owners: ['gyebek'],
+		madeBy: ['guild-sword', 'gwangmo'],
 		kingdom: 'baekje',
 		swordImage: '/sword_lotus.png',
 		tagline: 'Single-edged phoenix blade — straight, held backwards along the forearm, phoenix on the ring pommel; one side only, as he is.',
-		arc: 'Gyebek’s phoenix blade — single-edged, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages. INVENTION: no sword of Gyebek survives. In the relic hall it is modelled on the dragon-and-phoenix ring sword buried with King Muryeong in 525, a royal blade of the old kings handed down to the last general.',
+		arc: 'Gyebek’s phoenix blade — single-edged, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages. INVENTION: no sword of Gyebek survives. In the relic hall it is modelled on the dragon-and-phoenix ring sword buried with King Muryeong in 525, a royal blade of the old kings handed down to the last general. The Sword Guild made it; its master Gwangmo re-hilts it for Gyebek before Hwangsan.',
 		aliases: ['Gyebek’s sword', '계백의 검']
 	},
 
@@ -324,6 +327,7 @@ export function toSwordPerson(s: SwordDef): Person {
 		arc: s.arc,
 		events: s.events,
 		owners: s.owners,
+		madeBy: s.madeBy,
 		swordImage: s.swordImage,
 		avatar: s.swordImage,
 		aliases: [...new Set(aliases)]

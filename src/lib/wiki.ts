@@ -2489,6 +2489,16 @@ function ownedProfilesOf(personId: string, entity: Person['entity']): Person[] {
 	).sort(compareWikiEntries);
 }
 
+/** Things a guild or a maker made: every profile whose `madeBy` names this id, and, for a guild, its masters' work too. */
+export function worksOf(makerId: string): Person[] {
+	return PROFILES.filter((p) => (p.madeBy ?? []).includes(makerId)).sort(compareWikiEntries);
+}
+
+/** The makers a piece names, guilds first. */
+export function makersOf(entry: Person): Person[] {
+	return (entry.madeBy ?? []).map((id) => byId.get(id)).filter((p): p is Person => !!p);
+}
+
 /** Sword encyclopedia entries linked to a person (via `owners`). */
 export function swordsOf(personId: string): Person[] {
 	return ownedProfilesOf(personId, 'sword');
