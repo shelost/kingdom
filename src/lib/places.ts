@@ -977,6 +977,21 @@ export const PLACES: Record<string, Place> = {
 		sobriquets: ['Capital of the Heavenly Deer'],
 		aliases: ['Sabi', '사비', 'Capital of the Heavenly Deer']
 	},
+	gongbang: {
+		id: 'gongbang',
+		name: 'The Royal Guilds',
+		korean: '궁중공방',
+		hanja: '宮中工房',
+		x: 304,
+		y: 595,
+		kind: 'building',
+		side: 'baekje',
+		cityId: 'sabi',
+		offMap: true,
+		title: 'The workshop quarter of Sabi',
+		blurb: 'Six walled guild yards off one avenue under Busosan: swords, bronze, tiles, temples, silk and paint, each under its guildmaster, and a quay on the river where the gifts are loaded. The one estate the king holds without the Eight Clans.',
+		aliases: ['Royal Guilds quarter', 'guild quarter', '궁중공방', '공방', 'Gongbang']
+	},
 	gudeurae: {
 		id: 'gudeurae',
 		name: 'Gudeurae',

@@ -20,6 +20,7 @@ export const PLACE_STAGE = {
 	sabi: 'sabi',
 	pyongyang: 'pyongyang',
 	taehak: 'taehak',
+	gongbang: 'gongbang',
 	ansi: 'ansi',
 	daeya: 'daeya',
 	chek_fort: 'chek',

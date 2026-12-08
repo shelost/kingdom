@@ -17,6 +17,7 @@ export const PLACE_GEO: Record<string, { at: LonLat; sure: Sure; note?: string }
 	sabi: { at: [126.9131, 36.2797], sure: 'record', note: 'The royal quarter at Gwanbuk-ri, under Busosan.' },
 	virtuous_flowers: { at: [126.9129, 36.2913], sure: 'record', note: 'Nakhwaam, the river cliff on the north-west face of Busosan.' },
 	gudeurae: { at: [126.9058, 36.2842], sure: 'record', note: 'The riverbank below Busosan that still bears the name.' },
+	gongbang: { at: [126.9085, 36.2775], sure: 'approx', note: 'The guild quarter is the chronicle’s; placed on the flat west of the Gwanbuk-ri palace, toward the river.' },
 	gibeolpo: { at: [126.705, 36.035], sure: 'approx', note: 'Somewhere on the Geum estuary; the old guesses run from Seocheon to Janghang.' },
 	hwangsan: { at: [127.214, 36.205], sure: 'approx', note: 'The Yeonsan plain at Nonsan, the leading reading of Hwangsanbeol.' },
 	usul: { at: [127.429, 36.366], sure: 'approx', note: 'Hoedeok, Daedeok-gu, Daejeon: the usual seat given for Usul County (雨述郡).' },

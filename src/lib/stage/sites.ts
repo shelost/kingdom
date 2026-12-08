@@ -35,7 +35,8 @@ export type StageSiteId =
 	| 'bodies'
 	| 'hallakgungi'
 	| 'museum'
-	| 'taehak';
+	| 'taehak'
+	| 'gongbang';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -192,6 +193,25 @@ export const STAGE_SITES: StageSite[] = [
 			'Naseong, the outer earthen wall around the capital, is not modelled yet.'
 		],
 		eras: [{ year: 640, en: '640 · Mu', ko: '640 · 무왕' }]
+	},
+	{
+		id: 'gongbang',
+		ready: true,
+		flag: 'baekje',
+		group: 'kingdoms',
+		basis: { kind: 'fictional', note: 'Baekje’s craft offices, its craftsmen abroad and the workshop finds at Buyeo are record; one walled guild quarter, its plan and every building in it are ours.' },
+		en: 'The Royal Guilds',
+		ko: '궁중공방',
+		place: 'The workshop quarter of Sabi (Buyeo), between Busosan and the Baengma river',
+		years: 'The 650s, under Euija',
+		refs: [],
+		facts: [
+			'Record: the Zhou Shu lists among Baekje’s twenty-two offices departments of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, the master founder Baek Maesun, four tile masters and the painter Baekga; the Samguk Yusa that Abiji raised Silla’s nine-storey pagoda in 645.',
+			'Finds: at Neungsan-ri the incense burner lay in the mud of a workshop tank; Gwanbuk-ri and Buyeo’s temple sites have given kilns, crucibles and the patterned bricks of Oe-ri.',
+			'Invention: six guilds in one walled quarter, each yard with its master’s hall and its own workshop: forges for the Sword Guild, a casting pit and bell for the Founders, a climbing kiln for the Tile Masters, a pagoda in scaffolding for the Builders, dye vats and racks of silk for the Silk Guild, and a painting pavilion for the Painters. The Overseer’s Hall at the head of the avenue is the crown’s, not the clans’.',
+			'In the chronicle the guilds are Baekje’s chaebol: an oligopoly of craft with royal backing, and the one estate the Buyeo house holds without the Eight Clans.'
+		],
+		eras: [{ year: 655, en: '655 · Euija', ko: '655 · 의자왕' }]
 	},
 	{
 		id: 'pyongyang',

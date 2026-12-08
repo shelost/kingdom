@@ -103959,72 +103959,93 @@
 						"chip": "#4a8fe0"
 					},
 					{
+						"kind": "p",
+						"html": "A big man gets up from the steps, where he has been mending a guard’s crossbow by torchlight. White cloth round his head, a steel half-mask over the left side of his face, a hammer still in his hand. <b>Gu Jincheon</b> makes everything in this palace that cuts, shoots or flies.",
+						"ko": "덩치 큰 사내 하나가 계단에서 일어난다. 횃불 아래서 경비병의 쇠뇌를 고치던 참이다. 머리에 흰 천, 얼굴 왼쪽엔 쇠 반가면, 손엔 아직 망치. <b>구진천</b>. 이 궁에서 베고 쏘고 나는 것은 다 그가 만든다."
+					},
+					{
 						"kind": "dialogue",
-						"speaker": "A Hwarang",
-						"en": [
-							"A kite, Marshal? …Now?"
-						],
+						"person": "gujincheon",
+						"chip": "#7a5a34",
 						"lines": [
-							"연이요, 장군? ……지금요?"
+							"연이라. 지금 말이오."
+						],
+						"en": [
+							"A kite, Marshal. Now."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "yushin",
-						"en": [
-							"A big one."
-						],
+						"chip": "#4a8fe0",
 						"lines": [
 							"큰 걸로."
 						],
-						"chip": "#4a8fe0"
+						"en": [
+							"A big one."
+						]
 					},
 					{
 						"kind": "dialogue",
-						"speaker": "A Hwarang",
+						"person": "gujincheon",
+						"chip": "#7a5a34",
+						"lines": [
+							"얼마나 크게 말이오."
+						],
 						"en": [
 							"How big?"
-						],
-						"lines": [
-							"얼마나 큰 거요?"
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "yushin",
-						"en": [
-							"Big enough to carry a scarecrow. Soaked in oil."
-						],
+						"chip": "#4a8fe0",
 						"lines": [
 							"허수아비 하나 태울 만큼. 기름 먹여서."
 						],
-						"chip": "#4a8fe0"
+						"en": [
+							"Big enough to carry a scarecrow. Soaked in oil."
+						]
 					},
 					{
 						"kind": "dialogue",
-						"speaker": "A Hwarang",
-						"en": [
-							"…Is it for Her Majesty?"
-						],
+						"person": "gujincheon",
+						"chip": "#7a5a34",
 						"lines": [
-							"……폐하께 올릴 겁니꺼?"
+							"그럼 그건 연이 아니오, 장군. 불붙은 돛이지.",
+							"누구한테 띄울 거요?"
+						],
+						"en": [
+							"Then it isn’t a kite, Marshal. It’s a burning sail.",
+							"Who’s it for?"
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "yushin",
-						"en": [
-							"For heaven."
-						],
+						"chip": "#4a8fe0",
 						"lines": [
 							"하늘에."
 						],
-						"chip": "#4a8fe0"
+						"en": [
+							"For heaven."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"chip": "#7a5a34",
+						"lines": [
+							"그럼 하늘더러 가만있으라 하시오."
+						],
+						"en": [
+							"Then heaven had better keep still."
+						]
 					},
 					{
 						"kind": "p",
-						"html": "They build it in the queen’s own yard by torchlight, out of what a palace has: bamboo from the garden, and the oiled paper off the lattice doors of the hall where the queen lies listening. A steward objects. A maid comes out with the answer.",
-						"ko": "연은 여왕의 뜰에서, 횃불 아래, 궁궐에 있는 것으로 만든다. 정원의 대나무, 그리고 여왕이 누워서 듣고 있는 전각의 살창에서 뜯어낸 기름 먹인 창호지. 한 내관이 막아선다. 시녀 하나가 대답을 들고 나온다."
+						"html": "Gu builds it in the queen’s own yard by torchlight, out of what a palace has: bamboo from the garden, and the oiled paper off the lattice doors of the hall where the queen lies listening. A steward objects. A maid comes out with the answer.",
+						"ko": "구진천은 여왕의 뜰에서, 횃불 아래, 연을 궁궐에 있는 것으로 짓는다. 정원의 대나무, 그리고 여왕이 누워서 듣고 있는 전각의 살창에서 뜯어낸 기름 먹인 창호지. 한 내관이 막아선다. 시녀 하나가 대답을 들고 나온다."
 					},
 					{
 						"kind": "dialogue",
@@ -150082,6 +150103,85 @@
 					},
 					{
 						"kind": "scene",
+						"label": "The Sword Guild",
+						"ko": "도부"
+					},
+					{
+						"kind": "p",
+						"html": "Below Busosan the forges never go out. The Sword Guild answers to the king, and to no house.",
+						"ko": "부소산 아래 대장간 불은 꺼지는 법이 없다. 도부는 임금에게만 답한다. 어느 가문에도 아니다."
+					},
+					{
+						"kind": "p",
+						"html": "Its master, <b>Gwangmo</b>, is waiting in the door. Burnt to the elbows. In his hands, the old sword of the kings: a dragon in the ring, phoenixes on the grip, new silk on the hilt.",
+						"ko": "도부의 공장 <b>광모</b>가 문간에서 기다린다. 팔꿈치까지 덴 팔. 손에는 옛 임금들의 칼. 고리엔 용, 손잡이엔 봉황, 자루엔 새 비단."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gwangmo",
+						"chip": "#8f9aa6",
+						"lines": [
+							"폐하께서 낮에 내려보내셨네.",
+							"거꾸로 쥐게끔 손잡이를 다시 감았네."
+						],
+						"en": [
+							"His Majesty sent it down at noon.",
+							"I’ve wound the grip for a backward hand."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#d9b13a",
+						"lines": [
+							"제게는 과한 칼입니다."
+						],
+						"en": [
+							"It is too good for me."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gwangmo",
+						"chip": "#8f9aa6",
+						"lines": [
+							"쇠여. 쇠는 누구 손에 들렸는지 몰러.",
+							"끝나거든 도로 가져오게. 이 빠진 데는 내가 메워 줄 테니."
+						],
+						"en": [
+							"It’s iron. Iron doesn’t know whose hand it’s in.",
+							"Bring it back after, and I’ll take the nicks out."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#d9b13a",
+						"lines": [
+							"가져오지 못할 겁니다."
+						],
+						"en": [
+							"I won’t bring it back."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gwangmo",
+						"chip": "#8f9aa6",
+						"lines": [
+							"아네."
+						],
+						"en": [
+							"I know."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The guild has made Baekje’s gifts for three hundred years. Swords for kings over the sea. This is the first it has made for a man who is not coming back.",
+						"ko": "도부는 삼백 년 동안 백제의 선물을 만들어 왔다. 바다 건너 임금들에게 줄 칼을. 돌아오지 않을 사람에게 만든 건 이번이 처음이다."
+					},
+					{
+						"kind": "scene",
 						"label": "The monastery",
 						"ko": "산사"
 					},
@@ -150166,6 +150266,11 @@
 						"kind": "p",
 						"html": "He gathers everyone still willing to fight for Baekje. Farmers’ sons. Old border men. A few who stood on the mudbank the day a prince named a boy. He scrapes together ten thousand. Chunbok’s year of coming does not arrive in time to help.",
 						"ko": "아직 백제를 위해 싸울 사람을 모은다. 농부의 아들. 늙은 변방. 왕자가 아이를 이름 지어 주던 날 뻘에 섰던 몇. 만 명을 긁어모은다. 춘복의 일 년은 돕러 오지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "A few hundred walk in from Hanbat, the big field on the eastern road. Word has gone round that he was born there. He was. He has not been back since he was a boy.",
+						"ko": "한밭에서 몇백이 걸어 들어온다. 동쪽 길목의 큰 들이다. 그가 거기서 났다는 말이 돌았다. 맞다. 어려서 떠난 뒤로 가 본 적이 없다."
 					},
 					{
 						"kind": "p",
@@ -172219,6 +172324,98 @@
 						"kind": "p",
 						"html": "That is the whole goodbye. They have been saying the rest of it for forty years.",
 						"ko": "작별은 그게 다다. 나머지는 마흔 해 동안 이미 해 왔다."
+					},
+					{
+						"kind": "p",
+						"html": "On the step Yushin passes the one other man in Surabol who never knocks. <b>Gu Jincheon</b>, the crossbow master: sawdust in his beard, half his face behind steel, a bronze box under his arm.",
+						"ko": "문턱에서 유신은 서라벌에서 문을 두드리지 않는 또 한 사람과 엇갈린다. 쇠뇌장 <b>구진천</b>. 수염엔 톱밥, 얼굴 반은 쇠 뒤에, 겨드랑이엔 청동 상자."
+					},
+					{
+						"kind": "p",
+						"html": "He sets the box on the bed and opens it. A crossbow lock, new bronze, with two teeth to hold the string.",
+						"ko": "그는 상자를 이불 위에 놓고 연다. 쇠뇌 방아쇠틀. 새 청동에, 시위를 무는 이빨이 둘."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"chip": "#7a5a34",
+						"lines": [
+							"봄에 찾으셨던 거요. 늦었소."
+						],
+						"en": [
+							"You asked for it in the spring. It’s late."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"chip": "#D8258C",
+						"lines": [
+							"나도 곧 늦을 몸일세. 이름 앞에 ‘고’ 자 붙을 날이 머잖네.",
+							"곱구마. 이빨이 꼭 절집 개 같네."
+						],
+						"en": [
+							"So, nearly, am I.",
+							"Pretty thing. Teeth like a temple dog’s."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"chip": "#D8258C",
+						"lines": [
+							"진천이. 당은 고구려가 망하는 날꺼정 우리 동무일세.",
+							"그 이튿날 아침부터는 우리 것을 다 달라 칼 걸세.",
+							"저들이 베끼지 못할 활을 하나 만들어 주게. 천 보를 가는 걸로."
+						],
+						"en": [
+							"Jincheon. The West will be our friends until Goguryeo falls.",
+							"The morning after, they will want everything we have.",
+							"Make me a bow they cannot copy. One that reaches a thousand paces."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"chip": "#7a5a34",
+						"lines": [
+							"천 보라."
+						],
+						"en": [
+							"A thousand."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"chip": "#D8258C",
+						"lines": [
+							"사관들은 딱 떨어지는 숫자를 좋아하거든."
+						],
+						"en": [
+							"The annals like a round number."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Gu turns the lock over in his fingers, the way other men turn a coin.",
+						"ko": "구진천은 방아쇠틀을 손가락으로 뒤집어 본다. 남들이 동전을 뒤집어 보듯."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"chip": "#7a5a34",
+						"lines": [
+							"……나무가 더 좋은 기 있어야겠소."
+						],
+						"en": [
+							"…I’ll need better wood."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He will say that sentence again, eight years from now, to an emperor. Then it will be a lie.",
+						"ko": "여덟 해 뒤, 그는 같은 말을 황제 앞에서 다시 한다. 그때는 거짓말이다."
 					},
 					{
 						"kind": "p",
@@ -194975,6 +195172,107 @@
 						"kind": "p",
 						"html": "<em>After they have lost the horses.</em> Munmu is nearly fifty and still, occasionally, checking his father’s work against the day.",
 						"ko": "<em>말을 다 잃은 뒤에.</em> 문무는 쉰을 앞두고 있고, 여전히 이따금 아버지의 셈을 그날그날에 견주어 본다."
+					},
+					{
+						"kind": "flashback",
+						"year": "669",
+						"title": "Thirty Paces · 서른 보",
+						"blocks": [
+							{
+								"kind": "p",
+								"html": "Chang’an, six winters ago. A Western envoy has carried Silla’s crossbow master home, the way one carries home a recipe.",
+								"ko": "여섯 해 전 겨울, 장안. 서국 사신이 신라의 쇠뇌장을 데려왔다. 요리법 하나 챙겨 오듯."
+							},
+							{
+								"kind": "p",
+								"html": "<b>Gaozong</b> sits under a yellow canopy. Thirty paces off stands a straw target. <b>Gu Jincheon</b> has built him a crossbow. Its bolt reaches the target. Just.",
+								"ko": "<b>고종</b>이 누런 일산 아래 앉아 있다. 서른 걸음 앞에 짚 과녁. <b>구진천</b>이 황제에게 쇠뇌를 만들어 바쳤다. 화살이 과녁에 닿는다. 겨우."
+							},
+							{
+								"kind": "dialogue",
+								"person": "gaozong",
+								"chip": "#c9a227",
+								"lines": [
+									"듣자 하니 그대 나라의 쇠뇌는 천 보를 간다지.",
+									"이것은 서른 보로구나. 어째서냐."
+								],
+								"en": [
+									"We hear that in your country a crossbow shoots a thousand paces.",
+									"This one shoots thirty. Why?"
+								],
+								"zh": [
+									"聞爾國之弩，射一千步。",
+									"今纔三十步，何也？"
+								],
+								"zhLatn": [
+									"Wén ěr guó zhī nǔ, shè yīqiān bù.",
+									"Jīn cái sānshí bù, hé yě?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gujincheon",
+								"chip": "#7a5a34",
+								"lines": [
+									"나무가 나빠서 그렇습니다, 폐하.",
+									"본국 나무라면 될 겁니다."
+								],
+								"en": [
+									"The wood is poor, Your Majesty.",
+									"With wood from my own country, it could be done."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "So the emperor sends to Silla for wood. Silla sends it promptly, by sea, with an official to carry it.",
+								"ko": "황제는 신라에 나무를 청한다. 신라는 바로 보낸다. 바닷길로, 관원 하나를 딸려서."
+							},
+							{
+								"kind": "p",
+								"html": "The second crossbow shoots sixty paces.",
+								"ko": "두 번째 쇠뇌는 예순 걸음을 간다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "gaozong",
+								"chip": "#c9a227",
+								"lines": [
+									"예순이라."
+								],
+								"en": [
+									"Sixty."
+								],
+								"zh": [
+									"六十步。"
+								],
+								"zhLatn": [
+									"Liùshí bù."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gujincheon",
+								"chip": "#7a5a34",
+								"lines": [
+									"왜 그런지 모르겠습니다, 폐하.",
+									"바다를 건너오다… 나무가 습기를 먹었나 봅니다."
+								],
+								"en": [
+									"I can’t tell why, Your Majesty.",
+									"Perhaps the wood took damp. Crossing the sea."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "The emperor knows a lie when it is built in front of him. He speaks of heavy punishment. Gu looks at the floor, the way he looks at a joint he does not like.",
+								"ko": "황제는 제 눈앞에서 지어진 거짓말을 알아본다. 무거운 벌을 입에 올린다. 구진천은 바닥을 본다. 마음에 안 드는 이음매를 보는 눈으로."
+							},
+							{
+								"kind": "p",
+								"html": "To the end he does not show them what he can do. The record says so in one line, then never mentions him again. He was keeping a promise to a man eight years dead.",
+								"ko": "끝까지 그는 제 솜씨를 보여 주지 않는다. 기록은 그 말을 한 줄 적고, 다시는 그를 입에 올리지 않는다. 그는 여덟 해 전에 죽은 사람과의 약속을 지키고 있었다."
+							}
+						]
 					},
 					{
 						"kind": "p",
