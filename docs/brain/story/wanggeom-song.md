@@ -11,7 +11,7 @@ The chronicle's great prophecy, the way *Percy Jackson* has one: sung early, hal
 
 ## The prologue song
 
-The whole chronicle in sixteen lines: the song the story repeats. It follows the written prologue (`prologue-samhan` in `src/lib/data/story.json`) beat for beat:
+The whole chronicle in one song: the song the story repeats. It follows the written prologue (`prologue-samhan` in `src/lib/data/story.json`) beat for beat:
 - heaven's son and the first Wanggeom, at peace with every people;
 - the empire from the west, the fall and the scattering;
 - the many small kingdoms, then the three;
@@ -21,36 +21,48 @@ The whole chronicle in sixteen lines: the song the story repeats. It follows the
 
 A mudang can sing it whole. A mother can hum two lines of it, and boys can chant the last two at war.
 
+**Heewon's version (2026-12-07).** In verses, as Heewon wrote it:
+
 > 하늘이 아들을 보내시니
-> 한 여인과 정을 맺어 왕검이 나시었네
+> 웅녀와 정을 맺어 왕검이 나시었네
+>
 > 동서남북 온 백성이 한 임금을 섬기더니
-> 서쪽에서 황제 일어 옛조선이 멸망하니
-> 사방으로 흩어진 백성 열국 나라를 세우네
+> 서쪽에서 황제 일어 아사달이 멸망하네
+>
+> 사방으로 흩어진 백성 열국 나라를 세우니
 > 부여 동예 옥저 낙랑 마한 진한 변한 가락 탐라
+>
 > 북쪽 산골 다섯 부족 주몽 따라 고구려요
-> 동남 들녘 여섯 촌장 혁거세 받들어 신라로다
+> 동남 들녘 여섯 촌장 혁거세 받들어 신라고
 > 서남 바다 열 신하는 온조 따라 백제로다
-> 고구려 백제 신라를 삼한이라 이르더라
+> 세나라를 삼한이라 이르더라
+>
 > 칠백 년을 갈라 서서 벗과 형제까지 적이 되니
-> 사랑 복수 배신 탐욕 충성 긍지 분노로다
 > 새 세대가 일어서니 이것이 하늘 뜻이런가
+> 사랑 복수 배신 탐욕 충성 긍지 분노
 > 삼한일통 우리 꿈이 언제나 오시려나
+>
 > 에헤이야 데헤이야 왕검을 기다리세
 > 에헤이야 데헤이야 왕검을 기다리세
 
+**Suggestions, not yet taken:**
+- **왕검성이 무너지네 for 아사달이 멸망하네.** RECORD: the city that fell to Han in 108 BC was Wanggeomseong (王險城), the capital of Wiman Joseon (Records of the Grand Historian). Asadal was Dangun's seat in the legend. With 왕검성 the line would say the house of the first Wanggeom falls, and the song ends waiting for the next one.
+- **이 세 나라를 for 세나라를.** That gives the short line its four beats.
+- **신라요 for 신라고**, to match 고구려요. 신라고 is the spoken form and also works.
+
 > *Heaven sent its son;*
-> *he loved a woman, and the Wanggeom was born.*
+> *he loved Ungnyeo, the bear-woman, and the Wanggeom was born.*
 > *North, south, east and west, all the people served one king,*
-> *till an emperor rose in the west, and Old Joseon fell.*
+> *till an emperor rose in the west, and Asadal fell.*
 > *The people scattered every way and raised a host of kingdoms:*
 > *Buyeo, Dongye, Okjeo, Nangnang, Mahan, Jinhan, Byeonhan, Garak, Tamna.*
 > *In the northern hills five tribes followed Jumong: Goguryeo.*
 > *On the southeast plain six elders raised Hyukgose: Silla.*
 > *By the southwest sea ten followers came with Onjo: Baekje.*
-> *Goguryeo, Baekje, Silla: these they called the Samhan.*
-> *Seven hundred years apart, till friend and brother both are foes:*
-> *love, revenge, betrayal, greed, loyalty, pride and rage.*
-> *A new generation rises. Is this heaven's will?*
+> *These three they called the Samhan.*
+> *Seven hundred years apart, till friend and brother both are foes;*
+> *a new generation rises. Is this heaven's will?*
+> *Love, revenge, betrayal, greed, loyalty, pride, rage.*
 > *One Samhan is our dream. When will it come?*
 > *Ehe-iya, dehe-iya, wait for the Wanggeom.*
 > *Ehe-iya, dehe-iya, wait for the Wanggeom.*
