@@ -35,9 +35,10 @@ function riverBanks(o: HallGrounds): void {
 	let seed = 7;
 	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 	for (let x = -120; x <= 120; x += 6 + rand() * 4) {
-		forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
+		// the near bank stays open in front of the visitor, so the willows there stand only off to the sides
+		if (Math.abs(x) > 52) forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
 		forest.add('willow', x + 3, 0.4, RIVER.back - 2.5 - rand() * 3, 6 + rand() * 3);
-		if (rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
+		if (Math.abs(x) > 52 && rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
 		if (rand() < 0.7) forest.add(rand() < 0.5 ? 'pine' : 'zelkova', x + 1, 0.8, RIVER.back - 10 - rand() * 12, 10 + rand() * 5);
 	}
 	const jx = -45 + 0.5;
