@@ -452,7 +452,7 @@ const VEHICLES: HallSpec = {
 	width: 170,
 	river: RIVER,
 	// from high over the near bank, the whole reach of the river in view: every row, bank to bank
-	board: { pos: [0, 80, 118], target: [0, 2, -46], fov: 50 },
+	board: { pos: [0, 52, 112], target: [0, 8, -40], fov: 50 },
 	grounds: riverBanks
 };
 
