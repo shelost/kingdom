@@ -79,7 +79,7 @@
 	let view3d = $state(false);
 	/** Today's borders and city names over the chronicle's map, on every view that has them. */
 	let modern = $state(false);
-	/** Topography: the relief's heights, tint, hillshade and sea surface, in both views. */
+	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
 	/** Civilization / Ten Peoples / Ten Hells colour washes. Off = bare topography. */
 	let washes = $state(true);
@@ -165,7 +165,7 @@
 	 * (realms, seats, tribes, peoples) and the myths' (the gods and their holy places, the myth sheet).
 	 * A type is on while any of its parts is; the Show row below holds the parts of the types that are on.
 	 */
-	type MapType = 'topo' | 'political' | 'military' | 'economic' | 'myth';
+	type MapType = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false });
 	let economic = $state({ ports: false, routes: false });
@@ -174,7 +174,8 @@
 	let colorsHere = $derived(!beginning && scope !== 'cosmos');
 	let mythHere = $derived(godsHere || scope === 'cosmos');
 	let typeOn = $derived<Record<MapType, boolean>>({
-		topo: terrain || sheets.nature || layers.rivers,
+		natural: sheets.nature || layers.rivers,
+		elevation: terrain,
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
 		military: groundHere && (military.forts || military.walls || military.passes),
 		economic: groundHere && (economic.ports || economic.routes),
@@ -182,10 +183,11 @@
 	});
 	function toggleType(t: MapType) {
 		const on = !typeOn[t];
-		if (t === 'topo') {
-			terrain = on;
+		if (t === 'natural') {
 			sheets.nature = on;
 			layers.rivers = on;
+		} else if (t === 'elevation') {
+			terrain = on;
 		} else if (t === 'political') {
 			layers.nations = layers.cities = layers.tribes = on;
 			if (colorsHere) washes = on;
@@ -202,7 +204,8 @@
 	const MAP_TYPES = $derived(
 		(
 			[
-				{ id: 'topo', en: 'Natural', ko: '자연', icon: 'landscape' },
+				{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest' },
+				{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape' },
 				{ id: 'political', en: 'Political', ko: '정치', icon: 'flag' },
 				{ id: 'military', en: 'Military', ko: '군사', icon: 'castle' },
 				{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing' },
@@ -221,8 +224,7 @@
 			if (scope === 'samhan') out.push({ id: 'tribes', en: 'Tribes', ko: '종족', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
 			if (scope === 'cosmos') out.push({ id: 'peoples', en: 'Peoples', ko: '겨레', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
 		}
-		if (typeOn.topo) {
-			out.push({ id: 'terrain', en: 'Relief', ko: '지형', on: terrain, flip: () => (terrain = !terrain) });
+		if (typeOn.natural) {
 			out.push({ id: 'nature', en: 'Forests & names', ko: '숲과 지명', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
 			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
 		}

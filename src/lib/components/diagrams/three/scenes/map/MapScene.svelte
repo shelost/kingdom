@@ -1055,7 +1055,8 @@
 		}
 		return out;
 	});
-	const wallH = $derived(fitWidth * 0.045 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
+	/** A frontier is a low glass rim: it shrinks almost as fast as the camera closes in, so a close view never meets a cliff of glass. */
+	const wallH = $derived(fitWidth * 0.04 * (1 / Math.max(1, kit.zoom.k)) ** 0.95);
 
 	/** Over Turtle Peak, the purple rope that let down the golden box (the Gods view, Samhan). */
 	const rope = $derived.by(() => {

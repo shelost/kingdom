@@ -1323,6 +1323,24 @@ export function forestSpots(fine: Int16Array, stride: number): { x: number; y: n
 	const out: { x: number; y: number; kind: 1 | 2; r: number }[] = [];
 	let seed = 7;
 	const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+	/** Value noise over the sheet: woods stand in patches with clearings, fields and villages between them. */
+	const hash = (a: number, b: number) => {
+		const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+		return h - Math.floor(h);
+	};
+	const noise = (x: number, y: number) => {
+		const i = Math.floor(x);
+		const j = Math.floor(y);
+		const u = x - i;
+		const v = y - j;
+		const su = u * u * (3 - 2 * u);
+		const sv = v * v * (3 - 2 * v);
+		const a = hash(i, j) + (hash(i + 1, j) - hash(i, j)) * su;
+		const b = hash(i, j + 1) + (hash(i + 1, j + 1) - hash(i, j + 1)) * su;
+		return a + (b - a) * sv;
+	};
+	/** The bake's window ends in straight lines; thin the trees toward it so the woods fade, never stop at a ruler's edge. */
+	const rim = Math.min(f.w, f.h) * 0.14;
 	for (let j = 1; j < f.ny - 1; j += stride)
 		for (let i = 1; i < nx - 1; i += stride) {
 			const p = j * nx + i;
@@ -1331,8 +1349,13 @@ export function forestSpots(fine: Int16Array, stride: number): { x: number; y: n
 			const y = f.y + j * dy;
 			const c = coverClass(fine[p], fine[p - 1], fine[p + 1], fine[p - nx], fine[p + nx], cellMetres, x, y, zones);
 			if (c !== 1 && c !== 2) continue;
-			/* a grove, not a lone tree: three to a sample, scattered over its cell */
-			for (let g = 0; g < 3; g++) out.push({ x: x + (rnd() - 0.5) * dx * stride, y: y + (rnd() - 0.5) * dy * stride, kind: c, r: rnd() });
+			const edge = Math.min(x - f.x, f.x + f.w - x, y - f.y, f.y + f.h - y) / rim;
+			const fade = Math.min(1, Math.max(0, edge)) ** 1.5;
+			/* groves: two octaves, about half the forest land wooded thickly and the rest open */
+			const n = 0.65 * noise(x / 7, y / 7) + 0.35 * noise(x / 2.3 + 40, y / 2.3 + 40);
+			const wood = Math.min(1, Math.max(0, (n - 0.42) / 0.2));
+			if (rnd() > wood * fade) continue;
+			for (let g = 0; g < 2; g++) out.push({ x: x + (rnd() - 0.5) * dx * stride, y: y + (rnd() - 0.5) * dy * stride, kind: c, r: rnd() });
 		}
 	return out;
 }
