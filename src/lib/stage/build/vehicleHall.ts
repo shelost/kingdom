@@ -316,10 +316,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '백제 배',
 		status: 'placed',
 		date: '4th–7th century',
-		size: '18 m long, 4 m in the beam; about thirty men',
-		where: 'Baekje’s ships carried monks, builders and the Seven-Branched Sword to Yamato (Nihon Shoki); none survives. The flat bottom and the transoms are those of every excavated Korean hull, from the Yeongheungdo wreck on; the rest is the canon’s board',
-		note: 'The flat-bottomed ships of Samhan: no keel, a broad flat floor that sits upright on a tidal flat at low water, the ends cut square as raked transoms. Baekje’s is the elegant one: golden timber, an upswept prow, one great cream battened sail and yellow pennant-sails.',
-		look: ['A flat floor and square transoms, no keel', 'One great cream sail', 'The prow swept up'],
+		size: '28 m long, 6.4 m in the beam; about eighty men, rowers among them',
+		where: 'RECORD: Baekje’s ships carried monks, builders, scribes and the Seven-Branched Sword to Yamato (Nihon Shoki), and Baekje kept the sea lane to the Southern Dynasties open for two centuries. The Nihon Shoki names “Baekje ships” (百濟舶) as a type Yamato had built for itself, under Hakuchi 1 (650); that entry is from memory and not yet checked against the text. No Baekje hull survives. The flat floor and square transoms are those of every Korean hull dug up, from the 8th-century Yeongheungdo wreck on. INVENTION: the size, and every ornament: the phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri), the lotus roundels are those of Baekje roof tiles, the chimi those of its halls',
+		note: 'The finest ship on the southern sea and the largest of Samhan’s: a golden timber hull 28 m long, flat-floored and square-ended, its prow swept high. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft rises a two-storey red pavilion under grey tile with gilt chimi on its ridges and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great cream sails and a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
+		look: ['A gilt phoenix over the bow', 'Gilt lotus roundels on a vermilion band', 'A two-storey pavilion aft, gilt chimi on its roofs', 'A gilt parasol over the envoys'],
 		board: '/ship_baekje.png',
 		yaw: 0.5,
 		make: ship('baekje', 'baekje')
@@ -446,8 +446,8 @@ const VEHICLES: HallSpec = {
 	step: 0,
 	width: 90,
 	river: RIVER,
-	// from high over the near bank, above the masts, across the river
-	board: { pos: [0, 24, 20], target: [0, 0, -30], fov: 62 },
+	// from high over the near bank, the whole reach of the river in view: every row, bank to bank
+	board: { pos: [0, 46, 62], target: [0, 2, -24], fov: 50 },
 	grounds: riverBanks
 };
 

@@ -2669,7 +2669,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const f = FEET[layout];
 		const D = f.z1 - f.z0;
 		const H = wallFor(layout);
-		if (layout === 'stairs') {
+		if (layout === 'stairs' || river) {
 			v.pos = [...STAIRS_BOARD.pos];
 			v.target = [...STAIRS_BOARD.target];
 			v.fov = STAIRS_BOARD.fov;
@@ -2884,8 +2884,9 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		views,
 		center: [(outer.x0 + outer.x1) / 2, (outer.z0 + outer.z1) / 2],
 		radius: Math.max(15, Math.hypot(outer.x1 - outer.x0, outer.z1 - outer.z0) / 2 + 6),
-		haze: '#e0e6ea',
-		realm: {
+		haze: river ? '#cfdde6' : '#e0e6ea',
+		// on a river the pieces stand under the open sky of the hour: no painted gallery gradient
+		realm: river ? undefined : {
 			// A clear, cool day over the museum's lawn; metals still mirror a lit studio room rather than this gradient
 			top: '#dbe6f0',
 			bottom: '#c9d2d8',

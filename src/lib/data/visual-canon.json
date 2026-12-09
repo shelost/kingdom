@@ -2954,7 +2954,7 @@
 			},
 			"baekje": {
 				"board": "/ship_baekje.png",
-				"text": "Baekje ship: elegant golden-timber hull with an upswept prow, one large cream battened sail and yellow pennant-sails, yellow Baekje banners. Size: about 18 m long and 4 m wide, about thirty men."
+				"text": "Baekje ship: the largest and most ornate of Samhan's: an elegant golden-timber hull with a high upswept prow under a gilt phoenix, a vermilion band of gilt lotus roundels down both sides, a gilt-posted red rail, a two-storey red stern pavilion under grey tile with gilt chimi, a gilt parasol on deck, two great cream battened sails and a yellow foresail, yellow pennants and banners. Size: about 28 m long and 6.4 m wide, about eighty men; second only to the Tang tower-ship."
 			},
 			"tang": {
 				"board": "/ship_tang.png",

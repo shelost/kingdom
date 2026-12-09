@@ -48,11 +48,19 @@ function strakes(base: string, dark: string, o: { strake?: number; band?: [strin
 	const band = o.band ? col(o.band[0]) : null;
 	const out = new THREE.Color();
 	const s = o.strake ?? 0.42;
+	const wet = col('#3e3a2a');
 	return (u, y) => {
 		if (y < 0.05) return out.copy(bottom);
 		if (band && o.band && y > o.band[1]) return out.copy(band);
 		if (o.ports && Math.abs(y - o.ports[0]) < 0.13 && ((u * o.L) % o.ports[1]) < 0.36 && u > 0.12 && u < 0.86) return out.copy(cd).multiplyScalar(0.45);
-		return out.copy(((y + 10) % s) / s < 0.16 ? cd : cb);
+		if (((y + 10) % s) / s < 0.16) return out.copy(cd);
+		// each plank its own board: a little lighter or darker than the next
+		const k = Math.floor((y + 10) / s);
+		const tone = 1 + (((k * 7919) % 13) / 13 - 0.5) * 0.14;
+		out.copy(cb).multiplyScalar(tone);
+		// the wet line: the planks just above the water are dark with it
+		if (y < 0.22) out.lerp(wet, 0.55 * (1 - y / 0.22));
+		return out;
 	};
 }
 
@@ -224,6 +232,14 @@ function fit(p: Parts, h: HullSpec, o: Fit): void {
 			}
 		}
 	}
+	// the transoms are planked across, bow and stern, each plank's edge a line
+	for (const [u, dz] of [[0.0005, -0.03], [0.9995, 0.03]] as const) {
+		for (let f = 0.25; f < 2.6; f += 0.3) {
+			const a = sidePt(h, u, f, 1);
+			const b = sidePt(h, u, f, -1);
+			p.push(piece(rod(0.016, [a.x, a.y, a.z + dz], [b.x, b.y, b.z + dz], 3), '#3a2a1e', { grad: 0 }));
+		}
+	}
 	for (const f of o.wales ?? [0.3, 0.75]) {
 		for (const s of [1, -1]) {
 			const n = 30;
@@ -341,6 +357,138 @@ function shields(p: Parts, h: HullSpec, colors: string[], from = 0.2, to = 0.8):
 			p.push(piece(boss, '#c9a24a', { grad: 0 }));
 		}
 	}
+}
+
+const GILT = '#d9ab45';
+
+/**
+ * A gilt phoenix standing on a post, after the one that crowns the Baekje Gilt-bronze Incense Burner
+ * (6th–7th c., found at Neungsan-ri in 1993): breast out, wings half raised, the tail sweeping up
+ * behind in long plumes. `s` is its height in metres; it faces +z.
+ */
+function phoenix(p: Parts, x: number, y: number, z: number, s: number): void {
+	const k = s / 1.6;
+	p.push(piece(blob(0.2 * k, 0.32 * k, 0.26 * k, x, y + 0.45 * k, z + 0.05 * k, 12), GILT, { grad: 0.2 }));
+	p.push(piece(rod(0.07 * k, [x, y + 0.6 * k, z + 0.15 * k], [x, y + 1.05 * k, z + 0.32 * k], 8), GILT, { grad: 0 }));
+	p.push(piece(blob(0.1 * k, 0.11 * k, 0.14 * k, x, y + 1.12 * k, z + 0.38 * k, 10), GILT, { grad: 0 }));
+	const beak = new THREE.ConeGeometry(0.035 * k, 0.16 * k, 6);
+	beak.rotateX(Math.PI / 2);
+	beak.translate(x, y + 1.1 * k, z + 0.56 * k);
+	p.push(piece(beak, GILT, { grad: 0 }));
+	// the crest: three plumes off the crown
+	for (let i = 0; i < 3; i++) p.push(piece(rod(0.015 * k, [x, y + 1.2 * k, z + 0.36 * k], [x + (i - 1) * 0.06 * k, y + 1.42 * k, z + (0.2 - i * 0.05) * k], 4), GILT, { grad: 0 }));
+	// the wings, half raised
+	for (const sx of [1, -1]) {
+		const w = blob(0.05 * k, 0.32 * k, 0.24 * k, x + sx * 0.24 * k, y + 0.7 * k, z, 10);
+		w.rotateZ(0);
+		p.push(piece(w, GILT, { grad: 0.1 }));
+		p.push(piece(rod(0.02 * k, [x + sx * 0.24 * k, y + 0.95 * k, z], [x + sx * 0.42 * k, y + 1.2 * k, z - 0.12 * k], 4), GILT, { grad: 0 }));
+	}
+	// the tail: five plumes sweeping back and up, curling at their tips
+	for (let i = 0; i < 5; i++) {
+		const sp = (i - 2) * 0.09 * k;
+		const pts: THREE.Vector3[] = [];
+		for (let j = 0; j <= 10; j++) {
+			const t = j / 10;
+			pts.push(new THREE.Vector3(x + sp * (1 + t), y + 0.4 * k + Math.sin(t * 2.4) * 0.7 * k, z - 0.2 * k - t * 0.9 * k));
+		}
+		p.push(piece(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.03 * k, 5, false), GILT, { grad: 0 }));
+	}
+	// the jewel it stands on
+	p.push(piece(blob(0.14 * k, 0.14 * k, 0.14 * k, x, y + 0.1 * k, z, 10), GILT, { grad: 0.2 }));
+}
+
+/** A gilt lotus roundel of eight petals laid on a hull side or a panel facing ±x. */
+function lotus(p: Parts, q: THREE.Vector3, side: number, r: number): void {
+	const disc = new THREE.CylinderGeometry(r, r, 0.03, 20);
+	disc.rotateZ(Math.PI / 2);
+	disc.translate(q.x + side * 0.02, q.y, q.z);
+	p.push(piece(disc, GILT, { grad: 0 }));
+	for (let i = 0; i < 8; i++) {
+		const a = (i / 8) * Math.PI * 2;
+		p.push(piece(blob(0.02, r * 0.28, r * 0.14, q.x + side * 0.045, q.y + Math.sin(a) * r * 0.62, q.z + Math.cos(a) * r * 0.62, 6), '#f0cf6a', { grad: 0 }));
+	}
+	p.push(piece(blob(0.03, r * 0.22, r * 0.22, q.x + side * 0.05, q.y, q.z, 8), '#a3231e', { grad: 0 }));
+}
+
+/** A ridge-end ornament (치미, chimi) of a tiled roof: a tall finned horn curling in, gilt, as Baekje set them. */
+function chimi(p: Parts, x: number, y: number, z: number, h: number, facing: number): void {
+	const pts: THREE.Vector3[] = [];
+	for (let j = 0; j <= 10; j++) {
+		const t = j / 10;
+		pts.push(new THREE.Vector3(x, y + t * h, z + facing * (Math.sin(t * 2.2) * h * 0.35 - t * h * 0.1)));
+	}
+	p.push(piece(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, h * 0.13, 6, false), GILT, { grad: 0.2 }));
+	for (let i = 1; i < 5; i++) p.push(piece(blob(0.02, h * 0.1, h * 0.06, x, y + (i / 5) * h, z - facing * h * 0.12, 5), GILT, { grad: 0 }));
+}
+
+/** A gilt parasol (일산) on a pole, a fringe of silk round its rim, over a dais on deck. */
+function parasol(p: Parts, x: number, y: number, z: number, r: number, color: string): void {
+	p.push(piece(rod(0.05, [x, y, z], [x, y + 3.2, z], 8), '#7a1a14', { grad: 0 }));
+	p.push(piece(lathe([[r, 0], [r * 0.95, 0.06], [r * 0.6, 0.3], [0.08, 0.55], [0.001, 0.58]], 24).translate(x, y + 2.7, z), color, { grad: 0.2 }));
+	for (let i = 0; i < 24; i++) {
+		const a = (i / 24) * Math.PI * 2;
+		p.push(piece(rod(0.012, [x + Math.cos(a) * r, y + 2.7, z + Math.sin(a) * r], [x + Math.cos(a) * r, y + 2.45, z + Math.sin(a) * r], 3), i % 2 ? GILT : '#a3231e', { grad: 0 }));
+	}
+	p.push(piece(blob(0.09, 0.12, 0.09, x, y + 3.35, z, 8), GILT, { grad: 0 }));
+}
+
+/** Gilt rail posts with lotus-bud finials along both gunwales, a red-lacquered rail between their heads. */
+function railPosts(p: Parts, h: HullSpec, from: number, to: number, ht: number): void {
+	const n = Math.round((h.L * (to - from)) / 1.2);
+	for (const s of [1, -1]) {
+		let last: THREE.Vector3 | null = null;
+		for (let i = 0; i <= n; i++) {
+			const q = sidePt(h, from + ((to - from) * i) / n, 0, s);
+			q.x -= s * 0.06;
+			p.push(piece(rod(0.04, [q.x, q.y, q.z], [q.x, q.y + ht, q.z], 6), GILT, { grad: 0 }));
+			p.push(piece(blob(0.07, 0.1, 0.07, q.x, q.y + ht + 0.08, q.z, 8), GILT, { grad: 0 }));
+			const top = new THREE.Vector3(q.x, q.y + ht - 0.05, q.z);
+			if (last) p.push(piece(rod(0.035, last.toArray() as V3, top.toArray() as V3, 6), '#a3231e', { grad: 0 }));
+			last = top;
+		}
+	}
+}
+
+/** A war drum on its stand: a hide-headed barrel, red-lacquered, struck to time the oars and the volleys. */
+function drum(p: Parts, x: number, y: number, z: number): void {
+	if (!FINE) return;
+	const g = lathe([[0.001, -0.35], [0.42, -0.35], [0.5, 0], [0.42, 0.35], [0.001, 0.35]], 18);
+	g.rotateZ(Math.PI / 2);
+	g.translate(x, y + 0.95, z);
+	p.push(piece(g, '#8e2a1c', { grad: 0.1 }));
+	for (const sx of [1, -1]) {
+		const head = new THREE.CylinderGeometry(0.43, 0.43, 0.02, 18);
+		head.rotateZ(Math.PI / 2);
+		head.translate(x + sx * 0.36, y + 0.95, z);
+		p.push(piece(head, '#e6d8b8', { grad: 0 }));
+		p.push(piece(rod(0.04, [x + sx * 0.3, y, z], [x + sx * 0.3, y + 0.75, z], 5), '#3a2618', { grad: 0 }));
+	}
+}
+
+/** Straw-wrapped bales and lashed jars of cargo, in a block on deck. */
+function cargo(p: Parts, x: number, y: number, z: number, cols: number, rows: number): void {
+	if (!FINE) return;
+	for (let i = 0; i < cols; i++)
+		for (let j = 0; j < rows; j++) {
+			const g = new THREE.CylinderGeometry(0.3, 0.3, 0.8, 10);
+			g.rotateZ(Math.PI / 2);
+			g.translate(x + (j % 2 ? 0.1 : -0.1), y + 0.3 + (j > 1 ? 0.55 : 0), z + i * 0.65 + (j % 2) * 0.32);
+			p.push(piece(g, j % 2 ? '#c9ad74' : '#b89a62', { grad: 0.2 }));
+		}
+}
+
+/** Hands about the deck, so the ship's size reads against them: `us` their places along it, sides alternating. */
+function hands(p: Parts, h: HullSpec, dress: Dress, role: Role, us: number[], inset = 0.75): void {
+	if (!FINE) return;
+	crew(
+		p,
+		us.map((u, i) => {
+			const s = i % 2 ? -1 : 1;
+			const b = (h.B / 2) * width(h, u) * inset;
+			return [role, dress, s * b, deckAt(h, u), -h.L / 2 + h.L * u, s * 1.57] as [Role, Dress, number, number, number, number];
+		})
+	);
 }
 
 /** A chunky bevelled block (cabin, castle storey). */
@@ -534,6 +682,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		parapet(p, h, '#5a3a24', 0.36, 0.9);
 		fit(p, h, { wood: '#4a3020', wales: [0.25, 0.6, 0.95], masts: [2, 12], jars: 2, tiller: 5 });
 		if (FINE) oars(p, h, 12, 0.4, 0.86, 5.4, 1.9);
+		drum(p, 0, d + 6.8, -10);
+		hands(p, h, 'tang', 'archer', [0.4, 0.46, 0.52, 0.58, 0.64, 0.7, 0.76, 0.82]);
 		block(p, 5, 2.2, 6, 0, deckAt(h, 0.78), 9, '#6e4a30');
 		roof(p, 5.8, 6.8, 0.9, 0, deckAt(h, 0.78) + 2.2, 9, '#3e4248');
 		sail(p, { z: 2, foot: deckAt(h, 0.55) + 1.5, height: 15, width: 10, color: '#a8321f', battens: 8, peak: 1.2, trim: 0.25, deck: deckAt(h, 0.55) });
@@ -563,6 +713,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		roof(p, 5.8, 6.3, 1, 0, d + 2.6, -8, '#3e4248');
 		parapet(p, h, '#5a3a24', 0.3, 0.9);
 		fit(p, h, { wood: '#4a3020', wales: [0.25, 0.65], masts: [1.5, 8.5] });
+		drum(p, 0, d + 2.6, -8);
+		hands(p, h, 'tang', 'guard', [0.35, 0.45, 0.6, 0.66, 0.78, 0.84]);
 		sail(p, { z: 1.5, foot: deckAt(h, 0.56) + 1.3, height: 11, width: 7.5, color: '#a8321f', battens: 7, peak: 0.9, deck: deckAt(h, 0.56) });
 		sail(p, { z: 8.5, foot: deckAt(h, 0.85) + 1.2, height: 8, width: 5.6, color: '#a8321f', battens: 5, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.85) });
 		shrouds(p, 1.5, deckAt(h, 0.56) + 13, 2.8, deckAt(h, 0.56));
@@ -584,6 +736,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		block(p, 4.2, 2, 4.4, 0, d + 3.3, -8.8, windows('#a0683e', '#3a2414', d + 3.3, 2));
 		roof(p, 5, 5.2, 0.8, 0, d + 5.3, -8.8, '#4a4440');
 		shields(p, h, ['#7a1a14', '#2a2420'], 0.3, 0.78);
+		drum(p, 0, d + 3.3, -9.6);
+		hands(p, h, 'goguryeo', 'archer', [0.3, 0.38, 0.62, 0.68, 0.76, 0.84], 0.7);
 		fit(p, h, { wood: '#5a3820', wales: [0.15, 0.95], masts: [0.5, 7.5, -4.6] });
 		oars(p, h, 10, 0.24, 0.82, 4.2);
 		sail(p, { z: 0.5, foot: deckAt(h, 0.52) + 1.2, height: 10.5, width: 7, color: '#efe6d2', battens: 8, peak: 1, deck: deckAt(h, 0.52) });
@@ -607,6 +761,9 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		block(p, 3.6, 1.6, 4.2, 0, deckAt(h, 0.36), -3, '#b08458');
 		roof(p, 4.2, 4.8, 0.7, 0, deckAt(h, 0.36) + 1.6, -3, '#6c6a64');
 		fit(p, h, { wood: '#6a4a2c', masts: [2.2, -6.4] });
+		// Silla's ships went to Tang as much for trade as for war: cargo on the deck forward of the cabin
+		cargo(p, 0, deckAt(h, 0.45), -0.6, 3, 3);
+		hands(p, h, 'silla', 'man', [0.5, 0.62, 0.74, 0.86]);
 		if (FINE) pennant(p, 0, deckAt(h, 0.6) + 10, 2.2, 2.6, '#2A5FB8');
 		sail(p, { z: 2.2, foot: deckAt(h, 0.6) + 1, height: 8.6, width: 6.4, color: '#efe6d2', battens: 4, peak: 0.3, fore: 0.45, deck: deckAt(h, 0.6) });
 		sail(p, { z: -6.4, foot: deckAt(h, 0.2) + 1, height: 5.8, width: 4.2, color: '#efe6d2', battens: 3, peak: 0.3, fore: 0.45, trim: 0.4, deck: deckAt(h, 0.2) });
@@ -620,24 +777,75 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		return { parts: p, L: 20, B: 5, draft: 1.1, bob: 0.07 };
 	}
 	if (kind === 'baekje') {
-		const h : HullSpec = { L: 18, B: 4, D: 1.8, draft: 1, sheerBow: 1.5, sheerStern: 1.1, bowW: 0.42, sternW: 0.7, bowRake: 2, sternRake: 0.8, bulwark: 0.75, deck: '#d2aa6a', rail: '#7a5428', paint: strakes('#c99a52', '#9a6e34', { L: 18 }) };
+		// the great ship of the sea lanes, the finest afloat: longer than any Samhan hull, second only to Tang's tower ship
+		const L = 28;
+		const B = 6.4;
+		const h: HullSpec = { L, B, D: 2.4, draft: 1.3, sheerBow: 2.4, sheerStern: 1.7, bowW: 0.42, sternW: 0.7, bowRake: 2.8, sternRake: 1.2, bulwark: 0.9, deck: '#d2aa6a', rail: '#7a1a14', paint: strakes('#c99a52', '#9a6e34', { L, band: ['#8e2a1c', 2.2] }) };
 		hull(p, h);
-		block(p, 2.8, 1.5, 3, 0, deckAt(h, 0.14), -6, '#c09050');
-		roof(p, 3.4, 3.6, 0.7, 0, deckAt(h, 0.14) + 1.5, -6, '#6c6a64');
-		block(p, 2.4, 0.5, 2.6, 0, deckAt(h, 0.93), 7.6, '#b88a48');
-		fit(p, h, { wood: '#7a5428', masts: [1], anchor: false });
-		sail(p, { z: 1, foot: deckAt(h, 0.55) + 1, height: 9, width: 6.6, color: '#efe6d2', battens: 7, peak: 0.8, deck: deckAt(h, 0.55) });
-		sail(p, { z: 7.2, foot: deckAt(h, 0.9) + 0.9, height: 4.4, width: 1.6, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.9) });
-		sail(p, { z: -7.4, foot: deckAt(h, 0.1) + 1.7, height: 4.2, width: 1.5, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.1) });
-		pennant(p, 0, deckAt(h, 0.55) + 10.6, 1, 3.6, '#e2bd4e');
-		banner(p, 0, sheer(h, 0.03), -8.6, 3, '#d9b13a');
+		fit(p, h, { wood: '#7a5428', wales: [0.2, 1.1], masts: [2, 9.5], jars: 2, tiller: 4 });
+		const ds = deckAt(h, 0.1);
+		// the stern pavilion: two storeys of red pillars and dark green lintels under grey tile, gilt chimi on the ridges
+		block(p, 6, 2.4, 6.4, 0, ds, -10, windows('#a3231e', '#2a1a10', ds, 2.4));
+		roof(p, 7.2, 7.6, 1.2, 0, ds + 2.4, -10, '#5e6066');
+		block(p, 4.6, 2, 4.6, 0, ds + 3.3, -10.3, windows('#a3231e', '#2a1a10', ds + 3.3, 2));
+		roof(p, 5.8, 5.8, 1.3, 0, ds + 5.3, -10.3, '#5e6066');
+		const lintel = new THREE.BoxGeometry(6.1, 0.25, 6.5);
+		lintel.translate(0, ds + 2.3, -10);
+		p.push(piece(lintel, '#2f6a58', { grad: 0 }));
+		if (FINE) {
+			for (const [ry, rw, rz] of [[ds + 3.3, 3.2, -10], [ds + 6.4, 2.2, -10.3]] as const)
+				for (const sx of [1, -1]) chimi(p, sx * rw * 0.5, ry + 0.25, rz, 0.9, -sx);
+			// lotus lanterns at the pavilion's eaves
+			for (const sx of [1, -1])
+				for (const sz of [1, -1]) {
+					p.push(piece(rod(0.01, [sx * 3.4, ds + 2.9, -10 + sz * 3.6], [sx * 3.4, ds + 2.4, -10 + sz * 3.6], 3), GILT, { grad: 0 }));
+					p.push(piece(blob(0.22, 0.2, 0.22, sx * 3.4, ds + 2.2, -10 + sz * 3.6, 10), '#f3b8c4', { grad: 0 }));
+				}
+			// gilt posts and a red rail all along the waist, lotus roundels down the vermilion band
+			railPosts(p, h, 0.3, 0.86, 0.85);
+			for (let i = 0; i < 12; i++) {
+				const u = 0.22 + (0.64 * (i + 0.5)) / 12;
+				for (const sx of [1, -1]) {
+					const q = sidePt(h, u, 0.32, sx);
+					lotus(p, q, sx, 0.26);
+				}
+			}
+			// the phoenix on a carved stem post above the upswept bow
+			const by = sheer(h, 1);
+			const bz = L / 2 + h.bowRake * 0.85;
+			p.push(piece(rod(0.14, [0, by - 0.8, bz - 0.4], [0, by + 0.9, bz], 10), '#8e2a1c', { grad: 0.1 }));
+			for (const t of [0.2, 0.55, 0.9]) {
+				const ring = new THREE.TorusGeometry(0.16, 0.035, 6, 16);
+				ring.rotateX(Math.PI / 2 - 0.23);
+				ring.translate(0, by - 0.8 + 1.7 * t, bz - 0.4 + 0.4 * t);
+				p.push(piece(ring, GILT, { grad: 0 }));
+			}
+			phoenix(p, 0, by + 0.9, bz, 1.6);
+			// a gilt parasol over the envoys' dais forward of the pavilion
+			const dd = deckAt(h, 0.3);
+			block(p, 3, 0.3, 2.6, 0, dd, -4.2, '#8e2a1c');
+			parasol(p, 0, dd + 0.3, -4.2, 1.5, '#e2bd4e');
+			oars(p, h, 9, 0.32, 0.8, 4.2);
+		}
+		sail(p, { z: 2, foot: deckAt(h, 0.57) + 1.3, height: 13, width: 9.5, color: '#efe6d2', batten: '#5a3b26', battens: 9, peak: 1.1, deck: deckAt(h, 0.57) });
+		sail(p, { z: 9.5, foot: deckAt(h, 0.84) + 1.1, height: 8, width: 5.6, color: '#efe6d2', batten: '#5a3b26', battens: 6, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.84) });
+		sail(p, { z: 12.4, foot: deckAt(h, 0.95) + 0.9, height: 5.2, width: 1.9, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.95) });
+		pennant(p, 0, deckAt(h, 0.57) + 15, 2, 5, '#e2bd4e');
+		pennant(p, 0, deckAt(h, 0.84) + 9.8, 9.5, 3.6, '#e2bd4e');
+		banner(p, 2.2, ds + 6.6, -12.4, 4.4, '#d9b13a');
+		banner(p, -2.2, ds + 6.6, -12.4, 4.4, '#d9b13a');
 		crew(p, [
-			['man', 'baekje', 1.2, deckAt(h, 0.5), 0, 1.57],
-			['man', 'baekje', -1.1, deckAt(h, 0.68), 3, -1.4],
-			['guard', 'baekje', 0, deckAt(h, 0.24), -4.2, 3.1],
-			['man', 'baekje', 0.5, deckAt(h, 0.12), -6.8, 0.2]
+			['man', 'baekje', 2.4, deckAt(h, 0.5), 0, 1.57],
+			['man', 'baekje', -2.3, deckAt(h, 0.6), 3, -1.4],
+			['man', 'baekje', 1.8, deckAt(h, 0.72), 6, 1.2],
+			['man', 'baekje', -1.6, deckAt(h, 0.82), 8.5, -1.6],
+			['guard', 'baekje', 2.6, deckAt(h, 0.4), -2, 1.57],
+			['guard', 'baekje', -2.6, deckAt(h, 0.4), -2, -1.57],
+			['official', 'baekje', 0.5, deckAt(h, 0.3) + 0.3, -4.2, 0.2],
+			['guard', 'baekje', 0, ds + 3.3, -9, 0],
+			['man', 'baekje', 0.4, deckAt(h, 0.95), 12, 0]
 		]);
-		return { parts: p, L: 18, B: 4, draft: 1, bob: 0.08 };
+		return { parts: p, L, B, draft: 1.3, bob: 0.06 };
 	}
 	if (kind === 'yamato') {
 		const h : HullSpec = {
@@ -691,6 +899,9 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		sail(p, { z: 0.8, foot: deckAt(h, 0.56) + 0.7, height: 5, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.5, fore: 0.25, deck: deckAt(h, 0.56) });
 		fit(p, h, { wood: '#7a5428', wales: [0.4], beams: 3, masts: [0.8], jars: 1, tiller: 1.6 });
+		// a catch in baskets, and the divers' gourd floats (테왁) hung at the rail
+		cargo(p, 0, deckAt(h, 0.3), -2.6, 2, 2);
+		if (FINE) for (let i = 0; i < 4; i++) p.push(piece(blob(0.17, 0.15, 0.17, (i % 2 ? -1 : 1) * 1.25, sheer(h, 0.6) - 0.3, 1 + i * 0.5, 8), '#e8c070', { grad: 0 }));
 		banner(p, 0, sheer(h, 0.04), -4.7, 1.8, '#E07030');
 		crew(p, [
 			['man', 'tamla', 0.6, deckAt(h, 0.3), -2, 1.2],
@@ -705,7 +916,22 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		block(p, 3.2, 1.8, 3.6, 0, deckAt(h, 0.15), -5.5, windows('#a3231e', '#d4a640', deckAt(h, 0.15), 1.8));
 		roof(p, 3.8, 4.2, 0.8, 0, deckAt(h, 0.15) + 1.8, -5.5, '#7a1a16');
 		fit(p, h, { wood: '#5a2a1a', masts: [1.4, -7.6] });
-		if (FINE) banner(p, 0, sheer(h, 0.02), -8.8, 3.2, '#c01818');
+		if (FINE) {
+			banner(p, 0, sheer(h, 0.02), -8.8, 3.2, '#c01818');
+			// a red silk canopy over the princess's seat amidships, lanterns at its corners
+			const dc = deckAt(h, 0.42);
+			for (const sx of [1, -1]) for (const sz of [1, -1]) p.push(piece(rod(0.05, [sx * 1.3, dc, -1.4 + sz * 1.2], [sx * 1.3, dc + 2.2, -1.4 + sz * 1.2], 6), GILT, { grad: 0 }));
+			const top = new THREE.BoxGeometry(2.9, 0.08, 2.7);
+			top.translate(0, dc + 2.25, -1.4);
+			p.push(piece(top, '#b01e1e', { grad: 0 }));
+			for (const sx of [1, -1]) for (const sz of [1, -1]) p.push(piece(blob(0.16, 0.2, 0.16, sx * 1.45, dc + 1.9, -1.4 + sz * 1.35, 8), '#f0b040', { grad: 0 }));
+			crew(p, [['woman', 'gaya', 0, dc, -1.4, 0, '#c0302a']]);
+			for (let i = 0; i < 8; i++) {
+				const u = 0.25 + (0.55 * (i + 0.5)) / 8;
+				for (const sx of [1, -1]) lotus(p, sidePt(h, u, 0.4, sx), sx, 0.2);
+			}
+		}
+		hands(p, h, 'gaya', 'man', [0.6, 0.72, 0.85, 0.18]);
 		sail(p, { z: 1.4, foot: deckAt(h, 0.58) + 1, height: 9.4, width: 7, color: '#b01e1e', battens: 7, peak: 0.9, deck: deckAt(h, 0.58) });
 		sail(p, { z: -7.6, foot: deckAt(h, 0.08) + 2, height: 3.6, width: 2.6, color: '#b01e1e', battens: 3, peak: 0.4, trim: 0.45, deck: deckAt(h, 0.08) });
 		return { parts: p, L: 18, B: 4.4, draft: 1, bob: 0.08 };
