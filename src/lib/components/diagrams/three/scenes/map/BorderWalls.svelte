@@ -66,10 +66,9 @@
 				vec3 c = gl_FrontFacing ? vR : vL;
 				float foot = 1.0 - smoothstep(0.0, 0.55, vRise);
 				float rim = smoothstep(0.86, 0.97, vRise) * (1.0 - smoothstep(0.97, 1.0, vRise));
-				/* glass: a faint body, a glancing sheen, and thin panes */
+				/* glass: one even sheet with a glancing sheen, no panes, so a frontier reads as one wall */
 				float glance = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
-				float pane = smoothstep(0.9, 1.0, abs(fract(vAlong * 6.0) * 2.0 - 1.0)) * 0.3;
-				float a = 0.3 + foot * 0.4 + rim * 0.6 + glance * 0.15 + pane;
+				float a = 0.34 + foot * 0.4 + rim * 0.6 + glance * 0.15;
 				vec3 col = mix(c, vec3(1.0), rim * 0.45 + glance * 0.15);
 				gl_FragColor = vec4(col, clamp(a, 0.0, 0.9) * opacity);
 			}
