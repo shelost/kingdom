@@ -2491,6 +2491,15 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			ctx.restore();
 		}
 	}
+	/** The season's snow, over the nations' colours and under the hillshade, so the hills still read through it. */
+	if (relief?.snow && nature) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(relief.snow, 0, 0, w, h);
+		ctx.restore();
+	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */
 	if (relief && elevation && shade > 0) {
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2508,14 +2517,6 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.drawImage(relief.lift, 0, 0, w, h);
-		ctx.restore();
-	}
-	if (relief?.snow && nature) {
-		ctx.setTransform(1, 0, 0, 1, 0, 0);
-		ctx.save();
-		ctx.imageSmoothingEnabled = true;
-		ctx.imageSmoothingQuality = 'high';
-		ctx.drawImage(relief.snow, 0, 0, w, h);
 		ctx.restore();
 	}
 	if (hegemonHalo) {

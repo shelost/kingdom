@@ -91,7 +91,7 @@
 			/* winter's oaks and maples stand bare: thinner, greyer crowns */
 			const bare = season === 'winter' && t.kind === 1;
 			sc.set(bare ? h * 0.72 : h, h, bare ? h * 0.72 : h);
-			const white = snowCover(t.m, t.lat, 0, season) * (t.kind === 2 ? 0.75 : 0.5);
+			const white = snowCover(t.m, t.lat, 0, season) * (t.kind === 2 ? 0.32 : 0.18);
 			q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, t.r * Math.PI * 2);
 			m.compose(v, q, sc);
 			if (t.kind === 2) {

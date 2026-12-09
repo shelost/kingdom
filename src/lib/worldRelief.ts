@@ -1147,9 +1147,9 @@ const MUD: Rgb = [168, 152, 128];
 const ROCK: Rgb = [200, 192, 176];
 const COVER_SEASON: Record<Season, Hue> = {
 	spring: { 1: [140, 182, 96], 2: [70, 118, 76], 3: [150, 180, 188], 4: ROCK, 5: SAND, 6: MUD, 7: [150, 182, 96], 8: [170, 188, 112], 9: [176, 170, 146], 10: [150, 172, 120] },
-	summer: { 1: [92, 138, 74], 2: [60, 108, 70], 3: [140, 184, 92], 4: ROCK, 5: SAND, 6: MUD, 7: [178, 184, 112], 8: [154, 172, 102], 9: [156, 168, 118], 10: [118, 158, 116] },
+	summer: { 1: [92, 138, 74], 2: [60, 108, 70], 3: [140, 184, 92], 4: ROCK, 5: SAND, 6: MUD, 7: [164, 180, 104], 8: [154, 172, 102], 9: [156, 168, 118], 10: [118, 158, 116] },
 	autumn: { 1: [198, 112, 54], 2: [72, 106, 70], 3: [214, 184, 96], 4: ROCK, 5: SAND, 6: MUD, 7: [198, 172, 120], 8: [192, 166, 108], 9: [162, 130, 96], 10: [204, 190, 146] },
-	winter: { 1: [150, 130, 112], 2: [70, 96, 82], 3: [206, 196, 172], 4: [228, 232, 238], 5: [224, 214, 186], 6: MUD, 7: [192, 178, 152], 8: [182, 170, 142], 9: [232, 236, 242], 10: [198, 186, 152] }
+	winter: { 1: [132, 112, 94], 2: [66, 92, 78], 3: [182, 162, 126], 4: [214, 218, 224], 5: [214, 200, 166], 6: MUD, 7: [170, 148, 116], 8: [162, 146, 114], 9: [204, 206, 210], 10: [180, 162, 124] }
 };
 /** Autumn's woods are not one colour: maple red, oak orange, ginkgo and birch gold. */
 const AUTUMN_LEAF: Rgb[] = [
@@ -1224,7 +1224,7 @@ export function snowCover(v: number, lat: number, slope: number, season: Season)
 	const t = (v - line - lift) / 380;
 	let a = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 	/* the northern plains under a thin winter dusting */
-	if (season === 'winter' && lat > 39.2) a = Math.max(a, Math.min(0.42, (lat - 39.2) * 0.3));
+	if (season === 'winter' && lat > 39.2) a = Math.max(a, Math.min(0.3, (lat - 39.2) * 0.22));
 	return a * (1 - Math.min(1, slope * 2.5) * 0.45);
 }
 
@@ -1243,9 +1243,9 @@ export function coverClass(v: number, l: number, r: number, u: number, dn: numbe
 	/* the valley floors and coastal plains: paddies south of the rice line, dry fields north of it */
 	if (v < 90 && slope < 0.025) return north ? 7 : n > 0.8 ? 7 : 3;
 	/* gentle ground below the hills: fields, with woodlots and village groves */
-	if (v < 320 && slope < 0.06) return n > 0.7 ? 1 : n < 0.3 ? 8 : 7;
+	if (v < 220 && slope < 0.06) return n > 0.7 ? 1 : n < 0.3 ? 8 : 7;
 	/* the low hills, cut over for fuel and grazing: scrub and grass where the noise says cleared */
-	if (v < 520 && slope < 0.13 && n < 0.4) return n < 0.22 ? 8 : 7;
+	if (v < 420 && slope < 0.13 && n < 0.34) return n < 0.2 ? 8 : 7;
 	/* the high plateau's flat tops: burnt-over fields (hwajeon) and open larch meadow among the conifers */
 	if (v > 750 && slope < 0.05 && north && n < 0.38) return n < 0.2 ? 8 : 7;
 	/* the far north (past the Yalu) and the high ground keep the conifers */
@@ -1377,7 +1377,7 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 					ni.data[o] = light ? 250 : 222;
 					ni.data[o + 1] = light ? 252 : 228;
 					ni.data[o + 2] = 255;
-					ni.data[o + 3] = sn * (light ? 0.88 : 0.7) * 255;
+					ni.data[o + 3] = sn * (light ? 0.78 : 0.62) * 255;
 				}
 			}
 			if (v > 0 && !abyss) {
