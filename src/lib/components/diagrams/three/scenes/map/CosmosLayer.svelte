@@ -280,7 +280,8 @@
 			peoples,
 			nature,
 			mythic,
-			split: 1
+			split: 1,
+			season
 		});
 		if (mod) paintModern(sheet, frame, mod, kit.palette.light);
 		const stampOn = (src: HTMLCanvasElement, pen: { x: number; y: number; w: number; h: number }) => {
@@ -309,7 +310,8 @@
 				peoples,
 				nature,
 				mythic: false,
-				split: 1
+				split: 1,
+				season
 			});
 			if (mod) paintModern(sphereSheet, pen, mod, kit.palette.light);
 			/* a tilted Samhan sees past the Ecumene's frame: melt its edge into the wide paint, never a straight wall */
@@ -335,7 +337,8 @@
 				peoples,
 				nature,
 				mythic: false,
-				split: 1
+				split: 1,
+				season
 			});
 			if (mod) paintModern(penSheet, pen, mod, kit.palette.light);
 			featherInset(penSheet, 0.05);
@@ -655,7 +658,8 @@
 			peoples,
 			nature,
 			mythic: outer === 'cosmos' && mythic,
-			styleK: outer === 'samhan' ? styleK : wideK
+			styleK: outer === 'samhan' ? styleK : wideK,
+			season
 		});
 		if (!changed && !insetTurn) return;
 		if (insetMod) paintModern(insetSheet, frame, insetMod, kit.palette.light);
@@ -682,7 +686,8 @@
 					peoples,
 					nature,
 					mythic: false,
-					styleK
+					styleK,
+					season
 				});
 				if (insetMod) paintModern(insetPen, win, insetMod, kit.palette.light);
 				featherInset(insetPen, 0.05);

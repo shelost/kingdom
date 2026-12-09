@@ -1173,6 +1173,7 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 			['turks-east', '東突厥', '동돌궐', 'Eastern Turks', 'khaganate', '카간국', [106, 46.6], [603, 630]],
 			['turks-west', '西突厥', '서돌궐', 'Western Turks', 'khaganate', '카간국', [74, 45], [603, 657]],
 			['xueyantuo', '薛延陀', '설연타', 'Xueyantuo', 'khaganate', '카간국', [104, 48.2], [629, 646]],
+			['turks-simo', '阿史那思摩', '아사나사마', 'Turks under Ashina Simo', 'Tang’s shield khaganate', '당의 방패 카간국', [111, 41.3], [639, 644]],
 			['turks-second', '後突厥', '후돌궐', 'Second Turkic Khaganate', 'the Orkhon khagans', '오르혼의 카간', [104, 47.6], [682, 744]],
 			['turgesh', '突騎施', '돌기시', 'Türgesh', 'khaganate', '카간국', [76, 44.2], [699, 766]],
 			['uyghur', '回紇', '위구르', 'Uyghur Khaganate', 'the Orkhon khagans', '오르혼의 카간', [103, 48.4], [744, 840]],
@@ -1330,7 +1331,9 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		at: [112, 4],
 		scopes: ['world', 'cosmos']
 	},
-	{ id: 'yizhou', region: 'sea', han: '', ko: '이주', en: 'Yizhou', native: 'इयु', at: [121.1, 23.7], sub: true, scopes: ['sphere'] },
+	/* Wu's Yizhou (夷州, 230); the Sui Shu's Liuqiu (流求), raided in 607 and 610, is most often read as Taiwan (some read the Ryukyus) */
+	{ id: 'yizhou', region: 'sea', han: '夷州', ko: '이주', en: 'Yizhou', native: 'इयु', at: [121.1, 23.7], sub: true, years: [-300, 606], scopes: ['sphere'] },
+	{ id: 'liuqiu', region: 'sea', han: '流求', ko: '유구', en: 'Liuqiu', at: [121.1, 23.7], sub: true, years: [607, 1400], scopes: ['sphere'] },
 	{ id: 'funan', region: 'sea', han: '', ko: '부남', en: 'Funan', native: 'फुनान', at: [105.4, 11], sub: true, scopes: ['sphere'] },
 	{ id: 'champa', region: 'sea', han: '', ko: '임읍', en: 'Champa', native: 'चम्पा', at: [108.8, 14.4], sub: true, scopes: ['sphere'] },
 	{ id: 'chenla', region: 'sea', han: '', ko: '진랍', en: 'Chenla', native: 'ចេនឡា', at: [104.2, 13], sub: true, scopes: ['sphere'] },

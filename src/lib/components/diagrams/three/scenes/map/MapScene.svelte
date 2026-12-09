@@ -8,6 +8,7 @@
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
 	import { districtsAt } from '$lib/districts';
+	import { peopleDrift, steppeSpotsAt } from '$lib/steppe';
 	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
@@ -1595,8 +1596,24 @@
 		setFishEye(fish);
 		if (!tribesOn) return [];
 		return tribesAt(year)
+			.map((t) => {
+				/* the people's name walks with its camps; a kingdom's name stays put */
+				const [dl, dp] = peopleDrift(t.id, year, season);
+				if (!dl && !dp) return t;
+				const [x, y] = project(t.lon + dl, t.lat + dp);
+				return { ...t, x, y };
+			})
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.006) }));
+	});
+	/** Each tribe's own camp up close (the Khitan's eight, the Malgal's seven, Taiwan's peoples), drifting with the years. */
+	const campsOn = $derived(labels && showTribes && !beginning && stateletsOn && (scope === 'samhan' || scope === 'sphere'));
+	const camps = $derived.by(() => {
+		setFishEye(fish);
+		if (!campsOn) return [];
+		return steppeSpotsAt(year, season)
+			.filter((c) => scope !== 'samhan' || inSheet(c.x, c.y))
+			.map((c) => ({ ...c, at: lifted(c.x, c.y, fitWidth * 0.005) }));
 	});
 	/** The kingdoms' inner divisions in the story's years (five bu, clan seats, ju). Small, and only up close. */
 	const districtsOn = $derived(realmsOn && scope === 'samhan' && stateletsOn);
@@ -1964,6 +1981,12 @@
 	</KitLabel>
 {/each}
 
+{#each camps as c (c.id)}
+	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={campsOn}>
+		<span class="camp" title={c.note ?? ''} style:--camp={c.color}>{ko ? c.name.ko : c.name.en}<span class="han">{c.name.han}</span></span>
+	</KitLabel>
+{/each}
+
 {#each hojok as h (h.id)}
 	<KitLabel at={h.at} tone="note" size="sm" moveDelay={0} show={realmsOn && room.has(`hojok:${h.id}`)}>
 		<HojokMark hanja={h.hanja} name={ko ? h.ko : h.en} epithet={ko ? h.epiKo : h.epi} color={h.color} />
@@ -2170,6 +2193,22 @@
 		white-space: nowrap;
 		color: color-mix(in srgb, var(--fg) 62%, transparent);
 		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+	}
+
+	/* a tribe's camp: no realm, so no capitals, just its name in its own shade and the annals' characters */
+	.camp {
+		font-style: italic;
+		font-size: 0.8em;
+		font-weight: 600;
+		white-space: nowrap;
+		color: color-mix(in srgb, var(--camp) 55%, var(--fg));
+		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+		.han {
+			margin-left: 0.3em;
+			font-style: normal;
+			font-weight: 500;
+			opacity: 0.7;
+		}
 	}
 
 	.river-name {
