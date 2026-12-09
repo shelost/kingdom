@@ -299,7 +299,18 @@ export function steppeLandsAt(year: number, season: Season = 'summer'): SteppeLa
 	for (const p of STEPPE) {
 		if (!p.ring || year < p.from || year > p.to) continue;
 		const [dl, dp] = drift(p.id, p.mobile, p.herders, year, season);
-		const pts = p.ring.map(([lon, lat]) => project(lon + dl, lat + dp));
+		/* rounded twice (Chaikin), so a khaganate's edge is a sweep of grass, not a surveyor's line */
+		let ring = p.ring.map(([lon, lat]) => [lon + dl, lat + dp] as [number, number]);
+		for (let k = 0; k < 2; k++) {
+			ring = ring.flatMap((a, i) => {
+				const b = ring[(i + 1) % ring.length];
+				return [
+					[a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25],
+					[a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]
+				] as [number, number][];
+			});
+		}
+		const pts = ring.map(([lon, lat]) => project(lon, lat));
 		const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length;
 		const cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
 		out.push({ people: p.id, en: p.en, ko: p.ko, color: p.color, d: pathOf(pts), x: cx, y: cy });

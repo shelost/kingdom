@@ -65,7 +65,7 @@ export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx)
 	}
 	/* one khagan, one land: a firmer edge than the scattered tribes */
 	tc.setTransform(1, 0, 0, 1, 0, 0);
-	tc.filter = feather(5);
+	tc.filter = feather(10);
 	o.sheet(tc);
 	tc.globalAlpha = 0.86;
 	for (const r of realms) {
