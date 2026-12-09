@@ -2887,7 +2887,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		haze: river ? '#c3dcf0' : '#e0e6ea',
 		// on a river the pieces stand under a clear blue sky: deep overhead, pale at the horizon, the air far-seeing
 		realm: river
-			? { top: '#3273cc', bottom: '#a9cdee', fog: '#c3dcf0', fogNear: 320, fogFar: 1600, sun: '#fff6e6', sunI: 2.1, hemi: '#dcebf7', ground: '#7d8f62', hemiI: 0.4, env: 1, exposure: 0.9, bloom: 0.08, light: 'day', bare: true }
+			? { top: '#3273cc', bottom: '#a9cdee', fog: '#c3dcf0', fogNear: 320, fogFar: 1600, sun: '#fff6e6', sunI: 2.1, hemi: '#dcebf7', ground: '#7d8f62', hemiI: 0.4, env: 1, exposure: 0.9, bloom: 0.08, light: 'day' }
 			: {
 			// A clear, cool day over the museum's lawn; metals still mirror a lit studio room rather than this gradient
 			top: '#dbe6f0',
