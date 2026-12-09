@@ -306,7 +306,7 @@ export type TradeRoute = {
 	en: string;
 	ko: string;
 	/** whose ships keep it */
-	side: 'baekje' | 'silla' | 'gaya' | 'goguryeo';
+	side: 'baekje' | 'silla' | 'gaya' | 'goguryeo' | 'wa';
 	from: number;
 	to: number;
 	line: LonLat[];
@@ -629,9 +629,96 @@ export const TRADE_ROUTES: TradeRoute[] = [
 		at: 0.55,
 		goods: { en: 'envoys, furs, ginseng', ko: '사신, 모피, 인삼' },
 		note: 'Down the Han and out past Ganghwa to the Shandong cape: the first road of Baekje’s embassies, while its capital stood on the Han (371–475). The Han mouth and the open sea past it are plain; the line across is a reading.'
+	},
+	{
+		id: 'goguryeo_koshi',
+		en: 'Goguryeo’s East Sea road to Koshi',
+		ko: '고구려 동해길',
+		side: 'goguryeo',
+		from: 570,
+		to: 668,
+		line: [
+			[127.45, 39.16],
+			[128.3, 38.75],
+			[129.6, 38.2],
+			[131.6, 37.7],
+			[133.8, 37.35],
+			[135.6, 37.0],
+			[136.65, 36.75]
+		],
+		sure: 'approx',
+		at: 0.5,
+		goods: { en: 'envoys, monks, and its plea for allies against Silla', ko: '사신과 승려 · 신라에 맞설 동맹' },
+		note: 'Goguryeo’s envoys first reached Yamato across the East Sea, cast ashore at Koshi in 570 (Nihon Shoki, RECORD); Goguryeo’s monks Hyeja and Damjing went to Yamato in these years. The crossing from the Wonsan coast is a reading.'
+	},
+	{
+		id: 'wa_west',
+		en: 'Yamato’s road to Sui and Tang',
+		ko: '왜의 견수사·견당사 길',
+		side: 'wa',
+		from: 600,
+		to: 669,
+		line: [
+			[135.43, 34.68],
+			[133.0, 34.3],
+			[130.9, 33.95],
+			[130.4, 33.62],
+			[129.7, 33.8],
+			[129.3, 34.45],
+			[128.6, 34.72],
+			[127.4, 34.35],
+			[126.2, 34.55],
+			[126.0, 35.4],
+			[126.15, 36.3],
+			[125.75, 37.05],
+			[124.6, 37.55],
+			[122.9, 37.75],
+			[120.75, 37.81]
+		],
+		sure: 'record',
+		at: 0.62,
+		goods: { en: 'envoys, students and monks; back came books, law and Buddhist rites', ko: '사신, 유학생, 승려 · 서책, 율령, 불교 의례' },
+		note: 'The northern road of Yamato’s embassies to Sui (600, 607, 608, 614: Book of Sui and Nihon Shoki, RECORD) and to Tang (from 630): from Naniwa through the Inland Sea to Tsukushi, by Iki and Tsushima, up the Baekje coast and across to Shandong, sailing under the peninsula’s kingdoms’ leave. After the war of 663 it closed; the line along the coast is a reading.'
 	}
-
 ];
+
+/**
+ * How busy each road was, as ships on it at once, and whose ships sailed it besides its keeper's.
+ * A reading, not a count: no source numbers the ships. What the record does show (Samguk Sagi, Nihon
+ * Shoki, the Song, Liang and Sui histories): Baekje was the sea kingdom of the three, with embassies to
+ * every Southern court from 372, a standing road of monks, scholars, craftsmen and troops to Yamato, and
+ * the coast roads between; Silla came to the sea late, through Danghang after 553, and its road grew
+ * with the Tang alliance (648); Goguryeo looked west by land, to the Northern courts, and sent fewer
+ * ships. So Baekje's roads carry most of the ships on the map.
+ */
+export const ROUTE_TRAFFIC: Record<string, { ships: number; crews?: ('baekje' | 'silla' | 'gaya' | 'goguryeo' | 'wa' | 'china')[] }> = {
+	baekje_yamato: { ships: 6, crews: ['baekje', 'baekje', 'wa'] },
+	baekje_west: { ships: 3 },
+	baekje_jiankang: { ships: 4, crews: ['baekje', 'baekje', 'china'] },
+	baekje_north_coast: { ships: 2 },
+	baekje_south_coast: { ships: 3 },
+	baekje_jeju_wa: { ships: 2, crews: ['baekje', 'wa'] },
+	baekje_seto: { ships: 3, crews: ['baekje', 'wa'] },
+	baekje_gaya: { ships: 1 },
+	baekje_geum: { ships: 2 },
+	baekje_han: { ships: 2 },
+	silla_tang: { ships: 2, crews: ['silla', 'silla', 'china'] },
+	silla_yamato: { ships: 1 },
+	gaya_iron: { ships: 3, crews: ['gaya', 'gaya', 'wa'] },
+	goguryeo_sea: { ships: 1 },
+	goguryeo_koshi: { ships: 1 },
+	wa_west: { ships: 1 }
+};
+
+/** The sails' colours: each kingdom's own, and the Chinese courts' and Yamato's for their ships on the roads. */
+export const SHIP_SAIL: Record<string, string> = {
+	baekje: '#f2c14e',
+	silla: '#6fa8ff',
+	gaya: '#c58cff',
+	goguryeo: '#ff7a6a',
+	wa: '#ff8fc4',
+	china: '#e0874a'
+};
 
 /** Ports the Economic layer marks: the harbour places, and Danghang, Gimhae and Ungjin’s landings. */
 export const PORT_IDS = new Set(['gudeurae', 'gibeolpo', 'danghang', 'ajinpo', 'deokmul', 'dengzhou', 'laizhou', 'chengshan', 'tsukushi', 'eastern_harbor', 'geumgwan']);
@@ -641,5 +728,6 @@ export const ROUTE_TINT: Record<TradeRoute['side'], string> = {
 	baekje: '#f2c14e',
 	silla: '#6fa8ff',
 	gaya: '#c58cff',
-	goguryeo: '#ff7a6a'
+	goguryeo: '#ff7a6a',
+	wa: '#ff8fc4'
 };

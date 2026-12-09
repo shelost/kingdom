@@ -1987,6 +1987,8 @@ export interface CosmosPaint {
 	styleK?: number;
 	/** Natural's season: where the herders camp (the steppe peoples walk north in summer). */
 	season?: Season;
+	/** The nomads' camps walk in 3D over the paint: paint only their grounds, faint. */
+	campsWalk?: boolean;
 }
 
 /**
@@ -2018,7 +2020,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		mythic = true,
 		split: splitOpt,
 		styleK,
-		season = 'summer'
+		season = 'summer',
+		campsWalk = false
 	} = o;
 	const split = splitOpt ?? cosmosSplitOf();
 	const { living: liveDisc, dead: deadDisc } = discsAt(split);
@@ -2047,6 +2050,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		mythic,
 		styleK ?? '',
 		season,
+		campsWalk,
 		standing.map((r) => r[0]).join(',')
 	].join('|');
 	if (painted.get(sheet) === key) return false;
@@ -2419,7 +2423,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.globalAlpha = 1;
 		ctx.drawImage(edge, 0, 0);
 		/** The Khitan and the Malgal: no border, a soft wash of their own colour on the land no kingdom paints. */
-		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season });
+		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, campsWalk });
 		else if (!everySite) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, realmsOnly: true });
 		/**
 		 * The senior crown radiates outward. One silhouette, blurred past its

@@ -612,7 +612,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Kesong',
 		lon: 126.55,
 		lat: 37.97,
-		groups: [[-108, 'Zhenfan']], h: [[-999, 'gojoseon', '?'], [-108, 'china', '?'], [-82, null], [250, 'baekje'], [396, 'goguryeo'], [553, 'silla', '?'], [668, 'silla']]
+		groups: [[-108, 'Zhenfan']], h: [[-999, 'gojoseon', '?'], [-108, 'china', '?'], [-82, null], [250, 'baekje'], [396, 'goguryeo'], [668, 'silla']]
 	},
 
 	// ——— the east coast: Okjeo and Dongye ———
@@ -690,7 +690,8 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Maeso (Yunchun)',
 		lon: 127.07,
 		lat: 38.1,
-		h: [[-999, null], [250, 'baekje', '?'], [396, 'goguryeo'], [553, 'silla', '?'], [668, 'silla']]
+		/* north of the Imjin and the Hantan: Goguryeo's river forts (Hororogoru, Dangpo, Eundae-ri) held this bank until 668 */
+		h: [[-999, null], [250, 'baekje', '?'], [396, 'goguryeo'], [668, 'silla']]
 	},
 	{
 		id: 'danghang',
@@ -1794,6 +1795,22 @@ export interface Holding {
 export function holderAt(site: BorderSite, year: number): Holding {
 	const row = site.h.findLast(([from]) => from <= year);
 	return { polity: row?.[1] ?? null, disputed: row?.[2] === '?' };
+}
+
+/**
+ * Who held the ground at a sheet point (project units, not fish-eyed) in `year`: the nearest site's
+ * holder, if the point lies within that site's reach; null on open ground no site claims.
+ */
+export function holderOfPoint(x: number, y: number, year: number): PolityId | null {
+	let best = -1;
+	let bd = Infinity;
+	for (let i = 0; i < BORDER_SITES.length; i++) {
+		const s = BORDER_SITES[i];
+		const d = (s.x - x) ** 2 + (s.y - y) ** 2;
+		if (d < bd) (bd = d), (best = i);
+	}
+	if (best < 0 || Math.sqrt(bd) > BORDER_SITES[best].r) return null;
+	return holderAt(BORDER_SITES[best], year).polity;
 }
 
 export interface HojokMark {

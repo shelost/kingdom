@@ -255,6 +255,10 @@ export interface SteppeSpot {
 	d: string;
 	sure: SteppeSure;
 	note?: string;
+	/** The people's wandering, 0 (settled) up. */
+	mobile: number;
+	/** The ground the camp walks over (its oval half again as wide), for when the camps walk. */
+	ground: string;
 }
 
 export interface SteppeLand {
@@ -280,14 +284,18 @@ export function steppeSpotsAt(year: number, season: Season = 'summer'): SteppeSp
 			const r = g.km * KM;
 			/* a little wider than tall, along the valleys, and turned by the drift so no two camps match */
 			const turn = dl * 0.6;
-			const pts: [number, number][] = [];
-			for (let i = 0; i < 28; i++) {
-				const t = (i / 28) * Math.PI * 2;
-				const ex = Math.cos(t) * r * 1.2;
-				const ey = Math.sin(t) * r * 0.85;
-				pts.push([x + ex * Math.cos(turn) - ey * Math.sin(turn), y + ex * Math.sin(turn) + ey * Math.cos(turn)]);
-			}
-			out.push({ people: p.id, id: g.id, name, color: shadeHex(p.color, g.shade), x, y, r, d: pathOf(pts), sure: g.sure, note: g.note });
+			const oval = (k: number) => {
+				const pts: [number, number][] = [];
+				for (let i = 0; i < 28; i++) {
+					const t = (i / 28) * Math.PI * 2;
+					const ex = Math.cos(t) * r * 1.2 * k;
+					const ey = Math.sin(t) * r * 0.85 * k;
+					pts.push([x + ex * Math.cos(turn) - ey * Math.sin(turn), y + ex * Math.sin(turn) + ey * Math.cos(turn)]);
+				}
+				return pts;
+			};
+			const pts = oval(1);
+			out.push({ people: p.id, id: g.id, name, color: shadeHex(p.color, g.shade), x, y, r, d: pathOf(pts), sure: g.sure, note: g.note, mobile: p.mobile, ground: pathOf(oval(1.5)) });
 		}
 	}
 	return out;
@@ -322,4 +330,80 @@ export function steppeLandsAt(year: number, season: Season = 'summer'): SteppeLa
 export function peopleDrift(id: string, year: number, season: Season = 'summer'): [number, number] {
 	const p = STEPPE.find((q) => q.id === id || (id === 'heishui' && q.id === 'mohe'));
 	return p ? drift(p.id, p.mobile * 0.6, p.herders, year, season) : [0, 0];
+}
+
+/**
+ * A camp that walks: the herds and tents of one tribe, wandering inside its own ground through the
+ * year (the map's Motion). Sheet units, not fish-eyed. `amp` is how far it strays from the ground's
+ * middle; the Khitan stray furthest, the Malgal (hunters and farmers on the rivers) less, the khagan's
+ * hordes least, for one khagan held them to his pastures. INVENTION: the walk itself.
+ */
+export interface NomadCamp {
+	id: string;
+	people: string;
+	color: string;
+	x: number;
+	y: number;
+	/** half-length and half-width of the camp, and its turn (radians, sheet frame) */
+	rx: number;
+	ry: number;
+	turn: number;
+	amp: number;
+	/** a seed in 0–1 for its own path */
+	seed: number;
+	/** how fast it walks: the Khitan 1, the Malgal less, the khagan's hordes least */
+	pace: number;
+}
+
+const seedOf = (id: string) => {
+	let s = 0;
+	for (let i = 0; i < id.length; i++) s = (s * 31 + id.charCodeAt(i)) % 997;
+	return s / 997;
+};
+
+/** How far a people's camps stray inside their ground, as a share of the ground's reach. */
+const STRAY: Record<string, number> = { khitan: 0.62, mohe: 0.34, xueyantuo: 0.35, simo: 0.35 };
+const PACE: Record<string, number> = { khitan: 1, mohe: 0.65, xueyantuo: 0.45, simo: 0.45 };
+
+export function nomadCampsAt(year: number, season: Season = 'summer'): NomadCamp[] {
+	const out: NomadCamp[] = [];
+	for (const s of steppeSpotsAt(year, season)) {
+		const stray = STRAY[s.people] ?? 0;
+		if (!stray || !s.mobile) continue;
+		const [dl] = drift(s.id, s.mobile, true, year, season);
+		/* the camp itself a little smaller than its ground, so it has room to walk */
+		out.push({ id: s.id, people: s.people, color: s.color, x: s.x, y: s.y, rx: s.r * 0.78, ry: s.r * 0.56, turn: dl * 0.6, amp: s.r * stray, seed: seedOf(s.id), pace: PACE[s.people] ?? 0.5 });
+	}
+	/* a khaganate's hordes: three camps round the khagan's, in his land's deeper shade */
+	for (const p of STEPPE) {
+		if (!p.ring || year < p.from || year > p.to) continue;
+		const land = steppeLandsAt(year, season).find((l) => l.people === p.id);
+		if (!land) continue;
+		const ring = p.ring.map(([lon, lat]) => project(lon, lat));
+		const span = Math.max(...ring.map((q) => q[0])) - Math.min(...ring.map((q) => q[0]));
+		const tall = Math.max(...ring.map((q) => q[1])) - Math.min(...ring.map((q) => q[1]));
+		const r = Math.min(span, tall) * 0.2;
+		[
+			[0, 0, -0.12],
+			[-0.24, 0.12, 0.08],
+			[0.24, -0.08, -0.05]
+		].forEach(([fx, fy, sh], i) => {
+			const id = `${p.id}-${i}`;
+			out.push({ id, people: p.id, color: shadeHex(p.color, sh - 0.1), x: land.x + fx * span, y: land.y + fy * tall, rx: r, ry: r * 0.7, turn: (i - 1) * 0.4, amp: r * (STRAY[p.id] ?? 0.35), seed: seedOf(id), pace: PACE[p.id] ?? 0.45 });
+		});
+	}
+	return out;
+}
+
+/**
+ * Where a walking camp stands at time `t` (seconds): two slow swings that never quite repeat, inside
+ * `amp` of the middle of its ground. Pure, so the 3D view and anything else agree.
+ */
+export function campWalk(c: NomadCamp, t: number): [number, number] {
+	const a = (0.22 + c.seed * 0.14) * c.pace;
+	const b = (0.17 + (1 - c.seed) * 0.12) * c.pace;
+	const ph = c.seed * 40;
+	const x = Math.sin(t * a + ph) * 0.72 + Math.sin(t * b * 2.3 + ph * 1.7) * 0.28;
+	const y = Math.cos(t * b + ph * 0.6) * 0.72 + Math.sin(t * a * 1.9 + ph * 2.3) * 0.28;
+	return [x * c.amp, y * c.amp * 0.8];
 }
