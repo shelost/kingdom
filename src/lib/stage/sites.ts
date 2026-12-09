@@ -295,7 +295,9 @@ export const STAGE_SITES: StageSite[] = [
 			'In 645 Taizong’s army sits under Ansi for some three months and leaves without it. The commander is unnamed in the histories this chronicle uses.',
 			'The usual identification is the Yingchengzi fortress at Haicheng: stone walls along a horseshoe of ridges round a valley, a gate where the valley opens.',
 			'For sixty days the Tang heap an earthen mound against the south-east wall. It slumps onto the wall, the defenders take it, and the Tang never win it back.',
-			'The usual identification puts Ansi in the Qianshan foothills, ridges on every side but the valley mouth. The red command halls on the summit, above a sea of cloud, are the board’s invention.'
+			'The usual identification puts Ansi in the Qianshan foothills, ridges on every side but the valley mouth. The red command halls on the summit, above a sea of cloud, are the board’s invention.',
+			'Taizong turns back in the ninth month: the Liaodong cold came early, the grass withered and the water froze (Zizhi Tongjian). The stage shows that autumn.',
+			'The ring is drawn a couple of kilometres round, with low battered walls and bastions without towers, as Goguryeo built in Liaodong; the exact measure is ours.'
 		],
 		eras: [{ year: 645, en: '645 · the siege', ko: '645 · 안시성 싸움' }]
 	},
