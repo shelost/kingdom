@@ -22,6 +22,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
+	import { setMotion } from '$lib/components/diagrams/three/scenes/map/ambient';
 	import { COSMOS_GAZES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
@@ -138,6 +139,18 @@
 	}
 
 
+	/** Motion: the nomads' camps, the roads' pulses, the ships, the sea and the clouds. Kept between visits. */
+	const MOTION_KEY = 'map-motion';
+	let motion = $state(true);
+	$effect(() => setMotion(motion));
+	function toggleMotion() {
+		motion = !motion;
+		try {
+			localStorage.setItem(MOTION_KEY, motion ? '1' : '0');
+		} catch {
+			/* private mode */
+		}
+	}
 	/** The control panel folds to its first row; the choice is kept between visits. */
 	const FOLD_KEY = 'map-panel-folded';
 	let folded = $state(false);
@@ -417,6 +430,7 @@
 		warm3d();
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';
+			motion = localStorage.getItem(MOTION_KEY) !== '0';
 		} catch {
 			/* private mode */
 		}
@@ -592,6 +606,10 @@
 								<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => setNameMode(labels ? 'off' : 'labels')}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">title</span>{ko ? '이름' : 'Names'}
+								</button>
+								<button type="button" role="switch" class="switch" aria-checked={motion} onclick={toggleMotion} title={ko ? '움직임: 유목민의 진영, 바닷길의 빛과 배, 바다와 구름' : 'Motion: the nomads’ camps, the roads’ pulses and ships, the sea and the clouds'}>
+									<span class="track" aria-hidden="true"><span class="knob"></span></span>
+									<span class="material-symbols-outlined" aria-hidden="true">animation</span>{ko ? '움직임' : 'Motion'}
 								</button>
 								{#if showNames}
 									<button type="button" role="switch" class="switch" aria-checked={rulers} onclick={() => setNameMode(rulers ? 'labels' : 'rulers')}>

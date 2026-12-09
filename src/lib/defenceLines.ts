@@ -30,6 +30,8 @@
  * marked 'r' begins such a stretch) the range is the wall and it is drawn lower; where a road crosses,
  * the pass's own mark stands on the line.
  */
+import { BORDER_SITES, holderAt, project, type PolityId } from '$lib/borders';
+
 export type DefenceFort = { en: string; ko: string; at: [number, number]; sure: 'record' | 'approx' | 'invention'; note: string };
 export type DefenceLine = {
 	id: string;
@@ -171,9 +173,9 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[126.937, 37.993],
 			[127.01, 38.04],
 			[127.07, 38.025],
-			[127.3, 38.2, 'r'],
-			[127.9, 38.22, 'r'],
-			[128.56, 38.2]
+			[127.3, 38.25, 'r'],
+			[127.75, 38.5, 'r'],
+			[128.35, 38.62]
 		],
 		forts: [
 			{ en: 'Hororogoru', ko: '호로고루', at: [126.937, 37.993], sure: 'record', note: 'A Goguryeo fort on a cliff over the Imjin’s ford, with a stone wall across its neck (excavated). It watched the crossing to Silla’s Chiljung.' },
@@ -202,8 +204,8 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[127.92, 35.72],
 			[128.16, 35.57],
 			[128.05, 35.42, 'r'],
-			[127.76, 35.3, 'r'],
-			[127.77, 35.0]
+			[127.95, 35.22],
+			[127.93, 34.97]
 		],
 		gates: [{ en: 'Daeya gate', ko: '대야 관문', at: [128.16, 35.57] }],
 		forts: [
@@ -226,8 +228,8 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[126.6, 37.72],
 			[126.76, 37.8],
 			[126.92, 37.945],
-			[127.06, 37.96],
-			[127.21, 37.9],
+			[127.04, 37.87],
+			[127.21, 37.84],
 			[127.8, 37.98, 'r'],
 			[128.3, 38.0, 'r'],
 			[128.6, 38.05]
@@ -294,12 +296,12 @@ export const DEFENCE_LINES: DefenceLine[] = [
 		line: [
 			[126.84, 36.95],
 			[127.2, 36.83],
-			[127.52, 36.62],
+			[127.33, 36.6],
 			[127.43, 36.3],
 			[127.52, 36.08],
-			[127.7, 35.9],
-			[127.83, 35.62],
-			[127.95, 35.4, 'r'],
+			[127.58, 35.88],
+			[127.5, 35.6],
+			[127.6, 35.4, 'r'],
 			[127.7, 35.25, 'r'],
 			[127.72, 34.98]
 		],
@@ -362,4 +364,154 @@ export function ringLine(at: [number, number], r: number, n = 40): [number, numb
 		const t = (i / n) * Math.PI * 2;
 		return [at[0] + Math.cos(t) * r * k, at[1] + Math.sin(t) * r] as [number, number];
 	});
+}
+
+/* —— the lines on the timeline: what is still held, what an enemy has broken —— */
+
+/** Each kingdom's capital in a year: where a broken line leaves the road open to. */
+export function capitalOf(side: DefenceLine['side'], year: number): { at: [number, number]; en: string; ko: string } {
+	if (side === 'silla') return { at: [129.22, 35.83], en: 'Gyeongju', ko: '경주' };
+	if (side === 'baekje') {
+		if (year < 475) return { at: [127.12, 37.52], en: 'Hanseong', ko: '한성' };
+		if (year < 538) return { at: [127.12, 36.46], en: 'Ungjin', ko: '웅진' };
+		return { at: [126.91, 36.28], en: 'Sabi', ko: '사비' };
+	}
+	if (year < 427) return { at: [126.19, 41.13], en: 'Gungnae', ko: '국내성' };
+	return { at: [125.75, 39.02], en: 'Pyongyang', ko: '평양' };
+}
+
+/**
+ * A stretch of a line in one state: held by its own side, or in an enemy's hands since `since`. Ground
+ * the side never held while the line stood (beyond its frontier in that age) is not drawn at all, so a
+ * line grows where its kingdom gains and breaks where it loses.
+ */
+export type LineStretch = { pts: [number, number][]; range: boolean[]; lost: PolityId | null; since: number };
+export type LineBreach = { at: [number, number]; by: PolityId; since: number; km: number };
+export type LineState = { stretches: LineStretch[]; breaches: LineBreach[] };
+
+const KM = (() => {
+	const [, a] = project(127.5, 36);
+	const [, b] = project(127.5, 37);
+	return Math.abs(a - b) / 111;
+})();
+/** Samples along a line, every few kilometres. */
+const STEP_KM = 5;
+/** The sites nearest each sample that decide who holds it. */
+const NEAREST = 8;
+
+type Sample = { p: [number, number]; r: boolean; near: { i: number; d: number }[] };
+type LineCache = { samples: Sample[]; held: Map<number, (PolityId | null)[]> };
+const lineCache = new Map<string, LineCache>();
+
+function samplesOf(d: DefenceLine): LineCache {
+	const hit = lineCache.get(d.id);
+	if (hit) return hit;
+	const line = d.kind === 'ring' && d.ring ? ringLine(d.ring.at, d.ring.r).map((p) => [...p] as [number, number]) : (d.line ?? []);
+	const raw: { p: [number, number]; r: boolean }[] = [];
+	for (let i = 0; i < line.length - 1; i++) {
+		const a = line[i];
+		const b = line[i + 1];
+		const km = Math.hypot((b[0] - a[0]) * 111 * Math.cos((a[1] * Math.PI) / 180), (b[1] - a[1]) * 111);
+		const n = Math.max(1, Math.ceil(km / STEP_KM));
+		for (let k = 0; k < n; k++) raw.push({ p: [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n], r: a[2] === 'r' });
+	}
+	const last = line[line.length - 1];
+	if (last) raw.push({ p: [last[0], last[1]], r: false });
+	const samples = raw.map(({ p, r }) => {
+		const [x, y] = project(p[0], p[1]);
+		const near = BORDER_SITES.map((s, i) => ({ i, d: Math.hypot(s.x - x, s.y - y) }))
+			.sort((a, b) => a.d - b.d)
+			.slice(0, NEAREST);
+		return { p, r, near };
+	});
+	const out = { samples, held: new Map() };
+	lineCache.set(d.id, out);
+	return out;
+}
+
+/**
+ * Who has the ground under a sample of `side`'s line in `year`: null while `side` holds it. A line runs
+ * along a frontier, so its own side's nearest site may stand a little further off than the enemy's across
+ * the border; it counts as held while its side's nearest site is no more than about a third further than
+ * the nearest of all. Ground no site claims (a high range) stays with the line.
+ */
+function takenAt(s: Sample, side: PolityId, year: number): PolityId | null {
+	const first = s.near[0];
+	if (!first) return null;
+	const site = BORDER_SITES[first.i];
+	const holder = holderAt(site, year).polity;
+	if (!holder || holder === side || first.d > site.r) return null;
+	const own = s.near.find((n) => holderAt(BORDER_SITES[n.i], year).polity === side);
+	if (own && own.d <= first.d * 1.35 + 6 * KM) return null;
+	return holder;
+}
+
+/** Each sample's holder in `year`, cached per line and year. */
+function heldAt(d: DefenceLine, c: LineCache, year: number): (PolityId | null)[] {
+	const hit = c.held.get(year);
+	if (hit) return hit;
+	const v = c.samples.map((s) => takenAt(s, d.side as PolityId, year));
+	c.held.set(year, v);
+	return v;
+}
+
+const memo = new Map<string, LineState>();
+/**
+ * A line in `year`: its stretches, held or lost, and each breach with the year it was first broken.
+ * Scrubbing the timeline shows a line give way where the border moved across it (Daeya in 642: Silla's
+ * first line against Baekje broken, the road to Gyeongju open).
+ */
+export function defenceStateAt(d: DefenceLine, year: number): LineState {
+	const key = `${d.id}|${year}`;
+	const hit = memo.get(key);
+	if (hit) return hit;
+	const c = samplesOf(d);
+	const now = heldAt(d, c, year);
+	/* for each sample: the last year since the line stood that its side held it (or none) */
+	const lastHeld = c.samples.map((_, i) => {
+		if (!now[i]) return year;
+		for (let y = year - 1; y >= d.from; y--) if (!heldAt(d, c, y)[i]) return y;
+		return null;
+	});
+	type Tag = { lost: PolityId | null; since: number } | null;
+	const tag: Tag[] = now.map((v, i) => (lastHeld[i] === null ? null : v ? { lost: v, since: lastHeld[i]! + 1 } : { lost: null, since: d.from }));
+	/* a lone sample in other hands is the frontier's wobble, not a breach */
+	const same = (a: Tag, b: Tag) => !!a && !!b && a.lost === b.lost && a.since === b.since;
+	const clean: Tag[] = tag.map((t, i) => (t?.lost && !same(t, tag[i - 1]) && !same(t, tag[i + 1]) ? { lost: null, since: d.from } : t));
+	/* a few held samples between two stretches lost to the same enemy (a ridge no site claims) fall with them */
+	for (let i = 1; i < clean.length; i++) {
+		if (!clean[i - 1]?.lost || clean[i]?.lost !== null || !clean[i]) continue;
+		let j = i;
+		while (j < clean.length && clean[j] && !clean[j]!.lost) j++;
+		const after = clean[j];
+		if (j - i <= 3 && after?.lost === clean[i - 1]!.lost) {
+			const t = after.since >= clean[i - 1]!.since ? after : clean[i - 1];
+			for (let k = i; k < j; k++) clean[k] = t;
+			for (let k = j; k < clean.length && same(clean[k], after); k++) clean[k] = t;
+		}
+	}
+	const stretches: LineStretch[] = [];
+	let cur: LineStretch | null = null;
+	clean.forEach((t, i) => {
+		const s = c.samples[i];
+		if (!t) {
+			cur = null;
+			return;
+		}
+		if (!cur || cur.lost !== t.lost || cur.since !== t.since) {
+			if (cur) (cur.pts.push(s.p), cur.range.push(s.r));
+			cur = { pts: [], range: [], lost: t.lost, since: t.since };
+			stretches.push(cur);
+		}
+		cur.pts.push(s.p);
+		cur.range.push(s.r);
+	});
+	const kept = stretches.filter((st) => st.pts.length > 1);
+	const breaches: LineBreach[] = kept
+		.filter((st) => st.lost)
+		.map((st) => ({ at: st.pts[Math.floor(st.pts.length / 2)], by: st.lost!, since: st.since, km: (st.pts.length - 1) * STEP_KM }));
+	const out = { stretches: kept, breaches };
+	if (memo.size > 4000) memo.clear();
+	memo.set(key, out);
+	return out;
 }

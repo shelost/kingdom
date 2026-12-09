@@ -8,8 +8,10 @@
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
 	import { districtsAt } from '$lib/districts';
-	import { peopleDrift, steppeSpotsAt } from '$lib/steppe';
-	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
+	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
+	import NomadCamps from './NomadCamps.svelte';
+	import RouteShips from './RouteShips.svelte';
+	import { borderWallsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -52,14 +54,14 @@
 	import { WOODS } from '$lib/woods';
 	import PeakGlow from './PeakGlow.svelte';
 	import MODERN from '$lib/data/modern-map.json';
-	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
+	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, ROUTE_TRAFFIC, SHIP_SAIL, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
 	import CapitalBeams from './CapitalBeams.svelte';
 	import ClanPlaques from './ClanPlaques.svelte';
 	import PopulationFigures from './PopulationFigures.svelte';
 	import { populationFigures } from '$lib/population';
-	import { DEFENCE_COLOR, DEFENCE_LINES, ringLine } from '$lib/defenceLines';
+	import { DEFENCE_COLOR, DEFENCE_LINES, capitalOf, defenceStateAt } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
 	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
@@ -1049,43 +1051,61 @@
 		setFishEye(fish);
 		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
 			const color = DEFENCE_COLOR[d.side];
-			/* one unbroken run, end to end; over a range (the range is the wall) the glass stands lower */
+			/*
+			 * The line as the timeline has it: where its kingdom holds the ground, glass (lower over a range,
+			 * where the range is the wall); where an enemy has taken it, a broken line; where the kingdom never
+			 * held it in this age, nothing.
+			 */
+			const state = defenceStateAt(d, year);
 			const runs: Vec3[][] = [];
 			const range: boolean[][] = [];
-			const run: Vec3[] = [];
-			const low: boolean[] = [];
-			const flush = () => {
-				if (run.length > 1 && d.drawn !== false) {
-					runs.push([...run]);
-					range.push([...low]);
-				}
-			};
-			if (d.kind === 'ring' && d.ring) for (const p of alongGround(ringLine(d.ring.at, d.ring.r), 0, false)) (run.push(p), low.push(false));
-			else {
-				const line = d.line!;
-				for (let i = 0; i < line.length - 1; i++) {
-					const seg = alongGround([line[i].slice(0, 2), line[i + 1].slice(0, 2)] as [number, number][], 0, false);
-					seg.forEach((p, k) => {
+			const ruins: { pts: Vec3[]; by: string; color: string }[] = [];
+			for (const st of state.stretches) {
+				const run: Vec3[] = [];
+				const low: boolean[] = [];
+				for (let i = 0; i < st.pts.length - 1; i++) {
+					alongGround([st.pts[i], st.pts[i + 1]], 0, false).forEach((p, k) => {
 						if (k === 0 && run.length) return;
 						run.push(p);
-						low.push(line[i][2] === 'r');
+						low.push(st.range[i]);
 					});
 				}
+				if (run.length < 2) continue;
+				if (st.lost) ruins.push({ pts: run, by: st.lost, color: lineColor(st.lost) });
+				else if (d.drawn !== false) (runs.push(run), range.push(low));
 			}
-			flush();
-			const all = run;
+			const held = runs.flat();
+			const all = held.length ? held : ruins.flatMap((r) => r.pts);
 			const at = all[Math.min(all.length - 1, Math.floor(all.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? alongGround([d.line?.[0].slice(0, 2) as [number, number] ?? d.ring!.at], 0, false)[0];
-			const forts = (d.forts ?? []).map((f) => ({ ...f, id: `${d.id}:${f.en}`, pos: geoAt(f.at[0], f.at[1], 0) }));
-			return { ...d, runs, range, forts, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
+			/* each fort flies its holder's colour: a fort the enemy took is his */
+			const forts = (d.forts ?? []).map((f) => {
+				const holder = holderOfPoint(...project(f.at[0], f.at[1]), year);
+				const color = holder && holder !== d.side ? lineColor(holder) : DEFENCE_COLOR[d.side];
+				return { ...f, id: `${d.id}:${f.en}`, pos: geoAt(f.at[0], f.at[1], 0), color };
+			});
+			const cap = capitalOf(d.side, year);
+			const newest = state.breaches.reduce<(typeof state.breaches)[number] | null>((b, c) => (!b || c.since > b.since || (c.since === b.since && c.km > b.km) ? c : b), null);
+			const breaches = state.breaches.map((b) => ({
+				...b,
+				id: `${d.id}:${b.since}:${b.at.join(',')}`,
+				pos: geoAt(b.at[0], b.at[1], fitWidth * 0.006),
+				color: lineColor(b.by),
+				byName: polityName(b.by, year),
+				/* the newest breach of an outer line opens the road to the capital */
+				road: b === newest && d.kind === 'line' && b.km >= 10 ? alongGround([b.at, cap.at], fitWidth * 0.004, false) : null
+			}));
+			return { ...d, runs, range, ruins, breaches, cap, forts, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
 		});
 	});
+	/** A captor's colour on the lines: the three kingdoms' own, any other its map colour. */
+	const lineColor = (p: string) => (p in DEFENCE_COLOR ? DEFENCE_COLOR[p as keyof typeof DEFENCE_COLOR] : mapColor(p as PolityId));
 	/** The forts a defence line names that the place list does not carry: small castles in the line's colour. */
 	const lineForts = $derived(
 		military?.forts
 			? defences.flatMap((d) =>
 					d.forts.map((f) => {
 						const [wx, , wz] = f.pos;
-						return { id: f.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: 3 as const, color: d.color, en: f.en, ko: f.ko, note: f.note, sure: f.sure };
+						return { id: f.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: 3 as const, color: f.color, en: f.en, ko: f.ko, note: f.note, sure: f.sure };
 					})
 				)
 			: []
@@ -1339,9 +1359,32 @@
 		return TRADE_ROUTES.filter((r) => year >= r.from && year <= r.to).map((r, i) => {
 			const pts = alongGround(r.line, fitWidth * 0.0012, true);
 			const at = r.at ?? AT[i % AT.length];
-			return { ...r, pts, label: pts[Math.min(pts.length - 1, Math.floor(pts.length * at))], color: ROUTE_TINT[r.side] };
+			const color = ROUTE_TINT[r.side];
+			const traffic = ROUTE_TRAFFIC[r.id] ?? { ships: 1 };
+			return {
+				...r,
+				pts,
+				label: pts[Math.min(pts.length - 1, Math.floor(pts.length * at))],
+				color,
+				/* on the light map the thread and pulses go deeper, or a gold road on a pale sea is lost */
+				thread: kit.palette.light ? shadeHex(color, -0.32) : color,
+				pulse: kit.palette.light ? shadeHex(color, -0.12) : shadeHex(color, 0.35),
+				ships: traffic.ships,
+				crews: traffic.crews ?? [r.side]
+			};
 		});
 	});
+	/** The ships on the roads: as many as the road was busy, half outbound and half home, each flying its own court's sail. */
+	const shipRoads = $derived(
+		routes.map((r) => ({
+			id: r.id,
+			pts: r.pts,
+			ships: Array.from({ length: r.ships }, (_, i) => {
+				const crew = r.crews[i % r.crews.length];
+				return { color: SHIP_SAIL[crew] ?? r.color, dir: (i % 2 ? -1 : 1) as 1 | -1, phase: (i / r.ships + r.id.length * 0.137) % 1 };
+			})
+		}))
+	);
 
 	/**
 	 * Today's map over the old one: Natural Earth's country borders thin and grey along the ground, the
@@ -1648,8 +1691,36 @@
 		setFishEye(fish);
 		if (!campsOn) return [];
 		return steppeSpotsAt(year, season)
-			.filter((c) => scope !== 'samhan' || inSheet(c.x, c.y))
+			.filter((c) => (scope !== 'samhan' || inSheet(c.x, c.y)) && !holderOfPoint(c.x, c.y, year))
 			.map((c) => ({ ...c, at: lifted(c.x, c.y, fitWidth * 0.005) }));
+	});
+	/**
+	 * The nomads' camps walking inside their grounds (the Khitan's, the Malgal's, the khagans' hordes),
+	 * wherever the Political colours lie on the peninsula and the Ecumene. A camp under a kingdom's paint
+	 * (the Malgal Goguryeo ruled) is that kingdom's and does not walk.
+	 */
+	const nomadsOn = $derived(!beginning && !select && !!field && washes && !modernOn && peoples && (scope === 'samhan' || scope === 'sphere'));
+	const nomads = $derived.by(() => {
+		if (!nomadsOn) return [];
+		void closeOn;
+		setFishEye(fish);
+		return nomadCampsAt(year, season)
+			.filter((c) => !holderOfPoint(c.x, c.y, year))
+			.map((c) => {
+				const [fx, fy] = fishEye(c.x, c.y);
+				const [ax, az] = toMapWorld(fx, fy);
+				const [bx, bz] = toMapWorld(...fishEye(c.x + 1, c.y));
+				const scale = Math.hypot(bx - ax, bz - az);
+				/* above the highest ground it can walk over, so no hill cuts the camp */
+				const reach = c.amp + c.rx;
+				let top = 0;
+				for (let i = 0; i < 9; i++) {
+					const a = (i / 8) * Math.PI * 2;
+					const [px, py] = i === 8 ? [fx, fy] : fishEye(c.x + Math.cos(a) * reach, c.y + Math.sin(a) * reach);
+					top = Math.max(top, untrack(() => groundAt(px, py)));
+				}
+				return { c, at: [ax, lift + Math.max(0, top) + fitWidth * 0.0015, az] as Vec3, scale };
+			});
 	});
 	/** The kingdoms' inner divisions in the story's years (five bu, clan seats, ju). Small, and only up close. */
 	const districtsOn = $derived(realmsOn && scope === 'samhan' && stateletsOn);
@@ -1780,6 +1851,7 @@
 	{peoples}
 	{nature}
 	{season}
+	campsWalk={nomadsOn}
 	{mythic}
 	{split}
 	{pangaea}
@@ -1852,6 +1924,31 @@
 			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : d.depth}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
 		</KitLabel>
 	{/if}
+	<!-- where an enemy took the line: the old line broken, under a haze of the taker's colour -->
+	{#each d.ruins as r, i (i)}
+		<MapLine points={r.pts} radius={lineW(0.0065)} color={r.color} opacity={kit.palette.light ? 0.4 : 0.3} glow />
+		<MapLine points={r.pts} radius={lineW(0.0016)} color={d.color} opacity={0.6} dash={lineW(0.016)} duty={0.38} />
+	{/each}
+	{#each d.breaches as b (b.id)}
+		{#if b.road}
+			<!-- the road the breach opened, running on to the capital -->
+			<MapLine points={b.road} radius={lineW(0.0055)} color={b.color} opacity={0.22} glow additive={!kit.palette.light} />
+			<MapLine points={b.road} radius={lineW(0.0028)} color={b.color} dash={lineW(0.05)} duty={0.3} flow={1.1} glow additive={!kit.palette.light} />
+		{/if}
+		<KitLabel
+			at={b.pos}
+			tone="note"
+			size="xs"
+			moveDelay={0}
+			title={ko
+				? `${b.since}년 ${b.byName.korean}의 돌파 · ${d.ko}${b.road ? ` · ${d.cap.ko}까지 길이 열림` : ''}`
+				: `${b.byName.label} broke ${d.en} here in ${b.since}.${b.road ? ` The road to ${d.cap.en} lies open.` : ''}`}
+		>
+			<span class="breach" style:--bc={b.color} style:--dc={d.color}
+				><b>⚔</b>{ko ? `${b.since} 돌파` : `Broken ${b.since}`}{#if b.road && defenceNames}<i>{ko ? `→ ${d.cap.ko}` : `→ ${d.cap.en}`}</i>{/if}</span
+			>
+		</KitLabel>
+	{/each}
 {/each}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
@@ -2024,6 +2121,9 @@
 	</KitLabel>
 {/each}
 
+{#if nomads.length}
+	<NomadCamps camps={nomads} light={kit.palette.light} />
+{/if}
 {#each camps as c (c.id)}
 	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={campsOn}>
 		<span class="camp" title={c.note ?? ''} style:--camp={c.color}>{ko ? c.name.ko : c.name.en}<span class="han">{c.name.han}</span></span>
@@ -2075,10 +2175,16 @@
 	{/if}
 {/if}
 
+{#if shipRoads.length}
+	<RouteShips roads={shipRoads} size={lineW(0.06)} />
+{/if}
 {#each routes as r (r.id)}
-	<!-- a road of light: one solid line, and pulses of white running along it the way the goods went -->
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.0012 : 0.0017)} color={r.color} opacity={0.85} />
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.0021 : 0.003)} color="#fffaf0" dash={lineW(0.08)} duty={0.1} flow={0.55} />
+	<!-- a road of light, not a cord: a soft halo, a thin bright thread, and small pulses of its own colour running
+	     the way the goods went, closer together on the busier roads -->
+	{@const dash = lineW(0.17 / Math.sqrt(r.ships))}
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.004 : 0.0075)} color={r.color} opacity={kit.palette.light ? 0.5 : 0.24} glow additive={!kit.palette.light} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0014 : 0.0021)} color={r.thread} opacity={kit.palette.light ? 1 : 0.85} glow />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0022 : 0.0034)} color={r.pulse} dash={dash} duty={Math.min(0.45, lineW(0.022) / dash)} flow={lineW(0.07) / dash} glow additive={!kit.palette.light} />
 	{#if labels && closeLabels}
 		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
 			<span class="route-name" style:--rc={r.color}
@@ -2775,6 +2881,28 @@
 		color: #fff;
 		background: color-mix(in srgb, var(--dc) 55%, #1a1410);
 		box-shadow: 0 1px 3px #0008;
+	}
+	/* where a line was broken: the taker's colour, the year, and (up close) the capital the road now opens on */
+	.breach {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.12em 0.5em 0.12em 0.3em;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--bc) 82%, black);
+		border: 1.5px solid var(--dc);
+		color: #fff;
+		font-weight: 700;
+		white-space: nowrap;
+		box-shadow: 0 0 10px color-mix(in srgb, var(--bc) 60%, transparent);
+	}
+	.breach b {
+		font-size: 1.05em;
+	}
+	.breach i {
+		font-style: normal;
+		font-weight: 600;
+		opacity: 0.9;
 	}
 	/* a defence line's name: its rank in a ring of the kingdom's colour, then the line */
 	.defence-name {

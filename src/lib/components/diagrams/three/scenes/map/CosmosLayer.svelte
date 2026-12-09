@@ -69,6 +69,7 @@
 		peoples = true,
 		nature = true,
 		season = 'summer',
+		campsWalk = false,
 		mythic = true,
 		split = 1,
 		realmsOnly = false,
@@ -119,6 +120,8 @@
 		peoples?: boolean;
 		nature?: boolean;
 		season?: Season;
+		/** The nomads' camps walk in 3D: the paint keeps only their grounds, faint. */
+		campsWalk?: boolean;
 		mythic?: boolean;
 		/** 0 = Pangaea (one circle), 1 = the split cosmos. Drives the shader only. */
 		split?: number;
@@ -281,7 +284,8 @@
 			nature,
 			mythic,
 			split: 1,
-			season
+			season,
+			campsWalk
 		});
 		if (mod) paintModern(sheet, frame, mod, kit.palette.light);
 		const stampOn = (src: HTMLCanvasElement, pen: { x: number; y: number; w: number; h: number }) => {
@@ -311,7 +315,8 @@
 				nature,
 				mythic: false,
 				split: 1,
-				season
+				season,
+				campsWalk
 			});
 			if (mod) paintModern(sphereSheet, pen, mod, kit.palette.light);
 			/* a tilted Samhan sees past the Ecumene's frame: melt its edge into the wide paint, never a straight wall */
@@ -338,7 +343,8 @@
 				nature,
 				mythic: false,
 				split: 1,
-				season
+				season,
+				campsWalk
 			});
 			if (mod) paintModern(penSheet, pen, mod, kit.palette.light);
 			featherInset(penSheet, 0.05);
@@ -659,7 +665,8 @@
 			nature,
 			mythic: outer === 'cosmos' && mythic,
 			styleK: outer === 'samhan' ? styleK : wideK,
-			season
+			season,
+			campsWalk
 		});
 		if (!changed && !insetTurn) return;
 		if (insetMod) paintModern(insetSheet, frame, insetMod, kit.palette.light);
@@ -687,7 +694,8 @@
 					nature,
 					mythic: false,
 					styleK,
-					season
+					season,
+					campsWalk
 				});
 				if (insetMod) paintModern(insetPen, win, insetMod, kit.palette.light);
 				featherInset(insetPen, 0.05);

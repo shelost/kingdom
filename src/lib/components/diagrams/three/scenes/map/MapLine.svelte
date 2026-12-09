@@ -6,7 +6,7 @@
 	 * along the road on the map's shared beat, the way the ships went.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
-	import { CatmullRomCurve3, Color, ShaderMaterial, TubeGeometry, Vector3 } from 'three';
+	import { AdditiveBlending, CatmullRomCurve3, Color, NormalBlending, ShaderMaterial, TubeGeometry, Vector3 } from 'three';
 	import { onDestroy } from 'svelte';
 	import type { Vec3 } from '../../kit.svelte';
 	import { ambientBeat } from './ambient';
@@ -19,7 +19,9 @@
 		dash = 0,
 		duty = 0.56,
 		flow = 0,
-		edge
+		edge,
+		glow = false,
+		additive = false
 	}: {
 		points: Vec3[];
 		radius: number;
@@ -33,6 +35,10 @@
 		flow?: number;
 		/** A darker rim along the line's sides, so it reads on any ground. */
 		edge?: string;
+		/** Light, not a cord: the tube fades to nothing at its sides, so it reads as a soft glow. */
+		glow?: boolean;
+		/** Adds its light to what is under it (on the dark map), so a pulse shines. */
+		additive?: boolean;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -45,7 +51,9 @@
 			opacity: { value: 1 },
 			dashes: { value: 0 },
 			duty: { value: 0.56 },
-			shift: { value: 0 }
+			shift: { value: 0 },
+			glow: { value: 0 },
+			whiten: { value: 0.45 }
 		},
 		vertexShader: /* glsl */ `
 			varying vec2 vUv;
@@ -66,12 +74,23 @@
 			uniform float dashes;
 			uniform float duty;
 			uniform float shift;
+			uniform float glow;
+			uniform float whiten;
 			varying vec2 vUv;
 			varying vec3 vNormal;
 			varying vec3 vView;
 			void main() {
-				if (dashes > 0.0 && fract(vUv.x * dashes - shift) > duty) discard;
+				float f = fract(vUv.x * dashes - shift);
+				if (dashes > 0.0 && f > duty) discard;
 				float face = clamp(dot(normalize(vNormal), normalize(vView)), 0.0, 1.0);
+				if (glow > 0.5) {
+					/* light: brightest down the middle, gone at the sides; a pulse brightest at its head */
+					float a = pow(face, 1.6);
+					if (dashes > 0.0) a *= smoothstep(0.0, duty * 0.7, f) * (1.0 - smoothstep(duty * 0.75, duty, f)) * 1.4;
+					vec3 c = mix(color, vec3(1.0), pow(face, 6.0) * whiten);
+					gl_FragColor = linearToOutputTexel(vec4(c, clamp(a, 0.0, 1.0) * opacity));
+					return;
+				}
 				vec3 c = mix(edge, color, smoothstep(0.15, 0.55, face));
 				gl_FragColor = vec4(c, opacity);
 			}
@@ -85,6 +104,11 @@
 		mat.uniforms.edge.value.set(edge ?? color);
 		mat.uniforms.opacity.value = opacity;
 		mat.uniforms.duty.value = duty;
+		mat.uniforms.glow.value = glow ? 1 : 0;
+		/* on the dark map a light's heart is white-hot; on the light map it keeps its colour */
+		mat.uniforms.whiten.value = additive ? 0.45 : 0.08;
+		mat.blending = additive ? AdditiveBlending : NormalBlending;
+		mat.needsUpdate = true;
 		invalidate();
 	});
 	const beat = ambientBeat();
