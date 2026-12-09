@@ -12,10 +12,11 @@
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import MapRangeRings from '$lib/components/MapRangeRings.svelte';
 	import MapLayerStrip from '$lib/components/MapLayerStrip.svelte';
+	import MapStats from './MapStats.svelte';
 	import MapSearch, { type MapFind } from '$lib/components/MapSearch.svelte';
 	import { FORT_IDS, PASSES, PLACE_GEO } from '$lib/mapFeatures';
 	import { DEFENCE_COLOR, DEFENCE_LINES } from '$lib/defenceLines';
-	import { HUBS, PORTS, RESOURCE } from '$lib/economy';
+	import { CRAFTS, HUBS, PORTS, RESOURCE } from '$lib/economy';
 	import { WOODS } from '$lib/woods';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
@@ -66,6 +67,7 @@
 		wikiExpanded = false;
 	}
 	/** Opens on the story's year, else the year Daeya falls: the chronicle's centre of gravity. */
+	let statsOpen = $state(false);
 	let year = $state(untrack(() => (startYear == null ? 642 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
 	/** Fish-eye strength on the wide frames — try them and keep the favourite. */
 	let fish = $state<FishEyeId>('mid');
@@ -243,6 +245,8 @@
 			out.push({ key: `port:${p.id}`, en: p.en, ko: p.ko, kind: { en: 'Port', ko: '항구', icon: 'anchor' }, lon: p.lon, lat: p.lat, k: 9, then: () => (economic.ports = true) });
 		for (const h of HUBS)
 			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'hexagon' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
+		for (const c of CRAFTS)
+			out.push({ key: `craft:${c.id}`, en: c.en, ko: c.ko, also: ['workshop', 'crafting hub'], kind: { en: 'Crafting hub', ko: '공방', icon: 'construction' }, color: '#ffb347', lon: c.lon, lat: c.lat, k: 9, then: () => (economic.hubs = true) });
 		for (const w of WOODS)
 			out.push({ key: `wood:${w.id}`, en: w.en, ko: w.ko, kind: { en: 'Wood', ko: '숲', icon: 'forest' }, color: '#6fae5a', lon: w.lon, lat: w.lat, k: w.r > 0.1 ? 5 : 11, then: () => (sheets.nature = true) });
 		return out;
@@ -589,7 +593,12 @@
 							<span class="material-symbols-outlined chev" aria-hidden="true">expand_less</span>
 						</button>
 					</div>
-					<MapSearch items={finds} {ko} onpick={found} />
+					<div class="search-row">
+						<MapSearch items={finds} {ko} onpick={found} />
+						<button type="button" class="stats-btn" title={ko ? '나라별 국력' : 'Kingdom stats'} aria-label={ko ? '나라별 국력' : 'Kingdom stats'} onclick={() => (statsOpen = true)}>
+							<span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+						</button>
+					</div>
 					<div class="panel-body" id="map-panel-body" inert={folded}>
 						<div class="panel-inner">
 							<section class="sect">
@@ -788,7 +797,36 @@
 	onCollapse={() => (wikiExpanded = false)}
 />
 
+{#if statsOpen}
+	<MapStats {year} {ko} onclose={() => (statsOpen = false)} />
+{/if}
+
 <style lang="scss">
+	.search-row {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		> :global(:first-child) {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+	.stats-btn {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		margin-right: 0.5rem;
+		border-radius: 8px;
+		border: 1px solid #c9a24a88;
+		background: #2a1d12cc;
+		color: #f2c94c;
+		cursor: pointer;
+		&:hover {
+			background: #3a2a18;
+		}
+	}
 	.map-page {
 		position: fixed;
 		inset: 0;

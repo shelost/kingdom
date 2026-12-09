@@ -569,7 +569,7 @@ export const TRADE_ROUTES: TradeRoute[] = [
 		],
 		sure: 'record',
 		at: 0.5,
-		goods: { en: 'Buddha images, sutras, scholars, temple builders, the Seven-Branched Sword (369)', ko: '불상, 경전, 학자, 사찰 장인, 칠지도' },
+		goods: { en: 'Buddha images, sutras, scholars, temple builders, the Seven-Branched Sword (369); Chinese silk, books and celadon passed on', ko: '불상, 경전, 학자, 사찰 장인, 칠지도' },
 		note: 'On from Hakata through the Kanmon narrows and the Inland Sea to Naniwa on Osaka Bay: the way Baekje’s gifts reached Yamato. The Seven-Branched Sword (369), the Buddha image (538 or 552), the Confucian scholars and the temple builders of 588 all came by it (Nihon Shoki, RECORD). The line follows the strait, not a surveyed track.'
 	},
 	{
@@ -656,7 +656,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 		en: 'Yamato’s road to Sui and Tang',
 		ko: '왜의 견수사·견당사 길',
 		side: 'wa',
-		from: 600,
+		/* the chronicle's choice (Heewon, 2026-12-09): until Baekje falls, Yamato's China trade runs through Baekje; the road opens in 661 */
+		from: 661,
 		to: 669,
 		line: [
 			[135.43, 34.68],
@@ -678,7 +679,7 @@ export const TRADE_ROUTES: TradeRoute[] = [
 		sure: 'record',
 		at: 0.62,
 		goods: { en: 'envoys, students and monks; back came books, law and Buddhist rites', ko: '사신, 유학생, 승려 · 서책, 율령, 불교 의례' },
-		note: 'The northern road of Yamato’s embassies to Sui (600, 607, 608, 614: Book of Sui and Nihon Shoki, RECORD) and to Tang (from 630): from Naniwa through the Inland Sea to Tsukushi, by Iki and Tsushima, up the Baekje coast and across to Shandong, sailing under the peninsula’s kingdoms’ leave. After the war of 663 it closed; the line along the coast is a reading.'
+		note: 'Drawn only from 661: in the chronicle Baekje is Yamato’s go-between with the Chinese courts until it falls (a story choice; the record has Yamato’s own embassies to Sui from 600 and to Tang from 630). The northern road of Yamato’s embassies: from Naniwa through the Inland Sea to Tsukushi, by Iki and Tsushima, up the Baekje coast and across to Shandong, sailing under the peninsula’s kingdoms’ leave. After the war of 663 it closed; the line along the coast is a reading.'
 	}
 ];
 

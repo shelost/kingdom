@@ -1,6 +1,6 @@
 /**
  * The peoples who held no line: the Khitan's eight tribes on the Shira Muren and the Laoha, the Malgal's
- * seven along the rivers of the north, Taiwan's island peoples, and the Turkic khaganates of the
+ * seven along the rivers of the north, the Emishi, Kumaso and Hayato beyond Yamato, Taiwan's island peoples, and the Turkic khaganates of the
  * Mongolian steppe. A kingdom stands still on the map; these move. Each group drifts year by year
  * around its home ground and, for the herders, between summer pastures to the north and winter camps
  * in the river valleys, so the timeline shows them wandering while the kingdoms' borders hold.
@@ -142,11 +142,65 @@ export const STEPPE: SteppePeople[] = [
 		]
 	},
 	{
+		id: 'emishi',
+		en: 'Emishi',
+		ko: '에미시',
+		color: '#6f8f4e',
+		mobile: 0.45,
+		herders: false,
+		from: -400,
+		to: 1100,
+		sure: 'record',
+		note: 'Hunters, fishers and millet farmers of the north, never one realm. Yamato calls them Emishi; the court’s line pushes into their hills fort by fort.',
+		groups: [
+			{ id: 'nigi', lon: 140.95, lat: 38.55, km: 55, shade: 0.12, from: -400, to: 767, names: [n('Nigi Emishi', '니기 에미시', '熟蝦夷', -400, 767)], sure: 'record', note: 'The “ripe” Emishi nearest the court, who traded and bowed (Iki no Hakatoko’s account, 659, in the Nihon shoki); placed on the Miyagi plain.' },
+			{ id: 'isawa', lon: 141.1, lat: 39.15, km: 50, shade: -0.1, from: -400, to: 802, names: [n('Isawa', '이사와', '膽澤', -400, 802)], sure: 'record', note: 'The Kitakami basin, Aterui’s country; it held against the court until 802.' },
+			{ id: 'shiwa', lon: 141.15, lat: 39.6, km: 45, shade: 0.08, from: -400, to: 811, names: [n('Shiwa', '시와', '志波', -400, 811)], sure: 'record', note: 'North of Isawa on the Kitakami; Shiwa castle went up in 803.' },
+			{ id: 'agita', lon: 140.1, lat: 39.8, km: 50, shade: -0.14, from: -400, to: 878, names: [n('Agita', '아기타', '齶田', -400, 878)], sure: 'record', note: 'The Akita Emishi, who met Abe no Hirafu’s fleet in 658 (Nihon shoki).' },
+			{ id: 'nushiro', lon: 140.2, lat: 40.25, km: 45, shade: 0.16, from: -400, to: 900, names: [n('Nushiro', '누시로', '渟代', -400, 900)], sure: 'record', note: 'Nushiro (Noshiro), named with Agita in 658.' },
+			{ id: 'tsugaru', lon: 140.5, lat: 40.75, km: 55, shade: -0.06, from: -400, to: 1100, names: [n('Tsugaru', '쓰가루', '都加留', -400, 1100)], sure: 'record', note: 'The “far” Emishi, the most distant of Iki no Hakatoko’s three kinds (659).' },
+			{ id: 'watari', lon: 140.7, lat: 42.15, km: 60, shade: 0.1, from: 600, to: 1500, names: [n('Watarishima', '와타리시마', '渡嶋', 600, 1500)], sure: 'approx', note: 'The Emishi across the strait (southern Hokkaido), met in 658.' },
+		]
+	},
+	{
+		id: 'kumaso',
+		en: 'Kumaso',
+		ko: '구마소',
+		color: '#8c5a3c',
+		mobile: 0.3,
+		herders: false,
+		from: -400,
+		to: 702,
+		sure: 'record',
+		note: 'The bear people of southern Kyushu in the court’s legends (Yamato Takeru’s raid). Their two names are two lands, Kuma and Sō.',
+		groups: [
+			{ id: 'kuma', lon: 130.75, lat: 32.3, km: 40, shade: 0.12, from: -400, to: 702, names: [n('Kuma', '구마', '熊', -400, 702)], sure: 'approx', note: 'The Kuma river basin (Hitoyoshi).' },
+			{ id: 'so', lon: 130.85, lat: 31.85, km: 38, shade: -0.12, from: -400, to: 702, names: [n('Sō', '소', '襲', -400, 702)], sure: 'approx', note: 'The Sō country toward Kirishima.' },
+		]
+	},
+	{
+		id: 'hayato',
+		en: 'Hayato',
+		ko: '하야토',
+		color: '#3f7f8c',
+		mobile: 0.3,
+		herders: false,
+		from: -200,
+		to: 721,
+		sure: 'record',
+		note: 'The falcon people of Satsuma and Osumi: they came to court to wrestle and bark at the gates, and rose against it until 720.',
+		groups: [
+			{ id: 'satsuma_hayato', lon: 130.35, lat: 31.65, km: 40, shade: 0.1, from: -200, to: 702, names: [n('Satsuma Hayato', '사쓰마 하야토', '薩摩隼人', -200, 702)], sure: 'record', note: 'Named in the Nihon shoki; Satsuma became a province in 702.' },
+			{ id: 'ata_hayato', lon: 130.3, lat: 31.35, km: 32, shade: -0.1, from: -200, to: 702, names: [n('Ata Hayato', '아타 하야토', '阿多隼人', -200, 702)], sure: 'record', note: 'On the Satsuma peninsula; they wrestled the Osumi Hayato before the court in 682 (Nihon shoki).' },
+			{ id: 'osumi_hayato', lon: 130.95, lat: 31.4, km: 40, shade: -0.16, from: -200, to: 721, names: [n('Osumi Hayato', '오스미 하야토', '大隅隼人', -200, 721)], sure: 'record', note: 'Broken in the rising of 720–721.' },
+		]
+	},
+	{
 		id: 'taiwan',
 		en: 'Island peoples of Taiwan',
 		ko: '대만의 섬사람들',
 		color: '#4f9a7a',
-		mobile: 0,
+		mobile: 0.15,
 		herders: false,
 		from: 1,
 		to: 1500,
@@ -224,7 +278,7 @@ export function drift(seed: string, mobile: number, herders: boolean, year: numb
 	const p = s / 997;
 	const dl = 0.5 * Math.sin(year / 23 + p * 11) + 0.3 * Math.sin(year / 61 + p * 23) + 0.16 * Math.sin(year * 1.1 + p * 7);
 	const dp = 0.3 * Math.cos(year / 19 + p * 13) + 0.2 * Math.sin(year / 47 + p * 5) + 0.1 * Math.cos(year * 0.9 + p * 17);
-	return [dl * mobile, dp * mobile + (herders ? SEASON_LAT[season] * mobile : 0)];
+	return [dl * mobile * 1.35, dp * mobile * 1.35 + (herders ? SEASON_LAT[season] * mobile : 0)];
 }
 
 const KM = (() => {
@@ -328,7 +382,7 @@ export function steppeLandsAt(year: number, season: Season = 'summer'): SteppeLa
 
 /** The whole people's drift this year, for its broad ground and its name. */
 export function peopleDrift(id: string, year: number, season: Season = 'summer'): [number, number] {
-	const p = STEPPE.find((q) => q.id === id || (id === 'heishui' && q.id === 'mohe'));
+	const p = STEPPE.find((q) => q.id === id || (id === 'heishui' && q.id === 'mohe') || (id === 'emishi_watari' && q.id === 'emishi'));
 	return p ? drift(p.id, p.mobile * 0.6, p.herders, year, season) : [0, 0];
 }
 
@@ -362,8 +416,9 @@ const seedOf = (id: string) => {
 };
 
 /** How far a people's camps stray inside their ground, as a share of the ground's reach. */
-const STRAY: Record<string, number> = { khitan: 0.62, mohe: 0.34, xueyantuo: 0.35, simo: 0.35 };
-const PACE: Record<string, number> = { khitan: 1, mohe: 0.65, xueyantuo: 0.45, simo: 0.45 };
+/* Heewon, 2026-12-09: every people's camps walk, and further than before */
+const STRAY: Record<string, number> = { khitan: 0.95, mohe: 0.62, xueyantuo: 0.6, simo: 0.6, emishi: 0.6, kumaso: 0.55, hayato: 0.55, taiwan: 0.4 };
+const PACE: Record<string, number> = { khitan: 1.5, mohe: 1.05, xueyantuo: 0.8, simo: 0.8, emishi: 1.05, kumaso: 0.95, hayato: 1, taiwan: 0.7 };
 
 export function nomadCampsAt(year: number, season: Season = 'summer'): NomadCamp[] {
 	const out: NomadCamp[] = [];

@@ -65,7 +65,7 @@
 	import { populationFigures } from '$lib/population';
 	import { DEFENCE_COLOR, DEFENCE_LINES, defenceStateAt, ringLine } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
-	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
+	import { CRAFTS, FARMLANDS, HUBS, PORTS, PORT_BY_PLACE, RESOURCE, isSignature } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
 	import BorderWalls from './BorderWalls.svelte';
 	import SkyRope from './SkyRope.svelte';
@@ -1209,7 +1209,49 @@
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: econAt(h.lon, h.lat), color: RESOURCE[h.kind].color }));
+		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: econAt(h.lon, h.lat), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
+	});
+	/** Crafting hubs: the royal workshops the raw goods flow to. */
+	const crafts = $derived.by(() => {
+		if (!layersOn || !economic?.hubs) return [];
+		void closeOn;
+		setFishEye(fish);
+		return CRAFTS.filter((c) => year >= c.from && year <= c.to).map((c) => ({ ...c, at: econAt(c.lon, c.lat), color: PORT_SAIL[c.side] }));
+	});
+	/**
+	 * Each resource's flow to a workshop: whoever holds the hub's ground this year sends it to that realm's
+	 * nearest workshop (so Gaya's iron runs to Surabol once Silla holds Gimhae). A thin moving line.
+	 */
+	const flows = $derived.by(() => {
+		if (!crafts.length) return [];
+		setFishEye(fish);
+		const out: { key: string; pts: Vec3[]; color: string }[] = [];
+		for (const h of hubs) {
+			const holder = holderOfPoint(...project(h.lon, h.lat), year) ?? h.side;
+			let best: (typeof crafts)[number] | null = null;
+			let bd = Infinity;
+			for (const c of crafts) {
+				if (c.side !== holder) continue;
+				const d = Math.hypot(c.lon - h.lon, c.lat - h.lat);
+				if (d < bd) (bd = d), (best = c);
+			}
+			if (!best || bd < 0.02) continue;
+			out.push({ key: `${h.id}>${best.id}`, pts: alongGround([[h.lon, h.lat], [best.lon, best.lat]], fitWidth * 0.0015, true), color: h.color });
+		}
+		return out;
+	});
+	/** The great farmlands, tinted on the ground with Resources on: Baekje's south-western plains above all. */
+	const farms = $derived.by(() => {
+		if (!layersOn || !economic?.hubs) return [];
+		setFishEye(fish);
+		const km = Math.abs(cosmosProject(127.5, 36)[1] - cosmosProject(127.5, 37)[1]) / 111;
+		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).flatMap((f) =>
+			f.discs.map(([lon, lat, r], i) => {
+				const [wx, wz] = toMapWorld(...cosmosProject(lon, lat));
+				const [ex] = toMapWorld(...cosmosProject(lon, lat).map((v, j) => (j ? v : v + r * km)) as [number, number]);
+				return { key: `farm:${f.id}:${i}`, c: [wx, wz] as [number, number], r: Math.abs(ex - wx), tint: 'farm' as const };
+			})
+		);
 	});
 	const ports = $derived.by(() => {
 		if (!layersOn || !economic?.ports) return [];
@@ -1219,7 +1261,7 @@
 	});
 	const econSize = $derived(fitWidth * 0.032 * holdK);
 	/** The resources speak by their floating models; their names come only once the view is close. */
-	const hubNames = $derived(kit.zoom.k > 5);
+	const hubNames = $derived(kit.zoom.k > 3.5);
 	/** A label over its sign: the sign's height above the ground. */
 	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
@@ -1824,7 +1866,8 @@
 		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 0);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
 		if (closeLabels) for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
-		if (hubNames) for (const h of hubs) pin(over(h.at, 1.6), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, 1);
+		if (hubNames) for (const h of hubs) pin(over(h.at, h.signature ? 3.6 : 2.8), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, h.signature ? 0 : 1);
+		for (const c of crafts) pin(over(c.at, 2), `craft:${c.id}`, (ko ? c.ko : c.en).length * 6.8 + 30, 30, -1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1907,9 +1950,23 @@
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
 {/if}
-{#if hubs.length || ports.length}
-	<MapEconomy {hubs} {ports} size={econSize} />
+{#if farms.length}
+	<MapAreas areas={farms} ground={areaGround} up={fitWidth * 0.0005} />
 {/if}
+{#each flows as f (f.key)}
+	<MapLine points={f.pts} radius={lineW(0.0012)} color={f.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(0.006)} duty={0.5} flow={1.4} />
+{/each}
+{#if hubs.length || ports.length || crafts.length}
+	<MapEconomy {hubs} {ports} {crafts} size={econSize} />
+{/if}
+{#each crafts as c (c.id)}
+	<KitLabel at={over(c.at, 2)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`craft:${c.id}`)} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
+		<span class="hub-chip craft-chip" style:--hc={c.color}>
+			<span class="hub-name"><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
+			<span class="hub-kind">{ko ? '공방' : 'Crafting hub'}</span>
+		</span>
+	</KitLabel>
+{/each}
 {#each ports as p (p.id)}
 	<KitLabel
 		at={over(p.at, 1.15)}
@@ -1924,9 +1981,9 @@
 	</KitLabel>
 {/each}
 {#each hubs as h (h.id)}
-	<KitLabel at={over(h.at, 1.6)} tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
-		<span class="hub-chip" style:--hc={h.color}>
-			<span class="hub-name"><i></i>{ko ? h.ko : h.en}</span>
+	<KitLabel at={over(h.at, h.signature ? 3.6 : 2.8)} tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
+		<span class="hub-chip" class:signature={h.signature} style:--hc={h.color}>
+			<span class="hub-name"><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star" title={ko ? '대표 자원' : 'Signature resource'}>★</b>{/if}</span>
 			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
 		</span>
 	</KitLabel>
@@ -2809,6 +2866,22 @@
 			height: 0.8em;
 			background: var(--hc);
 			clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+		}
+	}
+	.hub-chip.signature {
+		border-width: 2px;
+		box-shadow: 0 0 0 1px #f2c94c, 0 2px 8px #000a;
+	}
+	.star {
+		color: #f2c94c;
+		margin-left: 0.25em;
+		font-size: 0.95em;
+	}
+	.craft-chip {
+		background: #2a1d12ee;
+		.material-symbols-outlined {
+			font-size: 1em;
+			color: #ffb347;
 		}
 	}
 	.hub-kind {
