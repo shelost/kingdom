@@ -30,7 +30,7 @@
 	import { forgetPaint, shoreMask, samhanBox, labelOn, labelsAt, paintCosmos, paintPangaea, paintSamhanLine, paintWidth, uncrowded, type CosmosData, type CosmosShown } from '$lib/cosmosLayer';
 	import { featherInset } from '$lib/mapLod';
 	import { settledYear } from '$lib/borders';
-	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type WorldDem } from '$lib/worldRelief';
+	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type Season, type WorldDem } from '$lib/worldRelief';
 	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, WATER_Y, waterDepth, waterfallGeometry, waterGeometry, waterNear, waterShore } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
@@ -66,6 +66,7 @@
 		washes = true,
 		peoples = true,
 		nature = true,
+		season = 'summer',
 		mythic = true,
 		split = 1,
 		realmsOnly = false,
@@ -113,6 +114,7 @@
 		/** Cosmos sheets. Ignored on the nearer frames, where they stay on. */
 		peoples?: boolean;
 		nature?: boolean;
+		season?: Season;
 		mythic?: boolean;
 		/** 0 = Pangaea (one circle), 1 = the split cosmos. Drives the shader only. */
 		split?: number;
@@ -253,7 +255,7 @@
 			layout,
 			scope: 'cosmos',
 			frame,
-			relief: terrain || nature ? reliefPaint(field, kit.palette.light) : null,
+			relief: terrain || nature ? reliefPaint(field, kit.palette.light, season) : null,
 			shade: 0.7,
 			elevation: terrain,
 			rivers,
@@ -281,7 +283,7 @@
 				layout,
 				scope: 'sphere',
 				frame: pen,
-				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
+				relief: relief ? reliefPaint(relief, kit.palette.light, season) : null,
 				shade: 0.7,
 			elevation: terrain,
 				rivers: false,
@@ -306,7 +308,7 @@
 				layout,
 				scope: 'samhan',
 				frame: pen,
-				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
+				relief: relief ? reliefPaint(relief, kit.palette.light, season) : null,
 				shade: 0.7,
 			elevation: terrain,
 				rivers,
@@ -607,7 +609,7 @@
 		 */
 		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
 		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
-		const relief = terrain || nature ? reliefPaint(inset, kit.palette.light) : null;
+		const relief = terrain || nature ? reliefPaint(inset, kit.palette.light, season) : null;
 		const changed = paintCosmos(insetSheet, data, {
 			year,
 			pal,

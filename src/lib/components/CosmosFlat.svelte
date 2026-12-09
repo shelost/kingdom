@@ -51,7 +51,7 @@
 	import { MAP_MARKERS, RIVERS, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { pillLabel, stagePills } from '$lib/stage/placeStage';
 	import { siteFlag } from '$lib/stage/sites';
-	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type WorldDem } from '$lib/worldRelief';
+	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type Season, type WorldDem } from '$lib/worldRelief';
 	import CosmosName from '$lib/components/diagrams/three/scenes/map/CosmosName.svelte';
 	import { openProfile } from '$lib/profiles.svelte';
 	import { byId } from '$lib/people';
@@ -81,6 +81,7 @@
 		washes = true,
 		peoples = true,
 		nature = true,
+		season = 'summer',
 		mythic = true,
 		split = 1,
 		onwiki,
@@ -127,6 +128,8 @@
 		/** Cosmos sheets. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Natural's season: cover colours and snow. */
+		season?: Season;
 		mythic?: boolean;
 		/** 0 = HEK's Beginning (one circle), 1 = the split cosmos. Animated by the page. */
 		split?: number;
@@ -280,12 +283,13 @@
 			layout,
 			scope,
 			frame,
-			relief: terrain && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink) : null,
+			relief: (terrain || nature) && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink, season) : null,
 			shade: 1,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples: scope === 'cosmos' ? peoples : true,
-			nature: scope === 'cosmos' ? nature : true,
+			nature,
 			/** Myth fringe (five eastern lands, approach, path dots) is cosmos-only. */
 			mythic: scope === 'cosmos' ? mythic : false,
 			split
@@ -343,12 +347,13 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: terrain ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink) : null,
+			relief: terrain || nature ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink, season) : null,
 			shade: 0.9,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples: true,
-			nature: true,
+			nature,
 			mythic: false,
 			split
 		});
@@ -403,10 +408,12 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: terrain && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink) : null,
+			relief: (terrain || nature) && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink, season) : null,
 			shade: 1,
+			elevation: terrain,
 			rivers,
-			washes
+			washes,
+			nature
 		});
 		if (changed) featherInset(closeup);
 	});

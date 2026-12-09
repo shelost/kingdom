@@ -49,6 +49,12 @@ Heewon is willing to build on an open or CC0 base human. Looked at on 2026-12-06
 
 - **MakeHuman, through MPFB in Blender** (CC0 body and core assets; installed on this machine). One mesh for every person, shaped by parameters (sex, age, build, face), about 14,000 vertices, real hands, eyes, teeth and expression shapes, and a game skeleton with the same bone names the hall of dress already uses. **The hall of dress stands on it since 2026-12-06** (`static/models/mh/`, made by `scripts/blender/make-hall-human.py`, not downloaded). It has no skin painting without its CC0 skin pack, which is a download, so the hall paints one even tone and linen underclothes itself.
 - **Quaternius Universal Base Characters** (CC0): what the hall of dress stood on before. Light, but drawn as a comic-book hero, with no face rig. Still loads with `loadBodies('/models/ubc/')`, and its build tables are kept beside the new ones.
+
+**Other bodies under Hallakgungi's garments** (RECORD of what was tried, 2026-12-08 and 12-09). `scripts/blender/transfer-body.py` moves any body on the game skeleton's bone names onto his rest stance, bone by bone, and `tailor-human.py` then dresses it with the sculpt's head; both stand on the stage.
+
+- **Quaternius, free edition** (`SOURCE=kit`): only the two "Superhero" bodies (the Teen ones are in the paid $19.99 edition). Thinned to his girth it dresses with the straightest robe of the tailored builds, but bare it is a grown, muscled man.
+- **The hall of bodies' young man** (`SOURCE=hall SHAPES="youth=1,tall=0.21"` on `static/models/mh/man.glb`): MakeHuman at about sixteen, 1.60 m, the joints mixed from the file's own table. The best bare body for him: slight, his age, underwear painted on its skin with a soft edge. Dressed it looks like the MakeHuman build, because the robe's fullness in front comes from the tailor (it hangs straight down from the chest), not from the body.
+- The hall's drawn and painted faces (`bodyFace.ts`) are made for figures that stand still; carrying them on a skinned, moving head is not done yet.
 - **Blender Studio human base meshes** (CC0): good sculpting bases, no rig.
 - **MetaHuman**: the highest quality and free to use outside Unreal since 2025, but heavy, with no Blender route of its own, and it needs Heewon's Epic account.
 - **Ready Player Me** closed in January 2026. **Character Creator** is Windows only. **Mixamo** rigs cannot be passed on.

@@ -1935,6 +1935,8 @@ export type ReliefLayers = {
 	lift?: HTMLCanvasElement;
 	/** The land's cover near the peninsula: forests, paddies, alpine rock, beaches and tidal flats (with Natural on). */
 	cover?: HTMLCanvasElement;
+	/** The season's snow (Natural), laid over the nations' colours: the white is on the land, whoever holds it. */
+	snow?: HTMLCanvasElement;
 };
 
 export interface CosmosPaint {
@@ -2488,6 +2490,15 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			paintPondIsland(ctx, light);
 			ctx.restore();
 		}
+	}
+	/** The season's snow, over the nations' colours and under the hillshade, so the hills still read through it. */
+	if (relief?.snow && nature) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(relief.snow, 0, 0, w, h);
+		ctx.restore();
 	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */
 	if (relief && elevation && shade > 0) {
