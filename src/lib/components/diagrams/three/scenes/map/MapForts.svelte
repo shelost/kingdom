@@ -1,9 +1,8 @@
 <script lang="ts">
 	/**
-	 * The Military layer's fortresses as small 3D castles on the relief: a ring of grey stone wall
-	 * with battlements, a gate tower with a red frame and a dark tiled roof over the south gate, a
-	 * command hall on a rise inside, and a flag in the colour of whoever holds it this year. The
-	 * forts a war turned on stand largest (rank 1), the rest smaller.
+	 * The Military layer's fortresses as small toy forts on the relief (stone square, corner towers,
+	 * a gatehouse, a two-roofed keep) flying the colour of whoever holds them this year. The forts a
+	 * war turned on stand largest (rank 1), the rest smaller.
 	 *
 	 * Like the gods, they are a sign, not a survey: from afar each is drawn far larger than the real
 	 * walls, and coming in close they shrink on the ground (growing a little on screen), so they never
@@ -54,61 +53,65 @@
 		return g;
 	};
 
-	/** The castle, a unit across (wall radius 1 east–west), its foot at y = 0, the gate facing +z. */
+	/**
+	 * The fort, a toy of one: a chunky square of stone on a rocky footing, four stout corner towers, a
+	 * gate with a tiled roof in front, and a two-roofed keep in the middle with the flag on top. Big,
+	 * simple masses that read as "a fortress" at a glance and never as a walled city. A unit across,
+	 * its foot at y = 0, the gate facing +z.
+	 */
 	function castle(): THREE.BufferGeometry {
-		const stone = '#b8ac96';
-		const dark = '#857a68';
-		const timber = '#8a3424';
-		const tile = '#3b4440';
+		const rock = '#8d8676';
+		const stone = '#c9bda4';
+		const merlon = '#a99d86';
+		const timber = '#9a3826';
+		const tile = '#34403c';
 		const parts: THREE.BufferGeometry[] = [];
-		/* a mountain fortress's wall, a rough oval round its hilltop */
-		const N = 14;
-		const ring = Array.from({ length: N }, (_, i) => {
-			const t = (i / N) * Math.PI * 2;
-			const wob = 1 + 0.07 * Math.sin(t * 3 + 0.6);
-			return [Math.sin(t) * wob, Math.cos(t) * 0.78 * wob] as [number, number];
-		});
-		for (let i = 0; i < N; i++) {
-			const [ax, az] = ring[i];
-			const [bx, bz] = ring[(i + 1) % N];
-			const len = Math.hypot(bx - ax, bz - az);
-			const ry = Math.atan2(-(bz - az), bx - ax);
-			const [mx, mz] = [(ax + bx) / 2, (az + bz) / 2];
-			/* the gate's span is left open; the tower stands over it */
-			if (i === 0) continue;
-			parts.push(paint(box(len + 0.06, 0.26, 0.13, mx, 0.13, mz, ry), stone));
-			/* battlements: two merlons a span */
-			for (const s of [-0.25, 0.25]) parts.push(paint(box(len * 0.22, 0.08, 0.13, mx + Math.cos(ry) * len * s, 0.3, mz - Math.sin(ry) * len * s, ry), dark));
+		/* the footing: a low rocky mound, wider than the walls */
+		parts.push(paint(box(1.25, 0.12, 1.25, 0, 0.06, 0), rock));
+		/* the walls, thick and low */
+		const W = 0.9;
+		const T = 0.16;
+		const H = 0.24;
+		parts.push(paint(box(W, H, T, 0, 0.12 + H / 2, -W / 2 + T / 2), stone));
+		for (const sx of [-1, 1]) parts.push(paint(box(T, H, W, (sx * (W - T)) / 2, 0.12 + H / 2, 0), stone));
+		/* the front wall either side of the gate */
+		for (const sx of [-1, 1]) parts.push(paint(box(W * 0.32, H, T, sx * W * 0.34, 0.12 + H / 2, W / 2 - T / 2), stone));
+		/* merlons along the walls' tops */
+		for (const i of [-0.25, 0, 0.25]) {
+			parts.push(paint(box(0.09, 0.07, T, i * W, 0.12 + H + 0.035, -W / 2 + T / 2), merlon));
+			for (const sx of [-1, 1]) parts.push(paint(box(T, 0.07, 0.09, (sx * (W - T)) / 2, 0.12 + H + 0.035, i * W), merlon));
 		}
-		/* the gate tower (mullu) over the open span, facing +z */
-		const [gx, gz] = [(ring[0][0] + ring[1][0]) / 2, (ring[0][1] + ring[1][1]) / 2];
-		parts.push(paint(box(0.5, 0.3, 0.22, gx, 0.15, gz), stone));
-		parts.push(paint(box(0.42, 0.16, 0.18, gx, 0.38, gz), timber));
-		parts.push(paint(roof(0.66, 0.34, 0.16, gx, 0.46, gz), tile));
-		/* corner watchtowers at the back */
-		for (const k of [5, 9]) {
-			const [tx, tz] = ring[k];
-			parts.push(paint(box(0.2, 0.36, 0.2, tx, 0.18, tz), stone));
-			parts.push(paint(roof(0.3, 0.3, 0.12, tx, 0.36, tz), tile));
-		}
-		/* the command hall on its rise in the middle */
-		parts.push(paint(box(0.5, 0.12, 0.4, 0, 0.06, -0.08), dark));
-		parts.push(paint(box(0.36, 0.17, 0.22, 0, 0.2, -0.08), timber));
-		parts.push(paint(roof(0.52, 0.36, 0.17, 0, 0.29, -0.08), tile));
-		/* the flagpole beside the hall */
-		parts.push(paint(box(0.025, 0.62, 0.025, 0.24, 0.31, -0.08), '#3a2a1c'));
+		/* four stout corner towers, each a tiled cap */
+		for (const sx of [-1, 1])
+			for (const sz of [-1, 1]) {
+				parts.push(paint(box(0.24, 0.42, 0.24, (sx * W) / 2, 0.12 + 0.21, (sz * W) / 2), stone));
+				parts.push(paint(roof(0.34, 0.34, 0.14, (sx * W) / 2, 0.12 + 0.42, (sz * W) / 2), tile));
+			}
+		/* the gate: a red timber gatehouse with a broad roof */
+		parts.push(paint(box(0.32, 0.2, 0.2, 0, 0.12 + 0.1, W / 2 - T / 2), stone));
+		parts.push(paint(box(0.12, 0.14, 0.22, 0, 0.12 + 0.07, W / 2 - T / 2), '#2a2420'));
+		parts.push(paint(box(0.3, 0.12, 0.18, 0, 0.12 + 0.26, W / 2 - T / 2), timber));
+		parts.push(paint(roof(0.46, 0.3, 0.13, 0, 0.12 + 0.32, W / 2 - T / 2), tile));
+		/* the keep: two storeys, two roofs */
+		parts.push(paint(box(0.42, 0.2, 0.36, 0, 0.12 + 0.1, -0.06), stone));
+		parts.push(paint(box(0.32, 0.16, 0.26, 0, 0.12 + 0.28, -0.06), timber));
+		parts.push(paint(roof(0.52, 0.44, 0.14, 0, 0.12 + 0.36, -0.06), tile));
+		parts.push(paint(box(0.2, 0.12, 0.16, 0, 0.12 + 0.56, -0.06), timber));
+		parts.push(paint(roof(0.32, 0.28, 0.13, 0, 0.12 + 0.62, -0.06), tile));
+		/* the flagpole from the keep's ridge */
+		parts.push(paint(box(0.025, 0.42, 0.025, 0, 0.12 + 0.95, -0.06), '#3a2a1c'));
 		const g = mergeGeometries(parts)!;
 		parts.forEach((p) => p.dispose());
 		g.computeVertexNormals();
 		return g;
 	}
-	/** The flag, hanging off the pole's head; coloured per fort. */
+	/** The flag, flying off the keep's pole; coloured per fort. */
 	function flag(): THREE.BufferGeometry {
-		const g = new THREE.PlaneGeometry(0.3, 0.18, 3, 1);
+		const g = new THREE.PlaneGeometry(0.32, 0.2, 3, 1);
 		const p = g.getAttribute('position');
 		/* a little wave along the cloth */
-		for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) + 0.15) * 14) * 0.02);
-		g.translate(0.24 + 0.15, 0.53, -0.08);
+		for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) + 0.16) * 14) * 0.02);
+		g.translate(0.17, 0.12 + 1.06, -0.06);
 		g.computeVertexNormals();
 		return g;
 	}
@@ -128,7 +131,7 @@
 	flags.frustumCulled = false;
 	flags.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3);
 
-	const SCALE = { 1: 1, 2: 0.72, 3: 0.55 } as const;
+	const SCALE = { 1: 1, 2: 0.8, 3: 0.65 } as const;
 	const seed = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7) / 997;
 	const m = new THREE.Matrix4();
 	const q = new THREE.Quaternion();

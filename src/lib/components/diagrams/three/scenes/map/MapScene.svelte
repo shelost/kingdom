@@ -54,6 +54,8 @@
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
+	import CapitalBeams from './CapitalBeams.svelte';
+	import { DEFENCE_COLOR, DEFENCE_LINES, ringLine } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
 	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
@@ -147,7 +149,7 @@
 		/** Cosmos, 3D: the gods stand in their realms, and only the realms keep their names. */
 		gods?: boolean;
 		/** The Military layer's parts, on the 3D peninsula and the Ecumene; null where it does not act. */
-		military?: { forts: boolean; walls: boolean; passes: boolean } | null;
+		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean } | null;
 		/** The Economic layer's parts. */
 		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
 		/** Today's borders and cities over the old map (the page's Modern toggle). */
@@ -1008,7 +1010,32 @@
 			return { id: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: FORT_RANK[p.id]?.rank ?? 3, color };
 		});
 	});
-	const fortSize = $derived(fitWidth * 0.03 * nearK);
+	/**
+	 * The Military layer's lines of defence: each kingdom's fronts of forts, outer to inner, and the last
+	 * ring round its capital, in the kingdom's colour, the outer lines boldest.
+	 */
+	const defences = $derived.by(() => {
+		if (!layersOn || !military?.lines) return [];
+		void closeOn;
+		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
+			const line = d.kind === 'ring' && d.ring ? ringLine(d.ring.at, d.ring.r) : d.line!;
+			const pts = alongGround(line, fitWidth * 0.0016, true);
+			const at = pts[Math.min(pts.length - 1, Math.floor(pts.length * (d.kind === 'ring' ? 0.25 : 0.5)))];
+			return { ...d, pts, at, color: DEFENCE_COLOR[d.side] };
+		});
+	});
+	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
+	const capitalBeams = $derived.by(() => {
+		if (!layersOn || !nations || !cities) return [];
+		return places
+			.filter(({ p }) => capitalIn(p.id, year))
+			.map(({ p, at }) => {
+				const hold = placeHolding(p.x, p.y, settled);
+				return { key: p.id, at, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a' };
+			});
+	});
+	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
+	const fortSize = $derived(fitWidth * 0.014 * nearK);
 
 	/** The Economic layer's resource hubs and ports, each on its surveyed or read point, standing on the ground (a port on the water). */
 	const PORT_SAIL: Record<string, string> = {
@@ -1039,6 +1066,8 @@
 		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
 	const econSize = $derived(fitWidth * 0.032 * nearK);
+	/** The resources speak by their floating models; their names come only once the view is close. */
+	const hubNames = $derived(kit.zoom.k > 3.2);
 	/** A label over its sign: the sign's height above the ground. */
 	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
@@ -1528,7 +1557,7 @@
 		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
 		for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
-		for (const h of hubs) pin(over(h.at, 1.25), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, -1);
+		if (hubNames) for (const h of hubs) pin(over(h.at, 1.6), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, 1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1627,7 +1656,7 @@
 	</KitLabel>
 {/each}
 {#each hubs as h (h.id)}
-	<KitLabel at={over(h.at, 1.25)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
+	<KitLabel at={over(h.at, 1.6)} tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
 		<span class="hub-chip" style:--hc={h.color}>
 			<span class="hub-name"><i></i>{ko ? h.ko : h.en}</span>
 			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
@@ -1637,6 +1666,24 @@
 {#if forts.length}
 	<MapForts {forts} size={fortSize} />
 {/if}
+{#if capitalBeams.length}
+	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
+{/if}
+{#each defences as d (d.id)}
+	<MapLine
+		points={d.pts}
+		radius={lineW(d.depth === 1 ? 0.0036 : d.depth === 2 ? 0.003 : 0.0025)}
+		color={d.color}
+		edge={kit.palette.light ? '#2a1a12' : '#120c08'}
+		dash={d.kind === 'ring' ? 0 : lineW(0.02)}
+		duty={0.68}
+	/>
+	{#if labels}
+		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={d.note}>
+			<span class="defence-name" style:--dc={d.color}><b>{d.depth === 4 ? '◎' : ['', 'I', 'II', 'III'][d.depth]}</b>{ko ? d.ko : d.en}</span>
+		</KitLabel>
+	{/if}
+{/each}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
 	<MapAreas {areas} strips={corridors} ground={areaGround} up={fitWidth * 0.0006} />
@@ -2522,6 +2569,30 @@
 	}
 
 	/* today's names: a plain sans in cool grey, so nobody mistakes them for the chronicle's */
+	/* a defence line's name: its rank in a ring of the kingdom's colour, then the line */
+	.defence-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.1rem 0.45rem 0.1rem 0.15rem;
+		border: 1px solid color-mix(in srgb, var(--dc) 70%, transparent);
+		border-radius: 999px;
+		background: rgb(14 12 10 / 0.78);
+		color: #fff6e6;
+		font-size: 0.66rem;
+		font-weight: 650;
+		white-space: nowrap;
+		& b {
+			display: grid;
+			place-items: center;
+			min-width: 1.15rem;
+			height: 1.15rem;
+			border-radius: 999px;
+			background: var(--dc);
+			color: #140e08;
+			font-size: 0.58rem;
+		}
+	}
 	.modern-country {
 		font-family: var(--sans, system-ui, sans-serif);
 		font-size: 0.95em;

@@ -85,7 +85,7 @@
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
 	/** Natural's season: the woods' colours, the fields, and how far the snow comes down. */
-	let season = $state<Season>('summer');
+	let season = $state<Season>('frost');
 	/** Civilization / Ten Peoples / Ten Hells colour washes. Off = bare topography. */
 	let washes = $state(true);
 	/** Named 3D camera on the cosmos frame. */
@@ -168,11 +168,12 @@
 		{ id: 'spring', en: 'Spring', ko: '봄' },
 		{ id: 'summer', en: 'Summer', ko: '여름' },
 		{ id: 'autumn', en: 'Autumn', ko: '가을' },
+		{ id: 'frost', en: 'Early winter', ko: '초겨울' },
 		{ id: 'winter', en: 'Winter', ko: '겨울' }
 	];
 	type MapType = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
-	let military = $state({ forts: false, walls: false, passes: false });
+	let military = $state({ forts: false, walls: false, passes: false, lines: false });
 	let economic = $state({ ports: false, routes: false, hubs: false });
 	let groundHere = $derived(!beginning && (scope === 'samhan' || scope === 'sphere'));
 	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
@@ -182,12 +183,15 @@
 		natural: sheets.nature || layers.rivers,
 		elevation: terrain,
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
-		military: groundHere && (military.forts || military.walls || military.passes),
+		military: groundHere && (military.forts || military.walls || military.passes || military.lines),
 		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
-		const on = !typeOn[t];
+		solo = null;
+		setType(t, !typeOn[t]);
+	}
+	function setType(t: MapType, on: boolean) {
 		if (t === 'natural') {
 			sheets.nature = on;
 			layers.rivers = on;
@@ -198,7 +202,7 @@
 			if (colorsHere) washes = on;
 			sheets.peoples = on;
 		} else if (t === 'military') {
-			military.forts = military.walls = military.passes = on;
+			military.forts = military.walls = military.passes = military.lines = on;
 		} else if (t === 'economic') {
 			economic.ports = economic.routes = economic.hubs = on;
 		} else {
@@ -206,14 +210,40 @@
 			gods = on && godsHere;
 		}
 	}
+	/**
+	 * One layer alone: the others step off until its check is cleared, then come back as they were.
+	 * Touching any layer in the meantime keeps the map as it stands.
+	 */
+	let solo = $state<{ id: MapType; was: string } | null>(null);
+	const snapshot = () => JSON.stringify({ sheets, layers, terrain, washes, military, economic, gods });
+	function toggleSolo(t: MapType) {
+		if (solo?.id === t) {
+			const w = JSON.parse(solo.was);
+			Object.assign(sheets, w.sheets);
+			Object.assign(layers, w.layers);
+			Object.assign(military, w.military);
+			Object.assign(economic, w.economic);
+			terrain = w.terrain;
+			washes = w.washes;
+			gods = w.gods;
+			solo = null;
+			return;
+		}
+		const was = solo ? solo.was : snapshot();
+		for (const x of MAP_TYPES) if (x.id !== t) setType(x.id, false);
+		setType(t, true);
+		solo = { id: t, was };
+	}
+	/** Which layers have their finer parts open (the caret on the strip's right). */
+	let openParts = $state<Partial<Record<MapType, boolean>>>({});
 	/** The six layers, always all listed; a layer that has nothing to show in this frame waits, dimmed, with where it does. */
 	const MAP_TYPES: { id: MapType; en: string; ko: string; icon: string; sub: string; subKo: string }[] = [
-		{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest', sub: 'Woods, rivers, seasons', subKo: '숲·강·계절' },
-		{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape', sub: 'Heights and relief', subKo: '높이와 기복' },
-		{ id: 'political', en: 'Political', ko: '정치', icon: 'flag', sub: 'Nations, cities, tribes', subKo: '나라·도성·종족' },
-		{ id: 'military', en: 'Military', ko: '군사', icon: 'castle', sub: 'Forts, walls, passes', subKo: '성·장성·요충지' },
+		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods and holy places', subKo: '신과 성소' },
+		{ id: 'political', en: 'Political', ko: '정치', icon: 'flag', sub: 'Nations, capitals, tribes', subKo: '나라·도읍·종족' },
+		{ id: 'military', en: 'Military', ko: '군사', icon: 'castle', sub: 'Forts and defence lines', subKo: '성과 방어선' },
 		{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing', sub: 'Ports, sea roads, goods', subKo: '항구·뱃길·물산' },
-		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods and holy places', subKo: '신과 성소' }
+		{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest', sub: 'Woods, rivers, seasons', subKo: '숲·강·계절' },
+		{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape', sub: 'Heights and relief', subKo: '높이와 기복' }
 	];
 	let typeHere = $derived<Record<MapType, boolean>>({
 		natural: true,
@@ -231,7 +261,7 @@
 	};
 	/** The finer switches, only for the types that are on and only where each acts. Each sits under its own layer. */
 	type Part = { id: string; en: string; ko: string; icon: string; on: boolean; flip: () => void };
-	const SEASON_ICON: Record<Season, string> = { spring: 'local_florist', summer: 'sunny', autumn: 'eco', winter: 'ac_unit' };
+	const SEASON_ICON: Record<Season, string> = { spring: 'local_florist', summer: 'sunny', autumn: 'eco', frost: 'weather_snowy', winter: 'ac_unit' };
 	let partsBy = $derived.by(() => {
 		const out: Record<MapType, Part[]> = { natural: [], elevation: [], political: [], military: [], economic: [], myth: [] };
 		if (typeOn.political) {
@@ -249,6 +279,7 @@
 		}
 		if (typeOn.military) {
 			const p = out.military;
+			p.push({ id: 'lines', en: 'Defence lines', ko: '방어선', icon: 'shield', on: military.lines, flip: () => (military.lines = !military.lines) });
 			p.push({ id: 'forts', en: 'Fortresses', ko: '성', icon: 'fort', on: military.forts, flip: () => (military.forts = !military.forts) });
 			p.push({ id: 'walls', en: 'Walls', ko: '장성', icon: 'fence', on: military.walls, flip: () => (military.walls = !military.walls) });
 			p.push({ id: 'passes', en: 'Strategic places', ko: '요충지', icon: 'signpost', on: military.passes, flip: () => (military.passes = !military.passes) });
@@ -488,27 +519,53 @@
 									<div class="layers" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
 										{#each MAP_TYPES as t (t.id)}
 											{@const here = typeHere[t.id]}
-											<div class="layer" class:on={typeOn[t.id] && here} class:away={!here}>
-												<button
-													type="button"
-													class="strip"
-													aria-pressed={typeOn[t.id] && here}
-													disabled={!here}
-													title={!here && WHERE[t.id] ? (ko ? `${WHERE[t.id]!.ko}에서` : `In ${WHERE[t.id]!.en}`) : ko ? t.subKo : t.sub}
-													onclick={() => {
-														modern = false;
-														toggleType(t.id);
-													}}
-												>
+											{@const hasParts = here && (partsBy[t.id].length > 0 || (t.id === 'natural' && seasonsHere))}
+											{@const opened = hasParts && !!openParts[t.id]}
+											<div class="layer" class:on={typeOn[t.id] && here} class:away={!here} class:solo={solo?.id === t.id}>
+												<div class="strip">
 													<MapLayerStrip id={t.id} />
-													<span class="strip-label">
+													<button
+														type="button"
+														class="strip-main"
+														aria-pressed={typeOn[t.id] && here}
+														disabled={!here}
+														title={!here && WHERE[t.id] ? (ko ? `${WHERE[t.id]!.ko}에서` : `In ${WHERE[t.id]!.en}`) : ko ? t.subKo : t.sub}
+														onclick={() => {
+															modern = false;
+															toggleType(t.id);
+														}}
+													>
 														<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span>
 														<span class="strip-name">{ko ? t.ko : t.en}</span>
 														<span class="strip-sub">{!here && WHERE[t.id] ? (ko ? WHERE[t.id]!.ko : WHERE[t.id]!.en) : ko ? t.subKo : t.sub}</span>
-													</span>
-													<span class="tick material-symbols-outlined" aria-hidden="true">{typeOn[t.id] && here ? 'check_circle' : 'radio_button_unchecked'}</span>
-												</button>
-												{#if here && (partsBy[t.id].length || (t.id === 'natural' && seasonsHere))}
+													</button>
+													{#if hasParts}
+														<button
+															type="button"
+															class="strip-btn caret"
+															aria-expanded={opened}
+															title={ko ? '세부 항목' : 'Its parts'}
+															onclick={() => (openParts[t.id] = !openParts[t.id])}
+														>
+															<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+														</button>
+													{/if}
+													{#if here}
+														<button
+															type="button"
+															class="strip-btn only"
+															aria-pressed={solo?.id === t.id}
+															title={solo?.id === t.id ? (ko ? '다른 층 되돌리기' : 'Bring the other layers back') : ko ? '이 층만 보기' : 'Only this layer'}
+															onclick={() => {
+																modern = false;
+																toggleSolo(t.id);
+															}}
+														>
+															<span class="material-symbols-outlined" aria-hidden="true">{solo?.id === t.id ? 'check_box' : 'check_box_outline_blank'}</span>
+														</button>
+													{/if}
+												</div>
+												{#if opened}
 													<div class="parts" transition:slide={{ duration: 200 }}>
 														{#each partsBy[t.id] as part (part.id)}
 															<button type="button" class="part" aria-pressed={part.on} onclick={part.flip}>
@@ -861,47 +918,56 @@
 	.strip {
 		position: relative;
 		display: flex;
-		align-items: center;
-		width: 100%;
+		align-items: stretch;
 		height: 2.05rem;
-		padding: 0;
 		border: 1px solid rgb(255 255 255 / 0.08);
 		border-radius: 0.6rem;
 		overflow: hidden;
 		background: #222;
 		color: #fff;
-		font: inherit;
-		text-align: left;
-		cursor: pointer;
-		filter: grayscale(0.85) brightness(0.7);
-		transition:
-			filter 260ms var(--ease),
-			box-shadow 260ms var(--ease);
-		&:hover {
-			filter: grayscale(0.4) brightness(0.9);
+		& > :global(svg) {
+			filter: grayscale(0.85) brightness(0.62);
+			transition: filter 260ms var(--ease);
 		}
-		&:disabled {
-			cursor: default;
-			filter: grayscale(1) brightness(0.45);
+		&:hover > :global(svg) {
+			filter: grayscale(0.4) brightness(0.85);
 		}
 	}
 	.layer.on .strip {
-		filter: none;
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
+		& > :global(svg) {
+			filter: none;
+		}
 	}
-	.strip-label {
+	.layer.away .strip > :global(svg) {
+		filter: grayscale(1) brightness(0.4);
+	}
+	.layer.solo .strip {
+		box-shadow:
+			inset 0 0 0 2px var(--gold),
+			0 0 12px -2px color-mix(in srgb, var(--gold) 60%, transparent);
+	}
+	.strip-main {
 		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
 		flex: 1;
 		min-width: 0;
-		height: 100%;
 		padding: 0 0.5rem;
+		border: 0;
 		background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.35) 55%, transparent);
+		color: inherit;
+		font: inherit;
+		text-align: left;
 		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		cursor: pointer;
 		& .material-symbols-outlined {
 			font-size: 1rem;
+		}
+		&:disabled {
+			cursor: default;
+			opacity: 0.7;
 		}
 	}
 	.strip-name {
@@ -915,16 +981,34 @@
 		text-overflow: ellipsis;
 		opacity: 0.8;
 	}
-	.tick {
+	.strip-btn {
 		position: relative;
-		padding: 0 0.45rem;
-		font-size: 1rem;
-		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
-		opacity: 0.85;
+		display: grid;
+		place-items: center;
+		width: 1.9rem;
+		padding: 0;
+		border: 0;
+		border-left: 1px solid rgb(255 255 255 / 0.12);
+		background: rgb(0 0 0 / 0.38);
+		color: rgb(255 255 255 / 0.75);
+		cursor: pointer;
+		transition:
+			color 200ms var(--ease),
+			background 200ms var(--ease);
+		&:hover {
+			color: #fff;
+			background: rgb(0 0 0 / 0.55);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+			transition: rotate 260ms var(--ease);
+		}
 	}
-	.layer.on .tick {
+	.caret[aria-expanded='true'] .material-symbols-outlined {
+		rotate: 180deg;
+	}
+	.only[aria-pressed='true'] {
 		color: var(--gold);
-		opacity: 1;
 	}
 
 	/* the least of it: each layer's parts, small and quiet under the strip */

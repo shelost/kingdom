@@ -80,6 +80,7 @@
 		spring: ['#8cbf5e', '#9ccb68', '#7fb456', '#a8d074', '#93c460', '#86ba5a', '#a0cc6c', '#e58fb4'],
 		summer: ['#5f8f45', '#6c9a4c', '#55823f', '#7a9e4e'],
 		autumn: ['#c2482e', '#d6782f', '#dca63a', '#b8582c', '#c98f3a'],
+		frost: ['#a8583a', '#8c6a4c', '#9a7a5a', '#b07a40', '#7d6c5c'],
 		winter: ['#8c7a68', '#7d6c5c', '#9a8a78']
 	};
 	const LEAF = $derived(light ? LEAVES[season] : LEAVES[season].map((c) => '#' + new THREE.Color(c).multiplyScalar(0.62).getHexString()));

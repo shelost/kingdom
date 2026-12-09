@@ -8,7 +8,8 @@
 	 * Signs, like the forts and the gods: far larger than any real works, shrinking on the ground as the
 	 * view comes in. One shared geometry per kind, a handful of meshes in all.
 	 */
-	import { T, useThrelte } from '@threlte/core';
+	import { T, useTask, useThrelte } from '@threlte/core';
+	import { ambientBeat } from './ambient';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
 	import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -211,10 +212,21 @@
 		}
 	};
 
-	const hubGeo = Object.fromEntries((Object.keys(MODELS) as ResourceKind[]).map((k) => [k, merged([...tile(RESOURCE[k].color), ...MODELS[k]()])])) as Record<
-		ResourceKind,
-		THREE.BufferGeometry
-	>;
+	const KINDS = Object.keys(MODELS) as ResourceKind[];
+	/* the tile stays on the ground; the model above it is a living icon, floating, bobbing and turning */
+	const tileGeo = Object.fromEntries(KINDS.map((k) => [k, merged(tile(RESOURCE[k].color))])) as Record<ResourceKind, THREE.BufferGeometry>;
+	const modelGeo = Object.fromEntries(KINDS.map((k) => [k, merged(MODELS[k]()).translate(0, -T0, 0)])) as Record<ResourceKind, THREE.BufferGeometry>;
+	/** A soft disc of the resource's colour under the floating model: its shadow and its glow. */
+	const haloGeo = new THREE.CircleGeometry(0.8, 32).rotateX(-Math.PI / 2);
+	const haloMats = new Map<string, THREE.MeshBasicMaterial>();
+	const haloMat = (hex: string) => {
+		let m = haloMats.get(hex);
+		if (!m) {
+			m = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false });
+			haloMats.set(hex, m);
+		}
+		return m;
+	};
 
 	/** A stone quay with a wooden pier, and a ship moored at it; the sail is a mesh of its own, in the realm's colour. */
 	function quay(): THREE.BufferGeometry {
@@ -256,7 +268,10 @@
 		return m;
 	};
 	onDestroy(() => {
-		Object.values(hubGeo).forEach((g) => g.dispose());
+		Object.values(tileGeo).forEach((g) => g.dispose());
+		Object.values(modelGeo).forEach((g) => g.dispose());
+		haloGeo.dispose();
+		haloMats.forEach((m) => m.dispose());
 		quayGeo.dispose();
 		sailGeo.dispose();
 		ringGeo.dispose();
@@ -267,6 +282,18 @@
 
 	const PORT_SCALE = { 1: 1.15, 2: 0.85, 3: 0.65 } as const;
 	const seed = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7) / 997;
+	/* the floating icons' clock, on the map's shared beat; still for a reader who asks for less motion */
+	let t = $state(0);
+	const beat = ambientBeat();
+	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	useTask(
+		() => {
+			if (still || document.hidden || !hubs.length || !beat()) return;
+			t = performance.now() / 1000;
+			invalidate();
+		},
+		{ autoInvalidate: false }
+	);
 	$effect(() => {
 		void hubs;
 		void ports;
@@ -276,7 +303,19 @@
 </script>
 
 {#each hubs as h (h.id)}
-	<T.Mesh geometry={hubGeo[h.kind]} material={bodyMat} position={h.at} scale={size} rotation.y={(seed(h.id) - 0.5) * 0.8} renderOrder={5} />
+	{@const ph = seed(h.id) * Math.PI * 2}
+	<T.Group position={h.at} scale={size} rotation.y={(seed(h.id) - 0.5) * 0.8}>
+		<T.Mesh geometry={tileGeo[h.kind]} material={bodyMat} renderOrder={5} />
+		<T.Mesh geometry={haloGeo} material={haloMat(RESOURCE[h.kind].color)} position.y={0.125} scale={0.9 + Math.sin(t * 1.6 + ph) * 0.08} renderOrder={5} />
+		<T.Mesh
+			geometry={modelGeo[h.kind]}
+			material={bodyMat}
+			position.y={0.34 + Math.sin(t * 1.6 + ph) * 0.09}
+			rotation.y={t * 0.6 + ph}
+			scale={1.3}
+			renderOrder={5}
+		/>
+	</T.Group>
 {/each}
 {#each ports as p (p.id)}
 	{@const s = size * PORT_SCALE[p.rank]}
