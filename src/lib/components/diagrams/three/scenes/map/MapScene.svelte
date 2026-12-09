@@ -26,7 +26,7 @@
 		fishEye,
 		lensPoint,
 		lensTips,
-		COSMOS_GAZES,
+		gazesFor,
 		scopeFrame,
 		type CosmosGaze,
 		setCosmosSplit,
@@ -36,7 +36,7 @@
 		type FishEyeId
 	} from '$lib/cosmos';
 	import { loadCosmos, type CosmosData } from '$lib/cosmosLayer';
-	import { detailAlpha, detailPatch, keepRoom, labelNudge, showPill, showPlace, viewSheet } from '$lib/mapLod';
+	import { detailAlpha, detailPatch, keepRoom, labelNudge, sceneSize, sceneSizeStep, showPill, showPlace, viewSheet } from '$lib/mapLod';
 	import { onDestroy, untrack } from 'svelte';
 	import { MAP_TERRAIN, fromMapWorld, toMapWorld } from '$lib/mapTerrain';
 	import { MAP_MARKERS, PLACES, capitalIn, secondCapitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
@@ -852,7 +852,7 @@
 		const [x1, z1] = toMapWorld(viewFit.x + viewFit.w, viewFit.y + viewFit.h);
 		const top = lift + Math.max(field?.maxH ?? 0, pangaea?.maxH ?? 0);
 		const peak = scope === 'samhan' && !beginning ? top : Math.max(top, lift + SKY_HEIGHT[scope] * 0.6);
-		const posed = view3d && !beginning && scope === 'cosmos' && gaze !== 'above' ? COSMOS_GAZES.find((g) => g.id === gaze) : null;
+		const posed = view3d && !beginning && gaze !== 'above' ? (gazesFor(scope).find((g) => g.id === gaze) ?? null) : null;
 		const overhead = { az: 0, el: 1.45 };
 		const view = !view3d ? overhead : (posed ?? SCOPE_VIEW[scope]);
 		/**
@@ -1031,11 +1031,12 @@
 	const nearK = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.75);
 	/**
 	 * The things that stand on the map (ships, trees, towns, forts, ports and hubs, the clans' plaques,
-	 * the population's figures) keep one size on screen at every zoom: their size on the ground goes
-	 * as one over the zoom. `holdStep` moves in eighths of a doubling, for what is costly to lay again.
+	 * the population's figures) are sized to the land, not the screen (`sceneSize` in mapLod.ts): the
+	 * whole peninsula shows them small, a close view large. `holdStep` moves in eighths of a doubling,
+	 * for what is costly to lay again.
 	 */
-	const holdK = $derived(1 / Math.max(1, kit.zoom.k));
-	const holdStep = $derived(2 ** (-Math.round(Math.log2(Math.max(1, kit.zoom.k)) * 8) / 8));
+	const holdK = $derived(sceneSize(kit.zoom.k));
+	const holdStep = $derived(sceneSizeStep(kit.zoom.k));
 
 	/**
 	 * The Military layer's fortresses as small castles, each flying its holder's colour this year,
