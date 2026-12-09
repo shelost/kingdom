@@ -48,11 +48,14 @@
 	import HolyFlame from './HolyFlame.svelte';
 	import MapLine from './MapLine.svelte';
 	import MapForest from './MapForest.svelte';
+	import { WOODS } from '$lib/woods';
 	import PeakGlow from './PeakGlow.svelte';
 	import MODERN from '$lib/data/modern-map.json';
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
+	import MapEconomy from './MapEconomy.svelte';
+	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
 	import BorderWalls from './BorderWalls.svelte';
 	import SkyRope from './SkyRope.svelte';
@@ -146,7 +149,7 @@
 		/** The Military layer's parts, on the 3D peninsula and the Ecumene; null where it does not act. */
 		military?: { forts: boolean; walls: boolean; passes: boolean } | null;
 		/** The Economic layer's parts. */
-		economic?: { ports: boolean; routes: boolean } | null;
+		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
 		/** Today's borders and cities over the old map (the page's Modern toggle). */
 		modern?: boolean;
 		/** The Beginning circle is up: hide the present's names and places. */
@@ -631,6 +634,13 @@
 		return LANDFORMS.map((l) => ({ ...l, at: placed(...cosmosProject(l.lon, l.lat), fitWidth * 0.004) }));
 	});
 
+	/** The named woods' names, with Natural on: Gyerim and the rest that stand as trees in 3D. */
+	const woodNames = $derived.by(() => {
+		if (scope !== 'samhan' || !labels || !nature || beginning || select) return [];
+		setFishEye(fish);
+		return WOODS.map((w) => ({ ...w, at: placed(...cosmosProject(w.lon, w.lat), fitWidth * 0.004) }));
+	});
+
 	/** The fire's height: a little under a god's. */
 	const flameH = $derived(anyGods ? anyGods.height * 0.8 : 0);
 
@@ -650,7 +660,7 @@
 	const nameSpots = $derived.by(() => {
 		const out = new Map<string, Slot>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
-		if (!holy.length && !islands.length && !landforms.length) {
+		if (!holy.length && !islands.length && !landforms.length && !woodNames.length) {
 			lastSpots = out;
 			return { slots: out, boxes };
 		}
@@ -753,6 +763,10 @@
 			const p = layoutProject(l.at);
 			const w = Math.max((ko ? l.ko : l.en).length * em * 0.72, ko ? 0 : l.rom.length * em * 0.5) + 10;
 			set(l.id, p.x, p.y, w, em * (ko ? 1.5 : 2.6), false);
+		}
+		for (const w of woodNames) {
+			const p = layoutProject(w.at);
+			set(`wood:${w.id}`, p.x, p.y, (ko ? w.ko : w.en).length * em * 0.62 + 18, em * 1.5, false);
 		}
 		for (const i of islands) {
 			const p = layoutProject(i.at);
@@ -892,7 +906,9 @@
 				standsIn(p, year) &&
 				!(select && p.id in PLACE_STAGE) &&
 				!(nations && labels && stateletsOn && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
-				!(holy.length > 0 && HOLY_PAGES.has(p.id))
+				!(holy.length > 0 && HOLY_PAGES.has(p.id)) &&
+				/* the Economic layer's ports carry their own chip */
+				!(economic?.ports && PORT_BY_PLACE.has(p.id))
 			);
 		}).map((p) => {
 			const geo = PLACE_GEO[p.id];
@@ -987,6 +1003,38 @@
 		});
 	});
 	const fortSize = $derived(fitWidth * 0.03 * nearK);
+
+	/** The Economic layer's resource hubs and ports, each on its surveyed or read point, standing on the ground (a port on the water). */
+	const PORT_SAIL: Record<string, string> = {
+		baekje: '#f2d43a',
+		silla: '#4a8fe0',
+		gaya: '#9b6bd6',
+		goguryeo: '#e0574f',
+		tang: '#e8892f',
+		south: '#d9a441',
+		yamato: '#e85aa8',
+		tamna: '#3fb59a'
+	};
+	const econAt = (lon: number, lat: number): Vec3 => {
+		const [sx, sy] = cosmosProject(lon, lat);
+		const [wx, wz] = toMapWorld(sx, sy);
+		return [wx, untrack(() => standOn(wx, wz)), wz];
+	};
+	const hubs = $derived.by(() => {
+		if (!layersOn || !economic?.hubs) return [];
+		void closeOn;
+		setFishEye(fish);
+		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: econAt(h.lon, h.lat), color: RESOURCE[h.kind].color }));
+	});
+	const ports = $derived.by(() => {
+		if (!layersOn || !economic?.ports) return [];
+		void closeOn;
+		setFishEye(fish);
+		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
+	});
+	const econSize = $derived(fitWidth * 0.022 * nearK);
+	/** A label over its sign: the sign's height above the ground. */
+	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
 	/** A strategic place's ground: a pass's road as a dark cut through the range, a battlefield or marsh tinted. */
 	const corridors = $derived.by(() => {
@@ -1117,7 +1165,8 @@
 		const AT = [0.5, 0.7, 0.32, 0.6, 0.25, 0.42];
 		return TRADE_ROUTES.filter((r) => year >= r.from && year <= r.to).map((r, i) => {
 			const pts = alongGround(r.line, fitWidth * 0.0012, true);
-			return { ...r, pts, label: pts[Math.floor(pts.length * AT[i % AT.length])], color: ROUTE_TINT[r.side] };
+			const at = r.at ?? AT[i % AT.length];
+			return { ...r, pts, label: pts[Math.min(pts.length - 1, Math.floor(pts.length * at))], color: ROUTE_TINT[r.side] };
 		});
 	});
 
@@ -1337,8 +1386,9 @@
 	const minisOn = $derived(view3d && !beginning && (!select || !!minis) && !!field && (scope === 'samhan' || scope === 'sphere'));
 	const closeOn = $derived(closeAlpha > 0.5);
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
-	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan' && kit.zoom.k > 2.2);
-	const forestSize = $derived(fitWidth * 0.008 * (1 / Math.max(1, kit.zoom.k)) ** 0.55);
+	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
+	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
+	const forestSize = $derived(fitWidth * 0.011 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1470,6 +1520,9 @@
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
 		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
+		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
+		for (const p of ports) pin(over(p.at, 1.1), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
+		for (const h of hubs) pin(over(h.at, 1.0), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, -1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1542,14 +1595,38 @@
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
-{#if forestOn && dem?.fine}
-	<MapForest fine={dem.fine} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
+{#if forestOn}
+	<MapForest woods={WOODS} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
 {/if}
 <MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
 {/if}
+{#if hubs.length || ports.length}
+	<MapEconomy {hubs} {ports} size={econSize} />
+{/if}
+{#each ports as p (p.id)}
+	<KitLabel
+		at={over(p.at, 1.1)}
+		tone="note"
+		size="xs"
+		moveDelay={0}
+		show={labels && room.has(`port:${p.id}`)}
+		title={`${ko ? p.ko : p.en}\n\n${p.note}`}
+		onclick={p.placeId && onwiki ? () => onwiki(p.placeId!) : undefined}
+	>
+		<span class="port-chip rank{p.rank}" style:--pc={p.color}><i></i>{ko ? p.ko : p.en}</span>
+	</KitLabel>
+{/each}
+{#each hubs as h (h.id)}
+	<KitLabel at={over(h.at, 1.0)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
+		<span class="hub-chip" style:--hc={h.color}>
+			<span class="hub-name"><i></i>{ko ? h.ko : h.en}</span>
+			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
+		</span>
+	</KitLabel>
+{/each}
 {#if forts.length}
 	<MapForts {forts} size={fortSize} />
 {/if}
@@ -1571,6 +1648,15 @@
 	{#if slot}
 		<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
 			<span class="landform" style:translate="{slot.dx}px {slot.dy}px"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
+		</KitLabel>
+	{/if}
+{/each}
+
+{#each woodNames as w (w.id)}
+	{@const slot = nameSpots.slots.get(`wood:${w.id}`)}
+	{#if slot}
+		<KitLabel at={w.at} tone="note" size="xs" moveDelay={0} title={`${ko ? w.ko : w.en}\n\n${w.note}`}>
+			<span class="wood-name" style:translate="{slot.dx}px {slot.dy}px"><i></i>{ko ? w.ko : w.en}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -1759,10 +1845,12 @@
 {/if}
 
 {#each routes as r (r.id)}
-	<MapLine points={r.pts} radius={lineW(0.0024)} color={r.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(0.014)} duty={0.45} flow={0.8} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0016 : 0.0024)} color={r.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(r.river ? 0.008 : 0.014)} duty={0.45} flow={0.8} />
 	{#if labels}
-		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.note}>
-			<span class="route-name" style:--rc={r.color}>{ko ? r.ko : r.en}</span>
+		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
+			<span class="route-name" style:--rc={r.color}
+				>{ko ? r.ko : r.en}{#if r.goods && kit.zoom.k > 1.6}<small class="route-goods">{ko ? r.goods.ko : r.goods.en}</small>{/if}</span
+			>
 		</KitLabel>
 	{/if}
 {/each}
@@ -2307,6 +2395,112 @@
 	}
 
 	/* a sea road's name, in its kingdom's colour, italic like a cartographer's */
+	/* the Economic layer: a port as an anchored chip, the great harbours in gold; a resource hub as a hex-marked tag */
+	.wood-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		font-style: italic;
+		font-weight: 600;
+		font-size: 0.9em;
+		white-space: nowrap;
+		color: #9fd48a;
+		text-shadow: 0 0 4px #0c1018, 0 1px 2px #0c1018;
+		:global(html[data-theme='light']) & {
+			color: #2f5e2a;
+			text-shadow: 0 0 4px #fff, 0 0 2px #fff;
+		}
+		i {
+			width: 0.75em;
+			height: 0.85em;
+			background: currentColor;
+			clip-path: polygon(50% 0, 95% 72%, 58% 72%, 58% 100%, 42% 100%, 42% 72%, 5% 72%);
+		}
+	}
+	.port-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.12em 0.5em 0.12em 0.35em;
+		border-radius: 999px;
+		font-family: var(--ui, sans-serif);
+		font-weight: 650;
+		font-size: 0.86em;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: #eaf7f4;
+		background: color-mix(in srgb, #0d3b44 82%, var(--pc));
+		border: 1px solid color-mix(in srgb, var(--pc) 70%, #fff);
+		box-shadow: 0 1px 3px #0008;
+		i {
+			width: 0.9em;
+			height: 0.9em;
+			background: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .4a1.5 1.5 0 0 1 .6 2.88V4.3h2v1.2h-2v4.9c1.5-.2 2.7-1.2 3-2.6l-.9.2L10.4 6l1 2.2-.8-.2C10.1 10.2 8.2 11.6 6 11.6S1.9 10.2 1.4 8l-.8.2L1.6 6l1.7 2-.9-.2c.3 1.4 1.5 2.4 3 2.6V5.5h-2V4.3h2V3.28A1.5 1.5 0 0 1 6 .4Zm0 1a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+	.port-chip.rank1 {
+		font-size: 1em;
+		padding: 0.18em 0.65em 0.18em 0.45em;
+		color: #2a1c04;
+		background: linear-gradient(#f7d56a, #e0ad2e);
+		border-color: #fff3c4;
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 80%, transparent), 0 2px 6px #000a;
+	}
+	.port-chip.rank3 {
+		font-size: 0.78em;
+		font-weight: 600;
+		opacity: 0.92;
+	}
+	.hub-chip {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		line-height: 1.1;
+		padding: 0.16em 0.5em 0.2em;
+		border-radius: 0.45em;
+		background: #15110cdd;
+		border: 1px solid var(--hc);
+		box-shadow: 0 1px 4px #0009;
+		white-space: nowrap;
+		:global(html[data-theme='light']) & {
+			background: #fffaf0ee;
+		}
+	}
+	.hub-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		font-family: var(--ui, sans-serif);
+		font-weight: 650;
+		font-size: 0.86em;
+		color: #f4ecdc;
+		:global(html[data-theme='light']) & {
+			color: #2a2016;
+		}
+		i {
+			width: 0.8em;
+			height: 0.8em;
+			background: var(--hc);
+			clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+		}
+	}
+	.hub-kind {
+		font-size: 0.68em;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: color-mix(in srgb, var(--hc) 75%, #fff);
+		:global(html[data-theme='light']) & {
+			color: color-mix(in srgb, var(--hc) 70%, #000);
+		}
+	}
+	.route-goods {
+		display: block;
+		font-size: 0.78em;
+		font-weight: 500;
+		opacity: 0.85;
+	}
 	.route-name {
 		font-style: italic;
 		font-size: 0.9em;

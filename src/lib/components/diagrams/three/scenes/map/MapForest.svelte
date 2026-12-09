@@ -8,20 +8,21 @@
 	import { T, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
-	import { fishEye, setFishEye, type FishEyeId } from '$lib/cosmos';
+	import { cosmosProject, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
-	import { forestSpots, snowCover, type Season } from '$lib/worldRelief';
+	import { snowCover, type Season } from '$lib/worldRelief';
+	import type { Wood } from '$lib/woods';
 
 	let {
-		fine,
+		woods,
 		ground,
 		size,
 		light = true,
 		fish,
 		season = 'summer'
 	}: {
-		/** The close elevation bake (MAP_TERRAIN_FINE): its samples say where the forest is. */
-		fine: Int16Array;
+		/** The named woods (`woods.ts`): only these stand as trees; the rest of the forest is paint. */
+		woods: Wood[];
 		/** World height of the drawn ground at a world x, z. A new function means the ground moved. */
 		ground: (wx: number, wz: number) => number;
 		/** A tree's height in world units. */
@@ -45,17 +46,23 @@
 		leafMat.dispose();
 	});
 
-	/** The peninsula and the Yalu's far bank (the close bake's window): Manchuria's and Japan's forests stay paint. */
-	const plain = $derived.by(() => {
-		setFishEye(fish);
-		return forestSpots(fine, 3);
-	});
+	/** Each wood's trees, scattered round its centre (more toward the middle), on the fish-eyed sheet. */
 	const spots = $derived.by(() => {
 		setFishEye(fish);
-		return plain.map((t) => {
-			const [x, y] = fishEye(t.x, t.y);
-			return { ...t, x, y };
-		});
+		const out: { x: number; y: number; kind: 1 | 2; r: number; m: number; lat: number }[] = [];
+		for (const w of woods) {
+			let seed = [...w.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483647, 11) || 7;
+			const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+			const share = w.kind === 'pine' ? 0.8 : w.kind === 'broad' ? 0.1 : 0.45;
+			for (let k = 0; k < w.count; k++) {
+				const a = rnd() * Math.PI * 2;
+				const d = Math.sqrt(rnd()) * w.r;
+				const lat = w.lat + Math.sin(a) * d;
+				const [x, y] = cosmosProject(w.lon + (Math.cos(a) * d) / Math.cos((w.lat * Math.PI) / 180), lat);
+				out.push({ x, y, kind: rnd() < share ? 2 : 1, r: rnd(), m: w.m, lat });
+			}
+		}
+		return out;
 	});
 	const counts = $derived({ pine: spots.filter((s) => s.kind === 2).length, leaf: spots.filter((s) => s.kind === 1).length });
 

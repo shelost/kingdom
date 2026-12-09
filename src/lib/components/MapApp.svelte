@@ -177,7 +177,7 @@
 	type MapType = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false });
-	let economic = $state({ ports: false, routes: false });
+	let economic = $state({ ports: false, routes: false, hubs: false });
 	let groundHere = $derived(!beginning && (scope === 'samhan' || scope === 'sphere'));
 	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
 	let colorsHere = $derived(!beginning && scope !== 'cosmos');
@@ -187,7 +187,7 @@
 		elevation: terrain,
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
 		military: groundHere && (military.forts || military.walls || military.passes),
-		economic: groundHere && (economic.ports || economic.routes),
+		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
@@ -204,7 +204,7 @@
 		} else if (t === 'military') {
 			military.forts = military.walls = military.passes = on;
 		} else if (t === 'economic') {
-			economic.ports = economic.routes = on;
+			economic.ports = economic.routes = economic.hubs = on;
 		} else {
 			sheets.myth = on;
 			gods = on && godsHere;
@@ -247,6 +247,7 @@
 		if (typeOn.economic) {
 			out.push({ id: 'ports', en: 'Ports', ko: '항구', on: economic.ports, flip: () => (economic.ports = !economic.ports) });
 			out.push({ id: 'routes', en: 'Trade routes', ko: '교역로', on: economic.routes, flip: () => (economic.routes = !economic.routes) });
+			out.push({ id: 'hubs', en: 'Resources', ko: '자원', on: economic.hubs, flip: () => (economic.hubs = !economic.hubs) });
 		}
 		if (typeOn.myth && scope === 'cosmos' && godsHere) {
 			out.push({ id: 'myth', en: 'Myth', ko: '신화', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
