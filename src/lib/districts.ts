@@ -8,9 +8,12 @@
  * Sources: Baekje clan seats after the Namu Wiki article 대성팔족 (the 673 계유명 stele at Yeongi for
  * the Jin, Mokji-guk at Jiksan for the Mok, Sabi for the Sa, Daedu/Tangjeong for the Yeon, Ungjin
  * for the Baek). Silla's ju after the Samguk Sagi (Sangju, Aryang-ju 642, Hansan-ju, Usu-ju 637,
- * Haseo-ju 639). Goguryeo's five bu are record as lineages and as parts of the capital; spreading
- * them over the country as five commanderies is the chronicle's shorthand, and each seed is placed
- * to split the kingdom fairly, not from a source.
+ * Haseo-ju 639). Goguryeo's five bu are record as lineages and, after the court moved south in 427, as
+ * the five quarters of Pyongyang where their nobles lived. Spreading them over the country as five
+ * commanderies is the chronicle's shorthand. Each is seated on a great fortress city of its quarter of
+ * the kingdom (a reading, not a record: the record names provinces under fortress governors, 褥薩, but
+ * does not tie them to the bu): the Inner bu on Pyongyang itself, the North on the old capital Gungnae,
+ * the West on Yodong, the South on Goguryeo's own Hanseong (Jaeryeong), the East on Chaekseong.
  */
 import { BORDER_SITES, project, STORY_SPAN, type Holding, type PolityId } from '$lib/borders';
 
@@ -35,12 +38,13 @@ export interface District {
 }
 
 export const DISTRICTS: District[] = [
-	// Goguryeo: five commanderies, one for each of the five bu (五部) and the old lineage that held it
-	{ id: 'gg-nae', polity: 'goguryeo', ko: '내부 · 계루부', en: 'Inner Commandery', hanja: '內部', lon: 126.2, lat: 41.1, km: 230, until: 668, sure: 'approx', note: 'The royal Gyeru lineage’s bu. Placed on the middle Yalu, round the old capital at Gungnae.' },
-	{ id: 'gg-seo', polity: 'goguryeo', ko: '서부 · 소노부', en: 'Western Commandery', hanja: '西部', lon: 123.4, lat: 41.6, km: 240, until: 668, sure: 'approx', note: 'The old royal line before the Gyeru. Placed on the Liao frontier, the great fortresses of Liaodong.' },
-	{ id: 'gg-buk', polity: 'goguryeo', ko: '북부 · 절노부', en: 'Northern Commandery', hanja: '北部', lon: 126.0, lat: 43.7, km: 250, until: 668, sure: 'approx', note: 'The queens’ lineage. Placed toward the Buyeo fortress and the Songhua.' },
-	{ id: 'gg-dong', polity: 'goguryeo', ko: '동부 · 순노부', en: 'Eastern Commandery', hanja: '東部', lon: 128.9, lat: 41.4, km: 240, until: 668, sure: 'approx', note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed on the Gaema plateau and the east coast.' },
-	{ id: 'gg-nam', polity: 'goguryeo', ko: '남부 · 관노부', en: 'Southern Commandery', hanja: '南部', lon: 126.0, lat: 38.9, km: 230, until: 668, sure: 'approx', note: 'Placed on the southern march toward Silla: Pyongyang, Haeju and the Imjin.' },
+	// Goguryeo: five commanderies, one for each of the five bu (五部) and the old lineage that held it. Late Goguryeo:
+	// Pyongyang is the capital from 427, and Gungnae and Hanseong are its second capitals (the Three Capitals, Book of Sui).
+	{ id: 'gg-nae', polity: 'goguryeo', ko: '내부 · 계루부', en: 'Inner Commandery', hanja: '內部', lon: 125.9, lat: 39.35, km: 150, until: 668, sure: 'approx', note: 'The royal Gyeru lineage’s bu, also called the Yellow or Central bu. After Jangsu moved the court to Pyongyang in 427 (record), it is the capital’s own ground: the palace quarter and the Daedong basin round Pyongyang.' },
+	{ id: 'gg-buk', polity: 'goguryeo', ko: '북부 · 절노부', en: 'Northern Commandery', hanja: '北部', lon: 126.3, lat: 42.2, km: 260, until: 668, sure: 'approx', note: 'The queens’ lineage. Placed on the old Yalu heartland: Gungnae, the capital until 427 and after it a second capital, with Hwando behind it, up toward the Buyeo fortress.' },
+	{ id: 'gg-seo', polity: 'goguryeo', ko: '서부 · 소노부', en: 'Western Commandery', hanja: '西部', lon: 123.3, lat: 41.4, km: 230, until: 668, sure: 'approx', note: 'The old royal line before the Gyeru. Placed on the Liao frontier: Yodong and Ansi, the fortresses that face China.' },
+	{ id: 'gg-dong', polity: 'goguryeo', ko: '동부 · 순노부', en: 'Eastern Commandery', hanja: '東部', lon: 129.5, lat: 41.9, km: 240, until: 668, sure: 'approx', note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed on Chaekseong (柵城, by Hunchun) and the old Okjeo coast: the East Sea and the Malgal frontier.' },
+	{ id: 'gg-nam', polity: 'goguryeo', ko: '남부 · 관노부', en: 'Southern Commandery', hanja: '南部', lon: 126.05, lat: 38.3, km: 170, until: 668, sure: 'approx', note: 'Placed on Goguryeo’s own Hanseong (漢城, Jaeryeong in Hwanghae, not Baekje’s Hanseong at Seoul), the third of the Three Capitals. It held the Han basin until Silla took it in 553, then the march behind the Yesong and the Imjin, the shield in front of Pyongyang.' },
 
 	// Baekje: the great clans’ home seats (small), and the king’s governors over the south (wide)
 	{ id: 'bj-sa', polity: 'baekje', ko: '사택', en: 'Satek', hanja: '沙宅', lon: 126.9, lat: 36.27, km: 22, until: 660, sure: 'record', note: 'House Satek held the ground round the capital itself after the move to Sabi in 538. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).', clan: 'clan-satek' },

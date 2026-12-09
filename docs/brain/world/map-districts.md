@@ -7,13 +7,15 @@ order: 13
 
 **CANON (2026-12-09, replaces the cell shading of 2026-12-08):** in the story's years each kingdom's inner divisions are soft **gradient spots** in its own colour, clipped to its land, with no lines. Big divisions alternate a lighter and a darker spot so neighbours read apart. Data in `src/lib/districts.ts` (`paintDistrictSpots`), called from `cosmosLayer.ts`; labels in `MapScene.svelte`.
 
-- **Goguryeo:** five large spots, roughly equal: the Inner (內部), Western, Northern, Eastern and Southern commanderies (~230–250 km each).
+- **Goguryeo:** five large spots: the Inner (內部), Western, Northern, Eastern and Southern commanderies (150–260 km each), each seated on a great city of its quarter of the late kingdom (below).
 - **Baekje's great clans:** small warm spots (~20 km) on each clan's home seat. The label is only the clan's name in its own characters, written vertically, like a seal (沙宅, 苩, 眞牟, 木刕, 燕比, 安).
 - **Baekje's provinces and Silla's ju:** medium spots.
 
 **Goguryeo: the five bu (五部)**
 - **RECORD:** the bu existed as lineages and as parts of the capital: Gyeru, Sono, Jeolno, Sunno and Gwanno, also named by direction (內·東·西·南·北部).
-- **INVENTION:** the five equal regional commanderies drawn over the country are a reader's shorthand, not a recorded map.
+- **RECORD:** after Jangsu moved the court to Pyongyang in 427, the five bu were the five quarters of Pyongyang where their nobles lived.
+- **INVENTION:** the five regional commanderies drawn over the country are a reader's shorthand, not a recorded map. The record names provinces under fortress governors (褥薩), but does not tie them to the bu.
+- **Their seats** (CANON, Heewon 2026-12-09, from late Goguryeo's capitals; a reading): the **Inner** bu is Pyongyang itself and the Daedong basin, since the capital is its own ground. It was placed on Gungnae until then, which was wrong for the story's years. The **North** is on the old Yalu heartland, Gungnae with Hwando, up toward the Buyeo fortress. The **West** is on Yodong and Ansi. The **South** is on Goguryeo's own Hanseong (Jaeryeong), reaching the Han until 553 and then held behind the Yesong and the Imjin. The **East** is on Chaekseong (Hunchun) and the Okjeo coast. The map's old "Central" town between Gungnae and Pyongyang is gone: the Central Commandery's chair is in Pyongyang (`central` in `places.ts`).
 
 **Baekje: the great clans' home seats, after the Namu Wiki article 대성팔족**
 - **RECORD:** Sa at Sabi; Baek at Ungjin; Jin at Yeongi, from the 673 stele.

@@ -39,7 +39,7 @@
 	import { detailAlpha, detailPatch, keepRoom, labelNudge, showPill, showPlace, viewSheet } from '$lib/mapLod';
 	import { onDestroy, untrack } from 'svelte';
 	import { MAP_TERRAIN, fromMapWorld, toMapWorld } from '$lib/mapTerrain';
-	import { MAP_MARKERS, PLACES, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
+	import { MAP_MARKERS, PLACES, capitalIn, secondCapitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
 	import { siteFlag, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { flatField, heightAt, loadTerrainTiles, metresAt, loadWorldDem, pangaeaField, reliefFor, reliefInset, reliefWindow, terrainTilesVersion, type Season, type WorldDem } from '$lib/worldRelief';
@@ -730,7 +730,7 @@
 		 */
 		if (labels && (landforms.length || islands.length)) {
 			for (const { p, at, name } of places) {
-				if (p.kind === 'river' || !showPlace(scope, span, capitalIn(p.id, year))) continue;
+				if (p.kind === 'river' || !showPlace(scope, span, seatIn(p.id))) continue;
 				const q = layoutProject(at);
 				const w = name.length * 6.2 + 16;
 				boxes.push({ x0: q.x - w / 2, y0: q.y - 18, x1: q.x + w / 2, y1: q.y + 4 });
@@ -917,6 +917,8 @@
 	const SUB_K = 5;
 	const subsOn = $derived(view3d && kit.zoom.k > SUB_K);
 	/** The map's marks plus the places drawn only by a layer or a close view (Gudeurae, the Tang harbours). */
+	/** A capital or one of late Goguryeo's second capitals (Gungnae, Hanseong): shown as early as the capitals. */
+	const seatIn = (id: string) => capitalIn(id, year) || secondCapitalIn(id, year);
 	const MARK_POOL = [...MAP_MARKERS, ...Object.values(PLACES).filter((p) => p.offMap && p.kind !== 'room' && p.id in PLACE_GEO && (SUB_SITE_IDS.has(p.id) || PORT_IDS.has(p.id) || FORT_IDS.has(p.id)))];
 	/** What a place's mark looks like: a triangle for a mountain, a castle for a fortress, an anchor for a port. */
 	type Mark = 'city' | 'mountain' | 'fort' | 'port' | 'site' | 'river';
@@ -1142,7 +1144,7 @@
 		return out;
 	});
 	/** With the forts shown in 3D, a fort's diorama is its sign: its name waits for a close view (a capital's never does). */
-	const fortQuiet = (id: string) => view3d && !closeLabels && !capitalIn(id, year);
+	const fortQuiet = (id: string) => view3d && !closeLabels && !seatIn(id);
 	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
 	const closeLabels = $derived(kit.zoom.k > 5);
 	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north']);
@@ -1851,7 +1853,7 @@
 				if (last?.at) last.at = [last.at[0], last.at[1] - last.h / 2 - 8];
 			}
 		for (const { p, at } of places) {
-			const cap = capitalIn(p.id, year);
+			const cap = seatIn(p.id);
 			if (!showPlace(scope, span, cap)) continue;
 			const piled = pillsOn && pillIds.has(p.id);
 			const lord = hojokSites.has(p.id);
@@ -2127,7 +2129,7 @@
 			aside={p.kind === 'river'}
 			tone="note"
 			size="xs"
-			minor={!capitalIn(p.id, year)}
+			minor={!seatIn(p.id)}
 			title={note ? `${name}\n\n${note}` : name}
 			show={labels && room.has(p.id) && !beginning && !(military?.forts && FORT_IDS.has(p.id) && fortQuiet(p.id))}
 			onclick={p.kind === 'river' ? undefined : () => openPlace(p)}
@@ -2136,7 +2138,8 @@
 				<span class={['river-name', { back: focus }]}>{name}</span>
 			{:else}
 				{@const cap = capitalIn(p.id, year)}
-				<span class={['place', mark, mark === 'fort' && military?.forts ? `rank${rank}` : '', { capital: cap, back: stepsBack(mark, cap) }]}><i></i>{name}</span>
+				{@const second = !cap && secondCapitalIn(p.id, year)}
+				<span class={['place', mark, mark === 'fort' && military?.forts ? `rank${rank}` : '', { capital: cap, second, back: stepsBack(mark, cap || second) }]}><i></i>{name}</span>
 			{/if}
 		</KitLabel>
 	{/if}
@@ -2555,6 +2558,14 @@
 			& i {
 				background: var(--gold);
 				box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 2.5px var(--gold);
+			}
+		}
+		/* a second capital (Gungnae, Hanseong): the capital's ring, hollow */
+		&.second {
+			font-weight: 600;
+			& i {
+				background: var(--bg);
+				box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 2.5px var(--bg);
 			}
 		}
 		&.quiet {
