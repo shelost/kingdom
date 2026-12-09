@@ -93,7 +93,8 @@ function hull(p: Parts, h: HullSpec): void {
 		const u = i / N;
 		const z0 = -h.L / 2 + h.L * u;
 		const b = (h.B / 2) * width(h, u);
-		const bb = b * 0.62;
+		// a hanseon's floor is broad and flat: thick planks laid side by side, the sides rising off its edge
+		const bb = b * (FINE ? 0.74 : 0.62);
 		const yt = sheer(h, u);
 		const yb = -h.draft * (1 - 0.75 * Math.pow(Math.abs(2 * u - 1), 3));
 		const rake = Math.pow(Math.abs(2 * u - 1), 4) * (u < 0.5 ? -h.sternRake : h.bowRake);
@@ -109,10 +110,19 @@ function hull(p: Parts, h: HullSpec): void {
 			[-b * 1.02, yt - (yt - yb) * 0.35],
 			[-b, yt]
 		];
-		rows.push(sec.map(([x, y]) => new THREE.Vector3(x, y, z0 + rake * ((y - yb) / (yt - yb || 1)))));
+		// shown alone, each side of the section is cut finer, so the strakes painted on it read as planks
+		const k = FINE ? 7 : 1;
+		const dense: [number, number][] = [];
+		for (let j = 0; j < sec.length - 1; j++)
+			for (let t = 0; t < k; t++) dense.push([sec[j][0] + ((sec[j + 1][0] - sec[j][0]) * t) / k, sec[j][1] + ((sec[j + 1][1] - sec[j][1]) * t) / k]);
+		dense.push(sec[sec.length - 1]);
+		rows.push(dense.map(([x, y]) => new THREE.Vector3(x, y, z0 + rake * ((y - yb) / (yt - yb || 1)))));
 		const yd = yt - h.bulwark;
 		const kd = (yd - yb) / (yt - yb || 1);
-		deckRows.push([new THREE.Vector3(b * 0.97, yd, z0 + rake * kd), new THREE.Vector3(-b * 0.97, yd, z0 + rake * kd)]);
+		const across = FINE ? Math.max(2, Math.round((b * 1.94) / 0.1)) : 1;
+		const drow: THREE.Vector3[] = [];
+		for (let j = 0; j <= across; j++) drow.push(new THREE.Vector3(b * 0.97 * (1 - (2 * j) / across), yd, z0 + rake * kd));
+		deckRows.push(drow);
 	}
 	const zero = (r: THREE.Vector3[][]) => r.map((row) => row.map(() => [0, 0] as [number, number]));
 	const paint: Paint = (_x, y, z, out) => {
@@ -123,16 +133,15 @@ function hull(p: Parts, h: HullSpec): void {
 	p.push(piece(cap(rows[N]), paint, { grad: 0.18 }));
 	const deckC = col(h.deck);
 	const seam = deckC.clone().multiplyScalar(0.62);
-	// deck planks run fore and aft, a seam every 30 cm; their butts are staggered
-	const planks: Paint = (x, _y, z, out) => {
+	// deck planks run fore and aft, a seam every 30 cm
+	const planks: Paint = (x, _y, _z, out) => {
 		const k = (x + 20) / 0.3;
-		const f = k - Math.floor(k);
-		const butt = ((z + 50 + Math.floor(k) * 1.7) % 3.4) < 0.05;
-		out.copy(FINE && (f < 0.07 || butt) ? seam : deckC);
+		out.copy(FINE && k - Math.floor(k) < 0.34 ? seam : deckC);
 	};
 	p.push(piece(surface(deckRows, zero(deckRows), new THREE.Vector3(0, 1, 0)), planks, { grad: 0 }));
 	const r = Math.max(0.04, h.B * 0.012);
-	for (const side of [0, 9]) {
+	const last = rows[0].length - 1;
+	for (const side of [0, last]) {
 		for (let i = 0; i < N; i++) p.push(piece(rod(r, rows[i][side].toArray() as [number, number, number], rows[i + 1][side].toArray() as [number, number, number], 5), h.rail, { grad: 0 }));
 	}
 }
@@ -375,9 +384,9 @@ function sail(p: Parts, o: SailOpts): void {
 	const seams: Paint = (x, _y, z, out) => {
 		const along = Math.abs((z - o.z) * cs + (x - x0) * sn);
 		const k = along / 0.6;
-		out.copy(FINE && k - Math.floor(k) < 0.06 ? seamC : cloth);
+		out.copy(FINE && k - Math.floor(k) < 0.17 ? seamC : cloth);
 	};
-	const cols = FINE ? 9 : C;
+	const cols = FINE ? Math.max(C, Math.round(o.width / 0.1)) : C;
 	const fineRows = FINE ? o.battens * 4 + 1 : R;
 	const ptf = (r: number, c: number) => pt((r / (fineRows - 1)) * (R - 1), (c / (cols - 1)) * (C - 1));
 	const srows: THREE.Vector3[][] = [];
