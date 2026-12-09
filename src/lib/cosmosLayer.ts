@@ -1930,6 +1930,12 @@ export const paintWidth = (frame: SheetBox, long: number) => (frame.w >= frame.h
 /** `lift`: land lightened by its height, laid over the washes and the hillshade (Topography's elevation read). */
 export type ReliefLayers = {
 	key: string;
+	/**
+	 * The sheet box the rasters sample (corner samples on its edges). A relief need not cover the frame it
+	 * is painted into: a close 3D patch hands its whole-patch relief to the Samhan window cut out of it, so
+	 * the rasters are drawn at their own box, never stretched over the frame.
+	 */
+	box?: SheetBox;
 	tint: HTMLCanvasElement;
 	shade: HTMLCanvasElement;
 	lift?: HTMLCanvasElement;
@@ -2046,6 +2052,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 	}
 	const k = w / F.w;
 	paintStyle = styleK ?? k;
+	/** A relief raster laid where its own samples stand on the sheet (see `ReliefLayers.box`). */
+	const reliefAt = (c: HTMLCanvasElement) => {
+		const b = relief?.box;
+		if (!b) return ctx.drawImage(c, 0, 0, w, h);
+		const sx = b.w / Math.max(1, c.width - 1);
+		const sy = b.h / Math.max(1, c.height - 1);
+		ctx.drawImage(c, (b.x - sx / 2 - F.x) * k, (b.y - sy / 2 - F.y) * k, c.width * sx * k, c.height * sy * k);
+	};
 	/** Hairlines keep the wide sheet's pixel weight; fills use this canvas's density. */
 	const hair = paintStyle / k;
 	const mask = landMask(d, w, h);
@@ -2257,11 +2271,11 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = light ? 0.9 : 0.8;
-		if (elevation) ctx.drawImage(relief.tint, 0, 0, w, h);
+		if (elevation) reliefAt(relief.tint);
 		/** The land's own cover under the nations' colours: green where the forests stood, sand and mud on the shores. */
 		if (nature && relief.cover) {
 			ctx.globalAlpha = 1;
-			ctx.drawImage(relief.cover, 0, 0, w, h);
+			reliefAt(relief.cover);
 		}
 		ctx.restore();
 	}
@@ -2479,7 +2493,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			ctx.clip(hole, 'evenodd');
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.globalAlpha = mythFade;
-			ctx.drawImage(relief.tint, 0, 0, w, h);
+			reliefAt(relief.tint);
 			ctx.restore();
 		}
 		/** After the death veil, so the island and its black pool stay readable on the lip. */
@@ -2497,7 +2511,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.save();
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
-		ctx.drawImage(relief.snow, 0, 0, w, h);
+		reliefAt(relief.snow);
 		ctx.restore();
 	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */
@@ -2507,7 +2521,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = Math.min(1, shade);
-		ctx.drawImage(relief.shade, 0, 0, w, h);
+		reliefAt(relief.shade);
 		ctx.restore();
 	}
 	/** Higher ground lighter, over the nations' colours: the height of the land at a glance. */
@@ -2516,7 +2530,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.save();
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
-		ctx.drawImage(relief.lift, 0, 0, w, h);
+		reliefAt(relief.lift);
 		ctx.restore();
 	}
 	if (hegemonHalo) {

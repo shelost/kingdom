@@ -1407,7 +1407,7 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 		sg.drawImage(raw, 0, 0);
 		sg.filter = 'none';
 	}
-	const out = { key, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
+	const out = { key, box: f.box, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
 	shades.set(key, out);
 	return out;
 }
