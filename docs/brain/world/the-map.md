@@ -11,7 +11,11 @@ The 3D map is where a reader learns where things were. These are the rules that 
 
 **CANON** (Heewon, 2026-12-08). The map's Type row mirrors [the six layers](six-layers.md), where a layer has ground to show:
 
-- **Topographical**: the land itself. The Great Spine no longer gets a drawn line: higher ground is painted lighter (`reliefPaint`'s `lift`), so the spine shows by itself.
+- **Natural** (자연, was Topographical; renamed 2026-12-09): the land itself. The Great Spine has no drawn line: higher ground is painted lighter (`reliefPaint`'s `lift`). Its **Forests & names** switch carries the land's names (ranges, plateaus, islands) and its cover.
+  - **Land cover** (`coverClass` in `worldRelief.ts`): broadleaf forest on the hills, pine and fir above ~1,100 m and past the Yalu, paddies and fields on low flat ground, bare rock above 2,000 m, sand on low open shores, and tidal flats (getbol) along the west coast. **INVENTION (derived):** read from the elevation alone, not from any survey of the 7th century; it is the land as it lies.
+  - **Trees** (`MapForest.svelte`): in 3D, close in, small instanced groves stand on the forest ground of the peninsula (the close bake's window only). They are signs, far larger than real trees.
+- **Rivers are water** (2026-12-09): the courses are traced down the real valley floors of the close elevation bake (`scripts/trace-rivers.mjs` → `src/lib/data/rivers-traced.json`; Natural Earth lines guide the big rivers). They are painted in the sea's blue, a thread at the source widening to an estuary, with no dark casing. In 3D the lower courses are cut just below sea level (`carveRiver`), so the sea itself runs up the Han, Geum, Nakdong and the rest. Liao lies outside the close bake and keeps its line. Added rivers: Yeongsan, Seomjin, Yeseong, Hyeongsan, Nam and Geumho.
+- **Close relief keeps the wide view's light** (2026-12-09): a close patch reads slope at the Samhan sheet's spacing, and its paint glows a little on its own, so zooming in no longer turns the hills dark.
 - **Political**: nations, cities, tribes.
 - **Military**: fortresses (a castle mark), the Western Wall (천리장성), and the strategic places. These are the narrow ground a war turns on, the way the goat path did at Thermopylae: passes, fords, ambush valleys, landing shores. A place someone warned must be held is drawn in alarm red. The Charcoal Pass and the White River shore are both, because Seongchung (656) and Heungsu (660) named them. **RECORD**: Samguk Sagi, Baekje Annals; the record glosses Chimhyeon as the Charcoal Pass and Gibeolpo as the White River.
 - **Economic**: ports (an anchor) and the sea roads, drawn as dots in the kingdom's colour that move the way the ships went.
@@ -26,7 +30,7 @@ Every kind of place has its own mark: a triangle for a mountain, a castle for a 
 **CANON** (Heewon, 2026-12-08: "different layers / categories should look different"; too many names competed). Each layer has its own type, so a reader tells the kinds apart before reading them:
 
 - **Political**: a town upright in warm white; a capital bold, its dot ringed in gold.
-- **Topographical**: a peak in earth-brown italic, a river in blue italic, a range in spaced capitals.
+- **Natural**: a peak in earth-brown italic, a river in blue italic, a range in spaced capitals.
 - **Economic**: a port in a sea-teal sans.
 - **Military**: a fortress in small caps. With the layer on, its name sits on a lacquer-red plaque sized by its weight in the wars (`FORT_RANK` in `mapFeatures.ts`: 1, a fort a war turned on; 2, one the record names in a campaign; 3, the rest), and hovering it says why. A strategic place is in ember italic; one someone warned of, on a red plaque.
 - **Mythical**: the gold of the holy sites.

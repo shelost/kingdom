@@ -12,6 +12,7 @@ import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmo
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
 import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES } from '$lib/mapTerrain';
+import riversTraced from '$lib/data/rivers-traced.json' with { type: 'json' };
 
 export interface WorldDem {
 	world: Int16Array;
@@ -350,7 +351,7 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 	if (land) {
 		if (real > 0) {
 			const base = 40 + 220 * w;
-			return Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy);
+			return carveRiver(fx, fy, real, Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy));
 		}
 		const hills = 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
 		/** Where the close bake knows the real coast, a drawn shore the DEM calls sea is a low strand, not a hill. */
@@ -359,6 +360,74 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 	}
 	const floor = real < 0 ? Math.min(-30, real * (0.55 + 0.45 * detail)) : -80 - 180 * fbm(fx / 220, fy / 220) * (1 - 0.5 * w);
 	return floor + eastSeaBasin(fx, fy);
+}
+
+/**
+ * The rivers' channels over the close bake's window, 0..1 (1 on the water), five samples per sheet unit:
+ * each traced river (src/lib/data/rivers-traced.json) drawn a thread at its source and an estuary at its
+ * mouth, softened at the banks.
+ */
+const CH_STEP = 0.2;
+let channels: { data: Uint8ClampedArray; w: number; h: number } | null | undefined;
+function channelRaster() {
+	if (channels !== undefined) return channels;
+	if (typeof document === 'undefined') return (channels = null);
+	const f = MAP_TERRAIN_FINE;
+	const w = Math.round(f.w / CH_STEP);
+	const h = Math.round(f.h / CH_STEP);
+	const c = document.createElement('canvas');
+	c.width = w;
+	c.height = h;
+	const g = c.getContext('2d', { willReadFrequently: true })!;
+	g.setTransform(1 / CH_STEP, 0, 0, 1 / CH_STEP, -f.x / CH_STEP, -f.y / CH_STEP);
+	g.lineCap = g.lineJoin = 'round';
+	g.strokeStyle = '#fff';
+	g.filter = 'blur(1.2px)';
+	for (const pts of Object.values(riversTraced as unknown as Record<string, [number, number][]>)) {
+		const along: number[] = [0];
+		for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
+		const total = along[along.length - 1] || 1;
+		for (let n = 1; n < pts.length; n++) {
+			const t = along[n] / total;
+			g.lineWidth = 0.2 + 0.55 * t ** 2.5;
+			g.beginPath();
+			g.moveTo(pts[n - 1][0], pts[n - 1][1]);
+			g.lineTo(pts[n][0], pts[n][1]);
+			g.stroke();
+		}
+	}
+	const img = g.getImageData(0, 0, w, h).data;
+	const data = new Uint8ClampedArray(w * h);
+	for (let p = 0; p < w * h; p++) data[p] = img[p * 4 + 3];
+	return (channels = { data, w, h });
+}
+
+function channelAt(fx: number, fy: number): number {
+	const r = channelRaster();
+	if (!r) return 0;
+	const f = MAP_TERRAIN_FINE;
+	const u = (fx - f.x) / CH_STEP;
+	const v = (fy - f.y) / CH_STEP;
+	if (u < 0 || v < 0 || u >= r.w - 1 || v >= r.h - 1) return 0;
+	const i = Math.floor(u);
+	const j = Math.floor(v);
+	const a = u - i;
+	const b = v - j;
+	const at = (x: number, y: number) => r.data[y * r.w + x];
+	return ((at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b) / 255;
+}
+
+/**
+ * A river in the ground. Its lower course, where the valley floor is near sea level, sinks just under the
+ * water, so the sea's own surface runs up the estuary and along the lowland reaches, as the tide did up the
+ * Han, the Geum and the Nakdong. Higher up, the channel is a shallow cut that the painted water lies in.
+ */
+function carveRiver(fx: number, fy: number, real: number, metres: number): number {
+	const a = channelAt(fx, fy);
+	if (a <= 0.02) return metres;
+	const low = 1 - smooth((real - 30) / 80);
+	const cut = metres - 30 * a;
+	return low > 0 ? cut + (-8 - cut) * Math.min(1, a * 1.25) * low : cut;
 }
 
 /** The Dragon King's hall: a bowl in the East Sea, west of Japan, under the water sheet. */
@@ -610,7 +679,7 @@ export function reliefFor(
 	/** The frame whose vertical scale the heights take; the field's own by default. */
 	vertScope: CosmosScope = scope
 ): ReliefField {
-	const key = `r22|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `r24|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
@@ -1057,6 +1126,49 @@ const shades = new Map<string, ReliefLayers>();
  * hypsometric colour over land and depth over the sea (under the borders); `shade`
  * the hillshade, black where a slope turns from the sun and white where it faces it.
  */
+/**
+ * Land cover, read from the ground alone (no survey of the 7th century exists; this is the land as it
+ * lies). 1 broadleaf forest, the hills' oak and maple; 2 pine and fir, the high ridges and the far north;
+ * 3 paddies and fields on the low flat ground; 4 bare rock and alpine meadow above the trees; 5 sand on
+ * low shores open to the sea; 6 the west coast's tidal flats (getbol), mud under shallow water.
+ */
+export type CoverClass = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+const COVER: Record<Exclude<CoverClass, 0>, [Rgb, Rgb]> = {
+	1: [[92, 138, 74], [58, 92, 50]],
+	2: [[60, 108, 70], [36, 72, 46]],
+	3: [[168, 190, 110], [104, 120, 70]],
+	4: [[200, 192, 176], [120, 114, 104]],
+	5: [[236, 218, 166], [150, 136, 100]],
+	6: [[168, 152, 128], [92, 82, 70]]
+};
+const COVER_ALPHA: Record<Exclude<CoverClass, 0>, number> = { 1: 0.88, 2: 0.9, 3: 0.62, 4: 0.75, 5: 0.9, 6: 0.68 };
+/**
+ * The cover's two places, on the fish-eyed sheet: the peninsula's west coast, where the tide goes out for
+ * kilometres (Ganghwa to Mokpo, lon 124–127.2, lat 34.2–38.9), and the conifer north past the Yalu (lat 40.6+).
+ */
+export type CoverZones = { wx0: number; wx1: number; wy0: number; wy1: number; northY: number };
+export function coverZones(): CoverZones {
+	const [wx0, wy0] = cosmosProject(124, 38.9);
+	const [wx1, wy1] = cosmosProject(127.2, 34.2);
+	return { wx0, wx1, wy0, wy1, northY: cosmosProject(127, 40.6)[1] };
+}
+
+export function coverClass(v: number, l: number, r: number, u: number, dn: number, cellMetres: number, x: number, y: number, z: CoverZones): CoverClass {
+	const westCoast = x > z.wx0 && x < z.wx1 && y > z.wy0 && y < z.wy1;
+	const shoreLand = v > 0 && Math.min(l, r, u, dn) <= 0;
+	if (v <= 0) {
+		/* shallow water against the land on the west coast: mud flats */
+		return westCoast && (v > -6 || (v > -14 && Math.max(l, r, u, dn) > 0)) ? 6 : 0;
+	}
+	const slope = Math.hypot(r - l, dn - u) / 2 / cellMetres;
+	if (shoreLand && v < 14 && slope < 0.04 && !westCoast) return 5;
+	if (v > 2000) return 4;
+	if (v < 70 && slope < 0.025) return 3;
+	/* the far north (past the Yalu) and the high ground keep the conifers */
+	if (v > 1100 || (y < z.northY && v > 400)) return 2;
+	return 1;
+}
+
 export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const key = `${f.key}|${light}`;
 	const hit = shades.get(key);
@@ -1066,11 +1178,17 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const tint = document.createElement('canvas');
 	const shade = document.createElement('canvas');
 	const lift = document.createElement('canvas');
-	tint.width = shade.width = lift.width = nx;
-	tint.height = shade.height = lift.height = ny;
+	const cover = document.createElement('canvas');
+	tint.width = shade.width = lift.width = cover.width = nx;
+	tint.height = shade.height = lift.height = cover.height = ny;
 	const ti = tint.getContext('2d')!.createImageData(nx, ny);
 	const si = shade.getContext('2d')!.createImageData(nx, ny);
 	const li = lift.getContext('2d')!.createImageData(nx, ny);
+	const ci = cover.getContext('2d')!.createImageData(nx, ny);
+	/** Land cover only near the peninsula, where the classes below hold (East Asia's temperate coasts). */
+	const covered = f.scope === 'samhan' || f.scope === 'sphere';
+	const zones = coverZones();
+	const cellMetres = (f.box.w / (nx - 1)) * KM_PER_UNIT * 1000;
 	/**
 	 * The height wash: land lightens as it climbs, over the nations' colours too, so a coastal plain and
 	 * a ridge of the same kingdom no longer read alike. Set for Korea's own heights on Samhan and the
@@ -1080,6 +1198,13 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const liftRgb: Rgb = light ? [255, 255, 255] : [246, 238, 222];
 	const LIFT_MAX = light ? 0.5 : 0.4;
 	const metresPerCell = ((f.box.w / (nx - 1)) * KM_PER_UNIT * 1000) / EXAG[f.scope];
+	/**
+	 * A close patch samples the ground finer, so its slopes come out steeper and its shade darker than the
+	 * same hills on the whole-peninsula sheet. Read the slope as if at the Samhan sheet's own spacing (one
+	 * sample per ~0.72 sheet units), so zooming in keeps the light of the wide view.
+	 */
+	const cellUnits = f.box.w / (nx - 1);
+	const slopeK = Math.min(1, Math.sqrt(cellUnits / 0.72));
 	/**
 	 * The bands are set for Asia's high ranges; Korea's mountains (1,000–1,900 m, Mt. Taebek 2,744) barely
 	 * touched the first. On a peninsula-sized window the tint reads the land at about twice its height,
@@ -1126,8 +1251,8 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 			const dn = m[Math.min(ny - 1, j + 1) * nx + i];
 			/** The sea floor shades at a third of the land's strength. The underworld shades in full. */
 			const k = abyss || v > 0 ? 1 : 0.35;
-			const gx = (((r - l) / 2) * k) / metresPerCell;
-			const gy = (((dn - u) / 2) * k) / metresPerCell;
+			const gx = (((r - l) / 2) * k * slopeK) / metresPerCell;
+			const gy = (((dn - u) / 2) * k * slopeK) / metresPerCell;
 			const len = Math.hypot(gx, gy, 1);
 			const wx = f.box.x + i * (f.box.w / (nx - 1));
 			const west = westEase(wx);
@@ -1142,6 +1267,19 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 			if (v > 0 && west > 0.05) {
 				ti.data[o + 3] *= 1 - 0.45 * west;
 			}
+			if (covered && !abyss) {
+				const wy = f.box.y + j * (f.box.h / (ny - 1));
+				let c = coverClass(v, l, r, u, dn, cellMetres, wx, wy, zones);
+				/* a river's own banks are fields, not beach */
+				if (c === 5 && channelAt(...unfishFast(wx, wy)) > 0.03) c = 3;
+				if (c) {
+					const rgb = COVER[c][light ? 0 : 1];
+					ci.data[o] = rgb[0];
+					ci.data[o + 1] = rgb[1];
+					ci.data[o + 2] = rgb[2];
+					ci.data[o + 3] = COVER_ALPHA[c] * 255;
+				}
+			}
 			if (v > 0 && !abyss) {
 				li.data[o] = liftRgb[0];
 				li.data[o + 1] = liftRgb[1];
@@ -1153,7 +1291,48 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	tint.getContext('2d')!.putImageData(ti, 0, 0);
 	shade.getContext('2d')!.putImageData(si, 0, 0);
 	lift.getContext('2d')!.putImageData(li, 0, 0);
-	const out = { key, tint, shade, lift };
+	/* the classes meet softly, as woods thin into fields, not along a cell's edge */
+	const raw = document.createElement('canvas');
+	raw.width = nx;
+	raw.height = ny;
+	raw.getContext('2d')!.putImageData(ci, 0, 0);
+	const cg = cover.getContext('2d')!;
+	cg.filter = `blur(${Math.max(0.6, nx / 900).toFixed(2)}px)`;
+	cg.drawImage(raw, 0, 0);
+	cg.filter = 'none';
+	const out = { key, tint, shade, lift, cover: covered ? cover : undefined };
 	shades.set(key, out);
+	return out;
+}
+
+/**
+ * Where the trees stand, from the close bake (MAP_TERRAIN_FINE, ~1 km a sample): one tree every `stride`
+ * samples where the ground says forest, jittered so the rows do not show. Points are on the plain sheet
+ * (not fish-eyed). `kind` 1 is broadleaf, 2 pine and fir (see `coverClass`).
+ */
+export function forestSpots(fine: Int16Array, stride: number): { x: number; y: number; kind: 1 | 2; r: number }[] {
+	const f = MAP_TERRAIN_FINE;
+	const nx = f.nx;
+	const dx = f.w / (f.nx - 1);
+	const dy = f.h / (f.ny - 1);
+	const cellMetres = dx * KM_PER_UNIT * 1000;
+	const fz = coverZones();
+	const [wx0, wy0] = unfishFast(fz.wx0, fz.wy0);
+	const [wx1, wy1] = unfishFast(fz.wx1, fz.wy1);
+	const zones = { wx0, wy0, wx1, wy1, northY: unfishFast(fz.wx0, fz.northY)[1] };
+	const out: { x: number; y: number; kind: 1 | 2; r: number }[] = [];
+	let seed = 7;
+	const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+	for (let j = 1; j < f.ny - 1; j += stride)
+		for (let i = 1; i < nx - 1; i += stride) {
+			const p = j * nx + i;
+			if (fine[p] <= 30) continue;
+			const x = f.x + i * dx;
+			const y = f.y + j * dy;
+			const c = coverClass(fine[p], fine[p - 1], fine[p + 1], fine[p - nx], fine[p + nx], cellMetres, x, y, zones);
+			if (c !== 1 && c !== 2) continue;
+			/* a grove, not a lone tree: three to a sample, scattered over its cell */
+			for (let g = 0; g < 3; g++) out.push({ x: x + (rnd() - 0.5) * dx * stride, y: y + (rnd() - 0.5) * dy * stride, kind: c, r: rnd() });
+		}
 	return out;
 }

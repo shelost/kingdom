@@ -913,8 +913,12 @@
 			<!-- The cosmos relief stands taller than this grid, so a depth test hides the sharp paint under the coarse sheet. Draw the paint on top. -->
 			<!-- Lit as the ground under it is: unlit, the close relief read flat from any tilt, the hills shaded only by the paint. -->
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
+				<!-- the paint already holds the hillshade: a share of it glows on its own, so the light does not shade the hills twice -->
 				<T.MeshLambertMaterial
 					map={insetFace ?? insetTex}
+					emissiveMap={insetFace ?? insetTex}
+					emissive="#ffffff"
+					emissiveIntensity={0.42}
 					transparent
 					opacity={fade.current * insetAlpha * split}
 					alphaTest={0.04}

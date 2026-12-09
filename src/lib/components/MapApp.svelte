@@ -202,7 +202,7 @@
 	const MAP_TYPES = $derived(
 		(
 			[
-				{ id: 'topo', en: 'Topographical', ko: '지리', icon: 'landscape' },
+				{ id: 'topo', en: 'Natural', ko: '자연', icon: 'landscape' },
 				{ id: 'political', en: 'Political', ko: '정치', icon: 'flag' },
 				{ id: 'military', en: 'Military', ko: '군사', icon: 'castle' },
 				{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing' },
@@ -223,7 +223,7 @@
 		}
 		if (typeOn.topo) {
 			out.push({ id: 'terrain', en: 'Relief', ko: '지형', on: terrain, flip: () => (terrain = !terrain) });
-			out.push({ id: 'nature', en: 'Mountains', ko: '산', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
+			out.push({ id: 'nature', en: 'Forests & names', ko: '숲과 지명', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
 			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
 		}
 		if (typeOn.military) {

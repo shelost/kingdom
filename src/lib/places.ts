@@ -17,6 +17,7 @@ import type { LifeEvent, Person } from '$lib/people';
 import type { Pt } from '$lib/mapPaths';
 import { project } from './borders.ts';
 import riversNe from './data/rivers-ne.json' with { type: 'json' };
+import riversTraced from './data/rivers-traced.json' with { type: 'json' };
 
 export type PlaceKind = 'city' | 'building' | 'mountain' | 'river' | 'harbor' | 'cave' | 'realm' | 'room';
 
@@ -2832,6 +2833,8 @@ type LonLat = [number, number];
 
 /** Natural Earth 1:10m centerlines (scripts/build-world-layer.mjs) where it has the river; the drawn course otherwise. */
 const DETAILED = riversNe.book as unknown as Record<string, LonLat[]>;
+/** Courses in sheet units, source → mouth, traced along the valley floors of the close relief bake. */
+const TRACED = riversTraced as unknown as Record<string, [number, number][]>;
 
 /** The detailed line, turned so it runs the same way as the drawn one (source → mouth). */
 function detailedCourse(id: string, drawn: LonLat[]): LonLat[] {
@@ -2854,7 +2857,8 @@ const river = (
 	name,
 	korean,
 	side,
-	points: detailedCourse(id, course).map(([lon, lat]) => project(lon, lat)),
+	/* the course traced down the real valleys (scripts/trace-rivers.mjs) where the close bake reaches; the line otherwise */
+	points: (TRACED[id] as Pt[] | undefined) ?? detailedCourse(id, course).map(([lon, lat]) => project(lon, lat)),
 	labelAt: project(...label)
 });
 
@@ -2903,7 +2907,25 @@ export const RIVERS: RiverLine[] = [
 		[129.05, 37.15], [128.95, 36.95], [128.75, 36.6], [128.5, 36.55], [128.3, 36.48], [128.25, 36.35],
 		[128.35, 36.15], [128.4, 35.95], [128.45, 35.8], [128.4, 35.6], [128.45, 35.45], [128.6, 35.38],
 		[128.78, 35.38], [128.95, 35.25], [128.95, 35.08]
-	], [128.15, 35.95])
+	], [128.15, 35.95]),
+	river('yeongsan', 'Yeongsan', '영산', 'baekje', [
+		[127.0, 35.35], [126.92, 35.25], [126.85, 35.15], [126.78, 35.07], [126.72, 35.02], [126.6, 34.92], [126.48, 34.82], [126.38, 34.78]
+	], [126.8, 35.1]),
+	river('seomjin', 'Seomjin', '섬진', 'baekje', [
+		[127.35, 35.72], [127.27, 35.58], [127.25, 35.42], [127.28, 35.28], [127.35, 35.2], [127.48, 35.18], [127.62, 35.12], [127.75, 35.05], [127.77, 34.93]
+	], [127.38, 35.27]),
+	river('yeseong', 'Yeseong', '예성', 'goguryeo', [
+		[126.85, 38.92], [126.72, 38.75], [126.6, 38.58], [126.5, 38.38], [126.47, 38.18], [126.5, 37.98], [126.55, 37.84]
+	], [126.55, 38.42]),
+	river('hyeongsan', 'Hyeongsan', '형산', 'silla', [
+		[129.25, 35.62], [129.22, 35.74], [129.22, 35.84], [129.24, 35.93], [129.27, 35.99], [129.33, 36.02], [129.39, 36.04]
+	], [129.2, 35.9]),
+	river('namgang', 'Nam River', '남강', 'silla', [
+		[127.7, 35.55], [127.8, 35.48], [127.87, 35.42], [127.98, 35.27], [128.08, 35.18], [128.2, 35.22], [128.32, 35.3], [128.42, 35.38]
+	], [127.95, 35.28]),
+	river('geumho', 'Geumho', '금호', 'silla', [
+		[129.0, 36.08], [128.9, 36.0], [128.75, 35.95], [128.62, 35.9], [128.52, 35.87], [128.45, 35.85]
+	], [128.72, 35.95])
 ];
 
 /** The place an episode is pinned to (`entry.place`), if it names one on the map. */

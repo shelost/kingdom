@@ -47,6 +47,7 @@
 	import CosmosHanul from './CosmosHanul.svelte';
 	import HolyFlame from './HolyFlame.svelte';
 	import MapLine from './MapLine.svelte';
+	import MapForest from './MapForest.svelte';
 	import PeakGlow from './PeakGlow.svelte';
 	import MODERN from '$lib/data/modern-map.json';
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
@@ -490,7 +491,7 @@
 		{ id: 'tsushima', en: 'Tsushima', ko: '대마도', lon: 129.32, lat: 34.42 }
 	];
 	const islands = $derived.by(() => {
-		if (scope !== 'samhan' || beginning || select || !(labels || gods)) return [];
+		if (scope !== 'samhan' || beginning || select || !(labels || gods) || !nature) return [];
 		setFishEye(fish);
 		return ISLANDS.map((i) => ({ ...i, at: placed(...cosmosProject(i.lon, i.lat), 0) }));
 	});
@@ -1289,6 +1290,9 @@
 	 */
 	const minisOn = $derived(view3d && !beginning && (!select || !!minis) && !!field && (scope === 'samhan' || scope === 'sphere'));
 	const closeOn = $derived(closeAlpha > 0.5);
+	/** Natural's forests as trees: on the peninsula, once the view comes in. */
+	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan' && kit.zoom.k > 2.2);
+	const forestSize = $derived(fitWidth * 0.008 * (1 / Math.max(1, kit.zoom.k)) ** 0.55);
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1491,6 +1495,9 @@
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
+{#if forestOn && dem?.fine}
+	<MapForest fine={dem.fine} {fish} ground={minisGround} size={forestSize} light={kit.palette.light} />
+{/if}
 <MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 
 {#if borderWalls.length}
@@ -1643,7 +1650,12 @@
 
 {#each districts as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn}>
-		<span class="district" title={t.note}>{ko ? t.ko : t.en}</span>
+		{#if t.clan}
+			<!-- a great clan's home: its name in its own characters, written down, as on a seal -->
+			<span class="clan-seat" title="{ko ? t.ko : t.en}: {t.note}">{t.hanja}</span>
+		{:else}
+			<span class="district" title={t.note}>{ko ? t.ko : t.en}</span>
+		{/if}
 	</KitLabel>
 {/each}
 
@@ -1802,6 +1814,23 @@
 			background: rgb(255 252 246 / 0.88);
 			color: #1a140c;
 		}
+	}
+
+	/* a great clan's seat: its surname in hanja, top to bottom, in Baekje's gold on a dark seal */
+	.clan-seat {
+		writing-mode: vertical-rl;
+		text-orientation: upright;
+		padding: 0.3em 0.12em;
+		border-radius: 0.3em;
+		background: rgb(20 14 8 / 0.72);
+		color: #f2c14e;
+		font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+		font-size: 1.05em;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.08em;
+		text-shadow: none;
+		box-shadow: 0 0 0 1px rgb(242 193 78 / 0.45);
 	}
 
 	/* a kingdom's inner division: faint italic, under the realm names and the lords */
@@ -2074,7 +2103,7 @@
 	/*
 	 * One look per layer, so a reader tells the kinds apart before reading them:
 	 * Political, a town upright in warm white (a capital bold, its dot gold-ringed);
-	 * Topographical, a peak in earth italic and a river in blue italic;
+	 * Natural, a peak in earth italic and a river in blue italic;
 	 * Economic, a port in a sea-teal sans; Military, a fortress in small caps, on a red plaque by
 	 * its weight in the wars, and a strategic place in ember italic; Mythical, the gold of the holy sites.
 	 */

@@ -25,7 +25,7 @@ import {
 	type MapColorMode,
 	type PolityId
 } from '$lib/borders';
-import { districtShade } from '$lib/districts';
+import { paintDistrictSpots } from '$lib/districts';
 import { MAP_VIEWBOX, RIVERS } from '$lib/places';
 import { chineseCourts, worldLoaded } from '$lib/worldLayer.svelte';
 import { realmKeeper, realmRuler, type RealmRuler } from '$lib/realmRulers';
@@ -1927,7 +1927,14 @@ export const paintWidth = (frame: SheetBox, long: number) => (frame.w >= frame.h
 
 /** The relief's own rasters over the frame (worldRelief.ts `reliefPaint`). */
 /** `lift`: land lightened by its height, laid over the washes and the hillshade (Topography's elevation read). */
-export type ReliefLayers = { key: string; tint: HTMLCanvasElement; shade: HTMLCanvasElement; lift?: HTMLCanvasElement };
+export type ReliefLayers = {
+	key: string;
+	tint: HTMLCanvasElement;
+	shade: HTMLCanvasElement;
+	lift?: HTMLCanvasElement;
+	/** The land's cover near the peninsula: forests, paddies, alpine rock, beaches and tidal flats (with Natural on). */
+	cover?: HTMLCanvasElement;
+};
 
 export interface CosmosPaint {
 	year: number;
@@ -2244,6 +2251,11 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = light ? 0.9 : 0.8;
 		ctx.drawImage(relief.tint, 0, 0, w, h);
+		/** The land's own cover under the nations' colours: green where the forests stood, sand and mud on the shores. */
+		if (nature && relief.cover) {
+			ctx.globalAlpha = 1;
+			ctx.drawImage(relief.cover, 0, 0, w, h);
+		}
 		ctx.restore();
 	}
 
@@ -2293,8 +2305,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			/** Ordinary Chinese ground is the wash. A second fill was the darker Northern Yan disc. */
 			if (!oneSamhan && hold.polity === 'china' && !cmd) return;
 			const raw = oneSamhan ? REGION_COLOR.samhan : siteColor(site, hold, year, true, colorMode);
-			/** In the story's years a kingdom's inner divisions show as faint shade steps. */
-			const c = oneSamhan ? raw : districtShade(site, hold.polity, year, raw);
+			const c = raw;
 			const foreign =
 				hold.polity === 'china' ||
 				hold.polity === 'wa' ||
@@ -2312,6 +2323,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			if (cmd) ec.restore();
 			else if (!(senior && hold.polity === senior)) ec.stroke(path2d(site.d));
 		});
+		/** In the story's years, each kingdom's inner divisions as soft spots of light and shadow in its own colour. */
+		if (scope === 'samhan' && !oneSamhan) paintDistrictSpots(ec, holdings, year, path2d, light);
 		if (!oneSamhan) {
 			const samhanColors = new Set<string>([
 				...[...fillPolities].map((id) => mapColor(id as PolityId, colorMode)),
@@ -2502,25 +2515,33 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.save();
 		ctx.lineJoin = 'round';
 		ctx.lineCap = 'round';
+		/*
+		 * Rivers as water, not ink: the sea's own blue, a thread at the source widening to an estuary at the
+		 * mouth, so a river reads as the sea reaching inland. Each width has a floor in real units, so close
+		 * in a lower course is as wide as the water was, not a hairline.
+		 */
+		const body = light ? '#5aa6d6' : '#2f86b8';
+		const sheen = light ? '#a9d8f4' : '#6cc0ea';
 		for (const r of RIVERS) {
-			ctx.beginPath();
-			r.points.forEach(([x, y], n) => {
-				const [fx, fy] = fishEye(x, y);
-				if (n) ctx.lineTo(fx, fy);
-				else ctx.moveTo(fx, fy);
-			});
-			/* a dark casing first, so a river reads on any kingdom's colour, then the water, then its bright core */
-			ctx.globalAlpha = light ? 0.5 : 0.7;
-			ctx.strokeStyle = light ? '#0e2a44' : '#06121f';
-			ctx.lineWidth = 7.4 * hair;
-			ctx.stroke();
-			ctx.globalAlpha = 1;
-			ctx.strokeStyle = light ? '#2f86c8' : '#3a9be0';
-			ctx.lineWidth = 4.6 * hair;
-			ctx.stroke();
-			ctx.strokeStyle = light ? '#8fd0ff' : '#b8e4ff';
-			ctx.lineWidth = 1.8 * hair;
-			ctx.stroke();
+			const pts = r.points.map(([x, y]) => fishEye(x, y));
+			const along: number[] = [0];
+			for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
+			const total = along[along.length - 1] || 1;
+			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 0.08 + 0.62 * t ** 3);
+			for (const [color, share, alpha] of [
+				[body, 1, 1],
+				[sheen, 0.38, 0.55]
+			] as const) {
+				ctx.strokeStyle = color;
+				ctx.globalAlpha = alpha;
+				for (let n = 1; n < pts.length; n++) {
+					ctx.beginPath();
+					ctx.moveTo(pts[n - 1][0], pts[n - 1][1]);
+					ctx.lineTo(pts[n][0], pts[n][1]);
+					ctx.lineWidth = widthAt(along[n] / total) * share;
+					ctx.stroke();
+				}
+			}
 		}
 		ctx.restore();
 	}
