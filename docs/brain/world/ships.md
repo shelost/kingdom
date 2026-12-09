@@ -34,3 +34,5 @@ order: 16
 - Not yet checked against the text: the *Nihon Shoki* entry for 650 that has Yamato build two "Baekje ships".
 
 **In the stage.** `boatModel` in `src/lib/stage/build/boats.ts` builds each ship as a rig: the hull in its stuffs (timber, lacquer, tile, gilt, silk, matting, in `shipSurface.ts`), and every working part separate. `group.userData.rig` (`ShipRig`) holds the oars on their tholes, the sails (`furl` 0 to 1 lowers them), the rudder (`helm`), the crew and the hands who walk the deck, and `deckY(x, z)` for anyone else who walks it. In the Vehicles hall the Wind switch lowers the sails.
+
+**On the map.** The 3D map's sea roads sail the same ships, simplified by `mapShipGeometry` in `boats.ts`: the hull, the houses and the battened sails at their true lengths, with no crew, oars, rigging lines or fittings under a thirtieth of the hull's length. The sail cloth is drawn white and takes the sending kingdom's colour, so the map still says whose ship it is.

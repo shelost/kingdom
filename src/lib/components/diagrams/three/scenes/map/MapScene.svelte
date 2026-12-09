@@ -2196,7 +2196,7 @@
 {/if}
 
 {#if shipRoads.length}
-	<RouteShips roads={shipRoads} size={fitWidth * 0.022 * holdK} pace={fitWidth * 0.05} />
+	<RouteShips roads={shipRoads} size={fitWidth * 0.055 * holdK} pace={fitWidth * 0.05} />
 {/if}
 {#each routes as r (r.id)}
 	<!-- a road of light, not a cord: a soft halo, a thin bright thread, and small pulses of its own colour running
