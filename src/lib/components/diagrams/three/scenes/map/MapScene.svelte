@@ -1029,12 +1029,15 @@
 	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
 	const capitalBeams = $derived.by(() => {
 		if (!layersOn || !nations || !cities) return [];
-		return places
-			.filter(({ p }) => capitalIn(p.id, year))
-			.map(({ p, at }) => {
-				const hold = placeHolding(p.x, p.y, settled);
-				return { key: p.id, at, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a' };
-			});
+		void closeOn;
+		setFishEye(fish);
+		return MARK_POOL.filter((p) => capitalIn(p.id, year) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
+			const geo = PLACE_GEO[p.id];
+			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
+			const [wx, wz] = toMapWorld(sx, sy);
+			const hold = placeHolding(p.x, p.y, settled);
+			return { key: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a' };
+		});
 	});
 	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
 	const fortSize = $derived(fitWidth * 0.014 * nearK);
