@@ -309,6 +309,12 @@ export type TradeRoute = {
 	line: LonLat[];
 	sure: Sure;
 	note: string;
+	/** what the road carried, in a line each way: the Economic layer's label shows it up close */
+	goods?: { en: string; ko: string };
+	/** where along the road its name stands (0–1); roads that share a sea keep their names apart */
+	at?: number;
+	/** a river road, not a sea road: drawn a little thinner */
+	river?: boolean;
 };
 export const TRADE_ROUTES: TradeRoute[] = [
 	{
@@ -332,6 +338,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[129.55, 34.0],
 			[130.4, 33.62]
 		],
+		goods: { en: 'scholars, monks, craftsmen, iron; back came troops and horses', ko: '학자, 승려, 장인, 철 · 군사와 말' },
+		at: 0.5,
 		sure: 'record',
 		note: 'Down the Baengma from Gudeurae, round the south-west, along the south coast to Tsushima and Tsukushi: the road of Baekje’s envoys, monks and builders (Nihon Shoki). The coastal track is approximate.'
 	},
@@ -349,6 +357,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[123.8, 37.3],
 			[122.69, 37.39]
 		],
+		goods: { en: 'envoys and tribute; back came titles, celadon, books', ko: '사신과 공물 · 관작, 청자, 서책' },
+		at: 0.7,
 		sure: 'approx',
 		note: 'Across the Yellow Sea to the Shandong headland and the courts beyond (Baekje’s embassies to the Southern Dynasties are RECORD; the line is a reading).'
 	},
@@ -368,6 +378,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[122.2, 37.75],
 			[120.75, 37.81]
 		],
+		goods: { en: 'envoys, students, gold, ginseng; back came silk, law, Buddhism', ko: '사신, 유학생, 금, 인삼 · 비단, 율령, 불교' },
+		at: 0.32,
 		sure: 'record',
 		note: 'From Danghang by Deokmul Island to Dengzhou: Silla’s one door to the West once it held the Han (553), and the way Chunchu sailed in 648.'
 	},
@@ -385,6 +397,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[129.55, 34.0],
 			[130.4, 33.62]
 		],
+		goods: { en: 'iron ingots and armour', ko: '철정과 갑옷' },
+		at: 0.6,
 		sure: 'record',
 		note: 'Gimhae’s iron by Tsushima to Wa: “the country makes iron; Han, Ye and Wa all come to take it” (Records of the Three Kingdoms, Wei book).'
 	},
@@ -403,6 +417,8 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[129.9, 33.95],
 			[130.4, 33.62]
 		],
+		goods: { en: 'envoys, hostages, gold and silk', ko: '사신, 볼모, 금과 비단' },
+		at: 0.25,
 		sure: 'approx',
 		note: 'From the harbour at Ulsan, a day from Surabol, past Tsushima to Tsukushi: the road of Silla’s envoys, hostages and raiders (Samguk Sagi and Nihon Shoki both keep the traffic; the line is a reading).'
 	},
@@ -421,9 +437,197 @@ export const TRADE_ROUTES: TradeRoute[] = [
 			[122.4, 37.9],
 			[120.75, 37.81]
 		],
+		goods: { en: 'envoys, furs, horses', ko: '사신, 모피, 말' },
+		at: 0.42,
 		sure: 'approx',
 		note: 'Down the Taedong and across to Shandong, the way Goguryeo’s envoys reached the Southern courts (embassies RECORD; the line a reading).'
+	},
+	{
+		id: 'baekje_north_coast',
+		en: 'Baekje’s northern coast road',
+		ko: '백제의 북쪽 연안길',
+		side: 'baekje',
+		from: 372,
+		to: 660,
+		line: [
+			[122.69, 37.39],
+			[122.5, 37.75],
+			[121.8, 38.0],
+			[121.2, 38.45],
+			[121.0, 38.9],
+			[120.9, 39.3],
+			[120.6, 39.8],
+			[119.9, 39.5],
+			[119.4, 39.35],
+			[118.8, 38.85],
+			[117.9, 38.85]
+		],
+		sure: 'approx',
+		at: 0.62,
+		goods: { en: 'envoys, furs, jade, horses for the Northern courts', ko: '사신, 모피, 옥, 말' },
+		note: 'From the Shandong cape round the Liaodong tip and up the Bohai’s shores to Liaoxi and the Tianjin coast: the road to the Northern courts. Baekje’s embassy to the Northern Wei went by sea in 472, with Goguryeo’s coast in the way (RECORD); the Chinese histories also say Baekje held ground in Liaoxi in the 4th–5th centuries (disputed). The coast-hugging line is a reading.'
+	},
+	{
+		id: 'baekje_south_coast',
+		en: 'Baekje’s southern coast road',
+		ko: '백제의 남쪽 연안길',
+		side: 'baekje',
+		from: 400,
+		to: 660,
+		line: [
+			[122.69, 37.39],
+			[122.9, 36.9],
+			[121.5, 36.0],
+			[120.6, 35.5],
+			[120.1, 35.0],
+			[120.7, 34.4],
+			[121.5, 33.5],
+			[122.0, 32.5],
+			[122.5, 31.5],
+			[122.7, 30.7],
+			[122.2, 30.1],
+			[121.55, 29.87]
+		],
+		sure: 'approx',
+		at: 0.45,
+		goods: { en: 'celadon, silk, books, bronze mirrors, sutras', ko: '청자, 비단, 서책, 동경, 불경' },
+		note: 'From the Shandong cape down the Yellow Sea’s west shore, past the Lianyungang salt coast and the shoals of Jiangsu to the Yangtze’s mouth and the Ningbo coast. Chinese celadon and Yue ware fill the tombs of Hanseong and Gongju (RECORD, dug); the way it came, coasting or across, is a reading.'
+	},
+	{
+		id: 'baekje_jiankang',
+		en: 'Baekje’s road to the Southern Courts',
+		ko: '백제의 남조 바닷길',
+		side: 'baekje',
+		from: 372,
+		to: 589,
+		line: [
+			[126.705, 36.035],
+			[125.0, 35.5],
+			[124.0, 34.7],
+			[123.0, 33.8],
+			[122.5, 32.9],
+			[122.3, 32.2],
+			[121.7, 31.95],
+			[120.9, 31.9],
+			[120.3, 31.98],
+			[119.45, 32.25],
+			[118.78, 32.08]
+		],
+		sure: 'record',
+		at: 0.42,
+		goods: { en: 'titles and seals, scholars, sutras, craftsmen', ko: '관작, 학자, 불경, 장인' },
+		note: 'Straight across the Yellow Sea from the Geum to the Yangtze and up it to Jiankang. Baekje’s kings sent envoys to the Eastern Jin, Song, Qi, Liang and Chen for titles (the Songshu and Liangshu keep them, RECORD); in 541 King Seong asked Liang for Mahayana scholars, the Book of Odes’ masters and craftsmen. The line is a reading.'
+	},
+	{
+		id: 'baekje_jeju_wa',
+		en: 'Baekje’s southern road to Wa',
+		ko: '백제–왜 남쪽 바닷길',
+		side: 'baekje',
+		from: 400,
+		to: 663,
+		line: [
+			[126.705, 36.035],
+			[126.2, 35.5],
+			[126.0, 34.8],
+			[126.3, 34.1],
+			[126.55, 33.6],
+			[127.3, 33.1],
+			[128.0, 32.9],
+			[128.85, 32.7],
+			[129.3, 33.55],
+			[129.85, 33.8],
+			[130.25, 33.72],
+			[130.4, 33.6]
+		],
+		sure: 'approx',
+		at: 0.28,
+		goods: { en: 'monks, scribes, bronze, Tamna tribute', ko: '승려, 서기, 청동, 탐라의 공물' },
+		note: 'The open road, out of sight of the south coast: down to Tamna, on past the Goto Islands and up Kyushu’s west shore to Hakata. Tamna sent tribute to Baekje in 476 and was struck by it in 498 (Samguk Sagi). Ships may have used this road in good weather and the coastal one in bad; the line is a reading.'
+	},
+	{
+		id: 'baekje_seto',
+		en: 'The Inland Sea road to Naniwa',
+		ko: '세토 내해 길 (나니와)',
+		side: 'baekje',
+		from: 369,
+		to: 663,
+		line: [
+			[130.4, 33.6],
+			[130.5, 33.95],
+			[130.93, 33.96],
+			[131.6, 33.85],
+			[132.3, 34.0],
+			[133.0, 34.25],
+			[133.5, 34.35],
+			[133.8, 34.38],
+			[134.4, 34.5],
+			[135.0, 34.58],
+			[135.4, 34.65]
+		],
+		sure: 'record',
+		at: 0.5,
+		goods: { en: 'Buddha images, sutras, scholars, temple builders, the Seven-Branched Sword (369)', ko: '불상, 경전, 학자, 사찰 장인, 칠지도' },
+		note: 'On from Hakata through the Kanmon narrows and the Inland Sea to Naniwa on Osaka Bay: the way Baekje’s gifts reached Yamato. The Seven-Branched Sword (369), the Buddha image (538 or 552), the Confucian scholars and the temple builders of 588 all came by it (Nihon Shoki, RECORD). The line follows the strait, not a surveyed track.'
+	},
+	{
+		id: 'baekje_gaya',
+		en: 'The Seomjin road to Gaya',
+		ko: '섬진강 가야길',
+		side: 'baekje',
+		from: 512,
+		to: 562,
+		line: [
+			[127.75, 34.55],
+			[127.68, 34.7],
+			[127.72, 34.85],
+			[127.78, 34.97]
+		],
+		sure: 'approx',
+		at: 0.6,
+		goods: { en: 'rice, iron, troops', ko: '쌀, 철, 군사' },
+		note: 'From the south-coast road into Gwangyang Bay and up the Seomjin to Daesa, the way Baekje reached the western Gaya states after taking Gimun and Daesa in 512–513 (Nihon Shoki).'
+	},
+	{
+		id: 'baekje_geum',
+		en: 'The Geum river road',
+		ko: '금강 물길',
+		side: 'baekje',
+		from: 475,
+		to: 660,
+		line: [
+			[126.9058, 36.2842],
+			[127.0, 36.34],
+			[127.08, 36.42],
+			[127.12, 36.47]
+		],
+		sure: 'approx',
+		at: 0.5,
+		river: true,
+		goods: { en: 'grain, tile, iron by barge between Sabi and Ungjin', ko: '곡식, 기와, 철' },
+		note: 'The river that joined Baekje’s two capitals, Ungjin (Gongju) and Sabi, and carried the plains’ grain and the kilns’ tile down to the sea.'
+	},
+	{
+		id: 'baekje_han',
+		en: 'Hanseong’s road to Shandong',
+		ko: '한성 서해길',
+		side: 'baekje',
+		from: 371,
+		to: 475,
+		line: [
+			[127.12, 37.53],
+			[126.85, 37.58],
+			[126.7, 37.7],
+			[126.3, 37.62],
+			[125.5, 37.45],
+			[124.0, 37.3],
+			[122.69, 37.39]
+		],
+		sure: 'approx',
+		at: 0.55,
+		goods: { en: 'envoys, furs, ginseng', ko: '사신, 모피, 인삼' },
+		note: 'Down the Han and out past Ganghwa to the Shandong cape: the first road of Baekje’s embassies, while its capital stood on the Han (371–475). The Han mouth and the open sea past it are plain; the line across is a reading.'
 	}
+
 ];
 
 /** Ports the Economic layer marks: the harbour places, and Danghang, Gimhae and Ungjin’s landings. */

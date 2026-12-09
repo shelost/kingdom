@@ -4,7 +4,9 @@
  * filled, blurred well past its edge, cut back wherever a kingdom or a Chinese court already paints
  * the land, and kept to the land, so it reads as a people without a line, not a realm.
  */
-import { tribeLandsAt } from '$lib/borders';
+import { project, tribeLandsAt } from '$lib/borders';
+import { peopleDrift, steppeLandsAt, steppeSpotsAt } from '$lib/steppe';
+import type { Season } from '$lib/worldRelief';
 
 export interface TribeWashCtx {
 	year: number;
@@ -22,11 +24,17 @@ export interface TribeWashCtx {
 	/** Sheet SVG path data → a Path2D, through the map's lens. */
 	path: (d: string) => Path2D;
 	scratch: (role: string, w: number, h: number) => HTMLCanvasElement;
+	/** Natural's season: the herders' camps walk north in summer and back to the valleys in winter. */
+	season?: Season;
+	/** Only the united khaganates (the wide frames, under the Ecumene's paint, so its edge never cuts a khaganate). */
+	realmsOnly?: boolean;
 }
 
 export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx): void {
-	const lands = tribeLandsAt(o.year);
-	if (!lands.length) return;
+	const lands = o.realmsOnly ? [] : tribeLandsAt(o.year);
+	const spots = o.realmsOnly ? [] : steppeSpotsAt(o.year, o.season);
+	const realms = steppeLandsAt(o.year, o.season);
+	if (!lands.length && !spots.length && !realms.length) return;
 	const c = o.scratch('tribe-wash', o.w, o.h);
 	const tc = c.getContext('2d')!;
 	tc.setTransform(1, 0, 0, 1, 0, 0);
@@ -34,14 +42,37 @@ export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx)
 	tc.globalAlpha = 1;
 	tc.filter = 'none';
 	tc.clearRect(0, 0, o.w, o.h);
-	/* about 14 sheet units of feather (some 20 km), never so wide the canvas blur gets slow */
-	const blur = Math.min(Math.max(6, 14 * o.k), o.w * 0.05);
-	tc.filter = `blur(${blur.toFixed(1)}px)`;
+	/* feather in sheet units, never so wide the canvas blur gets slow */
+	const feather = (units: number) => `blur(${Math.min(Math.max(4, units * o.k), o.w * 0.05).toFixed(1)}px)`;
+	/* the people's broad ground, faint, moving with the whole people: what ties its camps together */
+	tc.filter = feather(14);
 	o.sheet(tc);
+	tc.globalAlpha = spots.length ? 0.34 : 1;
 	for (const t of lands) {
+		const [dl, dp] = peopleDrift(t.id, o.year, o.season);
+		const d = `M${t.ring.map(([lon, lat]) => project(lon + dl, lat + dp).map((v) => v.toFixed(1)).join(',')).join('L')}Z`;
 		tc.fillStyle = t.color;
-		tc.fill(o.path(t.d));
+		tc.fill(o.path(d));
 	}
+	/* each tribe's camp, in its own shade, as Gaya's leagues are: many peoples, no realm */
+	tc.setTransform(1, 0, 0, 1, 0, 0);
+	tc.filter = feather(9);
+	o.sheet(tc);
+	tc.globalAlpha = 0.9;
+	for (const s of spots) {
+		tc.fillStyle = s.color;
+		tc.fill(o.path(s.d));
+	}
+	/* one khagan, one land: a firmer edge than the scattered tribes */
+	tc.setTransform(1, 0, 0, 1, 0, 0);
+	tc.filter = feather(5);
+	o.sheet(tc);
+	tc.globalAlpha = 0.86;
+	for (const r of realms) {
+		tc.fillStyle = r.color;
+		tc.fill(o.path(r.d));
+	}
+	tc.globalAlpha = 1;
 	tc.filter = 'none';
 	tc.setTransform(1, 0, 0, 1, 0, 0);
 	tc.globalCompositeOperation = 'destination-out';
@@ -51,7 +82,7 @@ export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx)
 	tc.globalCompositeOperation = 'source-over';
 	ctx.save();
 	ctx.setTransform(1, 0, 0, 1, 0, 0);
-	ctx.globalAlpha = o.light ? 0.78 : 0.82;
+	ctx.globalAlpha = o.light ? 0.8 : 0.84;
 	ctx.drawImage(c, 0, 0);
 	ctx.restore();
 }

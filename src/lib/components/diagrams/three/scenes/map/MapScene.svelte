@@ -8,7 +8,8 @@
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
 	import { districtsAt } from '$lib/districts';
-	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
+	import { peopleDrift, steppeSpotsAt } from '$lib/steppe';
+	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, project, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -48,11 +49,17 @@
 	import HolyFlame from './HolyFlame.svelte';
 	import MapLine from './MapLine.svelte';
 	import MapForest from './MapForest.svelte';
+	import { WOODS } from '$lib/woods';
 	import PeakGlow from './PeakGlow.svelte';
 	import MODERN from '$lib/data/modern-map.json';
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
+	import CapitalBeams from './CapitalBeams.svelte';
+	import ClanPlaques from './ClanPlaques.svelte';
+	import { DEFENCE_COLOR, DEFENCE_LINES, ringLine } from '$lib/defenceLines';
+	import MapEconomy from './MapEconomy.svelte';
+	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
 	import BorderWalls from './BorderWalls.svelte';
 	import SkyRope from './SkyRope.svelte';
@@ -144,9 +151,9 @@
 		/** Cosmos, 3D: the gods stand in their realms, and only the realms keep their names. */
 		gods?: boolean;
 		/** The Military layer's parts, on the 3D peninsula and the Ecumene; null where it does not act. */
-		military?: { forts: boolean; walls: boolean; passes: boolean } | null;
+		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean } | null;
 		/** The Economic layer's parts. */
-		economic?: { ports: boolean; routes: boolean } | null;
+		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
 		/** Today's borders and cities over the old map (the page's Modern toggle). */
 		modern?: boolean;
 		/** The Beginning circle is up: hide the present's names and places. */
@@ -551,15 +558,21 @@
 		{ id: 'ilchulbong', en: 'Sunrise Peak', rom: 'Seongsan Ilchulbong', ko: '성산일출봉', lon: 126.9425, lat: 33.4581, icon: 'wb_twilight', rank: 2, mountain: true, wiki: 'ilchulbong' },
 		{ id: 'momal_fire', en: 'Sacred Flame of Momal', rom: 'Momal Seonghwa', ko: '모말성화', lon: 129.33, lat: 34.4, icon: 'local_fire_department', rank: 1, wiki: 'momal-fire', flame: true }
 	];
+	/** Today's names for the holy places the chronicle calls otherwise (the Modern map's). */
+	const TODAY_NAMES: Record<string, { en: string; rom: string; ko: string }> = {
+		paektu: { en: 'Mt. Paektu', rom: 'Baekdusan', ko: '백두산' }
+	};
 	/** Pages the holy sites open: their places' own map names step aside while the Gods view names them. */
 	const HOLY_PAGES = new Set(HOLY.flatMap((h) => [h.id, h.wiki ?? '']));
 	/** In close enough that a group's members stand apart from it. */
 	const closeIn = $derived(kit.zoom.k > 4);
 	const holy = $derived.by(() => {
-		if (!gods || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
+		if (!(gods || modernOn) || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
 		setFishEye(fish);
-		return HOLY.filter((h) => scope === 'samhan' || h.rank === 1).map((h) => ({
+		/* the Modern map keeps only the holy places that stand today, under today's names */
+		return HOLY.filter((h) => (scope === 'samhan' || h.rank === 1) && !(modernOn && h.flame)).map((h) => ({
 			...h,
+			...(modernOn ? TODAY_NAMES[h.id] : null),
 			at: placed(...cosmosProject(h.lon, h.lat), 0)
 		}));
 	});
@@ -631,6 +644,13 @@
 		return LANDFORMS.map((l) => ({ ...l, at: placed(...cosmosProject(l.lon, l.lat), fitWidth * 0.004) }));
 	});
 
+	/** The named woods' names, with Natural on: Gyerim and the rest that stand as trees in 3D. */
+	const woodNames = $derived.by(() => {
+		if (scope !== 'samhan' || !labels || !nature || beginning || select) return [];
+		setFishEye(fish);
+		return WOODS.map((w) => ({ ...w, at: placed(...cosmosProject(w.lon, w.lat), fitWidth * 0.004) }));
+	});
+
 	/** The fire's height: a little under a god's. */
 	const flameH = $derived(anyGods ? anyGods.height * 0.8 : 0);
 
@@ -650,7 +670,7 @@
 	const nameSpots = $derived.by(() => {
 		const out = new Map<string, Slot>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
-		if (!holy.length && !islands.length && !landforms.length) {
+		if (!holy.length && !islands.length && !landforms.length && !woodNames.length) {
 			lastSpots = out;
 			return { slots: out, boxes };
 		}
@@ -753,6 +773,10 @@
 			const p = layoutProject(l.at);
 			const w = Math.max((ko ? l.ko : l.en).length * em * 0.72, ko ? 0 : l.rom.length * em * 0.5) + 10;
 			set(l.id, p.x, p.y, w, em * (ko ? 1.5 : 2.6), false);
+		}
+		for (const w of woodNames) {
+			const p = layoutProject(w.at);
+			set(`wood:${w.id}`, p.x, p.y, (ko ? w.ko : w.en).length * em * 0.62 + 18, em * 1.5, false);
 		}
 		for (const i of islands) {
 			const p = layoutProject(i.at);
@@ -892,7 +916,9 @@
 				standsIn(p, year) &&
 				!(select && p.id in PLACE_STAGE) &&
 				!(nations && labels && stateletsOn && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
-				!(holy.length > 0 && HOLY_PAGES.has(p.id))
+				!(holy.length > 0 && HOLY_PAGES.has(p.id)) &&
+				/* the Economic layer's ports carry their own chip */
+				!(economic?.ports && PORT_BY_PLACE.has(p.id))
 			);
 		}).map((p) => {
 			const geo = PLACE_GEO[p.id];
@@ -986,7 +1012,133 @@
 			return { id: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: FORT_RANK[p.id]?.rank ?? 3, color };
 		});
 	});
-	const fortSize = $derived(fitWidth * 0.03 * nearK);
+	/**
+	 * The Military layer's lines of defence: each kingdom's fronts of forts, outer to inner, and the last
+	 * ring round its capital, in the kingdom's colour, the outer lines boldest.
+	 */
+	const defences = $derived.by(() => {
+		if (!layersOn || !military?.lines) return [];
+		void closeOn;
+		setFishEye(fish);
+		const gateR = Math.max(kmWorld * 7, fitWidth * 0.0035);
+		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
+			const color = DEFENCE_COLOR[d.side];
+			const gates = (d.gates ?? []).map((g) => toMapWorld(...cosmosProject(g.at[0], g.at[1])));
+			const runs: Vec3[][] = [];
+			let run: Vec3[] = [];
+			const flush = () => {
+				if (run.length > 1) runs.push(run);
+				run = [];
+			};
+			const push = (p: Vec3) => {
+				/* a gate: the wall breaks round the pass it holds */
+				if (gates.some(([gx, gz]) => Math.hypot(p[0] - gx, p[2] - gz) < gateR)) return flush();
+				run.push(p);
+			};
+			if (d.kind === 'ring' && d.ring) for (const p of alongGround(ringLine(d.ring.at, d.ring.r), 0, false)) push(p);
+			else {
+				const line = d.line!;
+				for (let i = 0; i < line.length - 1; i++) {
+					/* a range is the wall here: nothing built */
+					if (line[i][2] === 'r') {
+						flush();
+						continue;
+					}
+					const seg = alongGround([line[i].slice(0, 2), line[i + 1].slice(0, 2)] as [number, number][], 0, false);
+					seg.forEach((p, k) => (k || !run.length ? push(p) : null));
+				}
+			}
+			flush();
+			const all = runs.flat();
+			const at = all[Math.min(all.length - 1, Math.floor(all.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? alongGround([d.line?.[0].slice(0, 2) as [number, number] ?? d.ring!.at], 0, false)[0];
+			return { ...d, runs, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
+		});
+	});
+	/** Every fort's place this year, on the world plane: the glass round them stands stronger. */
+	const fortSpots = $derived.by(() => {
+		if (!layersOn) return [];
+		setFishEye(fish);
+		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, year)).map((p) => {
+			const geo = PLACE_GEO[p.id];
+			return toMapWorld(...(geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y)));
+		});
+	});
+	const fortPull = (pts: Vec3[]) => {
+		const R = fitWidth * 0.022;
+		return pts.map((p) => {
+			let best = 0;
+			for (const [fx, fz] of fortSpots) {
+				const d = Math.hypot(p[0] - fx, p[2] - fz);
+				if (d < R) best = Math.max(best, (1 - d / R) ** 1.5);
+			}
+			return best;
+		});
+	};
+	/** The defence lines and the Western Wall as low glass, in the holder's colour. */
+	const defenceWalls = $derived.by(() => {
+		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
+		for (const d of defences) for (const pts of d.runs) out.push({ pts, left: d.color, right: d.color, strength: fortPull(pts) });
+		if (wall) {
+			const pts = wall.pts.map((p) => [p[0], p[1] - fitWidth * 0.0016, p[2]] as Vec3);
+			out.push({ pts, left: DEFENCE_COLOR.goguryeo, right: DEFENCE_COLOR.goguryeo, strength: fortPull(pts) });
+		}
+		return out;
+	});
+	/** With the forts shown in 3D, a fort's diorama is its sign: its name waits for a close view (a capital's never does). */
+	const fortQuiet = (id: string) => view3d && !closeLabels && !capitalIn(id, year);
+	/** A line's full name once the view is in; from afar only its rank, in the kingdom's colour (its name on hover). */
+	const defenceNames = $derived(kit.zoom.k > 6);
+	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
+	const closeLabels = $derived(kit.zoom.k > 5);
+	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
+	const capitalBeams = $derived.by(() => {
+		if (!layersOn || !nations || !cities) return [];
+		void closeOn;
+		setFishEye(fish);
+		return MARK_POOL.filter((p) => capitalIn(p.id, year) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
+			const geo = PLACE_GEO[p.id];
+			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
+			const [wx, wz] = toMapWorld(sx, sy);
+			const hold = placeHolding(p.x, p.y, settled);
+			return { key: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a' };
+		});
+	});
+	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
+	const fortSize = $derived(fitWidth * 0.014 * nearK);
+
+	/** The Economic layer's resource hubs and ports, each on its surveyed or read point, standing on the ground (a port on the water). */
+	const PORT_SAIL: Record<string, string> = {
+		baekje: '#f2d43a',
+		silla: '#4a8fe0',
+		gaya: '#9b6bd6',
+		goguryeo: '#e0574f',
+		tang: '#e8892f',
+		south: '#d9a441',
+		yamato: '#e85aa8',
+		tamna: '#3fb59a'
+	};
+	const econAt = (lon: number, lat: number): Vec3 => {
+		const [sx, sy] = cosmosProject(lon, lat);
+		const [wx, wz] = toMapWorld(sx, sy);
+		return [wx, untrack(() => standOn(wx, wz)), wz];
+	};
+	const hubs = $derived.by(() => {
+		if (!layersOn || !economic?.hubs) return [];
+		void closeOn;
+		setFishEye(fish);
+		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: econAt(h.lon, h.lat), color: RESOURCE[h.kind].color }));
+	});
+	const ports = $derived.by(() => {
+		if (!layersOn || !economic?.ports) return [];
+		void closeOn;
+		setFishEye(fish);
+		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
+	});
+	const econSize = $derived(fitWidth * 0.032 * nearK);
+	/** The resources speak by their floating models; their names come only once the view is close. */
+	const hubNames = $derived(kit.zoom.k > 5);
+	/** A label over its sign: the sign's height above the ground. */
+	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
 	/** A strategic place's ground: a pass's road as a dark cut through the range, a battlefield or marsh tinted. */
 	const corridors = $derived.by(() => {
@@ -1051,7 +1203,7 @@
 		if (!layersOn) return [];
 		void closeOn;
 		setFishEye(fish);
-		const out: { pts: Vec3[]; left: string; right: string }[] = [];
+		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
 		for (const w of borderWallsAt(settled)) {
 			if (!w.pts.some(([x, y]) => inSheet(x, y))) continue;
 			/*
@@ -1065,7 +1217,7 @@
 			let wetLen = 0;
 			let last: [number, number] | null = null;
 			const flush = () => {
-				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right });
+				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right, strength: fortPull(pts) });
 				pts = [];
 			};
 			const step = (x: number, y: number) => {
@@ -1117,7 +1269,8 @@
 		const AT = [0.5, 0.7, 0.32, 0.6, 0.25, 0.42];
 		return TRADE_ROUTES.filter((r) => year >= r.from && year <= r.to).map((r, i) => {
 			const pts = alongGround(r.line, fitWidth * 0.0012, true);
-			return { ...r, pts, label: pts[Math.floor(pts.length * AT[i % AT.length])], color: ROUTE_TINT[r.side] };
+			const at = r.at ?? AT[i % AT.length];
+			return { ...r, pts, label: pts[Math.min(pts.length - 1, Math.floor(pts.length * at))], color: ROUTE_TINT[r.side] };
 		});
 	});
 
@@ -1156,7 +1309,7 @@
 	const GOD_PEAKS = new Set(['paektu', 'jolbon', 'gayasan', 'halla', 'tohamsan', 'mt_narim', 'mt_golhwa', 'mt_hyulle']);
 	const peakLift = $derived(fitWidth * 0.012 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
 	const godPeaks = $derived.by(() => {
-		if (!holy.length) return [];
+		if (!holy.length || modernOn) return [];
 		const out: { key: string; at: Vec3 }[] = [];
 		for (const h of holy) {
 			if (GOD_PEAKS.has(h.id)) out.push({ key: h.id, at: [h.at[0], h.at[1] + peakLift, h.at[2]] });
@@ -1337,8 +1490,9 @@
 	const minisOn = $derived(view3d && !beginning && (!select || !!minis) && !!field && (scope === 'samhan' || scope === 'sphere'));
 	const closeOn = $derived(closeAlpha > 0.5);
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
-	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan' && kit.zoom.k > 2.2);
-	const forestSize = $derived(fitWidth * 0.008 * (1 / Math.max(1, kit.zoom.k)) ** 0.55);
+	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
+	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
+	const forestSize = $derived(fitWidth * 0.0085 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1409,8 +1563,24 @@
 		setFishEye(fish);
 		if (!tribesOn) return [];
 		return tribesAt(year)
+			.map((t) => {
+				/* the people's name walks with its camps; a kingdom's name stays put */
+				const [dl, dp] = peopleDrift(t.id, year, season);
+				if (!dl && !dp) return t;
+				const [x, y] = project(t.lon + dl, t.lat + dp);
+				return { ...t, x, y };
+			})
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.006) }));
+	});
+	/** Each tribe's own camp up close (the Khitan's eight, the Malgal's seven, Taiwan's peoples), drifting with the years. */
+	const campsOn = $derived(labels && showTribes && !beginning && stateletsOn && (scope === 'samhan' || scope === 'sphere'));
+	const camps = $derived.by(() => {
+		setFishEye(fish);
+		if (!campsOn) return [];
+		return steppeSpotsAt(year, season)
+			.filter((c) => scope !== 'samhan' || inSheet(c.x, c.y))
+			.map((c) => ({ ...c, at: lifted(c.x, c.y, fitWidth * 0.005) }));
 	});
 	/** The kingdoms' inner divisions in the story's years (five bu, clan seats, ju). Small, and only up close. */
 	const districtsOn = $derived(realmsOn && scope === 'samhan' && stateletsOn);
@@ -1421,6 +1591,15 @@
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.005) }));
 	});
+	/** In 3D the clans' seats float as plaques over their ground. */
+	const clanPlaques = $derived(
+		districts
+			.filter((t) => t.clan)
+			.map((t) => {
+				const [wx, , wz] = t.at;
+				return { key: t.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, hanja: t.hanja, color: mapColor(t.polity, 'near'), title: t.note };
+			})
+	);
 	/** Castle lords still holding their own town. One name per lord, seated on his own land. */
 	const hojok = $derived.by(() => {
 		setFishEye(fish);
@@ -1465,11 +1644,15 @@
 			if (p.kind !== 'river' && !lord && (piled || !labels)) pin(at, `dot:${p.id}`, 12, 12, 0);
 			if (!labels || piled || lord) continue;
 			const fortRank = military?.forts && FORT_IDS.has(p.id) ? (FORT_RANK[p.id]?.rank ?? 3) : 0;
+			if (fortRank && fortQuiet(p.id)) continue;
 			if (fortRank) pin(at, p.id, fortRank === 1 ? 132 : 96, fortRank === 1 ? 24 : 20, fortRank === 1 ? 0 : 1);
 			else pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
-		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
+		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
+		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
+		if (closeLabels) for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
+		if (hubNames) for (const h of hubs) pin(over(h.at, 1.6), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, 1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1515,15 +1698,16 @@
 	{skyBase}
 	bind:beamTops
 	beamTo={palaceUp}
-	mythLabels={!select && (labels || godsOn)}
+	mythLabels={!select && (labels || godsOn) && !modernOn}
 	realmsOnly={godsOn && !labels}
 	{rulers}
-	labels={labels || godsOn}
+	labels={(labels || godsOn) && !modernOn}
 	{rivers}
 	quiet={!!select}
 	{fish}
 	{terrain}
-	{washes}
+	washes={washes && !modernOn}
+	modern={modernOn}
 	{peoples}
 	{nature}
 	{season}
@@ -1542,17 +1726,54 @@
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
-{#if forestOn && dem?.fine}
-	<MapForest fine={dem.fine} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
+{#if forestOn}
+	<MapForest woods={WOODS} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
 {/if}
-<MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
+<MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
 {/if}
+{#if hubs.length || ports.length}
+	<MapEconomy {hubs} {ports} size={econSize} />
+{/if}
+{#each ports as p (p.id)}
+	<KitLabel
+		at={over(p.at, 1.15)}
+		tone="note"
+		size="xs"
+		moveDelay={0}
+		show={labels && closeLabels && room.has(`port:${p.id}`)}
+		title={`${ko ? p.ko : p.en}\n\n${p.note}`}
+		onclick={p.placeId && onwiki ? () => onwiki(p.placeId!) : undefined}
+	>
+		<span class="port-chip rank{p.rank}" style:--pc={p.color}><i></i>{ko ? p.ko : p.en}</span>
+	</KitLabel>
+{/each}
+{#each hubs as h (h.id)}
+	<KitLabel at={over(h.at, 1.6)} tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
+		<span class="hub-chip" style:--hc={h.color}>
+			<span class="hub-name"><i></i>{ko ? h.ko : h.en}</span>
+			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
+		</span>
+	</KitLabel>
+{/each}
 {#if forts.length}
 	<MapForts {forts} size={fortSize} />
 {/if}
+{#if capitalBeams.length}
+	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
+{/if}
+{#if defenceWalls.length}
+	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
+{/if}
+{#each defences as d (d.id)}
+	{#if labels}
+		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={`${ko ? d.ko : d.en}\n\n${d.note}`}>
+			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : d.depth}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
+		</KitLabel>
+	{/if}
+{/each}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
 	<MapAreas {areas} strips={corridors} ground={areaGround} up={fitWidth * 0.0006} />
@@ -1571,6 +1792,15 @@
 	{#if slot}
 		<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
 			<span class="landform" style:translate="{slot.dx}px {slot.dy}px"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
+		</KitLabel>
+	{/if}
+{/each}
+
+{#each woodNames as w (w.id)}
+	{@const slot = nameSpots.slots.get(`wood:${w.id}`)}
+	{#if slot}
+		<KitLabel at={w.at} tone="note" size="xs" moveDelay={0} title={`${ko ? w.ko : w.en}\n\n${w.note}`}>
+			<span class="wood-name" style:translate="{slot.dx}px {slot.dy}px"><i></i>{ko ? w.ko : w.en}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -1664,7 +1894,7 @@
 			size="xs"
 			minor={!capitalIn(p.id, year)}
 			title={note ? `${name}\n\n${note}` : name}
-			show={labels && room.has(p.id) && !beginning}
+			show={labels && room.has(p.id) && !beginning && !(military?.forts && FORT_IDS.has(p.id) && fortQuiet(p.id))}
 			onclick={p.kind === 'river' ? undefined : () => openPlace(p)}
 		>
 			{#if p.kind === 'river'}
@@ -1701,14 +1931,23 @@
 	</KitLabel>
 {/each}
 
+{#if view3d && clanPlaques.length}
+	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * nearK ** 0.6} />
+{/if}
 {#each districts as t (t.id)}
-	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn}>
+	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn && !(view3d && t.clan)}>
 		{#if t.clan}
 			<!-- a great clan's home: its name in its own characters, written down, as on a seal -->
 			<span class="clan-seat" title="{ko ? t.ko : t.en}: {t.note}">{t.hanja}</span>
 		{:else}
 			<span class="district" title={t.note}>{ko ? t.ko : t.en}</span>
 		{/if}
+	</KitLabel>
+{/each}
+
+{#each camps as c (c.id)}
+	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={campsOn}>
+		<span class="camp" title={c.note ?? ''} style:--camp={c.color}>{ko ? c.name.ko : c.name.en}<span class="han">{c.name.han}</span></span>
 	</KitLabel>
 {/each}
 
@@ -1744,14 +1983,13 @@
 {/each}
 
 {#each passes as q (q.id)}
-	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={room.has(`pass:${q.id}`)} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
+	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={closeLabels && room.has(`pass:${q.id}`)} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
 		<span class="place pass {q.kind}" class:warned={!!q.warned}><i></i>{ko ? q.ko : q.en}</span>
 	</KitLabel>
 {/each}
 
 {#if wall}
-	<MapLine points={wall.pts} radius={lineW(0.0026)} color={kit.palette.light ? '#5b4a3a' : '#d8c7a6'} edge={kit.palette.light ? '#2a2018' : '#7a6650'} />
-	{#if labels}
+	{#if labels && closeLabels}
 		<KitLabel at={wall.label} tone="note" size="xs" moveDelay={0} onclick={onwiki ? () => onwiki(WESTERN_WALL.wiki) : undefined}>
 			<span class="wall-name"><i></i>{ko ? WESTERN_WALL.ko : WESTERN_WALL.en}</span>
 		</KitLabel>
@@ -1759,10 +1997,14 @@
 {/if}
 
 {#each routes as r (r.id)}
-	<MapLine points={r.pts} radius={lineW(0.0024)} color={r.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(0.014)} duty={0.45} flow={0.8} />
-	{#if labels}
-		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.note}>
-			<span class="route-name" style:--rc={r.color}>{ko ? r.ko : r.en}</span>
+	<!-- a road of light: one solid line, and pulses of white running along it the way the goods went -->
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0012 : 0.0017)} color={r.color} opacity={0.85} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0021 : 0.003)} color="#fffaf0" dash={lineW(0.08)} duty={0.1} flow={0.55} />
+	{#if labels && closeLabels}
+		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
+			<span class="route-name" style:--rc={r.color}
+				>{ko ? r.ko : r.en}</span
+			>
 		</KitLabel>
 	{/if}
 {/each}
@@ -1915,6 +2157,22 @@
 		white-space: nowrap;
 		color: color-mix(in srgb, var(--fg) 62%, transparent);
 		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+	}
+
+	/* a tribe's camp: no realm, so no capitals, just its name in its own shade and the annals' characters */
+	.camp {
+		font-style: italic;
+		font-size: 0.8em;
+		font-weight: 600;
+		white-space: nowrap;
+		color: color-mix(in srgb, var(--camp) 55%, var(--fg));
+		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+		.han {
+			margin-left: 0.3em;
+			font-style: normal;
+			font-weight: 500;
+			opacity: 0.7;
+		}
 	}
 
 	.river-name {
@@ -2307,6 +2565,112 @@
 	}
 
 	/* a sea road's name, in its kingdom's colour, italic like a cartographer's */
+	/* the Economic layer: a port as an anchored chip, the great harbours in gold; a resource hub as a hex-marked tag */
+	.wood-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		font-style: italic;
+		font-weight: 600;
+		font-size: 0.9em;
+		white-space: nowrap;
+		color: #9fd48a;
+		text-shadow: 0 0 4px #0c1018, 0 1px 2px #0c1018;
+		:global(html[data-theme='light']) & {
+			color: #2f5e2a;
+			text-shadow: 0 0 4px #fff, 0 0 2px #fff;
+		}
+		i {
+			width: 0.75em;
+			height: 0.85em;
+			background: currentColor;
+			clip-path: polygon(50% 0, 95% 72%, 58% 72%, 58% 100%, 42% 100%, 42% 72%, 5% 72%);
+		}
+	}
+	.port-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.12em 0.5em 0.12em 0.35em;
+		border-radius: 999px;
+		font-family: var(--ui, sans-serif);
+		font-weight: 650;
+		font-size: 0.86em;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: #eaf7f4;
+		background: color-mix(in srgb, #0d3b44 82%, var(--pc));
+		border: 1px solid color-mix(in srgb, var(--pc) 70%, #fff);
+		box-shadow: 0 1px 3px #0008;
+		i {
+			width: 0.9em;
+			height: 0.9em;
+			background: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .4a1.5 1.5 0 0 1 .6 2.88V4.3h2v1.2h-2v4.9c1.5-.2 2.7-1.2 3-2.6l-.9.2L10.4 6l1 2.2-.8-.2C10.1 10.2 8.2 11.6 6 11.6S1.9 10.2 1.4 8l-.8.2L1.6 6l1.7 2-.9-.2c.3 1.4 1.5 2.4 3 2.6V5.5h-2V4.3h2V3.28A1.5 1.5 0 0 1 6 .4Zm0 1a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+	.port-chip.rank1 {
+		font-size: 1em;
+		padding: 0.18em 0.65em 0.18em 0.45em;
+		color: #2a1c04;
+		background: linear-gradient(#f7d56a, #e0ad2e);
+		border-color: #fff3c4;
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 80%, transparent), 0 2px 6px #000a;
+	}
+	.port-chip.rank3 {
+		font-size: 0.78em;
+		font-weight: 600;
+		opacity: 0.92;
+	}
+	.hub-chip {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		line-height: 1.1;
+		padding: 0.16em 0.5em 0.2em;
+		border-radius: 0.45em;
+		background: #15110cdd;
+		border: 1px solid var(--hc);
+		box-shadow: 0 1px 4px #0009;
+		white-space: nowrap;
+		:global(html[data-theme='light']) & {
+			background: #fffaf0ee;
+		}
+	}
+	.hub-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		font-family: var(--ui, sans-serif);
+		font-weight: 650;
+		font-size: 0.86em;
+		color: #f4ecdc;
+		:global(html[data-theme='light']) & {
+			color: #2a2016;
+		}
+		i {
+			width: 0.8em;
+			height: 0.8em;
+			background: var(--hc);
+			clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+		}
+	}
+	.hub-kind {
+		font-size: 0.68em;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: color-mix(in srgb, var(--hc) 75%, #fff);
+		:global(html[data-theme='light']) & {
+			color: color-mix(in srgb, var(--hc) 70%, #000);
+		}
+	}
+	.route-goods {
+		display: block;
+		font-size: 0.78em;
+		font-weight: 500;
+		opacity: 0.85;
+	}
 	.route-name {
 		font-style: italic;
 		font-size: 0.9em;
@@ -2321,6 +2685,33 @@
 	}
 
 	/* today's names: a plain sans in cool grey, so nobody mistakes them for the chronicle's */
+	/* a defence line's name: its rank in a ring of the kingdom's colour, then the line */
+	.defence-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.1rem 0.45rem 0.1rem 0.15rem;
+		border: 1px solid color-mix(in srgb, var(--dc) 70%, transparent);
+		border-radius: 999px;
+		background: rgb(14 12 10 / 0.78);
+		color: #fff6e6;
+		font-size: 0.66rem;
+		font-weight: 650;
+		white-space: nowrap;
+		&.badge {
+			padding: 0.1rem;
+		}
+		& b {
+			display: grid;
+			place-items: center;
+			min-width: 1.15rem;
+			height: 1.15rem;
+			border-radius: 999px;
+			background: var(--dc);
+			color: #140e08;
+			font-size: 0.58rem;
+		}
+	}
 	.modern-country {
 		font-family: var(--sans, system-ui, sans-serif);
 		font-size: 0.95em;

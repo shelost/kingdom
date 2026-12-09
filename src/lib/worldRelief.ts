@@ -1139,8 +1139,12 @@ const shades = new Map<string, ReliefLayers>();
  * (cleared hills, burnt-over ground, grazing), 9 alpine meadow, 10 reed marsh at the river mouths.
  */
 export type CoverClass = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-/** The year's four faces. Natural's season switch; summer by default. */
-export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+/**
+ * The year's faces. Natural's season switch. Frost (초겨울), the turn from autumn to winter, is the map's
+ * default: the last leaves down, and the first snow on the high ranges only, so the mountains' heights read
+ * in white without the whole north going under.
+ */
+export type Season = 'spring' | 'summer' | 'autumn' | 'frost' | 'winter';
 type Hue = Record<Exclude<CoverClass, 0>, Rgb>;
 const SAND: Rgb = [236, 218, 166];
 const MUD: Rgb = [168, 152, 128];
@@ -1149,6 +1153,7 @@ const COVER_SEASON: Record<Season, Hue> = {
 	spring: { 1: [140, 182, 96], 2: [70, 118, 76], 3: [150, 180, 188], 4: ROCK, 5: SAND, 6: MUD, 7: [150, 182, 96], 8: [170, 188, 112], 9: [176, 170, 146], 10: [150, 172, 120] },
 	summer: { 1: [92, 138, 74], 2: [60, 108, 70], 3: [140, 184, 92], 4: ROCK, 5: SAND, 6: MUD, 7: [164, 180, 104], 8: [154, 172, 102], 9: [156, 168, 118], 10: [118, 158, 116] },
 	autumn: { 1: [198, 112, 54], 2: [72, 106, 70], 3: [214, 184, 96], 4: ROCK, 5: SAND, 6: MUD, 7: [198, 172, 120], 8: [192, 166, 108], 9: [162, 130, 96], 10: [204, 190, 146] },
+	frost: { 1: [168, 104, 66], 2: [64, 98, 74], 3: [196, 170, 116], 4: [208, 206, 204], 5: SAND, 6: MUD, 7: [186, 160, 118], 8: [178, 156, 112], 9: [184, 170, 150], 10: [192, 174, 134] },
 	winter: { 1: [132, 112, 94], 2: [66, 92, 78], 3: [182, 162, 126], 4: [214, 218, 224], 5: [214, 200, 166], 6: MUD, 7: [170, 148, 116], 8: [162, 146, 114], 9: [204, 206, 210], 10: [180, 162, 124] }
 };
 /** Autumn's woods are not one colour: maple red, oak orange, ginkgo and birch gold. */
@@ -1220,7 +1225,7 @@ export function snowCover(v: number, lat: number, slope: number, season: Season)
 	if (v <= 0) return 0;
 	const line =
 		lat >= 41.5 ? 0 : lat >= 40 ? ((41.5 - lat) / 1.5) * 200 : lat >= 38 ? 200 + ((40 - lat) / 2) * 350 : lat >= 36 ? 550 + ((38 - lat) / 2) * 350 : 900 + (36 - lat) * 220;
-	const lift = season === 'winter' ? 0 : season === 'spring' ? 1350 : season === 'autumn' ? 1750 : 2450;
+	const lift = season === 'winter' ? 0 : season === 'frost' ? 950 : season === 'spring' ? 1350 : season === 'autumn' ? 1750 : 2450;
 	const t = (v - line - lift) / 380;
 	let a = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 	/* the northern plains under a thin winter dusting */
@@ -1407,7 +1412,7 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 		sg.drawImage(raw, 0, 0);
 		sg.filter = 'none';
 	}
-	const out = { key, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
+	const out = { key, box: f.box, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
 	shades.set(key, out);
 	return out;
 }

@@ -29,6 +29,7 @@
 	} from '$lib/cosmos';
 	import { forgetPaint, shoreMask, samhanBox, labelOn, labelsAt, paintCosmos, paintPangaea, paintSamhanLine, paintWidth, uncrowded, type CosmosData, type CosmosShown } from '$lib/cosmosLayer';
 	import { featherInset } from '$lib/mapLod';
+	import { loadModernAreas, paintModern, type ModernArea } from '$lib/modernMap';
 	import { settledYear } from '$lib/borders';
 	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type Season, type WorldDem } from '$lib/worldRelief';
 	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, WATER_Y, waterDepth, waterfallGeometry, waterGeometry, waterNear, waterShore } from './reliefMesh';
@@ -64,6 +65,7 @@
 		fish = 'mid',
 		terrain = true,
 		washes = true,
+		modern = false,
 		peoples = true,
 		nature = true,
 		season = 'summer',
@@ -111,6 +113,8 @@
 		terrain?: boolean;
 		/** Civilization / Ten Peoples / Ten Hells colour washes. */
 		washes?: boolean;
+		/** Today's countries painted on the land in place of the chronicle's (the map's Modern switch). */
+		modern?: boolean;
 		/** Cosmos sheets. Ignored on the nearer frames, where they stay on. */
 		peoples?: boolean;
 		nature?: boolean;
@@ -171,6 +175,12 @@
 	const prevSheet = document.createElement('canvas');
 	const mixSheet = document.createElement('canvas');
 	let peninsulaOnSheet = false;
+	/** Today's countries, fetched the first time Modern is switched on. */
+	let modernAreas = $state.raw<ModernArea[]>([]);
+	$effect(() => {
+		if (modern && !modernAreas.length) void loadModernAreas().then((a) => (modernAreas = a));
+	});
+	let modernPainted = false;
 	let texture = $state.raw<CanvasTexture | null>(null);
 	let pangaeaTex = $state.raw<CanvasTexture | null>(null);
 	let mixTex = $state.raw<CanvasTexture | null>(null);
@@ -246,7 +256,14 @@
 		const stampSamhan = scope === 'samhan' && dem != null;
 		const stampSphere = (scope === 'sphere' || scope === 'samhan') && dem != null;
 		const stamp = stampSamhan || stampSphere;
-		if (stamp || peninsulaOnSheet) forgetPaint(sheet);
+		const mod = modern && modernAreas.length ? modernAreas : null;
+		/* the modern paint goes over the cached sheets, so they are painted afresh while it is on, and once after */
+		const modernTurn = !!mod || modernPainted;
+		if (stamp || peninsulaOnSheet || modernTurn) forgetPaint(sheet);
+		if (modernTurn) {
+			forgetPaint(sphereSheet);
+			forgetPaint(penSheet);
+		}
 		const changed = paintCosmos(sheet, data, {
 			year,
 			pal,
@@ -263,8 +280,10 @@
 			peoples,
 			nature,
 			mythic,
-			split: 1
+			split: 1,
+			season
 		});
+		if (mod) paintModern(sheet, frame, mod, kit.palette.light);
 		const stampOn = (src: HTMLCanvasElement, pen: { x: number; y: number; w: number; h: number }) => {
 			const ctx = sheet.getContext('2d')!;
 			const k = sheet.width / frame.w;
@@ -291,8 +310,10 @@
 				peoples,
 				nature,
 				mythic: false,
-				split: 1
+				split: 1,
+				season
 			});
+			if (mod) paintModern(sphereSheet, pen, mod, kit.palette.light);
 			/* a tilted Samhan sees past the Ecumene's frame: melt its edge into the wide paint, never a straight wall */
 			featherInset(sphereSheet, 0.08);
 			stampOn(sphereSheet, pen);
@@ -316,8 +337,10 @@
 				peoples,
 				nature,
 				mythic: false,
-				split: 1
+				split: 1,
+				season
 			});
+			if (mod) paintModern(penSheet, pen, mod, kit.palette.light);
 			featherInset(penSheet, 0.05);
 			stampOn(penSheet, pen);
 		}
@@ -329,7 +352,8 @@
 			blend.set(0, { duration: 0 });
 			blend.set(1, { duration: 520 });
 		} else fading = false;
-		if (!changed && !stamp) return;
+		modernPainted = !!mod;
+		if (!changed && !stamp && !modernTurn) return;
 		const size = `${sheet.width}x${sheet.height}`;
 		const old = untrack(() => texture);
 		if (old && size === textureSize) old.needsUpdate = true;
@@ -577,6 +601,7 @@
 	let mixInsetTex = $state.raw<CanvasTexture | null>(null);
 	let insetFace = $state.raw<CanvasTexture | null>(null);
 	let insetSettled = Number.NaN;
+	let insetModern = false;
 	onDestroy(() => {
 		untrack(() => insetTex)?.dispose();
 		untrack(() => mixInsetTex)?.dispose();
@@ -610,6 +635,13 @@
 		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
 		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
 		const relief = terrain || nature ? reliefPaint(inset, kit.palette.light, season) : null;
+		const insetMod = modern && modernAreas.length ? modernAreas : null;
+		const insetTurn = !!insetMod || insetModern;
+		if (insetTurn) {
+			forgetPaint(insetSheet);
+			forgetPaint(insetPen);
+		}
+		insetModern = !!insetMod;
 		const changed = paintCosmos(insetSheet, data, {
 			year,
 			pal,
@@ -626,9 +658,11 @@
 			peoples,
 			nature,
 			mythic: outer === 'cosmos' && mythic,
-			styleK: outer === 'samhan' ? styleK : wideK
+			styleK: outer === 'samhan' ? styleK : wideK,
+			season
 		});
-		if (!changed) return;
+		if (!changed && !insetTurn) return;
+		if (insetMod) paintModern(insetSheet, frame, insetMod, kit.palette.light);
 		if (outer !== closeScope) {
 			const x0 = Math.max(frame.x, pen.x);
 			const y0 = Math.max(frame.y, pen.y);
@@ -652,8 +686,10 @@
 					peoples,
 					nature,
 					mythic: false,
-					styleK
+					styleK,
+					season
 				});
+				if (insetMod) paintModern(insetPen, win, insetMod, kit.palette.light);
 				featherInset(insetPen, 0.05);
 				const c = insetSheet.getContext('2d')!;
 				const k = insetSheet.width / frame.w;
