@@ -11,7 +11,7 @@ import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } fr
 import { baekjeGiltHood, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
 import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairpins, gesomunWingHelm, goguryeoHornHelm, goguryeoIronWingHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
-import { beadNecklace, duckVessel, ironIngots, poleTopBells, riderHornCup, sodoTree } from './relicSamhan';
+import { beadNecklace, duckVessel, fuhonsen, ironIngots, kaiyuanString, poleTopBells, riderHornCup, sodoTree, tangSilverIngots } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
 import { dragonBrick, landscapeBrick } from './relicBaekjeTiles';
 import { jadeBelt, jadeWhip, pasaPagoda } from './relicTreasures';
@@ -1477,7 +1477,7 @@ const EXHIBITS: ExhibitSpec[] = [
 	{
 		id: 'iron-ingots',
 		nation: 'hans',
-		category: 'sodo',
+		category: 'money',
 		mount: 'vessel',
 		rank: 4,
 		en: 'Iron ingots, a bundle of ten',
@@ -1491,6 +1491,60 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'The south’s wealth, and the reason every neighbour wanted it. The swords and the horse armour in this hall began as plates like these.',
 		yaw: 0.4,
 		make: ironIngots
+	},
+	{
+		id: 'kaiyuan-string',
+		nation: 'tang',
+		category: 'money',
+		mount: 'vessel',
+		rank: 1,
+		en: 'A string of Kaiyuan Tongbao',
+		ko: '개원통보 꿰미 (開元通寶)',
+		status: 'excavated',
+		date: 'From 621',
+		size: 'Each coin about 2.5 cm across',
+		where: 'After the coins in every Tang site from Chang’an to the Korean finds. Old Book of Tang, treatise on food and money: the Kaiyuan Tongbao cast from 621, ten to the liang.',
+		note: 'Tang’s cash: round, cast bronze, a square hole for the cord. 開 above, 元 below, 通 on the right, 寶 on the left. Gaozu cast it in 621 to end the bad coin of Sui, and it ran for three hundred years. Cash went strung, a thousand to the string (貫). Tang coins turn up in Silla and Baekje sites and in Japan, carried by envoys and merchants.',
+		look: ['Round with a square hole: heaven and earth', 'Four characters, read top, bottom, right, left', 'Strung on hemp, counted by the string'],
+		story: 'The money of the empire next door. Silla and Baekje never cast their own coin; they paid in rice, cloth, iron and silver, and took Tang cash in trade.',
+		yaw: 0.2,
+		make: kaiyuanString
+	},
+	{
+		id: 'tang-silver',
+		nation: 'tang',
+		category: 'money',
+		mount: 'vessel',
+		rank: 2,
+		en: 'Silver ingots (銀鋌)',
+		ko: '은정 (銀鋌)',
+		status: 'excavated',
+		date: '7th–8th century',
+		size: 'About 30 cm long, some 2 kg each',
+		where: 'After the inscribed silver bars of the Tang hoards of Xi’an (Hejiacun and others). The cut inscription here (one bar, fifty liang) is the chronicle’s, in the manner of those bars.',
+		note: 'Long flat bars of silver, paid by weight. Tang used silver for the great payments (tax sent to the capital, tribute, rewards, the state’s purchases), and bronze cash in the market. A bar carries its weight and the office that paid it, cut into the face.',
+		look: ['A long flat bar, a little waisted', 'Weight and office cut into the face', 'Paid by weight, not counted'],
+		story: 'What a Tang emperor gave when he rewarded a general, and what Silla’s envoys carried home.',
+		yaw: 0.3,
+		make: tangSilverIngots
+	},
+	{
+		id: 'fuhonsen',
+		nation: 'yamato',
+		category: 'money',
+		mount: 'vessel',
+		rank: 3,
+		en: 'Fuhonsen coins',
+		ko: '후혼센 (富本錢)',
+		status: 'excavated',
+		date: 'About 683',
+		size: 'About 2.4 cm across',
+		where: 'After the coins and moulds dug at the Asuka-ike workshop, Nara (1998). Nihon Shoki, 683: from now, use bronze coin, not silver.',
+		note: 'The first cast coins of Yamato, made in Tenmu’s workshop at Asuka. 富 above, 本 below, and seven dots in the side fields. Whether they truly circulated or were charms is argued; the workshop is record.',
+		look: ['富 above and 本 below', 'Seven dots: the seven luminaries', 'Copper with antimony, browner than Tang bronze'],
+		story: 'Yamato copying Tang’s money in the same years it copied Tang’s law, as the war in Korea ended.',
+		yaw: 0.1,
+		make: fuhonsen
 	},
 	{
 		id: 'bead-necklace',
@@ -2455,6 +2509,7 @@ const CROWNS: HallSpec = {
 		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' },
 		music: { en: 'Instruments', ko: '악기', floor: '#2a2420' },
 		keepsakes: { en: 'Keepsakes of the Story', ko: '이야기의 정표' },
+		money: { en: 'Money: Iron, Silver and Cash', ko: '화폐: 덩이쇠·은정·동전', sign: { en: 'Money', ko: '화폐' }, floor: '#2a2618' },
 		models: { en: 'Houses, Tombs and Towers, in Model', ko: '집·무덤·탑 모형', sign: { en: 'Models', ko: '모형' }, floor: '#26282a' },
 		heritage: { en: 'The Shared Samhan: what every kingdom kept', ko: '삼한의 공통 유산', sign: { en: 'Samhan', ko: '삼한' }, floor: '#24242a' }
 	},
@@ -2466,7 +2521,7 @@ const CROWNS: HallSpec = {
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['swords', 'weapons'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'heritage', 'folk', 'keepsakes'] },
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'money', 'heritage', 'folk', 'keepsakes'] },
 		{ en: 'Types · instruments and models', ko: '일반 유형 · 악기·모형', unique: false, categories: ['music', 'models'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['swords', 'weapons'] }
 	],

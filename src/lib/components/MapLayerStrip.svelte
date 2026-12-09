@@ -4,7 +4,7 @@
 	 * kingdoms' palaces under their flags, forts on a line, a sea road between ports, woods by a river,
 	 * the ranges with snow on them.
 	 */
-	export type LayerId = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
+	export type LayerId = 'natural' | 'elevation' | 'political' | 'population' | 'military' | 'economic' | 'myth';
 	let { id }: { id: LayerId } = $props();
 
 	/* Goguryeo, Baekje, Silla, Gaya, Yamato: each a palace, its flag in the realm's colour */
@@ -35,6 +35,19 @@
 			<rect x={p.x + 12} y="3" width="0.9" height="16" fill="#efe7d6" />
 			<path d="M{p.x + 12.9} 3.2 h7 l-1.6 2.4 l1.6 2.4 h-7 z" fill={p.c} />
 		{/each}
+	{:else if id === 'population'}
+		<!-- toy figures, many under one colour and few under another: the realms side by side -->
+		<rect width="320" height="24" fill="#4a3f5c" />
+		{#each [[160, '#f2d33a', 6], [214, '#e5484d', 5], [262, '#5b9cf0', 2], [292, '#f25ab4', 3]] as [x, c, n] (x)}
+			{#each Array.from({ length: Number(n) }, (_, k) => k) as k (k)}
+				<g fill={String(c)}>
+					<rect x={Number(x) + k * 6 - 1.6} y="12" width="3.2" height="5" rx="0.6" />
+					<rect x={Number(x) + k * 6 - 1.3} y="17" width="2.6" height="3.5" />
+				</g>
+				<circle cx={Number(x) + k * 6} cy="9.6" r="1.9" fill="#f1c27d" />
+			{/each}
+		{/each}
+		<path d="M190 3 v4 M196 2 v3 M232 4 v4" stroke="#f1c27d" stroke-width="0.8" opacity="0.6" />
 	{:else if id === 'military'}
 		<rect width="320" height="24" fill="#3a3934" />
 		<path d="M150 18 H320" stroke="#c8443c" stroke-width="1.4" stroke-dasharray="5 3" />

@@ -564,3 +564,199 @@ export function beadNecklace(mats: RelicMats): THREE.Group {
 	g.add(jade);
 	return g;
 }
+
+/** A cast cash coin's face as a bump map: rim, square hole, four characters read top, bottom, right, left (or as given). */
+function cashFace(chars: [string, string, string, string], dots = false): THREE.CanvasTexture {
+	const s = 256;
+	const c = document.createElement('canvas');
+	c.width = c.height = s;
+	const g = c.getContext('2d')!;
+	g.fillStyle = '#606060';
+	g.fillRect(0, 0, s, s);
+	g.strokeStyle = '#ffffff';
+	g.lineWidth = 16;
+	g.beginPath();
+	g.arc(s / 2, s / 2, s / 2 - 12, 0, Math.PI * 2);
+	g.stroke();
+	g.lineWidth = 10;
+	g.strokeRect(s / 2 - s * 0.17, s / 2 - s * 0.17, s * 0.34, s * 0.34);
+	g.fillStyle = '#ececec';
+	g.font = `bold ${s * 0.21}px 'LXGW WenKai TC', serif`;
+	g.textAlign = 'center';
+	g.textBaseline = 'middle';
+	const [t, b, r, l] = chars;
+	if (t) g.fillText(t, s / 2, s * 0.2);
+	if (b) g.fillText(b, s / 2, s * 0.8);
+	if (r) g.fillText(r, s * 0.8, s / 2);
+	if (l) g.fillText(l, s * 0.2, s / 2);
+	if (dots)
+		for (const [x, y] of [
+			[0.2, 0.36],
+			[0.2, 0.5],
+			[0.2, 0.64],
+			[0.8, 0.36],
+			[0.8, 0.5],
+			[0.8, 0.64],
+			[0.8, 0.22]
+		]) {
+			g.beginPath();
+			g.arc(s * x, s * y, s * 0.03, 0, Math.PI * 2);
+			g.fill();
+		}
+	const tex = new THREE.CanvasTexture(c);
+	tex.userData.owned = true;
+	return tex;
+}
+
+/** One cash coin, radius `r`, lying flat (face up), its face mapped from `face`. */
+function cashCoin(r: number, mat: THREE.Material): THREE.Mesh {
+	const sh = new THREE.Shape();
+	sh.absarc(0, 0, r, 0, Math.PI * 2, false);
+	const q = r * 0.3;
+	const hole = new THREE.Path();
+	hole.moveTo(-q, -q);
+	hole.lineTo(-q, q);
+	hole.lineTo(q, q);
+	hole.lineTo(q, -q);
+	hole.lineTo(-q, -q);
+	sh.holes.push(hole);
+	const geo = new THREE.ExtrudeGeometry(sh, { depth: r * 0.1, bevelEnabled: true, bevelThickness: r * 0.03, bevelSize: r * 0.03, bevelSegments: 1, curveSegments: 32 });
+	/* the face's uv from x, y so the bump sits on the coin */
+	const pos = geo.getAttribute('position');
+	const uv = new Float32Array(pos.count * 2);
+	for (let i = 0; i < pos.count; i++) {
+		uv[i * 2] = pos.getX(i) / (2 * r) + 0.5;
+		uv[i * 2 + 1] = pos.getY(i) / (2 * r) + 0.5;
+	}
+	geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+	geo.rotateX(-Math.PI / 2);
+	return new THREE.Mesh(geo, mat);
+}
+
+/**
+ * A string of Kaiyuan Tongbao (開元通寶), the cash coin of Tang from 621 (Old Book of Tang, treatise on
+ * food and money): cast bronze, about 2.5 cm across, a square hole for the cord. Cash was counted and
+ * carried strung, a thousand to a string (貫); this is a short string, laid in a curve, with a few
+ * loose coins beside it.
+ */
+export function kaiyuanString(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-kaiyuan-string';
+	const mat = mats.bronze.clone();
+	mat.bumpMap = cashFace(['開', '元', '通', '寶']);
+	mat.bumpScale = 2.4;
+	mat.userData.owned = true;
+	const r = 0.0125;
+	const rand = rng(621);
+	/* the string: coins stacked on edge along a gentle arc, tipped a little, a cord through them */
+	const N = 46;
+	const path: THREE.Vector3[] = [];
+	for (let i = 0; i < N; i++) {
+		const t = i / (N - 1);
+		const a = -0.9 + t * 1.8;
+		const R = 0.16;
+		const x = Math.sin(a) * R;
+		const z = (1 - Math.cos(a)) * R * 0.9 - 0.04;
+		path.push(new THREE.Vector3(x, r, z));
+		const coin = cashCoin(r, mat);
+		coin.rotation.set(Math.PI / 2 - 0.35 + (rand() - 0.5) * 0.12, 0, 0);
+		const wrap = new THREE.Group();
+		wrap.position.set(x, r + 0.002, z);
+		wrap.rotation.y = -a + Math.PI / 2;
+		wrap.add(coin);
+		g.add(wrap);
+	}
+	const hemp = new THREE.MeshStandardMaterial({ color: '#a8875a', roughness: 0.95 });
+	hemp.userData.owned = true;
+	const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(path[0].x - 0.03, 0.004, path[0].z + 0.02), ...path, new THREE.Vector3(path[N - 1].x + 0.03, 0.004, path[N - 1].z + 0.02)]), 80, 0.0018, 5), hemp);
+	g.add(cord);
+	/* a few loose, face up */
+	for (let i = 0; i < 4; i++) {
+		const coin = cashCoin(r, mat);
+		coin.position.set(-0.05 + i * 0.032 + (rand() - 0.5) * 0.008, 0.0012, 0.1 + (rand() - 0.5) * 0.02);
+		coin.rotation.y = rand() * 0.6;
+		g.add(coin);
+	}
+	return g;
+}
+
+/**
+ * A Tang silver ingot (銀鋌): a long flat bar of silver, waisted a little, its weight and the paying
+ * office cut into the face. Bars like it come from the Tang hoards of Xi'an (Hejiacun and others);
+ * silver went by weight, in the great payments (tribute, salaries, the state's purchases), while the
+ * markets used bronze cash. Three bars, one standing on its edge to show the cut writing.
+ */
+export function tangSilverIngots(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-tang-silver';
+	const L = 0.3;
+	const bar = (): THREE.BufferGeometry => {
+		const top: [number, number][] = [];
+		for (let i = 0; i <= 16; i++) {
+			const t = i / 16;
+			top.push([-L / 2 + t * L, 0.03 + 0.006 * Math.pow(Math.abs(t - 0.5) * 2, 2)]);
+		}
+		const lower = top.map(([x, y]): [number, number] => [x, -y]).reverse();
+		const geo = edgedPlate(poly([...top, ...lower]), 0.012, 0.003, 4);
+		geo.rotateX(-Math.PI / 2);
+		return geo;
+	};
+	const writ = document.createElement('canvas');
+	writ.width = 512;
+	writ.height = 128;
+	const w = writ.getContext('2d')!;
+	w.fillStyle = '#7a7a7a';
+	w.fillRect(0, 0, 512, 128);
+	w.fillStyle = '#4a4a4a';
+	w.font = `600 46px 'LXGW WenKai TC', serif`;
+	w.textBaseline = 'middle';
+	w.fillText('銀壹鋌 伍拾兩', 40, 64);
+	const tex = new THREE.CanvasTexture(writ);
+	tex.userData.owned = true;
+	const silver = mats.silver.clone();
+	silver.bumpMap = tex;
+	silver.bumpScale = 1.6;
+	silver.userData.owned = true;
+	const plate = bar();
+	/* uv over the face, so the cut writing lies along the bar */
+	const pos = plate.getAttribute('position');
+	const uv = new Float32Array(pos.count * 2);
+	for (let i = 0; i < pos.count; i++) {
+		uv[i * 2] = pos.getX(i) / L + 0.5;
+		uv[i * 2 + 1] = 0.5 - pos.getZ(i) / 0.07;
+	}
+	plate.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+	const a = mesh(plate, silver, 0, 0.007, 0.05);
+	const b = mesh(plate.clone(), silver, 0.012, 0.021, 0.045);
+	b.rotation.y = 0.06;
+	const c = mesh(plate.clone(), silver, 0, 0.04, -0.035);
+	c.rotation.x = Math.PI / 2 - 0.2;
+	g.add(a, b, c);
+	return g;
+}
+
+/**
+ * Fuhonsen (富本錢), the first cast coins of Yamato, from the mint dug at Asuka-ike (1998), struck about
+ * 683, when Tenmu's court ordered bronze coin used (Nihon Shoki, 683). Copper with antimony; 富 above,
+ * 本 below, and seven dots in the side fields, the seven luminaries. A small heap, as from the workshop.
+ */
+export function fuhonsen(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-fuhonsen';
+	const mat = mats.bronze.clone();
+	mat.color.set('#a5764a');
+	mat.bumpMap = cashFace(['富', '本', '', ''], true);
+	mat.bumpScale = 2.4;
+	mat.userData.owned = true;
+	const r = 0.0122;
+	const rand = rng(683);
+	for (let i = 0; i < 11; i++) {
+		const coin = cashCoin(r, mat);
+		const ring = i < 6 ? 0.03 : 0.012;
+		const a = (i / 6) * Math.PI * 2 + rand();
+		coin.position.set(Math.cos(a) * ring * (0.6 + rand() * 0.6), 0.001 + (i < 6 ? 0 : 0.004 + (i - 6) * 0.004), Math.sin(a) * ring * (0.6 + rand() * 0.6));
+		coin.rotation.set((rand() - 0.5) * 0.25, rand() * 6.28, (rand() - 0.5) * 0.25);
+		g.add(coin);
+	}
+	return g;
+}
