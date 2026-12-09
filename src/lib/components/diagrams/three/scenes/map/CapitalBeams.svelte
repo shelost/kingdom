@@ -10,7 +10,7 @@
 	import type { Vec3 } from '../../kit.svelte';
 	import { ambientBeat } from './ambient';
 
-	let { beams, height, radius }: { beams: { key: string; at: Vec3; color: string }[]; height: number; radius: number } = $props();
+	let { beams, height, radius }: { beams: { key: string; at: Vec3; color: string; tall?: number }[]; height: number; radius: number } = $props();
 
 	const { invalidate } = useThrelte();
 
@@ -109,5 +109,5 @@
 
 {#each beams as b (b.key)}
 	<T.Mesh geometry={disc} material={poolFor(b.color)} position={[b.at[0], b.at[1] + radius * 0.2, b.at[2]]} scale={radius * 5} renderOrder={8} frustumCulled={false} />
-	<T.Mesh geometry={geo} material={matFor(b.color)} position={b.at} scale={[radius, height, radius]} renderOrder={9} frustumCulled={false} />
+	<T.Mesh geometry={geo} material={matFor(b.color)} position={b.at} scale={[radius * (b.tall ?? 1) ** 0.5, height * (b.tall ?? 1), radius * (b.tall ?? 1) ** 0.5]} renderOrder={9} frustumCulled={false} />
 {/each}

@@ -8,7 +8,7 @@
 	 * `select`, it is the Stage's site picker: only the built sites are lit.
 	 */
 	import { districtsAt } from '$lib/districts';
-	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, seatHojok, realmsAt, settledYear, tribesAt } from '$lib/borders';
+	import { borderWallsAt, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -56,6 +56,8 @@
 	import MapForts from './MapForts.svelte';
 	import CapitalBeams from './CapitalBeams.svelte';
 	import ClanPlaques from './ClanPlaques.svelte';
+	import PopulationFigures from './PopulationFigures.svelte';
+	import { populationFigures } from '$lib/population';
 	import { DEFENCE_COLOR, DEFENCE_LINES, ringLine } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
 	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
@@ -96,6 +98,7 @@
 		gods = false,
 		military = null,
 		economic = null,
+		population = false,
 		modern = false,
 		beginning = false,
 		onwiki,
@@ -153,6 +156,8 @@
 		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean } | null;
 		/** The Economic layer's parts. */
 		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
+		/** The Population layer: a figure for every 20,000 people, dropped onto where they lived. */
+		population?: boolean;
 		/** Today's borders and cities over the old map (the page's Modern toggle). */
 		modern?: boolean;
 		/** The Beginning circle is up: hide the present's names and places. */
@@ -1089,6 +1094,32 @@
 	const defenceNames = $derived(kit.zoom.k > 6);
 	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
 	const closeLabels = $derived(kit.zoom.k > 5);
+	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north']);
+	/** Population: one figure for every 20,000 people, standing where they lived, in their realm's colour. */
+	const peopleFigures = $derived.by(() => {
+		if (!layersOn || !population || beginning || select) return [];
+		setFishEye(fish);
+		const y = settled;
+		const holder = (lon: number, lat: number) => {
+			const [x, yy] = project(lon, lat);
+			const h = placeHolding(x, yy, y)?.polity;
+			if (h) return h;
+			if (lon < 122.5) return 'china';
+			if (lon > 129.9 && lat < 37.5) return 'wa';
+			return null;
+		};
+		const { figures } = populationFigures(y, holder);
+		const out: { at: Vec3; color: string }[] = [];
+		for (const f of figures) {
+			/* a Korean figure scattered into the sea or over a border stays home */
+			if (f.polity !== 'china' && f.polity !== 'wa' && holder(f.lon, f.lat) !== f.polity) continue;
+			if (scope === 'samhan' && !inSheet(...project(f.lon, f.lat))) continue;
+			const [sx, sy] = cosmosProject(f.lon, f.lat);
+			const [wx, wz] = toMapWorld(sx, sy);
+			out.push({ at: [wx, untrack(() => standOn(wx, wz)), wz], color: mapColor(f.polity as PolityId, 'near') });
+		}
+		return out;
+	});
 	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
 	const capitalBeams = $derived.by(() => {
 		if (!layersOn || !nations || !cities) return [];
@@ -1099,7 +1130,9 @@
 			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
 			const [wx, wz] = toMapWorld(sx, sy);
 			const hold = placeHolding(p.x, p.y, settled);
-			return { key: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a' };
+			/* the three kingdoms' capitals stand full height; a lesser court's (Tamla's Mugun, Buyeo's) at a third */
+			const tall = MINOR_CAPITALS.has(p.id) ? 0.35 : 1;
+			return { key: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a', tall };
 		});
 	});
 	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
@@ -1743,6 +1776,9 @@
 {/each}
 {#if forts.length}
 	<MapForts {forts} size={fortSize} />
+{/if}
+{#if peopleFigures.length}
+	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.0055 * nearK ** 0.8} drop={fitWidth * 0.12} />
 {/if}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
