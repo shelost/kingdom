@@ -935,6 +935,17 @@
 	}
 	.layer.on .strip {
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
+		&::before {
+			content: '';
+			position: absolute;
+			z-index: 2;
+			top: 0.3rem;
+			bottom: 0.3rem;
+			left: 0;
+			width: 3px;
+			border-radius: 0 3px 3px 0;
+			background: var(--gold);
+		}
 		& > :global(svg) {
 			filter: none;
 		}
@@ -989,7 +1000,7 @@
 		padding: 0;
 		border: 0;
 		border-left: 1px solid rgb(255 255 255 / 0.12);
-		background: rgb(0 0 0 / 0.38);
+		background: rgb(0 0 0 / 0.55);
 		color: rgb(255 255 255 / 0.75);
 		cursor: pointer;
 		transition:

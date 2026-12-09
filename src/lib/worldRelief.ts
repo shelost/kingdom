@@ -1225,7 +1225,7 @@ export function snowCover(v: number, lat: number, slope: number, season: Season)
 	if (v <= 0) return 0;
 	const line =
 		lat >= 41.5 ? 0 : lat >= 40 ? ((41.5 - lat) / 1.5) * 200 : lat >= 38 ? 200 + ((40 - lat) / 2) * 350 : lat >= 36 ? 550 + ((38 - lat) / 2) * 350 : 900 + (36 - lat) * 220;
-	const lift = season === 'winter' ? 0 : season === 'frost' ? 700 : season === 'spring' ? 1350 : season === 'autumn' ? 1750 : 2450;
+	const lift = season === 'winter' ? 0 : season === 'frost' ? 950 : season === 'spring' ? 1350 : season === 'autumn' ? 1750 : 2450;
 	const t = (v - line - lift) / 380;
 	let a = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 	/* the northern plains under a thin winter dusting */

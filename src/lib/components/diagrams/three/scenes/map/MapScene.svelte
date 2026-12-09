@@ -1024,6 +1024,8 @@
 			return { ...d, pts, at, color: DEFENCE_COLOR[d.side] };
 		});
 	});
+	/** A line's full name once the view is in; from afar only its rank, in the kingdom's colour (its name on hover). */
+	const defenceNames = $derived(kit.zoom.k > 2.2);
 	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
 	const capitalBeams = $derived.by(() => {
 		if (!layersOn || !nations || !cities) return [];
@@ -1680,7 +1682,7 @@
 	/>
 	{#if labels}
 		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={d.note}>
-			<span class="defence-name" style:--dc={d.color}><b>{d.depth === 4 ? '◎' : ['', 'I', 'II', 'III'][d.depth]}</b>{ko ? d.ko : d.en}</span>
+			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : ['', 'I', 'II', 'III'][d.depth]}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -2582,6 +2584,9 @@
 		font-size: 0.66rem;
 		font-weight: 650;
 		white-space: nowrap;
+		&.badge {
+			padding: 0.1rem;
+		}
 		& b {
 			display: grid;
 			place-items: center;
