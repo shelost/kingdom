@@ -1111,7 +1111,10 @@ function lowering(g: THREE.BufferGeometry, down: THREE.BufferGeometry | Float32A
  * knows where it lies when the yard is let down the mast and the battens stack on the boom, so the
  * sail lowers and hoists (`ShipRig.furl`).
  */
-function riggedSail(p: Parts, o: SailOpts): void {
+function riggedSail(p: Parts, o0: SailOpts): void {
+	// the boom swings clear of the heads of the hands who walk under it
+	const clear = o0.deck === undefined ? 0 : Math.max(0, Math.min(o0.deck + 2 - o0.foot, o0.height * 0.2));
+	const o = { ...o0, foot: o0.foot + clear, height: o0.height - clear };
 	const x0 = o.x ?? 0;
 	const fore = o.fore ?? 0.3;
 	const R = o.battens * 2 + 1;
