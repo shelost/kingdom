@@ -824,7 +824,7 @@
 			{#if tribesOn && onScreen(at)}
 				<button
 					type="button"
-					class="at tribe"
+					class={['at', 'tribe', { scripted: !!t.native }]}
 					style:left="{at[0]}px"
 					style:top="{at[1]}px"
 					title={ko ? t.epithet.ko : t.epithet.en}
@@ -833,8 +833,14 @@
 						if (byId.has(t.id)) openLabel(t.id);
 					}}
 				>
-					<span class="name">{ko ? t.ko : t.en}</span>
-					<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+					{#if t.native}
+						<!-- the people's name in the script of their heirs' tongue, top to bottom -->
+						<span class="script" lang={t.native.lang} title={t.native.latin}>{t.native.text}</span>
+					{/if}
+					<span class="words">
+						<span class="name">{ko ? t.ko : t.en}</span>
+						<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+					</span>
 				</button>
 			{/if}
 		{/each}
@@ -1165,6 +1171,26 @@
 			letter-spacing: 0.02em;
 			opacity: 0.72;
 			text-transform: lowercase;
+		}
+		& .words {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.05em;
+		}
+		&.scripted {
+			flex-direction: row;
+			gap: 0.4em;
+			padding-left: 0.4em;
+		}
+		/* Mongolian and Manchu run top to bottom, columns left to right */
+		& .script {
+			writing-mode: vertical-lr;
+			font-family: 'Noto Sans Mongolian', 'Mongolian Baiti', serif;
+			font-size: 1.3em;
+			font-weight: 400;
+			line-height: 1;
+			letter-spacing: 0;
 		}
 		:global(html[data-theme='light']) & {
 			background: rgb(255 252 246 / 0.88);

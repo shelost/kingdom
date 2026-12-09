@@ -192,6 +192,13 @@ export interface MapTribe {
 	epithet: { en: string; ko: string };
 	/** One-line culture for the map hover / wiki tagline seed. */
 	culture: string;
+	/**
+	 * The people's name in the script of the tongue their heirs speak, written top to bottom:
+	 * the Khitan in Mongolian script (a Mongolic people), the Malgal in Manchu (the Jurchen and the
+	 * Manchu are their heirs). INVENTION for the age: neither script existed yet (Mongolian 1204,
+	 * Manchu 1599), and the Khitan's own scripts came in 920 and 925. A sign of who they are, not a record.
+	 */
+	native?: { text: string; lang: string; latin: string };
 	lon: number;
 	lat: number;
 	from: number;
@@ -221,8 +228,9 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '契丹',
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
 		culture: 'Riders of the Shira Muren. Steal horses, sell them back, and keep the northern marches of Goguryeo awake.',
-		lon: 124.2,
-		lat: 44.8,
+		native: { text: '\u182c\u1822\u1832\u1820\u1828', lang: 'mn-Mong', latin: 'Kitan' },
+		lon: 122.3,
+		lat: 43.7,
 		from: 388,
 		to: 944,
 		band: 'north'
@@ -247,8 +255,9 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '靺鞨',
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		culture: 'Seven rivers of the northeast forest. The name the Sui books keep; later mouths say Mohe. Gulgul’s people.',
-		lon: 129.2,
-		lat: 43.7,
+		native: { text: '\u182e\u1823\u1865\u185d', lang: 'mnc', latin: 'Mohe' },
+		lon: 129.8,
+		lat: 45.0,
 		from: 480,
 		to: 698,
 		band: 'north'
@@ -260,6 +269,8 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '黑水靺鞨',
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		culture: 'The Malgal of the Amur, who never bow to Balhae. They send to the West over its head, and King Mu goes to war for it.',
+		/* Sahaliyan Ula, the Manchu name of the Amur: "the Black River" */
+		native: { text: '\u1830\u1820\u1865\u1820\u182f\u1873\u1836\u1820\u1828 \u1860\u182f\u1820', lang: 'mnc', latin: 'Sahaliyan Ula' },
 		lon: 132.6,
 		lat: 47.7,
 		from: 698,
@@ -1253,6 +1264,109 @@ export function tribesAt(year: number) {
 	});
 }
 
+/**
+ * The northern peoples' own ground, as a soft wash: no border, no fort line, a colour that thins out
+ * toward its edge. Only where no kingdom paints the land (the kingdoms' fills cut it back).
+ * The Khitan (steppe ochre) on the Shira Muren and the Laoha, out to the west bank of the Liao; the Malgal (river slate) in the
+ * forests of the seven rivers, north and east of Goguryeo; after 698, with Balhae on the Mudan, only
+ * the Black River Malgal on the Amur. Rings are broad on purpose (approx): the tribes held no line.
+ */
+export interface TribeLand {
+	id: string;
+	en: string;
+	ko: string;
+	color: string;
+	from: number;
+	to: number;
+	ring: [number, number][];
+}
+
+export const TRIBE_LANDS: TribeLand[] = [
+	{
+		id: 'khitan',
+		en: 'Khitan',
+		ko: '거란',
+		/* steppe ochre: the Liao brown would sink into the forest green of the relief */
+		color: '#b07a3c',
+		from: 388,
+		to: 916,
+		ring: [
+			[118.6, 42.6],
+			[119.8, 41.9],
+			[121.2, 42.0],
+			[122.6, 42.3],
+			[123.6, 42.1],
+			[124.3, 42.8],
+			[124.8, 43.6],
+			[124.9, 44.5],
+			[124.3, 45.3],
+			[122.6, 45.7],
+			[120.6, 45.5],
+			[119.2, 44.6]
+		]
+	},
+	{
+		id: 'mohe',
+		en: 'Malgal',
+		ko: '말갈',
+		color: '#4f7f99',
+		from: 480,
+		to: 698,
+		ring: [
+			[125.5, 45.4],
+			[125.9, 44.4],
+			[126.8, 43.6],
+			[128.2, 43.0],
+			[129.6, 42.6],
+			[130.8, 42.7],
+			[131.6, 43.3],
+			[133.2, 44.2],
+			[134.6, 45.6],
+			[134.8, 47.4],
+			[133.2, 48.4],
+			[130.6, 48.3],
+			[128.0, 47.6],
+			[126.4, 46.6]
+		]
+	},
+	{
+		id: 'heishui',
+		en: 'Black River Malgal',
+		ko: '흑수말갈',
+		color: '#4f7f99',
+		from: 698,
+		to: 926,
+		ring: [
+			[128.8, 47.0],
+			[131.0, 46.4],
+			[133.6, 46.4],
+			[135.4, 47.6],
+			[135.0, 49.2],
+			[131.8, 49.8],
+			[129.0, 49.0]
+		]
+	}
+];
+
+/** The tribes' grounds standing in `year`, each ring in sheet units and as an SVG path. */
+export function tribeLandsAt(year: number) {
+	return TRIBE_LANDS.filter((t) => year >= t.from && year < t.to).map((t) => {
+		const pts = t.ring.map(([lon, lat]) => project(lon, lat));
+		const d = `M${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}Z`;
+		return { ...t, pts, d };
+	});
+}
+
+function insideRing(pts: Pt[], x: number, y: number): boolean {
+	let hit = false;
+	for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+		const [xi, yi] = pts[i];
+		const [xj, yj] = pts[j];
+		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+	}
+	return hit;
+}
+
 const DEFAULT_REACH = 44;
 /** How softly neighbouring reaches fuse: frontiers melt into one line instead of meeting in notches. */
 const FRONTIER_BLEND = 9;
@@ -2093,8 +2207,9 @@ const wallsCache = new Map<number, BorderWall[]>();
 
 /**
  * Where one kingdom meets another on land, as runs of points with each side's colour, for the glass
- * walls the 3D map stands on its frontiers. Kingdom against kingdom only: no seams inside a league
- * or between castle lords, no coast, and China against China is one wash, not a wall.
+ * walls the 3D map stands on its frontiers. Kingdom against kingdom, and a kingdom against a northern
+ * people's ground (TRIBE_LANDS): no seams inside a league or between castle lords, no coast, and China
+ * against China is one wash, not a wall.
  */
 export function borderWallsAt(year: number): BorderWall[] {
 	const settled = settledYear(year);
@@ -2106,6 +2221,7 @@ export function borderWallsAt(year: number): BorderWall[] {
 		return p && p !== 'local' ? p : null;
 	};
 	const out: BorderWall[] = [];
+	const lands = tribeLandsAt(settled);
 	const parse = (seg: string): Pt[] =>
 		seg
 			.slice(1)
@@ -2115,20 +2231,35 @@ export function borderWallsAt(year: number): BorderWall[] {
 		const own = polity(i);
 		if (!own) return;
 		for (const { seg, across } of site.edges) {
-			if (across <= i) continue;
-			const other = polity(across);
-			if (!other || other === own) continue;
+			const open = across < 0 || !polity(across);
+			if (!open && across <= i) continue;
+			const other = open ? null : polity(across);
+			if (other === own) continue;
 			const pts = parse(seg);
 			if (pts.length < 2) continue;
 			/* which hand the site is on, walking the run */
 			const [a, b] = [pts[0], pts[pts.length - 1]];
 			const cross = (b[0] - a[0]) * (site.y - a[1]) - (b[1] - a[1]) * (site.x - a[0]);
 			const mine = mapColor(own, 'near');
-			const theirs = mapColor(other, 'near');
+			let theirs: string;
+			if (other) theirs = mapColor(other, 'near');
+			else {
+				/* open ground across: a wall only where a tribe's ground lies beyond (Goguryeo's Western Wall on the Liao, the Malgal forests) */
+				if (own === 'china') continue;
+				const m = pts[pts.length >> 1];
+				const dx = m[0] - site.x;
+				const dy = m[1] - site.y;
+				const len = Math.hypot(dx, dy) || 1;
+				const ox = m[0] + (dx / len) * 8;
+				const oy = m[1] + (dy / len) * 8;
+				const tribe = lands.find((t) => insideRing(t.pts, ox, oy));
+				if (!tribe) continue;
+				theirs = tribe.color;
+			}
 			/* on the sheet y runs down, so a positive cross is the right hand */
 			const left = cross > 0 ? theirs : mine;
 			const right = cross > 0 ? mine : theirs;
-			out.push({ pts, left, right, key: `${site.id}|${BORDER_SITES[across].id}` });
+			out.push({ pts, left, right, key: `${site.id}|${across < 0 ? `open${out.length}` : BORDER_SITES[across].id}` });
 		}
 	});
 	wallsCache.set(settled, out);

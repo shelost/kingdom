@@ -87,6 +87,9 @@
 	const roleLine = $derived(role ? (uiKo ? role.ko : role.en) : '');
 	/** A people's script stands large over its name, where a hell sets its symbol. */
 	const glyph = $derived(!!native && !icon && !sub && !mark);
+	/** Mongolian and Manchu run top to bottom; Manchu has letters of its own, so its lang can be told apart. */
+	const vertical = $derived(/[\u1800-\u18af]/.test(native));
+	const nativeLang = $derived(vertical ? (/[\u185d-\u1878]/.test(native) ? 'mnc' : 'mn-Mong') : undefined);
 
 	function faceSrc(person?: string): string | null {
 		if (!person) return null;
@@ -118,14 +121,14 @@
 	{:else if icon}
 		<span class="material-symbols-outlined hell-icon" aria-hidden="true">{icon}</span>
 	{:else if glyph}
-		<span class="native">{native}</span>
+		<span class={['native', { vertical }]} lang={nativeLang}>{native}</span>
 	{:else if showHan}
 		<span class="han">{han}</span>
 	{/if}
 	<span class="main">
 		{#each words as word, i (i)}<span class="word">{word}</span>{/each}
 	</span>
-	{#if native && !glyph && !icon}<span class="native">{native}</span>{/if}
+	{#if native && !glyph && !icon}<span class={['native', { vertical }]} lang={nativeLang}>{native}</span>{/if}
 	{#if epithet}
 		{#if uiKo}
 			{#if epithet.han && showHan && epithet.han !== epithet.ko}<span class="han sub">{epithet.han}</span>{/if}
@@ -226,8 +229,16 @@
 		opacity: 0.85;
 	}
 
+	/* Mongolian and Manchu: top to bottom, columns left to right */
+	.native.vertical {
+		writing-mode: vertical-lr;
+		font-family: 'Noto Sans Mongolian', 'Mongolian Baiti', serif;
+		line-height: 1;
+		margin: 0.15em 0;
+	}
+
 	.native {
-		font-family: 'Noto Serif Tibetan', 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Kailasa', 'Noto Sans Inscriptional Pahlavi', 'Geeza Pro', 'Noto Naskh Arabic', 'Khmer Sangam MN', 'Khmer MN', 'Noto Sans Old Turkic', var(--serif);
+		font-family: 'Noto Serif Tibetan', 'Noto Serif Devanagari', 'Noto Sans Mongolian', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Kailasa', 'Noto Sans Inscriptional Pahlavi', 'Geeza Pro', 'Noto Naskh Arabic', 'Khmer Sangam MN', 'Khmer MN', 'Noto Sans Old Turkic', var(--serif);
 		font-size: 0.72em;
 		font-weight: 500;
 		letter-spacing: 0.01em;

@@ -40,6 +40,8 @@ With the Military, Economic or Mythical layer on, the plain towns and peaks step
 - **Fortresses are little castles** with the Military layer on: a stone ring with battlements, a gate tower, a command hall, and a flag in the colour of whoever holds the fort that year. A rank-1 fort stands largest. Like the gods they are signs, far larger than the real walls from afar, shrinking on the ground as the view comes in (`MapForts.svelte`).
 - **A pass's road is cut dark through its range**, the road dashed light down the middle, red where someone warned of it. The corridors run along the modern roads through each pass (**approx**). A battlefield is tinted old blood with a hatch (the Hwangsan Plain, Jupil Mountain), the Liao marsh reed olive, a ford's shallows and a landing shore teal (`MapAreas.svelte`; `corridor` and `area` on each strategic place).
 - **Glass walls stand on the frontiers** between kingdoms, each face in the colour of the kingdom it faces: the Silla–Baekje line is Baekje yellow from the Baekje side and Silla blue from the Silla side. They stand with the nations' colours off, so the bare relief still shows where a realm ends. Only on land: a frontier across the sea is no wall (`BorderWalls.svelte`, `borderWallsAt` in `borders.ts`).
+- **The walls are one sheet, not a dotted line** (Heewon, 2026-12-08). A river, lake or low marsh under the frontier does not break a wall; only a stretch of real sea does. The glass has no pane lines.
+- **Goguryeo's wall runs the length of the Liao**, not only where Tang stands across it: wherever a kingdom's land meets a northern people's ground, the wall stands too, its outer face in that people's colour. In the story's years that is the Western Wall facing the Khitan up the Liao, and the northern frontier facing the Malgal.
 - **Rivers** are painted with a dark casing under the water, so they read on any kingdom's colour.
 
 ## Places stand where they were
@@ -68,3 +70,16 @@ The Modern toggle on the map panel's head lays today's borders (Natural Earth, `
 ## The Five Maidens
 
 **INVENTION** on a place name. Onyeosan (오녀산) is real, and its name is said to come from five maidens. Five goddesses, one for each of Goguryeo's five tribes (the five tribes are **RECORD**, Records of the Three Kingdoms, Wei book), each in her tribe's direction colour, stand on its mesa in the Gods view and in the hall of dress.
+
+## The northern peoples
+
+**CANON** (Heewon, 2026-12-08). The Khitan and the Malgal have ground of their own on the map: a soft wash with no border, thinning out at its edge, only on land no kingdom paints (`TRIBE_LANDS` in `borders.ts`, painted by `tribeWash.ts`).
+
+- **Khitan**: steppe ochre, on the Shira Muren and the Laoha out to the west bank of the Liao, 388–916. After 916 they are the Liao, a realm with borders.
+- **Malgal**: river slate, in the forests of the seven rivers north and east of Goguryeo, 480–698. After 698 Balhae holds that ground, and only the Black River Malgal on the Amur keep a wash.
+- The rings are broad on purpose (**approx**): the tribes held no line, and the wash says so.
+
+**Each speaks in the script of its heirs' tongue.** The Khitan's label carries its name in Mongolian script (ᠬᠢᠲᠠᠨ, *Kitan*), because they were a Mongolic people. The Malgal's carries Manchu script (ᠮᠣᡥᡝ, *Mohe*), because the Jurchen and the Manchu came after them. The Black River Malgal's says *Sahaliyan Ula*, the Manchu name for the Amur, which means "Black River". The name is written top to bottom, as both scripts are, in Noto Sans Mongolian.
+
+- **INVENTION, anachronism on purpose.** Neither script existed in the story's years: Mongolian script dates from about 1204 and Manchu from 1599. The Khitan made their own large and small scripts in 920 and 925, and the Malgal wrote nothing we have. The scripts are a sign of who these peoples are and what they became, not a record of how they wrote.
+

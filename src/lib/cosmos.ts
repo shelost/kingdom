@@ -1199,6 +1199,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '거란',
 		en: 'Khitan',
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
+		/** Kitan in Mongolian script: a Mongolic people. INVENTION for the age (the script is from 1204). */
+		native: '\u182c\u1822\u1832\u1820\u1828',
 		people: true,
 		at: [120, 44.5],
 		scopes: ['sphere']
@@ -1211,6 +1213,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '말갈',
 		en: 'Malgal',
 		epithet: { en: 'river tribes', ko: '강 부족' },
+		/** Mohe in Manchu script: the Jurchen and the Manchu are their heirs. INVENTION for the age (the script is from 1599). */
+		native: '\u182e\u1823\u1865\u185d',
 		people: true,
 		at: [130, 45.5],
 		years: [480, 697],
@@ -1225,6 +1229,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '흑수말갈',
 		en: 'Black River Malgal',
 		epithet: { en: 'river tribes', ko: '강 부족' },
+		/** Sahaliyan Ula, the Manchu name of the Amur: the Black River. */
+		native: '\u1830\u1820\u1865\u1820\u182f\u1873\u1836\u1820\u1828 \u1860\u182f\u1820',
 		people: true,
 		at: [132.6, 47.7],
 		years: [698, 926],
