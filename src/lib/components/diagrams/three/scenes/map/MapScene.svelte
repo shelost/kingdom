@@ -1051,8 +1051,16 @@
 		const out: { pts: Vec3[]; left: string; right: string }[] = [];
 		for (const w of borderWallsAt(settled)) {
 			if (!w.pts.some(([x, y]) => inSheet(x, y))) continue;
-			/* a frontier runs on land: where the line crosses the sea (Silla and Wa across the strait), the wall breaks off */
+			/*
+			 * A frontier runs on land: where the line crosses the sea (Silla and Wa across the strait), the
+			 * wall breaks off. A river, a lake or a low marsh under the line is not the sea: the wall stands
+			 * on through anything wet shorter than SEA_RUN sheet units, so it reads as one wall, not a dotted line.
+			 */
+			const SEA_RUN = 7;
 			let pts: Vec3[] = [];
+			let wet: Vec3[] = [];
+			let wetLen = 0;
+			let last: [number, number] | null = null;
 			const flush = () => {
 				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right });
 				pts = [];
@@ -1060,9 +1068,23 @@
 			const step = (x: number, y: number) => {
 				const [fx, fy] = fishEye(x, y);
 				const g = groundAt(fx, fy);
-				if (g <= 0) return flush();
 				const [wx, wz] = toMapWorld(fx, fy);
-				pts.push([wx, lift + Math.max(g, field ? heightAt(field, fx, fy) : 0), wz]);
+				const p: Vec3 = [wx, lift + Math.max(g, 0, field ? heightAt(field, fx, fy) : 0), wz];
+				const d = last ? Math.hypot(x - last[0], y - last[1]) : 0;
+				last = [x, y];
+				if (g <= 0) {
+					wet.push(p);
+					wetLen += d;
+					if (wetLen > SEA_RUN) {
+						flush();
+						wet = [];
+					}
+					return;
+				}
+				if (wet.length && wetLen <= SEA_RUN && pts.length) pts.push(...wet);
+				wet = [];
+				wetLen = 0;
+				pts.push(p);
 			};
 			for (let i = 0; i < w.pts.length - 1; i++) {
 				const [ax, ay] = w.pts[i];
@@ -1662,9 +1684,15 @@
 
 {#each tribes as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={tribesOn}>
-		<span class="tribe">
-			<span class="name">{ko ? t.ko : t.en}</span>
-			<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+		<span class={['tribe', { scripted: !!t.native }]} title={t.native ? `${t.native.latin}: ${t.culture}` : t.culture}>
+			{#if t.native}
+				<!-- the people's name in the script of their heirs' tongue, top to bottom -->
+				<span class="script" lang={t.native.lang}>{t.native.text}</span>
+			{/if}
+			<span class="words">
+				<span class="name">{ko ? t.ko : t.en}</span>
+				<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+			</span>
 		</span>
 	</KitLabel>
 {/each}
@@ -1830,6 +1858,26 @@
 			letter-spacing: 0.02em;
 			opacity: 0.72;
 			text-transform: lowercase;
+		}
+		& .words {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.05em;
+		}
+		&.scripted {
+			flex-direction: row;
+			gap: 0.4em;
+			padding-left: 0.4em;
+		}
+		/* Mongolian and Manchu run top to bottom, columns left to right */
+		& .script {
+			writing-mode: vertical-lr;
+			font-family: 'Noto Sans Mongolian', 'Mongolian Baiti', serif;
+			font-size: 1.3em;
+			font-weight: 400;
+			line-height: 1;
+			letter-spacing: 0;
 		}
 		:global(html[data-theme='light']) & {
 			background: rgb(255 252 246 / 0.88);
