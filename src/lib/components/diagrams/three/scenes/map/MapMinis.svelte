@@ -2,10 +2,10 @@
 	/**
 	 * Miniatures of the real cities and holy places, tucked into the 3D relief of the
 	 * peninsula: Surabol's crescent and its pagoda, Sabi under Busosan, the General's Tomb,
-	 * the dolmens, the shrines of the sacred mountains. They are found by coming in close.
+	 * the dolmens, the shrines of the sacred mountains.
 	 *
-	 * Nothing is paid for until then. The builder's code loads once the reader zooms in;
-	 * a site is built only when it is on screen and nearly big enough to see, one piece
+	 * They keep one size on screen whatever the zoom (`hold`). The builder's code loads with the 3D
+	 * peninsula; a site is built only when it is on screen and nearly big enough to see, one piece
 	 * per idle moment, so the building never costs a frame; it comes up out of the ground
 	 * as it fades in, and a site long out of view is let go. Hovering a piece names it
 	 * and says how sure we are of it; a click opens its wiki entry.
@@ -38,7 +38,7 @@
 		ground: (wx: number, wz: number) => number;
 		ko?: boolean;
 		onwiki?: (id: string) => void;
-		/** The Places home: every site this many times its usual size, a little world map of model towns, found from afar. */
+		/** Every site this many times its usual size on screen. */
 		boost?: number;
 		/** A click on a site: true if it opened something (its 3D site), else the wiki has it. */
 		onsite?: (id: string) => boolean;
@@ -50,12 +50,21 @@
 	type Mod = typeof import('$lib/stage/build/minis');
 	let mod = $state.raw<Mod | null>(null);
 	let asked = false;
-	/** Close enough that a site might soon be found: only now does the builder's code load. */
+	/** The builder's code loads once the 3D peninsula is up. */
 	$effect(() => {
-		if (!active || asked || (boost === 1 && kit.zoom.k < 2.5)) return;
+		if (!active || asked) return;
 		asked = true;
 		void import('$lib/stage/build/minis').then((m) => (mod = m));
 	});
+
+	/**
+	 * The towns keep one size on screen at every zoom: at the whole peninsula they stand as large as the
+	 * Places home's (four times their size at a close look), and they shrink on the ground as the view
+	 * comes in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the
+	 * ground again only a few times over a zoom, never every frame.
+	 */
+	const HOLD = 4;
+	const hold = $derived(HOLD * 2 ** (-Math.round(Math.log2(Math.max(1, kit.zoom.k)) * 8) / 8));
 
 	/** Where each site and piece stands on the world plane, and its two scales in world units. */
 	type Anchor = {
@@ -80,8 +89,8 @@
 			const d = 0.02;
 			const e = toMapWorld(...cosmosProject(site.at[0] + d, site.at[1]));
 			const m2w = Math.hypot(e[0] - c[0], e[1] - c[1]) / (d * 111320 * Math.cos((site.at[1] * Math.PI) / 180));
-			const spread = (site.spread ?? m.MINI_SPREAD) * boost;
-			const model = m2w * (site.model ?? m.MINI_MODEL) * boost;
+			const spread = (site.spread ?? m.MINI_SPREAD) * boost * hold;
+			const model = m2w * (site.model ?? m.MINI_MODEL) * boost * hold;
 			const spots = site.pieces.map((p) => {
 				const w = toMapWorld(...cosmosProject(...p.at));
 				return [c[0] + (w[0] - c[0]) * spread, c[1] + (w[1] - c[1]) * spread] as [number, number];

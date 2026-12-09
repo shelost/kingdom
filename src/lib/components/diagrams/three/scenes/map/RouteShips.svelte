@@ -1,68 +1,56 @@
 <script lang="ts">
 	/**
-	 * Little ships on the sea roads: a dark hull and a square sail in the colour of the kingdom (or court)
-	 * that sent it, sailing out and home along its road on the map's shared beat. The busier the road,
-	 * the more ships (`ROUTE_TRAFFIC`), so Baekje's seas are the crowded ones. With Motion off they lie
-	 * where they are.
+	 * Ships on the sea roads: each kingdom's own ship from the Vehicles hall (`mapShipGeometry` in
+	 * boats.ts), simplified for the map: Baekje's long gilt-railed hull with its pavilion aft, Goguryeo's
+	 * black-and-red castle ship, Silla's plain trader, Yamato's low hut boat, Tang's fighting ship. Each
+	 * keeps its true length beside the others; its sails carry the colour of the kingdom (or court) that
+	 * sent it. The busier the road, the more ships (`ROUTE_TRAFFIC`), so Baekje's seas are the crowded
+	 * ones. They sail on the map's shared beat; with Motion off they lie where they are.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import * as THREE from 'three';
-	import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import type { Vec3 } from '../../kit.svelte';
+	import type { MapShipKind } from '$lib/stage/build/boats';
 	import { ambientBeat } from './ambient';
 
+	type Ship = { kind: MapShipKind; color: string; dir: 1 | -1; phase: number };
 	let {
 		roads,
-		size
+		size,
+		pace
 	}: {
-		/** each road's points on the water, and its ships: sail colour, which way, where along it they start */
-		roads: { id: string; pts: Vec3[]; ships: { color: string; dir: 1 | -1; phase: number }[] }[];
-		/** a ship's length in world units */
+		/** each road's points on the water, and its ships: whose ship, sail colour, which way, where along it they start */
+		roads: { id: string; pts: Vec3[]; ships: Ship[] }[];
+		/** a 25 m ship's length in world units; the others keep their true lengths beside it */
 		size: number;
+		/** world units a ship sails in a second, whatever the zoom */
+		pace: number;
 	} = $props();
 
 	const { invalidate } = useThrelte();
 
-	/** A boat a unit long, bow to +x: a hull with a raised bow and stern, a mast, and a square sail across it. */
-	function hull() {
-		const side = new THREE.Shape();
-		side.moveTo(-0.5, 0.16);
-		side.lineTo(-0.36, -0.04);
-		side.lineTo(0.34, -0.04);
-		side.lineTo(0.52, 0.2);
-		side.lineTo(0.38, 0.1);
-		side.lineTo(-0.38, 0.1);
-		side.closePath();
-		const h = new THREE.ExtrudeGeometry(side, { depth: 0.26, bevelEnabled: false });
-		h.translate(0, 0, -0.13);
-		const mast = new THREE.BoxGeometry(0.03, 0.62, 0.03);
-		mast.translate(0.02, 0.38, 0);
-		const g = mergeGeometries([h.index ? h.toNonIndexed() : h, mast.toNonIndexed()], false)!;
-		h.dispose();
-		mast.dispose();
-		return g;
-	}
-	function sail() {
-		const g = new THREE.PlaneGeometry(0.5, 0.5, 1, 3);
-		const p = g.getAttribute('position');
-		/* filled by the wind: bellied forward */
-		for (let i = 0; i < p.count; i++) p.setZ(i, (1 - (p.getX(i) / 0.25) ** 2) * 0.06);
-		g.translate(0, 0.25, 0);
-		g.rotateY(Math.PI / 2);
-		/* leaned forward on the wind, so from straight above (the flat map) the sail still shows its colour */
-		g.rotateZ(-0.95);
-		g.translate(-0.08, 0.1, 0);
-		g.computeVertexNormals();
-		return g;
-	}
-	const hullGeo = hull();
-	const sailGeo = sail();
-	/* drawn after the roads' light (transparent passes run last), so a road's glow never paints over a hull */
-	const hullMat = new THREE.MeshStandardMaterial({ color: '#3d2616', roughness: 0.8, metalness: 0, transparent: true });
-	const sailMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false, transparent: true });
+	/** World units per metre of ship. */
+	const perM = $derived(size / 25);
 
-	type Run = { curve: THREE.CatmullRomCurve3; length: number; ships: { color: string; dir: 1 | -1; phase: number }[] };
+	/* the hall's ship builder loads with the first road that has ships; then one body and one sail mesh
+	   per kingdom's ship, made once and shared by every road */
+	let build = $state.raw<typeof import('$lib/stage/build/boats').mapShipGeometry | null>(null);
+	let gone = false;
+	void import('$lib/stage/build/boats').then((m) => {
+		if (!gone) build = m.mapShipGeometry;
+	});
+	const geos = new Map<MapShipKind, { body: THREE.BufferGeometry; sails: THREE.BufferGeometry }>();
+	const geoOf = (make: NonNullable<typeof build>, k: MapShipKind) => {
+		let g = geos.get(k);
+		if (!g) geos.set(k, (g = make(k)));
+		return g;
+	};
+	/* drawn after the roads' light (transparent passes run last), so a road's glow never paints over a hull */
+	const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, transparent: true, side: THREE.DoubleSide });
+	const sailMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, transparent: true });
+
+	type Run = { curve: THREE.CatmullRomCurve3; length: number; ships: Ship[] };
 	const runs = $derived<Run[]>(
 		roads
 			.filter((r) => r.pts.length > 1 && r.ships.length)
@@ -75,83 +63,105 @@
 				return { curve, length: curve.getLength(), ships: r.ships };
 			})
 	);
-	const count = $derived(runs.reduce((n, r) => n + r.ships.length, 0));
-
-	const meshes = $derived.by(() => {
-		const n = count;
-		if (!n) return null;
-		const hulls = new THREE.InstancedMesh(hullGeo, hullMat, n);
-		const sails = new THREE.InstancedMesh(sailGeo, sailMat, n);
+	/** Per kingdom: its body and sail meshes, and which road's ships they hold, in order. */
+	type Fleet = { kind: MapShipKind; body: THREE.InstancedMesh; sails: THREE.InstancedMesh; list: { r: Run; s: Ship }[] };
+	const meshes = $derived.by((): Fleet[] => {
+		const make = build;
+		if (!make) return [];
+		const by = new Map<MapShipKind, { r: Run; s: Ship }[]>();
+		for (const r of runs)
+			for (const s of r.ships) {
+				const l = by.get(s.kind);
+				if (l) l.push({ r, s });
+				else by.set(s.kind, [{ r, s }]);
+			}
 		const col = new THREE.Color();
-		let i = 0;
-		for (const r of runs) for (const s of r.ships) sails.setColorAt(i++, col.set(s.color));
-		for (const m of [hulls, sails]) {
-			m.frustumCulled = false;
-			m.renderOrder = 7;
+		const out: Fleet[] = [];
+		for (const [kind, list] of by) {
+			const g = geoOf(make, kind);
+			const body = new THREE.InstancedMesh(g.body, bodyMat, list.length);
+			const sails = new THREE.InstancedMesh(g.sails, sailMat, list.length);
+			list.forEach(({ s }, i) => sails.setColorAt(i, col.set(s.color)));
+			for (const m of [body, sails]) {
+				m.frustumCulled = false;
+				m.renderOrder = 7;
+			}
+			out.push({ kind, body, sails, list });
 		}
-		sail_(hulls, sails, performance.now() / 1000);
-		return { hulls, sails };
+		untrack(() => {
+			for (const f of out) sail_(f, lastT);
+		});
+		return out;
 	});
 
+	/** When the ships last sailed: a zoom stands them again where they were, so with Motion off they keep still. */
+	let lastT = performance.now() / 1000;
 	const M = new THREE.Matrix4();
 	const Q = new THREE.Quaternion();
 	const P = new THREE.Vector3();
 	const S = new THREE.Vector3();
 	const TAN = new THREE.Vector3();
 	const UP = new THREE.Vector3(0, 1, 0);
-	/** A ship's way: some forty seconds for the length of the peninsula, whatever the road. */
-	const SPEED = () => size * 0.9;
-	function sail_(hulls: THREE.InstancedMesh, sails: THREE.InstancedMesh, t: number) {
-		let i = 0;
-		for (const r of runs) {
-			const lap = r.length / SPEED();
-			for (const s of r.ships) {
-				let u = (s.phase + t / lap) % 1;
-				if (s.dir < 0) u = 1 - u;
-				r.curve.getPointAt(u, P);
-				r.curve.getTangentAt(u, TAN);
-				if (s.dir < 0) TAN.negate();
-				Q.setFromAxisAngle(UP, Math.atan2(-TAN.z, TAN.x));
-				/* a gentle rock on the swell */
-				P.y += size * 0.04 * Math.sin(t * 1.7 + s.phase * 20);
-				S.setScalar(size);
-				M.compose(P, Q, S);
-				hulls.setMatrixAt(i, M);
-				sails.setMatrixAt(i, M);
-				i++;
-			}
-		}
-		hulls.instanceMatrix.needsUpdate = true;
-		sails.instanceMatrix.needsUpdate = true;
+	function sail_(f: Fleet, t: number) {
+		const k = perM;
+		f.list.forEach(({ r, s }, i) => {
+			const lap = r.length / pace;
+			let u = (s.phase + t / lap) % 1;
+			if (s.dir < 0) u = 1 - u;
+			r.curve.getPointAt(u, P);
+			r.curve.getTangentAt(u, TAN);
+			if (s.dir < 0) TAN.negate();
+			Q.setFromAxisAngle(UP, Math.atan2(-TAN.z, TAN.x));
+			/* a gentle rock on the swell */
+			P.y += k * 0.5 * Math.sin(t * 1.7 + s.phase * 20);
+			S.setScalar(k);
+			M.compose(P, Q, S);
+			f.body.setMatrixAt(i, M);
+			f.sails.setMatrixAt(i, M);
+		});
+		f.body.instanceMatrix.needsUpdate = true;
+		f.sails.instanceMatrix.needsUpdate = true;
 	}
 
 	const beat = ambientBeat();
 	useTask(
 		() => {
 			const m = meshes;
-			if (!m || document.hidden || !beat()) return;
-			sail_(m.hulls, m.sails, performance.now() / 1000);
+			if (!m.length || document.hidden || !beat()) return;
+			lastT = performance.now() / 1000;
+			for (const f of m) sail_(f, lastT);
 			invalidate();
 		},
 		{ autoInvalidate: false }
 	);
+	/* the zoom changed the ships' size: stand them again now, not at the next beat */
+	$effect(() => {
+		void perM;
+		for (const f of meshes) sail_(f, lastT);
+		invalidate();
+	});
 	$effect(() => {
 		const m = meshes;
 		invalidate();
 		return () => {
-			m?.hulls.dispose();
-			m?.sails.dispose();
+			for (const f of m) {
+				f.body.dispose();
+				f.sails.dispose();
+			}
 		};
 	});
 	onDestroy(() => {
-		hullGeo.dispose();
-		sailGeo.dispose();
-		hullMat.dispose();
+		gone = true;
+		for (const g of geos.values()) {
+			g.body.dispose();
+			g.sails.dispose();
+		}
+		bodyMat.dispose();
 		sailMat.dispose();
 	});
 </script>
 
-{#if meshes}
-	<T is={meshes.hulls} />
-	<T is={meshes.sails} />
-{/if}
+{#each meshes as f (f)}
+	<T is={f.body} />
+	<T is={f.sails} />
+{/each}

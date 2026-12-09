@@ -12,6 +12,7 @@
 	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
 	import NomadCamps from './NomadCamps.svelte';
 	import RouteShips from './RouteShips.svelte';
+	import type { MapShipKind } from '$lib/stage/build/boats';
 	import { borderWallsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
@@ -1034,6 +1035,13 @@
 	const layersOn = $derived(!beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
 	/** A sign's size on the ground: a share of the frame, shrinking on the ground as the view comes in (growing a little on screen). */
 	const nearK = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.75);
+	/**
+	 * The things that stand on the map (ships, trees, towns, forts, ports and hubs, the clans' plaques,
+	 * the population's figures) keep one size on screen at every zoom: their size on the ground goes
+	 * as one over the zoom. `holdStep` moves in eighths of a doubling, for what is costly to lay again.
+	 */
+	const holdK = $derived(1 / Math.max(1, kit.zoom.k));
+	const holdStep = $derived(2 ** (-Math.round(Math.log2(Math.max(1, kit.zoom.k)) * 8) / 8));
 
 	/**
 	 * The Military layer's fortresses as small castles, each flying its holder's colour this year,
@@ -1204,7 +1212,7 @@
 		});
 	});
 	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
-	const fortSize = $derived(fitWidth * 0.014 * nearK);
+	const fortSize = $derived(fitWidth * 0.014 * holdK);
 
 	/** The Economic layer's resource hubs and ports, each on its surveyed or read point, standing on the ground (a port on the water). */
 	const PORT_SAIL: Record<string, string> = {
@@ -1234,7 +1242,7 @@
 		setFishEye(fish);
 		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
-	const econSize = $derived(fitWidth * 0.032 * nearK);
+	const econSize = $derived(fitWidth * 0.032 * holdK);
 	/** The resources speak by their floating models; their names come only once the view is close. */
 	const hubNames = $derived(kit.zoom.k > 5);
 	/** A label over its sign: the sign's height above the ground. */
@@ -1386,13 +1394,15 @@
 		});
 	});
 	/** The ships on the roads: as many as the road was busy, half outbound and half home, each flying its own court's sail. */
+	/** Whose ship sails: each crew in its own kingdom's hull from the Vehicles hall (Gaya in Silla's, the courts in Tang's). */
+	const SHIP_KIND: Record<string, MapShipKind> = { baekje: 'baekje', silla: 'silla', gaya: 'silla', goguryeo: 'goguryeo', wa: 'yamato', china: 'tang' };
 	const shipRoads = $derived(
 		routes.map((r) => ({
 			id: r.id,
 			pts: r.pts,
 			ships: Array.from({ length: r.ships }, (_, i) => {
 				const crew = r.crews[i % r.crews.length];
-				return { color: SHIP_SAIL[crew] ?? r.color, dir: (i % 2 ? -1 : 1) as 1 | -1, phase: (i / r.ships + r.id.length * 0.137) % 1 };
+				return { kind: SHIP_KIND[crew] ?? 'silla', color: SHIP_SAIL[crew] ?? r.color, dir: (i % 2 ? -1 : 1) as 1 | -1, phase: (i / r.ships + r.id.length * 0.137) % 1 };
 			})
 		}))
 	);
@@ -1615,7 +1625,7 @@
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
 	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
 	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
-	const forestSize = $derived(fitWidth * 0.0085 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
+	const forestSize = $derived(fitWidth * 0.0085 * holdStep);
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1920,7 +1930,7 @@
 	{/if}
 {/each}
 {#if peopleFigures.length}
-	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.0055 * nearK ** 0.8} drop={fitWidth * 0.12} />
+	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.0055 * holdK} drop={fitWidth * 0.12} />
 {/if}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
@@ -2118,7 +2128,7 @@
 {/each}
 
 {#if view3d && clanPlaques.length}
-	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * nearK ** 0.6} />
+	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * holdK} />
 {/if}
 {#each districts as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn && !(view3d && t.clan)}>
@@ -2186,7 +2196,7 @@
 {/if}
 
 {#if shipRoads.length}
-	<RouteShips roads={shipRoads} size={lineW(0.06)} />
+	<RouteShips roads={shipRoads} size={fitWidth * 0.022 * holdK} pace={fitWidth * 0.05} />
 {/if}
 {#each routes as r (r.id)}
 	<!-- a road of light, not a cord: a soft halo, a thin bright thread, and small pulses of its own colour running

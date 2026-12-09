@@ -61,6 +61,9 @@ type Floor = { x0: number; x1: number; z0: number; z1: number; y: number };
 /** Set while a ship is built to be shown alone: the moving parts are kept apart, not merged into the hull. */
 let MOVING: Moving | null = null;
 
+/** Set while a ship is built for the 3D map (`mapShipGeometry`): no crew, no oars, no rigging lines, and the sail cloth marked. */
+let MAP = false;
+
 type HullSpec = {
 	L: number;
 	B: number;
@@ -1080,7 +1083,9 @@ function sail(p: Parts, o: SailOpts): void {
 		for (let c = 0; c < C; c++) row.push(pt(r, c));
 		rows.push(row);
 	}
-	p.push(piece(surface(rows, rows.map((row) => row.map(() => [0, 0] as [number, number])), new THREE.Vector3(1, 0, 0)), o.color, { grad: 0.12 }));
+	const cloth = piece(surface(rows, rows.map((row) => row.map(() => [0, 0] as [number, number])), new THREE.Vector3(1, 0, 0)), o.color, { grad: 0.12 });
+	if (MAP) cloth.userData.sail = true;
+	p.push(cloth);
 	const bc = o.batten ?? '#3a2a1e';
 	const br = Math.max(0.03, o.width * 0.008);
 	for (let r = 0; r < R; r += 2) {
@@ -1236,6 +1241,7 @@ function pennant(p: Parts, x: number, y: number, z: number, len: number, color: 
  * it bears, and a long narrow blade. `port` cuts an oar port in the side for it.
  */
 function oars(p: Parts, h: HullSpec, n: number, from: number, to: number, reach: number, y?: number, port = false): void {
+	if (MAP) return;
 	for (let i = 0; i < n; i++) {
 		const u = from + ((to - from) * (i + 0.5)) / n;
 		const z = -h.L / 2 + h.L * u;
@@ -1283,6 +1289,7 @@ function oars(p: Parts, h: HullSpec, n: number, from: number, to: number, reach:
 
 /** Crew: baked into the hull at true size in a fleet; on a ship shown alone each is a figure of their own. */
 function crew(p: Parts, list: [Role, Dress, number, number, number, number?, string?][]): void {
+	if (MAP) return;
 	for (const [role, dress, x, y, z, yaw, cloth] of list) {
 		if (MOVING) {
 			MOVING.crew.push({ role, dress, x, y, z, yaw: yaw ?? 0, cloth });
@@ -1298,7 +1305,7 @@ function crew(p: Parts, list: [Role, Dress, number, number, number, number?, str
 /** Shrouds from a masthead to both rails. */
 function shrouds(p: Parts, z: number, top: number, b: number, deck: number): void {
 	// a junk's or a hanseon's mast stands in its partners without standing rigging: shown alone, it has none
-	if (FINE) return;
+	if (FINE || MAP) return;
 	for (const s of [1, -1]) p.push(piece(rod(0.025, [0, top, z], [s * b, deck + 0.4, z - top * 0.12], 3), '#3a2a1e', { grad: 0 }));
 }
 
@@ -2076,4 +2083,54 @@ export class Fleet {
 			}
 		};
 	}
+}
+
+/** Who sails a map ship: the kingdoms and courts of the sea roads (`ROUTE_TRAFFIC`'s crews). */
+export type MapShipKind = 'baekje' | 'silla' | 'goguryeo' | 'yamato' | 'tang';
+
+/**
+ * A ship for the 3D map's sea roads: the hall's own hull, houses and battened sails for that kingdom,
+ * simplified (no crew, oars, rigging lines or small fittings). Bow to +x, waterline at y 0, in metres.
+ * `body` keeps the hall's colours; `sails` is the cloth alone in white, for the sender's colour per
+ * instance. `L` is the ship's length.
+ */
+export function mapShipGeometry(kind: MapShipKind): { body: THREE.BufferGeometry; sails: THREE.BufferGeometry; L: number } {
+	MAP = true;
+	let def: BoatDef;
+	try {
+		def = buildBoat(kind, kind === 'tang' ? 'tang' : kind);
+	} finally {
+		MAP = false;
+	}
+	const small = def.L * 0.03;
+	const body: Parts = [];
+	const sails: Parts = [];
+	for (const part of def.parts) {
+		part.computeBoundingBox();
+		const bb = part.boundingBox as THREE.Box3;
+		const big = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);
+		if (big < small) {
+			part.dispose();
+			continue;
+		}
+		for (const name of Object.keys(part.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'color') part.deleteAttribute(name);
+		if (part.userData.sail) {
+			// the cloth in white, keeping its light-to-shade fall, so the per-ship colour reads true
+			const c = part.getAttribute('color') as THREE.BufferAttribute;
+			let top = 0;
+			for (let i = 0; i < c.count; i++) top = Math.max(top, c.getX(i), c.getY(i), c.getZ(i));
+			for (let i = 0; i < c.count; i++) {
+				const v = Math.max(c.getX(i), c.getY(i), c.getZ(i)) / (top || 1);
+				c.setXYZ(i, v, v, v);
+			}
+			sails.push(part);
+		} else body.push(part);
+	}
+	const out = (parts: Parts) => {
+		const g = merge(parts);
+		// the fleets sail along z; the map's ships along x
+		g.rotateY(Math.PI / 2);
+		return g;
+	};
+	return { body: out(body), sails: out(sails), L: def.L };
 }

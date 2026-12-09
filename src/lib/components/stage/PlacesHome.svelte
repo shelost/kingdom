@@ -34,8 +34,8 @@
 		onclose: () => void;
 	} = $props();
 
-	/** How many times their map size the towns stand: big enough to find from the whole peninsula. */
-	const BOOST = 4;
+	/** The towns stand as on the map page, which holds them big enough to find from the whole peninsula. */
+	const BOOST = 1;
 
 	const anchors = $derived(STAGE_ANCHORS.filter((a) => groups.includes(a.site.group) && a.where === 'sheet'));
 
