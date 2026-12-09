@@ -1009,7 +1009,7 @@
 	/** The map's marks plus the places drawn only by a layer or a close view (Gudeurae, the Tang harbours). */
 	/** A capital or one of late Goguryeo's second capitals (Gungnae, Hanseong): shown as early as the capitals. */
 	const seatIn = (id: string) => capitalIn(id, year) || secondCapitalIn(id, year);
-	const MARK_POOL = [...MAP_MARKERS, ...Object.values(PLACES).filter((p) => p.offMap && p.kind !== 'room' && p.id in PLACE_GEO && (SUB_SITE_IDS.has(p.id) || PORT_IDS.has(p.id) || FORT_IDS.has(p.id)))];
+	const MARK_POOL = [...MAP_MARKERS, ...Object.values(PLACES).filter((p) => p.offMap && p.kind !== 'room' && p.id in PLACE_GEO && (SUB_SITE_IDS.has(p.id) || PORT_IDS.has(p.id) || FORT_IDS.has(p.id) || p.kind === 'river'))];
 	/** What a place's mark looks like: a triangle for a mountain, a castle for a fortress, an anchor for a port. */
 	type Mark = 'city' | 'mountain' | 'fort' | 'port' | 'site' | 'river';
 	/** A fort's label drops the word: the icon already says it (Heewon, 2026-12-09). */
@@ -2360,6 +2360,15 @@
 	</KitLabel>
 {/each}
 
+<!-- the great realms of the sheet's two edges, in the characters of the records: the dynasty of the year over China, Wa (later Japan) over the islands -->
+{#each realms as r (r.key)}
+	{#if r.han && !r.minor}
+		<KitLabel at={r.at} tone="note" size="lg" moveDelay={0} lift show={realmsOn && scope === 'samhan'}>
+			<span class="realm-han" lang="zh-Hant" style:--c={r.color} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px" title="{r.label} · {r.korean}">{r.han}</span>
+		</KitLabel>
+	{/if}
+{/each}
+
 {#each tribes as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && tribesOn}>
 		<span class={['tribe', { scripted: !!t.native }]} title={t.native ? `${t.native.latin}: ${t.culture}` : t.culture}>
@@ -2537,6 +2546,27 @@
 		:global(html[data-theme='light']) & {
 			color: #1a140c;
 			text-shadow: 0 0 4px #fff, 0 1px 0 #fff;
+		}
+	}
+
+	/* a realm's name in the records' own characters, set large over its land: pale fill, the realm's colour as a glow */
+	.realm-han {
+		display: block;
+		margin-bottom: 0.7em;
+		font-family: 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
+		font-size: 4.2em;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: #fff6e2;
+		opacity: 0.94;
+		text-shadow: 0 0 0.16em var(--c, #b45309), 0 0 0.5em var(--c, #b45309), 0 2px 6px rgb(0 0 0 / 0.85);
+		pointer-events: none;
+		transition: translate 260ms ease;
+		:global(html[data-theme='light']) & {
+			color: #1a140c;
+			text-shadow: 0 0 0.12em #fff, 0 0 0.4em #fff;
 		}
 	}
 

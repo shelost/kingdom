@@ -101,38 +101,40 @@ export const POLITIES: Record<PolityId, { label: string; korean: string; color: 
 };
 
 /** The Chinese frontier changes dynasty, not colour. */
-const CHINA_ERAS: [number, string, string][] = [
-	[-999, 'Yan', '연'],
-	[-222, 'Qin', '진'],
-	[-206, 'Han', '한'],
-	[220, 'Wei', '위'],
-	[266, 'Jin', '진'],
-	[337, 'Former Yan', '전연'],
-	[370, 'Former Qin', '전진'],
-	[384, 'Later Yan', '후연'],
-	[409, 'Northern Yan', '북연'],
-	[436, 'Northern Wei', '북위'],
-	[534, 'Eastern Wei', '동위'],
-	[550, 'Northern Qi', '북제'],
-	[577, 'Northern Zhou', '북주'],
-	[581, 'Sui', '수'],
-	[618, 'Tang', '당'],
-	[907, 'Later Liang', '후량'],
-	[923, 'Later Tang', '후당'],
-	[936, 'Later Jin', '후진'],
-	[947, 'Later Han', '후한'],
-	[951, 'Later Zhou', '후주'],
-	[960, 'Song', '송']
+const CHINA_ERAS: [number, string, string, string][] = [
+	[-999, 'Yan', '연', '燕'],
+	[-222, 'Qin', '진', '秦'],
+	[-206, 'Han', '한', '漢'],
+	[220, 'Wei', '위', '魏'],
+	[266, 'Jin', '진', '晉'],
+	[337, 'Former Yan', '전연', '前燕'],
+	[370, 'Former Qin', '전진', '前秦'],
+	[384, 'Later Yan', '후연', '後燕'],
+	[409, 'Northern Yan', '북연', '北燕'],
+	[436, 'Northern Wei', '북위', '北魏'],
+	[534, 'Eastern Wei', '동위', '東魏'],
+	[550, 'Northern Qi', '북제', '北齊'],
+	[577, 'Northern Zhou', '북주', '北周'],
+	[581, 'Sui', '수', '隋'],
+	[618, 'Tang', '당', '唐'],
+	[907, 'Later Liang', '후량', '後梁'],
+	[923, 'Later Tang', '후당', '後唐'],
+	[936, 'Later Jin', '후진', '後晉'],
+	[947, 'Later Han', '후한', '後漢'],
+	[951, 'Later Zhou', '후주', '後周'],
+	[960, 'Song', '송', '宋']
 ];
 
 /**
  * Wa writes its own name as Japan from 670, the year the Tang record the change.
- * Before that the map says Yamato kingship.
+ * Before that the map says Yamato kingship. `han` is the name in the characters the Chinese records
+ * wrote it in, which the Samhan map sets large over China (the dynasty of the year) and over Japan:
+ * 倭 (Wa) until 670, 日本 after.
  */
-export function polityName(id: PolityId, year: number): { label: string; korean: string } {
+export function polityName(id: PolityId, year: number): { label: string; korean: string; han?: string } {
 	if (id === 'wa') {
-		if (year >= 670) return { label: 'Japan', korean: '일본' };
-		return { label: 'Yamato kingship', korean: '야마토 왕권' };
+		if (year >= 670) return { label: 'Japan', korean: '일본', han: '日本' };
+		return { label: 'Yamato kingship', korean: '야마토 왕권', han: '倭' };
 	}
 	/** The 900 plate already calls the north Later Goguryeo. Taebong is 904. */
 	if (id === 'taebong') {
@@ -146,7 +148,7 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 	}
 	if (id !== 'china') return POLITIES[id];
 	const era = CHINA_ERAS.findLast(([from]) => from <= year) ?? CHINA_ERAS[0];
-	return { label: era[1], korean: era[2] };
+	return { label: era[1], korean: era[2], han: era[3] };
 }
 
 /** The earliest record: the Guanzi names Joseon as a trading partner of Qi. */
@@ -2627,6 +2629,8 @@ export interface BorderRealm {
 	color: string;
 	label: string;
 	korean: string;
+	/** the realm's name in the characters of the records (唐, 倭): only China's dynasty and Japan carry one */
+	han?: string;
 	x: number;
 	y: number;
 	size: number;

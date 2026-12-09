@@ -13,6 +13,8 @@ export type LonLat = [number, number];
 
 /** Exact places for the map's sites and sub-sites, by place id. */
 export const PLACE_GEO: Record<string, { at: LonLat; sure: Sure; note?: string }> = {
+	/* —— the far north —— */
+	amur: { at: [129.6, 49.45], sure: 'record', note: 'The Amur between the Bureya and the Sungari, the Black River of the Malgal.' },
 	/* —— Sabi (Buyeo) —— */
 	sabi: { at: [126.9131, 36.2797], sure: 'record', note: 'The royal quarter at Gwanbuk-ri, under Busosan.' },
 	virtuous_flowers: { at: [126.9129, 36.2913], sure: 'record', note: 'Nakhwaam, the river cliff on the north-west face of Busosan.' },
