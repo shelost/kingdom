@@ -665,7 +665,27 @@
 		/* the gods' names, where their own layout set them, and the nations' names, which go first */
 		for (const b of godNames) boxes.push({ x0: b.x0 - 4, y0: b.y0 - 2, x1: b.x1 + 4, y1: b.y1 + 2 });
 		for (const b of realmNudge.boxes) boxes.push(b);
-		const set = (id: string, x: number, y: number, w: number, h: number, lift: boolean, must = false) => {
+		/*
+		 * The towns' and peaks' names and the inner divisions' names hold their ground too: a range, a plateau
+		 * or an island steps off them (Heaven Lake beside Mt. Taebek, the Nangnim Range clear of Central),
+		 * and with no clear side it waits until the view comes closer.
+		 */
+		if (labels && (landforms.length || islands.length)) {
+			for (const { p, at, name } of places) {
+				if (p.kind === 'river' || !showPlace(scope, span, capitalIn(p.id, year))) continue;
+				const q = layoutProject(at);
+				const w = name.length * 6.2 + 16;
+				boxes.push({ x0: q.x - w / 2, y0: q.y - 18, x1: q.x + w / 2, y1: q.y + 4 });
+			}
+			if (districtsOn)
+				for (const t of districts) {
+					const q = layoutProject(t.at);
+					const w = t.clan ? 16 : (ko ? t.ko : t.en).length * 6.4 + 8;
+					const h = t.clan ? t.hanja.length * 15 + 6 : 16;
+					boxes.push({ x0: q.x - w / 2, y0: q.y - h / 2, x1: q.x + w / 2, y1: q.y + h / 2 });
+				}
+		}
+		const set =(id: string, x: number, y: number, w: number, h: number, lift: boolean, must = false) => {
 			if (x < -w || y < -h || x > W + w || y > H + h) return;
 			const gap = 5;
 			const tries: Slot[] = [
@@ -1055,7 +1075,8 @@
 		}
 		return out;
 	});
-	const wallH = $derived(fitWidth * 0.045 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
+	/** A frontier is a low glass rim: it shrinks almost as fast as the camera closes in, so a close view never meets a cliff of glass. */
+	const wallH = $derived(fitWidth * 0.04 * (1 / Math.max(1, kit.zoom.k)) ** 0.95);
 
 	/** Over Turtle Peak, the purple rope that let down the golden box (the Gods view, Samhan). */
 	const rope = $derived.by(() => {

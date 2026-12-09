@@ -253,8 +253,9 @@
 			layout,
 			scope: 'cosmos',
 			frame,
-			relief: terrain ? reliefPaint(field, kit.palette.light) : null,
+			relief: terrain || nature ? reliefPaint(field, kit.palette.light) : null,
 			shade: 0.7,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples,
@@ -271,7 +272,7 @@
 		};
 		if (stampSphere && dem) {
 			const pen = scopeFrame('sphere').frame;
-			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
+			const relief = terrain || nature ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
 			paintCosmos(sphereSheet, data, {
 				year,
 				pal,
@@ -282,6 +283,7 @@
 				frame: pen,
 				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
 				shade: 0.7,
+			elevation: terrain,
 				rivers: false,
 				washes,
 				peoples,
@@ -295,7 +297,7 @@
 		}
 		if (stampSamhan && dem) {
 			const pen = scopeFrame('samhan').frame;
-			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
+			const relief = terrain || nature ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
 			paintCosmos(penSheet, data, {
 				year,
 				pal,
@@ -306,6 +308,7 @@
 				frame: pen,
 				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
 				shade: 0.7,
+			elevation: terrain,
 				rivers,
 				washes,
 				peoples,
@@ -604,7 +607,7 @@
 		 */
 		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
 		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
-		const relief = terrain ? reliefPaint(inset, kit.palette.light) : null;
+		const relief = terrain || nature ? reliefPaint(inset, kit.palette.light) : null;
 		const changed = paintCosmos(insetSheet, data, {
 			year,
 			pal,
@@ -615,6 +618,7 @@
 			frame,
 			relief,
 			shade: 0.7,
+			elevation: terrain,
 			rivers: rivers && outer === 'samhan',
 			washes,
 			peoples,
@@ -640,6 +644,7 @@
 					frame: win,
 					relief,
 					shade: 0.7,
+					elevation: terrain,
 					rivers,
 					washes,
 					peoples,

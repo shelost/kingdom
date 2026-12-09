@@ -1950,6 +1950,8 @@ export interface CosmosPaint {
 	relief?: ReliefLayers | null;
 	/** Hillshade strength: full on the flat map, softer on a lit mesh. */
 	shade?: number;
+	/** Elevation: the relief's height tint, hillshade and lift. Off keeps only its land cover (with `nature`). */
+	elevation?: boolean;
 	/** Samhan: the sheet's rivers. */
 	rivers?: boolean;
 	/**
@@ -1995,6 +1997,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		frame,
 		relief = null,
 		shade = 1,
+		elevation = true,
 		rivers = false,
 		washes = true,
 		peoples = true,
@@ -2022,6 +2025,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		light,
 		relief?.key ?? '',
 		shade,
+		elevation,
 		rivers,
 		washes,
 		peoples,
@@ -2250,7 +2254,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = light ? 0.9 : 0.8;
-		ctx.drawImage(relief.tint, 0, 0, w, h);
+		if (elevation) ctx.drawImage(relief.tint, 0, 0, w, h);
 		/** The land's own cover under the nations' colours: green where the forests stood, sand and mud on the shores. */
 		if (nature && relief.cover) {
 			ctx.globalAlpha = 1;
@@ -2461,7 +2465,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		}
 		if (washes && mythic && mythFade > 0.2) paintPathDots(ctx, layout);
 		/** The death disc's fill covers the tint. Lay the depth shade back on, outside the lens. */
-		if (relief && mythFade > 0.05) {
+		if (relief && elevation && mythFade > 0.05) {
 			toSheet(ctx, k);
 			ctx.save();
 			const hole = new Path2D();
@@ -2483,7 +2487,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		}
 	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */
-	if (relief && shade > 0) {
+	if (relief && elevation && shade > 0) {
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.save();
 		ctx.imageSmoothingEnabled = true;
@@ -2493,7 +2497,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.restore();
 	}
 	/** Higher ground lighter, over the nations' colours: the height of the land at a glance. */
-	if (relief?.lift) {
+	if (relief?.lift && elevation) {
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.save();
 		ctx.imageSmoothingEnabled = true;
