@@ -20,7 +20,7 @@
 		opacity = 1
 	}: {
 		/** Each wall's points on the ground, and the colours of its left and right sides walking first to last. */
-		walls: { pts: Vec3[]; left: string; right: string }[];
+		walls: { pts: Vec3[]; left: string; right: string; strength?: number[] }[];
 		height: number;
 		opacity?: number;
 	} = $props();
@@ -34,7 +34,9 @@
 			attribute float along;
 			attribute vec3 colorL;
 			attribute vec3 colorR;
+			attribute float strength;
 			uniform float height;
+			varying float vStrength;
 			varying float vRise;
 			varying float vAlong;
 			varying vec3 vL;
@@ -43,6 +45,7 @@
 			varying vec3 vView;
 			void main() {
 				vRise = rise;
+				vStrength = strength;
 				vAlong = along;
 				vL = colorL;
 				vR = colorR;
@@ -61,6 +64,7 @@
 			varying vec3 vR;
 			varying vec3 vNormal;
 			varying vec3 vView;
+			varying float vStrength;
 			void main() {
 				/* the face toward the right-hand side is the front: that side's kingdom colours it */
 				vec3 c = gl_FrontFacing ? vR : vL;
@@ -68,8 +72,11 @@
 				float rim = smoothstep(0.86, 0.97, vRise) * (1.0 - smoothstep(0.97, 1.0, vRise));
 				/* glass: one even sheet with a glancing sheen, no panes, so a frontier reads as one wall */
 				float glance = 1.0 - abs(dot(normalize(vNormal), normalize(vView)));
-				float a = 0.34 + foot * 0.4 + rim * 0.6 + glance * 0.15;
-				vec3 col = mix(c, vec3(1.0), rim * 0.45 + glance * 0.15);
+				/* round a fortress the glass thickens and its colour deepens: the line is held there */
+				float s = clamp(vStrength, 0.0, 1.0);
+				float a = 0.34 + foot * 0.4 + rim * 0.6 + glance * 0.15 + s * 0.35;
+				vec3 deep = c * c * 1.15;
+				vec3 col = mix(mix(c, deep, s * 0.7), vec3(1.0), (rim * 0.45 + glance * 0.15) * (1.0 - s * 0.6));
 				gl_FragColor = vec4(col, clamp(a, 0.0, 0.9) * opacity);
 			}
 		`,
@@ -95,6 +102,7 @@
 		const along = new Float32Array(quads * 4);
 		const cl = new Float32Array(quads * 4 * 3);
 		const cr = new Float32Array(quads * 4 * 3);
+		const st = new Float32Array(quads * 4);
 		const idx = new Uint32Array(quads * 6);
 		const L = new Color();
 		const R = new Color();
@@ -126,6 +134,7 @@
 					along[v] = u;
 					cl.set([L.r, L.g, L.b], v * 3);
 					cr.set([R.r, R.g, R.b], v * 3);
+					st[v] = w.strength?.[k % 2 ? i + 1 : i] ?? 0;
 				});
 				run += len;
 				const v = q * 4;
@@ -140,6 +149,7 @@
 		g.setAttribute('along', new BufferAttribute(along, 1));
 		g.setAttribute('colorL', new BufferAttribute(cl, 3));
 		g.setAttribute('colorR', new BufferAttribute(cr, 3));
+		g.setAttribute('strength', new BufferAttribute(st, 1));
 		g.setIndex(new BufferAttribute(idx, 1));
 		g.computeBoundingSphere();
 		return g;

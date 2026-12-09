@@ -1017,15 +1017,77 @@
 	const defences = $derived.by(() => {
 		if (!layersOn || !military?.lines) return [];
 		void closeOn;
+		setFishEye(fish);
+		const gateR = Math.max(kmWorld * 7, fitWidth * 0.0035);
 		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
-			const line = d.kind === 'ring' && d.ring ? ringLine(d.ring.at, d.ring.r) : d.line!;
-			const pts = alongGround(line, fitWidth * 0.0016, true);
-			const at = pts[Math.min(pts.length - 1, Math.floor(pts.length * (d.kind === 'ring' ? 0.25 : 0.5)))];
-			return { ...d, pts, at, color: DEFENCE_COLOR[d.side] };
+			const color = DEFENCE_COLOR[d.side];
+			const gates = (d.gates ?? []).map((g) => toMapWorld(...cosmosProject(g.at[0], g.at[1])));
+			const runs: Vec3[][] = [];
+			let run: Vec3[] = [];
+			const flush = () => {
+				if (run.length > 1) runs.push(run);
+				run = [];
+			};
+			const push = (p: Vec3) => {
+				/* a gate: the wall breaks round the pass it holds */
+				if (gates.some(([gx, gz]) => Math.hypot(p[0] - gx, p[2] - gz) < gateR)) return flush();
+				run.push(p);
+			};
+			if (d.kind === 'ring' && d.ring) for (const p of alongGround(ringLine(d.ring.at, d.ring.r), 0, false)) push(p);
+			else {
+				const line = d.line!;
+				for (let i = 0; i < line.length - 1; i++) {
+					/* a range is the wall here: nothing built */
+					if (line[i][2] === 'r') {
+						flush();
+						continue;
+					}
+					const seg = alongGround([line[i].slice(0, 2), line[i + 1].slice(0, 2)] as [number, number][], 0, false);
+					seg.forEach((p, k) => (k || !run.length ? push(p) : null));
+				}
+			}
+			flush();
+			const all = runs.flat();
+			const at = all[Math.min(all.length - 1, Math.floor(all.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? alongGround([d.line?.[0].slice(0, 2) as [number, number] ?? d.ring!.at], 0, false)[0];
+			return { ...d, runs, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
 		});
 	});
+	/** Every fort's place this year, on the world plane: the glass round them stands stronger. */
+	const fortSpots = $derived.by(() => {
+		if (!layersOn) return [];
+		setFishEye(fish);
+		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, year)).map((p) => {
+			const geo = PLACE_GEO[p.id];
+			return toMapWorld(...(geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y)));
+		});
+	});
+	const fortPull = (pts: Vec3[]) => {
+		const R = fitWidth * 0.022;
+		return pts.map((p) => {
+			let best = 0;
+			for (const [fx, fz] of fortSpots) {
+				const d = Math.hypot(p[0] - fx, p[2] - fz);
+				if (d < R) best = Math.max(best, (1 - d / R) ** 1.5);
+			}
+			return best;
+		});
+	};
+	/** The defence lines and the Western Wall as low glass, in the holder's colour. */
+	const defenceWalls = $derived.by(() => {
+		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
+		for (const d of defences) for (const pts of d.runs) out.push({ pts, left: d.color, right: d.color, strength: fortPull(pts) });
+		if (wall) {
+			const pts = wall.pts.map((p) => [p[0], p[1] - fitWidth * 0.0016, p[2]] as Vec3);
+			out.push({ pts, left: DEFENCE_COLOR.goguryeo, right: DEFENCE_COLOR.goguryeo, strength: fortPull(pts) });
+		}
+		return out;
+	});
+	/** With the forts shown in 3D, a fort's diorama is its sign: its name waits for a close view (a capital's never does). */
+	const fortQuiet = (id: string) => view3d && !closeLabels && !capitalIn(id, year);
 	/** A line's full name once the view is in; from afar only its rank, in the kingdom's colour (its name on hover). */
-	const defenceNames = $derived(kit.zoom.k > 2.2);
+	const defenceNames = $derived(kit.zoom.k > 6);
+	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
+	const closeLabels = $derived(kit.zoom.k > 5);
 	/** Political: a column of light in its realm's colour over each capital, fading into the sky. */
 	const capitalBeams = $derived.by(() => {
 		if (!layersOn || !nations || !cities) return [];
@@ -1072,7 +1134,7 @@
 	});
 	const econSize = $derived(fitWidth * 0.032 * nearK);
 	/** The resources speak by their floating models; their names come only once the view is close. */
-	const hubNames = $derived(kit.zoom.k > 3.2);
+	const hubNames = $derived(kit.zoom.k > 5);
 	/** A label over its sign: the sign's height above the ground. */
 	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
@@ -1139,7 +1201,7 @@
 		if (!layersOn) return [];
 		void closeOn;
 		setFishEye(fish);
-		const out: { pts: Vec3[]; left: string; right: string }[] = [];
+		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
 		for (const w of borderWallsAt(settled)) {
 			if (!w.pts.some(([x, y]) => inSheet(x, y))) continue;
 			/*
@@ -1153,7 +1215,7 @@
 			let wetLen = 0;
 			let last: [number, number] | null = null;
 			const flush = () => {
-				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right });
+				if (pts.length > 1) out.push({ pts, left: w.left, right: w.right, strength: fortPull(pts) });
 				pts = [];
 			};
 			const step = (x: number, y: number) => {
@@ -1555,13 +1617,14 @@
 			if (p.kind !== 'river' && !lord && (piled || !labels)) pin(at, `dot:${p.id}`, 12, 12, 0);
 			if (!labels || piled || lord) continue;
 			const fortRank = military?.forts && FORT_IDS.has(p.id) ? (FORT_RANK[p.id]?.rank ?? 3) : 0;
+			if (fortRank && fortQuiet(p.id)) continue;
 			if (fortRank) pin(at, p.id, fortRank === 1 ? 132 : 96, fortRank === 1 ? 24 : 20, fortRank === 1 ? 0 : 1);
 			else pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
-		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
+		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
-		for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
+		if (closeLabels) for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
 		if (hubNames) for (const h of hubs) pin(over(h.at, 1.6), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, 1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
@@ -1653,7 +1716,7 @@
 		tone="note"
 		size="xs"
 		moveDelay={0}
-		show={labels && room.has(`port:${p.id}`)}
+		show={labels && closeLabels && room.has(`port:${p.id}`)}
 		title={`${ko ? p.ko : p.en}\n\n${p.note}`}
 		onclick={p.placeId && onwiki ? () => onwiki(p.placeId!) : undefined}
 	>
@@ -1674,18 +1737,13 @@
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
 {/if}
+{#if defenceWalls.length}
+	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
+{/if}
 {#each defences as d (d.id)}
-	<MapLine
-		points={d.pts}
-		radius={lineW(d.depth === 1 ? 0.0036 : d.depth === 2 ? 0.003 : 0.0025)}
-		color={d.color}
-		edge={kit.palette.light ? '#2a1a12' : '#120c08'}
-		dash={d.kind === 'ring' ? 0 : lineW(0.02)}
-		duty={0.68}
-	/>
 	{#if labels}
-		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={d.note}>
-			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : ['', 'I', 'II', 'III'][d.depth]}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
+		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={`${ko ? d.ko : d.en}\n\n${d.note}`}>
+			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : d.depth}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -1809,7 +1867,7 @@
 			size="xs"
 			minor={!capitalIn(p.id, year)}
 			title={note ? `${name}\n\n${note}` : name}
-			show={labels && room.has(p.id) && !beginning}
+			show={labels && room.has(p.id) && !beginning && !(military?.forts && FORT_IDS.has(p.id) && fortQuiet(p.id))}
 			onclick={p.kind === 'river' ? undefined : () => openPlace(p)}
 		>
 			{#if p.kind === 'river'}
@@ -1889,14 +1947,13 @@
 {/each}
 
 {#each passes as q (q.id)}
-	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={room.has(`pass:${q.id}`)} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
+	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={closeLabels && room.has(`pass:${q.id}`)} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
 		<span class="place pass {q.kind}" class:warned={!!q.warned}><i></i>{ko ? q.ko : q.en}</span>
 	</KitLabel>
 {/each}
 
 {#if wall}
-	<MapLine points={wall.pts} radius={lineW(0.0026)} color={kit.palette.light ? '#5b4a3a' : '#d8c7a6'} edge={kit.palette.light ? '#2a2018' : '#7a6650'} />
-	{#if labels}
+	{#if labels && closeLabels}
 		<KitLabel at={wall.label} tone="note" size="xs" moveDelay={0} onclick={onwiki ? () => onwiki(WESTERN_WALL.wiki) : undefined}>
 			<span class="wall-name"><i></i>{ko ? WESTERN_WALL.ko : WESTERN_WALL.en}</span>
 		</KitLabel>
@@ -1905,7 +1962,7 @@
 
 {#each routes as r (r.id)}
 	<MapLine points={r.pts} radius={lineW(r.river ? 0.0016 : 0.0024)} color={r.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(r.river ? 0.008 : 0.014)} duty={0.45} flow={0.8} />
-	{#if labels}
+	{#if labels && closeLabels}
 		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
 			<span class="route-name" style:--rc={r.color}
 				>{ko ? r.ko : r.en}{#if r.goods && kit.zoom.k > 1.6}<small class="route-goods">{ko ? r.goods.ko : r.goods.en}</small>{/if}</span

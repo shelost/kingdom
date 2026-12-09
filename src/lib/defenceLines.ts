@@ -19,6 +19,10 @@
  *   Baekgang (the river mouth) against Tang (record). Hwangsanbeol, where Gyebaek's five thousand
  *   stood in 660 (record), is drawn as the second line. Sabi's Naseong, its outer wall, is record.
  * The exact courses between the named forts are the chronicle's placement.
+ *
+ * A line is not one wall. Where it runs along a mountain range the range is the wall, and nothing is
+ * built (a point marked 'r' begins such a stretch). Where a road crosses it, a pass is the gate the
+ * line exists to hold: the wall breaks there, and the pass's own mark stands in the gap.
  */
 export type DefenceLine = {
 	id: string;
@@ -30,8 +34,10 @@ export type DefenceLine = {
 	ko: string;
 	from: number;
 	to: number;
-	/** lon/lat; a ring's is its centre and radius in degrees */
-	line?: [number, number][];
+	/** lon/lat; a point with 'r' begins a stretch where a mountain range is the wall. A ring's is its centre and radius in degrees */
+	line?: ([number, number] | [number, number, 'r'])[];
+	/** Passes and fords the line is there to hold: the wall breaks round each. */
+	gates?: { en: string; ko: string; at: [number, number] }[];
 	ring?: { at: [number, number]; r: number };
 	note: string;
 };
@@ -58,12 +64,13 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[123.9, 41.9],
 			[123.6, 41.75],
 			[123.17, 41.27],
-			[122.78, 40.9],
-			[122.36, 40.4],
-			[121.95, 39.6],
+			[122.78, 40.9, 'r'],
+			[122.36, 40.4, 'r'],
+			[121.95, 39.6, 'r'],
 			[121.9, 39.25]
 		],
-		note: 'Buyeo Fortress to Bisa: the forts Tang had to take one by one in 645 (record).'
+		gates: [{ en: 'Yodong crossing', ko: '요동 나루', at: [123.0, 41.15] }],
+		note: 'Buyeo Fortress to Bisa (south of Ansi the Qianshan range is the wall): the forts Tang had to take one by one in 645 (record).'
 	},
 	{
 		id: 'gog-amnok',
@@ -82,6 +89,7 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[124.5, 40.2],
 			[124.2, 39.85]
 		],
+		gates: [{ en: 'Amnok crossing', ko: '압록 나루', at: [124.45, 40.15] }],
 		note: 'Gungnae, Ogol and Bakjak, the forts on the Amnok road (record as forts; the line is ours).'
 	},
 	{
@@ -97,9 +105,11 @@ export const DEFENCE_LINES: DefenceLine[] = [
 			[125.2, 39.55],
 			[125.6, 39.62],
 			[126.1, 39.75],
-			[126.7, 39.95]
+			[126.7, 39.95, 'r'],
+			[127.2, 40.2]
 		],
-		note: 'The Cheongcheon, where Eulji Mundeok destroyed Sui’s army in 612 (record).'
+		gates: [{ en: 'Salsu crossing', ko: '살수 나루', at: [125.7, 39.65] }],
+		note: 'The Cheongcheon, running east into the Myohyang range, where Eulji Mundeok destroyed Sui’s army in 612 (record).'
 	},
 	{
 		id: 'gog-pyongyang',
@@ -123,12 +133,13 @@ export const DEFENCE_LINES: DefenceLine[] = [
 		from: 562,
 		to: 642,
 		line: [
-			[128.05, 36.45],
+			[128.05, 36.45, 'r'],
 			[127.95, 36.05],
 			[128.17, 35.57],
 			[128.15, 35.2]
 		],
-		note: 'Silla’s western gate against Baekje until it fell in 642 (record).'
+		gates: [{ en: 'Daeya gate', ko: '대야 관문', at: [128.12, 35.62] }],
+		note: 'The Sobaek range, then Daeya: Silla’s western gate against Baekje until it fell in 642 (record).'
 	},
 	{
 		id: 'silla-apryang',
@@ -169,11 +180,15 @@ export const DEFENCE_LINES: DefenceLine[] = [
 		from: 538,
 		to: 660,
 		line: [
-			[127.6, 36.65],
+			[127.6, 36.65, 'r'],
 			[127.48, 36.3],
 			[127.42, 36.0],
 			[127.1, 35.85],
 			[126.7, 36.0]
+		],
+		gates: [
+			{ en: 'Tanhyeon', ko: '탄현', at: [127.46, 36.2] },
+			{ en: 'Baekgang', ko: '백강', at: [126.75, 36.0] }
 		],
 		note: 'Seongchung’s two gates: the pass against Silla, the river mouth against Tang (record, 656).'
 	},

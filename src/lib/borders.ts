@@ -2212,6 +2212,8 @@ const wallsCache = new Map<number, BorderWall[]>();
  * people's ground (TRIBE_LANDS): no seams inside a league or between castle lords, no coast, and China
  * against China is one wash, not a wall.
  */
+const WALLED_TRIBES = new Set(['xianbei', 'khitan']);
+
 export function borderWallsAt(year: number): BorderWall[] {
 	const settled = settledYear(year);
 	const hit = wallsCache.get(settled);
@@ -2254,7 +2256,8 @@ export function borderWallsAt(year: number): BorderWall[] {
 				const ox = m[0] + (dx / len) * 8;
 				const oy = m[1] + (dy / len) * 8;
 				const tribe = lands.find((t) => insideRing(t.pts, ox, oy));
-				if (!tribe) continue;
+				/* only the steppe frontier was walled (the Liao, against Xianbei and Khitan); the Malgal forests to the east were not */
+				if (!tribe || !WALLED_TRIBES.has(tribe.id)) continue;
 				theirs = tribe.color;
 			}
 			/* on the sheet y runs down, so a positive cross is the right hand */
