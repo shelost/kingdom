@@ -8,6 +8,7 @@
 	import { T, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
+	import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 	import { cosmosProject, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
 	import { snowCover, type Season } from '$lib/worldRelief';
@@ -34,10 +35,41 @@
 		season?: Season;
 	} = $props();
 
-	const pineGeo = new THREE.ConeGeometry(0.32, 1, 6, 1).translate(0, 0.5, 0);
-	const leafGeo = new THREE.IcosahedronGeometry(0.4, 0).translate(0, 0.55, 0);
-	const pineMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true });
-	const leafMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true });
+	/**
+	 * The trees, as a toy maker would carve them: a pine is three tiers of cone on a short trunk; a
+	 * broadleaf is a trunk under a cluster of three round crowns. The trunk is painted dark into the
+	 * mesh, the crown white, so each tree's own colour (set per instance) tints only the leaves well.
+	 */
+	const tinted = (g: THREE.BufferGeometry, hex: string) => {
+		const out = g.index ? g.toNonIndexed() : g;
+		if (out !== g) g.dispose();
+		const c = new THREE.Color(hex);
+		const n = out.getAttribute('position').count;
+		const col = new Float32Array(n * 3);
+		for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+		out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+		out.deleteAttribute('uv');
+		return out;
+	};
+	const TRUNK = '#5a4636';
+	const pineGeo = mergeGeometries([
+		tinted(new THREE.CylinderGeometry(0.05, 0.07, 0.22, 5).translate(0, 0.11, 0), TRUNK),
+		tinted(new THREE.ConeGeometry(0.36, 0.46, 7).translate(0, 0.38, 0), '#ffffff'),
+		tinted(new THREE.ConeGeometry(0.29, 0.4, 7).translate(0, 0.62, 0), '#ffffff'),
+		tinted(new THREE.ConeGeometry(0.2, 0.34, 7).translate(0, 0.84, 0), '#ffffff')
+	])!;
+	pineGeo.computeVertexNormals();
+	const leafGeo = mergeGeometries([
+		tinted(new THREE.CylinderGeometry(0.05, 0.075, 0.34, 5).translate(0, 0.17, 0), TRUNK),
+		tinted(new THREE.IcosahedronGeometry(0.3, 1).translate(0, 0.56, 0), '#ffffff'),
+		tinted(new THREE.IcosahedronGeometry(0.22, 1).translate(0.2, 0.46, 0.06), '#ffffff'),
+		tinted(new THREE.IcosahedronGeometry(0.21, 1).translate(-0.16, 0.48, -0.12), '#ffffff')
+	])!;
+	leafGeo.computeVertexNormals();
+	const pineMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
+	const leafMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
+	/** Trees per wood's own count: a wood should read as a wood, not a scatter. */
+	const DENSITY = 4;
 	const { invalidate } = useThrelte();
 	onDestroy(() => {
 		pineGeo.dispose();
@@ -54,7 +86,7 @@
 			let seed = [...w.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483647, 11) || 7;
 			const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 			const share = w.kind === 'pine' ? 0.8 : w.kind === 'broad' ? 0.1 : 0.45;
-			for (let k = 0; k < w.count; k++) {
+			for (let k = 0; k < w.count * DENSITY; k++) {
 				const a = rnd() * Math.PI * 2;
 				const d = Math.sqrt(rnd()) * w.r;
 				const lat = w.lat + Math.sin(a) * d;

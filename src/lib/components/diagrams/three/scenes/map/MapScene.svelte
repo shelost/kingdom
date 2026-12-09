@@ -55,6 +55,7 @@
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
 	import CapitalBeams from './CapitalBeams.svelte';
+	import ClanPlaques from './ClanPlaques.svelte';
 	import { DEFENCE_COLOR, DEFENCE_LINES, ringLine } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
 	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
@@ -1490,7 +1491,7 @@
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
 	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
 	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
-	const forestSize = $derived(fitWidth * 0.011 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
+	const forestSize = $derived(fitWidth * 0.0085 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1573,6 +1574,15 @@
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.005) }));
 	});
+	/** In 3D the clans' seats float as plaques over their ground. */
+	const clanPlaques = $derived(
+		districts
+			.filter((t) => t.clan)
+			.map((t) => {
+				const [wx, , wz] = t.at;
+				return { key: t.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, hanja: t.hanja, color: mapColor(t.polity, 'near'), title: t.note };
+			})
+	);
 	/** Castle lords still holding their own town. One name per lord, seated on his own land. */
 	const hojok = $derived.by(() => {
 		setFishEye(fish);
@@ -1904,8 +1914,11 @@
 	</KitLabel>
 {/each}
 
+{#if view3d && clanPlaques.length}
+	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * nearK ** 0.6} />
+{/if}
 {#each districts as t (t.id)}
-	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn}>
+	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn && !(view3d && t.clan)}>
 		{#if t.clan}
 			<!-- a great clan's home: its name in its own characters, written down, as on a seal -->
 			<span class="clan-seat" title="{ko ? t.ko : t.en}: {t.note}">{t.hanja}</span>
@@ -1961,11 +1974,13 @@
 {/if}
 
 {#each routes as r (r.id)}
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.0016 : 0.0024)} color={r.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(r.river ? 0.008 : 0.014)} duty={0.45} flow={0.8} />
+	<!-- a road of light: one solid line, and pulses of white running along it the way the goods went -->
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0012 : 0.0017)} color={r.color} opacity={0.85} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0021 : 0.003)} color="#fffaf0" dash={lineW(0.08)} duty={0.1} flow={0.55} />
 	{#if labels && closeLabels}
 		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
 			<span class="route-name" style:--rc={r.color}
-				>{ko ? r.ko : r.en}{#if r.goods && kit.zoom.k > 1.6}<small class="route-goods">{ko ? r.goods.ko : r.goods.en}</small>{/if}</span
+				>{ko ? r.ko : r.en}</span
 			>
 		</KitLabel>
 	{/if}
