@@ -96,13 +96,13 @@ export const HUBS: Hub[] = [
 		kind: 'gold',
 		en: 'Gyeongju goldsmiths',
 		ko: '경주 금공방',
-		lon: 129.21,
-		lat: 35.84,
+		lon: 129.13,
+		lat: 35.9,
 		side: 'silla',
 		from: 400,
 		to: 900,
 		sure: 'record',
-		note: 'The gold crowns, belts and ear-rings of the Hwangnam and Cheonma tombs (RECORD, dug). Where the gold came from is not known: panned in the rivers, bought, or sent as tribute.'
+		note: 'The gold crowns, belts and ear-rings of the Hwangnam and Cheonma tombs (RECORD, dug). Where the gold came from is not known: panned in the rivers, bought, or sent as tribute. The sign stands a little north-west of the city so Gyerim’s wood shows beside it.'
 	},
 	/* —— timber —— */
 	{
