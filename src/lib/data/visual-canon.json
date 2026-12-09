@@ -2942,11 +2942,11 @@
 		}
 	},
 	"ships": {
-		"common": "SHIPS: copy the attached ship board for each kingdom exactly (hull shape, mast count, sail colour and battens) and keep that same ship in every still of the scene. Boards are design only: ignore their bright daylight sky and calm sea, repaint the ship in the scene light. 7th-century timber ships only, never European hulls, cannon or funnels. TRUE SCALE (real 7th-century measures; a man is 1.65 m): ships are drawn life-size against their crews and against each other, never toy boats with giant men. A man standing on deck is about 1/15 the length of a 24 m warship and 1/20 of a 35 m tower-ship; a deck bulwark reaches his chest; the waterline is two men's height below a warship deck. Dozens of men fit along one side of a warship, each one small against the hull, masts four or five men tall. When two kingdoms' ships share a frame, keep their real length ratio.",
+		"common": "SHIPS: copy the attached ship board for each kingdom exactly (hull shape, mast count, sail colour and battens) and keep that same ship in every still of the scene. Boards are design only: ignore their bright daylight sky and calm sea, repaint the ship in the scene light. 7th-century timber ships only, never European hulls, cannon or funnels. TRUE SCALE (real 7th-century measures; a man is 1.65 m): ships are drawn life-size against their crews and against each other, never toy boats with giant men. A man standing on deck is about 1/15 the length of a 25 m warship and 1/30 of a 54 m Tang tower-ship; a deck bulwark reaches his chest; the waterline is two men's height below a warship deck. Dozens of men fit along one side of a warship, each one small against the hull, masts four or five men tall. When two kingdoms' ships share a frame, keep their real length ratio.",
 		"kingdoms": {
 			"goguryeo": {
 				"board": "/ship_goguryeo.png",
-				"text": "Goguryeo warship: long high-sided timber hull with an oar-port gallery along the side, raised stern castle, three masts with cream battened sails, red Goguryeo banners at the stern. Size: about 25 m long and 6 m wide, deck about 2.5 m above the water, stern castle two storeys, about sixty men aboard; a little shorter and lower than a Tang tower-ship, about the size of a Tang ordinary warship."
+				"text": "Goguryeo warship: long high-sided timber hull with an oar-port gallery along the side, raised stern castle, three masts with cream battened sails, red Goguryeo banners at the stern. Size: about 25 m long and 6 m wide, deck about 2.5 m above the water, a one-storey stern castle of red posts under grey tile (never two storeys: only Tang builds higher), about sixty men aboard; half the length of a Tang tower-ship and shorter than a Tang ordinary warship."
 			},
 			"silla": {
 				"board": "/ship_silla.png",
@@ -2954,11 +2954,11 @@
 			},
 			"baekje": {
 				"board": "/ship_baekje.png",
-				"text": "Baekje ship: the largest and most ornate of Samhan's: an elegant golden-timber hull with a high upswept prow under a gilt phoenix, a vermilion band of gilt lotus roundels down both sides, a gilt-posted red rail, a two-storey red stern pavilion under grey tile with gilt chimi, a gilt parasol on deck, two great cream battened sails and a yellow foresail, yellow pennants and banners. Size: about 28 m long and 6.4 m wide, about eighty men; second only to the Tang tower-ship."
+				"text": "Baekje ship: the largest and most ornate of Samhan's: an elegant golden-timber hull with a high upswept prow under a gilt phoenix, a vermilion band of gilt lotus roundels down both sides, a gilt-posted red rail, a one-storey red stern pavilion under grey tile with gilt chimi and a balustraded veranda, a gilt parasol on deck, two great cream battened sails and a yellow foresail, yellow pennants and banners. Size: about 28 m long and 6.8 m wide, about eighty men; the largest Samhan hull, still half the length of the Tang tower-ship."
 			},
 			"tang": {
 				"board": "/ship_tang.png",
-				"text": "Tang louchuan tower-ship: huge dark timber hull with a multi-storey deck castle, two or three masts of deep red battened sails, the largest ship on any sea. Size: the flagship tower-ship is about 35 m long and 8–9 m wide, deck about 3 m above the water, its three-storey castle rising about 12 m (seven men tall), up to two hundred men aboard; the ordinary Tang warship is about 24 m long with forty to ninety men, its deck a man's height higher than any Yamato or Baekje boat. Its broadside looks like a city wall."
+				"text": "Tang louchuan tower-ship: a huge dark timber hull carrying a fort of three fighting storeys, each set in from the one below with plank walls, crossbow windows, spear holes and a crenellated parapet, a stone-thrower and a tiled command hall on top, flags at every corner, three masts of deep red battened sails; by far the largest ship on any sea. Size: the tower-ship is about 54 m long and 13 m wide, deck about 3 m above the water, its top deck about 12 m over the water, several hundred men aboard; the ordinary Tang fighting ship is about 32 m long with about a hundred and fifty men, one fighting storey amidships, its deck a man's height higher than any Yamato or Baekje boat. Its broadside looks like a city wall."
 			},
 			"yamato": {
 				"board": "/ship_yamato.png",

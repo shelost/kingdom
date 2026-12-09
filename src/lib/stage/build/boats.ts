@@ -230,7 +230,8 @@ function lappedHull(p: Parts, h: HullSpec): void {
 	const N = 48;
 	const lapH = h.strake ?? 0.42;
 	const NS = Math.max(3, Math.round(((h.D + h.draft) * 0.95) / lapH));
-	const lap = Math.min(0.05, lapH * 0.1);
+	const lap = Math.min(0.07, lapH * 0.16);
+	const mid = station(h, 0.5);
 	const wet = col('#3e3a2a');
 	const tint = new Map<string, THREE.Color>();
 	const key = (x: number, y: number, z: number) => `${Math.round(x * 400)},${Math.round(y * 400)},${Math.round(z * 400)}`;
@@ -250,17 +251,19 @@ function lappedHull(p: Parts, h: HullSpec): void {
 		const strake = (k: number, s: number) => {
 			const fTop = (k * F_CHINE) / NS;
 			const fBot = ((k + 1) * F_CHINE) / NS;
+			// a strake keeps its paint from stem to stern: the band follows the sheer, as the plank does
 			const [, dm] = sideShape((fTop + fBot) / 2);
 			FLAT = true;
-			const ground = h.paint(u, yt - (yt - yb) * dm).clone();
+			const ground = h.paint(0.5, mid.yt - (mid.yt - mid.yb) * dm).clone();
 			FLAT = false;
 			const board = Math.floor((u * h.L + k * 1.7) / 4.5);
-			ground.multiplyScalar(1 + ((((k * 7919 + board * 104729) % 17) + 17) % 17) / 17 * 0.2 - 0.1);
+			ground.multiplyScalar(1 + ((((k * 7919 + board * 104729) % 17) + 17) % 17) / 17 * 0.26 - 0.13);
 			const ends: [number, number][] = s > 0 ? [[fTop, 0], [fBot, lap]] : [[fBot, lap], [fTop, 0]];
 			for (const [f, off] of ends) {
 				const [xs, dep] = sideShape(f);
 				const y = yt - (yt - yb) * dep;
-				c.copy(ground);
+				// under the lap of the strake above, a plank is in shadow and holds the damp
+				c.copy(ground).multiplyScalar(off ? 1.06 : 0.66);
 				if (y < 0.3) c.lerp(wet, 0.6 * (1 - Math.max(0, y) / 0.3));
 				if (y < 0.02) c.set('#2e2620');
 				put(s * (b * xs + off), y, c);
@@ -987,8 +990,8 @@ function hatch(p: Parts, x: number, y: number, z: number, w: number, d: number):
 }
 
 /** Figures round the edge of a deck, facing out over its parapet. */
-function ring(role: Role, dress: Dress, w: number, d: number, x: number, y: number, z: number, n: number): [Role, Dress, number, number, number, number][] {
-	const out: [Role, Dress, number, number, number, number][] = [];
+function ring(role: Role, dress: Dress, w: number, d: number, x: number, y: number, z: number, n: number): [Role, Dress, number, number, number, number, string?][] {
+	const out: [Role, Dress, number, number, number, number, string?][] = [];
 	const per = 2 * (w + d);
 	for (let i = 0; i < n; i++) {
 		let s = ((i + 0.5) / n) * per;
@@ -996,7 +999,7 @@ function ring(role: Role, dress: Dress, w: number, d: number, x: number, y: numb
 			const len = f.tx ? w : d;
 			if (s < len) {
 				const t = -f.len / 2 + (s / len) * f.len;
-				out.push([role, dress, f.cx + f.tx * t, y, f.cz + f.tz * t, Math.atan2(f.nx, f.nz)]);
+				out.push([role, dress, f.cx + f.tx * t, y, f.cz + f.tz * t, Math.atan2(f.nx, f.nz), dress === 'tang' ? '#a8321f' : undefined]);
 				break;
 			}
 			s -= len;
@@ -1314,7 +1317,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		// the louchuan: by far the greatest hull on the sea, three fighting storeys over a broad barge
 		const L = 54;
 		const B = 13;
-		const h: HullSpec = { L, B, D: 4.4, draft: 2.6, sheerBow: 1.6, sheerStern: 1.2, bowW: 0.78, sternW: 0.86, bowRake: 3, sternRake: 2, bulwark: 1.2, strake: 0.46, deck: '#7a5a3e', rail: '#3a2618', paint: strakes('#5e3e28', '#3e2818', { L, strake: 0.46 }) };
+		const h: HullSpec = { L, B, D: 4.4, draft: 2.6, sheerBow: 1.6, sheerStern: 1.2, bowW: 0.78, sternW: 0.86, bowRake: 3, sternRake: 2, bulwark: 1.2, strake: 0.46, deck: '#7a5a3e', rail: '#7a1a14', lacquer: true, paint: strakes('#5e3e28', '#3e2818', { L, strake: 0.46, band: ['#7a1a14', 4.05] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
 		const d = deckAt(h, 0.45);
@@ -1358,7 +1361,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		// the fighting ship (鬥艦): a parapet on the bulwark with the oars under it, and inboard a fighting deck with a parapet of its own
 		const L = 32;
 		const B = 8;
-		const h: HullSpec = { L, B, D: 3.1, draft: 1.7, sheerBow: 1.2, sheerStern: 1.4, bowW: 0.6, sternW: 0.8, bowRake: 2, sternRake: 1.4, bulwark: 1.1, deck: '#7a5a3e', rail: '#3a2618', paint: strakes('#5e3e28', '#3e2818', { L }) };
+		const h: HullSpec = { L, B, D: 3.1, draft: 1.7, sheerBow: 1.2, sheerStern: 1.4, bowW: 0.6, sternW: 0.8, bowRake: 2, sternRake: 1.4, bulwark: 1.1, deck: '#7a5a3e', rail: '#7a1a14', lacquer: true, paint: strakes('#5e3e28', '#3e2818', { L, band: ['#7a1a14', 2.8] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
 		const d = deckAt(h, 0.4);
@@ -1386,7 +1389,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	if (kind === 'goguryeo') {
 		const L = 25;
 		const B = 6;
-		const h: HullSpec = { L, B, D: 2.5, draft: 1.3, sheerBow: 0.9, sheerStern: 1.6, bowW: 0.48, sternW: 0.8, bowRake: 1.8, sternRake: 1.1, bulwark: 0.95, deck: '#a07a52', rail: '#5a3820', paint: strakes('#9a643a', '#6a4024', { L }) };
+		const h: HullSpec = { L, B, D: 2.5, draft: 1.3, sheerBow: 0.9, sheerStern: 1.6, bowW: 0.48, sternW: 0.8, bowRake: 1.8, sternRake: 1.1, bulwark: 0.95, deck: '#a07a52', rail: '#7a1a14', lacquer: true, paint: strakes('#9a643a', '#6a4024', { L, band: ['#2a2420', 2.25] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
 		const d = deckAt(h, 0.14);
@@ -1415,7 +1418,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	if (kind === 'silla') {
 		const L = 20;
 		const B = 5;
-		const h: HullSpec = { L, B, D: 2, draft: 1.1, sheerBow: 0.8, sheerStern: 1.1, bowW: 0.5, sternW: 0.72, bowRake: 1.3, sternRake: 0.9, bulwark: 0.8, deck: '#c9a476', rail: '#6a4a2c', paint: strakes('#bd8f5c', '#8a6238', { L }) };
+		const h: HullSpec = { L, B, D: 2, draft: 1.1, sheerBow: 0.8, sheerStern: 1.1, bowW: 0.5, sternW: 0.72, bowRake: 1.3, sternRake: 0.9, bulwark: 0.8, deck: '#c9a476', rail: '#24477f', lacquer: true, paint: strakes('#bd8f5c', '#8a6238', { L, band: ['#e9dfc8', 1.75] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
 		pavilion(p, 3, 3.6, 1.75, 0, deckAt(h, 0.33), -3.4, SILLA_HALL);
@@ -1484,8 +1487,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		sail(p, { z: 13, foot: deckAt(h, 0.96) + 0.9, height: 5.2, width: 1.9, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.96) });
 		pennant(p, 0, deckAt(h, 0.64) + 15, 4, 5, '#e2bd4e');
 		pennant(p, 0, deckAt(h, 0.87) + 9.8, 10.5, 3.6, '#e2bd4e');
-		banner(p, 2.1, sheer(h, 0.01), -13.6, 6.4, '#d9b13a');
-		banner(p, -2.1, sheer(h, 0.01), -13.6, 6.4, '#d9b13a');
+		banner(p, 1.3, sheer(h, 0), -15, 6.4, '#d9b13a');
+		banner(p, -1.3, sheer(h, 0), -15, 6.4, '#d9b13a');
 		crew(p, [
 			['man', 'baekje', 2.4, deckAt(h, 0.6), 2.8, 1.57],
 			['man', 'baekje', 1.8, deckAt(h, 0.74), 6.8, 1.2],
