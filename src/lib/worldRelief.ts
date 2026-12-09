@@ -521,7 +521,7 @@ type RiverCourse = {
 	/** water surface, metres, per point */
 	level: number[];
 };
-let courses: { rivers: RiverCourse[]; seg: Int32Array; owner: Int16Array; x: number; y: number; w: number; h: number } | null = null;
+let courses: { rivers: RiverCourse[]; rasters: Raster[] } | null = null;
 let coursesFor: WorldDem | null = null;
 /** Sheet units per cell of the field being built; a coarse field's valleys widen so a river is a valley, not a row of pits. */
 let carveCell = 0;
@@ -588,13 +588,31 @@ function riverCourses(dem: WorldDem) {
 		r.level[n - 1] = end;
 		for (let k = n - 2; k >= 0; k--) r.level[k] = Math.max(r.level[k], r.level[k + 1]);
 	}
-	/* The lookup raster: each cell keeps the course segment nearest it, within a bank's reach. */
+	/*
+	 * The lookup rasters: each cell keeps the course segment nearest it, within a bank's reach. The rivers
+	 * of the peninsula share one fine raster; a river of the far north (the Amur, a thousand units away across
+	 * empty ground) gets its own coarse one, or the box that holds them both would be ten million cells.
+	 */
+	const far = (r: RiverCourse) => r.pts.every(([, y]) => y < MAP_TERRAIN.y);
+	const rasters = [
+		rasterOf(rivers, rivers.map((_, i) => i).filter((i) => !far(rivers[i])), RV_STEP),
+		rasterOf(rivers, rivers.map((_, i) => i).filter((i) => far(rivers[i])), RV_STEP * 4)
+	].filter((r): r is Raster => r !== null);
+	coursesFor = dem;
+	return (courses = { rivers, rasters });
+}
+
+type Raster = { seg: Int32Array; owner: Int16Array; x: number; y: number; w: number; h: number; step: number };
+
+/** The rivers `members` (indices into `rivers`) on a raster of `step` sheet units a cell; null with none. */
+function rasterOf(rivers: RiverCourse[], members: number[], step: number): Raster | null {
+	if (!members.length) return null;
 	let x0 = Infinity;
 	let y0 = Infinity;
 	let x1 = -Infinity;
 	let y1 = -Infinity;
-	for (const r of rivers)
-		for (const [x, y] of r.pts) {
+	for (const ri of members)
+		for (const [x, y] of rivers[ri].pts) {
 			x0 = Math.min(x0, x);
 			y0 = Math.min(y0, y);
 			x1 = Math.max(x1, x);
@@ -602,26 +620,27 @@ function riverCourses(dem: WorldDem) {
 		}
 	x0 -= RV_REACH + 1;
 	y0 -= RV_REACH + 1;
-	const w = Math.ceil((x1 + RV_REACH + 1 - x0) / RV_STEP);
-	const h = Math.ceil((y1 + RV_REACH + 1 - y0) / RV_STEP);
+	const w = Math.ceil((x1 + RV_REACH + 1 - x0) / step);
+	const h = Math.ceil((y1 + RV_REACH + 1 - y0) / step);
 	const seg = new Int32Array(w * h).fill(-1);
 	const owner = new Int16Array(w * h).fill(-1);
 	const best = new Float32Array(w * h).fill(Infinity);
-	const R = Math.ceil(RV_REACH / RV_STEP);
-	rivers.forEach((r, ri) => {
+	const R = Math.ceil(RV_REACH / step);
+	for (const ri of members) {
+		const r = rivers[ri];
 		for (let k = 0; k < r.pts.length - 1; k++) {
 			const [ax, ay] = r.pts[k];
 			const [bx, by] = r.pts[k + 1];
 			const len = Math.hypot(bx - ax, by - ay);
-			const steps = Math.max(1, Math.ceil(len / (RV_STEP * 2)));
+			const steps = Math.max(1, Math.ceil(len / (step * 2)));
 			for (let s = 0; s <= steps; s++) {
 				const cx = ax + ((bx - ax) * s) / steps;
 				const cy = ay + ((by - ay) * s) / steps;
-				const ci = Math.round((cx - x0) / RV_STEP);
-				const cj = Math.round((cy - y0) / RV_STEP);
+				const ci = Math.round((cx - x0) / step);
+				const cj = Math.round((cy - y0) / step);
 				for (let j = Math.max(0, cj - R); j <= Math.min(h - 1, cj + R); j++)
 					for (let i = Math.max(0, ci - R); i <= Math.min(w - 1, ci + R); i++) {
-						const d = Math.hypot(x0 + i * RV_STEP - cx, y0 + j * RV_STEP - cy);
+						const d = Math.hypot(x0 + i * step - cx, y0 + j * step - cy);
 						const q = j * w + i;
 						if (d < best[q] && d <= RV_REACH) {
 							best[q] = d;
@@ -631,9 +650,8 @@ function riverCourses(dem: WorldDem) {
 					}
 			}
 		}
-	});
-	coursesFor = dem;
-	return (courses = { rivers, seg, owner, x: x0, y: y0, w, h });
+	}
+	return { seg, owner, x: x0, y: y0, w, h, step };
 }
 
 /** Nearest point of one river's course to (fx, fy) around segment `k`: distance, and the share along that segment. */
@@ -655,13 +673,19 @@ function nearOnCourse(r: RiverCourse, k: number, fx: number, fy: number): { d: n
 /** The river's water surface and the ground beside it: the channel at the surface, the banks climbing to the land. */
 function carveRiver(dem: WorldDem, fx: number, fy: number, metres: number): number {
 	const c = courses && coursesFor === dem ? courses : riverCourses(dem);
-	const i = Math.round((fx - c.x) / RV_STEP);
-	const j = Math.round((fy - c.y) / RV_STEP);
-	if (i < 0 || j < 0 || i >= c.w || j >= c.h) return metres;
-	const q = j * c.w + i;
-	const k = c.seg[q];
-	if (k < 0) return metres;
-	const r = c.rivers[c.owner[q]];
+	let k = -1;
+	let r: RiverCourse | null = null;
+	for (const m of c.rasters) {
+		const i = Math.round((fx - m.x) / m.step);
+		const j = Math.round((fy - m.y) / m.step);
+		if (i < 0 || j < 0 || i >= m.w || j >= m.h) continue;
+		const q = j * m.w + i;
+		if (m.seg[q] < 0) continue;
+		k = m.seg[q];
+		r = c.rivers[m.owner[q]];
+		break;
+	}
+	if (!r) return metres;
 	const near = nearOnCourse(r, k, fx, fy);
 	const t = r.t[near.k] + (r.t[near.k + 1] - r.t[near.k]) * near.u;
 	const level = r.level[near.k] + (r.level[near.k + 1] - r.level[near.k]) * near.u;
@@ -1621,10 +1645,11 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 			const shadeAmp = abyss ? 1 : 1 - 0.7 * west;
 			const s = (-gx * SUN[0] - gy * SUN[1] + SUN[2]) / len - flat;
 			if (s < 0) {
-				si.data[o + 3] = Math.min(1, -s * 1.9) * (light ? 150 : 190) * shadeAmp;
+				/* Heewon, 2026-12-09: the shadows had too much contrast at every zoom; softer and capped lower */
+				si.data[o + 3] = Math.min(1, -s * 1.4) * (light ? 100 : 120) * shadeAmp;
 			} else {
 				si.data[o] = si.data[o + 1] = si.data[o + 2] = 255;
-				si.data[o + 3] = Math.min(1, s * 2.2) * (light ? 120 : 70) * shadeAmp;
+				si.data[o + 3] = Math.min(1, s * 1.8) * (light ? 90 : 55) * shadeAmp;
 			}
 			if (v > 0 && west > 0.05) {
 				ti.data[o + 3] *= 1 - 0.45 * west;

@@ -101,38 +101,40 @@ export const POLITIES: Record<PolityId, { label: string; korean: string; color: 
 };
 
 /** The Chinese frontier changes dynasty, not colour. */
-const CHINA_ERAS: [number, string, string][] = [
-	[-999, 'Yan', '연'],
-	[-222, 'Qin', '진'],
-	[-206, 'Han', '한'],
-	[220, 'Wei', '위'],
-	[266, 'Jin', '진'],
-	[337, 'Former Yan', '전연'],
-	[370, 'Former Qin', '전진'],
-	[384, 'Later Yan', '후연'],
-	[409, 'Northern Yan', '북연'],
-	[436, 'Northern Wei', '북위'],
-	[534, 'Eastern Wei', '동위'],
-	[550, 'Northern Qi', '북제'],
-	[577, 'Northern Zhou', '북주'],
-	[581, 'Sui', '수'],
-	[618, 'Tang', '당'],
-	[907, 'Later Liang', '후량'],
-	[923, 'Later Tang', '후당'],
-	[936, 'Later Jin', '후진'],
-	[947, 'Later Han', '후한'],
-	[951, 'Later Zhou', '후주'],
-	[960, 'Song', '송']
+const CHINA_ERAS: [number, string, string, string][] = [
+	[-999, 'Yan', '연', '燕'],
+	[-222, 'Qin', '진', '秦'],
+	[-206, 'Han', '한', '漢'],
+	[220, 'Wei', '위', '魏'],
+	[266, 'Jin', '진', '晉'],
+	[337, 'Former Yan', '전연', '前燕'],
+	[370, 'Former Qin', '전진', '前秦'],
+	[384, 'Later Yan', '후연', '後燕'],
+	[409, 'Northern Yan', '북연', '北燕'],
+	[436, 'Northern Wei', '북위', '北魏'],
+	[534, 'Eastern Wei', '동위', '東魏'],
+	[550, 'Northern Qi', '북제', '北齊'],
+	[577, 'Northern Zhou', '북주', '北周'],
+	[581, 'Sui', '수', '隋'],
+	[618, 'Tang', '당', '唐'],
+	[907, 'Later Liang', '후량', '後梁'],
+	[923, 'Later Tang', '후당', '後唐'],
+	[936, 'Later Jin', '후진', '後晉'],
+	[947, 'Later Han', '후한', '後漢'],
+	[951, 'Later Zhou', '후주', '後周'],
+	[960, 'Song', '송', '宋']
 ];
 
 /**
  * Wa writes its own name as Japan from 670, the year the Tang record the change.
- * Before that the map says Yamato kingship.
+ * Before that the map says Yamato kingship. `han` is the name in the characters the Chinese records
+ * wrote it in, which the Samhan map sets large over China (the dynasty of the year) and over Japan:
+ * 倭 (Wa) until 670, 日本 after.
  */
-export function polityName(id: PolityId, year: number): { label: string; korean: string } {
+export function polityName(id: PolityId, year: number): { label: string; korean: string; han?: string } {
 	if (id === 'wa') {
-		if (year >= 670) return { label: 'Japan', korean: '일본' };
-		return { label: 'Yamato kingship', korean: '야마토 왕권' };
+		if (year >= 670) return { label: 'Japan', korean: '일본', han: '日本' };
+		return { label: 'Yamato kingship', korean: '야마토 왕권', han: '倭' };
 	}
 	/** The 900 plate already calls the north Later Goguryeo. Taebong is 904. */
 	if (id === 'taebong') {
@@ -146,7 +148,7 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 	}
 	if (id !== 'china') return POLITIES[id];
 	const era = CHINA_ERAS.findLast(([from]) => from <= year) ?? CHINA_ERAS[0];
-	return { label: era[1], korean: era[2] };
+	return { label: era[1], korean: era[2], han: era[3] };
 }
 
 /** The earliest record: the Guanzi names Joseon as a trading partner of Qi. */
@@ -301,7 +303,7 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 130.7,
 		lat: 32.1,
 		from: -400,
-		to: 528,
+		to: 702,
 		band: 'wa'
 	},
 	{
@@ -1034,11 +1036,11 @@ const SITE_DEFS: SiteDef[] = [
 	{ id: 'kyushu', name: 'Tsukushi (northern Kyushu)', lon: 130.5, lat: 33.5, r: 55, h: [[-999, null], [-100, 'wa']] },
 	{ id: 'hizen', name: 'Hizen', lon: 129.9, lat: 33.1, r: 40, h: [[-999, null], [0, 'wa', '?']] },
 	{ id: 'bungo', name: 'Toyo (Buzen and Bungo)', lon: 131.4, lat: 33.3, r: 50, h: [[-999, null], [200, 'wa', '?']] },
-	{ id: 'higo', name: 'Hi (northern Higo)', lon: 130.75, lat: 32.85, r: 45, h: [[-999, 'kumaso', '?'], [450, 'wa']] },
-	{ id: 'kumaso_land', name: 'Kumaso (Kuma and Sō)', lon: 130.75, lat: 32.2, r: 38, h: [[-999, 'kumaso'], [528, 'wa', '?']] },
-	{ id: 'hyuga', name: 'Hyuga', lon: 131.4, lat: 32.2, r: 45, h: [[-999, 'kumaso', '?'], [400, 'wa']] },
-	{ id: 'satsuma', name: 'Hayato (Satsuma)', lon: 130.35, lat: 31.6, r: 38, h: [[-999, 'hayato'], [702, 'wa']] },
-	{ id: 'hayato_land', name: 'Hayato (Osumi)', lon: 130.95, lat: 31.4, r: 38, h: [[-999, 'hayato'], [721, 'wa']] },
+	{ id: 'higo', name: 'Hi (northern Higo)', lon: 130.75, lat: 32.85, r: 45, h: [[-999, null], [450, 'wa']] },
+	{ id: 'kumaso_land', name: 'Kumaso (Kuma and Sō)', lon: 130.75, lat: 32.2, r: 38, h: [[-999, null], [702, 'wa', '?']] },
+	{ id: 'hyuga', name: 'Hyuga', lon: 131.4, lat: 32.2, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'satsuma', name: 'Hayato (Satsuma)', lon: 130.35, lat: 31.6, r: 38, h: [[-999, null], [702, 'wa']] },
+	{ id: 'hayato_land', name: 'Hayato (Osumi)', lon: 130.95, lat: 31.4, r: 38, h: [[-999, null], [721, 'wa']] },
 	// western Honshu and the Inland Sea
 	{ id: 'nagato', name: 'Nagato and Suo', lon: 131.6, lat: 34.15, r: 50, h: [[-999, null], [200, 'wa']] },
 	{ id: 'aki', name: 'Aki', lon: 132.5, lat: 34.45, r: 45, h: [[-999, null], [250, 'wa', '?']] },
@@ -1056,26 +1058,26 @@ const SITE_DEFS: SiteDef[] = [
 	// the middle of Honshu
 	{ id: 'mino', name: 'Mino', lon: 136.8, lat: 35.5, r: 40, h: [[-999, null], [350, 'wa']] },
 	{ id: 'koshi', name: 'Koshi (Hokuriku)', lon: 136.6, lat: 36.4, r: 50, h: [[-999, null], [400, 'wa']] },
-	{ id: 'shinano', name: 'Shinano', lon: 138.1, lat: 36.2, r: 50, h: [[-999, 'emishi', '?'], [450, 'wa']] },
-	{ id: 'suruga', name: 'Suruga and Totomi', lon: 138.2, lat: 34.95, r: 50, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'echigo', name: 'Echigo', lon: 138.9, lat: 37.6, r: 55, h: [[-999, 'emishi'], [647, 'wa', '?']] },
+	{ id: 'shinano', name: 'Shinano', lon: 138.1, lat: 36.2, r: 50, h: [[-999, null], [450, 'wa']] },
+	{ id: 'suruga', name: 'Suruga and Totomi', lon: 138.2, lat: 34.95, r: 50, h: [[-999, null], [400, 'wa']] },
+	{ id: 'echigo', name: 'Echigo', lon: 138.9, lat: 37.6, r: 55, h: [[-999, null], [647, 'wa', '?']] },
 	// the Kanto
-	{ id: 'kamitsukeno', name: 'Kamitsukeno', lon: 139.05, lat: 36.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'musashi', name: 'Musashi', lon: 139.5, lat: 35.85, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'kazusa', name: 'Fusa (Kazusa and Shimosa)', lon: 140.2, lat: 35.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'shimotsuke', name: 'Shimotsuke', lon: 139.85, lat: 36.6, r: 40, h: [[-999, 'emishi'], [450, 'wa']] },
-	{ id: 'hitachi', name: 'Hitachi', lon: 140.3, lat: 36.35, r: 45, h: [[-999, 'emishi'], [450, 'wa']] },
+	{ id: 'kamitsukeno', name: 'Kamitsukeno', lon: 139.05, lat: 36.4, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'musashi', name: 'Musashi', lon: 139.5, lat: 35.85, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'kazusa', name: 'Fusa (Kazusa and Shimosa)', lon: 140.2, lat: 35.4, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'shimotsuke', name: 'Shimotsuke', lon: 139.85, lat: 36.6, r: 40, h: [[-999, null], [450, 'wa']] },
+	{ id: 'hitachi', name: 'Hitachi', lon: 140.3, lat: 36.35, r: 45, h: [[-999, null], [450, 'wa']] },
 	// the north: the Emishi frontier, fort by fort
-	{ id: 'iwaki', name: 'Iwaki and Aizu', lon: 140.4, lat: 37.3, r: 50, h: [[-999, 'emishi'], [450, 'wa', '?']] },
-	{ id: 'sendai', name: 'Miyagi plain', lon: 140.85, lat: 38.25, r: 45, h: [[-999, 'emishi'], [650, 'wa', '?'], [724, 'wa']] },
-	{ id: 'mogami', name: 'Mogami (Yamagata basin)', lon: 140.3, lat: 38.3, r: 40, h: [[-999, 'emishi'], [712, 'wa', '?']] },
-	{ id: 'dewa', name: 'Dewa (Shonai)', lon: 139.85, lat: 38.85, r: 45, h: [[-999, 'emishi'], [712, 'wa']] },
-	{ id: 'osaki', name: 'Osaki and Momonoo', lon: 141.0, lat: 38.65, r: 40, h: [[-999, 'emishi'], [737, 'wa', '?'], [767, 'wa']] },
-	{ id: 'akita', name: 'Akita', lon: 140.15, lat: 39.75, r: 45, h: [[-999, 'emishi'], [733, 'wa', '?']] },
-	{ id: 'isawa', name: 'Isawa', lon: 141.1, lat: 39.15, r: 40, h: [[-999, 'emishi'], [802, 'wa']] },
-	{ id: 'shiwa', name: 'Shiwa', lon: 141.15, lat: 39.55, r: 40, h: [[-999, 'emishi'], [803, 'wa']] },
-	{ id: 'mutsu_north', name: 'Emishi (northern Mutsu)', lon: 141.2, lat: 40.3, r: 60, h: [[-999, 'emishi']] },
-	{ id: 'tsugaru', name: 'Emishi (Tsugaru)', lon: 140.5, lat: 40.7, r: 45, h: [[-999, 'emishi']] },
+	{ id: 'iwaki', name: 'Iwaki and Aizu', lon: 140.4, lat: 37.3, r: 50, h: [[-999, null], [450, 'wa', '?']] },
+	{ id: 'sendai', name: 'Miyagi plain', lon: 140.85, lat: 38.25, r: 45, h: [[-999, null], [650, 'wa', '?'], [724, 'wa']] },
+	{ id: 'mogami', name: 'Mogami (Yamagata basin)', lon: 140.3, lat: 38.3, r: 40, h: [[-999, null], [712, 'wa', '?']] },
+	{ id: 'dewa', name: 'Dewa (Shonai)', lon: 139.85, lat: 38.85, r: 45, h: [[-999, null], [712, 'wa']] },
+	{ id: 'osaki', name: 'Osaki and Momonoo', lon: 141.0, lat: 38.65, r: 40, h: [[-999, null], [737, 'wa', '?'], [767, 'wa']] },
+	{ id: 'akita', name: 'Akita', lon: 140.15, lat: 39.75, r: 45, h: [[-999, null], [733, 'wa', '?']] },
+	{ id: 'isawa', name: 'Isawa', lon: 141.1, lat: 39.15, r: 40, h: [[-999, null], [802, 'wa']] },
+	{ id: 'shiwa', name: 'Shiwa', lon: 141.15, lat: 39.55, r: 40, h: [[-999, null], [803, 'wa']] },
+	{ id: 'mutsu_north', name: 'Emishi (northern Mutsu)', lon: 141.2, lat: 40.3, r: 60, h: [[-999, null]] },
+	{ id: 'tsugaru', name: 'Emishi (Tsugaru)', lon: 140.5, lat: 40.7, r: 45, h: [[-999, null]] },
 ];
 
 /** One dated change on the slider. */
@@ -1372,6 +1374,83 @@ export const TRIBE_LANDS: TribeLand[] = [
 			[130.6, 48.3],
 			[128.0, 47.6],
 			[126.4, 46.6]
+		]
+	},
+	{
+		id: 'emishi',
+		en: 'Emishi',
+		ko: '에미시',
+		/* the deer hunters' hills: a moss green apart from Yamato's rose */
+		color: '#6f8f4e',
+		from: -400,
+		to: 1100,
+		ring: [
+			[138.3, 36.0],
+			[139.3, 37.2],
+			[139.7, 38.3],
+			[139.8, 39.4],
+			[139.9, 40.6],
+			[140.3, 41.5],
+			[141.0, 41.6],
+			[141.6, 41.3],
+			[141.9, 40.3],
+			[142.0, 39.3],
+			[141.6, 38.4],
+			[141.0, 37.6],
+			[140.9, 36.6],
+			[140.2, 35.8],
+			[139.2, 35.4]
+		]
+	},
+	{
+		id: 'emishi_watari',
+		en: 'Watarishima Emishi',
+		ko: '와타리시마 에미시',
+		color: '#6f8f4e',
+		from: 600,
+		to: 1500,
+		ring: [
+			[139.9, 41.7],
+			[140.4, 41.4],
+			[141.3, 41.8],
+			[141.8, 42.5],
+			[141.2, 43.2],
+			[140.3, 43.1],
+			[139.8, 42.5]
+		]
+	},
+	{
+		id: 'kumaso',
+		en: 'Kumaso',
+		ko: '구마소',
+		/* bear brown */
+		color: '#8c5a3c',
+		from: -400,
+		to: 702,
+		ring: [
+			[130.15, 32.55],
+			[130.8, 32.7],
+			[131.25, 32.4],
+			[131.15, 31.85],
+			[130.6, 31.8],
+			[130.15, 32.0]
+		]
+	},
+	{
+		id: 'hayato',
+		en: 'Hayato',
+		ko: '하야토',
+		/* falcon sea-teal */
+		color: '#3f7f8c',
+		from: -200,
+		to: 721,
+		ring: [
+			[130.1, 31.95],
+			[130.7, 32.0],
+			[131.35, 31.75],
+			[131.3, 31.1],
+			[130.75, 30.95],
+			[130.15, 31.2]
 		]
 	},
 	{
@@ -2550,6 +2629,8 @@ export interface BorderRealm {
 	color: string;
 	label: string;
 	korean: string;
+	/** the realm's name in the characters of the records (唐, 倭): only China's dynasty and Japan carry one */
+	han?: string;
 	x: number;
 	y: number;
 	size: number;

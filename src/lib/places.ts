@@ -16,6 +16,7 @@
 import type { LifeEvent, Person } from '$lib/people';
 import type { Pt } from '$lib/mapPaths';
 import { project } from './borders.ts';
+import { MAP_TERRAIN } from './mapTerrain.ts';
 import riversNe from './data/rivers-ne.json' with { type: 'json' };
 import riversTraced from './data/rivers-traced.json' with { type: 'json' };
 
@@ -106,6 +107,21 @@ export function capitalIn(id: string, year: number): boolean {
 	return !!span && year >= span[0] && year <= span[1];
 }
 
+/**
+ * A second capital (別都): late Goguryeo kept three, Pyongyang with Gungnae and Hanseong, and "called
+ * them the Three Capitals" (Book of Sui, RECORD). Gungnae is one from the move south in 427; when
+ * Hanseong became one is not recorded, so its span here is a reading.
+ */
+const SECOND_CAPITAL_YEARS: Record<string, [number, number]> = {
+	gungnae: [427, 668],
+	hanseong_gg: [550, 668]
+};
+
+export function secondCapitalIn(id: string, year: number): boolean {
+	const span = SECOND_CAPITAL_YEARS[id];
+	return !!span && year >= span[0] && year <= span[1];
+}
+
 export const PLACES: Record<string, Place> = {
 	// ————————————————————————— Goguryeo —————————————————————————
 	pyongyang: {
@@ -123,6 +139,12 @@ export const PLACES: Record<string, Place> = {
 		gallery: ['/pl_pyongyang_fortress.png', '/pl_taehak.png'],
 		blurb:
 			'Red Sun’s capital — Goguryeo’s seat. Yeon Gesomun butchers the court here in 642; the walls hold every siege until they are opened from inside in 668.',
+		arc: 'Jangsu moved the court here from Gungnae in 427, to break the old northern houses and face the whole peninsula (record). Everything that governs moved with it: the king’s palace (first Anhak Palace, then from 586 the walled city of Jangan, begun in 552), the council of the great nobles and the chief minister, the Tehak, the state temples, the arsenals and granaries, and the halls where the envoys of Sui and Tang, Silla, Baekje and Yamato were received. The five bu, once five tribes, became the five quarters of the city where their nobles lived. Gungnae in the north and Hanseong in the south stayed as second capitals: Goguryeo called the three the Three Capitals (Book of Sui).',
+		events: [
+			{ year: 427, label: 'Jangsu moves the court from Gungnae to Pyongyang.' },
+			{ year: 552, label: 'The walls of Jangan Fortress are begun.' },
+			{ year: 586, label: 'The court moves inside Jangan Fortress.' }
+		],
 		sobriquets: ['City of the Red Sun'],
 		aliases: ['Pyongyang', '평양성', 'City of the Red Sun']
 	},
@@ -131,15 +153,16 @@ export const PLACES: Record<string, Place> = {
 		name: 'The Tehak',
 		korean: '태학',
 		hanja: '太學',
-		x: 281,
-		y: 345,
+		x: 259,
+		y: 452,
 		kind: 'city',
 		side: 'goguryeo',
-		cityId: 'gungnae',
+		cityId: 'pyongyang',
 		offMap: true,
 		avatar: '/pl_taehak.png',
 		blurb:
-			'Goguryeo’s Grand Academy on its walled hill above Gungnae (modern Ji’an, Jilin), on the Amnok, where the noble sons learn the Analects in the morning and, until Yeon pays its debts, the sutras after lunch.',
+			'Goguryeo’s Grand Academy on its walled hill in Pyongyang, where the noble sons learn the Analects in the morning and, until Yeon pays its debts, the sutras after lunch.',
+		arc: 'Founded at Gungnae in 372 by King Sosurim, the first state school on the peninsula (Samguk Sagi, record). It trains the state’s officers, so it went south with the court when Jangsu moved the capital to Pyongyang in 427. Where in Pyongyang it stood is not recorded; the chronicle walls it on a hill in the city. Private halls, the gyeongdang, taught archery and letters to the young in every ward.',
 		aliases: ['The Tehak', 'Tehak', 'Taehak', '태학', 'Grand Academy']
 	},
 	yodong: {
@@ -321,6 +344,23 @@ export const PLACES: Record<string, Place> = {
 			'圖們'
 		]
 	},
+	amur: {
+		id: 'amur',
+		name: 'Black Dragon River',
+		korean: '흑룡강',
+		hanja: '黑龍江',
+		/* off the hand-drawn sheet: it stands at its surveyed place on the middle Amur (PLACE_GEO) */
+		x: 442,
+		y: -71,
+		offMap: true,
+		kind: 'river',
+		side: 'other',
+		blurb:
+			'The great river north of the Malgal, the Amur. The age that fills this book called it the Black River (黑水, Heishui) and named its tribes after it; the Black Dragon is a later name.',
+		arc: 'It rises where the Shilka and the Argun meet and runs two thousand li east and then north to the Okhotsk Sea, the wall of the Black River Malgal, who never bow to Balhae and send to the West over its head. RECORD: the Tang books call the people 黑水靺鞨 and the river 黑水. INVENTION for the age: the name Black Dragon River (黑龍江, Heilongjiang; Manchu Sahaliyan Ula, “the black river”) comes with the Qing, a thousand years on. It is set here as the one name a reader will know it by, and tagged so.',
+		sobriquets: ['The Black River'],
+		aliases: ['Black Dragon River', 'Black Dragon', 'Amur', 'Amur River', 'Heilong', 'Heilongjiang', 'Black River', '흑룡강', '흑수', '아무르', '黑龍江', '黑水', 'Sahaliyan Ula']
+	},
 	daedong: {
 		id: 'daedong',
 		name: 'Paesu',
@@ -441,11 +481,15 @@ export const PLACES: Record<string, Place> = {
 		founded: -37,
 		name: 'Central',
 		korean: '중부',
-		x: 285,
-		y: 405,
+		x: 257.5,
+		y: 454.5,
 		kind: 'city',
 		side: 'goguryeo',
-		blurb: 'Seat of the Central Commandery, one of Goguryeo’s Five. Grand Commander Yeon Gusesa shouts Yeon down from that chair at the High Summit of 634.'
+		cityId: 'pyongyang',
+		offMap: true,
+		blurb:
+			'Seat of the Central Commandery, one of Goguryeo’s Five: the royal Gyeru lineage’s quarter of Pyongyang, the capital’s own ground since 427. Grand Commander Yeon Gusesa shouts Yeon down from that chair at the High Summit of 634.',
+		arc: 'The five bu began as five tribes and, once the court came south in 427, were the five quarters of Pyongyang where their nobles lived (record). The Central or Inner bu is the palace quarter and the Daedong basin round the city, so its seat is the capital itself, not a town of its own. The chronicle’s commandery and its chair are a reading of the bu as five commands.'
 	},
 	paektu: {
 		id: 'paektu',
@@ -573,7 +617,77 @@ export const PLACES: Record<string, Place> = {
 		y: 348,
 		kind: 'city',
 		side: 'goguryeo',
-		blurb: 'The second capital, and the site of the Gwanggeto Stele. Wei troops sacked it in 244.'
+		title: 'One of the Three Capitals',
+		blurb:
+			'Goguryeo’s capital from the year 3 until 427, then its northern second capital. The old kings’ tombs and the Gwanggaeto Stele stand round it, so the ancestral rites are kept here; with Hwando above it, it commands the Yalu. Wei sacked it in 244.',
+		arc: 'When Jangsu took the court to Pyongyang in 427, Gungnae was not abandoned. Goguryeo kept three capitals, Pyongyang, Gungnae and Hanseong, and called them the Three Capitals (Book of Sui, record). Gungnae kept what could not move: the tombs of centuries of kings round the plain, Gwanggaeto’s among them, and the rites at them. With Hwando’s mountain fort it stayed the great command on the Yalu, guarding the heartland and the road from Liaodong. Reading, not record: the chronicle seats the Northern bu here, and holds the harvest rites of the Dongmaeng here as well as at the capital.',
+		events: [
+			{ year: 3, label: 'Yuri moves the capital to Gungnae.' },
+			{ year: 244, label: 'Wei troops sack Gungnae and Hwando.' },
+			{ year: 414, label: 'Jangsu raises the Gwanggaeto Stele.' },
+			{ year: 427, label: 'The court moves to Pyongyang; Gungnae stays a second capital.' }
+		],
+		aliases: ['Gungnae', 'Gungnae Fortress', '국내성', '國內城', 'Ji’an', 'Guonei']
+	},
+	hanseong_gg: {
+		id: 'hanseong_gg',
+		name: 'Hanseong (Jaeryeong)',
+		korean: '한성 (재령)',
+		hanja: '漢城',
+		x: 250.6,
+		y: 487.4,
+		kind: 'city',
+		side: 'goguryeo',
+		title: 'One of the Three Capitals',
+		blurb:
+			'Goguryeo’s own Hanseong, at Jaeryeong in Hwanghae, a hundred kilometres south of Pyongyang: the southern second capital and the seat of the march against Silla. Not Baekje’s Hanseong at Seoul.',
+		arc: 'The Book of Sui names Hanseong with Gungnae as Goguryeo’s second capitals beside Pyongyang, the Three Capitals (record). It is placed at Jaeryeong, on the Sinwon Jangsusan fortress and the walled town below it, an identification most historians share but which no inscription proves. Baekje’s Hanseong (Seoul), which Goguryeo took in 475, is another city: Silla took the Han basin from Goguryeo in 553, and the southern march drew back behind the Yesong and the Imjin. This Hanseong was never lost until Goguryeo fell in 668.',
+		aliases: ['Hanseong (Jaeryeong)', 'Goguryeo Hanseong', '한성', '漢城', 'Jaeryeong', 'Jangsusan']
+	},
+	anhak_palace: {
+		id: 'anhak_palace',
+		name: 'Anhak Palace',
+		korean: '안학궁',
+		hanja: '安鶴宮',
+		x: 260,
+		y: 453,
+		kind: 'building',
+		side: 'goguryeo',
+		cityId: 'pyongyang',
+		offMap: true,
+		blurb: 'The great square palace under Taesong Mountain in north-east Pyongyang, taken as the king’s palace after the move of 427, until the court went inside Jangan Fortress in 586.',
+		arc: 'Its walls, some 620 m a side, and the bases of its halls were dug in the 1950s. That it is the palace of 427 is the usual reading; some date it later. Behind it, Taesong Mountain’s fortress was the refuge in war.',
+		aliases: ['Anhak Palace', 'Anhakgung', '안학궁', '安鶴宮']
+	},
+	geumgangsa: {
+		id: 'geumgangsa',
+		name: 'Geumgang Temple',
+		korean: '금강사',
+		hanja: '金剛寺',
+		x: 258.9,
+		y: 453,
+		kind: 'building',
+		side: 'goguryeo',
+		cityId: 'pyongyang',
+		offMap: true,
+		blurb: 'King Munja’s temple of 498 (Samguk Sagi): one of the great state temples of the capital, its octagonal pagoda between three halls.',
+		arc: 'The site at Cheongam-ri in Pyongyang is taken as Geumgangsa: an octagonal wooden pagoda base with halls on three sides, the plan of Goguryeo’s great temples.',
+		aliases: ['Geumgang Temple', 'Geumgangsa', '금강사', '金剛寺']
+	},
+	jeongneungsa: {
+		id: 'jeongneungsa',
+		name: 'Jeongneung Temple',
+		korean: '정릉사',
+		hanja: '定陵寺',
+		x: 264.2,
+		y: 458.1,
+		kind: 'building',
+		side: 'goguryeo',
+		cityId: 'pyongyang',
+		offMap: true,
+		blurb: 'The temple beside the tomb held to be Dongmyeong’s (Jumong’s), moved south with the court: the founder kept near the new capital, and prayed for there.',
+		arc: 'Dug in 1974 beside the tomb near Pyongyang that tradition gives to King Dongmyeong; pottery inscribed 定陵 and 陵寺 gave it its name. That the founder’s tomb was moved here from the north is a reading of the site, not a record.',
+		aliases: ['Jeongneung Temple', 'Jeongneungsa', '정릉사', '定陵寺']
 	},
 	nakrang: {
 		id: 'nakrang',
@@ -2869,15 +2983,17 @@ const river = (
 	side: Person['kingdom'],
 	course: LonLat[],
 	label: LonLat
-): RiverLine => ({
-	id,
-	name,
-	korean,
-	side,
+): RiverLine => {
 	/* the course traced down the real valleys (scripts/trace-rivers.mjs) where the close bake reaches; the line otherwise */
-	points: (TRACED[id] as Pt[] | undefined) ?? detailedCourse(id, course).map(([lon, lat]) => project(lon, lat)),
-	labelAt: project(...label)
-});
+	const points = (TRACED[id] as Pt[] | undefined) ?? detailedCourse(id, course).map(([lon, lat]) => project(lon, lat));
+	let labelAt = project(...label);
+	/* a river of the far north is laid on the world bake's ground, which the fit has drifted from: its name rides the course itself, a little north of it */
+	if (points.every(([, y]) => y < MAP_TERRAIN.y)) {
+		const near = points.reduce((a, b) => (Math.hypot(b[0] - labelAt[0], b[1] - labelAt[1]) < Math.hypot(a[0] - labelAt[0], a[1] - labelAt[1]) ? b : a));
+		labelAt = [near[0], near[1] - 2.5];
+	}
+	return { id, name, korean, side, points, labelAt };
+};
 
 export const RIVERS: RiverLine[] = [
 	river('amnok', 'Amnok', '압록', 'goguryeo', [
@@ -2890,6 +3006,14 @@ export const RIVERS: RiverLine[] = [
 		[129.75, 42.55], [129.82, 42.75], [129.9, 42.98], [130.1, 42.9], [130.25, 42.72], [130.4, 42.55],
 		[130.58, 42.4], [130.7, 42.29]
 	], [129.3, 42.55]),
+	/* the river of the far north, off the peninsula's sheet: source to mouth along the real course, then smoothed and written to rivers-traced.json by scripts/trace-rivers.mjs so the relief carves it like the rest */
+	river('amur', 'Black Dragon River', '흑룡강', 'other', [
+		[121.5, 53.35], [122.6, 53.5], [123.6, 53.55], [124.6, 53.25], [125.2, 52.9], [126.0, 52.3],
+		[126.65, 51.72], [127.1, 50.9], [127.5, 50.27], [128.1, 49.85], [129.0, 49.45], [129.7, 49.35],
+		[130.4, 48.9], [131.2, 48.3], [132.0, 47.8], [132.5, 47.75], [133.4, 48.1], [134.3, 48.4],
+		[135.05, 48.45], [135.8, 48.95], [136.5, 49.6], [137.0, 50.5], [137.6, 51.4], [138.5, 52.15],
+		[139.6, 52.75], [140.7, 53.13], [141.25, 53.4]
+	], [129.6, 49.45]),
 	river('liao', 'Liao River', '요하', 'goguryeo', [
 		[123.9, 43.0], [123.7, 42.6], [123.4, 42.2], [123.0, 41.9], [122.6, 41.6], [122.3, 41.25],
 		[122.2, 40.95], [122.25, 40.7]

@@ -4,7 +4,7 @@
 	 * peninsula: Surabol's crescent and its pagoda, Sabi under Busosan, the General's Tomb,
 	 * the dolmens, the shrines of the sacred mountains.
 	 *
-	 * They keep one size on screen whatever the zoom (`hold`). The builder's code loads with the 3D
+	 * They are sized to the land, small over the whole peninsula (`hold`). The builder's code loads with the 3D
 	 * peninsula; a site is built only when it is on screen and nearly big enough to see, one piece
 	 * per idle moment, so the building never costs a frame; it comes up out of the ground
 	 * as it fades in, and a site long out of view is let go. Hovering a piece names it
@@ -15,6 +15,7 @@
 	import * as THREE from 'three';
 	import { cosmosProject, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
+	import { sceneSizeStep } from '$lib/mapLod';
 	import type { MiniPiece, MiniSite } from '$lib/stage/build/minis';
 	import KitLabel from '../../KitLabel.svelte';
 	import { getKit, type Vec3 } from '../../kit.svelte';
@@ -27,8 +28,11 @@
 		ko = false,
 		onwiki = undefined,
 		boost = 1,
-		onsite = undefined
+		onsite = undefined,
+		footprints = $bindable([])
 	}: {
+		/** Out: each site's middle and reach on the world plane, so the other layers' signs and walkers stand clear of it. */
+		footprints?: { id: string; c: [number, number]; r: number; capital: boolean }[];
 		/** The 3D peninsula is up and nothing else wants the ground (the stage picker, the beginning). */
 		active: boolean;
 		year: number;
@@ -58,13 +62,30 @@
 	});
 
 	/**
-	 * The towns keep one size on screen at every zoom: at the whole peninsula they stand as large as the
-	 * Places home's (four times their size at a close look), and they shrink on the ground as the view
-	 * comes in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the
-	 * ground again only a few times over a zoom, never every frame.
+	 * The towns are sized to the land, not the screen (`sceneSize` in mapLod.ts, Heewon 2026-12-09): small
+	 * over the whole peninsula, as large as a view of the south shows them, a little less on the ground
+	 * closer in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the ground
+	 * again only a few times over a zoom, never every frame.
 	 */
 	const HOLD = 4;
-	const hold = $derived(HOLD * 2 ** (-Math.round(Math.log2(Math.max(1, kit.zoom.k)) * 8) / 8));
+	/**
+	 * The seat of a crown that year stands larger (Heewon, 2026-12-09: "make the capital city 3d dioramas larger
+	 * and more prominent"). Years are the record's (Samguk Sagi), Gaya's the league's own reckoning.
+	 */
+	const CAPITAL: Record<string, [number, number]> = {
+		surabol: [-57, 935],
+		sabi: [538, 660],
+		ungjin: [475, 538],
+		wirye: [-18, 475],
+		pyongyang: [427, 668],
+		gungnae: [3, 427],
+		jolbon: [-37, 3],
+		geumgwan: [42, 532],
+		daegaya: [42, 562]
+	};
+	const CAPITAL_BOOST = 1.8;
+	const capitalNow = (id: string) => !!CAPITAL[id] && year >= CAPITAL[id][0] && year <= CAPITAL[id][1];
+	const hold = $derived(HOLD * sceneSizeStep(kit.zoom.k));
 
 	/** Where each site and piece stands on the world plane, and its two scales in world units. */
 	type Anchor = {
@@ -89,8 +110,9 @@
 			const d = 0.02;
 			const e = toMapWorld(...cosmosProject(site.at[0] + d, site.at[1]));
 			const m2w = Math.hypot(e[0] - c[0], e[1] - c[1]) / (d * 111320 * Math.cos((site.at[1] * Math.PI) / 180));
-			const spread = (site.spread ?? m.MINI_SPREAD) * boost * hold;
-			const model = m2w * (site.model ?? m.MINI_MODEL) * boost * hold;
+			const cap = capitalNow(site.id) ? CAPITAL_BOOST : 1;
+			const spread = (site.spread ?? m.MINI_SPREAD) * boost * hold * cap;
+			const model = m2w * (site.model ?? m.MINI_MODEL) * boost * hold * cap;
 			const spots = site.pieces.map((p) => {
 				const w = toMapWorld(...cosmosProject(...p.at));
 				return [c[0] + (w[0] - c[0]) * spread, c[1] + (w[1] - c[1]) * spread] as [number, number];
@@ -99,6 +121,20 @@
 			const big = Math.max(...site.pieces.map((p) => p.scale ?? 1));
 			return { site, c, m2w, plan: m2w * spread, model, spots, reach: far + Math.max(800 * m2w * spread, 90 * model * big) };
 		});
+	});
+
+	$effect(() => {
+		const m = mod;
+		/* the ground a site's pieces stand on this year (its culling reach is far wider) */
+		footprints =
+			active && m
+				? anchors
+						.filter((a) => a.site.pieces.some((p) => m.inEra(p.era, year)))
+						.map((a) => {
+							const far = Math.max(0, ...a.spots.map((q) => Math.hypot(q[0] - a.c[0], q[1] - a.c[1])));
+							return { id: a.site.id, c: a.c, r: far * 1.1 + a.model * 45, capital: capitalNow(a.site.id) };
+						})
+				: [];
 	});
 
 	/* —————————————— what is built —————————————— */

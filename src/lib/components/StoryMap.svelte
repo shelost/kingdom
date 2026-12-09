@@ -552,7 +552,9 @@
 				{#each RIVERS as river (river.id)}
 					{@const rc = pct({ x: river.labelAt[0], y: river.labelAt[1] })}
 					{@const at = placeOfRiver(river.id)}
-					{#if at}
+					{#if rc.left < -2 || rc.left > 102 || rc.top < -2 || rc.top > 102}
+						<!-- a river of the far north (the Amur) runs off this sheet: its name waits for a map that holds it -->
+					{:else if at}
 						<button
 							type="button"
 							class="river-label link"

@@ -48,7 +48,7 @@
 		showRiver
 	} from '$lib/mapLod';
 	import { MAP_TERRAIN, mapPalette } from '$lib/mapTerrain';
-	import { MAP_MARKERS, RIVERS, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
+	import { MAP_MARKERS, RIVERS, capitalIn, secondCapitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { pillLabel, stagePills } from '$lib/stage/placeStage';
 	import { siteFlag } from '$lib/stage/sites';
 	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type Season, type WorldDem } from '$lib/worldRelief';
@@ -494,7 +494,7 @@
 			}
 		}
 		for (const { p, xy } of near.places) {
-			const cap = capitalIn(p.id, year);
+			const cap = capitalIn(p.id, year) || secondCapitalIn(p.id, year);
 			if (!showPlace(scope, span, cap)) continue;
 			const piled = pillsOn && pillIds.has(p.id);
 			const lord = near.hojok.some((h) => h.sites.includes(p.id));
@@ -891,7 +891,7 @@
 			{#if room.has(p.id)}
 				<button
 					type="button"
-					class={['place', { capital: capitalIn(p.id, year), on: hovered?.id === p.id }]}
+					class={['place', { capital: capitalIn(p.id, year), second: !capitalIn(p.id, year) && secondCapitalIn(p.id, year), on: hovered?.id === p.id }]}
 					style:left="{at[0]}px"
 					style:top="{at[1]}px"
 					title={name}
@@ -1269,6 +1269,14 @@
 			& i {
 				background: var(--gold);
 				box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 2.5px var(--gold);
+			}
+		}
+		/* late Goguryeo's second capitals (Gungnae, Hanseong): the capital's ring, hollow */
+		&.second {
+			font-weight: 600;
+			& i {
+				background: var(--bg);
+				box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 2.5px var(--bg);
 			}
 		}
 		&:hover,

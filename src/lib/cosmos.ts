@@ -2169,15 +2169,16 @@ export function cameraBox(scope: CosmosScope, beginning = false): SheetBox {
 
 /** The camera's tilt per scope: farther out → more from above. Keep the ecumene flatter than before so East Asia doesn't fish-eye. */
 export const SCOPE_VIEW: Record<CosmosScope, { az: number; el: number }> = {
-	samhan: { az: 0, el: 0.84 },
+	/** From the south, well tilted: the peninsula runs up the screen to Manchuria (Heewon's default, 2026-12-09). */
+	samhan: { az: 0, el: 0.64 },
 	sphere: { az: 0, el: 0.72 },
 	/** Flat enough that 이승's circle reads round, not as a tipped ellipse. */
 	world: { az: 0, el: 0.62 },
 	cosmos: { az: 0, el: 0.6 }
 };
 
-/** Named cameras for the 3D cosmos. Above is the scope's own tilt. */
-export type CosmosGaze = 'above' | 'journey' | 'hells';
+/** Named cameras: for the 3D cosmos, and for the peninsula. Above is the scope's own tilt. */
+export type CosmosGaze = 'above' | 'journey' | 'hells' | 'surabol' | 'sabi' | 'pyongyang' | 'tamla';
 
 export const COSMOS_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] = [
 	{ id: 'above', en: 'Above', ko: '위', az: 0, el: 0.6 },
@@ -2186,6 +2187,27 @@ export const COSMOS_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az
 	/** The death disc from its own side, low enough that the bowl reads. */
 	{ id: 'hells', en: 'Hells', ko: '지옥', az: -0.9, el: 0.38 }
 ];
+
+/**
+ * The peninsula seen from each capital (Heewon, 2026-12-09): the camera stands off on that city's side
+ * and looks across the whole of Korea. `az` turns the camera from the south (0) toward the east (+).
+ */
+export const SAMHAN_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] = [
+	{ id: 'above', en: 'South', ko: '남쪽', az: 0, el: 0.64 },
+	/** Silla's capital, in the south-east: across the Sobaek and the Han to Goguryeo. */
+	{ id: 'surabol', en: 'Surabol', ko: '서라벌', az: 0.72, el: 0.5 },
+	/** Baekje's capital, in the south-west: over the Geum plain toward the Sobaek and Silla. */
+	{ id: 'sabi', en: 'Sabi', ko: '사비', az: -0.62, el: 0.5 },
+	/** Goguryeo's capital, from the north-west: down the peninsula, with the Yalu at the viewer's back. */
+	{ id: 'pyongyang', en: 'Pyongyang', ko: '평양', az: -2.55, el: 0.5 },
+	/** Tamla, low from the southern sea: the whole peninsula rising beyond the strait. */
+	{ id: 'tamla', en: 'Tamla', ko: '탐라', az: 0.08, el: 0.34 }
+];
+
+/** The named cameras a scope offers in 3D, if any. */
+export function gazesFor(scope: CosmosScope): readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] {
+	return scope === 'cosmos' ? COSMOS_GAZES : scope === 'samhan' ? SAMHAN_GAZES : [];
+}
 
 /* —————————————— a court's land and its reach —————————————— */
 

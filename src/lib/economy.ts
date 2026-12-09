@@ -9,7 +9,7 @@
  */
 import type { LonLat, Sure } from '$lib/mapFeatures';
 
-export type ResourceKind = 'iron' | 'gold' | 'timber' | 'grain' | 'horse' | 'hemp' | 'clay';
+export type ResourceKind = 'iron' | 'gold' | 'timber' | 'grain' | 'horse' | 'hemp' | 'clay' | 'bronze' | 'fur' | 'stone' | 'citrus';
 
 /** Each resource's name, caption and colour (a hex tile under its 3D icon, and its label's mark). */
 export const RESOURCE: Record<ResourceKind, { en: string; ko: string; color: string; goods: { en: string; ko: string } }> = {
@@ -19,8 +19,24 @@ export const RESOURCE: Record<ResourceKind, { en: string; ko: string; color: str
 	grain: { en: 'Grain', ko: '곡식', color: '#d9b648', goods: { en: 'rice, millet, barley', ko: '쌀, 조, 보리' } },
 	horse: { en: 'Horses', ko: '말', color: '#9a6b4a', goods: { en: 'horses, red jade, sable', ko: '말, 붉은 옥, 담비' } },
 	hemp: { en: 'Hemp', ko: '삼', color: '#8aa85a', goods: { en: 'hemp cloth (sambe), silk', ko: '삼베, 비단' } },
-	clay: { en: 'Clay', ko: '도자', color: '#b8683c', goods: { en: 'stoneware, roof tiles, bricks', ko: '토기, 기와, 벽돌' } }
+	clay: { en: 'Clay', ko: '도자', color: '#b8683c', goods: { en: 'stoneware, roof tiles, bricks', ko: '토기, 기와, 벽돌' } },
+	bronze: { en: 'Bronze', ko: '청동', color: '#c98a4a', goods: { en: 'copper and tin for gilt bronze', ko: '금동의 구리와 주석' } },
+	fur: { en: 'Furs', ko: '모피', color: '#6b4a32', goods: { en: 'sable, fox, marten pelts', ko: '담비, 여우 가죽' } },
+	stone: { en: 'Stone', ko: '석재', color: '#a9aeb4', goods: { en: 'granite for pagodas, tombs and walls', ko: '탑, 무덤, 성벽의 화강암' } },
+	citrus: { en: 'Oranges', ko: '귤', color: '#f08a1c', goods: { en: 'mandarins for tribute', ko: '공물 귤' } }
 };
+
+/**
+ * Each realm's signature resources (Heewon, 2026-12-09): what the realm is known by, drawn larger with a
+ * star on its tag. The rest are common goods every realm had some of.
+ */
+export const SIGNATURE: Record<string, ResourceKind[]> = {
+	silla: ['gold'],
+	gaya: ['iron'],
+	baekje: ['bronze', 'grain'],
+	goguryeo: ['horse', 'fur']
+};
+export const isSignature = (h: Hub) => (SIGNATURE[h.side] ?? []).includes(h.kind);
 
 export type Hub = {
 	id: string;
@@ -48,9 +64,9 @@ export const HUBS: Hub[] = [
 		lat: 35.19,
 		side: 'gaya',
 		from: 42,
-		to: 562,
+		to: 935,
 		sure: 'record',
-		note: 'East Asia’s great iron market: “the country makes iron; Han, Ye and Wa all come to take it, and iron is used as money” (Records of the Three Kingdoms, Wei book). Iron ingots (cheoljeong) lie in the Gaya graves by the hundred.'
+		note: 'Gaya’s iron, kept working after Silla took Geumgwan in 532 and the rest in 562: Silla’s smiths inherited it. East Asia’s great iron market: “the country makes iron; Han, Ye and Wa all come to take it, and iron is used as money” (Records of the Three Kingdoms, Wei book). Iron ingots (cheoljeong) lie in the Gaya graves by the hundred.'
 	},
 	{
 		id: 'dalcheon_iron',
@@ -92,17 +108,30 @@ export const HUBS: Hub[] = [
 		note: 'INVENTION as a place: Goguryeo’s mail and its horse armour needed iron on a great scale and no record names a mine. The sign stands in the hills about Ji’an and Tonghua, where the ore beds are.'
 	},
 	{
-		id: 'gyeongju_gold',
+		id: 'silla_gold',
 		kind: 'gold',
-		en: 'Gyeongju goldsmiths',
-		ko: '경주 금공방',
-		lon: 129.13,
-		lat: 35.9,
+		en: 'Silla gold washings',
+		ko: '신라 사금',
+		lon: 129.0,
+		lat: 36.2,
 		side: 'silla',
-		from: 400,
-		to: 900,
-		sure: 'record',
-		note: 'The gold crowns, belts and ear-rings of the Hwangnam and Cheonma tombs (RECORD, dug). Where the gold came from is not known: panned in the rivers, bought, or sent as tribute. The sign stands a little north-west of the city so Gyerim’s wood shows beside it.'
+		from: 300,
+		to: 935,
+		sure: 'story',
+		note: 'Silla’s gold, the stuff of its crowns and belts, so plentiful that Japanese and Arab writers later called it the land of gold (RECORD for the fame: the Nihon shoki’s “land of gold and silver”, Ibn Khordadbeh). Where it was got is not recorded; the sign stands on the upper Hyeongsan and Nakdong streams where placer gold runs (INVENTION as a place).'
+	},
+	{
+		id: 'yaro_iron',
+		kind: 'iron',
+		en: 'Yaro iron',
+		ko: '야로 철',
+		lon: 128.18,
+		lat: 35.67,
+		side: 'gaya',
+		from: 300,
+		to: 935,
+		sure: 'approx',
+		note: 'Daegaya’s iron at Yaro (Hapcheon), whose ore later books still name; Silla kept it working after 562. The furnaces of this age are a reading.'
 	},
 	/* —— timber —— */
 	{
@@ -237,6 +266,126 @@ export const HUBS: Hub[] = [
 		to: 562,
 		sure: 'approx',
 		note: 'The stoneware of Daegaya at Goryeong: tall-footed cups and jars in the great mounds (RECORD, dug). The kiln site itself is a reading.'
+	},
+	/* —— bronze, furs, horses: the signatures —— */
+	{
+		id: 'baekje_bronze',
+		kind: 'bronze',
+		en: 'Baekje copper',
+		ko: '백제 구리',
+		lon: 126.83,
+		lat: 36.45,
+		side: 'baekje',
+		from: 300,
+		to: 660,
+		sure: 'story',
+		note: 'The copper and tin behind Baekje’s gilt bronze, its great art (the incense burner, the seated Buddhas). No mine is named in the record; the sign stands in the Cheongyang hills west of Ungjin, copper country in later ages (INVENTION as a place).'
+	},
+	{
+		id: 'goguryeo_horses',
+		kind: 'horse',
+		en: 'Goguryeo horse runs',
+		ko: '고구려 말',
+		lon: 124.6,
+		lat: 42.2,
+		side: 'goguryeo',
+		from: 100,
+		to: 668,
+		sure: 'approx',
+		note: 'The grass north of the Hun river, after 494 Buyeo’s old horse country too: mounts for the armoured cavalry of the tomb murals. Goguryeo also bred the small “under-the-fruit-tree” horses (果下馬) the Wei book names.'
+	},
+	{
+		id: 'goguryeo_furs',
+		kind: 'fur',
+		en: 'Northern furs',
+		ko: '북방 모피',
+		lon: 127.2,
+		lat: 43.2,
+		side: 'goguryeo',
+		from: 200,
+		to: 668,
+		sure: 'approx',
+		note: 'Sable and fox from the northern forests, taken in trade and tribute from the Malgal; Goguryeo’s envoys carried furs to every court (RECORD for the trade; the place is a reading).'
+	},
+	{
+		id: 'pyongyang_grain',
+		kind: 'grain',
+		en: 'Taedong fields',
+		ko: '대동강 들',
+		lon: 125.6,
+		lat: 38.9,
+		side: 'goguryeo',
+		from: 427,
+		to: 668,
+		sure: 'approx',
+		note: 'The plain round Pyongyang that fed the capital after 427.'
+	},
+	{
+		id: 'nakdong_grain',
+		kind: 'grain',
+		en: 'Nakdong fields',
+		ko: '낙동강 들',
+		lon: 128.6,
+		lat: 35.87,
+		side: 'silla',
+		from: 300,
+		to: 935,
+		sure: 'approx',
+		note: 'The Daegu–Gyeongsan basin and the Nakdong valley, Silla’s granary.'
+	},
+	/* —— stone —— */
+	{
+		id: 'hwangdeung_stone',
+		kind: 'stone',
+		en: 'Hwangdeung granite',
+		ko: '황등석',
+		lon: 126.98,
+		lat: 36.0,
+		side: 'baekje',
+		from: 600,
+		to: 660,
+		sure: 'approx',
+		note: 'The fine granite of the Iksan hills: Mireuksa’s stone pagoda (639, RECORD by its reliquary) is of this stone. Quarried to this day.'
+	},
+	{
+		id: 'namsan_stone',
+		kind: 'stone',
+		en: 'Namsan granite',
+		ko: '남산 화강암',
+		lon: 129.23,
+		lat: 35.76,
+		side: 'silla',
+		from: 500,
+		to: 935,
+		sure: 'approx',
+		note: 'Gyeongju’s own mountain, a hill of granite carved into Buddhas; the stone of Silla’s pagodas and its fort walls came from these hills.'
+	},
+	{
+		id: 'jian_stone',
+		kind: 'stone',
+		en: 'Gungnae stone',
+		ko: '국내성 석재',
+		lon: 126.3,
+		lat: 41.2,
+		side: 'goguryeo',
+		from: 1,
+		to: 668,
+		sure: 'approx',
+		note: 'The dressed granite of the stepped tombs (the General’s Tomb) and of Gungnae’s walls.'
+	},
+	/* —— Tamna —— */
+	{
+		id: 'tamna_citrus',
+		kind: 'citrus',
+		en: 'Tamna oranges',
+		ko: '탐라 귤',
+		lon: 126.5,
+		lat: 33.27,
+		side: 'tamna',
+		from: 400,
+		to: 1500,
+		sure: 'story',
+		note: 'Jeju’s mandarins, a royal tribute from the Goryeo age (Goryeosa, 1052). Read back into this age as Tamna’s own gift (INVENTION for the date).'
 	}
 ];
 
@@ -578,3 +727,131 @@ export const PORTS: Port[] = [
 export const PORT_BY_PLACE = new Map(PORTS.filter((p) => p.placeId).map((p) => [p.placeId!, p]));
 
 export const portAt = (p: Port): LonLat => [p.lon, p.lat];
+
+/**
+ * Crafting hubs (Heewon, 2026-12-09): where the raw goods flowed to be finished, the royal workshops.
+ * Silla is the most centred of the three: one workshop quarter beside Surabol finishes almost everything.
+ * Baekje has several; Goguryeo one, by Gungnae. The map draws each resource's flow to its holder's
+ * nearest workshop.
+ */
+export type Craft = {
+	id: string;
+	en: string;
+	ko: string;
+	lon: number;
+	lat: number;
+	side: 'baekje' | 'silla' | 'goguryeo';
+	from: number;
+	to: number;
+	sure: Sure;
+	makes: { en: string; ko: string };
+	note: string;
+};
+
+export const CRAFTS: Craft[] = [
+	{
+		id: 'surabol_works',
+		en: 'Surabol royal workshops',
+		ko: '서라벌 왕실 공방',
+		lon: 129.2,
+		lat: 35.86,
+		side: 'silla',
+		from: 300,
+		to: 935,
+		sure: 'record',
+		makes: { en: 'gold crowns, belts, ear-rings; arms and harness', ko: '금관, 허리띠, 귀걸이 · 무기와 마구' },
+		note: 'The gold of the Hwangnam and Cheonma tombs was worked here (RECORD, dug). Silla drew everything to its capital: the court’s own offices ran the workshops.'
+	},
+	{
+		id: 'wanggung_works',
+		en: 'Wanggung-ri workshops',
+		ko: '왕궁리 공방',
+		lon: 127.056,
+		lat: 35.973,
+		side: 'baekje',
+		from: 600,
+		to: 660,
+		sure: 'record',
+		makes: { en: 'gold, glass and gilt bronze for the palace and Mireuksa', ko: '왕궁과 미륵사의 금, 유리, 금동' },
+		note: 'King Mu’s palace at Iksan, where crucibles for gold and glass were dug inside the walls (RECORD, excavated).'
+	},
+	{
+		id: 'neungsan_works',
+		en: 'Neungsan-ri workshop',
+		ko: '능산리 공방',
+		lon: 126.94,
+		lat: 36.28,
+		side: 'baekje',
+		from: 538,
+		to: 660,
+		sure: 'record',
+		makes: { en: 'gilt bronze: the Great Incense Burner', ko: '금동: 백제 금동대향로' },
+		note: 'The temple workshop outside Sabi’s east wall, where the Gilt-bronze Incense Burner of Baekje was found in its water trough (RECORD, 1993).'
+	},
+	{
+		id: 'ungjin_works',
+		en: 'Ungjin workshops',
+		ko: '웅진 공방',
+		lon: 127.12,
+		lat: 36.465,
+		side: 'baekje',
+		from: 475,
+		to: 660,
+		sure: 'approx',
+		makes: { en: 'gold diadem ornaments, bronze mirrors, brick', ko: '금제 관식, 동경, 벽돌' },
+		note: 'The craft behind King Muryeong’s tomb (RECORD, dug 1971); the workshops themselves are a reading.'
+	},
+	{
+		id: 'gungnae_works',
+		en: 'Gungnae workshops',
+		ko: '국내성 공방',
+		lon: 126.19,
+		lat: 41.15,
+		side: 'goguryeo',
+		from: 1,
+		to: 668,
+		sure: 'approx',
+		makes: { en: 'mail and horse armour, gilt-bronze crowns, mural pigments', ko: '찰갑과 마갑, 금동관, 벽화 안료' },
+		note: 'The old capital stayed the craft heart of Goguryeo’s north (gilt-bronze and iron finds round Ji’an); the workshop quarter is a reading.'
+	}
+];
+
+/**
+ * The great farmlands, tinted on the ground when Resources is on: each a few overlapping discs
+ * (lon, lat, km), drawn as the fields stood in the 7th century, not as they stand today.
+ *
+ * What is real. Today's great plains (Honam, the Han and Gimpo, Pyeongtaek, Naepo, the Geum, the Yeongsan,
+ * the Nakdong; in the north the Pyongyang and Jaeryeong plains, each some 500 km²) are RECORD as geography.
+ * Much of the west coast's lowland then was still tidal flat and salt marsh: the outer Mangyeong–Dongjin
+ * plain, the Gimpo and Pyeongtaek shores and the Yeonbaek coast were diked and reclaimed from the Goryeo age
+ * to the 20th century. So the fields here keep to the inner, higher plain and the river basins.
+ * The reservoirs that made those fields are RECORD: Byeokgolje at Gimje (330, Samguk Sagi; Baekje's
+ * rice country), Cheongje at Yeongcheon (536, its stele), Uirimji at Jecheon and Susanje at Miryang
+ * (Three Kingdoms age). Each disc's size is a reading.
+ * Baekje holds the most and the best (Heewon, 2026-12-09).
+ */
+export type Farmland = { id: string; en: string; ko: string; side: string; from: number; to: number; discs: [number, number, number][]; note: string; great?: boolean };
+export const FARMLANDS: Farmland[] = [
+	/* —— Baekje: the south-west, the peninsula's granary —— */
+	{ id: 'gimje', en: 'Gimje fields', ko: '김제 들', side: 'baekje', from: 330, to: 1500, great: true, discs: [[126.9, 35.8, 16], [127.0, 35.9, 14], [126.95, 35.72, 12], [127.08, 35.8, 12]], note: 'The inner Honam plain fed by Byeokgolje (330, RECORD), the peninsula’s oldest great reservoir. The outer plain toward the sea was still tidal flat.' },
+	{ id: 'iksan_jeonju', en: 'Iksan and Jeonju', ko: '익산·전주 들', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.0, 36.0, 12], [127.12, 35.84, 10]], note: 'King Mu’s Iksan and the Jeonju basin.' },
+	{ id: 'nonsan', en: 'Nonsan plain', ko: '논산평야', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.1, 36.2, 14], [127.0, 36.15, 12], [126.93, 36.27, 10]], note: 'The Geum’s lower valley round Sabi: the capital’s own fields.' },
+	{ id: 'hanbat', en: 'Hanbat (Daejeon)', ko: '한밭(대전)', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.38, 36.35, 10], [127.43, 36.31, 7]], note: 'Daejeon, 大田: “the big field”, from the native name Hanbat (한밭), the broad basin field between the Gap and Yudeung streams. Baekje’s Usul county (雨述郡) on the road east to Silla. The name is RECORD (later books; Hanbat is the native word behind the hanja); that it was farmed in this age is a reading.' },
+	{ id: 'naepo', en: 'Naepo fields', ko: '내포 들', side: 'baekje', from: 300, to: 1500, discs: [[126.82, 36.68, 12], [126.68, 36.6, 9]], note: 'Yesan and Hongseong, behind the bay.' },
+	{ id: 'yeongsan', en: 'Naju plain', ko: '나주평야', side: 'baekje', from: 300, to: 1500, great: true, discs: [[126.72, 35.02, 13], [126.85, 35.12, 10]], note: 'Naju and the Yeongsan, the old Mahan heartland of the great jar burials.' },
+	{ id: 'han_basin', en: 'Han river fields', ko: '한강 들', side: 'silla', from: 300, to: 1500, discs: [[127.1, 37.52, 9], [127.22, 37.45, 8]], note: 'Wiryeseong’s fields, Baekje’s first heart, Silla’s from 553. The Gimpo plain below it was still half marsh.' },
+	{ id: 'cheongju', en: 'Miho fields', ko: '미호천 들', side: 'silla', from: 300, to: 1500, discs: [[127.45, 36.62, 10]], note: 'Cheongju on the Miho, Sangdang: fought over by all three.' },
+	/* —— Silla and Gaya: basins, not plains —— */
+	{ id: 'gyeongju_basin', en: 'Gyeongju basin', ko: '경주 분지', side: 'silla', from: 1, to: 1500, discs: [[129.22, 35.85, 7]], note: 'The capital’s own fields.' },
+	{ id: 'yeongcheon', en: 'Yeongcheon fields', ko: '영천 들', side: 'silla', from: 536, to: 1500, discs: [[128.95, 35.97, 8]], note: 'Watered by Cheongje (536, RECORD by its stele).' },
+	{ id: 'daegu_basin', en: 'Daegu basin', ko: '대구 분지', side: 'silla', from: 300, to: 1500, discs: [[128.6, 35.87, 10], [128.73, 35.83, 7]], note: 'Dalgubeol and Apryang.' },
+	{ id: 'sangju', en: 'Sangju fields', ko: '상주 들', side: 'silla', from: 300, to: 1500, discs: [[128.16, 36.42, 9]], note: 'The upper Nakdong, with its old Gongeomji reservoir.' },
+	{ id: 'miryang', en: 'Miryang fields', ko: '밀양 들', side: 'silla', from: 300, to: 1500, discs: [[128.75, 35.5, 7]], note: 'Watered by Susanje, a Three Kingdoms reservoir.' },
+	{ id: 'gimhae_delta', en: 'Gimhae fields', ko: '김해 들', side: 'gaya', from: 1, to: 1500, discs: [[128.86, 35.25, 6]], note: 'The Nakdong mouth; the delta itself was still a bay.' },
+	/* —— Goguryeo —— */
+	{ id: 'taedong_plain', en: 'Pyongyang plain', ko: '평양평야', side: 'goguryeo', from: 300, to: 1500, great: true, discs: [[125.7, 39.02, 13], [125.55, 38.88, 11]], note: 'The capital’s plain on the Taedong, one of the north’s two great plains (some 500 km²).' },
+	{ id: 'jaeryeong', en: 'Jaeryeong plain', ko: '재령평야', side: 'goguryeo', from: 300, to: 1500, great: true, discs: [[125.38, 38.42, 13], [125.25, 38.55, 9]], note: 'Hwanghae’s rice and millet, the other of the north’s great plains.' },
+	{ id: 'anju', en: 'Anju plain', ko: '안주평야', side: 'goguryeo', from: 300, to: 1500, discs: [[125.75, 39.6, 9]], note: 'On the Salsu (Cheongcheon).' },
+	{ id: 'liaodong_fields', en: 'Liaodong fields', ko: '요동 들', side: 'goguryeo', from: 404, to: 1500, great: true, discs: [[123.15, 41.3, 18], [122.85, 41.0, 14]], note: 'Round Yodong fortress, Goguryeo’s richest western ground.' }
+];
+

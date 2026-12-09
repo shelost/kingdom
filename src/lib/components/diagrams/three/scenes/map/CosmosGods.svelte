@@ -17,7 +17,8 @@
 	} as const;
 
 	/** `fly`: the god is in the air and drifts up and down a little. `scale`: larger than a god's height (the realm rulers). */
-	export type GodSpot = { id: string; at: Vec3; fly?: boolean; scale?: number };
+	/** `quiet`: the god stands on a natural feature that is already named (a mountain), so the god's own name is not drawn. */
+	export type GodSpot = { id: string; at: Vec3; fly?: boolean; scale?: number; quiet?: boolean };
 </script>
 
 <script lang="ts">
@@ -40,8 +41,17 @@
 		height,
 		ko = false,
 		onwiki = undefined,
+		names = true,
+		pointer = null,
+		hovered = $bindable(null),
 		nameBoxes = $bindable([])
 	}: {
+		/** Names on (the map's Names switch); off, a god is named only while the pointer is on it. */
+		names?: boolean;
+		/** The pointer on the canvas, in its own pixels. */
+		pointer?: { x: number; y: number } | null;
+		/** Out: the wiki id of the god under the pointer, for the map's click. */
+		hovered?: string | null;
 		spots: GodSpot[];
 		/** World height of a figure. */
 		height: number;
@@ -216,7 +226,7 @@
 				if (!s) return null;
 				const tall = height * (s.scale ?? 1);
 				const k = tall / b.tall;
-				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1 };
+				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1, quiet: !!s.quiet };
 			})
 			.filter((p) => p !== null)
 	);
@@ -289,7 +299,7 @@
 		const out = new Map<string, number>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
 		nudgeBoxes = boxes;
-		for (const p of [...placed].sort((a, b) => Number(b.big) - Number(a.big))) {
+		for (const p of [...placed].filter((p) => !p.quiet).sort((a, b) => Number(b.big) - Number(a.big))) {
 			const s = kit.project(p.head);
 			/* a gold pill: the name and its padding */
 			const w = p.name.length * (p.big ? 6.6 : 5.8) + 20;
@@ -306,6 +316,21 @@
 	});
 
 	let nudgeBoxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+	/** The god whose figure is under the pointer: foot to head on screen, half as wide as tall. */
+	const hoverId = $derived.by(() => {
+		if (!pointer) return null;
+		for (const p of placed) {
+			const f = kit.project(bob(p));
+			const h = kit.project(p.head);
+			const half = Math.max(10, Math.abs(f.y - h.y) * 0.3);
+			if (Math.abs(pointer.x - f.x) < half && pointer.y > Math.min(f.y, h.y) - 14 && pointer.y < Math.max(f.y, h.y) + 4) return p.id;
+		}
+		return null;
+	});
+	$effect(() => {
+		const id = hoverId;
+		hovered = id ? (placed.find((p) => p.id === id)?.wiki ?? null) : null;
+	});
 	$effect(() => {
 		void nudge;
 		nameBoxes = nudgeBoxes;
@@ -321,9 +346,11 @@
 	<T.Group position={bob(p)} scale={p.k}>
 		<T is={p.group} />
 	</T.Group>
-	<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
-		<span class="god-name" class:big={p.big} style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
-	</KitLabel>
+	{#if (names && !p.quiet) || hoverId === p.id}
+		<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
+			<span class="god-name" class:big={p.big} style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
+		</KitLabel>
+	{/if}
 {/each}
 
 <style lang="scss">

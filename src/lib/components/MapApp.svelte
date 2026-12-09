@@ -12,10 +12,11 @@
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import MapRangeRings from '$lib/components/MapRangeRings.svelte';
 	import MapLayerStrip from '$lib/components/MapLayerStrip.svelte';
+	import MapStats from './MapStats.svelte';
 	import MapSearch, { type MapFind } from '$lib/components/MapSearch.svelte';
 	import { FORT_IDS, PASSES, PLACE_GEO } from '$lib/mapFeatures';
 	import { DEFENCE_COLOR, DEFENCE_LINES } from '$lib/defenceLines';
-	import { HUBS, PORTS, RESOURCE } from '$lib/economy';
+	import { CRAFTS, FARMLANDS, HUBS, PORTS, RESOURCE } from '$lib/economy';
 	import { WOODS } from '$lib/woods';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
@@ -23,7 +24,7 @@
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
 	import { setMotion } from '$lib/components/diagrams/three/scenes/map/ambient';
-	import { COSMOS_GAZES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
+	import { gazesFor, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
 	 * The interactive cosmos / Samhan map. `/map`, Ovid's Home embed and the reader's
@@ -56,6 +57,20 @@
 	function flyTo(u: number, v: number, k: number, center = false) {
 		zoomTo = { n: ++zoomN, u, v, k, center };
 	}
+	/**
+	 * The 3D peninsula opens closer than its frame (Heewon, 2026-12-09: the default is the peninsula from
+	 * Buyeo to Tamla filling the screen), from every camera. The frame stays the whole of Samhan, so zoom 1
+	 * and every size and label rule keep their meaning, and the reader can still pull back to it.
+	 */
+	const OPEN_K = 1.35;
+	$effect(() => {
+		if (!view3d || scope !== 'samhan' || beginning) return;
+		/* centred a little south of the frame's middle, so Tamla clears the timeline */
+		const [u, v] = gaze === 'above' ? [0.07, -0.33] : [0, -0.2];
+		/* after the stage's own reframe has reset the zoom */
+		const t = setTimeout(() => flyTo(u, v, OPEN_K, true), 80);
+		return () => clearTimeout(t);
+	});
 	/** The search's pick, for the scene to centre. */
 	let seek = $state<{ n: number; k: number; lon?: number; lat?: number; x?: number; y?: number } | null>(null);
 	/** The wiki entry open over the map — the same panel as /wiki. */
@@ -66,7 +81,8 @@
 		wikiExpanded = false;
 	}
 	/** Opens on the story's year, else the year Daeya falls: the chronicle's centre of gravity. */
-	let year = $state(untrack(() => (startYear == null ? 642 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
+	let statsOpen = $state(false);
+	let year = $state(untrack(() => (startYear == null ? 632 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
 	/** Fish-eye strength on the wide frames — try them and keep the favourite. */
 	let fish = $state<FishEyeId>('mid');
 
@@ -99,6 +115,10 @@
 	let washes = $state(true);
 	/** Named 3D camera on the cosmos frame. */
 	let gaze = $state<CosmosGaze>('above');
+	/** A camera belongs to its scope (the cosmos's Journey, the peninsula's Surabol): another scope starts from its own default. */
+	$effect(() => {
+		if (gaze !== 'above' && !gazesFor(scope).some((g) => g.id === gaze)) gaze = 'above';
+	});
 	/** Beginning: the two circles become one, and the land is Pangaea. */
 	let beginning = $state(false);
 	const reduced = new MediaQuery('(prefers-reduced-motion: reduce)');
@@ -243,6 +263,10 @@
 			out.push({ key: `port:${p.id}`, en: p.en, ko: p.ko, kind: { en: 'Port', ko: '항구', icon: 'anchor' }, lon: p.lon, lat: p.lat, k: 9, then: () => (economic.ports = true) });
 		for (const h of HUBS)
 			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'hexagon' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
+		for (const f of FARMLANDS)
+			out.push({ key: `farm:${f.id}`, en: f.en, ko: f.ko, also: f.id === 'hanbat' ? ['Daejeon', '대전', '大田', 'big field'] : ['fields', 'farmland'], kind: { en: 'Farmland', ko: '들', icon: 'grass' }, color: '#f2c94c', lon: f.discs[0][0], lat: f.discs[0][1], k: 9, then: () => (economic.hubs = true) });
+		for (const c of CRAFTS)
+			out.push({ key: `craft:${c.id}`, en: c.en, ko: c.ko, also: ['workshop', 'crafting hub'], kind: { en: 'Crafting hub', ko: '공방', icon: 'construction' }, color: '#ffb347', lon: c.lon, lat: c.lat, k: 9, then: () => (economic.hubs = true) });
 		for (const w of WOODS)
 			out.push({ key: `wood:${w.id}`, en: w.en, ko: w.ko, kind: { en: 'Wood', ko: '숲', icon: 'forest' }, color: '#6fae5a', lon: w.lon, lat: w.lat, k: w.r > 0.1 ? 5 : 11, then: () => (sheets.nature = true) });
 		return out;
@@ -589,7 +613,12 @@
 							<span class="material-symbols-outlined chev" aria-hidden="true">expand_less</span>
 						</button>
 					</div>
-					<MapSearch items={finds} {ko} onpick={found} />
+					<div class="search-row">
+						<MapSearch items={finds} {ko} onpick={found} />
+						<button type="button" class="stats-btn" title={ko ? '나라별 국력' : 'Kingdom stats'} aria-label={ko ? '나라별 국력' : 'Kingdom stats'} onclick={() => (statsOpen = true)}>
+							<span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+						</button>
+					</div>
 					<div class="panel-body" id="map-panel-body" inert={folded}>
 						<div class="panel-inner">
 							<section class="sect">
@@ -712,12 +741,12 @@
 								</section>
 							{/if}
 
-							{#if (view3d && scope === 'cosmos' && !beginning) || showFish}
+							{#if (view3d && gazesFor(scope).length && !beginning) || showFish}
 								<div class="minor">
-									{#if view3d && scope === 'cosmos' && !beginning}
+									{#if view3d && gazesFor(scope).length && !beginning}
 										<div class="mrow">
 											<span class="mcap">{ko ? '시점' : 'Camera'}</span>
-											{#each COSMOS_GAZES as g (g.id)}
+											{#each gazesFor(scope) as g (g.id)}
 												<button type="button" class="mbtn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>{ko ? g.ko : g.en}</button>
 											{/each}
 										</div>
@@ -788,7 +817,36 @@
 	onCollapse={() => (wikiExpanded = false)}
 />
 
+{#if statsOpen}
+	<MapStats {year} {ko} onclose={() => (statsOpen = false)} />
+{/if}
+
 <style lang="scss">
+	.search-row {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		> :global(:first-child) {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+	.stats-btn {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		margin-right: 0.5rem;
+		border-radius: 8px;
+		border: 1px solid #c9a24a88;
+		background: #2a1d12cc;
+		color: #f2c94c;
+		cursor: pointer;
+		&:hover {
+			background: #3a2a18;
+		}
+	}
 	.map-page {
 		position: fixed;
 		inset: 0;
