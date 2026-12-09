@@ -1,8 +1,8 @@
 <script lang="ts">
 	/**
-	 * The Stage's site picker, as a map or a list. The map is the map page's 3D relief
-	 * with only the built sites lit, the open one ringed: scroll out (or pick a frame)
-	 * from Samhan to the two courts to the known world, where Persia and Rome give way to
+	 * The Stage's site picker, as a map or a list. The map is the map page's 3D map with
+	 * only its Political and Elevation types on and none of its settings, the built sites
+	 * lit, the open one ringed: scroll out (or pick a frame) from Samhan to the two courts to the known world, where Persia and Rome give way to
 	 * the road west, the Western Flower Fields and the Gateway. Docked beside the stage,
 	 * or opened large over it. The list groups every built site; it is also what shows
 	 * without WebGL.
@@ -13,7 +13,8 @@
 	import { formatYear } from '$lib/borders';
 	import { COSMOS_SCOPES, viewBox, type CosmosScope } from '$lib/cosmos';
 	import { storyImg } from '$lib/img';
-	import { STAGE_ANCHORS } from '$lib/stage/placeStage';
+	import { STAGE_ANCHORS, stageSiteOf } from '$lib/stage/placeStage';
+	import { STAGE_MAP_LAYERS } from '$lib/stage/stageMap';
 	import { STAGE_SITES, SITE_GROUPS, siteFlag, siteThumb, type StageSite, type StageSiteId } from '$lib/stage/sites';
 
 	let {
@@ -90,14 +91,22 @@
 	const aspect = $derived(
 		expanded && boxW && boxH ? boxW / boxH : scope === 'cosmos' ? viewBox(layout).w / viewBox(layout).h : DOCK_ASPECT[scope]
 	);
+	/** A miniature town that is a built site opens it, as its light does. */
+	function onsite(id: string): boolean {
+		const s = stageSiteOf(id);
+		if (!s || !shows(s)) return false;
+		pick(s);
+		return true;
+	}
+	/** The map page's map, Political and Elevation only (see stageMap.ts). */
 	const sceneProps = $derived({
+		...STAGE_MAP_LAYERS,
 		year,
 		ko,
-		detail: false,
-		kinds: ['city', 'harbor'],
 		scope,
 		layout,
 		select: { anchors, active: site, onselect: pick },
+		minis: { boost: 1, onsite },
 		onscope: (s: CosmosScope) => (scope = s)
 	});
 </script>

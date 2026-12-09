@@ -5,7 +5,8 @@
 	 * same elevation (worldRelief.ts); the frames differ only in zoom. World is 이승's
 	 * circle cylinder (cosmos living disc without the myth fringe); cosmos adds 저승
 	 * and the myth stations. Realm and place labels ride the relief in the DOM. With
-	 * `select`, it is the Stage's site picker: only the built sites are lit.
+	 * `select`, it is the Stage's site picker: the same map, with only the built sites lit
+	 * (the Stage passes the map page's look with Political and Elevation on: stage/stageMap.ts).
 	 */
 	import { districtsAt } from '$lib/districts';
 	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
@@ -1709,7 +1710,7 @@
 	 * wherever the Political colours lie on the peninsula and the Ecumene. A camp under a kingdom's paint
 	 * (the Malgal Goguryeo ruled) is that kingdom's and does not walk.
 	 */
-	const nomadsOn = $derived(!beginning && !select && !!field && washes && !modernOn && peoples && (scope === 'samhan' || scope === 'sphere'));
+	const nomadsOn = $derived(!beginning && !!field && washes && !modernOn && peoples && (scope === 'samhan' || scope === 'sphere'));
 	const nomads = $derived.by(() => {
 		if (!nomadsOn) return [];
 		void closeOn;
@@ -1853,7 +1854,6 @@
 	{rulers}
 	labels={(labels || godsOn) && !modernOn}
 	{rivers}
-	quiet={!!select}
 	{fish}
 	{terrain}
 	washes={washes && !modernOn}
@@ -2095,7 +2095,7 @@
 
 {#each realms as r (r.key)}
 	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={realmsOn && (!r.statelet || stateletsOn)}>
-		<span class={['realm', { small: r.minor, statelet: r.statelet, quiet: !!select }]} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
+		<span class={['realm', { small: r.minor, statelet: r.statelet }]} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
 			{#if r.flag}<img class="flag" src={r.flag} alt="" decoding="async" />{/if}
 			<span class="name">{ko ? r.korean || r.label : r.label}</span>
 		</span>
@@ -2997,10 +2997,5 @@
 		font-style: normal;
 		font-weight: 650;
 		letter-spacing: 0.01em;
-	}
-
-	.realm.quiet {
-		opacity: 0.55;
-		font-size: 1em;
 	}
 </style>
