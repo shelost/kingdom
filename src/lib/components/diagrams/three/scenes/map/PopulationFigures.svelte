@@ -35,8 +35,12 @@
 		new THREE.BoxGeometry(0.08, 0.3, 0.1).translate(0.2, 0.52, 0)
 	])!;
 	const head = mergeGeometries([new THREE.CylinderGeometry(0.05, 0.05, 0.05, 8).translate(0, 0.72, 0), new THREE.CylinderGeometry(0.12, 0.12, 0.2, 14).translate(0, 0.84, 0)])!;
-	const bodyMat = new THREE.MeshLambertMaterial({ color: '#ffffff' });
-	const headMat = new THREE.MeshLambertMaterial({ color: '#f1c27d' });
+	/*
+	 * Transparent (at full opacity) so they draw in the same pass as the close relief, which paints
+	 * without a depth test: an opaque figure would be drawn first and painted over (the forts do the same).
+	 */
+	const bodyMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true });
+	const headMat = new THREE.MeshLambertMaterial({ color: '#f1c27d', transparent: true });
 	onDestroy(() => {
 		body.dispose();
 		head.dispose();

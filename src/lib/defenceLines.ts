@@ -26,6 +26,10 @@
  * - Silla cut Gyerip in 156 and Jungnyeong in 158 (record); the inner line through them is ours.
  * The exact courses between the named forts are the chronicle's placement.
  *
+ * The frontier lines (the Liao forts, the Imjin, Silla's and Baekje's border lines) are not drawn as
+ * lines: the border walls between the kingdoms are the first line, and only their forts stand on the
+ * map. What the Military layer draws are the lines behind the frontier and the rings round the capitals.
+ *
  * A line is unbroken from end to end (Heewon: no gaps). Where it runs along a mountain range (a point
  * marked 'r' begins such a stretch) the range is the wall and it is drawn lower; where a road crosses,
  * the pass's own mark stands on the line.
@@ -50,7 +54,11 @@ export type DefenceLine = {
 	ring?: { at: [number, number]; r: number };
 	/** Forts on the line that the map's place list does not already carry. */
 	forts?: DefenceFort[];
-	/** False when another layer already draws it (the Western Wall): only its name is added. */
+	/**
+	 * False where the line is the frontier itself: the border walls already stand there (Heewon,
+	 * 2026-12-09: a border is not a defence line), so only its forts are drawn. The Western Wall is
+	 * drawn by its own layer.
+	 */
 	drawn?: boolean;
 	note: string;
 };
@@ -64,6 +72,7 @@ export const DEFENCE_COLOR: Record<DefenceLine['side'], string> = {
 export const DEFENCE_LINES: DefenceLine[] = [
 	{
 		id: 'gog-liao',
+		drawn: false,
 		side: 'goguryeo',
 		depth: 1,
 		kind: 'line',
@@ -160,6 +169,7 @@ export const DEFENCE_LINES: DefenceLine[] = [
 	},
 	{
 		id: 'gog-imjin',
+		drawn: false,
 		side: 'goguryeo',
 		depth: 1,
 		kind: 'line',
@@ -186,6 +196,7 @@ export const DEFENCE_LINES: DefenceLine[] = [
 	},
 	{
 		id: 'silla-west',
+		drawn: false,
 		side: 'silla',
 		depth: 1,
 		kind: 'line',
@@ -217,6 +228,7 @@ export const DEFENCE_LINES: DefenceLine[] = [
 	},
 	{
 		id: 'silla-north',
+		drawn: false,
 		side: 'silla',
 		depth: 1,
 		kind: 'line',
@@ -286,6 +298,7 @@ export const DEFENCE_LINES: DefenceLine[] = [
 	},
 	{
 		id: 'baekje-east',
+		drawn: false,
 		side: 'baekje',
 		depth: 1,
 		kind: 'line',

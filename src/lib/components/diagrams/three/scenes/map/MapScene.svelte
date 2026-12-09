@@ -13,7 +13,7 @@
 	import NomadCamps from './NomadCamps.svelte';
 	import RouteShips from './RouteShips.svelte';
 	import type { MapShipKind } from '$lib/stage/build/boats';
-	import { borderWallsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
+	import { borderWallsAt, wallGapsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -63,7 +63,7 @@
 	import ClanPlaques from './ClanPlaques.svelte';
 	import PopulationFigures from './PopulationFigures.svelte';
 	import { populationFigures } from '$lib/population';
-	import { DEFENCE_COLOR, DEFENCE_LINES, capitalOf, defenceStateAt } from '$lib/defenceLines';
+	import { DEFENCE_COLOR, DEFENCE_LINES, defenceStateAt, ringLine } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
 	import { HUBS, PORTS, PORT_BY_PLACE, RESOURCE } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
@@ -520,8 +520,8 @@
 
 	/**
 	 * The holy sites of the Gods view, at their real places (survey and heritage-register coordinates
-	 * where they exist). `en` is the English sense of the name, `rom` the Korean name romanized, shown
-	 * small beneath; `rank` 1 also stands on the Ecumene, and a lower rank gives way first when names
+	 * where they exist). `en` is the English sense of the name, `rom` the Korean name romanized (kept
+	 * for reference; the map's gold pill shows one name, in the reader's language); `rank` 1 also stands on the Ecumene, and a lower rank gives way first when names
 	 * would collide. `subs`: the lesser places of a site (a peak, a lake, the members of a group), each
 	 * a link to its own page and, where it stands apart, a mark of its own.
 	 * Record and legend: the three mountains are the Samguk Sagi's (Hyeollye's place, near Cheongdo, is
@@ -549,12 +549,10 @@
 			subs: [{ id: 'heaven_lake', en: 'Heaven Lake', ko: '천지', lon: 128.0567, lat: 41.9917, wiki: 'paektu' }] },
 		{ id: 'jolbon', en: 'Five Maidens Mountain', rom: 'Onyeosan', ko: '오녀산', lon: 125.4142, lat: 41.3268, icon: 'landscape', rank: 2, mountain: true, wiki: 'five_maidens',
 			subs: [{ id: 'holbon_fort', en: 'Jumong’s first fortress', ko: '홀본성', lon: 125.4142, lat: 41.3268, wiki: 'jolbon' }] },
-		{ id: 'three_mountains', en: 'Three Goddess Mountains', rom: 'Samsan', ko: '삼산', lon: 128.99, lat: 35.82, icon: 'landscape', rank: 1, wiki: 'steam_cavern',
-			subs: [
-				{ id: 'mt_narim', en: 'Mt. Narim', ko: '나림', lon: 129.2386, lat: 35.8325, mountain: true, wiki: 'narim' },
-				{ id: 'mt_golhwa', en: 'Mt. Golhwa', ko: '골화', lon: 128.943, lat: 35.958, mountain: true, wiki: 'golhwa' },
-				{ id: 'mt_hyulle', en: 'Mt. Hyullé', ko: '혈례', lon: 128.78, lat: 35.68, mountain: true, wiki: 'hyulle' }
-			] },
+		/* the three goddesses' own mountains, each named where it stands (no group label over them: Heewon, 2026-12-09) */
+		{ id: 'mt_narim', en: 'Mt. Narim', rom: 'Narimsan', ko: '나림', lon: 129.2386, lat: 35.8325, icon: 'landscape', rank: 2, mountain: true, wiki: 'narim' },
+		{ id: 'mt_golhwa', en: 'Mt. Golhwa', rom: 'Golhwasan', ko: '골화', lon: 128.943, lat: 35.958, icon: 'landscape', rank: 2, mountain: true, wiki: 'golhwa' },
+		{ id: 'mt_hyulle', en: 'Mt. Hyullé', rom: 'Hyeollyesan', ko: '혈례', lon: 128.78, lat: 35.68, icon: 'landscape', rank: 2, mountain: true, wiki: 'hyulle' },
 		{ id: 'gayasan', en: 'Mt. Gaya', rom: 'Gayasan', ko: '가야산', lon: 128.1208, lat: 35.8231, icon: 'landscape', rank: 2, mountain: true, wiki: 'jeonggyeon' },
 		{ id: 'jirisan', en: 'Mt. Jiri', rom: 'Jirisan', ko: '지리산', lon: 127.7306, lat: 35.3369, icon: 'landscape', rank: 2, mountain: true,
 			subs: [{ id: 'cheonwangbong', en: 'Heavenly King Peak', ko: '천왕봉', lon: 127.7306, lat: 35.3369, mountain: true }] },
@@ -590,9 +588,7 @@
 	});
 	/** Apart from the site's own point: a mark of its own on the ground, so the site's label leaves it out. */
 	const standsApart = (h: { lon: number; lat: number }, s: { lon: number; lat: number }) => Math.hypot(s.lon - h.lon, s.lat - h.lat) > 0.02;
-	/** The lesser places the label lists: only those on the site's own point (Heaven Lake on Mt. Taebek). */
-	const ownSubs = (h: Holy) => (h.subs ?? []).filter((s) => !standsApart(h, s));
-	/** The members of a site that stand apart from its own point (the three mountains), marked where they are. */
+	/** The lesser places of a site that stand apart from its own point (Heaven Lake beside Mt. Taebek's summit), marked where they are; those on the point itself go unnamed, the pill keeps to one name. */
 	const holyMarks = $derived.by(() => {
 		if (scope !== 'samhan') return [];
 		return holy.flatMap((h) =>
@@ -704,8 +700,6 @@
 	type Slot = { dx: number; dy: number };
 	/** Where the gods' names stand on screen, as their own layout set them. */
 	let godNames = $state<{ x0: number; y0: number; x1: number; y1: number }[]>([]);
-	/** Longest line of a holy site's name, in ems, before it wraps. */
-	const HOLY_WRAP = 9;
 	/** Last frame's spots: a name keeps its side of its point while that side stays clear. */
 	let lastSpots = new Map<string, Slot>();
 	const nameSpots = $derived.by(() => {
@@ -762,8 +756,11 @@
 				{ dx: w / 2, dy: h / 2 + gap },
 				{ dx: -w / 2, dy: h / 2 + gap }
 			];
-			// a site under a crowd of gods: a step farther out
-			if (lift) for (const t of tries.slice(0, 4)) tries.push({ dx: t.dx * 2.2, dy: t.dy * 2.2 });
+			/*
+			 * No step farther out: a pill pushed two widths off its point reads as the next mountain's
+			 * (Heewon, 2026-12-09: the labels were a mess). With no clear side beside its point it waits for
+			 * a closer view; only the great sites (must) are placed regardless.
+			 */
 			/* the spot it had last frame first, so a name holds still while the view moves */
 			const prev = lastSpots.get(id);
 			const order = lift ? tries : [{ dx: 0, dy: 0 }, ...tries];
@@ -793,17 +790,10 @@
 			out.set(id, best);
 		};
 		const em = 10;
-		/* a name wraps at HOLY_WRAP ems, so a long one grows a line, not a mile */
-		const wrap = HOLY_WRAP * em;
-		const rows = (w: number) => Math.max(1, Math.ceil(w / wrap));
+		/* a holy place's gold pill: one line, its name in the reader's language and its mark */
 		for (const h of [...holy].sort((a, b) => a.rank - b.rank)) {
 			const p = layoutProject(h.at);
-			const title = (ko ? h.ko : h.en).length * em * 0.58 + em * 1.6;
-			const rom = ko ? 0 : h.rom.length * em * 0.47;
-			const subs = ownSubs(h).map((s) => (ko ? s.ko : s.en).length * em * 0.5);
-			const widths = [title, rom, ...subs];
-			const lines = rows(title) * 1.15 + (ko ? 0 : rows(rom) * 0.9) + subs.reduce((n, w) => n + rows(w) * 0.95, 0);
-			set(h.id, p.x, p.y, Math.min(wrap, Math.max(...widths)) + em * 1.2, em * lines * 1.15 + 6, true, h.rank === 1);
+			set(h.id, p.x, p.y, (ko ? h.ko : h.en).length * em * 0.6 + em * 2.4, em * 1.7, true, h.rank === 1);
 		}
 		for (const m of holyMarks) {
 			const p = layoutProject(m.at);
@@ -812,8 +802,7 @@
 		/* the land's great forms: a broad name that steps off its line rather than sit on a god */
 		for (const l of landforms) {
 			const p = layoutProject(l.at);
-			const w = Math.max((ko ? l.ko : l.en).length * em * 0.72, ko ? 0 : l.rom.length * em * 0.5) + 10;
-			set(l.id, p.x, p.y, w, em * (ko ? 1.5 : 2.6), false);
+			set(l.id, p.x, p.y, (ko ? l.ko : l.en).length * em * 0.72 + 10, em * 1.5, false);
 		}
 		for (const w of woodNames) {
 			const p = layoutProject(w.at);
@@ -1072,48 +1061,36 @@
 			const color = DEFENCE_COLOR[d.side];
 			/*
 			 * The line as the timeline has it: where its kingdom holds the ground, glass (lower over a range,
-			 * where the range is the wall); where an enemy has taken it, a broken line; where the kingdom never
-			 * held it in this age, nothing.
+			 * where the range is the wall); where an enemy has taken it, or the kingdom never held it in this
+			 * age, a gap: the breach shows as the line missing, with no sign to say so. A frontier line
+			 * (drawn: false) is not drawn at all; the border walls stand there, and only its forts show.
 			 */
 			const state = defenceStateAt(d, year);
 			const runs: Vec3[][] = [];
 			const range: boolean[][] = [];
-			const ruins: { pts: Vec3[]; by: string; color: string }[] = [];
-			for (const st of state.stretches) {
-				const run: Vec3[] = [];
-				const low: boolean[] = [];
-				for (let i = 0; i < st.pts.length - 1; i++) {
-					alongGround([st.pts[i], st.pts[i + 1]], 0, false).forEach((p, k) => {
-						if (k === 0 && run.length) return;
-						run.push(p);
-						low.push(st.range[i]);
-					});
+			if (d.drawn !== false)
+				for (const st of state.stretches) {
+					if (st.lost) continue;
+					const run: Vec3[] = [];
+					const low: boolean[] = [];
+					for (let i = 0; i < st.pts.length - 1; i++) {
+						alongGround([st.pts[i], st.pts[i + 1]], 0, false).forEach((p, k) => {
+							if (k === 0 && run.length) return;
+							run.push(p);
+							low.push(st.range[i]);
+						});
+					}
+					if (run.length > 1) (runs.push(run), range.push(low));
 				}
-				if (run.length < 2) continue;
-				if (st.lost) ruins.push({ pts: run, by: st.lost, color: lineColor(st.lost) });
-				else if (d.drawn !== false) (runs.push(run), range.push(low));
-			}
 			const held = runs.flat();
-			const all = held.length ? held : ruins.flatMap((r) => r.pts);
-			const at = all[Math.min(all.length - 1, Math.floor(all.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? alongGround([d.line?.[0].slice(0, 2) as [number, number] ?? d.ring!.at], 0, false)[0];
+			const at = held[Math.min(held.length - 1, Math.floor(held.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? null;
 			/* each fort flies its holder's colour: a fort the enemy took is his */
 			const forts = (d.forts ?? []).map((f) => {
 				const holder = holderOfPoint(...project(f.at[0], f.at[1]), year);
 				const color = holder && holder !== d.side ? lineColor(holder) : DEFENCE_COLOR[d.side];
 				return { ...f, id: `${d.id}:${f.en}`, pos: geoAt(f.at[0], f.at[1], 0), color };
 			});
-			const cap = capitalOf(d.side, year);
-			const newest = state.breaches.reduce<(typeof state.breaches)[number] | null>((b, c) => (!b || c.since > b.since || (c.since === b.since && c.km > b.km) ? c : b), null);
-			const breaches = state.breaches.map((b) => ({
-				...b,
-				id: `${d.id}:${b.since}:${b.at.join(',')}`,
-				pos: geoAt(b.at[0], b.at[1], fitWidth * 0.006),
-				color: lineColor(b.by),
-				byName: polityName(b.by, year),
-				/* the newest breach of an outer line opens the road to the capital */
-				road: b === newest && d.kind === 'line' && b.km >= 10 ? alongGround([b.at, cap.at], fitWidth * 0.004, false) : null
-			}));
-			return { ...d, runs, range, ruins, breaches, cap, forts, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
+			return { ...d, runs, range, forts, at: at ? ([at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3) : null, color };
 		});
 	});
 	/** A captor's colour on the lines: the three kingdoms' own, any other its map colour. */
@@ -1166,8 +1143,6 @@
 	});
 	/** With the forts shown in 3D, a fort's diorama is its sign: its name waits for a close view (a capital's never does). */
 	const fortQuiet = (id: string) => view3d && !closeLabels && !capitalIn(id, year);
-	/** A line's full name once the view is in; from afar only its rank, in the kingdom's colour (its name on hover). */
-	const defenceNames = $derived(kit.zoom.k > 6);
 	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
 	const closeLabels = $derived(kit.zoom.k > 5);
 	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north']);
@@ -1312,8 +1287,11 @@
 		void closeOn;
 		setFishEye(fish);
 		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
+		const gaps = wallGapsAt(settled);
 		for (const w of borderWallsAt(settled)) {
 			if (!w.pts.some(([x, y]) => inSheet(x, y))) continue;
+			/* an open pass an enemy forced: the wall is simply down there */
+			const open = gaps.filter((g) => g.pair.includes(w.pair[0]) && g.pair.includes(w.pair[1]));
 			/*
 			 * A frontier runs on land: where the line crosses the sea (Silla and Wa across the strait), the
 			 * wall breaks off. A river, a lake or a low marsh under the line is not the sea: the wall stands
@@ -1329,6 +1307,13 @@
 				pts = [];
 			};
 			const step = (x: number, y: number) => {
+				if (open.some((g) => Math.hypot(x - g.x, y - g.y) < g.r)) {
+					flush();
+					wet = [];
+					wetLen = 0;
+					last = [x, y];
+					return;
+				}
 				const [fx, fy] = fishEye(x, y);
 				const g = groundAt(fx, fy);
 				const [wx, wz] = toMapWorld(fx, fy);
@@ -1449,6 +1434,21 @@
 			for (const s of h.subs ?? []) if (GOD_PEAKS.has(s.id)) out.push({ key: s.id, at: geoAt(s.lon, s.lat, peakLift) });
 		}
 		return out;
+	});
+
+	/**
+	 * The holy mountain itself marked on the land (Heewon, 2026-12-09: which mountain in the relief is the
+	 * gods'): a gold ring laid on the ground round each god's mountain, its summit inside, so the peak in
+	 * the topography reads as the holy one, not only the light above it. Mt. Taebek's ring is the widest.
+	 */
+	/* in degrees of latitude: wide enough to clear the god who stands on the summit; Narim and Toham, near neighbours, narrower */
+	const RING_DEG: Record<string, number> = { paektu: 0.22, halla: 0.12, jolbon: 0.08, mt_narim: 0.055, tohamsan: 0.055 };
+	const holyRings = $derived.by(() => {
+		if (!holy.length || modernOn || !layersOn) return [];
+		void closeOn;
+		return holy
+			.filter((h) => GOD_PEAKS.has(h.id))
+			.map((h) => ({ id: h.id, pts: alongGround(ringLine([h.lon, h.lat], RING_DEG[h.id] ?? 0.09, 64), fitWidth * 0.0008, false) }));
 	});
 
 	/** Sheet units across the fitted frame. Smaller as the reader zooms in. */
@@ -1930,7 +1930,8 @@
 	{/if}
 {/each}
 {#if peopleFigures.length}
-	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.0055 * holdK} drop={fitWidth * 0.12} />
+	<!-- a toy the size of a fort's sign: smaller and the crowd reads as dust, not people -->
+	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.02 * holdK} drop={fitWidth * 0.12} />
 {/if}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
@@ -1939,36 +1940,12 @@
 	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
 {/if}
 {#each defences as d (d.id)}
-	{#if labels}
+	<!-- a line's rank alone, in its kingdom's colour (its name on hover): the lines carry no names -->
+	{#if labels && d.at}
 		<KitLabel at={d.at} tone="note" size="xs" moveDelay={0} title={`${ko ? d.ko : d.en}\n\n${d.note}`}>
-			<span class="defence-name" class:badge={!defenceNames} style:--dc={d.color}><b>{d.depth === 4 ? '◎' : d.depth}</b>{#if defenceNames}{ko ? d.ko : d.en}{/if}</span>
+			<span class="defence-name badge" style:--dc={d.color}><b>{d.depth === 4 ? '◎' : d.depth}</b></span>
 		</KitLabel>
 	{/if}
-	<!-- where an enemy took the line: the old line broken, under a haze of the taker's colour -->
-	{#each d.ruins as r, i (i)}
-		<MapLine points={r.pts} radius={lineW(0.0065)} color={r.color} opacity={kit.palette.light ? 0.4 : 0.3} glow />
-		<MapLine points={r.pts} radius={lineW(0.0016)} color={d.color} opacity={0.6} dash={lineW(0.016)} duty={0.38} />
-	{/each}
-	{#each d.breaches as b (b.id)}
-		{#if b.road}
-			<!-- the road the breach opened, running on to the capital -->
-			<MapLine points={b.road} radius={lineW(0.0055)} color={b.color} opacity={0.22} glow additive={!kit.palette.light} />
-			<MapLine points={b.road} radius={lineW(0.0028)} color={b.color} dash={lineW(0.05)} duty={0.3} flow={1.1} glow additive={!kit.palette.light} />
-		{/if}
-		<KitLabel
-			at={b.pos}
-			tone="note"
-			size="xs"
-			moveDelay={0}
-			title={ko
-				? `${b.since}년 ${b.byName.korean}의 돌파 · ${d.ko}${b.road ? ` · ${d.cap.ko}까지 길이 열림` : ''}`
-				: `${b.byName.label} broke ${d.en} here in ${b.since}.${b.road ? ` The road to ${d.cap.en} lies open.` : ''}`}
-		>
-			<span class="breach" style:--bc={b.color} style:--dc={d.color}
-				><b>⚔</b>{ko ? `${b.since} 돌파` : `Broken ${b.since}`}{#if b.road && defenceNames}<i>{ko ? `→ ${d.cap.ko}` : `→ ${d.cap.en}`}</i>{/if}</span
-			>
-		</KitLabel>
-	{/each}
 {/each}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
@@ -1987,7 +1964,7 @@
 	{@const slot = nameSpots.slots.get(l.id)}
 	{#if slot}
 		<KitLabel at={l.at} tone="note" size="xs" moveDelay={0}>
-			<span class="landform" style:translate="{slot.dx}px {slot.dy}px"><span class="name">{ko ? l.ko : l.en}</span>{#if !ko}<span class="rom">{l.rom}</span>{/if}</span>
+			<span class="landform" style:translate="{slot.dx}px {slot.dy}px">{ko ? l.ko : l.en}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -2021,17 +1998,10 @@
 		<KitLabel at={h.at} tone="note" size="xs" moveDelay={0}>
 			<span class="holy-at">
 				<i class={['holy-dot', { peak: h.mountain }]} aria-hidden="true"></i>
-				<span class="holy" style:translate="{slot.dx}px {slot.dy}px">
-					<button type="button" class="holy-name" disabled={!open(h.wiki)} onclick={open(h.wiki)}>
-						<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}
-					</button>
-					{#if !ko}<span class="holy-rom">{h.rom}</span>{/if}
-					{#each ownSubs(h) as sub (sub.id)}
-						<button type="button" class="holy-sub" disabled={!open(sub.wiki)} onclick={open(sub.wiki)}>
-							<i class={['holy-dot', 'mini', { peak: sub.mountain }]} aria-hidden="true"></i>{ko ? sub.ko : sub.en}
-						</button>
-					{/each}
-				</span>
+				<!-- Mythical: a gold pill with the name in the reader's language alone -->
+				<button type="button" class="myth-pill" style:translate="{slot.dx}px {slot.dy}px" disabled={!open(h.wiki)} onclick={open(h.wiki)}>
+					<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}
+				</button>
 			</span>
 		</KitLabel>
 	{/if}
@@ -2045,7 +2015,7 @@
 			{#if slot && closeIn}
 				<button
 					type="button"
-					class="holy-mark"
+					class="myth-pill small"
 					style:translate="{slot.dx}px {slot.dy}px"
 					disabled={!m.wiki || !onwiki}
 					onclick={m.wiki && onwiki ? () => onwiki(m.wiki!) : undefined}>{ko ? m.ko : m.en}</button
@@ -2231,6 +2201,11 @@
 {#if godPeaks.length}
 	<PeakGlow peaks={godPeaks} size={0.05} />
 {/if}
+{#each holyRings as r (r.id)}
+	<!-- the god's mountain: a gold ring on its slopes, a soft glow under a bright line -->
+	<MapLine points={r.pts} radius={lineW(0.006)} color="#ffcf5a" opacity={0.45} glow additive={!kit.palette.light} />
+	<MapLine points={r.pts} radius={lineW(0.0016)} color="#f2b632" edge="#3a2400" />
+{/each}
 
 {#if select}
 	<StageSites
@@ -2413,13 +2388,6 @@
 		font-weight: 600;
 		color: color-mix(in srgb, #6b4219 85%, transparent);
 		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
-		& .rom {
-			font-size: 0.72em;
-			letter-spacing: 0.08em;
-			text-transform: none;
-			font-weight: 500;
-			opacity: 0.75;
-		}
 		:global(html[data-theme='dark']) & {
 			color: #e0b778;
 		}
@@ -2462,70 +2430,41 @@
 			}
 		}
 	}
-	.holy {
-		display: inline-flex;
-		flex-direction: column;
-		align-items: center;
-		/* long names wrap: the label stays a handful of words wide */
-		width: max-content;
-		max-width: 9em;
-		white-space: normal;
-		text-align: center;
-		text-wrap: balance;
-		padding: 0.15em 0.55em 0.2em 0.45em;
-		border-radius: 0.8em;
-		background: color-mix(in srgb, var(--bg) 82%, transparent);
-		box-shadow: 0 0 0 1px color-mix(in srgb, #c8961e 55%, transparent);
-		line-height: 1.15;
-		& .material-symbols-outlined {
-			font-size: 1.25em;
-			vertical-align: -0.2em;
-			margin-right: 0.15em;
-		}
-	}
-	.holy-name,
-	.holy-sub,
-	.holy-mark {
+	/*
+	 * Mythical: a gold pill, black text, one language (Heewon, 2026-12-09). No other layer uses gold
+	 * pills, so a holy place or a god reads as myth before its name is read.
+	 */
+	.myth-pill {
 		all: unset;
-		font-weight: 600;
-		color: #8a5a00;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2em;
+		width: max-content;
+		white-space: nowrap;
+		padding: 0.14em 0.6em 0.18em 0.45em;
+		border-radius: 999px;
+		background: linear-gradient(#f4cf6a, #d9a53a);
+		color: #120c02;
+		font-weight: 650;
+		font-style: normal;
+		letter-spacing: 0.01em;
+		line-height: 1.15;
+		box-shadow: 0 0 0 1px rgb(60 38 0 / 0.55), 0 1px 4px rgb(0 0 0 / 0.45);
 		pointer-events: auto;
 		cursor: pointer;
+		& .material-symbols-outlined {
+			font-size: 1.2em;
+			vertical-align: -0.2em;
+		}
+		&.small {
+			font-size: 0.86em;
+			padding: 0.1em 0.5em 0.13em;
+		}
 		&:disabled {
 			cursor: default;
 		}
 		&:not(:disabled):hover {
-			text-decoration: underline;
-			text-underline-offset: 2px;
-		}
-	}
-	.holy-rom {
-		font-size: 0.8em;
-		font-style: normal;
-		color: color-mix(in srgb, #8a5a00 55%, transparent);
-	}
-	.holy-sub {
-		display: inline-flex;
-		align-items: center;
-		font-size: 0.85em;
-		font-weight: 500;
-	}
-	.holy-mark {
-		font-size: 0.85em;
-		font-weight: 500;
-		white-space: nowrap;
-		padding: 0.05em 0.4em;
-		border-radius: 0.7em;
-		background: color-mix(in srgb, var(--bg) 75%, transparent);
-	}
-	:global(html[data-theme='dark']) {
-		& .holy-name,
-		& .holy-sub,
-		& .holy-mark {
-			color: #e6b04a;
-		}
-		& .holy-rom {
-			color: color-mix(in srgb, #e6b04a 60%, transparent);
+			background: linear-gradient(#ffe08a, #e6b44a);
 		}
 	}
 	.place {
@@ -2902,29 +2841,6 @@
 		background: color-mix(in srgb, var(--dc) 55%, #1a1410);
 		box-shadow: 0 1px 3px #0008;
 	}
-	/* where a line was broken: the taker's colour, the year, and (up close) the capital the road now opens on */
-	.breach {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3em;
-		padding: 0.12em 0.5em 0.12em 0.3em;
-		border-radius: 999px;
-		background: color-mix(in srgb, var(--bc) 82%, black);
-		border: 1.5px solid var(--dc);
-		color: #fff;
-		font-weight: 700;
-		white-space: nowrap;
-		box-shadow: 0 0 10px color-mix(in srgb, var(--bc) 60%, transparent);
-	}
-	.breach b {
-		font-size: 1.05em;
-	}
-	.breach i {
-		font-style: normal;
-		font-weight: 600;
-		opacity: 0.9;
-	}
-	/* a defence line's name: its rank in a ring of the kingdom's colour, then the line */
 	.defence-name {
 		display: inline-flex;
 		align-items: center;

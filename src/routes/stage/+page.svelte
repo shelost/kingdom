@@ -15,6 +15,8 @@
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
 	import { QUALITY, STAGE_QUALITIES, type StageQuality } from '$lib/stage/quality';
 	import { currentLevel, setLevel, startLevel } from '$lib/level.svelte';
+	import type { StageDrive } from '$lib/stage/build';
+	import type { ExploreInput, ExploreState } from '$lib/stage/explore';
 
 	const PANEL_KEY = 'stage-panel';
 
@@ -183,6 +185,143 @@
 	/** A film's set brought onto the site (`?set=`). */
 	let cast = $state.raw<CastFactory | undefined>(undefined);
 	let api: StageApi | null = null;
+
+	/* ---------------------------------------------------------- Explore: walk the stage as one of the hall's figures */
+
+	/** The figure being worn, or null while the stage is only looked at. */
+	let exploring = $state<{ id: string; en: string; ko: string } | null>(null);
+	let picking = $state(false);
+	let pickQ = $state('');
+	let wearList = $state.raw<{ id: string; en: string; ko: string }[]>([]);
+	let exMode = $state<ExploreState['mode']>('ground');
+	let touchy = $state(false);
+	/** A film's set that stood before the visitor stepped in, put back on the way out. */
+	let castBefore: CastFactory | undefined;
+	/** The camera Explore steers; the scene reads it every frame. */
+	const drive: StageDrive = { on: false, pos: [0, 0, 0], target: [0, 0, 0], fov: 55 };
+	const input: ExploreInput = { keys: new Set(), stick: { x: 0, y: 0 }, yaw: 0, pitch: 0.32, dist: 5.5, jump: false };
+	const wearShown = $derived.by(() => {
+		const q = pickQ.trim().toLowerCase();
+		return q ? wearList.filter((w) => w.en.toLowerCase().includes(q) || w.ko.includes(q) || w.id.includes(q)) : wearList;
+	});
+
+	async function openPicker() {
+		picking = true;
+		pickQ = '';
+		if (!wearList.length) {
+			const { wearable } = await import('$lib/stage/explore');
+			wearList = await wearable();
+		}
+	}
+
+	async function startExplore(w: { id: string; en: string; ko: string }) {
+		picking = false;
+		const { exploreCast } = await import('$lib/stage/explore');
+		const v = views.find((x) => x.id === view) ?? views[0];
+		// begin where the chosen view was looking, with the camera on the same side
+		const aim: [number, number] | null = v ? [v.target[0], v.target[2]] : null;
+		input.yaw = v ? Math.atan2(v.pos[0] - v.target[0], v.pos[2] - v.target[2]) : 0;
+		input.pitch = 0.32;
+		input.dist = 5.5;
+		input.keys.clear();
+		input.stick.x = input.stick.y = 0;
+		if (!exploring) castBefore = cast;
+		exploring = w;
+		exMode = 'ground';
+		openMenu = null;
+		if (selected) choose(null);
+		document.documentElement.classList.add('in-game');
+		cast = exploreCast(w.id, input, drive, (b) => aim ?? b.center, (st) => {
+			if (st.mode !== exMode) exMode = st.mode;
+		});
+	}
+
+	function stopExplore() {
+		if (!exploring) return;
+		exploring = null;
+		drive.on = false;
+		input.keys.clear();
+		cast = castBefore;
+		castBefore = undefined;
+		document.documentElement.classList.remove('in-game');
+		refocus++;
+	}
+
+	/** Keys the body listens to; everything else (⌘K, Escape) still reaches the page. */
+	const EXPLORE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'AltLeft', 'ControlLeft']);
+	function exploreKey(e: KeyboardEvent, down: boolean): boolean {
+		if (!exploring || typing(e.target)) return false;
+		if (down && e.key === 'Escape') {
+			if (picking) picking = false;
+			else stopExplore();
+			return true;
+		}
+		if (down && e.code === 'KeyR') {
+			input.reset = true;
+			return true;
+		}
+		if (!EXPLORE_KEYS.has(e.code)) return false;
+		e.preventDefault();
+		if (down) input.keys.add(e.code);
+		else input.keys.delete(e.code);
+		return true;
+	}
+
+	/* the pad over the scene: a mouse drags the camera round; on a touch screen the left half is the stick */
+	let lookId: number | null = null;
+	let stickId: number | null = null;
+	let stickAt = { x: 0, y: 0 };
+	let stickKnob = $state({ x: 0, y: 0, on: false, ox: 0, oy: 0 });
+	let lastP = { x: 0, y: 0 };
+	function padDown(e: PointerEvent) {
+		const el = e.currentTarget as HTMLElement;
+		el.setPointerCapture(e.pointerId);
+		if (e.pointerType === 'touch') touchy = true;
+		const r = el.getBoundingClientRect();
+		if (e.pointerType === 'touch' && e.clientX - r.left < r.width * 0.45 && stickId == null) {
+			stickId = e.pointerId;
+			stickAt = { x: e.clientX, y: e.clientY };
+			stickKnob = { x: 0, y: 0, on: true, ox: e.clientX - r.left, oy: e.clientY - r.top };
+			return;
+		}
+		lookId = e.pointerId;
+		lastP = { x: e.clientX, y: e.clientY };
+	}
+	function padMove(e: PointerEvent) {
+		if (e.pointerId === stickId) {
+			const dx = e.clientX - stickAt.x;
+			const dy = e.clientY - stickAt.y;
+			const l = Math.hypot(dx, dy);
+			const k = l > 48 ? 48 / l : 1;
+			stickKnob = { ...stickKnob, x: dx * k, y: dy * k };
+			input.stick.x = (dx * k) / 48;
+			input.stick.y = -(dy * k) / 48;
+			// pushed to the rim: a run becomes a sprint
+			if (l > 70) input.keys.add('ShiftLeft');
+			else input.keys.delete('ShiftLeft');
+			return;
+		}
+		if (e.pointerId !== lookId) return;
+		const dx = e.clientX - lastP.x;
+		const dy = e.clientY - lastP.y;
+		lastP = { x: e.clientX, y: e.clientY };
+		input.yaw -= dx * 0.006;
+		input.pitch = Math.max(-0.35, Math.min(1.35, input.pitch + dy * 0.005));
+	}
+	function padUp(e: PointerEvent) {
+		if (e.pointerId === stickId) {
+			stickId = null;
+			input.stick.x = input.stick.y = 0;
+			input.keys.delete('ShiftLeft');
+			stickKnob = { x: 0, y: 0, on: false, ox: 0, oy: 0 };
+		}
+		if (e.pointerId === lookId) lookId = null;
+	}
+	function padWheel(e: WheelEvent) {
+		e.preventDefault();
+		input.dist = Math.max(1.6, Math.min(60, input.dist * Math.exp(e.deltaY * 0.0012)));
+	}
+	$effect(() => () => document.documentElement.classList.remove('in-game'));
 
 	/* The last view of each site is kept on this device and shown while its walls rise, so a
 	   return visit opens on a picture of the place and the model fades in over it. */
@@ -570,6 +709,7 @@
 	}
 
 	function onKey(e: KeyboardEvent) {
+		if (exploreKey(e, true)) return;
 		// ⌘K or / goes to the search from anywhere on the stage
 		if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing(e.target))) {
 			e.preventDefault();
@@ -782,9 +922,9 @@
 	/>
 </svelte:head>
 
-<svelte:window onpointerdown={closeMenus} onkeydown={onKey} />
+<svelte:window onpointerdown={closeMenus} onkeydown={onKey} onkeyup={(e) => exploreKey(e, false)} onblur={() => input.keys.clear()} />
 
-<main class={['stage', { 'side-open': sideShown, carding }]} bind:clientWidth={viewW} bind:clientHeight={viewH}>
+<main class={['stage', { 'side-open': sideShown && !exploring, carding, exploring: !!exploring }]} bind:clientWidth={viewW} bind:clientHeight={viewH}>
 	<section class={['view', { playing: onBoard }]} aria-label={playing ? `${playing.en}${onBoard ? ' · board' : ' · stage'}` : '3D grounds'}>
 		{#if onBoard && playing}
 			<div class="board-wrap">
@@ -813,6 +953,7 @@
 				{selected}
 				{inset}
 				{cast}
+				{drive}
 				onselect={choose}
 				onbusy={(b) => (busy = b)}
 				onbuilt={(info) => {
@@ -869,6 +1010,61 @@
 				ongo={go}
 				onfail={() => (noGl = true)}
 			/>
+		{/if}
+
+		{#if exploring && showGrounds && !placesHome}
+			<!-- the pad over the scene: drag to look, scroll to come closer; on touch, the left half steers -->
+			<div class="explore-pad" role="application" aria-label="Explore: move with W A S D, jump or climb with Space" onpointerdown={padDown} onpointermove={padMove} onpointerup={padUp} onpointercancel={padUp} onwheel={padWheel}>
+				{#if stickKnob.on}
+					<span class="stick" style:left="{stickKnob.ox}px" style:top="{stickKnob.oy}px" aria-hidden="true"><i style:translate="{stickKnob.x}px {stickKnob.y}px"></i></span>
+				{/if}
+			</div>
+			<div class="explore-hud">
+				<button type="button" class="explore-exit" onclick={stopExplore} title="Leave (Esc)">
+					<span class="material-symbols-outlined" aria-hidden="true">close</span>{reading.lang === 'ko' ? '나가기' : 'Leave'}
+				</button>
+				<button type="button" class="explore-who" onclick={openPicker} title={reading.lang === 'ko' ? '다른 인물' : 'Wear someone else'}>
+					<span class="material-symbols-outlined" aria-hidden="true">checkroom</span>{reading.lang === 'ko' ? exploring.ko : exploring.en}
+				</button>
+				{#if exMode === 'climb'}<span class="explore-mode">{reading.lang === 'ko' ? '오르는 중' : 'Climbing'}</span>{/if}
+				{#if exMode === 'swim'}<span class="explore-mode">{reading.lang === 'ko' ? '헤엄' : 'Swimming'}</span>{/if}
+			</div>
+			{#if !touchy}
+				<p class="explore-keys">
+					<b>W A S D</b> move · <b>Shift</b> sprint · <b>Space</b> jump · push into a wall to climb · drag to look · scroll to zoom · <b>R</b> back to start
+				</p>
+			{:else}
+				<button type="button" class="explore-jump" aria-label="Jump" onpointerdown={(e) => { e.stopPropagation(); input.jump = true; }}>
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+				</button>
+			{/if}
+		{/if}
+
+		{#if showGrounds && !placesHome && !exploring && !playing && views.length}
+			<button type="button" class="explore-fab" onclick={openPicker} title={reading.lang === 'ko' ? '인물이 되어 걸어 보기' : 'Walk this place as one of the cast'}>
+				<span class="material-symbols-outlined" aria-hidden="true">directions_run</span>{reading.lang === 'ko' ? '탐험' : 'Explore'}
+			</button>
+		{/if}
+
+		{#if picking}
+			<div class="explore-pick glass" role="dialog" aria-label="Who to explore as">
+				<header>
+					<b>{reading.lang === 'ko' ? '누구로 걸을까요?' : 'Explore as…'}</b>
+					<button type="button" onclick={() => (picking = false)} aria-label="Close"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+				</header>
+				<input type="search" bind:value={pickQ} placeholder={reading.lang === 'ko' ? '이름 찾기' : 'Find a name'} />
+				<ul>
+					{#each wearShown as w (w.id)}
+						<li>
+							<button type="button" onclick={() => startExplore(w)} class={{ on: exploring?.id === w.id }}>
+								<span class="ko">{w.ko}</span><span class="en">{w.en}</span>
+							</button>
+						</li>
+					{:else}
+						<li class="none">{wearList.length ? (reading.lang === 'ko' ? '없음' : 'No one by that name') : reading.lang === 'ko' ? '옷장을 여는 중…' : 'Opening the wardrobe…'}</li>
+					{/each}
+				</ul>
+			</div>
 		{/if}
 
 		{#if placesHome}
@@ -1472,6 +1668,215 @@
 </main>
 
 <style lang="scss">
+	/* ---------------------------------------------------------- Explore */
+	.explore-fab {
+		position: absolute;
+		right: 22px;
+		bottom: 96px;
+		z-index: 30;
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 16px 26px 16px 20px;
+		border: 0;
+		border-radius: 999px;
+		background: #fff;
+		color: #14110d;
+		font: 700 17px/1 var(--font-sans, system-ui);
+		letter-spacing: 0.01em;
+		box-shadow: 0 10px 30px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.18);
+		cursor: pointer;
+		transition: transform 0.16s ease, box-shadow 0.16s ease;
+		.material-symbols-outlined {
+			font-size: 26px;
+		}
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 14px 34px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.18);
+		}
+		&:active {
+			transform: scale(0.97);
+		}
+	}
+	.explore-pad {
+		position: absolute;
+		inset: 0;
+		z-index: 20;
+		touch-action: none;
+		cursor: grab;
+		&:active {
+			cursor: grabbing;
+		}
+		.stick {
+			position: absolute;
+			width: 112px;
+			height: 112px;
+			margin: -56px 0 0 -56px;
+			border-radius: 50%;
+			background: rgb(255 255 255 / 0.14);
+			border: 2px solid rgb(255 255 255 / 0.5);
+			pointer-events: none;
+			i {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: 46px;
+				height: 46px;
+				margin: -23px 0 0 -23px;
+				border-radius: 50%;
+				background: #fff;
+				box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+			}
+		}
+	}
+	.explore-hud {
+		position: absolute;
+		top: 16px;
+		left: 16px;
+		z-index: 31;
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		button,
+		.explore-mode {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 9px 14px 9px 10px;
+			border: 0;
+			border-radius: 999px;
+			background: rgb(255 255 255 / 0.94);
+			color: #14110d;
+			font: 600 14px/1 var(--font-sans, system-ui);
+			box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+			cursor: pointer;
+		}
+		.explore-mode {
+			padding: 9px 14px;
+			background: rgb(20 17 13 / 0.78);
+			color: #fff;
+			cursor: default;
+		}
+	}
+	.explore-keys {
+		position: absolute;
+		left: 50%;
+		bottom: 18px;
+		translate: -50% 0;
+		z-index: 31;
+		margin: 0;
+		padding: 9px 16px;
+		border-radius: 999px;
+		background: rgb(20 17 13 / 0.66);
+		color: rgb(255 255 255 / 0.9);
+		font: 500 12.5px/1.2 var(--font-sans, system-ui);
+		white-space: nowrap;
+		pointer-events: none;
+		b {
+			color: #fff;
+			font-weight: 700;
+		}
+	}
+	.explore-jump {
+		position: absolute;
+		right: 26px;
+		bottom: 40px;
+		z-index: 31;
+		width: 76px;
+		height: 76px;
+		border: 0;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.92);
+		color: #14110d;
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+		touch-action: none;
+		.material-symbols-outlined {
+			font-size: 34px;
+		}
+	}
+	.explore-pick {
+		position: absolute;
+		right: 22px;
+		bottom: 96px;
+		z-index: 40;
+		width: min(340px, calc(100vw - 44px));
+		max-height: min(520px, 70vh);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 14px;
+		border-radius: 18px;
+		header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			b {
+				font-size: 15px;
+			}
+			button {
+				border: 0;
+				background: none;
+				color: inherit;
+				cursor: pointer;
+			}
+		}
+		input {
+			padding: 8px 12px;
+			border-radius: 10px;
+			border: 1px solid rgb(127 127 127 / 0.35);
+			background: rgb(127 127 127 / 0.1);
+			color: inherit;
+			font: inherit;
+		}
+		ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			overflow: auto;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 4px;
+		}
+		li.none {
+			grid-column: 1 / -1;
+			padding: 10px;
+			opacity: 0.7;
+		}
+		li button {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2px;
+			padding: 8px 10px;
+			border: 0;
+			border-radius: 10px;
+			background: rgb(127 127 127 / 0.1);
+			color: inherit;
+			text-align: left;
+			cursor: pointer;
+			.ko {
+				font-weight: 650;
+				font-size: 14px;
+			}
+			.en {
+				font-size: 11.5px;
+				opacity: 0.7;
+			}
+			&:hover,
+			&.on {
+				background: #fff;
+				color: #14110d;
+			}
+		}
+	}
+	/* while exploring the stage is the game: the bars, the panel and the views step aside */
+	.stage.exploring {
+		.bar,
+		aside {
+			display: none !important;
+		}
+	}
 	/* The scene fills the screen; everything else floats over it in the site's own glass. */
 	.stage {
 		--gap: 0.9rem;
