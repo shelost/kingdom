@@ -2897,7 +2897,7 @@
 		color: #ffe08a;
 		font-size: 0.9em;
 	}
-	/* Economic, farmland: wheat-gold text on the field, the great plains in a pill; Hanbat with its meaning */
+	/* Economic, farmland: paddy-green text on the field, the great plains in a pill; Hanbat with its meaning */
 	.farm-name {
 		display: inline-flex;
 		align-items: center;
@@ -2906,27 +2906,27 @@
 		font-weight: 650;
 		font-size: 0.8em;
 		white-space: nowrap;
-		color: #ffe9a8;
-		text-shadow: 0 0 4px #2a1e04, 0 1px 2px #2a1e04;
+		color: #dff5c4;
+		text-shadow: 0 0 4px #0f2208, 0 1px 2px #0f2208;
 		.material-symbols-outlined {
 			font-size: 1em;
-			color: #f2c94c;
+			color: #9be06a;
 		}
 		&.great {
 			padding: 0.06em 0.5em 0.08em 0.36em;
 			border-radius: 999px;
-			color: #2e2104;
+			color: #f4ffe8;
 			text-shadow: none;
-			background: #f5d878ee;
+			background: #2f7a2aee;
 			box-shadow: 0 1px 3px #0008;
 			.material-symbols-outlined {
-				color: #6a5208;
+				color: #c8f59e;
 			}
 		}
 		&.hanbat {
 			font-size: 0.95em;
 			font-weight: 750;
-			box-shadow: 0 0 0 1.5px #fff6d0, 0 0 10px #f2c94caa, 0 1px 4px #000a;
+			box-shadow: 0 0 0 1.5px #e9ffd2, 0 0 10px #7cc243aa, 0 1px 4px #000a;
 			small {
 				font-size: 0.78em;
 				font-weight: 600;

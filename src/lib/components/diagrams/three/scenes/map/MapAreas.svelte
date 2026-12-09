@@ -34,9 +34,10 @@
 		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
 		shore: { color: '#3cc0c0', alpha: 0.4, hatch: 0 },
 		/* the great farmlands: ripe-field gold, ruled in rows */
-		farm: { color: '#d9c23a', alpha: 0.55, hatch: 0.5 },
-		/* the great plains (Gimje, Nonsan, Hanbat, Naju, Pyongyang, Jaeryeong, Liaodong): a riper, stronger gold */
-		farmgreat: { color: '#f2b51c', alpha: 0.72, hatch: 0.6 }
+		/* paddy green ruled in rows: green, so the fields read on every realm's wash (Baekje's is yellow) */
+		farm: { color: '#7cc243', alpha: 0.5, hatch: 0.5 },
+		/* the great plains (Gimje, Nonsan, Hanbat, Naju, Pyongyang, Jaeryeong, Liaodong): a deeper, stronger green */
+		farmgreat: { color: '#3fa83a', alpha: 0.68, hatch: 0.6 }
 	};
 
 	const mats = new Map<Tint, ShaderMaterial>();
