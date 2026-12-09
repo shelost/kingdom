@@ -978,19 +978,36 @@ export const PLACES: Record<string, Place> = {
 		sobriquets: ['Capital of the Heavenly Deer'],
 		aliases: ['Sabi', '사비', 'Capital of the Heavenly Deer']
 	},
+	iksan: {
+		id: 'iksan',
+		founded: 600,
+		name: 'Iksan',
+		korean: '익산 (금마저)',
+		hanja: '益山',
+		x: 309.7,
+		y: 610.3,
+		kind: 'city',
+		side: 'baekje',
+		title: 'The king’s second seat',
+		blurb:
+			'King Mu’s walled palace at Wanggung-ri and the three courts of Mireuksa beside it: the capital he meant to move to. In the chronicle it is Euija’s own ground, where he goes to get away from the feuding clans of Sabi, and where the Royal Guilds work inside the palace wall.',
+		arc: 'RECORD: the palace at Wanggung-ri (about 240 by 490 m of stone wall, terraced halls, a rear garden, workshops for gold and glass) and Mireuksa, its west pagoda’s relic deposit dated 639, are dug and dated. The Gwanseeum Eunghyeongi (觀世音應驗記) says Mu moved his seat to Jimo-milji, which is Iksan; the Samguk Sagi says nothing of a move. INVENTION: Iksan as Euija’s refuge from the clans.',
+		sobriquets: ['Geumma', 'Jimo-milji'],
+		aliases: ['Iksan', '익산', 'Geumma', '금마', 'Jimo-milji', '지모밀지', 'Wanggung-ri', '왕궁리']
+	},
 	gongbang: {
 		id: 'gongbang',
 		name: 'The Royal Guilds',
 		korean: '궁중공방',
 		hanja: '宮中工房',
-		x: 304,
-		y: 595,
+		x: 309.7,
+		y: 610.3,
 		kind: 'building',
 		side: 'baekje',
-		cityId: 'sabi',
+		cityId: 'iksan',
 		offMap: true,
-		title: 'The workshop quarter of Sabi',
-		blurb: 'Six walled guild yards off one avenue under Busosan: swords, bronze, tiles, temples, silk and paint, each under its guildmaster, and a quay on the river where the gifts are loaded. The one estate the king holds without the Eight Clans.',
+		title: 'The workshops inside the palace wall at Iksan',
+		blurb: 'Six walled guild yards down the west wall of Wanggung, where the digs found the gold and glass workshops: swords, bronze, tiles, temples, silk and paint, each under its guildmaster. The one estate the king holds without the Eight Clans, kept out of Sabi and away from them.',
 		aliases: ['Royal Guilds quarter', 'guild quarter', '궁중공방', '공방', 'Gongbang']
 	},
 	gudeurae: {
@@ -2566,7 +2583,7 @@ export const PLACES: Record<string, Place> = {
 		offMap: true,
 		avatar: '/pl_silla_mansion.png',
 		gallery: ['/pl_moon_palace.png', '/pl_eastern_palace.png'],
-		title: 'Dueling grounds under the Moon Palace',
+		title: 'The bands’ training ground at the foot of Namsan',
 		blurb: 'Packed earth, a painted wall, a gate nobody’s father should walk them to. Yushin and Bidam meet here. The count ends here.',
 		arc: 'Class 51’s first morning starts at the gate. The yard keeps the score at 108–108 until Radiance makes it blood. Bidam’s head comes back to this dirt.',
 		events: [

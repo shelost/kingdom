@@ -21,6 +21,8 @@ export const PLACE_STAGE = {
 	pyongyang: 'pyongyang',
 	taehak: 'taehak',
 	gongbang: 'gongbang',
+	hwarang_yard: 'hwarang',
+	hwarang_gate: 'hwarang',
 	ansi: 'ansi',
 	daeya: 'daeya',
 	chek_fort: 'chek',
