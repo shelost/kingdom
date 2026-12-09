@@ -491,6 +491,50 @@ function hands(p: Parts, h: HullSpec, dress: Dress, role: Role, us: number[], in
 	);
 }
 
+/**
+ * The face of a timber storey: posts round it a bay apart, a lintel band under the eaves, and between
+ * the posts lattice screens (dark, with their muntins) over a plain dado. Laid just proud of a `block`.
+ */
+function storey(p: Parts, w: number, ht: number, d: number, x: number, y: number, z: number, post: string, lintel: string, lattice: string): void {
+	if (!FINE) return;
+	const faces: [number, number, number, number, 'x' | 'z'][] = [
+		[x, z + d / 2 + 0.03, w, 1, 'x'],
+		[x, z - d / 2 - 0.03, w, -1, 'x'],
+		[x + w / 2 + 0.03, z, d, 1, 'z'],
+		[x - w / 2 - 0.03, z, d, -1, 'z']
+	];
+	for (const [cx, cz, len, , along] of faces) {
+		const bays = Math.max(1, Math.round(len / 1.6));
+		for (let i = 0; i <= bays; i++) {
+			const t = -len / 2 + (i * len) / bays;
+			const px = along === 'x' ? cx + t : cx;
+			const pz = along === 'z' ? cz + t : cz;
+			p.push(piece(rod(0.09, [px, y, pz], [px, y + ht, pz], 8), post, { grad: 0.1 }));
+			if (i === bays) continue;
+			const mid = t + len / bays / 2;
+			const bw = len / bays - 0.3;
+			const panel = along === 'x' ? new THREE.BoxGeometry(bw, ht * 0.45, 0.04) : new THREE.BoxGeometry(0.04, ht * 0.45, bw);
+			panel.translate(along === 'x' ? cx + mid : cx, y + ht * 0.55, along === 'z' ? cz + mid : cz);
+			p.push(piece(panel, lattice, { grad: 0 }));
+			// the muntins: a grid of thin bars over the screen
+			for (let m = 1; m < 4; m++) {
+				const off = -bw / 2 + (m * bw) / 4;
+				const a: V3 = along === 'x' ? [cx + mid + off, y + ht * 0.33, cz] : [cx, y + ht * 0.33, cz + mid + off];
+				const b: V3 = along === 'x' ? [cx + mid + off, y + ht * 0.77, cz] : [cx, y + ht * 0.77, cz + mid + off];
+				p.push(piece(rod(0.02, a, b, 3), post, { grad: 0 }));
+			}
+			for (const v of [0.45, 0.62]) {
+				const a: V3 = along === 'x' ? [cx + mid - bw / 2, y + ht * v, cz] : [cx, y + ht * v, cz + mid - bw / 2];
+				const b: V3 = along === 'x' ? [cx + mid + bw / 2, y + ht * v, cz] : [cx, y + ht * v, cz + mid + bw / 2];
+				p.push(piece(rod(0.02, a, b, 3), post, { grad: 0 }));
+			}
+		}
+		const band = along === 'x' ? new THREE.BoxGeometry(len + 0.2, 0.26, 0.08) : new THREE.BoxGeometry(0.08, 0.26, len + 0.2);
+		band.translate(cx, y + ht - 0.14, cz);
+		p.push(piece(band, lintel, { grad: 0 }));
+	}
+}
+
 /** A chunky bevelled block (cabin, castle storey). */
 function block(p: Parts, w: number, ht: number, d: number, x: number, y: number, z: number, paint: string | Paint): void {
 	const g = bevelGeometry(w, ht, d, Math.min(w, ht, d) * 0.12);
@@ -674,6 +718,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		const castle = (lvl: number, w: number, dd: number, z: number) => {
 			const y = d + lvl * 3.4;
 			block(p, w, 3.0, dd, 0, y, z, windows('#7a4e30', '#2a1a10', y, 3.0));
+			storey(p, w, 3.0, dd, 0, y, z, '#3a2618', '#7a1a14', '#2a1a10');
 			roof(p, w + 1.2, dd + 1.2, 1.1, 0, y + 3.0, z, '#3e4248');
 		};
 		castle(0, 7.6, 10, -11);
@@ -710,6 +755,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		const d = deckAt(h, 0.15);
 		block(p, 5, 2.6, 5.5, 0, d, -8, windows('#7a4e30', '#2a1a10', d, 2.6));
+		storey(p, 5, 2.6, 5.5, 0, d, -8, '#3a2618', '#7a1a14', '#2a1a10');
 		roof(p, 5.8, 6.3, 1, 0, d + 2.6, -8, '#3e4248');
 		parapet(p, h, '#5a3a24', 0.3, 0.9);
 		fit(p, h, { wood: '#4a3020', wales: [0.25, 0.65], masts: [1.5, 8.5] });
@@ -732,8 +778,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		const d = deckAt(h, 0.14);
 		block(p, 5.4, 2.4, 6, 0, d, -8.4, windows('#a0683e', '#3a2414', d, 2.4));
+		storey(p, 5.4, 2.4, 6, 0, d, -8.4, '#5a2a18', '#8e2a1c', '#2a1a10');
 		roof(p, 6.2, 6.8, 0.9, 0, d + 2.4, -8.4, '#4a4440');
 		block(p, 4.2, 2, 4.4, 0, d + 3.3, -8.8, windows('#a0683e', '#3a2414', d + 3.3, 2));
+		storey(p, 4.2, 2, 4.4, 0, d + 3.3, -8.8, '#5a2a18', '#8e2a1c', '#2a1a10');
 		roof(p, 5, 5.2, 0.8, 0, d + 5.3, -8.8, '#4a4440');
 		shields(p, h, ['#7a1a14', '#2a2420'], 0.3, 0.78);
 		drum(p, 0, d + 3.3, -9.6);
@@ -792,9 +840,12 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		const lintel = new THREE.BoxGeometry(6.1, 0.25, 6.5);
 		lintel.translate(0, ds + 2.3, -10);
 		p.push(piece(lintel, '#2f6a58', { grad: 0 }));
+		storey(p, 6, 2.4, 6.4, 0, ds, -10, '#a3231e', '#2f6a58', '#3a2418');
+		storey(p, 4.6, 2, 4.6, 0, ds + 3.3, -10.3, '#a3231e', '#2f6a58', '#3a2418');
 		if (FINE) {
-			for (const [ry, rw, rz] of [[ds + 3.3, 3.2, -10], [ds + 6.4, 2.2, -10.3]] as const)
-				for (const sx of [1, -1]) chimi(p, sx * rw * 0.5, ry + 0.25, rz, 0.9, -sx);
+			// a short ridge on the upper roof's crown, a gilt chimi at each end of it
+			p.push(piece(rod(0.12, [-0.7, ds + 6.5, -10.3], [0.7, ds + 6.5, -10.3], 8), '#3e4045', { grad: 0 }));
+			for (const sx of [1, -1]) chimi(p, sx * 0.75, ds + 6.45, -10.3, 0.85, -sx);
 			// lotus lanterns at the pavilion's eaves
 			for (const sx of [1, -1])
 				for (const sz of [1, -1]) {
@@ -911,7 +962,7 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		return { parts: p, L: 10, B: 2.8, draft: 0.7, bob: 0.11 };
 	}
 	if (kind === 'ayuta') {
-		const h : HullSpec = { L: 18, B: 4.4, D: 1.9, draft: 1, sheerBow: 1.2, sheerStern: 1.4, bowW: 0.45, sternW: 0.7, bowRake: 1.6, sternRake: 1, bulwark: 0.8, deck: '#8a5a3a', rail: '#d4a640', paint: strakes('#a3231e', '#d4a640', { L: 18, strake: 0.6 }) };
+		const h : HullSpec = { L: 18, B: 4.4, D: 1.9, draft: 1, sheerBow: 1.2, sheerStern: 1.4, bowW: 0.45, sternW: 0.7, bowRake: 1.6, sternRake: 1, bulwark: 0.8, deck: '#8a5a3a', rail: '#d4a640', paint: strakes('#a3231e', '#6e1612', { L: 18, strake: 0.5, band: ['#d4a640', 2.65] }) };
 		hull(p, h);
 		block(p, 3.2, 1.8, 3.6, 0, deckAt(h, 0.15), -5.5, windows('#a3231e', '#d4a640', deckAt(h, 0.15), 1.8));
 		roof(p, 3.8, 4.2, 0.8, 0, deckAt(h, 0.15) + 1.8, -5.5, '#7a1a16');
