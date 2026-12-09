@@ -121,12 +121,24 @@ const inReach = ([lon, lat]) => lon >= LON[0] - 8 && lon <= LON[1] && lat >= LAT
 
 /** Tolerance in sheet units: fine by the peninsula, coarse at the world's edge. */
 const homeDist = ([x, y]) => Math.hypot(x - HOME[0], y - HOME[1]);
+/**
+ * Taiwan and the Penghu isles, far from home but seen up close on the Ecumene: kept at the peninsula's
+ * own detail, so the Central Range's long east coast, the western plain's lagoons and the Penghu
+ * scatter read, not a whole-unit lozenge.
+ */
+const FINE_BOXES = [[[119.2, 21.8], [122.2, 25.4]]].map(([a, b]) => {
+	const p = cosmosBase(a[0], b[1]);
+	const q = cosmosBase(b[0], a[1]);
+	return [Math.min(p[0], q[0]) - 4, Math.min(p[1], q[1]) - 4, Math.max(p[0], q[0]) + 4, Math.max(p[1], q[1]) + 4];
+});
+const fine = ([x, y]) => FINE_BOXES.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
 const tolAt = (p) => {
+	if (fine(p)) return 0.25;
 	const d = homeDist(p);
 	return d < NEAR ? 0.3 + d * 0.006 : 0.9 + d * 0.0042;
 };
-/** Tenths near the peninsula, whole units beyond. */
-const snap = ([x, y]) => (homeDist([x, y]) < NEAR ? [Math.round(x * 10) / 10, Math.round(y * 10) / 10] : [Math.round(x), Math.round(y)]);
+/** Tenths near the peninsula (and in the fine boxes), whole units beyond. */
+const snap = ([x, y]) => (homeDist([x, y]) < NEAR || fine([x, y]) ? [Math.round(x * 10) / 10, Math.round(y * 10) / 10] : [Math.round(x), Math.round(y)]);
 const num = (v) => String(Math.round(v * 10) / 10);
 
 /** Douglas–Peucker on a closed ring: split at the point farthest from the start, so the chord is never zero. */

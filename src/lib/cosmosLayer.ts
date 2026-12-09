@@ -10,7 +10,8 @@ import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESE
 import { loadDetailDem } from '$lib/detailDem';
 import { paintTribeWashes } from '$lib/tribeWash';
 import { MAP_TERRAIN_DETAIL, type MapPalette } from '$lib/mapTerrain';
-import type { ReliefField } from '$lib/worldRelief';
+import type { ReliefField, Season } from '$lib/worldRelief';
+import { TURK_TURQUOISE } from '$lib/steppe';
 import {
 	BORDER_SITES,
 	borderLinesAt,
@@ -1984,6 +1985,8 @@ export interface CosmosPaint {
 	 * stay thin while the coast is drawn sharp.
 	 */
 	styleK?: number;
+	/** Natural's season: where the herders camp (the steppe peoples walk north in summer). */
+	season?: Season;
 }
 
 /**
@@ -2014,7 +2017,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		nature = true,
 		mythic = true,
 		split: splitOpt,
-		styleK
+		styleK,
+		season = 'summer'
 	} = o;
 	const split = splitOpt ?? cosmosSplitOf();
 	const { living: liveDisc, dead: deadDisc } = discsAt(split);
@@ -2042,6 +2046,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		nature,
 		mythic,
 		styleK ?? '',
+		season,
 		standing.map((r) => r[0]).join(',')
 	].join('|');
 	if (painted.get(sheet) === key) return false;
@@ -2173,7 +2178,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			const region = regionOf(n.r);
 			if (siteJapan && region === 'wa') continue;
 			if (courtsOwnChina && region === 'hwa') continue;
-			const base = REGION_COLOR[region];
+			/* the Göktürks in their own turquoise: the Kök Türk, one people under one khagan */
+			const base = n.g === 'turks' ? TURK_TURQUOISE : REGION_COLOR[region];
 			/** Courts of one civilization side by side get their own shades: China's, Japan's, and the steppe's khaganates. */
 			const splitNation = (region === 'hwa' || region === 'wa' || region === 'nomads') && !ONE_NAME.has(region);
 			const idx = peerOf.get(region)?.get(r[0]) ?? 0;
@@ -2413,7 +2419,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.globalAlpha = 1;
 		ctx.drawImage(edge, 0, 0);
 		/** The Khitan and the Malgal: no border, a soft wash of their own colour on the land no kingdom paints. */
-		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch });
+		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season });
+		else if (!everySite) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, realmsOnly: true });
 		/**
 		 * The senior crown radiates outward. One silhouette, blurred past its
 		 * own edge, then the nation punched back out so nothing glows inside.
