@@ -2092,6 +2092,11 @@
 		{#if entry.character}
 			<section>
 				<h2>{ui('Character')}</h2>
+				{#if entry.character.traits?.length}
+					<ul class="house-traits">
+						{#each entry.character.traits as trait (trait)}<li>{trait}</li>{/each}
+					</ul>
+				{/if}
 				<p class="prose">{entry.character.temper}</p>
 				<dl class="props">
 					<div>
@@ -2930,6 +2935,23 @@
 
 	/* Infobox: a bordered fact table, label column on the left. */
 
+	.house-traits {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		list-style: none;
+		margin: 0 0 0.75rem;
+		padding: 0;
+	}
+	.house-traits li {
+		padding: 0.2rem 0.7rem;
+		border: 1px solid color-mix(in srgb, var(--k, currentColor) 55%, transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--k, currentColor) 12%, transparent);
+		font-size: 0.78rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
 	.props {
 		display: grid;
 		gap: 0;

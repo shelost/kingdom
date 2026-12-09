@@ -8,6 +8,7 @@
  */
 import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
 import { loadDetailDem } from '$lib/detailDem';
+import { paintTribeWashes } from '$lib/tribeWash';
 import { MAP_TERRAIN_DETAIL, type MapPalette } from '$lib/mapTerrain';
 import type { ReliefField } from '$lib/worldRelief';
 import {
@@ -2391,6 +2392,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.globalAlpha = 1;
 		ctx.drawImage(edge, 0, 0);
+		/** The Khitan and the Malgal: no border, a soft wash of their own colour on the land no kingdom paints. */
+		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch });
 		/**
 		 * The senior crown radiates outward. One silhouette, blurred past its
 		 * own edge, then the nation punched back out so nothing glows inside.
