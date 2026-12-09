@@ -17,6 +17,8 @@ The 3D map is where a reader learns where things were. These are the rules that 
 - **Economic**: ports (an anchor) and the sea roads, drawn as dots in the kingdom's colour that move the way the ships went.
 - **Mythical**: the gods on their mountains, a gold light over every mountain where a god lives, Momal's flame.
 
+**CANON** (Heewon, 2026-12-08): the layers are not 3D-only. In 2D, on Samhan, the Ecumene and the World, the Military, Economic and Mythical types draw the same marks as in 3D, seen from above on the flat ground (`groundHere` and `godsHere` in `MapApp.svelte`, `layersOn` in `MapScene.svelte`). Only the Cosmos keeps its gods and sheets for 3D, because Hanul and the beams need the tilt.
+
 Every kind of place has its own mark: a triangle for a mountain, a castle for a fort, an anchor for a port, a saddle for a pass, wave strokes for a ford, crossed swords for a field or ambush valley, a small diamond for a site inside a city.
 
 ## One look per layer

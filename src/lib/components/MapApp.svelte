@@ -154,8 +154,8 @@
 		{ id: 'labels', en: 'Labels', ko: '이름', icon: 'title' },
 		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' }
 	];
-	/** The gods stand on every 3D view (the cosmos, Samhan, the Ecumene, the World); in 2D they step out. */
-	let godsHere = $derived(view3d && !beginning);
+	/** The gods stand on every 3D view; in 2D they stand on the earth frames (Samhan, Ecumene, World) as flat marks, and the cosmos keeps them for 3D. */
+	let godsHere = $derived(!beginning && (view3d || scope !== 'cosmos'));
 	$effect(() => {
 		if (gods && !godsHere) untrack(() => (gods = false));
 	});
@@ -169,7 +169,7 @@
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false });
 	let economic = $state({ ports: false, routes: false });
-	let groundHere = $derived(view3d && !beginning && (scope === 'samhan' || scope === 'sphere'));
+	let groundHere = $derived(!beginning && (scope === 'samhan' || scope === 'sphere'));
 	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
 	let colorsHere = $derived(!beginning && scope !== 'cosmos');
 	let mythHere = $derived(godsHere || scope === 'cosmos');

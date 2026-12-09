@@ -406,7 +406,7 @@
 		world: ['haemosu', 'dragonking', 'rabbitking', 'habek']
 	};
 	const earthGods = $derived.by((): { spots: GodSpot[]; height: number } | null => {
-		if (!gods || !view3d || beginning || scope === 'cosmos' || !field) return null;
+		if (!gods || beginning || scope === 'cosmos' || !field) return null;
 		setFishEye(fish);
 		const keep = new Set(EARTH_GODS[scope]);
 		/**
@@ -552,7 +552,7 @@
 	/** In close enough that a group's members stand apart from it. */
 	const closeIn = $derived(kit.zoom.k > 4);
 	const holy = $derived.by(() => {
-		if (!gods || !view3d || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
+		if (!gods || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
 		setFishEye(fish);
 		return HOLY.filter((h) => scope === 'samhan' || h.rank === 1).map((h) => ({
 			...h,
@@ -941,7 +941,7 @@
 		return lift + Math.max(0, field ? heightAt(field, x, y) : 0, groundAt(x, y));
 	};
 	/** The 3D layers stand on the peninsula and the Ecumene in 3D, never under the stage picker or the beginning. */
-	const layersOn = $derived(view3d && !beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
+	const layersOn = $derived(!beginning && !select && !!field && (scope === 'samhan' || scope === 'sphere'));
 	/** A sign's size on the ground: a share of the frame, shrinking on the ground as the view comes in (growing a little on screen). */
 	const nearK = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.75);
 
