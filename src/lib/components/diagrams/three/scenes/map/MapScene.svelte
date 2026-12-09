@@ -1632,15 +1632,11 @@
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
 	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
 	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
-<<<<<<< Updated upstream
-	const forestSize = $derived(fitWidth * 0.0085 * holdStep);
-=======
-	const forestSize = $derived(fitWidth * 0.006 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
+	const forestSize = $derived(fitWidth * 0.006 * holdStep);
 	const forestMetres = $derived.by(() => {
 		const f = field;
 		return (x: number, y: number) => (f ? metresAt(f, x, y) : 1);
 	});
->>>>>>> Stashed changes
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
