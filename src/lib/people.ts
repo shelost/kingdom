@@ -39,6 +39,8 @@ export interface LifeEvent {
 
 /** How a nation is, in the mouths of the chronicle. English for now. */
 export interface NationCharacter {
+	/** The house words, like a Hogwarts house: five or so traits a reader can hold at a glance. */
+	traits?: string[];
 	/** The temper in one breath: love, war, wealth. */
 	temper: string;
 	strengths: string;
@@ -15865,6 +15867,7 @@ export const NATIONS: Person[] = [
 			{ year: 935, label: 'Ends, absorbed into Goryeo.' }
 		],
 		character: {
+			traits: ['love', 'hwarang', 'honor', 'beauty', 'scholarly'],
 			temper: 'Love, bonds, friendship. The feminine kingdom.',
 			strengths:
 				'Loyalty that spends a life. Gildal, Momal, and Ongunhae die for the king. The hwarang keep friendship like a rank.',
@@ -15892,7 +15895,8 @@ export const NATIONS: Person[] = [
 			'Divine Country',
 			'Land of the Rooster Forest',
 			'Rooster Forest'
-		]
+		],
+		stills: ['/cover_silla.png', '/cpt_era_silla.jpg', '/ref_hanbok_silla.png', '/ship_silla.png']
 	},
 	{
 		id: 'nation-baekje',
@@ -15920,6 +15924,7 @@ export const NATIONS: Person[] = [
 			{ year: 663, label: 'The BRA fails at the White River.' }
 		],
 		character: {
+			traits: ['merchant', 'talented', 'cosmopolitan', 'intelligent', 'practical'],
 			temper: 'Creativity, wealth, intelligence. The variable kingdom.',
 			strengths:
 				'They adapt, and they travel. After the capital dies, Baekje is still alive in Japan. They hear the news first. Ships everywhere. Euija is the one who thinks of the alliance with Goguryeo.',
@@ -15953,7 +15958,7 @@ export const NATIONS: Person[] = [
 			'Land of the Lord Buddha',
 			'Heavenly Deer'
 		],
-		stills: ['/flag_baekje_restoration.png']
+		stills: ['/cover_baekje.png', '/cpt_era_baekje.jpg', '/ref_hanbok_baekje_gaya.png', '/ship_baekje.png', '/pl_baekje_satek_mansion.png', '/flag_baekje_restoration.png']
 	},
 	{
 		id: 'nation-goguryeo',
@@ -15983,6 +15988,7 @@ export const NATIONS: Person[] = [
 			{ year: 698, label: 'Balhae rises — the sentence kept.' }
 		],
 		character: {
+			traits: ['warrior', 'militaristic', 'fierce', 'martial', 'loyal'],
 			temper: 'Bravery, war, intensity. The masculine kingdom.',
 			strengths: 'Large, and strong. They turn the Chinese invasions. They rule the northern tribes.',
 			weaknesses:
@@ -16021,7 +16027,8 @@ export const NATIONS: Person[] = [
 			'고려',
 			'Kingdom of Jumong',
 			'People of Jumong'
-		]
+		],
+		stills: ['/cover_goguryeo.png', '/cpt_era_goguryeo.jpg', '/ref_hanbok_goguryeo.png', '/ship_goguryeo.png']
 	},
 	{
 		id: 'nation-buyeo',
@@ -16163,6 +16170,15 @@ export const NATIONS: Person[] = [
 			{ year: 559, label: 'Bright Gaya / Anra and the southern courts fold under Silla.' },
 			{ year: 562, label: 'Great Gaya falls; the confederacy ends.' }
 		],
+		character: {
+			traits: ['exotic', 'mystical', 'egalitarian', 'free-spirited'],
+			temper: 'Strange, open and unhurried. The kingdom that never made itself a throne.',
+			strengths:
+				'Iron, ships and welcome. No crown stands over the courts, so no one is made to kneel; shamans, smiths and sea-merchants sit at one table, and the six-egg song is sung by all of them. The mounds hold gold, horse-armour and foreign glass.',
+			weaknesses:
+				'A league cannot raise one army. Six courts, six answers; Silla needs only to take them one at a time. The gentleness that lets everyone speak is what no one can order into a wall.',
+			said: 'Dreamy, a little holy, and not quite serious. A Gaya man will give you his iron, sing you the six eggs, and not understand why you want a king.'
+		},
 		sobriquets: ['the Iron Confederacy', 'Six Eggs', 'Kara', 'Imna'],
 		aliases: [
 			'Gaya',
@@ -16173,7 +16189,8 @@ export const NATIONS: Person[] = [
 			'the Gaya confederacy',
 			'Gaya confederacy',
 			'the Iron Confederacy'
-		]
+		],
+		stills: ['/img_gaya_01.png', '/egg_gaya.png', '/pl_gaya_palace.png', '/ref_crown_gaya.png', '/ref_hanbok_baekje_gaya.png']
 	},
 	{
 		id: 'nation-yamato',
@@ -16209,8 +16226,18 @@ export const NATIONS: Person[] = [
 			{ label: 'Jachungbi brings the five grains down from the Western Flower Field.' },
 			{ label: 'Gyebek hears 삼계 named on the island after the mainland has already burned.' }
 		],
+		character: {
+			traits: ['simple', 'quirky', 'religious', 'unique'],
+			temper: 'Plain, odd and devout. An island that kept its own gods and its own manners.',
+			strengths:
+				'They want little and believe a great deal. Divers, farmers and shrine-keepers live by the old stories, and the stories hold: Sulmun piled the mountain, the three princes divided the land, the five grains came from the west. Nothing on Tamla is borrowed for show.',
+			weaknesses:
+				'Small, remote and easy to forget. The island answers to whoever has ships, and its pride in being different can pass for stubbornness. The mainland sends its exiles there and calls it mercy.',
+			said: 'Odd, pious and set in their ways. A Tamla man will talk to the sea before he talks to you, and he will be right more often than you like.'
+		},
 		sobriquets: ['the orange island', 'Island of the Three Princes'],
-		aliases: ['Tamla', '탐라', '耽羅', 'Tamna', 'the orange island', 'Jeju']
+		aliases: ['Tamla', '탐라', '耽羅', 'Tamna', 'the orange island', 'Jeju'],
+		stills: ['/cover_tamla.png', '/img_tamla_island.png', '/img_tamla_oreum.png', '/ship_tamla.png']
 	},
 	{
 		id: 'nation-later-baekje',
