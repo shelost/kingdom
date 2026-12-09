@@ -101,6 +101,7 @@
 		beginning = false,
 		onwiki,
 		onzoomto: _onzoomto,
+		seek = null,
 		road,
 		minis
 	}: {
@@ -161,7 +162,9 @@
 		/** A cosmos name opens the wiki. */
 		onwiki?: (id: string) => void;
 		/** Fly the camera toward a screen point (−1…1) at this zoom, keeping the spin. */
-		onzoomto?: (u: number, v: number, k: number) => void;
+		onzoomto?: (u: number, v: number, k: number, center?: boolean) => void;
+		/** The search's pick: bring this point to the middle of the view at zoom `k`. A survey point (lon/lat) or a sheet point (x/y). */
+		seek?: { n: number; k: number; lon?: number; lat?: number; x?: number; y?: number } | null;
 		/** A walked cord on the relief. `here` is the stop the frame is standing on. */
 		road?: { here: number; points: RoadPoint[] };
 		/** The Places home: the miniature cities stand even under `select`, `boost` times their usual size, and a click on one opens its 3D site. */
@@ -628,6 +631,25 @@
 		return untrack(() => kit.project(at));
 	}
 
+	/* the search's pick: project the point as the view now stands and ask the stage to centre it (twice, so a tilted 3D view settles on it) */
+	let seekDone = 0;
+	$effect(() => {
+		const q = seek;
+		if (!q || q.n === seekDone || !_onzoomto) return;
+		seekDone = q.n;
+		const go = (k: number) =>
+			untrack(() => {
+				const at = q.lon != null && q.lat != null ? geoAt(q.lon, q.lat, 0) : lifted(q.x ?? 0, q.y ?? 0, 0);
+				const p = kit.project(at);
+				const { width, height } = kit.size;
+				if (!width || !height) return;
+				_onzoomto!((p.x / width) * 2 - 1, -((p.y / height) * 2 - 1), k, true);
+			});
+		go(q.k);
+		const t = setTimeout(() => go(q.k), 450);
+		return () => clearTimeout(t);
+	});
+
 	const LANDFORMS = [
 		{ id: 'great_spine', en: 'The Great Spine', rom: 'Baekdu-daegan', ko: '백두대간', lon: 128.62, lat: 37.62 },
 		{ id: 'gaema_plateau', en: 'Gaema Plateau', rom: 'Gaema-gowon', ko: '개마고원', lon: 127.95, lat: 40.95 },
@@ -1020,40 +1042,49 @@
 		if (!layersOn || !military?.lines) return [];
 		void closeOn;
 		setFishEye(fish);
-		const gateR = Math.max(kmWorld * 7, fitWidth * 0.0035);
 		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
 			const color = DEFENCE_COLOR[d.side];
-			const gates = (d.gates ?? []).map((g) => toMapWorld(...cosmosProject(g.at[0], g.at[1])));
+			/* one unbroken run, end to end; over a range (the range is the wall) the glass stands lower */
 			const runs: Vec3[][] = [];
-			let run: Vec3[] = [];
+			const range: boolean[][] = [];
+			const run: Vec3[] = [];
+			const low: boolean[] = [];
 			const flush = () => {
-				if (run.length > 1) runs.push(run);
-				run = [];
+				if (run.length > 1 && d.drawn !== false) {
+					runs.push([...run]);
+					range.push([...low]);
+				}
 			};
-			const push = (p: Vec3) => {
-				/* a gate: the wall breaks round the pass it holds */
-				if (gates.some(([gx, gz]) => Math.hypot(p[0] - gx, p[2] - gz) < gateR)) return flush();
-				run.push(p);
-			};
-			if (d.kind === 'ring' && d.ring) for (const p of alongGround(ringLine(d.ring.at, d.ring.r), 0, false)) push(p);
+			if (d.kind === 'ring' && d.ring) for (const p of alongGround(ringLine(d.ring.at, d.ring.r), 0, false)) (run.push(p), low.push(false));
 			else {
 				const line = d.line!;
 				for (let i = 0; i < line.length - 1; i++) {
-					/* a range is the wall here: nothing built */
-					if (line[i][2] === 'r') {
-						flush();
-						continue;
-					}
 					const seg = alongGround([line[i].slice(0, 2), line[i + 1].slice(0, 2)] as [number, number][], 0, false);
-					seg.forEach((p, k) => (k || !run.length ? push(p) : null));
+					seg.forEach((p, k) => {
+						if (k === 0 && run.length) return;
+						run.push(p);
+						low.push(line[i][2] === 'r');
+					});
 				}
 			}
 			flush();
-			const all = runs.flat();
+			const all = run;
 			const at = all[Math.min(all.length - 1, Math.floor(all.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? alongGround([d.line?.[0].slice(0, 2) as [number, number] ?? d.ring!.at], 0, false)[0];
-			return { ...d, runs, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
+			const forts = (d.forts ?? []).map((f) => ({ ...f, id: `${d.id}:${f.en}`, pos: geoAt(f.at[0], f.at[1], 0) }));
+			return { ...d, runs, range, forts, at: [at[0], at[1] + fitWidth * 0.004, at[2]] as Vec3, color };
 		});
 	});
+	/** The forts a defence line names that the place list does not carry: small castles in the line's colour. */
+	const lineForts = $derived(
+		military?.forts
+			? defences.flatMap((d) =>
+					d.forts.map((f) => {
+						const [wx, , wz] = f.pos;
+						return { id: f.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, rank: 3 as const, color: d.color, en: f.en, ko: f.ko, note: f.note, sure: f.sure };
+					})
+				)
+			: []
+	);
 	/** Every fort's place this year, on the world plane: the glass round them stands stronger. */
 	const fortSpots = $derived.by(() => {
 		if (!layersOn) return [];
@@ -1077,7 +1108,12 @@
 	/** The defence lines and the Western Wall as low glass, in the holder's colour. */
 	const defenceWalls = $derived.by(() => {
 		const out: { pts: Vec3[]; left: string; right: string; strength: number[] }[] = [];
-		for (const d of defences) for (const pts of d.runs) out.push({ pts, left: d.color, right: d.color, strength: fortPull(pts) });
+		for (const d of defences)
+			d.runs.forEach((pts, i) => {
+				const pull = fortPull(pts);
+				/* over a range the mountains are the wall: the glass there stands at its lowest */
+				out.push({ pts, left: d.color, right: d.color, strength: pull.map((v, k) => (d.range[i][k] ? Math.min(v, 0.05) * 0.4 : v)) });
+			});
 		if (wall) {
 			const pts = wall.pts.map((p) => [p[0], p[1] - fitWidth * 0.0016, p[2]] as Vec3);
 			out.push({ pts, left: DEFENCE_COLOR.goguryeo, right: DEFENCE_COLOR.goguryeo, strength: fortPull(pts) });
@@ -1649,7 +1685,7 @@
 			else pin(at, p.id, cap ? 84 : 68, 16, cap ? 1 : 2);
 		}
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
-		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
+		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 0);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
 		if (closeLabels) for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
 		if (hubNames) for (const h of hubs) pin(over(h.at, 1.6), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, 1);
@@ -1758,9 +1794,16 @@
 		</span>
 	</KitLabel>
 {/each}
-{#if forts.length}
-	<MapForts {forts} size={fortSize} />
+{#if forts.length || lineForts.length}
+	<MapForts forts={[...forts, ...lineForts]} size={fortSize} />
 {/if}
+{#each lineForts as f (f.id)}
+	{#if labels}
+		<KitLabel at={[f.at[0], f.at[1] + fortSize * 0.9, f.at[2]]} tone="note" size="xs" moveDelay={0} show={closeLabels} title={`${ko ? f.ko : f.en}\n\n${f.note}${f.sure === 'invention' ? '\n\n(The name is later; the border is old.)' : ''}`}>
+			<span class="line-fort" style:--dc={f.color}>{ko ? f.ko : f.en}</span>
+		</KitLabel>
+	{/if}
+{/each}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
 {/if}
@@ -2685,6 +2728,18 @@
 	}
 
 	/* today's names: a plain sans in cool grey, so nobody mistakes them for the chronicle's */
+	/* a fort a defence line names (not a chronicle place): small, in the line's colour */
+	.line-fort {
+		font-family: var(--ui, sans-serif);
+		font-size: 0.8em;
+		font-weight: 650;
+		white-space: nowrap;
+		padding: 0.05em 0.4em;
+		border-radius: 0.3em;
+		color: #fff;
+		background: color-mix(in srgb, var(--dc) 55%, #1a1410);
+		box-shadow: 0 1px 3px #0008;
+	}
 	/* a defence line's name: its rank in a ring of the kingdom's colour, then the line */
 	.defence-name {
 		display: inline-flex;

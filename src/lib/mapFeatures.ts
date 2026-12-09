@@ -163,12 +163,12 @@ export const PASSES: Pass[] = [
 	{
 		id: 'jade_gate_gorge',
 		en: 'Jade Gate Valley',
-		ko: '옥문곡',
+		ko: '여근곡',
 		at: [129.087, 35.8705],
 		sure: 'approx',
 		kind: 'gorge',
 		corridor: [[129.045, 35.878], [129.087, 35.8705], [129.125, 35.862]],
-		note: 'Yeogeun-gok under Obongsan, a day west of the capital. In 636 Queen Seondeok hears frogs croaking at the Jade Gate Pond in winter and sends two thousand men straight here, where five hundred Baekje soldiers lie hidden (Samguk Yusa).',
+		note: 'Yeogeun-gok (女根谷) under Obongsan, the western door of the capital’s ring. The Jade Gate (玉門) is the queen’s own word for it: a woman’s root. In 636 Queen Seondeok hears frogs croaking at the Jade Gate Pond in winter and sends two thousand men straight here, where five hundred Baekje soldiers lie hidden (Samguk Yusa).',
 		warned: 'Queen Seondeok, 636: white frogs, angry at the Jade Gate in winter.',
 		wiki: 'jade_gate_valley'
 	},
