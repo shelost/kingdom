@@ -256,8 +256,9 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		culture: 'Seven rivers of the northeast forest. The name the Sui books keep; later mouths say Mohe. Gulgul’s people.',
 		native: { text: '\u182e\u1823\u1865\u185d', lang: 'mnc', latin: 'Mohe' },
-		lon: 129.8,
-		lat: 45.0,
+		/* inside the 3D terrain's north edge (about 44.9°N), on the forest past Goguryeo's line */
+		lon: 130.1,
+		lat: 44.45,
 		from: 480,
 		to: 698,
 		band: 'north'
