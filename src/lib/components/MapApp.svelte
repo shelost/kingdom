@@ -6,7 +6,8 @@
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { MAP_SCENE } from '$lib/components/diagrams/three/scenes';
 	import { PLACES, type Place, type PlaceKind } from '$lib/places';
-	import { YEAR_MAX, YEAR_MIN } from '$lib/borders';
+	import { YEAR_MAX, YEAR_MIN, POLITIES, mapColor, type PolityId } from '$lib/borders';
+	import { PEOPLE_PER_FIGURE, populationTotal } from '$lib/population';
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import MapRangeRings from '$lib/components/MapRangeRings.svelte';
@@ -178,7 +179,7 @@
 		{ id: 'frost', en: 'Early winter', ko: '초겨울' },
 		{ id: 'winter', en: 'Winter', ko: '겨울' }
 	];
-	type MapType = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
+	type MapType = 'natural' | 'elevation' | 'political' | 'population' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false, lines: false });
 	let economic = $state({ ports: false, routes: false, hubs: false });
@@ -245,6 +246,16 @@
 		/* a new range reframes the stage first */
 		setTimeout(go, 60);
 	}
+	/** Population: a toy figure for every 20,000 people, dropped onto where they lived. */
+	let people = $state(false);
+	/** The realms' head counts this year, biggest first, for the layer's legend. */
+	let headcount = $derived(
+		(['china', 'baekje', 'goguryeo', 'wa', 'silla'] as PolityId[])
+			.map((id) => ({ id, people: populationTotal(id, year) ?? 0 }))
+			.filter((r) => r.people > 0)
+			.sort((a, b) => b.people - a.people)
+	);
+	const millions = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `${Math.round(n / 1e3)}k`);
 	let groundHere = $derived(!beginning && (scope === 'samhan' || scope === 'sphere'));
 	/** The nations' colour washes: a switch on every frame but the Cosmos, whose washes are its sheets. */
 	let colorsHere = $derived(!beginning && scope !== 'cosmos');
@@ -255,6 +266,7 @@
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
 		military: groundHere && (military.forts || military.walls || military.passes || military.lines),
 		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
+		population: groundHere && people,
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
@@ -275,6 +287,8 @@
 			military.forts = military.walls = military.passes = military.lines = on;
 		} else if (t === 'economic') {
 			economic.ports = economic.routes = economic.hubs = on;
+		} else if (t === 'population') {
+			people = on;
 		} else {
 			sheets.myth = on;
 			gods = on && godsHere;
@@ -285,7 +299,7 @@
 	 * Touching any layer in the meantime keeps the map as it stands.
 	 */
 	let solo = $state<{ id: MapType; was: string } | null>(null);
-	const snapshot = () => JSON.stringify({ sheets, layers, terrain, washes, military, economic, gods });
+	const snapshot = () => JSON.stringify({ sheets, layers, terrain, washes, military, economic, gods, people });
 	function toggleSolo(t: MapType) {
 		if (solo?.id === t) {
 			const w = JSON.parse(solo.was);
@@ -296,6 +310,7 @@
 			terrain = w.terrain;
 			washes = w.washes;
 			gods = w.gods;
+			people = w.people;
 			solo = null;
 			return;
 		}
@@ -310,6 +325,7 @@
 	const MAP_TYPES: { id: MapType; en: string; ko: string; icon: string; sub: string; subKo: string }[] = [
 		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods and holy places', subKo: '신과 성소' },
 		{ id: 'political', en: 'Political', ko: '정치', icon: 'flag', sub: 'Nations, capitals, tribes', subKo: '나라·도읍·종족' },
+		{ id: 'population', en: 'Population', ko: '인구', icon: 'groups', sub: 'One figure, 20,000 people', subKo: '한 사람이 2만 명' },
 		{ id: 'military', en: 'Military', ko: '군사', icon: 'castle', sub: 'Forts and defence lines', subKo: '성과 방어선' },
 		{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing', sub: 'Ports, sea roads, goods', subKo: '항구·뱃길·물산' },
 		{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest', sub: 'Woods, rivers, seasons', subKo: '숲·강·계절' },
@@ -319,6 +335,7 @@
 		natural: true,
 		elevation: true,
 		political: true,
+		population: groundHere,
 		military: groundHere,
 		economic: groundHere,
 		myth: mythHere
@@ -326,6 +343,7 @@
 	/** Where a waiting layer does draw. */
 	const WHERE: Partial<Record<MapType, { en: string; ko: string }>> = {
 		military: { en: 'Samhan · Ecumene', ko: '삼한 · 거주세계' },
+		population: { en: 'Samhan · Ecumene', ko: '삼한 · 거주세계' },
 		economic: { en: 'Samhan · Ecumene', ko: '삼한 · 거주세계' },
 		myth: { en: '3D, or the Cosmos', ko: '3D 또는 천하' }
 	};
@@ -333,7 +351,7 @@
 	type Part = { id: string; en: string; ko: string; icon: string; on: boolean; flip: () => void };
 	const SEASON_ICON: Record<Season, string> = { spring: 'local_florist', summer: 'sunny', autumn: 'eco', frost: 'weather_snowy', winter: 'ac_unit' };
 	let partsBy = $derived.by(() => {
-		const out: Record<MapType, Part[]> = { natural: [], elevation: [], political: [], military: [], economic: [], myth: [] };
+		const out: Record<MapType, Part[]> = { natural: [], elevation: [], political: [], population: [], military: [], economic: [], myth: [] };
 		if (typeOn.political) {
 			const p = out.political;
 			if (colorsHere) p.push({ id: 'washes', en: 'Colors', ko: '색', icon: 'palette', on: washes, flip: () => (washes = !washes) });
@@ -504,6 +522,7 @@
 						gods: gods && godsHere && !modernOn,
 						military: groundHere && !modernOn ? military : null,
 						economic: groundHere && !modernOn ? economic : null,
+						population: groundHere && !modernOn && people,
 						modern,
 						beginning,
 						onwiki: openWiki,
@@ -637,6 +656,20 @@
 														</button>
 													{/if}
 												</div>
+												{#if t.id === 'population' && typeOn.population && here}
+													<!-- the realms side by side: the bar is the head count, the number is the figures dropped -->
+													<ul class="headcount" transition:slide={{ duration: 200 }}>
+														{#each headcount as r (r.id)}
+															<li style:--hc={mapColor(r.id, 'near')}>
+																<span class="hc-name">{ko ? POLITIES[r.id].korean : POLITIES[r.id].label}</span>
+																<span class="hc-bar"><i style:width="{(r.people / headcount[0].people) * 100}%"></i></span>
+																<span class="hc-n" title={ko ? `인형 ${Math.round(r.people / PEOPLE_PER_FIGURE)}개` : `${Math.round(r.people / PEOPLE_PER_FIGURE)} figures`}>{millions(r.people)}</span>
+															</li>
+														{:else}
+															<li class="hc-none">{ko ? '이 해의 인구 기록이 없다' : 'No count for this year'}</li>
+														{/each}
+													</ul>
+												{/if}
 												{#if opened}
 													<div class="parts" transition:slide={{ duration: 200 }}>
 														{#each partsBy[t.id] as part (part.id)}
@@ -1388,4 +1421,46 @@
 		}
 	}
 
+	.headcount {
+		list-style: none;
+		margin: 0.3rem 0 0.2rem;
+		padding: 0 0.4rem;
+		display: grid;
+		gap: 0.18rem;
+		font-size: 0.72rem;
+	}
+	.headcount li {
+		display: grid;
+		grid-template-columns: 4.6rem 1fr 2.6rem;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.hc-name {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		opacity: 0.85;
+	}
+	.hc-bar {
+		height: 0.42rem;
+		border-radius: 99px;
+		background: color-mix(in srgb, currentColor 10%, transparent);
+		overflow: hidden;
+	}
+	.hc-bar i {
+		display: block;
+		height: 100%;
+		min-width: 2px;
+		border-radius: 99px;
+		background: var(--hc);
+	}
+	.hc-n {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.8;
+	}
+	.hc-none {
+		opacity: 0.6;
+		font-style: italic;
+	}
 </style>

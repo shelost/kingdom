@@ -56,6 +56,15 @@ export const POPULATION_CENTRES: PopulationCentre[] = [
 	c('bukwon', 'Bukwon small capital (Wonju)', 127.95, 37.34, 22, 0.3, 678, END),
 	c('seowon', 'Seowon small capital (Cheongju)', 127.49, 36.64, 24, 0.34, 685, END),
 	c('namwon', 'Namwon small capital', 127.39, 35.42, 22, 0.3, 685, END),
+	c('apryang', 'Apryang (Gyeongsan)', 128.74, 35.82, 20, 0.3, 102, END, 'record', 'Apryang-guk, taken in the 2nd century; Kim Yushin’s province from 642.'),
+	c('ulsan', 'Ulsan and the Taehwa', 129.31, 35.55, 22, 0.28, 300, END, 'record', 'Silla’s port for the capital, on the Taehwa River.'),
+	c('geunoji', 'Geunoji (Pohang)', 129.36, 36.02, 18, 0.2, 300, END, 'approx'),
+	c('yeongcheon', 'Yeongcheon (Golhwa)', 128.94, 35.97, 18, 0.22, 300, END, 'approx'),
+	c('gota', 'Gota (Andong)', 128.73, 36.57, 24, 0.26, 300, END, 'record', 'Gotaya-gun; Andong of the later Goryeo.'),
+	c('somun', 'Somun (Uiseong)', 128.7, 36.35, 18, 0.2, 200, END, 'record', 'Somun-guk, taken in 185; its mounds at Tamni.'),
+	c('jeokseong', 'Jeokseong (Danyang)', 128.37, 36.98, 16, 0.14, 551, END, 'record', 'The Danyang Silla stele of Jeokseong, about 551.'),
+	c('gangneung-sl', 'Haseo, before the province (Gangneung)', 128.9, 37.75, 20, 0.2, 300, 511, 'approx'),
+	c('gaya-sangju', 'Changnyeong (Bihwa)', 128.49, 35.54, 18, 0.22, 300, END, 'record', 'Bihwa Gaya; King Jinheung’s stele of 561.'),
 
 	// ── Baekje and the southwest ──
 	c('wiryeseong', 'Wiryeseong (Hanseong)', 127.12, 37.53, 40, 0.8, -18, 475, 'record', 'Pungnap and Mongchon fortresses on the Han.'),
@@ -69,6 +78,18 @@ export const POPULATION_CENTRES: PopulationCentre[] = [
 	c('yeongsan', 'The Yeongsan basin (Naju)', 126.71, 35.03, 34, 0.42, -100, END, 'record', 'Mahan’s great jar-coffin mounds; the rice of the southwest.'),
 	c('wansan', 'Wansan (Jeonju)', 127.15, 35.82, 28, 0.4, 685, END, 'record', 'Wansan-ju from 685; Hubaekje’s capital 900–936.'),
 	c('mujin', 'Mujin (Gwangju)', 126.85, 35.16, 24, 0.32, 685, END),
+	c('wansan-bj', 'Wansan (Jeonju), under Baekje', 127.15, 35.82, 24, 0.32, 300, 684, 'approx'),
+	c('mujin-bj', 'Mujin (Gwangju), under Baekje', 126.85, 35.16, 22, 0.28, 400, 684, 'approx'),
+	c('gosa', 'Gosa fortress (Gobu, Jeongeup)', 126.86, 35.6, 24, 0.3, 538, 660, 'record', 'The Middle Province’s seat (중방 고사성), Zhou Shu and Han Yuan.'),
+	c('deugan', 'Deugan fortress (Eunjin, Nonsan)', 127.1, 36.2, 24, 0.32, 538, 660, 'record', 'The Eastern Province’s seat (동방 득안성); the Hwangsan plain beside it.'),
+	c('hanbat', 'Usul and Hanbat (Daejeon)', 127.4, 36.35, 22, 0.26, 300, END, 'approx'),
+	c('hongseong', 'Hongseong and Yesan', 126.7, 36.62, 22, 0.24, 300, END, 'approx'),
+	c('seosan', 'Seosan and the Taean coast', 126.45, 36.78, 18, 0.2, 400, END, 'record', 'The Seosan rock Buddhas (about 600), on the road to the Tang crossing.'),
+	c('cheonan', 'Mokji (Jiksan, Cheonan)', 127.16, 36.88, 20, 0.26, -100, END, 'record', 'Mokji-guk, the Mahan headship.'),
+	c('namwon-bj', 'Goryong (Namwon), under Baekje', 127.39, 35.42, 18, 0.22, 400, 684, 'approx'),
+	c('gujiha', 'Gujiha fortress (the Southern Province)', 126.75, 34.95, 22, 0.24, 538, 660, 'approx', 'The Southern Province’s seat (남방 구지하성); placed toward Naju.'),
+	c('suncheon-bj', 'Sapyeong (Suncheon)', 127.49, 34.95, 18, 0.2, 400, END, 'approx'),
+	c('haenam', 'Haenam and Gangjin', 126.6, 34.57, 18, 0.2, -100, END, 'approx', 'Sinmi-guk of the Jin Shu (282).'),
 
 	// ── Goguryeo, the north and Liaodong ──
 	c('jolbon', 'Jolbon', 125.36, 41.27, 26, 0.45, -37, 3),
@@ -89,6 +110,12 @@ export const POPULATION_CENTRES: PopulationCentre[] = [
 	c('buyeo-seong', 'Buyeo-seong', 126.55, 43.84, 26, 0.26, 495, 926),
 	c('chaekseong', 'Chaekseong (Hunchun)', 130.32, 42.86, 24, 0.25, 400, 784),
 	c('hamheung', 'The Hamheung plain (Okjeo)', 127.53, 39.92, 28, 0.3, -100, END, 'approx'),
+	c('anju', 'The Salsu plain (Anju)', 125.67, 39.62, 24, 0.26, 300, END, 'approx'),
+	c('biyeolhol', 'Biyeolhol (Anbyeon)', 127.53, 39.0, 20, 0.2, 400, END, 'record', 'Biyeolhol-ju; Silla and Goguryeo fought over it.'),
+	c('ogol', 'Ogol and the Amnok mouth', 124.4, 40.1, 22, 0.2, 300, 668, 'approx'),
+	c('gukbuk', 'Bukhan and Gukwon (Kaesong–Imjin)', 126.7, 37.9, 22, 0.24, 475, 550, 'approx', 'Goguryeo’s Han basin and Imjin, 475–551.'),
+	c('hwando', 'Hwando and the Hun River', 125.9, 41.4, 20, 0.2, 200, 668, 'record', 'Hwando-seong, the mountain capital beside Gungnae.'),
+	c('baegam', 'Baegam and the Taizi valley', 123.6, 41.3, 22, 0.2, 400, 668, 'record', 'Baegam-seong (Dengta), taken by Tang in 645.'),
 
 	// ── Balhae ──
 	c('dongmo', 'Dongmo-san (Dunhua)', 128.23, 43.37, 28, 0.45, 698, 741),
@@ -153,6 +180,97 @@ export const POPULATION_CENTRES: PopulationCentre[] = [
 	c('dengzhou', 'Donglai and Dengzhou', 120.75, 37.6, 40, 0.28, -200, END, 'approx', 'The Shandong ports for the crossing to Korea.'),
 	c('guangzhou', 'Panyu (Guangzhou)', 113.26, 23.13, 60, 0.4, -200, END)
 ];
+
+/**
+ * How many people each realm held, as far as the record lets us say, for the Population layer's
+ * figures. RECORD: Goguryeo 697,000 households and Baekje 760,000 at their falls (Samguk Sagi, Old Book
+ * of Tang), read at five to a household (a common reading; the count per household is itself an
+ * estimate). Tang's registered count was some 12 million in 639 and 52.9 million in 755 (Old and New
+ * Book of Tang); the true number in the 640s is put near 30 million by modern estimates. Silla left
+ * no count: about a million before it took Baekje is the chronicle's estimate. Japan: some five to six
+ * million in the 7th–8th centuries (modern estimates from the Nara registers). Outside these keys a
+ * realm's people are not counted.
+ */
+const TOTALS: Partial<Record<string, [number, number][]>> = {
+	goguryeo: [
+		[400, 2_500_000],
+		[600, 3_485_000],
+		[668, 3_485_000]
+	],
+	baekje: [
+		[400, 2_400_000],
+		[600, 3_800_000],
+		[660, 3_800_000]
+	],
+	silla: [
+		[400, 500_000],
+		[600, 1_000_000],
+		[660, 1_100_000],
+		[676, 3_000_000],
+		[800, 3_500_000]
+	],
+	china: [
+		[581, 40_000_000],
+		[618, 30_000_000],
+		[640, 30_000_000],
+		[755, 52_900_000],
+		[760, 30_000_000],
+		[900, 40_000_000]
+	],
+	wa: [
+		[500, 4_000_000],
+		[650, 5_000_000],
+		[730, 6_000_000],
+		[900, 6_500_000]
+	]
+};
+/** One figure on the Population layer stands for this many people. */
+export const PEOPLE_PER_FIGURE = 20_000;
+
+export function populationTotal(polity: string, year: number): number | null {
+	const keys = TOTALS[polity];
+	if (!keys || year < keys[0][0] || year > keys[keys.length - 1][0]) return null;
+	const i = keys.findIndex(([y]) => y >= year);
+	if (keys[i][0] === year || i === 0) return keys[i][1];
+	const [y0, a] = keys[i - 1];
+	const [y1, b] = keys[i];
+	return Math.round(a + ((b - a) * (year - y0)) / (y1 - y0));
+}
+
+/**
+ * The figures for `year`: each realm's total, cut into figures, dealt out to its centres by their
+ * weights and scattered round each centre within its reach. `holder` says which realm a point is in
+ * (the map's own borders); `count` is the realms' tally for the legend.
+ */
+export function populationFigures(year: number, holder: (lon: number, lat: number) => string | null): { figures: { lon: number; lat: number; polity: string }[]; count: { polity: string; people: number; figures: number }[] } {
+	const live = populationAt(year).map((p) => ({ p, polity: holder(p.lon, p.lat) }));
+	const by = new Map<string, typeof live>();
+	for (const x of live) if (x.polity && TOTALS[x.polity]) by.set(x.polity, [...(by.get(x.polity) ?? []), x]);
+	const figures: { lon: number; lat: number; polity: string }[] = [];
+	const count: { polity: string; people: number; figures: number }[] = [];
+	for (const [polity, list] of by) {
+		const people = populationTotal(polity, year);
+		if (!people) continue;
+		const n = Math.round(people / PEOPLE_PER_FIGURE);
+		const sum = list.reduce((a, x) => a + x.p.weight * x.p.km, 0);
+		let seed = 7 + year;
+		const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+		let made = 0;
+		list.forEach(({ p }, k) => {
+			const share = k === list.length - 1 ? n - made : Math.round((n * p.weight * p.km) / sum);
+			for (let i = 0; i < share; i++) {
+				/* a bell round the centre: most near the town, some out on its farmland */
+				const a = rnd() * Math.PI * 2;
+				const d = Math.sqrt(-2 * Math.log(1 - rnd() * 0.95)) * 0.42 * (p.km / 111);
+				figures.push({ lon: p.lon + (Math.cos(a) * d) / Math.cos((p.lat * Math.PI) / 180), lat: p.lat + Math.sin(a) * d, polity });
+			}
+			made += share;
+		});
+		count.push({ polity, people, figures: n });
+	}
+	count.sort((a, b) => b.people - a.people);
+	return { figures, count };
+}
 
 export function populationAt(year: number): PopulationCentre[] {
 	return POPULATION_CENTRES.filter((p) => year >= p.from && year <= p.to);
