@@ -27,6 +27,7 @@ import {
 	type PolityId
 } from '$lib/borders';
 import { paintDistrictSpots } from '$lib/districts';
+import { paintPopulation } from '$lib/population';
 import { MAP_VIEWBOX, RIVERS } from '$lib/places';
 import { chineseCourts, worldLoaded } from '$lib/worldLayer.svelte';
 import { realmKeeper, realmRuler, type RealmRuler } from '$lib/realmRulers';
@@ -2346,6 +2347,11 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		});
 		/** In the story's years, each kingdom's inner divisions as soft spots of light and shadow in its own colour. */
 		if (scope === 'samhan' && !oneSamhan) paintDistrictSpots(ec, holdings, year, path2d, light);
+		/** Where the people lived: each nation's colour deepens round its crowded plains and capitals and thins on empty ground. */
+		if (everySite && !oneSamhan) {
+			paintPopulation(edge, { year, w, h, k, light, sheet: (c) => toSheet(c, k), scratch });
+			toSheet(ec, k);
+		}
 		if (!oneSamhan) {
 			const samhanColors = new Set<string>([
 				...[...fillPolities].map((id) => mapColor(id as PolityId, colorMode)),
