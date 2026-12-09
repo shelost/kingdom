@@ -27,7 +27,7 @@ function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
 }
 
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
-const RIVER = { front: 9, back: -54 };
+const RIVER = { front: 18, back: -120 };
 
 /**
  * Both banks of the river: willows leaning over the water and pines behind them, stone lanterns at the
@@ -37,14 +37,14 @@ function riverBanks(o: HallGrounds): void {
 	const { b, forest } = o;
 	let seed = 7;
 	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-	for (let x = -120; x <= 120; x += 6 + rand() * 4) {
+	for (let x = -190; x <= 190; x += 6 + rand() * 4) {
 		// the near bank stays open in front of the visitor, so the willows there stand only off to the sides
-		if (Math.abs(x) > 52) forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
+		if (Math.abs(x) > 95) forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
 		forest.add('willow', x + 3, 0.4, RIVER.back - 2.5 - rand() * 3, 6 + rand() * 3);
-		if (Math.abs(x) > 52 && rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
+		if (Math.abs(x) > 95 && rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
 		if (rand() < 0.7) forest.add(rand() < 0.5 ? 'pine' : 'zelkova', x + 1, 0.8, RIVER.back - 10 - rand() * 12, 10 + rand() * 5);
 	}
-	const jx = -45 + 0.5;
+	const jx = -85 + 0.5;
 	for (const sx of [-1, 1]) stoneLantern(b, jx + sx * 2.6, 0.35, RIVER.front + 4);
 }
 
@@ -446,12 +446,13 @@ const VEHICLES: HallSpec = {
 	],
 	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },
 	sorts: ['nation', 'category'],
-	pitch: 13,
+	// a Tang tower ship is 13 m in the beam and its oars reach 7 m more on each side: the rows lie well apart
+	pitch: 32,
 	step: 0,
-	width: 90,
+	width: 170,
 	river: RIVER,
 	// from high over the near bank, the whole reach of the river in view: every row, bank to bank
-	board: { pos: [0, 46, 62], target: [0, 2, -24], fov: 50 },
+	board: { pos: [0, 80, 118], target: [0, 2, -46], fov: 50 },
 	grounds: riverBanks
 };
 
