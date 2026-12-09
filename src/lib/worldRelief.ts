@@ -1345,6 +1345,10 @@ export function forestSpots(fine: Int16Array, stride: number): { x: number; y: n
 		for (let i = 1; i < nx - 1; i += stride) {
 			const p = j * nx + i;
 			if (fine[p] <= 30) continue;
+			/* a few cells back from the shore: the painted coast is drawn smoother than the bake, and a tree never stands in the sea */
+			const r = 3;
+			if (i < r || j < r || i >= nx - r || j >= f.ny - r) continue;
+			if (fine[p - r] <= 0 || fine[p + r] <= 0 || fine[p - r * nx] <= 0 || fine[p + r * nx] <= 0) continue;
 			const x = f.x + i * dx;
 			const y = f.y + j * dy;
 			const c = coverClass(fine[p], fine[p - 1], fine[p + 1], fine[p - nx], fine[p + nx], cellMetres, x, y, zones);
