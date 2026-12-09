@@ -2339,6 +2339,47 @@ export interface BorderWall {
 	left: string;
 	right: string;
 	key: string;
+	/** The two realms (or a realm and a steppe people) the run divides. */
+	pair: [string, string];
+}
+
+/**
+ * Where a frontier wall is down: an open pass an enemy forced, shown by the wall simply missing there
+ * (Heewon, 2026-12-09: no "broken" signs, just the gap). Each is a circle on the ground, in force for
+ * its years, on the frontier between `pair`.
+ */
+export interface WallGap {
+	id: string;
+	pair: [string, string];
+	at: [number, number];
+	/** Reach of the gap, in km. */
+	km: number;
+	from: number;
+	to: number;
+	sure: 'record' | 'approx' | 'invention';
+	note: string;
+}
+export const WALL_GAPS: WallGap[] = [
+	{
+		id: 'daeya-642',
+		pair: ['silla', 'baekje'],
+		at: [128.0, 35.3],
+		km: 48,
+		from: 642,
+		to: 660,
+		sure: 'approx',
+		note: 'Baekje took Daeya and some forty forts west of the Nakdong in 642 (record): the southern corridor of the Silla–Baekje frontier lay open toward Gyeongju until Kim Yushin held at Apryang. The extent of the gap is the chronicle’s reading.'
+	}
+];
+/** The wall gaps in force in `year`, on the sheet: centre and radius in sheet units. */
+export function wallGapsAt(year: number): { pair: [string, string]; x: number; y: number; r: number }[] {
+	const [, a] = project(127.5, 36);
+	const [, b] = project(127.5, 37);
+	const km = Math.abs(a - b) / 111;
+	return WALL_GAPS.filter((g) => year >= g.from && year <= g.to).map((g) => {
+		const [x, y] = project(g.at[0], g.at[1]);
+		return { pair: g.pair, x, y, r: g.km * km };
+	});
 }
 
 const wallsCache = new Map<number, BorderWall[]>();
@@ -2356,54 +2397,174 @@ export function borderWallsAt(year: number): BorderWall[] {
 	const hit = wallsCache.get(settled);
 	if (hit) return hit;
 	const holdings = holdingsAt(settled);
-	const polity = (i: number) => {
-		const p = holdings[i].polity;
-		return p && p !== 'local' ? p : null;
-	};
-	const out: BorderWall[] = [];
 	const lands = tribeLandsAt(settled);
-	const parse = (seg: string): Pt[] =>
-		seg
-			.slice(1)
+	const g = cellGrid();
+	const { nx, ny, x0, y0 } = g;
+	/* who holds each grid point this year: a kingdom, or a walled steppe people's ground, or no one */
+	const owner: (string | null)[] = new Array(nx * ny).fill(null);
+	const tribeAt = (k: number) => {
+		const x = x0 + (k % nx) * WALL_GRID;
+		const y = y0 + Math.floor(k / nx) * WALL_GRID;
+		return lands.find((t) => WALLED_TRIBES.has(t.id) && insideRing(t.pts, x, y))?.id ?? null;
+	};
+	for (let k = 0; k < owner.length; k++) {
+		const i = g.cell[k];
+		if (i < 0) continue;
+		const p = holdings[i].polity;
+		if (p && p !== 'local') owner[k] = p;
+	}
+	/* a steppe people's ground counts only where it meets a kingdom (the Liao, against Xianbei and Khitan) */
+	for (let k = 0; k < owner.length; k++) {
+		if (owner[k]) continue;
+		const ix = k % nx;
+		const near = (ix > 0 && owner[k - 1]) || (ix < nx - 1 && owner[k + 1]) || owner[k - nx] || owner[k + nx];
+		if (near && near !== 'china' && !WALLED_TRIBES.has(near)) {
+			const t = tribeAt(k);
+			if (t) owner[k] = t;
+		}
+	}
+	/* the frontier as edges between grid cells, each facing so the first realm of its pair (by id) is on its left */
+	type Seg = { a: number; b: number; key: string; l: string; r: string };
+	const segs: Seg[] = [];
+	const W = 2 * nx + 2;
+	const corner = (cx: number, cy: number) => cy * W + cx;
+	const edge = (pa: string, pb: string, ka: number, a: number, b: number) => {
+		if (pa === pb) return;
+		if (WALLED_TRIBES.has(pa) && WALLED_TRIBES.has(pb)) return;
+		const first = pa < pb ? pa : pb;
+		const second = first === pa ? pb : pa;
+		/* the segment a→b with cell `ka` (pa's) on one hand: on the sheet y runs down, so a positive cross is the right hand */
+		const ax = (a % W) / 2, ay = Math.floor(a / W) / 2;
+		const bx = (b % W) / 2, by = Math.floor(b / W) / 2;
+		const cx = ka % nx + 0.5, cy = Math.floor(ka / nx) + 0.5;
+		const cross = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+		const paRight = cross > 0;
+		const firstRight = first === pa ? paRight : !paRight;
+		segs.push(firstRight ? { a: b, b: a, key: `${first}|${second}`, l: first, r: second } : { a, b, key: `${first}|${second}`, l: first, r: second });
+	};
+	for (let iy = 0; iy < ny; iy++)
+		for (let ix = 0; ix < nx; ix++) {
+			const k = iy * nx + ix;
+			const p = owner[k];
+			if (!p) continue;
+			/* corners on a doubled lattice: cell (ix, iy) spans 2ix..2ix+2 */
+			if (ix < nx - 1 && owner[k + 1]) edge(p, owner[k + 1]!, k, corner(2 * ix + 2, 2 * iy), corner(2 * ix + 2, 2 * iy + 2));
+			if (iy < ny - 1 && owner[k + nx]) edge(p, owner[k + nx]!, k, corner(2 * ix, 2 * iy + 2), corner(2 * ix + 2, 2 * iy + 2));
+		}
+	/* chain the edges of each frontier end to end */
+	const from = new Map<string, Seg[]>();
+	const into = new Set<string>();
+	for (const sg of segs) {
+		const k = `${sg.key}@${sg.a}`;
+		from.set(k, [...(from.get(k) ?? []), sg]);
+		into.add(`${sg.key}@${sg.b}`);
+	}
+	const used = new Set<Seg>();
+	const out: BorderWall[] = [];
+	const walk = (sg: Seg) => {
+		const chain = [sg.a, sg.b];
+		used.add(sg);
+		for (;;) {
+			const next = from.get(`${sg.key}@${chain[chain.length - 1]}`)?.find((n) => !used.has(n));
+			if (!next) break;
+			used.add(next);
+			chain.push(next.b);
+		}
+		if (chain.length < 4) return;
+		const pts = chain.map((c) => [x0 + ((c % W) / 2 - 0.5) * WALL_GRID, y0 + (Math.floor(c / W) / 2 - 0.5) * WALL_GRID] as Pt);
+		const colour = (p: string) => lands.find((t) => t.id === p)?.color ?? mapColor(p as PolityId, 'near');
+		out.push({ pts: smoothRun(pts), left: colour(sg.l), right: colour(sg.r), key: `${sg.key}#${out.length}`, pair: [sg.l, sg.r] });
+	};
+	/* open runs from their start first, then what is left (closed rings round an enclave) */
+	for (const sg of segs) if (!used.has(sg) && !into.has(`${sg.key}@${sg.a}`)) walk(sg);
+	for (const sg of segs) if (!used.has(sg)) walk(sg);
+	wallsCache.set(settled, out);
+	return out;
+}
+
+/** The grid the frontiers are traced on, in sheet units: fine enough that a river bend still shows. */
+const WALL_GRID = 2;
+let gridCache: { nx: number; ny: number; x0: number; y0: number; cell: Int16Array } | null = null;
+/**
+ * Which site's painted cell covers each grid point (−1: none). The cells are the very shapes the map
+ * paints, bent along ridges and rivers, so a wall traced on them stands exactly on the painted frontier.
+ * Filled once by scanlines; the sites never move, only who holds them.
+ */
+function cellGrid() {
+	if (gridCache) return gridCache;
+	const xs = BORDER_SITES.map((s) => s.x);
+	const ys = BORDER_SITES.map((s) => s.y);
+	const pad = 90;
+	const x0 = Math.floor(Math.min(...xs) - pad);
+	const y0 = Math.floor(Math.min(...ys) - pad);
+	const nx = Math.ceil((Math.max(...xs) + pad - x0) / WALL_GRID) + 1;
+	const ny = Math.ceil((Math.max(...ys) + pad - y0) / WALL_GRID) + 1;
+	const cell = new Int16Array(nx * ny).fill(-1);
+	BORDER_SITES.forEach((site, i) => {
+		if (!site.d) return;
+		const ring = site.d
+			.replace(/^M|Z$/g, '')
 			.split('L')
 			.map((t) => t.split(',').map(Number) as Pt);
-	BORDER_SITES.forEach((site, i) => {
-		const own = polity(i);
-		if (!own) return;
-		for (const { seg, across } of site.edges) {
-			const open = across < 0 || !polity(across);
-			if (!open && across <= i) continue;
-			const other = open ? null : polity(across);
-			if (other === own) continue;
-			const pts = parse(seg);
-			if (pts.length < 2) continue;
-			/* which hand the site is on, walking the run */
-			const [a, b] = [pts[0], pts[pts.length - 1]];
-			const cross = (b[0] - a[0]) * (site.y - a[1]) - (b[1] - a[1]) * (site.x - a[0]);
-			const mine = mapColor(own, 'near');
-			let theirs: string;
-			if (other) theirs = mapColor(other, 'near');
-			else {
-				/* open ground across: a wall only where a tribe's ground lies beyond (Goguryeo's Western Wall on the Liao, the Malgal forests) */
-				if (own === 'china') continue;
-				const m = pts[pts.length >> 1];
-				const dx = m[0] - site.x;
-				const dy = m[1] - site.y;
-				const len = Math.hypot(dx, dy) || 1;
-				const ox = m[0] + (dx / len) * 8;
-				const oy = m[1] + (dy / len) * 8;
-				const tribe = lands.find((t) => insideRing(t.pts, ox, oy));
-				/* only the steppe frontier was walled (the Liao, against Xianbei and Khitan); the Malgal forests to the east were not */
-				if (!tribe || !WALLED_TRIBES.has(tribe.id)) continue;
-				theirs = tribe.color;
+		let lo = Infinity;
+		let hi = -Infinity;
+		for (const [, y] of ring) (lo = Math.min(lo, y)), (hi = Math.max(hi, y));
+		for (let iy = Math.max(0, Math.ceil((lo - y0) / WALL_GRID)); iy <= Math.min(ny - 1, Math.floor((hi - y0) / WALL_GRID)); iy++) {
+			const y = y0 + iy * WALL_GRID;
+			const cut: number[] = [];
+			for (let k = 0; k < ring.length; k++) {
+				const [ax, ay] = ring[k];
+				const [bx, by] = ring[(k + 1) % ring.length];
+				if (ay <= y !== by <= y) cut.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
 			}
-			/* on the sheet y runs down, so a positive cross is the right hand */
-			const left = cross > 0 ? theirs : mine;
-			const right = cross > 0 ? mine : theirs;
-			out.push({ pts, left, right, key: `${site.id}|${across < 0 ? `open${out.length}` : BORDER_SITES[across].id}` });
+			cut.sort((a, b) => a - b);
+			for (let k = 0; k + 1 < cut.length; k += 2)
+				for (let ix = Math.max(0, Math.ceil((cut[k] - x0) / WALL_GRID)); ix <= Math.min(nx - 1, Math.floor((cut[k + 1] - x0) / WALL_GRID)); ix++) cell[iy * nx + ix] = i;
 		}
 	});
-	wallsCache.set(settled, out);
+	gridCache = { nx, ny, x0, y0, cell };
+	return gridCache;
+}
+
+/**
+ * A traced frontier steps from cell to cell; a running mean over a few grid steps, then a pass of corner
+ * cutting, lays it along its course as one smooth wall (Heewon, 2026-12-09: continuous). The ends stay put,
+ * so a wall still meets the coast or the next realm where it did.
+ */
+function smoothRun(pts: Pt[]): Pt[] {
+	const closed = pts.length > 3 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1];
+	const n = pts.length;
+	const R = 3;
+	const avg = pts.map((p, i) => {
+		if (!closed && (i < 1 || i > n - 2)) return p;
+		let sx = 0;
+		let sy = 0;
+		let c = 0;
+		for (let d = -R; d <= R; d++) {
+			let j = i + d;
+			if (closed) j = ((j % (n - 1)) + (n - 1)) % (n - 1);
+			else j = Math.min(n - 1, Math.max(0, j));
+			sx += pts[j][0];
+			sy += pts[j][1];
+			c++;
+		}
+		return [sx / c, sy / c] as Pt;
+	});
+	if (closed) avg[n - 1] = avg[0];
+	return roundCorners(avg);
+}
+
+/** One pass of Chaikin's corner cutting, keeping the two ends where they are. */
+function roundCorners(pts: Pt[]): Pt[] {
+	if (pts.length < 3) return pts;
+	const out: Pt[] = [pts[0]];
+	for (let i = 0; i < pts.length - 1; i++) {
+		const [ax, ay] = pts[i];
+		const [bx, by] = pts[i + 1];
+		if (i > 0) out.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25]);
+		if (i < pts.length - 2) out.push([ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]);
+	}
+	out.push(pts[pts.length - 1]);
 	return out;
 }
 
