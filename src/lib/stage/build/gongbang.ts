@@ -7,78 +7,93 @@ import { Folk } from './people';
 import type { BuildOptions, Label, SiteBuild, View } from './types';
 
 /*
- * The Royal Guilds of Baekje (궁중공방), the workshop quarter of Sabi under Busosan, in the 650s.
+ * The Royal Guilds of Baekje (궁중공방), inside the walled palace of Iksan (Wanggung-ri), in the 650s.
  *
- * Record: Baekje’s offices in the Zhou Shu include departments of wood (木部), blades (刀部), silk (綢部)
- * and works (司空部); the Nihon Shoki names Baekje temple carpenters, a master founder, tile masters and a
- * painter sent to Yamato in 588; at Gwanbuk-ri and Neungsan-ri in Buyeo the digs found workshop pits, a
- * casting tank (where the incense burner lay) and kilns. Invention: one walled quarter for the six
- * guilds, its plan, every building in it, and the guildmasters named on the labels.
+ * Record (excavation, Wanggung-ri, Iksan; the Buyeo National Research Institute of Cultural Heritage):
+ * a rectangle of stone palace wall about 240 m east to west and 490 m north to south (the east wall
+ * 492.8 m, the west 490.3, the south 234.1, the north 241.4), its southern half cut into terraces
+ * stepping up northward with stone retaining walls, a great hall on the top terrace (its platform like
+ * Gwanbuk-ri's at Sabi), a garden of strange rocks and running water across the northern third (some
+ * 39,100 m²), and along the west wall a long building (29.6 by 4.5 m), a stone drain and the workshops,
+ * where gold, glass and bronze were worked. The five-storey stone pagoda stands on the axis in the
+ * southern half; whether it is late Baekje or early Unified Silla is argued. King Mu's second palace,
+ * and Mireuksa beside it, are record; the Gwanseeum Eunghyeongi (觀世音應驗記) says Mu moved his seat
+ * to Jimo-milji (Iksan).
  *
- * The plan: a south gate on the river road, an avenue north to the Overseer’s Hall at the foot of the
- * hill, three guild yards on each side of the avenue, each walled with its gate on the avenue and its
- * master’s hall at the back, and the Guild Quay on the river to the west, where the gifts are loaded.
+ * Record also: Baekje's offices in the Zhou Shu include departments of wood (木部), blades (刀部), silk
+ * (綢部) and works (司空部); the Nihon Shoki names Baekje temple carpenters, a master founder, tile
+ * masters and a painter sent to Yamato in 588.
+ *
+ * Invention: that the workshops are the six Royal Guilds, each in its walled yard down the west wall;
+ * their plans and every building in them; the guildmasters named on the labels; and that Euija keeps
+ * Iksan as his own refuge from the clans of Sabi.
  */
 
-const NEAR: Bounds = { minX: -520, maxX: 520, minZ: -520, maxZ: 520 };
+const NEAR: Bounds = { minX: -560, maxX: 560, minZ: -560, maxZ: 560 };
 const Y0 = 8;
-const AVENUE_X = 0;
+/** The palace's axis: the terraces, the hall and the pagoda; the guild lane runs inside the west wall. */
+const AXIS_X = 40;
+const LANE_X = -30;
 const ROOF = { chimi: true, tint: '#5a6068' };
 const ROOF_PLAIN = { chimi: false, tint: '#5a6068' };
 
-/** The river along the west side, running south. */
-const RIVER: P2[] = chaikin(
-	[
-		[-330, -700],
-		[-300, -400],
-		[-270, -150],
-		[-275, 100],
-		[-300, 350],
-		[-360, 700]
-	],
-	2,
-	false
-);
-
-/** The quarter's wall: a low rampart round the yards, the gate on the south. */
+/** The palace wall, as dug: 240 by 490 m, the gate on the south. */
+const WX = 120;
+const WZ = 245;
 const WALL: P2[] = [
-	[-200, -170],
-	[200, -170],
-	[200, 210],
-	[-200, 210]
+	[-WX, -WZ],
+	[WX, -WZ],
+	[WX, WZ],
+	[-WX, WZ]
 ];
+/** The terraces of the southern half, south to north: where each begins (z) and how high it stands. */
+const TERRACES: [number, number][] = [
+	[WZ, 0],
+	[185, 1.4],
+	[125, 2.8],
+	[65, 4.2]
+];
+const TERRACE_END = -10;
+const onTerraces = (x: number, z: number) => x > LANE_X + 6 && z < WZ && z > TERRACE_END;
+function terraceAt(z: number): number {
+	let h = 0;
+	for (const [from, up] of TERRACES) if (z < from) h = up;
+	return h;
+}
 
 const mountains = mountainField([
-	// Busosan behind, to the north; lower hills to the east
-	{ x: 0, z: -520, rx: 420, rz: 260, h: 95, seed: 1.7 },
-	{ x: 420, z: -300, rx: 300, rz: 300, h: 60, seed: 2.9 },
-	{ x: 700, z: 400, rx: 500, rz: 500, h: 80, seed: 3.3 },
-	{ x: -1200, z: 0, rx: 600, rz: 1400, h: 140, seed: 4.1 }
+	// Mireuksan far off to the north, the low Iksan hills round about; the rest is rice plain
+	{ x: -700, z: -1800, rx: 900, rz: 700, h: 160, seed: 1.7 },
+	{ x: 600, z: -500, rx: 300, rz: 260, h: 26, seed: 2.9 },
+	{ x: -650, z: 300, rx: 280, rz: 340, h: 22, seed: 3.3 },
+	{ x: 900, z: 900, rx: 600, rz: 500, h: 40, seed: 4.1 }
 ]);
 
-const riverDist = (x: number, z: number) => distanceToPath(RIVER, x, z);
+const inWall = (x: number, z: number) => Math.abs(x) < WX + 12 && Math.abs(z) < WZ + 12;
 
 function height(x: number, z: number): number {
-	let y = Y0 + fbm(x / 140, z / 140, 3) * 0.8 + mountains(x, z) * smoothstep(160, 420, Math.hypot(x, z - 20));
-	const dr = riverDist(x, z);
-	if (dr < 60) y = lerp(0.2, y, smoothstep(18, 60, dr));
-	// the quarter is levelled
-	if (Math.abs(x) < 215 && z > -185 && z < 225) y = lerp(y, Y0, 1 - smoothstep(0, 1, Math.max(Math.abs(x) - 205, -185 - z + 10, z - 215, 0) / 10));
+	/* a low rise on the plain, the palace on its top */
+	let y = Y0 - 2 + 2 * (1 - smoothstep(200, 520, Math.hypot(x, z * 0.6))) + fbm(x / 140, z / 140, 3) * 0.6 + mountains(x, z) * smoothstep(300, 700, Math.hypot(x, z));
+	if (inWall(x, z)) {
+		const e = Math.max(Math.abs(x) - WX, Math.abs(z) - WZ, 0) / 12;
+		y = lerp(Y0 + (onTerraces(x, z) ? terraceAt(z) : 0), y, smoothstep(0, 1, e));
+	}
 	return y;
 }
 
 function makeGround(): Ground {
 	const color = (x: number, z: number, y: number, slope: number): string => {
 		const n = noise(x / 17, z / 17);
-		if (riverDist(x, z) < 22) return n > 0 ? '#8a8a74' : '#9b977f';
-		if (Math.abs(x) < 200 && z > -170 && z < 210) return n > 0.15 ? '#a99f86' : '#a0967c';
+		if (Math.abs(x) < WX && Math.abs(z) < WZ) return n > 0.15 ? '#a99f86' : '#a0967c';
 		if (slope > 0.6) return pick(['#7a766b', '#857f72'], (n + 1) / 2);
-		if (y > 40) return pick(['#45633b', '#4d6c40', '#3f5d36'], (n + 1) / 2);
-		return pick(['#6a9048', '#749a4e', '#628a43'], (n + 1) / 2);
+		if (y > 30) return pick(['#45633b', '#4d6c40', '#3f5d36'], (n + 1) / 2);
+		/* the Iksan plain: rice paddies in their banks */
+		const paddy = Math.abs(Math.sin(x / 23) * Math.sin(z / 17)) > 0.12;
+		return paddy ? pick(['#7ea04e', '#86a855', '#78984a'], (n + 1) / 2) : '#8a7e5c';
 	};
 	const cover = (x: number, z: number, y: number, slope: number): number => {
-		if ((Math.abs(x) < 215 && z > -185 && z < 225) || riverDist(x, z) < 30 || slope > 0.7) return 0;
-		return smoothstep(10, 50, y) * 0.8 + 0.15;
+		if (inWall(x, z) || slope > 0.7) return 0;
+		return smoothstep(14, 40, y) * 0.8 + 0.1;
 	};
 	return { height, color, cover };
 }
@@ -87,16 +102,18 @@ function makeGround(): Ground {
 
 type Yard = { id: string; en: string; ko: string; master: string; x: number; z: number; side: -1 | 1 };
 
-const YARDS: Yard[] = [
-	{ id: 'sword', en: 'The Sword Guild', ko: '도부', master: 'Gwangmo', x: -100, z: -95, side: -1 },
-	{ id: 'founders', en: 'The Founders’ Guild', ko: '노반', master: 'Baek Yeonsu', x: -100, z: -5, side: -1 },
-	{ id: 'tile', en: 'The Tile Masters', ko: '와박사', master: 'Manamun', x: -100, z: 85, side: -1 },
-	{ id: 'builders', en: 'The Builders’ Guild', ko: '사공부', master: 'Abiji', x: 100, z: -95, side: 1 },
-	{ id: 'silk', en: 'The Silk Guild', ko: '주부', master: 'Mojin', x: 100, z: -5, side: 1 },
-	{ id: 'painters', en: 'The Painters’ Guild', ko: '화부', master: 'Insa', x: 100, z: 85, side: 1 }
-];
+/* the six yards in a column down the west wall, where the dig found the workshops; each gate opens east on the guild lane */
 const YW = 84;
-const YD = 74;
+const YD = 62;
+const YX = -WX + YW / 2 + 2;
+const YARDS: Yard[] = [
+	{ id: 'sword', en: 'The Sword Guild', ko: '도부', master: 'Gwangmo', x: YX, z: 205, side: -1 },
+	{ id: 'founders', en: 'The Founders’ Guild', ko: '노반', master: 'Baek Yeonsu', x: YX, z: 139, side: -1 },
+	{ id: 'tile', en: 'The Tile Masters', ko: '와박사', master: 'Manamun', x: YX, z: 73, side: -1 },
+	{ id: 'builders', en: 'The Builders’ Guild', ko: '사공부', master: 'Abiji', x: YX, z: 7, side: -1 },
+	{ id: 'silk', en: 'The Silk Guild', ko: '주부', master: 'Mojin', x: YX, z: -59, side: -1 },
+	{ id: 'painters', en: 'The Painters’ Guild', ko: '화부', master: 'Insa', x: YX, z: -125, side: -1 }
+];
 
 /** Local frame of a yard: u runs from its gate (on the avenue) to its back wall; v across. */
 function yardPoint(y: Yard, u: number, v: number): [number, number] {
@@ -256,99 +273,120 @@ function paintersYard(b: Builder, y: Yard): void {
 
 export function buildGongbang(_opts: BuildOptions): SiteBuild {
 	const g = makeGround();
-	const s = startSite('gongbang', g, { near: NEAR, cell: 3, far: 16000, farCell: 90, center: [0, 20], seed: 588 });
+	const s = startSite('gongbang', g, { near: NEAR, cell: 3, far: 16000, farCell: 90, center: [0, 0], seed: 588 });
 	const { b, forest, town, cover, rand } = s;
 	const labels: Label[] = s.labels;
 	const H = g.height;
 
-	/* the river and its quay */
-	b.push('water', ribbon(RIVER, 46, () => 0.9));
-	const quay = { x: -238, z: 40 };
-	box(b, 'stone', at(quay.x, 0, quay.z), 0, (Y0 + 0.2) / 2, 0, 24, Y0 + 0.2, 70, { bevel: 0.2 });
-	for (let i = 0; i < 9; i++) {
-		const z = quay.z - 28 + i * 7;
-		box(b, 'wood', at(quay.x - 3 + (rand() - 0.5) * 6, Y0 + 0.2, z), 0, 0.6, 0, 1.4, 1.2, 1.4);
-		if (i % 3 === 0) box(b, 'dark', at(quay.x + 5, Y0 + 0.2, z), 0, 0.5, 0, 1, 1, 1);
-	}
-	shed(b, quay.x + 4, quay.z + 18, Math.PI / 2, 4, 3.2);
-	labels.push({ id: 'quay', en: 'The Guild Quay', ko: '공방 나루', at: [quay.x, Y0 + 14, quay.z], status: 'fictional', size: 50, note: 'Where the gifts are crated and loaded: swords for Wa, a founder and tile masters for Asuka-dera, a builder for Silla’s great pagoda' });
-
-	/* the wall and the south gate */
+	/* the palace wall and the south gate */
 	const out = outwardOf(WALL);
-	const gateAt = gateOnWall(WALL, [AVENUE_X, 210], { closed: true, outward: out });
+	const gateAt = gateOnWall(WALL, [AXIS_X, WZ], { closed: true, outward: out });
 	stoneWall(b, WALL, H, { h: 4.5, t: 3, closed: true, outward: out, gaps: [{ at: gateAt.at, half: 8 }], step: 4 });
 	const main = munru(b, at(gateAt.at[0], Y0 - 0.4, gateAt.at[1], gateAt.rot), { block: { w: 20, d: 10, h: 5.6, arch: 4 }, storeys: 1, red: true, bays: [3.4, 4.2, 3.4], depth: [3.2, 3.2], colH: 3.8 });
-	labels.push({ id: 'gate', en: 'Gate of the Royal Guilds', ko: '공방문', at: [gateAt.at[0], Y0 + main.ridge + 5, gateAt.at[1]], status: 'fictional', note: 'The one way in from the river road. The guards are the king’s, not any clan’s' });
+	labels.push({ id: 'gate', en: 'South Gate of Wanggung', ko: '왕궁 남문', at: [gateAt.at[0], Y0 + main.ridge + 5, gateAt.at[1]], status: 'excavated', note: 'The palace wall is dug: about 240 by 490 m of stone. The gatehouse on it is ours. The guards are the king’s, not any clan’s' });
 
-	/* the avenue and the Overseer’s Hall */
-	b.push('paving', ribbon([[AVENUE_X, 205], [AVENUE_X, -120]], 12, () => Y0 + 0.08));
-	for (let z = -110; z <= 190; z += 24) {
-		stoneLantern(b, AVENUE_X - 8, Y0, z);
-		stoneLantern(b, AVENUE_X + 8, Y0, z);
+	/* the terraces: stone retaining walls across the southern half, steps on the axis */
+	const tw0 = LANE_X + 6;
+	for (const [from, up] of TERRACES.slice(1)) {
+		const w = WX - tw0;
+		box(b, 'courses', at(tw0 + w / 2, Y0, from), 0, up / 2 + 0.2, 0, w, up + 0.4, 1.6, { bevel: 0.1 });
+		for (let k = 0; k < 5; k++) box(b, 'stone', at(AXIS_X, Y0 + up - 1.4 + (k + 1) * 0.28, from + 1 + (4 - k) * 0.7), 0, 0.14, 0, 9, 0.28, 0.7);
 	}
-	pavedCourt(b, AVENUE_X, -128, 60, 34, Y0 + 0.3, { axis: 4, lanterns: true });
-	const ov = hall(b, at(AVENUE_X, Y0 + 1.2, -152), { bays: [4.2, 4.6, 5.4, 4.6, 4.2], depth: [4, 4.4, 4], colH: 5, base: 1.6, front: 'doors', back: 'wall', sides: 'wall', steps: ['s'], roof: ROOF });
-	box(b, 'courses', at(AVENUE_X, Y0, -152), 0, 0.6, 0, 30, 1.2, 18);
-	banners(b, [[AVENUE_X - 16, Y0, -136], [AVENUE_X + 16, Y0, -136]], 'yellow', 8);
+	labels.push({ id: 'terraces', en: 'The four terraces', ko: '석축 대지', at: [WX - 18, Y0 + 9, 125], status: 'excavated', size: 30, note: 'The southern half is cut into terraces stepping up northward, held by stone retaining walls (excavated)' });
+	b.push('paving', ribbon([[AXIS_X, WZ - 4], [AXIS_X, 40]], 10, (x, z) => H(x, z) + 0.08));
+
+	/* the five-storey stone pagoda on the axis */
+	const pz = 165;
+	const ph = stonePagoda(b, at(AXIS_X, Y0 + terraceAt(pz), pz), 5, 3.2, 1.7);
+	labels.push({ id: 'pagoda', en: 'Five-storey stone pagoda', ko: '왕궁리 오층석탑', at: [AXIS_X, Y0 + terraceAt(pz) + ph + 5, pz], status: 'standing', size: 30, note: 'Still standing, 8.5 m, national treasure. Its date is argued: late Baekje, or early Unified Silla over the palace ruins. The chronicle puts it up under Mu' });
+
+	/* the great hall on the top terrace: the Overseer's Hall */
+	const hz = 25;
+	const hy = Y0 + terraceAt(hz);
+	pavedCourt(b, AXIS_X, hz + 26, 60, 26, hy + 0.3, { axis: 4, lanterns: true });
+	box(b, 'courses', at(AXIS_X, hy, hz), 0, 0.7, 0, 38, 1.4, 22);
+	const ov = hall(b, at(AXIS_X, hy + 1.4, hz), { bays: [4.2, 4.6, 5, 5.4, 5, 4.6, 4.2], depth: [4, 4.4, 4.4, 4], colH: 5.2, base: 0.4, front: 'doors', back: 'wall', sides: 'wall', steps: ['s'], roof: ROOF });
+	banners(b, [[AXIS_X - 20, hy, hz + 16], [AXIS_X + 20, hy, hz + 16]], 'yellow', 8);
 	labels.push({
 		id: 'overseer',
 		en: 'The Overseer’s Hall',
 		ko: '공방청',
-		at: [AVENUE_X, Y0 + ov.ridge + 6, -152],
-		status: 'fictional',
+		at: [AXIS_X, hy + ov.ridge + 6, hz],
+		status: 'excavated',
 		size: 30,
-		note: 'Where the crown keeps the guilds’ books. A prince of the Buyeo house sits here, not a clan elder: the guilds are the one estate the king does not share with the Eight Clans'
+		note: 'On the great hall platform of the top terrace (excavated; its plan matches Gwanbuk-ri’s at Sabi). That it is where the crown keeps the guilds’ books, under a prince of the Buyeo house and not a clan elder, is the chronicle’s'
 	});
+	/* the kitchen and the long building, as dug */
+	hall(b, at(AXIS_X + 52, Y0 + terraceAt(60), 60, -Math.PI / 2), { bays: [3.4, 3.6, 3.4], depth: [3.2, 3.2], colH: 3.6, base: 0.5, front: 'doors', back: 'wall', sides: 'wall', roof: ROOF_PLAIN });
+	labels.push({ id: 'kitchen', en: 'Palace kitchen', ko: '부엌 건물터', at: [AXIS_X + 52, Y0 + 14, 60], status: 'excavated', size: 22, note: 'A kitchen building found in 2015, its hearths and storage jars (excavated)' });
+	hall(b, at(-WX + 5, Y0, -190, Math.PI / 2), { bays: Array(8).fill(3.7), depth: [2.2, 2.2], colH: 3.4, base: 0.4, front: 'open', back: 'wall', sides: 'wall', roof: ROOF_PLAIN });
+
+	/* the guild lane inside the west wall, and the stone drain beside it */
+	b.push('path', ribbon([[LANE_X, WZ - 4], [LANE_X, -170]], 7, (x, z) => H(x, z) + 0.08));
+	b.push('water', ribbon([[LANE_X - 5, WZ - 6], [LANE_X - 5, -170]], 1.4, (x, z) => H(x, z) + 0.05));
+	b.push('paving', ribbon([[LANE_X, WZ - 6], [AXIS_X - 6, WZ - 6]], 6, (x, z) => H(x, z) + 0.08));
+	for (let z = -160; z <= 220; z += 30) stoneLantern(b, LANE_X + 5, Y0, z);
+	labels.push({ id: 'drain', en: 'The workshop drain', ko: '공방 배수로', at: [LANE_X - 5, Y0 + 6, -150], status: 'excavated', size: 22, note: 'A stone drain 1.5 m wide runs by the west wall where the workshops stood (excavated)' });
 
 	/* the six yards */
 	const makers: Record<string, (b: Builder, y: Yard) => void> = { sword: swordYard, founders: foundersYard, tile: tileYard, builders: buildersYard, silk: silkYard, painters: paintersYard };
 	const notes: Record<string, string> = {
 		sword: 'Guildmaster Gwangmo. Forges, anvils and quench troughs; the Seven-Branched Sword and Gyebek’s Phoenix blade are this guild’s',
-		founders: 'Guildmaster Baek Yeonsu, grandson of Baek Maesun. A casting pit, a furnace and a bell in its frame; the incense burner is this guild’s',
+		founders: 'Guildmaster Baek Yeonsu, grandson of Baek Maesun. A casting pit, a furnace and a bell in its frame; the incense burner is this guild’s. Crucibles for gold and glass were dug on this side of the palace',
 		tile: 'Guildmaster Manamun. A climbing kiln up its ramp, tiles and patterned bricks drying; the landscape and coiled-dragon bricks are this guild’s',
 		builders: 'Guildmaster Abiji. A wooden pagoda going up in scaffolding; Hwangnyong’s nine storeys and the Mireuksa stone pagoda are this guild’s',
 		silk: 'Guildmistress Mojin. Dye vats in the rank colours, silk drying on the racks, a hall of looms',
 		painters: 'Guildmaster Insa. Painting tables, banners and screens drying, a lacquer store'
 	};
 	for (const y of YARDS) {
-		court(b, y.x, y.z, YW, YD, Y0, { gate: y.side < 0 ? 'e' : 'w', wallH: 2.6, pave: false });
-		// the master's hall across the back of the yard
+		court(b, y.x, y.z, YW, YD, Y0, { gate: 'e', wallH: 2.6, pave: false });
 		const [mx, mz] = yardPoint(y, YW - 12, 0);
-		const mh = hall(b, at(mx, Y0, mz, y.side < 0 ? Math.PI / 2 : -Math.PI / 2), { bays: [3.6, 4.2, 4.6, 4.2, 3.6], depth: [3.4, 3.6], colH: 4, base: 0.8, front: 'doors', back: 'wall', sides: 'wall', steps: [y.side < 0 ? 'e' : 'w'], roof: ROOF });
+		const mh = hall(b, at(mx, Y0, mz, Math.PI / 2), { bays: [3.6, 4.2, 4.6, 4.2, 3.6], depth: [3.4, 3.6], colH: 4, base: 0.8, front: 'doors', back: 'wall', sides: 'wall', steps: ['e'], roof: ROOF });
 		makers[y.id](b, y);
 		const [lx, lz] = yardPoint(y, YW / 2, 0);
 		labels.push({ id: y.id, en: y.en, ko: y.ko, at: [lx, Y0 + Math.max(mh.ridge, 12) + 8, lz], status: 'fictional', size: 45, note: notes[y.id] });
 		banners(b, [yardPoint(y, 2, -6), yardPoint(y, 2, 6)].map(([x, z]) => [x, Y0, z] as [number, number, number]), 'burgundy', 6);
 	}
 
-	/* the workers' houses outside the wall, east, and the town road */
+	/* the rear garden: strange rocks set by running water, a pond, pines (the northern third) */
+	const gz0 = -WZ + 10;
+	const gz1 = TERRACE_END - 8;
+	const brook: P2[] = chaikin([[WX - 20, gz1], [70, -60], [20, -110], [60, -160], [10, -200], [-60, -225]], 2, false);
+	b.push('water', ribbon(brook, 3.2, (x, z) => H(x, z) + 0.06));
+	box(b, 'water', at(30, Y0, -170), 0, 0.06, 0, 46, 0.1, 30);
+	for (let i = 0; i < 70; i++) {
+		const x = -20 + rand() * (WX - 30);
+		const z = gz0 + rand() * (gz1 - gz0);
+		if (Math.abs(x - 30) < 26 && Math.abs(z + 170) < 18) continue;
+		const r = 0.6 + rand() * 1.6;
+		box(b, 'stone', at(x, Y0, z, rand() * 3), 0, r * 0.7, 0, r * 1.2, r * (1.2 + rand()), r, { bevel: 0.25 });
+	}
+	for (let i = 0; i < 28; i++) forest.add(rand() > 0.3 ? 'pine' : 'broad', -20 + rand() * (WX - 30), Y0, gz0 + rand() * (gz1 - gz0), 9 + rand() * 5);
+	labels.push({ id: 'garden', en: 'The rear garden', ko: '후원', at: [40, Y0 + 12, -140], status: 'excavated', size: 40, note: 'A third of the palace: strange rocks set along channels of running water, a garden for looking at (excavated, some 39,100 m²). In the chronicle it is where Euija goes to be away from Sabi' });
+
+	/* the people outside: a village on the plain, the road south toward Sabi */
 	for (let k = 0; k < 60; k++) {
-		const x = 230 + rand() * 160;
-		const z = -150 + rand() * 360;
-		if (riverDist(x, z) < 40) continue;
+		const x = 160 + rand() * 220;
+		const z = 60 + rand() * 300;
 		town.add(x, H(x, z), z, (rand() - 0.5) * 0.3, 8 + rand() * 4, 6 + rand() * 2, 4.5, rand() > 0.4);
 	}
-	const road: P2[] = chaikin([[-250, 230], [-120, 236], [AVENUE_X, 232], [AVENUE_X, 214]], 2, false);
+	const road: P2[] = chaikin([[AXIS_X, WZ + 6], [AXIS_X + 10, 330], [120, 480], [220, 620]], 2, false);
 	b.push('path', ribbon(road, 7, (x, z) => H(x, z) + 0.1));
-	const quayRoad: P2[] = chaikin([[-200, 40], [-225, 40]], 1, false);
-	b.push('path', ribbon(quayRoad, 6, (x, z) => H(x, z) + 0.1));
 
-	/* woods on Busosan and the hills; grass */
-	const inside = (x: number, z: number) => Math.abs(x) < 230 && z > -200 && z < 245;
-	scatterTrees(forest, g, NEAR, 7000, rand, (x, z) => !inside(x, z) && riverDist(x, z) > 30 && !(x > 220 && x < 400 && z > -160 && z < 220), (r) => (r > 0.35 ? 'pine' : 'broad'), [8, 15]);
-	scatterCover(cover, g, NEAR, 16000, rand, (x, z) => !inside(x, z) && riverDist(x, z) > 24, 1);
-	for (const [x, z] of [[-30, 150], [30, 120], [-30, 30], [30, -60]] as P2[]) forest.add('zelkova', x, Y0, z, 12);
+	const inside = (x: number, z: number) => Math.abs(x) < WX + 25 && Math.abs(z) < WZ + 25;
+	scatterTrees(forest, g, NEAR, 4000, rand, (x, z) => !inside(x, z) && H(x, z) > 14, (r) => (r > 0.35 ? 'pine' : 'broad'), [8, 15]);
+	scatterCover(cover, g, NEAR, 12000, rand, (x, z) => !inside(x, z), 1);
+	for (const [x, z] of [[AXIS_X - 14, 200], [AXIS_X + 14, 140], [AXIS_X + 30, 90]] as P2[]) forest.add('zelkova', x, H(x, z), z, 12);
 
-	/* people: smiths, carriers on the avenue, a party at the quay */
+	/* people: smiths and carriers down the lane, clerks before the hall */
 	const folk = new Folk('baekje', H, 588);
-	folk.walk(['man', 'man', 'official'], [[AVENUE_X - 3, 200], [AVENUE_X - 3, -110]], 10, { y: () => Y0 + 0.1 });
+	folk.walk(['man', 'man', 'official'], [[LANE_X, 230], [LANE_X, -160]], 10, { y: () => Y0 + 0.1 });
 	folk.walk(['man', 'man'], road, 5, { y: (x, z) => H(x, z) + 0.1 });
 	for (const y of YARDS) {
 		const [x, z] = yardPoint(y, 26, 0);
 		folk.knot(['man', 'man', 'woman', 'man'], x, z, 8, 5, { y: Y0 });
 	}
-	folk.knot(['official', 'man', 'man', 'guard'], quay.x + 2, quay.z, 8, 6, { y: Y0 + 0.2 });
-	folk.knot(['noble', 'official', 'official'], AVENUE_X, -128, 6, 4, { y: Y0 + 0.3 });
+	folk.knot(['noble', 'official', 'official'], AXIS_X, hz + 26, 6, 4, { y: hy + 0.3 });
 	folk.gate(gateAt.at[0], gateAt.at[1], gateAt.rot, { half: 6, out: 8 });
 
 	const sw = YARDS[0];
@@ -356,23 +394,24 @@ export function buildGongbang(_opts: BuildOptions): SiteBuild {
 	const bl = YARDS[3];
 	const [blx, blz] = yardPoint(bl, 34, -6);
 	const views: View[] = [
-		{ id: 'aerial', en: 'Over the guilds', ko: '전경', pos: [-170, 115, 240], target: [0, 8, -20], fov: 44 },
-		{ id: 'avenue', en: 'Up the avenue', ko: '공방 거리', pos: [AVENUE_X, Y0 + 9, 200], target: [AVENUE_X, Y0 + 8, -150], fov: 46 },
-		{ id: 'sword', en: 'The Sword Guild', ko: '도부', pos: [swx + 40, Y0 + 22, swz + 46], target: [swx, Y0 + 3, swz], fov: 40 },
-		{ id: 'builders', en: 'The pagoda in scaffolding', ko: '사공부', pos: [blx - 34, Y0 + 14, blz + 40], target: [blx, Y0 + 12, blz], fov: 42 },
-		{ id: 'quay', en: 'The Guild Quay', ko: '공방 나루', pos: [quay.x - 60, Y0 + 18, quay.z + 70], target: [quay.x, Y0, quay.z], fov: 40 },
-		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 700, 30], target: [0, 0, 20], fov: 46 }
+		{ id: 'aerial', en: 'Over Wanggung', ko: '전경', pos: [330, 220, 420], target: [0, 8, 0], fov: 44 },
+		{ id: 'axis', en: 'Up the terraces', ko: '석축', pos: [AXIS_X, Y0 + 9, WZ + 30], target: [AXIS_X, Y0 + 8, 0], fov: 46 },
+		{ id: 'lane', en: 'Down the guild lane', ko: '공방 길', pos: [LANE_X + 4, Y0 + 10, 240], target: [LANE_X, Y0 + 4, -100], fov: 46 },
+		{ id: 'sword', en: 'The Sword Guild', ko: '도부', pos: [swx + 46, Y0 + 22, swz + 40], target: [swx, Y0 + 3, swz], fov: 40 },
+		{ id: 'builders', en: 'The pagoda in scaffolding', ko: '사공부', pos: [blx + 40, Y0 + 14, blz + 34], target: [blx, Y0 + 12, blz], fov: 42 },
+		{ id: 'garden', en: 'The rear garden', ko: '후원', pos: [110, Y0 + 20, -60], target: [30, Y0, -170], fov: 44 },
+		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 900, 10], target: [0, 0, 0], fov: 46 }
 	];
 
 	return assemble({
 		...s,
 		labels,
 		views,
-		center: [0, 20],
-		radius: 330,
+		center: [0, 0],
+		radius: 360,
 		haze: '#d8e0e2',
 		mist: { height: H, box: { minX: -1500, maxX: 1500, minZ: -1500, maxZ: 1500 }, layers: [{ y: 2, opacity: 0.12 }] },
-		wardrobe: { dress: 'baekje', x: AVENUE_X + 20, z: -120, y: Y0 + 0.3, note: 'Baekje dress: guildmasters, smiths and the crown’s clerks' },
+		wardrobe: { dress: 'baekje', x: AXIS_X + 24, z: hz + 26, y: hy + 0.3, note: 'Baekje dress: guildmasters, smiths and the crown’s clerks' },
 		life: { kingdom: 'baekje', people: 10, walk: road, height: (x, z) => H(x, z) + 0.1, folk, seed: 588 }
 	});
 }

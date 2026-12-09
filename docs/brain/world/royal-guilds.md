@@ -16,7 +16,12 @@ order: 11
 - **RECORD (digs):** the incense burner was found in a workshop tank at Neungsan-ri. The patterned bricks come from Oe-ri.
 
 **What is invention.**
-- **INVENTION:** six guilds by these names, their masters (Gwangmo, Baek Yeonsu, Manamun, Mojin, Insa), and the guild quarter of Sabi.
+- **INVENTION:** six guilds by these names, and their masters (Gwangmo, Baek Yeonsu, Manamun, Mojin, Insa).
+
+**Where the guilds work: Iksan, not Sabi (CANON, 2026-12-09).** The guilds sit inside the walled palace at Wanggung-ri, Iksan, and the 3D stage is that site as dug. Iksan is King Mu's second seat, the capital he meant to move to, and in the chronicle it is Euija's own refuge from the feuding clans of Sabi. That is why the king's one estate is there: out of the clans' city.
+- **RECORD (excavation, Wanggung-ri):** a stone palace wall about 240 by 490 m. The southern half is cut into four terraces with a great hall on the top one (its plan like Gwanbuk-ri's at Sabi), and there is a kitchen building (2015). A garden of strange rocks and running water fills the northern third (about 39,100 m²). Along the west wall stand a long building (29.6 by 4.5 m), a stone drain and the workshops where gold, glass and bronze were worked. The five-storey stone pagoda on the axis is still standing; its date (late Baekje or early Unified Silla) is argued.
+- **RECORD:** the Gwanseeum Eunghyeongi says Mu moved his seat to Jimo-milji (Iksan). The Samguk Sagi records no move. Mireuksa beside it has a relic deposit dated 639.
+- **INVENTION:** that the west-wall workshops are the six guilds in walled yards, their buildings, the Overseer's Hall on the great platform, and Iksan as Euija's refuge.
 
 **Where it shows.**
 - **3D stage:** `/stage?site=gongbang` (`src/lib/stage/build/gongbang.ts`).
