@@ -9,12 +9,14 @@
 	import { YEAR_MAX, YEAR_MIN } from '$lib/borders';
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
+	import MapRangeRings from '$lib/components/MapRangeRings.svelte';
+	import MapLayerStrip from '$lib/components/MapLayerStrip.svelte';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
-	import { COSMOS_GAZES, COSMOS_SCOPES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
+	import { COSMOS_GAZES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
 	 * The interactive cosmos / Samhan map. `/map`, Ovid's Home embed and the reader's
@@ -147,16 +149,10 @@
 	type NameMode = 'off' | 'labels' | 'rulers';
 	/** The hall of dress's figures in their realms and at their holy places, on every 3D view. */
 	let gods = $state(false);
-	let nameMode = $derived<NameMode>(!labels ? 'off' : rulers ? 'rulers' : 'labels');
 	function setNameMode(mode: NameMode) {
 		labels = mode === 'labels' || mode === 'rulers';
 		rulers = mode === 'rulers';
 	}
-	const NAME_MODES: { id: NameMode; en: string; ko: string; icon: string }[] = [
-		{ id: 'off', en: 'Off', ko: '숨김', icon: 'visibility_off' },
-		{ id: 'labels', en: 'Labels', ko: '이름', icon: 'title' },
-		{ id: 'rulers', en: 'Rulers', ko: '군주', icon: 'crown' }
-	];
 	/** The gods stand on every 3D view; in 2D they stand on the earth frames (Samhan, Ecumene, World) as flat marks, and the cosmos keeps them for 3D. */
 	let godsHere = $derived(!beginning && (view3d || scope !== 'cosmos'));
 	$effect(() => {
@@ -210,51 +206,67 @@
 			gods = on && godsHere;
 		}
 	}
-	const MAP_TYPES = $derived(
-		(
-			[
-				{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest' },
-				{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape' },
-				{ id: 'political', en: 'Political', ko: '정치', icon: 'flag' },
-				{ id: 'military', en: 'Military', ko: '군사', icon: 'castle' },
-				{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing' },
-				{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome' }
-			] as const
-		).filter((t) => (t.id !== 'myth' || mythHere) && ((t.id !== 'military' && t.id !== 'economic') || groundHere))
-	);
-	/** The finer switches, only for the types that are on and only where each acts. */
-	type Part = { id: string; en: string; ko: string; on: boolean; flip: () => void };
-	let parts = $derived.by(() => {
-		const out: Part[] = [];
+	/** The six layers, always all listed; a layer that has nothing to show in this frame waits, dimmed, with where it does. */
+	const MAP_TYPES: { id: MapType; en: string; ko: string; icon: string; sub: string; subKo: string }[] = [
+		{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest', sub: 'Woods, rivers, seasons', subKo: '숲·강·계절' },
+		{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape', sub: 'Heights and relief', subKo: '높이와 기복' },
+		{ id: 'political', en: 'Political', ko: '정치', icon: 'flag', sub: 'Nations, cities, tribes', subKo: '나라·도성·종족' },
+		{ id: 'military', en: 'Military', ko: '군사', icon: 'castle', sub: 'Forts, walls, passes', subKo: '성·장성·요충지' },
+		{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing', sub: 'Ports, sea roads, goods', subKo: '항구·뱃길·물산' },
+		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods and holy places', subKo: '신과 성소' }
+	];
+	let typeHere = $derived<Record<MapType, boolean>>({
+		natural: true,
+		elevation: true,
+		political: true,
+		military: groundHere,
+		economic: groundHere,
+		myth: mythHere
+	});
+	/** Where a waiting layer does draw. */
+	const WHERE: Partial<Record<MapType, { en: string; ko: string }>> = {
+		military: { en: 'Samhan · Ecumene', ko: '삼한 · 거주세계' },
+		economic: { en: 'Samhan · Ecumene', ko: '삼한 · 거주세계' },
+		myth: { en: '3D, or the Cosmos', ko: '3D 또는 천하' }
+	};
+	/** The finer switches, only for the types that are on and only where each acts. Each sits under its own layer. */
+	type Part = { id: string; en: string; ko: string; icon: string; on: boolean; flip: () => void };
+	const SEASON_ICON: Record<Season, string> = { spring: 'local_florist', summer: 'sunny', autumn: 'eco', winter: 'ac_unit' };
+	let partsBy = $derived.by(() => {
+		const out: Record<MapType, Part[]> = { natural: [], elevation: [], political: [], military: [], economic: [], myth: [] };
 		if (typeOn.political) {
-			if (colorsHere) out.push({ id: 'washes', en: 'Colors', ko: '색', on: washes, flip: () => (washes = !washes) });
-			out.push({ id: 'nations', en: 'Nations', ko: '나라', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
-			out.push({ id: 'cities', en: 'Cities', ko: '도성', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
-			if (scope === 'samhan') out.push({ id: 'tribes', en: 'Tribes', ko: '종족', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
-			if (scope === 'cosmos') out.push({ id: 'peoples', en: 'Peoples', ko: '겨레', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
+			const p = out.political;
+			if (colorsHere) p.push({ id: 'washes', en: 'Colors', ko: '색', icon: 'palette', on: washes, flip: () => (washes = !washes) });
+			p.push({ id: 'nations', en: 'Nations', ko: '나라', icon: 'flag', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
+			p.push({ id: 'cities', en: 'Cities', ko: '도성', icon: 'location_city', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
+			if (scope === 'samhan') p.push({ id: 'tribes', en: 'Tribes', ko: '종족', icon: 'groups', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
+			if (scope === 'cosmos') p.push({ id: 'peoples', en: 'Peoples', ko: '겨레', icon: 'diversity_3', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
 		}
 		if (typeOn.natural) {
-			out.push({ id: 'nature', en: 'Forests & names', ko: '숲과 지명', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
-			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
-			if (groundHere)
-				for (const s of SEASONS) out.push({ id: `season-${s.id}`, en: s.en, ko: s.ko, on: season === s.id, flip: () => (season = s.id) });
+			const p = out.natural;
+			p.push({ id: 'nature', en: 'Forests & names', ko: '숲과 지명', icon: 'park', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
+			p.push({ id: 'rivers', en: 'Rivers', ko: '강', icon: 'water', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
 		}
 		if (typeOn.military) {
-			out.push({ id: 'forts', en: 'Fortresses', ko: '성', on: military.forts, flip: () => (military.forts = !military.forts) });
-			out.push({ id: 'walls', en: 'Walls', ko: '장성', on: military.walls, flip: () => (military.walls = !military.walls) });
-			out.push({ id: 'passes', en: 'Strategic places', ko: '요충지', on: military.passes, flip: () => (military.passes = !military.passes) });
+			const p = out.military;
+			p.push({ id: 'forts', en: 'Fortresses', ko: '성', icon: 'fort', on: military.forts, flip: () => (military.forts = !military.forts) });
+			p.push({ id: 'walls', en: 'Walls', ko: '장성', icon: 'fence', on: military.walls, flip: () => (military.walls = !military.walls) });
+			p.push({ id: 'passes', en: 'Strategic places', ko: '요충지', icon: 'signpost', on: military.passes, flip: () => (military.passes = !military.passes) });
 		}
 		if (typeOn.economic) {
-			out.push({ id: 'ports', en: 'Ports', ko: '항구', on: economic.ports, flip: () => (economic.ports = !economic.ports) });
-			out.push({ id: 'routes', en: 'Trade routes', ko: '교역로', on: economic.routes, flip: () => (economic.routes = !economic.routes) });
-			out.push({ id: 'hubs', en: 'Resources', ko: '자원', on: economic.hubs, flip: () => (economic.hubs = !economic.hubs) });
+			const p = out.economic;
+			p.push({ id: 'ports', en: 'Ports', ko: '항구', icon: 'anchor', on: economic.ports, flip: () => (economic.ports = !economic.ports) });
+			p.push({ id: 'routes', en: 'Trade routes', ko: '교역로', icon: 'route', on: economic.routes, flip: () => (economic.routes = !economic.routes) });
+			p.push({ id: 'hubs', en: 'Resources', ko: '자원', icon: 'hexagon', on: economic.hubs, flip: () => (economic.hubs = !economic.hubs) });
 		}
 		if (typeOn.myth && scope === 'cosmos' && godsHere) {
-			out.push({ id: 'myth', en: 'Myth', ko: '신화', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
-			out.push({ id: 'gods', en: 'Gods', ko: '신들', on: gods, flip: () => (gods = !gods) });
+			out.myth.push({ id: 'myth', en: 'Myth', ko: '신화', icon: 'auto_stories', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
+			out.myth.push({ id: 'gods', en: 'Gods', ko: '신들', icon: 'temple_buddhist', on: gods, flip: () => (gods = !gods) });
 		}
 		return out;
 	});
+	/** The seasons, under Natural on the ground frames. */
+	let seasonsHere = $derived(typeOn.natural && groundHere);
 
 	let showFish = $derived(scope !== 'samhan' && !beginning);
 	let showNames = $derived(scope !== 'samhan' && !beginning);
@@ -268,12 +280,8 @@
 		seenYear = y;
 		if (untrack(() => beginning)) beginning = false;
 	});
-	/** The nations' colours can be taken off on every frame, Samhan too, for the bare land. */
-	let showWashes = $derived(!beginning);
 
 	let viewIdx = $derived(view3d ? 1 : 0);
-	let scopeIdx = $derived(Math.max(0, SCOPE_ORDER.indexOf(scope)));
-	let fishIdx = $derived(Math.max(0, FISH_EYES.findIndex((f) => f.id === fish)));
 	function pickFish(id: FishEyeId) {
 		fish = id;
 		setFishEye(id);
@@ -324,7 +332,7 @@
 
 <main class="map-page">
 	<h1 class="sr-only">{ko ? '지도' : 'Map'}</h1>
-	<div class="atlas">
+	<div class="atlas" class:open={!folded}>
 			{#snippet flat()}
 				<CosmosFlat
 					{year}
@@ -434,15 +442,6 @@
 						</div>
 						<button
 							type="button"
-							class="modern-btn"
-							aria-pressed={modern}
-							title={ko ? '오늘의 국경과 도시 이름을 겹쳐 봅니다' : 'Lay today’s borders and city names over the map'}
-							onclick={() => (modern = !modern)}
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">public</span><span class="chip-text">{ko ? '현대' : 'Modern'}</span>
-						</button>
-						<button
-							type="button"
 							class="fold"
 							aria-expanded={!folded}
 							aria-controls="map-panel-body"
@@ -455,85 +454,100 @@
 					</div>
 					<div class="panel-body" id="map-panel-body" inert={folded}>
 						<div class="panel-inner">
-							<div class="seg" style:--n={COSMOS_SCOPES.length} style:--i={scopeIdx} role="group" aria-label={ko ? '보는 범위' : 'Frame'}>
-								<span class="seg-thumb" aria-hidden="true"></span>
-								{#each COSMOS_SCOPES as s (s.id)}
-									<button type="button" class="seg-btn" aria-pressed={scope === s.id} onclick={() => (scope = s.id)} title={ko ? s.ko : s.en}>
-										<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span><span class="chip-text">{ko ? s.ko : s.en}</span>
-									</button>
-								{/each}
-							</div>
-							<div class="row">
-								<span class="cap">{ko ? '이름' : 'Names'}</span>
+							<section class="sect">
+								<h2 class="cap">{ko ? '범위' : 'Range'}</h2>
+								<MapRangeRings value={scope} {ko} onpick={(s) => (scope = s)} />
+							</section>
+
+							<!-- the switches: on or off, and nothing else -->
+							<div class="switches">
+								<button type="button" role="switch" class="switch" aria-checked={modern} onclick={() => (modern = !modern)} title={ko ? '오늘의 지도: 지금의 나라, 도시, 남아 있는 성소' : 'Today’s map: today’s countries and cities, and the holy places that still stand'}>
+									<span class="track" aria-hidden="true"><span class="knob"></span></span>
+									<span class="material-symbols-outlined" aria-hidden="true">public</span>{ko ? '현대' : 'Modern'}
+								</button>
+								<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => setNameMode(labels ? 'off' : 'labels')}>
+									<span class="track" aria-hidden="true"><span class="knob"></span></span>
+									<span class="material-symbols-outlined" aria-hidden="true">title</span>{ko ? '이름' : 'Names'}
+								</button>
 								{#if showNames}
-									<div class="seg" style:--n={NAME_MODES.length} style:--i={Math.max(0, NAME_MODES.findIndex((m) => m.id === nameMode))} role="group" aria-label={ko ? '이름' : 'Names'}>
-										<span class="seg-thumb" aria-hidden="true"></span>
-										{#each NAME_MODES as m (m.id)}
-											<button type="button" class="seg-btn" aria-pressed={nameMode === m.id} onclick={() => setNameMode(m.id)} title={ko ? m.ko : m.en}>
-												<span class="material-symbols-outlined" aria-hidden="true">{m.icon}</span><span class="chip-text">{ko ? m.ko : m.en}</span>
-											</button>
-										{/each}
-									</div>
-								{:else}
-									<div class="seg" style:--n={2} style:--i={labels ? 1 : 0} role="group" aria-label={ko ? '이름' : 'Names'}>
-										<span class="seg-thumb" aria-hidden="true"></span>
-										<button type="button" class="seg-btn" aria-pressed={!labels} onclick={() => (labels = false)}>
-											<span class="material-symbols-outlined" aria-hidden="true">visibility_off</span><span class="chip-text">{ko ? '숨김' : 'Off'}</span>
-										</button>
-										<button type="button" class="seg-btn" aria-pressed={labels} onclick={() => (labels = true)}>
-											<span class="material-symbols-outlined" aria-hidden="true">title</span><span class="chip-text">{ko ? '이름' : 'On'}</span>
-										</button>
-									</div>
+									<button type="button" role="switch" class="switch" aria-checked={rulers} onclick={() => setNameMode(rulers ? 'labels' : 'rulers')}>
+										<span class="track" aria-hidden="true"><span class="knob"></span></span>
+										<span class="material-symbols-outlined" aria-hidden="true">crown</span>{ko ? '군주' : 'Rulers'}
+									</button>
 								{/if}
 							</div>
+
 							{#if showLayers}
-								<div class="row" transition:slide={{ duration: 220 }}>
-									<span class="cap">{ko ? '갈래' : 'Type'}</span>
-									<div class="seg multi wrap" role="group" aria-label={ko ? '갈래' : 'Type'}>
+								<section class="sect" class:paused={modern} transition:slide={{ duration: 220 }}>
+									<h2 class="cap">
+										{ko ? '층' : 'Layers'}
+										{#if modern}<span class="cap-note">{ko ? '현대 지도가 대신 보입니다' : 'The modern map shows instead'}</span>{/if}
+									</h2>
+									<div class="layers" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
 										{#each MAP_TYPES as t (t.id)}
-											<button type="button" class="seg-btn" aria-pressed={typeOn[t.id]} onclick={() => toggleType(t.id)} title={ko ? t.ko : t.en}>
-												<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span><span class="chip-text">{ko ? t.ko : t.en}</span>
-											</button>
+											{@const here = typeHere[t.id]}
+											<div class="layer" class:on={typeOn[t.id] && here} class:away={!here}>
+												<button
+													type="button"
+													class="strip"
+													aria-pressed={typeOn[t.id] && here}
+													disabled={!here}
+													title={!here && WHERE[t.id] ? (ko ? `${WHERE[t.id]!.ko}에서` : `In ${WHERE[t.id]!.en}`) : ko ? t.subKo : t.sub}
+													onclick={() => {
+														modern = false;
+														toggleType(t.id);
+													}}
+												>
+													<MapLayerStrip id={t.id} />
+													<span class="strip-label">
+														<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span>
+														<span class="strip-name">{ko ? t.ko : t.en}</span>
+														<span class="strip-sub">{!here && WHERE[t.id] ? (ko ? WHERE[t.id]!.ko : WHERE[t.id]!.en) : ko ? t.subKo : t.sub}</span>
+													</span>
+													<span class="tick material-symbols-outlined" aria-hidden="true">{typeOn[t.id] && here ? 'check_circle' : 'radio_button_unchecked'}</span>
+												</button>
+												{#if here && (partsBy[t.id].length || (t.id === 'natural' && seasonsHere))}
+													<div class="parts" transition:slide={{ duration: 200 }}>
+														{#each partsBy[t.id] as part (part.id)}
+															<button type="button" class="part" aria-pressed={part.on} onclick={part.flip}>
+																<span class="material-symbols-outlined" aria-hidden="true">{part.icon}</span>{ko ? part.ko : part.en}
+															</button>
+														{/each}
+														{#if t.id === 'natural' && seasonsHere}
+															<span class="seasons" role="radiogroup" aria-label={ko ? '계절' : 'Season'}>
+																{#each SEASONS as se (se.id)}
+																	<button type="button" role="radio" class="season" aria-checked={season === se.id} title={ko ? se.ko : se.en} onclick={() => (season = se.id)}>
+																		<span class="material-symbols-outlined" aria-hidden="true">{SEASON_ICON[se.id]}</span>
+																	</button>
+																{/each}
+															</span>
+														{/if}
+													</div>
+												{/if}
+											</div>
 										{/each}
 									</div>
-								</div>
-								{#if parts.length}
-									<div class="row" transition:slide={{ duration: 220 }}>
-										<span class="cap">{ko ? '보이기' : 'Show'}</span>
-										<div class="seg multi wrap" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
-											{#each parts as part (part.id)}
-												<button type="button" class="seg-btn" aria-pressed={part.on} onclick={part.flip}>
-													{ko ? part.ko : part.en}
-												</button>
+								</section>
+							{/if}
+
+							{#if (view3d && scope === 'cosmos' && !beginning) || showFish}
+								<div class="minor">
+									{#if view3d && scope === 'cosmos' && !beginning}
+										<div class="mrow">
+											<span class="mcap">{ko ? '시점' : 'Camera'}</span>
+											{#each COSMOS_GAZES as g (g.id)}
+												<button type="button" class="mbtn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>{ko ? g.ko : g.en}</button>
 											{/each}
 										</div>
-									</div>
-								{/if}
-							{/if}
-							{#if view3d && scope === 'cosmos' && !beginning}
-								<div class="row" transition:slide={{ duration: 220 }}>
-									<span class="cap">{ko ? '시점' : 'Camera'}</span>
-									<div class="seg" style:--n={COSMOS_GAZES.length} style:--i={Math.max(0, COSMOS_GAZES.findIndex((g) => g.id === gaze))} role="group" aria-label={ko ? '시점' : 'Camera'}>
-										<span class="seg-thumb" aria-hidden="true"></span>
-										{#each COSMOS_GAZES as g (g.id)}
-											<button type="button" class="seg-btn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>
-												{ko ? g.ko : g.en}
-											</button>
-										{/each}
-									</div>
-								</div>
-							{/if}
-							{#if showFish}
-								<div class="row" transition:slide={{ duration: 220 }}>
-									<span class="cap" title={ko ? '어안: 가운데를 크게, 가장자리를 작게' : 'Fish-eye: how much the centre swells and the rim shrinks'}>{ko ? '어안' : 'Lens'}</span>
-									<div class="seg" style:--n={FISH_EYES.length} style:--i={fishIdx} role="group" aria-label={ko ? '어안' : 'Fish-eye'}>
-										<span class="seg-thumb" aria-hidden="true"></span>
-										{#each FISH_EYES as f (f.id)}
-											<button type="button" class="seg-btn" aria-pressed={fish === f.id} title={ko ? `어안 · ${f.ko}` : `Fish-eye · ${f.en}`} onclick={() => pickFish(f.id)}>
-												{ko ? f.ko : f.en}
-											</button>
-										{/each}
-									</div>
+									{/if}
+									{#if showFish}
+										<div class="mrow">
+											<span class="mcap" title={ko ? '어안: 가운데를 크게, 가장자리를 작게' : 'Fish-eye: how much the centre swells and the rim shrinks'}>{ko ? '어안' : 'Lens'}</span>
+											{#each FISH_EYES as f (f.id)}
+												<button type="button" class="mbtn" aria-pressed={fish === f.id} title={ko ? `어안 · ${f.ko}` : `Fish-eye · ${f.en}`} onclick={() => pickFish(f.id)}>{ko ? f.ko : f.en}</button>
+											{/each}
+										</div>
+									{/if}
 								</div>
 							{/if}
 						</div>
@@ -665,12 +679,13 @@
 		left: 0.45rem;
 	}
 
-	/* The settings panel: one card, its rows captioned, folding to its first row. */
+	/* The settings panel. Its order is its rank: the view, then the range as rings, the switches,
+	   the six layers as strips, each layer's finer parts small beneath it, and last the lens. */
 	.panel {
 		gap: 0;
-		width: max-content;
-		max-width: min(29rem, calc(100vw - 0.9rem));
-		padding: 0.3rem;
+		width: 21rem;
+		max-width: calc(100vw - 0.9rem);
+		padding: 0.35rem;
 		border: 1px solid var(--hairline);
 		border-radius: 1.15rem;
 		background: rgb(8 8 10 / 0.86);
@@ -678,7 +693,7 @@
 		-webkit-backdrop-filter: blur(14px) saturate(1.2);
 		box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.7);
 		:global(html[data-theme='light']) & {
-			background: rgb(255 252 246 / 0.9);
+			background: rgb(255 252 246 / 0.92);
 		}
 		& .seg {
 			background: rgb(255 255 255 / 0.035);
@@ -719,35 +734,6 @@
 			transition: rotate 320ms var(--ease);
 		}
 	}
-	/* the Modern toggle: today's map over the old one, kept out on the panel's head so it is one click from every view */
-	.modern-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		height: 2.1rem;
-		padding: 0 0.7rem 0 0.55rem;
-		border: 1px solid var(--hairline);
-		border-radius: 999px;
-		background: transparent;
-		color: var(--fg-faint);
-		font: inherit;
-		font-size: 0.82rem;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			color 200ms var(--ease),
-			background-color 200ms var(--ease);
-		&:hover {
-			color: var(--fg);
-		}
-		&[aria-pressed='true'] {
-			color: var(--fg);
-			background: color-mix(in srgb, var(--fg) 12%, transparent);
-		}
-		& .material-symbols-outlined {
-			font-size: 1.05rem;
-		}
-	}
 	.panel.folded .fold .chev {
 		rotate: 180deg;
 	}
@@ -765,34 +751,265 @@
 	.panel-inner {
 		display: flex;
 		flex-direction: column;
-		gap: 0.35rem;
+		gap: 0.55rem;
 		min-height: 0;
-		overflow: hidden;
-		padding-top: 0.35rem;
+		max-height: calc(100dvh - 15rem - var(--tabbar-space, 0px));
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+		padding: 0.5rem 0.15rem 0.15rem;
+		scrollbar-width: thin;
 	}
-	.row {
+	.panel.folded .panel-inner {
+		overflow: hidden;
+	}
+	.sect {
 		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		& > .seg {
-			flex: 1;
-		}
+		flex-direction: column;
+		gap: 0.3rem;
 	}
 	.cap {
-		flex: 0 0 3.9rem;
-		padding-left: 0.45rem;
-		white-space: nowrap;
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin: 0;
+		padding-left: 0.3rem;
 		font-size: 0.6rem;
 		font-weight: 700;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--fg-faint);
 	}
-	.seg.multi.wrap {
-		flex-wrap: wrap;
-		border-radius: 1rem;
+	.cap-note {
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--gold);
 	}
 
+	/* real switches: a track and a knob, so an on/off reads apart from a filter */
+	.switches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.9rem;
+		padding: 0.1rem 0.3rem;
+	}
+	.switch {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.15rem 0;
+		border: 0;
+		background: none;
+		color: var(--fg-faint);
+		font: inherit;
+		font-size: 0.76rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: color 200ms var(--ease);
+		&:hover,
+		&[aria-checked='true'] {
+			color: var(--fg-strong);
+		}
+		& .material-symbols-outlined {
+			font-size: 1rem;
+		}
+	}
+	.track {
+		position: relative;
+		flex: none;
+		width: 1.85rem;
+		height: 1.05rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 18%, transparent);
+		transition: background 220ms var(--ease);
+	}
+	.knob {
+		position: absolute;
+		top: 0.125rem;
+		left: 0.125rem;
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 50%;
+		background: var(--fg-strong);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+		transition: translate 240ms var(--ease);
+	}
+	.switch[aria-checked='true'] .track {
+		background: var(--gold);
+	}
+	.switch[aria-checked='true'] .knob {
+		translate: 0.8rem 0;
+		background: #fffaf0;
+	}
+
+	/* the layers, a stack of strips */
+	.layers {
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+	}
+	.sect.paused .layers {
+		opacity: 0.45;
+		filter: grayscale(0.7);
+	}
+	.strip {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		height: 2.05rem;
+		padding: 0;
+		border: 1px solid rgb(255 255 255 / 0.08);
+		border-radius: 0.6rem;
+		overflow: hidden;
+		background: #222;
+		color: #fff;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		filter: grayscale(0.85) brightness(0.7);
+		transition:
+			filter 260ms var(--ease),
+			box-shadow 260ms var(--ease);
+		&:hover {
+			filter: grayscale(0.4) brightness(0.9);
+		}
+		&:disabled {
+			cursor: default;
+			filter: grayscale(1) brightness(0.45);
+		}
+	}
+	.layer.on .strip {
+		filter: none;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
+	}
+	.strip-label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		padding: 0 0.5rem;
+		background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.35) 55%, transparent);
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		& .material-symbols-outlined {
+			font-size: 1rem;
+		}
+	}
+	.strip-name {
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+	.strip-sub {
+		overflow: hidden;
+		font-size: 0.62rem;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		opacity: 0.8;
+	}
+	.tick {
+		position: relative;
+		padding: 0 0.45rem;
+		font-size: 1rem;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		opacity: 0.85;
+	}
+	.layer.on .tick {
+		color: var(--gold);
+		opacity: 1;
+	}
+
+	/* the least of it: each layer's parts, small and quiet under the strip */
+	.parts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1rem 0.15rem;
+		padding: 0.2rem 0.2rem 0.15rem 0.7rem;
+	}
+	.part,
+	.season {
+		& .material-symbols-outlined {
+			font-size: 0.85rem;
+		}
+	}
+	.part,
+	.season,
+	.mbtn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		padding: 0.12rem 0.4rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--fg-faint);
+		font: inherit;
+		font-size: 0.66rem;
+		cursor: pointer;
+		opacity: 0.75;
+		transition:
+			color 200ms var(--ease),
+			opacity 200ms var(--ease),
+			background 200ms var(--ease);
+		&:hover {
+			opacity: 1;
+		}
+	}
+	.part[aria-pressed='true'],
+	.season[aria-checked='true'],
+	.mbtn[aria-pressed='true'] {
+		color: var(--fg-strong);
+		background: color-mix(in srgb, var(--fg) 9%, transparent);
+		opacity: 1;
+	}
+	.part[aria-pressed='false'] {
+		text-decoration: line-through;
+		text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
+	}
+	.seasons {
+		display: inline-flex;
+		margin-left: 0.2rem;
+		padding-left: 0.3rem;
+		border-left: 1px solid var(--hairline);
+	}
+	.season {
+		padding: 0.12rem 0.25rem;
+	}
+	.minor {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.3rem 0.3rem 0;
+		border-top: 1px solid var(--hairline);
+	}
+	.mrow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1rem;
+	}
+	.mcap {
+		width: 3.4rem;
+		font-size: 0.56rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
+		opacity: 0.8;
+	}
+
+	/* the map's centre moves right by half the open panel, so what it centres stays in view */
+	.frame {
+		transition: right 320ms var(--ease);
+	}
+	@media (min-width: 1041px) {
+		.atlas.open .frame {
+			right: -21.5rem;
+		}
+	}
 
 	.timepill {
 		position: absolute;
@@ -915,18 +1132,6 @@
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 2px 8px -2px color-mix(in srgb, var(--gold) 35%, transparent);
 		pointer-events: none;
 		transition: left 280ms var(--ease), width 280ms var(--ease);
-	}
-
-	.seg.multi {
-		display: inline-flex;
-		grid-auto-flow: unset;
-		grid-auto-columns: unset;
-		gap: 0.1rem;
-		& .seg-btn[aria-pressed='true'] {
-			color: var(--fg-strong);
-			background: color-mix(in srgb, var(--gold) 18%, transparent);
-			box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent);
-		}
 	}
 
 	.seg-btn {
