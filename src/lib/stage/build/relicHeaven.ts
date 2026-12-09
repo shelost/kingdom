@@ -258,11 +258,11 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 	const crest: THREE.Vector3[] = [];
 	for (let i = 0; i <= 50; i++) {
 		const t = i / 50;
-		const a = -0.3 + t * Math.PI * 2.2;
-		const rr = 0.22 * (1 - t * 0.7);
-		crest.push(new THREE.Vector3(0, FY - 0.06 + PH + 0.3 + Math.sin(a) * rr + t * 0.04, PZ - 0.05 - (1 - Math.cos(a)) * rr * 0.9));
+		const a = -0.6 + t * Math.PI * 2.6;
+		const rr = 0.13 * (1 - t * 0.85);
+		crest.push(new THREE.Vector3(0, FY - 0.06 + PH + 0.2 + Math.sin(a) * rr, PZ - 0.04 - (1 - Math.cos(a)) * rr * 0.9));
 	}
-	g.add(tube(crest, 0.045, mats.gold, 80));
+	g.add(tube(crest, 0.032, mats.gold, 80));
 	for (const s of [-1, 1]) {
 		const sc = scroll(mats, 0.1, 1.4);
 		sc.rotation.y = Math.PI / 2;
