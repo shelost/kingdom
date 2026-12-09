@@ -27,6 +27,7 @@
 		title,
 		moveDelay,
 		lift = false,
+		drop = false,
 		aside = false,
 		round = false,
 		children
@@ -54,6 +55,8 @@
 		moveDelay?: number;
 		/** Sit above `at` (bottom edge on the point) instead of centred on it. */
 		lift?: boolean;
+		/** Hang below `at` (top edge on the point), so a name sits under a floating sign instead of over it. */
+		drop?: boolean;
 		/** Hang to the right of `at`, so a name sits beside a line instead of on it. */
 		aside?: boolean;
 		/** A stadium pill (stage-model cities on the map). */
@@ -103,7 +106,7 @@
 
 {#if !hidden && kit.layer}
 	<div
-		class={['pin', { live: !!onclick, lift, aside }]}
+		class={['pin', { live: !!onclick, lift, drop, aside }]}
 		style:translate="{screen.x}px {screen.y}px"
 		style:z-index={screen.z}
 		{@attach portal(kit.layer)}
@@ -144,6 +147,10 @@
 		pointer-events: none;
 		&.lift {
 			align-items: flex-end;
+		}
+		&.drop {
+			align-items: flex-start;
+			padding-top: 4px;
 		}
 		&.aside {
 			justify-content: flex-start;

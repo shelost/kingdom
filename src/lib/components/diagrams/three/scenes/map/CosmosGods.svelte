@@ -17,7 +17,8 @@
 	} as const;
 
 	/** `fly`: the god is in the air and drifts up and down a little. `scale`: larger than a god's height (the realm rulers). */
-	export type GodSpot = { id: string; at: Vec3; fly?: boolean; scale?: number };
+	/** `quiet`: the god stands on a natural feature that is already named (a mountain), so the god's own name is not drawn. */
+	export type GodSpot = { id: string; at: Vec3; fly?: boolean; scale?: number; quiet?: boolean };
 </script>
 
 <script lang="ts">
@@ -216,7 +217,7 @@
 				if (!s) return null;
 				const tall = height * (s.scale ?? 1);
 				const k = tall / b.tall;
-				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1 };
+				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1, quiet: !!s.quiet };
 			})
 			.filter((p) => p !== null)
 	);
@@ -289,7 +290,7 @@
 		const out = new Map<string, number>();
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
 		nudgeBoxes = boxes;
-		for (const p of [...placed].sort((a, b) => Number(b.big) - Number(a.big))) {
+		for (const p of [...placed].filter((p) => !p.quiet).sort((a, b) => Number(b.big) - Number(a.big))) {
 			const s = kit.project(p.head);
 			/* a gold pill: the name and its padding */
 			const w = p.name.length * (p.big ? 6.6 : 5.8) + 20;
@@ -321,9 +322,11 @@
 	<T.Group position={bob(p)} scale={p.k}>
 		<T is={p.group} />
 	</T.Group>
-	<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
-		<span class="god-name" class:big={p.big} style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
-	</KitLabel>
+	{#if !p.quiet}
+		<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
+			<span class="god-name" class:big={p.big} style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
+		</KitLabel>
+	{/if}
 {/each}
 
 <style lang="scss">

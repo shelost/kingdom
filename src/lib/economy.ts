@@ -818,18 +818,40 @@ export const CRAFTS: Craft[] = [
 
 /**
  * The great farmlands, tinted on the ground when Resources is on: each a few overlapping discs
- * (lon, lat, km). Baekje holds the most, the plains of the south-west.
+ * (lon, lat, km), drawn as the fields stood in the 7th century, not as they stand today.
+ *
+ * What is real. Today's great plains (Honam, the Han and Gimpo, Pyeongtaek, Naepo, the Geum, the Yeongsan,
+ * the Nakdong; in the north the Pyongyang and Jaeryeong plains, each some 500 km²) are RECORD as geography.
+ * Much of the west coast's lowland then was still tidal flat and salt marsh: the outer Mangyeong–Dongjin
+ * plain, the Gimpo and Pyeongtaek shores and the Yeonbaek coast were diked and reclaimed from the Goryeo age
+ * to the 20th century. So the fields here keep to the inner, higher plain and the river basins.
+ * The reservoirs that made those fields are RECORD: Byeokgolje at Gimje (330, Samguk Sagi; Baekje's
+ * rice country), Cheongje at Yeongcheon (536, its stele), Uirimji at Jecheon and Susanje at Miryang
+ * (Three Kingdoms age). Each disc's size is a reading.
+ * Baekje holds the most and the best (Heewon, 2026-12-09).
  */
-export type Farmland = { id: string; en: string; ko: string; side: string; from: number; to: number; discs: [number, number, number][]; note: string };
+export type Farmland = { id: string; en: string; ko: string; side: string; from: number; to: number; discs: [number, number, number][]; note: string; great?: boolean };
 export const FARMLANDS: Farmland[] = [
-	{ id: 'honam', en: 'Honam plain', ko: '호남평야', side: 'baekje', from: 300, to: 1500, discs: [[126.85, 35.82, 28], [126.75, 35.95, 22], [127.0, 35.85, 20], [126.8, 35.68, 20]], note: 'Gimje and the Mangyeong: the peninsula’s greatest rice plain.' },
-	{ id: 'geum_plain', en: 'Geum fields', ko: '금강 들', side: 'baekje', from: 300, to: 1500, discs: [[127.1, 36.2, 18], [126.95, 36.15, 16], [127.2, 36.3, 14]], note: 'Nonsan and the Geum’s lower valley round Sabi.' },
-	{ id: 'naepo', en: 'Naepo fields', ko: '내포 들', side: 'baekje', from: 300, to: 1500, discs: [[126.8, 36.65, 18], [126.65, 36.55, 14]], note: 'Yesan and Hongseong.' },
-	{ id: 'yeongsan', en: 'Yeongsan plain', ko: '영산강 들', side: 'baekje', from: 300, to: 1500, discs: [[126.75, 35.0, 20], [126.85, 35.15, 16]], note: 'Naju and the Yeongsan.' },
-	{ id: 'gyeongju_basin', en: 'Gyeongju basin', ko: '경주 분지', side: 'silla', from: 1, to: 1500, discs: [[129.22, 35.86, 10]], note: 'The capital’s own fields.' },
-	{ id: 'daegu_basin', en: 'Daegu basin', ko: '대구 분지', side: 'silla', from: 300, to: 1500, discs: [[128.6, 35.87, 16], [128.75, 35.83, 12]], note: 'Dalgubeol and Apryang.' },
-	{ id: 'gimhae_delta', en: 'Gimhae delta', ko: '김해 들', side: 'gaya', from: 1, to: 1500, discs: [[128.88, 35.2, 12]], note: 'The Nakdong mouth.' },
-	{ id: 'taedong_plain', en: 'Taedong plain', ko: '대동강 평야', side: 'goguryeo', from: 300, to: 1500, discs: [[125.65, 38.95, 18], [125.5, 38.75, 14]], note: 'Pyongyang’s fields.' },
-	{ id: 'jaeryeong', en: 'Jaeryeong plain', ko: '재령 평야', side: 'goguryeo', from: 300, to: 1500, discs: [[125.35, 38.45, 18]], note: 'Hwanghae’s rice and millet.' },
-	{ id: 'liaodong_fields', en: 'Liaodong fields', ko: '요동 들', side: 'goguryeo', from: 404, to: 1500, discs: [[123.1, 41.3, 26], [122.8, 40.95, 20]], note: 'Round Yodong fortress, Goguryeo’s richest western ground.' }
+	/* —— Baekje: the south-west, the peninsula's granary —— */
+	{ id: 'gimje', en: 'Gimje fields', ko: '김제 들', side: 'baekje', from: 330, to: 1500, great: true, discs: [[126.9, 35.8, 16], [127.0, 35.9, 14], [126.95, 35.72, 12], [127.08, 35.8, 12]], note: 'The inner Honam plain fed by Byeokgolje (330, RECORD), the peninsula’s oldest great reservoir. The outer plain toward the sea was still tidal flat.' },
+	{ id: 'iksan_jeonju', en: 'Iksan and Jeonju', ko: '익산·전주 들', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.0, 36.0, 12], [127.12, 35.84, 10]], note: 'King Mu’s Iksan and the Jeonju basin.' },
+	{ id: 'nonsan', en: 'Nonsan plain', ko: '논산평야', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.1, 36.2, 14], [127.0, 36.15, 12], [126.93, 36.27, 10]], note: 'The Geum’s lower valley round Sabi: the capital’s own fields.' },
+	{ id: 'hanbat', en: 'Hanbat (Daejeon)', ko: '한밭(대전)', side: 'baekje', from: 300, to: 1500, great: true, discs: [[127.38, 36.35, 10], [127.43, 36.31, 7]], note: 'Daejeon, 大田: “the big field”, from the native name Hanbat (한밭), the broad basin field between the Gap and Yudeung streams. Baekje’s Usul county (雨述郡) on the road east to Silla. The name is RECORD (later books; Hanbat is the native word behind the hanja); that it was farmed in this age is a reading.' },
+	{ id: 'naepo', en: 'Naepo fields', ko: '내포 들', side: 'baekje', from: 300, to: 1500, discs: [[126.82, 36.68, 12], [126.68, 36.6, 9]], note: 'Yesan and Hongseong, behind the bay.' },
+	{ id: 'yeongsan', en: 'Naju plain', ko: '나주평야', side: 'baekje', from: 300, to: 1500, great: true, discs: [[126.72, 35.02, 13], [126.85, 35.12, 10]], note: 'Naju and the Yeongsan, the old Mahan heartland of the great jar burials.' },
+	{ id: 'han_basin', en: 'Han river fields', ko: '한강 들', side: 'silla', from: 300, to: 1500, discs: [[127.1, 37.52, 9], [127.22, 37.45, 8]], note: 'Wiryeseong’s fields, Baekje’s first heart, Silla’s from 553. The Gimpo plain below it was still half marsh.' },
+	{ id: 'cheongju', en: 'Miho fields', ko: '미호천 들', side: 'silla', from: 300, to: 1500, discs: [[127.45, 36.62, 10]], note: 'Cheongju on the Miho, Sangdang: fought over by all three.' },
+	/* —— Silla and Gaya: basins, not plains —— */
+	{ id: 'gyeongju_basin', en: 'Gyeongju basin', ko: '경주 분지', side: 'silla', from: 1, to: 1500, discs: [[129.22, 35.85, 7]], note: 'The capital’s own fields.' },
+	{ id: 'yeongcheon', en: 'Yeongcheon fields', ko: '영천 들', side: 'silla', from: 536, to: 1500, discs: [[128.95, 35.97, 8]], note: 'Watered by Cheongje (536, RECORD by its stele).' },
+	{ id: 'daegu_basin', en: 'Daegu basin', ko: '대구 분지', side: 'silla', from: 300, to: 1500, discs: [[128.6, 35.87, 10], [128.73, 35.83, 7]], note: 'Dalgubeol and Apryang.' },
+	{ id: 'sangju', en: 'Sangju fields', ko: '상주 들', side: 'silla', from: 300, to: 1500, discs: [[128.16, 36.42, 9]], note: 'The upper Nakdong, with its old Gongeomji reservoir.' },
+	{ id: 'miryang', en: 'Miryang fields', ko: '밀양 들', side: 'silla', from: 300, to: 1500, discs: [[128.75, 35.5, 7]], note: 'Watered by Susanje, a Three Kingdoms reservoir.' },
+	{ id: 'gimhae_delta', en: 'Gimhae fields', ko: '김해 들', side: 'gaya', from: 1, to: 1500, discs: [[128.86, 35.25, 6]], note: 'The Nakdong mouth; the delta itself was still a bay.' },
+	/* —— Goguryeo —— */
+	{ id: 'taedong_plain', en: 'Pyongyang plain', ko: '평양평야', side: 'goguryeo', from: 300, to: 1500, great: true, discs: [[125.7, 39.02, 13], [125.55, 38.88, 11]], note: 'The capital’s plain on the Taedong, one of the north’s two great plains (some 500 km²).' },
+	{ id: 'jaeryeong', en: 'Jaeryeong plain', ko: '재령평야', side: 'goguryeo', from: 300, to: 1500, great: true, discs: [[125.38, 38.42, 13], [125.25, 38.55, 9]], note: 'Hwanghae’s rice and millet, the other of the north’s great plains.' },
+	{ id: 'anju', en: 'Anju plain', ko: '안주평야', side: 'goguryeo', from: 300, to: 1500, discs: [[125.75, 39.6, 9]], note: 'On the Salsu (Cheongcheon).' },
+	{ id: 'liaodong_fields', en: 'Liaodong fields', ko: '요동 들', side: 'goguryeo', from: 404, to: 1500, great: true, discs: [[123.15, 41.3, 18], [122.85, 41.0, 14]], note: 'Round Yodong fortress, Goguryeo’s richest western ground.' }
 ];
+

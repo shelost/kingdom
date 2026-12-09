@@ -1621,10 +1621,11 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 			const shadeAmp = abyss ? 1 : 1 - 0.7 * west;
 			const s = (-gx * SUN[0] - gy * SUN[1] + SUN[2]) / len - flat;
 			if (s < 0) {
-				si.data[o + 3] = Math.min(1, -s * 1.9) * (light ? 150 : 190) * shadeAmp;
+				/* Heewon, 2026-12-09: the shadows had too much contrast at every zoom; softer and capped lower */
+				si.data[o + 3] = Math.min(1, -s * 1.4) * (light ? 100 : 120) * shadeAmp;
 			} else {
 				si.data[o] = si.data[o + 1] = si.data[o + 2] = 255;
-				si.data[o + 3] = Math.min(1, s * 2.2) * (light ? 120 : 70) * shadeAmp;
+				si.data[o + 3] = Math.min(1, s * 1.8) * (light ? 90 : 55) * shadeAmp;
 			}
 			if (v > 0 && west > 0.05) {
 				ti.data[o + 3] *= 1 - 0.45 * west;
