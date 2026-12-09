@@ -16,7 +16,7 @@ import { BORDER_SITES, holderAt, holderOfPoint, mapColor, polityName, project, t
 import { CRAFTS, HUBS, PORTS, SIGNATURE, RESOURCE, type ResourceKind } from '$lib/economy';
 import { DEFENCE_LINES } from '$lib/defenceLines';
 import { populationTotal } from '$lib/population';
-import { realmRuler } from '$lib/realmRulers';
+import { realmRuler, samhanKing } from '$lib/realmRulers';
 
 export type StatSure = 'record' | 'approx';
 export type Figure = { n: number; sure: StatSure; note: string };
@@ -91,7 +91,7 @@ export function realmStats(year: number): RealmStats[] {
 		}
 		const sig = SIGNATURE[id] ?? [];
 		const name = polityName(id, year);
-		const r = realmRuler(id, year);
+		const r = samhanKing(id, year) ?? (id === 'china' ? realmRuler('hwa', year) : id === 'wa' ? realmRuler('wa', year) : null);
 		out.push({
 			id,
 			en: name.label,

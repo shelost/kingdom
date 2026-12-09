@@ -165,6 +165,7 @@
 		}
 	}
 	dt {
+		color: #f1e6cf;
 		display: flex;
 		align-items: center;
 		gap: 0.3rem;
@@ -179,6 +180,8 @@
 		align-items: center;
 		gap: 0.35rem;
 		b {
+			color: #fff8e8;
+			font-weight: 700;
 			font-variant-numeric: tabular-nums;
 		}
 		small {

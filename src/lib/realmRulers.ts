@@ -218,6 +218,12 @@ export function realmKeeper(nation: string): RealmRuler | null {
 }
 
 /** The ruler of a civilization (label `nation` id) in `year`, or null where unknown. */
+/** A Samhan crown's own king that year (the stats cards). */
+export function samhanKing(polity: PolityId, year: number): RealmRuler | null {
+	const list = KINGS[polity];
+	return list ? reignAt(list, year) : null;
+}
+
 export function realmRuler(nation: string, year: number): RealmRuler | null {
 	if (nation === 'samhan') return samhanRuler(year);
 	const list = REALMS[nation];
