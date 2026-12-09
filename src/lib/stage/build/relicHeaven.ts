@@ -9,9 +9,8 @@ import type { RelicMats } from './relicModels';
  * Gyubo's Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms, has him come
  * down every morning in it with a hundred followers on white swans, and go back up at evening. The
  * record gives no form. This one follows the chronicle's board (`/obj_haemosu_chariot.png`): a gold
- * car on two spoked wheels, open at the back, a rail that sweeps up into a prow, a sun at the front, a
- * single curved pole, and a yoke for five with its five saddles empty. Its reins are in the five
- * dragons' colours: jade, azure, crimson, gold and white.
+ * car on four spoked wheels, boat-shaped and open at the back, its sides cut through with cloud
+ * openwork, the prow rising into a curling cloud with the sun on it. The car alone: no pole, no yoke.
  */
 
 const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0): THREE.Mesh => {
@@ -29,9 +28,6 @@ const owned = <M extends THREE.Material>(m: M): M => {
 	m.userData.owned = true;
 	return m;
 };
-
-/** The five dragons' colours, left to right as they run: jade, azure, crimson, gold, white. */
-const FIVE = ['#2f7d4a', '#3b82c4', '#c0302a', '#e0b030', '#f2eee4'];
 
 /** A spoked wheel in the x = 0 plane: rim, felloe, eighteen spokes, a hub with a gold sun on its cap. */
 function wheel(mats: RelicMats, R: number, out: number): THREE.Group {
@@ -97,162 +93,183 @@ function sunDisc(mats: RelicMats, r: number): THREE.Group {
 	return g;
 }
 
+/** A cloud scroll in relief: a gold coil laid flat against a panel, facing +x. */
+function scroll(mats: RelicMats, r: number, turns = 1.6): THREE.Mesh {
+	const pts: THREE.Vector3[] = [];
+	const n = 40;
+	for (let i = 0; i <= n; i++) {
+		const t = i / n;
+		const a = t * turns * Math.PI * 2;
+		const rr = r * (1 - t * 0.78);
+		pts.push(new THREE.Vector3(0, Math.sin(a) * rr, Math.cos(a) * rr));
+	}
+	return tube(pts, r * 0.14, mats.gold, 48);
+}
+
 /**
- * The Five-Dragon Chariot. Built standing on the floor, its pole pointing to +z: wheels 1.2 m high,
- * the car 1.3 m wide, about 4.4 m from the back of the car to the yoke, the yoke 2.6 m across.
+ * The Five-Dragon Chariot, the car alone: no pole, no yoke, no rails, as the board draws it under
+ * its dragons. Built standing on the floor, facing +z: a gold car 2.1 m long and 1.3 m wide, shaped
+ * like a boat, its sides cut through with cloud openwork in two registers and carved with scrolls,
+ * the prow rising into a curling cloud with the sun on its face, on four spoked wheels 0.96 m high.
  */
 export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'crown-five-dragon-chariot';
-	const R = 0.6;
+	const R = 0.48;
 	const AX = R; // axle height
 	const CW = 1.3; // car width
-	const CD = 1.05; // car depth
-	const FY = AX + 0.06; // floor height
+	const CL = 2.1; // car length
+	const FY = AX + 0.16; // floor height
 	const crimson = owned(new THREE.MeshPhysicalMaterial({ color: '#8f1a16', roughness: 0.4, clearcoat: 0.8, clearcoatRoughness: 0.2 }));
 	const cushion = owned(new THREE.MeshStandardMaterial({ color: '#b3201f', roughness: 0.75 }));
+	const lining = owned(new THREE.MeshStandardMaterial({ color: '#5e1210', roughness: 0.6, side: THREE.DoubleSide }));
 
-	// the axle and the wheels, outside the car
-	const axle = mesh(new THREE.CylinderGeometry(0.03, 0.03, CW + 0.52, 14), mats.darkIron, 0, AX, 0);
-	axle.rotation.z = Math.PI / 2;
-	g.add(axle);
+	// four wheels on two axles, under a chassis of two crimson beams banded in gold
+	for (const az of [-0.6, 0.62]) {
+		const axle = mesh(new THREE.CylinderGeometry(0.028, 0.028, CW + 0.46, 14), mats.darkIron, 0, AX, az);
+		axle.rotation.z = Math.PI / 2;
+		g.add(axle);
+		for (const s of [-1, 1]) {
+			const w = wheel(mats, R, s);
+			w.position.set(s * (CW / 2 + 0.1), AX, az);
+			g.add(w);
+		}
+	}
 	for (const s of [-1, 1]) {
-		const w = wheel(mats, R, s);
-		w.position.set(s * (CW / 2 + 0.16), AX, 0);
-		g.add(w);
+		g.add(mesh(new THREE.BoxGeometry(0.08, 0.1, CL - 0.2), crimson, s * 0.36, AX + 0.07, 0));
+		for (const z of [-0.6, 0.62]) g.add(mesh(new THREE.BoxGeometry(0.1, 0.12, 0.1), mats.gold, s * 0.36, AX + 0.07, z));
 	}
 
-	// the floor: crimson lacquer framed in gold, with a crimson cushion
-	g.add(mesh(new THREE.BoxGeometry(CW, 0.06, CD), crimson, 0, FY, 0));
-	for (const s of [-1, 1]) {
-		g.add(mesh(new THREE.BoxGeometry(CW + 0.04, 0.07, 0.04), mats.gold, 0, FY, s * (CD / 2 + 0.01)));
-		g.add(mesh(new THREE.BoxGeometry(0.04, 0.07, CD + 0.04), mats.gold, s * (CW / 2 + 0.01), FY, 0));
-	}
-	g.add(mesh(new THREE.BoxGeometry(CW - 0.14, 0.05, CD - 0.18), cushion, 0, FY + 0.055, -0.02));
-
-	// the side panels, gold, low at the back and sweeping up to the prow; open at the back
-	const panelH = (z: number) => 0.34 + 0.32 * Math.pow(THREE.MathUtils.clamp((z + CD / 2) / CD, 0, 1), 2.2);
+	// the car's sides: low at the open back, dipping, then sweeping up into the prow
+	const topY = (z: number) => {
+		const t = THREE.MathUtils.clamp((z + CL / 2) / CL, 0, 1);
+		return 0.42 - 0.08 * Math.sin(t * Math.PI) + 0.62 * Math.pow(t, 3.2);
+	};
+	// the floor sits in a tub whose bottom curves up at both ends, as a boat's does
+	const botY = (z: number) => {
+		const t = (z + CL / 2) / CL;
+		return 0.1 * Math.pow(Math.abs(2 * t - 1), 3);
+	};
+	// the car narrows to the prow
+	const halfW = (z: number) => {
+		const t = (z + CL / 2) / CL;
+		return (CW / 2) * (1 - 0.32 * Math.pow(Math.max(0, t - 0.55) / 0.45, 2));
+	};
 	for (const s of [-1, 1]) {
 		const shape = new THREE.Shape();
-		shape.moveTo(-CD / 2, 0);
-		for (let i = 0; i <= 20; i++) {
-			const z = -CD / 2 + (i / 20) * CD;
-			shape.lineTo(z, panelH(z));
+		const N = 32;
+		shape.moveTo(-CL / 2, botY(-CL / 2));
+		for (let i = 0; i <= N; i++) {
+			const z = -CL / 2 + (i / N) * CL;
+			shape.lineTo(z, topY(z));
 		}
-		shape.lineTo(CD / 2, 0);
-		shape.lineTo(-CD / 2, 0);
-		// the panel's openwork: three cloud-shaped windows
-		for (const [cz, cy, cr] of [
-			[-0.28, 0.18, 0.07],
-			[0.02, 0.2, 0.08],
-			[0.3, 0.26, 0.09]
-		] as const) {
+		for (let i = N; i >= 0; i--) {
+			const z = -CL / 2 + (i / N) * CL;
+			shape.lineTo(z, botY(z));
+		}
+		// openwork: a lower register of cloud windows, an upper of round sun-holes
+		const holes: [number, number, number, number][] = [];
+		for (let k = 0; k < 6; k++) holes.push([-0.82 + k * 0.29, 0.17, 0.1, 0.06]);
+		for (let k = 0; k < 5; k++) {
+			const z = -0.68 + k * 0.29;
+			holes.push([z, Math.min(0.34, topY(z) - 0.1), 0.05, 0.05]);
+		}
+		for (const [hz, hy, rx, ry] of holes) {
 			const hole = new THREE.Path();
-			hole.absellipse(cz, cy, cr, cr * 0.6, 0, Math.PI * 2, true);
+			hole.absellipse(hz, hy, rx, ry, 0, Math.PI * 2, true);
 			shape.holes.push(hole);
 		}
-		const panel = mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 }), mats.gold);
+		const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.03, curveSegments: 16, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 });
+		// bend the flat panel in to follow the car's narrowing toward the prow
+		const pos = geo.attributes.position;
+		for (let i = 0; i < pos.count; i++) {
+			const z = pos.getX(i);
+			pos.setZ(i, pos.getZ(i) - s * (halfW(z) - CW / 2));
+		}
+		geo.computeVertexNormals();
+		const panel = mesh(geo, mats.gold);
 		panel.rotation.y = -Math.PI / 2;
-		panel.position.set(s * (CW / 2) + (s > 0 ? 0 : 0.025), FY + 0.03, 0);
+		panel.position.set(s * (CW / 2) + (s > 0 ? 0 : 0.03), FY - 0.06, 0);
 		g.add(panel);
-		// the rail along its top, rolled over at the back
-		const rail: THREE.Vector3[] = [];
-		for (let i = 0; i <= 16; i++) {
-			const z = -CD / 2 + (i / 16) * CD;
-			rail.push(new THREE.Vector3(s * (CW / 2 + 0.012), FY + 0.04 + panelH(z), z));
+		// a lining of crimson lacquer inside, seen through the openwork
+		const lin = mesh(new THREE.PlaneGeometry(CL * 0.7, 0.36), lining, s * (CW / 2 - 0.05), FY + 0.16, -0.2);
+		lin.rotation.y = Math.PI / 2;
+		g.add(lin);
+		// carved relief on the outer face: cloud scrolls between the windows, a band of studs along the foot
+		for (let k = 0; k < 5; k++) {
+			const z = -0.68 + k * 0.29;
+			const sc = scroll(mats, 0.05);
+			sc.position.set(s * (halfW(z + 0.145) + 0.035), FY - 0.06 + 0.27, z + 0.145);
+			if (s < 0) sc.rotation.y = Math.PI;
+			g.add(sc);
 		}
-		g.add(tube(rail, 0.018, mats.gold));
-		const curl = mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 20, Math.PI * 1.5), mats.gold, s * (CW / 2 + 0.012), FY + 0.04 + panelH(-CD / 2) - 0.05, -CD / 2);
-		curl.rotation.y = Math.PI / 2;
-		g.add(curl);
+		for (let k = 0; k < 15; k++) {
+			const z = -0.95 + k * 0.135;
+			const stud = mesh(new THREE.SphereGeometry(0.022, 10, 8), mats.giltBronze, s * (halfW(z) + 0.032), FY - 0.03 + botY(z), z);
+			stud.scale.x = 0.5;
+			g.add(stud);
+		}
+		// a moulded rim along the top edge, part of the panel, not a rail to hold
+		const rim: THREE.Vector3[] = [];
+		for (let i = 0; i <= 24; i++) {
+			const z = -CL / 2 + (i / 24) * CL * 0.86;
+			rim.push(new THREE.Vector3(s * (halfW(z) + 0.015), FY - 0.06 + topY(z), z));
+		}
+		g.add(tube(rim, 0.012, mats.giltBronze, 40));
 	}
-	// the prow: a front panel rising higher still, with the sun on it
-	const PH = panelH(CD / 2);
+
+	// the floor: crimson lacquer framed in gold, a cushion of crimson silk at the back for the god to stand off
+	g.add(mesh(new THREE.BoxGeometry(CW - 0.04, 0.06, CL - 0.06), crimson, 0, FY - 0.03, 0));
+	for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(CW + 0.06, 0.08, 0.05), mats.gold, 0, FY - 0.03, s * (CL / 2 - 0.02)));
+	g.add(mesh(new THREE.BoxGeometry(CW - 0.3, 0.07, 0.6), cushion, 0, FY + 0.03, -0.55));
+	// the open back: a gold step for mounting
+	g.add(mesh(new THREE.BoxGeometry(0.5, 0.04, 0.22), mats.gold, 0, FY - 0.24, -CL / 2 - 0.1));
+	for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.03), mats.gold, s * 0.22, FY - 0.14, -CL / 2 - 0.02));
+
+	// the prow: a front panel between the sides, rising into a curling cloud, the sun on its face
+	const PZ = CL / 2;
+	const PH = topY(PZ);
+	const pw = halfW(PZ) * 2;
 	const prow = new THREE.Shape();
-	prow.moveTo(-CW / 2, 0);
-	prow.lineTo(CW / 2, 0);
-	prow.lineTo(CW / 2, PH);
-	prow.quadraticCurveTo(CW / 4, PH + 0.08, 0, PH + 0.26);
-	prow.quadraticCurveTo(-CW / 4, PH + 0.08, -CW / 2, PH);
-	prow.lineTo(-CW / 2, 0);
-	g.add(mesh(new THREE.ExtrudeGeometry(prow, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 }), mats.gold, 0, FY + 0.03, CD / 2 - 0.01));
-	const sun = sunDisc(mats, 0.15);
-	sun.position.set(0, FY + 0.03 + PH * 0.62, CD / 2 + 0.03);
+	prow.moveTo(-pw / 2, botY(PZ));
+	prow.lineTo(pw / 2, botY(PZ));
+	prow.lineTo(pw / 2, PH);
+	prow.quadraticCurveTo(pw / 4, PH + 0.1, 0, PH + 0.3);
+	prow.quadraticCurveTo(-pw / 4, PH + 0.1, -pw / 2, PH);
+	prow.lineTo(-pw / 2, botY(PZ));
+	const pg = new THREE.ExtrudeGeometry(prow, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 });
+	const pm = mesh(pg, mats.gold, 0, FY - 0.06, PZ - 0.04);
+	pm.rotation.x = -0.12;
+	g.add(pm);
+	const sun = sunDisc(mats, 0.17);
+	sun.position.set(0, FY - 0.06 + PH * 0.6, PZ + 0.06);
+	sun.rotation.x = -0.12;
 	g.add(sun);
-	// a hand bar across the prow for the driver to hold
-	const bar = mesh(new THREE.CylinderGeometry(0.016, 0.016, CW - 0.1, 14), mats.gold, 0, FY + 0.03 + PH + 0.04, CD / 2 - 0.05);
-	bar.rotation.z = Math.PI / 2;
-	g.add(bar);
-
-	// the pole (輈): out from under the floor, curving up and forward to the yoke
-	const YOKE_Z = CD / 2 + 3.2;
-	const YOKE_Y = 1.22;
-	const polePts = [
-		new THREE.Vector3(0, FY - 0.06, -CD / 2 + 0.1),
-		new THREE.Vector3(0, FY - 0.07, CD / 2),
-		new THREE.Vector3(0, FY + 0.05, CD / 2 + 1.0),
-		new THREE.Vector3(0, YOKE_Y - 0.12, CD / 2 + 2.3),
-		new THREE.Vector3(0, YOKE_Y, YOKE_Z)
-	];
-	g.add(tube(polePts, 0.042, crimson, 64));
-	for (const t of [0.3, 0.5, 0.7, 0.86]) {
-		const p = new THREE.CatmullRomCurve3(polePts).getPoint(t);
-		const band = mesh(new THREE.TorusGeometry(0.047, 0.01, 8, 20), mats.gold, p.x, p.y, p.z);
-		band.rotation.x = 0.2;
-		g.add(band);
+	// the cloud that crowns the prow: a thick scroll curling back over the car, and two smaller ones beside it
+	const crest: THREE.Vector3[] = [];
+	for (let i = 0; i <= 50; i++) {
+		const t = i / 50;
+		const a = -0.3 + t * Math.PI * 2.2;
+		const rr = 0.22 * (1 - t * 0.7);
+		crest.push(new THREE.Vector3(0, FY - 0.06 + PH + 0.3 + Math.sin(a) * rr + t * 0.04, PZ - 0.05 - (1 - Math.cos(a)) * rr * 0.9));
 	}
-	// the pole's end: a gold cloud finial
-	const fin = mesh(new THREE.SphereGeometry(0.07, 18, 12), mats.gold, 0, YOKE_Y + 0.07, YOKE_Z + 0.06);
-	fin.scale.set(1, 1.3, 0.8);
-	g.add(fin);
+	g.add(tube(crest, 0.045, mats.gold, 80));
 	for (const s of [-1, 1]) {
-		const lobe = mesh(new THREE.TorusGeometry(0.045, 0.014, 8, 18, Math.PI * 1.4), mats.gold, s * 0.06, YOKE_Y + 0.12, YOKE_Z + 0.06);
-		lobe.rotation.z = s > 0 ? -0.3 : Math.PI + 0.3;
-		g.add(lobe);
+		const sc = scroll(mats, 0.1, 1.4);
+		sc.rotation.y = Math.PI / 2;
+		sc.position.set(s * (pw / 2 - 0.05), FY - 0.06 + PH + 0.08, PZ - 0.02);
+		g.add(sc);
 	}
 
-	// the yoke (衡) across the pole's end, curved down at its tips, with five saddles (軛) hanging empty
-	const YW = 2.6;
-	const yokePts: THREE.Vector3[] = [];
-	for (let i = 0; i <= 12; i++) {
-		const t = i / 12;
-		const x = -YW / 2 + t * YW;
-		yokePts.push(new THREE.Vector3(x, YOKE_Y + 0.02 - 0.08 * Math.pow(Math.abs(x) / (YW / 2), 3), YOKE_Z));
-	}
-	g.add(tube(yokePts, 0.032, crimson, 48));
-	for (const s of [-1, 1]) g.add(mesh(new THREE.SphereGeometry(0.05, 14, 10), mats.gold, (s * YW) / 2, YOKE_Y - 0.06, YOKE_Z));
-	const silk = FIVE.map((c) => owned(new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, side: THREE.DoubleSide })));
-	for (let k = 0; k < 5; k++) {
-		const x = (k - 2) * 0.56;
-		const y = YOKE_Y + 0.02 - 0.08 * Math.pow(Math.abs(x) / (YW / 2), 3);
-		// the saddle: an inverted V of gold, its two legs splayed, made to sit on a neck that is not there
-		for (const s of [-1, 1]) {
-			const leg = mesh(new THREE.CylinderGeometry(0.014, 0.02, 0.34, 10), mats.gold, x + s * 0.08, y - 0.16, YOKE_Z);
-			leg.rotation.z = s * 0.45;
-			g.add(leg);
-			const foot = mesh(new THREE.SphereGeometry(0.026, 10, 8), mats.gold, x + s * 0.155, y - 0.31, YOKE_Z);
-			g.add(foot);
-		}
-		g.add(mesh(new THREE.SphereGeometry(0.03, 12, 8), mats.gold, x, y + 0.03, YOKE_Z));
-		// the reins, in that dragon's colour, sagging back from the saddle to the hand bar
-		const from = new THREE.Vector3(x, y - 0.05, YOKE_Z - 0.02);
-		const to = new THREE.Vector3((k - 2) * 0.12, FY + 0.03 + PH + 0.04, CD / 2 - 0.04);
-		const mid = from.clone().lerp(to, 0.5);
-		mid.y -= 0.35;
-		g.add(tube([from, from.clone().lerp(mid, 0.5).add(new THREE.Vector3(0, -0.12, 0)), mid, mid.clone().lerp(to, 0.5).add(new THREE.Vector3(0, -0.08, 0)), to], 0.007, silk[k], 40));
-	}
-
-	// gold ribbons streaming back from the prow's corners
+	// gold ribbons streaming up and back from the car's rear corners, as on the board
 	const gold = owned(new THREE.MeshStandardMaterial({ color: '#e2b23e', roughness: 0.35, metalness: 0.3, side: THREE.DoubleSide }));
 	for (const s of [-1, 1]) {
 		const pts: THREE.Vector3[] = [];
-		for (let i = 0; i <= 12; i++) {
-			const t = i / 12;
-			pts.push(new THREE.Vector3(s * (CW / 2 + 0.03 + t * 0.12), FY + PH + 0.04 - t * 0.5 + Math.sin(t * 7) * 0.05, CD / 2 - t * 1.4));
+		for (let i = 0; i <= 14; i++) {
+			const t = i / 14;
+			pts.push(new THREE.Vector3(s * (CW / 2 + 0.05 + t * 0.25), FY + 0.4 + t * 0.9 + Math.sin(t * 6) * 0.12, -CL / 2 + 0.1 - t * 1.5));
 		}
-		const curve = new THREE.CatmullRomCurve3(pts);
-		// two radial segments make the tube a flat band: a ribbon
-		g.add(mesh(new THREE.TubeGeometry(curve, 48, 0.035, 2, false), gold));
+		g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, 0.05, 2, false), gold));
 	}
 	return g;
 }

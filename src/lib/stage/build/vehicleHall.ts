@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
 import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
-import { forecourt } from './hallGrounds';
+import { stoneLantern } from './kit';
+import type { HallGrounds } from './hall';
 import { fiveDragonChariot } from './relicHeaven';
 import { boatModel, type BoatKind } from './boats';
 import type { Dress } from './people';
@@ -9,7 +10,7 @@ import type { RigUniforms } from './rig';
 
 /**
  * The hall of vehicles: the gods' cars and boats, and the ships of every kingdom on the sea, each at
- * true size on timber cradles, so a reader sees a Yamato boat beside a Tang tower ship and knows why
+ * true size afloat on a river, so a reader sees a Yamato boat beside a Tang tower ship and knows why
  * Baekje's allies lost at the White River. The ships are the fleets' own models (`boats.ts`), cut to
  * the canon's boards and sizes (visual-canon.json → ships); the hall is `hall.ts`.
  */
@@ -17,9 +18,30 @@ import type { RigUniforms } from './rig';
 /** The flags on the ships wave on this clock. */
 const RIG: RigUniforms = { time: { value: 0 }, show: { value: 1 } };
 
-/** One ship of the fleets as a hall piece. */
+/** One ship of the fleets as a hall piece, afloat: its waterline is the piece's own y 0. */
 function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
-	return () => boatModel(kind, dress, RIG, { row });
+	return () => boatModel(kind, dress, RIG, { row, afloat: true });
+}
+
+/** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
+const RIVER = { front: 9, back: -54 };
+
+/**
+ * Both banks of the river: willows leaning over the water and pines behind them, stone lanterns at the
+ * head of the jetty, so the ships ride a living river as the fleets did on the Geum and the Daedong.
+ */
+function riverBanks(o: HallGrounds): void {
+	const { b, forest } = o;
+	let seed = 7;
+	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+	for (let x = -120; x <= 120; x += 6 + rand() * 4) {
+		forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
+		forest.add('willow', x + 3, 0.4, RIVER.back - 2.5 - rand() * 3, 6 + rand() * 3);
+		if (rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
+		if (rand() < 0.7) forest.add(rand() < 0.5 ? 'pine' : 'zelkova', x + 1, 0.8, RIVER.back - 10 - rand() * 12, 10 + rand() * 5);
+	}
+	const jx = -45 + 0.5;
+	for (const sx of [-1, 1]) stoneLantern(b, jx + sx * 2.6, 0.35, RIVER.front + 4);
 }
 
 /**
@@ -197,13 +219,15 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '해모수의 오룡거 (五龍車)',
 		status: 'fictional',
 		date: 'The founding myth',
-		size: 'Wheels 1.2 m high; about 4.4 m from the back of the car to the yoke; the yoke 2.6 m across',
+		size: 'The car 2.1 m long and 1.3 m wide; four wheels 0.96 m high',
 		where: 'Samguk Yusa, Northern Buyeo: the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo’s Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms: he came down every morning with a hundred followers on white swans and went back up at evening. The records give no form; this one is the chronicle’s board',
-		note: 'The car is gold on two spoked wheels, crimson-floored and open at the back, its sides cut through with cloud windows and rising to a prow with the sun on it. A single curved pole of crimson lacquer runs forward to a yoke for five, and the five saddles hang empty. The dragons are not here. Their reins are: jade, azure, crimson, gold and white, sagging back to the driver’s bar.',
-		look: ['Five empty saddles on the yoke', 'Reins in the five dragons’ colours', 'The sun on the prow, and on each hub'],
+		note: 'The car alone, as it rides the air over the river: gold, boat-shaped, on four spoked wheels, crimson-floored and open at the back. Its sides are cut through with cloud windows in two registers over a crimson lining and carved with cloud scrolls; the prow rises into a curling cloud with the sun on its face. Gold ribbons stream up from the back. The dragons are not here.',
+		look: ['A gold car shaped like a boat, on four wheels', 'Cloud openwork down both sides', 'The sun on the prow under a curling cloud, and on each hub'],
 		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
 		board: '/obj_haemosu_chariot.png',
 		yaw: 0.7,
+		// the sun's car does not swim: it rides the air over the river
+		seat: 2.1,
 		make: fiveDragonChariot
 	},
 	{
@@ -223,6 +247,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The dragon is the ship: head at the bow, tail at the stern', 'Lotus lanterns, lit pink, at the eaves and the rails', 'Five streamers: blue, red, yellow, white, black'],
 		story: 'Bari’s boat. Where it goes, land and sky turn to water under it, so she can carry the dead anywhere: over the sea of suffering, over the fields, through the air.',
 		yaw: 0.6,
+		// its keel 0.27 m under the model's floor; it draws seventy centimetres
+		seat: -0.97,
 		make: banyaYongseon
 	},
 	/* -------------------------------------------------- the kingdoms' ships */
@@ -417,11 +443,12 @@ const VEHICLES: HallSpec = {
 	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },
 	sorts: ['nation', 'category'],
 	pitch: 13,
-	step: 0.5,
+	step: 0,
 	width: 90,
-	// from up among the rafters over the doors, above the masts, down the length of the shed
-	board: { pos: [0, 24, 14], target: [0, 0, -34], fov: 62 },
-	grounds: (o) => forecourt(o)
+	river: RIVER,
+	// from high over the near bank, above the masts, across the river
+	board: { pos: [0, 24, 20], target: [0, 0, -30], fov: 62 },
+	grounds: riverBanks
 };
 
 export function buildVehicles(opts: BuildOptions): SiteBuild {

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { rng, type P2 } from './geo';
 import { bevelGeometry, surface } from './kit';
 import { figureGeometry, course, along, type Course, type Dress, type Role } from './people';
-import { PART, piece, merge, blob, lathe, rod, rigMaterial, contactMaterial, contactDisc, type Paint, type RigUniforms } from './rig';
+import { PART, piece, merge, blob, lathe, rod, rigMaterial, contactMaterial, contactDisc, type Paint, type RigUniforms, type V3 } from './rig';
 
 /**
  * Stylized 7th-century ships for /stage, one per kingdom board (static/ship_*.png) at the canon's
@@ -81,9 +81,12 @@ function cap(pts: THREE.Vector3[]): THREE.BufferGeometry {
 	return g;
 }
 
+/** Shown alone in the hall: more sections, and the fittings (`fit`) that a fleet seen from afar leaves off. */
+let FINE = false;
+
 /** A lofted flat-bottomed hull with raked transom bow and stern, its deck and its rails. */
 function hull(p: Parts, h: HullSpec): void {
-	const N = 16;
+	const N = FINE ? 40 : 16;
 	const rows: THREE.Vector3[][] = [];
 	const deckRows: THREE.Vector3[][] = [];
 	for (let i = 0; i <= N; i++) {
@@ -118,7 +121,16 @@ function hull(p: Parts, h: HullSpec): void {
 	p.push(piece(surface(rows, zero(rows), new THREE.Vector3(1, 0, 0)), paint, { grad: 0.18 }));
 	p.push(piece(cap(rows[0]), paint, { grad: 0.18 }));
 	p.push(piece(cap(rows[N]), paint, { grad: 0.18 }));
-	p.push(piece(surface(deckRows, zero(deckRows), new THREE.Vector3(0, 1, 0)), h.deck, { grad: 0 }));
+	const deckC = col(h.deck);
+	const seam = deckC.clone().multiplyScalar(0.62);
+	// deck planks run fore and aft, a seam every 30 cm; their butts are staggered
+	const planks: Paint = (x, _y, z, out) => {
+		const k = (x + 20) / 0.3;
+		const f = k - Math.floor(k);
+		const butt = ((z + 50 + Math.floor(k) * 1.7) % 3.4) < 0.05;
+		out.copy(FINE && (f < 0.07 || butt) ? seam : deckC);
+	};
+	p.push(piece(surface(deckRows, zero(deckRows), new THREE.Vector3(0, 1, 0)), planks, { grad: 0 }));
 	const r = Math.max(0.04, h.B * 0.012);
 	for (const side of [0, 9]) {
 		for (let i = 0; i < N; i++) p.push(piece(rod(r, rows[i][side].toArray() as [number, number, number], rows[i + 1][side].toArray() as [number, number, number], 5), h.rail, { grad: 0 }));
@@ -128,6 +140,162 @@ function hull(p: Parts, h: HullSpec): void {
 /** Deck height (top of the deck planks) at a length fraction. */
 function deckAt(h: HullSpec, u: number): number {
 	return sheer(h, u) - h.bulwark;
+}
+
+/** A point on the hull's side: `f` 0 at the gunwale, 1 a third of the way down to the floor; `s` the side. */
+function sidePt(h: HullSpec, u: number, f: number, s: number): THREE.Vector3 {
+	const z0 = -h.L / 2 + h.L * u;
+	const b = (h.B / 2) * width(h, u);
+	const yt = sheer(h, u);
+	const yb = -h.draft * (1 - 0.75 * Math.pow(Math.abs(2 * u - 1), 3));
+	const rake = Math.pow(Math.abs(2 * u - 1), 4) * (u < 0.5 ? -h.sternRake : h.bowRake);
+	const x = b * (1 + 0.02 * f);
+	const y = yt - (yt - yb) * 0.35 * f;
+	return new THREE.Vector3(s * x, y, z0 + rake * ((y - yb) / (yt - yb || 1)));
+}
+
+type Fit = {
+	/** Timber of the fittings: wales, beams, rudder, windlass. */
+	wood: string;
+	/** Heights of the wales on the side, as `sidePt`'s `f`. */
+	wales?: number[];
+	/** How many crossbeams (가룡목) run through the hull and show their ends outside. */
+	beams?: number;
+	/** Masts' foot positions along z, for the partners round them, the jars and the coils. */
+	masts?: number[];
+	/** A wooden anchor at the bow on a windlass (호롱), as Korean ships carry. */
+	anchor?: boolean;
+	/** Onggi water jars lashed on deck. */
+	jars?: number;
+	/** The tiller's length. */
+	tiller?: number;
+};
+
+/**
+ * What makes a hull a working ship, close to: heavy wales along the sides; the crossbeams that run
+ * through the planking and stand out past it (the Korean hull's 가룡목, seen on the Sinan and
+ * Taean wrecks' kin); a big axial rudder hung through the stern transom with its tiller; a windlass and
+ * a wooden anchor with a stone stock at the bow; mast partners; water jars and coiled rope on deck.
+ * Only on a ship shown alone.
+ */
+function fit(p: Parts, h: HullSpec, o: Fit): void {
+	if (!FINE) return;
+	const wood = o.wood;
+	const dark = '#2e2118';
+	const r = Math.max(0.045, h.B * 0.013);
+	for (const f of o.wales ?? [0.3, 0.75]) {
+		for (const s of [1, -1]) {
+			const n = 30;
+			for (let i = 0; i < n; i++) {
+				const a = sidePt(h, 0.03 + (0.94 * i) / n, f, s);
+				const b = sidePt(h, 0.03 + (0.94 * (i + 1)) / n, f, s);
+				a.x += s * r * 0.8;
+				b.x += s * r * 0.8;
+				p.push(piece(rod(r, a.toArray() as V3, b.toArray() as V3, 6), dark, { grad: 0 }));
+			}
+		}
+	}
+	// the crossbeams' ends, square, standing a hand out of the planking
+	const nb = o.beams ?? Math.max(3, Math.round(h.L / 3));
+	for (let i = 0; i < nb; i++) {
+		const u = 0.14 + (0.72 * (i + 0.5)) / nb;
+		for (const s of [1, -1]) {
+			const q = sidePt(h, u, 0.5, s);
+			const w = Math.max(0.1, h.B * 0.03);
+			const g = new THREE.BoxGeometry(0.26 + h.B * 0.02, w, w);
+			g.translate(q.x + s * 0.08, q.y, q.z);
+			p.push(piece(g, wood, { grad: 0.1 }));
+		}
+	}
+	// the rudder: a broad blade hung behind the stern transom on a post through it, the tiller over the deck
+	const sternZ = -h.L / 2 - h.sternRake * 0.55;
+	const top = sheer(h, 0) + 0.3;
+	const chord = Math.max(0.6, h.L * 0.075);
+	const blade = new THREE.BoxGeometry(Math.max(0.06, h.B * 0.016), h.draft * 1.5 + 0.4, chord);
+	blade.translate(0, -h.draft * 0.55, sternZ - chord / 2 - 0.05);
+	p.push(piece(blade, wood, { grad: 0.25 }));
+	p.push(piece(rod(Math.max(0.07, h.B * 0.016), [0, -h.draft * 0.9, sternZ - 0.05], [0, top + 0.25, sternZ + 0.1], 8), wood, { grad: 0.1 }));
+	const tl = o.tiller ?? Math.min(4, h.L * 0.16);
+	p.push(piece(rod(0.045, [0, top + 0.15, sternZ + 0.1], [0, top + 0.05, sternZ + 0.1 + tl], 6), dark, { grad: 0 }));
+	// the windlass across the bow, between two posts, and the anchor hung off the bow transom
+	if (o.anchor !== false) {
+		const u = 0.9;
+		const dy = deckAt(h, u);
+		const zb = -h.L / 2 + h.L * u;
+		const bw = (h.B / 2) * width(h, u) * 0.8;
+		for (const s of [1, -1]) p.push(piece(rod(0.07, [s * bw, dy, zb], [s * bw, dy + 0.75, zb], 6), wood, { grad: 0.1 }));
+		p.push(piece(rod(0.12, [-bw, dy + 0.55, zb], [bw, dy + 0.55, zb], 10), wood, { grad: 0.1 }));
+		for (let k = 0; k < 4; k++) {
+			const g = new THREE.TorusGeometry(0.15, 0.035, 6, 14);
+			g.rotateY(Math.PI / 2);
+			g.translate(-bw * 0.5 + k * 0.08, dy + 0.55, zb);
+			p.push(piece(g, '#8a7350', { grad: 0 }));
+		}
+		const bowZ = h.L / 2 + h.bowRake * 0.5;
+		const ay = sheer(h, 1) - 0.4;
+		const sh = Math.max(1.4, h.L * 0.09);
+		p.push(piece(rod(0.06, [0.5, ay, bowZ + 0.15], [0.5, ay - sh, bowZ + 0.35], 6), dark, { grad: 0 }));
+		for (const s of [1, -1]) p.push(piece(rod(0.05, [0.5, ay - sh, bowZ + 0.35], [0.5 + s * 0.15, ay - sh + 0.55, bowZ + 0.75], 5), dark, { grad: 0 }));
+		const stock = new THREE.BoxGeometry(0.7, 0.18, 0.2);
+		stock.translate(0.5, ay - sh * 0.25, bowZ + 0.2);
+		p.push(piece(stock, '#8f8a80', { grad: 0.2 }));
+		p.push(piece(rod(0.03, [0.5, ay, bowZ + 0.15], [0.4, sheer(h, 0.95), h.L / 2 - 0.6], 4), '#8a7350', { grad: 0 }));
+	}
+	// mast partners, a coil of rope at each mast, and the water jars
+	const jars = o.jars ?? 2;
+	(o.masts ?? []).forEach((z, mi) => {
+		const u = (z + h.L / 2) / h.L;
+		const dy = deckAt(h, u);
+		const g = new THREE.BoxGeometry(0.7, 0.35, 0.7);
+		g.translate(0, dy + 0.17, z);
+		p.push(piece(g, wood, { grad: 0.15 }));
+		const coil = new THREE.TorusGeometry(0.28, 0.07, 6, 16);
+		coil.rotateX(Math.PI / 2);
+		coil.translate(0.75, dy + 0.07, z + 0.4);
+		p.push(piece(coil, '#9c8560', { grad: 0 }));
+		if (mi < jars) {
+			const jar = lathe([[0.001, 0], [0.16, 0.02], [0.27, 0.22], [0.3, 0.38], [0.22, 0.56], [0.15, 0.6], [0.17, 0.64], [0.001, 0.64]], 14);
+			for (const dx of [-0.75, -1.3]) {
+				const j = jar.clone();
+				j.translate(dx, dy, z - 0.6);
+				p.push(piece(j, '#4a3226', { grad: 0.3 }));
+			}
+			jar.dispose();
+		}
+	});
+}
+
+/** A crenellated parapet of boards along both gunwales, with arrow slits: the Tang warship's 女牆. */
+function parapet(p: Parts, h: HullSpec, color: string, from = 0.12, to = 0.88): void {
+	if (!FINE) return;
+	const n = Math.round((h.L * (to - from)) / 0.9);
+	for (let i = 0; i < n; i++) {
+		const u = from + ((to - from) * (i + 0.5)) / n;
+		for (const s of [1, -1]) {
+			const q = sidePt(h, u, 0, s);
+			const g = new THREE.BoxGeometry(0.1, i % 2 ? 0.75 : 0.55, 0.78);
+			g.translate(q.x - s * 0.05, q.y + (i % 2 ? 0.37 : 0.27), q.z);
+			p.push(piece(g, color, { grad: 0.15 }));
+		}
+	}
+}
+
+/** Round hide shields hung along the rail, as warships carried them. */
+function shields(p: Parts, h: HullSpec, colors: string[], from = 0.2, to = 0.8): void {
+	if (!FINE) return;
+	const n = Math.round((h.L * (to - from)) / 1.1);
+	for (let i = 0; i < n; i++) {
+		const u = from + ((to - from) * (i + 0.5)) / n;
+		for (const s of [1, -1]) {
+			const q = sidePt(h, u, 0.15, s);
+			const g = new THREE.CylinderGeometry(0.42, 0.42, 0.06, 18);
+			g.rotateZ(Math.PI / 2);
+			g.translate(q.x + s * 0.06, q.y, q.z);
+			p.push(piece(g, colors[i % colors.length], { grad: 0.1 }));
+			const boss = blob(0.06, 0.1, 0.1, q.x + s * 0.11, q.y, q.z, 8);
+			p.push(piece(boss, '#c9a24a', { grad: 0 }));
+		}
+	}
 }
 
 /** A chunky bevelled block (cabin, castle storey). */
@@ -174,6 +342,8 @@ type SailOpts = {
 	/** Extra height at the aft top corner (the junk lug's peak). */
 	peak?: number;
 	mast?: number;
+	/** Deck height under the sail: when set, the sheets fan from the battens' after ends down to it. */
+	deck?: number;
 };
 
 /** A battened lug sail on its mast, with the battens as real slats. */
@@ -199,15 +369,46 @@ function sail(p: Parts, o: SailOpts): void {
 		for (let c = 0; c < C; c++) row.push(pt(r, c));
 		rows.push(row);
 	}
-	p.push(piece(surface(rows, rows.map((row) => row.map(() => [0, 0] as [number, number])), new THREE.Vector3(1, 0, 0)), o.color, { grad: 0.12 }));
+	// the cloth is sewn in vertical cloths about 60 cm wide; a seam shows as a darker line
+	const cloth = col(o.color);
+	const seamC = cloth.clone().multiplyScalar(0.8);
+	const seams: Paint = (x, _y, z, out) => {
+		const along = Math.abs((z - o.z) * cs + (x - x0) * sn);
+		const k = along / 0.6;
+		out.copy(FINE && k - Math.floor(k) < 0.06 ? seamC : cloth);
+	};
+	const cols = FINE ? 9 : C;
+	const fineRows = FINE ? o.battens * 4 + 1 : R;
+	const ptf = (r: number, c: number) => pt((r / (fineRows - 1)) * (R - 1), (c / (cols - 1)) * (C - 1));
+	const srows: THREE.Vector3[][] = [];
+	for (let r = 0; r < fineRows; r++) {
+		const row: THREE.Vector3[] = [];
+		for (let c = 0; c < cols; c++) row.push(ptf(r, c));
+		srows.push(row);
+	}
+	p.push(piece(surface(srows, srows.map((row) => row.map(() => [0, 0] as [number, number])), new THREE.Vector3(1, 0, 0)), seams, { grad: 0.12 }));
 	const bc = o.batten ?? '#3a2a1e';
 	const br = Math.max(0.03, o.width * 0.008);
 	for (let r = 0; r < R; r += 2) {
+		// the yard at the head and the boom at the foot are spars, heavier than the battens between
+		const k = r === 0 || r === R - 1 ? 1.8 : 1;
 		for (let c = 0; c < C - 1; c++) {
 			const a = pt(r, c);
 			const b = pt(r, c + 1);
-			p.push(piece(rod(br, [a.x, a.y, a.z], [b.x, b.y, b.z], 4), bc, { grad: 0 }));
+			p.push(piece(rod(br * k, [a.x, a.y, a.z], [b.x, b.y, b.z], 5), bc, { grad: 0 }));
 		}
+	}
+	if (FINE && o.deck !== undefined) {
+		// the sheets: a line from each batten's after end, gathered to one block on the deck behind the sail
+		const aft = pt(0, C - 1);
+		const block: V3 = [aft.x * 0.5, o.deck + 0.4, aft.z - o.width * 0.12];
+		for (let r = 0; r < R; r += 2) {
+			const a = pt(r, C - 1);
+			p.push(piece(rod(0.012, [a.x, a.y, a.z], block, 3), '#6e5a40', { grad: 0 }));
+		}
+		// the halyard down the mast's forward side
+		const hy = pt(R - 1, 0);
+		p.push(piece(rod(0.014, [x0, hy.y + 0.2, o.z], [x0, o.deck + 0.5, o.z + 0.35], 3), '#6e5a40', { grad: 0 }));
 	}
 	const top = o.foot + o.height + (o.peak ?? 0);
 	const mr = o.mast ?? Math.max(0.06, o.width * 0.018);
@@ -261,6 +462,8 @@ function crew(p: Parts, list: [Role, Dress, number, number, number, number?, str
 
 /** Shrouds from a masthead to both rails. */
 function shrouds(p: Parts, z: number, top: number, b: number, deck: number): void {
+	// a junk's or a hanseon's mast stands in its partners without standing rigging: shown alone, it has none
+	if (FINE) return;
 	for (const s of [1, -1]) p.push(piece(rod(0.025, [0, top, z], [s * b, deck + 0.4, z - top * 0.12], 3), '#3a2a1e', { grad: 0 }));
 }
 
@@ -283,11 +486,14 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		castle(0, 7.6, 10, -11);
 		castle(1, 6.6, 8.2, -11.5);
 		castle(2, 5.2, 6, -12);
+		parapet(p, h, '#5a3a24', 0.36, 0.9);
+		fit(p, h, { wood: '#4a3020', wales: [0.25, 0.6, 0.95], masts: [2, 12], jars: 2, tiller: 5 });
+		if (FINE) oars(p, h, 12, 0.4, 0.86, 5.4, 1.9);
 		block(p, 5, 2.2, 6, 0, deckAt(h, 0.78), 9, '#6e4a30');
 		roof(p, 5.8, 6.8, 0.9, 0, deckAt(h, 0.78) + 2.2, 9, '#3e4248');
-		sail(p, { z: 2, foot: deckAt(h, 0.55) + 1.5, height: 15, width: 10, color: '#a8321f', battens: 8, peak: 1.2, trim: 0.25 });
-		sail(p, { z: 12, foot: deckAt(h, 0.85) + 1.4, height: 12, width: 8, color: '#a8321f', battens: 7, peak: 1, trim: 0.3 });
-		sail(p, { z: -15, foot: d + 10.6, height: 6.5, width: 6, color: '#a8321f', battens: 5, peak: 0.6, trim: 0.35 });
+		sail(p, { z: 2, foot: deckAt(h, 0.55) + 1.5, height: 15, width: 10, color: '#a8321f', battens: 8, peak: 1.2, trim: 0.25, deck: deckAt(h, 0.55) });
+		sail(p, { z: 12, foot: deckAt(h, 0.85) + 1.4, height: 12, width: 8, color: '#a8321f', battens: 7, peak: 1, trim: 0.3, deck: deckAt(h, 0.85) });
+		sail(p, { z: -15, foot: d + 10.6, height: 6.5, width: 6, color: '#a8321f', battens: 5, peak: 0.6, trim: 0.35, deck: d });
 		shrouds(p, 2, deckAt(h, 0.55) + 17.5, 4, deckAt(h, 0.55));
 		banner(p, 2.6, d + 10.2, -16.5, 6, '#d8452b');
 		banner(p, -2.6, d + 10.2, -16.5, 6, '#d8452b');
@@ -310,8 +516,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		const d = deckAt(h, 0.15);
 		block(p, 5, 2.6, 5.5, 0, d, -8, windows('#7a4e30', '#2a1a10', d, 2.6));
 		roof(p, 5.8, 6.3, 1, 0, d + 2.6, -8, '#3e4248');
-		sail(p, { z: 1.5, foot: deckAt(h, 0.56) + 1.3, height: 11, width: 7.5, color: '#a8321f', battens: 7, peak: 0.9 });
-		sail(p, { z: 8.5, foot: deckAt(h, 0.85) + 1.2, height: 8, width: 5.6, color: '#a8321f', battens: 5, peak: 0.7, trim: 0.36 });
+		parapet(p, h, '#5a3a24', 0.3, 0.9);
+		fit(p, h, { wood: '#4a3020', wales: [0.25, 0.65], masts: [1.5, 8.5] });
+		sail(p, { z: 1.5, foot: deckAt(h, 0.56) + 1.3, height: 11, width: 7.5, color: '#a8321f', battens: 7, peak: 0.9, deck: deckAt(h, 0.56) });
+		sail(p, { z: 8.5, foot: deckAt(h, 0.85) + 1.2, height: 8, width: 5.6, color: '#a8321f', battens: 5, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.85) });
 		shrouds(p, 1.5, deckAt(h, 0.56) + 13, 2.8, deckAt(h, 0.56));
 		banner(p, 0, d + 3.6, -10.5, 5, '#d8452b');
 		crew(p, [
@@ -330,10 +538,12 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		roof(p, 6.2, 6.8, 0.9, 0, d + 2.4, -8.4, '#4a4440');
 		block(p, 4.2, 2, 4.4, 0, d + 3.3, -8.8, windows('#a0683e', '#3a2414', d + 3.3, 2));
 		roof(p, 5, 5.2, 0.8, 0, d + 5.3, -8.8, '#4a4440');
+		shields(p, h, ['#7a1a14', '#2a2420'], 0.3, 0.78);
+		fit(p, h, { wood: '#5a3820', wales: [0.15, 0.95], masts: [0.5, 7.5, -4.6] });
 		oars(p, h, 10, 0.24, 0.82, 4.2);
-		sail(p, { z: 0.5, foot: deckAt(h, 0.52) + 1.2, height: 10.5, width: 7, color: '#efe6d2', battens: 8, peak: 1 });
-		sail(p, { z: 7.5, foot: deckAt(h, 0.8) + 1.1, height: 7.5, width: 5.2, color: '#efe6d2', battens: 6, peak: 0.7, trim: 0.36 });
-		sail(p, { z: -4.6, foot: d + 2.6, height: 5.6, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.6, trim: 0.5 });
+		sail(p, { z: 0.5, foot: deckAt(h, 0.52) + 1.2, height: 10.5, width: 7, color: '#efe6d2', battens: 8, peak: 1, deck: deckAt(h, 0.52) });
+		sail(p, { z: 7.5, foot: deckAt(h, 0.8) + 1.1, height: 7.5, width: 5.2, color: '#efe6d2', battens: 6, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.8) });
+		sail(p, { z: -4.6, foot: d + 2.6, height: 5.6, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.6, trim: 0.5, deck: d });
 		shrouds(p, 0.5, deckAt(h, 0.52) + 12.5, 2.8, deckAt(h, 0.52));
 		banner(p, 1.6, d + 5.8, -11.4, 4.2, '#C30000');
 		banner(p, -1.6, d + 5.8, -11.4, 3.6, '#C30000');
@@ -351,8 +561,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		block(p, 3.6, 1.6, 4.2, 0, deckAt(h, 0.36), -3, '#b08458');
 		roof(p, 4.2, 4.8, 0.7, 0, deckAt(h, 0.36) + 1.6, -3, '#6c6a64');
-		sail(p, { z: 2.2, foot: deckAt(h, 0.6) + 1, height: 8.6, width: 6.4, color: '#efe6d2', battens: 4, peak: 0.3, fore: 0.45 });
-		sail(p, { z: -6.4, foot: deckAt(h, 0.2) + 1, height: 5.8, width: 4.2, color: '#efe6d2', battens: 3, peak: 0.3, fore: 0.45, trim: 0.4 });
+		fit(p, h, { wood: '#6a4a2c', masts: [2.2, -6.4] });
+		if (FINE) pennant(p, 0, deckAt(h, 0.6) + 10, 2.2, 2.6, '#2A5FB8');
+		sail(p, { z: 2.2, foot: deckAt(h, 0.6) + 1, height: 8.6, width: 6.4, color: '#efe6d2', battens: 4, peak: 0.3, fore: 0.45, deck: deckAt(h, 0.6) });
+		sail(p, { z: -6.4, foot: deckAt(h, 0.2) + 1, height: 5.8, width: 4.2, color: '#efe6d2', battens: 3, peak: 0.3, fore: 0.45, trim: 0.4, deck: deckAt(h, 0.2) });
 		banner(p, 0, sheer(h, 0.02), -10.2, 3.4, '#2A5FB8');
 		crew(p, [
 			['man', 'silla', 1.6, deckAt(h, 0.55), 1, 1.57],
@@ -368,9 +580,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		block(p, 2.8, 1.5, 3, 0, deckAt(h, 0.14), -6, '#c09050');
 		roof(p, 3.4, 3.6, 0.7, 0, deckAt(h, 0.14) + 1.5, -6, '#6c6a64');
 		block(p, 2.4, 0.5, 2.6, 0, deckAt(h, 0.93), 7.6, '#b88a48');
-		sail(p, { z: 1, foot: deckAt(h, 0.55) + 1, height: 9, width: 6.6, color: '#efe6d2', battens: 7, peak: 0.8 });
-		sail(p, { z: 7.2, foot: deckAt(h, 0.9) + 0.9, height: 4.4, width: 1.6, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1 });
-		sail(p, { z: -7.4, foot: deckAt(h, 0.1) + 1.7, height: 4.2, width: 1.5, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1 });
+		fit(p, h, { wood: '#7a5428', masts: [1], anchor: false });
+		sail(p, { z: 1, foot: deckAt(h, 0.55) + 1, height: 9, width: 6.6, color: '#efe6d2', battens: 7, peak: 0.8, deck: deckAt(h, 0.55) });
+		sail(p, { z: 7.2, foot: deckAt(h, 0.9) + 0.9, height: 4.4, width: 1.6, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.9) });
+		sail(p, { z: -7.4, foot: deckAt(h, 0.1) + 1.7, height: 4.2, width: 1.5, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.1) });
 		pennant(p, 0, deckAt(h, 0.55) + 10.6, 1, 3.6, '#e2bd4e');
 		banner(p, 0, sheer(h, 0.03), -8.6, 3, '#d9b13a');
 		crew(p, [
@@ -401,8 +614,23 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		block(p, 2, 1.2, 2.2, 0, deckAt(h, 0.12), -5.3, '#8a5a3a');
 		roof(p, 2.6, 2.8, 0.5, 0, deckAt(h, 0.12) + 1.2, -5.3, '#6a4a30');
+		fit(p, h, { wood: '#8a5a3a', wales: [0.35], beams: 0, masts: [], anchor: false, tiller: 2 });
+		if (FINE) {
+			// the tall end boards that rise off bow and stern, as the ship haniwa of the Kofun age show them
+			for (const [u, z, lean] of [[1, h.L / 2 + h.bowRake * 0.6, 0.35], [0, -h.L / 2 - h.sternRake * 0.6, -0.3]] as const) {
+				const y0 = sheer(h, u) - 0.4;
+				const g = new THREE.BoxGeometry(h.B * 0.42, 1.5, 0.09);
+				g.rotateX(lean);
+				g.translate(0, y0 + 0.75, z);
+				p.push(piece(g, '#efe9de', { grad: 0.1 }));
+				const band = new THREE.BoxGeometry(h.B * 0.44, 0.14, 0.11);
+				band.rotateX(lean);
+				band.translate(0, y0 + 1.35, z + Math.sin(lean) * 0.6);
+				p.push(piece(band, '#b3262e', { grad: 0 }));
+			}
+		}
 		oars(p, h, 6, 0.3, 0.8, 2.4);
-		sail(p, { z: 2.6, foot: deckAt(h, 0.67) + 0.9, height: 6.4, width: 4.6, color: '#ead79a', battens: 5, peak: 0.6, trim: 0.4 });
+		sail(p, { z: 2.6, foot: deckAt(h, 0.67) + 0.9, height: 6.4, width: 4.6, color: '#ead79a', battens: 5, peak: 0.6, trim: 0.4, deck: deckAt(h, 0.67) });
 		p.push(piece(rod(0.07, [0, deckAt(h, 0.22), -3.6], [0, deckAt(h, 0.22) + 6, -3.6], 5), '#5a3b26'));
 		banner(p, 0, deckAt(h, 0.05) + 1.2, -6.6, 2.6, '#c8322e');
 		const rowers: [Role, Dress, number, number, number, number?, string?][] = [];
@@ -416,7 +644,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	if (kind === 'tamla') {
 		const h : HullSpec = { L: 10, B: 2.8, D: 1.1, draft: 0.7, sheerBow: 0.7, sheerStern: 0.5, bowW: 0.45, sternW: 0.72, bowRake: 0.9, sternRake: 0.5, bulwark: 0.55, deck: '#d2aa6a', rail: '#7a5428', paint: strakes('#c99a52', '#9a6e34', { L: 10, strake: 0.36 }) };
 		hull(p, h);
-		sail(p, { z: 0.8, foot: deckAt(h, 0.56) + 0.7, height: 5, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.5, fore: 0.25 });
+		sail(p, { z: 0.8, foot: deckAt(h, 0.56) + 0.7, height: 5, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.5, fore: 0.25, deck: deckAt(h, 0.56) });
+		fit(p, h, { wood: '#7a5428', wales: [0.4], beams: 3, masts: [0.8], jars: 1, tiller: 1.6 });
 		banner(p, 0, sheer(h, 0.04), -4.7, 1.8, '#E07030');
 		crew(p, [
 			['man', 'tamla', 0.6, deckAt(h, 0.3), -2, 1.2],
@@ -430,8 +659,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		hull(p, h);
 		block(p, 3.2, 1.8, 3.6, 0, deckAt(h, 0.15), -5.5, windows('#a3231e', '#d4a640', deckAt(h, 0.15), 1.8));
 		roof(p, 3.8, 4.2, 0.8, 0, deckAt(h, 0.15) + 1.8, -5.5, '#7a1a16');
-		sail(p, { z: 1.4, foot: deckAt(h, 0.58) + 1, height: 9.4, width: 7, color: '#b01e1e', battens: 7, peak: 0.9 });
-		sail(p, { z: -7.6, foot: deckAt(h, 0.08) + 2, height: 3.6, width: 2.6, color: '#b01e1e', battens: 3, peak: 0.4, trim: 0.45 });
+		fit(p, h, { wood: '#5a2a1a', masts: [1.4, -7.6] });
+		if (FINE) banner(p, 0, sheer(h, 0.02), -8.8, 3.2, '#c01818');
+		sail(p, { z: 1.4, foot: deckAt(h, 0.58) + 1, height: 9.4, width: 7, color: '#b01e1e', battens: 7, peak: 0.9, deck: deckAt(h, 0.58) });
+		sail(p, { z: -7.6, foot: deckAt(h, 0.08) + 2, height: 3.6, width: 2.6, color: '#b01e1e', battens: 3, peak: 0.4, trim: 0.45, deck: deckAt(h, 0.08) });
 		return { parts: p, L: 18, B: 4.4, draft: 1, bob: 0.08 };
 	}
 	if (kind === 'ferry') {
@@ -464,6 +695,15 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		p.push(piece(rod(r * 0.92, [x, 0.05, 1.4], [x * 0.85, 0.5, 2.6], 7), i % 2 ? '#8a6a44' : '#9a7a50', { grad: 0.2 }));
 	}
 	for (const z of [-1.8, 0, 1.2]) p.push(piece(rod(0.04, [-1.25, 0.2, z], [1.25, 0.2, z], 4), '#5a3c24', { grad: 0 }));
+	if (FINE) {
+		// the yokes (멍에) pegged across the logs, a plank deck (덕판) at the stern, and the sculling oar (노) over the stern
+		for (const z of [-2.1, -0.9, 0.5]) p.push(piece(rod(0.07, [-1.3, 0.24, z], [1.3, 0.24, z], 6), '#6a4a2c', { grad: 0.1 }));
+		const deck = new THREE.BoxGeometry(1.6, 0.06, 0.9);
+		deck.translate(0, 0.3, -1.9);
+		p.push(piece(deck, '#a88a5c', { grad: 0 }));
+		p.push(piece(rod(0.04, [0.3, 0.6, -2.3], [0.5, -0.25, -4.2], 5), '#7a5236', { grad: 0 }));
+		p.push(piece(blob(0.04, 0.18, 0.45, 0.5, -0.3, -4.3, 6), '#7a5236', { grad: 0 }));
+	}
 	sail(p, { z: 0.4, foot: 1, height: 2.6, width: 1.8, color: '#c9ad74', batten: '#7a5a34', battens: 3, peak: 0.2, fore: 0.4, billow: 0.12 });
 	crew(p, [
 		['man', 'tamla', 0.4, 0.18, -1.6, 0.4, '#e8dfcb'],
@@ -479,8 +719,14 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
  * down on its bottom (its keel at y 0), its length along x. `u` drives the flags; the oars rest unless
  * `row` is set.
  */
-export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row?: boolean } = {}): THREE.Group {
-	const def = buildBoat(kind, dress);
+export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row?: boolean; afloat?: boolean } = {}): THREE.Group {
+	FINE = true;
+	let def: BoatDef;
+	try {
+		def = buildBoat(kind, dress);
+	} finally {
+		FINE = false;
+	}
 	const geo = merge(def.parts);
 	const n = geo.attributes.position.count;
 	const folk = new Float32Array(n * 4);
@@ -496,8 +742,10 @@ export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row
 	const g = new THREE.Group();
 	// the fleets sail along z; a hall's rows run along x
 	mesh.rotation.y = Math.PI / 2;
-	mesh.position.y = -box.min.y;
+	// set down on its bottom; afloat, its waterline (the hull's own y 0) is the group's origin
+	mesh.position.y = o.afloat ? 0 : -box.min.y;
 	g.add(mesh);
+	g.userData.draft = def.draft;
 	return g;
 }
 

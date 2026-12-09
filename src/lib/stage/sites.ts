@@ -565,12 +565,12 @@ export const STAGE_SITES: StageSite[] = [
 		timeless: true,
 		basis: {
 			kind: 'mixed',
-			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
 		},
 		en: 'Vehicles',
 		ko: '탈것',
 		hall: { en: 'Vehicles', ko: '탈것', no: 'V' },
-		place: 'A boat shed of a hall: the gods’ vehicles and every kingdom’s ships on timber cradles, at true size',
+		place: 'A broad river under open sky: every kingdom’s ships afloat at true size, the gods’ vehicles at the far side',
 		years: 'The founding myths through 676',
 		refs: [
 			{ src: '/obj_haemosu_chariot.png', caption: 'Haemosu’s Five-Dragon Chariot (오룡거)' },
@@ -585,9 +585,9 @@ export const STAGE_SITES: StageSite[] = [
 		facts: [
 			'Everything here stands at true size, so the sizes argue with each other: the Tang tower ship is 35 m and its castle rises 12 m over the deck; the Yamato boat beside it is 15 m with a rail at a rower’s knee. That difference is the battle of the White River in 663.',
 			'The ships of Samhan are flat-bottomed: no keel, a broad floor that sits upright on a tidal flat when the sea goes out, the ends cut square. Every Korean hull ever dug up is built so, from the 8th-century Yeongheungdo wreck to the Goryeo cargo ships.',
-			'At the back stand the gods’ vehicles: Haemosu’s gold chariot with its five empty saddles, and Bari’s dragon boat, which turns land and sky to water under it.'
+			'Across the river ride the gods’ vehicles: Haemosu’s gold chariot, the car alone, in the air over the water, and Bari’s dragon boat, which turns land and sky to water under it.'
 		],
-		eras: [{ year: 600, en: 'The shed', ko: '배 창고' }]
+		eras: [{ year: 600, en: 'The river', ko: '강' }]
 	},
 	{
 		id: 'flowers',
