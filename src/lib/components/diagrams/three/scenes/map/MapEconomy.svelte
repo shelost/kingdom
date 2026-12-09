@@ -354,6 +354,8 @@
 	const ringGeo = new THREE.TorusGeometry(1.05, 0.05, 6, 40).rotateX(Math.PI / 2).translate(0, 0.05, 0);
 
 	const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, transparent: true });
+	/* the floating resource models, a little brighter than the ground's light so each reads clearly from far off */
+	const iconMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05, color: new THREE.Color(1.3, 1.3, 1.3), transparent: true });
 	const goldMat = new THREE.MeshBasicMaterial({ color: '#f2c94c', transparent: true, opacity: 0.95, toneMapped: false });
 	const sailMats = new Map<string, THREE.MeshStandardMaterial>();
 	const sailMat = (hex: string) => {
@@ -373,6 +375,7 @@
 		sailGeo.dispose();
 		ringGeo.dispose();
 		bodyMat.dispose();
+		iconMat.dispose();
 		goldMat.dispose();
 		sailMats.forEach((m) => m.dispose());
 		hallGeo.dispose();
@@ -410,20 +413,20 @@
 
 {#each hubs as h (h.id)}
 	{@const ph = seed(h.id) * Math.PI * 2}
-	{@const k = h.signature ? 1.35 : 1}
-	{@const lift = 1.6 + Math.sin(t * 1.2 + ph) * 0.12}
+	{@const k = h.signature ? 1.6 : 1.3}
+	{@const lift = 2.4 + Math.sin(t * 1.2 + ph) * 0.12}
 	{@const color = RESOURCE[h.kind].color}
 	<T.Group position={h.at} scale={size * k}>
 		<!-- a glow on the ground and a stalk up to the floating tile, so the hex reads as standing over its place -->
 		<T.Mesh geometry={glowGeo} material={glowMat(color, 0.9)} position.y={0.03} scale={2.6} renderOrder={5} />
 		<T.Mesh geometry={stemGeo} material={stemMat(color)} scale.y={lift} renderOrder={5} />
 		<T.Group position.y={lift} rotation.y={(seed(h.id) - 0.5) * 0.8}>
-			<T.Mesh geometry={tileGeo[h.kind]} material={bodyMat} renderOrder={5} />
+			<T.Mesh geometry={tileGeo[h.kind]} material={iconMat} renderOrder={5} />
 			<T.Mesh geometry={glowGeo} material={glowMat(color, 0.55)} position.y={0.13} scale={2.3} renderOrder={5} />
 			{#if h.signature}
 				<T.Mesh geometry={rimGeo} material={goldMat} renderOrder={5} />
 			{/if}
-			<T.Mesh geometry={modelGeo[h.kind]} material={bodyMat} position.y={0.14} rotation.y={t * 0.6 + ph} scale={1.3} renderOrder={5} />
+			<T.Mesh geometry={modelGeo[h.kind]} material={iconMat} position.y={0.14} rotation.y={t * 0.6 + ph} scale={1.6} renderOrder={5} />
 		</T.Group>
 	</T.Group>
 {/each}

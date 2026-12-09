@@ -39,7 +39,7 @@
 	 * Transparent (at full opacity) so they draw in the same pass as the close relief, which paints
 	 * without a depth test: an opaque figure would be drawn first and painted over (the forts do the same).
 	 */
-	const bodyMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true });
+	const bodyMat = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#2a2a2a', transparent: true });
 	const headMat = new THREE.MeshLambertMaterial({ color: '#f1c27d', transparent: true });
 	onDestroy(() => {
 		body.dispose();

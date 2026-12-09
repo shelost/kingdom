@@ -9,7 +9,7 @@
 	import { BufferAttribute, BufferGeometry, Color, DoubleSide, ShaderMaterial } from 'three';
 	import { onDestroy } from 'svelte';
 
-	type Tint = 'battle' | 'marsh' | 'ford' | 'shore' | 'farm';
+	type Tint = 'battle' | 'marsh' | 'ford' | 'shore' | 'farm' | 'farmgreat';
 	let {
 		areas,
 		strips = [],
@@ -34,7 +34,9 @@
 		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
 		shore: { color: '#3cc0c0', alpha: 0.4, hatch: 0 },
 		/* the great farmlands: ripe-field gold, ruled in rows */
-		farm: { color: '#e8c43a', alpha: 0.42, hatch: 0.45 }
+		farm: { color: '#d9c23a', alpha: 0.55, hatch: 0.5 },
+		/* the great plains (Gimje, Nonsan, Hanbat, Naju, Pyongyang, Jaeryeong, Liaodong): a riper, stronger gold */
+		farmgreat: { color: '#f2b51c', alpha: 0.72, hatch: 0.6 }
 	};
 
 	const mats = new Map<Tint, ShaderMaterial>();

@@ -16,7 +16,7 @@
 	import MapSearch, { type MapFind } from '$lib/components/MapSearch.svelte';
 	import { FORT_IDS, PASSES, PLACE_GEO } from '$lib/mapFeatures';
 	import { DEFENCE_COLOR, DEFENCE_LINES } from '$lib/defenceLines';
-	import { CRAFTS, HUBS, PORTS, RESOURCE } from '$lib/economy';
+	import { CRAFTS, FARMLANDS, HUBS, PORTS, RESOURCE } from '$lib/economy';
 	import { WOODS } from '$lib/woods';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
@@ -245,6 +245,8 @@
 			out.push({ key: `port:${p.id}`, en: p.en, ko: p.ko, kind: { en: 'Port', ko: '항구', icon: 'anchor' }, lon: p.lon, lat: p.lat, k: 9, then: () => (economic.ports = true) });
 		for (const h of HUBS)
 			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'hexagon' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
+		for (const f of FARMLANDS)
+			out.push({ key: `farm:${f.id}`, en: f.en, ko: f.ko, also: f.id === 'hanbat' ? ['Daejeon', '대전', '大田', 'big field'] : ['fields', 'farmland'], kind: { en: 'Farmland', ko: '들', icon: 'grass' }, color: '#f2c94c', lon: f.discs[0][0], lat: f.discs[0][1], k: 9, then: () => (economic.hubs = true) });
 		for (const c of CRAFTS)
 			out.push({ key: `craft:${c.id}`, en: c.en, ko: c.ko, also: ['workshop', 'crafting hub'], kind: { en: 'Crafting hub', ko: '공방', icon: 'construction' }, color: '#ffb347', lon: c.lon, lat: c.lat, k: 9, then: () => (economic.hubs = true) });
 		for (const w of WOODS)

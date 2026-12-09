@@ -441,7 +441,7 @@
 		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
-		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number } = {}) => {
+		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number; quiet?: boolean } = {}) => {
 			if (at && keep.has(id)) spots.push({ id, at, ...o });
 		};
 		const at = (lon: number, lat: number, east = 0, south = 0, up = 0) => {
@@ -468,7 +468,7 @@
 		put('yuhwa', at(125.4, 40.4, 0, h * 0.06));
 		put('wihye', at(125.4, 40.4, h * 0.34, -h * 0.02));
 		/* the bear woman on the mountain of the descent, a step down its south slope from the summit's name */
-		put('ungnyeo', at(128.0775, 42.0063, -h * 0.3, h * 0.2));
+		put('ungnyeo', at(128.0775, 42.0063, -h * 0.3, h * 0.2), { quiet: true });
 		/* in Samhan the seas are wide enough for the kings to stand out in them; farther out, a god's width off the coast */
 		const off = scope === 'samhan' ? 0.25 : 0.7;
 		put('dragonking', wading(129.9, 37.2, h * off));
@@ -476,25 +476,26 @@
 		/* the giant who made Jeju, wading off its south-west shore so the island itself stays in view */
 		put('sulmun', wading(126.1, 33.22, 0));
 		/* Jeonggyeon Moju on Gayasan's summit, Sangwangbong */
-		put('jeonggyeon', at(128.1208, 35.8231));
+		put('jeonggyeon', at(128.1208, 35.8231), { quiet: true });
 		/*
+		 * (Heewon, 2026-12-09: a god on a named mountain needs no name of its own; `quiet` drops it.)
 		 * Each of the three goddesses on her own mountain (Samguk Sagi's three great rites: Narim in the
 		 * capital, Golhwa at Yeongcheon, Hyeollye toward Cheongdo); on the Ecumene, Narim alone for the three.
 		 */
 		if (scope === 'samhan') {
-			put('narim', at(129.2386, 35.8325), { scale: LOCAL });
-			put('golhwa', at(128.943, 35.958), { scale: LOCAL });
-			put('hyulle', at(128.78, 35.68), { scale: LOCAL });
+			put('narim', at(129.2386, 35.8325), { scale: LOCAL, quiet: true });
+			put('golhwa', at(128.943, 35.958), { scale: LOCAL, quiet: true });
+			put('hyulle', at(128.78, 35.68), { scale: LOCAL, quiet: true });
 		} else put('narim', atPlace('steam_cavern'));
 		/* Talhae on Mt. Toham: buried there, he became the mountain's god, the god of the Eastern Peak (Samguk Yusa) */
-		put('talhae', at(129.3452, 35.8018), { scale: LOCAL });
+		put('talhae', at(129.3452, 35.8018), { scale: LOCAL, quiet: true });
 		/* the Five Maidens on their mesa: the yellow maiden in the middle, each sister toward her own quarter */
 		const [mx, my] = [125.4142, 41.3268];
-		put('hwangnyeo', at(mx, my, 0, 0), { scale: LOCAL });
-		put('cheongnyeo', at(mx, my, h * 0.3, -h * 0.02), { scale: LOCAL });
-		put('jeongnyeo', at(mx, my, h * 0.02, h * 0.26), { scale: LOCAL });
-		put('baengnyeo', at(mx, my, -h * 0.3, h * 0.02), { scale: LOCAL });
-		put('heungnyeo', at(mx, my, -h * 0.02, -h * 0.26), { scale: LOCAL });
+		put('hwangnyeo', at(mx, my, 0, 0), { scale: LOCAL, quiet: true });
+		put('cheongnyeo', at(mx, my, h * 0.3, -h * 0.02), { scale: LOCAL, quiet: true });
+		put('jeongnyeo', at(mx, my, h * 0.02, h * 0.26), { scale: LOCAL, quiet: true });
+		put('baengnyeo', at(mx, my, -h * 0.3, h * 0.02), { scale: LOCAL, quiet: true });
+		put('heungnyeo', at(mx, my, -h * 0.02, -h * 0.26), { scale: LOCAL, quiet: true });
 		return { spots, height };
 	});
 	const anyGods = $derived(godSpots ?? earthGods);
@@ -922,6 +923,8 @@
 	const MARK_POOL = [...MAP_MARKERS, ...Object.values(PLACES).filter((p) => p.offMap && p.kind !== 'room' && p.id in PLACE_GEO && (SUB_SITE_IDS.has(p.id) || PORT_IDS.has(p.id) || FORT_IDS.has(p.id)))];
 	/** What a place's mark looks like: a triangle for a mountain, a castle for a fortress, an anchor for a port. */
 	type Mark = 'city' | 'mountain' | 'fort' | 'port' | 'site' | 'river';
+	/** A fort's label drops the word: the icon already says it (Heewon, 2026-12-09). */
+	const unFort = (n: string) => n.replace(/\s+(Fortress|Fort)$/i, '').replace(/^(Fortress|Fort) of\s+/i, '');
 	function markOf(p: Place): Mark {
 		if (p.kind === 'river') return 'river';
 		if (FORT_IDS.has(p.id)) return 'fort';
@@ -1169,7 +1172,8 @@
 			if (scope === 'samhan' && !inSheet(...project(f.lon, f.lat))) continue;
 			const [sx, sy] = cosmosProject(f.lon, f.lat);
 			const [wx, wz] = toMapWorld(sx, sy);
-			out.push({ at: [wx, untrack(() => standOn(wx, wz)), wz], color: mapColor(f.polity as PolityId, 'near') });
+			/* a deeper shade of the realm's colour than its wash, so the figures stand out on their own land (Heewon, 2026-12-09) */
+			out.push({ at: [wx, untrack(() => standOn(wx, wz)), wz], color: shadeHex(mapColor(f.polity as PolityId, 'near'), -0.38) });
 		}
 		return out;
 	});
@@ -1238,7 +1242,18 @@
 				if (d < bd) (bd = d), (best = c);
 			}
 			if (!best || bd < 0.02) continue;
-			out.push({ key: `${h.id}>${best.id}`, pts: alongGround([[h.lon, h.lat], [best.lon, best.lat]], fitWidth * 0.0015, true), color: h.color });
+			/* an arc through the air from the floating sign down to the workshop (Heewon, 2026-12-09), high as a share of its length */
+			const [a, b] = [h.at, best.at];
+			const top = a[1] + econSize * 2.4 * (h.signature ? 1.6 : 1.3);
+			const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
+			const N = 32;
+			const pts: Vec3[] = [];
+			for (let i = 0; i <= N; i++) {
+				const t = i / N;
+				const base = top + (b[1] + econSize * 0.6 - top) * t;
+				pts.push([a[0] + (b[0] - a[0]) * t, base + Math.sin(Math.PI * t) * span * 0.28, a[2] + (b[2] - a[2]) * t]);
+			}
+			out.push({ key: `${h.id}>${best.id}`, pts, color: h.color });
 		}
 		return out;
 	});
@@ -1251,9 +1266,15 @@
 			f.discs.map(([lon, lat, r], i) => {
 				const [wx, wz] = toMapWorld(...cosmosProject(lon, lat));
 				const [ex] = toMapWorld(...cosmosProject(lon, lat).map((v, j) => (j ? v : v + r * km)) as [number, number]);
-				return { key: `farm:${f.id}:${i}`, c: [wx, wz] as [number, number], r: Math.abs(ex - wx), tint: 'farm' as const };
+				return { key: `farm:${f.id}:${i}`, c: [wx, wz] as [number, number], r: Math.abs(ex - wx), tint: f.great ? ('farmgreat' as const) : ('farm' as const) };
 			})
 		);
+	});
+	/** Each farmland's name, on its first disc: a wheat-gold pill. */
+	const farmNames = $derived.by(() => {
+		if (!farms.length) return [];
+		setFishEye(fish);
+		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).map((f) => ({ ...f, at: econAt(f.discs[0][0], f.discs[0][1]) }));
 	});
 	const ports = $derived.by(() => {
 		if (!layersOn || !economic?.ports) return [];
@@ -1641,9 +1662,9 @@
 		if (scope === 'world' || scope === 'cosmos') return 1;
 		const fit = cameraBox(scope, false);
 		/* Heewon, 2026-12-09: "the mountains should also not change this much based on zoom level". The close
-		   ground keeps at least three-quarters of the wide one's height; the ranges' raised body (worldRelief's
+		   ground keeps at least nine-tenths of the wide one's height (asked again the same day); the ranges' raised body (worldRelief's
 		   massif) keeps the close hills from standing as spikes instead. */
-		return 0.75 + 0.25 * Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.5);
+		return 0.9 + 0.1 * Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.5);
 	}
 	/**
 	 * The land as a thin slab over the sea (Heewon, 2026-12-09: the close view's "thin slice of terrain above
@@ -1868,8 +1889,9 @@
 		if (closeLabels) for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 0);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
 		if (closeLabels) for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
-		if (hubNames) for (const h of hubs) pin(over(h.at, h.signature ? 3.6 : 2.8), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, h.signature ? 0 : 1);
-		for (const c of crafts) pin(over(c.at, 2), `craft:${c.id}`, (ko ? c.ko : c.en).length * 6.8 + 30, 30, -1);
+		if (hubNames) for (const h of hubs) pin(over(h.at, -0.5), `hub:${h.id}`, (ko ? h.ko : h.en).length * 6.4 + 30, 20, h.signature ? 0 : 1);
+		for (const f of farmNames) pin(f.at, `farm:${f.id}`, (ko ? f.ko : f.en).length * 6.4 + 26, 18, f.id === 'hanbat' ? 0 : f.great ? 2 : 3);
+		for (const c of crafts) pin(over(c.at, -0.5), `craft:${c.id}`, (ko ? c.ko : c.en).length * 6.8 + 30, 20, -1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1956,17 +1978,22 @@
 	<MapAreas areas={farms} ground={areaGround} up={fitWidth * 0.0005} />
 {/if}
 {#each flows as f (f.key)}
-	<MapLine points={f.pts} radius={lineW(0.0012)} color={f.color} edge={kit.palette.light ? '#3a2c12' : '#1a1408'} dash={lineW(0.006)} duty={0.5} flow={1.4} />
+	<!-- like the sea roads: a soft halo, a bright thread, and pulses running from the source to the workshop -->
+	<MapLine points={f.pts} radius={lineW(0.006)} color={f.color} opacity={kit.palette.light ? 0.45 : 0.22} glow additive={!kit.palette.light} />
+	<MapLine points={f.pts} radius={lineW(0.0017)} color={kit.palette.light ? shadeHex(f.color, -0.3) : f.color} opacity={0.85} glow />
+	<MapLine points={f.pts} radius={lineW(0.0028)} color={kit.palette.light ? shadeHex(f.color, -0.12) : shadeHex(f.color, 0.35)} dash={lineW(0.09)} duty={0.25} flow={1.2} glow additive={!kit.palette.light} />
 {/each}
 {#if hubs.length || ports.length || crafts.length}
 	<MapEconomy {hubs} {ports} {crafts} size={econSize} />
 {/if}
+{#each farmNames as f (f.id)}
+	<KitLabel at={f.at} tone="note" size="xs" moveDelay={0} show={labels && (f.great || closeLabels) && room.has(`farm:${f.id}`)} title={`${ko ? f.ko : f.en}\n\n${f.note}`}>
+		<span class="farm-name" class:great={f.great} class:hanbat={f.id === 'hanbat'}><span class="material-symbols-outlined" aria-hidden="true">grass</span>{ko ? f.ko : f.en}{#if f.id === 'hanbat'}<small>{ko ? '큰 밭' : 'the big field'}</small>{/if}</span>
+	</KitLabel>
+{/each}
 {#each crafts as c (c.id)}
-	<KitLabel at={over(c.at, 2)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`craft:${c.id}`)} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
-		<span class="hub-chip craft-chip" style:--hc={c.color}>
-			<span class="hub-name"><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
-			<span class="hub-kind">{ko ? '공방' : 'Crafting hub'}</span>
-		</span>
+	<KitLabel at={c.at} drop tone="note" size="xs" moveDelay={0} show={labels && room.has(`craft:${c.id}`)} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
+		<span class="craft-chip" style:--hc={c.color}><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
 	</KitLabel>
 {/each}
 {#each ports as p (p.id)}
@@ -1983,11 +2010,9 @@
 	</KitLabel>
 {/each}
 {#each hubs as h (h.id)}
-	<KitLabel at={over(h.at, h.signature ? 3.6 : 2.8)} tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
-		<span class="hub-chip" class:signature={h.signature} style:--hc={h.color}>
-			<span class="hub-name"><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star" title={ko ? '대표 자원' : 'Signature resource'}>★</b>{/if}</span>
-			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
-		</span>
+	<!-- a pill under the floating sign, never over it: the source's name alone, in its resource's colour (Heewon, 2026-12-09) -->
+	<KitLabel at={h.at} drop tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en} · ${ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}\n\n${h.note}`}>
+		<span class="hub-chip" class:signature={h.signature} style:--hc={h.color}><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star">★</b>{/if}</span>
 	</KitLabel>
 {/each}
 {#if forts.length || lineForts.length}
@@ -1996,7 +2021,7 @@
 {#each lineForts as f (f.id)}
 	{#if labels}
 		<KitLabel at={[f.at[0], f.at[1] + fortSize * 0.9, f.at[2]]} tone="note" size="xs" moveDelay={0} show={closeLabels} title={`${ko ? f.ko : f.en}\n\n${f.note}${f.sure === 'invention' ? '\n\n(The name is later; the border is old.)' : ''}`}>
-			<span class="line-fort" style:--dc={f.color}>{ko ? f.ko : f.en}</span>
+			<span class="line-fort" style:--dc={f.color}><i></i>{unFort(ko ? f.ko : f.en)}</span>
 		</KitLabel>
 	{/if}
 {/each}
@@ -2139,7 +2164,7 @@
 			{:else}
 				{@const cap = capitalIn(p.id, year)}
 				{@const second = !cap && secondCapitalIn(p.id, year)}
-				<span class={['place', mark, mark === 'fort' && military?.forts ? `rank${rank}` : '', { capital: cap, second, back: stepsBack(mark, cap || second) }]}><i></i>{name}</span>
+				<span class={['place', mark, mark === 'fort' && military?.forts ? `rank${rank}` : '', { capital: cap, second, back: stepsBack(mark, cap || second) }]}><i></i>{mark === 'fort' ? unFort(name) : name}</span>
 			{/if}
 		</KitLabel>
 	{/if}
@@ -2702,36 +2727,31 @@
 		:global(html[data-theme='light']) & {
 			color: #7a2414;
 		}
-		/* a fortress a war turned on: a lacquer-red plaque with a gilt rim, larger than any town's name */
+		/* with Military on, every fort is one small red pill with the fort icon (Heewon, 2026-12-09: the red, at the small size);
+		   the forts a war turned on get a gilt rim */
 		&.rank1,
-		:global(html[data-theme='light']) &.rank1 {
-			padding: 0.2em 0.62em 0.26em 0.48em;
-			border-radius: 3px;
-			background: linear-gradient(#7a2114, #4c130b);
-			color: #fff3e6;
-			font-size: 1.2em;
-			font-weight: 750;
-			letter-spacing: 0.06em;
+		&.rank2,
+		&.rank3,
+		:global(html[data-theme='light']) &.rank1,
+		:global(html[data-theme='light']) &.rank2,
+		:global(html[data-theme='light']) &.rank3 {
+			padding: 0.08em 0.48em 0.12em 0.36em;
+			border-radius: 999px;
+			background: rgb(122 33 20 / 0.92);
+			color: #fff0e4;
+			font-variant: normal;
+			letter-spacing: 0.02em;
 			text-shadow: none;
-			box-shadow: 0 0 0 1px #d9a35a, 0 2px 8px rgb(0 0 0 / 0.55);
+			box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
 			& i {
-				background: #ffd27a;
+				background: #ffd2a6;
 				filter: none;
 			}
 		}
-		/* one the record names in a campaign: a smaller plaque */
-		&.rank2,
-		:global(html[data-theme='light']) &.rank2 {
-			padding: 0.12em 0.5em 0.16em 0.4em;
-			border-radius: 3px;
-			background: rgb(76 19 11 / 0.84);
-			color: #ffe8d9;
-			text-shadow: none;
-			box-shadow: 0 0 0 1px rgb(217 163 90 / 0.5);
-			& i {
-				background: #f0b877;
-				filter: none;
-			}
+		&.rank1,
+		:global(html[data-theme='light']) &.rank1 {
+			font-weight: 750;
+			box-shadow: 0 0 0 1px #d9a35a, 0 1px 4px rgb(0 0 0 / 0.55);
 		}
 		&.rank3 {
 			opacity: 0.85;
@@ -2833,76 +2853,107 @@
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .4a1.5 1.5 0 0 1 .6 2.88V4.3h2v1.2h-2v4.9c1.5-.2 2.7-1.2 3-2.6l-.9.2L10.4 6l1 2.2-.8-.2C10.1 10.2 8.2 11.6 6 11.6S1.9 10.2 1.4 8l-.8.2L1.6 6l1.7 2-.9-.2c.3 1.4 1.5 2.4 3 2.6V5.5h-2V4.3h2V3.28A1.5 1.5 0 0 1 6 .4Zm0 1a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1Z'/%3E%3C/svg%3E") center / contain no-repeat;
 		}
 	}
+	/* a great harbour: white and glowing, like its sign on the water (gold is the Mythical layer's) */
 	.port-chip.rank1 {
 		font-size: 1em;
 		padding: 0.18em 0.65em 0.18em 0.45em;
-		color: #2a1c04;
-		background: linear-gradient(#f7d56a, #e0ad2e);
-		border-color: #fff3c4;
-		box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 80%, transparent), 0 2px 6px #000a;
+		color: #0d3b44;
+		background: linear-gradient(#ffffff, #e4f4f2);
+		border-color: #fff;
+		box-shadow: 0 0 10px #ffffffaa, 0 0 0 2px color-mix(in srgb, var(--pc) 80%, transparent), 0 2px 6px #000a;
 	}
 	.port-chip.rank3 {
 		font-size: 0.78em;
 		font-weight: 600;
 		opacity: 0.92;
 	}
+	/* Economic, resources: a pill in the resource's own colour, its hex mark, the source's name */
 	.hub-chip {
-		display: inline-flex;
-		flex-direction: column;
-		align-items: center;
-		line-height: 1.1;
-		padding: 0.16em 0.5em 0.2em;
-		border-radius: 0.45em;
-		background: #15110cdd;
-		border: 1px solid var(--hc);
-		box-shadow: 0 1px 4px #0009;
-		white-space: nowrap;
-		:global(html[data-theme='light']) & {
-			background: #fffaf0ee;
-		}
-	}
-	.hub-name {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3em;
+		padding: 0.08em 0.55em 0.1em 0.38em;
+		border-radius: 999px;
 		font-family: var(--ui, sans-serif);
 		font-weight: 650;
-		font-size: 0.86em;
-		color: #f4ecdc;
-		:global(html[data-theme='light']) & {
-			color: #2a2016;
-		}
+		font-size: 0.82em;
+		white-space: nowrap;
+		color: #fff;
+		background: color-mix(in srgb, var(--hc) 62%, #120d08);
+		border: 1px solid color-mix(in srgb, var(--hc) 60%, #fff);
+		box-shadow: 0 1px 3px #0009;
+		text-shadow: 0 1px 1px #0006;
 		i {
 			width: 0.8em;
 			height: 0.8em;
-			background: var(--hc);
+			background: color-mix(in srgb, var(--hc) 40%, #fff);
 			clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
 		}
 	}
 	.hub-chip.signature {
-		border-width: 2px;
-		box-shadow: 0 0 0 1px #f2c94c, 0 2px 8px #000a;
+		box-shadow: 0 0 0 1.5px #f2c94c, 0 1px 4px #000a;
 	}
 	.star {
-		color: #f2c94c;
-		margin-left: 0.25em;
-		font-size: 0.95em;
+		color: #ffe08a;
+		font-size: 0.9em;
 	}
-	.craft-chip {
-		background: #2a1d12ee;
+	/* Economic, farmland: wheat-gold text on the field, the great plains in a pill; Hanbat with its meaning */
+	.farm-name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		font-family: var(--ui, sans-serif);
+		font-weight: 650;
+		font-size: 0.8em;
+		white-space: nowrap;
+		color: #ffe9a8;
+		text-shadow: 0 0 4px #2a1e04, 0 1px 2px #2a1e04;
 		.material-symbols-outlined {
 			font-size: 1em;
-			color: #ffb347;
+			color: #f2c94c;
+		}
+		&.great {
+			padding: 0.06em 0.5em 0.08em 0.36em;
+			border-radius: 999px;
+			color: #2e2104;
+			text-shadow: none;
+			background: #f5d878ee;
+			box-shadow: 0 1px 3px #0008;
+			.material-symbols-outlined {
+				color: #6a5208;
+			}
+		}
+		&.hanbat {
+			font-size: 0.95em;
+			font-weight: 750;
+			box-shadow: 0 0 0 1.5px #fff6d0, 0 0 10px #f2c94caa, 0 1px 4px #000a;
+			small {
+				font-size: 0.78em;
+				font-weight: 600;
+				font-style: italic;
+				opacity: 0.75;
+				margin-left: 0.3em;
+			}
 		}
 	}
-	.hub-kind {
-		font-size: 0.68em;
+	/* Economic, crafting hubs: a dark walnut pill with the furnace-orange hammer */
+	.craft-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.1em 0.6em 0.12em 0.4em;
+		border-radius: 999px;
+		font-family: var(--ui, sans-serif);
 		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: color-mix(in srgb, var(--hc) 75%, #fff);
-		:global(html[data-theme='light']) & {
-			color: color-mix(in srgb, var(--hc) 70%, #000);
+		font-size: 0.86em;
+		white-space: nowrap;
+		color: #ffe6c4;
+		background: linear-gradient(#3a2614, #24170c);
+		border: 1px solid #ffb347;
+		box-shadow: 0 0 6px #ffb34766, 0 1px 3px #000a;
+		.material-symbols-outlined {
+			font-size: 1.05em;
+			color: #ffb347;
 		}
 	}
 	.route-goods {
@@ -2927,15 +2978,25 @@
 	/* today's names: a plain sans in cool grey, so nobody mistakes them for the chronicle's */
 	/* a fort a defence line names (not a chronicle place): small, in the line's colour */
 	.line-fort {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
 		font-family: var(--ui, sans-serif);
 		font-size: 0.8em;
 		font-weight: 650;
 		white-space: nowrap;
-		padding: 0.05em 0.4em;
-		border-radius: 0.3em;
-		color: #fff;
-		background: color-mix(in srgb, var(--dc) 55%, #1a1410);
+		padding: 0.05em 0.48em 0.05em 0.36em;
+		border-radius: 999px;
+		color: #fff0e4;
+		/* every fort is red, like the Military layer's own plaques; the icon keeps the line's realm colour */
+		background: rgb(122 33 20 / 0.92);
 		box-shadow: 0 1px 3px #0008;
+		& i {
+			width: 0.85em;
+			height: 0.85em;
+			background: color-mix(in srgb, var(--dc) 45%, #fff);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 11V1.5h2.2v2h1.7v-2h2.2v2h1.7v-2H11V11H7.6V8.4a1.6 1.6 0 0 0-3.2 0V11Z'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
 	}
 	.defence-name {
 		display: inline-flex;
