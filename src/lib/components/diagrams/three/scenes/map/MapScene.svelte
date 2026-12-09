@@ -636,7 +636,7 @@
 		return untrack(() => kit.project(at));
 	}
 
-	/* the search's pick: project the point as the view now stands and ask the stage to centre it (twice, so a tilted 3D view settles on it) */
+	/* the search's pick: project the point as the view now stands and ask the stage to centre it, then once more when the camera has arrived (a tilted 3D view is not linear) */
 	let seekDone = 0;
 	$effect(() => {
 		const q = seek;
@@ -651,8 +651,18 @@
 				_onzoomto!((p.x / width) * 2 - 1, -((p.y / height) * 2 - 1), k, true);
 			});
 		go(q.k);
-		const t = setTimeout(() => go(q.k), 450);
-		return () => clearTimeout(t);
+		/* once the camera has glided in (it lags the stage's target), measure again and correct the last of it */
+		let tries = 0;
+		let last = -1;
+		const t = setInterval(() => {
+			const k = untrack(() => kit.zoom.k);
+			if ((Math.abs(k - q.k) < q.k * 0.004 && Math.abs(k - last) < q.k * 0.001) || ++tries > 25) {
+				clearInterval(t);
+				if (tries <= 25) go(q.k);
+			}
+			last = k;
+		}, 160);
+		return () => clearInterval(t);
 	});
 
 	const LANDFORMS = [
