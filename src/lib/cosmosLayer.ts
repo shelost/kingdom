@@ -9,7 +9,7 @@
 import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
 import { loadDetailDem } from '$lib/detailDem';
 import { paintTribeWashes } from '$lib/tribeWash';
-import { MAP_TERRAIN_DETAIL, type MapPalette } from '$lib/mapTerrain';
+import { MAP_TERRAIN_DETAIL, riverHalf, type MapPalette } from '$lib/mapTerrain';
 import type { ReliefField, Season } from '$lib/worldRelief';
 import { TURK_TURQUOISE } from '$lib/steppe';
 import {
@@ -635,6 +635,50 @@ const LAND_MASK_VER = 24;
 /** Sheet units the western land's edge is widened by, so no sliver of sea survives along the old coast. */
 const WEST_SEAM = 70;
 /** The land, white on transparent, per frame and canvas width, under the live fish-eye. */
+/** The rivers' water when a sheet has no mouth in it to read the sea from: [dark, light], the last one found. */
+const riverSea: [string, string] = ['#1f5f86', '#cdebf1'];
+
+/**
+ * The painted sea's colour just offshore of the rivers' mouths, averaged: each course (fish-eyed sheet points,
+ * source → mouth) is followed on past its mouth until the land mask gives way to sea, and a little farther,
+ * out of the shore's own tint. Null when no mouth on this sheet reaches sea (a tributary ends on its river).
+ */
+function seaAtMouths(ctx: CanvasRenderingContext2D, mask: HTMLCanvasElement, course: [number, number][][], k: number, w: number, h: number): string | null {
+	const lm = mask.getContext('2d', { willReadFrequently: true })!;
+	const px = (x: number, y: number): [number, number] => [Math.round((x - F.x) * k), Math.round((y - F.y) * k)];
+	const inside = ([i, j]: [number, number]) => i >= 1 && j >= 1 && i < w - 1 && j < h - 1;
+	let r = 0;
+	let g = 0;
+	let b = 0;
+	let n = 0;
+	for (const pts of course) {
+		if (pts.length < 3) continue;
+		const [mx, my] = pts[pts.length - 1];
+		const [ax, ay] = pts[Math.max(0, pts.length - 4)];
+		const len = Math.hypot(mx - ax, my - ay) || 1;
+		const dx = (mx - ax) / len;
+		const dy = (my - ay) / len;
+		for (let s = 0; s <= 8; s += 0.4) {
+			const at = px(mx + dx * s, my + dy * s);
+			if (!inside(at)) break;
+			if (lm.getImageData(at[0], at[1], 1, 1).data[3] > 8) continue;
+			const out = px(mx + dx * (s + 1.2), my + dy * (s + 1.2));
+			if (!inside(out) || lm.getImageData(out[0], out[1], 1, 1).data[3] > 8) break;
+			const c = ctx.getImageData(out[0] - 1, out[1] - 1, 3, 3).data;
+			for (let q = 0; q < 36; q += 4) {
+				r += c[q];
+				g += c[q + 1];
+				b += c[q + 2];
+				n++;
+			}
+			break;
+		}
+	}
+	if (!n) return null;
+	const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, '0');
+	return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
 function landMask(d: CosmosData, w: number, h: number): HTMLCanvasElement {
 	const key = `${LAND_MASK_VER}|${projectionVer()}|${F.x},${F.y},${F.w},${F.h}|${w}|${d.land.length}`;
 	let m = lands.get(key);
@@ -2565,17 +2609,25 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		 * mouth, so a river reads as the sea reaching inland. Each width has a floor in real units, so close
 		 * in a lower course is as wide as the water was, not a hairline.
 		 */
-		const body = light ? '#5aa6d6' : '#2f86b8';
-		const sheen = light ? '#a9d8f4' : '#6cc0ea';
-		for (const r of RIVERS) {
-			const pts = r.points.map(([x, y]) => fishEye(x, y));
+		/*
+		 * The water is the sea itself: its colour is read off this sheet just offshore of the rivers' mouths, so
+		 * where a river meets the sea there is no seam, only one water running inland. A window with no mouth in
+		 * it takes the colour the last sheet found. The ground under it is carved (worldRelief's carveRiver).
+		 */
+		const course = RIVERS.map((r) => r.points.map(([x, y]) => fishEye(x, y)));
+		const body = seaAtMouths(ctx, mask, course, k, w, h) ?? riverSea[light ? 1 : 0];
+		riverSea[light ? 1 : 0] = body;
+		/* the deep water down the channel's middle, as the sea darkens off its shore */
+		const deep = shadeColor(body, -0.28);
+		for (const pts of course) {
 			const along: number[] = [0];
 			for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
 			const total = along[along.length - 1] || 1;
-			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 0.08 + 0.62 * t ** 3);
+			/* the water fills the carved channel floor, wall to wall; from far off, a hairline at least */
+			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t));
 			for (const [color, share, alpha] of [
 				[body, 1, 1],
-				[sheen, 0.38, 0.55]
+				[deep, 0.42, 0.55]
 			] as const) {
 				ctx.strokeStyle = color;
 				ctx.globalAlpha = alpha;

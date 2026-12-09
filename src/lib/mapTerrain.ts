@@ -104,3 +104,9 @@ export const fromMapWorld = (wx: number, wz: number): [number, number] => [
 	wx * UNIT + MAP_TERRAIN.x + MAP_TERRAIN.w / 2,
 	wz * UNIT + MAP_TERRAIN.y + MAP_TERRAIN.h / 2
 ];
+
+/**
+ * A traced river's half-width in sheet units at a share `t` of the way from source to mouth: a thread, then
+ * an estuary. The relief carves its channel floor this wide (worldRelief) and the sheet paints its water to fill it.
+ */
+export const riverHalf = (t: number) => 0.1 + 0.42 * t ** 2;

@@ -11,7 +11,7 @@
 import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, fishEye, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
-import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES } from '$lib/mapTerrain';
+import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES, riverHalf } from '$lib/mapTerrain';
 import riversTraced from '$lib/data/rivers-traced.json' with { type: 'json' };
 
 export interface WorldDem {
@@ -351,7 +351,7 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 	if (land) {
 		if (real > 0) {
 			const base = 40 + 220 * w;
-			return carveRiver(fx, fy, real, Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy));
+			return carveRiver(dem, fx, fy, Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy));
 		}
 		const hills = 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
 		/** Where the close bake knows the real coast, a drawn shore the DEM calls sea is a low strand, not a hill. */
@@ -417,17 +417,184 @@ function channelAt(fx: number, fy: number): number {
 	return ((at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b) / 255;
 }
 
-/**
- * A river in the ground. Its lower course, where the valley floor is near sea level, sinks just under the
- * water, so the sea's own surface runs up the estuary and along the lowland reaches, as the tide did up the
- * Han, the Geum and the Nakdong. Higher up, the channel is a shallow cut that the painted water lies in.
+/*
+ * —— the rivers carved into the ground ——
+ *
+ * Each traced river is a flat ribbon of water lying in a valley it has cut. Its surface only falls from
+ * source to mouth, and it reaches sea level where it meets the sea (a tributary, its parent's level where
+ * they join), so the painted water runs on into the painted sea as one water. The ground under the ribbon
+ * is that surface; beside it the banks climb back to the land over a valley a few times the river's width.
  */
-function carveRiver(fx: number, fy: number, real: number, metres: number): number {
-	const a = channelAt(fx, fy);
-	if (a <= 0.02) return metres;
-	const low = 1 - smooth((real - 30) / 80);
-	const cut = metres - 30 * a;
-	return low > 0 ? cut + (-8 - cut) * Math.min(1, a * 1.25) * low : cut;
+
+/** Metres the water lies under its own valley floor: a cut at the source, a deep trench by the lowlands. */
+const riverCut = (t: number) => 30 + 70 * t ** 0.6;
+/** The surface at the coast, a little over the sea's zero so the sea sheet never shows through it. */
+const RIVER_SEA = 1;
+/** Sheet units per sample of the lookup raster over the rivers' box. */
+const RV_STEP = 0.25;
+/** Farthest a bank reaches from the channel's middle. */
+const RV_REACH = 5;
+
+type RiverCourse = {
+	pts: [number, number][];
+	/** 0 at the source, 1 at the mouth, per point */
+	t: number[];
+	/** water surface, metres, per point */
+	level: number[];
+};
+let courses: { rivers: RiverCourse[]; seg: Int32Array; owner: Int16Array; x: number; y: number; w: number; h: number } | null = null;
+let coursesFor: WorldDem | null = null;
+/** Sheet units per cell of the field being built; a coarse field's valleys widen so a river is a valley, not a row of pits. */
+let carveCell = 0;
+
+/** The valley floor under a course point, before any river cut: the land as `livingMetres` raises it, without the close tiles. */
+function floorAt(dem: WorldDem, fx: number, fy: number): number {
+	const world = worldAt(dem, fx, fy);
+	let real = dem.samhan ? samhanAt(dem, fx, fy, world) : world;
+	const f = MAP_TERRAIN_FINE;
+	if (dem.fine && fx > f.x && fx < f.x + f.w && fy > f.y && fy < f.y + f.h) {
+		const fc = f.w / (f.nx - 1);
+		real = sampleSmooth(dem.fine, f.nx, f.ny, (fx - f.x) / fc, (fy - f.y) / fc);
+	}
+	return Math.max(15, real) * jejuShield(fx, fy);
+}
+
+function riverCourses(dem: WorldDem) {
+	if (courses && coursesFor === dem) return courses;
+	const list = Object.values(riversTraced as unknown as Record<string, [number, number][]>);
+	const rivers: RiverCourse[] = list.map((pts) => {
+		const along: number[] = [0];
+		for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
+		const total = along[along.length - 1] || 1;
+		return { pts, t: along.map((a) => a / total), level: [] };
+	});
+	/** Mouth on another river's course: a tributary, which comes down to that river's surface. */
+	const parentOf = (r: RiverCourse) => {
+		const [mx, my] = r.pts[r.pts.length - 1];
+		let best: { river: RiverCourse; n: number; d: number } | null = null;
+		for (const o of rivers) {
+			if (o === r) continue;
+			o.pts.forEach(([x, y], n) => {
+				const d = Math.hypot(x - mx, y - my);
+				if (d < 2 && (!best || d < best.d)) best = { river: o, n, d };
+			});
+		}
+		return best as { river: RiverCourse; n: number; d: number } | null;
+	};
+	const parents = rivers.map(parentOf);
+	const order = rivers.map((_, i) => i).sort((a, b) => (parents[a] ? 1 : 0) - (parents[b] ? 1 : 0));
+	for (const i of order) {
+		const r = rivers[i];
+		const n = r.pts.length;
+		const raw = r.pts.map(([x, y]) => floorAt(dem, x, y));
+		/* Never uphill: the mean of the floor filled from the source down and breached from the mouth up. */
+		const down = raw.slice();
+		for (let k = 1; k < n; k++) down[k] = Math.min(down[k], down[k - 1]);
+		const up = raw.slice();
+		for (let k = n - 2; k >= 0; k--) up[k] = Math.max(up[k], up[k + 1]);
+		const mean = raw.map((_, k) => (down[k] + up[k]) / 2);
+		/* A running mean keeps it falling and takes out the DEM's steps. */
+		const soft = mean.map((_, k) => {
+			let s = 0;
+			let c = 0;
+			for (let q = Math.max(0, k - 3); q <= Math.min(n - 1, k + 3); q++) {
+				s += mean[q];
+				c++;
+			}
+			return s / c;
+		});
+		const p = parents[i];
+		const end = p ? (p.river.level[p.n] ?? RIVER_SEA) : RIVER_SEA;
+		r.level = soft.map((m, k) => Math.max(end, m - riverCut(r.t[k])));
+		r.level[n - 1] = end;
+		for (let k = n - 2; k >= 0; k--) r.level[k] = Math.max(r.level[k], r.level[k + 1]);
+	}
+	/* The lookup raster: each cell keeps the course segment nearest it, within a bank's reach. */
+	let x0 = Infinity;
+	let y0 = Infinity;
+	let x1 = -Infinity;
+	let y1 = -Infinity;
+	for (const r of rivers)
+		for (const [x, y] of r.pts) {
+			x0 = Math.min(x0, x);
+			y0 = Math.min(y0, y);
+			x1 = Math.max(x1, x);
+			y1 = Math.max(y1, y);
+		}
+	x0 -= RV_REACH + 1;
+	y0 -= RV_REACH + 1;
+	const w = Math.ceil((x1 + RV_REACH + 1 - x0) / RV_STEP);
+	const h = Math.ceil((y1 + RV_REACH + 1 - y0) / RV_STEP);
+	const seg = new Int32Array(w * h).fill(-1);
+	const owner = new Int16Array(w * h).fill(-1);
+	const best = new Float32Array(w * h).fill(Infinity);
+	const R = Math.ceil(RV_REACH / RV_STEP);
+	rivers.forEach((r, ri) => {
+		for (let k = 0; k < r.pts.length - 1; k++) {
+			const [ax, ay] = r.pts[k];
+			const [bx, by] = r.pts[k + 1];
+			const len = Math.hypot(bx - ax, by - ay);
+			const steps = Math.max(1, Math.ceil(len / (RV_STEP * 2)));
+			for (let s = 0; s <= steps; s++) {
+				const cx = ax + ((bx - ax) * s) / steps;
+				const cy = ay + ((by - ay) * s) / steps;
+				const ci = Math.round((cx - x0) / RV_STEP);
+				const cj = Math.round((cy - y0) / RV_STEP);
+				for (let j = Math.max(0, cj - R); j <= Math.min(h - 1, cj + R); j++)
+					for (let i = Math.max(0, ci - R); i <= Math.min(w - 1, ci + R); i++) {
+						const d = Math.hypot(x0 + i * RV_STEP - cx, y0 + j * RV_STEP - cy);
+						const q = j * w + i;
+						if (d < best[q] && d <= RV_REACH) {
+							best[q] = d;
+							seg[q] = k;
+							owner[q] = ri;
+						}
+					}
+			}
+		}
+	});
+	coursesFor = dem;
+	return (courses = { rivers, seg, owner, x: x0, y: y0, w, h });
+}
+
+/** Nearest point of one river's course to (fx, fy) around segment `k`: distance, and the share along that segment. */
+function nearOnCourse(r: RiverCourse, k: number, fx: number, fy: number): { d: number; k: number; u: number } {
+	let out = { d: Infinity, k, u: 0 };
+	for (let q = Math.max(0, k - 1); q <= Math.min(r.pts.length - 2, k + 1); q++) {
+		const [ax, ay] = r.pts[q];
+		const [bx, by] = r.pts[q + 1];
+		const dx = bx - ax;
+		const dy = by - ay;
+		const l2 = dx * dx + dy * dy || 1;
+		const u = Math.max(0, Math.min(1, ((fx - ax) * dx + (fy - ay) * dy) / l2));
+		const d = Math.hypot(fx - (ax + dx * u), fy - (ay + dy * u));
+		if (d < out.d) out = { d, k: q, u };
+	}
+	return out;
+}
+
+/** The river's water surface and the ground beside it: the channel at the surface, the banks climbing to the land. */
+function carveRiver(dem: WorldDem, fx: number, fy: number, metres: number): number {
+	const c = courses && coursesFor === dem ? courses : riverCourses(dem);
+	const i = Math.round((fx - c.x) / RV_STEP);
+	const j = Math.round((fy - c.y) / RV_STEP);
+	if (i < 0 || j < 0 || i >= c.w || j >= c.h) return metres;
+	const q = j * c.w + i;
+	const k = c.seg[q];
+	if (k < 0) return metres;
+	const r = c.rivers[c.owner[q]];
+	const near = nearOnCourse(r, k, fx, fy);
+	const t = r.t[near.k] + (r.t[near.k + 1] - r.t[near.k]) * near.u;
+	const level = r.level[near.k] + (r.level[near.k + 1] - r.level[near.k]) * near.u;
+	const half = riverHalf(t);
+	const cell = Math.min(carveCell, 2.5);
+	const bank = Math.min(RV_REACH - half, 0.9 + 2.4 * half + 1.1 * cell);
+	if (near.d >= half + bank) return metres;
+	if (metres <= level) return metres;
+	if (near.d <= half) return level;
+	/* a cut bank: steep at the water, easing out onto the land */
+	const u = (near.d - half) / bank;
+	return level + (metres - level) * (1 - (1 - u) ** 3);
 }
 
 /** The Dragon King's hall: a bowl in the East Sea, west of Japan, under the water sheet. */
@@ -538,6 +705,7 @@ function flattenPads(m: Float32Array, nx: number, ny: number, box: SheetBox, lan
 	const half: Record<string, number> = { baek: 170, hwang: 170, jeok: 170, samdo: 200 };
 	const blend = 55;
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	for (const river of fieldRivers()) {
 		for (let j = 0; j < ny; j++) {
@@ -589,6 +757,7 @@ function raisePondIsland(
 ) {
 	const isl = pondIsland();
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	for (let j = 0; j < ny; j++) {
 		for (let i = 0; i < nx; i++) {
@@ -636,6 +805,7 @@ function inLonLatRing(ring: [number, number][], x: number, y: number): boolean {
  */
 function raiseMythPeaks(m: Float32Array, nx: number, ny: number, box: SheetBox, land: Uint8Array) {
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	const mythRings = EAST_MYTH_LANDS.map((l) => l.ring.map((ll) => cosmosProject(...ll)));
 	for (let j = 0; j < ny; j++) {
@@ -697,6 +867,7 @@ export function reliefFor(
 	const dead = cosmos ? new Uint8Array(n) : null;
 	const abyss = cosmos ? new Uint8Array(n) : null;
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	const landAt = (x: number, y: number) => {
 		const i = Math.round((x - box.x) / sx);
@@ -744,6 +915,7 @@ export function reliefFor(
 	if (scope === 'world' || scope === 'cosmos') {
 		smoothMetres(m, nx, ny, inside, 2);
 		const sx = box.w / (nx - 1);
+		carveCell = sx;
 		for (let j = 0; j < ny; j++) {
 			for (let i = 0; i < nx; i++) {
 				const p = j * nx + i;
@@ -804,6 +976,7 @@ export function pangaeaField(present: ReliefField, raised = true): ReliefField {
 	const m = new Float32Array(n);
 	const inside = new Uint8Array(n);
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	const spine = PANGAEA_SUTURE.map(([e, nn]) => pangaeaAt(e, nn, disc));
 	const sigma = disc.r * 0.045;
@@ -879,6 +1052,7 @@ export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): 
 	const n = nx * ny;
 	const m = new Float32Array(n);
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	for (let j = 0; j < ny; j++) {
 		for (let i = 0; i < nx; i++) {
@@ -961,6 +1135,7 @@ export function reliefWindow(
 	const dead = cosmos ? new Uint8Array(n) : null;
 	const abyss = cosmos ? new Uint8Array(n) : null;
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	let needsMirror = false;
 	if (cosmos) {
@@ -1053,6 +1228,7 @@ export function metresWindow(d: CosmosData, dem: WorldDem, box: SheetBox, long: 
 	const land = landRaster(d, box, nx, ny);
 	const m = new Float32Array(nx * ny);
 	const sx = box.w / (nx - 1);
+	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	for (let j = 0; j < ny; j++) {
 		for (let i = 0; i < nx; i++) {
