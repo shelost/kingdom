@@ -28,6 +28,8 @@ export interface TribeWashCtx {
 	season?: Season;
 	/** Only the united khaganates (the wide frames, under the Ecumene's paint, so its edge never cuts a khaganate). */
 	realmsOnly?: boolean;
+	/** The camps walk in 3D over this paint: the wandering peoples' camps are painted as their grounds, wider and faint. */
+	campsWalk?: boolean;
 }
 
 export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx): void {
@@ -58,11 +60,14 @@ export function paintTribeWashes(ctx: CanvasRenderingContext2D, o: TribeWashCtx)
 	tc.setTransform(1, 0, 0, 1, 0, 0);
 	tc.filter = feather(9);
 	o.sheet(tc);
-	tc.globalAlpha = 0.9;
 	for (const s of spots) {
+		const walks = o.campsWalk && s.mobile > 0;
+		tc.globalAlpha = walks ? 0.4 : 0.9;
 		tc.fillStyle = s.color;
-		tc.fill(o.path(s.d));
+		/* walking, the camp itself is drawn in 3D; here only the ground it walks over */
+		tc.fill(o.path(walks ? s.ground : s.d));
 	}
+	tc.globalAlpha = 0.9;
 	/* one khagan, one land: a firmer edge than the scattered tribes */
 	tc.setTransform(1, 0, 0, 1, 0, 0);
 	tc.filter = feather(10);

@@ -80,7 +80,17 @@ export interface ReliefField {
  * Samhan at ~9× true height (it stood at ~15×, and Korea's ranges, few above 2,000 m, rose as spikes);
  * the elevation tint carries the rest. A close view eases further toward true slopes (`closeSquash`).
  */
-const VERT: Record<CosmosScope, number> = { samhan: 1.2e-5, sphere: 0.72e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+const VERT: Record<CosmosScope, number> = { samhan: 1.3e-5, sphere: 0.8e-5, world: 0.9e-5, cosmos: 0.7e-5 };
+/**
+ * Mountains stand out from the plains (Heewon, 2026-12-09: "see the difference between level ground and
+ * mountains much more clearly"): ground under ~150 m keeps its height, and from there up to ~1,400 m
+ * the land is raised by up to half again, so a range rises off its plain instead of swelling out of it.
+ */
+const RISE = 0.5;
+const landRise = (m: number) => {
+	const t = Math.min(1, Math.max(0, (m - 150) / 1250));
+	return m * (1 + RISE * t * t * (3 - 2 * t));
+};
 /** World units per metre for a frame. */
 export const vertOf = (scope: CosmosScope) => (VERT[scope] * scopeFrame(scope).fit.w) / 50;
 /** The sea floor stands at this share of the land's scale, and no deeper than DEEP. */
@@ -849,7 +859,7 @@ export function reliefFor(
 	/** The frame whose vertical scale the heights take; the field's own by default. */
 	vertScope: CosmosScope = scope
 ): ReliefField {
-	const key = `r24|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `r25|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
@@ -932,13 +942,15 @@ export function reliefFor(
 	if (scope === 'world' || scope === 'cosmos') flattenPads(m, nx, ny, box, land);
 	if (cosmos && abyss) raisePondIsland(m, nx, ny, box, abyss, dead);
 	const vert = vertOf(vertScope);
+	/* the peninsula and the Ecumene raise their ranges off the plains; the wide frames keep true proportion */
+	const rises = vertScope === 'samhan' || vertScope === 'sphere';
 	const h = new Float32Array(n);
 	let minH = 0;
 	let maxH = 0;
 	for (let p = 0; p < n; p++) {
 		const v =
 			m[p] >= 0
-				? m[p] * vert
+				? (rises ? landRise(m[p]) : m[p]) * vert
 				: dead?.[p]
 					? Math.max(m[p], CHASM) * vert
 					: Math.max(m[p], DEEP) * SEA_SCALE * vert;
@@ -1040,7 +1052,7 @@ function taperToParent(h: Float32Array, nx: number, ny: number, box: SheetBox, p
  * ground that appears once the view comes in on Samhan.
  */
 export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): ReliefField {
-	const key = `inset|r22|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `inset|r23|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = insets.get(key);
 	if (hit) return hit;
 	if (insets.size > 4) insets.clear();
@@ -1067,7 +1079,7 @@ export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): 
 	let minH = 0;
 	let maxH = 0;
 	for (let p = 0; p < n; p++) {
-		const v = m[p] >= 0 ? m[p] * vert : Math.max(m[p], DEEP) * SEA_SCALE * vert;
+		const v = m[p] >= 0 ? landRise(m[p]) * vert : Math.max(m[p], DEEP) * SEA_SCALE * vert;
 		h[p] = v;
 		minH = Math.min(minH, v);
 		maxH = Math.max(maxH, v);
@@ -1120,7 +1132,7 @@ export function reliefWindow(
 	squash = 1
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r23|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}t${tileVer}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r24|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}t${tileVer}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();
@@ -1202,7 +1214,7 @@ export function reliefWindow(
 	for (let p = 0; p < n; p++) {
 		const v =
 			m[p] >= 0
-				? m[p] * vert
+				? landRise(m[p]) * vert
 				: dead?.[p]
 					? Math.max(m[p], CHASM) * vert
 					: Math.max(m[p], DEEP) * seaVert;
@@ -1261,7 +1273,7 @@ const SUN = (() => {
 })();
 /** Vertical exaggeration of the shading per scope: the farther out, the more a range must be pushed to read. */
 /* Samhan's hillshade as strong as the Ecumene's: at 4 the peninsula's ranges painted near white */
-const EXAG: Record<CosmosScope, number> = { samhan: 8, sphere: 8, world: 22, cosmos: 26 };
+const EXAG: Record<CosmosScope, number> = { samhan: 11, sphere: 11, world: 22, cosmos: 26 };
 /** Kilometres per flat sheet unit near Korea. */
 const KM_PER_UNIT = 2;
 
