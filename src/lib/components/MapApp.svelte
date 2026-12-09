@@ -235,7 +235,7 @@
 			out.push({ key: `pass:${q.id}`, en: q.en, ko: q.ko, kind: { en: q.kind === 'ford' ? 'Ford' : q.kind === 'shore' ? 'Shore' : q.kind === 'gorge' ? 'Valley' : 'Pass', ko: '요충지', icon: 'swords' }, lon: q.at[0], lat: q.at[1], k: 10, then: mil('passes') });
 		for (const d of DEFENCE_LINES) {
 			const at = d.ring?.at ?? (d.line ? d.line[Math.floor(d.line.length / 2)] : null);
-			if (at) out.push({ key: `line:${d.id}`, en: d.en, ko: d.ko, kind: { en: 'Defence line', ko: '방어선', icon: 'shield' }, color: DEFENCE_COLOR[d.side], lon: at[0], lat: at[1], k: d.kind === 'ring' ? 9 : 3, then: mil('lines') });
+			if (at && d.drawn !== false) out.push({ key: `line:${d.id}`, en: d.en, ko: d.ko, kind: { en: 'Defence line', ko: '방어선', icon: 'shield' }, color: DEFENCE_COLOR[d.side], lon: at[0], lat: at[1], k: d.kind === 'ring' ? 9 : 3, then: mil('lines') });
 			for (const f of d.forts ?? [])
 				out.push({ key: `fort:${d.id}:${f.en}`, en: f.en, ko: f.ko, kind: { en: 'Fortress', ko: '성', icon: 'fort' }, color: DEFENCE_COLOR[d.side], lon: f.at[0], lat: f.at[1], k: 11, then: () => ((military.forts = true), (military.lines = true)) });
 		}
