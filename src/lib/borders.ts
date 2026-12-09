@@ -729,6 +729,39 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 36.8,
 		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
 	},
+	/*
+	 * The Naepo country west of Mokji, Baekje's to the end. Without these the Danghang cell ran south over
+	 * the Taean peninsula and gave Silla half the Yellow Sea coast; Silla's own coast in the wars ran only
+	 * from the Han's mouth to Danghang (RECORD: Samguk Sagi, the 643 attack on Danghang to cut Silla's road to Tang).
+	 */
+	{
+		id: 'asan',
+		name: 'Tangjung (Asan)',
+		lon: 127.0,
+		lat: 36.79,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'dangjin',
+		name: 'Dangjin',
+		lon: 126.63,
+		lat: 36.89,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'seosan',
+		name: 'Susan',
+		lon: 126.45,
+		lat: 36.78,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'hongseong',
+		name: 'Gyulgi (Hongsung)',
+		lon: 126.66,
+		lat: 36.6,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
 	{
 		id: 'cheongju',
 		name: 'Nangbi (Chungju)',
@@ -914,7 +947,17 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Guchang',
 		lon: 127.91,
 		lat: 35.69,
-		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+		/* Baekje's 624 campaign took Sokham and five castles round it (Samguk Sagi); their sites are disputed, most placed in the Hamyang–Geochang hills */
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [624, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'hamyang',
+		league: 'degaya',
+		name: 'Sokham (Hamyang)',
+		lon: 127.72,
+		lat: 35.52,
+		/* Sokham fortress, taken by Baekje in 624 (Samguk Sagi). Baekje stood here on Daeya's western edge until 642 */
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [624, 'baekje'], [660, 'silla']]
 	},
 	{
 		id: 'jinju',
@@ -1606,15 +1649,15 @@ const BREAK_889 = [
 	'pyongyang', 'sariwon', 'haeju', 'kaesong', 'anbyeon', 'chuncheon',
 	'gangneung', 'samcheok', 'uljin',
 	'wirye', 'michuhol', 'paju', 'maeso', 'danghang', 'wonju', 'chungju', 'danyang',
-	'cheonan', 'cheongju', 'ungjin', 'sabi', 'juryu', 'daejeon',
+	'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong', 'cheongju', 'ungjin', 'sabi', 'juryu', 'daejeon',
 	'iksan', 'jeonju', 'gochang', 'gwangju', 'naju', 'haenam', 'suncheon', 'namwon',
 	'boeun', 'okcheon', 'hamchang'
 ];
 /** Wansan and Muju. Naju waits until 903. The tip waits until 929. */
 const BAEGJE_900 = ['jeonju', 'iksan', 'gochang', 'gwangju', 'namwon', 'suncheon'];
 const UNGJU = ['ungjin', 'sabi', 'juryu', 'daejeon'];
-const GANGJU = ['jinju', 'hadong', 'geochang', 'hapcheon'];
-const CHUNGCHEONG = ['cheongju', 'danyang', 'cheonan', 'chungju'];
+const GANGJU = ['jinju', 'hadong', 'geochang', 'hamyang', 'hapcheon'];
+const CHUNGCHEONG = ['cheongju', 'danyang', 'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong', 'chungju'];
 const EAST_HOLD = ['gangneung', 'samcheok', 'uljin'];
 const NAKDONG_930 = ['daegu', 'andong', 'uiseong', 'yeongju', 'goryeong', 'changnyeong', 'boeun', 'okcheon'];
 const LIAODONG_926 = ['xiangping', 'ansi', 'geonan', 'bisa', 'zhuanghe', 'gaemo', 'sinseong', 'xianping'];
@@ -1633,7 +1676,7 @@ giveMany(894, 'gungye', EAST_HOLD);
 giveMany(895, 'gungye', ['wirye', 'michuhol', 'danghang', 'paju', 'chuncheon', 'anbyeon']);
 giveMany(896, 'gungye', ['kaesong', 'maeso', 'sariwon']);
 give('chungju', [897, 'yanggil']);
-giveMany(899, 'gungye', ['wonju', 'chungju', 'cheonan']);
+giveMany(899, 'gungye', ['wonju', 'chungju', 'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong']);
 giveMany(900, 'laterbaekje', BAEGJE_900);
 giveMany(900, 'gungye', ['cheongju', 'danyang', 'okcheon']);
 give('boeun', [900, 'silla']);
