@@ -923,6 +923,11 @@ function riderParts(p: Parts, kit: Kit, armour = false): void {
  * One merged figure. `still` bakes `cloth` into the tinted regions and freezes the joints, for
  * crews merged into a hull.
  */
+/** The cloth a kingdom's common folk wear: what a figure's tinted cloth takes when no colour is given. */
+export function commonCloth(dress: Dress): string {
+	return KITS[dress].common[0];
+}
+
 export function figureGeometry(role: Role, dress: Dress, o: { variant?: number; still?: boolean; cloth?: string } = {}): THREE.BufferGeometry {
 	const g = merge(figureParts(role, dress, o.variant ?? 0));
 	if (o.still) {

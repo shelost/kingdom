@@ -12,6 +12,11 @@
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
 	import MapRangeRings from '$lib/components/MapRangeRings.svelte';
 	import MapLayerStrip from '$lib/components/MapLayerStrip.svelte';
+	import MapSearch, { type MapFind } from '$lib/components/MapSearch.svelte';
+	import { FORT_IDS, PASSES, PLACE_GEO } from '$lib/mapFeatures';
+	import { DEFENCE_COLOR, DEFENCE_LINES } from '$lib/defenceLines';
+	import { HUBS, PORTS, RESOURCE } from '$lib/economy';
+	import { WOODS } from '$lib/woods';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
@@ -45,11 +50,13 @@
 	let hovered = $state<Place | null>(focused);
 	/** The place card, open after a marker is clicked (or on the place the map was opened at). */
 	let picked = $state<Place | null>(focused);
-	let zoomTo = $state<{ n: number; u: number; v: number; k: number } | null>(null);
 	let zoomN = 0;
-	function flyTo(u: number, v: number, k: number) {
-		zoomTo = { n: ++zoomN, u, v, k };
+	let zoomTo = $state<{ n: number; u: number; v: number; k: number; center?: boolean } | null>(null);
+	function flyTo(u: number, v: number, k: number, center = false) {
+		zoomTo = { n: ++zoomN, u, v, k, center };
 	}
+	/** The search's pick, for the scene to centre. */
+	let seek = $state<{ n: number; k: number; lon?: number; lat?: number; x?: number; y?: number } | null>(null);
 	/** The wiki entry open over the map — the same panel as /wiki. */
 	let wikiId = $state<string | null>(null);
 	let wikiExpanded = $state(false);
@@ -176,6 +183,69 @@
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false, lines: false });
 	let economic = $state({ ports: false, routes: false, hubs: false });
+
+	/**
+	 * Everything the search finds, each with where it stands and what to turn on so it shows: places
+	 * (with their card), passes, the defence lines and the forts they name, ports, resources and woods.
+	 */
+	type Found = MapFind & { lon?: number; lat?: number; x?: number; y?: number; k: number; then?: () => void; place?: Place };
+	const finds = $derived.by((): Found[] => {
+		const out: Found[] = [];
+		const KIND: Record<string, { en: string; ko: string; icon: string }> = {
+			city: { en: 'City', ko: '도시', icon: 'location_city' },
+			fortress: { en: 'Fortress', ko: '성', icon: 'fort' },
+			harbor: { en: 'Harbour', ko: '항구', icon: 'anchor' },
+			mountain: { en: 'Mountain', ko: '산', icon: 'landscape' },
+			river: { en: 'River', ko: '강', icon: 'water' },
+			building: { en: 'Site', ko: '유적', icon: 'account_balance' },
+			cave: { en: 'Cave', ko: '굴', icon: 'landscape' },
+			place: { en: 'Place', ko: '곳', icon: 'place' }
+		};
+		for (const p of Object.values(PLACES)) {
+			if (p.kind === 'room' || p.kind === 'realm') continue;
+			const geo = PLACE_GEO[p.id];
+			if (p.offMap && !geo) continue;
+			const kind = FORT_IDS.has(p.id) ? KIND.fortress : (KIND[p.kind] ?? KIND.place);
+			out.push({
+				key: `place:${p.id}`,
+				en: p.name,
+				ko: p.korean ?? p.name,
+				also: [p.hanja ?? '', ...(p.aliases ?? [])].filter(Boolean),
+				kind,
+				...(geo ? { lon: geo.at[0], lat: geo.at[1] } : { x: p.x, y: p.y }),
+				k: p.kind === 'city' && p.capital ? 6 : 9,
+				place: p
+			});
+		}
+		const mil = (k: keyof typeof military) => () => (military[k] = true);
+		for (const q of PASSES)
+			out.push({ key: `pass:${q.id}`, en: q.en, ko: q.ko, kind: { en: q.kind === 'ford' ? 'Ford' : q.kind === 'shore' ? 'Shore' : q.kind === 'gorge' ? 'Valley' : 'Pass', ko: '요충지', icon: 'swords' }, lon: q.at[0], lat: q.at[1], k: 10, then: mil('passes') });
+		for (const d of DEFENCE_LINES) {
+			const at = d.ring?.at ?? (d.line ? d.line[Math.floor(d.line.length / 2)] : null);
+			if (at) out.push({ key: `line:${d.id}`, en: d.en, ko: d.ko, kind: { en: 'Defence line', ko: '방어선', icon: 'shield' }, color: DEFENCE_COLOR[d.side], lon: at[0], lat: at[1], k: d.kind === 'ring' ? 9 : 3, then: mil('lines') });
+			for (const f of d.forts ?? [])
+				out.push({ key: `fort:${d.id}:${f.en}`, en: f.en, ko: f.ko, kind: { en: 'Fortress', ko: '성', icon: 'fort' }, color: DEFENCE_COLOR[d.side], lon: f.at[0], lat: f.at[1], k: 11, then: () => ((military.forts = true), (military.lines = true)) });
+		}
+		for (const p of PORTS)
+			out.push({ key: `port:${p.id}`, en: p.en, ko: p.ko, kind: { en: 'Port', ko: '항구', icon: 'anchor' }, lon: p.lon, lat: p.lat, k: 9, then: () => (economic.ports = true) });
+		for (const h of HUBS)
+			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'hexagon' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
+		for (const w of WOODS)
+			out.push({ key: `wood:${w.id}`, en: w.en, ko: w.ko, kind: { en: 'Wood', ko: '숲', icon: 'forest' }, color: '#6fae5a', lon: w.lon, lat: w.lat, k: w.r > 0.1 ? 5 : 11, then: () => (sheets.nature = true) });
+		return out;
+	});
+	let seekN = 0;
+	function found(f: MapFind) {
+		const hit = finds.find((x) => x.key === f.key);
+		if (!hit) return;
+		/* everything the search knows stands on the peninsula's frame or the Ecumene; widen to it */
+		if (scope !== 'samhan' && scope !== 'sphere') scope = 'samhan';
+		hit.then?.();
+		if (hit.place) pick(hit.place);
+		const go = () => (seek = { n: ++seekN, k: hit.k, lon: hit.lon, lat: hit.lat, x: hit.x, y: hit.y });
+		/* a new range reframes the stage first */
+		setTimeout(go, 60);
+	}
 	/** Population: a toy figure for every 20,000 people, dropped onto where they lived. */
 	let people = $state(false);
 	/** The realms' head counts this year, biggest first, for the layer's legend. */
@@ -457,7 +527,8 @@
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
-						onzoomto: flyTo
+						onzoomto: flyTo,
+						seek
 					}}
 				>
 					{#snippet fallback()}
@@ -504,6 +575,7 @@
 							<span class="material-symbols-outlined chev" aria-hidden="true">expand_less</span>
 						</button>
 					</div>
+					<MapSearch items={finds} {ko} onpick={found} />
 					<div class="panel-body" id="map-panel-body" inert={folded}>
 						<div class="panel-inner">
 							<section class="sect">

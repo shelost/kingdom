@@ -82,7 +82,8 @@
 		 * Fly the zoom toward a screen point (−1…1, right / up) without touching
 		 * the spin or the tilt. `n` bumps once per request.
 		 */
-		zoomTo?: { n: number; u: number; v: number; k: number } | null;
+		/** Zoom to `k` keeping the point at (u, v) where it is; with `center`, bring that point to the middle. */
+		zoomTo?: { n: number; u: number; v: number; k: number; center?: boolean } | null;
 		fallback: Snippet;
 	} = $props();
 
@@ -216,8 +217,8 @@
 			zoom = {
 				...zoom,
 				k,
-				x: clamp(zoom.x + req.u * (1 / prev - 1 / k), lim),
-				y: clamp(zoom.y + req.v * (1 / prev - 1 / k), lim)
+				x: clamp(zoom.x + req.u * (req.center ? 1 / prev : 1 / prev - 1 / k), lim),
+				y: clamp(zoom.y + req.v * (req.center ? 1 / prev : 1 / prev - 1 / k), lim)
 			};
 		});
 	});

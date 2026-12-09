@@ -4,7 +4,7 @@ import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 import { stoneLantern } from './kit';
 import type { HallGrounds } from './hall';
 import { fiveDragonChariot } from './relicHeaven';
-import { boatModel, type BoatKind } from './boats';
+import { boatModel, type BoatKind, type ShipState } from './boats';
 import type { Dress } from './people';
 import type { RigUniforms } from './rig';
 
@@ -18,13 +18,16 @@ import type { RigUniforms } from './rig';
 /** The flags on the ships wave on this clock. */
 const RIG: RigUniforms = { time: { value: 0 }, show: { value: 1 } };
 
+/** What every ship in the hall is told: with the stage's wind off, the sails come down on their booms. */
+export const SHIPS: ShipState = { furl: { value: 0 } };
+
 /** One ship of the fleets as a hall piece, afloat: its waterline is the piece's own y 0. */
 function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
-	return () => boatModel(kind, dress, RIG, { row, afloat: true });
+	return () => boatModel(kind, dress, RIG, { row, afloat: true, state: SHIPS });
 }
 
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
-const RIVER = { front: 9, back: -54 };
+const RIVER = { front: 18, back: -120 };
 
 /**
  * Both banks of the river: willows leaning over the water and pines behind them, stone lanterns at the
@@ -34,14 +37,14 @@ function riverBanks(o: HallGrounds): void {
 	const { b, forest } = o;
 	let seed = 7;
 	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-	for (let x = -120; x <= 120; x += 6 + rand() * 4) {
+	for (let x = -190; x <= 190; x += 6 + rand() * 4) {
 		// the near bank stays open in front of the visitor, so the willows there stand only off to the sides
-		if (Math.abs(x) > 52) forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
+		if (Math.abs(x) > 95) forest.add('willow', x, 0.4, RIVER.front + 2.5 + rand() * 3, 6 + rand() * 3);
 		forest.add('willow', x + 3, 0.4, RIVER.back - 2.5 - rand() * 3, 6 + rand() * 3);
-		if (Math.abs(x) > 52 && rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
+		if (Math.abs(x) > 95 && rand() < 0.6) forest.add('pine', x + 2, 0.6, RIVER.front + 10 + rand() * 8, 9 + rand() * 4);
 		if (rand() < 0.7) forest.add(rand() < 0.5 ? 'pine' : 'zelkova', x + 1, 0.8, RIVER.back - 10 - rand() * 12, 10 + rand() * 5);
 	}
-	const jx = -45 + 0.5;
+	const jx = -85 + 0.5;
 	for (const sx of [-1, 1]) stoneLantern(b, jx + sx * 2.6, 0.35, RIVER.front + 4);
 }
 
@@ -263,10 +266,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '당 누선 (樓船)',
 		status: 'recorded',
 		date: '7th century; the type is Han',
-		size: '35 m long, 8.6 m in the beam; a three-storey castle 12 m over the deck; up to two hundred men',
-		where: 'Du You’s Tongdian (801) lists the tower ship first among Tang warships: storeys of castle on the deck, walls with arrow ports, flags and drums. Su Dingfang’s fleet of 660 crossed to the White River in them. No hull survives; the size is the canon’s reading',
-		note: 'The largest ship on any sea in the chronicle: a dark timber hull with a gallery of oar ports, three storeys of castle at the stern, two and a half masts of deep red battened sails. Its broadside looks like a city wall.',
-		look: ['Three storeys of castle, roofed in grey tile', 'Deep red battened sails', 'A man on its deck is a twentieth of its length'],
+		size: '54 m long, 13 m in the beam; three fighting storeys, the top deck 12 m over the water; several hundred men',
+		where: 'RECORD: Du You’s Tongdian (801) lists the tower ship (樓船) first among Tang warships: three storeys built on the deck, with parapets and fighting screens, flags set up, crossbow windows and spear holes cut, stone-throwers, stones and molten iron carried, “in form like a walled fort”. The Book of Sui gives Yang Su’s great ships of the 580s five decks and 800 men. Su Dingfang’s fleet of 660 crossed to Baekje in such ships. INVENTION: no hull survives and no text gives a length; 54 m is the chronicle’s reading of what three storeys and several hundred men need',
+		note: 'By far the largest ship on any sea in the chronicle, twice the length of Baekje’s finest and seven times its bulk: a broad dark barge of a hull with a vermilion top strake and eighteen oars a side worked through ports, and on it a fort. Three storeys of plank wall, each set in from the one below, every one with crossbow windows under propped shutters, spear holes between them and a crenellated parapet round the deck above. On the top deck stand the commander’s tiled hall, the drum and a stone-thrower with its pile of shot; flags fly from every corner. Three masts of deep red battened sails.',
+		look: ['Three fighting storeys, each with its parapet', 'Crossbow windows and spear holes in every wall', 'A stone-thrower and a tiled hall on the top deck', 'A man on its deck is a thirtieth of its length'],
 		board: '/ship_tang.png',
 		yaw: 0.5,
 		make: ship('tangTower', 'tang')
@@ -281,10 +284,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '당 전선',
 		status: 'recorded',
 		date: '7th century',
-		size: '24 m long, 6 m in the beam; forty to ninety men',
-		where: 'The ordinary Tang sea-going warship, after the Tongdian’s fighting ships and the Tang hull found at Rugao (bulkheaded, flat-floored). Size from the canon',
-		note: 'A junk: flat-floored, transom-ended, its hull divided by bulkheads, with battened red lug sails and a deckhouse aft. Its deck stands a man’s height higher than any Yamato or Baekje boat.',
-		look: ['Battened lug sails, red', 'A transom stern, not a pointed one', 'The deck a man’s height over a Baekje boat'],
+		size: '32 m long, 8 m in the beam; about a hundred and fifty men',
+		where: 'RECORD: the Tongdian’s fighting ship (鬥艦): a parapet three feet high on the bulwark with the oar holes under it, and five feet inboard a raised deck level with that parapet, carrying a second parapet, so the men fight in two ranks. The flat-floored, bulkheaded hull is that of the Tang ship found at Rugao. INVENTION: the size, set between the tower ship and the Samhan hulls',
+		note: 'The ordinary Tang ship of the line, and still longer than anything the Samhan built: flat-floored and transom-ended, a crenellated parapet all along the bulwark over ten oars a side, and amidships one fighting storey with its own parapet, a drum on its deck. A small tiled house for the helmsman at the stern. Two masts of red battened lug sails.',
+		look: ['A parapet on the bulwark, a second on the fighting deck', 'Battened lug sails, red', 'A transom stern, not a pointed one'],
 		board: '/ship_tang.png',
 		yaw: 0.5,
 		make: ship('tang', 'tang')
@@ -301,8 +304,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–7th century',
 		size: '25 m long, 6 m in the beam; about sixty men',
 		where: 'Goguryeo’s navy is in the record (Gwanggaeto’s stele: the king led a fleet against Baekje in 396), its ships are not. Flat-bottomed like every Korean hull that survives; the rest is the canon’s board',
-		note: 'A long, high-sided timber hull with a gallery of oar ports, a two-storey stern castle and three masts of cream battened sails, red Goguryeo banners at the stern. About the size of a Tang ordinary warship.',
-		look: ['Three masts, cream sails', 'A two-storey stern castle', 'Oar ports all along the side'],
+		note: 'A long, high-sided timber hull with a black top strake under a red rail, round hide shields hung along it over ten oars a side. At the stern one storey of castle: a hall of dark red posts and lattice under grey tile, gilt chimi on its ridge. Two masts of cream battened sails, red banners at the stern.',
+		look: ['One storey of castle aft, red posts under grey tile', 'Shields along the rail, red and black', 'Two masts, cream sails'],
 		board: '/ship_goguryeo.png',
 		yaw: 0.5,
 		make: ship('goguryeo', 'goguryeo', true)
@@ -317,10 +320,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '백제 배',
 		status: 'placed',
 		date: '4th–7th century',
-		size: '28 m long, 6.4 m in the beam; about eighty men, rowers among them',
+		size: '28 m long, 6.8 m in the beam; about eighty men, rowers among them',
 		where: 'RECORD: Baekje’s ships carried monks, builders, scribes and the Seven-Branched Sword to Yamato (Nihon Shoki), and Baekje kept the sea lane to the Southern Dynasties open for two centuries. The Nihon Shoki names “Baekje ships” (百濟舶) as a type Yamato had built for itself, under Hakuchi 1 (650); that entry is from memory and not yet checked against the text. No Baekje hull survives. The flat floor and square transoms are those of every Korean hull dug up, from the 8th-century Yeongheungdo wreck on. INVENTION: the size, and every ornament: the phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri), the lotus roundels are those of Baekje roof tiles, the chimi those of its halls',
-		note: 'The finest ship on the southern sea and the largest of Samhan’s: a golden timber hull 28 m long, flat-floored and square-ended, its prow swept high. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft rises a two-storey red pavilion under grey tile with gilt chimi on its ridges and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great cream sails and a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
-		look: ['A gilt phoenix over the bow', 'Gilt lotus roundels on a vermilion band', 'A two-storey pavilion aft, gilt chimi on its roofs', 'A gilt parasol over the envoys'],
+		note: 'The finest ship on the southern sea and the largest of Samhan’s: a golden timber hull 28 m long, flat-floored and square-ended, its prow swept high. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft stands a one-storey red pavilion, lattice-walled, under grey tile with gilt chimi on its ridge, a balustraded veranda round it and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great cream sails and a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
+		look: ['A gilt phoenix over the bow', 'Gilt lotus roundels on a vermilion band', 'One storey of pavilion aft, gilt chimi on its ridge', 'A gilt parasol over the envoys'],
 		board: '/ship_baekje.png',
 		yaw: 0.5,
 		make: ship('baekje', 'baekje')
@@ -337,7 +340,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '6th–8th century',
 		size: '20 m long, 5 m in the beam; forty to fifty men',
 		where: 'Silla’s ships to Tang left from Danghang (Samguk Sagi); the hull is the flat-bottomed Korean type of the Yeongheungdo wreck. The rest is the canon’s board',
-		note: 'A plain, broad, flat-bottomed timber hull with a low deck cabin and two masts of cream battened square sails, a small blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
+		note: 'A plain, broad, flat-bottomed timber hull with one pale strake under a blue rail, a low tiled cabin between two masts of cream battened square sails, bales of cargo on the foredeck and a blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
 		look: ['Broad and plain, a low cabin', 'Two masts of square cream sails', 'A blue pennant'],
 		board: '/ship_silla.png',
 		yaw: 0.5,
@@ -356,8 +359,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'The founding of Gaya, 48 by the legend',
 		size: '18 m long, 4.4 m in the beam',
 		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag at the stern. The ship’s form is the chronicle’s',
-		note: 'The only red sail on the southern sea: an ornate hull lacquered red and gold in painted panels, one great crimson battened sail and a small red mizzen.',
-		look: ['Red and gold panels on the hull', 'A crimson sail, as the legend gives it'],
+		note: 'The only red sail on the southern sea: a hull lacquered red with a gold band at the gunwale and gilt lotus roundels down its sides, a red-posted cabin aft, a red silk canopy with lanterns over the princess’s seat, and one great crimson battened sail.',
+		look: ['A red hull, a gold band, gilt lotus roundels', 'A crimson sail, as the legend gives it', 'A red silk canopy over the princess'],
 		board: '/ship_ayuta.png',
 		yaw: 0.5,
 		make: ship('ayuta', 'gaya')
@@ -443,18 +446,26 @@ const VEHICLES: HallSpec = {
 	],
 	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },
 	sorts: ['nation', 'category'],
-	pitch: 13,
+	// a Tang tower ship is 13 m in the beam and its oars reach 7 m more on each side: the rows lie well apart
+	pitch: 32,
 	step: 0,
-	width: 90,
+	width: 170,
 	river: RIVER,
 	// from high over the near bank, the whole reach of the river in view: every row, bank to bank
-	board: { pos: [0, 46, 62], target: [0, 2, -24], fov: 50 },
+	board: { pos: [0, 52, 112], target: [0, 8, -40], fov: 50 },
 	grounds: riverBanks
 };
 
 export function buildVehicles(opts: BuildOptions): SiteBuild {
 	const site = buildHall(VEHICLES, opts);
 	const baseTick = site.tick;
+	const baseLayers = site.setLayers;
+	SHIPS.furl.value = 0;
+	site.setLayers = (on) => {
+		baseLayers(on);
+		// no wind, no sail: the yards come down
+		SHIPS.furl.value = on.wind ? 0 : 1;
+	};
 	site.tick = (t, dt) => {
 		baseTick(t, dt);
 		RIG.time.value = t;
