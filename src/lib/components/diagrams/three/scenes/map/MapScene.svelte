@@ -1032,7 +1032,7 @@
 		setFishEye(fish);
 		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
-	const econSize = $derived(fitWidth * 0.022 * nearK);
+	const econSize = $derived(fitWidth * 0.032 * nearK);
 	/** A label over its sign: the sign's height above the ground. */
 	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
 
@@ -1521,8 +1521,8 @@
 		if (labels && realmsOn) for (const h of hojok) pin(h.at, `hojok:${h.id}`, h.box.w, h.box.h, -1);
 		for (const q of passes) pin(q.pos, `pass:${q.id}`, (ko ? q.ko : q.en).length * 6 + 24, 16, 1);
 		/* the Economic layer's own signs come before the towns: a reader who turned them on asked for them */
-		for (const p of ports) pin(over(p.at, 1.1), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
-		for (const h of hubs) pin(over(h.at, 1.0), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, -1);
+		for (const p of ports) pin(over(p.at, 1.15), `port:${p.id}`, (ko ? p.ko : p.en).length * 7 + 30, 22, p.rank === 1 ? -1 : 0);
+		for (const h of hubs) pin(over(h.at, 1.25), `hub:${h.id}`, Math.max((ko ? h.ko : h.en).length * 6.6, 60) + 26, 30, -1);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -1608,7 +1608,7 @@
 {/if}
 {#each ports as p (p.id)}
 	<KitLabel
-		at={over(p.at, 1.1)}
+		at={over(p.at, 1.15)}
 		tone="note"
 		size="xs"
 		moveDelay={0}
@@ -1620,7 +1620,7 @@
 	</KitLabel>
 {/each}
 {#each hubs as h (h.id)}
-	<KitLabel at={over(h.at, 1.0)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
+	<KitLabel at={over(h.at, 1.25)} tone="note" size="xs" moveDelay={0} show={labels && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en}\n\n${h.note}`}>
 		<span class="hub-chip" style:--hc={h.color}>
 			<span class="hub-name"><i></i>{ko ? h.ko : h.en}</span>
 			<span class="hub-kind">{ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}</span>
