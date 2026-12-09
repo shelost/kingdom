@@ -4,7 +4,7 @@ import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
 import { stoneLantern } from './kit';
 import type { HallGrounds } from './hall';
 import { fiveDragonChariot } from './relicHeaven';
-import { boatModel, type BoatKind } from './boats';
+import { boatModel, type BoatKind, type ShipState } from './boats';
 import type { Dress } from './people';
 import type { RigUniforms } from './rig';
 
@@ -18,9 +18,12 @@ import type { RigUniforms } from './rig';
 /** The flags on the ships wave on this clock. */
 const RIG: RigUniforms = { time: { value: 0 }, show: { value: 1 } };
 
+/** What every ship in the hall is told: with the stage's wind off, the sails come down on their booms. */
+export const SHIPS: ShipState = { furl: { value: 0 } };
+
 /** One ship of the fleets as a hall piece, afloat: its waterline is the piece's own y 0. */
 function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
-	return () => boatModel(kind, dress, RIG, { row, afloat: true });
+	return () => boatModel(kind, dress, RIG, { row, afloat: true, state: SHIPS });
 }
 
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
@@ -455,6 +458,13 @@ const VEHICLES: HallSpec = {
 export function buildVehicles(opts: BuildOptions): SiteBuild {
 	const site = buildHall(VEHICLES, opts);
 	const baseTick = site.tick;
+	const baseLayers = site.setLayers;
+	SHIPS.furl.value = 0;
+	site.setLayers = (on) => {
+		baseLayers(on);
+		// no wind, no sail: the yards come down
+		SHIPS.furl.value = on.wind ? 0 : 1;
+	};
 	site.tick = (t, dt) => {
 		baseTick(t, dt);
 		RIG.time.value = t;
