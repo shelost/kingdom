@@ -143,7 +143,7 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 	// the car's sides: low at the open back, dipping, then sweeping up into the prow
 	const topY = (z: number) => {
 		const t = THREE.MathUtils.clamp((z + CL / 2) / CL, 0, 1);
-		return 0.42 - 0.08 * Math.sin(t * Math.PI) + 0.62 * Math.pow(t, 3.2);
+		return 0.42 - 0.06 * Math.sin(t * Math.PI) + 0.34 * Math.pow(t, 2.6);
 	};
 	// the floor sits in a tub whose bottom curves up at both ends, as a boat's does
 	const botY = (z: number) => {
@@ -169,10 +169,10 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 		}
 		// openwork: a lower register of cloud windows, an upper of round sun-holes
 		const holes: [number, number, number, number][] = [];
-		for (let k = 0; k < 6; k++) holes.push([-0.82 + k * 0.29, 0.17, 0.1, 0.06]);
-		for (let k = 0; k < 5; k++) {
-			const z = -0.68 + k * 0.29;
-			holes.push([z, Math.min(0.34, topY(z) - 0.1), 0.05, 0.05]);
+		for (let k = 0; k < 7; k++) holes.push([-0.84 + k * 0.27, 0.15, 0.095, 0.055]);
+		for (let k = 0; k < 6; k++) {
+			const z = -0.7 + k * 0.27;
+			holes.push([z, topY(z) - 0.12, 0.045, 0.045]);
 		}
 		for (const [hz, hy, rx, ry] of holes) {
 			const hole = new THREE.Path();
@@ -196,10 +196,10 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 		lin.rotation.y = Math.PI / 2;
 		g.add(lin);
 		// carved relief on the outer face: cloud scrolls between the windows, a band of studs along the foot
-		for (let k = 0; k < 5; k++) {
-			const z = -0.68 + k * 0.29;
-			const sc = scroll(mats, 0.05);
-			sc.position.set(s * (halfW(z + 0.145) + 0.035), FY - 0.06 + 0.27, z + 0.145);
+		for (let k = 0; k < 6; k++) {
+			const z = -0.7 + k * 0.27;
+			const sc = scroll(mats, 0.045);
+			sc.position.set(s * (halfW(z + 0.135) + 0.035), FY - 0.06 + (topY(z + 0.135) + 0.15) / 2 + 0.02, z + 0.135);
 			if (s < 0) sc.rotation.y = Math.PI;
 			g.add(sc);
 		}
@@ -241,6 +241,15 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 	const pm = mesh(pg, mats.gold, 0, FY - 0.06, PZ - 0.04);
 	pm.rotation.x = -0.12;
 	g.add(pm);
+	// the prow's face: a raised gold frame studded round, cloud scrolls in its upper corners
+	for (let k = 0; k < 11; k++) {
+		const x = -pw / 2 + 0.06 + (k / 10) * (pw - 0.12);
+		for (const y of [botY(PZ) + 0.06, PH - 0.04]) {
+			const st = mesh(new THREE.SphereGeometry(0.02, 10, 8), mats.giltBronze, x, FY - 0.06 + y, PZ + 0.03 + (PH - y) * 0.12);
+			st.scale.z = 0.5;
+			g.add(st);
+		}
+	}
 	const sun = sunDisc(mats, 0.17);
 	sun.position.set(0, FY - 0.06 + PH * 0.6, PZ + 0.06);
 	sun.rotation.x = -0.12;
@@ -267,9 +276,9 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 		const pts: THREE.Vector3[] = [];
 		for (let i = 0; i <= 14; i++) {
 			const t = i / 14;
-			pts.push(new THREE.Vector3(s * (CW / 2 + 0.05 + t * 0.25), FY + 0.4 + t * 0.9 + Math.sin(t * 6) * 0.12, -CL / 2 + 0.1 - t * 1.5));
+			pts.push(new THREE.Vector3(s * (halfW(-CL / 2) + 0.02 + t * 0.2), FY + 0.32 + t * 0.6 + Math.sin(t * 6) * 0.08, -CL / 2 + 0.06 - t * 0.9));
 		}
-		g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, 0.05, 2, false), gold));
+		g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, 0.06, 2, false), gold));
 	}
 	return g;
 }

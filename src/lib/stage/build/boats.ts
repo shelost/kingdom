@@ -158,8 +158,27 @@ function sidePt(h: HullSpec, u: number, f: number, s: number): THREE.Vector3 {
 	const yt = sheer(h, u);
 	const yb = -h.draft * (1 - 0.75 * Math.pow(Math.abs(2 * u - 1), 3));
 	const rake = Math.pow(Math.abs(2 * u - 1), 4) * (u < 0.5 ? -h.sternRake : h.bowRake);
-	const x = b * (1 + 0.02 * f);
-	const y = yt - (yt - yb) * 0.35 * f;
+	// down the section's own polyline: gunwale, the turn of the side, the chine where the floor begins
+	const bb = b * 0.74;
+	const sec: [number, number, number][] = [
+		[0, b, 0],
+		[1, b * 1.02, 0.35],
+		[2.057, b * 0.92, 0.72],
+		[2.629, bb, 0.92]
+	];
+	let x = bb;
+	let dep = 0.92;
+	for (let i = 0; i < sec.length - 1; i++) {
+		const [f0, x0, d0] = sec[i];
+		const [f1, x1, d1] = sec[i + 1];
+		if (f <= f1) {
+			const t = (f - f0) / (f1 - f0);
+			x = x0 + (x1 - x0) * t;
+			dep = d0 + (d1 - d0) * t;
+			break;
+		}
+	}
+	const y = yt - (yt - yb) * dep;
 	return new THREE.Vector3(s * x, y, z0 + rake * ((y - yb) / (yt - yb || 1)));
 }
 
@@ -192,6 +211,19 @@ function fit(p: Parts, h: HullSpec, o: Fit): void {
 	const wood = o.wood;
 	const dark = '#2e2118';
 	const r = Math.max(0.045, h.B * 0.013);
+	// the strakes' seams: a thin dark line where each plank meets the next, down to the chine
+	for (let f = 0.5; f < 2.6; f += 0.32) {
+		for (const s of [1, -1]) {
+			const n = 24;
+			for (let i = 0; i < n; i++) {
+				const a = sidePt(h, 0.02 + (0.96 * i) / n, f, s);
+				const b = sidePt(h, 0.02 + (0.96 * (i + 1)) / n, f, s);
+				a.x += s * 0.012;
+				b.x += s * 0.012;
+				p.push(piece(rod(0.014, a.toArray() as V3, b.toArray() as V3, 3), '#3a2a1e', { grad: 0 }));
+			}
+		}
+	}
 	for (const f of o.wales ?? [0.3, 0.75]) {
 		for (const s of [1, -1]) {
 			const n = 30;
@@ -217,15 +249,19 @@ function fit(p: Parts, h: HullSpec, o: Fit): void {
 		}
 	}
 	// the rudder: a broad blade hung behind the stern transom on a post through it, the tiller over the deck
-	const sternZ = -h.L / 2 - h.sternRake * 0.55;
+	// the post runs up the raked transom's face, from the blade below the floor to the tiller over the deck
+	const yb0 = -h.draft * 0.25;
 	const top = sheer(h, 0) + 0.3;
-	const chord = Math.max(0.6, h.L * 0.075);
-	const blade = new THREE.BoxGeometry(Math.max(0.06, h.B * 0.016), h.draft * 1.5 + 0.4, chord);
-	blade.translate(0, -h.draft * 0.55, sternZ - chord / 2 - 0.05);
+	const zLow = -h.L / 2 - 0.08;
+	const zTop = -h.L / 2 - h.sternRake - 0.08;
+	const chord = Math.max(0.6, h.L * 0.07);
+	const bh = h.draft * 1.15 + 0.3;
+	const blade = new THREE.BoxGeometry(Math.max(0.06, h.B * 0.016), bh, chord);
+	blade.translate(0, yb0 - bh / 2 + 0.25, zLow - chord / 2);
 	p.push(piece(blade, wood, { grad: 0.25 }));
-	p.push(piece(rod(Math.max(0.07, h.B * 0.016), [0, -h.draft * 0.9, sternZ - 0.05], [0, top + 0.25, sternZ + 0.1], 8), wood, { grad: 0.1 }));
+	p.push(piece(rod(Math.max(0.07, h.B * 0.016), [0, yb0 - bh + 0.3, zLow], [0, top + 0.25, zTop], 8), wood, { grad: 0.1 }));
 	const tl = o.tiller ?? Math.min(4, h.L * 0.16);
-	p.push(piece(rod(0.045, [0, top + 0.15, sternZ + 0.1], [0, top + 0.05, sternZ + 0.1 + tl], 6), dark, { grad: 0 }));
+	p.push(piece(rod(0.045, [0, top + 0.15, zTop + 0.02], [0, top + 0.05, zTop + 0.1 + tl], 6), dark, { grad: 0 }));
 	// the windlass across the bow, between two posts, and the anchor hung off the bow transom
 	if (o.anchor !== false) {
 		const u = 0.9;
