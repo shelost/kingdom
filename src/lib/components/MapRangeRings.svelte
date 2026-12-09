@@ -23,9 +23,9 @@
 	const GAP = 5;
 	type Ring = { id: CosmosScope; en: string; ko: string; hint: string; hintKo: string; r: number; cx: number; fill: string; tx: number; ty: number; ly: number };
 	const BASE: Omit<Ring, 'cx' | 'tx' | 'ty' | 'ly'>[] = [
-		{ id: 'cosmos', en: 'Cosmos', ko: '천하', hint: 'Heaven, earth and the dead', hintKo: '하늘·땅·저승', r: 62, fill: '#2b2556' },
-		{ id: 'world', en: 'World', ko: '이승', hint: 'The whole living earth', hintKo: '산 자의 땅 전체', r: 46, fill: '#1d4c72' },
-		{ id: 'sphere', en: 'Ecumene', ko: '거주세계', hint: 'The two courts and their seas', hintKo: '두 조정과 바다', r: 31, fill: '#1e6a5c' },
+		{ id: 'cosmos', en: 'Cosmos', ko: '천하', hint: 'Heaven and the dead', hintKo: '하늘·땅·저승', r: 62, fill: '#2b2556' },
+		{ id: 'world', en: 'World', ko: '이승', hint: 'The living earth', hintKo: '산 자의 땅 전체', r: 46, fill: '#1d4c72' },
+		{ id: 'sphere', en: 'Ecumene', ko: '거주세계', hint: 'The two courts', hintKo: '두 조정과 바다', r: 31, fill: '#1e6a5c' },
 		{ id: 'samhan', en: 'Samhan', ko: '삼한', hint: 'The peninsula', hintKo: '반도', r: 16, fill: '#9a7432' }
 	];
 	/* where each name's leader touches its own crescent, and the name's own line */
@@ -178,7 +178,7 @@
 	.names {
 		position: absolute;
 		inset: 0 auto 0 0;
-		width: 36%;
+		width: 40%;
 	}
 	.name {
 		position: absolute;

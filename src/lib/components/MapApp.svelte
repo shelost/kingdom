@@ -268,6 +268,8 @@
 	/** The seasons, under Natural on the ground frames. */
 	let seasonsHere = $derived(typeOn.natural && groundHere);
 
+	/** Modern stands in for the chronicle's map where it is drawn: today's countries, cities and the holy places that still stand. */
+	let modernOn = $derived(modern && groundHere);
 	let showFish = $derived(scope !== 'samhan' && !beginning);
 	let showNames = $derived(scope !== 'samhan' && !beginning);
 	/** Name categories, on every frame except the Beginning. */
@@ -378,29 +380,29 @@
 						year,
 						ko,
 						rivers: layers.rivers,
-						nations: layers.nations,
-						showTribes: layers.tribes,
-						cities: layers.cities,
+						nations: layers.nations && !modernOn,
+						showTribes: layers.tribes && !modernOn,
+						cities: layers.cities && !modernOn,
 						detail,
-						kinds: [...kinds],
+						kinds: modernOn ? LAYER_KINDS.nature.filter(() => sheets.nature) : [...kinds],
 						onpick: pick,
 						scope,
 						layout: 'circles',
-						rulers,
+						rulers: rulers && !modernOn,
 						labels,
 						fish,
 						terrain,
 						washes,
-						peoples: sheets.peoples,
+						peoples: sheets.peoples && !modernOn,
 						nature: sheets.nature,
 						season,
-						mythic: sheets.myth,
+						mythic: sheets.myth && !modernOn,
 						gaze,
 						split,
 						view3d,
-						gods: gods && godsHere,
-						military: groundHere ? military : null,
-						economic: groundHere ? economic : null,
+						gods: gods && godsHere && !modernOn,
+						military: groundHere && !modernOn ? military : null,
+						economic: groundHere && !modernOn ? economic : null,
 						modern,
 						beginning,
 						onwiki: openWiki,
@@ -461,7 +463,7 @@
 
 							<!-- the switches: on or off, and nothing else -->
 							<div class="switches">
-								<button type="button" role="switch" class="switch" aria-checked={modern} onclick={() => (modern = !modern)} title={ko ? '오늘의 지도: 지금의 나라, 도시, 남아 있는 성소' : 'Today’s map: today’s countries and cities, and the holy places that still stand'}>
+								<button type="button" role="switch" class="switch" aria-checked={modern} disabled={!groundHere} onclick={() => (modern = !modern)} title={ko ? '오늘의 지도: 지금의 나라, 도시, 남아 있는 성소' : 'Today’s map: today’s countries and cities, and the holy places that still stand'}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">public</span>{ko ? '현대' : 'Modern'}
 								</button>
@@ -478,10 +480,10 @@
 							</div>
 
 							{#if showLayers}
-								<section class="sect" class:paused={modern} transition:slide={{ duration: 220 }}>
+								<section class="sect" class:paused={modernOn} transition:slide={{ duration: 220 }}>
 									<h2 class="cap">
 										{ko ? '층' : 'Layers'}
-										{#if modern}<span class="cap-note">{ko ? '현대 지도가 대신 보입니다' : 'The modern map shows instead'}</span>{/if}
+										{#if modernOn}<span class="cap-note">{ko ? '현대 지도가 대신 보입니다' : 'The modern map shows instead'}</span>{/if}
 									</h2>
 									<div class="layers" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
 										{#each MAP_TYPES as t (t.id)}
@@ -809,6 +811,10 @@
 		&:hover,
 		&[aria-checked='true'] {
 			color: var(--fg-strong);
+		}
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
 		}
 		& .material-symbols-outlined {
 			font-size: 1rem;

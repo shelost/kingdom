@@ -554,15 +554,21 @@
 		{ id: 'ilchulbong', en: 'Sunrise Peak', rom: 'Seongsan Ilchulbong', ko: '성산일출봉', lon: 126.9425, lat: 33.4581, icon: 'wb_twilight', rank: 2, mountain: true, wiki: 'ilchulbong' },
 		{ id: 'momal_fire', en: 'Sacred Flame of Momal', rom: 'Momal Seonghwa', ko: '모말성화', lon: 129.33, lat: 34.4, icon: 'local_fire_department', rank: 1, wiki: 'momal-fire', flame: true }
 	];
+	/** Today's names for the holy places the chronicle calls otherwise (the Modern map's). */
+	const TODAY_NAMES: Record<string, { en: string; rom: string; ko: string }> = {
+		paektu: { en: 'Mt. Paektu', rom: 'Baekdusan', ko: '백두산' }
+	};
 	/** Pages the holy sites open: their places' own map names step aside while the Gods view names them. */
 	const HOLY_PAGES = new Set(HOLY.flatMap((h) => [h.id, h.wiki ?? '']));
 	/** In close enough that a group's members stand apart from it. */
 	const closeIn = $derived(kit.zoom.k > 4);
 	const holy = $derived.by(() => {
-		if (!gods || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
+		if (!(gods || modernOn) || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
 		setFishEye(fish);
-		return HOLY.filter((h) => scope === 'samhan' || h.rank === 1).map((h) => ({
+		/* the Modern map keeps only the holy places that stand today, under today's names */
+		return HOLY.filter((h) => (scope === 'samhan' || h.rank === 1) && !(modernOn && h.flame)).map((h) => ({
 			...h,
+			...(modernOn ? TODAY_NAMES[h.id] : null),
 			at: placed(...cosmosProject(h.lon, h.lat), 0)
 		}));
 	});
@@ -1205,7 +1211,7 @@
 	const GOD_PEAKS = new Set(['paektu', 'jolbon', 'gayasan', 'halla', 'tohamsan', 'mt_narim', 'mt_golhwa', 'mt_hyulle']);
 	const peakLift = $derived(fitWidth * 0.012 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
 	const godPeaks = $derived.by(() => {
-		if (!holy.length) return [];
+		if (!holy.length || modernOn) return [];
 		const out: { key: string; at: Vec3 }[] = [];
 		for (const h of holy) {
 			if (GOD_PEAKS.has(h.id)) out.push({ key: h.id, at: [h.at[0], h.at[1] + peakLift, h.at[2]] });
@@ -1568,15 +1574,16 @@
 	{skyBase}
 	bind:beamTops
 	beamTo={palaceUp}
-	mythLabels={!select && (labels || godsOn)}
+	mythLabels={!select && (labels || godsOn) && !modernOn}
 	realmsOnly={godsOn && !labels}
 	{rulers}
-	labels={labels || godsOn}
+	labels={(labels || godsOn) && !modernOn}
 	{rivers}
 	quiet={!!select}
 	{fish}
 	{terrain}
-	{washes}
+	washes={washes && !modernOn}
+	modern={modernOn}
 	{peoples}
 	{nature}
 	{season}
@@ -1598,7 +1605,7 @@
 {#if forestOn}
 	<MapForest woods={WOODS} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
 {/if}
-<MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
+<MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />

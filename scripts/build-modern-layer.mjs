@@ -13,8 +13,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { mesh } from 'topojson-client';
 
-const LON = [108, 148];
-const LAT = [26, 54];
+const LON = [70, 160];
+const LAT = [14, 60];
 /** Keep a point only this far (degrees) from the last one kept. */
 const STEP = 0.03;
 
@@ -97,9 +97,44 @@ const countries = [
 	['cn', 'China', '중국', 120.6, 42.9],
 	['jp', 'Japan', '일본', 133.6, 35.2],
 	['ru', 'Russia', '러시아', 133.6, 45.6],
-	['mn', 'Mongolia', '몽골', 112.0, 46.2]
+	['mn', 'Mongolia', '몽골', 104.0, 46.8],
+	['tw', 'Taiwan', '타이완', 121.0, 23.7]
 ].map(([id, en, ko, lon, lat]) => ({ id, en, ko, at: [lon, lat] }));
 
-const out = { source: 'Natural Earth 1:10m (world-atlas countries-10m); cities by hand', borders: lines, countries, cities };
+/*
+ * areas: today's countries filled, for the Modern map that stands in for the chronicle's. Natural Earth
+ * 1:50m, a wide window (Mongolia and the Russian Far East in it), a point every ~5 km. The countries
+ * the chronicle's lands now lie in are named by id; every other land is one quiet grey.
+ */
+const AREA_LON = [60, 165];
+const AREA_LAT = [8, 64];
+const AREA_STEP = 0.05;
+const NAMED = { 410: 'kr', 408: 'kp', 156: 'cn', 392: 'jp', 643: 'ru', 496: 'mn', 158: 'tw' };
+const topo50 = JSON.parse(readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8'));
+const { feature } = await import('topojson-client');
+const areas = [];
+for (const f of feature(topo50, topo50.objects.countries).features) {
+	const polys = f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+	const rings = [];
+	for (const poly of polys)
+		for (const ring of poly) {
+			let lo = 999, hi = -999, la = 999, lb = -999;
+			for (const [x, y] of ring) (lo = Math.min(lo, x)), (hi = Math.max(hi, x)), (la = Math.min(la, y)), (lb = Math.max(lb, y));
+			if (hi < AREA_LON[0] || lo > AREA_LON[1] || lb < AREA_LAT[0] || la > AREA_LAT[1]) continue;
+			const kept = [];
+			for (const p of ring) {
+				/* clamp into a slightly larger box, so a ring cut by the window still closes */
+				const q = [Math.min(AREA_LON[1] + 2, Math.max(AREA_LON[0] - 2, p[0])), Math.min(AREA_LAT[1] + 2, Math.max(AREA_LAT[0] - 2, p[1]))];
+				const last = kept[kept.length - 1];
+				if (!last || Math.hypot(q[0] - last[0], q[1] - last[1]) >= AREA_STEP) kept.push([+q[0].toFixed(2), +q[1].toFixed(2)]);
+			}
+			if (kept.length > 3) rings.push(kept);
+		}
+	if (rings.length) areas.push({ id: NAMED[+f.id] ?? 'other', rings });
+}
+
+const out = { source: 'Natural Earth 1:10m borders (world-atlas); cities by hand', borders: lines, countries, cities };
 writeFileSync('src/lib/data/modern-map.json', JSON.stringify(out));
-console.log(`${lines.length} border lines, ${lines.reduce((s, l) => s + l.length, 0)} points, ${cities.length} cities`);
+/* the fills are fetched only when Modern is switched on */
+writeFileSync('static/modern-areas.json', JSON.stringify({ source: 'Natural Earth 1:50m (world-atlas countries-50m)', areas }));
+console.log(`${areas.length} areas, ${areas.reduce((s, a) => s + a.rings.reduce((t, r) => t + r.length, 0), 0)} area points, ${lines.length} border lines, ${lines.reduce((s, l) => s + l.length, 0)} points, ${cities.length} cities`);
