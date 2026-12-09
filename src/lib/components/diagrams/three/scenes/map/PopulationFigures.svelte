@@ -1,27 +1,35 @@
 <script lang="ts">
 	/**
-	 * The Population layer: one toy figure for every so many people, dropped from the sky when the layer
-	 * comes on. Each falls under gravity with a little spin, hits its ground, bounces once or twice and
-	 * stands. Two instanced meshes (bodies in the realm's colour, heads in skin), so thousands are a pair
-	 * of draw calls. Once all have landed nothing moves and nothing redraws.
+	 * The Population layer: one toy figure for every so many people, standing where they live and walking
+	 * a little, like the townsfolk of an online world (Heewon, 2026-12-09; the old drop from the sky is gone).
+	 *
+	 * Each figure has a home. It stands a while, then walks to a nearby spot and stands again; now and then it
+	 * walks toward its town and back out to the fields. Where it may stand is the map's to say (`walkable`):
+	 * its own realm's ground, low and open (the plains and valleys, seldom a ridge), never inside a city,
+	 * a workshop or a resource sign, so the crowds gather round them instead of walking through. A walk is
+	 * tested along its way before it starts; a figure that finds no clear way stays where it is.
+	 *
+	 * Two instanced meshes (bodies in the realm's colour, heads in skin), so thousands are a pair of draw
+	 * calls. They move on the map's shared beat, and stand still when Motion is off.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy, untrack } from 'svelte';
 	import * as THREE from 'three';
 	import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 	import type { Vec3 } from '../../kit.svelte';
+	import { ambientBeat } from './ambient';
 
 	let {
 		figures,
 		size,
-		drop
+		walkable
 	}: {
-		/** Where each figure lands, and its colour. */
-		figures: { at: Vec3; color: string }[];
+		/** Where each figure lives, its colour, its realm and its town's middle (world x, z). */
+		figures: { at: Vec3; color: string; polity: string; town: [number, number] }[];
 		/** A figure's height in world units. */
 		size: number;
-		/** How high above its ground a figure starts. */
-		drop: number;
+		/** A walk from a, b to c, d for a figure of this realm: the ground's height at c, d, or null if it may not go. */
+		walkable: (polity: string, ax: number, az: number, bx: number, bz: number) => number | null;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -51,11 +59,11 @@
 	let bodies = $state.raw<THREE.InstancedMesh>();
 	let heads = $state.raw<THREE.InstancedMesh>();
 
-	/** Each figure's fall: height over its ground, speed, when it lets go, its spin while falling. */
-	type Fall = { h: number; v: number; wait: number; spin: THREE.Euler; turn: number; done: boolean; bounces: number };
-	let falls: Fall[] = [];
-	let last = 0;
-	let falling = false;
+	/** One walker: where it is, where it goes, how long it waits there, which way it faces. */
+	type Walker = { x: number; y: number; z: number; tx: number; ty: number; tz: number; sx: number; sy: number; sz: number; t: number; len: number; wait: number; face: number; home: [number, number] };
+	let walkers: Walker[] = [];
+	let seed = 1;
+	const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
 	const m = new THREE.Matrix4();
 	const q = new THREE.Quaternion();
@@ -64,7 +72,7 @@
 	const sc = new THREE.Vector3();
 	const col = new THREE.Color();
 
-	/* a new set of figures (the layer turned on, the year moved): they all drop again */
+	/* a new set of figures (the layer turned on, the year moved): each stands at its home */
 	$effect(() => {
 		const list = figures;
 		const b = bodies;
@@ -72,92 +80,131 @@
 		if (!b || !hd) return;
 		untrack(() => restart(list, b, hd));
 	});
-	/* zooming changes a figure's size: redraw where they stand, without dropping them again */
+	/* zooming changes a figure's size: redraw where they stand */
 	$effect(() => {
 		void size;
 		untrack(() => {
-			if (!falling) {
-				step(0);
-				invalidate();
-			}
+			draw();
+			invalidate();
 		});
 	});
 
 	function restart(list: typeof figures, b: THREE.InstancedMesh, hd: THREE.InstancedMesh) {
-		let seed = list.length + 11;
-		const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-		falls = list.map(() => ({
-			h: drop * (0.7 + rnd() * 0.6),
-			v: 0,
-			/* the realm empties out of the sky over about two seconds, not all at once */
-			wait: rnd() * 1.8,
-			spin: new THREE.Euler((rnd() - 0.5) * 3, rnd() * 6.28, (rnd() - 0.5) * 3),
-			turn: rnd() * 6.28,
-			done: false,
-			bounces: 0
+		seed = list.length + 11;
+		walkers = list.map((f) => ({
+			x: f.at[0],
+			y: f.at[1],
+			z: f.at[2],
+			tx: f.at[0],
+			ty: f.at[1],
+			tz: f.at[2],
+			sx: f.at[0],
+			sy: f.at[1],
+			sz: f.at[2],
+			t: 1,
+			len: 0,
+			wait: rnd() * 4,
+			face: rnd() * 6.28,
+			home: [f.at[0], f.at[2]]
 		}));
 		list.forEach((f, i) => b.setColorAt(i, col.set(f.color)));
 		if (b.instanceColor) b.instanceColor.needsUpdate = true;
 		b.count = hd.count = list.length;
-		last = performance.now();
-		falling = true;
-		step(0);
+		draw();
 		invalidate();
 	}
 
-	function step(dt: number) {
+	/** Choose the next walk: a short stroll round home, or now and then toward the town's edge and back. */
+	function choose(i: number) {
+		const w = walkers[i];
+		const f = figures[i];
+		if (!f) return;
+		const roam = size * 7;
+		for (let tries = 0; tries < 4; tries++) {
+			let tx: number;
+			let tz: number;
+			if (rnd() < 0.25) {
+				/* toward the town: a point a little way short of its middle, on the walker's side */
+				const k = 0.35 + rnd() * 0.3;
+				tx = w.x + (f.town[0] - w.x) * k + (rnd() - 0.5) * roam * 0.6;
+				tz = w.z + (f.town[1] - w.z) * k + (rnd() - 0.5) * roam * 0.6;
+			} else {
+				/* a stroll, pulled back toward home when it has wandered far */
+				const a = rnd() * Math.PI * 2;
+				const r = roam * (0.3 + rnd() * 0.7);
+				tx = w.home[0] + (w.x - w.home[0]) * 0.5 + Math.cos(a) * r;
+				tz = w.home[1] + (w.z - w.home[1]) * 0.5 + Math.sin(a) * r;
+			}
+			/* the whole way must be walkable: tested at its end and at three points along it */
+			let ok = true;
+			let ty = 0;
+			for (const s of [0.25, 0.5, 0.75, 1]) {
+				const h = walkable(f.polity, w.x, w.z, w.x + (tx - w.x) * s, w.z + (tz - w.z) * s);
+				if (h == null) {
+					ok = false;
+					break;
+				}
+				if (s === 1) ty = h;
+			}
+			if (!ok) continue;
+			w.sx = w.x;
+			w.sy = w.y;
+			w.sz = w.z;
+			w.tx = tx;
+			w.ty = ty;
+			w.tz = tz;
+			w.len = Math.hypot(tx - w.x, tz - w.z);
+			w.t = 0;
+			w.face = Math.atan2(tx - w.x, tz - w.z);
+			return;
+		}
+		/* no clear way: stand a while longer */
+		w.wait = 2 + rnd() * 3;
+	}
+
+	function draw() {
 		const b = bodies;
 		const hd = heads;
 		if (!b || !hd) return;
-		const g = (2 * drop) / 1.1 ** 2; // a drop of `drop` takes about 1.1 s
-		let busy = false;
-		for (let i = 0; i < falls.length; i++) {
-			const f = falls[i];
-			const at = figures[i]?.at;
-			if (!at) continue;
-			if (!f.done) {
-				if (f.wait > 0) {
-					f.wait -= dt;
-					busy = true;
-				} else {
-					f.v -= g * dt;
-					f.h += f.v * dt;
-					if (f.h <= 0) {
-						f.h = 0;
-						/* a toy on a table: a smaller hop each time, then it stands */
-						if (f.bounces < 2 && Math.abs(f.v) > g * 0.08) {
-							f.v = -f.v * 0.32;
-							f.bounces++;
-						} else {
-							f.v = 0;
-							f.done = true;
-						}
-					}
-					busy = busy || !f.done;
-				}
-			}
-			/* tumbling in the air, righting itself as it lands */
-			const air = f.wait > 0 ? 1 : Math.min(1, f.h / (drop * 0.25));
-			e.set(f.spin.x * air, f.turn + f.spin.y * air, f.spin.z * air);
+		for (let i = 0; i < walkers.length; i++) {
+			const w = walkers[i];
+			const moving = w.t < 1;
+			/* a little bob in the step while walking */
+			const bob = moving ? Math.abs(Math.sin(w.t * w.len * (6 / Math.max(size, 1e-9)))) * size * 0.06 : 0;
+			e.set(0, w.face, 0);
 			q.setFromEuler(e);
-			const hidden = f.wait > 0;
-			sc.setScalar(hidden ? 0 : size);
-			pos.set(at[0], at[1] + f.h, at[2]);
+			sc.setScalar(size);
+			pos.set(w.x, w.y + bob, w.z);
 			m.compose(pos, q, sc);
 			b.setMatrixAt(i, m);
 			hd.setMatrixAt(i, m);
 		}
 		b.instanceMatrix.needsUpdate = hd.instanceMatrix.needsUpdate = true;
-		falling = busy;
 	}
 
+	const beat = ambientBeat();
+	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let last = performance.now();
 	useTask(
 		() => {
-			if (!falling) return;
+			if (still || document.hidden || !walkers.length) return;
+			if (!beat()) return;
 			const now = performance.now();
-			const dt = Math.min(0.05, (now - last) / 1000);
+			const dt = Math.min(0.2, (now - last) / 1000);
 			last = now;
-			step(dt);
+			/* about a figure's height every two seconds: an amble, not a march */
+			const speed = size * 0.5;
+			for (let i = 0; i < walkers.length; i++) {
+				const w = walkers[i];
+				if (w.t < 1) {
+					w.t = w.len > 0 ? Math.min(1, w.t + (speed * dt) / w.len) : 1;
+					w.x = w.sx + (w.tx - w.sx) * w.t;
+					w.y = w.sy + (w.ty - w.sy) * w.t;
+					w.z = w.sz + (w.tz - w.sz) * w.t;
+					if (w.t >= 1) w.wait = 1.5 + rnd() * 5;
+				} else if ((w.wait -= dt) <= 0) choose(i);
+			}
+			draw();
 			invalidate();
 		},
 		{ autoInvalidate: false }
