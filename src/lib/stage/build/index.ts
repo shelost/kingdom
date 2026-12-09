@@ -16,6 +16,7 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	pyongyang: () => import('./pyongyang').then((m) => m.buildPyongyang),
 	taehak: () => import('./taehak').then((m) => m.buildTaehak),
 	gongbang: () => import('./gongbang').then((m) => m.buildGongbang),
+	hwarang: () => import('./hwarang').then((m) => m.buildHwarang),
 	ansi: () => import('./ansi').then((m) => m.buildAnsi),
 	chek: () => import('./chek').then((m) => m.buildChek),
 	wirye: () => import('./wirye').then((m) => m.buildWirye),

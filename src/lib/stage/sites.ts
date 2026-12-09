@@ -36,7 +36,8 @@ export type StageSiteId =
 	| 'hallakgungi'
 	| 'museum'
 	| 'taehak'
-	| 'gongbang';
+	| 'gongbang'
+	| 'hwarang';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -199,16 +200,17 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'baekje',
 		group: 'kingdoms',
-		basis: { kind: 'fictional', note: 'Baekje’s craft offices, its craftsmen abroad and the workshop finds at Buyeo are record; one walled guild quarter, its plan and every building in it are ours.' },
+		basis: { kind: 'mixed', note: 'The plan is the Wanggung-ri palace at Iksan as excavated: its wall, terraces, great hall, pagoda, rear garden and the workshops by the west wall. That those workshops are six Royal Guilds, and every building in their yards, are ours.' },
 		en: 'The Royal Guilds',
 		ko: '궁중공방',
-		place: 'The workshop quarter of Sabi (Buyeo), between Busosan and the Baengma river',
+		place: 'Inside the palace wall at Wanggung-ri, Iksan: King Mu’s second seat, Euija’s refuge from the clans of Sabi',
 		years: 'The 650s, under Euija',
 		refs: [],
 		facts: [
 			'Record: the Zhou Shu lists among Baekje’s twenty-two offices departments of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, the master founder Baek Maesun, four tile masters and the painter Baekga; the Samguk Yusa that Abiji raised Silla’s nine-storey pagoda in 645.',
-			'Finds: at Neungsan-ri the incense burner lay in the mud of a workshop tank; Gwanbuk-ri and Buyeo’s temple sites have given kilns, crucibles and the patterned bricks of Oe-ri.',
-			'Invention: six guilds in one walled quarter, each yard with its master’s hall and its own workshop: forges for the Sword Guild, a casting pit and bell for the Founders, a climbing kiln for the Tile Masters, a pagoda in scaffolding for the Builders, dye vats and racks of silk for the Silk Guild, and a painting pavilion for the Painters. The Overseer’s Hall at the head of the avenue is the crown’s, not the clans’.',
+			'Record (excavation): the Wanggung-ri palace at Iksan, a stone wall about 240 by 490 m. Its southern half is cut into four terraces with a great hall on the top one, its plan like Gwanbuk-ri’s at Sabi; a kitchen building; a garden of strange rocks and running water across the northern third (some 39,100 m²); and along the west wall a long building, a stone drain and the workshops where gold, glass and bronze were worked. The five-storey stone pagoda on the axis still stands; its date (late Baekje or early Unified Silla) is argued.',
+			'Record: the Gwanseeum Eunghyeongi says King Mu moved his seat to Jimo-milji (Iksan); Mireuksa beside it has a relic deposit dated 639. Finds at Buyeo (the incense burner in the mud of a workshop tank at Neungsan-ri, kilns and crucibles at Gwanbuk-ri) show the same crafts at Sabi.',
+			'Invention: six guilds down the west wall, each yard with its master’s hall and its own workshop: forges for the Sword Guild, a casting pit and bell for the Founders, a climbing kiln for the Tile Masters, a pagoda in scaffolding for the Builders, dye vats and racks of silk for the Silk Guild, and a painting pavilion for the Painters. The Overseer’s Hall on the great hall platform is the crown’s, not the clans’, and Iksan is Euija’s refuge from them.',
 			'In the chronicle the guilds are Baekje’s chaebol: an oligopoly of craft with royal backing, and the one estate the Buyeo house holds without the Eight Clans.'
 		],
 		eras: [{ year: 655, en: '655 · Euija', ko: '655 · 의자왕' }]
@@ -238,6 +240,25 @@ export const STAGE_SITES: StageSite[] = [
 			{ year: 668, en: '668 · the Tang protectorate', ko: '668 · 안동도호부', flag: 'tang' }
 		],
 		defaultYear: 640
+	},
+	{
+		id: 'hwarang',
+		ready: true,
+		flag: 'silla',
+		group: 'kingdoms',
+		basis: { kind: 'fictional', note: 'The hwarang and Seochulji are record; no training ground of theirs is known. The plan follows the Hwarang Educational Institute at the east foot of Namsan, Gyeongju, in outline.' },
+		en: 'The Hwarang Yard',
+		ko: '화랑 연무장',
+		place: 'The flat at the east foot of Namsan, Gyeongju, beside the pond of Seochulji',
+		years: 'The 610s–640s, Classes 51 to the break of the score',
+		refs: [],
+		facts: [
+			'Record: Silla’s hwarang (花郞) and their bands from King Jinheung’s reign; the Samguk Sagi says they trained by going out among the mountains and rivers, and that Kim Yushin at seventeen prayed alone in a cave on the Middle Peak. Namsan, south of the capital, is full of the Silla dead and of Buddhas cut into its rock.',
+			'Record: Seochulji (書出池), the pond on Namsan’s east foot where a letter rose out of the water to King Soji in 488 and saved his life (Samguk Yusa). It is still there.',
+			'Placed: no training ground of the hwarang has been found or recorded. The chronicle puts it on the flat between Seochulji and the hill, where the Hwarang Educational Institute (화랑교육원) has taught young people in the hwarang’s name since 1973.',
+			'Invention: the plan follows that institute in outline, as the Tehak follows the Minjok Leadership Academy: the halls up the slope against Namsan, the field in front of them, the archery range along the south. The painted wall, the timber gate, the tally board of 108 to 108 and the dueling square are ours.'
+		],
+		eras: [{ year: 640, en: '640 · Seondeok', ko: '640 · 선덕여왕' }]
 	},
 	{
 		id: 'taehak',
