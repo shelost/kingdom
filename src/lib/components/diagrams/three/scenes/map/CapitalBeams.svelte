@@ -5,7 +5,7 @@
 	 * finds the seats of power first. The light breathes slowly on the map's shared beat.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
-	import { AdditiveBlending, Color, CylinderGeometry, DoubleSide, ShaderMaterial } from 'three';
+	import { Color, NormalBlending, CylinderGeometry, DoubleSide, ShaderMaterial } from 'three';
 	import { onDestroy } from 'svelte';
 	import type { Vec3 } from '../../kit.svelte';
 	import { ambientBeat } from './ambient';
@@ -44,12 +44,12 @@
 				void main() {
 					float rise = pow(1.0 - vY, 1.8);
 					float core = pow(abs(dot(normalize(vN), normalize(vView))), 1.4);
-					float a = rise * core * 0.75 * breath;
-					gl_FragColor = vec4(mix(color, vec3(1.0), 0.25 * rise), a);
+					float a = rise * (0.35 + 0.65 * core) * 0.8 * breath;
+					gl_FragColor = vec4(mix(color, vec3(1.0), 0.3 * pow(rise, 3.0)), a);
 				}`,
 			transparent: true,
 			depthWrite: false,
-			blending: AdditiveBlending,
+			blending: NormalBlending,
 			side: DoubleSide,
 			toneMapped: false
 		});
