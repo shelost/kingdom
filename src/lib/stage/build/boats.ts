@@ -119,7 +119,7 @@ function hull(p: Parts, h: HullSpec): void {
 		rows.push(dense.map(([x, y]) => new THREE.Vector3(x, y, z0 + rake * ((y - yb) / (yt - yb || 1)))));
 		const yd = yt - h.bulwark;
 		const kd = (yd - yb) / (yt - yb || 1);
-		const across = FINE ? Math.max(2, Math.round((b * 1.94) / 0.1)) : 1;
+		const across = FINE ? Math.max(2, Math.round((h.B * 0.97) / 0.1)) : 1;
 		const drow: THREE.Vector3[] = [];
 		for (let j = 0; j <= across; j++) drow.push(new THREE.Vector3(b * 0.97 * (1 - (2 * j) / across), yd, z0 + rake * kd));
 		deckRows.push(drow);
