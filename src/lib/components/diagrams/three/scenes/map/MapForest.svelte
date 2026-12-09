@@ -10,14 +10,15 @@
 	import * as THREE from 'three';
 	import { fishEye, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
-	import { forestSpots } from '$lib/worldRelief';
+	import { forestSpots, snowCover, type Season } from '$lib/worldRelief';
 
 	let {
 		fine,
 		ground,
 		size,
 		light = true,
-		fish
+		fish,
+		season = 'summer'
 	}: {
 		/** The close elevation bake (MAP_TERRAIN_FINE): its samples say where the forest is. */
 		fine: Int16Array;
@@ -28,6 +29,8 @@
 		light?: boolean;
 		/** The map's fish-eye: the field is on the warped sheet. */
 		fish: FishEyeId;
+		/** Spring's fresh green and azalea, summer's dark leaf, autumn's maples, winter's bare boughs and snow. */
+		season?: Season;
 	} = $props();
 
 	const pineGeo = new THREE.ConeGeometry(0.32, 1, 6, 1).translate(0, 0.5, 0);
@@ -43,7 +46,10 @@
 	});
 
 	/** The peninsula and the Yalu's far bank (the close bake's window): Manchuria's and Japan's forests stay paint. */
-	const plain = $derived(forestSpots(fine, 3));
+	const plain = $derived.by(() => {
+		setFishEye(fish);
+		return forestSpots(fine, 3);
+	});
 	const spots = $derived.by(() => {
 		setFishEye(fish);
 		return plain.map((t) => {
@@ -62,7 +68,15 @@
 	const sc = new THREE.Vector3();
 	const col = new THREE.Color();
 	const PINE = $derived(light ? ['#2f5e3a', '#3a6b40', '#28513a'] : ['#1f3f2a', '#28492e', '#1b3626']);
-	const LEAF = $derived(light ? ['#5f8f45', '#6c9a4c', '#55823f', '#7a9e4e'] : ['#3a5a2c', '#436532', '#334f27', '#4b6634']);
+	/** Broadleaf crowns by season; spring keeps a few azaleas (jindallae) in flower on the hillsides. */
+	const LEAVES: Record<Season, string[]> = {
+		spring: ['#8cbf5e', '#9ccb68', '#7fb456', '#a8d074', '#93c460', '#86ba5a', '#a0cc6c', '#e58fb4'],
+		summer: ['#5f8f45', '#6c9a4c', '#55823f', '#7a9e4e'],
+		autumn: ['#c2482e', '#d6782f', '#dca63a', '#b8582c', '#c98f3a'],
+		winter: ['#8c7a68', '#7d6c5c', '#9a8a78']
+	};
+	const LEAF = $derived(light ? LEAVES[season] : LEAVES[season].map((c) => '#' + new THREE.Color(c).multiplyScalar(0.62).getHexString()));
+	const SNOW = new THREE.Color('#f4f7fb');
 
 	$effect(() => {
 		const g = ground;
@@ -74,16 +88,19 @@
 			const [wx, wz] = toMapWorld(t.x, t.y);
 			const h = s * (0.75 + 0.5 * t.r);
 			v.set(wx, g(wx, wz), wz);
-			sc.set(h, h, h);
+			/* winter's oaks and maples stand bare: thinner, greyer crowns */
+			const bare = season === 'winter' && t.kind === 1;
+			sc.set(bare ? h * 0.72 : h, h, bare ? h * 0.72 : h);
+			const white = snowCover(t.m, t.lat, 0, season) * (t.kind === 2 ? 0.75 : 0.5);
 			q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, t.r * Math.PI * 2);
 			m.compose(v, q, sc);
 			if (t.kind === 2) {
 				pines.setMatrixAt(a, m);
-				pines.setColorAt(a, col.set(PINE[Math.floor(t.r * PINE.length)]));
+				pines.setColorAt(a, col.set(PINE[Math.floor(t.r * PINE.length)]).lerp(SNOW, white));
 				a++;
 			} else {
 				leaves.setMatrixAt(b, m);
-				leaves.setColorAt(b, col.set(LEAF[Math.floor(t.r * LEAF.length)]));
+				leaves.setColorAt(b, col.set(LEAF[Math.floor(t.r * LEAF.length)]).lerp(SNOW, white));
 				b++;
 			}
 		}

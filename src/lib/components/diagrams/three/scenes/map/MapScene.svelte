@@ -37,7 +37,7 @@
 	import { MAP_MARKERS, PLACES, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
 	import { siteFlag, type StageSite, type StageSiteId } from '$lib/stage/sites';
-	import { flatField, heightAt, loadTerrainTiles, loadWorldDem, pangaeaField, reliefFor, reliefInset, reliefWindow, terrainTilesVersion, type WorldDem } from '$lib/worldRelief';
+	import { flatField, heightAt, loadTerrainTiles, loadWorldDem, pangaeaField, reliefFor, reliefInset, reliefWindow, terrainTilesVersion, type Season, type WorldDem } from '$lib/worldRelief';
 	/** Patches narrower than this (sheet units, ~280 km) fetch the tiled close relief. */
 	const TILE_REACH = 200;
 	import type { RoadPoint } from '$lib/kangrimRoad';
@@ -82,6 +82,7 @@
 		washes = true,
 		peoples = true,
 		nature = true,
+		season = 'summer',
 		mythic = true,
 		gaze = 'above',
 		split = 1,
@@ -131,6 +132,8 @@
 		/** Cosmos sheets: the ten peoples, the biomes and rivers, the myth fringe. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Natural's season: cover colours, the trees' leaves and the snow. */
+		season?: Season;
 		mythic?: boolean;
 		/** Named 3D camera. Above keeps the scope's own tilt. */
 		gaze?: CosmosGaze;
@@ -1501,6 +1504,7 @@
 	{washes}
 	{peoples}
 	{nature}
+	{season}
 	{mythic}
 	{split}
 	{pangaea}
@@ -1517,7 +1521,7 @@
 {/if}
 
 {#if forestOn && dem?.fine}
-	<MapForest fine={dem.fine} {fish} ground={minisGround} size={forestSize} light={kit.palette.light} />
+	<MapForest fine={dem.fine} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
 {/if}
 <MapMinis active={minisOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 

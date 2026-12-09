@@ -1934,6 +1934,8 @@ export type ReliefLayers = {
 	lift?: HTMLCanvasElement;
 	/** The land's cover near the peninsula: forests, paddies, alpine rock, beaches and tidal flats (with Natural on). */
 	cover?: HTMLCanvasElement;
+	/** The season's snow (Natural), laid over the nations' colours: the white is on the land, whoever holds it. */
+	snow?: HTMLCanvasElement;
 };
 
 export interface CosmosPaint {
@@ -2503,6 +2505,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.drawImage(relief.lift, 0, 0, w, h);
+		ctx.restore();
+	}
+	if (relief?.snow && nature) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(relief.snow, 0, 0, w, h);
 		ctx.restore();
 	}
 	if (hegemonHalo) {

@@ -9,6 +9,7 @@
 	import { YEAR_MAX, YEAR_MIN } from '$lib/borders';
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
+	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
@@ -81,6 +82,8 @@
 	let modern = $state(false);
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
+	/** Natural's season: the woods' colours, the fields, and how far the snow comes down. */
+	let season = $state<Season>('summer');
 	/** Civilization / Ten Peoples / Ten Hells colour washes. Off = bare topography. */
 	let washes = $state(true);
 	/** Named 3D camera on the cosmos frame. */
@@ -165,6 +168,12 @@
 	 * (realms, seats, tribes, peoples) and the myths' (the gods and their holy places, the myth sheet).
 	 * A type is on while any of its parts is; the Show row below holds the parts of the types that are on.
 	 */
+	const SEASONS: { id: Season; en: string; ko: string }[] = [
+		{ id: 'spring', en: 'Spring', ko: '봄' },
+		{ id: 'summer', en: 'Summer', ko: '여름' },
+		{ id: 'autumn', en: 'Autumn', ko: '가을' },
+		{ id: 'winter', en: 'Winter', ko: '겨울' }
+	];
 	type MapType = 'natural' | 'elevation' | 'political' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
 	let military = $state({ forts: false, walls: false, passes: false });
@@ -227,6 +236,8 @@
 		if (typeOn.natural) {
 			out.push({ id: 'nature', en: 'Forests & names', ko: '숲과 지명', on: sheets.nature, flip: () => (sheets.nature = !sheets.nature) });
 			out.push({ id: 'rivers', en: 'Rivers', ko: '강', on: layers.rivers, flip: () => (layers.rivers = !layers.rivers) });
+			if (groundHere)
+				for (const s of SEASONS) out.push({ id: `season-${s.id}`, en: s.en, ko: s.ko, on: season === s.id, flip: () => (season = s.id) });
 		}
 		if (typeOn.military) {
 			out.push({ id: 'forts', en: 'Fortresses', ko: '성', on: military.forts, flip: () => (military.forts = !military.forts) });
@@ -326,6 +337,7 @@
 					{washes}
 					peoples={sheets.peoples}
 					nature={sheets.nature}
+					{season}
 					mythic={sheets.myth}
 					{split}
 					rivers={layers.rivers}
@@ -372,6 +384,7 @@
 						washes,
 						peoples: sheets.peoples,
 						nature: sheets.nature,
+						season,
 						mythic: sheets.myth,
 						gaze,
 						split,

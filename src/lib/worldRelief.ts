@@ -8,7 +8,7 @@
  * turned inside out (ranges become chasms); the Western Heavens lens is the Ocean
  * of Life with the flower fields rising out of it. No three.js here.
  */
-import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
+import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, fishEye, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
 import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES } from '$lib/mapTerrain';
@@ -1132,28 +1132,103 @@ const shades = new Map<string, ReliefLayers>();
  * 3 paddies and fields on the low flat ground; 4 bare rock and alpine meadow above the trees; 5 sand on
  * low shores open to the sea; 6 the west coast's tidal flats (getbol), mud under shallow water.
  */
-export type CoverClass = 0 | 1 | 2 | 3 | 4 | 5 | 6;
-const COVER: Record<Exclude<CoverClass, 0>, [Rgb, Rgb]> = {
-	1: [[92, 138, 74], [58, 92, 50]],
-	2: [[60, 108, 70], [36, 72, 46]],
-	3: [[168, 190, 110], [104, 120, 70]],
-	4: [[200, 192, 176], [120, 114, 104]],
-	5: [[236, 218, 166], [150, 136, 100]],
-	6: [[168, 152, 128], [92, 82, 70]]
-};
-const COVER_ALPHA: Record<Exclude<CoverClass, 0>, number> = { 1: 0.88, 2: 0.9, 3: 0.62, 4: 0.75, 5: 0.9, 6: 0.68 };
 /**
- * The cover's two places, on the fish-eyed sheet: the peninsula's west coast, where the tide goes out for
- * kilometres (Ganghwa to Mokpo, lon 124–127.2, lat 34.2–38.9), and the conifer north past the Yalu (lat 40.6+).
+ * Land cover classes (INVENTION, derived from height, slope and latitude; no record maps the 7th century's
+ * land): 1 broadleaf (oak, maple, with Korean red pine), 2 conifer (pine, fir, spruce, larch), 3 rice paddy,
+ * 4 bare rock, 5 sand, 6 tidal mud flat (getbol), 7 dry fields (millet, barley, beans), 8 grass and scrub
+ * (cleared hills, burnt-over ground, grazing), 9 alpine meadow, 10 reed marsh at the river mouths.
  */
-export type CoverZones = { wx0: number; wx1: number; wy0: number; wy1: number; northY: number };
+export type CoverClass = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+/** The year's four faces. Natural's season switch; summer by default. */
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+type Hue = Record<Exclude<CoverClass, 0>, Rgb>;
+const SAND: Rgb = [236, 218, 166];
+const MUD: Rgb = [168, 152, 128];
+const ROCK: Rgb = [200, 192, 176];
+const COVER_SEASON: Record<Season, Hue> = {
+	spring: { 1: [140, 182, 96], 2: [70, 118, 76], 3: [150, 180, 188], 4: ROCK, 5: SAND, 6: MUD, 7: [150, 182, 96], 8: [170, 188, 112], 9: [176, 170, 146], 10: [150, 172, 120] },
+	summer: { 1: [92, 138, 74], 2: [60, 108, 70], 3: [140, 184, 92], 4: ROCK, 5: SAND, 6: MUD, 7: [178, 184, 112], 8: [154, 172, 102], 9: [156, 168, 118], 10: [118, 158, 116] },
+	autumn: { 1: [198, 112, 54], 2: [72, 106, 70], 3: [214, 184, 96], 4: ROCK, 5: SAND, 6: MUD, 7: [198, 172, 120], 8: [192, 166, 108], 9: [162, 130, 96], 10: [204, 190, 146] },
+	winter: { 1: [150, 130, 112], 2: [70, 96, 82], 3: [206, 196, 172], 4: [228, 232, 238], 5: [224, 214, 186], 6: MUD, 7: [192, 178, 152], 8: [182, 170, 142], 9: [232, 236, 242], 10: [198, 186, 152] }
+};
+/** Autumn's woods are not one colour: maple red, oak orange, ginkgo and birch gold. */
+const AUTUMN_LEAF: Rgb[] = [
+	[186, 72, 48],
+	[206, 120, 52],
+	[214, 166, 62]
+];
+const COVER_ALPHA: Record<Exclude<CoverClass, 0>, number> = { 1: 0.88, 2: 0.9, 3: 0.66, 4: 0.75, 5: 0.9, 6: 0.68, 7: 0.7, 8: 0.66, 9: 0.8, 10: 0.7 };
+/** The hue of a class in a season, light or dark map. */
+export function coverRgb(c: Exclude<CoverClass, 0>, season: Season, light: boolean, n = 0.5): Rgb {
+	let rgb = COVER_SEASON[season][c];
+	if (season === 'autumn' && c === 1) rgb = n < 0.33 ? AUTUMN_LEAF[0] : n < 0.66 ? AUTUMN_LEAF[1] : AUTUMN_LEAF[2];
+	return light ? rgb : [rgb[0] * 0.62, rgb[1] * 0.62, rgb[2] * 0.62];
+}
+
+/** Value noise on the sheet: woods, fields and clearings in patches, not in bands. */
+const hash2 = (a: number, b: number) => {
+	const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+	return h - Math.floor(h);
+};
+export function valueNoise(x: number, y: number): number {
+	const i = Math.floor(x);
+	const j = Math.floor(y);
+	const u = x - i;
+	const v = y - j;
+	const su = u * u * (3 - 2 * u);
+	const sv = v * v * (3 - 2 * v);
+	const a = hash2(i, j) + (hash2(i + 1, j) - hash2(i, j)) * su;
+	const b = hash2(i, j + 1) + (hash2(i + 1, j + 1) - hash2(i, j + 1)) * su;
+	return a + (b - a) * sv;
+}
+/** Two octaves at the scale of a county: which hills were cleared, which kept their woods. */
+export const coverNoise = (x: number, y: number) => 0.65 * valueNoise(x / 7, y / 7) + 0.35 * valueNoise(x / 2.3 + 40, y / 2.3 + 40);
+
+/**
+ * The cover's places, on the fish-eyed sheet: the west coast, where the tide goes out for kilometres
+ * (Ganghwa to Mokpo, lon 124–127.2, lat 34.2–38.9); the conifer north past the Yalu (lat 40.6+); and the
+ * rice line (lat 39.3): north of it the lowlands are dry fields of millet and barley, south of it paddies.
+ * `lats` reads a sheet y back to a latitude near lon 127 (for the snow line).
+ */
+export type CoverZones = { wx0: number; wx1: number; wy0: number; wy1: number; northY: number; riceY: number; lats: [number, number][] };
 export function coverZones(): CoverZones {
 	const [wx0, wy0] = cosmosProject(124, 38.9);
 	const [wx1, wy1] = cosmosProject(127.2, 34.2);
-	return { wx0, wx1, wy0, wy1, northY: cosmosProject(127, 40.6)[1] };
+	const lats: [number, number][] = [];
+	for (let lat = 46; lat >= 31; lat -= 1) lats.push([cosmosProject(127, lat)[1], lat]);
+	return { wx0, wx1, wy0, wy1, northY: cosmosProject(127, 40.6)[1], riceY: cosmosProject(127, 39.3)[1], lats };
+}
+/** Latitude at a sheet y (fish-eyed), from the zones' table. */
+export function latAt(z: CoverZones, y: number): number {
+	const t = z.lats;
+	if (y <= t[0][0]) return t[0][1];
+	for (let k = 1; k < t.length; k++)
+		if (y <= t[k][0]) {
+			const [y0, l0] = t[k - 1];
+			const [y1, l1] = t[k];
+			return l0 + ((y - y0) / (y1 - y0 || 1)) * (l1 - l0);
+		}
+	return t[t.length - 1][1];
 }
 
-export function coverClass(v: number, l: number, r: number, u: number, dn: number, cellMetres: number, x: number, y: number, z: CoverZones): CoverClass {
+/**
+ * How white the ground lies in a season (0–1): the snow line falls with latitude, so in winter Goguryeo's
+ * mountains and the Gaema Plateau are deep in snow, the north's plains dusted, and the south white only on
+ * its high ridges; in spring and autumn only the high north (Mt. Taebek, the Gaema ranges) keeps it.
+ */
+export function snowCover(v: number, lat: number, slope: number, season: Season): number {
+	if (v <= 0) return 0;
+	const line =
+		lat >= 41.5 ? 0 : lat >= 40 ? ((41.5 - lat) / 1.5) * 200 : lat >= 38 ? 200 + ((40 - lat) / 2) * 350 : lat >= 36 ? 550 + ((38 - lat) / 2) * 350 : 900 + (36 - lat) * 220;
+	const lift = season === 'winter' ? 0 : season === 'spring' ? 1350 : season === 'autumn' ? 1750 : 2450;
+	const t = (v - line - lift) / 380;
+	let a = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+	/* the northern plains under a thin winter dusting */
+	if (season === 'winter' && lat > 39.2) a = Math.max(a, Math.min(0.42, (lat - 39.2) * 0.3));
+	return a * (1 - Math.min(1, slope * 2.5) * 0.45);
+}
+
+export function coverClass(v: number, l: number, r: number, u: number, dn: number, cellMetres: number, x: number, y: number, z: CoverZones, n = coverNoise(x, y)): CoverClass {
 	const westCoast = x > z.wx0 && x < z.wx1 && y > z.wy0 && y < z.wy1;
 	const shoreLand = v > 0 && Math.min(l, r, u, dn) <= 0;
 	if (v <= 0) {
@@ -1162,15 +1237,24 @@ export function coverClass(v: number, l: number, r: number, u: number, dn: numbe
 	}
 	const slope = Math.hypot(r - l, dn - u) / 2 / cellMetres;
 	if (shoreLand && v < 14 && slope < 0.04 && !westCoast) return 5;
-	if (v > 2000) return 4;
-	if (v < 70 && slope < 0.025) return 3;
+	if (v > 2300) return 4;
+	if (v > 1850) return 9;
+	const north = y < z.riceY;
+	/* the valley floors and coastal plains: paddies south of the rice line, dry fields north of it */
+	if (v < 90 && slope < 0.025) return north ? 7 : n > 0.8 ? 7 : 3;
+	/* gentle ground below the hills: fields, with woodlots and village groves */
+	if (v < 320 && slope < 0.06) return n > 0.7 ? 1 : n < 0.3 ? 8 : 7;
+	/* the low hills, cut over for fuel and grazing: scrub and grass where the noise says cleared */
+	if (v < 520 && slope < 0.13 && n < 0.4) return n < 0.22 ? 8 : 7;
+	/* the high plateau's flat tops: burnt-over fields (hwajeon) and open larch meadow among the conifers */
+	if (v > 750 && slope < 0.05 && north && n < 0.38) return n < 0.2 ? 8 : 7;
 	/* the far north (past the Yalu) and the high ground keep the conifers */
 	if (v > 1100 || (y < z.northY && v > 400)) return 2;
 	return 1;
 }
 
-export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
-	const key = `${f.key}|${light}`;
+export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'summer'): ReliefLayers {
+	const key = `${f.key}|${light}|${season}`;
 	const hit = shades.get(key);
 	if (hit) return hit;
 	if (shades.size > 8) shades.clear();
@@ -1179,12 +1263,15 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	const shade = document.createElement('canvas');
 	const lift = document.createElement('canvas');
 	const cover = document.createElement('canvas');
-	tint.width = shade.width = lift.width = cover.width = nx;
-	tint.height = shade.height = lift.height = cover.height = ny;
+	const snow = document.createElement('canvas');
+	tint.width = shade.width = lift.width = cover.width = snow.width = nx;
+	tint.height = shade.height = lift.height = cover.height = snow.height = ny;
 	const ti = tint.getContext('2d')!.createImageData(nx, ny);
 	const si = shade.getContext('2d')!.createImageData(nx, ny);
 	const li = lift.getContext('2d')!.createImageData(nx, ny);
 	const ci = cover.getContext('2d')!.createImageData(nx, ny);
+	const ni = snow.getContext('2d')!.createImageData(nx, ny);
+	let snowy = false;
 	/** Land cover only near the peninsula, where the classes below hold (East Asia's temperate coasts). */
 	const covered = f.scope === 'samhan' || f.scope === 'sphere';
 	const zones = coverZones();
@@ -1269,15 +1356,28 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 			}
 			if (covered && !abyss) {
 				const wy = f.box.y + j * (f.box.h / (ny - 1));
-				let c = coverClass(v, l, r, u, dn, cellMetres, wx, wy, zones);
-				/* a river's own banks are fields, not beach */
-				if (c === 5 && channelAt(...unfishFast(wx, wy)) > 0.03) c = 3;
+				const n = coverNoise(wx, wy);
+				let c = coverClass(v, l, r, u, dn, cellMetres, wx, wy, zones, n);
+				/* a river's own banks are fields, not beach; its mouth on the flats is reed marsh */
+				if (c === 5 || ((c === 3 || c === 7) && v < 8)) {
+					const ch = channelAt(...unfishFast(wx, wy));
+					if (c === 5 && ch > 0.03) c = 3;
+					else if (c !== 5 && ch > 0.08) c = 10;
+				}
 				if (c) {
-					const rgb = COVER[c][light ? 0 : 1];
+					const rgb = coverRgb(c, season, light, valueNoise(wx * 1.7, wy * 1.7));
 					ci.data[o] = rgb[0];
 					ci.data[o + 1] = rgb[1];
 					ci.data[o + 2] = rgb[2];
 					ci.data[o + 3] = COVER_ALPHA[c] * 255;
+				}
+				const sn = snowCover(v, latAt(zones, wy), Math.hypot(r - l, dn - u) / 2 / cellMetres, season);
+				if (sn > 0.02) {
+					snowy = true;
+					ni.data[o] = light ? 250 : 222;
+					ni.data[o + 1] = light ? 252 : 228;
+					ni.data[o + 2] = 255;
+					ni.data[o + 3] = sn * (light ? 0.88 : 0.7) * 255;
 				}
 			}
 			if (v > 0 && !abyss) {
@@ -1300,45 +1400,36 @@ export function reliefPaint(f: ReliefField, light: boolean): ReliefLayers {
 	cg.filter = `blur(${Math.max(0.6, nx / 900).toFixed(2)}px)`;
 	cg.drawImage(raw, 0, 0);
 	cg.filter = 'none';
-	const out = { key, tint, shade, lift, cover: covered ? cover : undefined };
+	if (snowy) {
+		raw.getContext('2d')!.putImageData(ni, 0, 0);
+		const sg = snow.getContext('2d')!;
+		sg.filter = `blur(${Math.max(0.6, nx / 1100).toFixed(2)}px)`;
+		sg.drawImage(raw, 0, 0);
+		sg.filter = 'none';
+	}
+	const out = { key, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
 	shades.set(key, out);
 	return out;
 }
 
 /**
- * Where the trees stand, from the close bake (MAP_TERRAIN_FINE, ~1 km a sample): one tree every `stride`
- * samples where the ground says forest, jittered so the rows do not show. Points are on the plain sheet
- * (not fish-eyed). `kind` 1 is broadleaf, 2 pine and fir (see `coverClass`).
+ * Where the trees stand, from the close bake (MAP_TERRAIN_FINE, ~1 km a sample): where the ground says
+ * forest (`coverClass` on the fish-eyed sheet, so the trees and the painted cover agree), in groves with
+ * clearings between them. Points are on the plain sheet (not fish-eyed). `kind` 1 is broadleaf, 2 pine and
+ * fir; a share of the southern woods is Korean red pine. `m` is the ground's height and `lat` its latitude,
+ * for the season's snow.
  */
-export function forestSpots(fine: Int16Array, stride: number): { x: number; y: number; kind: 1 | 2; r: number }[] {
+export type TreeSpot = { x: number; y: number; kind: 1 | 2; r: number; m: number; lat: number };
+export function forestSpots(fine: Int16Array, stride: number): TreeSpot[] {
 	const f = MAP_TERRAIN_FINE;
 	const nx = f.nx;
 	const dx = f.w / (f.nx - 1);
 	const dy = f.h / (f.ny - 1);
 	const cellMetres = dx * KM_PER_UNIT * 1000;
-	const fz = coverZones();
-	const [wx0, wy0] = unfishFast(fz.wx0, fz.wy0);
-	const [wx1, wy1] = unfishFast(fz.wx1, fz.wy1);
-	const zones = { wx0, wy0, wx1, wy1, northY: unfishFast(fz.wx0, fz.northY)[1] };
-	const out: { x: number; y: number; kind: 1 | 2; r: number }[] = [];
+	const zones = coverZones();
+	const out: TreeSpot[] = [];
 	let seed = 7;
 	const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-	/** Value noise over the sheet: woods stand in patches with clearings, fields and villages between them. */
-	const hash = (a: number, b: number) => {
-		const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-		return h - Math.floor(h);
-	};
-	const noise = (x: number, y: number) => {
-		const i = Math.floor(x);
-		const j = Math.floor(y);
-		const u = x - i;
-		const v = y - j;
-		const su = u * u * (3 - 2 * u);
-		const sv = v * v * (3 - 2 * v);
-		const a = hash(i, j) + (hash(i + 1, j) - hash(i, j)) * su;
-		const b = hash(i, j + 1) + (hash(i + 1, j + 1) - hash(i, j + 1)) * su;
-		return a + (b - a) * sv;
-	};
 	/** The bake's window ends in straight lines; thin the trees toward it so the woods fade, never stop at a ruler's edge. */
 	const rim = Math.min(f.w, f.h) * 0.14;
 	for (let j = 1; j < f.ny - 1; j += stride)
@@ -1346,20 +1437,26 @@ export function forestSpots(fine: Int16Array, stride: number): { x: number; y: n
 			const p = j * nx + i;
 			if (fine[p] <= 30) continue;
 			/* a few cells back from the shore: the painted coast is drawn smoother than the bake, and a tree never stands in the sea */
-			const r = 3;
-			if (i < r || j < r || i >= nx - r || j >= f.ny - r) continue;
-			if (fine[p - r] <= 0 || fine[p + r] <= 0 || fine[p - r * nx] <= 0 || fine[p + r * nx] <= 0) continue;
+			const rr = 3;
+			if (i < rr || j < rr || i >= nx - rr || j >= f.ny - rr) continue;
+			if (fine[p - rr] <= 0 || fine[p + rr] <= 0 || fine[p - rr * nx] <= 0 || fine[p + rr * nx] <= 0) continue;
 			const x = f.x + i * dx;
 			const y = f.y + j * dy;
-			const c = coverClass(fine[p], fine[p - 1], fine[p + 1], fine[p - nx], fine[p + nx], cellMetres, x, y, zones);
+			const [fx, fy] = fishEye(x, y);
+			const n = coverNoise(fx, fy);
+			const c = coverClass(fine[p], fine[p - 1], fine[p + 1], fine[p - nx], fine[p + nx], cellMetres, fx, fy, zones, n);
 			if (c !== 1 && c !== 2) continue;
 			const edge = Math.min(x - f.x, f.x + f.w - x, y - f.y, f.y + f.h - y) / rim;
 			const fade = Math.min(1, Math.max(0, edge)) ** 1.5;
-			/* groves: two octaves, about half the forest land wooded thickly and the rest open */
-			const n = 0.65 * noise(x / 7, y / 7) + 0.35 * noise(x / 2.3 + 40, y / 2.3 + 40);
+			/* groves: about half the forest ground wooded thickly, the rest open */
 			const wood = Math.min(1, Math.max(0, (n - 0.42) / 0.2));
 			if (rnd() > wood * fade) continue;
-			for (let g = 0; g < 2; g++) out.push({ x: x + (rnd() - 0.5) * dx * stride, y: y + (rnd() - 0.5) * dy * stride, kind: c, r: rnd() });
+			const lat = latAt(zones, fy);
+			for (let g = 0; g < 2; g++) {
+				const r = rnd();
+				const kind: 1 | 2 = c === 1 && r < 0.28 ? 2 : c;
+				out.push({ x: x + (rnd() - 0.5) * dx * stride, y: y + (rnd() - 0.5) * dy * stride, kind, r, m: fine[p], lat });
+			}
 		}
 	return out;
 }
