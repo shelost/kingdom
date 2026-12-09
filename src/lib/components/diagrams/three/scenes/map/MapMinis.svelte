@@ -4,7 +4,7 @@
 	 * peninsula: Surabol's crescent and its pagoda, Sabi under Busosan, the General's Tomb,
 	 * the dolmens, the shrines of the sacred mountains.
 	 *
-	 * They keep one size on screen whatever the zoom (`hold`). The builder's code loads with the 3D
+	 * They are sized to the land, small over the whole peninsula (`hold`). The builder's code loads with the 3D
 	 * peninsula; a site is built only when it is on screen and nearly big enough to see, one piece
 	 * per idle moment, so the building never costs a frame; it comes up out of the ground
 	 * as it fades in, and a site long out of view is let go. Hovering a piece names it
@@ -15,6 +15,7 @@
 	import * as THREE from 'three';
 	import { cosmosProject, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
+	import { sceneSizeStep } from '$lib/mapLod';
 	import type { MiniPiece, MiniSite } from '$lib/stage/build/minis';
 	import KitLabel from '../../KitLabel.svelte';
 	import { getKit, type Vec3 } from '../../kit.svelte';
@@ -58,13 +59,13 @@
 	});
 
 	/**
-	 * The towns keep one size on screen at every zoom: at the whole peninsula they stand as large as the
-	 * Places home's (four times their size at a close look), and they shrink on the ground as the view
-	 * comes in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the
-	 * ground again only a few times over a zoom, never every frame.
+	 * The towns are sized to the land, not the screen (`sceneSize` in mapLod.ts, Heewon 2026-12-09): small
+	 * over the whole peninsula, as large as a view of the south shows them, a little less on the ground
+	 * closer in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the ground
+	 * again only a few times over a zoom, never every frame.
 	 */
 	const HOLD = 4;
-	const hold = $derived(HOLD * 2 ** (-Math.round(Math.log2(Math.max(1, kit.zoom.k)) * 8) / 8));
+	const hold = $derived(HOLD * sceneSizeStep(kit.zoom.k));
 
 	/** Where each site and piece stands on the world plane, and its two scales in world units. */
 	type Anchor = {
