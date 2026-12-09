@@ -42,7 +42,7 @@
 	import { MAP_MARKERS, PLACES, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
 	import { siteFlag, type StageSite, type StageSiteId } from '$lib/stage/sites';
-	import { flatField, heightAt, loadTerrainTiles, loadWorldDem, pangaeaField, reliefFor, reliefInset, reliefWindow, terrainTilesVersion, type Season, type WorldDem } from '$lib/worldRelief';
+	import { flatField, heightAt, loadTerrainTiles, metresAt, loadWorldDem, pangaeaField, reliefFor, reliefInset, reliefWindow, terrainTilesVersion, type Season, type WorldDem } from '$lib/worldRelief';
 	/** Patches narrower than this (sheet units, ~280 km) fetch the tiled close relief. */
 	const TILE_REACH = 200;
 	import type { RoadPoint } from '$lib/kangrimRoad';
@@ -1589,18 +1589,25 @@
 		return terrain ? f : flatField(f);
 	});
 	/**
-	 * A frame's exaggeration is set for the whole frame; coming in close, the same 15× makes a small
-	 * island a pillar: Halla, a broad shield of some 6°, stood as a spike. The close patch eases toward
-	 * ~2–3× as it narrows (it is rebuilt only when its
-	 * quantized box changes, so this costs nothing per frame).
+	 * A frame's exaggeration is set for the whole frame. The close patch eases a little lower as it narrows
+	 * (Jeju keeps its own shield damping in worldRelief), never below three-quarters, so the mountains read
+	 * the same at every zoom. It is rebuilt only when its quantized box changes, so this costs nothing per frame.
 	 */
 	function closeSquash(side: number): number {
 		if (scope === 'world' || scope === 'cosmos') return 1;
 		const fit = cameraBox(scope, false);
-		/* at the closest, under 2× true height: a mountain keeps nearly its real slope (Gyeongju's ridges are
-		   hills round a basin, not Alps), and the elevation tint shows the rest */
-		return Math.max(0.2, Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.5));
+		/* Heewon, 2026-12-09: "the mountains should also not change this much based on zoom level". The close
+		   ground keeps at least three-quarters of the wide one's height; the ranges' raised body (worldRelief's
+		   massif) keeps the close hills from standing as spikes instead. */
+		return 0.75 + 0.25 * Math.min(1, (side / Math.max(fit.w, fit.h)) ** 0.5);
 	}
+	/**
+	 * The land as a thin slab over the sea (Heewon, 2026-12-09: the close view's "thin slice of terrain above
+	 * sea level… at every level of resolution, this exact width"): the sea sinks this far under the coast,
+	 * a fixed share of the view, so the slab keeps one width on screen from the whole peninsula to one bay.
+	 */
+	const SHELF = 0.006;
+	const shelf = $derived(view3d && (scope === 'samhan' || scope === 'sphere') ? (SHELF * fitWidth) / Math.max(1, kit.zoom.k) : 0);
 	const closeAlpha = $derived.by(() => {
 		if (!inset) return 0;
 		return detailAlpha(view, cameraBox(scope, false), scope);
@@ -1625,7 +1632,15 @@
 	/** Natural's forests as trees: on the peninsula, once the view comes in. */
 	/** Trees only at the named woods (`woods.ts`), in 3D on the peninsula with Natural on; the rest of the forest is the cover's paint. */
 	const forestOn = $derived(view3d && nature && !beginning && !select && scope === 'samhan');
+<<<<<<< Updated upstream
 	const forestSize = $derived(fitWidth * 0.0085 * holdStep);
+=======
+	const forestSize = $derived(fitWidth * 0.006 * (1 / Math.max(1, kit.zoom.k)) ** 0.6);
+	const forestMetres = $derived.by(() => {
+		const f = field;
+		return (x: number, y: number) => (f ? metresAt(f, x, y) : 1);
+	});
+>>>>>>> Stashed changes
 	const minisGround = $derived.by(() => {
 		void closeOn;
 		void inset;
@@ -1878,6 +1893,7 @@
 	{beginning}
 	{onwiki}
 	{inset}
+	{shelf}
 	insetAlpha={closeAlpha}
 	{insetPaint}
 	insetFeather={stablePatch ? (patchCapped || !(scope === 'samhan' || scope === 'sphere') ? 0.22 : 0.06) : 0}
@@ -1888,7 +1904,7 @@
 {/if}
 
 {#if forestOn}
-	<MapForest woods={WOODS} {fish} {season} ground={minisGround} size={forestSize} light={kit.palette.light} />
+	<MapForest woods={WOODS} {fish} {season} ground={minisGround} metres={forestMetres} size={forestSize} light={kit.palette.light} />
 {/if}
 <MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
 

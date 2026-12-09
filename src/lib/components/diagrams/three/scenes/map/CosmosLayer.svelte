@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshLambertMaterial } from 'three';
 	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
@@ -70,6 +70,7 @@
 		nature = true,
 		season = 'summer',
 		campsWalk = false,
+		shelf = 0,
 		mythic = true,
 		split = 1,
 		realmsOnly = false,
@@ -122,6 +123,8 @@
 		season?: Season;
 		/** The nomads' camps walk in 3D: the paint keeps only their grounds, faint. */
 		campsWalk?: boolean;
+		/** World units the sea sits under the land, so the land reads as a thin slab at every zoom. */
+		shelf?: number;
 		mythic?: boolean;
 		/** 0 = Pangaea (one circle), 1 = the split cosmos. Drives the shader only. */
 		split?: number;
@@ -553,6 +556,22 @@
 		groundMat.setNight(!kit.palette.light);
 		invalidate();
 	});
+	/** The land shelf: the sea floor and the water sink under the land by `shelf` (vertex attribute `shelf`, reliefMesh). */
+	const shelfU = { value: 0 };
+	$effect(() => {
+		groundMat.setShelf(shelf);
+		shelfU.value = shelf;
+		invalidate();
+	});
+	const shelved = (mat: MeshLambertMaterial) => {
+		mat.onBeforeCompile = (shader) => {
+			shader.uniforms.uShelf = shelfU;
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute float shelf;\nuniform float uShelf;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y -= (1.0 - shelf) * uShelf;');
+		};
+		mat.customProgramCacheKey = () => 'close-shelf-v1';
+	};
 	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
 	$effect(() => {
 		sea.setScale(3000, fitWidth * 0.006);
@@ -948,7 +967,7 @@
 			<T.Mesh geometry={ground.falls} material={falls.mat} renderOrder={1} />
 		{/if}
 		{#if ground.water && split > 0.35}
-			<T.Mesh geometry={ground.water} material={sea.mat} position.y={fitWidth * 0.0004} renderOrder={1} />
+			<T.Mesh geometry={ground.water} material={sea.mat} position.y={shelf > 0 ? -WATER_Y - shelf * 0.6 : fitWidth * 0.0004} renderOrder={1} />
 		{/if}
 		{#if field && !beginning}
 			<CosmosClouds
@@ -966,6 +985,7 @@
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
 				<!-- the paint already holds the hillshade: a share of it glows on its own, so the light does not shade the hills twice -->
 				<T.MeshLambertMaterial
+					oncreate={shelved}
 					map={insetFace ?? insetTex}
 					emissiveMap={insetFace ?? insetTex}
 					emissive="#ffffff"

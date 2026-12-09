@@ -1,9 +1,10 @@
 <script lang="ts">
 	/**
-	 * The forests of the peninsula as small trees, found by coming in close with Natural on: oak and maple
-	 * on the hills, pine and fir on the high ridges and in the far north, where the ground says forest
-	 * (`coverClass` in worldRelief.ts). Two instanced meshes, a few draw calls for the whole land. Signs,
-	 * like the forts and the gods: far larger than real trees, so a forest reads as trees and not as paint.
+	 * The named woods of the peninsula as small trees, found by coming in close with Natural on. A wood
+	 * grows out of the land rather than lying on it (Heewon, 2026-12-09: "the forests are just overlaid on
+	 * top"): a dark forest floor draped on the relief under it, the trees standing in clumps and groves on
+	 * that floor, pine taking over up the slopes, none on the bare summits or in the sea, each tree's foot
+	 * sunk into the slope. Signs, like the forts and the gods: larger than real trees, so a wood reads as trees.
 	 */
 	import { T, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
@@ -17,6 +18,7 @@
 	let {
 		woods,
 		ground,
+		metres,
 		size,
 		light = true,
 		fish,
@@ -26,6 +28,8 @@
 		woods: Wood[];
 		/** World height of the drawn ground at a world x, z. A new function means the ground moved. */
 		ground: (wx: number, wz: number) => number;
+		/** Metres of real ground under a sheet point (negative at sea), for where trees can grow. */
+		metres: (x: number, y: number) => number;
 		/** A tree's height in world units. */
 		size: number;
 		light?: boolean;
@@ -68,8 +72,11 @@
 	leafGeo.computeVertexNormals();
 	const pineMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
 	const leafMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
-	/** Trees per wood's own count: a wood should read as a wood, not a scatter. */
+	/** Trees per wood's own count, and more with the wood's area, so a broad forest is not a scatter. */
 	const DENSITY = 4;
+	const PER_AREA = 6000;
+	/** Bare summits: no tree above this (Halla and Paektu keep their alpine tops). */
+	const TREELINE = 1750;
 	const { invalidate } = useThrelte();
 	onDestroy(() => {
 		pineGeo.dispose();
@@ -78,7 +85,10 @@
 		leafMat.dispose();
 	});
 
-	/** Each wood's trees, scattered round its centre (more toward the middle), on the fish-eyed sheet. */
+	/**
+	 * Each wood's trees in groves: a few clump centres inside the wood's reach, trees gathered round each
+	 * (thicker at the heart), dropped where the ground is sea or summit. Pine's share climbs with the ground.
+	 */
 	const spots = $derived.by(() => {
 		setFishEye(fish);
 		const out: { x: number; y: number; kind: 1 | 2; r: number; m: number; lat: number }[] = [];
@@ -86,15 +96,92 @@
 			let seed = [...w.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483647, 11) || 7;
 			const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 			const share = w.kind === 'pine' ? 0.8 : w.kind === 'broad' ? 0.1 : 0.45;
-			for (let k = 0; k < w.count * DENSITY; k++) {
+			const n = Math.round(w.count * DENSITY + PER_AREA * w.r * w.r);
+			const groves = Math.max(1, Math.round(n / 28));
+			const centres = Array.from({ length: groves }, () => {
 				const a = rnd() * Math.PI * 2;
-				const d = Math.sqrt(rnd()) * w.r;
-				const lat = w.lat + Math.sin(a) * d;
-				const [x, y] = cosmosProject(w.lon + (Math.cos(a) * d) / Math.cos((w.lat * Math.PI) / 180), lat);
-				out.push({ x, y, kind: rnd() < share ? 2 : 1, r: rnd(), m: w.m, lat });
+				const d = Math.sqrt(rnd()) * w.r * 0.85;
+				return { lon: Math.cos(a) * d, lat: Math.sin(a) * d, r: w.r * (0.16 + 0.2 * rnd()) };
+			});
+			const cos = Math.cos((w.lat * Math.PI) / 180);
+			for (let k = 0; k < n; k++) {
+				const c = centres[k % groves];
+				/* gathered round the grove's centre: a rough Gaussian */
+				const a = rnd() * Math.PI * 2;
+				const d = c.r * Math.sqrt(-2 * Math.log(1 - 0.92 * rnd())) * 0.6;
+				const lat = w.lat + c.lat + Math.sin(a) * d;
+				const [x, y] = cosmosProject(w.lon + (c.lon + Math.cos(a) * d) / cos, lat);
+				const m = metres(x, y);
+				if (m <= 4 || m > TREELINE) continue;
+				const high = Math.min(1, Math.max(0, (m - 500) / 900));
+				const pine = Math.min(0.95, share + (1 - share) * high * 0.8);
+				out.push({ x, y, kind: rnd() < pine ? 2 : 1, r: rnd(), m, lat });
 			}
 		}
 		return out;
+	});
+	/**
+	 * The forest floor: a soft patch of each wood's shade draped on the relief, thick at the groves and
+	 * fading out at the wood's edge, so the trees stand in a wood and not on bare ground.
+	 */
+	const FLOOR_N = 28;
+	const floor = $derived.by(() => {
+		setFishEye(fish);
+		const pts: { x: number; y: number; a: number }[] = [];
+		const idx: number[] = [];
+		for (const w of woods) {
+			const cos = Math.cos((w.lat * Math.PI) / 180);
+			const R = w.r * 1.15;
+			const base = pts.length;
+			for (let j = 0; j <= FLOOR_N; j++)
+				for (let i = 0; i <= FLOOR_N; i++) {
+					const u = (i / FLOOR_N) * 2 - 1;
+					const v = (j / FLOOR_N) * 2 - 1;
+					const lat = w.lat + v * R;
+					const [x, y] = cosmosProject(w.lon + (u * R) / cos, lat);
+					const e = Math.hypot(u, v);
+					/* a ragged rim: the edge wanders with the angle, as a wood's edge does */
+					const ang = Math.atan2(v, u);
+					const rim = 0.78 + 0.12 * Math.sin(ang * 3 + w.lat * 7) + 0.08 * Math.sin(ang * 7 + w.lon * 5);
+					const t = Math.max(0, Math.min(1, (rim - e) / 0.3));
+					const m = metres(x, y);
+					const ok = m > 4 && m < TREELINE + 150 ? 1 : 0;
+					pts.push({ x, y, a: t * t * (3 - 2 * t) * ok });
+				}
+			for (let j = 0; j < FLOOR_N; j++)
+				for (let i = 0; i < FLOOR_N; i++) {
+					const p = base + j * (FLOOR_N + 1) + i;
+					idx.push(p, p + FLOOR_N + 1, p + 1, p + 1, p + FLOOR_N + 1, p + FLOOR_N + 2);
+				}
+		}
+		return { pts, idx };
+	});
+	const floorGeo = new THREE.BufferGeometry();
+	const floorMat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+	onDestroy(() => {
+		floorGeo.dispose();
+		floorMat.dispose();
+	});
+	/** The floor's shade by season: summer's dark canopy, autumn's rust, winter's grey-brown boughs. */
+	const FLOOR: Record<Season, string> = { spring: '#4f7d3c', summer: '#2f5a2e', autumn: '#7a4a26', frost: '#6a4e36', winter: '#6a6158' };
+	$effect(() => {
+		const g = ground;
+		const f = floor;
+		const c = new THREE.Color(FLOOR[season]);
+		if (!light) c.multiplyScalar(0.6);
+		const pos = new Float32Array(f.pts.length * 3);
+		const colA = new Float32Array(f.pts.length * 4);
+		f.pts.forEach((p, k) => {
+			const [wx, wz] = toMapWorld(p.x, p.y);
+			pos.set([wx, g(wx, wz) + size * 0.02, wz], k * 3);
+			colA.set([c.r, c.g, c.b, p.a * 0.82], k * 4);
+		});
+		floorGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+		floorGeo.setAttribute('color', new THREE.BufferAttribute(colA, 4));
+		floorGeo.setIndex(f.idx);
+		floorGeo.computeVertexNormals();
+		floorGeo.computeBoundingSphere();
+		invalidate();
 	});
 	const counts = $derived({ pine: spots.filter((s) => s.kind === 2).length, leaf: spots.filter((s) => s.kind === 1).length });
 
@@ -126,8 +213,9 @@
 		let b = 0;
 		for (const t of spots) {
 			const [wx, wz] = toMapWorld(t.x, t.y);
-			const h = s * (0.75 + 0.5 * t.r);
-			v.set(wx, g(wx, wz), wz);
+			const h = s * (0.6 + 0.6 * t.r);
+			/* the foot sunk a little, so a tree on a slope stands in it and not on stilts */
+			v.set(wx, g(wx, wz) - h * 0.12, wz);
 			/* winter's oaks and maples stand bare: thinner, greyer crowns */
 			const bare = season === 'winter' && t.kind === 1;
 			sc.set(bare ? h * 0.72 : h, h, bare ? h * 0.72 : h);
@@ -155,6 +243,7 @@
 	});
 </script>
 
+<T.Mesh geometry={floorGeo} material={floorMat} renderOrder={4} frustumCulled={false} />
 {#key counts.pine}
 	<T.InstancedMesh bind:ref={pines} args={[pineGeo, pineMat, Math.max(1, counts.pine)]} frustumCulled={false} renderOrder={5} />
 {/key}

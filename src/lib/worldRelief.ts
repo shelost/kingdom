@@ -348,6 +348,74 @@ function jejuShield(fx: number, fy: number): number {
 }
 
 /**
+ * Mountains as ranges (Heewon, 2026-12-09: "too individual and pointy… a peak then back down to sea
+ * level then back up to peak"). At the map's height a range's real valleys cut each summit off as its
+ * own cone. Real ranges stand on a raised body, the massif, with the valleys cut into it, so a valley
+ * inside a range is lifted part of the way toward the land's mean height round it (~12 km across).
+ * Peaks keep their height, and plains keep theirs: the lift fades in only where that mean passes ~250 m.
+ * One fixed grid (the peninsula bake's, ~4 km), so every zoom shows the same ranges.
+ */
+const MASSIF_SIGMA = 3;
+const MASSIF_FILL = 0.55;
+let massifOf: { dem: WorldDem; g: Int16Array } | null = null;
+function massifGrid(dem: WorldDem): Int16Array | null {
+	if (!dem.samhan) return null;
+	if (massifOf?.dem === dem) return massifOf.g;
+	const { nx, ny } = MAP_TERRAIN;
+	const src = dem.samhan;
+	const R = Math.ceil(MASSIF_SIGMA * 2.5);
+	const k: number[] = [];
+	for (let d = -R; d <= R; d++) k.push(Math.exp(-(d * d) / (2 * MASSIF_SIGMA * MASSIF_SIGMA)));
+	/* land-weighted: the sea round a coastal range does not pull its body down */
+	const pass = (val: Float32Array, wt: Float32Array, horiz: boolean) => {
+		const ov = new Float32Array(nx * ny);
+		const ow = new Float32Array(nx * ny);
+		for (let j = 0; j < ny; j++)
+			for (let i = 0; i < nx; i++) {
+				let s = 0;
+				let w = 0;
+				for (let d = -R; d <= R; d++) {
+					const ii = horiz ? i + d : i;
+					const jj = horiz ? j : j + d;
+					if (ii < 0 || jj < 0 || ii >= nx || jj >= ny) continue;
+					const q = jj * nx + ii;
+					s += val[q] * k[d + R];
+					w += wt[q] * k[d + R];
+				}
+				ov[j * nx + i] = s;
+				ow[j * nx + i] = w;
+			}
+		return [ov, ow] as const;
+	};
+	const v0 = new Float32Array(nx * ny);
+	const w0 = new Float32Array(nx * ny);
+	for (let p = 0; p < nx * ny; p++) {
+		const land = src[p] > 0 ? 1 : 0;
+		v0[p] = land * src[p];
+		w0[p] = land;
+	}
+	const [v1, w1] = pass(v0, w0, true);
+	const [v2, w2] = pass(v1, w1, false);
+	const g = new Int16Array(nx * ny);
+	for (let p = 0; p < nx * ny; p++) g[p] = w2[p] > 0.05 ? Math.round(v2[p] / w2[p]) : 0;
+	massifOf = { dem, g };
+	return g;
+}
+
+function massif(dem: WorldDem, fx: number, fy: number, real: number): number {
+	const g = massifGrid(dem);
+	if (!g) return real;
+	const t = MAP_TERRAIN;
+	const edge = Math.min(fx - t.x, t.x + t.w - fx, fy - t.y, t.y + t.h - fy);
+	if (edge <= 0) return real;
+	const cell = t.w / (t.nx - 1);
+	const body = sample(g, t.nx, t.ny, (fx - t.x) / cell, (fy - t.y) / cell);
+	if (real >= body) return real;
+	const u = Math.min(1, Math.max(0, (body - 250) / 450));
+	return real + (body - real) * MASSIF_FILL * u * u * (3 - 2 * u) * Math.min(1, edge / 20);
+}
+
+/**
  * Metres under a living-world point. The painted land wins: drawn land the real
  * world calls sea (the mythic west, the endless north) rises as rolling hills; drawn
  * sea the real world calls land (Australia, Madagascar) sinks to a shelf.
@@ -361,7 +429,8 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 	if (land) {
 		if (real > 0) {
 			const base = 40 + 220 * w;
-			return carveRiver(dem, fx, fy, Math.max(15, base + (real - base) * detail) * jejuShield(fx, fy));
+			const ranged = massif(dem, fx, fy, real);
+			return carveRiver(dem, fx, fy, Math.max(15, base + (ranged - base) * detail) * jejuShield(fx, fy));
 		}
 		const hills = 80 + (120 + 700 * fbm(fx / 280, fy / 280) ** 1.5) * (1 - 0.55 * w);
 		/** Where the close bake knows the real coast, a drawn shore the DEM calls sea is a low strand, not a hill. */
@@ -859,7 +928,7 @@ export function reliefFor(
 	/** The frame whose vertical scale the heights take; the field's own by default. */
 	vertScope: CosmosScope = scope
 ): ReliefField {
-	const key = `r25|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `r26|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();
@@ -1052,7 +1121,7 @@ function taperToParent(h: Float32Array, nx: number, ny: number, box: SheetBox, p
  * ground that appears once the view comes in on Samhan.
  */
 export function reliefInset(d: CosmosData, dem: WorldDem, parent: CosmosScope): ReliefField {
-	const key = `inset|r23|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `inset|r24|${projectionVer()}|${parent}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = insets.get(key);
 	if (hit) return hit;
 	if (insets.size > 4) insets.clear();
@@ -1132,7 +1201,7 @@ export function reliefWindow(
 	squash = 1
 ): ReliefField {
 	const q = (n: number) => Math.round(n);
-	const key = `win|r24|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}t${tileVer}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
+	const key = `win|r25|${projectionVer()}|${parent}|${vertScope}|${squash.toFixed(2)}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}t${tileVer}|${layout}|${cosmosSplitOf().toFixed(2)}|${long}|${q(box.x)},${q(box.y)},${q(box.w)}|${d.land.length}`;
 	const hit = windows.get(key);
 	if (hit) return hit;
 	if (windows.size > 6) windows.clear();
@@ -1262,6 +1331,19 @@ export function heightAt(f: ReliefField, x: number, y: number): number {
 	const fy = gy - j;
 	const p = j * f.nx + i;
 	const g = f.h;
+	return (g[p] * (1 - fx) + g[p + 1] * fx) * (1 - fy) + (g[p + f.nx] * (1 - fx) + g[p + f.nx + 1] * fx) * fy;
+}
+
+/** Metres (before the map's exaggeration) under a sheet point of a field: negative at sea. */
+export function metresAt(f: ReliefField, x: number, y: number): number {
+	const gx = Math.max(0, Math.min(f.nx - 1.0001, ((x - f.box.x) / f.box.w) * (f.nx - 1)));
+	const gy = Math.max(0, Math.min(f.ny - 1.0001, ((y - f.box.y) / f.box.h) * (f.ny - 1)));
+	const i = Math.floor(gx);
+	const j = Math.floor(gy);
+	const fx = gx - i;
+	const fy = gy - j;
+	const p = j * f.nx + i;
+	const g = f.m;
 	return (g[p] * (1 - fx) + g[p + 1] * fx) * (1 - fy) + (g[p + f.nx] * (1 - fx) + g[p + f.nx + 1] * fx) * fy;
 }
 
