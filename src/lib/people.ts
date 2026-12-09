@@ -8,6 +8,7 @@
 
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
+import { ECONOMY_PROFILES } from '$lib/economyProfiles';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
 import { SWORDS } from '$lib/swords';
@@ -18308,7 +18309,8 @@ export const PROFILES: Person[] = [
 	...CLOTHING,
 	...RELICS,
 	...CULTURE,
-	...EVENT_PROFILES
+	...EVENT_PROFILES,
+	...ECONOMY_PROFILES
 ].map(withProfileMeta);
 
 /** The identifying colour for a profile (Person.color → COLOR table → kingdom). */

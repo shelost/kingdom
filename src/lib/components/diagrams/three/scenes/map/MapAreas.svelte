@@ -28,16 +28,16 @@
 
 	const { invalidate } = useThrelte();
 
-	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number }> = {
+	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number; wobble?: number }> = {
 		battle: { color: '#9a2414', alpha: 0.5, hatch: 1 },
 		marsh: { color: '#6b7a2c', alpha: 0.45, hatch: 0.5 },
 		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
 		shore: { color: '#3cc0c0', alpha: 0.4, hatch: 0 },
 		/* the great farmlands: ripe-field gold, ruled in rows */
-		/* paddy green ruled in rows: green, so the fields read on every realm's wash (Baekje's is yellow) */
-		farm: { color: '#7cc243', alpha: 0.5, hatch: 0.5 },
-		/* the great plains (Gimje, Nonsan, Hanbat, Naju, Pyongyang, Jaeryeong, Liaodong): a deeper, stronger green */
-		farmgreat: { color: '#3fa83a', alpha: 0.68, hatch: 0.6 }
+		/* the green the land cover already paints on Manchuria's and Siberia's grass and fields (Heewon, 2026-12-09:
+		   "let's just use that for the plains"), no ruling; an uneven rim, so a plain is a plain and not a coin */
+		farm: { color: '#8cb85c', alpha: 0.62, hatch: 0, wobble: 1 },
+		farmgreat: { color: '#7fae4e', alpha: 0.8, hatch: 0, wobble: 1 }
 	};
 
 	const mats = new Map<Tint, ShaderMaterial>();
@@ -46,14 +46,17 @@
 		if (m) return m;
 		const look = LOOK[t];
 		m = new ShaderMaterial({
-			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch } },
+			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch }, wobble: { value: look.wobble ?? 0 } },
 			vertexShader: /* glsl */ `
 				attribute float rr;
 				attribute vec2 flat2;
+				attribute float sd;
 				varying float vR;
 				varying vec2 vFlat;
+				varying float vSeed;
 				void main() {
 					vR = rr;
+					vSeed = sd;
 					vFlat = flat2;
 					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 				}
@@ -62,11 +65,18 @@
 				uniform vec3 color;
 				uniform float alpha;
 				uniform float hatch;
+				uniform float wobble;
+				varying float vSeed;
 				varying float vR;
 				varying vec2 vFlat;
 				void main() {
-					float body = 1.0 - smoothstep(0.55, 1.0, vR);
-					float edge = smoothstep(0.78, 0.9, vR) * (1.0 - smoothstep(0.9, 1.0, vR));
+					/* an uneven rim: the disc's edge pulled in and out round its angle */
+					float a = atan(vFlat.y, vFlat.x);
+					float rim = 1.0 - wobble * (0.2 + 0.12 * sin(3.0 * a + vSeed) + 0.08 * sin(5.0 * a + 2.3 * vSeed) + 0.05 * sin(9.0 * a + vSeed * 0.7));
+					float r = vR / rim;
+					if (r > 1.0) discard;
+					float body = 1.0 - smoothstep(0.55, 1.0, r);
+					float edge = (smoothstep(0.78, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r))) * (1.0 - wobble);
 					/* diagonal hatching, a fixed count across the disc */
 					float h = step(0.62, fract((vFlat.x + vFlat.y) * 7.0)) * hatch;
 					float a = alpha * (body * (0.75 + 0.25 * h) + edge * 0.6);
@@ -115,6 +125,9 @@
 			g.setAttribute('position', new BufferAttribute(pos, 3));
 			g.setAttribute('rr', new BufferAttribute(rr, 1));
 			g.setAttribute('flat2', new BufferAttribute(flat, 2));
+			/* each disc its own uneven rim */
+			const sd = [...a.key].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7) / 9973 * 6.283;
+			g.setAttribute('sd', new BufferAttribute(new Float32Array(n).fill(sd), 1));
 			g.setIndex(idx);
 			g.computeBoundingSphere();
 			return { key: a.key, geo: g, mat: matFor(a.tint) };

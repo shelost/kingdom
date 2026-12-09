@@ -9,6 +9,8 @@
 	 * (the Stage passes the map page's look with Political and Elevation on: stage/stageMap.ts).
 	 */
 	import { districtsAt } from '$lib/districts';
+	import { useThrelte } from '@threlte/core';
+	import { craftWiki, farmWiki, hubWiki, portWiki } from '$lib/economyProfiles';
 	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
 	import NomadCamps from './NomadCamps.svelte';
 	import RouteShips from './RouteShips.svelte';
@@ -22,6 +24,8 @@
 		SKY_HEIGHT,
 		cameraBox,
 		cosmosProject,
+		cosmosUnbase,
+		unfishFast,
 		discsAt,
 		fishEye,
 		lensPoint,
@@ -442,7 +446,11 @@
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
 		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number; quiet?: boolean } = {}) => {
-			if (at && keep.has(id)) spots.push({ id, at, ...o });
+			/* a god never stands in a city's streets: on the city's rim instead (fliers keep their height) */
+			if (at && keep.has(id)) {
+				const out = o.fly ? at : clearOfSites(at, height * 0.25);
+				spots.push({ id, at: o.fly ? at : out, ...o });
+			}
 		};
 		const at = (lon: number, lat: number, east = 0, south = 0, up = 0) => {
 			const [x, y] = cosmosProject(lon, lat);
@@ -514,7 +522,7 @@
 		{ id: 'tsushima', en: 'Tsushima', ko: '대마도', lon: 129.32, lat: 34.42 }
 	];
 	const islands = $derived.by(() => {
-		if (scope !== 'samhan' || beginning || select || !(labels || gods) || !nature) return [];
+		if (scope !== 'samhan' || beginning || select || !labels || !nature) return [];
 		setFishEye(fish);
 		return ISLANDS.map((i) => ({ ...i, at: placed(...cosmosProject(i.lon, i.lat), 0) }));
 	});
@@ -637,6 +645,87 @@
 		return untrack(() => kit.project(at));
 	}
 
+	/*
+	 * Hover and click (Heewon, 2026-12-09): with Names off no label shows at all, but the pointer near any
+	 * element names it, and a click opens its wiki profile in the side panel. The hovered element is the
+	 * nearest one on screen within a finger's width; its label shows whatever the room and the zoom say.
+	 */
+	const { renderer } = useThrelte();
+	let hoverKey = $state<string | null>(null);
+	let pointer = $state<{ x: number; y: number } | null>(null);
+	/** The god under the pointer, from the gods' own layer (their figures are tall, so they test their own). */
+	let godHover = $state<string | null>(null);
+	let hovOpen: (() => void) | undefined;
+	type Hov = { key: string; at: Vec3; open?: () => void };
+	function hoverables(): Hov[] {
+		const out: Hov[] = [];
+		const wiki = (id: string | undefined | null) => (id && onwiki ? () => onwiki(id) : undefined);
+		for (const { p, at } of places) if (p.kind !== 'river') out.push({ key: p.id, at, open: () => openPlace(p) });
+		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: over(h.at, 2.4 * (h.signature ? 1.6 : 1.3)), open: wiki(hubWiki(h.id)) });
+		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: h.at, open: wiki(hubWiki(h.id)) });
+		for (const c of crafts) out.push({ key: `craft:${c.id}`, at: over(c.at, 0.6), open: wiki(craftWiki(c.id)) });
+		for (const f of farmNames) out.push({ key: `farm:${f.id}`, at: f.at, open: wiki(farmWiki(f.id)) });
+		for (const q of ports) out.push({ key: `port:${q.id}`, at: over(q.at, 0.4), open: wiki(q.placeId ?? portWiki(q.id)) });
+		for (const f of lineForts) out.push({ key: `lf:${f.id}`, at: f.at });
+		for (const h of holy) out.push({ key: h.id, at: h.at, open: wiki(h.wiki) });
+		for (const m of holyMarks) out.push({ key: m.key, at: m.at, open: wiki(m.wiki) });
+		for (const q of passes) out.push({ key: `pass:${q.id}`, at: q.pos, open: wiki(q.wiki) });
+		return out;
+	}
+	function pick(x: number, y: number) {
+		let best: Hov | null = null;
+		let bd = 26;
+		for (const h of hoverables()) {
+			const q = kit.project(h.at);
+			const d = Math.hypot(q.x - x, q.y - y);
+			if (d < bd) (bd = d), (best = h);
+		}
+		hoverKey = best?.key ?? null;
+		hovOpen = best?.open;
+	}
+	$effect(() => {
+		const el = renderer.domElement;
+		let raf = 0;
+		let down: [number, number] | null = null;
+		const move = (e: PointerEvent) => {
+			const r = el.getBoundingClientRect();
+			const x = e.clientX - r.left;
+			const y = e.clientY - r.top;
+			pointer = { x, y };
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => pick(x, y));
+		};
+		const leave = () => {
+			pointer = null;
+			hoverKey = null;
+			hovOpen = undefined;
+		};
+		const press = (e: PointerEvent) => (down = [e.clientX, e.clientY]);
+		const release = (e: PointerEvent) => {
+			if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return void (down = null);
+			down = null;
+			if (godHover && onwiki) onwiki(godHover);
+			else hovOpen?.();
+		};
+		el.addEventListener('pointermove', move);
+		el.addEventListener('pointerleave', leave);
+		el.addEventListener('pointerdown', press);
+		el.addEventListener('pointerup', release);
+		return () => {
+			cancelAnimationFrame(raf);
+			el.removeEventListener('pointermove', move);
+			el.removeEventListener('pointerleave', leave);
+			el.removeEventListener('pointerdown', press);
+			el.removeEventListener('pointerup', release);
+		};
+	});
+	$effect(() => {
+		el_cursor(!!(hoverKey && hovOpen) || !!godHover);
+	});
+	function el_cursor(on: boolean) {
+		renderer.domElement.style.cursor = on ? 'pointer' : '';
+	}
+
 	/* the search's pick: project the point as the view now stands and ask the stage to centre it, then once more when the camera has arrived (a tilted 3D view is not linear) */
 	let seekDone = 0;
 	$effect(() => {
@@ -677,7 +766,7 @@
 		{ id: 'honam_plain', en: 'Honam Plain', rom: 'Honam-pyeongya', ko: '호남평야', lon: 126.85, lat: 35.8 }
 	];
 	const landforms = $derived.by(() => {
-		if (scope !== 'samhan' || !(labels || gods) || !nature || beginning || select) return [];
+		if (scope !== 'samhan' || !labels || !nature || beginning || select) return [];
 		setFishEye(fish);
 		return LANDFORMS.map((l) => ({ ...l, at: placed(...cosmosProject(l.lon, l.lat), fitWidth * 0.004) }));
 	});
@@ -1153,6 +1242,69 @@
 	const closeLabels = $derived(kit.zoom.k > 5);
 	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north']);
 	/** Population: one figure for every 20,000 people, standing where they lived, in their realm's colour. */
+	/**
+	 * The defence lines as world segments for the walkers (whether or not Military draws them: the lines
+	 * stood all the same). A figure never walks across one.
+	 */
+	const lineSegs = $derived.by(() => {
+		if (!layersOn || !population) return [];
+		setFishEye(fish);
+		const out: [number, number, number, number][] = [];
+		for (const d of DEFENCE_LINES) {
+			if (year < d.from || year > d.to) continue;
+			for (const st of defenceStateAt(d, year).stretches) {
+				const w = st.pts.map(([lon, lat]) => toMapWorld(...cosmosProject(lon, lat)));
+				for (let i = 0; i < w.length - 1; i++) out.push([w[i][0], w[i][1], w[i + 1][0], w[i + 1][1]]);
+			}
+		}
+		return out;
+	});
+	const crosses = (ax: number, az: number, bx: number, bz: number) => {
+		for (const [cx, cz, dx, dz] of lineSegs) {
+			const d1 = (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
+			const d2 = (bx - ax) * (dz - az) - (bz - az) * (dx - ax);
+			if (d1 * d2 > 0) continue;
+			const d3 = (dx - cx) * (az - cz) - (dz - cz) * (ax - cx);
+			const d4 = (dx - cx) * (bz - cz) - (dz - cz) * (bx - cx);
+			if (d3 * d4 <= 0) return true;
+		}
+		return false;
+	};
+	/**
+	 * Where a walker may stand (Heewon, 2026-12-09: the layers must not walk through one another). Only the
+	 * layers that are on keep ground for themselves:
+	 *   - its own realm's land, never the sea or a neighbour's (Tang's and Yamato's people stay off the peninsula);
+	 *   - low ground: under 350 m always, up to 700 m now and then (a pass, a ridge road), never higher;
+	 *   - never inside a built city or holy site (Political/Mythical miniatures), a resource sign or a
+	 *     workshop (Economic), a fort (Military), or a god's feet (Mythical): the crowd stands round them.
+	 */
+	const walkable = (polity: string, wx: number, wz: number): number | null =>
+		untrack(() => {
+			const [sx, sy] = fromMapWorld(wx, wz);
+			const m = field ? metresAt(field, sx, sy) : 0;
+			if (m <= 2) return null;
+			if (m > 700 || (m > 350 && Math.random() > 0.12)) return null;
+			const [lon, lat] = cosmosUnbase(...unfishFast(sx, sy));
+			if (polity === 'china' || polity === 'wa') {
+				const [px, py] = project(lon, lat);
+				const h = placeHolding(px, py, settled)?.polity;
+				if (h && h !== polity) return null;
+			} else {
+				const [px, py] = project(lon, lat);
+				if (placeHolding(px, py, settled)?.polity !== polity) return null;
+			}
+			for (const f of siteFoot) if (Math.hypot(wx - f.c[0], wz - f.c[1]) < f.r) return null;
+			const sign = econSize * 1.3;
+			for (const h of hubs) if (Math.hypot(wx - h.at[0], wz - h.at[2]) < sign) return null;
+			for (const c of crafts) if (Math.hypot(wx - c.at[0], wz - c.at[2]) < sign * 1.3) return null;
+			const fortR = fortSize * 0.9;
+			for (const f of forts) if (Math.hypot(wx - f.at[0], wz - f.at[2]) < fortR) return null;
+			for (const g of anyGods?.spots ?? []) if (Math.hypot(wx - g.at[0], wz - g.at[2]) < anyGods!.height * 0.3) return null;
+			return standOn(wx, wz);
+		});
+	/** A walk that would cross a defence line is no walk at all. */
+	const walkTo = (polity: string, ax: number, az: number, bx: number, bz: number): number | null => (crosses(ax, az, bx, bz) ? null : walkable(polity, bx, bz));
+
 	const peopleFigures = $derived.by(() => {
 		if (!layersOn || !population || beginning || select) return [];
 		setFishEye(fish);
@@ -1165,16 +1317,21 @@
 			if (lon > 129.9 && lat < 37.5) return 'wa';
 			return null;
 		};
-		const { figures } = populationFigures(y, holder);
-		const out: { at: Vec3; color: string }[] = [];
+		/* the great farmlands hold a share of every realm's people */
+		const fields = FARMLANDS.filter((f) => y >= f.from && y <= f.to).flatMap((f) => f.discs.map(([lon, lat, km]) => ({ lon, lat, km, w: f.great ? 1.6 : 1 })));
+		const { figures } = populationFigures(y, holder, fields);
+		const out: { at: Vec3; color: string; polity: string; town: [number, number] }[] = [];
 		for (const f of figures) {
 			/* a Korean figure scattered into the sea or over a border stays home */
 			if (f.polity !== 'china' && f.polity !== 'wa' && holder(f.lon, f.lat) !== f.polity) continue;
 			if (scope === 'samhan' && !inSheet(...project(f.lon, f.lat))) continue;
 			const [sx, sy] = cosmosProject(f.lon, f.lat);
 			const [wx, wz] = toMapWorld(sx, sy);
+			/* nobody lives inside a city's model: those born there stand at its edge */
+			const at = untrack(() => clearOfSites([wx, standOn(wx, wz), wz], fitWidth * 0.002));
+			const town = toMapWorld(...cosmosProject(f.town[0], f.town[1]));
 			/* a deeper shade of the realm's colour than its wash, so the figures stand out on their own land (Heewon, 2026-12-09) */
-			out.push({ at: [wx, untrack(() => standOn(wx, wz)), wz], color: shadeHex(mapColor(f.polity as PolityId, 'near'), -0.38) });
+			out.push({ at, color: shadeHex(mapColor(f.polity as PolityId, 'near'), -0.38), polity: f.polity, town });
 		}
 		return out;
 	});
@@ -1207,6 +1364,29 @@
 		yamato: '#e85aa8',
 		tamna: '#3fb59a'
 	};
+	/**
+	 * The cities and holy sites the 3D peninsula has built, each a disc on the world plane (from MapMinis).
+	 * Layers yield to them (Heewon, 2026-12-09): a sign, a workshop or a god whose point falls inside a city
+	 * stands just outside its edge instead, on the side it already leans to, so the city stays in view.
+	 */
+	let siteFoot = $state<{ id: string; c: [number, number]; r: number; capital: boolean }[]>([]);
+	function clearOfSites(at: Vec3, margin = 0): Vec3 {
+		let [x, , z] = at;
+		let moved = false;
+		for (const f of siteFoot) {
+			const dx = x - f.c[0];
+			const dz = z - f.c[1];
+			const d = Math.hypot(dx, dz);
+			const r = f.r + margin;
+			if (d >= r) continue;
+			/* straight out from the middle; a point dead on the middle goes south-east */
+			const [ux, uz] = d > 1e-6 ? [dx / d, dz / d] : [0.7071, 0.7071];
+			x = f.c[0] + ux * r;
+			z = f.c[1] + uz * r;
+			moved = true;
+		}
+		return moved ? [x, untrack(() => standOn(x, z)), z] : at;
+	}
 	const econAt = (lon: number, lat: number): Vec3 => {
 		const [sx, sy] = cosmosProject(lon, lat);
 		const [wx, wz] = toMapWorld(sx, sy);
@@ -1216,14 +1396,14 @@
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: econAt(h.lon, h.lat), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
+		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: clearOfSites(econAt(h.lon, h.lat), econSize * 1.4), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
 	});
 	/** Crafting hubs: the royal workshops the raw goods flow to. */
 	const crafts = $derived.by(() => {
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return CRAFTS.filter((c) => year >= c.from && year <= c.to).map((c) => ({ ...c, at: econAt(c.lon, c.lat), color: PORT_SAIL[c.side] }));
+		return CRAFTS.filter((c) => year >= c.from && year <= c.to).map((c) => ({ ...c, at: clearOfSites(econAt(c.lon, c.lat), econSize * 1.4), color: PORT_SAIL[c.side] }));
 	});
 	/**
 	 * Each resource's flow to a workshop: whoever holds the hub's ground this year sends it to that realm's
@@ -1275,7 +1455,7 @@
 	const farmNames = $derived.by(() => {
 		if (!farms.length) return [];
 		setFishEye(fish);
-		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).map((f) => ({ ...f, at: econAt(f.discs[0][0], f.discs[0][1]) }));
+		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).map((f) => ({ ...f, at: clearOfSites(econAt(f.discs[0][0], f.discs[0][1])) }));
 	});
 	const ports = $derived.by(() => {
 		if (!layersOn || !economic?.ports) return [];
@@ -1938,10 +2118,10 @@
 	{skyBase}
 	bind:beamTops
 	beamTo={palaceUp}
-	mythLabels={!select && (labels || godsOn) && !modernOn}
+	mythLabels={!select && labels && !modernOn}
 	realmsOnly={godsOn && !labels}
 	{rulers}
-	labels={(labels || godsOn) && !modernOn}
+	labels={labels && !modernOn}
 	{rivers}
 	{fish}
 	{terrain}
@@ -1970,7 +2150,7 @@
 {#if forestOn}
 	<MapForest woods={WOODS} {fish} {season} ground={minisGround} metres={forestMetres} size={forestSize} light={kit.palette.light} />
 {/if}
-<MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} />
+<MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
@@ -1988,12 +2168,12 @@
 	<MapEconomy {hubs} {ports} {crafts} size={econSize} />
 {/if}
 {#each farmNames as f (f.id)}
-	<KitLabel at={f.at} tone="note" size="xs" moveDelay={0} show={labels && (f.great || closeLabels) && room.has(`farm:${f.id}`)} title={`${ko ? f.ko : f.en}\n\n${f.note}`}>
+	<KitLabel at={f.at} tone="note" size="xs" moveDelay={0} show={(labels && (f.great || closeLabels) && room.has(`farm:${f.id}`)) || hoverKey === `farm:${f.id}`} title={`${ko ? f.ko : f.en}\n\n${f.note}`}>
 		<span class="farm-name" class:great={f.great} class:hanbat={f.id === 'hanbat'}><span class="material-symbols-outlined" aria-hidden="true">grass</span>{ko ? f.ko : f.en}{#if f.id === 'hanbat'}<small>{ko ? '큰 밭' : 'the big field'}</small>{/if}</span>
 	</KitLabel>
 {/each}
 {#each crafts as c (c.id)}
-	<KitLabel at={c.at} drop tone="note" size="xs" moveDelay={0} show={labels && room.has(`craft:${c.id}`)} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
+	<KitLabel at={c.at} drop tone="note" size="xs" moveDelay={0} show={(labels && room.has(`craft:${c.id}`)) || hoverKey === `craft:${c.id}`} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
 		<span class="craft-chip" style:--hc={c.color}><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
 	</KitLabel>
 {/each}
@@ -2003,7 +2183,7 @@
 		tone="note"
 		size="xs"
 		moveDelay={0}
-		show={labels && closeLabels && room.has(`port:${p.id}`)}
+		show={(labels && closeLabels && room.has(`port:${p.id}`)) || hoverKey === `port:${p.id}`}
 		title={`${ko ? p.ko : p.en}\n\n${p.note}`}
 		onclick={p.placeId && onwiki ? () => onwiki(p.placeId!) : undefined}
 	>
@@ -2012,7 +2192,7 @@
 {/each}
 {#each hubs as h (h.id)}
 	<!-- a pill under the floating sign, never over it: the source's name alone, in its resource's colour (Heewon, 2026-12-09) -->
-	<KitLabel at={h.at} drop tone="note" size="xs" moveDelay={0} show={labels && hubNames && room.has(`hub:${h.id}`)} title={`${ko ? h.ko : h.en} · ${ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}\n\n${h.note}`}>
+	<KitLabel at={h.at} drop tone="note" size="xs" moveDelay={0} show={(labels && hubNames && room.has(`hub:${h.id}`)) || hoverKey === `hub:${h.id}`} title={`${ko ? h.ko : h.en} · ${ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}\n\n${h.note}`}>
 		<span class="hub-chip" class:signature={h.signature} style:--hc={h.color}><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star">★</b>{/if}</span>
 	</KitLabel>
 {/each}
@@ -2020,15 +2200,15 @@
 	<MapForts forts={[...forts, ...lineForts]} size={fortSize} />
 {/if}
 {#each lineForts as f (f.id)}
-	{#if labels}
-		<KitLabel at={[f.at[0], f.at[1] + fortSize * 0.9, f.at[2]]} tone="note" size="xs" moveDelay={0} show={closeLabels} title={`${ko ? f.ko : f.en}\n\n${f.note}${f.sure === 'invention' ? '\n\n(The name is later; the border is old.)' : ''}`}>
+	{#if labels || hoverKey === `lf:${f.id}`}
+		<KitLabel at={[f.at[0], f.at[1] + fortSize * 0.9, f.at[2]]} tone="note" size="xs" moveDelay={0} show={(labels && closeLabels) || hoverKey === `lf:${f.id}`} title={`${ko ? f.ko : f.en}\n\n${f.note}${f.sure === 'invention' ? '\n\n(The name is later; the border is old.)' : ''}`}>
 			<span class="line-fort" style:--dc={f.color}><i></i>{unFort(ko ? f.ko : f.en)}</span>
 		</KitLabel>
 	{/if}
 {/each}
 {#if peopleFigures.length}
 	<!-- a toy the size of a fort's sign: smaller and the crowd reads as dust, not people -->
-	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.02 * holdK} drop={fitWidth * 0.12} />
+	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.02 * holdK} walkable={walkTo} />
 {/if}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
@@ -2053,7 +2233,7 @@
 {/if}
 
 {#if anyGods}
-	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} bind:nameBoxes={godNames} />
+	<CosmosGods spots={anyGods.spots} height={anyGods.height} {ko} {onwiki} names={labels} {pointer} bind:hovered={godHover} bind:nameBoxes={godNames} />
 {/if}
 
 
@@ -2090,13 +2270,13 @@
 	{#if h.flame && flameH > 0}
 		<HolyFlame at={h.at} height={flameH} />
 	{/if}
-	{#if slot}
+	{#if (slot && labels) || hoverKey === h.id}
 		<!-- centred on its point: the mark is the place, the name sits off it where it is clear -->
 		<KitLabel at={h.at} tone="note" size="xs" moveDelay={0}>
 			<span class="holy-at">
 				<i class={['holy-dot', { peak: h.mountain }]} aria-hidden="true"></i>
 				<!-- Mythical: a gold pill with the name in the reader's language alone -->
-				<button type="button" class="myth-pill" style:translate="{slot.dx}px {slot.dy}px" disabled={!open(h.wiki)} onclick={open(h.wiki)}>
+				<button type="button" class="myth-pill" style:translate="{slot?.dx ?? 0}px {slot?.dy ?? 0}px" disabled={!open(h.wiki)} onclick={open(h.wiki)}>
 					<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{ko ? h.ko : h.en}
 				</button>
 			</span>
@@ -2109,11 +2289,11 @@
 	<KitLabel at={m.at} tone="note" size="xs" moveDelay={0}>
 		<span class="holy-at">
 			<i class={['holy-dot', { peak: m.mountain }]} aria-hidden="true"></i>
-			{#if slot && closeIn}
+			{#if (slot && closeIn && labels) || hoverKey === m.key}
 				<button
 					type="button"
 					class="myth-pill small"
-					style:translate="{slot.dx}px {slot.dy}px"
+					style:translate="{slot?.dx ?? 0}px {slot?.dy ?? 0}px"
 					disabled={!m.wiki || !onwiki}
 					onclick={m.wiki && onwiki ? () => onwiki(m.wiki!) : undefined}>{ko ? m.ko : m.en}</button
 				>
@@ -2157,7 +2337,7 @@
 			size="xs"
 			minor={!seatIn(p.id)}
 			title={note ? `${name}\n\n${note}` : name}
-			show={labels && room.has(p.id) && !beginning && !(military?.forts && FORT_IDS.has(p.id) && fortQuiet(p.id))}
+			show={(labels && room.has(p.id) && !beginning && !(military?.forts && FORT_IDS.has(p.id) && fortQuiet(p.id))) || hoverKey === p.id}
 			onclick={p.kind === 'river' ? undefined : () => openPlace(p)}
 		>
 			{#if p.kind === 'river'}
@@ -2172,7 +2352,7 @@
 {/each}
 
 {#each realms as r (r.key)}
-	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={realmsOn && (!r.statelet || stateletsOn)}>
+	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={labels && realmsOn && (!r.statelet || stateletsOn)}>
 		<span class={['realm', { small: r.minor, statelet: r.statelet }]} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
 			{#if r.flag}<img class="flag" src={r.flag} alt="" decoding="async" />{/if}
 			<span class="name">{ko ? r.korean || r.label : r.label}</span>
@@ -2181,7 +2361,7 @@
 {/each}
 
 {#each tribes as t (t.id)}
-	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={tribesOn}>
+	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && tribesOn}>
 		<span class={['tribe', { scripted: !!t.native }]} title={t.native ? `${t.native.latin}: ${t.culture}` : t.culture}>
 			{#if t.native}
 				<!-- the people's name in the script of their heirs' tongue, top to bottom -->
@@ -2199,7 +2379,7 @@
 	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * holdK} />
 {/if}
 {#each districts as t (t.id)}
-	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={districtsOn && !(view3d && t.clan)}>
+	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && districtsOn && !(view3d && t.clan)}>
 		{#if t.clan}
 			<!-- a great clan's home: its name in its own characters, written down, as on a seal -->
 			<span class="clan-seat" title="{ko ? t.ko : t.en}: {t.note}">{t.hanja}</span>
@@ -2213,13 +2393,13 @@
 	<NomadCamps camps={nomads} light={kit.palette.light} />
 {/if}
 {#each camps as c (c.id)}
-	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={campsOn}>
+	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={labels && campsOn}>
 		<span class="camp" title={c.note ?? ''} style:--camp={c.color}>{ko ? c.name.ko : c.name.en}<span class="han">{c.name.han}</span></span>
 	</KitLabel>
 {/each}
 
 {#each hojok as h (h.id)}
-	<KitLabel at={h.at} tone="note" size="sm" moveDelay={0} show={realmsOn && room.has(`hojok:${h.id}`)}>
+	<KitLabel at={h.at} tone="note" size="sm" moveDelay={0} show={labels && realmsOn && room.has(`hojok:${h.id}`)}>
 		<HojokMark hanja={h.hanja} name={ko ? h.ko : h.en} epithet={ko ? h.epiKo : h.epi} color={h.color} />
 	</KitLabel>
 {/each}
@@ -2250,7 +2430,7 @@
 {/each}
 
 {#each passes as q (q.id)}
-	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={closeLabels && room.has(`pass:${q.id}`)} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
+	<KitLabel at={q.pos} tone="note" size="xs" moveDelay={0} show={(labels && closeLabels && room.has(`pass:${q.id}`)) || hoverKey === `pass:${q.id}`} title={q.title} onclick={q.wiki && onwiki ? () => onwiki(q.wiki!) : undefined}>
 		<span class="place pass {q.kind}" class:warned={!!q.warned}><i></i>{ko ? q.ko : q.en}</span>
 	</KitLabel>
 {/each}

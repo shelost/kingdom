@@ -82,7 +82,7 @@
 	}
 	/** Opens on the story's year, else the year Daeya falls: the chronicle's centre of gravity. */
 	let statsOpen = $state(false);
-	let year = $state(untrack(() => (startYear == null ? 642 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
+	let year = $state(untrack(() => (startYear == null ? 632 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
 	/** Fish-eye strength on the wide frames — try them and keep the favourite. */
 	let fish = $state<FishEyeId>('mid');
 

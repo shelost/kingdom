@@ -41,8 +41,17 @@
 		height,
 		ko = false,
 		onwiki = undefined,
+		names = true,
+		pointer = null,
+		hovered = $bindable(null),
 		nameBoxes = $bindable([])
 	}: {
+		/** Names on (the map's Names switch); off, a god is named only while the pointer is on it. */
+		names?: boolean;
+		/** The pointer on the canvas, in its own pixels. */
+		pointer?: { x: number; y: number } | null;
+		/** Out: the wiki id of the god under the pointer, for the map's click. */
+		hovered?: string | null;
 		spots: GodSpot[];
 		/** World height of a figure. */
 		height: number;
@@ -307,6 +316,21 @@
 	});
 
 	let nudgeBoxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
+	/** The god whose figure is under the pointer: foot to head on screen, half as wide as tall. */
+	const hoverId = $derived.by(() => {
+		if (!pointer) return null;
+		for (const p of placed) {
+			const f = kit.project(bob(p));
+			const h = kit.project(p.head);
+			const half = Math.max(10, Math.abs(f.y - h.y) * 0.3);
+			if (Math.abs(pointer.x - f.x) < half && pointer.y > Math.min(f.y, h.y) - 14 && pointer.y < Math.max(f.y, h.y) + 4) return p.id;
+		}
+		return null;
+	});
+	$effect(() => {
+		const id = hoverId;
+		hovered = id ? (placed.find((p) => p.id === id)?.wiki ?? null) : null;
+	});
 	$effect(() => {
 		void nudge;
 		nameBoxes = nudgeBoxes;
@@ -322,7 +346,7 @@
 	<T.Group position={bob(p)} scale={p.k}>
 		<T is={p.group} />
 	</T.Group>
-	{#if !p.quiet}
+	{#if (names && !p.quiet) || hoverId === p.id}
 		<KitLabel at={p.head} tone="note" size={p.big ? 'sm' : 'xs'} moveDelay={0} onclick={p.wiki && onwiki ? () => onwiki(p.wiki!) : undefined}>
 			<span class="god-name" class:big={p.big} style:translate="0 {nudge.get(p.id) ?? 0}px">{p.name}</span>
 		</KitLabel>

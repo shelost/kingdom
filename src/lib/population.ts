@@ -238,33 +238,71 @@ export function populationTotal(polity: string, year: number): number | null {
 }
 
 /**
- * The figures for `year`: each realm's total, cut into figures, dealt out to its centres by their
- * weights and scattered round each centre within its reach. `holder` says which realm a point is in
- * (the map's own borders); `count` is the realms' tally for the legend.
+ * The figures for `year`: each realm's total, cut into figures, dealt out to its centres and scattered
+ * round each centre within its reach. `holder` says which realm a point is in (the map's own borders);
+ * `count` is the realms' tally for the legend.
+ *
+ * How they are dealt (Heewon, 2026-12-09: "more concentrated around major cities of the era"). The record
+ * gives no 7th-century count for any city. The Samguk Yusa's 178,936 for Silla's capital is read by some as
+ * households and by a 2008 study as the late-9th-century city's people; Silla's whole realm is put at
+ * 850,000–1,000,000 before 660. So a capital is weighted far above a county town (a centre's pull goes
+ * with the square of its weight), most of a centre's people stand close round it, and a share of every
+ * realm (`RURAL`) lives out on its great farmlands instead (passed in as `fields`). All INVENTION in the
+ * detail, only relative.
  */
-export function populationFigures(year: number, holder: (lon: number, lat: number) => string | null): { figures: { lon: number; lat: number; polity: string }[]; count: { polity: string; people: number; figures: number }[] } {
+const RURAL = 0.3;
+export type FigureSpot = { lon: number; lat: number; polity: string; town: [number, number] };
+export function populationFigures(
+	year: number,
+	holder: (lon: number, lat: number) => string | null,
+	fields: { lon: number; lat: number; km: number; w: number }[] = []
+): { figures: FigureSpot[]; count: { polity: string; people: number; figures: number }[] } {
 	const live = populationAt(year).map((p) => ({ p, polity: holder(p.lon, p.lat) }));
 	const by = new Map<string, typeof live>();
 	for (const x of live) if (x.polity && TOTALS[x.polity]) by.set(x.polity, [...(by.get(x.polity) ?? []), x]);
-	const figures: { lon: number; lat: number; polity: string }[] = [];
+	const figures: FigureSpot[] = [];
 	const count: { polity: string; people: number; figures: number }[] = [];
+	const fieldsBy = new Map<string, typeof fields>();
+	for (const f of fields) {
+		const h = holder(f.lon, f.lat);
+		if (h) fieldsBy.set(h, [...(fieldsBy.get(h) ?? []), f]);
+	}
 	for (const [polity, list] of by) {
 		const people = populationTotal(polity, year);
 		if (!people) continue;
 		const n = Math.round(people / PEOPLE_PER_FIGURE);
-		const sum = list.reduce((a, x) => a + x.p.weight * x.p.km, 0);
+		const farms = fieldsBy.get(polity) ?? [];
+		const rural = farms.length ? Math.round(n * RURAL) : 0;
+		const urban = n - rural;
+		const pull = (p: PopulationCentre) => p.weight * p.weight * Math.sqrt(p.km);
+		const sum = list.reduce((a, x) => a + pull(x.p), 0);
 		let seed = 7 + year;
 		const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+		/* a centre for each farmland's people to walk to: the nearest of the realm's own */
+		const nearest = (lon: number, lat: number) => list.reduce((b, x) => (Math.hypot(x.p.lon - lon, x.p.lat - lat) < Math.hypot(b.p.lon - lon, b.p.lat - lat) ? x : b)).p;
 		let made = 0;
 		list.forEach(({ p }, k) => {
-			const share = k === list.length - 1 ? n - made : Math.round((n * p.weight * p.km) / sum);
+			const share = k === list.length - 1 ? urban - made : Math.round((urban * pull(p)) / sum);
+			/* the greater the town, the closer its people crowd to it */
+			const spread = 0.42 - 0.18 * p.weight;
 			for (let i = 0; i < share; i++) {
-				/* a bell round the centre: most near the town, some out on its farmland */
 				const a = rnd() * Math.PI * 2;
-				const d = Math.sqrt(-2 * Math.log(1 - rnd() * 0.95)) * 0.42 * (p.km / 111);
-				figures.push({ lon: p.lon + (Math.cos(a) * d) / Math.cos((p.lat * Math.PI) / 180), lat: p.lat + Math.sin(a) * d, polity });
+				const d = Math.sqrt(-2 * Math.log(1 - rnd() * 0.95)) * spread * (p.km / 111);
+				figures.push({ lon: p.lon + (Math.cos(a) * d) / Math.cos((p.lat * Math.PI) / 180), lat: p.lat + Math.sin(a) * d, polity, town: [p.lon, p.lat] });
 			}
-			made += share;
+			made += Math.max(0, share);
+		});
+		const fsum = farms.reduce((a, f) => a + f.w * f.km * f.km, 0);
+		let fmade = 0;
+		farms.forEach((f, k) => {
+			const share = k === farms.length - 1 ? rural - fmade : Math.round((rural * f.w * f.km * f.km) / fsum);
+			const town = nearest(f.lon, f.lat);
+			for (let i = 0; i < share; i++) {
+				const a = rnd() * Math.PI * 2;
+				const d = Math.sqrt(rnd()) * 0.8 * (f.km / 111);
+				figures.push({ lon: f.lon + (Math.cos(a) * d) / Math.cos((f.lat * Math.PI) / 180), lat: f.lat + Math.sin(a) * d, polity, town: [town.lon, town.lat] });
+			}
+			fmade += Math.max(0, share);
 		});
 		count.push({ polity, people, figures: n });
 	}
