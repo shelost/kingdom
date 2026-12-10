@@ -5,7 +5,7 @@ eyebrow: Running CI's checks locally, and why the build stops
 order: 1
 ---
 
-CI (`.github/workflows/ci.yml`, Node 22) runs `pnpm check`, `pnpm test` and `pnpm build`. Do the same before every commit: each commit must stay buildable, since everyone builds on `main`. Use **pnpm only**.
+CI (`.github/workflows/ci.yml`, Node 24: the Capacitor iOS packages need 24 or newer) runs `pnpm check`, `pnpm test` and `pnpm build`. Do the same before every commit: each commit must stay buildable, since everyone builds on `main`. Use **pnpm only**.
 
 ## What goes wrong locally (found 2026-12-02)
 
