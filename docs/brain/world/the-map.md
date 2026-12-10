@@ -184,3 +184,27 @@ Heewon asked that the nomads move, that the roads read as light with ships on th
 
 - **Yamato and the peoples beyond it** (CANON, Heewon 2026-12-09): the Yamato kingship (later Japan) is painted province by province as the record takes each (sites in `borders.ts`). In the story's years it ends at the Echigo–Iwaki line in the north and short of Kyushu's south. The Emishi, Kumaso and Hayato are not realms: they are wandering peoples like the Khitan and the Malgal, a soft wash (`TRIBE_LANDS`) with named camps that walk (`steppe.ts`), and the court's colour cuts their ground back as it grows. Camp names are the Nihon shoki's (RECORD: the Nigi, Agita, Nushiro, Tsugaru and Watarishima Emishi; the Satsuma, Ata and Osumi Hayato; Kuma and Sō for the Kumaso, from legend); where each camped is ours. Kuma and Sō stay outside the court until Satsuma province (702), following the period map Heewon gave.
 - **Every tribe's camps walk, and further** (Heewon 2026-12-09): stray and pace raised for all peoples, Taiwan's included; the year-to-year drift is a third wider.
+
+## The layers make room for one another (2026-12-09)
+
+CANON (Heewon): every 3D element has its own ground, and the others yield to it, depending on which layers are on.
+
+- **Capitals stand 1.8× larger** while they are the seat (Surabol −57–935, Sabi 538–660, Ungjin 475–538, Wirye to 475, Pyongyang 427–668, Gungnae 3–427, Jolbon −37–3; Geumgwan and Daegaya while Gaya stood). Years are RECORD (Samguk Sagi).
+- **A city's footprint is a keep-out ring.** Resource signs, workshops, farmland names and gods whose point falls inside it stand on its rim instead, so the city stays in view. Fliers keep their place in the sky.
+- **Names off means every label.** Hovering an element names it; a click opens its wiki profile. Resources, workshops, farmland and ports have their own profiles (`economyProfiles.ts`).
+- **Default year is 632**, Seondeok's accession.
+
+## The people walk (2026-12-09)
+
+CANON: the Population figures no longer drop from the sky. They stand where they live and amble like the townsfolk of an online game: a short stroll round home, now and then toward their town and back.
+- A walker stays on its own realm's land, under 350 m (to 700 m now and then, a pass), never across a defence line, and never inside a city, a resource sign, a workshop, a fort or a god's feet. The crowd gathers round them.
+- INVENTION in the detail: a centre pulls people with the square of its weight, so a capital far outweighs a county town; 30% of each realm lives out on the great farmlands.
+- RECORD for context only: no 7th-century city count survives. The Samguk Yusa's 178,936 for Silla's capital is read by some as households and by a 2008 study as the late-9th-century city's people.
+
+## Golden peaks (2026-12-09)
+
+CANON: a mountain a god stands on has its summit painted gold, the way high ranges are painted with snow (Taebaek/Baekdu, Gayasan, Jirisan, Hallasan, Tohamsan, the three goddesses' hills, the Five Maidens). The gold is ours; the summits and heights are survey fact.
+
+## Stats compare (2026-12-09)
+
+CANON: the stats dialog opens on a board of bars, one row of realms per measure. The Korean kingdoms come first and Yamato and Tang last. Bars are scaled to the largest Korean kingdom; Tang runs off the scale with a torn end and how many times over. Every realm shows the same measures, people (estimated) and households: RECORD where the histories give one (Goguryeo 697,000 and Baekje 760,000 at their falls; Tang's registers of 639 and 755; Sui's of 609), otherwise people at five to a household, marked estimate.

@@ -487,6 +487,7 @@
 					{washes}
 					peoples={sheets.peoples}
 					nature={sheets.nature}
+					gold={gods && godsHere && !modernOn}
 					{season}
 					mythic={sheets.myth}
 					{split}

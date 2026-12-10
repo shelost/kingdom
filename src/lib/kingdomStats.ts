@@ -53,8 +53,9 @@ const ERAS: Partial<Record<PolityId, Era[]>> = {
 	china: [{ from: 618, to: 907, troops: { n: 130_000, sure: 'record', note: 'The expedition Su Dingfang brought against Baekje in 660 (Samguk Sagi); Tang’s whole army was many times that.' } }]
 };
 
-/** The realms the stats show, in the chronicle's order. */
+/** The realms the stats show: the Korean kingdoms first, then the two foreign powers (Heewon, 2026-12-09). */
 export const STAT_REALMS: PolityId[] = ['goguryeo', 'baekje', 'silla', 'gaya', 'wa', 'china'];
+export const FOREIGN: PolityId[] = ['wa', 'china'];
 
 /** Ports belong to these map sides. */
 const PORT_SIDE: Partial<Record<PolityId, string>> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', wa: 'yamato', china: 'tang' };
@@ -67,8 +68,9 @@ export interface RealmStats {
 	ruler: { en: string; ko: string } | null;
 	troops: Figure | null;
 	castles: Figure | null;
+	/** Every realm has both, so they compare: a record where the histories give one, else an estimate. */
 	households: Figure | null;
-	people: number | null;
+	people: Figure | null;
 	/** The border sites it holds this year: its share of the map's land. */
 	land: number;
 	resources: { kind: ResourceKind; count: number; signature: boolean }[];
@@ -76,6 +78,22 @@ export interface RealmStats {
 	workshops: number;
 	lines: number;
 }
+
+/**
+ * Registered households where the histories give them for a realm with no era entry above. RECORD:
+ * Sui's register of 609, 8,907,546 households (Book of Sui); Tang's of 639, 3,041,871 households and
+ * 12,351,681 people (Old Book of Tang, Geography); Tang's of 755, 8,914,709 households (Old Book of Tang).
+ * The registers missed many: the true count is put far higher.
+ */
+const REGISTERS: Partial<Record<PolityId, { from: number; to: number; n: number; note: string }[]>> = {
+	china: [
+		{ from: 581, to: 617, n: 8_907_546, note: 'Sui’s register of 609 (Book of Sui). The registers missed many.' },
+		{ from: 618, to: 699, n: 3_041_871, note: 'Tang’s register of 639: 3,041,871 households, 12,351,681 people (Old Book of Tang). The wars had emptied the rolls; the true count was far higher.' },
+		{ from: 700, to: 907, n: 8_914_709, note: 'Tang’s register of 755 (Old Book of Tang).' }
+	]
+};
+/** People to a household, for turning one count into the other (a common reading; itself an estimate). */
+const PER_HOUSE = 5;
 
 export function realmStats(year: number): RealmStats[] {
 	const out: RealmStats[] = [];
@@ -91,6 +109,17 @@ export function realmStats(year: number): RealmStats[] {
 		}
 		const sig = SIGNATURE[id] ?? [];
 		const name = polityName(id, year);
+		const total = populationTotal(id, year);
+		const reg = REGISTERS[id]?.find((e) => year >= e.from && year <= e.to);
+		const households: Figure | null =
+			era?.households ?? (reg ? { n: reg.n, sure: 'record', note: reg.note } : total ? { n: Math.round(total / PER_HOUSE), sure: 'approx', note: `Estimate: the people at ${PER_HOUSE} to a household.` } : null);
+		const people: Figure | null = total
+			? {
+					n: total,
+					sure: 'approx',
+					note: era?.households ? `Estimate from the recorded ${era.households.n.toLocaleString('en')} households at ${PER_HOUSE} to a household.` : id === 'china' ? 'Modern estimate of the true number; the registers counted far fewer.' : 'The chronicle’s estimate.'
+				}
+			: null;
 		const r = samhanKing(id, year) ?? (id === 'china' ? realmRuler('hwa', year) : id === 'wa' ? realmRuler('wa', year) : null);
 		out.push({
 			id,
@@ -100,8 +129,8 @@ export function realmStats(year: number): RealmStats[] {
 			ruler: r ? { en: r.en, ko: r.ko } : null,
 			troops: era?.troops ?? null,
 			castles: era?.castles ?? null,
-			households: era?.households ?? null,
-			people: populationTotal(id, year),
+			households,
+			people,
 			land,
 			resources: [...tally].map(([kind, count]) => ({ kind, count, signature: sig.includes(kind) })).sort((a, b) => +b.signature - +a.signature || b.count - a.count),
 			ports: PORTS.filter((p) => p.side === PORT_SIDE[id] && year >= p.from && year <= p.to).length,

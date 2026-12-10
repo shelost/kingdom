@@ -122,13 +122,16 @@
 		});
 	});
 
+	/** The sites drawn now (a site too small on screen to be built keeps no ground for itself). */
+	let shownIds = $state<string>('');
 	$effect(() => {
 		const m = mod;
+		const shown = new Set(shownIds.split('|'));
 		/* the ground a site's pieces stand on this year (its culling reach is far wider) */
 		footprints =
 			active && m
 				? anchors
-						.filter((a) => a.site.pieces.some((p) => m.inEra(p.era, year)))
+						.filter((a) => shown.has(a.site.id) && a.site.pieces.some((p) => m.inEra(p.era, year)))
 						.map((a) => {
 							const far = Math.max(0, ...a.spots.map((q) => Math.hypot(q[0] - a.c[0], q[1] - a.c[1])));
 							return { id: a.site.id, c: a.c, r: far * 1.1 + a.model * 45, capital: capitalNow(a.site.id) };
@@ -377,6 +380,7 @@
 	function look(now: number) {
 		if (!active || !mod) {
 			for (const l of live.values()) l.on = false;
+			if (shownIds) shownIds = '';
 			return;
 		}
 		const cam = camera.current;
@@ -398,6 +402,8 @@
 			l.on = on;
 			if (import.meta.env.DEV) l.group.userData.r = r;
 		}
+		const ids = [...live.values()].filter((l) => l.on).map((l) => l.id).sort().join('|');
+		if (ids !== shownIds) shownIds = ids;
 		const idleSites = [...live.values()].filter((l) => !l.on && now - l.seen > LET_GO_MS).sort((x, y) => x.seen - y.seen);
 		while (live.size > KEEP && idleSites.length) letGo(idleSites.shift()!);
 		work();
