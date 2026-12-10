@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as THREE from 'three';
 	import { untrack } from 'svelte';
+	import { dev } from '$app/environment';
 	import { Sky } from 'three/addons/objects/Sky.js';
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { HTML, OrbitControls } from '@threlte/extras';
@@ -901,6 +902,27 @@
 		}
 		tween = { from: cam.position.clone(), to, fromT: controls.target.clone(), toT, fromFov: cam.fov, toFov, t: 0, dur };
 	}
+
+	// in development only: stand the camera before an exhibit from the console, to check it up close
+	// (`__stage.look('qibiheli', { dist: 1.2, turn: 0.6, up: 0.4 })`: metres off, radians round it, height on it as a share)
+	$effect(() => {
+		const gallery = built?.gallery;
+		if (!dev || !gallery) return;
+		const w = window as unknown as { __stage?: unknown };
+		w.__stage = {
+			look(id: string, o: { dist?: number; turn?: number; up?: number; fov?: number } = {}) {
+				const f = gallery.focus(id);
+				if (!f) return false;
+				const yaw = f.yaw + (o.turn ?? 0);
+				const aim = new THREE.Vector3(f.center[0], f.center[1] - f.size[1] / 2 + f.size[1] * (o.up ?? 0.5), f.center[2]);
+				const back = new THREE.Vector3(Math.sin(yaw), 0.12, Math.cos(yaw)).normalize();
+				const pos = aim.clone().addScaledVector(back, o.dist ?? 2.2);
+				goTo({ id, en: '', ko: '', pos: [pos.x, pos.y, pos.z], target: [aim.x, aim.y, aim.z], fov: o.fov ?? 30 }, true);
+				return true;
+			}
+		};
+		return () => delete w.__stage;
+	});
 
 	// a hand on the canvas always wins: a flight in progress stops where it is and the drag starts at once
 	$effect(() => {
