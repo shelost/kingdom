@@ -5,7 +5,7 @@ import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmP
 import { PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
 import { blow, comb, hairCap, hairMaterials, knot, rope, tress, type Hairline } from './attireHair';
-import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, plateMetal, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
 import { beastHead, faceRelief, faceSheet, frame, mailMetal } from './attireBeast';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
 import { Forge, plate, rod, stamp, turned } from './helmKit';
@@ -1162,8 +1162,12 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				// the beast's head at the top of the arm, the arm coming out of its jaws (吞肩)
 				const r0 = Math.max(0.074, armR(0.02) + 0.016, armR(0.14) + 0.016) + 0.012;
 				const t = 0.15;
-				const out = onArm(path, s, () => 1)(0, t, 0).sub(path.at(t)).normalize();
-				beastHead(smith, m, beastMetal, frame(path.at(t).addScaledVector(out, r0 + 0.01), out, path.tan(t).multiplyScalar(-1)), 0.105);
+				const up = path.tan(t).multiplyScalar(-1);
+				// it looks out and forward, as the tomb figures' do, standing clear of the plates under it
+				const side = onArm(path, s, () => 1)(0, t, 0).sub(path.at(t)).normalize();
+				const out = side.multiplyScalar(0.62).add(new THREE.Vector3(0, 0, 0.78)).normalize();
+				out.addScaledVector(up, -out.dot(up)).normalize();
+				beastHead(smith, m, beastMetal, frame(path.at(t).addScaledVector(out, r0 + 0.036), out, up), 0.13, { curve: 0.03 });
 			}
 			if (a.arms) {
 				const gr = (t: number) => Math.max(0.056 - (t - 0.58) * 0.032, armR(t) + 0.012);
@@ -1413,7 +1417,23 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			const A = { eyeX: Math.asin(Math.min(0.9, 0.031 / eyeRing.rx)) / WRAP, eyeY: ((eye - y0) / (y1 - y0)) * 2 - 1, mouthY: ((chin + 0.036 - y0) / (y1 - y0)) * 2 - 1 };
 			const F = new Forge();
 			if (demon) {
-				const plateMat = metal === 'gilt' ? m.gold : metal === 'black' ? plateMetal(m, 'black') : metal === 'silver' ? m.silver : m.greyIron;
+				const plateMat =
+					metal === 'gilt'
+						? m.gold
+						: metal === 'silver'
+							? m.silver
+							: metal === 'black'
+								? cached(m, 'mask:blackened', () => {
+										const mat = m.greyIron.clone();
+										mat.onBeforeCompile = m.greyIron.onBeforeCompile;
+										mat.customProgramCacheKey = m.greyIron.customProgramCacheKey;
+										mat.color.set('#6b6e76');
+										mat.metalness = 0.62;
+										mat.roughness = 0.32;
+										mat.userData.owned = true;
+										return mat;
+									})
+								: m.greyIron;
 				// its outline: a brow that dips at the nose, the cheeks drawn in to a rounded chin
 				const inside = (x: number, y: number) => y <= 0.98 - 0.12 * Math.abs(x) - 0.1 * x * x && y >= -1 + 0.7 * Math.pow(Math.abs(x), 2.2) && Math.abs(x) <= 0.98;
 				const half = eyeRing.rx * WRAP * 0.5;

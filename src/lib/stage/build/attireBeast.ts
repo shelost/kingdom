@@ -212,9 +212,9 @@ export function mailMetal(m: RelicMats, look: 'steel' | 'gilt' | 'black'): THREE
 				ring(gfx, w, h, () => '#f2f2f2', w * 0.09);
 			},
 			color: (gfx, w, h) => {
-				gfx.fillStyle = '#0b0b0c';
+				gfx.fillStyle = look === 'black' ? '#151518' : '#3a3d42';
 				gfx.fillRect(0, 0, w, h);
-				const c = look === 'gilt' ? ['#f2d68c', '#a77c2a'] : look === 'black' ? ['#5a5a60', '#1a1a1e'] : ['#e4e7ea', '#7c838a'];
+				const c = look === 'gilt' ? ['#f2d68c', '#a77c2a'] : look === 'black' ? ['#6a6a72', '#2e2e34'] : ['#f2f4f6', '#a9b0b6'];
 				ring(gfx, w, h, (k) => (k % 2 ? c[0] : c[1]), w * 0.08);
 			}
 		});

@@ -483,17 +483,19 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 		// yak tail dyed in the wearer's colour, standing tall out of the finial, spreading and spilling back at the top
 		const paths: THREE.Vector3[][] = [];
 		const foot = capY + 0.062;
-		for (let i = 0; i < 190; i++) {
+		// a fountain: up out of the finial, then over and down on every side, longest behind
+		for (let i = 0; i < 300; i++) {
 			const a = rnd() * TAU;
-			const r = Math.sqrt(rnd()) * 0.011;
+			const r = Math.sqrt(rnd()) * 0.012;
 			const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
-			const h = 0.12 + rnd() * 0.07;
-			const spread = 0.022 + rnd() * 0.035;
-			const back = 0.02 + rnd() * 0.05;
-			const p = (k: number, y: number, z = 0) => out.clone().multiplyScalar(k).setY(foot + y).add(new THREE.Vector3(0, 0, z));
-			paths.push([p(r, -0.004), p(r * 1.2 + spread * 0.2, h * 0.35), p(r * 1.4 + spread * 0.6, h * 0.72, -back * 0.25), p(r * 1.5 + spread, h, -back * 0.7), p(r * 1.5 + spread * 1.2, h * 0.9 - rnd() * 0.04, -back * 1.2)]);
+			const behind = 0.5 - 0.5 * Math.cos(a);
+			const h = 0.1 + rnd() * 0.05 + behind * 0.02;
+			const spread = 0.035 + rnd() * 0.03 + behind * 0.025;
+			const fall = 0.04 + rnd() * 0.05 + behind * 0.05;
+			const p = (k: number, y: number) => out.clone().multiplyScalar(k).setY(foot + y);
+			paths.push([p(r, -0.004), p(r * 1.2 + spread * 0.08, h * 0.45), p(r * 1.3 + spread * 0.35, h * 0.88), p(r * 1.4 + spread * 0.75, h), p(r * 1.5 + spread * 1.05, h - fall * 0.5), p(r * 1.5 + spread * 1.2, h - fall)]);
 		}
-		horsehair(F, m, o.plume.color, paths, 0.014, 0.016);
+		horsehair(F, m, o.plume.color, paths, 0.022, 0.026);
 	} else if (o.tang) {
 		// a ring of red horsehair falling from under the spike
 		const paths: THREE.Vector3[][] = [];
