@@ -15,6 +15,7 @@
  * does not tie them to the bu): the Inner bu on Pyongyang itself, the North on the old capital Gungnae,
  * the West on Yodong, the South on Goguryeo's own Hanseong (Jaeryeong), the East on Chaekseong.
  */
+import { fishEye } from '$lib/cosmos';
 import { BORDER_SITES, project, STORY_SPAN, type Holding, type PolityId } from '$lib/borders';
 
 export type DistrictSure = 'record' | 'approx' | 'invention';
@@ -109,6 +110,24 @@ export function districtsAt(year: number): (District & { x: number; y: number })
  * year. Big divisions alternate a light and a dark wash so neighbours part; a clan seat is a small warm
  * light. `path` turns a site's SVG path into a Path2D (the caller's cache).
  */
+/** A closed ring in flat border units → a Path2D under the live fish-eye, edges cut short so they bend with the lens like the land does. */
+function warpedRing(pts: [number, number][]): Path2D {
+	const out = new Path2D();
+	let first = true;
+	pts.forEach((a, k) => {
+		const b = pts[(k + 1) % pts.length];
+		const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 30));
+		for (let i = 0; i < steps; i++) {
+			const [x, y] = fishEye(a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps);
+			if (first) out.moveTo(x, y);
+			else out.lineTo(x, y);
+			first = false;
+		}
+	});
+	out.closePath();
+	return out;
+}
+
 export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Holding[], year: number, path: (d: string) => Path2D, light: boolean): void {
 	if (!live(year)) return;
 	const land = new Map<string, Path2D>();
@@ -129,7 +148,8 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 	const bu = seeds.filter(({ d }) => d.polity === 'goguryeo' && !d.clan && year <= d.until);
 	const goguryeoLand = land.get('goguryeo');
 	if (goguryeoLand && bu.length > 1) {
-		const BIG = 1e5;
+		/* the cells run out to a frame round the peninsula (not to infinity), so the lens can bend them */
+		const BIG = 900;
 		bu.forEach((me, i) => {
 			let poly: [number, number][] = [[me.x - BIG, me.y - BIG], [me.x + BIG, me.y - BIG], [me.x + BIG, me.y + BIG], [me.x - BIG, me.y + BIG]];
 			for (const other of bu) {
@@ -155,9 +175,7 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 				if (!poly.length) break;
 			}
 			if (poly.length < 3) return;
-			const cell = new Path2D();
-			poly.forEach(([px, py], k) => (k ? cell.lineTo(px, py) : cell.moveTo(px, py)));
-			cell.closePath();
+			const cell = warpedRing(poly);
 			ctx.save();
 			ctx.clip(goguryeoLand);
 			ctx.globalAlpha = light ? 0.62 : 0.55;
@@ -181,13 +199,7 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 	if (sillaLand) {
 		for (const z of SILLA_ZONES) {
 			if (year < z.from) continue;
-			const ring = new Path2D();
-			z.ring.forEach(([lo, la], k) => {
-				const [px, py] = project(lo, la);
-				if (k) ring.lineTo(px, py);
-				else ring.moveTo(px, py);
-			});
-			ring.closePath();
+			const ring = warpedRing(z.ring.map(([lo, la]) => project(lo, la)));
 			ctx.save();
 			ctx.clip(sillaLand);
 			ctx.globalAlpha = light ? 0.55 : 0.5;
@@ -209,7 +221,10 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 		if (!clip) continue;
 		const n = turn.get(d.polity) ?? 0;
 		if (!d.clan) turn.set(d.polity, n + 1);
-		const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+		const [wx, wy] = fishEye(x, y);
+		const [ex, ey] = fishEye(x + r, y);
+		const wr = Math.hypot(ex - wx, ey - wy) || r;
+		const g = ctx.createRadialGradient(wx, wy, 0, wx, wy, wr);
 		if (d.clan) {
 			g.addColorStop(0, `rgba(255, 246, 222, ${light ? 0.5 : 0.36})`);
 			g.addColorStop(0.45, `rgba(255, 246, 222, ${light ? 0.22 : 0.16})`);
@@ -227,7 +242,7 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 		ctx.globalAlpha = 1;
 		ctx.fillStyle = g;
 		ctx.beginPath();
-		ctx.arc(x, y, r, 0, Math.PI * 2);
+		ctx.arc(wx, wy, wr, 0, Math.PI * 2);
 		ctx.fill();
 		ctx.restore();
 	}
