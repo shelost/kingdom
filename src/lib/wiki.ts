@@ -305,11 +305,7 @@ export function conceptKindOf(p: Person): ConceptKindId {
 }
 
 /** Alliance / idiom stay in the data for story links; the wiki index hides them. */
-/** The five maidens of Onyeosan are one wiki entry (`five_maidens`); each keeps her record for the map and the hall. */
-const FIVE_MAIDEN_IDS = new Set(['hwangnyeo', 'cheongnyeo', 'jeongnyeo', 'baengnyeo', 'heungnyeo']);
-
 export function isWikiHiddenConcept(p: Person): boolean {
-	if (FIVE_MAIDEN_IDS.has(p.id)) return true;
 	// Named blades live inside their kind's entry (Gorikal, Dao, Jian…) as 3D examples.
 	if (p.entity === 'sword') return true;
 	if (p.entity !== 'concept') return false;

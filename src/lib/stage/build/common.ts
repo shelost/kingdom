@@ -734,7 +734,7 @@ export function assemble(o: AssembleOpts): SiteBuild {
 			life?.tick(t, d);
 			dressed?.tick(t, d);
 			if (myth) {
-				// the maidens wait for the mountain to stand before they come
+				// the myth waits for the land to stand before it comes
 				const shown = at.myth * (rising > 0 ? Math.max(0, p.rise.uRise.value * 2 - 1) : 1);
 				myth.group.visible = shown > 0.002;
 				if (myth.group.visible) myth.tick(t, d, at.wind, shown);

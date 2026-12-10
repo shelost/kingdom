@@ -1579,8 +1579,7 @@ const SACRED_PEAKS: [number, number, number, number][] = [
 	[129.3452, 35.8018, 745, 12], // Tohamsan: Talhae, god of the Eastern Peak
 	[128.943, 35.958, 830, 11], // Golhwa: one of the three goddesses
 	[128.78, 35.68, 690, 11], // Hyeollye: one of the three goddesses
-	[129.2386, 35.8325, 100, 6], // Nangsan (Narim): one of the three goddesses
-	[125.4142, 41.3268, 820, 10] // Onyeo (Five Maidens) mesa
+	[129.2386, 35.8325, 100, 6] // Nangsan (Narim): one of the three goddesses
 ];
 
 export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'summer'): ReliefLayers {

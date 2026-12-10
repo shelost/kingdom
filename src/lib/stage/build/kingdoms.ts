@@ -8,7 +8,6 @@ import { reach } from './life';
 import { Folk } from './people';
 import { Fleet } from './boats';
 import type { BuildOptions, SiteBuild } from './types';
-import { giants } from './myths';
 
 /*
  * The old kingdoms the chronicle visits before (or beside) the three: Golden Gaya by its bay,
@@ -585,18 +584,6 @@ function quarterHouses(
 const CLIFF = ['#b59a6e', '#a88b60', '#c2a678', '#9a8058', '#b8a07a', '#a6926e', '#8f7a58'];
 const FOREST = ['#3d5e33', '#476a3a', '#36552f', '#517341', '#2f4c2a'];
 
-/**
- * The Five Maidens over their mountain: four at the quarters, each facing out over her tribe's
- * direction, and the eldest, the centre's, above the mesa. Their light is a paler cast of each colour
- * (black's is slate, or it would give none).
- */
-const MAIDENS = [
-	{ id: 'cheongnyeo', x: 1380, z: -260, color: '#6fa8ff' },
-	{ id: 'jeongnyeo', x: -260, z: 1560, color: '#ff7350' },
-	{ id: 'baengnyeo', x: -1180, z: -140, color: '#f2eeff' },
-	{ id: 'heungnyeo', x: 60, z: -1800, color: '#8e8aa8' }
-] as const;
-
 const HUN: P2[] = [
 	[2600, -3000],
 	[1500, -1500],
@@ -830,12 +817,6 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 			{ y: JB.water + 2, opacity: 0.32 },
 			{ y: JB.plain + 70, opacity: 0.12 }
 		],
-		// the five tribes are record; the maidens, their colours and this sight of them are the chronicle's
-		myth: (c) =>
-			giants([
-				...MAIDENS.map((m) => ({ id: m.id, x: m.x, z: m.z, y: c.g.height(m.x, m.z) - 4, h: 340, yaw: Math.atan2(m.x, m.z + 200), color: m.color })),
-				{ id: 'hwangnyeo', x: 0, z: -230, y: JB.plain + JB.top + 150, h: 430, yaw: 0, color: '#ffd35a' }
-			]),
 		center: [200, 200],
 		radius: 1300,
 		haze: '#cbd6d8',

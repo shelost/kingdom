@@ -100,7 +100,7 @@ function ghostly(src: THREE.Material, u: Uniforms): THREE.Material {
 				);
 		}
 	};
-	m.customProgramCacheKey = () => `${key}|maiden${lit ? '' : '-flat'}`;
+	m.customProgramCacheKey = () => `${key}|giant${lit ? '' : '-flat'}`;
 	if (!lit) m.opacity = 0.3;
 	return m;
 }

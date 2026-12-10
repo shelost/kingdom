@@ -70,10 +70,7 @@ export function prepareSite(id: StageSiteId): Promise<unknown> {
 			? import('../character/rig').then((m) => m.loadSkin())
 			: id === 'attire' || id === 'bodies'
 				? import('./attireBody').then((m) => m.loadBodies())
-				: // a real place with a myth over it: the figures of its gods come from the hall of dress
-					id === 'jolbon'
-					? import('./myths').then((m) => m.prepareMyths())
-					: null;
+				: null;
 	return Promise.all([loadBuilder(id), assets]);
 }
 

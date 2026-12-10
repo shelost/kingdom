@@ -4011,52 +4011,6 @@ const EXHIBITS: ExhibitSpec[] = [
 			})
 		})
 	),
-	...(
-		[
-			['hwangnyeo', 'Hwangnyeo', '황녀', '#d9a826', '#7a4e12', '#f1e2b0', 'updo', 'Gyeru', 'the centre', 'The eldest and the royal one: the Gyeru gave the kings, and its maiden wears the yellow of the centre.'],
-			['cheongnyeo', 'Cheongnyeo', '청녀', '#2f6db8', '#e9e2cc', '#bcd3ef', 'braid', 'Sunno', 'the east', 'Blue for the east and the Sunno.'],
-			['jeongnyeo', 'Jeongnyeo', '적녀', '#c2361f', '#2a1612', '#f0c4b0', 'loose', 'Gwanno', 'the south', 'Red for the south and the Gwanno.'],
-			['baengnyeo', 'Baengnyeo', '백녀', '#ece6d6', '#2a2a36', '#d7d0be', 'chignon', 'Sono', 'the west', 'White for the west and the Sono, the tribe that gave the kings first.'],
-			['heungnyeo', 'Heungnyeo', '흑녀', '#22201f', '#d9d0b8', '#5a5250', 'high', 'Jeollo', 'the north', 'Black for the north and the Jeollo, whose daughters married the kings.']
-		] as const
-	).map(
-		([id, en, ko, colour, dots, pale, hair, bu, dir, line]): ExhibitSpec => ({
-			id,
-			unique: true,
-			nation: 'myth',
-			category: 'spirits',
-			mount: 'mannequin',
-			en: `${en}, maiden of the ${bu}`,
-			ko,
-			status: 'fictional',
-			date: 'Invention on a legend; the five tribes are record',
-			size: 'Figure 1.60 m',
-			where: 'The chronicle’s; Records of the Three Kingdoms (Wei book) for the five tribes; Susan-ri and Muyongchong murals for the dress',
-			note: `${line} The Five Maidens of Five Maidens Mountain (Onyeosan), the cliff-walled mesa over the Hun river where Jumong is said to have raised his first fortress: one goddess for each of Goguryeo’s five tribes, each in the colour of her tribe’s direction (${dir}). They wear what the Goguryeo tomb murals show a woman wearing: a hip-length jacket dotted all over and banded at collar and cuffs, sleeves cut long past the hands as the dancers of Muyongchong wear them, over a skirt pleated in stripes. The mountain is real and its name is said to come from five maidens; who they are, and their colours, are the chronicle’s.`,
-			look: ['A dotted jacket to the hip, banded, its sleeves long past the hands', 'An ochre, brown and grey pleated skirt, the same on all five', `Only the jacket carries the tribe’s colour: ${bu}, ${dir}`],
-			story: 'Five sisters on one rock, for a kingdom of five tribes that has to stand as one.',
-			...fig({
-				woman: true,
-				height: 1.6,
-				hair,
-				inner: WHITE,
-				// the five wear the same earth: ochre, brown, red-brown and grey in the skirt, sash and shoes; only the jeogori carries the tribe's colour
-				skirt: { color: '#a8743a', stripes: ['#a8743a', '#7a4a2a', '#8a8378', '#b4552e'], hem: 0.03, flare: 0.28, pleats: 30, band: '#5a3d28' },
-				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: '#5a3d28', trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
-				belt: { kind: 'sash', color: '#8a8378', tails: 2 },
-				shoes: { color: '#5a3d28', toe: true },
-				// the Muyongchong dancers' long sleeves lifted: the eldest raises both arms over the mountain, her sisters one high and one wide
-				signature: {
-					stance:
-						id === 'hwangnyeo'
-							? both(ARMS.reachUp)
-							: id === 'cheongnyeo' || id === 'baengnyeo'
-								? { left: hold('left', ARMS.reachUp), right: hold('right', ARMS.openSide) }
-								: { left: hold('left', ARMS.openSide), right: hold('right', ARMS.reachUp) }
-				}
-			})
-		})
-	),
 	{
 		id: 'sulmun',
 		unique: true,
@@ -4976,8 +4930,6 @@ const MYTH = [
 	'sobyul', 'sumyung',
 	'habek', 'yuhwa', 'hwahye', 'wihye',
 	'narim', 'hyulle', 'golhwa',
-	// the Five Maidens of Goguryeo's mountain, centre first, then east, south, west and north
-	'hwangnyeo', 'cheongnyeo', 'jeongnyeo', 'baengnyeo', 'heungnyeo',
 	'dragonking', 'rabbitking',
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
@@ -5003,11 +4955,6 @@ const TIES: Record<string, Nation> = {
 	narim: 'silla',
 	hyulle: 'silla',
 	golhwa: 'silla',
-	hwangnyeo: 'goguryeo',
-	cheongnyeo: 'goguryeo',
-	jeongnyeo: 'goguryeo',
-	baengnyeo: 'goguryeo',
-	heungnyeo: 'goguryeo',
 	dragonking: 'silla',
 	jeonggyeon: 'gaya'
 };

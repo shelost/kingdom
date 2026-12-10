@@ -25,7 +25,7 @@ Heewon says the pattern shows in modern life as well as in the record. The story
 
 ## Where each shows in the record
 
-Labels as in the [index](../index.md). RECORD means the source is named; INVENTION is ours.
+Labels as in the brain's index (`docs/brain/index.md`). RECORD means the source is named; INVENTION is ours.
 
 **Koreans: fierce and stubborn; extremism and solipsism.**
 - RECORD, the virtue: Goguryeo holds Ansi against Taizong's army (Samguk Sagi, 645). Eulji Mundeok destroys a Sui army at the Salsu (612); the Samguk Sagi says 2,700 of 305,000 came home.

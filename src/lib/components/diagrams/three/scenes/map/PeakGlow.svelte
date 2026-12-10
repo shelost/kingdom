@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * A gold point of light over each mountain where a god lives (Mt. Taebek, the three goddesses'
-	 * hills, Mt. Gaya, Halla, Toham, the Five Maidens): the mark a reader learns to look for, the way
+	 * hills, Mt. Gaya, Halla, Toham): the mark a reader learns to look for, the way
 	 * a halo marks a saint. It keeps one size on screen however far the view zooms, and breathes slowly
 	 * on the map's shared beat.
 	 */

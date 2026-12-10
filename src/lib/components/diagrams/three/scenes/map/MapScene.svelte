@@ -425,10 +425,8 @@
 	 * over Buyeo in his sun-chariot. The wider the frame, the fewer stay, so they do not
 	 * pile on one peninsula.
 	 */
-	/** Goguryeo's five maidens, centre, east, south, west, north. */
-	const FIVE_MAIDENS = ['hwangnyeo', 'cheongnyeo', 'jeongnyeo', 'baengnyeo', 'heungnyeo'];
 	const EARTH_GODS: Record<Exclude<CosmosScope, 'cosmos'>, string[]> = {
-		samhan: ['haemosu', 'habek', 'yuhwa', 'hwahye', 'wihye', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', 'talhae', ...FIVE_MAIDENS],
+		samhan: ['haemosu', 'habek', 'yuhwa', 'hwahye', 'wihye', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', 'talhae'],
 		sphere: ['haemosu', 'habek', 'yuhwa', 'ungnyeo', 'dragonking', 'rabbitking', 'sulmun', 'narim'],
 		world: ['haemosu', 'dragonking', 'rabbitking', 'habek']
 	};
@@ -497,13 +495,6 @@
 		} else put('narim', atPlace('steam_cavern'));
 		/* Talhae on Mt. Toham: buried there, he became the mountain's god, the god of the Eastern Peak (Samguk Yusa) */
 		put('talhae', at(129.3452, 35.8018), { scale: LOCAL, quiet: true });
-		/* the Five Maidens on their mesa: the yellow maiden in the middle, each sister toward her own quarter */
-		const [mx, my] = [125.4142, 41.3268];
-		put('hwangnyeo', at(mx, my, 0, 0), { scale: LOCAL, quiet: true });
-		put('cheongnyeo', at(mx, my, h * 0.3, -h * 0.02), { scale: LOCAL, quiet: true });
-		put('jeongnyeo', at(mx, my, h * 0.02, h * 0.26), { scale: LOCAL, quiet: true });
-		put('baengnyeo', at(mx, my, -h * 0.3, h * 0.02), { scale: LOCAL, quiet: true });
-		put('heungnyeo', at(mx, my, -h * 0.02, -h * 0.26), { scale: LOCAL, quiet: true });
 		return { spots, height };
 	});
 	const anyGods = $derived(godSpots ?? earthGods);
@@ -556,7 +547,7 @@
 	const HOLY: Holy[] = [
 		{ id: 'paektu', en: 'Mt. Taebek', rom: 'Taebeksan', ko: '태백산', lon: 128.0775, lat: 42.0063, icon: 'landscape', rank: 1, mountain: true, wiki: 'paektu',
 			subs: [{ id: 'heaven_lake', en: 'Heaven Lake', ko: '천지', lon: 128.0567, lat: 41.9917, wiki: 'paektu' }] },
-		{ id: 'jolbon', en: 'Five Maidens Mountain', rom: 'Onyeosan', ko: '오녀산', lon: 125.4142, lat: 41.3268, icon: 'landscape', rank: 2, mountain: true, wiki: 'five_maidens',
+		{ id: 'jolbon', en: 'Five Maidens Mountain', rom: 'Onyeosan', ko: '오녀산', lon: 125.4142, lat: 41.3268, icon: 'landscape', rank: 2, mountain: true, wiki: 'jolbon',
 			subs: [{ id: 'holbon_fort', en: 'Jumong’s first fortress', ko: '홀본성', lon: 125.4142, lat: 41.3268, wiki: 'jolbon' }] },
 		/* the three goddesses' own mountains, each named where it stands (no group label over them: Heewon, 2026-12-09) */
 		{ id: 'mt_narim', en: 'Mt. Narim', rom: 'Narimsan', ko: '나림', lon: 129.2386, lat: 35.8325, icon: 'landscape', rank: 2, mountain: true, wiki: 'narim' },
@@ -1672,7 +1663,7 @@
 	 * three goddesses' hills each their own). Higher than the summit by a share of the frame that
 	 * shrinks as the view comes in, so the light stays near its peak.
 	 */
-	const GOD_PEAKS = new Set(['paektu', 'jolbon', 'gayasan', 'halla', 'tohamsan', 'mt_narim', 'mt_golhwa', 'mt_hyulle']);
+	const GOD_PEAKS = new Set(['paektu', 'gayasan', 'halla', 'tohamsan', 'mt_narim', 'mt_golhwa', 'mt_hyulle']);
 	const peakLift = $derived(fitWidth * 0.012 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
 	const godPeaks = $derived.by(() => {
 		if (!holy.length || modernOn) return [];
@@ -1690,7 +1681,7 @@
 	 * the topography reads as the holy one, not only the light above it. Mt. Taebek's ring is the widest.
 	 */
 	/* in degrees of latitude: wide enough to clear the god who stands on the summit; Narim and Toham, near neighbours, narrower */
-	const RING_DEG: Record<string, number> = { paektu: 0.22, halla: 0.12, jolbon: 0.08, mt_narim: 0.055, tohamsan: 0.055 };
+	const RING_DEG: Record<string, number> = { paektu: 0.22, halla: 0.12, mt_narim: 0.055, tohamsan: 0.055 };
 	const holyRings = $derived.by(() => {
 		if (!holy.length || modernOn || !layersOn) return [];
 		void closeOn;

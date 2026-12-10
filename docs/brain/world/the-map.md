@@ -80,9 +80,9 @@ The Modern toggle on the map panel's head lays today's borders (Natural Earth, `
 - **A purple rope hangs over Turtle Peak**, fading in out of the sky, with the red-wrapped golden box at its foot. **RECORD**: Samguk Yusa, Garakguk-gi (紫繩自天垂而著地).
 - The gods stand a little smaller than before (2026-12-08), so the sites under them show.
 
-## The Five Maidens
+## No Five Maidens
 
-**INVENTION** on a place name. Onyeosan (오녀산) is real, and its name is said to come from five maidens. Five goddesses, one for each of Goguryeo's five tribes (the five tribes are **RECORD**, Records of the Three Kingdoms, Wei book), each in her tribe's direction colour, stand on its mesa in the Gods view and in the hall of dress.
+**CANON** (Heewon, 2026-12-09): the Five Maidens are gone from the app for good: no goddesses on Onyeosan on the map, the stage, in the hall of dress, the wiki or the ranks of the gods. Do not bring them back. The mountain keeps its real name, Onyeosan (오녀산, "Five Maidens Mountain"), as a place, with no god on it, so no gold summit or ring there.
 
 ## The northern peoples
 
@@ -140,7 +140,7 @@ The Modern toggle on the map panel's head lays today's borders (Natural Earth, `
   - Military: forts are small red pills with the fort icon, and the word "Fortress" is dropped; a line fort's icon keeps its realm's colour, and a fort a war turned on has a gilt rim.
   - Economic: ports are teal pills, great harbours white and glowing (gold is the Mythical layer's). Resources are pills in their resource's colour, the source's name only, hung under the floating sign so they never cover it. Crafting hubs are walnut pills with an orange hammer. Farmland is paddy green (gold was lost on Baekje's yellow), the great plains in a pill.
   - Natural: green italic. Political: the serif place names.
-  - A god standing on a named mountain (the three goddesses, Talhae, Jeonggyeon, the bear woman, the Five Maidens) draws no name of its own (`quiet` on its spot).
+  - A god standing on a named mountain (the three goddesses, Talhae, Jeonggyeon, the bear woman) draws no name of its own (`quiet` on its spot).
 - **Farmland as it stood then** (Heewon asked for research, 2026-12-09): the fields keep to the inner plains and basins, because the outer west-coast lowland (outer Mangyeong–Dongjin, the Gimpo and Pyeongtaek shores, Yeonbaek) was still tidal flat, reclaimed from Goryeo to the 20th century. The great plains are Gimje (by Byeokgolje, 330, RECORD), Iksan–Jeonju, Nonsan, Hanbat, Naju, Pyongyang, Jaeryeong (the north's two great plains, some 500 km² each) and Liaodong. The reservoirs Cheongje (536, stele), Uirimji, Susanje and Gongeomji mark the Silla basins. Each disc's size is a reading.
   - **CANON** **Hanbat (Daejeon)** is marked: 大田 means "the big field", from the native Hanbat. It was Baekje's Usul county.
 - **Resource flows arc through the air** from the floating sign to the workshop, drawn like the sea roads (halo, thread, running pulses) in the resource's colour.
@@ -209,7 +209,7 @@ CANON: the Population figures no longer drop from the sky. They stand where they
 
 ## Golden peaks (2026-12-09)
 
-CANON: a mountain a god stands on has its summit painted gold, the way high ranges are painted with snow (Taebaek/Baekdu, Gayasan, Jirisan, Hallasan, Tohamsan, the three goddesses' hills, the Five Maidens). The gold is ours; the summits and heights are survey fact.
+CANON: a mountain a god stands on has its summit painted gold, the way high ranges are painted with snow (Taebaek/Baekdu, Gayasan, Jirisan, Hallasan, Tohamsan, the three goddesses' hills). The gold is ours; the summits and heights are survey fact.
 
 ## Stats compare (2026-12-09)
 

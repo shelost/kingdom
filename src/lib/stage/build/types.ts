@@ -24,7 +24,7 @@ export type Layers = {
 	water: boolean;
 	/** A thing's own fire, smoke, glow and sparks, where it has them: the flowers of the Western Field. */
 	effects: boolean;
-	/** The myth over a real place, where the site has one: Onyeosan's five maidens. On by default, as on the map. */
+	/** The myth over a real place, where the site has one (none yet). On by default, as on the map. */
 	myth: boolean;
 };
 
