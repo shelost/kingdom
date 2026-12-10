@@ -581,7 +581,7 @@
 	];
 	/** Today's names for the holy places the chronicle calls otherwise (the Modern map's). */
 	const TODAY_NAMES: Record<string, { en: string; rom: string; ko: string }> = {
-		paektu: { en: 'Mt. Paektu', rom: 'Baekdusan', ko: '백두산' }
+		/* none for the snow mountain: it is Taebek in every view (docs/brain/world/mount-taebek.md) */
 	};
 	/** Pages the holy sites open: their places' own map names step aside while the Gods view names them. */
 	const HOLY_PAGES = new Set(HOLY.flatMap((h) => [h.id, h.wiki ?? '']));

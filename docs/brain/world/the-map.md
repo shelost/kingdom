@@ -210,7 +210,7 @@ CANON: the Population figures no longer drop from the sky. They stand where they
 
 ## Golden peaks (2026-12-09, bolder 2026-12-10)
 
-CANON: a mountain a god stands on has its summit painted gold, the way high ranges are painted with snow (Taebaek/Baekdu, Gayasan, Jirisan, Hallasan, Tohamsan, the three goddesses' hills). The gold is ours; the summits and heights are survey fact.
+CANON: a mountain a god stands on has its summit painted gold, the way high ranges are painted with snow (Taebek, Gayasan, Jirisan, Hallasan, Tohamsan, the three goddesses' hills). The gold is ours; the summits and heights are survey fact.
 
 CANON (Heewon, 2026-12-10: "make the golden tops of the holy mountains more pronounced and make them glow; remove the orange ring in the mountains; place the mountain gods directly emerging on top of the mountain"): the orange ring laid on the slopes is gone. The summit itself is the mark (`PeakGlow.svelte`): a molten gold cap on the very top, a pool of light on the slopes round it, a thin column of light, and a halo that keeps its size on screen. The mountain's god stands in the middle of it with the feet sunk a little into the gold, on the relief's own highest ground within about 5 km of the listed summit (`summitAt` in `MapScene.svelte`, since the survey point and the drawn relief's peak are not always the same cell). The gods that do: the bear woman (Taebek), Jeonggyeon Moju (Gayasan), Narim, Golhwa, Hyeollye and Talhae (Toham).
 

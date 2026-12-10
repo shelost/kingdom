@@ -13,7 +13,6 @@ CI (`.github/workflows/ci.yml`, Node 24: the Capacitor iOS packages need 24 or n
 - **The build stops at the Vercel adapter.** Only Node 26 is installed on this machine, and `@sveltejs/adapter-vercel` refuses it ("use Node 20, 22, or 24"). The client and server bundles compile and then the adapter step fails. That failure is the machine, not the code.
 - **Use `npx vite build`, not `pnpm build`.** The `prebuild` script (`scripts/sync-temp-deploy.mjs`) rewrites the tracked `.vercelignore` and `src/lib/tempArtInventory.ts`.
 - **Merging `main` into a worktree can kill its running dev server**, because the watcher reads a route file the merge just deleted. Restart it.
-- **One test is flaky:** the yut game test "plays whole games against itself" (`src/lib/games/yut/rules.test.ts`) can time out at 5 seconds in a full run and passes alone.
 
 ## After a build
 
