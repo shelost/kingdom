@@ -101,38 +101,40 @@ export const POLITIES: Record<PolityId, { label: string; korean: string; color: 
 };
 
 /** The Chinese frontier changes dynasty, not colour. */
-const CHINA_ERAS: [number, string, string][] = [
-	[-999, 'Yan', '연'],
-	[-222, 'Qin', '진'],
-	[-206, 'Han', '한'],
-	[220, 'Wei', '위'],
-	[266, 'Jin', '진'],
-	[337, 'Former Yan', '전연'],
-	[370, 'Former Qin', '전진'],
-	[384, 'Later Yan', '후연'],
-	[409, 'Northern Yan', '북연'],
-	[436, 'Northern Wei', '북위'],
-	[534, 'Eastern Wei', '동위'],
-	[550, 'Northern Qi', '북제'],
-	[577, 'Northern Zhou', '북주'],
-	[581, 'Sui', '수'],
-	[618, 'Tang', '당'],
-	[907, 'Later Liang', '후량'],
-	[923, 'Later Tang', '후당'],
-	[936, 'Later Jin', '후진'],
-	[947, 'Later Han', '후한'],
-	[951, 'Later Zhou', '후주'],
-	[960, 'Song', '송']
+const CHINA_ERAS: [number, string, string, string][] = [
+	[-999, 'Yan', '연', '燕'],
+	[-222, 'Qin', '진', '秦'],
+	[-206, 'Han', '한', '漢'],
+	[220, 'Wei', '위', '魏'],
+	[266, 'Jin', '진', '晉'],
+	[337, 'Former Yan', '전연', '前燕'],
+	[370, 'Former Qin', '전진', '前秦'],
+	[384, 'Later Yan', '후연', '後燕'],
+	[409, 'Northern Yan', '북연', '北燕'],
+	[436, 'Northern Wei', '북위', '北魏'],
+	[534, 'Eastern Wei', '동위', '東魏'],
+	[550, 'Northern Qi', '북제', '北齊'],
+	[577, 'Northern Zhou', '북주', '北周'],
+	[581, 'Sui', '수', '隋'],
+	[618, 'Tang', '당', '唐'],
+	[907, 'Later Liang', '후량', '後梁'],
+	[923, 'Later Tang', '후당', '後唐'],
+	[936, 'Later Jin', '후진', '後晉'],
+	[947, 'Later Han', '후한', '後漢'],
+	[951, 'Later Zhou', '후주', '後周'],
+	[960, 'Song', '송', '宋']
 ];
 
 /**
  * Wa writes its own name as Japan from 670, the year the Tang record the change.
- * Before that the map says Yamato kingship.
+ * Before that the map says Yamato kingship. `han` is the name in the characters the Chinese records
+ * wrote it in, which the Samhan map sets large over China (the dynasty of the year) and over Japan:
+ * 倭 (Wa) until 670, 日本 after.
  */
-export function polityName(id: PolityId, year: number): { label: string; korean: string } {
+export function polityName(id: PolityId, year: number): { label: string; korean: string; han?: string } {
 	if (id === 'wa') {
-		if (year >= 670) return { label: 'Japan', korean: '일본' };
-		return { label: 'Yamato kingship', korean: '야마토 왕권' };
+		if (year >= 670) return { label: 'Japan', korean: '일본', han: '日本' };
+		return { label: 'Yamato kingship', korean: '야마토 왕권', han: '倭' };
 	}
 	/** The 900 plate already calls the north Later Goguryeo. Taebong is 904. */
 	if (id === 'taebong') {
@@ -146,7 +148,7 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 	}
 	if (id !== 'china') return POLITIES[id];
 	const era = CHINA_ERAS.findLast(([from]) => from <= year) ?? CHINA_ERAS[0];
-	return { label: era[1], korean: era[2] };
+	return { label: era[1], korean: era[2], han: era[3] };
 }
 
 /** The earliest record: the Guanzi names Joseon as a trading partner of Qi. */
@@ -229,10 +231,40 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
 		culture: 'Riders of the Shira Muren. Steal horses, sell them back, and keep the northern marches of Goguryeo awake.',
 		native: { text: '\u182c\u1822\u1832\u1820\u1828', lang: 'mn-Mong', latin: 'Kitan' },
-		lon: 122.3,
-		lat: 43.7,
+		/* north of Goguryeo, on the Xar Moron and the upper Liao (Heewon, 2026-12-10: "khitans in the north") */
+		lon: 123.8,
+		lat: 44.25,
 		from: 388,
 		to: 944,
+		band: 'north'
+	},
+	{
+		id: 'turk',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '突厥',
+		epithet: { en: 'sky khaganate', ko: '하늘의 카간국' },
+		culture:
+			'The Kök Türk, the sky Turks, khagans of the steppe from the Altai to the Khingan. Goguryeo kept an envoy at their khagan’s tent while it armed against Sui (Sui Shu, 607). Their own ground lies far to the west, off this sheet; the name stands at its north-west corner, past the Khitan.',
+		/* the sheet's north-west corner: the nearest the khagan's reach comes to Goguryeo's marches */
+		lon: 121.5,
+		lat: 44.3,
+		from: 552,
+		to: 630,
+		band: 'north'
+	},
+	{
+		id: 'turk2',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '後突厥',
+		epithet: { en: 'second khaganate', ko: '제2 카간국' },
+		culture:
+			'The Second Turkic Khaganate of the Orkhon, risen in 682 out of Tang’s shadow. It reaches east to the Khingan and the Khitan, whom the Orkhon inscriptions name among the khagans’ enemies. Their own ground lies far to the west, off this sheet.',
+		lon: 121.5,
+		lat: 44.3,
+		from: 682,
+		to: 744,
 		band: 'north'
 	},
 	{
@@ -2627,6 +2659,8 @@ export interface BorderRealm {
 	color: string;
 	label: string;
 	korean: string;
+	/** the realm's name in the characters of the records (唐, 倭): only China's dynasty and Japan carry one */
+	han?: string;
 	x: number;
 	y: number;
 	size: number;
@@ -2641,6 +2675,13 @@ const STATELET_NUDGE: Partial<Record<GayaLeague, Pt>> = { takgisun: [-4, 7], gum
 
 /** A run this small only gets a label when it is the polity's only ground. */
 const MINOR_RUN = 3;
+
+/**
+ * Where a Chinese dynasty's name stands: on the Shandong peninsula, level with Wa's name across the sea
+ * (Heewon, 2026-12-10: "add the tang to the shandong peninsula area so it is roughly on the same level
+ * as wa"). Not on the frontier run's middle, which sits over Manchuria and Goguryeo.
+ */
+const [CHINA_SEAT_X, CHINA_SEAT_Y] = project(121.2, 36.7);
 
 const centre = (sites: number[]) => ({
 	x: sites.reduce((s, i) => s + BORDER_SITES[i].x, 0) / sites.length,
@@ -2713,7 +2754,7 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			polity,
 			color: mapColor(polity),
 			...name,
-			...centre(anchor),
+			...(polity === 'china' ? { x: CHINA_SEAT_X, y: CHINA_SEAT_Y } : centre(anchor)),
 			size: plain.length,
 			minor: plain.length < MINOR_RUN
 		});

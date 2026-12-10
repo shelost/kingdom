@@ -823,6 +823,14 @@
 			{/if}
 		{/each}
 
+		<!-- China's dynasty of the year and Wa (later Japan), large in the characters of the records -->
+		{#each near.realms as r (r.key)}
+			{@const at = hostAt(...r.xy)}
+			{#if scope === 'samhan' && r.han && !r.minor && realmsOn && onScreen(at)}
+				<span class="at realm-han" lang="zh-Hant" style:left="{at[0]}px" style:top="{at[1]}px" style:--c={r.color} title="{r.label} · {r.korean}">{r.han}</span>
+			{/if}
+		{/each}
+
 		{#each near.hojok as h (h.id)}
 			{@const at = hostAt(...h.xy)}
 			{#if realmsOn && room.has(`hojok:${h.id}`)}
@@ -1157,6 +1165,25 @@
 		:global(html[data-theme='light']) & {
 			color: #1a140c;
 			text-shadow: 0 0 4px #fff, 0 1px 0 #fff;
+		}
+	}
+
+	/* a realm's name in the records' own characters, set large over its land, above the realm's own name */
+	.realm-han {
+		transform: translate(-50%, -128%);
+		font-family: 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
+		font-size: 4.2em;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: #fff6e2;
+		opacity: 0.94;
+		text-shadow: 0 0 0.16em var(--c, #b45309), 0 0 0.5em var(--c, #b45309), 0 2px 6px rgb(0 0 0 / 0.85);
+		pointer-events: none;
+		:global(html[data-theme='light']) & {
+			color: #1a140c;
+			text-shadow: 0 0 0.12em #fff, 0 0 0.4em #fff;
 		}
 	}
 

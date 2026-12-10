@@ -7,7 +7,7 @@
  * far from the guide (the Natural Earth centreline where we have it, the drawn course otherwise),
  * and it ends where it meets the sea (or, for a branch, its parent river).
  *
- *   node scripts/trace-rivers.mjs
+ *   node scripts/trace-rivers.mjs [--far]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -185,8 +185,10 @@ function trace(id, guide, band, parents) {
 /** Branches end on their parent river, so trace the parents first. */
 const PARENT = { namgang: 'nakdong', geumho: 'nakdong', bukhan: 'han' };
 const order = Object.keys(drawn).sort((a, b) => (PARENT[a] ? 1 : 0) - (PARENT[b] ? 1 : 0));
-const out = {};
-for (const id of order) {
+/** `--far`: leave the traced valleys as they are and only (re)write the far rivers. */
+const FAR_ONLY = process.argv.includes('--far');
+const out = FAR_ONLY ? JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/data/rivers-traced.json'), 'utf8')) : {};
+for (const id of FAR_ONLY ? [] : order) {
 	const guide = ne[id]?.length ? orient(ne[id], drawn[id]) : drawn[id];
 	const band = ne[id]?.length ? 2.5 : 6;
 	const ends = [guide[0], guide[guide.length - 1]].map(([lon, lat]) => toCell(project(lon, lat)));
@@ -211,6 +213,54 @@ for (const id of order) {
 	}
 	console.log(`  ${id}: ${len(out[id]).toFixed(0)} of ${want.toFixed(0)} units, band ${b.toFixed(1)}`);
 	console.log(`${id}: ${out[id].length} points (${ne[id]?.length ? 'Natural Earth' : 'drawn'} guide) ${Date.now() - t0} ms`);
+}
+/**
+ * Rivers beyond the close bake (the Amur, in the far north) have no valley to trace in a ~700 m grid:
+ * the world's own grid there is ~18 km a sample. They keep their drawn course, smoothed (a Catmull-Rom
+ * spline through the waypoints, a point every sheet unit) with a slight wander so a great river is not a ruled
+ * line, and the relief (src/lib/worldRelief.ts) cuts its channel into the land like the others.
+ */
+const FAR = ['amur'];
+function spline(pts) {
+	const P = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))];
+	const dense = [];
+	for (let i = 0; i < pts.length - 1; i++) {
+		const [p0, p1, p2, p3] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+		const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1])));
+		for (let k = 0; k < n; k++) {
+			const t = k / n;
+			const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+			dense.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+		}
+	}
+	dense.push(pts[pts.length - 1]);
+	let run = 0;
+	return dense.map(([x, y], i) => {
+		if (i) run += Math.hypot(x - dense[i - 1][0], y - dense[i - 1][1]);
+		const a = dense[Math.min(dense.length - 1, i + 1)];
+		const b = dense[Math.max(0, i - 1)];
+		const len = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+		const edge = Math.min(1, run / 12, (dense.length - 1 - i) / 12);
+		const w = (0.55 * Math.sin(run / 7.3) + 0.35 * Math.sin(run / 3.1 + 1.7)) * edge;
+		return [+(x - ((a[1] - b[1]) / len) * w).toFixed(2), +(y + ((a[0] - b[0]) / len) * w).toFixed(2)];
+	});
+}
+/**
+ * Out there the sheet's quadratic fit (`project`) has drifted from the ground the world bake was laid on
+ * (`cosmosBase`, src/lib/cosmos.ts, which blends the fit into an even grid with distance), by up to ~14 units
+ * at the Amur's mouth. The river is cut into that ground, so it is projected the way the ground is. cosmos.ts
+ * wants the bundler, so it is loaded through a Vite server for the one call.
+ */
+let farProject = project;
+if (FAR.length) {
+	const { createServer } = await import('vite');
+	const vite = await createServer({ root: ROOT, configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true } });
+	farProject = (await vite.ssrLoadModule('/src/lib/cosmos.ts')).cosmosBase;
+	await vite.close();
+}
+for (const id of FAR) {
+	out[id] = spline(drawn[id].map(([lon, lat]) => farProject(lon, lat)));
+	console.log(`${id}: ${out[id].length} points (drawn course, far north)`);
 }
 function orient(line, drawnLine) {
 	const m = drawnLine[drawnLine.length - 1];

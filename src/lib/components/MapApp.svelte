@@ -24,7 +24,7 @@
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
 	import { setMotion } from '$lib/components/diagrams/three/scenes/map/ambient';
-	import { COSMOS_GAZES, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
+	import { gazesFor, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
 	 * The interactive cosmos / Samhan map. `/map`, Ovid's Home embed and the reader's
@@ -57,6 +57,20 @@
 	function flyTo(u: number, v: number, k: number, center = false) {
 		zoomTo = { n: ++zoomN, u, v, k, center };
 	}
+	/**
+	 * The 3D peninsula opens closer than its frame (Heewon, 2026-12-09: the default is the peninsula from
+	 * Buyeo to Tamla filling the screen), from every camera. The frame stays the whole of Samhan, so zoom 1
+	 * and every size and label rule keep their meaning, and the reader can still pull back to it.
+	 */
+	const OPEN_K = 1.35;
+	$effect(() => {
+		if (!view3d || scope !== 'samhan' || beginning) return;
+		/* centred a little south of the frame's middle, so Tamla clears the timeline */
+		const [u, v] = gaze === 'above' ? [0.07, -0.33] : [0, -0.2];
+		/* after the stage's own reframe has reset the zoom */
+		const t = setTimeout(() => flyTo(u, v, OPEN_K, true), 80);
+		return () => clearTimeout(t);
+	});
 	/** The search's pick, for the scene to centre. */
 	let seek = $state<{ n: number; k: number; lon?: number; lat?: number; x?: number; y?: number } | null>(null);
 	/** The wiki entry open over the map — the same panel as /wiki. */
@@ -101,6 +115,10 @@
 	let washes = $state(true);
 	/** Named 3D camera on the cosmos frame. */
 	let gaze = $state<CosmosGaze>('above');
+	/** A camera belongs to its scope (the cosmos's Journey, the peninsula's Surabol): another scope starts from its own default. */
+	$effect(() => {
+		if (gaze !== 'above' && !gazesFor(scope).some((g) => g.id === gaze)) gaze = 'above';
+	});
 	/** Beginning: the two circles become one, and the land is Pangaea. */
 	let beginning = $state(false);
 	const reduced = new MediaQuery('(prefers-reduced-motion: reduce)');
@@ -724,12 +742,12 @@
 								</section>
 							{/if}
 
-							{#if (view3d && scope === 'cosmos' && !beginning) || showFish}
+							{#if (view3d && gazesFor(scope).length && !beginning) || showFish}
 								<div class="minor">
-									{#if view3d && scope === 'cosmos' && !beginning}
+									{#if view3d && gazesFor(scope).length && !beginning}
 										<div class="mrow">
 											<span class="mcap">{ko ? '시점' : 'Camera'}</span>
-											{#each COSMOS_GAZES as g (g.id)}
+											{#each gazesFor(scope) as g (g.id)}
 												<button type="button" class="mbtn" aria-pressed={gaze === g.id} onclick={() => (gaze = g.id)}>{ko ? g.ko : g.en}</button>
 											{/each}
 										</div>

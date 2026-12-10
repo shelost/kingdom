@@ -16,6 +16,7 @@
 import type { LifeEvent, Person } from '$lib/people';
 import type { Pt } from '$lib/mapPaths';
 import { project } from './borders.ts';
+import { MAP_TERRAIN } from './mapTerrain.ts';
 import riversNe from './data/rivers-ne.json' with { type: 'json' };
 import riversTraced from './data/rivers-traced.json' with { type: 'json' };
 
@@ -342,6 +343,23 @@ export const PLACES: Record<string, Place> = {
 			'Tumen',
 			'圖們'
 		]
+	},
+	amur: {
+		id: 'amur',
+		name: 'Black Dragon River',
+		korean: '흑룡강',
+		hanja: '黑龍江',
+		/* off the hand-drawn sheet: it stands at its surveyed place on the middle Amur (PLACE_GEO) */
+		x: 442,
+		y: -71,
+		offMap: true,
+		kind: 'river',
+		side: 'other',
+		blurb:
+			'The great river north of the Malgal, the Amur. The age that fills this book called it the Black River (黑水, Heishui) and named its tribes after it; the Black Dragon is a later name.',
+		arc: 'It rises where the Shilka and the Argun meet and runs two thousand li east and then north to the Okhotsk Sea, the wall of the Black River Malgal, who never bow to Balhae and send to the West over its head. RECORD: the Tang books call the people 黑水靺鞨 and the river 黑水. INVENTION for the age: the name Black Dragon River (黑龍江, Heilongjiang; Manchu Sahaliyan Ula, “the black river”) comes with the Qing, a thousand years on. It is set here as the one name a reader will know it by, and tagged so.',
+		sobriquets: ['The Black River'],
+		aliases: ['Black Dragon River', 'Black Dragon', 'Amur', 'Amur River', 'Heilong', 'Heilongjiang', 'Black River', '흑룡강', '흑수', '아무르', '黑龍江', '黑水', 'Sahaliyan Ula']
 	},
 	daedong: {
 		id: 'daedong',
@@ -2965,15 +2983,17 @@ const river = (
 	side: Person['kingdom'],
 	course: LonLat[],
 	label: LonLat
-): RiverLine => ({
-	id,
-	name,
-	korean,
-	side,
+): RiverLine => {
 	/* the course traced down the real valleys (scripts/trace-rivers.mjs) where the close bake reaches; the line otherwise */
-	points: (TRACED[id] as Pt[] | undefined) ?? detailedCourse(id, course).map(([lon, lat]) => project(lon, lat)),
-	labelAt: project(...label)
-});
+	const points = (TRACED[id] as Pt[] | undefined) ?? detailedCourse(id, course).map(([lon, lat]) => project(lon, lat));
+	let labelAt = project(...label);
+	/* a river of the far north is laid on the world bake's ground, which the fit has drifted from: its name rides the course itself, a little north of it */
+	if (points.every(([, y]) => y < MAP_TERRAIN.y)) {
+		const near = points.reduce((a, b) => (Math.hypot(b[0] - labelAt[0], b[1] - labelAt[1]) < Math.hypot(a[0] - labelAt[0], a[1] - labelAt[1]) ? b : a));
+		labelAt = [near[0], near[1] - 2.5];
+	}
+	return { id, name, korean, side, points, labelAt };
+};
 
 export const RIVERS: RiverLine[] = [
 	river('amnok', 'Amnok', '압록', 'goguryeo', [
@@ -2986,6 +3006,14 @@ export const RIVERS: RiverLine[] = [
 		[129.75, 42.55], [129.82, 42.75], [129.9, 42.98], [130.1, 42.9], [130.25, 42.72], [130.4, 42.55],
 		[130.58, 42.4], [130.7, 42.29]
 	], [129.3, 42.55]),
+	/* the river of the far north, off the peninsula's sheet: source to mouth along the real course, then smoothed and written to rivers-traced.json by scripts/trace-rivers.mjs so the relief carves it like the rest */
+	river('amur', 'Black Dragon River', '흑룡강', 'other', [
+		[121.5, 53.35], [122.6, 53.5], [123.6, 53.55], [124.6, 53.25], [125.2, 52.9], [126.0, 52.3],
+		[126.65, 51.72], [127.1, 50.9], [127.5, 50.27], [128.1, 49.85], [129.0, 49.45], [129.7, 49.35],
+		[130.4, 48.9], [131.2, 48.3], [132.0, 47.8], [132.5, 47.75], [133.4, 48.1], [134.3, 48.4],
+		[135.05, 48.45], [135.8, 48.95], [136.5, 49.6], [137.0, 50.5], [137.6, 51.4], [138.5, 52.15],
+		[139.6, 52.75], [140.7, 53.13], [141.25, 53.4]
+	], [129.6, 49.45]),
 	river('liao', 'Liao River', '요하', 'goguryeo', [
 		[123.9, 43.0], [123.7, 42.6], [123.4, 42.2], [123.0, 41.9], [122.6, 41.6], [122.3, 41.25],
 		[122.2, 40.95], [122.25, 40.7]
