@@ -396,6 +396,7 @@
 							reduced={reduced.current}
 							zoom={view}
 							{onready}
+							heavy={fill}
 						/>
 						{#snippet failed()}{/snippet}
 					</svelte:boundary>

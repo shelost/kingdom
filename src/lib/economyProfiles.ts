@@ -5,6 +5,7 @@
  * Ids: `hub-<id>`, `craft-<id>`, `farm-<id>`, `port-<id>`.
  */
 import { CRAFTS, FARMLANDS, HUBS, PORTS, RESOURCE, type ResourceKind } from '$lib/economy';
+import { DISTRICTS } from '$lib/districts';
 import type { Person } from '$lib/people';
 
 type K = Person['kingdom'];
@@ -118,6 +119,20 @@ export const ECONOMY_PROFILES: Person[] = [
 		arc: 'Record: the Book of Wei and the Samguk Sagi say that Goguryeo held a great feast, the Dongmaeng, in the tenth month, and that the people brought the god of the Suhyeol (隧穴) out of a great cave east of the country, set him on the river, and sacrificed to him. Wooden sticks stood in for the god and his wife. The cave’s place is not known; later scholars look for it east of Gungnae (Ji’an), and the map’s point is a reading. What is ours: the chronicle makes the cave a holy site among the gods of the north.',
 		aliases: ['Gukdong Daehyeol', '국동대혈', '國東大穴', 'Suhyeol', '수혈']
 	},
+	/* the great houses' seats, which the map's floating plaques open (Heewon, 2026-12-10: clickable) */
+	...DISTRICTS.filter((d) => d.clan).map(
+		(d): Person => ({
+			id: `seat-${d.id}`,
+			name: `House ${d.en}`,
+			korean: d.ko,
+			title: 'Great house · seat',
+			entity: 'place',
+			kingdom: d.polity,
+			tagline: `${d.hanja}: ${d.sure === 'record' ? 'a seat the record names' : d.sure === 'approx' ? 'a seat placed by reading the record' : 'a seat the chronicle invented'}.`,
+			arc: d.note,
+			aliases: [d.en, d.ko, d.hanja]
+		})
+	),
 	...HUBS.map(
 		(h): Person => ({
 			id: hubWiki(h.id),

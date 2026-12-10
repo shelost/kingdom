@@ -2050,7 +2050,7 @@ export interface CosmosPaint {
  * Cosmos: both discs, Ten Peoples ring, rivers, hells, path dots, myth fringe.
  */
 /** How much of the nations' colour lies over the land's own colours (see the draw of the nations' layer). */
-const NATION_OVERLAY = 0.62;
+const NATION_OVERLAY = 0.95;
 
 export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPaint): boolean {
 	const {

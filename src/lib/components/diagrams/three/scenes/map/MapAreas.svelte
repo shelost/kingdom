@@ -28,7 +28,7 @@
 
 	const { invalidate } = useThrelte();
 
-	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number; wobble?: number; plots?: number }> = {
+	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number; wobble?: number; plots?: number; metal?: number }> = {
 		battle: { color: '#9a2414', alpha: 0.5, hatch: 1 },
 		marsh: { color: '#6b7a2c', alpha: 0.45, hatch: 0.5 },
 		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
@@ -39,8 +39,9 @@
 		farm: { color: '#8cb85c', alpha: 0.74, hatch: 0, wobble: 1, plots: 1 },
 		farmgreat: { color: '#7fae4e', alpha: 0.86, hatch: 0, wobble: 1, plots: 1 },
 		/* the ground a resource stands on (Heewon, 2026-12-10: features of the landscape, not tokens): a stain of its own colour round the outcrop, field or wood */
-		'ore-iron': { color: '#4a535e', alpha: 0.62, hatch: 0, wobble: 1 },
-		'ore-gold': { color: '#d9a92f', alpha: 0.55, hatch: 0, wobble: 1 },
+		/* iron- and gold-gilded ground (Heewon, 2026-12-10): the hills and valleys over the deposit are coated in the metal itself, faceted, streaked and glinting */
+		'ore-iron': { color: '#7a8591', alpha: 0.93, hatch: 0, wobble: 1, metal: 1 },
+		'ore-gold': { color: '#e0b035', alpha: 0.93, hatch: 0, wobble: 1, metal: 2 },
 		'ore-copper': { color: '#5f9a82', alpha: 0.55, hatch: 0, wobble: 1 },
 		pasture: { color: '#98bf5c', alpha: 0.62, hatch: 0, wobble: 1 },
 		hempfield: { color: '#79a64a', alpha: 0.62, hatch: 0, wobble: 1 },
@@ -57,7 +58,7 @@
 		if (m) return m;
 		const look = LOOK[t];
 		m = new ShaderMaterial({
-			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch }, wobble: { value: look.wobble ?? 0 }, plots: { value: look.plots ?? 0 } },
+			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch }, wobble: { value: look.wobble ?? 0 }, plots: { value: look.plots ?? 0 }, metal: { value: look.metal ?? 0 } },
 			vertexShader: /* glsl */ `
 				attribute float rr;
 				attribute vec2 flat2;
@@ -65,7 +66,9 @@
 				varying float vR;
 				varying vec2 vFlat;
 				varying float vSeed;
+				varying vec3 vW;
 				void main() {
+					vW = position;
 					vR = rr;
 					vSeed = sd;
 					vFlat = flat2;
@@ -78,6 +81,8 @@
 				uniform float hatch;
 				uniform float wobble;
 				uniform float plots;
+				uniform float metal;
+				varying vec3 vW;
 				varying float vSeed;
 				varying float vR;
 				varying vec2 vFlat;
@@ -106,6 +111,25 @@
 						float ridge = max(max(step(f.x, 0.07), step(0.93, f.x)), max(step(f.y, 0.07), step(0.93, f.y)));
 						tint = mix(pc * rows, vec3(0.20, 0.27, 0.12), ridge * 0.8);
 					}
+					if (metal > 0.5) {
+						/* a metallic coat: big and small facets each catch the light at their own angle, bands run through it like grain in cast metal */
+						vec2 big = vFlat * 4.0 + vSeed;
+						vec2 fine = vFlat * 17.0 + vSeed * 2.0;
+						float b1 = hash(floor(big));
+						float f1 = hash(floor(fine));
+						float f2 = hash(floor(fine) + 9.1);
+						vec3 N = normalize(vec3((f1 - 0.5) * 0.9 + (b1 - 0.5) * 0.5, 1.0, (f2 - 0.5) * 0.9));
+						vec3 V = normalize(cameraPosition - vW);
+						vec3 L = normalize(vec3(0.45, 0.8, 0.35));
+						vec3 Hv = normalize(L + V);
+						float spec = pow(max(dot(N, Hv), 0.0), 26.0);
+						float band = 0.5 + 0.5 * sin((vFlat.x * 0.8 + vFlat.y) * 34.0 + b1 * 6.28);
+						vec3 base = metal < 1.5 ? mix(vec3(0.30, 0.34, 0.39), vec3(0.62, 0.67, 0.73), b1) : mix(vec3(0.66, 0.44, 0.07), vec3(0.97, 0.78, 0.25), b1);
+						vec3 glint = metal < 1.5 ? vec3(0.92, 0.96, 1.0) : vec3(1.0, 0.91, 0.55);
+						tint = base * (0.72 + 0.4 * band) + glint * spec * 1.1;
+						/* rust in the iron's seams */
+						if (metal < 1.5) tint = mix(tint, vec3(0.58, 0.30, 0.16), smoothstep(0.78, 0.95, f1) * 0.45);
+					}
 					gl_FragColor = vec4(tint, op);
 				}
 			`,
@@ -118,8 +142,8 @@
 		return m;
 	}
 
-	const RINGS = 10;
-	const SEGS = 40;
+	const RINGS = 14;
+	const SEGS = 56;
 	const built = $derived.by(() =>
 		areas.map((a) => {
 			const n = (RINGS + 1) * SEGS;

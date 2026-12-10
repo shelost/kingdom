@@ -652,7 +652,37 @@
 	 * element names it, and a click opens its wiki profile in the side panel. The hovered element is the
 	 * nearest one on screen within a finger's width; its label shows whatever the room and the zoom say.
 	 */
-	const { renderer } = useThrelte();
+	const { renderer, dpr } = useThrelte();
+	/*
+	 * Panning, turning and zooming (Heewon, 2026-12-10: improve 3D performance by a lot): while the camera
+	 * is being moved the canvas draws at one pixel per CSS pixel, and sharpens again a moment after the
+	 * hand lets go. On a high-density screen that is a third to a half of the pixels to fill.
+	 */
+	$effect(() => {
+		const el = renderer.domElement;
+		let base = 0;
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const soften = () => {
+			if (!base) base = dpr.current;
+			if (base > 1) dpr.set(1);
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				if (base) dpr.set(base);
+				base = 0;
+			}, 280);
+		};
+		const drag = (e: PointerEvent) => {
+			if (e.buttons) soften();
+		};
+		el.addEventListener('pointermove', drag);
+		el.addEventListener('wheel', soften, { passive: true });
+		return () => {
+			clearTimeout(timer);
+			if (base) dpr.set(base);
+			el.removeEventListener('pointermove', drag);
+			el.removeEventListener('wheel', soften);
+		};
+	});
 	let hoverKey = $state<string | null>(null);
 	let pointer = $state<{ x: number; y: number } | null>(null);
 	/** The god under the pointer, from the gods' own layer (their figures are tall, so they test their own). */
@@ -674,6 +704,12 @@
 		for (const h of holy) out.push({ key: h.id, at: h.at, open: wiki(h.wiki) });
 		for (const m of holyMarks) out.push({ key: m.key, at: m.at, open: wiki(m.wiki) });
 		for (const q of passes) out.push({ key: `pass:${q.id}`, at: q.pos, open: wiki(q.wiki) });
+		/* the clans' floating plaques: the pointer takes the plaque itself, which hangs above its seat */
+		if (view3d)
+			for (const c of clanPlaques) {
+				const unit = fitWidth * 0.0085 * holdK;
+				out.push({ key: `clan:${c.key}`, at: [c.at[0], c.at[1] + unit * (2.2 + ([...c.hanja].length + 0.2) / 2), c.at[2]], open: wiki(`seat-${c.key}`) });
+			}
 		return out;
 	}
 	function pick(x: number, y: number) {
@@ -802,6 +838,8 @@
 		if (lf) return { ...names(lf.en, lf.ko), sub: ko ? '방어선의 성' : 'Fort on a defence line', sure: sureOf(lf.sure), color: lf.color, body: brief(lf.note), opens };
 		const pass = k.startsWith('pass:') ? passes.find((x) => `pass:${x.id}` === k) : undefined;
 		if (pass) return { ...names(pass.en, pass.ko), sub: ko ? '요충지' : 'Strategic ground', sure: sureOf(pass.sure), body: brief(pass.note), foot: pass.warned ? `${ko ? '경고' : 'Warned'}: ${pass.warned}` : undefined, opens };
+		const clan = k.startsWith('clan:') ? clanPlaques.find((x) => `clan:${x.key}` === k) : undefined;
+		if (clan) return { ...names(clan.en, clan.ko), sub: `${clan.hanja} · ${ko ? '큰 집안의 터' : 'Great house'} · ${ko ? polityName(clan.polity as PolityId, settled).korean : polityName(clan.polity as PolityId, settled).label}`, sure: sureOf(clan.sure), color: clan.color, body: brief(clan.title), opens };
 		const mark = holyMarks.find((x) => x.key === k);
 		if (mark) {
 			const line = HOLY_LINES[mark.id] ?? HOLY_LINES[mark.wiki ?? ''];
@@ -1553,7 +1591,7 @@
 	 * stain round an ore outcrop, a pasture, a hemp field, a wood, drawn on the relief by MapAreas.
 	 */
 	const HUB_TINT = { iron: 'ore-iron', gold: 'ore-gold', bronze: 'ore-copper', horse: 'pasture', hemp: 'hempfield', clay: 'kilnground', stone: 'quarry', citrus: 'orchard', timber: 'woods', fur: 'tundra' } as const;
-	const HUB_REACH = { iron: 1.1, gold: 1.1, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
+	const HUB_REACH = { iron: 3.1, gold: 2.9, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
 	const hubAreas = $derived(hubs.map((h) => ({ key: `hubarea:${h.id}`, c: [h.at[0], h.at[2]] as [number, number], r: econSize * HUB_REACH[h.kind] * (h.signature ? 0.7 : 0.6) * 1.2, tint: HUB_TINT[h.kind] })));
 	/** Each farmland's name, on its first disc: a wheat-gold pill. */
 	const farmNames = $derived.by(() => {
@@ -1722,7 +1760,7 @@
 				color,
 				/* on the light map the thread and pulses go deeper, or a gold road on a pale sea is lost */
 				thread: kit.palette.light ? shadeHex(color, -0.32) : color,
-				pulse: kit.palette.light ? shadeHex(color, -0.12) : shadeHex(color, 0.35),
+				pulse: color,
 				ships: traffic.ships,
 				crews: traffic.crews ?? [r.side]
 			};
@@ -2129,7 +2167,7 @@
 			.filter((t) => t.clan)
 			.map((t) => {
 				const [wx, , wz] = t.at;
-				return { key: t.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, hanja: t.hanja, color: mapColor(t.polity, 'near'), title: t.note };
+				return { key: t.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, hanja: t.hanja, color: mapColor(t.polity, 'near'), title: t.note, en: t.en, ko: t.ko, polity: t.polity, sure: t.sure };
 			})
 	);
 	/** Castle lords still holding their own town. One name per lord, seated on his own land. */
@@ -2494,7 +2532,7 @@
 {/each}
 
 {#if view3d && clanPlaques.length}
-	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0085 * holdK} />
+	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0085 * holdK} hover={hoverKey} />
 {/if}
 {#each districts as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && districtsOn && !(view3d && t.clan)}>
@@ -2568,9 +2606,9 @@
 	<!-- a road of light, not a cord: a soft halo, a thin bright thread, and small pulses of its own colour running
 	     the way the goods went, closer together on the busier roads -->
 	{@const dash = lineW(0.17 / Math.sqrt(r.ships))}
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.004 : 0.0075)} color={r.color} opacity={kit.palette.light ? 0.5 : 0.24} glow additive={!kit.palette.light} />
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.0014 : 0.0021)} color={r.thread} opacity={kit.palette.light ? 1 : 0.85} glow />
-	<MapLine points={r.pts} radius={lineW(r.river ? 0.0022 : 0.0034)} color={r.pulse} dash={dash} duty={Math.min(0.45, lineW(0.022) / dash)} flow={lineW(0.07) / dash} glow additive={!kit.palette.light} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.004 : 0.0075)} color={r.color} opacity={kit.palette.light ? 0.5 : 0.24} glow smooth additive={!kit.palette.light} />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0014 : 0.0021)} color={r.thread} opacity={kit.palette.light ? 1 : 0.85} glow smooth />
+	<MapLine points={r.pts} radius={lineW(r.river ? 0.0026 : 0.004)} color={r.pulse} dash={dash} duty={Math.min(0.55, lineW(0.034) / dash)} flow={lineW(0.07) / dash} glow smooth whiten={0} additive={!kit.palette.light} />
 	{#if labels && closeLabels}
 		<KitLabel at={r.label} tone="note" size="xs" moveDelay={0} title={r.goods ? `${r.note}\n\n${r.goods.en}` : r.note}>
 			<span class="route-name" style:--rc={r.color}

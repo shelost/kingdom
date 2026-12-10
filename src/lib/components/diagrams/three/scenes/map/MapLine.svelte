@@ -21,7 +21,9 @@
 		flow = 0,
 		edge,
 		glow = false,
-		additive = false
+		additive = false,
+		whiten = undefined,
+		smooth = false
 	}: {
 		points: Vec3[];
 		radius: number;
@@ -39,6 +41,10 @@
 		glow?: boolean;
 		/** Adds its light to what is under it (on the dark map), so a pulse shines. */
 		additive?: boolean;
+		/** How far the light's heart goes toward white (0 keeps it the line's own colour). */
+		whiten?: number;
+		/** Finer tube: a round, many-sided and finely cut light, not a faceted pipe. */
+		smooth?: boolean;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -86,7 +92,11 @@
 				if (glow > 0.5) {
 					/* light: brightest down the middle, gone at the sides; a pulse brightest at its head */
 					float a = pow(face, 1.6);
-					if (dashes > 0.0) a *= smoothstep(0.0, duty * 0.7, f) * (1.0 - smoothstep(duty * 0.75, duty, f)) * 1.4;
+					if (dashes > 0.0) {
+						/* a pulse of light: a soft rise, a bright head, a long fade, no hard end */
+						float u = f / max(duty, 0.001);
+						a *= smoothstep(0.0, 0.55, u) * pow(1.0 - smoothstep(0.55, 1.0, u), 1.5) * 1.6;
+					}
 					vec3 c = mix(color, vec3(1.0), pow(face, 6.0) * whiten);
 					gl_FragColor = linearToOutputTexel(vec4(c, clamp(a, 0.0, 1.0) * opacity));
 					return;
@@ -106,7 +116,7 @@
 		mat.uniforms.duty.value = duty;
 		mat.uniforms.glow.value = glow ? 1 : 0;
 		/* on the dark map a light's heart is white-hot; on the light map it keeps its colour */
-		mat.uniforms.whiten.value = additive ? 0.45 : 0.08;
+		mat.uniforms.whiten.value = whiten ?? (additive ? 0.45 : 0.08);
 		mat.blending = additive ? AdditiveBlending : NormalBlending;
 		mat.needsUpdate = true;
 		invalidate();
@@ -128,7 +138,9 @@
 		const curve = new CatmullRomCurve3(pts, false, 'centripetal');
 		const length = curve.getLength();
 		mat.uniforms.dashes.value = dash > 0 ? Math.max(1, Math.round(length / dash)) : 0;
-		return new TubeGeometry(curve, Math.min(1200, Math.max(16, points.length * 8)), radius, 6, false);
+		/* a smooth line is cut finely along its length and round across (Heewon, 2026-12-10: less low-poly, less geometric) */
+		const along = smooth ? Math.min(2400, Math.max(96, Math.round(length / Math.max(radius * 1.2, 1e-4)))) : Math.min(1200, Math.max(16, points.length * 8));
+		return new TubeGeometry(curve, along, radius, smooth ? 14 : 6, false);
 	});
 	$effect(() => {
 		const g = geo;

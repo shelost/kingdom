@@ -11,14 +11,14 @@
 	import KitRig from './KitRig.svelte';
 	import type { CanvasProps } from './kit.svelte';
 
-	let { scene: Scene, sceneProps, ...rig }: CanvasProps = $props();
+	let { scene: Scene, sceneProps, heavy = false, ...rig }: CanvasProps = $props();
 
 	let renderer: WebGLRenderer | undefined;
 	let layer = $state<HTMLElement>();
 
 	function createRenderer(canvas: HTMLCanvasElement) {
-		// Diagrams sit among prose: the quiet GPU is enough.
-		renderer = createGlRenderer(canvas, { powerPreference: 'low-power' });
+		// Diagrams sit among prose: the quiet GPU is enough. A heavy full-box scene (the map) takes the fast one.
+		renderer = createGlRenderer(canvas, { powerPreference: heavy ? 'high-performance' : 'low-power' });
 		return renderer;
 	}
 
@@ -31,7 +31,7 @@
 		<Canvas
 			{createRenderer}
 			renderMode="on-demand"
-			dpr={[1, 2]}
+			dpr={heavy ? [1, 1.5] : [1, 2]}
 			shadows={SCENE_SHADOWS}
 			toneMapping={NoToneMapping}
 		>
