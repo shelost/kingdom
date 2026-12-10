@@ -259,7 +259,7 @@ export function buildWirye(opts: BuildOptions): SiteBuild {
 	b.lampPost(south[0] - Math.sin(rot) * 14 + 6, yard(south[0], south[1] - 14), south[1] - Math.cos(rot) * 14);
 	b.lampPost(south[0] - Math.sin(rot) * 14 - 6, yard(south[0], south[1] - 14), south[1] - Math.cos(rot) * 14);
 	labels.push({ id: 'fort', en: 'The hill fort', ko: '몽촌토성', at: [BLUFF.x, top + 40, BLUFF.z], status: 'excavated', note: 'Mongchon: an earthen ring of about 2.3 km along the slopes of a low hill, 700 m south of Pungnap on the same bank. Its tan wall face here follows the board' });
-	labels.push({ id: 'gate', en: 'North gate', ko: '북문', at: [south[0], gy + main.ridge + 6, south[1]], status: 'fictional', note: 'Mongchon’s north gate and the road from it toward Pungnap are excavated; the red two-tier gate on it is the chronicle board’s' });
+	labels.push({ id: 'gate', en: 'North gate', ko: '북문', at: [south[0], gy + main.ridge + 6, south[1]], status: 'fictional', note: 'Mongchon’s north gate is excavated, with a 10 m road inside it and cart ruts running out through it; the red two-tier gate on it is the chronicle board’s' });
 
 	// the oval earthen city on the river flat, its four gates and the royal compound
 	const oval: P2[] = [];
@@ -369,7 +369,7 @@ export function buildWirye(opts: BuildOptions): SiteBuild {
 	labels.push({ id: 'bukhansan', en: 'Bukhansan', ko: '북한산', at: [-12500, g.height(-12500, -14600) + 80, -14600], status: 'survey', note: 'The granite peaks 18 km to the north-west, 836 m' });
 
 	const views: View[] = [
-		{ id: 'board', en: 'Board view', ko: '그림 시점', pos: [-650, PLAIN + 30, -420], target: [south[0], gy + 14, south[1]], fov: 42 },
+		{ id: 'board', en: 'Board view', ko: '그림 시점', pos: [south[0] - 300, PLAIN + 22, south[1] - 230], target: [south[0], gy + 12, south[1]], fov: 42 },
 		{ id: 'gate', en: 'North gate', ko: '북문', pos: [south[0] + 30, g.height(south[0] + 30, south[1] - 70) + 4, south[1] - 70], target: [south[0], gy + 10, south[1]], fov: 46 },
 		{ id: 'city', en: 'Earthen city', ko: '풍납토성', pos: [400, 260, 1100], target: [CITY.x, PLAIN, CITY.z], fov: 42 },
 		{ id: 'fort', en: 'Fort yard', ko: '성 안', pos: [BLUFF.x + 120, top + 40, BLUFF.z + 90], target: [BLUFF.x, top, BLUFF.z - 20], fov: 46 },
