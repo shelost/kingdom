@@ -104,7 +104,8 @@
 	);
 	let ko = $derived(reading.lang === 'ko');
 	/** Overhead of the cosmos model, or the same model from its angled orbit. */
-	let view3d = $state(false);
+	/* the map opens in 3D on the peninsula with every layer on (Heewon, 2026-12-10) */
+	let view3d = $state(true);
 	/** Today's borders and city names over the chronicle's map, on every view that has them. */
 	let modern = $state(false);
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
@@ -189,7 +190,7 @@
 	 */
 	type NameMode = 'off' | 'labels' | 'rulers';
 	/** The hall of dress's figures in their realms and at their holy places, on every 3D view. */
-	let gods = $state(false);
+	let gods = $state(true);
 	function setNameMode(mode: NameMode) {
 		labels = mode === 'labels' || mode === 'rulers';
 		rulers = mode === 'rulers';
@@ -214,8 +215,8 @@
 	];
 	type MapType = 'natural' | 'elevation' | 'political' | 'population' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
-	let military = $state({ forts: false, walls: false, passes: false, lines: false });
-	let economic = $state({ ports: false, routes: false, hubs: false });
+	let military = $state({ forts: true, walls: true, passes: true, lines: true });
+	let economic = $state({ ports: true, routes: true, hubs: true });
 
 	/**
 	 * Everything the search finds, each with where it stands and what to turn on so it shows: places
@@ -284,7 +285,7 @@
 		setTimeout(go, 60);
 	}
 	/** Population: a toy figure for every 20,000 people, dropped onto where they lived. */
-	let people = $state(false);
+	let people = $state(true);
 	/** The realms' head counts this year, biggest first, for the layer's legend. */
 	let headcount = $derived(
 		(['china', 'baekje', 'goguryeo', 'wa', 'silla'] as PolityId[])
