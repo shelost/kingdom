@@ -1591,7 +1591,7 @@
 	 * stain round an ore outcrop, a pasture, a hemp field, a wood, drawn on the relief by MapAreas.
 	 */
 	const HUB_TINT = { iron: 'ore-iron', gold: 'ore-gold', bronze: 'ore-copper', horse: 'pasture', hemp: 'hempfield', clay: 'kilnground', stone: 'quarry', citrus: 'orchard', timber: 'woods', fur: 'tundra' } as const;
-	const HUB_REACH = { iron: 3.1, gold: 2.9, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
+	const HUB_REACH = { iron: 4.8, gold: 4.2, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
 	const hubAreas = $derived(hubs.map((h) => ({ key: `hubarea:${h.id}`, c: [h.at[0], h.at[2]] as [number, number], r: econSize * HUB_REACH[h.kind] * (h.signature ? 0.7 : 0.6) * 1.2, tint: HUB_TINT[h.kind] })));
 	/** Each farmland's name, on its first disc: a wheat-gold pill. */
 	const farmNames = $derived.by(() => {
