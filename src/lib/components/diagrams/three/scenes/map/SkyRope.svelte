@@ -57,7 +57,7 @@
 			const drift = Math.sin(t * Math.PI * 0.5) * height * 0.06;
 			pts.push(new THREE.Vector3(x + drift * Math.sin(sway), y + height * 0.03 + t * height, z + drift * Math.cos(sway) * 0.4));
 		}
-		return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, height * 0.011, 6, false);
+		return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, height * 0.005, 6, false);
 	});
 	$effect(() => {
 		const g = geo;

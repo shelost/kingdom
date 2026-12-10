@@ -68,6 +68,7 @@
 		modern = false,
 		peoples = true,
 		nature = true,
+		gold: giltPeaks = false,
 		season = 'summer',
 		campsWalk = false,
 		shelf = 0,
@@ -120,6 +121,8 @@
 		/** Cosmos sheets. Ignored on the nearer frames, where they stay on. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Gild the gods' summits (the Mythical layer on). */
+		gold?: boolean;
 		season?: Season;
 		/** The nomads' camps walk in 3D: the paint keeps only their grounds, faint. */
 		campsWalk?: boolean;
@@ -278,13 +281,14 @@
 			layout,
 			scope: 'cosmos',
 			frame,
-			relief: terrain || nature ? reliefPaint(field, kit.palette.light, season) : null,
+			relief: terrain || nature || giltPeaks ? reliefPaint(field, kit.palette.light, season) : null,
 			shade: 0.7,
 			elevation: terrain,
 			rivers,
 			washes,
 			peoples,
 			nature,
+			gold: giltPeaks,
 			mythic,
 			split: 1,
 			season,
@@ -300,7 +304,7 @@
 		};
 		if (stampSphere && dem) {
 			const pen = scopeFrame('sphere').frame;
-			const relief = terrain || nature ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
+			const relief = terrain || nature || giltPeaks ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
 			paintCosmos(sphereSheet, data, {
 				year,
 				pal,
@@ -316,6 +320,7 @@
 				washes,
 				peoples,
 				nature,
+				gold: giltPeaks,
 				mythic: false,
 				split: 1,
 				season,
@@ -328,7 +333,7 @@
 		}
 		if (stampSamhan && dem) {
 			const pen = scopeFrame('samhan').frame;
-			const relief = terrain || nature ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
+			const relief = terrain || nature || giltPeaks ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
 			paintCosmos(penSheet, data, {
 				year,
 				pal,
@@ -344,6 +349,7 @@
 				washes,
 				peoples,
 				nature,
+				gold: giltPeaks,
 				mythic: false,
 				split: 1,
 				season,
@@ -659,7 +665,7 @@
 		 */
 		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
 		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
-		const relief = terrain || nature ? reliefPaint(inset, kit.palette.light, season) : null;
+		const relief = terrain || nature || giltPeaks ? reliefPaint(inset, kit.palette.light, season) : null;
 		const insetMod = modern && modernAreas.length ? modernAreas : null;
 		const insetTurn = !!insetMod || insetModern;
 		if (insetTurn) {
@@ -682,6 +688,7 @@
 			washes,
 			peoples,
 			nature,
+			gold: giltPeaks,
 			mythic: outer === 'cosmos' && mythic,
 			styleK: outer === 'samhan' ? styleK : wideK,
 			season,
@@ -711,6 +718,7 @@
 					washes,
 					peoples,
 					nature,
+					gold: giltPeaks,
 					mythic: false,
 					styleK,
 					season,

@@ -414,7 +414,7 @@
 {#each hubs as h (h.id)}
 	{@const ph = seed(h.id) * Math.PI * 2}
 	{@const k = h.signature ? 1.6 : 1.3}
-	{@const lift = 2.4 + Math.sin(t * 1.2 + ph) * 0.12}
+	{@const lift = 1.1 + Math.sin(t * 1.2 + ph) * 0.08}
 	{@const color = RESOURCE[h.kind].color}
 	<T.Group position={h.at} scale={size * k}>
 		<!-- a glow on the ground and a stalk up to the floating tile, so the hex reads as standing over its place -->

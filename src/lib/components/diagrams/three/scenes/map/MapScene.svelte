@@ -661,7 +661,7 @@
 		const out: Hov[] = [];
 		const wiki = (id: string | undefined | null) => (id && onwiki ? () => onwiki(id) : undefined);
 		for (const { p, at } of places) if (p.kind !== 'river') out.push({ key: p.id, at, open: () => openPlace(p) });
-		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: over(h.at, 2.4 * (h.signature ? 1.6 : 1.3)), open: wiki(hubWiki(h.id)) });
+		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: over(h.at, 1.1 * (h.signature ? 1.6 : 1.3)), open: wiki(hubWiki(h.id)) });
 		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: h.at, open: wiki(hubWiki(h.id)) });
 		for (const c of crafts) out.push({ key: `craft:${c.id}`, at: over(c.at, 0.6), open: wiki(craftWiki(c.id)) });
 		for (const f of farmNames) out.push({ key: `farm:${f.id}`, at: f.at, open: wiki(farmWiki(f.id)) });
@@ -1318,6 +1318,8 @@
 			return null;
 		};
 		/* the great farmlands hold a share of every realm's people */
+		/* the cities drawn now keep their ground: when one comes into view its people step out to its edge */
+		void siteFoot;
 		const fields = FARMLANDS.filter((f) => y >= f.from && y <= f.to).flatMap((f) => f.discs.map(([lon, lat, km]) => ({ lon, lat, km, w: f.great ? 1.6 : 1 })));
 		const { figures } = populationFigures(y, holder, fields);
 		const out: { at: Vec3; color: string; polity: string; town: [number, number] }[] = [];
@@ -1425,7 +1427,7 @@
 			if (!best || bd < 0.02) continue;
 			/* an arc through the air from the floating sign down to the workshop (Heewon, 2026-12-09), high as a share of its length */
 			const [a, b] = [h.at, best.at];
-			const top = a[1] + econSize * 2.4 * (h.signature ? 1.6 : 1.3);
+			const top = a[1] + econSize * 1.1 * (h.signature ? 1.6 : 1.3);
 			const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
 			const N = 32;
 			const pts: Vec3[] = [];
@@ -1598,7 +1600,7 @@
 	const rope = $derived.by(() => {
 		const g = holy.find((h) => h.id === 'gujibong');
 		if (!g || !anyGods || scope !== 'samhan') return null;
-		return { at: g.at, height: anyGods.height * 2.6 };
+		return { at: g.at, height: anyGods.height * 1.5 };
 	});
 
 	const routes = $derived.by(() => {
@@ -2129,6 +2131,7 @@
 	modern={modernOn}
 	{peoples}
 	{nature}
+	gold={gods && !modernOn}
 	{season}
 	campsWalk={nomadsOn}
 	{mythic}

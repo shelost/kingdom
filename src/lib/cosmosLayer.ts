@@ -1989,6 +1989,8 @@ export type ReliefLayers = {
 	cover?: HTMLCanvasElement;
 	/** The season's snow (Natural), laid over the nations' colours: the white is on the land, whoever holds it. */
 	snow?: HTMLCanvasElement;
+	/** The sacred summits' gold (the Mythical layer's): painted like snow, on the gods' mountains. */
+	gold?: HTMLCanvasElement;
 };
 
 export interface CosmosPaint {
@@ -2018,6 +2020,8 @@ export interface CosmosPaint {
 	peoples?: boolean;
 	nature?: boolean;
 	mythic?: boolean;
+	/** The gods' mountains' golden summits (the Mythical layer on). */
+	gold?: boolean;
 	/**
 	 * 0 = HEK's Beginning (one circle, Pangaea); 1 = the split cosmos.
 	 * Defaults to the live `cosmosSplitOf()` so a tween can drive every paint.
@@ -2062,6 +2066,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		peoples = true,
 		nature = true,
 		mythic = true,
+		gold = false,
 		split: splitOpt,
 		styleK,
 		season = 'summer',
@@ -2573,6 +2578,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		reliefAt(relief.snow);
+		ctx.restore();
+	}
+	if (relief?.gold && gold) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		reliefAt(relief.gold);
 		ctx.restore();
 	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */

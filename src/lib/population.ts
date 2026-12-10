@@ -202,6 +202,11 @@ const TOTALS: Partial<Record<string, [number, number][]>> = {
 		[600, 3_800_000],
 		[660, 3_800_000]
 	],
+	/* the Gaya league: no count survives; the chronicle's estimate from its dozen small states (INVENTION) */
+	gaya: [
+		[300, 300_000],
+		[562, 350_000]
+	],
 	silla: [
 		[400, 500_000],
 		[600, 1_000_000],

@@ -1554,6 +1554,25 @@ export function coverClass(v: number, l: number, r: number, u: number, dn: numbe
 	return 1;
 }
 
+/**
+ * The mountains a god stands on (the Mythical layer's own): their summits are painted gold the way the
+ * high ranges are painted with snow (Heewon, 2026-12-09). lon, lat of the summit; its height in metres
+ * (survey, RECORD); the reach of the cap in km. The gold covers the ground above two-fifths of the summit's
+ * height within that reach (of the highest the bake holds there), so a broad massif gets a crown and a low
+ * holy hill a small gilt top.
+ */
+const SACRED_PEAKS: [number, number, number, number][] = [
+	[128.0775, 42.0063, 2744, 40], // Mt. Taebaek (Baekdu): the bear woman, Hwanung's descent
+	[128.1208, 35.8231, 1430, 18], // Gayasan: Jeonggyeon Moju
+	[127.7308, 35.3369, 1915, 30], // Jirisan: the Holy Mother
+	[126.5331, 33.3617, 1947, 20], // Hallasan: Seolmundae
+	[129.3452, 35.8018, 745, 12], // Tohamsan: Talhae, god of the Eastern Peak
+	[128.943, 35.958, 830, 11], // Golhwa: one of the three goddesses
+	[128.78, 35.68, 690, 11], // Hyeollye: one of the three goddesses
+	[129.2386, 35.8325, 100, 6], // Nangsan (Narim): one of the three goddesses
+	[125.4142, 41.3268, 820, 10] // Onyeo (Five Maidens) mesa
+];
+
 export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'summer'): ReliefLayers {
 	const key = `${f.key}|${light}|${season}`;
 	const hit = shades.get(key);
@@ -1573,8 +1592,34 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 	const ci = cover.getContext('2d')!.createImageData(nx, ny);
 	const ni = snow.getContext('2d')!.createImageData(nx, ny);
 	let snowy = false;
+	const gold = document.createElement('canvas');
+	gold.width = nx;
+	gold.height = ny;
+	const gi = gold.getContext('2d')!.createImageData(nx, ny);
+	let gilt = false;
 	/** Land cover only near the peninsula, where the classes below hold (East Asia's temperate coasts). */
 	const covered = f.scope === 'samhan' || f.scope === 'sphere';
+	/*
+	 * The sacred summits on this sheet (every field: the 3D peninsula's base ground is the wide cosmos
+	 * field): their middles in its own fish-eyed units, their reach, and the highest the bake holds there,
+	 * since the bake smooths a summit below its survey height. A coarse field's cap reaches a few cells out.
+	 */
+	const cell = f.box.w / (nx - 1);
+	const sacred = SACRED_PEAKS.map(([lon, lat, top, km]) => {
+		const [x, y] = cosmosProject(lon, lat);
+		return { x, y, r: Math.max(km / KM_PER_UNIT, cell * (covered ? 5 : 2.2)), top };
+	})
+		.filter((p) => p.x > f.box.x - p.r && p.x < f.box.x + f.box.w + p.r && p.y > f.box.y - p.r && p.y < f.box.y + f.box.h + p.r)
+		.map((p) => {
+			const i0 = Math.max(0, Math.floor(((p.x - p.r - f.box.x) / f.box.w) * (nx - 1)));
+			const i1 = Math.min(nx - 1, Math.ceil(((p.x + p.r - f.box.x) / f.box.w) * (nx - 1)));
+			const j0 = Math.max(0, Math.floor(((p.y - p.r - f.box.y) / f.box.h) * (ny - 1)));
+			const j1 = Math.min(ny - 1, Math.ceil(((p.y + p.r - f.box.y) / f.box.h) * (ny - 1)));
+			let hi = 0;
+			for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) hi = Math.max(hi, m[j * nx + i]);
+			return { ...p, top: Math.min(p.top, hi) };
+		})
+		.filter((p) => p.top > 20);
 	const zones = coverZones();
 	const cellMetres = (f.box.w / (nx - 1)) * KM_PER_UNIT * 1000;
 	/**
@@ -1682,6 +1727,21 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 					ni.data[o + 3] = sn * (light ? 0.78 : 0.62) * 255;
 				}
 			}
+			if (v > 0 && !abyss && sacred.length) {
+				const wy = f.box.y + j * (f.box.h / (ny - 1));
+				for (const q of sacred) {
+					const d = Math.hypot(wx - q.x, wy - q.y);
+					if (d > q.r || v < q.top * 0.42) continue;
+					/* gold, fading in from the cap's lower edge */
+					const g = Math.min(1, (v - q.top * 0.42) / (q.top * 0.16)) * (1 - (d / q.r) ** 4);
+					if (g <= 0) continue;
+					gilt = true;
+					gi.data[o] = light ? 236 : 226;
+					gi.data[o + 1] = light ? 168 : 158;
+					gi.data[o + 2] = light ? 20 : 24;
+					gi.data[o + 3] = Math.max(gi.data[o + 3], g * 0.95 * 255);
+				}
+			}
 			if (v > 0 && !abyss) {
 				li.data[o] = liftRgb[0];
 				li.data[o + 1] = liftRgb[1];
@@ -1709,7 +1769,14 @@ export function reliefPaint(f: ReliefField, light: boolean, season: Season = 'su
 		sg.drawImage(raw, 0, 0);
 		sg.filter = 'none';
 	}
-	const out = { key, box: f.box, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined };
+	if (gilt) {
+		raw.getContext('2d')!.putImageData(gi, 0, 0);
+		const gg = gold.getContext('2d')!;
+		gg.filter = `blur(${Math.max(0.6, nx / 1100).toFixed(2)}px)`;
+		gg.drawImage(raw, 0, 0);
+		gg.filter = 'none';
+	}
+	const out = { key, box: f.box, tint, shade, lift, cover: covered ? cover : undefined, snow: covered && snowy ? snow : undefined, gold: gilt ? gold : undefined };
 	shades.set(key, out);
 	return out;
 }

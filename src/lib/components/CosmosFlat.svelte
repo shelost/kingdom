@@ -81,6 +81,7 @@
 		washes = true,
 		peoples = true,
 		nature = true,
+		gold: giltPeaks = false,
 		season = 'summer',
 		mythic = true,
 		split = 1,
@@ -128,6 +129,8 @@
 		/** Cosmos sheets. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Gild the gods' summits (the Mythical layer on). */
+		gold?: boolean;
 		/** Natural's season: cover colours and snow. */
 		season?: Season;
 		mythic?: boolean;
@@ -283,13 +286,14 @@
 			layout,
 			scope,
 			frame,
-			relief: (terrain || nature) && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink, season) : null,
+			relief: (terrain || nature || giltPeaks) && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink, season) : null,
 			shade: 1,
 			elevation: terrain,
 			rivers,
 			washes,
 			peoples: scope === 'cosmos' ? peoples : true,
 			nature,
+			gold: giltPeaks,
 			/** Myth fringe (five eastern lands, approach, path dots) is cosmos-only. */
 			mythic: scope === 'cosmos' ? mythic : false,
 			split
@@ -347,13 +351,14 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: terrain || nature ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink, season) : null,
+			relief: terrain || nature || giltPeaks ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink, season) : null,
 			shade: 0.9,
 			elevation: terrain,
 			rivers,
 			washes,
 			peoples: true,
 			nature,
+			gold: giltPeaks,
 			mythic: false,
 			split
 		});
@@ -408,12 +413,13 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: (terrain || nature) && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink, season) : null,
+			relief: (terrain || nature || giltPeaks) && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink, season) : null,
 			shade: 1,
 			elevation: terrain,
 			rivers,
 			washes,
-			nature
+			nature,
+			gold: giltPeaks
 		});
 		if (changed) featherInset(closeup);
 	});
