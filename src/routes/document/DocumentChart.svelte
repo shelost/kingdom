@@ -182,7 +182,7 @@
 	}
 
 	.s-cursor {
-		fill: color-mix(in srgb, var(--gold) 45%, var(--fg-faint));
+		fill: var(--fg-dim);
 	}
 
 	.s-own {

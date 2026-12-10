@@ -9,18 +9,27 @@
 	let current = $state('');
 	let article = $state<HTMLElement>();
 
-	// the chapter in view is marked in the contents
+	// the chapter being read (the last one whose heading has passed the top) is marked in the contents
 	$effect(() => {
 		if (!article) return;
-		const heads = [...article.querySelectorAll('h2[id]')];
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) if (e.isIntersecting) current = e.target.id;
-			},
-			{ rootMargin: '-10% 0px -80% 0px' }
-		);
-		for (const h of heads) io.observe(h);
-		return () => io.disconnect();
+		const heads = [...article.querySelectorAll<HTMLElement>('h2[id]')];
+		let frame = 0;
+		const mark = () => {
+			frame = 0;
+			let id = '';
+			for (const h of heads) {
+				if (h.getBoundingClientRect().top > innerHeight * 0.25) break;
+				id = h.id;
+			}
+			current = id;
+		};
+		const onScroll = () => (frame ||= requestAnimationFrame(mark));
+		mark();
+		addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			removeEventListener('scroll', onScroll);
+			cancelAnimationFrame(frame);
+		};
 	});
 </script>
 
