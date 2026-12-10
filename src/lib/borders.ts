@@ -231,10 +231,40 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
 		culture: 'Riders of the Shira Muren. Steal horses, sell them back, and keep the northern marches of Goguryeo awake.',
 		native: { text: '\u182c\u1822\u1832\u1820\u1828', lang: 'mn-Mong', latin: 'Kitan' },
-		lon: 122.3,
-		lat: 43.7,
+		/* north of Goguryeo, on the Xar Moron and the upper Liao (Heewon, 2026-12-10: "khitans in the north") */
+		lon: 123.8,
+		lat: 44.25,
 		from: 388,
 		to: 944,
+		band: 'north'
+	},
+	{
+		id: 'turk',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '突厥',
+		epithet: { en: 'sky khaganate', ko: '하늘의 카간국' },
+		culture:
+			'The Kök Türk, the sky Turks, khagans of the steppe from the Altai to the Khingan. Goguryeo kept an envoy at their khagan’s tent while it armed against Sui (Sui Shu, 607). Their own ground lies far to the west, off this sheet; the name stands at its north-west corner, past the Khitan.',
+		/* the sheet's north-west corner: the nearest the khagan's reach comes to Goguryeo's marches */
+		lon: 121.5,
+		lat: 44.3,
+		from: 552,
+		to: 630,
+		band: 'north'
+	},
+	{
+		id: 'turk2',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '後突厥',
+		epithet: { en: 'second khaganate', ko: '제2 카간국' },
+		culture:
+			'The Second Turkic Khaganate of the Orkhon, risen in 682 out of Tang’s shadow. It reaches east to the Khingan and the Khitan, whom the Orkhon inscriptions name among the khagans’ enemies. Their own ground lies far to the west, off this sheet.',
+		lon: 121.5,
+		lat: 44.3,
+		from: 682,
+		to: 744,
 		band: 'north'
 	},
 	{
@@ -2646,6 +2676,13 @@ const STATELET_NUDGE: Partial<Record<GayaLeague, Pt>> = { takgisun: [-4, 7], gum
 /** A run this small only gets a label when it is the polity's only ground. */
 const MINOR_RUN = 3;
 
+/**
+ * Where a Chinese dynasty's name stands: on the Shandong peninsula, level with Wa's name across the sea
+ * (Heewon, 2026-12-10: "add the tang to the shandong peninsula area so it is roughly on the same level
+ * as wa"). Not on the frontier run's middle, which sits over Manchuria and Goguryeo.
+ */
+const [CHINA_SEAT_X, CHINA_SEAT_Y] = project(121.2, 36.7);
+
 const centre = (sites: number[]) => ({
 	x: sites.reduce((s, i) => s + BORDER_SITES[i].x, 0) / sites.length,
 	y: sites.reduce((s, i) => s + BORDER_SITES[i].y, 0) / sites.length
@@ -2717,7 +2754,7 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			polity,
 			color: mapColor(polity),
 			...name,
-			...centre(anchor),
+			...(polity === 'china' ? { x: CHINA_SEAT_X, y: CHINA_SEAT_Y } : centre(anchor)),
 			size: plain.length,
 			minor: plain.length < MINOR_RUN
 		});
