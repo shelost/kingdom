@@ -100,7 +100,7 @@
 					float rim = 1.0 - wobble * (0.2 + 0.12 * sin(3.0 * th + vSeed) + 0.08 * sin(5.0 * th + 2.3 * vSeed) + 0.05 * sin(9.0 * th + vSeed * 0.7));
 					float r = vR / rim;
 					if (r > 1.0) discard;
-					float body = 1.0 - smoothstep(0.55, 1.0, r);
+					float body = 1.0 - smoothstep(metal > 0.5 ? 0.82 : 0.55, 1.0, r);
 					float edge = (smoothstep(0.78, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r))) * (1.0 - wobble);
 					/* diagonal hatching, a fixed count across the disc */
 					float h = step(0.62, fract((vFlat.x + vFlat.y) * 7.0)) * hatch;
