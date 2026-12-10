@@ -823,9 +823,9 @@ function smoothMetres(m: Float32Array, nx: number, ny: number, keep: Uint8Array 
  * close tiles bring ride on it at a share: peaks at CLOSE_UP, hollows (and the rivers cut in them) at
  * CLOSE_DOWN. A field already as coarse as the wide one is left alone.
  */
-const CLOSE_SIGMA = 0.8;
-const CLOSE_UP = 0.4;
-const CLOSE_DOWN = 0.7;
+const CLOSE_SIGMA = 1.1;
+const CLOSE_UP = 0.2;
+const CLOSE_DOWN = 0.5;
 function closeOnWide(m: Float32Array, nx: number, ny: number, cell: number) {
 	const sigma = CLOSE_SIGMA / cell;
 	if (sigma < 1.5) return;
