@@ -505,7 +505,8 @@ export function buildBuyeo(opts: BuildOptions): SiteBuild {
 
 /* ------------------------------------------------------------------ Jolbon (Onyeosan) */
 
-const JB = { plain: 30, water: 24, bed: 17, top: 210 };
+/** The summit stands `top` over the plain: a wooded foot `foot` high, and the cliff band above it. */
+const JB = { plain: 30, water: 24, bed: 17, top: 330, foot: 120 };
 /** Jumong is voted king. Before this the ground is Tabal's: four thatched quarters and no palace. */
 const FOUNDING = -37;
 /**
@@ -582,6 +583,7 @@ function quarterHouses(
 }
 /** The cliff band's beds: tan, ochre and buff sandstone, darker where water runs down. */
 const CLIFF = ['#b59a6e', '#a88b60', '#c2a678', '#9a8058', '#b8a07a', '#a6926e', '#8f7a58'];
+const FOREST = ['#3d5e33', '#476a3a', '#36552f', '#517341', '#2f4c2a'];
 
 /**
  * The Five Maidens over their mountain: four at the quarters, each facing out over her tribe's
@@ -639,7 +641,8 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 		],
 		range: { horizon: { x: -800, z: 600, r: 4800, h: 640 } },
 		// the flat-topped mountain: cliffs all round, the plateau long north–south
-		hills: [{ x: 0, z: -200, rx: 300, rz: 760, h: 520, seed: 8.2, power: 0.6, top: JB.top }],
+		// on its wooded foot, the cliffs go up near sheer, two hundred metres and more
+		hills: [{ x: 0, z: -200, rx: 300, rz: 760, h: 520, seed: 8.2, power: 0.3, top: JB.top - JB.foot, foot: { h: JB.foot, out: 1.34, power: 1.3 } }],
 		rivers: [{ path: HUN, half: 110, water: JB.water, bed: JB.bed }],
 		look: {
 			fields: ['#8fac58', '#9bb562', '#86a554', '#a4b96a', '#b4b06a', '#7e9c4e'],
@@ -650,9 +653,15 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 			top: '#8f9a5c',
 			// the cliffs are a band of tan and ochre sandstone over the wooded foot, laid in level beds
 			paint: (x, z, y, slope, n) => {
-				if (slope < 0.62 || mesaD(x, z) > 1.08 || y < JB.plain + 40) return null;
-				const bed = Math.floor(y / 7 + n * 0.6);
-				return CLIFF[Math.abs(Math.floor(Math.sin(bed * 12.9898) * 43758.5453)) % CLIFF.length];
+				const md = mesaD(x, z);
+				if (md > 1.45 || y < JB.plain + 6) return null;
+				if (slope > 0.62 && md < 1.06 && y > JB.plain + JB.foot - 14) {
+					const bed = Math.floor(y / 7 + n * 0.6);
+					return CLIFF[Math.abs(Math.floor(Math.sin(bed * 12.9898) * 43758.5453)) % CLIFF.length];
+				}
+				// the foot is wood all the way up to the rock, steep or not
+				if (y < JB.plain + JB.foot + 4 && md > 0.9) return FOREST[Math.floor(((n + 1) / 2) * FOREST.length) % FOREST.length];
+				return null;
 			}
 		},
 		walls: (c) => [
@@ -714,26 +723,26 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 				],
 				5
 			);
-			for (const k of KA) c.road([quarterAt(k.q, 1.28), [0, 900]], 4);
-			// Tabal: four equal quarters of thatched huts on the flat against the cliff
+			for (const k of KA) c.road([quarterAt(k.q, 1.55), [0, 900]], 4);
+			// Tabal: four equal quarters of thatched huts on the flat beyond the wooded foot
 			c.town.setEra(undefined, FOUNDING);
 			const early = new Footprints();
 			for (const k of KA) {
-				quarterHouses(c, k.q, 1.05, 1.5, 3, 6, 80, 1, 18, early, false);
-				const [x, z] = quarterAt(k.q, 1.28);
+				quarterHouses(c, k.q, 1.38, 1.82, 3, 6, 80, 1, 18, early, false);
+				const [x, z] = quarterAt(k.q, 1.58);
 				c.labels.push({ id: k.id, en: k.en, ko: k.ko, at: [x, c.g.height(x, z) + 16, z], status: 'fictional', era: { to: FOUNDING }, note: k.note });
 			}
-			// Goguryeo: the same quarters take tile and spread, and a denser band sits under the cliff
+			// Goguryeo: the same quarters take tile and spread, and a band of hamlets rings the foot
 			c.town.setEra(FOUNDING);
 			const later = new Footprints();
 			for (const k of KA) {
-				quarterHouses(c, k.q, 1.03, 1.78, 4, 7, 88, 0.35, 40, later);
-				const [x, z] = quarterAt(k.q, 1.22);
+				quarterHouses(c, k.q, 1.36, 1.98, 4, 7, 88, 0.35, 40, later);
+				const [x, z] = quarterAt(k.q, 1.55);
 				c.labels.push({ id: `${k.id}-town`, en: k.en, ko: k.ko, at: [x, c.g.height(x, z) + 18, z], status: 'fictional', era: { from: FOUNDING }, note: `${k.note}. Under Jumong the quarter takes tile roofs and fills in against the cliff` });
 			}
 			for (let i = 0; i < 20; i++) {
 				const a = (i / 20) * Math.PI * 2 + 0.08;
-				const d = i % 2 === 0 ? 1.04 : 1.16;
+				const d = i % 2 === 0 ? 1.42 : 1.58;
 				const x = Math.cos(a) * 300 * d;
 				const z = -200 + Math.sin(a) * 760 * d;
 				hamlet(c.town, c.forest, c.g, c.rand, {
@@ -746,7 +755,7 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 					taken: later,
 					ok: (px, pz) => {
 						const md = mesaD(px, pz);
-						return md > 1.01 && md < 1.22 && c.g.height(px, pz) < JB.plain + 42 && c.clear(px, pz, 2);
+						return md > 1.34 && md < 1.7 && c.g.height(px, pz) < JB.plain + 42 && c.clear(px, pz, 2);
 					}
 				});
 			}

@@ -93,8 +93,8 @@ function ghostly(src: THREE.Material, u: Uniforms): THREE.Material {
 					'#include <opaque_fragment>',
 					`{
 	float ghostRim = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
-	outgoingLight = mix(outgoingLight, uGhostC * 0.9, 0.3) + uGhostC * ghostRim * 0.9;
-	diffuseColor.a *= uGhostA * (0.28 + 0.72 * ghostRim);
+	outgoingLight = mix(outgoingLight, uGhostC, 0.22) + uGhostC * ghostRim * 1.1;
+	diffuseColor.a *= uGhostA * (0.5 + 0.5 * ghostRim);
 }
 #include <opaque_fragment>`
 				);
@@ -176,9 +176,9 @@ export function giants(list: Giant[]): MythLayer {
 			WIND.k.value = wind;
 			for (const o of ones) {
 				const { g, root, lean, turn, body, aura, flat, u, k, phase } = o;
-				u.uGhostA.value = 0.62 * shown;
+				u.uGhostA.value = 0.8 * shown;
 				for (const m of flat) m.opacity = 0.3 * shown;
-				(aura.material as THREE.SpriteMaterial).opacity = 0.22 * shown * (0.85 + 0.15 * Math.sin(t * 0.5 + phase));
+				(aura.material as THREE.SpriteMaterial).opacity = 0.34 * shown * (0.85 + 0.15 * Math.sin(t * 0.5 + phase));
 				// slow, as something this size moves: a float, a breath, a lean down the gusts, a turn of the shoulders
 				const gust = 0.5 + 0.5 * Math.sin(t * 0.21 + phase) * Math.sin(t * 0.13 + phase * 0.6);
 				root.position.y = g.y + Math.sin(t * 0.25 + phase) * g.h * 0.01;
