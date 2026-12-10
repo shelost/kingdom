@@ -75157,6 +75157,31 @@
 						]
 					},
 					{
+						"kind": "dialogue",
+						"speaker": "Western general",
+						"chip": "#8a7a3a",
+						"lines": [
+							"폐하께서 가을까지 평양이라 하셨다.",
+							"폐하의 뜻은 날씨 같은 것이다. 따지지 않는다. 옷을 챙겨 입을 뿐이다."
+						],
+						"en": [
+							"The emperor said Pyongyang by autumn.",
+							"The emperor’s wish is weather. You don’t argue with it. You dress for it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The Western officer",
+						"chip": "#8a8a94",
+						"gender": "m",
+						"lines": [
+							"…장군. 우린 옷을 못 챙겼습니다."
+						],
+						"en": [
+							"…General. We aren’t dressed for it."
+						]
+					},
+					{
 						"kind": "p",
 						"html": "Then a letter arrives from Munduk. It is a poem.",
 						"ko": "그때 을지문덕의 편지가 온다. 시다."
@@ -115309,6 +115334,43 @@
 						]
 					},
 					{
+						"kind": "dialogue",
+						"chip": "#c9a227",
+						"lines": [
+							"서쪽에 가져가시오. 공짜요.",
+							"이 나라에선 왕이 하늘과 직접 말한다 하오. 동트기 전에 조회를 열어 하늘께 첫마디를 드리고, 해가 뜨면 ‘아우가 올랐다’ 하고 아침을 드시러 들어가시오."
+						],
+						"en": [
+							"Take this west with you. It’s free.",
+							"Here they say the king speaks straight to Heaven. He holds court before dawn so Heaven gets the first word. When the sun is up he says his younger brother has risen, and goes in to breakfast."
+						],
+						"person": "pung"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#D8258C",
+						"lines": [
+							"그 집안은요? 한 번도 안 끊겼다던데."
+						],
+						"en": [
+							"And the house? I’m told the line has never broken."
+						],
+						"person": "chunchu"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c9a227",
+						"lines": [
+							"첫 아침부터 안 끊겼다 하오.",
+							"그걸 증명하던 책은 재작년 여름 그 집과 함께 탔소. 나도 읽었소. 책도 그렇게 말합디다."
+						],
+						"en": [
+							"Unbroken since the first morning.",
+							"The books that proved it burned two summers ago, with the house that kept them. I read them. They said so too."
+						],
+						"person": "pung"
+					},
+					{
 						"kind": "p",
 						"html": "The boat takes the current. Behind him the new halls are a dark comb against the last of the night. Somewhere south, a boy is still explaining a pile of dry wood to a chief. Somewhere in the strait, a blue post is still standing its watch.",
 						"ko": "배가 물살을 탄다. 등 뒤의 새 전각은 밤의 끝에 걸린 검은 빗이다. 남쪽 어딘가에서 아이가 아직도 마른 나무 더미를 우두머리에게 설명하고 있다. 해협 어딘가에서 푸른 기둥은 아직도 파수를 선다."
@@ -118665,6 +118727,30 @@
 						"kind": "p",
 						"html": "At a banquet meant to impress the Silla guest, the Second Emperor’s laughter is the loudest thing in the hall. Behind a screen a concubine listens the way a strategist listens — counting who drinks, who flinches, which foreign prince the emperor calls brother.",
 						"ko": "신라 사신을 압도하려는 연회에서 황제의 웃음이 가장 크다. 병풍 뒤에서 후궁 하나가 전략가처럼 듣는다 — 누가 마시고, 누가 움츠리고, 황제가 어느 외국 왕자를 형이라 부르는지."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Tang minister",
+						"chip": "#b45309",
+						"lines": [
+							"삼천칠백 년의 역사가 이 전각에 앉아 있소이다, 김공.",
+							"한 해도 빠짐없이 기록이 있지요."
+						],
+						"en": [
+							"Three thousand seven hundred years of history sit in this hall, Lord Kim.",
+							"Every year of it written down."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#D8258C",
+						"lines": [
+							"한 해도요? 신라 사관은 게을러서, 어떤 해는 비가 왔다고만 적습니다."
+						],
+						"en": [
+							"Every year? Silla’s scribes are lazier. Some years we write only that it rained."
+						],
+						"person": "chunchu"
 					},
 					{
 						"kind": "p",
@@ -138139,6 +138225,26 @@
 						"ko": "춘추가 정전에 닿는다. 문희가 맨 손목 고름은 아직 단단하다. 화백회의 대등 여섯이 그에게 절하려고 한 줄로 서 있다. 그는 한 사람 한 사람을 차례로 본다. 오래 앞을 막지는 못할 사람들을 보는 눈으로. 왼쪽에서 세 번째는 어느 겨울 마구간 뒤에 있던 다섯 중 하나다. 춘추가 그에게 미소 짓는다. 사내는 그게 왜 무서운지 모른다."
 					},
 					{
+						"kind": "dialogue",
+						"chip": "#D8258C",
+						"lines": [
+							"여러분, 세상에서 가장 위험한 자리가 어디인지 아시오?",
+							"신라의 왕이오.",
+							"화백은 임금의 뜻이라면 무엇이든 따르지요. 임금에 대해 뜻을 모으는 아침까지는."
+						],
+						"en": [
+							"Do you know the most dangerous job in the world, gentlemen?",
+							"King of Silla.",
+							"The Council agrees with its king about everything. Right up to the morning it agrees about him."
+						],
+						"person": "chunchu"
+					},
+					{
+						"kind": "p",
+						"html": "Nobody laughs. The third from the left starts to, and thinks better of it.",
+						"ko": "아무도 웃지 않는다. 왼쪽에서 세 번째가 웃으려다 생각을 고친다."
+					},
+					{
 						"kind": "scene",
 						"label": "Ghost Bridge",
 						"ko": "귀교"
@@ -145784,6 +145890,32 @@
 							"‘For now.’ Ha.",
 							"That’s exactly what they told the first one, too."
 						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e08a2e",
+						"lines": [
+							"신라를 보게. 화백이 왕을 하두 자주 갈아 치워서 이름 외울 틈이 읎어.",
+							"칠백 년 한 길 위에 서 있는 쪽이 낫지. 안 그려, 춘복?"
+						],
+						"en": [
+							"Look at Silla. Their Council changes kings so often I’ve stopped learning the names.",
+							"Seven hundred years on one road beats that. Doesn’t it, Chunbok?"
+						],
+						"person": "euija"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#d4a94e",
+						"lines": [
+							"신라는 한 분이면 족합니다, 폐하.",
+							"지금 앉아 계신 그분요."
+						],
+						"en": [
+							"Silla only needs the one, Majesty.",
+							"The one sitting there now."
+						],
+						"person": "chunbok"
 					},
 					{
 						"kind": "p",
@@ -179585,6 +179717,64 @@
 						"kind": "p",
 						"html": "Once, three men looked up at the same star and wanted the same thing. He is the last of them to go.",
 						"ko": "예전에 세 사람이 같은 별을 올려다보며 같은 것을 원했다. 그가 그 가운데 마지막으로 떠난다."
+					},
+					{
+						"kind": "scene",
+						"label": "Eleven Days",
+						"ko": "열하루"
+					},
+					{
+						"kind": "p",
+						"html": "The news takes eleven days to reach Gyeongju, which is quick for news that size. The king hears it standing, since he cannot yet tell whether it is a day to sit.",
+						"ko": "소식이 서라벌에 닿는 데 열하루가 걸린다. 그만한 소식치고는 빠르다. 왕은 선 채로 듣는다. 앉을 날인지 아직 알 수 없어서다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#3fa9c9",
+						"lines": [
+							"연개소문이 죽었소. 맏이가 오늘 아침 그 자리에 앉았다 하오."
+						],
+						"en": [
+							"Gesomun is dead. The eldest took the chair this morning."
+						],
+						"person": "munmu"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"lines": [
+							"서른하나라지요. 그럼 끝난 일입니다.",
+							"평양은 늘 집안일이니까요."
+						],
+						"en": [
+							"Thirty-one, I hear. Then it is settled.",
+							"In Pyongyang, it always runs in the family."
+						],
+						"person": "yushin"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#3fa9c9",
+						"lines": [
+							"끝난 일이라… 아들이 셋이었소."
+						],
+						"en": [
+							"Settled. He had three sons."
+						],
+						"person": "munmu"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#4a8fe0",
+						"lines": [
+							"의자에는 자리가 하나뿐입니다, 폐하.",
+							"가만히 계시고, 말이나 잘 먹이십시오."
+						],
+						"en": [
+							"A chair has one seat, Majesty.",
+							"Stay still, and keep the horses fed."
+						],
+						"person": "yushin"
 					},
 					{
 						"kind": "p",

@@ -98,6 +98,21 @@ Each line is bilingual and may be rephrased to the speaker's `voice`; the idea a
 | "They do everything correctly, even this." | A Baekje refugee, of a Wa captain's order | The discipline that turns to cruelty |
 | "He bowed so low I forgot he was counting my neck." | A Silla envoy, of a Wa lord | The sadism as courtesy |
 
+### Already placed (2026-12-09)
+
+Some of the bank was in the story before this note: Taizong's "the Eternal General", the name nobody in Chang'an may say, and the rubbing "harmonized before the paste dries" (Heewon's own passages in *Emperor*, *Tang*, *The Cut* and others). Do not repeat those. The rest went in as inserted blocks:
+
+| Line | Where | Who says it |
+|---|---|---|
+| "In Pyongyang, it always runs in the family." | *Yeon Gesomun* (665), a new Gyeongju scene "Eleven Days" | Yushin, to Munmu |
+| "King of Silla is the most dangerous job in the world..." | *King Muyeol* (654), in the throne hall | Chunchu, to the six councillors |
+| "Here they say the king speaks straight to Heaven" and "unbroken since the first morning" | *Wa* (647), the boat before dawn | Pung, the Baekje hostage |
+| "Three thousand seven hundred years of history..." | *Tang* (648–649), the banquet | A Tang minister; Chunchu answers |
+| "The emperor's wish is weather" | *Eulji Mundeok* (612), at the Sui camp | The Sui general |
+| "Silla changes kings so often" | *The Fall* (659), at the White River | Euija, with Chunbok's answer |
+
+Not yet placed: the Ansi wall, the three men and the centre of the world, the Wa captain who does everything correctly, the lord who bows so low. They suit *Lord of Ansi*, *Snake River*, and *White River* (663).
+
 ## Where else to use it
 
 - **Council and battle scenes:** the flaw decides which way the room goes under pressure. Gesomun's council votes for stubbornness. A Sui general follows an order he knows is wrong.
