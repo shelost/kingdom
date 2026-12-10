@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshLambertMaterial } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshBasicMaterial, type MeshLambertMaterial } from 'three';
 	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
@@ -578,6 +578,32 @@
 		};
 		mat.customProgramCacheKey = () => 'close-shelf-v1';
 	};
+	/**
+	 * The depth-only pass of the close relief (see its mesh): it follows the paint's shelf, and it leaves out
+	 * everything at or below the sea, so the water's surface (drawn after the opaque pass and depth-tested)
+	 * is never hidden by the sea floor the close mesh also covers. Without that cut the animated sea vanished
+	 * in the close view (Heewon, 2026-12-10: what happened to the animated water).
+	 */
+	const depthOnly = (mat: MeshBasicMaterial) => {
+		mat.onBeforeCompile = (shader) => {
+			shader.uniforms.uShelf = shelfU;
+			shader.uniforms.uSea = { value: 0 };
+			seaCut = shader.uniforms.uSea;
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute float shelf;\nuniform float uShelf;\nvarying float vLevel;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y -= (1.0 - shelf) * uShelf;\nvLevel = transformed.y;');
+			shader.fragmentShader = shader.fragmentShader
+				.replace('#include <common>', '#include <common>\nvarying float vLevel;\nuniform float uSea;')
+				.replace('void main() {', 'void main() {\n\tif (vLevel < uSea) discard;');
+		};
+		mat.customProgramCacheKey = () => 'close-depth-v1';
+	};
+	let seaCut: { value: number } | null = null;
+	$effect(() => {
+		const level = fitWidth * 0.0004;
+		if (seaCut) seaCut.value = level;
+		invalidate();
+	});
 	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
 	$effect(() => {
 		sea.setScale(3000, fitWidth * 0.006);
@@ -993,7 +1019,7 @@
 			<!-- Depth only (Heewon, 2026-12-10: people seen through mountains): the close relief paints without a depth test, so its ridges were not in the depth buffer and whatever stood behind one showed through. This pass writes the ridges' depth and no colour, a hair back so things standing on the ground do not fight it. -->
 			{#if insetAlpha > 0.5}
 				<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={2}>
-					<T.MeshBasicMaterial colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
+					<T.MeshBasicMaterial oncreate={depthOnly} colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
 				</T.Mesh>
 			{/if}
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
