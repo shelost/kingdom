@@ -1,6 +1,6 @@
 /**
- * What the map's Economic layer adds to the sea roads: the resource hubs (where iron, gold, timber, grain,
- * horses, hemp and clay came from) and the ports, with the major harbours ranked.
+ * What the map's Economic layer adds to the sea roads: the resource hubs (where iron, gold, timber,
+ * horses, hemp, clay, copper, furs and stone came from; the farmland is drawn as fields, not as a resource) and the ports, with the major harbours ranked.
  *
  * Each entry says how sure it is, as in `mapFeatures.ts`: `record` (a source or a dug site names it),
  * `approx` (the place is the leading reading) or `story` (a sign set where the ground and the sources
@@ -9,14 +9,13 @@
  */
 import type { LonLat, Sure } from '$lib/mapFeatures';
 
-export type ResourceKind = 'iron' | 'gold' | 'timber' | 'grain' | 'horse' | 'hemp' | 'clay' | 'bronze' | 'fur' | 'stone' | 'citrus';
+export type ResourceKind = 'iron' | 'gold' | 'timber' | 'horse' | 'hemp' | 'clay' | 'bronze' | 'fur' | 'stone' | 'citrus';
 
-/** Each resource's name, caption and colour (a hex tile under its 3D icon, and its label's mark). */
+/** Each resource's name, caption and colour (the stain on the ground under its outcrop, field or wood, and its label's mark). */
 export const RESOURCE: Record<ResourceKind, { en: string; ko: string; color: string; goods: { en: string; ko: string } }> = {
 	iron: { en: 'Iron', ko: '철', color: '#7d8791', goods: { en: 'iron ingots (cheoljeong), blades, mail', ko: '철정, 칼, 갑옷' } },
 	gold: { en: 'Gold', ko: '금', color: '#e2b53a', goods: { en: 'gold crowns and fittings', ko: '금관과 장신구' } },
 	timber: { en: 'Timber', ko: '목재', color: '#7a5a38', goods: { en: 'beams, ship hulls, charcoal', ko: '들보, 배, 숯' } },
-	grain: { en: 'Grain', ko: '곡식', color: '#d9b648', goods: { en: 'rice, millet, barley', ko: '쌀, 조, 보리' } },
 	horse: { en: 'Horses', ko: '말', color: '#9a6b4a', goods: { en: 'horses, red jade, sable', ko: '말, 붉은 옥, 담비' } },
 	hemp: { en: 'Hemp', ko: '삼', color: '#8aa85a', goods: { en: 'hemp cloth (sambe), silk', ko: '삼베, 비단' } },
 	clay: { en: 'Clay', ko: '도자', color: '#b8683c', goods: { en: 'stoneware, roof tiles, bricks', ko: '토기, 기와, 벽돌' } },
@@ -33,7 +32,7 @@ export const RESOURCE: Record<ResourceKind, { en: string; ko: string; color: str
 export const SIGNATURE: Record<string, ResourceKind[]> = {
 	silla: ['gold'],
 	gaya: ['iron'],
-	baekje: ['bronze', 'grain'],
+	baekje: ['bronze'],
 	goguryeo: ['horse', 'fur']
 };
 export const isSignature = (h: Hub) => (SIGNATURE[h.side] ?? []).includes(h.kind);
@@ -60,8 +59,8 @@ export const HUBS: Hub[] = [
 		kind: 'iron',
 		en: 'Gimhae ironworks',
 		ko: '김해 철',
-		lon: 128.875,
-		lat: 35.19,
+		lon: 128.915,
+		lat: 35.205,
 		side: 'gaya',
 		from: 42,
 		to: 935,
@@ -160,33 +159,6 @@ export const HUBS: Hub[] = [
 		sure: 'story',
 		note: 'INVENTION as a place: the great pine and oak of the Great Spine’s east slope, hauled to the Silla coast for hulls and beams. The sign stands where the forest meets the sea roads.'
 	},
-	/* —— grain —— */
-	{
-		id: 'honam_grain',
-		kind: 'grain',
-		en: 'Gimje fields',
-		ko: '김제 평야',
-		lon: 126.88,
-		lat: 35.8,
-		side: 'baekje',
-		from: 300,
-		to: 900,
-		sure: 'record',
-		note: 'The great south-western plain, the peninsula’s breadbasket. The Samguk Sagi has Byeokgolje, a reservoir at Gimje, built in 330 (told in Silla’s annals though Gimje was Baekje’s; the dating and the owner are old arguments).'
-	},
-	{
-		id: 'naju_grain',
-		kind: 'grain',
-		en: 'Naju plain',
-		ko: '나주 평야',
-		lon: 126.72,
-		lat: 34.95,
-		side: 'baekje',
-		from: 300,
-		to: 900,
-		sure: 'approx',
-		note: 'The Yeongsan’s rice lands, south of Gimje. Rich graves of the 5th and 6th centuries (Sinchon-ri) mark a lord whose wealth sat on its harvests.'
-	},
 	/* —— horses and hemp —— */
 	{
 		id: 'buyeo_horses',
@@ -206,8 +178,8 @@ export const HUBS: Hub[] = [
 		kind: 'horse',
 		en: 'Tamna pastures',
 		ko: '탐라 목장',
-		lon: 126.55,
-		lat: 33.4,
+		lon: 126.72,
+		lat: 33.43,
 		side: 'tamna',
 		from: 400,
 		to: 900,
@@ -282,6 +254,19 @@ export const HUBS: Hub[] = [
 		note: 'The copper and tin behind Baekje’s gilt bronze, its great art (the incense burner, the seated Buddhas). No mine is named in the record; the sign stands in the Cheongyang hills west of Ungjin, copper country in later ages (INVENTION as a place).'
 	},
 	{
+		id: 'danyang_copper',
+		kind: 'bronze',
+		en: 'Danyang–Mungyeong copper',
+		ko: '단양·문경 구리',
+		lon: 128.3,
+		lat: 36.78,
+		side: 'silla',
+		from: 550,
+		to: 935,
+		sure: 'story',
+		note: 'Copper and lead pockets in the Sobaek hills round Danyang and Mungyeong, the southern ground true tin-bronze casting drew on (a reading from the later mines; INVENTION as a place for this age). Silla held the upper Han from 551, and Danyang’s red-stone stele (Jeokseong, c. 550) marks its first hold on these hills.'
+	},
+	{
 		id: 'goguryeo_horses',
 		kind: 'horse',
 		en: 'Goguryeo horse runs',
@@ -306,32 +291,6 @@ export const HUBS: Hub[] = [
 		to: 668,
 		sure: 'approx',
 		note: 'Sable and fox from the northern forests, taken in trade and tribute from the Malgal; Goguryeo’s envoys carried furs to every court (RECORD for the trade; the place is a reading).'
-	},
-	{
-		id: 'pyongyang_grain',
-		kind: 'grain',
-		en: 'Taedong fields',
-		ko: '대동강 들',
-		lon: 125.6,
-		lat: 38.9,
-		side: 'goguryeo',
-		from: 427,
-		to: 668,
-		sure: 'approx',
-		note: 'The plain round Pyongyang that fed the capital after 427.'
-	},
-	{
-		id: 'nakdong_grain',
-		kind: 'grain',
-		en: 'Nakdong fields',
-		ko: '낙동강 들',
-		lon: 128.6,
-		lat: 35.87,
-		side: 'silla',
-		from: 300,
-		to: 935,
-		sure: 'approx',
-		note: 'The Daegu–Gyeongsan basin and the Nakdong valley, Silla’s granary.'
 	},
 	/* —— stone —— */
 	{
@@ -380,7 +339,7 @@ export const HUBS: Hub[] = [
 		en: 'Tamna oranges',
 		ko: '탐라 귤',
 		lon: 126.5,
-		lat: 33.27,
+		lat: 33.245,
 		side: 'tamna',
 		from: 400,
 		to: 1500,
@@ -750,19 +709,6 @@ export type Craft = {
 
 export const CRAFTS: Craft[] = [
 	{
-		id: 'surabol_works',
-		en: 'Surabol royal workshops',
-		ko: '서라벌 왕실 공방',
-		lon: 129.2,
-		lat: 35.86,
-		side: 'silla',
-		from: 300,
-		to: 935,
-		sure: 'record',
-		makes: { en: 'gold crowns, belts, ear-rings; arms and harness', ko: '금관, 허리띠, 귀걸이 · 무기와 마구' },
-		note: 'The gold of the Hwangnam and Cheonma tombs was worked here (RECORD, dug). Silla drew everything to its capital: the court’s own offices ran the workshops.'
-	},
-	{
 		id: 'wanggung_works',
 		en: 'Wanggung-ri workshops',
 		ko: '왕궁리 공방',
@@ -774,45 +720,6 @@ export const CRAFTS: Craft[] = [
 		sure: 'record',
 		makes: { en: 'gold, glass and gilt bronze for the palace and Mireuksa', ko: '왕궁과 미륵사의 금, 유리, 금동' },
 		note: 'King Mu’s palace at Iksan, where crucibles for gold and glass were dug inside the walls (RECORD, excavated).'
-	},
-	{
-		id: 'neungsan_works',
-		en: 'Neungsan-ri workshop',
-		ko: '능산리 공방',
-		lon: 126.94,
-		lat: 36.28,
-		side: 'baekje',
-		from: 538,
-		to: 660,
-		sure: 'record',
-		makes: { en: 'gilt bronze: the Great Incense Burner', ko: '금동: 백제 금동대향로' },
-		note: 'The temple workshop outside Sabi’s east wall, where the Gilt-bronze Incense Burner of Baekje was found in its water trough (RECORD, 1993).'
-	},
-	{
-		id: 'ungjin_works',
-		en: 'Ungjin workshops',
-		ko: '웅진 공방',
-		lon: 127.12,
-		lat: 36.465,
-		side: 'baekje',
-		from: 475,
-		to: 660,
-		sure: 'approx',
-		makes: { en: 'gold diadem ornaments, bronze mirrors, brick', ko: '금제 관식, 동경, 벽돌' },
-		note: 'The craft behind King Muryeong’s tomb (RECORD, dug 1971); the workshops themselves are a reading.'
-	},
-	{
-		id: 'gungnae_works',
-		en: 'Gungnae workshops',
-		ko: '국내성 공방',
-		lon: 126.19,
-		lat: 41.15,
-		side: 'goguryeo',
-		from: 1,
-		to: 668,
-		sure: 'approx',
-		makes: { en: 'mail and horse armour, gilt-bronze crowns, mural pigments', ko: '찰갑과 마갑, 금동관, 벽화 안료' },
-		note: 'The old capital stayed the craft heart of Goguryeo’s north (gilt-bronze and iron finds round Ji’an); the workshop quarter is a reading.'
 	}
 ];
 

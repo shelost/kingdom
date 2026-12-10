@@ -67,8 +67,10 @@
 	import ClanPlaques from './ClanPlaques.svelte';
 	import PopulationFigures from './PopulationFigures.svelte';
 	import { populationFigures } from '$lib/population';
-	import { DEFENCE_COLOR, DEFENCE_LINES, defenceStateAt, ringLine } from '$lib/defenceLines';
+	import { DEFENCE_COLOR, DEFENCE_LINES, defenceStateAt } from '$lib/defenceLines';
 	import MapEconomy from './MapEconomy.svelte';
+	import HoverMark from './HoverMark.svelte';
+	import MapHoverCard, { type HoverCard } from './MapHoverCard.svelte';
 	import { CRAFTS, FARMLANDS, HUBS, PORTS, PORT_BY_PLACE, RESOURCE, isSignature } from '$lib/economy';
 	import MapAreas from './MapAreas.svelte';
 	import BorderWalls from './BorderWalls.svelte';
@@ -443,11 +445,13 @@
 		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
-		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number; quiet?: boolean } = {}) => {
+		const put = (id: string, at: Vec3 | null, o: { fly?: boolean; scale?: number; quiet?: boolean; exact?: boolean } = {}) => {
 			/* a god never stands in a city's streets: on the city's rim instead (fliers keep their height) */
 			if (at && keep.has(id)) {
-				const out = o.fly ? at : clearOfSites(at, height * 0.25);
-				spots.push({ id, at: o.fly ? at : out, ...o });
+				const { exact, ...rest } = o;
+				/* (a god on its mountain's summit stays exactly there) */
+				const out = o.fly || exact ? at : clearOfSites(at, height * 0.25);
+				spots.push({ id, at: out, ...rest });
 			}
 		};
 		const at = (lon: number, lat: number, east = 0, south = 0, up = 0) => {
@@ -467,6 +471,11 @@
 			return [wx, lift - height * 0.4, wz];
 		};
 		const h = height;
+		/* the mountain's god emerges from its golden top: the figure's feet a little sunk in the summit (Heewon, 2026-12-10) */
+		const top = (lon: number, lat: number): Vec3 => {
+			const [sx, sy] = summitAt(lon, lat);
+			return placed(sx, sy, -h * 0.045);
+		};
 		put('haemosu', at(126.5, 43.6, 0, 0, h * 2.4), { fly: true });
 		/* the river's father up the Amnok toward its spring on Taebek; his three daughters bathing downstream */
 		put('habek', at(127.55, 41.62));
@@ -474,7 +483,7 @@
 		put('yuhwa', at(125.4, 40.4, 0, h * 0.06));
 		put('wihye', at(125.4, 40.4, h * 0.34, -h * 0.02));
 		/* the bear woman on the mountain of the descent, a step down its south slope from the summit's name */
-		put('ungnyeo', at(128.0775, 42.0063, -h * 0.3, h * 0.2), { quiet: true });
+		put('ungnyeo', top(128.0775, 42.0063), { quiet: true, exact: true });
 		/* in Samhan the seas are wide enough for the kings to stand out in them; farther out, a god's width off the coast */
 		const off = scope === 'samhan' ? 0.25 : 0.7;
 		put('dragonking', wading(129.9, 37.2, h * off));
@@ -482,19 +491,19 @@
 		/* the giant who made Jeju, wading off its south-west shore so the island itself stays in view */
 		put('sulmun', wading(126.1, 33.22, 0));
 		/* Jeonggyeon Moju on Gayasan's summit, Sangwangbong */
-		put('jeonggyeon', at(128.1208, 35.8231), { quiet: true });
+		put('jeonggyeon', top(128.1208, 35.8231), { quiet: true, exact: true });
 		/*
 		 * (Heewon, 2026-12-09: a god on a named mountain needs no name of its own; `quiet` drops it.)
 		 * Each of the three goddesses on her own mountain (Samguk Sagi's three great rites: Narim in the
 		 * capital, Golhwa at Yeongcheon, Hyeollye toward Cheongdo); on the Ecumene, Narim alone for the three.
 		 */
 		if (scope === 'samhan') {
-			put('narim', at(129.2386, 35.8325), { scale: LOCAL, quiet: true });
-			put('golhwa', at(128.943, 35.958), { scale: LOCAL, quiet: true });
-			put('hyulle', at(128.78, 35.68), { scale: LOCAL, quiet: true });
+			put('narim', top(129.2386, 35.8325), { scale: LOCAL, quiet: true, exact: true });
+			put('golhwa', top(128.943, 35.958), { scale: LOCAL, quiet: true, exact: true });
+			put('hyulle', top(128.78, 35.68), { scale: LOCAL, quiet: true, exact: true });
 		} else put('narim', atPlace('steam_cavern'));
 		/* Talhae on Mt. Toham: buried there, he became the mountain's god, the god of the Eastern Peak (Samguk Yusa) */
-		put('talhae', at(129.3452, 35.8018), { scale: LOCAL, quiet: true });
+		put('talhae', top(129.3452, 35.8018), { scale: LOCAL, quiet: true, exact: true });
 		return { spots, height };
 	});
 	const anyGods = $derived(godSpots ?? earthGods);
@@ -554,8 +563,8 @@
 		{ id: 'mt_golhwa', en: 'Mt. Golhwa', rom: 'Golhwasan', ko: '골화', lon: 128.943, lat: 35.958, icon: 'landscape', rank: 2, mountain: true, wiki: 'golhwa' },
 		{ id: 'mt_hyulle', en: 'Mt. Hyullé', rom: 'Hyeollyesan', ko: '혈례', lon: 128.78, lat: 35.68, icon: 'landscape', rank: 2, mountain: true, wiki: 'hyulle' },
 		{ id: 'gayasan', en: 'Mt. Gaya', rom: 'Gayasan', ko: '가야산', lon: 128.1208, lat: 35.8231, icon: 'landscape', rank: 2, mountain: true, wiki: 'jeonggyeon' },
-		{ id: 'jirisan', en: 'Mt. Jiri', rom: 'Jirisan', ko: '지리산', lon: 127.7306, lat: 35.3369, icon: 'landscape', rank: 2, mountain: true,
-			subs: [{ id: 'cheonwangbong', en: 'Heavenly King Peak', ko: '천왕봉', lon: 127.7306, lat: 35.3369, mountain: true }] },
+		{ id: 'jirisan', en: 'Mt. Jiri', rom: 'Jirisan', ko: '지리산', lon: 127.7306, lat: 35.3369, icon: 'landscape', rank: 2, mountain: true, wiki: 'jirisan',
+			subs: [{ id: 'cheonwangbong', en: 'Heavenly King Peak', ko: '천왕봉', lon: 127.7306, lat: 35.3369, mountain: true, wiki: 'cheonwangbong' }] },
 		{ id: 'najeong', en: 'Vine Well', rom: 'Najeong', ko: '나정', lon: 129.2125, lat: 35.8158, icon: 'egg', rank: 3, wiki: 'hyukgose' },
 		{ id: 'alyoung_well', en: 'Alyoung Well', rom: 'Aryeongjeong', ko: '알영정', lon: 129.213, lat: 35.824, icon: 'water_drop', rank: 3, wiki: 'alyoung_well' },
 		{ id: 'gyerim', en: 'Rooster Forest', rom: 'Gyerim', ko: '계림', lon: 129.2192, lat: 35.834, icon: 'forest', rank: 3, wiki: 'alji' },
@@ -647,16 +656,18 @@
 	/** The god under the pointer, from the gods' own layer (their figures are tall, so they test their own). */
 	let godHover = $state<string | null>(null);
 	let hovOpen: (() => void) | undefined;
+	/** Where the hovered element stands (for the mark on the ground) and whether a click opens a wiki profile. */
+	let hovAt = $state.raw<Vec3 | null>(null);
+	let hovHas = $state(false);
 	type Hov = { key: string; at: Vec3; open?: () => void };
 	function hoverables(): Hov[] {
 		const out: Hov[] = [];
 		const wiki = (id: string | undefined | null) => (id && onwiki ? () => onwiki(id) : undefined);
 		for (const { p, at } of places) if (p.kind !== 'river') out.push({ key: p.id, at, open: () => openPlace(p) });
-		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: over(h.at, 1.1 * (h.signature ? 1.6 : 1.3)), open: wiki(hubWiki(h.id)) });
-		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: h.at, open: wiki(hubWiki(h.id)) });
-		for (const c of crafts) out.push({ key: `craft:${c.id}`, at: over(c.at, 0.6), open: wiki(craftWiki(c.id)) });
+		for (const h of hubs) out.push({ key: `hub:${h.id}`, at: over(h.at, 0.3), open: wiki(hubWiki(h.id)) });
+		for (const c of crafts) out.push({ key: `craft:${c.id}`, at: over(c.at, 0.35), open: wiki(craftWiki(c.id)) });
 		for (const f of farmNames) out.push({ key: `farm:${f.id}`, at: f.at, open: wiki(farmWiki(f.id)) });
-		for (const q of ports) out.push({ key: `port:${q.id}`, at: over(q.at, 0.4), open: wiki(q.placeId ?? portWiki(q.id)) });
+		for (const q of ports) out.push({ key: `port:${q.id}`, at: over(q.at, 0.3), open: wiki(q.placeId ?? portWiki(q.id)) });
 		for (const f of lineForts) out.push({ key: `lf:${f.id}`, at: f.at });
 		for (const h of holy) out.push({ key: h.id, at: h.at, open: wiki(h.wiki) });
 		for (const m of holyMarks) out.push({ key: m.key, at: m.at, open: wiki(m.wiki) });
@@ -673,6 +684,8 @@
 		}
 		hoverKey = best?.key ?? null;
 		hovOpen = best?.open;
+		hovHas = !!best?.open;
+		hovAt = best?.at ?? null;
 	}
 	$effect(() => {
 		const el = renderer.domElement;
@@ -690,6 +703,8 @@
 			pointer = null;
 			hoverKey = null;
 			hovOpen = undefined;
+			hovHas = false;
+			hovAt = null;
 		};
 		const press = (e: PointerEvent) => (down = [e.clientX, e.clientY]);
 		const release = (e: PointerEvent) => {
@@ -710,12 +725,94 @@
 			el.removeEventListener('pointerup', release);
 		};
 	});
+	/* the cursor says what the element is: a hand where a click opens its profile, a question mark where it can only be read, the map's own where nothing is under it */
 	$effect(() => {
-		el_cursor(!!(hoverKey && hovOpen) || !!godHover);
+		const c = godHover || (hoverKey && hovHas) ? 'pointer' : hoverKey ? 'help' : '';
+		renderer.domElement.style.cursor = c;
 	});
-	function el_cursor(on: boolean) {
-		renderer.domElement.style.cursor = on ? 'pointer' : '';
-	}
+	onDestroy(() => {
+		renderer.domElement.style.cursor = '';
+	});
+
+	/** The realm's name, for a card's small print. */
+	const SIDE_NAME: Record<string, { en: string; ko: string }> = {
+		silla: { en: 'Silla', ko: '신라' },
+		baekje: { en: 'Baekje', ko: '백제' },
+		goguryeo: { en: 'Goguryeo', ko: '고구려' },
+		gaya: { en: 'Gaya', ko: '가야' },
+		buyeo: { en: 'Buyeo', ko: '부여' },
+		dongye: { en: 'Dongye', ko: '동예' },
+		tamna: { en: 'Tamna', ko: '탐라' },
+		tang: { en: 'Tang', ko: '당' },
+		yamato: { en: 'Yamato', ko: '야마토' },
+		south: { en: 'the south', ko: '남쪽' }
+	};
+	const sideName = (side: string) => (SIDE_NAME[side] ? (ko ? SIDE_NAME[side].ko : SIDE_NAME[side].en) : side);
+	const yearFmt = (y: number) => (y < 0 ? `${-y} BCE` : `${y} CE`);
+	const yearSpan = (a: number, b: number) => (b >= 900 ? `${ko ? '' : 'from '}${yearFmt(a)}${ko ? '부터' : ''}` : `${yearFmt(a)} – ${yearFmt(b)}`);
+	/** A note cut at a sentence so it fits a card. */
+	const brief = (t: string, n = 250) => {
+		if (t.length <= n) return t;
+		const cut = t.slice(0, n);
+		const dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf('” '));
+		return dot > 110 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…';
+	};
+	const sureOf = (v: string | undefined): HoverCard['sure'] => (v === 'record' ? 'record' : v === 'approx' ? 'approx' : v === 'story' || v === 'invention' ? 'story' : undefined);
+	const names = (en: string, kr?: string) => (ko ? { title: kr || en, alt: kr ? en : undefined } : { title: en, alt: kr });
+	/** The holy sites' one-line stories (the legends are the Samguk Sagi's and Samguk Yusa's; the flame is the chronicle's own). */
+	const HOLY_LINES: Record<string, { en: string; ko: string; sure: HoverCard['sure'] }> = {
+		paektu: { en: 'The mountain of the descent: Hwanung came down beneath the sandalwood of Mt. Taebek, and from the bear-woman Dangun was born (Samguk Yusa). Heaven Lake fills its crater.', ko: '환웅이 태백산 신단수 아래로 내려왔고, 웅녀에게서 단군이 태어났다 (삼국유사). 천지가 분화구를 채운다.', sure: 'legend' },
+		jolbon: { en: 'Jumong’s first fortress, Holbon, on a cliff above the Hun river (Samguk Sagi).', ko: '주몽이 혼강 위 절벽에 세운 첫 성, 홀본 (삼국사기).', sure: 'record' },
+		mt_narim: { en: 'One of the three mountains whose goddesses guarded Silla; Narim’s rites were kept in the capital (Samguk Sagi).', ko: '신라를 지킨 세 산신의 산 가운데 하나, 나림 (삼국사기).', sure: 'record' },
+		mt_golhwa: { en: 'The second of the three goddesses’ mountains, at Yeongcheon (Samguk Sagi).', ko: '세 여신의 산 가운데 둘째, 영천의 골화 (삼국사기).', sure: 'record' },
+		mt_hyulle: { en: 'The third of the three goddesses’ mountains, toward Cheongdo; its place is the least sure.', ko: '세 여신의 산 가운데 셋째, 청도 쪽의 혈례. 위치는 가장 불확실하다.', sure: 'approx' },
+		gayasan: { en: 'Jeonggyeon Moju, the mountain’s goddess, bore the founders of two Gaya kingdoms, as the legend goes.', ko: '산신 정견모주가 두 가야 시조를 낳았다는 전설.', sure: 'legend' },
+		jirisan: { en: 'Silla’s Southern Peak in the state rites (Samguk Sagi); its top, Cheonwangbong, is 1,915 m.', ko: '국가 제사의 남악 (삼국사기). 최고봉 천왕봉은 1,915m.', sure: 'record' },
+		cheonwangbong: { en: 'The Heavenly King Peak, Jirisan’s summit at 1,915 m: the highest ground of the mainland’s south.', ko: '지리산의 정상, 1,915m. 남한 본토에서 가장 높은 곳.', sure: 'standing' },
+		najeong: { en: 'Where a white horse knelt over a great egg, and Hyeokgeose came out of it (Samguk Yusa).', ko: '흰 말이 큰 알 앞에 무릎 꿇고, 알에서 혁거세가 나왔다 (삼국유사).', sure: 'legend' },
+		alyoung_well: { en: 'The well where a dragon was said to have borne the girl who became Hyeokgeose’s queen.', ko: '용이 왕비가 될 아이를 낳았다는 우물.', sure: 'legend' },
+		gyerim: { en: 'The Rooster Forest, where Kim Alji was found in a golden box; Silla took its name for a time.', ko: '금궤에서 김알지가 나온 숲. 신라가 한때 이 이름을 썼다.', sure: 'legend' },
+		tohamsan: { en: 'Silla’s Eastern Peak in the state rites, where Talhae is buried, and the hill of Seokguram.', ko: '국가 제사의 동악. 탈해가 묻힌 곳이며 석굴암이 있다.', sure: 'record' },
+		yearning_stone: { en: 'The stone of the waiting wife, who watched the sea for her husband in Japan until she turned to stone (Samguk Yusa).', ko: '일본에 간 남편을 기다리다 돌이 된 아내의 돌 (삼국유사).', sure: 'legend' },
+		gujibong: { en: 'Turtle Peak, where six golden eggs came down from heaven; the first became Suro, king of Geumgwan Gaya (Samguk Yusa).', ko: '하늘에서 금빛 알 여섯이 내려오고, 첫째가 금관가야의 수로왕이 되었다 (삼국유사).', sure: 'legend' },
+		samseonghyeol: { en: 'The three pits from which Go, Yang and Bu rose out of the earth: the founders of Tamna.', ko: '고, 양, 부 세 사람이 솟아났다는 구멍, 탐라의 시조.', sure: 'legend' },
+		halla: { en: 'Jeju’s mountain, with White Deer Lake in its crater; Sulmun, the giant who made the island, is its legend.', ko: '정상에 백록담이 있는 제주의 산. 섬을 만든 설문대의 전설이 있다.', sure: 'legend' },
+		ilchulbong: { en: 'Sunrise Peak: a tuff cone left by an undersea eruption, rising straight from the sea on Jeju’s east shore.', ko: '제주 동쪽 바다에서 곧게 솟은 응회구, 일출봉.', sure: 'standing' },
+		momal_fire: { en: 'The Sacred Flame of Momal, the chronicle’s own place; its rock is invented.', ko: '모말의 성화. 이야기가 만든 장소다.', sure: 'story' }
+	};
+	const hoverCard = $derived.by((): HoverCard | null => {
+		const k = hoverKey;
+		if (!k || godHover) return null;
+		const opens = hovHas;
+		const hub = k.startsWith('hub:') ? hubs.find((x) => `hub:${x.id}` === k) : undefined;
+		if (hub) {
+			const r = RESOURCE[hub.kind];
+			return { ...names(hub.en, hub.ko), sub: `${ko ? r.ko : r.en} · ${ko ? '자원지' : 'resource source'}${hub.signature ? ' ★' : ''}`, sure: sureOf(hub.sure), color: r.color, body: brief(hub.note), foot: `${ko ? '산물' : 'Goods'}: ${ko ? r.goods.ko : r.goods.en} · ${sideName(hub.side)} · ${yearSpan(hub.from, hub.to)}`, opens };
+		}
+		const craft = k.startsWith('craft:') ? crafts.find((x) => `craft:${x.id}` === k) : undefined;
+		if (craft) return { ...names(craft.en, craft.ko), sub: ko ? '공방 · 왕실 작업장' : 'Crafting hub · royal workshop', sure: sureOf(craft.sure), color: craft.color, body: brief(craft.note), foot: `${ko ? '만든 것' : 'Made here'}: ${ko ? craft.makes.ko : craft.makes.en} · ${yearSpan(craft.from, craft.to)}`, opens };
+		const farm = k.startsWith('farm:') ? farmNames.find((x) => `farm:${x.id}` === k) : undefined;
+		if (farm) return { ...names(farm.en, farm.ko), sub: farm.great ? (ko ? '큰 평야 · 농경지' : 'Great plain · farmland') : ko ? '농경지' : 'Farmland', color: '#8cb85c', body: brief(farm.note), foot: `${sideName(farm.side)} · ${yearSpan(farm.from, farm.to)}`, opens };
+		const port = k.startsWith('port:') ? ports.find((x) => `port:${x.id}` === k) : undefined;
+		if (port) return { ...names(port.en, port.ko), sub: port.rank === 1 ? (ko ? '큰 항구' : 'Great harbour') : port.rank === 2 ? (ko ? '항구' : 'Harbour') : ko ? '포구' : 'Landing', sure: sureOf(port.sure), color: port.color, body: brief(port.note), foot: `${sideName(port.side)} · ${yearSpan(port.from, port.to)}`, opens };
+		const lf = k.startsWith('lf:') ? lineForts.find((x) => `lf:${x.id}` === k) : undefined;
+		if (lf) return { ...names(lf.en, lf.ko), sub: ko ? '방어선의 성' : 'Fort on a defence line', sure: sureOf(lf.sure), color: lf.color, body: brief(lf.note), opens };
+		const pass = k.startsWith('pass:') ? passes.find((x) => `pass:${x.id}` === k) : undefined;
+		if (pass) return { ...names(pass.en, pass.ko), sub: ko ? '요충지' : 'Strategic ground', sure: sureOf(pass.sure), body: brief(pass.note), foot: pass.warned ? `${ko ? '경고' : 'Warned'}: ${pass.warned}` : undefined, opens };
+		const mark = holyMarks.find((x) => x.key === k);
+		if (mark) {
+			const line = HOLY_LINES[mark.id] ?? HOLY_LINES[mark.wiki ?? ''];
+			return { ...names(mark.en, mark.ko), sub: ko ? '성지의 한 곳' : 'Part of a holy site', color: '#f2b632', sure: line?.sure, body: line ? (ko ? line.ko : line.en) : undefined, opens };
+		}
+		const site = holy.find((x) => x.id === k);
+		if (site) {
+			const line = HOLY_LINES[site.id];
+			return { ...names(site.en, site.ko), sub: site.mountain ? (ko ? '성스러운 산' : 'Holy mountain') : site.flame ? (ko ? '성화' : 'Sacred flame') : ko ? '성지' : 'Holy site', color: '#f2b632', sure: line?.sure, body: line ? (ko ? line.ko : line.en) : undefined, opens };
+		}
+		const pl = places.find((x) => x.p.id === k);
+		if (pl) return { ...names(pl.p.name, pl.p.korean), sub: `${pl.p.kind} · ${sideName(pl.p.side)}`, body: brief(pl.p.blurb), opens };
+		return null;
+	});
 
 	/* the search's pick: project the point as the view now stands and ask the stage to centre it, then once more when the camera has arrived (a tilted 3D view is not linear) */
 	let seekDone = 0;
@@ -1380,6 +1477,23 @@
 		}
 		return moved ? [x, untrack(() => standOn(x, z)), z] : at;
 	}
+	/** A sign never stands on a holy site (Heewon, 2026-12-10): pushed out, away from the site, to `margin` from it. */
+	function clearOfHoly(at: Vec3, margin: number): Vec3 {
+		let [x, , z] = at;
+		let moved = false;
+		for (const h of HOLY) {
+			const [hx, hz] = toMapWorld(...cosmosProject(h.lon, h.lat));
+			const dx = x - hx;
+			const dz = z - hz;
+			const d = Math.hypot(dx, dz);
+			if (d >= margin) continue;
+			const [ux, uz] = d > 1e-6 ? [dx / d, dz / d] : [0.7071, 0.7071];
+			x = hx + ux * margin;
+			z = hz + uz * margin;
+			moved = true;
+		}
+		return moved ? [x, untrack(() => standOn(x, z)), z] : at;
+	}
 	const econAt = (lon: number, lat: number): Vec3 => {
 		const [sx, sy] = cosmosProject(lon, lat);
 		const [wx, wz] = toMapWorld(sx, sy);
@@ -1389,7 +1503,7 @@
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: clearOfSites(econAt(h.lon, h.lat), econSize * 1.4), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
+		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: clearOfHoly(clearOfSites(econAt(h.lon, h.lat), econSize * 1.4), econSize * 1.7), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
 	});
 	/** Crafting hubs: the royal workshops the raw goods flow to. */
 	const crafts = $derived.by(() => {
@@ -1397,39 +1511,6 @@
 		void closeOn;
 		setFishEye(fish);
 		return CRAFTS.filter((c) => year >= c.from && year <= c.to).map((c) => ({ ...c, at: clearOfSites(econAt(c.lon, c.lat), econSize * 1.4), color: PORT_SAIL[c.side] }));
-	});
-	/**
-	 * Each resource's flow to a workshop: whoever holds the hub's ground this year sends it to that realm's
-	 * nearest workshop (so Gaya's iron runs to Surabol once Silla holds Gimhae). A thin moving line.
-	 */
-	const flows = $derived.by(() => {
-		if (!crafts.length) return [];
-		setFishEye(fish);
-		const out: { key: string; pts: Vec3[]; color: string }[] = [];
-		for (const h of hubs) {
-			const holder = holderOfPoint(...project(h.lon, h.lat), year) ?? h.side;
-			let best: (typeof crafts)[number] | null = null;
-			let bd = Infinity;
-			for (const c of crafts) {
-				if (c.side !== holder) continue;
-				const d = Math.hypot(c.lon - h.lon, c.lat - h.lat);
-				if (d < bd) (bd = d), (best = c);
-			}
-			if (!best || bd < 0.02) continue;
-			/* an arc through the air from the floating sign down to the workshop (Heewon, 2026-12-09), high as a share of its length */
-			const [a, b] = [h.at, best.at];
-			const top = a[1] + econSize * 1.1 * (h.signature ? 1.6 : 1.3);
-			const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
-			const N = 32;
-			const pts: Vec3[] = [];
-			for (let i = 0; i <= N; i++) {
-				const t = i / N;
-				const base = top + (b[1] + econSize * 0.6 - top) * t;
-				pts.push([a[0] + (b[0] - a[0]) * t, base + Math.sin(Math.PI * t) * span * 0.28, a[2] + (b[2] - a[2]) * t]);
-			}
-			out.push({ key: `${h.id}>${best.id}`, pts, color: h.color });
-		}
-		return out;
 	});
 	/** The great farmlands, tinted on the ground with Resources on: Baekje's south-western plains above all. */
 	const farms = $derived.by(() => {
@@ -1444,6 +1525,13 @@
 			})
 		);
 	});
+	/**
+	 * The ground each resource stands on (Heewon, 2026-12-10: features of the landscape, not tokens): a
+	 * stain round an ore outcrop, a pasture, a hemp field, a wood, drawn on the relief by MapAreas.
+	 */
+	const HUB_TINT = { iron: 'ore-iron', gold: 'ore-gold', bronze: 'ore-copper', horse: 'pasture', hemp: 'hempfield', clay: 'kilnground', stone: 'quarry', citrus: 'orchard', timber: 'woods', fur: 'tundra' } as const;
+	const HUB_REACH = { iron: 1.1, gold: 1.1, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
+	const hubAreas = $derived(hubs.map((h) => ({ key: `hubarea:${h.id}`, c: [h.at[0], h.at[2]] as [number, number], r: econSize * HUB_REACH[h.kind] * (h.signature ? 0.7 : 0.6) * 1.2, tint: HUB_TINT[h.kind] })));
 	/** Each farmland's name, on its first disc: a wheat-gold pill. */
 	const farmNames = $derived.by(() => {
 		if (!farms.length) return [];
@@ -1457,7 +1545,7 @@
 		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
 	const econSize = $derived(fitWidth * 0.032 * holdK);
-	/** The resources speak by their floating models; their names come only once the view is close. */
+	/** The resources speak by the outcrop, field or wood they stand in; their names come only once the view is close. */
 	const hubNames = $derived(kit.zoom.k > 3.5);
 	/** A label over its sign: the sign's height above the ground. */
 	const over = (at: Vec3, k: number): Vec3 => [at[0], at[1] + econSize * k, at[2]];
@@ -1659,36 +1747,46 @@
 	});
 
 	/**
-	 * Gold lights over the mountains where a god lives: on the Gods view, over the peak itself (the
-	 * three goddesses' hills each their own). Higher than the summit by a share of the frame that
-	 * shrinks as the view comes in, so the light stays near its peak.
+	 * The gold crowns of the mountains where a god lives (Heewon, 2026-12-10: the golden tops more
+	 * pronounced and glowing, the god emerging directly from the top). The crown sits on the relief's own
+	 * highest ground near the listed summit, and the god stands in it (`earthGods`). The old gold ring on
+	 * the slopes is gone: the summit itself is the mark.
 	 */
 	const GOD_PEAKS = new Set(['paektu', 'gayasan', 'halla', 'tohamsan', 'mt_narim', 'mt_golhwa', 'mt_hyulle']);
-	const peakLift = $derived(fitWidth * 0.012 * (1 / Math.max(1, kit.zoom.k)) ** 0.7);
+	/** The top of a mountain, in sheet units: the highest drawn ground within a few hundredths of a degree of its listed point (the survey summit and the relief's own are not always the same cell). */
+	function summitAt(lon: number, lat: number, reach = 0.05): [number, number] {
+		let best = cosmosProject(lon, lat);
+		let bh = groundAt(best[0], best[1]);
+		for (let i = -4; i <= 4; i++)
+			for (let j = -4; j <= 4; j++) {
+				const q = cosmosProject(lon + (i * reach) / 4, lat + (j * reach) / 4);
+				const h = groundAt(q[0], q[1]);
+				if (h > bh + 1e-6) (bh = h), (best = q);
+			}
+		return best;
+	}
+	/** A god's size on the ground, a share of the frame, coming in close shrinking as the gods do. */
+	const godNear = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.8);
+	const peakCap = $derived(fitWidth * 0.0105 * godNear);
 	const godPeaks = $derived.by(() => {
 		if (!holy.length || modernOn) return [];
+		setFishEye(fish);
 		const out: { key: string; at: Vec3 }[] = [];
 		for (const h of holy) {
-			if (GOD_PEAKS.has(h.id)) out.push({ key: h.id, at: [h.at[0], h.at[1] + peakLift, h.at[2]] });
-			for (const s of h.subs ?? []) if (GOD_PEAKS.has(s.id)) out.push({ key: s.id, at: geoAt(s.lon, s.lat, peakLift) });
+			if (!GOD_PEAKS.has(h.id)) continue;
+			const [sx, sy] = summitAt(h.lon, h.lat);
+			out.push({ key: h.id, at: placed(sx, sy, 0) });
 		}
 		return out;
 	});
 
-	/**
-	 * The holy mountain itself marked on the land (Heewon, 2026-12-09: which mountain in the relief is the
-	 * gods'): a gold ring laid on the ground round each god's mountain, its summit inside, so the peak in
-	 * the topography reads as the holy one, not only the light above it. Mt. Taebek's ring is the widest.
-	 */
-	/* in degrees of latitude: wide enough to clear the god who stands on the summit; Narim and Toham, near neighbours, narrower */
-	const RING_DEG: Record<string, number> = { paektu: 0.22, halla: 0.12, mt_narim: 0.055, tohamsan: 0.055 };
-	const holyRings = $derived.by(() => {
-		if (!holy.length || modernOn || !layersOn) return [];
-		void closeOn;
-		return holy
-			.filter((h) => GOD_PEAKS.has(h.id))
-			.map((h) => ({ id: h.id, pts: alongGround(ringLine([h.lon, h.lat], RING_DEG[h.id] ?? 0.09, 64), fitWidth * 0.0008, false) }));
+	/** The mark laid on the ground under a hovered element, for those that do not lift and glow on their own (the signs, workshops and harbours do). */
+	const markAt = $derived.by((): Vec3 | null => {
+		const k = hoverKey;
+		if (!k || godHover || !hovAt || /^(hub|craft|port):/.test(k)) return null;
+		return [hovAt[0], untrack(() => areaGround(hovAt![0], hovAt![2])) + econSize * 0.04, hovAt[2]];
 	});
+	const markR = $derived(hoverKey?.startsWith('farm:') ? econSize * 1.8 : hoverKey && GOD_PEAKS.has(hoverKey) ? peakCap * 3.2 : econSize * 0.8);
 
 	/** Sheet units across the fitted frame. Smaller as the reader zooms in. */
 	const span = $derived(cameraBox(scope, beginning).w / Math.max(kit.zoom.k, 0.001));
@@ -2149,26 +2247,20 @@
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
 {/if}
-{#if farms.length}
-	<MapAreas areas={farms} ground={areaGround} up={fitWidth * 0.0005} />
+{#if farms.length || hubAreas.length}
+	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} />
 {/if}
-{#each flows as f (f.key)}
-	<!-- like the sea roads: a soft halo, a bright thread, and pulses running from the source to the workshop -->
-	<MapLine points={f.pts} radius={lineW(0.006)} color={f.color} opacity={kit.palette.light ? 0.45 : 0.22} glow additive={!kit.palette.light} />
-	<MapLine points={f.pts} radius={lineW(0.0017)} color={kit.palette.light ? shadeHex(f.color, -0.3) : f.color} opacity={0.85} glow />
-	<MapLine points={f.pts} radius={lineW(0.0028)} color={kit.palette.light ? shadeHex(f.color, -0.12) : shadeHex(f.color, 0.35)} dash={lineW(0.09)} duty={0.25} flow={1.2} glow additive={!kit.palette.light} />
-{/each}
 {#if hubs.length || ports.length || crafts.length}
-	<MapEconomy {hubs} {ports} {crafts} size={econSize} />
+	<MapEconomy {hubs} {ports} {crafts} size={econSize} ground={areaGround} hover={hoverKey} light={kit.palette.light} />
 {/if}
 {#each farmNames as f (f.id)}
 	<KitLabel at={f.at} tone="note" size="xs" moveDelay={0} show={(labels && (f.great || closeLabels) && room.has(`farm:${f.id}`)) || hoverKey === `farm:${f.id}`} title={`${ko ? f.ko : f.en}\n\n${f.note}`}>
-		<span class="farm-name" class:great={f.great} class:hanbat={f.id === 'hanbat'}><span class="material-symbols-outlined" aria-hidden="true">grass</span>{ko ? f.ko : f.en}{#if f.id === 'hanbat'}<small>{ko ? '큰 밭' : 'the big field'}</small>{/if}</span>
+		<span class="farm-name" class:great={f.great} class:hanbat={f.id === 'hanbat'} class:hot={hoverKey === `farm:${f.id}`}><span class="material-symbols-outlined" aria-hidden="true">grass</span>{ko ? f.ko : f.en}{#if f.id === 'hanbat'}<small>{ko ? '큰 밭' : 'the big field'}</small>{/if}</span>
 	</KitLabel>
 {/each}
 {#each crafts as c (c.id)}
 	<KitLabel at={c.at} drop tone="note" size="xs" moveDelay={0} show={(labels && room.has(`craft:${c.id}`)) || hoverKey === `craft:${c.id}`} title={`${ko ? c.ko : c.en}\n\n${ko ? c.makes.ko : c.makes.en}\n\n${c.note}`}>
-		<span class="craft-chip" style:--hc={c.color}><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
+		<span class="craft-chip" class:hot={hoverKey === `craft:${c.id}`} style:--hc={c.color}><span class="material-symbols-outlined" aria-hidden="true">construction</span>{ko ? c.ko : c.en}</span>
 	</KitLabel>
 {/each}
 {#each ports as p (p.id)}
@@ -2181,13 +2273,13 @@
 		title={`${ko ? p.ko : p.en}\n\n${p.note}`}
 		onclick={p.placeId && onwiki ? () => onwiki(p.placeId!) : undefined}
 	>
-		<span class="port-chip rank{p.rank}" style:--pc={p.color}><i></i>{ko ? p.ko : p.en}</span>
+		<span class="port-chip rank{p.rank}" class:hot={hoverKey === `port:${p.id}`} style:--pc={p.color}><i></i>{ko ? p.ko : p.en}</span>
 	</KitLabel>
 {/each}
 {#each hubs as h (h.id)}
-	<!-- a pill under the floating sign, never over it: the source's name alone, in its resource's colour (Heewon, 2026-12-09) -->
+	<!-- a pill under the sign, never over it: the source's name alone, in its resource's colour (Heewon, 2026-12-09) -->
 	<KitLabel at={h.at} drop tone="note" size="xs" moveDelay={0} show={(labels && hubNames && room.has(`hub:${h.id}`)) || hoverKey === `hub:${h.id}`} title={`${ko ? h.ko : h.en} · ${ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}\n\n${h.note}`}>
-		<span class="hub-chip" class:signature={h.signature} style:--hc={h.color}><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star">★</b>{/if}</span>
+		<span class="hub-chip" class:signature={h.signature} class:hot={hoverKey === `hub:${h.id}`} style:--hc={h.color}><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star">★</b>{/if}</span>
 	</KitLabel>
 {/each}
 {#if forts.length || lineForts.length}
@@ -2480,13 +2572,10 @@
 {/each}
 
 {#if godPeaks.length}
-	<PeakGlow peaks={godPeaks} size={0.05} />
+	<PeakGlow peaks={godPeaks} size={0.075} cap={peakCap} />
 {/if}
-{#each holyRings as r (r.id)}
-	<!-- the god's mountain: a gold ring on its slopes, a soft glow under a bright line -->
-	<MapLine points={r.pts} radius={lineW(0.006)} color="#ffcf5a" opacity={0.45} glow additive={!kit.palette.light} />
-	<MapLine points={r.pts} radius={lineW(0.0016)} color="#f2b632" edge="#3a2400" />
-{/each}
+<HoverMark at={markAt} radius={markR} />
+<MapHoverCard card={hoverCard} {pointer} {ko} />
 
 {#if select}
 	<StageSites
@@ -3072,7 +3161,25 @@
 		font-weight: 600;
 		opacity: 0.92;
 	}
-	/* Economic, resources: a pill in the resource's own colour, its hex mark, the source's name */
+	/* a hovered sign's pill rises, brightens and glows in its own colour; the 3D mark under it does the same on the ground (Heewon, 2026-12-10) */
+	.hub-chip,
+	.craft-chip,
+	.port-chip,
+	.farm-name {
+		transition:
+			transform 160ms var(--ease, ease),
+			box-shadow 160ms ease,
+			filter 160ms ease;
+	}
+	.hub-chip.hot,
+	.craft-chip.hot,
+	.port-chip.hot,
+	.farm-name.hot {
+		transform: translateY(-2px) scale(1.12);
+		filter: brightness(1.18) saturate(1.1);
+		box-shadow: 0 0 0 2px #ffe08a, 0 0 14px #ffd76acc, 0 3px 8px #000a;
+	}
+	/* Economic, resources: a pill in the resource's own colour, its mark, the source's name */
 	.hub-chip {
 		display: inline-flex;
 		align-items: center;
@@ -3092,7 +3199,7 @@
 			width: 0.8em;
 			height: 0.8em;
 			background: color-mix(in srgb, var(--hc) 40%, #fff);
-			clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+			clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 		}
 	}
 	.hub-chip.signature {

@@ -262,7 +262,7 @@
 		for (const p of PORTS)
 			out.push({ key: `port:${p.id}`, en: p.en, ko: p.ko, kind: { en: 'Port', ko: '항구', icon: 'anchor' }, lon: p.lon, lat: p.lat, k: 9, then: () => (economic.ports = true) });
 		for (const h of HUBS)
-			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'hexagon' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
+			out.push({ key: `hub:${h.id}`, en: h.en, ko: h.ko, also: [RESOURCE[h.kind].en], kind: { en: RESOURCE[h.kind].en, ko: RESOURCE[h.kind].ko, icon: 'diamond' }, color: RESOURCE[h.kind].color, lon: h.lon, lat: h.lat, k: 9, then: () => (economic.hubs = true) });
 		for (const f of FARMLANDS)
 			out.push({ key: `farm:${f.id}`, en: f.en, ko: f.ko, also: f.id === 'hanbat' ? ['Daejeon', '대전', '大田', 'big field'] : ['fields', 'farmland'], kind: { en: 'Farmland', ko: '들', icon: 'grass' }, color: '#f2c94c', lon: f.discs[0][0], lat: f.discs[0][1], k: 9, then: () => (economic.hubs = true) });
 		for (const c of CRAFTS)
@@ -413,7 +413,7 @@
 			const p = out.economic;
 			p.push({ id: 'ports', en: 'Ports', ko: '항구', icon: 'anchor', on: economic.ports, flip: () => (economic.ports = !economic.ports) });
 			p.push({ id: 'routes', en: 'Trade routes', ko: '교역로', icon: 'route', on: economic.routes, flip: () => (economic.routes = !economic.routes) });
-			p.push({ id: 'hubs', en: 'Resources', ko: '자원', icon: 'hexagon', on: economic.hubs, flip: () => (economic.hubs = !economic.hubs) });
+			p.push({ id: 'hubs', en: 'Resources', ko: '자원', icon: 'diamond', on: economic.hubs, flip: () => (economic.hubs = !economic.hubs) });
 		}
 		if (typeOn.myth && scope === 'cosmos' && godsHere) {
 			out.myth.push({ id: 'myth', en: 'Myth', ko: '신화', icon: 'auto_stories', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });

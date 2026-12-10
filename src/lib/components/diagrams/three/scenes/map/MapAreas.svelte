@@ -9,7 +9,7 @@
 	import { BufferAttribute, BufferGeometry, Color, DoubleSide, ShaderMaterial } from 'three';
 	import { onDestroy } from 'svelte';
 
-	type Tint = 'battle' | 'marsh' | 'ford' | 'shore' | 'farm' | 'farmgreat';
+	type Tint = 'battle' | 'marsh' | 'ford' | 'shore' | 'farm' | 'farmgreat' | 'ore-iron' | 'ore-gold' | 'ore-copper' | 'pasture' | 'hempfield' | 'kilnground' | 'quarry' | 'orchard' | 'woods' | 'tundra';
 	let {
 		areas,
 		strips = [],
@@ -28,7 +28,7 @@
 
 	const { invalidate } = useThrelte();
 
-	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number; wobble?: number }> = {
+	const LOOK: Record<Tint, { color: string; alpha: number; hatch: number; wobble?: number; plots?: number }> = {
 		battle: { color: '#9a2414', alpha: 0.5, hatch: 1 },
 		marsh: { color: '#6b7a2c', alpha: 0.45, hatch: 0.5 },
 		ford: { color: '#2aa3c8', alpha: 0.45, hatch: 0 },
@@ -36,8 +36,19 @@
 		/* the great farmlands: ripe-field gold, ruled in rows */
 		/* the green the land cover already paints on Manchuria's and Siberia's grass and fields (Heewon, 2026-12-09:
 		   "let's just use that for the plains"), no ruling; an uneven rim, so a plain is a plain and not a coin */
-		farm: { color: '#8cb85c', alpha: 0.62, hatch: 0, wobble: 1 },
-		farmgreat: { color: '#7fae4e', alpha: 0.8, hatch: 0, wobble: 1 }
+		farm: { color: '#8cb85c', alpha: 0.74, hatch: 0, wobble: 1, plots: 1 },
+		farmgreat: { color: '#7fae4e', alpha: 0.86, hatch: 0, wobble: 1, plots: 1 },
+		/* the ground a resource stands on (Heewon, 2026-12-10: features of the landscape, not tokens): a stain of its own colour round the outcrop, field or wood */
+		'ore-iron': { color: '#4a535e', alpha: 0.62, hatch: 0, wobble: 1 },
+		'ore-gold': { color: '#d9a92f', alpha: 0.55, hatch: 0, wobble: 1 },
+		'ore-copper': { color: '#5f9a82', alpha: 0.55, hatch: 0, wobble: 1 },
+		pasture: { color: '#98bf5c', alpha: 0.62, hatch: 0, wobble: 1 },
+		hempfield: { color: '#79a64a', alpha: 0.62, hatch: 0, wobble: 1 },
+		kilnground: { color: '#a9623c', alpha: 0.5, hatch: 0, wobble: 1 },
+		quarry: { color: '#b3b8be', alpha: 0.55, hatch: 0, wobble: 1 },
+		orchard: { color: '#6fa84a', alpha: 0.58, hatch: 0, wobble: 1 },
+		woods: { color: '#1f4a2c', alpha: 0.7, hatch: 0, wobble: 1 },
+		tundra: { color: '#c9d3d8', alpha: 0.5, hatch: 0, wobble: 1 }
 	};
 
 	const mats = new Map<Tint, ShaderMaterial>();
@@ -46,7 +57,7 @@
 		if (m) return m;
 		const look = LOOK[t];
 		m = new ShaderMaterial({
-			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch }, wobble: { value: look.wobble ?? 0 } },
+			uniforms: { color: { value: new Color(look.color) }, alpha: { value: look.alpha }, hatch: { value: look.hatch }, wobble: { value: look.wobble ?? 0 }, plots: { value: look.plots ?? 0 } },
 			vertexShader: /* glsl */ `
 				attribute float rr;
 				attribute vec2 flat2;
@@ -66,21 +77,36 @@
 				uniform float alpha;
 				uniform float hatch;
 				uniform float wobble;
+				uniform float plots;
 				varying float vSeed;
 				varying float vR;
 				varying vec2 vFlat;
+				float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 				void main() {
 					/* an uneven rim: the disc's edge pulled in and out round its angle */
-					float a = atan(vFlat.y, vFlat.x);
-					float rim = 1.0 - wobble * (0.2 + 0.12 * sin(3.0 * a + vSeed) + 0.08 * sin(5.0 * a + 2.3 * vSeed) + 0.05 * sin(9.0 * a + vSeed * 0.7));
+					float th = atan(vFlat.y, vFlat.x);
+					float rim = 1.0 - wobble * (0.2 + 0.12 * sin(3.0 * th + vSeed) + 0.08 * sin(5.0 * th + 2.3 * vSeed) + 0.05 * sin(9.0 * th + vSeed * 0.7));
 					float r = vR / rim;
 					if (r > 1.0) discard;
 					float body = 1.0 - smoothstep(0.55, 1.0, r);
 					float edge = (smoothstep(0.78, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r))) * (1.0 - wobble);
 					/* diagonal hatching, a fixed count across the disc */
 					float h = step(0.62, fract((vFlat.x + vFlat.y) * 7.0)) * hatch;
-					float a = alpha * (body * (0.75 + 0.25 * h) + edge * 0.6);
-					gl_FragColor = vec4(mix(color, color * 0.55, h * 0.6), a);
+					float op = alpha * (body * (0.75 + 0.25 * h) + edge * 0.6);
+					vec3 tint = mix(color, color * 0.55, h * 0.6);
+					if (plots > 0.5) {
+						/* a patchwork of paddies and dry fields: plots of green, young rice, ripe gold and wet teal, ridged, ploughed in rows */
+						float ang = vSeed * 0.5;
+						vec2 p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * vFlat * 6.5;
+						vec2 id = floor(p);
+						vec2 f = fract(p);
+						float hh = hash(id + floor(vSeed * 13.0));
+						vec3 pc = hh < 0.3 ? vec3(0.30, 0.50, 0.17) : hh < 0.55 ? vec3(0.46, 0.62, 0.20) : hh < 0.78 ? vec3(0.64, 0.58, 0.18) : vec3(0.20, 0.42, 0.34);
+						float rows = 0.88 + 0.12 * sin((hh < 0.5 ? f.x : f.y) * 40.0);
+						float ridge = max(max(step(f.x, 0.07), step(0.93, f.x)), max(step(f.y, 0.07), step(0.93, f.y)));
+						tint = mix(pc * rows, vec3(0.20, 0.27, 0.12), ridge * 0.8);
+					}
+					gl_FragColor = vec4(tint, op);
 				}
 			`,
 			transparent: true,

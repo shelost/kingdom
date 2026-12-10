@@ -1,34 +1,48 @@
 <script lang="ts">
 	/**
-	 * The Economic layer's signs in 3D. Each resource hub is a small hex tile in its resource's colour
-	 * with a model on it: a stack of iron ingots, a Silla gold crown, a log pile, haystacks, a horse,
-	 * bolts of hemp cloth, a climbing kiln with its jars. Each port is a stone quay with a ship at it,
-	 * its sail in the colour of the realm that keeps it; the great harbours stand larger, on a gold ring.
+	 * The Economic layer's signs in 3D. A resource is a feature of the landscape, not a token floating over
+	 * it (Heewon, 2026-12-10): an iron outcrop on its mountain with bars standing out of the rock, a gold
+	 * outcrop with its ingots, a copper bed, a herd on its pasture, a hemp field, a climbing kiln, a
+	 * quarry, an orange grove, a log camp in dense woods. They stand small and low on the ground, their foot
+	 * sunk into the slope (`economyModels.ts`). The great farmlands are fields, not hubs, and are drawn by
+	 * `MapAreas`. Each port is a stone quay with a ship at it, its sail in the colour of the realm that
+	 * keeps it; the great harbours stand larger, on a gold ring. The royal workshop is a hall with its
+	 * furnace lit.
 	 *
-	 * Signs, like the forts and the gods: far larger than any real works, shrinking on the ground as the
-	 * view comes in. One shared geometry per kind, a handful of meshes in all.
+	 * Signs, like the forts and the gods: larger than any real works, shrinking on the ground as the view
+	 * comes in. One shared geometry per kind, a handful of meshes in all.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { ambientBeat } from './ambient';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
 	import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+	import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 	import type { Vec3 } from '../../kit.svelte';
 	import { RESOURCE, type ResourceKind } from '$lib/economy';
+	import { buildFeature, woodTrees, type Feature } from './economyModels';
 
 	let {
 		hubs,
 		ports,
 		crafts = [],
-		size
+		size,
+		ground,
+		hover = null,
+		light = true
 	}: {
-		/** `signature`: the realm's own resource, larger and gold-rimmed. */
+		/** `signature`: the realm's own resource, a little larger. */
 		hubs: { id: string; kind: ResourceKind; at: Vec3; signature?: boolean }[];
 		ports: { id: string; at: Vec3; rank: 1 | 2 | 3; color: string }[];
 		/** Crafting hubs: a workshop hall with its furnace lit, in the realm's colour. */
 		crafts?: { id: string; at: Vec3; color: string }[];
-		/** World radius of a hub's tile; a great port's quay is a little larger. */
+		/** World radius of a sign; a great port's quay is a little larger. */
 		size: number;
+		/** World height of the drawn ground at a world x, z (the woods' trees stand on it). */
+		ground: (wx: number, wz: number) => number;
+		/** The map's hovered element (`hub:<id>`, `craft:<id>`, `port:<id>`): it lifts a little and glows. */
+		hover?: string | null;
+		light?: boolean;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -56,20 +70,6 @@
 		g.translate(x, y, z);
 		return g;
 	};
-	/** A log or a bolt lying down along x. */
-	const lying = (r: number, len: number, x: number, y: number, z: number, ry = 0) => {
-		const g = new THREE.CylinderGeometry(r, r, len, 10);
-		g.rotateZ(Math.PI / 2);
-		if (ry) g.rotateY(ry);
-		g.translate(x, y, z);
-		return g;
-	};
-	const ball = (r: number, x: number, y: number, z: number, sy = 1) => {
-		const g = new THREE.SphereGeometry(r, 10, 8);
-		g.scale(1, sy, 1);
-		g.translate(x, y, z);
-		return g;
-	};
 	const merged = (parts: THREE.BufferGeometry[]) => {
 		const g = mergeGeometries(parts)!;
 		parts.forEach((p) => p.dispose());
@@ -78,185 +78,6 @@
 	};
 	const mix = (a: string, b: string, t: number) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 
-	/** The hex tile under every hub, in its resource's colour with a darker rim. Its top is at y = 0.12. */
-	function tile(color: string): THREE.BufferGeometry[] {
-		return [paint(cyl(1.06, 1.1, 0.08, 0, 0.04, 0, 6), mix(color, '#1b160f', 0.55)), paint(cyl(1, 1, 0.06, 0, 0.09, 0, 6), mix(color, '#f6efe0', 0.35))];
-	}
-	const T0 = 0.12;
-
-	const MODELS: Partial<Record<ResourceKind, () => THREE.BufferGeometry[]>> & Record<'iron' | 'gold' | 'timber' | 'grain' | 'horse' | 'hemp' | 'clay', () => THREE.BufferGeometry[]> = {
-		/* three courses of iron ingots (cheoljeong), crossed, beside a squat furnace */
-		iron: () => {
-			const bar = '#5d666f';
-			const hi = '#8a949e';
-			const out: THREE.BufferGeometry[] = [];
-			for (let k = 0; k < 3; k++) {
-				const ry = k % 2 ? Math.PI / 2 : 0;
-				for (const o of [-0.13, 0.13]) {
-					const [x, z] = ry ? [o, 0] : [0, o];
-					out.push(paint(box(0.62, 0.09, 0.2, x - 0.18, T0 + 0.05 + k * 0.1, z, ry), k === 2 ? hi : bar));
-				}
-			}
-			out.push(paint(cyl(0.16, 0.22, 0.5, 0.42, T0 + 0.25, -0.1, 8), '#6e4a34'));
-			out.push(paint(cyl(0.1, 0.1, 0.06, 0.42, T0 + 0.52, -0.1, 8), '#e8742c'));
-			return out;
-		},
-		/* a Silla gold crown: the band, three tree-shaped uprights and two antlers, jade commas hanging */
-		gold: () => {
-			const gold = '#e6b93a';
-			const out: THREE.BufferGeometry[] = [];
-			const band = new THREE.CylinderGeometry(0.34, 0.34, 0.12, 20, 1, true);
-			band.translate(0, T0 + 0.1, 0);
-			out.push(paint(band, gold));
-			for (let k = 0; k < 3; k++) {
-				const a = (k / 3) * Math.PI * 2 + Math.PI / 2;
-				const [x, z] = [Math.cos(a) * 0.34, Math.sin(a) * 0.34];
-				out.push(paint(box(0.05, 0.5, 0.02, x, T0 + 0.4, z, -a), gold));
-				for (const h of [0.3, 0.42, 0.54]) out.push(paint(box(0.18, 0.035, 0.02, x, T0 + h, z, -a), gold));
-			}
-			for (const a of [Math.PI / 6, (5 * Math.PI) / 6]) {
-				const [x, z] = [Math.cos(a + Math.PI) * 0.34, Math.sin(a + Math.PI) * 0.34];
-				out.push(paint(box(0.04, 0.4, 0.02, x, T0 + 0.34, z, -a, 0.25), gold));
-			}
-			for (let k = 0; k < 6; k++) {
-				const a = (k / 6) * Math.PI * 2;
-				out.push(paint(ball(0.04, Math.cos(a) * 0.36, T0 + 0.02, Math.sin(a) * 0.36), '#3e9a6a'));
-			}
-			return out;
-		},
-		/* a pile of logs and a pine behind it */
-		timber: () => {
-			const bark = '#7a5232';
-			const out: THREE.BufferGeometry[] = [];
-			for (const [z, y] of [
-				[-0.12, 0.11],
-				[0.12, 0.11],
-				[0, 0.3]
-			])
-				out.push(paint(lying(0.11, 0.8, -0.05, T0 + y, z), bark));
-			for (const [z, y] of [
-				[-0.12, 0.11],
-				[0.12, 0.11],
-				[0, 0.3]
-			])
-				out.push(paint(lying(0.085, 0.02, 0.36, T0 + y, z), '#d8b384'));
-			out.push(paint(cyl(0.04, 0.04, 0.2, -0.45, T0 + 0.1, -0.4, 6), '#5a3c22'));
-			out.push(paint(cyl(0, 0.26, 0.6, -0.45, T0 + 0.48, -0.4, 7), '#2f5e3a'));
-			return out;
-		},
-		/* two haystacks of rice straw on the field */
-		grain: () => {
-			const straw = '#d9b648';
-			const out: THREE.BufferGeometry[] = [];
-			for (const [x, z, s] of [
-				[-0.22, 0.05, 1],
-				[0.3, -0.15, 0.75]
-			]) {
-				out.push(paint(cyl(0.26 * s, 0.3 * s, 0.32 * s, x, T0 + 0.16 * s, z, 10), straw));
-				out.push(paint(cyl(0, 0.3 * s, 0.34 * s, x, T0 + 0.49 * s, z, 10), mix(straw, '#a8812c', 0.3)));
-			}
-			for (let k = 0; k < 5; k++) out.push(paint(box(0.05, 0.2, 0.05, -0.45 + k * 0.22, T0 + 0.1, 0.5), '#b89a3e'));
-			return out;
-		},
-		/* a horse, low and stocky like the steppe and island breeds */
-		horse: () => {
-			const coat = '#8a5a3c';
-			const dark = '#3a261a';
-			const out: THREE.BufferGeometry[] = [];
-			const y = T0 + 0.3;
-			out.push(paint(box(0.6, 0.24, 0.22, 0, y + 0.06, 0), coat));
-			for (const [x, z] of [
-				[-0.22, -0.08],
-				[-0.22, 0.08],
-				[0.22, -0.08],
-				[0.22, 0.08]
-			])
-				out.push(paint(box(0.07, 0.3, 0.07, x, T0 + 0.15, z), coat));
-			out.push(paint(box(0.14, 0.32, 0.14, 0.32, y + 0.24, 0, 0, -0.55), coat));
-			out.push(paint(box(0.26, 0.12, 0.12, 0.46, y + 0.38, 0, 0, -0.2), coat));
-			out.push(paint(box(0.16, 0.06, 0.05, 0.28, y + 0.36, 0, 0, -0.55), dark));
-			out.push(paint(box(0.06, 0.28, 0.06, -0.34, y + 0.0, 0, 0, 0.35), dark));
-			return out;
-		},
-		/* bolts of hemp cloth and a sheaf of hemp stalks */
-		hemp: () => {
-			const cloth = '#e6dcc2';
-			const out: THREE.BufferGeometry[] = [];
-			out.push(paint(cyl(0.14, 0.14, 0.5, -0.25, T0 + 0.25, -0.05, 12), cloth));
-			out.push(paint(cyl(0.14, 0.14, 0.42, 0.05, T0 + 0.21, -0.2, 12), mix(cloth, '#c8b890', 0.4)));
-			out.push(paint(lying(0.13, 0.55, 0.05, T0 + 0.13, 0.25), cloth));
-			for (let k = 0; k < 7; k++) {
-				const a = (k / 7) * Math.PI * 2;
-				out.push(paint(cyl(0.02, 0.02, 0.7, 0.42 + Math.cos(a) * 0.06, T0 + 0.35, -0.1 + Math.sin(a) * 0.06, 5), '#6f9a44'));
-			}
-			out.push(paint(cyl(0.1, 0.1, 0.06, 0.42, T0 + 0.3, -0.1, 8), '#c9a76a'));
-			return out;
-		},
-		/* a climbing kiln (deungyo) up a slope, its chimney, and grey stoneware jars */
-		clay: () => {
-			const brick = '#a5583a';
-			const ware = '#8d9298';
-			const out: THREE.BufferGeometry[] = [];
-			const kiln = new THREE.CylinderGeometry(0.2, 0.2, 0.9, 12, 1, false, 0, Math.PI);
-			kiln.rotateZ(Math.PI / 2);
-			kiln.rotateX(-Math.PI / 2);
-			kiln.rotateZ(0.32);
-			kiln.translate(-0.1, T0 + 0.12, -0.15);
-			out.push(paint(kiln, brick));
-			out.push(paint(box(0.12, 0.3, 0.12, 0.36, T0 + 0.4, -0.15), mix(brick, '#3a2418', 0.3)));
-			for (const [x, z, s] of [
-				[-0.3, 0.35, 1],
-				[0.05, 0.42, 0.8],
-				[0.35, 0.3, 0.9]
-			]) {
-				out.push(paint(ball(0.15 * s, x, T0 + 0.15 * s, z, 1.15), ware));
-				out.push(paint(cyl(0.06 * s, 0.08 * s, 0.1 * s, x, T0 + 0.33 * s, z, 8), ware));
-			}
-			return out;
-		}
-	};
-
-	Object.assign(MODELS, {
-		/* copper ingots, oxhide-shaped, and a pale bar of tin */
-		bronze: () => {
-			const out: THREE.BufferGeometry[] = [];
-			for (let k = 0; k < 3; k++) out.push(paint(box(0.5, 0.08, 0.3, -0.12, T0 + 0.05 + k * 0.09, 0, k * 0.4), k === 2 ? '#e0a05a' : '#b8703a'));
-			out.push(paint(box(0.4, 0.1, 0.12, 0.35, T0 + 0.06, 0.3, 0.3), '#c4c8cc'));
-			out.push(paint(ball(0.12, 0.38, T0 + 0.12, -0.25), '#3f8a6e'));
-			return out;
-		},
-		/* a stack of pelts, the top one with its tail */
-		fur: () => {
-			const out: THREE.BufferGeometry[] = [];
-			const tones = ['#5a3c28', '#7a5236', '#3e2a1c', '#a0703c'];
-			for (let k = 0; k < 4; k++) out.push(paint(ball(0.4, 0, T0 + 0.04 + k * 0.07, 0, 0.14).scale(1, 1, 0.6).rotateY(k * 0.5), tones[k]));
-			out.push(paint(ball(0.08, 0.42, T0 + 0.3, 0.05, 1).scale(2.2, 1, 1), '#2e2018'));
-			return out;
-		},
-		/* dressed granite blocks and a split boulder */
-		stone: () => {
-			const g = '#b9bec4';
-			const out: THREE.BufferGeometry[] = [];
-			out.push(paint(box(0.5, 0.22, 0.3, -0.15, T0 + 0.11, 0.1), g));
-			out.push(paint(box(0.4, 0.2, 0.28, -0.1, T0 + 0.32, 0.05, 0.25), mix(g, '#ffffff', 0.25)));
-			out.push(paint(box(0.3, 0.18, 0.26, 0.38, T0 + 0.09, -0.2, 0.6), mix(g, '#6a6e74', 0.3)));
-			out.push(paint(ball(0.2, 0.3, T0 + 0.18, 0.3, 0.8), '#8e939a'));
-			return out;
-		},
-		/* a basket heaped with mandarins */
-		citrus: () => {
-			const out: THREE.BufferGeometry[] = [];
-			out.push(paint(cyl(0.42, 0.32, 0.22, 0, T0 + 0.11, 0, 14), '#a8814a'));
-			for (const [x, z, y] of [[0, 0, 0.32], [0.18, 0.1, 0.28], [-0.18, 0.08, 0.28], [0.05, -0.2, 0.28], [-0.1, 0.22, 0.27], [0.2, -0.12, 0.26]])
-				out.push(paint(ball(0.13, x, T0 + y, z), '#f08a1c'));
-			out.push(paint(box(0.16, 0.02, 0.08, 0.05, T0 + 0.46, 0, 0.4), '#3f8a3a'));
-			return out;
-		}
-	});
-	const KINDS = Object.keys(MODELS) as ResourceKind[];
-	/* the tile stays on the ground; the model above it is a living icon, floating, bobbing and turning */
-	const tileGeo = Object.fromEntries(KINDS.map((k) => [k, merged(tile(RESOURCE[k].color))])) as Record<ResourceKind, THREE.BufferGeometry>;
-	const modelGeo = Object.fromEntries(KINDS.map((k) => [k, merged(MODELS[k]!()).translate(0, -T0, 0)])) as Record<ResourceKind, THREE.BufferGeometry>;
 	/** A workshop hall: plastered walls, a dark tiled roof, its furnace glowing at the side, an anvil. */
 	function hall(): THREE.BufferGeometry {
 		const parts: THREE.BufferGeometry[] = [];
@@ -300,31 +121,6 @@
 		}
 		return m;
 	};
-	/** The stalk a floating hex stands on, from the ground up to its tile. */
-	const stemGeo = new THREE.CylinderGeometry(0.035, 0.06, 1, 6).translate(0, 0.5, 0);
-	const stemMats = new Map<string, THREE.MeshBasicMaterial>();
-	const stemMat = (hex: string) => {
-		let m = stemMats.get(hex);
-		if (!m) {
-			m = new THREE.MeshBasicMaterial({ color: mix(hex, '#ffffff', 0.3), transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false });
-			stemMats.set(hex, m);
-		}
-		return m;
-	};
-	/** A signature resource's gold rim round its tile. */
-	const rimGeo = new THREE.TorusGeometry(1.12, 0.06, 6, 6).rotateX(Math.PI / 2).rotateY(Math.PI / 6).translate(0, 0.08, 0);
-	/** A soft disc of the resource's colour under the floating model: its shadow and its glow. */
-	const haloGeo = new THREE.CircleGeometry(0.8, 32).rotateX(-Math.PI / 2);
-	const haloMats = new Map<string, THREE.MeshBasicMaterial>();
-	const haloMat = (hex: string) => {
-		let m = haloMats.get(hex);
-		if (!m) {
-			m = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false });
-			haloMats.set(hex, m);
-		}
-		return m;
-	};
-
 	/** A stone quay with a wooden pier, and a ship moored at it; the sail is a mesh of its own, in the realm's colour. */
 	function quay(): THREE.BufferGeometry {
 		const stone = '#f2eee4';
@@ -354,8 +150,6 @@
 	const ringGeo = new THREE.TorusGeometry(1.05, 0.05, 6, 40).rotateX(Math.PI / 2).translate(0, 0.05, 0);
 
 	const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, transparent: true });
-	/* the floating resource models, a little brighter than the ground's light so each reads clearly from far off */
-	const iconMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05, color: new THREE.Color(1.3, 1.3, 1.3), transparent: true });
 	const goldMat = new THREE.MeshBasicMaterial({ color: '#f2c94c', transparent: true, opacity: 0.95, toneMapped: false });
 	const sailMats = new Map<string, THREE.MeshStandardMaterial>();
 	const sailMat = (hex: string) => {
@@ -366,16 +160,105 @@
 		}
 		return m;
 	};
+	const { renderer } = useThrelte();
+	/* a small room's light for the shiny parts: iron, gold and copper read as metal, not as grey and yellow paint */
+	let env: THREE.Texture | null = null;
+	try {
+		const pm = new THREE.PMREMGenerator(renderer);
+		env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+		pm.dispose();
+	} catch {
+		env = null;
+	}
+	const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.1, envMap: env, envMapIntensity: 0.35 });
+	const metalMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.9, envMap: env, envMapIntensity: 1.1 });
+	const softMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 });
+	const sparkMat = new THREE.SpriteMaterial({ map: glowTex, color: '#fff0b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+	const features = new Map<ResourceKind, Feature>();
+	const featureOf = (kind: ResourceKind): Feature => {
+		let f = features.get(kind);
+		if (!f) {
+			f = buildFeature(kind);
+			features.set(kind, f);
+		}
+		return f;
+	};
+	/** The mark under a hovered sign: a gold ring and a soft glow, fading in and out with the pointer. */
+	const hoverRing = new THREE.RingGeometry(0.98, 1.18, 48).rotateX(-Math.PI / 2);
+	const hoverMats = new Map<string, THREE.MeshBasicMaterial>();
+	const hoverGlows = new Map<string, THREE.MeshBasicMaterial>();
+	const hoverGlow = (id: string) => {
+		let m = hoverGlows.get(id);
+		if (!m) {
+			m = new THREE.MeshBasicMaterial({ color: '#ffd76a', map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+			hoverGlows.set(id, m);
+		}
+		return m;
+	};
+	const hoverMat = (id: string) => {
+		let m = hoverMats.get(id);
+		if (!m) {
+			m = new THREE.MeshBasicMaterial({ color: '#ffd76a', transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide });
+			hoverMats.set(id, m);
+		}
+		return m;
+	};
+
+	/** Dense woods round each timber camp (Heewon, 2026-12-10): trees on the ground, many and close. */
+	const trees = woodTrees();
+	const pineMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+	const leafMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+	const grove = $derived.by(() => {
+		const pines: { m: THREE.Matrix4; c: THREE.Color }[] = [];
+		const leaves: { m: THREE.Matrix4; c: THREE.Color }[] = [];
+		const q = new THREE.Quaternion();
+		for (const h of hubs) {
+			if (h.kind !== 'timber') continue;
+			const rnd = (() => {
+				let x = Math.floor(seed(h.id) * 1e6) + 1;
+				return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+			})();
+			const R = size * 1.7;
+			for (let i = 0; i < 150; i++) {
+				const a = rnd() * Math.PI * 2;
+				const d = Math.sqrt(rnd()) * R;
+				const x = h.at[0] + Math.cos(a) * d;
+				const z = h.at[2] + Math.sin(a) * d;
+				/* the camp's clearing stays open */
+				if (Math.hypot(x - h.at[0] - size * 0.15, z - h.at[2] - size * 0.35) < size * 0.5) continue;
+				const hgt = size * (0.5 + rnd() * 0.45) * (1 - (d / R) * 0.25);
+				const pine = rnd() < 0.62;
+				const c = new THREE.Color(pine ? '#2f5e3a' : '#5a8a3a').offsetHSL((rnd() - 0.5) * 0.04, 0, (rnd() - 0.5) * 0.12);
+				const m = new THREE.Matrix4().compose(new THREE.Vector3(x, ground(x, z) - hgt * 0.04, z), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6.28), new THREE.Vector3(hgt, hgt * (0.9 + rnd() * 0.3), hgt));
+				(pine ? pines : leaves).push({ m, c });
+			}
+		}
+		return { pines, leaves };
+	});
+	let pineMesh = $state.raw<THREE.InstancedMesh>();
+	let leafMesh = $state.raw<THREE.InstancedMesh>();
+	$effect(() => {
+		for (const [mesh, list] of [
+			[pineMesh, grove.pines],
+			[leafMesh, grove.leaves]
+		] as const) {
+			if (!mesh) continue;
+			mesh.count = list.length;
+			list.forEach((o, i) => {
+				mesh.setMatrixAt(i, o.m);
+				mesh.setColorAt(i, o.c);
+			});
+			mesh.instanceMatrix.needsUpdate = true;
+			if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+		}
+		invalidate();
+	});
+
 	onDestroy(() => {
-		Object.values(tileGeo).forEach((g) => g.dispose());
-		Object.values(modelGeo).forEach((g) => g.dispose());
-		haloGeo.dispose();
-		haloMats.forEach((m) => m.dispose());
 		quayGeo.dispose();
 		sailGeo.dispose();
 		ringGeo.dispose();
 		bodyMat.dispose();
-		iconMat.dispose();
 		goldMat.dispose();
 		sailMats.forEach((m) => m.dispose());
 		hallGeo.dispose();
@@ -384,25 +267,61 @@
 		glowTex?.dispose();
 		glowGeo.dispose();
 		glowMats.forEach((m) => m.dispose());
-		stemGeo.dispose();
-		stemMats.forEach((m) => m.dispose());
-		rimGeo.dispose();
+		for (const f of features.values()) [f.rock, f.metal, f.soft].forEach((g) => g?.dispose());
+		rockMat.dispose();
+		metalMat.dispose();
+		softMat.dispose();
+		sparkMat.dispose();
+		env?.dispose();
+		hoverRing.dispose();
+		hoverMats.forEach((m) => m.dispose());
+		hoverGlows.forEach((m) => m.dispose());
+		trees.pine.dispose();
+		trees.leaf.dispose();
+		pineMat.dispose();
+		leafMat.dispose();
 	});
 
 	const PORT_SCALE = { 1: 1.15, 2: 0.85, 3: 0.65 } as const;
 	const seed = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7) / 997;
-	/* the floating icons' clock, on the map's shared beat; still for a reader who asks for less motion */
+	/* the map's shared beat: gold glitters, the workshop's fire flickers; a hovered sign eases up and its ring fades in */
 	let t = $state(0);
 	const beat = ambientBeat();
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const hv = new Map<string, number>();
+	let hvTick = $state(0);
+	const lifted = (key: string) => hv.get(key) ?? 0;
 	useTask(
 		() => {
+			let moving = false;
+			for (const h of hubs) moving = ease(`hub:${h.id}`) || moving;
+			for (const c of crafts) moving = ease(`craft:${c.id}`) || moving;
+			for (const p of ports) moving = ease(`port:${p.id}`) || moving;
+			if (moving) {
+				hvTick++;
+				invalidate();
+			}
 			if (still || document.hidden || !(hubs.length || crafts.length) || !beat()) return;
 			t = performance.now() / 1000;
 			invalidate();
 		},
 		{ autoInvalidate: false }
 	);
+	function ease(key: string): boolean {
+		const to = hover === key ? 1 : 0;
+		const at = hv.get(key) ?? 0;
+		if (Math.abs(to - at) < 0.01) {
+			if (at !== to) hv.set(key, to);
+			hoverMat(key).opacity = 0.9 * to;
+			hoverGlow(key).opacity = 0.8 * to;
+			return false;
+		}
+		const next = at + (to - at) * 0.3;
+		hv.set(key, next);
+		hoverMat(key).opacity = 0.9 * next;
+		hoverGlow(key).opacity = 0.8 * next;
+		return true;
+	}
 	$effect(() => {
 		void hubs;
 		void ports;
@@ -412,35 +331,48 @@
 </script>
 
 {#each hubs as h (h.id)}
-	{@const ph = seed(h.id) * Math.PI * 2}
-	{@const k = h.signature ? 1.6 : 1.3}
-	{@const lift = 1.1 + Math.sin(t * 1.2 + ph) * 0.08}
-	{@const color = RESOURCE[h.kind].color}
-	<T.Group position={h.at} scale={size * k}>
-		<!-- a glow on the ground and a stalk up to the floating tile, so the hex reads as standing over its place -->
-		<T.Mesh geometry={glowGeo} material={glowMat(color, 0.9)} position.y={0.03} scale={2.6} renderOrder={5} />
-		<T.Mesh geometry={stemGeo} material={stemMat(color)} scale.y={lift} renderOrder={5} />
-		<T.Group position.y={lift} rotation.y={(seed(h.id) - 0.5) * 0.8}>
-			<T.Mesh geometry={tileGeo[h.kind]} material={iconMat} renderOrder={5} />
-			<T.Mesh geometry={glowGeo} material={glowMat(color, 0.55)} position.y={0.13} scale={2.3} renderOrder={5} />
-			{#if h.signature}
-				<T.Mesh geometry={rimGeo} material={goldMat} renderOrder={5} />
-			{/if}
-			<T.Mesh geometry={modelGeo[h.kind]} material={iconMat} position.y={0.14} rotation.y={t * 0.6 + ph} scale={1.6} renderOrder={5} />
-		</T.Group>
+	{@const f = featureOf(h.kind)}
+	{@const up = (void hvTick, lifted(`hub:${h.id}`))}
+	{@const k = size * (h.signature ? 0.7 : 0.55) * (1 + 0.16 * up)}
+	<T.Group position={h.at} scale={k} rotation.y={(seed(h.id) - 0.5) * 2.4}>
+		{#if up > 0.01}
+			<T.Mesh geometry={hoverRing} material={hoverMat(`hub:${h.id}`)} position.y={0.05} scale={1.9} renderOrder={9} />
+			<T.Mesh geometry={glowGeo} material={hoverGlow(`hub:${h.id}`)} position.y={0.04} scale={4} renderOrder={5} />
+		{/if}
+		{#if f.rock}<T.Mesh geometry={f.rock} material={rockMat} renderOrder={5} />{/if}
+		{#if f.metal}<T.Mesh geometry={f.metal} material={metalMat} renderOrder={5} />{/if}
+		{#if f.soft}<T.Mesh geometry={f.soft} material={softMat} renderOrder={5} />{/if}
+		{#each f.sparks as p, i (i)}
+			{@const tw = 0.55 + 0.45 * Math.sin(t * 3.2 + i * 1.7 + seed(h.id) * 9)}
+			<T.Sprite position={p} material={sparkMat} scale={0.22 * tw} renderOrder={6} />
+		{/each}
 	</T.Group>
 {/each}
+{#if grove.pines.length}
+	<T.InstancedMesh bind:ref={pineMesh} args={[trees.pine, pineMat, Math.max(1, grove.pines.length)]} frustumCulled={false} renderOrder={5} />
+{/if}
+{#if grove.leaves.length}
+	<T.InstancedMesh bind:ref={leafMesh} args={[trees.leaf, leafMat, Math.max(1, grove.leaves.length)]} frustumCulled={false} renderOrder={5} />
+{/if}
 {#each crafts as c (c.id)}
 	{@const ph = seed(c.id) * Math.PI * 2}
-	<T.Group position={c.at} scale={size * 1.3} rotation.y={(seed(c.id) - 0.5) * 0.8}>
-		<T.Mesh geometry={glowGeo} material={glowMat(c.color, 0.85)} position.y={0.03} scale={3} renderOrder={5} />
+	{@const up = (void hvTick, lifted(`craft:${c.id}`))}
+	<T.Group position={c.at} scale={size * 0.95 * (1 + 0.14 * up)} rotation.y={(seed(c.id) - 0.5) * 0.8}>
+		{#if up > 0.01}
+			<T.Mesh geometry={hoverRing} material={hoverMat(`craft:${c.id}`)} position.y={0.05} scale={1.5} renderOrder={9} />
+		{/if}
+		<T.Mesh geometry={glowGeo} material={glowMat(c.color, 0.7)} position.y={0.03} scale={2.4} renderOrder={5} />
 		<T.Mesh geometry={hallGeo} material={bodyMat} renderOrder={5} />
 		<T.Mesh geometry={fireGeo} material={fireMat} scale={1 + Math.sin(t * 5 + ph) * 0.2} renderOrder={5} />
 	</T.Group>
 {/each}
 {#each ports as p (p.id)}
-	{@const s = size * PORT_SCALE[p.rank]}
+	{@const up = (void hvTick, lifted(`port:${p.id}`))}
+	{@const s = size * PORT_SCALE[p.rank] * (1 + 0.14 * up)}
 	<T.Group position={p.at} scale={s} rotation.y={(seed(p.id) - 0.5) * 1.2}>
+		{#if up > 0.01}
+			<T.Mesh geometry={hoverRing} material={hoverMat(`port:${p.id}`)} position.y={0.06} scale={1.5} renderOrder={9} />
+		{/if}
 		<!-- a white glow on the water, so a harbour shows from far off -->
 		<T.Mesh geometry={glowGeo} material={glowMat('#ffffff', p.rank === 1 ? 0.95 : 0.75)} position.y={0.02} scale={p.rank === 1 ? 3.6 : 3} renderOrder={5} />
 		<T.Mesh geometry={quayGeo} material={bodyMat} renderOrder={5} />
