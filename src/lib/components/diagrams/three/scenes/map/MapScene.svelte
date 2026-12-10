@@ -2494,7 +2494,7 @@
 {/each}
 
 {#if view3d && clanPlaques.length}
-	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0042 * holdK} />
+	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0085 * holdK} />
 {/if}
 {#each districts as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && districtsOn && !(view3d && t.clan)}>

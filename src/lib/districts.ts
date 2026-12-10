@@ -160,13 +160,13 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 			cell.closePath();
 			ctx.save();
 			ctx.clip(goguryeoLand);
-			ctx.globalAlpha = light ? 0.3 : 0.26;
+			ctx.globalAlpha = light ? 0.62 : 0.55;
 			ctx.fillStyle = BU_COLOR[me.d.id] ?? '#c9a24a';
 			ctx.fill(cell);
-			ctx.globalAlpha = light ? 0.55 : 0.6;
+			ctx.globalAlpha = light ? 0.8 : 0.85;
 			ctx.strokeStyle = light ? '#3a2410' : '#f1e3c4';
-			ctx.lineWidth = Math.max(1.2, me.r * 0.012);
-			ctx.setLineDash([me.r * 0.05, me.r * 0.03]);
+			ctx.lineWidth = Math.max(2.4, 5 * KM);
+			ctx.setLineDash([16 * KM, 9 * KM]);
 			ctx.stroke(cell);
 			ctx.restore();
 		});
@@ -190,13 +190,13 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 			ring.closePath();
 			ctx.save();
 			ctx.clip(sillaLand);
-			ctx.globalAlpha = light ? 0.3 : 0.28;
+			ctx.globalAlpha = light ? 0.55 : 0.5;
 			ctx.fillStyle = z.color;
 			ctx.fill(ring);
-			ctx.globalAlpha = light ? 0.5 : 0.55;
+			ctx.globalAlpha = light ? 0.85 : 0.9;
 			ctx.strokeStyle = z.color;
-			ctx.lineWidth = 2.2;
-			ctx.setLineDash([7, 5]);
+			ctx.lineWidth = Math.max(2.4, 5 * KM);
+			ctx.setLineDash([14 * KM, 8 * KM]);
 			ctx.stroke(ring);
 			ctx.restore();
 		}
