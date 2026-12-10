@@ -346,6 +346,8 @@ export function buildWirye(opts: BuildOptions): SiteBuild {
 	}
 	const offWall = (x: number, z: number) => distanceToPath(ring, x, z, true) > 12;
 	scatterTrees(forest, g, NEAR, 24000, rand, (x, z) => mountains(x, z) > 8 && offWall(x, z) && water(x, z) > 20, (r) => (r > 0.55 ? 'pine' : r > 0.2 ? 'broad' : 'zelkova'), [8, 14]);
+	// copses and lines of trees on the farmed flats between the river and the hills, in clumps
+	scatterTrees(forest, g, NEAR, 5000, rand, (x, z) => noise(x / 340, z / 340) > 0.32 && mountains(x, z) < 8 && bluff(x, z) < 2 && water(x, z) > 40 && cityAt(x, z) > 1.2 && offWall(x, z), (r) => (r > 0.6 ? 'zelkova' : r > 0.25 ? 'broad' : 'pine'), [8, 14]);
 	// a few old trees on Mongchon's slopes, outside the wall
 	scatterTrees(forest, g, { minX: BLUFF.x - 460, maxX: BLUFF.x + 560, minZ: BLUFF.z - 560, maxZ: BLUFF.z + 520 }, 900, rand, (x, z) => bluff(x, z) > 3 && bluff(x, z) < 10 && offWall(x, z) && water(x, z) > 20, (r) => (r > 0.5 ? 'zelkova' : 'pine'), [9, 15]);
 	for (const st of [HAN, SINCHEON]) bankCover(cover, g, st, WATER, rand, { from: (st === HAN ? HAN_HALF : SINCHEON_HALF) - 20, to: (st === HAN ? HAN_HALF : SINCHEON_HALF) + 50, step: 5, grass: (x, z) => bluff(x, z) < 4 });
@@ -374,7 +376,7 @@ export function buildWirye(opts: BuildOptions): SiteBuild {
 		{ id: 'city', en: 'Earthen city', ko: '풍납토성', pos: [400, 260, 1100], target: [CITY.x, PLAIN, CITY.z], fov: 42 },
 		{ id: 'fort', en: 'Fort yard', ko: '성 안', pos: [BLUFF.x + 120, top + 40, BLUFF.z + 90], target: [BLUFF.x, top, BLUFF.z - 20], fov: 46 },
 		{ id: 'achasan', en: 'From Achasan', ko: '아차산에서', pos: [-1100, g.height(-1100, -3300) + 30, -3300], target: [0, PLAIN, -100], fov: 46 },
-		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 7400, -600], target: [0, 0, -1000], fov: 40 }
+		{ id: 'plan', en: 'Plan', ko: '평면', pos: [0, 4600, -500], target: [0, 0, -800], fov: 40 }
 	];
 
 	const folk = new Folk('baekje', g.height, 18);
