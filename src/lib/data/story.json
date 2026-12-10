@@ -4641,7 +4641,7 @@
 						"id": "council-tea-rise",
 						"ratio": 1.778,
 						"tone": "#141C2E",
-						"at": "a Hwarang barely seated",
+						"at": "a Hwarang who has barely warmed his seat",
 						"alt": "Bidam half-rises from the floor; tea bowls, blue flame, the others look up",
 						"refs": [
 							"/ch_bidam.png"
@@ -4679,7 +4679,7 @@
 						"id": "council-seq-light",
 						"ratio": 1.778,
 						"tone": "#C94040",
-						"at": "The flame is red first",
+						"at": "the flame comes up red at first",
 						"alt": "Hands light the small brazier — the flame is red first",
 						"refs": [
 							"/ch_bidam.png"
@@ -4691,7 +4691,7 @@
 						"id": "council-seq-red-wide",
 						"ratio": 1.778,
 						"tone": "#C94040",
-						"at": "Someone lights the small brazier",
+						"at": "Someone lights the little brazier",
 						"alt": "Locked pavilion: six men, mats, tea, wooden pieces, red brazier",
 						"refs": [
 							"/ch_bidam.png",
@@ -4705,7 +4705,7 @@
 						"id": "council-seq-blue-birth",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "The flame turns blue",
+						"at": "the flame turns blue",
 						"alt": "Brazier close: red coals, piercing blue tongue, tea and a wooden piece at the rim",
 						"refs": [],
 						"prompt": "Flame turns blue. No text. No watermark.",
@@ -4715,7 +4715,7 @@
 						"id": "council-seq-session",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "Only then may the session start",
+						"at": "only then are they allowed to begin",
 						"alt": "Same pavilion, same seats: piercing blue flame, session begins, pieces not yet voted",
 						"refs": [
 							"/ch_bidam.png",
@@ -4729,7 +4729,7 @@
 						"id": "council-seq-overhead",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "wooden piece on a personal mat",
+						"at": "a wooden piece on a little mat of their own",
 						"alt": "Top-down: octagonal table, six mats, tea, unused wooden pieces, blue flame",
 						"refs": [],
 						"prompt": "Top-down. No text. No watermark.",
@@ -4739,7 +4739,7 @@
 						"id": "council-seq-worm",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "either side of the cup",
+						"at": "one side of the cup or the other",
 						"alt": "Worm’s-eye: piercing blue shaft, same table, same cups and pieces",
 						"refs": [
 							"/ch_bidam.png"
@@ -4751,7 +4751,7 @@
 						"id": "council-seq-split",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "Three go to the no side",
+						"at": "three on the no side",
 						"alt": "Hung 3:3 — three wooden pieces yes of the cup, three no, same seats",
 						"refs": [
 							"/ch_bidam.png",
@@ -4801,7 +4801,7 @@
 						"id": "council-seq-unanimous",
 						"ratio": 1.778,
 						"tone": "#3E79E4",
-						"at": "All six sit on the yes side",
+						"at": "all six sit on the yes side",
 						"alt": "Same pavilion, same seats: every wooden piece on the yes side of the cup",
 						"refs": [
 							"/ch_bidam.png",
@@ -4849,7 +4849,7 @@
 						"id": "parody-coronation-dukman",
 						"ratio": 1.778,
 						"tone": "#E8552B",
-						"at": "All six sit on the yes side",
+						"at": "all six sit on the yes side",
 						"alt": "The Coronation of Napoleon as a vast Neoclassical canvas: young Bidam raising the Silla gold crown over Dukman kneeling before him, True Bone elders watching",
 						"prompt": "A parody of Jacques-Louis David’s THE CORONATION OF NAPOLEON, painted exactly like the real enormous canvas: Neoclassical oil, smooth glazing, warm gold and crimson palette, old varnish, a packed ceremonial hall with a crowd of dignitaries in tiers. Same central action: a standing man on the dais raising a crown in both hands above a woman kneeling before him with hands folded, her long train spread behind her, onlookers crowding both sides. The man is young BIDAM (attached white-robed portrait: face and white horse-embroidered robe over plum hanbok); he lifts a SILLA GOLD CROWN with tree-shaped uprights and dangling jade over PRINCESS DUKMAN (attached portrait: face and garments, hair ornament matching the attached binyeo ref) in vermilion #E8552B silk. The hall is a Silla palace of red timber pillars and lattice; the crowd are True Bone nobles in court silk, several looking sour. PARODY RULES: always a hand-made PAINTING, never photoreal. Reproduce the original work’s composition, poses and signature look so it reads instantly as that exact work, with our characters swapped in. If the original is a painting, mural, print or scroll, match its medium, surface and brushwork. If the original is a photograph, film poster, album cover, anime frame or statue, PAINT it: a painterly illustration of that image with visible brushstrokes, simplified forms and anime-adjacent faces, NOT a photo, NOT photoreal skin or pores, NOT a 3D render, NOT a CGI statue. FACE AND GARMENTS from the attached portraits, recognizable but restyled into the medium; never the portrait’s standing clasped-hands stance. Character hex lives only as real color inside the work (pigment, cloth, light), never a glow aura, halo, emissive skin or neon outline. If a sword is visible it is the ring-pommel 환두대도 (small ring pommel at the heel of the fist, short grip, long straight blade, handle:blade 1:3), never a katana, never a tsuba. No readable text, no title, no credits, no legible inscriptions or signatures (red seal stamps only as blank red squares), no logos, no watermark.",
 						"refs": [
@@ -4969,7 +4969,7 @@
 						"id": "hc-death-wide",
 						"ratio": 2,
 						"time": "night",
-						"at": "An old king lies in the bed under one lamp",
+						"at": "An old king is dying in his bed",
 						"alt": "Wide of the dark king’s room: one floor lamp, Jinpyung small in the bed, three women around it, Yongsu standing by the screen.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. FAR WIDE, worm’s-eye from the dark floor. Mise-en-scène: the king’s timber bedchamber at midnight, one oil lamp set on the floor beside the bed (practical key in frame, raking from below). ONE device: the lamp’s small pool of light; 70% of the room umber-black. Tiny figures: old King Jinpyung in the bed, no crown, no jougwan, grey loose hair on the pillow. Three women kneeling around the bed — Princess Dukman (crimson silk, NO crown, binyeo only), Princess Chunmyung, Princess Sungman — and by the folding screen a quiet man, Yongsu the clerk, hands at his sides, not talking. Night interior old-master tenebrism. Real Korean timber, lattice, giwa in bokeh. No crowds. No text. No watermark. LEFT of the sheet = Jinpyung. Then Dukman. Then Chunmyung. Then Sungman. RIGHT = Yongsu. Faces ONLY from the sheet; invent new bodies. One of each named person. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5000,7 +5000,7 @@
 						"id": "hc-death-three",
 						"ratio": 2,
 						"time": "night",
-						"at": "They come. He looks at them",
+						"at": "They come over, and he looks at them",
 						"alt": "Jinpyung in the bed looks at his three women the way a man closes a ledger: Dukman, Chunmyung, Sungman kneeling in the lamp.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate low three-quarter, dutch, shallow DOF. Mise-en-scène: the same dark king’s bedchamber, one oil lamp on the floor raking from below. ONE device: the three kneeling women as a low pyramid, the old king the apex in the bed. Dying Jinpyung, no crown, looking at them the way a man looks at a ledger he is closing — dry, fond, not theatrical. Princess Dukman (crimson, NO crown), Princess Chunmyung, Princess Sungman kneeling close, one of each, faces wanting to hold it together. Night tenebrism. LEFT of the sheet = Jinpyung. Then Dukman. Then Chunmyung. RIGHT = Sungman. Faces ONLY from the sheet. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5125,7 +5125,7 @@
 						"id": "hc-yongsu-look",
 						"ratio": 2,
 						"time": "night",
-						"at": "They look at each other. Neither of them says it aloud.",
+						"at": "They look at each other",
 						"alt": "Intimate two-shot: Yongsu kneeling at the bed holding Jinpyung’s hand; they look at each other and nobody else is in that look.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate CLOSE two-shot, dutch, shallow DOF, rack-focus. Mise-en-scène: the king’s dark bedchamber, one oil lamp on the floor beside the bed, raking from below. ONE device: the joined hands as the bright hinge between the two faces. Yongsu the clerk kneeling, no jougwan, one stray strand of hair up, LIVING eyes (iris and pupil, NOT white, he is not talking to ghosts), mouth a little open, wrecked, holding the old king’s hand with both of his. Dying Jinpyung in the bed, no crown, looking back at him a long time — the look of a cousin and a father-in-law who already said the hard thing once. Nobody else in frame. Faces fill the frame. Night old-master oil. LEFT face of the sheet = Yongsu. RIGHT face of the sheet = Jinpyung. Faces ONLY from the sheet; invent new bodies. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5146,7 +5146,7 @@
 					{
 						"id": "hc-death-look",
 						"ratio": 2,
-						"at": "He looks at her a long time",
+						"at": "He looks at her for a long time",
 						"alt": "In the dark king’s room, one oil lamp on the floor: dying Jinpyung in the bed looks a long time at Dukman, and she looks back.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate close two-shot, dutch, shallow DOF. Mise-en-scène: the king’s dark bedchamber, one low oil lamp set on the floor beside the bed (practical key in frame, raking from below). ONE device: the lamp-lit diagonal of the bed edge between father and daughter. Dying King Jinpyung, old, in the bed, propped on one elbow, looking at his daughter a long time — solemn, wet eyes, not a portrait clone. Princess Dukman kneeling at the bedside, leaning in, looking back, mouth closed, afraid and holding it. Nobody else in that look. FACE ONLY from the attached portraits. LEFT face of the sheet = Jinpyung (old king). RIGHT face of the sheet = Dukman (princess, not queen, no crown). Night interior: old-master tenebrist oil, umber-to-black room, the lamp the one hard key. Jinpyung #5a86d6 as cool specular on white bedding; Dukman #E8552B as warm bounce on her cheek from the lamp. Do not wear a crown. No jougwan. Striking silky Silla court silk, few hues. No army. No palace clutter. No text. No watermark. CANON — KING JINPYUNG — FACE and garments from attached /ch_jinpyung.png (face only; invent a new pose). Crown: Silla gold crown exactly as the attached museum photo (Cheonmachong / Hwangnamdaechong, 27 to 36 cm tall, as tall again as the face): an OPEN crown with no cap or lining, the hair and topknot showing through it. A NARROW flat gold headband (about a thumb wide) sits level on the forehead. Rising from it, THREE flat sheet-gold tree uprights, one at the centre front and one over each ear: each is a straight vertical stem whose short straight side-branches turn UP at right angles in three or four stacked tiers (like 出), every tip a small bud or heart. At the BACK, two shorter flat antler-shaped uprights angle outward with alternating branches, seen behind the tree uprights, never curling out like horns at the sides. Every upright and the band is hung on fine gold wires with hundreds of small round trembling gold spangles and many curved pale-green jade gogok. From the band at each temple, a long pendant chain of gold leaf-shapes falls past the cheek to the collarbone. Thin, bright, pale gold-silver sheet that trembles and catches light. NEVER a solid basket, never a castle battlement or fence, never horns or deer antlers curving at the sides, never a cap inside, never a European spiked crown or tiara. #5a86d6 as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. | PRINCESS DUKMAN — FACE and garments from attached /ch_dukman.png (face only; invent a new pose). Hair ornament matches attached /bn_sunduk.png when the head is visible. Look: Pale oval face, dark calm eyes; black hair in a full coiled updo; when crowned, the gold Silla tree-and-antler crown hung with jade gogok. Dress: Crimson court robe with gold phoenix brocade, blue embroidered cape-collar, a red ribbon bow at the chest. Crown: Silla gold crown exactly as the attached museum photo (Cheonmachong / Hwangnamdaechong, 27 to 36 cm tall, as tall again as the face): an OPEN crown with no cap or lining, the hair and topknot showing through it. A NARROW flat gold headband (about a thumb wide) sits level on the forehead. Rising from it, THREE flat sheet-gold tree uprights, one at the centre front and one over each ear: each is a straight vertical stem whose short straight side-branches turn UP at right angles in three or four stacked tiers (like 出), every tip a small bud or heart. At the BACK, two shorter flat antler-shaped uprights angle outward with alternating branches, seen behind the tree uprights, never curling out like horns at the sides. Every upright and the band is hung on fine gold wires with hundreds of small round trembling gold spangles and many curved pale-green jade gogok. From the band at each temple, a long pendant chain of gold leaf-shapes falls past the cheek to the collarbone. Thin, bright, pale gold-silver sheet that trembles and catches light. NEVER a solid basket, never a castle battlement or fence, never horns or deer antlers curving at the sides, never a cap inside, never a European spiked crown or tiara. Demeanor: Composed, faint smile, wit in the eyes; looks up at the sky (Cheomseongdae). Never weepy, never cowed. #E8552B as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: Tang empress costume; fantasy tiara in place of the Silla gold crown. | COSTUME CHARTS (attached): cut, collar, sleeve, sash, trouser and skirt shapes of every Samhan figure follow the chart for their kingdom; it is a style chart, so ignore its labels, captions, maps, poses and faces. Named people keep their portrait face and colours; extras and soldiers dress like the chart (a commoner like its commoners, an official like its officials, a soldier like its soldiers). COMMONERS in every Samhan kingdom wear SIMPLE WHITE: plain undyed white or off-white hemp and ramie jackets, wide trousers and skirts, a cloth sash, straw sandals or bare feet, hair in a plain topknot or braid — no dyed silk, no dots, no gold; colour belongs to rank, so a crowd of farmers, porters, servants and townsfolk reads as a field of soft white cloth with the officials' colours standing out of it. Silla: attached /ref_hanbok_silla.png. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"refs": [
@@ -5191,7 +5191,7 @@
 						"id": "hc-yongsu-hand",
 						"ratio": 2,
 						"time": "night",
-						"at": "Yongsu is still holding the hand.",
+						"at": "Yongsu is still holding his hand.",
 						"alt": "After the king has gone still, Yongsu remains kneeling at the bed holding the hand; the lamp burns; the women have left.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate low three-quarter, shallow DOF. Mise-en-scène: the same dark bedchamber, the oil lamp still on the floor, now the only company. ONE device: Yongsu’s two hands closed on the king’s still hand, the lamp lighting the knuckles. Jinpyung has gone still in the bed, eyes closed, no crown. Yongsu kneeling, no jougwan, stray strand up, LIVING eyes wet, mouth open a little, has not noticed the room emptied. Empty folding screen behind him in umber dark. Night tenebrism. LEFT of the sheet = Yongsu. RIGHT = Jinpyung. Faces ONLY from the sheet. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5213,7 +5213,7 @@
 						"id": "hc-next-room",
 						"ratio": 2,
 						"time": "night",
-						"at": "The three of them sit down.",
+						"at": "The three of them sit down together",
 						"alt": "Next room: Dukman, Chunmyung and Sungman sit on the floor around a lamp still warm from the death room, talking the way aunts talk.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate three-shot, low three-quarter from the floor, shallow DOF. Mise-en-scène: a smaller timber side-room of the Silla palace, one oil lamp on the floor between three seated women (practical key, raking). ONE device: the three of them in a loose ring around the lamp, the death-room’s light still in it. Princess Dukman (crimson silk, NO crown, composed, faint dry mouth), Princess Chunmyung (older sister-energy, dry), Princess Sungman (softer, talking). They sit the way aunts sit when the men have left — close, unceremonial, silk pooling. Night tenebrism, umber walls, lattice in bokeh. LEFT of the sheet = Dukman. MIDDLE = Chunmyung. RIGHT = Sungman. Faces ONLY from the sheet; one of each. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5240,7 +5240,7 @@
 						"id": "hc-chunchu-door",
 						"ratio": 2,
 						"time": "night",
-						"at": "A shadow stops at the screen door.",
+						"at": "a shadow stops outside the screen door",
 						"alt": "From inside the next room: a magenta-sleeved shadow stops at the lattice screen; the three women look up from the lamp.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Over-shoulder from inside the side-room, shallow DOF, rack-focus. Mise-en-scène: the same timber room, lamp on the floor in the foreground near the lens (bokeh). ONE device: the lattice screen-door as a dark frame; a magenta-crimson silk sleeve and a slim man’s silhouette stopped on the far side, not yet in. The three women on the floor have started to turn toward the door — Dukman first, then Chunmyung, Sungman already smiling. Night tenebrism. LEFT of the sheet = Chunchu (adult, 29, thin moustache, magenta silk, NO jougwan, NO crown). Then Dukman (NO crown). Then Chunmyung. RIGHT = Sungman. Faces ONLY from the sheet. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5269,7 +5269,7 @@
 						"id": "hc-chunchu-in",
 						"ratio": 2,
 						"time": "night",
-						"at": "He comes in the way he always comes in.",
+						"at": "He comes in the way he always does",
 						"alt": "Chunchu steps through the screen into the lamp: three women turning as one, already talking as if he were still in the cradle.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate low three-quarter, mid-stride, shallow DOF. Mise-en-scène: Chunchu coming through the timber screen-door into the side-room, magenta-crimson silk po, charcoal sash, adult 29 with thin moustache, NO jougwan, NO crown, one hand on the door frame, a little late, dressed for it, half-embarrassed already. The three women on the floor turning as one toward him — Chunmyung (mother) lifting her chin, Sungman already cooing, Dukman dry and fond. ONE device: the open screen as a vertical cut; he on one third, they on the other. Floor lamp the practical key from below. Night tenebrism. LEFT of the sheet = Chunchu. Then Dukman (NO crown). Then Chunmyung. RIGHT = Sungman. Faces ONLY from the sheet; one of each. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5298,7 +5298,7 @@
 						"id": "hc-cheek-pull",
 						"ratio": 2,
 						"time": "night",
-						"at": "Chunmyung has his left cheek between two fingers.",
+						"at": "Chunmyung has his left cheek pinched between two fingers",
 						"alt": "The three aunts pull Chunchu’s cheeks; he is twenty-nine and furious about it.",
 						"prompt": "HEEWON STYLE — a KOREAN WEBTOON movie still PAINTED like a premium digital painting, the look of a dramatic manhwa cover. A 2:1 movie frame composed for a 2:1 letterbox crop. NOT photoreal. Bold THICK black ink line. Intimate four-shot, low from the floor, lamp on the floor. NIGHT GROUND: built on BLACK. ONE device: two hands on one face. Chunchu 29, MAGENTA silk #D8258C, thin moustache, adult, annoyed, cheeks being pinched, trying to lean back. AGE LOCK — the three women are FORTIES AND FIFTIES, aunts, never girls. Chunmyung LATE FORTIES / FIFTY, LAVENDER-PURPLE #d8a0e8, silver-grey hair, NO gold crown, two fingers on his LEFT cheek, doting. Sungman EARLY FORTIES, SALMON-ORANGE peach silk, long black hair, RIGHT cheek, cooing. Dukman EARLY FORTIES, ORANGE-RED #E8552B, dark bun, teal binyeo, dry and still doing it. He has two children. They do not care. Sheet LEFT to RIGHT: Chunchu, Dukman, Chunmyung, Sungman. Faces ONLY from the sheet. WHITE sclera, ink-BLACK iris AND pupil. FORBIDDEN: photoreal, teenage women, crowns, glow, Chunchu looking pleased. No text. No watermark. CANON — KOREAN FACES on every person, named or extra: living eyes with WHITE sclera, a small catchlight, and BLACK ink-black iris and pupil (never brown, hazel, amber, honey, gold, blue, grey, green or purple). Never paint the entire eyeball solid black. A low soft Korean nasal bridge, never a high European, Roman or Persian nose. East Asian bone: single-lidded or low-creased eyes, straight or softly arched brows, broad cheekbones, flatter facial planes, warm ivory to sun-browned skin, straight coarse black hair. Never Western, Latin, or mixed-race features, never deep-set double-lidded western eyes. | KIM CHUNCHU — FACE and garments from attached /ch_chunchu.png (face only; invent a new pose). Look: Slim and elegant; shoulder-length loose black hair parted in the middle; amused eyes, small knowing smile. Unmistakably Korean face: BLACK eyes (never brown, blue or grey), a small straight Korean nose with a low bridge, smooth oval face. Dress: Magenta-crimson silk po with a charcoal sash, dark layered collar. Silk even on campaign. Now: Thin moustache and goatee stubble. Demeanor: Diplomat and strategist: talks with his hands, smiles while calculating, never shouts; half-lidded watchful eyes. #D8258C as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: front-line armored warrior pose; shouting battle face; katana; Never a Chinese-style hat: no futou, no winged samo, no brimmed black gat; out of battle he wears only the small black Silla jougwan feather cap or a bare topknot with a gold pin.; Never a large or high-bridged nose; never light-coloured eyes.. | QUEEN SUNDUK — FACE and garments from attached /ch_sunduk.png (face only; invent a new pose). Hair ornament matches attached /bn_sunduk.png when the head is visible. Look: Pale oval face, dark calm eyes; black hair in a full coiled updo; when crowned, the gold Silla tree-and-antler crown hung with jade gogok. Dress: Crimson court robe with gold phoenix brocade, blue embroidered cape-collar, a red ribbon bow at the chest. Crown: Silla gold crown exactly as the attached museum photo (Cheonmachong / Hwangnamdaechong, 27 to 36 cm tall, as tall again as the face): an OPEN crown with no cap or lining, the hair and topknot showing through it. A NARROW flat gold headband (about a thumb wide) sits level on the forehead. Rising from it, THREE flat sheet-gold tree uprights, one at the centre front and one over each ear: each is a straight vertical stem whose short straight side-branches turn UP at right angles in three or four stacked tiers (like 出), every tip a small bud or heart. At the BACK, two shorter flat antler-shaped uprights angle outward with alternating branches, seen behind the tree uprights, never curling out like horns at the sides. Every upright and the band is hung on fine gold wires with hundreds of small round trembling gold spangles and many curved pale-green jade gogok. From the band at each temple, a long pendant chain of gold leaf-shapes falls past the cheek to the collarbone. Thin, bright, pale gold-silver sheet that trembles and catches light. NEVER a solid basket, never a castle battlement or fence, never horns or deer antlers curving at the sides, never a cap inside, never a European spiked crown or tiara. Demeanor: Composed, faint smile, wit in the eyes; looks up at the sky (Cheomseongdae). Never weepy, never cowed. #E8552B as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: Tang empress costume; fantasy tiara in place of the Silla gold crown. | PRINCESS CHUNMYUNG — FACE and garments from attached /ch_chunmyung.png (face only; invent a new pose). Hair ornament matches attached /bn_chunmyung.png when the head is visible. #d8a0e8 as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. | PRINCESS SUNGMAN — FACE and garments from attached /ch_seungman.png (face only; invent a new pose). Hair ornament matches attached /bn_jinduk.png when the head is visible. #9d7bd0 as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. | PLACE Surabol (서라벌 (경주)) — attached board /pl_eastern_palace.png; keep this exact architecture and ground. Seorabeol palace: Silla giwa halls, packed-earth yards, timber verandas. | COSTUME CHARTS (attached): cut, collar, sleeve, sash, trouser and skirt shapes of every Samhan figure follow the chart for their kingdom; it is a style chart, so ignore its labels, captions, maps, poses and faces. Named people keep their portrait face and colours; extras and soldiers dress like the chart (a commoner like its commoners, an official like its officials, a soldier like its soldiers). COMMONERS in every Samhan kingdom wear SIMPLE WHITE: plain undyed white or off-white hemp and ramie jackets, wide trousers and skirts, a cloth sash, straw sandals or bare feet, hair in a plain topknot or braid — no dyed silk, no dots, no gold; colour belongs to rank, so a crowd of farmers, porters, servants and townsfolk reads as a field of soft white cloth with the officials' colours standing out of it. Silla: attached /ref_hanbok_silla.png. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"refs": [
@@ -5327,7 +5327,7 @@
 						"id": "hc-chunchu-annoy",
 						"ratio": 2,
 						"time": "night",
-						"at": "like a boy being spoon-fed",
+						"at": "like a little boy being spoon-fed",
 						"alt": "Chunchu, magenta silk, trapped between three doting aunts, looking twelve against his will.",
 						"prompt": "HEEWON STYLE — a KOREAN WEBTOON movie still PAINTED like a premium digital painting, the look of a dramatic manhwa cover. A 2:1 movie frame composed for a 2:1 letterbox crop. NOT photoreal. Bold THICK black ink line. Intimate close four-shot. NIGHT GROUND: built on BLACK. ONE device: Chunchu's annoyed adult face hemmed in by three older women. Chunchu 29, MAGENTA silk #D8258C, thin moustache, shoulders hunched, cheeks still red from the pinch, trying to speak, failing. AGE LOCK — aunts in their FORTIES AND FIFTIES: Dukman EARLY FORTIES ORANGE-RED #E8552B, dry fond smile. Chunmyung LATE FORTIES / FIFTY LAVENDER-PURPLE #d8a0e8, silver-grey hair, NO gold crown, mother-energy. Sungman EARLY FORTIES SALMON-ORANGE peach silk, still reaching. He looks like a boy being fed. Sheet LEFT to RIGHT: Chunchu, Dukman, Chunmyung, Sungman. Faces ONLY from the sheet. WHITE sclera, ink-BLACK iris AND pupil. FORBIDDEN: photoreal, teenage women, crowns, glow, Chunchu happy. No text. No watermark. CANON — KOREAN FACES on every person, named or extra: living eyes with WHITE sclera, a small catchlight, and BLACK ink-black iris and pupil (never brown, hazel, amber, honey, gold, blue, grey, green or purple). Never paint the entire eyeball solid black. A low soft Korean nasal bridge, never a high European, Roman or Persian nose. East Asian bone: single-lidded or low-creased eyes, straight or softly arched brows, broad cheekbones, flatter facial planes, warm ivory to sun-browned skin, straight coarse black hair. Never Western, Latin, or mixed-race features, never deep-set double-lidded western eyes. | KIM CHUNCHU — FACE and garments from attached /ch_chunchu.png (face only; invent a new pose). Look: Slim and elegant; shoulder-length loose black hair parted in the middle; amused eyes, small knowing smile. Unmistakably Korean face: BLACK eyes (never brown, blue or grey), a small straight Korean nose with a low bridge, smooth oval face. Dress: Magenta-crimson silk po with a charcoal sash, dark layered collar. Silk even on campaign. Now: Thin moustache and goatee stubble. Demeanor: Diplomat and strategist: talks with his hands, smiles while calculating, never shouts; half-lidded watchful eyes. #D8258C as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: front-line armored warrior pose; shouting battle face; katana; Never a Chinese-style hat: no futou, no winged samo, no brimmed black gat; out of battle he wears only the small black Silla jougwan feather cap or a bare topknot with a gold pin.; Never a large or high-bridged nose; never light-coloured eyes.. | QUEEN SUNDUK — FACE and garments from attached /ch_sunduk.png (face only; invent a new pose). Hair ornament matches attached /bn_sunduk.png when the head is visible. Look: Pale oval face, dark calm eyes; black hair in a full coiled updo; when crowned, the gold Silla tree-and-antler crown hung with jade gogok. Dress: Crimson court robe with gold phoenix brocade, blue embroidered cape-collar, a red ribbon bow at the chest. Crown: Silla gold crown exactly as the attached museum photo (Cheonmachong / Hwangnamdaechong, 27 to 36 cm tall, as tall again as the face): an OPEN crown with no cap or lining, the hair and topknot showing through it. A NARROW flat gold headband (about a thumb wide) sits level on the forehead. Rising from it, THREE flat sheet-gold tree uprights, one at the centre front and one over each ear: each is a straight vertical stem whose short straight side-branches turn UP at right angles in three or four stacked tiers (like 出), every tip a small bud or heart. At the BACK, two shorter flat antler-shaped uprights angle outward with alternating branches, seen behind the tree uprights, never curling out like horns at the sides. Every upright and the band is hung on fine gold wires with hundreds of small round trembling gold spangles and many curved pale-green jade gogok. From the band at each temple, a long pendant chain of gold leaf-shapes falls past the cheek to the collarbone. Thin, bright, pale gold-silver sheet that trembles and catches light. NEVER a solid basket, never a castle battlement or fence, never horns or deer antlers curving at the sides, never a cap inside, never a European spiked crown or tiara. Demeanor: Composed, faint smile, wit in the eyes; looks up at the sky (Cheomseongdae). Never weepy, never cowed. #E8552B as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: Tang empress costume; fantasy tiara in place of the Silla gold crown. | PRINCESS CHUNMYUNG — FACE and garments from attached /ch_chunmyung.png (face only; invent a new pose). Hair ornament matches attached /bn_chunmyung.png when the head is visible. #d8a0e8 as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. | PRINCESS SUNGMAN — FACE and garments from attached /ch_seungman.png (face only; invent a new pose). Hair ornament matches attached /bn_jinduk.png when the head is visible. #9d7bd0 as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. | PLACE Surabol (서라벌 (경주)) — attached board /pl_eastern_palace.png; keep this exact architecture and ground. Seorabeol palace: Silla giwa halls, packed-earth yards, timber verandas. | COSTUME CHARTS (attached): cut, collar, sleeve, sash, trouser and skirt shapes of every Samhan figure follow the chart for their kingdom; it is a style chart, so ignore its labels, captions, maps, poses and faces. Named people keep their portrait face and colours; extras and soldiers dress like the chart (a commoner like its commoners, an official like its officials, a soldier like its soldiers). COMMONERS in every Samhan kingdom wear SIMPLE WHITE: plain undyed white or off-white hemp and ramie jackets, wide trousers and skirts, a cloth sash, straw sandals or bare feet, hair in a plain topknot or braid — no dyed silk, no dots, no gold; colour belongs to rank, so a crowd of farmers, porters, servants and townsfolk reads as a field of soft white cloth with the officials' colours standing out of it. Silla: attached /ref_hanbok_silla.png. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"refs": [
@@ -5356,7 +5356,7 @@
 						"id": "hc-chunchu-tea",
 						"ratio": 2,
 						"time": "night",
-						"at": "He sits. He drinks the tea.",
+						"at": "he sits down and drinks his tea",
 						"alt": "Chunchu sits smaller than his age with a tea bowl; Dukman, Chunmyung and Sungman hem him in with the lamp, still treating him as the favorite boy.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Intimate close four-shot, low from the tea, shallow DOF. Mise-en-scène: the same side-room floor, one oil lamp and two tea bowls. Chunchu sitting, magenta silk, adult face looking younger because the room has made him twelve again — shoulders slightly hunched, tea bowl in both hands, not mentioning the crown. Princess Chunmyung at his shoulder telling him without words to straighten up. Princess Sungman leaning in, fond. Princess Dukman across the lamp, composed, a faint smile. ONE device: the tea bowl as the bright disc they all lean toward. Night tenebrism. LEFT of the sheet = Chunchu (NO jougwan, NO crown). Then Dukman (NO crown). Then Chunmyung. RIGHT = Sungman. Faces ONLY from the sheet. No text. No watermark. INTRO-CARD LOOK. COLOR LOCK: Dukman orange-red silk #E8552B; Chunmyung lavender-purple silk #d8a0e8, silver-grey hair, NO gold crown; Sungman salmon-orange peach silk. Women SAD, grieving, tears. NOT photoreal. ",
 						"refs": [
@@ -5423,7 +5423,7 @@
 						"id": "hc-pavilion-charm",
 						"ratio": 2,
 						"time": "night",
-						"at": "On the outer door, someone has pasted a Bihyung charm",
+						"at": "Someone has pasted a Bihyung charm on the outer door",
 						"alt": "Night: full Bihyung charm (rider and hanja poem) on the Harmony Council pavilion door by the moon pond.",
 						"people": [],
 						"refs": [
@@ -5438,8 +5438,8 @@
 				"blocks": [
 					{
 						"kind": "p",
-						"html": "One night earlier, he is still breathing.",
-						"ko": "하룻밤 전, 그는 아직 숨을 쉰다."
+						"html": "Go back one night, and he's still breathing.",
+						"ko": "하룻밤만 거슬러 올라가면, 그는 아직 숨을 쉬고 있다."
 					},
 					{
 						"kind": "section",
@@ -5453,23 +5453,23 @@
 					},
 					{
 						"kind": "p",
-						"html": "An old king lies in the bed under one lamp, with three women around him. By the screen stands a man who should not be this quiet.",
-						"ko": "등잔 하나 아래 늙은 임금이 누워 있고, 여자 셋이 그 둘레에 앉았다. 병풍 곁에는 이토록 조용하면 안 되는 사내가 서 있다."
+						"html": "An old king is dying in his bed by the light of one lamp, with three women sitting around him. Over by the screen stands a man who, if you knew him, you'd say is being far too quiet.",
+						"ko": "등잔 하나 켜 둔 방에서 늙은 임금이 죽어 가고, 여자 셋이 그 곁에 둘러앉아 있다. 병풍 곁에는 사내 하나가 서 있는데, 그를 아는 사람이라면 오늘따라 너무 조용하다고 했을 것이다."
 					},
 					{
 						"kind": "p",
-						"html": "His daughters Dukman and Chunmyung are here, and their cousin Sungman. They are all the blood he has left.",
-						"ko": "딸 덕만과 천명, 그리고 사촌 승만이 와 있다. 그에게 남은 핏줄은 이 셋뿐이다."
+						"html": "The women are his daughters, Dukman and Chunmyung, and their cousin Sungman. They're all the family he has left.",
+						"ko": "여자들은 그의 딸 덕만과 천명, 그리고 사촌 승만이다. 그에게 남은 핏줄은 이 셋이 전부다."
 					},
 					{
 						"kind": "p",
-						"html": "Yongsu is here because he married Chunmyung. He keeps this house’s books, and he is the king’s son-in-law.",
-						"ko": "용수는 천명과 혼인했기에 와 있다. 이 집의 장부를 맡은 서기이고, 임금의 사위다."
+						"html": "The man is Yongsu, Chunmyung's husband. He's the clerk of this house, and tonight he's here as the king's son-in-law.",
+						"ko": "사내는 천명의 남편 용수다. 이 집의 서기인데, 오늘 밤엔 임금의 사위로 와 있다."
 					},
 					{
 						"kind": "p",
-						"html": "He looks worse than the daughters do. He is Chunchu’s father. You’ll meet the two of them properly in Bihyung. Not tonight.",
-						"ko": "딸들보다 상한 얼굴이다. 춘추의 아버지다. 그 둘의 일은 비형에서 제대로 본다. 오늘 밤은 아니다."
+						"html": "Honestly, he looks worse than either of the daughters. He's also Chunchu's father, though you'll get to know the two of them properly later, in Bihyung. Tonight isn't about them.",
+						"ko": "솔직히 딸들보다 그의 얼굴이 더 상해 보인다. 그는 춘추의 아버지이기도 한데, 두 사람 이야기는 나중에 비형에서 제대로 하게 된다. 오늘 밤은 그들의 밤이 아니다."
 					},
 					{
 						"kind": "card",
@@ -5490,8 +5490,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "They come. He looks at them the way a man looks at a ledger he is closing.",
-						"ko": "셋이 온다. 그는 장부를 덮는 사람처럼 셋을 본다."
+						"html": "They come over, and he looks at them the way a man looks over a ledger he's about to close for good.",
+						"ko": "셋이 다가오자, 그는 이제 영영 덮을 장부를 마지막으로 훑어보는 사람처럼 셋을 본다."
 					},
 					{
 						"kind": "dialogue",
@@ -5510,8 +5510,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He finds Chunmyung first. The eldest.",
-						"ko": "먼저 천명을 찾는다. 맏딸이다."
+						"html": "He finds Chunmyung first, since she's the eldest.",
+						"ko": "맏딸이니, 그는 천명부터 찾는다."
 					},
 					{
 						"kind": "dialogue",
@@ -5541,8 +5541,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He has already looked past her. At the man by the screen.",
-						"ko": "이미 딸을 지나, 병풍 곁의 사내를 본다."
+						"html": "But he's already looking past her, at the man by the screen.",
+						"ko": "그런데 그의 눈은 벌써 딸을 지나 병풍 곁의 사내에게 가 있다."
 					},
 					{
 						"kind": "dialogue",
@@ -5559,8 +5559,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Yongsu comes. He does not talk to the dark. He takes the hand.",
-						"ko": "용수가 온다. 어둠에 대고 말하지 않는다. 그 손을 잡는다."
+						"html": "Yongsu comes over. For once he doesn't mutter at the dark; he just takes the old man's hand.",
+						"ko": "용수가 다가온다. 이번만은 어둠에 대고 중얼거리지 않고, 그냥 노인의 손을 잡는다."
 					},
 					{
 						"kind": "dialogue",
@@ -5577,8 +5577,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Yongsu’s mouth is a little open, the way it is when he has run out of rafters.",
-						"ko": "용수의 입이 조금 벌어져 있다. 서까래에 댈 말이 떨어졌을 때의 그 얼굴이다."
+						"html": "Yongsu's mouth hangs a little open, the way it does when he's run out of things to say to the rafters.",
+						"ko": "용수의 입이 조금 벌어져 있다. 서까래에 대고 할 말이 다 떨어졌을 때 늘 짓는 얼굴이다."
 					},
 					{
 						"kind": "dialogue",
@@ -5621,8 +5621,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "They look at each other. Neither of them says it aloud.",
-						"ko": "둘이 눈을 맞춘다. 누구도 그 말을 입 밖에 내지 않는다."
+						"html": "They look at each other, and neither of them seems to need to say anything else.",
+						"ko": "둘이 서로 눈을 맞춘다. 더 할 말은 없는 듯하다."
 					},
 					{
 						"kind": "dialogue",
@@ -5641,13 +5641,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "Yongsu nods once. He is not a man who nods in front of people.",
-						"ko": "용수가 한 번 끄덕인다. 남 앞에선 끄덕이지 않는 사람이다."
+						"html": "Yongsu nods, just once, which for him is a lot. He isn't the kind of man who nods in front of people.",
+						"ko": "용수가 고개를 한 번 끄덕인다. 그로서는 큰일이다. 남들 앞에서 끄덕이는 사람이 아니니까."
 					},
 					{
 						"kind": "p",
-						"html": "He has already turned to Sungman. The niece.",
-						"ko": "이미 승만 쪽으로 고개를 돌렸다. 조카다."
+						"html": "By then the king has already turned to Sungman, his niece.",
+						"ko": "그때 임금은 이미 조카 승만에게로 고개를 돌린 뒤다."
 					},
 					{
 						"kind": "dialogue",
@@ -5681,13 +5681,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "It is the word he wanted from her, and he lets it hang in the room.",
-						"ko": "그가 듣고 싶던 한마디다. 그는 그 말을 방 안에 그대로 둔다."
+						"html": "That's the word he was hoping for, and he lets it stay in the room a while.",
+						"ko": "그가 듣고 싶던 말이 바로 그것이라, 그는 그 말을 한동안 방 안에 그대로 둔다."
 					},
 					{
 						"kind": "p",
-						"html": "Dukman comes last, the one about to take the seat.",
-						"ko": "덕만이 마지막이다. 곧 그 자리에 앉을 아이."
+						"html": "Dukman comes last, since she's the one about to take his seat.",
+						"ko": "덕만은 맨 마지막이다. 곧 그 자리에 앉을 사람이 그녀이니까."
 					},
 					{
 						"kind": "dialogue",
@@ -5748,8 +5748,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He looks at her a long time. She looks back, and for that while the other two might as well have left the room.",
-						"ko": "그는 오래 딸을 본다. 딸도 마주 본다. 그동안만은 나머지 둘이 방을 나간 것만 같다."
+						"html": "He looks at her for a long time, and she looks right back. For that moment, it's as if the other two aren't in the room at all.",
+						"ko": "그는 한참 딸을 바라보고, 딸도 그 눈을 똑바로 마주 본다. 그 순간만큼은 나머지 둘이 방에 없는 것만 같다."
 					},
 					{
 						"kind": "dialogue",
@@ -5778,13 +5778,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "She does not answer. She does not look away.",
-						"ko": "대답하지 않는다. 눈을 피하지도 않는다."
+						"html": "She doesn't answer him, but she doesn't look away either.",
+						"ko": "그녀는 대답하지 않는다. 그렇다고 눈을 피하지도 않는다."
 					},
 					{
 						"kind": "p",
-						"html": "He asks if the lamp has oil. It does. Then he doesn’t ask anything else.",
-						"ko": "등잔에 기름이 남았느냐고 묻는다. 남았다. 그 다음엔 아무것도 묻지 않는다."
+						"html": "He asks whether there's still oil in the lamp. There is, and after that he doesn't ask anything else.",
+						"ko": "그는 등잔에 아직 기름이 있느냐고 묻는다. 있다는 대답을 듣고 나서는, 더는 아무것도 묻지 않는다."
 					},
 					{
 						"kind": "card",
@@ -5808,13 +5808,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "Yongsu is still holding the hand.",
-						"ko": "용수는 그 손을 아직 잡고 있다."
+						"html": "Yongsu is still holding his hand.",
+						"ko": "용수는 아직도 그 손을 잡고 있다."
 					},
 					{
 						"kind": "p",
-						"html": "The women have already gone next door. He has not noticed.",
-						"ko": "여자들은 이미 옆방으로 갔다. 그는 모른다."
+						"html": "The women have already gone into the next room, and he hasn't even noticed.",
+						"ko": "여자들은 벌써 옆방으로 건너갔는데, 그는 그것도 모르고 있다."
 					},
 					{
 						"kind": "scene",
@@ -5823,13 +5823,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "The three of them sit down. Dukman. Chunmyung. Sungman. Every Sacred Bone woman left in Silla, in one room, lamp still warm from the last one.",
-						"ko": "셋이 앉는다. 덕만. 천명. 승만. 신라에 남은 성골 여자가 한 방이다. 등잔은 아직 저쪽 방 온기를 머금고 있다."
+						"html": "The three of them sit down together, Dukman, Chunmyung and Sungman. That's every Sacred Bone woman left in Silla, all in one room, and the lamp is still warm from the room next door.",
+						"ko": "셋이 함께 앉는다. 덕만과 천명과 승만. 신라에 남은 성골 여자가 모두 한 방에 모인 셈이고, 등잔은 아직 옆방의 온기를 머금고 있다."
 					},
 					{
 						"kind": "p",
-						"html": "They do not talk about the crown. Not yet. They talk the way aunts talk when the men have left.",
-						"ko": "왕위 얘기는 아직 안 한다. 남자들이 빠진 방에서 이모들이 하는 그 말투다."
+						"html": "Nobody brings up the crown yet. Instead they talk the way aunts always talk once the men have left the room.",
+						"ko": "아직은 아무도 왕위 얘기를 꺼내지 않는다. 대신 남자들이 방을 나가면 이모들이 늘 그러듯 수다를 떤다."
 					},
 					{
 						"kind": "dialogue",
@@ -5872,13 +5872,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "A shadow stops at the screen door. The favorite nephew of every woman in this room. Twenty-nine. Two children. They still talk about him as if he were in the cradle.",
-						"ko": "그림자 하나가 문살 앞에서 선다. 이 방 여자들 모두의 제일 예쁜 조카. 스물아홉. 자식이 둘이다. 그래도 요람에 있을 때처럼 말한다."
+						"html": "Then a shadow stops outside the screen door. It belongs to every woman's favorite nephew, who is twenty-nine and has two children of his own, though you'd never guess it from the way they still talk about him.",
+						"ko": "그때 문살 밖에 그림자 하나가 멈춘다. 이 방 여자들 모두가 제일 아끼는 조카다. 나이는 스물아홉에 자식도 둘이나 있는데, 이모들 말투만 들으면 아직 요람에 누운 아기 같다."
 					},
 					{
 						"kind": "p",
-						"html": "He comes in the way he always comes in. A little late. Dressed for it. The three of them turn as one.",
-						"ko": "늘 들어오던 대로 들어온다. 조금 늦고. 옷은 차려입고. 셋이 한꺼번에 돌아본다."
+						"html": "He comes in the way he always does, a little late and very well dressed, and all three of them turn around at once.",
+						"ko": "그는 늘 그렇듯 조금 늦게, 옷은 말끔히 차려입고 들어온다. 셋이 한꺼번에 돌아본다."
 					},
 					{
 						"kind": "dialogue",
@@ -5917,13 +5917,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "Chunmyung has his left cheek between two fingers. Sungman has the right. Dukman is not above it.",
-						"ko": "천명이 왼쪽 볼을 두 손가락으로 집는다. 승만이 오른쪽을 집는다. 덕만도 빠지지 않는다."
+						"html": "Before he can sit, Chunmyung has his left cheek pinched between two fingers and Sungman has the right one. Dukman, future king or not, isn't above it either.",
+						"ko": "앉기도 전에 천명이 두 손가락으로 그의 왼쪽 볼을 꼬집고, 승만이 오른쪽 볼을 꼬집는다. 곧 임금이 될 덕만도 거기서 빠지지 않는다."
 					},
 					{
 						"kind": "p",
-						"html": "A father of two, and he sits there like a boy being spoon-fed.",
-						"ko": "자식 둘 둔 아비가, 밥 떠먹여 주는 아이 얼굴로 앉아 있다."
+						"html": "He's a grown man with two kids, and here he is, sitting there like a little boy being spoon-fed.",
+						"ko": "자식이 둘이나 있는 다 큰 어른이, 밥 떠먹여 주는 꼬마처럼 앉아 있다."
 					},
 					{
 						"kind": "dialogue",
@@ -6006,8 +6006,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He sits. He drinks the tea. He does not mention the crown again. When he leaves, Chunmyung tells him to straighten his shoulders, as if he were still twelve.",
-						"ko": "앉는다. 차를 마신다. 왕위는 다시 꺼내지 않는다. 나갈 때 천명이 어깨 펴라고 한다. 열두 살 때처럼."
+						"html": "So he sits down and drinks his tea, and he doesn't bring up the crown again. When he gets up to leave, Chunmyung tells him to straighten his shoulders, as if he were still twelve.",
+						"ko": "그래서 그는 앉아 차를 마시고, 다시는 왕위 얘기를 꺼내지 않는다. 일어나 나갈 때 천명은 어깨 좀 펴라고 한다. 아직 열두 살인 것처럼."
 					},
 					{
 						"kind": "dialogue",
@@ -6033,8 +6033,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The lamp burns down. That night the pavilion lights.",
-						"ko": "등잔이 잦아든다. 그날 밤, 정자에 불이 켜진다."
+						"html": "The lamp burns low. That same night, the lights go on in the pavilion.",
+						"ko": "등잔이 잦아든다. 그리고 그날 밤, 정자에 불이 켜진다."
 					},
 					{
 						"kind": "section",
@@ -6056,28 +6056,28 @@
 					},
 					{
 						"kind": "p",
-						"html": "They meet in a small pavilion off the pond. On the outer door, someone has pasted a Bihyung charm — the same face Surabol sticks on every gate so ghosts will not stay. Even the Council house keeps one.",
-						"ko": "연못가 작은 정자에서 모인다. 바깥문에는 누가 비형 부적을 붙여 두었다 — 서라벌이 귀신 쫓으려고 모든 문에 붙이는 그 얼굴. 화백이 모이는 집도 예외가 아니다."
+						"html": "They meet in a small pavilion off the pond. Someone has pasted a Bihyung charm on the outer door, the same face Surabol sticks on every gate so ghosts won't stay, and apparently even the Council house isn't too proud for one.",
+						"ko": "그들은 연못가 작은 정자에서 모인다. 바깥문엔 누가 비형 부적을 붙여 놓았다. 서라벌 사람들이 귀신 머물지 말라고 대문마다 붙이는 바로 그 얼굴인데, 화백이 모이는 집이라고 예외는 아닌 모양이다."
 					},
 					{
 						"kind": "p",
-						"html": "Night in a small pavilion off the pond. Someone lights the small brazier. The flame is red first.",
-						"ko": "연못가 작은 정자다. 누가 화로에 불을 붙인다. 불꽃은 먼저 붉다."
+						"html": "Someone lights the little brazier, and the flame comes up red at first.",
+						"ko": "누가 작은 화로에 불을 붙이자, 불꽃이 처음엔 붉게 오른다."
 					},
 					{
 						"kind": "p",
-						"html": "It runs hotter. The flame turns blue. Only then may the session start.",
-						"ko": "불이 더 뜨거워진다. 불꽃이 푸르게 바뀐다. 그제야 회의가 시작된다."
+						"html": "As it gets hotter the flame turns blue, and only then are they allowed to begin.",
+						"ko": "불이 더 달아오르면서 불꽃이 푸르게 바뀌고, 그제야 회의를 시작할 수 있다."
 					},
 					{
 						"kind": "p",
-						"html": "Each sleeve has a cup of tea and a wooden piece on a personal mat. They vote by setting the piece on either side of the cup.",
-						"ko": "소매마다 차 한 잔과 개인 자리보 위의 나무패가 있다. 잔의 좌우에 패를 놓는 것이 표다."
+						"html": "In front of each of them is a cup of tea and a wooden piece on a little mat of their own. They vote by putting the piece on one side of the cup or the other.",
+						"ko": "저마다 앞에 차 한 잔이 놓이고, 제 몫의 작은 자리보 위에 나무패가 하나씩 있다. 패를 잔의 이쪽에 놓느냐 저쪽에 놓느냐로 표를 던진다."
 					},
 					{
 						"kind": "p",
-						"html": "The Council decides by <b>unanimity</b>. One voice against is enough to stop a name. That is why it takes all night.",
-						"ko": "화백은 <b>만장일치</b>로 정한다. 반대 하나면 이름이 멈춘다. 그래서 밤이 샌다."
+						"html": "The Council decides by <b>unanimity</b>, so a single voice against is enough to stop a name, which is exactly why these things take all night.",
+						"ko": "화백은 <b>만장일치</b>로 정한다. 반대가 하나만 있어도 이름이 멈추니, 이런 자리가 밤을 꼬박 새우는 것도 당연하다."
 					},
 					{
 						"kind": "diagram",
@@ -6184,28 +6184,28 @@
 					},
 					{
 						"kind": "p",
-						"html": "Six mats unmade a king in this room. Tonight they are being asked to make a queen.",
-						"ko": "이 방에서 여섯 자리가 왕 하나를 끌어내렸다. 오늘 밤 그 자리들은 여왕 하나를 세우라는 청을 받는다."
+						"html": "Six mats once unmade a king in this very room, and tonight the same six are being asked to make a queen.",
+						"ko": "이 방에서 여섯 자리가 왕 하나를 끌어내린 적이 있는데, 오늘 밤 그 여섯 자리가 여왕 하나를 세워 달라는 청을 받는다."
 					},
 					{
 						"kind": "p",
-						"html": "One of tonight’s six was in the room that night too, at the end of the table with a brush. Eulje is seventy-seven now. Nobody has to explain the rules to him.",
-						"ko": "오늘 밤 여섯 가운데 하나는 그날 밤에도 이 방에 있었다. 탁자 끝에서 붓을 들고. 을제는 이제 일흔일곱이다. 그에게 규칙을 설명해 줄 사람은 없다."
+						"html": "One of tonight's six was here that night too, sitting at the end of the table with a brush. Eulje is seventy-seven now, and nobody needs to explain the rules to him.",
+						"ko": "오늘 밤 여섯 가운데 한 사람은 그날 밤에도 이 방에 있었다. 탁자 끝에서 붓을 들고 앉아 있었다. 을제는 이제 일흔일곱이고, 그에게 규칙을 설명해 줄 사람은 없다."
 					},
 					{
 						"kind": "p",
-						"html": "Six seats. Yushin has none. He has a wall, and he is leaning on it, because the Marshal was invited to answer questions, not to ask them.",
-						"ko": "자리는 여섯. 유신의 자리는 없다. 벽이 있고, 그는 거기 기대어 있다. 대장군은 물음에 답하라고 부른 것이지, 물으라고 부른 게 아니다."
+						"html": "That makes six seats, and Yushin doesn't have one. What he has is a wall to lean on, since the Marshal was invited to answer questions, not to ask them.",
+						"ko": "자리는 여섯인데 유신의 자리는 없다. 그에게 있는 건 기댈 벽 하나다. 대장군은 물음에 답하러 불려 온 것이지, 물으러 온 게 아니니까."
 					},
 					{
 						"kind": "p",
-						"html": "The first count comes out three to three, a hung jury in silk.",
-						"ko": "초투표는 셋 대 셋, 비단 옷 입은 배심이 갈렸다."
+						"html": "The first count comes out three to three, which is basically a hung jury in silk.",
+						"ko": "첫 투표는 셋 대 셋으로 갈린다. 비단옷 입은 배심원단이 갈린 셈이다."
 					},
 					{
 						"kind": "p",
-						"html": "Three pieces go to the yes side of the cup. Three go to the no side.",
-						"ko": "패 셋은 잔의 찬성 쪽, 셋은 반대 쪽."
+						"html": "Three pieces sit on the yes side of the cup, and three on the no side.",
+						"ko": "패 셋은 잔의 찬성 쪽에, 셋은 반대 쪽에 놓여 있다."
 					},
 					{
 						"kind": "diagram",
@@ -6225,8 +6225,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Then the names start. Somebody always tries a man first.",
-						"ko": "이제 이름들이 오간다. 누군가는 꼭 남자 이름부터 꺼낸다."
+						"html": "Then the names start, and of course somebody always tries a man first.",
+						"ko": "그러고 나서 이름들이 오가기 시작하는데, 늘 그렇듯 누군가는 남자 이름부터 꺼낸다."
 					},
 					{
 						"kind": "dialogue",
@@ -6250,8 +6250,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Chunchu is not in the room. He was nine when he learned why.",
-						"ko": "춘추는 그 방에 없다. 왜 없는지는 아홉 살 때 배웠다."
+						"html": "Chunchu isn't in the room, and he learned why when he was nine.",
+						"ko": "춘추는 그 방에 없다. 왜 없어야 하는지는 아홉 살 때 이미 배웠다."
 					},
 					{
 						"kind": "flashback",
@@ -6346,8 +6346,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Tonight Chunchu is sitting on the rail of the little bridge over the pond. Every man who leaves the pavilion will have to pass him.",
-						"ko": "오늘 밤, 춘추는 연못 위 작은 다리 난간에 앉아 있다. 정자를 나서는 사내는 누구든 그 앞을 지나야 한다."
+						"html": "Tonight he's sitting on the rail of the little bridge over the pond instead, where every man leaving the pavilion will have to walk right past him.",
+						"ko": "대신 오늘 밤 그는 연못 위 작은 다리 난간에 앉아 있다. 정자에서 나오는 사내라면 누구든 그 앞을 지나가야 하는 자리다."
 					},
 					{
 						"kind": "dialogue",
@@ -6373,8 +6373,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "By the wall, Yushin does not move. He has heard it before, and he expects to hear it for the rest of his life.",
-						"ko": "벽 앞의 유신은 꿈쩍하지 않는다. 전에도 들은 말이고, 평생 듣게 될 말이다."
+						"html": "Over by the wall, Yushin doesn't move. He's heard this one before, and he'll probably be hearing it for the rest of his life.",
+						"ko": "벽 앞의 유신은 꿈쩍도 하지 않는다. 전에도 들은 말이고, 아마 평생 듣게 될 말이다."
 					},
 					{
 						"kind": "card",
@@ -6397,8 +6397,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The newest member of the Council — a Hwarang barely seated among them — stands up.",
-						"ko": "회의의 가장 새로운 일원 — 겨우 자리를 얻은 젊은 화랑 하나가 일어선다."
+						"html": "The newest member of the Council, a Hwarang who has barely warmed his seat, stands up.",
+						"ko": "회의의 가장 새로운 일원, 자리에 앉은 지 얼마 되지도 않은 젊은 화랑 하나가 일어선다."
 					},
 					{
 						"kind": "card",
@@ -6455,8 +6455,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Murim looks at the brazier for a long time. Then he moves his piece without a word, the way a man pays a debt he has decided not to argue about. Four to two.",
-						"ko": "무림은 한참 화로를 본다. 그러고는 말없이 패를 옮긴다. 따지지 않기로 한 빚을 갚는 사람처럼. 넷 대 둘."
+						"html": "Murim stares at the brazier for a long while. Then, without a word, he moves his piece, the way a man pays off a debt he's decided not to argue about anymore. That makes it four to two.",
+						"ko": "무림은 한참 화로만 바라본다. 그러다 말없이 패를 옮긴다. 더는 따지지 않기로 한 빚을 갚는 사람처럼. 이로써 넷 대 둘이다."
 					},
 					{
 						"kind": "dialogue",
@@ -6518,13 +6518,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "Five to one. Every face in the pavilion turns to the oldest sleeve in it. One voice against is still enough.",
-						"ko": "다섯 대 하나. 정자 안의 모든 얼굴이 가장 늙은 소매에게로 돌아간다. 반대 하나면 여전히 충분하다."
+						"html": "Five to one. Every face in the pavilion turns toward the oldest sleeve in the room, because one voice against is still enough.",
+						"ko": "다섯 대 하나. 정자 안의 모든 얼굴이 가장 나이 든 소매에게로 돌아간다. 반대 하나로도 여전히 충분하니까."
 					},
 					{
 						"kind": "p",
-						"html": "Suljong’s hand is on his piece. It stays there. The brazier, which was blue, is going red again.",
-						"ko": "술종의 손이 패 위에 있다. 그대로 있다. 푸르던 화롯불이 다시 붉어지고 있다."
+						"html": "Suljong's hand rests on his piece and stays there. Meanwhile the brazier, which had been burning blue, is slowly going red again.",
+						"ko": "술종의 손이 패 위에 얹혀 그대로 있다. 그사이 푸르게 타던 화롯불이 서서히 다시 붉어지고 있다."
 					},
 					{
 						"kind": "dialogue",
@@ -6564,8 +6564,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He moves the piece. All six sit on the yes side. He will say the word again in the morning, in a corridor, not quite quietly enough.",
-						"ko": "그가 패를 옮긴다. 여섯이 모두 찬성 쪽에 앉는다. 아침에 그는 그 말을 한 번 더 한다. 어느 복도에서, 충분히 작지 않은 목소리로."
+						"html": "He moves the piece, and now all six sit on the yes side. He'll say the same word again in the morning, in some corridor, and not quite as quietly as he thinks.",
+						"ko": "그가 패를 옮기고, 이제 여섯 패가 모두 찬성 쪽에 놓인다. 아침이 되면 그는 어느 복도에서 같은 말을 또 하게 될 것이다. 자기 생각만큼 작은 목소리는 아니게."
 					},
 					{
 						"kind": "diagram",
@@ -6596,8 +6596,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Across the floor, Yushin catches the Second Blade's eye. He and Bidam have been trading wins since they were boys in the yard. The count stands at one hundred and eight apiece. Neither lets the other stay ahead for long.",
-						"ko": "마루 건너, 유신이 제이검과 눈을 맞춘다. 그와 비담은 연무장 소년 시절부터 승패를 주고받아 왔다. 수는 백팔 대 백팔. 어느 쪽도 상대를 오래 앞서 두지 않는다."
+						"html": "Across the floor, Yushin catches the Second Blade's eye. He and Bidam have been trading wins since they were boys in the yard, and the count stands at one hundred and eight apiece, because neither of them ever lets the other stay ahead for long.",
+						"ko": "마루 건너편에서 유신이 제이검과 눈을 맞춘다. 그와 비담은 연무장 소년 시절부터 승패를 주고받아 왔고, 지금 수는 백팔 대 백팔이다. 둘 다 상대가 오래 앞서는 꼴을 못 보기 때문이다."
 					},
 					{
 						"kind": "dialogue",
@@ -6632,8 +6632,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The brazier is out by the time Alchun carries the six pieces to the princess’s door. He carries them in his fist, because nobody told him there was a box.",
-						"ko": "알천이 여섯 개의 패를 공주의 문 앞까지 들고 갈 무렵, 화로는 꺼져 있다. 그는 패를 주먹에 쥐고 간다. 담는 함이 있다는 걸 아무도 일러 주지 않았으니까."
+						"html": "By the time Alchun carries the six pieces to the princess's door, the brazier has gone out. He carries them in his fist, since nobody told him there was a box for them.",
+						"ko": "알천이 여섯 개의 패를 공주의 문 앞까지 가져갈 즈음, 화로는 이미 꺼져 있다. 그는 패를 주먹에 쥐고 간다. 담아 가는 함이 있다는 걸 아무도 알려 주지 않았기 때문이다."
 					},
 					{
 						"kind": "dialogue",
@@ -6693,18 +6693,18 @@
 					},
 					{
 						"kind": "p",
-						"html": "He leaves the pieces in her hand. Nobody told him there was a box, and he is not going back for one.",
-						"ko": "그는 패를 그녀의 손에 맡기고 간다. 담는 함이 있다는 걸 아무도 안 일러 줬고, 그는 그걸 찾으러 돌아가지 않는다."
+						"html": "He leaves the pieces in her hand. Nobody told him about the box, and he certainly isn't going back for one now.",
+						"ko": "그는 패를 그녀의 손에 쥐여 주고 간다. 함 얘기는 아무도 해 주지 않았고, 이제 와서 그걸 가지러 돌아갈 생각도 없다."
 					},
 					{
 						"kind": "p",
-						"html": "She sets the six pieces in a line on the floor. She does not try the chair.",
-						"ko": "그녀는 여섯 개의 패를 바닥에 한 줄로 놓는다. 자리는 앉아 보지 않는다."
+						"html": "She lays the six pieces out in a line on the floor. She doesn't try out the chair.",
+						"ko": "그녀는 여섯 개의 패를 바닥에 한 줄로 늘어놓는다. 의자에 앉아 보지는 않는다."
 					},
 					{
 						"kind": "p",
-						"html": "She doesn’t sleep. The lamp does.",
-						"ko": "그녀는 자지 않는다. 등잔은 잔다."
+						"html": "She stays up all night, long after the lamp has gone out.",
+						"ko": "그녀는 등잔이 꺼진 뒤에도 밤새 잠들지 않는다."
 					},
 					{
 						"kind": "scene",
@@ -6713,8 +6713,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "A few weeks after the crowning, word reaches Chang’an too. The emperor of the West has opinions as well.",
-						"ko": "즉위 몇 주 뒤, 소식이 장안에도 닿는다. 서국의 황제에게도 할 말이 있다."
+						"html": "A few weeks after the crowning, the news reaches Chang'an too, and it turns out the emperor of the West has some opinions of his own.",
+						"ko": "즉위하고 몇 주 뒤, 소식은 장안에도 닿는다. 서국의 황제에게도 나름 할 말이 있었던 모양이다."
 					},
 					{
 						"kind": "dialogue",
@@ -6788,8 +6788,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "She has the seeds planted anyway. When they bloom, they have no scent. The court decides she is a sage. She knows she simply reads people.",
-						"ko": "그래도 씨앗은 심게 한다. 꽃이 피었을 때, 과연 향이 없었다. 조정은 그녀를 신령하다 여긴다. 그녀 자신은 그저 사람을 읽을 줄 아는 것뿐임을 안다."
+						"html": "She has the seeds planted anyway, and sure enough, when they bloom they have no scent. The court decides she must be some kind of sage, but she knows she's just good at reading people.",
+						"ko": "그래도 그녀는 씨앗을 심게 하고, 과연 꽃이 피어도 향기가 없다. 조정은 그녀가 신령한 사람이라고 수군대지만, 그녀 자신은 그저 사람을 읽을 줄 알 뿐이라는 걸 안다."
 					},
 					{
 						"kind": "p",
@@ -171503,6 +171503,130 @@
 							},
 							{
 								"kind": "p",
+								"html": "The twentieth time, the rope runs out of rope. The boy lets go of it.",
+								"ko": "스무 번째에는 밧줄이 끝난다. 소년은 밧줄을 놓는다."
+							},
+							{
+								"kind": "p",
+								"html": "The water goes from brown to black to a colour nobody on the bank has a word for. Then something down there turns over, slowly, like a sleeper who has heard his name. It is longer than the ferry. Its eye is as big as the boy’s chest, and it looks at him without any hurry at all.",
+								"ko": "물이 갈색에서 검정으로, 둑 위의 누구도 이름을 모르는 빛깔로 바뀐다. 그러자 저 아래에서 무언가가 천천히 몸을 뒤집는다. 제 이름을 들은 잠꾸러기처럼. 나룻배보다 길다. 눈은 소년의 가슴만 하고, 조금도 서두르지 않고 그를 바라본다."
+							},
+							{
+								"kind": "p",
+								"html": "He counts what he sees, because that is what he does. Then he counts his breath, which is finished, and goes up.",
+								"ko": "그는 본 것을 센다. 그것이 그가 하는 일이니까. 그다음에는 숨을 센다. 숨은 다 됐고, 그는 올라간다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…얼마나 내려갔어?"
+								],
+								"en": [
+									"…How far down did you go?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"밧줄 끝보다 아래입니다."
+								],
+								"en": [
+									"Below the end of the rope."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"뭘 봤는디?"
+								],
+								"en": [
+									"What did you see down there?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"용입니다."
+								],
+								"en": [
+									"A dragon."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "Euija laughs first, as he always does. Then he looks at the boy, who has not.",
+								"ko": "의자가 먼저 웃는다. 늘 그렇듯이. 그러다 소년을 본다. 소년은 웃지 않았다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…몸집은?"
+								],
+								"en": [
+									"…How big?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"나룻배보다 깁니다. 눈이 제 가슴만 했습니다. 저를 보았습니다."
+								],
+								"en": [
+									"Longer than the ferry. Its eye was the size of my chest. It looked at me."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"그래서?"
+								],
+								"en": [
+									"And?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"그래서 올라왔습니다."
+								],
+								"en": [
+									"So I came up."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…누구헌테두 말하지 마라. 나헌테는 또 혀."
+								],
+								"en": [
+									"…Tell nobody. Tell me again."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "Nine summers from now a king will hang four paper kites over this river, and ask the one man in Baekje who has met the real thing to admire them. The man will say what is true.",
+								"ko": "아홉 해 뒤 한 임금이 종이 연 네 개를 이 강 위에 띄우고, 진짜를 만난 백제 유일의 사람에게 감탄해 달라고 청할 것이다. 그 사람은 사실을 말할 것이다."
+							},
+							{
+								"kind": "p",
 								"html": "A pale deer in the reeds, standing where nobody else is up to see it.",
 								"ko": "갈대숲의 흰 사슴 한 마리. 아무도 깨어 있지 않은 자리에 서 있다."
 							},
@@ -171920,6 +172044,184 @@
 						"kind": "p",
 						"html": "The eldest is already gone. Yung took the river gate in the night with four men and no mark on his forehead, and a boatman who will remember, years later, that the prince paid in Satek silver and asked which way the current runs at Ungjin. The answer is down. Everything at Ungjin runs down, caves included.",
 						"ko": "맏이는 이미 없다. 융은 밤에 군사 넷과 이마의 표 없이 수구문으로 빠져나갔다. 뱃사공은 세월이 한참 지나서 기억할 것이다. 왕자가 사택 은으로 삯을 치르고 웅진의 물길이 어느 쪽으로 흐르느냐 물었다고. 답은 아래다. 웅진의 모든 것은 아래로 간다. 동굴까지도."
+					},
+					{
+						"kind": "scene",
+						"label": "The Rock on the White River",
+						"ko": "백강의 바위"
+					},
+					{
+						"kind": "p",
+						"html": "The Red Fowl has the south bank of the White River and cannot get across it. Three days of wind have blown his boats back into the reeds. Rain comes sideways, out of a clear sky, whenever a hull touches the water. His diviner says the river has a keeper, and the keeper has opinions.",
+						"ko": "붉은 새는 백강 남쪽 기슭을 차지했으나 강을 건너지 못한다. 사흘 동안 바람이 배들을 갈대밭으로 도로 밀어 넣었다. 배가 물에 닿기만 하면 맑은 하늘에서도 비가 옆으로 들이친다. 점쟁이는 이 강에 주인이 있고, 그 주인이 할 말이 많다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Western diviner",
+						"chip": "#b45309",
+						"lines": [
+							"장군. 이 강에는 용이 삽니다. 비바람은 그놈 짓입니다.",
+							"용은 흰 말을 좋아합니다. 흰 말을 미끼로 쓰면 낚을 수 있습니다."
+						],
+						"en": [
+							"General. A dragon lives in this river. The weather is its doing.",
+							"Dragons love white horses. Use one for bait and it can be caught."
+						],
+						"zh": [
+							"將軍，此河有龍。風雨皆其所為。",
+							"龍好白馬。以白馬為餌，可釣也。"
+						],
+						"zhLatn": [
+							"Jiāngjūn, cǐ hé yǒu lóng. Fēngyǔ jiē qí suǒ wéi.",
+							"Lóng hào báimǎ. Yǐ báimǎ wéi ěr, kě diào yě."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"흰 말이 몇 필 남았나.",
+							"…가져와라."
+						],
+						"en": [
+							"How many white horses are left?",
+							"…Bring it."
+						],
+						"zh": [
+							"白馬尚有幾匹？",
+							"取來。"
+						],
+						"zhLatn": [
+							"Báimǎ shàng yǒu jǐ pǐ?",
+							"Qǔ lái."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The Red Fowl asks what a thing costs, and then he pays it. The horse is killed on the bank. An iron hook goes through it, and a chain goes on the hook. Over the water stands a flat rock, and he climbs out onto it and kneels, like a man at his prayers who does not pray.",
+						"ko": "붉은 새는 값을 물어보고, 물어보면 치른다. 흰 말은 기슭에서 잡혔다. 말에 쇠갈고리를 꿰고 갈고리에 쇠사슬을 달았다. 물 위로 평평한 바위가 나와 있어, 그는 거기에 올라 무릎을 꿇는다. 기도하는 사람 같은데 기도는 하지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "Beside him, in a borrowed cloak, is a young man from the other side of the river. <b>Munsa</b> is Yung’s son, one of the nephews who went down the wall. He is the first of Baekje’s own to come over, and he did it before breakfast. The Red Fowl has found him useful, because he was born on this river and knows which of its fords are lying.",
+						"ko": "그 곁에 빌린 외투를 걸친 젊은이가 서 있다. 강 건너에서 온 사람이다. <b>문사</b>는 융의 아들이고 성벽을 타고 내려온 조카들 중 하나다. 백제 사람으로는 처음 넘어왔고, 아침 먹기 전에 그랬다. 붉은 새는 그가 쓸모 있다고 본다. 이 강에서 났으니 어느 여울이 거짓말을 하는지 안다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"할머니께서 그러셨습니다. 이 물은 용이 쉬는 자리라, 배를 띄우기 전에 술부터 부으라고요.",
+							"…술은 부었습니다. 어제."
+						],
+						"en": [
+							"My grandmother used to say this water is where a dragon rests. You pour wine before you launch a boat.",
+							"…I did pour it. Yesterday."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"소용없었군."
+						],
+						"en": [
+							"It did no good."
+						],
+						"zh": [
+							"無用。"
+						],
+						"zhLatn": [
+							"Wúyòng."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Then the chain jumps. The water goes dark in a ring as wide as a threshing floor, and what comes up is long, and white along the belly, and wider than the horse it took. It fights from the morning meal to the noon meal. The Red Fowl does not move his knees. Years later the people of Sabi will be shown two dents in that rock, and they will say, <i>that is where he knelt.</i>",
+						"ko": "그때 쇠사슬이 튄다. 물이 타작마당만 한 고리로 어두워지고, 올라오는 것은 길고, 배는 희고, 삼킨 말보다 굵다. 아침 먹을 때부터 점심 먹을 때까지 버틴다. 붉은 새는 무릎 하나 움직이지 않는다. 훗날 사비 사람들은 그 바위에 두 개의 우묵한 자국을 구경하며 말할 것이다. <i>여기가 그가 꿇어앉은 자리라고.</i>"
+					},
+					{
+						"kind": "p",
+						"html": "It lies on the gravel with its mouth open. Its scales are the grey of old pewter. One eye is turned up to the sky, and the white horse’s bone is still in its jaw. Only one man in Baekje could have said how big it ought to be, and he is some days dead in a field to the south-east. The soldiers cheer. After a while the soldiers stop, without anybody telling them to.",
+						"ko": "용은 자갈 위에 입을 벌리고 누워 있다. 비늘은 낡은 땜납처럼 회색이다. 눈 하나가 하늘을 향해 뒤집혔고, 턱에는 흰 말의 뼈가 아직 물려 있다. 그 크기가 얼마여야 맞는지 말해 줄 수 있었던 백제 사람은 하나뿐인데, 그는 며칠 전 남동쪽 들판에서 죽었다. 군사들이 환호한다. 얼마 뒤, 아무도 시키지 않았는데 그들이 입을 다문다."
+					},
+					{
+						"kind": "p",
+						"html": "By noon the wind has dropped, and the boats go across dry.",
+						"ko": "정오가 되자 바람이 잦아들고, 배들은 마른 채 강을 건넌다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"(낮게) 지켜 준다고 하셨는데."
+						],
+						"en": [
+							"(low) She said it kept watch over us."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"울고 있군."
+						],
+						"en": [
+							"You are crying."
+						],
+						"zh": [
+							"你在哭。"
+						],
+						"zhLatn": [
+							"Nǐ zài kū."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"아닙니다. 강바람입니다."
+						],
+						"en": [
+							"No. It is the river wind."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"바람은 멎었다."
+						],
+						"en": [
+							"The wind has stopped."
+						],
+						"zh": [
+							"風已止。"
+						],
+						"zhLatn": [
+							"Fēng yǐ zhǐ."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Munsa changed sides with a clear head and a steady hand, and he will be asked about it for the rest of his life. Nobody will ask him about the river. He wears no mark on his forehead and owes the dragon nothing. He stands on the gravel a while longer anyway, with his hands open at his sides, the way you stand at a grave you have no right to.",
+						"ko": "문사는 맑은 머리와 흔들림 없는 손으로 편을 바꾸었고, 평생 그 일로 추궁당할 것이다. 강에 대해 묻는 사람은 없을 것이다. 이마에 낙인도 없고 용에게 빚진 것도 없다. 그래도 그는 자갈 위에 잠시 더 서 있는다. 손을 옆으로 펴고, 자기에게 설 자격이 없는 무덤 앞에 선 사람처럼."
+					},
+					{
+						"kind": "p",
+						"html": "The Western record says only that the Red Fowl knelt on a rock and fished a dragon out of the water. The white horse, the hook and the grandmother come later, from people who liked the story better with more in it. The river gets a new name for the horse. The Silla scribes do not mention that it also lost its keeper.",
+						"ko": "서국의 기록은 붉은 새가 바위에 꿇어앉아 물에서 용을 낚았다는 데서 그친다. 흰 말과 갈고리와 할머니는 훗날 이야기를 더 보태서 듣고 싶었던 사람들이 붙인 것이다. 강은 그 말을 따라 새 이름을 얻는다. 강이 주인을 잃었다는 말은 신라의 서기들도 적지 않는다."
+					},
+					{
+						"kind": "scene",
+						"label": "The River Gate",
+						"ko": "강 쪽 문"
 					},
 					{
 						"kind": "p",
@@ -181509,6 +181811,74 @@
 						"ko": "한 달이 지난다. 성안의 곳간이, 일곱 겨울 전 서군의 모닥불이 그랬듯 줄어 간다. 그리고 성벽 위의 누군가가 그것을 세고 있다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Founder’s Shrine",
+						"ko": "시조 사당"
+					},
+					{
+						"kind": "p",
+						"html": "On the fifth night of the frost, the keeper of the Founder’s shrine sends a boy running to the south wall. Jumong sits in the hall with his bow across his knees, painted red, and behind him his mother Yuhwa holds her hemp-cloth. No chronicle writes down what the keeper has seen. The old women of the city will swear to it for a hundred years.",
+						"ko": "서리 내린 닷새째 밤, 시조 사당지기가 소년 하나를 남쪽 성벽으로 달려 보낸다. 사당 안에서 주몽은 활을 무릎에 얹고 붉게 칠한 채 앉아 있고, 그 뒤에서 어머니 유화가 삼베 수건을 들고 있다. 사당지기가 본 것을 적어 둔 사서는 없다. 도성의 늙은 아낙들은 백 년 동안 그것을 두고 맹세할 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Shrine keeper",
+						"chip": "#8d8d95",
+						"lines": [
+							"도련님. 와서 보셔야 합네다. 시조님이 우십네다.",
+							"물이 아닙네다. 피입네다. 어머님 상도 우십네다."
+						],
+						"en": [
+							"Young master. You have to come and see. The Founder is weeping.",
+							"It isn’t water. It’s blood. His mother’s image is weeping too."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "namsan",
+						"chip": "#d4776a",
+						"lines": [
+							"…누가 먼저 봤소.",
+							"닦아 보았소? 닦으면 멎소?"
+						],
+						"en": [
+							"…Who saw it first?",
+							"Have you wiped it? Does it stop when you wipe it?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Shrine keeper",
+						"chip": "#8d8d95",
+						"lines": [
+							"아침마다 닦습네다. 저녁이면 도로 젖어 있습네다."
+						],
+						"en": [
+							"I wipe it every morning. By evening it’s wet again."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Namsan stands a long time in front of the red bow. The mother has had practice at this. She has been crying for her son since the day he rode out of Buyeo, and it is hardly the statue’s fault that the whole house is crying with her now.",
+						"ko": "남산은 붉은 활 앞에 오래 서 있다. 어머니는 이런 일에 익숙하다. 아들이 부여를 떠나 말을 달린 날부터 울었고, 이제 온 집안이 함께 운다고 해서 상 탓을 할 수는 없다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "namsan",
+						"chip": "#d4776a",
+						"lines": [
+							"…형님께는 말하지 마오."
+						],
+						"en": [
+							"…Don’t tell my brother."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He goes back to the wall and to his counting. The number comes out the same as before, which is the worst thing about numbers.",
+						"ko": "그는 성벽으로, 세던 일로 돌아간다. 숫자는 전과 같이 나온다. 숫자의 가장 나쁜 점이다."
+					},
+					{
 						"kind": "p",
 						"html": "Namsan counts best. So it is Namsan who walks out first.",
 						"ko": "셈은 남산이 제일 잘한다. 그래서 먼저 걸어 나가는 것도 남산이다."
@@ -186922,6 +187292,68 @@
 							"— B."
 						],
 						"chat": "mail"
+					},
+					{
+						"kind": "scene",
+						"label": "The Silk Temple",
+						"ko": "비단 절"
+					},
+					{
+						"kind": "p",
+						"html": "Letters are cheap. The fleet is real: five hundred hulls, say the harbour men, and the whole of Silla’s navy would fit in one corner of it. The king does not send for a general. He sends for a monk.",
+						"ko": "편지는 싸다. 함대는 진짜다. 항구 사람들 말로는 오백 척이고, 신라 수군을 다 모아도 그 한구석에 들어간다. 왕은 장군을 부르지 않는다. 스님을 부른다."
+					},
+					{
+						"kind": "p",
+						"html": "<b>Myeongnang</b> is a thin man with a permanent cold, lately back from the West with a bag of syllables nobody at home can pronounce. He has an answer, and it involves no swords.",
+						"ko": "<b>명랑</b>은 늘 감기를 달고 사는 마른 사람이다. 서쪽에서 돌아온 지 얼마 안 되었고, 보따리에는 고향 사람 누구도 발음하지 못하는 소리가 가득하다. 그에게는 답이 있고, 거기에는 칼이 들어가지 않는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"스님. 서쪽 배가 오백 척이오. 도성 남쪽 언덕에 절을 세워 부처님께 빌자 했는데, 돌 나를 시간이 없소.",
+							"어찌하면 되오?"
+						],
+						"en": [
+							"Master. There are five hundred Western hulls. We meant to raise a temple on the hill south of the city and ask the Buddha for help, and there is no time to haul the stone.",
+							"What do we do?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Myeongnang",
+						"chip": "#9a7fb8",
+						"lines": [
+							"비단으로 지으십시오, 전하.",
+							"채색 비단으로 절을 짓고, 풀로 다섯 방위의 신장을 만들어 앉힙니다. 열두 스님이 문두루 비법을 외우면 됩니다. 돌은 나중에 쌓으십시오."
+						],
+						"en": [
+							"Build it of silk, Majesty.",
+							"Coloured silk for the temple, grass for the five guardian images, and twelve monks to say the Munduru. The stone can come later."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"…비단 절이라."
+						],
+						"en": [
+							"…A temple of silk."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So they build a temple out of laundry. Cloth walls, grass gods at the five corners, twelve monks in a row, and a chant that sounds, from the road, like a kettle coming to the boil. Surabol decides the king has had a long summer.",
+						"ko": "그래서 빨래로 절을 짓는다. 천 벽, 다섯 모서리에 앉은 풀 신들, 줄지어 선 열두 스님, 길에서 들으면 물 끓는 주전자 같은 염불. 서라벌은 왕이 긴 여름을 보냈다고 결론짓는다."
+					},
+					{
+						"kind": "p",
+						"html": "The Western fleet reaches the horizon and stops. Then the weather arrives, as if invited. The Yusa says the wind and the waves rose and sank every hull. The Sagi says the king’s squadron took seventy grain ships in the tenth month, which is the more usual way to lose a fleet. The monk says silk. The admirals say rice. The king thanks both, and as soon as the quarries allow, he raises the temple in stone on the same ground, with the four Heavenly Kings at its corners.",
+						"ko": "서쪽 함대는 수평선에 닿아 멈춘다. 그러자 초대받은 듯 날씨가 온다. 『삼국유사』는 바람과 파도가 일어 배를 모조리 가라앉혔다고 한다. 『삼국사기』는 시월에 왕의 함대가 곡식 실은 배 칠십여 척을 잡았다고 한다. 함대를 잃는 데는 이쪽이 더 흔한 방법이다. 스님은 비단이라 하고, 제독들은 쌀이라 한다. 왕은 양쪽에 감사하고, 채석장이 허락하는 대로 같은 자리에 돌로 절을 세운다. 모서리마다 사천왕을 앉힌다."
 					},
 					{
 						"kind": "scene",
@@ -197203,6 +197635,74 @@
 						"kind": "p",
 						"html": "They burn him on the shore and put his bones under a rock a hundred paces out to sea, which is still there, and is the only royal tomb in the world with tides.",
 						"ko": "사람들은 바닷가에서 그를 화장하고, 뭍에서 백 걸음 나간 바위 아래에 뼈를 모신다. 그 바위는 지금도 그 자리에 있고, 세상에서 밀물과 썰물이 드나드는 유일한 왕릉이다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Mountain That Floats",
+						"ko": "떠다니는 산"
+					},
+					{
+						"kind": "p",
+						"html": "A year after the tide closes over him, a watchman on the east shore runs to the new king. A small mountain is swimming towards the temple his father began and did not live to finish. It rides the waves like a duck. On top stands a clump of bamboo, which is two stalks by day and one at night.",
+						"ko": "조수가 그를 덮고 한 해가 지났을 때, 동쪽 바닷가의 파수꾼이 새 왕에게 달려온다. 작은 산 하나가 아버지가 짓다가 끝내지 못한 절을 향해 헤엄쳐 온다. 오리처럼 파도를 탄다. 꼭대기에는 대나무 한 무더기가 섰는데, 낮에는 둘이고 밤에는 하나다."
+					},
+					{
+						"kind": "p",
+						"html": "Sinmun is quiet and dutiful and a little tired of being compared. He sends for the court astrologer, because that is whom one sends for.",
+						"ko": "신문은 조용하고 성실하며, 비교당하는 데 조금 지쳐 있다. 그는 일관을 부른다. 이런 때는 그를 부르게 되어 있으니까."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Court astrologer",
+						"chip": "#8d8d95",
+						"lines": [
+							"전하. 선왕께서 지금 바다의 용이 되시어 나라를 지키고 계십니다. 김유신 공은 서른셋 하늘의 한 분으로 내려와 계십니다.",
+							"두 분이 마음을 합쳐 값을 매길 수 없는 보물을 내리시려는 것입니다. 바닷가로 나가시면 틀림없이 얻으실 것입니다."
+						],
+						"en": [
+							"Majesty. Your father is a dragon of the sea now, and keeps the country. Lord Yushin has come down as one of the Thirty-Three Heavens.",
+							"The two of them have joined their hearts to give you a treasure beyond price. Go to the shore and you will certainly receive it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sinmun",
+						"lines": [
+							"…두 분이 함께 말이오."
+						],
+						"en": [
+							"…The two of them together."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The mountain will not let him land for a week, which is the most royal sulk in the record. Then the clouds lift and the king’s boat goes out to it. A dragon waits on the shore of the mountain. It carries a black jade belt in its claws.",
+						"ko": "산은 일주일 동안 왕이 닿지 못하게 한다. 사서를 통틀어 가장 임금다운 토라짐이다. 그러다 구름이 걷히고 왕의 배가 산으로 나간다. 산기슭에서 용이 기다린다. 발톱에 검은 옥 허리띠를 들고 있다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The dragon",
+						"chip": "#3fa9c9",
+						"lines": [
+							"한 손으로는 소리가 나지 않소. 두 손이 마주쳐야 나는 법이오.",
+							"이 대나무도 그렇소. 낮에는 둘이고 밤에는 하나요. 베어서 피리를 만드시오.",
+							"불면 천하가 평안할 것이오. 이것은 나와 그 사람이 함께 주는 것이오."
+						],
+						"en": [
+							"One hand cannot clap. It takes two hands meeting.",
+							"This bamboo is the same. Two by day, one by night. Cut it and make a flute.",
+							"Play it and the whole land will be at peace. It is given by me and by him, together."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The dragon does not answer to <i>Father</i>. Dragons have not got the habit. But the water round the boat goes very still, and the king, who is tired of being compared, finds he does not mind being compared to this.",
+						"ko": "용은 <i>아버님</i>이라는 부름에 대답하지 않는다. 용에게는 그런 버릇이 없다. 그러나 배 둘레의 물이 아주 고요해지고, 비교당하는 데 지친 왕은 이런 것과 비교되는 것은 싫지 않다는 걸 알게 된다."
+					},
+					{
+						"kind": "p",
+						"html": "The flute is named Manpasikjeok, the one that stills ten thousand waves. Played, it turns back raiders, cools fevers, breaks droughts into rain, and lays a rough sea flat. It lives in the royal storehouse for as long as there is a royal. The Yusa tells it, and the temple floor, dug up thirteen centuries later, has a hollow beneath it that fits the story: a channel for a dragon to come and go.",
+						"ko": "피리의 이름은 만파식적, 만 개의 파도를 잠재우는 피리다. 불면 도적이 물러가고, 열이 내리고, 가뭄이 비로 깨지고, 거친 바다가 판판해진다. 임금이 있는 한 왕실 창고에 간직된다. 『삼국유사』가 전하고, 열세 세기 뒤 파낸 절의 바닥 아래에는 이야기에 꼭 맞는 빈 공간이 있다. 용이 드나들 수 있는 길이다."
 					},
 					{
 						"kind": "scene",
