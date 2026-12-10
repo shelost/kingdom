@@ -9,7 +9,7 @@ import { badukBoard, bipa, blueFire, blueHeadband, bugyeong, crescentHeadband, g
 import { fineLineMirror, gayaFlameCup, gayaWheelCup, incenseBurner, octagonalBell } from './relicBronze';
 import { baekjeQueenOrnaments, chunjiHeadband, sillaEarrings, sunCrowPlaque } from './relicGoldwork';
 import { baekjeGiltHood, crowCap, fangtianJi, geunchogoWingCap, goguryeoGiltFeatherCap, envoyJougwan, hwarangJougwan, jesangWingCap, suninJougwan, jougwanFan, jougwanPlume, sillaButterflyCap, soryuJougwan } from './relicModelsExtra';
-import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairpins, gesomunWingHelm, goguryeoHornHelm, goguryeoIronWingHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangHelm, yamatoProwHelm } from './relicHelms';
+import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairpins, gesomunWingHelm, goguryeoHornHelm, goguryeoIronWingHelm, goguryeoWingHelm, mianCrown, reaperGat, sillaPlateHelm, tangGeneralHelm, tangHelm, yamatoProwHelm } from './relicHelms';
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, fuhonsen, ironIngots, kaiyuanString, poleTopBells, riderHornCup, sodoTree, tangSilverIngots } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
@@ -1131,6 +1131,74 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['A tall gilt spike over a ring of red horsehair', 'Ear flaps curled up and back in gilt', 'A peak over the brow', 'Gilt ribs down the bowl'],
 		seat: -0.05,
 		make: tangHelm
+	},
+	{
+		id: 'tang-helm-white',
+		unique: true,
+		nation: 'tang',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Tang general’s helmet, white',
+		ko: '당 장수 투구 (백)',
+		status: 'fictional',
+		date: '645–668',
+		size: 'Bowl 15 cm; plume 19 cm',
+		where: 'The chronicle’s, after the Tang helmet of the tomb figures and present-day reconstructions of Tang generals’ helmets',
+		note: 'The Tang helmet as the chronicle gives it to the Four Dragons and the Four Beasts: a bright silver bowl, the ear flaps curled up and back, a deep neck guard, and in place of the spike a gilt finial holding a tall brush of yak tail dyed white. Worn by Qibi Heli (White Dragon) and Pang Xiaotai (White Tiger). The plume of yak tail is in the record of Tang and later armies; the colour for each general is the chronicle’s.',
+		look: ['A tall white plume of yak tail out of a gilt finial', 'Gold only at the finial', 'Worn with a war mask of mail or plate'],
+		seat: -0.05,
+		make: tangGeneralHelm('white')
+	},
+	{
+		id: 'tang-helm-red',
+		unique: true,
+		nation: 'tang',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Tang general’s helmet, red',
+		ko: '당 장수 투구 (적)',
+		status: 'fictional',
+		date: '645–668',
+		size: 'Bowl 15 cm; plume 19 cm',
+		where: 'The chronicle’s, after the Tang helmet of the tomb figures and present-day reconstructions of Tang generals’ helmets',
+		note: 'The Tang helmet as the chronicle gives it to the Four Dragons and the Four Beasts: a bowl lacquered red, its ribs and flaps in black iron, the ear flaps curled up and back, a deep neck guard, and in place of the spike a gilt finial holding a tall brush of yak tail dyed red. Worn by Ashina She’er (Red Dragon) and Su Dingfang (Red Fowl). The plume of yak tail is in the record of Tang and later armies; the colour for each general is the chronicle’s.',
+		look: ['A tall red plume of yak tail out of a gilt finial', 'Gold only at the finial', 'Worn with a war mask of mail or plate'],
+		seat: -0.05,
+		make: tangGeneralHelm('red')
+	},
+	{
+		id: 'tang-helm-blue',
+		unique: true,
+		nation: 'tang',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Tang general’s helmet, blue',
+		ko: '당 장수 투구 (청)',
+		status: 'fictional',
+		date: '645–668',
+		size: 'Bowl 15 cm; plume 19 cm',
+		where: 'The chronicle’s, after the Tang helmet of the tomb figures and present-day reconstructions of Tang generals’ helmets',
+		note: 'The Tang helmet as the chronicle gives it to the Four Dragons and the Four Beasts: a bowl lacquered blue over grey iron, the ear flaps curled up and back, a deep neck guard, and in place of the spike a gilt finial holding a tall brush of yak tail dyed blue. Worn by Li Shiji (Blue Dragon, under both emperors). The plume of yak tail is in the record of Tang and later armies; the colour for each general is the chronicle’s.',
+		look: ['A tall blue plume of yak tail out of a gilt finial', 'Gold only at the finial', 'Worn with a war mask of mail or plate'],
+		seat: -0.05,
+		make: tangGeneralHelm('blue')
+	},
+	{
+		id: 'tang-helm-black',
+		unique: true,
+		nation: 'tang',
+		category: 'helm',
+		mount: 'helm',
+		en: 'Tang general’s helmet, black',
+		ko: '당 장수 투구 (흑)',
+		status: 'fictional',
+		date: '645–668',
+		size: 'Bowl 15 cm; plume 19 cm',
+		where: 'The chronicle’s, after the Tang helmet of the tomb figures and present-day reconstructions of Tang generals’ helmets',
+		note: 'The Tang helmet as the chronicle gives it to the Four Dragons and the Four Beasts: a bowl of black-lacquered iron, its ribs and rims in silver, the ear flaps curled up and back, a deep neck guard, and in place of the spike a gilt finial holding a tall brush of yak tail dyed black. Worn by Zhangsun Wuji (Black Dragon) and Liu Rengui (Black Tortoise). The plume of yak tail is in the record of Tang and later armies; the colour for each general is the chronicle’s.',
+		look: ['A tall black plume of yak tail out of a gilt finial', 'Gold only at the finial', 'Worn with a war mask of mail or plate'],
+		seat: -0.05,
+		make: tangGeneralHelm('black')
 	},
 	{
 		id: 'yamato-helm',

@@ -35,7 +35,10 @@ type HelmSpec = {
 	cord: string;
 	/** The metal of the lamellae, when it is not the bowl's. */
 	lames?: Metal;
-	plume?: { kind: 'tail' | 'tuft' | 'pheasant'; color: string };
+	/** `ox` is the Tang general's: a tall brush of dyed yak tail (牦牛尾) standing up from a gilt finial and spilling back at the top. */
+	plume?: { kind: 'tail' | 'tuft' | 'pheasant' | 'ox'; color: string };
+	/** The bowl lacquered over in a colour, its ribs and rims left in the trim's metal. */
+	lacquer?: string;
 	/** Gilt horns standing off the temples: short blades, or great ones swept out and up like an ox's. */
 	horns?: 'short' | 'great';
 	/**
@@ -346,7 +349,13 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	/** A point on the helm: on the bowl above the brow, straight down from the brow below it. */
 	const at = (a: number, y: number, d = 0): THREE.Vector3 => onOval(a, y > 0 ? prof(Math.min(1, y / H)) : 1, y, d);
 	const TAU = Math.PI * 2;
-	const bowl = metalOf(m, o.metal);
+	const bowl = o.lacquer
+		? cached(m, `helm:lacquer:${o.lacquer}`, () => {
+				const mat = new THREE.MeshPhysicalMaterial({ color: o.lacquer, roughness: 0.4, metalness: 0.08, clearcoat: 0.55, clearcoatRoughness: 0.22, side: THREE.DoubleSide });
+				mat.userData.owned = true;
+				return mat;
+			})
+		: metalOf(m, o.metal);
 	const trim = metalOf(m, o.trim);
 	const lame = metalOf(m, o.lames ?? o.metal);
 	const cord = cloth(m, o.cord, { rough: 0.7 });
@@ -402,7 +411,7 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 	if (o.tang) {
 		// stacked discs under a tall spike
 		F.add(
-			trim,
+			o.plume?.kind === 'ox' ? m.gold : trim,
 			turned(
 				[
 					[capR * 1.05, 0],
@@ -412,14 +421,23 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 					[capR * 0.5, 0.023],
 					[capR * 0.44, 0.034],
 					[0.012, 0.038],
-					[0.009, 0.06],
-					[0.004, 0.15],
-					[0.0008, 0.19]
+					...((o.plume?.kind === 'ox'
+						? [
+								[0.0115, 0.05],
+								[0.016, 0.058],
+								[0.016, 0.064],
+								[0.0125, 0.066]
+							]
+						: [
+								[0.009, 0.06],
+								[0.004, 0.15],
+								[0.0008, 0.19]
+							]) as [number, number][])
 				],
 				{ at: new THREE.Vector3(0, capY, 0), seg: 24 }
 			)
 		);
-		F.add(trim, stamp('ball', [{ p: new THREE.Vector3(0, capY + 0.052, 0), n: new THREE.Vector3(0, 1, 0) }], [0.0125, 0.0125, 0.0125]));
+		F.add(o.plume?.kind === 'ox' ? m.gold : trim, stamp('ball', [{ p: new THREE.Vector3(0, capY + 0.044, 0), n: new THREE.Vector3(0, 1, 0) }], [0.0125, 0.0125, 0.0125]));
 	} else {
 		F.add(
 			trim,
@@ -461,7 +479,22 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 
 	/* ---- the plume */
 	const rnd = seeded(o.name.length * 7919 + 13);
-	if (o.tang) {
+	if (o.plume?.kind === 'ox') {
+		// yak tail dyed in the wearer's colour, standing tall out of the finial, spreading and spilling back at the top
+		const paths: THREE.Vector3[][] = [];
+		const foot = capY + 0.062;
+		for (let i = 0; i < 190; i++) {
+			const a = rnd() * TAU;
+			const r = Math.sqrt(rnd()) * 0.011;
+			const out = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
+			const h = 0.12 + rnd() * 0.07;
+			const spread = 0.022 + rnd() * 0.035;
+			const back = 0.02 + rnd() * 0.05;
+			const p = (k: number, y: number, z = 0) => out.clone().multiplyScalar(k).setY(foot + y).add(new THREE.Vector3(0, 0, z));
+			paths.push([p(r, -0.004), p(r * 1.2 + spread * 0.2, h * 0.35), p(r * 1.4 + spread * 0.6, h * 0.72, -back * 0.25), p(r * 1.5 + spread, h, -back * 0.7), p(r * 1.5 + spread * 1.2, h * 0.9 - rnd() * 0.04, -back * 1.2)]);
+		}
+		horsehair(F, m, o.plume.color, paths, 0.014, 0.016);
+	} else if (o.tang) {
 		// a ring of red horsehair falling from under the spike
 		const paths: THREE.Vector3[][] = [];
 		for (let i = 0; i < 66; i++) {
@@ -777,6 +810,23 @@ export function baekjeLacquerHelm(m: RelicMats): THREE.Group {
  */
 export function tangHelm(m: RelicMats): THREE.Group {
 	return helmet(m, { name: 'crown-tang-helm', shape: 'round', metal: 'gilt', ribs: 8, trim: 'gilt', scroll: true, cord: '#96391a', plume: { kind: 'tuft', color: '#b3201f' }, neck: 'curtain', tang: true });
+}
+
+/**
+ * The Tang generals' helmets, one for each colour of the Four Dragons and the Four Beasts: the Tang
+ * bowl with its curled ear flaps and deep neck guard, lacquered or left bright, and in place of the
+ * spike a gilt finial with a tall brush of yak tail dyed the general's colour. Gold is kept to the
+ * finial and a few rims; the rest is the colour, grey and black.
+ */
+export function tangGeneralHelm(color: 'white' | 'red' | 'blue' | 'black'): (m: RelicMats) => THREE.Group {
+	const C = {
+		white: { metal: 'silver', trim: 'silver', plume: '#efebe2', cord: '#d9d3c2' },
+		red: { metal: 'black', trim: 'black', plume: '#b3201f', cord: '#8a1512', lacquer: '#8e1016' },
+		blue: { metal: 'iron', trim: 'iron', plume: '#1f4c9e', cord: '#123a78', lacquer: '#1d3b78' },
+		black: { metal: 'black', trim: 'silver', plume: '#151317', cord: '#2a2a30' }
+	} as const;
+	const c: { metal: Metal; trim: Metal; plume: string; cord: string; lacquer?: string } = C[color];
+	return (m) => helmet(m, { name: `crown-tang-helm-${color}`, shape: 'round', metal: c.metal, ribs: 8, trim: c.trim, scroll: true, cord: c.cord, lacquer: c.lacquer, lames: color === 'white' ? 'silver' : color === 'blue' ? 'iron' : 'black', plume: { kind: 'ox', color: c.plume }, neck: 'curtain', tang: true });
 }
 
 /**
