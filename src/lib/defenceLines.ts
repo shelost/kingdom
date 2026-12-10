@@ -63,10 +63,11 @@ export type DefenceLine = {
 	note: string;
 };
 
+/** Stone grey with the kingdom's tint (Heewon, 2026-12-10: the lines read greyer than the nations). */
 export const DEFENCE_COLOR: Record<DefenceLine['side'], string> = {
-	goguryeo: '#ff5a4e',
-	silla: '#4f9bff',
-	baekje: '#ffd23a'
+	goguryeo: '#c17772',
+	silla: '#7294c1',
+	baekje: '#c1ad69'
 };
 
 export const DEFENCE_LINES: DefenceLine[] = [
