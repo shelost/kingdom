@@ -33,20 +33,43 @@ const HAND = 0.18;
 
 /** A table of rows `[key, ...values]` read smoothly at `x` (Catmull-Rom through the rows). */
 function profile(rows: number[][], x: number): number[] {
+	return profileInto(rows, x, [], false);
+}
+
+/** True when a table's keys run one way only, so its row can be found by halving (`profileInto`). */
+function monotone(rows: number[][]): boolean {
+	const asc = rows[0][0] < rows[rows.length - 1][0];
+	for (let i = 0; i + 1 < rows.length; i++) if (asc ? rows[i][0] > rows[i + 1][0] : rows[i][0] < rows[i + 1][0]) return false;
+	return true;
+}
+
+/**
+ * `profile`, written into `out` (which is returned) instead of a new array. `halve` finds the row by
+ * halving instead of walking from the top, which lands on the same row when the keys run one way
+ * (`monotone`): fitting cloth to a body reads its tables once for every point of every garment.
+ */
+function profileInto(rows: number[][], x: number, out: number[], halve: boolean): number[] {
 	const asc = rows[0][0] < rows[rows.length - 1][0];
 	const n = rows.length;
 	let i = 0;
-	while (i < n - 2 && (asc ? x > rows[i + 1][0] : x < rows[i + 1][0])) i++;
+	if (halve) {
+		let hi = Math.max(0, n - 2);
+		while (i < hi) {
+			const mid = (i + hi) >> 1;
+			if (asc ? x > rows[mid + 1][0] : x < rows[mid + 1][0]) i = mid + 1;
+			else hi = mid;
+		}
+	} else while (i < n - 2 && (asc ? x > rows[i + 1][0] : x < rows[i + 1][0])) i++;
 	const p1 = rows[i];
 	const p2 = rows[i + 1];
 	const p0 = rows[Math.max(0, i - 1)];
 	const p3 = rows[Math.min(n - 1, i + 2)];
 	const k = THREE.MathUtils.clamp((x - p1[0]) / (p2[0] - p1[0]), 0, 1);
-	const out: number[] = [];
+	out.length = Math.max(0, p1.length - 1);
 	for (let c = 1; c < p1.length; c++) {
 		const v = 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * k + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * k * k + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * k * k * k);
 		// never overshoot past both neighbours
-		out.push(THREE.MathUtils.clamp(v, Math.min(p1[c], p2[c]) - 0.004, Math.max(p1[c], p2[c]) + 0.004));
+		out[c - 1] = THREE.MathUtils.clamp(v, Math.min(p1[c], p2[c]) - 0.004, Math.max(p1[c], p2[c]) + 0.004);
 	}
 	return out;
 }
@@ -1724,6 +1747,8 @@ function fitToBody(own: THREE.Object3D, shape: BodyShape): void {
 	const GAP = 0.002;
 	const FREE = 0.007;
 	const headFoot = shape.chin + 0.03;
+	const row: number[] = [];
+	const halve = { head: monotone(shape.head), trunk: monotone(shape.trunk), leg: monotone(shape.leg) };
 	// one geometry may stand for many beads or plates: it is copied before it is changed for one of them
 	const uses = new Map<THREE.BufferGeometry, number>();
 	own.traverse((o) => {
@@ -1746,14 +1771,14 @@ function fitToBody(own: THREE.Object3D, shape: BodyShape): void {
 			let relief: Relief;
 			let mirror = false;
 			if (v.y >= headFoot && v.y <= shape.top) {
-				[rx, rz, cz] = profile(shape.head, v.y);
+				[rx, rz, cz] = profileInto(shape.head, v.y, row, halve.head);
 				relief = shape.relief.head;
 			} else if (v.y < headFoot && v.y > shape.fork) {
-				[rx, rz, cz] = profile(shape.trunk, v.y);
+				[rx, rz, cz] = profileInto(shape.trunk, v.y, row, halve.trunk);
 				relief = shape.relief.trunk;
 			} else if (v.y <= shape.fork && v.y > 0.1) {
 				let lx: number;
-				[rx, rz, lx, cz] = profile(shape.leg, v.y);
+				[rx, rz, lx, cz] = profileInto(shape.leg, v.y, row, halve.leg);
 				mirror = v.x < 0;
 				cx = mirror ? -lx : lx;
 				relief = shape.relief.leg;
