@@ -11,7 +11,7 @@
 import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmosBase, cosmosProject, cosmosSplitOf, discsAt, fieldRivers, fishEye, inPangaea, lensPoint, meadow, originDisc, pondIsland, PANGAEA_SUTURE, pangaeaAt, projectionVer, scopeFrame, unfishFast, type CosmosLayout, type CosmosScope, type SheetBox } from '$lib/cosmos';
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
-import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES, riverHalf } from '$lib/mapTerrain';
+import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES, riverHalf, riverWide } from '$lib/mapTerrain';
 import riversTraced from '$lib/data/rivers-traced.json' with { type: 'json' };
 
 export interface WorldDem {
@@ -520,6 +520,8 @@ type RiverCourse = {
 	t: number[];
 	/** water surface, metres, per point */
 	level: number[];
+	/** how many times the peninsula's width it draws and cuts (the Amur) */
+	wide: number;
 };
 let courses: { rivers: RiverCourse[]; rasters: Raster[] } | null = null;
 let coursesFor: WorldDem | null = null;
@@ -545,7 +547,7 @@ function riverCourses(dem: WorldDem) {
 		const along: number[] = [0];
 		for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
 		const total = along[along.length - 1] || 1;
-		return { pts, t: along.map((a) => a / total), level: [] };
+		return { pts, t: along.map((a) => a / total), level: [], wide: riverWide(pts) };
 	});
 	/** Mouth on another river's course: a tributary, which comes down to that river's surface. */
 	const parentOf = (r: RiverCourse) => {
@@ -689,7 +691,7 @@ function carveRiver(dem: WorldDem, fx: number, fy: number, metres: number): numb
 	const near = nearOnCourse(r, k, fx, fy);
 	const t = r.t[near.k] + (r.t[near.k + 1] - r.t[near.k]) * near.u;
 	const level = r.level[near.k] + (r.level[near.k + 1] - r.level[near.k]) * near.u;
-	const half = riverHalf(t);
+	const half = riverHalf(t) * r.wide;
 	const cell = Math.min(carveCell, 2.5);
 	const bank = Math.min(RV_REACH - half, 0.9 + 2.4 * half + 1.1 * cell);
 	if (near.d >= half + bank) return metres;

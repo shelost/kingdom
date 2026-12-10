@@ -9,7 +9,7 @@
 import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
 import { loadDetailDem } from '$lib/detailDem';
 import { paintTribeWashes } from '$lib/tribeWash';
-import { MAP_TERRAIN_DETAIL, riverHalf, type MapPalette } from '$lib/mapTerrain';
+import { MAP_TERRAIN_DETAIL, riverHalf, riverWide, type MapPalette } from '$lib/mapTerrain';
 import type { ReliefField, Season } from '$lib/worldRelief';
 import { TURK_TURQUOISE } from '$lib/steppe';
 import {
@@ -2628,7 +2628,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
 			const total = along[along.length - 1] || 1;
 			/* the water fills the carved channel floor, wall to wall; from far off, a hairline at least */
-			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t));
+			const wide = riverWide(RIVERS[course.indexOf(pts)].points);
+			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t) * wide);
 			for (const [color, share, alpha] of [
 				[body, 1, 1],
 				[deep, 0.42, 0.55]
