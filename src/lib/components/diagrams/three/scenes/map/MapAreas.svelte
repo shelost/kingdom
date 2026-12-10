@@ -87,6 +87,13 @@
 				varying float vR;
 				varying vec2 vFlat;
 				float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+				float vnoise(vec2 p) {
+					vec2 i = floor(p);
+					vec2 f = fract(p);
+					f = f * f * (3.0 - 2.0 * f);
+					return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+				}
+				float relief(vec2 p) { return vnoise(p * 2.0) * 0.55 + vnoise(p * 5.5) * 0.3 + vnoise(p * 14.0) * 0.15; }
 				void main() {
 					/* an uneven rim: the disc's edge pulled in and out round its angle */
 					float th = atan(vFlat.y, vFlat.x);
@@ -112,23 +119,23 @@
 						tint = mix(pc * rows, vec3(0.20, 0.27, 0.12), ridge * 0.8);
 					}
 					if (metal > 0.5) {
-						/* a metallic coat: big and small facets each catch the light at their own angle, bands run through it like grain in cast metal */
-						vec2 big = vFlat * 4.0 + vSeed;
-						vec2 fine = vFlat * 17.0 + vSeed * 2.0;
-						float b1 = hash(floor(big));
-						float f1 = hash(floor(fine));
-						float f2 = hash(floor(fine) + 9.1);
-						vec3 N = normalize(vec3((f1 - 0.5) * 0.9 + (b1 - 0.5) * 0.5, 1.0, (f2 - 0.5) * 0.9));
+						/* a metallic coat, smooth and not blocky: a bumpy cast surface (noise at three scales), its normal from the bumps, a brushed grain across it, and a hot highlight where the light and the eye line up */
+						vec2 p = vFlat * 3.0 + vSeed * 1.7;
+						float e = 0.035;
+						float h0 = relief(p);
+						vec3 N = normalize(vec3(-(relief(p + vec2(e, 0.0)) - h0) * 9.0, 1.0, -(relief(p + vec2(0.0, e)) - h0) * 9.0));
 						vec3 V = normalize(cameraPosition - vW);
 						vec3 L = normalize(vec3(0.45, 0.8, 0.35));
-						vec3 Hv = normalize(L + V);
-						float spec = pow(max(dot(N, Hv), 0.0), 26.0);
-						float band = 0.5 + 0.5 * sin((vFlat.x * 0.8 + vFlat.y) * 34.0 + b1 * 6.28);
-						vec3 base = metal < 1.5 ? mix(vec3(0.30, 0.34, 0.39), vec3(0.62, 0.67, 0.73), b1) : mix(vec3(0.66, 0.44, 0.07), vec3(0.97, 0.78, 0.25), b1);
-						vec3 glint = metal < 1.5 ? vec3(0.92, 0.96, 1.0) : vec3(1.0, 0.91, 0.55);
-						tint = base * (0.72 + 0.4 * band) + glint * spec * 1.1;
-						/* rust in the iron's seams */
-						if (metal < 1.5) tint = mix(tint, vec3(0.58, 0.30, 0.16), smoothstep(0.78, 0.95, f1) * 0.45);
+						float spec = pow(max(dot(N, normalize(L + V)), 0.0), 38.0);
+						float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+						float grain = vnoise(vec2(p.x * 70.0, p.y * 5.0));
+						vec3 dark = metal < 1.5 ? vec3(0.21, 0.24, 0.29) : vec3(0.50, 0.32, 0.04);
+						vec3 lite = metal < 1.5 ? vec3(0.66, 0.71, 0.77) : vec3(1.0, 0.82, 0.30);
+						vec3 sky = metal < 1.5 ? vec3(0.78, 0.86, 0.95) : vec3(1.0, 0.93, 0.62);
+						tint = mix(dark, lite, clamp(h0 * 1.15 + (grain - 0.5) * 0.35, 0.0, 1.0));
+						tint = mix(tint, sky, fres * 0.55) + sky * spec * 1.25;
+						/* rust seams in the iron */
+						if (metal < 1.5) tint = mix(tint, vec3(0.52, 0.27, 0.14), smoothstep(0.66, 0.9, vnoise(p * 7.0 + 3.1)) * 0.5);
 					}
 					gl_FragColor = vec4(tint, op);
 				}
