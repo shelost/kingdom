@@ -35,3 +35,7 @@ The project's own rules win over every outside skill (`AGENTS.md` says so for an
 Clone the source repo to a scratch folder, read the diff of each `SKILL.md`, and copy the folder over. Never edit a vendored skill in place: put a local exception in this note instead, so the next update does not wipe it.
 
 See also [Checks and the build](checks-and-build.md).
+
+## ProseShape and Humanizer (claude.ai plugins)
+
+Heewon enabled ProseShape (Humanizer surface patterns plus StoryScope narrative defaults) and the Humanizer plugin on 2026-12-09. Both rank **the writer's own sample above their pattern rules**, so for narration they mean: match [Heewon's voice](../story/heewon-voice.md). Use them to catch stated morals, one-line closers and staged contrasts; never to add events, feelings or lines the episode did not have. They do not touch dialogue.
