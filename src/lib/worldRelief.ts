@@ -815,6 +815,45 @@ function smoothMetres(m: Float32Array, nx: number, ny: number, keep: Uint8Array 
 	for (let p = 0; p < m.length; p++) m[p] = land[p] ? Math.max(5, m[p]) : Math.min(-5, m[p]);
 }
 
+/**
+ * The close view is the wide view with detail on it, not another model (Heewon, 2026-12-10: the zoomed-in
+ * ground "should still fundamentally be based on" the whole-peninsula one, without "this much elevation
+ * level variation and shading and harsh shadows"). Below CLOSE_SIGMA sheet units the land follows the
+ * same smooth body the wide sheet shows (one sample per ~0.7 units); the finer ridges and valleys the
+ * close tiles bring ride on it at a share: peaks at CLOSE_UP, hollows (and the rivers cut in them) at
+ * CLOSE_DOWN. A field already as coarse as the wide one is left alone.
+ */
+const CLOSE_SIGMA = 0.8;
+const CLOSE_UP = 0.4;
+const CLOSE_DOWN = 0.7;
+function closeOnWide(m: Float32Array, nx: number, ny: number, cell: number) {
+	const sigma = CLOSE_SIGMA / cell;
+	if (sigma < 1.5) return;
+	/* three box blurs of half-width b come to a Gaussian of variance b(b+1) */
+	const b = Math.max(1, Math.round(Math.sqrt(sigma * sigma + 0.25) - 0.5));
+	const base = new Float32Array(m.length);
+	for (let p = 0; p < m.length; p++) base[p] = Math.max(0, m[p]);
+	const tmp = new Float32Array(Math.max(nx, ny));
+	const run = (n: number, at: (k: number) => number) => {
+		for (let k = 0; k < n; k++) tmp[k] = base[at(k)];
+		let sum = 0;
+		for (let k = -b; k <= b; k++) sum += tmp[Math.min(n - 1, Math.max(0, k))];
+		for (let k = 0; k < n; k++) {
+			base[at(k)] = sum / (2 * b + 1);
+			sum += tmp[Math.min(n - 1, k + b + 1)] - tmp[Math.max(0, k - b)];
+		}
+	};
+	for (let pass = 0; pass < 3; pass++) {
+		for (let j = 0; j < ny; j++) run(nx, (i) => j * nx + i);
+		for (let i = 0; i < nx; i++) run(ny, (j) => j * nx + i);
+	}
+	for (let p = 0; p < m.length; p++) {
+		if (m[p] <= 0) continue;
+		const d = m[p] - base[p];
+		m[p] = Math.max(5, base[p] + d * (d > 0 ? CLOSE_UP : CLOSE_DOWN));
+	}
+}
+
 const ang = (a: number) => {
 	const t = a % (Math.PI * 2);
 	return t < 0 ? t + Math.PI * 2 : t;
@@ -1303,6 +1342,7 @@ export function reliefWindow(
 	}
 	if (cosmos) raiseMythPeaks(m, nx, ny, box, land);
 	smoothMetres(m, nx, ny, inside, 1);
+	if (!cosmos && !world) closeOnWide(m, nx, ny, sx);
 	if (parent === 'world' || parent === 'cosmos') flattenPads(m, nx, ny, box, land);
 	if (cosmos && abyss) raisePondIsland(m, nx, ny, box, abyss, dead);
 	const vert = vertOf(vertScope) * squash;
