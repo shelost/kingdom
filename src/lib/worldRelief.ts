@@ -469,10 +469,28 @@ function channelRaster() {
 		for (let n = 1; n < pts.length; n++) {
 			const t = along[n] / total;
 			g.lineWidth = 0.2 + 0.55 * t ** 2.5;
+			/* Each stroke is held to a box round itself, whole pixels, well past the blur's reach. Unclipped, the
+			   blur filter worked over the whole raster for every one of some 2,200 short strokes: about 55 s on the
+			   main thread when the map opened. Clipped, 40 ms (10 of the ~50,000 water samples come out one step in
+			   256 apart, from the blur's own rounding). */
+			const [ax, ay] = pts[n - 1];
+			const [bx, by] = pts[n];
+			const m = g.lineWidth / 2 / CH_STEP + 12;
+			const x0 = Math.floor((Math.min(ax, bx) - f.x) / CH_STEP - m);
+			const y0 = Math.floor((Math.min(ay, by) - f.y) / CH_STEP - m);
+			const x1 = Math.ceil((Math.max(ax, bx) - f.x) / CH_STEP + m);
+			const y1 = Math.ceil((Math.max(ay, by) - f.y) / CH_STEP + m);
+			g.save();
+			g.setTransform(1, 0, 0, 1, 0, 0);
 			g.beginPath();
-			g.moveTo(pts[n - 1][0], pts[n - 1][1]);
-			g.lineTo(pts[n][0], pts[n][1]);
+			g.rect(x0, y0, x1 - x0, y1 - y0);
+			g.clip();
+			g.setTransform(1 / CH_STEP, 0, 0, 1 / CH_STEP, -f.x / CH_STEP, -f.y / CH_STEP);
+			g.beginPath();
+			g.moveTo(ax, ay);
+			g.lineTo(bx, by);
 			g.stroke();
+			g.restore();
 		}
 	}
 	const img = g.getImageData(0, 0, w, h).data;
