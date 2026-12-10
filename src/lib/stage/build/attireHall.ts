@@ -7,6 +7,7 @@ import { cloth } from './attireCloth';
 import { lump } from './attireShape';
 import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
+import { pairedSwords } from './relicChina';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
@@ -98,6 +99,25 @@ const stoodBeside = (relicId: string): Carry => ({
 		return pole;
 	}
 });
+
+/** A pole arm held upright in one hand, its butt on the floor beside the foot and the shaft through the palm: the grip of a general who stands at ease. */
+const heldPole = (relicId: string, side: 'left' | 'right' = 'right'): Carry => ({
+	relic: relicId,
+	place: (pole, fig) => {
+		pole.position.set(fig.palms[side].at.x, 0, fig.palms[side].at.z + 0.02);
+		return pole;
+	}
+});
+
+/** One of the paired swords (the Red Fowl's), the other left out: the relic is made as a pair, standing side by side. */
+const oneOfPair = (which: 0 | 1) => (m: RelicMats): THREE.Group => {
+	const both = pairedSwords(m);
+	const one = both.children[which] as THREE.Group;
+	one.position.x = 0;
+	const g = new THREE.Group();
+	g.add(one);
+	return g;
+};
 
 /** Jumong's strung bow held upright in the left hand, the string toward the body: the relic's stave without its case. */
 const bowInHand = (): Carry => ({
@@ -2098,6 +2118,258 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#b3201f', tails: 2 },
 			shoes: { color: BLACK, boot: 0.36 },
 			carry: [stoodBeside('fangtian-ji')]
+		})
+	},
+	/* -------------------------------------------------- Tang: Taizong's Four Dragons (645) and Gaozong's Four Beasts (661) */
+	{
+		id: 'qibiheli',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Qibi Heli, the White Dragon',
+		ko: '계필하력 (백룡)',
+		status: 'fictional',
+		date: 'White Dragon in 645; d. 677',
+		size: 'Figure 1.80 m; spear 2.57 m',
+		where: 'The chronicle’s board; Old Book of Tang 109, Biography of Qibi Heli; the Tang armoured figures of the 7th century',
+		note: 'A Tiele chieftain of the steppe who has served the Tang court since the 630s, so the body is a Turk’s and the dress is the Tang general’s: bright-light armour over a round-collared robe, the plates polished to silver, a gilt helm, a plaque belt, black boots. Everything that is not steel is white, the White Dragon’s colour. The Tang histories say he took a spear through the waist in the Liaodong war and rode out again.',
+		look: ['Silver plates over white silk: the white of the banner, not the white of Xue Rengui’s whole coat', 'The spear’s shaft is held at the palm, its butt on the floor', 'A Turk’s face under a Tang helm'],
+		story: 'Qibi Heli, the White Dragon, a Tiele chieftain in Tang service. At Begam in 645 a Goguryeo spear goes into his waist; he has the wound bound and rides out again with the White Dragon’s spear.',
+		yaw: 0.34,
+		...fig({
+			people: 'turk',
+			build: 'mighty',
+			height: 1.8,
+			beard: 0.06,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#ece7da', wide: 0.105 },
+			robe: { color: '#f1ede2', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#d9d3c2', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#5a4a32' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('dragon-spear')]
+		})
+	},
+	{
+		id: 'ashinasheer',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Ashina She’er, the Red Dragon',
+		ko: '아사나사이 (적룡)',
+		status: 'fictional',
+		date: 'Red Dragon in 645; d. 655',
+		size: 'Figure 1.78 m; sabre 95 cm',
+		where: 'The chronicle’s board; Old Book of Tang 109, Biography of Ashina She’er; the Tang armoured figures of the 7th century',
+		note: 'A prince of the Turkic royal house who submitted to Tang and married into the imperial family. He wears the Tang dress and the Tang rank, a vermilion round-collared robe under gilt bright-light armour, and keeps the one thing that marks him: he is the only dragon who carries a curved sabre, a blade of the steppe. Vermilion is the Red Dragon’s colour; the cord and the sash follow it.',
+		look: ['Gilt plates over vermilion silk', 'Red cord at every lacing and a red sash', 'The sabre, drawn: a dragon in gold down the flat of the blade'],
+		story: 'Ashina She’er, the Red Dragon, a prince of the Turkic royal house who rides for the Heavenly Qaghan. When Taizong dies in 649 he asks to follow him into the tomb, and is refused.',
+		yaw: 0.34,
+		...fig({
+			people: 'turk',
+			build: 'heroic',
+			height: 1.78,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#8a2a1c', wide: 0.105 },
+			robe: { color: '#b3201f', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'gilt', cord: '#8a1512', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'sash', color: '#8a1512', tails: 2 },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [inHand('dragon-sabre', 'right', outward('right', [0.2, 0.9, 0.6]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'lishiji',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Li Shiji, the Blue Dragon',
+		ko: '이세적 (청룡)',
+		status: 'fictional',
+		date: 'Blue Dragon in 645; 594–669',
+		size: 'Figure 1.76 m; staff 1.92 m',
+		where: 'The chronicle’s board; Old Book of Tang 67, Biography of Li Ji (Xu Shiji); the Tang armoured figures of the 7th century',
+		note: 'The oldest dragon, fifty-one at Liaodong and the Anvil at Stallion Mountain. He is in bright-light armour of blue-steel plate over a blue silk round-collared robe, a gilt helm, a plaque belt and black boots, and holds the oldest weapon of the four, a plain staff of blue lacquer with a gold dragon. The imperial surname Li, given him by Gaozu, is why a Xu is called Li. In 661 he stands again in the hall as the Blue Dragon of the Four Beasts, older and with another weapon.',
+		look: ['Blue-steel plate and blue silk: the Blue Dragon’s colour', 'The staff, the one weapon of the four with no edge and no point', 'The same man stands again as the Blue Dragon of the beasts, with a beard gone white'],
+		story: 'Li Shiji, born Xu, the Blue Dragon, who sits both the muster of 645 and the muster of 661. At Stallion Mountain he is the anvil on which the hammer of Zhangsun Wuji falls.',
+		yaw: 0.34,
+		...fig({
+			build: 'average',
+			height: 1.76,
+			beard: 0.08,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#1b3a78', wide: 0.105 },
+			robe: { color: '#1f4c9e', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'blue', cord: '#123a78', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#123a78' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('dragon-staff')]
+		})
+	},
+	{
+		id: 'zhangsunwuji',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Zhangsun Wuji, the Black Dragon',
+		ko: '장손무기 (흑룡)',
+		status: 'fictional',
+		date: 'Black Dragon in 645; 594–659',
+		size: 'Figure 1.74 m; straight sword 1 m',
+		where: 'The chronicle’s board; Old Book of Tang 65, Biography of Zhangsun Wuji; Tang Huiyao 31 (the colours of the ranks); murals of the tomb of Li Xian (706)',
+		note: 'The one dragon who is a minister before he is a soldier, so he does not wear the bright-light coat. He wears the dress of a Tang third-rank official: a robe of purple, round-collared and to the ankle, a soft black futou, a belt of plaques and black boots, as the statute of 631 gives it. Over the shoulders only, the plates of a commander in black lacquer, and in the hand the sword of a gentleman, the straight, two-edged jian. The black of the plates, the sash and the sword is the Black Dragon’s colour.',
+		look: ['A purple robe: the colour of the third rank and above, worn by a man who was the emperor’s brother-in-law', 'Black shoulder plates and no coat of armour', 'The jian drawn: the only double-edged blade among the four'],
+		story: 'Zhangsun Wuji, the Black Dragon, the empress’s brother and the emperor’s oldest friend. He argued against the war, then came out of the gorge behind Stallion Mountain with eleven thousand men.',
+		yaw: 0.3,
+		...fig({
+			build: 'average',
+			height: 1.74,
+			beard: 0.07,
+			head: { relic: 'tang-hat' },
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.1 },
+			robe: { color: '#5e2b86', damask: true, hem: 0.14, flare: 0.09, collar: 'round', trim: '#5e2b86', sleeve: 0.15 },
+			guards: { look: 'black', cord: '#17151a' },
+			belt: { kind: 'plaque', color: BLACK },
+			shoes: { color: BLACK, boot: 0.3 },
+			carry: [inHand('dragon-jian', 'right', outward('right', [0.15, 0.95, 0.5]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'pangxiaotai',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Pang Xiaotai, the White Tiger',
+		ko: '방효태 (백호)',
+		status: 'fictional',
+		date: 'White Tiger 661–662; d. 662',
+		size: 'Figure 1.84 m; mace 89 cm',
+		where: 'The chronicle’s board; Old Book of Tang 83, Biography of Su Dingfang (the Snake River, 662); the Tang armoured figures of the 7th century',
+		note: 'The heaviest of the eight: a broad man in bright-light armour of polished steel over a white silk round-collared robe, a gilt helm, a plaque belt and black boots. The mace in his hand is iron in eleven joints with a grip striped like a tiger. No edge, no point: it breaks men in armour. The white is the White Tiger’s colour, but it is a plainer white than Xue Rengui’s, who stands in it after him.',
+		look: ['A broad figure in steel plate over plain white silk', 'The mace, eleven iron joints and a tiger-striped grip', 'The White Tiger’s first holder: Xue Rengui’s coat is whiter and his sash is red'],
+		story: 'Pang Xiaotai, the White Tiger. In the second month of 662 he drives a southern host into the Snake River, and Yeon Gesomun kills him there with all thirteen of his sons. Xue Rengui is named White Tiger after him.',
+		yaw: 0.34,
+		...fig({
+			build: 'mighty',
+			height: 1.84,
+			beard: 0.06,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#e2dac6', wide: 0.105 },
+			robe: { color: '#e9e3d3', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#b8b3a3', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#3a3a3e' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [inHand('iron-mace', 'right', outward('right', [0.1, 1, 0.35]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'sudingfang',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Su Dingfang, the Red Fowl',
+		ko: '소정방 (주작)',
+		status: 'fictional',
+		date: 'Red Fowl 661–667; 592–667',
+		size: 'Figure 1.80 m; each sword 89 cm',
+		where: 'The chronicle’s board; Old Book of Tang 83, Biography of Su Dingfang; Samguk Sagi, the Baekje Annals (660)',
+		note: 'Sixty-eight when he lands at Deokmul Island, and the lord of the Baekje war. Gilt bright-light armour over a vermilion round-collared robe, the red cord at every lacing, a gilt helm, a plaque belt and black boots. In each hand a sword of the pair that lie in one scabbard, Liu Bei’s paired swords of the novel, the Red Fowl’s. Vermilion is the colour of the southern bird.',
+		look: ['Gilt plates, vermilion silk and red cord', 'A sword in each hand: the pair is cut as one, each with half a guard', 'An older man’s face under the helm'],
+		story: 'Su Dingfang, the Red Fowl, who took three kingdoms’ capitals in one career and ended Baekje in a single season in 660. Gaozong’s Red Fowl is not Taizong’s Red Dragon.',
+		yaw: 0.34,
+		...fig({
+			build: 'stout',
+			height: 1.8,
+			beard: 0.09,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#8a2a1c', wide: 0.105 },
+			robe: { color: '#c4372a', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'gilt', cord: '#8a1512', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#8a1512' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [
+				inHand('paired-swords', 'left', outward('left', [0.25, 0.8, 0.55]), oneOfPair(1), 0.1),
+				inHand('paired-swords', 'right', outward('right', [0.25, 0.8, 0.55]), oneOfPair(0), 0.1)
+			],
+			signature: {
+				stance: both(ARMS.lowGuard),
+				carry: [
+					inHand('paired-swords', 'left', outward('left', [0.3, -0.36, 0.88]), oneOfPair(1), 0.1),
+					inHand('paired-swords', 'right', outward('right', [0.3, -0.36, 0.88]), oneOfPair(0), 0.1)
+				]
+			}
+		})
+	},
+	{
+		id: 'lishiji-beast',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Li Shiji, the Blue Dragon of the Four Beasts',
+		ko: '이세적 (사신의 청룡)',
+		status: 'fictional',
+		date: 'Blue Dragon 661–668; 594–669',
+		size: 'Figure 1.74 m; crescent blade 2.37 m',
+		where: 'The chronicle’s board; Old Book of Tang 67, Biography of Li Ji; Samguk Sagi (668, the fall of Pyongyang)',
+		note: 'The same man seventeen years on, sixty-seven at the Four Beasts and seventy-four at Pyongyang: the beard has gone white and the shoulders have settled. The dress is the Tang general’s again, blue-steel bright-light armour over a blue silk round-collared robe, a gilt helm, a plaque belt, black boots, but he has laid down the staff of the dragons and taken the Green Dragon crescent blade, the weapon of the novel’s Guan Yu.',
+		look: ['A white beard on the same blue-steel armour', 'The crescent blade, its edge held in a gilt dragon’s jaws', 'The staff of the dragons is the one he laid down; the blade is the one he picked up'],
+		story: 'Li Shiji, the Blue Dragon, under the Third Emperor. He commands the last campaign, and Pyongyang falls to him in 668.',
+		yaw: 0.34,
+		...fig({
+			build: 'elder',
+			height: 1.74,
+			beard: 0.14,
+			head: { relic: 'tang-helm' },
+			inner: WHITE,
+			trousers: { color: '#1b3a78', wide: 0.105 },
+			robe: { color: '#1f4c9e', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'blue', cord: '#123a78', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#123a78' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('crescent-blade')]
+		})
+	},
+	{
+		id: 'liurengui',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Liu Rengui, the Black Tortoise',
+		ko: '유인궤 (현무)',
+		status: 'fictional',
+		date: 'Black Tortoise 661–668; 601–685',
+		size: 'Figure 1.82 m; serpent spear 3.15 m',
+		where: 'The chronicle’s board; Old Book of Tang 84, Biography of Liu Rengui (the White River, 663); the Tang armoured figures of the 7th century',
+		note: 'A civil officer who learns the war: he wears black-lacquered bright-light armour over a black silk round-collared robe, a gilt helm, a plaque belt of black leather and black boots, and carries the longest weapon in the hall, the serpent spear whose blade waves like a snake. The Black Tortoise of the north is drawn with a serpent round it, so the serpent is on his shaft. The black is the banner’s colour.',
+		look: ['Black plate, black silk, black boots: nothing on him is lighter than the gold of the helm', 'The serpent spear, taller than the hall’s other pole arms', 'The shaft’s beast has no legs: a serpent, not a dragon'],
+		story: 'Liu Rengui, the Black Tortoise, who holds Baekje after it falls and burns four hundred ships at the White River in 663.',
+		yaw: 0.34,
+		...fig({
+			build: 'average',
+			height: 1.82,
+			beard: 0.08,
+			head: { relic: 'tang-helm' },
+			inner: BLACK,
+			trousers: { color: '#1d1b22', wide: 0.105 },
+			robe: { color: '#1d1b22', hem: 0.38, flare: 0.08, collar: 'round', trim: '#c9a64a', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'black', cord: '#7c7c92', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: BLACK },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('serpent-spear')]
 		})
 	},
 	{
@@ -4912,6 +5184,8 @@ const NOW = [
 	'chunchu', 'munhee', 'munmu', 'sunduk', 'jinduk', 'yongsu', 'chunmyung', 'gotaso', 'bidam', 'alchun', 'yushin', 'seohyeon', 'gwanchang', 'sona', 'pumsuk', 'jukji',
 	'gesomun', 'namseng', 'bojang', 'yeongnyu', 'gyebek', 'euija',
 	'taizong', 'gaozong', 'wu-zetian', 'xue-rengui',
+	// Taizong's Four Dragons (645), then Gaozong's Four Beasts (661); Xue Rengui, named White Tiger after Pang, stands before them
+	'qibiheli', 'ashinasheer', 'lishiji', 'zhangsunwuji', 'pangxiaotai', 'sudingfang', 'lishiji-beast', 'liurengui',
 	'saimei', 'tenji', 'kotoku', 'takutsu', 'abe', 'hayato-chief', 'hayato-spear', 'emishi',
 	'wonhyo', 'uisang', 'dochim', 'gukmu', 'yuridora', 'taizong-mian', 'tibetan-envoy', 'persian-envoy'
 ];

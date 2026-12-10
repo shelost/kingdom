@@ -36,6 +36,7 @@ const WIKI: Record<string, string> = {
 	ulbul: 'micheon',
 	heo: 'heohwangok',
 	'xue-rengui': 'xuerengui',
+	'lishiji-beast': 'lishiji',
 	'wu-zetian': 'wuzetian',
 	chunjiwang: 'heavenearthking',
 	daebyul: 'daebyeol',
