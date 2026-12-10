@@ -1613,7 +1613,7 @@ export function coverClass(v: number, l: number, r: number, u: number, dn: numbe
  * holy hill a small gilt top.
  */
 const SACRED_PEAKS: [number, number, number, number][] = [
-	[128.0775, 42.0063, 2744, 40], // Mt. Taebaek (Baekdu): the bear woman, Hwanung's descent
+	[128.0775, 42.0063, 2744, 40], // Mt. Taebek: the bear woman, Hwanung's descent
 	[128.1208, 35.8231, 1430, 18], // Gayasan: Jeonggyeon Moju
 	[127.7308, 35.3369, 1915, 30], // Jirisan: the Holy Mother
 	[126.5331, 33.3617, 1947, 20], // Hallasan: Seolmundae

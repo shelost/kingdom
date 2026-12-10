@@ -53,7 +53,7 @@ export const WOODS: Wood[] = [
 	{
 		id: 'sea_of_trees',
 		en: 'Sea of Trees',
-		ko: '수해 (백두)',
+		ko: '수해 (태백)',
 		lon: 128.0,
 		lat: 41.85,
 		r: 0.35,
@@ -61,7 +61,7 @@ export const WOODS: Wood[] = [
 		kind: 'pine',
 		m: 1500,
 		sure: 'record',
-		note: 'The great larch, spruce and birch forest round Mt. Taebek (Paektu), the largest old forest of the north; its name is the modern one.'
+		note: 'The great larch, spruce and birch forest round Mt. Taebek, the largest old forest of the north.'
 	},
 	{
 		id: 'gaema_larch',

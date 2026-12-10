@@ -90,7 +90,7 @@
 	/** Trees per wood's own count, and more with the wood's area, so a broad forest is not a scatter. */
 	const DENSITY = 4;
 	const PER_AREA = 6000;
-	/** Bare summits: no tree above this (Halla and Paektu keep their alpine tops). */
+	/** Bare summits: no tree above this (Halla and Taebek keep their alpine tops). */
 	const TREELINE = 1750;
 	const { invalidate } = useThrelte();
 	onDestroy(() => {

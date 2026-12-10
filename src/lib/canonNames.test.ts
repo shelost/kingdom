@@ -16,12 +16,14 @@ const BANNED = [
 const ROOTS = ['src', 'docs'];
 const KINDS = /\.(?:ts|svelte|json|md)$/;
 const SELF = join('src', 'lib', 'canonNames.test.ts');
+// the note that states the rule has to name what it bans
+const RULE_NOTE = join('docs', 'brain', 'world', 'mount-taebek.md');
 
 function files(): string[] {
 	return ROOTS.flatMap((root) =>
 		readdirSync(root, { recursive: true, encoding: 'utf8' })
 			.map((f) => join(root, f))
-			.filter((f) => KINDS.test(f) && f !== SELF)
+			.filter((f) => KINDS.test(f) && f !== SELF && f !== RULE_NOTE)
 	);
 }
 
