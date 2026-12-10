@@ -174,10 +174,11 @@ function iron(): Feature {
 		const tilt = stake ? 0.06 + rnd() * 0.12 : 0.32 + rnd() * 0.8;
 		const dir = new THREE.Vector3(Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a));
 		const len = stake ? 1.5 + rnd() * 0.7 : 0.95 + rnd() * 0.6;
-		const ring = stake ? 0.34 + rnd() * 0.12 : 0.1 + rnd() * 0.1;
+		const ring = stake ? 0.34 + rnd() * 0.12 : 0.1 + rnd() * 0.12;
 		const from = heart.clone().add(new THREE.Vector3(Math.cos(a) * ring, 0, Math.sin(a) * ring));
-		const thick = stake ? 0.2 : 0.14 + rnd() * 0.06;
-		metal.push(bar(len, thick, thick * 0.82, from, dir, mixHex(STEEL, '#e3e9ef', rnd() * 0.55), rnd() * 3));
+		/* thin bars, as drawn iron is (Heewon, 2026-12-10), dark blued steel with a bright edge */
+		const thick = stake ? 0.085 : 0.055 + rnd() * 0.03;
+		metal.push(bar(len, thick, thick * 0.9, from, dir, mixHex('#5d6772', '#aab5c0', rnd() * 0.6), rnd() * 3));
 	}
 	/* a neat stack of ingots at the foot (cheoljeong), crossed course on course */
 	for (let k = 0; k < 3; k++)

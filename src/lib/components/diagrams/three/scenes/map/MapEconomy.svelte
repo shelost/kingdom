@@ -172,7 +172,7 @@
 	}
 	/* every solid here is transparent on purpose: the close relief is a see-through sheet drawn after the opaque pass with no depth test, so an opaque model was painted over and vanished (Heewon, 2026-12-10: where is the iron) */
 	const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.1, envMap: env, envMapIntensity: 0.35, transparent: true });
-	const metalMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.9, envMap: env, envMapIntensity: 1.1, transparent: true });
+	const metalMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.18, metalness: 1, envMap: env, envMapIntensity: 1.7, transparent: true });
 	const softMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, transparent: true });
 	const sparkMat = new THREE.SpriteMaterial({ map: glowTex, color: '#fff0b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
 	const features = new Map<ResourceKind, Feature>();

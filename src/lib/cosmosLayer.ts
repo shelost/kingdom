@@ -643,14 +643,42 @@ const riverSea: [string, string] = ['#1f5f86', '#cdebf1'];
  * source → mouth) is followed on past its mouth until the land mask gives way to sea, and a little farther,
  * out of the shore's own tint. Null when no mouth on this sheet reaches sea (a tributary ends on its river).
  */
-function seaAtMouths(ctx: CanvasRenderingContext2D, mask: HTMLCanvasElement, course: [number, number][][], k: number, w: number, h: number): string | null {
-	const lm = mask.getContext('2d', { willReadFrequently: true })!;
+/** The river water's colour per sheet: it follows the sea, not the year, so a year step never reads it again. */
+const mouthSea = new Map<string, string | null>();
+/** A tiny canvas the few pixels a read needs are copied into, so a read never pulls a whole sheet off the GPU. */
+let probeCanvas: HTMLCanvasElement | null = null;
+/** One read of the given pixels of `src` (sheet pixel coordinates), as RGBA in the order given. */
+function readPixels(src: HTMLCanvasElement, at: [number, number][]): Uint8ClampedArray {
+	probeCanvas ??= document.createElement('canvas');
+	const c = probeCanvas;
+	const cols = Math.min(256, at.length);
+	c.width = cols;
+	c.height = Math.ceil(at.length / cols);
+	const pc = c.getContext('2d')!;
+	pc.clearRect(0, 0, c.width, c.height);
+	at.forEach(([i, j], n) => pc.drawImage(src, i, j, 1, 1, n % cols, Math.floor(n / cols), 1, 1));
+	const data = pc.getImageData(0, 0, c.width, c.height).data;
+	const out = new Uint8ClampedArray(at.length * 4);
+	at.forEach((_, n) => {
+		const q = ((Math.floor(n / cols) * c.width) + (n % cols)) * 4;
+		out.set(data.subarray(q, q + 4), n * 4);
+	});
+	return out;
+}
+function seaAtMouths(ctx: CanvasRenderingContext2D, mask: HTMLCanvasElement, course: [number, number][][], k: number, w: number, h: number, light: boolean): string | null {
+	const key = `${w}x${h}|${F.x},${F.y},${F.w},${F.h}|${light}|${projectionVer()}|${course.map((c) => c.at(-1)?.map((v) => v.toFixed(1)).join(',')).join(';')}`;
+	if (mouthSea.has(key)) return mouthSea.get(key)!;
+	if (mouthSea.size > 12) mouthSea.clear();
+	/*
+	 * Every read of a drawn canvas stalls the GPU. So the walk off each mouth is laid out first and read
+	 * in one go from the land mask, then the 3×3 patches offshore in one go from the painted sheet:
+	 * two small reads in all, where a read per pixel (up to ~40 a river) was most of a repaint.
+	 */
 	const px = (x: number, y: number): [number, number] => [Math.round((x - F.x) * k), Math.round((y - F.y) * k)];
 	const inside = ([i, j]: [number, number]) => i >= 1 && j >= 1 && i < w - 1 && j < h - 1;
-	let r = 0;
-	let g = 0;
-	let b = 0;
-	let n = 0;
+	type Walk = { at: [number, number]; out: [number, number] }[];
+	const walks: Walk[] = [];
+	const probes: [number, number][] = [];
 	for (const pts of course) {
 		if (pts.length < 3) continue;
 		const [mx, my] = pts[pts.length - 1];
@@ -658,25 +686,51 @@ function seaAtMouths(ctx: CanvasRenderingContext2D, mask: HTMLCanvasElement, cou
 		const len = Math.hypot(mx - ax, my - ay) || 1;
 		const dx = (mx - ax) / len;
 		const dy = (my - ay) / len;
+		const walk: Walk = [];
 		for (let s = 0; s <= 8; s += 0.4) {
 			const at = px(mx + dx * s, my + dy * s);
 			if (!inside(at)) break;
-			if (lm.getImageData(at[0], at[1], 1, 1).data[3] > 8) continue;
 			const out = px(mx + dx * (s + 1.2), my + dy * (s + 1.2));
-			if (!inside(out) || lm.getImageData(out[0], out[1], 1, 1).data[3] > 8) break;
-			const c = ctx.getImageData(out[0] - 1, out[1] - 1, 3, 3).data;
-			for (let q = 0; q < 36; q += 4) {
-				r += c[q];
-				g += c[q + 1];
-				b += c[q + 2];
-				n++;
-			}
-			break;
+			walk.push({ at, out });
+			probes.push(at, out);
 		}
+		walks.push(walk);
 	}
-	if (!n) return null;
-	const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, '0');
-	return `#${hex(r)}${hex(g)}${hex(b)}`;
+	const landA = probes.length ? readPixels(mask, probes) : new Uint8ClampedArray(0);
+	let p = 0;
+	const onLand = () => landA[p++ * 4 + 3] > 8;
+	const outs: [number, number][] = [];
+	for (const walk of walks) {
+		let found: [number, number] | null = null;
+		let done = false;
+		for (const { out } of walk) {
+			const atLand = onLand();
+			const outLand = onLand();
+			if (done || atLand) continue;
+			done = true;
+			if (inside(out) && !outLand) found = out;
+		}
+		if (found) outs.push(found);
+	}
+	let body: string | null = null;
+	if (outs.length) {
+		const patch: [number, number][] = [];
+		for (const [i, j] of outs) for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) patch.push([i + u, j + v]);
+		const c = readPixels(ctx.canvas as HTMLCanvasElement, patch);
+		let r = 0;
+		let g = 0;
+		let b = 0;
+		const n = patch.length;
+		for (let q = 0; q < n * 4; q += 4) {
+			r += c[q];
+			g += c[q + 1];
+			b += c[q + 2];
+		}
+		const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, '0');
+		body = `#${hex(r)}${hex(g)}${hex(b)}`;
+	}
+	mouthSea.set(key, body);
+	return body;
 }
 
 function landMask(d: CosmosData, w: number, h: number): HTMLCanvasElement {
@@ -2050,7 +2104,7 @@ export interface CosmosPaint {
  * Cosmos: both discs, Ten Peoples ring, rivers, hells, path dots, myth fringe.
  */
 /** How much of the nations' colour lies over the land's own colours (see the draw of the nations' layer). */
-const NATION_OVERLAY = 0.62;
+const NATION_OVERLAY = 0.95;
 
 export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPaint): boolean {
 	const {
@@ -2644,7 +2698,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		 * it takes the colour the last sheet found. The ground under it is carved (worldRelief's carveRiver).
 		 */
 		const course = RIVERS.map((r) => r.points.map(([x, y]) => fishEye(x, y)));
-		const body = seaAtMouths(ctx, mask, course, k, w, h) ?? riverSea[light ? 1 : 0];
+		const body = seaAtMouths(ctx, mask, course, k, w, h, light) ?? riverSea[light ? 1 : 0];
 		riverSea[light ? 1 : 0] = body;
 		/* the deep water down the channel's middle, as the sea darkens off its shore */
 		const deep = shadeColor(body, -0.28);

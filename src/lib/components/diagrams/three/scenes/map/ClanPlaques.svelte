@@ -12,11 +12,14 @@
 
 	let {
 		plaques,
-		size
+		size,
+		hover = null
 	}: {
 		plaques: { key: string; at: Vec3; hanja: string; color: string; title: string }[];
 		/** World height of a one-character plaque. */
 		size: number;
+		/** The map's hovered key; a plaque with `clan:<key>` swells and lifts. */
+		hover?: string | null;
 	} = $props();
 
 	const { invalidate, camera } = useThrelte();
@@ -101,8 +104,9 @@
 
 {#each plaques as p (p.key)}
 	{@const n = [...p.hanja].length}
-	{@const h = size * (n + 0.2)}
-	{@const w = size * 0.95}
+	{@const hot = hover === `clan:${p.key}`}
+	{@const h = size * (n + 0.2) * (hot ? 1.18 : 1)}
+	{@const w = size * 0.95 * (hot ? 1.18 : 1)}
 	{@const lift = size * 2.2 + Math.sin(t * 1.2 + seed(p.key) * 6.28) * size * 0.18}
 	<T.Mesh geometry={shadowGeo} material={shadowMat} position={[p.at[0], p.at[1] + size * 0.02, p.at[2]]} scale={w * 1.4} renderOrder={4} />
 	<T.Mesh geometry={threadGeo} material={threadMat} position={p.at} scale={[size, lift, size]} renderOrder={4} />

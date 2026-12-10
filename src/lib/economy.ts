@@ -134,19 +134,6 @@ export const HUBS: Hub[] = [
 	},
 	/* —— Gaya's iron country (Heewon, 2026-12-10: more iron mountains and ore in the Gaya areas). The Gaya leagues were built on iron; the places below are the iron of each league's ground, set on the known mining districts. Where a mine's exact face is not recorded, the point is a reading. —— */
 	{
-		id: 'mulgeum_iron',
-		kind: 'iron',
-		en: 'Mulgeum mine',
-		ko: '물금 철광',
-		lon: 129.0,
-		lat: 35.4,
-		side: 'gaya',
-		from: 100,
-		to: 935,
-		sure: 'approx',
-		note: 'The iron ground of Mulgeum, on the lower Nakdong above Gimhae, where later ages dug iron in the hills along the river; the Geumgwan Gaya smiths’ ore road ran down it. The early workings are a reading.'
-	},
-	{
 		id: 'haman_iron',
 		kind: 'iron',
 		en: 'Ara Gaya ironworks',
@@ -159,57 +146,32 @@ export const HUBS: Hub[] = [
 		sure: 'approx',
 		note: 'Ara Gaya at Haman, whose tombs hold iron armour, ingots and horse gear in great number (archaeology); its smelting ground is placed in the hills behind the town.'
 	},
+	/* Silla's gold (Heewon, 2026-12-10: the biggest gold sites in Silla). Silla's gold was mostly washed, not mined: the gold of its crowns and belts is thought to be placer gold from the streams about Gyeongju (a Korean archaeological finding reported in 2014). The three places below are those washings, on the Hyeongsan above the city and the Namcheon below it; the exact streams are a reading. */
 	{
-		id: 'changnyeong_iron',
-		kind: 'iron',
-		en: 'Bihwa Gaya iron',
-		ko: '비화가야 철',
-		lon: 128.5,
-		lat: 35.54,
-		side: 'gaya',
-		from: 200,
-		to: 935,
-		sure: 'story',
-		note: 'The Bihwa Gaya of Changnyeong, with its great tomb mounds and iron grave goods; the ore ground itself is not named. The sign stands in the hills about the town: a reading.'
-	},
-	{
-		id: 'goryeong_iron',
-		kind: 'iron',
-		en: 'Daegaya ironworks',
-		ko: '대가야 철',
-		lon: 128.3,
-		lat: 35.76,
-		side: 'gaya',
-		from: 200,
+		id: 'hyeongsan_gold',
+		kind: 'gold',
+		en: 'Hyeongsan gold washings',
+		ko: '형산강 사금',
+		lon: 129.1,
+		lat: 35.97,
+		side: 'silla',
+		from: 300,
 		to: 935,
 		sure: 'approx',
-		note: 'Daegaya at Goryeong, whose Jisan-dong mounds hold iron armour and iron-bladed weapons by the hundred (archaeology); the smelters stood in the hills north and east of the town. The place is a reading.'
+		note: 'The placer gold of the Hyeongsan above Gyeongju, thought to be where much of the gold of Silla’s crowns was washed. The streams’ exact stretch is a reading.'
 	},
 	{
-		id: 'goseong_iron',
-		kind: 'iron',
-		en: 'Sogaya iron',
-		ko: '소가야 철',
-		lon: 128.32,
-		lat: 34.97,
-		side: 'gaya',
-		from: 200,
+		id: 'namcheon_gold',
+		kind: 'gold',
+		en: 'Namcheon gold washings',
+		ko: '남천 사금',
+		lon: 129.03,
+		lat: 35.74,
+		side: 'silla',
+		from: 300,
 		to: 935,
 		sure: 'story',
-		note: 'Sogaya at Goseong, a coast league that traded iron and pottery with Wa. The ore ground is not recorded; the sign is the chronicle’s own placing.'
-	},
-	{
-		id: 'miryang_iron',
-		kind: 'iron',
-		en: 'Miryang iron hills',
-		ko: '밀양 철산',
-		lon: 128.75,
-		lat: 35.5,
-		side: 'gaya',
-		from: 200,
-		to: 935,
-		sure: 'story',
-		note: 'The hills between Miryang and the Nakdong, on the road from Daegaya to Geumgwan. Iron is the chronicle’s inference from the ingots found along it.'
+		note: 'The gravel of the Namcheon south-west of Gyeongju, the second washing ground of the royal city’s gold. INVENTION as a precise place: the record names no stream.'
 	},
 	/* —— timber —— */
 	{

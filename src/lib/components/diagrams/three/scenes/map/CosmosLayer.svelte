@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshLambertMaterial } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshBasicMaterial, type MeshLambertMaterial } from 'three';
 	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
@@ -46,6 +46,7 @@
 	import { byId } from '$lib/people';
 	import { PLACES } from '$lib/places';
 	import { reading } from '$lib/readingState.svelte';
+	import { scrub } from '$lib/scrub.svelte';
 
 	let {
 		year,
@@ -465,23 +466,38 @@
 	 * they follow the borders as they settle.
 	 */
 	const rimYear = $derived(field?.inside ? 0 : settledYear(year));
+	/*
+	 * Each rim is read only when what it reads has changed (the paint's texture, the settled year, the
+	 * fish-eye, the box), and never while the year is scrubbed: then the walls keep their last colours
+	 * and catch up when the knob is let go. Letting go on a year whose borders did not move reads nothing.
+	 */
+	let rimRead: unknown[] = [];
+	const fresh = (was: unknown[], now: unknown[]) => now.length !== was.length || now.some((v, i) => v !== was[i]);
 	$effect(() => {
-		void texture;
-		void rimYear;
+		const now = [texture, rimYear, fish, field?.box, sheet.width];
 		setFishEye(fish);
+		if (scrub.active && rimBuf) return;
 		if (!sheet.width || !field) {
 			rimBuf = null;
+			rimRead = [];
 			return;
 		}
+		if (rimBuf && !fresh(rimRead, now)) return;
+		rimRead = now;
 		rimBuf = { ...shrunk(sheet), frame: field.box };
 	});
 	let panRim = $state.raw<{ w: number; h: number; data: Uint8ClampedArray; frame: { x: number; y: number; w: number; h: number } } | null>(null);
+	let panRead: unknown[] = [];
 	$effect(() => {
-		void pangaeaTex;
+		const now = [pangaeaTex, pangaea?.box, pangaeaSheet.width];
+		if (scrub.active && panRim) return;
 		if (!pangaeaSheet.width || !pangaea) {
 			panRim = null;
+			panRead = [];
 			return;
 		}
+		if (panRim && !fresh(panRead, now)) return;
+		panRead = now;
 		panRim = { ...shrunk(pangaeaSheet), frame: pangaea.box };
 	});
 	const colorOf = (buf: typeof rimBuf, x: number, y: number): [number, number, number] => {
@@ -578,6 +594,32 @@
 		};
 		mat.customProgramCacheKey = () => 'close-shelf-v1';
 	};
+	/**
+	 * The depth-only pass of the close relief (see its mesh): it follows the paint's shelf, and it leaves out
+	 * everything at or below the sea, so the water's surface (drawn after the opaque pass and depth-tested)
+	 * is never hidden by the sea floor the close mesh also covers. Without that cut the animated sea vanished
+	 * in the close view (Heewon, 2026-12-10: what happened to the animated water).
+	 */
+	const depthOnly = (mat: MeshBasicMaterial) => {
+		mat.onBeforeCompile = (shader) => {
+			shader.uniforms.uShelf = shelfU;
+			shader.uniforms.uSea = { value: 0 };
+			seaCut = shader.uniforms.uSea;
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute float shelf;\nuniform float uShelf;\nvarying float vLevel;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y -= (1.0 - shelf) * uShelf;\nvLevel = transformed.y;');
+			shader.fragmentShader = shader.fragmentShader
+				.replace('#include <common>', '#include <common>\nvarying float vLevel;\nuniform float uSea;')
+				.replace('void main() {', 'void main() {\n\tif (vLevel < uSea) discard;');
+		};
+		mat.customProgramCacheKey = () => 'close-depth-v1';
+	};
+	let seaCut: { value: number } | null = null;
+	$effect(() => {
+		const level = fitWidth * 0.0004;
+		if (seaCut) seaCut.value = level;
+		invalidate();
+	});
 	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
 	$effect(() => {
 		sea.setScale(3000, fitWidth * 0.006);
@@ -993,7 +1035,7 @@
 			<!-- Depth only (Heewon, 2026-12-10: people seen through mountains): the close relief paints without a depth test, so its ridges were not in the depth buffer and whatever stood behind one showed through. This pass writes the ridges' depth and no colour, a hair back so things standing on the ground do not fight it. -->
 			{#if insetAlpha > 0.5}
 				<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={2}>
-					<T.MeshBasicMaterial colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
+					<T.MeshBasicMaterial oncreate={depthOnly} colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
 				</T.Mesh>
 			{/if}
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>

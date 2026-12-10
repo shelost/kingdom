@@ -250,12 +250,15 @@
 	 */
 	let drift = $state(0);
 	const moves = $derived(placed.length > 0);
+	/* the ground gods' slow bob is drawn on every other beat of the map's, so the scene is not redrawn at the full rate just for them */
+	let skip = false;
 	const beat = ambientBeat();
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	useTask(
 		() => {
 			if (!moves || still || document.hidden) return;
 			if (!beat()) return;
+			if (!placed.some((p) => p.lit || p.fly) && (skip = !skip)) return;
 			drift = performance.now() / 1000;
 			invalidate();
 		},

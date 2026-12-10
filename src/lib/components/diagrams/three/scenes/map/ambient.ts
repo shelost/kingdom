@@ -4,7 +4,7 @@
  * a frame, up to fifty redraws a second of a still map. On one beat they all ask in
  * the same animation frame, so the map redraws once per beat.
  */
-export const AMBIENT_FPS = 15;
+export const AMBIENT_FPS = 12;
 
 /**
  * The map's Motion switch: off, every beat stops, so the sea, the clouds, the nomads' camps, the

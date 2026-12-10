@@ -39,3 +39,13 @@ See also [Checks and the build](checks-and-build.md).
 ## ProseShape and Humanizer (claude.ai plugins)
 
 Heewon enabled ProseShape (Humanizer surface patterns plus StoryScope narrative defaults) and the Humanizer plugin on 2026-12-09. Both rank **the writer's own sample above their pattern rules**, so for narration they mean: match [Heewon's voice](../story/heewon-voice.md). Use them to catch stated morals, one-line closers and staged contrasts; never to add events, feelings or lines the episode did not have. They do not touch dialogue.
+
+## Emil Kowalski's motion skills (user-level)
+
+`emil-design-eng`, `gestures`, `animation-performance` and their siblings live in Heewon's own `~/.claude/skills`, not in this repo. Heewon asked on 2026-12-10 that they guide the whole UI. What they set here (CANON for UI code; the project's own canon still wins on look):
+
+- Animate `transform` and `opacity`; never `transition: all`; never animate a layout edge of the 3D frame (it re-lays and resizes the WebGL canvas every frame). The map frame on a wide screen is always screen-plus-panel wide and slides by half the panel.
+- Strong ease-out for anything that answers the user (`--ease-out`, or `cubic-bezier(0.23, 1, 0.32, 1)`), and under 300 ms.
+- Pressables shrink a little on `:active` (`scale: 0.96`, its own property so it never fights a transform). Hover styles sit inside `@media (hover: hover) and (pointer: fine)`, so a tap leaves no stuck hover.
+- A drag is the finger: no easing while held (`.dragging` turns transitions off), pointer capture, `touch-action: none`, no animated counters while held. Easing returns only for the settle on release.
+- Respect `prefers-reduced-motion`.
