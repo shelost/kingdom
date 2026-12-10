@@ -6,7 +6,8 @@
 	import KitStage from '$lib/components/diagrams/three/KitStage.svelte';
 	import { MAP_SCENE } from '$lib/components/diagrams/three/scenes';
 	import { PLACES, type Place, type PlaceKind } from '$lib/places';
-	import { YEAR_MAX, YEAR_MIN, POLITIES, mapColor, type PolityId } from '$lib/borders';
+	import { YEAR_MAX, YEAR_MIN, POLITIES, mapColor, settledYear, type PolityId } from '$lib/borders';
+	import { scrub } from '$lib/scrub.svelte';
 	import { PEOPLE_PER_FIGURE, populationTotal } from '$lib/population';
 	import { reading } from '$lib/readingState.svelte';
 	import CosmosFlat from '$lib/components/CosmosFlat.svelte';
@@ -440,6 +441,12 @@
 		if (untrack(() => beginning)) beginning = false;
 	});
 
+	/**
+	 * The year the map draws. While the knob is held or the timeline plays, only the years the borders
+	 * change in: a year step repaints the whole map, and the knob must never wait on that.
+	 */
+	const mapYear = $derived(scrub.active ? settledYear(year) : year);
+
 	let viewIdx = $derived(view3d ? 1 : 0);
 	function pickFish(id: FishEyeId) {
 		fish = id;
@@ -495,7 +502,7 @@
 	<div class="atlas" class:open={!folded}>
 			{#snippet flat()}
 				<CosmosFlat
-					{year}
+					year={mapYear}
 					{ko}
 					{scope}
 					layout="circles"
@@ -536,7 +543,7 @@
 					maxZoom={64}
 					{zoomTo}
 					sceneProps={{
-						year,
+						year: mapYear,
 						ko,
 						rivers: layers.rivers,
 						nations: layers.nations && !modernOn,
@@ -834,6 +841,7 @@
 		}
 	}
 	.stats-btn {
+		transition: scale 160ms var(--ease-out);
 		flex: none;
 		display: grid;
 		place-items: center;
@@ -845,8 +853,10 @@
 		background: #2a1d12cc;
 		color: #f2c94c;
 		cursor: pointer;
-		&:hover {
-			background: #3a2a18;
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				background: #3a2a18;
+			}
 		}
 	}
 	.map-page {
@@ -886,6 +896,7 @@
 	}
 
 	.map-close {
+		transition: scale 160ms var(--ease-out);
 		position: absolute;
 		top: calc(0.45rem + env(safe-area-inset-top, 0px));
 		right: 0.45rem;
@@ -965,15 +976,17 @@
 		background: transparent;
 		color: var(--fg-faint);
 		cursor: pointer;
-		transition: color 200ms var(--ease);
-		&:hover {
-			color: var(--fg);
+		transition: color 200ms var(--ease), scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--fg);
+			}
 		}
 		& .material-symbols-outlined {
 			font-size: 1.05rem;
 		}
 		& .chev {
-			transition: rotate 320ms var(--ease);
+			transition: rotate 240ms var(--ease-out);
 		}
 	}
 	.panel.folded .fold .chev {
@@ -983,7 +996,7 @@
 		display: grid;
 		grid-template-rows: 1fr;
 		transition:
-			grid-template-rows 320ms var(--ease),
+			grid-template-rows 260ms var(--ease-out),
 			opacity 240ms var(--ease);
 	}
 	.panel.folded .panel-body {
@@ -1047,7 +1060,7 @@
 		font-size: 0.76rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: color 200ms var(--ease);
+		transition: color 200ms var(--ease), scale 160ms var(--ease-out);
 		&:hover,
 		&[aria-checked='true'] {
 			color: var(--fg-strong);
@@ -1112,8 +1125,10 @@
 			filter: grayscale(0.85) brightness(0.62);
 			transition: filter 260ms var(--ease);
 		}
-		&:hover > :global(svg) {
-			filter: grayscale(0.4) brightness(0.85);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover > :global(svg) {
+				filter: grayscale(0.4) brightness(0.85);
+			}
 		}
 	}
 	.layer.on .strip {
@@ -1188,10 +1203,13 @@
 		cursor: pointer;
 		transition:
 			color 200ms var(--ease),
-			background 200ms var(--ease);
-		&:hover {
-			color: #fff;
-			background: rgb(0 0 0 / 0.55);
+			background 200ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: #fff;
+				background: rgb(0 0 0 / 0.55);
+			}
 		}
 		& .material-symbols-outlined {
 			font-size: 1.05rem;
@@ -1237,9 +1255,12 @@
 		transition:
 			color 200ms var(--ease),
 			opacity 200ms var(--ease),
-			background 200ms var(--ease);
-		&:hover {
-			opacity: 1;
+			background 200ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				opacity: 1;
+			}
 		}
 	}
 	.part[aria-pressed='true'],
@@ -1286,12 +1307,24 @@
 	}
 
 	/* the map's centre moves right by half the open panel, so what it centres stays in view */
-	.frame {
-		transition: right 320ms var(--ease);
-	}
+	/*
+	 * On a wide screen the frame is always as wide as the screen plus the panel, and slides by half the
+	 * panel: so opening the panel moves the map on the compositor, where animating its edge re-laid and
+	 * resized the WebGL canvas on every frame of the slide.
+	 */
 	@media (min-width: 1041px) {
-		.atlas.open .frame {
+		.atlas .frame {
 			right: -21.5rem;
+			transform: translateX(-10.75rem);
+			transition: transform 260ms var(--ease-out);
+		}
+		.atlas.open .frame {
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.atlas .frame {
+			transition: none;
 		}
 	}
 
@@ -1331,7 +1364,7 @@
 	/** Before time, the years wait, dimmed; a touch on them returns to history. */
 	.years.before {
 		opacity: 0.45;
-		transition: opacity 0.4s;
+		transition: opacity 200ms ease;
 	}
 
 	.timepill.wide .seg {
@@ -1358,6 +1391,7 @@
 	}
 
 	.dock-x {
+		transition: scale 160ms var(--ease-out);
 		position: absolute;
 		z-index: 2;
 		top: 0.45rem;
@@ -1409,13 +1443,15 @@
 		z-index: 0;
 		top: 0.18rem;
 		bottom: 0.18rem;
-		left: calc(0.18rem + var(--i) * ((100% - 0.36rem) / var(--n)));
+		left: 0.18rem;
 		width: calc((100% - 0.36rem) / var(--n));
+		/* a percentage of its own width: one button's width per step */
+		transform: translateX(calc(var(--i) * 100%));
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--gold) 22%, transparent);
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 2px 8px -2px color-mix(in srgb, var(--gold) 35%, transparent);
 		pointer-events: none;
-		transition: left 280ms var(--ease), width 280ms var(--ease);
+		transition: transform 240ms var(--ease-out);
 	}
 
 	.seg-btn {
@@ -1441,9 +1477,12 @@
 			color 240ms var(--ease),
 			background 280ms var(--ease),
 			box-shadow 280ms var(--ease),
-			opacity 240ms var(--ease);
-		&:hover {
-			color: var(--fg);
+			opacity 240ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--fg);
+			}
 		}
 	}
 
@@ -1540,5 +1579,18 @@
 	.hc-none {
 		opacity: 0.6;
 		font-style: italic;
+	}
+
+	/* Press feedback: every button answers the finger. `scale` is its own property, so it never fights a transform. */
+	.season:active,
+	.mbtn:active,
+	.seg-btn:active,
+	.switch:active,
+	.strip-btn:active,
+	.fold:active,
+	.dock-x:active,
+	.map-close:active,
+	.stats-btn:active {
+		scale: 0.96;
 	}
 </style>

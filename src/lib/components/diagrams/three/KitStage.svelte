@@ -108,7 +108,46 @@
 			? (narrowAspect ?? entry?.narrowAspect)!
 			: (aspect ?? entry?.aspect ?? 1.4)
 	);
-	const sceneInput = $derived<SceneProps>({ ...sceneProps, step, realm });
+	/**
+	 * The scene's props, each behind its own memo. A spread hands a scene its props through one object,
+	 * and a new object on every change made every prop look changed: a step of the map's year rebuilt
+	 * its ground mesh, water and figures, a third of a second each time. Each prop now passes on only
+	 * when its own value changes (an array, when an item does). Keys the page adds later pass straight
+	 * through.
+	 */
+	const same = (a: unknown, b: unknown) =>
+		a === b || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]));
+	class PropMemo {
+		#prev: unknown = undefined;
+		readonly key: string;
+		constructor(key: string) {
+			this.key = key;
+		}
+		readonly v = $derived.by(() => {
+			const next = (sceneProps as Record<string, unknown>)[this.key];
+			if (same(next, this.#prev)) return this.#prev;
+			this.#prev = next;
+			return next;
+		});
+	}
+	const memos = new Map(Object.keys(untrack(() => sceneProps)).map((k) => [k, new PropMemo(k)]));
+	/* which keys there are is read untracked: a spread asks `key in props` before every read, and a tracked ask made every prop depend on the whole object again */
+	const own = (k: string | symbol) =>
+		k === 'step' || k === 'realm' || (typeof k === 'string' && memos.has(k)) || untrack(() => k in sceneProps);
+	const read = (k: string | symbol): unknown =>
+		k === 'step'
+			? step
+			: k === 'realm'
+				? realm
+				: typeof k === 'string' && memos.has(k)
+					? memos.get(k)!.v
+					: (sceneProps as Record<string | symbol, unknown>)[k];
+	const sceneInput = new Proxy({} as SceneProps, {
+		get: (_, k) => read(k),
+		has: (_, k) => own(k),
+		ownKeys: () => [...new Set([...untrack(() => Reflect.ownKeys(sceneProps)), 'step', 'realm'])],
+		getOwnPropertyDescriptor: (_, k) => (own(k) ? { enumerable: true, configurable: true, writable: true, value: read(k) } : undefined)
+	});
 
 	function watch(node: HTMLElement) {
 		if (typeof IntersectionObserver === 'undefined' || !hasWebGL()) return;
