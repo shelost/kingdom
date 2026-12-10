@@ -649,6 +649,10 @@
 		// a shadow sampler with no map behind it makes every lit draw call fail, so the first site would rise unseen: draw the map once now
 		if (!sunLight.shadow.map) sunLight.shadow.needsUpdate = true;
 		made.setLife({ people: untrack(() => people), boats: untrack(() => boats) });
+		// the first frame's shaders compile together, not one by one as it draws
+		untrack(() => {
+			if (camera.current) post?.warm(scene, camera.current);
+		});
 		onbusy?.(false);
 	}
 
