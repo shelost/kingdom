@@ -4044,7 +4044,16 @@ const EXHIBITS: ExhibitSpec[] = [
 				skirt: { color: '#a8743a', stripes: ['#a8743a', '#7a4a2a', '#8a8378', '#b4552e'], hem: 0.03, flare: 0.28, pleats: 30, band: '#5a3d28' },
 				robe: { color: colour, figure: { kind: 'dots', color: dots }, hem: 0.76, flare: 0.05, collar: 'right', trim: '#5a3d28', trimW: 0.05, sleeve: 0.08, sleeveLen: 1.3 },
 				belt: { kind: 'sash', color: '#8a8378', tails: 2 },
-				shoes: { color: '#5a3d28', toe: true }
+				shoes: { color: '#5a3d28', toe: true },
+				// the Muyongchong dancers' long sleeves lifted: the eldest raises both arms over the mountain, her sisters one high and one wide
+				signature: {
+					stance:
+						id === 'hwangnyeo'
+							? both(ARMS.reachUp)
+							: id === 'cheongnyeo' || id === 'baengnyeo'
+								? { left: hold('left', ARMS.reachUp), right: hold('right', ARMS.openSide) }
+								: { left: hold('left', ARMS.openSide), right: hold('right', ARMS.reachUp) }
+				}
 			})
 		})
 	),

@@ -616,7 +616,12 @@
 	/** Longest wait on the ground workers before the main thread samples the ground itself. A late answer still fills their cache. */
 	const GROUND_WAIT = 8000;
 
-	function showBuilt(made: SiteBuild) {
+	/**
+	 * Put a finished site in the scene. A fresh build rises out of the plain while its shaders and
+	 * shadows settle; a site parked from an earlier visit (`instant`) is already made, so it stands
+	 * at once with its shadow, and the switch costs no wait at all.
+	 */
+	function showBuilt(made: SiteBuild, instant = false) {
 		scene.add(made.root);
 		made.setEnv(envTarget?.texture ?? null);
 		made.setLayers(untrack(() => liveLayers));
@@ -637,9 +642,16 @@
 		wasTight = false;
 		shadowRange(close, false);
 		home = null;
-		// the land and walls come up out of the plain; the shadow waits until they stand
-		made.rise();
-		sunLight.shadow.intensity = 0;
+		// a fresh build: the land and walls come up out of the plain, and the shadow waits until they stand
+		if (instant) {
+			made.riseTo(1);
+			sunLight.shadow.intensity = 1;
+			shadowKey = '';
+			shadowReady = false;
+		} else {
+			made.rise();
+			sunLight.shadow.intensity = 0;
+		}
 		built = made;
 		applyHour(untrack(() => hour));
 		// aim the sun now: nothing else places it until the first shadow is drawn, and a site would rise lit from straight overhead
@@ -670,7 +682,7 @@
 		const parked = takeSite(key);
 		if (parked) {
 			made = parked;
-			showBuilt(parked);
+			showBuilt(parked, true);
 		} else {
 			onbusy?.(true);
 			perfStart('stage:ground');
@@ -801,7 +813,8 @@
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
 			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan(), groups: b.gallery.groups } : undefined,
-			figure: b.figure
+			figure: b.figure,
+			myth: !!b.myth
 		});
 	}
 

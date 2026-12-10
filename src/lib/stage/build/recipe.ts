@@ -1,7 +1,7 @@
 import { fbm, noise, smoothstep, distanceToPath, chaikin, resample, type Bounds, type P2 } from './geo';
 import { at, hall, tower, court, ribbon, flat, stoneWall, rampart, gateOnWall, type Builder, type HallSpec, type Mat, type PaletteOptions, type TreeKind } from './kit';
 import type { Ground } from './terrain';
-import { lerp, mountainField, pick, riverStrip, startSite, assemble, bankCover, scatterCover, scatterTrees, Footprints, type Mountain, type RangeOpts, type AssembleOpts, type SiteFrame } from './common';
+import { lerp, mountainField, pick, riverStrip, startSite, assemble, bankCover, scatterCover, scatterTrees, Footprints, type Mountain, type MythLayer, type RangeOpts, type AssembleOpts, type SiteFrame } from './common';
 import { crag, munru, banners, wallBanners, wallTorches, outwardOf, hamlet, type MunruSpec } from './fortress';
 import type { MistLayer } from './nature';
 import type { LifeSpec } from './life';
@@ -124,6 +124,8 @@ export type Recipe = {
 	crowns?: (c: RecipeCtx) => AssembleOpts['crowns'];
 	/** Opening year for era layers; defaults inside assemble. */
 	year?: number;
+	/** The myth over the place, behind the Myth switch. */
+	myth?: (c: RecipeCtx) => MythLayer;
 };
 
 /** Guards along every wall walk of a recipe site, `top` metres up on stone walls. */
@@ -350,6 +352,7 @@ export function buildRecipe(r: Recipe): SiteBuild {
 		weather: r.weather,
 		life: r.life?.(ctx),
 		wardrobe: dress,
-		crowns: crownRow
+		crowns: crownRow,
+		myth: r.myth?.(ctx)
 	});
 }

@@ -24,9 +24,11 @@ export type Layers = {
 	water: boolean;
 	/** A thing's own fire, smoke, glow and sparks, where it has them: the flowers of the Western Field. */
 	effects: boolean;
+	/** The myth over a real place, where the site has one: Onyeosan's five maidens. On by default, as on the map. */
+	myth: boolean;
 };
 
-export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true };
+export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true, myth: true };
 
 /** A feature that belongs to some years of a site: `from` inclusive, `to` exclusive. */
 export type EraRange = { from?: number; to?: number };
@@ -258,6 +260,8 @@ export type StageBuilt = {
 	allLabels?: Label[];
 	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan; groups?: GalleryGroup[] };
 	figure?: FigureControls;
+	/** The site has a myth layer to switch. */
+	myth?: boolean;
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
@@ -363,6 +367,8 @@ export type SiteBuild = {
 	rising: boolean;
 	/** True while pieces of the site are moving on their own, so the shadow map follows every frame. */
 	live?: boolean;
+	/** Set on a real place that carries a myth layer (the Myth switch shows only there). */
+	myth?: boolean;
 	/** Set on gallery sites: sorting, picking and bringing an exhibit forward. */
 	gallery?: Gallery;
 	/** Set on a site with a part modelled to be walked through: the Moon Palace inside its crescent. */

@@ -8,6 +8,7 @@ import { reach } from './life';
 import { Folk } from './people';
 import { Fleet } from './boats';
 import type { BuildOptions, SiteBuild } from './types';
+import { giants } from './myths';
 
 /*
  * The old kingdoms the chronicle visits before (or beside) the three: Golden Gaya by its bay,
@@ -579,6 +580,21 @@ function quarterHouses(
 		}
 	}
 }
+/** The cliff band's beds: tan, ochre and buff sandstone, darker where water runs down. */
+const CLIFF = ['#b59a6e', '#a88b60', '#c2a678', '#9a8058', '#b8a07a', '#a6926e', '#8f7a58'];
+
+/**
+ * The Five Maidens over their mountain: four at the quarters, each facing out over her tribe's
+ * direction, and the eldest, the centre's, above the mesa. Their light is a paler cast of each colour
+ * (black's is slate, or it would give none).
+ */
+const MAIDENS = [
+	{ id: 'cheongnyeo', x: 1380, z: -260, color: '#6fa8ff' },
+	{ id: 'jeongnyeo', x: -260, z: 1560, color: '#ff7350' },
+	{ id: 'baengnyeo', x: -1180, z: -140, color: '#f2eeff' },
+	{ id: 'heungnyeo', x: 60, z: -1800, color: '#8e8aa8' }
+] as const;
+
 const HUN: P2[] = [
 	[2600, -3000],
 	[1500, -1500],
@@ -593,27 +609,51 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 	return buildRecipe({
 		name: 'jolbon',
 		seed: 37,
-		near: { minX: -1800, maxX: 2200, minZ: -2200, maxZ: 2400 },
-		cell: 7,
+		near: { minX: -2200, maxX: 2600, minZ: -2700, maxZ: 2700 },
+		cell: 8,
 		plain: JB.plain,
 		roll: 3,
+		/*
+		 * What stands round the real mountain (survey photographs, 2026-12-09): forested ridge after
+		 * forested ridge close in on the north, east and west, the peaks joined to the mountain on the
+		 * north and east, the Hun cutting through them in a gorge, and the farmed Huanren basin opening
+		 * to the south-west. The flat between the cliffs and the river is kept for the four ka.
+		 */
 		mountains: [
-			{ x: -2600, z: -1400, rx: 1600, rz: 1800, h: 640, seed: 1.3 },
-			{ x: 3200, z: -2200, rx: 1500, rz: 1500, h: 700, seed: 2.6 },
-			{ x: 3400, z: 1800, rx: 1600, rz: 1400, h: 560, seed: 3.4 },
-			{ x: -2400, z: 3400, rx: 2000, rz: 1300, h: 520, seed: 4.8 }
+			// north: the ridges the mountain is joined to
+			{ x: -200, z: -2500, rx: 1900, rz: 1000, h: 430, seed: 1.3 },
+			{ x: 1700, z: -2700, rx: 1300, rz: 1200, h: 540, seed: 2.1 },
+			// east, over the river: the Hun comes down through these in a gorge
+			{ x: 2450, z: -400, rx: 1150, rz: 2100, h: 470, seed: 2.6 },
+			{ x: 2200, z: 1900, rx: 950, rz: 900, h: 380, seed: 3.4 },
+			// west: a long wooded ridge, and higher ground behind it
+			{ x: -1750, z: -500, rx: 950, rz: 1700, h: 390, seed: 4.1 },
+			{ x: -3400, z: -1200, rx: 1400, rz: 2000, h: 560, seed: 4.8 },
+			// south, across the river
+			{ x: 700, z: 3100, rx: 1500, rz: 850, h: 330, seed: 5.5 },
+			// far round the basin: the next ranges, in layers
+			{ x: -4200, z: 3600, rx: 1600, rz: 1300, h: 520, seed: 6.2 },
+			{ x: 4200, z: -3200, rx: 1800, rz: 1600, h: 640, seed: 6.9 },
+			{ x: 4300, z: 2600, rx: 1500, rz: 1500, h: 560, seed: 7.4 },
+			{ x: -600, z: -4600, rx: 2200, rz: 1300, h: 620, seed: 8.6 }
 		],
-		range: { horizon: { x: 0, z: 0, r: 5000, h: 520 } },
+		range: { horizon: { x: -800, z: 600, r: 4800, h: 640 } },
 		// the flat-topped mountain: cliffs all round, the plateau long north–south
 		hills: [{ x: 0, z: -200, rx: 300, rz: 760, h: 520, seed: 8.2, power: 0.6, top: JB.top }],
 		rivers: [{ path: HUN, half: 110, water: JB.water, bed: JB.bed }],
 		look: {
-			fields: ['#8fac58', '#9bb562', '#86a554', '#a4b96a'],
-			forest: ['#466839', '#517341', '#3f6036', '#5a7a46'],
-			rock: '#8a7f70',
+			fields: ['#8fac58', '#9bb562', '#86a554', '#a4b96a', '#b4b06a', '#7e9c4e'],
+			forest: ['#3d5e33', '#476a3a', '#36552f', '#517341', '#2f4c2a'],
+			rock: '#8d8474',
 			bed: '#827c62',
 			bank: '#d2c7a0',
-			top: '#8f9a5c'
+			top: '#8f9a5c',
+			// the cliffs are a band of tan and ochre sandstone over the wooded foot, laid in level beds
+			paint: (x, z, y, slope, n) => {
+				if (slope < 0.62 || mesaD(x, z) > 1.08 || y < JB.plain + 40) return null;
+				const bed = Math.floor(y / 7 + n * 0.6);
+				return CLIFF[Math.abs(Math.floor(Math.sin(bed * 12.9898) * 43758.5453)) % CLIFF.length];
+			}
 		},
 		walls: (c) => [
 			{
@@ -663,7 +703,7 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 				label: { id: 'approach', en: 'The south court', ko: '남쪽 뜰', status: 'placed', era: { from: FOUNDING }, note: 'The yard between the rim gate and the palace. The offices of the new kingdom face it' }
 			}
 		],
-		trees: { n: 12000, kinds: ['pine', 'broad', 'maple', 'pine'], min: 10, skip: (x, z) => mesaD(x, z) < 0.8 },
+		trees: { n: 22000, kinds: ['pine', 'broad', 'maple', 'pine', 'broad', 'zelkova'], min: 10, skip: (x, z) => mesaD(x, z) < 0.8 },
 		grass: { n: 8000, box: { minX: -220, maxX: 220, minZ: -700, maxZ: 500 } },
 		extra: (c) => {
 			c.road(
@@ -781,6 +821,12 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 			{ y: JB.water + 2, opacity: 0.32 },
 			{ y: JB.plain + 70, opacity: 0.12 }
 		],
+		// the five tribes are record; the maidens, their colours and this sight of them are the chronicle's
+		myth: (c) =>
+			giants([
+				...MAIDENS.map((m) => ({ id: m.id, x: m.x, z: m.z, y: c.g.height(m.x, m.z) - 4, h: 340, yaw: Math.atan2(m.x, m.z + 200), color: m.color })),
+				{ id: 'hwangnyeo', x: 0, z: -230, y: JB.plain + JB.top + 150, h: 430, yaw: 0, color: '#ffd35a' }
+			]),
 		center: [200, 200],
 		radius: 1300,
 		haze: '#cbd6d8',

@@ -159,6 +159,8 @@
 	let people = $state(true);
 	let boats = $state(true);
 	let layers = $state<Layers>({ ...DEFAULT_LAYERS });
+	/** The open site carries a myth layer, so the Myth switch shows. */
+	let hasMyth = $state(false);
 	let view = $state('board');
 	let scene = $state<string | null>(null);
 	/** Simulation scenes play on the real 3D grounds by default; the circular battle board stays as an option. */
@@ -629,7 +631,10 @@
 					{ id: 'boats', en: 'Boats', icon: 'sailing', on: boats, title: 'Kingdom sails, no emblems', flip: () => (boats = !boats) },
 					{ id: 'nature', en: 'Nature', icon: 'forest', on: nature, title: 'Trees, grass, clouds, mist, birds and ripples', flip: () => setNature(!nature) },
 					{ id: 'wind', en: 'Wind', icon: 'air', on: layers.wind, title: 'Wind in the trees, grass, banners and clouds', flip: () => (layers = { ...layers, wind: !layers.wind }) },
-					{ id: 'lamps', en: 'Lamps', icon: 'emoji_objects', on: layers.lamps, title: 'Lanterns and lamp light', flip: () => (layers = { ...layers, lamps: !layers.lamps }) }
+					{ id: 'lamps', en: 'Lamps', icon: 'emoji_objects', on: layers.lamps, title: 'Lanterns and lamp light', flip: () => (layers = { ...layers, lamps: !layers.lamps }) },
+					...(hasMyth
+						? [{ id: 'myth', en: 'Myth', icon: 'auto_awesome', on: layers.myth, title: layers.myth ? 'The myth over the place: its gods and spirits as the story tells them. Turn off for the place alone' : 'The place alone; turn on for its myth', flip: () => (layers = { ...layers, myth: !layers.myth }) }]
+						: [])
 				]
 	);
 
@@ -969,6 +974,7 @@
 					plan = info?.gallery?.plan ?? null;
 					hasHeights = !!info?.gallery?.heights;
 					hasSheaths = !!info?.gallery?.sheaths;
+					hasMyth = !!info?.myth;
 					hallGroups = info?.gallery?.groups ?? [];
 					// read without tracking: this runs inside the scene's effect, which must not come to depend on the sort
 					const next = info?.gallery?.sorts ?? ['category', 'nation', 'kind'];
