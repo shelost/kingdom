@@ -171503,6 +171503,130 @@
 							},
 							{
 								"kind": "p",
+								"html": "The twentieth time, the rope runs out of rope. The boy lets go of it.",
+								"ko": "스무 번째에는 밧줄이 끝난다. 소년은 밧줄을 놓는다."
+							},
+							{
+								"kind": "p",
+								"html": "The water goes from brown to black to a colour nobody on the bank has a word for. Then something down there turns over, slowly, like a sleeper who has heard his name. It is longer than the ferry. Its eye is as big as the boy’s chest, and it looks at him without any hurry at all.",
+								"ko": "물이 갈색에서 검정으로, 둑 위의 누구도 이름을 모르는 빛깔로 바뀐다. 그러자 저 아래에서 무언가가 천천히 몸을 뒤집는다. 제 이름을 들은 잠꾸러기처럼. 나룻배보다 길다. 눈은 소년의 가슴만 하고, 조금도 서두르지 않고 그를 바라본다."
+							},
+							{
+								"kind": "p",
+								"html": "He counts what he sees, because that is what he does. Then he counts his breath, which is finished, and goes up.",
+								"ko": "그는 본 것을 센다. 그것이 그가 하는 일이니까. 그다음에는 숨을 센다. 숨은 다 됐고, 그는 올라간다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…얼마나 내려갔어?"
+								],
+								"en": [
+									"…How far down did you go?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"밧줄 끝보다 아래입니다."
+								],
+								"en": [
+									"Below the end of the rope."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"뭘 봤는디?"
+								],
+								"en": [
+									"What did you see down there?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"용입니다."
+								],
+								"en": [
+									"A dragon."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "Euija laughs first, as he always does. Then he looks at the boy, who has not.",
+								"ko": "의자가 먼저 웃는다. 늘 그렇듯이. 그러다 소년을 본다. 소년은 웃지 않았다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…몸집은?"
+								],
+								"en": [
+									"…How big?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"나룻배보다 깁니다. 눈이 제 가슴만 했습니다. 저를 보았습니다."
+								],
+								"en": [
+									"Longer than the ferry. Its eye was the size of my chest. It looked at me."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"그래서?"
+								],
+								"en": [
+									"And?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"chip": "#8a6f3f",
+								"lines": [
+									"그래서 올라왔습니다."
+								],
+								"en": [
+									"So I came up."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"chip": "#e0b155",
+								"lines": [
+									"…누구헌테두 말하지 마라. 나헌테는 또 혀."
+								],
+								"en": [
+									"…Tell nobody. Tell me again."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "Nine summers from now a king will hang four paper kites over this river, and ask the one man in Baekje who has met the real thing to admire them. The man will say what is true.",
+								"ko": "아홉 해 뒤 한 임금이 종이 연 네 개를 이 강 위에 띄우고, 진짜를 만난 백제 유일의 사람에게 감탄해 달라고 청할 것이다. 그 사람은 사실을 말할 것이다."
+							},
+							{
+								"kind": "p",
 								"html": "A pale deer in the reeds, standing where nobody else is up to see it.",
 								"ko": "갈대숲의 흰 사슴 한 마리. 아무도 깨어 있지 않은 자리에 서 있다."
 							},
@@ -171920,6 +172044,184 @@
 						"kind": "p",
 						"html": "The eldest is already gone. Yung took the river gate in the night with four men and no mark on his forehead, and a boatman who will remember, years later, that the prince paid in Satek silver and asked which way the current runs at Ungjin. The answer is down. Everything at Ungjin runs down, caves included.",
 						"ko": "맏이는 이미 없다. 융은 밤에 군사 넷과 이마의 표 없이 수구문으로 빠져나갔다. 뱃사공은 세월이 한참 지나서 기억할 것이다. 왕자가 사택 은으로 삯을 치르고 웅진의 물길이 어느 쪽으로 흐르느냐 물었다고. 답은 아래다. 웅진의 모든 것은 아래로 간다. 동굴까지도."
+					},
+					{
+						"kind": "scene",
+						"label": "The Rock on the White River",
+						"ko": "백강의 바위"
+					},
+					{
+						"kind": "p",
+						"html": "The Red Fowl has the south bank of the White River and cannot get across it. Three days of wind have blown his boats back into the reeds. Rain comes sideways, out of a clear sky, whenever a hull touches the water. His diviner says the river has a keeper, and the keeper has opinions.",
+						"ko": "붉은 새는 백강 남쪽 기슭을 차지했으나 강을 건너지 못한다. 사흘 동안 바람이 배들을 갈대밭으로 도로 밀어 넣었다. 배가 물에 닿기만 하면 맑은 하늘에서도 비가 옆으로 들이친다. 점쟁이는 이 강에 주인이 있고, 그 주인이 할 말이 많다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Western diviner",
+						"chip": "#b45309",
+						"lines": [
+							"장군. 이 강에는 용이 삽니다. 비바람은 그놈 짓입니다.",
+							"용은 흰 말을 좋아합니다. 흰 말을 미끼로 쓰면 낚을 수 있습니다."
+						],
+						"en": [
+							"General. A dragon lives in this river. The weather is its doing.",
+							"Dragons love white horses. Use one for bait and it can be caught."
+						],
+						"zh": [
+							"將軍，此河有龍。風雨皆其所為。",
+							"龍好白馬。以白馬為餌，可釣也。"
+						],
+						"zhLatn": [
+							"Jiāngjūn, cǐ hé yǒu lóng. Fēngyǔ jiē qí suǒ wéi.",
+							"Lóng hào báimǎ. Yǐ báimǎ wéi ěr, kě diào yě."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"흰 말이 몇 필 남았나.",
+							"…가져와라."
+						],
+						"en": [
+							"How many white horses are left?",
+							"…Bring it."
+						],
+						"zh": [
+							"白馬尚有幾匹？",
+							"取來。"
+						],
+						"zhLatn": [
+							"Báimǎ shàng yǒu jǐ pǐ?",
+							"Qǔ lái."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The Red Fowl asks what a thing costs, and then he pays it. The horse is killed on the bank. An iron hook goes through it, and a chain goes on the hook. Over the water stands a flat rock, and he climbs out onto it and kneels, like a man at his prayers who does not pray.",
+						"ko": "붉은 새는 값을 물어보고, 물어보면 치른다. 흰 말은 기슭에서 잡혔다. 말에 쇠갈고리를 꿰고 갈고리에 쇠사슬을 달았다. 물 위로 평평한 바위가 나와 있어, 그는 거기에 올라 무릎을 꿇는다. 기도하는 사람 같은데 기도는 하지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "Beside him, in a borrowed cloak, is a young man from the other side of the river. <b>Munsa</b> is Yung’s son, one of the nephews who went down the wall. He is the first of Baekje’s own to come over, and he did it before breakfast. The Red Fowl has found him useful, because he was born on this river and knows which of its fords are lying.",
+						"ko": "그 곁에 빌린 외투를 걸친 젊은이가 서 있다. 강 건너에서 온 사람이다. <b>문사</b>는 융의 아들이고 성벽을 타고 내려온 조카들 중 하나다. 백제 사람으로는 처음 넘어왔고, 아침 먹기 전에 그랬다. 붉은 새는 그가 쓸모 있다고 본다. 이 강에서 났으니 어느 여울이 거짓말을 하는지 안다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"할머니께서 그러셨습니다. 이 물은 용이 쉬는 자리라, 배를 띄우기 전에 술부터 부으라고요.",
+							"…술은 부었습니다. 어제."
+						],
+						"en": [
+							"My grandmother used to say this water is where a dragon rests. You pour wine before you launch a boat.",
+							"…I did pour it. Yesterday."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"소용없었군."
+						],
+						"en": [
+							"It did no good."
+						],
+						"zh": [
+							"無用。"
+						],
+						"zhLatn": [
+							"Wúyòng."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Then the chain jumps. The water goes dark in a ring as wide as a threshing floor, and what comes up is long, and white along the belly, and wider than the horse it took. It fights from the morning meal to the noon meal. The Red Fowl does not move his knees. Years later the people of Sabi will be shown two dents in that rock, and they will say, <i>that is where he knelt.</i>",
+						"ko": "그때 쇠사슬이 튄다. 물이 타작마당만 한 고리로 어두워지고, 올라오는 것은 길고, 배는 희고, 삼킨 말보다 굵다. 아침 먹을 때부터 점심 먹을 때까지 버틴다. 붉은 새는 무릎 하나 움직이지 않는다. 훗날 사비 사람들은 그 바위에 두 개의 우묵한 자국을 구경하며 말할 것이다. <i>여기가 그가 꿇어앉은 자리라고.</i>"
+					},
+					{
+						"kind": "p",
+						"html": "It lies on the gravel with its mouth open. Its scales are the grey of old pewter. One eye is turned up to the sky, and the white horse’s bone is still in its jaw. Only one man in Baekje could have said how big it ought to be, and he is some days dead in a field to the south-east. The soldiers cheer. After a while the soldiers stop, without anybody telling them to.",
+						"ko": "용은 자갈 위에 입을 벌리고 누워 있다. 비늘은 낡은 땜납처럼 회색이다. 눈 하나가 하늘을 향해 뒤집혔고, 턱에는 흰 말의 뼈가 아직 물려 있다. 그 크기가 얼마여야 맞는지 말해 줄 수 있었던 백제 사람은 하나뿐인데, 그는 며칠 전 남동쪽 들판에서 죽었다. 군사들이 환호한다. 얼마 뒤, 아무도 시키지 않았는데 그들이 입을 다문다."
+					},
+					{
+						"kind": "p",
+						"html": "By noon the wind has dropped, and the boats go across dry.",
+						"ko": "정오가 되자 바람이 잦아들고, 배들은 마른 채 강을 건넌다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"(낮게) 지켜 준다고 하셨는데."
+						],
+						"en": [
+							"(low) She said it kept watch over us."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"울고 있군."
+						],
+						"en": [
+							"You are crying."
+						],
+						"zh": [
+							"你在哭。"
+						],
+						"zhLatn": [
+							"Nǐ zài kū."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "munsa",
+						"chip": "#6f9a8f",
+						"lines": [
+							"아닙니다. 강바람입니다."
+						],
+						"en": [
+							"No. It is the river wind."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sudingfang",
+						"chip": "#d95f4b",
+						"lines": [
+							"바람은 멎었다."
+						],
+						"en": [
+							"The wind has stopped."
+						],
+						"zh": [
+							"風已止。"
+						],
+						"zhLatn": [
+							"Fēng yǐ zhǐ."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Munsa changed sides with a clear head and a steady hand, and he will be asked about it for the rest of his life. Nobody will ask him about the river. He wears no mark on his forehead and owes the dragon nothing. He stands on the gravel a while longer anyway, with his hands open at his sides, the way you stand at a grave you have no right to.",
+						"ko": "문사는 맑은 머리와 흔들림 없는 손으로 편을 바꾸었고, 평생 그 일로 추궁당할 것이다. 강에 대해 묻는 사람은 없을 것이다. 이마에 낙인도 없고 용에게 빚진 것도 없다. 그래도 그는 자갈 위에 잠시 더 서 있는다. 손을 옆으로 펴고, 자기에게 설 자격이 없는 무덤 앞에 선 사람처럼."
+					},
+					{
+						"kind": "p",
+						"html": "The Western record says only that the Red Fowl knelt on a rock and fished a dragon out of the water. The white horse, the hook and the grandmother come later, from people who liked the story better with more in it. The river gets a new name for the horse. The Silla scribes do not mention that it also lost its keeper.",
+						"ko": "서국의 기록은 붉은 새가 바위에 꿇어앉아 물에서 용을 낚았다는 데서 그친다. 흰 말과 갈고리와 할머니는 훗날 이야기를 더 보태서 듣고 싶었던 사람들이 붙인 것이다. 강은 그 말을 따라 새 이름을 얻는다. 강이 주인을 잃었다는 말은 신라의 서기들도 적지 않는다."
+					},
+					{
+						"kind": "scene",
+						"label": "The River Gate",
+						"ko": "강 쪽 문"
 					},
 					{
 						"kind": "p",
@@ -181509,6 +181811,74 @@
 						"ko": "한 달이 지난다. 성안의 곳간이, 일곱 겨울 전 서군의 모닥불이 그랬듯 줄어 간다. 그리고 성벽 위의 누군가가 그것을 세고 있다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Founder’s Shrine",
+						"ko": "시조 사당"
+					},
+					{
+						"kind": "p",
+						"html": "On the fifth night of the frost, the keeper of the Founder’s shrine sends a boy running to the south wall. Jumong sits in the hall with his bow across his knees, painted red, and behind him his mother Yuhwa holds her hemp-cloth. No chronicle writes down what the keeper has seen. The old women of the city will swear to it for a hundred years.",
+						"ko": "서리 내린 닷새째 밤, 시조 사당지기가 소년 하나를 남쪽 성벽으로 달려 보낸다. 사당 안에서 주몽은 활을 무릎에 얹고 붉게 칠한 채 앉아 있고, 그 뒤에서 어머니 유화가 삼베 수건을 들고 있다. 사당지기가 본 것을 적어 둔 사서는 없다. 도성의 늙은 아낙들은 백 년 동안 그것을 두고 맹세할 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Shrine keeper",
+						"chip": "#8d8d95",
+						"lines": [
+							"도련님. 와서 보셔야 합네다. 시조님이 우십네다.",
+							"물이 아닙네다. 피입네다. 어머님 상도 우십네다."
+						],
+						"en": [
+							"Young master. You have to come and see. The Founder is weeping.",
+							"It isn’t water. It’s blood. His mother’s image is weeping too."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "namsan",
+						"chip": "#d4776a",
+						"lines": [
+							"…누가 먼저 봤소.",
+							"닦아 보았소? 닦으면 멎소?"
+						],
+						"en": [
+							"…Who saw it first?",
+							"Have you wiped it? Does it stop when you wipe it?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Shrine keeper",
+						"chip": "#8d8d95",
+						"lines": [
+							"아침마다 닦습네다. 저녁이면 도로 젖어 있습네다."
+						],
+						"en": [
+							"I wipe it every morning. By evening it’s wet again."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Namsan stands a long time in front of the red bow. The mother has had practice at this. She has been crying for her son since the day he rode out of Buyeo, and it is hardly the statue’s fault that the whole house is crying with her now.",
+						"ko": "남산은 붉은 활 앞에 오래 서 있다. 어머니는 이런 일에 익숙하다. 아들이 부여를 떠나 말을 달린 날부터 울었고, 이제 온 집안이 함께 운다고 해서 상 탓을 할 수는 없다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "namsan",
+						"chip": "#d4776a",
+						"lines": [
+							"…형님께는 말하지 마오."
+						],
+						"en": [
+							"…Don’t tell my brother."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He goes back to the wall and to his counting. The number comes out the same as before, which is the worst thing about numbers.",
+						"ko": "그는 성벽으로, 세던 일로 돌아간다. 숫자는 전과 같이 나온다. 숫자의 가장 나쁜 점이다."
+					},
+					{
 						"kind": "p",
 						"html": "Namsan counts best. So it is Namsan who walks out first.",
 						"ko": "셈은 남산이 제일 잘한다. 그래서 먼저 걸어 나가는 것도 남산이다."
@@ -186922,6 +187292,68 @@
 							"— B."
 						],
 						"chat": "mail"
+					},
+					{
+						"kind": "scene",
+						"label": "The Silk Temple",
+						"ko": "비단 절"
+					},
+					{
+						"kind": "p",
+						"html": "Letters are cheap. The fleet is real: five hundred hulls, say the harbour men, and the whole of Silla’s navy would fit in one corner of it. The king does not send for a general. He sends for a monk.",
+						"ko": "편지는 싸다. 함대는 진짜다. 항구 사람들 말로는 오백 척이고, 신라 수군을 다 모아도 그 한구석에 들어간다. 왕은 장군을 부르지 않는다. 스님을 부른다."
+					},
+					{
+						"kind": "p",
+						"html": "<b>Myeongnang</b> is a thin man with a permanent cold, lately back from the West with a bag of syllables nobody at home can pronounce. He has an answer, and it involves no swords.",
+						"ko": "<b>명랑</b>은 늘 감기를 달고 사는 마른 사람이다. 서쪽에서 돌아온 지 얼마 안 되었고, 보따리에는 고향 사람 누구도 발음하지 못하는 소리가 가득하다. 그에게는 답이 있고, 거기에는 칼이 들어가지 않는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"스님. 서쪽 배가 오백 척이오. 도성 남쪽 언덕에 절을 세워 부처님께 빌자 했는데, 돌 나를 시간이 없소.",
+							"어찌하면 되오?"
+						],
+						"en": [
+							"Master. There are five hundred Western hulls. We meant to raise a temple on the hill south of the city and ask the Buddha for help, and there is no time to haul the stone.",
+							"What do we do?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Myeongnang",
+						"chip": "#9a7fb8",
+						"lines": [
+							"비단으로 지으십시오, 전하.",
+							"채색 비단으로 절을 짓고, 풀로 다섯 방위의 신장을 만들어 앉힙니다. 열두 스님이 문두루 비법을 외우면 됩니다. 돌은 나중에 쌓으십시오."
+						],
+						"en": [
+							"Build it of silk, Majesty.",
+							"Coloured silk for the temple, grass for the five guardian images, and twelve monks to say the Munduru. The stone can come later."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"…비단 절이라."
+						],
+						"en": [
+							"…A temple of silk."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So they build a temple out of laundry. Cloth walls, grass gods at the five corners, twelve monks in a row, and a chant that sounds, from the road, like a kettle coming to the boil. Surabol decides the king has had a long summer.",
+						"ko": "그래서 빨래로 절을 짓는다. 천 벽, 다섯 모서리에 앉은 풀 신들, 줄지어 선 열두 스님, 길에서 들으면 물 끓는 주전자 같은 염불. 서라벌은 왕이 긴 여름을 보냈다고 결론짓는다."
+					},
+					{
+						"kind": "p",
+						"html": "The Western fleet reaches the horizon and stops. Then the weather arrives, as if invited. The Yusa says the wind and the waves rose and sank every hull. The Sagi says the king’s squadron took seventy grain ships in the tenth month, which is the more usual way to lose a fleet. The monk says silk. The admirals say rice. The king thanks both, and as soon as the quarries allow, he raises the temple in stone on the same ground, with the four Heavenly Kings at its corners.",
+						"ko": "서쪽 함대는 수평선에 닿아 멈춘다. 그러자 초대받은 듯 날씨가 온다. 『삼국유사』는 바람과 파도가 일어 배를 모조리 가라앉혔다고 한다. 『삼국사기』는 시월에 왕의 함대가 곡식 실은 배 칠십여 척을 잡았다고 한다. 함대를 잃는 데는 이쪽이 더 흔한 방법이다. 스님은 비단이라 하고, 제독들은 쌀이라 한다. 왕은 양쪽에 감사하고, 채석장이 허락하는 대로 같은 자리에 돌로 절을 세운다. 모서리마다 사천왕을 앉힌다."
 					},
 					{
 						"kind": "scene",
@@ -197203,6 +197635,74 @@
 						"kind": "p",
 						"html": "They burn him on the shore and put his bones under a rock a hundred paces out to sea, which is still there, and is the only royal tomb in the world with tides.",
 						"ko": "사람들은 바닷가에서 그를 화장하고, 뭍에서 백 걸음 나간 바위 아래에 뼈를 모신다. 그 바위는 지금도 그 자리에 있고, 세상에서 밀물과 썰물이 드나드는 유일한 왕릉이다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Mountain That Floats",
+						"ko": "떠다니는 산"
+					},
+					{
+						"kind": "p",
+						"html": "A year after the tide closes over him, a watchman on the east shore runs to the new king. A small mountain is swimming towards the temple his father began and did not live to finish. It rides the waves like a duck. On top stands a clump of bamboo, which is two stalks by day and one at night.",
+						"ko": "조수가 그를 덮고 한 해가 지났을 때, 동쪽 바닷가의 파수꾼이 새 왕에게 달려온다. 작은 산 하나가 아버지가 짓다가 끝내지 못한 절을 향해 헤엄쳐 온다. 오리처럼 파도를 탄다. 꼭대기에는 대나무 한 무더기가 섰는데, 낮에는 둘이고 밤에는 하나다."
+					},
+					{
+						"kind": "p",
+						"html": "Sinmun is quiet and dutiful and a little tired of being compared. He sends for the court astrologer, because that is whom one sends for.",
+						"ko": "신문은 조용하고 성실하며, 비교당하는 데 조금 지쳐 있다. 그는 일관을 부른다. 이런 때는 그를 부르게 되어 있으니까."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Court astrologer",
+						"chip": "#8d8d95",
+						"lines": [
+							"전하. 선왕께서 지금 바다의 용이 되시어 나라를 지키고 계십니다. 김유신 공은 서른셋 하늘의 한 분으로 내려와 계십니다.",
+							"두 분이 마음을 합쳐 값을 매길 수 없는 보물을 내리시려는 것입니다. 바닷가로 나가시면 틀림없이 얻으실 것입니다."
+						],
+						"en": [
+							"Majesty. Your father is a dragon of the sea now, and keeps the country. Lord Yushin has come down as one of the Thirty-Three Heavens.",
+							"The two of them have joined their hearts to give you a treasure beyond price. Go to the shore and you will certainly receive it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "sinmun",
+						"lines": [
+							"…두 분이 함께 말이오."
+						],
+						"en": [
+							"…The two of them together."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The mountain will not let him land for a week, which is the most royal sulk in the record. Then the clouds lift and the king’s boat goes out to it. A dragon waits on the shore of the mountain. It carries a black jade belt in its claws.",
+						"ko": "산은 일주일 동안 왕이 닿지 못하게 한다. 사서를 통틀어 가장 임금다운 토라짐이다. 그러다 구름이 걷히고 왕의 배가 산으로 나간다. 산기슭에서 용이 기다린다. 발톱에 검은 옥 허리띠를 들고 있다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The dragon",
+						"chip": "#3fa9c9",
+						"lines": [
+							"한 손으로는 소리가 나지 않소. 두 손이 마주쳐야 나는 법이오.",
+							"이 대나무도 그렇소. 낮에는 둘이고 밤에는 하나요. 베어서 피리를 만드시오.",
+							"불면 천하가 평안할 것이오. 이것은 나와 그 사람이 함께 주는 것이오."
+						],
+						"en": [
+							"One hand cannot clap. It takes two hands meeting.",
+							"This bamboo is the same. Two by day, one by night. Cut it and make a flute.",
+							"Play it and the whole land will be at peace. It is given by me and by him, together."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The dragon does not answer to <i>Father</i>. Dragons have not got the habit. But the water round the boat goes very still, and the king, who is tired of being compared, finds he does not mind being compared to this.",
+						"ko": "용은 <i>아버님</i>이라는 부름에 대답하지 않는다. 용에게는 그런 버릇이 없다. 그러나 배 둘레의 물이 아주 고요해지고, 비교당하는 데 지친 왕은 이런 것과 비교되는 것은 싫지 않다는 걸 알게 된다."
+					},
+					{
+						"kind": "p",
+						"html": "The flute is named Manpasikjeok, the one that stills ten thousand waves. Played, it turns back raiders, cools fevers, breaks droughts into rain, and lays a rough sea flat. It lives in the royal storehouse for as long as there is a royal. The Yusa tells it, and the temple floor, dug up thirteen centuries later, has a hollow beneath it that fits the story: a channel for a dragon to come and go.",
+						"ko": "피리의 이름은 만파식적, 만 개의 파도를 잠재우는 피리다. 불면 도적이 물러가고, 열이 내리고, 가뭄이 비로 깨지고, 거친 바다가 판판해진다. 임금이 있는 한 왕실 창고에 간직된다. 『삼국유사』가 전하고, 열세 세기 뒤 파낸 절의 바닥 아래에는 이야기에 꼭 맞는 빈 공간이 있다. 용이 드나들 수 있는 길이다."
 					},
 					{
 						"kind": "scene",
