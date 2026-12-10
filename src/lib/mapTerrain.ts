@@ -116,4 +116,4 @@ export const riverHalf = (t: number) => 0.1 + 0.42 * t ** 2;
  * thousand units off the peninsula's bake) is the great river of its country and would be a hairline at the
  * world's own grid (~18 km a sample) at the peninsula's width.
  */
-export const riverWide = (pts: readonly (readonly [number, number])[]) => (pts.every(([, y]) => y < MAP_TERRAIN.y) ? 2.6 : 1);
+export const riverWide = (pts: readonly (readonly [number, number])[]) => (pts.every(([, y]) => y < MAP_TERRAIN.y) ? 5 : 1);
