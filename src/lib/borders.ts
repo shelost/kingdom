@@ -161,6 +161,24 @@ export const LATER_SPAN = { from: 889, to: 938 };
 /** The span the chronicle itself covers, from Queen Sunduk's crowning to Final Ford. */
 export const STORY_SPAN = { from: 632, to: 676 };
 
+/**
+ * The story's five phases, as the wiki's events name them (`WARS` in `src/lib/events.ts`),
+ * laid end to end for the timeline's "The story" view. Each takes the same width there.
+ */
+export const STORY_PHASES: BorderEra[] = [
+	{ from: 632, to: 645, en: 'Three Kingdoms Wars', ko: '삼국 전쟁', color: '#d4a24a' },
+	{ from: 645, to: 646, en: 'Goguryeo–Tang War', ko: '고구려·당 전쟁', color: '#e94949' },
+	{ from: 646, to: 660, en: 'Go–Baek Alliance War', ko: '고·백 동맹', color: '#e07a2f' },
+	{ from: 660, to: 669, en: 'Silla–Tang Alliance War', ko: '나당 동맹 전쟁', color: '#6a5fd0' },
+	{ from: 669, to: 676, en: 'Silla–Tang War', ko: '나당전쟁', color: '#c41e3a' }
+];
+
+/** The story phase a year falls in; the last phase keeps its closing year. */
+export function storyPhaseAt(year: number): BorderEra | null {
+	const last = STORY_PHASES[STORY_PHASES.length - 1];
+	return STORY_PHASES.find((p) => year >= p.from && (year < p.to || (p === last && year <= p.to))) ?? null;
+}
+
 export function formatYear(year: number, ko = false): string {
 	if (ko) return year < 0 ? `기원전 ${-year}년` : `${year}년`;
 	return year < 0 ? `${-year} BCE` : `${year} CE`;

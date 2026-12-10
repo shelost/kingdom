@@ -2485,8 +2485,9 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, campsWalk });
 		else if (!everySite) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, realmsOnly: true });
 		/**
-		 * The senior crown radiates outward. One silhouette, blurred past its
-		 * own edge, then the nation punched back out so nothing glows inside.
+		 * The senior crown radiates outward. One silhouette, blurred past its own edge, then all
+		 * land punched back out: the glow lies on the sea and never tints a kingdom's surface,
+		 * its own or a neighbour's (Heewon, 2026-12-10).
 		 */
 		if (senior) {
 			const glow = mapColor(senior, colorMode);
@@ -2522,13 +2523,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			};
 			hc.setTransform(1, 0, 0, 1, 0, 0);
 			hc.clearRect(0, 0, w, h);
-			bloom(Math.max(28, w * 0.032), 0.72);
-			bloom(Math.max(12, w * 0.012), 1);
+			bloom(Math.max(24, w * 0.027), 0.55);
+			bloom(Math.max(10, w * 0.01), 0.8);
 			hc.globalCompositeOperation = 'source-in';
 			hc.fillStyle = glow;
 			hc.fillRect(0, 0, w, h);
 			hc.globalCompositeOperation = 'destination-out';
 			hc.drawImage(nation, 0, 0);
+			hc.drawImage(mask, 0, 0);
 			hegemonHalo = halo;
 		}
 	}

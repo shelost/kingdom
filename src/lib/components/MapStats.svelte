@@ -9,10 +9,13 @@
 	 * over it goes. Each figure says whether it is RECORD (a number the histories give) or an estimate.
 	 */
 	import { FOREIGN, realmStats, RESOURCE, type Figure, type RealmStats } from '$lib/kingdomStats';
+	import { REALM_PROFILES, SCORE_KEYS, SCORES } from '$lib/realmProfiles';
 
 	let { year, ko, onclose }: { year: number; ko: boolean; onclose: () => void } = $props();
 
 	const cards = $derived(realmStats(year));
+	/** The realms of this year that have a character to compare: the Korean kingdoms first, then the foreign powers. */
+	const profiled = $derived(cards.filter((c) => REALM_PROFILES[c.id]));
 	const home = $derived(cards.filter((c) => !FOREIGN.includes(c.id)));
 	const away = $derived(cards.filter((c) => FOREIGN.includes(c.id)));
 
@@ -99,6 +102,65 @@
 			</div>
 		{/each}
 	</section>
+	{#if profiled.length}
+		<section class="char" aria-label={ko ? '나라별 성격 비교표' : 'The realms’ character, side by side'}>
+			<h4 class="sec"><span class="material-symbols-outlined" aria-hidden="true">compare</span>{ko ? '나라의 성격' : 'Character'}</h4>
+			<div class="scroll">
+				<table>
+					<thead>
+						<tr>
+							<th></th>
+							{#each profiled as c (c.id)}<th style:--rc={c.color}>{ko ? c.ko : c.en}</th>{/each}
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th>{ko ? '기질' : 'Heart'}</th>
+							{#each profiled as c (c.id)}<td class="prose">{ko ? REALM_PROFILES[c.id]!.heart.ko : REALM_PROFILES[c.id]!.heart.en}</td>{/each}
+						</tr>
+						<tr>
+							<th>{ko ? '통치 구조' : 'Who rules'}</th>
+							{#each profiled as c (c.id)}<td class="prose">{ko ? REALM_PROFILES[c.id]!.seat.ko : REALM_PROFILES[c.id]!.seat.en}</td>{/each}
+						</tr>
+						<tr>
+							<th class="good">{ko ? '강점' : 'Strengths'}</th>
+							{#each profiled as c (c.id)}
+								<td class="prose"><ul>{#each REALM_PROFILES[c.id]!.strengths as s}<li>{ko ? s.ko : s.en}</li>{/each}</ul></td>
+							{/each}
+						</tr>
+						<tr>
+							<th class="bad">{ko ? '약점' : 'Weaknesses'}</th>
+							{#each profiled as c (c.id)}
+								<td class="prose"><ul>{#each REALM_PROFILES[c.id]!.weaknesses as s}<li>{ko ? s.ko : s.en}</li>{/each}</ul></td>
+							{/each}
+						</tr>
+						{#each SCORE_KEYS as k (k)}
+							<tr class="score">
+								<th title={ko ? SCORES[k].note.ko : SCORES[k].note.en}><span class="material-symbols-outlined" aria-hidden="true">{SCORES[k].icon}</span>{ko ? SCORES[k].ko : SCORES[k].en}</th>
+								{#each profiled as c (c.id)}
+									{@const n = REALM_PROFILES[c.id]!.score[k]}
+									<td style:--rc={c.color}>
+										<span class="pips" role="img" aria-label="{n} / 5">{#each [1, 2, 3, 4, 5] as i (i)}<i class:on={i <= n}></i>{/each}</span>
+									</td>
+								{/each}
+							</tr>
+						{/each}
+						<tr class="play">
+							<th>{ko ? '플레이한다면' : 'If you played'}</th>
+							{#each profiled as c (c.id)}
+								<td class="prose"><ul>{#each REALM_PROFILES[c.id]!.play as s}<li>{ko ? s.ko : s.en}</li>{/each}</ul></td>
+							{/each}
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="foot in">
+				{ko
+					? '점수는 전쟁의 시대(약 550~668년)를 읽은 연대기의 판단이며 기록이 아닙니다. 아래 ‘플레이한다면’은 가상의 게임 아이디어일 뿐, 만들어진 것이 아닙니다.'
+					: 'Scores are the chronicle’s reading of the age of the wars (about 550–668), not a record. “If you played” is hypothetical game ideas; none of it is built.'}
+			</p>
+		</section>
+	{/if}
 	<div class="grid">
 		{#each home as c (c.id)}{@render card(c)}{/each}
 	</div>
@@ -349,6 +411,100 @@
 			height: 100%;
 			background: var(--rc);
 		}
+	}
+	.char {
+		padding: 0.8rem 1rem 0.2rem;
+		border-bottom: 1px solid #c9a24a33;
+	}
+	.sec {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin: 0 0 0.5rem;
+		font-size: 0.85rem;
+		color: #f2c94c;
+		.material-symbols-outlined {
+			font-size: 1.1rem;
+		}
+	}
+	.scroll {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		min-width: 760px;
+		border-collapse: collapse;
+		table-layout: fixed;
+		font-size: 0.76rem;
+		line-height: 1.4;
+	}
+	thead th {
+		padding: 0.4rem 0.5rem;
+		text-align: left;
+		font-size: 0.85rem;
+		color: color-mix(in srgb, var(--rc) 55%, #fff);
+		border-bottom: 3px solid var(--rc);
+	}
+	th:first-child {
+		width: 7.4rem;
+	}
+	tbody th {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.45rem 0.5rem 0.45rem 0;
+		font-weight: 600;
+		color: #f1e6cf;
+		opacity: 0.85;
+		.material-symbols-outlined {
+			font-size: 1rem;
+			vertical-align: -0.2rem;
+			margin-right: 0.25rem;
+		}
+		&.good {
+			color: #9fd99a;
+		}
+		&.bad {
+			color: #f0a08a;
+		}
+	}
+	td {
+		vertical-align: top;
+		padding: 0.45rem 0.5rem;
+		border-top: 1px solid #ffffff14;
+		ul {
+			margin: 0;
+			padding-left: 1rem;
+		}
+		li + li {
+			margin-top: 0.3rem;
+		}
+	}
+	tbody th {
+		border-top: 1px solid #ffffff14;
+	}
+	tr.score td,
+	tr.score th {
+		padding-top: 0.25rem;
+		padding-bottom: 0.25rem;
+	}
+	tr.play td {
+		color: #e8dcc0;
+	}
+	.pips {
+		display: inline-flex;
+		gap: 3px;
+		i {
+			width: 1.05rem;
+			height: 0.6rem;
+			border-radius: 2px;
+			background: #ffffff18;
+			&.on {
+				background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 70%, #000), var(--rc));
+			}
+		}
+	}
+	.foot.in {
+		padding: 0.5rem 0 0.8rem;
 	}
 	.split {
 		margin: 0;

@@ -18,3 +18,5 @@ This is a direction, not a plan. Nothing is being built toward a game now, and n
 - **Reference points** for the game's shape: the grand-strategy map of *Romance of the Three Kingdoms* (officers, cities, a season's turn) and *Nobunaga's Ambition* (domains, a lord's choices). They are inspirations, as the Samhanji is for the chronicle ([the seven eras](the-seven-eras.md)), not models to copy.
 
 The myth stays in it. The gods are one of the layers and move with the rest, so a playable year includes the realms above and below, not only the wars on earth.
+
+**How each realm would play** (Heewon, 2026-12-10): Goguryeo lets an officer murder a king, or a king replace any commander, and has the most social mobility; Baekje is strongest at alliances and money (royal guilds, missionary trips); Silla is the most centralised and stable, but needs the council's unanimous approval and has the least mobility (bone rank). They are written up with the other measures in `src/lib/realmProfiles.ts` and shown in the map's stats dialog. The games that would carry them are in [minigame ideas](minigame-ideas.md).

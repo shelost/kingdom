@@ -8,13 +8,15 @@
 		EQUAL_ERAS,
 		POLITIES,
 		LATER_SPAN,
+		STORY_PHASES,
 		STORY_SPAN,
 		YEAR_MAX,
 		YEAR_MIN,
 		eraAt,
 		eventAt,
 		formatYear,
-		polityName
+		polityName,
+		storyPhaseAt
 	} from '$lib/borders';
 	import { YearPlayer } from '$lib/yearPlayer.svelte';
 	import { reading } from '$lib/readingState.svelte';
@@ -48,8 +50,38 @@
 	);
 	const stop = () => player.stop();
 
-	let event = $derived(eventAt(year));
-	let era = $derived(eraAt(year));
+	/**
+	 * While a drag is on, the knob, the year and its labels follow the pointer at once, and the map
+	 * is handed the year at most every other frame: a year step re-lays the whole map, and the knob
+	 * must never wait for that.
+	 */
+	let dragYear = $state<number | null>(null);
+	const shown = $derived(dragYear ?? year);
+	let dragging = false;
+	let pending: number | null = null;
+	let ready = true;
+	function hand() {
+		if (pending != null && pending !== year) {
+			year = pending;
+			ready = false;
+			/* one frame for the map's work, one clear frame for the knob, then the next year */
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() => {
+					ready = true;
+					hand();
+				})
+			);
+		}
+		pending = null;
+		if (!dragging) dragYear = null;
+	}
+	function offer(y: number) {
+		dragYear = y;
+		pending = y;
+		if (ready) hand();
+	}
+
+	let event = $derived(eventAt(shown));
 	let ko = $derived(reading.lang === 'ko');
 	const yr = (y: number) => formatYear(y, ko);
 
@@ -70,6 +102,9 @@
 		{ id: 'later', en: 'Later', ko: '후삼국', from: LATER_SPAN.from, to: LATER_SPAN.to }
 	];
 	let rangeId = $state<RangeId>('all');
+	/** The bands over the bar: the ages, or in "The story" the story's five phases. */
+	const bands = $derived(rangeId === 'story' ? STORY_PHASES : BORDER_ERAS);
+	let era = $derived(rangeId === 'story' ? (storyPhaseAt(shown) ?? eraAt(shown)) : eraAt(shown));
 	let customFrom = $state(600);
 	let customTo = $state(700);
 	const clampYear = (y: number) => Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(y || 0)));
@@ -108,14 +143,15 @@
 	const scale = $derived.by(() => {
 		type Seg = { from: number; to: number; w: number };
 		const segs: Seg[] = [];
-		const eras = BORDER_ERAS.filter((e) => e.to > lo && e.from < hi).sort((a, b) => a.from - b.from);
+		const story = rangeId === 'story';
+		const eras = bands.filter((e) => e.to > lo && e.from < hi).sort((a, b) => a.from - b.from);
 		let cursor = lo;
 		for (const e of eras) {
 			const a = Math.max(e.from, lo);
 			const b = Math.min(e.to, hi);
 			if (b <= a) continue;
 			if (cursor < a - 0.5) segs.push({ from: cursor, to: a, w: Math.max(0.12, (a - cursor) / 140) });
-			const w = EQUAL_ERAS.has(e.en) ? 1 : Math.max(0.85, (b - a) / 240);
+			const w = story || EQUAL_ERAS.has(e.en) ? 1 : Math.max(0.85, (b - a) / 240);
 			segs.push({ from: a, to: b, w });
 			cursor = b;
 		}
@@ -164,16 +200,22 @@
 			const r = el.getBoundingClientRect();
 			const pad = 8;
 			const p = ((ev.clientX - r.left - pad) / Math.max(1, r.width - pad * 2)) * 100;
-			year = Math.min(hi, Math.max(lo, yearAt(p)));
+			offer(Math.min(hi, Math.max(lo, yearAt(p))));
 		};
+		dragging = true;
 		apply(e);
 		const move = (ev: PointerEvent) => apply(ev);
 		const up = () => {
 			window.removeEventListener('pointermove', move);
 			window.removeEventListener('pointerup', up);
+			window.removeEventListener('pointercancel', up);
+			dragging = false;
+			/* the last year lands now, or as soon as the map is free */
+			if (ready) hand();
 		};
 		window.addEventListener('pointermove', move);
 		window.addEventListener('pointerup', up);
+		window.addEventListener('pointercancel', up);
 	}
 
 	function nudge(e: KeyboardEvent) {
@@ -195,6 +237,8 @@
 
 	function jump(to: number) {
 		stop();
+		pending = null;
+		dragYear = null;
 		year = to;
 	}
 
@@ -218,19 +262,19 @@
 			{/if}
 		</button>
 		<output class="year" for="border-year">
-			{#if ko && year < 0}<span class="unit">기원전</span>{/if}
+			{#if ko && shown < 0}<span class="unit">기원전</span>{/if}
 			{#if Flow}
 				<Flow
-					value={Math.abs(year)}
+					value={Math.abs(shown)}
 					format={{ useGrouping: false, maximumFractionDigits: 0 }}
 					transformTiming={FLOW}
 					spinTiming={FLOW}
 					respectMotionPreference
 				/>
 			{:else}
-				<span class="digits">{Math.abs(year)}</span>
+				<span class="digits">{Math.abs(shown)}</span>
 			{/if}
-			<span class="unit">{ko ? '년' : year < 0 ? 'BCE' : 'CE'}</span>
+			<span class="unit">{ko ? '년' : shown < 0 ? 'BCE' : 'CE'}</span>
 		</output>
 		</div>
 		{#if era}
@@ -277,7 +321,7 @@
 	</div>
 
 	<div class="eras" role="group" aria-label={ko ? '시대' : 'Eras'}>
-		{#each BORDER_ERAS as e (e.from)}
+		{#each bands as e (e.from)}
 			{#if within(e.from) || within(e.to) || (lo >= e.from && hi <= e.to)}
 				{@const left = Math.max(0, at(Math.max(e.from, lo)))}
 				{@const right = Math.min(100, at(Math.min(e.to, hi)))}
@@ -304,8 +348,8 @@
 		tabindex="0"
 		aria-valuemin={lo}
 		aria-valuemax={hi}
-		aria-valuenow={year}
-		aria-valuetext={yr(year)}
+		aria-valuenow={shown}
+		aria-valuetext={yr(shown)}
 		aria-label={ko ? '연도' : 'Year'}
 		onpointerdown={scrub}
 		onkeydown={nudge}
@@ -323,14 +367,14 @@
 			></button>
 			{/if}
 		</div>
-		<input id="border-year" class="slider" type="range" min={lo} max={hi} step="1" value={year} tabindex="-1" aria-hidden="true" />
-		<span class="thumb" style:left="calc(0.5rem + (100% - 1rem) * {at(year) / 100})"></span>
+		<input id="border-year" class="slider" type="range" min={lo} max={hi} step="1" value={shown} tabindex="-1" aria-hidden="true" />
+		<span class="thumb" style:left="calc(0.5rem + (100% - 1rem) * {at(shown) / 100})"></span>
 		<div class="lane ticks" aria-hidden="true">
 			{#each BORDER_EVENTS.filter((e) => within(e.year)) as e (e.year)}
 				<button
 					type="button"
 					tabindex="-1"
-					class={['tick', { past: e.year <= year }]}
+					class={['tick', { past: e.year <= shown }]}
 					style:left="{at(e.year)}%"
 					title="{yr(e.year)} · {ko ? e.ko : e.en}"
 					onclick={() => jump(e.year)}
@@ -343,7 +387,7 @@
 		{#each BORDER_PEAKS.filter((p) => within(p.year)) as p, i (p.polity)}
 			<button
 				type="button"
-				class={['peak', { low: i % 2 === 1, reached: p.year <= year }]}
+				class={['peak', { low: i % 2 === 1, reached: p.year <= shown }]}
 				style:left="{at(p.year)}%"
 				style:--c={POLITIES[p.polity].color}
 				title="{yr(p.year)} · {ko ? p.ko : p.en}"
