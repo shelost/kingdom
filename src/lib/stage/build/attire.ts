@@ -5,9 +5,10 @@ import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmP
 import { PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
 import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
 import { blow, comb, hairCap, hairMaterials, knot, rope, tress, type Hairline } from './attireHair';
-import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, plateMetal, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { beastHead, faceRelief, faceSheet, frame, mailMetal } from './attireBeast';
 import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
-import { Forge, turned } from './helmKit';
+import { Forge, plate, rod, stamp, turned } from './helmKit';
 
 /**
  * Dress and armour at true size on a museum mannequin (metres; the figure faces +Z and stands on y = 0).
@@ -225,6 +226,10 @@ export type ArmorSpec = {
 	arms?: boolean;
 	/** Splinted shin guards (경갑). */
 	greaves?: boolean;
+	/** Tang's: the leather of the cloud collar and the belly band, in the wearer's colour (the cord's when not given). */
+	leather?: string;
+	/** Tang's: what binds the collar's edge and draws its scrolls. */
+	edge?: string;
 };
 
 /**
@@ -262,8 +267,12 @@ export type Outfit = {
 	skin?: string;
 	/** The iris. */
 	eyes?: string;
-	/** A covering on the face: a band of cloth tied across the eyes, a cloth over the mouth, or a patch over the right eye on a cord. */
-	mask?: { kind: 'eyeband' | 'mouth' | 'patch'; color: string };
+	/**
+	 * A covering on the face: a band of cloth tied across the eyes, a cloth over the mouth, or a patch over the right eye on a cord;
+	 * or a Tang general's war mask: `mail` over the nose, mouth and chin, or `demon`, a scowling face of plate with the eyes cut through.
+	 * For those two, `color` is the cord that ties it and `metal` what it is made of.
+	 */
+	mask?: { kind: 'eyeband' | 'mouth' | 'patch' | 'mail' | 'demon'; color: string; metal?: 'steel' | 'gilt' | 'black' | 'silver' };
 	/** How the arms are held: at rest by the sides, or raised with the hands joined before the belt (공수), as a court stands. Great sleeves default to the second. */
 	pose?: 'rest' | 'court';
 	/** Radians the arms are held further off the body, to clear a sword at the hip. */
@@ -959,6 +968,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	if (o.armor && coat) {
 		const a = o.armor;
 		const look = a.look ?? 'steel';
+		/** The beasts of Tang armour: silver on every finish but gilt. */
+		const beastMetal = look === 'gilt' ? m.gold : m.silver;
 		const plates = lamella(m, look, a.cord);
 		const edge = cloth(m, a.cord);
 		const strap = leather(m, '#3a2418');
@@ -1038,19 +1049,15 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			if (a.officer) for (const s of [1, -1]) strapPlate(smith, m, T, s * 0.43, 1.378, look);
 			if (a.kind === 'mingguang') {
 				// the two bright mirrors (圓護) that give the armour its name: each a polished disc, turned to a low dome
+				// chased with rings, as the tomb figures' are, and domed to a boss
 				const mirror = (r: number, x: number, y: number, z: number, ry: number): THREE.Mesh => {
-					const g = turned(
-						[
-							[r, -0.004],
-							[r, 0],
-							[r * 0.95, 0.0045],
-							[r * 0.8, 0.0098],
-							[r * 0.55, 0.0142],
-							[r * 0.28, 0.0164],
-							[0.0003, 0.017]
-						],
-						{ seg: 48, axis: new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)) }
-					);
+					const prof: [number, number][] = [[r, -0.004]];
+					for (let i = 0; i <= 28; i++) {
+						const k = 1 - i / 28;
+						const ridge = [0.86, 0.66, 0.42].reduce((t, c) => t + 0.0014 * Math.exp(-Math.pow((k - c) / 0.035, 2)), 0);
+						prof.push([Math.max(0.0003, r * k), 0.017 * Math.sqrt(1 - k * k * 0.98) + ridge]);
+					}
+					const g = turned(prof, { seg: 48, axis: new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)) });
 					const mesh = new THREE.Mesh(g, m.blade);
 					mesh.position.set(x, y, z);
 					mesh.castShadow = true;
@@ -1088,15 +1095,59 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const ring = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.005, 8, 24), m.gold);
 				ring.position.set(0, 1.215, (ringAt.cz ?? 0) + ringAt.rz + 0.02);
 				own.add(ring);
-				// the belly guard and the broad cloth band over it
-				own.add(drape((y) => grow(A(y), 0.014), 1.17, 1.06, cloth(m, a.cord, { damask: true })));
-				const belly = mirror(0.07, 0, 1.115, (ringAt.cz ?? 0) + A(1.115).rz + 0.016, 0);
-				own.add(belly);
-				const bellyRim = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.004, 8, 40), m.gold);
-				bellyRim.position.copy(belly.position);
-				own.add(bellyRim);
+				const hide = leather(m, a.leather ?? a.cord);
+				const bind = leather(m, a.edge ?? '#141215');
+				// the broad band over the belly, and the lion's face over it where the belt crosses (獸面)
+				own.add(drape((y) => grow(A(y), 0.014), 1.17, 1.06, cloth(m, a.leather ?? a.cord, { damask: true })));
+				own.add(drape((y) => grow(A(y), 0.016), 1.172, 1.162, bind));
+				own.add(drape((y) => grow(A(y), 0.016), 1.068, 1.058, bind));
+				const bellyZ = (A(1.112).cz ?? 0) + A(1.112).rz + 0.03;
+				beastHead(smith, m, beastMetal, frame(new THREE.Vector3(0, 1.112, bellyZ), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)), 0.15, { curve: 0.024 });
 				// a padded guard round the base of the neck (項護)
-				own.add(drape((y) => ({ rx: 0.094 + (1.47 - y) * 0.5, rz: 0.086 + (1.47 - y) * 0.36, cz: -0.016 }), 1.475, 1.43, edge, { seg: 40 }));
+				own.add(drape((y) => ({ rx: 0.094 + (1.47 - y) * 0.5, rz: 0.086 + (1.47 - y) * 0.36, cz: -0.016 }), 1.475, 1.43, hide, { seg: 40 }));
+				// the cloud collar (披膊): leather lying over the shoulders from the neck, its edge cut in cloud lobes, bound and scrolled in a darker band
+				const cops = arms.map((path) => ({ c: path.at(0.05), r: Math.max(0.074, armR(0.02) + 0.016, armR(0.14) + 0.016) + 0.04 }));
+				const collarAt = (u: number, v: number): THREE.Vector3 => {
+					const ph = u * TAU;
+					const sx = Math.sin(ph);
+					const side = sx * sx;
+					const lobe = 0.8 + 0.28 * Math.pow(Math.abs(Math.cos(4 * ph)), 0.6);
+					const d = v * (0.1 + 0.08 * side) * lobe;
+					const p = new THREE.Vector3(sx * (0.1 + d * (0.55 + 0.42 * side)), 1.47 - d * (0.82 - 0.5 * side), -0.012 + Math.cos(ph) * (0.092 + d * 0.5));
+					// it lies on the coat, not through it
+					const c = grow(A(p.y), 0.014);
+					const e = Math.hypot(p.x / c.rx, (p.z - (c.cz ?? 0)) / c.rz);
+					if (e < 1) {
+						p.x /= e;
+						p.z = (c.cz ?? 0) + (p.z - (c.cz ?? 0)) / e;
+					}
+					// and over the shoulder cops
+					for (const k of cops) {
+						const q = p.clone().sub(k.c);
+						if (q.length() < k.r) p.copy(k.c).addScaledVector(q.normalize(), k.r);
+					}
+					return p;
+				};
+				const outward = (p: THREE.Vector3) => new THREE.Vector3(p.x, 0.6, p.z + 0.012);
+				const lift = (p: THREE.Vector3, d: number) => p.clone().addScaledVector(outward(p).normalize(), d);
+				smith.add(hide, plate(collarAt, 128, 12, 0.003, { closeU: true, facing: outward }));
+				smith.add(bind, plate((u, v) => lift(collarAt(u, 0.88 + v * 0.125), 0.0016), 128, 3, 0.002, { closeU: true, facing: outward }));
+				for (let k = 0; k < 8; k++) {
+					for (const turn of [1, -1]) {
+						const pts: THREE.Vector3[] = [];
+						for (let i = 0; i <= 26; i++) {
+							const t = i / 26;
+							const r = 0.05 * (1 - t) + 0.006;
+							const th = turn * t * Math.PI * 2.4;
+							pts.push(lift(collarAt(k / 8 + turn * 0.016 + Math.cos(th) * r * 0.22, 0.6 + Math.sin(th) * r * 3), 0.0026));
+						}
+						smith.add(bind, rod(pts, 0.0021, { radial: 5 }));
+					}
+				}
+				// a gilt button at the throat, and the cords that tie it
+				const throat = lift(collarAt(0, 0.12), 0.004);
+				smith.add(m.gold, stamp('dome', [{ p: throat, n: new THREE.Vector3(0, 0.3, 1).normalize() }], [0.011, 0.007, 0.011]));
+				for (const s of [1, -1]) smith.add(hide, rod([throat, throat.clone().add(new THREE.Vector3(s * 0.012, -0.03, 0.008)), throat.clone().add(new THREE.Vector3(s * 0.018, -0.08, 0.012))], 0.0026, { radial: 5 }));
 			}
 		}
 		if (a.collar) {
@@ -1107,6 +1158,13 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		arms.forEach((path, i) => {
 			const s = i === 0 ? 1 : -1;
 			if (a.shoulders || a.kind === 'mingguang') own.add(shoulderGuard(m, mail, path, s, { look, cord: a.cord, arm: armR, over: lidOver(path), broad: a.kind === 'mingguang' ? 0.012 : 0, boss: a.officer || a.kind === 'mingguang' }));
+			if (a.kind === 'mingguang') {
+				// the beast's head at the top of the arm, the arm coming out of its jaws (吞肩)
+				const r0 = Math.max(0.074, armR(0.02) + 0.016, armR(0.14) + 0.016) + 0.012;
+				const t = 0.15;
+				const out = onArm(path, s, () => 1)(0, t, 0).sub(path.at(t)).normalize();
+				beastHead(smith, m, beastMetal, frame(path.at(t).addScaledVector(out, r0 + 0.01), out, path.tan(t).multiplyScalar(-1)), 0.105);
+			}
 			if (a.arms) {
 				const gr = (t: number) => Math.max(0.056 - (t - 0.58) * 0.032, armR(t) + 0.012);
 				splintGuard(smith, m, onArm(path, s, gr), 9, 0.58, 0.985, look, a.cord);
@@ -1331,6 +1389,62 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const tail = new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(s * 0.006, eye, z - 0.008), new THREE.Vector3(s * 0.022, eye - 0.07, z - 0.03), new THREE.Vector3(s * 0.03, eye - 0.17, z - 0.035)], width: 0.024, face: new THREE.Vector3(0, 0, -1), twist: s * 0.4, sway: 0.03, swayPow: 1.3, segU: 2, segV: 14, uv: 'metres' }), silk);
 				own.add(tail);
 			}
+		} else if (o.mask.kind === 'mail' || o.mask.kind === 'demon') {
+			const demon = o.mask.kind === 'demon';
+			const metal = o.mask.metal ?? 'steel';
+			// mail hangs from under the eyes to a point below the chin; the demon's plate runs from the brow to the chin
+			const y0 = chin - (demon ? 0.012 : 0.03);
+			const y1 = demon ? eye + 0.052 : eye - 0.014;
+			const WRAP = demon ? 1.2 : 1.45;
+			const atY = (y: number) => y0 + ((y + 1) / 2) * (y1 - y0);
+			const place = (x: number, y: number, h: number): THREE.Vector3 => {
+				const yy = atY(y);
+				const r = ring(Math.max(yy, chin + 0.004), demon ? 0.011 : 0.008);
+				const a = x * WRAP;
+				const nx = Math.sin(a) / r.rx;
+				const nz = Math.cos(a) / r.rz;
+				const l = Math.hypot(nx, nz);
+				const p = new THREE.Vector3((r.cx ?? 0) + r.rx * Math.sin(a), yy, (r.cz ?? 0) + r.rz * Math.cos(a));
+				// under the chin it draws in toward the throat
+				if (yy < chin + 0.004) p.z -= (chin + 0.004 - yy) * 1.1;
+				return p.addScaledVector(new THREE.Vector3(nx / l, 0, nz / l), h);
+			};
+			const eyeRing = ring(eye, 0);
+			const A = { eyeX: Math.asin(Math.min(0.9, 0.031 / eyeRing.rx)) / WRAP, eyeY: ((eye - y0) / (y1 - y0)) * 2 - 1, mouthY: ((chin + 0.036 - y0) / (y1 - y0)) * 2 - 1 };
+			const F = new Forge();
+			if (demon) {
+				const plateMat = metal === 'gilt' ? m.gold : metal === 'black' ? plateMetal(m, 'black') : metal === 'silver' ? m.silver : m.greyIron;
+				// its outline: a brow that dips at the nose, the cheeks drawn in to a rounded chin
+				const inside = (x: number, y: number) => y <= 0.98 - 0.12 * Math.abs(x) - 0.1 * x * x && y >= -1 + 0.7 * Math.pow(Math.abs(x), 2.2) && Math.abs(x) <= 0.98;
+				const half = eyeRing.rx * WRAP * 0.5;
+				F.add(plateMat, faceSheet('demon', place, half, new THREE.Vector3(0, 0, 1), { n: 56, inside, A }));
+				// a rolled rim round its edge, and fangs at the corners of the mouth
+				const rim: THREE.Vector3[] = [];
+				for (let i = 0; i <= 48; i++) {
+					const x = -0.97 + (1.94 * i) / 48;
+					rim.push(place(x, 0.97 - 0.12 * Math.abs(x) - 0.1 * x * x, faceRelief('demon', x, 0.9, A).h * half + 0.001));
+				}
+				const trim = metal === 'black' || metal === 'steel' ? m.silver : m.gold;
+				F.add(trim, rod(rim, 0.0018, { radial: 5 }));
+				for (const s of [-1, 1]) {
+					const at = place(s * 0.34, A.mouthY + 0.1, faceRelief('demon', s * 0.34, A.mouthY + 0.1, A).h * half - 0.001);
+					F.add(m.silver, turned([[0.0032, 0], [0.0025, 0.004], [0.0002, 0.011]], { at, axis: new THREE.Vector3(0, -1, 0.45), seg: 8 }));
+				}
+			} else {
+				// woven rings, coming to a point under the chin, bound round its upper edge
+				const inside = (x: number, y: number) => y >= -1 + 1.0 * Math.pow(Math.abs(x), 1.4) && y <= 1 - 0.05 * x * x;
+				F.add(mailMetal(m, metal === 'silver' ? 'steel' : metal), faceSheet('flat', place, 0, new THREE.Vector3(0, 0, 1), { n: 32, inside, uv: 22 }));
+				const rim: THREE.Vector3[] = [];
+				for (let i = 0; i <= 40; i++) rim.push(place(-1 + i / 20, 1 - 0.05 * Math.pow(-1 + i / 20, 2), 0.0015));
+				F.add(leather(m, o.mask.color), rod(rim, 0.0022, { radial: 5, flat: 0.5 }));
+			}
+			// a cord from each side round behind the head
+			const tie = ring(atY(demon ? 0.2 : 0.6), 0.006);
+			F.add(cloth(m, o.mask.color), rod(Array.from({ length: 33 }, (_, i) => {
+				const a = WRAP + ((Math.PI * 2 - 2 * WRAP) * i) / 32;
+				return new THREE.Vector3((tie.cx ?? 0) + tie.rx * Math.sin(a), tie.y, (tie.cz ?? 0) + tie.rz * Math.cos(a));
+			}), 0.0016, { radial: 4 }));
+			own.add(F.build('war-mask'));
 		} else if (o.mask.kind === 'patch') {
 			// a patch over the right eye (the wearer's right, -X) on a thin cord round the head
 			const at = ring(eye, 0.004);

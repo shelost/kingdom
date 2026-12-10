@@ -46,6 +46,7 @@
 	import { byId } from '$lib/people';
 	import { PLACES } from '$lib/places';
 	import { reading } from '$lib/readingState.svelte';
+	import { scrub } from '$lib/scrub.svelte';
 
 	let {
 		year,
@@ -465,23 +466,38 @@
 	 * they follow the borders as they settle.
 	 */
 	const rimYear = $derived(field?.inside ? 0 : settledYear(year));
+	/*
+	 * Each rim is read only when what it reads has changed (the paint's texture, the settled year, the
+	 * fish-eye, the box), and never while the year is scrubbed: then the walls keep their last colours
+	 * and catch up when the knob is let go. Letting go on a year whose borders did not move reads nothing.
+	 */
+	let rimRead: unknown[] = [];
+	const fresh = (was: unknown[], now: unknown[]) => now.length !== was.length || now.some((v, i) => v !== was[i]);
 	$effect(() => {
-		void texture;
-		void rimYear;
+		const now = [texture, rimYear, fish, field?.box, sheet.width];
 		setFishEye(fish);
+		if (scrub.active && rimBuf) return;
 		if (!sheet.width || !field) {
 			rimBuf = null;
+			rimRead = [];
 			return;
 		}
+		if (rimBuf && !fresh(rimRead, now)) return;
+		rimRead = now;
 		rimBuf = { ...shrunk(sheet), frame: field.box };
 	});
 	let panRim = $state.raw<{ w: number; h: number; data: Uint8ClampedArray; frame: { x: number; y: number; w: number; h: number } } | null>(null);
+	let panRead: unknown[] = [];
 	$effect(() => {
-		void pangaeaTex;
+		const now = [pangaeaTex, pangaea?.box, pangaeaSheet.width];
+		if (scrub.active && panRim) return;
 		if (!pangaeaSheet.width || !pangaea) {
 			panRim = null;
+			panRead = [];
 			return;
 		}
+		if (panRim && !fresh(panRead, now)) return;
+		panRead = now;
 		panRim = { ...shrunk(pangaeaSheet), frame: pangaea.box };
 	});
 	const colorOf = (buf: typeof rimBuf, x: number, y: number): [number, number, number] => {

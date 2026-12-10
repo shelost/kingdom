@@ -293,7 +293,9 @@
 		border-radius: var(--radius-pill);
 		background: #f1f1ef;
 		color: #787774;
-		transition: all 150ms ease;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
 		&[data-s='saving'] {
 			background: #fdf3e7;
 			color: #b45309;

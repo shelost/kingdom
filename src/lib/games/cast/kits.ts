@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Outfit } from '$lib/stage/build/attire';
 import type { Dress } from '$lib/walk/figure';
 import type { Mats } from '$lib/walk/mats';
 import { castKit, castIds } from '$lib/stage/build/attireHall';
@@ -31,7 +32,7 @@ export type CastLook = {
 	hairColor: string;
 	headband?: string;
 	cape?: { kind: 'cape' | 'shawl' | 'fur'; color: string; hem: number };
-	mask?: { kind: 'eyeband' | 'mouth' | 'patch'; color: string };
+	mask?: Outfit['mask'];
 	weapon?: { make: (m: RelicMats) => THREE.Group; kind: WeaponKind };
 	/** More blades worn across the back (Gesomun's other four). */
 	back?: ((m: RelicMats) => THREE.Group)[];
