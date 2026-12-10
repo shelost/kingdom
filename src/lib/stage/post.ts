@@ -380,6 +380,28 @@ export class Post {
 		}
 	}
 
+	/**
+	 * Start compiling the shaders of everything shown before the first frame asks for them. A frame
+	 * compiles each new material's program when it first draws it and waits for it there, one after
+	 * another; started together here, they compile side by side on the GPU's own threads (where the
+	 * browser offers KHR_parallel_shader_compile; without it this would only move the wait, so it is
+	 * skipped). The programs are the ones the scene pass draws with: it draws into a target, as the
+	 * compile here does, so nothing is drawn differently.
+	 */
+	warm(scene: THREE.Scene, camera: THREE.Camera): void {
+		const renderer = this.composer.renderer;
+		if (!renderer.extensions.has('KHR_parallel_shader_compile')) return;
+		const prev = renderer.getRenderTarget();
+		renderer.setRenderTarget(this.composer.readBuffer);
+		// only what is shown: `compile` walks hidden layers too, and lights are found in `scene` itself
+		const shown = { traverse: (f: (o: THREE.Object3D) => void) => scene.traverseVisible(f), traverseVisible: () => {} };
+		try {
+			renderer.compile(shown as unknown as THREE.Object3D, camera, scene);
+		} finally {
+			renderer.setRenderTarget(prev);
+		}
+	}
+
 	render(delta = 0): void {
 		this.ao.enabled = this.aoOn && this.aoK > 0 && !this.paused;
 		this.clock += delta;

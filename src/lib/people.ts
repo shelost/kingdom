@@ -5429,13 +5429,13 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'chusuiliang',
 		gender: 'm',
-		name: 'Chu Suiliang',
+		name: 'The Historian',
 		korean: '저수량',
 		hanja: '褚遂良',
 		kingdom: 'tang',
 		born: 596,
 		died: 658,
-		tagline: 'The court diarist at the foot of Wei Zheng’s deathbed, writing down everything the emperor says.',
+		tagline: 'The Historian: the court diarist at the foot of the Minister’s deathbed, writing down everything the emperor says. (Real name Chu Suiliang, 褚遂良.)',
 		voice:
 			'Deadpan archivist. He answers a dangerous question with a precise, useless fact (“The third was a fine day. The fifth was finer.”) and never says the forbidden thing, only the date beside it. Dry court euphemism is his wit: things are “harmonized”, never rewritten. Short sentences, no exclamations. Korean: courteous 합쇼체 and 해요체 to a foreign prince, hanja-rich and very calm.',
 		career: [

@@ -939,6 +939,15 @@ export function reliefAt(g: Relief, y: number, a: number): number {
 	return top * (1 - kr) + bot * kr;
 }
 
+/** Where the edge p→q crosses the level `y`, pushed onto `out` as x, z (nothing if it does not). */
+function cross(out: number[], pos: Float32Array, p: number, q: number, y: number): void {
+	const y0 = pos[p * 3 + 1];
+	const y1 = pos[q * 3 + 1];
+	if ((y0 - y) * (y1 - y) > 0 || y0 === y1) return;
+	const k = (y - y0) / (y1 - y0);
+	out.push(pos[p * 3] + (pos[q * 3] - pos[p * 3]) * k, pos[p * 3 + 2] + (pos[q * 3 + 2] - pos[p * 3 + 2]) * k);
+}
+
 /**
  * Cut the body with level planes. Each cut gives an ellipse as wide and as deep as the body there (the
  * cut of every garment), and a relief: how far the body really stands outside that ellipse at each
@@ -962,17 +971,10 @@ function sections(pos: Float32Array, index: Uint32Array, pick: (v: number) => bo
 		const r1 = Math.min(n, Math.floor((yTop - lo) / step));
 		for (let r = r0; r <= r1; r++) {
 			const y = yTop - r * step;
-			for (const [p, q] of [
-				[a, b],
-				[b, c],
-				[c, a]
-			]) {
-				const y0 = pos[p * 3 + 1];
-				const y1 = pos[q * 3 + 1];
-				if ((y0 - y) * (y1 - y) > 0 || y0 === y1) continue;
-				const k = (y - y0) / (y1 - y0);
-				pts[r].push(pos[p * 3] + (pos[q * 3] - pos[p * 3]) * k, pos[p * 3 + 2] + (pos[q * 3 + 2] - pos[p * 3 + 2]) * k);
-			}
+			// the triangle's three edges, a→b, b→c, c→a, in that order
+			cross(pts[r], pos, a, b, y);
+			cross(pts[r], pos, b, c, y);
+			cross(pts[r], pos, c, a, y);
 		}
 	}
 	const raw: (Row | null)[] = [];
@@ -1031,10 +1033,10 @@ function sections(pos: Float32Array, index: Uint32Array, pick: (v: number) => bo
 	for (let r = 0; r <= n; r++)
 		for (let b = 0; b < BINS; b++) {
 			let m = 0;
-			for (const dr of [-1, 0, 1]) {
+			for (let dr = -1; dr <= 1; dr++) {
 				const rr = r + dr;
 				if (rr < 0 || rr > n) continue;
-				for (const db of [-1, 0, 1]) m = Math.max(m, data[rr * BINS + ((b + db + BINS) % BINS)] * (dr || db ? 0.85 : 1));
+				for (let db = -1; db <= 1; db++) m = Math.max(m, data[rr * BINS + ((b + db + BINS) % BINS)] * (dr || db ? 0.85 : 1));
 			}
 			wide[r * BINS + b] = m;
 		}

@@ -66197,6 +66197,66 @@
 				"blocks": [
 					{
 						"kind": "p",
+						"html": "The Second Emperor is extremely good at his job. He is the best rider in the empire, the best archer, the best judge of a general, and, if you ask him, the best judge of judges. He knows it down to the grain. That is the flaw: a man this capable slowly loses the habit of being wrong, and the people who could still remind him are dying one by one.",
+						"ko": "서토의 둘째 황제는 제 일을 아주 잘한다. 제국에서 말을 제일 잘 타고, 활을 제일 잘 쏘고, 장수를 알아보는 눈이 제일 좋고, 물으면 그 눈을 알아보는 눈까지 제일 좋다고 답할 사내다. 그는 그걸 결 하나까지 안다. 흠은 거기에 있다. 이만큼 뛰어난 사람은 틀리는 법을 서서히 잊고, 그에게 틀렸다고 일러 줄 수 있던 사람들은 한 명씩 죽어 간다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Morning Report",
+						"ko": "아침 보고"
+					},
+					{
+						"kind": "p",
+						"html": "Every morning the world is read to him aloud, standing up, in order of distance. He likes the far ones best.",
+						"ko": "아침마다 세상이 그 앞에서 소리 내어 읽힌다. 선 채로, 먼 곳부터 차례로. 그는 먼 곳 소식을 제일 좋아한다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Herald",
+						"chip": "#8d8d95",
+						"lines": [
+							"고원에서 온 소식이옵니다, 폐하. 찬보가 천자의 옥체를 여쭈옵니다. 스스로를 천자의 사위라 칭하옵고, 누가 천자를 괴롭히면 군사를 이끌고 와 평정하겠다 하옵니다."
+						],
+						"en": [
+							"From the high plateau, Majesty. The Tsenpo asks after the Son of Heaven’s health. He calls himself the Son of Heaven’s son-in-law. He says that if anyone ever troubles the Son of Heaven, he will bring his army and put them down."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"다시. 사위라는 대목.",
+							"천천히."
+						],
+						"en": [
+							"Again. The part about the son-in-law.",
+							"Slowly."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Herald",
+						"chip": "#8d8d95",
+						"lines": [
+							"…스스로를 천자의 사위라 칭하옵니다, 폐하."
+						],
+						"en": [
+							"…calls himself the Son of Heaven’s son-in-law, Majesty."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Seventeen years ago the Turks stood on the north bank of the Wei and watched him ride out with six horsemen to tell their khan, to his face, that he had broken his word. The khan went home. Everything since has been more of the same, and he enjoys each morning of it as if it were the first.",
+						"ko": "열일곱 해 전, 돌궐은 위수 북안에 서서 그가 기병 여섯만 데리고 나와 칸의 면전에 대고 약조를 어겼다고 꾸짖는 것을 보았다. 칸은 돌아갔다. 그 뒤로도 모든 일이 같은 식이었고, 그는 그 아침들을 매번 처음인 듯 즐긴다."
+					},
+					{
+						"kind": "p",
+						"html": "In the corner by the pillar, where the light is worst, the Historian writes: <i>Asked for it again.</i>",
+						"ko": "기둥 옆 구석, 빛이 제일 나쁜 자리에서 사관이 적는다. <i>다시 읽게 하심.</i>"
+					},
+					{
+						"kind": "p",
 						"html": "In Chang’an there is one word nobody says. It is the emperor’s name.",
 						"ko": "장안에는 아무도 입에 올리지 않는 말이 하나 있다. 황제의 이름이다."
 					},
@@ -66311,6 +66371,135 @@
 						"ko": "그리하여 서토의 황제는, 즉위한 뒤로 다른 사람이 제 이름을 부르는 것을 들어 본 적 없는 사내다. 그리고 그럴 수 있도록 허락된 사람은 이제 살아 있지 않다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Diary",
+						"ko": "기거주"
+					},
+					{
+						"kind": "p",
+						"html": "There is one thing in the palace he has asked for and been refused. It is not a province. It is a book.",
+						"ko": "궁 안에 그가 청했다가 거절당한 것이 하나 있다. 영토가 아니다. 책이다."
+					},
+					{
+						"kind": "p",
+						"html": "Somewhere is the diary of his days, a clerk’s record of everything he says and does, and the Second Emperor has never read it. He asked once, two winters ago. He is about to ask in a way that gets him a yes.",
+						"ko": "어딘가에 그의 나날을 적은 일기가 있다. 그가 하는 말과 행동을 낱낱이 적는 서리의 기록이고, 둘째 황제는 그것을 한 번도 읽은 적이 없다. 두 해 전 겨울에 한 번 청했다. 이번에는 ‘예’를 받아 낼 방법으로 청할 참이다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"사관. 짐의 나날을 적은 일기. 가져오게."
+						],
+						"en": [
+							"Historian. The diary of my days. Bring it to me."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8c7a5b",
+						"lines": [
+							"천자께서는 일기를 읽지 않으십니다, 폐하. 이번 대에도, 지난 대에도, 그 전 대에도요. 날짜가 있습니다."
+						],
+						"en": [
+							"The Son of Heaven does not read the diary, Majesty. Not this reign, not the last, not the one before. I have the dates."
+						],
+						"person": "chusuiliang"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"짐은 천자로서 묻는 게 아니다. 자네가 제 이야기를 뭐라고 하는지 알고 싶은 한 사내로서 묻는 거다."
+						],
+						"en": [
+							"I am not asking as the Son of Heaven. I am asking as a man who would like to know what you have been saying about him."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8c7a5b",
+						"lines": [
+							"이야기가 아닙니다, 폐하. 나날입니다. 그중 몇 날이 폐하의 것일 뿐입니다."
+						],
+						"en": [
+							"It is not saying, Majesty. It is the days. Some of them are yours."
+						],
+						"person": "chusuiliang"
+					},
+					{
+						"kind": "p",
+						"html": "The emperor stands, which in this room is a whole speech. Everyone here has heard what he did at the north gate. The ministers study the floor.",
+						"ko": "황제가 일어선다. 이 방에서 그것은 연설 한 편이다. 이 자리의 누구나 그가 북문에서 무엇을 했는지 들었다. 대신들은 바닥을 살핀다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"내 허물도 적는가?"
+						],
+						"en": [
+							"Do you write down my faults?"
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8c7a5b",
+						"lines": [
+							"벌어진 일을 적습니다, 폐하. 붓을 쥔 자의 일입니다. 어떤 일을 적지 않는다면 제게 맡겨진 단 하나의 일을 못 하는 것입니다."
+						],
+						"en": [
+							"I write down what is done, Majesty. I hold the brush. If I did not write a thing, I would be failing at the one task I have."
+						],
+						"person": "chusuiliang"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"내가 적지 말라 하면? 내가… 언짢아하겠다고 하면?"
+						],
+						"en": [
+							"And if I told you not to? If I told you I would be… unhappy?"
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8c7a5b",
+						"lines": [
+							"그러면 황제께서 언짢아하셨다고 적겠습니다, 폐하. 날짜와 함께."
+						],
+						"en": [
+							"Then I would write that the emperor was unhappy, Majesty, and the date."
+						],
+						"person": "chusuiliang"
+					},
+					{
+						"kind": "p",
+						"html": "The emperor steps closer. He lays his hand flat on the desk beside the brush, the hand that drew a bow at the north gate. The Historian looks at it, takes the brush, and writes: <i>The emperor put his hand on the desk.</i>",
+						"ko": "황제가 한 걸음 다가온다. 붓 옆 책상 위에 손을 납작하게 얹는다. 북문에서 활을 당긴 바로 그 손이다. 사관은 그것을 바라보다가 붓을 들어 적는다. <i>황제, 손을 책상에 얹음.</i>"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "A minister",
+						"chip": "#8a7a5b",
+						"lines": [
+							"폐하. 저자가 적지 않아도 천하가 적을 것입니다."
+						],
+						"en": [
+							"Majesty. If he does not write it, the whole empire will."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He takes the hand back. He leaves with neither the diary nor an argument, which has not happened to him since he was a boy. The Historian waits until the footsteps stop and then, since it happened, writes that down too.",
+						"ko": "그가 손을 거둔다. 일기도 논거도 얻지 못하고 나간다. 소년 시절 이후 처음 있는 일이다. 사관은 발소리가 멎을 때까지 기다렸다가, 일어난 일이니 그것도 적는다."
+					},
+					{
 						"kind": "p",
 						"html": "One man in the palace still holds a licence nearly as rare. He is allowed to say no. This month he is using it up.",
 						"ko": "궁 안에 그만큼 드문 허락을 받은 사내가 하나 더 있다. 그는 ‘아니’라고 말해도 된다. 이달, 그는 그 허락을 다 써 가는 중이다."
@@ -66327,8 +66516,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The Imperial Minister is dying. At the foot of the bed the court diarist, Chu Suiliang, writes down everything the emperor says.",
-						"ko": "황제의 대신이 죽어 가고 있다. 침상 발치에서는 기거주를 맡은 저수량이 황제의 말을 하나도 빠짐없이 받아 적는다."
+						"html": "The Imperial Minister is dying. At the foot of the bed the Historian, who keeps the court diary, writes down everything the emperor says.",
+						"ko": "황제의 대신이 죽어 가고 있다. 침상 발치에서는 기거주를 맡은 사관이 황제의 말을 하나도 빠짐없이 받아 적는다."
 					},
 					{
 						"kind": "card",
@@ -66440,19 +66629,19 @@
 						"chip": "#9a7b4f",
 						"person": "weizheng",
 						"lines": [
-							"…저수량. 내가 말했다고 적게.",
+							"…사관. 내가 말했다고 적게.",
 							"무슨 말인지는 말고. 말했다는 것만."
 						],
 						"en": [
-							"…Chu. Write down that I said it.",
+							"…Historian. Write down that I said it.",
 							"Not what. That."
 						],
 						"zh": [
-							"……褚遂良。記下臣說過。",
+							"……史官。記下臣說過。",
 							"不記說了甚麼。記說過。"
 						],
 						"zhLatn": [
-							"……Chǔ Suìliáng. Jì xià chén shuō guò.",
+							"……Shǐguān. Jì xià chén shuō guò.",
 							"Bú jì shuō le shénme. Jì shuō guò."
 						]
 					},
@@ -66543,8 +66732,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He has. The minister does not see the end of the month. Two years from now, on a cold road, the emperor will wish very much that this man had lived. Chu will write that down too.",
-						"ko": "적었다. 대신은 그달을 넘기지 못한다. 두 해 뒤, 어느 추운 길 위에서 황제는 이 사내가 살아 있었으면 하고 몹시 바라게 된다. 저수량은 그것도 적을 것이다."
+						"html": "He has. The minister does not see the end of the month. Two years from now, on a cold road, the emperor will wish very much that this man had lived. The Historian will write that down too.",
+						"ko": "적었다. 대신은 그달을 넘기지 못한다. 두 해 뒤, 어느 추운 길 위에서 황제는 이 사내가 살아 있었으면 하고 몹시 바라게 된다. 사관은 그것도 적을 것이다."
 					},
 					{
 						"kind": "p",
@@ -66599,6 +66788,74 @@
 						"kind": "p",
 						"html": "The diarist writes <i>friend</i>. He leaves out the pause.",
 						"ko": "기거주는 ‘벗’이라고 적는다. 머뭇거린 대목은 빼고."
+					},
+					{
+						"kind": "scene",
+						"label": "The Itch",
+						"ko": "근질거림"
+					},
+					{
+						"kind": "p",
+						"html": "After the funeral he cannot sit. The physicians say rest. He rests for nine days, which is a record, and on the tenth he calls for his horse.",
+						"ko": "장례가 끝나자 그는 앉아 있지 못한다. 의원들은 쉬라 한다. 그는 아흐레를 쉰다. 신기록이다. 열흘째 되는 날 말을 불러오라 한다."
+					},
+					{
+						"kind": "p",
+						"html": "He goes on another campaign. It is a small one, a long way off, against an enemy picked because it will lose quickly. Nobody asks what it is for. It is for his temper.",
+						"ko": "그는 또 한 번 원정에 나선다. 작고, 멀고, 빨리 질 만한 적을 골라서다. 무엇을 위한 전쟁이냐고 묻는 이는 없다. 그의 성미를 위한 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "He comes back brighter, with two more kingdoms in the register and no one to tell him what they cost. The chair by the window, where the Minister used to sit to say no, has been moved against the wall. He keeps looking at the place where it was.",
+						"ko": "그는 한결 밝아져 돌아온다. 명부에 나라가 둘 더 올라 있고, 그 값이 얼마였는지 일러 줄 사람은 없다. 대신이 아니라고 말하려 앉던 창가 의자는 벽 쪽으로 옮겨졌다. 그는 의자가 있던 자리를 자꾸 쳐다본다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"이상한 게 뭔지 아나, 무기? 기분이 나아졌어.",
+							"그게 곤란한 점이지. 이제 생각을 할 수 있거든.",
+							"고려."
+						],
+						"en": [
+							"Do you know the strange part, Wuji? I feel better.",
+							"That is the inconvenient part. Now I can think.",
+							"Goryeo."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#2b2b33",
+						"lines": [
+							"폐하. 대신께서 말씀하시길—"
+						],
+						"en": [
+							"Majesty. The Minister said—"
+						],
+						"person": "zhangsunwuji"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"대신은 죽었네."
+						],
+						"en": [
+							"The Minister is dead."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#2b2b33",
+						"lines": [
+							"그러하옵니다, 폐하. 그래서 누군가는 말해야 한다고 생각했사옵니다."
+						],
+						"en": [
+							"Yes, Majesty. That is why I thought somebody ought to say it."
+						],
+						"person": "zhangsunwuji"
 					},
 					{
 						"kind": "scene",
@@ -66959,6 +67216,164 @@
 						"kind": "p",
 						"html": "The bell sits on its floor. Six months on, at the far end of the peninsula, another country comes to ask the emperor for something. It has less to trade.",
 						"ko": "종은 바닥에 앉아 있다. 여섯 달 뒤, 반도의 반대쪽 끝에서 또 한 나라가 황제에게 뭔가를 청하러 온다. 내놓을 것은 더 적다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Stone",
+						"ko": "비석"
+					},
+					{
+						"kind": "p",
+						"html": "Before that envoy arrives there is a summer, and the emperor spends it badly.",
+						"ko": "그 사신이 오기 전에 여름이 하나 있고, 황제는 그 여름을 잘못 쓴다."
+					},
+					{
+						"kind": "p",
+						"html": "He wrote the Minister’s epitaph himself, in his own hand, and wept at the burial in front of the whole court. It is the sort of thing he does well. Then the crown prince’s plot comes out. Two of the men the Minister once spoke for are in it, and somebody puts a small bundle on the table.",
+						"ko": "그는 대신의 비문을 손수 쓰고, 장례에서 온 조정 앞에 눈물을 흘렸다. 그가 잘하는 종류의 일이다. 그러다 태자의 음모가 드러난다. 대신이 한때 천거한 사람 둘이 거기에 끼어 있고, 누군가 작은 보퉁이를 탁자에 놓는다."
+					},
+					{
+						"kind": "p",
+						"html": "It is the Minister’s drafts. Every no he ever said to the emperor, copied out clean and left with the Historian to keep.",
+						"ko": "대신의 초고다. 그가 황제에게 올린 모든 ‘아니 되옵니다’를 깨끗이 베껴 사관에게 맡겨 둔 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"사본을 남겼어.",
+							"스무 해 동안 아니 된다 해 놓고, 사본을 남겼어. 내 손자들이 그의 용기를 읽게 하려고."
+						],
+						"en": [
+							"He kept copies.",
+							"Twenty years of no, and he kept copies, so my grandchildren would read how brave he was."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8c7a5b",
+						"lines": [
+							"기록에 있습니다, 폐하. 날짜도 있습니다."
+						],
+						"en": [
+							"They are in the record, Majesty. They are dated."
+						],
+						"person": "chusuiliang"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"그는 짐을 제 관객으로 만들었다."
+						],
+						"en": [
+							"He made me his audience."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "p",
+						"html": "It is possible to be told no for twenty years and hear only that you were being told.",
+						"ko": "스무 해 동안 아니라는 말을 듣고도, 들은 것이라곤 말을 듣고 있었다는 사실뿐일 수 있다."
+					},
+					{
+						"kind": "p",
+						"html": "The stone is the best limestone in the capital, set up in the spring and still bright. He has it pulled down. Nobody stops him; there is nobody left whose job that is. It takes four blows. The Historian, who has come, as he always comes, writes down the number.",
+						"ko": "비석은 수도에서 가장 좋은 석회암이다. 봄에 세웠고 아직 빛이 난다. 그는 그것을 끌어내리게 한다. 아무도 말리지 않는다. 말리는 것이 일인 사람이 이제 없다. 네 번 내리쳐야 한다. 늘 그렇듯 따라온 사관이 그 횟수를 적는다."
+					},
+					{
+						"kind": "p",
+						"html": "The same afternoon, the betrothal of the emperor’s daughter to the Minister’s son is cancelled by edict. The ink dries before the dust settles.",
+						"ko": "같은 날 오후, 황제의 딸과 대신의 아들의 혼약이 칙령으로 파기된다. 먼지가 가라앉기 전에 먹이 마른다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Book",
+						"ko": "실록"
+					},
+					{
+						"kind": "p",
+						"html": "He cannot have the diary. There is another book, the one made from it, and the man who keeps that one is not a historian.",
+						"ko": "일기는 가질 수 없다. 그것에서 만들어진 다른 책이 있고, 그 책을 쥔 사람은 사관이 아니다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"재상. 짐의 치세 기록. 지금."
+						],
+						"en": [
+							"Chancellor. The records of my reign. Now."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The Chancellor",
+						"chip": "#8a7a5b",
+						"lines": [
+							"짧은 것이옵니까, 긴 것이옵니까, 폐하? 긴 것은 한 해를 읽으셔야 하옵니다."
+						],
+						"en": [
+							"The short one, Majesty, or the long? The long one is a year’s reading."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"일어난 일을 말하는 것."
+						],
+						"en": [
+							"The one that says what happened."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "p",
+						"html": "He reads standing. He reads the first years quickly and the sixth year slowly. At the north gate he stops.",
+						"ko": "그는 선 채로 읽는다. 첫 몇 해는 빠르게, 여섯째 해는 천천히. 북문에서 멈춘다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"“문에서 거사하였다.” 거사했다.",
+							"주공은 집안을 바로 세우려 형제를 죽였고, 아무도 주공을 흐릿하게 쓰지 않았다. 내 것은 왜 웅얼거려야 하는가?"
+						],
+						"en": [
+							"“Acted at the gate.” Acted.",
+							"The Duke of Zhou killed his brothers to steady his house, and no historian fogged the Duke of Zhou. Why must mine mumble?"
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The Chancellor",
+						"chip": "#8a7a5b",
+						"lines": [
+							"사관들이 조심스러웠던 것이옵니다, 폐하."
+						],
+						"en": [
+							"The historians were being delicate, Majesty."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"그럼 분명하게 하라 이르게. 무슨 일이 있었고 왜 그랬는지, 똑바로 쓰라고."
+						],
+						"en": [
+							"Then tell them to be clear. Write plainly what was done, and why."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "p",
+						"html": "The Chancellor goes away and does it. The history that comes back is much clearer. It is also considerably shorter on the brothers.",
+						"ko": "재상이 물러가 그대로 한다. 돌아온 역사는 훨씬 분명하다. 형제들에 대해서는 눈에 띄게 짧아져 있기도 하다."
 					},
 					{
 						"kind": "scene",
@@ -74298,6 +74713,16 @@
 						"kind": "p",
 						"html": "Nobody does. That was the whole trouble.",
 						"ko": "아무도 말하지 않는다. 처음부터 그게 문제였다."
+					},
+					{
+						"kind": "p",
+						"html": "It is the last battle the Second Emperor will ever fight in person. He is forty-seven, and his body has begun to keep its own accounts.",
+						"ko": "둘째 황제가 직접 치르는 마지막 전투다. 그의 나이 마흔일곱, 몸이 제 나름의 장부를 쓰기 시작했다."
+					},
+					{
+						"kind": "p",
+						"html": "At the first post station with a clerk in it, he sends for masons and orders the old minister’s stone set upright again.",
+						"ko": "서리가 있는 첫 역참에서 그는 석공을 불러 늙은 대신의 비석을 다시 세우라 명한다."
 					},
 					{
 						"kind": "map",
@@ -119922,6 +120347,81 @@
 					},
 					{
 						"kind": "scene",
+						"label": "Three Hundred Thousand",
+						"ko": "삼십만"
+					},
+					{
+						"kind": "p",
+						"html": "The Second Emperor never rides to war again. The winter on the road home gets into him, and a sore on his back that will not close does the rest. The physicians have pills. He takes the pills, and he takes his wars to the map.",
+						"ko": "둘째 황제는 다시는 전장에 나가지 않는다. 귀로의 겨울이 몸속으로 스며들었고, 아물지 않는 등의 종기가 나머지를 한다. 의원들에게는 환약이 있다. 그는 환약을 삼키고, 전쟁을 지도로 가져간다."
+					},
+					{
+						"kind": "p",
+						"html": "In the north his generals break the Xueyantuo while he goes as far as Lingzhou to watch the chiefs kneel. In the east a long thin war of boats and torches crosses the Liao for two summers and burns Goguryeo’s harvests, because wearing a country down is cheaper than a wall. In the west the Red Dragon is eating oases. He directs all of it from a bed, with a brush.",
+						"ko": "북쪽에서는 장수들이 설연타를 꺾고, 그는 영주까지만 나가 족장들이 무릎 꿇는 것을 본다. 동쪽에서는 배와 횃불의 길고 가는 전쟁이 두 여름 동안 요하를 건너 고구려의 수확을 태운다. 나라를 닳게 하는 편이 성벽보다 싸기 때문이다. 서쪽에서는 홍룡이 오아시스를 먹어 치운다. 그는 이 모두를 침상에서, 붓으로 지휘한다."
+					},
+					{
+						"kind": "p",
+						"html": "But he wants the big one. He wants the one the wall refused him.",
+						"ko": "그러나 그는 큰 것을 원한다. 성벽이 그에게 내주지 않은 바로 그 한 번을."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"삼십만. 배를 띄울 수 있는 강이란 강마다 배를. 한 번의 원정으로 고려를 끝낸다."
+						],
+						"en": [
+							"Three hundred thousand men. Ships on every river that will float one. One campaign, and Goryeo is finished."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "The Chancellor",
+						"chip": "#8a7a5b",
+						"lines": [
+							"폐하, 배를 짤 목재는 검남의 산악에서 나오는데, 산사람들이 도끼를 다른 용도로 들었사옵니다. 들고일어났사옵니다."
+						],
+						"en": [
+							"Majesty, the timber comes out of the hill country in Jiannan, and the hill people have taken up their axes for other purposes. They are rising."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"그럼 군사를 보내 베게 해. 군사도 나무는 벤다."
+						],
+						"en": [
+							"Then send soldiers to cut. Soldiers can fell trees."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#b8935a",
+						"lines": [
+							"아바마마. 걸상 없이는 서 계시지도 못하십니다."
+						],
+						"en": [
+							"Father. You cannot stand without the stool."
+						],
+						"person": "gaozong"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#c97a2e",
+						"lines": [
+							"서 있는 게 아니다. 지휘하는 거다."
+						],
+						"en": [
+							"I am not standing. I am conducting."
+						],
+						"person": "taizong"
+					},
+					{
+						"kind": "scene",
 						"label": "Dying in Front",
 						"ko": "취미궁"
 					},
@@ -120053,6 +120553,11 @@
 						"kind": "p",
 						"html": "The will is long on mourning and short on everything else, except one line, which the new emperor reads twice. The war in Liaodong is to stop.",
 						"ko": "유조는 상례에 대해서는 길고 나머지에 대해서는 짧다. 딱 한 줄만 빼고. 새 황제는 그 줄을 두 번 읽는다. 요동의 전쟁을 그만두라는 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "The three hundred thousand are never called. In Jiannan the axes stop. The hulls already in the water drift where the river takes them, and nobody in the new reign wants to be the man who finishes them.",
+						"ko": "삼십만은 끝내 부름받지 않는다. 검남에서는 도끼가 멎는다. 이미 물에 뜬 선체들은 강이 가는 대로 떠내려가고, 새 치세의 누구도 그것을 마무리하는 사람이 되고 싶어 하지 않는다."
 					},
 					{
 						"kind": "p",

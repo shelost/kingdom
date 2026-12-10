@@ -139,3 +139,38 @@ icons in the server-rendered HTML of 28 pages were checked against that list; no
    contents, the side panels). Turning each into an overlay or a transform is a design change per
    panel.
 6. **Quotes, Parallel, Dashboard, Grade and Widgets** still load the whole script (2.2 to 2.6 MB).
+
+## The 3D sweep of 2026-12-09
+
+Measured in headless Chrome on the Metal GPU (`scripts/cdp-profile.mjs`, read with
+`scripts/cpuprofile-top.mjs`), on the dev server. Nothing drawn changed: geometry was hashed
+byte for byte before and after, and pixel outputs compared against the old code, except where
+noted.
+
+| Change | Before | After |
+|---|---|---|
+| River channel raster (`channelRaster`, worldRelief.ts), paid the first time any page paints the relief: `/map`, and `/stage`, which paints it behind the halls | ~55 s on the main thread (91 s under the profiler); `/map` froze for 11 s | 40 ms. **Not byte-identical:** 10 of ~50,000 water samples differ by one step in 256 (the canvas blur's rounding on a clipped layer) |
+| Twelve Passes' rings projected once per field (`raiseMythPeaks`) | 2.2 s | 0.32 s |
+| `/map` effects on opening, all of the above | 110 s | 6.2 s; frames a steady 16.7 ms |
+| Shaders compiled side by side before a site's first frame (`Post.warm`) | crowns hall: 1.6 s waiting on programs, smooth 4.8 s after the build, worst frame 233 ms; Moon Palace: 7.2 s, worst frame 2.9 s | crowns 0.72 s (+0.15 s up front), smooth 2.1 s sooner, worst frame 100 ms; attire hall 1.07 s → 0.49 s; Moon Palace 0.32 s, worst frame 1.45 s |
+| Figure fitting and body cuts without throwaway arrays; normal maps with neighbours worked out once (`attire.ts`, `attireBody.ts`, `relicSurface.ts`) | Node profile of the attire hall: `sections` 1.6 s, `normalFromHeight` 0.53 s | 1.2 s and 0.23 s. In Chrome the whole hall's build (≈10 s) moved within noise |
+
+A cold first visit compiles shaders far slower: the first crowns-hall run of the day spent 19.8 s
+on programs. The warm-up helps most there, but that case could not be timed twice.
+
+### Found and left alone
+
+- **The crowns hall draws ~9,300 meshes, up to three times a frame** (scene, transmission, AO):
+  83 to 133 ms a frame at 1400×813, all of it the CPU submitting draws. Merging each exhibit's
+  static parts per material, as the attire hall's `fuse()` does, is the fix, but it is not an
+  identical change as it stands: windy pieces carry an object-space `sway` that would have to be
+  turned with them, the basket's flowers move, and transparent parts would sort differently.
+- **`seaAtMouths` (cosmosLayer.ts), 0.7 to 1.5 s:** the cost is the GPU finishing the land mask's
+  drawing on its first read, not the number of reads; reading the mask once or per mouth was no
+  faster.
+- **The Baekje tiles' height paint (relicBaekjeTiles.ts), ~1.8 s in the crowns hall:** a canvas blur
+  over many shapes. Blurring once instead would change the pixels.
+- **`reliefPaint`'s per-pixel loop:** hoisting the image arrays gave identical pixels and no
+  measurable time; not landed.
+- **The crow-cap normal map per figure** (brain: long runs and known leaks) still waits for the
+  author's OK.
