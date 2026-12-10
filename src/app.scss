@@ -3,6 +3,15 @@ A museum register: warm paper and warm charcoal, light serif display, quiet grot
 hairlines instead of boxes, small radii, almost no shadow. */
 
 :root {
+	/*
+	 * The Mythical layer's signature gold (Heewon, 2026-12-10: "clear and identifying"): a beaten-gold foil,
+	 * bright at the top-left and deep at the bottom-right with a fine diagonal sheen, a dark-gold edge.
+	 * Only myth wears it: the gold pills, the gods' borders, the summits' caps, the holy marks.
+	 */
+	--myth-foil: linear-gradient(135deg, #fff1b8 0%, #f6cf62 22%, #d9a232 48%, #f2c64e 66%, #b8841c 100%);
+	--myth-foil-hot: linear-gradient(135deg, #fff9d8 0%, #ffe38a 24%, #efbb44 50%, #ffd966 70%, #cf9a2a 100%);
+	--myth-edge: rgb(94 58 0 / 0.75);
+	--myth-glow: 0 0 6px rgb(255 214 102 / 0.65);
 	color-scheme: dark;
 	/* Corners — chrome a touch more open (macOS/Ovid); pills stay round. */
 	--radius: 4px;

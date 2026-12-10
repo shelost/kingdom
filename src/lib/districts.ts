@@ -90,6 +90,15 @@ const seeds = DISTRICTS.map((d) => {
 const live = (year: number) => year >= STORY_SPAN.from - 10 && year <= STORY_SPAN.to;
 
 /** The divisions standing in `year`, only in the story's years. */
+/** The colours of the five directions, one for each bu of Goguryeo (the Inner yellow, North black, East blue, West white, South red). */
+const BU_COLOR: Record<string, string> = { 'gg-nae': '#d9b53a', 'gg-buk': '#34363f', 'gg-dong': '#3a78b8', 'gg-seo': '#ece6d6', 'gg-nam': '#c0453a' };
+
+/** Grounds Silla grew into, tinted inside Silla: the Gaya lands from 532, the Han basin from 553. A reading. */
+const SILLA_ZONES: { id: string; from: number; color: string; ring: [number, number][] }[] = [
+	{ id: 'gaya', from: 532, color: '#b8742c', ring: [[128.0, 35.0], [128.55, 34.9], [129.1, 35.1], [129.1, 35.5], [128.85, 35.8], [128.4, 36.05], [127.95, 36.0], [127.7, 35.6]] },
+	{ id: 'han', from: 553, color: '#3a8fc0', ring: [[126.6, 37.0], [127.5, 36.9], [128.05, 37.3], [127.9, 37.95], [127.3, 38.05], [126.7, 37.8]] }
+];
+
 export function districtsAt(year: number): (District & { x: number; y: number })[] {
 	if (!live(year)) return [];
 	return seeds.filter(({ d }) => year <= d.until).map(({ d, x, y }) => ({ ...d, x, y }));
@@ -110,8 +119,91 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 		if (!all) land.set(p, (all = new Path2D()));
 		all.addPath(path(site.d));
 	});
+	/*
+	 * Goguryeo's five bu as real zones (Heewon, 2026-12-10: "the actual jurisdictions of the five
+	 * commanderies"): the land split into the cells nearest each bu's seat, each tinted in its bu's colour
+	 * of the five directions (the Inner yellow, the North black, the East blue, the West white, the South
+	 * red) and edged with a thin line. The cells are a reading: the record names the five bu and their
+	 * lineages, not their borders.
+	 */
+	const bu = seeds.filter(({ d }) => d.polity === 'goguryeo' && !d.clan && year <= d.until);
+	const goguryeoLand = land.get('goguryeo');
+	if (goguryeoLand && bu.length > 1) {
+		const BIG = 1e5;
+		bu.forEach((me, i) => {
+			let poly: [number, number][] = [[me.x - BIG, me.y - BIG], [me.x + BIG, me.y - BIG], [me.x + BIG, me.y + BIG], [me.x - BIG, me.y + BIG]];
+			for (const other of bu) {
+				if (other === me) continue;
+				/* the half-plane nearer to me than to the other seat */
+				const mx = (me.x + other.x) / 2;
+				const my = (me.y + other.y) / 2;
+				const nx = other.x - me.x;
+				const ny = other.y - me.y;
+				const side = (p: [number, number]) => (p[0] - mx) * nx + (p[1] - my) * ny;
+				const out: [number, number][] = [];
+				poly.forEach((a, k) => {
+					const b = poly[(k + 1) % poly.length];
+					const sa = side(a);
+					const sb = side(b);
+					if (sa <= 0) out.push(a);
+					if (sa <= 0 !== sb <= 0) {
+						const t = sa / (sa - sb);
+						out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+					}
+				});
+				poly = out;
+				if (!poly.length) break;
+			}
+			if (poly.length < 3) return;
+			const cell = new Path2D();
+			poly.forEach(([px, py], k) => (k ? cell.lineTo(px, py) : cell.moveTo(px, py)));
+			cell.closePath();
+			ctx.save();
+			ctx.clip(goguryeoLand);
+			ctx.globalAlpha = light ? 0.3 : 0.26;
+			ctx.fillStyle = BU_COLOR[me.d.id] ?? '#c9a24a';
+			ctx.fill(cell);
+			ctx.globalAlpha = light ? 0.55 : 0.6;
+			ctx.strokeStyle = light ? '#3a2410' : '#f1e3c4';
+			ctx.lineWidth = Math.max(1.2, me.r * 0.012);
+			ctx.setLineDash([me.r * 0.05, me.r * 0.03]);
+			ctx.stroke(cell);
+			ctx.restore();
+		});
+	}
+	/*
+	 * Silla's two grown grounds, shown as tinted sections inside Silla with no label (Heewon, 2026-12-10):
+	 * the old Gaya lands Silla took in 532-562 (the Nakdong's west bank and the Gimhae coast), and the Han
+	 * river basin Jinheung won in 553. Both are still Silla; the sections only part them from its old core.
+	 * Outlines are a reading, not a survey.
+	 */
+	const sillaLand = land.get('silla');
+	if (sillaLand) {
+		for (const z of SILLA_ZONES) {
+			if (year < z.from) continue;
+			const ring = new Path2D();
+			z.ring.forEach(([lo, la], k) => {
+				const [px, py] = project(lo, la);
+				if (k) ring.lineTo(px, py);
+				else ring.moveTo(px, py);
+			});
+			ring.closePath();
+			ctx.save();
+			ctx.clip(sillaLand);
+			ctx.globalAlpha = light ? 0.3 : 0.28;
+			ctx.fillStyle = z.color;
+			ctx.fill(ring);
+			ctx.globalAlpha = light ? 0.5 : 0.55;
+			ctx.strokeStyle = z.color;
+			ctx.lineWidth = 2.2;
+			ctx.setLineDash([7, 5]);
+			ctx.stroke(ring);
+			ctx.restore();
+		}
+	}
 	const turn = new Map<string, number>();
 	for (const { d, x, y, r } of seeds) {
+		if (d.polity === 'goguryeo' && !d.clan && bu.length > 1) continue;
 		if (year > d.until) continue;
 		const clip = land.get(d.polity);
 		if (!clip) continue;

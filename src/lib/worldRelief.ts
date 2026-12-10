@@ -333,13 +333,14 @@ function westEase(x: number): number {
 }
 
 /**
- * Jeju is one broad shield volcano: Halla climbs some 1,950 m over 15 km of gentle slope. At the
- * map's ~15× height a lone cone like that becomes a spike, where a range of the same height still
- * reads as mountains, so over the island its height is drawn at two-fifths (~6×):
- * a wide dome with the summit on top. Sheet box of the island (base, unwarped), eased to nothing at its rim.
+ * Jeju is one broad shield volcano: Halla climbs 1,947 m over 15 km of gentle slope, and it is the
+ * highest mountain in South Korea (Jirisan's Cheonwangbong is 1,915 m). It was drawn at two-thirds of
+ * its height so a lone cone would not become a spike; Heewon asked, 2026-12-10, for the true order of
+ * heights ("isn't Halla the tallest mountain in South Korea? the topography does not reflect that"), so
+ * the island now stands at full height. Sheet box of the island (base, unwarped), eased to nothing at its rim.
  */
 const JEJU = { x: 289, y: 748, rx: 24, ry: 19 };
-const JEJU_HEIGHT = 0.65;
+const JEJU_HEIGHT = 1;
 function jejuShield(fx: number, fy: number): number {
 	const e = ((fx - JEJU.x) / JEJU.rx) ** 2 + ((fy - JEJU.y) / JEJU.ry) ** 2;
 	if (e >= 1) return 1;
@@ -1001,7 +1002,7 @@ export function reliefFor(
 	/** The frame whose vertical scale the heights take; the field's own by default. */
 	vertScope: CosmosScope = scope
 ): ReliefField {
-	const key = `r26|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
+	const key = `r27|${projectionVer()}|${scope}|${vertScope}|${layout}|${cosmosSplitOf().toFixed(1)}|${d.land.length}|${dem.fine ? 1 : 0}${dem.detail ? 'd' : ''}`;
 	const hit = fields.get(key);
 	if (hit) return hit;
 	if (fields.size > 8) fields.clear();

@@ -2049,6 +2049,9 @@ export interface CosmosPaint {
  * Samhan one red, civilization washes — no myth fringe.
  * Cosmos: both discs, Ten Peoples ring, rivers, hells, path dots, myth fringe.
  */
+/** How much of the nations' colour lies over the land's own colours (see the draw of the nations' layer). */
+const NATION_OVERLAY = 0.62;
+
 export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPaint): boolean {
 	const {
 		year,
@@ -2469,8 +2472,15 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ec.globalCompositeOperation = 'destination-in';
 		ec.drawImage(mask, 0, 0);
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
-		ctx.globalAlpha = 1;
+		/*
+		 * The nations' colours are an overlay, not the ground (Heewon, 2026-12-10: "place the nation colors
+		 * as an overlay or slightly secondary so that we can actually see more of the geography colors,
+		 * white mountains, green plains, brown ground"). Where the land's own relief or cover is drawn, the
+		 * colours lie over it at about two-thirds; with both off they stand at full strength as before.
+		 */
+		ctx.globalAlpha = everySite && (elevation || nature) ? NATION_OVERLAY : 1;
 		ctx.drawImage(edge, 0, 0);
+		ctx.globalAlpha = 1;
 		/** The Khitan and the Malgal: no border, a soft wash of their own colour on the land no kingdom paints. */
 		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, campsWalk });
 		else if (!everySite) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, realmsOnly: true });

@@ -89,7 +89,7 @@
 	 * a depth test), and is the figure's own, freed with it.
 	 */
 	const outlineMat = new THREE.ShaderMaterial({
-		uniforms: { width: { value: 0.0016 }, push: { value: 0.006 } },
+		uniforms: { width: { value: 0.0024 }, push: { value: 0.006 } },
 		vertexShader: /* glsl */ `
 			uniform float width;
 			uniform float push;
@@ -104,7 +104,8 @@
 				gl_Position = projectionMatrix * mv;
 			}
 		`,
-		fragmentShader: /* glsl */ `void main() { gl_FragColor = vec4(0.02, 0.015, 0.01, 1.0); }`,
+		/* gold, not black (Heewon, 2026-12-10: a golden border so the gods are more visible) */
+		fragmentShader: /* glsl */ `void main() { gl_FragColor = vec4(0.98, 0.78, 0.26, 1.0); }`,
 		side: THREE.BackSide,
 		transparent: true
 	});
@@ -144,6 +145,11 @@
 			mesh.add(shell);
 		}
 	}
+
+	/** How much of a god shows through its glass body. */
+	const GLASS = 0.58;
+	/** A god floats this share of its height above the ground, and bobs a little. */
+	const FLOAT = 0.12;
 
 	/** `box`: the figure as made, before its effects, in its own frame; a click is tested against it. */
 	type Built = { id: string; group: THREE.Group; en: string; ko: string; tall: number; lit: boolean; box: THREE.Box3 };
@@ -194,10 +200,17 @@
 					o.renderOrder = Math.max(o.renderOrder, 5);
 					const mesh = o as THREE.Mesh;
 					if (!mesh.material) return;
+					/* glass (Heewon, 2026-12-10): the figure is see-through, a faint gold in its glass, so the land shows through it and the gold border reads */
 					const own = (m: THREE.Material) => {
 						if (m.transparent) return m;
-						const c = m.clone();
+						const c = m.clone() as THREE.MeshStandardMaterial;
 						c.transparent = true;
+						c.opacity = GLASS;
+						c.depthWrite = false;
+						if (c.emissive) {
+							c.emissive.lerp(new THREE.Color('#c99a2a'), 0.35);
+							c.emissiveIntensity = Math.max(c.emissiveIntensity ?? 0, 0.25);
+						}
 						c.userData.godOwn = true;
 						return c;
 					};
@@ -226,7 +239,7 @@
 				if (!s) return null;
 				const tall = height * (s.scale ?? 1);
 				const k = tall / b.tall;
-				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * 1.04, s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1, quiet: !!s.quiet };
+				return { ...b, name: ko ? b.ko : b.en, at: s.at, fly: !!s.fly, k, head: [s.at[0], s.at[1] + tall * (1.04 + FLOAT), s.at[2]] as Vec3, wiki: wikiOf(b.id), big: (s.scale ?? 1) > 1, quiet: !!s.quiet };
 			})
 			.filter((p) => p !== null)
 	);
@@ -236,7 +249,7 @@
 	 * the map draws on demand, so ask for a frame on the map's shared beat while any are shown.
 	 */
 	let drift = $state(0);
-	const moves = $derived(placed.some((p) => p.lit || p.fly));
+	const moves = $derived(placed.length > 0);
 	const beat = ambientBeat();
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	useTask(
@@ -339,7 +352,7 @@
 	/** A phase of its own for each god, so the floating ones do not bob together. */
 	const phase = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0);
 	const bob = (p: { at: Vec3; fly: boolean; id: string }): Vec3 =>
-		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + phase(p.id)) * height * 0.09, p.at[2]] : p.at;
+		p.fly ? [p.at[0], p.at[1] + Math.sin(drift * 0.9 + phase(p.id)) * height * 0.09, p.at[2]] : [p.at[0], p.at[1] + height * FLOAT + Math.sin(drift * 0.8 + phase(p.id)) * height * 0.025, p.at[2]];
 </script>
 
 {#each placed as p (p.id)}
@@ -360,12 +373,12 @@
 		white-space: nowrap;
 		padding: 0.12em 0.6em 0.16em;
 		border-radius: 999px;
-		background: linear-gradient(#f4cf6a, #d9a53a);
+		background: var(--myth-foil);
 		color: #120c02;
 		font-style: normal;
 		font-weight: 650;
 		letter-spacing: 0.01em;
-		box-shadow: 0 0 0 1px rgb(60 38 0 / 0.55), 0 1px 4px rgb(0 0 0 / 0.45);
+		box-shadow: 0 0 0 1px var(--myth-edge), inset 0 1px 0 rgb(255 255 255 / 0.55), var(--myth-glow), 0 1px 4px rgb(0 0 0 / 0.45);
 		&.big {
 			font-weight: 750;
 		}

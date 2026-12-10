@@ -160,16 +160,24 @@ function iron(): Feature {
 		[0.0, -0.46, 0.26, 19]
 	];
 	for (const [x, z, r, s] of cluster) rocks.push(rock(r, x, z, s, IRON, RUST, { veined: 0.35, squash: 0.8, y: r * 0.3 }));
-	/* iron bars standing out of the rock, like crystals, fanned and leaning */
+	/*
+	 * Giant iron bars stuck in the ground (Heewon, 2026-12-10: exaggerate so we can literally see giant
+	 * iron bars): a ring of tall, thick bars driven into the rock at every lean, a few near upright like
+	 * stakes, each bright steel with a lit edge. Far larger than the ore and the smiths, so the sign reads
+	 * from far off. Every iron site uses this one model, so they read as one family.
+	 */
 	const rnd = rng(41);
-	const heart = new THREE.Vector3(0, 0.3, 0);
-	for (let i = 0; i < 9; i++) {
-		const a = (i / 9) * Math.PI * 2 + rnd() * 0.5;
-		const tilt = 0.28 + rnd() * 0.75;
+	const heart = new THREE.Vector3(0, 0.2, 0);
+	for (let i = 0; i < 16; i++) {
+		const a = (i / 16) * Math.PI * 2 + rnd() * 0.4;
+		const stake = i % 4 === 0;
+		const tilt = stake ? 0.06 + rnd() * 0.12 : 0.32 + rnd() * 0.8;
 		const dir = new THREE.Vector3(Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a));
-		const len = 0.62 + rnd() * 0.38;
-		const from = heart.clone().add(new THREE.Vector3(Math.cos(a) * 0.12, 0, Math.sin(a) * 0.12));
-		metal.push(bar(len, 0.1 + rnd() * 0.04, 0.085, from, dir, mixHex(STEEL, '#cfd6dd', rnd() * 0.5), rnd() * 3));
+		const len = stake ? 1.5 + rnd() * 0.7 : 0.95 + rnd() * 0.6;
+		const ring = stake ? 0.34 + rnd() * 0.12 : 0.1 + rnd() * 0.1;
+		const from = heart.clone().add(new THREE.Vector3(Math.cos(a) * ring, 0, Math.sin(a) * ring));
+		const thick = stake ? 0.2 : 0.14 + rnd() * 0.06;
+		metal.push(bar(len, thick, thick * 0.82, from, dir, mixHex(STEEL, '#e3e9ef', rnd() * 0.55), rnd() * 3));
 	}
 	/* a neat stack of ingots at the foot (cheoljeong), crossed course on course */
 	for (let k = 0; k < 3; k++)

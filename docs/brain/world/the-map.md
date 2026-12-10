@@ -232,6 +232,21 @@ CANON: "proper hover effects for all hoverable elements and the mouse cursor tra
 
 INVENTION: the bands' training ground has a miniature at the heart of Namsan, south of Gyeongju (`hwarang_yard` in `minis.ts`): a packed-earth court walled in vermilion, the gate on the south, five banners in the bands' colours, archery butts and a master's pavilion. The hwarang are real (Samguk Sagi); the yard and its place are the chronicle's own, and the piece says so.
 
+## People, gods, zones and iron: the second pass (Heewon, 2026-12-10)
+
+- **Mount Halla is the tallest in South Korea** (RECORD: 1,947 m, above Jirisan's 1,915 m). The relief draws Jeju's shield at its full height (`JEJU_HEIGHT = 1`, no longer 65%), so Halla stands above Cheonwangbong. The relief cache key moved to `r27`.
+- **The crowd** (CANON): figures are about half their old height, move in small arcing hops with a squash on landing, and stand on dry land only (a coast margin of a figure's width; the old test let them wade). No ring round the capitals: a figure whose spot falls in a city's or site's footprint is left out and the crowd thins toward the model, so no 3D model is covered. About 14% of a realm's town people stand on its roads, strung along the minimum spanning tree of its centres (INVENTION as routes: the real roads followed the valleys). The close relief now writes depth in a colourless pass, so people and trees behind a ridge are hidden by it.
+- **The gods** are smaller and sized to the land, float a little above the ground and bob, and are glass: see-through, a faint gold in the body, a gold outline in place of the old black one.
+- **Myth gold** (CANON): one signature foil, `--myth-foil` in `app.scss` (a diagonal beaten-gold gradient with a dark-gold edge and a soft glow), worn by the gold pills (names, gods, holy sites), the gods' borders and the holy summits' caps. Nothing else on the map is gold-foiled.
+- **Woods** are stands: each instance is a clump of five or six trees grown together, far fewer instances, one dark canopy with a ragged top.
+- **Nations are an overlay** (CANON): with Elevation or Natural on, the nation colours lie over the land at 62% so white peaks, green plains and brown ground read through. With both off they stand at full strength.
+- **Goguryeo's five bu** are drawn as zones: the land is cut into the cells nearest each bu's seat, tinted in the colours of the five directions (Inner yellow, North black, East blue, West white, South red) with a dashed edge. RECORD: the five bu and their lineages; INVENTION: the borders between them (the record gives none). Gungnae, Pyongyang, Yodong, Jaeryeong and Chaekseong seat them.
+- **Silla's grown grounds** are tinted sections with no label: the old Gaya lands (from 532, a copper-brown) and the Han basin Jinheung took in 553 (blue). Both stay Silla; the outlines are a reading.
+- **The clan plaques** had vanished because they were opaque and the close relief, a see-through sheet drawn after them with no depth test, painted over them. Their materials are transparent now. Anything solid placed over the 3D relief must join the see-through pass.
+- **Gukdong Great Cave** (국동대혈) is a holy site east of Gungnae. RECORD: the Book of Wei and the Samguk Sagi name a great cave east of the country from which the Suhyeol god was brought out each tenth month for the Dongmaeng feast. INVENTION: the point (126.62°E 41.1°N).
+- **Gaya's iron**: six new iron sources (Mulgeum, Ara Gaya, Bihwa, Daegaya's Goryeong, Sogaya, Miryang), all `approx` or `story` for their exact faces. Every iron site uses one model, now with sixteen tall bars driven into the rock, a few upright like stakes, far bigger than the ore and the smiths.
+- **Boats** are smaller and slower (size 0.032, pace 0.022 of the sheet width).
+
 ## Stats compare (2026-12-09)
 
 CANON: the stats dialog opens on a board of bars, one row of realms per measure. The Korean kingdoms come first and Yamato and Tang last. Bars are scaled to the largest Korean kingdom; Tang runs off the scale with a torn end and how many times over. Every realm shows the same measures, people (estimated) and households: RECORD where the histories give one (Goguryeo 697,000 and Baekje 760,000 at their falls; Tang's registers of 639 and 755; Sui's of 609), otherwise people at five to a household, marked estimate.

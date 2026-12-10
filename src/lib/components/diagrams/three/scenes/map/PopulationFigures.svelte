@@ -3,7 +3,7 @@
 	 * The Population layer: one toy figure for every so many people, standing where they live and walking
 	 * a little, like the townsfolk of an online world (Heewon, 2026-12-09; the old drop from the sky is gone).
 	 *
-	 * Each figure has a home. It stands a while, then walks to a nearby spot and stands again; now and then it
+	 * Each figure has a home. It stands a while, then hops to a nearby spot and stands again; now and then it
 	 * walks toward its town and back out to the fields. Where it may stand is the map's to say (`walkable`):
 	 * its own realm's ground, low and open (the plains and valleys, seldom a ridge), never inside a city,
 	 * a workshop or a resource sign, so the crowds gather round them instead of walking through. A walk is
@@ -58,6 +58,10 @@
 
 	let bodies = $state.raw<THREE.InstancedMesh>();
 	let heads = $state.raw<THREE.InstancedMesh>();
+
+	/** How long a hop is and how high, in figure heights. */
+	const HOP_LEN = 1.3;
+	const HOP_UP = 0.4;
 
 	/** One walker: where it is, where it goes, how long it waits there, which way it faces. */
 	type Walker = { x: number; y: number; z: number; tx: number; ty: number; tz: number; sx: number; sy: number; sz: number; t: number; len: number; wait: number; face: number; home: [number, number] };
@@ -169,12 +173,23 @@
 		for (let i = 0; i < walkers.length; i++) {
 			const w = walkers[i];
 			const moving = w.t < 1;
-			/* a little bob in the step while walking */
-			const bob = moving ? Math.abs(Math.sin(w.t * w.len * (6 / Math.max(size, 1e-9)))) * size * 0.06 : 0;
+			/*
+			 * Hopping from place to place (Heewon, 2026-12-10: "movement slightly more natural, hopping
+			 * around places"): a walk is a run of small arcing hops, each about one figure long, with a
+			 * little squash as it lands. Each figure hops out of step with the next.
+			 */
+			let hop = 0;
+			let squash = 1;
+			if (moving) {
+				const phase = (w.t * w.len) / (size * HOP_LEN) + w.home[0] * 3.7;
+				const p = phase - Math.floor(phase);
+				hop = 4 * p * (1 - p) * size * HOP_UP;
+				squash = p < 0.12 || p > 0.88 ? 0.86 : 1 + 0.06 * Math.sin(p * Math.PI);
+			}
 			e.set(0, w.face, 0);
 			q.setFromEuler(e);
-			sc.setScalar(size);
-			pos.set(w.x, w.y + bob, w.z);
+			sc.set(size * (2 - squash) ** 0.5, size * squash, size * (2 - squash) ** 0.5);
+			pos.set(w.x, w.y + hop, w.z);
 			m.compose(pos, q, sc);
 			b.setMatrixAt(i, m);
 			hd.setMatrixAt(i, m);
@@ -192,8 +207,8 @@
 			const now = performance.now();
 			const dt = Math.min(0.2, (now - last) / 1000);
 			last = now;
-			/* about a figure's height every two seconds: an amble, not a march */
-			const speed = size * 0.5;
+			/* a hop a little under a second: unhurried */
+			const speed = size * 1.3;
 			for (let i = 0; i < walkers.length; i++) {
 				const w = walkers[i];
 				if (w.t < 1) {

@@ -61,12 +61,36 @@
 		t.colorSpace = SRGBColorSpace;
 		return t;
 	}
+	/** The foil of the Mythical layer on the cap: diagonal streaks of bright and deep gold. */
+	function foilTexture(): CanvasTexture {
+		const c = document.createElement('canvas');
+		c.width = c.height = 128;
+		const g = c.getContext('2d')!;
+		const r = g.createLinearGradient(0, 0, 128, 128);
+		r.addColorStop(0, '#fff1b8');
+		r.addColorStop(0.25, '#f6cf62');
+		r.addColorStop(0.5, '#d9a232');
+		r.addColorStop(0.7, '#f2c64e');
+		r.addColorStop(1, '#b8841c');
+		g.fillStyle = r;
+		g.fillRect(0, 0, 128, 128);
+		g.globalAlpha = 0.22;
+		for (let i = -128; i < 256; i += 14) {
+			g.fillStyle = i % 28 === 0 ? '#fff6cf' : '#7a5410';
+			g.fillRect(i, 0, 5, 256);
+			g.rotate(0);
+		}
+		const t = new CanvasTexture(c);
+		t.colorSpace = SRGBColorSpace;
+		return t;
+	}
+	const foil = foilTexture();
 	const tex = glowTexture();
 	const beamTex = beamTexture();
 	/* screen-sized: `size` is a share of the view's height whatever the zoom */
 	const mat = new SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending, sizeAttenuation: false, toneMapped: false });
 	const poolMat = new MeshBasicMaterial({ map: tex, color: '#ffd062', transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending, toneMapped: false, side: DoubleSide });
-	const capMat = new MeshBasicMaterial({ color: '#ffc94a', transparent: true, opacity: 0.96, depthWrite: false, toneMapped: false });
+	const capMat = new MeshBasicMaterial({ map: foil, color: '#ffd45e', transparent: true, opacity: 0.96, depthWrite: false, toneMapped: false });
 	const rimMat = new MeshBasicMaterial({ color: '#fff0b0', transparent: true, opacity: 0.55, depthWrite: false, blending: AdditiveBlending, toneMapped: false });
 	const beamMat = new MeshBasicMaterial({ map: beamTex, transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, side: DoubleSide });
 	/** A half dome, flat underneath, that the summit's rock pokes through. */
@@ -97,6 +121,7 @@
 
 	onDestroy(() => {
 		tex.dispose();
+		foil.dispose();
 		beamTex.dispose();
 		mat.dispose();
 		poolMat.dispose();

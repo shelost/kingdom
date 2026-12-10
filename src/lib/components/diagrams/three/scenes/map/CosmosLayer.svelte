@@ -990,6 +990,12 @@
 			<!-- The cosmos sheet paints Samhan as one colour and its relief sits in front of this grid. On Samhan the kingdom map is drawn over it. -->
 			<!-- The cosmos relief stands taller than this grid, so a depth test hides the sharp paint under the coarse sheet. Draw the paint on top. -->
 			<!-- Lit as the ground under it is: unlit, the close relief read flat from any tilt, the hills shaded only by the paint. -->
+			<!-- Depth only (Heewon, 2026-12-10: people seen through mountains): the close relief paints without a depth test, so its ridges were not in the depth buffer and whatever stood behind one showed through. This pass writes the ridges' depth and no colour, a hair back so things standing on the ground do not fight it. -->
+			{#if insetAlpha > 0.5}
+				<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={2}>
+					<T.MeshBasicMaterial colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
+				</T.Mesh>
+			{/if}
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
 				<!-- the paint already holds the hillshade: a share of it glows on its own, so the light does not shade the hills twice -->
 				<T.MeshLambertMaterial

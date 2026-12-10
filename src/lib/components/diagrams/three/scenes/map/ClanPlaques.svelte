@@ -50,13 +50,14 @@
 		faces.set(key, t);
 		return t;
 	}
-	const rimMat = new THREE.MeshStandardMaterial({ color: '#b8892e', roughness: 0.45, metalness: 0.6 });
+	/* transparent on purpose: the close relief is a see-through sheet drawn without a depth test, so an opaque plaque (drawn first) was painted over and vanished (Heewon, 2026-12-10: where did the clan badges go) */
+	const rimMat = new THREE.MeshStandardMaterial({ color: '#b8892e', roughness: 0.45, metalness: 0.6, transparent: true });
 	const mats = new Map<string, THREE.MeshStandardMaterial>();
 	const faceMat = (hanja: string, color: string) => {
 		const key = `${hanja}|${color}`;
 		let m = mats.get(key);
 		if (!m) {
-			m = new THREE.MeshStandardMaterial({ map: face(hanja, color), roughness: 0.5, metalness: 0.1 });
+			m = new THREE.MeshStandardMaterial({ map: face(hanja, color), roughness: 0.5, metalness: 0.1, transparent: true });
 			mats.set(key, m);
 		}
 		return m;

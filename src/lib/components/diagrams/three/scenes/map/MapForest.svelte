@@ -70,6 +70,21 @@
 		tinted(new THREE.IcosahedronGeometry(0.21, 1).translate(-0.16, 0.48, -0.12), '#ffffff')
 	])!;
 	leafGeo.computeVertexNormals();
+	/**
+	 * Clumps, not single trees (Heewon, 2026-12-10: "group them together to make them more bush or forest
+	 * like so they are not too visually distracting"): each instance is a stand of five or six trees
+	 * growing into one another, so a wood reads as one dark canopy with a ragged top and not as a field of
+	 * lone toys. Far fewer instances draw the same wood.
+	 */
+	const clump = (g: THREE.BufferGeometry, offs: [number, number, number][]) => {
+		const out = mergeGeometries(offs.map(([x, z, k]) => g.clone().scale(k, k * (0.85 + 0.2 * Math.abs(Math.sin(x * 9 + z * 7))), k).translate(x, 0, z)))!;
+		out.computeVertexNormals();
+		return out;
+	};
+	const PINE_STAND: [number, number, number][] = [[0, 0, 1], [0.34, 0.1, 0.8], [-0.32, 0.2, 0.86], [0.06, -0.36, 0.74], [-0.14, -0.08, 0.62], [0.38, -0.26, 0.7]];
+	const LEAF_STAND: [number, number, number][] = [[0, 0, 1], [0.4, 0.14, 0.78], [-0.36, 0.16, 0.84], [0.1, -0.4, 0.72], [-0.18, -0.2, 0.9], [0.34, -0.3, 0.66]];
+	const pineStand = clump(pineGeo, PINE_STAND);
+	const leafStand = clump(leafGeo, LEAF_STAND);
 	const pineMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
 	const leafMat = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, flatShading: true, transparent: true });
 	/** Trees per wood's own count, and more with the wood's area, so a broad forest is not a scatter. */
@@ -81,6 +96,8 @@
 	onDestroy(() => {
 		pineGeo.dispose();
 		leafGeo.dispose();
+		pineStand.dispose();
+		leafStand.dispose();
 		pineMat.dispose();
 		leafMat.dispose();
 	});
@@ -96,8 +113,8 @@
 			let seed = [...w.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483647, 11) || 7;
 			const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 			const share = w.kind === 'pine' ? 0.8 : w.kind === 'broad' ? 0.1 : 0.45;
-			const n = Math.round(w.count * DENSITY + PER_AREA * w.r * w.r);
-			const groves = Math.max(1, Math.round(n / 28));
+			const n = Math.round((w.count * DENSITY + PER_AREA * w.r * w.r) / 4);
+			const groves = Math.max(1, Math.round(n / 9));
 			const centres = Array.from({ length: groves }, () => {
 				const a = rnd() * Math.PI * 2;
 				const d = Math.sqrt(rnd()) * w.r * 0.85;
@@ -213,7 +230,7 @@
 		let b = 0;
 		for (const t of spots) {
 			const [wx, wz] = toMapWorld(t.x, t.y);
-			const h = s * (0.6 + 0.6 * t.r);
+			const h = s * (0.8 + 0.55 * t.r);
 			/* the foot sunk a little, so a tree on a slope stands in it and not on stilts */
 			v.set(wx, g(wx, wz) - h * 0.12, wz);
 			/* winter's oaks and maples stand bare: thinner, greyer crowns */
@@ -245,8 +262,8 @@
 
 <T.Mesh geometry={floorGeo} material={floorMat} renderOrder={4} frustumCulled={false} />
 {#key counts.pine}
-	<T.InstancedMesh bind:ref={pines} args={[pineGeo, pineMat, Math.max(1, counts.pine)]} frustumCulled={false} renderOrder={5} />
+	<T.InstancedMesh bind:ref={pines} args={[pineStand, pineMat, Math.max(1, counts.pine)]} frustumCulled={false} renderOrder={5} />
 {/key}
 {#key counts.leaf}
-	<T.InstancedMesh bind:ref={leaves} args={[leafGeo, leafMat, Math.max(1, counts.leaf)]} frustumCulled={false} renderOrder={5} />
+	<T.InstancedMesh bind:ref={leaves} args={[leafStand, leafMat, Math.max(1, counts.leaf)]} frustumCulled={false} renderOrder={5} />
 {/key}

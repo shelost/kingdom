@@ -256,7 +256,32 @@ export function populationTotal(polity: string, year: number): number | null {
  * detail, only relative.
  */
 const RURAL = 0.3;
-export type FigureSpot = { lon: number; lat: number; polity: string; town: [number, number] };
+export type FigureSpot = { lon: number; lat: number; polity: string; town: [number, number]; road?: boolean };
+/** The share of a realm's town people who are out on the roads between its seats. */
+const ROAD_SHARE = 0.14;
+/** A realm's road links: the minimum spanning tree of its centres (Prim), each a pair of seats. */
+function roadLinks(cs: PopulationCentre[]): [PopulationCentre, PopulationCentre][] {
+	/* a centre standing on another's ground (the same town under two names) is one seat */
+	const seats: PopulationCentre[] = [];
+	for (const c of cs) if (!seats.some((s) => Math.hypot(s.lon - c.lon, s.lat - c.lat) < 0.12)) seats.push(c);
+	if (seats.length < 2) return [];
+	const out: [PopulationCentre, PopulationCentre][] = [];
+	const inTree = new Set<number>([0]);
+	while (inTree.size < seats.length) {
+		let best: [number, number] | null = null;
+		let bd = Infinity;
+		for (const i of inTree)
+			for (let j = 0; j < seats.length; j++) {
+				if (inTree.has(j)) continue;
+				const d = Math.hypot(seats[i].lon - seats[j].lon, seats[i].lat - seats[j].lat);
+				if (d < bd) (bd = d), (best = [i, j]);
+			}
+		if (!best) break;
+		inTree.add(best[1]);
+		out.push([seats[best[0]], seats[best[1]]]);
+	}
+	return out;
+}
 export function populationFigures(
 	year: number,
 	holder: (lon: number, lat: number) => string | null,
@@ -285,9 +310,35 @@ export function populationFigures(
 		const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 		/* a centre for each farmland's people to walk to: the nearest of the realm's own */
 		const nearest = (lon: number, lat: number) => list.reduce((b, x) => (Math.hypot(x.p.lon - lon, x.p.lat - lat) < Math.hypot(b.p.lon - lon, b.p.lat - lat) ? x : b)).p;
+		/*
+		 * The roads (Heewon, 2026-12-10: "where the major routes of travel would be"): a share of every
+		 * realm's people are on the road, strung along the links that join its centres, the way a realm's
+		 * highways ran from its capital out to its provincial seats. The links are the minimum spanning tree
+		 * of the realm's centres, so the capital's roads fan out and no town stands cut off. A reading, not a
+		 * survey: the real roads (Silla's Five Small Capitals' roads, the Gungnae–Pyongyang road, Baekje's
+		 * Sabi–Ungjin road) follow the valleys, and each link here is only the straight line between two seats.
+		 */
+		const onRoad = Math.round(urban * ROAD_SHARE);
+		const links = roadLinks(list.map((x) => x.p));
+		const linkPull = links.map(([a, b]) => (a.weight + b.weight) / Math.max(0.2, Math.hypot(a.lon - b.lon, a.lat - b.lat)));
+		const linkSum = linkPull.reduce((a, b) => a + b, 0);
+		if (links.length && onRoad > 0) {
+			for (let i = 0; i < onRoad; i++) {
+				let r = rnd() * linkSum;
+				let k = 0;
+				while (k < links.length - 1 && (r -= linkPull[k]) > 0) k++;
+				const [a, b] = links[k];
+				const t = rnd();
+				const wob = (rnd() - 0.5) * 0.06;
+				const lon = a.lon + (b.lon - a.lon) * t - (b.lat - a.lat) * wob;
+				const lat = a.lat + (b.lat - a.lat) * t + (b.lon - a.lon) * wob;
+				const home = t < 0.5 ? a : b;
+				figures.push({ lon, lat, polity, town: [home.lon, home.lat], road: true });
+			}
+		}
 		let made = 0;
 		list.forEach(({ p }, k) => {
-			const share = k === list.length - 1 ? urban - made : Math.round((urban * pull(p)) / sum);
+			const share = k === list.length - 1 ? urban - onRoad - made : Math.round(((urban - onRoad) * pull(p)) / sum);
 			/* the greater the town, the closer its people crowd to it */
 			const spread = 0.42 - 0.18 * p.weight;
 			for (let i = 0; i < share; i++) {

@@ -441,7 +441,7 @@
 		 * it shrinks on the ground (growing a little on screen), so the gods do not bury the sites.
 		 */
 		const near = (1 / Math.max(1, kit.zoom.k)) ** 0.8;
-		const height = fitWidth * (scope === 'samhan' ? 0.125 : scope === 'sphere' ? 0.1 : 0.075) * near;
+		const height = fitWidth * (scope === 'samhan' ? 0.075 : scope === 'sphere' ? 0.06 : 0.045) * near;
 		/** Sheet units per world unit (`toMapWorld` is 50 to one). */
 		const sheet = (world: number) => world * 50;
 		const spots: GodSpot[] = [];
@@ -474,7 +474,7 @@
 		/* the mountain's god emerges from its golden top: the figure's feet a little sunk in the summit (Heewon, 2026-12-10) */
 		const top = (lon: number, lat: number): Vec3 => {
 			const [sx, sy] = summitAt(lon, lat);
-			return placed(sx, sy, -h * 0.045);
+			return placed(sx, sy, 0);
 		};
 		put('haemosu', at(126.5, 43.6, 0, 0, h * 2.4), { fly: true });
 		/* the river's father up the Amnok toward its spring on Taebek; his three daughters bathing downstream */
@@ -575,6 +575,8 @@
 		{ id: 'halla', en: 'Mt. Halla', rom: 'Hallasan', ko: '한라산', lon: 126.5331, lat: 33.3617, icon: 'landscape', rank: 2, mountain: true, wiki: 'halla',
 			subs: [{ id: 'baengnokdam', en: 'White Deer Lake', ko: '백록담', lon: 126.5331, lat: 33.3617, wiki: 'halla' }] },
 		{ id: 'ilchulbong', en: 'Sunrise Peak', rom: 'Seongsan Ilchulbong', ko: '성산일출봉', lon: 126.9425, lat: 33.4581, icon: 'wb_twilight', rank: 2, mountain: true, wiki: 'ilchulbong' },
+		/* Goguryeo's holy cave (Heewon, 2026-12-10): the Book of Wei and the Samguk Sagi place it east of the capital, Gungnae; the exact cave is not known, so the point is a reading */
+		{ id: 'gukdong_cave', en: 'Gukdong Great Cave', rom: 'Gukdong Daehyeol', ko: '국동대혈', lon: 126.62, lat: 41.1, icon: 'landscape', rank: 2, wiki: 'gukdong_cave' },
 		{ id: 'momal_fire', en: 'Sacred Flame of Momal', rom: 'Momal Seonghwa', ko: '모말성화', lon: 129.33, lat: 34.4, icon: 'local_fire_department', rank: 1, wiki: 'momal-fire', flame: true }
 	];
 	/** Today's names for the holy places the chronicle calls otherwise (the Modern map's). */
@@ -778,6 +780,7 @@
 		samseonghyeol: { en: 'The three pits from which Go, Yang and Bu rose out of the earth: the founders of Tamna.', ko: '고, 양, 부 세 사람이 솟아났다는 구멍, 탐라의 시조.', sure: 'legend' },
 		halla: { en: 'Jeju’s mountain, with White Deer Lake in its crater; Sulmun, the giant who made the island, is its legend.', ko: '정상에 백록담이 있는 제주의 산. 섬을 만든 설문대의 전설이 있다.', sure: 'legend' },
 		ilchulbong: { en: 'Sunrise Peak: a tuff cone left by an undersea eruption, rising straight from the sea on Jeju’s east shore.', ko: '제주 동쪽 바다에서 곧게 솟은 응회구, 일출봉.', sure: 'standing' },
+		gukdong_cave: { en: 'The great cave east of the capital where Goguryeo brought out the Suhyeol god each tenth month, at the Dongmaeng feast (Book of Wei; Samguk Sagi). Where the cave lay is not known: this is a reading.', ko: '고구려가 매년 10월 동맹 제사에 수신을 맞이해 모신 도읍 동쪽의 큰 굴 (위서·삼국사기). 정확한 위치는 알려져 있지 않다. 이 자리는 하나의 해석이다.', sure: 'approx' },
 		momal_fire: { en: 'The Sacred Flame of Momal, the chronicle’s own place; its rock is invented.', ko: '모말의 성화. 이야기가 만든 장소다.', sure: 'story' }
 	};
 	const hoverCard = $derived.by((): HoverCard | null => {
@@ -1366,11 +1369,24 @@
 	 *   - never inside a built city or holy site (Political/Mythical miniatures), a resource sign or a
 	 *     workshop (Economic), a fort (Military), or a god's feet (Mythical): the crowd stands round them.
 	 */
+	/** A figure's height on the ground (Heewon, 2026-12-10: smaller people). */
+	const peopleSize = $derived(fitWidth * 0.011 * holdK);
+	/** Dry land with room round it: not the water, a river's mouth or a shore a figure's width away (nobody wades). */
+	const dryLand = (wx: number, wz: number): boolean => {
+		const f = field;
+		if (!f) return false;
+		const r = peopleSize * 0.9;
+		for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) {
+			const [sx, sy] = fromMapWorld(wx + dx, wz + dz);
+			if (metresAt(f, sx, sy) < 14) return false;
+		}
+		return true;
+	};
 	const walkable = (polity: string, wx: number, wz: number): number | null =>
 		untrack(() => {
 			const [sx, sy] = fromMapWorld(wx, wz);
 			const m = field ? metresAt(field, sx, sy) : 0;
-			if (m <= 2) return null;
+			if (!dryLand(wx, wz)) return null;
 			if (m > 700 || (m > 350 && Math.random() > 0.12)) return null;
 			const [lon, lat] = cosmosUnbase(...unfishFast(sx, sy));
 			if (polity === 'china' || polity === 'wa') {
@@ -1381,7 +1397,8 @@
 				const [px, py] = project(lon, lat);
 				if (placeHolding(px, py, settled)?.polity !== polity) return null;
 			}
-			for (const f of siteFoot) if (Math.hypot(wx - f.c[0], wz - f.c[1]) < f.r) return null;
+			/* the crowd keeps a figure's width off every city, holy site and miniature, so no model is covered */
+			for (const f of siteFoot) if (Math.hypot(wx - f.c[0], wz - f.c[1]) < f.r + peopleSize * 1.5) return null;
 			const sign = econSize * 1.3;
 			for (const h of hubs) if (Math.hypot(wx - h.at[0], wz - h.at[2]) < sign) return null;
 			for (const c of crafts) if (Math.hypot(wx - c.at[0], wz - c.at[2]) < sign * 1.3) return null;
@@ -1417,8 +1434,14 @@
 			if (scope === 'samhan' && !inSheet(...project(f.lon, f.lat))) continue;
 			const [sx, sy] = cosmosProject(f.lon, f.lat);
 			const [wx, wz] = toMapWorld(sx, sy);
-			/* nobody lives inside a city's model: those born there stand at its edge */
-			const at = untrack(() => clearOfSites([wx, standOn(wx, wz), wz], fitWidth * 0.002));
+			/*
+			 * Nobody stands in a city's model, and nobody is pushed to its rim either: that drew a ring round
+			 * every capital (Heewon, 2026-12-10). A figure whose spot falls inside a footprint, on water, or
+			 * off a mountainside too steep to live on is left out, and the crowd thins toward the model
+			 * the way a real crowd does round a wall.
+			 */
+			if (untrack(() => siteFoot.some((s2) => Math.hypot(wx - s2.c[0], wz - s2.c[1]) < s2.r + peopleSize * 1.5) || !dryLand(wx, wz) || (field ? metresAt(field, ...fromMapWorld(wx, wz)) : 0) > 600)) continue;
+			const at: Vec3 = [wx, untrack(() => standOn(wx, wz)), wz];
 			const town = toMapWorld(...cosmosProject(f.town[0], f.town[1]));
 			/* a deeper shade of the realm's colour than its wash, so the figures stand out on their own land (Heewon, 2026-12-09) */
 			out.push({ at, color: shadeHex(mapColor(f.polity as PolityId, 'near'), -0.38), polity: f.polity, town });
@@ -1767,7 +1790,7 @@
 	}
 	/** A god's size on the ground, a share of the frame, coming in close shrinking as the gods do. */
 	const godNear = $derived((1 / Math.max(1, kit.zoom.k)) ** 0.8);
-	const peakCap = $derived(fitWidth * 0.0105 * godNear);
+	const peakCap = $derived(fitWidth * 0.008 * godNear);
 	const godPeaks = $derived.by(() => {
 		if (!holy.length || modernOn) return [];
 		setFishEye(fish);
@@ -2294,7 +2317,7 @@
 {/each}
 {#if peopleFigures.length}
 	<!-- a toy the size of a fort's sign: smaller and the crowd reads as dust, not people -->
-	<PopulationFigures figures={peopleFigures} size={fitWidth * 0.02 * holdK} walkable={walkTo} />
+	<PopulationFigures figures={peopleFigures} size={peopleSize} walkable={walkTo} />
 {/if}
 {#if capitalBeams.length}
 	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
@@ -2539,7 +2562,7 @@
 {/if}
 
 {#if shipRoads.length}
-	<RouteShips roads={shipRoads} size={fitWidth * 0.055 * holdK} pace={fitWidth * 0.05} />
+	<RouteShips roads={shipRoads} size={fitWidth * 0.032 * holdK} pace={fitWidth * 0.022} />
 {/if}
 {#each routes as r (r.id)}
 	<!-- a road of light, not a cord: a soft halo, a thin bright thread, and small pulses of its own colour running
@@ -2834,13 +2857,13 @@
 		white-space: nowrap;
 		padding: 0.14em 0.6em 0.18em 0.45em;
 		border-radius: 999px;
-		background: linear-gradient(#f4cf6a, #d9a53a);
+		background: var(--myth-foil);
 		color: #120c02;
 		font-weight: 650;
 		font-style: normal;
 		letter-spacing: 0.01em;
 		line-height: 1.15;
-		box-shadow: 0 0 0 1px rgb(60 38 0 / 0.55), 0 1px 4px rgb(0 0 0 / 0.45);
+		box-shadow: 0 0 0 1px var(--myth-edge), inset 0 1px 0 rgb(255 255 255 / 0.55), var(--myth-glow), 0 1px 4px rgb(0 0 0 / 0.45);
 		pointer-events: auto;
 		cursor: pointer;
 		& .material-symbols-outlined {
@@ -2855,7 +2878,8 @@
 			cursor: default;
 		}
 		&:not(:disabled):hover {
-			background: linear-gradient(#ffe08a, #e6b44a);
+			background: var(--myth-foil-hot);
+			filter: brightness(1.08);
 		}
 	}
 	.place {
