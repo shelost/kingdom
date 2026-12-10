@@ -910,18 +910,6 @@ function inSheetRing(pts: [number, number][], x: number, y: number): boolean {
 	return inside;
 }
 
-/** Sheet-space point inside a lon/lat ring (ray cast). */
-function inLonLatRing(ring: [number, number][], x: number, y: number): boolean {
-	const pts = ring.map((ll) => cosmosProject(...ll));
-	let inside = false;
-	for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-		const [xi, yi] = pts[i];
-		const [xj, yj] = pts[j];
-		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-	}
-	return inside;
-}
-
 /**
  * Raise the Five Eastern Lands into misty mountains and the Twelve Passes into a
  * wall before the three rivers — after the DEM sample, before smoothing.
@@ -931,6 +919,8 @@ function raiseMythPeaks(m: Float32Array, nx: number, ny: number, box: SheetBox, 
 	carveCell = sx;
 	const sy = box.h / (ny - 1);
 	const mythRings = EAST_MYTH_LANDS.map((l) => l.ring.map((ll) => cosmosProject(...ll)));
+	/* the passes' rings projected once, not again for every point of the field */
+	const passRings = PASSES_RANGE.map((r) => r.map((ll) => cosmosProject(...ll)));
 	for (let j = 0; j < ny; j++) {
 		for (let i = 0; i < nx; i++) {
 			const p = j * nx + i;
@@ -940,7 +930,7 @@ function raiseMythPeaks(m: Float32Array, nx: number, ny: number, box: SheetBox, 
 				land[p] = 1;
 				const peak = 520 + 340 * fbm(x / 90, y / 90);
 				m[p] = Math.max(m[p], peak);
-			} else if (land[p] === 1 && PASSES_RANGE.some((r) => inLonLatRing(r, x, y))) {
+			} else if (land[p] === 1 && passRings.some((r) => inSheetRing(r, x, y))) {
 				/** A low gate on the land stripe — not a wall in the heavens. */
 				const ridge = 700 + 380 * fbm(x / 70, y / 70);
 				m[p] = Math.max(m[p], ridge);
@@ -1496,8 +1486,10 @@ export function valueNoise(x: number, y: number): number {
 	const v = y - j;
 	const su = u * u * (3 - 2 * u);
 	const sv = v * v * (3 - 2 * v);
-	const a = hash2(i, j) + (hash2(i + 1, j) - hash2(i, j)) * su;
-	const b = hash2(i, j + 1) + (hash2(i + 1, j + 1) - hash2(i, j + 1)) * su;
+	const h00 = hash2(i, j);
+	const h01 = hash2(i, j + 1);
+	const a = h00 + (hash2(i + 1, j) - h00) * su;
+	const b = h01 + (hash2(i + 1, j + 1) - h01) * su;
 	return a + (b - a) * sv;
 }
 /** Two octaves at the scale of a county: which hills were cleared, which kept their woods. */
