@@ -111,6 +111,8 @@ Some of the bank was in the story before this note: Taizong's "the Eternal Gener
 | "The emperor's wish is weather" | *Eulji Mundeok* (612), at the Sui camp | The Sui general |
 | "Silla changes kings so often" | *The Fall* (659), at the White River | Euija, with Chunbok's answer |
 
+**The Second Emperor's flaw, in the *Emperor* episode** (Heewon, 2026-12-09): he is extremely competent and strong, extremely aware of it, and egotistical at times, and that is his flaw. The episode now runs: the intro line, the morning report (the Tsenpo's "son-in-law"), the diary he is refused and the Historian he cannot frighten, the Minister's deathbed, the restless campaign and the choice of Goguryeo once the chair is empty, then the stele he smashes, and the records he has "made clearer". *Lord of Ansi* now says it was the last battle he fought in person, and the *Tang* episode carries his last years: the wars he ran from a bed and the 300,000-man armada his will cancelled. RECORD for all of it: Zizhi Tongjian (the diary, the stele, the records, the armada), Jiu Tangshu (the Tsenpo's letter, the Xuanwu Gate record). Chinese cast who are not generals go by their office in the text: **the Historian** (Chu Suiliang), **the Minister** (Wei Zheng), **the Chancellor** (Fang Xuanling).
+
 Not yet placed: the Ansi wall, the three men and the centre of the world, the Wa captain who does everything correctly, the lord who bows so low. They suit *Lord of Ansi*, *Snake River*, and *White River* (663).
 
 ## Where else to use it
