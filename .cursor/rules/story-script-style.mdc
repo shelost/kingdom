@@ -24,7 +24,7 @@ The split is their politics, heard from an English ear:
 
 A person’s `voice` note overrides the kingdom default. Tang and Yamato mouths are not in this split.
 
-**Each people has a virtue and a tragic flaw** (Heewon, 2026-12-09; full note in `docs/brain/story/peoples-virtue-and-flaw.md`): Koreans fierce and stubborn, prone to extremism and solipsism; Chinese ancient and wise, prone to subservience to evil emperors and fanaticism; Japanese brave and disciplined, prone to violence and sadism. The flaw is the shadow of the virtue. Show it in what a crowd or court does under pressure, never as a character's own line, never as a slur.
+**Each people has a virtue and a tragic flaw** (Heewon, 2026-12-09; full note in `docs/brain/story/peoples-virtue-and-flaw.md`): Koreans fierce and stubborn, prone to extremism and solipsism; Chinese ancient and wise, prone to subservience to evil emperors and fanaticism; Japanese brave and disciplined, prone to violence and sadism. The flaw is the shadow of the virtue. Show it in what a crowd or court does under pressure, never as a slur, and let it surface as passing lines of gossip, boast or joke (one or two an episode, each with a speaker, a reason and a record anchor; the bank is in the note). The page never names a modern thing; the modern rhyme is for the reader to feel.
 
 **Blocks** (see `src/lib/story.ts`): `p` (`html` EN + `ko`), `dialogue` (`lines[]` Korean + `en[]` English, index-for-index; `person` id), `quote` (verbatim record), `day`, `flashback`, `diagram`/`table`. Cinema plays array order; only `kind: "flashback"` reads as memory.
 
