@@ -1427,7 +1427,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 										const mat = m.greyIron.clone();
 										mat.onBeforeCompile = m.greyIron.onBeforeCompile;
 										mat.customProgramCacheKey = m.greyIron.customProgramCacheKey;
-										mat.color.set('#4a4c52');
+										mat.color.set('#6b6e76');
+										mat.metalness = 0.62;
 										mat.roughness = 0.32;
 										mat.userData.owned = true;
 										return mat;
