@@ -19,7 +19,7 @@ export const GREECE: RegionSpec = {
 	native: 'Ἑλλάς',
 	era: '480 BC · the year Xerxes came',
 	blurb: 'Thirty-one Greek cities swore together at the Isthmus to stand against the Great King. Others gave him earth and water, and some waited to see who would win. Behind him stood Persia, from Sardis to Susa, with Egypt as one of its provinces.',
-	lift: 9,
+	lift: 13,
 	sides: [
 		{ id: 'league', en: 'The Hellenic League', color: '#5b8fd1', note: 'The cities that swore at the Isthmus in 481 to fight Xerxes, under Spartan command: thirty-one names on the Serpent Column at Delphi.' },
 		{ id: 'medize', en: 'Medized', color: '#6d8d63', note: 'Greeks who gave Xerxes earth and water: Thessaly, most of Boeotia, Opuntian Locris, Macedon.' },

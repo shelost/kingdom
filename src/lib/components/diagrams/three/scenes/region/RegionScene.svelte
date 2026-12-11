@@ -24,7 +24,7 @@
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from '../map/waterMaterial';
 	import { FLOATING, buildFigure, buildModel } from './siteModels';
 	import { REGION_SPECS, type RegionLayer, type RegionSite } from '$lib/regionMaps';
-	import { depthTexture, groundMetres, loadRegion, metresAtUV, onGround, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
+	import { depthTexture, dryAt, groundMetres, latAtUV, levelsOf, loadRegion, metresAtUV, onGround, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
 	import { logoSvg } from '$lib/regionMaps/logos';
 	import { PEOPLE_PER_US_FIGURE, PLACES, RACES, RURAL } from '$lib/regionMaps/usPeople';
 
@@ -78,6 +78,7 @@
 		return [uv[0] * W - W / 2, Math.max(0, yAt(r, uv[0], uv[1])) + lift, uv[1] * D - D / 2];
 	};
 	const worldUV = (wx: number, wz: number): [number, number] => [(wx + W / 2) / W, (wz + D / 2) / D];
+	const inside01 = (u: number, v: number) => u >= 0 && u <= 1 && v >= 0 && v <= 1;
 
 	$effect(() => {
 		if (!region) return;
@@ -110,39 +111,49 @@
 
 	const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 });
 	let groundTex: THREE.CanvasTexture | null = null;
-	/* the outer world under the region, a little behind it in depth so the fine ground always wins at the seam */
-	const outerMat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
-	let outerTex: THREE.CanvasTexture | null = null;
-	let outerTerrain = $state.raw<THREE.PlaneGeometry | null>(null);
-	let outerAt = $state<Vec3>([0, 0, 0]);
+	/*
+	 * The wider worlds under the region (Greece: the Mediterranean, then the globe; America: the globe), each a
+	 * little lower and further back in depth than the finer one, so the fine ground always wins at its seam.
+	 */
+	interface Level {
+		region: Region;
+		geo: THREE.PlaneGeometry;
+		mat: THREE.MeshStandardMaterial;
+		at: Vec3;
+	}
+	let outers = $state.raw<Level[]>([]);
 	$effect(() => {
 		const r = region;
-		const o = r?.outer;
-		const old = untrack(() => outerTerrain);
-		if (!r || !o) {
-			outerTerrain = null;
-			old?.dispose();
-			return;
-		}
-		const f = r.ground.frame;
-		const F = o.ground.frame;
-		const ow = (W * F.w) / f.w;
-		const od = (W * F.h) / f.w;
-		const sx = Math.min(o.ground.nx, 620);
-		const sy = Math.round((sx * o.ground.ny) / o.ground.nx);
-		const g = new THREE.PlaneGeometry(ow, od, sx - 1, sy - 1).rotateX(-Math.PI / 2);
-		const pos = g.attributes.position;
-		for (let j = 0; j < sy; j++)
-			for (let i = 0; i < sx; i++) {
-				const u = (F.x + (i / (sx - 1)) * F.w - f.x) / f.w;
-				const v = (F.y + (j / (sy - 1)) * F.h - f.y) / f.h;
-				const inner = u > 0.002 && u < 0.998 && v > 0.002 && v < 0.998;
-				pos.setY(j * sx + i, untrack(() => yAt(r, u, v)) - (inner ? W * 0.0006 : 0));
+		const old = untrack(() => outers);
+		const list: Level[] = [];
+		if (r) {
+			const f = r.ground.frame;
+			const d0 = (W * f.h) / f.w;
+			const levels = levelsOf(r);
+			for (let k = 1; k < levels.length; k++) {
+				const o = levels[k];
+				const inner = levels[k - 1].ground.frame;
+				const F = o.ground.frame;
+				const sx = Math.min(o.ground.nx, 640);
+				const sy = Math.round((sx * o.ground.ny) / o.ground.nx);
+				const g = new THREE.PlaneGeometry((W * F.w) / f.w, (W * F.h) / f.w, sx - 1, sy - 1).rotateX(-Math.PI / 2);
+				const pos = g.attributes.position;
+				for (let j = 0; j < sy; j++)
+					for (let i = 0; i < sx; i++) {
+						const px = F.x + (i / (sx - 1)) * F.w;
+						const py = F.y + (j / (sy - 1)) * F.h;
+						const iu = (px - inner.x) / inner.w;
+						const iv = (py - inner.y) / inner.h;
+						const under = iu > 0.002 && iu < 0.998 && iv > 0.002 && iv < 0.998;
+						pos.setY(j * sx + i, untrack(() => yAt(r, (px - f.x) / f.w, (py - f.y) / f.h)) - (under ? W * 0.0006 * k : 0));
+					}
+				g.computeVertexNormals();
+				const mat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2 * k, polygonOffsetUnits: 4 * k });
+				list.push({ region: o, geo: g, mat, at: [((F.x + F.w / 2 - f.x) / f.w) * W - W / 2, 0, ((F.y + F.h / 2 - f.y) / f.h) * d0 - d0 / 2] });
 			}
-		g.computeVertexNormals();
-		outerAt = [((F.x + F.w / 2 - f.x) / f.w) * W - W / 2, 0, ((F.y + F.h / 2 - f.y) / f.h) * ((W * f.h) / f.w) - (W * f.h) / f.w / 2];
-		outerTerrain = g;
-		old?.dispose();
+		}
+		outers = list;
+		old.forEach((l) => (l.geo.dispose(), l.mat.map?.dispose(), l.mat.dispose()));
 	});
 	function paintFor(r: Region) {
 		const f = r.ground.frame;
@@ -186,12 +197,11 @@
 		groundMat.needsUpdate = true;
 		groundTex?.dispose();
 		groundTex = tex;
-		if (r.outer) {
-			const ot = paintFor(r.outer);
-			outerMat.map = ot;
-			outerMat.needsUpdate = true;
-			outerTex?.dispose();
-			outerTex = ot;
+		for (const l of outers) {
+			const ot = paintFor(l.region);
+			l.mat.map?.dispose();
+			l.mat.map = ot;
+			l.mat.needsUpdate = true;
 		}
 		invalidate();
 	});
@@ -204,14 +214,15 @@
 	$effect(() => {
 		const r = region;
 		if (!r) return;
-		const big = r.outer ? 14 : 6;
+		const top = levelsOf(r).at(-1)!;
+		const big = r.outer ? (3 * top.ground.frame.w) / r.ground.frame.w : 6;
 		const g = new THREE.PlaneGeometry(W * big, W * big, 1, 1).rotateX(-Math.PI / 2);
 		const pos = g.attributes.position;
 		const uv = g.attributes.uv;
 		const d = untrack(() => D);
 		/* the depth map spans the outer world where there is one, the region's own frame otherwise */
 		const f = r.ground.frame;
-		const F = r.outer?.ground.frame ?? f;
+		const F = top.ground.frame;
 		const x0 = ((F.x - f.x) / f.w) * W - W / 2;
 		const z0 = ((F.y - f.y) / f.h) * d - d / 2;
 		const ow = (W * F.w) / f.w;
@@ -546,6 +557,29 @@
 				if (put[w.kind].length >= n) break;
 			}
 		}
+		/*
+		 * And the forests the land cover says are there, over the map and a good way past it (Heewon, 2026-12-11:
+		 * "exaggerate the elevation and nature a bit more"): wherever it is wet enough, low enough, not too steep,
+		 * a tree; pines high and north, broadleaf below.
+		 */
+		const auto = id === 'greece' ? 7000 : 9000;
+		const spread = 0.45;
+		for (let tries = 0; tries < auto * 6 && put.pine.length + put.broad.length < auto + 2600; tries++) {
+			const u = -spread + rnd() * (1 + 2 * spread);
+			const v = -spread + rnd() * (1 + 2 * spread);
+			if (!onGround(r, u, v, 0.08)) continue;
+			const m = groundMetres(r, u, v);
+			if (m < 30) continue;
+			const lat = latAtUV(r, u, v);
+			const tree = snow * Math.max(0.15, Math.min(1.1, (72 - Math.abs(lat)) / 30));
+			if (m > tree) continue;
+			const d = dryAt(r, id, u, v);
+			if (d > 0.4 || rnd() > (0.4 - d) * 3.2) continue;
+			const pine = m > tree * 0.45 || Math.abs(lat) > 52 || rnd() < 0.25;
+			const s = size * (0.75 + rnd() * 0.5) * (inside01(u, v) ? 1 : 1.5);
+			m4.compose(new THREE.Vector3(u * W - W / 2, yAt(r, u, v), v * D - D / 2), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6), new THREE.Vector3(s, s * (0.8 + rnd() * 0.4), s));
+			put[pine ? 'pine' : 'broad'].push(m4.clone());
+		}
 		const make = (geo: THREE.BufferGeometry, mat: THREE.Material, list: THREE.Matrix4[]) => {
 			if (!list.length) return null;
 			const im = new THREE.InstancedMesh(geo, mat, list.length);
@@ -659,9 +693,7 @@
 		terrain?.dispose();
 		groundTex?.dispose();
 		groundMat.dispose();
-		outerTerrain?.dispose();
-		outerTex?.dispose();
-		outerMat.dispose();
+		outers.forEach((l) => (l.geo.dispose(), l.mat.map?.dispose(), l.mat.dispose()));
 		seaGeo?.dispose();
 		seaDepth?.dispose();
 		sea.mat.dispose();
@@ -676,9 +708,9 @@
 {#if terrain}
 	<T.Mesh geometry={terrain} material={groundMat} receiveShadow />
 {/if}
-{#if outerTerrain}
-	<T.Mesh geometry={outerTerrain} material={outerMat} position={outerAt} receiveShadow />
-{/if}
+{#each outers as l (l.region.ground.id)}
+	<T.Mesh geometry={l.geo} material={l.mat} position={l.at} receiveShadow />
+{/each}
 {#if seaGeo}
 	<T.Mesh geometry={seaGeo} material={sea.mat} position.y={0.004} renderOrder={1} />
 {/if}

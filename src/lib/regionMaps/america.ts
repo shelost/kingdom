@@ -17,7 +17,7 @@ export const AMERICA: RegionSpec = {
 	title: 'The United States',
 	era: 'Today · the contiguous United States',
 	blurb: 'A young country on an old land: the mountains and mounds held holy long before 1492, the churches and temples of those who came after, the marble shrines of the republic, and the engines of its wealth, from the corn belt and the oil fields to Wall Street and Silicon Valley.',
-	lift: 9,
+	lift: 14,
 	sides: [
 		{ id: 'first', en: 'First Peoples', color: '#c8553d', note: 'Sacred places of the Native nations, many still in ceremonial use.' },
 		{ id: 'faith', en: 'Churches and temples', color: '#e8d9a8', note: 'Christian, Latter-day Saint and other houses of worship that shaped the country.' },
