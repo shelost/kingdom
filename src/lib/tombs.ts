@@ -99,8 +99,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 2,
 		who: 'gwanggaeto',
-		shape: { kind: 'stepped', side: 64, h: 14, tiers: 7, stone: 'rubble', buttress: true, stele: [300, -190] },
-		note: 'The greatest of the Gungnae pyramids, some 63–66 m a side and 14 m high, now a slumped hill of stone. Its tiles carry the prayer “May the Great King’s tomb be as safe as a mountain, as firm as a peak” (願太王陵安如山固如岳), and the Gwanggaeto Stele (414, 6.39 m) stands a few hundred metres off. RECORD: the tomb, the tiles and the stele. A READING: that it is Gwanggaeto’s.'
+		shape: { kind: 'stepped', side: 64, h: 14, tiers: 7, stone: 'rubble', buttress: true, stele: [95, -60] },
+		note: 'The greatest of the Gungnae pyramids, some 63–66 m a side and 14 m high, now a slumped hill of stone. Its tiles carry the prayer “May the Great King’s tomb be as safe as a mountain, as firm as a peak” (願太王陵安如山固如岳), and the Gwanggaeto Stele (414, 6.39 m) stands a few hundred metres off (drawn closer). RECORD: the tomb, the tiles and the stele. A READING: that it is Gwanggaeto’s.'
 	},
 	{
 		id: 'dongmyeongneung',
@@ -114,7 +114,7 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 1,
 		who: 'jumong',
-		shape: { kind: 'square', side: 22, h: 8.2, top: 0.4, kerb: true },
+		shape: { kind: 'square', side: 22, h: 8.2, top: 0.3, kerb: true },
 		note: 'A truncated square mound of earth on a dressed stone foot, south-east of Pyongyang, over a stone chamber painted with lotus flowers. RECORD: a royal tomb of the 5th century, beside the temple of Jeongneung. LEGEND: that it holds Jumong, the founder, moved here when the court came to Pyongyang (427). North Korea rebuilt the precinct in 1993; the measures are approximate.'
 	},
 	{
@@ -142,7 +142,7 @@ export const TOMBS: Tomb[] = [
 		side: 'goguryeo',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'square', side: 33, h: 6, top: 0.45 },
+		shape: { kind: 'square', side: 33, h: 6, top: 0.32 },
 		note: 'A square earth mound in Hwanghae over a stone chamber of many rooms, painted with a lord and his lady, a procession of some 250 figures, a kitchen, a well and a stable. An ink line dates it to 357 and names Dong Shou (冬壽), a refugee from the Former Yan. RECORD: the date and the paintings. A READING: whether it is Dong Shou’s own or King Gogugwon’s. The measure is approximate.'
 	},
 	/* ── Baekje and Mahan ── */
@@ -217,7 +217,7 @@ export const TOMBS: Tomb[] = [
 		side: 'mahan',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'square', side: 30, h: 5, top: 0.72 },
+		shape: { kind: 'square', side: 30, h: 4.2, top: 0.6 },
 		note: 'Broad flat-topped mounds on the Yeongsan, each holding many great jar coffins (옹관) laid in it one after another; Sinchon-ri No. 9 held a gilt-bronze crown. RECORD: the jar-coffin mounds of the last Mahan lords of the Yeongsan basin (5th century), before Baekje took the river.'
 	},
 	{

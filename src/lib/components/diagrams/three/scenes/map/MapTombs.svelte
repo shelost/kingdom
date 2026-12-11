@@ -141,8 +141,8 @@
 			if (dressed) parts.push(paint(box(side, th, side, 0, y + th / 2, 0), hex));
 			else {
 				/* a slumped step: its top drawn in, its corners worn */
-				const g = new THREE.CylinderGeometry((side * 0.9) / Math.SQRT2, side / Math.SQRT2, th, 8, 1);
-				g.rotateY(Math.PI / 8);
+				const g = new THREE.CylinderGeometry((side * 0.88) / Math.SQRT2, side / Math.SQRT2, th, 4, 1);
+				g.rotateY(Math.PI / 4);
 				g.translate(0, y + th / 2, 0);
 				parts.push(paint(g, hex));
 			}
