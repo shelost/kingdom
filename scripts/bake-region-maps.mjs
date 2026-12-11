@@ -61,8 +61,46 @@ const REGIONS = {
 		nx: 900,
 		zoom: 8,
 		margin: 0
-	}
+	},
+	/* the world round the Aegean, coarser, in greece's own projection and scale so the two meet exactly:
+	   Massalia and Carthage to the west, the Alps, the Danube and the steppe north, the Levant, Mesopotamia,
+	   Susa and Persepolis east, the Nile past Aswan south. The fine Aegean lies over it. */
+	'greece-world': {
+		outer: 'greece',
+		lon: [0, 60],
+		lat: [20, 51],
+		nx: 1300,
+		zoom: 6,
+		margin: 0,
+		riverRank: 8
+	},
+	/* the topographic world beyond both, coarse, so a tilted view finds land to the horizon:
+	   the Atlantic to India and the Arctic to the equator round Greece, Alaska to Panama and
+	   Greenland round America */
+	'greece-globe': { outer: 'greece', lon: [-35, 100], lat: [-14, 74], nx: 1500, zoom: 4, margin: 0, riverRank: 4 },
+	'america-globe': { outer: 'america', lon: [-178, -12], lat: [-2, 80], nx: 1500, zoom: 4, margin: 0, riverRank: 4 }
 };
+
+/** A box's projected bounds from a dense grid of its points (a big box's edges are not great circles). */
+function gridBounds(proj, lon, lat) {
+	let x0 = Infinity;
+	let y0 = Infinity;
+	let x1 = -Infinity;
+	let y1 = -Infinity;
+	for (let i = 0; i <= 60; i++)
+		for (let j = 0; j <= 60; j++) {
+			const p = proj([lon[0] + ((lon[1] - lon[0]) * i) / 60, lat[0] + ((lat[1] - lat[0]) * j) / 60]);
+			if (!p || !isFinite(p[0]) || !isFinite(p[1])) continue;
+			x0 = Math.min(x0, p[0]);
+			y0 = Math.min(y0, p[1]);
+			x1 = Math.max(x1, p[0]);
+			y1 = Math.max(y1, p[1]);
+		}
+	return [
+		[x0, y0],
+		[x1, y1]
+	];
+}
 
 function makeProjection(p) {
 	const proj = p.kind === 'albers' ? geoAlbers() : geoConicConformal();
@@ -97,20 +135,24 @@ function lines(geom, proj, min) {
 
 async function bake(id) {
 	const R = REGIONS[id];
+	/* an outer ground borrows its inner region's projection and fit, then frames its own wider box */
+	const fitBy = R.outer ? REGIONS[R.outer] : R;
+	if (R.outer) R.projection = fitBy.projection;
 	const proj = makeProjection(R.projection);
 	const W = 1600;
 	let focus;
 	let states = null;
 	let stateLines = null;
-	const statesTopo = id === 'america' ? await cached('states-10m.json', 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json') : null;
+	const fitId = R.outer ?? id;
+	const statesTopo = fitId === 'america' ? await cached('states-10m.json', 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json') : null;
 	const SKIP = new Set(['02', '15', '60', '66', '69', '72', '78']);
 	if (statesTopo) {
 		const all = feature(statesTopo, statesTopo.objects.states).features;
 		const lower = all.filter((f) => !SKIP.has(f.id));
 		focus = { type: 'FeatureCollection', features: lower };
-	} else focus = box(R.lon, R.lat);
+	} else focus = box(fitBy.lon, fitBy.lat);
 	proj.fitWidth(W, focus);
-	const b = geoPath(proj).bounds(focus);
+	const b = R.outer ? gridBounds(proj, R.lon, R.lat) : geoPath(proj).bounds(focus);
 	const mx = (b[1][0] - b[0][0]) * R.margin;
 	const my = (b[1][1] - b[0][1]) * R.margin;
 	const frame = { x: b[0][0] - mx, y: b[0][1] - my, w: b[1][0] - b[0][0] + 2 * mx, h: b[1][1] - b[0][1] + 2 * my };
@@ -134,7 +176,7 @@ async function bake(id) {
 	/* the modern borders round about, drawn faintly; the land itself is read off the relief */
 	const countryLines = clip(lines(mesh(world, world.objects.countries, (a, c) => a !== c), proj, min));
 
-	if (statesTopo) {
+	if (statesTopo && !R.outer) {
 		const geoms = statesTopo.objects.states.geometries;
 		const nb = neighbors(geoms);
 		const fill = new Array(geoms.length).fill(-1);
@@ -162,7 +204,7 @@ async function bake(id) {
 	const rivers = [];
 	for (const f of rv.features) {
 		const rank = f.properties.scalerank ?? f.properties.ScaleRank ?? 9;
-		if (rank > (id === 'america' ? 7 : 12) || !f.geometry) continue;
+		if (rank > (R.riverRank ?? (id === 'america' ? 7 : 12)) || !f.geometry) continue;
 		for (const l of clip(lines(f.geometry, proj, min))) rivers.push({ name: f.properties.name ?? '', rank, pts: l });
 	}
 
@@ -191,6 +233,7 @@ async function bake(id) {
 	fs.writeFileSync(path.join(OUT, `${id}-terrain.bin`), Buffer.from(grid.buffer));
 	const json = {
 		id,
+		outer: R.outer ?? null,
 		projection: { ...R.projection, scale: proj.scale(), translate: proj.translate() },
 		frame,
 		nx,

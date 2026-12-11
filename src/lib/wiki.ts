@@ -2416,6 +2416,8 @@ export function hasOwnerRoster(p: Person): boolean {
  * flags ~3:2). Used for wiki cards so compressed tiles don’t force one ratio.
  */
 export function wikiThumbRatio(p: Person): number {
+	/* a tomb's card is a landscape plate with room for the mound and its pines */
+	if (p.tags?.includes('tomb')) return 3 / 2;
 	const ok = objectKindOf(p);
 	if (ok === 'sword' || ok === 'clothing') return 1;
 	if (ok === 'relic') {

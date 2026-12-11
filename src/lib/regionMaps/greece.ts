@@ -19,13 +19,15 @@ export const GREECE: RegionSpec = {
 	native: 'Ἑλλάς',
 	era: '480 BC · the year Xerxes came',
 	blurb: 'Thirty-one Greek cities swore together at the Isthmus to stand against the Great King. Others gave him earth and water, and some waited to see who would win. Behind him stood Persia, from Sardis to Susa, with Egypt as one of its provinces.',
-	lift: 5,
+	lift: 13,
 	sides: [
 		{ id: 'league', en: 'The Hellenic League', color: '#5b8fd1', note: 'The cities that swore at the Isthmus in 481 to fight Xerxes, under Spartan command: thirty-one names on the Serpent Column at Delphi.' },
 		{ id: 'medize', en: 'Medized', color: '#6d8d63', note: 'Greeks who gave Xerxes earth and water: Thessaly, most of Boeotia, Opuntian Locris, Macedon.' },
 		{ id: 'neutral', en: 'Waiting', color: '#b9a77e', note: 'Argos, Corcyra, Crete and Achaea stayed out, for their own reasons.' },
 		{ id: 'persia', en: 'The Persian Empire', color: '#8e4fb3', note: 'The Great King’s lands, the Ionian Greeks among them, who rowed in his fleet.' },
-		{ id: 'egypt', en: 'Egypt, a Persian province', color: '#3fb6c9', note: 'Conquered by Cambyses in 525; it rose in 486 and was crushed in 484.' }
+		{ id: 'egypt', en: 'Egypt, a Persian province', color: '#3fb6c9', note: 'Conquered by Cambyses in 525; it rose in 486 and was crushed in 484.' },
+		{ id: 'west', en: 'The western Greeks', color: '#d06a9a', note: 'The Greek cities of Sicily and Italy. Gelon of Syracuse offered the League two hundred triremes and twenty-eight thousand men if he could command, and was refused (Herodotus 7.157–162).' },
+		{ id: 'carthage', en: 'Carthage', color: '#b8582c', note: 'The Phoenicians’ city of the west, with western Sicily, Sardinia’s coasts and the Libyan shore. In 480 its army under Hamilcar was destroyed at Himera.' }
 	],
 	polities: [
 		{
@@ -115,6 +117,23 @@ export const GREECE: RegionSpec = {
 				{ k: 'Mark', v: 'The Greeks’ land of wonders and old wisdom: its priests told Herodotus their kings went back 341 generations.' },
 				{ k: '480 BC', v: 'Sent two hundred ships to Xerxes, its marines in reed-shield armour (Herodotus 7.89).' }
 			]
+		},
+		{
+			id: 'syracuse', en: 'Syracuse', native: 'Συράκουσαι', color: '#d06a9a', sign: 'ΣΥΡΑ', signNote: 'ΣΥΡΑ and a four-horse chariot, Gelon’s pride, on its silver; after Himera, the Demareteion with Arethusa among dolphins.', motto: 'The greatest Greek city, which would only fight if it led.', seat: 'syracuse', side: 'west',
+			traits: [
+				{ k: 'Rule', v: 'Gelon, tyrant: he moved whole towns into Syracuse and made it the largest Greek city of its day.' },
+				{ k: 'Strength', v: 'Two hundred triremes, twenty thousand hoplites and Sicily’s grain, by his own count (Herodotus 7.158).' },
+				{ k: '480 BC', v: 'Refused the League without the command; beat Carthage at Himera, the same day as Salamis, the Sicilians said (Herodotus 7.166).' }
+			]
+		},
+		{
+			id: 'carthage', en: 'Carthage', native: 'Qart-ḥadašt', color: '#b8582c', sign: '♉', signNote: 'The sign of Tanit, a triangle under a disc with arms, on its stelae; its coins came later.', motto: 'Tyre’s daughter, mistress of the western sea.', seat: 'carthage', side: 'carthage',
+			edge: { lon: 9.6, lat: 35.2, glyph: 'ΚΑΡΧΗΔΩΝ' },
+			traits: [
+				{ k: 'Rule', v: 'Merchant nobles under elected judges, the suffetes; the Magonid family leads its wars.' },
+				{ k: 'Faith', v: 'Baal Hammon and Tanit, with child offerings in the tophet (archaeology; their meaning is argued).' },
+				{ k: '480 BC', v: 'Hamilcar’s great army landed at Panormus and was destroyed at Himera; Hamilcar vanished in the fire of his own sacrifice (Herodotus 7.167).' }
+			]
 		}
 	],
 	deities: [
@@ -177,7 +196,41 @@ export const GREECE: RegionSpec = {
 		{ side: 'persia', lon: 34.5, lat: 41.2, km: 220 },
 		{ side: 'egypt', lon: 30.8, lat: 30.6, km: 150 },
 		{ side: 'egypt', lon: 32.3, lat: 30.8, km: 110 },
-		{ side: 'egypt', lon: 29.6, lat: 30.8, km: 80 }
+		{ side: 'egypt', lon: 29.6, lat: 30.8, km: 80 },
+		/* the rest of the Great King's world in 480, as the satrapy lists and Herodotus 3.89–97 give it (outline only) */
+		{ side: 'persia', lon: 27.6, lat: 41.9, km: 140 },
+		{ side: 'persia', lon: 36.0, lat: 38.7, km: 300 },
+		{ side: 'persia', lon: 35.0, lat: 37.0, km: 150 },
+		{ side: 'persia', lon: 36.3, lat: 34.2, km: 230 },
+		{ side: 'persia', lon: 35.4, lat: 31.8, km: 150 },
+		{ side: 'persia', lon: 38.8, lat: 35.6, km: 330 },
+		{ side: 'persia', lon: 42.6, lat: 39.3, km: 340 },
+		{ side: 'persia', lon: 43.4, lat: 34.6, km: 380 },
+		{ side: 'persia', lon: 45.5, lat: 31.9, km: 330 },
+		{ side: 'persia', lon: 48.4, lat: 32.0, km: 280 },
+		{ side: 'persia', lon: 48.4, lat: 35.2, km: 360 },
+		{ side: 'persia', lon: 52.5, lat: 30.3, km: 420 },
+		{ side: 'persia', lon: 53.5, lat: 35.5, km: 380 },
+		{ side: 'persia', lon: 20.4, lat: 32.2, km: 75 },
+		{ side: 'persia', lon: 21.7, lat: 32.6, km: 85 },
+		{ side: 'persia', lon: 23.0, lat: 32.3, km: 70 },
+		{ side: 'egypt', lon: 30.95, lat: 29.2, km: 70 },
+		{ side: 'egypt', lon: 30.8, lat: 28.0, km: 70 },
+		{ side: 'egypt', lon: 31.3, lat: 27.0, km: 70 },
+		{ side: 'egypt', lon: 32.5, lat: 26.0, km: 70 },
+		{ side: 'egypt', lon: 32.75, lat: 25.0, km: 70 },
+		{ side: 'egypt', lon: 32.9, lat: 24.1, km: 60 },
+		{ side: 'west', lon: 15.0, lat: 37.15, km: 75 },
+		{ side: 'west', lon: 13.9, lat: 37.4, km: 75 },
+		{ side: 'west', lon: 15.5, lat: 38.1, km: 40 },
+		{ side: 'west', lon: 16.7, lat: 39.2, km: 80 },
+		{ side: 'west', lon: 17.2, lat: 40.45, km: 55 },
+		{ side: 'west', lon: 15.4, lat: 40.3, km: 45 },
+		{ side: 'carthage', lon: 10.0, lat: 36.3, km: 160 },
+		{ side: 'carthage', lon: 12.6, lat: 37.9, km: 50 },
+		{ side: 'carthage', lon: 13.3, lat: 38.1, km: 30 },
+		{ side: 'carthage', lon: 8.9, lat: 39.3, km: 90 },
+		{ side: 'carthage', lon: 13.6, lat: 32.6, km: 140 }
 	],
 	woods: [
 		{ lon: 22.0, lat: 40.75, rx: 80, ry: 55, kind: 'pine' },
@@ -193,6 +246,7 @@ export const GREECE: RegionSpec = {
 		{ lon: 22.36, lat: 36.95, rx: 15, ry: 35, kind: 'pine' }
 	],
 	routes: [
+		{ id: 'royal-road', en: 'The Royal Road', color: '#c9a36a', layer: 'economic', note: 'Sardis to Susa: a hundred and eleven post-stations, about ninety days on foot, the King’s couriers riding it in relays that no weather stopped (Herodotus 5.52–54; 8.98). The stations are listed; the line between them is a modern reading.', pts: [[28.04, 38.49], [30.5, 39.0], [33.0, 39.2], [35.5, 38.7], [38.3, 37.9], [40.2, 37.3], [43.1, 36.35], [44.4, 35.4], [45.4, 34.2], [47.2, 33.0], [48.26, 32.19]] },
 		{ id: 'xerxes-army', en: 'Xerxes’ army, 480', color: '#8e4fb3', layer: 'military', note: 'From Sardis over the Hellespont bridges, the muster at Doriscus, along the Thracian coast to Therma, through Thessaly to Thermopylae and Athens.', pts: [[28.04, 38.49], [27.2, 39.3], [26.4, 40.2], [26.0, 40.87], [24.5, 40.9], [23.85, 40.6], [22.95, 40.64], [22.3, 40.1], [22.4, 39.6], [22.53, 38.8], [22.9, 38.55], [23.4, 38.15], [23.73, 37.98]] },
 		{ id: 'xerxes-fleet', en: 'Xerxes’ fleet, 480', color: '#b07ad6', layer: 'military', note: 'Down the Hellespont, through the Athos canal, past Therma to the storm at Sepias, Artemisium, the Euripus, and into the straits of Salamis.', pts: [[26.4, 40.2], [25.9, 40.7], [24.6, 40.6], [23.93, 40.38], [23.5, 40.15], [23.1, 40.3], [22.95, 40.5], [23.2, 39.8], [23.25, 39.15], [23.2, 39.0], [23.6, 38.6], [24.0, 38.2], [23.9, 37.85], [23.66, 37.93], [23.55, 37.95]] },
 		{ id: 'datis-490', en: 'Datis and Artaphernes, 490', color: '#c79bd9', layer: 'military', note: 'The first expedition: from Samos across the islands, Naxos burned, Delos spared, Eretria taken, the landing at Marathon.', pts: [[26.94, 37.69], [25.9, 37.4], [25.38, 37.1], [25.27, 37.4], [24.6, 37.9], [23.82, 38.39], [23.98, 38.12]] }
@@ -279,7 +333,31 @@ export const GREECE: RegionSpec = {
 		{ id: 'artemisium', en: 'Artemisium', native: 'Ἀρτεμίσιον', lon: 23.23, lat: 39.0, layer: 'military', model: 'battle', rank: 2, date: '480 BC', note: 'The Greek fleet fought the Persian three days in the same days as Thermopylae, then fell back to Salamis.', sure: 'record' },
 		{ id: 'salamis', en: 'Salamis', native: 'Σαλαμίς', lon: 23.53, lat: 37.95, layer: 'military', model: 'battle', rank: 1, date: '480 BC', note: 'Themistocles lured the Persian fleet into the straits with a false message, and the Greek triremes broke it while Xerxes watched from his throne on Mount Aegaleos (Herodotus 8.83–96; Aeschylus, The Persians, who fought there).', sure: 'record' },
 		{ id: 'plataea-battle', en: 'Plataea', native: 'Πλάταια', lon: 23.29, lat: 38.19, layer: 'military', model: 'battle', rank: 2, date: '479 BC', note: 'The largest Greek army ever, under Pausanias, killed Mardonius and broke his army. The Persians never came again (Herodotus 9).', sure: 'record' },
-		{ id: 'mycale', en: 'Mycale', native: 'Μυκάλη', lon: 27.16, lat: 37.65, layer: 'military', model: 'battle', rank: 3, date: '479 BC', note: 'The Greeks burned the Persian fleet beached under Mycale, the same day as Plataea it was said, and Ionia rose.', sure: 'record' }
+		{ id: 'mycale', en: 'Mycale', native: 'Μυκάλη', lon: 27.16, lat: 37.65, layer: 'military', model: 'battle', rank: 3, date: '479 BC', note: 'The Greeks burned the Persian fleet beached under Mycale, the same day as Plataea it was said, and Ionia rose.', sure: 'record' },
+		/* ———————————————— the world round the Aegean ———————————————— */
+		{ id: 'syracuse', en: 'Syracuse', native: 'Συράκουσαι', lon: 15.29, lat: 37.06, layer: 'political', model: 'capital', rank: 1, side: 'syracuse', who: 'Gelon', note: 'Founded from Corinth about 733 on Ortygia, its island; under Gelon the largest Greek city of 480. He offered the League ships and men for the command, and was refused (Herodotus 7.157–162).', sure: 'record' },
+		{ id: 'himera', en: 'Himera', native: 'Ἱμέρα', lon: 13.82, lat: 37.97, layer: 'military', model: 'battle', rank: 1, side: 'west', date: '480 BC', note: 'Gelon and Theron of Akragas destroyed Hamilcar’s Carthaginian army here. The Sicilians told Herodotus it fell on the same day as Salamis (7.166); later writers said the day of Thermopylae.', sure: 'record' },
+		{ id: 'akragas', en: 'Akragas', native: 'Ἀκράγας', lon: 13.58, lat: 37.29, layer: 'political', model: 'polis', rank: 3, side: 'west', who: 'Theron', note: 'Theron’s city, Gelon’s ally at Himera; its Carthaginian captives built the temples on its ridge.', sure: 'record' },
+		{ id: 'taras', en: 'Taras', native: 'Τάρας', lon: 17.24, lat: 40.47, layer: 'political', model: 'polis', rank: 3, side: 'west', note: 'Sparta’s one colony, founded about 706 by the sons of Spartan women and outsiders, the Partheniai.', sure: 'record' },
+		{ id: 'croton', en: 'Croton', native: 'Κρότων', lon: 17.13, lat: 39.08, layer: 'political', model: 'polis', rank: 3, side: 'west', note: 'Where Pythagoras taught and Milo the wrestler won six Olympic crowns; one Crotonian ship came to Salamis (Herodotus 8.47).', sure: 'record' },
+		{ id: 'carthage', en: 'Carthage', native: 'Qart-ḥadašt', lon: 10.32, lat: 36.85, layer: 'political', model: 'capital', rank: 1, side: 'carthage', note: 'The “new city” of the Tyrians, founded by Elissa, whom the Romans called Dido; tradition dates it to 814, and the oldest graves dug there to the late 700s.', sure: 'record' },
+		{ id: 'motya', en: 'Motya', lon: 12.47, lat: 37.87, layer: 'political', model: 'polis', rank: 3, side: 'carthage', note: 'The Phoenicians’ island town off western Sicily; Hamilcar’s fleet sailed for Panormus nearby.', sure: 'archaeology' },
+		{ id: 'massalia', en: 'Massalia', native: 'Μασσαλία', lon: 5.37, lat: 43.3, layer: 'political', model: 'polis', rank: 3, note: 'Founded by Phocaeans about 600; more of them came when Persia took Phocaea (Herodotus 1.163–167).', sure: 'record' },
+		{ id: 'rome', en: 'Rome', native: 'Roma', lon: 12.48, lat: 41.89, layer: 'political', model: 'polis', rank: 3, note: 'A small republic on the Tiber, twenty-nine years from its last king by its own reckoning. No Greek of 480 had reason to name it.', sure: 'legend' },
+		{ id: 'cyrene', en: 'Cyrene', native: 'Κυρήνη', lon: 21.86, lat: 32.82, layer: 'political', model: 'polis', rank: 2, side: 'persia', note: 'Founded from Thera about 631 at Delphi’s order (Herodotus 4.150–158); paying tribute to Persia since Cambyses.', sure: 'record' },
+		{ id: 'memphis', en: 'Memphis', native: 'Mennefer', lon: 31.25, lat: 29.85, layer: 'political', model: 'capital', rank: 2, side: 'egypt', note: 'The White Wall at the head of the Delta, the satrap’s seat; Herodotus talked with Ptah’s priests here (2.99–142).', sure: 'record' },
+		{ id: 'waset', en: 'Thebes of Egypt', native: 'Waset', lon: 32.65, lat: 25.72, layer: 'myth', model: 'temple', rank: 2, who: 'Amun', note: 'Amun’s city of Karnak and Luxor, Homer’s “Thebes of the hundred gates” (Iliad 9.383). Its priests showed Hecataeus 345 wooden statues of their high priests, father to son (Herodotus 2.143).', sure: 'archaeology' },
+		{ id: 'elephantine', en: 'Elephantine', lon: 32.89, lat: 24.09, layer: 'political', model: 'polis', rank: 3, side: 'egypt', note: 'Egypt’s southern gate at the First Cataract, the end of Herodotus’ journey (2.29). A Persian garrison of Jewish soldiers kept a temple to their God here (the Elephantine papyri, later in the century).', sure: 'archaeology' },
+		{ id: 'tyre', en: 'Tyre', native: 'Ṣur', lon: 35.2, lat: 33.27, layer: 'political', model: 'polis', rank: 2, side: 'persia', who: 'King Matten', note: 'The island city of the Phoenicians, mother of Carthage; its ships and Sidon’s were the heart of Xerxes’ fleet (Herodotus 7.89, 98).', sure: 'record' },
+		{ id: 'sidon', en: 'Sidon', native: 'Ṣidon', lon: 35.37, lat: 33.56, layer: 'political', model: 'polis', rank: 2, side: 'persia', who: 'King Tetramnestus', note: 'Its ships were the fastest in the fleet; Xerxes sat under a golden canopy on a Sidonian ship to review it (Herodotus 7.96, 100).', sure: 'record' },
+		{ id: 'jerusalem', en: 'Jerusalem', native: 'Yerushalayim', lon: 35.23, lat: 31.78, layer: 'political', model: 'polis', rank: 3, side: 'persia', note: 'A small temple city of the province Beyond the River; its temple was rebuilt under Darius and finished in 516 (Ezra 6:15).', sure: 'record' },
+		{ id: 'babylon', en: 'Babylon', native: 'Bābili', lon: 44.42, lat: 32.54, layer: 'political', model: 'capital', rank: 1, side: 'persia', note: 'To Herodotus the greatest city in the world (1.178–187). It rose against Xerxes in 484 and was put down.', sure: 'record' },
+		{ id: 'susa', en: 'Susa', native: 'Šušan', lon: 48.26, lat: 32.19, layer: 'political', model: 'capital', rank: 1, side: 'persia', who: 'Xerxes', note: 'The Great King’s seat and the end of the Royal Road, ninety days from Sardis (Herodotus 5.52–54). Xerxes set out from here in 481.', sure: 'record' },
+		{ id: 'persepolis', en: 'Persepolis', native: 'Pārsa', lon: 52.89, lat: 29.93, layer: 'political', model: 'capital', rank: 2, side: 'persia', note: 'Darius’ and Xerxes’ palace city, where the nations climb the Apadana stairs with their gifts. Alexander burned it in 330.', sure: 'archaeology' },
+		{ id: 'ecbatana', en: 'Ecbatana', native: 'Hagmatāna', lon: 48.52, lat: 34.8, layer: 'political', model: 'polis', rank: 3, side: 'persia', note: 'The Medes’ old capital and the kings’ summer seat. Herodotus says it had seven rings of wall, each a different colour (1.98).', sure: 'record' },
+		{ id: 'sinope', en: 'Sinope', native: 'Σινώπη', lon: 35.15, lat: 42.03, layer: 'political', model: 'polis', rank: 3, side: 'persia', note: 'Miletus’ colony at the middle of the Black Sea’s south shore.', sure: 'record' },
+		{ id: 'olbia', en: 'Olbia', native: 'Ὀλβία', lon: 31.9, lat: 46.69, layer: 'political', model: 'polis', rank: 3, note: 'The Milesians’ town on the Bug estuary, the Greeks’ door to the Scythians; Herodotus came here (4.17–18, 78–80).', sure: 'record' },
+		{ id: 'phasis', en: 'Colchis, the golden fleece', native: 'Φᾶσις', lon: 41.67, lat: 42.15, layer: 'myth', model: 'temple', rank: 2, who: 'Jason and Medea', note: 'The end of the Argo’s voyage, where Jason took the golden fleece from King Aeetes with Medea’s help. Herodotus says the Colchians were Egyptians left behind by an old pharaoh (2.104).', sure: 'legend' }
 	],
 	names: [
 		{ en: 'Attica', native: 'Ἀττική', lon: 23.85, lat: 38.12, kind: 'region' },
@@ -335,7 +413,45 @@ export const GREECE: RegionSpec = {
 		{ en: 'Illyria', native: 'Ἰλλυρία', lon: 19.9, lat: 41.4, kind: 'region' },
 		{ en: 'Italy', native: 'Μεγάλη Ἑλλάς', lon: 17.2, lat: 40.6, kind: 'region' },
 		{ en: 'Pindus', native: 'Πίνδος', lon: 21.25, lat: 39.65, kind: 'range' },
-		{ en: 'Taygetus', native: 'Ταΰγετος', lon: 22.33, lat: 36.95, kind: 'range' }
+		{ en: 'Taygetus', native: 'Ταΰγετος', lon: 22.33, lat: 36.95, kind: 'range' },
+		{ en: 'Sicily', native: 'Σικελία', lon: 14.2, lat: 37.55, kind: 'region' },
+		{ en: 'Sardinia', native: 'Σαρδώ', lon: 9.0, lat: 40.05, kind: 'region' },
+		{ en: 'Libya', native: 'Λιβύη', lon: 17.5, lat: 29.8, kind: 'region' },
+		{ en: 'Phoenicia', native: 'Φοινίκη', lon: 36.05, lat: 34.45, kind: 'region' },
+		{ en: 'Syria', native: 'Συρία', lon: 38.0, lat: 35.3, kind: 'region' },
+		{ en: 'Palestine', native: 'Παλαιστίνη', lon: 34.9, lat: 31.2, kind: 'region' },
+		{ en: 'Mesopotamia', native: 'Μεσοποταμία', lon: 41.2, lat: 36.2, kind: 'region' },
+		{ en: 'Babylonia', native: 'Βαβυλωνίη', lon: 45.2, lat: 31.7, kind: 'region' },
+		{ en: 'Media', native: 'Μηδία', lon: 49.0, lat: 35.7, kind: 'region' },
+		{ en: 'Persis', native: 'Περσίς', lon: 52.5, lat: 30.8, kind: 'region' },
+		{ en: 'Armenia', native: 'Ἀρμενίη', lon: 42.4, lat: 39.4, kind: 'region' },
+		{ en: 'Cappadocia', native: 'Καππαδοκίη', lon: 35.6, lat: 38.9, kind: 'region' },
+		{ en: 'Cilicia', native: 'Κιλικίη', lon: 34.8, lat: 37.15, kind: 'region' },
+		{ en: 'Colchis', native: 'Κολχίς', lon: 42.2, lat: 42.4, kind: 'region' },
+		{ en: 'Scythia', native: 'Σκυθική', lon: 34.0, lat: 47.2, kind: 'region' },
+		{ en: 'Arabia', native: 'Ἀραβίη', lon: 40.5, lat: 27.5, kind: 'region' },
+		{ en: 'Tyrrhenian Sea', native: 'Τυρσηνικὸν Πέλαγος', lon: 12.0, lat: 39.9, kind: 'sea' },
+		{ en: 'Red Sea', native: 'Ἐρυθρὴ Θάλασσα', lon: 36.6, lat: 24.6, kind: 'sea' },
+		{ en: 'Persian Gulf', native: 'Περσικὸς κόλπος', lon: 50.6, lat: 27.6, kind: 'sea' },
+		{ en: 'Caspian Sea', native: 'Κασπίη θάλασσα', lon: 51.0, lat: 41.6, kind: 'sea' },
+		{ en: 'Maeotis', native: 'Μαιῆτις', lon: 36.6, lat: 46.1, kind: 'sea' },
+		{ en: 'Ister', native: 'Ἴστρος', lon: 26.2, lat: 44.0, kind: 'river' },
+		{ en: 'Euphrates', native: 'Εὐφρήτης', lon: 40.6, lat: 35.0, kind: 'river' },
+		{ en: 'Tigris', native: 'Τίγρις', lon: 43.4, lat: 35.7, kind: 'river' },
+		{ en: 'Halys', native: 'Ἅλυς', lon: 34.4, lat: 40.7, kind: 'river' },
+		{ en: 'Borysthenes', native: 'Βορυσθένης', lon: 33.5, lat: 47.4, kind: 'river' },
+		{ en: 'Tanais', native: 'Τάναϊς', lon: 40.2, lat: 47.6, kind: 'river' },
+		{ en: 'Caucasus', native: 'Καύκασος', lon: 44.0, lat: 42.8, kind: 'range' },
+		{ en: 'Zagros', lon: 47.6, lat: 33.6, kind: 'range' },
+		{ en: 'Haemus', native: 'Αἷμος', lon: 25.0, lat: 42.75, kind: 'range' },
+		{ en: 'Alps', native: 'Ἄλπεις', lon: 9.8, lat: 46.4, kind: 'range' },
+		{ en: 'Lebanon', native: 'Λίβανος', lon: 35.95, lat: 34.05, kind: 'range' },
+		{ en: 'Mount Etna', native: 'Αἴτνη', lon: 15.0, lat: 37.75, kind: 'peak', m: 3357 },
+		{ en: 'Mount Ararat', lon: 44.3, lat: 39.7, kind: 'peak', m: 5137 },
+		{ en: 'Mount Damavand', lon: 52.1, lat: 35.95, kind: 'peak', m: 5610 },
+		{ en: 'Arabian Desert', lon: 40.5, lat: 29.2, kind: 'desert' },
+		{ en: 'Syrian Desert', lon: 39.6, lat: 32.9, kind: 'desert' },
+		{ en: 'Scythian steppe', lon: 35.5, lat: 46.6, kind: 'plain' }
 	],
-	sources: ['Herodotus, Histories 5–9', 'Aeschylus, The Persians (472 BC)', 'Thucydides 1; Plutarch, Themistocles and Aristides', 'Pausanias, Description of Greece', 'The Serpent Column inscription (Istanbul)', 'Excavations: Delphi, Olympia, Dodona, Delos, the Acropolis, Naukratis; the Athos canal survey']
+	sources: ['Herodotus, Histories 5–9', 'Aeschylus, The Persians (472 BC)', 'Thucydides 1; Plutarch, Themistocles and Aristides', 'Pausanias, Description of Greece', 'The Serpent Column inscription (Istanbul)', 'Excavations: Delphi, Olympia, Dodona, Delos, the Acropolis, Naukratis; the Athos canal survey', 'Herodotus 3.89–97 (the satrapies and their tribute), 7.153–167 (Gelon and Himera)', 'Relief: AWS Terrain Tiles; coasts and rivers: Natural Earth 1:10m']
 };

@@ -74,3 +74,21 @@ How to use it:
 - **RECORD:** the ancestral cults are real. Munmu's rites at Suro's tomb (Samguk Yusa), and kings going back to the founder's shrine (Silla's Sijo shrine, Goguryeo's rites for Jumong) on their accession (Samguk Sagi).
 - **Not unique to Korea:** China has 籍貫 and 郡望, the ancestral seat of a family. So the bonhyang stays out of the shared-Samhan list; what is ours is the power the land gives its own blood.
 - **INVENTION:** the bonhyang as a source of peace and strength, and the land answering its own blood.
+
+## The ancestors' tombs
+
+**CANON** (Heewon, 2026-12-11). The tomb is where blood and land meet, and the chronicle goes to it again and again. For the Samhan a man's dead are not gone: they are in the ground of his house, they hear, and they are owed rites. Whoever keeps the tombs keeps the blood. The same idea runs under the Korea of today, so write it as living, not as a museum piece. Where each tomb stands and how sure we are whose it is: [The tombs of the ancestors](../world/tombs.md).
+
+**Yushin, Beopmin and the Gaya arc.**
+- **RECORD:** Kim Yushin's great-grandfather was Suro, founder of Geumgwan Gaya (his grandfather was Guhae, the last king, who gave the kingdom to Silla in 532). Yushin's sister Munhui bore Beopmin, who reigned as Munmu. So Munmu carries Suro's blood twice over: through his mother, and in the general who won his war.
+- **Why the Gaya arc is the keystone:** it is where Silla's two bloodlines meet, the Gyeongju Kim of the throne and the Gimhae Kim of the sword. Silla did not swallow Gaya; it was Gaya's blood that carried Silla to the unification. A line that was conquered ends up the conqueror's.
+- **The climax: Munmu venerates the tomb of King Suro.** RECORD (Samguk Yusa, Garakguk-gi): in 661 Munmu ordered the sacrifices at Suro's tomb kept up, calling him his fifteenth-generation ancestor, and the rites were kept for centuries. In the story this is the moment the Gaya line is recognised as Silla's own, and the enemy's dead become one's own dead ("…Mine."). **INVENTION:** the scene as staged, and its weight as the arc's climax.
+
+**Women and the tombs.**
+- **CANON:** Sunduk is shown visiting her forebears' tombs again and again: Jinheung and Jinpyung, and Hyukgose at Oneung. A queen who rules without a son rules by lineage, so she keeps the line closer than any king: she goes to the graves herself, kneels, and speaks to them. This is where she gets her authority and her comfort.
+- **RECORD:** Silla's kings sacrificed at the founder's shrine on their accession (Samguk Sagi), and Seondeok is recorded doing so early in her reign. **INVENTION:** the repeated private visits and what is said at each tomb.
+- Women are the keepers of the dead throughout (the shrine maidens at the founder's shrine, the queen who sacrifices, the wife who tends the grave). Show them at the tombs.
+
+**Modern politics.**
+- **CANON:** the same idea is alive today. In South Korea, tending the family grave (벌초 before Chuseok, 성묘 at it) and the clan seat still bind people. In the North, a “Taebek-mountain bloodline” (the Kim family’s own phrase, in its Korean form) is the ruling family’s claim to rule, and Dangun's tomb at Kangdong was rebuilt as a national monument in 1993 (RECORD, North Korean state claim; the tomb itself is a later construction). Both Koreas treat blood and ancestral ground as legitimacy.
+- **How to use it:** let a reader feel the echo without a lecture. The chronicle takes no side in today's politics; it shows that the question "whose ground, whose blood?" is old, and that it is still asked.

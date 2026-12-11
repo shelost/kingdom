@@ -5,7 +5,7 @@
  */
 import { geoAlbers, geoConicConformal, type GeoProjection } from 'd3-geo';
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RedFormat } from 'three';
-import { coverNoise, coverRgb } from '$lib/worldRelief';
+import { coverNoise, coverRgb, valueNoise } from '$lib/worldRelief';
 import type { RegionSpec } from './types';
 
 type Pt = [number, number];
@@ -14,6 +14,8 @@ export interface RegionGround {
 	id: string;
 	projection: { kind: 'albers' | 'conformal'; parallels: [number, number]; rotate: [number, number]; center: [number, number]; scale: number; translate: [number, number] };
 	frame: { x: number; y: number; w: number; h: number };
+	/** Set on a wider world baked under a region: the region's id. */
+	outer?: string | null;
 	nx: number;
 	ny: number;
 	countries: Pt[][];
@@ -29,6 +31,21 @@ export interface Region {
 	proj: GeoProjection;
 	/** metres across the frame, east to west at its middle */
 	widthM: number;
+	/**
+	 * The wider, coarser world the region lies on (greece-world under greece), in the same projection and
+	 * scale, so a frame fraction outside 0…1 still names a point on it. Null where the region stands alone.
+	 */
+	outer: Region | null;
+}
+
+/** Regions that lie on a wider world bake. */
+const OUTER: Record<string, string> = { greece: 'greece-world', 'greece-world': 'greece-globe', america: 'america-globe' };
+
+/** The region and the wider worlds under it, finest first. */
+export function levelsOf(r: Region): Region[] {
+	const out: Region[] = [];
+	for (let l: Region | null = r; l; l = l.outer) out.push(l);
+	return out;
 }
 
 const cache = new Map<string, Promise<Region>>();
@@ -37,9 +54,10 @@ export function loadRegion(id: string): Promise<Region> {
 	let p = cache.get(id);
 	if (!p) {
 		p = (async () => {
-			const [ground, buf] = await Promise.all([
+			const [ground, buf, outer] = await Promise.all([
 				fetch(`/region/${id}.json`).then((r) => r.json() as Promise<RegionGround>),
-				fetch(`/region/${id}-terrain.bin`).then((r) => r.arrayBuffer())
+				fetch(`/region/${id}-terrain.bin`).then((r) => r.arrayBuffer()),
+				OUTER[id] ? loadRegion(OUTER[id]).catch(() => null) : Promise.resolve(null)
 			]);
 			const raw = new Int16Array(buf);
 			const grid = despike(raw, ground.nx, ground.ny);
@@ -54,7 +72,7 @@ export function loadRegion(id: string): Promise<Region> {
 			const a = proj.invert!([f.x, f.y + f.h / 2]);
 			const b = proj.invert!([f.x + f.w, f.y + f.h / 2]);
 			const widthM = a && b ? haversine(a as Pt, b as Pt) : 1e6;
-			return { ground, grid, proj, widthM };
+			return { ground, grid, proj, widthM, outer };
 		})();
 		cache.set(id, p);
 	}
@@ -95,6 +113,53 @@ export function metresAtUV(r: Region, u: number, v: number): number {
 	const c = g[(j + 1) * nx + i];
 	const d = g[(j + 1) * nx + i + 1];
 	return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+}
+
+/** The outer world's frame fractions for a frame fraction of the region (outside 0…1 too). */
+export function outerUV(r: Region, u: number, v: number): Pt | null {
+	const o = r.outer;
+	if (!o) return null;
+	const f = r.ground.frame;
+	const F = o.ground.frame;
+	return [(f.x + u * f.w - F.x) / F.w, (f.y + v * f.h - F.y) / F.h];
+}
+
+const inside = (u: number, v: number) => u >= 0 && u <= 1 && v >= 0 && v <= 1;
+
+/**
+ * Metres at a frame fraction of the region, read off the outer world where the region's own grid ends,
+ * faded to the open sea only at the outermost edge.
+ */
+export function groundMetres(r: Region, u: number, v: number): number {
+	if (!r.outer) return metresAtUV(r, u, v) * edgeFade(u, v, r.ground.frame.w / r.ground.frame.h);
+	if (inside(u, v)) return metresAtUV(r, u, v);
+	const o = outerUV(r, u, v)!;
+	return groundMetres(r.outer, o[0], o[1]);
+}
+
+/** Whether a frame fraction of the region lies on any ground (its own or a wider world's). */
+export function onGround(r: Region, u: number, v: number, pad = 0.01): boolean {
+	if (!r.outer) return u > pad && u < 1 - pad && v > pad && v < 1 - pad;
+	const o = outerUV(r, u, v)!;
+	return onGround(r.outer, o[0], o[1], pad);
+}
+
+/** How dry the ground is at a frame fraction of the region, from the finest level that holds it. */
+export function dryAt(r: Region, id: string, u: number, v: number): number {
+	if (!inside(u, v) && r.outer) {
+		const o = outerUV(r, u, v)!;
+		return dryAt(r.outer, id, o[0], o[1]);
+	}
+	const { nx, ny } = r.ground;
+	const i = Math.max(0, Math.min(nx - 1, Math.round(u * (nx - 1))));
+	const j = Math.max(0, Math.min(ny - 1, Math.round(v * (ny - 1))));
+	return baseOf(r, id).dry[j * nx + i];
+}
+
+/** The latitude at a frame fraction of the region. */
+export function latAtUV(r: Region, u: number, v: number): number {
+	const f = r.ground.frame;
+	return r.proj.invert!([f.x + u * f.w, f.y + v * f.h])?.[1] ?? 0;
 }
 
 /** A lon/lat as frame fractions (u across, v down), or null off the map. */
@@ -143,6 +208,52 @@ export const DEEP_SEA = { light: '#1d4f86', dark: '#08243f' };
  */
 function dryness(id: string, lon: number, lat: number): number {
 	if (id === 'america') {
+		const w = smooth(23.5, 25.5, lat) * smooth(50.5, 48.5, lat) * smooth(-127, -124.5, lon) * smooth(-65, -67.5, lon);
+		return w > 0.999 ? lower48Dryness(lon, lat) : americasDryness(lon, lat) * (1 - w) + (w > 0 ? lower48Dryness(lon, lat) * w : 0);
+	}
+	const w = smooth(-1, 1.5, lon) * smooth(61, 58.5, lon) * smooth(19, 21.5, lat) * smooth(52, 49.5, lat);
+	return w > 0.999 ? greekWorldDryness(lon, lat) : worldDryness(lon, lat) * (1 - w) + (w > 0 ? greekWorldDryness(lon, lat) * w : 0);
+}
+
+/** The Americas beyond the lower forty-eight: boreal Canada and Alaska, the tundra, Mexico dry in the north and green in the south. */
+function americasDryness(lon: number, lat: number): number {
+	if (lat > 50) return 0.12 + smooth(62, 68, lat) * 0.25 + smooth(-112, -104, lon) * smooth(52, 50, lat) * 0.4;
+	if (lat < 33 && lat > 22) {
+		/* Baja and the Sonoran and Chihuahuan deserts; the Sierra Madre greener */
+		const sierra = Math.exp(-(((lon + 105.5 + (lat - 26) * 0.45) / 1.4) ** 2));
+		return Math.max(0.35, 0.9 - sierra * 0.35 - smooth(-99, -97, lon) * 0.45);
+	}
+	if (lat <= 22) return 0.18 + smooth(-89, -88, lon) * smooth(19, 21, lat) * 0.25;
+	return 0.3;
+}
+
+/**
+ * The Old World beyond the Mediterranean, in outline: the Sahara and Arabia, the Sahel and the Congo's forest,
+ * the Horn, India's monsoon and the Thar, the steppes and deserts of Central Asia, Europe's forest, the taiga and tundra.
+ */
+function worldDryness(lon: number, lat: number): number {
+	if (lat > 66) return 0.35;
+	if (lat > 50) return 0.12 + smooth(48, 56, lon) * smooth(56, 52, lat) * 0.45;
+	/* Central Asia: the Kazakh steppe, the Karakum and Kyzylkum, the Taklamakan, the Gobi */
+	if (lon > 48 && lat > 36) return lon > 75 && lat < 42 ? 0.92 : 0.62 + smooth(46, 42, lat) * 0.25;
+	/* India and beyond: the monsoon's wet east, the Thar's desert in the west */
+	if (lon > 66 && lat < 36) {
+		const thar = smooth(76, 72, lon) * smooth(22, 24.5, lat) * smooth(31, 29, lat);
+		return Math.max(0.15 + smooth(85, 78, lon) * 0.25, thar * 0.9, smooth(30, 27, lat) * smooth(66, 70, lon) * smooth(72, 68, lon) * 0.8);
+	}
+	/* Iberia and Europe's west */
+	if (lon < 0 && lat > 36) return 0.25 + smooth(43, 38, lat) * 0.3;
+	/* the Sahara and Arabia */
+	if (lat > 15) return 0.97 - smooth(17, 15, lat) * 0.15 - smooth(-14, -16.5, lon) * smooth(15, 18, lat) * 0.1;
+	/* the Horn and East Africa */
+	const horn = smooth(39, 43, lon) * smooth(-2, 3, lat) * (lon < 66 ? 1 : 0);
+	/* the Sahel, then the forest */
+	const sahel = lat > 0 ? smooth(5, 13, lat) : smooth(-6, -12, lat) * 0.6;
+	return Math.max(0.12 + sahel * 0.55, horn * 0.8);
+}
+
+function lower48Dryness(lon: number, lat: number): number {
+	{
 		let d = smooth(-97.5, -103, lon) * 0.62;
 		/* the deserts: Mojave, Sonoran, Chihuahuan, the Great Basin, the Colorado Plateau's red rock */
 		const sw = smooth(37.8, 35.6, lat) * smooth(-119.2, -117.2, lon) * smooth(-102, -104.5, lon);
@@ -156,17 +267,91 @@ function dryness(id: string, lon: number, lat: number): number {
 		d = Math.max(d, smooth(-97.2, -99.5, lon) * smooth(31.5, 29.5, lat) * 0.6);
 		return Math.min(1, d);
 	}
-	/* Greece and the Aegean: the dry south and islands; Libya and Egypt past the coast */
-	if (lat < 31.6) {
-		const nile = smooth(29.6, 30.4, lon) * smooth(32.6, 31.8, lon);
-		return Math.max(0.05, 1 - nile * smooth(29.6, 30.2, lat + 0.5));
+}
+
+/** The Nile's course, lon at a lat, from the delta's head down to Aswan (Natural Earth, simplified). */
+function nileLon(lat: number): number {
+	const P: [number, number][] = [
+		[24.0, 32.9],
+		[25.0, 32.85],
+		[25.7, 32.65],
+		[26.15, 32.7],
+		[26.6, 31.9],
+		[27.2, 31.2],
+		[28.1, 30.75],
+		[29.0, 30.95],
+		[30.1, 31.25]
+	];
+	if (lat <= P[0][0]) return P[0][1];
+	for (let i = 1; i < P.length; i++) if (lat <= P[i][0]) return P[i - 1][1] + ((P[i][1] - P[i - 1][1]) * (lat - P[i - 1][0])) / (P[i][0] - P[i - 1][0]);
+	return P[P.length - 1][1];
+}
+
+/** Distance in degrees from a point to a segment, lon scaled by the latitude. */
+function segDeg(lon: number, lat: number, a: [number, number], b: [number, number]): number {
+	const k = Math.cos((lat * Math.PI) / 180);
+	const px = (lon - a[0]) * k;
+	const py = lat - a[1];
+	const bx = (b[0] - a[0]) * k;
+	const by = b[1] - a[1];
+	const t = Math.max(0, Math.min(1, (px * bx + py * by) / (bx * bx + by * by)));
+	return Math.hypot(px - bx * t, py - by * t);
+}
+
+/**
+ * The Greek world and its neighbours, how dry, from where they lie (true in outline, drawn freehand):
+ * Europe north of the Balkans in forest, the Pontic steppe, Greece's dry south, the Anatolian and Iranian
+ * plateaus, the Levant's green coast and the Syrian desert behind it, the two rivers' watered plain, the
+ * Sahara and Arabia, broken by the Nile's green thread and the Delta.
+ */
+function greekWorldDryness(lon: number, lat: number): number {
+	/* the Mediterranean north: forest past the Balkans and the Alps, drier to the south */
+	let d = 0.55 - smooth(39.2, 41.5, lat) * 0.3 - smooth(42, 45.5, lat) * 0.12;
+	/* the Pontic and Caspian steppe, north of the Black Sea and the Caucasus */
+	d = Math.max(d, smooth(45.2, 46.8, lat) * smooth(28.5, 31, lon) * 0.62);
+	/* the Anatolian plateau, the Armenian highland, Iran's plateau */
+	const anatolia = smooth(29.5, 31, lon) * smooth(41, 40, lat) * smooth(37.2, 38.2, lat) * smooth(45, 43, lon);
+	d = Math.max(d, (0.48 * smooth(29, 30, lon) + anatolia * 0.16) * smooth(41.9, 41.1, lat));
+	d = Math.max(d, smooth(45.5, 48.5, lon) * smooth(37.5, 36, lat) * 0.72);
+	/* North Africa: desert nearly to the sea, but for Tunisia's and Algeria's coast and Cyrenaica's green hills */
+	if (lat < 37.6 && lon < 34) {
+		const maghreb = smooth(12.5, 10.5, lon) * smooth(33.6, 35.2, lat);
+		const cyrene = Math.exp(-(((lon - 21.6) / 1.15) ** 2) - ((lat - 32.6) / 0.38) ** 2);
+		const sahara = smooth(34.2, 33.0, lat + smooth(12, 10, lon) * 1.6);
+		d = Math.max(d, (0.97 - Math.max(maghreb, cyrene) * 0.5) * Math.max(sahara, smooth(12.5, 13.5, lon) * smooth(33.4, 32.9, lat)));
 	}
-	return 0.55 - smooth(39.2, 41.5, lat) * 0.3 - smooth(36, 39.5, lon - 0) * 0.0;
+	/* Arabia and the Syrian desert, behind the Levant's coast and below the Fertile Crescent */
+	if (lon > 34) {
+		const coast = smooth(35.9, 36.9, lon) * smooth(33.5, 31.2, lat);
+		const crescentSouth = 34.6 - smooth(38, 42.5, lon) * 1.6 - smooth(44.5, 47.5, lon) * 1.4;
+		const desert = Math.max(smooth(crescentSouth + 0.6, crescentSouth - 0.6, lat) * smooth(35.4, 36.4, lon), coast, smooth(31.0, 29.6, lat));
+		d = Math.max(d, 0.45 + desert * 0.53);
+	}
+	/* Sinai */
+	if (lon > 32.3 && lon < 35 && lat < 31.3) d = Math.max(d, 0.95);
+	/* the green threads: the Nile and its Delta, the Tigris and Euphrates, the Jordan */
+	if (lat < 31.7 && lat > 23.5) {
+		const nile = 1 - smooth(0.12, 0.32, Math.abs(lon - nileLon(Math.min(lat, 30.1))) * Math.cos((lat * Math.PI) / 180));
+		const delta = lat > 30.0 ? smooth(30.0, 30.2, lat) * (1 - smooth(0, 1, Math.abs(lon - 31.1) / (0.25 + (lat - 30) * 0.85))) : 0;
+		d = Math.min(d, 1 - Math.max(nile, delta) * 0.92);
+	}
+	const two = Math.min(
+		segDeg(lon, lat, [38.4, 36.5], [41.0, 34.5]),
+		segDeg(lon, lat, [41.0, 34.5], [44.3, 33.0]),
+		segDeg(lon, lat, [44.3, 33.0], [47.6, 30.6]),
+		segDeg(lon, lat, [42.6, 37.1], [44.3, 33.4]),
+		segDeg(lon, lat, [44.3, 33.0], [46.2, 32.5])
+	);
+	d = Math.min(d, 0.32 + smooth(0.12, 0.65, two) * 0.68);
+	d = Math.min(d, 0.4 + smooth(0.08, 0.25, segDeg(lon, lat, [35.6, 33.1], [35.55, 31.4])) * 0.6);
+	return Math.max(0.05, Math.min(1, d));
 }
 
 interface Base {
-	/** lon, lat per grid cell, for the rain */
+	/** how dry each grid cell is */
 	dry: Float32Array;
+	/** each cell's latitude, for the snow line */
+	lat: Float32Array;
 }
 const bases = new WeakMap<Region, Base>();
 function baseOf(r: Region, id: string): Base {
@@ -175,12 +360,15 @@ function baseOf(r: Region, id: string): Base {
 	const { nx, ny } = r.ground;
 	const f = r.ground.frame;
 	const dry = new Float32Array(nx * ny);
+	const lats = new Float32Array(nx * ny);
 	for (let j = 0; j < ny; j++)
 		for (let i = 0; i < nx; i++) {
 			const ll = r.proj.invert!([f.x + (i / (nx - 1)) * f.w, f.y + (j / (ny - 1)) * f.h]);
-			dry[j * nx + i] = ll ? dryness(id, ll[0], ll[1]) : 0;
+			lats[j * nx + i] = ll ? ll[1] : 0;
+			/* a slow noise breaks the cover's edges, so no band of grass or sand runs ruler-straight */
+			dry[j * nx + i] = ll ? Math.max(0, Math.min(1, dryness(id, ll[0], ll[1]) + (valueNoise(ll[0] * 1.7, ll[1] * 1.7) - 0.5) * 0.16)) : 0;
 		}
-	b = { dry };
+	b = { dry, lat: lats };
 	bases.set(r, b);
 	return b;
 }
@@ -215,11 +403,13 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 	const { nx, ny } = r.ground;
 	const H = Math.round((W * f.h) / f.w);
 	const aspect = f.w / f.h;
-	const { dry } = baseOf(r, spec.id);
+	const { dry, lat: latOf } = baseOf(r, spec.id);
 	const g0 = r.grid;
 	const cellM = r.widthM / nx;
-	const ex = spec.id === 'greece' ? 1.6 : 2.6;
-	const snowLine = spec.id === 'greece' ? 2350 : 3500;
+	const ex = spec.id === 'greece' ? 2.4 : 2.6;
+	const snowBase = spec.id === 'greece' ? 2350 : 3500;
+	/* the snow comes down toward the poles: the Alps' glaciers, Alaska's ranges, Greenland's ice */
+	const snowAt = (lat: number) => snowBase * Math.max(0.03, Math.min(1.15, (74 - Math.abs(lat)) / 32));
 	const sx = W / f.w;
 
 	/* the woods, as a mask on the grid */
@@ -246,9 +436,10 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 		for (let i = 0; i < nx; i++) {
 			const k = j * nx + i;
 			const m = g0[k];
+			const snowLine = snowAt(latOf[k]);
 			const u = i / (nx - 1);
 			const v = j / (ny - 1);
-			const fade = edgeFade(u, v, aspect);
+			const fade = r.outer ? 1 : edgeFade(u, v, aspect);
 			const l = g0[k - (i > 0 ? 1 : 0)];
 			const rr = g0[k + (i < nx - 1 ? 1 : 0)];
 			const up = g0[k - (j > 0 ? nx : 0)];
@@ -373,12 +564,12 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 					wi.data[p] = c[0] * 0.75;
 					wi.data[p + 1] = c[1] * 0.75;
 					wi.data[p + 2] = c[2] * 0.75;
-					wi.data[p + 3] = 235;
+					wi.data[p + 3] = 245;
 				} else {
 					wi.data[p] = c[0];
 					wi.data[p + 1] = c[1];
 					wi.data[p + 2] = c[2];
-					wi.data[p + 3] = 92;
+					wi.data[p + 3] = 122;
 				}
 			}
 		wg.putImageData(wi, 0, 0);
@@ -413,6 +604,19 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 		g.drawImage(out, 0, 0);
 	}
 
+	/* America's wider world: all of it is beyond the lower forty-eight, so all of it is quieter */
+	if (spec.id === 'america' && r.ground.outer) {
+		const out = document.createElement('canvas');
+		out.width = W;
+		out.height = H;
+		const og = out.getContext('2d')!;
+		og.fillStyle = o.light ? 'rgba(240,236,228,0.38)' : 'rgba(10,12,16,0.42)';
+		og.fillRect(0, 0, W, H);
+		og.globalCompositeOperation = 'destination-in';
+		og.drawImage(landMask(r, W, H), 0, 0);
+		g.drawImage(out, 0, 0);
+	}
+
 	for (const z of o.zones ?? []) {
 		g.save();
 		g.translate(z.u * W, z.v * H);
@@ -439,8 +643,8 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 		}
 	}
 
-	/* the modern borders round about: faint and dashed (Greece's are a later age's) */
-	if (spec.id === 'greece') {
+	/* the modern borders round about: faint and dashed (Greece's are a later age's, and a wider world's are far off) */
+	if (spec.id === 'greece' || r.ground.outer) {
 		g.setLineDash([W / 300, W / 400]);
 		g.strokeStyle = 'rgba(30,24,18,0.22)';
 		g.lineWidth = W / 1600;
@@ -503,6 +707,7 @@ function landMask(r: Region, W: number, H: number): HTMLCanvasElement {
  * frame's edges sunk deep so the water runs on past the map.
  */
 export function depthTexture(r: Region): DataTexture {
+	if (r.outer) return worldDepthTexture(r);
 	const { nx, ny } = r.ground;
 	const aspect = r.ground.frame.w / r.ground.frame.h;
 	const data = new Uint16Array(nx * ny);
@@ -510,6 +715,48 @@ export function depthTexture(r: Region): DataTexture {
 		for (let i = 0; i < nx; i++) {
 			const m = r.grid[j * nx + i];
 			const fade = edgeFade(i / (nx - 1), j / (ny - 1), aspect);
+			const d = Math.max(-600, Math.min(12000, -m));
+			data[j * nx + i] = DataUtils.toHalfFloat(d * fade + 3000 * (1 - fade));
+		}
+	const t = new DataTexture(data, nx, ny, RedFormat, HalfFloatType);
+	t.magFilter = LinearFilter;
+	t.minFilter = LinearFilter;
+	t.generateMipmaps = false;
+	t.needsUpdate = true;
+	return t;
+}
+
+/**
+ * The sea's depth over the whole outer world, at about the region's own cell size: the region's grid
+ * where it reaches, the outer world's beyond, its far edges sunk deep. The texture spans the outer frame.
+ */
+function worldDepthTexture(r: Region): DataTexture {
+	const levels = levelsOf(r);
+	const o = levels[levels.length - 1];
+	const F = o.ground.frame;
+	const f = r.ground.frame;
+	const cell = f.w / r.ground.nx;
+	const nx = Math.min(3200, Math.round(F.w / cell));
+	const ny = Math.round((nx * F.h) / F.w);
+	const aspect = F.w / F.h;
+	const data = new Uint16Array(nx * ny);
+	for (let j = 0; j < ny; j++)
+		for (let i = 0; i < nx; i++) {
+			const ou = i / (nx - 1);
+			const ov = j / (ny - 1);
+			const px = F.x + ou * F.w;
+			const py = F.y + ov * F.h;
+			let m = 0;
+			for (const l of levels) {
+				const g = l.ground.frame;
+				const u = (px - g.x) / g.w;
+				const v = (py - g.y) / g.h;
+				if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {
+					m = metresAtUV(l, u, v);
+					break;
+				}
+			}
+			const fade = edgeFade(ou, ov, aspect);
 			const d = Math.max(-600, Math.min(12000, -m));
 			data[j * nx + i] = DataUtils.toHalfFloat(d * fade + 3000 * (1 - fade));
 		}

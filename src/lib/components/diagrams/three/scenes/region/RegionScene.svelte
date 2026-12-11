@@ -24,7 +24,7 @@
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from '../map/waterMaterial';
 	import { FLOATING, buildFigure, buildModel } from './siteModels';
 	import { REGION_SPECS, type RegionLayer, type RegionSite } from '$lib/regionMaps';
-	import { depthTexture, edgeFade, loadRegion, metresAtUV, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
+	import { depthTexture, dryAt, groundMetres, latAtUV, levelsOf, loadRegion, metresAtUV, onGround, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
 	import { logoSvg } from '$lib/regionMaps/logos';
 	import { PEOPLE_PER_US_FIGURE, PLACES, RACES, RURAL } from '$lib/regionMaps/usPeople';
 
@@ -67,23 +67,25 @@
 	const hs = $derived(region ? (spec.lift * W) / region.widthM : 0);
 	const kmW = $derived(region ? (1000 * W) / region.widthM : 0.01);
 
+	/* frame fractions of the region; past 0…1 the outer world (Greece's Mediterranean) carries the ground */
 	const yAt = (r: Region, u: number, v: number) => {
-		const m = metresAtUV(r, u, v) * edgeFade(u, v, aspect);
+		const m = groundMetres(r, u, v);
 		return m > 0 ? m * hs : Math.max(-0.08, m * hs * 0.05);
 	};
 	const toWorld = (r: Region, lon: number, lat: number, lift = 0): Vec3 | null => {
 		const uv = uvOf(r, lon, lat);
-		if (!uv || uv[0] < 0.01 || uv[0] > 0.99 || uv[1] < 0.01 || uv[1] > 0.99) return null;
+		if (!uv || !onGround(r, uv[0], uv[1])) return null;
 		return [uv[0] * W - W / 2, Math.max(0, yAt(r, uv[0], uv[1])) + lift, uv[1] * D - D / 2];
 	};
 	const worldUV = (wx: number, wz: number): [number, number] => [(wx + W / 2) / W, (wz + D / 2) / D];
+	const inside01 = (u: number, v: number) => u >= 0 && u <= 1 && v >= 0 && v <= 1;
 
 	$effect(() => {
 		if (!region) return;
-		/* the lower forty-eight or the Aegean in view, room on the left for the panel */
-		const fw = id === 'america' ? W * 0.8 : W * 0.66;
-		const fd = id === 'america' ? D * 0.7 : D * 0.74;
-		const cx = id === 'america' ? W * 0.01 : -W * 0.03;
+		/* the lower forty-eight, or the Aegean with its shores round it (Italy's heel to the Levant), room on the left for the panel */
+		const fw = id === 'america' ? W * 0.8 : W * 0.86;
+		const fd = id === 'america' ? D * 0.7 : D * 0.92;
+		const cx = id === 'america' ? W * 0.01 : W * 0.02;
 		const panel = kit.narrow ? 0 : fw * 0.3;
 		kit.fit(box(cx - fw / 2 - panel, cx + fw / 2, -fd / 2, fd / 2, 1.2), { az: 0, el: 0.95 });
 	});
@@ -109,9 +111,51 @@
 
 	const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 });
 	let groundTex: THREE.CanvasTexture | null = null;
+	/*
+	 * The wider worlds under the region (Greece: the Mediterranean, then the globe; America: the globe), each a
+	 * little lower and further back in depth than the finer one, so the fine ground always wins at its seam.
+	 */
+	interface Level {
+		region: Region;
+		geo: THREE.PlaneGeometry;
+		mat: THREE.MeshStandardMaterial;
+		at: Vec3;
+	}
+	let outers = $state.raw<Level[]>([]);
 	$effect(() => {
 		const r = region;
-		if (!r) return;
+		const old = untrack(() => outers);
+		const list: Level[] = [];
+		if (r) {
+			const f = r.ground.frame;
+			const d0 = (W * f.h) / f.w;
+			const levels = levelsOf(r);
+			for (let k = 1; k < levels.length; k++) {
+				const o = levels[k];
+				const inner = levels[k - 1].ground.frame;
+				const F = o.ground.frame;
+				const sx = Math.min(o.ground.nx, 640);
+				const sy = Math.round((sx * o.ground.ny) / o.ground.nx);
+				const g = new THREE.PlaneGeometry((W * F.w) / f.w, (W * F.h) / f.w, sx - 1, sy - 1).rotateX(-Math.PI / 2);
+				const pos = g.attributes.position;
+				for (let j = 0; j < sy; j++)
+					for (let i = 0; i < sx; i++) {
+						const px = F.x + (i / (sx - 1)) * F.w;
+						const py = F.y + (j / (sy - 1)) * F.h;
+						const iu = (px - inner.x) / inner.w;
+						const iv = (py - inner.y) / inner.h;
+						const under = iu > 0.002 && iu < 0.998 && iv > 0.002 && iv < 0.998;
+						pos.setY(j * sx + i, untrack(() => yAt(r, (px - f.x) / f.w, (py - f.y) / f.h)) - (under ? W * 0.0006 * k : 0));
+					}
+				g.computeVertexNormals();
+				const mat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2 * k, polygonOffsetUnits: 4 * k });
+				list.push({ region: o, geo: g, mat, at: [((F.x + F.w / 2 - f.x) / f.w) * W - W / 2, 0, ((F.y + F.h / 2 - f.y) / f.h) * d0 - d0 / 2] });
+			}
+		}
+		outers = list;
+		old.forEach((l) => (l.geo.dispose(), l.mat.map?.dispose(), l.mat.dispose()));
+	});
+	function paintFor(r: Region) {
 		const f = r.ground.frame;
 		const kmF = (km: number) => (km * 1000 * f.w) / r.widthM;
 		const seeds = (spec.seeds ?? []).flatMap((s) => {
@@ -143,10 +187,22 @@
 		const tex = new THREE.CanvasTexture(cv);
 		tex.colorSpace = THREE.SRGBColorSpace;
 		tex.anisotropy = 8;
+		return tex;
+	}
+	$effect(() => {
+		const r = region;
+		if (!r) return;
+		const tex = paintFor(r);
 		groundMat.map = tex;
 		groundMat.needsUpdate = true;
 		groundTex?.dispose();
 		groundTex = tex;
+		for (const l of outers) {
+			const ot = paintFor(l.region);
+			l.mat.map?.dispose();
+			l.mat.map = ot;
+			l.mat.needsUpdate = true;
+		}
 		invalidate();
 	});
 
@@ -158,12 +214,20 @@
 	$effect(() => {
 		const r = region;
 		if (!r) return;
-		const big = 6;
+		const top = levelsOf(r).at(-1)!;
+		const big = r.outer ? (3 * top.ground.frame.w) / r.ground.frame.w : 6;
 		const g = new THREE.PlaneGeometry(W * big, W * big, 1, 1).rotateX(-Math.PI / 2);
 		const pos = g.attributes.position;
 		const uv = g.attributes.uv;
 		const d = untrack(() => D);
-		for (let k = 0; k < pos.count; k++) uv.setXY(k, (pos.getX(k) + W / 2) / W, (pos.getZ(k) + d / 2) / d);
+		/* the depth map spans the outer world where there is one, the region's own frame otherwise */
+		const f = r.ground.frame;
+		const F = top.ground.frame;
+		const x0 = ((F.x - f.x) / f.w) * W - W / 2;
+		const z0 = ((F.y - f.y) / f.h) * d - d / 2;
+		const ow = (W * F.w) / f.w;
+		const od = (W * F.h) / f.w;
+		for (let k = 0; k < pos.count; k++) uv.setXY(k, (pos.getX(k) - x0) / ow, (pos.getZ(k) - z0) / od);
 		g.setAttribute('depth', new THREE.Float32BufferAttribute(new Array(pos.count).fill(3000), 1));
 		g.setAttribute('rim', new THREE.Float32BufferAttribute(new Array(pos.count).fill(1e4), 1));
 		g.setAttribute('shore', new THREE.Float32BufferAttribute(new Array(pos.count * 2).fill(0), 2));
@@ -185,6 +249,8 @@
 
 	const zoomK = $derived(kit.zoom.k);
 	const shown = (rank: number) => labels && (rank === 1 || (rank === 2 && zoomK > 1.5) || zoomK > 2.6);
+	/* the cities come sooner than other places (Heewon, 2026-12-11: "make the city states more clear and visible") */
+	const cityShown = (rank: number) => labels && (rank === 1 || (rank === 2 && zoomK > 1.15) || zoomK > 1.75);
 	/** Model size: a share of the map, shrinking a little as the reader comes close. */
 	const S = $derived(W * 0.019 * (1 / Math.max(1, zoomK)) ** 0.55);
 	/** Gods stand a little larger than the sites. */
@@ -491,6 +557,29 @@
 				if (put[w.kind].length >= n) break;
 			}
 		}
+		/*
+		 * And the forests the land cover says are there, over the map and a good way past it (Heewon, 2026-12-11:
+		 * "exaggerate the elevation and nature a bit more"): wherever it is wet enough, low enough, not too steep,
+		 * a tree; pines high and north, broadleaf below.
+		 */
+		const auto = id === 'greece' ? 7000 : 9000;
+		const spread = 0.45;
+		for (let tries = 0; tries < auto * 6 && put.pine.length + put.broad.length < auto + 2600; tries++) {
+			const u = -spread + rnd() * (1 + 2 * spread);
+			const v = -spread + rnd() * (1 + 2 * spread);
+			if (!onGround(r, u, v, 0.08)) continue;
+			const m = groundMetres(r, u, v);
+			if (m < 30) continue;
+			const lat = latAtUV(r, u, v);
+			const tree = snow * Math.max(0.15, Math.min(1.1, (72 - Math.abs(lat)) / 30));
+			if (m > tree) continue;
+			const d = dryAt(r, id, u, v);
+			if (d > 0.4 || rnd() > (0.4 - d) * 3.2) continue;
+			const pine = m > tree * 0.45 || Math.abs(lat) > 52 || rnd() < 0.25;
+			const s = size * (0.75 + rnd() * 0.5) * (inside01(u, v) ? 1 : 1.5);
+			m4.compose(new THREE.Vector3(u * W - W / 2, yAt(r, u, v), v * D - D / 2), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6), new THREE.Vector3(s, s * (0.8 + rnd() * 0.4), s));
+			put[pine ? 'pine' : 'broad'].push(m4.clone());
+		}
 		const make = (geo: THREE.BufferGeometry, mat: THREE.Material, list: THREE.Matrix4[]) => {
 			if (!list.length) return null;
 			const im = new THREE.InstancedMesh(geo, mat, list.length);
@@ -589,6 +678,14 @@
 	const tipOf = (s: RegionSite) => [s.native ? `${s.en} · ${s.native}` : s.en, s.date, s.who].filter(Boolean).join(' — ') + `\n\n${s.note}`;
 	/** Small realms named only when the reader comes close, so the Isthmus is not a pile of banners. */
 	const MINOR_REALM = new Set(['corinth', 'aegina', 'argos']);
+	/** A city-state's seat, whose realm label already names it: Athens over Athens. */
+	const seatOf = $derived(new Map((spec.polities ?? []).filter((p) => !p.edge && spec.sites.find((s) => s.id === p.seat)?.en === p.en).map((p) => [p.seat, p.id])));
+	const realmShown = (pid: string) => labels && layers.political && parts.realms && (MINOR_REALM.has(pid) ? zoomK > 1.7 : true);
+	/** The city's own pill waits until close in while its realm's label says the same name. */
+	const twin = (s: RegionSite) => {
+		const pid = seatOf.get(s.id);
+		return !!pid && realmShown(pid) && zoomK < 1.6;
+	};
 	const zoneIcon = (en: string) => (/oil|shale|basin|bakken|refiner/i.test(en) ? 'oil_barrel' : /rust|auto/i.test(en) ? 'factory' : 'grass');
 	const placeKind = (s: RegionSite) => (s.model === 'capital' ? 'capital' : s.model === 'port' ? 'port' : s.model === 'peak' ? 'mountain' : 'city');
 
@@ -596,6 +693,7 @@
 		terrain?.dispose();
 		groundTex?.dispose();
 		groundMat.dispose();
+		outers.forEach((l) => (l.geo.dispose(), l.mat.map?.dispose(), l.mat.dispose()));
 		seaGeo?.dispose();
 		seaDepth?.dispose();
 		sea.mat.dispose();
@@ -610,6 +708,9 @@
 {#if terrain}
 	<T.Mesh geometry={terrain} material={groundMat} receiveShadow />
 {/if}
+{#each outers as l (l.region.ground.id)}
+	<T.Mesh geometry={l.geo} material={l.mat} position={l.at} receiveShadow />
+{/each}
 {#if seaGeo}
 	<T.Mesh geometry={seaGeo} material={sea.mat} position.y={0.004} renderOrder={1} />
 {/if}
@@ -627,7 +728,7 @@
 	{#if picked === p.site.id}
 		<T.Mesh geometry={beamGeo} material={beamMat} position={p.ground} scale={[S * 1.4, S * 9, S * 1.4]} />
 	{/if}
-	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={shown(p.site.rank) || picked === p.site.id} title={tipOf(p.site)}>
+	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={(p.site.layer === 'political' ? cityShown(p.site.rank) && !twin(p.site) : shown(p.site.rank)) || picked === p.site.id} title={tipOf(p.site)}>
 		{#if p.site.layer === 'myth'}
 			<span class="holy-at">
 				<button type="button" class="myth-pill" class:small={p.site.rank > 1} onclick={() => onpick?.(p.site.id)}>
@@ -639,7 +740,7 @@
 		{:else if p.site.layer === 'economic'}
 			<button type="button" class="hub-chip" class:signature={p.site.rank === 1} style:--hc={p.tint} onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
 		{:else}
-			<button type="button" class="place {placeKind(p.site)}" onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
+			<button type="button" class="place {placeKind(p.site)}" class:sided={!!p.site.side} style:--pc={p.site.side ? p.tint : undefined} onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
 		{/if}
 	</KitLabel>
 {/each}
@@ -696,9 +797,9 @@
 {/each}
 
 {#each banners as b (b.key)}
-	{@const h = S * 2.6}
-	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S, h, S]} castShadow />
-	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.5, b.at[2]]} scale={S * 0.95} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
+	{@const h = S * 3.0}
+	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S * 1.15, h, S * 1.15]} castShadow />
+	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.56, b.at[2]]} scale={S * 1.1} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
 {/each}
 
 {#each realms as r (r.id)}
@@ -899,6 +1000,35 @@
 				box-shadow:
 					0 0 0 1.5px var(--bg),
 					0 0 0 2.5px var(--gold);
+			}
+		}
+		/* a city of a side wears its colour: a dot ringed in it, and a ruling city a solid pill with a gold rim */
+		&.sided i {
+			width: 0.62em;
+			height: 0.62em;
+			background: var(--pc);
+			box-shadow:
+				0 0 0 1.5px #fffaf0,
+				0 0 0 2.5px rgb(0 0 0 / 0.35);
+		}
+		&.sided {
+			font-weight: 650;
+		}
+		&.sided.capital {
+			padding: 0.14em 0.6em 0.14em 0.32em;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--pc) 78%, #120c06);
+			color: #fffaf0;
+			text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+			box-shadow:
+				0 0 0 1.5px rgb(242 193 78 / 0.9),
+				0 2px 6px rgb(0 0 0 / 0.4);
+			:global(html[data-theme='light']) & {
+				color: #fffaf0;
+			}
+			& i {
+				background: #fffaf0;
+				box-shadow: 0 0 0 1.5px var(--pc);
 			}
 		}
 		&.port {
