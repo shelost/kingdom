@@ -81,10 +81,11 @@
 	$effect(() => {
 		if (!region) return;
 		/* the lower forty-eight or the Aegean in view, room on the left for the panel */
-		const fw = id === 'america' ? W * 0.74 : W * 0.78;
-		const fd = id === 'america' ? D * 0.72 : D * 0.8;
-		const panel = kit.narrow ? 0 : fw * 0.32;
-		kit.fit(box(-fw / 2 - panel, fw / 2, -fd / 2 + (id === 'greece' ? D * 0.03 : 0), fd / 2, 1.2), { az: 0, el: 0.95 });
+		const fw = id === 'america' ? W * 0.8 : W * 0.66;
+		const fd = id === 'america' ? D * 0.7 : D * 0.74;
+		const cx = id === 'america' ? W * 0.01 : -W * 0.03;
+		const panel = kit.narrow ? 0 : fw * 0.3;
+		kit.fit(box(cx - fw / 2 - panel, cx + fw / 2, -fd / 2, fd / 2, 1.2), { az: 0, el: 0.95 });
 	});
 
 	/* ———————————————— the ground ———————————————— */
@@ -586,6 +587,8 @@
 	const beamMat = new THREE.MeshBasicMaterial({ color: '#fff2c4', transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
 
 	const tipOf = (s: RegionSite) => [s.native ? `${s.en} · ${s.native}` : s.en, s.date, s.who].filter(Boolean).join(' — ') + `\n\n${s.note}`;
+	/** Small realms named only when the reader comes close, so the Isthmus is not a pile of banners. */
+	const MINOR_REALM = new Set(['corinth', 'aegina', 'argos']);
 	const zoneIcon = (en: string) => (/oil|shale|basin|bakken|refiner/i.test(en) ? 'oil_barrel' : /rust|auto/i.test(en) ? 'factory' : 'grass');
 	const placeKind = (s: RegionSite) => (s.model === 'capital' ? 'capital' : s.model === 'port' ? 'port' : s.model === 'peak' ? 'mountain' : 'city');
 
@@ -615,7 +618,7 @@
 
 {#each placed as p, i (p.site.id)}
 	{@const y = p.ground[1] + bob(p, i)}
-	{@const sc = S * (p.site.rank === 1 ? 1.15 : p.site.rank === 2 ? 0.9 : 0.72) * (p.site.model === 'rushmore' ? 1.8 : 1)}
+	{@const sc = S * (p.site.rank === 1 ? 1.15 : p.site.rank === 2 ? 0.9 : 0.72) * (p.site.model === 'rushmore' ? 1.3 : 1)}
 	<T is={p.model} position={[p.ground[0], y, p.ground[2]]} scale={sc} rotation.y={p.float ? t * 0.35 + i : 0} />
 	{#if p.float}
 		<T.Mesh geometry={discGeo} material={discMat} position={[p.ground[0], p.ground[1] + 0.004, p.ground[2]]} scale={S * 0.9} />
@@ -704,7 +707,7 @@
 			<button type="button" class="realm-han" style:--c={r.color} title="{r.en} · {r.motto}" onclick={() => onpick?.(r.id)}>{r.han}</button>
 		</KitLabel>
 	{:else}
-		<KitLabel at={r.at} tone="note" size="lg" moveDelay={0} show={labels}>
+		<KitLabel at={r.at} tone="note" size="lg" moveDelay={0} show={labels && (MINOR_REALM.has(r.id) ? zoomK > 1.7 : true)}>
 			<button type="button" class="realm flagged" style:--c={r.color} title={r.motto} onclick={() => onpick?.(r.id)}>
 				<span class="flag-disc" aria-hidden="true">{r.sign}</span><span class="name">{r.en}</span>
 			</button>

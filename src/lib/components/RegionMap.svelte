@@ -4,6 +4,7 @@
 	 * settings panel with its switches and layer strips, each layer's parts folded beneath it, and a
 	 * card on the right for whatever the reader opens. Every card says how we know it.
 	 */
+	import { onMount } from 'svelte';
 	import { slide, fly } from 'svelte/transition';
 	import KitStage from './diagrams/three/KitStage.svelte';
 	import MapLayerStrip from './MapLayerStrip.svelte';
@@ -137,6 +138,14 @@
 		const layer = f.key.startsWith('co:') || f.key.startsWith('uni:') ? 'economic' : spec.deities?.some((d) => d.id === f.key) ? 'myth' : spec.polities?.some((p) => p.id === f.key) ? 'political' : spec.sites.find((s) => s.id === f.key)?.layer;
 		if (layer) layers[layer as RegionLayerKey] = true;
 	}
+
+	/* ?on=population,elevation opens those layers (and ?off=myth closes), so a link can show a view */
+	onMount(() => {
+		const q = new URLSearchParams(location.search);
+		for (const k of (q.get('on') ?? '').split(',')) if (k in layers) layers[k as RegionLayerKey] = true;
+		for (const k of (q.get('off') ?? '').split(',')) if (k in layers) layers[k as RegionLayerKey] = false;
+		if (q.get('on')?.includes('population')) openParts.population = true;
+	});
 
 	const millions = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `${Math.round(n / 1000)}k`);
 </script>
