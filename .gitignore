@@ -25,6 +25,7 @@ vite.config.ts.timestamp-*
 # Generated wiki/dev image thumbs
 scripts/.cache/img-thumbs/
 scripts/.cache/dem/
+scripts/.cache/region/
 
 # Style references by sjhsh352: local only, never committed or deployed
 static/biyam/

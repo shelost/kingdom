@@ -64,6 +64,12 @@ export const MAP_SCENE: SceneEntry = {
 	aspect: 0.92
 };
 
+/** The regional maps (/map/america, /map/greece): the Samhan map's local view, in small. */
+export const REGION_SCENE: SceneEntry = {
+	load: () => import('./region/RegionScene.svelte'),
+	aspect: 1.5
+};
+
 /** The wiki org-chart scene; each chart passes its own aspect from its layout. */
 export const ORG_SCENE: SceneEntry = {
 	load: () => import('./OrgScene.svelte'),
