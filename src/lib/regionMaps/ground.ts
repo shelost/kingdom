@@ -170,6 +170,78 @@ export function uvOf(r: Region, lon: number, lat: number): Pt | null {
 	return [(p[0] - f.x) / f.w, (p[1] - f.y) / f.h];
 }
 
+/* ———————————————————————— the 2024 vote by county (America) ———————————————————————— */
+
+/** A county of the lower forty-eight: its FIPS code, name, state, 2024 votes for Trump and Harris, and its shape (projected). */
+export interface County {
+	f: string;
+	n: string;
+	s: string;
+	g: number;
+	d: number;
+	t: number;
+	/** People, July 2024. */
+	p: number;
+	/** White, Hispanic, Black, Asian, Native, other: per cent (Hispanic of any race; the rest not Hispanic). */
+	m: [number, number, number, number, number, number];
+	r: Pt[][];
+}
+let counties: Promise<County[]> | null = null;
+export function loadCounties(): Promise<County[]> {
+	counties ??= fetch('/region/america-counties.json').then((r) => (r.ok ? (r.json() as Promise<County[]>) : []));
+	return counties;
+}
+
+/** A county's colour on the election map: red or blue by the winner, deeper with the margin. */
+export function countyColor(c: County): string {
+	const two = c.g + c.d;
+	if (!two) return '#b9b4c4';
+	const s = c.g / two;
+	const t = Math.min(1, Math.abs(s - 0.5) * 2.6);
+	const [a, b] = s >= 0.5 ? [rgb('#f0d9d7'), rgb('#b01c22')] : [rgb('#d9e0f2'), rgb('#1b4fa6')];
+	const c2 = mix(a, b, Math.pow(t, 0.8));
+	return `rgb(${c2.map((x) => Math.round(x)).join(',')})`;
+}
+
+/** Which county holds a projected point: a coarse grid of bounding boxes, then the rings. */
+export function countyFinder(list: County[]): (x: number, y: number) => County | null {
+	const boxes = list.map((c) => {
+		let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+		for (const ring of c.r) for (const [x, y] of ring) (x0 = Math.min(x0, x)), (y0 = Math.min(y0, y)), (x1 = Math.max(x1, x)), (y1 = Math.max(y1, y));
+		return [x0, y0, x1, y1];
+	});
+	const cell = 20;
+	const grid = new Map<string, number[]>();
+	boxes.forEach(([x0, y0, x1, y1], k) => {
+		for (let gx = Math.floor(x0 / cell); gx <= Math.floor(x1 / cell); gx++)
+			for (let gy = Math.floor(y0 / cell); gy <= Math.floor(y1 / cell); gy++) {
+				const key = gx + ',' + gy;
+				const l = grid.get(key);
+				if (l) l.push(k);
+				else grid.set(key, [k]);
+			}
+	});
+	const inRing = (ring: Pt[], x: number, y: number) => {
+		let inside = false;
+		for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+			const [xi, yi] = ring[i];
+			const [xj, yj] = ring[j];
+			if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+		}
+		return inside;
+	};
+	return (x, y) => {
+		for (const k of grid.get(Math.floor(x / cell) + ',' + Math.floor(y / cell)) ?? []) {
+			const [x0, y0, x1, y1] = boxes[k];
+			if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+			let n = 0;
+			for (const ring of list[k].r) if (inRing(ring, x, y)) n++;
+			if (n % 2 === 1) return list[k];
+		}
+		return null;
+	};
+}
+
 /* ———————————————————————— painting ———————————————————————— */
 
 type RGB = [number, number, number];
@@ -391,6 +463,8 @@ export interface PaintOpts {
 	zones?: { u: number; v: number; rx: number; ry: number; color: string }[];
 	/** Woods, painted darker under their trees. */
 	woods?: { u: number; v: number; rx: number; ry: number; kind: 'pine' | 'broad' }[];
+	/** America: the 2024 vote by county, painted in place of the states' wash on the Political layer. */
+	counties?: County[];
 }
 
 /**
@@ -578,7 +652,25 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 
 	/* America: the states washed in their colours, the other countries greyed, the national border strong */
 	if (r.ground.states) {
-		if (o.political) {
+		if (o.political && o.counties?.length) {
+			/* the election map: every county in its winner's colour, deeper with the margin, over the relief */
+			g.globalAlpha = 0.66;
+			for (const c of o.counties) {
+				g.fillStyle = countyColor(c);
+				g.beginPath();
+				for (const ring of c.r) ring.forEach(([x, y], i) => (i ? g.lineTo((x - f.x) * sx, (y - f.y) * sx) : g.moveTo((x - f.x) * sx, (y - f.y) * sx)));
+				g.fill('evenodd');
+			}
+			g.globalAlpha = 0.35;
+			g.strokeStyle = o.light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.55)';
+			g.lineWidth = W / 4200;
+			for (const c of o.counties) {
+				g.beginPath();
+				for (const ring of c.r) ring.forEach(([x, y], i) => (i ? g.lineTo((x - f.x) * sx, (y - f.y) * sx) : g.moveTo((x - f.x) * sx, (y - f.y) * sx)));
+				g.stroke();
+			}
+			g.globalAlpha = 1;
+		} else if (o.political) {
 			g.globalAlpha = 0.3;
 			for (const s of r.ground.states) {
 				g.fillStyle = s.fill;

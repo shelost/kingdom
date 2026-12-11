@@ -11,25 +11,85 @@
  * picture of the country, not a table to cite.
  */
 
-export type Race = 'white' | 'hispanic' | 'black' | 'asian' | 'native' | 'mena' | 'other';
+export type Race = 'white' | 'hispanic' | 'black' | 'eastasian' | 'southasian' | 'native' | 'mena' | 'other';
 
+/**
+ * Each group's figure wears its skin (Heewon, 2026-12-11: "white-yellow for east asian and white-pink for
+ * european, then black, indian, hispanic etc. make the differences visible"): a head in a typical skin tone
+ * for the group. A crowd's picture, not a claim about any person; every group spans many shades.
+ */
 export const RACES: { id: Race; en: string; color: string }[] = [
-	{ id: 'white', en: 'White', color: '#6f9be0' },
-	{ id: 'hispanic', en: 'Hispanic or Latino', color: '#f29b38' },
-	{ id: 'black', en: 'Black', color: '#4cb05a' },
-	{ id: 'asian', en: 'Asian', color: '#e2524f' },
-	{ id: 'native', en: 'Native American', color: '#a8743e' },
-	{ id: 'mena', en: 'Middle Eastern, North African', color: '#2fb7b0' },
-	{ id: 'other', en: 'Two or more, other', color: '#b9b4c4' }
+	{ id: 'white', en: 'White (European)', color: '#f7d3c6' },
+	{ id: 'hispanic', en: 'Hispanic or Latino', color: '#c8915c' },
+	{ id: 'black', en: 'Black', color: '#5b3824' },
+	{ id: 'eastasian', en: 'East and Southeast Asian', color: '#f3dca8' },
+	{ id: 'southasian', en: 'South Asian', color: '#a56b42' },
+	{ id: 'native', en: 'Native American', color: '#a8643c' },
+	{ id: 'mena', en: 'Middle Eastern, North African', color: '#d6a676' },
+	{ id: 'other', en: 'Two or more, other', color: '#e2b98f' }
 ];
 
-/** National shares, Vintage 2024 estimates, rounded (Hispanic of any race; the rest non-Hispanic). */
-export const NATIONAL: Record<Race, number> = { white: 57.5, hispanic: 20, black: 12, asian: 6.2, native: 0.7, mena: 1, other: 2.6 };
+/** National shares, Vintage 2024 estimates, rounded (Hispanic of any race; the rest non-Hispanic); Asian split by ACS detailed groups, about a quarter South Asian. */
+export const NATIONAL: Record<Race, number> = { white: 57.5, hispanic: 20, black: 12, eastasian: 4.6, southasian: 1.6, native: 0.7, mena: 1, other: 2.6 };
 export const US_POPULATION = 340_100_000;
-export const PEOPLE_PER_US_FIGURE = 120_000;
+export const PEOPLE_PER_US_FIGURE = 40_000;
+
+/**
+ * The share of each metro's Asian residents who are South Asian (Indian, Pakistani, Bangladeshi, Nepali, Sri
+ * Lankan), rounded from the American Community Survey's detailed groups; elsewhere about a quarter. ESTIMATE.
+ */
+export const SOUTH_ASIAN: Record<string, number> = {
+	'New York': 0.34, 'Los Angeles': 0.12, Chicago: 0.42, 'Dallas–Fort Worth': 0.48, Houston: 0.38, Atlanta: 0.42, Washington: 0.4, Philadelphia: 0.42,
+	Miami: 0.3, Phoenix: 0.38, Boston: 0.32, 'Riverside–San Bernardino': 0.16, 'San Francisco–Oakland': 0.2, Detroit: 0.5, Seattle: 0.3,
+	'Minneapolis–St Paul': 0.28, Tampa: 0.38, 'San Diego': 0.1, Denver: 0.22, Orlando: 0.36, Charlotte: 0.52, Baltimore: 0.36, 'San Antonio': 0.32,
+	'St Louis': 0.42, Austin: 0.42, Sacramento: 0.3, 'Las Vegas': 0.12, Columbus: 0.48, Indianapolis: 0.46, 'Raleigh–Durham': 0.5, 'San Jose': 0.36,
+	'Hartford–New Haven': 0.42, Pittsburgh: 0.42, Cincinnati: 0.44, 'Kansas City': 0.4, Cleveland: 0.42, Nashville: 0.4, Jacksonville: 0.38, Richmond: 0.44,
+	'Fresno and the Central Valley': 0.36
+};
+
+/** The party's shirt. */
+export const PARTY = { r: { en: 'Republican (Trump)', color: '#d4302f' }, d: { en: 'Democratic (Harris)', color: '#2e62d1' } };
+
+/**
+ * Each group's two-party Republican share among 2024 voters nationally (Pew Research Center's validated-voter
+ * study, June 2025, rounded; Native American, Middle Eastern and the rest are rougher). A county's own result
+ * then shifts every group by one amount, on the log-odds scale, until the mix of groups gives the county's
+ * real two-party result. ESTIMATE: who a figure votes for is drawn from that, not known.
+ */
+export const GOP_SHARE: Record<Race, number> = { white: 0.56, hispanic: 0.485, black: 0.15, eastasian: 0.41, southasian: 0.38, native: 0.55, mena: 0.48, other: 0.45 };
+
+const logit = (p: number) => Math.log(p / (1 - p));
+const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
+/**
+ * The Republican chance for each group in a place, given the place's mix (shares by group summing to about 1)
+ * and its two-party Republican share.
+ */
+export function partyOdds(mix: Partial<Record<Race, number>>, gop: number): Record<Race, number> {
+	const target = Math.min(0.97, Math.max(0.03, gop));
+	const races = Object.keys(GOP_SHARE) as Race[];
+	const sum = races.reduce((a, r) => a + (mix[r] ?? 0), 0) || 1;
+	const at = (dx: number) => races.reduce((a, r) => a + ((mix[r] ?? 0) / sum) * sigmoid(logit(GOP_SHARE[r]) + dx), 0);
+	let lo = -8;
+	let hi = 8;
+	for (let k = 0; k < 40; k++) {
+		const mid = (lo + hi) / 2;
+		if (at(mid) < target) lo = mid;
+		else hi = mid;
+	}
+	const dx = (lo + hi) / 2;
+	return Object.fromEntries(races.map((r) => [r, sigmoid(logit(GOP_SHARE[r]) + dx)])) as Record<Race, number>;
+}
+
+/** A row's groups as shares, the Asian column split by its metro's South Asian share. */
+export function rowMix(row: Row): Record<Race, number> {
+	const [name, , , , , white, hispanic, black, asian, native, mena] = row;
+	const sa = SOUTH_ASIAN[name] ?? 0.25;
+	const other = Math.max(0, 100 - (white + hispanic + black + asian + native + mena));
+	return { white: white / 100, hispanic: hispanic / 100, black: black / 100, eastasian: (asian * (1 - sa)) / 100, southasian: (asian * sa) / 100, native: native / 100, mena: mena / 100, other: other / 100 };
+}
 
 /** [name, lon, lat, millions, spread km, white, hispanic, black, asian, native, mena] (percent; other is the rest) */
-type Row = [string, number, number, number, number, number, number, number, number, number, number];
+export type Row = [string, number, number, number, number, number, number, number, number, number, number];
 
 export const PLACES: Row[] = [
 	['New York', -73.95, 40.72, 19.9, 55, 45, 25, 15, 12, 0.2, 0.8],
@@ -114,3 +174,18 @@ export const RURAL: Row[] = [
 	['Lower Mississippi and Arkansas', -91.5, 33.8, 6, 260, 62, 6, 28, 1, 0.5, 0.1],
 	['Kentucky and Tennessee countryside', -86.0, 36.6, 6, 280, 84, 4, 8, 1, 0.3, 0.2]
 ];
+
+/**
+ * A county's groups as shares, from the Census county estimates (white, Hispanic, Black, Asian, Native, other),
+ * the Asian share split East / South by the nearest metro's South Asian share (lon, lat of the county).
+ */
+export function countyMix(m: readonly number[], lon: number, lat: number): Record<Race, number> {
+	let sa = 0.25;
+	let best = 1.6;
+	for (const row of PLACES) {
+		const d = Math.hypot((row[1] - lon) * Math.cos((lat * Math.PI) / 180), row[2] - lat);
+		if (d < best && SOUTH_ASIAN[row[0]] != null) (best = d), (sa = SOUTH_ASIAN[row[0]]);
+	}
+	const [white, hispanic, black, asian, native, other] = m.map((x) => x / 100);
+	return { white, hispanic, black, eastasian: asian * (1 - sa), southasian: asian * sa, native, mena: 0, other };
+}

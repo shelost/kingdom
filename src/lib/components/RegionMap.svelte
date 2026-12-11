@@ -13,7 +13,7 @@
 	import type { RegionLayerKey, RegionPart } from './diagrams/three/scenes/region/RegionScene.svelte';
 	import { REGION_SPECS, type Sure } from '$lib/regionMaps';
 	import { logoSvg } from '$lib/regionMaps/logos';
-	import { NATIONAL, PEOPLE_PER_US_FIGURE, RACES, US_POPULATION } from '$lib/regionMaps/usPeople';
+	import { NATIONAL, PARTY, PEOPLE_PER_US_FIGURE, RACES, US_POPULATION } from '$lib/regionMaps/usPeople';
 	import '$lib/regionMaps/mapChrome.scss';
 
 	let { id }: { id: 'america' | 'greece' } = $props();
@@ -38,7 +38,7 @@
 				['economic', 'Economic', 'payments', id === 'greece' ? 'Mines, harvests, trade' : 'Headquarters, universities, resources'],
 				['natural', 'Natural', 'forest', 'Woods, rivers, plains, deserts'],
 				['elevation', 'Elevation', 'landscape', 'Height in colour, contours, peaks'],
-				['population', 'Population', 'groups', id === 'america' ? 'Who lives where, by the Census' : 'In Athens and Persia alike: not yet']
+				['population', 'Population', 'groups', id === 'america' ? 'Who lives where, and how they voted' : 'In Athens and Persia alike: not yet']
 			] as const
 		).map(([k, en, icon, sub]) => ({ id: k as RegionLayerKey, en, icon, sub, here: k === 'population' ? id === 'america' : k === 'military' ? spec.sites.some((s) => s.layer === 'military') || !!spec.routes?.length : true }))
 	);
@@ -49,7 +49,7 @@
 			...(spec.fields?.length ? [{ id: 'fields' as const, en: 'Fields of power', icon: 'blur_on' }] : [])
 		],
 		political: [
-			{ id: 'realms', en: id === 'greece' ? 'Realms and borders' : 'States and borders', icon: 'flag' },
+			{ id: 'realms', en: id === 'greece' ? 'Realms and borders' : 'The 2024 vote by county', icon: 'flag' },
 			{ id: 'cities', en: 'Cities', icon: 'location_city' }
 		],
 		economic: [
@@ -250,7 +250,19 @@
 														<span class="hc-n" title="{Math.round((NATIONAL[r.id] / 100) * (US_POPULATION / PEOPLE_PER_US_FIGURE))} figures">{millions((NATIONAL[r.id] / 100) * US_POPULATION)}</span>
 													</li>
 												{/each}
-												<li class="hc-none">One figure for every {PEOPLE_PER_US_FIGURE.toLocaleString()} people. Census 2020 mix, Vintage 2024 sizes; Hispanic of any race, the others not Hispanic.</li>
+												<li class="hc-gap" aria-hidden="true"></li>
+												{#each [['r', 77_302_580], ['d', 75_017_613]] as const as [k, n] (k)}
+													<li style:--hc={PARTY[k].color}>
+														<span class="hc-name">{PARTY[k].en}</span>
+														<span class="hc-bar"><i style:width="{(n / 77_302_580) * 100}%"></i></span>
+														<span class="hc-n">{millions(n)}</span>
+													</li>
+												{/each}
+												<li class="hc-none">
+													One figure for every {PEOPLE_PER_US_FIGURE.toLocaleString()} people, county by county (Census estimates, July 2024; Hispanic of any race, the
+													others not Hispanic). The head is the group's skin; the shirt is a vote drawn from the group's national 2024 lean (Pew validated voters),
+													shifted to match the county's real result. An estimate: no one's ballot is known.
+												</li>
 											</ul>
 										{:else if opened}
 											<div class="parts" transition:slide={{ duration: 200 }}>

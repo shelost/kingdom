@@ -766,6 +766,9 @@
 		opacity: 0.6;
 		font-style: italic;
 	}
+	.hc-gap {
+		height: 0.35rem;
+	}
 
 	/* Press feedback: every button answers the finger. `scale` is its own property, so it never fights a transform. */
 	.season:active,

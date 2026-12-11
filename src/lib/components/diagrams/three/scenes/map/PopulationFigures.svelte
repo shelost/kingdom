@@ -25,7 +25,7 @@
 		walkable
 	}: {
 		/** Where each figure lives, its colour, its realm and its town's middle (world x, z). */
-		figures: { at: Vec3; color: string; polity: string; town: [number, number] }[];
+		figures: { at: Vec3; color: string; skin?: string; polity: string; town: [number, number] }[];
 		/** A figure's height in world units. */
 		size: number;
 		/** A walk from a, b to c, d for a figure of this realm: the ground's height at c, d, or null if it may not go. */
@@ -48,7 +48,8 @@
 	 * without a depth test: an opaque figure would be drawn first and painted over (the forts do the same).
 	 */
 	const bodyMat = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#2a2a2a', transparent: true });
-	const headMat = new THREE.MeshLambertMaterial({ color: '#f1c27d', transparent: true });
+	/* white, so each head shows its own skin (the Samhan's are all one warm tone) */
+	const headMat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true });
 	onDestroy(() => {
 		body.dispose();
 		head.dispose();
@@ -111,8 +112,9 @@
 			face: rnd() * 6.28,
 			home: [f.at[0], f.at[2]]
 		}));
-		list.forEach((f, i) => b.setColorAt(i, col.set(f.color)));
+		list.forEach((f, i) => (b.setColorAt(i, col.set(f.color)), hd.setColorAt(i, col.set(f.skin ?? '#f1c27d'))));
 		if (b.instanceColor) b.instanceColor.needsUpdate = true;
+		if (hd.instanceColor) hd.instanceColor.needsUpdate = true;
 		b.count = hd.count = list.length;
 		draw();
 		invalidate();
