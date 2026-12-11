@@ -20,6 +20,7 @@
 	import { CRAFTS, FARMLANDS, HUBS, PORTS, RESOURCE } from '$lib/economy';
 	import { WOODS } from '$lib/woods';
 	import { TOMBS, tombKind } from '$lib/tombs';
+	import { dev } from '$app/environment';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
@@ -464,6 +465,8 @@
 	}
 
 	onMount(() => {
+		/* dev only: fly to anything the search knows, by its key (`tomb:janggunchong`), for screenshots */
+		if (dev) (window as unknown as { __map: unknown }).__map = { find: (key: string) => { const f = finds.find((x) => x.key === key); if (f) found(f); return !!f; } };
 		warm3d();
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';
