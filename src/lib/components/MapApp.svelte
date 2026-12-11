@@ -19,6 +19,8 @@
 	import { DEFENCE_COLOR, DEFENCE_LINES } from '$lib/defenceLines';
 	import { CRAFTS, FARMLANDS, HUBS, PORTS, RESOURCE } from '$lib/economy';
 	import { WOODS } from '$lib/woods';
+	import { TOMBS, tombKind } from '$lib/tombs';
+	import { dev } from '$app/environment';
 	import type { Season } from '$lib/worldRelief';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
@@ -95,7 +97,7 @@
 
 	/** Cosmos sheets. Peoples, nature and myth each hide their own names and paint. */
 	let sheets = $state({ peoples: true, nature: true, myth: true });
-	let layers = $state({ nations: true, cities: true, rivers: true, tribes: true });
+	let layers = $state({ nations: true, cities: true, rivers: true, tribes: true, tombs: true });
 	/* one Nature switch: the mountains', caves' and rivers' marks go with the land's own paint and names */
 	let kinds = $derived(
 		new Set<PlaceKind>([
@@ -269,6 +271,8 @@
 			out.push({ key: `farm:${f.id}`, en: f.en, ko: f.ko, also: f.id === 'hanbat' ? ['Daejeon', '대전', '大田', 'big field'] : ['fields', 'farmland'], kind: { en: 'Farmland', ko: '들', icon: 'grass' }, color: '#f2c94c', lon: f.discs[0][0], lat: f.discs[0][1], k: 9, then: () => (economic.hubs = true) });
 		for (const c of CRAFTS)
 			out.push({ key: `craft:${c.id}`, en: c.en, ko: c.ko, also: ['workshop', 'crafting hub'], kind: { en: 'Crafting hub', ko: '공방', icon: 'construction' }, color: '#ffb347', lon: c.lon, lat: c.lat, k: 9, then: () => (economic.hubs = true) });
+		for (const t of TOMBS)
+			out.push({ key: `tomb:${t.id}`, en: t.en, ko: t.ko, also: [t.hanja ?? '', 'tomb', 'tombs', '무덤', '고분'].filter(Boolean), kind: { en: tombKind(t), ko: '무덤', icon: 'deceased' }, color: '#a9a290', lon: t.lon, lat: t.lat, k: 11, then: () => (layers.tombs = true) });
 		for (const w of WOODS)
 			out.push({ key: `wood:${w.id}`, en: w.en, ko: w.ko, kind: { en: 'Wood', ko: '숲', icon: 'forest' }, color: '#6fae5a', lon: w.lon, lat: w.lat, k: w.r > 0.1 ? 5 : 11, then: () => (sheets.nature = true) });
 		return out;
@@ -302,7 +306,7 @@
 	let typeOn = $derived<Record<MapType, boolean>>({
 		natural: sheets.nature || layers.rivers,
 		elevation: terrain,
-		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
+		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || (groundHere && layers.tombs) || sheets.peoples,
 		military: groundHere && (military.forts || military.walls || military.passes || military.lines || military.campaigns),
 		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
 		population: groundHere && people,
@@ -319,7 +323,7 @@
 		} else if (t === 'elevation') {
 			terrain = on;
 		} else if (t === 'political') {
-			layers.nations = layers.cities = layers.tribes = on;
+			layers.nations = layers.cities = layers.tribes = layers.tombs = on;
 			if (colorsHere) washes = on;
 			sheets.peoples = on;
 		} else if (t === 'military') {
@@ -397,6 +401,7 @@
 			p.push({ id: 'nations', en: 'Nations', ko: '나라', icon: 'flag', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
 			p.push({ id: 'cities', en: 'Cities', ko: '도성', icon: 'location_city', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
 			if (scope === 'samhan') p.push({ id: 'tribes', en: 'Tribes', ko: '종족', icon: 'groups', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
+			if (groundHere) p.push({ id: 'tombs', en: 'Tombs', ko: '무덤', icon: 'deceased', on: layers.tombs, flip: () => (layers.tombs = !layers.tombs) });
 			if (scope === 'cosmos') p.push({ id: 'peoples', en: 'Peoples', ko: '겨레', icon: 'diversity_3', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
 		}
 		if (typeOn.natural) {
@@ -460,6 +465,8 @@
 	}
 
 	onMount(() => {
+		/* dev only: fly to anything the search knows, by its key (`tomb:janggunchong`), for screenshots */
+		if (dev) (window as unknown as { __map: unknown }).__map = { find: (key: string) => { const f = finds.find((x) => x.key === key); if (f) found(f); return !!f; } };
 		warm3d();
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';
@@ -571,6 +578,7 @@
 						military: groundHere && !modernOn ? military : null,
 						economic: groundHere && !modernOn ? economic : null,
 						population: groundHere && !modernOn && people,
+						tombs: groundHere && !modernOn && layers.tombs,
 						modern,
 						beginning,
 						onwiki: openWiki,

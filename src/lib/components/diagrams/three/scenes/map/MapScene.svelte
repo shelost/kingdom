@@ -67,6 +67,8 @@
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, ROUTE_TRAFFIC, SHIP_SAIL, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
+	import MapTombs, { footprint } from './MapTombs.svelte';
+	import { TOMBS, tombKind, tombWiki } from '$lib/tombs';
 	import CapitalBeams from './CapitalBeams.svelte';
 	import ClanPlaques from './ClanPlaques.svelte';
 	import PopulationFigures from './PopulationFigures.svelte';
@@ -114,6 +116,7 @@
 		military = null,
 		economic = null,
 		population = false,
+		tombs = false,
 		modern = false,
 		beginning = false,
 		onwiki,
@@ -174,6 +177,8 @@
 		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
 		/** The Population layer: a figure for every 20,000 people, dropped onto where they lived. */
 		population?: boolean;
+		/** The Political layer's tombs: each notable tomb as a small model of its own kind (`src/lib/tombs.ts`). */
+		tombs?: boolean;
 		/** Today's borders and cities over the old map (the page's Modern toggle). */
 		modern?: boolean;
 		/** The Beginning circle is up: hide the present's names and places. */
@@ -721,6 +726,7 @@
 		for (const f of farmNames) out.push({ key: `farm:${f.id}`, at: f.at, open: wiki(farmWiki(f.id)) });
 		for (const q of ports) out.push({ key: `port:${q.id}`, at: over(q.at, 0.3), open: wiki(q.placeId ?? portWiki(q.id)) });
 		for (const f of lineForts) out.push({ key: `lf:${f.id}`, at: f.at });
+		for (const t of tombSigns) out.push({ key: `tomb:${t.id}`, at: [t.at[0], t.at[1] + t.r * 0.25, t.at[2]], open: wiki(tombWiki(t.id)) });
 		for (const h of holy) out.push({ key: h.id, at: h.at, open: wiki(h.wiki) });
 		for (const m of holyMarks) out.push({ key: m.key, at: m.at, open: wiki(m.wiki) });
 		for (const q of passes) out.push({ key: `pass:${q.id}`, at: q.pos, open: wiki(q.wiki) });
@@ -1706,6 +1712,45 @@
 		return PORTS.filter((p) => slowYear >= p.from && slowYear <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
 	const econSize = $derived(fitWidth * 0.032 * holdK);
+	/**
+	 * The notable tombs (Heewon, 2026-12-10), each a model of its own kind sized by its real footprint: a
+	 * 50 m tomb stands `tombSize` across, a greater one more (by the square root, to at most 2.2 times), a
+	 * lesser one a little less. A tomb crowded by a greater one nearby (Muyeol, Yushin and Seondeok round
+	 * Daereungwon; the Great King's Tomb by the General's) waits for a close view. They keep clear of the
+	 * cities and of each other.
+	 */
+	const tombSize = $derived(fitWidth * 0.011 * holdK);
+	const tombsNear = $derived(kit.zoom.k > 4);
+	const tombNames = $derived(kit.zoom.k > 2.6);
+	const tombSigns = $derived.by(() => {
+		if (!layersOn || !tombs) return [];
+		void closeOn;
+		setFishEye(fish);
+		const list = TOMBS.filter((t) => slowYear >= t.from && (t.rank === 1 || tombsNear)).map((t) => {
+			const fp = footprint(t.shape);
+			const w = tombSize * Math.min(2.2, Math.max(0.8, Math.sqrt(fp / 50)));
+			const at0 = econAt(t.lon, t.lat);
+			const at = t.shape.kind === 'searock' ? at0 : onLand(clearOfSites(at0, w * 0.5), w * 0.3);
+			return { t, id: t.id, at, r: w / 2, perMetre: w / fp };
+		});
+		/* a few rounds of pushing apart, so two tombs never stand in one another */
+		for (let k = 0; k < 4; k++)
+			for (let i = 0; i < list.length; i++)
+				for (let j = i + 1; j < list.length; j++) {
+					const a = list[i];
+					const b = list[j];
+					const dx = b.at[0] - a.at[0];
+					const dz = b.at[2] - a.at[2];
+					const d = Math.hypot(dx, dz);
+					const min = (a.r + b.r) * 1.05;
+					if (d >= min) continue;
+					const [ux, uz] = d > 1e-6 ? [dx / d, dz / d] : [0.7071, 0.7071];
+					const push = (min - d) / 2;
+					a.at = [a.at[0] - ux * push, a.at[1], a.at[2] - uz * push];
+					b.at = [b.at[0] + ux * push, b.at[1], b.at[2] + uz * push];
+				}
+		return list.map((x) => ({ ...x, at: [x.at[0], untrack(() => standOn(x.at[0], x.at[2])), x.at[2]] as Vec3, turn: 0 }));
+	});
 	/** The resources speak by the outcrop, field or wood they stand in; their names come only once the view is close. */
 	const hubNames = $derived(kit.zoom.k > 3.5);
 	/** A label over its sign: the sign's height above the ground. */
@@ -2337,6 +2382,7 @@
 		if (hubNames) for (const h of hubs) pin(over(h.at, -0.5), `hub:${h.id}`, (ko ? h.ko : h.en).length * 6.4 + 30, 20, h.signature ? 0 : 1);
 		for (const f of farmNames) pin(f.at, `farm:${f.id}`, (ko ? f.ko : f.en).length * 6.4 + 26, 18, f.id === 'hanbat' ? 0 : f.great ? 2 : 3);
 		for (const c of crafts) pin(over(c.at, -0.5), `craft:${c.id}`, (ko ? c.ko : c.en).length * 6.8 + 30, 20, -1);
+		if (tombNames) for (const t of tombSigns) pin([t.at[0], t.at[1], t.at[2] + t.r], `tomb:${t.id}`, (ko ? t.t.ko : t.t.en).length * 6.4 + 30, 20, t.t.rank);
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -2453,6 +2499,15 @@
 	<!-- a pill under the sign, never over it: the source's name alone, in its resource's colour (Heewon, 2026-12-09) -->
 	<KitLabel at={h.at} drop tone="note" size="xs" moveDelay={0} show={(labels && hubNames && room.has(`hub:${h.id}`)) || hoverKey === `hub:${h.id}`} title={`${ko ? h.ko : h.en} · ${ko ? RESOURCE[h.kind].ko : RESOURCE[h.kind].en}\n\n${h.note}`}>
 		<span class="hub-chip" class:signature={h.signature} class:hot={hoverKey === `hub:${h.id}`} style:--hc={h.color}><i></i>{ko ? h.ko : h.en}{#if h.signature}<b class="star">★</b>{/if}</span>
+	</KitLabel>
+{/each}
+{#if tombSigns.length}
+	<MapTombs tombs={tombSigns} />
+{/if}
+{#each tombSigns as t (t.id)}
+	<!-- a stone-grey pill just south of the tomb: its name alone; hovering tells its kind and story -->
+	<KitLabel at={[t.at[0], t.at[1], t.at[2] + t.r]} drop tone="note" size="xs" moveDelay={0} show={(labels && tombNames && room.has(`tomb:${t.id}`)) || hoverKey === `tomb:${t.id}`} title={`${ko ? t.t.ko : t.t.en} · ${tombKind(t.t)}\n\n${t.t.note}`} onclick={onwiki ? () => onwiki(tombWiki(t.id)) : undefined}>
+		<span class="tomb-chip" class:hot={hoverKey === `tomb:${t.id}`} class:legend={t.t.sure === 'story'}><span class="material-symbols-outlined" aria-hidden="true">deceased</span>{ko ? t.t.ko : t.t.en}</span>
 	</KitLabel>
 {/each}
 {#if forts.length || lineForts.length}
@@ -3579,6 +3634,33 @@
 		.material-symbols-outlined {
 			font-size: 1.05em;
 			color: #ffb347;
+		}
+	}
+	/* the tombs: weathered stone, the grass of the mound in the icon */
+	.tomb-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.1em 0.6em 0.12em 0.4em;
+		border-radius: 999px;
+		font-family: var(--ui, sans-serif);
+		font-weight: 700;
+		font-size: 0.84em;
+		white-space: nowrap;
+		color: #ece6d8;
+		background: linear-gradient(#4a4740, #2f2d29);
+		border: 1px solid #a9a290;
+		box-shadow: 0 1px 3px #000a;
+		.material-symbols-outlined {
+			font-size: 1.05em;
+			color: #9cbf6a;
+		}
+		&.legend {
+			font-style: italic;
+		}
+		&.hot {
+			border-color: #f4ecd6;
+			box-shadow: 0 0 8px #f4ecd688, 0 1px 3px #000a;
 		}
 	}
 	.route-goods {
