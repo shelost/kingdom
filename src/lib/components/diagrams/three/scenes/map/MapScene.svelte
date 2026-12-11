@@ -1719,7 +1719,7 @@
 	 * Daereungwon; the Great King's Tomb by the General's) waits for a close view. They keep clear of the
 	 * cities and of each other.
 	 */
-	const tombSize = $derived(fitWidth * 0.011 * holdK);
+	const tombSize = $derived(fitWidth * 0.03 * holdK);
 	const tombsNear = $derived(kit.zoom.k > 4);
 	const tombNames = $derived(kit.zoom.k > 2.6);
 	const tombSigns = $derived.by(() => {
