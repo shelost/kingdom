@@ -115,7 +115,7 @@
 </script>
 
 <T.PerspectiveCamera makeDefault fov={38} near={0.5} far={1200} bind:ref={camera}>
-	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.495} minDistance={6} maxDistance={400} />
+	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.8} minDistance={6} maxDistance={400} />
 </T.PerspectiveCamera>
 
 <T.DirectionalLight
