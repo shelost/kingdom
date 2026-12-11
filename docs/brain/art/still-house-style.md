@@ -5,6 +5,8 @@ eyebrow: Heewon's chosen look, carried in words, never in pictures
 order: 1
 ---
 
+**Major inspiration (CANON, Heewon, 2026-12-11).** Biyam (@sjhsh352) on X is named on `/inspo` beside sloth_0326 as a major inspiration; both are described in [Korean comics as inspiration](korean-comic-inspiration.md).
+
 **CANON** (chosen by Heewon, 2026-12-03 and 2026-12-04). The look of the chronicle's stills comes from a set of sixteen reference pictures that Heewon collected. It is now the house default: `HEEWON_STYLE` in `src/lib/promptHouse.ts`.
 
 ## What the look is

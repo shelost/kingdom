@@ -34,3 +34,13 @@ Do not let a flattering guess pass as confirmed. When a tomb's naming is Joseon'
 ## Texture on the models
 
 Real tombs are not flat colours, so each model has grain: grass mottled, stone weathered, the foot shaded. Dressed pyramids have courses and a capstone; ruined ones have dropped stones round the foot. Kept royal tombs have pines, and the stone offering table (혼유석) between two lanterns. Painted tombs have the stone-lined way to the door, its lintel in vermilion. The measures stay the surveys'; the grain, the trees and their count are INVENTION.
+
+## Tomb sites baked in Blender
+
+The wiki's tomb cards show each tomb as a **site**, not a lone mound: the ground, the kerb, the stele on its turtle, the offering table, the gate, a hall, the pines and the path in. They are made headless in Blender by `scripts/blender/tomb-sites.py` (textures by `tomb-textures.py`, both procedural, run from `pnpm`-free Blender), one Draco glb per tomb in `static/models/tombs/`. Each glb holds geometry only, with the baked occlusion in a vertex colour; `src/lib/stage/build/tombSites.ts` paints it from one shared set of textures in `static/models/tombs/tex` (grass, soil, granite, rubble, brick, bark, needle, wood, tile, water), so forty tombs cost one texture load. The map keeps the lighter code-built tombs, since a site's ground would paint over the terrain.
+
+- **RECORD:** the measures of the tomb itself (mound size, tiers, kerb, chamber).
+- **READING:** which kerbs, rails and stele a tomb had where the survey is thin.
+- **INVENTION:** the ground, trees and their count, the gate, hall and path, the lantern and table placing, the weathering. The textures are painted by code, not photographed.
+
+**Muryeong's tomb is shown cut open.** It is much more than a door: the mound is about 20 m across and 7.7 m high over a brick chamber 4.2 m long, 2.72 m wide and 3.14 m high under a barrel vault, entered from the south by a passage 2.9 m long and about 1.04 m wide, with five lamp niches, a stone guardian beast and two epitaph stones in the passage, a drain, and two coffins of Japanese umbrella pine side by side. The model cuts the mound along its length so the vault, the passage and the king's coffin show; the queen's coffin lies on the cut-away side. READING: the coffins' places and the brick thickness. INVENTION: the grass, pines and the few gold pieces laid out.

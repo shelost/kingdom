@@ -19,6 +19,7 @@ import { relicMaterials, type RelicMats } from '$lib/stage/build/relicModels';
 import { surfaceKit } from '$lib/stage/build/relicSurface';
 import { TOMBS } from '$lib/tombs';
 import { RAISE, buildTomb, footprint } from '$lib/stage/build/tombModels';
+import { loadSite, siteOf } from '$lib/stage/build/tombSites';
 
 let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
@@ -30,6 +31,13 @@ const pieces = new Map<string, { group: THREE.Group; radius: number; half: numbe
 function tombPiece(id: string): THREE.Group | null {
 	const t = TOMBS.find((x) => `tomb:${x.id}` === id);
 	if (!t) return null;
+	// the Blender-baked site, when it has loaded: the whole ground, kerbs, stele, hall and trees
+	const site = siteOf(t.id);
+	if (site) {
+		// Muryeong's mound is cut open along its length: turn the cut face toward the reader
+		if (t.id === 'muryeongneung') site.rotation.y = -Math.PI / 2;
+		return site;
+	}
 	const fp = footprint(t.shape);
 	const mesh = new THREE.Mesh(buildTomb(t), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
 	mesh.scale.set(1 / fp, RAISE / fp, 1 / fp);
@@ -112,7 +120,7 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	const half = size.y / 2 || 0.5;
 	const turn = (head ? size.x : Math.hypot(size.x, size.z)) / 2 || 0.5;
 	const radius = Math.max(half, turn);
-	const out = { group: holder, radius, half, turn, tilt: tomb ? 0.62 : 0 };
+	const out = { group: holder, radius, half, turn, tilt: tomb ? (id === 'tomb:muryeongneung' ? 0.3 : 0.62) : 0 };
 	pieces.set(id, out);
 	return out;
 }
@@ -120,6 +128,7 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 /** Bring in what piece `id` needs before it can be made: a bust of the hall of bodies needs the bodies' files. */
 export async function ready(id: string): Promise<void> {
 	if (bodyPiece(id)) await loadBodies();
+	if (id.startsWith('tomb:')) await loadSite(id.slice(5));
 }
 
 /** Whether a hall has a piece by this id. */
