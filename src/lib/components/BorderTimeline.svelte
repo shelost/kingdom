@@ -123,7 +123,8 @@
 
 	let event = $derived(eventAt(Math.floor(shown)));
 	/** In the story view, the latest dated moment instead of the year's event. */
-	let moment = $derived.by(() => (rangeId === 'story' ? momentAt(shown) : null));
+	/* the whole month counts, as it does for the campaigns and the chronicle panel */
+	let moment = $derived.by(() => (rangeId === 'story' ? momentAt(shown + 1 / 12 - 1e-6) : null));
 	let ko = $derived(reading.lang === 'ko');
 	const yr = (y: number) => formatYear(y, ko);
 
@@ -1045,7 +1046,8 @@
 
 	.month {
 		margin-left: 0.35rem;
-		font-size: 0.78em;
+		font-size: 0.4em;
+		align-self: center;
 		font-weight: 600;
 		color: var(--gold);
 		letter-spacing: 0.02em;
