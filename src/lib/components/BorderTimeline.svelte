@@ -444,7 +444,7 @@
 			</div>
 
 			<div class="lane peaks">
-				{#each BORDER_PEAKS.filter((p) => within(p.year)) as p, i (p.polity)}
+				{#each BORDER_PEAKS.filter((p) => within(p.year)) as p, i (`${p.polity}:${p.year}`)}
 					<button
 						type="button"
 						class={['peak', { low: i % 2 === 1, reached: p.year <= shown }]}
