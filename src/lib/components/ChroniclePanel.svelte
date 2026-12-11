@@ -9,9 +9,9 @@
 	 * album painting or the faces of the people in them. The full sentence shows only on turning points and
 	 * on the entry the timeline stands on, which is lit and kept in view. A click jumps there.
 	 */
-	import { BORDER_ERAS, BORDER_EVENTS, POLITIES, STORY_PHASES, formatYear, type PolityId } from '$lib/borders';
+	import { BORDER_ERAS, BORDER_EVENTS, LATER_PHASES, POLITIES, STORY_PHASES, formatYear, type PolityId } from '$lib/borders';
 	import { CAMPAIGNS, campaignSpan } from '$lib/campaigns';
-	import { STORY_MOMENTS, monthLabel, type MomentKind } from '$lib/storyChronicle';
+	import { LATER_MOMENTS, STORY_MOMENTS, monthLabel, type MomentKind } from '$lib/storyChronicle';
 	import { avatarOf, byId } from '$lib/people';
 	import { optimizeSrc } from '$lib/img';
 
@@ -70,10 +70,12 @@
 		const out: Chapter[] = [];
 		let idx = 0;
 		if (span.monthly) {
-			for (const ph of STORY_PHASES) {
-				const last = ph === STORY_PHASES[STORY_PHASES.length - 1];
+			const phases = span.id === 'later' ? LATER_PHASES : STORY_PHASES;
+			const moments = span.id === 'later' ? LATER_MOMENTS : STORY_MOMENTS;
+			for (const ph of phases) {
+				const last = ph === phases[phases.length - 1];
 				const entries: Entry[] = [];
-				for (const m of STORY_MOMENTS) {
+				for (const m of moments) {
 					const y = Math.floor(m.when + 1e-6);
 					if (y < ph.from || (last ? y > ph.to : y >= ph.to)) continue;
 					if (keyOnly && !m.key) continue;
@@ -170,7 +172,15 @@
 		}
 	});
 
-	const title = $derived(span.monthly ? (ko ? '전쟁 일지' : 'The War by Month') : ko ? '연대기' : 'The Chronicle');
+	const title = $derived(
+		span.id === 'later'
+			? (ko ? '후삼국 일지' : 'The Later 3 Kingdoms by Month')
+			: span.monthly
+				? (ko ? '전쟁 일지' : 'The War by Month')
+				: ko
+					? '연대기'
+					: 'The Chronicle'
+	);
 	const sub = $derived(span.monthly ? `${span.from} – ${span.to}` : `${formatYear(span.from, ko)} – ${formatYear(span.to, ko)}`);
 </script>
 

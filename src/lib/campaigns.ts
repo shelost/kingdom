@@ -109,7 +109,12 @@ const P = {
 	gahye: [128.0, 35.62] as LonLat,
 	seokLiao: [122.9, 39.8] as LonLat,
 	suguk: [126.55, 38.05] as LonLat,
-	bakjak: [124.45, 40.15] as LonLat
+	bakjak: [124.45, 40.15] as LonLat,
+	gaeseong: [126.55, 37.97] as LonLat,
+	gongsan: [128.6, 35.87] as LonLat,
+	jeonju: [127.15, 35.82] as LonLat,
+	gochang: [126.7, 35.44] as LonLat,
+	illicheon: [128.3, 36.2] as LonLat
 };
 
 export const CAMPAIGNS: Campaign[] = [
@@ -918,6 +923,65 @@ export const CAMPAIGNS: Campaign[] = [
 		outcome: 'lost',
 		sure: 'record',
 		note: 'Xue Rengui brought a fleet up to Cheonseong to feed the army at Maeso; Silla’s Mungun beat him, 1,400 killed and forty ships taken (Samguk Sagi, Munmu 15). Cheonseong’s place is a reading.'
+	},
+	{
+		id: 'laterbaekje-927',
+		en: 'Kyun Hwon takes Gyeongju',
+		ko: '견훤의 경주 공격',
+		from: 927,
+		side: 'laterbaekje',
+		route: [P.jeonju, P.gyeongju],
+		at: [w(927, 8, 1), w(927, 9, 15)],
+		fights: [{ at: P.gyeongju, from: w(927, 9, 15), to: w(927, 9, 30), en: 'Gyeongju falls', ko: '경주 함락' }],
+		battle: { en: 'Gyeongju', ko: '경주' },
+		outcome: 'won',
+		sure: 'approx',
+		note: 'Kyun Hwon came over the Sobaek and took the old capital in the 9th month; the king of Silla died in the ride out (Samguk Sagi, Gyeongae 1). The road is a reading.'
+	},
+	{
+		id: 'goryeo-927',
+		en: 'Wang Geon marches on Gyeongju',
+		ko: '왕건의 경주 구원',
+		from: 927,
+		side: 'goryeo',
+		troops: 10000,
+		route: [P.gaeseong, P.gongsan],
+		at: [w(927, 9, 1), w(927, 10, 1)],
+		fights: [{ at: P.gongsan, from: w(927, 10, 1), to: w(927, 10, 25), en: 'Battle of Gongsan', ko: '공산 전투' }],
+		battle: { en: 'Gongsan', ko: '공산' },
+		outcome: 'lost',
+		sure: 'record',
+		note: 'Wang Geon went south to save the Silla king, was caught at Gongsan by Kyun Hwon and nearly killed; Shin Sungyeom died in his place (Samguk Sagi, Taejo 10).'
+	},
+	{
+		id: 'goryeo-930',
+		en: 'Gochang',
+		ko: '고창 전투',
+		from: 930,
+		side: 'goryeo',
+		troops: 30000,
+		route: [P.gaeseong, P.gochang],
+		at: [w(930, 11, 1), w(930, 12, 15)],
+		fights: [{ at: P.gochang, from: w(930, 12, 15), to: w(930, 12, 30), en: 'Battle of Gochang', ko: '고창 전투' }],
+		battle: { en: 'Gochang', ko: '고창' },
+		outcome: 'won',
+		sure: 'record',
+		note: 'Wang Geon beat Kyun Hwon at Gochang; the lords along the Nakdong changed sides (Samguk Sagi, Taejo 13). The 30,000 is the chronicle’s figure.'
+	},
+	{
+		id: 'goryeo-936',
+		en: 'Wang Geon’s march to Illicheon',
+		ko: '왕건의 일리천 진군',
+		from: 936,
+		side: 'goryeo',
+		troops: 87000,
+		route: [P.gaeseong, P.illicheon],
+		at: [w(936, 8, 1), w(936, 9, 8)],
+		fights: [{ at: P.illicheon, from: w(936, 9, 8), to: w(936, 9, 15), en: 'Battle of Illicheon', ko: '일리천 전투' }],
+		battle: { en: 'Illicheon', ko: '일리천' },
+		outcome: 'won',
+		sure: 'record',
+		note: 'Goryeo’s host, the chronicle says 87,000 with the Silla and Later Baekje lords, met Singeom’s army at the Illicheon, and Later Baekje surrendered (Samguk Sagi, Taejo 19). Illicheon’s place is the leading reading.'
 	}
 ];
 

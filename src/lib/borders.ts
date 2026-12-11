@@ -140,6 +140,7 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 	if (id === 'taebong') {
 		if (year < 900) return { label: 'Gung Ye', korean: '궁예' };
 		if (year < 904) return { label: 'Later Goguryeo', korean: '후고구려' };
+		if (year < 911) return { label: 'Majin', korean: '마진' };
 		return { label: 'Taebong', korean: '태봉' };
 	}
 	if (id === 'liao') {
@@ -177,6 +178,24 @@ export const STORY_PHASES: BorderEra[] = [
 export function storyPhaseAt(year: number): BorderEra | null {
 	const last = STORY_PHASES[STORY_PHASES.length - 1];
 	return STORY_PHASES.find((p) => year >= p.from && (year < p.to || (p === last && year <= p.to))) ?? null;
+}
+
+/**
+ * The Later Three Kingdoms split into the same kind of phases as the story (Heewon, 2026-12-11: "add more
+ * detail to the later 3 kingdoms period like we did for the 3 kingdoms unification wars"). Each takes the
+ * same width on the bar in that view.
+ */
+export const LATER_PHASES: BorderEra[] = [
+	{ from: 889, to: 900, en: 'Hojok era', ko: '호족 시대', color: '#c4a574' },
+	{ from: 900, to: 918, en: 'Three Crowns', ko: '삼국 쟁패', color: '#e6b325' },
+	{ from: 918, to: 936, en: 'Goryeo’s Unification War', ko: '고려의 통일 전쟁', color: '#9b2c2c' },
+	{ from: 936, to: 943, en: 'One Crown', ko: '하나의 왕관', color: '#9b2c2c' }
+];
+
+/** The later phase a year falls in; the last keeps its closing year. */
+export function laterPhaseAt(year: number): BorderEra | null {
+	const last = LATER_PHASES[LATER_PHASES.length - 1];
+	return LATER_PHASES.find((p) => year >= p.from && (year < p.to || (p === last && year <= p.to))) ?? null;
 }
 
 export function formatYear(year: number, ko = false): string {
@@ -1276,7 +1295,8 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 900, en: 'A king at Wansan. The north is already called Later Goguryeo.', ko: '완산에 왕이 선다. 북쪽은 이미 후고구려라 불린다.' },
 	{ year: 901, en: 'He proclaims it. The name was already in use.', ko: '그가 선포한다. 이름은 이미 쓰이고 있었다.' },
 	{ year: 903, en: 'The Sea Otter takes the islands. Wang Geon takes Naju.', ko: '수달이 섬을 쥔다. 왕건이 나주를 잡는다.' },
-	{ year: 904, en: 'He changes the name. Taebong.', ko: '이름을 바꾼다. 태봉.' },
+	{ year: 904, en: 'He changes the name to Majin.', ko: '국호를 마진으로 바꾼다.' },
+	{ year: 911, en: 'He changes it again. Taebong, the Great Peace.', ko: '다시 바꾼다. 태봉, 큰 평화.' },
 	{ year: 910, en: 'Wang Geon takes the Sea Otter alive. Gung Ye does not spare him.', ko: '왕건이 수달을 산 채로 잡는다. 궁예는 살려 두지 않는다.' },
 	{ year: 916, en: 'The Khitan take a dynasty name. Liaoxi leaves the Chinese frontier.', ko: '거란이 나라 이름을 갖는다. 요서는 중국 국경에서 빠진다.' },
 	{ year: 918, en: 'The gate at Cheorwon opens from the inside. Gongju goes to Later Baekje. Myeongju does not come in.', ko: '철원 문이 안에서 열린다. 공주는 후백제로 간다. 명주는 들어오지 않는다.' },
@@ -1333,6 +1353,10 @@ export interface BorderEra {
 	color: string;
 	/** During a hegemony, this crown is the senior and may glow. */
 	senior?: PolityId;
+	/** A band painted as a gradient across its years (the peer ages: the three crowns, the two states). */
+	grad?: string[];
+	/** The main event of the chronicle, highlighted on the bar. */
+	hot?: boolean;
 }
 
 export const BORDER_ERAS: BorderEra[] = [
@@ -1358,17 +1382,19 @@ export const BORDER_ERAS: BorderEra[] = [
 	/** Jinheung: the Han river in 551 through his death in 576. */
 	{ from: 551, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
 	/** Peers again, until Queen Seondeok takes the throne and the story opens. */
-	{ from: 576, to: 632, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
+	{ from: 576, to: 632, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a', grad: ['#e94949', '#ffb900', '#3e79e4'] },
 	/** The whole of the story (Heewon, 2026-12-10): from Seondeok’s accession in 632, through Daeya, the Tang wars and the fall of two kingdoms, to Gibeolpo in 676. */
-	{ from: 632, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a' },
+	{ from: 632, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a', hot: true },
 	/** After the war. Balhae is founded in 698, inside this age. */
-	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#6b8e23' },
+	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#4f8a7e', grad: ['#3e79e4', '#6b8e23'] },
 	/** Wonjong and Aeno, then a countryside of local lords. Silla keeps the southeast. */
-	{ from: 889, to: 900, en: 'Breaking of Silla', ko: '신라의 분열', color: '#c4a574' },
-	/** Later Baekje, Taebong, and the Silla remnant. */
-	{ from: 900, to: 918, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a' },
-	/** Cheorwon opens. Goryeo takes the north, then the seals, then the river. */
-	{ from: 918, to: 936, en: 'Reunification', ko: '후삼국 통일', color: '#9b2c2c', senior: 'goryeo' },
+	/** Silla cracks: Wonjong and Aeno, then a countryside of local lords (호족). Silla keeps the southeast. */
+	{ from: 889, to: 900, en: 'Hojok era', ko: '호족 시대', color: '#c4a574', grad: ['#d8c39a', '#8a6a3e'] },
+	/**
+	 * Later Baekje, Taebong (Gung Ye's Later Goguryeo, Majin, Taebong) and the Silla remnant, until Goryeo
+	 * takes the north at Cheorwon, the seals and the river at Illicheon (936) (Heewon, 2026-12-11: merged).
+	 */
+	{ from: 900, to: 936, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a', grad: ['#e6b325', '#4a3d7a', '#9b2c2c'] },
 	{ from: 936, to: 943, en: 'Goryeo', ko: '고려', color: '#9b2c2c', senior: 'goryeo' }
 ];
 
@@ -1381,9 +1407,8 @@ export const EQUAL_ERAS = new Set([
 	'Three Kingdoms',
 	'Unification Wars',
 	'Northern and Southern',
-	'Breaking of Silla',
+	'Hojok era',
 	'Later Three Kingdoms',
-	'Reunification',
 	'Goryeo'
 ]);
 

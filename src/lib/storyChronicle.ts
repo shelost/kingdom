@@ -34,6 +34,8 @@ export function formatWhen(when: number, ko: boolean): string {
 
 export type MomentKind = 'court' | 'battle' | 'fall' | 'treaty' | 'death';
 
+import type { PolityId } from './borders';
+
 export interface Moment {
 	when: number;
 	/** a short title, a few words */
@@ -47,7 +49,7 @@ export interface Moment {
 	ko: string;
 	kind: MomentKind;
 	/** the side the moment belongs to, for its colour */
-	side: 'silla' | 'baekje' | 'goguryeo' | 'china' | 'wa' | 'gaya';
+	side: PolityId;
 	/** a turning point: marked large on the story timeline */
 	key?: boolean;
 	src: string;
@@ -144,9 +146,47 @@ export const STORY_MOMENTS: Moment[] = [
 	{ when: w(676, 11), t: 'Gibeolpo', tk: '기벌포 전투', who: ['munmu'], en: 'Gibeolpo: Sideuk’s fleet loses the first fight and wins the next twenty-two. The war ends.', ko: '기벌포 전투. 시득의 수군이 첫 싸움에 지고 이후 스물두 번을 이긴다. 전쟁이 끝난다.', kind: 'battle', side: 'silla', key: true, src: 'Samguk Sagi, Munmu 16' }
 ];
 
-/** The latest moment at or before `when` (for the readout under the year). */
-export function momentAt(when: number): Moment | null {
+/** The latest moment at or before `when` in a list (for the readout under the year). */
+export function momentIn(list: Moment[], when: number): Moment | null {
 	let hit: Moment | null = null;
-	for (const m of STORY_MOMENTS) if (m.when <= when + 1e-6) hit = m;
+	for (const m of list) if (m.when <= when + 1e-6) hit = m;
 	return hit;
 }
+
+/** The latest story moment at or before `when`. */
+export function momentAt(when: number): Moment | null {
+	return momentIn(STORY_MOMENTS, when);
+}
+
+/**
+ * The Later Three Kingdoms, month by month (889–938). Dates are the Samguk Sagi's where it gives a month;
+ * where it gives only the year the month is a reading, and the note says so.
+ */
+export const LATER_MOMENTS: Moment[] = [
+	{ when: w(889, 1), t: 'Silla cracks', tk: '신라의 분열', kind: 'court', side: 'silla', key: true, en: 'Queen Jinseong’s court cannot hold the country. The rebels rise in every province; the capital keeps only the southeast.', ko: '진성여왕의 조정이 나라를 붙들지 못한다. 곳곳에서 반란이 일어나고, 서울은 동남만 지킨다.', src: 'Samguk Sagi, Jinseong 3' },
+	{ when: w(891, 1), t: 'Bukwon and Jukju', tk: '북원과 죽주', kind: 'court', side: 'silla', en: 'Yang Gil holds Bukwon in the north; Gi Hwon holds Jukju. Each calls himself a lord.', ko: '양길이 북원을, 기훤이 죽주를 쥔다. 둘 다 스스로 장군이라 한다.', src: 'Samguk Sagi, Jinseong 5' },
+	{ when: w(892, 1), t: 'Kyun Hwon takes Mujinju', tk: '견훤, 무진주를 잡다', kind: 'battle', side: 'laterbaekje', key: true, en: 'Kyun Hwon takes Mujinju, and the counties of the west come in behind him. The west already uses his name.', ko: '견훤이 무진주를 잡는다. 서쪽 고을들이 그 뒤를 따른다. 서쪽은 이미 그의 이름을 쓴다.', src: 'Samguk Sagi, Jinseong 6' },
+	{ when: w(894, 1), t: 'Myeongju taken', tk: '명주 점령', kind: 'battle', side: 'taebong', en: 'Gung Ye takes Myeongju on the east coast, and does not give it back.', ko: '궁예가 동해안의 명주를 잡고, 돌려주지 않는다.', src: 'Samguk Sagi, Jinseong 8' },
+	{ when: w(896, 1), t: 'Songak opens', tk: '송악이 문을 열다', kind: 'treaty', side: 'goryeo', key: true, en: 'Songak, Wang Geon’s home on the Gaeseong ridge, opens its gate. The north of the Han starts to follow.', ko: '왕건의 고향 송악이 문을 연다. 한강 이북이 따르기 시작한다.', src: 'Samguk Sagi, Taejo 1' },
+	{ when: w(899, 1), t: 'Thirty forts lost', tk: '서른 성을 잃다', kind: 'battle', side: 'taebong', en: 'Yang Gil brings his thirty forts down the valley and loses them.', ko: '양길이 서른 성을 이끌고 내려왔다가 잃는다.', src: 'Samguk Sagi, Jinseong 13' },
+	{ when: w(900, 1), t: 'Later Baekje founded', tk: '후백제 건국', kind: 'court', side: 'laterbaekje', key: true, en: 'Kyun Hwon is crowned at Wansan. The west has its own king.', ko: '견훤이 완산에서 왕이 된다. 서쪽에 왕이 선다.', src: 'Samguk Sagi, Kyun Hwon’s life' },
+	{ when: w(901, 1), t: 'Later Goguryeo proclaimed', tk: '후고구려 선포', kind: 'court', side: 'taebong', key: true, en: 'Gung Ye proclaims himself king of Goguryeo’s heir. The name is already in use in the north.', ko: '궁예가 고구려의 후계자로 왕을 자칭한다. 북쪽에서는 이미 이 이름을 쓴다.', src: 'Samguk Yusa, royal calendar' },
+	{ when: w(903, 1), t: 'Naju taken', tk: '나주를 취하다', kind: 'battle', side: 'goryeo', en: 'Wang Geon takes Naju, the southwest tip. The first sea battle of the war.', ko: '왕건이 서남의 끝 나주를 잡는다. 전쟁의 첫 해전.', src: 'Samguk Sagi, Taejo 1' },
+	{ when: w(904, 1), t: 'The name is Majin', tk: '국호 마진', kind: 'court', side: 'taebong', en: 'Gung Ye renames the state Majin, and the era name with it.', ko: '궁예가 국호를 마진으로, 연호도 함께 바꾼다.', src: 'Samguk Yusa, royal calendar' },
+	{ when: w(905, 1), t: 'The capital at Cheorwon', tk: '철원 천도', kind: 'court', side: 'taebong', en: 'The capital moves north to Cheorwon. Sources give 904 or 905; the month is a reading.', ko: '도읍을 북쪽 철원으로 옮긴다. 기록은 904년 또는 905년이며, 달은 추정이다.', src: 'Samguk Sagi (dated 904 or 905)' },
+	{ when: w(911, 1), t: 'The name is Taebong', tk: '국호 태봉', kind: 'court', side: 'taebong', key: true, en: 'Gung Ye renames the state Taebong, the Great Peace. The name he keeps to the end.', ko: '궁예가 국호를 태봉, 큰 평화로 바꾼다. 끝까지 쓰는 이름이다.', src: 'Samguk Yusa, royal calendar' },
+	{ when: w(918, 6), t: 'Goryeo rises', tk: '고려 건국', kind: 'court', side: 'goryeo', key: true, en: 'The gate at Cheorwon opens from the inside. Wang Geon takes Gung Ye’s place, and the state is called Goryeo again.', ko: '철원 문이 안에서 열린다. 왕건이 궁예를 대신하고, 나라 이름은 다시 고려가 된다.', src: 'Samguk Sagi, Taejo 1' },
+	{ when: w(919, 1), t: 'Pyongyang, the western capital', tk: '평양, 서경', kind: 'court', side: 'goryeo', en: 'Pyongyang becomes the western capital, and the forts step past it to the Salsu.', ko: '평양이 서경이 되고, 요새들이 평양을 넘어 살수까지 올라간다.', src: 'Samguk Sagi, Taejo 2' },
+	{ when: w(922, 1), t: 'Kim Sun-sik submits', tk: '김순식의 투항', kind: 'treaty', side: 'goryeo', en: 'Kim Sun-sik comes in off the east coast, with Unseon.', ko: '김순식이 동해안에서 들어오고, 운선도 함께 한다.', src: 'Samguk Sagi, Taejo 5' },
+	{ when: w(926, 1), t: 'Balhae falls', tk: '발해 멸망', kind: 'fall', side: 'china', key: true, en: 'Balhae falls to the Khitan. Liaodong goes to Liao; the coast above Anbyeon comes to Goryeo.', ko: '발해가 거란에 무너진다. 요동은 요나라로, 안변 위쪽 해안은 고려로 간다.', src: 'Samguk Sagi, Taejo 9' },
+	{ when: w(927, 9), t: 'Gyeongju falls', tk: '경주 함락', kind: 'fall', side: 'laterbaekje', key: true, en: 'Kyun Hwon takes Gyeongju and the king of the old capital dies in the ride out.', ko: '견훤이 경주를 함락한다. 옛 서울의 왕이 말을 타고 나갔다가 죽는다.', src: 'Samguk Sagi, Kyun Hwon 3; Gyeongae 1' },
+	{ when: w(927, 10), t: 'Gongsan', tk: '공산 전투', kind: 'battle', side: 'laterbaekje', key: true, en: 'Wang Geon marches on Gyeongju and is caught at Gongsan. He barely gets away, and Shin Sungyeom dies in his place.', ko: '왕건이 경주로 달려가다 공산에서 잡힌다. 간신히 빠져나가고, 신승겸이 그를 대신해 죽는다.', src: 'Samguk Sagi, Taejo 10' },
+	{ when: w(929, 1), t: 'Naju taken back', tk: '나주 탈환', kind: 'battle', side: 'laterbaekje', en: 'Later Baekje takes Naju back. This is as wide as it gets.', ko: '후백제가 나주를 되찾는다. 여기가 가장 넓다.', src: 'Samguk Sagi, Taejo 12' },
+	{ when: w(930, 12), t: 'Gochang', tk: '고창 전투', kind: 'battle', side: 'goryeo', key: true, en: 'Gochang: Wang Geon beats Kyun Hwon, and the lords along the Nakdong change sides.', ko: '고창: 왕건이 견훤을 이기고, 낙동강의 성주들이 편을 바꾼다.', src: 'Samguk Sagi, Taejo 13' },
+	{ when: w(934, 6), t: 'Unju', tk: '운주 전투', kind: 'battle', side: 'goryeo', en: 'Unju: Chungcheong comes back to Goryeo.', ko: '운주: 충청이 고려로 돌아온다.', src: 'Samguk Sagi, Taejo 17' },
+	{ when: w(935, 3), t: 'Singeom goes over', tk: '신검, 고려로', kind: 'treaty', side: 'laterbaekje', en: 'Kyun Hwon’s son Singeom has his father confined and takes the throne of Later Baekje.', ko: '견훤의 아들 신검이 아버지를 가두고 후백제의 왕좌를 잡는다.', src: 'Samguk Sagi, Kyun Hwon 4' },
+	{ when: w(935, 11), t: 'Silla surrenders', tk: '신라의 항복', kind: 'treaty', side: 'silla', key: true, en: 'The last Silla king walks out with the seals and surrenders the state to Goryeo.', ko: '신라의 마지막 왕이 옥새를 들고 걸어 나와 나라를 고려에 넘긴다.', src: 'Samguk Sagi, Gyeongsun 9' },
+	{ when: w(936, 6), t: 'Kyun Hwon comes over', tk: '견훤의 귀순', kind: 'treaty', side: 'laterbaekje', en: 'Kyun Hwon escapes his son’s guard and comes to Goryeo.', ko: '견훤이 아들의 감시를 벗어나 고려로 온다.', src: 'Samguk Sagi, Kyun Hwon 4' },
+	{ when: w(936, 9, 8), t: 'Illicheon', tk: '일리천 전투', kind: 'battle', side: 'goryeo', key: true, en: 'Illicheon: the river battle that ends the war. Later Baekje surrenders, and the crown is Goryeo’s alone.', ko: '일리천 전투. 전쟁을 끝낸 강가의 싸움. 후백제가 항복하고, 왕관은 고려의 것이 된다.', src: 'Samguk Sagi, Taejo 19' },
+	{ when: w(938, 1), t: 'Tamla comes to court', tk: '탐라의 입조', kind: 'treaty', side: 'tamla', en: 'Tamla’s prince comes to court. The island takes the colour of the crown.', ko: '탐라의 태자가 입조한다. 섬이 왕관의 색을 입는다.', src: 'Samguk Sagi, Taejo 21' }
+];

@@ -5,9 +5,10 @@
 		BORDER_ERAS,
 		BORDER_EVENTS,
 		BORDER_PEAKS,
-		EQUAL_ERAS,
 		POLITIES,
+		LATER_PHASES,
 		LATER_SPAN,
+		laterPhaseAt,
 		STORY_PHASES,
 		STORY_SPAN,
 		YEAR_MAX,
@@ -21,7 +22,7 @@
 	import { YearPlayer } from '$lib/yearPlayer.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { scrub } from '$lib/scrub.svelte';
-	import { STORY_MOMENTS, formatWhen, monthLabel, momentAt } from '$lib/storyChronicle';
+	import { LATER_MOMENTS, STORY_MOMENTS, formatWhen, monthLabel, momentIn } from '$lib/storyChronicle';
 	import { CAMPAIGNS, campaignSpan } from '$lib/campaigns';
 
 	const FLOW = { duration: 280, easing: 'cubic-bezier(0.2, 0.85, 0.2, 1)' };
@@ -122,9 +123,6 @@
 	onDestroy(() => (scrub.active = false));
 
 	let event = $derived(eventAt(Math.floor(shown)));
-	/** In the story view, the latest dated moment instead of the year's event. */
-	/* the whole month counts, as it does for the campaigns and the chronicle panel */
-	let moment = $derived.by(() => (rangeId === 'story' ? momentAt(shown + 1 / 12 - 1e-6) : null));
 	let ko = $derived(reading.lang === 'ko');
 	const yr = (y: number) => formatYear(y, ko);
 
@@ -141,13 +139,20 @@
 	}[] = [
 		{ id: 'all', en: 'All', ko: '전체', from: YEAR_MIN, to: YEAR_MAX },
 		{ id: 'c7', en: '7th century', ko: '7세기', from: 600, to: 700 },
-		{ id: 'story', en: 'The story', ko: '이야기', from: STORY_SPAN.from, to: STORY_SPAN.to },
-		{ id: 'later', en: 'Later', ko: '후삼국', from: LATER_SPAN.from, to: LATER_SPAN.to }
+		{ id: 'story', en: '3 Kingdoms', ko: '삼국', from: STORY_SPAN.from, to: STORY_SPAN.to },
+		{ id: 'later', en: 'Later 3 Kingdoms', ko: '후삼국', from: LATER_SPAN.from, to: LATER_SPAN.to }
 	];
 	let rangeId = $state<RangeId>('all');
+
+	/** The dated moments of the chosen month-by-month view: the story's, or the later kingdoms'. */
+	const moments = $derived(rangeId === 'later' ? LATER_MOMENTS : STORY_MOMENTS);
+	/* in the month views the readout shows the latest dated moment; the whole month counts, as in the panel */
+	let moment = $derived.by(() => (rangeId === 'story' || rangeId === 'later' ? momentIn(moments, shown + 1 / 12 - 1e-6) : null));
 	/** The bands over the bar: the ages, or in "The story" the story's five phases. */
-	const bands = $derived(rangeId === 'story' ? STORY_PHASES : BORDER_ERAS);
-	let era = $derived(rangeId === 'story' ? (storyPhaseAt(shown) ?? eraAt(shown)) : eraAt(shown));
+	const bands = $derived(rangeId === 'story' ? STORY_PHASES : rangeId === 'later' ? LATER_PHASES : BORDER_ERAS);
+	let era = $derived(
+		rangeId === 'story' ? (storyPhaseAt(shown) ?? eraAt(shown)) : rangeId === 'later' ? (laterPhaseAt(shown) ?? eraAt(shown)) : eraAt(shown)
+	);
 	let customFrom = $state(600);
 	let customTo = $state(700);
 	const clampYear = (y: number) => Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(y || 0)));
@@ -164,18 +169,18 @@
 	 * The story view steps by lunar month (Heewon, 2026-12-10: "make the updates and maps more granular
 	 * month by month"): the knob, the arrow keys and the player all move in twelfths of a year.
 	 */
-	const monthly = $derived(rangeId === 'story');
+	const monthly = $derived(rangeId === 'story' || rangeId === 'later');
 	const snap = (y: number) => (monthly ? Math.round(y * 12) / 12 : Math.round(y));
 	$effect(() => {
 		span = { id: rangeId, from: lo, to: hi, monthly };
 	});
-	/** The story's campaigns packed into rows so overlapping ones stack. */
-	const storyCampaigns = (() => {
+	/** The campaigns of the chosen span, packed into rows so overlapping ones stack. */
+	const storyCampaigns = $derived.by(() => {
 		const list = CAMPAIGNS.map((c) => {
 			const [a, b] = campaignSpan(c);
 			return { c, a, b, row: 0 };
 		})
-			.filter((x) => x.b >= STORY_SPAN.from && x.a <= STORY_SPAN.to + 1)
+			.filter((x) => x.b >= lo && x.a <= hi + 1)
 			.sort((x, y) => x.a - y.a);
 		const ends: number[] = [];
 		for (const x of list) {
@@ -185,7 +190,7 @@
 			x.row = Math.min(r, 3);
 		}
 		return list;
-	})();
+	});
 
 	/** Pick a span: the player keeps to it and the year steps inside it. */
 	function pick(id: RangeId) {
@@ -215,15 +220,16 @@
 	const scale = $derived.by(() => {
 		type Seg = { from: number; to: number; w: number };
 		const segs: Seg[] = [];
-		const story = rangeId === 'story';
+		/* the month views give each phase the same width; the all view scales by the years, a little flattened (Heewon, 2026-12-11) */
+		const story = monthly;
 		const eras = bands.filter((e) => e.to > lo && e.from < hi).sort((a, b) => a.from - b.from);
 		let cursor = lo;
 		for (const e of eras) {
 			const a = Math.max(e.from, lo);
 			const b = Math.min(e.to, hi);
 			if (b <= a) continue;
-			if (cursor < a - 0.5) segs.push({ from: cursor, to: a, w: Math.max(0.12, (a - cursor) / 140) });
-			const w = story || EQUAL_ERAS.has(e.en) ? 1 : Math.max(0.85, (b - a) / 240);
+			if (cursor < a - 0.5) segs.push({ from: cursor, to: a, w: Math.max(0.12, Math.pow(a - cursor, 0.6) / 6) });
+			const w = story ? 1 : Math.max(0.35, Math.pow(b - a, 0.6) / 6);
 			segs.push({ from: a, to: b, w });
 			cursor = b;
 		}
@@ -416,17 +422,18 @@
 				{/if}
 			</div>
 
-			<div class="eras" role="group" aria-label={ko ? (rangeId === 'story' ? '국면' : '시대') : rangeId === 'story' ? 'Phases' : 'Eras'}>
+			<div class="eras" role="group" aria-label={ko ? (monthly ? '국면' : '시대') : monthly ? 'Phases' : 'Eras'}>
 				{#each bands as e (e.from)}
 					{#if within(e.from) || within(e.to) || (lo >= e.from && hi <= e.to)}
 						{@const left = Math.max(0, at(Math.max(e.from, lo)))}
 						{@const right = Math.min(100, at(Math.min(e.to, hi)))}
 						<button
 							type="button"
-							class={['era', { now: era === e }]}
+							class={['era', { now: era === e, hot: e.hot, grad: !!e.grad }]}
 							style:left="{left}%"
 							style:width="{Math.max(0, right - left)}%"
 							style:--c={e.color}
+							style:--grad={e.grad ? `linear-gradient(90deg, ${e.grad.map((c, i) => `${c} ${Math.round((i / (e.grad!.length - 1)) * 100)}%`).join(', ')})` : undefined}
 							title="{ko ? e.ko : e.en}: {yr(e.from)} – {yr(e.to)}"
 							aria-pressed={era === e}
 							onclick={() => jump(Math.min(hi, Math.max(lo, e.from)))}
@@ -451,7 +458,7 @@
 				onkeydown={nudge}
 			>
 				<div class="lane" aria-hidden="true">
-					{#if rangeId !== 'story' && (within(STORY_SPAN.from) || within(STORY_SPAN.to) || (lo > STORY_SPAN.from && hi < STORY_SPAN.to))}
+					{#if !monthly && (within(STORY_SPAN.from) || within(STORY_SPAN.to) || (lo > STORY_SPAN.from && hi < STORY_SPAN.to))}
 						<button
 							type="button"
 							tabindex="-1"
@@ -470,8 +477,8 @@
 				<input id="border-year" class="slider" type="range" min={lo} max={hi} step={monthly ? 1 / 12 : 1} value={shown} tabindex="-1" aria-hidden="true" />
 				<div class="lane ticks" aria-hidden="true">
 					{#if monthly}
-						<!-- the story's dated moments; the turning points stand taller, in their side's colour -->
-						{#each STORY_MOMENTS as m (m.when)}
+						<!-- the dated moments of the month view; the turning points stand taller, in their side's colour -->
+						{#each moments as m (m.when)}
 							<button
 								type="button"
 								tabindex="-1"
@@ -501,7 +508,7 @@
 			</div>
 
 			{#if monthly}
-				<!-- the campaigns of the story, each a bar from its first stop to its last, in its side's colour -->
+				<!-- the campaigns of the span, each a bar from its first stop to its last, in its side's colour -->
 				<div class="lane campaigns" aria-label={ko ? '원정' : 'Campaigns'}>
 					{#each storyCampaigns as c, i (c.c.id)}
 						<button
@@ -810,6 +817,21 @@
 		/* a hairline of air between bands, without moving a pixel of layout */
 		clip-path: inset(0 1px round 5px);
 		background: color-mix(in srgb, var(--c, var(--fg)) 42%, #15110b);
+		/* a peer age's three or two crowns share the band as one gradient */
+		&.grad {
+			background: var(--grad);
+		}
+		/* the unification war, where our story is: a bright rim and a glow, so the eye finds it first */
+		&.hot {
+			box-shadow:
+				inset 0 0 0 1.5px rgb(255 214 150 / 0.95),
+				0 0 14px 1px rgb(255 120 60 / 0.55);
+			z-index: 1;
+		}
+		&.hot span {
+			font-weight: 800;
+			text-shadow: 0 0 6px rgb(255 160 90 / 0.8);
+		}
 		color: color-mix(in srgb, #fff 82%, var(--c, #fff));
 		font: inherit;
 		font-size: 0.6rem;
@@ -829,6 +851,9 @@
 		}
 		&.now {
 			background: var(--c, var(--gold));
+			&.grad {
+				background: var(--grad);
+			}
 			color: #fff;
 			text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 		}

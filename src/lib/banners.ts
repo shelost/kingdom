@@ -3,7 +3,7 @@
  * polity, a place in a given year, or a battle side. A holder with no flag in the
  * chronicle (Han, Wei, Sui, the rebels) flies plain cloth in its colour.
  */
-import { flagOf, flagSrc } from '$lib/flags';
+import { flagOf, flagSrc, type FlagId } from '$lib/flags';
 import { POLITIES, placeHolding, polityName, type PolityId } from '$lib/borders';
 import type { Battle } from '$lib/battles';
 
@@ -19,8 +19,15 @@ export interface Banner {
 /** The Chinese frontier flies Tang's banner only once there is a Tang. */
 const TANG_FROM = 618;
 
+/** Gung Ye's banner follows his name: Later Goguryeo (901), Majin (904), Taebong (911). */
+function taebongFlag(year: number): string {
+	if (year < 904) return 'latergoguryeo';
+	if (year < 911) return 'majin';
+	return 'taebong';
+}
+
 export function polityBanner(id: PolityId, year: number): Banner {
-	const flag = id === 'china' ? (year >= TANG_FROM ? 'tang' : null) : flagOf(id);
+	const flag: FlagId | null = id === 'china' ? (year >= TANG_FROM ? 'tang' : null) : id === 'taebong' ? (taebongFlag(year) as FlagId) : flagOf(id);
 	const src = flag ? flagSrc(flag) : null;
 	return { src, color: POLITIES[id].color, label: polityName(id, year).label, key: src ?? id };
 }
