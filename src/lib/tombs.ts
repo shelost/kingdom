@@ -11,8 +11,6 @@
  * `sure`: `record` (dug or standing, and who lies there is written), `approx` (the site is sure but
  * whose it is, or its exact measure, is a reading), `story` (legend).
  */
-import type { Person } from '$lib/people';
-
 export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'yamato' | 'gojoseon';
 
 /** A mound's place in a group, in metres from the group's middle (+x east, +z south), with its diameter and height. */
@@ -51,6 +49,8 @@ export type Tomb = {
 	rank: 1 | 2;
 	/** Who lies there, if the chronicle has a page for them. */
 	who?: string;
+	/** Other names a reader may search by. */
+	aliases?: string[];
 	shape: TombShape;
 	/** What it looks like and how we know; record, reading and invention marked. */
 	note: string;
@@ -257,6 +257,7 @@ export const TOMBS: Tomb[] = [
 	{
 		id: 'muyeolneung',
 		en: 'Tomb of King Muyeol',
+		aliases: ['Tomb of Kim Chunchu', 'Chunchu'],
 		ko: '무열왕릉',
 		hanja: '武烈王陵',
 		lon: 129.1919,
@@ -286,7 +287,8 @@ export const TOMBS: Tomb[] = [
 	},
 	{
 		id: 'seondeokneung',
-		en: 'Tomb of Queen Seondeok',
+		en: 'Tomb of Queen Sunduk',
+		aliases: ['Tomb of Queen Seondeok', 'Seondeok'],
 		ko: '선덕여왕릉',
 		hanja: '善德女王陵',
 		lon: 129.2391,
@@ -432,8 +434,6 @@ export const TOMBS: Tomb[] = [
 	}
 ];
 
-const KINGDOM: Record<TombSide, Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', yamato: 'yamato', gojoseon: 'other' };
-const SURE: Record<Tomb['sure'], string> = { record: 'Record', approx: 'Record, with a reading', story: 'Legend' };
 const KIND_EN: Record<TombShape['kind'], string> = {
 	stepped: 'Stepped stone pyramid',
 	square: 'Square earth mound',
@@ -446,17 +446,3 @@ const KIND_EN: Record<TombShape['kind'], string> = {
 };
 export const tombKind = (t: Tomb) => KIND_EN[t.shape.kind];
 export const tombWiki = (id: string) => `tomb-${id}`;
-
-/** A wiki page for every tomb, from its own note, so the marks of record and reading travel with it. */
-export const TOMB_PROFILES: Person[] = TOMBS.map((t) => ({
-	id: tombWiki(t.id),
-	name: t.en,
-	korean: t.ko,
-	hanja: t.hanja,
-	title: `${KIND_EN[t.shape.kind]} · tomb`,
-	entity: 'place',
-	kingdom: KINGDOM[t.side],
-	tagline: `${KIND_EN[t.shape.kind]}, ${t.from < 0 ? `c. ${-t.from} BCE` : `c. ${t.from}`}. ${SURE[t.sure]}.`,
-	arc: t.note,
-	aliases: [t.en, t.ko, ...(t.hanja ? [t.hanja] : [])]
-}));

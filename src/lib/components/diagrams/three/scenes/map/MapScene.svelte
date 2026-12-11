@@ -68,8 +68,10 @@
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, ROUTE_TRAFFIC, SHIP_SAIL, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
-	import MapTombs, { footprint } from './MapTombs.svelte';
+	import MapTombs from './MapTombs.svelte';
+	import { footprint } from '$lib/stage/build/tombModels';
 	import { TOMBS, tombKind, tombWiki } from '$lib/tombs';
+	import { TOMB_TEXT } from '$lib/tombText';
 	import CapitalBeams from './CapitalBeams.svelte';
 	import ClanPlaques from './ClanPlaques.svelte';
 	import PopulationFigures from './PopulationFigures.svelte';
@@ -1768,7 +1770,6 @@
 	 */
 	const tombSize = $derived(fitWidth * 0.03 * holdK);
 	const tombsNear = $derived(kit.zoom.k > 4);
-	const tombNames = $derived(kit.zoom.k > 2.6);
 	const tombSigns = $derived.by(() => {
 		if (!layersOn || !tombs) return [];
 		void closeOn;
@@ -2429,7 +2430,12 @@
 		if (hubNames) for (const h of hubs) pin(over(h.at, -0.5), `hub:${h.id}`, (ko ? h.ko : h.en).length * 6.4 + 30, 20, h.signature ? 0 : 1);
 		for (const f of farmNames) pin(f.at, `farm:${f.id}`, (ko ? f.ko : f.en).length * 6.4 + 26, 18, f.id === 'hanbat' ? 0 : f.great ? 2 : 3);
 		for (const c of crafts) pin(over(c.at, -0.5), `craft:${c.id}`, (ko ? c.ko : c.en).length * 6.8 + 30, 20, -1);
-		if (tombNames) for (const t of tombSigns) pin([t.at[0], t.at[1], t.at[2] + t.r], `tomb:${t.id}`, (ko ? t.t.ko : t.t.en).length * 6.4 + 30, 20, t.t.rank);
+		/* every tomb carries its name and who lies there (Heewon, 2026-12-11), as room allows */
+		for (const t of tombSigns) {
+			const lies = TOMB_TEXT[t.id]?.lies;
+			const w = Math.max((ko ? t.t.ko : t.t.en).length * 6.6, (ko ? (lies?.ko ?? '') : (lies?.en ?? '')).length * 5.6) + 34;
+			pin([t.at[0], t.at[1], t.at[2] + t.r], `tomb:${t.id}`, w, lies ? 32 : 20, t.t.rank - 1);
+		}
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
 		if (labels && gods)
 			nameSpots.boxes.forEach((b, i) =>
@@ -2553,8 +2559,13 @@
 {/if}
 {#each tombSigns as t (t.id)}
 	<!-- a stone-grey pill just south of the tomb: its name alone; hovering tells its kind and story -->
-	<KitLabel at={[t.at[0], t.at[1], t.at[2] + t.r]} drop tone="note" size="xs" moveDelay={0} show={(labels && tombNames && room.has(`tomb:${t.id}`)) || hoverKey === `tomb:${t.id}`} title={`${ko ? t.t.ko : t.t.en} · ${tombKind(t.t)}\n\n${t.t.note}`} onclick={onwiki ? () => onwiki(tombWiki(t.id)) : undefined}>
-		<span class="tomb-chip" class:hot={hoverKey === `tomb:${t.id}`} class:legend={t.t.sure === 'story'}><span class="material-symbols-outlined" aria-hidden="true">deceased</span>{ko ? t.t.ko : t.t.en}</span>
+	<KitLabel at={[t.at[0], t.at[1], t.at[2] + t.r]} drop tone="note" size="xs" moveDelay={0} show={(labels && room.has(`tomb:${t.id}`)) || hoverKey === `tomb:${t.id}`} title={`${ko ? t.t.ko : t.t.en} · ${tombKind(t.t)}\n\n${t.t.note}`} onclick={onwiki ? () => onwiki(tombWiki(t.id)) : undefined}>
+		{@const lies = TOMB_TEXT[t.id]?.lies}
+		<span class="tomb-chip" class:hot={hoverKey === `tomb:${t.id}`} class:legend={t.t.sure === 'story'}
+			><span class="material-symbols-outlined" aria-hidden="true">deceased</span><span class="tomb-lines"
+				><b>{ko ? t.t.ko : t.t.en}</b>{#if lies}<small>{ko ? lies.ko : lies.en}</small>{/if}</span
+			></span
+		>
 	</KitLabel>
 {/each}
 {#if forts.length || lineForts.length}
@@ -3699,7 +3710,7 @@
 		align-items: center;
 		gap: 0.3em;
 		padding: 0.1em 0.6em 0.12em 0.4em;
-		border-radius: 999px;
+		border-radius: 0.9em;
 		font-family: var(--ui, sans-serif);
 		font-weight: 700;
 		font-size: 0.84em;
@@ -3712,8 +3723,21 @@
 			font-size: 1.05em;
 			color: #9cbf6a;
 		}
-		&.legend {
+		&.legend small {
 			font-style: italic;
+		}
+		.tomb-lines {
+			display: inline-flex;
+			flex-direction: column;
+			line-height: 1.12;
+		}
+		b {
+			font-weight: 700;
+		}
+		small {
+			font-weight: 500;
+			font-size: 0.86em;
+			color: #cfc6b0;
 		}
 		&.hot {
 			border-color: #f4ecd6;
