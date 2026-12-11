@@ -9,6 +9,8 @@
 	 * (the Stage passes the map page's look with Political and Elevation on: stage/stageMap.ts).
 	 */
 	import { buAt, districtsAt } from '$lib/districts';
+	import { campaignsAt } from '$lib/campaigns';
+	import CampaignArrows from './CampaignArrows.svelte';
 	import { useThrelte } from '@threlte/core';
 	import { craftWiki, farmWiki, hubWiki, portWiki } from '$lib/economyProfiles';
 	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
@@ -166,7 +168,7 @@
 		/** Cosmos, 3D: the gods stand in their realms, and only the realms keep their names. */
 		gods?: boolean;
 		/** The Military layer's parts, on the 3D peninsula and the Ecumene; null where it does not act. */
-		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean } | null;
+		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean; campaigns?: boolean } | null;
 		/** The Economic layer's parts. */
 		economic?: { ports: boolean; routes: boolean; hubs?: boolean } | null;
 		/** The Population layer: a figure for every 20,000 people, dropped onto where they lived. */
@@ -1401,7 +1403,7 @@
 	const fortQuiet = (id: string) => view3d && !closeLabels && !seatIn(id);
 	/** Names for the signs that already speak in 3D (forts, ports, resources, roads, passes) only when the view is right in. */
 	const closeLabels = $derived(kit.zoom.k > 5);
-	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north']);
+	const MINOR_CAPITALS = new Set(['mugun', 'buyeo_north', 'geumgwan', 'daegaya']);
 	/** Population: one figure for every 20,000 people, standing where they lived, in their realm's colour. */
 	/**
 	 * The defence lines as world segments for the walkers (whether or not Military draws them: the lines
@@ -1530,8 +1532,18 @@
 			const hold = placeHolding(p.x, p.y, settled);
 			/* the three kingdoms' capitals stand full height; a lesser court's (Tamla's Mugun, Buyeo's) at a third */
 			const tall = MINOR_CAPITALS.has(p.id) ? 0.35 : 1;
-			return { key: p.id, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a', tall };
+			/* the ring stands round the built city where there is one */
+			const foot = siteFoot.find((f) => f.id === p.id);
+			const at: Vec3 = foot ? [foot.c[0], untrack(() => standOn(foot.c[0], foot.c[1])), foot.c[1]] : [wx, untrack(() => standOn(wx, wz)), wz];
+			return { key: p.id, at, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a', tall, r: foot ? Math.max(foot.r, fitWidth * 0.006) : undefined };
 		});
+	});
+	/** Every other built city and fortress stands inside a low wall of glass (Heewon, 2026-12-10). */
+	const cityWalls = $derived.by(() => {
+		if (!layersOn || !nations || !cities) return [];
+		return siteFoot
+			.filter((f) => !capitalBeams.some((b) => b.key === f.id) && (PLACES[f.id]?.kind === 'city' || FORT_IDS.has(f.id)))
+			.map((f) => ({ key: f.id, at: [f.c[0], untrack(() => standOn(f.c[0], f.c[1])), f.c[1]] as Vec3, r: f.r * 0.95 }));
 	});
 	/* a sign the size of a town's mark, not a walled city: it must never outsize the capitals */
 	const fortSize = $derived(fitWidth * 0.014 * holdK);
@@ -1612,6 +1624,55 @@
 			}
 		return at;
 	}
+	/**
+	 * The campaigns in the field this year (Heewon, 2026-12-10): each an arc through the sky along its
+	 * route, its height growing with the march's length, a fleet's skimming low over the sea; its width
+	 * grows with the host (the square root of the record's number), pulses run toward the target and an
+	 * arrowhead strikes it.
+	 */
+	const campaignArcs = $derived.by(() => {
+		if (!layersOn || !military?.campaigns || beginning || select) return [];
+		void closeOn;
+		setFishEye(fish);
+		return campaignsAt(year).map((c) => {
+			const stops = c.route.map(([lo, la]) => econAt(lo, la));
+			const flat: Vec3[] = [];
+			const step = fitWidth * 0.003;
+			for (let i = 0; i < stops.length - 1; i++) {
+				const a = stops[i];
+				const b = stops[i + 1];
+				const n = Math.max(10, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / step));
+				for (let k = 0; k < n; k++) {
+					const t = k / n;
+					flat.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+				}
+			}
+			flat.push(stops[stops.length - 1]);
+			const run = [0];
+			for (let i = 1; i < flat.length; i++) run.push(run[i - 1] + Math.hypot(flat[i][0] - flat[i - 1][0], flat[i][2] - flat[i - 1][2]));
+			const total = run[run.length - 1] || 1;
+			const H = c.naval ? Math.min(total * 0.07, fitWidth * 0.014) : Math.min(total * 0.28, fitWidth * 0.1);
+			const lift = fitWidth * 0.002;
+			const pts: Vec3[] = flat.map((p, i) => [p[0], p[1] + lift + H * Math.sin(Math.PI * (run[i] / total)), p[2]]);
+			const radius = lineW(0.0014 + 0.0036 * Math.sqrt(Math.min(c.troops ?? 12000, 600000) / 200000));
+			/* the arrowhead takes the last stretch of the arc */
+			const headLen = Math.min(total * 0.18, radius * 9);
+			let cut = pts.length - 1;
+			while (cut > 1 && total - run[cut] < headLen) cut--;
+			const apex = pts[Math.round(pts.length / 2)];
+			return {
+				key: c.id,
+				c,
+				pts: pts.slice(0, cut + 1),
+				tip: pts[pts.length - 1],
+				apex: [apex[0], apex[1] + radius * 2, apex[2]] as Vec3,
+				color: mapColor(c.side, 'near'),
+				radius,
+				naval: !!c.naval,
+				lost: c.outcome === 'lost'
+			};
+		});
+	});
 	const hubs = $derived.by(() => {
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
@@ -2421,8 +2482,8 @@
 	<!-- a toy the size of a fort's sign: smaller and the crowd reads as dust, not people -->
 	<PopulationFigures figures={peopleFigures} size={peopleSize} walkable={walkTo} />
 {/if}
-{#if capitalBeams.length}
-	<CapitalBeams beams={capitalBeams} height={fitWidth * 0.22 * nearK ** 0.6} radius={fitWidth * 0.0042 * nearK} />
+{#if capitalBeams.length || cityWalls.length}
+	<CapitalBeams beams={capitalBeams} walls={cityWalls} height={fitWidth * 0.12 * nearK ** 0.6} radius={fitWidth * 0.012 * nearK} />
 {/if}
 {#if defenceWalls.length}
 	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
@@ -2435,6 +2496,21 @@
 		</KitLabel>
 	{/if}
 {/each}
+{#if campaignArcs.length}
+	<CampaignArrows arrows={campaignArcs} light={kit.palette.light} />
+	{#each campaignArcs as a (a.key)}
+		<KitLabel at={a.apex} tone="note" size="xs" moveDelay={0} show={labels || hoverKey === `camp:${a.key}`} title={`${ko ? a.c.ko : a.c.en}\n\n${a.c.note}`}>
+			<span class={['campaign', { naval: a.naval, lost: a.lost }]} style:--c={a.color}>
+				<b>{a.c.from}{a.c.to && a.c.to !== a.c.from ? `–${String(a.c.to).slice(-2)}` : ''}</b>{ko ? a.c.ko : a.c.en}{#if a.c.troops}<small>{a.c.troops >= 1e6 ? `${(a.c.troops / 1e6).toFixed(1)}M` : `${Math.round(a.c.troops / 1000)}k`}</small>{/if}
+			</span>
+		</KitLabel>
+		{#if a.c.battle}
+			<KitLabel at={a.tip} tone="note" size="xs" moveDelay={0} show={labels}>
+				<span class="battle" style:--c={a.color}><i aria-hidden="true">⚔</i>{ko ? a.c.battle.ko : a.c.battle.en}</span>
+			</KitLabel>
+		{/if}
+	{/each}
+{/if}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
 	<MapAreas {areas} strips={corridors} ground={areaGround} up={fitWidth * 0.0006} />
@@ -2887,6 +2963,54 @@
 	}
 
 	/* a kingdom's inner division: faint italic, under the realm names and the lords */
+	/* a campaign's name over its arc: the year in the side's colour, the host's size small after */
+	.campaign {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.4em;
+		padding: 0.2em 0.6em;
+		border-radius: 0.45em;
+		background: rgb(14 10 8 / 0.78);
+		border-left: 0.3em solid var(--c);
+		color: #fff4e6;
+		font-size: 0.82em;
+		font-weight: 600;
+		white-space: nowrap;
+		box-shadow: 0 1px 5px rgb(0 0 0 / 0.4);
+		& b {
+			color: var(--c);
+			font-variant-numeric: tabular-nums;
+			filter: brightness(1.35);
+		}
+		& small {
+			font-size: 0.8em;
+			opacity: 0.75;
+		}
+		&.naval {
+			border-left-style: double;
+			border-left-width: 0.42em;
+		}
+		&.lost {
+			opacity: 0.88;
+		}
+	}
+	/* where it struck: crossed swords and the battle's name */
+	.battle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.12em 0.5em 0.12em 0.35em;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--c) 82%, #000);
+		color: #fff;
+		font-size: 0.78em;
+		font-weight: 650;
+		white-space: nowrap;
+		box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+		& i {
+			font-style: normal;
+		}
+	}
 	/* a bu's key fortress: a castle and its name in the bu's own red */
 	.bu-seat {
 		display: inline-flex;

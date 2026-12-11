@@ -10,6 +10,7 @@
 	 * as it fades in, and a site long out of view is let go. Hovering a piece names it
 	 * and says how sure we are of it; a click opens its wiki entry.
 	 */
+	import { capitalIn } from '$lib/places';
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
@@ -72,19 +73,9 @@
 	 * The seat of a crown that year stands larger (Heewon, 2026-12-09: "make the capital city 3d dioramas larger
 	 * and more prominent"). Years are the record's (Samguk Sagi), Gaya's the league's own reckoning.
 	 */
-	const CAPITAL: Record<string, [number, number]> = {
-		surabol: [-57, 935],
-		sabi: [538, 660],
-		ungjin: [475, 538],
-		wirye: [-18, 475],
-		pyongyang: [427, 668],
-		gungnae: [3, 427],
-		jolbon: [-37, 3],
-		geumgwan: [42, 532],
-		daegaya: [42, 562]
-	};
 	const CAPITAL_BOOST = 1.8;
-	const capitalNow = (id: string) => !!CAPITAL[id] && year >= CAPITAL[id][0] && year <= CAPITAL[id][1];
+	/* the seats of power, one table for the whole map (`capitalIn` in places.ts) */
+	const capitalNow = (id: string) => capitalIn(id, year);
 	const hold = $derived(HOLD * sceneSizeStep(kit.zoom.k));
 
 	/** Where each site and piece stands on the world plane, and its two scales in world units. */

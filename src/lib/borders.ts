@@ -418,7 +418,7 @@ export function rivalShade(base: string, n: number): string {
 type Hold = [number, PolityId | null, '?'?];
 
 /** Gaya was a league of statelets, never one kingdom: each paints its own shade of purple. */
-export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | 'degaya' | 'sungsan' | 'goryung';
+export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | 'degaya' | 'sungsan' | 'goryung' | 'dara' | 'jolma' | 'gimun' | 'daesa' | 'sanbanha' | 'imnye' | 'geolchan' | 'takguk' | 'jatagan';
 
 /** Neighbours alternate light and dark so the seams between statelets read. */
 export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string }> = {
@@ -429,7 +429,24 @@ export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; c
 	bihwa: { label: 'Bihwa Gaya', korean: '비화가야', color: '#a78bfa' },
 	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6' },
 	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc' },
-	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea' }
+	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea' },
+	/*
+	 * The lesser statelets (Heewon, 2026-12-10: "the 6 main ones and all the smaller ones"). The Nihon shoki
+	 * names them among the ten Gaya states Silla ended in 562 and in the talks of 541–544 (RECORD for the
+	 * names); where each stood is the usual reading of the tombs (approx): Dara at Okjeon (Hapcheon), Jolma
+	 * at Hamyang, Sanbanha at Chogye, Imnye at Uiryeong, Geolchan at Sancheong, Jatagan at Jinju, and Gimun
+	 * and Daesa, which Baekje took in 513 and 529, at Namwon and Hadong. Takguk, which Silla took in the 530s,
+	 * is placed at Miryang; others read Gyeongsan.
+	 */
+	dara: { label: 'Dara', korean: '다라국', color: '#7e3fd8' },
+	jolma: { label: 'Jolma', korean: '졸마국', color: '#b892f2' },
+	gimun: { label: 'Gimun', korean: '기문국', color: '#9a6ae8' },
+	daesa: { label: 'Daesa', korean: '대사', color: '#cdb3fb' },
+	sanbanha: { label: 'Sanbanha', korean: '산반하국', color: '#a57bf0' },
+	imnye: { label: 'Imnye', korean: '임례국', color: '#c9a8f8' },
+	geolchan: { label: 'Geolchan', korean: '걸찬국', color: '#8550e0' },
+	takguk: { label: 'Takguk', korean: '탁국', color: '#b088f0' },
+	jatagan: { label: 'Jatagan', korean: '자타국', color: '#7445d0' }
 };
 
 interface SiteDef {
@@ -905,7 +922,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Gimun (Namwon)',
 		lon: 127.39,
 		lat: 35.41,
-		league: 'degaya',
+		league: 'gimun',
 		/* Gimun: Daegaya-style tombs from the mid 5th century (Unbong, Wolsan-ri); Baekje's from 513 */
 		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [450, 'gaya', '?'], [513, 'baekje'], [663, 'china'], [671, 'silla']]
 	},
@@ -985,8 +1002,8 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'hapcheon',
-		league: 'degaya',
-		name: 'Daeya (Hapchun)',
+		league: 'dara',
+		name: 'Dara · Daeya (Hapchun)',
 		lon: 128.17,
 		lat: 35.57,
 		/* Baekje's from Yunchung's siege of 642. Whether Yushin's raids of 648 won it back or it stayed Baekje's until 660 is disputed; the annals name no recapture */
@@ -1003,7 +1020,7 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'hamyang',
-		league: 'degaya',
+		league: 'jolma',
 		name: 'Sokham (Hamyang)',
 		lon: 127.72,
 		lat: 35.52,
@@ -1012,7 +1029,7 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'jinju',
-		league: 'sogaya',
+		league: 'jatagan',
 		name: 'Jinju',
 		lon: 128.08,
 		lat: 35.18,
@@ -1020,8 +1037,8 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'hadong',
-		league: 'degaya',
-		name: 'Desa (Hadong)',
+		league: 'daesa',
+		name: 'Daesa (Hadong)',
 		lon: 127.75,
 		lat: 35.07,
 		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [529, 'baekje'], [663, 'china'], [671, 'silla']]
@@ -1043,6 +1060,44 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 36.57,
 		/* a Goryeo-era tradition; the ground goes with Sabeol (Sangju), Silla's from the 3rd century */
 		h: [[-999, null], [-300, 'jin', '?'], [-100, 'jinhan', '?'], [42, 'gaya', '?'], [250, 'silla', '?']]
+	},
+
+	{
+		id: 'chogye',
+		league: 'sanbanha',
+		name: 'Sanbanha (Chogye)',
+		lon: 128.27,
+		lat: 35.55,
+		r: 30,
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'uiryeong',
+		league: 'imnye',
+		name: 'Imnye (Uiryung)',
+		lon: 128.26,
+		lat: 35.32,
+		r: 30,
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [561, 'silla', '?']]
+	},
+	{
+		id: 'sancheong',
+		league: 'geolchan',
+		name: 'Geolchan (Sanchung)',
+		lon: 127.88,
+		lat: 35.38,
+		r: 34,
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'miryang',
+		league: 'takguk',
+		name: 'Takguk (Miryang)',
+		lon: 128.75,
+		lat: 35.49,
+		r: 34,
+		/* Silla took Takguk in the 530s (Nihon shoki); placed at Miryang, a reading */
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya', '?'], [532, 'silla']]
 	},
 
 	// ——— Jinhan: the twelve statelets Saro swallows ———

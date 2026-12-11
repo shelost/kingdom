@@ -95,9 +95,23 @@ export interface Place {
  * Pyongyang stops in 668, Sabi in 660. After that they are towns.
  */
 const CAPITAL_YEARS: Record<string, [number, number]> = {
+	/*
+	 * Each kingdom's seat year by year (Heewon, 2026-12-10: the capitals always shown, the light moving when
+	 * the court moves). RECORD, Samguk Sagi: Goguryeo at Jolbon from 37 BCE, at Gungnae from 3 CE (Yuri),
+	 * at Pyongyang from 427 (Jangsu); Baekje at Wirye (Hanseong) from 18 BCE, at Ungjin from 475 after
+	 * Hanseong fell, at Sabi from 538 (Seong); Silla at Surabol throughout. Gaya's league looked first to
+	 * Geumgwan at Gimhae and, after Goguryeo's blow of 400, to Daegaya at Goryeong (archaeology; the
+	 * hand-over year is a reading).
+	 */
+	jolbon: [-37, 2],
+	gungnae: [3, 426],
 	pyongyang: [427, 668],
+	wirye: [-18, 474],
+	ungjin: [475, 537],
 	sabi: [538, 660],
 	surabol: [-57, 935],
+	geumgwan: [42, 399],
+	daegaya: [400, 562],
 	mugun: [-100, 943],
 	buyeo_north: [-200, 494]
 };

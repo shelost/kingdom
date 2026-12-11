@@ -216,7 +216,7 @@
 	];
 	type MapType = 'natural' | 'elevation' | 'political' | 'population' | 'military' | 'economic' | 'myth';
 	/** Military: fortresses, the Western Wall, the strategic places (passes, fords, ambush valleys, landing shores). Economic: the ports and the sea roads. On the 3D peninsula and the Ecumene. */
-	let military = $state({ forts: true, walls: true, passes: true, lines: true });
+	let military = $state({ forts: true, walls: true, passes: true, lines: true, campaigns: true });
 	let economic = $state({ ports: true, routes: true, hubs: true });
 
 	/**
@@ -303,7 +303,7 @@
 		natural: sheets.nature || layers.rivers,
 		elevation: terrain,
 		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
-		military: groundHere && (military.forts || military.walls || military.passes || military.lines),
+		military: groundHere && (military.forts || military.walls || military.passes || military.lines || military.campaigns),
 		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
 		population: groundHere && people,
 		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
@@ -323,7 +323,7 @@
 			if (colorsHere) washes = on;
 			sheets.peoples = on;
 		} else if (t === 'military') {
-			military.forts = military.walls = military.passes = military.lines = on;
+			military.forts = military.walls = military.passes = military.lines = military.campaigns = on;
 		} else if (t === 'economic') {
 			economic.ports = economic.routes = economic.hubs = on;
 		} else if (t === 'population') {
@@ -410,6 +410,7 @@
 			p.push({ id: 'forts', en: 'Fortresses', ko: '성', icon: 'fort', on: military.forts, flip: () => (military.forts = !military.forts) });
 			p.push({ id: 'walls', en: 'Walls', ko: '장성', icon: 'fence', on: military.walls, flip: () => (military.walls = !military.walls) });
 			p.push({ id: 'passes', en: 'Strategic places', ko: '요충지', icon: 'signpost', on: military.passes, flip: () => (military.passes = !military.passes) });
+			p.push({ id: 'campaigns', en: 'Campaigns', ko: '원정', icon: 'swords', on: military.campaigns, flip: () => (military.campaigns = !military.campaigns) });
 		}
 		if (typeOn.economic) {
 			const p = out.economic;
