@@ -70,7 +70,10 @@ const P = {
 	maeso: [127.07, 38.08] as LonLat,
 	adan: [127.1, 37.56] as LonLat,
 	silsaNorth: [127.45, 37.75] as LonLat,
-	jukryeong: [128.4, 36.85] as LonLat
+	jukryeong: [128.4, 36.85] as LonLat,
+	samcheok: [129.17, 37.45] as LonLat,
+	uljin: [129.4, 36.99] as LonLat,
+	mijilbu: [129.35, 36.11] as LonLat
 };
 
 export const CAMPAIGNS: Campaign[] = [
@@ -164,6 +167,29 @@ export const CAMPAIGNS: Campaign[] = [
 		outcome: 'won',
 		sure: 'record',
 		note: 'Thirty thousand under Jangsu took Hanseong in seven days; King Gaero was caught and beheaded below Achasan (Samguk Sagi, 475). Baekje moved south to Ungjin.'
+	},
+	{
+		id: 'goguryeo-481',
+		en: 'Goguryeo strikes down the east coast',
+		ko: '고구려의 미질부 진격',
+		from: 481,
+		side: 'goguryeo',
+		route: [P.samcheok, P.uljin, P.mijilbu],
+		battle: { en: 'Turned back at Mijilbu', ko: '미질부에서 격퇴' },
+		outcome: 'lost',
+		sure: 'record',
+		note: 'Goguryeo and the Malgal took seven fortresses on Silla’s northern border, Homyeong among them, and pushed on to Mijilbu (Heunghae, by Pohang). Silla, with Baekje and Gaya relief, drove them back (Samguk Sagi, Soji 3).'
+	},
+	{
+		id: 'gaya-481',
+		en: 'Gaya and Baekje march to save Silla',
+		ko: '가야·백제의 신라 구원',
+		from: 481,
+		side: 'gaya',
+		route: [P.goryeong, P.gyeongju, P.mijilbu],
+		outcome: 'won',
+		sure: 'approx',
+		note: 'The Samguk Sagi names Baekje and Gaya relief troops beside Silla’s at Mijilbu (Soji 3). Their road is ours. The Gaya league fighting as an ally of the two kingdoms: the Gaya Renaissance at work.'
 	},
 	{
 		id: 'najae-551',

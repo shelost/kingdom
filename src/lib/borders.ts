@@ -649,7 +649,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Pyongyang',
 		lon: 125.75,
 		lat: 39.02,
-		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [670, 'silla', '?'], [735, 'silla']]
+		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [676, null, '?'], [735, 'silla']]
 	},
 	{
 		id: 'anju',
@@ -732,7 +732,8 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 37.45,
 		h: [[-999, null], [-200, 'dongye'], [400, 'silla', '?'], [468, 'goguryeo'], [505, 'silla']]
 	},
-	{ id: 'uljin', name: 'Uljin', lon: 129.4, lat: 36.99, h: [[-999, null], [-200, 'dongye', '?'], [400, 'silla', '?']] },
+	/* Goguryeo's Ujinya county in the Samguk Sagi's geography: held with Siljik from 468 until Silla's Jijeung took the coast back */
+	{ id: 'uljin', name: 'Uljin', lon: 129.4, lat: 36.99, h: [[-999, null], [-200, 'dongye', '?'], [400, 'silla', '?'], [468, 'goguryeo'], [505, 'silla']] },
 	{ id: 'ulleung', name: 'Usan (Ullung)', lon: 130.86, lat: 37.5, r: 12, h: [[-999, null], [-100, 'usan', '?'], [512, 'silla']] },
 
 	// ——— the Han river: Baekje’s cradle, everyone’s prize ———
@@ -1302,10 +1303,14 @@ export const BORDER_PEAKS: BorderPeak[] = [
 	{ polity: 'gojoseon', year: -120, en: 'Old Joseon at its height: Ugu bars the southern states from the Han.', ko: '고조선의 전성기: 우거왕이 남쪽 나라들과 한의 길을 막는다.' },
 	{ polity: 'buyeo', year: 49, en: 'Buyeo at its height: the Han’s favoured ally in the north.', ko: '부여의 전성기: 한의 총애를 받는 북방의 동맹.' },
 	{ polity: 'baekje', year: 371, en: 'Baekje at its height: at Pyongyang, Goguryeo’s king dies by a stray arrow.', ko: '백제의 전성기: 평양에서 고구려 왕이 흐르는 화살에 맞는다.' },
-	{ polity: 'gaya', year: 399, en: 'Gaya at its height: the iron league, a year before Gwanggeto marches south.', ko: '가야의 전성기: 광개토왕이 남하하기 한 해 전의 철의 연맹.' },
-	{ polity: 'goguryeo', year: 475, en: 'Goguryeo at its height: Jangsu takes the River Palace.', ko: '고구려의 전성기: 장수왕이 한성을 빼앗는다.' },
+	/* the widest Goguryeo: the Han and the upper Nakdong held since 475, the east coast to Uljin, and in 494 the last Buyeo court comes over (Samguk Sagi, Munja 3) */
+	{ polity: 'goguryeo', year: 494, en: 'Goguryeo at its height: the Han river held since Jangsu took the River Palace, the east coast down to Uljin, and the last Buyeo court comes over.', ko: '고구려의 전성기: 장수왕이 한성을 빼앗은 뒤로 한강을 쥐고, 동해안은 울진까지, 마지막 부여 왕실이 투항한다.' },
+	/* the widest Gaya: Daegaya's league over the Sobaek into Gimun (Namwon) and down to the southern sea, before Baekje takes the four counties (512) and Gimun (513) (Nihon shoki) */
+	{ polity: 'gaya', year: 510, en: 'Gaya at its height: Great Gaya’s league reaches over the Sobaek to Gimun and down to the southern sea, two years before Baekje begins to take it back.', ko: '가야의 전성기: 대가야 연맹이 소백산맥 너머 기문과 남해안까지 닿는다. 두 해 뒤 백제가 되찾기 시작한다.' },
 	{ polity: 'silla', year: 568, en: 'Silla at its height under Jinhung: the Han river and the east coast to Maun Pass.', ko: '신라의 전성기: 진흥왕이 한강 유역과 마운령까지의 동해안을 차지한다.' },
 	{ polity: 'china', year: 661, en: 'Tang’s farthest west: for a few years the roads past the Pamirs answer to Anxi. The steppe is already Anbei’s. Goguryeo is still standing.', ko: '당의 가장 먼 서쪽. 몇 해 동안 파미르 너머의 길이 안서에 대답한다. 초원은 이미 안북 것이고, 고구려는 아직 서 있다.' },
+	/* Unified Silla's widest: Tang grants the land south of the Paesu (the Taedong) in 735 (Samguk Sagi, Seongdeok 34) */
+	{ polity: 'silla', year: 735, en: 'Unified Silla at its height: Tang grants it the land south of the Taedong.', ko: '통일신라의 전성기: 당이 패강 이남의 땅을 내어 준다.' },
 	{ polity: 'wa', year: 803, en: 'Japan at its height: Aterui has surrendered and Shiwa castle stands. Only the far north is still Emishi.', ko: '일본의 전성기: 아테루이가 항복하고 시와성이 선다. 북쪽 끝만 아직 에미시 땅이다.' },
 	{ polity: 'balhae', year: 830, en: 'Balhae at its height under Seon: the Flourishing Land East of the Sea, five capitals from the Songhua to the Amnok.', ko: '선왕 때 발해의 전성기: 해동성국. 송화강에서 압록강까지 다섯 서울.' },
 	{ polity: 'goryeo', year: 938, en: 'Goryeo after Tamla: one crown, the island, and the line past the Daedong.', ko: '탐라 이후의 고려: 왕관은 하나, 섬도, 대동강 너머의 선도.' }
