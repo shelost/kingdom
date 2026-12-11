@@ -11,11 +11,12 @@ order: 3
 
 ## The pilot (2026-12-11)
 
-- **Page:** `/stage/pilot`, the main hall of Anhak palace twice at the same size: left the hall `hall(...)` builds in code for `pyongyang.ts`, right the Blender one.
-- **Script:** `scripts/blender/goguryeo-hall.py`, run headless:
+- **Page:** `/stage/pilot` (`?item=hall|gate|ship|sword`, `&view=both|code|blender|close`): each piece twice at the same size, left as the stage builds it in code, right the Blender one. Four pieces so far: Anhak palace's main hall, Ansi's east gate (a stage), the Goguryeo warship (a vehicle), King Muryeong's sword (a relic).
+- **Shared helpers:** `scripts/blender/bkit.py` (geometry per material, procedural materials, bake, Draco export). The hall script predates it and keeps its own copy.
+- **Scripts:** `goguryeo-hall.py`, `ansi-gate.py`, `goguryeo-ship.py`, `muryeong-sword.py` in `scripts/blender/`, each run headless, e.g.:
   `/Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/goguryeo-hall.py -- static/models/buildings/goguryeo-hall.glb [--preview <png>] [--quick]`.
   `--quick` skips the bake and only renders three preview angles, for checking shape fast.
-- **Output:** `static/models/buildings/goguryeo-hall.glb`, textures inside as WebP.
+- **Output:** `static/models/{buildings,stages,vehicles,relics}/*.glb`, Draco geometry (decoder in `static/draco/`), textures inside as WebP. Sizes on 2026-12-11: hall 5.3 MB, gate 1.8 MB, ship 1.0 MB, sword 1.2 MB.
 - **Bake:** each material's procedural colour (noise, grain, stains, worn edges) is baked to a picture and multiplied by baked ambient occlusion. The web material is then one texture and a roughness value. The first Cycles run on a machine compiles the Metal kernels and takes minutes.
 
 ## Record, reading, invention in the pilot
@@ -28,3 +29,13 @@ order: 3
 
 - Whether this look or the painted house style wins for buildings (see [[painted-look-after-rodin]]). Baked textures can be painted instead of realistic; that is a choice still to make.
 - File size: the pilot is one hall. A site of hundreds needs cheap far versions and the detailed model only up close.
+
+## Weight and speed
+
+- A baked model is **heavier to download** than a code-built one (code ships a few kB of script; the hall glb is 5.3 MB) and **heavier to draw** (the hall is about 400k triangles against 5k). One hall on a desktop is no trouble; a site of hundreds would be. The answer is levels of detail: the code-built piece, or a decimated bake, far away, and the full model only near the camera.
+- It is **lighter on the CPU at load**: nothing to generate, the browser decodes and uploads.
+- The models are static files, so they can leave the app's deploy for R2 the way the stills do (`scripts/r2.mjs` takes `R2_BUCKET`, so a second bucket for models needs its own public URL, and the script must learn to send `model/gltf-binary` for `.glb`; today it labels every upload PNG or JPEG). Not done yet: it needs Heewon's OK to make the bucket.
+
+## The map (checked 2026-12-11)
+
+A subagent tried Blender on the Samhan map's terrain (`scripts/blender/map-terrain.py`, uncommitted prototype output in the session's scratchpad). Finding: the map shades its relief live in `reliefPaint` (`src/lib/worldRelief.ts`) with a one-sun, per-cell hillshade, so ridges cast no shadows and valleys get no sky occlusion. A bake adds both, but the same light layer can be computed in a node bake script (horizon occlusion plus a soft cast shadow, about 60 lines of array maths), with no Blender in the loop. Bake only a greyscale light layer and multiply it over the live colour, so seasons and themes keep working. Blender earns its place on the map only for sculpted landmark patches (Paektu's crater, fortress mountains, gorges), erosion, painted-look experiments, and offline stills. Useful references: Daniel Huffman's Blender relief method and "Towards less Blender-y relief"; BlenderGIS (GPL-3); Poly Haven and ambientCG textures (CC0).
