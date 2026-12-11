@@ -99,8 +99,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 2,
 		who: 'gwanggaeto',
-		shape: { kind: 'stepped', side: 64, h: 14, tiers: 7, stone: 'rubble', buttress: true, stele: [300, -190] },
-		note: 'The greatest of the Gungnae pyramids, some 63–66 m a side and 14 m high, now a slumped hill of stone. Its tiles carry the prayer “May the Great King’s tomb be as safe as a mountain, as firm as a peak” (願太王陵安如山固如岳), and the Gwanggaeto Stele (414, 6.39 m) stands a few hundred metres off. RECORD: the tomb, the tiles and the stele. A READING: that it is Gwanggaeto’s.'
+		shape: { kind: 'stepped', side: 64, h: 14, tiers: 7, stone: 'rubble', buttress: true, stele: [95, -60] },
+		note: 'The greatest of the Gungnae pyramids, some 63–66 m a side and 14 m high, now a slumped hill of stone. Its tiles carry the prayer “May the Great King’s tomb be as safe as a mountain, as firm as a peak” (願太王陵安如山固如岳), and the Gwanggaeto Stele (414, 6.39 m) stands a few hundred metres off (drawn closer). RECORD: the tomb, the tiles and the stele. A READING: that it is Gwanggaeto’s.'
 	},
 	{
 		id: 'dongmyeongneung',
@@ -114,7 +114,7 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 1,
 		who: 'jumong',
-		shape: { kind: 'square', side: 22, h: 8.2, top: 0.4, kerb: true },
+		shape: { kind: 'square', side: 22, h: 8.2, top: 0.3, kerb: true },
 		note: 'A truncated square mound of earth on a dressed stone foot, south-east of Pyongyang, over a stone chamber painted with lotus flowers. RECORD: a royal tomb of the 5th century, beside the temple of Jeongneung. LEGEND: that it holds Jumong, the founder, moved here when the court came to Pyongyang (427). North Korea rebuilt the precinct in 1993; the measures are approximate.'
 	},
 	{
@@ -142,7 +142,7 @@ export const TOMBS: Tomb[] = [
 		side: 'goguryeo',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'square', side: 33, h: 6, top: 0.45 },
+		shape: { kind: 'square', side: 33, h: 6, top: 0.32 },
 		note: 'A square earth mound in Hwanghae over a stone chamber of many rooms, painted with a lord and his lady, a procession of some 250 figures, a kitchen, a well and a stable. An ink line dates it to 357 and names Dong Shou (冬壽), a refugee from the Former Yan. RECORD: the date and the paintings. A READING: whether it is Dong Shou’s own or King Gogugwon’s. The measure is approximate.'
 	},
 	/* ── Baekje and Mahan ── */
@@ -203,8 +203,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 1,
 		who: 'kingmu',
-		shape: { kind: 'round', mounds: [[0, 0, 30, 5], [0, -170, 24, 3.5]] },
-		note: 'Two round mounds some 200 m apart, the Great King’s Tomb (about 30 m across) and the Small King’s (24 m). The bones found in the Great Tomb in 2018 are of an older man who died between 620 and 659. A READING: King Mu (d. 641) and his queen, Seonhwa of the Seodong song.'
+		shape: { kind: 'round', mounds: [[0, 0, 30, 5], [6, -44, 24, 3.5]] },
+		note: 'Two round mounds some 200 m apart (drawn closer), the Great King’s Tomb (about 30 m across) and the Small King’s (24 m). The bones found in the Great Tomb in 2018 are of an older man who died between 620 and 659. A READING: King Mu (d. 641) and his queen, Seonhwa of the Seodong song.'
 	},
 	{
 		id: 'bannam',
@@ -217,7 +217,7 @@ export const TOMBS: Tomb[] = [
 		side: 'mahan',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'square', side: 30, h: 5, top: 0.72 },
+		shape: { kind: 'square', side: 30, h: 4.2, top: 0.6 },
 		note: 'Broad flat-topped mounds on the Yeongsan, each holding many great jar coffins (옹관) laid in it one after another; Sinchon-ri No. 9 held a gilt-bronze crown. RECORD: the jar-coffin mounds of the last Mahan lords of the Yeongsan basin (5th century), before Baekje took the river.'
 	},
 	{
@@ -266,8 +266,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'record',
 		rank: 2,
 		who: 'chunchu',
-		shape: { kind: 'round', mounds: [[0, 0, 36.6, 9], [-60, -90, 40, 10], [-90, -170, 38, 9.5], [-110, -250, 34, 8.5], [-125, -320, 30, 7.5]], kerb: 'natural', stele: [24, 30] },
-		note: 'Kim Chunchu’s tomb at the foot of Mount Seondo: a round mound about 36.6 m across (112 m round), its foot held by a ring of natural boulders. In front stands his stele’s turtle, its head raised, with the capstone of six dragons twined round each other on its back; the stone between is lost. Up the ridge behind it rise four great mounds in a line, read as his forebears’ tombs. RECORD: the only Silla king’s tomb whose owner is beyond doubt, by the stele’s head (太宗武烈大王之碑). Its height is given as 8.7 m or 13 m.'
+		shape: { kind: 'round', mounds: [[0, 0, 36.6, 9], [-34, -42, 34, 8.5], [-58, -78, 32, 8], [-76, -112, 29, 7.5], [-88, -144, 26, 7]], kerb: 'natural', stele: [26, 24] },
+		note: 'Kim Chunchu’s tomb at the foot of Mount Seondo: a round mound about 36.6 m across (112 m round), its foot held by a ring of natural boulders. In front stands his stele’s turtle, its head raised, with the capstone of six dragons twined round each other on its back; the stone between is lost. Up the ridge behind it rise four great mounds in a line (drawn closer together than they stand), read as his forebears’ tombs. RECORD: the only Silla king’s tomb whose owner is beyond doubt, by the stele’s head (太宗武烈大王之碑). Its height is given as 8.7 m or 13 m.'
 	},
 	{
 		id: 'kimyushinmyo',
@@ -427,7 +427,7 @@ export const TOMBS: Tomb[] = [
 		side: 'gojoseon',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'dolmen', style: 'board', n: 16, spread: 160 },
+		shape: { kind: 'dolmen', style: 'board', n: 14, spread: 80 },
 		note: 'Some 440 dolmens along the foot of the hills at Jungnim-ri, most of the southern kind: a heavy capstone resting low on small stones, like a go board. RECORD: Bronze Age (first millennium BCE); World Heritage.'
 	}
 ];

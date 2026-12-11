@@ -935,7 +935,7 @@
 
 	/**
 	 * Only the famous woods are named (Heewon, 2026-12-10: "no need to label all the woods, only the important
-	 * ones and eliminate the title woods"): Gyerim, the grove of the Kim line's birth; Sinyurim; Paektu's Sea of
+	 * ones and eliminate the title woods"): Gyerim, the grove of the Kim line's birth; Sinyurim; Taebek's Sea of
 	 * Trees; Damyang's bamboo. The rest stand as trees with no name.
 	 */
 	const FAMOUS_WOODS = new Set(['gyerim', 'sinyurim', 'sea_of_trees', 'damyang_bamboo']);
@@ -1766,7 +1766,7 @@
 	 * Daereungwon; the Great King's Tomb by the General's) waits for a close view. They keep clear of the
 	 * cities and of each other.
 	 */
-	const tombSize = $derived(fitWidth * 0.011 * holdK);
+	const tombSize = $derived(fitWidth * 0.03 * holdK);
 	const tombsNear = $derived(kit.zoom.k > 4);
 	const tombNames = $derived(kit.zoom.k > 2.6);
 	const tombSigns = $derived.by(() => {

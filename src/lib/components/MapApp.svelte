@@ -276,7 +276,7 @@
 		for (const c of CRAFTS)
 			out.push({ key: `craft:${c.id}`, en: c.en, ko: c.ko, also: ['workshop', 'crafting hub'], kind: { en: 'Crafting hub', ko: '공방', icon: 'construction' }, color: '#ffb347', lon: c.lon, lat: c.lat, k: 9, then: () => (economic.hubs = true) });
 		for (const t of TOMBS)
-			out.push({ key: `tomb:${t.id}`, en: t.en, ko: t.ko, also: [t.hanja ?? '', 'tomb', 'tombs', '무덤', '고분'].filter(Boolean), kind: { en: tombKind(t), ko: '무덤', icon: 'deceased' }, color: '#a9a290', lon: t.lon, lat: t.lat, k: 11, then: () => (layers.tombs = true) });
+			out.push({ key: `tomb:${t.id}`, en: t.en, ko: t.ko, also: [t.hanja ?? '', 'tomb', 'tombs', '무덤', '고분'].filter(Boolean), kind: { en: tombKind(t), ko: '무덤', icon: 'deceased' }, color: '#a9a290', lon: t.lon, lat: t.lat, k: 7, then: () => (layers.tombs = true) });
 		for (const w of WOODS)
 			out.push({ key: `wood:${w.id}`, en: w.en, ko: w.ko, kind: { en: 'Wood', ko: '숲', icon: 'forest' }, color: '#6fae5a', lon: w.lon, lat: w.lat, k: w.r > 0.1 ? 5 : 11, then: () => (sheets.nature = true) });
 		return out;
@@ -471,7 +471,7 @@
 
 	onMount(() => {
 		/* dev only: fly to anything the search knows, by its key (`tomb:janggunchong`), for screenshots */
-		if (dev) (window as unknown as { __map: unknown }).__map = { find: (key: string) => { const f = finds.find((x) => x.key === key); if (f) found(f); return !!f; } };
+		if (dev) (window as unknown as { __map: unknown }).__map = { find: (key: string) => { const f = finds.find((x) => x.key === key); if (f) found(f); return !!f; }, year: (y: number) => (year = y) };
 		warm3d();
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';

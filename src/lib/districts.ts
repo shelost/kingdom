@@ -121,7 +121,7 @@ interface Bu {
 
 /*
  * Shared corners, so the five grounds meet along one line and never gap or overlap. Lines follow the land:
- * the Yalu, the Liaodong (Qian) hills, the Nangnim range and Paektu, the Myeolak hills south of the Taedong.
+ * the Yalu, the Liaodong (Qian) hills, the Nangnim range and Taebek, the Myeolak hills south of the Taedong.
  * Early (to 426) the court sits at Gungnae and the Inner bu is the Yalu's middle basin round it; from 427
  * the court is at Pyongyang and the Inner bu is the Taedong basin.
  */
@@ -173,7 +173,7 @@ export const BU: Bu[] = [
 		color: '#d4472a',
 		tribe: { en: 'Sunno Bu', ko: '순노부', hanja: '順奴部' },
 		dir: { en: 'Eastern Commandery', ko: '동부', hanja: '東部' },
-		note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed east of the Nangnim range and Paektu: the old Okjeo coast and the Tumen, seated on Chaekseong (柵城, by Hunchun), which Taejo visited in 98 (record).',
+		note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed east of the Nangnim range and Taebek: the old Okjeo coast and the Tumen, seated on Chaekseong (柵城, by Hunchun), which Taejo visited in 98 (record).',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Chaekseong', ko: '책성', lon: 130.37, lat: 42.87, sure: 'approx' }, label: [129.3, 42.0], ring: [A2, [127.6, 43.5], [128.8, 47], [135, 47], [135, 38.5], [128.0, 38.6], [127.4, 40.4], A3] },
 			{ from: 427, to: 668, seat: { en: 'Chaekseong', ko: '책성', lon: 130.37, lat: 42.87, sure: 'approx' }, label: [129.5, 42.1], ring: [PAEKTU, CHANGBAI_N, ZHANGGUANGCAI, ZHANGGUANGCAI_N, [129.2, 47], [135, 47], [135, 38.5], [128.0, 38.6], WONSAN, NANGNIM_S, NANGNIM_N, YALU_UPPER] }
