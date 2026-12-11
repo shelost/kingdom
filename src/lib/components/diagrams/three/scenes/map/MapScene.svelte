@@ -1654,9 +1654,9 @@
 			const H = c.naval ? Math.min(total * 0.07, fitWidth * 0.014) : Math.min(total * 0.28, fitWidth * 0.1);
 			const lift = fitWidth * 0.002;
 			const pts: Vec3[] = flat.map((p, i) => [p[0], p[1] + lift + H * Math.sin(Math.PI * (run[i] / total)), p[2]]);
-			const radius = lineW(0.0014 + 0.0036 * Math.sqrt(Math.min(c.troops ?? 12000, 600000) / 200000));
+			const radius = lineW(0.0024 + 0.0042 * Math.sqrt(Math.min(c.troops ?? 12000, 600000) / 200000));
 			/* the arrowhead takes the last stretch of the arc */
-			const headLen = Math.min(total * 0.18, radius * 9);
+			const headLen = Math.min(total * 0.14, radius * 7);
 			let cut = pts.length - 1;
 			while (cut > 1 && total - run[cut] < headLen) cut--;
 			const apex = pts[Math.round(pts.length / 2)];

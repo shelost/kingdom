@@ -25,7 +25,7 @@
 	function headFor(color: string): MeshBasicMaterial {
 		let m = heads.get(color);
 		if (!m) {
-			m = new MeshBasicMaterial({ color: new Color(color), transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
+			m = new MeshBasicMaterial({ color: new Color(color), transparent: true, opacity: 1, depthWrite: false, toneMapped: false });
 			heads.set(color, m);
 		}
 		return m;
@@ -36,6 +36,8 @@
 		const q = new Quaternion().setFromUnitVectors(UP, d);
 		return [q.x, q.y, q.z, q.w];
 	}
+	/** the colour toward black by `k` (1 keeps it) */
+	const shade = (c: string, k: number) => `#${new Color(c).multiplyScalar(k).getHexString()}`;
 	const span = (a: Vec3, b: Vec3) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 	onDestroy(() => {
 		cone.dispose();
@@ -44,12 +46,13 @@
 </script>
 
 {#each arrows as a (a.key)}
-	{@const dash = a.radius * 26}
-	{@const end = a.pts}
+	{@const deep = shade(a.color, 0.62)}
+	{@const ink = shade(a.color, 0.32)}
+	{@const dash = a.radius * 22}
 	{@const foot = a.pts[a.pts.length - 1]}
-	<!-- the band: a soft glow, a bright thread down it, and pulses running toward the target -->
-	<MapLine points={end} radius={a.radius * 2.4} color={a.color} opacity={light ? 0.45 : 0.3} glow smooth additive={!light} />
-	<MapLine points={end} radius={a.radius * 0.7} color={a.color} opacity={a.lost ? 0.7 : 0.95} glow smooth whiten={0.25} edge={a.naval ? '#e8f6ff' : undefined} />
-	<MapLine points={end} radius={a.radius * 1.4} color={a.color} dash={dash} duty={0.35} flow={1.1} glow smooth whiten={0.6} additive={!light} />
-	<T.Mesh geometry={cone} material={headFor(a.color)} position={foot} quaternion={aim(foot, a.tip)} scale={[a.radius * 3.4, span(foot, a.tip) / 2.2, a.radius * 3.4]} renderOrder={12} frustumCulled={false} />
+	<!-- the band: a soft halo, a solid cord in the side's deep colour with a dark rim, and white pulses running toward the target -->
+	<MapLine points={a.pts} radius={a.radius * 3.2} color={a.color} opacity={light ? 0.38 : 0.3} glow smooth additive={!light} />
+	<MapLine points={a.pts} radius={a.radius} color={deep} edge={a.naval ? '#eaf6ff' : ink} opacity={a.lost ? 0.82 : 1} smooth />
+	<MapLine points={a.pts} radius={a.radius * 1.15} color="#fff8e8" dash={dash} duty={0.28} flow={1.2} glow smooth whiten={0.9} />
+	<T.Mesh geometry={cone} material={headFor(deep)} position={foot} quaternion={aim(foot, a.tip)} scale={[a.radius * 2.8, span(foot, a.tip) / 2.2, a.radius * 2.8]} renderOrder={12} frustumCulled={false} />
 {/each}
