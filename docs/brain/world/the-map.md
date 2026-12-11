@@ -301,6 +301,18 @@ INVENTION: the bands' training ground has a miniature at the heart of Namsan, so
 - **Gaya's extent** (checked 2026-12-10): Bihwa (Changnyeong), east of the Nakdong, is Silla's from about 480 '?'. Its tombs follow Silla's way from the later 5th century, and it was Silla's Bisabeol by 555. The rest stays: Daegaya's league really reached the Seomjin valley (Namwon, Suncheon) from about 470 until Baekje took Gimun and Daesa in 512–529.
 - Sources: Samguk Sagi annals (Seondeok, Jindeok, Muyeol, Munmu, Uija, Bojang) and lives (Kim Yushin, Gyebaek, Pilbu, Bi Nyeongja); Zizhi tongjian; the Old and New Books of Tang; Nihon shoki (Tenji); ko/en Wikipedia on the Goguryeo–Tang, Baekje–Tang and Silla–Tang wars, Baekgang and Ansi. namu.wiki refused automated fetches.
 
+### The sixth pass: the timeline's names, colours and the later kingdoms (Heewon, 2026-12-11)
+
+- **Names on the timeline** (CANON): "The story" is now **3 Kingdoms** (632–676, month by month), and "Later" is **Later 3 Kingdoms** (889–938, month by month, with its own phases and dated moments).
+- **Hojok era** (CANON) is the name for the break of Silla, 889–900: Silla's crack into local lords (호족), when the Hojok era opens and the Silla court keeps only the southeast. "Breaking of Silla" is retired.
+- **Later Three Kingdoms is one era, 900–936**, merged from the old Later Three Kingdoms and Reunification. Its phases in the month view are Hojok era, Three Crowns (900–918), Goryeo's Unification War (918–936), and One Crown.
+- **Colours are meant**: the Three Kingdoms band runs red (Goguryeo), yellow (Baekje) and blue (Silla) across its years. Northern and Southern runs Silla's blue into Balhae's green. The Later Three Kingdoms runs Later Baekje's gold, Taebong's violet and Goryeo's red. Each gradient is set in `BORDER_ERAS` by `grad`.
+- **The Unification Wars are highlighted** (CANON, because our story is there): a bright rim and a glow on the band, and bolder letters (`hot: true`).
+- **Era widths** in the all view are closer to real years but still not exact: each band's width is its years to the 0.6 power, so a 292-year age takes about seven times a 44-year war, not 6.6 times as in a straight scale. The month views keep equal phases.
+- **Taebong's name and flag follow his renames** (RECORD, Samguk Sagi and Samguk Yusa): Gung Ye's state is Later Goguryeo from 901, Majin from 904 (the flag changes with it), Taebong from 911 (the flag changes again), and Goryeo from 918. The old event that put "Taebong" at 904 is fixed. `polityBanner` picks the flag by year.
+- **Later 3 Kingdoms detail**: 27 dated moments (`LATER_MOMENTS` in `src/lib/storyChronicle.ts`), with the Samguk Sagi's month where it gives one. Where a month is a reading (Cheorwon's move, the Gongsan and Illicheon dates), the note says so. Four campaigns: Kyun Hwon's Gyeongju raid (927), Gongsan (927), Gochang (930) and Illicheon (936), with the route and the fight drawn on the map.
+- Sources: Samguk Sagi (Silla annals, Taejo, Kyun Hwon, Gyeongae and Gyeongsun lives), Samguk Yusa (royal calendar for Gung Ye's names), and the names checked against the encyclopedia (encykorea) and Wikipedia's Gung Ye and Taebong articles.
+
 ## Stats compare (2026-12-09)
 
 CANON: the stats dialog opens on a board of bars, one row of realms per measure. The Korean kingdoms come first and Yamato and Tang last. Bars are scaled to the largest Korean kingdom; Tang runs off the scale with a torn end and how many times over. Every realm shows the same measures, people (estimated) and households: RECORD where the histories give one (Goguryeo 697,000 and Baekje 760,000 at their falls; Tang's registers of 639 and 755; Sui's of 609), otherwise people at five to a household, marked estimate.

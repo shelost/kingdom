@@ -174,7 +174,7 @@
 
 	const title = $derived(
 		span.id === 'later'
-			? (ko ? '후삼국 일지' : 'The Later 3 Kingdoms by Month')
+			? (ko ? '후삼국 일지' : 'Later 3 Kingdoms')
 			: span.monthly
 				? (ko ? '전쟁 일지' : 'The War by Month')
 				: ko
