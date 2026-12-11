@@ -471,6 +471,76 @@ function searock(s: Extract<TombShape, { kind: 'searock' }>): THREE.BufferGeomet
 	return parts;
 }
 
+function octagon(s: Extract<TombShape, { kind: 'octagon' }>): THREE.BufferGeometry[] {
+	const parts: THREE.BufferGeometry[] = [];
+	let y = 0;
+	/* the square terrace it stands on, two low steps of grass */
+	if (s.base) {
+		parts.push(frustum(s.base, s.base * 0.96, s.h * 0.16, 0, GRASS_DARK));
+		parts.push(frustum(s.base * 0.84, s.base * 0.8, s.h * 0.14, s.h * 0.16, GRASS));
+		y = s.h * 0.3;
+	}
+	/* the eight-sided tiers, a flat face to the south, each narrower than the one below */
+	const rest = s.h - y;
+	const R = s.across / 2 / Math.cos(Math.PI / 8);
+	for (let i = 0; i < s.tiers; i++) {
+		const f0 = 1 - (i / s.tiers) * 0.55;
+		const f1 = f0 - 0.06;
+		const th = rest / s.tiers;
+		const g = new THREE.CylinderGeometry(R * f1, R * f0, th, 8, 1);
+		g.rotateY(Math.PI / 8);
+		g.translate(0, y + th / 2, 0);
+		parts.push(paint(g, s.stone ? (i % 2 ? '#e2dccb' : '#d4cdb9') : i % 2 ? GRASS : GRASS_DARK));
+		y += th;
+	}
+	/* a low cap on top */
+	const cap = new THREE.CylinderGeometry(R * 0.32, R * 0.42, s.h * 0.08, 8, 1);
+	cap.rotateY(Math.PI / 8);
+	cap.translate(0, y + s.h * 0.04, 0);
+	parts.push(paint(cap, s.stone ? '#e8e2d2' : GRASS));
+	return parts;
+}
+
+function peak(s: Extract<TombShape, { kind: 'peak' }>): THREE.BufferGeometry[] {
+	const parts: THREE.BufferGeometry[] = [];
+	const R = s.d / 2;
+	/* the mountain: a rough cone, its ridges jittered, wooded below and bare above */
+	const g = new THREE.ConeGeometry(R, s.h, 14, 4);
+	const p = g.getAttribute('position');
+	let seed = 7;
+	const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+	for (let i = 0; i < p.count; i++) {
+		const yy = p.getY(i);
+		if (yy > s.h / 2 - 0.01) continue;
+		const k = 0.82 + rnd() * 0.32;
+		p.setXYZ(i, p.getX(i) * k, yy + (rnd() - 0.5) * s.h * 0.06, p.getZ(i) * k);
+	}
+	g.translate(0, s.h / 2, 0);
+	parts.push(paint(g, (y) => (y < s.h * 0.45 ? '#5f7a43' : y < s.h * 0.8 ? '#7d7a5c' : '#9a9178')));
+	/* the spirit road: pairs of stone figures from the foot outward, then the gate */
+	const dir = s.north ? -1 : 1;
+	const z0 = R * 0.95;
+	const step = (R * 0.9) / Math.max(s.road, 1);
+	const fig = s.d * 0.012;
+	const half = s.d * 0.03;
+	for (let i = 0; i < s.road; i++) {
+		const z = dir * (z0 + i * step);
+		for (const x of [-half, half]) parts.push(paint(box(fig, fig * 2.6, fig, x, fig * 1.3, z), i % 3 === 0 ? GRANITE : GRANITE_DARK));
+	}
+	/* the road itself, a pale line of paving */
+	const len = step * s.road;
+	parts.push(paint(box(half * 1.2, s.d * 0.002, len, 0, s.d * 0.001, dir * (z0 + len / 2)), '#cfc6ae'));
+	/* the twin hills at its gate, each crowned by a watchtower (que) */
+	const zq = dir * (z0 + len + step);
+	if (s.que)
+		for (const x of [-half * 3.2, half * 3.2]) {
+			parts.push(mound([x, zq, s.d * 0.16, s.h * 0.22]));
+			parts.push(paint(box(fig * 2.4, fig * 3, fig * 2.4, x, s.h * 0.22 + fig * 1.5, zq), '#b8a98c'));
+		}
+	else for (const x of [-half * 1.6, half * 1.6]) parts.push(paint(box(fig * 2.4, fig * 3.4, fig * 2.4, x, fig * 1.7, zq), '#b8a98c'));
+	return parts;
+}
+
 /** The tomb's own size in metres: what the sign's scale is measured by (its outliers stand outside it). */
 export function footprint(s: TombShape): number {
 	switch (s.kind) {
@@ -493,6 +563,10 @@ export function footprint(s: TombShape): number {
 			return s.spread * 1.2;
 		case 'searock':
 			return s.d * 1.1;
+		case 'octagon':
+			return s.base ?? s.across;
+		case 'peak':
+			return s.d * 1.5;
 	}
 }
 
@@ -514,7 +588,11 @@ export function buildTomb(t: Tomb): THREE.BufferGeometry {
 								? chamber(s)
 								: s.kind === 'dolmen'
 									? dolmens(s)
-									: searock(s);
+									: s.kind === 'octagon'
+										? octagon(s)
+										: s.kind === 'peak'
+											? peak(s)
+											: searock(s);
 	const g = mergeGeometries(parts)!;
 	parts.forEach((p) => p.dispose());
 	return g;

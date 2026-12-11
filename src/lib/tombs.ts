@@ -13,7 +13,7 @@
  */
 import type { Person } from '$lib/people';
 import { TOMB_TEXT, type Buried } from '$lib/tombText';
-export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'yamato' | 'gojoseon';
+export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'yamato' | 'gojoseon' | 'tang';
 
 /** A mound's place in a group, in metres from the group's middle (+x east, +z south), with its diameter and height. */
 export type Mound = [x: number, z: number, d: number, h: number];
@@ -34,7 +34,11 @@ export type TombShape =
 	/** Dolmens: `table` (northern, four walls under a cap) or `board` (southern, a cap on low stones), `n` of them. */
 	| { kind: 'dolmen'; style: 'table' | 'board'; n: number; spread: number }
 	/** Munmu's rock in the East Sea: a ring of rocks round a pool cut in a cross, a slab under the water. */
-	| { kind: 'searock'; d: number };
+	| { kind: 'searock'; d: number }
+	/** Octagonal (팔각분), Yamato's royal shape of the 7th century: `tiers` of eight sides, `across` flat to flat, on a square `base` if any; `stone` a facing of cut tuff. */
+	| { kind: 'octagon'; across: number; h: number; tiers: number; base?: number; stone?: boolean }
+	/** A mountain made the tomb (因山爲陵), as Tang buried its emperors: the peak, a spirit road of stone figures (`road` pairs, to the south or north), `que` the twin hills at its gate. */
+	| { kind: 'peak'; d: number; h: number; road: number; north?: boolean; que?: boolean };
 
 export type Tomb = {
 	id: string;
@@ -433,8 +437,256 @@ export const TOMBS: Tomb[] = [
 		rank: 1,
 		shape: { kind: 'dolmen', style: 'board', n: 14, spread: 80 },
 		note: 'Some 440 dolmens along the foot of the hills at Jungnim-ri, most of the southern kind: a heavy capstone resting low on small stones, like a go board. RECORD: Bronze Age (first millennium BCE); World Heritage.'
+	},
+	/* ── The tombs of the story's own people (Heewon, 2026-12-11: "look for all tombs of people from this story period") ── */
+	{
+		id: 'jinpyeongneung',
+		en: 'Tomb of King Jinpyung',
+		ko: '진평왕릉',
+		hanja: '眞平王陵',
+		aliases: ['Tomb of King Jinpyeong', 'Jinpyeong'],
+		lon: 129.2489,
+		lat: 35.8431,
+		from: 632,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'jinpyung',
+		shape: { kind: 'round', mounds: [[0, 0, 38, 7.9]] },
+		note: 'A plain round mound about 38 m across in the fields of Bomun-dong, east of Nangsan, with no stone kerb. RECORD: King Jinpyeong, Sunduk’s father, died in 632 and was buried at Hanji (Samguk Sagi). READING: that Hanji is this field; the naming is old but unproven. The point is approximate.'
+	},
+	{
+		id: 'jindeokneung',
+		en: 'Tomb of Queen Jinduk',
+		ko: '진덕여왕릉',
+		hanja: '眞德女王陵',
+		aliases: ['Tomb of Queen Jindeok', 'Jindeok'],
+		lon: 129.1745,
+		lat: 35.8967,
+		from: 654,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'jinduk',
+		shape: { kind: 'round', mounds: [[0, 0, 14.4, 4]], kerb: 'zodiac' },
+		note: 'A small round mound on a hillside in Hyeongok-myeon, north-west of Gyeongju, its foot faced with stone panels carved with the twelve zodiac guardians. RECORD: Queen Jindeok, the last of the sacred-bone line, died in 654 and was buried at Saryang-bu (Samguk Sagi). READING: the tomb so named stands far from Saryang-bu, and its zodiac kerb looks a century later, so many doubt it. The point is approximate.'
+	},
+	{
+		id: 'jinheungneung',
+		en: 'Tomb of King Jinheung',
+		ko: '진흥왕릉',
+		hanja: '眞興王陵',
+		lon: 129.1878,
+		lat: 35.8386,
+		from: 576,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'jinheung',
+		shape: { kind: 'round', mounds: [[0, 0, 20.4, 5.6]], kerb: 'natural' },
+		note: 'A round mound about 20 m across on the slope of Mount Seondo above Seoak-dong, a few natural stones at its foot. RECORD: King Jinheung died in 576 and was buried on the Aegong-sa peak (Samguk Sagi). READING: the naming of this mound is Joseon’s; others give him one of the four great mounds above Muyeol’s tomb.'
+	},
+	{
+		id: 'jinjineung',
+		en: 'Tomb of King Jinji',
+		ko: '진지왕릉',
+		hanja: '眞智王陵',
+		lon: 129.1871,
+		lat: 35.8372,
+		from: 579,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'jinji',
+		shape: { kind: 'round', mounds: [[0, 0, 20.7, 5.2]], kerb: 'natural' },
+		note: 'A round mound about 21 m across just below Jinheung’s on the same slope. RECORD: King Jinji, Chunchu’s grandfather, was deposed in 579 and buried north of Yeonggyeong-sa (Samguk Sagi). READING: the naming is Joseon’s.'
+	},
+	{
+		id: 'beopheungneung',
+		en: 'Tomb of King Buphung',
+		ko: '법흥왕릉',
+		hanja: '法興王陵',
+		aliases: ['Tomb of King Beopheung', 'Beopheung'],
+		lon: 129.1822,
+		lat: 35.8258,
+		from: 540,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'beopheung',
+		shape: { kind: 'round', mounds: [[0, 0, 13.3, 3]], kerb: 'natural' },
+		note: 'A small round mound in the pines of Hyohyeon-dong, a few stones of its kerb showing. RECORD: King Beopheung, who made Buddhism Silla’s faith, died in 540 and was buried on the peak north of Aegong-sa (Samguk Sagi). READING: the naming of this mound; some put him in the Seoak-dong mounds instead.'
+	},
+	{
+		id: 'kiminmunmyo',
+		en: 'Tomb of Kim Inmun',
+		ko: '김인문 묘',
+		hanja: '金仁問墓',
+		lon: 129.1957,
+		lat: 35.8372,
+		from: 695,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'inmun',
+		shape: { kind: 'round', mounds: [[0, 0, 30, 7.5]], stele: [0, 26] },
+		note: 'A round mound across the road from Muyeol’s tomb, with a stone turtle that once bore a stele in front of it. RECORD: Kim Inmun, Chunchu’s son and Silla’s envoy at the Tang court, died in Chang’an in 694 and was brought home and buried west of the capital in 695 (Samguk Sagi). READING: this mound and the turtle beside it are his by tradition. The stele’s place is drawn.'
+	},
+	{
+		id: 'gyebaekmyo',
+		en: 'Tomb of Gyebek',
+		ko: '계백 장군 묘',
+		hanja: '階伯將軍墓',
+		aliases: ['Tomb of General Gyebaek', 'Gyebaek'],
+		lon: 127.1748,
+		lat: 36.2131,
+		from: 660,
+		side: 'baekje',
+		sure: 'story',
+		rank: 1,
+		who: 'gyebek',
+		shape: { kind: 'round', mounds: [[0, 0, 9, 2.6]], kerb: 'natural', stele: [0, 10] },
+		note: 'A small round mound on a hill at Sinpung-ri in Nonsan, near the field of Hwangsanbeol, rebuilt with a stone kerb in 1976 and a shrine below. RECORD: Gyebaek fell at Hwangsanbeol in 660 with his five thousand. LEGEND: the villagers kept this grave as his (the “head grave”) and it was named so in 1966; no burial has been proved. The point is approximate.'
+	},
+	{
+		id: 'beimang',
+		en: 'Beimang Hill, the exiles’ graves',
+		ko: '북망산 (망국 유민의 무덤)',
+		hanja: '北邙山',
+		aliases: ['Mangshan', 'Beimang', 'Bukmangsan', '북망산'],
+		lon: 112.4762,
+		lat: 34.7451,
+		from: 660,
+		side: 'tang',
+		sure: 'approx',
+		rank: 1,
+		shape: {
+			kind: 'round',
+			mounds: [
+				[0, 0, 16, 4.5],
+				[34, 12, 13, 3.6],
+				[-30, 16, 12, 3.2],
+				[14, -30, 13, 3.6],
+				[-14, 34, 11, 3],
+				[40, -24, 10, 2.8]
+			]
+		},
+		note: 'The low hills north of Luoyang, the great burial ground of the Han and Tang capitals. RECORD: King Euija died a captive in 660 and was buried beside the last kings of Wu and Chen (Samguk Sagi); the epitaphs of Prince Yung (d. 682), Yeon Namseng (d. 679) and Hukchi Sangji (d. 689) were dug up here in the 1920s. Where each grave lies is lost, so the mounds are drawn, not surveyed.'
+	},
+	{
+		id: 'shinagaryo',
+		en: 'Tomb of Prince Shōtoku',
+		ko: '쇼토쿠 태자묘',
+		hanja: '聖徳太子墓',
+		aliases: ['Shinaga', 'Eifuku-ji', 'Shotoku'],
+		lon: 135.6481,
+		lat: 34.5226,
+		from: 622,
+		side: 'yamato',
+		sure: 'approx',
+		rank: 1,
+		who: 'shotoku',
+		shape: { kind: 'round', mounds: [[0, 0, 54, 7.2]], kerb: 'two-tier' },
+		note: 'A round mound about 54 m across behind the temple of Eifuku-ji at Shinaga, south-east of Osaka, its foot ringed in stone. RECORD: the Nihon Shoki says the prince was buried at Shinaga in 621/622. READING: the Imperial Household’s naming of this mound, with his mother and his consort beside him by tradition; it has never been dug.'
+	},
+	{
+		id: 'yamadatakatsuka',
+		en: 'Tomb of Empress Suiko',
+		ko: '스이코 천황릉',
+		hanja: '推古天皇陵',
+		aliases: ['Yamada Takatsuka', 'Suiko'],
+		lon: 135.6431,
+		lat: 34.5194,
+		from: 628,
+		side: 'yamato',
+		sure: 'approx',
+		rank: 2,
+		who: 'suiko',
+		shape: { kind: 'square', side: 60, h: 10, top: 0.45 },
+		note: 'A square mound of three terraces, about 63 × 56 m, at Yamada in the same valley as Shōtoku’s. RECORD: Suiko asked to be buried with her son Takeda, and the Kojiki gives her tomb at Shinaga. READING: the Imperial Household’s naming; the square shape and the date fit, and a twin-chamber burial has been suggested from surveys. Never dug.'
+	},
+	{
+		id: 'kengoshizuka',
+		en: 'Kengoshizuka, tomb of the Eastern Empress',
+		ko: '겐고시즈카 (사이메이 천황릉)',
+		hanja: '牽牛子塚古墳',
+		aliases: ['Kengoshizuka', 'Tomb of Empress Saimei', 'Saimei'],
+		lon: 135.7766,
+		lat: 34.4618,
+		from: 667,
+		side: 'yamato',
+		sure: 'approx',
+		rank: 2,
+		who: 'saimei',
+		shape: { kind: 'octagon', across: 22, h: 4.5, tiers: 3, stone: true },
+		note: 'An octagonal mound some 22 m across in the hills west of Asuka, its terraces faced with slabs of white tuff, over a chamber cut from one great rock and split in two by a wall. RECORD: Saimei died at Asakura in 661 while the fleet gathered for Baekje, and the Nihon Shoki says that in 667 she was buried with her daughter Hashihito, her granddaughter Ōta in a small tomb before it. READING: the excavations of 2009–10 found the twin chamber and Ōta’s tomb beside it (Koshitsuka-gomon), so most now accept the naming.'
+	},
+	{
+		id: 'dannozuka',
+		en: 'Tomb of King Jomei',
+		ko: '조메이 천황릉',
+		hanja: '舒明天皇陵',
+		aliases: ['Dannozuka', 'Oshisaka', 'Jomei'],
+		lon: 135.8846,
+		lat: 34.5329,
+		from: 643,
+		side: 'yamato',
+		sure: 'approx',
+		rank: 2,
+		who: 'jomei',
+		shape: { kind: 'octagon', across: 42, h: 12, tiers: 3, base: 105 },
+		note: 'The first of the octagonal royal tombs: an eight-sided mound about 42 m across on a broad square terrace, at Oshisaka east of Asuka. RECORD: King Jomei, Tenji’s father, died in 641 and was moved to Oshisaka in 643 (Nihon Shoki). READING: the Imperial Household’s naming, which the shape and date support. The terrace’s measure is approximate.'
+	},
+	{
+		id: 'yamashinaryo',
+		en: 'Tomb of the Eastern Prince (Tenji)',
+		ko: '덴지 천황릉',
+		hanja: '天智天皇陵',
+		aliases: ['Yamashina', 'Tomb of Emperor Tenji', 'Tenji', 'Naka no Ōe'],
+		lon: 135.8172,
+		lat: 34.9979,
+		from: 672,
+		side: 'yamato',
+		sure: 'approx',
+		rank: 1,
+		who: 'tenji',
+		shape: { kind: 'octagon', across: 42, h: 8, tiers: 2, base: 70 },
+		note: 'An octagonal mound about 42 m across on a square terrace 70 m wide, in the woods of Yamashina east of Kyoto. RECORD: Tenji died in 672 at Ōmi; the Nihon Shoki says the tomb at Yamashina was being finished in 699. READING: one of the few imperial namings scholars broadly accept. Never dug.'
+	},
+	{
+		id: 'zhaoling',
+		en: 'Zhaoling, tomb of the Second Emperor',
+		ko: '소릉 (당 태종릉)',
+		hanja: '昭陵',
+		aliases: ['Zhaoling', 'Tomb of Taizong', 'Jiuzong', '소릉'],
+		lon: 108.5352,
+		lat: 34.6381,
+		from: 636,
+		side: 'tang',
+		sure: 'record',
+		rank: 1,
+		who: 'taizong',
+		shape: { kind: 'peak', d: 1800, h: 380, road: 7, north: true },
+		note: 'Mount Jiuzong north-west of Chang’an, the whole peak taken as the tomb, the chamber cut into it. RECORD: Taizong buried his empress here in 636 and was laid beside her in 649. On the north altar stood the fourteen stone statues of the rulers who submitted to him and the six stone reliefs of his war horses (two of them now in Philadelphia). He invaded Goguryeo in 645 and was turned back at Ansi.'
+	},
+	{
+		id: 'qianling',
+		en: 'Qianling, tomb of the Third Emperor and Wu Zetian',
+		ko: '건릉 (당 고종과 측천무후의 능)',
+		hanja: '乾陵',
+		aliases: ['Qianling', 'Tomb of Gaozong', 'Tomb of Wu Zetian', '건릉'],
+		lon: 108.2161,
+		lat: 34.5797,
+		from: 684,
+		side: 'tang',
+		sure: 'record',
+		rank: 1,
+		who: 'gaozong',
+		shape: { kind: 'peak', d: 1500, h: 300, road: 10, que: true },
+		note: 'Mount Liang north-west of Chang’an: the north peak is the tomb, and the spirit road climbs to it between the two lower southern peaks, each crowned with a watchtower. RECORD: Gaozong, under whom Baekje (660) and Goguryeo (668) fell, was buried here in 684, and Wu Zetian beside him in 706, the only tomb to hold two Tang sovereigns. Along the road stand winged horses, ostriches, generals and the sixty-one headless statues of foreign envoys; the tomb has never been opened.'
 	}
 ];
+
 
 const KIND_EN: Record<TombShape['kind'], string> = {
 	stepped: 'Stepped stone pyramid',
@@ -444,12 +696,14 @@ const KIND_EN: Record<TombShape['kind'], string> = {
 	keyhole: 'Keyhole tomb',
 	chamber: 'Stone chamber tomb',
 	dolmen: 'Dolmens',
-	searock: 'Tomb in the sea'
+	searock: 'Tomb in the sea',
+	octagon: 'Octagonal tomb',
+	peak: 'Mountain tomb'
 };
 export const tombKind = (t: Tomb) => KIND_EN[t.shape.kind];
 export const tombWiki = (id: string) => `tomb-${id}`;
 
-const KINGDOM: Record<Tomb['side'], Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', yamato: 'yamato', gojoseon: 'other' };
+const KINGDOM: Record<Tomb['side'], Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', yamato: 'yamato', gojoseon: 'other', tang: 'tang' };
 const SURE: Record<Tomb['sure'], string> = { record: 'Record', approx: 'Record, with a reading', story: 'Legend' };
 const when = (y: number) => (y < 0 ? `c. ${-y} BCE` : `c. ${y}`);
 

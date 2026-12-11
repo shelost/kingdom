@@ -118,6 +118,7 @@
 		split = 1,
 		view3d = true,
 		gods = false,
+		sites = false,
 		military = null,
 		economic = null,
 		population = false,
@@ -180,6 +181,8 @@
 		view3d?: boolean;
 		/** Cosmos, 3D: the gods stand in their realms, and only the realms keep their names. */
 		gods?: boolean;
+		/** The holy sites of the Mythical layer, on the earth frames (Heewon, 2026-12-11: Gods, Sites, Tombs each their own switch). */
+		sites?: boolean;
 		/** The Military layer's parts, on the 3D peninsula and the Ecumene; null where it does not act. */
 		military?: { forts: boolean; walls: boolean; passes: boolean; lines?: boolean; campaigns?: boolean } | null;
 		/** The Economic layer's parts. */
@@ -622,7 +625,7 @@
 	/** In close enough that a group's members stand apart from it. */
 	const closeIn = $derived(kit.zoom.k > 4);
 	const holy = $derived.by(() => {
-		if (!(gods || modernOn) || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
+		if (!(sites || modernOn) || beginning || (scope !== 'samhan' && scope !== 'sphere') || !field) return [];
 		setFishEye(fish);
 		/* the Modern map keeps only the holy places that stand today, under today's names */
 		return HOLY.filter((h) => (scope === 'samhan' || h.rank === 1) && !(modernOn && h.flame)).map((h) => ({
@@ -1241,7 +1244,7 @@
 	 * forward and the plain towns and peaks step back (smaller, fainter), so the eye goes first to
 	 * what the reader asked to see. Capitals never step back.
 	 */
-	const focus = $derived(!!(military?.forts || military?.passes || economic?.ports || gods));
+	const focus = $derived(!!(military?.forts || military?.passes || economic?.ports || gods || sites));
 	function stepsBack(mark: string, capital: boolean): boolean {
 		if (!focus || capital) return false;
 		if (mark === 'fort' && military?.forts) return false;
@@ -2437,7 +2440,7 @@
 			pin([t.at[0], t.at[1], t.at[2] + t.r], `tomb:${t.id}`, w, lies ? 32 : 20, t.t.rank - 1);
 		}
 		/* with the gods shown too, their figures and the holy sites' names come first; the map's names give way round them */
-		if (labels && gods)
+		if (labels && (gods || sites))
 			nameSpots.boxes.forEach((b, i) =>
 				items.push({ key: `holy#${i}`, at: [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2], w: b.x1 - b.x0, h: b.y1 - b.y0, rank: -2 })
 			);
@@ -2492,7 +2495,7 @@
 	modern={modernOn}
 	{peoples}
 	{nature}
-	gold={gods && !modernOn}
+	gold={(gods || sites) && !modernOn}
 	{season}
 	campsWalk={nomadsOn}
 	{mythic}

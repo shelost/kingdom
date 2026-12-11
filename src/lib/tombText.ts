@@ -324,7 +324,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 	},
 	daisen: {
 		lies: { en: 'Emperor Nintoku?', ko: '닌토쿠 천황?' },
-		buried: [{ en: 'Emperor Nintoku', ko: '닌토쿠 천황', sure: 'reading', note: 'The Imperial Household names him; most scholars think the tomb is younger than his traditional dates.' }],
+		buried: [{ en: 'Emperor Nintoku', ko: '닌토쿠 천황', id: 'nintoku', sure: 'reading', note: 'The Imperial Household names him; most scholars think the tomb is younger than his traditional dates.' }],
 		summary: { en: 'The greatest keyhole tomb in Japan, 486 m long, inside three moats.', ko: '세 겹 해자에 둘러싸인 일본 최대의 전방후원분, 길이 486m.' },
 		look: 'A keyhole-shaped mound (zenpō-kōen-fun) 486 m long, the round part 249 m across and about 35 m high, the square front 307 m wide, built in three terraces faced with stones and once lined with thousands of clay figures (haniwa). Three moats surround it. By its footprint it is the largest tomb on earth.',
 		story: 'It stands on the plain of Mozu above Naniwa, the harbour where Baekje’s ships came in, and it is the greatest of the kofun of the 5th century, when the Yamato kings were growing strong on iron and craftsmen from the peninsula. The chronicle’s Yamato is Baekje’s ally across the sea, and this is the size of the house Baekje dealt with.',
@@ -366,5 +366,234 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		story: 'Moving a capstone of tens of tonnes took the work of hundreds of people, so each dolmen tells of a chief who could call them. The southern dolmens of Gochang and Hwasun, and the northern ones of Ganghwa, show both kinds of the peninsula’s Bronze Age side by side.',
 		known: 'RECORD: Bronze Age (first millennium BCE); World Heritage 2000. UNKNOWN: who lies under them. The arrangement on the map is drawn.',
 		events: [{ year: -1000, label: 'Dolmens are raised along the hill foot, through the first millennium BCE.' }, { year: 2000, label: 'Listed as World Heritage with Hwasun and Ganghwa.' }]
+	},
+	jinpyeongneung: {
+		lies: { en: 'King Jinpyung', ko: '진평왕' },
+		buried: [{ en: 'King Jinpyung (Jinpyeong)', ko: '진평왕', id: 'jinpyung', sure: 'reading', note: 'Reigned 579–632, fifty-three years; Sunduk’s father. Buried at Hanji, which tradition puts here.' }],
+		summary: { en: 'A plain round mound in the fields east of Nangsan, Sunduk’s father’s tomb.', ko: '낭산 동쪽 들판의 소박한 둥근 무덤, 선덕여왕의 아버지의 능.' },
+		look: 'A round earth mound about 38 m across and 8 m high, alone in the rice fields of Bomun-dong with a ring of old trees round it. It has no stone kerb, no stele and no guardian figures: the plainest of the great royal mounds.',
+		story: 'Jinpyeong reigned longer than any king of Silla but one, through the years when Goguryeo and Baekje pressed from both sides, and he had no son. His daughter Deokman became Queen Seondeok, the first woman to rule in her own right on the peninsula. The chronicle keeps him as the old king of its opening, whose lack of a son opens the door for the sacred-bone queens and the rise of Chunchu and Yushin.',
+		known: 'RECORD: his death (632) and burial at Hanji (Samguk Sagi). READING: that this mound is Hanji. The point on the map is approximate.',
+		events: [
+			{ year: 579, label: 'Jinpyeong becomes king.' },
+			{ year: 632, label: 'He dies and is buried at Hanji.' },
+			{ year: 632, label: 'His daughter Deokman takes the throne as Queen Seondeok.' }
+		]
+	},
+	jindeokneung: {
+		lies: { en: 'Queen Jinduk', ko: '진덕여왕' },
+		buried: [{ en: 'Queen Jinduk (Jindeok)', ko: '진덕여왕', id: 'jinduk', sure: 'reading', note: 'Reigned 647–654, the last of the sacred-bone line; Chunchu took the throne after her.' }],
+		summary: { en: 'The last sacred-bone queen’s tomb, ringed by carved zodiac guardians.', ko: '마지막 성골 여왕의 무덤. 십이지신상을 새긴 둘레돌이 둘러 있다.' },
+		look: 'A small round mound about 14 m across on a wooded slope in Hyeongok-myeon, north-west of Gyeongju. Its foot is a wall of stone panels with posts between them, and on the posts the twelve animals of the zodiac are carved in low relief, much worn. A stone paving runs round it.',
+		story: 'Jindeok came to the throne in 647 as the Bidam rebellion was put down, and in her seven years Chunchu went to Tang and came back with the alliance, Silla took up Tang dress and the Tang calendar, and she wove a poem in praise of the Tang emperor into silk. With her death the sacred-bone line ended, and the council of nobles made Chunchu king. The chronicle keeps her as the queen in whose name the alliance was made.',
+		known: 'RECORD: her death (654) and burial at Saryang-bu (Samguk Sagi). READING: the tomb so named stands far from Saryang-bu, and its zodiac kerb looks a century later, so many scholars doubt it. The point on the map is approximate.',
+		events: [
+			{ year: 647, label: 'Jindeok becomes queen; Bidam’s rising is crushed.' },
+			{ year: 648, label: 'Chunchu goes to Tang and wins the alliance.' },
+			{ year: 650, label: 'Silla takes the Tang reign-name; the queen sends her silk poem to the emperor.' },
+			{ year: 654, label: 'She dies, the last of the sacred bone, and is buried at Saryang-bu.' }
+		]
+	},
+	jinheungneung: {
+		lies: { en: 'King Jinheung', ko: '진흥왕' },
+		buried: [{ en: 'King Jinheung', ko: '진흥왕', id: 'jinheung', sure: 'reading', note: 'Reigned 540–576; took the Han River and set up the border steles. The naming of this mound is Joseon’s.' }],
+		summary: { en: 'The conqueror king’s tomb on the slope above Seoak-dong.', ko: '서악동 언덕 위 정복 군주의 무덤.' },
+		look: 'A round earth mound about 20 m across and 5.6 m high in the pines on the eastern slope of Mount Seondo, a few rough stones showing at its foot.',
+		story: 'Jinheung took the Han River valley from Baekje in 553, broke the alliance with Baekje and killed King Seong at Gwansan in 554, swallowed Daegaya in 562, and set up steles on the mountains of his new borders. He founded the hwarang. Everything the chronicle’s Silla fights for begins with him.',
+		known: 'RECORD: his death (576) and burial on the north peak of Aegong-sa (Samguk Sagi). READING: the mound was named his in Joseon; others give him one of the four great mounds above Muyeol’s tomb.',
+		events: [
+			{ year: 540, label: 'Jinheung becomes king as a boy.' },
+			{ year: 553, label: 'He takes the lower Han from Baekje.' },
+			{ year: 562, label: 'He takes Daegaya.' },
+			{ year: 576, label: 'He dies and is buried on the Aegong-sa peak.' }
+		]
+	},
+	jinjineung: {
+		lies: { en: 'King Jinji', ko: '진지왕' },
+		buried: [{ en: 'King Jinji', ko: '진지왕', id: 'jinji', sure: 'reading', note: 'Reigned 576–579, deposed; Chunchu’s grandfather. The naming is Joseon’s.' }],
+		summary: { en: 'The deposed king’s tomb, Chunchu’s grandfather, below Jinheung’s.', ko: '폐위된 왕, 김춘추의 할아버지의 무덤.' },
+		look: 'A round earth mound about 21 m across and 5 m high just below Jinheung’s on the slope of Mount Seondo.',
+		story: 'Jinji ruled three years before the nobles put him off the throne, by the Samguk Yusa for his wantonness. His line fell from the sacred bone to the true bone, and that fall is the wound Chunchu carries: the grandson of a deposed king who had to win the throne back. The Samguk Yusa tells that after his death his ghost came to the lady Dohwa and fathered Bihyeong, who commanded the goblins.',
+		known: 'RECORD: his deposition (579) and burial north of Yeonggyeong-sa (Samguk Sagi). READING: the naming of this mound. LEGEND: Dohwa and Bihyeong (Samguk Yusa).',
+		events: [
+			{ year: 576, label: 'Jinji becomes king.' },
+			{ year: 579, label: 'He is deposed and dies; buried north of Yeonggyeong-sa.' }
+		]
+	},
+	beopheungneung: {
+		lies: { en: 'King Buphung', ko: '법흥왕' },
+		buried: [{ en: 'King Buphung (Beopheung)', ko: '법흥왕', id: 'beopheung', sure: 'reading', note: 'Reigned 514–540; made the law code and Buddhism Silla’s faith after Ichadon’s martyrdom.' }],
+		summary: { en: 'The small tomb of the king who made Buddhism Silla’s faith.', ko: '불교를 신라의 신앙으로 세운 왕의 작은 무덤.' },
+		look: 'A small round mound about 13 m across in the pines of Hyohyeon-dong, west of the city, a few stones of its kerb showing. It is far smaller than the great mounds of the kings before him, as Silla turned from heaping wealth into graves to building temples.',
+		story: 'Beopheung gave Silla its first law code (520) and its own reign-names, took Geumgwan Gaya (532), and, after the courtier Ichadon died for the faith in 527, made Buddhism the faith of the court. He became a monk at the end of his life. In the chronicle he is the king who opened Silla to the Buddha, while the shamans kept their own power beside it.',
+		known: 'RECORD: his death (540) and burial on the north peak of Aegong-sa (Samguk Sagi). READING: the naming of this mound; some give him one of the Seoak-dong mounds.',
+		events: [
+			{ year: 520, label: 'He proclaims the law code.' },
+			{ year: 527, label: 'Ichadon dies for the faith; Buddhism is accepted.' },
+			{ year: 532, label: 'Geumgwan Gaya surrenders.' },
+			{ year: 540, label: 'He dies and is buried on the Aegong-sa peak.' }
+		]
+	},
+	kiminmunmyo: {
+		lies: { en: 'Kim Inmun', ko: '김인문' },
+		buried: [{ en: 'Kim Inmun', ko: '김인문', id: 'inmun', sure: 'reading', note: 'Chunchu’s second son, envoy and hostage at the Tang court; died in Chang’an in 694, buried at home in 695.' }],
+		summary: { en: 'The envoy prince’s tomb, across the road from his father’s.', ko: '아버지의 무덤 건너편, 사신 왕자의 무덤.' },
+		look: 'A round earth mound about 30 m across in the Seoak-dong group, across the road from Muyeol’s tomb, with a stone turtle that once carried a stele before it (the Seoak-dong turtle base).',
+		story: 'Inmun spent most of his life in Chang’an as Silla’s voice at the Tang court, came with Su Dingfang’s fleet against Baekje in 660 and with the Tang armies against Goguryeo in 668. When Silla and Tang fell out, Tang named him king of Silla in place of his brother Munmu; he refused to take the throne and lived on in Chang’an until 694. The Tang emperor sent his body home. In the chronicle he is the son who lived between two masters.',
+		known: 'RECORD: his death in Chang’an (694) and burial west of the capital (695) (Samguk Sagi). READING: this mound and the turtle are his by tradition. The stele’s place on the map is drawn.',
+		events: [
+			{ year: 651, label: 'Inmun goes to Tang to serve at court.' },
+			{ year: 660, label: 'He sails with the Tang fleet against Baekje.' },
+			{ year: 674, label: 'Tang names him king of Silla against Munmu; he declines.' },
+			{ year: 694, label: 'He dies in Chang’an.' },
+			{ year: 695, label: 'His body is brought home and buried west of Gyeongju.' }
+		]
+	},
+	gyebaekmyo: {
+		lies: { en: 'Gyebek (legend)', ko: '계백 (전설)' },
+		buried: [{ en: 'Gyebek (Gyebaek)', ko: '계백', id: 'gyebek', sure: 'legend', note: 'Baekje’s general, who killed his own family before the battle and fell at Hwangsanbeol with his five thousand.' }],
+		summary: { en: 'The grave the villagers kept for Gyebaek, near the field where he fell.', ko: '계백이 쓰러진 들판 가까이, 마을 사람들이 지켜 온 무덤.' },
+		look: 'A small round mound on a hill at Sinpung-ri in Bujeok-myeon, Nonsan, rebuilt in 1976 with a kerb of dressed stone and a stele, with the shrine of Chunggok-seowon and the Baekje military museum nearby.',
+		story: 'When Silla’s fifty thousand came over the hills in 660, Gyebaek went out with five thousand to the plain of Hwangsanbeol. The Samguk Sagi says he first killed his wife and children so they would not be taken as slaves, then won four battles before the young hwarang Gwanchang rode at his lines to die and shamed Silla’s army into the charge that broke him. The chronicle makes him Baekje’s last true sword.',
+		known: 'RECORD: the battle and his death (Samguk Sagi). LEGEND: that this is his grave; the villagers called it the general’s grave, and it was named his in 1966. No burial has been proved, and the point is approximate.',
+		events: [
+			{ year: 660, label: 'Gyebaek falls at Hwangsanbeol.' },
+			{ year: 1966, label: 'The grave the villagers kept is named his.' },
+			{ year: 1976, label: 'The tomb is rebuilt with a stone kerb and stele.' }
+		]
+	},
+	beimang: {
+		lies: { en: 'Euija, Yung, Namseng, Sangji', ko: '의자왕·부여융·연남생·흑치상지' },
+		buried: [
+			{ en: 'King Euija', ko: '의자왕', id: 'euija', sure: 'record', note: 'Died a captive in 660; buried beside the tombs of Sun Hao of Wu and Chen Shubao of Chen, the last kings of fallen realms (Samguk Sagi). His grave is lost.' },
+			{ en: 'Prince Yung (Buyeo Yung)', ko: '부여융', id: 'yung', sure: 'record', note: 'Euija’s son, made a Tang governor of his own land; died 682. His epitaph was found here in 1920.' },
+			{ en: 'Yeon Namseng', ko: '연남생', id: 'namseng', sure: 'record', note: 'Gesomun’s eldest son, who went over to Tang in 666; died 679. His epitaph was found here in 1921.' },
+			{ en: 'Hukchi Sangji', ko: '흑치상지', id: 'sangji', sure: 'record', note: 'Baekje’s rebel general who became a Tang general; died in prison in 689. His epitaph was found here in 1929.' }
+		],
+		summary: { en: 'The hills north of Luoyang, where the kings and princes of the fallen kingdoms were buried in exile.', ko: '망한 나라의 왕과 왕자들이 망명지에서 묻힌 낙양 북쪽의 언덕.' },
+		look: 'A long range of low loess hills north of Luoyang, covered with the burial mounds of a thousand years: emperors of the Eastern Han and Wei, and lords and officials of the Tang. Most mounds are ploughed flat or stand as low hummocks in the wheat; the epitaph stones dug up here in the early 20th century fill the Luoyang museums.',
+		story: 'To be “buried at Beimang” was the Chinese phrase for death. When Baekje fell, Euija, his sons and some ninety officials were carried to Luoyang, and the king died within the year. Goguryeo’s exiles followed after 668. The epitaphs found here tell their stories in the Tang’s words: a Baekje prince made a Tang governor, Gesomun’s eldest son who betrayed his brothers, a rebel general who became a Tang commander and died accused of treason. The chronicle’s last act for the losers is this hill.',
+		known: 'RECORD: Euija’s burial (Samguk Sagi) and the epitaphs of Yung, Namseng and Sangji. UNKNOWN: where each grave lies. The mounds on the map are drawn, not surveyed. In 2000 earth from here was taken to Buyeo for Euija’s memorial tomb at Neungsan-ri.',
+		events: [
+			{ year: 660, label: 'Euija is carried to Luoyang, dies, and is buried here.' },
+			{ year: 679, label: 'Yeon Namseng dies; buried here.' },
+			{ year: 682, label: 'Prince Yung dies; buried here.' },
+			{ year: 689, label: 'Hukchi Sangji dies in prison; later reburied here with honour.' },
+			{ year: 1920, label: 'Prince Yung’s epitaph is dug up.' },
+			{ year: 2000, label: 'Earth from Beimang is carried to Buyeo for Euija’s memorial tomb.' }
+		]
+	},
+	shinagaryo: {
+		lies: { en: 'Prince Shōtoku', ko: '쇼토쿠 태자' },
+		buried: [
+			{ en: 'Prince Shōtoku', ko: '쇼토쿠 태자', id: 'shotoku', sure: 'reading', note: 'Regent for Suiko, patron of the Buddhist temples that Baekje’s monks and craftsmen built; died 622.' },
+			{ en: 'His mother and his consort', ko: '어머니와 비', sure: 'legend', note: 'Three coffins lie in the chamber, by the temple’s tradition.' }
+		],
+		summary: { en: 'The prince’s round tomb behind Eifuku-ji, at Shinaga in the “valley of kings”.', ko: '‘왕들의 골짜기’ 시나가의 에이후쿠지 뒤, 태자의 둥근 무덤.' },
+		look: 'A round mound about 54 m across and 7 m high, its foot ringed by a double row of stones, behind the halls of Eifuku-ji. The valley around holds the tombs of Bidatsu, Yōmei, Suiko and Kōtoku, and is called the valley of kings.',
+		story: 'Shōtoku is the great hero of Japan’s Buddhist age: the regent who wrote the Seventeen Articles, sent envoys to the Sui and built Shitennō-ji and Hōryū-ji with the help of Baekje’s monks, builders and painters. His teacher was the Goguryeo monk Hyeja, who went home after the prince’s death and is said to have died on the day he had foretold. The chronicle keeps him as the Yamato prince whose temples were Baekje’s gift.',
+		known: 'RECORD: his burial at Shinaga (Nihon Shoki). READING: the naming of this mound by the Imperial Household; it has not been dug. LEGEND: the three coffins inside.',
+		events: [
+			{ year: 593, label: 'Shōtoku becomes regent for Empress Suiko.' },
+			{ year: 595, label: 'The Goguryeo monk Hyeja becomes his teacher.' },
+			{ year: 622, label: 'He dies and is buried at Shinaga.' }
+		]
+	},
+	yamadatakatsuka: {
+		lies: { en: 'Empress Suiko', ko: '스이코 천황' },
+		buried: [
+			{ en: 'Empress Suiko', ko: '스이코 천황', id: 'suiko', sure: 'reading', note: 'Reigned 593–628, the first woman to rule Yamato; Shōtoku was her regent.' },
+			{ en: 'Prince Takeda, her son', ko: '다케다 왕자', sure: 'reading', note: 'She asked to be buried in his tomb rather than raise a new one.' }
+		],
+		summary: { en: 'The square terraced tomb of Yamato’s first empress, near Shōtoku’s.', ko: '야마토 첫 여왕의 네모난 계단식 무덤.' },
+		look: 'A square mound in three terraces, about 63 × 56 m and 10 m high, on a slope at Yamada in Taishi, the same valley as Shōtoku’s tomb. Square mounds replaced the keyholes in the late 6th century, as the great kings stopped building to the old scale.',
+		story: 'Suiko reigned through the years when Yamato took Buddhism, the cap ranks and the calendar from the peninsula and from Sui. On her deathbed she asked not to have a great tomb built in a year of famine, but to lie with her son. She was the contemporary of Jinpyeong of Silla, and like Seondeok after her, a woman on a throne in an age of men.',
+		known: 'RECORD: her wish to lie with Takeda (Nihon Shoki) and a tomb at Shinaga (Kojiki). READING: the Imperial Household’s naming of this mound. Never dug.',
+		events: [
+			{ year: 593, label: 'Suiko becomes the first empress of Yamato.' },
+			{ year: 628, label: 'She dies and is laid with her son.' }
+		]
+	},
+	kengoshizuka: {
+		lies: { en: 'The Eastern Empress (Saimei)', ko: '사이메이 천황' },
+		buried: [
+			{ en: 'Empress Saimei (Kōgyoku)', ko: '사이메이 천황', id: 'saimei', sure: 'reading', note: 'Twice on the throne (642–645, 655–661); died at Asakura in 661 as the fleet gathered to save Baekje.' },
+			{ en: 'Princess Hashihito, her daughter', ko: '하시히토 황녀', sure: 'reading', note: 'Queen of Kōtoku; laid in the second room of the chamber in 667.' },
+			{ en: 'Princess Ōta, her granddaughter', ko: '오타 황녀', sure: 'reading', note: 'Tenji’s daughter, buried in the small tomb in front (Koshitsuka-gomon).' }
+		],
+		summary: { en: 'The white octagonal tomb at Asuka of the empress who died sending the fleet to Baekje.', ko: '백제 구원군을 보내다 죽은 여왕의 흰 팔각무덤.' },
+		look: 'An octagonal mound about 22 m across and 4.5 m high, in three terraces faced with slabs of white tuff and its foot paved with gravel, on a ridge west of Asuka. The chamber was carved out of one huge block of tuff and divided by a wall into two rooms, each for one coffin. Restored to its white faced octagon in 2022.',
+		story: 'When Baekje fell in 660, its loyalists sent to Yamato for Prince Pung, who lived there as a hostage, and for an army. The old empress herself went west to Kyushu to raise the fleet and died there in 661; her son Naka no Ōe (Tenji) sent it on, and it burned at Baekgang in 663. In 667 she was laid here with her daughter. The chronicle keeps her as the empress who gave her last year to Baekje.',
+		known: 'RECORD: her death (661) and the burial of 667 with Hashihito, Ōta before it (Nihon Shoki). READING: the 2009–10 excavations found the twin chamber and Ōta’s tomb beside it, so most now take the naming as near certain, though the Imperial Household names another tomb.',
+		events: [
+			{ year: 655, label: 'Kōgyoku takes the throne again as Saimei.' },
+			{ year: 661, label: 'She dies at Asakura as the fleet gathers for Baekje.' },
+			{ year: 663, label: 'The fleet is destroyed at Baekgang.' },
+			{ year: 667, label: 'She is buried with her daughter Hashihito.' },
+			{ year: 2010, label: 'Excavation finds the twin chamber and Ōta’s tomb.' }
+		]
+	},
+	dannozuka: {
+		lies: { en: 'King Jomei', ko: '조메이 천황' },
+		buried: [{ en: 'King Jomei', ko: '조메이 천황', id: 'jomei', sure: 'reading', note: 'Reigned 629–641; husband of Saimei and father of Tenji. Moved here in 643.' }],
+		summary: { en: 'The first of Yamato’s octagonal royal tombs, at Oshisaka.', ko: '오시사카의 야마토 최초의 팔각 왕릉.' },
+		look: 'An eight-sided mound about 42 m across on a broad square terrace cut into the hillside at Oshisaka, east of Asuka, its terraces faced with slabs of stone.',
+		story: 'The octagon was the shape of the royal house alone, and it began with Jomei, as the Yamato kings set themselves above the great families. He sent the first envoys to Tang in 630, and his sons Naka no Ōe and Ōama became the emperors Tenji and Tenmu.',
+		known: 'RECORD: his death (641) and move to Oshisaka (643) (Nihon Shoki). READING: the naming; shape and date fit. The terrace’s measure is approximate.',
+		events: [
+			{ year: 630, label: 'Jomei sends the first envoys to Tang.' },
+			{ year: 641, label: 'He dies.' },
+			{ year: 643, label: 'He is moved to the tomb at Oshisaka.' }
+		]
+	},
+	yamashinaryo: {
+		lies: { en: 'The Eastern Prince (Tenji)', ko: '덴지 천황' },
+		buried: [{ en: 'Emperor Tenji (Naka no Ōe)', ko: '덴지 천황 (나카노오에)', id: 'tenji', sure: 'reading', note: 'Struck down the Soga in 645, sent the fleet to Baekgang in 663, ruled as emperor 668–672.' }],
+		summary: { en: 'The octagonal tomb at Yamashina of the prince who sent the fleet to Baekgang.', ko: '백강에 함대를 보낸 왕자의 야마시나 팔각릉.' },
+		look: 'An octagonal mound about 42 m across in two terraces, on a square terrace 70 m wide, in the woods of Yamashina east of Kyoto, its foot faced with stone.',
+		story: 'As Prince Naka no Ōe he cut down Soga no Iruka at court in 645 and began the Taika reforms. He sent the fleet to save Baekje and lost it at Baekgang in 663; then, fearing a Tang and Silla invasion, he built Korean-style mountain forts with Baekje’s refugee engineers across western Japan, and moved the court to Ōmi. The chronicle names him the Eastern Prince, Baekje’s last ally.',
+		known: 'RECORD: his death (672) and the work on the Yamashina tomb in 699 (Nihon Shoki). READING: one of the few imperial namings that most scholars accept. Never dug.',
+		events: [
+			{ year: 645, label: 'Naka no Ōe strikes down the Soga.' },
+			{ year: 663, label: 'His fleet is destroyed at Baekgang.' },
+			{ year: 668, label: 'He takes the throne as Tenji.' },
+			{ year: 672, label: 'He dies.' },
+			{ year: 699, label: 'Work on the Yamashina tomb is recorded.' }
+		]
+	},
+	zhaoling: {
+		lies: { en: 'The Second Emperor (Taizong)', ko: '당 태종' },
+		buried: [
+			{ en: 'Emperor Taizong (Li Shimin)', ko: '당 태종 (이세민)', id: 'taizong', sure: 'record', note: 'Reigned 626–649; invaded Goguryeo in 645 and was turned back at Ansi fortress.' },
+			{ en: 'Empress Zhangsun', ko: '장손황후', sure: 'record', note: 'Buried here first, in 636.' }
+		],
+		summary: { en: 'A whole mountain made the tomb of the emperor who failed at Ansi.', ko: '안시성에서 물러난 황제의 무덤이 된 산 하나.' },
+		look: 'Mount Jiuzong, a peak of about 1,190 m north-west of Chang’an, with the burial chamber cut deep into it. Round it lie some 190 satellite tombs of princes, ministers and generals. On the north side, at the sacrificial altar, stood the fourteen stone statues of the rulers who had submitted to Tang and the six stone reliefs of Taizong’s war horses.',
+		story: 'Taizong was the greatest emperor of the Tang, the conqueror of the Turks, and in 645 he led his armies against Goguryeo himself. He took Liaodong and other forts, but Ansi held for three months and the winter drove him back; he never forgot it, and he died in 649 planning another war. Mountain tombs were his idea: a peak needs no heaping of earth, and costs the people less. The chronicle keeps him as the giant whom Goguryeo stopped.',
+		known: 'RECORD: the tomb and its burials (Old and New Books of Tang). The six steeds are in Xi’an, two in the Penn Museum in Philadelphia. The tomb has not been opened.',
+		events: [
+			{ year: 636, label: 'Empress Zhangsun is buried in the mountain.' },
+			{ year: 645, label: 'Taizong invades Goguryeo and is turned back at Ansi.' },
+			{ year: 649, label: 'He dies and is buried at Zhaoling.' }
+		]
+	},
+	qianling: {
+		lies: { en: 'The Third Emperor and Wu Zetian', ko: '당 고종과 측천무후' },
+		buried: [
+			{ en: 'Emperor Gaozong (Li Zhi)', ko: '당 고종 (이치)', id: 'gaozong', sure: 'record', note: 'Reigned 649–683; Baekje fell to his armies in 660 and Goguryeo in 668.' },
+			{ en: 'Wu Zetian', ko: '측천무후', id: 'wuzetian', sure: 'record', note: 'His empress, then emperor of her own Zhou (690–705); buried beside him in 706.' }
+		],
+		summary: { en: 'The mountain tomb of the emperor who ended Baekje and Goguryeo, and of Wu Zetian.', ko: '백제와 고구려를 멸한 황제와 측천무후의 산릉.' },
+		look: 'Mount Liang, north-west of Chang’an, has three peaks: the high north peak is the tomb, and the two lower southern peaks, each crowned with a watchtower, stand like a gate. Between them a spirit road a kilometre long climbs to the tomb, lined with stone pillars, winged horses, ostriches, horses with grooms and generals, and near the top the sixty-one headless statues of foreign envoys and the two great steles, one of them, Wu Zetian’s, left blank.',
+		story: 'Under Gaozong, Tang and Silla took Sabi in 660 and Pyongyang in 668, and Tang set up its protectorates over the conquered lands, until Silla drove it out. Wu Zetian, who rose from Taizong’s concubine to Gaozong’s empress and at last to emperor in her own name, ruled through most of those years. The envoys’ statues are said to include rulers and princes of the peoples Tang conquered. The chronicle sees the end of the Three Kingdoms decided in this couple’s court.',
+		known: 'RECORD: the burials (684, 706) and the spirit road. The envoys’ heads are lost; who each statue was is read from the worn names on their backs. The tomb has never been opened.',
+		events: [
+			{ year: 660, label: 'Gaozong’s fleet and Silla take Sabi.' },
+			{ year: 668, label: 'Pyongyang falls.' },
+			{ year: 683, label: 'Gaozong dies.' },
+			{ year: 684, label: 'He is buried at Qianling.' },
+			{ year: 706, label: 'Wu Zetian is buried beside him.' }
+		]
 	}
 };
+
