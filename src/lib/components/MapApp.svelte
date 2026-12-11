@@ -1418,6 +1418,10 @@
 		}
 	}
 
+	.chron-dock {
+		width: min(24.5rem, calc(100% - 1.2rem));
+	}
+
 	.dock-x {
 		transition: scale 160ms var(--ease-out);
 		position: absolute;
