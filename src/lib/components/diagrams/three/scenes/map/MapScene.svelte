@@ -928,7 +928,7 @@
 
 	/**
 	 * Only the famous woods are named (Heewon, 2026-12-10: "no need to label all the woods, only the important
-	 * ones and eliminate the title woods"): Gyerim, the grove of the Kim line's birth; Sinyurim; Paektu's Sea of
+	 * ones and eliminate the title woods"): Gyerim, the grove of the Kim line's birth; Sinyurim; Taebek's Sea of
 	 * Trees; Damyang's bamboo. The rest stand as trees with no name.
 	 */
 	const FAMOUS_WOODS = new Set(['gyerim', 'sinyurim', 'sea_of_trees', 'damyang_bamboo']);
