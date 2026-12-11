@@ -5,7 +5,7 @@
 	 * red glow pooled on the ground round them. Drawn over the land, so a fight in a valley still shows.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
-	import { AdditiveBlending, CircleGeometry, PlaneGeometry, ShaderMaterial } from 'three';
+	import { CircleGeometry, NormalBlending, PlaneGeometry, ShaderMaterial } from 'three';
 	import { onDestroy } from 'svelte';
 	import type { Vec3 } from '../../kit.svelte';
 	import { ambientBeat } from './ambient';
@@ -54,14 +54,14 @@
 					float a = body * (1.0 - smoothstep(0.35, 1.0, y + (n - 0.5) * 0.5)) * smoothstep(0.0, 0.06, y);
 					float heat = clamp(y * 1.25 + (1.0 - body) * 0.6, 0.0, 1.0);
 					vec3 c = mix(vec3(1.0, 0.96, 0.7), vec3(1.0, 0.45, 0.06), smoothstep(0.08, 0.55, heat));
-					c = mix(c, vec3(0.75, 0.1, 0.03), smoothstep(0.55, 1.0, heat));
+					c = mix(c, vec3(0.62, 0.06, 0.02), smoothstep(0.55, 1.0, heat));
 					if (a < 0.01) discard;
-					gl_FragColor = vec4(c * 1.3, a);
+					gl_FragColor = vec4(c, min(1.0, a * 1.15));
 				}`,
 			transparent: true,
 			depthWrite: false,
 			depthTest: false,
-			blending: AdditiveBlending,
+			blending: NormalBlending,
 			toneMapped: false
 		});
 	const tongues = [flameMat(0.0), flameMat(1.7), flameMat(3.9)];
@@ -79,12 +79,12 @@
 			void main() {
 				float r = length(vP);
 				float a = pow(1.0 - clamp(r, 0.0, 1.0), 2.0) * (0.55 + 0.12 * sin(time * 7.0) + 0.08 * sin(time * 13.0));
-				gl_FragColor = vec4(vec3(1.0, 0.32, 0.06) * a, a);
+				gl_FragColor = vec4(vec3(0.95, 0.28, 0.05), a * 0.75);
 			}`,
 		transparent: true,
 		depthWrite: false,
 		depthTest: false,
-		blending: AdditiveBlending,
+		blending: NormalBlending,
 		toneMapped: false
 	});
 

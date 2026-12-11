@@ -2601,10 +2601,10 @@
 	{/each}
 {/if}
 {#if fires.length}
-	<BattleFires {fires} size={fitWidth * 0.011 * nearK ** 0.6} />
+	<BattleFires {fires} size={fitWidth * 0.02 * nearK ** 0.6} />
 	{#if monthly}
 		{#each fires as f (f.key)}
-			<KitLabel at={[f.at[0], f.at[1] + fitWidth * 0.024 * nearK ** 0.6, f.at[2]]} tone="note" size="xs" moveDelay={0} show={labels}>
+			<KitLabel at={[f.at[0], f.at[1] + fitWidth * 0.042 * nearK ** 0.6, f.at[2]]} tone="note" size="xs" moveDelay={0} show={labels}>
 				<span class="battle fire" style:--c={f.color}><i aria-hidden="true">🔥</i>{ko ? f.ko : f.en}</span>
 			</KitLabel>
 		{/each}
