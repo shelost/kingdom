@@ -1380,7 +1380,11 @@
 							{@const tombOwner = tomb?.id ? byId.get(tomb.id) : undefined}
 							{@const tombN = tomb ? (tomb.n ?? (tombOwner ? regnalOf(tombOwner) : undefined)) : undefined}
 							{@const ownerPeople =
-								cardKind === 'animal' || p.entity === 'sword' ? ownersOf(p.id) : []}
+								cardKind === 'animal' || p.entity === 'sword'
+									? ownersOf(p.id)
+									: tomb
+										? tomb.ids.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])).slice(0, 4)
+										: []}
 							{@const born = birthNameOf(p)}
 							{@const koName = born?.korean ?? koreanOf(p)}
 							{@const plates = p.entity === 'relic' ? relicPlates(p.id) : null}
@@ -1583,7 +1587,7 @@
 									</span>
 								{/if}
 								{#if ownerPeople.length}
-									<span class="owner-avatars" aria-hidden="true">
+									<span class={["owner-avatars", { "tomb-owners": !!tomb }]} aria-hidden="true">
 										{#each ownerPeople as owner (owner.id)}
 											{@const ownerArt = avatarOf(owner)}
 											<span
@@ -2432,6 +2436,28 @@
 		pointer-events: none;
 	}
 
+	/* A tomb's dead hang off the top-left (the regnal number holds the right), a little larger than a sword's owners. */
+	.owner-avatars.tomb-owners {
+		right: auto;
+		left: -0.45rem;
+		flex-direction: row;
+		& > .owner-avatar {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+		& > .owner-avatar + .owner-avatar {
+			margin-left: -0.55rem;
+			margin-right: 0;
+		}
+	}
+	.grid.dense .owner-avatars.tomb-owners {
+		left: -0.35rem;
+		right: auto;
+		& > .owner-avatar + .owner-avatar {
+			margin-left: -0.55rem;
+			margin-right: 0;
+		}
+	}
 	.grid.dense .owner-avatars {
 		top: -0.4rem;
 		right: -0.35rem;

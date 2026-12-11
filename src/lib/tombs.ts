@@ -716,10 +716,10 @@ export const TOMB_PROFILES: Person[] = TOMBS.map((t) => {
 });
 
 /** What a tomb's card says under its name: how sure, who lies there, and the regnal number of the first king or queen. */
-export function tombPlaque(wikiId: string): { ident: TombIdent; who: string; whoKo: string; more: number; id?: string; n?: number } | null {
+export function tombPlaque(wikiId: string): { ident: TombIdent; who: string; whoKo: string; more: number; id?: string; n?: number; ids: string[] } | null {
 	const t = TOMBS.find((x) => tombWiki(x.id) === wikiId);
 	const x = t && TOMB_TEXT[t.id];
 	if (!t || !x) return null;
 	const first = x.buried[0];
-	return { ident: x.ident, who: first?.en ?? x.lies.en, whoKo: first?.ko ?? x.lies.ko, more: Math.max(0, x.buried.length - 1), id: first?.id, n: first?.n };
+	return { ident: x.ident, who: first?.en ?? x.lies.en, whoKo: first?.ko ?? x.lies.ko, more: Math.max(0, x.buried.length - 1), id: first?.id, n: first?.n, ids: x.buried.flatMap((b) => (b.id ? [b.id] : [])) };
 }
