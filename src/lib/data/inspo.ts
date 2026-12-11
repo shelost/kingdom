@@ -393,6 +393,30 @@ export const INSPIRATIONS: Inspiration[] = [
 		line: 'Korean myth and Korean humour, in Korean, for millions of readers: the afterlife’s judges and messengers made funny and moving, and the loud, self-mocking voice the chronicle’s comic scenes can borrow.'
 	},
 	{
+		id: 'biyam',
+		cat: 'comics',
+		short: 'Biyam',
+		name: 'Biyam (@sjhsh352), Korean historical illustration',
+		aspect: 'Our stills’ look: Korean costume in anime line',
+		icon: 'brush',
+		flags: ['🇰🇷'],
+		rep: { title: 'Historical Korean illustrations on X', by: 'Biyam (@sjhsh352)', year: 'ongoing' },
+		also: 'The same sets reposted on Pinterest',
+		line: 'A major inspiration for the stills: Korean costume drawn with clean anime line, one colour grade a picture, and the plates, cords and feather caps of the period researched. Its look is the house style (HEEWON_STYLE); the reference pictures stay on Heewon’s machine and are never shown here or sent to a generator.'
+	},
+	{
+		id: 'sloth-0326',
+		cat: 'comics',
+		short: 'Sloth_0326',
+		name: 'sloth_0326, Korean history instatoon',
+		aspect: 'History as funny, moving comics read on a phone',
+		icon: 'auto_stories',
+		flags: ['🇰🇷'],
+		rep: { title: 'Korean history comics on Instagram', by: 'sloth_0326 (instagram.com/sloth_0326)', year: 'ongoing' },
+		also: 'Comic stories of historical figures’ romances, a Q&A for followers, pieces on Renaissance France',
+		line: 'A major inspiration for the comic scenes: short Korean history comics, funny first and then sharp, with each past life felt from inside and told panel by panel. The chronicle’s comic beats and the wiki’s plain explanations can borrow the same pacing.'
+	},
+	{
 		id: 'comic-strips',
 		cat: 'comics',
 		short: 'Comic strips',
