@@ -420,8 +420,18 @@ def tidy_materials(objs):
             for l in list(b.inputs['Base Color'].links):
                 nt.links.remove(l)
             nt.links.new(img.outputs['Color'], b.inputs['Base Color'])
-            if o.name.endswith(('hair', 'eyebrows', 'eyelashes')) or 'hair' in o.name.lower() or 'brow' in o.name.lower() or 'lash' in o.name.lower():
-                nt.links.new(img.outputs['Alpha'], b.inputs['Alpha'])
+            for l in list(b.inputs['Alpha'].links):
+                nt.links.remove(l)
+            b.inputs['Alpha'].default_value = 1.0
+            if not o.name.endswith('.body'):
+                # hair, brows, lashes and eyes: cut out by the picture's alpha. A Greater Than node between the
+                # alpha and the shader is how the glTF exporter learns to write alphaMode MASK (sorted like
+                # anything opaque), not BLEND, which three.js sorts badly.
+                cut = nt.nodes.new('ShaderNodeMath')
+                cut.operation = 'GREATER_THAN'
+                cut.inputs[1].default_value = 0.5
+                nt.links.new(img.outputs['Alpha'], cut.inputs[0])
+                nt.links.new(cut.outputs[0], b.inputs['Alpha'])
                 m.surface_render_method = 'DITHERED'
                 m.use_backface_culling = False
             im = img.image
