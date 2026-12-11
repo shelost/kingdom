@@ -37,6 +37,8 @@
 		code: () => { obj: THREE.Object3D; dispose: () => void };
 		views: (g: number) => Record<PilotView, Cam>;
 		shadow: number;
+		/** Centre each piece on its bounding box (the code and Blender swords have different origins). */
+		centre?: boolean;
 	};
 
 	const SPECS: Record<PilotItem, Spec> = {
@@ -104,7 +106,8 @@
 		sword: {
 			glb: '/models/relics/muryeong-sword.glb',
 			gap: 0.14,
-			lift: 1.2,
+			lift: 0.85,
+			centre: true,
 			shadow: 2,
 			code: () => {
 				const kit = surfaceKit();
@@ -112,10 +115,10 @@
 				return { obj: muryeongSword(mats), dispose: () => {} };
 			},
 			views: (g) => ({
-				both: { pos: [0, 0.95, 1.25], target: [0, 0.85, 0] },
-				code: { pos: [-g, 1.2, 0.2], target: [-g, 1.18, 0] },
-				blender: { pos: [g, 1.2, 0.2], target: [g, 1.18, 0] },
-				close: { pos: [g + 0.06, 1.24, 0.12], target: [g, 1.21, 0] }
+				both: { pos: [0, 0.9, 1.45], target: [0, 0.85, 0] },
+				code: { pos: [-g, 1.2, 0.25], target: [-g, 1.18, 0] },
+				blender: { pos: [g, 1.2, 0.25], target: [g, 1.18, 0] },
+				close: { pos: [g + 0.06, 1.24, 0.14], target: [g, 1.21, 0] }
 			})
 		}
 	};
@@ -143,16 +146,27 @@
 		return Math.round(n);
 	}
 
+	/** Place a piece at x, standing on `lift`, or (centre) with its middle at `lift`. */
+	function place(o: THREE.Object3D, x: number) {
+		o.position.set(x, spec.lift, 0);
+		if (!spec.centre) return;
+		o.updateMatrixWorld(true);
+		const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+		o.position.x += x - c.x;
+		o.position.y += spec.lift - c.y;
+		o.position.z -= c.z;
+	}
+
 	const made = spec.code();
 	const codeObj = made.obj;
-	codeObj.position.set(-GAP, spec.lift, 0);
+	place(codeObj, -GAP);
 	codeObj.traverse((c) => {
 		c.castShadow = true;
 		c.receiveShadow = true;
 	});
 
 	const blenderObj = new THREE.Group();
-	blenderObj.position.set(GAP, spec.lift, 0);
+	place(blenderObj, GAP);
 	let stats: PilotStats = { codeTris: tris(codeObj), blenderTris: 0, ready: false };
 	queueMicrotask(() => onstats(stats));
 
@@ -168,6 +182,7 @@
 			if (item === 'ship' && /sail|banner/.test(m.name)) mat.side = THREE.DoubleSide;
 		});
 		blenderObj.add(gltf.scene);
+		place(blenderObj, GAP);
 		stats = { ...stats, blenderTris: tris(gltf.scene), ready: true };
 		onstats(stats);
 		invalidate();
