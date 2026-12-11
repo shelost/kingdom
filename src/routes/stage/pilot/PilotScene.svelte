@@ -1,5 +1,5 @@
 <script module lang="ts">
-	export type PilotItem = 'hall' | 'gate' | 'ship' | 'sword';
+	export type PilotItem = 'hall' | 'gate' | 'ship' | 'sword' | 'people';
 	export type PilotView = 'both' | 'code' | 'blender' | 'close';
 	export type PilotStats = { codeTris: number; blenderTris: number; ready: boolean };
 </script>
@@ -9,7 +9,8 @@
 	 * One piece twice, side by side under one sun: on the left as the stage builds it in code, on the
 	 * right modelled and baked in Blender (scripts/blender/*.py, see docs/brain/art/blender-pipeline.md).
 	 */
-	import { T, useThrelte } from '@threlte/core';
+	import { T, useThrelte, useTask } from '@threlte/core';
+	import { makeActor } from '$lib/games/cast/actor';
 	import { OrbitControls } from '@threlte/extras';
 	import * as THREE from 'three';
 	import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -29,7 +30,9 @@
 
 	type Cam = { pos: [number, number, number]; target: [number, number, number] };
 	type Spec = {
-		glb: string;
+		/** One model, or several set side by side `spread` metres apart. */
+		glb: string | string[];
+		spread?: number;
 		gap: number;
 		/** Height the piece stands at (the swords hang in the air at hand height). */
 		lift: number;
@@ -103,6 +106,29 @@
 				close: { pos: [g - 9, 4, -4], target: [g, 3.5, -8] }
 			})
 		},
+		people: {
+			glb: ['/models/people/hwarang.glb', '/models/people/lady.glb', '/models/people/elder.glb'],
+			spread: 1.25,
+			gap: 2.4,
+			lift: 0,
+			shadow: 8,
+			code: () => {
+				const g = new THREE.Group();
+				const actors = ['yushin', 'lady', 'official'].map((id, i) => {
+					const a = makeActor(id, { weapon: 'none' });
+					a.root.position.x = (i - 1) * 1.25;
+					g.add(a.root);
+					return a;
+				});
+				return { obj: g, dispose: () => actors.forEach((a) => a.dispose()) };
+			},
+			views: (g) => ({
+				both: { pos: [0, 1.5, 7.5], target: [0, 0.95, 0] },
+				code: { pos: [-g, 1.4, 3.6], target: [-g, 0.95, 0] },
+				blender: { pos: [g, 1.4, 3.6], target: [g, 0.95, 0] },
+				close: { pos: [g - 1.25, 1.55, 0.75], target: [g - 1.25, 1.5, 0] }
+			})
+		},
 		sword: {
 			glb: '/models/relics/muryeong-sword.glb',
 			gap: 0.14,
@@ -171,22 +197,46 @@
 	queueMicrotask(() => onstats(stats));
 
 	const draco = new DRACOLoader().setDecoderPath('/draco/');
-	new GLTFLoader().setDRACOLoader(draco).load(spec.glb, (gltf) => {
-		gltf.scene.traverse((c) => {
-			const m = c as THREE.Mesh;
-			if (!m.isMesh) return;
-			m.castShadow = true;
-			m.receiveShadow = true;
-			const mat = m.material as THREE.MeshStandardMaterial;
-			if (mat.map) mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
-			if (item === 'ship' && /sail|banner/.test(m.name)) mat.side = THREE.DoubleSide;
-		});
-		blenderObj.add(gltf.scene);
-		place(blenderObj, GAP);
-		stats = { ...stats, blenderTris: tris(gltf.scene), ready: true };
-		onstats(stats);
-		invalidate();
-	});
+	const loader = new GLTFLoader().setDRACOLoader(draco);
+	const urls = Array.isArray(spec.glb) ? spec.glb : [spec.glb];
+	const mixers: THREE.AnimationMixer[] = [];
+	let loaded = 0;
+	urls.forEach((url, i) =>
+		loader.load(url, (gltf) => {
+			gltf.scene.traverse((c) => {
+				const m = c as THREE.Mesh;
+				if (!m.isMesh) return;
+				m.castShadow = true;
+				m.receiveShadow = true;
+				const mat = m.material as THREE.MeshStandardMaterial;
+				if (mat.map) mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+				if (item === 'ship' && /sail|banner/.test(m.name)) mat.side = THREE.DoubleSide;
+				// skinned people: keep them drawn when the bones carry them past their rest bounds
+				if ((m as THREE.SkinnedMesh).isSkinnedMesh) m.frustumCulled = false;
+			});
+			gltf.scene.position.x = (i - (urls.length - 1) / 2) * (spec.spread ?? 0);
+			if (gltf.animations.length) {
+				const mixer = new THREE.AnimationMixer(gltf.scene);
+				mixer.clipAction(gltf.animations[0]).play();
+				mixers.push(mixer);
+			}
+			blenderObj.add(gltf.scene);
+			if (++loaded < urls.length) return;
+			place(blenderObj, GAP);
+			stats = { ...stats, blenderTris: tris(blenderObj), ready: true };
+			onstats(stats);
+			invalidate();
+		})
+	);
+	// the people breathe: step their idle clips, and draw again only while something moves
+	useTask(
+		(dt) => {
+			if (!mixers.length) return;
+			for (const m of mixers) m.update(dt);
+			invalidate();
+		},
+		{ autoInvalidate: false }
+	);
 
 	const ground = new THREE.Mesh(
 		new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2),

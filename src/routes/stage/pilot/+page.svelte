@@ -10,6 +10,7 @@
 		{ id: 'hall', label: 'Hall', what: 'The main hall of Anhak palace, Pyongyang' },
 		{ id: 'gate', label: 'Stage: Ansi gate', what: 'The east gate of Ansi fortress, on the Ansi stage' },
 		{ id: 'ship', label: 'Vehicle: warship', what: 'The Goguryeo warship of the vehicle hall' },
+		{ id: 'people', label: 'People', what: 'Three people of Goguryeo, rigged: a hwarang, a lady, an elder (MakeHuman bodies, Samhan clothes)' },
 		{ id: 'sword', label: 'Relic: sword', what: 'King Muryeong’s ring-pommel sword (환두대도) of the relic hall' }
 	];
 	const VIEWS: [PilotView, string][] = [
