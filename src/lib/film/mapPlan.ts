@@ -326,7 +326,7 @@ const STATELET_NAMES: Record<string, [string, string]> = {
 	goryeong: ['Degaya', '대가야'],
 	goseong: ['Sogaya', '소가야'],
 	seongju: ['Sungsan Gaya', '성산가야'],
-	hamchang: ['Goryung Gaya', '고령가야'],
+	hamchang: ['Old Peace Gaya', '고령가야'],
 	changnyeong: ['Bihwa', '비화가야'],
 	changwon: ['Takgisun', '탁순'],
 	hadong: ['Desa', '대사'],

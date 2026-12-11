@@ -801,6 +801,45 @@ export const PEOPLE: Person[] = [
 		aliases: ['Habek', 'Habaek', '하백', '河伯']
 	},
 	{
+		id: 'suhoryong',
+		name: 'Suhoryong',
+		korean: '수호룡',
+		hanja: '守護龍',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'm',
+		kingdom: 'baekje',
+		wikiName: 'Guardian Dragon of Baekje',
+		title: 'Guardian Dragon of Baekje',
+		realm: { en: 'The White River · the deep pool below Sabi', ko: '백마강 · 사비 아래 깊은 못' },
+		color: '#dfe9ea',
+		tagline: 'He keeps the White River. He does not keep the king.',
+		quote: 'I keep the water. Somebody older keeps the keeper.',
+		nature:
+			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. Korean: 하오체, low and unhurried.',
+		voice:
+			'Deep, slow, formal, unhurried. Short sentences with long silences between them. He asks questions the way a ferryman names a fare. He is never cruel and never kind on purpose. Korean: 하오체.',
+		arc: 'The guardian dragon of Baekje. Kings drop gold in his river for luck; he lies round it. In the seventh century a boy with no name dives the White River for five days to bring a gilt-bronze incense burner back to a clan that despises him, and in the deepest dive the dragon takes him in his coil and asks one question: whose is it? The boy answers with the plain truth, and the dragon lets him go. Twenty years on, when Silla and the Tang come up the river, the dragon holds the water for Baekje to the end. The tale told at Buyeo is that a Tang general baited a white horse on the rock and hooked him out of the pool, and the river never again answered to Sabi.',
+		events: [
+			{ year: 632, label: 'Takes the drowning Gyebek into his coil at the bottom of the White River, asks whose the burner is, and lets him rise.' },
+			{ year: 660, label: 'Legend: hooked out of the pool at Buyeo by a Tang general baiting a white horse; Sabi falls within days.' }
+		],
+		aliases: [
+			'Suhoryong',
+			'Suhyoryong',
+			'수호룡',
+			'守護龍',
+			'Guardian Dragon of Baekje',
+			'the Guardian Dragon',
+			'the White River dragon',
+			'White River dragon',
+			'Baekma River dragon',
+			'백마강 용',
+			'백제의 수호룡',
+			'the dragon'
+		]
+	},
+	{
 		id: 'hwanin',
 		avatar: '/ch_hwanin.png',
 		name: 'Hannim',
@@ -1688,7 +1727,7 @@ export const PEOPLE: Person[] = [
 		title: 'King Euija, 31st Eraha of Baekje',
 		epithet: 'The 31st',
 		kingdom: 'baekje',
-		born: 600,
+		born: 602,
 		bornInvented: true,
 		died: 660,
 		bornApprox: true,
@@ -1734,15 +1773,15 @@ export const PEOPLE: Person[] = [
 			en: 'No.',
 			ko: '없다.'
 		},
-		nature: 'Palace-bred realpolitik: cynical, calculating, and liberal with appetite — a prince who learned early that people are clay shaped by their rooms. Silla blood through Princess Sunhwa kept him waiting until forty while Queen Satek’s younger Gyogi walked the Assembly with Kimi at his ear; he drank through the wait and told himself he did not care, until a nameless boy at the river showed him what resolve looks like without a sleeve. He openly mocks gods and spirits as cheap civil servants — stories designed to keep the people obedient — and laughs in Gesomun’s face for still believing Jumong’s sun-god descent. He keeps a court shaman on retainer anyway: not for belief, but for theatre. His soft spot is Gyebek — whom he sees as unstained by politics — and he teaches Gyebek and Gesomun the dirty grammar of courts. Most calculating of the three kings; the most openly sensual of the leads.',
+		nature: 'Palace-bred realpolitik: cynical, calculating, and liberal with appetite — a prince who learned early that people are clay shaped by their rooms. Silla blood through Princess Sunhwa kept him waiting until thirty while Queen Satek’s younger Gyogi walked the Assembly with Kimi at his ear; he drank through the wait and told himself he did not care, until a nameless boy at the river showed him what resolve looks like without a sleeve. He openly mocks gods and spirits as cheap civil servants — stories designed to keep the people obedient — and laughs in Gesomun’s face for still believing Jumong’s sun-god descent. He keeps a court shaman on retainer anyway: not for belief, but for theatre. His soft spot is Gyebek — whom he sees as unstained by politics — and he teaches Gyebek and Gesomun the dirty grammar of courts. Most calculating of the three kings; the most openly sensual of the leads.',
 		voice:
 			'Confident, extraverted, royal. Euija talks to the whole hall even when he is answering one man. He laughs at his own jokes first, praises and threatens in the same breath, and ends on a short order that nobody takes for a joke. He never hedges, apologises or explains himself twice. His humour is royal and earthy: proverbs, farmyard idioms, nicknames, toasts (“Why use an ox-cleaver to kill a chicken?”). When he teaches he makes a show of it, with a question (“Do you know what a country is?”), one bold answer and a grin (“Let us make an interesting one!”), and he does that once a scene at most. Bored, he cuts people off; drunk, he gets louder and sloppier. Korean: royal 반말 to his court and his generals (-느냐, -거라; 과인 on state occasions), a ringing 하오체 to the people and to foreign rulers until he decides they are beneath him. English prefers a Greek-rooted word when English has a pair (drama, crisis, harmony, method, monarch, chorus). His jokes stay farmyard. When he quotes, it is a Buddhist scripture or the Spring and Autumn, never a Tang edict and never Jumong’s myth as belief.',
 		personality: ['confident', 'extraverted', 'royal', 'story-weaver', 'openly sensual', 'mocks gods as props', 'soft spot for Gyebek'],
 		arc: 'Palace-raised into cynicism, Euija learns early that a kingdom is a story its people agree on — and that gods are props for obedience. He is the most calculating of the age: he teaches Gyebek and Gesomun how courts actually work, laughs when Gesomun cites Jumong’s sun-god blood as fact, keeps a soft spot for Gyebek as the one man unstained by the game, and indulges appetite the way only a prince who never had to wait can. Where Chunchu’s page keeps one heir in focus and Yeon leaves three, Euija breeds fifty-odd sons and five who matter — Yung, Tae, Hyo, Prince Yun, Pung — each already half-claimed by a mother’s clan. He takes Daeya, humiliates Silla, purges the Great Clans, seats forty-odd of his own sons — fifty-plus in the house by the wine years — then the story eats him. Of that swarm the chronicle keeps five: Yung, Tae, Hyo, Prince Yun (Buyeo Yun — not Yeon Gesomun), and Pung. The rest are Assembly furniture. With no rivals left he seals the palace — the clans having already shipped his truth-teller to Tamla while he mourned — starves the other, and dies in Chang’an screaming Chunchu’s name.',
 		blade: 'Ring-pommel treasure sword (보검) — gold on the pommel; worn for ceremony more than blood.',
 		events: [
-			{ year: 640, label: 'Named crown prince at forty — after years of Satek favour for his younger half-brother Gyogi.' },
-			{ year: 640, label: 'Wins from Mu the right to name any royal condolence embassy to Yamato; writes Gyogi and Kimi on the list early.' },
+			{ year: 632, label: 'Named crown prince at thirty — ten years after the seal should have come, and after years of Satek favour for his younger half-brother Gyogi.' },
+			{ year: 632, label: 'Wins from Mu the right to name any royal condolence embassy to Yamato; writes Gyogi and Kimi on the list early.' },
 			{ year: 640, label: 'Slips out of the palace and names a nameless boy Gyebek.' },
 			{ year: 641, label: 'King Mu dies. Euija takes the throne vowing to finish his war.' },
 			{ year: 642, label: 'After Queen Satek’s death, sends Gyogi, Kimi, and forty as a “condolence embassy” via the islands — exile under silk banners.' },
@@ -1762,7 +1801,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'gyebek', role: 'Sworn' }
 		],
 		career: [
-			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'nation-baekje', from: 640, to: 641 },
+			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'nation-baekje', from: 632, to: 641 },
 			{ title: 'King', korean: '어라하', org: 'nation-baekje', from: 641, note: '31st Eraha' }
 		],
 		aliases: [
@@ -1798,9 +1837,9 @@ export const PEOPLE: Person[] = [
 			'Quiet certainty. He never raises his voice because the room already leans his way. Short sentences; a smile that is not warm. Korean: soft 하오체 to Euija that sounds like a correction, 반말 to Kimi.',
 		nature:
 			'Younger, Satek-blooded, and sure of the chair. He does not hate Euija — he treats him as a temporary inconvenience the houses will correct. The smile is the weapon.',
-		arc: 'While Euija waits past forty for a title that should have come at twenty, Gyogi walks the Assembly with Queen Satek’s sleeve and Kimi at his ear. The Nihon Shoki remembers what happens when Euija finally sits: Gyogi, four women of the queen’s sleeve, Naejwapyŏng Kimi, and about forty prominent men are expelled to the islands and go to Japan.',
+		arc: 'While Euija waits for a title that should have come at twenty, Gyogi walks the Assembly with Queen Satek’s sleeve and Kimi at his ear. The Nihon Shoki remembers what happens when Euija finally sits: Gyogi, four women of the queen’s sleeve, Naejwapyŏng Kimi, and about forty prominent men are expelled to the islands and go to Japan.',
 		events: [
-			{ year: 640, label: 'The Satek favourite for the succession while Euija waits for the crown-prince seal.' },
+			{ year: 632, label: 'The Satek favourite for the succession while Euija waits for the crown-prince seal.' },
 			{ year: 642, label: 'Exiled with Kimi and forty nobles after Euija takes the throne; reaches Japan.' }
 		],
 		family: [
@@ -3795,7 +3834,7 @@ export const PEOPLE: Person[] = [
 		clans: ['clan-buyeo'],
 		clanBy: { 'clan-buyeo': 'marriage' },
 		title: 'Queen consort — Gyogi’s mother',
-		tagline: 'Gyogi’s mother — the true Baekje sleeve that kept Euija waiting until forty.',
+		tagline: 'Gyogi’s mother — the true Baekje sleeve that kept Euija waiting until thirty.',
 		quote: "Mourning can still be a faction.",
 		voice:
 			'Cold silk. Short sentences that end the room. She does not raise her voice; the houses lean in. Korean: royal 하오체 that sounds like a sealed gate; 반말 only to Gyogi.',
@@ -6473,11 +6512,11 @@ export const PEOPLE: Person[] = [
 		quote: "A princess can still be a rumor.",
 		voice:
 			'Eldest, already halfway out the door. Teases without raising her voice. Korean: 반말 to her sisters, 해요체 to her father that sounds like she has already left.',
-		arc: 'Daughter of Jinpyung; the Samguk yusa remembers her as the princess Sudong’s song fetched across the river. In this chronicle she is Euija’s mother — Silla blood on a Baekje prince — and that is why the eight houses prefer Queen Satek’s younger son Gyogi, and why Euija waits until forty for a title that should have been his at twenty.',
+		arc: 'Daughter of Jinpyung; the Samguk yusa remembers her as the princess Sudong’s song fetched across the river. In this chronicle she is Euija’s mother — Silla blood on a Baekje prince — and that is why the eight houses prefer Queen Satek’s younger son Gyogi, and why Euija waits until thirty for a title that should have been his at twenty.',
 		events: [
 			{ year: 600, label: 'Legend: Sudong’s song reaches her at the well.' },
-			{ year: 600, label: 'Bears Euija — the Silla-blooded heir the Satek sleeve will not prefer.' },
-			{ year: 602, label: 'Marries King Mu of Baekje in the chronicle’s telling.' }
+			{ year: 601, label: 'Marries King Mu of Baekje in the chronicle’s telling.' },
+			{ year: 602, label: 'Bears Euija — the Silla-blooded heir the Satek sleeve will not prefer.' }
 		],
 		family: [
 			{ id: 'jinpyung', role: 'Father' },
@@ -8176,14 +8215,14 @@ export const PEOPLE: Person[] = [
 		quote: "Finish what I started — or do not wear my name.",
 		voice:
 			'A gruff, gleeful old king: he grumbles and gloats, then gives his son one plain lesson. Korean: 반말.',
-		arc: 'Long-reigning Baekje king before Euija’s catastrophe — father of Euija by Princess Sunhwa of Silla and of Gyogi by Queen Satek, and the man who let the houses argue the succession until his eldest was forty.',
+		arc: 'Long-reigning Baekje king before Euija’s catastrophe — father of Euija by Princess Sunhwa of Silla and of Gyogi by Queen Satek, and the man who let the houses argue the succession until his eldest was thirty.',
 		events: [
 			{ year: 600, label: 'Succeeds as 30th Eraha of Baekje.' },
-			{ year: 600, label: 'Euija born of Princess Sunhwa.' },
+			{ year: 602, label: 'Euija born of Princess Sunhwa.' },
 			{ year: 602, label: 'Rides at the front at Amak; feigns a rout and shoots from the Cheonsan pines.' },
 			{ year: 610, label: 'Gyogi born of Queen Satek — the houses’ preferred blood.' },
 			{ year: 636, label: 'Sends spies toward Silla; broken at Jade Gate Valley.' },
-			{ year: 640, label: 'Finally names Euija crown prince.' },
+			{ year: 632, label: 'Finally names Euija crown prince, at the end of a long reign and a longer wait.' },
 			{ year: 641, label: 'Dies; Euija takes the throne vowing to finish his war.' }
 		],
 		family: [
@@ -15602,7 +15641,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Queen’s sleeve and Prime Minister’s chair — until Euija cuts both.',
-		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until forty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats. Their shaman is asked before a sleeve moves a gate day. The exile takes the queen. It does not retire the question.',
+		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until thirty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats. Their shaman is asked before a sleeve moves a gate day. The exile takes the queen. It does not retire the question.',
 		aliases: ['Satek', '사택', '沙宅', 'Satek clan']
 	},
 	{
@@ -16036,8 +16075,8 @@ export const NATIONS: Person[] = [
 		ideology: 'Confederate iron polity',
 		ideologyNote: 'League of courts — iron and ships first, unanimity never. Six is the song; more is the ground.',
 		nature:
-			'Gaya is a confederacy, not a single throne. The egg-song names six — Golden, Great, Lesser, Holy, Bright, Iron — but the older world grew from Byunhan’s many small states along the Nakdong, and the mounds remember more polities than any tidy tablet. Early centuries answer from Garak / Golden Gaya at Gimhae; after the northern war around 400, the inland court at Great Gaya / Gara (Goryung) gathers the late league. Iron, stoneware, and ships to the East and Baekje are the shared grammar. “○○가야” is often a later label; contemporary mouths said Garak, Kara, Anra, Goja, Banpa. Six eggs are the chronicle’s mnemonic. The ground is a denser map.',
-		arc: 'Tradition: in 42 six eggs hatch after Ibiga and the Lady of the Right View; Suro takes the shore, Ijinasi the larger hill; Queen Hu sails into Golden Gaya in 48. History’s harder outline: Byunhan chiefdoms harden into Gaya city-states; Golden Gaya leads the early iron age; Great Gaya leads the late one; Bright Gaya / Anra talks when force fails. Golden Gaya yields in 532 so its blood may keep a sword — Kim Yushin is that bargain’s grandson. Ara and the southern shore fold in the 550s; Great Gaya falls in 562 to Jinhung and Sadaham. The purple flag remains; the six places remain on the map; the seventh and tenth names haunt the footnotes.',
+			'Gaya is a confederacy, not a single throne. The egg-song names six — Golden, Great, Little, Star, Water, Old Peace — but the older world grew from Byunhan’s many small states along the Nakdong, and the mounds remember more polities than any tidy tablet. Early centuries answer from Garak / Golden Gaya at Gimhae; after the northern war around 400, the inland court at Great Gaya / Gara (Goryung) gathers the late league. Iron, stoneware, and ships to the East and Baekje are the shared grammar. “○○가야” is often a later label; contemporary mouths said Garak, Kara, Anra, Goja, Banpa. Six eggs are the chronicle’s mnemonic. The ground is a denser map.',
+		arc: 'Tradition: in 42 six eggs hatch after Ibiga and the Lady of the Right View; Suro takes the shore, Ijinasi the larger hill; Queen Hu sails into Golden Gaya in 48. History’s harder outline: Byunhan chiefdoms harden into Gaya city-states; Golden Gaya leads the early iron age; Great Gaya leads the late one; Water Gaya / Anra talks when force fails. Golden Gaya yields in 532 so its blood may keep a sword — Kim Yushin is that bargain’s grandson. Ara and the southern shore fold in the 550s; Great Gaya falls in 562 to Jinhung and Sadaham. The purple flag remains; the six places remain on the map; the seventh and tenth names haunt the footnotes.',
 		events: [
 			{ year: 42, label: 'Legend: six eggs; the confederacy’s founding song.' },
 			{ year: 48, label: 'Legend: Queen Hu arrives at Golden Gaya / Garak.' },
@@ -16045,7 +16084,7 @@ export const NATIONS: Person[] = [
 			{ year: 400, label: 'Goguryeo’s southern war; the early centre wanes.' },
 			{ year: 500, label: 'Late Gaya: Great Gaya / Gara gathers the inland league.' },
 			{ year: 532, label: 'Golden Gaya surrenders to Silla.' },
-			{ year: 559, label: 'Bright Gaya / Anra and the southern courts fold under Silla.' },
+			{ year: 559, label: 'Water Gaya / Anra and the southern courts fold under Silla.' },
 			{ year: 562, label: 'Great Gaya falls; the confederacy ends.' }
 		],
 		character: {

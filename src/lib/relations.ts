@@ -1311,7 +1311,7 @@ export const RELATIONSHIPS: Person[] = [
 		between: ['euija', 'sunhwa'],
 		title: 'Mother and the late crown prince',
 		tagline: 'A Silla princess’s son — the houses never forgot.',
-		arc: 'Princess Sunhwa of Silla is Euija’s mother. That foreign sleeve is why the eight houses prefer Queen Satek’s younger Gyogi, and why Euija only becomes crown prince at forty.',
+		arc: 'Princess Sunhwa of Silla is Euija’s mother. That foreign sleeve is why the eight houses prefer Queen Satek’s younger Gyogi, and why Euija only becomes crown prince at thirty.',
 		events: [{ year: 600, label: 'Born of Sunhwa; the Satek sleeve will not prefer him.' }],
 		aliases: ['Euija & Sunhwa', 'Sunhwa & Euija', 'Euija & Princess Sunhwa']
 	},
@@ -1329,7 +1329,7 @@ export const RELATIONSHIPS: Person[] = [
 		tagline: 'Younger, purer Baekje blood — until the islands.',
 		arc: 'Gyogi has Queen Satek and Kimi. Euija has Sunhwa’s foreign shadow and a late seal. While they scheme hunting accidents and delayed marks, Euija writes a condolence guest list and buys only the breath after the vote. When Queen Satek dies he names Gyogi chief envoy to Yamato — exile under silk banners, islands first, no order to return.',
 		events: [
-			{ year: 640, label: 'Euija finally named crown prince; writes the Yamato condolence list with Gyogi first.' },
+			{ year: 632, label: 'Euija finally named crown prince; writes the Yamato condolence list with Gyogi first.' },
 			{ year: 642, label: '“Embassy” exile — Gyogi and Kimi leave for the islands under mourning silk.' }
 		],
 		aliases: ['Euija & Gyogi', 'Gyogi & Euija', 'Euija & Prince Gyogi']
