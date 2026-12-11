@@ -266,7 +266,8 @@ function round(s: Extract<TombShape, { kind: 'round' }>): THREE.BufferGeometry[]
 	/* the turtle that carries the stele, head raised, with the dragon capstone on its back (Muyeol's lost its stone between) */
 	if (s.stele) {
 		const [sx, sz] = s.stele;
-		const k = 2;
+		/* drawn larger than life to read, but never larger than its own mound allows (Gyebaek's grave is 9 m) */
+		const k = Math.min(2, Math.max(...s.mounds.map((m) => m[2])) / 18);
 		const shell = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
 		shell.scale(1.9 * k, 1.1 * k, 2.6 * k);
 		shell.translate(sx, 0.3, sz);
@@ -521,8 +522,8 @@ function peak(s: Extract<TombShape, { kind: 'peak' }>): THREE.BufferGeometry[] {
 	const dir = s.north ? -1 : 1;
 	const z0 = R * 0.95;
 	const step = (R * 0.9) / Math.max(s.road, 1);
-	const fig = s.d * 0.012;
-	const half = s.d * 0.03;
+	const fig = s.d * 0.02;
+	const half = s.d * 0.04;
 	for (let i = 0; i < s.road; i++) {
 		const z = dir * (z0 + i * step);
 		for (const x of [-half, half]) parts.push(paint(box(fig, fig * 2.6, fig, x, fig * 1.3, z), i % 3 === 0 ? GRANITE : GRANITE_DARK));
@@ -533,9 +534,9 @@ function peak(s: Extract<TombShape, { kind: 'peak' }>): THREE.BufferGeometry[] {
 	/* the twin hills at its gate, each crowned by a watchtower (que) */
 	const zq = dir * (z0 + len + step);
 	if (s.que)
-		for (const x of [-half * 3.2, half * 3.2]) {
-			parts.push(mound([x, zq, s.d * 0.16, s.h * 0.22]));
-			parts.push(paint(box(fig * 2.4, fig * 3, fig * 2.4, x, s.h * 0.22 + fig * 1.5, zq), '#b8a98c'));
+		for (const x of [-half * 3.4, half * 3.4]) {
+			parts.push(mound([x, zq, s.d * 0.26, s.h * 0.4]));
+			parts.push(paint(box(fig * 2.4, fig * 3, fig * 2.4, x, s.h * 0.4 + fig * 1.2, zq), '#b8a98c'));
 		}
 	else for (const x of [-half * 1.6, half * 1.6]) parts.push(paint(box(fig * 2.4, fig * 3.4, fig * 2.4, x, fig * 1.7, zq), '#b8a98c'));
 	return parts;
