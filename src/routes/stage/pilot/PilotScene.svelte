@@ -271,8 +271,8 @@
 	});
 </script>
 
-<T.PerspectiveCamera makeDefault fov={38} near={item === 'sword' ? 0.01 : 0.5} far={1200} bind:ref={camera}>
-	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.8} minDistance={item === 'sword' ? 0.05 : 6} maxDistance={400} />
+<T.PerspectiveCamera makeDefault fov={38} near={item === 'sword' || item === 'people' ? 0.01 : 0.5} far={1200} bind:ref={camera}>
+	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.8} minDistance={item === 'sword' ? 0.05 : item === 'people' ? 0.3 : 6} maxDistance={400} />
 </T.PerspectiveCamera>
 
 <T.DirectionalLight
