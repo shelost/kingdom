@@ -785,3 +785,15 @@
 .region-map .seg:not(.multi) .seg-btn[aria-current='page'] {
 	color: var(--fg-strong, var(--fg));
 }
+
+/* the regional maps make room for the panel in their own framing, so their canvas is the screen */
+.region-map .atlas .frame,
+.region-map .atlas.open .frame {
+	right: 0;
+	transform: none;
+}
+.region-map .headcount li.hc-none {
+	display: block;
+	font-size: 0.66rem;
+	line-height: 1.4;
+}
