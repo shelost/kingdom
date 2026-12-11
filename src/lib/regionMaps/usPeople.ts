@@ -19,10 +19,10 @@ export type Race = 'white' | 'hispanic' | 'black' | 'eastasian' | 'southasian' |
  * for the group. A crowd's picture, not a claim about any person; every group spans many shades.
  */
 export const RACES: { id: Race; en: string; color: string }[] = [
-	{ id: 'white', en: 'White (European)', color: '#f7d3c6' },
+	{ id: 'white', en: 'White (European)', color: '#f5bba8' },
 	{ id: 'hispanic', en: 'Hispanic or Latino', color: '#c8915c' },
 	{ id: 'black', en: 'Black', color: '#5b3824' },
-	{ id: 'eastasian', en: 'East and Southeast Asian', color: '#f3dca8' },
+	{ id: 'eastasian', en: 'East and Southeast Asian', color: '#f2d898' },
 	{ id: 'southasian', en: 'South Asian', color: '#a56b42' },
 	{ id: 'native', en: 'Native American', color: '#a8643c' },
 	{ id: 'mena', en: 'Middle Eastern, North African', color: '#d6a676' },
