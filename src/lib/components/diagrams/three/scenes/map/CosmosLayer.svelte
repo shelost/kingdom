@@ -39,6 +39,7 @@
 	import CosmosClouds from './CosmosClouds.svelte';
 	import { ambientBeat } from './ambient';
 	import CosmosName from './CosmosName.svelte';
+	import { scrub } from '$lib/scrub.svelte';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
 	import { getKit, type Vec3 } from '../../kit.svelte';
 	import KitLabel from '../../KitLabel.svelte';
@@ -46,7 +47,6 @@
 	import { byId } from '$lib/people';
 	import { PLACES } from '$lib/places';
 	import { reading } from '$lib/readingState.svelte';
-	import { scrub } from '$lib/scrub.svelte';
 
 	let {
 		year,
@@ -248,6 +248,12 @@
 		setFishEye(fish);
 		setCosmosSplit(1);
 		if (!data || !field) return;
+		/*
+		 * While the timeline is scrubbed or played the wide sheet waits (the close relief carries the
+		 * borders in view), and nothing cross-fades: each fade re-uploads two big canvases a frame. It paints
+		 * once when the knob rests.
+		 */
+		if (scrub.active && sheet.width > 0) return;
 		const frame = field.box;
 		const settled = settledYear(year);
 		const handoff =
@@ -683,7 +689,7 @@
 		setFishEye(fish);
 		if (!data || !inset || !field) return;
 		const settled = settledYear(year);
-		const handoff = Number.isFinite(insetSettled) && settled !== insetSettled && insetSheet.width > 0 && !kit.instant;
+		const handoff = Number.isFinite(insetSettled) && settled !== insetSettled && insetSheet.width > 0 && !kit.instant && !scrub.active;
 		if (handoff) blit(insetSheet, prevInset);
 		insetSettled = settled;
 		const frame = inset.box;

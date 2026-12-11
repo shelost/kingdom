@@ -8,7 +8,7 @@
 	 * `select`, it is the Stage's site picker: the same map, with only the built sites lit
 	 * (the Stage passes the map page's look with Political and Elevation on: stage/stageMap.ts).
 	 */
-	import { districtsAt } from '$lib/districts';
+	import { buAt, districtsAt } from '$lib/districts';
 	import { useThrelte } from '@threlte/core';
 	import { craftWiki, farmWiki, hubWiki, portWiki } from '$lib/economyProfiles';
 	import { nomadCampsAt, peopleDrift, shadeHex, steppeSpotsAt } from '$lib/steppe';
@@ -42,6 +42,7 @@
 	import { loadCosmos, type CosmosData } from '$lib/cosmosLayer';
 	import { detailAlpha, detailPatch, keepRoom, labelNudge, sceneSize, sceneSizeStep, showPill, showPlace, viewSheet } from '$lib/mapLod';
 	import { onDestroy, untrack } from 'svelte';
+	import { scrub } from '$lib/scrub.svelte';
 	import { MAP_TERRAIN, fromMapWorld, toMapWorld } from '$lib/mapTerrain';
 	import { MAP_MARKERS, PLACES, capitalIn, secondCapitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { PLACE_STAGE, anchorsFor, pillLabel, stagePills, type StageAnchor } from '$lib/stage/placeStage';
@@ -189,6 +190,22 @@
 	const kit = getKit();
 	/** Repaint only when a site changes hands; the scrubber moves every frame. */
 	const settled = $derived(settledYear(year));
+	/**
+	 * The year the slow layers follow: resources, farms, forts, routes, the crowd, the camps and the
+	 * miniature cities barely change from year to year, so while the timeline is scrubbed or played they
+	 * wait until it rests (Heewon, 2026-12-10: smooth scrubbing). The borders, the realms' names and the
+	 * capitals follow the year at once.
+	 */
+	let slowYear = $state(untrack(() => year));
+	$effect(() => {
+		const y = year;
+		if (!scrub.active) {
+			slowYear = y;
+			return;
+		}
+		const t = setTimeout(() => (slowYear = y), 450);
+		return () => clearTimeout(t);
+	});
 
 	let data = $state.raw<CosmosData | null>(null);
 	let dem = $state.raw<WorldDem | null>(null);
@@ -900,11 +917,18 @@
 		return LANDFORMS.map((l) => ({ ...l, at: placed(...cosmosProject(l.lon, l.lat), fitWidth * 0.004) }));
 	});
 
+	/**
+	 * Only the famous woods are named (Heewon, 2026-12-10: "no need to label all the woods, only the important
+	 * ones and eliminate the title woods"): Gyerim, the grove of the Kim line's birth; Sinyurim; Paektu's Sea of
+	 * Trees; Damyang's bamboo. The rest stand as trees with no name.
+	 */
+	const FAMOUS_WOODS = new Set(['gyerim', 'sinyurim', 'sea_of_trees', 'damyang_bamboo']);
+	const plainWood = (n: string) => n.replace(/\s+(woods|forests?|pines)$/i, '').replace(/\s*숲$/, '');
 	/** The named woods' names, with Natural on: Gyerim and the rest that stand as trees in 3D. */
 	const woodNames = $derived.by(() => {
 		if (scope !== 'samhan' || !labels || !nature || beginning || select) return [];
 		setFishEye(fish);
-		return WOODS.map((w) => ({ ...w, at: placed(...cosmosProject(w.lon, w.lat), fitWidth * 0.004) }));
+		return WOODS.filter((w) => FAMOUS_WOODS.has(w.id)).map((w) => ({ ...w, en: plainWood(w.en), ko: plainWood(w.ko), at: placed(...cosmosProject(w.lon, w.lat), fitWidth * 0.004) }));
 	});
 
 	/** The fire's height: a little under a god's. */
@@ -1117,6 +1141,14 @@
 		return placed(fx, fy, up);
 	};
 
+	/** Dark or light letters, whichever reads on a nation's own colour. */
+	function inkOn(hex: string): string {
+		const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+		if (!m) return '#fff';
+		const n = parseInt(m[1], 16);
+		const l = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+		return l > 0.62 ? '#1a140c' : '#fffaf0';
+	}
 	const realms = $derived(
 		realmsAt(settled, holdingsAt(settled), detail)
 			.filter((r) => r.x >= 0 && r.x <= 1080 && r.y >= 80 && r.y <= 1020)
@@ -1166,7 +1198,7 @@
 			if (!layered && !kinds.includes(p.kind) && !(sub && (cities || nature))) return false;
 			return (
 				(p.offMap || inSheet(p.x, p.y)) &&
-				standsIn(p, year) &&
+				standsIn(p, slowYear) &&
 				!(select && p.id in PLACE_STAGE) &&
 				!(nations && labels && stateletsOn && (stateletNames.has(p.name) || (p.korean != null && stateletNames.has(p.korean)))) &&
 				!(holy.length > 0 && HOLY_PAGES.has(p.id)) &&
@@ -1202,7 +1234,7 @@
 	/* —— the Military layer: the passes and the Western Wall; the Economic layer: the sea roads —— */
 	const passes = $derived.by(() => {
 		if (!military?.passes || beginning || select) return [];
-		return PASSES.filter((q) => year >= (q.from ?? -9999) && year <= (q.to ?? 9999)).map((q) => ({
+		return PASSES.filter((q) => slowYear >= (q.from ?? -9999) && slowYear <= (q.to ?? 9999)).map((q) => ({
 			...q,
 			pos: geoAt(q.at[0], q.at[1], fitWidth * 0.002),
 			title: [q.note, q.warned ? `Warned: ${q.warned}` : '', q.sure === 'approx' ? 'Where it stood is argued; this is the leading reading.' : ''].filter(Boolean).join('\n\n')
@@ -1233,7 +1265,7 @@
 	}
 	/** The wall stands from 631, when Yeongnyu ordered it, and falls with Goguryeo. */
 	const wall = $derived.by(() => {
-		if (!military?.walls || beginning || select || year < 631 || year > 668) return null;
+		if (!military?.walls || beginning || select || slowYear < 631 || slowYear > 668) return null;
 		void closeOn;
 		const pts = alongGround(WESTERN_WALL.line, fitWidth * 0.0016, false);
 		return { pts, label: pts[Math.floor(pts.length * 0.42)] };
@@ -1264,7 +1296,7 @@
 		if (!layersOn || !military?.forts) return [];
 		void closeOn;
 		setFishEye(fish);
-		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
+		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, slowYear) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
 			const geo = PLACE_GEO[p.id];
 			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
 			const [wx, wz] = toMapWorld(sx, sy);
@@ -1281,7 +1313,7 @@
 		if (!layersOn || !military?.lines) return [];
 		void closeOn;
 		setFishEye(fish);
-		return DEFENCE_LINES.filter((d) => year >= d.from && year <= d.to).map((d) => {
+		return DEFENCE_LINES.filter((d) => slowYear >= d.from && slowYear <= d.to).map((d) => {
 			const color = DEFENCE_COLOR[d.side];
 			/*
 			 * The line as the timeline has it: where its kingdom holds the ground, glass (lower over a range,
@@ -1289,7 +1321,7 @@
 			 * age, a gap: the breach shows as the line missing, with no sign to say so. A frontier line
 			 * (drawn: false) is not drawn at all; the border walls stand there, and only its forts show.
 			 */
-			const state = defenceStateAt(d, year);
+			const state = defenceStateAt(d, slowYear);
 			const runs: Vec3[][] = [];
 			const range: boolean[][] = [];
 			if (d.drawn !== false)
@@ -1310,7 +1342,7 @@
 			const at = held[Math.min(held.length - 1, Math.floor(held.length * (d.kind === 'ring' ? 0.25 : 0.5)))] ?? null;
 			/* each fort flies its holder's colour: a fort the enemy took is his */
 			const forts = (d.forts ?? []).map((f) => {
-				const holder = holderOfPoint(...project(f.at[0], f.at[1]), year);
+				const holder = holderOfPoint(...project(f.at[0], f.at[1]), slowYear);
 				const color = holder && holder !== d.side ? lineColor(holder) : DEFENCE_COLOR[d.side];
 				return { ...f, id: `${d.id}:${f.en}`, pos: geoAt(f.at[0], f.at[1], 0), color };
 			});
@@ -1334,7 +1366,7 @@
 	const fortSpots = $derived.by(() => {
 		if (!layersOn) return [];
 		setFishEye(fish);
-		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, year)).map((p) => {
+		return MARK_POOL.filter((p) => FORT_IDS.has(p.id) && standsIn(p, slowYear)).map((p) => {
 			const geo = PLACE_GEO[p.id];
 			return toMapWorld(...(geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y)));
 		});
@@ -1380,8 +1412,8 @@
 		setFishEye(fish);
 		const out: [number, number, number, number][] = [];
 		for (const d of DEFENCE_LINES) {
-			if (year < d.from || year > d.to) continue;
-			for (const st of defenceStateAt(d, year).stretches) {
+			if (slowYear < d.from || slowYear > d.to) continue;
+			for (const st of defenceStateAt(d, slowYear).stretches) {
 				const w = st.pts.map(([lon, lat]) => toMapWorld(...cosmosProject(lon, lat)));
 				for (let i = 0; i < w.length - 1; i++) out.push([w[i][0], w[i][1], w[i + 1][0], w[i + 1][1]]);
 			}
@@ -1451,7 +1483,7 @@
 	const peopleFigures = $derived.by(() => {
 		if (!layersOn || !population || beginning || select) return [];
 		setFishEye(fish);
-		const y = settled;
+		const y = settledYear(slowYear);
 		const holder = (lon: number, lat: number) => {
 			const [x, yy] = project(lon, lat);
 			const h = placeHolding(x, yy, y)?.polity;
@@ -1560,25 +1592,45 @@
 		const [wx, wz] = toMapWorld(sx, sy);
 		return [wx, untrack(() => standOn(wx, wz)), wz];
 	};
+	/** Dry land at a world point (the sheet's own metres above the sea). */
+	const landAt = (wx: number, wz: number): boolean => {
+		const f = field;
+		return f ? metresAt(f, ...fromMapWorld(wx, wz)) >= 4 : true;
+	};
+	/**
+	 * A sign that the crowding pushed onto the water walks back to the nearest dry ground (Heewon,
+	 * 2026-12-10: some iron sat in the sea). Rings outward from the point, twelve bearings each.
+	 */
+	function onLand(at: Vec3, step: number): Vec3 {
+		if (untrack(() => landAt(at[0], at[2]))) return at;
+		for (let k = 1; k <= 10; k++)
+			for (let j = 0; j < 12; j++) {
+				const t = (j / 12) * Math.PI * 2;
+				const wx = at[0] + Math.cos(t) * step * k;
+				const wz = at[2] + Math.sin(t) * step * k;
+				if (untrack(() => landAt(wx, wz))) return [wx, untrack(() => standOn(wx, wz)), wz];
+			}
+		return at;
+	}
 	const hubs = $derived.by(() => {
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return HUBS.filter((h) => year >= h.from && year <= h.to).map((h) => ({ ...h, at: clearOfHoly(clearOfSites(econAt(h.lon, h.lat), econSize * 1.4), econSize * 1.7), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
+		return HUBS.filter((h) => slowYear >= h.from && slowYear <= h.to).map((h) => ({ ...h, at: onLand(clearOfHoly(clearOfSites(econAt(h.lon, h.lat), econSize * 1.4), econSize * 1.7), econSize * 0.5), color: RESOURCE[h.kind].color, signature: isSignature(h) }));
 	});
 	/** Crafting hubs: the royal workshops the raw goods flow to. */
 	const crafts = $derived.by(() => {
 		if (!layersOn || !economic?.hubs) return [];
 		void closeOn;
 		setFishEye(fish);
-		return CRAFTS.filter((c) => year >= c.from && year <= c.to).map((c) => ({ ...c, at: clearOfSites(econAt(c.lon, c.lat), econSize * 1.4), color: PORT_SAIL[c.side] }));
+		return CRAFTS.filter((c) => slowYear >= c.from && slowYear <= c.to).map((c) => ({ ...c, at: clearOfSites(econAt(c.lon, c.lat), econSize * 1.4), color: PORT_SAIL[c.side] }));
 	});
 	/** The great farmlands, tinted on the ground with Resources on: Baekje's south-western plains above all. */
 	const farms = $derived.by(() => {
 		if (!layersOn || !economic?.hubs) return [];
 		setFishEye(fish);
 		const km = Math.abs(cosmosProject(127.5, 36)[1] - cosmosProject(127.5, 37)[1]) / 111;
-		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).flatMap((f) =>
+		return FARMLANDS.filter((f) => slowYear >= f.from && slowYear <= f.to).flatMap((f) =>
 			f.discs.map(([lon, lat, r], i) => {
 				const [wx, wz] = toMapWorld(...cosmosProject(lon, lat));
 				const [ex] = toMapWorld(...cosmosProject(lon, lat).map((v, j) => (j ? v : v + r * km)) as [number, number]);
@@ -1591,19 +1643,19 @@
 	 * stain round an ore outcrop, a pasture, a hemp field, a wood, drawn on the relief by MapAreas.
 	 */
 	const HUB_TINT = { iron: 'ore-iron', gold: 'ore-gold', bronze: 'ore-copper', horse: 'pasture', hemp: 'hempfield', clay: 'kilnground', stone: 'quarry', citrus: 'orchard', timber: 'woods', fur: 'tundra' } as const;
-	const HUB_REACH = { iron: 4.8, gold: 4.2, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
+	const HUB_REACH = { iron: 3.2, gold: 3.2, bronze: 1.05, horse: 1.9, hemp: 1.5, clay: 1.2, stone: 1.1, citrus: 1.4, timber: 2.3, fur: 1.2 } as const;
 	const hubAreas = $derived(hubs.map((h) => ({ key: `hubarea:${h.id}`, c: [h.at[0], h.at[2]] as [number, number], r: econSize * HUB_REACH[h.kind] * (h.signature ? 0.7 : 0.6) * 1.2, tint: HUB_TINT[h.kind] })));
 	/** Each farmland's name, on its first disc: a wheat-gold pill. */
 	const farmNames = $derived.by(() => {
 		if (!farms.length) return [];
 		setFishEye(fish);
-		return FARMLANDS.filter((f) => year >= f.from && year <= f.to).map((f) => ({ ...f, at: clearOfSites(econAt(f.discs[0][0], f.discs[0][1])) }));
+		return FARMLANDS.filter((f) => slowYear >= f.from && slowYear <= f.to).map((f) => ({ ...f, at: clearOfSites(econAt(f.discs[0][0], f.discs[0][1])) }));
 	});
 	const ports = $derived.by(() => {
 		if (!layersOn || !economic?.ports) return [];
 		void closeOn;
 		setFishEye(fish);
-		return PORTS.filter((p) => year >= p.from && year <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
+		return PORTS.filter((p) => slowYear >= p.from && slowYear <= p.to).map((p) => ({ ...p, at: econAt(p.lon, p.lat), color: PORT_SAIL[p.side] ?? '#d8d0c0' }));
 	});
 	const econSize = $derived(fitWidth * 0.032 * holdK);
 	/** The resources speak by the outcrop, field or wood they stand in; their names come only once the view is close. */
@@ -1748,7 +1800,7 @@
 		void closeOn;
 		/* each name at its own share of its road, so names on roads that share a sea do not stack */
 		const AT = [0.5, 0.7, 0.32, 0.6, 0.25, 0.42];
-		return TRADE_ROUTES.filter((r) => year >= r.from && year <= r.to).map((r, i) => {
+		return TRADE_ROUTES.filter((r) => slowYear >= r.from && slowYear <= r.to).map((r, i) => {
 			const pts = alongGround(r.line, fitWidth * 0.0012, true);
 			const at = r.at ?? AT[i % AT.length];
 			const color = ROUTE_TINT[r.side];
@@ -2104,10 +2156,10 @@
 	const tribes = $derived.by(() => {
 		setFishEye(fish);
 		if (!tribesOn) return [];
-		return tribesAt(year)
+		return tribesAt(slowYear)
 			.map((t) => {
 				/* the people's name walks with its camps; a kingdom's name stays put */
-				const [dl, dp] = peopleDrift(t.id, year, season);
+				const [dl, dp] = peopleDrift(t.id, slowYear, season);
 				if (!dl && !dp) return t;
 				const [x, y] = project(t.lon + dl, t.lat + dp);
 				return { ...t, x, y };
@@ -2120,8 +2172,8 @@
 	const camps = $derived.by(() => {
 		setFishEye(fish);
 		if (!campsOn) return [];
-		return steppeSpotsAt(year, season)
-			.filter((c) => (scope !== 'samhan' || inSheet(c.x, c.y)) && !holderOfPoint(c.x, c.y, year))
+		return steppeSpotsAt(slowYear, season)
+			.filter((c) => (scope !== 'samhan' || inSheet(c.x, c.y)) && !holderOfPoint(c.x, c.y, slowYear))
 			.map((c) => ({ ...c, at: lifted(c.x, c.y, fitWidth * 0.005) }));
 	});
 	/**
@@ -2134,8 +2186,8 @@
 		if (!nomadsOn) return [];
 		void closeOn;
 		setFishEye(fish);
-		return nomadCampsAt(year, season)
-			.filter((c) => !holderOfPoint(c.x, c.y, year))
+		return nomadCampsAt(slowYear, season)
+			.filter((c) => !holderOfPoint(c.x, c.y, slowYear))
 			.map((c) => {
 				const [fx, fy] = fishEye(c.x, c.y);
 				const [ax, az] = toMapWorld(fx, fy);
@@ -2160,6 +2212,18 @@
 		return districtsAt(settled)
 			.filter((t) => inSheet(t.x, t.y))
 			.map((t) => ({ ...t, at: lifted(t.x, t.y, fitWidth * 0.005) }));
+	});
+	/**
+	 * Each bu's key fortress (Heewon, 2026-12-10: "clearly indicate the key fortress of each one"): a small
+	 * castle chip in the bu's own red. The seats that are already the capital or a second capital (Pyongyang,
+	 * Gungnae) carry the city's own mark instead.
+	 */
+	const buSeats = $derived.by(() => {
+		setFishEye(fish);
+		if (!districtsOn) return [];
+		return buAt(settled)
+			.filter((b) => b.seat.en !== 'Pyongyang' && b.seat.en !== 'Gungnae' && inSheet(b.seat.x, b.seat.y))
+			.map((b) => ({ key: `${b.bu.id}:${b.seat.en}`, en: b.seat.en, ko: b.seat.ko, color: b.bu.color, reading: b.seat.sure === 'invention', at: lifted(b.seat.x, b.seat.y, fitWidth * 0.004) }));
 	});
 	/** In 3D the clans' seats float as plaques over their ground. */
 	const clanPlaques = $derived(
@@ -2303,13 +2367,13 @@
 {#if forestOn}
 	<MapForest woods={WOODS} {fish} {season} ground={minisGround} metres={forestMetres} size={forestSize} light={kit.palette.light} />
 {/if}
-<MapMinis active={minisOn && !modernOn} {year} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
+<MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
 	<BorderWalls walls={borderWalls} height={wallH} />
 {/if}
 {#if farms.length || hubAreas.length}
-	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} />
+	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} land={landAt} />
 {/if}
 {#if hubs.length || ports.length || crafts.length}
 	<MapEconomy {hubs} {ports} {crafts} size={econSize} ground={areaGround} hover={hoverKey} light={kit.palette.light} />
@@ -2500,9 +2564,20 @@
 
 {#each realms as r (r.key)}
 	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={labels && realmsOn && (!r.statelet || stateletsOn)}>
-		<span class={['realm', { small: r.minor, statelet: r.statelet }]} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
-			{#if r.flag}<img class="flag" src={r.flag} alt="" decoding="async" />{/if}
-			<span class="name">{ko ? r.korean || r.label : r.label}</span>
+		{@const nm = ko ? r.korean || r.label : r.label}
+		<span class={['realm', { small: r.minor, statelet: r.statelet, flagged: !!r.flag }]} style:--c={r.color} style:--ink={inkOn(r.color)} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
+			{#if r.statelet}
+				<!-- each Gaya statelet's round purple banner, waiting for its own device -->
+				<span class="gaya-flag" aria-hidden="true"></span>
+			{:else if r.flag}
+				<img class="flag" src={r.flag} alt="" decoding="async" />
+			{/if}
+			{#if r.statelet && !ko && / /.test(nm)}
+				<!-- "Great / Gaya": the statelet's word above the league's -->
+				<span class="name">{nm.slice(0, nm.lastIndexOf(' '))}<br />{nm.slice(nm.lastIndexOf(' ') + 1)}</span>
+			{:else}
+				<span class="name">{nm}</span>
+			{/if}
 		</span>
 	</KitLabel>
 {/each}
@@ -2534,6 +2609,13 @@
 {#if view3d && clanPlaques.length}
 	<ClanPlaques plaques={clanPlaques} size={fitWidth * 0.0085 * holdK} hover={hoverKey} />
 {/if}
+{#each buSeats as b (b.key)}
+	<KitLabel at={b.at} tone="note" size="xs" moveDelay={0} show={labels && districtsOn}>
+		<span class="bu-seat" style:--c={b.color} title={b.reading ? `${b.en}: the seat is a reading` : b.en}>
+			<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11V5h2V3h1.5v2h1V2h1v3h1V3H9v2h2v6H7V8.5a1 1 0 0 0-2 0V11Z" /></svg>{ko ? b.ko : b.en}
+		</span>
+	</KitLabel>
+{/each}
 {#each districts as t (t.id)}
 	<KitLabel at={t.at} tone="note" size="sm" moveDelay={0} show={labels && districtsOn && !(view3d && t.clan)}>
 		{#if t.clan}
@@ -2653,43 +2735,67 @@
 {/if}
 
 <style lang="scss">
+	/*
+	 * A nation's name (Heewon, 2026-12-10): smaller and quieter, set on its own colour, the banner itself
+	 * standing at the pill's head with no frame round it, larger than the letters.
+	 */
 	.realm {
 		display: inline-flex;
 		transition: translate 260ms ease;
 		align-items: center;
-		gap: 0.4em;
+		gap: 0;
 		font-family: var(--serif);
-		font-size: 1.2em;
+		font-size: 0.86em;
 		font-style: normal;
-		font-weight: 700;
-		letter-spacing: -0.03em;
+		font-weight: 650;
+		letter-spacing: 0.14em;
+		line-height: 1;
 		text-transform: uppercase;
 		white-space: nowrap;
-		color: #fff;
-		text-shadow: 0 1px 4px rgb(0 0 0 / 0.95), 0 0 2px rgb(0 0 0 / 0.8);
 		& .name {
-			opacity: 1;
+			padding: 0.34em 0.75em 0.32em 0.7em;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--c) 92%, #000 8%);
+			color: var(--ink);
+			box-shadow: 0 1px 5px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+			text-shadow: none;
+		}
+		&.flagged .name {
+			margin-left: -0.55em;
+			padding-left: 0.95em;
 		}
 		& .flag {
-			height: 0.85em;
-			aspect-ratio: 3 / 2;
-			border-radius: 1px;
-			box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.4), 0 1px 4px rgb(0 0 0 / 0.55);
+			position: relative;
+			z-index: 1;
+			height: 2.1em;
+			width: auto;
+			filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
 		}
 		&.small {
-			font-size: 0.9em;
-			font-weight: 600;
-			letter-spacing: -0.02em;
+			font-size: 0.74em;
+			letter-spacing: 0.1em;
 		}
-		/* a Gaya statelet: a nation's name, set smaller and spaced under the league's */
+		/* a Gaya statelet: its name in two lines on its purple, a round purple banner at its head */
 		&.statelet {
-			font-size: 0.72em;
-			font-weight: 600;
-			letter-spacing: 0.06em;
+			font-size: 0.62em;
+			letter-spacing: 0.1em;
+			& .name {
+				padding: 0.38em 0.8em 0.36em 1.05em;
+				margin-left: -0.7em;
+				border-radius: 0.9em;
+				line-height: 1.12;
+				text-align: center;
+			}
 		}
-		:global(html[data-theme='light']) & {
-			color: #1a140c;
-			text-shadow: 0 0 4px #fff, 0 1px 0 #fff;
+		& .gaya-flag {
+			position: relative;
+			z-index: 1;
+			width: 2.2em;
+			height: 2.2em;
+			flex: none;
+			border-radius: 50%;
+			background: radial-gradient(circle at 35% 30%, #c9a6ff 0 12%, #7c3aed 55%, #4c1d95 100%);
+			box-shadow: 0 0 0 0.14em #f3e8ff, 0 1px 4px rgb(0 0 0 / 0.5);
 		}
 	}
 
@@ -2781,6 +2887,26 @@
 	}
 
 	/* a kingdom's inner division: faint italic, under the realm names and the lords */
+	/* a bu's key fortress: a castle and its name in the bu's own red */
+	.bu-seat {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		padding: 0.16em 0.5em 0.16em 0.35em;
+		border-radius: 0.4em;
+		background: color-mix(in srgb, var(--c) 88%, #000);
+		color: #fff4ea;
+		font-size: 0.8em;
+		font-weight: 650;
+		letter-spacing: 0.03em;
+		white-space: nowrap;
+		box-shadow: 0 1px 4px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.2);
+		& svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
 	.district {
 		font-style: italic;
 		font-size: 0.82em;
@@ -2819,13 +2945,22 @@
 		}
 	}
 
+	/* an island: upright spaced small capitals in sea blue with a ripple under, unlike the land's italic names */
 	.island {
-		font-style: italic;
-		font-size: 0.9em;
-		letter-spacing: 0.04em;
+		display: inline-block;
+		padding-bottom: 0.15em;
+		font-family: var(--serif);
+		font-size: 0.82em;
+		font-variant: small-caps;
+		letter-spacing: 0.12em;
 		white-space: nowrap;
-		color: color-mix(in srgb, var(--fg) 70%, transparent);
-		text-shadow: 0 0 5px var(--bg), 0 0 2px var(--bg);
+		color: #9fd6ef;
+		background: radial-gradient(circle at 50% 100%, transparent 0.18em, currentColor 0.2em 0.26em, transparent 0.28em) 0 100% / 0.5em 0.3em repeat-x;
+		text-shadow: 0 0 4px #06121c, 0 1px 2px #06121c;
+		:global(html[data-theme='light']) & {
+			color: #1f5f86;
+			text-shadow: 0 0 4px #fff, 0 0 2px #fff;
+		}
 	}
 	/* a range or a plateau: spaced small capitals, like a cartographer's name for the land itself */
 	.landform {

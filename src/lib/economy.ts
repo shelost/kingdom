@@ -119,33 +119,7 @@ export const HUBS: Hub[] = [
 		sure: 'story',
 		note: 'Silla’s gold, the stuff of its crowns and belts, so plentiful that Japanese and Arab writers later called it the land of gold (RECORD for the fame: the Nihon shoki’s “land of gold and silver”, Ibn Khordadbeh). Where it was got is not recorded; the sign stands on the upper Hyeongsan and Nakdong streams where placer gold runs (INVENTION as a place).'
 	},
-	{
-		id: 'yaro_iron',
-		kind: 'iron',
-		en: 'Yaro iron',
-		ko: '야로 철',
-		lon: 128.18,
-		lat: 35.67,
-		side: 'gaya',
-		from: 300,
-		to: 935,
-		sure: 'approx',
-		note: 'Daegaya’s iron at Yaro (Hapcheon), whose ore later books still name; Silla kept it working after 562. The furnaces of this age are a reading.'
-	},
 	/* —— Gaya's iron country (Heewon, 2026-12-10: more iron mountains and ore in the Gaya areas). The Gaya leagues were built on iron; the places below are the iron of each league's ground, set on the known mining districts. Where a mine's exact face is not recorded, the point is a reading. —— */
-	{
-		id: 'haman_iron',
-		kind: 'iron',
-		en: 'Ara Gaya ironworks',
-		ko: '아라가야 철',
-		lon: 128.41,
-		lat: 35.27,
-		side: 'gaya',
-		from: 100,
-		to: 935,
-		sure: 'approx',
-		note: 'Ara Gaya at Haman, whose tombs hold iron armour, ingots and horse gear in great number (archaeology); its smelting ground is placed in the hills behind the town.'
-	},
 	/* Silla's gold (Heewon, 2026-12-10: the biggest gold sites in Silla). Silla's gold was mostly washed, not mined: the gold of its crowns and belts is thought to be placer gold from the streams about Gyeongju (a Korean archaeological finding reported in 2014). The three places below are those washings, on the Hyeongsan above the city and the Namcheon below it; the exact streams are a reading. */
 	{
 		id: 'hyeongsan_gold',

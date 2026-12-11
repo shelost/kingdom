@@ -800,7 +800,7 @@
 					</div>
 				{/if}
 				<div class="years" class:before={beginning}>
-					<BorderTimeline bind:year pill />
+					<BorderTimeline bind:year pill keys />
 				</div>
 			</div>
 			{#if picked}

@@ -147,47 +147,50 @@ const IRON = '#59616b';
 const RUST = '#93502e';
 
 function iron(): Feature {
+	/*
+	 * One iron mine, the same everywhere, built like a toy in a town-builder game (Heewon, 2026-12-10:
+	 * "standardize them like a video game", after Trade Nations): a big rounded slate mound, chunky
+	 * six-sided ore crystals of blued steel breaking out of it, a timbered mine mouth, and a neat
+	 * three-two-one stack of large ingots at its foot. Few pieces, each big, so it reads at a glance.
+	 */
 	const rocks: THREE.BufferGeometry[] = [];
 	const metal: THREE.BufferGeometry[] = [];
 	const soft: THREE.BufferGeometry[] = [];
-	/* the ore outcrop: dark, heavy rock, rust in its seams, bright steel flecks */
-	const cluster: [number, number, number, number][] = [
-		[-0.18, 0.06, 0.52, 3],
-		[0.26, -0.16, 0.44, 7],
-		[0.02, 0.34, 0.36, 11],
-		[-0.5, -0.22, 0.3, 13],
-		[0.56, 0.24, 0.28, 17],
-		[0.0, -0.46, 0.26, 19]
+	const mound: [number, number, number, number][] = [
+		[-0.12, -0.05, 0.62, 3],
+		[0.42, -0.2, 0.42, 7],
+		[-0.5, 0.18, 0.38, 11]
 	];
-	for (const [x, z, r, s] of cluster) rocks.push(rock(r, x, z, s, IRON, RUST, { veined: 0.35, squash: 0.8, y: r * 0.3 }));
-	/*
-	 * Giant iron bars stuck in the ground (Heewon, 2026-12-10: exaggerate so we can literally see giant
-	 * iron bars): a ring of tall, thick bars driven into the rock at every lean, a few near upright like
-	 * stakes, each bright steel with a lit edge. Far larger than the ore and the smiths, so the sign reads
-	 * from far off. Every iron site uses this one model, so they read as one family.
-	 */
+	for (const [x, z, r, sd] of mound) rocks.push(rock(r, x, z, sd, '#6d7680', '#8a96a2', { veined: 0.15, squash: 0.68, y: r * 0.22, lift: 0.5 }));
+	/* the ore: chunky hexagonal crystals of blued steel, a light top face on each */
 	const rnd = rng(41);
-	const heart = new THREE.Vector3(0, 0.2, 0);
-	for (let i = 0; i < 16; i++) {
-		const a = (i / 16) * Math.PI * 2 + rnd() * 0.4;
-		const stake = i % 4 === 0;
-		const tilt = stake ? 0.06 + rnd() * 0.12 : 0.32 + rnd() * 0.8;
-		const dir = new THREE.Vector3(Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a));
-		const len = stake ? 1.5 + rnd() * 0.7 : 0.95 + rnd() * 0.6;
-		const ring = stake ? 0.34 + rnd() * 0.12 : 0.1 + rnd() * 0.12;
-		const from = heart.clone().add(new THREE.Vector3(Math.cos(a) * ring, 0, Math.sin(a) * ring));
-		/* thin bars, as drawn iron is (Heewon, 2026-12-10), dark blued steel with a bright edge */
-		const thick = stake ? 0.085 : 0.055 + rnd() * 0.03;
-		metal.push(bar(len, thick, thick * 0.9, from, dir, mixHex('#5d6772', '#aab5c0', rnd() * 0.6), rnd() * 3));
+	const crystals: [number, number, number, number, number][] = [
+		[0.0, 0.0, 0.62, 0.15, 0.0],
+		[0.2, 0.12, 0.46, 0.12, 0.5],
+		[-0.22, 0.1, 0.42, 0.11, -0.45],
+		[0.36, -0.16, 0.36, 0.1, 0.7],
+		[-0.06, -0.26, 0.34, 0.1, -0.2]
+	];
+	for (const [x, z, len, w, lean] of crystals) {
+		const g = new THREE.CylinderGeometry(w * 0.7, w, len, 6, 1);
+		g.translate(0, len / 2, 0);
+		g.rotateZ(lean * 0.6);
+		g.rotateX(lean * 0.3);
+		g.rotateY(rnd() * 6.28);
+		g.translate(x, 0.28, z);
+		metal.push(faceted(g, (_nx, ny) => (ny > 0.6 ? col('#c6d2de') : col(mixHex('#3f4c5a', '#6c7c8c', rnd())))));
 	}
-	/* a neat stack of ingots at the foot (cheoljeong), crossed course on course */
-	for (let k = 0; k < 3; k++)
-		for (const o of k === 2 ? [0] : [-0.14, 0.14]) {
-			const horiz = k % 2 === 0;
-			metal.push(ingot(horiz ? 0.1 : o + 0.1, 0.0 + k * 0.1, horiz ? o + 0.82 : 0.82, horiz ? 0 : Math.PI / 2, k === 2 ? '#b9c3cd' : '#7e8994'));
-		}
-	/* two smiths' hands at it, in hemp white */
-	soft.push(...folk(-0.55, 0.62, '#efe9dc', 0.4, 1.1), ...folk(0.62, 0.52, '#d8cfbd', -0.3, 1.0));
+	/* the mine mouth: two timber posts and a lintel round a dark opening, on the mound's near side */
+	const mouth: [number, number, number] = [-0.42, 0.0, 0.42];
+	soft.push(painted(put(new THREE.BoxGeometry(0.26, 0.26, 0.06), mouth[0], 0.13, mouth[2] + 0.02), '#1b1712'));
+	for (const dx of [-0.16, 0.16]) soft.push(painted(put(new THREE.BoxGeometry(0.06, 0.34, 0.06), mouth[0] + dx, 0.17, mouth[2] + 0.06), '#8a5a32'));
+	soft.push(painted(put(new THREE.BoxGeometry(0.42, 0.07, 0.08), mouth[0], 0.36, mouth[2] + 0.06), '#a06a3a'));
+	/* the ingot stack, 3, 2, 1, big and bright */
+	let level = 0;
+	for (const n of [3, 2, 1]) {
+		for (let i = 0; i < n; i++) metal.push(ingot(0.42 + (i - (n - 1) / 2) * 0.3, level * 0.12, 0.62, 0, level === 2 ? '#d4dde6' : '#9eabb8', 0.27, 0.3, 0.12));
+		level++;
+	}
 	return { rock: merged(rocks), metal: merged(metal), soft: merged(soft), sparks: [] };
 }
 

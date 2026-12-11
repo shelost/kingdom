@@ -42,7 +42,25 @@
 		});
 	}
 
-	let { year = $bindable(), pill = false }: { year: number; pill?: boolean } = $props();
+	let {
+		year = $bindable(),
+		pill = false,
+		keys = false
+	}: {
+		year: number;
+		pill?: boolean;
+		/** The left and right arrow keys step the year anywhere on the page (the map), not only on the knob. */
+		keys?: boolean;
+	} = $props();
+
+	/** A key typed into a field, or one a focused control already handled, is not the timeline's. */
+	function pageKey(e: KeyboardEvent) {
+		if (!keys || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		const t = e.target as HTMLElement | null;
+		if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+		nudge(e);
+	}
 
 	/* The whole span in about 30 seconds. */
 	const player = new YearPlayer(
@@ -276,6 +294,8 @@
 
 	onDestroy(stop);
 </script>
+
+<svelte:window onkeydown={pageKey} />
 
 <div class={['timeline', { pill, dragging }]}>
 	<div class="body">

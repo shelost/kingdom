@@ -14,7 +14,8 @@
 		areas,
 		strips = [],
 		ground,
-		up
+		up,
+		land = null
 	}: {
 		/** Each area's centre on the world plane, radius in world units, and tint. */
 		areas: { key: string; c: [number, number]; r: number; tint: Tint }[];
@@ -24,6 +25,8 @@
 		ground: (wx: number, wz: number) => number;
 		/** How far over the ground the disc floats, against flicker. */
 		up: number;
+		/** Dry land at a world x, z: where given, a disc fades out over the sea (a mine or a field never lies on water). */
+		land?: ((wx: number, wz: number) => boolean) | null;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -63,12 +66,15 @@
 				attribute float rr;
 				attribute vec2 flat2;
 				attribute float sd;
+				attribute float dry;
+				varying float vDry;
 				varying float vR;
 				varying vec2 vFlat;
 				varying float vSeed;
 				varying vec3 vW;
 				void main() {
 					vW = position;
+					vDry = dry;
 					vR = rr;
 					vSeed = sd;
 					vFlat = flat2;
@@ -83,6 +89,7 @@
 				uniform float plots;
 				uniform float metal;
 				varying vec3 vW;
+				varying float vDry;
 				varying float vSeed;
 				varying float vR;
 				varying vec2 vFlat;
@@ -107,16 +114,20 @@
 					float op = alpha * (body * (0.75 + 0.25 * h) + edge * 0.6);
 					vec3 tint = mix(color, color * 0.55, h * 0.6);
 					if (plots > 0.5) {
-						/* a patchwork of paddies and dry fields: plots of green, young rice, ripe gold and wet teal, ridged, ploughed in rows */
+						/*
+						 * Big, bright fields, as a town-builder game draws them (Heewon, 2026-12-10: like Trade Nations,
+						 * the details larger and less minute): a few large plots of ripe wheat, green barley, young rice
+						 * and paddy water, each ploughed in bold rows, parted by light dirt tracks.
+						 */
 						float ang = vSeed * 0.5;
-						vec2 p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * vFlat * 6.5;
+						vec2 p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * vFlat * 3.2;
 						vec2 id = floor(p);
 						vec2 f = fract(p);
 						float hh = hash(id + floor(vSeed * 13.0));
-						vec3 pc = hh < 0.3 ? vec3(0.30, 0.50, 0.17) : hh < 0.55 ? vec3(0.46, 0.62, 0.20) : hh < 0.78 ? vec3(0.64, 0.58, 0.18) : vec3(0.20, 0.42, 0.34);
-						float rows = 0.88 + 0.12 * sin((hh < 0.5 ? f.x : f.y) * 40.0);
-						float ridge = max(max(step(f.x, 0.07), step(0.93, f.x)), max(step(f.y, 0.07), step(0.93, f.y)));
-						tint = mix(pc * rows, vec3(0.20, 0.27, 0.12), ridge * 0.8);
+						vec3 pc = hh < 0.28 ? vec3(0.94, 0.76, 0.28) : hh < 0.52 ? vec3(0.44, 0.72, 0.24) : hh < 0.74 ? vec3(0.66, 0.84, 0.34) : hh < 0.9 ? vec3(0.26, 0.56, 0.24) : vec3(0.36, 0.66, 0.62);
+						float rows = 0.84 + 0.16 * step(0.5, fract((hh < 0.5 ? f.x : f.y) * 7.0));
+						float track = max(max(step(f.x, 0.06), step(0.94, f.x)), max(step(f.y, 0.06), step(0.94, f.y)));
+						tint = mix(pc * rows, vec3(0.78, 0.64, 0.42), track);
 					}
 					if (metal > 0.5) {
 						/* a metallic coat, smooth and not blocky: a bumpy cast surface (noise at three scales), its normal from the bumps, a brushed grain across it, and a hot highlight where the light and the eye line up */
@@ -137,6 +148,8 @@
 						/* rust seams in the iron */
 						if (metal < 1.5) tint = mix(tint, vec3(0.52, 0.27, 0.14), smoothstep(0.66, 0.9, vnoise(p * 7.0 + 3.1)) * 0.5);
 					}
+					op *= smoothstep(0.35, 0.75, vDry);
+					if (op < 0.004) discard;
 					gl_FragColor = vec4(tint, op);
 				}
 			`,
@@ -157,6 +170,8 @@
 			const pos = new Float32Array(n * 3);
 			const rr = new Float32Array(n);
 			const flat = new Float32Array(n * 2);
+			const dry = new Float32Array(n).fill(1);
+			const wet = a.tint === 'ford' || a.tint === 'shore' || !land;
 			for (let i = 0; i <= RINGS; i++) {
 				const f = i / RINGS;
 				for (let j = 0; j < SEGS; j++) {
@@ -166,6 +181,7 @@
 					const v = i * SEGS + j;
 					pos.set([x, ground(x, z) + up, z], v * 3);
 					rr[v] = f;
+					if (!wet && !land!(x, z)) dry[v] = 0;
 					flat.set([Math.cos(t) * f, Math.sin(t) * f], v * 2);
 				}
 			}
@@ -182,6 +198,7 @@
 			g.setAttribute('position', new BufferAttribute(pos, 3));
 			g.setAttribute('rr', new BufferAttribute(rr, 1));
 			g.setAttribute('flat2', new BufferAttribute(flat, 2));
+			g.setAttribute('dry', new BufferAttribute(dry, 1));
 			/* each disc its own uneven rim */
 			const sd = [...a.key].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7) / 9973 * 6.283;
 			g.setAttribute('sd', new BufferAttribute(new Float32Array(n).fill(sd), 1));

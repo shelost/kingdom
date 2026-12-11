@@ -41,11 +41,6 @@ export interface District {
 export const DISTRICTS: District[] = [
 	// Goguryeo: five commanderies, one for each of the five bu (五部) and the old lineage that held it. Late Goguryeo:
 	// Pyongyang is the capital from 427, and Gungnae and Hanseong are its second capitals (the Three Capitals, Book of Sui).
-	{ id: 'gg-nae', polity: 'goguryeo', ko: '내부 · 계루부', en: 'Inner Commandery', hanja: '內部', lon: 125.9, lat: 39.35, km: 150, until: 668, sure: 'approx', note: 'The royal Gyeru lineage’s bu, also called the Yellow or Central bu. After Jangsu moved the court to Pyongyang in 427 (record), it is the capital’s own ground: the palace quarter and the Daedong basin round Pyongyang.' },
-	{ id: 'gg-buk', polity: 'goguryeo', ko: '북부 · 절노부', en: 'Northern Commandery', hanja: '北部', lon: 126.3, lat: 42.2, km: 260, until: 668, sure: 'approx', note: 'The queens’ lineage. Placed on the old Yalu heartland: Gungnae, the capital until 427 and after it a second capital, with Hwando behind it, up toward the Buyeo fortress.' },
-	{ id: 'gg-seo', polity: 'goguryeo', ko: '서부 · 소노부', en: 'Western Commandery', hanja: '西部', lon: 123.3, lat: 41.4, km: 230, until: 668, sure: 'approx', note: 'The old royal line before the Gyeru. Placed on the Liao frontier: Yodong and Ansi, the fortresses that face China.' },
-	{ id: 'gg-dong', polity: 'goguryeo', ko: '동부 · 순노부', en: 'Eastern Commandery', hanja: '東部', lon: 129.5, lat: 41.9, km: 240, until: 668, sure: 'approx', note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed on Chaekseong (柵城, by Hunchun) and the old Okjeo coast: the East Sea and the Malgal frontier.' },
-	{ id: 'gg-nam', polity: 'goguryeo', ko: '남부 · 관노부', en: 'Southern Commandery', hanja: '南部', lon: 126.05, lat: 38.3, km: 170, until: 668, sure: 'approx', note: 'Placed on Goguryeo’s own Hanseong (漢城, Jaeryeong in Hwanghae, not Baekje’s Hanseong at Seoul), the third of the Three Capitals. It held the Han basin until Silla took it in 553, then the march behind the Yesong and the Imjin, the shield in front of Pyongyang.' },
 
 	// Baekje: the great clans’ home seats (small), and the king’s governors over the south (wide)
 	{ id: 'bj-sa', polity: 'baekje', ko: '사택', en: 'Satek', hanja: '沙宅', lon: 126.9, lat: 36.27, km: 22, until: 660, sure: 'record', note: 'House Satek held the ground round the capital itself after the move to Sabi in 538. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).', clan: 'clan-satek' },
@@ -91,18 +86,147 @@ const seeds = DISTRICTS.map((d) => {
 const live = (year: number) => year >= STORY_SPAN.from - 10 && year <= STORY_SPAN.to;
 
 /** The divisions standing in `year`, only in the story's years. */
-/** The colours of the five directions, one for each bu of Goguryeo (the Inner yellow, North black, East blue, West white, South red). */
-const BU_COLOR: Record<string, string> = { 'gg-nae': '#d9b53a', 'gg-buk': '#34363f', 'gg-dong': '#3a78b8', 'gg-seo': '#ece6d6', 'gg-nam': '#c0453a' };
 
-/** Grounds Silla grew into, tinted inside Silla: the Gaya lands from 532, the Han basin from 553. A reading. */
+/**
+ * Grounds Silla grew into, tinted inside Silla (Heewon, 2026-12-10): the Gaya lands from 532 in a blue with purple in it (Gaya's
+ * own colour through Silla's), the Han basin Jinheung took from 551–553 (the middle strip of the peninsula he broke the
+ * alliance with Baekje for) in a blue with green in it. A reading.
+ */
 const SILLA_ZONES: { id: string; from: number; color: string; ring: [number, number][] }[] = [
-	{ id: 'gaya', from: 532, color: '#b8742c', ring: [[128.0, 35.0], [128.55, 34.9], [129.1, 35.1], [129.1, 35.5], [128.85, 35.8], [128.4, 36.05], [127.95, 36.0], [127.7, 35.6]] },
-	{ id: 'han', from: 553, color: '#3a8fc0', ring: [[126.6, 37.0], [127.5, 36.9], [128.05, 37.3], [127.9, 37.95], [127.3, 38.05], [126.7, 37.8]] }
+	{ id: 'gaya', from: 532, color: '#6656d8', ring: [[128.0, 35.0], [128.55, 34.9], [129.1, 35.1], [129.1, 35.5], [128.85, 35.8], [128.4, 36.05], [127.95, 36.0], [127.7, 35.6]] },
+	{ id: 'han', from: 551, color: '#22a59a', ring: [[126.5, 37.0], [127.4, 36.85], [128.0, 36.85], [128.6, 37.05], [128.55, 37.55], [128.1, 38.0], [127.3, 38.1], [126.6, 37.85]] }
 ];
 
+
+type LL = [number, number];
+
+/** One of Goguryeo's five bu over a span of years: its seat, where its name stands, and its ground. */
+interface BuPhase {
+	from: number;
+	to: number;
+	seat: { en: string; ko: string; lon: number; lat: number; sure: DistrictSure };
+	label: LL;
+	ring: LL[];
+}
+interface Bu {
+	id: 'gg-nae' | 'gg-buk' | 'gg-dong' | 'gg-seo' | 'gg-nam';
+	color: string;
+	/** the old lineage's name (the five nabu, 那部, before the bu took the names of the directions) */
+	tribe: { en: string; ko: string; hanja: string };
+	/** the directional name, from about 180 */
+	dir: { en: string; ko: string; hanja: string };
+	note: string;
+	phases: BuPhase[];
+}
+
+/*
+ * Shared corners, so the five grounds meet along one line and never gap or overlap. Lines follow the land:
+ * the Yalu, the Liaodong (Qian) hills, the Nangnim range and Paektu, the Myeolak hills south of the Taedong.
+ * Early (to 426) the court sits at Gungnae and the Inner bu is the Yalu's middle basin round it; from 427
+ * the court is at Pyongyang and the Inner bu is the Taedong basin.
+ */
+const A1: LL = [125.6, 41.9], A2: LL = [126.6, 41.9], A3: LL = [126.6, 40.95], A4: LL = [125.6, 40.95];
+const YALU_MOUTH: LL = [124.5, 40.15], YALU_SUPUNG: LL = [125.3, 40.65], YALU_JIAN: LL = [126.2, 41.05], YALU_UPPER: LL = [127.2, 41.45], PAEKTU: LL = [128.1, 41.95];
+const NANGNIM_N: LL = [127.25, 40.6], NANGNIM_S: LL = [127.15, 39.7], WONSAN: LL = [127.4, 39.15];
+const TAEDONG_SEA: LL = [124.8, 38.7], MYEOLAK: LL = [126.3, 38.75], MYEOLAK_E: LL = [127.0, 39.0];
+const QIAN_S: LL = [124.6, 40.9], QIAN_M: LL = [124.9, 41.7], QIAN_N: LL = [124.4, 42.5], QIAN_FAR: LL = [124.0, 43.5];
+const CHANGBAI_N: LL = [128.6, 42.8], ZHANGGUANGCAI: LL = [128.4, 44.0], ZHANGGUANGCAI_N: LL = [128.8, 45.5];
+const WEST_SEA: LL = [124.3, 39.6];
+
+/** Goguryeo's five bu (五部) as five grounds. RECORD: the five lineages and the bu; INVENTION: every line between them. */
+export const BU: Bu[] = [
+	{
+		id: 'gg-nae',
+		color: '#8a1218',
+		tribe: { en: 'Gyeru Bu', ko: '계루부', hanja: '桂婁部' },
+		dir: { en: 'Inner Commandery', ko: '내부', hanja: '內部' },
+		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, the Taedong basin round Pyongyang after Jangsu moved south in 427 (record).',
+		phases: [
+			{ from: 53, to: 426, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.1, 41.5], ring: [A1, A2, A3, A4] },
+			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [WEST_SEA, YALU_MOUTH, YALU_SUPUNG, YALU_JIAN, YALU_UPPER, NANGNIM_N, NANGNIM_S, MYEOLAK_E, MYEOLAK, TAEDONG_SEA, [123.8, 38.9]] }
+		]
+	},
+	{
+		id: 'gg-seo',
+		color: '#e0717c',
+		tribe: { en: 'Sono Bu', ko: '소노부', hanja: '消奴部' },
+		dir: { en: 'Western Commandery', ko: '서부', hanja: '西部' },
+		note: 'The old royal line before the Gyeru (Sanguo zhi), placed on the Hun river round Holbon, the first capital, and from 404, when Gwanggaeto took Liaodong, out to the Liao: Yodong and Ansi, the fortresses that face China.',
+		phases: [
+			{ from: 53, to: 403, seat: { en: 'Holbon', ko: '홀본', lon: 125.42, lat: 41.32, sure: 'approx' }, label: [124.9, 41.6], ring: [[116, 47], [125.0, 47], [125.0, 42.4], A1, A4, [124.6, 40.3], WEST_SEA, [116, 37]] },
+			{ from: 404, to: 668, seat: { en: 'Yodong', ko: '요동성', lon: 123.17, lat: 41.27, sure: 'record' }, label: [123.0, 40.85], ring: [[116, 37], [116, 47], [124.0, 47], QIAN_FAR, QIAN_N, QIAN_M, QIAN_S, YALU_MOUTH, WEST_SEA] }
+		]
+	},
+	{
+		id: 'gg-buk',
+		color: '#4e0c18',
+		tribe: { en: 'Jeollo Bu', ko: '절노부', hanja: '絶奴部' },
+		dir: { en: 'Northern Commandery', ko: '북부', hanja: '北部' },
+		note: 'The queens’ lineage (Sanguo zhi: the kings took their wives from the Jeollo). Placed north of the Yalu: Sinseong guarding the Hun valley while the court sat at Gungnae, then Gungnae itself, the old capital and a second capital, with the Buyeo plain behind it after 494.',
+		phases: [
+			{ from: 53, to: 426, seat: { en: 'Sinseong', ko: '신성', lon: 123.9, lat: 41.9, sure: 'approx' }, label: [126.2, 42.7], ring: [[125.0, 47], [128.8, 47], [127.6, 43.5], A2, A1, [125.0, 42.4]] },
+			{ from: 427, to: 668, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.0, 42.55], ring: [QIAN_S, QIAN_M, QIAN_N, QIAN_FAR, [124.0, 47], [129.2, 47], ZHANGGUANGCAI_N, ZHANGGUANGCAI, CHANGBAI_N, PAEKTU, YALU_UPPER, YALU_JIAN, YALU_SUPUNG, YALU_MOUTH] }
+		]
+	},
+	{
+		id: 'gg-dong',
+		color: '#d4472a',
+		tribe: { en: 'Sunno Bu', ko: '순노부', hanja: '順奴部' },
+		dir: { en: 'Eastern Commandery', ko: '동부', hanja: '東部' },
+		note: 'The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed east of the Nangnim range and Paektu: the old Okjeo coast and the Tumen, seated on Chaekseong (柵城, by Hunchun), which Taejo visited in 98 (record).',
+		phases: [
+			{ from: 53, to: 426, seat: { en: 'Chaekseong', ko: '책성', lon: 130.37, lat: 42.87, sure: 'approx' }, label: [129.3, 42.0], ring: [A2, [127.6, 43.5], [128.8, 47], [135, 47], [135, 38.5], [128.0, 38.6], [127.4, 40.4], A3] },
+			{ from: 427, to: 668, seat: { en: 'Chaekseong', ko: '책성', lon: 130.37, lat: 42.87, sure: 'approx' }, label: [129.5, 42.1], ring: [PAEKTU, CHANGBAI_N, ZHANGGUANGCAI, ZHANGGUANGCAI_N, [129.2, 47], [135, 47], [135, 38.5], [128.0, 38.6], WONSAN, NANGNIM_S, NANGNIM_N, YALU_UPPER] }
+		]
+	},
+	{
+		id: 'gg-nam',
+		color: '#b81e30',
+		tribe: { en: 'Gwanno Bu', ko: '관노부', hanja: '灌奴部' },
+		dir: { en: 'Southern Commandery', ko: '남부', hanja: '南部' },
+		note: 'Placed south of the Yalu: the Jagang hills while the court sat at Gungnae, the old Lelang ground round Pyongyang once Micheon took it in 313, and after 427 Hwanghae, seated on Goguryeo’s own Hanseong (漢城, Jaeryeong, not Baekje’s at Seoul), the third of the Three Capitals. It held the Han basin from 475 until 551–553.',
+		phases: [
+			{ from: 53, to: 312, seat: { en: 'Ganggye (reading)', ko: '강계', lon: 126.6, lat: 40.97, sure: 'invention' }, label: [126.2, 40.5], ring: [WEST_SEA, [124.6, 40.3], A4, A3, [127.4, 40.4], [128.0, 38.6], [131, 35.0], [124, 35.0], [123.5, 38.5]] },
+			{ from: 313, to: 426, seat: { en: 'Pyongyang', ko: '평양', lon: 125.75, lat: 39.02, sure: 'approx' }, label: [125.9, 39.5], ring: [WEST_SEA, [124.6, 40.3], A4, A3, [127.4, 40.4], [128.0, 38.6], [131, 35.0], [124, 35.0], [123.5, 38.5]] },
+			{ from: 427, to: 668, seat: { en: 'Hanseong', ko: '한성', lon: 125.55, lat: 38.4, sure: 'approx' }, label: [126.4, 38.25], ring: [[123.8, 38.9], TAEDONG_SEA, MYEOLAK, MYEOLAK_E, NANGNIM_S, WONSAN, [128.0, 38.6], [131, 35.0], [124, 35.0]] }
+		]
+	}
+];
+
+/** The bu took the names of the directions about Gogukcheon's reign (the annals use them from the 180s). */
+const BU_DIRECTIONAL = 180;
+
+/** Goguryeo's five bu standing in `year`: each with its seat, its label's place and its ground (flat sheet units). */
+export function buAt(year: number) {
+	const out: { bu: Bu; phase: BuPhase; name: { en: string; ko: string; hanja: string }; seat: BuPhase['seat'] & { x: number; y: number }; x: number; y: number; ring: [number, number][] }[] = [];
+	for (const bu of BU) {
+		const phase = bu.phases.find((ph) => year >= ph.from && year <= ph.to);
+		if (!phase) continue;
+		const [x, y] = project(...phase.label);
+		const [sx, sy] = project(phase.seat.lon, phase.seat.lat);
+		out.push({ bu, phase, name: year < BU_DIRECTIONAL ? bu.tribe : bu.dir, seat: { ...phase.seat, x: sx, y: sy }, x, y, ring: phase.ring.map(([lo, la]) => project(lo, la)) });
+	}
+	return out;
+}
+
 export function districtsAt(year: number): (District & { x: number; y: number })[] {
-	if (!live(year)) return [];
-	return seeds.filter(({ d }) => year <= d.until).map(({ d, x, y }) => ({ ...d, x, y }));
+	const bus = buAt(year).map(({ bu, phase, name, x, y }) => ({
+		id: bu.id,
+		polity: 'goguryeo' as const,
+		ko: name.ko,
+		en: name.en,
+		hanja: name.hanja,
+		lon: phase.label[0],
+		lat: phase.label[1],
+		km: 0,
+		until: phase.to,
+		sure: 'approx' as DistrictSure,
+		note: `${bu.note} Seat: ${phase.seat.en}${phase.seat.sure === 'invention' ? ' (a reading)' : ''}. The lines between the bu are the chronicle's, drawn along rivers and ranges.`,
+		x,
+		y
+	}));
+	if (!live(year)) return bus;
+	return [...bus, ...seeds.filter(({ d }) => year <= d.until).map(({ d, x, y }) => ({ ...d, x, y }))];
 }
 
 /**
@@ -129,7 +253,7 @@ function warpedRing(pts: [number, number][]): Path2D {
 }
 
 export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Holding[], year: number, path: (d: string) => Path2D, light: boolean): void {
-	if (!live(year)) return;
+	if (year < BU[0].phases[0].from) return;
 	const land = new Map<string, Path2D>();
 	BORDER_SITES.forEach((site, i) => {
 		const p = holdings[i]?.polity;
@@ -139,55 +263,27 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 		all.addPath(path(site.d));
 	});
 	/*
-	 * Goguryeo's five bu as real zones (Heewon, 2026-12-10: "the actual jurisdictions of the five
-	 * commanderies"): the land split into the cells nearest each bu's seat, each tinted in its bu's colour
-	 * of the five directions (the Inner yellow, the North black, the East blue, the West white, the South
-	 * red) and edged with a thin line. The cells are a reading: the record names the five bu and their
-	 * lineages, not their borders.
+	 * Goguryeo's five bu as five grounds in five reds (Heewon, 2026-12-10: "all shades of red with the central
+	 * commandery in the center"), each line along a river or a range, from Taejo's day (53) to the fall. Each
+	 * ground is clipped to the land Goguryeo holds that year, so a bu whose ground is lost (the West before
+	 * Liaodong is won in 404) shrinks to what is left.
 	 */
-	const bu = seeds.filter(({ d }) => d.polity === 'goguryeo' && !d.clan && year <= d.until);
 	const goguryeoLand = land.get('goguryeo');
-	if (goguryeoLand && bu.length > 1) {
-		/* the cells run out to a frame round the peninsula (not to infinity), so the lens can bend them */
-		const BIG = 900;
-		bu.forEach((me, i) => {
-			let poly: [number, number][] = [[me.x - BIG, me.y - BIG], [me.x + BIG, me.y - BIG], [me.x + BIG, me.y + BIG], [me.x - BIG, me.y + BIG]];
-			for (const other of bu) {
-				if (other === me) continue;
-				/* the half-plane nearer to me than to the other seat */
-				const mx = (me.x + other.x) / 2;
-				const my = (me.y + other.y) / 2;
-				const nx = other.x - me.x;
-				const ny = other.y - me.y;
-				const side = (p: [number, number]) => (p[0] - mx) * nx + (p[1] - my) * ny;
-				const out: [number, number][] = [];
-				poly.forEach((a, k) => {
-					const b = poly[(k + 1) % poly.length];
-					const sa = side(a);
-					const sb = side(b);
-					if (sa <= 0) out.push(a);
-					if (sa <= 0 !== sb <= 0) {
-						const t = sa / (sa - sb);
-						out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
-					}
-				});
-				poly = out;
-				if (!poly.length) break;
-			}
-			if (poly.length < 3) return;
-			const cell = warpedRing(poly);
+	if (goguryeoLand) {
+		for (const { bu, ring } of buAt(year)) {
+			const cell = warpedRing(ring);
 			ctx.save();
 			ctx.clip(goguryeoLand);
-			ctx.globalAlpha = light ? 0.62 : 0.55;
-			ctx.fillStyle = BU_COLOR[me.d.id] ?? '#c9a24a';
+			ctx.globalAlpha = light ? 0.72 : 0.66;
+			ctx.fillStyle = bu.color;
 			ctx.fill(cell);
-			ctx.globalAlpha = light ? 0.8 : 0.85;
-			ctx.strokeStyle = light ? '#3a2410' : '#f1e3c4';
-			ctx.lineWidth = Math.max(2.4, 5 * KM);
+			ctx.globalAlpha = light ? 0.75 : 0.85;
+			ctx.strokeStyle = light ? '#3a0a0a' : '#f3d9c8';
+			ctx.lineWidth = Math.max(2.4, 4.5 * KM);
 			ctx.setLineDash([16 * KM, 9 * KM]);
 			ctx.stroke(cell);
 			ctx.restore();
-		});
+		}
 	}
 	/*
 	 * Silla's two grown grounds, shown as tinted sections inside Silla with no label (Heewon, 2026-12-10):
@@ -214,8 +310,7 @@ export function paintDistrictSpots(ctx: CanvasRenderingContext2D, holdings: Hold
 		}
 	}
 	const turn = new Map<string, number>();
-	for (const { d, x, y, r } of seeds) {
-		if (d.polity === 'goguryeo' && !d.clan && bu.length > 1) continue;
+	for (const { d, x, y, r } of live(year) ? seeds : []) {
 		if (year > d.until) continue;
 		const clip = land.get(d.polity);
 		if (!clip) continue;
