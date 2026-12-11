@@ -644,6 +644,14 @@
 	const tipOf = (s: RegionSite) => [s.native ? `${s.en} · ${s.native}` : s.en, s.date, s.who].filter(Boolean).join(' — ') + `\n\n${s.note}`;
 	/** Small realms named only when the reader comes close, so the Isthmus is not a pile of banners. */
 	const MINOR_REALM = new Set(['corinth', 'aegina', 'argos']);
+	/** A city-state's seat, whose realm label already names it: Athens over Athens. */
+	const seatOf = $derived(new Map((spec.polities ?? []).filter((p) => !p.edge && spec.sites.find((s) => s.id === p.seat)?.en === p.en).map((p) => [p.seat, p.id])));
+	const realmShown = (pid: string) => labels && layers.political && parts.realms && (MINOR_REALM.has(pid) ? zoomK > 1.7 : true);
+	/** The city's own pill waits until close in while its realm's label says the same name. */
+	const twin = (s: RegionSite) => {
+		const pid = seatOf.get(s.id);
+		return !!pid && realmShown(pid) && zoomK < 1.6;
+	};
 	const zoneIcon = (en: string) => (/oil|shale|basin|bakken|refiner/i.test(en) ? 'oil_barrel' : /rust|auto/i.test(en) ? 'factory' : 'grass');
 	const placeKind = (s: RegionSite) => (s.model === 'capital' ? 'capital' : s.model === 'port' ? 'port' : s.model === 'peak' ? 'mountain' : 'city');
 
@@ -688,7 +696,7 @@
 	{#if picked === p.site.id}
 		<T.Mesh geometry={beamGeo} material={beamMat} position={p.ground} scale={[S * 1.4, S * 9, S * 1.4]} />
 	{/if}
-	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={(p.site.layer === 'political' ? cityShown(p.site.rank) : shown(p.site.rank)) || picked === p.site.id} title={tipOf(p.site)}>
+	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={(p.site.layer === 'political' ? cityShown(p.site.rank) && !twin(p.site) : shown(p.site.rank)) || picked === p.site.id} title={tipOf(p.site)}>
 		{#if p.site.layer === 'myth'}
 			<span class="holy-at">
 				<button type="button" class="myth-pill" class:small={p.site.rank > 1} onclick={() => onpick?.(p.site.id)}>
