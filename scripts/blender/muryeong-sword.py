@@ -4,9 +4,12 @@ King Muryeong's ring-pommel sword (용봉문 환두대도), modelled in Blender 
     /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/muryeong-sword.py -- \
         static/models/relics/muryeong-sword.glb [--preview <png>] [--quick]
 
-RECORD (Gongju National Museum; the tomb was opened in 1971): 82 cm long; a ring pommel whose ring
-carries two dragons in relief, a single dragon's head inside it; the grip wound in gold and silver
-wire; a gilt band at each end of the grip with tortoise-shell cells and a phoenix in each cell.
+RECORD (Gongju National Museum; the tomb was opened in 1971): 82 cm long; an oval ring pommel cast
+flat, dragons in relief on its faces, a single dragon's head inside it holding a pearl in its jaws;
+the grip wound in gold and silver; gilt bands at the ends of the grip with hexagonal tortoise-shell
+cells (귀갑문). Flat cast rings with the figure cut in profile are the rule for every ornamented ring
+pommel of the Samhan (static/research/silla-ring-pommel-phoenix.jpg).
+READING: the phoenix in each cell of the bands; the exact pose of the head and of the ring's dragons.
 INVENTION: the blade shown bright, as it was made, not as it was dug up; the exact cross-section.
 
 Z is up and the sword stands point down with the ring at the top, its broad face to -Y, the way the
@@ -43,78 +46,167 @@ def oval(rx, ry, a):
     return math.cos(a) * rx, math.sin(a) * ry
 
 
-# ------------------------------------------------------------------ the ring, with two dragons along it
-N = 96
-path = []
-for i in range(N + 1):
-    a = math.pi / 2 + 2 * math.pi * i / N
-    x, z = oval(RING_RX - RING_T, RING_RZ - RING_T, a)
-    path.append(Vector((x, 0, RING_C + z)))
-# the tube: its radius swells in scales so the ring reads as two dragon bodies
-prof_n = 10
-rings = []
-for i, p in enumerate(path):
-    t = i / N
-    scale = 1 + 0.16 * max(0, math.sin(t * math.pi * 2 * 13)) ** 2
-    # the two bodies meet head to tail at the top and the bottom of the ring
-    meet = 1 - 0.25 * math.exp(-((t - 0.5) * 30) ** 2) - 0.25 * math.exp(-(t * 30) ** 2) - 0.25 * math.exp(-((t - 1) * 30) ** 2)
-    rings.append(RING_T * scale * meet)
-pm = part('gold')
-bm = pm.bm
-lat = Vector((0, 1, 0))
-loops = []
+# ------------------------------------------------------------------ the ring: a flat cast plate, as the finds are
+# Every ornamented ring pommel from the Samhan tombs is cast flat: an oval band with flat faces, squared
+# off at its foot where it sits on the grip, the figures on its faces in low relief, and the head inside
+# cut from the same flat plate (see static/research/silla-ring-pommel-phoenix.jpg).
+import bmesh
+S = 0.001
+RT = 0.0072          # the plate's thickness
+RW = 0.0068          # the band's width
+RXi, RZi = RING_RX - RW, RING_RZ - RW
+
+
+def contour(rx, rz, a):
+    """The ring's oval, squarer at the foot."""
+    c, s_ = math.cos(a), math.sin(a)
+    if s_ < 0:
+        s_ = -abs(s_) ** 0.55
+        c = math.copysign(abs(c) ** 0.8, c)
+    return rx * c, RING_C + rz * s_
+
+
+N = 120
+pr = part('ringPlate')
+bm = pr.bm
+rows = []
 for i in range(N):
-    p = path[i]
-    t = (path[(i + 1) % N] - path[i - 1]).normalized()
-    up = t.cross(lat).normalized()
-    r = rings[i]
-    loops.append([bm.verts.new(p + lat * (r * math.cos(2 * math.pi * k / prof_n)) + up * (r * math.sin(2 * math.pi * k / prof_n))) for k in range(prof_n)])
+    a = 2 * math.pi * i / N
+    ox, oz = contour(RING_RX, RING_RZ, a)
+    ix, iz = contour(RXi, RZi, a)
+    rows.append([bm.verts.new(Vector(q)) for q in ((ox, -RT / 2, oz), (ix, -RT / 2, iz), (ix, RT / 2, iz), (ox, RT / 2, oz))])
 for i in range(N):
     j = (i + 1) % N
-    for k in range(prof_n):
-        k2 = (k + 1) % prof_n
-        f = bm.faces.new((loops[i][k], loops[i][k2], loops[j][k2], loops[j][k]))
-        f.smooth = True
-# a fine raised rim along each face of the ring
-for side in (-1, 1):
-    rim = []
-    for i in range(N + 1):
-        a = math.pi / 2 + 2 * math.pi * i / N
-        x, z = oval(RING_RX - RING_T * 0.2, RING_RZ - RING_T * 0.2, a)
-        rim.append(Vector((x, side * RING_T * 0.75, RING_C + z)))
-    sweep('gold', rim, (0, 1, 0), [(math.cos(math.pi * k / 4) * 0.0011, math.sin(math.pi * k / 4) * 0.0011) for k in range(5)])
+    for k in range(4):
+        k2 = (k + 1) % 4
+        bm.faces.new((rows[i][k], rows[j][k], rows[j][k2], rows[i][k2]))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+# the foot the ring stands on over the grip
+box('ringPlate', 0, 0, 0.0018, 0.031, RT * 1.06, 0.0042)
 
-# ------------------------------------------------------------------ the dragon's head inside the ring
-# a flat cast relief in profile, rising from the ring's foot: neck, open jaws, eye, horn and mane
-S = 0.001
-head = [(-6, 0), (-7, 6), (-9, 12), (-10, 18), (-8, 23), (-3, 27), (3, 30), (10, 31), (17, 30), (21, 28),
-        (20, 26), (14, 25.5), (11, 24), (16, 22), (22, 21.5), (23, 19.5), (17, 18.5), (10, 19), (6, 17),
-        (5, 12), (6, 6), (6, 0)]
-head = [(-7, 0), (-8, 8), (-9, 15), (-8, 21), (-5, 26), (0, 29), (6, 31), (12, 31.5), (18, 33), (23, 34.5), (26, 33.5),
-        (25, 31), (20, 29.5), (16, 28.5), (12, 26.5), (16, 24.5), (22, 23.5), (25, 22), (23, 20.5), (17, 20.5), (11, 21),
-        (7, 19), (5, 14), (5, 7), (6, 0)]
-pts = [(x * S, z * S) for (x, z) in head]
-extrude_profile('goldHead', pts, 0.009, (0, 0, RING_C - RING_RZ + RING_T * 1.2), 0)
-# the horn sweeping back over the head, and the mane behind the neck
-horn = [Vector(((-2 - 6 * t) * S, 0, RING_C - RING_RZ + RING_T * 1.2 + (28 + 8 * math.sin(t * 2.2)) * S)) for t in [i / 8 for i in range(9)]]
-sweep('gold', horn, (0, 1, 0), [(math.cos(2 * math.pi * k / 6) * 0.0016, math.sin(2 * math.pi * k / 6) * 0.0016) for k in range(7)])
-for k in range(5):
-    z0 = RING_C - RING_RZ + RING_T * 1.2 + (6 + k * 4.4) * S
-    tuft = [Vector(((-8 - 1.2 * k) * S - 0.0035 * t, 0, z0 + 0.003 * t * t)) for t in [i / 5 for i in range(6)]]
-    sweep('gold', tuft, (0, 1, 0), [(math.cos(2 * math.pi * q / 6) * 0.0012 * (1.2 - 0.1 * k), math.sin(2 * math.pi * q / 6) * 0.0012) for q in range(7)])
-# eye: a bead each side; teeth along the jaws
+
+def relief(name, pts, side, width, height):
+    """A raised strip on a flat face: pts are (x, z) on the face, side -1 front (-Y) or +1 back.
+    width and height may be lists, one per point. Half-round in section."""
+    pp = part(name)
+    bm_ = pp.bm
+    n = len(pts)
+    prof = 7
+    ringz = []
+    for i, (x, z) in enumerate(pts):
+        x0, z0 = pts[max(i - 1, 0)]
+        x1, z1 = pts[min(i + 1, n - 1)]
+        tx, tz = x1 - x0, z1 - z0
+        ln = math.hypot(tx, tz) or 1
+        nx, nz = -tz / ln, tx / ln
+        w = width[i] if isinstance(width, list) else width
+        h = height[i] if isinstance(height, list) else height
+        r = []
+        for k in range(prof):
+            th = math.pi * k / (prof - 1)
+            r.append(bm_.verts.new(Vector((x + nx * w / 2 * math.cos(th), side * (RT / 2 - 0.0002 + h * math.sin(th)), z + nz * w / 2 * math.cos(th)))))
+        ringz.append(r)
+    for i in range(n - 1):
+        for k in range(prof - 1):
+            f = bm_.faces.new((ringz[i][k], ringz[i][k + 1], ringz[i + 1][k + 1], ringz[i + 1][k]))
+            f.smooth = True
+    for r in (ringz[0], ringz[-1]):
+        try:
+            bm_.faces.new(r)
+        except ValueError:
+            pass
+    bmesh.ops.recalc_face_normals(bm_, faces=bm_.faces[:])
+
+
+# two dragons on each face, their bodies writhing up the two sides of the band, the heads meeting at the top
+RM_X, RM_Z = (RING_RX + RXi) / 2, (RING_RZ + RZi) / 2
 for side in (-1, 1):
-    eye = part('silver')
-    import bmesh
-    bmesh.ops.create_uvsphere(eye.bm, u_segments=10, v_segments=6, radius=0.0016,
-                              matrix=bkit.mat4((0.0105, side * 0.0046, RING_C - RING_RZ + RING_T * 1.2 + 0.0285)), calc_uvs=True)
-part('silver').bm  # make sure it exists
-H0 = RING_C - RING_RZ + RING_T * 1.2
-for (x, z, dz) in ((23.5, 29.6, -2.2), (19, 28.6, -1.6), (23, 23.6, 2.0), (18.5, 21.4, 1.5)):
-    bkit.square_between('silver', (x * S, 0, H0 + z * S), (x * S + 0.0004, 0, H0 + (z + dz) * S), 0.0012, 0.0035, up=(0, 1, 0))
-# the pearl in the dragon's jaws
-import bmesh as _bm
-_bm.ops.create_uvsphere(part('silver').bm, u_segments=12, v_segments=8, radius=0.0032, matrix=bkit.mat4((0.0155, 0, H0 + 0.0255)), calc_uvs=True)
+    for sx in (-1, 1):
+        body, wid, hgt = [], [], []
+        n = 60
+        for i in range(n + 1):
+            t = i / n
+            a = -math.pi / 2 + sx * 0.18 + t * (math.pi - 0.42) * (1 if sx > 0 else -1) * 1.0
+            a = (-math.pi / 2 + 0.25) + t * (math.pi - 0.47) if sx > 0 else (-math.pi / 2 - 0.25) - t * (math.pi - 0.47)
+            wave = 0.0016 * math.sin(t * math.pi * 7)
+            x, z = contour(RM_X + wave, RM_Z + wave, a)
+            body.append((x, z))
+            taper = min(1.0, t * 5) * (0.75 + 0.25 * min(1.0, (1 - t) * 6))
+            wid.append(0.0033 * taper + 0.0006)
+            hgt.append(0.0011 * (0.85 + 0.3 * math.sin(t * math.pi * 26) ** 2) * (0.5 + 0.5 * taper))
+        relief('ringRelief', body, side, wid, hgt)
+        # a fore and a hind leg, three claws each, gripping the band's edge
+        for t in (0.3, 0.72):
+            k = int(t * n)
+            x, z = body[k]
+            ox, oz = x * 1.045, RING_C + (z - RING_C) * 1.045
+            relief('ringRelief', [(x, z), ((x + ox) / 2 + 0.0008, (z + oz) / 2), (ox, oz)], side, 0.0016, 0.0008)
+            for q in (-1, 0, 1):
+                relief('ringRelief', [(ox, oz), (ox + q * 0.0009 + (ox - x) * 0.15, oz + (oz - z) * 0.15 + q * 0.0005)], side, 0.0008, 0.0005)
+        # the head at the top: jaw open toward the other dragon, an eye and a horn
+        hx, hz = body[-1]
+        hd = [(0, -1.6), (2.5, -1.4), (4.6, -0.4), (4.2, 0.2), (2.4, 0.1), (4.4, 1.0), (4.0, 1.8), (1.2, 2.0), (-1.4, 1.6), (-1.8, 0)]
+        hd = [(hx + sx * -u * S, hz + v * S) for (u, v) in hd]
+        if sx < 0:
+            hd = list(reversed(hd))
+        extrude_profile('ringRelief', hd, 0.0012, (0, side * (RT / 2 + 0.0004), 0), 0)
+        relief('ringRelief', [(hx - sx * -0.3 * S, hz + 1.6 * S), (hx - sx * 2.5 * S, hz + 3.4 * S)], side, 0.0008, 0.0006)
+
+# ------------------------------------------------------------------ the dragon's head inside: the same flat plate, cut in profile
+Z0 = contour(RXi, RZi, -math.pi / 2)[1] - 0.001   # the inside of the ring's foot
+head = [(-7, 0), (-8, 7), (-10, 14), (-11, 20), (-9, 26), (-13, 30), (-10, 32), (-15, 36), (-14.5, 41.8), (-8, 40.5),
+        (-2, 40), (4, 38.5), (8, 37), (12, 36.5), (17, 35), (21, 34), (22.5, 32.5), (20, 31), (15, 31.5), (12, 29.5),
+        (15, 27), (19, 25.5), (20.5, 24), (17, 22.5), (11, 22.5), (7, 20), (5, 14), (5, 7), (6, 0)]
+HT = 0.0056
+
+
+def chaikin(pts, n=2, keep=2):
+    """Round a closed outline's corners, keeping its first and last `keep` points (the foot) square."""
+    for _ in range(n):
+        out = pts[:keep]
+        body = pts[keep - 1:len(pts) - keep + 1]
+        for a_, b_ in zip(body, body[1:]):
+            out += [(0.75 * a_[0] + 0.25 * b_[0], 0.75 * a_[1] + 0.25 * b_[1]), (0.25 * a_[0] + 0.75 * b_[0], 0.25 * a_[1] + 0.75 * b_[1])]
+        pts = out + pts[len(pts) - keep:]
+    return pts
+
+
+head = chaikin(head)
+extrude_profile('goldHead', [(x * S, z * S) for (x, z) in head], HT, (0, 0, Z0), 0)
+# on each face of the head: the eye in a raised ring, the brow, a line of the jaw, the mane's grooves, scales down the neck
+for side in (-1, 1):
+    y = side * (HT / 2)
+
+    def rel(pts, w, h):
+        pp = [(x * S, Z0 + z * S) for (x, z) in pts]
+        relief_head(pp, w, h)
+
+    def relief_head(pts, w, h):
+        global RT
+        keep = RT
+        RT = HT
+        relief('goldHead', pts, side, w, h)
+        RT = keep
+
+    eye = [(6 + 2.2 * math.cos(2 * math.pi * k / 12), 33 + 1.9 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
+    rel(eye, 0.0009, 0.0007)
+    rel([(1.5, 35.5), (5, 36.6), (9, 36.4), (12, 35.2)], 0.0013, 0.0009)
+    rel([(9, 31.5), (13, 32.5), (18, 33.2)], 0.0008, 0.0005)
+    rel([(8, 23.5), (13, 24.5), (17.5, 24.5)], 0.0008, 0.0005)
+    for k in range(4):
+        rel([(-5 + k * 0.5, 34 - k * 3.2), (-9 - k * 0.3, 32 - k * 3.6), (-11 - k * 0.2, 28.5 - k * 3.8)], 0.0008, 0.0006)
+    for k in range(5):
+        z = 5 + k * 3.4
+        rel([(-6.5 + k * -0.4, z), (-0.5, z + 1.6), (4.2, z + 0.4)], 0.0009, 0.0005)
+    # the eyeball itself, a silver bead
+    bmesh.ops.create_uvsphere(part('silver').bm, u_segments=10, v_segments=6, radius=0.0013,
+                              matrix=bkit.mat4((6 * S, side * (HT / 2), Z0 + 33 * S)), calc_uvs=True)
+# fangs at the corners of the jaws, and the pearl held between them
+for (x, z, dz) in ((20.5, 31.2, -2.0), (16, 31.2, -1.6), (19.5, 25.4, 1.8), (15.5, 26.5, 1.4)):
+    bkit.square_between('silver', (x * S, 0, Z0 + z * S), (x * S + 0.0003, 0, Z0 + (z + dz) * S), 0.001, HT * 0.8, up=(0, 1, 0))
+bmesh.ops.create_uvsphere(part('silver').bm, u_segments=24, v_segments=16, radius=0.0030, matrix=bkit.mat4((18.5 * S, 0, Z0 + 28.6 * S)), calc_uvs=True)
+for f in part('silver').bm.faces:
+    f.smooth = True
 
 # ------------------------------------------------------------------ the grip: gold and silver wire in turns, between gilt bands
 GRX, GRY = 0.0145, 0.0105
@@ -156,8 +248,6 @@ for v in part('band').bm.verts:
         v.co.x, v.co.y = x, y
 # the cap where the ring's shank meets the top band
 lathe('gold', [(0.0001, GRIP_TOP + 0.0035), (0.009, GRIP_TOP + 0.0035), (0.0125, GRIP_TOP), (0.0001, GRIP_TOP)], 0, 0, 0, 24)
-for v in list(part('gold').bm.verts)[-48:]:
-    pass
 
 # ------------------------------------------------------------------ the blade: single-edged, straight, the point cut slanting to the back
 W0, W1 = 0.031, 0.026      # width at the hilt and near the point
@@ -201,32 +291,45 @@ for v in part('band').bm.verts:
 
 # ------------------------------------------------------------------ materials
 def band_image():
-    """Tortoise-shell cells, each with a small phoenix, chased in gold."""
-    n = 512
+    """Tortoise-shell cells (귀갑문) with raised walls, a small phoenix with spread wings in each, chased in gold."""
+    n = 768
     img = bpy.data.images.new('tortoise', n, n, alpha=False)
     yy, xx = np.mgrid[0:n, 0:n] / n
-    u = xx * 14
-    v = yy * 3 * 1.1547
-    # hex grid distance
-    q = np.stack([u, v], -1)
+    u = xx * 12
+    v = yy * 2.6
     best = np.full(u.shape, 9.0)
-    for ox in range(-1, 16):
+    du = np.zeros_like(u)
+    dv = np.zeros_like(u)
+    for ox in range(-1, 14):
         for oy in range(-1, 5):
             cx = ox + (0.5 if oy % 2 else 0)
-            cy = oy * 0.866 * 1.1547
+            cy = oy * 0.866
             d = np.hypot(u - cx, v - cy)
-            best = np.minimum(best, d)
-    # second-nearest trick is costly; a ring at the cell's edge is enough
-    line = np.clip((best - 0.49) / 0.02, 0, 1)
-    bird = np.exp(-((best - 0.12) / 0.05) ** 2) * 0.5
-    g = 1 - 0.55 * line - bird * 0.5
-    col = np.stack([0.95 * g, 0.72 * g, 0.32 * g, np.ones_like(g)], -1).astype(np.float32)
+            m = d < best
+            best = np.where(m, d, best)
+            du = np.where(m, u - cx, du)
+            dv = np.where(m, v - cy, dv)
+    # hexagon distance from the cell centre (flat-topped cells of a pointy grid)
+    ang = np.arctan2(dv, du)
+    hexd = best * np.cos((ang + np.pi / 6) % (np.pi / 3) - np.pi / 6) / 0.5
+    wall = np.clip((hexd - 0.8) / 0.08, 0, 1) * np.clip((1.02 - hexd) / 0.06, 0, 1)
+    # the bird: body, two spread wings, a long tail curling down, a crest
+    def blob(cx, cy, rx, ry, rot=0.0):
+        c, s_ = math.cos(rot), math.sin(rot)
+        x = (du - cx) * c + (dv - cy) * s_
+        y = -(du - cx) * s_ + (dv - cy) * c
+        return np.clip(1 - ((x / rx) ** 2 + (y / ry) ** 2), 0, 1) ** 0.3
+    bird = np.maximum.reduce([blob(0, 0.02, 0.11, 0.07), blob(-0.17, 0.12, 0.16, 0.045, 0.6), blob(0.17, 0.12, 0.16, 0.045, -0.6),
+                              blob(0, -0.2, 0.04, 0.14), blob(0.07, -0.3, 0.1, 0.035, 0.5), blob(0, 0.13, 0.04, 0.04), blob(0.03, 0.19, 0.05, 0.015, -0.8)])
+    g = 0.62 + 0.38 * wall + 0.32 * (bird > 0.05) * (0.7 + 0.3 * bird)
+    g = np.clip(g, 0, 1)
+    col = np.stack([0.98 * g, 0.74 * g, 0.33 * g, np.ones_like(g)], -1).astype(np.float32)
     img.pixels.foreach_set(col.ravel())
     return img
 
 
 M = {}
-for nm, base, rough in (('gold', (1.0, 0.74, 0.32), 0.3), ('goldHead', (1.0, 0.74, 0.32), 0.3), ('silver', (0.9, 0.9, 0.88), 0.32)):
+for nm, base, rough in (('gold', (1.0, 0.74, 0.32), 0.3), ('goldHead', (1.0, 0.74, 0.32), 0.3), ('ringPlate', (1.0, 0.74, 0.32), 0.3), ('ringRelief', (1.0, 0.76, 0.36), 0.26), ('silver', (0.9, 0.9, 0.88), 0.32)):
     nt, b = make(M, nm, rough, 1.0)
     c = coord(nt)
     col = ramp(nt, noise(nt, 160, 6, c), [(0.35, tuple(x * 0.86 for x in base)), (0.65, base)])
@@ -267,5 +370,5 @@ nt, b = make(M, 'core', 0.8)
 link(nt, ramp(nt, noise(nt, 300, 4, coord(nt)), [(0.4, (0.12, 0.07, 0.04)), (0.6, (0.18, 0.1, 0.06))]), b.inputs['Base Color'])
 
 VIEWS = (((0.0, -0.32, 0.02), (0, 0, -0.01), 50), ((0.25, -0.5, 0.1), (0, 0, -0.25), 45), ((0.12, -0.16, 0.05), (0, 0, 0.02), 60))
-bkit.finish(OUT, M, {'gold': 1, 'goldHead': 0.5, 'silver': 0.5, 'band': 0.5, 'blade': 0.5, 'core': 0.125}, tex=TEX, preview=PREVIEW, quick=QUICK,
-            views=VIEWS, ao_distance=0.004, ground=None, bevels={'blade': 0.0006, 'goldHead': 0.0022})
+bkit.finish(OUT, M, {'gold': 0.5, 'goldHead': 0.5, 'ringPlate': 1, 'ringRelief': 1, 'silver': 0.5, 'band': 0.5, 'blade': 0.5, 'core': 0.125}, tex=TEX, preview=PREVIEW, quick=QUICK,
+            views=VIEWS, ao_distance=0.004, ground=None, bevels={'blade': 0.0006, 'goldHead': 0.0011, 'ringPlate': 0.0012})
