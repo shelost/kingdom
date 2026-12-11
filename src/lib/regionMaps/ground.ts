@@ -4,6 +4,8 @@
  * wears: hypsometric land, sea by depth, a soft hillshade, the political wash, borders, rivers.
  */
 import { geoAlbers, geoConicConformal, type GeoProjection } from 'd3-geo';
+import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RedFormat } from 'three';
+import { coverNoise, coverRgb } from '$lib/worldRelief';
 import type { RegionSpec } from './types';
 
 type Pt = [number, number];
@@ -108,148 +110,317 @@ export function uvOf(r: Region, lon: number, lat: number): Pt | null {
 type RGB = [number, number, number];
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const rgb = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const smooth = (a: number, b: number, x: number) => {
+	const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+	return t * t * (3 - 2 * t);
+};
 
-/** Land by height: a painted atlas, warm lowlands to pale stone and snow. */
-const LAND: [number, RGB][] = [
-	[0, rgb('#b9c48f')],
-	[200, rgb('#a9b97e')],
-	[600, rgb('#c9bd8a')],
-	[1200, rgb('#bf9f73')],
-	[2000, rgb('#a88a6e')],
-	[2800, rgb('#cfc3b4')],
-	[3600, rgb('#f2efe9')]
+/** The Elevation layer's ramp: a painted atlas, green lowlands to pale stone and snow. */
+const HYPSO: [number, RGB][] = [
+	[0, rgb('#7fa36a')],
+	[300, rgb('#a3b373')],
+	[800, rgb('#d2c486')],
+	[1500, rgb('#c19a68')],
+	[2300, rgb('#9c7b62')],
+	[3000, rgb('#c9beb2')],
+	[3800, rgb('#f4f2ee')]
 ];
-/** The southern lands of Greece are drier: olive and limestone. */
-const LAND_DRY: [number, RGB][] = [
-	[0, rgb('#c8c08a')],
-	[300, rgb('#b5b27c')],
-	[800, rgb('#c2a77c')],
-	[1500, rgb('#a99177')],
-	[2200, rgb('#d8d0c4')],
-	[2900, rgb('#f4f1ec')]
-];
-const SEA_SHALLOW = rgb('#8fc3cf');
-const SEA_DEEP = rgb('#2f5f86');
-
 function ramp(stops: [number, RGB][], m: number): RGB {
 	if (m <= stops[0][0]) return stops[0][1];
 	for (let i = 1; i < stops.length; i++)
 		if (m <= stops[i][0]) return mix(stops[i - 1][1], stops[i][1], (m - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
 	return stops[stops.length - 1][1];
 }
+/** The sea floor under the water (the Samhan map's water draws over it): shelf to deep. */
+const FLOOR_SHALLOW = rgb('#3f7f86');
+const FLOOR_DEEP = rgb('#0d2c4a');
+export const DEEP_SEA = { light: '#1d4f86', dark: '#08243f' };
 
-export interface PaintOpts {
-	/** Wash the land in its side's colour. */
-	political: boolean;
-	rivers: boolean;
-	/** Political sites with their side's colour, as frame fractions, for the Greek wash. */
-	seats?: { u: number; v: number; color: string; reach: number }[];
-	/** Soft ellipses over the land (farm belts, oil fields), centre in frame fractions, half-widths in frame units. */
-	zones?: { u: number; v: number; rx: number; ry: number; color: string }[];
+/**
+ * How dry the land is, 0 (forest country) to 1 (desert), from where it lies. The Samhan map reads its
+ * cover from height and slope; a continent needs its rain as well (INVENTION in detail, true in outline:
+ * the hundredth meridian, the Great Basin, the Sonoran and Mojave, Greece's dry south, Libya and Egypt).
+ */
+function dryness(id: string, lon: number, lat: number): number {
+	if (id === 'america') {
+		let d = smooth(-97.5, -103, lon) * 0.62;
+		/* the deserts: Mojave, Sonoran, Chihuahuan, the Great Basin, the Colorado Plateau's red rock */
+		const sw = smooth(37.8, 35.6, lat) * smooth(-119.2, -117.2, lon) * smooth(-102, -104.5, lon);
+		const basin = smooth(43.6, 42, lat) * smooth(36, 37.5, lat) * smooth(-121, -119.5, lon) * smooth(-110.8, -112.5, lon);
+		d = Math.max(d, sw * 0.95, basin * 0.85);
+		/* the Pacific Northwest's rain forest, west of the Cascades */
+		d *= 1 - smooth(-120.6, -122.2, lon) * smooth(41, 43, lat);
+		/* California's coast and valley: golden grass and chaparral */
+		if (lon < -117 && lat < 41 && lat > 32) d = Math.max(d, 0.55);
+		/* the Texas brush country */
+		d = Math.max(d, smooth(-97.2, -99.5, lon) * smooth(31.5, 29.5, lat) * 0.6);
+		return Math.min(1, d);
+	}
+	/* Greece and the Aegean: the dry south and islands; Libya and Egypt past the coast */
+	if (lat < 31.6) {
+		const nile = smooth(29.6, 30.4, lon) * smooth(32.6, 31.8, lon);
+		return Math.max(0.05, 1 - nile * smooth(29.6, 30.2, lat + 0.5));
+	}
+	return 0.55 - smooth(39.2, 41.5, lat) * 0.3 - smooth(36, 39.5, lon - 0) * 0.0;
 }
 
-/** The ground's texture: width W, height by the frame's aspect. */
-export function paintGround(r: Region, spec: RegionSpec, opts: PaintOpts, W = 2048): HTMLCanvasElement {
+interface Base {
+	/** lon, lat per grid cell, for the rain */
+	dry: Float32Array;
+}
+const bases = new WeakMap<Region, Base>();
+function baseOf(r: Region, id: string): Base {
+	let b = bases.get(r);
+	if (b) return b;
+	const { nx, ny } = r.ground;
 	const f = r.ground.frame;
+	const dry = new Float32Array(nx * ny);
+	for (let j = 0; j < ny; j++)
+		for (let i = 0; i < nx; i++) {
+			const ll = r.proj.invert!([f.x + (i / (nx - 1)) * f.w, f.y + (j / (ny - 1)) * f.h]);
+			dry[j * nx + i] = ll ? dryness(id, ll[0], ll[1]) : 0;
+		}
+	b = { dry };
+	bases.set(r, b);
+	return b;
+}
+
+/** 0 at the frame's edge, 1 a little inside: the land fades into the open sea, so no rectangle shows. */
+export function edgeFade(u: number, v: number, aspect: number) {
+	const e = 0.07;
+	return smooth(0, e, u) * smooth(0, e, 1 - u) * smooth(0, e * aspect, v) * smooth(0, e * aspect, 1 - v);
+}
+
+export interface PaintOpts {
+	light: boolean;
+	political: boolean;
+	rivers: boolean;
+	elevation: boolean;
+	natural: boolean;
+	/** Where each side's land lies (frame fractions, reach in frame units) and its colour. */
+	seeds?: { u: number; v: number; reach: number; side: string; color: string }[];
+	/** Soft ellipses over the land (farm belts, oil fields), centre in frame fractions, half-widths in frame units. */
+	zones?: { u: number; v: number; rx: number; ry: number; color: string }[];
+	/** Woods, painted darker under their trees. */
+	woods?: { u: number; v: number; rx: number; ry: number; kind: 'pine' | 'broad' }[];
+}
+
+/**
+ * The ground's texture: the Samhan map's way, land cover (fields, grass, broadleaf, pine, rock, sand)
+ * in its summer colours, the hillshade over it, the sea floor under the water; then the realms' wash and
+ * their borders, the farm belts, the rivers, the state and national lines.
+ */
+export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048): HTMLCanvasElement {
+	const f = r.ground.frame;
+	const { nx, ny } = r.ground;
 	const H = Math.round((W * f.h) / f.w);
+	const aspect = f.w / f.h;
+	const { dry } = baseOf(r, spec.id);
+	const g0 = r.grid;
+	const cellM = r.widthM / nx;
+	const ex = spec.id === 'greece' ? 1.6 : 2.6;
+	const snowLine = spec.id === 'greece' ? 2350 : 3500;
+	const sx = W / f.w;
+
+	/* the woods, as a mask on the grid */
+	const woodAt = (i: number, j: number) => {
+		const u = i / (nx - 1);
+		const v = j / (ny - 1);
+		for (const w of o.woods ?? []) {
+			const dx = ((u - w.u) * f.w) / w.rx;
+			const dy = ((v - w.v) * f.h) / w.ry;
+			const q = dx * dx + dy * dy;
+			if (q < 1) return { kind: w.kind, k: 1 - q };
+		}
+		return null;
+	};
+
+	/* 1. the cover and the shade, at the relief's own size */
+	const base = document.createElement('canvas');
+	base.width = nx;
+	base.height = ny;
+	const bg = base.getContext('2d')!;
+	const bi = bg.createImageData(nx, ny);
+	const dim = o.light ? 1 : 0.78;
+	for (let j = 0; j < ny; j++)
+		for (let i = 0; i < nx; i++) {
+			const k = j * nx + i;
+			const m = g0[k];
+			const u = i / (nx - 1);
+			const v = j / (ny - 1);
+			const fade = edgeFade(u, v, aspect);
+			const l = g0[k - (i > 0 ? 1 : 0)];
+			const rr = g0[k + (i < nx - 1 ? 1 : 0)];
+			const up = g0[k - (j > 0 ? nx : 0)];
+			const dn = g0[k + (j < ny - 1 ? nx : 0)];
+			let c: RGB;
+			if (m <= 0 || fade < 0.02) {
+				c = mix(FLOOR_SHALLOW, FLOOR_DEEP, Math.min(1, Math.sqrt(Math.max(0, -m) / 2500)));
+				if (!o.light) c = [c[0] * 0.7, c[1] * 0.7, c[2] * 0.7];
+			} else {
+				const slope = Math.hypot(rr - l, dn - up) / 2 / cellM;
+				const n = coverNoise(i / 2.2, j / 2.2);
+				const d = dry[k];
+				let cls: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 9;
+				if (m > snowLine - 500) cls = m > snowLine - 250 ? 9 : 4;
+				else if (d > 0.82) cls = 5;
+				else if (d > 0.62) cls = n > 0.62 && m > 1200 ? 2 : 8;
+				else if (m > 1700) cls = 2;
+				else if (m < 260 && slope < 0.03) cls = d < 0.2 && spec.id === 'greece' ? 3 : n > 0.82 ? 1 : 7;
+				else if (d > 0.42) cls = m > 900 ? (n > 0.45 ? 2 : 1) : n > 0.55 ? 1 : 8;
+				else cls = m > 1100 ? (n > 0.4 ? 2 : 1) : n < 0.22 ? 7 : 1;
+				const wood = o.natural ? woodAt(i, j) : null;
+				if (wood && cls !== 4 && cls !== 9 && cls !== 5) cls = wood.kind === 'pine' ? 2 : 1;
+				c = cls === 5 ? mix([222, 196, 146], [196, 160, 112], n) : (coverRgb(cls, 'summer', true, n) as RGB);
+				if (cls === 8 && d > 0.6) c = mix(c, [205, 178, 128], (d - 0.6) * 2);
+				if (o.elevation) c = mix(c, ramp(HYPSO, m), 0.55);
+				if (m > snowLine) c = mix(c, [246, 247, 250], Math.min(1, (m - snowLine) / 400));
+				/* the hillshade: the north-west light */
+				const sh = Math.max(0.5, Math.min(1.3, 1 + ((l - rr - dn + up) / (2 * cellM)) * ex));
+				c = [c[0] * sh * dim, c[1] * sh * dim, c[2] * sh * dim];
+				/* contours, for the Elevation layer */
+				if (o.elevation) {
+					const step = spec.id === 'greece' ? 500 : 1000;
+					const a = Math.floor(m / step);
+					if (a > 0 && (Math.floor(rr / step) !== a || Math.floor(dn / step) !== a)) c = mix(c, [70, 48, 30], 0.35);
+				}
+				c = mix(mix(FLOOR_SHALLOW, FLOOR_DEEP, 0.6), c, fade);
+			}
+			bi.data[k * 4] = c[0];
+			bi.data[k * 4 + 1] = c[1];
+			bi.data[k * 4 + 2] = c[2];
+			bi.data[k * 4 + 3] = 255;
+		}
+	bg.putImageData(bi, 0, 0);
+
 	const cv = document.createElement('canvas');
 	cv.width = W;
 	cv.height = H;
 	const g = cv.getContext('2d')!;
-	const img = g.createImageData(W, H);
-	const stops = spec.id === 'greece' ? LAND_DRY : LAND;
-	/* hillshade from the north-west, scaled to the map's own relief */
-	const pxM = r.widthM / W;
-	const ex = spec.id === 'greece' ? 2.2 : 3.2;
-	const seats = opts.political ? (opts.seats ?? []).map((s) => ({ ...s, c: rgb(s.color) })) : [];
-	for (let y = 0; y < H; y++) {
-		const v = y / (H - 1);
-		for (let x = 0; x < W; x++) {
-			const u = x / (W - 1);
-			const m = metresAtUV(r, u, v);
-			let c: RGB;
-			if (m <= 0) {
-				c = mix(SEA_SHALLOW, SEA_DEEP, Math.min(1, Math.sqrt(-m / 3000)));
-			} else {
-				c = ramp(stops, m);
-				const dx = (metresAtUV(r, u + 1.5 / W, v) - metresAtUV(r, u - 1.5 / W, v)) / (3 * pxM);
-				const dy = (metresAtUV(r, u, v + 1.5 / H) - metresAtUV(r, u, v - 1.5 / H)) / (3 * pxM);
-				const shade = Math.max(0.55, Math.min(1.25, 1 + (-dx - dy) * ex * 0.7));
-				c = [c[0] * shade, c[1] * shade, c[2] * shade];
-			}
-			const k = (y * W + x) * 4;
-			img.data[k] = c[0];
-			img.data[k + 1] = c[1];
-			img.data[k + 2] = c[2];
-			img.data[k + 3] = 255;
-		}
-	}
-	g.putImageData(img, 0, 0);
+	g.imageSmoothingEnabled = true;
+	g.imageSmoothingQuality = 'high';
+	g.drawImage(base, 0, 0, W, H);
 
-	/* the Greek wash: each bit of land takes the colour of the nearest seat within its reach,
-	   worked out at a quarter of the size and laid over smoothly */
-	if (seats.length) {
-		const w = Math.round(W / 4);
-		const h = Math.round(H / 4);
-		const wc = document.createElement('canvas');
-		wc.width = w;
-		wc.height = h;
-		const wg = wc.getContext('2d')!;
-		const wi = wg.createImageData(w, h);
-		for (let y = 0; y < h; y++)
-			for (let x = 0; x < w; x++) {
-				const u = x / (w - 1);
-				const v = y / (h - 1);
-				if (metresAtUV(r, u, v) <= 0) continue;
-				let best = Infinity;
-				let bc: RGB | null = null;
-				for (const s of seats) {
-					const d = Math.hypot((u - s.u) * f.w, (v - s.v) * f.h) / s.reach;
-					if (d < best) {
-						best = d;
-						bc = s.c;
-					}
-				}
-				if (!bc || best >= 1) continue;
-				const k = (y * w + x) * 4;
-				wi.data[k] = bc[0];
-				wi.data[k + 1] = bc[1];
-				wi.data[k + 2] = bc[2];
-				wi.data[k + 3] = 255 * 0.45 * (1 - best ** 4);
-			}
-		wg.putImageData(wi, 0, 0);
-		g.imageSmoothingEnabled = true;
-		g.drawImage(wc, 0, 0, W, H);
-	}
-
-	const sx = W / f.w;
 	const path = (pts: Pt[], close = false) => {
 		g.beginPath();
 		pts.forEach(([x, y], i) => (i ? g.lineTo((x - f.x) * sx, (y - f.y) * sx) : g.moveTo((x - f.x) * sx, (y - f.y) * sx)));
 		if (close) g.closePath();
 	};
+	const statePath = (gg: CanvasRenderingContext2D) => {
+		gg.beginPath();
+		for (const s of r.ground.states ?? [])
+			for (const ring of s.rings) ring.forEach(([x, y], i) => (i ? gg.lineTo((x - f.x) * sx, (y - f.y) * sx) : gg.moveTo((x - f.x) * sx, (y - f.y) * sx)));
+	};
 
-	if (opts.political && r.ground.states) {
-		g.globalAlpha = 0.38;
-		for (const s of r.ground.states) {
-			g.fillStyle = s.fill;
-			g.beginPath();
-			for (const ring of s.rings)
-				ring.forEach(([x, y], i) => (i ? g.lineTo((x - f.x) * sx, (y - f.y) * sx) : g.moveTo((x - f.x) * sx, (y - f.y) * sx)));
-			g.fill('evenodd');
-		}
-		g.globalAlpha = 1;
+	/* 2. the realms: each bit of land takes the side whose seed is nearest for its reach; a wash and a border */
+	if (o.political && o.seeds?.length) {
+		const w = Math.round(W / 2);
+		const h = Math.round(H / 2);
+		const ids = new Int16Array(w * h).fill(-1);
+		const sides = [...new Set(o.seeds.map((s) => s.side))];
+		const colorOf = new Map(o.seeds.map((s) => [s.side, rgb(s.color)]));
+		for (let y = 0; y < h; y++)
+			for (let x = 0; x < w; x++) {
+				const u = x / (w - 1);
+				const v = y / (h - 1);
+				if (metresAtUV(r, u, v) <= 0) continue;
+				let best = 1;
+				let bs = -1;
+				for (const s of o.seeds) {
+					const d = Math.hypot((u - s.u) * f.w, (v - s.v) * f.h) / s.reach;
+					if (d < best) {
+						best = d;
+						bs = sides.indexOf(s.side);
+					}
+				}
+				ids[y * w + x] = bs;
+			}
+		const wc = document.createElement('canvas');
+		wc.width = w;
+		wc.height = h;
+		const wg = wc.getContext('2d')!;
+		const wi = wg.createImageData(w, h);
+		const edge = (a: number, b: number) => a !== b;
+		for (let y = 0; y < h; y++)
+			for (let x = 0; x < w; x++) {
+				const k = y * w + x;
+				const s = ids[k];
+				if (s < 0) continue;
+				const c = colorOf.get(sides[s])!;
+				/* a border: a neighbour of another side, or unclaimed land */
+				let border = false;
+				for (const [dx, dy] of [
+					[1, 0],
+					[-1, 0],
+					[0, 1],
+					[0, -1],
+					[2, 0],
+					[0, 2],
+					[-2, 0],
+					[0, -2]
+				]) {
+					const xx = x + dx;
+					const yy = y + dy;
+					if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+					const o2 = ids[yy * w + xx];
+					if (edge(o2, s) && !(o2 < 0 && metresAtUV(r, xx / (w - 1), yy / (h - 1)) <= 0)) {
+						border = true;
+						break;
+					}
+				}
+				const p = k * 4;
+				if (border) {
+					wi.data[p] = c[0] * 0.75;
+					wi.data[p + 1] = c[1] * 0.75;
+					wi.data[p + 2] = c[2] * 0.75;
+					wi.data[p + 3] = 235;
+				} else {
+					wi.data[p] = c[0];
+					wi.data[p + 1] = c[1];
+					wi.data[p + 2] = c[2];
+					wi.data[p + 3] = 92;
+				}
+			}
+		wg.putImageData(wi, 0, 0);
+		g.drawImage(wc, 0, 0, W, H);
 	}
-	for (const z of opts.zones ?? []) {
-		const cx = z.u * W;
-		const cy = z.v * H;
+
+	/* America: the states washed in their colours, the other countries greyed, the national border strong */
+	if (r.ground.states) {
+		if (o.political) {
+			g.globalAlpha = 0.3;
+			for (const s of r.ground.states) {
+				g.fillStyle = s.fill;
+				g.beginPath();
+				for (const ring of s.rings) ring.forEach(([x, y], i) => (i ? g.lineTo((x - f.x) * sx, (y - f.y) * sx) : g.moveTo((x - f.x) * sx, (y - f.y) * sx)));
+				g.fill('evenodd');
+			}
+			g.globalAlpha = 1;
+		}
+		/* Canada and Mexico: the same land, quieter */
+		const out = document.createElement('canvas');
+		out.width = W;
+		out.height = H;
+		const og = out.getContext('2d')!;
+		og.fillStyle = o.light ? 'rgba(240,236,228,0.38)' : 'rgba(10,12,16,0.42)';
+		og.fillRect(0, 0, W, H);
+		og.globalCompositeOperation = 'destination-out';
+		statePath(og);
+		og.fill('nonzero');
+		/* only over land: the sea keeps its own colour */
+		og.globalCompositeOperation = 'destination-in';
+		og.drawImage(landMask(r, W, H), 0, 0);
+		g.drawImage(out, 0, 0);
+	}
+
+	for (const z of o.zones ?? []) {
 		g.save();
-		g.translate(cx, cy);
+		g.translate(z.u * W, z.v * H);
 		g.scale(1, z.ry / z.rx);
 		const R = z.rx * sx;
 		const grad = g.createRadialGradient(0, 0, 0, 0, 0, R);
-		grad.addColorStop(0, z.color + '88');
-		grad.addColorStop(0.6, z.color + '55');
+		grad.addColorStop(0, z.color + '77');
+		grad.addColorStop(0.6, z.color + '44');
 		grad.addColorStop(1, z.color + '00');
 		g.fillStyle = grad;
 		g.beginPath();
@@ -257,31 +428,95 @@ export function paintGround(r: Region, spec: RegionSpec, opts: PaintOpts, W = 20
 		g.fill();
 		g.restore();
 	}
-	if (opts.rivers) {
-		g.strokeStyle = '#4f8fb3';
+
+	if (o.rivers) {
+		g.strokeStyle = o.light ? '#4f8fb3' : '#3f7fa6';
 		g.lineCap = g.lineJoin = 'round';
 		for (const rv of r.ground.rivers) {
-			g.lineWidth = Math.max(1, (W / 1100) * (spec.id === 'greece' ? 2.2 : 2.6 - rv.rank * 0.2));
+			g.lineWidth = Math.max(1, (W / 1100) * (spec.id === 'greece' ? 2.2 : 2.8 - rv.rank * 0.22));
 			path(rv.pts);
 			g.stroke();
 		}
 	}
-	/* modern borders round about: faint, dashed, so the coast reads */
-	g.setLineDash([W / 300, W / 400]);
-	g.strokeStyle = 'rgba(60,50,40,0.35)';
-	g.lineWidth = W / 1400;
-	for (const l of r.ground.countries) {
-		path(l);
-		g.stroke();
-	}
-	g.setLineDash([]);
-	if (r.ground.stateLines) {
-		g.strokeStyle = opts.political ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.45)';
-		g.lineWidth = W / 900;
-		for (const l of r.ground.stateLines) {
+
+	/* the modern borders round about: faint and dashed (Greece's are a later age's) */
+	if (spec.id === 'greece') {
+		g.setLineDash([W / 300, W / 400]);
+		g.strokeStyle = 'rgba(30,24,18,0.22)';
+		g.lineWidth = W / 1600;
+		for (const l of r.ground.countries) {
 			path(l);
 			g.stroke();
 		}
+		g.setLineDash([]);
+	} else {
+		/* the national border: Canada's and Mexico's, dark and wide, a pale line along its middle */
+		g.lineJoin = g.lineCap = 'round';
+		for (const [wd, col] of [
+			[W / 330, 'rgba(25,18,12,0.75)'],
+			[W / 1100, 'rgba(255,240,200,0.9)']
+		] as const) {
+			g.strokeStyle = col;
+			g.lineWidth = wd;
+			for (const l of r.ground.countries) {
+				path(l);
+				g.stroke();
+			}
+		}
+		if (r.ground.stateLines) {
+			g.strokeStyle = o.political ? 'rgba(255,250,235,0.8)' : 'rgba(255,250,235,0.4)';
+			g.lineWidth = W / 1000;
+			g.setLineDash([W / 260, W / 520]);
+			for (const l of r.ground.stateLines) {
+				path(l);
+				g.stroke();
+			}
+			g.setLineDash([]);
+		}
 	}
 	return cv;
+}
+
+/** Land as white on a W × H canvas, from the relief. */
+function landMask(r: Region, W: number, H: number): HTMLCanvasElement {
+	const { nx, ny } = r.ground;
+	const c = document.createElement('canvas');
+	c.width = nx;
+	c.height = ny;
+	const g = c.getContext('2d')!;
+	const im = g.createImageData(nx, ny);
+	for (let k = 0; k < nx * ny; k++) {
+		im.data[k * 4 + 3] = r.grid[k] > 0 ? 255 : 0;
+	}
+	g.putImageData(im, 0, 0);
+	const out = document.createElement('canvas');
+	out.width = W;
+	out.height = H;
+	const og = out.getContext('2d')!;
+	og.imageSmoothingEnabled = true;
+	og.drawImage(c, 0, 0, W, H);
+	return out;
+}
+
+/**
+ * The sea's depth for the Samhan water shader (metres, half floats, land clamped shallow), with the
+ * frame's edges sunk deep so the water runs on past the map.
+ */
+export function depthTexture(r: Region): DataTexture {
+	const { nx, ny } = r.ground;
+	const aspect = r.ground.frame.w / r.ground.frame.h;
+	const data = new Uint16Array(nx * ny);
+	for (let j = 0; j < ny; j++)
+		for (let i = 0; i < nx; i++) {
+			const m = r.grid[j * nx + i];
+			const fade = edgeFade(i / (nx - 1), j / (ny - 1), aspect);
+			const d = Math.max(-600, Math.min(12000, -m));
+			data[j * nx + i] = DataUtils.toHalfFloat(d * fade + 3000 * (1 - fade));
+		}
+	const t = new DataTexture(data, nx, ny, RedFormat, HalfFloatType);
+	t.magFilter = LinearFilter;
+	t.minFilter = LinearFilter;
+	t.generateMipmaps = false;
+	t.needsUpdate = true;
+	return t;
 }

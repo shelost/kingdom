@@ -47,17 +47,18 @@ const REGIONS = {
 		projection: { kind: 'albers', parallels: [29.5, 45.5], rotate: [96, 0], center: [-0.6, 38.7] },
 		lon: [-127, -64],
 		lat: [23, 51],
-		nx: 720,
+		nx: 900,
 		zoom: 6,
-		margin: 0.035
+		/* wide, so Canada, Mexico and the open sea run past the screen's edge and no rectangle shows */
+		margin: 0.16
 	},
 	greece: {
 		/* conformal conic on the Aegean: the Greek world from Epirus to Ionia, with Persian Anatolia
 		   to the east and the Nile delta along the southern edge, as Tang and Japan edge the Samhan map */
 		projection: { kind: 'conformal', parallels: [33, 41], rotate: [-25.5, 0], center: [0, 36.5] },
-		lon: [19.0, 33.0],
-		lat: [30.4, 42.2],
-		nx: 760,
+		lon: [16.8, 35.2],
+		lat: [29.4, 43.6],
+		nx: 900,
 		zoom: 8,
 		margin: 0
 	}

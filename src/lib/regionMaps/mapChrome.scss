@@ -1,0 +1,787 @@
+/*
+ * The Samhan map's chrome (the settings panel, the switches, the layer strips, the time pill),
+ * lifted from MapApp.svelte so the regional maps (/map/greece, /map/america) wear exactly the same.
+ * Copied from MapApp's <style> block on 2026-12-11, with :global() unwrapped, scoped under
+ * .region-map. When MapApp's chrome changes, copy it again.
+ */
+.region-map {
+	.search-row {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		> :first-child {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+	.stats-btn {
+		transition: scale 160ms var(--ease-out);
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		margin-right: 0.5rem;
+		border-radius: 8px;
+		border: 1px solid #c9a24a88;
+		background: #2a1d12cc;
+		color: #f2c94c;
+		cursor: pointer;
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				background: #3a2a18;
+			}
+		}
+		&[aria-pressed='true'] {
+			background: #4a3416;
+			border-color: #f2c94c;
+		}
+	}
+	.map-page {
+		position: fixed;
+		inset: 0;
+		display: flex;
+		padding: 0;
+		overflow: hidden;
+		background: var(--bg);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.atlas {
+		position: relative;
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 0;
+		--map-reserve: 0rem;
+	}
+
+	.chrome {
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		pointer-events: none;
+	}
+
+	.map-close {
+		transition: scale 160ms var(--ease-out);
+		position: absolute;
+		top: calc(0.45rem + env(safe-area-inset-top, 0px));
+		right: 0.45rem;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: rgb(255 252 246 / 0.9);
+		color: var(--fg);
+		cursor: pointer;
+		pointer-events: auto;
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		html[data-theme='dark'] & {
+			background: rgb(8 8 10 / 0.9);
+		}
+	}
+
+	.corner {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		max-width: min(78%, 40rem);
+		pointer-events: auto;
+	}
+
+	.tl {
+		top: 0.45rem;
+		left: 0.45rem;
+	}
+
+	/* The settings panel. Its order is its rank: the view, then the range as rings, the switches,
+	   the six layers as strips, each layer's finer parts small beneath it, and last the lens. */
+	.panel {
+		gap: 0;
+		width: 21rem;
+		max-width: calc(100vw - 0.9rem);
+		padding: 0.35rem;
+		border: 1px solid var(--hairline);
+		border-radius: 1.15rem;
+		background: rgb(8 8 10 / 0.86);
+		backdrop-filter: blur(14px) saturate(1.2);
+		-webkit-backdrop-filter: blur(14px) saturate(1.2);
+		box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.7);
+		html[data-theme='light'] & {
+			background: rgb(255 252 246 / 0.92);
+		}
+		& .seg {
+			background: rgb(255 255 255 / 0.035);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+			html[data-theme='light'] & {
+				background: rgb(0 0 0 / 0.03);
+			}
+		}
+	}
+	.panel-head {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		& > .seg {
+			flex: 1;
+		}
+	}
+	.fold {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.05rem;
+		height: 2.1rem;
+		padding: 0 0.45rem 0 0.55rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg-faint);
+		cursor: pointer;
+		transition: color 200ms var(--ease), scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--fg);
+			}
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+		}
+		& .chev {
+			transition: rotate 240ms var(--ease-out);
+		}
+	}
+	.panel.folded .fold .chev {
+		rotate: 180deg;
+	}
+	.panel-body {
+		display: grid;
+		grid-template-rows: 1fr;
+		transition:
+			grid-template-rows 260ms var(--ease-out),
+			opacity 240ms var(--ease);
+	}
+	.panel.folded .panel-body {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	.panel-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		min-height: 0;
+		max-height: calc(100dvh - 15rem - var(--tabbar-space, 0px));
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+		padding: 0.5rem 0.15rem 0.15rem;
+		scrollbar-width: thin;
+	}
+	.panel.folded .panel-inner {
+		overflow: hidden;
+	}
+	.sect {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+	.cap {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin: 0;
+		padding-left: 0.3rem;
+		font-size: 0.6rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
+	}
+	.cap-note {
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--gold);
+	}
+
+	/* real switches: a track and a knob, so an on/off reads apart from a filter */
+	.switches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.9rem;
+		padding: 0.1rem 0.3rem;
+	}
+	.switch {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.15rem 0;
+		border: 0;
+		background: none;
+		color: var(--fg-faint);
+		font: inherit;
+		font-size: 0.76rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: color 200ms var(--ease), scale 160ms var(--ease-out);
+		&:hover,
+		&[aria-checked='true'] {
+			color: var(--fg-strong);
+		}
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+		& .material-symbols-outlined {
+			font-size: 1rem;
+		}
+	}
+	.track {
+		position: relative;
+		flex: none;
+		width: 1.85rem;
+		height: 1.05rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 18%, transparent);
+		transition: background 220ms var(--ease);
+	}
+	.knob {
+		position: absolute;
+		top: 0.125rem;
+		left: 0.125rem;
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 50%;
+		background: var(--fg-strong);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+		transition: translate 240ms var(--ease);
+	}
+	.switch[aria-checked='true'] .track {
+		background: var(--gold);
+	}
+	.switch[aria-checked='true'] .knob {
+		translate: 0.8rem 0;
+		background: #fffaf0;
+	}
+
+	/* the layers, a stack of strips */
+	.layers {
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+	}
+	.sect.paused .layers {
+		opacity: 0.45;
+		filter: grayscale(0.7);
+	}
+	.strip {
+		position: relative;
+		display: flex;
+		align-items: stretch;
+		height: 2.05rem;
+		border: 1px solid rgb(255 255 255 / 0.08);
+		border-radius: 0.6rem;
+		overflow: hidden;
+		background: #222;
+		color: #fff;
+		& > svg {
+			filter: grayscale(0.85) brightness(0.62);
+			transition: filter 260ms var(--ease);
+		}
+		@media (hover: hover) and (pointer: fine) {
+			&:hover > svg {
+				filter: grayscale(0.4) brightness(0.85);
+			}
+		}
+	}
+	.layer.on .strip {
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
+		&::before {
+			content: '';
+			position: absolute;
+			z-index: 2;
+			top: 0.3rem;
+			bottom: 0.3rem;
+			left: 0;
+			width: 3px;
+			border-radius: 0 3px 3px 0;
+			background: var(--gold);
+		}
+		& > svg {
+			filter: none;
+		}
+	}
+	.layer.away .strip > svg {
+		filter: grayscale(1) brightness(0.4);
+	}
+	.layer.solo .strip {
+		box-shadow:
+			inset 0 0 0 2px var(--gold),
+			0 0 12px -2px color-mix(in srgb, var(--gold) 60%, transparent);
+	}
+	.strip-main {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		flex: 1;
+		min-width: 0;
+		padding: 0 0.5rem;
+		border: 0;
+		background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.35) 55%, transparent);
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+		cursor: pointer;
+		& .material-symbols-outlined {
+			font-size: 1rem;
+		}
+		&:disabled {
+			cursor: default;
+			opacity: 0.7;
+		}
+	}
+	.strip-name {
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+	.strip-sub {
+		overflow: hidden;
+		font-size: 0.62rem;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		opacity: 0.8;
+	}
+	.strip-btn {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 1.9rem;
+		padding: 0;
+		border: 0;
+		border-left: 1px solid rgb(255 255 255 / 0.12);
+		background: rgb(0 0 0 / 0.55);
+		color: rgb(255 255 255 / 0.75);
+		cursor: pointer;
+		transition:
+			color 200ms var(--ease),
+			background 200ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: #fff;
+				background: rgb(0 0 0 / 0.55);
+			}
+		}
+		& .material-symbols-outlined {
+			font-size: 1.05rem;
+			transition: rotate 260ms var(--ease);
+		}
+	}
+	.caret[aria-expanded='true'] .material-symbols-outlined {
+		rotate: 180deg;
+	}
+	.only[aria-pressed='true'] {
+		color: var(--gold);
+	}
+
+	/* the least of it: each layer's parts, small and quiet under the strip */
+	.parts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1rem 0.15rem;
+		padding: 0.2rem 0.2rem 0.15rem 0.7rem;
+	}
+	.part,
+	.season {
+		& .material-symbols-outlined {
+			font-size: 0.85rem;
+		}
+	}
+	.part,
+	.season,
+	.mbtn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		padding: 0.12rem 0.4rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--fg-faint);
+		font: inherit;
+		font-size: 0.66rem;
+		cursor: pointer;
+		opacity: 0.75;
+		transition:
+			color 200ms var(--ease),
+			opacity 200ms var(--ease),
+			background 200ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				opacity: 1;
+			}
+		}
+	}
+	.part[aria-pressed='true'],
+	.season[aria-checked='true'],
+	.mbtn[aria-pressed='true'] {
+		color: var(--fg-strong);
+		background: color-mix(in srgb, var(--fg) 9%, transparent);
+		opacity: 1;
+	}
+	.part[aria-pressed='false'] {
+		text-decoration: line-through;
+		text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
+	}
+	.seasons {
+		display: inline-flex;
+		margin-left: 0.2rem;
+		padding-left: 0.3rem;
+		border-left: 1px solid var(--hairline);
+	}
+	.season {
+		padding: 0.12rem 0.25rem;
+	}
+	.minor {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.3rem 0.3rem 0;
+		border-top: 1px solid var(--hairline);
+	}
+	.mrow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1rem;
+	}
+	.mcap {
+		width: 3.4rem;
+		font-size: 0.56rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
+		opacity: 0.8;
+	}
+
+	/* the map's centre moves right by half the open panel, so what it centres stays in view */
+	/*
+	 * On a wide screen the frame is always as wide as the screen plus the panel, and slides by half the
+	 * panel: so opening the panel moves the map on the compositor, where animating its edge re-laid and
+	 * resized the WebGL canvas on every frame of the slide.
+	 */
+	@media (min-width: 1041px) {
+		.atlas .frame {
+			right: -21.5rem;
+			transform: translateX(-10.75rem);
+			transition: transform 260ms var(--ease-out);
+		}
+		.atlas.open .frame {
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.atlas .frame {
+			transition: none;
+		}
+	}
+
+	.timepill {
+		position: absolute;
+		z-index: 80;
+		left: 50%;
+		bottom: calc(0.55rem + var(--tabbar-space, 0px));
+		translate: -50% 0;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.35rem;
+		width: min(58rem, calc(100% - 1.4rem));
+		max-width: 58rem;
+		padding: 0.65rem 0.85rem 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: 1.2rem;
+		background: rgb(8 8 10 / 0.94);
+		backdrop-filter: blur(12px) saturate(1.2);
+		-webkit-backdrop-filter: blur(12px) saturate(1.2);
+		box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.7);
+		pointer-events: auto;
+		html[data-theme='light'] & {
+			background: rgb(255 252 246 / 0.9);
+		}
+	}
+
+	.timepill .seg {
+		width: min(18rem, calc(100vw - 2rem));
+	}
+
+	.timepill.wide {
+		width: min(58rem, calc(100% - 1.4rem));
+	}
+
+	/** Before time, the years wait, dimmed; a touch on them returns to history. */
+	.years.before {
+		opacity: 0.45;
+		transition: opacity 200ms ease;
+	}
+
+	.timepill.wide .seg {
+		width: min(18rem, 100%);
+	}
+
+	.dock {
+		position: absolute;
+		z-index: 7;
+		top: 3.6rem;
+		right: 0.55rem;
+		bottom: calc(8.6rem + var(--tabbar-space, 0px));
+		&.tall {
+			bottom: calc(9.4rem + var(--tabbar-space, 0px));
+		}
+		&.taller {
+			bottom: calc(11.6rem + var(--tabbar-space, 0px));
+		}
+		width: min(22rem, calc(100% - 1.2rem));
+		pointer-events: auto;
+		& .preview {
+			height: 100%;
+		}
+	}
+
+	.chron-dock {
+		width: min(24.5rem, calc(100% - 1.2rem));
+		/* clear of the timeline, which stands taller in the story view (the campaign lane) */
+		&.tall {
+			bottom: calc(12.4rem + var(--tabbar-space, 0px));
+		}
+	}
+
+	.dock-x {
+		transition: scale 160ms var(--ease-out);
+		position: absolute;
+		z-index: 2;
+		top: 0.45rem;
+		right: 0.45rem;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: rgb(8 8 10 / 0.72);
+		color: var(--fg-strong);
+		cursor: pointer;
+		backdrop-filter: blur(8px);
+		html[data-theme='light'] & {
+			background: rgb(255 252 246 / 0.9);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.1rem;
+		}
+	}
+
+	/* Exclusive segmented control: one sliding thumb behind the pressed option. */
+
+	.seg {
+		--n: 2;
+		--i: 0;
+		position: relative;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		align-items: stretch;
+		gap: 0;
+		padding: 0.18rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: rgb(8 8 10 / 0.72);
+		backdrop-filter: blur(10px) saturate(1.2);
+		-webkit-backdrop-filter: blur(10px) saturate(1.2);
+		isolation: isolate;
+		html[data-theme='light'] & {
+			background: rgb(255 252 246 / 0.88);
+		}
+	}
+
+	.seg-thumb {
+		position: absolute;
+		z-index: 0;
+		top: 0.18rem;
+		bottom: 0.18rem;
+		left: 0.18rem;
+		width: calc((100% - 0.36rem) / var(--n));
+		/* a percentage of its own width: one button's width per step */
+		transform: translateX(calc(var(--i) * 100%));
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 2px 8px -2px color-mix(in srgb, var(--gold) 35%, transparent);
+		pointer-events: none;
+		transition: transform 240ms var(--ease-out);
+	}
+
+	.seg-btn {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.28rem;
+		min-height: 1.85rem;
+		padding: 0.28rem 0.7rem;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		font: inherit;
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: var(--tracking-ui);
+		color: var(--fg-faint);
+		cursor: pointer;
+		white-space: nowrap;
+		transition:
+			color 240ms var(--ease),
+			background 280ms var(--ease),
+			box-shadow 280ms var(--ease),
+			opacity 240ms var(--ease),
+			scale 160ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--fg);
+			}
+		}
+	}
+
+	.seg:not(.multi) .seg-btn[aria-pressed='true'] {
+		color: var(--fg-strong);
+	}
+
+	.seg-btn .material-symbols-outlined {
+		font-size: 1.05em;
+		line-height: 1;
+	}
+
+	.frame {
+		position: absolute;
+		inset: 0;
+		/* its own layer, so map names never draw over the settings */
+		z-index: 0;
+	}
+
+	@media (max-width: 1040px) {
+		.tl {
+			top: calc(3.5rem + env(safe-area-inset-top, 0px));
+		}
+		.seg-btn {
+			min-height: 2.35rem;
+			padding: 0.4rem 0.85rem;
+			font-size: 0.84rem;
+		}
+		.dock {
+			top: calc(3.5rem + env(safe-area-inset-top, 0px));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.seg-btn:has(.material-symbols-outlined) .chip-text {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+		.seg-btn:has(.material-symbols-outlined) {
+			position: relative;
+			padding: 0 0.7rem;
+			min-width: 2.5rem;
+		}
+		.seg-btn .material-symbols-outlined {
+			font-size: 1.25rem;
+		}
+	}
+
+	.headcount {
+		list-style: none;
+		margin: 0.3rem 0 0.2rem;
+		padding: 0 0.4rem;
+		display: grid;
+		gap: 0.18rem;
+		font-size: 0.72rem;
+	}
+	.headcount li {
+		display: grid;
+		grid-template-columns: 4.6rem 1fr 2.6rem;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.hc-name {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		opacity: 0.85;
+	}
+	.hc-bar {
+		height: 0.42rem;
+		border-radius: 99px;
+		background: color-mix(in srgb, currentColor 10%, transparent);
+		overflow: hidden;
+	}
+	.hc-bar i {
+		display: block;
+		height: 100%;
+		min-width: 2px;
+		border-radius: 99px;
+		background: var(--hc);
+	}
+	.hc-n {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.8;
+	}
+	.hc-none {
+		opacity: 0.6;
+		font-style: italic;
+	}
+
+	/* Press feedback: every button answers the finger. `scale` is its own property, so it never fights a transform. */
+	.season:active,
+	.mbtn:active,
+	.seg-btn:active,
+	.switch:active,
+	.strip-btn:active,
+	.fold:active,
+	.dock-x:active,
+	.map-close:active,
+	.stats-btn:active {
+		scale: 0.96;
+	}
+}
+
+/* the map switcher: links that mark the page they are on, as the view chips mark theirs */
+.region-map .seg:not(.multi) .seg-btn[aria-current='page'] {
+	color: var(--fg-strong, var(--fg));
+}

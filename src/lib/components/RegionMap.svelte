@@ -1,33 +1,79 @@
 <script lang="ts">
 	/**
-	 * A regional map page (/map/america, /map/greece): the 3D local view, a panel of layers and the
-	 * powers' marks, and a card for whatever the reader opens. Every card says how we know it.
+	 * A regional map page (/map/america, /map/greece), in the Samhan map's own chrome (MapApp): the
+	 * settings panel with its switches and layer strips, each layer's parts folded beneath it, and a
+	 * card on the right for whatever the reader opens. Every card says how we know it.
 	 */
+	import { slide, fly } from 'svelte/transition';
 	import KitStage from './diagrams/three/KitStage.svelte';
+	import MapLayerStrip from './MapLayerStrip.svelte';
+	import MapSearch, { type MapFind } from './MapSearch.svelte';
 	import { REGION_SCENE } from './diagrams/three/scenes';
-	import { REGION_SPECS, type RegionLayer, type Sure } from '$lib/regionMaps';
+	import type { RegionLayerKey, RegionPart } from './diagrams/three/scenes/region/RegionScene.svelte';
+	import { REGION_SPECS, type Sure } from '$lib/regionMaps';
+	import { logoSvg } from '$lib/regionMaps/logos';
+	import { NATIONAL, PEOPLE_PER_US_FIGURE, RACES, US_POPULATION } from '$lib/regionMaps/usPeople';
+	import '$lib/regionMaps/mapChrome.scss';
 
 	let { id }: { id: 'america' | 'greece' } = $props();
 	const spec = $derived(REGION_SPECS[id]);
 
-	type LayerKey = RegionLayer | 'names' | 'rivers';
-	let layers = $state<Record<LayerKey, boolean>>({ myth: true, political: true, military: true, economic: true, natural: false, names: true, rivers: true });
+	let layers = $state<Record<RegionLayerKey, boolean>>({ myth: true, political: true, military: true, economic: true, natural: true, elevation: false, population: false });
+	let parts = $state<Record<RegionPart, boolean>>({ gods: true, holy: true, fields: true, realms: true, cities: true, companies: true, universities: true, resources: true, woods: true, rivers: true, landNames: true });
+	let openParts = $state<Partial<Record<RegionLayerKey, boolean>>>({});
+	let solo = $state<RegionLayerKey | null>(null);
+	let saved: Record<RegionLayerKey, boolean> | null = null;
+	let labels = $state(true);
+	let motion = $state(true);
 	let picked = $state<string | null>(null);
 	let folded = $state(false);
 
-	const LAYERS = $derived(
+	const TYPES = $derived(
 		(
 			[
-				['myth', 'Mythical', id === 'greece' ? 'Gods, oracles, sanctuaries' : 'Sacred lands, churches, shrines', 'auto_awesome'],
-				['political', 'Political', id === 'greece' ? 'Poleis, leagues, empires' : 'States, capital, cities', 'flag'],
-				['military', 'Military', id === 'greece' ? 'Battles and Xerxes’ march' : 'Battlefields', 'swords'],
-				['economic', 'Economic', 'Headquarters, farms, oil, ports', 'payments'],
-				['natural', 'Natural', 'Parks and peaks', 'forest'],
-				['names', 'Names', 'Regions, seas, ranges', 'title'],
-				['rivers', 'Rivers', '', 'water']
+				['myth', 'Mythical', 'auto_awesome', id === 'greece' ? 'Gods, oracles, sanctuaries' : 'Founders, sacred lands, shrines'],
+				['political', 'Political', 'flag', id === 'greece' ? 'Poleis, leagues, empires' : 'States, capital, cities'],
+				['military', 'Military', 'swords', id === 'greece' ? 'Battles and Xerxes’ march' : 'Battlefields'],
+				['economic', 'Economic', 'payments', id === 'greece' ? 'Mines, harvests, trade' : 'Headquarters, universities, resources'],
+				['natural', 'Natural', 'forest', 'Woods, rivers, plains, deserts'],
+				['elevation', 'Elevation', 'landscape', 'Height in colour, contours, peaks'],
+				['population', 'Population', 'groups', id === 'america' ? 'Who lives where, by the Census' : 'In Athens and Persia alike: not yet']
 			] as const
-		).filter(([k]) => spec.sites.some((s) => s.layer === k) || k === 'names' || k === 'rivers' || (k === 'military' && spec.routes?.length))
+		).map(([k, en, icon, sub]) => ({ id: k as RegionLayerKey, en, icon, sub, here: k === 'population' ? id === 'america' : k === 'military' ? spec.sites.some((s) => s.layer === 'military') || !!spec.routes?.length : true }))
 	);
+	const PARTS: Partial<Record<RegionLayerKey, { id: RegionPart; en: string; icon: string }[]>> = $derived({
+		myth: [
+			{ id: 'gods', en: id === 'greece' ? 'Gods' : 'Founders', icon: 'auto_awesome' },
+			{ id: 'holy', en: 'Holy places', icon: 'temple_buddhist' },
+			...(spec.fields?.length ? [{ id: 'fields' as const, en: 'Fields of power', icon: 'blur_on' }] : [])
+		],
+		political: [
+			{ id: 'realms', en: id === 'greece' ? 'Realms and borders' : 'States and borders', icon: 'flag' },
+			{ id: 'cities', en: 'Cities', icon: 'location_city' }
+		],
+		economic: [
+			...(spec.companies?.length ? [{ id: 'companies' as const, en: 'Headquarters', icon: 'domain' }] : []),
+			...(spec.universities?.length ? [{ id: 'universities' as const, en: 'Universities', icon: 'school' }] : []),
+			{ id: 'resources', en: 'Resources', icon: 'oil_barrel' }
+		],
+		natural: [
+			{ id: 'woods', en: 'Woods', icon: 'park' },
+			{ id: 'rivers', en: 'Rivers', icon: 'water' },
+			{ id: 'landNames', en: 'Land names', icon: 'title' }
+		]
+	});
+
+	function toggleSolo(k: RegionLayerKey) {
+		if (solo === k) {
+			if (saved) layers = saved;
+			solo = null;
+			saved = null;
+			return;
+		}
+		if (!solo) saved = { ...layers };
+		solo = k;
+		for (const t of TYPES) layers[t.id] = t.id === k;
+	}
 
 	const SURE: Record<Sure, string> = { record: 'Record', archaeology: 'Dug', legend: 'Legend', placed: 'Placed' };
 	const SURE_NOTE: Record<Sure, string> = {
@@ -39,6 +85,14 @@
 
 	const card = $derived.by(() => {
 		if (!picked) return null;
+		if (picked.startsWith('co:')) {
+			const c = spec.companies?.find((x) => `co:${x.id}` === picked);
+			return c ? { kind: 'company' as const, c } : null;
+		}
+		if (picked.startsWith('uni:')) {
+			const u = spec.universities?.find((x) => `uni:${x.id}` === picked);
+			return u ? { kind: 'uni' as const, u } : null;
+		}
 		const polity = spec.polities?.find((p) => p.id === picked);
 		if (polity) return { kind: 'polity' as const, polity };
 		const deity = spec.deities?.find((d) => d.id === picked);
@@ -52,6 +106,39 @@
 	});
 	const sideName = (k?: string) => spec.polities?.find((p) => p.id === k)?.en ?? spec.sides.find((s) => s.id === k)?.en;
 	const sideColor = (k?: string) => spec.polities?.find((p) => p.id === k)?.color ?? spec.sides.find((s) => s.id === k)?.color;
+	const cardColor = $derived(
+		!card
+			? '#c9a36a'
+			: card.kind === 'polity'
+				? card.polity.color
+				: card.kind === 'zone'
+					? card.zone.color
+					: card.kind === 'deity'
+						? card.deity.color
+						: card.kind === 'field'
+							? card.field.color
+							: card.kind === 'uni'
+								? card.u.color
+								: card.kind === 'company'
+									? '#e8c35a'
+									: (sideColor(card.site.side) ?? '#c9a36a')
+	);
+
+	/* the search: everything with a name */
+	const finds = $derived<MapFind[]>([
+		...(spec.deities ?? []).map((d) => ({ key: d.id, en: d.en, ko: d.en, also: [d.epithet], kind: { en: id === 'greece' ? 'God' : 'Founder', ko: '신', icon: 'auto_awesome' }, color: '#e8c35a' })),
+		...(spec.polities ?? []).map((p) => ({ key: p.id, en: p.en, ko: p.en, also: p.native ? [p.native] : [], kind: { en: 'Realm', ko: '나라', icon: 'flag' }, color: p.color })),
+		...(spec.companies ?? []).map((c) => ({ key: `co:${c.id}`, en: c.en, ko: c.en, also: [c.city], kind: { en: 'Headquarters', ko: '본사', icon: 'domain' }, color: '#2f9e5b' })),
+		...(spec.universities ?? []).map((u) => ({ key: `uni:${u.id}`, en: u.en, ko: u.en, also: [u.city], kind: { en: 'University', ko: '대학', icon: 'school' }, color: u.color })),
+		...spec.sites.map((s) => ({ key: s.id, en: s.en, ko: s.en, also: s.native ? [s.native] : [], kind: { en: s.layer[0].toUpperCase() + s.layer.slice(1), ko: s.layer, icon: 'place' }, color: sideColor(s.side) }))
+	]);
+	function found(f: MapFind) {
+		picked = f.key;
+		const layer = f.key.startsWith('co:') || f.key.startsWith('uni:') ? 'economic' : spec.deities?.some((d) => d.id === f.key) ? 'myth' : spec.polities?.some((p) => p.id === f.key) ? 'political' : spec.sites.find((s) => s.id === f.key)?.layer;
+		if (layer) layers[layer as RegionLayerKey] = true;
+	}
+
+	const millions = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `${Math.round(n / 1000)}k`);
 </script>
 
 <svelte:head>
@@ -61,356 +148,317 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (picked = null)} />
 
-<main class="region-page">
-	<div class="stage">
-		<KitStage scene={REGION_SCENE} active orbit fill keepFallback={false} maxZoom={24} sceneProps={{ id, layers: { ...layers }, picked, onpick: (k: string) => (picked = picked === k ? null : k) }}>
-			{#snippet fallback()}
-				<div class="loading">Loading the map…</div>
-			{/snippet}
-		</KitStage>
-	</div>
+<main class="map-page region-map">
+	<div class="atlas" class:open={!folded}>
+		<div class="frame">
+			<KitStage
+				scene={REGION_SCENE}
+				active
+				orbit
+				fill
+				keepFallback={false}
+				maxZoom={24}
+				sceneProps={{ id, layers: { ...layers }, parts: { ...parts }, labels, motion, picked, onpick: (k: string) => (picked = picked === k ? null : k) }}
+			>
+				{#snippet fallback()}
+					<div class="loading">Loading the map…</div>
+				{/snippet}
+			</KitStage>
+		</div>
+		<div class="chrome">
+			<div class={['corner', 'tl', 'panel', { folded }]}>
+				<div class="panel-head">
+					<div class="seg" style:--n={3} style:--i={id === 'greece' ? 1 : 2} role="group" aria-label="Which map">
+						<span class="seg-thumb" aria-hidden="true"></span>
+						<a class="seg-btn" href="/map"><span class="chip-text">Samhan</span></a>
+						<a class="seg-btn" href="/map/greece" aria-current={id === 'greece' ? 'page' : undefined}><span class="chip-text">Greece</span></a>
+						<a class="seg-btn" href="/map/america" aria-current={id === 'america' ? 'page' : undefined}><span class="chip-text">America</span></a>
+					</div>
+					<button type="button" class="fold" aria-expanded={!folded} title={folded ? 'Show the map settings' : 'Hide the map settings'} onclick={() => (folded = !folded)}>
+						<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+						<span class="material-symbols-outlined chev" aria-hidden="true">expand_less</span>
+					</button>
+				</div>
+				<div class="search-row">
+					<MapSearch items={finds} ko={false} onpick={found} />
+				</div>
+				<div class="panel-body" inert={folded}>
+					<div class="panel-inner">
+						<section class="sect">
+							<h2 class="cap">{spec.title}<span class="cap-note">{spec.era}</span></h2>
+							<p class="blurb">{spec.blurb}</p>
+						</section>
 
-	<aside class="panel" class:folded>
-		<header>
-			<a class="back" href="/map"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Samhan</a>
-			<button class="fold" onclick={() => (folded = !folded)} aria-label={folded ? 'Open the panel' : 'Fold the panel'}>
-				<span class="material-symbols-outlined" aria-hidden="true">{folded ? 'expand_more' : 'expand_less'}</span>
-			</button>
-		</header>
-		<h1>{spec.title}{#if spec.native}<i>{spec.native}</i>{/if}</h1>
-		{#if !folded}
-			<p class="era">{spec.era}</p>
-			<p class="blurb">{spec.blurb}</p>
-
-			<h2>Layers</h2>
-			<ul class="layers">
-				{#each LAYERS as [k, label, sub, icon] (k)}
-					<li>
-						<button class:on={layers[k]} onclick={() => (layers[k] = !layers[k])} aria-pressed={layers[k]}>
-							<span class="material-symbols-outlined" aria-hidden="true">{icon}</span>
-							<b>{label}</b>{#if sub}<small>{sub}</small>{/if}
-						</button>
-					</li>
-				{/each}
-			</ul>
-
-			{#if spec.deities?.length}
-				<h2>{id === 'greece' ? 'The gods' : 'The pantheon: founders and inventors'}</h2>
-				<ul class="gods">
-					{#each spec.deities as d (d.id)}
-						<li>
-							<button class:on={picked === d.id} onclick={() => (picked = picked === d.id ? null : d.id)} style:--pc={d.color} title={d.domain}>
-								<b>{d.en}</b><small>{d.epithet}</small>
+						<div class="switches">
+							<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => (labels = !labels)}>
+								<span class="track" aria-hidden="true"><span class="knob"></span></span>
+								<span class="material-symbols-outlined" aria-hidden="true">title</span>Names
 							</button>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-
-			{#if spec.polities?.length}
-				<h2>{id === 'greece' ? 'The powers' : 'Powers'}</h2>
-				<ul class="powers">
-					{#each spec.polities as p (p.id)}
-						<li>
-							<button class:on={picked === p.id} onclick={() => (picked = picked === p.id ? null : p.id)} style:--pc={p.color}>
-								<span class="sign">{p.sign}</span>
-								<span class="pname"><b>{p.en}</b><small>{p.motto}</small></span>
+							<button type="button" role="switch" class="switch" aria-checked={motion} onclick={() => (motion = !motion)} title="Motion: the sea, the holy places turning, the marches’ pulses, the crowds">
+								<span class="track" aria-hidden="true"><span class="knob"></span></span>
+								<span class="material-symbols-outlined" aria-hidden="true">animation</span>Motion
 							</button>
-						</li>
-					{/each}
-				</ul>
-			{/if}
+						</div>
 
-			<h2>Sides</h2>
-			<ul class="sides">
-				{#each spec.sides as s (s.id)}
-					<li title={s.note}><i style:background={s.color}></i>{s.en}</li>
-				{/each}
-			</ul>
-			<p class="sources"><b>Sources.</b> {spec.sources.join('; ')}.</p>
-			<p class="others">Other maps: <a href="/map">Samhan</a> · {#if id !== 'greece'}<a href="/map/greece">Greece</a>{:else}<a href="/map/america">America</a>{/if}</p>
+						<section class="sect">
+							<h2 class="cap">Layers</h2>
+							<div class="layers" role="group" aria-label="Map layers">
+								{#each TYPES as t (t.id)}
+									{@const hasParts = t.here && (!!PARTS[t.id]?.length || (t.id === 'population' && layers.population))}
+									{@const opened = hasParts && !!openParts[t.id]}
+									<div class="layer" class:on={layers[t.id] && t.here} class:away={!t.here} class:solo={solo === t.id}>
+										<div class="strip">
+											<MapLayerStrip id={t.id} />
+											<button type="button" class="strip-main" aria-pressed={layers[t.id] && t.here} disabled={!t.here} title={t.sub} onclick={() => (layers[t.id] = !layers[t.id])}>
+												<span class="material-symbols-outlined" aria-hidden="true">{t.icon}</span>
+												<span class="strip-name">{t.en}</span>
+												<span class="strip-sub">{t.sub}</span>
+											</button>
+											{#if hasParts}
+												<button type="button" class="strip-btn caret" aria-expanded={opened} title="Its parts" onclick={() => (openParts[t.id] = !openParts[t.id])}>
+													<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+												</button>
+											{/if}
+											{#if t.here}
+												<button
+													type="button"
+													class="strip-btn only"
+													aria-pressed={solo === t.id}
+													title={solo === t.id ? 'Bring the other layers back' : 'Only this layer'}
+													onclick={() => toggleSolo(t.id)}
+												>
+													<span class="material-symbols-outlined" aria-hidden="true">{solo === t.id ? 'check_box' : 'check_box_outline_blank'}</span>
+												</button>
+											{/if}
+										</div>
+										{#if opened && t.id === 'population'}
+											<!-- the groups side by side, as the Samhan map shows its realms: the bar is the nation's share -->
+											<ul class="headcount" transition:slide={{ duration: 200 }}>
+												{#each RACES as r (r.id)}
+													<li style:--hc={r.color}>
+														<span class="hc-name">{r.en}</span>
+														<span class="hc-bar"><i style:width="{(NATIONAL[r.id] / NATIONAL.white) * 100}%"></i></span>
+														<span class="hc-n" title="{Math.round((NATIONAL[r.id] / 100) * (US_POPULATION / PEOPLE_PER_US_FIGURE))} figures">{millions((NATIONAL[r.id] / 100) * US_POPULATION)}</span>
+													</li>
+												{/each}
+												<li class="hc-none">One figure for every {PEOPLE_PER_US_FIGURE.toLocaleString()} people. Census 2020 mix, Vintage 2024 sizes; Hispanic of any race, the others not Hispanic.</li>
+											</ul>
+										{:else if opened}
+											<div class="parts" transition:slide={{ duration: 200 }}>
+												{#each PARTS[t.id] ?? [] as part (part.id)}
+													<button type="button" class="part" aria-pressed={parts[part.id]} onclick={() => (parts[part.id] = !parts[part.id])}>
+														<span class="material-symbols-outlined" aria-hidden="true">{part.icon}</span>{part.en}
+													</button>
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{/each}
+							</div>
+						</section>
+
+						{#if spec.polities?.length}
+							<section class="sect">
+								<h2 class="cap">The powers</h2>
+								<ul class="headcount powers">
+									{#each spec.polities as p (p.id)}
+										<li style:--hc={p.color}>
+											<button type="button" class="power" onclick={() => (picked = p.id)}><span class="sign">{p.sign}</span><span class="hc-name">{p.en}</span><small>{p.motto}</small></button>
+										</li>
+									{/each}
+								</ul>
+							</section>
+						{/if}
+						<p class="sources"><b>Sources.</b> {spec.sources.join('; ')}.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{#if card}
+			<aside class="dock" transition:fly={{ x: 28, duration: 220 }}>
+				<article class="preview card" style:--pc={cardColor}>
+					<button type="button" class="dock-x" onclick={() => (picked = null)} aria-label="Close">
+						<span class="material-symbols-outlined" aria-hidden="true">close</span>
+					</button>
+					{#if card.kind === 'company'}
+						{@const c = card.c}
+						<div class="head"><span class="logo">{@html logoSvg(c.logo)}</span><h3>{c.en}</h3></div>
+						<p class="kicker">Headquarters · {c.city}</p>
+						<p>{c.what}</p>
+						{#if c.god}
+							{@const g = spec.deities?.find((d) => d.id === c.god)}
+							{#if g}<p class="motto">Its god: <button type="button" class="link" onclick={() => (picked = g.id)}>{g.en}, {g.epithet}</button></p>{/if}
+						{/if}
+						<p class="sure"><b class="tag record">Record</b> The company’s own address, 2025. The mark is a simplified sign of its logo; the name and logo are its owner’s.</p>
+					{:else if card.kind === 'uni'}
+						{@const u = card.u}
+						<div class="head"><span class="shield" style:--uc={u.color} style:--ue={u.edge}>{u.mark.split(' ')[0]}</span><h3>{u.en}</h3></div>
+						<p class="kicker">{u.city} · founded {u.founded}</p>
+						<dl>
+							{#if u.rank}<dt>Rank</dt><dd>{u.rank} among national universities (U.S. News, 2025–26)</dd>{:else}<dt>Rank</dt><dd>A service academy, ranked apart</dd>{/if}
+						</dl>
+						<p class="sure"><b class="tag record">Record</b> U.S. News &amp; World Report, Best National Universities 2025–26. Ties share a number.</p>
+					{:else if card.kind === 'polity'}
+						{@const p = card.polity}
+						<div class="head"><span class="sign big">{p.sign}</span><h3>{p.en}{#if p.native}<i>{p.native}</i>{/if}</h3></div>
+						<p class="motto">{p.motto}</p>
+						<dl>
+							{#each p.traits as tr (tr.k)}<dt>{tr.k}</dt><dd>{tr.v}</dd>{/each}
+							<dt>Sign</dt><dd>{p.signNote}</dd>
+							<dt>Side</dt><dd>{sideName(p.side)}</dd>
+						</dl>
+						<p class="sure">The marks are the Greeks’ own contrasts, simplified as handholds. Record: Herodotus, Thucydides. The borders are drawn from the leagues of 480 BC: a placement, not a survey.</p>
+					{:else if card.kind === 'deity'}
+						{@const d = card.deity}
+						<h3>{d.en}{#if d.native}<i>{d.native}</i>{/if}</h3>
+						<p class="motto">{d.epithet}</p>
+						<dl>
+							<dt>{id === 'greece' ? 'Rules' : 'Domain'}</dt><dd>{d.domain}</dd>
+							<dt>Known by</dt><dd>{d.iconography}</dd>
+							<dt>Temper</dt><dd>{d.temperament}</dd>
+							<dt>Seat</dt><dd>{d.home}</dd>
+						</dl>
+						<p>{d.note}</p>
+						<p class="sure"><b class="tag {d.sure}">{SURE[d.sure]}</b> {id === 'america' ? 'A real person; the halo is the map’s conceit: America’s gods are its founders and inventors.' : SURE_NOTE[d.sure]}{#if d.living} Living.{/if}</p>
+					{:else if card.kind === 'field'}
+						<h3>{card.field.en}</h3>
+						<p>{card.field.note}</p>
+					{:else if card.kind === 'zone'}
+						<h3>{card.zone.en}</h3>
+						<p>{card.zone.note}</p>
+					{:else}
+						{@const s = card.site}
+						<h3>{s.en}{#if s.native}<i>{s.native}</i>{/if}</h3>
+						<p class="kicker">
+							{#if s.date}<span>{s.date}</span>{/if}
+							{#if s.who}<span>{s.who}</span>{/if}
+							{#if s.side && sideName(s.side)}<span class="side">{sideName(s.side)}</span>{/if}
+						</p>
+						<p>{s.note}</p>
+						<p class="sure"><b class="tag {s.sure}">{SURE[s.sure]}</b> {SURE_NOTE[s.sure]}</p>
+					{/if}
+				</article>
+			</aside>
 		{/if}
-	</aside>
-
-	{#if card}
-		<article class="card" style:--pc={card.kind === 'polity' ? card.polity.color : card.kind === 'zone' ? card.zone.color : card.kind === 'deity' ? card.deity.color : card.kind === 'field' ? card.field.color : (sideColor(card.site.side) ?? '#c9a36a')}>
-			<button class="close" onclick={() => (picked = null)} aria-label="Close"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-			{#if card.kind === 'polity'}
-				{@const p = card.polity}
-				<div class="head"><span class="sign big">{p.sign}</span><h3>{p.en}{#if p.native}<i>{p.native}</i>{/if}</h3></div>
-				<p class="motto">{p.motto}</p>
-				<dl>
-					{#each p.traits as t (t.k)}<dt>{t.k}</dt><dd>{t.v}</dd>{/each}
-					<dt>Sign</dt><dd>{p.signNote}</dd>
-					<dt>Side</dt><dd>{sideName(p.side)}</dd>
-				</dl>
-				<p class="sure">The marks are the Greeks’ own contrasts, simplified as handholds. Record: Herodotus, Thucydides.</p>
-			{:else if card.kind === 'deity'}
-				{@const d = card.deity}
-				<h3>{d.en}{#if d.native}<i>{d.native}</i>{/if}</h3>
-				<p class="motto">{d.epithet}</p>
-				<dl>
-					<dt>{id === 'greece' ? 'Rules' : 'Domain'}</dt><dd>{d.domain}</dd>
-					<dt>Known by</dt><dd>{d.iconography}</dd>
-					<dt>Temper</dt><dd>{d.temperament}</dd>
-					<dt>Seat</dt><dd>{d.home}</dd>
-				</dl>
-				<p>{d.note}</p>
-				<p class="sure"><b class="tag {d.sure}">{SURE[d.sure]}</b> {id === 'america' ? 'A real person; the halo is the map’s conceit: America’s gods are its founders and inventors.' : SURE_NOTE[d.sure]}{#if d.living} Living.{/if}</p>
-			{:else if card.kind === 'field'}
-				<h3>{card.field.en}</h3>
-				<p>{card.field.note}</p>
-			{:else if card.kind === 'zone'}
-				<h3>{card.zone.en}</h3>
-				<p>{card.zone.note}</p>
-			{:else}
-				{@const s = card.site}
-				<h3>{s.en}{#if s.native}<i>{s.native}</i>{/if}</h3>
-				<p class="meta">
-					{#if s.date}<span>{s.date}</span>{/if}
-					{#if s.who}<span>{s.who}</span>{/if}
-					{#if s.side && sideName(s.side)}<span class="side">{sideName(s.side)}</span>{/if}
-				</p>
-				<p>{s.note}</p>
-				<p class="sure"><b class="tag {s.sure}">{SURE[s.sure]}</b> {SURE_NOTE[s.sure]}</p>
-			{/if}
-		</article>
-	{/if}
+	</div>
 </main>
 
 <style lang="scss">
-	.region-page {
-		position: fixed;
-		inset: 0;
-		overflow: hidden;
-		/* the deep sea's own blue, so the map's edges fall into open water */
-		background: #2f5f86;
-		color: var(--fg);
-	}
-	.stage {
-		position: absolute;
-		inset: 0;
-	}
 	.loading {
 		display: grid;
 		place-items: center;
 		height: 100%;
-		color: var(--fg-muted, #888);
+		color: var(--fg-faint);
 	}
-	.panel {
+	.frame {
 		position: absolute;
-		top: 0.75rem;
-		left: 0.75rem;
-		width: min(21rem, calc(100vw - 1.5rem));
-		max-height: calc(100dvh - 1.5rem);
-		overflow-y: auto;
-		padding: 0.9rem 1rem 1rem;
-		border-radius: 14px;
-		background: color-mix(in srgb, #15110d 88%, transparent);
-		color: #f2ead9;
-		button,
-		button b,
-		button small {
-			color: #f2ead9;
-		}
-		backdrop-filter: blur(10px);
-		box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
-		font-size: 0.85rem;
-		header {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-		}
-		h1 {
-			margin: 0.4rem 0 0.1rem;
-			font: 600 1.5rem/1.1 'Cormorant Garamond', Georgia, serif;
-			i {
-				display: block;
-				font-size: 0.9rem;
-				opacity: 0.7;
-			}
-		}
-		h2 {
-			margin: 1rem 0 0.4rem;
-			font-size: 0.68rem;
-			letter-spacing: 0.16em;
-			text-transform: uppercase;
-			opacity: 0.6;
-		}
-		a {
-			color: #e8c877;
+		inset: 0;
+		/* the open sea, so the map's edge falls into water */
+		background: #0b2a44;
+		:global(html[data-theme='light']) & {
+			background: #2a5f92;
 		}
 	}
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
+	.seg a.seg-btn {
 		text-decoration: none;
-		font-size: 0.78rem;
-		.material-symbols-outlined {
-			font-size: 1rem;
-		}
-	}
-	.fold,
-	.close {
-		border: 0;
-		background: none;
-		color: inherit;
-		cursor: pointer;
-		padding: 0.2rem;
-	}
-	.era {
-		margin: 0.2rem 0;
-		color: #e8c877;
-		font-weight: 600;
+		justify-content: center;
 	}
 	.blurb {
-		margin: 0.3rem 0 0;
-		line-height: 1.45;
-		opacity: 0.85;
-	}
-	ul {
-		list-style: none;
 		margin: 0;
-		padding: 0;
+		padding: 0 0.3rem;
+		font-size: 0.76rem;
+		line-height: 1.45;
+		color: var(--fg-muted, var(--fg-faint));
 	}
-	.gods {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
-		button {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			padding: 0.25rem 0.5rem;
-			border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
-			border-radius: 8px;
-			background: color-mix(in srgb, var(--pc) 14%, transparent);
-			color: inherit;
-			cursor: pointer;
-			text-align: left;
-			b {
-				font-size: 0.78rem;
-			}
-			small {
-				font-size: 0.64rem;
-				font-style: italic;
-				opacity: 0.75;
-			}
-			&.on {
-				background: color-mix(in srgb, var(--pc) 40%, transparent);
-			}
-		}
+	.cap .cap-note {
+		margin-left: auto;
 	}
-	.layers button,
-	.powers button {
+	.powers li {
+		grid-template-columns: 1fr;
+	}
+	.power {
+		all: unset;
 		display: flex;
 		align-items: center;
-		gap: 0.55rem;
-		width: 100%;
-		margin-bottom: 3px;
-		padding: 0.4rem 0.55rem;
-		border: 1px solid rgb(255 255 255 / 0.08);
-		border-radius: 8px;
-		background: rgb(255 255 255 / 0.03);
-		color: inherit;
-		text-align: left;
+		gap: 0.45rem;
 		cursor: pointer;
-		opacity: 0.55;
-		&.on {
-			opacity: 1;
-			border-color: rgb(232 200 119 / 0.45);
-			background: rgb(232 200 119 / 0.1);
-		}
-		small {
+		width: 100%;
+		& small {
 			margin-left: auto;
-			font-size: 0.7rem;
-			opacity: 0.7;
-		}
-	}
-	.powers button {
-		opacity: 1;
-		border-left: 4px solid var(--pc);
-		&.on {
-			background: color-mix(in srgb, var(--pc) 25%, transparent);
-		}
-		.pname {
-			display: flex;
-			flex-direction: column;
-			small {
-				margin: 0.1rem 0 0;
-				font-style: italic;
-			}
+			font-size: 0.66rem;
+			font-style: italic;
+			color: var(--fg-faint);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			max-width: 9rem;
 		}
 	}
 	.sign {
 		flex: none;
 		display: grid;
 		place-items: center;
-		min-width: 2rem;
-		height: 2rem;
-		padding: 0 0.25rem;
-		border-radius: 5px;
-		background: var(--pc);
+		min-width: 1.6rem;
+		height: 1.6rem;
+		padding: 0 0.2rem;
+		border-radius: 50%;
+		background: var(--hc, var(--pc));
 		color: #fffaf0;
-		font: 700 0.9rem/1 'Cormorant Garamond', Georgia, serif;
+		font: 700 0.78rem/1 var(--serif);
 		&.big {
-			min-width: 2.8rem;
-			height: 2.8rem;
-			font-size: 1.3rem;
+			min-width: 2.6rem;
+			height: 2.6rem;
+			font-size: 1.2rem;
 		}
 	}
-	.sides {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 0.8rem;
-		li {
-			display: flex;
-			align-items: center;
-			gap: 0.35rem;
-			font-size: 0.76rem;
-		}
-		i {
-			width: 0.75rem;
-			height: 0.75rem;
-			border-radius: 2px;
-		}
-	}
-	.sources,
-	.others {
-		margin-top: 0.9rem;
-		font-size: 0.7rem;
+	.sources {
+		margin: 0.3rem 0 0;
+		padding: 0 0.3rem;
+		font-size: 0.66rem;
 		line-height: 1.4;
-		opacity: 0.65;
+		color: var(--fg-faint);
+	}
+	.dock {
+		bottom: 1rem;
 	}
 	.card {
-		position: absolute;
-		right: 0.75rem;
-		bottom: 0.75rem;
-		width: min(24rem, calc(100vw - 1.5rem));
-		max-height: 60dvh;
+		height: auto;
+		max-height: 100%;
 		overflow-y: auto;
 		padding: 1rem 1.1rem;
 		border-top: 4px solid var(--pc);
-		border-radius: 12px;
-		background: color-mix(in srgb, #15110d 92%, transparent);
-		color: #f2ead9;
-		box-shadow: 0 8px 30px rgb(0 0 0 / 0.4);
+		background: rgb(8 8 10 / 0.9);
+		backdrop-filter: blur(14px);
 		font-size: 0.86rem;
 		line-height: 1.5;
-		.close {
-			position: absolute;
-			top: 0.5rem;
-			right: 0.5rem;
+		:global(html[data-theme='light']) & {
+			background: rgb(255 252 246 / 0.94);
 		}
 		.head {
 			display: flex;
 			align-items: center;
 			gap: 0.7rem;
 		}
+		.logo :global(svg) {
+			width: 2.6rem;
+			height: 2.6rem;
+			display: block;
+		}
+		.shield {
+			display: grid;
+			place-items: center;
+			width: 2.4rem;
+			height: 2.8rem;
+			background: var(--uc);
+			color: var(--ue);
+			font: 800 0.8rem/1 var(--serif);
+			clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+		}
 		h3 {
-			margin: 0 1.5rem 0.3rem 0;
-			font: 600 1.35rem/1.15 'Cormorant Garamond', Georgia, serif;
+			margin: 0 1.8rem 0.3rem 0;
+			font: 600 1.35rem/1.15 var(--serif);
+			color: var(--fg-strong, var(--fg));
 			i {
 				display: block;
 				font-size: 0.85rem;
@@ -419,7 +467,15 @@
 		}
 		.motto {
 			font-style: italic;
-			color: color-mix(in srgb, var(--pc) 55%, white);
+			color: color-mix(in srgb, var(--pc) 55%, var(--fg));
+		}
+		.kicker {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.3rem 0.8rem;
+			margin: 0;
+			font-size: 0.74rem;
+			color: var(--gold);
 		}
 		dl {
 			display: grid;
@@ -428,35 +484,29 @@
 			margin: 0.6rem 0;
 		}
 		dt {
-			font-size: 0.7rem;
+			font-size: 0.66rem;
 			letter-spacing: 0.1em;
 			text-transform: uppercase;
-			opacity: 0.6;
-			padding-top: 0.15rem;
+			color: var(--fg-faint);
+			padding-top: 0.2rem;
 		}
 		dd {
 			margin: 0;
 		}
-		.meta {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.3rem 0.8rem;
-			margin: 0;
-			font-size: 0.76rem;
-			opacity: 0.75;
-		}
-		.side {
-			color: color-mix(in srgb, var(--pc) 60%, white);
-		}
 		.sure {
-			font-size: 0.74rem;
-			opacity: 0.7;
+			font-size: 0.72rem;
+			color: var(--fg-faint);
+		}
+		.link {
+			all: unset;
+			cursor: pointer;
+			text-decoration: underline;
 		}
 		.tag {
 			padding: 0.05rem 0.4rem;
 			border-radius: 4px;
-			background: rgb(255 255 255 / 0.12);
-			font-size: 0.68rem;
+			background: rgb(128 128 128 / 0.2);
+			font-size: 0.66rem;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
 			&.legend {
@@ -469,5 +519,10 @@
 				background: rgb(230 190 110 / 0.25);
 			}
 		}
+	}
+	.dock-x {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
 	}
 </style>

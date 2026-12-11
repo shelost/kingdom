@@ -48,7 +48,8 @@ export type SiteModel =
 	| 'mine' // a pithead
 	| 'port' // a gantry crane over containers
 	| 'factory' // sawtooth roofs and a stack
-	| 'rushmore'; // a mountain with four great faces
+	| 'rushmore'
+	| 'university'; // a mountain with four great faces
 
 export interface RegionSite {
 	id: string;
@@ -76,9 +77,9 @@ export interface RegionName {
 	native?: string;
 	lon: number;
 	lat: number;
-	kind: 'region' | 'sea' | 'range' | 'river';
-	/** degrees of tilt, for a range or river that runs at an angle */
-	tilt?: number;
+	kind: 'region' | 'sea' | 'range' | 'river' | 'plain' | 'desert' | 'lake' | 'peak' | 'country';
+	/** A peak's height, metres. */
+	m?: number;
 }
 
 export interface RegionSide {
@@ -192,6 +193,15 @@ export interface RegionSpec {
 	polities?: RegionPolity[];
 	routes?: RegionRoute[];
 	deities?: RegionDeity[];
+	/**
+	 * Where each side's land lies, for the political wash and its borders: seed points with a reach
+	 * in km. A bit of land takes the side whose seed is nearest relative to its reach (within it).
+	 */
+	seeds?: { side: string; lon: number; lat: number; km: number }[];
+	companies?: import('./americaHq').Company[];
+	universities?: import('./americaHq').University[];
+	/** Woods that stand as trees, as on the Samhan map: ellipses, half-widths in km. */
+	woods?: { lon: number; lat: number; rx: number; ry: number; kind: 'pine' | 'broad' }[];
 	fields?: RegionField[];
 	zones?: RegionZone[];
 	sites: RegionSite[];

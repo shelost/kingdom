@@ -246,6 +246,17 @@ export function buildModel(kind: SiteModel, tint: string): Group {
 			add(g, box(0.36, 0.12, 0.36), mat(tint, { emissive: tint, glow: 0.6 }), 0, 1.06, 0);
 			add(g, box(0.7, 0.18, 0.5), mat('#dfe6ea'), 0, 0.09, 0.1);
 			break;
+		case 'university': {
+			/* a collegiate hall: a long brick range, a clock tower over its gate, a green quad before it */
+			add(g, box(1.0, 0.06, 0.8), mat('#5f8f4a', { rough: 0.9 }), 0, 0.03, 0.15);
+			add(g, box(0.9, 0.32, 0.22), mat('#a0533c', { rough: 0.8 }), 0, 0.22, -0.18);
+			add(g, prism(), mat('#4a4f57'), 0, 0.44, -0.18);
+			g.children[g.children.length - 1].scale.set(0.9, 0.14, 0.24);
+			add(g, box(0.2, 0.8, 0.2), mat('#b56a4e', { rough: 0.8 }), 0, 0.46, -0.06);
+			add(g, cone(0.17, 0.3, 4), mat(tint, { emissive: tint, glow: 0.35 }), 0, 1.01, -0.06, Math.PI / 4);
+			add(g, cyl(0.06, 0.06, 0.02, 16), mat('#f4efe2', { emissive: '#fff6d8', glow: 0.5 }), 0, 0.68, 0.045, 0, 0, Math.PI / 2);
+			break;
+		}
 		case 'chip': {
 			add(g, box(0.8, 0.08, 0.8), mat('#1f5d3a', { rough: 0.5 }), 0, 0.04, 0);
 			add(g, box(0.36, 0.1, 0.36), mat('#202428', { metal: 0.6, rough: 0.3 }), 0, 0.13, 0);
@@ -337,16 +348,21 @@ export function buildModel(kind: SiteModel, tint: string): Group {
  */
 export function buildFigure(color: string, suit = false): Group {
 	const g = new Group();
+	/* a god stands on the ground, on a low gold plinth, as a statue in its own temple */
+	add(g, cyl(0.3, 0.34, 0.1, 20), mat(GOLD, { metal: 0.75, rough: 0.3, emissive: GOLD, glow: 0.25 }), 0, 0.05, 0);
+	const body = new Group();
+	body.position.y = 0.1;
+	g.add(body);
 	const robe = mat(color, { rough: 0.55, emissive: color, glow: 0.15 });
 	if (suit) {
-		add(g, cyl(0.16, 0.2, 0.62, 12), robe, 0, 0.31, 0);
-		add(g, box(0.06, 0.3, 0.02), mat('#f4f1ea'), 0, 0.48, 0.17);
+		add(body, cyl(0.16, 0.2, 0.62, 12), robe, 0, 0.31, 0);
+		add(body, box(0.06, 0.3, 0.02), mat('#f4f1ea'), 0, 0.48, 0.17);
 	} else {
-		add(g, cone(0.3, 0.8, 14), robe, 0, 0.4, 0);
-		add(g, cyl(0.12, 0.16, 0.3, 12), robe, 0, 0.72, 0);
+		add(body, cone(0.3, 0.8, 14), robe, 0, 0.4, 0);
+		add(body, cyl(0.12, 0.16, 0.3, 12), robe, 0, 0.72, 0);
 	}
-	add(g, ball(0.12), mat('#f1c9a5'), 0, 0.96, 0);
-	const halo = add(g, geo('ghalo', () => new TorusGeometry(0.2, 0.018, 6, 32)), mat('#f2c14e', { emissive: '#f2c14e', glow: 1.4, metal: 0.6 }), 0, 1.02, -0.06);
+	add(body, ball(0.12), mat('#f1c9a5'), 0, 0.96, 0);
+	const halo = add(body, geo('ghalo', () => new TorusGeometry(0.2, 0.018, 6, 32)), mat('#f2c14e', { emissive: '#f2c14e', glow: 1.4, metal: 0.6 }), 0, 1.02, -0.06);
 	halo.rotation.x = -0.15;
 	return g;
 }
