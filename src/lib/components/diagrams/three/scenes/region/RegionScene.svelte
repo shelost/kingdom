@@ -757,9 +757,9 @@
 {/each}
 
 {#each banners as b (b.key)}
-	{@const h = S * 3.3}
-	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S * 1.2, h, S * 1.2]} castShadow />
-	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.62, b.at[2]]} scale={S * 1.25} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
+	{@const h = S * 3.0}
+	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S * 1.15, h, S * 1.15]} castShadow />
+	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.56, b.at[2]]} scale={S * 1.1} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
 {/each}
 
 {#each realms as r (r.id)}
