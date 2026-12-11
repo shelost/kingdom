@@ -21,6 +21,8 @@
 	import { YearPlayer } from '$lib/yearPlayer.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { scrub } from '$lib/scrub.svelte';
+	import { STORY_MOMENTS, formatWhen, monthLabel, momentAt } from '$lib/storyChronicle';
+	import { CAMPAIGNS, campaignSpan } from '$lib/campaigns';
 
 	const FLOW = { duration: 280, easing: 'cubic-bezier(0.2, 0.85, 0.2, 1)' };
 
@@ -45,9 +47,12 @@
 	let {
 		year = $bindable(),
 		pill = false,
-		keys = false
+		keys = false,
+		span = $bindable()
 	}: {
 		year: number;
+		/** The span the bar covers and whether it steps by month (the story view), for the chronicle panel. */
+		span?: { id: string; from: number; to: number; monthly: boolean };
 		pill?: boolean;
 		/** The left and right arrow keys step the year anywhere on the page (the map), not only on the knob. */
 		keys?: boolean;
@@ -116,7 +121,9 @@
 	});
 	onDestroy(() => (scrub.active = false));
 
-	let event = $derived(eventAt(shown));
+	let event = $derived(eventAt(Math.floor(shown)));
+	/** In the story view, the latest dated moment instead of the year's event. */
+	let moment = $derived.by(() => (rangeId === 'story' ? momentAt(shown) : null));
 	let ko = $derived(reading.lang === 'ko');
 	const yr = (y: number) => formatYear(y, ko);
 
@@ -152,11 +159,40 @@
 			: RANGES.find((r) => r.id === rangeId)!.to
 	);
 
+	/**
+	 * The story view steps by lunar month (Heewon, 2026-12-10: "make the updates and maps more granular
+	 * month by month"): the knob, the arrow keys and the player all move in twelfths of a year.
+	 */
+	const monthly = $derived(rangeId === 'story');
+	const snap = (y: number) => (monthly ? Math.round(y * 12) / 12 : Math.round(y));
+	$effect(() => {
+		span = { id: rangeId, from: lo, to: hi, monthly };
+	});
+	/** The story's campaigns packed into rows so overlapping ones stack. */
+	const storyCampaigns = (() => {
+		const list = CAMPAIGNS.map((c) => {
+			const [a, b] = campaignSpan(c);
+			return { c, a, b, row: 0 };
+		})
+			.filter((x) => x.b >= STORY_SPAN.from && x.a <= STORY_SPAN.to + 1)
+			.sort((x, y) => x.a - y.a);
+		const ends: number[] = [];
+		for (const x of list) {
+			let r = ends.findIndex((e) => e < x.a);
+			if (r < 0) r = ends.length;
+			ends[r] = x.b + 0.05;
+			x.row = Math.min(r, 3);
+		}
+		return list;
+	})();
+
 	/** Pick a span: the player keeps to it and the year steps inside it. */
 	function pick(id: RangeId) {
 		const range = RANGES.find((r) => r.id === id);
-		player.setSpeed(range?.play ? 5 : 32);
 		rangeId = id;
+		player.setStep(monthly ? 1 / 12 : 1);
+		player.setSpeed(monthly ? 1.5 : range?.play ? 5 : 32);
+		if (!monthly && year % 1) year = Math.floor(year);
 		settle();
 		if (range?.play) {
 			jump(lo);
@@ -218,7 +254,7 @@
 			const g = scale[i];
 			if (p <= g.end || i === scale.length - 1) {
 				const t = g.end === g.start ? 0 : (p - g.start) / (g.end - g.start);
-				return Math.round(g.from + (g.to - g.from) * Math.min(1, Math.max(0, t)));
+				return snap(g.from + (g.to - g.from) * Math.min(1, Math.max(0, t)));
 			}
 		}
 		return lo;
@@ -269,13 +305,13 @@
 	const knob = $derived(dragging ? dragPct : at(shown));
 
 	function nudge(e: KeyboardEvent) {
-		const step = e.shiftKey ? 10 : 1;
+		const step = monthly ? (e.shiftKey ? 1 : 1 / 12) : e.shiftKey ? 10 : 1;
 		if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
 			e.preventDefault();
-			jump(Math.min(hi, year + step));
+			jump(Math.min(hi, snap(year + step)));
 		} else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
 			e.preventDefault();
-			jump(Math.max(lo, year - step));
+			jump(Math.max(lo, snap(year - step)));
 		} else if (e.key === 'Home') {
 			e.preventDefault();
 			jump(lo);
@@ -317,7 +353,7 @@
 					{#if ko && shown < 0}<span class="unit">기원전</span>{/if}
 					{#if Flow && !dragging && !player.playing}
 						<Flow
-							value={Math.abs(shown)}
+							value={Math.abs(Math.floor(shown))}
 							format={{ useGrouping: false, maximumFractionDigits: 0 }}
 							transformTiming={FLOW}
 							spinTiming={FLOW}
@@ -325,15 +361,21 @@
 						/>
 					{:else}
 						<!-- while the knob is held or the year plays, the digits change with no spin: the motion is the user's -->
-						<span class="digits">{Math.abs(shown)}</span>
+						<span class="digits">{Math.abs(Math.floor(shown))}</span>
 					{/if}
 					<span class="unit">{ko ? '년' : shown < 0 ? 'BCE' : 'CE'}</span>
+					{#if monthly}<span class="month">{monthLabel(shown, ko)}</span>{/if}
 				</output>
 			</div>
 			{#if era}
 				<span class="era-now" style:--c={era.color}>{ko ? era.ko : era.en}</span>
 			{/if}
-			{#if event}
+			{#if moment}
+				<span class="event" class:key={moment.key}>
+					<span class="event-year">{formatWhen(moment.when, ko)}</span>
+					{ko ? moment.ko : moment.en}
+				</span>
+			{:else if event}
 				<span class="event">
 					<span class="event-year">{yr(event.year)}</span>
 					{ko ? event.ko : event.en}
@@ -402,7 +444,7 @@
 				aria-valuemin={lo}
 				aria-valuemax={hi}
 				aria-valuenow={shown}
-				aria-valuetext={yr(shown)}
+				aria-valuetext={monthly ? formatWhen(shown, ko) : yr(shown)}
 				aria-label={ko ? '연도' : 'Year'}
 				onpointerdown={press}
 				onkeydown={nudge}
@@ -424,9 +466,23 @@
 				<div class="tl-rail" aria-hidden="true">
 					<span class="fill" style:transform="scaleX({knob / 100})"></span>
 				</div>
-				<input id="border-year" class="slider" type="range" min={lo} max={hi} step="1" value={shown} tabindex="-1" aria-hidden="true" />
+				<input id="border-year" class="slider" type="range" min={lo} max={hi} step={monthly ? 1 / 12 : 1} value={shown} tabindex="-1" aria-hidden="true" />
 				<div class="lane ticks" aria-hidden="true">
-					{#each BORDER_EVENTS.filter((e) => within(e.year)) as e (e.year)}
+					{#if monthly}
+						<!-- the story's dated moments; the turning points stand taller, in their side's colour -->
+						{#each STORY_MOMENTS as m (m.when)}
+							<button
+								type="button"
+								tabindex="-1"
+								class={['tick', 'moment', { past: m.when <= shown + 1e-6, key: m.key }]}
+								style:left="{at(m.when)}%"
+								style:--c={POLITIES[m.side]?.color ?? 'var(--accent)'}
+								title="{formatWhen(m.when, ko)} · {ko ? m.ko : m.en}"
+								onclick={() => jump(Math.floor(m.when * 12 + 1e-6) / 12)}
+							></button>
+						{/each}
+					{/if}
+					{#each monthly ? [] : BORDER_EVENTS.filter((e) => within(e.year)) as e (e.year)}
 						<button
 							type="button"
 							tabindex="-1"
@@ -443,6 +499,24 @@
 				</div>
 			</div>
 
+			{#if monthly}
+				<!-- the campaigns of the story, each a bar from its first stop to its last, in its side's colour -->
+				<div class="lane campaigns" aria-label={ko ? '원정' : 'Campaigns'}>
+					{#each storyCampaigns as c, i (c.c.id)}
+						<button
+							type="button"
+							class={['camp', { now: c.a <= shown + 1 / 12 && c.b >= shown }]}
+							style:left="{at(c.a)}%"
+							style:width="{Math.max(0.35, at(c.b) - at(c.a))}%"
+							style:top="{(c.row * 5)}px"
+							style:--c={POLITIES[c.c.side]?.color ?? 'var(--accent)'}
+							title="{formatWhen(c.a, ko)} · {ko ? c.c.ko : c.c.en}"
+							aria-label="{formatWhen(c.a, ko)}, {ko ? c.c.ko : c.c.en}"
+							onclick={() => jump(Math.floor(c.a * 12 + 1e-6) / 12)}
+						></button>
+					{/each}
+				</div>
+			{/if}
 			<div class="lane peaks">
 				{#each BORDER_PEAKS.filter((p) => within(p.year)) as p, i (`${p.polity}:${p.year}`)}
 					<button
@@ -910,6 +984,71 @@
 				opacity: 1;
 			}
 		}
+	}
+
+	/* The story's dated moments: turning points stand taller, in their side's colour. */
+	.tick.moment {
+		opacity: 0.35;
+		height: 60%;
+		top: 20%;
+		&.key {
+			width: 3px;
+			height: 140%;
+			top: -20%;
+			background: var(--c);
+			opacity: 0.55;
+		}
+		&.past {
+			background: var(--gold);
+			opacity: 0.8;
+		}
+		&.key.past {
+			background: var(--c);
+			opacity: 1;
+		}
+	}
+
+	/* The story's campaigns: a thin bar each, stacked when they overlap. */
+	.campaigns {
+		position: relative;
+		left: auto;
+		right: auto;
+		margin: 0.1rem var(--tl-pad) 0;
+		height: 20px;
+	}
+	.camp {
+		position: absolute;
+		height: 3px;
+		min-width: 3px;
+		padding: 0;
+		border: none;
+		border-radius: 2px;
+		background: var(--c);
+		opacity: 0.45;
+		cursor: pointer;
+		transition: opacity 150ms ease;
+		&::before {
+			content: '';
+			position: absolute;
+			inset: -3px 0;
+		}
+		&.now {
+			opacity: 1;
+			box-shadow: 0 0 6px var(--c);
+		}
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				opacity: 1;
+			}
+		}
+	}
+
+	.month {
+		margin-left: 0.35rem;
+		font-size: 0.78em;
+		font-weight: 600;
+		color: var(--gold);
+		letter-spacing: 0.02em;
 	}
 
 	/* Each kingdom's height: a coloured peak with its name beneath. */

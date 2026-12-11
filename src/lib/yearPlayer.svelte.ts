@@ -29,6 +29,7 @@ export class YearPlayer {
 	#hold: ReturnType<typeof setTimeout> | undefined;
 	#last = 0;
 	#exact = 0;
+	#step = 1;
 
 	constructor(read: () => number, write: (year: number) => void, opts: YearPlayerOptions = {}) {
 		this.#read = read;
@@ -43,7 +44,7 @@ export class YearPlayer {
 		if (!this.playing) return;
 		this.#exact = Math.min(this.#to, this.#exact + ((now - this.#last) / 1000) * this.#speed);
 		this.#last = now;
-		this.#write(Math.round(this.#exact));
+		this.#write(Math.round(this.#exact / this.#step) * this.#step);
 		if (this.#exact < this.#to) {
 			this.#frame = requestAnimationFrame(this.#tick);
 		} else if (this.#loop) {
@@ -86,6 +87,11 @@ export class YearPlayer {
 	/** Years per second. The later kingdoms are a short span, so they play slower. */
 	setSpeed(yearsPerSecond: number) {
 		this.#speed = yearsPerSecond;
+	}
+
+	/** The smallest step the year moves by: 1 (years) or 1/12 (lunar months, in the story view). */
+	setStep(step: number) {
+		this.#step = step;
 	}
 
 	toggle() {

@@ -130,23 +130,23 @@
 						tint = mix(pc * rows, vec3(0.78, 0.64, 0.42), track);
 					}
 					if (metal > 0.5) {
-						/* a metallic coat, smooth and not blocky: a bumpy cast surface (noise at three scales), its normal from the bumps, a brushed grain across it, and a hot highlight where the light and the eye line up */
-						vec2 p = vFlat * 3.0 + vSeed * 1.7;
-						float e = 0.035;
+						/*
+						 * Ore ground, as a strategy game paints it (Heewon, 2026-12-10: the coats looked odd): one calm
+						 * wash of the metal's colour over the hills, darker in the folds, with a few bright veins of the
+						 * metal running through it and a soft sheen where the light catches. No foil, no speckle.
+						 */
+						vec2 p = vFlat * 2.2 + vSeed * 1.7;
 						float h0 = relief(p);
-						vec3 N = normalize(vec3(-(relief(p + vec2(e, 0.0)) - h0) * 9.0, 1.0, -(relief(p + vec2(0.0, e)) - h0) * 9.0));
+						vec3 dark = metal < 1.5 ? vec3(0.33, 0.37, 0.43) : vec3(0.72, 0.50, 0.12);
+						vec3 lite = metal < 1.5 ? vec3(0.62, 0.68, 0.75) : vec3(0.98, 0.80, 0.34);
+						tint = mix(dark, lite, smoothstep(0.25, 0.8, h0));
+						float vein = 1.0 - smoothstep(0.0, 0.05, abs(vnoise(p * 3.0 + 7.3) - 0.5));
+						tint = mix(tint, metal < 1.5 ? vec3(0.86, 0.9, 0.95) : vec3(1.0, 0.93, 0.6), vein * 0.75);
 						vec3 V = normalize(cameraPosition - vW);
-						vec3 L = normalize(vec3(0.45, 0.8, 0.35));
-						float spec = pow(max(dot(N, normalize(L + V)), 0.0), 38.0);
-						float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-						float grain = vnoise(vec2(p.x * 70.0, p.y * 5.0));
-						vec3 dark = metal < 1.5 ? vec3(0.21, 0.24, 0.29) : vec3(0.50, 0.32, 0.04);
-						vec3 lite = metal < 1.5 ? vec3(0.66, 0.71, 0.77) : vec3(1.0, 0.82, 0.30);
-						vec3 sky = metal < 1.5 ? vec3(0.78, 0.86, 0.95) : vec3(1.0, 0.93, 0.62);
-						tint = mix(dark, lite, clamp(h0 * 1.15 + (grain - 0.5) * 0.35, 0.0, 1.0));
-						tint = mix(tint, sky, fres * 0.55) + sky * spec * 1.25;
-						/* rust seams in the iron */
-						if (metal < 1.5) tint = mix(tint, vec3(0.52, 0.27, 0.14), smoothstep(0.66, 0.9, vnoise(p * 7.0 + 3.1)) * 0.5);
+						float sheen = pow(max(V.y, 0.0), 6.0) * 0.18;
+						tint += sheen;
+						if (metal < 1.5) tint = mix(tint, vec3(0.55, 0.32, 0.18), smoothstep(0.7, 0.92, vnoise(p * 5.0 + 3.1)) * 0.35);
+						op *= 0.86;
 					}
 					op *= smoothstep(0.35, 0.75, vDry);
 					if (op < 0.004) discard;
@@ -155,6 +155,10 @@
 			`,
 			transparent: true,
 			depthWrite: false,
+			/* drawn a hair toward the eye, so the relief under it does not bite through */
+			polygonOffset: true,
+			polygonOffsetFactor: -2,
+			polygonOffsetUnits: -6,
 			side: DoubleSide,
 			toneMapped: false
 		});
@@ -162,8 +166,9 @@
 		return m;
 	}
 
-	const RINGS = 14;
-	const SEGS = 56;
+	/* cut fine, so the coat lies on the relief and is not pierced by it into scraps */
+	const RINGS = 44;
+	const SEGS = 132;
 	const built = $derived.by(() =>
 		areas.map((a) => {
 			const n = (RINGS + 1) * SEGS;

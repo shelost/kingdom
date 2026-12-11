@@ -2,7 +2,7 @@
 	/**
 	 * The Political layer's seats of power. A capital stands inside a ring of light in its realm's colour,
 	 * a curtain rising round the whole city and fading into the sky (Heewon, 2026-12-10: "the beam as the
-	 * surrounding circle rather than a single beam"), soft upright streaks running round it. Every other
+	 * surrounding circle rather than a single beam"), one unbroken veil, slim and tall. Every other
 	 * city stands inside a low wall of glass with a bright rim, so the cities and fortresses read from far
 	 * off. The capital's light moves with the court: it follows `capitalIn`, year by year.
 	 */
@@ -55,12 +55,11 @@
 				varying float vY;
 				varying float vA;
 				void main() {
-					float rise = pow(1.0 - vY, 2.2);
-					/* upright streaks drifting slowly round the ring */
-					float streak = 0.55 + 0.45 * pow(0.5 + 0.5 * sin(vA * 18.0 + time * 0.6), 3.0);
-					float foot = smoothstep(0.0, 0.03, vY);
-					float a = rise * streak * foot * 0.78 * breath + (1.0 - smoothstep(0.0, 0.05, vY)) * 0.5;
-					gl_FragColor = vec4(mix(color, vec3(1.0), 0.45 * pow(1.0 - vY, 6.0)), a);
+					/* one unbroken veil of light, brightest at the foot, fading smoothly into the sky */
+					float rise = pow(1.0 - vY, 1.6);
+					float foot = smoothstep(0.0, 0.025, vY);
+					float a = rise * foot * 0.7 * breath + (1.0 - smoothstep(0.0, 0.04, vY)) * 0.45;
+					gl_FragColor = vec4(mix(color, vec3(1.0), 0.4 * pow(1.0 - vY, 5.0)), a);
 				}`,
 			transparent: true,
 			depthWrite: false,
@@ -126,6 +125,6 @@
 	<T.Mesh geometry={geo} material={glass} position={w.at} scale={[w.r, w.r * 0.28, w.r]} renderOrder={8} frustumCulled={false} />
 {/each}
 {#each beams as b (b.key)}
-	{@const r = (b.r ?? radius) * 1.12}
+	{@const r = radius * (b.tall != null && b.tall < 1 ? 0.75 : 1)}
 	<T.Mesh geometry={geo} material={ringFor(b.color)} position={b.at} scale={[r, height * (b.tall ?? 1), r]} renderOrder={9} frustumCulled={false} />
 {/each}

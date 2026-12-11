@@ -483,7 +483,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 123.17,
 		lat: 41.27,
 		r: 59,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [645.3778, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{ id: 'ansi', name: 'Ansi', lon: 122.69, lat: 40.82, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{ id: 'geonan', name: 'Gunan', lon: 122.35, lat: 40.4, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
@@ -492,16 +492,16 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Bisa',
 		lon: 121.88,
 		lat: 39.05,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [645.3361, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{ id: 'zhuanghe', name: 'Zhuanghe', lon: 122.96, lat: 39.7, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
-	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
+	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [645.3194, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{
 		id: 'sinseong',
 		name: 'New Fortress (Fushun)',
 		lon: 123.95,
 		lat: 41.88,
-		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [667.7028, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{
 		id: 'xianping',
@@ -649,7 +649,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Pyongyang',
 		lon: 125.75,
 		lat: 39.02,
-		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [676, null, '?'], [735, 'silla']]
+		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668.7222, 'china'], [676, null, '?'], [735, 'silla']]
 	},
 	{
 		id: 'anju',
@@ -834,7 +834,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Gyulgi (Hongsung)',
 		lon: 126.66,
 		lat: 36.6,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660.5472, 'china'], [660.6528, 'baekje', '?'], [663.8333, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'cheongju',
@@ -848,35 +848,35 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Ungjin (Gongju)',
 		lon: 127.12,
 		lat: 36.46,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660.5472, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'sabi',
 		name: 'Sabi (Buyeo)',
 		lon: 126.91,
 		lat: 36.28,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660.5333, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'juryu',
 		name: 'Juryu',
 		lon: 126.7,
 		lat: 36.1,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'daejeon',
 		name: 'Dejun',
 		lon: 127.38,
 		lat: 36.35,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'iksan',
 		name: 'Iksan',
 		lon: 126.95,
 		lat: 35.95,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'jeonju',
@@ -996,7 +996,10 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Bihwa (Changnyung)',
 		lon: 128.49,
 		lat: 35.54,
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [555, 'silla']]
+		/* Bihwa, east of the Nakdong, buried its kings in Silla's way from the later 5th century (Gyodong and
+		   Songhyeon-dong tombs) and was Silla's Bisabeol by 555 (the 561 Jinheung stele stands there): Silla's
+		   from about 480, the year a reading (Heewon, 2026-12-10: "gaya seems too large"). */
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [480, 'silla', '?']]
 	},
 	{
 		id: 'goryeong',
@@ -1013,7 +1016,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 128.17,
 		lat: 35.57,
 		/* Baekje's from Yunchung's siege of 642. Whether Yushin's raids of 648 won it back or it stayed Baekje's until 660 is disputed; the annals name no recapture */
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642, 'baekje'], [660, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642.5833, 'baekje'], [660.5333, 'silla']]
 	},
 	{
 		id: 'geochang',
@@ -1319,7 +1322,7 @@ export const BORDER_PEAKS: BorderPeak[] = [
 /**
  * Hegemonies, in the Chinese sense of 패권: one senior state among equals, for a
  * reign or two. The living war is not one of them.
- * 576–642 is the Three Kingdoms period. 642–676 is the Unification Wars.
+ * 576–632 is the Three Kingdoms period. 632–676 (the story) is the Unification Wars.
  */
 export interface BorderEra {
 	from: number;
@@ -1354,10 +1357,10 @@ export const BORDER_ERAS: BorderEra[] = [
 	{ from: 491, to: 551, en: 'Gaya Renaissance', ko: '가야 중흥', color: '#8b5cf6' },
 	/** Jinheung: the Han river in 551 through his death in 576. */
 	{ from: 551, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
-	/** Peers again, until Daeya falls and the last war starts. */
-	{ from: 576, to: 642, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
-	/** Daeya and Yeon’s coup through Final Ford. */
-	{ from: 642, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a' },
+	/** Peers again, until Queen Seondeok takes the throne and the story opens. */
+	{ from: 576, to: 632, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
+	/** The whole of the story (Heewon, 2026-12-10): from Seondeok’s accession in 632, through Daeya, the Tang wars and the fall of two kingdoms, to Gibeolpo in 676. */
+	{ from: 632, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a' },
 	/** After the war. Balhae is founded in 698, inside this age. */
 	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#6b8e23' },
 	/** Wonjong and Aeno, then a countryside of local lords. Silla keeps the southeast. */

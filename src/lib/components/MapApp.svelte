@@ -22,6 +22,7 @@
 	import { TOMBS, tombKind } from '$lib/tombs';
 	import { dev } from '$app/environment';
 	import type { Season } from '$lib/worldRelief';
+	import ChroniclePanel from './ChroniclePanel.svelte';
 	import BorderTimeline from '$lib/components/BorderTimeline.svelte';
 	import { onMount, untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
@@ -85,6 +86,9 @@
 	}
 	/** Opens on the story's year, else the year Daeya falls: the chronicle's centre of gravity. */
 	let statsOpen = $state(false);
+	/** The running chronicle on the right (Heewon, 2026-12-10), and the span the timeline covers. */
+	let chronOpen = $state(false);
+	let tlSpan = $state<{ id: string; from: number; to: number; monthly: boolean }>({ id: 'all', from: YEAR_MIN, to: YEAR_MAX, monthly: false });
 	let year = $state(untrack(() => (startYear == null ? 632 : Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(startYear))))));
 	/** Fish-eye strength on the wide frames — try them and keep the favourite. */
 	let fish = $state<FishEyeId>('mid');
@@ -294,7 +298,7 @@
 	/** The realms' head counts this year, biggest first, for the layer's legend. */
 	let headcount = $derived(
 		(['china', 'baekje', 'goguryeo', 'wa', 'silla'] as PolityId[])
-			.map((id) => ({ id, people: populationTotal(id, year) ?? 0 }))
+			.map((id) => ({ id, people: populationTotal(id, Math.floor(year)) ?? 0 }))
 			.filter((r) => r.people > 0)
 			.sort((a, b) => b.people - a.people)
 	);
@@ -451,7 +455,8 @@
 	 * The year the map draws. While the knob is held or the timeline plays, only the years the borders
 	 * change in: a year step repaints the whole map, and the knob must never wait on that.
 	 */
-	const mapYear = $derived(scrub.active ? settledYear(year) : year);
+	/* in the story view the year is a month; the map redraws its borders only at the months they change */
+	const mapYear = $derived(scrub.active ? settledYear(year) : Math.max(Math.floor(year), settledYear(year)));
 
 	let viewIdx = $derived(view3d ? 1 : 0);
 	function pickFish(id: FishEyeId) {
@@ -552,6 +557,8 @@
 					{zoomTo}
 					sceneProps={{
 						year: mapYear,
+						when: year,
+						monthly: tlSpan.monthly,
 						ko,
 						rivers: layers.rivers,
 						nations: layers.nations && !modernOn,
@@ -635,6 +642,9 @@
 						<MapSearch items={finds} {ko} onpick={found} />
 						<button type="button" class="stats-btn" title={ko ? '나라별 국력' : 'Kingdom stats'} aria-label={ko ? '나라별 국력' : 'Kingdom stats'} onclick={() => (statsOpen = true)}>
 							<span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+						</button>
+						<button type="button" class="stats-btn" aria-pressed={chronOpen} title={ko ? '연대기' : 'Chronicle'} aria-label={ko ? '연대기' : 'Chronicle'} onclick={() => (chronOpen = !chronOpen)}>
+							<span class="material-symbols-outlined" aria-hidden="true">history_edu</span>
 						</button>
 					</div>
 					<div class="panel-body" id="map-panel-body" inert={folded}>
@@ -809,9 +819,14 @@
 					</div>
 				{/if}
 				<div class="years" class:before={beginning}>
-					<BorderTimeline bind:year pill keys />
+					<BorderTimeline bind:year bind:span={tlSpan} pill keys />
 				</div>
 			</div>
+			{#if chronOpen && !picked}
+				<div class="dock tall chron-dock" transition:fly={{ x: 28, duration: 220 }}>
+					<ChroniclePanel {year} span={tlSpan} {ko} onjump={(w) => (year = w)} onclose={() => (chronOpen = false)} />
+				</div>
+			{/if}
 			{#if picked}
 				<aside class="dock tall" class:taller={scope === 'cosmos'} transition:fly={{ x: 28, duration: 220 }}>
 					<button type="button" class="dock-x" onclick={() => (picked = null)} aria-label={ko ? '닫기' : 'Close'}>
@@ -836,7 +851,7 @@
 />
 
 {#if statsOpen}
-	<MapStats {year} {ko} onclose={() => (statsOpen = false)} />
+	<MapStats year={Math.floor(year)} {ko} onclose={() => (statsOpen = false)} />
 {/if}
 
 <style lang="scss">
@@ -866,6 +881,10 @@
 			&:hover {
 				background: #3a2a18;
 			}
+		}
+		&[aria-pressed='true'] {
+			background: #4a3416;
+			border-color: #f2c94c;
 		}
 	}
 	.map-page {

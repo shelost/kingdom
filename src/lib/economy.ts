@@ -55,6 +55,19 @@ export type Hub = {
 export const HUBS: Hub[] = [
 	/* —— iron and gold —— */
 	{
+		id: 'yaro_iron',
+		kind: 'iron',
+		en: 'Yaro iron',
+		ko: '야로 철',
+		lon: 128.18,
+		lat: 35.67,
+		side: 'gaya',
+		from: 300,
+		to: 935,
+		sure: 'approx',
+		note: 'Daegaya’s iron at Yaro (Hapcheon), whose ore later books still name; Silla kept it working after 562. The furnaces of this age are a reading.'
+	},
+	{
 		id: 'gimhae_iron',
 		kind: 'iron',
 		en: 'Gimhae ironworks',

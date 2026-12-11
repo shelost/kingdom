@@ -10,7 +10,8 @@
 	 */
 	import { CatmullRomCurve3, Vector3 } from 'three';
 	import { buAt, districtsAt } from '$lib/districts';
-	import { campaignsAt } from '$lib/campaigns';
+	import { campaignsAt, firesAt } from '$lib/campaigns';
+	import BattleFires from './BattleFires.svelte';
 	import CampaignArrows from './CampaignArrows.svelte';
 	import { useThrelte } from '@threlte/core';
 	import { craftWiki, farmWiki, hubWiki, portWiki } from '$lib/economyProfiles';
@@ -18,7 +19,7 @@
 	import NomadCamps from './NomadCamps.svelte';
 	import RouteShips from './RouteShips.svelte';
 	import type { MapShipKind } from '$lib/stage/build/boats';
-	import { borderWallsAt, wallGapsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
+	import { BORDER_SITES, GAYA_LEAGUES, borderWallsAt, wallGapsAt, holderOfPoint, holdingsAt, hojokBox, hojokMarks, mapColor, placeHolding, polityName, project, seatHojok, realmsAt, settledYear, tribesAt, type PolityId } from '$lib/borders';
 	import HojokMark from '$lib/components/HojokMark.svelte';
 	import { polityBanner } from '$lib/banners';
 	import {
@@ -88,6 +89,8 @@
 
 	let {
 		year,
+		when = year,
+		monthly = false,
 		ko = false,
 		rivers = true,
 		detail = true,
@@ -126,6 +129,10 @@
 		minis
 	}: {
 		year: number;
+		/** the exact moment on the timeline (a fractional year: in the story view, the start of a lunar month) */
+		when?: number;
+		/** the story view, stepping by month: campaigns grow along their roads and fights burn in their own months */
+		monthly?: boolean;
 		ko?: boolean;
 		rivers?: boolean;
 		/** Statelet shades and commanderies; off, one colour per kingdom. */
@@ -1532,7 +1539,8 @@
 		if (!layersOn || !nations || !cities) return [];
 		void closeOn;
 		setFishEye(fish);
-		return MARK_POOL.filter((p) => capitalIn(p.id, year) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
+		/* Gaya's seats come from its six statelets below, not the league's single court */
+		const courts = MARK_POOL.filter((p) => p.id !== 'geumgwan' && p.id !== 'daegaya' && capitalIn(p.id, year) && standsIn(p, year) && (p.offMap || inSheet(p.x, p.y))).map((p) => {
 			const geo = PLACE_GEO[p.id];
 			const [sx, sy] = geo ? cosmosProject(geo.at[0], geo.at[1]) : fishEye(p.x, p.y);
 			const [wx, wz] = toMapWorld(sx, sy);
@@ -1542,9 +1550,24 @@
 			/* the ring stands round the built city where there is one */
 			const foot = siteFoot.find((f) => f.id === p.id);
 			const at: Vec3 = foot ? [foot.c[0], untrack(() => standOn(foot.c[0], foot.c[1])), foot.c[1]] : [wx, untrack(() => standOn(wx, wz)), wz];
-			return { key: p.id, at, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a', tall, r: foot ? Math.max(foot.r, fitWidth * 0.006) : undefined };
+			return { key: p.id, at, color: hold?.polity ? mapColor(hold.polity, 'near') : '#f2d28a', tall };
 		});
+		/*
+		 * The six Gaya of the Samguk Yusa each keep a lesser court's light (Heewon, 2026-12-10), standing as
+		 * long as their statelet does: Geumgwan at Gimhae, Ara at Haman, Little Gaya at Goseong, Great Gaya at
+		 * Goryeong, Holy Gaya at Seongju, Goryeong Gaya at Hamchang.
+		 */
+		const holds = holdingsAt(settled);
+		const gaya = BORDER_SITES.flatMap((site, i) => {
+			if (!site.league || !GAYA_LEAGUES[site.league].six || holds[i].polity !== 'gaya' || !GAYA_SEATS.has(site.id)) return [];
+			const [wx, wz] = toMapWorld(...fishEye(site.x, site.y));
+			const foot = siteFoot.find((f) => f.id === (site.id === 'gimhae' ? 'geumgwan' : site.id === 'goryeong' ? 'daegaya' : site.id));
+			const at: Vec3 = foot ? [foot.c[0], untrack(() => standOn(foot.c[0], foot.c[1])), foot.c[1]] : [wx, untrack(() => standOn(wx, wz)), wz];
+			return [{ key: `gaya:${site.id}`, at, color: GAYA_LEAGUES[site.league].color, tall: 0.4 }];
+		});
+		return [...courts, ...gaya];
 	});
+	const GAYA_SEATS = new Set(['gimhae', 'haman', 'goseong', 'goryeong', 'seongju', 'hamchang']);
 	/** Every other built city and fortress stands inside a low wall of glass (Heewon, 2026-12-10). */
 	const cityWalls = $derived.by(() => {
 		if (!layersOn || !nations || !cities) return [];
@@ -1642,12 +1665,25 @@
 		if (!layersOn || !military?.campaigns || beginning || select) return [];
 		void closeOn;
 		setFishEye(fish);
-		return campaignsAt(year).map((c) => {
+		return campaignsAt(monthly ? when : year, monthly).map(({ c, reach, done }) => {
 			const curve = new CatmullRomCurve3(c.route.map(([lo, la]) => new Vector3(lo, la, 0)), false, 'centripetal', 0.5);
 			const deg = curve.getLength();
 			const n = Math.max(24, Math.min(400, Math.round(deg * 60)));
 			const lift = fitWidth * 0.0012;
-			const pts: Vec3[] = curve.getSpacedPoints(n).map((v) => {
+			let all = curve.getSpacedPoints(n);
+			const last = c.route.length - 1;
+			if (reach < last - 1e-6) {
+				/* how far along the road (by length) each stop sits, so a host part-way between two stops ends part-way */
+				const per = 24;
+				const lens = curve.getLengths(last * per);
+				const total = lens[lens.length - 1] || 1;
+				const i = Math.floor(reach);
+				const u0 = lens[i * per] / total;
+				const u1 = lens[Math.min(last, i + 1) * per] / total;
+				const u = u0 + (u1 - u0) * (reach - i);
+				all = all.slice(0, Math.max(2, Math.ceil(u * n) + 1));
+			}
+			const pts: Vec3[] = all.map((v) => {
 				const [wx, wz] = toMapWorld(...cosmosProject(v.x, v.y));
 				return [wx, untrack(() => standOn(wx, wz)) + lift, wz];
 			});
@@ -1662,8 +1698,19 @@
 				color: mapColor(c.side, 'near'),
 				w,
 				naval: !!c.naval,
-				lost: c.outcome === 'lost'
+				lost: c.outcome === 'lost',
+				done
 			};
+		});
+	});
+	/** Battles burning now: a tall fire on each field (Heewon, 2026-12-10). */
+	const fires = $derived.by(() => {
+		if (!layersOn || !military?.campaigns || beginning || select) return [];
+		void closeOn;
+		setFishEye(fish);
+		return firesAt(monthly ? when : year, monthly).map((f) => {
+			const [wx, wz] = toMapWorld(...cosmosProject(f.at[0], f.at[1]));
+			return { key: f.key, at: [wx, untrack(() => standOn(wx, wz)), wz] as Vec3, en: f.en, ko: f.ko, color: mapColor(f.c.side, 'near') };
 		});
 	});
 	const hubs = $derived.by(() => {
@@ -2525,7 +2572,7 @@
 	<PopulationFigures figures={peopleFigures} size={peopleSize} walkable={walkTo} />
 {/if}
 {#if capitalBeams.length || cityWalls.length}
-	<CapitalBeams beams={capitalBeams} walls={cityWalls} height={fitWidth * 0.12 * nearK ** 0.6} radius={fitWidth * 0.012 * nearK} />
+	<CapitalBeams beams={capitalBeams} walls={cityWalls} height={fitWidth * 0.26 * nearK ** 0.5} radius={fitWidth * 0.0048 * nearK} />
 {/if}
 {#if defenceWalls.length}
 	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
@@ -2546,12 +2593,22 @@
 				<b>{a.c.from}{a.c.to && a.c.to !== a.c.from ? `–${String(a.c.to).slice(-2)}` : ''}</b>{ko ? a.c.ko : a.c.en}{#if a.c.troops}<small>{a.c.troops >= 1e6 ? `${(a.c.troops / 1e6).toFixed(1)}M` : `${Math.round(a.c.troops / 1000)}k`}</small>{/if}
 			</span>
 		</KitLabel>
-		{#if a.c.battle}
+		{#if a.c.battle && !monthly}
 			<KitLabel at={a.tip} tone="note" size="xs" moveDelay={0} show={labels}>
 				<span class="battle" style:--c={a.color}><i aria-hidden="true">⚔</i>{ko ? a.c.battle.ko : a.c.battle.en}</span>
 			</KitLabel>
 		{/if}
 	{/each}
+{/if}
+{#if fires.length}
+	<BattleFires {fires} size={fitWidth * 0.011 * nearK ** 0.6} />
+	{#if monthly}
+		{#each fires as f (f.key)}
+			<KitLabel at={[f.at[0], f.at[1] + fitWidth * 0.024 * nearK ** 0.6, f.at[2]]} tone="note" size="xs" moveDelay={0} show={labels}>
+				<span class="battle fire" style:--c={f.color}><i aria-hidden="true">🔥</i>{ko ? f.ko : f.en}</span>
+			</KitLabel>
+		{/each}
+	{/if}
 {/if}
 {#if areas.length || corridors.length}
 	<!-- a battlefield or marsh tinted on the ground; a pass's road a dark band through the range, the road dashed down it -->
