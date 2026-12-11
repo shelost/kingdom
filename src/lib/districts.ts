@@ -125,7 +125,8 @@ interface Bu {
  * Early (to 426) the court sits at Gungnae and the Inner bu is the Yalu's middle basin round it; from 427
  * the court is at Pyongyang and the Inner bu is the Taedong basin.
  */
-const A1: LL = [125.6, 41.9], A2: LL = [126.6, 41.9], A3: LL = [126.6, 40.95], A4: LL = [125.6, 40.95];
+/* A1 and A4 stand west of Gungnae far enough (125.15°E) to take in Onyeosan, the Five Maidens Mountain (125.41°E), Jumong’s first fortress Holbon. */
+const A1: LL = [125.15, 41.9], A2: LL = [126.6, 41.9], A3: LL = [126.6, 40.95], A4: LL = [125.15, 40.95];
 const YALU_MOUTH: LL = [124.5, 40.15], YALU_SUPUNG: LL = [125.3, 40.65], YALU_JIAN: LL = [126.2, 41.05], YALU_UPPER: LL = [127.2, 41.45], PAEKTU: LL = [128.1, 41.95];
 const NANGNIM_N: LL = [127.25, 40.6], NANGNIM_S: LL = [127.15, 39.7], WONSAN: LL = [127.4, 39.15];
 const TAEDONG_SEA: LL = [124.8, 38.7], MYEOLAK: LL = [126.3, 38.75], MYEOLAK_E: LL = [127.0, 39.0];
@@ -140,7 +141,7 @@ export const BU: Bu[] = [
 		color: '#8a1218',
 		tribe: { en: 'Gyeru Bu', ko: '계루부', hanja: '桂婁部' },
 		dir: { en: 'Inner Commandery', ko: '내부', hanja: '內部' },
-		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, the Taedong basin round Pyongyang after Jangsu moved south in 427 (record).',
+		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then the Taedong basin round Pyongyang after Jangsu moved south in 427 (record).',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.1, 41.5], ring: [A1, A2, A3, A4] },
 			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [WEST_SEA, YALU_MOUTH, YALU_SUPUNG, YALU_JIAN, YALU_UPPER, NANGNIM_N, NANGNIM_S, MYEOLAK_E, MYEOLAK, TAEDONG_SEA, [123.8, 38.9]] }
@@ -151,9 +152,9 @@ export const BU: Bu[] = [
 		color: '#e0717c',
 		tribe: { en: 'Sono Bu', ko: '소노부', hanja: '消奴部' },
 		dir: { en: 'Western Commandery', ko: '서부', hanja: '西部' },
-		note: 'The old royal line before the Gyeru (Sanguo zhi), placed on the Hun river round Holbon, the first capital, and from 404, when Gwanggaeto took Liaodong, out to the Liao: Yodong and Ansi, the fortresses that face China.',
+		note: 'The old royal line before the Gyeru (Sanguo zhi), placed on the upper Hun river, west of Holbon (the first capital on Onyeosan, which the Inner bu holds), and from 404, when Gwanggaeto took Liaodong, out to the Liao: Yodong and Ansi, the fortresses that face China.',
 		phases: [
-			{ from: 53, to: 403, seat: { en: 'Holbon', ko: '홀본', lon: 125.42, lat: 41.32, sure: 'approx' }, label: [124.9, 41.6], ring: [[116, 47], [125.0, 47], [125.0, 42.4], A1, A4, [124.6, 40.3], WEST_SEA, [116, 37]] },
+			{ from: 53, to: 403, seat: { en: 'Upper Hun river', ko: '혼강 상류', lon: 124.85, lat: 41.5, sure: 'invention' }, label: [124.9, 41.6], ring: [[116, 47], [125.0, 47], [125.0, 42.4], A1, A4, [124.6, 40.3], WEST_SEA, [116, 37]] },
 			{ from: 404, to: 668, seat: { en: 'Yodong', ko: '요동성', lon: 123.17, lat: 41.27, sure: 'record' }, label: [123.0, 40.85], ring: [[116, 37], [116, 47], [124.0, 47], QIAN_FAR, QIAN_N, QIAN_M, QIAN_S, YALU_MOUTH, WEST_SEA] }
 		]
 	},
