@@ -203,8 +203,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'approx',
 		rank: 1,
 		who: 'kingmu',
-		shape: { kind: 'round', mounds: [[0, 0, 30, 5], [0, -170, 24, 3.5]] },
-		note: 'Two round mounds some 200 m apart, the Great King’s Tomb (about 30 m across) and the Small King’s (24 m). The bones found in the Great Tomb in 2018 are of an older man who died between 620 and 659. A READING: King Mu (d. 641) and his queen, Seonhwa of the Seodong song.'
+		shape: { kind: 'round', mounds: [[0, 0, 30, 5], [6, -44, 24, 3.5]] },
+		note: 'Two round mounds some 200 m apart (drawn closer), the Great King’s Tomb (about 30 m across) and the Small King’s (24 m). The bones found in the Great Tomb in 2018 are of an older man who died between 620 and 659. A READING: King Mu (d. 641) and his queen, Seonhwa of the Seodong song.'
 	},
 	{
 		id: 'bannam',
@@ -266,8 +266,8 @@ export const TOMBS: Tomb[] = [
 		sure: 'record',
 		rank: 2,
 		who: 'chunchu',
-		shape: { kind: 'round', mounds: [[0, 0, 36.6, 9], [-60, -90, 40, 10], [-90, -170, 38, 9.5], [-110, -250, 34, 8.5], [-125, -320, 30, 7.5]], kerb: 'natural', stele: [24, 30] },
-		note: 'Kim Chunchu’s tomb at the foot of Mount Seondo: a round mound about 36.6 m across (112 m round), its foot held by a ring of natural boulders. In front stands his stele’s turtle, its head raised, with the capstone of six dragons twined round each other on its back; the stone between is lost. Up the ridge behind it rise four great mounds in a line, read as his forebears’ tombs. RECORD: the only Silla king’s tomb whose owner is beyond doubt, by the stele’s head (太宗武烈大王之碑). Its height is given as 8.7 m or 13 m.'
+		shape: { kind: 'round', mounds: [[0, 0, 36.6, 9], [-34, -42, 34, 8.5], [-58, -78, 32, 8], [-76, -112, 29, 7.5], [-88, -144, 26, 7]], kerb: 'natural', stele: [26, 24] },
+		note: 'Kim Chunchu’s tomb at the foot of Mount Seondo: a round mound about 36.6 m across (112 m round), its foot held by a ring of natural boulders. In front stands his stele’s turtle, its head raised, with the capstone of six dragons twined round each other on its back; the stone between is lost. Up the ridge behind it rise four great mounds in a line (drawn closer together than they stand), read as his forebears’ tombs. RECORD: the only Silla king’s tomb whose owner is beyond doubt, by the stele’s head (太宗武烈大王之碑). Its height is given as 8.7 m or 13 m.'
 	},
 	{
 		id: 'kimyushinmyo',
@@ -427,7 +427,7 @@ export const TOMBS: Tomb[] = [
 		side: 'gojoseon',
 		sure: 'record',
 		rank: 1,
-		shape: { kind: 'dolmen', style: 'board', n: 16, spread: 160 },
+		shape: { kind: 'dolmen', style: 'board', n: 14, spread: 80 },
 		note: 'Some 440 dolmens along the foot of the hills at Jungnim-ri, most of the southern kind: a heavy capstone resting low on small stones, like a go board. RECORD: Bronze Age (first millennium BCE); World Heritage.'
 	}
 ];

@@ -27,11 +27,13 @@
 	const WATER = '#3d6f88';
 
 	/** One colour per part, as vertex colours, so a whole tomb is one mesh. */
-	function paint(g: THREE.BufferGeometry, hex: string | ((y: number) => string)): THREE.BufferGeometry {
+	/** `smooth`: a curved part (a mound, a shell) keeps its rounded normals; the rest are cut flat, as stone is. */
+	function paint(g: THREE.BufferGeometry, hex: string | ((y: number) => string), smooth = false): THREE.BufferGeometry {
+		if (smooth && g.index) g.computeVertexNormals();
 		const out = g.index ? g.toNonIndexed() : g;
 		if (out !== g) g.dispose();
 		out.deleteAttribute('uv');
-		if (out.getAttribute('normal')) out.deleteAttribute('normal');
+		if (!smooth || !out.getAttribute('normal')) out.computeVertexNormals();
 		const p = out.getAttribute('position');
 		const col = new Float32Array(p.count * 3);
 		const c = new THREE.Color();
@@ -71,9 +73,9 @@
 			const r = R * (1 - i / 10);
 			pts.push(new THREE.Vector2(Math.max(r, 0.001), h * Math.pow(1 - (r / R) ** 2, 0.62)));
 		}
-		const g = new THREE.LatheGeometry(pts, 28);
+		const g = new THREE.LatheGeometry(pts, 32);
 		g.translate(x, 0, z);
-		return paint(g, (y) => (y < h * 0.18 ? GRASS_DARK : GRASS));
+		return paint(g, (y) => (y < h * 0.18 ? GRASS_DARK : GRASS), true);
 	}
 	/** A square frustum: base side `s0`, top side `s1`, height `h`, its foot at `y0`. */
 	function frustum(s0: number, s1: number, h: number, y0: number, hex: string, x = 0, z = 0): THREE.BufferGeometry {
@@ -146,7 +148,12 @@
 			}
 			y += th;
 		}
-		if (!dressed) parts.push(paint(new THREE.SphereGeometry(s.side * topRatio * 0.42, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, y, 0), RUBBLE));
+		if (!dressed && s.tiers > 3) {
+			const cap = new THREE.SphereGeometry(s.side * topRatio * 0.45, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2);
+			cap.scale(1, 0.35, 1);
+			cap.translate(0, y, 0);
+			parts.push(paint(cap, RUBBLE));
+		}
 		/* the burial chamber's mouth on the fifth step, south face */
 		if (s.chamber) {
 			const i = Math.min(4, s.tiers - 1);
@@ -211,7 +218,7 @@
 				const g = new THREE.SphereGeometry(1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2);
 				g.scale(d * 1.05, h * 0.9, d * 0.85);
 				g.translate(x, -h * 0.25, z);
-				parts.push(paint(g, (y) => (y < 0.5 ? '#6a7a48' : '#738a4c')));
+				parts.push(paint(g, (y) => (y < 0.5 ? '#6a7a48' : '#738a4c'), true));
 			}
 		s.mounds.forEach((m, mi) => {
 			const [x, z, d, h] = m;
@@ -223,11 +230,11 @@
 			if (mi !== 0 || !s.kerb) return;
 			const R = d / 2;
 			if (s.kerb === 'natural' || s.kerb === 'two-tier') {
-				const n = Math.round(R * 1.2);
+				const n = Math.round(R * 2.2);
 				for (let i = 0; i < n; i++) {
 					const a = (i / n) * Math.PI * 2;
-					parts.push(paint(stone(2.6, 1.6, 2.2, x + Math.cos(a) * R, 0.6, z + Math.sin(a) * R, i), BOULDER));
-					if (s.kerb === 'two-tier') parts.push(paint(stone(2.2, 1.3, 1.9, x + Math.cos(a + 0.12) * (R - 1.1), 1.8, z + Math.sin(a + 0.12) * (R - 1.1), i + 50), '#9a958a'));
+					parts.push(paint(stone(1.7, 1.2, 1.4, x + Math.cos(a) * R, 0.45, z + Math.sin(a) * R, i), BOULDER));
+					if (s.kerb === 'two-tier') parts.push(paint(stone(1.5, 1, 1.3, x + Math.cos(a + 0.08) * (R - 0.8), 1.3, z + Math.sin(a + 0.08) * (R - 0.8), i + 50), '#9a958a'));
 				}
 			}
 			if (s.kerb === 'zodiac') {
@@ -264,12 +271,12 @@
 			const shell = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
 			shell.scale(1.9 * k, 1.1 * k, 2.6 * k);
 			shell.translate(sx, 0.3, sz);
-			parts.push(paint(shell, '#76726a'));
+			parts.push(paint(shell, '#76726a', true));
 			parts.push(paint(box(4.6 * k, 0.6, 6 * k, sx, 0.3, sz), '#8c877c'));
 			const head = new THREE.SphereGeometry(0.75 * k, 10, 8);
 			head.scale(1, 0.9, 1.4);
 			head.translate(sx, 1.2 * k, sz + 2.9 * k);
-			parts.push(paint(head, '#76726a'));
+			parts.push(paint(head, '#76726a', true));
 			/* the capstone: a slab with a rounded top of twined dragons */
 			parts.push(paint(box(2.4 * k, 1.1 * k, 0.9 * k, sx, 1.1 * k + 0.55 * k, sz), '#6e6a62'));
 			const crown = new THREE.CylinderGeometry(1.2 * k, 1.2 * k, 0.9 * k, 16, 1, false, 0, Math.PI);
@@ -336,14 +343,14 @@
 		const T = s.tiers;
 		for (let i = 0; i < T; i++) {
 			const f0 = 1 - i * 0.2;
-			const f1 = 1 - (i + 1) * 0.2 + (T === 1 ? 0.45 : 0.06);
+			const f1 = T === 1 ? 0.62 : 1 - (i + 1) * 0.2 + 0.06;
 			const y0 = (s.h / T) * i;
 			const y1 = (s.h / T) * (i + 1);
 			const hex = i % 2 ? GRASS : '#68853f';
 			/* the round part */
 			const c = new THREE.CylinderGeometry(R * f1, R * f0, y1 - y0, 28, 1);
 			c.translate(0, (y0 + y1) / 2, zc);
-			parts.push(paint(c, hex));
+			parts.push(paint(c, hex, true));
 			/* the front: from the neck to the front edge, a little lower than the round part */
 			const fy0 = y0 * 0.95;
 			const fy1 = y1 * 0.95;
@@ -369,10 +376,10 @@
 				)
 			);
 		}
-		const cap = new THREE.SphereGeometry(R * (1 - T * 0.2 + (T === 1 ? 0.45 : 0.06)), 20, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-		cap.scale(1, 0.25, 1);
+		const cap = new THREE.SphereGeometry(R * (T === 1 ? 0.62 : 1 - T * 0.2 + 0.06), 24, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+		cap.scale(1, 0.18, 1);
 		cap.translate(0, s.h, zc);
-		parts.push(paint(cap, GRASS));
+		parts.push(paint(cap, GRASS, true));
 		return parts;
 	}
 
@@ -448,9 +455,9 @@
 			const a = (i / 20) * Math.PI * 2;
 			const nearChannel = Math.min(...[0, 1, 2, 3].map((q) => Math.abs(((a - (q * Math.PI) / 2 + Math.PI * 3) % (Math.PI * 2)) - Math.PI)));
 			if (nearChannel > Math.PI - 0.22) continue;
-			const r = R * (0.72 + ((i * 37) % 10) / 40);
-			const hh = 4 + ((i * 53) % 7);
-			parts.push(paint(stone(7, hh, 6, Math.cos(a) * r, hh * 0.35, Math.sin(a) * r, i + 101), i % 3 ? '#6f6b64' : '#7e7a72'));
+			const r = R * (0.74 + ((i * 37) % 10) / 50);
+			const hh = 2.4 + ((i * 53) % 5) * 0.6;
+			parts.push(paint(stone(7.5, hh, 6.5, Math.cos(a) * r, hh * 0.3, Math.sin(a) * r, i + 101), i % 3 ? '#6f6b64' : '#7e7a72'));
 		}
 		/* the pool in the middle, and the great slab lying under its water */
 		parts.push(paint(box(R * 0.5, 0.6, R * 0.32, 0, 0.1, 0, 0.1), '#4d4a44'));
@@ -458,7 +465,7 @@
 		pool.translate(0, 0.5, 0);
 		parts.push(paint(pool, '#4f8aa0'));
 		/* the white water breaking round it */
-		const surf = new THREE.TorusGeometry(R * 1.02, 1.4, 4, 40);
+		const surf = new THREE.TorusGeometry(R * 1.0, 0.6, 3, 40);
 		surf.rotateX(Math.PI / 2);
 		surf.translate(0, 0.4, 0);
 		parts.push(paint(surf, '#d8e4e6'));
@@ -511,7 +518,6 @@
 										: searock(s);
 		const g = mergeGeometries(parts)!;
 		parts.forEach((p) => p.dispose());
-		g.computeVertexNormals();
 		return g;
 	}
 </script>
@@ -531,7 +537,7 @@
 
 	const { invalidate } = useThrelte();
 	/* see-through pass, after the close relief, as the forts are */
-	const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, transparent: true, flatShading: true });
+	const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, transparent: true });
 	const geos = new Map<string, THREE.BufferGeometry>();
 	const meshes = new Map<string, THREE.Mesh>();
 	const group = new THREE.Group();
