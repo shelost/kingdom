@@ -3,9 +3,11 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Lifespan from '$lib/components/Lifespan.svelte';
+	import { ordinalSuffix } from '$lib/names';
 	import { HISTORICAL_TAG, tieTrail } from '$lib/relations';
 	import {
 		byId,
+		regnalOf,
 		avatarOf,
 		nameOf,
 		titleOf,
@@ -107,7 +109,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
 	import ModelThumb from './ModelThumb.svelte';
-	import { TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
+	import { IDENT, TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
 	import { TOMB_TEXT } from '$lib/tombText';
 	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
@@ -196,6 +198,8 @@
 	/** A tomb's own page (Heewon, 2026-12-11): the tomb, who lies there, and how sure we are. */
 	let tomb = $derived(entry.id.startsWith('tomb-') ? TOMBS.find((t) => tombWiki(t.id) === entry.id) : undefined);
 	let tombText = $derived(tomb ? TOMB_TEXT[tomb.id] : undefined);
+	/** The regnal number of a king or queen who lies in a tomb: their own page's seat, or the one the tomb gives. */
+	const seatOf = (b: { id?: string; n?: number }): number | undefined => b.n ?? (b.id && byId.get(b.id) ? regnalOf(byId.get(b.id)!) : undefined);
 	/** Where this person lies, or is said to. */
 	let liesIn = $derived(TOMBS_OF.get(entry.id) ?? []);
 	const SURE_LABEL: Record<string, { en: string; ko: string }> = {
@@ -1970,6 +1974,10 @@
 				<p class="prose"><WikiText text={tombText.look} selfId={entry.id} {onOpen} /></p>
 				<dl class="props tomb-props">
 					<div>
+						<dt>{koMode ? '신원' : 'Whose'}</dt>
+						<dd><span class="tomb-ident" style:--ident={IDENT[tombText.ident].color}>{koMode ? IDENT[tombText.ident].ko : IDENT[tombText.ident].en}</span> <span class="tomb-note-inline">{IDENT[tombText.ident].hint}</span></dd>
+					</div>
+					<div>
 						<dt>{koMode ? '형태' : 'Kind'}</dt>
 						<dd>{tombKind(tomb)}</dd>
 					</div>
@@ -1987,6 +1995,7 @@
 				<h2>{koMode ? '묻힌 이' : 'Who lies here'}</h2>
 				<ul class="tomb-dead">
 					{#each tombText.buried as b (b.en)}
+						{@const seat = seatOf(b)}
 						<li>
 							{#if b.id && byId.has(b.id)}
 								{@const target = b.id}
@@ -1994,6 +2003,7 @@
 							{:else}
 								<span class="tomb-name">{koMode ? b.ko : b.en}</span>
 							{/if}
+							{#if seat != null}<span class="tomb-seat">{koMode ? `제${seat}대` : `${seat}${ordinalSuffix(seat)} sovereign`}</span>{/if}
 							<span class="tomb-sure" data-sure={b.sure}>{koMode ? SURE_LABEL[b.sure].ko : SURE_LABEL[b.sure].en}</span>
 							{#if b.note}<span class="tomb-note"><WikiText text={b.note} selfId={entry.id} {onOpen} /></span>{/if}
 						</li>
@@ -4440,6 +4450,26 @@
 		&[data-sure='unknown'] {
 			color: #7a7a7a;
 		}
+	}
+	.tomb-ident {
+		display: inline-block;
+		padding: 0.08em 0.55em;
+		border-radius: 999px;
+		background: var(--ident);
+		color: #fff;
+		font-size: 0.74em;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.tomb-note-inline {
+		font-size: 0.9em;
+		opacity: 0.8;
+	}
+	.tomb-seat {
+		font-size: 0.8em;
+		font-weight: 650;
+		opacity: 0.85;
 	}
 	.tomb-note {
 		flex-basis: 100%;
