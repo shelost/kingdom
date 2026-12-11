@@ -141,10 +141,10 @@ export const BU: Bu[] = [
 		color: '#8a1218',
 		tribe: { en: 'Gyeru Bu', ko: '계루부', hanja: '桂婁部' },
 		dir: { en: 'Inner Commandery', ko: '내부', hanja: '內部' },
-		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then the Taedong basin round Pyongyang after Jangsu moved south in 427 (record).',
+		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then the Taedong basin round Pyongyang after Jangsu moved south in 427 (record), with the Hun corridor kept north-west to Onyeosan, the royal house’s first seat (INVENTION: the corridor’s line).',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.1, 41.5], ring: [A1, A2, A3, A4] },
-			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [WEST_SEA, YALU_MOUTH, YALU_SUPUNG, YALU_JIAN, YALU_UPPER, NANGNIM_N, NANGNIM_S, MYEOLAK_E, MYEOLAK, TAEDONG_SEA, [123.8, 38.9]] }
+			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [WEST_SEA, YALU_MOUTH, YALU_SUPUNG, A4, A1, YALU_JIAN, YALU_UPPER, NANGNIM_N, NANGNIM_S, MYEOLAK_E, MYEOLAK, TAEDONG_SEA, [123.8, 38.9]] }
 		]
 	},
 	{
@@ -166,7 +166,7 @@ export const BU: Bu[] = [
 		note: 'The queens’ lineage (Sanguo zhi: the kings took their wives from the Jeollo). Placed north of the Yalu: Sinseong guarding the Hun valley while the court sat at Gungnae, then Gungnae itself, the old capital and a second capital, with the Buyeo plain behind it after 494.',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Sinseong', ko: '신성', lon: 123.9, lat: 41.9, sure: 'approx' }, label: [126.2, 42.7], ring: [[125.0, 47], [128.8, 47], [127.6, 43.5], A2, A1, [125.0, 42.4]] },
-			{ from: 427, to: 668, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.0, 42.55], ring: [QIAN_S, QIAN_M, QIAN_N, QIAN_FAR, [124.0, 47], [129.2, 47], ZHANGGUANGCAI_N, ZHANGGUANGCAI, CHANGBAI_N, PAEKTU, YALU_UPPER, YALU_JIAN, YALU_SUPUNG, YALU_MOUTH] }
+			{ from: 427, to: 668, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.0, 42.55], ring: [QIAN_S, QIAN_M, QIAN_N, QIAN_FAR, [124.0, 47], [129.2, 47], ZHANGGUANGCAI_N, ZHANGGUANGCAI, CHANGBAI_N, PAEKTU, YALU_UPPER, YALU_JIAN, A1, A4, YALU_SUPUNG, YALU_MOUTH] }
 		]
 	},
 	{
