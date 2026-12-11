@@ -61,6 +61,18 @@ const REGIONS = {
 		nx: 900,
 		zoom: 8,
 		margin: 0
+	},
+	/* the world round the Aegean, coarser, in greece's own projection and scale so the two meet exactly:
+	   Italy and Carthage to the west, the Danube and the Black Sea north, the Levant, Mesopotamia and Susa
+	   east, the Nile down to Aswan south. The fine Aegean lies over it. */
+	'greece-world': {
+		outer: 'greece',
+		lon: [3, 55],
+		lat: [21.5, 50],
+		nx: 1150,
+		zoom: 6,
+		margin: 0,
+		riverRank: 8
 	}
 };
 
@@ -97,6 +109,9 @@ function lines(geom, proj, min) {
 
 async function bake(id) {
 	const R = REGIONS[id];
+	/* an outer ground borrows its inner region's projection and fit, then frames its own wider box */
+	const fitBy = R.outer ? REGIONS[R.outer] : R;
+	if (R.outer) R.projection = fitBy.projection;
 	const proj = makeProjection(R.projection);
 	const W = 1600;
 	let focus;
@@ -108,9 +123,9 @@ async function bake(id) {
 		const all = feature(statesTopo, statesTopo.objects.states).features;
 		const lower = all.filter((f) => !SKIP.has(f.id));
 		focus = { type: 'FeatureCollection', features: lower };
-	} else focus = box(R.lon, R.lat);
+	} else focus = box(fitBy.lon, fitBy.lat);
 	proj.fitWidth(W, focus);
-	const b = geoPath(proj).bounds(focus);
+	const b = geoPath(proj).bounds(R.outer ? box(R.lon, R.lat) : focus);
 	const mx = (b[1][0] - b[0][0]) * R.margin;
 	const my = (b[1][1] - b[0][1]) * R.margin;
 	const frame = { x: b[0][0] - mx, y: b[0][1] - my, w: b[1][0] - b[0][0] + 2 * mx, h: b[1][1] - b[0][1] + 2 * my };
@@ -162,7 +177,7 @@ async function bake(id) {
 	const rivers = [];
 	for (const f of rv.features) {
 		const rank = f.properties.scalerank ?? f.properties.ScaleRank ?? 9;
-		if (rank > (id === 'america' ? 7 : 12) || !f.geometry) continue;
+		if (rank > (R.riverRank ?? (id === 'america' ? 7 : 12)) || !f.geometry) continue;
 		for (const l of clip(lines(f.geometry, proj, min))) rivers.push({ name: f.properties.name ?? '', rank, pts: l });
 	}
 
@@ -191,6 +206,7 @@ async function bake(id) {
 	fs.writeFileSync(path.join(OUT, `${id}-terrain.bin`), Buffer.from(grid.buffer));
 	const json = {
 		id,
+		outer: R.outer ?? null,
 		projection: { ...R.projection, scale: proj.scale(), translate: proj.translate() },
 		frame,
 		nx,

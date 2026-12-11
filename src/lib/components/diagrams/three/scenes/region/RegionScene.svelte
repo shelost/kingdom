@@ -24,7 +24,7 @@
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from '../map/waterMaterial';
 	import { FLOATING, buildFigure, buildModel } from './siteModels';
 	import { REGION_SPECS, type RegionLayer, type RegionSite } from '$lib/regionMaps';
-	import { depthTexture, edgeFade, loadRegion, metresAtUV, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
+	import { depthTexture, groundMetres, loadRegion, metresAtUV, onGround, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
 	import { logoSvg } from '$lib/regionMaps/logos';
 	import { PEOPLE_PER_US_FIGURE, PLACES, RACES, RURAL } from '$lib/regionMaps/usPeople';
 
@@ -67,23 +67,24 @@
 	const hs = $derived(region ? (spec.lift * W) / region.widthM : 0);
 	const kmW = $derived(region ? (1000 * W) / region.widthM : 0.01);
 
+	/* frame fractions of the region; past 0…1 the outer world (Greece's Mediterranean) carries the ground */
 	const yAt = (r: Region, u: number, v: number) => {
-		const m = metresAtUV(r, u, v) * edgeFade(u, v, aspect);
+		const m = groundMetres(r, u, v);
 		return m > 0 ? m * hs : Math.max(-0.08, m * hs * 0.05);
 	};
 	const toWorld = (r: Region, lon: number, lat: number, lift = 0): Vec3 | null => {
 		const uv = uvOf(r, lon, lat);
-		if (!uv || uv[0] < 0.01 || uv[0] > 0.99 || uv[1] < 0.01 || uv[1] > 0.99) return null;
+		if (!uv || !onGround(r, uv[0], uv[1])) return null;
 		return [uv[0] * W - W / 2, Math.max(0, yAt(r, uv[0], uv[1])) + lift, uv[1] * D - D / 2];
 	};
 	const worldUV = (wx: number, wz: number): [number, number] => [(wx + W / 2) / W, (wz + D / 2) / D];
 
 	$effect(() => {
 		if (!region) return;
-		/* the lower forty-eight or the Aegean in view, room on the left for the panel */
-		const fw = id === 'america' ? W * 0.8 : W * 0.66;
-		const fd = id === 'america' ? D * 0.7 : D * 0.74;
-		const cx = id === 'america' ? W * 0.01 : -W * 0.03;
+		/* the lower forty-eight, or the Aegean with its shores round it (Italy's heel to the Levant), room on the left for the panel */
+		const fw = id === 'america' ? W * 0.8 : W * 0.86;
+		const fd = id === 'america' ? D * 0.7 : D * 0.92;
+		const cx = id === 'america' ? W * 0.01 : W * 0.02;
 		const panel = kit.narrow ? 0 : fw * 0.3;
 		kit.fit(box(cx - fw / 2 - panel, cx + fw / 2, -fd / 2, fd / 2, 1.2), { az: 0, el: 0.95 });
 	});
@@ -109,9 +110,41 @@
 
 	const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 });
 	let groundTex: THREE.CanvasTexture | null = null;
+	/* the outer world under the region, a little behind it in depth so the fine ground always wins at the seam */
+	const outerMat = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
+	let outerTex: THREE.CanvasTexture | null = null;
+	let outerTerrain = $state.raw<THREE.PlaneGeometry | null>(null);
+	let outerAt = $state<Vec3>([0, 0, 0]);
 	$effect(() => {
 		const r = region;
-		if (!r) return;
+		const o = r?.outer;
+		const old = untrack(() => outerTerrain);
+		if (!r || !o) {
+			outerTerrain = null;
+			old?.dispose();
+			return;
+		}
+		const f = r.ground.frame;
+		const F = o.ground.frame;
+		const ow = (W * F.w) / f.w;
+		const od = (W * F.h) / f.w;
+		const sx = Math.min(o.ground.nx, 620);
+		const sy = Math.round((sx * o.ground.ny) / o.ground.nx);
+		const g = new THREE.PlaneGeometry(ow, od, sx - 1, sy - 1).rotateX(-Math.PI / 2);
+		const pos = g.attributes.position;
+		for (let j = 0; j < sy; j++)
+			for (let i = 0; i < sx; i++) {
+				const u = (F.x + (i / (sx - 1)) * F.w - f.x) / f.w;
+				const v = (F.y + (j / (sy - 1)) * F.h - f.y) / f.h;
+				const inner = u > 0.002 && u < 0.998 && v > 0.002 && v < 0.998;
+				pos.setY(j * sx + i, untrack(() => yAt(r, u, v)) - (inner ? W * 0.0006 : 0));
+			}
+		g.computeVertexNormals();
+		outerAt = [((F.x + F.w / 2 - f.x) / f.w) * W - W / 2, 0, ((F.y + F.h / 2 - f.y) / f.h) * ((W * f.h) / f.w) - (W * f.h) / f.w / 2];
+		outerTerrain = g;
+		old?.dispose();
+	});
+	function paintFor(r: Region) {
 		const f = r.ground.frame;
 		const kmF = (km: number) => (km * 1000 * f.w) / r.widthM;
 		const seeds = (spec.seeds ?? []).flatMap((s) => {
@@ -143,10 +176,23 @@
 		const tex = new THREE.CanvasTexture(cv);
 		tex.colorSpace = THREE.SRGBColorSpace;
 		tex.anisotropy = 8;
+		return tex;
+	}
+	$effect(() => {
+		const r = region;
+		if (!r) return;
+		const tex = paintFor(r);
 		groundMat.map = tex;
 		groundMat.needsUpdate = true;
 		groundTex?.dispose();
 		groundTex = tex;
+		if (r.outer) {
+			const ot = paintFor(r.outer);
+			outerMat.map = ot;
+			outerMat.needsUpdate = true;
+			outerTex?.dispose();
+			outerTex = ot;
+		}
 		invalidate();
 	});
 
@@ -158,12 +204,19 @@
 	$effect(() => {
 		const r = region;
 		if (!r) return;
-		const big = 6;
+		const big = r.outer ? 14 : 6;
 		const g = new THREE.PlaneGeometry(W * big, W * big, 1, 1).rotateX(-Math.PI / 2);
 		const pos = g.attributes.position;
 		const uv = g.attributes.uv;
 		const d = untrack(() => D);
-		for (let k = 0; k < pos.count; k++) uv.setXY(k, (pos.getX(k) + W / 2) / W, (pos.getZ(k) + d / 2) / d);
+		/* the depth map spans the outer world where there is one, the region's own frame otherwise */
+		const f = r.ground.frame;
+		const F = r.outer?.ground.frame ?? f;
+		const x0 = ((F.x - f.x) / f.w) * W - W / 2;
+		const z0 = ((F.y - f.y) / f.h) * d - d / 2;
+		const ow = (W * F.w) / f.w;
+		const od = (W * F.h) / f.w;
+		for (let k = 0; k < pos.count; k++) uv.setXY(k, (pos.getX(k) - x0) / ow, (pos.getZ(k) - z0) / od);
 		g.setAttribute('depth', new THREE.Float32BufferAttribute(new Array(pos.count).fill(3000), 1));
 		g.setAttribute('rim', new THREE.Float32BufferAttribute(new Array(pos.count).fill(1e4), 1));
 		g.setAttribute('shore', new THREE.Float32BufferAttribute(new Array(pos.count * 2).fill(0), 2));
@@ -596,6 +649,9 @@
 		terrain?.dispose();
 		groundTex?.dispose();
 		groundMat.dispose();
+		outerTerrain?.dispose();
+		outerTex?.dispose();
+		outerMat.dispose();
 		seaGeo?.dispose();
 		seaDepth?.dispose();
 		sea.mat.dispose();
@@ -609,6 +665,9 @@
 
 {#if terrain}
 	<T.Mesh geometry={terrain} material={groundMat} receiveShadow />
+{/if}
+{#if outerTerrain}
+	<T.Mesh geometry={outerTerrain} material={outerMat} position={outerAt} receiveShadow />
 {/if}
 {#if seaGeo}
 	<T.Mesh geometry={seaGeo} material={sea.mat} position.y={0.004} renderOrder={1} />
