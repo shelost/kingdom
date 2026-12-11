@@ -126,6 +126,8 @@ interface Bu {
  * the court is at Pyongyang and the Inner bu is the Taedong basin.
  */
 /* A1 and A4 stand west of Gungnae far enough (125.15°E) to take in Onyeosan, the Five Maidens Mountain (125.41°E), Jumong’s first fortress Holbon. */
+/* the Gyeru bu's pentagon (427–668): its south-west corner in the Taedong's west sea, its north-west corner over the Hun */
+const NW_CORNER: LL = [125.2, 41.7], SW_CORNER: LL = [123.8, 38.7], YALU_NOTCH: LL = [126.0, 41.0];
 const A1: LL = [125.15, 41.9], A2: LL = [126.6, 41.9], A3: LL = [126.6, 40.95], A4: LL = [125.15, 40.95];
 const YALU_MOUTH: LL = [124.5, 40.15], YALU_SUPUNG: LL = [125.3, 40.65], YALU_JIAN: LL = [126.2, 41.05], YALU_UPPER: LL = [127.2, 41.45], PAEKTU: LL = [128.1, 41.95];
 const NANGNIM_N: LL = [127.25, 40.6], NANGNIM_S: LL = [127.15, 39.7], WONSAN: LL = [127.4, 39.15];
@@ -141,10 +143,10 @@ export const BU: Bu[] = [
 		color: '#8a1218',
 		tribe: { en: 'Gyeru Bu', ko: '계루부', hanja: '桂婁部' },
 		dir: { en: 'Inner Commandery', ko: '내부', hanja: '內部' },
-		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then the Taedong basin round Pyongyang after Jangsu moved south in 427 (record), with the Hun corridor kept north-west to Onyeosan, the royal house’s first seat (INVENTION: the corridor’s line).',
+		note: 'The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then a rough pentagon round Pyongyang after Jangsu moved south in 427 (record): the Taedong basin, the Yalu’s middle land and the Western commandery’s east, reaching north-west over the Hun to Onyeosan, the royal house’s first seat (INVENTION: the pentagon’s lines).',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.1, 41.5], ring: [A1, A2, A3, A4] },
-			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [WEST_SEA, YALU_MOUTH, YALU_SUPUNG, A4, A1, YALU_JIAN, YALU_UPPER, NANGNIM_N, NANGNIM_S, MYEOLAK_E, MYEOLAK, TAEDONG_SEA, [123.8, 38.9]] }
+			{ from: 427, to: 668, seat: { en: 'Pyongyang', ko: '평양성', lon: 125.75, lat: 39.02, sure: 'record' }, label: [125.95, 39.55], ring: [SW_CORNER, QIAN_S, NW_CORNER, YALU_NOTCH, YALU_UPPER, NANGNIM_N, NANGNIM_S, WONSAN] }
 		]
 	},
 	{
@@ -166,7 +168,7 @@ export const BU: Bu[] = [
 		note: 'The queens’ lineage (Sanguo zhi: the kings took their wives from the Jeollo). Placed north of the Yalu: Sinseong guarding the Hun valley while the court sat at Gungnae, then Gungnae itself, the old capital and a second capital, with the Buyeo plain behind it after 494.',
 		phases: [
 			{ from: 53, to: 426, seat: { en: 'Sinseong', ko: '신성', lon: 123.9, lat: 41.9, sure: 'approx' }, label: [126.2, 42.7], ring: [[125.0, 47], [128.8, 47], [127.6, 43.5], A2, A1, [125.0, 42.4]] },
-			{ from: 427, to: 668, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.0, 42.55], ring: [QIAN_S, QIAN_M, QIAN_N, QIAN_FAR, [124.0, 47], [129.2, 47], ZHANGGUANGCAI_N, ZHANGGUANGCAI, CHANGBAI_N, PAEKTU, YALU_UPPER, YALU_JIAN, A1, A4, YALU_SUPUNG, YALU_MOUTH] }
+			{ from: 427, to: 668, seat: { en: 'Gungnae', ko: '국내성', lon: 126.18, lat: 41.12, sure: 'record' }, label: [126.0, 42.55], ring: [QIAN_S, QIAN_M, QIAN_N, QIAN_FAR, [124.0, 47], [129.2, 47], ZHANGGUANGCAI_N, ZHANGGUANGCAI, CHANGBAI_N, PAEKTU, YALU_UPPER, YALU_NOTCH, NW_CORNER] }
 		]
 	},
 	{
@@ -189,7 +191,7 @@ export const BU: Bu[] = [
 		phases: [
 			{ from: 53, to: 312, seat: { en: 'Ganggye (reading)', ko: '강계', lon: 126.6, lat: 40.97, sure: 'invention' }, label: [126.2, 40.5], ring: [WEST_SEA, [124.6, 40.3], A4, A3, [127.4, 40.4], [128.0, 38.6], [131, 35.0], [124, 35.0], [123.5, 38.5]] },
 			{ from: 313, to: 426, seat: { en: 'Pyongyang', ko: '평양', lon: 125.75, lat: 39.02, sure: 'approx' }, label: [125.9, 39.5], ring: [WEST_SEA, [124.6, 40.3], A4, A3, [127.4, 40.4], [128.0, 38.6], [131, 35.0], [124, 35.0], [123.5, 38.5]] },
-			{ from: 427, to: 668, seat: { en: 'Hanseong', ko: '한성', lon: 125.55, lat: 38.4, sure: 'approx' }, label: [126.4, 38.25], ring: [[123.8, 38.9], TAEDONG_SEA, MYEOLAK, MYEOLAK_E, NANGNIM_S, WONSAN, [128.0, 38.6], [131, 35.0], [124, 35.0]] }
+			{ from: 427, to: 668, seat: { en: 'Hanseong', ko: '한성', lon: 125.55, lat: 38.4, sure: 'approx' }, label: [126.4, 38.25], ring: [SW_CORNER, WONSAN, [128.0, 38.6], [131, 35.0], [124, 35.0]] }
 		]
 	}
 ];
