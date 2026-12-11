@@ -24,9 +24,9 @@
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from '../map/waterMaterial';
 	import { FLOATING, buildFigure, buildModel } from './siteModels';
 	import { REGION_SPECS, type RegionLayer, type RegionSite } from '$lib/regionMaps';
-	import { depthTexture, dryAt, groundMetres, latAtUV, levelsOf, loadRegion, metresAtUV, onGround, paintGround, uvOf, type Region } from '$lib/regionMaps/ground';
+	import { depthTexture, dryAt, groundMetres, latAtUV, levelsOf, loadCounties, loadRegion, metresAtUV, onGround, paintGround, uvOf, type County, type Region } from '$lib/regionMaps/ground';
 	import { logoSvg } from '$lib/regionMaps/logos';
-	import { PEOPLE_PER_US_FIGURE, PLACES, RACES, RURAL } from '$lib/regionMaps/usPeople';
+	import { PARTY, PEOPLE_PER_US_FIGURE, RACES, countyMix, partyOdds, type Race } from '$lib/regionMaps/usPeople';
 
 	let {
 		id,
@@ -115,6 +115,15 @@
 	 * The wider worlds under the region (Greece: the Mediterranean, then the globe; America: the globe), each a
 	 * little lower and further back in depth than the finer one, so the fine ground always wins at its seam.
 	 */
+	/* America's counties and their 2024 vote, for the election map and the people */
+	let counties = $state.raw<County[]>([]);
+	$effect(() => {
+		if (id !== 'america') return;
+		let live = true;
+		loadCounties().then((l) => live && (counties = l));
+		return () => (live = false);
+	});
+
 	interface Level {
 		region: Region;
 		geo: THREE.PlaneGeometry;
@@ -176,6 +185,7 @@
 		});
 		const cv = paintGround(r, spec, {
 			light,
+			counties: r.ground.states ? counties : undefined,
 			political: layers.political && parts.realms,
 			rivers: layers.natural && parts.rivers,
 			elevation: layers.elevation,
@@ -610,36 +620,61 @@
 		return usPath.ctx.isPointInPath(usPath.path, u * 1000, (v * 1000) / aspect);
 	};
 	const peopleSize = $derived(W * 0.0062 * (1 / Math.max(1, zoomK)) ** 0.5);
+	/*
+	 * The people, county by county (Heewon, 2026-12-11): one figure for every PEOPLE_PER_US_FIGURE people of the
+	 * county's July 2024 estimate, each of a group drawn from the county's own mix and wearing that group's skin,
+	 * in a red or a blue shirt drawn from the group's national 2024 lean shifted to the county's real result.
+	 */
 	const peopleFigures = $derived.by(() => {
 		const r = region;
-		if (!r || !layers.population || id !== 'america') return [];
-		const out: { at: Vec3; color: string; polity: string; town: [number, number] }[] = [];
+		const list = counties;
+		if (!r || !layers.population || id !== 'america' || !list.length) return [];
+		const f = r.ground.frame;
+		const out: { at: Vec3; color: string; skin: string; polity: string; town: [number, number] }[] = [];
 		let seed = 11;
 		const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-		const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
-		for (const [name, lon, lat, millions, km, ...pct] of [...PLACES, ...RURAL]) {
-			const total = Math.max(1, Math.round((millions * 1e6) / PEOPLE_PER_US_FIGURE));
-			const shares = [...pct, Math.max(0, 100 - pct.reduce((a, b) => a + b, 0))];
-			/* the largest remainder: each group gets its figures, and the few left go to the biggest fractions */
-			const raw = shares.map((p) => (p / 100) * total);
-			const n = raw.map(Math.floor);
-			let left = total - n.reduce((a, b) => a + b, 0);
-			raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => left-- > 0 && n[i]++);
-			const c = uvOf(r, lon, lat);
-			if (!c) continue;
-			const town: [number, number] = [c[0] * W - W / 2, c[1] * D - D / 2];
-			n.forEach((count, g) => {
-				for (let k = 0; k < count; k++) {
-					for (let tries = 0; tries < 12; tries++) {
-						const u = c[0] + (gauss() * km * 1000 * 0.6) / r.widthM;
-						const v = c[1] + (gauss() * km * 1000 * 0.6 * aspect) / r.widthM;
-						if (metresAtUV(r, u, v) <= 0 || !inUS(r, u, v)) continue;
-						out.push({ at: [u * W - W / 2, yAt(r, u, v), v * D - D / 2], color: RACES[g].color, polity: RACES[g].id, town });
-						break;
-					}
+		const inRings = (rings: [number, number][][], x: number, y: number) => {
+			let inside = false;
+			for (const ring of rings)
+				for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+					const [xi, yi] = ring[i];
+					const [xj, yj] = ring[j];
+					if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
 				}
-			});
-			void name;
+			return inside;
+		};
+		const skinOf = Object.fromEntries(RACES.map((x) => [x.id, x.color]));
+		for (const c of list) {
+			const want = c.p / PEOPLE_PER_US_FIGURE;
+			const n = Math.floor(want) + (rnd() < want - Math.floor(want) ? 1 : 0);
+			if (!n) continue;
+			let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+			for (const ring of c.r) for (const [x, y] of ring) (x0 = Math.min(x0, x)), (y0 = Math.min(y0, y)), (x1 = Math.max(x1, x)), (y1 = Math.max(y1, y));
+			const ll = r.proj.invert!([(x0 + x1) / 2, (y0 + y1) / 2]) ?? [-98, 39];
+			const mix = countyMix(c.m, ll[0], ll[1]);
+			const odds = partyOdds(mix, c.g / Math.max(1, c.g + c.d));
+			const groups = Object.entries(mix) as [Race, number][];
+			const total = groups.reduce((a, [, x]) => a + x, 0) || 1;
+			const town: [number, number] = [(((x0 + x1) / 2 - f.x) / f.w) * W - W / 2, (((y0 + y1) / 2 - f.y) / f.h) * D - D / 2];
+			for (let k = 0; k < n; k++) {
+				let pick = rnd() * total;
+				let race: Race = 'white';
+				for (const [g, x] of groups) if ((pick -= x) <= 0) {
+					race = g;
+					break;
+				}
+				const red = rnd() < odds[race];
+				for (let tries = 0; tries < 30; tries++) {
+					const x = x0 + rnd() * (x1 - x0);
+					const y = y0 + rnd() * (y1 - y0);
+					if (!inRings(c.r, x, y)) continue;
+					const u = (x - f.x) / f.w;
+					const v = (y - f.y) / f.h;
+					if (metresAtUV(r, u, v) <= 0) continue;
+					out.push({ at: [u * W - W / 2, yAt(r, u, v), v * D - D / 2], color: red ? PARTY.r.color : PARTY.d.color, skin: skinOf[race], polity: race, town });
+					break;
+				}
+			}
 		}
 		return out;
 	});
