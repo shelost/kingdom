@@ -1418,6 +1418,14 @@
 		}
 	}
 
+	.chron-dock {
+		width: min(24.5rem, calc(100% - 1.2rem));
+		/* clear of the timeline, which stands taller in the story view (the campaign lane) */
+		&.tall {
+			bottom: calc(12.4rem + var(--tabbar-space, 0px));
+		}
+	}
+
 	.dock-x {
 		transition: scale 160ms var(--ease-out);
 		position: absolute;
