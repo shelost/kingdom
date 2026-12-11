@@ -5,7 +5,7 @@
  */
 import { geoAlbers, geoConicConformal, type GeoProjection } from 'd3-geo';
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RedFormat } from 'three';
-import { coverNoise, coverRgb } from '$lib/worldRelief';
+import { coverNoise, coverRgb, valueNoise } from '$lib/worldRelief';
 import type { RegionSpec } from './types';
 
 type Pt = [number, number];
@@ -242,11 +242,12 @@ function greekWorldDryness(lon: number, lat: number): number {
 	const anatolia = smooth(29.5, 31, lon) * smooth(41, 40, lat) * smooth(37.2, 38.2, lat) * smooth(45, 43, lon);
 	d = Math.max(d, (0.48 * smooth(29, 30, lon) + anatolia * 0.16) * smooth(41.9, 41.1, lat));
 	d = Math.max(d, smooth(45.5, 48.5, lon) * smooth(37.5, 36, lat) * 0.72);
-	/* North Africa: the Maghreb's coast and Cyrenaica's hills green, the Sahara behind them */
-	if (lat < 37.2 && lon < 34) {
-		const coastLat = lon < 11.5 ? 35.4 : lon < 20 ? 32.4 : lon < 23.2 ? 32.25 : 31.15;
-		const sahara = smooth(coastLat, coastLat - 1.1, lat);
-		d = Math.max(d, 0.55 + sahara * 0.45);
+	/* North Africa: desert nearly to the sea, but for Tunisia's and Algeria's coast and Cyrenaica's green hills */
+	if (lat < 37.6 && lon < 34) {
+		const maghreb = smooth(12.5, 10.5, lon) * smooth(33.6, 35.2, lat);
+		const cyrene = Math.exp(-(((lon - 21.6) / 1.15) ** 2) - ((lat - 32.6) / 0.38) ** 2);
+		const sahara = smooth(34.2, 33.0, lat + smooth(12, 10, lon) * 1.6);
+		d = Math.max(d, (0.97 - Math.max(maghreb, cyrene) * 0.5) * Math.max(sahara, smooth(12.5, 13.5, lon) * smooth(33.4, 32.9, lat)));
 	}
 	/* Arabia and the Syrian desert, behind the Levant's coast and below the Fertile Crescent */
 	if (lon > 34) {
@@ -289,7 +290,8 @@ function baseOf(r: Region, id: string): Base {
 	for (let j = 0; j < ny; j++)
 		for (let i = 0; i < nx; i++) {
 			const ll = r.proj.invert!([f.x + (i / (nx - 1)) * f.w, f.y + (j / (ny - 1)) * f.h]);
-			dry[j * nx + i] = ll ? dryness(id, ll[0], ll[1]) : 0;
+			/* a slow noise breaks the cover's edges, so no band of grass or sand runs ruler-straight */
+			dry[j * nx + i] = ll ? Math.max(0, Math.min(1, dryness(id, ll[0], ll[1]) + (valueNoise(ll[0] * 1.7, ll[1] * 1.7) - 0.5) * 0.16)) : 0;
 		}
 	b = { dry };
 	bases.set(r, b);
@@ -329,7 +331,7 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 	const { dry } = baseOf(r, spec.id);
 	const g0 = r.grid;
 	const cellM = r.widthM / nx;
-	const ex = spec.id === 'greece' ? 1.6 : 2.6;
+	const ex = spec.id === 'greece' ? 2.4 : 2.6;
 	const snowLine = spec.id === 'greece' ? 2350 : 3500;
 	const sx = W / f.w;
 
@@ -484,12 +486,12 @@ export function paintGround(r: Region, spec: RegionSpec, o: PaintOpts, W = 2048)
 					wi.data[p] = c[0] * 0.75;
 					wi.data[p + 1] = c[1] * 0.75;
 					wi.data[p + 2] = c[2] * 0.75;
-					wi.data[p + 3] = 235;
+					wi.data[p + 3] = 245;
 				} else {
 					wi.data[p] = c[0];
 					wi.data[p + 1] = c[1];
 					wi.data[p + 2] = c[2];
-					wi.data[p + 3] = 92;
+					wi.data[p + 3] = 122;
 				}
 			}
 		wg.putImageData(wi, 0, 0);

@@ -63,13 +63,13 @@ const REGIONS = {
 		margin: 0
 	},
 	/* the world round the Aegean, coarser, in greece's own projection and scale so the two meet exactly:
-	   Italy and Carthage to the west, the Danube and the Black Sea north, the Levant, Mesopotamia and Susa
-	   east, the Nile down to Aswan south. The fine Aegean lies over it. */
+	   Massalia and Carthage to the west, the Alps, the Danube and the steppe north, the Levant, Mesopotamia,
+	   Susa and Persepolis east, the Nile past Aswan south. The fine Aegean lies over it. */
 	'greece-world': {
 		outer: 'greece',
-		lon: [3, 55],
-		lat: [21.5, 50],
-		nx: 1150,
+		lon: [0, 60],
+		lat: [20, 51],
+		nx: 1300,
 		zoom: 6,
 		margin: 0,
 		riverRank: 8

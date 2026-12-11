@@ -238,6 +238,8 @@
 
 	const zoomK = $derived(kit.zoom.k);
 	const shown = (rank: number) => labels && (rank === 1 || (rank === 2 && zoomK > 1.5) || zoomK > 2.6);
+	/* the cities come sooner than other places (Heewon, 2026-12-11: "make the city states more clear and visible") */
+	const cityShown = (rank: number) => labels && (rank === 1 || (rank === 2 && zoomK > 1.15) || zoomK > 1.75);
 	/** Model size: a share of the map, shrinking a little as the reader comes close. */
 	const S = $derived(W * 0.019 * (1 / Math.max(1, zoomK)) ** 0.55);
 	/** Gods stand a little larger than the sites. */
@@ -686,7 +688,7 @@
 	{#if picked === p.site.id}
 		<T.Mesh geometry={beamGeo} material={beamMat} position={p.ground} scale={[S * 1.4, S * 9, S * 1.4]} />
 	{/if}
-	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={shown(p.site.rank) || picked === p.site.id} title={tipOf(p.site)}>
+	<KitLabel at={[p.ground[0], y + sc * 1.25, p.ground[2]]} tone="note" size="xs" moveDelay={0} show={(p.site.layer === 'political' ? cityShown(p.site.rank) : shown(p.site.rank)) || picked === p.site.id} title={tipOf(p.site)}>
 		{#if p.site.layer === 'myth'}
 			<span class="holy-at">
 				<button type="button" class="myth-pill" class:small={p.site.rank > 1} onclick={() => onpick?.(p.site.id)}>
@@ -698,7 +700,7 @@
 		{:else if p.site.layer === 'economic'}
 			<button type="button" class="hub-chip" class:signature={p.site.rank === 1} style:--hc={p.tint} onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
 		{:else}
-			<button type="button" class="place {placeKind(p.site)}" onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
+			<button type="button" class="place {placeKind(p.site)}" class:sided={!!p.site.side} style:--pc={p.site.side ? p.tint : undefined} onclick={() => onpick?.(p.site.id)}><i></i>{p.site.en}</button>
 		{/if}
 	</KitLabel>
 {/each}
@@ -755,9 +757,9 @@
 {/each}
 
 {#each banners as b (b.key)}
-	{@const h = S * 2.6}
-	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S, h, S]} castShadow />
-	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.5, b.at[2]]} scale={S * 0.95} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
+	{@const h = S * 3.3}
+	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S * 1.2, h, S * 1.2]} castShadow />
+	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.62, b.at[2]]} scale={S * 1.25} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
 {/each}
 
 {#each realms as r (r.id)}
@@ -958,6 +960,35 @@
 				box-shadow:
 					0 0 0 1.5px var(--bg),
 					0 0 0 2.5px var(--gold);
+			}
+		}
+		/* a city of a side wears its colour: a dot ringed in it, and a ruling city a solid pill with a gold rim */
+		&.sided i {
+			width: 0.62em;
+			height: 0.62em;
+			background: var(--pc);
+			box-shadow:
+				0 0 0 1.5px #fffaf0,
+				0 0 0 2.5px rgb(0 0 0 / 0.35);
+		}
+		&.sided {
+			font-weight: 650;
+		}
+		&.sided.capital {
+			padding: 0.14em 0.6em 0.14em 0.32em;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--pc) 78%, #120c06);
+			color: #fffaf0;
+			text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+			box-shadow:
+				0 0 0 1.5px rgb(242 193 78 / 0.9),
+				0 2px 6px rgb(0 0 0 / 0.4);
+			:global(html[data-theme='light']) & {
+				color: #fffaf0;
+			}
+			& i {
+				background: #fffaf0;
+				box-shadow: 0 0 0 1.5px var(--pc);
 			}
 		}
 		&.port {
