@@ -58,7 +58,9 @@
 
 	$effect(() => {
 		if (!region) return;
-		kit.fit(box(-W / 2, W / 2, -D / 2, D / 2, 1.2), { az: 0, el: 0.95 });
+		/* leave room on the left for the panel, so the map sits beside it rather than under it */
+		const panel = kit.narrow ? 0 : W * 0.3;
+		kit.fit(box(-W / 2 - panel, W / 2, -D / 2, D / 2, 1.2), { az: 0, el: 0.95 });
 	});
 
 	/* ———————————————— the ground ———————————————— */
@@ -120,7 +122,7 @@
 	const zoomK = $derived(kit.zoom.k);
 	const shown = (rank: number) => rank === 1 || (rank === 2 && zoomK > 1.5) || zoomK > 2.6;
 	/** Model size: a share of the map, shrinking a little as the reader comes close. */
-	const S = $derived(W * 0.016 * (1 / Math.max(1, zoomK)) ** 0.55);
+	const S = $derived(W * 0.021 * (1 / Math.max(1, zoomK)) ** 0.55);
 
 	const LAYER_TINT: Record<RegionLayer, string> = { myth: '#e0b54a', political: '#c9a36a', military: '#8a2c2c', economic: '#2f9e5b', natural: '#5f8f5a' };
 
@@ -260,6 +262,7 @@
 		model: Group;
 		rank: number;
 		color: string;
+		ring: boolean;
 	}
 	let gods = $state.raw<God[]>([]);
 	$effect(() => {
@@ -280,12 +283,12 @@
 				const a = (i / ring.length) * Math.PI * 2 + Math.PI / 2;
 				off = [Math.cos(a) * 3.2, 4.6 + (i % 2) * 0.35, Math.sin(a) * 3.2];
 			}
-			list.push({ key: d.id, en: d.en, epithet: d.epithet, ground, off, model: buildFigure(d.color, id === 'america'), rank: d.rank ?? 1, color: d.color });
+			list.push({ key: d.id, en: d.en, epithet: d.epithet, ground, off, model: buildFigure(d.color, id === 'america'), rank: d.rank ?? 1, color: d.color, ring: !!d.ring });
 		}
 		gods = list;
 	});
 	/** Gods stand a little larger than the sites, and keep their size longer as the reader comes in. */
-	const GS = $derived(W * 0.016 * (1 / Math.max(1, zoomK)) ** 0.45);
+	const GS = $derived(W * 0.02 * (1 / Math.max(1, zoomK)) ** 0.45);
 
 	/* ———————————————— charmed fields: a shimmering dome ———————————————— */
 
@@ -394,14 +397,23 @@
 	{@const pos = [g.ground[0] + g.off[0] * GS, g.ground[1] + (g.off[1] + 0.18 * Math.sin(t * 1.1 + i)) * GS, g.ground[2] + g.off[2] * GS] as Vec3}
 	<T is={g.model} position={pos} scale={GS * 1.25} rotation.y={Math.sin(t * 0.4 + i) * 0.5} />
 	<T.Mesh geometry={threadGeo} material={threadMat} position={[pos[0], g.ground[1], pos[2]]} scale={[GS * 0.025, pos[1] - g.ground[1], GS * 0.025]} />
-	<KitLabel at={[pos[0], pos[1] + GS * 1.55, pos[2]]} lift onclick={() => onpick?.(g.key)} title={g.epithet} moveDelay={0} show={g.rank === 1 || zoomK > 1.6 || picked === g.key}>
+	<KitLabel tone="note" at={[pos[0], pos[1] + GS * 1.55, pos[2]]} lift onclick={() => onpick?.(g.key)} title={g.epithet} moveDelay={0} show={(g.ring ? zoomK > 1.9 : g.rank === 1 || zoomK > 1.6) || picked === g.key}>
 		<span class="god" style:--pc={g.color}><b>{g.en}</b>{#if zoomK > 1.25 || picked === g.key}<i>{g.epithet}</i>{/if}</span>
 	</KitLabel>
 {/each}
 
+{#if zoomK <= 1.9}
+	{@const twelve = gods.filter((g) => g.ring)}
+	{#if twelve.length}
+		<KitLabel tone="note" at={[twelve[0].ground[0], twelve[0].ground[1] + 6.4 * GS, twelve[0].ground[2]]} lift moveDelay={0} title="Zoom in to name them">
+			<span class="god twelve" style:--pc="#e8c35a"><b>The Twelve</b><i>Olympians · zoom in to name them</i></span>
+		</KitLabel>
+	{/if}
+{/if}
+
 {#each fields as f (f.id)}
 	<T.Mesh geometry={fieldGeo} material={fieldMat} position={f.at} scale={[f.R, f.R * 0.55, f.R]} />
-	<KitLabel at={[f.at[0], f.at[1] + f.R * 0.6, f.at[2]]} onclick={() => onpick?.(f.id)} title={f.note} moveDelay={0}>
+	<KitLabel tone="note" at={[f.at[0], f.at[1] + f.R * 0.6, f.at[2]]} onclick={() => onpick?.(f.id)} title={f.note} moveDelay={0}>
 		<span class="field">{f.en}</span>
 	</KitLabel>
 {/each}
@@ -410,13 +422,13 @@
 	{@const h = S * 3.2}
 	<T.Mesh geometry={poleGeo} material={poleMat} position={[b.at[0] + S * 0.55, b.at[1], b.at[2]]} scale={[S, h, S]} castShadow />
 	<T.Mesh geometry={flagGeo} material={b.mat} position={[b.at[0] + S * 0.55, b.at[1] + h - S * 0.55, b.at[2]]} scale={S * 1.1} rotation.y={Math.sin(t * 0.8 + b.at[0]) * 0.12} />
-	<KitLabel at={[b.at[0] + S * 1.4, b.at[1] + h + S * 0.5, b.at[2]]} lift onclick={() => onpick?.(b.key)} title={b.motto} moveDelay={0}>
+	<KitLabel tone="note" at={[b.at[0] + S * 1.4, b.at[1] + h + S * 0.5, b.at[2]]} lift onclick={() => onpick?.(b.key)} title={b.motto} moveDelay={0}>
 		<span class="banner" style:--pc={b.color}>{b.en.toUpperCase()}</span>
 	</KitLabel>
 {/each}
 
 {#each edges as e (e.key)}
-	<KitLabel at={e.at} onclick={() => onpick?.(e.key)} moveDelay={0}>
+	<KitLabel tone="note" at={e.at} onclick={() => onpick?.(e.key)} moveDelay={0}>
 		<span class="edge" style:--pc={e.color}>{e.glyph}</span>
 	</KitLabel>
 {/each}
@@ -430,13 +442,13 @@
 {/each}
 
 {#each zoneLabels as z (z.id)}
-	<KitLabel at={z.at} title={z.note} onclick={() => onpick?.(z.id)} moveDelay={0}>
+	<KitLabel tone="note" at={z.at} title={z.note} onclick={() => onpick?.(z.id)} moveDelay={0}>
 		<span class="zone" style:--pc={z.color}>{z.en}</span>
 	</KitLabel>
 {/each}
 
 {#each names as n (n.en)}
-	<KitLabel at={n.at} moveDelay={0} show={n.kind === 'sea' || n.kind === 'region' ? true : zoomK > 1.6}>
+	<KitLabel tone="note" at={n.at} moveDelay={0} show={n.kind === 'sea' || n.kind === 'region' ? true : zoomK > 1.6}>
 		<span class="name {n.kind}">{n.en}{#if n.native && zoomK > 2}<i>{n.native}</i>{/if}</span>
 	</KitLabel>
 {/each}
@@ -468,11 +480,17 @@
 		pointer-events: auto;
 		cursor: pointer;
 		white-space: nowrap;
+		b {
+			color: #fff4d6;
+		}
 		i {
 			font-size: 0.68rem;
 			font-weight: 500;
 			color: #f2d58a;
 		}
+	}
+	.twelve {
+		pointer-events: none;
 	}
 	.field {
 		font: italic 700 0.95rem/1 'Cormorant Garamond', Georgia, serif;

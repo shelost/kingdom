@@ -183,7 +183,8 @@
 		position: fixed;
 		inset: 0;
 		overflow: hidden;
-		background: var(--bg);
+		/* the deep sea's own blue, so the map's edges fall into open water */
+		background: #2f5f86;
 		color: var(--fg);
 	}
 	.stage {
@@ -207,6 +208,11 @@
 		border-radius: 14px;
 		background: color-mix(in srgb, #15110d 88%, transparent);
 		color: #f2ead9;
+		button,
+		button b,
+		button small {
+			color: #f2ead9;
+		}
 		backdrop-filter: blur(10px);
 		box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
 		font-size: 0.85rem;
