@@ -10616,7 +10616,7 @@
 				"place": "gwansan"
 			},
 			{
-				"year": "640",
+				"year": "632",
 				"tone": "palace coming-of-age",
 				"subtitle": "의자태자",
 				"logline": "[object Object]",
@@ -11721,8 +11721,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Euija has been waiting for a seal that should have come at twenty. He is forty now. He drinks through the wait. He tells himself he does not care who sits where.",
-						"ko": "의자는 스물에 왔어야 할 인장을 기다려 왔다. 지금은 마흔이다. 기다림을 술로 넘긴다. 누가 어디에 앉든 관심 없다고 스스로에게 말한다."
+						"html": "Euija has been waiting for a seal that should have come at twenty. He is thirty now. He drinks through the wait. He tells himself he does not care who sits where.",
+						"ko": "의자는 스물에 왔어야 할 인장을 기다려 왔다. 지금은 서른이다. 기다림을 술로 넘긴다. 누가 어디에 앉든 관심 없다고 스스로에게 말한다."
 					},
 					{
 						"kind": "scene",
@@ -12121,8 +12121,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "In five days, Prince Euija becomes Crown Prince Euija. He is forty, which is late for it — late enough that the houses have already picked another boy. He has fifteen sons, which is early for everything else.",
-						"ko": "닷새 뒤, 의자왕자는 의자태자가 된다. 마흔이니 늦은 편이다. 아들은 열다섯이니, 다른 건 다 이른 편이다."
+						"html": "In five days, Prince Euija becomes Crown Prince Euija. He is thirty, which is late for it — late enough that the houses have already picked another boy. He has fifteen sons, which is early for everything else.",
+						"ko": "닷새 뒤, 의자왕자는 의자태자가 된다. 서른이니 늦은 편이다. 아들은 열다섯이니, 다른 건 다 이른 편이다."
 					},
 					{
 						"kind": "map",
@@ -12181,8 +12181,8 @@
 					},
 					{
 						"kind": "cite",
-						"html": "Prince Euija (40)",
-						"ko": "의자태자 (40)"
+						"html": "Prince Euija (30)",
+						"ko": "의자태자 (30)"
 					},
 					{
 						"kind": "dialogue",
@@ -12254,12 +12254,12 @@
 						"en": [
 							"Then aim at the hall.",
 							"Analects by heart at seven. My ministers beaten at go at twelve.",
-							"And twenty years since, making very sure nobody asks you to do either again."
+							"And every year since, making very sure nobody asks you to do either again."
 						],
 						"lines": [
 							"그럼 대전을 겨눠라.",
 							"일곱에 논어를 외웠지. 열둘에 내 대신들을 바둑으로 이겼고.",
-							"그러구 이십 년을, 아무두 다시는 안 시키게 애쓰며 보냈지."
+							"그러구 해마다, 아무두 다시는 안 시키게 애쓰며 보냈지."
 						]
 					},
 					{
@@ -12409,8 +12409,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "When they have bowed themselves away, he says what he thinks. His father has been trying to cure him of that for forty years.",
-						"ko": "노인들이 절을 하며 물러가자, 그는 속에 있는 말을 한다. 아버지가 마흔 해째 고치려고 애쓰는 버릇이다."
+						"html": "When they have bowed themselves away, he says what he thinks. His father has been trying to cure him of that for thirty years.",
+						"ko": "노인들이 절을 하며 물러가자, 그는 속에 있는 말을 한다. 아버지가 서른 해째 고치려고 애쓰는 버릇이다."
 					},
 					{
 						"kind": "dialogue",
@@ -12479,6 +12479,172 @@
 							"아들 하나하나가 문이다, 이놈아. 어느 가문이든 그 문으로 걸어 들어오려 헐 겨.",
 							"아이들한텐 아비가 되고, 문들한텐 임금이 되거라."
 						]
+					},
+					{
+						"kind": "scene",
+						"label": "The River Terrace",
+						"ko": "강가 누대"
+					},
+					{
+						"kind": "p",
+						"html": "Dusk. The yard has been swept, and the eight houses have gone home to count. The king sits on the river terrace with his bad knee stuck out in front of him, the way a man sits when he has stopped pretending it does not hurt.",
+						"ko": "해 질 녘. 마당은 쓸렸고, 여덟 가문은 셈을 하러 집으로 돌아갔다. 임금은 강가 누대에 앉아 아픈 무릎을 앞으로 쭉 뻗고 있다. 아픈 걸 안 아픈 척하기를 그만둔 사람이 앉는 모양새다."
+					},
+					{
+						"kind": "p",
+						"html": "Thirty-two years on the throne. The markets sing his name, the temples go up in it, and every child in Sabi knows the rhyme about a yam-digger and a Silla princess. Nobody in the rhyme is seventy-one.",
+						"ko": "즉위한 지 서른두 해. 저잣거리는 그의 이름을 부르고, 절들은 그의 이름으로 올라가고, 사비의 아이라면 누구나 마를 캐던 총각과 신라 공주의 노래를 안다. 노래 속에 일흔한 살은 없다."
+					},
+					{
+						"kind": "p",
+						"html": "Euija comes out with a jar. His father has been listening for his feet since the sand emptied.",
+						"ko": "의자가 술병을 들고 나온다. 임금은 모래판이 비던 때부터 그 발소리를 기다렸다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"The knee says rain.",
+							"The knee has been right about everything since spring."
+						],
+						"lines": [
+							"무릎이 비 온다 하옵니다.",
+							"봄부터 그 무릎이 틀린 적이 없지요."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"The knee says I’m old. It’s a liar, but it’s a loud one.",
+							"Sit. Pour. If it’s Yunbi wine, I want to taste what they think you cost."
+						],
+						"lines": [
+							"무릎은 내가 늙었다 하는구먼. 거짓말쟁이긴 해도 목청은 크지.",
+							"앉아라. 따라라. 연비 술이거든, 저들이 네 값을 얼마로 치는지 맛이나 보자."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "They drink. Out on the river a fishing boat lights its first lamp, and the water goes the colour of weak tea.",
+						"ko": "둘은 마신다. 강 위에서 고깃배 한 척이 첫 등을 켜고, 물빛이 묽은 차 빛깔이 된다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Your mother sat where you’re sitting.",
+							"She hated this terrace. Said the river ran the wrong way for a girl who wanted to go home."
+						],
+						"lines": [
+							"네 어미가 거기 앉곤 했지.",
+							"이 누대를 싫어혔다. 고향 가고 싶은 계집애한테 강이 거꾸로 흐른다구."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Mother says you sang her out of her own house."
+						],
+						"lines": [
+							"어머니 말씀이, 아바마마가 노래로 어머니를 집 밖으로 불러내셨다더이다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"I taught forty children a rhyme and let them walk it from the yam fields to the Silla gate. Ha! A digger who couldn’t read, a princess who could, and a whole kingdom saying it out loud before either of them had said a word.",
+							"Dirty trick. Best thing I ever did."
+						],
+						"lines": [
+							"아이들 마흔 명헌테 노랠 가르쳐서 마밭에서 신라 대문까지 걸어가게 했지. 하하! 글 못 읽는 마장이랑 글 읽는 공주, 둘이 입도 떼기 전에 나라 하나가 먼저 소리 내어 말해 버렸으니.",
+							"더러운 수였다. 내 평생 제일 잘헌 짓이구."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"That is the filthiest thing I have heard a king admit to.",
+							"Teach it to me."
+						],
+						"lines": [
+							"임금이 털어놓은 것 중에 제일 지저분하옵니다.",
+							"가르쳐 주십시오."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"You already do it. You do it with a jar and a go board and a face like a wet dog.",
+							"It works. They underestimate you. I let it work thirty years before I said so."
+						],
+						"lines": [
+							"벌써 허구 있잖냐. 술병이랑 바둑판이랑 젖은 개 같은 낯짝으루.",
+							"그게 먹히거든. 다들 널 얕보니께. 서른 해를 먹히게 두고서야 입을 열었구먼."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The king rubs his knee and does not look at his son.",
+						"ko": "임금은 무릎을 문지르며 아들을 보지 않는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"I forgot your name today.",
+							"Only a breath. The steward said it for me, and I made it sound like a joke."
+						],
+						"lines": [
+							"오늘 네 이름을 잊어버렸다.",
+							"숨 한 번 쉴 새였지. 집사가 대신 불러 줬고, 나는 농이었던 척했다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Euija was about to laugh. He does not.",
+						"ko": "의자는 웃으려던 참이었다. 웃지 않는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Father."
+						],
+						"lines": [
+							"아바마마."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Don’t. Don’t put it on your face. I’ve forgotten kings’ names. I forgot Silla’s once, and the whole yard laughed.",
+							"That’s why it’s five days and not five springs. I want to see you wear it before I can’t tell whose it is."
+						],
+						"lines": [
+							"그러지 마라. 그걸 얼굴에 올리지 마. 임금 이름도 까먹은 적이 있다. 신라 임금 이름을 까먹어서 마당 전체가 웃었구먼.",
+							"닷새지 닷 철이 아닌 까닭이 그거다. 누구 것인지 분간 못 허기 전에, 네가 쓴 걸 내 눈으루 보구 싶어서."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Then stay for the five days. I’ll wear it where you can see."
+						],
+						"lines": [
+							"그럼 닷새만 버티십시오. 보이는 데서 쓰겠습니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The king’s head goes back against the post. Euija takes the cup before it falls and finishes it. Then he sits very still on the terrace, so the old man can have his sleep.",
+						"ko": "임금의 머리가 기둥에 기댄다. 의자는 잔이 떨어지기 전에 받아 비운다. 그러고는 누대 위에 꼼짝 않고 앉아, 노인이 잠들게 한다."
 					},
 					{
 						"kind": "section",
@@ -13185,6 +13351,258 @@
 						"ko": "물속에서, 빛이 번쩍한다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Deep Pool",
+						"ko": "깊은 못"
+					},
+					{
+						"kind": "p",
+						"html": "Down here the dark has a floor, and the floor is lit. A coin-coloured light comes up from the gold, and the boy hangs in it with both arms round the burner and nothing left in his chest.",
+						"ko": "아래에는 바닥이 있고, 그 바닥에는 빛이 있다. 동전 빛깔의 불빛이 금에서 올라오고, 아이는 향로를 두 팔로 껴안은 채 가슴에 숨 한 줌 남기지 못하고 그 빛 속에 떠 있다."
+					},
+					{
+						"kind": "p",
+						"html": "Round the burner, round the boy, round six hundred years of things kings have dropped in the White River for luck, lies a coil as wide as a gate. It is the white of the inside of a shell. It moves the way the current moves, which is to say it seems not to move at all.",
+						"ko": "향로를 감고, 아이를 감고, 임금들이 복을 빌며 백마강에 떨어뜨린 육백 년어치 물건을 감고, 대문만 한 똬리가 누워 있다. 조개 속살 같은 흰빛이다. 물살이 움직이는 대로 움직이는데, 그러니까 움직이는 것 같지가 않다."
+					},
+					{
+						"kind": "p",
+						"html": "A head the size of a fishing boat turns. The eye is the colour of a coin seen through water, and it has been on the boy for four days.",
+						"ko": "고깃배만 한 머리가 돌아선다. 눈은 물 너머로 본 동전 빛깔이고, 나흘째 이 아이를 보고 있었다."
+					},
+					{
+						"kind": "p",
+						"html": "Sabi’s fishermen never name him above a whisper, and pour wine in the river before dawn in case he heard. The court writes him down as the Guardian of Baekje. The river calls him Suhoryong, and the river is not formal.",
+						"ko": "사비의 어부들은 그의 이름을 속삭임보다 크게 입에 올리지 않고, 혹시 들었을까 싶어 동트기 전에 강에 술을 붓는다. 조정은 그를 백제의 수호신으로 기록한다. 강은 그를 수호룡이라 부르는데, 강은 격식을 차리지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "He does not move his mouth. Gyebek hears him in his teeth.",
+						"ko": "그는 입을 움직이지 않는다. 계백은 그 목소리를 이빨로 듣는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"Four days.",
+							"Four days you have come down, and four days you have gone up with empty hands. I wondered why."
+						],
+						"lines": [
+							"나흘이로구나.",
+							"나흘을 내려왔고, 나흘을 빈손으로 올라갔지. 그 까닭이 궁금했다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"I cannot breathe."
+						],
+						"lines": [
+							"숨을 쉴 수 없습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"No. A man cannot, down here.",
+							"Whose is it, what you are holding?"
+						],
+						"lines": [
+							"그렇겠지. 사람은 여기서 숨을 못 쉬니.",
+							"네가 안고 있는 그것, 누구의 것이냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"It is not mine. It fell from a landing. I gave my word I would bring it up."
+						],
+						"lines": [
+							"제 것이 아닙니다. 선착장에서 떨어졌습니다. 건져 올리겠다고 약조했습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"To whom?"
+						],
+						"lines": [
+							"누구에게?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"A boy who does not like me."
+						],
+						"lines": [
+							"저를 좋아하지 않는 아이에게입니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"Four days, for a boy who does not like you."
+						],
+						"lines": [
+							"나흘을, 너를 좋아하지도 않는 아이를 위해."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"I gave my word."
+						],
+						"lines": [
+							"약조를 드렸습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"That is not a reason."
+						],
+						"lines": [
+							"그건 까닭이 아니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"It is the only one I have."
+						],
+						"lines": [
+							"제가 가진 까닭은 그것 하나입니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The great head is quiet for a long time. A fish goes through the light and out of it. Nothing else dares.",
+						"ko": "커다란 머리가 오래 말이 없다. 물고기 한 마리가 빛을 지나 빛 밖으로 나간다. 다른 것은 감히 지나지 못한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"Six hundred years, kings have thrown gold in my river to be liked. I keep what is dropped. I count it. It stays.",
+							"No one has come down to give one back."
+						],
+						"lines": [
+							"육백 해 동안 임금들이 환심을 사려고 내 강에 금을 던졌다. 떨어진 것은 내가 거둔다. 세어 두고, 그대로 둔다.",
+							"하나를 돌려주러 내려온 자는 없었다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"I will take only this one."
+						],
+						"lines": [
+							"이것 하나만 가져가겠습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"You have no name to pay with."
+						],
+						"lines": [
+							"넌 치를 이름도 없구나."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"No."
+						],
+						"lines": [
+							"없습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"Good. Names float. They always come up."
+						],
+						"lines": [
+							"좋다. 이름은 뜬다. 언제나 떠오르지."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The coil opens a little. The light goes with it, a ring at a time.",
+						"ko": "똬리가 조금 풀린다. 빛도 함께 간다. 한 고리씩."
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"I keep the river. I do not keep the king.",
+							"Somebody older than I am keeps the keeper. I have never seen him. I feel him the way I feel the tide.",
+							"Go up. Come back when this river runs red. I will be here. That is the other half of my office."
+						],
+						"lines": [
+							"나는 강을 지킨다. 임금을 지키지는 않는다.",
+							"나보다 오래된 누군가가 지키는 자를 지킨다. 본 적은 없다. 밀물처럼 느낄 뿐이다.",
+							"올라가라. 이 강이 붉게 흐르는 날 다시 오너라. 나는 여기 있을 것이다. 그것이 내 직분의 나머지 반이다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"How many days."
+						],
+						"lines": [
+							"며칠입니까."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "suhoryong",
+						"en": [
+							"Ten thousand, two hundred and twenty.",
+							"I count better than you think."
+						],
+						"lines": [
+							"만 이백이십 일.",
+							"나는 네 생각보다 셈이 정확하다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"That is enough."
+						],
+						"lines": [
+							"알겠습니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Something pale and tall is already moving in the water above them, antlers first. The dragon lifts his head to watch it come, and does not follow.",
+						"ko": "위쪽 물속에서 벌써 희고 키 큰 것이 움직인다. 뿔이 먼저다. 용은 그것이 오는 걸 보려고 고개를 들고, 따라가지는 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "That road is not his. He lays the boy across the current toward it anyway, burner and all, the way water sets down a leaf.",
+						"ko": "그 길은 그의 것이 아니다. 그래도 그는 아이를 향로째 물살에 얹어 그쪽으로 보낸다. 물이 잎사귀를 내려놓듯이."
+					},
+					{
 						"kind": "section",
 						"label": "The Crown",
 						"ko": "왕관"
@@ -13288,11 +13706,11 @@
 						"kind": "dialogue",
 						"person": "euija",
 						"lines": [
-							"마흔 해 동안 흉부터 봤지요, 아바마마.",
+							"서른 해 동안 흉부터 봤지요, 아바마마.",
 							"절은 받겠습니다."
 						],
 						"en": [
-							"They complained first for forty years, Father.",
+							"They complained first for thirty years, Father.",
 							"I’ll take the bow."
 						],
 						"chip": "#e08a2e"
@@ -13584,6 +14002,320 @@
 							"Dignity…",
 							"Ha. Now that is a story worth telling."
 						]
+					},
+					{
+						"kind": "scene",
+						"label": "The Chest",
+						"ko": "함"
+					},
+					{
+						"kind": "p",
+						"html": "The door opens without a knock. The only man in Baekje who never knocks is the one who owns the door.",
+						"ko": "문이 노크도 없이 열린다. 백제에서 노크를 안 하는 사람은 그 문의 임자뿐이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"You put it back crooked."
+						],
+						"lines": [
+							"삐딱하게 도로 넣었더구나."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Put what back—"
+						],
+						"lines": [
+							"뭘 도로—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"The crown. Third from the left, on the green silk. The pearls face the wall. You always did that."
+						],
+						"lines": [
+							"관 말이다. 왼쪽에서 셋째, 초록 비단 위. 구슬이 벽 쪽을 보구 있더라. 넌 늘 그랬지."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"You had a stool and a cup and you thought nobody knew.",
+							"I took the lock off that chest the year you were six."
+						],
+						"lines": [
+							"의자 하나에 잔 하나 놓구 아무도 모르는 줄 알았지.",
+							"그 함 자물쇠는 네가 여섯 살 되던 해에 내 손으루 뗐다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"…Every time?"
+						],
+						"lines": [
+							"…매번 말씀입니까?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Every time. I wanted to see what you’d take.",
+							"A bow at six. A seal at nine. A crown at thirty.",
+							"Never once a thing you couldn’t use."
+						],
+						"lines": [
+							"매번. 네가 뭘 가져가나 보구 싶었다.",
+							"여섯에 활. 아홉에 인장. 서른에 관.",
+							"쓸 데 없는 건 한 번두 안 집어 갔구나."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Is that a compliment?"
+						],
+						"lines": [
+							"칭찬이옵니까?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Half. A king who only takes what he can use is half a king.",
+							"The other half is the one who puts things back."
+						],
+						"lines": [
+							"반쪽이다. 쓸모 있는 것만 집어 가는 임금은 반쪽 임금이다.",
+							"나머지 반쪽은 도루 갖다 놓는 놈이구."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"I put it back."
+						],
+						"lines": [
+							"도로 갖다 놨는뎁쇼."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Crooked. Ha!"
+						],
+						"lines": [
+							"삐딱하게. 하하!"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The old man laughs until it turns to coughing, and Euija is across the room before he has decided to move. The king waves him off. The cough finishes. The lamp goes on being a lamp.",
+						"ko": "노인은 웃다가 기침이 되고, 의자는 움직이기로 마음먹기도 전에 방을 가로질러 가 있다. 임금이 손을 내젓는다. 기침이 끝난다. 등잔은 계속 등잔이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"I should have named you at twenty.",
+							"Ten springs I told myself the houses needed time. They did not need time. I did. I was afraid of the arithmetic."
+						],
+						"lines": [
+							"스물에 널 세웠어야 했다.",
+							"열 해 동안 봄마다 가문들한테 시간이 필요하다구 스스로 일렀지. 그것들한텐 시간이 필요 없었다. 내가 필요했던 게다. 셈이 겁났어."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Father, you don’t have to—"
+						],
+						"lines": [
+							"아바마마, 그러실 필요는—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"I know what I have to. Thirty is a late crown.",
+							"Wear it like you’re early."
+						],
+						"lines": [
+							"내가 뭘 해야 허는지는 안다. 서른은 늦은 관이다.",
+							"일찍 받은 것처럼 써라."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"And leave the lid loose when it’s yours.",
+							"A boy who has to break in learns to break things."
+						],
+						"lines": [
+							"그리구 네 것이 되거든 뚜껑은 헐렁허게 둬라.",
+							"부수구 들어와야 하는 아이는 부수는 걸 배운다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The king goes out with one hand on the doorframe, then the wall, then nothing. Euija listens to the steps down the corridor. He has never counted his father’s steps before. He counts them to the corner, and goes on counting a little after they have stopped.",
+						"ko": "임금은 한 손으로 문틀을, 그다음 벽을 짚고 나가고, 그다음엔 아무것도 짚지 않는다. 의자는 복도를 따라가는 발소리를 듣는다. 아버지의 발걸음을 센 적은 한 번도 없었다. 모퉁이까지 세고, 소리가 멎은 뒤에도 얼마간 더 센다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Sluice, Again",
+						"ko": "다시, 봇둑"
+					},
+					{
+						"kind": "p",
+						"html": "The morning after the sand, below the walls. Two villages, one timber sluice, a fresh set of sticks. The crown prince has come down before breakfast with his sleeves tied back and a very clean pair of shoes, which a village child points at. He takes them off with great ceremony and hands them to a steward.",
+						"ko": "모래판 다음 날 아침, 성벽 아래. 마을 둘에 나무 봇문 하나, 몽둥이는 새것이다. 태자는 아침도 들기 전에 소매를 걷고 아주 깨끗한 신을 신고 내려왔다. 마을 아이 하나가 그 신을 가리킨다. 그는 아주 엄숙하게 신을 벗어 집사에게 건넨다."
+					},
+					{
+						"kind": "p",
+						"html": "The king is on the bank on a stool with a blanket over his bad knee. He says he can see better from there.",
+						"ko": "임금은 둑 위 의자에 앉아 아픈 무릎에 담요를 덮고 있다. 거기서 더 잘 보인다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a8a94",
+						"en": [
+							"Highness, the upper paddies belong to the house, and the house’s fields drink first—"
+						],
+						"lines": [
+							"태자 저하, 윗논은 댁의 논이옵고 댁의 논이 먼저 물을—"
+						],
+						"speaker": "A Satek Steward",
+						"gender": "m"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"It has always been so. I know. Since last spring."
+						],
+						"lines": [
+							"예부터 그랬다지. 알아. 작년 봄부터."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a8a94",
+						"en": [
+							"Your father said the house by day, the village by night, Highness. Is that the law now, or only his?"
+						],
+						"lines": [
+							"전하께서 낮엔 댁, 밤엔 마을이라 허셨슈, 저하. 이게 이제 법이유, 그냥 전하 말씀이유?"
+						],
+						"speaker": "A Farmer",
+						"gender": "m"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Which do you want it to be?"
+						],
+						"lines": [
+							"어느 쪽이었으면 좋겠느냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a8a94",
+						"en": [
+							"Ours, Highness."
+						],
+						"lines": [
+							"우리 거유, 저하."
+						],
+						"speaker": "A Farmer",
+						"gender": "m"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Then it’s law. Day for the house, on any day the sun’s out. If it rains, whoever is wetter drinks first.",
+							"Write that down, steward."
+						],
+						"lines": [
+							"그럼 법이다. 해가 난 날은 낮에 댁이 먹고, 비 오는 날은 더 젖은 쪽이 먼저 먹는다.",
+							"적어라, 집사."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a8a94",
+						"en": [
+							"Highness, that is not a rule—"
+						],
+						"lines": [
+							"저하, 그건 법도가 아니옵—"
+						],
+						"speaker": "A Satek Steward",
+						"gender": "m"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"It is now. Ha!"
+						],
+						"lines": [
+							"이제 법도다. 하하!"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Halfway through, the gate sticks. The crown prince puts his shoulder to it without being asked, in his good silk, in the ditch, and it gives.",
+						"ko": "한창 하는 중에 봇문이 낀다. 태자는 청하지도 않은 어깨를 갖다 댄다. 좋은 비단옷을 입은 채, 도랑 속에서. 문이 풀린다."
+					},
+					{
+						"kind": "p",
+						"html": "On the bank the old king tilts his head, the way a man does at a good stone on a go board.",
+						"ko": "둑 위에서 늙은 임금이 고개를 갸웃한다. 바둑판 위의 좋은 수를 볼 때 사람이 그러듯이."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Somebody tell the boy the hinge wants oil."
+						],
+						"lines": [
+							"누가 저 녀석헌테 일러라. 경첩에 기름 치라구."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"I heard that."
+						],
+						"lines": [
+							"들었사옵니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He kept the sluice working for thirty years. He has found who to give the oil can to.",
+						"ko": "그는 이 봇문을 서른 해 동안 돌아가게 했다. 이제 기름통을 누구한테 넘길지 찾았다."
 					},
 					{
 						"kind": "section",
@@ -41270,7 +42002,7 @@
 					{
 						"id": "par-coro-euija",
 						"ratio": 2,
-						"at": "Euija takes the throne at forty-one.",
+						"at": "Euija takes the throne at thirty-nine.",
 						"alt": "Righteous and Merciful. He has a sense of humour about that.",
 						"prompt": "HEEWON STYLE — a KOREAN WEBTOON movie still PAINTED like a premium digital painting, the look of a dramatic manhwa cover. A 2:1 movie frame composed for a 2:1 letterbox crop (nothing important at the top or bottom edge). The shot the scene names (wide establishing, two-shot, close-up, over-the-shoulder) from a dramatic camera angle (low three-quarter, worm's-eye, high overhead or dutch), never a flat straight-on catalogue pose. Named characters' FACES are drawn exactly like the attached character sheet: the same confident ink linework drawn BOLD and THICK with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands and manhwa face design (eye shape, brows, nose, jaw, hairline and hair), recognisably those characters, in the clothes the scene gives them. EVERYTHING ELSE IS PAINTED: visible textured brushwork — loose digital-paint strokes and dry-brush, charcoal-like hatching that follow every fold of the silk and every plate of armour, the shadows built from layered strokes, the brightest ridges laid in with single confident strokes, a faint paper-and-canvas grain; at the edges of the garments the linework breaks into loose sketchy strokes. MYTHIC PAINTED FINISH: rich saturated jewel-tone colour, never a muddy grey-brown wash; splashed sumi-ink spatter and dry-brush flying-white streaks breaking out at the frame edges; ONE bold sweeping painted ribbon of the scene's accent colour (cloth, smoke, banner, mist or light) carving across the composition like a brushstroke of legend. NOT flat cel-shading, NOT smooth airbrushed gradients, NOT a clean vector look, NOT photoreal, NOT 3D. The same shot in the Baekje palace at Sabi. King Euija, forty-one, broad and grinning, takes the black silk crown with its gold flame ornaments. The spirit line behind him: King Mu nearest, his father, then older Baekje kings fading into river haze. Far beyond the open doors, over the Sabi river, a dragon shape in the clouds. REFERENCE SHEET. TOP ROW, left to right: LEFT face = euija, SECOND face = kingmu (an ancestral spirit in the frame). Copy each face exactly; give each person the dress the scene names. SMALLER SECOND ROW, left to right: place board pl_sabi_palace (keep this exact architecture and ground), costume chart (cut and shape only; ignore its labels, poses and faces), crown reference (shape only). KING EUIJA — Look: Broad, bearded king; black hair in a topknot with a yellow-gold headband whose tails trail; heavy brows, cynical eyes. Dress: Crimson robe with a dark charcoal collar and gold trim; a steel lamellar pauldron peeking at one shoulder. Crown: Baekje king: a tall rounded black silk cap (오라관) with a plain black band at the brow, and a pair of tall openwork gold flame-and-leaf ornaments (금제관식) pinned to either side of the cap, rising above it like twin flames — thin gold blades fanning upward with leaf buds and curls. On Euija the two side ornaments are King Muryeong's gold diadem ornaments exactly as the attached museum photo (ignore its backdrop): a pair of thin sheet-gold flame-and-honeysuckle sprays, each a central stem with curling leaf-flames fanning up and out, pierced openwork and hung with small round gold spangles, one pinned on each side of the black silk cap and rising well above it. Colour #e08a2e. KING MU — Crown: Baekje king: a tall rounded black silk cap (오라관) with a plain black band at the brow, and a pair of tall openwork gold flame-and-leaf ornaments (금제관식) pinned to either side of the cap, rising above it like twin flames — thin gold blades fanning upward with leaf buds and curls. Colour #b8862c. PLACE Sabi (사비 (부여)) — attached board /pl_sabi_palace.png; keep this exact architecture and ground. Sabi palace on the Baengma river bluffs; Baekje giwa halls and pavilions. BACKGROUND AND LIGHT (painterly tenebrism): the background IS the place and the moment of the scene — open sky if they are in the sky, the hall if they are in a hall, the gate, the river, the snow — painted loosely in atmospheric brushwork (drifting smoke, cloud, haze, mist, falling snow, embers) in the scene's own colours, soft and out of focus, with a faint bokeh of small lights; it has colour, weather and depth — never a flat black void, never a detailed set; crowds and armies only as massed painted shapes dissolving into haze. ONE hard directional key light that belongs to the place (a brazier, a lamp, the sun through cloud, a torch, moonlight) rakes across the faces and clothes from the side or from below, modelling them in high contrast with deep painted shadows and a thin edge of the same light along the silhouette. Each character's colour lives in that light and in the atmosphere around them — never a glow aura or halo. Faces and bodies act the beat: real expressions, real weight, mid-motion. Faces from the sheet; new poses, never the sheet's stance. Each named person appears once, never cloned. Everyone wears period clothing of their own court (Korean, Tang, Yamato, Mohe furs), never European dress. No text, no speech bubbles, no panel borders, no watermark. DAY GROUND: the frame is built on WHITE — a high-key, paper-white ground: pale bright sky, white haze and mist, sunlit plaster and pale stone dissolving into bare white paper at the edges, the shadows few, crisp and cool-grey; the figure is the dark, inked thing in a bright frame. Never a black void, never a dim dusk wash.",
 						"people": [
@@ -41316,8 +42048,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Euija takes the throne at forty-one. The court will style him Righteous and Merciful. He has a sense of humour about that.",
-						"ko": "의자가 마흔하나에 왕위에 오른다. 조정은 그를 인자군왕이라 부를 것이다. 본인은 그 이름에 웃을 줄 안다."
+						"html": "Euija takes the throne at thirty-nine. The court will style him Righteous and Merciful. He has a sense of humour about that.",
+						"ko": "의자가 서른아홉에 왕위에 오른다. 조정은 그를 인자군왕이라 부를 것이다. 본인은 그 이름에 웃을 줄 안다."
 					},
 					{
 						"kind": "card",
@@ -95920,35 +96652,35 @@
 					},
 					{
 						"kind": "p",
-						"html": "The other four have their own ideas. One takes Bright Gaya — Ara, on the river bend to the west, and wants a horse before he can walk. His people will one day put armour on their horses, and on themselves as an afterthought.",
+						"html": "The other four have their own ideas. One takes Water Gaya — Ara, on the river bend to the west, and wants a horse before he can walk. His people will one day put armour on their horses, and on themselves as an afterthought.",
 						"ko": "나머지 넷도 다 제 생각이 있다. 하나는 서쪽 강굽이의 아라를 가진다. 걷기도 전에 말부터 찾는다. 그 나라 사람들은 훗날 말에게 갑옷을 입히고, 그다음에야 생각난 듯 저희도 입는다."
 					},
 					{
 						"kind": "place",
 						"place": "ara",
-						"html": "Bright Gaya. Horses first. Everything else after.",
+						"html": "Water Gaya. Horses first. Everything else after.",
 						"ko": "아라가야. 말이 먼저. 나머지는 그다음."
 					},
 					{
 						"kind": "p",
-						"html": "One takes Goryung Gaya, far up the river. He is so quiet his brothers forget to invite him to things.",
+						"html": "One takes Old Peace Gaya, far up the river. He is so quiet his brothers forget to invite him to things.",
 						"ko": "하나는 강을 한참 거슬러 올라간 고령가야를 가진다. 어찌나 조용한지 형제들이 모일 때마다 부르는 걸 잊는다."
 					},
 					{
 						"kind": "place",
 						"place": "goryeonggaya",
-						"html": "Goryung Gaya. Ask the others where it is. Watch them think.",
+						"html": "Old Peace Gaya. Ask the others where it is. Watch them think.",
 						"ko": "고령가야. 다른 형제들한테 어디 있냐고 물어보라. 한참 생각할 거다."
 					},
 					{
 						"kind": "p",
-						"html": "One takes Holy Gaya — Sungsan, the hill nearest the neighbours, and spends his life staring at them over the wall.",
+						"html": "One takes Star Gaya — Sungsan, the hill nearest the neighbours, and spends his life staring at them over the wall.",
 						"ko": "하나는 이웃과 가장 가까운 언덕 성산을 가진다. 평생 담 너머 이웃을 노려본다."
 					},
 					{
 						"kind": "place",
 						"place": "seongsan",
-						"html": "Holy Gaya. The wall faces out. So does he.",
+						"html": "Star Gaya. The wall faces out. So does he.",
 						"ko": "성산가야. 담은 바깥을 본다. 그도 그렇다."
 					},
 					{
@@ -96012,7 +96744,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#a983dc",
-						"speaker": "The king of Holy Gaya",
+						"speaker": "The king of Star Gaya",
 						"gender": "m",
 						"lines": [
 							"니가 세는 동안 내 담은 누가 지키노?"
@@ -96037,7 +96769,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#a983dc",
-						"speaker": "The king of Holy Gaya",
+						"speaker": "The king of Star Gaya",
 						"gender": "m",
 						"lines": [
 							"그기 무섭다 카는 기다."
@@ -96049,7 +96781,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#7d4bbd",
-						"speaker": "The king of Bright Gaya",
+						"speaker": "The king of Water Gaya",
 						"gender": "m",
 						"lines": [
 							"누가 되든 내는 말 도.",
@@ -96158,7 +96890,7 @@
 					},
 					{
 						"kind": "p",
-						"html": "It goes round the hilltop like that until noon. Ijinasi calls a vote, counts it, loses, and calls for a recount. The Holy Gaya king votes for nobody, on principle. The Bright Gaya king votes for whoever said “horse” last.",
+						"html": "It goes round the hilltop like that until noon. Ijinasi calls a vote, counts it, loses, and calls for a recount. The Star Gaya king votes for nobody, on principle. The Water Gaya king votes for whoever said “horse” last.",
 						"ko": "정오까지 꼭대기에서 말이 그렇게 돈다. 이진아시가 표결을 하자고 하고, 세고, 지고, 다시 세자고 한다. 성산 임금은 원칙상 아무도 안 찍는다. 아라 임금은 마지막에 ‘말’ 소리 한 사람을 찍는다."
 					},
 					{
@@ -96178,7 +96910,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#c3a3ea",
-						"speaker": "The king of Goryung Gaya",
+						"speaker": "The king of Old Peace Gaya",
 						"gender": "m",
 						"lines": [
 							"와 하나고?"
@@ -96207,7 +96939,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#c3a3ea",
-						"speaker": "The king of Goryung Gaya",
+						"speaker": "The king of Old Peace Gaya",
 						"gender": "m",
 						"lines": [
 							"알이랑 같이 왔다 아이가.",
@@ -96235,7 +96967,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#c3a3ea",
-						"speaker": "The king of Goryung Gaya",
+						"speaker": "The king of Old Peace Gaya",
 						"gender": "m",
 						"lines": [
 							"여섯인 거지."
@@ -96247,7 +96979,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#a983dc",
-						"speaker": "The king of Holy Gaya",
+						"speaker": "The king of Star Gaya",
 						"gender": "m",
 						"lines": [
 							"…내 담은 그대로고?"
@@ -96259,7 +96991,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#c3a3ea",
-						"speaker": "The king of Goryung Gaya",
+						"speaker": "The king of Old Peace Gaya",
 						"gender": "m",
 						"lines": [
 							"네 담은 그대로."
@@ -96271,7 +97003,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#7d4bbd",
-						"speaker": "The king of Bright Gaya",
+						"speaker": "The king of Water Gaya",
 						"gender": "m",
 						"lines": [
 							"말은?"
@@ -96283,7 +97015,7 @@
 					{
 						"kind": "dialogue",
 						"chip": "#c3a3ea",
-						"speaker": "The king of Goryung Gaya",
+						"speaker": "The king of Old Peace Gaya",
 						"gender": "m",
 						"lines": [
 							"수로한테 사라. 배 있다 아이가."
@@ -96348,7 +97080,7 @@
 					},
 					{
 						"kind": "p",
-						"html": "The Sogaya king goes first, through his nose. Then Bright Gaya. The Holy Gaya king tries to keep an eye on his wall and can’t. The quiet one laughs without a sound, shoulders going. Ijinasi holds out longest, which is the most Ijinasi thing anyone has seen him do, and then he is flat on his back in the grass where he hatched, howling. Suro laughs last. He said it, and he is only now hearing it.",
+						"html": "The Sogaya king goes first, through his nose. Then Water Gaya. The Star Gaya king tries to keep an eye on his wall and can’t. The quiet one laughs without a sound, shoulders going. Ijinasi holds out longest, which is the most Ijinasi thing anyone has seen him do, and then he is flat on his back in the grass where he hatched, howling. Suro laughs last. He said it, and he is only now hearing it.",
 						"ko": "소가야 임금이 먼저 코로 터진다. 그다음 아라. 성산 임금은 담 쪽을 계속 보려다가 못 버틴다. 조용한 형제는 소리 없이 웃는다. 어깨만 들썩인다. 이진아시가 제일 오래 버틴다. 지금껏 본 중 가장 이진아시다운 짓이다. 그러다 제가 깨어난 풀밭에 벌러덩 누워 꺽꺽 웃는다. 수로가 마지막으로 웃는다. 제가 한 말을 이제야 들은 것이다."
 					},
 					{

@@ -448,12 +448,12 @@ export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | '
 export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string; six?: boolean }> = {
 	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6', six: true },
 	takgisun: { label: 'Taksun', korean: '탁순국', color: '#c4b5fd' },
-	ara: { label: 'Bright Gaya', korean: '아라가야', color: '#6d28d9', six: true },
+	ara: { label: 'Water Gaya', korean: '아라가야', color: '#6d28d9', six: true },
 	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe', six: true },
 	bihwa: { label: 'Bihwa Gaya', korean: '비화가야', color: '#a78bfa' },
 	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6', six: true },
-	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc', six: true },
-	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea', six: true },
+	sungsan: { label: 'Star Gaya', korean: '성산가야', color: '#c084fc', six: true },
+	goryung: { label: 'Old Peace Gaya', korean: '고령가야', color: '#9333ea', six: true },
 	/*
 	 * The lesser statelets (Heewon, 2026-12-10: "the 6 main ones and all the smaller ones"). The Nihon shoki
 	 * names them among the ten Gaya states Silla ended in 562 and in the talks of 541–544 (RECORD for the

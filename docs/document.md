@@ -523,7 +523,7 @@ The chronicle is built on a triangle of three rulers, one from each kingdom. Eac
 | Line | "I am the goal. Everything else is scenery." | "No one is coming to save the 겨레. So I will." | "Find what they fear. Weave it into a story." |
 | Nature | The cleverest and most wily: an opportunist who becomes whatever the room requires, lethal when patient | The simplest and most passionate: a patriot of the common people who despises elites and committees | Palace-bred realpolitik: cynical, calculating, liberal with appetite |
 | Faith | Quotes all three shelves of learning and picks the one the room will hear | Believes the founding myths wholeheartedly: Jumong the holy king, Haemosu's blood | Gods are props for obedience; a kingdom is a story its people agree on |
-| Wound | Barred from the throne by bone rank; his daughter Gotaso killed at Daeya in 642 | Ten years of watching his father come home silent from the council | Kept waiting until forty for the crown |
+| Wound | Barred from the throne by bone rank; his daughter Gotaso killed at Daeya in 642 | Ten years of watching his father come home silent from the council | Kept waiting until thirty for the crown |
 | What he does | Builds the alliance with Tang that destroys his rivals | Kills the king and the council in 642 and rules as Supreme Commander | Takes forty fortresses from Silla, then loses everything in 660 |
 
 The structure gives the reader three ways to love the age, and three ways to be wrong about it. Chunchu's road is a revenge built over years, and the inspirations page pairs it with Edmond Dantès. Yeon's road is a patriot's coup. Euija's road is the cynic's, and the cynic is the one who has the shaman killed for reading the moon.

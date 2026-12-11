@@ -17,12 +17,26 @@ import { loadBodies } from '$lib/stage/build/attireBody';
 import { crownMaterials } from '$lib/stage/build/crownModels';
 import { relicMaterials, type RelicMats } from '$lib/stage/build/relicModels';
 import { surfaceKit } from '$lib/stage/build/relicSurface';
+import { TOMBS } from '$lib/tombs';
+import { RAISE, buildTomb, footprint } from '$lib/stage/build/tombModels';
 
 let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
 let mats: RelicMats;
-const pieces = new Map<string, { group: THREE.Group; radius: number; half: number; turn: number }>();
+const pieces = new Map<string, { group: THREE.Group; radius: number; half: number; turn: number; tilt?: number }>();
+
+/** A notable tomb (`tomb:<id>`) from the map, built by the same code: a low thing, so it is seen from above. */
+function tombPiece(id: string): THREE.Group | null {
+	const t = TOMBS.find((x) => `tomb:${x.id}` === id);
+	if (!t) return null;
+	const fp = footprint(t.shape);
+	const mesh = new THREE.Mesh(buildTomb(t), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+	mesh.scale.set(1 / fp, RAISE / fp, 1 / fp);
+	const g = new THREE.Group();
+	g.add(mesh);
+	return g;
+}
 
 function setup(): boolean {
 	if (renderer) return true;
@@ -61,18 +75,21 @@ function relicOrVehicle(id: string) {
 	}
 }
 
-function piece(id: string): { group: THREE.Group; radius: number; half: number; turn: number } | null {
+function piece(id: string): { group: THREE.Group; radius: number; half: number; turn: number; tilt?: number } | null {
 	const have = pieces.get(id);
 	if (have) return have;
 	let built: THREE.Group;
 	const body = bodyPiece(id);
-	try {
-		const ex = body ?? relicOrVehicle(id);
-		built = ex.make(mats);
-		built.scale.setScalar(ex.height ? 1 : (ex.scale ?? 1));
-	} catch {
-		return null;
-	}
+	const tomb = id.startsWith('tomb:') ? tombPiece(id) : null;
+	if (tomb) built = tomb;
+	else
+		try {
+			const ex = body ?? relicOrVehicle(id);
+			built = ex.make(mats);
+			built.scale.setScalar(ex.height ? 1 : (ex.scale ?? 1));
+		} catch {
+			return null;
+		}
 	const holder = new THREE.Group();
 	holder.add(built);
 	// a knot on the nape or a braid is turned toward the reader: three-quarters from behind
@@ -95,7 +112,7 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	const half = size.y / 2 || 0.5;
 	const turn = (head ? size.x : Math.hypot(size.x, size.z)) / 2 || 0.5;
 	const radius = Math.max(half, turn);
-	const out = { group: holder, radius, half, turn };
+	const out = { group: holder, radius, half, turn, tilt: tomb ? 0.62 : 0 };
 	pieces.set(id, out);
 	return out;
 }
@@ -108,6 +125,7 @@ export async function ready(id: string): Promise<void> {
 /** Whether a hall has a piece by this id. */
 export function hasPiece(id: string): boolean {
 	if (bodyPiece(id)) return true;
+	if (id.startsWith('tomb:')) return TOMBS.some((t) => `tomb:${t.id}` === id);
 	try {
 		relicOrVehicle(id);
 		return true;
@@ -125,6 +143,7 @@ export function drawPiece(id: string, target: HTMLCanvasElement, turn: number, l
 	if (!setup() || !renderer) return false;
 	const p = piece(id);
 	if (!p) return false;
+	tilt += p.tilt ?? 0;
 	const w = target.width;
 	const h = target.height;
 	if (!w || !h) return false;

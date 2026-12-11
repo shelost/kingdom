@@ -198,6 +198,8 @@
 	type NameMode = 'off' | 'labels' | 'rulers';
 	/** The hall of dress's figures in their realms and at their holy places, on every 3D view. */
 	let gods = $state(true);
+	/** The holy sites, the Mythical layer's second switch beside the gods and the tombs. */
+	let holySites = $state(true);
 	function setNameMode(mode: NameMode) {
 		labels = mode === 'labels' || mode === 'rulers';
 		rulers = mode === 'rulers';
@@ -310,11 +312,11 @@
 	let typeOn = $derived<Record<MapType, boolean>>({
 		natural: sheets.nature || layers.rivers,
 		elevation: terrain,
-		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || (groundHere && layers.tombs) || sheets.peoples,
+		political: (washes && colorsHere) || layers.nations || layers.cities || layers.tribes || sheets.peoples,
 		military: groundHere && (military.forts || military.walls || military.passes || military.lines || military.campaigns),
 		economic: groundHere && (economic.ports || economic.routes || economic.hubs),
 		population: groundHere && people,
-		myth: (gods && godsHere) || (sheets.myth && scope === 'cosmos')
+		myth: (gods && godsHere) || (holySites && godsHere && scope !== 'cosmos') || (groundHere && layers.tombs) || (sheets.myth && scope === 'cosmos')
 	});
 	function toggleType(t: MapType) {
 		solo = null;
@@ -327,7 +329,7 @@
 		} else if (t === 'elevation') {
 			terrain = on;
 		} else if (t === 'political') {
-			layers.nations = layers.cities = layers.tribes = layers.tombs = on;
+			layers.nations = layers.cities = layers.tribes = on;
 			if (colorsHere) washes = on;
 			sheets.peoples = on;
 		} else if (t === 'military') {
@@ -339,6 +341,8 @@
 		} else {
 			sheets.myth = on;
 			gods = on && godsHere;
+			holySites = on;
+			layers.tombs = on;
 		}
 	}
 	/**
@@ -346,7 +350,7 @@
 	 * Touching any layer in the meantime keeps the map as it stands.
 	 */
 	let solo = $state<{ id: MapType; was: string } | null>(null);
-	const snapshot = () => JSON.stringify({ sheets, layers, terrain, washes, military, economic, gods, people });
+	const snapshot = () => JSON.stringify({ sheets, layers, terrain, washes, military, economic, gods, holySites, people });
 	function toggleSolo(t: MapType) {
 		if (solo?.id === t) {
 			const w = JSON.parse(solo.was);
@@ -357,6 +361,7 @@
 			terrain = w.terrain;
 			washes = w.washes;
 			gods = w.gods;
+			holySites = w.holySites ?? true;
 			people = w.people;
 			solo = null;
 			return;
@@ -370,11 +375,11 @@
 	let openParts = $state<Partial<Record<MapType, boolean>>>({});
 	/** The six layers, always all listed; a layer that has nothing to show in this frame waits, dimmed, with where it does. */
 	const MAP_TYPES: { id: MapType; en: string; ko: string; icon: string; sub: string; subKo: string }[] = [
-		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods and holy places', subKo: '신과 성소' },
+		{ id: 'myth', en: 'Mythical', ko: '신화', icon: 'auto_awesome', sub: 'Gods, holy places, tombs', subKo: '신·성소·무덤' },
 		{ id: 'political', en: 'Political', ko: '정치', icon: 'flag', sub: 'Nations, capitals, tribes', subKo: '나라·도읍·종족' },
-		{ id: 'population', en: 'Population', ko: '인구', icon: 'groups', sub: 'One figure, 20,000 people', subKo: '한 사람이 2만 명' },
 		{ id: 'military', en: 'Military', ko: '군사', icon: 'castle', sub: 'Forts and defence lines', subKo: '성과 방어선' },
 		{ id: 'economic', en: 'Economic', ko: '경제', icon: 'sailing', sub: 'Ports, sea roads, goods', subKo: '항구·뱃길·물산' },
+		{ id: 'population', en: 'Population', ko: '인구', icon: 'groups', sub: 'One figure, 20,000 people', subKo: '한 사람이 2만 명' },
 		{ id: 'natural', en: 'Natural', ko: '자연', icon: 'forest', sub: 'Woods, rivers, seasons', subKo: '숲·강·계절' },
 		{ id: 'elevation', en: 'Elevation', ko: '고도', icon: 'landscape', sub: 'Heights and relief', subKo: '높이와 기복' }
 	];
@@ -405,7 +410,6 @@
 			p.push({ id: 'nations', en: 'Nations', ko: '나라', icon: 'flag', on: layers.nations, flip: () => (layers.nations = !layers.nations) });
 			p.push({ id: 'cities', en: 'Cities', ko: '도성', icon: 'location_city', on: layers.cities, flip: () => (layers.cities = !layers.cities) });
 			if (scope === 'samhan') p.push({ id: 'tribes', en: 'Tribes', ko: '종족', icon: 'groups', on: layers.tribes, flip: () => (layers.tribes = !layers.tribes) });
-			if (groundHere) p.push({ id: 'tombs', en: 'Tombs', ko: '무덤', icon: 'deceased', on: layers.tombs, flip: () => (layers.tombs = !layers.tombs) });
 			if (scope === 'cosmos') p.push({ id: 'peoples', en: 'Peoples', ko: '겨레', icon: 'diversity_3', on: sheets.peoples, flip: () => (sheets.peoples = !sheets.peoples) });
 		}
 		if (typeOn.natural) {
@@ -430,6 +434,11 @@
 		if (typeOn.myth && scope === 'cosmos' && godsHere) {
 			out.myth.push({ id: 'myth', en: 'Myth', ko: '신화', icon: 'auto_stories', on: sheets.myth, flip: () => (sheets.myth = !sheets.myth) });
 			out.myth.push({ id: 'gods', en: 'Gods', ko: '신들', icon: 'temple_buddhist', on: gods, flip: () => (gods = !gods) });
+		} else if (typeOn.myth && scope !== 'cosmos') {
+			/* on the earth frames: the gods, their holy sites, and the tombs of the dead (Heewon, 2026-12-11) */
+			if (godsHere) out.myth.push({ id: 'gods', en: 'Gods', ko: '신들', icon: 'temple_buddhist', on: gods, flip: () => (gods = !gods) });
+			if (godsHere) out.myth.push({ id: 'sites', en: 'Holy sites', ko: '성소', icon: 'local_fire_department', on: holySites, flip: () => (holySites = !holySites) });
+			if (groundHere) out.myth.push({ id: 'tombs', en: 'Tombs', ko: '무덤', icon: 'deceased', on: layers.tombs, flip: () => (layers.tombs = !layers.tombs) });
 		}
 		return out;
 	});
@@ -582,6 +591,7 @@
 						split,
 						view3d,
 						gods: gods && godsHere && !modernOn,
+						sites: holySites && godsHere && !modernOn,
 						military: groundHere && !modernOn ? military : null,
 						economic: groundHere && !modernOn ? economic : null,
 						population: groundHere && !modernOn && people,
@@ -685,7 +695,7 @@
 									<div class="layers" role="group" aria-label={ko ? '지도 층' : 'Map layers'}>
 										{#each MAP_TYPES as t (t.id)}
 											{@const here = typeHere[t.id]}
-											{@const hasParts = here && (partsBy[t.id].length > 0 || (t.id === 'natural' && seasonsHere))}
+											{@const hasParts = here && (partsBy[t.id].length > 0 || (t.id === 'natural' && seasonsHere) || (t.id === 'population' && typeOn.population))}
 											{@const opened = hasParts && !!openParts[t.id]}
 											<div class="layer" class:on={typeOn[t.id] && here} class:away={!here} class:solo={solo?.id === t.id}>
 												<div class="strip">
@@ -731,8 +741,8 @@
 														</button>
 													{/if}
 												</div>
-												{#if t.id === 'population' && typeOn.population && here}
-													<!-- the realms side by side: the bar is the head count, the number is the figures dropped -->
+												{#if opened && t.id === 'population'}
+													<!-- the realms side by side, folded under the strip like any layer's parts (Heewon, 2026-12-11): the bar is the head count, the number is the figures dropped -->
 													<ul class="headcount" transition:slide={{ duration: 200 }}>
 														{#each headcount as r (r.id)}
 															<li style:--hc={mapColor(r.id, 'near')}>
@@ -745,7 +755,7 @@
 														{/each}
 													</ul>
 												{/if}
-												{#if opened}
+												{#if opened && t.id !== 'population'}
 													<div class="parts" transition:slide={{ duration: 200 }}>
 														{#each partsBy[t.id] as part (part.id)}
 															<button type="button" class="part" aria-pressed={part.on} onclick={part.flip}>

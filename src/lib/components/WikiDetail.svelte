@@ -107,6 +107,8 @@
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
 	import ModelThumb from './ModelThumb.svelte';
+	import { TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
+	import { TOMB_TEXT } from '$lib/tombText';
 	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
@@ -190,7 +192,18 @@
 	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
 	/** A thing on the Culture shelf the halls have built leads with the model; its stills go to the gallery. */
-	let heroModel = $derived(shelfKind(entry) === 'culture' ? entry.model : undefined);
+	let heroModel = $derived(shelfKind(entry) === 'culture' || entry.model?.startsWith('tomb:') ? entry.model : undefined);
+	/** A tomb's own page (Heewon, 2026-12-11): the tomb, who lies there, and how sure we are. */
+	let tomb = $derived(entry.id.startsWith('tomb-') ? TOMBS.find((t) => tombWiki(t.id) === entry.id) : undefined);
+	let tombText = $derived(tomb ? TOMB_TEXT[tomb.id] : undefined);
+	/** Where this person lies, or is said to. */
+	let liesIn = $derived(TOMBS_OF.get(entry.id) ?? []);
+	const SURE_LABEL: Record<string, { en: string; ko: string }> = {
+		record: { en: 'Record', ko: '기록' },
+		reading: { en: 'A reading', ko: '추정' },
+		legend: { en: 'Legend', ko: '전설' },
+		unknown: { en: 'Unknown', ko: '미상' }
+	};
 	let ko = $derived(birth?.korean ?? koreanOf(entry, null, previewLook));
 	let stagedName = $derived(resolveStage(entry, null, previewLook));
 	let hanja = $derived(birth?.hanja ?? stagedName?.hanja ?? entry.hanja);
@@ -1948,6 +1961,64 @@
 						{onOpen}
 					/>
 				</p>
+			</section>
+		{/if}
+
+		{#if tomb && tombText}
+			<section>
+				<h2>{koMode ? '무덤' : 'The tomb'}</h2>
+				<p class="prose"><WikiText text={tombText.look} selfId={entry.id} {onOpen} /></p>
+				<dl class="props tomb-props">
+					<div>
+						<dt>{koMode ? '형태' : 'Kind'}</dt>
+						<dd>{tombKind(tomb)}</dd>
+					</div>
+					<div>
+						<dt>{koMode ? '조성' : 'Raised'}</dt>
+						<dd>{tomb.from < 0 ? `c. ${-tomb.from} BCE` : `c. ${tomb.from}`}</dd>
+					</div>
+					<div>
+						<dt>{koMode ? '위치' : 'Site'}</dt>
+						<dd>{tomb.lat.toFixed(3)}°N {tomb.lon.toFixed(3)}°E{tomb.sure === 'approx' && /approximate/.test(tomb.note) ? (koMode ? ' (대략)' : ' (approximate)') : ''}</dd>
+					</div>
+				</dl>
+			</section>
+			<section>
+				<h2>{koMode ? '묻힌 이' : 'Who lies here'}</h2>
+				<ul class="tomb-dead">
+					{#each tombText.buried as b (b.en)}
+						<li>
+							{#if b.id && byId.has(b.id)}
+								{@const target = b.id}
+								<button type="button" class="tomb-name link" onclick={() => onOpen(target)}>{koMode ? b.ko : b.en}</button>
+							{:else}
+								<span class="tomb-name">{koMode ? b.ko : b.en}</span>
+							{/if}
+							<span class="tomb-sure" data-sure={b.sure}>{koMode ? SURE_LABEL[b.sure].ko : SURE_LABEL[b.sure].en}</span>
+							{#if b.note}<span class="tomb-note"><WikiText text={b.note} selfId={entry.id} {onOpen} /></span>{/if}
+						</li>
+					{/each}
+				</ul>
+			</section>
+			<section>
+				<h2>{koMode ? '기록과 추정' : 'What is record, what is reading'}</h2>
+				<p class="prose"><WikiText text={tombText.known} selfId={entry.id} {onOpen} /></p>
+			</section>
+		{/if}
+
+		{#if liesIn.length}
+			<section>
+				<h2>{koMode ? '무덤' : 'Tomb'}</h2>
+				<ul class="tomb-dead">
+					{#each liesIn as l (l.tomb.id)}
+						{@const target = tombWiki(l.tomb.id)}
+						<li>
+							<button type="button" class="tomb-name link" onclick={() => onOpen(target)}>{koMode ? l.tomb.ko : l.tomb.en}</button>
+							<span class="tomb-sure" data-sure={l.b.sure}>{koMode ? SURE_LABEL[l.b.sure].ko : SURE_LABEL[l.b.sure].en}</span>
+							<span class="tomb-note">{tombKind(l.tomb)}{l.b.note ? `. ${l.b.note}` : ''}</span>
+						</li>
+					{/each}
+				</ul>
 			</section>
 		{/if}
 
@@ -4316,6 +4387,65 @@
 	}
 
 
+	/* a tomb's dead, and a person's tomb: the name, how sure, and a line */
+	.tomb-dead {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.7em;
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0.2em 0.6em;
+		}
+	}
+	.tomb-name {
+		font-weight: 650;
+		font-size: 1.02em;
+		color: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+		font-family: inherit;
+		&.link {
+			cursor: pointer;
+			text-decoration: underline;
+			text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+			text-underline-offset: 0.18em;
+			&:hover {
+				text-decoration-color: currentColor;
+			}
+		}
+	}
+	.tomb-sure {
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.08em 0.5em;
+		border-radius: 999px;
+		border: 1px solid currentColor;
+		opacity: 0.8;
+		&[data-sure='record'] {
+			color: #3f7d4a;
+		}
+		&[data-sure='reading'] {
+			color: #9a6b1f;
+		}
+		&[data-sure='legend'] {
+			color: #8a4fa0;
+		}
+		&[data-sure='unknown'] {
+			color: #7a7a7a;
+		}
+	}
+	.tomb-note {
+		flex-basis: 100%;
+		font-size: 0.92em;
+		opacity: 0.85;
+	}
 	.examples {
 		list-style: none;
 		margin: 0;

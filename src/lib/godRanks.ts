@@ -112,6 +112,7 @@ const POSTS: Record<string, Post> = {
 	jeonggyeon: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Gaya', ko: '가야산의 여신' } },
 	sulmun: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Halla', ko: '한라산의 여신' } },
 	sanbangdeok: { dept: 'isung', grade: 7, role: { en: 'Goddess of Sanbang Cliff', ko: '산방산의 여신' } },
+	suhoryong: { dept: 'isung', grade: 7, role: { en: 'Guardian Dragon of the White River', ko: '백마강의 수호룡' } },
 	ungnyeo: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Taebek', ko: '태백산의 여신' } },
 	narim: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Narim · Samsin’s Eldest', ko: '나림산신 · 삼신의 첫째' } },
 	hyulle: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Hyullé · Samsin’s Middle', ko: '혈레산신 · 삼신의 둘째' } },
@@ -199,6 +200,7 @@ export const JOINED: string[] = [
 	'ibiga',
 	'jeonggyeon',
 	'sanbangdeok',
+	'suhoryong',
 	'cheoyong'
 ];
 
