@@ -868,6 +868,11 @@
 		background: color-mix(in srgb, var(--c, var(--fg)) 30%, #f4efe4);
 		color: color-mix(in srgb, var(--c, #000) 70%, #1a140c);
 	}
+	/* a gradient band keeps its gradient on paper too, a little paler */
+	:global(html[data-theme='light']) .era.grad:not(.now) {
+		background: var(--grad);
+		filter: saturate(0.85) brightness(1.08);
+	}
 
 	/* —— the track —— */
 
