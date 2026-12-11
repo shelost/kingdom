@@ -10,9 +10,21 @@
  */
 import type { LifeEvent } from '$lib/people';
 
-export type Buried = { en: string; ko: string; id?: string; sure: 'record' | 'reading' | 'legend' | 'unknown'; note?: string };
+/**
+ * How sure we are whose tomb it is (Heewon, 2026-12-11: "differentiate between confirmed historical figure
+ * tombs, speculation as to whose tomb it is, and generic unknown tombs"):
+ * `confirmed` — a known figure, named by an inscription or by the histories with nothing against it;
+ * `speculation` — a known figure, but the naming is the scholars' (or tradition's) reading;
+ * `legend` — only the old stories say who lies there;
+ * `unknown` — a real tomb of a person nobody can name.
+ */
+export type TombIdent = 'confirmed' | 'speculation' | 'legend' | 'unknown';
+
+/** `n`: the regnal number, for a king or queen the chronicle has no page for (the others take theirs from their page). */
+export type Buried = { en: string; ko: string; id?: string; n?: number; sure: 'record' | 'reading' | 'legend' | 'unknown'; note?: string };
 
 export type TombText = {
+	ident: TombIdent;
 	lies: { en: string; ko: string };
 	buried: Buried[];
 	summary: { en: string; ko: string };
@@ -24,6 +36,7 @@ export type TombText = {
 
 export const TOMB_TEXT: Record<string, TombText> = {
 	janggunchong: {
+		ident: 'speculation',
 		lies: { en: 'King Jangsu?', ko: '장수왕?' },
 		buried: [
 			{ en: 'King Jangsu', ko: '장수왕', id: 'jangsu', sure: 'reading', note: 'Reigned 413–491, the longest reign of the age; moved the court to Pyongyang in 427. Most scholars give him this tomb.' },
@@ -40,6 +53,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	taewangneung: {
+		ident: 'speculation',
 		lies: { en: 'King Gwanggeto?', ko: '광개토왕?' },
 		buried: [{ en: 'King Gwanggeto (Gwanggaeto the Great)', ko: '광개토왕', id: 'gwanggaeto', sure: 'reading', note: 'Reigned 391–412, the conqueror; his son Jangsu set up the great stele nearby in 414.' }],
 		summary: { en: 'The greatest of the Gungnae pyramids, now a slumped hill of stone beside the Gwanggaeto Stele.', ko: '국내성의 가장 큰 돌무지무덤. 무너진 돌 언덕이 되어 광개토왕릉비 곁에 있다.' },
@@ -54,6 +68,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	dongmyeongneung: {
+		ident: 'legend',
 		lies: { en: 'Jumong (legend)', ko: '주몽 (전설)' },
 		buried: [{ en: 'Jumong (King Dongmyeong)', ko: '주몽 (동명성왕)', id: 'jumong', sure: 'legend', note: 'The founder, born from an egg; the legend says his tomb was moved here from the north.' }],
 		summary: { en: 'A square earth mound south-east of Pyongyang, honoured as the founder’s tomb.', ko: '평양 동남쪽의 네모난 흙무덤. 시조 주몽의 무덤으로 받들어진다.' },
@@ -67,6 +82,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	gangseodaemyo: {
+		ident: 'unknown',
 		lies: { en: 'A king, unknown', ko: '왕, 미상' },
 		buried: [{ en: 'A Goguryeo king', ko: '고구려 왕', sure: 'unknown', note: 'King Pyeongwon (d. 590) and King Yeongyang (d. 618) have both been proposed.' }],
 		summary: { en: 'The round mound over Goguryeo’s greatest painting of the Four Guardians.', ko: '고구려 사신도의 걸작을 품은 둥근 무덤.' },
@@ -80,6 +96,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	anak3: {
+		ident: 'speculation',
 		lies: { en: 'Dong Shou or King Gogugwon', ko: '동수 또는 고국원왕' },
 		buried: [
 			{ en: 'Dong Shou', ko: '동수 (冬壽)', sure: 'reading', note: 'A general who fled the Former Yan to Goguryeo in 336; an ink line in the tomb names him and dates it to 357.' },
@@ -96,6 +113,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	seokchon3: {
+		ident: 'speculation',
 		lies: { en: 'King Gunchogo?', ko: '근초고왕?' },
 		buried: [{ en: 'King Gunchogo', ko: '근초고왕', id: 'gyeonggeunchogo', sure: 'reading', note: 'Reigned 346–375, Baekje’s great conqueror, who killed Goguryeo’s King Gogugwon at Pyongyang.' }],
 		summary: { en: 'Baekje’s stepped stone pyramid in Seoul, built the Goguryeo way.', ko: '서울의 계단식 돌무지무덤. 고구려식으로 쌓은 백제 왕릉.' },
@@ -109,6 +127,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	muryeongneung: {
+		ident: 'confirmed',
 		lies: { en: 'King Muryeong and his queen', ko: '무령왕과 왕비' },
 		buried: [
 			{ en: 'King Muryeong', ko: '무령왕', sure: 'record', note: 'Reigned 501–523; died in the 5th month of 523, buried 525. Named on his epitaph stone.' },
@@ -127,6 +146,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	neungsanri: {
+		ident: 'speculation',
 		lies: { en: 'The kings of Sabi', ko: '사비의 왕들' },
 		buried: [
 			{ en: 'King Sung', ko: '성왕', id: 'kingsung', sure: 'reading', note: 'Moved the court to Sabi in 538; killed by Silla at Gwansan fortress in 554. The Middle Lower Tomb is often given to him.' },
@@ -146,6 +166,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	ssangneung: {
+		ident: 'speculation',
 		lies: { en: 'King Mu and Princess Sunhwa?', ko: '무왕과 선화공주?' },
 		buried: [
 			{ en: 'King Mu', ko: '무왕', id: 'kingmu', sure: 'reading', note: 'Reigned 600–641; the bones in the Great Tomb are of an older man who died between 620 and 659.' },
@@ -162,6 +183,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	bannam: {
+		ident: 'unknown',
 		lies: { en: 'The Yeongsan lords', ko: '영산강 수장들' },
 		buried: [{ en: 'The lords of the Yeongsan basin', ko: '영산강 유역의 수장들', sure: 'unknown', note: 'The last Mahan rulers before Baekje took the river; their names are lost.' }],
 		summary: { en: 'Great platform mounds of jar coffins on the Yeongsan, one with a gilt-bronze crown.', ko: '옹관을 묻은 영산강의 큰 무덤들. 한 기에서 금동관이 나왔다.' },
@@ -174,6 +196,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	janggobong: {
+		ident: 'unknown',
 		lies: { en: 'Unknown (argued)', ko: '미상 (논쟁 중)' },
 		buried: [{ en: 'Unknown', ko: '미상', sure: 'unknown', note: 'Wa men in Baekje’s service, local lords allied with Yamato, or Yamato envoys: all have been argued.' }],
 		summary: { en: 'The largest keyhole-shaped tomb on the peninsula, 76 m long.', ko: '한반도에서 가장 큰 장고형 무덤, 길이 76m.' },
@@ -183,6 +206,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		events: [{ year: 510, label: 'Raised about now, with the other keyhole tombs of the south-west.' }]
 	},
 	daereungwon: {
+		ident: 'unknown',
 		lies: { en: 'A king and his queen', ko: '왕과 왕비' },
 		buried: [
 			{ en: 'A king (south mound)', ko: '왕 (남분)', sure: 'reading', note: 'King Naemul (d. 402) and Nulji (d. 458) are the names most often given.' },
@@ -203,6 +227,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	muyeolneung: {
+		ident: 'confirmed',
 		lies: { en: 'King Muyeol (Kim Chunchu)', ko: '무열왕 (김춘추)' },
 		buried: [
 			{ en: 'King Muyeol (Kim Chunchu)', ko: '무열왕 (김춘추)', id: 'chunchu', sure: 'record', note: 'Reigned 654–661; made the alliance with Tang and lived to see Baekje fall.' },
@@ -221,6 +246,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	kimyushinmyo: {
+		ident: 'speculation',
 		lies: { en: 'Kim Yushin', ko: '김유신' },
 		buried: [{ en: 'Kim Yushin', ko: '김유신', id: 'yushin', sure: 'reading', note: 'The general of the unification, died 673. The tomb has been honoured as his since Goryeo; some argue it is an 8th-century king’s.' }],
 		summary: { en: 'The general’s tomb, ringed by the twelve zodiac guardians in armour.', ko: '갑옷 입은 십이지신이 둘러싼 장군의 무덤.' },
@@ -235,6 +261,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	seondeokneung: {
+		ident: 'confirmed',
 		lies: { en: 'Queen Sunduk', ko: '선덕여왕' },
 		buried: [{ en: 'Queen Sunduk (Seondeok)', ko: '선덕여왕', id: 'sunduk', sure: 'record', note: 'Reigned 632–647, the first queen regnant of Silla; she foretold the day of her death and the place of her tomb.' }],
 		summary: { en: 'The queen’s tomb on Nangsan, where she said Tushita Heaven would be.', ko: '도리천이 있으리라 한 낭산의 여왕릉.' },
@@ -248,6 +275,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	daewangam: {
+		ident: 'confirmed',
 		lies: { en: 'King Munmu', ko: '문무왕' },
 		buried: [{ en: 'King Munmu', ko: '문무왕', id: 'munmu', sure: 'record', note: 'Reigned 661–681; finished the wars and drove Tang out. He asked to be cremated and laid in the sea to become a dragon.' }],
 		summary: { en: 'The rock in the East Sea where King Munmu asked to lie, to guard Silla as a dragon.', ko: '용이 되어 신라를 지키겠다던 문무왕의 바닷속 무덤.' },
@@ -262,6 +290,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	jisandong: {
+		ident: 'unknown',
 		lies: { en: 'The kings of Daegaya', ko: '대가야의 왕들' },
 		buried: [
 			{ en: 'The kings of Daegaya', ko: '대가야의 왕들', sure: 'unknown', note: 'No king is named; Daegaya fell to Silla in 562.' },
@@ -279,6 +308,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	malisan: {
+		ident: 'unknown',
 		lies: { en: 'The kings of Ara Gaya', ko: '아라가야의 왕들' },
 		buried: [{ en: 'The kings of Ara Gaya', ko: '아라가야의 왕들', sure: 'unknown' }],
 		summary: { en: 'Ara Gaya’s kings in a line of mounds on the ridge through Haman.', ko: '함안을 가로지르는 능선의 아라가야 왕릉.' },
@@ -293,6 +323,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	daeseongdong: {
+		ident: 'unknown',
 		lies: { en: 'The kings of Geumgwan Gaya', ko: '금관가야의 왕들' },
 		buried: [{ en: 'The kings of Geumgwan Gaya', ko: '금관가야의 왕들', sure: 'unknown', note: 'Suro’s line, by the legend; Geumgwan Gaya surrendered to Silla in 532.' }],
 		summary: { en: 'The low hill in Gimhae where Geumgwan Gaya buried its kings in wood and iron.', ko: '금관가야 왕들을 묻은 김해의 낮은 언덕.' },
@@ -307,6 +338,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	suroneung: {
+		ident: 'legend',
 		lies: { en: 'King Suro (legend)', ko: '수로왕 (전설)' },
 		buried: [
 			{ en: 'King Suro', ko: '수로왕', id: 'suro', sure: 'legend', note: 'Born from a golden egg on Gujibong; reigned 158 years and died in 199, says the legend.' },
@@ -322,34 +354,8 @@ export const TOMB_TEXT: Record<string, TombText> = {
 			{ year: 1580, label: 'The tomb’s precinct is restored under Joseon.' }
 		]
 	},
-	daisen: {
-		lies: { en: 'Emperor Nintoku?', ko: '닌토쿠 천황?' },
-		buried: [{ en: 'Emperor Nintoku', ko: '닌토쿠 천황', id: 'nintoku', sure: 'reading', note: 'The Imperial Household names him; most scholars think the tomb is younger than his traditional dates.' }],
-		summary: { en: 'The greatest keyhole tomb in Japan, 486 m long, inside three moats.', ko: '세 겹 해자에 둘러싸인 일본 최대의 전방후원분, 길이 486m.' },
-		look: 'A keyhole-shaped mound (zenpō-kōen-fun) 486 m long, the round part 249 m across and about 35 m high, the square front 307 m wide, built in three terraces faced with stones and once lined with thousands of clay figures (haniwa). Three moats surround it. By its footprint it is the largest tomb on earth.',
-		story: 'It stands on the plain of Mozu above Naniwa, the harbour where Baekje’s ships came in, and it is the greatest of the kofun of the 5th century, when the Yamato kings were growing strong on iron and craftsmen from the peninsula. The chronicle’s Yamato is Baekje’s ally across the sea, and this is the size of the house Baekje dealt with.',
-		known: 'RECORD: a 5th-century keyhole tomb (World Heritage 2019, the Mozu-Furuichi Kofun Group). READING: the Imperial Household’s naming of it as Nintoku’s; it may not be dug.',
-		events: [
-			{ year: 450, label: 'Raised about now.' },
-			{ year: 1872, label: 'A storm uncovers a stone coffin and armour in the front mound.' },
-			{ year: 2019, label: 'Listed as World Heritage with the Mozu-Furuichi Kofun Group.' }
-		]
-	},
-	ishibutai: {
-		lies: { en: 'Soga no Umako?', ko: '소가노 우마코?' },
-		buried: [{ en: 'Soga no Umako', ko: '소가노 우마코', sure: 'reading', note: 'Great minister of Yamato, died 626; the Nihon Shoki says he was buried at Momohara, which is here.' }],
-		summary: { en: 'The bared stone chamber at Asuka, read as Soga no Umako’s tomb.', ko: '아스카의 드러난 돌방. 소가노 우마코의 무덤으로 읽힌다.' },
-		look: 'Some thirty great granite boulders, weighing in all about 2,300 tonnes, forming a chamber 7.7 m long, 3.5 m wide and 4.7 m high, with a passage to the south. The two roof stones weigh about 77 and 64 tonnes. The earth that covered them is gone, so the chamber stands bare on its ground; the square mound was about 50 m a side, with a stone-lined moat and bank.',
-		story: 'Umako was the minister who made Buddhism Yamato’s faith, and who brought Baekje’s monks, temple builders, tile makers and painters to build Asuka-dera, Japan’s first great temple. He ruled through the empress Suiko and Prince Shōtoku. His house fell in 645, nineteen years after his death, when his grandson was cut down at court, and the earth may have been stripped from his tomb as a punishment. The chronicle sees Asuka as half-Baekje, and its greatest minister lies in its stones.',
-		known: 'RECORD: an early 7th-century chamber tomb at Momohara. READING: that it is Umako’s, from the Nihon Shoki’s place and date. Why the mound is gone is a guess.',
-		events: [
-			{ year: 588, label: 'Baekje sends monks, builders and craftsmen for Asuka-dera.' },
-			{ year: 626, label: 'Soga no Umako dies; buried at Momohara.' },
-			{ year: 645, label: 'The Soga main line falls at court.' },
-			{ year: 1933, label: 'Excavated.' }
-		]
-	},
 	ganghwadolmen: {
+		ident: 'unknown',
 		lies: { en: 'Bronze Age chiefs', ko: '청동기 시대 족장들' },
 		buried: [{ en: 'Bronze Age chiefs and their kin', ko: '청동기 시대의 족장과 그 일족', sure: 'unknown' }],
 		summary: { en: 'Table dolmens of the northern kind on Ganghwa Island.', ko: '강화도의 북방식(탁자식) 고인돌.' },
@@ -359,6 +365,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		events: [{ year: -1000, label: 'Dolmens are raised across the peninsula, through the first millennium BCE.' }, { year: 2000, label: 'Listed as World Heritage with Gochang and Hwasun.' }]
 	},
 	gochangdolmen: {
+		ident: 'unknown',
 		lies: { en: 'Bronze Age chiefs', ko: '청동기 시대 족장들' },
 		buried: [{ en: 'Bronze Age chiefs and their kin', ko: '청동기 시대의 족장과 그 일족', sure: 'unknown' }],
 		summary: { en: 'Hundreds of go-board dolmens along the hills at Gochang.', ko: '고창 산기슭에 늘어선 수백 기의 바둑판식 고인돌.' },
@@ -368,6 +375,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		events: [{ year: -1000, label: 'Dolmens are raised along the hill foot, through the first millennium BCE.' }, { year: 2000, label: 'Listed as World Heritage with Hwasun and Ganghwa.' }]
 	},
 	jinpyeongneung: {
+		ident: 'speculation',
 		lies: { en: 'King Jinpyung', ko: '진평왕' },
 		buried: [{ en: 'King Jinpyung (Jinpyeong)', ko: '진평왕', id: 'jinpyung', sure: 'reading', note: 'Reigned 579–632, fifty-three years; Sunduk’s father. Buried at Hanji, which tradition puts here.' }],
 		summary: { en: 'A plain round mound in the fields east of Nangsan, Sunduk’s father’s tomb.', ko: '낭산 동쪽 들판의 소박한 둥근 무덤, 선덕여왕의 아버지의 능.' },
@@ -381,6 +389,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	jindeokneung: {
+		ident: 'speculation',
 		lies: { en: 'Queen Jinduk', ko: '진덕여왕' },
 		buried: [{ en: 'Queen Jinduk (Jindeok)', ko: '진덕여왕', id: 'jinduk', sure: 'reading', note: 'Reigned 647–654, the last of the sacred-bone line; Chunchu took the throne after her.' }],
 		summary: { en: 'The last sacred-bone queen’s tomb, ringed by carved zodiac guardians.', ko: '마지막 성골 여왕의 무덤. 십이지신상을 새긴 둘레돌이 둘러 있다.' },
@@ -395,6 +404,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	jinheungneung: {
+		ident: 'speculation',
 		lies: { en: 'King Jinheung', ko: '진흥왕' },
 		buried: [{ en: 'King Jinheung', ko: '진흥왕', id: 'jinheung', sure: 'reading', note: 'Reigned 540–576; took the Han River and set up the border steles. The naming of this mound is Joseon’s.' }],
 		summary: { en: 'The conqueror king’s tomb on the slope above Seoak-dong.', ko: '서악동 언덕 위 정복 군주의 무덤.' },
@@ -409,6 +419,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	jinjineung: {
+		ident: 'speculation',
 		lies: { en: 'King Jinji', ko: '진지왕' },
 		buried: [{ en: 'King Jinji', ko: '진지왕', id: 'jinji', sure: 'reading', note: 'Reigned 576–579, deposed; Chunchu’s grandfather. The naming is Joseon’s.' }],
 		summary: { en: 'The deposed king’s tomb, Chunchu’s grandfather, below Jinheung’s.', ko: '폐위된 왕, 김춘추의 할아버지의 무덤.' },
@@ -421,6 +432,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	beopheungneung: {
+		ident: 'speculation',
 		lies: { en: 'King Buphung', ko: '법흥왕' },
 		buried: [{ en: 'King Buphung (Beopheung)', ko: '법흥왕', id: 'beopheung', sure: 'reading', note: 'Reigned 514–540; made the law code and Buddhism Silla’s faith after Ichadon’s martyrdom.' }],
 		summary: { en: 'The small tomb of the king who made Buddhism Silla’s faith.', ko: '불교를 신라의 신앙으로 세운 왕의 작은 무덤.' },
@@ -435,6 +447,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	kiminmunmyo: {
+		ident: 'speculation',
 		lies: { en: 'Kim Inmun', ko: '김인문' },
 		buried: [{ en: 'Kim Inmun', ko: '김인문', id: 'inmun', sure: 'reading', note: 'Chunchu’s second son, envoy and hostage at the Tang court; died in Chang’an in 694, buried at home in 695.' }],
 		summary: { en: 'The envoy prince’s tomb, across the road from his father’s.', ko: '아버지의 무덤 건너편, 사신 왕자의 무덤.' },
@@ -450,6 +463,7 @@ export const TOMB_TEXT: Record<string, TombText> = {
 		]
 	},
 	gyebaekmyo: {
+		ident: 'legend',
 		lies: { en: 'Gyebek (legend)', ko: '계백 (전설)' },
 		buried: [{ en: 'Gyebek (Gyebaek)', ko: '계백', id: 'gyebek', sure: 'legend', note: 'Baekje’s general, who killed his own family before the battle and fell at Hwangsanbeol with his five thousand.' }],
 		summary: { en: 'The grave the villagers kept for Gyebaek, near the field where he fell.', ko: '계백이 쓰러진 들판 가까이, 마을 사람들이 지켜 온 무덤.' },
@@ -462,137 +476,167 @@ export const TOMB_TEXT: Record<string, TombText> = {
 			{ year: 1976, label: 'The tomb is rebuilt with a stone kerb and stele.' }
 		]
 	},
-	beimang: {
-		lies: { en: 'Euija, Yung, Namseng, Sangji', ko: '의자왕·부여융·연남생·흑치상지' },
+	cheonchugchong: {
+		ident: 'unknown',
+		lies: { en: 'A Goguryeo king (unknown)', ko: '고구려의 한 왕 (미상)' },
 		buried: [
-			{ en: 'King Euija', ko: '의자왕', id: 'euija', sure: 'record', note: 'Died a captive in 660; buried beside the tombs of Sun Hao of Wu and Chen Shubao of Chen, the last kings of fallen realms (Samguk Sagi). His grave is lost.' },
-			{ en: 'Prince Yung (Buyeo Yung)', ko: '부여융', id: 'yung', sure: 'record', note: 'Euija’s son, made a Tang governor of his own land; died 682. His epitaph was found here in 1920.' },
-			{ en: 'Yeon Namseng', ko: '연남생', id: 'namseng', sure: 'record', note: 'Gesomun’s eldest son, who went over to Tang in 666; died 679. His epitaph was found here in 1921.' },
-			{ en: 'Hukchi Sangji', ko: '흑치상지', id: 'sangji', sure: 'record', note: 'Baekje’s rebel general who became a Tang general; died in prison in 689. His epitaph was found here in 1929.' }
+			{ en: 'A king of Gungnae', ko: '국내성의 한 왕', sure: 'unknown', note: 'No name survives. The tiles speak only of a thousand autumns.' }
 		],
-		summary: { en: 'The hills north of Luoyang, where the kings and princes of the fallen kingdoms were buried in exile.', ko: '망한 나라의 왕과 왕자들이 망명지에서 묻힌 낙양 북쪽의 언덕.' },
-		look: 'A long range of low loess hills north of Luoyang, covered with the burial mounds of a thousand years: emperors of the Eastern Han and Wei, and lords and officials of the Tang. Most mounds are ploughed flat or stand as low hummocks in the wheat; the epitaph stones dug up here in the early 20th century fill the Luoyang museums.',
-		story: 'To be “buried at Beimang” was the Chinese phrase for death. When Baekje fell, Euija, his sons and some ninety officials were carried to Luoyang, and the king died within the year. Goguryeo’s exiles followed after 668. The epitaphs found here tell their stories in the Tang’s words: a Baekje prince made a Tang governor, Gesomun’s eldest son who betrayed his brothers, a rebel general who became a Tang commander and died accused of treason. The chronicle’s last act for the losers is this hill.',
-		known: 'RECORD: Euija’s burial (Samguk Sagi) and the epitaphs of Yung, Namseng and Sangji. UNKNOWN: where each grave lies. The mounds on the map are drawn, not surveyed. In 2000 earth from here was taken to Buyeo for Euija’s memorial tomb at Neungsan-ri.',
+		summary: { en: 'A ruined stone pyramid by the Great King’s Tomb, named for the wish on its roof tiles.', ko: '태왕릉 가까이의 무너진 돌무지무덤. 기와에 새긴 소원으로 이름이 붙었다.' },
+		look: 'A stepped pyramid of rough stone some 60 m on each side, now a slumped hill about 11 m high, with great buttress stones still leaning on its faces. Its roof was tiled, and the tiles bear the words “A thousand autumns, ten thousand years, firm for ever” (千秋萬歲永固) and “Safe as heaven and earth” (保固乾坤相畢). The chamber is empty, long robbed.',
+		story: 'Gungnae’s valley holds thousands of tombs, and the kings’ are the stone pyramids, one after another up the slope. This is one of the greatest, a walk from the Great King’s own. Its tiles pray as the Great King’s do: that a king’s house of stone last as long as the mountains. The kingdom did not last as he hoped, but the stone has.',
+		known: 'RECORD: the tomb, its measures and its inscribed tiles (World Heritage 2004). UNKNOWN: whose it is. Guesses run from the 4th century to the early 5th, and no one name is held; it is shown here as a tomb of an unnamed king.',
 		events: [
-			{ year: 660, label: 'Euija is carried to Luoyang, dies, and is buried here.' },
-			{ year: 679, label: 'Yeon Namseng dies; buried here.' },
-			{ year: 682, label: 'Prince Yung dies; buried here.' },
-			{ year: 689, label: 'Hukchi Sangji dies in prison; later reburied here with honour.' },
-			{ year: 1920, label: 'Prince Yung’s epitaph is dug up.' },
-			{ year: 2000, label: 'Earth from Beimang is carried to Buyeo for Euija’s memorial tomb.' }
+			{ year: 390, label: 'Raised, by one reading, in the late 4th century for a king of Gungnae.' },
+			{ year: 1905, label: 'First surveyed by modern visitors.' },
+			{ year: 2004, label: 'Listed as World Heritage with the Goguryeo capitals and tombs.' }
 		]
 	},
-	shinagaryo: {
-		lies: { en: 'Prince Shōtoku', ko: '쇼토쿠 태자' },
+	muyongchong: {
+		ident: 'unknown',
+		lies: { en: 'A Goguryeo noble (unknown)', ko: '고구려의 귀족 (미상)' },
 		buried: [
-			{ en: 'Prince Shōtoku', ko: '쇼토쿠 태자', id: 'shotoku', sure: 'reading', note: 'Regent for Suiko, patron of the Buddhist temples that Baekje’s monks and craftsmen built; died 622.' },
-			{ en: 'His mother and his consort', ko: '어머니와 비', sure: 'legend', note: 'Three coffins lie in the chamber, by the temple’s tradition.' }
+			{ en: 'A noble of Gungnae', ko: '국내성의 한 귀족', sure: 'unknown', note: 'The dancers on his wall are the only portrait he left.' }
 		],
-		summary: { en: 'The prince’s round tomb behind Eifuku-ji, at Shinaga in the “valley of kings”.', ko: '‘왕들의 골짜기’ 시나가의 에이후쿠지 뒤, 태자의 둥근 무덤.' },
-		look: 'A round mound about 54 m across and 7 m high, its foot ringed by a double row of stones, behind the halls of Eifuku-ji. The valley around holds the tombs of Bidatsu, Yōmei, Suiko and Kōtoku, and is called the valley of kings.',
-		story: 'Shōtoku is the great hero of Japan’s Buddhist age: the regent who wrote the Seventeen Articles, sent envoys to the Sui and built Shitennō-ji and Hōryū-ji with the help of Baekje’s monks, builders and painters. His teacher was the Goguryeo monk Hyeja, who went home after the prince’s death and is said to have died on the day he had foretold. The chronicle keeps him as the Yamato prince whose temples were Baekje’s gift.',
-		known: 'RECORD: his burial at Shinaga (Nihon Shoki). READING: the naming of this mound by the Imperial Household; it has not been dug. LEGEND: the three coffins inside.',
+		summary: { en: 'A painted earth tomb at Yushan, where dancers and a tiger hunt cover the walls.', ko: '유산 기슭의 벽화무덤. 춤추는 사람들과 호랑이 사냥이 벽을 덮는다.' },
+		look: 'A square earth mound about 20 m on a side over a two-room stone chamber, entered by a passage on the south. The main wall shows a row of dancers and singers in short jackets and wide trousers, a feast, and a hunt: riders at full gallop shooting back over the horse’s tail at tigers and deer. Ceiling stones are painted with clouds and beasts.',
+		story: 'The dancers are among the oldest pictures of dance in Korea, and the hunt is the Goguryeo horse-archer, the backward shot, caught in paint. The man who lay here lived at Gungnae, feasted, and hunted, and wanted all of it to go with him.',
+		known: 'RECORD: the tomb and its paintings, 5th century (World Heritage 2004). UNKNOWN: the dead man’s name, and which king he served. The measures are approximate.',
 		events: [
-			{ year: 593, label: 'Shōtoku becomes regent for Empress Suiko.' },
-			{ year: 595, label: 'The Goguryeo monk Hyeja becomes his teacher.' },
-			{ year: 622, label: 'He dies and is buried at Shinaga.' }
+			{ year: 430, label: 'Raised, by the usual date, for a noble at Gungnae.' },
+			{ year: 1935, label: 'Found and studied by Japanese archaeologists.' },
+			{ year: 2004, label: 'Listed as World Heritage with the Goguryeo tombs.' }
 		]
 	},
-	yamadatakatsuka: {
-		lies: { en: 'Empress Suiko', ko: '스이코 천황' },
+	gakjeochong: {
+		ident: 'unknown',
+		lies: { en: 'A Goguryeo noble (unknown)', ko: '고구려의 귀족 (미상)' },
 		buried: [
-			{ en: 'Empress Suiko', ko: '스이코 천황', id: 'suiko', sure: 'reading', note: 'Reigned 593–628, the first woman to rule Yamato; Shōtoku was her regent.' },
-			{ en: 'Prince Takeda, her son', ko: '다케다 왕자', sure: 'reading', note: 'She asked to be buried in his tomb rather than raise a new one.' }
+			{ en: 'A noble of Gungnae', ko: '국내성의 한 귀족', sure: 'unknown', note: 'The wrestlers are the only face we have.' }
 		],
-		summary: { en: 'The square terraced tomb of Yamato’s first empress, near Shōtoku’s.', ko: '야마토 첫 여왕의 네모난 계단식 무덤.' },
-		look: 'A square mound in three terraces, about 63 × 56 m and 10 m high, on a slope at Yamada in Taishi, the same valley as Shōtoku’s tomb. Square mounds replaced the keyholes in the late 6th century, as the great kings stopped building to the old scale.',
-		story: 'Suiko reigned through the years when Yamato took Buddhism, the cap ranks and the calendar from the peninsula and from Sui. On her deathbed she asked not to have a great tomb built in a year of famine, but to lie with her son. She was the contemporary of Jinpyeong of Silla, and like Seondeok after her, a woman on a throne in an age of men.',
-		known: 'RECORD: her wish to lie with Takeda (Nihon Shoki) and a tomb at Shinaga (Kojiki). READING: the Imperial Household’s naming of this mound. Never dug.',
+		summary: { en: 'The painted tomb with the oldest picture of Korean wrestling.', ko: '한국 씨름의 가장 오래된 그림이 있는 벽화무덤.' },
+		look: 'A square earth mound about 24 m a side beside the Dancing Tomb, over a stone chamber with a passage to the south. In the main chamber two bare-armed men wrestle under a crooked tree, with an old man and his staff watching, and a bear and a crane in the branches. The pair take the hold of ssireum.',
+		story: 'Ssireum is still the people’s sport, and the first picture of it is carved in the quiet of a tomb: a match in front of a tree, with a bear and a crane for witnesses, as if the dead man wanted the match to go on. Scholars read the bear as an echo of the old bear-mother legend of the Korean peoples (Ungnyeo of the Dangun story), and the crane as a bird that carries the dead. Nobody is sure, but nothing in the picture looks chance.',
+		known: 'RECORD: the tomb and the painting, 5th century (World Heritage 2004). READING: the bear and the crane as the old signs. UNKNOWN: who lies here. The measures are approximate.',
 		events: [
-			{ year: 593, label: 'Suiko becomes the first empress of Yamato.' },
-			{ year: 628, label: 'She dies and is laid with her son.' }
+			{ year: 430, label: 'Raised, by the usual date, for a noble at Gungnae.' },
+			{ year: 1935, label: 'Found and studied by Japanese archaeologists.' },
+			{ year: 2004, label: 'Listed as World Heritage with the Goguryeo tombs.' }
 		]
 	},
-	kengoshizuka: {
-		lies: { en: 'The Eastern Empress (Saimei)', ko: '사이메이 천황' },
+	oneung: {
+		ident: 'legend',
+		lies: { en: 'Hyukgose and four more', ko: '혁거세와 넷' },
 		buried: [
-			{ en: 'Empress Saimei (Kōgyoku)', ko: '사이메이 천황', id: 'saimei', sure: 'reading', note: 'Twice on the throne (642–645, 655–661); died at Asakura in 661 as the fleet gathered to save Baekje.' },
-			{ en: 'Princess Hashihito, her daughter', ko: '하시히토 황녀', sure: 'reading', note: 'Queen of Kōtoku; laid in the second room of the chamber in 667.' },
-			{ en: 'Princess Ōta, her granddaughter', ko: '오타 황녀', sure: 'reading', note: 'Tenji’s daughter, buried in the small tomb in front (Koshitsuka-gomon).' }
+			{ en: 'King Hyukgose', ko: '혁거세', id: 'hyukgose', sure: 'legend', note: 'The first king, born from an egg; the Sagi says his body came down in five pieces.' },
+			{ en: 'Queen Alyoung', ko: '알영', id: 'alyoung', sure: 'legend', note: 'Born from a dragon’s side; she died soon after the king.' },
+			{ en: 'King Namhae', ko: '남해', id: 'namhae', sure: 'legend', note: 'The second king, Hyukgose’s son; his sister is said to have served the shrine.' },
+			{ en: 'King Yuri', ko: '유리', n: 3, sure: 'legend', note: 'The third king (not Goguryeo’s Yuri), who named the six villages’ clans and ranked the court.' },
+			{ en: 'King Pasa', ko: '파사', n: 5, sure: 'legend', note: 'The fifth king, who took Eumjip and Silgok into Silla.' }
 		],
-		summary: { en: 'The white octagonal tomb at Asuka of the empress who died sending the fleet to Baekje.', ko: '백제 구원군을 보내다 죽은 여왕의 흰 팔각무덤.' },
-		look: 'An octagonal mound about 22 m across and 4.5 m high, in three terraces faced with slabs of white tuff and its foot paved with gravel, on a ridge west of Asuka. The chamber was carved out of one huge block of tuff and divided by a wall into two rooms, each for one coffin. Restored to its white faced octagon in 2022.',
-		story: 'When Baekje fell in 660, its loyalists sent to Yamato for Prince Pung, who lived there as a hostage, and for an army. The old empress herself went west to Kyushu to raise the fleet and died there in 661; her son Naka no Ōe (Tenji) sent it on, and it burned at Baekgang in 663. In 667 she was laid here with her daughter. The chronicle keeps her as the empress who gave her last year to Baekje.',
-		known: 'RECORD: her death (661) and the burial of 667 with Hashihito, Ōta before it (Nihon Shoki). READING: the 2009–10 excavations found the twin chamber and Ōta’s tomb beside it, so most now take the naming as near certain, though the Imperial Household names another tomb.',
+		summary: { en: 'Five round mounds in a pine wood, where the first king of Silla was buried in five pieces.', ko: '소나무 숲의 둥근 무덤 다섯. 신라 첫 임금이 다섯 토막으로 묻혔다.' },
+		look: 'Five round earth mounds in a grove of old pines at Gyeongju, the tallest about 10 m high and the smallest under 2 m. They stand in no line, the largest nearest the road. A shrine to the founder, Sungdeokjeon, stands just outside, and a stele names the place. The tombs have never been dug. Drawn here with the serpent that tradition gives them.',
+		story: 'Hyukgose ruled sixty-one years, then rose into the sky. Seven days later his body fell to earth in five pieces, and his queen Alyoung died with him. The people meant to bury them in one grave, but a great serpent drove them away, and the pieces had to be buried apart, so the grave is five graves, the Five Tombs, also called the Serpent Tomb (蛇陵). It is the founding story of Silla’s blood. In the Sagi the kings after him kept rites for him, and the first lines of the Silla line are in this ground.',
+		known: 'LEGEND: the egg, the sky, the five parts and the serpent (Samguk Sagi, Samguk Yusa). RECORD: the five tombs stand where the histories place them and are called the Serpent Tomb (Sareung) from the first; the Sungdeokjeon shrine was built in 1429. READING: which mound is whose; the Sagi does not say. The serpent on the model is our drawing, larger than life.',
 		events: [
-			{ year: 655, label: 'Kōgyoku takes the throne again as Saimei.' },
-			{ year: 661, label: 'She dies at Asakura as the fleet gathers for Baekje.' },
-			{ year: 663, label: 'The fleet is destroyed at Baekgang.' },
-			{ year: 667, label: 'She is buried with her daughter Hashihito.' },
-			{ year: 2010, label: 'Excavation finds the twin chamber and Ōta’s tomb.' }
+			{ year: 4, label: 'Hyukgose, after sixty-one years, rises; his body falls in five pieces and is buried in five tombs.' },
+			{ year: 1429, label: 'The shrine Sungdeokjeon is built beside the tombs.' },
+			{ year: 1969, label: 'Named Historic Site No. 172.' },
+			{ year: 2000, label: 'The Gyeongju Historic Areas, with Daereungwon, are listed as World Heritage.' }
 		]
 	},
-	dannozuka: {
-		lies: { en: 'King Jomei', ko: '조메이 천황' },
-		buried: [{ en: 'King Jomei', ko: '조메이 천황', id: 'jomei', sure: 'reading', note: 'Reigned 629–641; husband of Saimei and father of Tenji. Moved here in 643.' }],
-		summary: { en: 'The first of Yamato’s octagonal royal tombs, at Oshisaka.', ko: '오시사카의 야마토 최초의 팔각 왕릉.' },
-		look: 'An eight-sided mound about 42 m across on a broad square terrace cut into the hillside at Oshisaka, east of Asuka, its terraces faced with slabs of stone.',
-		story: 'The octagon was the shape of the royal house alone, and it began with Jomei, as the Yamato kings set themselves above the great families. He sent the first envoys to Tang in 630, and his sons Naka no Ōe and Ōama became the emperors Tenji and Tenmu.',
-		known: 'RECORD: his death (641) and move to Oshisaka (643) (Nihon Shoki). READING: the naming; shape and date fit. The terrace’s measure is approximate.',
-		events: [
-			{ year: 630, label: 'Jomei sends the first envoys to Tang.' },
-			{ year: 641, label: 'He dies.' },
-			{ year: 643, label: 'He is moved to the tomb at Oshisaka.' }
-		]
-	},
-	yamashinaryo: {
-		lies: { en: 'The Eastern Prince (Tenji)', ko: '덴지 천황' },
-		buried: [{ en: 'Emperor Tenji (Naka no Ōe)', ko: '덴지 천황 (나카노오에)', id: 'tenji', sure: 'reading', note: 'Struck down the Soga in 645, sent the fleet to Baekgang in 663, ruled as emperor 668–672.' }],
-		summary: { en: 'The octagonal tomb at Yamashina of the prince who sent the fleet to Baekgang.', ko: '백강에 함대를 보낸 왕자의 야마시나 팔각릉.' },
-		look: 'An octagonal mound about 42 m across in two terraces, on a square terrace 70 m wide, in the woods of Yamashina east of Kyoto, its foot faced with stone.',
-		story: 'As Prince Naka no Ōe he cut down Soga no Iruka at court in 645 and began the Taika reforms. He sent the fleet to save Baekje and lost it at Baekgang in 663; then, fearing a Tang and Silla invasion, he built Korean-style mountain forts with Baekje’s refugee engineers across western Japan, and moved the court to Ōmi. The chronicle names him the Eastern Prince, Baekje’s last ally.',
-		known: 'RECORD: his death (672) and the work on the Yamashina tomb in 699 (Nihon Shoki). READING: one of the few imperial namings that most scholars accept. Never dug.',
-		events: [
-			{ year: 645, label: 'Naka no Ōe strikes down the Soga.' },
-			{ year: 663, label: 'His fleet is destroyed at Baekgang.' },
-			{ year: 668, label: 'He takes the throne as Tenji.' },
-			{ year: 672, label: 'He dies.' },
-			{ year: 699, label: 'Work on the Yamashina tomb is recorded.' }
-		]
-	},
-	zhaoling: {
-		lies: { en: 'The Second Emperor (Taizong)', ko: '당 태종' },
+	michuneung: {
+		ident: 'speculation',
+		lies: { en: 'King Michu (13th)', ko: '미추왕 (13대)' },
 		buried: [
-			{ en: 'Emperor Taizong (Li Shimin)', ko: '당 태종 (이세민)', id: 'taizong', sure: 'record', note: 'Reigned 626–649; invaded Goguryeo in 645 and was turned back at Ansi fortress.' },
-			{ en: 'Empress Zhangsun', ko: '장손황후', sure: 'record', note: 'Buried here first, in 636.' }
+			{ en: 'King Michu', ko: '미추 이사금', id: 'michu', sure: 'reading', note: 'The first Kim king, 262–284. The Sagi buries him at the Great Tomb (大陵).' }
 		],
-		summary: { en: 'A whole mountain made the tomb of the emperor who failed at Ansi.', ko: '안시성에서 물러난 황제의 무덤이 된 산 하나.' },
-		look: 'Mount Jiuzong, a peak of about 1,190 m north-west of Chang’an, with the burial chamber cut deep into it. Round it lie some 190 satellite tombs of princes, ministers and generals. On the north side, at the sacrificial altar, stood the fourteen stone statues of the rulers who had submitted to Tang and the six stone reliefs of Taizong’s war horses.',
-		story: 'Taizong was the greatest emperor of the Tang, the conqueror of the Turks, and in 645 he led his armies against Goguryeo himself. He took Liaodong and other forts, but Ansi held for three months and the winter drove him back; he never forgot it, and he died in 649 planning another war. Mountain tombs were his idea: a peak needs no heaping of earth, and costs the people less. The chronicle keeps him as the giant whom Goguryeo stopped.',
-		known: 'RECORD: the tomb and its burials (Old and New Books of Tang). The six steeds are in Xi’an, two in the Penn Museum in Philadelphia. The tomb has not been opened.',
+		summary: { en: 'The mound that Daereungwon is named for: the tomb of the first Kim king, and of a bamboo-leaf army.', ko: '대릉원의 이름이 된 무덤. 첫 김씨 임금과 죽엽군의 무덤.' },
+		look: 'A round mound some 40 m across and about 10 m high among the great tombs of Daereungwon in Gyeongju, planted with pines. It has been tended as a king’s tomb for centuries, and the Joseon records name it Michu’s.',
+		story: 'Michu was the first of the Kim line to sit the throne, and the Kims have held it ever since. In the Samguk Yusa, when his enemies came, an army of men with bamboo leaves in their ears came out of his tomb and drove them off. So it is also the Bamboo-Leaf Tomb: the dead king still fights for his own. And long after, in 779, Kim Yushin’s spirit rode into the same tomb, in armour, to say that his children had been wronged; Michu answered him with comfort. That is what a tomb means in this land: the fathers hear.',
+		known: 'RECORD: Michu’s death in 284 and his burial at the Great Tomb (Samguk Sagi). READING: that this mound is it; the name Daereungwon (“Great Tomb Park”) points to it but nothing inside is inscribed. LEGEND: the bamboo-leaf army and the spirit of Yushin (Samguk Yusa).',
 		events: [
-			{ year: 636, label: 'Empress Zhangsun is buried in the mountain.' },
-			{ year: 645, label: 'Taizong invades Goguryeo and is turned back at Ansi.' },
-			{ year: 649, label: 'He dies and is buried at Zhaoling.' }
+			{ year: 284, label: 'Michu dies; buried at the Great Tomb.' },
+			{ year: 779, label: 'Legend: Kim Yushin’s spirit rides into the tomb to complain, and Michu consoles him.' },
+			{ year: 2000, label: 'Listed with the Gyeongju Historic Areas.' }
 		]
 	},
-	qianling: {
-		lies: { en: 'The Third Emperor and Wu Zetian', ko: '당 고종과 측천무후' },
+	noseori: {
+		ident: 'unknown',
+		lies: { en: 'Silla kings or queens (unknown)', ko: '신라의 왕족 (미상)' },
 		buried: [
-			{ en: 'Emperor Gaozong (Li Zhi)', ko: '당 고종 (이치)', id: 'gaozong', sure: 'record', note: 'Reigned 649–683; Baekje fell to his armies in 660 and Goguryeo in 668.' },
-			{ en: 'Wu Zetian', ko: '측천무후', id: 'wuzetian', sure: 'record', note: 'His empress, then emperor of her own Zhou (690–705); buried beside him in 706.' }
+			{ en: 'A king or queen of Silla', ko: '신라의 한 왕족', sure: 'unknown', note: 'The sword in the Gold Crown Tomb names an “Isaji, king” that no chronicle knows.' }
 		],
-		summary: { en: 'The mountain tomb of the emperor who ended Baekje and Goguryeo, and of Wu Zetian.', ko: '백제와 고구려를 멸한 황제와 측천무후의 산릉.' },
-		look: 'Mount Liang, north-west of Chang’an, has three peaks: the high north peak is the tomb, and the two lower southern peaks, each crowned with a watchtower, stand like a gate. Between them a spirit road a kilometre long climbs to the tomb, lined with stone pillars, winged horses, ostriches, horses with grooms and generals, and near the top the sixty-one headless statues of foreign envoys and the two great steles, one of them, Wu Zetian’s, left blank.',
-		story: 'Under Gaozong, Tang and Silla took Sabi in 660 and Pyongyang in 668, and Tang set up its protectorates over the conquered lands, until Silla drove it out. Wu Zetian, who rose from Taizong’s concubine to Gaozong’s empress and at last to emperor in her own name, ruled through most of those years. The envoys’ statues are said to include rulers and princes of the peoples Tang conquered. The chronicle sees the end of the Three Kingdoms decided in this couple’s court.',
-		known: 'RECORD: the burials (684, 706) and the spirit road. The envoys’ heads are lost; who each statue was is read from the worn names on their backs. The tomb has never been opened.',
+		summary: { en: 'Gold-crown tombs north of Daereungwon; the Phoenix Tomb is named for Sweden.', ko: '대릉원 북쪽의 금관 고분. 서봉총은 스웨덴에서 이름을 얻었다.' },
+		look: 'Great round mounds of river stones under earth, built over a wooden chamber and coffin with no door, so that no robber could get in. The Gold Crown Tomb held a gold crown of three tree-shaped uprights and two antler-like ones, a gold belt hung with ornaments, gold rings, and a sword. The Phoenix Tomb’s crown bore a phoenix. The mounds are shown with the smaller one at the corner of the group.',
+		story: 'This is the world that made Silla’s kings: gold and antlers and trees, the dead dressed as a shaman-king for the road. Nearby lay the Ho-u Tomb, whose bronze bowl is inscribed with the name of Goguryeo’s Great King (乙卯年, 415). Silla was a small kingdom in the great king’s shadow, and it kept his bowl in the grave of its own noble.',
+		known: 'RECORD: the tombs and the finds, dug in 1921 and 1926; the sword inscription “尒斯智王”, read in 2013; the Ho-u bowl of 415. UNKNOWN: who lies here. Isaji is not in the Samguk Sagi. The mound layout is drawn.',
 		events: [
-			{ year: 660, label: 'Gaozong’s fleet and Silla take Sabi.' },
-			{ year: 668, label: 'Pyongyang falls.' },
-			{ year: 683, label: 'Gaozong dies.' },
-			{ year: 684, label: 'He is buried at Qianling.' },
-			{ year: 706, label: 'Wu Zetian is buried beside him.' }
+			{ year: 450, label: 'Raised, by the usual date, in the 5th century.' },
+			{ year: 1921, label: 'The Gold Crown Tomb is found by accident and dug.' },
+			{ year: 1926, label: 'The Phoenix Tomb is dug with the Swedish crown prince watching.' },
+			{ year: 2013, label: 'The sword in the Gold Crown Tomb is found to be marked “Isaji, king”.' }
+		]
+	},
+	heohwangokneung: {
+		ident: 'legend',
+		lies: { en: 'Queen Hu, the princess from Ayuta', ko: '허황후, 아유타의 공주' },
+		buried: [
+			{ en: 'Queen Hu (Heo Hwang-ok)', ko: '허황후', id: 'heohwangok', sure: 'legend', note: 'The princess who crossed the sea in 48; the Gimhae Heo and Kim clans both claim her.' }
+		],
+		summary: { en: 'A round mound in a walled precinct in Gimhae, for the princess who crossed the sea.', ko: '김해의 담 두른 둥근 무덤. 바다를 건너온 공주의 무덤.' },
+		look: 'A round earth mound about 24 m across in a walled precinct on Gusa Hill, with a stone table in front, a Joseon stele, and old pines. Beside it stands the small, rough stone pagoda that tradition says she brought on her ship (the Pasa Stone Pagoda), its stone of a kind not found round Gimhae.',
+		story: 'She sailed from a far country in a ship with red sails and red flags, with her brother, her retinue and a stone to still the waves, and the king went down to the shore to meet her. She died in 189, ten years before Suro. To this day millions of Koreans, the Kim and Heo clans of Gimhae, trace themselves to the two of them. That is why Silla’s kings, who count Suro among their ancestors, kept his rites. Her tomb is the other half of the founder’s.',
+		known: 'LEGEND: the voyage, the pagoda and her dates (Samguk Yusa, Garakguk-gi). RECORD: the precinct, rebuilt under Joseon; the mound has not been dug. LEGEND: that the pagoda’s stone came across the sea with her; the stone is said to be foreign, and where it came from is not settled.',
+		events: [
+			{ year: 48, label: 'Legend: the princess lands on the Gaya coast.' },
+			{ year: 189, label: 'Legend: Queen Hu dies at 157 and is buried.' },
+			{ year: 1580, label: 'The royal tombs of Gimhae are cleared and rebuilt under Joseon.' }
+		]
+	},
+	songhakdong: {
+		ident: 'unknown',
+		lies: { en: 'The kings of Sogaya (unknown)', ko: '소가야의 왕들 (미상)' },
+		buried: [
+			{ en: 'The kings of Sogaya', ko: '소가야의 왕들', sure: 'unknown' }
+		],
+		summary: { en: 'The keyhole-shaped king’s mound of Sogaya on the south coast.', ko: '남해안 소가야의 장고형 왕릉.' },
+		look: 'A ridge of round mounds above the Goseong plain, with Tomb No. 1 a long keyhole mound about 66 m, made by joining several graves into one. The earliest graves are in stone-lined pits, the later ones in stone chambers, with pottery, iron arms and gold-plated fittings.',
+		story: 'Sogaya, Little Gaya, was a sea-trading kingdom with ties to Baekje, Silla, Daegaya and the islands. Its king chose the keyhole, a shape found on the Yeongsan in the south-west and across the water, and a rare one among the Gaya.',
+		known: 'RECORD: the tombs and the keyhole shape, dug since the 1990s; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: who lies in them. The shape and length are drawn from the survey; the measure is approximate.',
+		events: [
+			{ year: 450, label: 'Raised, by the usual date, for the lords of Sogaya.' },
+			{ year: 2023, label: 'Listed as World Heritage with the Gaya Tumuli.' }
+		]
+	},
+	gyodong: {
+		ident: 'unknown',
+		lies: { en: 'The lords of Bihwa Gaya (unknown)', ko: '비화가야의 군장들 (미상)' },
+		buried: [
+			{ en: 'The lords of Bihwa Gaya', ko: '비화가야의 군장들', sure: 'unknown' }
+		],
+		summary: { en: 'A long hill of round mounds at Changnyeong, over the lords of Bihwa Gaya.', ko: '창녕의 둥근 무덤 언덕, 비화가야의 군장들.' },
+		look: 'A hill of round mounds in two clusters, Gyo-dong and Songhyeon-dong, the larger ones near the crest. The richest graves held gilt-bronze crowns and horse gear, and some had other dead laid beside the lord.',
+		story: 'Bihwa was a quiet kingdom between Daegaya and Silla, so close to Silla that its crowns are Silla’s in all but name. When Silla swallowed it, the old burial ground became Silla’s too, and its richest tombs stop.',
+		known: 'RECORD: the tombs, dug since 1917; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: whose they are. The mound layout is drawn.',
+		events: [
+			{ year: 400, label: 'The ridge begins to be used for the lords of Bihwa.' },
+			{ year: 2023, label: 'Listed as World Heritage with the Gaya Tumuli.' }
+		]
+	},
+	okjeon: {
+		ident: 'unknown',
+		lies: { en: 'The lords of Dara (unknown)', ko: '다라국의 군장들 (미상)' },
+		buried: [
+			{ en: 'The lords of Dara', ko: '다라국의 군장들', sure: 'unknown' }
+		],
+		summary: { en: 'Great round mounds at Hapcheon, over the lords of Dara, a Gaya state on the upper Hwang River.', ko: '합천의 큰 둥근 무덤, 다라국의 군장들.' },
+		look: 'Round mounds on a hill above the river at Hapcheon, over stone chambers entered from above. Mound M3, the largest, held goods of Daegaya, Baekje and Silla together.',
+		story: 'Dara lay where the three powers met, and the dead show it: the lord who lies here was buried with the goods of all the kingdoms round him. It was a small king’s way of being at peace with everyone, until it was not.',
+		known: 'RECORD: the tombs and the finds, dug since 1985; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: who lies here. The site’s place on the map is approximate and the mounds are drawn.',
+		events: [
+			{ year: 450, label: 'Raised, by the usual date, for the lords of Dara.' },
+			{ year: 2023, label: 'Listed as World Heritage with the Gaya Tumuli.' }
 		]
 	}
 };

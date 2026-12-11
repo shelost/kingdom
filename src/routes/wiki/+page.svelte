@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import ModelThumb from '$lib/components/ModelThumb.svelte';
+	import { IDENT, tombPlaque } from '$lib/tombs';
 	import { modelsOf } from '$lib/hallModels';
 	import { page } from '$app/state';
 	import { pushState, replaceState, afterNavigate } from '$app/navigation';
@@ -1375,6 +1376,9 @@
 							{@const isFaceCard =
 								cardKind === 'character' || cardKind === 'god' || cardKind === 'clan'}
 							{@const thumbRatio = wikiThumbRatio(p)}
+							{@const tomb = p.tags?.includes('tomb') ? tombPlaque(p.id) : null}
+							{@const tombOwner = tomb?.id ? byId.get(tomb.id) : undefined}
+							{@const tombN = tomb ? (tomb.n ?? (tombOwner ? regnalOf(tombOwner) : undefined)) : undefined}
 							{@const ownerPeople =
 								cardKind === 'animal' || p.entity === 'sword' ? ownersOf(p.id) : []}
 							{@const born = birthNameOf(p)}
@@ -1422,6 +1426,7 @@
 								class:owned={ownerPeople.length > 0}
 								class:org-hung={hasOrgPreview || !!p.crest}
 								class:event-li={cardKind === 'event'}
+								class:tomb-li={!!tomb}
 							>
 								{#if cardKind === 'god' && godView === 'cards' && godCardOf(p)}
 									{@const gc = godCardOf(p)!}
@@ -1614,6 +1619,7 @@
 										isClanCard}
 									class:card-org={isOrgCard || isGroupCard || (cardKind === 'people' && !!roster.length && !showcaseArt)}
 									class:card-dense={compressed}
+									class:card-tomb={!!tomb}
 									class:card-monarch-lead={monarchLead}
 									class:card-present={compressed && storyPresent}
 									class:card-flashback={compressed && !storyPresent}
@@ -1648,6 +1654,16 @@
 											title={regnalLabel}
 											aria-label={regnalLabel}
 										><span class="regnal-n">{regnal}</span></span>
+									{:else if compressed && tombN != null}
+										<span
+											class={['regnal-chip', { wide: tombN >= 10 }]}
+											data-frame={frame}
+											style:--nation={nation}
+											style:--nudge-x={digitNudge.x}
+											style:--nudge-y={digitNudge.y}
+											title={koMode ? `제${tombN}대` : `${tombN}${ordinalSuffix(tombN)} sovereign`}
+											aria-label={koMode ? `제${tombN}대` : `${tombN}${ordinalSuffix(tombN)} sovereign`}
+										><span class="regnal-n">{tombN}</span></span>
 									{:else if compressed && p.hojokOrder != null}
 										<span
 											class={['regnal-chip', { wide: p.hojokOrder >= 10 }]}
@@ -1826,6 +1842,12 @@
 											{#if compressed && cardKind === 'character' && !koMode && p.epithet}
 												<span class="card-epithet" style:--nation={nation}>{p.epithet}</span>
 											{/if}
+										{/if}
+										{#if tomb}
+											<span class="tomb-plaque">
+												<span class="tomb-ident" data-ident={tomb.ident} style:--ident={IDENT[tomb.ident].color} title={IDENT[tomb.ident].hint}>{koMode ? IDENT[tomb.ident].ko : IDENT[tomb.ident].en}</span>
+												<span class="tomb-who">{koMode ? tomb.whoKo : tomb.who}{#if tomb.more} <em>+{tomb.more}</em>{/if}</span>
+											</span>
 										{/if}
 										{#if cardKind === 'people'}
 											{#if !koMode && p.epithet && !monarchLead}
@@ -2535,6 +2557,10 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.65rem;
 		}
+		& li.tomb-li {
+			/* a tomb is a landscape: its card takes two columns so the mound, the pines and the plaque have room */
+			grid-column: span 2;
+		}
 		&.culture-thumbs {
 			/* Culture tiles are portrait models and objects: a row of five or six, not three giants. */
 			grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -2591,6 +2617,40 @@
 				);
 				color: var(--overlay-ink);
 				pointer-events: none;
+			}
+			& .tomb-plaque {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.3rem 0.45rem;
+				margin-top: 0.2rem;
+			}
+			& .tomb-ident {
+				padding: 0.08rem 0.42rem;
+				border-radius: 999px;
+				background: var(--ident);
+				color: #fff;
+				font-size: 0.62rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				line-height: 1.5;
+			}
+			& .tomb-ident[data-ident='unknown'] {
+				background: transparent;
+				box-shadow: inset 0 0 0 1px var(--ident);
+				color: var(--overlay-ink);
+			}
+			& .tomb-who {
+				font-family: var(--serif);
+				font-size: 0.82rem;
+				font-weight: 600;
+				line-height: 1.25;
+				color: var(--overlay-ink);
+				& em {
+					font-style: normal;
+					opacity: 0.7;
+				}
 			}
 			& .regnal-chip, & .domain-chip {
 				/* Seat / domain mark: solid kingdom polygon, white digit, shape per kingdom. */

@@ -3,7 +3,7 @@
  * the tombs"). Each stands as a small model of its own kind of tomb, the way the forts stand as castles:
  * Goguryeo's stepped stone pyramids, the square and round earth mounds over painted chambers, Silla's
  * great round and double mounds, the late Silla kerbs of zodiac stones, Gaya's ridges of mounds, the
- * keyhole tombs of the Yeongsan and of Yamato, Baekje's brick vault, the dolmens, and Munmu's rock in
+ * keyhole tombs of the Yeongsan, Baekje's brick vault, the dolmens, and Munmu's rock in
  * the sea.
  *
  * Measures are metres from the surveys (the note says where they disagree). The map draws each tomb far
@@ -12,8 +12,8 @@
  * whose it is, or its exact measure, is a reading), `story` (legend).
  */
 import type { Person } from '$lib/people';
-import { TOMB_TEXT, type Buried } from '$lib/tombText';
-export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'yamato' | 'gojoseon' | 'tang';
+import { TOMB_TEXT, type Buried, type TombIdent } from '$lib/tombText';
+export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'gojoseon';
 
 /** A mound's place in a group, in metres from the group's middle (+x east, +z south), with its diameter and height. */
 export type Mound = [x: number, z: number, d: number, h: number];
@@ -21,24 +21,18 @@ export type Mound = [x: number, z: number, d: number, h: number];
 export type TombShape =
 	/** Stepped stone pyramid (계단식 돌무지무덤): square tiers of dressed or rough stone. */
 	| { kind: 'stepped'; side: number; h: number; tiers: number; stone: 'dressed' | 'rubble'; buttress?: boolean; chamber?: boolean; stele?: [x: number, z: number]; companion?: [x: number, z: number] }
-	/** A truncated square earth mound (방대형 봉토), over a stone chamber; `kerb` a dressed stone foot. */
-	| { kind: 'square'; side: number; h: number; top: number; kerb?: boolean }
-	/** Round earth mounds, one or a group. `kerb`: the stone foot; `rail` a stone railing; `stele` a turtle-borne stele in front; `door` the opened passage. */
-	| { kind: 'round'; mounds: Mound[]; kerb?: 'natural' | 'zodiac' | 'two-tier'; rail?: boolean; stele?: [x: number, z: number]; door?: 'brick'; wall?: number; ridge?: boolean }
+	/** A truncated square earth mound (방대형 봉토), over a stone chamber; `kerb` a dressed stone foot; `passage` the stone-lined way to the door; `mural` the painted chamber's glow at the door. */
+	| { kind: 'square'; side: number; h: number; top: number; kerb?: boolean; passage?: boolean; mural?: boolean }
+	/** Round earth mounds, one or a group. `kerb`: the stone foot; `rail` a stone railing; `stele` a turtle-borne stele in front; `door` the opened passage; `trees` a ring of pines; `serpent` the great snake of the Five Tombs; `table` the stone offering table and lantern of a kept tomb. */
+	| { kind: 'round'; mounds: Mound[]; kerb?: 'natural' | 'zodiac' | 'two-tier'; rail?: boolean; stele?: [x: number, z: number]; door?: 'brick'; wall?: number; ridge?: boolean; trees?: number; serpent?: boolean; table?: boolean }
 	/** Two round mounds joined back to back (표형분, the gourd), north and south. */
 	| { kind: 'gourd'; length: number; width: number; h: number; others?: Mound[] }
 	/** Keyhole (전방후원형): a round mound behind, a square front, terraced; `moats` rings of water. */
 	| { kind: 'keyhole'; length: number; d: number; front: number; h: number; tiers: number; moats: number }
-	/** A great stone chamber laid bare (Ishibutai), its earth long gone. */
-	| { kind: 'chamber'; side: number }
 	/** Dolmens: `table` (northern, four walls under a cap) or `board` (southern, a cap on low stones), `n` of them. */
 	| { kind: 'dolmen'; style: 'table' | 'board'; n: number; spread: number }
 	/** Munmu's rock in the East Sea: a ring of rocks round a pool cut in a cross, a slab under the water. */
-	| { kind: 'searock'; d: number }
-	/** Octagonal (팔각분), Yamato's royal shape of the 7th century: `tiers` of eight sides, `across` flat to flat, on a square `base` if any; `stone` a facing of cut tuff. */
-	| { kind: 'octagon'; across: number; h: number; tiers: number; base?: number; stone?: boolean }
-	/** A mountain made the tomb (因山爲陵), as Tang buried its emperors: the peak, a spirit road of stone figures (`road` pairs, to the south or north), `que` the twin hills at its gate. */
-	| { kind: 'peak'; d: number; h: number; road: number; north?: boolean; que?: boolean };
+	| { kind: 'searock'; d: number };
 
 export type Tomb = {
 	id: string;
@@ -138,6 +132,48 @@ export const TOMBS: Tomb[] = [
 		note: 'The greatest of the three Gangseo tombs: a round earth mound 51.6 m across and 8.9 m high (the Small Tomb beside it 40.9 m), over a granite chamber where the Four Guardians (the Blue Dragon, White Tiger, Red Bird and the Black Warrior) are painted on the walls. RECORD: the tombs and the paintings, late 6th or early 7th century. Whose they are (King Pyeongwon or Yeongyang have been named) is unknown.'
 	},
 	{
+		id: 'cheonchugchong',
+		en: 'Cheonchu Tomb',
+		ko: '천추총',
+		hanja: '千秋塚',
+		lon: 126.184,
+		lat: 41.142,
+		from: 390,
+		side: 'goguryeo',
+		sure: 'approx',
+		rank: 2,
+		shape: { kind: 'stepped', side: 60, h: 11, tiers: 5, stone: 'rubble', buttress: true },
+		note: 'A ruined stepped pyramid of rough stone near the Great King’s Tomb in Gungnae, some 60 m a side, slumped to about 11 m. Roof tiles from it carry “A thousand autumns, ten thousand years, firm for ever” (千秋萬歲永固). RECORD: the tomb and the tiles. UNKNOWN: whose it is (a king of the late 4th or early 5th century). The measures are approximate.'
+	},
+	{
+		id: 'muyongchong',
+		en: 'Dancing Tomb',
+		ko: '무용총',
+		hanja: '舞踊塚',
+		lon: 126.1633,
+		lat: 41.1678,
+		from: 430,
+		side: 'goguryeo',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'square', side: 20, h: 5, top: 0.45, passage: true, mural: true },
+		note: 'A square earth mound at Yushan over a two-room stone chamber, 5th century. Its walls show a row of dancers and singers in short jackets, a mounted hunt of tigers and deer, and a feast. RECORD: the tomb and its paintings (World Heritage 2004). UNKNOWN: who lies there; a noble of the court at Gungnae. The measures are approximate.'
+	},
+	{
+		id: 'gakjeochong',
+		en: 'Wrestling Tomb',
+		ko: '각저총',
+		hanja: '角抵塚',
+		lon: 126.17,
+		lat: 41.1665,
+		from: 430,
+		side: 'goguryeo',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'square', side: 24, h: 5.5, top: 0.4, passage: true, mural: true },
+		note: 'A square earth mound at Yushan beside the Dancing Tomb. Its chamber shows two bare-armed men wrestling under a gnarled tree, an old man watching with a staff, a bear and a crane: the oldest picture of Korean wrestling (ssireum). RECORD: the tomb and the painting (World Heritage 2004). UNKNOWN: who lies there. The measures are approximate.'
+	},
+	{
 		id: 'anak3',
 		en: 'Anak Tomb No. 3',
 		ko: '안악 3호분',
@@ -165,6 +201,53 @@ export const TOMBS: Tomb[] = [
 		rank: 1,
 		shape: { kind: 'stepped', side: 50.8, h: 4.5, tiers: 3, stone: 'rubble' },
 		note: 'A stepped stone pyramid in the Goguryeo manner, 50.8 × 48.4 m, three steps left of more, in Seoul by Wiryeseong: the founders of Baekje came out of Goguryeo and buried their kings as Goguryeo did. RECORD: the tomb (4th–5th century). A READING: that it is King Geunchogo’s (d. 375).'
+	},
+	{
+		id: 'oneung',
+		en: 'Oneung: the Five Tombs of Hyukgose',
+		ko: '오릉',
+		hanja: '五陵',
+		aliases: ['Five Tombs', 'Five Royal Tombs', 'Oreung', 'Sareung', 'Serpent Tomb', '사릉', '蛇陵', 'Hyeokgeose'],
+		lon: 129.2105,
+		lat: 35.8265,
+		from: 4,
+		side: 'silla',
+		sure: 'story',
+		rank: 1,
+		who: 'hyukgose',
+		shape: { kind: 'round', mounds: [[0, 0, 40, 9], [-36, -12, 32, 7], [34, -22, 28, 6.5], [-14, 36, 24, 3.5], [28, 30, 14, 2]], trees: 30, serpent: true, wall: 110 },
+		note: 'Five round mounds in a pine wood at Gyeongju, the tallest about 10 m, the smallest under 2 m. LEGEND (Samguk Sagi, Samguk Yusa): after King Hyukgose rose into the sky his body fell to earth in five pieces; the people meant to bury them as one, but a great serpent drove them off, so the five parts lie in five tombs, and the place is also called the Serpent Tomb (蛇陵). Tradition gives the mounds to Hyukgose, his queen Alyoung, and the next kings Namhae, Yuri and Pasa. RECORD: the tombs stand as the Sagi places them, never dug. INVENTION: the serpent drawn here, larger than life.'
+	},
+	{
+		id: 'michuneung',
+		en: 'Tomb of King Michu',
+		ko: '미추왕릉',
+		hanja: '味鄒王陵',
+		aliases: ['Daereung', 'Jukjangneung', 'Michu'],
+		lon: 129.2098,
+		lat: 35.8372,
+		from: 284,
+		side: 'silla',
+		sure: 'approx',
+		rank: 2,
+		who: 'michu',
+		shape: { kind: 'round', mounds: [[0, 0, 40, 9.5]], trees: 9 },
+		note: 'A round mound among the great tombs of Daereungwon, which takes its name from it: the Sagi says Michu, the first Kim king, lay at “the Great Tomb” (大陵). RECORD: his death (284) and burial. READING: that this mound is his. LEGEND (Samguk Yusa): an army with bamboo leaves in their ears came out of it to help Silla, so it is also the Bamboo-Leaf Tomb; and in 779 Kim Yushin’s spirit rode into it to complain, and Michu consoled him.'
+	},
+	{
+		id: 'noseori',
+		en: 'Noseo-ri Crown Tombs',
+		ko: '노서리 고분군',
+		hanja: '路西里古墳群',
+		aliases: ['Geumgwanchong', 'Seobongchong', '금관총', '서봉총', 'Gold Crown Tomb', 'Hou-chong'],
+		lon: 129.2157,
+		lat: 35.8436,
+		from: 450,
+		side: 'silla',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'round', mounds: [[0, 0, 44, 11], [-52, 14, 36, 8.5], [40, 26, 24, 5]] },
+		note: 'Great round mounds north of Daereungwon: the Gold Crown Tomb (Geumgwanchong, 1921) and the Phoenix Tomb (Seobongchong, 1926), each with a stepped gold crown, a belt of pendants and gold rings. The Phoenix Tomb is named for Sweden: its dig was joined by the Swedish crown prince, and 瑞典 (Sweden) with 鳳 (phoenix, from the bird on the crown) gave 瑞鳳. RECORD: the tombs and the finds. UNKNOWN: who lies there (a sword from the Gold Crown Tomb is marked “Isaji, king”, a name no history gives). The mound layout is drawn.'
 	},
 	{
 		id: 'muryeongneung',
@@ -366,6 +449,51 @@ export const TOMBS: Tomb[] = [
 		note: 'The low hill in Gimhae where Geumgwan Gaya buried its kings from the 2nd to the 5th century, in wooden chambers with iron ingots laid as a floor, horse gear and northern bronze cauldrons. The mounds are low; the wealth was underground. RECORD: dug since 1990.'
 	},
 	{
+		id: 'songhakdong',
+		en: 'Songhak-dong Tombs (Sogaya)',
+		ko: '송학동 고분군',
+		hanja: '松鶴洞古墳群',
+		aliases: ['Goseong Gaya', 'Sogaya', 'Songhak-dong No. 1'],
+		lon: 128.3346,
+		lat: 34.9714,
+		from: 450,
+		side: 'gaya',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'keyhole', length: 66, d: 40, front: 24, h: 8, tiers: 1, moats: 0 },
+		note: 'On the ridge above Goseong on the south coast, the kings of Sogaya (Little Gaya) lay in round mounds, and No. 1 is a keyhole mound some 66 m long, joined in a single mound from several graves: the Gaya answer to the keyholes of the Yeongsan. RECORD: dug since 1990s; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: the kings’ names. The shape is drawn from the survey, the measure approximate.'
+	},
+	{
+		id: 'gyodong',
+		en: 'Gyo-dong and Songhyeon-dong Tombs (Bihwa Gaya)',
+		ko: '교동·송현동 고분군',
+		hanja: '校洞·宋峴洞古墳群',
+		aliases: ['Changnyeong', 'Bihwa Gaya', 'Bihwa', '비화가야', '창녕'],
+		lon: 128.4953,
+		lat: 35.5413,
+		from: 400,
+		side: 'gaya',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'round', mounds: ridge(9, 240, 34, 11, 0.14), ridge: true },
+		note: 'A long hill of round mounds at Changnyeong, the burial ground of Bihwa Gaya, one of the larger Gaya states east of the Nakdong. The richest graves held gilt-bronze crowns and horse gear, with the dead of lesser rank laid beside them. RECORD: dug since 1917; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: who lay there. The number and spacing of the mounds are drawn.'
+	},
+	{
+		id: 'okjeon',
+		en: 'Okjeon Tombs (Dara)',
+		ko: '옥전 고분군',
+		hanja: '玉田古墳群',
+		aliases: ['Hapcheon', 'Dara', '다라국', '합천'],
+		lon: 128.2,
+		lat: 35.52,
+		from: 450,
+		side: 'gaya',
+		sure: 'record',
+		rank: 2,
+		shape: { kind: 'round', mounds: ridge(7, 170, 32, 17, 0.1), ridge: true },
+		note: 'Large round mounds on a hill at Hapcheon, over stone chambers entered from above: the lords of Dara, a Gaya state on the upper Hwang River. Their goods mix the three worlds round them, Daegaya’s pottery, Baekje’s sword rings and Silla’s fittings. RECORD: dug since 1985; World Heritage 2023 with the Gaya Tumuli. UNKNOWN: the lords’ names. The site’s place on this map is approximate and the mounds are drawn.'
+	},
+	{
 		id: 'suroneung',
 		en: 'Tomb of King Suro',
 		ko: '수로왕릉',
@@ -380,34 +508,21 @@ export const TOMBS: Tomb[] = [
 		shape: { kind: 'round', mounds: [[0, 0, 22, 6]], wall: 70 },
 		note: 'A round mound in a walled precinct in Gimhae. LEGEND (Samguk Yusa, Garakguk-gi): Suro, born from a golden egg on Gujibong, reigned 158 years and was buried here in 199. RECORD: the precinct as it stands was rebuilt under Joseon (1580 on); the mound has never been dug.'
 	},
-	/* ── Yamato ── */
 	{
-		id: 'daisen',
-		en: 'Daisen Kofun',
-		ko: '다이센 고분',
-		hanja: '大仙古墳',
-		lon: 135.4874,
-		lat: 34.564,
-		from: 450,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 1,
-		shape: { kind: 'keyhole', length: 486, d: 249, front: 307, h: 35, tiers: 3, moats: 3 },
-		note: 'The greatest of Japan’s keyhole tombs, 486 m long (the round part 249 m across and 35 m high, the front 307 m wide), in three terraces, inside three moats, on the plain above Naniwa. RECORD: 5th century. A READING: the Imperial Household calls it Emperor Nintoku’s, and does not let it be dug.'
-	},
-	{
-		id: 'ishibutai',
-		en: 'Ishibutai Kofun',
-		ko: '이시부타이 고분',
-		hanja: '石舞台古墳',
-		lon: 135.8263,
-		lat: 34.4666,
-		from: 626,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 1,
-		shape: { kind: 'chamber', side: 50 },
-		note: 'At Asuka: some thirty great boulders, the roof stone about 77 tonnes, a chamber 7.7 m long laid bare when its earth was stripped away; the square mound it stood in was about 50 m a side, with a stone-lined moat. RECORD: early 7th century. A READING: that it is Soga no Umako’s (d. 626), the minister who brought Baekje’s Buddhism and builders into Yamato.'
+		id: 'heohwangokneung',
+		en: 'Tomb of Queen Hu (Heo Hwang-ok)',
+		ko: '수로왕비릉',
+		hanja: '首露王妃陵',
+		aliases: ['Heo Hwang-ok', 'Queen Heo', '허황후릉', 'Pasa Stone Pagoda'],
+		lon: 128.8846,
+		lat: 35.2356,
+		from: 189,
+		side: 'gaya',
+		sure: 'story',
+		rank: 2,
+		who: 'heohwangok',
+		shape: { kind: 'round', mounds: [[0, 0, 24, 5.5]], wall: 58, table: true, trees: 8 },
+		note: 'A round mound in a walled precinct on Gusa Hill in Gimhae, the queen’s. LEGEND (Samguk Yusa, Garakguk-gi): the princess of Ayuta crossed the sea in a red-sailed ship in 48, brought a stone pagoda to calm the waves, married Suro, and died in 189 at 157, ten years before him. RECORD: the precinct, rebuilt under Joseon; a small stone pagoda stands beside it. The mound itself is unexcavated.'
 	},
 	/* ── The old age ── */
 	{
@@ -547,143 +662,6 @@ export const TOMBS: Tomb[] = [
 		who: 'gyebek',
 		shape: { kind: 'round', mounds: [[0, 0, 9, 2.6]], kerb: 'natural', stele: [0, 10] },
 		note: 'A small round mound on a hill at Sinpung-ri in Nonsan, near the field of Hwangsanbeol, rebuilt with a stone kerb in 1976 and a shrine below. RECORD: Gyebaek fell at Hwangsanbeol in 660 with his five thousand. LEGEND: the villagers kept this grave as his (the “head grave”) and it was named so in 1966; no burial has been proved. The point is approximate.'
-	},
-	{
-		id: 'beimang',
-		en: 'Beimang Hill, the exiles’ graves',
-		ko: '북망산 (망국 유민의 무덤)',
-		hanja: '北邙山',
-		aliases: ['Mangshan', 'Beimang', 'Bukmangsan', '북망산'],
-		lon: 112.4762,
-		lat: 34.7451,
-		from: 660,
-		side: 'tang',
-		sure: 'approx',
-		rank: 1,
-		shape: {
-			kind: 'round',
-			mounds: [
-				[0, 0, 16, 4.5],
-				[34, 12, 13, 3.6],
-				[-30, 16, 12, 3.2],
-				[14, -30, 13, 3.6],
-				[-14, 34, 11, 3],
-				[40, -24, 10, 2.8]
-			]
-		},
-		note: 'The low hills north of Luoyang, the great burial ground of the Han and Tang capitals. RECORD: King Euija died a captive in 660 and was buried beside the last kings of Wu and Chen (Samguk Sagi); the epitaphs of Prince Yung (d. 682), Yeon Namseng (d. 679) and Hukchi Sangji (d. 689) were dug up here in the 1920s. Where each grave lies is lost, so the mounds are drawn, not surveyed.'
-	},
-	{
-		id: 'shinagaryo',
-		en: 'Tomb of Prince Shōtoku',
-		ko: '쇼토쿠 태자묘',
-		hanja: '聖徳太子墓',
-		aliases: ['Shinaga', 'Eifuku-ji', 'Shotoku'],
-		lon: 135.6481,
-		lat: 34.5226,
-		from: 622,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 1,
-		who: 'shotoku',
-		shape: { kind: 'round', mounds: [[0, 0, 54, 7.2]], kerb: 'two-tier' },
-		note: 'A round mound about 54 m across behind the temple of Eifuku-ji at Shinaga, south-east of Osaka, its foot ringed in stone. RECORD: the Nihon Shoki says the prince was buried at Shinaga in 621/622. READING: the Imperial Household’s naming of this mound, with his mother and his consort beside him by tradition; it has never been dug.'
-	},
-	{
-		id: 'yamadatakatsuka',
-		en: 'Tomb of Empress Suiko',
-		ko: '스이코 천황릉',
-		hanja: '推古天皇陵',
-		aliases: ['Yamada Takatsuka', 'Suiko'],
-		lon: 135.6431,
-		lat: 34.5194,
-		from: 628,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 2,
-		who: 'suiko',
-		shape: { kind: 'square', side: 60, h: 10, top: 0.45 },
-		note: 'A square mound of three terraces, about 63 × 56 m, at Yamada in the same valley as Shōtoku’s. RECORD: Suiko asked to be buried with her son Takeda, and the Kojiki gives her tomb at Shinaga. READING: the Imperial Household’s naming; the square shape and the date fit, and a twin-chamber burial has been suggested from surveys. Never dug.'
-	},
-	{
-		id: 'kengoshizuka',
-		en: 'Kengoshizuka, tomb of the Eastern Empress',
-		ko: '겐고시즈카 (사이메이 천황릉)',
-		hanja: '牽牛子塚古墳',
-		aliases: ['Kengoshizuka', 'Tomb of Empress Saimei', 'Saimei'],
-		lon: 135.7766,
-		lat: 34.4618,
-		from: 667,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 2,
-		who: 'saimei',
-		shape: { kind: 'octagon', across: 22, h: 4.5, tiers: 3, stone: true },
-		note: 'An octagonal mound some 22 m across in the hills west of Asuka, its terraces faced with slabs of white tuff, over a chamber cut from one great rock and split in two by a wall. RECORD: Saimei died at Asakura in 661 while the fleet gathered for Baekje, and the Nihon Shoki says that in 667 she was buried with her daughter Hashihito, her granddaughter Ōta in a small tomb before it. READING: the excavations of 2009–10 found the twin chamber and Ōta’s tomb beside it (Koshitsuka-gomon), so most now accept the naming.'
-	},
-	{
-		id: 'dannozuka',
-		en: 'Tomb of King Jomei',
-		ko: '조메이 천황릉',
-		hanja: '舒明天皇陵',
-		aliases: ['Dannozuka', 'Oshisaka', 'Jomei'],
-		lon: 135.8846,
-		lat: 34.5329,
-		from: 643,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 2,
-		who: 'jomei',
-		shape: { kind: 'octagon', across: 42, h: 12, tiers: 3, base: 105 },
-		note: 'The first of the octagonal royal tombs: an eight-sided mound about 42 m across on a broad square terrace, at Oshisaka east of Asuka. RECORD: King Jomei, Tenji’s father, died in 641 and was moved to Oshisaka in 643 (Nihon Shoki). READING: the Imperial Household’s naming, which the shape and date support. The terrace’s measure is approximate.'
-	},
-	{
-		id: 'yamashinaryo',
-		en: 'Tomb of the Eastern Prince (Tenji)',
-		ko: '덴지 천황릉',
-		hanja: '天智天皇陵',
-		aliases: ['Yamashina', 'Tomb of Emperor Tenji', 'Tenji', 'Naka no Ōe'],
-		lon: 135.8172,
-		lat: 34.9979,
-		from: 672,
-		side: 'yamato',
-		sure: 'approx',
-		rank: 1,
-		who: 'tenji',
-		shape: { kind: 'octagon', across: 42, h: 8, tiers: 2, base: 70 },
-		note: 'An octagonal mound about 42 m across on a square terrace 70 m wide, in the woods of Yamashina east of Kyoto. RECORD: Tenji died in 672 at Ōmi; the Nihon Shoki says the tomb at Yamashina was being finished in 699. READING: one of the few imperial namings scholars broadly accept. Never dug.'
-	},
-	{
-		id: 'zhaoling',
-		en: 'Zhaoling, tomb of the Second Emperor',
-		ko: '소릉 (당 태종릉)',
-		hanja: '昭陵',
-		aliases: ['Zhaoling', 'Tomb of Taizong', 'Jiuzong', '소릉'],
-		lon: 108.5352,
-		lat: 34.6381,
-		from: 636,
-		side: 'tang',
-		sure: 'record',
-		rank: 1,
-		who: 'taizong',
-		shape: { kind: 'peak', d: 1800, h: 380, road: 7, north: true },
-		note: 'Mount Jiuzong north-west of Chang’an, the whole peak taken as the tomb, the chamber cut into it. RECORD: Taizong buried his empress here in 636 and was laid beside her in 649. On the north altar stood the fourteen stone statues of the rulers who submitted to him and the six stone reliefs of his war horses (two of them now in Philadelphia). He invaded Goguryeo in 645 and was turned back at Ansi.'
-	},
-	{
-		id: 'qianling',
-		en: 'Qianling, tomb of the Third Emperor and Wu Zetian',
-		ko: '건릉 (당 고종과 측천무후의 능)',
-		hanja: '乾陵',
-		aliases: ['Qianling', 'Tomb of Gaozong', 'Tomb of Wu Zetian', '건릉'],
-		lon: 108.2161,
-		lat: 34.5797,
-		from: 684,
-		side: 'tang',
-		sure: 'record',
-		rank: 1,
-		who: 'gaozong',
-		shape: { kind: 'peak', d: 1500, h: 300, road: 10, que: true },
-		note: 'Mount Liang north-west of Chang’an: the north peak is the tomb, and the spirit road climbs to it between the two lower southern peaks, each crowned with a watchtower. RECORD: Gaozong, under whom Baekje (660) and Goguryeo (668) fell, was buried here in 684, and Wu Zetian beside him in 706, the only tomb to hold two Tang sovereigns. Along the road stand winged horses, ostriches, generals and the sixty-one headless statues of foreign envoys; the tomb has never been opened.'
 	}
 ];
 
@@ -694,17 +672,20 @@ const KIND_EN: Record<TombShape['kind'], string> = {
 	round: 'Round earth mound',
 	gourd: 'Double round mound',
 	keyhole: 'Keyhole tomb',
-	chamber: 'Stone chamber tomb',
 	dolmen: 'Dolmens',
-	searock: 'Tomb in the sea',
-	octagon: 'Octagonal tomb',
-	peak: 'Mountain tomb'
+	searock: 'Tomb in the sea'
 };
 export const tombKind = (t: Tomb) => KIND_EN[t.shape.kind];
 export const tombWiki = (id: string) => `tomb-${id}`;
 
-const KINGDOM: Record<Tomb['side'], Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', yamato: 'yamato', gojoseon: 'other', tang: 'tang' };
-const SURE: Record<Tomb['sure'], string> = { record: 'Record', approx: 'Record, with a reading', story: 'Legend' };
+const KINGDOM: Record<Tomb['side'], Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', gojoseon: 'other' };
+/** How sure we are whose tomb it is — the four marks on a tomb's card (Heewon, 2026-12-11). */
+export const IDENT: Record<TombIdent, { en: string; ko: string; hint: string; color: string }> = {
+	confirmed: { en: 'Confirmed', ko: '확인', hint: 'A known figure, named by an inscription or by the histories with nothing against it.', color: '#2f8f5b' },
+	speculation: { en: 'Speculation', ko: '추정', hint: 'A known figure, but the naming is the scholars’ (or tradition’s) reading.', color: '#c8932b' },
+	legend: { en: 'Legend', ko: '전승', hint: 'Only the old stories say who lies here.', color: '#8a5fbf' },
+	unknown: { en: 'Unknown', ko: '미상', hint: 'A real tomb of someone nobody can name.', color: '#7b8591' }
+};
 const when = (y: number) => (y < 0 ? `c. ${-y} BCE` : `c. ${y}`);
 
 /** The tombs a person lies in (or is said to), for the backlink on their own page. */
@@ -726,10 +707,19 @@ export const TOMB_PROFILES: Person[] = TOMBS.map((t) => {
 		kingdom: KINGDOM[t.side],
 		model: `tomb:${t.id}`,
 		summary: x?.summary,
-		tagline: `${tombKind(t)}, ${when(t.from)}. ${x ? x.lies.en + '. ' : ''}${SURE[t.sure]}.`,
+		tagline: `${tombKind(t)}, ${when(t.from)}. ${x ? x.lies.en + '. ' : ''}${x ? IDENT[x.ident].en : 'Unknown'}.`,
 		arc: x?.story ?? t.note,
 		events: x?.events,
 		tags: ['tomb'],
 		aliases: [t.en, t.ko, ...(t.hanja ? [t.hanja] : []), ...(t.aliases ?? [])]
 	};
 });
+
+/** What a tomb's card says under its name: how sure, who lies there, and the regnal number of the first king or queen. */
+export function tombPlaque(wikiId: string): { ident: TombIdent; who: string; whoKo: string; more: number; id?: string; n?: number } | null {
+	const t = TOMBS.find((x) => tombWiki(x.id) === wikiId);
+	const x = t && TOMB_TEXT[t.id];
+	if (!t || !x) return null;
+	const first = x.buried[0];
+	return { ident: x.ident, who: first?.en ?? x.lies.en, whoKo: first?.ko ?? x.lies.ko, more: Math.max(0, x.buried.length - 1), id: first?.id, n: first?.n };
+}

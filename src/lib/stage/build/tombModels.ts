@@ -2,8 +2,8 @@
  * The notable tombs (`src/lib/tombs.ts`), each a small model of its own kind, built in metres from
  * the surveys: Goguryeo's stepped stone pyramids with their leaning buttress stones, the square and
  * round earth mounds, Silla's double mound, the zodiac kerb and railing round Kim Yushin's tomb, the
- * turtle under Muyeol's stele, the ridges of Gaya mounds, the moated keyholes, the bared chamber at
- * Asuka, the dolmens and Munmu's rock in the sea.
+ * turtle under Muyeol's stele, the ridges of Gaya mounds, the keyholes of the south-west, the dolmens
+ * and Munmu's rock in the sea.
  *
  * Like the forts they are signs: each is drawn far larger than life, but in its own proportions, so a
  * stepped pyramid never reads as a mound or a keyhole as a hill. Heights are raised by `RAISE`, since
@@ -25,9 +25,18 @@ const BOULDER = '#8e897f';
 const PANEL = '#b9b4a6';
 const WATER = '#3d6f88';
 
-/** One colour per part, as vertex colours, so a whole tomb is one mesh. */
-/** `smooth`: a curved part (a mound, a shell) keeps its rounded normals; the rest are cut flat, as stone is. */
-function paint(g: THREE.BufferGeometry, hex: string | ((y: number) => string), smooth = false): THREE.BufferGeometry {
+/** A cheap hash of a position, -1…1: the same point always gets the same grain. */
+function grain(x: number, y: number, z: number): number {
+	const n = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+	return (n - Math.floor(n)) * 2 - 1;
+}
+
+/**
+ * One colour per part, as vertex colours, so a whole tomb is one mesh. A real tomb is never one flat colour:
+ * every vertex takes a little grain (grass mottles, stone weathers) and the foot darkens a touch where the
+ * ground shades it. `smooth`: a curved part (a mound, a shell) keeps its rounded normals; the rest are cut flat, as stone is.
+ */
+function paint(g: THREE.BufferGeometry, hex: string | ((y: number) => string), smooth = false, tex = smooth ? 0.11 : 0.075): THREE.BufferGeometry {
 	if (smooth && g.index) g.computeVertexNormals();
 	const out = g.index ? g.toNonIndexed() : g;
 	if (out !== g) g.dispose();
@@ -39,7 +48,13 @@ function paint(g: THREE.BufferGeometry, hex: string | ((y: number) => string), s
 	const fixed = typeof hex === 'string' ? c.set(hex).clone() : null;
 	for (let i = 0; i < p.count; i++) {
 		const k = fixed ?? c.set((hex as (y: number) => string)(p.getY(i)));
-		col.set([k.r, k.g, k.b], i * 3);
+		const x = p.getX(i);
+		const y = p.getY(i);
+		const z = p.getZ(i);
+		/* coarse grain plus a fine one, so patches and speckle both show */
+		const n = grain(Math.round(x * 0.35), Math.round(y * 0.35), Math.round(z * 0.35)) * 0.6 + grain(x, y, z) * 0.4;
+		const shade = (1 + n * tex) * (0.9 + 0.1 * Math.min(1, Math.max(0, y) / 1.5));
+		col.set([Math.min(1, k.r * shade), Math.min(1, k.g * shade), Math.min(1, k.b * shade)], i * 3);
 	}
 	out.setAttribute('color', new THREE.BufferAttribute(col, 3));
 	return out;
@@ -76,6 +91,70 @@ function mound([x, z, d, h]: Mound): THREE.BufferGeometry {
 	g.translate(x, 0, z);
 	return paint(g, (y) => (y < h * 0.18 ? GRASS_DARK : GRASS), true);
 }
+/** A seeded random walk of 0…1, so the same tomb always grows the same trees and drops the same stones. */
+const seeded = (seed: number) => {
+	let s = seed * 7919 + 13;
+	return () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+};
+/** A Korean red pine (소나무): a leaning trunk and three tiers of dark needles. Drawn a little larger than life to read. */
+function pine(x: number, z: number, h: number, seed: number): THREE.BufferGeometry[] {
+	const r = seeded(seed);
+	const lean = (r() - 0.5) * 0.18;
+	const trunk = new THREE.CylinderGeometry(h * 0.025, h * 0.04, h * 0.7, 5);
+	trunk.translate(0, h * 0.35, 0);
+	trunk.rotateZ(lean);
+	trunk.translate(x, 0, z);
+	const out = [paint(trunk, '#7a4b34')];
+	for (let i = 0; i < 3; i++) {
+		const w = h * (0.34 - i * 0.08) * (0.9 + r() * 0.2);
+		const crown = new THREE.ConeGeometry(w, h * 0.3, 6);
+		crown.scale(1, 0.55, 1);
+		crown.translate(x + lean * h * (0.35 + i * 0.12) + (r() - 0.5) * h * 0.06, h * (0.52 + i * 0.17), z + (r() - 0.5) * h * 0.06);
+		out.push(paint(crown, i % 2 ? '#3f5a37' : '#35502f', true, 0.16));
+	}
+	return out;
+}
+/** A scatter of pines over a disc, kept off the mounds. */
+function grove(n: number, radius: number, mounds: Mound[], seed: number): THREE.BufferGeometry[] {
+	const r = seeded(seed);
+	const out: THREE.BufferGeometry[] = [];
+	for (let tries = 0, made = 0; made < n && tries < n * 30; tries++) {
+		const a = r() * Math.PI * 2;
+		const d = Math.sqrt(r()) * radius;
+		const x = Math.cos(a) * d;
+		const z = Math.sin(a) * d;
+		if (mounds.some(([mx, mz, md]) => Math.hypot(x - mx, z - mz) < md / 2 + 3)) continue;
+		out.push(...pine(x, z, 8 + r() * 6, made + seed));
+		made++;
+	}
+	return out;
+}
+/** A stone offering table (혼유석) between two stone lanterns, the furniture a kept tomb has in front of its mound (south). */
+function offering(x: number, z: number): THREE.BufferGeometry[] {
+	const out = [paint(box(4.2, 0.5, 2.8, x, 0.25, z), GRANITE_DARK), paint(box(3.6, 0.5, 2.2, x, 0.75, z), GRANITE)];
+	for (const dx of [-4.6, 4.6]) out.push(paint(box(0.9, 2.4, 0.9, x + dx, 1.2, z), GRANITE), paint(box(1.7, 0.9, 1.7, x + dx, 2.85, z), GRANITE_DARK), paint(box(2.2, 0.4, 2.2, x + dx, 3.5, z), GRANITE));
+	return out;
+}
+/** The great snake of the Five Tombs: a tube winding between the mounds and over a tall one, its head raised. Larger than life. */
+function serpent(mounds: Mound[]): THREE.BufferGeometry[] {
+	const order = [...mounds].sort((a, b) => a[0] - b[0]);
+	const pts: THREE.Vector3[] = [];
+	order.forEach(([x, z, d, h], i) => {
+		const side = i % 2 ? 1 : -1;
+		pts.push(new THREE.Vector3(x - d * 0.3, 0.9, z + side * d * 0.62), new THREE.Vector3(x + d * 0.1, h > 6 ? h * 0.7 : 1.1, z - side * d * 0.2), new THREE.Vector3(x + d * 0.4, 0.9, z - side * d * 0.62));
+	});
+	const last = order[order.length - 1];
+	const lx = last[0] + last[2] * 0.75;
+	const lz = last[1];
+	pts.push(new THREE.Vector3(lx, 1.2, lz), new THREE.Vector3(lx + 3, 3.4, lz));
+	const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5), 96, 1.3, 7, false);
+	const head = new THREE.SphereGeometry(1.9, 10, 8);
+	head.scale(1.5, 0.9, 1);
+	head.translate(lx + 3.8, 3.7, lz);
+	const eye = (dz: number) => paint(new THREE.SphereGeometry(0.35, 5, 4).translate(lx + 4.4, 4.2, lz + dz), '#c0382b');
+	return [paint(tube, '#4c5b34', true, 0.14), paint(head, '#3d4a2a', true), eye(0.9), eye(-0.9)];
+}
+
 /** A square frustum: base side `s0`, top side `s1`, height `h`, its foot at `y0`. */
 function frustum(s0: number, s1: number, h: number, y0: number, hex: string, x = 0, z = 0): THREE.BufferGeometry {
 	const g = new THREE.CylinderGeometry(s1 / Math.SQRT2, s0 / Math.SQRT2, h, 4, 1);
@@ -137,8 +216,12 @@ function stepped(s: Extract<TombShape, { kind: 'stepped' }>): THREE.BufferGeomet
 		const th = i === 0 ? unit * 1.5 : unit;
 		const side = s.side * (1 - (i / Math.max(1, s.tiers - 1)) * (1 - topRatio));
 		const hex = dressed ? (i % 2 ? GRANITE : GRANITE_DARK) : i % 2 ? RUBBLE : '#8f897e';
-		if (dressed) parts.push(paint(box(side, th, side, 0, y + th / 2, 0), hex));
-		else {
+		if (dressed) {
+			parts.push(paint(box(side, th, side, 0, y + th / 2, 0), hex));
+			/* the courses: thin shadow lines between the layers of cut blocks */
+			const layers = Math.max(2, Math.round(th / 0.9));
+			for (let c = 1; c < layers; c++) parts.push(paint(box(side * 1.006, th * 0.045, side * 1.006, 0, y + (th * c) / layers, 0), '#7c7568', false, 0.04));
+		} else {
 			/* a slumped step: its top drawn in, its corners worn */
 			const g = new THREE.CylinderGeometry((side * 0.88) / Math.SQRT2, side / Math.SQRT2, th, 4, 1);
 			g.rotateY(Math.PI / 4);
@@ -152,6 +235,16 @@ function stepped(s: Extract<TombShape, { kind: 'stepped' }>): THREE.BufferGeomet
 		cap.scale(1, 0.35, 1);
 		cap.translate(0, y, 0);
 		parts.push(paint(cap, RUBBLE));
+	}
+	/* a dressed pyramid has a capstone slab; a ruined one has dropped stones all round its foot */
+	if (dressed) parts.push(paint(box(s.side * topRatio * 0.92, unit * 0.14, s.side * topRatio * 0.92, 0, y + unit * 0.07, 0), GRANITE));
+	else {
+		const rr = seeded(Math.round(s.side));
+		for (let i = 0; i < Math.round(s.side / 2.2); i++) {
+			const a = rr() * Math.PI * 2;
+			const d = s.side * (0.56 + rr() * 0.28);
+			parts.push(paint(stone(1.6 + rr() * 2.2, 1 + rr() * 1.2, 1.4 + rr() * 2, Math.cos(a) * d, 0.5, Math.sin(a) * d, i + 70), rr() > 0.5 ? BOULDER : '#857f75'));
+		}
 	}
 	/* the burial chamber's mouth on the fifth step, south face */
 	if (s.chamber) {
@@ -206,6 +299,18 @@ function square(s: Extract<TombShape, { kind: 'square' }>): THREE.BufferGeometry
 	g.rotateY(Math.PI / 4);
 	g.translate(0, y0 + (s.h - y0 * 0.4) / 2, 0);
 	parts.push(paint(g, (y) => (y < y0 + 1 ? GRASS_DARK : GRASS)));
+	/* the painted tombs: a stone-lined way down to the chamber door on the south, its lintel in vermilion */
+	if (s.passage) {
+		const len = s.side * 0.36;
+		const zf = s.side / 2 + len / 2 - 1.5;
+		parts.push(paint(box(3.6, 0.25, len, 0, 0.12, zf), '#8a8272'));
+		for (const sx of [-1.8, 1.8]) parts.push(paint(box(1.1, 2.6, len, sx, 1.3, zf), GRANITE_DARK));
+		parts.push(paint(box(2.6, 2.1, 0.5, 0, 1.05, zf + len / 2 - 0.2), '#26221f'));
+		if (s.mural) {
+			parts.push(paint(box(4, 0.4, 0.7, 0, 2.75, zf + len / 2 - 0.2), '#a8402e'));
+			for (const sx of [-1.2, 0, 1.2]) parts.push(paint(box(0.5, 0.5, 0.3, sx, 2.1, zf + len / 2 + 0.15), sx ? '#3f7a58' : '#d7a93a'));
+		}
+	}
 	return parts;
 }
 
@@ -299,6 +404,13 @@ function round(s: Extract<TombShape, { kind: 'round' }>): THREE.BufferGeometry[]
 		parts.push(paint(arch, '#9a6a50'));
 		void h;
 	}
+	const ext = Math.max(...s.mounds.map(([x, z, d]) => Math.max(Math.abs(x), Math.abs(z)) + d / 2));
+	if (s.trees) parts.push(...grove(s.trees, ext * 1.1 + 8, s.mounds, s.mounds.length * 5 + 3));
+	if (s.serpent) parts.push(...serpent(s.mounds));
+	if (s.table) {
+		const [tx, tz, td] = s.mounds[0];
+		parts.push(...offering(tx, tz + td / 2 + 6));
+	}
 	/* Suro's walled precinct with its red spirit gate */
 	if (s.wall) {
 		const W = s.wall;
@@ -383,24 +495,6 @@ function keyhole(s: Extract<TombShape, { kind: 'keyhole' }>): THREE.BufferGeomet
 	return parts;
 }
 
-function chamber(s: Extract<TombShape, { kind: 'chamber' }>): THREE.BufferGeometry[] {
-	const parts: THREE.BufferGeometry[] = [];
-	const S = s.side;
-	/* the low square ground the mound stood on, and its stone-lined moat */
-	parts.push(paint(box(S * 1.2, 0.4, S * 1.2, 0, 0.2, 0), '#8f9a6a'));
-	parts.push(paint(box(S * 0.92, 0.9, S * 0.92, 0, 0.45, 0), '#7f9256'));
-	/* the chamber's walls of boulders, 7.7 m long, drawn half again larger to read */
-	const k = 1.5;
-	for (const sx of [-1, 1])
-		for (let i = 0; i < 3; i++) parts.push(paint(stone(3.4 * k, 3.6 * k, 2.6 * k, sx * 2.6 * k, 2.6 * k, (-2.6 + i * 2.6) * k, i + (sx > 0 ? 9 : 0)), BOULDER));
-	parts.push(paint(stone(4 * k, 3.4 * k, 2.4 * k, 0, 2.5 * k, -4.4 * k, 21), BOULDER));
-	/* the passage south, and the two great roof stones */
-	for (const sx of [-1, 1]) parts.push(paint(stone(2.2 * k, 2.2 * k, 3.2 * k, sx * 2 * k, 1.6 * k, 5.4 * k, 30 + sx), '#958f84'));
-	parts.push(paint(stone(8 * k, 2.8 * k, 6 * k, 0, 5.4 * k, -1.8 * k, 41), '#8a857b'));
-	parts.push(paint(stone(7 * k, 2.4 * k, 5 * k, 0.3 * k, 5 * k, 2.6 * k, 42), '#928d82'));
-	return parts;
-}
-
 function dolmens(s: Extract<TombShape, { kind: 'dolmen' }>): THREE.BufferGeometry[] {
 	const parts: THREE.BufferGeometry[] = [];
 	let seed = s.n * 31 + 7;
@@ -472,76 +566,6 @@ function searock(s: Extract<TombShape, { kind: 'searock' }>): THREE.BufferGeomet
 	return parts;
 }
 
-function octagon(s: Extract<TombShape, { kind: 'octagon' }>): THREE.BufferGeometry[] {
-	const parts: THREE.BufferGeometry[] = [];
-	let y = 0;
-	/* the square terrace it stands on, two low steps of grass */
-	if (s.base) {
-		parts.push(frustum(s.base, s.base * 0.96, s.h * 0.16, 0, GRASS_DARK));
-		parts.push(frustum(s.base * 0.84, s.base * 0.8, s.h * 0.14, s.h * 0.16, GRASS));
-		y = s.h * 0.3;
-	}
-	/* the eight-sided tiers, a flat face to the south, each narrower than the one below */
-	const rest = s.h - y;
-	const R = s.across / 2 / Math.cos(Math.PI / 8);
-	for (let i = 0; i < s.tiers; i++) {
-		const f0 = 1 - (i / s.tiers) * 0.55;
-		const f1 = f0 - 0.06;
-		const th = rest / s.tiers;
-		const g = new THREE.CylinderGeometry(R * f1, R * f0, th, 8, 1);
-		g.rotateY(Math.PI / 8);
-		g.translate(0, y + th / 2, 0);
-		parts.push(paint(g, s.stone ? (i % 2 ? '#e2dccb' : '#d4cdb9') : i % 2 ? GRASS : GRASS_DARK));
-		y += th;
-	}
-	/* a low cap on top */
-	const cap = new THREE.CylinderGeometry(R * 0.32, R * 0.42, s.h * 0.08, 8, 1);
-	cap.rotateY(Math.PI / 8);
-	cap.translate(0, y + s.h * 0.04, 0);
-	parts.push(paint(cap, s.stone ? '#e8e2d2' : GRASS));
-	return parts;
-}
-
-function peak(s: Extract<TombShape, { kind: 'peak' }>): THREE.BufferGeometry[] {
-	const parts: THREE.BufferGeometry[] = [];
-	const R = s.d / 2;
-	/* the mountain: a rough cone, its ridges jittered, wooded below and bare above */
-	const g = new THREE.ConeGeometry(R, s.h, 14, 4);
-	const p = g.getAttribute('position');
-	let seed = 7;
-	const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-	for (let i = 0; i < p.count; i++) {
-		const yy = p.getY(i);
-		if (yy > s.h / 2 - 0.01) continue;
-		const k = 0.82 + rnd() * 0.32;
-		p.setXYZ(i, p.getX(i) * k, yy + (rnd() - 0.5) * s.h * 0.06, p.getZ(i) * k);
-	}
-	g.translate(0, s.h / 2, 0);
-	parts.push(paint(g, (y) => (y < s.h * 0.45 ? '#5f7a43' : y < s.h * 0.8 ? '#7d7a5c' : '#9a9178')));
-	/* the spirit road: pairs of stone figures from the foot outward, then the gate */
-	const dir = s.north ? -1 : 1;
-	const z0 = R * 0.95;
-	const step = (R * 0.9) / Math.max(s.road, 1);
-	const fig = s.d * 0.02;
-	const half = s.d * 0.04;
-	for (let i = 0; i < s.road; i++) {
-		const z = dir * (z0 + i * step);
-		for (const x of [-half, half]) parts.push(paint(box(fig, fig * 2.6, fig, x, fig * 1.3, z), i % 3 === 0 ? GRANITE : GRANITE_DARK));
-	}
-	/* the road itself, a pale line of paving */
-	const len = step * s.road;
-	parts.push(paint(box(half * 1.2, s.d * 0.002, len, 0, s.d * 0.001, dir * (z0 + len / 2)), '#cfc6ae'));
-	/* the twin hills at its gate, each crowned by a watchtower (que) */
-	const zq = dir * (z0 + len + step);
-	if (s.que)
-		for (const x of [-half * 3.4, half * 3.4]) {
-			parts.push(mound([x, zq, s.d * 0.26, s.h * 0.4]));
-			parts.push(paint(box(fig * 2.4, fig * 3, fig * 2.4, x, s.h * 0.4 + fig * 1.2, zq), '#b8a98c'));
-		}
-	else for (const x of [-half * 1.6, half * 1.6]) parts.push(paint(box(fig * 2.4, fig * 3.4, fig * 2.4, x, fig * 1.7, zq), '#b8a98c'));
-	return parts;
-}
-
 /** The tomb's own size in metres: what the sign's scale is measured by (its outliers stand outside it). */
 export function footprint(s: TombShape): number {
 	switch (s.kind) {
@@ -558,16 +582,10 @@ export function footprint(s: TombShape): number {
 			return s.length;
 		case 'keyhole':
 			return s.length * (1 + s.moats * 0.18);
-		case 'chamber':
-			return s.side * 1.2;
 		case 'dolmen':
 			return s.spread * 1.2;
 		case 'searock':
 			return s.d * 1.1;
-		case 'octagon':
-			return s.base ?? s.across;
-		case 'peak':
-			return s.d * 1.5;
 	}
 }
 
@@ -585,15 +603,9 @@ export function buildTomb(t: Tomb): THREE.BufferGeometry {
 						? gourd(s)
 						: s.kind === 'keyhole'
 							? keyhole(s)
-							: s.kind === 'chamber'
-								? chamber(s)
-								: s.kind === 'dolmen'
-									? dolmens(s)
-									: s.kind === 'octagon'
-										? octagon(s)
-										: s.kind === 'peak'
-											? peak(s)
-											: searock(s);
+							: s.kind === 'dolmen'
+								? dolmens(s)
+								: searock(s);
 	const g = mergeGeometries(parts)!;
 	parts.forEach((p) => p.dispose());
 	return g;
