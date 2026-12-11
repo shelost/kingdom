@@ -9,7 +9,7 @@
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
 import { ECONOMY_PROFILES } from '$lib/economyProfiles';
-import { TOMB_PROFILES } from '$lib/tombText';
+import { TOMB_PROFILES } from '$lib/tombs';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
 import { SWORDS } from '$lib/swords';

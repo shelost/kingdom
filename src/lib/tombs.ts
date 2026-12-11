@@ -11,6 +11,8 @@
  * `sure`: `record` (dug or standing, and who lies there is written), `approx` (the site is sure but
  * whose it is, or its exact measure, is a reading), `story` (legend).
  */
+import type { Person } from '$lib/people';
+import { TOMB_TEXT, type Buried } from '$lib/tombText';
 export type TombSide = 'goguryeo' | 'baekje' | 'silla' | 'gaya' | 'mahan' | 'yamato' | 'gojoseon';
 
 /** A mound's place in a group, in metres from the group's middle (+x east, +z south), with its diameter and height. */
@@ -446,3 +448,34 @@ const KIND_EN: Record<TombShape['kind'], string> = {
 };
 export const tombKind = (t: Tomb) => KIND_EN[t.shape.kind];
 export const tombWiki = (id: string) => `tomb-${id}`;
+
+const KINGDOM: Record<Tomb['side'], Person['kingdom']> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', mahan: 'baekje', yamato: 'yamato', gojoseon: 'other' };
+const SURE: Record<Tomb['sure'], string> = { record: 'Record', approx: 'Record, with a reading', story: 'Legend' };
+const when = (y: number) => (y < 0 ? `c. ${-y} BCE` : `c. ${y}`);
+
+/** The tombs a person lies in (or is said to), for the backlink on their own page. */
+export const TOMBS_OF = new Map<string, { tomb: Tomb; b: Buried }[]>();
+for (const t of TOMBS)
+	for (const b of TOMB_TEXT[t.id]?.buried ?? [])
+		if (b.id) TOMBS_OF.set(b.id, [...(TOMBS_OF.get(b.id) ?? []), { tomb: t, b }]);
+
+/** A wiki article for every tomb: its 3D model as the picture, the tomb, who lies there, how sure we are, and its timeline. */
+export const TOMB_PROFILES: Person[] = TOMBS.map((t) => {
+	const x = TOMB_TEXT[t.id];
+	return {
+		id: tombWiki(t.id),
+		name: t.en,
+		korean: t.ko,
+		hanja: t.hanja,
+		title: `${tombKind(t)} · tomb`,
+		entity: 'place',
+		kingdom: KINGDOM[t.side],
+		model: `tomb:${t.id}`,
+		summary: x?.summary,
+		tagline: `${tombKind(t)}, ${when(t.from)}. ${x ? x.lies.en + '. ' : ''}${SURE[t.sure]}.`,
+		arc: x?.story ?? t.note,
+		events: x?.events,
+		tags: ['tomb'],
+		aliases: [t.en, t.ko, ...(t.hanja ? [t.hanja] : []), ...(t.aliases ?? [])]
+	};
+});

@@ -107,8 +107,8 @@
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
 	import ModelThumb from './ModelThumb.svelte';
-	import { TOMBS, tombKind, tombWiki } from '$lib/tombs';
-	import { TOMB_TEXT, TOMBS_OF } from '$lib/tombText';
+	import { TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
+	import { TOMB_TEXT } from '$lib/tombText';
 	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
