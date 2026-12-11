@@ -170,7 +170,7 @@
 		}
 	});
 
-	const title = $derived(span.monthly ? (ko ? '전쟁 일지' : 'The War, Month by Month') : ko ? '연대기' : 'The Chronicle');
+	const title = $derived(span.monthly ? (ko ? '전쟁 일지' : 'The War by Month') : ko ? '연대기' : 'The Chronicle');
 	const sub = $derived(span.monthly ? `${span.from} – ${span.to}` : `${formatYear(span.from, ko)} – ${formatYear(span.to, ko)}`);
 </script>
 
@@ -200,7 +200,7 @@
 				<ol class="spine">
 					{#each ch.entries as e, j (e.key)}
 						{#if j === 0 || ch.entries[j - 1].y !== e.y}
-							<li class="yr" aria-hidden="true"><span>{formatYear(e.y, ko)}</span></li>
+							<li class="yr" aria-hidden="true"><span>{e.y < 0 ? formatYear(e.y, ko) : ko ? `${e.y}년` : e.y}</span></li>
 						{/if}
 						{@const now = e.idx === current}
 						<li class={[e.big ? 'card' : 'row', { now, past: e.idx < current, art: e.big && e.img }]} style:--c={e.color} data-idx={e.idx}>
