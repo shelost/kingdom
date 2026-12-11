@@ -8,6 +8,7 @@
 	 * `select`, it is the Stage's site picker: the same map, with only the built sites lit
 	 * (the Stage passes the map page's look with Political and Elevation on: stage/stageMap.ts).
 	 */
+	import { CatmullRomCurve3, Vector3 } from 'three';
 	import { buAt, districtsAt } from '$lib/districts';
 	import { campaignsAt } from '$lib/campaigns';
 	import CampaignArrows from './CampaignArrows.svelte';
@@ -1625,49 +1626,35 @@
 		return at;
 	}
 	/**
-	 * The campaigns in the field this year (Heewon, 2026-12-10): each an arc through the sky along its
-	 * route, its height growing with the march's length, a fleet's skimming low over the sea; its width
-	 * grows with the host (the square root of the record's number), pulses run toward the target and an
-	 * arrowhead strikes it.
+	 * The campaigns in the field this year (Heewon, 2026-12-10; laid flat on the land 2026-12-10): each a
+	 * broad arrow painted on the ground along its route, as in a strategy game. The route is one smooth
+	 * curve through the places the record names (drawn in degrees, so it bends with the fish-eye like the
+	 * land), draped over the hills and the sea. Its width grows with the host (the square root of the
+	 * record's number).
 	 */
 	const campaignArcs = $derived.by(() => {
 		if (!layersOn || !military?.campaigns || beginning || select) return [];
 		void closeOn;
 		setFishEye(fish);
 		return campaignsAt(year).map((c) => {
-			const stops = c.route.map(([lo, la]) => econAt(lo, la));
-			const flat: Vec3[] = [];
-			const step = fitWidth * 0.003;
-			for (let i = 0; i < stops.length - 1; i++) {
-				const a = stops[i];
-				const b = stops[i + 1];
-				const n = Math.max(10, Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / step));
-				for (let k = 0; k < n; k++) {
-					const t = k / n;
-					flat.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
-				}
-			}
-			flat.push(stops[stops.length - 1]);
-			const run = [0];
-			for (let i = 1; i < flat.length; i++) run.push(run[i - 1] + Math.hypot(flat[i][0] - flat[i - 1][0], flat[i][2] - flat[i - 1][2]));
-			const total = run[run.length - 1] || 1;
-			const H = c.naval ? Math.min(total * 0.07, fitWidth * 0.014) : Math.min(total * 0.28, fitWidth * 0.1);
-			const lift = fitWidth * 0.002;
-			const pts: Vec3[] = flat.map((p, i) => [p[0], p[1] + lift + H * Math.sin(Math.PI * (run[i] / total)), p[2]]);
-			const radius = lineW(0.0024 + 0.0042 * Math.sqrt(Math.min(c.troops ?? 12000, 600000) / 200000));
-			/* the arrowhead takes the last stretch of the arc */
-			const headLen = Math.min(total * 0.14, radius * 7);
-			let cut = pts.length - 1;
-			while (cut > 1 && total - run[cut] < headLen) cut--;
-			const apex = pts[Math.round(pts.length / 2)];
+			const curve = new CatmullRomCurve3(c.route.map(([lo, la]) => new Vector3(lo, la, 0)), false, 'centripetal', 0.5);
+			const deg = curve.getLength();
+			const n = Math.max(24, Math.min(400, Math.round(deg * 60)));
+			const lift = fitWidth * 0.0012;
+			const pts: Vec3[] = curve.getSpacedPoints(n).map((v) => {
+				const [wx, wz] = toMapWorld(...cosmosProject(v.x, v.y));
+				return [wx, untrack(() => standOn(wx, wz)) + lift, wz];
+			});
+			const w = lineW(0.0035 + 0.0065 * Math.sqrt(Math.min(c.troops ?? 12000, 600000) / 200000));
+			const mid = pts[Math.round(pts.length * 0.45)];
 			return {
 				key: c.id,
 				c,
-				pts: pts.slice(0, cut + 1),
+				pts,
 				tip: pts[pts.length - 1],
-				apex: [apex[0], apex[1] + radius * 2, apex[2]] as Vec3,
+				mid: [mid[0], mid[1] + w * 2, mid[2]] as Vec3,
 				color: mapColor(c.side, 'near'),
-				radius,
+				w,
 				naval: !!c.naval,
 				lost: c.outcome === 'lost'
 			};
@@ -2193,12 +2180,12 @@
 		const placedBoxes: { x0: number; y0: number; x1: number; y1: number }[] = [];
 		if (!realmsOn) return { dy: out, boxes: placedBoxes };
 		const boxes: { x0: number; y0: number; x1: number; y1: number }[] = godNames.map((b) => ({ ...b }));
-		const shown = realms.filter((r) => !r.statelet || stateletsOn);
+		const shown = realms.filter((r) => !r.lesser || stateletsOn);
 		for (const r of [...shown].sort((a, b) => Number(a.minor) - Number(b.minor))) {
 			const p = layoutProject(r.at);
 			const name = ko ? r.korean || r.label : r.label;
-			const w = name.length * (r.minor ? 7 : 12.5) + (r.flag ? 26 : 0) + 8;
-			const h = r.minor ? 16 : 26;
+			const w = name.length * (r.lesser ? 4.2 : r.minor ? 7 : 12.5) + (r.flag || r.statelet ? 26 : 0) + 8;
+			const h = r.lesser ? 11 : r.minor ? 16 : 26;
 			for (const dy of [0, h, -h, 2 * h, -2 * h, 3 * h]) {
 				const b = { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y + dy - h / 2, y1: p.y + dy + h / 2 };
 				if (boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
@@ -2210,7 +2197,7 @@
 		}
 		return { dy: out, boxes: placedBoxes };
 	});
-	/** The Gaya statelets' own names wait for a closer view: at rest eight names stacked on one small coast. */
+	/** The lesser Gaya statelets' names wait for a closer view; the six are named at any distance. */
 	const stateletsOn = $derived(kit.zoom.k > 1.8);
 	const realmsOn = $derived(labels && nations && !beginning && (scope === 'samhan' || scope === 'sphere'));
 	const tribesOn = $derived(labels && showTribes && !beginning && scope === 'samhan');
@@ -2499,7 +2486,7 @@
 {#if campaignArcs.length}
 	<CampaignArrows arrows={campaignArcs} light={kit.palette.light} />
 	{#each campaignArcs as a (a.key)}
-		<KitLabel at={a.apex} tone="note" size="xs" moveDelay={0} show={labels || hoverKey === `camp:${a.key}`} title={`${ko ? a.c.ko : a.c.en}\n\n${a.c.note}`}>
+		<KitLabel at={a.mid} tone="note" size="xs" moveDelay={0} show={labels || hoverKey === `camp:${a.key}`} title={`${ko ? a.c.ko : a.c.en}\n\n${a.c.note}`}>
 			<span class={['campaign', { naval: a.naval, lost: a.lost }]} style:--c={a.color}>
 				<b>{a.c.from}{a.c.to && a.c.to !== a.c.from ? `–${String(a.c.to).slice(-2)}` : ''}</b>{ko ? a.c.ko : a.c.en}{#if a.c.troops}<small>{a.c.troops >= 1e6 ? `${(a.c.troops / 1e6).toFixed(1)}M` : `${Math.round(a.c.troops / 1000)}k`}</small>{/if}
 			</span>
@@ -2639,9 +2626,9 @@
 {/each}
 
 {#each realms as r (r.key)}
-	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={labels && realmsOn && (!r.statelet || stateletsOn)}>
+	<KitLabel at={r.at} tone="note" size={r.minor ? 'sm' : 'lg'} moveDelay={0} show={labels && realmsOn && (!r.lesser || stateletsOn)}>
 		{@const nm = ko ? r.korean || r.label : r.label}
-		<span class={['realm', { small: r.minor, statelet: r.statelet, flagged: !!r.flag }]} style:--c={r.color} style:--ink={inkOn(r.color)} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
+		<span class={['realm', { small: r.minor, statelet: r.statelet, lesser: r.lesser, flagged: !!r.flag }]} style:--c={r.color} style:--ink={inkOn(r.color)} style:translate="0 {realmNudge.dy.get(r.key) ?? 0}px">
 			{#if r.statelet}
 				<!-- each Gaya statelet's round purple banner, waiting for its own device -->
 				<span class="gaya-flag" aria-hidden="true"></span>
@@ -2853,7 +2840,7 @@
 		}
 		/* a Gaya statelet: its name in two lines on its purple, a round purple banner at its head */
 		&.statelet {
-			font-size: 0.62em;
+			font-size: 0.7em;
 			letter-spacing: 0.1em;
 			& .name {
 				padding: 0.38em 0.8em 0.36em 1.05em;
@@ -2862,6 +2849,11 @@
 				line-height: 1.12;
 				text-align: center;
 			}
+		}
+		/* a lesser statelet: the same banner and name, much smaller, so the six lead */
+		&.statelet.lesser {
+			font-size: 0.42em;
+			opacity: 0.92;
 		}
 		& .gaya-flag {
 			position: relative;

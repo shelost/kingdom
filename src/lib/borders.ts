@@ -421,15 +421,20 @@ type Hold = [number, PolityId | null, '?'?];
 export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | 'degaya' | 'sungsan' | 'goryung' | 'dara' | 'jolma' | 'gimun' | 'daesa' | 'sanbanha' | 'imnye' | 'geolchan' | 'takguk' | 'jatagan';
 
 /** Neighbours alternate light and dark so the seams between statelets read. */
-export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string }> = {
-	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6' },
+/**
+ * `six`: the six Gaya of the Samguk Yusa (Geumgwan, Ara, Goryeong, Daegaya, Seongsan, Sogaya), named large on
+ * the map and at any distance; the rest are the lesser statelets, named small and only in a close view
+ * (Heewon, 2026-12-10).
+ */
+export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string; six?: boolean }> = {
+	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6', six: true },
 	takgisun: { label: 'Taksun', korean: '탁순국', color: '#c4b5fd' },
-	ara: { label: 'Bright Gaya', korean: '아라가야', color: '#6d28d9' },
-	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe' },
+	ara: { label: 'Bright Gaya', korean: '아라가야', color: '#6d28d9', six: true },
+	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe', six: true },
 	bihwa: { label: 'Bihwa Gaya', korean: '비화가야', color: '#a78bfa' },
-	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6' },
-	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc' },
-	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea' },
+	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6', six: true },
+	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc', six: true },
+	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea', six: true },
 	/*
 	 * The lesser statelets (Heewon, 2026-12-10: "the 6 main ones and all the smaller ones"). The Nihon shoki
 	 * names them among the ten Gaya states Silla ended in 562 and in the talks of 541–544 (RECORD for the
@@ -1331,8 +1336,17 @@ export const BORDER_ERAS: BorderEra[] = [
 	{ from: 346, to: 391, en: 'Baekje hegemony', ko: '백제 패권', color: '#ffb900', senior: 'baekje' },
 	/** Gwanggaeto’s accession through Jangsu’s death. */
 	{ from: 391, to: 491, en: 'Goguryeo hegemony', ko: '고구려 패권', color: '#e94949', senior: 'goguryeo' },
-	/** The peer kingdoms, from Jangsu’s death until Jinheung takes the Han. */
-	{ from: 491, to: 551, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
+	/**
+	 * Between the two hegemonies, from Jangsu’s death until Jinheung takes the Han, Gaya flowers a second
+	 * time round Daegaya at Goryeong (Heewon, 2026-12-10). The name is ours (INVENTION); historians speak
+	 * of the late Gaya league (후기 가야 연맹) and Daegaya’s height. RECORD for what fills it: Haji of Gara’s
+	 * embassy to Southern Qi and its title in 479 (Nan Qi shu); Gaya troops beside Baekje’s against Goguryeo
+	 * in 481 (Samguk Sagi); the marriage with Silla in 522 (Samguk Sagi, Beopheung 9); King Gasil’s gayageum
+	 * and Ureuk’s twelve songs (Samguk Sagi, Music). Archaeology: Daegaya pottery and crowns across the
+	 * west of the Nakdong and over the Sobaek into Namwon and Jangsu; the great mounds of Jisan-dong (Tomb 44
+	 * and its thirty-odd sacrificial burials), one of the Gaya Tumuli inscribed by UNESCO in 2023.
+	 */
+	{ from: 491, to: 551, en: 'Gaya Renaissance', ko: '가야 중흥', color: '#8b5cf6' },
 	/** Jinheung: the Han river in 551 through his death in 576. */
 	{ from: 551, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
 	/** Peers again, until Daeya falls and the last war starts. */
@@ -1355,6 +1369,7 @@ export const EQUAL_ERAS = new Set([
 	'Baekje hegemony',
 	'Goguryeo hegemony',
 	'Silla hegemony',
+	'Gaya Renaissance',
 	'Three Kingdoms',
 	'Unification Wars',
 	'Northern and Southern',
@@ -2741,6 +2756,8 @@ export interface BorderRealm {
 	minor: boolean;
 	/** one of the Gaya statelets, named under the league's own name */
 	statelet?: boolean;
+	/** a lesser Gaya statelet, not one of the Samguk Yusa's six: named small */
+	lesser?: boolean;
 }
 
 /** Taksun (Changwon) and Golden Gaya (Gimhae) sit a day's walk apart: their names step aside. */
@@ -2866,7 +2883,7 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			const g = GAYA_LEAGUES[league];
 			const c = centre(members);
 			const [dx, dy] = STATELET_NUDGE[league] ?? [0, 0];
-			realms.push({ key: `gaya:${league}`, polity: 'gaya', color: g.color, label: g.label, korean: g.korean, x: c.x + dx, y: c.y + dy, size: members.length, minor: true, statelet: true });
+			realms.push({ key: `gaya:${league}`, polity: 'gaya', color: g.color, label: g.label, korean: g.korean, x: c.x + dx, y: c.y + dy, size: members.length, minor: true, statelet: true, lesser: !g.six });
 		}
 	}
 	return realms;
