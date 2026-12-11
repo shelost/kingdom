@@ -19,6 +19,7 @@
 	import type { OrbitControls as Orbit } from 'three/examples/jsm/controls/OrbitControls.js';
 	import { Builder, hall, at, palette } from '$lib/stage/build/kit';
 	import { munru } from '$lib/stage/build/fortress';
+	import { modelUrl } from '$lib/stage/modelUrl';
 	import { boatModel } from '$lib/stage/build/boats';
 	import { muryeongSword } from '$lib/stage/build/relicSwords';
 	import { relicMaterials } from '$lib/stage/build/relicModels';
@@ -202,7 +203,7 @@
 	const mixers: THREE.AnimationMixer[] = [];
 	let loaded = 0;
 	urls.forEach((url, i) =>
-		loader.load(url, (gltf) => {
+		loader.load(modelUrl(url), (gltf) => {
 			gltf.scene.traverse((c) => {
 				const m = c as THREE.Mesh;
 				if (!m.isMesh) return;

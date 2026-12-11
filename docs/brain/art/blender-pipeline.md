@@ -39,3 +39,11 @@ order: 3
 ## The map (checked 2026-12-11)
 
 A subagent tried Blender on the Samhan map's terrain (`scripts/blender/map-terrain.py`, uncommitted prototype output in the session's scratchpad). Finding: the map shades its relief live in `reliefPaint` (`src/lib/worldRelief.ts`) with a one-sun, per-cell hillshade, so ridges cast no shadows and valleys get no sky occlusion. A bake adds both, but the same light layer can be computed in a node bake script (horizon occlusion plus a soft cast shadow, about 60 lines of array maths), with no Blender in the loop. Bake only a greyscale light layer and multiply it over the live colour, so seasons and themes keep working. Blender earns its place on the map only for sculpted landmark patches (Paektu's crater, fortress mountains, gorges), erosion, painted-look experiments, and offline stills. Useful references: Daniel Huffman's Blender relief method and "Towards less Blender-y relief"; BlenderGIS (GPL-3); Poly Haven and ambientCG textures (CC0).
+
+## The models bucket (made 2026-12-11)
+
+- R2 bucket `kingforall-models` (Eastern North America), public dev URL `https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev`, CORS GET/HEAD from any origin, max age a day.
+- Keys mirror the repo: `static/models/people/lady.glb` is `models/people/lady.glb` in the bucket. `node scripts/r2.mjs models [subfolder]` uploads with `model/gltf-binary` and a day's cache (files keep their names, so not immutable).
+- The same R2 keys as the stills bucket upload here; Heewon makes the token, agents never handle it.
+- Code loads models through `modelUrl()` (`src/lib/stage/modelUrl.ts`). Unset `VITE_MODELS_BASE` = local `static/models`; set it to the public URL only after the upload. The pilot uses it; the other `/models/` paths move over as each one is uploaded.
+- The r2.dev URL is rate-limited; a custom domain is the production step.
