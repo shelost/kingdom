@@ -6,7 +6,9 @@
 	import GlGate from '$lib/three/GlGate.svelte';
 	import PilotScene, { type PilotStats, type PilotView } from './PilotScene.svelte';
 
-	let view = $state<PilotView>('both');
+	const VIEW_IDS: PilotView[] = ['both', 'code', 'blender', 'eaves'];
+	const asked = new URLSearchParams(location.search).get('view') as PilotView | null;
+	let view = $state<PilotView>(asked && VIEW_IDS.includes(asked) ? asked : 'both');
 	let stats = $state<PilotStats>({ codeTris: 0, blenderTris: 0, ready: false });
 	let renderer: WebGLRenderer | undefined;
 
@@ -81,6 +83,10 @@
 
 	p {
 		margin: 0 0 10px;
+	}
+
+	p b {
+		color: inherit;
 	}
 
 	nav {
