@@ -109,7 +109,7 @@ export const GREECE: RegionSpec = {
 		},
 		{
 			id: 'egypt', en: 'Egypt', native: 'Kemet', color: '#3fb6c9', sign: '☥', signNote: 'The ankh, the sign of life.', motto: 'The oldest kingdom, now a Persian province.', seat: 'sais', side: 'egypt',
-			edge: { lon: 30.9, lat: 31.15, glyph: 'ΑΙΓΥΠΤΟΣ' },
+			edge: { lon: 29.0, lat: 30.75, glyph: 'ΑΙΓΥΠΤΟΣ' },
 			traits: [
 				{ k: 'Rule', v: 'A Persian satrap at Memphis since Cambyses (525); the Persian king reigned as Pharaoh.' },
 				{ k: 'Mark', v: 'The Greeks’ land of wonders and old wisdom: its priests told Herodotus their kings went back 341 generations.' },
