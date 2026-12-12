@@ -11,6 +11,7 @@
 		{ id: 'gate', label: 'Stage: Ansi gate', what: 'The east gate of Ansi fortress, on the Ansi stage' },
 		{ id: 'ship', label: 'Vehicle: warship', what: 'The Goguryeo warship of the vehicle hall' },
 		{ id: 'people', label: 'People', what: 'Three people of Goguryeo, rigged: a hwarang, a lady, an elder (MakeHuman bodies, Samhan clothes)' },
+		{ id: 'hero', label: 'Hero: Gyebek', what: 'Gyebek in the house’s manhwa look: a MakeHuman body shaped toward the drawn face, the 52 ARKit face shapes (it blinks, scowls, rages, talks), toon hair and the slate lamellar of his portrait, drawn with toon bands and an ink line' },
 		{ id: 'sword', label: 'Relic: sword', what: 'King Muryeong’s ring-pommel sword (환두대도) of the relic hall' }
 	];
 	const VIEWS: [PilotView, string][] = [

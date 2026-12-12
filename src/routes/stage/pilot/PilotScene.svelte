@@ -1,5 +1,5 @@
 <script module lang="ts">
-	export type PilotItem = 'hall' | 'gate' | 'ship' | 'sword' | 'people';
+	export type PilotItem = 'hall' | 'gate' | 'ship' | 'sword' | 'people' | 'hero';
 	export type PilotView = 'both' | 'code' | 'blender' | 'close';
 	export type PilotStats = { codeTris: number; blenderTris: number; ready: boolean };
 </script>
@@ -20,6 +20,7 @@
 	import { Builder, hall, at, palette } from '$lib/stage/build/kit';
 	import { munru } from '$lib/stage/build/fortress';
 	import { modelUrl } from '$lib/stage/modelUrl';
+	import { toonify, Face } from '$lib/stage/toon';
 	import { boatModel } from '$lib/stage/build/boats';
 	import { muryeongSword } from '$lib/stage/build/relicSwords';
 	import { relicMaterials } from '$lib/stage/build/relicModels';
@@ -43,6 +44,8 @@
 		shadow: number;
 		/** Centre each piece on its bounding box (the code and Blender swords have different origins). */
 		centre?: boolean;
+		/** Draw the Blender model in the house's manhwa look (toon bands, ink line) and drive its face. */
+		toon?: boolean;
 	};
 
 	const SPECS: Record<PilotItem, Spec> = {
@@ -130,6 +133,23 @@
 				close: { pos: [g - 1.25, 1.55, 0.75], target: [g - 1.25, 1.5, 0] }
 			})
 		},
+		hero: {
+			glb: '/models/people/gyebek.glb',
+			gap: 0.9,
+			lift: 0,
+			shadow: 4,
+			toon: true,
+			code: () => {
+				const a = makeActor('gyebek', { weapon: 'none' });
+				return { obj: a.root, dispose: () => a.dispose() };
+			},
+			views: (g) => ({
+				both: { pos: [0, 1.25, 4.6], target: [0, 0.95, 0] },
+				code: { pos: [-g, 1.3, 2.8], target: [-g, 0.95, 0] },
+				blender: { pos: [g + 0.6, 1.35, 2.6], target: [g, 0.98, 0] },
+				close: { pos: [g + 0.12, 1.66, 0.62], target: [g, 1.62, 0] }
+			})
+		},
 		sword: {
 			glb: '/models/relics/muryeong-sword.glb',
 			gap: 0.14,
@@ -201,6 +221,8 @@
 	const loader = new GLTFLoader().setDRACOLoader(draco);
 	const urls = Array.isArray(spec.glb) ? spec.glb : [spec.glb];
 	const mixers: THREE.AnimationMixer[] = [];
+	const faces: Face[] = [];
+	const untoon: (() => void)[] = [];
 	let loaded = 0;
 	urls.forEach((url, i) =>
 		loader.load(modelUrl(url), (gltf) => {
@@ -215,6 +237,11 @@
 				// skinned people: keep them drawn when the bones carry them past their rest bounds
 				if ((m as THREE.SkinnedMesh).isSkinnedMesh) m.frustumCulled = false;
 			});
+			if (spec.toon) {
+				untoon.push(toonify(gltf.scene));
+				const f = new Face(gltf.scene);
+				if (f.rigged) faces.push(f);
+			}
 			gltf.scene.position.x = (i - (urls.length - 1) / 2) * (spec.spread ?? 0);
 			if (gltf.animations.length) {
 				const mixer = new THREE.AnimationMixer(gltf.scene);
@@ -229,11 +256,21 @@
 			invalidate();
 		})
 	);
+	const LOOKS = ['calm', 'scowl', 'anger', 'talk'] as const;
+	let faceClock = 0;
 	// the people breathe: step their idle clips, and draw again only while something moves
 	useTask(
 		(dt) => {
-			if (!mixers.length) return;
+			if (!mixers.length && !faces.length) return;
 			for (const m of mixers) m.update(dt);
+			// the face runs through its looks, a few seconds each, talking in the last
+			faceClock += dt;
+			const look = LOOKS[Math.floor(faceClock / 2.6) % LOOKS.length];
+			for (const f of faces) {
+				f.set(look === 'talk' ? 'calm' : look);
+				f.talking = look === 'talk';
+				f.update(dt);
+			}
 			invalidate();
 		},
 		{ autoInvalidate: false }
@@ -262,6 +299,7 @@
 	const S = spec.shadow;
 	$effect(() => {
 		return () => {
+			for (const u of untoon) u();
 			disposeTree(codeObj);
 			disposeTree(blenderObj);
 			made.dispose();
@@ -272,8 +310,8 @@
 	});
 </script>
 
-<T.PerspectiveCamera makeDefault fov={38} near={item === 'sword' || item === 'people' ? 0.01 : 0.5} far={1200} bind:ref={camera}>
-	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.8} minDistance={item === 'sword' ? 0.05 : item === 'people' ? 0.3 : 6} maxDistance={400} />
+<T.PerspectiveCamera makeDefault fov={38} near={item === 'sword' || item === 'people' || item === 'hero' ? 0.01 : 0.5} far={1200} bind:ref={camera}>
+	<OrbitControls bind:ref={controls} enableDamping maxPolarAngle={Math.PI * 0.8} minDistance={item === 'sword' ? 0.05 : item === 'people' || item === 'hero' ? 0.3 : 6} maxDistance={400} />
 </T.PerspectiveCamera>
 
 <T.DirectionalLight
