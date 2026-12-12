@@ -79,6 +79,8 @@ export function buildTamla(_opts: BuildOptions): SiteBuild {
 	const labels: Label[] = s.labels;
 
 	placeGlb(root, '/models/sites/tamla-village.glb', 0, Y0, 0);
+	// a string of wuzhu by the boat for the Han markets: wuzhu are dug at Sanji harbour, Jeju (the money builder's prop)
+	placeGlb(root, '/models/props/wuzhu-coins.glb', -4.3, Y0 + 0.02, -30.2, { yaw: 0.5 });
 	// the cattle in their pen (Blender (-8, -20) is stage (-8, 20))
 	for (const [x, z, yaw] of [
 		[-10.5, 19, 0.4],
