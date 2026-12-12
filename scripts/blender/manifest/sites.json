@@ -88,5 +88,35 @@
     "reading": "Every width and height not named in the record (set from photographs and scaled to 8.33 m), how the roof slabs are divided, the weathering.",
     "invention": "None.",
     "preview": "scripts/blender/previews/sites/jeongnimsa-pagoda.jpg"
+  },
+  {
+    "id": "bunhwangsa-pagoda",
+    "title": "The brick-cut stone pagoda of Bunhwangsa (분황사 모전석탑)",
+    "glb": "/models/sites/bunhwangsa-pagoda.glb",
+    "script": "scripts/blender/bunhwangsa-pagoda.py",
+    "triangles": 55100,
+    "kb": 2529,
+    "code": {
+      "import": "$lib/stage/build/kit: stonePagoda",
+      "call": "stonePagoda(b, at(x, y, z + 6), 7, 6.4, 3.4, 'brick')"
+    },
+    "where": "src/lib/stage/build/moon.ts, bunhwangsa(): const top = stonePagoda(b, at(x, y, z + 6), 7, 6.4, 3.4, 'brick'). Load the glb at (x, y, z + 6) with y = g.height(x, z) + 0.3, rotation 0, scale 1; set top = 14.9 for the label. The model brings its own 13 m rubble platform and the four lions, so nothing else of the code pagoda is needed; the cloister and halls round it stay code.",
+    "up": "glTF Y-up, metres, real size: platform 13 m square and 1.06 m high (rising 0.36 m toward the tower), seven storeys to 14.9 m with the finial (the three that stand today end near 9.7 m). The origin is on the ground at the centre of the platform. A doorway with guardians on each of the four faces; lions on the four corners looking out.",
+    "camera": {
+      "both": [
+        15.0,
+        7.0,
+        27.0
+      ],
+      "target": [
+        0,
+        8.2,
+        0
+      ]
+    },
+    "record": "Gyeongju (Encyclopedia of Korean Culture, 경주 분황사 모전석탑; Samguk Sagi dates the temple to 634, Queen Seondeok's third year): a single platform of rough stones about 13 m a side and 1.06 m high, its top rising another 36 cm toward the tower; a granite lion on each corner; storeys of dark andesite cut small like brick; a first storey far larger than the rest, with a doorway in each face: granite frame, two stone door leaves, and a guardian (인왕) in relief on a granite slab either side; roofs stepping out below and back above, course by course. Three storeys stand, about 9.3 m.",
+    "reading": "Storeys 4-7 (sources say seven or nine; the stage builds seven, so this does, carrying the lower three's taper upward); the first storey's exact width and height (6.6 m and 3.3 m by eye from photographs); the count of stepping courses; the finial (dew basin, lotus and jewel, after the granite lotus that sits on top today).",
+    "invention": "The lions' and guardians' poses beyond 'seated lion' and 'guardian in a fighting stance'.",
+    "preview": "scripts/blender/previews/sites/bunhwangsa-pagoda.jpg"
   }
 ]
