@@ -137,7 +137,8 @@ export function buildTTF({ glyphs, names }) {
 	const xMax = Math.max(...inked.map((r) => r.xMax)), yMax = Math.max(...inked.map((r) => r.yMax));
 	const maxPoints = Math.max(...records.map((r) => r.points));
 	const maxContours = Math.max(...records.map((r) => (r.data.length ? r.data.readInt16BE(0) : 0)));
-	const now = new Date();
+	// A fixed date, so the same glyphs always give the same file (and the same hashed name).
+	const now = new Date('2026-12-11T00:00:00Z');
 
 	const head = Buffer.concat([
 		u32(0x00010000), u32(0x00010000), u32(0), u32(0x5f0f3cf5), u16(0x000b), u16(UPM),
