@@ -238,5 +238,35 @@
     "reading": "Two many-spoked wheels after the Deokheung-ri murals; studs and openwork after Goguryeo and Gaya gilt-bronze horse gear; white as the colour of Buyeo.",
     "invention": "The form entire: the car high in front and open at the back, the five dragon heads carved in relief into the breastwork, the gold rings, scroll bands, cloud windows and streaming ribbons.",
     "preview": "scripts/blender/previews/vehicles/five-dragon-chariot.jpg"
+  },
+  {
+    "id": "banya-yongseon",
+    "title": "The Soul Dragon Boat of Bari (반야용선 般若龍船)",
+    "glb": "/models/vehicles/banya-yongseon.glb",
+    "script": "scripts/blender/banya-yongseon.py",
+    "triangles": 59722,
+    "kb": 1785,
+    "code": {
+      "import": "banyaYongseon() inside src/lib/stage/build/vehicleHall.ts (not exported); a smaller one in godEffects.ts",
+      "call": "banyaYongseon()"
+    },
+    "where": "Replaces banyaYongseon() in the vehicle hall exhibit banya-yongseon (seat -0.97, the keel 0.27 m under the floor), and can stand in for the hull godEffects.ts builds for Bari's crossing. True scale: about 14 m from tail to snout.",
+    "up": "glTF Y-up. The keel at y = 0.27 (the code seats it at -0.97, so the waterline sits near y = 0.97); the dragon's head (the bow) to +z; the origin on the centreline amidships. 4.7 m wide, 16.2 m from tail to snout, the mast top 8.35 m.",
+    "camera": {
+      "both": [
+        14.0,
+        6.0,
+        16.0
+      ],
+      "target": [
+        0,
+        3.0,
+        0.8
+      ]
+    },
+    "record": "The dragon ship of wisdom ferrying the dead to the Pure Land is painted on Korean temple walls (Tongdosa Geungnak-jeon) and sung in the musok rites for the dead (the Bari-gongju narrative).",
+    "reading": "The temple paintings give the dragon prow and tail, the pavilion and the souls aboard; the five-colour streamers follow musok obangsaek.",
+    "invention": "Every measurement, the scaled flanks, the lotus lanterns, the lotus seat and flame halo, the tiled roof and its colours.",
+    "preview": "scripts/blender/previews/vehicles/banya-yongseon.jpg"
   }
 ]

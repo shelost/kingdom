@@ -254,7 +254,7 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
         for s2 in (-1, 1):
             a = L(f, s2 * (0.1 - i * 0.008), -0.02)
             beam_between(teeth, a, a - U * K * (0.07 if i < 5 else 0.13), 0.018 * K, 0.002, 5)
-            lj = L(f - 0.02, s2 * (0.08 - i * 0.007), -0.2 - (f - 0.25) * 0.42)
+            lj = L(f - 0.02, s2 * (0.08 - i * 0.007), -0.16 - (f - 0.55) * 0.45)   # on the lower jaw's top edge
             beam_between(teeth, lj, lj + (U * math.cos(0.42) + F * math.sin(0.42)) * K * (0.06 if i < 5 else 0.12), 0.016 * K, 0.002, 5)
     # the tongue, curling out over the lower jaw
     tg = curve_pts([L(0.3, 0, -0.1), L(0.6, 0, -0.16), L(0.9, 0, -0.22), L(1.08, 0, -0.14), L(1.12, 0, -0.04)], 14)
