@@ -509,7 +509,7 @@ def gilt_bronze(M, name, rough=0.36, gilt=GILT, patina=(0.1, 0.07, 0.04), cavity
     return nt, b
 
 
-def studio_world(top=1.6, horizon=0.35, floor=0.05, box=6.0):
+def studio_world(top=1.6, horizon=0.35, floor=0.08, box=6.0):
     """A photographer's studio for the previews: a dark floor, a bright sky overhead and one broad
     softbox to the front left, so metal has light and dark to reflect and gold reads as gold.
     Only the previews see it: the bake takes colour and occlusion, never the world."""
@@ -519,21 +519,24 @@ def studio_world(top=1.6, horizon=0.35, floor=0.05, box=6.0):
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
     sky = ramp(nt, sep.outputs['Z'], [(0.42, (floor, floor, floor)), (0.5, (horizon, horizon * 0.97, horizon * 0.92)), (0.85, (top, top, top))])
-    # the softbox: a patch of the sky toward -Y, -X, a little above the horizon
-    dirv = nt.nodes.new('ShaderNodeVectorMath')
-    dirv.operation = 'DOT_PRODUCT'
-    dirv.inputs[1].default_value = Vector((-0.55, -0.7, 0.45)).normalized()
-    nt.links.new(tc.outputs['Generated'], dirv.inputs[0])
-    soft = ramp(nt, dirv.outputs['Value'], [(0.86, (0, 0, 0)), (0.93, (box, box * 0.98, box * 0.94))])
-    add = nt.nodes.new('ShaderNodeMix')
-    add.data_type = 'RGBA'
-    add.blend_type = 'ADD'
-    add.inputs['Factor'].default_value = 1.0
-    ins = [q for q in add.inputs if q.type == 'RGBA']
-    link(nt, sky, ins[0])
-    link(nt, soft, ins[1])
+    # two softboxes: a big one to the front left, a smaller one to the right, both a little above the horizon
+    acc = sky
+    for d, k in (((-0.55, -0.7, 0.45), 1.0), ((0.8, -0.3, 0.35), 0.6)):
+        dirv = nt.nodes.new('ShaderNodeVectorMath')
+        dirv.operation = 'DOT_PRODUCT'
+        dirv.inputs[1].default_value = Vector(d).normalized()
+        nt.links.new(tc.outputs['Generated'], dirv.inputs[0])
+        soft = ramp(nt, dirv.outputs['Value'], [(0.84, (0, 0, 0)), (0.92, (box * k, box * k * 0.98, box * k * 0.94))])
+        add = nt.nodes.new('ShaderNodeMix')
+        add.data_type = 'RGBA'
+        add.blend_type = 'ADD'
+        add.inputs['Factor'].default_value = 1.0
+        ins = [q for q in add.inputs if q.type == 'RGBA']
+        link(nt, acc, ins[0])
+        link(nt, soft, ins[1])
+        acc = [q for q in add.outputs if q.type == 'RGBA'][0]
     bg = nt.nodes['Background']
-    nt.links.new([q for q in add.outputs if q.type == 'RGBA'][0], bg.inputs['Color'])
+    nt.links.new(acc, bg.inputs['Color'])
 
 
 def quick_on_cpu(quick=False):
@@ -569,3 +572,221 @@ def _pack_before_colorspace():
 
 
 _pack_before_colorspace()
+
+
+# ------------------------------------------------------------------ sheets traced from a museum photograph
+
+
+def photo_field(path, crop, gold=True, blur=1, down=1):
+    """A 0..1 field of where the object is, read off a photograph on a dark ground: crop = (x0, y0, x1, y1)
+    in pixels. Bright, warm pixels count (gold); a box blur `blur` pixels wide softens the staircase so the
+    traced line runs smooth. Row 0 is the top of the picture."""
+    import bpy
+    import numpy as np
+    img = bpy.data.images.load(path, check_existing=True)
+    w, h = img.size
+    a = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)[::-1, :, :3]                 # Blender's rows run bottom up
+    x0, y0, x1, y1 = crop
+    a = a[y0:y1, x0:x1]
+    # back to display values, then the same test a person would make: bright and warm
+    a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(np.clip(a, 0, 1), 1 / 2.4) - 0.055)
+    lum = 0.3 * a[..., 0] + 0.59 * a[..., 1] + 0.11 * a[..., 2]
+    m = (lum > 55 / 255) & ((a[..., 0] - a[..., 2] > 15 / 255) if gold else True)
+    m = clean_mask(m)
+    f = m.astype(np.float32)
+    if down > 1:
+        hh, ww = (f.shape[0] // down) * down, (f.shape[1] // down) * down
+        f = f[:hh, :ww].reshape(hh // down, down, ww // down, down).mean(axis=(1, 3))
+    for _ in range(blur):
+        p = np.pad(f, 1, mode='edge')
+        f = (p[:-2, :-2] + p[:-2, 1:-1] + p[:-2, 2:] + p[1:-1, :-2] + p[1:-1, 1:-1] + p[1:-1, 2:] + p[2:, :-2] + p[2:, 1:-1] + p[2:, 2:]) / 9
+    return f, m
+
+
+def _label(m):
+    """Connected pieces of a boolean picture (4-neighbour): (labels, sizes)."""
+    import numpy as np
+    h, w = m.shape
+    lab = np.zeros((h, w), dtype=np.int32)
+    sizes = [0]
+    flat = m.ravel()
+    lf = lab.ravel()
+    n = 0
+    for start in np.flatnonzero(flat):
+        if lf[start]:
+            continue
+        n += 1
+        stack = [start]
+        lf[start] = n
+        cnt = 0
+        while stack:
+            i = stack.pop()
+            cnt += 1
+            y, x = divmod(i, w)
+            for j in ((i - w) if y else -1, (i + w) if y < h - 1 else -1, (i - 1) if x else -1, (i + 1) if x < w - 1 else -1):
+                if j >= 0 and flat[j] and not lf[j]:
+                    lf[j] = n
+                    stack.append(j)
+        sizes.append(cnt)
+    return lab, np.array(sizes)
+
+
+def clean_mask(m, speck=40, pinhole=60):
+    """Drop loose specks of the background that read as gold, and fill the pinholes that tarnish leaves
+    inside the gold; keep only the largest piece of gold (the sheet is one piece)."""
+    import numpy as np
+    lab, sz = _label(m)
+    if len(sz) > 1:
+        keep = np.zeros(len(sz), dtype=bool)
+        keep[1:] = sz[1:] >= max(speck, sz[1:].max() * 0.002)
+        m = keep[lab]
+    inv = ~m
+    lab, sz = _label(inv)
+    # a hole touching the border is the background itself
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])).tolist())
+    fill = np.array([(k not in border and k != 0 and s < pinhole) for k, s in enumerate(sz)])
+    return m | fill[lab]
+
+
+def trace(f, iso=0.5):
+    """Marching squares: closed loops [(x, y)] in pixel units (x right, y down) where f crosses iso."""
+    import numpy as np
+    h, w = f.shape
+    p = np.zeros((h + 2, w + 2), dtype=np.float32)
+    p[1:-1, 1:-1] = f
+    segs = {}
+    b = (p >= iso)
+    code = (b[:-1, :-1].astype(np.int8) * 8 + b[:-1, 1:] * 4 + b[1:, 1:] * 2 + b[1:, :-1] * 1)
+
+    def edge_pt(y, x, e):
+        # e: 0 top (y,x)-(y,x+1), 1 right, 2 bottom, 3 left; returns a point and a hashable key
+        if e == 0:
+            a, c = p[y, x], p[y, x + 1]; t = (iso - a) / (c - a); return (x + t - 1, y - 1), (y, x, 'h')
+        if e == 1:
+            a, c = p[y, x + 1], p[y + 1, x + 1]; t = (iso - a) / (c - a); return (x, y + t - 1), (y, x + 1, 'v')
+        if e == 2:
+            a, c = p[y + 1, x], p[y + 1, x + 1]; t = (iso - a) / (c - a); return (x + t - 1, y), (y + 1, x, 'h')
+        a, c = p[y, x], p[y + 1, x]; t = (iso - a) / (c - a); return (x - 1, y + t - 1), (y, x, 'v')
+
+    # each case: pairs of edges, oriented so the inside is on the left
+    TABLE = {1: [(3, 2)], 2: [(2, 1)], 3: [(3, 1)], 4: [(1, 0)], 5: [(3, 0), (1, 2)], 6: [(2, 0)], 7: [(3, 0)],
+             8: [(0, 3)], 9: [(0, 2)], 10: [(0, 1), (2, 3)], 11: [(0, 1)], 12: [(1, 3)], 13: [(1, 2)], 14: [(2, 3)]}
+    nxt = {}
+    pts = {}
+    ys, xs = np.nonzero((code > 0) & (code < 15))
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        for (e0, e1) in TABLE[int(code[y, x])]:
+            p0, k0 = edge_pt(y, x, e0)
+            p1, k1 = edge_pt(y, x, e1)
+            pts[k0], pts[k1] = p0, p1
+            nxt[k0] = k1
+    loops = []
+    seen = set()
+    for k in list(nxt):
+        if k in seen:
+            continue
+        loop = []
+        while k not in seen and k in nxt:
+            seen.add(k)
+            loop.append(pts[k])
+            k = nxt[k]
+        if len(loop) > 2:
+            loops.append(loop)
+    return loops
+
+
+def rdp(pts, tol):
+    """Douglas-Peucker on a closed loop."""
+    import numpy as np
+    P = np.asarray(pts, dtype=np.float64)
+    if len(P) < 8:
+        return pts
+    # split the loop at its two farthest points so each half is an open run
+    i0 = 0
+    i1 = int(np.argmax(((P - P[0]) ** 2).sum(1)))
+
+    def run(a):
+        if len(a) < 3:
+            return [0, len(a) - 1]
+        keep = np.zeros(len(a), dtype=bool)
+        keep[0] = keep[-1] = True
+        stack = [(0, len(a) - 1)]
+        while stack:
+            s, e = stack.pop()
+            if e - s < 2:
+                continue
+            d = a[e] - a[s]
+            L = np.hypot(*d) or 1e-9
+            seg = a[s + 1:e] - a[s]
+            dist = np.abs(seg[:, 0] * d[1] - seg[:, 1] * d[0]) / L
+            k = int(np.argmax(dist))
+            if dist[k] > tol:
+                keep[s + 1 + k] = True
+                stack += [(s, s + 1 + k), (s + 1 + k, e)]
+        return np.flatnonzero(keep)
+
+    A = P[i0:i1 + 1]
+    B = np.vstack([P[i1:], P[:1]])
+    ka = run(A)
+    kb = run(B)
+    out = [tuple(A[i]) for i in ka[:-1]] + [tuple(B[i]) for i in kb[:-1]]
+    return out
+
+
+def area(loop):
+    s = 0.0
+    n = len(loop)
+    for i in range(n):
+        x0, y0 = loop[i]
+        x1, y1 = loop[(i + 1) % n]
+        s += x0 * y1 - x1 * y0
+    return s / 2
+
+
+def traced_sheet(name, loops, thick, xform, min_area=0.0):
+    """Cut a sheet `thick` deep from traced loops (local metres, u right, v up; the holes are found by
+    even-odd, so open-work comes through), and add it to the part `name`, every vertex placed by
+    xform(Vector) -> Vector. Triangulated by constrained Delaunay, so loops that touch do no harm."""
+    from mathutils.geometry import delaunay_2d_cdt
+    verts, faces = [], []
+    for loop in loops:
+        if abs(area(loop)) < min_area:
+            continue
+        i0 = len(verts)
+        verts += [Vector((u, v)) for (u, v) in loop]
+        faces.append(list(range(i0, len(verts))))
+    out_v, _e, out_f, _o1, _o2, _o3 = delaunay_2d_cdt(verts, [], faces, 3, 1e-7)
+    bm = part(name).bm
+    tmp = bmesh.new()
+    tv = [tmp.verts.new((p.x, p.y, 0.0)) for p in out_v]
+    for f in out_f:
+        try:
+            tmp.faces.new([tv[i] for i in f])
+        except ValueError:
+            pass
+    bmesh.ops.triangulate(tmp, faces=tmp.faces[:])
+    top = {v: bm.verts.new(xform(Vector((v.co.x, v.co.y, thick)))) for v in tmp.verts}
+    bot = {v: bm.verts.new(xform(Vector((v.co.x, v.co.y, 0.0)))) for v in tmp.verts}
+    n = 0
+    for f in tmp.faces:
+        vs = list(f.verts)
+        try:
+            bm.faces.new([top[v] for v in vs]); bm.faces.new([bot[v] for v in reversed(vs)]); n += 2
+        except ValueError:
+            pass
+    for e in tmp.edges:
+        if len(e.link_faces) == 1:
+            f = e.link_faces[0]
+            # keep the wall's winding with the face's: walk the edge the way the face does
+            a_, b_ = e.verts
+            loop = [l for l in f.loops if l.edge == e][0]
+            if loop.vert != a_:
+                a_, b_ = b_, a_
+            try:
+                bm.faces.new((top[b_], top[a_], bot[a_], bot[b_])); n += 2
+            except ValueError:
+                pass
+    tmp.free()
+    return n

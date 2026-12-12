@@ -28,5 +28,35 @@
     "invention": "None intended. The gold is shown bright and worn as when worn, not as found.",
     "preview": "scripts/blender/previews/relics/silla-gold-crown.jpg",
     "kb": 1029
+  },
+  {
+    "id": "muryeong-diadem",
+    "title": "King Muryeong's gold cap ornaments on the black silk cap (무령왕 금제 관식, National Treasure 154)",
+    "glb": "/models/relics/muryeong-diadem.glb",
+    "script": "scripts/blender/muryeong-diadem.py",
+    "triangles": 23682,
+    "code": {
+      "import": "$lib/stage/build/baekjeHats: baekjeCrown",
+      "call": "baekjeCrown(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'baekje' ('Baekje flame crown', make: (m) => baekjeCrown(m), mount 'cap', yaw 0.5). The glb replaces the whole group baekjeCrown returns, cap and ornaments together: origin at the centre of the cap's foot, true size in metres, front +Z; scale 1, no rotation (the hall's yaw still applies).",
+    "up": "glTF Y-up. The cap's front faces +Z; the two ornaments stand flat on its left and right sides (±X), their faces outward. Origin at the centre of the cap's foot; the cap rises to y 0.22, the flame tips to about y 0.32.",
+    "camera": {
+      "both": [
+        0.55,
+        0.25,
+        0.6
+      ],
+      "target": [
+        0,
+        0.14,
+        0
+      ]
+    },
+    "record": "Tomb of King Muryeong (opened 1971), Gongju National Museum: a pair of thin gold sheets, 30.7 and 29.2 cm tall, honeysuckle vines and palmettes rising like flame from a tang, two drooping branches at the foot, 127 small spangles on twisted wire on each; the two differ and neither is symmetrical. The outline of each is traced from the museum's photograph. Old Book of Tang: the king of Baekje wore a black silk cap dressed with gold flowers (烏羅冠 金花爲飾).",
+    "reading": "The cap (no cloth survived): a tall rounded black gauze cap with a band, the ornaments at its two sides as the hall shows them. Where each spangle sits. The repoussé lines inside the outline are given only by a hammered surface.",
+    "invention": "None intended.",
+    "preview": "scripts/blender/previews/relics/muryeong-diadem.jpg",
+    "kb": 483
   }
 ]
