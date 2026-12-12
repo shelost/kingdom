@@ -135,7 +135,7 @@ for side in (-1, 1):
         th0 = deck_half(u)[1]
         r = [hull_pt(u, th, side, -0.07) for th in ths(th0, math.pi / 2, 3)]
         rows.append(list(reversed(r)) if side > 0 else r)
-    grid_surface('red', rows)
+    grid_surface('lining', rows)
 # the deck: planks across a gentle camber
 rows = []
 for j in range(NU + 1):
@@ -145,30 +145,30 @@ for j in range(NU + 1):
 grid_surface('deck', [list(reversed(r)) for r in rows])
 # the gunwale: a rolled gold rail; a gold wale at the waist; the frieze of gold clouds between
 for side in (-1, 1):
-    g = [hull_pt(0.01 + 0.98 * j / 96, math.pi / 2, side) + Vector((0, 0, 0.02)) for j in range(97)]
-    sweep('gold', g, (side, 0, 0), [(math.cos(q * math.pi / 4) * 0.09, math.sin(q * math.pi / 4) * 0.07) for q in range(9)])
-    w = [hull_pt(0.02 + 0.96 * j / 96, TH_SPLIT, side, 0.015) for j in range(97)]
+    g = [hull_pt(0.01 + 0.98 * j / 56, math.pi / 2, side) + Vector((0, 0, 0.02)) for j in range(57)]
+    sweep('gold', g, (side, 0, 0), [(math.cos(q * math.pi / 3) * 0.09, math.sin(q * math.pi / 3) * 0.07) for q in range(7)])
+    w = [hull_pt(0.02 + 0.96 * j / 48, TH_SPLIT, side, 0.015) for j in range(49)]
     sweep('gold', w, lambda i, s=side: (s, 0, -0.3), [(math.cos(q * math.pi / 3) * 0.035, math.sin(q * math.pi / 3) * 0.035) for q in range(7)])
-    w2 = [hull_pt(0.04 + 0.92 * j / 96, TH_SPLIT * 0.7, side, 0.01) for j in range(97)]
-    sweep('gold', w2, lambda i, s=side: (s, 0, -0.6), [(math.cos(q * math.pi / 3) * 0.022, math.sin(q * math.pi / 3) * 0.022) for q in range(7)])
+    w2 = [hull_pt(0.04 + 0.92 * j / 48, TH_SPLIT * 0.7, side, 0.01) for j in range(49)]
+    sweep('gold', w2, lambda i, s=side: (s, 0, -0.6), [(math.cos(q * math.pi / 2) * 0.022, math.sin(q * math.pi / 2) * 0.022) for q in range(5)])
     # cloud scrolls in relief along the flank, each a pair of coils back to back with a tail
-    for k in range(11):
-        uc = 0.1 + k * 0.08
+    for k in range(6):
+        uc = 0.13 + k * 0.148
         thc = (TH_SPLIT + math.pi / 2) / 2 + 0.03
         for d in (-1, 1):
             pts = []
-            for i in range(21):
-                t = i / 20
+            for i in range(15):
+                t = i / 14
                 a = t * 1.6 * TAU
                 rr = 0.17 * (1 - 0.78 * t)
                 pts.append(hull_pt(uc + d * 0.012 + d * math.cos(a) * rr / LH * side * -1, thc + math.sin(a) * rr / 1.4 * d, side, 0.02))
-            ttube('gold', pts, [0.028 * (1 - 0.55 * i / 20) for i in range(21)], 4, close_tip=False)
-        tail = [hull_pt(uc - 0.03 + 0.06 * t, thc - 0.17 + 0.03 * math.sin(t * math.pi), side, 0.02) for t in [i / 10 for i in range(11)]]
-        ttube('gold', tail, [0.02 * (1 - 0.7 * i / 10) for i in range(11)], 4, close_tip=False)
+            ttube('gold', pts, [0.028 * (1 - 0.55 * i / 14) for i in range(15)], 4, close_tip=False)
+        tail = [hull_pt(uc - 0.03 + 0.06 * t, thc - 0.17 + 0.03 * math.sin(t * math.pi), side, 0.02) for t in [i / 6 for i in range(7)]]
+        ttube('gold', tail, [0.02 * (1 - 0.7 * i / 6) for i in range(7)], 4, close_tip=False)
     # gold studs along the gunwale's foot
-    for j in range(44):
-        u = 0.06 + 0.88 * j / 43
-        stud('gold', hull_pt(u, math.pi / 2 - 0.09, side, 0.02), hull_pt(u, math.pi / 2 - 0.09, side, 0.1) - hull_pt(u, math.pi / 2 - 0.09, side, 0.0), 0.03, 8)
+    for j in range(24):
+        u = 0.06 + 0.88 * j / 23
+        stud('gold', hull_pt(u, math.pi / 2 - 0.09, side, 0.02), hull_pt(u, math.pi / 2 - 0.09, side, 0.1) - hull_pt(u, math.pi / 2 - 0.09, side, 0.0), 0.034, 6)
 
 # ------------------------------------------------------------------ the balustrade along the gunwale, lotus lanterns on arms
 LANTERN = [(0.001, 0.0), (0.09, 0.02), (0.16, 0.08), (0.19, 0.17), (0.17, 0.27), (0.11, 0.34), (0.05, 0.37), (0.001, 0.38)]
@@ -176,12 +176,12 @@ LANTERN = [(0.001, 0.0), (0.09, 0.02), (0.16, 0.08), (0.19, 0.17), (0.17, 0.27),
 
 def lotus_lantern(c, s=1.0):
     """A lotus lantern: a pink bud of petals over a green calyx, a red tassel under it."""
-    bkit.lathe('lotus', [(r * s, h * s) for (r, h) in LANTERN], c.x, c.y, c.z - 0.38 * s, 12)
-    for k in range(8):
-        a = TAU * (k + 0.5) / 8
+    bkit.lathe('lotus', [(r * s, h * s) for (r, h) in LANTERN], c.x, c.y, c.z - 0.38 * s, 8)
+    for k in range(6):
+        a = TAU * (k + 0.5) / 6
         d = Vector((math.cos(a), math.sin(a), 0))
         pts = [c + Vector((0, 0, -0.34 * s)) + d * 0.1 * s, c + Vector((0, 0, -0.24 * s)) + d * 0.21 * s, c + Vector((0, 0, -0.08 * s)) + d * 0.2 * s, c + Vector((0, 0, 0.04 * s)) + d * 0.08 * s]
-        ttube('lotus', pts, [0.03 * s, 0.07 * s, 0.05 * s, 0.003], 5, flat=0.3, ref=d)
+        ttube('lotus', pts, [0.035 * s, 0.085 * s, 0.06 * s, 0.003], 4, flat=0.3, ref=d)
     bkit.lathe('calyx', [(0.001, 0.0), (0.09 * s, 0.01 * s), (0.07 * s, 0.05 * s), (0.001, 0.06 * s)], c.x, c.y, c.z - 0.43 * s, 10)
     bkit.cyl('tassel', c.x, c.y, c.z - 0.75 * s, c.z - 0.44 * s, 0.05 * s, 0.012 * s, 8)
 
@@ -193,7 +193,7 @@ for side in (-1, 1):
         p = hull_pt(u, math.pi / 2, side) + Vector((-side * 0.03, 0, 0.09))
         posts.append(p)
         box('red', p.x, p.y, p.z + 0.22, 0.06, 0.06, 0.44)
-        bkit.lathe('gold', [(0.0, 0.0), (0.045, 0.0), (0.055, 0.04), (0.04, 0.09), (0.02, 0.12), (0.0, 0.14)], p.x, p.y, p.z + 0.44, 8)
+        bkit.lathe('gold', [(0.0, 0.0), (0.055, 0.03), (0.035, 0.09), (0.0, 0.14)], p.x, p.y, p.z + 0.44, 6)
     for zz, w_, h_ in ((0.4, 0.06, 0.05), (0.14, 0.05, 0.04)):
         rail = [p + Vector((0, 0, zz)) for p in posts]
         sweep('red', rail, (side, 0, 0), [(-w_ / 2, -h_ / 2), (w_ / 2, -h_ / 2), (w_ / 2, h_ / 2), (-w_ / 2, h_ / 2), (-w_ / 2, -h_ / 2)], smooth=False)
@@ -202,7 +202,7 @@ for side in (-1, 1):
         m = (a + b) / 2
         box('gold', m.x, m.y, m.z + 0.27, 0.02, (a - b).length - 0.12, 0.17)
     # lanterns hung from gilt arms over the water, at every fourth post
-    for j in range(2, 34, 5):
+    for j in range(3, 34, 7):
         p = posts[j]
         arm = [p + Vector((0, 0, 0.42)), p + Vector((side * 0.2, 0, 0.62)), p + Vector((side * 0.45, 0, 0.66)), p + Vector((side * 0.58, 0, 0.58))]
         ttube('gold', arm, [0.018, 0.016, 0.014, 0.012], 6, close_tip=False)
@@ -221,7 +221,7 @@ ctrl = [root + Vector((0, 0.5, -0.1)), root, root + Vector((0, -0.55, 1.0)), roo
 neck = curve_pts(ctrl, 56)
 K = 1.65
 rad = [0.62 - 0.3 * (i / 56) ** 0.7 for i in range(57)]
-L, F, S, U = dk.dragon('dragon', 'mane', neck, rad, Vector((0, -1, -0.12)), K, faces=7000, pearl=True, lean=(0, 1, 0))
+L, F, S, U = dk.dragon('dragon', 'mane', neck, rad, Vector((0, -1, -0.12)), K, faces=3600, pearl=True, lean=(0, 1, 0), manes=9)
 # a beard of flames down the front of the neck, and fins at the throat
 for i in range(10, 44, 4):
     p = neck[i]
@@ -328,8 +328,8 @@ bkit.lathe('silk', [(0.001, 0.0), (0.36, 0.0), (0.38, 0.05), (0.34, 0.1), (0.001
 halo = [Vector((math.cos(a) * 0.62, CY + 0.42, LZ + 1.25 + math.sin(a) * 0.82)) for a in [math.pi * (-0.15 + 1.3 * i / 40) for i in range(41)]]
 for k, sc in enumerate((1.0, 0.8)):
     ring = [Vector((h.x * sc, h.y, LZ + 1.25 + (h.z - LZ - 1.25) * sc)) for h in halo]
-    ttube('gold', ring, [0.045 - 0.012 * k] * 41, 6, flat=0.4, ref=(0, 1, 0), close_tip=False)
-for i in range(0, 41, 2):
+    ttube('gold', ring, [0.045 - 0.012 * k] * 41, 4, flat=0.4, ref=(0, 1, 0), close_tip=False)
+for i in range(0, 41, 3):
     h = halo[i]
     d = Vector((h.x, 0, h.z - LZ - 1.25)).normalized()
     pts = [h, h + d * 0.1 + Vector((0, 0, 0.04)), h + d * 0.17 + Vector((0, 0, 0.12))]
@@ -394,6 +394,7 @@ dk.gold_mat(M, 'gilt', (0.62, 0.38, 0.08), (0.9, 0.62, 0.17))
 dk.gold_mat(M, 'horn', (0.66, 0.44, 0.13), (0.88, 0.68, 0.28), 0.3, 0.3)
 dk.lacquer(M, 'hull', (0.012, 0.011, 0.014), (0.03, 0.028, 0.032), (0.12, 0.08, 0.05), 0.22, 0.5)
 dk.lacquer(M, 'red', (0.3, 0.025, 0.02), (0.42, 0.04, 0.03), (0.05, 0.01, 0.01))
+dk.lacquer(M, 'lining', (0.3, 0.025, 0.02), (0.42, 0.04, 0.03), (0.05, 0.01, 0.01))
 dk.scales(M, 'flank', (0.012, 0.05, 0.035), (0.05, 0.17, 0.11), (0.25, 0.17, 0.05), 0.3, 9)
 dk.scales(M, 'dragon', (0.015, 0.07, 0.045), (0.07, 0.24, 0.15), (0.3, 0.2, 0.06), 0.3, 14)
 dk.mane_mat(M, 'mane', (0.02, 0.12, 0.08), (0.12, 0.42, 0.3))
@@ -421,11 +422,11 @@ for nm, lo, hi in (('streamerBlue', (0.03, 0.1, 0.35), (0.08, 0.2, 0.55)), ('str
 M = shipkit.used(M)
 
 VIEWS = (((13.0, -12.0, 6.0), (0, -0.5, 2.6), 36), ((-9.0, -10.5, 5.5), (0, -5.0, 3.6), 40), ((10.0, 9.0, 5.0), (0, 2.0, 2.4), 38), ((4.5, -5.0, 3.8), (0, 0.2, 2.6), 36))
-SIZES = {'hull': 0.5, 'flank': 1, 'red': 0.5, 'deck': 0.5, 'gold': 1, 'gilt': 0.125, 'horn': 0.25, 'dragon': 1, 'mane': 0.5, 'lacquer': 0.25, 'dancheong': 0.25,
+SIZES = {'hull': 0.5, 'flank': 1, 'red': 0.5, 'lining': 0.25, 'deck': 0.5, 'gold': 1, 'gilt': 0.125, 'horn': 0.25, 'dragon': 1, 'mane': 0.5, 'lacquer': 0.25, 'dancheong': 0.25,
          'tile': 0.5, 'tileRoof': 0.25, 'ridge': 0.125, 'lotus': 0.25, 'calyx': 0.06, 'tassel': 0.06, 'silk': 0.06, 'rope': 0.06,
          'ivory': 0.125, 'tongue': 0.06, 'gem': 0.06, 'pearl': 0.125}
 for nm in STREAMERS:
     SIZES[nm] = 0.125
 vkit.finish(OUT, M, SIZES, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.8, ground=0.97,
-            thin=STREAMERS, solid=(), bevels={'red': 0.012, 'dancheong': 0.012},
+            thin=STREAMERS, solid=(), shells=('gold', 'red', 'lotus', 'calyx', 'tassel', 'lacquer', 'mane', 'dancheong', 'horn', 'ivory'), bevels={'dancheong': 0.012},
             pbr=('gold', 'hull', 'flank', 'dragon', 'red', 'deck', 'tile'), pbr_scale=0.5)

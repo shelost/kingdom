@@ -189,6 +189,8 @@ def tiled_roof(cx, cy, rz0, CW, CL, RO=0.8, RH=1.5, chimi=True, lift=0.35, rafte
         return rz0 + RH * u ** 1.2 + lift * c ** 3
 
     ridge_half = rl - rw
+    bm = part('tileRoof').bm
+    n0 = len(bm.faces)
     for sx in (-1, 1):
         rows = []
         for j in range(9):
@@ -203,9 +205,15 @@ def tiled_roof(cx, cy, rz0, CW, CL, RO=0.8, RH=1.5, chimi=True, lift=0.35, rafte
             y = cy + sy * (rl - d)
             rows.append([(cx - (rw - d) + 2 * (rw - d) * a / 10, y, croof(cx - (rw - d) + 2 * (rw - d) * a / 10, y, d)) for a in range(11)])
         grid_surface('tileRoof', rows if sy < 0 else [list(reversed(r)) for r in rows])
+    # the slopes face up and out, whichever way their rows ran
+    bm.faces.ensure_lookup_table()
+    for f in bm.faces[n0:]:
+        f.normal_update()
+        if f.normal.z < 0:
+            f.normal_flip()
     # the soffit, so the eaves are not seen through from the deck
     grid_surface('tileRoof', [[(cx - rw, cy - rl, rz0 - 0.02), (cx - rw, cy + rl, rz0 - 0.02)], [(cx + rw, cy - rl, rz0 - 0.02), (cx + rw, cy + rl, rz0 - 0.02)]], smooth=False)
-    half = [(math.cos(math.pi * q / 4) * 0.07, math.sin(math.pi * q / 4) * 0.065) for q in range(5)]
+    half = [(math.cos(math.pi * q / 4) * 0.07, math.sin(math.pi * q / 4) * 0.065) for q in range(4, -1, -1)]  # wound so the tiles face up
     n = max(6, round(2 * rl / 0.34))
     for sx in (-1, 1):
         for i in range(n):
