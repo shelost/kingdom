@@ -453,7 +453,7 @@ export const STAGE_SITES: StageSite[] = [
 			'Measured (Bonghwang-dong, some seventy seasons of digging): docking works, revetment stones along the old shore, raised buildings in rows, a rampart about 1.5 km round, ironworking, and the Hoehyeon-ri shell midden, 130 by 30 m and 6–7 m high. The landing stage dug in 2002 set its posts on wooden planks as footings.',
 			'Measured and read: a hull plank of camphor and a fitting of Japanese cedar, read as from a ship built in Japan (Lee and Kim 2015). Gaya stoneware is found across Japan, and Wa pottery at Bonghwang-dong.',
 			'Reading: the bay came up to the foot of the hill; flat-bottomed hulls took the ground on the mud at low water and floated off on the flood.',
-			'Invention: the stage’s 36 m and its posts every 2 m, the bank’s height, the five stores and their size, the cargo’s arrangement, the steelyard, the ships’ places, the tide. The modern reconstruction on the site is not followed.'
+			'Invention: the stage’s 36 m and its posts every 2 m, the bank’s height, the five stores and their size, the cargo’s arrangement, the weighing mat, the ships’ places, the tide. The modern reconstruction on the site is not followed.'
 		],
 		eras: [{ year: 450, en: '450 · Golden Gaya trading with Wa', ko: '450 · 왜와 교역하는 금관가야' }]
 	},

@@ -22,7 +22,7 @@ UNKNOWN: the stage's length, its post count and spacing, the water's depth at it
 INVENTION: every size here. The stage 3 m wide and 36 m long on posts every 2 m; the deck 1.5 m over the
   mid-tide water; the bank 2 m high, faced with stone on a batter; five stores 4 x 4 m on nine posts each,
   their floors 1.5 m up, thatched; the cargo (jars, bundles of ingots, bolts of hemp, straw bags of grain)
-  and the steelyard. The on-site reconstruction at Bonghwang-dong (2002-05) is modern and is not followed.
+  and the weighing mat. The on-site reconstruction at Bonghwang-dong (2002-05) is modern and is not followed.
 
 Z up. Origin on the top of the bank where the landing stage leaves it. The bank runs along X; the sea is
 to -Y (the stage's +z), the land to +Y.
@@ -233,16 +233,9 @@ for i in range(9):
     z = 0.26 if i < 6 else 0.72
     yy = 3.3 + (i // 3) * 0.75 if i < 6 else 3.68
     beam_between('straw', (x, yy - 0.36, z), (x, yy + 0.36, z), 0.27, 0.27, 10)
-# a steelyard hung from a tripod, a stone weight on its arm
-TX, TY = 0.8, 4.6
-for a in (0.3, 2.4, 4.5):
-    beam_between('post', (TX + math.cos(a) * 0.9, TY + math.sin(a) * 0.9, 0.0), (TX, TY, 2.3), 0.05, 0.05, 6)
-beam_between('rope', (TX, TY, 2.3), (TX, TY, 1.55), 0.01, 0.01, 4)
-beam_between('wood', (TX - 0.35, TY, 1.5), (TX + 0.9, TY, 1.56), 0.025, 0.02, 6)
-beam_between('rope', (TX - 0.3, TY, 1.5), (TX - 0.3, TY, 1.05), 0.008, 0.008, 4)
-box('wood', TX - 0.3, TY, 1.0, 0.36, 0.36, 0.05)
-beam_between('rope', (TX + 0.7, TY, 1.55), (TX + 0.7, TY, 1.35), 0.008, 0.008, 4)
-lathe('stone', [(0.0, 0.0), (0.06, 0.0), (0.07, 0.06), (0.05, 0.12), (0.0, 0.13)], TX + 0.7, TY, 1.22, 6)
+# a mat where the weighing is done: the pan balance itself is the money prop builder's (a pan balance with
+# Daho-ri's bronze ring weights; no steelyard of the period has been dug in Korea), placed on the stage
+box('straw', 0.8, 4.6, 0.01, 1.4, 1.0, 0.02)
 # timber for ship repairs, and a hull plank laid by on the bank
 for i in range(6):
     beam_between('wood', (14.0, 2.5 + i * 0.32, 0.15 + (i % 2) * 0.28), (20.0, 2.5 + i * 0.32, 0.15 + (i % 2) * 0.28), 0.14, 0.14, 8)
