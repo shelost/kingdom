@@ -16,7 +16,9 @@ import platypi400i from '@fontsource/platypi/files/platypi-latin-400-italic.woff
 import platypi600 from '@fontsource/platypi/files/platypi-latin-600-normal.woff';
 import platypi600ext from '@fontsource/platypi/files/platypi-latin-ext-600-normal.woff';
 import notoSerifKr700 from '@fontsource/noto-serif-kr/files/noto-serif-kr-korean-700-normal.woff';
+import notoSerifKrCss from '@fontsource/noto-serif-kr/700.css?raw';
 import steleCss from '$lib/styles/stele-font.css?raw';
+import { hanjaFiles } from '$lib/server/og/hanja';
 import { STELE_FILES, type CardImage, type CardSpec } from '$lib/server/og/card';
 import type { CardFont } from '$lib/server/og/render';
 import type { RequestHandler } from './$types';
@@ -65,6 +67,45 @@ function loadStele(fetcher: typeof fetch, origin: string): Promise<CardFont[]> {
 		steleFonts = undefined;
 		return [];
 	}));
+}
+
+/**
+ * The printed face's hanja: some 120 small files, of which a card needs the one or two that
+ * hold its characters. `read()` knows only the assets a route imports outright, and the
+ * request's own `fetch` answers same-origin addresses from the app, which knows only `static/`.
+ * So these go over the network to the address the build gave them.
+ */
+const PRINT_ASSETS = import.meta.glob<string>('/node_modules/@fontsource/noto-serif-kr/files/noto-serif-kr-*-700-normal.woff', {
+	query: '?url',
+	import: 'default',
+	// a glob leaves node_modules out unless it is told to look everywhere
+	exhaustive: true
+});
+const printAsset = (file: string) => Object.entries(PRINT_ASSETS).find(([path]) => path.endsWith(`/${file}`))?.[1];
+
+const printFiles = new Map<string, Promise<Uint8Array | undefined>>();
+function loadPrintFile(file: string, origin: string): Promise<Uint8Array | undefined> {
+	let bytes = printFiles.get(file);
+	if (!bytes) {
+		bytes = (async () => {
+			const path = await printAsset(file)?.();
+			if (!path) return undefined;
+			const response = await fetch(origin + path, { signal: AbortSignal.timeout(FETCH_MS) });
+			if (!response.ok) throw new Error(`hanja ${response.status}`);
+			return bytesOf(response);
+		})().catch(() => {
+			// without the file its characters are left out of the card's fonts; the next card tries again
+			printFiles.delete(file);
+			return undefined;
+		});
+		printFiles.set(file, bytes);
+	}
+	return bytes;
+}
+
+async function loadPrintHanja(hanja: string, origin: string): Promise<CardFont[]> {
+	const files = await Promise.all(hanjaFiles(hanja, notoSerifKrCss).map((file) => loadPrintFile(file, origin)));
+	return files.flatMap((data, i) => (data ? [{ name: `Hanja ${i}`, data, weight: 700 as const, style: 'normal' as const }] : []));
 }
 
 let seal: Promise<string | undefined> | undefined;
@@ -128,14 +169,15 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
 	try {
 		const { renderCard } = await import('$lib/server/og/render');
 		const wantsStele = !!words.hanja && words.hanjaFace === 'stele';
-		const [fonts, stele, sealData, image] = await Promise.all([
+		const [fonts, stele, print, sealData, image] = await Promise.all([
 			loadBaseFonts(),
 			wantsStele ? loadStele(fetch, url.origin) : [],
+			words.hanja ? loadPrintHanja(words.hanja, url.origin) : [],
 			loadSeal(fetch, url.origin),
 			art ? loadArt(art, url.origin, fetch) : undefined
 		]);
 		const spec: CardSpec = { ...words, image, seal: sealData };
-		jpeg = await renderCard(spec, [...fonts, ...stele]);
+		jpeg = await renderCard(spec, [...fonts, ...stele, ...print]);
 	} catch (err) {
 		console.error('share card', params.card, err);
 		if (art) redirect(302, art);

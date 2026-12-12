@@ -13,6 +13,7 @@
  * The rules (what a card may show, and what it must never show) are in
  * `docs/brain/working/share-cards.md`.
  */
+import printCss from '@fontsource/noto-serif-kr/700.css?raw';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_KO, SITE_ORIGIN, SITE_TAGLINE } from '$lib/appInfo';
 import { ART } from '$lib/games/art';
 import { GAMES, gameById, gameHref } from '$lib/games/catalog';
@@ -24,6 +25,9 @@ import { EP_QUERY, episodeQueryId, episodes, resolveEpisodeIndex, type EpisodeRe
 import { SITE_LINKS, READ_PATH } from '$lib/siteLinks';
 import { arcNumber, entryId, episodeChapterLabel, episodeNumber, isPrologue, type EntryWithImages } from '$lib/story';
 import { STORY_FACTS } from '$lib/storyFacts';
+import steleCss from '$lib/styles/stele-font.css?raw';
+import { CARD_DRAWING } from './og/card';
+import { hanjaDrawable } from './og/hanja';
 import { chapters } from '$lib/storyWithImages';
 import { episodeThumbnail, storyStills } from '$lib/thumbnail.svelte';
 import { arcLabelAt, chapterHeadedBy, chapterNumberOf } from '$lib/tocTree';
@@ -78,10 +82,10 @@ function hash(text: string): string {
 	return (h >>> 0).toString(36);
 }
 
-/** The card's address. `v` changes when its words or picture do, so a stale card is never kept. */
+/** The card's address. `v` changes when its words, its picture or the drawing itself do, so a stale card is never kept. */
 function cardPath(kind: string, id: string, plan: CardPlan): string {
 	const file = id ? `/og/${kind}/${encodeURIComponent(id)}.jpg` : `/og/${kind}.jpg`;
-	return `${file}?v=${hash(JSON.stringify(plan))}`;
+	return `${file}?v=${hash(`${CARD_DRAWING}${JSON.stringify(plan)}`)}`;
 }
 
 /** At most `max` characters: whole sentences when at least one fits, else cut at a word. */
@@ -415,7 +419,13 @@ function gamePlan(id: string): CardPlan | null {
 /* ————— the card route's side ————— */
 
 /** The plan behind a card address (`/og/<kind>/<id>.jpg`), or null when there is no such card. */
-export function cardPlan(kind: string, id: string): CardPlan | null {
+/** The faces a card's hanja may be set in: Stele for the Samhan, the printed face for all. */
+function drawable(plan: CardPlan): boolean {
+	if (!plan.hanja) return true;
+	return plan.hanjaFace === 'stele' ? hanjaDrawable(plan.hanja, steleCss, printCss) : hanjaDrawable(plan.hanja, printCss);
+}
+
+function planFor(kind: string, id: string): CardPlan | null {
 	if (kind === 'site') return sitePlan();
 	if (kind === 'episode') return episodeById(id)?.plan ?? null;
 	if (kind === 'wiki') {
@@ -426,6 +436,15 @@ export function cardPlan(kind: string, id: string): CardPlan | null {
 	if (kind === 'game') return gamePlan(id);
 	if (kind === 'page') return pagePlan(id);
 	return null;
+}
+
+/** What the card of `kind` and `id` says. A hanja word the card's faces cannot draw is left off, never boxed. */
+export function cardPlan(kind: string, id: string): CardPlan | null {
+	const plan = planFor(kind, id);
+	if (!plan || drawable(plan)) return plan;
+	const { hanja, hanjaFace, ...rest } = plan;
+	void hanja, hanjaFace;
+	return rest;
 }
 
 /* ————— the page's side ————— */

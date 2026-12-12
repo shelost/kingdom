@@ -17,6 +17,10 @@ One layout, 1200×630, drawn on the server (`/og/…`):
 
 Hanja follow the Stele rule: the Samhan's are cut in Stele, Tang and Yamato keep the printed face (see [Stele](../art/stele-font.md)).
 
+**A card never draws an empty box.** The printed face (Noto Serif KR) is a Korean one: it holds 覇, 鎭 and 靑 but not the Chinese and Japanese forms 霸, 鎮 and 青. A browser borrows those from the reader's machine; a card has no machine to borrow from. So a hanja word that the card's faces cannot set whole is left off the card, and the Korean and English names stand alone (twelve cards on 2026-12-12, among them the Spring & Autumn story and the Tang garrisons). Adding a Chinese and a Japanese printed face to the card would bring them back; that is not done yet.
+
+**The words never climb into the seal.** The kicker stays on one line (set smaller, then cut), and the title steps down in size until the whole block fits under the seal. `share.test.ts` holds every card to this in all three forms.
+
 ## What a card must never show
 
 - **No intimate still** (from CANON). A card is the default experience, the part you could show anyone (see `AGENTS.md`, "Heat has a place"). The card takes the episode's thumbnail, which already leaves intimate stills out, and `share.test.ts` checks every episode.
@@ -38,7 +42,7 @@ A link with no card is a bare address, and nobody opens a bare address. The stil
 
 - `src/lib/server/share.ts`: what each page says (title, line, card plan, address, schema.org records) and the sitemap. Server only.
 - `src/hooks.server.ts`: writes the tags into the head of each rendered page. No page ships code or loads data for this; a page's own `<title>` and description are reused when it has them.
-- `src/lib/server/og/`: the card's layout (`card.ts`) and painter (`render.ts`: satori, resvg, a JPEG encoder). `src/routes/og/[...card]/+server.ts` serves it; the CDN holds each card for a week, and the address carries a `v` that changes when the card does.
+- `src/lib/server/og/`: the card's layout (`card.ts`) and painter (`render.ts`: satori, resvg, a JPEG encoder). `src/routes/og/[...card]/+server.ts` serves it; the CDN holds each card for a week, and the address carries a `v` that changes when the card does (its words, its picture, or `CARD_DRAWING` in `card.ts`, which is raised when the layout or fonts change).
 - `static/manifest.webmanifest`: the name and icon when the site is added to a home screen.
 
 ## Checking a card

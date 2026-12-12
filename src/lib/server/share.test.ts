@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { SITE_ORIGIN } from '$lib/appInfo';
+import { outlineBySlug } from '$lib/outlines';
 import { PROFILES } from '$lib/people';
 import { EP_QUERY, episodeQueryId, episodes, resolveEpisodeIndex } from '$lib/reading.svelte';
 import { chapters } from '$lib/storyWithImages';
+import { cardLayout, wordsFit } from './og/card';
 import { cardPlan, indexable, readHead, shareFor, sitemapPaths, sitemapXml, withShareTags } from './share';
 
 const at = (path: string) => new URL(path, 'https://www.kingforall.com');
@@ -171,5 +173,43 @@ describe('the sitemap', () => {
 		expect(xml.startsWith('<?xml')).toBe(true);
 		expect(xml).not.toMatch(/&(?!amp;|lt;|gt;|quot;)/);
 		expect(xml.match(/<url>/g)).toHaveLength(paths.length);
+	});
+});
+
+describe('hanja', () => {
+	it('never draws a box: a word the card’s faces cannot set is left off the card', () => {
+		expect(cardPlan('wiki', 'sudingfang')?.hanja).toBe('蘇定方');
+		// 霸 is the Chinese form; the printed face, a Korean one, holds only 覇
+		expect(outlineBySlug('chunchu')?.hanja).toContain('霸');
+		const spring = cardPlan('story', 'chunchu');
+		expect(spring?.title).toBeTruthy();
+		expect(spring?.hanja).toBeUndefined();
+	});
+
+	it('still shows the hanja on nearly every card that has them', () => {
+		const withHanja = PROFILES.filter((p) => !p.retired && p.hanja);
+		const kept = withHanja.filter((p) => cardPlan('wiki', p.id)?.hanja);
+		expect(withHanja.length - kept.length).toBeLessThan(25);
+	});
+});
+
+describe('fit', () => {
+	const data = 'data:image/png;base64,';
+	const shapes = [undefined, { data, width: 1000, height: 1500 }, { data, width: 1200, height: 800 }];
+
+	it('keeps the words of every card under the seal, with or without a picture', () => {
+		const cards = sitemapPaths()
+			.map((path) => {
+				const url = new URL(path, SITE_ORIGIN);
+				const [, kind, id] = new URL(shareFor(url).card, SITE_ORIGIN).pathname.match(/^\/og\/([a-z]+)(?:\/(.+))?\.jpg$/)!;
+				return { path, plan: cardPlan(kind, id ?? '') };
+			})
+			.filter((c) => c.plan);
+		expect(cards.length).toBeGreaterThan(1000);
+		for (const { path, plan } of cards) {
+			const { art, ...words } = plan!;
+			void art;
+			for (const image of shapes) expect(wordsFit({ ...words, image }), `${path} (${cardLayout({ ...words, image })})`).toBe(true);
+		}
 	});
 });
