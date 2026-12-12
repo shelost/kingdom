@@ -9,12 +9,12 @@
 
 	/* The four open fonts Stele is averaged from, in the order the build reads them. */
 	const SOURCES = [
-		{ name: 'Stick', family: "'Stick'", by: 'Fontworks' },
-		{ name: 'Shippori Antique B1', family: "'Shippori Antique B1'", by: 'Fontdasu' },
-		{ name: 'Kiwi Maru', family: "'Kiwi Maru'", by: 'Kiwi-KawagotoKajiru' },
-		{ name: 'Chiron GoRound TC', family: "'Chiron GoRound TC'", by: 'Chiron Fonts' }
+		{ name: 'Stick', family: "'Stick'" },
+		{ name: 'Shippori Antique B1', family: "'Shippori Antique B1'" },
+		{ name: 'Kiwi Maru', family: "'Kiwi Maru'" },
+		{ name: 'Chiron GoRound TC', family: "'Chiron GoRound TC'" }
 	];
-	/* 庾 is outside the Japanese JIS X 0208 set, so the two Japanese fonts built on it lack it; Stele takes the other two. */
+	/* 庾 is outside JIS X 0208, the older Japanese set Stick and Kiwi Maru cover; Stele takes the two that draw it. */
 	const MISSING: Record<string, string[]> = { 庾: ['Stick', 'Kiwi Maru'] };
 	const MAKING = ['王', '麗', '庾'];
 	const SOURCE_HREF = `https://fonts.googleapis.com/css2?family=Stick&family=Shippori+Antique+B1&family=Kiwi+Maru:wght@500&family=Chiron+GoRound+TC:wght@500&text=${encodeURIComponent(MAKING.join(''))}&display=swap`;
@@ -147,8 +147,8 @@
 			</table>
 		</div>
 		<p class="note small">
-			庾, in Kim Yushin’s name, is missing from the two Japanese fonts: it lies outside their JIS X 0208 set, though Korean KS X 1001 has it. Stele averages
-			the two that draw it.
+			庾, in Kim Yushin’s name, is missing from Stick and Kiwi Maru: it lies outside JIS X 0208, the older Japanese set they cover, though the Korean set
+			KS X 1001 has it. Stele averages the two fonts that draw it.
 		</p>
 	</section>
 
@@ -245,13 +245,16 @@
 	}
 
 	.rubbing {
+		justify-self: end;
+		width: max-content;
+		max-width: 100%;
 		margin: 0;
-		max-width: min(32rem, 100%);
 	}
 
 	.grid {
 		--cell: clamp(2.6rem, 6.2vw, 4.4rem);
 		display: grid;
+		width: max-content;
 		grid-template-rows: repeat(var(--rows), var(--cell));
 		grid-auto-columns: var(--cell);
 		grid-auto-flow: column;
@@ -279,6 +282,8 @@
 
 	figcaption {
 		display: grid;
+		width: 0;
+		min-width: 100%;
 		gap: 0.35rem;
 		margin-top: 0.75rem;
 		font-size: 0.85rem;
