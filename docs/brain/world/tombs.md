@@ -44,3 +44,12 @@ The wiki's tomb cards show each tomb as a **site**, not a lone mound: the ground
 - **INVENTION:** the ground, trees and their count, the gate, hall and path, the lantern and table placing, the weathering. The textures are painted by code, not photographed.
 
 **Muryeong's tomb is shown cut open.** It is much more than a door: the mound is about 20 m across and 7.7 m high over a brick chamber 4.2 m long, 2.72 m wide and 3.14 m high under a barrel vault, entered from the south by a passage 2.9 m long and about 1.04 m wide, with five lamp niches, a stone guardian beast and two epitaph stones in the passage, a drain, and two coffins of Japanese umbrella pine side by side. The model cuts the mound along its length so the vault, the passage and the king's coffin show; the queen's coffin lies on the cut-away side. READING: the coffins' places and the brick thickness. INVENTION: the grass, pines and the few gold pieces laid out.
+
+## The hall of tombs (added 2026-12-12)
+
+**CANON** (Heewon, 2026-12-12: "a new hall where we can see all the tombs, set outside like the vehicles one"). `/stage?site=tombs`, hall VI: every tomb of `TOMBS` at true size on one open lawn under the sky, no building, so a dolmen stands against a king's mound and a stone pyramid. Rows by kingdom (Goguryeo; Baekje with Mahan; Silla; Gaya; the dolmens of Old Joseon) or by kind.
+
+- Code: `src/lib/stage/build/tombHall.ts`. It uses `buildHall` with `open: true` (no building, no water, a lawn to the horizon) and the mount `'ground'` (no stand; the piece stands on its own ground and does not lift or turn when picked, and nothing dims).
+- Each tomb is its baked site (`tombSites.ts`, `loadSite`); until it arrives, the code-built mound of `tombModels.ts` stands in at true size. The rows are laid out by each site's baked extent (`EXTENT`, read from the glbs' bounds): re-measure if `tomb-sites.py` is baked again with other ground sizes.
+- The rows lie 400 m apart because the great precincts (Daereungwon, Muyeol's, the Gaya ridges) run to some 380 m. The hall loads all 39 sites (about 28 MB); that is its known cost.
+- RECORD, READING and INVENTION are the tombs' own (above): the lawn, the pines round it and the stone lanterns at its head are INVENTION.
