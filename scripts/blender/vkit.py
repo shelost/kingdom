@@ -70,8 +70,33 @@ def quick_preview(M, path, views, ground=0.0, res=(1280, 720), bevels=None, sun=
     return objs
 
 
-def finish(out, M, sizes, **kw):
-    """bkit.finish, except that --quick goes to the EEVEE preview."""
+def part_apart(names, d=0.003):
+    """Two-sided sheets (sails, flags, pads, feathers) are built as two windings in one place; a bake's
+    occlusion rays then start inside the other face and the sheet bakes black. Move every vertex a little
+    along its own normal, so the windings stand apart, back to back, each looking out into the open."""
+    for name in names:
+        p = bkit.PARTS.get(name)
+        if p is None:
+            continue
+        p.bm.normal_update()
+        moves = [(v, v.normal.copy()) for v in p.bm.verts]
+        for v, n in moves:
+            v.co += n * d
+
+
+def outward(names):
+    """Make the faces of closed trim (bindings, rims, rods) point out, so the bake looks out of them."""
+    for name in names:
+        p = bkit.PARTS.get(name)
+        if p is not None:
+            bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
+
+
+def finish(out, M, sizes, thin=(), solid=(), **kw):
+    """bkit.finish, except that --quick goes to the EEVEE preview. `thin` names two-sided sheets to part
+    (see part_apart), `solid` names closed trim whose normals to recalculate (see outward)."""
+    outward(solid)
+    part_apart(thin)
     if kw.get('quick'):
         return quick_preview(M, kw.get('preview') or 'preview.png', kw.get('views', ()), ground=kw.get('ground', 0.0), bevels=kw.get('bevels'))
     return bkit.finish(out, M, sizes, **kw)
