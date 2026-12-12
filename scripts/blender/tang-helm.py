@@ -2,7 +2,12 @@
 The Tang general's phoenix-wing helmet (鳳翅盔), modelled in Blender for the relic hall and the hall of
 dress: the helmet of the Tang armies the Samhan fought and allied with.
 
-    blender -b --python scripts/blender/tang-helm.py -- static/models/relics/tang-helm.glb [--preview <png>] [--quick]
+    blender -b --python scripts/blender/tang-helm.py -- static/models/relics/tang-helm.glb [--preview <png>] [--quick] [--variant <name>]
+
+Variants (the chronicle's Four Dragons and Four Beasts): tang-helm (black ray-skin, gilt; the default),
+tang-helm-white (white lacquered bowl, silver fittings, white plume), tang-helm-red (red lacquer, gilt, red
+plume), tang-helm-blue (blue lacquer, gilt, blue plume), tang-helm-black (black, silver fittings,
+black plume). The colours are the chronicle's invention.
 
 RECORD: the armoured guardians (天王, 鎮墓武士) of the Tang tombs of the late 7th and early 8th
 century, in sancai and painted pottery, and the Heavenly Kings of the Dunhuang murals, wear a round
@@ -34,6 +39,24 @@ import relic_kit as rk  # noqa: E402
 from bkit import make, link, noise, ramp, coord, mix_rgb  # noqa: E402
 
 OUT, PREVIEW, QUICK, TEX = bkit.args()
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+VARIANT = argv[argv.index('--variant') + 1] if '--variant' in argv else 'tang-helm'
+# the Four Dragons' and Four Beasts' helmets (the chronicle's colours): the bowl, the fittings' metal, the plume
+VAR = {
+    'tang-helm': dict(bowl=((0.012, 0.013, 0.02), (0.03, 0.032, 0.045)), metal='gilt', plume=((0.24, 0.006, 0.012), (0.55, 0.02, 0.03))),
+    'tang-helm-white': dict(bowl=((0.5, 0.5, 0.52), (0.66, 0.66, 0.68)), metal='silver', plume=((0.55, 0.53, 0.5), (0.85, 0.83, 0.79))),
+    'tang-helm-red': dict(bowl=((0.2, 0.01, 0.012), (0.36, 0.02, 0.022)), metal='gilt', plume=((0.24, 0.006, 0.012), (0.55, 0.02, 0.03))),
+    'tang-helm-blue': dict(bowl=((0.012, 0.03, 0.1), (0.025, 0.06, 0.18)), metal='gilt', plume=((0.01, 0.04, 0.16), (0.03, 0.1, 0.36))),
+    'tang-helm-black': dict(bowl=((0.012, 0.012, 0.014), (0.028, 0.028, 0.03)), metal='silver', plume=((0.012, 0.011, 0.013), (0.04, 0.038, 0.04))),
+}[VARIANT]
+
+
+def fitting(M_, name, rough, cavity=0.003, worn=0.1, scale=60):
+    """The fittings' metal: gilt bronze, or silver for the white and black generals."""
+    if VAR['metal'] == 'silver':
+        return rk.metal(M_, name, rk.SILVER, rough - 0.04, scale=scale, vary=0.08, wear=(1, 1, 1), wear_dist=0.001, grime=(0.25, 0.25, 0.26), grime_amt=0.3)
+    return rk.gilt_bronze(M_, name, rough, gilt=(1.0, 0.72, 0.3), cavity=cavity, worn=worn, scale=scale)
+
 bkit.reset()
 rk.quick_on_cpu(QUICK)
 TAU = 2 * math.pi
@@ -278,16 +301,16 @@ mn = bkit.math_node
 nt, b = make(M, 'ray', 0.38, 0.0)
 c = coord(nt)
 beads = bkit.voronoi(nt, 1500, c, 'F1', 'Distance', 0.8)
-link(nt, ramp(nt, noise(nt, 40, 4, c), [(0.3, (0.012, 0.013, 0.02)), (0.7, (0.03, 0.032, 0.045))]), b.inputs['Base Color'])
+link(nt, ramp(nt, noise(nt, 40, 4, c), [(0.3, VAR['bowl'][0]), (0.7, VAR['bowl'][1])]), b.inputs['Base Color'])
 bkit.bump(nt, b, ramp(nt, beads, [(0.15, (1, 1, 1)), (0.5, (0, 0, 0))]), 0.5, 0.0005)
 bkit.rough_map(nt, b, beads, 0.22, 0.5)
 
-rk.gilt_bronze(M, 'gilt', 0.28, gilt=(1.0, 0.72, 0.3), cavity=0.003, worn=0.1, scale=60)
+fitting(M, 'gilt', 0.28)
 
 
 def chased(name, height_fn, rough=0.28, strength=0.6):
     """Gilt bronze with a pattern chased into it, drawn from the part's own UV."""
-    nt, b = rk.gilt_bronze(M, name, rough, gilt=(1.0, 0.72, 0.3), cavity=0.003, worn=0.08, scale=60)
+    nt, b = fitting(M, name, rough, worn=0.08)
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     link(nt, bkit.piece_uv(nt, 'UVMap'), sep.inputs[0])
     h = height_fn(nt, sep.outputs['X'], sep.outputs['Y'])
@@ -341,7 +364,7 @@ rk.plain(M, 'gem', (0.5, 0.02, 0.03), 0.08, scale=200, vary=0.2)
 # the plume: dyed horsehair, a sheen along each lock
 nt, b = make(M, 'hair', 0.5)
 streak = noise(nt, 1.0, 3, bkit.scaled(nt, bkit.piece_uv(nt, 'UVMap'), 40, 1.5, 1))
-link(nt, ramp(nt, streak, [(0.3, (0.24, 0.006, 0.012)), (0.7, (0.55, 0.02, 0.03))]), b.inputs['Base Color'])
+link(nt, ramp(nt, streak, [(0.3, VAR['plume'][0]), (0.7, VAR['plume'][1])]), b.inputs['Base Color'])
 bkit.rough_map(nt, b, streak, 0.4, 0.68)
 b.inputs['Sheen Weight'].default_value = 0.3
 b.inputs['Sheen Tint'].default_value = (0.9, 0.2, 0.2, 1.0)
@@ -350,4 +373,4 @@ VIEWS = (((-0.55, -0.85, 0.22), (0, 0, 0.02), 50), ((0.0, -1.0, 0.08), (0, 0, 0.
 objs = bkit.finish(OUT, M, {'ray': 0.5, 'gilt': 0.5, 'chase': 0.5, 'wingplate': 0.25, 'feather': 0.5, 'red': 0.25, 'cord': 0.125, 'lacq': 0.25, 'gem': 0.0625, 'hair': 0.25},
                    tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.02, ground=None,
                    pbr=('ray', 'chase', 'wingplate', 'feather', 'hair', 'cord'), pbr_scale=0.5)
-print('[tang] triangles', rk.tri_count(objs), {o.name: rk.tri_count([o]) for o in objs})
+print('[tang]', VARIANT, 'triangles', rk.tri_count(objs), {o.name: rk.tri_count([o]) for o in objs})
