@@ -29,6 +29,8 @@ The variable `--stele` in `src/app.scss` is `'Stele', 'Noto Serif KR', serif`. S
 - part and division titles;
 - hanja on person cards from the Samhan, god cards, term cards and hanja name glosses.
 
+The page `/font` shows it: a specimen, a tester, the four sources side by side and every character.
+
 **Tang and Yamato keep their own faces.** Chinese and Japanese records, and Tang and Yamato person cards, stay in the printed face (Noto Serif KR). The brush faces (Yuji Boku, LXGW WenKai) stay where they are.
 
 ## How it is made
