@@ -118,5 +118,35 @@
   "invention": "None intended; the inkstone's lid is left off to show the face.",
   "preview": "scripts/blender/previews/props/inkstone-set.jpg",
   "kb": 129
+ },
+ {
+  "id": "hemp-bolt",
+  "title": "A bolt of hemp cloth, folded and tied (베 한 필 麻布)",
+  "glb": "/models/props/hemp-bolt.glb",
+  "script": "scripts/blender/cloth-bolt.py --kind hemp",
+  "triangles": 13966,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('hemp-bolt')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id hemp-bolt, category money, nation samhan, mount vessel. Also for a tax storeroom, a market stall, a bride-price and a household's autumn dues.",
+  "up": "glTF Y-up. The pack lies flat, its folds along X, fold-ends at -X and +X, two ties across. Origin on the floor under its centre; about 6 cm high.",
+  "camera": {
+   "both": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Book of Sui 81 (Goguryeo): five bolts of cloth and five seok of grain a household a year. Book of Zhou (Baekje): taxes in cloth, silk, thread, hemp and rice. Records of the Three Kingdoms 30: the Mahan and Byeonjin grow hemp and weave cloth. Tang law measures silk by the 匹 of four zhang and hemp by the 端 of five.",
+  "reading": "A bolt about 53 cm wide (after the Tang tax statute as reconstructed), doubled and folded into 33 cm folds; the kingdoms' own standards are not recorded; hemp coarse and undyed grey-beige.",
+  "invention": "The ties (a strip of the same cloth); the number of folds.",
+  "preview": "scripts/blender/previews/props/hemp-bolt.jpg",
+  "kb": 249
  }
 ]
