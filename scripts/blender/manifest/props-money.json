@@ -208,5 +208,35 @@
   "invention": "The rice issue written on the bundle's top tablet, on the formula of the Buyeo ration tablet.",
   "preview": "scripts/blender/previews/props/mokgan-bundle.jpg",
   "kb": 259
+ },
+ {
+  "id": "balance-and-weights",
+  "title": "A pan balance with the Daho-ri ring weights and a Baekje stone weight (천평과 환권·돌추)",
+  "glb": "/models/props/balance-and-weights.glb",
+  "script": "scripts/blender/balance-and-weights.py",
+  "triangles": 3292,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('balance-and-weights')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id balance-weights, category money, nation hans, mount vessel. Also for a silver dealer's stall in the East Market, a goldsmith and a tax office.",
+  "up": "glTF Y-up. The stand's foot is centred on the origin, the beam runs along X 30 cm up, the four rings and the stone weight lie in front (+Z).",
+  "camera": {
+   "both": [
+    0.45,
+    0.35,
+    0.7
+   ],
+   "target": [
+    0,
+    0.15,
+    0
+   ]
+  },
+  "record": "Daho-ri tomb 1 (Changwon, 1st century BC): four bronze rings read as Han balance weights of 5.25, 10.25, 11.55 and 22.73 g, with brushes, a scraping knife and wuzhu coins. Baekje stone weights from Gwanbuk-ri, Buyeo, 51 to 680 g. Ring weights go with the Han pan balance (天平).",
+  "reading": "The balance itself (no beam or pan of the period is dug in Korea; it follows Han balances): a 27 cm lacquered beam, 9 cm bronze pans on three cords; the rings' sizes from their weights; the stone weight's shape and size. No steelyard is recorded for the period, so none is shown.",
+  "invention": "The stand.",
+  "preview": "scripts/blender/previews/props/balance-and-weights.jpg",
+  "kb": 114
  }
 ]
