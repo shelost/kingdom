@@ -474,7 +474,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'Gyeongju National Museum · Treasure 635 (Gyerim-ro tomb 14)',
 		note: 'A dagger sheath like nothing else in Korea: gold cells set with garnet and glass, edged in gold grains, with a half-round pommel and a P-shaped mount at one side. The work is from the steppe or the Black Sea coast, and it came the length of the Silk Road to lie in a Silla tomb.',
 		yaw: 0.12,
-		make: gyerimDagger,
+		make: (m) => swapGlb(gyerimDagger(m), '/models/relics/gyerim-dagger.glb'),
 		look: ['It is a centimetre thick: turn it and the edge shows', 'Every garnet and glass stone is a cabochon in its own gold collar', 'Rows of gold granules edge the sheath, the mouth plate and the pommel arch', 'Three whorl medallions: three garnet commas chasing round a blue glass eye', 'Two belt loops on the back of the long mount'],
 	},
 	{

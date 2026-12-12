@@ -4,6 +4,7 @@ import { chased, featherOutline, metalMaterial, paintCanvas, relief, silkMateria
 import { fuse, lump } from './attireShape';
 import { cached, cloth, leather, lighten } from './attireCloth';
 import { Forge, RX, along, border, onOval, plate, rod, sheet, stamp, turned, type Spot } from './helmKit';
+import { swapGlb } from '../glbSwap';
 
 /**
  * Helmets and court headdresses that stand in the relic hall and are worn, as the same models, by the
@@ -756,8 +757,28 @@ function helmet(m: RelicMats, o: HelmSpec): THREE.Group {
 
 	F.add(o.trim === 'iron' || o.trim === 'black' ? trim : m.gold, stamp('dome', rivets, rivetSize));
 	F.add(cord, stamp('box', laces, [0.0016, 0.001, 0.009]));
-	return F.build(o.name);
+	const built = F.build(o.name);
+	// the helmets baked in Blender (scripts/blender/manifest/relics.json) stand in once they load: same origin, true size
+	const glb = HELM_GLB[o.name];
+	return glb ? swapGlb(built, glb) : built;
 }
+
+/** The Blender helmets, by the code helmet's name. */
+const HELM_GLB: Record<string, string> = {
+	'crown-silla-helm': '/models/relics/silla-helm.glb',
+	'crown-goguryeo-helm': '/models/relics/goguryeo-helm.glb',
+	'crown-eulji-helm': '/models/relics/eulji-helm.glb',
+	'crown-goguryeo-wing-helm': '/models/relics/goguryeo-wing-helm.glb',
+	'crown-gesomun-helm': '/models/relics/gesomun-helm.glb',
+	'crown-goguryeo-iron-helm': '/models/relics/goguryeo-iron-helm.glb',
+	'crown-baekje-helm': '/models/relics/baekje-helm.glb',
+	'crown-baekje-lacquer-helm': '/models/relics/baekje-lacquer-helm.glb',
+	'crown-tang-helm': '/models/relics/tang-helm.glb',
+	'crown-tang-helm-white': '/models/relics/tang-helm-white.glb',
+	'crown-tang-helm-red': '/models/relics/tang-helm-red.glb',
+	'crown-tang-helm-blue': '/models/relics/tang-helm-blue.glb',
+	'crown-tang-helm-black': '/models/relics/tang-helm-black.glb'
+};
 
 /** Silla's helmet of upright plates (종장판주): a tall bell of two dozen strips under a domed cap, cheek guards of lamellae, and a short red brush. */
 export function sillaPlateHelm(m: RelicMats): THREE.Group {
