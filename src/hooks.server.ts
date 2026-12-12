@@ -15,7 +15,24 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
 	const appHidden = hiddenInApp(path);
 	if (appHidden && isNativeAppUserAgent(event.request.headers.get('user-agent'))) redirect(302, '/');
-	const response = await resolve(event);
+	const response = await resolve(event, {
+		/*
+		 * What a link to this page says when it is shared or searched (title, line, share card,
+		 * canonical address) goes into the head here, on the server, and nowhere else: no page
+		 * ships the code or loads any data for it. `$lib/server/share` reads the whole cast, so it
+		 * is loaded only when a page is rendered. A failure leaves the page as it was.
+		 */
+		transformPageChunk: async ({ html }) => {
+			if (!html.includes('</head>')) return html;
+			try {
+				const { withShareTags } = await import('$lib/server/share');
+				return withShareTags(html, event.url);
+			} catch (err) {
+				console.error('share tags', err);
+				return html;
+			}
+		}
+	});
 	/*
 	 * A page is the same for every visitor (language, theme and the rest are set in the browser)
 	 * and changes only with a deploy, so the CDN may hold it: the next visitor gets the page from

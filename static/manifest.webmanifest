@@ -1,0 +1,17 @@
+{
+	"name": "King for All 삼한왕검",
+	"short_name": "King for All",
+	"description": "An illustrated chronicle of the Three Kingdoms of Korea, from the founding myths to the wars of unification.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#151412",
+	"theme_color": "#151412",
+	"lang": "en",
+	"categories": ["books", "education", "entertainment"],
+	"icons": [
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

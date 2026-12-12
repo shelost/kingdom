@@ -111,7 +111,7 @@
 	}
 
 	.reading {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--stele);
 		font-size: 1.15rem;
 		font-weight: 900;
 		color: var(--vermilion);

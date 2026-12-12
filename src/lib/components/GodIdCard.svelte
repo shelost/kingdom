@@ -255,7 +255,7 @@
 	}
 
 	.glyph {
-		font-family: 'Noto Serif KR', serif;
+		font-family: var(--stele);
 		font-weight: 900;
 		font-size: 1.1rem;
 		line-height: 1;

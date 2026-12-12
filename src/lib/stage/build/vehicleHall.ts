@@ -7,6 +7,8 @@ import { fiveDragonChariot } from './relicHeaven';
 import { boatModel, type BoatKind, type ShipState } from './boats';
 import type { Dress } from './people';
 import type { RigUniforms } from './rig';
+import { figureGeometry } from './people';
+import { swapGlb } from '../glbSwap';
 
 /**
  * The hall of vehicles: the gods' cars and boats, and the ships of every kingdom on the sea, each at
@@ -24,6 +26,18 @@ export const SHIPS: ShipState = { furl: { value: 0 } };
 /** One ship of the fleets as a hall piece, afloat: its waterline is the piece's own y 0. */
 function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
 	return () => boatModel(kind, dress, RIG, { row, afloat: true, state: SHIPS });
+}
+
+/**
+ * The gaema, Goguryeo's armoured warhorse, from Blender (scripts/blender/gaema-horse.py): the horse alone
+ * in its bard, true size, head to +z. Until it loads, the stage's own armoured rider stands in for it.
+ */
+function gaemaHorse(): THREE.Group {
+	const g = new THREE.Group();
+	const stand = new THREE.Mesh(figureGeometry('cavalry', 'goguryeo', { still: true }), new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 0.8 }));
+	stand.castShadow = true;
+	g.add(stand);
+	return swapGlb(g, '/models/vehicles/gaema-horse.glb');
 }
 
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
@@ -311,6 +325,25 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: ship('goguryeo', 'goguryeo', true)
 	},
 	{
+		id: 'gaema',
+		nation: 'goguryeo',
+		category: 'land',
+		mount: 'floor',
+		rank: 1,
+		en: 'Gaema, the armoured warhorse',
+		ko: '고구려 개마 (鎧馬)',
+		status: 'recorded',
+		date: '4th–7th century',
+		size: 'About 1.35 m at the withers',
+		where: 'RECORD: the armoured horses of the Goguryeo tomb murals (Anak tomb 3, 357; Samsilchong; Ssangyeongchong), and the horse armour and chamfrons dug from the Gaya mounds at Okjeon and Haman. The fit of each plate is a READING of both',
+		note: 'A small, deep-chested steppe horse armoured from ears to hocks: an iron chamfron over the face, a crinet of long plates down the neck, and a bard of lamellae laced in rows that hangs to the knees. A high-fronted saddle, and a holder rising behind it for the rider’s plume.',
+		look: ['Iron plates from the ears to the knees', 'A chamfron over the face', 'The rider sat on it with a lance more than three metres long'],
+		story: 'The gaema musa, the armoured horseman on the armoured horse, was Goguryeo’s hammer: the murals show them riding in column for two hundred years.',
+		board: '/ref_gaemamusa.png',
+		yaw: 0.7,
+		make: gaemaHorse
+	},
+	{
 		id: 'ship-baekje',
 		nation: 'baekje',
 		category: 'sea',
@@ -434,6 +467,7 @@ const VEHICLES: HallSpec = {
 	categories: {
 		war: { en: 'Warships', ko: '전선', floor: '#22262c' },
 		sea: { en: 'Sea-going Ships', ko: '바다 배', sign: { en: 'Ships', ko: '배' }, floor: '#232a2e' },
+		land: { en: 'Horses', ko: '말', sign: { en: 'Horses', ko: '말' }, floor: '#2b2722' },
 		craft: { en: 'Rafts and River Craft', ko: '뗏목·강배', sign: { en: 'Craft', ko: '강배' }, floor: '#2a2822' },
 		// the gods' at the back, behind every kingdom's hulls
 		gods: { en: 'The Gods’ Vehicles', ko: '신들의 탈것', sign: { en: 'Gods', ko: '신' }, floor: '#26232c' },
@@ -441,7 +475,7 @@ const VEHICLES: HallSpec = {
 	// each sea's ships by their kingdom; Tang's hulls stand beside the peninsula's so the sizes compare, and the gods' at the back
 	nationRows: [['goguryeo', 'baekje', 'silla'], ['gaya', 'tamla', 'yamato'], ['tang'], ['myth']],
 	kindRows: [
-		{ en: 'Types of ship', ko: '배의 유형', unique: false, categories: ['war', 'sea', 'craft'] },
+		{ en: 'Types of ship', ko: '배의 유형', unique: false, categories: ['war', 'sea', 'craft', 'land'] },
 		{ en: 'One of a kind', ko: '단 하나', unique: true, categories: ['sea', 'gods'] }
 	],
 	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },

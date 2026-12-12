@@ -2,7 +2,7 @@
 The pagoda of Bunhwangsa (분황사 모전석탑), raised in Silla's capital in 634, the third year of Queen Seondeok:
 dark andesite cut small like brick, on a broad platform with a stone lion at each corner.
 
-    /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/bunhwangsa-pagoda.py -- \
+    ~/blender/blender -b --python scripts/blender/bunhwangsa-pagoda.py -- \
         static/models/sites/bunhwangsa-pagoda.glb [--preview <png>] [--quick]
 
 RECORD (three storeys stand in Gyeongju; Encyclopedia of Korean Culture, 경주 분황사 모전석탑): a single platform of
@@ -73,7 +73,7 @@ rows = []
 for j in range(N + 1):
     row = []
     for i in range(N + 1):
-        x, y = -PLAT + 0.2 + (2 * PLAT - 0.4) * i / N, -PLAT + 0.2 + (2 * PLAT - 0.4) * j / N
+        x, y = -PLAT + 0.42 + (2 * PLAT - 0.84) * i / N, -PLAT + 0.42 + (2 * PLAT - 0.84) * j / N
         d = max(abs(x), abs(y))
         t = max(0.0, min(1.0, (PLAT - d) / (PLAT - 3.6)))
         row.append((x, y, PH - 0.02 + 0.36 * t * t * (3 - 2 * t) + random.uniform(-0.012, 0.012)))
@@ -120,11 +120,14 @@ def lion(m):
     B = lambda c, r, seg=12, rg=8: sk.blob('granite', m, c, r, seg, rg, 0.45)
     B((0, 0.22, 0.47), (0.3, 0.42, 0.3))          # haunches
     B((0, -0.08, 0.66), (0.27, 0.3, 0.4))         # chest
-    B((0, -0.2, 1.02), (0.25, 0.24, 0.24))        # mane
+    B((0, -0.16, 1.0), (0.31, 0.27, 0.3))         # mane, heavy, falling to the shoulders
+    B((0, -0.08, 0.84), (0.29, 0.22, 0.2))
     B((0, -0.3, 1.06), (0.18, 0.2, 0.18))         # head
-    B((0, -0.47, 1.0), (0.11, 0.1, 0.09))         # muzzle
+    B((0, -0.47, 0.98), (0.13, 0.12, 0.1))        # muzzle, broad
+    B((0, -0.5, 0.9), (0.1, 0.07, 0.04))          # open jaw
     for sx in (-1, 1):
-        B((sx * 0.13, -0.26, 1.24), (0.05, 0.04, 0.06), 8, 6)       # ears
+        B((sx * 0.15, -0.16, 1.2), (0.035, 0.03, 0.045), 8, 6)      # ears, small, half hidden in the mane
+        B((sx * 0.1, -0.44, 1.08), (0.05, 0.04, 0.04), 8, 6)        # brows over the eyes
         B((sx * 0.15, -0.3, 0.42), (0.085, 0.09, 0.3), 10, 6)       # forelegs
         B((sx * 0.15, -0.38, 0.22), (0.1, 0.14, 0.07), 10, 6)       # paws
         B((sx * 0.27, 0.25, 0.36), (0.13, 0.26, 0.19), 10, 6)       # thighs
@@ -141,8 +144,10 @@ def first_storey(z0, half, h):
         put = lambda name, x, y, zc, sx, sy, sz, **k: sk.block(name, *(m @ Vector((x, y, zc))), sx, sy, sz, rz=rz, **k)
         # brick wall either side of the granite, and above it
         gh = DOOR_H + 0.3 + 0.15
+        # (each face's wall stops 0.6 short of the corner; the next face's wall turns it)
         for sx in (-1, 1):
-            put('brick', sx * (lw + half) / 2, -half + 0.3, (z0 + top) / 2, half - lw, 0.6, h)
+            put('brick', sx * (lw + half - 0.6) / 2, -half + 0.3, (z0 + top) / 2, half - 0.6 - lw, 0.6, h)
+        put('brick', -half + 0.3, -half + 0.3, (z0 + top) / 2, 0.6, 0.6, h)
         put('brick', 0, -half + 0.3, (z0 + gh + top) / 2, 2 * lw, 0.6, top - z0 - gh)
         # granite: sill, jambs, lintel, the two guardian slabs
         put('granite', 0, -half + 0.28, z0 + 0.075, 2 * lw - G, 0.66, 0.15)
@@ -209,7 +214,7 @@ for sx in (-1, 1):
 sk.chamfer('rubble', 0.03)
 sk.chamfer('brick', 0.006)
 sk.chamfer('granite', 0.01, angle=50)
-sk.cull_hidden(0.02, skip=('core', 'dark', 'earth'))
+sk.cull_hidden(0.02, skip=('core', 'dark', 'earth', 'rubble'))
 print('[bunhwangsa] triangles', sk.tris())
 
 # ------------------------------------------------------------------ materials
@@ -228,4 +233,4 @@ sk.flat(M, 'dark', (0.02, 0.018, 0.016), 1.0)
 
 VIEWS = (((15.0, -27.0, 7.0), (0, 0, 8.2), 35), ((4.5, -11.0, 3.0), (0, -3.0, 2.6), 35), ((9.5, -9.5, 2.6), (5.0, -5.0, 1.7), 50))
 sk.finish(OUT, M, {'brick': 1, 'granite': 0.5, 'rubble': 0.5, 'earth': 0.25, 'core': 0.0625, 'dark': 0.0625}, tex=TEX, preview=PREVIEW,
-          quick=QUICK, views=VIEWS, ao_distance=0.7, ground=0.0)
+          quick=QUICK, views=VIEWS, ao_distance=0.7, ground=0.0, pbr=('brick', 'granite', 'rubble'))

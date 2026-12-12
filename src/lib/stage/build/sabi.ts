@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { placeGlb } from '../glbSwap';
 import { Region, rng, fbm, noise, smoothstep, distanceToPath, chaikin, resample, blob, centroid, type P2, type Bounds } from './geo';
 import {
 	Builder,
@@ -277,11 +278,13 @@ function palace(b: Builder, g: Ground, labels: Label[], forest: Forest, rand: ()
 
 /* ------------------------------------------------------------------ Jeongnimsa */
 
-function jeongnimsa(b: Builder, g: Ground, labels: Label[]): void {
+function jeongnimsa(b: Builder, g: Ground, labels: Label[], root: THREE.Group): void {
 	const { x, z } = JEONGNIM;
 	const y = g.height(x, z) + 0.3;
 	cloister(b, x, z, 64, 108, y, { gate: { bays: [3.2, 3.8, 3.2], depth: [3, 3], colH: 4 }, width: 5, colH: 3.4 });
-	const top = stonePagoda(b, at(x, y, z + 18), 5, 2.6, 1.6, 'courses');
+	// the pagoda is Blender's (scripts/blender/jeongnimsa-pagoda.py), true size
+	placeGlb(root, '/models/sites/jeongnimsa-pagoda.glb', x, y, z + 18);
+	const top = 8.33;
 	hall(b, at(x, y, z - 16), { bays: [3.6, 4, 4.4, 4, 3.6], depth: [3.4, 3.8, 3.8, 3.4], colH: 4.8, base: 1.3, tiers: 2, roof: { chimi: true } });
 	hall(b, at(x, y, z - 41), { bays: Array(7).fill(3.8), depth: [3.2, 3.2], colH: 4.2, base: 1 });
 	gate(b, at(x, y, z + 92), [3.2, 3.8, 3.2], [3, 3], 3.8, { roof: { chimi: true } });
@@ -535,7 +538,7 @@ export function buildSabi(opts: BuildOptions): SiteBuild {
 	riverStrip(b, RIVER, RIVER_HALF * 2 + 60, WATER);
 	palace(b, g, labels, forest, rand);
 	b.push('path', ribbon([[0, FRONT + 20], [0, 1300]], 12, (x, z) => g.height(x, z) + 0.1));
-	jeongnimsa(b, g, labels);
+	jeongnimsa(b, g, labels, root);
 	gungnamji(b, g, forest, labels, rand);
 	busosanseong(b, g, labels, forest, rand);
 	naseong(b, g, labels);

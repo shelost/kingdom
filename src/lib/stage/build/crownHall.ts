@@ -24,6 +24,7 @@ import type { WindField } from './flowerKit';
 import { WIND } from './relicSurface';
 import { dolmen, foundersEggs, gudeul, heavenDrum, whiteClothes } from './relicShared';
 import * as THREE from 'three';
+import { swapGlb } from '../glbSwap';
 
 /**
  * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
@@ -47,7 +48,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'An open band with punched borders carries three tree-shaped 出 uprights and two antlers at the back. Fifty-eight jade gogok are wired to the gold and several hundred spangles hang free, so the whole crown trembles when its wearer moves. Two long pendants fall beside the temples.',
 		seat: 0.023,
 		board: '/ref_crown_silla.jpg',
-		make: (m) => sillaCrown(m)
+		make: (m) => swapGlb(sillaCrown(m), '/models/relics/silla-gold-crown.glb')
 	},
 	{
 		id: 'baekje',
@@ -64,7 +65,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'The king wore a tall black silk cap with gold flowers. The pair found by Muryeong’s head are thin openwork sheets of honeysuckle vine rising like flame, each hung with 127 spangles. They sit flat against the left and right sides of the cap, so the flames frame it from the front.',
 		yaw: 0.5,
 		board: '/crown_baekje.jpeg',
-		make: (m) => baekjeCrown(m)
+		make: (m) => swapGlb(baekjeCrown(m), '/models/relics/muryeong-diadem.glb')
 	},
 	{
 		id: 'baekje-queen',
@@ -506,7 +507,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'Buyeo National Museum · National Treasure 287',
 		note: 'Found in 1993 in the mud of a workshop tank at the Neungsan-ri temple site. A dragon rears out of the waves with a lotus bud in its mouth: that is the bowl. The lid is the mountain of the immortals, seventy-four peaks in five tiers with five musicians seated among the highest, and the smoke leaves by holes hidden behind the ridges. A phoenix stands on the summit with a pearl under its chin.',
 		yaw: 0.3,
-		make: incenseBurner,
+		make: (m) => swapGlb(incenseBurner(m), '/models/relics/baekje-incense-burner.glb'),
 		story: 'Made by the Founders’ Guild, under its master Baek Yeonsu (the chronicle’s). In 660, with Sabi burning, he sinks it in the mud of his own workshop tank.'
 	},
 	{
@@ -641,7 +642,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'The Korean sword of the age, and the measure for every other blade on this floor: straight, single-edged, and ended in a ring. A hollow ring at the butt holds a cast figure; below it a gold band throws a pointed tongue over a one-fist grip of black cord crossed over gold; a thin gold collar, never a guard; then a blade three times the length of the handle, with a narrow fuller along its back. Only the figure inside the ring changes with its owner. This one is the phoenix. Its scabbard is black lacquer with gilt mounts and two loops for the belt cords.',
 		yaw: 0.08,
 		board: '/sw_bidam.png',
-		make: ringPommelSword,
+		make: (m) => swapGlb(ringPommelSword(m), '/models/relics/ring-sword.glb'),
 		sheath: (m) => namedRingSheath(m, 'hwandudaedo'),
 		look: ['The ring is two rolled rims with a row of beads between them', 'The phoenix faces left: crest, hooked beak, one wing thrown up, two legs on the ring', 'Handle to blade is 1 : 3', 'No guard: only a collar with a tongue back over the grip', 'The back of the blade is straight; the edge sweeps up to the point']
 	},
@@ -742,7 +743,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A single dragon’s head on a short neck fills a plain ring; the grip is wound in gold and silver wire by turns, between two gilt bands of tortoise-shell cells with a phoenix in each. The real sword lay at King Muryeong’s left side when he was buried in 525 and stayed in the tomb until 1971. No sword of Gyebek survives and no record describes one. The chronicle puts the finest Baekje blade that does survive in the hand of the last Baekje general, as a royal sword of the old kings handed down to the man who dies for the house, and calls it the Phoenix blade (봉검) for the phoenixes on its grip.',
 		story: 'Made by the Sword Guild of Baekje; its master Gwangmo re-hilts it for Gyebek before Hwangsan (the chronicle’s). Gyebek wears it at Hwangsanbeol in 660. It is the sword he has already used at home, on his wife and children, so that they would not be taken alive.',
 		yaw: 0.08,
-		make: muryeongSword,
+		make: (m) => swapGlb(muryeongSword(m), '/models/relics/muryeong-sword.glb'),
 		sheath: (m) => namedRingSheath(m, 'muryeong'),
 		look: ['One dragon’s head, snout to the left, inside a plain brushed ring', 'Gold and silver wire wound by turns on the grip', 'Hexagonal tortoise-shell cells on the bands at each end of the grip']
 	},
