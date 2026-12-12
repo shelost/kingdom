@@ -11,6 +11,14 @@
  * The rules for what may appear on a card are in `docs/brain/working/share-cards.md`.
  */
 
+import { PRINT_FILES } from './hanja';
+
+/**
+ * Raise this when the layout or its fonts change. It is part of every card's address, so the
+ * cards the CDN and the chat apps already hold are drawn again instead of kept for a week.
+ */
+export const CARD_DRAWING = 2;
+
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
 
@@ -54,6 +62,11 @@ const KOREAN = 'Noto Serif KR, Platypi';
 /** Stele comes in six files; satori takes one font per name, so each file has its own. */
 export const STELE_FILES = 6;
 const STELE = Array.from({ length: STELE_FILES }, (_, i) => `Stele ${i}`).join(', ');
+/** The printed face's hanja come in files too (`hanja.ts`); the route names them `Hanja 0`, `Hanja 1`, … */
+const PRINT = Array.from({ length: PRINT_FILES }, (_, i) => `Hanja ${i}`).join(', ');
+
+/** The width of the words' column in each form of the card. */
+const COLUMN = { backdrop: 640, portrait: 590, plain: 700 } as const;
 
 /** Pictures wider than this fill the card; narrower ones stand as a portrait. */
 const BACKDROP_RATIO = 1.2;
@@ -63,11 +76,78 @@ export function cardLayout(spec: CardSpec): 'backdrop' | 'portrait' | 'plain' {
 	return spec.image.width / spec.image.height >= BACKDROP_RATIO ? 'backdrop' : 'portrait';
 }
 
-/** Shrink the title so a long one still fits its column on at most two lines. */
-function titleSize(title: string, column: number): number {
-	const perLine = (size: number) => column / (size * 0.52);
-	for (const size of [92, 80, 68, 58, 50]) if (title.length <= perLine(size) * 1.9) return size;
-	return 44;
+/* ————— fitting the words —————
+ * satori lays the text out, but only after the sizes are chosen, so the sizes are chosen here
+ * from estimates of each face's width. They lean wide: a line that is guessed to wrap and does
+ * not costs a little air; one that wraps unguessed climbs into the seal.
+ */
+
+/** Lines a text takes in `width` px at `perChar` px a character, breaking at spaces. */
+function lineCount(text: string, width: number, perChar: number): number {
+	const fits = Math.max(1, Math.floor(width / perChar));
+	let lines = 1;
+	let used = 0;
+	for (const word of text.split(/\s+/).filter(Boolean)) {
+		if (word.length > fits) {
+			lines += (used ? 1 : 0) + Math.ceil(word.length / fits) - 1;
+			used = word.length % fits || fits;
+		} else if (used && used + 1 + word.length > fits) {
+			lines += 1;
+			used = word.length;
+		} else {
+			used += (used ? 1 : 0) + word.length;
+		}
+	}
+	return lines;
+}
+
+const KICKER_BAR = 34 + 14;
+const KICKER_SIZES = [
+	{ size: 21, spacing: 4.5 },
+	{ size: 18, spacing: 3.8 },
+	{ size: 16, spacing: 3.2 }
+];
+const kickerChar = (k: { size: number; spacing: number }) => k.size * 0.64 + k.spacing;
+
+/** The kicker stays on one line: a long one is set smaller, then cut. */
+function kickerType(text: string, column: number): { size: number; spacing: number; text: string } {
+	const room = column - KICKER_BAR;
+	const upper = text.replace(/\s+/g, ' ').trim().toUpperCase();
+	for (const k of KICKER_SIZES) if (upper.length * kickerChar(k) <= room) return { ...k, text: upper };
+	const smallest = KICKER_SIZES[KICKER_SIZES.length - 1];
+	return { ...smallest, text: clip(upper, Math.floor(room / kickerChar(smallest))) };
+}
+
+const TITLE_SIZES = [92, 80, 68, 58, 50, 44];
+const TITLE_CHAR = 0.6;
+const LINE_SIZE = 25;
+const LINE_CHAR = LINE_SIZE * 0.49;
+const lineMax = (column: number) => Math.round(column / 4.3);
+
+/** The column's height, less the seal, the address and the least air between seal and words. */
+const WORDS_ROOM = CARD_HEIGHT - 48 - 40 - 58 - 24 - (26 + 24);
+
+/** How tall the words stand with the title at `size`. */
+function wordsHeight(spec: CardSpec, column: number, size: number): number {
+	let height = lineCount(clip(spec.title, 64), column, size * TITLE_CHAR) * size * 1.04;
+	if (spec.kicker) height += 21 * 1.25 + 18;
+	if (spec.korean || spec.hanja) height += 16 + 38 * 1.25;
+	if (spec.line) height += 22 + lineCount(clip(spec.line, lineMax(column)), column, LINE_CHAR) * LINE_SIZE * 1.38;
+	return height;
+}
+
+/** The largest title that keeps to two lines and leaves the whole block clear of the seal. */
+export function titleSize(spec: CardSpec, column: number): number {
+	for (const size of TITLE_SIZES) {
+		if (lineCount(clip(spec.title, 64), column, size * TITLE_CHAR) <= 2 && wordsHeight(spec, column, size) <= WORDS_ROOM) return size;
+	}
+	return TITLE_SIZES[TITLE_SIZES.length - 1];
+}
+
+/** Whether the words fit under the seal at the size chosen for them (the tests hold every card to this). */
+export function wordsFit(spec: CardSpec): boolean {
+	const column = COLUMN[cardLayout(spec)];
+	return wordsHeight(spec, column, titleSize(spec, column)) <= WORDS_ROOM;
 }
 
 function clip(text: string, max: number): string {
@@ -102,20 +182,22 @@ function brand(seal: string | undefined): Node {
 }
 
 function words(spec: CardSpec, column: number): Node {
-	const size = titleSize(spec.title, column);
-	const hanjaFamily = spec.hanjaFace === 'stele' ? `${STELE}, Noto Serif KR` : KOREAN;
+	const size = titleSize(spec, column);
+	const kicker = spec.kicker ? kickerType(spec.kicker, column) : undefined;
+	// a character Stele does not have, and every Tang or Yamato one, is set in the printed face
+	const hanjaFamily = spec.hanjaFace === 'stele' ? `${STELE}, ${PRINT}, Noto Serif KR` : `${PRINT}, Noto Serif KR`;
 	return h(
 		'div',
 		{ display: 'flex', flexDirection: 'column', width: column },
-		spec.kicker &&
+		kicker &&
 			h(
 				'div',
 				{ display: 'flex', alignItems: 'center', marginBottom: 18 },
 				h('div', { display: 'flex', width: 34, height: 3, backgroundColor: spec.color, marginRight: 14 }),
 				h(
 					'div',
-					{ fontFamily: SERIF, fontSize: 21, fontWeight: 600, color: GOLD, letterSpacing: 4.5 },
-					clip(spec.kicker.toUpperCase(), 46)
+					{ fontFamily: SERIF, fontSize: kicker.size, fontWeight: 600, color: GOLD, letterSpacing: kicker.spacing, whiteSpace: 'nowrap' },
+					kicker.text
 				)
 			),
 		h(
@@ -144,7 +226,7 @@ function words(spec: CardSpec, column: number): Node {
 				'div',
 				{
 					fontFamily: SERIF,
-					fontSize: 25,
+					fontSize: LINE_SIZE,
 					fontStyle: 'italic',
 					fontWeight: 400,
 					color: 'rgba(255,255,255,0.8)',
@@ -152,7 +234,7 @@ function words(spec: CardSpec, column: number): Node {
 					marginTop: 22,
 					textShadow: '0 1px 12px rgba(0,0,0,0.6)'
 				},
-				clip(spec.line, Math.round(column / 4.3))
+				clip(spec.line, lineMax(column))
 			)
 	);
 }
@@ -196,7 +278,7 @@ function backdrop(spec: CardSpec, image: CardImage): Node {
 		img(image.data, CARD_WIDTH, CARD_HEIGHT, { position: 'absolute', left: 0, top: 0, objectFit: 'cover' }),
 		fill({ backgroundImage: 'linear-gradient(90deg, rgba(11,10,9,0.94) 0%, rgba(11,10,9,0.8) 34%, rgba(11,10,9,0.28) 62%, rgba(11,10,9,0) 82%)' }),
 		fill({ backgroundImage: 'linear-gradient(0deg, rgba(11,10,9,0.72) 0%, rgba(11,10,9,0) 46%)' }),
-		column(spec, 640),
+		column(spec, COLUMN.backdrop),
 		edge(spec.color)
 	);
 }
@@ -232,7 +314,7 @@ function portrait(spec: CardSpec, image: CardImage): Node {
 			height: CARD_HEIGHT,
 			backgroundImage: 'linear-gradient(90deg, rgba(11,10,9,1) 0%, rgba(11,10,9,0) 100%)'
 		}),
-		column(spec, 590),
+		column(spec, COLUMN.portrait),
 		edge(spec.color)
 	);
 }
@@ -255,7 +337,7 @@ function plain(spec: CardSpec): Node {
 				maskSize: '450px 450px',
 				maskRepeat: 'no-repeat'
 			}),
-		column(spec, 700),
+		column(spec, COLUMN.plain),
 		edge(spec.color)
 	);
 }
