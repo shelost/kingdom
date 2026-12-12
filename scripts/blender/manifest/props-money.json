@@ -238,5 +238,35 @@
   "invention": "The stand.",
   "preview": "scripts/blender/previews/props/balance-and-weights.jpg",
   "kb": 114
+ },
+ {
+  "id": "muryeong-land-tablet",
+  "title": "King Muryeong's land deed with the iron coins that paid for the grave (무령왕릉 매지권과 오수전)",
+  "glb": "/models/props/muryeong-land-tablet.glb",
+  "script": "scripts/blender/muryeong-land-tablet.py",
+  "triangles": 14815,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('muryeong-land-tablet')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id muryeong-land-tablet, unique, category money, nation baekje, mount vessel; the wiki's wuzhu entry points here. Also for Muryeong's tomb passage on the stage.",
+  "up": "glTF Y-up. The stone lies flat, the deed's columns running front to back and right to left, the fused string of coins across its middle. Origin on the floor under its centre; the stone 4.8 cm thick.",
+  "camera": {
+   "both": [
+    0.35,
+    0.4,
+    0.5
+   ],
+   "target": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  "record": "Tomb of King Muryeong, Gongju (dug 1971): two stone tablets, 41.5 x 35.2 x 5 cm, in the passage, and on them about ninety iron coins (Liang's iron wuzhu, about 2.4 cm) rusted into one string. The queen's stone carries the deed: ten thousand coins, dated 乙巳 (525), buying the ground from the earth gods for the king's grave.",
+  "reading": "The deed's columns after the published transcription (王/主 and 上/土 are disputed), set in a modern face; the ruled frame; the coins strung and lying on the deed; their count (90) and how the rust has fused them.",
+  "invention": "None intended.",
+  "preview": "scripts/blender/previews/props/muryeong-land-tablet.jpg",
+  "kb": 266
  }
 ]
