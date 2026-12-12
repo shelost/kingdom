@@ -40,8 +40,46 @@ function gaemaHorse(): THREE.Group {
 	return swapGlb(g, '/models/vehicles/gaema-horse.glb');
 }
 
+/** How high over the water the gods' car rides, metres to its floor. */
+const SKY = 11;
+
+let cloudMat: THREE.MeshStandardMaterial | null = null;
+/**
+ * A car of the sky on its own small cloud: soft white puffs under and round its wheels, so it reads as
+ * riding the air and not hung on a wire. INVENTION of the stage; the musok paintings carry gods on clouds.
+ */
+function onCloud(car: THREE.Group): THREE.Group {
+	const g = new THREE.Group();
+	g.add(car);
+	const box = new THREE.Box3().setFromObject(car);
+	const size = box.getSize(new THREE.Vector3());
+	const mat = (cloudMat ??= new THREE.MeshStandardMaterial({ color: '#fbfaf6', roughness: 1, emissive: '#e8eef5', emissiveIntensity: 0.18 }));
+	const puff = new THREE.IcosahedronGeometry(1, 3);
+	let seed = 11;
+	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+	const n = 16;
+	for (let i = 0; i < n; i++) {
+		const a = (i / n) * Math.PI * 2 + rand() * 0.4;
+		const rx = size.x * (0.35 + rand() * 0.35);
+		const rz = size.z * (0.35 + rand() * 0.35);
+		const r = 0.45 + rand() * 0.5;
+		const m = new THREE.Mesh(puff, mat);
+		m.scale.set(r * 1.5, r * 0.75, r * 1.3);
+		m.position.set((box.min.x + box.max.x) / 2 + Math.cos(a) * rx, box.min.y + r * 0.1, (box.min.z + box.max.z) / 2 + Math.sin(a) * rz);
+		g.add(m);
+	}
+	for (let i = 0; i < 5; i++) {
+		const m = new THREE.Mesh(puff, mat);
+		const r = 0.8 + rand() * 0.4;
+		m.scale.set(r * 1.6, r * 0.6, r * 1.4);
+		m.position.set((box.min.x + box.max.x) / 2 + (rand() - 0.5) * size.x * 0.6, box.min.y - 0.25, (box.min.z + box.max.z) / 2 + (rand() - 0.5) * size.z * 0.6);
+		g.add(m);
+	}
+	return g;
+}
+
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
-const RIVER = { front: 18, back: -120 };
+const RIVER = { front: 18, back: -150 };
 
 /**
  * Both banks of the river: willows leaning over the water and pines behind them, stone lanterns at the
@@ -244,9 +282,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
 		board: '/obj_haemosu_chariot.png',
 		yaw: 0.7,
-		// the sun's car does not swim: it rides the air over the river
-		seat: 2.1,
-		make: fiveDragonChariot
+		// the sun's car does not swim: it rides the air high over the river, on its own cloud
+		seat: SKY,
+		make: (m) => onCloud(fiveDragonChariot(m))
 	},
 	{
 		id: 'banya-yongseon',
@@ -328,7 +366,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		id: 'gaema',
 		nation: 'goguryeo',
 		category: 'land',
-		mount: 'floor',
+		// a horse stands on land: the hall walks it up onto the near bank
+		mount: 'ground',
 		rank: 1,
 		en: 'Gaema, the armoured warhorse',
 		ko: '고구려 개마 (鎧馬)',
