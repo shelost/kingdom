@@ -88,5 +88,35 @@
   "invention": "None intended; the legend is set in a modern even-stroked face, not Ouyang Xun's clerical hand.",
   "preview": "scripts/blender/previews/props/kaiyuan-tongbao.jpg",
   "kb": 295
+ },
+ {
+  "id": "inkstone-set",
+  "title": "The scribe's things: Baekje many-footed inkstone, Daho-ri brush, ink stick and scraping knife (다족벼루·붓·먹·서도)",
+  "glb": "/models/props/inkstone-set.glb",
+  "script": "scripts/blender/inkstone-set.py",
+  "triangles": 3624,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('inkstone')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id inkstone-set, category writing, nation baekje, mount vessel. Also for a Baekje or Silla office desk, a monastery scriptorium and a scribe's corner in a fort.",
+  "up": "glTF Y-up. The inkstone stands at the back (-Z), the brush, ink stick and knife lie in front along X. Origin on the floor at the middle; the inkstone 7.1 cm high.",
+  "camera": {
+   "both": [
+    0.22,
+    0.3,
+    0.36
+   ],
+   "target": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  "record": "National Museum of Korea Baekje inkstone: grey stoneware, 22.2 cm across, 7.1 cm high, thirteen feet; many-footed inkstones from Buyeo (Gungnamji, Gwanbuk-ri) and Wolji. Daho-ri tomb 1 (Changwon, 1st century BC): lacquered double-ended brushes of 23 cm with holes through the shaft, a ring-pommelled scraping knife, laid with wuzhu coins and balance weights.",
+  "reading": "The raised grinding face and moat, the feet joined by a ring; the knife's 21 cm and blade; the ink stick (none reported from Daho-ri; pine soot and glue after Han examples).",
+  "invention": "None intended; the inkstone's lid is left off to show the face.",
+  "preview": "scripts/blender/previews/props/inkstone-set.jpg",
+  "kb": 129
  }
 ]

@@ -25,6 +25,7 @@ import { WIND } from './relicSurface';
 import { dolmen, foundersEggs, gudeul, heavenDrum, whiteClothes } from './relicShared';
 import * as THREE from 'three';
 import { swapGlb } from '../glbSwap';
+import { DAILY_LIFE } from './dailyLife';
 
 /**
  * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
@@ -2240,19 +2241,21 @@ const EXHIBITS: ExhibitSpec[] = [
 	},
 	{
 		id: 'baduk-board',
-		nation: 'samhan',
+		nation: 'baekje',
+		unique: true,
 		category: 'folk',
 		mount: 'floor',
-		en: 'Baduk board and stones',
-		ko: '바둑판',
-		status: 'recorded',
+		en: 'Go board of the Shōsōin, said to be King Uija’s gift',
+		ko: '바둑판 (목화자단기국, 木畫紫檀棊局)',
+		status: 'standing',
 		date: '7th century',
-		size: 'About 45 × 48 cm',
-		where: 'Samguk Sagi records baduk in Baekje (King Gaero) and Silla; the Shosoin keeps a Baekje board of the 7th century',
-		note: 'A thick board of nineteen lines, black and white stones in play, the two bowls beside it. A board outlasts a crown.',
-		look: ['The nine star points', 'The two bowls'],
+		size: '49 cm square, 13 cm high',
+		where: 'Shōsōin, Nara. Its inventory of 756 lists a red-lacquered cabinet as the gift of 義慈, king of Baekje, to Fujiwara no Kamatari; the board is held by tradition to have come with it (some hold it Tang work). Samguk Sagi 25: King Gaero of Baekje loved go, and the monk Dorim played him to ruin (475)',
+		note: 'Red sandalwood inlaid with ivory: nineteen lines each way and seventeen flower-shaped star points, four more than today’s nine. The sides are panels framed in ivory, the pedestal is cut with arched openings, and a drawer on each of two sides holds the stones. The stones are dyed ivory, red and dark blue, once engraved with birds; their two boxes are black lacquer banded in silver. The star points’ places and the boxes are our reading.',
+		look: ['Seventeen star points, shaped as flowers', 'Red and blue stones, not black and white', 'The drawer pulled out, its stones inside'],
+		story: 'The board that tells of a game between kings. The chronicle keeps it in Uija’s palace at Sabi until it is sent east.',
 		yaw: 0.5,
-		make: badukBoard
+		make: (m) => swapGlb(badukBoard(m), '/models/props/go-board.glb')
 	},
 	{
 		id: 'janggi-board',
@@ -2413,7 +2416,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		look: ['The borrowed characters: 隱, 乙 and 如 are Korean endings', 'The title, 薯童謠'],
 		yaw: 0.2,
 		make: hyanggaScroll
-	}
+	},
+	// the hearth, the table, the yard and the workshop: Blender props (scripts/blender/manifest/props-house.json)
+	...DAILY_LIFE
 ];
 
 /**
@@ -2576,6 +2581,7 @@ const CROWNS: HallSpec = {
 		swords: { en: 'Swords', ko: '도검', floor: '#1b2029' },
 		weapons: { en: 'Other Weapons', ko: '병기', sign: { en: 'Weapons', ko: '병기' }, floor: '#2b231e' },
 		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' },
+		daily: { en: 'Daily Life: Hearth, Table and Work', ko: '일상: 부엌·밥상·일', sign: { en: 'Daily life', ko: '일상' }, floor: '#2b2620' },
 		music: { en: 'Instruments', ko: '악기', floor: '#2a2420' },
 		keepsakes: { en: 'Keepsakes of the Story', ko: '이야기의 정표' },
 		money: { en: 'Money: Iron, Silver and Cash', ko: '화폐: 덩이쇠·은정·동전', sign: { en: 'Money', ko: '화폐' }, floor: '#2a2618' },
@@ -2586,11 +2592,11 @@ const CROWNS: HallSpec = {
 	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['hans', 'joseon', 'buyeo', 'samhan', 'tamla', 'yamato'], ['tang'], ['myth']],
 	kindRows: [
 		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'silk', 'helm'] },
-		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual', 'sodo', 'keepsakes'] },
+		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual', 'sodo', 'keepsakes', 'daily'] },
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['swords', 'weapons'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'money', 'heritage', 'folk', 'keepsakes'] },
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'money', 'heritage', 'folk', 'daily', 'keepsakes'] },
 		{ en: 'Types · instruments and models', ko: '일반 유형 · 악기·모형', unique: false, categories: ['music', 'models'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['swords', 'weapons'] }
 	],
