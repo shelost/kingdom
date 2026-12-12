@@ -187,7 +187,7 @@ export function buildKiln(_opts: BuildOptions): SiteBuild {
 		radius: 90,
 		haze: '#d6d3c2',
 		water: { color: '#4d6660', roughness: 0.2 },
-		wardrobe: { dress: 'gaya', x: 18, z: 20, y: height(18, 20), note: 'Gaya working dress: hemp jacket and trousers, the hair bound up' },
+		wardrobe: { dress: 'gaya', x: 34, z: 24, y: height(34, 24), note: 'Gaya working dress: hemp jacket and trousers, the hair bound up' },
 		life: { kingdom: 'gaya', people: 0, height, folk, seed: 400, river: STREAM, bank: STREAM_HALF + 4, waterY: 0, boats: 1 }
 	});
 	site.lamps.push([0, Y0 + 0.4, 0.4]);
