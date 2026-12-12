@@ -1,0 +1,32 @@
+[
+  {
+    "id": "goguryeo-wall",
+    "title": "Goguryeo stone fortress wall, a 12 m stretch (석성)",
+    "glb": "/models/stages/goguryeo-wall.glb",
+    "script": "scripts/blender/goguryeo-wall.py",
+    "triangles": 26736,
+    "kb": 2269,
+    "code": {
+      "import": "$lib/stage/build/kit: stoneWall",
+      "call": "stoneWall(b, CREST, g.height, { h: WALL_H, t: 3.5, closed: true, outward: out, gaps: [{ at: summitC, half: 46 }, { at: east, half: 9 }], step: 4 })"
+    },
+    "where": "Ansi (src/lib/stage/build/ansi.ts, the crest wall, about line 170; WALL_H = 5.5). The piece is built at exactly that measure (5.5 m to the walk, 3.5 m thick, a 1.6 m footing below grade). Lay copies end to end along each straight run of CREST from wallRuns(): each copy's x axis along the run, its +z (the outer face) along the run's outward normal, origin on the wall's centre line at ground height, one copy per 12 m (scale x by run length / 12 / round(run length / 12) so a run takes whole copies). The footing hides small slope changes; on steep runs step each copy to ground(x, z) at its middle. Keep the code wall as the far LOD. Also fits the summit ring (h 4.5, t 3: scale y by 4.5/5.5, z by 3/3.5), Chek (h 7 at t 4.4) and the other Goguryeo walls by the same non-uniform scale.",
+    "up": "glTF Y-up. The wall runs along X (12 m, x = -6..6); its outer, battered face is +Z (the side the enemy sees), the inner face -Z. Origin on the wall's centre line at ground level; the walk is at y = 5.5, the merlon tops at 6.65, the footing reaches y = -1.6.",
+    "camera": {
+      "both": [
+        -11,
+        5.2,
+        15
+      ],
+      "target": [
+        0,
+        2.8,
+        0
+      ]
+    },
+    "record": "Goguryeo mountain walls (Baegam, Hwando, Onyeo, Daeseong) are faced with wedge-shaped stones dressed to a rectangular front some 20 to 30 cm high, in level courses with broken joints over a rubble core; the lowest courses step out as a plinth and each course above sits a little back (the batter of the lower wall at Baegam). Square stone sockets (돌구멍) about 20 to 30 cm across run along the wall top about 1 m in from the outer face, about 2 m apart (Hwando, Paewang, Heukgu). A low parapet (여장) survives at Hwando and Onyeo.",
+    "reading": "The notched parapet top (surviving parapets are stumps; the fortress pictures in the Yodongseong and Yaksu-ri murals draw notched tops), the coping slabs, the walk of packed earth with a kerb of flat stones on the inner edge.",
+    "invention": "The exact measures, which follow the Ansi stage rather than a survey; the grey limestone tint and the lichen; the notch spacing (2.4 m).",
+    "preview": "scripts/blender/previews/stages/goguryeo-wall.jpg"
+  }
+]
