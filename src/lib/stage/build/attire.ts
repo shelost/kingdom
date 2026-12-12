@@ -2,8 +2,13 @@ import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
 import { silkMaterial, stripGeo } from './relicSurface';
 import { armPath, armTube, asCut, band, drape, fuse, grow, loft, lump, type ArmPath, type R2, type Sec } from './attireShape';
-import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type PosedBody, type Relief } from './attireBody';
-import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamellae, leather, patched, riveted, splints, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType } from './bodyFace';
+import { bodyPosed, bodyShape, ellipseAt, reliefAt, skinTexture, type ArmAim, type BodyShape, type Build, type BuildName, type FaceType, type People, type PosedBody, type Relief } from './attireBody';
+import { blow, comb, hairCap, hairMaterials, knot, rope, tress, type Hairline } from './attireHair';
+import { banded, brocade, cached, cloth, dotted, dragonRobe, fourOrnaments, fret, fur, horses, lamella, leather, patched, striped, twelveOrnaments, type PlateLook } from './attireCloth';
+import { beastHead, faceRelief, faceSheet, frame, mailMetal } from './attireBeast';
+import { Mail, neckGuard, onArm, onRing, plateCuirass, shoulderGuard, splintGuard, standPlate, strapPlate } from './attireArmor';
+import { Forge, plate, rod, stamp, turned } from './helmKit';
 
 /**
  * Dress and armour at true size on a museum mannequin (metres; the figure faces +Z and stands on y = 0).
@@ -29,20 +34,43 @@ const HAND = 0.18;
 
 /** A table of rows `[key, ...values]` read smoothly at `x` (Catmull-Rom through the rows). */
 function profile(rows: number[][], x: number): number[] {
+	return profileInto(rows, x, [], false);
+}
+
+/** True when a table's keys run one way only, so its row can be found by halving (`profileInto`). */
+function monotone(rows: number[][]): boolean {
+	const asc = rows[0][0] < rows[rows.length - 1][0];
+	for (let i = 0; i + 1 < rows.length; i++) if (asc ? rows[i][0] > rows[i + 1][0] : rows[i][0] < rows[i + 1][0]) return false;
+	return true;
+}
+
+/**
+ * `profile`, written into `out` (which is returned) instead of a new array. `halve` finds the row by
+ * halving instead of walking from the top, which lands on the same row when the keys run one way
+ * (`monotone`): fitting cloth to a body reads its tables once for every point of every garment.
+ */
+function profileInto(rows: number[][], x: number, out: number[], halve: boolean): number[] {
 	const asc = rows[0][0] < rows[rows.length - 1][0];
 	const n = rows.length;
 	let i = 0;
-	while (i < n - 2 && (asc ? x > rows[i + 1][0] : x < rows[i + 1][0])) i++;
+	if (halve) {
+		let hi = Math.max(0, n - 2);
+		while (i < hi) {
+			const mid = (i + hi) >> 1;
+			if (asc ? x > rows[mid + 1][0] : x < rows[mid + 1][0]) i = mid + 1;
+			else hi = mid;
+		}
+	} else while (i < n - 2 && (asc ? x > rows[i + 1][0] : x < rows[i + 1][0])) i++;
 	const p1 = rows[i];
 	const p2 = rows[i + 1];
 	const p0 = rows[Math.max(0, i - 1)];
 	const p3 = rows[Math.min(n - 1, i + 2)];
 	const k = THREE.MathUtils.clamp((x - p1[0]) / (p2[0] - p1[0]), 0, 1);
-	const out: number[] = [];
+	out.length = Math.max(0, p1.length - 1);
 	for (let c = 1; c < p1.length; c++) {
 		const v = 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * k + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * k * k + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * k * k * k);
 		// never overshoot past both neighbours
-		out.push(THREE.MathUtils.clamp(v, Math.min(p1[c], p2[c]) - 0.004, Math.max(p1[c], p2[c]) + 0.004));
+		out[c - 1] = THREE.MathUtils.clamp(v, Math.min(p1[c], p2[c]) - 0.004, Math.max(p1[c], p2[c]) + 0.004);
 	}
 	return out;
 }
@@ -186,23 +214,32 @@ export type ArmorSpec = {
 	skirt: number;
 	/** How far the skirt stands off the hips at its hem. */
 	bell?: number;
-	/** A standing collar of long plates round the neck (경갑). */
+	/** The neck guard (경갑): a trumpet of long upright plates standing on the shoulders, highest behind the head and open at the throat. */
 	collar?: boolean;
-	/** Rows of lamellae over the shoulder and upper arm (견갑·상박갑). */
+	/** A cupped plate over the point of the shoulder and rows of lamellae hung from it down the upper arm (견갑·상박갑). */
 	shoulders?: boolean;
+	/** An officer's: a boss on each shoulder cop and a bossed plate where each strap meets the breast. */
+	officer?: boolean;
 	/** Lamellar trousers to the ankle (대퇴갑), the gaemamusa's. */
 	legs?: boolean;
 	/** Splinted forearm guards (굉갑). */
 	arms?: boolean;
 	/** Splinted shin guards (경갑). */
 	greaves?: boolean;
+	/** Tang's: the leather of the cloud collar and the belly band, in the wearer's colour (the cord's when not given). */
+	leather?: string;
+	/** Tang's: what binds the collar's edge and draws its scrolls. */
+	edge?: string;
 };
 
 /**
  * `mizura` is the Yamato man's hair looped at each ear; `queue` a crown shaved but for a braid behind; `kun` the
- * Khitan's head shaved but for a braid hanging at each temple (髡髮).
+ * Khitan's head shaved but for a braid hanging at each temple (髡髮). `horns` is a knot at either side of the crown
+ * (쌍상투, 雙髻: a child's, a maid's); `nape` a knot low on the nape (쪽머리); `flip` the early Tang's tall knot with its
+ * top turned over (半翻髻); `locks` hair dressed up with a lock let down before each ear (푼기명머리); `sickle` the Asuka
+ * lady's hair, full over the brow with the tail hooked up behind; `plaits` many thin plaits down the back (辮髮).
  */
-export type Hair = 'topknot' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'none';
+export type Hair = 'topknot' | 'ji' | 'updo' | 'coil' | 'wound' | 'chignon' | 'high' | 'loose' | 'braid' | 'bare' | 'sides' | 'mizura' | 'queue' | 'kun' | 'horns' | 'nape' | 'flip' | 'locks' | 'sickle' | 'plaits' | 'rings' | 'none';
 
 /** A direction in the figure's own frame: +X its left, +Y up, +Z the way it faces. */
 export type Dir3 = [number, number, number];
@@ -219,12 +256,23 @@ export type Outfit = {
 	height?: number;
 	/** How the body is made: a named build, or its measures against the ordinary one. */
 	build?: BuildName | Build;
+	/** Another people's body and face, where the figure is not of the Samhan (see `People`). */
+	people?: People;
+	/** The cut of the eyes and of the face, where they are not the plain ones (see `EyeType`, `FaceType`). */
+	eyeCut?: EyeType;
+	/** The painted look, after the Rodin Hallakgungi, in place of the drawn one (`STYLE` in bodyFace.ts). */
+	painted?: boolean;
+	face?: FaceType;
 	/** Skin, as a colour. */
 	skin?: string;
 	/** The iris. */
 	eyes?: string;
-	/** A covering on the face: a band of cloth tied across the eyes, a cloth over the mouth, or a patch over the right eye on a cord. */
-	mask?: { kind: 'eyeband' | 'mouth' | 'patch'; color: string };
+	/**
+	 * A covering on the face: a band of cloth tied across the eyes, a cloth over the mouth, or a patch over the right eye on a cord;
+	 * or a Tang general's war mask: `mail` over the nose, mouth and chin, or `demon`, a scowling face of plate with the eyes cut through.
+	 * For those two, `color` is the cord that ties it and `metal` what it is made of.
+	 */
+	mask?: { kind: 'eyeband' | 'mouth' | 'patch' | 'mail' | 'demon'; color: string; metal?: 'steel' | 'gilt' | 'black' | 'silver' };
 	/** How the arms are held: at rest by the sides, or raised with the hands joined before the belt (공수), as a court stands. Great sleeves default to the second. */
 	pose?: 'rest' | 'court';
 	/** Radians the arms are held further off the body, to clear a sword at the hip. */
@@ -233,6 +281,12 @@ export type Outfit = {
 	stance?: Stance;
 	hair?: Hair;
 	hairColor?: string;
+	/** The hairline across the brow: a widow's peak (the usual one), rounded (a child's), or cut straight. */
+	hairline?: Hairline;
+	/** How low hair that is let down hangs, as a height above the floor: to the shoulder blades unless said. */
+	hairTo?: number;
+	/** The strip of cloth that binds a topknot at its foot: white unless said. */
+	knotTie?: string;
 	/** One strand standing straight up out of a topknot, never combed down. */
 	strand?: boolean;
 	/** A ribbon tied at the end of a braid. */
@@ -329,12 +383,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const w = !!o.woman;
 	const limb = w ? 0.88 : 1;
 	const linen = cloth(m, '#d9d1c1', { rough: 0.85 });
-	const hairMat = cached(m, `hair:${o.hairColor ?? ''}`, () => {
-		const mat = new THREE.MeshStandardMaterial({ color: o.hairColor ?? '#0d0c0e', roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
-		mat.userData.owned = true;
-		return mat;
-	});
-	const shape = bodyShape(w, o.build);
+	const { hair: hairMat, edge: hairEdge } = hairMaterials(m, o.hairColor);
+	const shape = bodyShape(w, o.build, o.height ?? H0, o.people, o.face);
 	const TABLE = shape ? shape.trunk : w ? WOMAN : MAN;
 	const body = (y: number): R2 => {
 		const [rx, rz, cz] = profile(TABLE, THREE.MathUtils.clamp(y, 0.09, 1.475));
@@ -474,6 +524,8 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	const arms: ArmPath[] = [];
 	const wristOf = { left: new THREE.Vector3(), right: new THREE.Vector3() };
 	let posed: PosedBody | null = null;
+	let facePaint: THREE.Mesh | null = null;
+	let faceInk: THREE.Mesh | null = null;
 	/** The arms as finally held, left then right, and the hand's length: where the palms come to. */
 	let finalAims: ArmAim[] = [];
 	let handLen = 0.18;
@@ -514,20 +566,23 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		}
 		finalAims = [aimOf(1, out), aimOf(-1, out)];
 		handLen = shape.hand;
-		posed = bodyPosed(shape, finalAims, { shod: true });
-		const tone = o.skin ?? (w ? '#ecccb6' : '#e3bfa3');
-		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}`, () => {
-			const mat = new THREE.MeshStandardMaterial({ map: skinTexture(w, tone), roughness: 0.6, metalness: 0 });
-			mat.userData.owned = true;
-			return mat;
-		});
-		// a mannequin's face is blank: smoothed into the skull (see `blankFace`), no eyes, no brows, the lips painted out (see `skinTexture`)
-		for (const [geo, mat] of [[posed.skin, skinMat]] as [THREE.BufferGeometry, THREE.Material][]) {
-			const mesh = new THREE.Mesh(geo, mat);
+		const painted = o.painted ?? STYLE.painted;
+		const eyeCut = o.eyeCut ?? (painted ? 'smile' : o.people ? PEOPLE_DRAWN[o.people].eyes : undefined);
+		posed = bodyPosed(shape, finalAims, { shod: true, face: true, eyes: eyeCut, painted });
+		// the concept art's flat peach as the stage's warm grade brings it out: see TONE in bodyHall.ts
+		const tone = o.skin ?? (w ? '#f1dfca' : '#eed8bf');
+		// the skin is painted flat, as a cel: one tone in the light and one in the shade
+		const skinMat = cached(m, `skin:${w ? 'w' : 'm'}:${tone}:${painted ? 'p' : ''}`, () => skinMaterial(skinTexture(w, tone, shape.kind), painted));
+		// the face is drawn, as in the hall of bodies: painted eyes, and brows, lashes and lips on a second skin (`bodyFace.ts`).
+		// The brows take the colour of the hair. Only the comic pack's bodies are left a mannequin's blank face.
+		const face = faceMeshes(m, posed, `${shape.kind}:${o.people ?? ''}:${o.face ?? ''}`, { woman: w, child: shape.kind === 'boy' || shape.kind === 'girl', brow: o.hairColor, people: o.people, eyes: eyeCut, iris: o.eyes, skin: o.people ? tone : undefined, painted });
+		for (const mesh of [new THREE.Mesh(posed.skin, skinMat), ...(posed.face ? [face.eyes] : [])]) {
 			mesh.userData.body = true;
 			mesh.castShadow = true;
 			own.add(mesh);
 		}
+		facePaint = posed.face ? face.paint : null;
+		faceInk = posed.face ? face.ink : null;
 		posed.arms.forEach((j, i) => {
 			arms.push(armPath(j.S, j.E, j.W));
 			(i === 0 ? wristOf.left : wristOf.right).copy(j.W);
@@ -902,65 +957,46 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		});
 	}
 
+	/** How high the robe lies over the point of a shoulder: a guard's cop must stand clear of it. */
+	const lidOver = (path: ArmPath): number => {
+		let top = path.shoulder.y;
+		if (o.robe) for (let y = 1.34; y <= 1.478; y += 0.004) if (surface(y).rx >= Math.abs(path.shoulder.x) - 0.045) top = Math.max(top, y);
+		return top;
+	};
+
 	/* -------- armour, over the robe */
 	if (o.armor && coat) {
 		const a = o.armor;
 		const look = a.look ?? 'steel';
-		const plates = lamellae(m, look, a.cord);
+		/** The beasts of Tang armour: silver on every finish but gilt. */
+		const beastMetal = look === 'gilt' ? m.gold : m.silver;
+		const plates = lamella(m, look, a.cord);
 		const edge = cloth(m, a.cord);
 		const strap = leather(m, '#3a2418');
 		const A = coat;
-		/** Rows of plates: each row hangs outside the foot of the row above it. */
-		const rows = (R: (y: number) => R2, yTop: number, yBot: number, mat: THREE.Material, rowH: number, plateW: number, arc?: [number, number], swayK = 0) => {
-			const step = rowH * 0.8;
-			const n = Math.max(1, Math.round((yTop - yBot - rowH * 0.2) / step));
-			const h = (yTop - yBot) / (n * 0.8 + 0.2);
-			for (let i = 0; i < n; i++) {
-				const y = yTop - i * h * 0.8;
-				const y1 = y - h;
-				const t0 = R(y);
-				const t1 = R(y1);
-				const frac = arc ? (arc[1] - arc[0]) / (Math.PI * 2) : 1;
-				const count = Math.max(6, Math.round((frac * Math.PI * (t0.rx + t0.rz)) / plateW));
-				own.add(loft([{ y, ...grow(t0, 0.008) }, { y: y1, ...grow(t1, -0.001) }], mat, { seg: 48, arc, uv: { u: count, v: 1 }, sway: swayK ? () => swayK : undefined }));
-			}
-		};
+		// every lamella is its own plate, lapped on its neighbour (see `attireArmor.ts`); the larger pieces are forged
+		const mail = new Mail();
+		const smith = new Forge();
+		const T = onRing(A);
+		const TAU = Math.PI * 2;
+		/** Half the gap down the front, where the coat opens under its leather binding. */
+		const GAP = 0.05;
 		if (a.kind === 'plate') {
 			// 종장판갑: a rigid shell of long upright strips riveted edge to edge. It does not follow the waist; it stands on the hips.
-			const lacquer = a.look === 'black' ? 'black' : 'iron';
-			const shell = riveted(m, false, lacquer);
+			const finish: PlateLook = a.look === 'black' ? 'black' : 'steel';
 			const S = coat;
-			own.add(drape(S, 1.42, a.skirt, shell, { uv: { u: 15, v: 3 } }));
-			// the rim plates at top and hem (도련판), riveted across
-			const rim = riveted(m, true, lacquer);
-			own.add(drape((yy) => grow(S(yy), 0.004), 1.425, 1.395, rim, { seg: 56, uv: { u: 14, v: 1 } }));
-			own.add(drape((yy) => grow(S(yy), 0.004), a.skirt + 0.04, a.skirt - 0.002, rim, { seg: 56, uv: { u: 16, v: 1 } }));
-			// it opens down the front: the right front plate laps the left
-			own.add(band(S, [[1.41, 0.02], [a.skirt + 0.03, 0.02]], 0.022, m.greyIron, 0.005));
+			// fifteen strips, every other one over its neighbours' edges, the rim plates at top and hem (도련판) riveted across
+			plateCuirass(smith, m, T, 1.42, a.skirt, finish);
 			// the tall plate that stands behind the neck (후경판), and a lower one at each side of it (측경판)
-			own.add(
-				loft(
-					[
-						{ y: 1.6, rx: 0.152, rz: 0.132, cz: -0.004 },
-						{ y: 1.52, rx: 0.132, rz: 0.114, cz: -0.004 },
-						{ y: 1.42, rx: 0.152, rz: 0.12, cz: -0.004 }
-					],
-					shell,
-					{ arc: [1.9, Math.PI * 2 - 1.9], seg: 28, uv: { u: 5, v: 1 } }
-				)
-			);
-			for (const s of [1, -1])
-				own.add(
-					loft(
-						[
-							{ y: 1.52, rx: 0.15, rz: 0.125, cz: -0.004 },
-							{ y: 1.47, rx: 0.14, rz: 0.116, cz: -0.004 },
-							{ y: 1.42, rx: 0.156, rz: 0.122, cz: -0.004 }
-						],
-						shell,
-						{ arc: s > 0 ? [0.95, 1.9] : [-1.9, -0.95], seg: 14, uv: { u: 3, v: 1 } }
-					)
-				);
+			const through = (secs: Sec[]) => (y: number): R2 => {
+				const i = secs.findIndex((c, k) => k > 0 && y >= c.y);
+				const hi = secs[Math.max(0, (i < 0 ? secs.length - 1 : i) - 1)];
+				const lo = secs[i < 0 ? secs.length - 1 : i];
+				const k = THREE.MathUtils.clamp((hi.y - y) / Math.max(1e-6, hi.y - lo.y), 0, 1);
+				return { cz: -0.004, rx: hi.rx + (lo.rx - hi.rx) * k, rz: hi.rz + (lo.rz - hi.rz) * k };
+			};
+			standPlate(smith, m, through([{ y: 1.6, rx: 0.166, rz: 0.158 }, { y: 1.52, rx: 0.14, rz: 0.126 }, { y: 1.42, rx: 0.152, rz: 0.12 }]), 1.9, Math.PI * 2 - 1.9, 1.42, 1.6, finish);
+			for (const s of [1, -1]) standPlate(smith, m, through([{ y: 1.52, rx: 0.15, rz: 0.125 }, { y: 1.47, rx: 0.14, rz: 0.116 }, { y: 1.42, rx: 0.156, rz: 0.122 }]), s > 0 ? 0.95 : -1.9, s > 0 ? 1.9 : -0.95, 1.42, 1.52, finish);
 			// the fern-curl ornaments (고사리무늬) riveted to the breast
 			for (const s of [1, -1]) {
 				const at = S(1.3);
@@ -979,17 +1015,13 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			}
 		} else {
 			// the body: short plates from the collarbone to the ribs
-			rows(A, 1.405, 1.135, plates, 0.06, 0.027);
+			mail.rows(T, GAP, TAU - GAP, 1.405, 1.135, 0.06, 0.027);
 			// the waist: one row of long plates bowed in to the body (요찰)
-			const hi = A(1.14);
-			const mid = A(1.085);
-			const lo = A(1.03);
-			const count = Math.round((Math.PI * (mid.rx + mid.rz)) / 0.026);
-			own.add(loft([{ y: 1.145, ...grow(hi, 0.009) }, { y: 1.085, ...grow(mid, 0.001) }, { y: 1.03, ...grow(lo, 0.006) }], plates, { seg: 48, uv: { u: count, v: 1 } }));
+			mail.rowOn(T, GAP, TAU - GAP, 1.145, 1.03, 0.009, 0.006, 0.026, { curve: (k) => -0.0065 * Math.sin(Math.PI * k) });
 			// the skirt (상갑): larger plates, flaring over the hips and thighs
-			rows(A, 1.04, a.skirt, plates, 0.078, 0.031, undefined, 0.005);
+			mail.rows(T, GAP, TAU - GAP, 1.04, a.skirt, 0.078, 0.031);
 			own.add(drape((y) => grow(A(y), 0.004), a.skirt + 0.014, a.skirt - 0.024, edge, { sway: () => 0.012 }));
-			own.add(drape((y) => grow(A(y), 0.011), 1.425, 1.4, edge));
+			own.add(drape((y) => grow(A(y), 0.011), 1.418, 1.401, edge));
 			// it opens down the front, bound in leather and tied shut
 			own.add(band((y) => grow(A(y), y < 1.04 ? 0.01 : 0.008), [[1.4, 0], [1.2, 0], [1.085, 0], [a.skirt + 0.01, 0]], 0.026, strap, 0.004));
 			for (const y of [1.34, 1.24, 1.14]) {
@@ -1014,13 +1046,28 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 						0.004
 					)
 				);
+			if (a.officer) for (const s of [1, -1]) strapPlate(smith, m, T, s * 0.43, 1.378, look);
 			if (a.kind === 'mingguang') {
-				// the two bright mirrors (圓護) that give the armour its name
+				// the two bright mirrors (圓護) that give the armour its name: each a polished disc, turned to a low dome
+				// chased with rings, as the tomb figures' are, and domed to a boss
+				const mirror = (r: number, x: number, y: number, z: number, ry: number): THREE.Mesh => {
+					const prof: [number, number][] = [[r, -0.004]];
+					for (let i = 0; i <= 28; i++) {
+						const k = 1 - i / 28;
+						const ridge = [0.86, 0.66, 0.42].reduce((t, c) => t + 0.0014 * Math.exp(-Math.pow((k - c) / 0.035, 2)), 0);
+						prof.push([Math.max(0.0003, r * k), 0.017 * Math.sqrt(1 - k * k * 0.98) + ridge]);
+					}
+					const g = turned(prof, { seg: 48, axis: new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)) });
+					const mesh = new THREE.Mesh(g, m.blade);
+					mesh.position.set(x, y, z);
+					mesh.castShadow = true;
+					return mesh;
+				};
 				const mid = A(1.29);
 				for (const s of [1, -1]) {
 					const x = s * 0.076;
 					const z = (mid.cz ?? 0) + Math.sqrt(Math.max(0, 1 - Math.pow(x / mid.rx, 2))) * mid.rz + 0.012;
-					const disc = lump(m.blade, 0.064, 0.064, 0.017, x, 1.29, z, [0, s * 0.42, 0]);
+					const disc = mirror(0.064, x, 1.29, z, s * 0.42);
 					own.add(disc);
 					const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.0045, 8, 40), m.gold);
 					rim.position.copy(disc.position);
@@ -1048,83 +1095,104 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const ring = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.005, 8, 24), m.gold);
 				ring.position.set(0, 1.215, (ringAt.cz ?? 0) + ringAt.rz + 0.02);
 				own.add(ring);
-				// the belly guard and the broad cloth band over it
-				own.add(drape((y) => grow(A(y), 0.014), 1.17, 1.06, cloth(m, a.cord, { damask: true })));
-				const belly = lump(m.blade, 0.07, 0.07, 0.016, 0, 1.115, (ringAt.cz ?? 0) + A(1.115).rz + 0.016);
-				own.add(belly);
-				const bellyRim = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.004, 8, 40), m.gold);
-				bellyRim.position.copy(belly.position);
-				own.add(bellyRim);
+				const hide = leather(m, a.leather ?? a.cord);
+				const bind = leather(m, a.edge ?? '#141215');
+				// the broad band over the belly, and the lion's face over it where the belt crosses (獸面)
+				own.add(drape((y) => grow(A(y), 0.014), 1.17, 1.06, cloth(m, a.leather ?? a.cord, { damask: true })));
+				own.add(drape((y) => grow(A(y), 0.016), 1.172, 1.162, bind));
+				own.add(drape((y) => grow(A(y), 0.016), 1.068, 1.058, bind));
+				const bellyZ = (A(1.112).cz ?? 0) + A(1.112).rz + 0.03;
+				beastHead(smith, m, beastMetal, frame(new THREE.Vector3(0, 1.112, bellyZ), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)), 0.15, { curve: 0.024 });
 				// a padded guard round the base of the neck (項護)
-				own.add(drape((y) => ({ rx: 0.094 + (1.47 - y) * 0.5, rz: 0.086 + (1.47 - y) * 0.36, cz: -0.016 }), 1.475, 1.43, edge, { seg: 40 }));
+				own.add(drape((y) => ({ rx: 0.094 + (1.47 - y) * 0.5, rz: 0.086 + (1.47 - y) * 0.36, cz: -0.016 }), 1.475, 1.43, hide, { seg: 40 }));
+				// the cloud collar (披膊): leather lying over the shoulders from the neck, its edge cut in cloud lobes, bound and scrolled in a darker band
+				const cops = arms.map((path) => ({ c: path.at(0.05), r: Math.max(0.074, armR(0.02) + 0.016, armR(0.14) + 0.016) + 0.04 }));
+				const collarAt = (u: number, v: number): THREE.Vector3 => {
+					const ph = u * TAU;
+					const sx = Math.sin(ph);
+					const side = sx * sx;
+					const lobe = 0.8 + 0.28 * Math.pow(Math.abs(Math.cos(4 * ph)), 0.6);
+					const d = v * (0.1 + 0.08 * side) * lobe;
+					const p = new THREE.Vector3(sx * (0.1 + d * (0.55 + 0.42 * side)), 1.47 - d * (0.82 - 0.5 * side), -0.012 + Math.cos(ph) * (0.092 + d * 0.5));
+					// it lies on the coat, not through it
+					const c = grow(A(p.y), 0.014);
+					const e = Math.hypot(p.x / c.rx, (p.z - (c.cz ?? 0)) / c.rz);
+					if (e < 1) {
+						p.x /= e;
+						p.z = (c.cz ?? 0) + (p.z - (c.cz ?? 0)) / e;
+					}
+					// and over the shoulder cops
+					for (const k of cops) {
+						const q = p.clone().sub(k.c);
+						if (q.length() < k.r) p.copy(k.c).addScaledVector(q.normalize(), k.r);
+					}
+					return p;
+				};
+				const outward = (p: THREE.Vector3) => new THREE.Vector3(p.x, 0.6, p.z + 0.012);
+				const lift = (p: THREE.Vector3, d: number) => p.clone().addScaledVector(outward(p).normalize(), d);
+				smith.add(hide, plate(collarAt, 128, 12, 0.003, { closeU: true, facing: outward }));
+				smith.add(bind, plate((u, v) => lift(collarAt(u, 0.88 + v * 0.125), 0.0016), 128, 3, 0.002, { closeU: true, facing: outward }));
+				for (let k = 0; k < 8; k++) {
+					for (const turn of [1, -1]) {
+						const pts: THREE.Vector3[] = [];
+						for (let i = 0; i <= 26; i++) {
+							const t = i / 26;
+							const r = 0.05 * (1 - t) + 0.006;
+							const th = turn * t * Math.PI * 2.4;
+							pts.push(lift(collarAt(k / 8 + turn * 0.016 + Math.cos(th) * r * 0.22, 0.6 + Math.sin(th) * r * 3), 0.0026));
+						}
+						smith.add(bind, rod(pts, 0.0021, { radial: 5 }));
+					}
+				}
+				// a gilt button at the throat, and the cords that tie it
+				const throat = lift(collarAt(0, 0.12), 0.004);
+				smith.add(m.gold, stamp('dome', [{ p: throat, n: new THREE.Vector3(0, 0.3, 1).normalize() }], [0.011, 0.007, 0.011]));
+				for (const s of [1, -1]) smith.add(hide, rod([throat, throat.clone().add(new THREE.Vector3(s * 0.012, -0.03, 0.008)), throat.clone().add(new THREE.Vector3(s * 0.018, -0.08, 0.012))], 0.0026, { radial: 5 }));
 			}
 		}
 		if (a.collar) {
-			// 경갑: a round collar of long upright plates, closed all the way round, standing on the shoulders
-			// and rising straight to the jaw, as the Samsilchong soldier wears it
-			const top = (shape ? shape.chin : Y.chin) + 0.03;
-			const foot = 1.405;
-			const C = (y: number): R2 => {
-				const k = THREE.MathUtils.clamp((y - foot) / (top - foot), 0, 1);
-				// a round column, flaring at its foot where it sits on the shoulders
-				const r = 0.098 + Math.pow(1 - k, 2.2) * 0.07;
-				return { cz: -0.01, rx: r, rz: r * 0.97 };
-			};
-			const ys = Array.from({ length: 9 }, (_, i) => top - ((top - foot) * i) / 8);
-			own.add(loft(ys.map((y) => ({ y, ...C(y) })), plates, { seg: 56, uv: { u: 30, v: 1 } }));
-			own.add(loft([{ y: top + 0.008, ...grow(C(top), 0.004) }, { y: top - 0.006, ...grow(C(top), 0.004) }], edge, { seg: 56 }));
-			own.add(loft([{ y: foot + 0.012, ...grow(C(foot + 0.012), 0.003) }, { y: foot, ...grow(C(foot), 0.003) }], edge, { seg: 56 }));
+			// 경갑: under a helmet, whose own nape guard hangs outside it, it stops at the jaw; bareheaded it stands to the top of the ear
+			const neck = body(1.46);
+			own.add(neckGuard(m, { foot: 1.438, cz: neck.cz ?? -0.01, chin: shape ? shape.chin : Y.chin, tall: o.head?.seat !== 'helm', look, cord: a.cord }));
 		}
 		arms.forEach((path, i) => {
 			const s = i === 0 ? 1 : -1;
-			if (a.shoulders || a.kind === 'mingguang') {
-				// rows from the point of the shoulder to above the elbow, each outside the one above
-				const broad = a.kind === 'mingguang' ? 0.012 : 0;
-				for (let k = 0; k < 5; k++) {
-					const t0 = -0.04 + k * 0.094;
-					const r0 = Math.max(0.083, armR(Math.max(0, t0)) + 0.016, armR(t0 + 0.118) + 0.016) + broad - k * 0.003;
-					own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
-				}
-				own.add(armTube(path, 0.43, 0.46, () => Math.max(0.074, armR(0.45) + 0.012) + broad, () => Math.max(0.074, armR(0.45) + 0.012) + broad, edge, { seg: 2, radial: 22 }));
-				if (a.kind === 'mingguang') {
-					const boss = lump(m.gold, 0.03, 0.03, 0.03, path.shoulder.x + s * 0.05, path.shoulder.y + 0.03, 0.03);
-					own.add(boss);
-				}
+			if (a.shoulders || a.kind === 'mingguang') own.add(shoulderGuard(m, mail, path, s, { look, cord: a.cord, arm: armR, over: lidOver(path), broad: a.kind === 'mingguang' ? 0.012 : 0, boss: a.officer || a.kind === 'mingguang' }));
+			if (a.kind === 'mingguang') {
+				// the beast's head at the top of the arm, the arm coming out of its jaws (吞肩)
+				const r0 = Math.max(0.074, armR(0.02) + 0.016, armR(0.14) + 0.016) + 0.012;
+				const t = 0.15;
+				const up = path.tan(t).multiplyScalar(-1);
+				// it looks out and forward, as the tomb figures' do, standing clear of the plates under it
+				const side = onArm(path, s, () => 1)(0, t, 0).sub(path.at(t)).normalize();
+				const out = side.multiplyScalar(0.62).add(new THREE.Vector3(0, 0, 0.78)).normalize();
+				out.addScaledVector(up, -out.dot(up)).normalize();
+				beastHead(smith, m, beastMetal, frame(path.at(t).addScaledVector(out, r0 + 0.036), out, up), 0.13, { curve: 0.03 });
 			}
 			if (a.arms) {
-				const guard = splints(m, look, a.cord);
 				const gr = (t: number) => Math.max(0.056 - (t - 0.58) * 0.032, armR(t) + 0.012);
-				own.add(armTube(path, 0.58, 0.985, gr, (t) => gr(t) + 0.002, guard, { uv: { u: 9, v: 1 }, seg: 8, radial: 18 }));
-				for (const t of [0.58, 0.97]) own.add(armTube(path, t, t + 0.022, () => gr(t) + 0.004, () => gr(t) + 0.006, edge, { seg: 2, radial: 18 }));
+				splintGuard(smith, m, onArm(path, s, gr), 9, 0.58, 0.985, look, a.cord);
 			}
 		});
 		if (a.legs) {
-			for (const s of [1, -1]) rows((y) => legAt(s, y, 0.028 + Math.max(0, y - 0.6) * 0.04), Math.min(0.84, a.skirt + 0.1), 0.13, plates, 0.064, 0.028);
+			for (const s of [1, -1]) mail.rows(onRing((y) => legAt(s, y, 0.028 + Math.max(0, y - 0.6) * 0.04)), 0, TAU, Math.min(0.84, a.skirt + 0.1), 0.13, 0.064, 0.028);
 		}
 		if (a.greaves) {
-			const guard = splints(m, look, a.cord);
-			for (const s of [1, -1]) {
-				own.add(drape((y) => legAt(s, y, 0.02), 0.47, 0.12, guard, { seg: 24, uv: { u: 10, v: 1 } }));
-				for (const y of [0.47, 0.14]) own.add(drape((yy) => legAt(s, yy, 0.024), y, y - 0.02, edge, { seg: 24 }));
-			}
+			for (const s of [1, -1]) splintGuard(smith, m, onRing((y) => legAt(s, y, 0.02)), 10, 0.47, 0.12, look, a.cord);
 		}
+		const laced = mail.mesh(plates);
+		if (laced) own.add(laced);
+		own.add(smith.build('armour'));
 	}
 
 	/* -------- guards on the shoulders alone */
 	if (o.guards && !o.armor) {
-		const plates = lamellae(m, o.guards.look ?? 'steel', o.guards.cord);
-		const edge = cloth(m, o.guards.cord);
-		arms.forEach((path) => {
-			// four rows from the point of the shoulder to above the elbow, each outside the one above, bound at the foot
-			let foot = 0.09;
-			for (let k = 0; k < 4; k++) {
-				const t0 = -0.05 + k * 0.094;
-				const r0 = Math.max(0.094, armR(Math.max(0, t0)) + 0.03, armR(t0 + 0.118) + 0.03) - k * 0.003;
-				foot = r0;
-				own.add(armTube(path, t0, t0 + 0.118, () => r0, (t) => r0 + 0.006 - (t - t0) * 0.06, plates, { uv: { u: 18, v: 1 }, seg: 3, radial: 22 }));
-			}
-			own.add(armTube(path, 0.33, 0.36, () => foot + 0.002, () => foot + 0.002, edge, { seg: 2, radial: 22 }));
-		});
+		// a cop and rows of plates from the point of the shoulder to above the elbow, bound at the foot, standing off the sleeve
+		const look = o.guards.look ?? 'steel';
+		const mail = new Mail();
+		arms.forEach((path, i) => own.add(shoulderGuard(m, mail, path, i === 0 ? 1 : -1, { look, cord: o.guards!.cord, arm: armR, over: lidOver(path), to: 0.35, ease: 0.03 })));
+		const laced = mail.mesh(lamella(m, look, o.guards.cord));
+		if (laced) own.add(laced);
 		// a strap over each shoulder holds them, crossing the breast and the back
 		for (const s of [1, -1])
 			own.add(
@@ -1229,14 +1297,18 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		const c = o.cape;
 		if (c.kind === 'cape') {
 			const hem = c.hem ?? 0.4;
-			const wrap = c.wrap ?? 1.25;
+			// over shoulder guards a cape hangs from behind them, off the shoulders; otherwise it lies over the shoulders
+			const guarded = !!o.armor && (!!o.armor.shoulders || o.armor.kind === 'mingguang');
+			const wrap = c.wrap ?? (guarded ? 2.2 : 1.25);
 			const R = (y: number): R2 => {
 				const k = (1.46 - y) / (1.46 - hem);
 				const under = outer(Math.min(y, 1.44));
-				return { cz: -0.01, rx: Math.max(0.2 + k * 0.1, under.rx + 0.03), rz: Math.max(0.13 + k * 0.1, under.rz + 0.03) };
+				// it hangs round what is under it, wherever that stands front to back
+				return { cz: under.cz ?? -0.01, rx: Math.max(0.2 + k * 0.1, under.rx + 0.03), rz: Math.max(0.13 + k * 0.1, under.rz + 0.03) };
 			};
 			own.add(drape(R, 1.46, hem, cloth(m, c.color), { arc: [wrap, Math.PI * 2 - wrap], seg: 40, sway: (t) => t * t * 0.07 }));
-			own.add(drape(() => ({ rx: 0.105, rz: 0.092, cz: -0.014 }), 1.475, 1.44, cloth(m, c.color), { seg: 32 }));
+			// its band round the neck; a neck guard stands where that would be, and the cape ties under it
+			if (!o.armor?.collar) own.add(drape(() => ({ rx: 0.105, rz: 0.092, cz: -0.014 }), 1.475, 1.44, cloth(m, c.color), { seg: 32 }));
 		} else if (c.kind === 'fur') {
 			const pelt = fur(m, c.color);
 			own.add(drape((y) => ({ cz: -0.012, rx: outer(Math.min(y, 1.44)).rx + 0.03 + (1.48 - y) * 0.16, rz: outer(Math.min(y, 1.44)).rz + 0.03 + (1.48 - y) * 0.12 }), 1.48, c.hem ?? 1.2, pelt, { pleat: { n: 34, depth: () => 0.035 } }));
@@ -1321,6 +1393,78 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				const tail = new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(s * 0.006, eye, z - 0.008), new THREE.Vector3(s * 0.022, eye - 0.07, z - 0.03), new THREE.Vector3(s * 0.03, eye - 0.17, z - 0.035)], width: 0.024, face: new THREE.Vector3(0, 0, -1), twist: s * 0.4, sway: 0.03, swayPow: 1.3, segU: 2, segV: 14, uv: 'metres' }), silk);
 				own.add(tail);
 			}
+		} else if (o.mask.kind === 'mail' || o.mask.kind === 'demon') {
+			const demon = o.mask.kind === 'demon';
+			const metal = o.mask.metal ?? 'steel';
+			// mail hangs from under the eyes to a point below the chin; the demon's plate runs from the brow to the chin
+			const y0 = chin - (demon ? 0.012 : 0.03);
+			const y1 = demon ? eye + 0.052 : eye - 0.014;
+			const WRAP = demon ? 1.2 : 1.45;
+			const atY = (y: number) => y0 + ((y + 1) / 2) * (y1 - y0);
+			const place = (x: number, y: number, h: number): THREE.Vector3 => {
+				const yy = atY(y);
+				const r = ring(Math.max(yy, chin + 0.004), demon ? 0.011 : 0.008);
+				const a = x * WRAP;
+				const nx = Math.sin(a) / r.rx;
+				const nz = Math.cos(a) / r.rz;
+				const l = Math.hypot(nx, nz);
+				const p = new THREE.Vector3((r.cx ?? 0) + r.rx * Math.sin(a), yy, (r.cz ?? 0) + r.rz * Math.cos(a));
+				// under the chin it draws in toward the throat
+				if (yy < chin + 0.004) p.z -= (chin + 0.004 - yy) * 1.1;
+				return p.addScaledVector(new THREE.Vector3(nx / l, 0, nz / l), h);
+			};
+			const eyeRing = ring(eye, 0);
+			const A = { eyeX: Math.asin(Math.min(0.9, 0.031 / eyeRing.rx)) / WRAP, eyeY: ((eye - y0) / (y1 - y0)) * 2 - 1, mouthY: ((chin + 0.036 - y0) / (y1 - y0)) * 2 - 1 };
+			const F = new Forge();
+			if (demon) {
+				const plateMat =
+					metal === 'gilt'
+						? m.gold
+						: metal === 'silver'
+							? m.silver
+							: metal === 'black'
+								? cached(m, 'mask:blackened', () => {
+										const mat = m.greyIron.clone();
+										mat.onBeforeCompile = m.greyIron.onBeforeCompile;
+										mat.customProgramCacheKey = m.greyIron.customProgramCacheKey;
+										mat.color.set('#6b6e76');
+										mat.metalness = 0.62;
+										mat.roughness = 0.32;
+										mat.userData.owned = true;
+										return mat;
+									})
+								: m.greyIron;
+				// its outline: a brow that dips at the nose, the cheeks drawn in to a rounded chin
+				const inside = (x: number, y: number) => y <= 0.98 - 0.12 * Math.abs(x) - 0.1 * x * x && y >= -1 + 0.7 * Math.pow(Math.abs(x), 2.2) && Math.abs(x) <= 0.98;
+				const half = eyeRing.rx * WRAP * 0.5;
+				F.add(plateMat, faceSheet('demon', place, half, new THREE.Vector3(0, 0, 1), { n: 56, inside, A }));
+				// a rolled rim round its edge, and fangs at the corners of the mouth
+				const rim: THREE.Vector3[] = [];
+				for (let i = 0; i <= 48; i++) {
+					const x = -0.97 + (1.94 * i) / 48;
+					rim.push(place(x, 0.97 - 0.12 * Math.abs(x) - 0.1 * x * x, faceRelief('demon', x, 0.9, A).h * half + 0.001));
+				}
+				const trim = metal === 'black' || metal === 'steel' ? m.silver : m.gold;
+				F.add(trim, rod(rim, 0.0018, { radial: 5 }));
+				for (const s of [-1, 1]) {
+					const at = place(s * 0.34, A.mouthY + 0.1, faceRelief('demon', s * 0.34, A.mouthY + 0.1, A).h * half - 0.001);
+					F.add(m.silver, turned([[0.0032, 0], [0.0025, 0.004], [0.0002, 0.011]], { at, axis: new THREE.Vector3(0, -1, 0.45), seg: 8 }));
+				}
+			} else {
+				// woven rings, coming to a point under the chin, bound round its upper edge
+				const inside = (x: number, y: number) => y >= -1 + 1.0 * Math.pow(Math.abs(x), 1.4) && y <= 1 - 0.05 * x * x;
+				F.add(mailMetal(m, metal === 'silver' ? 'steel' : metal), faceSheet('flat', place, 0, new THREE.Vector3(0, 0, 1), { n: 32, inside, uv: 22 }));
+				const rim: THREE.Vector3[] = [];
+				for (let i = 0; i <= 40; i++) rim.push(place(-1 + i / 20, 1 - 0.05 * Math.pow(-1 + i / 20, 2), 0.0015));
+				F.add(leather(m, o.mask.color), rod(rim, 0.0022, { radial: 5, flat: 0.5 }));
+			}
+			// a cord from each side round behind the head
+			const tie = ring(atY(demon ? 0.2 : 0.6), 0.006);
+			F.add(cloth(m, o.mask.color), rod(Array.from({ length: 33 }, (_, i) => {
+				const a = WRAP + ((Math.PI * 2 - 2 * WRAP) * i) / 32;
+				return new THREE.Vector3((tie.cx ?? 0) + tie.rx * Math.sin(a), tie.y, (tie.cz ?? 0) + tie.rz * Math.cos(a));
+			}), 0.0016, { radial: 4 }));
+			own.add(F.build('war-mask'));
 		} else if (o.mask.kind === 'patch') {
 			// a patch over the right eye (the wearer's right, -X) on a thin cord round the head
 			const at = ring(eye, 0.004);
@@ -1340,114 +1484,300 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	}
 
 	/* -------- hair and beard */
+	// What is worn on the head, and the knots of hair dressed on it, are made for a head 16.6 cm across. A
+	// body's own head is larger or smaller than that (a child's, a short woman's, a giant's), so they go on
+	// together, sized to the head from its crown down.
+	const headK = shape ? shape.headK : 1;
+	const onHead = new THREE.Group();
+	onHead.scale.setScalar(headK);
+	onHead.position.set(0, Y.top * (1 - headK), -0.005 * (1 - headK));
+	own.add(onHead);
 	const hair: Hair = o.hair ?? (o.head ? (o.head.seat === 'crown' ? 'bare' : 'none') : 'topknot');
 	if (hair !== 'none') {
+		const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+		const topY = headAt(0.23).y;
+		const neckY = chin - 0.03;
+		const napeY = headAt(0.066).y;
+		/** A point on the hair of the skull: `h` above the chin, `a` radians round from straight ahead, `e` off the skin. */
+		const scalp = (h: number, a: number, e = 0.007) => {
+			const s = headAt(h, e);
+			return V((s.cx ?? 0) + s.rx * Math.sin(a), s.y, (s.cz ?? 0) + s.rz * Math.cos(a));
+		};
+		/** The outside of the head, the neck and what is worn, at a height: where hanging hair lies. `side` is -1 behind, 1 before; `off` clear of it, `x` to one side. */
+		const lie = (y: number, off: number, x = 0, side: 1 | -1 = -1) => {
+			const at = (s: R2) => (s.cz ?? 0) + side * s.rz * Math.sqrt(Math.max(0.2, 1 - (x / s.rx) ** 2));
+			const zHead = at(headAt(((Math.max(y, napeY) - chin) / (topY - chin)) * 0.23, 0.007));
+			// what is worn stands off the neck at the collar: hair hangs outside it
+			const zBody = at(outer(Math.min(y, neckY - 0.035))) + side * 0.004;
+			const k = THREE.MathUtils.clamp((y - neckY) / (napeY - neckY), 0, 1);
+			return V(x, y, zBody + (zHead - zBody) * k + side * off);
+		};
 		// the hair lies on the skull: over the crown to a hairline across the brow, and down the back and sides to the nape
 		const shaved = hair === 'sides' || hair === 'queue' || hair === 'kun';
+		// parted hair lies from the middle to either side and back; the rest is combed up to the crown
+		const parted = ['wound', 'coil', 'braid', 'nape', 'locks', 'updo', 'chignon', 'high', 'flip', 'sickle', 'mizura', 'loose', 'horns', 'plaits', 'rings'].includes(hair);
+		// a single lock: a narrow card of hair along a path, cupped across and drawn to a point
+		const card = (spine: THREE.Vector3[], w0: number, w1: number, face: THREE.Vector3, sway = 0.005) => {
+			const mesh = new THREE.Mesh(stripGeo({ spine, width: (t) => w0 + (w1 - w0) * t, face, camber: 0.3, sway, swayPow: 1.5, segU: 2, segV: 10, uv: 'metres' }), hairMat);
+			mesh.castShadow = true;
+			own.add(mesh);
+		};
+		const radial = (a: number) => V(Math.sin(a), 0, Math.cos(a));
 		if (!shaved) {
-			const cap: Sec[] = [];
-			for (let i = 0; i <= 12; i++) cap.push(headAt(0.2315 - (0.2315 - 0.166) * (i / 12), 0.006));
-			own.add(loft(cap, hairMat, { seg: 36 }));
+			const line = o.hairline ?? (o.build === 'child' ? 'round' : 'peak');
+			if (parted) {
+				// the hair of the brow and the sides lies across the head from the parting; behind, it runs straight to the knot
+				own.add(hairCap(headAt, hairEdge, { line, flow: 'side', arc: [-2.05, 2.05] }));
+				own.add(hairCap(headAt, hairEdge, { line, flow: 'up', arc: [2.05, Math.PI * 2 - 2.05] }));
+			} else own.add(hairCap(headAt, hairEdge, { line, flow: 'up' }));
+			// what a comb never catches: a lock before each ear, and short hairs at the nape when the rest is drawn up
+			const long = w || o.build === 'child' ? 0.03 : 0.012;
+			for (const s of [1, -1]) card([scalp(0.1, s * 1.37, 0.003), scalp(0.078, s * 1.35, 0.004), scalp(0.066 - long, s * 1.33, 0.006)], 0.008, 0.001, radial(s * 1.37));
+			if (!['loose', 'braid', 'plaits', 'coil', 'sickle', 'nape'].includes(hair))
+				for (let k = -2; k <= 2; k++) {
+					const a = Math.PI + k * 0.2;
+					card([scalp(0.076, a, 0.004), scalp(0.062, a + k * 0.012, 0.003), scalp(0.046 + Math.abs(k) * 0.004, a + k * 0.03, 0.006)], 0.007, 0.001, radial(a), 0.004);
+				}
+		} else if (hair !== 'kun') {
+			const back: Sec[] = [];
+			for (let i = 0; i <= 10; i++) back.push(headAt(0.17 - (0.17 - 0.052) * (i / 10), 0.006 - 0.004 * Math.abs(i - 5) / 5));
+			own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
 		}
-		const back: Sec[] = [];
-		for (let i = 0; i <= 10; i++) back.push(headAt(0.17 - (0.17 - 0.052) * (i / 10), 0.006));
-		if (hair !== 'kun') own.add(loft(back, hairMat, { seg: 28, arc: [1.22, Math.PI * 2 - 1.22] }));
-		const bun = (x: number, y: number, z: number, r: number, sy = 1) => own.add(lump(hairMat, r, r * sy, r, x, y, z));
+		// a knot is hair twisted and wound up on itself; a turn of a braid or a lock is hair running down it
+		const ball = (way: 'round' | 'down', rx: number, ry: number, rz: number, x: number, y: number, z: number, rot?: [number, number, number]) => {
+			const mesh = lump(hairMat, rx, ry, rz, x, y, z, rot);
+			// a large knot is turned finer, so its outline is round
+			if (Math.max(rx, ry, rz) > 0.028) mesh.geometry = new THREE.SphereGeometry(1, 30, 20);
+			return comb(mesh, way, Math.PI * (rx + rz), Math.PI * ry);
+		};
+		const ring = (R: number, r: number, seg: number) => comb(new THREE.Mesh(new THREE.TorusGeometry(R, r, 12, seg), hairMat), 'round', Math.PI * 2 * R, Math.PI * 2 * r);
+		const bun = (x: number, y: number, z: number, r: number, sy = 1, turns?: number) => {
+			const k = knot(hairMat, r, r * sy, r, { turns });
+			k.position.set(x, y, z);
+			onHead.add(k);
+			return k;
+		};
+		// a long pin through a knot from side to side, its head at the wearer's left: `at` is the middle of the knot it goes through
+		const pin = (into: THREE.Object3D, at: THREE.Vector3, len: number, mat: THREE.Material, head: 'bud' | 'flat') => {
+			const g = new THREE.Group();
+			const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0017, 0.003, len, 10), mat);
+			shaft.rotation.z = -Math.PI / 2;
+			g.add(shaft);
+			if (head === 'bud') {
+				// 잠두: a rounded bud on a collar
+				g.add(lump(mat, 0.0085, 0.0065, 0.0065, len / 2 + 0.004, 0, 0));
+				const collar = new THREE.Mesh(new THREE.TorusGeometry(0.0042, 0.0014, 6, 14), mat);
+				collar.rotation.y = Math.PI / 2;
+				collar.position.x = len / 2 - 0.004;
+				g.add(collar);
+			} else g.add(lump(mat, 0.003, 0.0055, 0.0055, len / 2, 0, 0));
+			g.position.copy(at);
+			into.add(g);
+		};
+		// a band of cloth wound round the foot of a knot, tied behind, its two ends left short
+		const bound = (x: number, y: number, z: number, R: number, color: string, tails = 0.05) => {
+			const silk = cloth(m, color);
+			const wrap = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0058, 8, 22), silk);
+			wrap.rotation.x = Math.PI / 2;
+			wrap.scale.z = 1.7;
+			wrap.position.set(x, y, z);
+			onHead.add(wrap);
+			if (!tails) return;
+			onHead.add(lump(silk, 0.008, 0.007, 0.006, x, y, z - R - 0.004));
+			for (const s of [1, -1])
+				onHead.add(new THREE.Mesh(stripGeo({ spine: [V(x, y, z - R - 0.005), V(x + s * 0.012, y - tails * 0.4, z - R - 0.022), V(x + s * 0.02, y - tails, z - R - 0.028)], width: 0.013, face: V(0, 0, -1), twist: s * 0.5, sway: 0.012, swayPow: 1.3, segU: 2, segV: 8, uv: 'metres' }), silk));
+		};
+		// one braid from the back of the head down the neck and the back, lying on what is worn, to `yEnd`
+		const braidDown = (lead: THREE.Vector3[], r0: number, r1: number, yEnd: number, sway: number) => {
+			const path = [...lead, lie(neckY + 0.012, r0 * 0.8)];
+			for (let y = neckY - 0.05; y > yEnd + 0.02; y -= 0.07) path.push(lie(y, r0 * 0.75));
+			path.push(lie(yEnd, r1 * 0.8));
+			const t = tress(hairMat, path, r0, r1, { sway });
+			own.add(t.group);
+			return t.end;
+		};
+		// a ribbon tied at the end of a braid, its two ends flying
+		const ribboned = (end: THREE.Vector3) => {
+			if (!o.ribbon) return;
+			const silk = cloth(m, o.ribbon);
+			own.add(blow(lump(silk, 0.02, 0.012, 0.016, 0, end.y - 0.012, end.z), 0.02));
+			for (const s of [1, -1])
+				own.add(new THREE.Mesh(stripGeo({ spine: [V(0, end.y - 0.015, end.z - 0.004), V(s * 0.02, end.y - 0.09, end.z - 0.012), V(s * 0.03, end.y - 0.18, end.z - 0.012)], width: 0.022, face: V(0, 0, -1), twist: s * 0.4, sway: 0.045, swayPow: 1.2, segU: 2, segV: 14, uv: 'metres' }), silk));
+		};
+		const KNOT_Z = -0.012;
 		if (hair === 'topknot') {
-			bun(0, Y.top + 0.022, -0.012, 0.03, 1.25);
-			const tie = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 8, 20), cloth(m, o.inner ?? '#8d1217'));
-			tie.rotation.x = Math.PI / 2;
-			tie.position.set(0, Y.top + 0.004, -0.012);
-			own.add(tie);
+			// 상투: the hair twisted into one rope and wound up on the crown, taller than it is wide, and bound at its foot with a strip of white cloth
+			bun(0, Y.top + 0.024, KNOT_Z, 0.027, 1.3, 2.6);
+			bound(0, Y.top + 0.003, KNOT_Z, 0.022, o.knotTie ?? '#ece7da');
 			if (o.strand) {
-				const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, Y.top + 0.05, -0.012), new THREE.Vector3(0.004, Y.top + 0.085, -0.006), new THREE.Vector3(0.012, Y.top + 0.115, 0.004)]);
+				const curve = new THREE.CatmullRomCurve3([V(0, Y.top + 0.05, KNOT_Z), V(0.004, Y.top + 0.085, -0.006), V(0.012, Y.top + 0.115, 0.004)]);
 				const strand = new THREE.Mesh(new THREE.TubeGeometry(curve, 10, 0.0035, 5), hairMat);
 				strand.castShadow = true;
-				own.add(strand);
+				onHead.add(strand);
 			}
+		} else if (hair === 'ji') {
+			// 髻 under a 小冠: a Chinese man's knot is fuller and rounder than the sangtu, and it is not tied with cloth. A small
+			// crown is set over it, and a pin (簪) run through crown and knot from side to side holds both
+			const y = Y.top + 0.026;
+			bun(0, y, KNOT_Z - 0.002, 0.034, 0.95, 2.1);
+			const lacquer = cloth(m, '#16151a', { rough: 0.35 });
+			// open behind, where the knot shows
+			const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, Math.PI * 1.82, Math.PI * 1.36, 0, Math.PI * 0.6), lacquer);
+			shell.scale.set(0.04, 0.045, 0.043);
+			shell.position.set(0, y - 0.012, KNOT_Z - 0.002);
+			onHead.add(shell);
+			// a gilt band round its foot, woven with a key-fret, and a ridge (梁) over the top from front to back
+			const gilt = fret(m, '#b98a2c', '#4a3410');
+			const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.0375, 0.039, 0.014, 32, 1, true, Math.PI * 1.32, Math.PI * 1.36), gilt);
+			foot.scale.z = 1.07;
+			foot.position.set(0, y - 0.019, KNOT_Z - 0.002);
+			onHead.add(foot);
+			const ridge = new THREE.Mesh(new THREE.TorusGeometry(0.0445, 0.0026, 6, 22, Math.PI * 0.72), m.gold);
+			ridge.rotation.set(0, -Math.PI / 2, 0);
+			ridge.position.set(0, y - 0.013, KNOT_Z - 0.002);
+			onHead.add(ridge);
+			onHead.add(lump(m.gold, 0.007, 0.007, 0.003, 0, y - 0.004, KNOT_Z + 0.04));
+			onHead.add(lump(m.jade, 0.0035, 0.0035, 0.002, 0, y - 0.004, KNOT_Z + 0.0425));
+			pin(onHead, V(0, y - 0.006, KNOT_Z - 0.002), 0.14, m.jade, 'flat');
 		} else if (hair === 'updo') {
+			// 얹은머리 of a married lady: the hair wound up on the crown and a second knot behind it, a binyeo through that one
 			bun(0, Y.top + 0.03, -0.02, 0.055, 0.8);
 			bun(0, Y.top - 0.01, -0.07, 0.05, 0.9);
+			pin(onHead, V(0, Y.top - 0.01, -0.07), 0.155, m.gold, 'bud');
 		} else if (hair === 'high') {
 			// 高髻: the hair drawn up into one tall knot on the crown
-			bun(0, Y.top + 0.012, -0.02, 0.058, 0.7);
-			bun(0, Y.top + 0.075, -0.024, 0.05, 1.35);
-		} else if (hair === 'chignon') {
-			// the tall looped chignon of a Tang lady, pinned with a gold comb
+			bun(0, Y.top + 0.012, -0.02, 0.052, 0.62);
+			bun(0, Y.top + 0.058, -0.024, 0.042, 1.1, 2.8);
+		} else if (hair === 'chignon' || hair === 'rings') {
+			// 雙環髻: two standing rings of hair over the crown. A Tang lady's are tall and pinned with a gold comb; a child's are small
+			const small = hair === 'rings';
 			for (const s of [1, -1]) {
-				const loop = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.02, 10, 24), hairMat);
-				loop.position.set(s * 0.03, Y.top + 0.07, -0.02);
+				const loop = ring(small ? 0.027 : 0.038, small ? 0.011 : 0.017, 24);
+				loop.position.set(s * (small ? 0.042 : 0.026), Y.top + (small ? 0.03 : 0.058), -0.02);
 				loop.rotation.y = s * 0.5;
-				own.add(loop);
+				onHead.add(loop);
+				if (small) bound(s * 0.042, Y.top + 0.004, -0.02, 0.012, o.ribbon ?? '#b3261a', 0.035);
 			}
-			bun(0, Y.top + 0.01, -0.02, 0.05, 0.7);
-			const comb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.004), m.gold);
-			comb.position.set(0, Y.top + 0.02, 0.045);
-			comb.rotation.x = -0.4;
-			own.add(comb);
+			if (!small) {
+				bun(0, Y.top + 0.01, -0.02, 0.05, 0.7);
+				const gold = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.004), m.gold);
+				gold.position.set(0, Y.top + 0.02, 0.045);
+				gold.rotation.x = -0.4;
+				onHead.add(gold);
+			}
 		} else if (hair === 'wound') {
-			// Silla: braids wound round the head, threaded with coloured silk and pearls
-			const braid = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.02, 10, 40), hairMat);
-			braid.rotation.x = Math.PI / 2 + 0.22;
-			braid.position.set(0, Y.top - 0.045, -0.008);
-			braid.scale.set(1, 1.12, 1);
-			own.add(braid);
-			for (let i = 0; i < 16; i++) {
-				const ang = (i / 16) * Math.PI * 2;
-				const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 10, 8), i % 4 === 0 ? cloth(m, '#b3261a') : m.jade);
-				pearl.position.set(Math.sin(ang) * 0.1, Y.top - 0.045 - Math.cos(ang) * 0.022, -0.008 + Math.cos(ang) * 0.112);
-				own.add(pearl);
+			// 얹은머리: one long braid wound round the head, lower over the brow than behind, threaded with coloured silk and pearls
+			const ringAt = (ang: number, r: number) => V(Math.sin(ang) * r, Y.top - 0.014 - Math.cos(ang) * 0.016, -0.014 + Math.cos(ang) * r * 1.12);
+			const path: THREE.Vector3[] = [];
+			for (let i = 0; i <= 26; i++) path.push(ringAt(Math.PI + (i / 26) * Math.PI * 2, 0.066));
+			onHead.add(tress(hairMat, path, 0.024, 0.024, { out: V(0, 1, 0), rooted: false }).group);
+			for (let i = 0; i < 11; i++) {
+				const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 10, 8), i % 3 === 0 ? cloth(m, '#b3261a') : m.jade);
+				pearl.position.copy(ringAt(((i + 0.5) / 11) * Math.PI * 2, 0.091));
+				onHead.add(pearl);
 			}
 		} else if (hair === 'mizura') {
-			// a loop of hair bound at each ear, the rest drawn up to a small knot
+			// 美豆良: the hair parted, and each half gathered at the ear, folded up on itself and bound round the middle
 			for (const s of [1, -1]) {
-				const loop = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.013, 10, 22), hairMat);
-				loop.position.set(s * 0.098, Y.head - 0.005, -0.012);
-				loop.rotation.set(0, Math.PI / 2, 0);
-				own.add(loop);
-				own.add(lump(hairMat, 0.018, 0.022, 0.018, s * 0.094, Y.head + 0.028, -0.012));
-				const tie = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.004, 6, 16), cloth(m, '#ece7da'));
-				tie.position.set(s * 0.094, Y.head + 0.024, -0.012);
+				const a = s * 1.52;
+				const ear = scalp(0.105, a, 0.012);
+				const low = V(ear.x + s * 0.006, chin + 0.03, ear.z - 0.002);
+				own.add(rope(hairMat, [scalp(0.165, a, 0.004), scalp(0.135, a, 0.01), ear, V(ear.x + s * 0.004, (ear.y + low.y) / 2, ear.z), low], 0.012, 0.016, { blunt: true, sway: 0.004 }));
+				// the fold: back up outside the hank it hangs from
+				own.add(rope(hairMat, [low, V(low.x + s * 0.016, low.y + 0.004, low.z - 0.004), V(ear.x + s * 0.02, (ear.y + low.y) / 2, ear.z - 0.004), V(ear.x + s * 0.016, ear.y - 0.012, ear.z - 0.004)], 0.016, 0.013, { blunt: true, sway: 0.004 }));
+				const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0165, 0.0055, 8, 18), cloth(m, '#ece7da'));
+				tie.scale.set(1.45, 1, 2);
 				tie.rotation.x = Math.PI / 2;
+				tie.position.set(ear.x + s * 0.011, (ear.y + low.y) / 2 + 0.004, ear.z - 0.002);
 				own.add(tie);
 			}
-			bun(0, Y.top + 0.012, -0.02, 0.026, 1);
 		} else if (hair === 'kun') {
-			// the crown shaved: a fringe of hair at each temple, plaited and hung to the breast
+			// 髡髮: the head shaved. A tuft is left at each temple, plaited and hung before the ear to the breast
 			for (const s of [1, -1]) {
-				for (let i = 0; i < 9; i++) {
-					const y = Y.head + 0.06 - i * 0.03;
-					own.add(lump(hairMat, 0.012 - i * 0.0004, 0.018, 0.011, s * (0.088 + Math.min(i, 3) * 0.004), y, 0.03 - Math.min(i, 4) * 0.006));
-				}
+				const root = scalp(0.142, s * 1.2, 0.006);
+				// the tuft the plait grows from, lying on the temple
+				const tuft = ball('down', 0.02, 0.026, 0.006, root.x, root.y + 0.006, root.z);
+				tuft.lookAt(root.x * 3, root.y + 0.006, root.z * 3 + 0.012);
+				own.add(tuft);
+				const x = Math.abs(root.x);
+				const path = [root, scalp(0.1, s * 1.24, 0.011), scalp(0.05, s * 1.22, 0.014), V(s * (x - 0.006), neckY + 0.005, lie(neckY, 0.012, x - 0.006, 1).z)];
+				for (const y of [1.39, 1.33, 1.27]) path.push(lie(y, 0.011, s * (x - 0.012), 1));
+				own.add(tress(hairMat, path, 0.0115, 0.008, { out: V(s * 0.75, 0, 0.66), sway: 0.014 }).group);
 			}
 		} else if (hair === 'coil' || hair === 'braid' || hair === 'queue') {
+			let root = scalp(0.088, Math.PI, 0.013);
 			if (hair === 'coil') {
-				// Baekje: an unmarried woman's braid coiled on the crown with one tail left down the back
-				const coil = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.02, 10, 28), hairMat);
-				coil.rotation.x = Math.PI / 2;
-				coil.position.set(0, Y.top + 0.012, -0.012);
-				own.add(coil);
-			}
-			// one braid down the back, lying on what is worn
-			const n = hair === 'coil' ? 12 : hair === 'queue' ? 20 : 16;
-			let end = new THREE.Vector3();
-			for (let i = 0; i < n; i++) {
-				const y = 1.52 - i * 0.034;
-				const s = outer(Math.min(y, 1.46));
-				const z = Math.min(-0.1, (s.cz ?? 0) - s.rz - 0.02);
-				end = new THREE.Vector3((i % 2 ? 1 : -1) * 0.004, y, z);
-				own.add(lump(hairMat, 0.02 - i * 0.0006, 0.022, 0.017, end.x, end.y, end.z));
-			}
-			if (o.ribbon) {
-				const silk = cloth(m, o.ribbon);
-				own.add(lump(silk, 0.02, 0.012, 0.016, 0, end.y - 0.012, end.z));
-				for (const s of [1, -1]) {
-					const tail = new THREE.Mesh(stripGeo({ spine: [new THREE.Vector3(0, end.y - 0.015, end.z - 0.004), new THREE.Vector3(s * 0.02, end.y - 0.09, end.z - 0.012), new THREE.Vector3(s * 0.03, end.y - 0.18, end.z - 0.012)], width: 0.022, face: new THREE.Vector3(0, 0, -1), twist: s * 0.4, sway: 0.03, swayPow: 1.3, segU: 2, segV: 14, uv: 'metres' }), silk);
-					own.add(tail);
+				// Baekje: an unmarried woman's braid coiled on the crown, with one tail left down the back
+				const path: THREE.Vector3[] = [];
+				for (let i = 0; i <= 18; i++) {
+					const a = Math.PI + (i / 18) * Math.PI * 2;
+					path.push(V(Math.sin(a) * 0.04, Y.top + 0.004, KNOT_Z + Math.cos(a) * 0.04));
 				}
+				onHead.add(tress(hairMat, path, 0.019, 0.019, { out: V(0, 1, 0), rooted: false }).group);
+				root = scalp(0.212, Math.PI, 0.012);
+			}
+			// 변발 and 댕기머리: the hair of the back of the head is gathered and plaited from there down
+			const r0 = hair === 'queue' ? 0.021 : hair === 'coil' ? 0.017 : 0.02;
+			const lead = hair === 'coil' ? [root, scalp(0.17, Math.PI, 0.014), scalp(0.12, Math.PI, 0.014), scalp(0.08, Math.PI, 0.014)] : [scalp(0.105, Math.PI, 0.008), root];
+			const end = braidDown(lead, r0, 0.013, hair === 'coil' ? 1.32 : hair === 'queue' ? 1.16 : 1.24, 0.02);
+			ribboned(end);
+		} else if (hair === 'horns') {
+			// 쌍상투, 雙髻: a knot at either side of the crown, each tied
+			for (const s of [1, -1]) {
+				bun(s * 0.05, Y.top + 0.012, KNOT_Z, 0.026, 1.2);
+				bound(s * 0.05, Y.top - 0.007, KNOT_Z, 0.019, o.ribbon ?? '#8d1217', 0.035);
+			}
+		} else if (hair === 'nape') {
+			// 쪽머리: drawn back smooth and knotted low, on the nape itself, with a binyeo through the knot from side to side
+			const at = scalp(0.074, Math.PI, 0.02);
+			const k = knot(hairMat, 0.031, 0.022, 0.034, { turns: 1.8, thick: 0.34 });
+			// the knot is wound about an axis pointing back and a little down
+			k.rotation.x = -Math.PI / 2 - 0.25;
+			k.position.copy(at);
+			own.add(k);
+			pin(own, V(at.x, at.y, at.z - 0.004), 0.118, m.gold, 'bud');
+		} else if (hair === 'flip') {
+			// 半翻髻: one tall knot rising off the crown, its top turned over forward
+			bun(0, Y.top + 0.01, -0.02, 0.05, 0.62);
+			bun(0, Y.top + 0.05, -0.026, 0.037, 1.0, 2.6);
+			bun(0, Y.top + 0.07, 0.004, 0.025, 0.8);
+		} else if (hair === 'locks') {
+			// 푼기명머리: the hair dressed up, with one lock let down before each ear to the collar
+			bun(0, Y.top + 0.02, -0.03, 0.05, 0.8);
+			for (const s of [1, -1]) {
+				const root = scalp(0.128, s * 1.2, 0.005);
+				const x = Math.abs(root.x);
+				const low = scalp(0.04, s * 1.2, 0.014);
+				own.add(rope(hairMat, [root, scalp(0.085, s * 1.22, 0.011), low, V(low.x, 1.42, Math.max(low.z, lie(1.42, 0.012, x, 1).z)), V(low.x - s * 0.004, 1.35, Math.max(low.z, lie(1.35, 0.01, x, 1).z))], 0.011, 0.005, { flat: 0.75, sway: 0.015 }));
+			}
+		} else if (hair === 'sickle') {
+			// Asuka: full and square over the brow, and the tail turned up behind in a hook
+			onHead.add(ball('round', 0.07, 0.035, 0.07, 0, Y.top - 0.014, 0.014));
+			const a = lie(neckY + 0.004, 0.018);
+			own.add(rope(hairMat, [scalp(0.09, Math.PI, 0.012), lie(napeY, 0.016), a, V(0, a.y - 0.028, a.z - 0.016), V(0, a.y - 0.03, a.z - 0.046), V(0, a.y + 0.004, a.z - 0.064), V(0, a.y + 0.034, a.z - 0.05)], 0.026, 0.013, { flat: 1.5, sway: 0.006 }));
+		} else if (hair === 'plaits') {
+			// 辮髮: the hair combed back and let down behind in long plaits, a row of them from ear to ear
+			for (let k = -2; k <= 2; k++) {
+				const a = Math.PI + k * 0.36;
+				const root = scalp(0.098, a, 0.004);
+				const x = root.x * 0.86;
+				const path = [root, scalp(0.074, a, 0.008), lie(neckY + 0.012, 0.011, x)];
+				for (const y of [1.4, 1.33, 1.26, 1.2 + (k * k % 4) * 0.008]) path.push(lie(y, 0.01, x * (1 + (1.4 - y) * 0.6)));
+				own.add(tress(hairMat, path, 0.0095, 0.0065, { out: V(Math.sin(a) * 0.5, 0, -1), sway: 0.014 + Math.abs(k) * 0.002 }).group);
 			}
 		} else if (hair === 'loose') {
-			own.add(drape((y) => ({ cz: -0.012, rx: 0.086 + (Y.top - y) * 0.06, rz: 0.102 + (Y.top - y) * 0.06 }), Y.top - 0.04, 1.2, hairMat, { arc: [1.5, Math.PI * 2 - 1.5], seg: 24, sway: (t) => t * t * 0.012 }));
+			// let down: a mass of hair down the back, and over it lock on lock, each ending where it will
+			own.add(drape((y) => ({ cz: -0.012, rx: 0.081 * headK + (Y.head - y) * 0.085, rz: 0.093 * headK + (Y.head - y) * 0.105 }), Y.head + 0.01, (o.hairTo ?? 1.2) + 0.05, hairMat, { arc: [1.5, Math.PI * 2 - 1.5], seg: 24, sway: (t) => t * t * 0.01 }));
+			const N = 17;
+			for (let i = 0; i < N; i++) {
+				const a = 1.42 + ((i + 0.5) / N) * (Math.PI * 2 - 2.84);
+				const end = (o.hairTo ?? 1.2) - 0.05 * Math.abs(Math.sin(i * 2.4)) + 0.03 * Math.cos(i * 1.3);
+				const at = (y: number, e: number) => V(Math.sin(a) * (0.087 * headK + (Y.head - y) * 0.07 + e), y, -0.012 + Math.cos(a) * (0.099 * headK + (Y.head - y) * 0.09 + e));
+				const spine = [scalp(0.185, a, 0.008), scalp(0.13, a, 0.011), at(Y.head - 0.04, 0.004)];
+				for (let y = Y.head - 0.11; y > end + 0.03; y -= 0.07) spine.push(at(y, 0.005 + 0.004 * Math.sin(i * 1.9 + y * 30)));
+				spine.push(at(end, 0.007));
+				card(spine, 0.046, 0.004, radial(a), 0.014 + 0.005 * Math.sin(i * 3.1));
+			}
 		}
 	}
 	if (o.beard) {
@@ -1467,7 +1797,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		hb.scale.z = 1.25;
 		hb.position.set(0, Y.head + 0.052, -0.006);
 		hb.rotation.x = -0.1;
-		own.add(hb);
+		onHead.add(hb);
 		for (const s of [1, -1]) {
 			const tail = new THREE.Mesh(
 				stripGeo({
@@ -1483,7 +1813,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 				}),
 				silk
 			);
-			own.add(tail);
+			onHead.add(tail);
 		}
 		if (o.crescent) {
 			// a new moon: the lower rim of a disc, less a smaller disc set above its centre; horns up, as the flags fly it
@@ -1508,7 +1838,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 			// on the front of the band, which leans back with it
 			mark.position.set(0, Y.head + 0.0545, -0.006 + 0.086 * 1.25 + 0.0006);
 			mark.rotation.x = -0.1;
-			own.add(mark);
+			onHead.add(mark);
 		}
 	}
 	if (o.head) {
@@ -1517,7 +1847,7 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 		if (o.head.scale) piece.scale.setScalar(o.head.scale);
 		piece.position.y = Y.top - (o.head.seat === 'cap' ? 0.048 : o.head.seat === 'crown' ? 0.075 : 0.083) + (o.head.lift ?? 0);
 		piece.position.z = -0.004;
-		own.add(piece);
+		onHead.add(piece);
 	}
 
 	const hipAt = outer(1.0);
@@ -1530,6 +1860,10 @@ export function dressFigure(m: RelicMats, o: Outfit): THREE.Group {
 	if (shape) fitToBody(own, shape);
 	// the clothes, the crown and what is carried go to the card as one mesh per material: a hall of a hundred figures is a few thousand draws, not tens of thousands
 	g.add(fuse(own));
+	// the paint of the face stays its own mesh: it is drawn in its own turn, after the skin it lies on
+	if (facePaint) g.add(facePaint);
+	// and the head's inked outline
+	if (faceInk) g.add(faceInk);
 
 	g.scale.setScalar((o.height ?? H0) / H0);
 	return g;
@@ -1547,6 +1881,8 @@ function fitToBody(own: THREE.Object3D, shape: BodyShape): void {
 	const GAP = 0.002;
 	const FREE = 0.007;
 	const headFoot = shape.chin + 0.03;
+	const row: number[] = [];
+	const halve = { head: monotone(shape.head), trunk: monotone(shape.trunk), leg: monotone(shape.leg) };
 	// one geometry may stand for many beads or plates: it is copied before it is changed for one of them
 	const uses = new Map<THREE.BufferGeometry, number>();
 	own.traverse((o) => {
@@ -1569,14 +1905,14 @@ function fitToBody(own: THREE.Object3D, shape: BodyShape): void {
 			let relief: Relief;
 			let mirror = false;
 			if (v.y >= headFoot && v.y <= shape.top) {
-				[rx, rz, cz] = profile(shape.head, v.y);
+				[rx, rz, cz] = profileInto(shape.head, v.y, row, halve.head);
 				relief = shape.relief.head;
 			} else if (v.y < headFoot && v.y > shape.fork) {
-				[rx, rz, cz] = profile(shape.trunk, v.y);
+				[rx, rz, cz] = profileInto(shape.trunk, v.y, row, halve.trunk);
 				relief = shape.relief.trunk;
 			} else if (v.y <= shape.fork && v.y > 0.1) {
 				let lx: number;
-				[rx, rz, lx, cz] = profile(shape.leg, v.y);
+				[rx, rz, lx, cz] = profileInto(shape.leg, v.y, row, halve.leg);
 				mirror = v.x < 0;
 				cx = mirror ? -lx : lx;
 				relief = shape.relief.leg;

@@ -55,6 +55,31 @@ export const MAP_TERRAIN_DETAIL = (() => {
 	return { boxes, length: at };
 })();
 
+/**
+ * The close relief in tiles: the fine bake's window cut into squares of TILE sheet units, each
+ * sampled every STEP sheet units (~280 m, from ~120 m terrain pixels), averaged rather than pulled
+ * toward the peaks, so valleys stay valleys and a range keeps its real width
+ * (scripts/bake-map-terrain-tiles.mjs → static/terrain/<i>_<j>.bin, Int16 metres, row-major from
+ * the north-west, edges shared with the next tile). Only tiles that hold land are baked, and a
+ * close view fetches just the ones under it. `static/terrain/index.json` lists them.
+ */
+export const MAP_TERRAIN_TILES = (() => {
+	const TILE = 24;
+	const STEP = 0.2;
+	const n = Math.round(TILE / STEP) + 1;
+	const f = MAP_TERRAIN_FINE;
+	return {
+		x: f.x,
+		y: f.y,
+		tile: TILE,
+		step: STEP,
+		/** Samples along a tile's side, its edges included. */
+		n,
+		cols: Math.ceil(f.w / TILE),
+		rows: Math.ceil(f.h / TILE)
+	};
+})();
+
 const UNIT = 50;
 
 /**
@@ -79,3 +104,16 @@ export const fromMapWorld = (wx: number, wz: number): [number, number] => [
 	wx * UNIT + MAP_TERRAIN.x + MAP_TERRAIN.w / 2,
 	wz * UNIT + MAP_TERRAIN.y + MAP_TERRAIN.h / 2
 ];
+
+/**
+ * A traced river's half-width in sheet units at a share `t` of the way from source to mouth: a thread, then
+ * an estuary. The relief carves its channel floor this wide (worldRelief) and the sheet paints its water to fill it.
+ */
+export const riverHalf = (t: number) => 0.1 + 0.42 * t ** 2;
+
+/**
+ * How much wider a course draws and cuts than `riverHalf` says: a river of the far north (the Amur, a
+ * thousand units off the peninsula's bake) is the great river of its country and would be a hairline at the
+ * world's own grid (~18 km a sample) at the peninsula's width.
+ */
+export const riverWide = (pts: readonly (readonly [number, number])[]) => (pts.every(([, y]) => y < MAP_TERRAIN.y) ? 5 : 1);

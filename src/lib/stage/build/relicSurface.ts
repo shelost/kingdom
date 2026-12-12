@@ -106,21 +106,27 @@ export function normalFromHeight(src: HTMLCanvasElement, strength: number, wrap:
 	const data = (src.getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, w, h).data;
 	const [out, og] = paintCanvas(w, h);
 	const img = og.createImageData(w, h);
-	const at = (x: number, y: number) => {
-		const px = wrap ? (x + w) % w : Math.min(w - 1, Math.max(0, x));
-		const py = wrap ? (y + h) % h : Math.min(h - 1, Math.max(0, y));
-		return data[(py * w + px) * 4] / 255;
-	};
+	const px = img.data;
+	// the neighbours' columns and rows, wrapped or held at the edge, worked out once and not for every texel
+	const xm = new Int32Array(w);
+	const xp = new Int32Array(w);
+	for (let x = 0; x < w; x++) {
+		xm[x] = wrap ? (x - 1 + w) % w : Math.min(w - 1, Math.max(0, x - 1));
+		xp[x] = wrap ? (x + 1 + w) % w : Math.min(w - 1, Math.max(0, x + 1));
+	}
 	for (let y = 0; y < h; y++) {
+		const up = (wrap ? (y - 1 + h) % h : Math.min(h - 1, Math.max(0, y - 1))) * w;
+		const down = (wrap ? (y + 1 + h) % h : Math.min(h - 1, Math.max(0, y + 1))) * w;
+		const row = y * w;
 		for (let x = 0; x < w; x++) {
-			const dx = (at(x + 1, y) - at(x - 1, y)) * strength;
-			const dy = (at(x, y + 1) - at(x, y - 1)) * strength;
+			const dx = (data[(row + xp[x]) * 4] / 255 - data[(row + xm[x]) * 4] / 255) * strength;
+			const dy = (data[(down + x) * 4] / 255 - data[(up + x) * 4] / 255) * strength;
 			const inv = 1 / Math.hypot(dx, dy, 1);
-			const i = (y * w + x) * 4;
-			img.data[i] = (-dx * inv * 0.5 + 0.5) * 255;
-			img.data[i + 1] = (dy * inv * 0.5 + 0.5) * 255;
-			img.data[i + 2] = (inv * 0.5 + 0.5) * 255;
-			img.data[i + 3] = 255;
+			const i = (row + x) * 4;
+			px[i] = (-dx * inv * 0.5 + 0.5) * 255;
+			px[i + 1] = (dy * inv * 0.5 + 0.5) * 255;
+			px[i + 2] = (inv * 0.5 + 0.5) * 255;
+			px[i + 3] = 255;
 		}
 	}
 	og.putImageData(img, 0, 0);

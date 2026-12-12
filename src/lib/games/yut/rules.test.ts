@@ -545,5 +545,5 @@ describe('the plain opponent', () => {
 		expect(wins[0]).toBeGreaterThan(60);
 		expect(wins[1]).toBeGreaterThan(60);
 		expect(longest).toBeLessThan(2000);
-	});
+	}, 30_000); // 300 whole games with an assertion per ply: 5 s is too tight for a busy machine or CI
 });

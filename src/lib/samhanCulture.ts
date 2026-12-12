@@ -4,7 +4,8 @@
  * Almost everything known of them is one chapter of a Chinese history, the account of the Han in
  * Records of the Three Kingdoms 30 (三國志 魏書 東夷傳 韓, written about 280), and what the graves
  * give back. Each entry says which lines are that record, which are finds, and which are the
- * chronicle's own reading. The models of the things named here stand in the relic hall, in the row
+ * chronicle's own reading. The ways of living among them (the sodo, the bird pole, the bound head,
+ * the beads, the wings) sit on the wiki's Culture shelf. The models of the things named here stand in the relic hall, in the row
  * called Sodo.
  *
  * In the chronicle "Samhan" means Goguryeo, Baekje and Silla together, which is how the seventh
@@ -20,6 +21,12 @@ const idea = (p: Omit<Person, 'entity' | 'conceptKind' | 'ideaBook' | 'kingdom'>
 	kingdom: 'other',
 	...p
 });
+
+/** A way of living rather than an idea: it sits on the wiki's Culture shelf (see `culture.ts`). */
+const custom = (
+	kind: NonNullable<Person['cultureKind']>,
+	p: Omit<Person, 'entity' | 'kingdom'> & { kingdom?: Person['kingdom'] }
+): Person => ({ kingdom: 'other', ...p, entity: 'culture', cultureKind: kind });
 
 export const SAMHAN_CULTURE: Person[] = [
 	idea({
@@ -39,8 +46,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		],
 		aliases: ['Three Han', 'The Three Han', 'Mahan', 'Jinhan', 'Byeonhan', 'Byeonjin', '마한', '진한', '변한', '변진', '원삼국', 'Samhan confederacy', 'Proto–Three Kingdoms']
 	}),
-	idea({
+	custom('site', {
 		id: 'sodo',
+		origin: 'korea', region: 'south',
 		name: 'Sodo',
 		korean: '소도',
 		hanja: '蘇塗',
@@ -90,8 +98,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		arc: 'The line dance of the record is still danced: a ring of people stamping the ground in step is ganggangsullae and the farmers’ band both. In the chronicle it is why a mudang’s rite is never quiet, and why the armies of the south stop for the tenth month whether their generals like it or not.',
 		aliases: ['Fifth-month rite', 'Tenth-month rite', '오월제', '시월제', '수릿날', '상달', 'Dongmaeng', 'Yeonggo', 'Mucheon', '동맹', '영고', '무천']
 	}),
-	idea({
+	custom('site', {
 		id: 'sotdae',
+		origin: 'korea', region: 'south',
 		name: 'Sotdae',
 		korean: '솟대',
 		ideaFaith: 'musok',
@@ -114,8 +123,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		arc: 'This is where Gaya comes from. The twelve countries of Byeonhan sit on the ore of the Nakdong and on the harbour at Gimhae, and they sell to everyone at once. It makes them rich, it puts every Gaya horseman in iron from his helmet to his horse’s knees, and it is why no neighbour can leave them alone. When Gumgwan Gaya gives itself to Silla in 532, the iron and the smiths go with it, and the house of Kim Yushin comes over with them.',
 		aliases: ['Byeonhan iron', 'Gaya iron', 'deongisoe', '덩이쇠', '鐵鋌', 'iron ingots', '철정']
 	}),
-	idea({
+	custom('rite', {
 		id: 'wingsforthedead',
+		origin: 'korea', region: 'south',
 		name: 'Wings for the Dead',
 		korean: '큰 새의 깃',
 		ideaFaith: 'musok',
@@ -126,8 +136,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		arc: 'The south does not send its dead down. It sends them up and across, on something that can carry them. The chronicle’s road of the dead keeps that: Bari leads, Kangrim fetches, and the soul goes as a passenger. The wheels on the Gaya cup and the horse under the clay rider are the same gift as the feather.',
 		aliases: ['feathers for the dead', 'duck vessel', '오리모양 토기', '압형토기', 'bird burial']
 	}),
-	idea({
+	custom('dress', {
 		id: 'beadsovergold',
+		origin: 'korea', region: 'south',
 		name: 'Beads over Gold',
 		korean: '구슬',
 		hanja: '瓔珠',
@@ -138,8 +149,9 @@ export const SAMHAN_CULTURE: Person[] = [
 		arc: 'Gold is a fashion the south learns late, from the north and the steppe, and then takes further than anyone. The curved jade stays. The gogok that hangs at the breast of a Han necklace is the same stone that hangs by the dozen on a Silla crown: when the gold came, the old treasure was wired onto it.',
 		aliases: ['beads', '구슬', '瓔珠', 'gogok', '곡옥']
 	}),
-	idea({
+	custom('hair', {
 		id: 'pyeondu',
+		origin: 'korea', region: 'south',
 		name: 'The Bound Head',
 		korean: '편두',
 		hanja: '褊頭',

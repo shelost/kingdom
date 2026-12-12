@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as THREE from 'three';
 	import { untrack } from 'svelte';
+	import { dev } from '$app/environment';
 	import { Sky } from 'three/addons/objects/Sky.js';
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { HTML, OrbitControls } from '@threlte/extras';
@@ -63,6 +64,7 @@
 		poses = false,
 		heights = false,
 		sheathed = false,
+		groups = [],
 		selected = null,
 		inset,
 		onselect,
@@ -103,6 +105,8 @@
 		heights?: boolean;
 		/** Gallery sites: every sword in its scabbard, not drawn beside it. */
 		sheathed?: boolean;
+		/** Gallery sites: the wiki groups chosen to stand whole under the sort by group. */
+		groups?: string[];
 		selected?: string | null;
 		/** The part of the canvas a panel covers, so a picked exhibit is framed in what is left. */
 		inset?: StageInset;
@@ -613,7 +617,12 @@
 	/** Longest wait on the ground workers before the main thread samples the ground itself. A late answer still fills their cache. */
 	const GROUND_WAIT = 8000;
 
-	function showBuilt(made: SiteBuild) {
+	/**
+	 * Put a finished site in the scene. A fresh build rises out of the plain while its shaders and
+	 * shadows settle; a site parked from an earlier visit (`instant`) is already made, so it stands
+	 * at once with its shadow, and the switch costs no wait at all.
+	 */
+	function showBuilt(made: SiteBuild, instant = false) {
 		scene.add(made.root);
 		made.setEnv(envTarget?.texture ?? null);
 		made.setLayers(untrack(() => liveLayers));
@@ -634,9 +643,16 @@
 		wasTight = false;
 		shadowRange(close, false);
 		home = null;
-		// the land and walls come up out of the plain; the shadow waits until they stand
-		made.rise();
-		sunLight.shadow.intensity = 0;
+		// a fresh build: the land and walls come up out of the plain, and the shadow waits until they stand
+		if (instant) {
+			made.riseTo(1);
+			sunLight.shadow.intensity = 1;
+			shadowKey = '';
+			shadowReady = false;
+		} else {
+			made.rise();
+			sunLight.shadow.intensity = 0;
+		}
 		built = made;
 		applyHour(untrack(() => hour));
 		// aim the sun now: nothing else places it until the first shadow is drawn, and a site would rise lit from straight overhead
@@ -646,6 +662,10 @@
 		// a shadow sampler with no map behind it makes every lit draw call fail, so the first site would rise unseen: draw the map once now
 		if (!sunLight.shadow.map) sunLight.shadow.needsUpdate = true;
 		made.setLife({ people: untrack(() => people), boats: untrack(() => boats) });
+		// the first frame's shaders compile together, not one by one as it draws
+		untrack(() => {
+			if (camera.current) post?.warm(scene, camera.current);
+		});
 		onbusy?.(false);
 	}
 
@@ -663,7 +683,7 @@
 		const parked = takeSite(key);
 		if (parked) {
 			made = parked;
-			showBuilt(parked);
+			showBuilt(parked, true);
 		} else {
 			onbusy?.(true);
 			perfStart('stage:ground');
@@ -793,8 +813,9 @@
 			ms: 0,
 			allViews: [...own, ...b.views],
 			allLabels: b.labels,
-			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan() } : undefined,
-			figure: b.figure
+			gallery: b.gallery ? { items: b.gallery.items, sort: b.gallery.sort, sorts: b.gallery.sorts, start: b.gallery.start, heights: b.gallery.heights, sheaths: b.gallery.sheaths, layout: b.gallery.layout, plan: b.gallery.plan(), groups: b.gallery.groups } : undefined,
+			figure: b.figure,
+			myth: !!b.myth
 		});
 	}
 
@@ -881,6 +902,27 @@
 		}
 		tween = { from: cam.position.clone(), to, fromT: controls.target.clone(), toT, fromFov: cam.fov, toFov, t: 0, dur };
 	}
+
+	// in development only: stand the camera before an exhibit from the console, to check it up close
+	// (`__stage.look('qibiheli', { dist: 1.2, turn: 0.6, up: 0.4 })`: metres off, radians round it, height on it as a share)
+	$effect(() => {
+		const gallery = built?.gallery;
+		if (!dev || !gallery) return;
+		const w = window as unknown as { __stage?: unknown };
+		w.__stage = {
+			look(id: string, o: { dist?: number; turn?: number; up?: number; fov?: number } = {}) {
+				const f = gallery.focus(id);
+				if (!f) return false;
+				const yaw = f.yaw + (o.turn ?? 0);
+				const aim = new THREE.Vector3(f.center[0], f.center[1] - f.size[1] / 2 + f.size[1] * (o.up ?? 0.5), f.center[2]);
+				const back = new THREE.Vector3(Math.sin(yaw), 0.12, Math.cos(yaw)).normalize();
+				const pos = aim.clone().addScaledVector(back, o.dist ?? 2.2);
+				goTo({ id, en: '', ko: '', pos: [pos.x, pos.y, pos.z], target: [aim.x, aim.y, aim.z], fov: o.fov ?? 30 }, true);
+				return true;
+			}
+		};
+		return () => delete w.__stage;
+	});
 
 	// a hand on the canvas always wins: a flight in progress stops where it is and the drag starts at once
 	$effect(() => {
@@ -1005,6 +1047,19 @@
 			if (selected || !controls) return;
 			const v = b.activeViews.find((x) => x.id === view);
 			if (v && v.id !== 'board') goTo(v, false, GLIDE);
+		});
+	});
+
+	// under the sort by group, the groups the visitor chose stand whole
+	$effect(() => {
+		const b = built;
+		const want = groups;
+		const gallery = b?.gallery;
+		if (!b || !gallery?.setGroups || (gallery.picked ?? []).join() === want.join()) return;
+		untrack(() => {
+			gallery.setGroups!(want);
+			emitBuilt(b, fight, troupe);
+			shadowKey = '';
 		});
 	});
 

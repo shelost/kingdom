@@ -2,19 +2,21 @@
 	/**
 	 * Miniatures of the real cities and holy places, tucked into the 3D relief of the
 	 * peninsula: Surabol's crescent and its pagoda, Sabi under Busosan, the General's Tomb,
-	 * the dolmens, the shrines of the sacred mountains. They are found by coming in close.
+	 * the dolmens, the shrines of the sacred mountains.
 	 *
-	 * Nothing is paid for until then. The builder's code loads once the reader zooms in;
-	 * a site is built only when it is on screen and nearly big enough to see, one piece
+	 * They are sized to the land, small over the whole peninsula (`hold`). The builder's code loads with the 3D
+	 * peninsula; a site is built only when it is on screen and nearly big enough to see, one piece
 	 * per idle moment, so the building never costs a frame; it comes up out of the ground
 	 * as it fades in, and a site long out of view is let go. Hovering a piece names it
 	 * and says how sure we are of it; a click opens its wiki entry.
 	 */
+	import { capitalIn } from '$lib/places';
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import * as THREE from 'three';
 	import { cosmosProject, setFishEye, type FishEyeId } from '$lib/cosmos';
 	import { toMapWorld } from '$lib/mapTerrain';
+	import { sceneSizeStep } from '$lib/mapLod';
 	import type { MiniPiece, MiniSite } from '$lib/stage/build/minis';
 	import KitLabel from '../../KitLabel.svelte';
 	import { getKit, type Vec3 } from '../../kit.svelte';
@@ -27,8 +29,11 @@
 		ko = false,
 		onwiki = undefined,
 		boost = 1,
-		onsite = undefined
+		onsite = undefined,
+		footprints = $bindable([])
 	}: {
+		/** Out: each site's middle and reach on the world plane, so the other layers' signs and walkers stand clear of it. */
+		footprints?: { id: string; c: [number, number]; r: number; capital: boolean }[];
 		/** The 3D peninsula is up and nothing else wants the ground (the stage picker, the beginning). */
 		active: boolean;
 		year: number;
@@ -38,7 +43,7 @@
 		ground: (wx: number, wz: number) => number;
 		ko?: boolean;
 		onwiki?: (id: string) => void;
-		/** The Places home: every site this many times its usual size, a little world map of model towns, found from afar. */
+		/** Every site this many times its usual size on screen. */
 		boost?: number;
 		/** A click on a site: true if it opened something (its 3D site), else the wiki has it. */
 		onsite?: (id: string) => boolean;
@@ -50,12 +55,28 @@
 	type Mod = typeof import('$lib/stage/build/minis');
 	let mod = $state.raw<Mod | null>(null);
 	let asked = false;
-	/** Close enough that a site might soon be found: only now does the builder's code load. */
+	/** The builder's code loads once the 3D peninsula is up. */
 	$effect(() => {
-		if (!active || asked || (boost === 1 && kit.zoom.k < 2.5)) return;
+		if (!active || asked) return;
 		asked = true;
 		void import('$lib/stage/build/minis').then((m) => (mod = m));
 	});
+
+	/**
+	 * The towns are sized to the land, not the screen (`sceneSize` in mapLod.ts, Heewon 2026-12-09): small
+	 * over the whole peninsula, as large as a view of the south shows them, a little less on the ground
+	 * closer in. The scale moves in steps of an eighth of a doubling, so the pieces are laid on the ground
+	 * again only a few times over a zoom, never every frame.
+	 */
+	const HOLD = 4;
+	/**
+	 * The seat of a crown that year stands larger (Heewon, 2026-12-09: "make the capital city 3d dioramas larger
+	 * and more prominent"). Years are the record's (Samguk Sagi), Gaya's the league's own reckoning.
+	 */
+	const CAPITAL_BOOST = 1.8;
+	/* the seats of power, one table for the whole map (`capitalIn` in places.ts) */
+	const capitalNow = (id: string) => capitalIn(id, year);
+	const hold = $derived(HOLD * sceneSizeStep(kit.zoom.k));
 
 	/** Where each site and piece stands on the world plane, and its two scales in world units. */
 	type Anchor = {
@@ -80,8 +101,9 @@
 			const d = 0.02;
 			const e = toMapWorld(...cosmosProject(site.at[0] + d, site.at[1]));
 			const m2w = Math.hypot(e[0] - c[0], e[1] - c[1]) / (d * 111320 * Math.cos((site.at[1] * Math.PI) / 180));
-			const spread = (site.spread ?? m.MINI_SPREAD) * boost;
-			const model = m2w * (site.model ?? m.MINI_MODEL) * boost;
+			const cap = capitalNow(site.id) ? CAPITAL_BOOST : 1;
+			const spread = (site.spread ?? m.MINI_SPREAD) * boost * hold * cap;
+			const model = m2w * (site.model ?? m.MINI_MODEL) * boost * hold * cap;
 			const spots = site.pieces.map((p) => {
 				const w = toMapWorld(...cosmosProject(...p.at));
 				return [c[0] + (w[0] - c[0]) * spread, c[1] + (w[1] - c[1]) * spread] as [number, number];
@@ -90,6 +112,23 @@
 			const big = Math.max(...site.pieces.map((p) => p.scale ?? 1));
 			return { site, c, m2w, plan: m2w * spread, model, spots, reach: far + Math.max(800 * m2w * spread, 90 * model * big) };
 		});
+	});
+
+	/** The sites drawn now (a site too small on screen to be built keeps no ground for itself). */
+	let shownIds = $state<string>('');
+	$effect(() => {
+		const m = mod;
+		const shown = new Set(shownIds.split('|'));
+		/* the ground a site's pieces stand on this year (its culling reach is far wider) */
+		footprints =
+			active && m
+				? anchors
+						.filter((a) => shown.has(a.site.id) && a.site.pieces.some((p) => m.inEra(p.era, year)))
+						.map((a) => {
+							const far = Math.max(0, ...a.spots.map((q) => Math.hypot(q[0] - a.c[0], q[1] - a.c[1])));
+							return { id: a.site.id, c: a.c, r: far * 1.1 + a.model * 45, capital: capitalNow(a.site.id) };
+						})
+				: [];
 	});
 
 	/* —————————————— what is built —————————————— */
@@ -119,9 +158,11 @@
 	function bring(a: Anchor): Live {
 		let l = live.get(a.site.id);
 		if (l) return l;
-		const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0, transparent: true, opacity: 0, side: THREE.DoubleSide });
+		/* a warm grey over the models' own colours, so painted toys settle into the land's tones instead of standing on it */
+		const material = new THREE.MeshStandardMaterial({ vertexColors: true, color: '#efe8da', roughness: 0.9, metalness: 0, transparent: true, opacity: 0, side: THREE.DoubleSide });
 		const shade = new THREE.MeshBasicMaterial({
-			color: '#101a26',
+			/* a contact shadow in the earth's own brown, not a dark plate under the model */
+			color: '#3a2e20',
 			vertexColors: true,
 			transparent: true,
 			opacity: 0,
@@ -159,10 +200,10 @@
 		if (!bb) return null;
 		const cx = (bb.min.x + bb.max.x) / 2;
 		const cz = (bb.min.z + bb.max.z) / 2;
-		const rx = ((bb.max.x - bb.min.x) / 2) * 1.2 + 3;
-		const rz = ((bb.max.z - bb.min.z) / 2) * 1.2 + 3;
-		const rings = [0, 0.5, 0.78, 1];
-		const alpha = [0.7, 0.55, 0.24, 0];
+		const rx = ((bb.max.x - bb.min.x) / 2) * 1.45 + 4;
+		const rz = ((bb.max.z - bb.min.z) / 2) * 1.45 + 4;
+		const rings = [0, 0.45, 0.75, 1];
+		const alpha = [0.6, 0.42, 0.15, 0];
 		const seg = 28;
 		const pos: number[] = [];
 		const col: number[] = [];
@@ -209,6 +250,28 @@
 		mesh.geometry.computeBoundingBox();
 	}
 
+	/**
+	 * Where a model's foot goes: the lowest ground under its footprint (its four corners and its middle),
+	 * a little lower still, so on a slope it is cut into the hill the way a real terrace is, and no corner
+	 * of it ever hangs in the air.
+	 */
+	function seat(g: THREE.BufferGeometry, wx: number, wz: number, rot: number, k: number): number {
+		const bb = g.boundingBox;
+		let low = ground(wx, wz);
+		if (bb) {
+			const cr = Math.cos(rot);
+			const sr = Math.sin(rot);
+			for (const [x, z] of [
+				[bb.min.x, bb.min.z],
+				[bb.max.x, bb.min.z],
+				[bb.min.x, bb.max.z],
+				[bb.max.x, bb.max.z]
+			])
+				low = Math.min(low, ground(wx + (x * cr + z * sr) * k, wz + (-x * sr + z * cr) * k));
+		}
+		return low - k * 1.2;
+	}
+
 	/** Stand a site's pieces on the ground: buildings at their point, walls and ponds vertex by vertex. */
 	function place(l: Live, a: Anchor, parts = l.parts) {
 		for (const p of parts) {
@@ -217,7 +280,7 @@
 			const rot = ((180 - (p.piece.face ?? 180)) * Math.PI) / 180;
 			if (!p.base) {
 				const k = a.model * (p.piece.scale ?? 1);
-				p.mesh.position.set(wx, ground(wx, wz), wz);
+				p.mesh.position.set(wx, seat(p.mesh.geometry, wx, wz, rot, k), wz);
 				p.mesh.rotation.y = rot;
 				p.mesh.scale.setScalar(k);
 				if (p.shadow && p.sbase) conform(p.shadow, p.sbase, wx, wz, rot, k, 0, k * 0.4);
@@ -292,7 +355,7 @@
 				}
 				const e = 1 - (1 - l.fade) ** 3;
 				l.material.opacity = e;
-				l.shade.opacity = e * 0.7;
+				l.shade.opacity = e * 0.42;
 				l.group.visible = l.fade > 0.001;
 				const a = anchors.find((x) => x.site.id === l.id);
 				l.group.position.y = a ? -(1 - e) * a.model * 14 : 0;
@@ -309,6 +372,7 @@
 	function look(now: number) {
 		if (!active || !mod) {
 			for (const l of live.values()) l.on = false;
+			if (shownIds) shownIds = '';
 			return;
 		}
 		const cam = camera.current;
@@ -330,6 +394,8 @@
 			l.on = on;
 			if (import.meta.env.DEV) l.group.userData.r = r;
 		}
+		const ids = [...live.values()].filter((l) => l.on).map((l) => l.id).sort().join('|');
+		if (ids !== shownIds) shownIds = ids;
 		const idleSites = [...live.values()].filter((l) => !l.on && now - l.seen > LET_GO_MS).sort((x, y) => x.seen - y.seen);
 		while (live.size > KEEP && idleSites.length) letGo(idleSites.shift()!);
 		work();

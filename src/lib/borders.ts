@@ -1,5 +1,5 @@
 /**
- * Border timeline: who held which ground, year by year, 400 BCE – 943 CE.
+ * Border timeline: who held which ground, year by year, 400 BCE – 1000 CE.
  *
  * Borders here are not drawn. They are *derived*: every site below is a real
  * fortress, capital or valley with a dated list of holders, and each year the
@@ -101,43 +101,46 @@ export const POLITIES: Record<PolityId, { label: string; korean: string; color: 
 };
 
 /** The Chinese frontier changes dynasty, not colour. */
-const CHINA_ERAS: [number, string, string][] = [
-	[-999, 'Yan', '연'],
-	[-222, 'Qin', '진'],
-	[-206, 'Han', '한'],
-	[220, 'Wei', '위'],
-	[266, 'Jin', '진'],
-	[337, 'Former Yan', '전연'],
-	[370, 'Former Qin', '전진'],
-	[384, 'Later Yan', '후연'],
-	[409, 'Northern Yan', '북연'],
-	[436, 'Northern Wei', '북위'],
-	[534, 'Eastern Wei', '동위'],
-	[550, 'Northern Qi', '북제'],
-	[577, 'Northern Zhou', '북주'],
-	[581, 'Sui', '수'],
-	[618, 'Tang', '당'],
-	[907, 'Later Liang', '후량'],
-	[923, 'Later Tang', '후당'],
-	[936, 'Later Jin', '후진'],
-	[947, 'Later Han', '후한'],
-	[951, 'Later Zhou', '후주'],
-	[960, 'Song', '송']
+const CHINA_ERAS: [number, string, string, string][] = [
+	[-999, 'Yan', '연', '燕'],
+	[-222, 'Qin', '진', '秦'],
+	[-206, 'Han', '한', '漢'],
+	[220, 'Wei', '위', '魏'],
+	[266, 'Jin', '진', '晉'],
+	[337, 'Former Yan', '전연', '前燕'],
+	[370, 'Former Qin', '전진', '前秦'],
+	[384, 'Later Yan', '후연', '後燕'],
+	[409, 'Northern Yan', '북연', '北燕'],
+	[436, 'Northern Wei', '북위', '北魏'],
+	[534, 'Eastern Wei', '동위', '東魏'],
+	[550, 'Northern Qi', '북제', '北齊'],
+	[577, 'Northern Zhou', '북주', '北周'],
+	[581, 'Sui', '수', '隋'],
+	[618, 'Tang', '당', '唐'],
+	[907, 'Later Liang', '후량', '後梁'],
+	[923, 'Later Tang', '후당', '後唐'],
+	[936, 'Later Jin', '후진', '後晉'],
+	[947, 'Later Han', '후한', '後漢'],
+	[951, 'Later Zhou', '후주', '後周'],
+	[960, 'Song', '송', '宋']
 ];
 
 /**
  * Wa writes its own name as Japan from 670, the year the Tang record the change.
- * Before that the map says Yamato kingship.
+ * Before that the map says Yamato kingship. `han` is the name in the characters the Chinese records
+ * wrote it in, which the Samhan map sets large over China (the dynasty of the year) and over Japan:
+ * 倭 (Wa) until 670, 日本 after.
  */
-export function polityName(id: PolityId, year: number): { label: string; korean: string } {
+export function polityName(id: PolityId, year: number): { label: string; korean: string; han?: string } {
 	if (id === 'wa') {
-		if (year >= 670) return { label: 'Japan', korean: '일본' };
-		return { label: 'Yamato kingship', korean: '야마토 왕권' };
+		if (year >= 670) return { label: 'Japan', korean: '일본', han: '日本' };
+		return { label: 'Yamato kingship', korean: '야마토 왕권', han: '倭' };
 	}
 	/** The 900 plate already calls the north Later Goguryeo. Taebong is 904. */
 	if (id === 'taebong') {
 		if (year < 900) return { label: 'Gung Ye', korean: '궁예' };
 		if (year < 904) return { label: 'Later Goguryeo', korean: '후고구려' };
+		if (year < 911) return { label: 'Majin', korean: '마진' };
 		return { label: 'Taebong', korean: '태봉' };
 	}
 	if (id === 'liao') {
@@ -146,18 +149,56 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 	}
 	if (id !== 'china') return POLITIES[id];
 	const era = CHINA_ERAS.findLast(([from]) => from <= year) ?? CHINA_ERAS[0];
-	return { label: era[1], korean: era[2] };
+	return { label: era[1], korean: era[2], han: era[3] };
 }
 
 /** The earliest record: the Guanzi names Joseon as a trading partner of Qi. */
 export const YEAR_MIN = -400;
-export const YEAR_MAX = 943;
+/** The bar runs to the year 1000 (Heewon, 2026-12-11); after 943, when Wang Geon dies, the map holds Goryeo's borders. */
+export const YEAR_MAX = 1000;
 
 /** The Later Three Kingdoms: Silla cracks, three crowns, then one. */
 export const LATER_SPAN = { from: 889, to: 938 };
 
 /** The span the chronicle itself covers, from Queen Sunduk's crowning to Final Ford. */
 export const STORY_SPAN = { from: 632, to: 676 };
+
+/**
+ * The story's five phases, as the wiki's events name them (`WARS` in `src/lib/events.ts`),
+ * laid end to end for the timeline's "The story" view. Each takes the same width there.
+ */
+export const STORY_PHASES: BorderEra[] = [
+	{ from: 632, to: 645, en: 'Three Kingdoms Wars', ko: '삼국 전쟁', color: '#d4a24a' },
+	{ from: 645, to: 646, en: 'Goguryeo–Tang War', ko: '고구려·당 전쟁', color: '#e94949' },
+	{ from: 646, to: 660, en: 'Go–Baek Alliance War', ko: '고·백 동맹', color: '#e07a2f' },
+	{ from: 660, to: 669, en: 'Silla–Tang Alliance War', ko: '나당 동맹 전쟁', color: '#6a5fd0' },
+	{ from: 669, to: 676, en: 'Silla–Tang War', ko: '나당전쟁', color: '#c41e3a' }
+];
+
+/** The story phase a year falls in; the last phase keeps its closing year. */
+export function storyPhaseAt(year: number): BorderEra | null {
+	const last = STORY_PHASES[STORY_PHASES.length - 1];
+	return STORY_PHASES.find((p) => year >= p.from && (year < p.to || (p === last && year <= p.to))) ?? null;
+}
+
+/**
+ * The Later Three Kingdoms split into the same kind of phases as the story (Heewon, 2026-12-11: "add more
+ * detail to the later 3 kingdoms period like we did for the 3 kingdoms unification wars"). Each takes the
+ * same width on the bar in that view. They run Hojok, Later 3 Kingdoms, Reunification, Goryeo (Heewon,
+ * 2026-12-11); the Hojok age shows only here, and is part of the Later 3 Kingdoms on the whole bar.
+ */
+export const LATER_PHASES: BorderEra[] = [
+	{ from: 889, to: 900, en: 'Hojok', ko: '호족', color: '#c4a574' },
+	{ from: 900, to: 918, en: 'Later 3 Kingdoms', ko: '후삼국', color: '#e6b325' },
+	{ from: 918, to: 936, en: 'Reunification', ko: '후삼국 통일', color: '#9b2c2c' },
+	{ from: 936, to: 943, en: 'Goryeo', ko: '고려', color: '#7a2222' }
+];
+
+/** The later phase a year falls in; the last keeps its closing year. */
+export function laterPhaseAt(year: number): BorderEra | null {
+	const last = LATER_PHASES[LATER_PHASES.length - 1];
+	return LATER_PHASES.find((p) => year >= p.from && (year < p.to || (p === last && year <= p.to))) ?? null;
+}
 
 export function formatYear(year: number, ko = false): string {
 	if (ko) return year < 0 ? `기원전 ${-year}년` : `${year}년`;
@@ -192,6 +233,13 @@ export interface MapTribe {
 	epithet: { en: string; ko: string };
 	/** One-line culture for the map hover / wiki tagline seed. */
 	culture: string;
+	/**
+	 * The people's name in the script of the tongue their heirs speak, written top to bottom:
+	 * the Khitan in Mongolian script (a Mongolic people), the Malgal in Manchu (the Jurchen and the
+	 * Manchu are their heirs). INVENTION for the age: neither script existed yet (Mongolian 1204,
+	 * Manchu 1599), and the Khitan's own scripts came in 920 and 925. A sign of who they are, not a record.
+	 */
+	native?: { text: string; lang: string; latin: string };
 	lon: number;
 	lat: number;
 	from: number;
@@ -221,10 +269,41 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '契丹',
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
 		culture: 'Riders of the Shira Muren. Steal horses, sell them back, and keep the northern marches of Goguryeo awake.',
-		lon: 124.2,
-		lat: 44.8,
+		native: { text: '\u182c\u1822\u1832\u1820\u1828', lang: 'mn-Mong', latin: 'Kitan' },
+		/* north of Goguryeo, on the Xar Moron and the upper Liao (Heewon, 2026-12-10: "khitans in the north") */
+		lon: 123.8,
+		lat: 44.25,
 		from: 388,
-		to: 944,
+		to: YEAR_MAX + 1,
+		band: 'north'
+	},
+	{
+		id: 'turk',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '突厥',
+		epithet: { en: 'sky khaganate', ko: '하늘의 카간국' },
+		culture:
+			'The Kök Türk, the sky Turks, khagans of the steppe from the Altai to the Khingan. Goguryeo kept an envoy at their khagan’s tent while it armed against Sui (Sui Shu, 607). Their own ground lies far to the west, off this sheet; the name stands at its north-west corner, past the Khitan.',
+		/* the sheet's north-west corner: the nearest the khagan's reach comes to Goguryeo's marches */
+		lon: 121.5,
+		lat: 44.3,
+		from: 552,
+		to: 630,
+		band: 'north'
+	},
+	{
+		id: 'turk2',
+		en: 'Turks',
+		ko: '돌궐',
+		han: '後突厥',
+		epithet: { en: 'second khaganate', ko: '제2 카간국' },
+		culture:
+			'The Second Turkic Khaganate of the Orkhon, risen in 682 out of Tang’s shadow. It reaches east to the Khingan and the Khitan, whom the Orkhon inscriptions name among the khagans’ enemies. Their own ground lies far to the west, off this sheet.',
+		lon: 121.5,
+		lat: 44.3,
+		from: 682,
+		to: 744,
 		band: 'north'
 	},
 	{
@@ -247,8 +326,10 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '靺鞨',
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		culture: 'Seven rivers of the northeast forest. The name the Sui books keep; later mouths say Mohe. Gulgul’s people.',
-		lon: 129.2,
-		lat: 43.7,
+		native: { text: '\u182e\u1823\u1865\u185d', lang: 'mnc', latin: 'Mohe' },
+		/* inside the 3D terrain's north edge (about 44.9°N), on the forest past Goguryeo's line */
+		lon: 130.1,
+		lat: 44.45,
 		from: 480,
 		to: 698,
 		band: 'north'
@@ -260,6 +341,8 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		han: '黑水靺鞨',
 		epithet: { en: 'river tribes', ko: '강 부족' },
 		culture: 'The Malgal of the Amur, who never bow to Balhae. They send to the West over its head, and King Mu goes to war for it.',
+		/* Sahaliyan Ula, the Manchu name of the Amur: "the Black River" */
+		native: { text: '\u1830\u1820\u1865\u1820\u182f\u1873\u1836\u1820\u1828 \u1860\u182f\u1820', lang: 'mnc', latin: 'Sahaliyan Ula' },
 		lon: 132.6,
 		lat: 47.7,
 		from: 698,
@@ -276,7 +359,7 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 140.8,
 		lat: 39.6,
 		from: -400,
-		to: 943,
+		to: YEAR_MAX + 1,
 		band: 'wa'
 	},
 	{
@@ -289,7 +372,7 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 130.7,
 		lat: 32.1,
 		from: -400,
-		to: 528,
+		to: 702,
 		band: 'wa'
 	},
 	{
@@ -356,18 +439,40 @@ export function rivalShade(base: string, n: number): string {
 type Hold = [number, PolityId | null, '?'?];
 
 /** Gaya was a league of statelets, never one kingdom: each paints its own shade of purple. */
-export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | 'degaya' | 'sungsan' | 'goryung';
+export type GayaLeague = 'gumgwan' | 'takgisun' | 'ara' | 'sogaya' | 'bihwa' | 'degaya' | 'sungsan' | 'goryung' | 'dara' | 'jolma' | 'gimun' | 'daesa' | 'sanbanha' | 'imnye' | 'geolchan' | 'takguk' | 'jatagan';
 
 /** Neighbours alternate light and dark so the seams between statelets read. */
-export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string }> = {
-	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6' },
+/**
+ * `six`: the six Gaya of the Samguk Yusa (Geumgwan, Ara, Goryeong, Daegaya, Seongsan, Sogaya), named large on
+ * the map and at any distance; the rest are the lesser statelets, named small and only in a close view
+ * (Heewon, 2026-12-10).
+ */
+export const GAYA_LEAGUES: Record<GayaLeague, { label: string; korean: string; color: string; six?: boolean }> = {
+	gumgwan: { label: 'Golden Gaya', korean: '금관가야', color: '#8b5cf6', six: true },
 	takgisun: { label: 'Taksun', korean: '탁순국', color: '#c4b5fd' },
-	ara: { label: 'Bright Gaya', korean: '아라가야', color: '#6d28d9' },
-	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe' },
+	ara: { label: 'Water Gaya', korean: '아라가야', color: '#6d28d9', six: true },
+	sogaya: { label: 'Little Gaya', korean: '소가야', color: '#d8b4fe', six: true },
 	bihwa: { label: 'Bihwa Gaya', korean: '비화가야', color: '#a78bfa' },
-	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6' },
-	sungsan: { label: 'Holy Gaya', korean: '성산가야', color: '#c084fc' },
-	goryung: { label: 'Goryung Gaya', korean: '고령가야', color: '#9333ea' }
+	degaya: { label: 'Great Gaya', korean: '대가야', color: '#5b21b6', six: true },
+	sungsan: { label: 'Star Gaya', korean: '성산가야', color: '#c084fc', six: true },
+	goryung: { label: 'Old Peace Gaya', korean: '고령가야', color: '#9333ea', six: true },
+	/*
+	 * The lesser statelets (Heewon, 2026-12-10: "the 6 main ones and all the smaller ones"). The Nihon shoki
+	 * names them among the ten Gaya states Silla ended in 562 and in the talks of 541–544 (RECORD for the
+	 * names); where each stood is the usual reading of the tombs (approx): Dara at Okjeon (Hapcheon), Jolma
+	 * at Hamyang, Sanbanha at Chogye, Imnye at Uiryeong, Geolchan at Sancheong, Jatagan at Jinju, and Gimun
+	 * and Daesa, which Baekje took in 513 and 529, at Namwon and Hadong. Takguk, which Silla took in the 530s,
+	 * is placed at Miryang; others read Gyeongsan.
+	 */
+	dara: { label: 'Dara', korean: '다라국', color: '#7e3fd8' },
+	jolma: { label: 'Jolma', korean: '졸마국', color: '#b892f2' },
+	gimun: { label: 'Gimun', korean: '기문국', color: '#9a6ae8' },
+	daesa: { label: 'Daesa', korean: '대사', color: '#cdb3fb' },
+	sanbanha: { label: 'Sanbanha', korean: '산반하국', color: '#a57bf0' },
+	imnye: { label: 'Imnye', korean: '임례국', color: '#c9a8f8' },
+	geolchan: { label: 'Geolchan', korean: '걸찬국', color: '#8550e0' },
+	takguk: { label: 'Takguk', korean: '탁국', color: '#b088f0' },
+	jatagan: { label: 'Jatagan', korean: '자타국', color: '#7445d0' }
 };
 
 interface SiteDef {
@@ -399,7 +504,7 @@ const SITE_DEFS: SiteDef[] = [
 		lon: 123.17,
 		lat: 41.27,
 		r: 59,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [645.3778, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{ id: 'ansi', name: 'Ansi', lon: 122.69, lat: 40.82, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{ id: 'geonan', name: 'Gunan', lon: 122.35, lat: 40.4, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
@@ -408,16 +513,16 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Bisa',
 		lon: 121.88,
 		lat: 39.05,
-		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [645.3361, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{ id: 'zhuanghe', name: 'Zhuanghe', lon: 122.96, lat: 39.7, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo', '?'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
-	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
+	{ id: 'gaemo', name: 'Gemo', lon: 123.4, lat: 41.6, h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [645.3194, 'china'], [645.7139, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']] },
 	{
 		id: 'sinseong',
 		name: 'New Fortress (Fushun)',
 		lon: 123.95,
 		lat: 41.88,
-		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [668, 'china'], [761, null], [818, 'balhae', '?']]
+		groups: [[-75, 'Xuantu']], h: [[-999, 'gojoseon', '?'], [-282, 'china'], [404, 'goguryeo'], [667.7028, 'china'], [761, null], [818, 'balhae', '?']]
 	},
 	{
 		id: 'xianping',
@@ -435,22 +540,46 @@ const SITE_DEFS: SiteDef[] = [
 		h: [[-999, null], [-200, 'buyeo', '?'], [346, 'china', '?'], [404, 'goguryeo'], [668, 'china'], [676, null], [720, 'balhae', '?']]
 	},
 
-	// ——— Buyeo and the northern plain ———
+	/*
+	 * ——— Buyeo and the northern plain ———
+	 * Goguryeo's north stops on the Songhua plain, not beyond it. The widest reading (Im Gi-hwan) takes in
+	 * Nong'an and Changchun once Buyeo surrendered in 494; the Northeast Asian History Foundation's map
+	 * (Song Ki-ho) stops nearer Jilin, where Goguryeo's Longtanshan fort stands. Neither carries it to
+	 * Harbin or the Amur, as some later maps do. So the Jilin basin is drawn as held, the Nong'an plain
+	 * as disputed, and north of them the upper Songhua and the Lalin river stay Buyeo’s, then the Mulgil’s: the line tops out near 45°N.
+	 */
 	{
 		id: 'buyeo_fort',
 		name: 'Buyeo Fortress (Nong’an)',
 		lon: 125.17,
 		lat: 44.43,
-		r: 76,
-		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
+		r: 22,
+		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo', '?'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
 	},
 	{
 		id: 'buyeo_jilin',
 		name: 'Buyeo (Jilin)',
 		lon: 126.55,
 		lat: 43.85,
-		r: 76,
+		r: 40,
 		h: [[-999, null], [-200, 'buyeo'], [494, 'goguryeo'], [668, null], [720, 'balhae', '?'], [762, 'balhae']]
+	},
+	/* North of Goguryeo's line: Buyeo's own until 494, the Mulgil's (Wuji) after, Balhae's Buyeo province later. */
+	{
+		id: 'songyuan',
+		name: 'The upper Songhua (Songyuan)',
+		lon: 124.83,
+		lat: 45.15,
+		r: 52,
+		h: [[-999, null], [-200, 'buyeo', '?'], [494, null], [720, 'balhae', '?']]
+	},
+	{
+		id: 'yushu',
+		name: 'The Lalin river (Yushu)',
+		lon: 126.53,
+		lat: 44.83,
+		r: 44,
+		h: [[-999, null], [-200, 'buyeo', '?'], [494, null], [762, 'balhae', '?']]
 	},
 	{
 		id: 'liuhe',
@@ -465,7 +594,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Dongmo Mountain (Dunhua)',
 		lon: 128.23,
 		lat: 43.37,
-		r: 62,
+		r: 40,
 		h: [[-999, null], [-59, 'dongbuyeo', '?'], [410, 'goguryeo', '?'], [668, null], [698, 'balhae']]
 	},
 	{
@@ -541,7 +670,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Pyongyang',
 		lon: 125.75,
 		lat: 39.02,
-		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668, 'china'], [670, 'silla', '?'], [735, 'silla']]
+		groups: [[-108, 'Lelang']], h: [[-999, 'gojoseon'], [-108, 'china'], [313, 'goguryeo'], [668.7222, 'china'], [676, null, '?'], [735, 'silla']]
 	},
 	{
 		id: 'anju',
@@ -576,7 +705,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Kesong',
 		lon: 126.55,
 		lat: 37.97,
-		groups: [[-108, 'Zhenfan']], h: [[-999, 'gojoseon', '?'], [-108, 'china', '?'], [-82, null], [250, 'baekje'], [396, 'goguryeo'], [553, 'silla', '?'], [668, 'silla']]
+		groups: [[-108, 'Zhenfan']], h: [[-999, 'gojoseon', '?'], [-108, 'china', '?'], [-82, null], [250, 'baekje'], [396, 'goguryeo'], [668, 'silla']]
 	},
 
 	// ——— the east coast: Okjeo and Dongye ———
@@ -624,7 +753,8 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 37.45,
 		h: [[-999, null], [-200, 'dongye'], [400, 'silla', '?'], [468, 'goguryeo'], [505, 'silla']]
 	},
-	{ id: 'uljin', name: 'Uljin', lon: 129.4, lat: 36.99, h: [[-999, null], [-200, 'dongye', '?'], [400, 'silla', '?']] },
+	/* Goguryeo's Ujinya county in the Samguk Sagi's geography: held with Siljik from 468 until Silla's Jijeung took the coast back */
+	{ id: 'uljin', name: 'Uljin', lon: 129.4, lat: 36.99, h: [[-999, null], [-200, 'dongye', '?'], [400, 'silla', '?'], [468, 'goguryeo'], [505, 'silla']] },
 	{ id: 'ulleung', name: 'Usan (Ullung)', lon: 130.86, lat: 37.5, r: 12, h: [[-999, null], [-100, 'usan', '?'], [512, 'silla']] },
 
 	// ——— the Han river: Baekje’s cradle, everyone’s prize ———
@@ -654,7 +784,8 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Maeso (Yunchun)',
 		lon: 127.07,
 		lat: 38.1,
-		h: [[-999, null], [250, 'baekje', '?'], [396, 'goguryeo'], [553, 'silla', '?'], [668, 'silla']]
+		/* north of the Imjin and the Hantan: Goguryeo's river forts (Hororogoru, Dangpo, Eundae-ri) held this bank until 668 */
+		h: [[-999, null], [250, 'baekje', '?'], [396, 'goguryeo'], [668, 'silla']]
 	},
 	{
 		id: 'danghang',
@@ -693,6 +824,39 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 36.8,
 		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
 	},
+	/*
+	 * The Naepo country west of Mokji, Baekje's to the end. Without these the Danghang cell ran south over
+	 * the Taean peninsula and gave Silla half the Yellow Sea coast; Silla's own coast in the wars ran only
+	 * from the Han's mouth to Danghang (RECORD: Samguk Sagi, the 643 attack on Danghang to cut Silla's road to Tang).
+	 */
+	{
+		id: 'asan',
+		name: 'Tangjung (Asan)',
+		lon: 127.0,
+		lat: 36.79,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'dangjin',
+		name: 'Dangjin',
+		lon: 126.63,
+		lat: 36.89,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [250, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'seosan',
+		name: 'Susan',
+		lon: 126.45,
+		lat: 36.78,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660, 'china'], [671, 'silla']]
+	},
+	{
+		id: 'hongseong',
+		name: 'Gyulgi (Hongsung)',
+		lon: 126.66,
+		lat: 36.6,
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje', '?'], [660.5472, 'china'], [660.6528, 'baekje', '?'], [663.8333, 'china'], [671, 'silla']]
+	},
 	{
 		id: 'cheongju',
 		name: 'Nangbi (Chungju)',
@@ -705,35 +869,35 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Ungjin (Gongju)',
 		lon: 127.12,
 		lat: 36.46,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660.5472, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'sabi',
 		name: 'Sabi (Buyeo)',
 		lon: 126.91,
 		lat: 36.28,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [660.5333, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'juryu',
 		name: 'Juryu',
 		lon: 126.7,
 		lat: 36.1,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'daejeon',
 		name: 'Dejun',
 		lon: 127.38,
 		lat: 36.35,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [300, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'iksan',
 		name: 'Iksan',
 		lon: 126.95,
 		lat: 35.95,
-		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje'], [663, 'china'], [671, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [369, 'baekje'], [663.6833, 'china'], [671, 'silla']]
 	},
 	{
 		id: 'jeonju',
@@ -785,7 +949,7 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Gimun (Namwon)',
 		lon: 127.39,
 		lat: 35.41,
-		league: 'degaya',
+		league: 'gimun',
 		/* Gimun: Daegaya-style tombs from the mid 5th century (Unbong, Wolsan-ri); Baekje's from 513 */
 		h: [[-999, null], [-300, 'jin'], [-100, 'mahan'], [450, 'gaya', '?'], [513, 'baekje'], [663, 'china'], [671, 'silla']]
 	},
@@ -853,7 +1017,10 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Bihwa (Changnyung)',
 		lon: 128.49,
 		lat: 35.54,
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [555, 'silla']]
+		/* Bihwa, east of the Nakdong, buried its kings in Silla's way from the later 5th century (Gyodong and
+		   Songhyeon-dong tombs) and was Silla's Bisabeol by 555 (the 561 Jinheung stele stands there): Silla's
+		   from about 480, the year a reading (Heewon, 2026-12-10: "gaya seems too large"). */
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [480, 'silla', '?']]
 	},
 	{
 		id: 'goryeong',
@@ -865,12 +1032,12 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'hapcheon',
-		league: 'degaya',
-		name: 'Daeya (Hapchun)',
+		league: 'dara',
+		name: 'Dara · Daeya (Hapchun)',
 		lon: 128.17,
 		lat: 35.57,
 		/* Baekje's from Yunchung's siege of 642. Whether Yushin's raids of 648 won it back or it stayed Baekje's until 660 is disputed; the annals name no recapture */
-		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642, 'baekje'], [660, 'silla']]
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642.5833, 'baekje'], [660.5333, 'silla']]
 	},
 	{
 		id: 'geochang',
@@ -878,11 +1045,21 @@ const SITE_DEFS: SiteDef[] = [
 		name: 'Guchang',
 		lon: 127.91,
 		lat: 35.69,
-		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+		/* Baekje's 624 campaign took Sokham and five castles round it (Samguk Sagi); their sites are disputed, most placed in the Hamyang–Geochang hills */
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [624, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'hamyang',
+		league: 'jolma',
+		name: 'Sokham (Hamyang)',
+		lon: 127.72,
+		lat: 35.52,
+		/* Sokham fortress, taken by Baekje in 624 (Samguk Sagi). Baekje stood here on Daeya's western edge until 642 */
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [624, 'baekje'], [660, 'silla']]
 	},
 	{
 		id: 'jinju',
-		league: 'sogaya',
+		league: 'jatagan',
 		name: 'Jinju',
 		lon: 128.08,
 		lat: 35.18,
@@ -890,8 +1067,8 @@ const SITE_DEFS: SiteDef[] = [
 	},
 	{
 		id: 'hadong',
-		league: 'degaya',
-		name: 'Desa (Hadong)',
+		league: 'daesa',
+		name: 'Daesa (Hadong)',
 		lon: 127.75,
 		lat: 35.07,
 		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [529, 'baekje'], [663, 'china'], [671, 'silla']]
@@ -913,6 +1090,44 @@ const SITE_DEFS: SiteDef[] = [
 		lat: 36.57,
 		/* a Goryeo-era tradition; the ground goes with Sabeol (Sangju), Silla's from the 3rd century */
 		h: [[-999, null], [-300, 'jin', '?'], [-100, 'jinhan', '?'], [42, 'gaya', '?'], [250, 'silla', '?']]
+	},
+
+	{
+		id: 'chogye',
+		league: 'sanbanha',
+		name: 'Sanbanha (Chogye)',
+		lon: 128.27,
+		lat: 35.55,
+		r: 30,
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'uiryeong',
+		league: 'imnye',
+		name: 'Imnye (Uiryung)',
+		lon: 128.26,
+		lat: 35.32,
+		r: 30,
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya'], [561, 'silla', '?']]
+	},
+	{
+		id: 'sancheong',
+		league: 'geolchan',
+		name: 'Geolchan (Sanchung)',
+		lon: 127.88,
+		lat: 35.38,
+		r: 34,
+		h: [[-999, null], [-300, 'jin', '?'], [-100, 'byeonhan', '?'], [42, 'gaya'], [562, 'silla'], [642, 'baekje', '?'], [660, 'silla']]
+	},
+	{
+		id: 'miryang',
+		league: 'takguk',
+		name: 'Takguk (Miryang)',
+		lon: 128.75,
+		lat: 35.49,
+		r: 34,
+		/* Silla took Takguk in the 530s (Nihon shoki); placed at Miryang, a reading */
+		h: [[-999, null], [-300, 'jin'], [-100, 'byeonhan'], [42, 'gaya', '?'], [532, 'silla']]
 	},
 
 	// ——— Jinhan: the twelve statelets Saro swallows ———
@@ -954,11 +1169,11 @@ const SITE_DEFS: SiteDef[] = [
 	{ id: 'kyushu', name: 'Tsukushi (northern Kyushu)', lon: 130.5, lat: 33.5, r: 55, h: [[-999, null], [-100, 'wa']] },
 	{ id: 'hizen', name: 'Hizen', lon: 129.9, lat: 33.1, r: 40, h: [[-999, null], [0, 'wa', '?']] },
 	{ id: 'bungo', name: 'Toyo (Buzen and Bungo)', lon: 131.4, lat: 33.3, r: 50, h: [[-999, null], [200, 'wa', '?']] },
-	{ id: 'higo', name: 'Hi (northern Higo)', lon: 130.75, lat: 32.85, r: 45, h: [[-999, 'kumaso', '?'], [450, 'wa']] },
-	{ id: 'kumaso_land', name: 'Kumaso (Kuma and Sō)', lon: 130.75, lat: 32.2, r: 38, h: [[-999, 'kumaso'], [528, 'wa', '?']] },
-	{ id: 'hyuga', name: 'Hyuga', lon: 131.4, lat: 32.2, r: 45, h: [[-999, 'kumaso', '?'], [400, 'wa']] },
-	{ id: 'satsuma', name: 'Hayato (Satsuma)', lon: 130.35, lat: 31.6, r: 38, h: [[-999, 'hayato'], [702, 'wa']] },
-	{ id: 'hayato_land', name: 'Hayato (Osumi)', lon: 130.95, lat: 31.4, r: 38, h: [[-999, 'hayato'], [721, 'wa']] },
+	{ id: 'higo', name: 'Hi (northern Higo)', lon: 130.75, lat: 32.85, r: 45, h: [[-999, null], [450, 'wa']] },
+	{ id: 'kumaso_land', name: 'Kumaso (Kuma and Sō)', lon: 130.75, lat: 32.2, r: 38, h: [[-999, null], [702, 'wa', '?']] },
+	{ id: 'hyuga', name: 'Hyuga', lon: 131.4, lat: 32.2, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'satsuma', name: 'Hayato (Satsuma)', lon: 130.35, lat: 31.6, r: 38, h: [[-999, null], [702, 'wa']] },
+	{ id: 'hayato_land', name: 'Hayato (Osumi)', lon: 130.95, lat: 31.4, r: 38, h: [[-999, null], [721, 'wa']] },
 	// western Honshu and the Inland Sea
 	{ id: 'nagato', name: 'Nagato and Suo', lon: 131.6, lat: 34.15, r: 50, h: [[-999, null], [200, 'wa']] },
 	{ id: 'aki', name: 'Aki', lon: 132.5, lat: 34.45, r: 45, h: [[-999, null], [250, 'wa', '?']] },
@@ -976,26 +1191,26 @@ const SITE_DEFS: SiteDef[] = [
 	// the middle of Honshu
 	{ id: 'mino', name: 'Mino', lon: 136.8, lat: 35.5, r: 40, h: [[-999, null], [350, 'wa']] },
 	{ id: 'koshi', name: 'Koshi (Hokuriku)', lon: 136.6, lat: 36.4, r: 50, h: [[-999, null], [400, 'wa']] },
-	{ id: 'shinano', name: 'Shinano', lon: 138.1, lat: 36.2, r: 50, h: [[-999, 'emishi', '?'], [450, 'wa']] },
-	{ id: 'suruga', name: 'Suruga and Totomi', lon: 138.2, lat: 34.95, r: 50, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'echigo', name: 'Echigo', lon: 138.9, lat: 37.6, r: 55, h: [[-999, 'emishi'], [647, 'wa', '?']] },
+	{ id: 'shinano', name: 'Shinano', lon: 138.1, lat: 36.2, r: 50, h: [[-999, null], [450, 'wa']] },
+	{ id: 'suruga', name: 'Suruga and Totomi', lon: 138.2, lat: 34.95, r: 50, h: [[-999, null], [400, 'wa']] },
+	{ id: 'echigo', name: 'Echigo', lon: 138.9, lat: 37.6, r: 55, h: [[-999, null], [647, 'wa', '?']] },
 	// the Kanto
-	{ id: 'kamitsukeno', name: 'Kamitsukeno', lon: 139.05, lat: 36.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'musashi', name: 'Musashi', lon: 139.5, lat: 35.85, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'kazusa', name: 'Fusa (Kazusa and Shimosa)', lon: 140.2, lat: 35.4, r: 45, h: [[-999, 'emishi', '?'], [400, 'wa']] },
-	{ id: 'shimotsuke', name: 'Shimotsuke', lon: 139.85, lat: 36.6, r: 40, h: [[-999, 'emishi'], [450, 'wa']] },
-	{ id: 'hitachi', name: 'Hitachi', lon: 140.3, lat: 36.35, r: 45, h: [[-999, 'emishi'], [450, 'wa']] },
+	{ id: 'kamitsukeno', name: 'Kamitsukeno', lon: 139.05, lat: 36.4, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'musashi', name: 'Musashi', lon: 139.5, lat: 35.85, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'kazusa', name: 'Fusa (Kazusa and Shimosa)', lon: 140.2, lat: 35.4, r: 45, h: [[-999, null], [400, 'wa']] },
+	{ id: 'shimotsuke', name: 'Shimotsuke', lon: 139.85, lat: 36.6, r: 40, h: [[-999, null], [450, 'wa']] },
+	{ id: 'hitachi', name: 'Hitachi', lon: 140.3, lat: 36.35, r: 45, h: [[-999, null], [450, 'wa']] },
 	// the north: the Emishi frontier, fort by fort
-	{ id: 'iwaki', name: 'Iwaki and Aizu', lon: 140.4, lat: 37.3, r: 50, h: [[-999, 'emishi'], [450, 'wa', '?']] },
-	{ id: 'sendai', name: 'Miyagi plain', lon: 140.85, lat: 38.25, r: 45, h: [[-999, 'emishi'], [650, 'wa', '?'], [724, 'wa']] },
-	{ id: 'mogami', name: 'Mogami (Yamagata basin)', lon: 140.3, lat: 38.3, r: 40, h: [[-999, 'emishi'], [712, 'wa', '?']] },
-	{ id: 'dewa', name: 'Dewa (Shonai)', lon: 139.85, lat: 38.85, r: 45, h: [[-999, 'emishi'], [712, 'wa']] },
-	{ id: 'osaki', name: 'Osaki and Momonoo', lon: 141.0, lat: 38.65, r: 40, h: [[-999, 'emishi'], [737, 'wa', '?'], [767, 'wa']] },
-	{ id: 'akita', name: 'Akita', lon: 140.15, lat: 39.75, r: 45, h: [[-999, 'emishi'], [733, 'wa', '?']] },
-	{ id: 'isawa', name: 'Isawa', lon: 141.1, lat: 39.15, r: 40, h: [[-999, 'emishi'], [802, 'wa']] },
-	{ id: 'shiwa', name: 'Shiwa', lon: 141.15, lat: 39.55, r: 40, h: [[-999, 'emishi'], [803, 'wa']] },
-	{ id: 'mutsu_north', name: 'Emishi (northern Mutsu)', lon: 141.2, lat: 40.3, r: 60, h: [[-999, 'emishi']] },
-	{ id: 'tsugaru', name: 'Emishi (Tsugaru)', lon: 140.5, lat: 40.7, r: 45, h: [[-999, 'emishi']] },
+	{ id: 'iwaki', name: 'Iwaki and Aizu', lon: 140.4, lat: 37.3, r: 50, h: [[-999, null], [450, 'wa', '?']] },
+	{ id: 'sendai', name: 'Miyagi plain', lon: 140.85, lat: 38.25, r: 45, h: [[-999, null], [650, 'wa', '?'], [724, 'wa']] },
+	{ id: 'mogami', name: 'Mogami (Yamagata basin)', lon: 140.3, lat: 38.3, r: 40, h: [[-999, null], [712, 'wa', '?']] },
+	{ id: 'dewa', name: 'Dewa (Shonai)', lon: 139.85, lat: 38.85, r: 45, h: [[-999, null], [712, 'wa']] },
+	{ id: 'osaki', name: 'Osaki and Momonoo', lon: 141.0, lat: 38.65, r: 40, h: [[-999, null], [737, 'wa', '?'], [767, 'wa']] },
+	{ id: 'akita', name: 'Akita', lon: 140.15, lat: 39.75, r: 45, h: [[-999, null], [733, 'wa', '?']] },
+	{ id: 'isawa', name: 'Isawa', lon: 141.1, lat: 39.15, r: 40, h: [[-999, null], [802, 'wa']] },
+	{ id: 'shiwa', name: 'Shiwa', lon: 141.15, lat: 39.55, r: 40, h: [[-999, null], [803, 'wa']] },
+	{ id: 'mutsu_north', name: 'Emishi (northern Mutsu)', lon: 141.2, lat: 40.3, r: 60, h: [[-999, null]] },
+	{ id: 'tsugaru', name: 'Emishi (Tsugaru)', lon: 140.5, lat: 40.7, r: 45, h: [[-999, null]] },
 ];
 
 /** One dated change on the slider. */
@@ -1082,7 +1297,8 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 900, en: 'A king at Wansan. The north is already called Later Goguryeo.', ko: '완산에 왕이 선다. 북쪽은 이미 후고구려라 불린다.' },
 	{ year: 901, en: 'He proclaims it. The name was already in use.', ko: '그가 선포한다. 이름은 이미 쓰이고 있었다.' },
 	{ year: 903, en: 'The Sea Otter takes the islands. Wang Geon takes Naju.', ko: '수달이 섬을 쥔다. 왕건이 나주를 잡는다.' },
-	{ year: 904, en: 'He changes the name. Taebong.', ko: '이름을 바꾼다. 태봉.' },
+	{ year: 904, en: 'He changes the name to Majin.', ko: '국호를 마진으로 바꾼다.' },
+	{ year: 911, en: 'He changes it again. Taebong, the Great Peace.', ko: '다시 바꾼다. 태봉, 큰 평화.' },
 	{ year: 910, en: 'Wang Geon takes the Sea Otter alive. Gung Ye does not spare him.', ko: '왕건이 수달을 산 채로 잡는다. 궁예는 살려 두지 않는다.' },
 	{ year: 916, en: 'The Khitan take a dynasty name. Liaoxi leaves the Chinese frontier.', ko: '거란이 나라 이름을 갖는다. 요서는 중국 국경에서 빠진다.' },
 	{ year: 918, en: 'The gate at Cheorwon opens from the inside. Gongju goes to Later Baekje. Myeongju does not come in.', ko: '철원 문이 안에서 열린다. 공주는 후백제로 간다. 명주는 들어오지 않는다.' },
@@ -1097,7 +1313,11 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 935, en: 'The last Silla king walks out with the seals.', ko: '신라의 마지막 왕이 도장을 들고 걸어 나온다.' },
 	{ year: 936, en: 'The morning of Illicheon. Later Baekje still holds the southwest.', ko: '일리천 아침. 후백제는 아직 서남을 쥐고 있다.' },
 	{ year: 937, en: 'The river is over. One crown.', ko: '강이 끝났다. 왕관은 하나.' },
-	{ year: 938, en: 'Tamla’s prince comes to court. The island takes the colour.', ko: '탐라의 태자가 입조한다. 섬이 색을 입는다.' }
+	{ year: 938, en: 'Tamla’s prince comes to court. The island takes the colour.', ko: '탐라의 태자가 입조한다. 섬이 색을 입는다.' },
+	/* after the story: Goryeo's early kings (Goryeosa); no border moves on this map until the year 1000 */
+	{ year: 956, en: 'Gwangjong frees the people the great houses held as slaves, and the hojok lose their hands.', ko: '광종이 호족이 거느린 노비를 풀어 주고, 호족은 손발을 잃는다.' },
+	{ year: 958, en: 'The first civil-service examination: the court starts choosing men by what they know, not by whose son they are.', ko: '첫 과거 시험: 조정이 누구의 아들인지가 아니라 무엇을 아는지로 사람을 뽑기 시작한다.' },
+	{ year: 993, en: 'Liao’s army comes down. Seo Hui talks it back across the river, and Goryeo wins the land up to the Amnok.', ko: '거란이 내려온다. 서희가 담판으로 돌려보내고, 고려는 압록강까지의 땅을 얻는다.' }
 ];
 
 /** A kingdom at its height: drawn as a coloured mark under the slider. */
@@ -1112,10 +1332,14 @@ export const BORDER_PEAKS: BorderPeak[] = [
 	{ polity: 'gojoseon', year: -120, en: 'Old Joseon at its height: Ugu bars the southern states from the Han.', ko: '고조선의 전성기: 우거왕이 남쪽 나라들과 한의 길을 막는다.' },
 	{ polity: 'buyeo', year: 49, en: 'Buyeo at its height: the Han’s favoured ally in the north.', ko: '부여의 전성기: 한의 총애를 받는 북방의 동맹.' },
 	{ polity: 'baekje', year: 371, en: 'Baekje at its height: at Pyongyang, Goguryeo’s king dies by a stray arrow.', ko: '백제의 전성기: 평양에서 고구려 왕이 흐르는 화살에 맞는다.' },
-	{ polity: 'gaya', year: 399, en: 'Gaya at its height: the iron league, a year before Gwanggeto marches south.', ko: '가야의 전성기: 광개토왕이 남하하기 한 해 전의 철의 연맹.' },
-	{ polity: 'goguryeo', year: 475, en: 'Goguryeo at its height: Jangsu takes the River Palace.', ko: '고구려의 전성기: 장수왕이 한성을 빼앗는다.' },
+	/* the widest Goguryeo: the Han and the upper Nakdong held since 475, the east coast to Uljin, and in 494 the last Buyeo court comes over (Samguk Sagi, Munja 3) */
+	{ polity: 'goguryeo', year: 494, en: 'Goguryeo at its height: the Han river held since Jangsu took the River Palace, the east coast down to Uljin, and the last Buyeo court comes over.', ko: '고구려의 전성기: 장수왕이 한성을 빼앗은 뒤로 한강을 쥐고, 동해안은 울진까지, 마지막 부여 왕실이 투항한다.' },
+	/* the widest Gaya: Daegaya's league over the Sobaek into Gimun (Namwon) and down to the southern sea, before Baekje takes the four counties (512) and Gimun (513) (Nihon shoki) */
+	{ polity: 'gaya', year: 510, en: 'Gaya at its height: Great Gaya’s league reaches over the Sobaek to Gimun and down to the southern sea, two years before Baekje begins to take it back.', ko: '가야의 전성기: 대가야 연맹이 소백산맥 너머 기문과 남해안까지 닿는다. 두 해 뒤 백제가 되찾기 시작한다.' },
 	{ polity: 'silla', year: 568, en: 'Silla at its height under Jinhung: the Han river and the east coast to Maun Pass.', ko: '신라의 전성기: 진흥왕이 한강 유역과 마운령까지의 동해안을 차지한다.' },
 	{ polity: 'china', year: 661, en: 'Tang’s farthest west: for a few years the roads past the Pamirs answer to Anxi. The steppe is already Anbei’s. Goguryeo is still standing.', ko: '당의 가장 먼 서쪽. 몇 해 동안 파미르 너머의 길이 안서에 대답한다. 초원은 이미 안북 것이고, 고구려는 아직 서 있다.' },
+	/* Unified Silla's widest: Tang grants the land south of the Paesu (the Taedong) in 735 (Samguk Sagi, Seongdeok 34) */
+	{ polity: 'silla', year: 735, en: 'Unified Silla at its height: Tang grants it the land south of the Taedong.', ko: '통일신라의 전성기: 당이 패강 이남의 땅을 내어 준다.' },
 	{ polity: 'wa', year: 803, en: 'Japan at its height: Aterui has surrendered and Shiwa castle stands. Only the far north is still Emishi.', ko: '일본의 전성기: 아테루이가 항복하고 시와성이 선다. 북쪽 끝만 아직 에미시 땅이다.' },
 	{ polity: 'balhae', year: 830, en: 'Balhae at its height under Seon: the Flourishing Land East of the Sea, five capitals from the Songhua to the Amnok.', ko: '선왕 때 발해의 전성기: 해동성국. 송화강에서 압록강까지 다섯 서울.' },
 	{ polity: 'goryeo', year: 938, en: 'Goryeo after Tamla: one crown, the island, and the line past the Daedong.', ko: '탐라 이후의 고려: 왕관은 하나, 섬도, 대동강 너머의 선도.' }
@@ -1124,7 +1348,7 @@ export const BORDER_PEAKS: BorderPeak[] = [
 /**
  * Hegemonies, in the Chinese sense of 패권: one senior state among equals, for a
  * reign or two. The living war is not one of them.
- * 576–642 is the Three Kingdoms period. 642–676 is the Unification Wars.
+ * 576–632 is the Three Kingdoms period. 632–676 (the story) is the Unification Wars.
  */
 export interface BorderEra {
 	from: number;
@@ -1135,6 +1359,10 @@ export interface BorderEra {
 	color: string;
 	/** During a hegemony, this crown is the senior and may glow. */
 	senior?: PolityId;
+	/** A band painted as a gradient across its years (the peer ages: the three crowns, the two states). */
+	grad?: string[];
+	/** The main event of the chronicle, highlighted on the bar. */
+	hot?: boolean;
 }
 
 export const BORDER_ERAS: BorderEra[] = [
@@ -1142,27 +1370,43 @@ export const BORDER_ERAS: BorderEra[] = [
 	{ from: -400, to: -108, en: 'Early Age', ko: '상고', color: '#2f7f8f' },
 	/** Lelang’s founding through the proto kingdoms, up to Geunchogo’s hegemony. */
 	{ from: -108, to: 346, en: 'Proto-Samhan', ko: '원삼국', color: '#c9a25f' },
-	/** Geunchogo 346–375; the chip runs to Gwanggaeto so the bar has no hole. */
-	{ from: 346, to: 391, en: 'Baekje hegemony', ko: '백제 패권', color: '#ffb900', senior: 'baekje' },
-	/** Gwanggaeto’s accession through Jangsu’s death. */
-	{ from: 391, to: 491, en: 'Goguryeo hegemony', ko: '고구려 패권', color: '#e94949', senior: 'goguryeo' },
-	/** The peer kingdoms, from Jangsu’s death until Jinheung takes the Han. */
-	{ from: 491, to: 551, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
-	/** Jinheung: the Han river in 551 through his death in 576. */
-	{ from: 551, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
-	/** Peers again, until Daeya falls and the last war starts. */
-	{ from: 576, to: 642, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a' },
-	/** Daeya and Yeon’s coup through Final Ford. */
-	{ from: 642, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a' },
+	/**
+	 * The ages of the three crowns are cut at turning points so each runs fifty years or so, and none towers
+	 * on the bar (Heewon, 2026-12-11: the Goguryeo and Gaya ages were too long, the Silla one too short).
+	 * Geunchogo 346–375; the chip runs to 396, when Gwanggaeto takes fifty-eight walled towns and Asin kneels
+	 * (the Gwanggaeto Stele), so the bar has no hole.
+	 */
+	{ from: 346, to: 396, en: 'Baekje hegemony', ko: '백제 패권', color: '#ffb900', senior: 'baekje' },
+	/** Gwanggaeto’s conquests and Jangsu’s reign, to 475, when Jangsu takes Hanseong and Baekje flees to Ungjin. */
+	{ from: 396, to: 475, en: 'Goguryeo hegemony', ko: '고구려 패권', color: '#e94949', senior: 'goguryeo' },
+	/**
+	 * Between the two hegemonies, from the fall of Hanseong (475) until Geumgwan Gaya yields to Silla (532),
+	 * Gaya flowers a second time round Daegaya at Goryeong (Heewon, 2026-12-10). The name is ours (INVENTION); historians speak
+	 * of the late Gaya league (후기 가야 연맹) and Daegaya’s height. RECORD for what fills it: Haji of Gara’s
+	 * embassy to Southern Qi and its title in 479 (Nan Qi shu); Gaya troops beside Baekje’s against Goguryeo
+	 * in 481 (Samguk Sagi); the marriage with Silla in 522 (Samguk Sagi, Beopheung 9); King Gasil’s gayageum
+	 * and Ureuk’s twelve songs (Samguk Sagi, Music). Archaeology: Daegaya pottery and crowns across the
+	 * west of the Nakdong and over the Sobaek into Namwon and Jangsu; the great mounds of Jisan-dong (Tomb 44
+	 * and its thirty-odd sacrificial burials), one of the Gaya Tumuli inscribed by UNESCO in 2023.
+	 */
+	{ from: 475, to: 532, en: 'Gaya Renaissance', ko: '가야 중흥', color: '#8b5cf6' },
+	/** Silla’s rise: Geumgwan Gaya yields (532), Jinheung crowned (540), the Han river (551), to his death in 576. */
+	{ from: 532, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
+	/** Peers again, until Queen Seondeok takes the throne and the story opens. */
+	{ from: 576, to: 632, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a', grad: ['#e94949', '#ffb900', '#3e79e4'] },
+	/** The whole of the story (Heewon, 2026-12-10): from Seondeok’s accession in 632, through Daeya, the Tang wars and the fall of two kingdoms, to Gibeolpo in 676. */
+	{ from: 632, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a', hot: true },
 	/** After the war. Balhae is founded in 698, inside this age. */
-	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#6b8e23' },
-	/** Wonjong and Aeno, then a countryside of local lords. Silla keeps the southeast. */
-	{ from: 889, to: 900, en: 'Breaking of Silla', ko: '신라의 분열', color: '#c4a574' },
-	/** Later Baekje, Taebong, and the Silla remnant. */
-	{ from: 900, to: 918, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a' },
-	/** Cheorwon opens. Goryeo takes the north, then the seals, then the river. */
-	{ from: 918, to: 936, en: 'Reunification', ko: '후삼국 통일', color: '#9b2c2c', senior: 'goryeo' },
-	{ from: 936, to: 943, en: 'Goryeo', ko: '고려', color: '#9b2c2c', senior: 'goryeo' }
+	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#4f8a7e', grad: ['#3e79e4', '#6b8e23'] },
+	/**
+	 * Silla cracks (889: Wonjong and Aeno, then a countryside of local lords, the hojok), then Later Baekje,
+	 * Taebong (Gung Ye's Later Goguryeo, Majin, Taebong) and the Silla remnant, until Goryeo takes the north
+	 * at Cheorwon, the seals and the river at Illicheon (936) (Heewon, 2026-12-11: the Hojok age is part of
+	 * this one and shows by itself only in the Later 3 Kingdoms view, `LATER_PHASES`).
+	 */
+	{ from: 889, to: 936, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a', grad: ['#e6b325', '#4a3d7a', '#9b2c2c'] },
+	/** Wang Geon’s Goryeo, to the end of the bar in the year 1000. */
+	{ from: 936, to: YEAR_MAX, en: 'Goryeo', ko: '고려', color: '#9b2c2c', senior: 'goryeo' }
 ];
 
 /** Hegemonies and the peer ages after them share one visual width on the timeline. */
@@ -1170,12 +1414,11 @@ export const EQUAL_ERAS = new Set([
 	'Baekje hegemony',
 	'Goguryeo hegemony',
 	'Silla hegemony',
+	'Gaya Renaissance',
 	'Three Kingdoms',
 	'Unification Wars',
 	'Northern and Southern',
-	'Breaking of Silla',
 	'Later Three Kingdoms',
-	'Reunification',
 	'Goryeo'
 ]);
 
@@ -1227,6 +1470,186 @@ export function tribesAt(year: number) {
 		}
 		return { ...t, x, y };
 	});
+}
+
+/**
+ * The northern peoples' own ground, as a soft wash: no border, no fort line, a colour that thins out
+ * toward its edge. Only where no kingdom paints the land (the kingdoms' fills cut it back).
+ * The Khitan (steppe ochre) on the Shira Muren and the Laoha, out to the west bank of the Liao; the Malgal (river slate) in the
+ * forests of the seven rivers, north and east of Goguryeo; after 698, with Balhae on the Mudan, only
+ * the Black River Malgal on the Amur. Rings are broad on purpose (approx): the tribes held no line.
+ */
+export interface TribeLand {
+	id: string;
+	en: string;
+	ko: string;
+	color: string;
+	from: number;
+	to: number;
+	ring: [number, number][];
+}
+
+export const TRIBE_LANDS: TribeLand[] = [
+	{
+		id: 'khitan',
+		en: 'Khitan',
+		ko: '거란',
+		/* steppe ochre: the Liao brown would sink into the forest green of the relief */
+		color: '#b07a3c',
+		from: 388,
+		to: 916,
+		ring: [
+			[118.6, 42.6],
+			[119.8, 41.9],
+			[121.2, 42.0],
+			[122.6, 42.3],
+			[123.6, 42.1],
+			[124.3, 42.8],
+			[124.8, 43.6],
+			[124.9, 44.5],
+			[124.3, 45.3],
+			[122.6, 45.7],
+			[120.6, 45.5],
+			[119.2, 44.6]
+		]
+	},
+	{
+		id: 'mohe',
+		en: 'Malgal',
+		ko: '말갈',
+		color: '#4f7f99',
+		from: 480,
+		to: 698,
+		ring: [
+			[125.5, 45.4],
+			[125.9, 44.4],
+			[126.8, 43.6],
+			[128.2, 43.0],
+			[129.6, 42.6],
+			[130.8, 42.7],
+			[131.6, 43.3],
+			[133.2, 44.2],
+			[134.6, 45.6],
+			[134.8, 47.4],
+			[133.2, 48.4],
+			[130.6, 48.3],
+			[128.0, 47.6],
+			[126.4, 46.6]
+		]
+	},
+	{
+		id: 'emishi',
+		en: 'Emishi',
+		ko: '에미시',
+		/* the deer hunters' hills: a moss green apart from Yamato's rose */
+		color: '#6f8f4e',
+		from: -400,
+		to: 1100,
+		ring: [
+			[138.3, 36.0],
+			[139.3, 37.2],
+			[139.7, 38.3],
+			[139.8, 39.4],
+			[139.9, 40.6],
+			[140.3, 41.5],
+			[141.0, 41.6],
+			[141.6, 41.3],
+			[141.9, 40.3],
+			[142.0, 39.3],
+			[141.6, 38.4],
+			[141.0, 37.6],
+			[140.9, 36.6],
+			[140.2, 35.8],
+			[139.2, 35.4]
+		]
+	},
+	{
+		id: 'emishi_watari',
+		en: 'Watarishima Emishi',
+		ko: '와타리시마 에미시',
+		color: '#6f8f4e',
+		from: 600,
+		to: 1500,
+		ring: [
+			[139.9, 41.7],
+			[140.4, 41.4],
+			[141.3, 41.8],
+			[141.8, 42.5],
+			[141.2, 43.2],
+			[140.3, 43.1],
+			[139.8, 42.5]
+		]
+	},
+	{
+		id: 'kumaso',
+		en: 'Kumaso',
+		ko: '구마소',
+		/* bear brown */
+		color: '#8c5a3c',
+		from: -400,
+		to: 702,
+		ring: [
+			[130.15, 32.55],
+			[130.8, 32.7],
+			[131.25, 32.4],
+			[131.15, 31.85],
+			[130.6, 31.8],
+			[130.15, 32.0]
+		]
+	},
+	{
+		id: 'hayato',
+		en: 'Hayato',
+		ko: '하야토',
+		/* falcon sea-teal */
+		color: '#3f7f8c',
+		from: -200,
+		to: 721,
+		ring: [
+			[130.1, 31.95],
+			[130.7, 32.0],
+			[131.35, 31.75],
+			[131.3, 31.1],
+			[130.75, 30.95],
+			[130.15, 31.2]
+		]
+	},
+	{
+		id: 'heishui',
+		en: 'Black River Malgal',
+		ko: '흑수말갈',
+		color: '#4f7f99',
+		from: 698,
+		to: 926,
+		ring: [
+			[128.8, 47.0],
+			[131.0, 46.4],
+			[133.6, 46.4],
+			[135.4, 47.6],
+			[135.0, 49.2],
+			[131.8, 49.8],
+			[129.0, 49.0]
+		]
+	}
+];
+
+/** The tribes' grounds standing in `year`, each ring in sheet units and as an SVG path. */
+export function tribeLandsAt(year: number) {
+	return TRIBE_LANDS.filter((t) => year >= t.from && year < t.to).map((t) => {
+		const pts = t.ring.map(([lon, lat]) => project(lon, lat));
+		const d = `M${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}Z`;
+		return { ...t, pts, d };
+	});
+}
+
+function insideRing(pts: Pt[], x: number, y: number): boolean {
+	let hit = false;
+	for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+		const [xi, yi] = pts[i];
+		const [xj, yj] = pts[j];
+		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+	}
+	return hit;
 }
 
 const DEFAULT_REACH = 44;
@@ -1467,15 +1890,15 @@ const BREAK_889 = [
 	'pyongyang', 'sariwon', 'haeju', 'kaesong', 'anbyeon', 'chuncheon',
 	'gangneung', 'samcheok', 'uljin',
 	'wirye', 'michuhol', 'paju', 'maeso', 'danghang', 'wonju', 'chungju', 'danyang',
-	'cheonan', 'cheongju', 'ungjin', 'sabi', 'juryu', 'daejeon',
+	'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong', 'cheongju', 'ungjin', 'sabi', 'juryu', 'daejeon',
 	'iksan', 'jeonju', 'gochang', 'gwangju', 'naju', 'haenam', 'suncheon', 'namwon',
 	'boeun', 'okcheon', 'hamchang'
 ];
 /** Wansan and Muju. Naju waits until 903. The tip waits until 929. */
 const BAEGJE_900 = ['jeonju', 'iksan', 'gochang', 'gwangju', 'namwon', 'suncheon'];
 const UNGJU = ['ungjin', 'sabi', 'juryu', 'daejeon'];
-const GANGJU = ['jinju', 'hadong', 'geochang', 'hapcheon'];
-const CHUNGCHEONG = ['cheongju', 'danyang', 'cheonan', 'chungju'];
+const GANGJU = ['jinju', 'hadong', 'geochang', 'hamyang', 'hapcheon'];
+const CHUNGCHEONG = ['cheongju', 'danyang', 'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong', 'chungju'];
 const EAST_HOLD = ['gangneung', 'samcheok', 'uljin'];
 const NAKDONG_930 = ['daegu', 'andong', 'uiseong', 'yeongju', 'goryeong', 'changnyeong', 'boeun', 'okcheon'];
 const LIAODONG_926 = ['xiangping', 'ansi', 'geonan', 'bisa', 'zhuanghe', 'gaemo', 'sinseong', 'xianping'];
@@ -1494,7 +1917,7 @@ giveMany(894, 'gungye', EAST_HOLD);
 giveMany(895, 'gungye', ['wirye', 'michuhol', 'danghang', 'paju', 'chuncheon', 'anbyeon']);
 giveMany(896, 'gungye', ['kaesong', 'maeso', 'sariwon']);
 give('chungju', [897, 'yanggil']);
-giveMany(899, 'gungye', ['wonju', 'chungju', 'cheonan']);
+giveMany(899, 'gungye', ['wonju', 'chungju', 'cheonan', 'asan', 'dangjin', 'seosan', 'hongseong']);
 giveMany(900, 'laterbaekje', BAEGJE_900);
 giveMany(900, 'gungye', ['cheongju', 'danyang', 'okcheon']);
 give('boeun', [900, 'silla']);
@@ -1612,6 +2035,22 @@ export interface Holding {
 export function holderAt(site: BorderSite, year: number): Holding {
 	const row = site.h.findLast(([from]) => from <= year);
 	return { polity: row?.[1] ?? null, disputed: row?.[2] === '?' };
+}
+
+/**
+ * Who held the ground at a sheet point (project units, not fish-eyed) in `year`: the nearest site's
+ * holder, if the point lies within that site's reach; null on open ground no site claims.
+ */
+export function holderOfPoint(x: number, y: number, year: number): PolityId | null {
+	let best = -1;
+	let bd = Infinity;
+	for (let i = 0; i < BORDER_SITES.length; i++) {
+		const s = BORDER_SITES[i];
+		const d = (s.x - x) ** 2 + (s.y - y) ** 2;
+		if (d < bd) (bd = d), (best = i);
+	}
+	if (best < 0 || Math.sqrt(bd) > BORDER_SITES[best].r) return null;
+	return holderAt(BORDER_SITES[best], year).polity;
 }
 
 export interface HojokMark {
@@ -1934,7 +2373,9 @@ const CHANGE_YEARS = [
 	...new Set([
 		...SITE_DEFS.flatMap((s) => s.h.map(([from]) => from)),
 		...SITE_DEFS.flatMap((s) => (s.groups ?? []).map(([from]) => from)),
-		404
+		404,
+		/* the Chinese frontier changes dynasty, so its name must settle on that year (the bar runs on past 943, where no border moves) */
+		...CHINA_ERAS.map(([from]) => from)
 	])
 ].sort(
 	(a, b) => a - b
@@ -2056,6 +2497,242 @@ export function borderLinesAt(year: number, detail = true, mode: MapColorMode = 
 	return hit;
 }
 
+/** One run of frontier between two kingdoms: sheet points, and each side's colour. `a` is the side of the run's left hand. */
+export interface BorderWall {
+	pts: Pt[];
+	/** Colour of the kingdom on the left of the run, walking from its first point to its last. */
+	left: string;
+	right: string;
+	key: string;
+	/** The two realms (or a realm and a steppe people) the run divides. */
+	pair: [string, string];
+}
+
+/**
+ * Where a frontier wall is down: an open pass an enemy forced, shown by the wall simply missing there
+ * (Heewon, 2026-12-09: no "broken" signs, just the gap). Each is a circle on the ground, in force for
+ * its years, on the frontier between `pair`.
+ */
+export interface WallGap {
+	id: string;
+	pair: [string, string];
+	at: [number, number];
+	/** Reach of the gap, in km. */
+	km: number;
+	from: number;
+	to: number;
+	sure: 'record' | 'approx' | 'invention';
+	note: string;
+}
+export const WALL_GAPS: WallGap[] = [
+	{
+		id: 'daeya-642',
+		pair: ['silla', 'baekje'],
+		at: [128.0, 35.3],
+		km: 48,
+		from: 642,
+		to: 660,
+		sure: 'approx',
+		note: 'Baekje took Daeya and some forty forts west of the Nakdong in 642 (record): the southern corridor of the Silla–Baekje frontier lay open toward Gyeongju until Kim Yushin held at Apryang. The extent of the gap is the chronicle’s reading.'
+	}
+];
+/** The wall gaps in force in `year`, on the sheet: centre and radius in sheet units. */
+export function wallGapsAt(year: number): { pair: [string, string]; x: number; y: number; r: number }[] {
+	const [, a] = project(127.5, 36);
+	const [, b] = project(127.5, 37);
+	const km = Math.abs(a - b) / 111;
+	return WALL_GAPS.filter((g) => year >= g.from && year <= g.to).map((g) => {
+		const [x, y] = project(g.at[0], g.at[1]);
+		return { pair: g.pair, x, y, r: g.km * km };
+	});
+}
+
+const wallsCache = new Map<number, BorderWall[]>();
+
+/**
+ * Where one kingdom meets another on land, as runs of points with each side's colour, for the glass
+ * walls the 3D map stands on its frontiers. Kingdom against kingdom, and a kingdom against a northern
+ * people's ground (TRIBE_LANDS): no seams inside a league or between castle lords, no coast, and China
+ * against China is one wash, not a wall.
+ */
+const WALLED_TRIBES = new Set(['xianbei', 'khitan']);
+
+export function borderWallsAt(year: number): BorderWall[] {
+	const settled = settledYear(year);
+	const hit = wallsCache.get(settled);
+	if (hit) return hit;
+	const holdings = holdingsAt(settled);
+	const lands = tribeLandsAt(settled);
+	const g = cellGrid();
+	const { nx, ny, x0, y0 } = g;
+	/* who holds each grid point this year: a kingdom, or a walled steppe people's ground, or no one */
+	const owner: (string | null)[] = new Array(nx * ny).fill(null);
+	const tribeAt = (k: number) => {
+		const x = x0 + (k % nx) * WALL_GRID;
+		const y = y0 + Math.floor(k / nx) * WALL_GRID;
+		return lands.find((t) => WALLED_TRIBES.has(t.id) && insideRing(t.pts, x, y))?.id ?? null;
+	};
+	for (let k = 0; k < owner.length; k++) {
+		const i = g.cell[k];
+		if (i < 0) continue;
+		const p = holdings[i].polity;
+		if (p && p !== 'local') owner[k] = p;
+	}
+	/* a steppe people's ground counts only where it meets a kingdom (the Liao, against Xianbei and Khitan) */
+	for (let k = 0; k < owner.length; k++) {
+		if (owner[k]) continue;
+		const ix = k % nx;
+		const near = (ix > 0 && owner[k - 1]) || (ix < nx - 1 && owner[k + 1]) || owner[k - nx] || owner[k + nx];
+		if (near && near !== 'china' && !WALLED_TRIBES.has(near)) {
+			const t = tribeAt(k);
+			if (t) owner[k] = t;
+		}
+	}
+	/* the frontier as edges between grid cells, each facing so the first realm of its pair (by id) is on its left */
+	type Seg = { a: number; b: number; key: string; l: string; r: string };
+	const segs: Seg[] = [];
+	const W = 2 * nx + 2;
+	const corner = (cx: number, cy: number) => cy * W + cx;
+	const edge = (pa: string, pb: string, ka: number, a: number, b: number) => {
+		if (pa === pb) return;
+		if (WALLED_TRIBES.has(pa) && WALLED_TRIBES.has(pb)) return;
+		const first = pa < pb ? pa : pb;
+		const second = first === pa ? pb : pa;
+		/* the segment a→b with cell `ka` (pa's) on one hand: on the sheet y runs down, so a positive cross is the right hand */
+		const ax = (a % W) / 2, ay = Math.floor(a / W) / 2;
+		const bx = (b % W) / 2, by = Math.floor(b / W) / 2;
+		const cx = ka % nx + 0.5, cy = Math.floor(ka / nx) + 0.5;
+		const cross = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+		const paRight = cross > 0;
+		const firstRight = first === pa ? paRight : !paRight;
+		segs.push(firstRight ? { a: b, b: a, key: `${first}|${second}`, l: first, r: second } : { a, b, key: `${first}|${second}`, l: first, r: second });
+	};
+	for (let iy = 0; iy < ny; iy++)
+		for (let ix = 0; ix < nx; ix++) {
+			const k = iy * nx + ix;
+			const p = owner[k];
+			if (!p) continue;
+			/* corners on a doubled lattice: cell (ix, iy) spans 2ix..2ix+2 */
+			if (ix < nx - 1 && owner[k + 1]) edge(p, owner[k + 1]!, k, corner(2 * ix + 2, 2 * iy), corner(2 * ix + 2, 2 * iy + 2));
+			if (iy < ny - 1 && owner[k + nx]) edge(p, owner[k + nx]!, k, corner(2 * ix, 2 * iy + 2), corner(2 * ix + 2, 2 * iy + 2));
+		}
+	/* chain the edges of each frontier end to end */
+	const from = new Map<string, Seg[]>();
+	const into = new Set<string>();
+	for (const sg of segs) {
+		const k = `${sg.key}@${sg.a}`;
+		from.set(k, [...(from.get(k) ?? []), sg]);
+		into.add(`${sg.key}@${sg.b}`);
+	}
+	const used = new Set<Seg>();
+	const out: BorderWall[] = [];
+	const walk = (sg: Seg) => {
+		const chain = [sg.a, sg.b];
+		used.add(sg);
+		for (;;) {
+			const next = from.get(`${sg.key}@${chain[chain.length - 1]}`)?.find((n) => !used.has(n));
+			if (!next) break;
+			used.add(next);
+			chain.push(next.b);
+		}
+		if (chain.length < 4) return;
+		const pts = chain.map((c) => [x0 + ((c % W) / 2 - 0.5) * WALL_GRID, y0 + (Math.floor(c / W) / 2 - 0.5) * WALL_GRID] as Pt);
+		const colour = (p: string) => lands.find((t) => t.id === p)?.color ?? mapColor(p as PolityId, 'near');
+		out.push({ pts: smoothRun(pts), left: colour(sg.l), right: colour(sg.r), key: `${sg.key}#${out.length}`, pair: [sg.l, sg.r] });
+	};
+	/* open runs from their start first, then what is left (closed rings round an enclave) */
+	for (const sg of segs) if (!used.has(sg) && !into.has(`${sg.key}@${sg.a}`)) walk(sg);
+	for (const sg of segs) if (!used.has(sg)) walk(sg);
+	wallsCache.set(settled, out);
+	return out;
+}
+
+/** The grid the frontiers are traced on, in sheet units: fine enough that a river bend still shows. */
+const WALL_GRID = 2;
+let gridCache: { nx: number; ny: number; x0: number; y0: number; cell: Int16Array } | null = null;
+/**
+ * Which site's painted cell covers each grid point (−1: none). The cells are the very shapes the map
+ * paints, bent along ridges and rivers, so a wall traced on them stands exactly on the painted frontier.
+ * Filled once by scanlines; the sites never move, only who holds them.
+ */
+function cellGrid() {
+	if (gridCache) return gridCache;
+	const xs = BORDER_SITES.map((s) => s.x);
+	const ys = BORDER_SITES.map((s) => s.y);
+	const pad = 90;
+	const x0 = Math.floor(Math.min(...xs) - pad);
+	const y0 = Math.floor(Math.min(...ys) - pad);
+	const nx = Math.ceil((Math.max(...xs) + pad - x0) / WALL_GRID) + 1;
+	const ny = Math.ceil((Math.max(...ys) + pad - y0) / WALL_GRID) + 1;
+	const cell = new Int16Array(nx * ny).fill(-1);
+	BORDER_SITES.forEach((site, i) => {
+		if (!site.d) return;
+		const ring = site.d
+			.replace(/^M|Z$/g, '')
+			.split('L')
+			.map((t) => t.split(',').map(Number) as Pt);
+		let lo = Infinity;
+		let hi = -Infinity;
+		for (const [, y] of ring) (lo = Math.min(lo, y)), (hi = Math.max(hi, y));
+		for (let iy = Math.max(0, Math.ceil((lo - y0) / WALL_GRID)); iy <= Math.min(ny - 1, Math.floor((hi - y0) / WALL_GRID)); iy++) {
+			const y = y0 + iy * WALL_GRID;
+			const cut: number[] = [];
+			for (let k = 0; k < ring.length; k++) {
+				const [ax, ay] = ring[k];
+				const [bx, by] = ring[(k + 1) % ring.length];
+				if (ay <= y !== by <= y) cut.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
+			}
+			cut.sort((a, b) => a - b);
+			for (let k = 0; k + 1 < cut.length; k += 2)
+				for (let ix = Math.max(0, Math.ceil((cut[k] - x0) / WALL_GRID)); ix <= Math.min(nx - 1, Math.floor((cut[k + 1] - x0) / WALL_GRID)); ix++) cell[iy * nx + ix] = i;
+		}
+	});
+	gridCache = { nx, ny, x0, y0, cell };
+	return gridCache;
+}
+
+/**
+ * A traced frontier steps from cell to cell; a running mean over a few grid steps, then a pass of corner
+ * cutting, lays it along its course as one smooth wall (Heewon, 2026-12-09: continuous). The ends stay put,
+ * so a wall still meets the coast or the next realm where it did.
+ */
+function smoothRun(pts: Pt[]): Pt[] {
+	const closed = pts.length > 3 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1];
+	const n = pts.length;
+	const R = 3;
+	const avg = pts.map((p, i) => {
+		if (!closed && (i < 1 || i > n - 2)) return p;
+		let sx = 0;
+		let sy = 0;
+		let c = 0;
+		for (let d = -R; d <= R; d++) {
+			let j = i + d;
+			if (closed) j = ((j % (n - 1)) + (n - 1)) % (n - 1);
+			else j = Math.min(n - 1, Math.max(0, j));
+			sx += pts[j][0];
+			sy += pts[j][1];
+			c++;
+		}
+		return [sx / c, sy / c] as Pt;
+	});
+	if (closed) avg[n - 1] = avg[0];
+	return roundCorners(avg);
+}
+
+/** One pass of Chaikin's corner cutting, keeping the two ends where they are. */
+function roundCorners(pts: Pt[]): Pt[] {
+	if (pts.length < 3) return pts;
+	const out: Pt[] = [pts[0]];
+	for (let i = 0; i < pts.length - 1; i++) {
+		const [ax, ay] = pts[i];
+		const [bx, by] = pts[i + 1];
+		if (i > 0) out.push([ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25]);
+		if (i < pts.length - 2) out.push([ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75]);
+	}
+	out.push(pts[pts.length - 1]);
+	return out;
+}
+
 const siteCache = new Map<string, number>();
 
 /** The site whose land covers sheet point (x, y): its nearest site, if within that site's reach; −1 on open ground. */
@@ -2115,6 +2792,8 @@ export interface BorderRealm {
 	color: string;
 	label: string;
 	korean: string;
+	/** the realm's name in the characters of the records (唐, 倭): only China's dynasty and Japan carry one */
+	han?: string;
 	x: number;
 	y: number;
 	size: number;
@@ -2122,6 +2801,8 @@ export interface BorderRealm {
 	minor: boolean;
 	/** one of the Gaya statelets, named under the league's own name */
 	statelet?: boolean;
+	/** a lesser Gaya statelet, not one of the Samguk Yusa's six: named small */
+	lesser?: boolean;
 }
 
 /** Taksun (Changwon) and Golden Gaya (Gimhae) sit a day's walk apart: their names step aside. */
@@ -2129,6 +2810,13 @@ const STATELET_NUDGE: Partial<Record<GayaLeague, Pt>> = { takgisun: [-4, 7], gum
 
 /** A run this small only gets a label when it is the polity's only ground. */
 const MINOR_RUN = 3;
+
+/**
+ * Where a Chinese dynasty's name stands: on the Shandong peninsula, level with Wa's name across the sea
+ * (Heewon, 2026-12-10: "add the tang to the shandong peninsula area so it is roughly on the same level
+ * as wa"). Not on the frontier run's middle, which sits over Manchuria and Goguryeo.
+ */
+const [CHINA_SEAT_X, CHINA_SEAT_Y] = project(121.2, 36.7);
 
 const centre = (sites: number[]) => ({
 	x: sites.reduce((s, i) => s + BORDER_SITES[i].x, 0) / sites.length,
@@ -2201,7 +2889,7 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			polity,
 			color: mapColor(polity),
 			...name,
-			...centre(anchor),
+			...(polity === 'china' ? { x: CHINA_SEAT_X, y: CHINA_SEAT_Y } : centre(anchor)),
 			size: plain.length,
 			minor: plain.length < MINOR_RUN
 		});
@@ -2240,7 +2928,7 @@ export function realmsAt(year: number, holdings: Holding[], detail = true): Bord
 			const g = GAYA_LEAGUES[league];
 			const c = centre(members);
 			const [dx, dy] = STATELET_NUDGE[league] ?? [0, 0];
-			realms.push({ key: `gaya:${league}`, polity: 'gaya', color: g.color, label: g.label, korean: g.korean, x: c.x + dx, y: c.y + dy, size: members.length, minor: true, statelet: true });
+			realms.push({ key: `gaya:${league}`, polity: 'gaya', color: g.color, label: g.label, korean: g.korean, x: c.x + dx, y: c.y + dy, size: members.length, minor: true, statelet: true, lesser: !g.six });
 		}
 	}
 	return realms;

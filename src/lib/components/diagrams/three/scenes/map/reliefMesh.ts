@@ -44,6 +44,12 @@ function lipSink(x: number, y: number, discs: Disc[]): number {
 	return sink;
 }
 
+/**
+ * 1 where a sample is living land, 0 on the sea and in 저승's chasms. The ground shaders sink every
+ * 0 vertex (and the water with it) by the land shelf, so the land stands as a thin slab over the sea.
+ */
+const landShelf = (f: ReliefField, p: number) => (f.m[p] > 0 && !f.abyss?.[p] ? 1 : 0);
+
 /** The field as a height mesh, every `stride`th sample; disc scopes drop quads wholly outside their rim. */
 export function fieldGeometry(f: ReliefField, layout: CosmosLayout, stride = 2): BufferGeometry {
 	const is = steps(f.nx, stride);
@@ -51,6 +57,7 @@ export function fieldGeometry(f: ReliefField, layout: CosmosLayout, stride = 2):
 	const discs = f.inside ? rimDiscs(f, layout) : null;
 	const pos: number[] = [];
 	const uv: number[] = [];
+	const shelf: number[] = [];
 	const keep: boolean[] = [];
 	for (const j of js) {
 		for (const i of is) {
@@ -59,6 +66,7 @@ export function fieldGeometry(f: ReliefField, layout: CosmosLayout, stride = 2):
 			const [wx, wz] = toMapWorld(x, y);
 			pos.push(wx, f.h[j * f.nx + i] - (discs ? lipSink(x, y, discs) : 0), wz);
 			uv.push(i / (f.nx - 1), 1 - j / (f.ny - 1));
+			shelf.push(landShelf(f, j * f.nx + i));
 			keep.push(!discs || discs.some((d) => inDisc(x, y, d, 1.04)));
 		}
 	}
@@ -74,6 +82,7 @@ export function fieldGeometry(f: ReliefField, layout: CosmosLayout, stride = 2):
 	const geo = new BufferGeometry();
 	geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
 	geo.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+	geo.setAttribute('shelf', new Float32BufferAttribute(shelf, 1));
 	geo.setIndex(idx);
 	geo.computeVertexNormals();
 	return geo;
@@ -500,6 +509,7 @@ export function morphGeometry(present: ReliefField, pangaea: ReliefField): Buffe
 	const morphUv: number[] = [];
 	const sheet: number[] = [];
 	const morphSheet: number[] = [];
+	const shelf: number[] = [];
 	const keep: boolean[] = [];
 	for (const j of js) {
 		for (const i of is) {
@@ -514,6 +524,7 @@ export function morphGeometry(present: ReliefField, pangaea: ReliefField): Buffe
 			morphUv.push((gx - present.box.x) / present.box.w, 1 - (gy - present.box.y) / present.box.h);
 			sheet.push(x, y);
 			morphSheet.push(gx, gy);
+			shelf.push(landShelf(present, j * present.nx + i));
 			keep.push(cover.some((d) => inDisc(x, y, d, 1.08)));
 		}
 	}
@@ -535,6 +546,7 @@ export function morphGeometry(present: ReliefField, pangaea: ReliefField): Buffe
 	geo.setAttribute('morphUv', new Float32BufferAttribute(morphUv, 2));
 	geo.setAttribute('sheet', new Float32BufferAttribute(sheet, 2));
 	geo.setAttribute('morphSheet', new Float32BufferAttribute(morphSheet, 2));
+	geo.setAttribute('shelf', new Float32BufferAttribute(shelf, 1));
 	geo.setIndex(idx);
 	geo.computeVertexNormals();
 	const presentNormal = geo.getAttribute('normal').clone();

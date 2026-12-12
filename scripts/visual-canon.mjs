@@ -177,6 +177,7 @@ function placeBlock(id, ctx) {
 	const word = isRoom ? 'ROOM' : 'PLACE';
 	if (!board && !c.dna) throw new Error(`unknown ${word.toLowerCase()} ${id}`);
 	if (board) ctx.refs.add(board);
+	for (const r of c.refs ?? []) ctx.refs.add(r);
 	const name = p ? `${p.name}${p.korean ? ` (${p.korean})` : ''}` : id;
 	const keep = isRoom
 		? `keep this exact interior — posts, floor, furniture, lattice — empty-set architecture, no people`

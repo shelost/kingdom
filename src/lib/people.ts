@@ -8,6 +8,8 @@
 
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
+import { ECONOMY_PROFILES } from '$lib/economyProfiles';
+import { TOMB_PROFILES } from '$lib/tombs';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
 import { SWORDS } from '$lib/swords';
@@ -16,6 +18,8 @@ import { FLOWERS } from '$lib/flowers';
 import { INSTRUMENTS } from '$lib/instruments';
 import { CLOTHING } from '$lib/clothing';
 import { RELICS } from '$lib/relics';
+import { CULTURE } from '$lib/culture';
+import { HALL_MODEL } from '$lib/hallModels';
 import { SAMHAN_CULTURE } from '$lib/samhanCulture';
 import { EVENT_PROFILES } from '$lib/events';
 import { CIVILIZATIONS } from '$lib/civilizations';
@@ -37,6 +41,8 @@ export interface LifeEvent {
 
 /** How a nation is, in the mouths of the chronicle. English for now. */
 export interface NationCharacter {
+	/** The house words, like a Hogwarts house: five or so traits a reader can hold at a glance. */
+	traits?: string[];
 	/** The temper in one breath: love, war, wealth. */
 	temper: string;
 	strengths: string;
@@ -166,6 +172,7 @@ export interface Person {
 	 * `instrument` = instruments the cast plays (gayageum, geomungo, …);
 	 * `clothing` = crowns, caps and helms (Tree Crown, Jougwan, …);
 	 * `relic` = carved posts and kept objects that are not blades or cloth (jangseung, …);
+	 * `culture` = how people lived: hair, dress, arms, rites, customs and the house (Sangtu, Sodo, Gudeul, …);
 	 * `nation` / `relationship` / `place` / `sword` / `event` as named.
 	 * Household idioms are `concept` with `conceptKind: 'idiom'`.
 	 * Map eras are `era`. The great pacts (Love, Blood, Iron, the West) are `alliance`.
@@ -188,6 +195,7 @@ export interface Person {
 		| 'instrument'
 		| 'clothing'
 		| 'relic'
+		| 'culture'
 		| 'event';
 	/**
 	 * Offensive record. `battle` is one clash, `phase` is one of the five fronts,
@@ -253,6 +261,26 @@ export interface Person {
 	ideaFaith?: 'musok' | 'buddhism' | 'daoism' | 'confucianism' | 'christianity' | 'chundo';
 	/** KFA = King for All (Samhan). TGK = The God King / later age. */
 	ideaBook?: 'kfa' | 'tgk';
+	/**
+	 * Culture shelf: hair and body, dress, arms, callings (the warrior, the priest), rites,
+	 * myths, sacred ground, customs, house and table.
+	 */
+	cultureKind?: 'hair' | 'dress' | 'arms' | 'role' | 'rite' | 'myth' | 'site' | 'custom' | 'home';
+	/**
+	 * Culture shelf: where the thing comes from, one people only (Heewon, 2026-12-07: no
+	 * "shared"). Korea = the Samhan kingdoms. The `nature` says where the line is not clean.
+	 * Objects take it from their kingdom when it is unset (`cultureOriginOf` in `wiki.ts`).
+	 */
+	origin?: 'korea' | 'china' | 'japan';
+	/** A finer place inside the origin, the breadcrumb's second step: Korean › Northern. */
+	region?: 'north' | 'south' | 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'tamla';
+	/** A relic-hall piece id: the card shows the real 3D piece, turning on hover (`hallModels.ts`). */
+	model?: string;
+	/**
+	 * Culture shelf: particular pieces of this kind, shown under the entry. `model` is a relic-hall
+	 * piece (drawn in 3D); `id` a wiki profile to open, when the piece has one.
+	 */
+	examples?: { name: string; ko?: string; note: string; model?: string; id?: string }[];
 	/**
 	 * Flower shelf: `revive` = the six that raise the dead;
 	 * `curse` = laugh / weep / fight / flame / rich / kind / ruin;
@@ -575,6 +603,11 @@ export interface Person {
 	owners?: string[];
 	/** Wiki roster heading for `owners` — defaults to “Owners” (animals: “Rider”, “Guided”). */
 	ownersLabel?: string;
+	/**
+	 * Who made it: a guild (`guild-sword`) and/or a maker (`gujincheon`), guild first. Shown as “Made by”
+	 * on the piece, and as “Works” on the maker’s page (`worksOf` in wiki.ts).
+	 */
+	madeBy?: string[];
 	/** Group profiles: split the wiki Members grid into bands by each member’s kingdom. */
 	rosterBy?: 'kingdom';
 	/** Chart layout hint (people nodes that appear on the relationship graph). */
@@ -735,7 +768,8 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'haewonmek', role: 'Brother' },
 			{ id: 'yuhwa', role: 'Consort' },
-			{ id: 'jumong', role: 'Son' }
+			{ id: 'jumong', role: 'Son' },
+			{ id: 'haeburu', role: 'Son' }
 		]
 	},
 	{
@@ -765,6 +799,45 @@ export const PEOPLE: Person[] = [
 			{ id: 'yuhwa', role: 'Daughter' }
 		],
 		aliases: ['Habek', 'Habaek', '하백', '河伯']
+	},
+	{
+		id: 'suhoryong',
+		name: 'Suhoryong',
+		korean: '수호룡',
+		hanja: '守護龍',
+		entity: 'god',
+		godTier: 'IV',
+		gender: 'm',
+		kingdom: 'baekje',
+		wikiName: 'Guardian Dragon of Baekje',
+		title: 'Guardian Dragon of Baekje',
+		realm: { en: 'The White River · the deep pool below Sabi', ko: '백마강 · 사비 아래 깊은 못' },
+		color: '#dfe9ea',
+		tagline: 'He keeps the White River. He does not keep the king.',
+		quote: 'I keep the water. Somebody older keeps the keeper.',
+		nature:
+			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. Korean: 하오체, low and unhurried.',
+		voice:
+			'Deep, slow, formal, unhurried. Short sentences with long silences between them. He asks questions the way a ferryman names a fare. He is never cruel and never kind on purpose. Korean: 하오체.',
+		arc: 'The guardian dragon of Baekje. Kings drop gold in his river for luck; he lies round it. In the seventh century a boy with no name dives the White River for five days to bring a gilt-bronze incense burner back to a clan that despises him, and in the deepest dive the dragon takes him in his coil and asks one question: whose is it? The boy answers with the plain truth, and the dragon lets him go. Twenty years on, when Silla and the Tang come up the river, the dragon holds the water for Baekje to the end. The tale told at Buyeo is that a Tang general baited a white horse on the rock and hooked him out of the pool, and the river never again answered to Sabi.',
+		events: [
+			{ year: 632, label: 'Takes the drowning Gyebek into his coil at the bottom of the White River, asks whose the burner is, and lets him rise.' },
+			{ year: 660, label: 'Legend: hooked out of the pool at Buyeo by a Tang general baiting a white horse; Sabi falls within days.' }
+		],
+		aliases: [
+			'Suhoryong',
+			'Suhyoryong',
+			'수호룡',
+			'守護龍',
+			'Guardian Dragon of Baekje',
+			'the Guardian Dragon',
+			'the White River dragon',
+			'White River dragon',
+			'Baekma River dragon',
+			'백마강 용',
+			'백제의 수호룡',
+			'the dragon'
+		]
 	},
 	{
 		id: 'hwanin',
@@ -1162,6 +1235,10 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'suro',
+		family: [
+			{ id: 'heohwangok', role: 'Wife' },
+			{ id: 'muryuk', role: 'Descendant' }
+		],
 		gender: 'm',
 		avatar: '/ch_suro.png',
 		name: 'King Suro',
@@ -1210,6 +1287,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'heohwangok',
+		family: [{ id: 'suro', role: 'Husband' }],
 		avatar: '/ch_heo.png',
 		name: 'Queen Hu',
 		korean: '허황옥',
@@ -1237,6 +1315,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'hwanung',
+		family: [{ id: 'ungnyeo', role: 'Wife' }, { id: 'dangun', role: 'Son' }],
 		avatar: '/ch_hwanung.png',
 		name: 'Hwanung',
 		korean: '환웅',
@@ -1261,6 +1340,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'ungnyeo',
+		family: [{ id: 'hwanung', role: 'Husband' }, { id: 'dangun', role: 'Son' }],
 		avatar: '/ch_ungnyeo.png',
 		name: 'Ungnyeo',
 		korean: '웅녀',
@@ -1508,7 +1588,7 @@ export const PEOPLE: Person[] = [
 			{ title: 'Eastern Commander', korean: '대가', hanja: '大加', org: 'highsummit', from: 634, to: 642, note: 'Crow tribe’s eastern 부 — in his father Yeon Tejo’s name until 642' },
 			{ title: 'Supreme Commander', korean: '대막리지', hanja: '大莫離支', org: 'highsummit', from: 642 }
 		],
-		family: [{ id: 'yeontaejo', role: 'Father' }],
+		family: [{ id: 'yeontaejo', role: 'Father' }, { id: 'namseng', role: 'Son' }],
 		stages: [
 			{
 				id: 'commander',
@@ -1647,7 +1727,7 @@ export const PEOPLE: Person[] = [
 		title: 'King Euija, 31st Eraha of Baekje',
 		epithet: 'The 31st',
 		kingdom: 'baekje',
-		born: 600,
+		born: 602,
 		bornInvented: true,
 		died: 660,
 		bornApprox: true,
@@ -1693,15 +1773,15 @@ export const PEOPLE: Person[] = [
 			en: 'No.',
 			ko: '없다.'
 		},
-		nature: 'Palace-bred realpolitik: cynical, calculating, and liberal with appetite — a prince who learned early that people are clay shaped by their rooms. Silla blood through Princess Sunhwa kept him waiting until forty while Queen Satek’s younger Gyogi walked the Assembly with Kimi at his ear; he drank through the wait and told himself he did not care, until a nameless boy at the river showed him what resolve looks like without a sleeve. He openly mocks gods and spirits as cheap civil servants — stories designed to keep the people obedient — and laughs in Gesomun’s face for still believing Jumong’s sun-god descent. He keeps a court shaman on retainer anyway: not for belief, but for theatre. His soft spot is Gyebek — whom he sees as unstained by politics — and he teaches Gyebek and Gesomun the dirty grammar of courts. Most calculating of the three kings; the most openly sensual of the leads.',
+		nature: 'Palace-bred realpolitik: cynical, calculating, and liberal with appetite — a prince who learned early that people are clay shaped by their rooms. Silla blood through Princess Sunhwa kept him waiting until thirty while Queen Satek’s younger Gyogi walked the Assembly with Kimi at his ear; he drank through the wait and told himself he did not care, until a nameless boy at the river showed him what resolve looks like without a sleeve. He openly mocks gods and spirits as cheap civil servants — stories designed to keep the people obedient — and laughs in Gesomun’s face for still believing Jumong’s sun-god descent. He keeps a court shaman on retainer anyway: not for belief, but for theatre. His soft spot is Gyebek — whom he sees as unstained by politics — and he teaches Gyebek and Gesomun the dirty grammar of courts. Most calculating of the three kings; the most openly sensual of the leads.',
 		voice:
 			'Confident, extraverted, royal. Euija talks to the whole hall even when he is answering one man. He laughs at his own jokes first, praises and threatens in the same breath, and ends on a short order that nobody takes for a joke. He never hedges, apologises or explains himself twice. His humour is royal and earthy: proverbs, farmyard idioms, nicknames, toasts (“Why use an ox-cleaver to kill a chicken?”). When he teaches he makes a show of it, with a question (“Do you know what a country is?”), one bold answer and a grin (“Let us make an interesting one!”), and he does that once a scene at most. Bored, he cuts people off; drunk, he gets louder and sloppier. Korean: royal 반말 to his court and his generals (-느냐, -거라; 과인 on state occasions), a ringing 하오체 to the people and to foreign rulers until he decides they are beneath him. English prefers a Greek-rooted word when English has a pair (drama, crisis, harmony, method, monarch, chorus). His jokes stay farmyard. When he quotes, it is a Buddhist scripture or the Spring and Autumn, never a Tang edict and never Jumong’s myth as belief.',
 		personality: ['confident', 'extraverted', 'royal', 'story-weaver', 'openly sensual', 'mocks gods as props', 'soft spot for Gyebek'],
 		arc: 'Palace-raised into cynicism, Euija learns early that a kingdom is a story its people agree on — and that gods are props for obedience. He is the most calculating of the age: he teaches Gyebek and Gesomun how courts actually work, laughs when Gesomun cites Jumong’s sun-god blood as fact, keeps a soft spot for Gyebek as the one man unstained by the game, and indulges appetite the way only a prince who never had to wait can. Where Chunchu’s page keeps one heir in focus and Yeon leaves three, Euija breeds fifty-odd sons and five who matter — Yung, Tae, Hyo, Prince Yun, Pung — each already half-claimed by a mother’s clan. He takes Daeya, humiliates Silla, purges the Great Clans, seats forty-odd of his own sons — fifty-plus in the house by the wine years — then the story eats him. Of that swarm the chronicle keeps five: Yung, Tae, Hyo, Prince Yun (Buyeo Yun — not Yeon Gesomun), and Pung. The rest are Assembly furniture. With no rivals left he seals the palace — the clans having already shipped his truth-teller to Tamla while he mourned — starves the other, and dies in Chang’an screaming Chunchu’s name.',
 		blade: 'Ring-pommel treasure sword (보검) — gold on the pommel; worn for ceremony more than blood.',
 		events: [
-			{ year: 640, label: 'Named crown prince at forty — after years of Satek favour for his younger half-brother Gyogi.' },
-			{ year: 640, label: 'Wins from Mu the right to name any royal condolence embassy to Yamato; writes Gyogi and Kimi on the list early.' },
+			{ year: 632, label: 'Named crown prince at thirty — ten years after the seal should have come, and after years of Satek favour for his younger half-brother Gyogi.' },
+			{ year: 632, label: 'Wins from Mu the right to name any royal condolence embassy to Yamato; writes Gyogi and Kimi on the list early.' },
 			{ year: 640, label: 'Slips out of the palace and names a nameless boy Gyebek.' },
 			{ year: 641, label: 'King Mu dies. Euija takes the throne vowing to finish his war.' },
 			{ year: 642, label: 'After Queen Satek’s death, sends Gyogi, Kimi, and forty as a “condolence embassy” via the islands — exile under silk banners.' },
@@ -1721,7 +1801,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'gyebek', role: 'Sworn' }
 		],
 		career: [
-			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'nation-baekje', from: 640, to: 641 },
+			{ title: 'Crown Prince', korean: '태자', hanja: '太子', org: 'nation-baekje', from: 632, to: 641 },
 			{ title: 'King', korean: '어라하', org: 'nation-baekje', from: 641, note: '31st Eraha' }
 		],
 		aliases: [
@@ -1757,9 +1837,9 @@ export const PEOPLE: Person[] = [
 			'Quiet certainty. He never raises his voice because the room already leans his way. Short sentences; a smile that is not warm. Korean: soft 하오체 to Euija that sounds like a correction, 반말 to Kimi.',
 		nature:
 			'Younger, Satek-blooded, and sure of the chair. He does not hate Euija — he treats him as a temporary inconvenience the houses will correct. The smile is the weapon.',
-		arc: 'While Euija waits past forty for a title that should have come at twenty, Gyogi walks the Assembly with Queen Satek’s sleeve and Kimi at his ear. The Nihon Shoki remembers what happens when Euija finally sits: Gyogi, four women of the queen’s sleeve, Naejwapyŏng Kimi, and about forty prominent men are expelled to the islands and go to Japan.',
+		arc: 'While Euija waits for a title that should have come at twenty, Gyogi walks the Assembly with Queen Satek’s sleeve and Kimi at his ear. The Nihon Shoki remembers what happens when Euija finally sits: Gyogi, four women of the queen’s sleeve, Naejwapyŏng Kimi, and about forty prominent men are expelled to the islands and go to Japan.',
 		events: [
-			{ year: 640, label: 'The Satek favourite for the succession while Euija waits for the crown-prince seal.' },
+			{ year: 632, label: 'The Satek favourite for the succession while Euija waits for the crown-prince seal.' },
 			{ year: 642, label: 'Exiled with Kimi and forty nobles after Euija takes the throne; reaches Japan.' }
 		],
 		family: [
@@ -2279,8 +2359,7 @@ export const PEOPLE: Person[] = [
 			'The traditional male lead, the younger one: earnest, plainspoken, brave before he is wise, stubbornly kind. As a boy he blurts out what he wants (“When I’m king everyone has to listen to me”); as a young man he is clumsy with Jahee and straight with everyone else; as king he gives short, clear orders and keeps his promises out loud. He asks honest questions (“Father. How do you know all of this?”) and says what he means without dressing it up. He is the one person in the chronicle who means exactly what he says, so no clever epigrams and no fox talk. Korean: 존댓말 to his father and his elders, 하오체 as king even to his uncle, gentle 반말 with Jahee once they are close.',
 		personality: ['traditional male lead', 'earnest', 'plainspoken', 'stubbornly kind', 'harbour-hearted', 'heir who finishes the sentence'],
 		arc: 'Chunchu’s story keeps one heir in focus — Bupmin — while brother Inmun stays mostly offstage in the West. As a boy he takes the words “a king for all” into his own mouth. He watches Gotaso not come home. Under Marshal Yushin he joins the Hwarang — horse, bow, the Five Precepts — then volunteers for a Gyebek-style countryside season as junior Pajinchan (Councillor of Ocean Trade) under Kim Sunpum, where he meets Jahee over a wet ledger. The courtship is the ridge. He walks her up to the Yearning Stone of Chisul and tells her, flirtatiously, about the wife who looked toward Wa until she was the rock. Jahee lets him finish. Then she tells him which column is wrong. He grows up in Chunchu’s shadow and Munhee’s packing lists. He inherits a half-won war and an alliance that wants the peninsula as furniture. He commands, waits, and finally expels the West — the road his father cleared as far as Baekje, walked to the end of Samhan on his own feet, with Jahee as queen and partner, not ornament.',
-		blade: 'Ring-pommel sea-dragon sword — forged for a king who asked to become a dragon in the strait.',
-		swordImage: '/sword_dragon.png',
+		blade: 'Silla three-ring sword — three rings joined as a clover at the butt, a silver grip punched into scales.',
 		stages: [
 			{
 				id: 'child',
@@ -2365,6 +2444,155 @@ export const PEOPLE: Person[] = [
 			{ id: 'sinmun', role: 'Son' },
 			{ id: 'wonhyo', role: 'Teacher' }
 		]
+	},
+	{
+		id: 'gujincheon',
+		avatar: '/ch_gujincheon.png',
+		gender: 'm',
+		name: 'Gu Jincheon',
+		korean: '구진천',
+		hanja: '仇珍川',
+		kingdom: 'silla',
+		title: 'Crossbow master (노사) of Silla, of the eighth rank (사찬)',
+		epithet: 'The Crossbow Master',
+		tagline: 'He built the crossbow that shoots a thousand paces. For the Tang emperor he built one that shot thirty.',
+		quote: 'Perhaps the wood took damp, crossing the sea.',
+		nature: 'The record gives a rank, a trade and one exchange with an emperor; the rest is the chronicle’s. He is Silla’s Q: the man in the back room who makes and invents every weapon the heroes carry, and who has no patience with any of them, except one. Chunchu is his friend, from before either of them mattered, and the royal house trusts him as it trusts few True Bones. Fussy about wood, glue, sinew, the season of the year a bow is cut; deaf to rank; delighted by a mechanism and bored by a battle. He talks to generals the way a craftsman talks to a man holding his work wrong. He is also braver than most of them. In Chang’an, with the emperor’s punishment in the room, he lies straight-faced about the weather.',
+		voice: 'Dry, precise, impatient: short answers, a craftsman’s nouns, the occasional pained sigh at someone touching the lock. Korean: plain 하오체 to his betters, 반말 to the wood.',
+		arc: 'Record (Samguk Sagi 6, King Munmu, year 9): in the winter of 669 a Tang envoy brings an order and takes Gu Jincheon, crossbow master, of the rank of sachan, back with him. The emperor has him make a wooden crossbow, and it shoots thirty paces. In Silla, the emperor says, your crossbows shoot a thousand. Why thirty? The wood is poor, says Gu; Silla wood would do it. Silla sends wood with the official Bokhan. The new crossbow shoots sixty paces. Gu says he does not know why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and to the end Gu does not show him all he can do. What became of him is not written.\n\nThe chronicle’s: before the alliance turns, he is the workshop behind the Silla army, the one Yushin and Munmu go to when they need something no one has made. A trusted friend of Chunchu and the royal house, he makes and invents all their weapons: the burning kite Yushin flies in 647, the bronze lock Chunchu asks him for in 661, the Thousand-Pace Crossbow. Where Baekje has royal guilds of hundreds, Silla has one man with a hammer and a mask over half his face. He sees the turn coming before the generals do. The Thousand-Pace Crossbow is the secret Silla keeps from its ally, and he is the secret’s keeper.',
+		events: [
+			{ year: 647, where: 'Surabol', label: 'Builds Yushin the burning kite that brings the star back up over Wolseong (the chronicle’s).' },
+			{ year: 661, where: 'Surabol', label: 'Chunchu asks him for a bow the West cannot copy. The Thousand-Pace Crossbow (the chronicle’s).' },
+			{ year: 669, where: 'Surabol, then Chang’an', label: 'Sent to the Tang court at the emperor’s order. His crossbow shoots thirty paces.' },
+			{ year: 669, where: 'Chang’an', label: 'With Silla wood, sixty. He blames the sea air, is threatened, and keeps the secret.' }
+		],
+		aliases: ['Gu Jincheon', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
+	},
+	{
+		id: 'gwangmo',
+		gender: 'm',
+		name: 'Gwangmo',
+		korean: '광모',
+		hanja: '光毛',
+		kingdom: 'baekje',
+		born: 598,
+		bornApprox: true,
+		bornInvented: true,
+		died: 660,
+		diedInvented: true,
+		title: 'Guildmaster of the Sword Guild (도부 공장)',
+		epithet: 'The Hundred Folds',
+		orgs: ['royalguilds', 'guild-sword'],
+		tagline: 'He folds the iron a hundred times, and he has never once been thanked by a clan.',
+		nature: 'Invention, all of him. A commoner raised by the crown, so he owes the Eight Clans nothing and lets them know it. Slow, enormous, burnt up both forearms, gentle with apprentices and rude to ministers. He thinks a sword is a sentence that has to be true at both ends. He likes Gyebek, who also owes the clans nothing.',
+		voice: 'Slow and plain. Few words, heavy ones; talks about iron as if it were alive and about nobles as if they were weather. Korean: 하게체 to the young and to soldiers, a stiff 하오체 to the clans, 하십시오체 only to the king.',
+		arc: 'Invention: master of Baekje’s Sword Guild in the reign of Euija, in the line of the smiths who made the Seven-Branched Sword. He keeps the old dragon-and-phoenix sword of the kings in repair, and before Hwangsan in 660 he re-hilts it for Gyebek. When Sabi falls he is not found.',
+		events: [
+			{ year: 650, where: 'Sabi, the forges under Busosan', label: 'Master of the Sword Guild.' },
+			{ year: 660, where: 'Sabi', label: 'Re-hilts the Phoenix blade for Gyebek before Hwangsan.' }
+		],
+		aliases: ['Gwangmo', '광모', '光毛', 'the swordsmith', 'master of the Sword Guild']
+	},
+	{
+		id: 'baekyeonsu',
+		gender: 'm',
+		name: 'Baek Yeonsu',
+		korean: '백연수',
+		hanja: '白延須',
+		kingdom: 'baekje',
+		born: 605,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Founders (노반 공장)',
+		orgs: ['royalguilds', 'guild-founders'],
+		family: [{ id: 'baekmaesun', role: 'Grandfather' }],
+		tagline: 'Grandson of the man who crowned Japan’s first pagoda. He cast a mountain in one pour.',
+		nature: 'Invention. Fastidious, devout, a little vain. He thinks the incense burner is the best thing anyone in the world has made, and he may be right.',
+		arc: 'Invention: grandson of Baek Maesun (record, 588) and master of the Founders under Euija. The chronicle gives him the incense burner. In 660, with Sabi burning, he sinks it in the mud of his own workshop tank, where it waits thirteen hundred years.',
+		events: [{ year: 660, where: 'Neungsan-ri, the founders’ tank', label: 'Buries the incense burner in the mud so Tang will not take it.' }],
+		aliases: ['Baek Yeonsu', '백연수', '白延須', 'master founder']
+	},
+	{
+		id: 'baekmaesun',
+		gender: 'm',
+		name: 'Baek Maesun',
+		korean: '백매순',
+		hanja: '白昧淳',
+		kingdom: 'baekje',
+		title: 'Master of pagoda finials (노반박사), of the rank jangdeok',
+		orgs: ['royalguilds', 'guild-founders'],
+		tagline: 'Sent to Yamato in 588 to put the crown on its first pagoda.',
+		arc: 'Record: the Nihon Shoki names the jangdeok Baek Maesun (將德 白昧淳), master of pagoda finials (鑪盤博士), among the Baekje craftsmen sent to Yamato in 588 to build Asuka-dera (Hōkō-ji). Invention: grandfather of Baek Yeonsu.',
+		events: [{ year: 588, where: 'Yamato', label: 'Sent with the temple-builders to raise Asuka-dera.' }],
+		aliases: ['Baek Maesun', '백매순', '白昧淳']
+	},
+	{
+		id: 'manamun',
+		gender: 'm',
+		name: 'Manamun',
+		korean: '마나문',
+		hanja: '麻奈文',
+		kingdom: 'baekje',
+		born: 610,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Tile Masters (와박사 공장)',
+		orgs: ['royalguilds', 'guild-tile'],
+		tagline: 'He fires mountains, dragons and pines into squares of grey clay, and walks on them.',
+		nature: 'Invention. Quiet, funny, a gambler. He draws on everything, including other people’s letters.',
+		arc: 'Invention: heir of the tile master Manamunno (record, 588) and master of the Tile Masters under Euija. The chronicle gives him the patterned bricks of Oe-ri, the landscape and the coiled dragon.',
+		events: [{ year: 650, where: 'Sabi', label: 'Fires the landscape bricks and the coiled-dragon bricks.' }],
+		aliases: ['Manamun', '마나문', '麻奈文', 'the tile master']
+	},
+	{
+		id: 'abiji',
+		gender: 'm',
+		name: 'Abiji',
+		korean: '아비지',
+		hanja: '阿非知',
+		kingdom: 'baekje',
+		title: 'Guildmaster of the Builders (사공부 공장)',
+		orgs: ['royalguilds', 'guild-builders'],
+		tagline: 'Silla asked Baekje for a pagoda. He built it nine storeys high, and dreamed it would fall.',
+		nature: 'The record gives a name, a commission and a dream; the rest is the chronicle’s. A builder who works for whoever pays and grieves for whoever loses.',
+		arc: 'Record (Samguk Yusa 3, Hwangnyongsa nine-storey pagoda): Silla, on the advice of Jajang, asked Baekje for a master builder, and Abiji came with two hundred workmen. The day the main pillar went up he dreamed his own country was falling, and stopped work; an old monk and a giant came out of the hall and raised the pillar, and he finished it. It stood from 645 until the Mongols burned it in 1238. Invention: master of the Builders’ Guild.',
+		events: [{ year: 645, where: 'Hwangnyong Temple, Surabol', label: 'Finishes the nine-storey wooden pagoda for Silla.' }],
+		aliases: ['Abiji', '아비지', '阿非知', 'Abiji of Baekje']
+	},
+	{
+		id: 'mojin',
+		gender: 'f',
+		name: 'Mojin',
+		korean: '모진',
+		hanja: '毛津',
+		kingdom: 'baekje',
+		born: 612,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmistress of the Silk Guild (주부 공장)',
+		orgs: ['royalguilds', 'guild-silk'],
+		tagline: 'She decides what colour power is, and charges for it.',
+		nature: 'Invention. Elegant, merciless about a seam, the only guildmaster who dines with clan ladies, and the one who knows every family’s debts from what they order.',
+		arc: 'Invention: the mistresses of the Silk Guild take the name Mojin after the seamstress Jinmojin, sent to Yamato in 403 (record). This Mojin dresses Euija’s forty-one new princes in purple for the Assembly of 655, in one season.',
+		events: [{ year: 655, where: 'Sabi', label: 'Dresses forty-one princes in purple in one season.' }],
+		aliases: ['Mojin', '모진', '毛津', 'the silk mistress']
+	},
+	{
+		id: 'insa',
+		gender: 'm',
+		name: 'Insa',
+		korean: '인사',
+		hanja: '因斯',
+		kingdom: 'baekje',
+		born: 615,
+		bornApprox: true,
+		bornInvented: true,
+		title: 'Guildmaster of the Painters (화부 공장)',
+		orgs: ['royalguilds', 'guild-painters'],
+		tagline: 'The gods of Yamato have his family’s faces.',
+		nature: 'Invention. Dreamy and exact. Paints gods from the dancers of Sabi and will not say which.',
+		arc: 'Invention: descended from the painter Insaraa, sent to Yamato in 463 (record), and master of the Painters under Euija.',
+		aliases: ['Insa', '인사', '因斯', 'the painter']
 	},
 	{
 		id: 'jayi',
@@ -3606,7 +3834,7 @@ export const PEOPLE: Person[] = [
 		clans: ['clan-buyeo'],
 		clanBy: { 'clan-buyeo': 'marriage' },
 		title: 'Queen consort — Gyogi’s mother',
-		tagline: 'Gyogi’s mother — the true Baekje sleeve that kept Euija waiting until forty.',
+		tagline: 'Gyogi’s mother — the true Baekje sleeve that kept Euija waiting until thirty.',
 		quote: "Mourning can still be a faction.",
 		voice:
 			'Cold silk. Short sentences that end the room. She does not raise her voice; the houses lean in. Korean: royal 하오체 that sounds like a sealed gate; 반말 only to Gyogi.',
@@ -3929,6 +4157,12 @@ export const PEOPLE: Person[] = [
 				avatar: '/ch_sosuno_queen.png'
 			}
 		],
+		family: [
+			{ id: 'utae', role: 'First husband' },
+			{ id: 'jumong', role: 'Husband' },
+			{ id: 'biryu', role: 'Son' },
+			{ id: 'onjo', role: 'Son' }
+		],
 		aliases: ['Sosuno', 'Queen Sosuno', '소서노왕비']
 	},
 	{
@@ -4024,6 +4258,40 @@ export const PEOPLE: Person[] = [
 		aliases: ['Wihwa', '위화', 'Wihye', '위혜']
 	},
 	{
+		id: 'haeburu',
+		gender: 'm',
+		name: 'Hae Buru',
+		korean: '해부루',
+		hanja: '解夫婁',
+		kingdom: 'buyeo',
+		title: 'King of Buyeo · Haemosu’s other son',
+		tagline: 'Prayed at the mountain streams for an heir, and found a golden child under a weeping rock.',
+		arc: 'RECORD (Samguk Sagi 13, Samguk Yusa 1): the king of Buyeo who moves his court east to Gaseopwon, prays for a son, and on the road finds a child shaped like a golden frog under a rock that weeps; he calls him Geumwa and names him heir. INVENTION: the chronicle makes him a son of Haemosu, the sun’s other son beside Jumong, so that Buyeo’s kings and Goguryeo’s share one father. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haemosu', role: 'Father' },
+			{ id: 'geumwa', role: 'Son' },
+			{ id: 'utae', role: 'Grandson' }
+		],
+		aliases: ['Haeburu', 'Hae Buru', '해부루', '解夫婁', 'Haebuyeo', '해부여']
+	},
+	{
+		id: 'utae',
+		gender: 'm',
+		name: 'Utae',
+		korean: '우태',
+		hanja: '優台',
+		kingdom: 'baekje',
+		title: 'Sosuno’s first husband',
+		tagline: 'Sosuno’s first husband and Biryu’s father: Hae Buru’s grandson, by parents no record names.',
+		arc: 'RECORD (Samguk Sagi 23, Baekje): Biryu’s father is Utae, a grandson of King Haeburu of North Buyeo; his mother is Sosuno, Yeon Tabal’s daughter of Jolbon. He dies young, and Sosuno later marries Jumong. INVENTION: his own parents, and everything of his life. Placeholder entry: no portrait or dress yet.',
+		family: [
+			{ id: 'haeburu', role: 'Grandfather' },
+			{ id: 'sosuno', role: 'First wife' },
+			{ id: 'biryu', role: 'Son' }
+		],
+		aliases: ['Utae', '우태', '優台']
+	},
+	{
 		id: 'geumwa',
 		gender: 'm',
 		avatar: '/ch_geumwa.png',
@@ -4036,6 +4304,7 @@ export const PEOPLE: Person[] = [
 		nature:
 			'Warm laconic host-king. Short lines that still sound spoken — dry humor, no court lecture. Offers a room before he offers a category. Korean: gentle 하게체.',
 		family: [
+			{ id: 'haeburu', role: 'Father' },
 			{ id: 'daeso', role: 'Son' },
 			{ id: 'galsa', role: 'Son' },
 			{ id: 'jumong', role: 'Foster son' }
@@ -4764,7 +5033,6 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Jwapyung', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 641, to: 656 }
 		],
-		blade: 'Baekje court 환두대도 — hollow ring worn smooth on a posting road.',
 		aliases: ['Heungsu', '흥수', '興首']
 	},
 	{
@@ -5050,13 +5318,13 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'chusuiliang',
 		gender: 'm',
-		name: 'Chu Suiliang',
+		name: 'The Historian',
 		korean: '저수량',
 		hanja: '褚遂良',
 		kingdom: 'tang',
 		born: 596,
 		died: 658,
-		tagline: 'The court diarist at the foot of Wei Zheng’s deathbed, writing down everything the emperor says.',
+		tagline: 'The Historian: the court diarist at the foot of the Minister’s deathbed, writing down everything the emperor says. (Real name Chu Suiliang, 褚遂良.)',
 		voice:
 			'Deadpan archivist. He answers a dangerous question with a precise, useless fact (“The third was a fine day. The fifth was finer.”) and never says the forbidden thing, only the date beside it. Dry court euphemism is his wit: things are “harmonized”, never rewritten. Short sentences, no exclamations. Korean: courteous 합쇼체 and 해요체 to a foreign prince, hanja-rich and very calm.',
 		career: [
@@ -5353,6 +5621,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'saimei',
+		family: [{ id: 'tenji', role: 'Son' }, { id: 'kotoku', role: 'Younger brother' }],
 		avatar: '/ch_saimei.png',
 		name: 'The Eastern Empress',
 		korean: '사이메이 천황',
@@ -5453,6 +5722,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'tenji',
+		family: [{ id: 'saimei', role: 'Mother' }, { id: 'kotoku', role: 'Uncle' }],
 		gender: 'm',
 		avatar: '/ch_tenji_prince.png',
 		name: 'The Eastern Prince',
@@ -5718,8 +5988,11 @@ export const PEOPLE: Person[] = [
 		title: 'Son of Crown Prince Yung',
 		tagline: 'Looked at the size of the Western camp and climbed down the wall on a rope.',
 		quote: 'A king who runs leaves an uncle behind.',
-		arc: 'Yung’s son, left in Sabi when Euija runs for Bear Fortress. When his uncle Tae declares himself king the next morning, Munsa does the arithmetic: a king who runs leaves behind an uncle who will kill whoever opened the gate. He climbs down the wall on a rope with his household, and half the city follows him down it. He fights for no one afterwards.',
-		events: [{ year: 660, label: 'Climbs down the wall of Sabi and goes over to the West.' }],
+		arc: 'Yung’s son, left in Sabi when Euija runs for Bear Fortress. When his uncle Tae declares himself king the next morning, Munsa does the arithmetic: a king who runs leaves behind an uncle who will kill whoever opened the gate. He climbs down the wall on a rope with his household, and half the city follows him down it. He fights for no one afterwards. Invention: the Red Fowl takes him to the White River, and he watches the river’s keeper hauled out dead on the gravel. He changed sides with a clear head, and he is sorry about the dragon.',
+		events: [
+			{ year: 660, label: 'Climbs down the wall of Sabi and goes over to the West.' },
+			{ year: 660, label: 'Stands beside the Red Fowl when the fish-dragon of the White River is landed, and mourns it.' }
+		],
 		aliases: ['Munsa', 'Buyeo Munsa']
 	},
 	{
@@ -6239,11 +6512,11 @@ export const PEOPLE: Person[] = [
 		quote: "A princess can still be a rumor.",
 		voice:
 			'Eldest, already halfway out the door. Teases without raising her voice. Korean: 반말 to her sisters, 해요체 to her father that sounds like she has already left.',
-		arc: 'Daughter of Jinpyung; the Samguk yusa remembers her as the princess Sudong’s song fetched across the river. In this chronicle she is Euija’s mother — Silla blood on a Baekje prince — and that is why the eight houses prefer Queen Satek’s younger son Gyogi, and why Euija waits until forty for a title that should have been his at twenty.',
+		arc: 'Daughter of Jinpyung; the Samguk yusa remembers her as the princess Sudong’s song fetched across the river. In this chronicle she is Euija’s mother — Silla blood on a Baekje prince — and that is why the eight houses prefer Queen Satek’s younger son Gyogi, and why Euija waits until thirty for a title that should have been his at twenty.',
 		events: [
 			{ year: 600, label: 'Legend: Sudong’s song reaches her at the well.' },
-			{ year: 600, label: 'Bears Euija — the Silla-blooded heir the Satek sleeve will not prefer.' },
-			{ year: 602, label: 'Marries King Mu of Baekje in the chronicle’s telling.' }
+			{ year: 601, label: 'Marries King Mu of Baekje in the chronicle’s telling.' },
+			{ year: 602, label: 'Bears Euija — the Silla-blooded heir the Satek sleeve will not prefer.' }
 		],
 		family: [
 			{ id: 'jinpyung', role: 'Father' },
@@ -6343,7 +6616,9 @@ export const PEOPLE: Person[] = [
 			{ id: 'galsa', role: 'Stepbrother' },
 			{ id: 'ladyye', role: 'Wife' },
 			{ id: 'yuri', role: 'Son' },
-			{ id: 'sosuno', role: 'Wife' }
+			{ id: 'sosuno', role: 'Wife' },
+			{ id: 'gwanggaeto', role: 'Descendant' },
+			{ id: 'yeongnyu', role: 'Descendant' }
 		],
 		stages: [
 			{
@@ -6392,7 +6667,9 @@ export const PEOPLE: Person[] = [
 		family: [
 			{ id: 'jumong', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
-			{ id: 'biryu', role: 'Elder brother (maternal)' }
+			{ id: 'biryu', role: 'Elder brother (maternal)' },
+			{ id: 'kingmu', role: 'Descendant' },
+			{ id: 'gyeonggeunchogo', role: 'Descendant' }
 		],
 		aliases: ['Onjo', 'Go Onjo', '고 온조', 'Buyeo Onjo', '부여 온조']
 	},
@@ -6408,6 +6685,7 @@ export const PEOPLE: Person[] = [
 		quote: "Wrong shores still make kingdoms.",
 		nature: 'Packs first. Hates speeches. If someone cries he leaves faster. Salt later. Sosuno’s boy from before Jumong — Onjo’s elder by the yard’s count, not by Jumong’s blood.',
 		family: [
+			{ id: 'utae', role: 'Father' },
 			{ id: 'sosuno', role: 'Mother' },
 			{ id: 'onjo', role: 'Younger brother (maternal)' }
 		],
@@ -6561,6 +6839,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'hyukgose',
+		family: [{ id: 'alyoung', role: 'Wife' }],
 		gender: 'm',
 		avatar: '/ch_hyukgose.png',
 		stages: [
@@ -6594,6 +6873,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'alyoung',
+		family: [{ id: 'hyukgose', role: 'Husband' }],
 		gender: 'f',
 		avatar: '/ch_alyoung.png',
 		name: 'Lady Alyoung',
@@ -6621,6 +6901,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'dangun',
+		family: [{ id: 'hwanung', role: 'Father' }, { id: 'ungnyeo', role: 'Mother' }],
 		avatar: '/ch_dangun.png',
 		name: 'Dangun',
 		korean: '단군',
@@ -7436,6 +7717,7 @@ export const PEOPLE: Person[] = [
 		hanja: '廣開土王',
 		epithet: 'The Conqueror',
 		kingdom: 'goguryeo',
+		family: [{ id: 'jumong', role: 'Ancestor' }],
 		born: 374,
 		died: 413,
 		tagline: 'Sixty-four fortresses, and a stele to list them.',
@@ -7471,6 +7753,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'kotoku',
+		family: [{ id: 'saimei', role: 'Elder sister' }, { id: 'tenji', role: 'Nephew' }],
 		gender: 'm',
 		avatar: '/ch_kotoku.png',
 		name: 'King Kōtoku',
@@ -7883,10 +8166,11 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Extremely direct, simple, minimal words, and somewhat autistic in the way he listens. Gyebek answers exactly the question asked and stops: a number, a yes, a name, one short sentence. He takes words literally, misses or ignores flattery, hints and irony, and says plainly when he cannot follow (“I have never learned to read a face.”). He asks only for facts (“How many days.”) and would rather repeat the same words than find nicer ones. No metaphors, jokes, rhetorical questions or speeches. Feeling arrives late and flat, as a plain statement, and silence is a valid reply. Korean: plain 합쇼체 upward (예. 아닙니다. 며칠입니까.), short 하오체 to equals and enemies, no slang and no flourishes. English stays that short. If a borrowed word is unavoidable it is Greek-rooted, and it does not buy him a second sentence. The only books he will quote are a sutra or the Spring and Autumn, one line, then he stops. He does not quote Tang.',
 		personality: ['extremely direct', 'simple', 'minimal words', 'somewhat autistic', 'literal listener', 'epitome of focus', 'loyal to duty'],
-		arc: 'The last child of a house purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and the elders still running the feud, and kills them. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
+		arc: 'Born at Hanbat, the big field of Usul County (today’s Daejeon), the last child of a small house that kept the stone fort on Gyejoksan and was purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and the elders still running the feud, and kills them. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
 		blade: 'Single-edged phoenix blade — curved like an eastern sword, phoenix on the ring pommel; one side only, as he is.',
 		swordImage: '/sword_lotus.png',
 		events: [
+			{ year: 620, where: 'Hanbat (Usul County)', label: 'Born under Gyejoksan, in a house that will not last the decade (the chronicle’s).' },
 			{ year: 632, label: 'Named by the crown prince Euija.' },
 			{ year: 655, label: 'Clans exile him to Tamla while Euija mourns; Euija learns and rages.' },
 			{ year: 660, label: 'Returns from Tamla. Finds Sunchung dead, Hungsu posted. Kills Elder Satek and Elder Yunbi. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.' }
@@ -7931,17 +8215,18 @@ export const PEOPLE: Person[] = [
 		quote: "Finish what I started — or do not wear my name.",
 		voice:
 			'A gruff, gleeful old king: he grumbles and gloats, then gives his son one plain lesson. Korean: 반말.',
-		arc: 'Long-reigning Baekje king before Euija’s catastrophe — father of Euija by Princess Sunhwa of Silla and of Gyogi by Queen Satek, and the man who let the houses argue the succession until his eldest was forty.',
+		arc: 'Long-reigning Baekje king before Euija’s catastrophe — father of Euija by Princess Sunhwa of Silla and of Gyogi by Queen Satek, and the man who let the houses argue the succession until his eldest was thirty.',
 		events: [
 			{ year: 600, label: 'Succeeds as 30th Eraha of Baekje.' },
-			{ year: 600, label: 'Euija born of Princess Sunhwa.' },
+			{ year: 602, label: 'Euija born of Princess Sunhwa.' },
 			{ year: 602, label: 'Rides at the front at Amak; feigns a rout and shoots from the Cheonsan pines.' },
 			{ year: 610, label: 'Gyogi born of Queen Satek — the houses’ preferred blood.' },
 			{ year: 636, label: 'Sends spies toward Silla; broken at Jade Gate Valley.' },
-			{ year: 640, label: 'Finally names Euija crown prince.' },
+			{ year: 632, label: 'Finally names Euija crown prince, at the end of a long reign and a longer wait.' },
 			{ year: 641, label: 'Dies; Euija takes the throne vowing to finish his war.' }
 		],
 		family: [
+			{ id: 'onjo', role: 'Ancestor' },
 			{ id: 'sunhwa', role: 'Spouse' },
 			{ id: 'queensatek', role: 'Spouse' },
 			{ id: 'euija', role: 'Son' },
@@ -7979,7 +8264,6 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Jwapyung', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 641, to: 656 }
 		],
-		blade: 'Baekje court 환두대도 — hollow ring that hangs on a prison post after the belt is taken.',
 		family: [{ id: 'yunchung', role: 'Younger brother' }],
 		aliases: ['Sunchung', 'Sungchung', 'Seongchung', '성충', '成忠', '정충', '淨忠']
 	},
@@ -8199,6 +8483,10 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Builder',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [
+			{ id: 'jumong', role: 'Ancestor' },
+			{ id: 'bojang', role: 'Nephew' }
+		],
 		born: 583,
 		bornInvented: true,
 		died: 642,
@@ -8225,6 +8513,7 @@ export const PEOPLE: Person[] = [
 		epithet: 'The Puppet',
 		kingdom: 'goguryeo',
 		clan: 'clan-go',
+		family: [{ id: 'yeongnyu', role: 'Uncle' }],
 		died: 682,
 		tagline: '“M-my name? My surname is Go—”',
 		ideology: 'Puppet monarchism',
@@ -8280,6 +8569,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'namseng',
+		family: [{ id: 'gesomun', role: 'Father' }],
 		avatar: '/ch_yeon_namseng.png',
 		name: 'Yeon Namseng',
 		korean: '연남생',
@@ -8465,6 +8755,7 @@ export const PEOPLE: Person[] = [
 	// ————————————————————————— the West & beyond —————————————————————————
 	{
 		id: 'taizong',
+		family: [{ id: 'gaozong', role: 'Son' }],
 		gender: 'm',
 		avatar: '/ch_taizong.png',
 		name: 'The Second Emperor',
@@ -8520,6 +8811,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'gaozong',
+		family: [{ id: 'taizong', role: 'Father' }, { id: 'wuzetian', role: 'Wife' }],
 		gender: 'm',
 		avatar: '/ch_gaozong.png',
 		name: 'The Third Emperor',
@@ -8578,6 +8870,7 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'wuzetian',
+		family: [{ id: 'gaozong', role: 'Husband' }],
 		avatar: '/ch_wu_zetian.png',
 		name: 'Wu Zetian',
 		korean: '무측천',
@@ -11270,36 +11563,6 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Sumyung Jangja', 'Sumyeongjangja', 'Sumyeong Jangja', '수명장자', 'the scoundrel']
 	},
 	{
-		id: 'pungudosa',
-		avatar: '/ch_wind_sage.png',
-		name: 'Pung-Woo',
-		korean: '풍우도사',
-		entity: 'god',
-		godTier: 'III',
-		gender: 'm',
-		kingdom: 'tamla',
-		color: '#d8d2c4',
-		epithet: 'Wind-Rain Sage',
-		title: 'Sage of the heavenly assault',
-		realm: { en: 'The heavenly assault', ko: '천지왕의 군세' },
-		tagline: 'Asked for the beasts. He put rain on their snouts and wind under their feet.',
-		quote: 'Beasts first.',
-		nature:
-			'Pungu Dosa. Bald, a blue-black tattoo curling across the scalp, a long white beard, a dark blue sash in a white robe that the wind keeps moving. He is the weather the beasts cannot stand in. He does not touch the roofs.',
-		voice:
-			'Unhurried and exact, one job and no more. Korean: short 반말 to the line, never a speech.',
-		arc: '「천지왕본풀이」: comes down with Heaven–Earth King against Sumyung Jangja’s men and beasts. Wind and rain take the beasts. He leaves the roofs to the fire, and does not follow the fire into the field.',
-		events: [{ label: 'Puts rain and wind on Sumyung Jangja’s beasts.' }],
-		aliases: [
-			'Pung-Woo',
-			'Pung Woo',
-			'Wind-Rain Sage',
-			'Pungu Dosa',
-			'풍우도사',
-			'the wind sage'
-		]
-	},
-	{
 		id: 'beongae',
 		avatar: '/ch_lightning_general_armor.png',
 		name: 'Uré',
@@ -11400,6 +11663,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'pungbaek',
+		avatar: '/ch_wind_sage.png',
 		name: 'Pungbek',
 		korean: '풍백',
 		hanja: '風伯',
@@ -11597,7 +11861,7 @@ export const CONCEPTS: Person[] = [
 		blade: 'Black iron death blade — ring pommel cold as red-book ink; drawn only as far as a cord needs.',
 		swordImage: '/sword_crysanthemum.png',
 		object:
-			'Red name warrant (적패지) — the cloth or paper he reads three times before the soul leaves. Death-gut halls paint him holding it; the living never see the book unless a mudang hangs the chasa.',
+			'Crimson Warrant (적패지) — a tablet of dark wood at his belt, where the name of the next soul he must fetch rises by itself in red ink that will not keep still, and drains away once the soul is fetched. He reads it three times before the soul leaves. (The kut songs make the warrant red cloth or paper; the wooden tablet and the moving ink are the chronicle’s.) The black gat is any chasa’s; the warrant is his. Death-gut halls paint him holding it; the living never see it unless a mudang hangs the chasa.',
 		events: [
 			{ label: 'Sent by Magistrate Kimchi to bring Yumla up. Fights Mujangsung for days at the western gate, crawls past him, and is revived in the flower field. Outwits Haewonmek with the belt-flower, binds Yumla with his wife’s red cord, and catches the bird as a fly. Soul taken; the nape-cord becomes the rite; seated as chasa after Samjogo tears the warrant.' },
 			{ year: 642, label: 'Collects Gotaso at Daeya — she knows only 저승사자; Haewonmek takes Pumsuk. Then Jukjuk at the inner gate.' },
@@ -13439,6 +13703,29 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Goguryeo hegemony', 'Goryeo hegemony', '고구려 패권', '高句麗霸權']
 	},
 	{
+		id: 'era-gaya',
+		name: 'Gaya Renaissance',
+		korean: '가야 중흥',
+		hanja: '加耶中興',
+		entity: 'concept',
+		conceptKind: 'era',
+		kingdom: 'gaya',
+		born: 491,
+		died: 551,
+		title: 'The iron league sings once more',
+		tagline: 'Between two hegemonies, the smallest crowns have their golden afternoon.',
+		nature: 'Daegaya at Goryeong leads the league. Iron, envoys, crowns shaped like grass in bloom, mounds on the ridgeline, and a twelve-stringed zither made to hold a dozen statelets in one song.',
+		arc: 'Goguryeo’s blow of 400 broke Golden Gaya by the sea. A century later the league rises again inland, round Great Gaya. Haji sends an envoy across the sea to the Southern Qi court and comes home with a general’s title. Gaya spears stand beside Baekje’s against the north. A Gaya king asks Silla for a bride. King Gasil has a zither made, and Ureuk writes twelve songs for it, each named for a place in the league. Then the two great neighbours begin to take the statelets one by one, and Ureuk carries his zither to Silla.',
+		events: [
+			{ year: 479, label: 'Haji of Gara sends an envoy to Southern Qi and is named a general (Nan Qi shu).' },
+			{ year: 481, label: 'Gaya and Baekje troops march to save Silla from Goguryeo (Samguk Sagi).' },
+			{ year: 522, label: 'The Gaya king asks Silla for a bride, and is given one (Samguk Sagi).' },
+			{ year: 532, label: 'Golden Gaya by the sea gives itself up to Silla.' },
+			{ year: 551, label: 'Ureuk takes the gayageum to Silla. Silla takes the Han.' }
+		],
+		aliases: ['Gaya Renaissance', '가야 중흥', 'late Gaya league', '후기 가야 연맹', '加耶中興']
+	},
+	{
 		id: 'era-silla',
 		avatar: '/cpt_era_silla.jpg',
 		name: 'Silla Hegemony',
@@ -13470,7 +13757,7 @@ export const CONCEPTS: Person[] = [
 		conceptKind: 'era',
 		kingdom: 'other',
 		born: 576,
-		died: 642,
+		died: 632,
 		title: 'A long peerage',
 		tagline: 'No one is senior. That is the whole era.',
 		nature: 'Silla has the Han and the stones, and still cannot win alone. Baekje keeps its pride at Sabi. Goguryeo is the wall the West keeps walking into.',
@@ -13490,13 +13777,14 @@ export const CONCEPTS: Person[] = [
 		entity: 'concept',
 		conceptKind: 'era',
 		kingdom: 'other',
-		born: 642,
+		born: 632,
 		died: 676,
 		title: 'The war the book is about',
-		tagline: 'From Daeya to the Final Ford.',
+		tagline: 'From the queen’s crown to the Final Ford.',
 		nature: 'Alliances pick sides. Baekje falls. Goguryeo falls. Then Silla turns on the West that helped, and the peninsula below the Daedong is one crown.',
 		arc: 'Daeya opens it. Everybody loses something before it is done. Sabi in 660. Pyongyang in 668. In 676 the West is pushed back to Liaodong, and the book’s war is over.',
 		events: [
+			{ year: 632, label: 'Seondeok is crowned. The story opens.' },
 			{ year: 642, label: 'Daeya falls. The war opens.' },
 			{ year: 660, label: 'Sabi falls.' },
 			{ year: 668, label: 'Pyongyang falls.' },
@@ -13688,6 +13976,177 @@ export const CONCEPTS: Person[] = [
 			'Prime Minister',
 			'상좌평'
 		]
+	},
+	{
+		id: 'royalguilds',
+		name: 'The Royal Guilds',
+		korean: '궁중공방',
+		hanja: '宮中工房',
+		entity: 'organization',
+		kingdom: 'baekje',
+		title: 'The makers of Baekje',
+		tagline: 'Six royal guilds, one family’s monopoly: the swords, bronzes, tiles, temples, silks and paintings the whole sea wants and only Baekje can make.',
+		ideology: 'Craft as statecraft',
+		ideologyNote: 'Think of the chaebol of modern Korea, or the fame of Japanese craftsmanship today. A handful of houses hold the trade, the court backs them, and the name on the work is worth more than the work.',
+		nature: 'Baekje’s superpower is its hands. The Royal Guilds are a ladder of workshops under the palace at Sabi, from the boy who sweeps the forge floor to the guildmaster (공장, 工匠) whose mark goes on the king’s gifts. There are six: the Sword Guild, the Founders, the Tile Masters, the Builders, the Silk Guild and the Painters. Each keeps its own secrets (the temper, the glaze, the joint without a nail) and sells them to no one. Like the chaebol, they are an oligopoly with royal backing: high craft and fine art at once, a few houses that own the trade, the court’s money behind them and the court’s door open to them.\n\nThey are also the one part of Baekje the royal Buyeo house truly holds. Everywhere else the king must bargain with the Eight Great Clans: for land, for soldiers, for the vote on Deer Rock. The guilds answer to the palace alone. Their masters are commoners and foreigners’ grandsons, raised by the king and owing the clans nothing, and their work is the gift no clan can give. Baekje lends its masters abroad the way Silla lends hostages. They build the temples of Yamato and the tallest pagoda in Silla, and they come home richer than ministers.',
+		arc: 'Record: the Zhou Shu (636) lists Baekje’s twenty-two offices, among them departments of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, a master founder (노반박사 백매순), four tile masters and a painter (백가), who built Asuka-dera; in 463 a Baekje painter, Insaraa, and in 403 a seamstress, Jinmojin, had gone the same way. The Samguk Yusa says the Baekje master Abiji led two hundred workmen raising Silla’s nine-storey pagoda at Hwangnyong Temple in 645. The stone pagoda of Mireuksa (639), the gilt-bronze incense burner found at Neungsan-ri, the patterned tiles of Oe-ri and the Seven-Branched Sword kept at Isonokami are their kind of work.\n\nInvention: the chronicle gathers these offices into six guilds under one name, gives each a guildmaster in the 650s, makes them the crown’s own estate against the Eight Clans, and says who made what. Silla’s Gu Jincheon learns what he can from their masters, and Silla’s greatest pagoda is a Baekje pagoda.',
+		events: [
+			{ year: 369, label: 'The Sword Guild forges the Seven-Branched Sword for the king of Wa.' },
+			{ year: 588, label: 'Temple carpenters, a founder, tile masters and a painter sail to Yamato.' },
+			{ year: 639, label: 'The stone pagoda of Mireuksa rises for King Mu.' },
+			{ year: 645, label: 'Abiji and two hundred workmen raise Hwangnyong’s nine storeys for Silla.' },
+			{ year: 660, label: 'Sabi falls; the masters are carried off to the conquerors’ workshops, or bury their work in the mud.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King · patron and owner', reportsTo: null },
+			{ id: 'guild-sword', role: '도부 · Sword Guild', reportsTo: 'euija' },
+			{ id: 'guild-founders', role: '노반 · Founders’ Guild', reportsTo: 'euija' },
+			{ id: 'guild-tile', role: '와박사 · Tile Masters', reportsTo: 'euija' },
+			{ id: 'guild-builders', role: '사공부 · Builders’ Guild', reportsTo: 'euija' },
+			{ id: 'guild-silk', role: '주부 · Silk Guild', reportsTo: 'euija' },
+			{ id: 'guild-painters', role: '화부 · Painters’ Guild', reportsTo: 'euija' },
+			{ id: 'gwangmo', role: '공장 · Sword Guild', reportsTo: 'guild-sword' },
+			{ id: 'baekyeonsu', role: '공장 · Founders', reportsTo: 'guild-founders' },
+			{ id: 'manamun', role: '공장 · Tile Masters', reportsTo: 'guild-tile' },
+			{ id: 'abiji', role: '공장 · Builders', reportsTo: 'guild-builders' },
+			{ id: 'mojin', role: '공장 · Silk Guild', reportsTo: 'guild-silk' },
+			{ id: 'insa', role: '공장 · Painters', reportsTo: 'guild-painters' }
+		],
+		aliases: ['Royal Guilds', 'the Royal Guilds', 'Gongbang', '공방', '궁중공방', 'Gongjang', '공장', '工匠', 'guildmasters', 'Baekje guilds', 'the guilds']
+	},
+	{
+		id: 'guild-sword',
+		name: 'The Sword Guild',
+		korean: '도부',
+		hanja: '刀部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#8f9aa6',
+		title: 'Royal Guild of blades and armour',
+		tagline: 'Iron folded a hundred times. Gold hammered into the line.',
+		nature: 'The oldest and proudest of the six. The Sword Guild makes the king’s blades and the gifts that blades become: ring-pommel swords with dragons and phoenixes in the ring, armour of laced scales, the iron that goes abroad as a treaty. Its boast is in the Seven-Branched Sword’s own words, 百練, a hundred times forged. Its forges stand below Busosan, where the river cools the quench.',
+		arc: 'Record: a department of blades (刀部) is among Baekje’s twenty-two offices in the Zhou Shu. The Seven-Branched Sword, inscribed as made of hundred-times-forged iron in 369 for the king of Wa, survives at Isonokami Shrine; King Muryeong’s dragon-and-phoenix ring sword survives from his tomb. Invention: that one guild made both, and that its master in the 650s is Gwangmo.',
+		events: [
+			{ year: 369, label: 'Forges the Seven-Branched Sword for the king of Wa.' },
+			{ year: 525, label: 'The dragon-and-phoenix ring sword goes into King Muryeong’s tomb. The chronicle’s Phoenix blade is its twin.' },
+			{ year: 660, label: 'Gwangmo re-hilts the Phoenix blade for Gyebek before Hwangsan.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'gwangmo', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Sword Guild', 'the Sword Guild', '도부', '刀部', 'Baekje Sword Guild', 'department of blades']
+	},
+	{
+		id: 'guild-founders',
+		name: 'The Founders’ Guild',
+		korean: '노반',
+		hanja: '鑪盤',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#b08d3a',
+		title: 'Royal Guild of bronze and gold',
+		tagline: 'They cast the mountain of the immortals in one pour.',
+		nature: 'Casters of bronze and workers of gold: temple bells, the finials of pagodas (노반, the dish at a pagoda’s top, gives the guild its name), gilt-bronze Buddhas, crown ornaments, and the incense burner. Their secret is the lost wax and the gilding: mercury and gold painted on and burnt off, so the bronze comes out of the fire as gold.',
+		arc: 'Record: the Nihon Shoki names a 노반박사 (鑪盤博士), master of pagoda finials, among the Baekje craftsmen sent to Yamato in 588: the jangdeok Baek Maesun (白昧淳). The gilt-bronze incense burner of Baekje was found in 1993 in a workshop pit at the Neungsan-ri temple site, beside the royal tombs at Buyeo. Invention: the guild under one name, its master Baek Yeonsu as Baek Maesun’s grandson, and that the burner is its work.',
+		events: [
+			{ year: 588, label: 'Baek Maesun sails to Yamato to crown the pagoda of Asuka-dera.' },
+			{ year: 660, label: 'With Sabi burning, the founders sink the incense burner in the mud of their own tank.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'baekyeonsu', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Founders’ Guild', 'Founders Guild', 'the Founders', '노반', '노반박사', '鑪盤博士', 'bronze casters', 'Baekje founders']
+	},
+	{
+		id: 'guild-tile',
+		name: 'The Tile Masters',
+		korean: '와박사',
+		hanja: '瓦博士',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#a4724e',
+		title: 'Royal Guild of tiles and patterned bricks',
+		tagline: 'A landscape in a square of clay, fired grey, laid underfoot.',
+		nature: 'Roof tiles with lotus faces, ridge-end owls, and the patterned bricks that floor and face the halls of Sabi: mountains and pines, dragons coiled in a ring, phoenixes, ghouls with a belt of flame. They are what Baekje walked on. Their secret is the mould and the reduction kiln, which fires the clay a smoky blue-grey no other kingdom matches.',
+		arc: 'Record: the Nihon Shoki names four tile masters (瓦博士) among the Baekje craftsmen of 588: Manamunno, Yanggwimun, Neunggwimun and Seokmajemi. In 1937 eight kinds of patterned brick, with landscapes, dragons, phoenixes and demon faces, were found at a temple site at Gyuam-myeon, Oe-ri, Buyeo; they are of the seventh century. Invention: the guild under one name, its master Manamun as Manamunno’s heir, and that the Oe-ri bricks are its work.',
+		events: [
+			{ year: 588, label: 'Four tile masters sail to Yamato and roof Asuka-dera.' },
+			{ year: 650, label: 'The patterned bricks of the landscape and the coiled dragon are fired for a temple at Sabi.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'manamun', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Tile Masters', 'the Tile Masters', 'Tile Guild', '와박사', '瓦博士', 'Baekje tile masters']
+	},
+	{
+		id: 'guild-builders',
+		name: 'The Builders’ Guild',
+		korean: '사공부',
+		hanja: '司空部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#6e5a44',
+		title: 'Royal Guild of temple carpenters and masons',
+		tagline: 'Wood without a nail. Stone cut like wood.',
+		nature: 'Temple carpenters (사공, 寺工) and masons. They raise halls and pagodas, wooden ones in nine storeys and stone ones that copy wood beam by beam, and they are lent abroad more than any other guild. A Baekje pagoda stands in the capital of every kingdom that can pay for one.',
+		arc: 'Record: a department of works (司空部) is among Baekje’s offices in the Zhou Shu. The Nihon Shoki names Baekje temple carpenters (寺工) Taeryang Mita and Mun’ga Goja among the craftsmen of 588. The Samguk Yusa says Silla asked Baekje for a master to raise the nine-storey wooden pagoda at Hwangnyong Temple, and the master Abiji came with two hundred workmen; it was finished in 645. The west stone pagoda of Mireuksa (639) and the five-storey pagoda of Jeongnimsa still stand. Invention: the guild under one name, with Abiji as its master.',
+		events: [
+			{ year: 588, label: 'Temple carpenters sail to Yamato and frame Asuka-dera.' },
+			{ year: 639, label: 'The stone pagoda of Mireuksa is raised for King Mu and his queen.' },
+			{ year: 645, label: 'Abiji raises Hwangnyong’s nine storeys for Silla.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'abiji', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Builders’ Guild', 'Builders Guild', 'the Builders', '사공부', '司空部', '사공', '寺工', 'temple carpenters', 'Baekje masons']
+	},
+	{
+		id: 'guild-silk',
+		name: 'The Silk Guild',
+		korean: '주부',
+		hanja: '綢部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#8a3a5a',
+		title: 'Royal Guild of silk, dye and the needle',
+		tagline: 'Purple for the six top ranks, crimson for the next, blue below. They decide what colour power is.',
+		nature: 'Weavers, dyers and seamstresses. The Silk Guild makes the court’s robes in the colours the law sets for each rank, the king’s purple and the crimson sleeves, and the banners. Its secret is the dye: the purple and the safflower red that hold after a hundred washings. It is the one guild whose masters are women.',
+		arc: 'Record: a department of silk (綢部) is among Baekje’s offices in the Zhou Shu. The Nihon Shoki says that in 403 Baekje sent Yamato a seamstress, Jinmojin (眞毛津), whose line became the seamstresses’ corporation there (衣縫部). The Zhou Shu and Book of Sui give the colours of Baekje’s court ranks. Invention: the guild under one name, its mistresses taking the name Mojin after the seamstress of 403, and Mojin of the 650s.',
+		events: [
+			{ year: 403, label: 'The seamstress Jinmojin sails to Yamato and founds a line of needlewomen there.' },
+			{ year: 655, label: 'Dresses forty-one new princes in purple for the Assembly, in one season.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'mojin', role: '공장 · Guildmistress', reportsTo: 'euija' }
+		],
+		aliases: ['Silk Guild', 'the Silk Guild', '주부', '綢部', 'seamstresses', 'Baekje weavers', 'dyers']
+	},
+	{
+		id: 'guild-painters',
+		name: 'The Painters’ Guild',
+		korean: '화부',
+		hanja: '畫部',
+		entity: 'organization',
+		kingdom: 'baekje',
+		color: '#3f6f73',
+		title: 'Royal Guild of painters',
+		tagline: 'They paint the temples, the tombs and the lacquer, and the gods look like them.',
+		nature: 'Painters of temple walls, tomb ceilings, lacquer and banners. They give Baekje’s gods and Buddhas their faces, soft and smiling, and lend the same faces abroad. Their secret is pigment: cinnabar, malachite, lapis, and the gold leaf they lay over lacquer.',
+		arc: 'Record: the Nihon Shoki says a Baekje painter of the painters’ corporation (畫部), Insaraa (因斯羅我), went to Yamato in 463, and names the painter Baekga (白加) among the craftsmen of 588. The four guardians on the walls of the Neungsan-ri tomb are painted in the Baekje way. Invention: the guild under one name, and its master Insa as Insaraa’s descendant.',
+		events: [
+			{ year: 463, label: 'The painter Insaraa sails to Yamato.' },
+			{ year: 588, label: 'The painter Baekga sails to Yamato with the temple-builders.' }
+		],
+		orgChart: [
+			{ id: 'euija', role: 'King', reportsTo: null },
+			{ id: 'insa', role: '공장 · Guildmaster', reportsTo: 'euija' }
+		],
+		aliases: ['Painters’ Guild', 'Painters Guild', 'the Painters', '화부', '畫部', 'Baekje painters']
 	},
 	{
 		id: 'highsummit',
@@ -15182,7 +15641,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'Queen’s sleeve and Prime Minister’s chair — until Euija cuts both.',
-		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until forty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats. Their shaman is asked before a sleeve moves a gate day. The exile takes the queen. It does not retire the question.',
+		arc: 'Holds Queen Satek (Gyogi’s mother) and Minister Satek’s ministry in the same generation — the sleeve that kept Euija waiting until thirty, then lost Gyogi and Kimi to the island exile in 642. Yung’s maternal claim later. The purge of 655 empties their Deer Rock seats. Their shaman is asked before a sleeve moves a gate day. The exile takes the queen. It does not retire the question.',
 		aliases: ['Satek', '사택', '沙宅', 'Satek clan']
 	},
 	{
@@ -15266,7 +15725,7 @@ export const CLANS: Person[] = [
 		kingdom: 'baekje',
 		title: 'One of the Eight Great Clans',
 		tagline: 'One of the eight sleeves on Deer Rock.',
-		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes.',
+		arc: 'Named with the Great Clans; emptied with them in 655. Like the other great houses, they keep a shaman and ask her before Deer Rock votes. Their seat is Usul, the big field of Hanbat (today’s Daejeon), astride the eastern road to the Charcoal Pass. Invention, house and seat both: the Ahn are not among the eight surnames the Chinese histories give.',
 		aliases: ['Ahn', '안', 'Ahn clan']
 	},
 	{
@@ -15325,6 +15784,7 @@ export const NATIONS: Person[] = [
 			{ year: 935, label: 'Ends, absorbed into Goryeo.' }
 		],
 		character: {
+			traits: ['love', 'hwarang', 'honor', 'beauty', 'scholarly'],
 			temper: 'Love, bonds, friendship. The feminine kingdom.',
 			strengths:
 				'Loyalty that spends a life. Gildal, Momal, and Ongunhae die for the king. The hwarang keep friendship like a rank.',
@@ -15352,7 +15812,8 @@ export const NATIONS: Person[] = [
 			'Divine Country',
 			'Land of the Rooster Forest',
 			'Rooster Forest'
-		]
+		],
+		stills: ['/cover_silla.png', '/cpt_era_silla.jpg', '/ref_hanbok_silla.png', '/ship_silla.png']
 	},
 	{
 		id: 'nation-baekje',
@@ -15380,6 +15841,7 @@ export const NATIONS: Person[] = [
 			{ year: 663, label: 'The BRA fails at the White River.' }
 		],
 		character: {
+			traits: ['merchant', 'talented', 'cosmopolitan', 'intelligent', 'practical'],
 			temper: 'Creativity, wealth, intelligence. The variable kingdom.',
 			strengths:
 				'They adapt, and they travel. After the capital dies, Baekje is still alive in Japan. They hear the news first. Ships everywhere. Euija is the one who thinks of the alliance with Goguryeo.',
@@ -15413,7 +15875,7 @@ export const NATIONS: Person[] = [
 			'Land of the Lord Buddha',
 			'Heavenly Deer'
 		],
-		stills: ['/flag_baekje_restoration.png']
+		stills: ['/cover_baekje.png', '/cpt_era_baekje.jpg', '/ref_hanbok_baekje_gaya.png', '/ship_baekje.png', '/pl_baekje_satek_mansion.png', '/flag_baekje_restoration.png']
 	},
 	{
 		id: 'nation-goguryeo',
@@ -15443,6 +15905,7 @@ export const NATIONS: Person[] = [
 			{ year: 698, label: 'Balhae rises — the sentence kept.' }
 		],
 		character: {
+			traits: ['warrior', 'militaristic', 'fierce', 'martial', 'loyal'],
 			temper: 'Bravery, war, intensity. The masculine kingdom.',
 			strengths: 'Large, and strong. They turn the Chinese invasions. They rule the northern tribes.',
 			weaknesses:
@@ -15481,7 +15944,8 @@ export const NATIONS: Person[] = [
 			'고려',
 			'Kingdom of Jumong',
 			'People of Jumong'
-		]
+		],
+		stills: ['/cover_goguryeo.png', '/cpt_era_goguryeo.jpg', '/ref_hanbok_goguryeo.png', '/ship_goguryeo.png']
 	},
 	{
 		id: 'nation-buyeo',
@@ -15611,8 +16075,8 @@ export const NATIONS: Person[] = [
 		ideology: 'Confederate iron polity',
 		ideologyNote: 'League of courts — iron and ships first, unanimity never. Six is the song; more is the ground.',
 		nature:
-			'Gaya is a confederacy, not a single throne. The egg-song names six — Golden, Great, Lesser, Holy, Bright, Iron — but the older world grew from Byunhan’s many small states along the Nakdong, and the mounds remember more polities than any tidy tablet. Early centuries answer from Garak / Golden Gaya at Gimhae; after the northern war around 400, the inland court at Great Gaya / Gara (Goryung) gathers the late league. Iron, stoneware, and ships to the East and Baekje are the shared grammar. “○○가야” is often a later label; contemporary mouths said Garak, Kara, Anra, Goja, Banpa. Six eggs are the chronicle’s mnemonic. The ground is a denser map.',
-		arc: 'Tradition: in 42 six eggs hatch after Ibiga and the Lady of the Right View; Suro takes the shore, Ijinasi the larger hill; Queen Hu sails into Golden Gaya in 48. History’s harder outline: Byunhan chiefdoms harden into Gaya city-states; Golden Gaya leads the early iron age; Great Gaya leads the late one; Bright Gaya / Anra talks when force fails. Golden Gaya yields in 532 so its blood may keep a sword — Kim Yushin is that bargain’s grandson. Ara and the southern shore fold in the 550s; Great Gaya falls in 562 to Jinhung and Sadaham. The purple flag remains; the six places remain on the map; the seventh and tenth names haunt the footnotes.',
+			'Gaya is a confederacy, not a single throne. The egg-song names six — Golden, Great, Little, Star, Water, Old Peace — but the older world grew from Byunhan’s many small states along the Nakdong, and the mounds remember more polities than any tidy tablet. Early centuries answer from Garak / Golden Gaya at Gimhae; after the northern war around 400, the inland court at Great Gaya / Gara (Goryung) gathers the late league. Iron, stoneware, and ships to the East and Baekje are the shared grammar. “○○가야” is often a later label; contemporary mouths said Garak, Kara, Anra, Goja, Banpa. Six eggs are the chronicle’s mnemonic. The ground is a denser map.',
+		arc: 'Tradition: in 42 six eggs hatch after Ibiga and the Lady of the Right View; Suro takes the shore, Ijinasi the larger hill; Queen Hu sails into Golden Gaya in 48. History’s harder outline: Byunhan chiefdoms harden into Gaya city-states; Golden Gaya leads the early iron age; Great Gaya leads the late one; Water Gaya / Anra talks when force fails. Golden Gaya yields in 532 so its blood may keep a sword — Kim Yushin is that bargain’s grandson. Ara and the southern shore fold in the 550s; Great Gaya falls in 562 to Jinhung and Sadaham. The purple flag remains; the six places remain on the map; the seventh and tenth names haunt the footnotes.',
 		events: [
 			{ year: 42, label: 'Legend: six eggs; the confederacy’s founding song.' },
 			{ year: 48, label: 'Legend: Queen Hu arrives at Golden Gaya / Garak.' },
@@ -15620,9 +16084,18 @@ export const NATIONS: Person[] = [
 			{ year: 400, label: 'Goguryeo’s southern war; the early centre wanes.' },
 			{ year: 500, label: 'Late Gaya: Great Gaya / Gara gathers the inland league.' },
 			{ year: 532, label: 'Golden Gaya surrenders to Silla.' },
-			{ year: 559, label: 'Bright Gaya / Anra and the southern courts fold under Silla.' },
+			{ year: 559, label: 'Water Gaya / Anra and the southern courts fold under Silla.' },
 			{ year: 562, label: 'Great Gaya falls; the confederacy ends.' }
 		],
+		character: {
+			traits: ['exotic', 'mystical', 'egalitarian', 'free-spirited'],
+			temper: 'Strange, open and unhurried. The kingdom that never made itself a throne.',
+			strengths:
+				'Iron, ships and welcome. No crown stands over the courts, so no one is made to kneel; shamans, smiths and sea-merchants sit at one table, and the six-egg song is sung by all of them. The mounds hold gold, horse-armour and foreign glass.',
+			weaknesses:
+				'A league cannot raise one army. Six courts, six answers; Silla needs only to take them one at a time. The gentleness that lets everyone speak is what no one can order into a wall.',
+			said: 'Dreamy, a little holy, and not quite serious. A Gaya man will give you his iron, sing you the six eggs, and not understand why you want a king.'
+		},
 		sobriquets: ['the Iron Confederacy', 'Six Eggs', 'Kara', 'Imna'],
 		aliases: [
 			'Gaya',
@@ -15633,7 +16106,8 @@ export const NATIONS: Person[] = [
 			'the Gaya confederacy',
 			'Gaya confederacy',
 			'the Iron Confederacy'
-		]
+		],
+		stills: ['/img_gaya_01.png', '/egg_gaya.png', '/pl_gaya_palace.png', '/ref_crown_gaya.png', '/ref_hanbok_baekje_gaya.png']
 	},
 	{
 		id: 'nation-yamato',
@@ -15669,8 +16143,18 @@ export const NATIONS: Person[] = [
 			{ label: 'Jachungbi brings the five grains down from the Western Flower Field.' },
 			{ label: 'Gyebek hears 삼계 named on the island after the mainland has already burned.' }
 		],
+		character: {
+			traits: ['simple', 'quirky', 'religious', 'unique'],
+			temper: 'Plain, odd and devout. An island that kept its own gods and its own manners.',
+			strengths:
+				'They want little and believe a great deal. Divers, farmers and shrine-keepers live by the old stories, and the stories hold: Sulmun piled the mountain, the three princes divided the land, the five grains came from the west. Nothing on Tamla is borrowed for show.',
+			weaknesses:
+				'Small, remote and easy to forget. The island answers to whoever has ships, and its pride in being different can pass for stubbornness. The mainland sends its exiles there and calls it mercy.',
+			said: 'Odd, pious and set in their ways. A Tamla man will talk to the sea before he talks to you, and he will be right more often than you like.'
+		},
 		sobriquets: ['the orange island', 'Island of the Three Princes'],
-		aliases: ['Tamla', '탐라', '耽羅', 'Tamna', 'the orange island', 'Jeju']
+		aliases: ['Tamla', '탐라', '耽羅', 'Tamna', 'the orange island', 'Jeju'],
+		stills: ['/cover_tamla.png', '/img_tamla_island.png', '/img_tamla_oreum.png', '/ship_tamla.png']
 	},
 	{
 		id: 'nation-later-baekje',
@@ -15800,7 +16284,7 @@ const POSTERS_BY_ID: Record<string, string> = {
 	taizong: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_taizong.jpg?v=1794202326046',
 	haemosu: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jumong-poster_haemosu.jpg?v=1794202349248',
 	ibiga: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_ibiga.jpg?v=1794202505507',
-	pungudosa: '/temp/worm-pungudosa.jpg',
+	pungbaek: '/temp/worm-pungudosa.jpg',
 	beongae: '/temp/worm-beongae.jpg',
 	byeorak: '/temp/worm-byeorak.jpg',
 	hwadeok: '/temp/worm-fb-hwadeok-round.jpg',
@@ -15970,7 +16454,7 @@ const STILLS_BY_ID: Record<string, string[]> = {
 		'/temp/worm-fb-haewonmek-sun.jpg'
 	],
 	sulmun: ['/temp/worm-sulmun.jpg', '/temp/worm-sulmun-earth.jpg'],
-	pungudosa: [
+	pungbaek: [
 		'/temp/worm-pungudosa.jpg',
 		'/temp/worm-pungu-rain.jpg',
 		'/temp/worm-pungu-aerial.jpg',
@@ -16256,7 +16740,6 @@ const CHARACTER_COLORS: Record<string, { color: string; colorSecondary?: string 
 	sobyeol: { color: '#C94040' },
 	chongmyeong: { color: '#c9b18f' },
 	sumyeongjangja: { color: '#8a7a3a' },
-	pungudosa: { color: '#d8d2c4' },
 	beongae: { color: '#3E79E4' },
 	byeorak: { color: '#c4a04a' },
 	hwadeok: { color: '#C30000' },
@@ -16493,10 +16976,6 @@ const GROUPS_BY_ID: Record<string, string[]> = {
 	'gap-human-spirit': ['gaps'],
 	'gap-human-nature': ['gaps'],
 	'sword-gesomun': ['crowblades'],
-	'sword-gusesa': ['crowblades'],
-	'sword-northcmd': ['crowblades'],
-	'sword-southcmd': ['crowblades'],
-	'sword-westcmd': ['crowblades'],
 	hwanung: ['musokgods'],
 	dangun: ['musokgods'],
 	heavenearthking: ['pantheon'],
@@ -16715,7 +17194,7 @@ export const GROUP_ROSTERS: Record<string, readonly string[]> = {
 	// Belief pantheons — tier order (higher first; slash bands kept)
 	musokgods: ['hwanin', 'hwanung', 'dangun', 'daebyeol', 'sobyeol', 'sara'],
 	gaps: ['gap-heaven-earth', 'gap-over-under', 'gap-birth-death', 'gap-human-spirit', 'gap-human-nature'],
-	crowblades: ['sword-gesomun', 'sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd'],
+	crowblades: ['sword-gesomun'],
 	buddhistgods: ['buddha', 'amitabha', 'miruk'],
 	daoistgods: ['yuanshi', 'lingbao', 'daode', 'jadeemperor'],
 	christiangods: ['godfather', 'holyspirit', 'jesus'],
@@ -17680,6 +18159,7 @@ function withProfileMeta(p: Person): Person {
 	const poster = POSTERS_BY_ID[p.id];
 	const stills = STILLS_BY_ID[p.id];
 	let next = p;
+	if (HALL_MODEL[p.id] && !p.model) next = { ...next, model: HALL_MODEL[p.id] };
 	if (extraTags?.length) {
 		next = { ...next, tags: [...new Set([...(next.tags ?? []), ...extraTags])] };
 	}
@@ -17744,7 +18224,10 @@ export const PROFILES: Person[] = [
 	...INSTRUMENTS,
 	...CLOTHING,
 	...RELICS,
-	...EVENT_PROFILES
+	...CULTURE,
+	...EVENT_PROFILES,
+	...ECONOMY_PROFILES,
+	...TOMB_PROFILES
 ].map(withProfileMeta);
 
 /** The identifying colour for a profile (Person.color → COLOR table → kingdom). */
@@ -18086,7 +18569,6 @@ const GOD_DOMAIN: Record<string, GodDomain> = {
 	mujangsung: 'flower',
 	sobyeol: 'living',
 	heavenearthking: 'living',
-	pungudosa: 'sky',
 	beongae: 'sky',
 	byeorak: 'sky',
 	hwadeok: 'sky',
@@ -18311,6 +18793,16 @@ export const byId = new Map(PROFILES.map((p) => [p.id, p]));
 {
 	const hwanin = byId.get('hwanin');
 	if (hwanin) byId.set('creator', hwanin);
+}
+/** The four crow blades folded into one entry: the Five Crow Blades (`swords.ts`). */
+for (const id of ['sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd']) {
+	const five = byId.get('sword-gesomun');
+	if (five) byId.set(id, five);
+}
+/** Munmu has no sea-dragon sword of his own: he keeps the three-ring sword he carried as Bupmin. */
+{
+	const bupmin = byId.get('sword-bupmin');
+	if (bupmin) byId.set('sword-munmu', bupmin);
 }
 /** Legacy island-maker id → Sulmun (Class III Tamla). */
 {

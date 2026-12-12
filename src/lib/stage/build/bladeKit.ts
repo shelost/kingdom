@@ -275,23 +275,80 @@ export function scabbard(mats: RelicMats, o: Sheath): THREE.Group {
 
 /* ------------------------------------------------------------------ light */
 
+let haloMap: THREE.CanvasTexture | null = null;
+/** A soft falloff: brightest on the centre line, fading smoothly to nothing at every edge, with no step in it. */
+function haloTex(): THREE.CanvasTexture {
+	if (haloMap) return haloMap;
+	const W = 128;
+	const H = 256;
+	const c = document.createElement('canvas');
+	c.width = W;
+	c.height = H;
+	const g = c.getContext('2d')!;
+	const img = g.createImageData(W, H);
+	for (let y = 0; y < H; y++) {
+		// along the blade: full through the middle, easing out over the last sixth at each end
+		const v = y / (H - 1);
+		const end = THREE.MathUtils.smootherstep(Math.min(v, 1 - v), 0, 0.17);
+		for (let x = 0; x < W; x++) {
+			const u = (x / (W - 1)) * 2 - 1;
+			// across it: a bright narrow core on a wide soft skirt
+			const a = (0.62 * Math.exp(-u * u * 26) + 0.38 * Math.exp(-u * u * 4.2)) * (1 - THREE.MathUtils.smootherstep(Math.abs(u), 0.72, 1)) * end;
+			const i = (y * W + x) * 4;
+			img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+			img.data[i + 3] = Math.round(255 * a);
+		}
+	}
+	g.putImageData(img, 0, 0);
+	haloMap = new THREE.CanvasTexture(c);
+	haloMap.colorSpace = THREE.SRGBColorSpace;
+	return haloMap;
+}
+
+const haloEye = new THREE.Vector3();
 /**
- * Light round a blade: shells of the blade's own shape, each wider and fainter, added on top of what
- * is behind them. `layers` is how far each shell is spread across the flats and along the blade.
+ * A sheet of soft light standing on a thing's long axis (its own y) that turns about that axis to face
+ * whoever looks: light in the air round a blade or a flame, with no edge to it from any side.
+ */
+export function halo(width: number, height: number, color: string, opacity: number): THREE.Mesh {
+	const mat = new THREE.MeshBasicMaterial({ map: haloTex(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false });
+	const sheet = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
+	sheet.userData.noAO = true;
+	sheet.renderOrder = 2;
+	sheet.castShadow = false;
+	sheet.raycast = () => {};
+	sheet.onBeforeRender = (_r, _s, camera) => {
+		if (!sheet.parent) return;
+		haloEye.setFromMatrixPosition(camera.matrixWorld);
+		sheet.parent.worldToLocal(haloEye).sub(sheet.position);
+		sheet.rotation.y = Math.atan2(haloEye.x, haloEye.z);
+		sheet.updateMatrixWorld(true);
+	};
+	return sheet;
+}
+
+/**
+ * Light round a blade. Each layer is a halo as long as the blade (`reach`) and as wide as `spread`
+ * blade-widths, fading to nothing at its edges, so the layers melt into one glow: bright along the
+ * steel, thinning out into the air. (They were hard shells of the blade's shape once, and showed as bands.)
  */
 export function aura(geo: THREE.BufferGeometry, color: string, layers: { spread: number; reach: number; opacity: number }[], at: THREE.Vector3 = new THREE.Vector3()): THREE.Group {
 	const g = new THREE.Group();
 	g.name = 'aura';
+	geo.computeBoundingBox();
+	const size = geo.boundingBox!.getSize(new THREE.Vector3());
+	const mid = geo.boundingBox!.getCenter(new THREE.Vector3());
+	// a blade's long axis is its y; a bar laid along x is turned to match
+	const lying = size.x > size.y;
+	const long = Math.max(size.x, size.y);
+	const wide = Math.max(Math.min(size.x, size.y), size.z, long * 0.03);
 	for (const l of layers) {
-		const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: l.opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
-		mat.userData.owned = true;
-		const shell = new THREE.Mesh(geo, mat);
-		shell.scale.set(l.spread, l.reach, l.spread * 1.6);
-		shell.position.copy(at);
-		shell.userData.noAO = true;
-		shell.renderOrder = 2;
-		shell.raycast = () => {};
-		g.add(shell);
+		const h = halo(wide * (1.6 + l.spread * 1.5), long * (1 + (l.reach - 1) * 1.6) * 1.12, color, Math.min(0.95, l.opacity * 1.9));
+		const holder = new THREE.Group();
+		holder.position.copy(at).add(mid);
+		if (lying) holder.rotation.z = Math.PI / 2;
+		holder.add(h);
+		g.add(holder);
 	}
 	return g;
 }

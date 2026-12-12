@@ -6,7 +6,7 @@
  *   S      → Hannim, Hwanung, Dangun
  *   1급    → the four realm lords and Sara, the retired master of the garden
  *   2–3급  → the great domains: judge, birth, death, sun, sky, the guide
- *   4–6급  → warriors and ministers (4), the Rabbit and Dragon Kings (5),
+ *   4–6급  → warriors and ministers (4), the Rabbit and Dragon Kings and Mujangsung (5),
  *            the reapers and the two elders (6)
  *   7–8급  → mountain and river gods (7), everyone else (8)
  *   9급    → the founders and demigods
@@ -95,11 +95,9 @@ const POSTS: Record<string, Post> = {
 	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Wind', ko: '신하 · 바람' } },
 	usa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Rain', ko: '신하 · 비' } },
 	unsa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Clouds', ko: '신하 · 구름' } },
-	pungudosa: { dept: 'hanul', grade: 8, role: { en: 'Storm Spirit · Wind and Rain', ko: '정령 · 바람과 비' } },
-
-	mujangsung: { dept: 'seochun', grade: 4, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
 
 	// ── 5급 ─────────────────────────────────────
+	mujangsung: { dept: 'seochun', grade: 5, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
 	rabbitking: { dept: 'seochun', grade: 5, role: { en: 'Warden of the West End', ko: '서쪽 끝 관리' } },
 	dragonking: { dept: 'isung', grade: 5, role: { en: 'Warden of the East Sea', ko: '동해 관리' } },
 
@@ -114,6 +112,7 @@ const POSTS: Record<string, Post> = {
 	jeonggyeon: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Gaya', ko: '가야산의 여신' } },
 	sulmun: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Halla', ko: '한라산의 여신' } },
 	sanbangdeok: { dept: 'isung', grade: 7, role: { en: 'Goddess of Sanbang Cliff', ko: '산방산의 여신' } },
+	suhoryong: { dept: 'isung', grade: 7, role: { en: 'Guardian Dragon of the White River', ko: '백마강의 수호룡' } },
 	ungnyeo: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mount Taebek', ko: '태백산의 여신' } },
 	narim: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Narim · Samsin’s Eldest', ko: '나림산신 · 삼신의 첫째' } },
 	hyulle: { dept: 'isung', grade: 7, role: { en: 'Goddess of Mt. Hyullé · Samsin’s Middle', ko: '혈레산신 · 삼신의 둘째' } },
@@ -157,7 +156,6 @@ export const JOINED: string[] = [
 	'haemosu',
 	'haewonmek',
 	'saradoryeong',
-	'pungudosa',
 	'byeorak',
 	'beongae',
 	'hwadeok',
@@ -202,6 +200,7 @@ export const JOINED: string[] = [
 	'ibiga',
 	'jeonggyeon',
 	'sanbangdeok',
+	'suhoryong',
 	'cheoyong'
 ];
 

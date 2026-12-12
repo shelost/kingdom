@@ -30,10 +30,14 @@ export type StageSiteId =
 	| 'threefold'
 	| 'paektu'
 	| 'crowns'
+	| 'vehicles'
 	| 'attire'
+	| 'bodies'
 	| 'hallakgungi'
 	| 'museum'
-	| 'taehak';
+	| 'taehak'
+	| 'gongbang'
+	| 'hwarang';
 
 export type StageSite = {
 	id: StageSiteId;
@@ -192,6 +196,26 @@ export const STAGE_SITES: StageSite[] = [
 		eras: [{ year: 640, en: '640 · Mu', ko: '640 · 무왕' }]
 	},
 	{
+		id: 'gongbang',
+		ready: true,
+		flag: 'baekje',
+		group: 'kingdoms',
+		basis: { kind: 'mixed', note: 'The plan is the Wanggung-ri palace at Iksan as excavated: its wall, terraces, great hall, pagoda, rear garden and the workshops by the west wall. That those workshops are six Royal Guilds, and every building in their yards, are ours.' },
+		en: 'The Royal Guilds',
+		ko: '궁중공방',
+		place: 'Inside the palace wall at Wanggung-ri, Iksan: King Mu’s second seat, Euija’s refuge from the clans of Sabi',
+		years: 'The 650s, under Euija',
+		refs: [],
+		facts: [
+			'Record: the Zhou Shu lists among Baekje’s twenty-two offices departments of wood (木部), of blades (刀部), of silk (綢部) and of works (司空部). The Nihon Shoki says that in 588 Baekje sent Yamato temple carpenters, the master founder Baek Maesun, four tile masters and the painter Baekga; the Samguk Yusa that Abiji raised Silla’s nine-storey pagoda in 645.',
+			'Record (excavation): the Wanggung-ri palace at Iksan, a stone wall about 240 by 490 m. Its southern half is cut into four terraces with a great hall on the top one, its plan like Gwanbuk-ri’s at Sabi; a kitchen building; a garden of strange rocks and running water across the northern third (some 39,100 m²); and along the west wall a long building, a stone drain and the workshops where gold, glass and bronze were worked. The five-storey stone pagoda on the axis still stands; its date (late Baekje or early Unified Silla) is argued.',
+			'Record: the Gwanseeum Eunghyeongi says King Mu moved his seat to Jimo-milji (Iksan); Mireuksa beside it has a relic deposit dated 639. Finds at Buyeo (the incense burner in the mud of a workshop tank at Neungsan-ri, kilns and crucibles at Gwanbuk-ri) show the same crafts at Sabi.',
+			'Invention: six guilds down the west wall, each yard with its master’s hall and its own workshop: forges for the Sword Guild, a casting pit and bell for the Founders, a climbing kiln for the Tile Masters, a pagoda in scaffolding for the Builders, dye vats and racks of silk for the Silk Guild, and a painting pavilion for the Painters. The Overseer’s Hall on the great hall platform is the crown’s, not the clans’, and Iksan is Euija’s refuge from them.',
+			'In the chronicle the guilds are Baekje’s chaebol: an oligopoly of craft with royal backing, and the one estate the Buyeo house holds without the Eight Clans.'
+		],
+		eras: [{ year: 655, en: '655 · Euija', ko: '655 · 의자왕' }]
+	},
+	{
 		id: 'pyongyang',
 		ready: true,
 		flag: 'goguryeo',
@@ -218,6 +242,25 @@ export const STAGE_SITES: StageSite[] = [
 		defaultYear: 640
 	},
 	{
+		id: 'hwarang',
+		ready: true,
+		flag: 'silla',
+		group: 'kingdoms',
+		basis: { kind: 'fictional', note: 'The hwarang and Seochulji are record; no training ground of theirs is known. The plan follows the Hwarang Educational Institute at the east foot of Namsan, Gyeongju, in outline.' },
+		en: 'The Hwarang Yard',
+		ko: '화랑 연무장',
+		place: 'The flat at the east foot of Namsan, Gyeongju, beside the pond of Seochulji',
+		years: 'The 610s–640s, Classes 51 to the break of the score',
+		refs: [],
+		facts: [
+			'Record: Silla’s hwarang (花郞) and their bands from King Jinheung’s reign; the Samguk Sagi says they trained by going out among the mountains and rivers, and that Kim Yushin at seventeen prayed alone in a cave on the Middle Peak. Namsan, south of the capital, is full of the Silla dead and of Buddhas cut into its rock.',
+			'Record: Seochulji (書出池), the pond on Namsan’s east foot where a letter rose out of the water to King Soji in 488 and saved his life (Samguk Yusa). It is still there.',
+			'Placed: no training ground of the hwarang has been found or recorded. The chronicle puts it on the flat between Seochulji and the hill, where the Hwarang Educational Institute (화랑교육원) has taught young people in the hwarang’s name since 1973.',
+			'Invention: the plan follows that institute in outline, as the Tehak follows the Minjok Leadership Academy: the halls up the slope against Namsan, the field in front of them, the archery range along the south. The painted wall, the timber gate, the tally board of 108 to 108 and the dueling square are ours.'
+		],
+		eras: [{ year: 640, en: '640 · Seondeok', ko: '640 · 선덕여왕' }]
+	},
+	{
 		id: 'taehak',
 		ready: true,
 		flag: 'goguryeo',
@@ -225,12 +268,12 @@ export const STAGE_SITES: StageSite[] = [
 		basis: { kind: 'fictional', note: 'The Taehak’s founding in 372 is recorded; its site and buildings are not. The plan follows the Korean Minjok Leadership Academy at Hoengseong, the style the chronicle’s board.' },
 		en: 'The Tehak',
 		ko: '태학',
-		place: 'Goguryeo’s Grand Academy, walled on a hillside above Gungnae (Ji’an, Jilin), on the Amnok',
+		place: 'Goguryeo’s Grand Academy, walled on a hill in Pyongyang, the capital from 427',
 		years: 'Founded 372 by King Sosurim',
 		refs: [{ src: '/pl_taehak.png', caption: 'Chronicle board — the Tehak on its walled hill' }],
 		facts: [
 			'Record: in 372, the second year of King Sosurim, Goguryeo sets up the Taehak (太學) to teach the sons of the nobility (Samguk Sagi). It is the first state school on the peninsula. The capital then is Gungnae (국내성), on the north bank of the Amnok at modern Ji’an in Jilin, China, so the school is founded there. Its exact site and its buildings are not recorded.',
-			'Placed: the chronicle keeps the Tehak at Gungnae after the court moves to Pyongyang in 427, on the hills above the old capital, with Hwando’s mountain fort behind it. The Gwanggaeto Stele (414) stands on the plain below.',
+			'Placed: the Tehak trains the state’s officers, so it moves south with the court when Jangsu takes the capital to Pyongyang in 427, as the court’s other institutions do. Where in Pyongyang it stood is not recorded; the chronicle walls it on a hill in the city. Gungnae stays a second capital, with the old kings’ tombs and the Gwanggaeto Stele (414).',
 			'Invention: the plan is the Korean Minjok Leadership Academy (민족사관고등학교), a boarding school in hanbok at the foot of Deokgo-san in Hoengseong, almost building for building from its survey. The twin halls face the training yard across a stream, the tall dormitory stands uphill to the south-east, the ninety-nine-bay hanok, the gym and the archery range stand where they do there.',
 			'What it became: the running track is gone. The pitch is a plain training yard of packed earth, with cutting posts, wooden horses, a lance run down its west side and, in the middle, the dueling square (비무대): a raised square of stone flags with a post at each corner, where whoever leaves the square has lost. The ball field by the gate is a polo ground, the tennis courts are ssireum rings, the golf range is the stables, and the grandstand is a commanders’ terrace. The archery pavilion keeps its real name, Sacheonjeong (思天亭), and its 145 m range.',
 			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
@@ -252,7 +295,9 @@ export const STAGE_SITES: StageSite[] = [
 			'In 645 Taizong’s army sits under Ansi for some three months and leaves without it. The commander is unnamed in the histories this chronicle uses.',
 			'The usual identification is the Yingchengzi fortress at Haicheng: stone walls along a horseshoe of ridges round a valley, a gate where the valley opens.',
 			'For sixty days the Tang heap an earthen mound against the south-east wall. It slumps onto the wall, the defenders take it, and the Tang never win it back.',
-			'The usual identification puts Ansi in the Qianshan foothills, ridges on every side but the valley mouth. The red command halls on the summit, above a sea of cloud, are the board’s invention.'
+			'The usual identification puts Ansi in the Qianshan foothills, ridges on every side but the valley mouth. The red command halls on the summit, above a sea of cloud, are the board’s invention.',
+			'Taizong turns back in the ninth month: the Liaodong cold came early, the grass withered and the water froze (Zizhi Tongjian). The stage shows that autumn.',
+			'The ring is drawn a couple of kilometres round, with low battered walls and bastions without towers, as Goguryeo built in Liaodong; the exact measure is ours.'
 		],
 		eras: [{ year: 645, en: '645 · the siege', ko: '645 · 안시성 싸움' }]
 	},
@@ -524,16 +569,48 @@ export const STAGE_SITES: StageSite[] = [
 		},
 		en: 'The Museum',
 		ko: '박물관',
-		place: 'A walled court of four halls: Relics, Flowers, Objects and Characters',
+		place: 'A walled court of five halls: Relics, Flowers, Objects, Characters and Vehicles',
 		years: 'Open every day',
 		refs: [],
 		facts: [
-			'Four halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters beside the gate.',
-			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to IV.',
+			'Five halls stand round a paved yard inside a tiled wall, the gate on the south, the way a palace or a county school is laid out: Relics on the north, the largest, under a double roof; Flowers on the east; Objects on the west; Characters and Vehicles either side of the gate.',
+			'Each hall carries its name in gold on a black lacquered board under the eaves, framed in painted bands of red, green and gold, as a palace hall does. A hall’s number is the museum’s own: I to V.',
 			'Click a hall or its name to go in. Every hall has its own way back to the court on the Halls shelf.'
 		],
 		eras: [{ year: 600, en: 'The museum', ko: '박물관' }],
 		light: 'day'
+	},
+	{
+		id: 'vehicles',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'mixed',
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+		},
+		en: 'Vehicles',
+		ko: '탈것',
+		hall: { en: 'Vehicles', ko: '탈것', no: 'V' },
+		place: 'A broad river under open sky: every kingdom’s ships afloat at true size, the gods’ vehicles at the far side',
+		years: 'The founding myths through 676',
+		refs: [
+			{ src: '/obj_haemosu_chariot.png', caption: 'Haemosu’s Five-Dragon Chariot (오룡거)' },
+			{ src: '/ship_tang.png', caption: 'Tang tower ship' },
+			{ src: '/ship_goguryeo.png', caption: 'Goguryeo warship' },
+			{ src: '/ship_baekje.png', caption: 'Baekje ship' },
+			{ src: '/ship_silla.png', caption: 'Silla ship' },
+			{ src: '/ship_yamato.png', caption: 'Yamato ship' },
+			{ src: '/ship_ayuta.png', caption: 'Heo Hwang-ok’s Ayuta ship' },
+			{ src: '/ship_tamla.png', caption: 'Tamla boat' }
+		],
+		facts: [
+			'Everything here stands at true size, so the sizes argue with each other: the Tang tower ship is 35 m and its castle rises 12 m over the deck; the Yamato boat beside it is 15 m with a rail at a rower’s knee. That difference is the battle of the White River in 663.',
+			'The ships of Samhan are flat-bottomed: no keel, a broad floor that sits upright on a tidal flat when the sea goes out, the ends cut square. Every Korean hull ever dug up is built so, from the 8th-century Yeongheungdo wreck to the Goryeo cargo ships.',
+			'Across the river ride the gods’ vehicles: Haemosu’s gold chariot, the car alone, in the air over the water, and Bari’s dragon boat, which turns land and sky to water under it.'
+		],
+		eras: [{ year: 600, en: 'The river', ko: '강' }]
 	},
 	{
 		id: 'flowers',
@@ -732,7 +809,7 @@ export const STAGE_SITES: StageSite[] = [
 			{ src: '/research/abroad-takamatsuzuka-women.jpg', caption: 'Yamato: the women of Takamatsuzuka' }
 		],
 		facts: [
-			'A hundred and forty-four figures stand at true height, from Kim Alji, the boy out of the gold box, at 1.02 m to Seolmundae Halmang, the giant grandmother of Jeju, at 2.10 m. Each stands on a modelled human body with a face, and the body is built for the person: the old and the young are shorter and slighter, Queen Sunduk is a small woman, women stand shorter than men, the generals are broad, and Habek, the Dragon King and the Rabbit King are larger than anyone. Skin, hair and eyes follow the character where the chronicle says anything: the dead are ashen, the fury of fire has white eyes, Gusamsin green ones. The clothes are measured from the body and cut round it in layers the way they go on: trousers or skirt, the coat with its collar band, the belt, armour laced over that, a monk’s kasaya over the left shoulder, and the cap, crown or helmet last. After they are cut, every piece is checked against the body and let out wherever it would pass through it. Court dress stands with the hands joined before the belt; soldiers and travellers stand with their arms down.',
+			'A hundred and forty-four figures stand at true height, from Kim Alji, the boy out of the gold box, at 1.02 m to Seolmundae Halmang, the giant grandmother of Jeju, at 2.10 m. Each stands on a modelled human body, a man’s, a woman’s, a boy’s or a girl’s, at MakeHuman’s own body for that height (the hall of bodies shows them bare), and the body is built for the person: the old and the young are shorter and slighter, Queen Sunduk is a small woman, women stand shorter than men, the generals are broad, and Habek, the Dragon King and the Rabbit King are larger than anyone. Skin, hair and eyes follow the character where the chronicle says anything: the dead are ashen, the fury of fire has white eyes, Gusamsin green ones. The clothes are measured from the body and cut round it in layers the way they go on: trousers or skirt, the coat with its collar band, the belt, armour laced over that, a monk’s kasaya over the left shoulder, and the cap, crown or helmet last. After they are cut, every piece is checked against the body and let out wherever it would pass through it. Court dress stands with the hands joined before the belt; soldiers and travellers stand with their arms down.',
 			'Nothing on a head or in a hand is modelled twice. Every crown, cap, helmet, sword, bow and halberd that is a relic is the piece from the hall of crowns and relics, and the panel of each figure links to it: Haemosu wears the crow-feather cap and carries the dragon sword at his belt, Kim Yushin the Treasure Sword, King Gunchogo holds the Seven-Branched Sword, and the Heaven–Earth King wears the iron band on his brow.',
 			'Emperor Taizong stands twice: in the ochre-yellow robe and soft cap of every day, the colour no one else may wear, and in the gunmian of the Tang statute, the black robe and crimson skirt carrying the Twelve Ornaments under a crown of twelve bead strings. Wu Zetian stands as she was before she was empress, a consort of the second rank, red within and green over, with eight gold flower plaques in her hair. Gaozong, Taizong’s son, wears the same everyday robe a shade more orange. Across the sea stand the sovereigns of Yamato in the story: Prince Naka no Ōe, later Tenji, in the orange of his princely years and the small black cap of the Asuka court, Kōtoku, and Empress Saimei, who died in 661 at Tsukushi sending the fleet for Baekje. Her captains stand with them: Echi no Takutsu, his hair looped at the ears, who fell at Baekgang in 663, and the bearded Abe no Hirafu in his red cape, who had sailed against the Emishi in the north. Beyond the court stand two peoples Yamato fought and ruled: the Hayato of southern Kyushu with the scroll shields that were found at the Heijō palace, and an Emishi hunter of the north.',
 			'Envoys stand as the scrolls painted them. The Tang scroll of envoys sets Silla, Baekje and Goguryeo side by side: Silla’s man with long loose hair under a small black cap, Baekje’s in green banded red, Goguryeo’s in red with two feathers in his cap. The Liang scroll adds the barefoot envoy of Wa. The Samarkand mural’s two men with feathered caps and ring swords are usually read as Goguryeo’s and sometimes as Silla’s, so they stand in the row of Other, with the man of Old Joseon and the chronicle’s Tibetan and Persian envoys, who talk to Kim Chunchu in Chang’an in 648: the figures no one kingdom can claim.',
@@ -742,12 +819,50 @@ export const STAGE_SITES: StageSite[] = [
 			'The common cut of all Samhan is a jacket or long coat closed across the front with a band of a second colour at collar, cuff and hem, over wide trousers for men and a pleated skirt for women. The murals show it closing to the left as often as to the right. Rank shows in the colour, the width of the sleeve and what is on the head.',
 			'Colour is rank. Silla’s law of 520: purple for ranks one to five, crimson six to nine, blue ten and eleven, yellow below. Baekje: purple with a silver flower for the first six ranks, crimson for seven to eleven, blue for twelve to sixteen. Goguryeo: a blue gauze cap for the highest, crimson next, two feathers in it. Tang: purple, crimson, green, blue.',
 			'Silla changes its dress inside the story. The men put on the Tang round-collared coat and futou in 649, a year after Kim Chunchu’s embassy; the women follow by royal order in 664. Both are here beside the older dress.',
-			'Armour is of two kinds. Lamellar is hundreds of small plates, round at the head and square at the foot, laced in rows with each row hanging outside the one above; long plates draw it in at the waist and a skirt of plates flares below. Goguryeo’s horsemen wear it from collar to ankle, and Silla, Baekje, Tang and Yamato all wear versions of it. Goguryeo’s soldiers in the murals mostly wear a peaked helmet with a red wing at each temple, and a round collar of plates standing closed round the neck (경갑); the horned helmet is rarer, and here only King Gwanggeto wears it. Plate is a rigid shell of long riveted strips, and it is Gaya’s. Baekje’s armour from Gongsanseong is lamellar in lacquered hide, dated 645 in red characters on the plates.',
+			'Armour is of two kinds. Lamellar is hundreds of small plates, round at the head and square at the foot, laced in rows with each row hanging outside the one above; long plates draw it in at the waist and a skirt of plates flares below. Here every plate is its own piece of metal, lapped on its neighbour; come close and the rows have edges. Goguryeo’s horsemen wear it from collar to ankle, and Silla, Baekje, Tang and Yamato all wear versions of it. Goguryeo’s soldiers in the murals mostly wear a peaked helmet with a red wing at each temple, and a neck guard of long upright plates standing round the neck and tied at the throat (경갑); the horned helmet is rarer, and here only King Gwanggeto wears it. Plate is a rigid shell of long riveted strips, and it is Gaya’s. Baekje’s armour from Gongsanseong is lamellar in lacquered hide, dated 645 in red characters on the plates.',
 			'A vermilion 人 seal on a caption marks a named person of the chronicle wearing the chronicle’s own design; captions without a seal are types reconstructed from murals, finds and the histories. Sort by category, by nation, by gender, or with the characters apart from the types, or show the characters alone; a tall banner at the end of each row names it, with a band of colour for each nation in the row and the number of figures standing there. By nation, each family stands together in its row with its name on a plaque before it: the royal Kim of Surabol from Jinpyung to Munmu, the Kim of Gaya with Yushin and his sister Munhee, the Buyeo, the Go, the Yeon, the houses of Li and of Yamato. Type a name in Find to bring anyone forward.',
 			'Turn the Wind on: hems, great sleeves, sash ends, headbands, capes, shawls and helmet plumes move, all one way. Yeon Gesomun carries his five swords fanned across his back; walk round him.'
 		],
 		eras: [{ year: 600, en: 'Armour & dress', ko: '갑옷·복식' }],
-		credit: 'Sources: Samguk Sagi (Treatise on Dress; annals of Jindeok 3 and Munmu 4); Samguk Yusa 1–2; Book of Zhou 49; Book of Sui 81; Old Book of Tang 45 (carriages and dress), 83 and 199; Tang Huiyao 31; Records of the Three Kingdoms 30; Book of Jin 97; Tang Liu Dian 16; Nihon Shoki 7, 22 and 26–27; Yi Gyubo, Lay of King Dongmyeong. Murals: Anak 3, Deokheung-ri, Muyongchong, Ssangyeongchong, Susan-ri; Qianling tombs; Takamatsuzuka. Finds: Jjoksaem C10 and Yonggang-dong (Gyeongju), the Hayato shields of the Heijō palace (Nara), Gongsanseong (Gongju), Toerae-ri and Yangdong-ri (Gimhae), Jisan-dong 32 (Goryeong), the Ōta haniwa warrior (Tokyo National Museum). Body forms: Quaternius, Universal Base Characters (CC0), reshaped for each figure.'
+		credit: 'Sources: Samguk Sagi (Treatise on Dress; annals of Jindeok 3 and Munmu 4); Samguk Yusa 1–2; Book of Zhou 49; Book of Sui 81; Old Book of Tang 45 (carriages and dress), 83 and 199; Tang Huiyao 31; Records of the Three Kingdoms 30; Book of Jin 97; Tang Liu Dian 16; Nihon Shoki 7, 22 and 26–27; Yi Gyubo, Lay of King Dongmyeong. Murals: Anak 3, Deokheung-ri, Muyongchong, Ssangyeongchong, Susan-ri; Qianling tombs; Takamatsuzuka. Finds: Jjoksaem C10 and Yonggang-dong (Gyeongju), the Hayato shields of the Heijō palace (Nara), Gongsanseong (Gongju), Toerae-ri and Yangdong-ri (Gimhae), Jisan-dong 32 (Goryeong), the Ōta haniwa warrior (Tokyo National Museum). Body forms: MakeHuman (CC0), made with MPFB in Blender and reshaped for each figure.'
+	},
+	{
+		id: 'bodies',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'The bodies under the clothes of the hall of dress, shown bare: a man, a woman, a boy and a girl from MakeHuman, a present-day open model of the human figure, set to its East Asian measure, with their builds, a range of skins, the same bodies made again as the seven other peoples of the story’s ten (a Turk, a Tibetan, a man of the southern seas, an Indian, an Arab, a Persian and a Westerner), and the cuts of eye and of face a figure may be given. They are a tool for cutting clothes on, not a reconstruction: nothing here claims how tall, how built or what colour the people of the Three Kingdoms or their neighbours were. Click a figure to bring it forward.'
+		},
+		en: 'Bodies',
+		ko: '몸',
+		hall: { en: 'Bodies', ko: '몸', no: 'V' },
+		place: 'Open hall of the four bare bodies every dressed figure stands on: their heights, poses, builds and skins, seven other peoples, cuts of eye and face, nineteen heads of hair and expressions as busts, and a trial of a painted look',
+		years: 'A present-day model',
+		refs: [],
+		facts: [
+			'Four bodies stand at the back: a man and a woman of twenty-five, a boy and a girl of ten. Every dressed figure in the hall of dress stands on one of them. They are MakeHuman’s, made with its broad measures (sex, age, muscle, weight, proportion, height) and none of its fine body shapes; only the face is taken further. They share one mesh of 13,774 points and one skeleton.',
+			'Height is MakeHuman’s own. Each body comes with MakeHuman’s shortest and tallest of itself, and a figure of any height between is the blend of the two that MakeHuman would make, in the mesh and in the joints of the skeleton. A tall body is longer in the leg and smaller in the head against its height; a short one is the other way. The row of heights shows each body from one end of the measure to the other. Past either end there is no more of the measure: the two figures of the hall of dress taller than MakeHuman’s tallest are that body made larger.',
+			'A figure’s clothes are still cut at one size. Each body is brought to 1.72 m to be measured and dressed, and the finished figure is then set to its own height, so the body that comes out is MakeHuman’s at that height. What is worn on the head is sized to the head: a child’s head is wider against its body than a grown man’s, and a cap made for one would not sit on the other.',
+			'They are rigged. The skeleton is MakeHuman’s game skeleton: 53 bones, a pelvis, three joints of spine, neck and head, collarbone, upper arm, forearm and hand each side with three joints to every finger, thigh, calf, foot and toes. The row of poses turns those bones: walking, kneeling, drawing a bow, a guard, a bow, both arms raised, running, waving. In the halls the poses are held still; the skin follows the bones by its weights and is then fixed. The same skeleton, bone for bone, is the one Hallakgungi moves on in the Characters hall.',
+			'The builds are MakeHuman’s too, and they stand as two rows from thin to heavy: for a man skinny, average, fit, heroic, mighty, soft, large and stout, then old and young; for a woman skinny, average, fit, heroic, curvy, a mother’s build, soft, large and stout, then old and young. Each is the same man or woman made again with other measures of muscle, weight and age (the curvy and the mother’s with the breast measure too), kept in the body’s file as a shape the body moves to, with that body’s own joints. Three are not shapes of their own but part of the way along one: fit is six tenths of the heroic change, soft four tenths of the stout, and mighty goes half as far again past the heroic, beyond MakeHuman’s own most muscle. The heavy ones are carried past MakeHuman as well: its heaviest body is solid and not round, so the stout build takes its change seven tenths further and the large build a third. The file holds each build at the middle height only; on a taller or shorter figure the change is made larger or smaller with the body, which is close to what MakeHuman would make and not exactly it. The children have no builds.',
+			'Flat skin hides muscle, so a body’s trunk takes a second shade where a drawing would put one: under a surface that faces down (the chest of a strong man, a breast), and in the hollows between muscles, which are found by smoothing the trunk over a few centimetres and marking where the skin lies under the smoothed one. A thin body shows a breastbone and a navel; a mighty one its chest, the line down its belly and the muscles beside it. Nothing is drawn by hand, and the arms, legs and face take no such shade.',
+			'Four Korean skins stand in a row, on a man and on a woman: fair, average, tanned and sun-dark. No record says what colour the people of the Three Kingdoms were; the four are the present-day range, there so a court lady can be told from a soldier after a summer in the field. Any figure in the hall of dress can be given one.',
+			'The story counts ten peoples. Three of them, Samhan, Hwa and Wa, share the one body and face here, and the other seven each have a man and a woman, standing from the nearest neighbour to the far west: a Turk of the steppe (the Göktürks of the sixth and seventh centuries, on the Mongolian steppe, not the people of present-day Turkey: drawn between a Korean and a Westerner, with a nose a little larger), a Tibetan, a man of the southern seas, an Indian, an Arab, a Persian and a Westerner. Three have a shape of their own: an Indian (the Samguk Yusa brings Queen Heo Hwangok from Ayuta, which tradition places in India), a Persian (a Sasanian envoy is in the cast, and western glass lies in Silla’s tombs) and a Westerner (the Tang knew the Eastern Roman empire as Fulin, and a mural of 706 in the tomb of the Tang prince Li Xian shows an envoy scholars read as one beside a man of Silla). MakeHuman has only three broad measures of a people, East Asian, European and African, so each of those three is a mix we chose with its own face in place of the Korean one, and the drawn face is measured on that body. The other four are part of the way along those shapes (the Turk four tenths of the way to the Westerner, the Arab between the Persian and the Indian, the man of the southern seas four tenths of the way to the Indian, the Tibetan a little toward the Westerner), each with a cut of nose and a drawing of its own. They are drawn to be told at a glance: the Persian by a large hooked nose, deep-set eyes with a fold in the lid and a long head; the Westerner by the long head again, a long straight nose, a brown brow, a grey-blue eye and a skin pinker than any Korean one; the Indian by a straight full nose, a fuller lip and an eye lined all round. A high nose shows from the front as a drawing shows it, by the shaded plane of its far side and the line under its tip, and from the side by an outline that runs the whole nose. Nose and long head are carried a little past life for the Persian and the Westerner, as a drawing does. They are approximations to cut clothes on, in one middle skin each of a wide range, and no measurement of anyone. A people and a build can be taken together.',
+			'From the side a face is cut as a drawing cuts it. The modelled nose, with its wings and nostrils, is melted away with the rest of the face, and a wedge is cut in its place: one ridge from between the eyes out to a point, two flat sides, a short plane back under the tip; a little of the lips and the chin is put back on the face’s middle line. The eyes, made so large, would stand out of the head and show on its outline; they are set back into it as they are grown. The Korean nose is small, scooped and a little upturned.',
+			'One face can be told from the next by its cut of eye and of face. Four cuts of eye stand in a row: the fox’s (Hallakgungi’s: long and narrow, the lower edge nearly straight, the upper an arch, the outer corner lifted), round, sleepy and the hawk’s. Each is the plain eye with its lids turned about the eyeball. Four cuts of face stand beside them: round, long, square and sharp, each MakeHuman’s own shape of the head and chin. They are ours, a drawing’s shorthand for a temper, and say nothing of anyone’s real face.',
+			'The peoples, the cuts of eye and face and the expressions stand as busts: head and shoulders, cut in a curve across the chest as the author’s concept art cuts its portraits, 1.7 times life on a turned socle, so a face can be read from the floor. A bust is the same body with what lies under the cut left out.',
+			'Each people is marked by more than the shape of its face, as a drawing marks it: a man’s beard or moustache laid on as one flat shape (a drooping moustache for the Turk, an upturned one for the Indian, full beards for the Arab, the Persian and the Westerner), a red mark on an Indian brow, the red-painted face of Tibet, and skins set further apart. Each bust’s own note says which of these is record and which is ours; most are ours.',
+			'Twenty-five heads of hair stand as busts in a plain white collar, in four rows by nation, each with a sign a reader should know it by from across a courtyard. The Samhan: a tall bare topknot bound at its foot with white cloth, a boy’s or a girl’s braid, a wife’s braid wound round the head or a knot on the nape with a binyeo through it; no rings. Tang: a fuller knot never tied with cloth, under a small crown with a pin through it or hidden under the black futou; children in twin knots and twin loops; ladies in high knots and standing rings, and a consort’s rank counted in gold flower plaques. Yamato: a loop bound at each ear, a small lacquered cap, a lady’s hair let down. The north: shaven heads with a braid or temple locks, and the Turks’ curtain of plaits. Each note says whether it rests on a record, on writing about the murals, or on us.',
+			'The hair is lit as hair is in film and games: a hair shines along its own length, so the light lies in bands across the strands, a narrow white one and a broad one in the hair’s colour, broken up lock by lock. Knots are the hair twisted into a rope and wound; braids and locks grow from the scalp and lie on the neck and the back; a few locks a comb never catches hang before the ear and at the nape; and whatever hangs moves in the hall’s wind, more toward its end. It is still a combed surface with a strand picture on it, not single hairs. The same busts are the pictures of the wiki’s entries on hair.',
+			'Six expressions stand as busts, a man and a woman each: calm, a smile, laughter, anger, sorrow and surprise. Each is lids turned about the eyeball, brows set and a mouth drawn, and nothing under the skin moves.',
+			'A last row is a trial of a second look, after the Hallakgungi that Rodin made from the story’s own stills: no ink, skin shaded softly from the light through a warm band into terracotta, and the features brushed on, with a brown eye and a closed smile. It is the same body, profile and skeleton as the drawn look, and it is ours. It has the Rodin’s colours and softness and not its sculpted face or hair; the hair and the clothes are not painted yet. Any hall opened with ?look=painted in its address shows every figure this way.',
+			'The faces are drawn, not likenesses, and the look is the author’s own concept art for the comic, in the manner of a shonen manga: ours, and no record of any face. Four things make it. The shape is MakeHuman’s, moved with its own face measures toward a Korean head: a skull short from front to back and flat behind, a full upright forehead with no ridge over the eyes, high broad cheekbones, a short nose with a low bridge and a rounded tip; then large open eyes, a small mouth, a broad square jaw for a man and a pointed oval for a woman or a child. Then the face is made simple, as a drawing is: the nose, the modelling of the lips and the hollows of the sockets are melted into one smooth surface, each eye is made larger still, lids and lashes with it, and a drawing’s profile is cut into it. The skin is paint: one flat peach after the concept art, one warmer tone where the form turns away, no shadow cast on it, and it keeps that colour whatever the hall’s light. Round every body runs an inked outline. The rest is ink laid on the head from the front: a man’s brow is a heavy black wedge standing on the eye, low beside the nose and climbing outward, and it cuts the top of his eye straight across; a woman’s is a thin arch over a heavy lash line with a flick; the nose is one bold angular stroke down its side and hooked under the tip, since so low a nose would not show from the front without it; the mouth is one line. The eyes are one picture drawn on that face’s own openings: clean white, and a tall dark oval hung from the upper lid with a paler crescent below and one small catchlight. Three earlier tries are worth knowing. Lines over a head modelled true to life read as a likeness gone wrong; large round eyes with a wide pupil on a child’s head read as a doll; and long narrow eyes on softly lit skin, after the painted stills, were still not the fun of a drawing. The dressed figures in the hall of dress wear the same faces, their brows in the colour of their hair. What it is not: only the skin is drawn, so the hair is still a plain lit cap and the clothes are lit like the hall; a man’s face and a woman’s are each one face unless a figure is given another cut of eye or of face, and no character’s own features are drawn yet; and the paint does not darken at night as a lit thing would.'
+		],
+		eras: [{ year: 600, en: 'The four bodies', ko: '네 몸' }],
+		credit: 'Body forms: MakeHuman (CC0), made with MPFB in Blender (scripts/blender/make-hall-human.py).'
 	},
 	{
 		id: 'hallakgungi',
@@ -773,11 +888,13 @@ export const STAGE_SITES: StageSite[] = [
 		facts: [
 			'An oval Korean face, fair and softly shaded, dark brown eyes and a small smile. Black hair in a small topknot under a black cloth headband, loose strands at the temples. He is about fifteen and 1.60 m tall.',
 			'A sage-green po over a white inner collar, a dark teal git and goreum, dark trousers bound above the ankle, and straw shoes. On his back is the gardener’s basket, the relic of his office: a 구덕, the low oval bamboo basket of Jeju, slung on a braided rope, since the song of Hallakgungi (이공본풀이) is a Jeju song. In it are the flowers of the Western Field from the Flowers hall. The 구덕 itself stands in the Relics hall among the things of daily life.',
-			'Five figures of him stand in a row, so the ways of building him can be compared; the Compare view shows them all. In the middle is Heewon’s sculpt (made from the chronicle’s sheet with the image-to-3D tool Rodin), cut into layers and rigged. On its left is the sculpt as Rodin made it, uncut and unrigged, in its own painted colours: the measure the others are made to. On its right is the first figure built for the stage, a MakeHuman body with hair and cloth cut in code. At the two ends stand the tailored figures. The moves, faces and dress buttons work the three that share his skeleton: the middle one and the two tailored ones.',
+			'Seven figures of him stand in a row, so the ways of building him can be compared; the Compare view shows them all. In the middle is Heewon’s sculpt (made from the chronicle’s sheet with the image-to-3D tool Rodin), cut into layers and rigged. On its left is the sculpt as Rodin made it, uncut and unrigged, in its own painted colours: the measure the others are made to. On its right is the first figure built for the stage, a MakeHuman body with hair and cloth cut in code. Beyond those stand the tailored figures, two on each side. The moves, faces and dress buttons work the five that share his skeleton: the middle one and the four tailored ones.',
 			'Ten faces can be chosen below the view (calm, smile, laugh, wink, shy, surprised, sad, crying, angry, asleep). On the sculpt’s head the face is painted and repainted; on the MakeHuman head it is set from expression units, and the eyes turn on bones of their own. He blinks, and looks at the camera.',
 			'He stands on a skeleton with the bone names animation tools expect (pelvis, spine, clavicle, upperarm, lowerarm, hand, thigh, calf, foot). Eleven moves can be chosen, each a loop or a pose he eases into. Standing, talking, walking, a stately walk, running and dancing are clips from Quaternius’s Universal Animation Library (CC0), fitted to his skeleton; the wave, the bow, the jump, kneeling and kneeling to plant a flower were made by hand. The run is held a little nearer the body than the library’s. Set down lays the basket on the ground with the flower in it and frees his right arm; Pick up puts them back.',
 			'The middle figure is the sculpt dressed in layers, each a mesh of its own on the one skeleton: a body in white underwear (속바지), the sculpt’s head, a white inner robe (속포), the teal trousers, the green po, the boots and a black cloth headband. The robes are the sculpt’s own surface cut apart by colour, so they keep its look, and they are torn where the basket and the arms hid the cloth from the tool that made it. The Dress buttons beside the faces take the layers off: Dressed, Inner robe, Underwear.',
-			'The two tailored figures are made the other way round, the way a studio builds a character. The public-domain MakeHuman body (CC0), a Korean boy of fifteen at the sculpt’s height, stands with his arms out, and each garment is cut for him as a clean sheet: the po with its crossed git, white 동정 and sash, an inner robe with long sleeves and black cuffs, and trousers gathered into the boots. The cloth carries a plain-weave texture and is bound to the bones under it, and the skirt swings from the thighs. The one at the left end wears the sculpt’s head and painted face on a neck of its own; the one at the right end wears the MakeHuman head. Both have five jointed fingers: the hands rest a little curled, and the right closes round the flower he carries.'
+			'The two tailored figures are made the other way round, the way a studio builds a character. The public-domain MakeHuman body (CC0), a Korean boy of fifteen at the sculpt’s height, stands with his arms out, and each garment is cut for him as a clean sheet: the po with its crossed git, white 동정 and sash, an inner robe with long sleeves and black cuffs, and trousers gathered into the boots. The cloth carries a plain-weave texture and is bound to the bones under it, and the skirt swings from the thighs. The one at the left end wears the sculpt’s head and painted face on a neck of its own; the one at the right end wears the MakeHuman head. Both have five jointed fingers: the hands rest a little curled, and the right closes round the flower he carries.',
+			'The figure at the far left wears the same garments and the sculpt’s head on another body: Quaternius’s Universal Base Character (public domain, CC0), a stylized game body with its own hands, moved onto his skeleton bone by bone, stretched to his limbs’ lengths and thinned to his girth, its painted shorts turned white as his underwear. Its robe falls straighter than the MakeHuman one’s. The free kit has only grown, heroically muscled bodies, so under the clothes he is a man’s build made slight, not a boy of fifteen; the kit’s teen bodies are in its paid edition.',
+			'The figure at the far right wears them on the body of the hall of bodies: MakeHuman’s grown man as that hall makes him young (about sixteen), brought to 1.60 m, with the joints MakeHuman gives that height. It is the slightest of the bodies here and the only one built as a boy of his age, and its white underwear is painted on the skin with a soft edge. Its head and face stay the sculpt’s: the hall’s drawn and painted faces are made for figures that stand still, and are not yet carried on a moving one.'
 		],
 		eras: [{ year: 600, en: 'The Gardener', ko: '꽃감관' }],
 		light: 'day'

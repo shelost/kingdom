@@ -1373,6 +1373,49 @@ export const MINI_SITES: MiniSite[] = [
 		]
 	},
 	{
+		id: 'hwarang_yard',
+		en: 'Hwarang Yard',
+		ko: '화랑 연무장',
+		wiki: 'hwarang_yard',
+		/* at the foot of Namsan, south of Gyeongju: the chronicle's own place for the bands' training ground (Heewon, 2026-12-10) */
+		at: [129.2105, 35.774],
+		pieces: [
+			{
+				at: [129.2105, 35.774],
+				lay: 'model',
+				status: 'placed',
+				scale: 1.3,
+				what: 'The Hwarang Yard: packed earth, a painted wall, banners of the bands, archery butts, a gate. The hwarang are real (Samguk Sagi); the yard at Namsan’s foot is the chronicle’s own',
+				make: (b) => {
+					/* the packed-earth court, walled on three sides in vermilion, the gate on the south */
+					box(b, 'earth', ID, 0, 0.15, 0, 34, 0.3, 24);
+					box(b, 'wallRed', ID, 0, 1.6, -12, 34, 3.2, 0.9);
+					box(b, 'wallRed', ID, -17, 1.6, 0, 0.9, 3.2, 24);
+					box(b, 'wallRed', ID, 17, 1.6, 0, 0.9, 3.2, 24);
+					box(b, 'tile', ID, 0, 3.4, -12, 35, 0.5, 2.4);
+					gateTower(b, M(0, 14), 8, 'tile');
+					/* the bands' banners: one pole each, a silk in each colour */
+					['#2f5fb3', '#f4f1ea', '#d2412e', '#e2b532', '#2a2a2e'].forEach((c, i) => {
+						const x = -12 + i * 6;
+						cylinder(b, 'bark', ID, x, 4.5, -8, 0.15, 0.2, 9, 6);
+						const g = new THREE.BoxGeometry(2.6, 1.8, 0.08);
+						g.translate(x + 1.4, 7.8, -8);
+						b.pushColored('cloud', g, c);
+					});
+					/* archery butts on the east side, straw targets on posts */
+					for (let i = 0; i < 3; i++) {
+						cylinder(b, 'bark', ID, 14, 1.2, -4 + i * 4, 0.15, 0.18, 2.4, 6);
+						cylinder(b, 'thatch', ID, 14, 2.6, -4 + i * 4, 0.9, 0.9, 0.35, 10);
+					}
+					/* a low pavilion where the masters sit */
+					hallLite(b, M(-9, 4), { w: 10, d: 6, h: 3.4, base: 0.6, tile: 'tile' });
+					broadTree(b, ID, -22, -4, 14);
+					pine(b, ID, 22, 8, 16);
+				}
+			}
+		]
+	},
+	{
 		id: 'tamla',
 		en: 'Tamla',
 		ko: '탐라',

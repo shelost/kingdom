@@ -24,9 +24,11 @@ export type Layers = {
 	water: boolean;
 	/** A thing's own fire, smoke, glow and sparks, where it has them: the flowers of the Western Field. */
 	effects: boolean;
+	/** The myth over a real place, where the site has one (none yet). On by default, as on the map. */
+	myth: boolean;
 };
 
-export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true };
+export const DEFAULT_LAYERS: Layers = { nature: true, wind: true, clouds: true, mist: true, birds: true, lamps: true, water: true, effects: true, myth: true };
 
 /** A feature that belongs to some years of a site: `from` inclusive, `to` exclusive. */
 export type EraRange = { from?: number; to?: number };
@@ -174,7 +176,9 @@ export type BuildOptions = {
  * its tiers); `owner` stands each person's own things together and leaves out what belongs to no one;
  * `truth` sets what was dug up or written down apart from what the chronicle placed or made up.
  */
-export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner' | 'truth';
+export type GallerySort = 'category' | 'nation' | 'kind' | 'gender' | 'tier' | 'owner' | 'truth' | 'group' | 'clan';
+/** A wiki group some of a hall's people belong to, and how many of them stand in the hall. */
+export type GalleryGroup = { id: string; en: string; ko: string; count: number };
 
 /** How a hall stands its rows: terraces one above the other, or one open floor, each row a section of its own with aisles between. */
 export type HallLayout = 'stairs' | 'museum';
@@ -254,8 +258,10 @@ export type StageBuilt = {
 	ms: number;
 	allViews?: View[];
 	allLabels?: Label[];
-	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan };
+	gallery?: { items: GalleryItem[]; sort: GallerySort; sorts: GallerySort[]; start: { sort: GallerySort; only: boolean }; heights?: boolean; sheaths?: boolean; layout?: HallLayout; plan?: HallPlan; groups?: GalleryGroup[] };
 	figure?: FigureControls;
+	/** The site has a myth layer to switch. */
+	myth?: boolean;
 };
 
 /** A site whose pieces can be re-sorted, picked and brought forward. */
@@ -266,6 +272,11 @@ export type Gallery = {
 	sorts: GallerySort[];
 	/** How the hall stands when it is opened. */
 	start: { sort: GallerySort; only: boolean };
+	/** The wiki groups its people belong to, for the sort by group. */
+	groups?: GalleryGroup[];
+	/** The groups chosen to stand whole under the sort by group; none means every group. */
+	readonly picked?: string[];
+	setGroups?(ids: string[]): void;
 	/** Glide every exhibit to its place under `sort`; `jump` skips the glide. */
 	arrange(sort: GallerySort, jump?: boolean): void;
 	/** Terraces or rooms. */
@@ -356,6 +367,8 @@ export type SiteBuild = {
 	rising: boolean;
 	/** True while pieces of the site are moving on their own, so the shadow map follows every frame. */
 	live?: boolean;
+	/** Set on a real place that carries a myth layer (the Myth switch shows only there). */
+	myth?: boolean;
 	/** Set on gallery sites: sorting, picking and bringing an exhibit forward. */
 	gallery?: Gallery;
 	/** Set on a site with a part modelled to be walked through: the Moon Palace inside its crescent. */

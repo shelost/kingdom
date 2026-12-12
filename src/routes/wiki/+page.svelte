@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
+	import ModelThumb from '$lib/components/ModelThumb.svelte';
+	import { IDENT, tombPlaque } from '$lib/tombs';
+	import { modelsOf } from '$lib/hallModels';
 	import { page } from '$app/state';
 	import { pushState, replaceState, afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -57,9 +60,12 @@
 		compareByPower,
 		powerOf,
 		groupByObjectKind,
+		groupByCultureKind,
+		cultureOriginTag,
 		groupPlaces,
 		groupPeoples,
 		foldWikiKind,
+		LEGACY_OBJECT_SHELF,
 		godTierLabel,
 		godWikiOf,
 		domainMarkOf,
@@ -166,8 +172,8 @@
 		const k = get('kind');
 		const folded = k ? foldWikiKind(k) : null;
 		if (k && isLegacyObjectKind(k)) {
-			out.kind = 'object';
-			out.sub = k;
+			out.kind = 'culture';
+			out.sub = LEGACY_OBJECT_SHELF[k] ?? 'all';
 		} else if (folded) {
 			out.kind = folded.kind;
 			if (folded.sub) out.sub = folded.sub;
@@ -260,6 +266,7 @@
 		'group',
 		'relationship',
 		'object',
+		'culture',
 		'people',
 		'event'
 	]);
@@ -430,6 +437,15 @@
 				items: s.items
 			}));
 		}
+		if (kind === 'culture') {
+			const ko = reading.lang === 'ko';
+			return groupByCultureKind(filtered).map((s) => ({
+				key: s.key,
+				title: ko ? s.titleKo : s.title,
+				subtitle: ko ? '' : s.sub,
+				items: s.items
+			}));
+		}
 		return groupByKind(filtered).map((g) => ({
 			key: g.kind,
 			title: WIKI_KINDS.find((k) => k.id === g.kind)?.plural ?? g.kind,
@@ -461,8 +477,8 @@
 			const v = JSON.parse(raw) as Partial<WikiFilters> & { cast?: unknown };
 			const folded = v.kind ? foldWikiKind(v.kind) : null;
 			if (v.kind && isLegacyObjectKind(v.kind)) {
-				kind = 'object';
-				sub = v.kind;
+				kind = 'culture';
+				sub = LEGACY_OBJECT_SHELF[v.kind] ?? 'all';
 			} else if (folded) {
 				kind = folded.kind;
 				sub = folded.sub ?? 'all';
@@ -1184,7 +1200,7 @@
 									? '· by members'
 									: kind === 'character'
 										? '· by episodes'
-										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'people'
+										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'culture' || kind === 'people'
 											? '· by shelf'
 											: '· by relevance'}</span
 				>
@@ -1273,6 +1289,7 @@
 						class:event-board={kind === 'event'}
 						class:id-cards={kind === 'god' && godView === 'cards'}
 						class:dense={compressed}
+						class:culture-thumbs={compressed && kind === 'culture'}
 						class:thumbs-wide={compressed &&
 							(kind === 'concept' ||
 								kind === 'group' ||
@@ -1293,10 +1310,11 @@
 								cardKind === 'concept' && conceptKindOf(p) === 'belief'
 									? originCivilizationOf(p)
 									: undefined}
+							{@const sphereTag = shelfKind(p) === 'culture' ? cultureOriginTag(p, koMode ? 'ko' : 'en') : undefined}
 							{@const originTag = originCiv
 								? originLabelOf(p, koMode ? 'ko' : 'en')
-								: undefined}
-							{@const originTint = originCiv?.color}
+								: sphereTag?.label}
+							{@const originTint = originCiv?.color ?? sphereTag?.color}
 							{@const bondStill =
 								cardKind === 'relationship' && !p.avatar ? bondStillOf(p) : undefined}
 							{@const monarch = isMonarch(p)}
@@ -1329,7 +1347,8 @@
 								isObjectCard ||
 								isBondCard ||
 								isConceptCard ||
-								isGroupStill}
+								isGroupStill ||
+								(isGroupCard && modelsOf(p).length > 1)}
 							{@const flagArt = cardKind === 'nation' ? kingdomFlag(p.kingdom) : undefined}
 							{@const peopleCover =
 								cardKind === 'people' ? civilizationCoverOf(p) ?? photoOf(p) : undefined}
@@ -1357,8 +1376,15 @@
 							{@const isFaceCard =
 								cardKind === 'character' || cardKind === 'god' || cardKind === 'clan'}
 							{@const thumbRatio = wikiThumbRatio(p)}
+							{@const tomb = p.tags?.includes('tomb') ? tombPlaque(p.id) : null}
+							{@const tombOwner = tomb?.id ? byId.get(tomb.id) : undefined}
+							{@const tombN = tomb ? (tomb.n ?? (tombOwner ? regnalOf(tombOwner) : undefined)) : undefined}
 							{@const ownerPeople =
-								cardKind === 'animal' || p.entity === 'sword' ? ownersOf(p.id) : []}
+								cardKind === 'animal' || p.entity === 'sword'
+									? ownersOf(p.id)
+									: tomb
+										? tomb.ids.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])).slice(0, 4)
+										: []}
 							{@const born = birthNameOf(p)}
 							{@const koName = born?.korean ?? koreanOf(p)}
 							{@const plates = p.entity === 'relic' ? relicPlates(p.id) : null}
@@ -1404,6 +1430,7 @@
 								class:owned={ownerPeople.length > 0}
 								class:org-hung={hasOrgPreview || !!p.crest}
 								class:event-li={cardKind === 'event'}
+								class:tomb-li={!!tomb}
 							>
 								{#if cardKind === 'god' && godView === 'cards' && godCardOf(p)}
 									{@const gc = godCardOf(p)!}
@@ -1560,7 +1587,7 @@
 									</span>
 								{/if}
 								{#if ownerPeople.length}
-									<span class="owner-avatars" aria-hidden="true">
+									<span class={["owner-avatars", { "tomb-owners": !!tomb }]} aria-hidden="true">
 										{#each ownerPeople as owner (owner.id)}
 											{@const ownerArt = avatarOf(owner)}
 											<span
@@ -1596,6 +1623,7 @@
 										isClanCard}
 									class:card-org={isOrgCard || isGroupCard || (cardKind === 'people' && !!roster.length && !showcaseArt)}
 									class:card-dense={compressed}
+									class:card-tomb={!!tomb}
 									class:card-monarch-lead={monarchLead}
 									class:card-present={compressed && storyPresent}
 									class:card-flashback={compressed && !storyPresent}
@@ -1630,6 +1658,16 @@
 											title={regnalLabel}
 											aria-label={regnalLabel}
 										><span class="regnal-n">{regnal}</span></span>
+									{:else if compressed && tombN != null}
+										<span
+											class={['regnal-chip', { wide: tombN >= 10 }]}
+											data-frame={frame}
+											style:--nation={nation}
+											style:--nudge-x={digitNudge.x}
+											style:--nudge-y={digitNudge.y}
+											title={koMode ? `제${tombN}대` : `${tombN}${ordinalSuffix(tombN)} sovereign`}
+											aria-label={koMode ? `제${tombN}대` : `${tombN}${ordinalSuffix(tombN)} sovereign`}
+										><span class="regnal-n">{tombN}</span></span>
 									{:else if compressed && p.hojokOrder != null}
 										<span
 											class={['regnal-chip', { wide: p.hojokOrder >= 10 }]}
@@ -1659,7 +1697,18 @@
 											</span>
 										{/if}
 									{/if}
-									{#if isShowcase && (showcaseArt || !roster.length)}
+									{#if modelsOf(p).length > 1}
+										<!-- an entry with several pieces shows them all, side by side -->
+										<span class={['avatar', 'model-avatar', 'model-grid', { 'model-showcase': isShowcase }]} data-n={Math.min(modelsOf(p).length, 6)} aria-hidden="true">
+											{#each modelsOf(p).slice(0, 6) as m (m)}
+												<span class="model-cell"><ModelThumb id={m} /></span>
+											{/each}
+										</span>
+									{:else if p.model}
+										<span class={['avatar', 'model-avatar', { 'model-showcase': isShowcase }]} aria-hidden="true">
+											<ModelThumb id={p.model} fallback={art ?? undefined} />
+										</span>
+									{:else if isShowcase && (showcaseArt || !roster.length)}
 										<span
 											class="showcase"
 											class:showcase-flag={cardKind === 'nation' && !!flagArt && !peopleCover}
@@ -1798,6 +1847,12 @@
 												<span class="card-epithet" style:--nation={nation}>{p.epithet}</span>
 											{/if}
 										{/if}
+										{#if tomb}
+											<span class="tomb-plaque">
+												<span class="tomb-ident" data-ident={tomb.ident} style:--ident={IDENT[tomb.ident].color} title={IDENT[tomb.ident].hint}>{koMode ? IDENT[tomb.ident].ko : IDENT[tomb.ident].en}</span>
+												<span class="tomb-who">{koMode ? tomb.whoKo : tomb.who}{#if tomb.more} <em>+{tomb.more}</em>{/if}</span>
+											</span>
+										{/if}
 										{#if cardKind === 'people'}
 											{#if !koMode && p.epithet && !monarchLead}
 												<span class="card-epithet">{p.epithet}</span>
@@ -1905,7 +1960,9 @@
 													class:kingdom-present={compressed && storyPresent}
 													class:origin-pill={!!originTag}
 												>
-													{#if !originTag && kingdomFlag(p.kingdom)}
+													{#if sphereTag?.flag && !originCiv}
+														<img class="flag" src={sphereTag.flag} alt="" />
+													{:else if !originTag && kingdomFlag(p.kingdom)}
 														<img class="flag" src={kingdomFlag(p.kingdom)} alt="" />
 													{/if}
 													<span class="kingdom-label">{originTag ?? kc.label}</span>
@@ -2379,6 +2436,28 @@
 		pointer-events: none;
 	}
 
+	/* A tomb's dead hang off the top-left (the regnal number holds the right), a little larger than a sword's owners. */
+	.owner-avatars.tomb-owners {
+		right: auto;
+		left: -0.45rem;
+		flex-direction: row;
+		& > .owner-avatar {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+		& > .owner-avatar + .owner-avatar {
+			margin-left: -0.55rem;
+			margin-right: 0;
+		}
+	}
+	.grid.dense .owner-avatars.tomb-owners {
+		left: -0.35rem;
+		right: auto;
+		& > .owner-avatar + .owner-avatar {
+			margin-left: -0.55rem;
+			margin-right: 0;
+		}
+	}
 	.grid.dense .owner-avatars {
 		top: -0.4rem;
 		right: -0.35rem;
@@ -2504,6 +2583,14 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.65rem;
 		}
+		& li.tomb-li {
+			/* a tomb is a landscape: its card takes two columns so the mound, the pines and the plaque have room */
+			grid-column: span 2;
+		}
+		&.culture-thumbs {
+			/* Culture tiles are portrait models and objects: a row of five or six, not three giants. */
+			grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		}
 		& .card.card-dense {
 			flex-direction: column;
 			align-items: stretch;
@@ -2512,7 +2599,7 @@
 			aspect-ratio: var(--thumb-ratio, 2 / 3);
 			padding: 0;
 			overflow: hidden;
-			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster {
+			&.card-character .avatar, &.card-character .avatar.avatar-clan, & .showcase, & .avatar-roster, & .model-avatar.model-showcase {
 				position: absolute;
 				inset: 0;
 				width: 100%;
@@ -2556,6 +2643,40 @@
 				);
 				color: var(--overlay-ink);
 				pointer-events: none;
+			}
+			& .tomb-plaque {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.3rem 0.45rem;
+				margin-top: 0.2rem;
+			}
+			& .tomb-ident {
+				padding: 0.08rem 0.42rem;
+				border-radius: 999px;
+				background: var(--ident);
+				color: #fff;
+				font-size: 0.62rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				line-height: 1.5;
+			}
+			& .tomb-ident[data-ident='unknown'] {
+				background: transparent;
+				box-shadow: inset 0 0 0 1px var(--ident);
+				color: var(--overlay-ink);
+			}
+			& .tomb-who {
+				font-family: var(--serif);
+				font-size: 0.82rem;
+				font-weight: 600;
+				line-height: 1.25;
+				color: var(--overlay-ink);
+				& em {
+					font-style: normal;
+					opacity: 0.7;
+				}
 			}
 			& .regnal-chip, & .domain-chip {
 				/* Seat / domain mark: solid kingdom polygon, white digit, shape per kingdom. */
@@ -2903,7 +3024,52 @@
 
 	/* Portrait frame (2:3) — match asset ratio so full figure fits, no square crop. */
 
-	.avatar {
+.model-avatar {
+		padding: 0;
+		background: #1b1815;
+	}
+	.model-avatar.model-showcase {
+		width: 100%;
+		aspect-ratio: auto;
+		align-self: stretch;
+	}
+	/* several pieces: a grid of small stages, each its own still that turns with the card */
+	.model-avatar.model-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-auto-rows: 1fr;
+		gap: 1px;
+		place-items: stretch;
+		&[data-n='3'] {
+			grid-template-columns: 1fr 1fr;
+			& .model-cell:first-child {
+				grid-column: 1 / -1;
+			}
+		}
+		&[data-n='5'],
+		&[data-n='6'] {
+			grid-template-columns: 1fr 1fr 1fr;
+		}
+		&[data-n='5'] .model-cell:first-child {
+			grid-column: span 2;
+		}
+		/* a showcase card with five: one row, one stage each */
+		&.model-showcase[data-n='5'] {
+			grid-template-columns: repeat(5, 1fr);
+			& .model-cell:first-child {
+				grid-column: auto;
+			}
+		}
+		& .model-cell {
+			position: relative;
+			min-width: 0;
+			min-height: 0;
+			overflow: hidden;
+			background: #1b1815;
+		}
+	}
+
+		.avatar {
 		display: grid;
 		place-items: center;
 		flex-shrink: 0;
@@ -3645,6 +3811,9 @@
 				gap: 0.45rem;
 				&.thumbs-wide {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+				&.culture-thumbs {
+					grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
 				}
 			}
 		}

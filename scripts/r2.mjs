@@ -1,9 +1,10 @@
-// Upload a still to the kingforall R2 bucket.
+// Upload a still to the kingforall R2 bucket, or the 3D models to kingforall-models.
 // The host in R2_ENDPOINT is the private S3 API, not a URL a browser can open.
 // Usage:
 //   node scripts/r2.mjs status
 //   node scripts/r2.mjs put <object-key> <file>
 //   node scripts/r2.mjs del <object-key> [object-key...]
+//   node scripts/r2.mjs models [subfolder]   (static/models/** to the models bucket, same keys)
 // Prints the public URL, or nothing and exits 0 when credentials are absent.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -12,6 +13,22 @@ import { fileURLToPath } from 'node:url';
 
 const DEFAULT_ENDPOINT = 'https://c8ddea43874d39279fccdbc60e6ac045.r2.cloudflarestorage.com';
 const DEFAULT_BUCKET = 'kingforall';
+// The models bucket (made 2026-12-11): public r2.dev URL on, CORS GET/HEAD from any origin.
+const DEFAULT_MODELS_BUCKET = 'kingforall-models';
+const DEFAULT_MODELS_PUBLIC = 'https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev';
+
+/** @type {Record<string, string>} */
+const TYPES = {
+	'.glb': 'model/gltf-binary',
+	'.gltf': 'model/gltf+json',
+	'.bin': 'application/octet-stream',
+	'.json': 'application/json',
+	'.png': 'image/png',
+	'.webp': 'image/webp',
+	'.ktx2': 'image/ktx2',
+	'.jpg': 'image/jpeg',
+	'.jpeg': 'image/jpeg'
+};
 
 /** @param {string} file @param {Record<string, string>} into */
 function readEnvFile(file, into) {
@@ -58,7 +75,24 @@ function config() {
 		secret,
 		pub,
 		endpoint: (process.env.R2_ENDPOINT || DEFAULT_ENDPOINT).replace(/\/$/, ''),
-		bucket: (process.env.R2_BUCKET || DEFAULT_BUCKET).trim()
+		bucket: (process.env.R2_BUCKET || DEFAULT_BUCKET).trim(),
+		/** @type {string | undefined} */
+		cacheControl: undefined
+	};
+}
+
+/** The same keys, pointed at the models bucket. Models keep their file names, so they are cached a day, not forever. */
+function modelsConfig() {
+	const cfg = config();
+	const pub = (process.env.R2_MODELS_PUBLIC_BASE || DEFAULT_MODELS_PUBLIC).trim().replace(/\/$/, '');
+	const missing = cfg.missing.filter((k) => k !== 'R2_PUBLIC_BASE');
+	return {
+		...cfg,
+		ready: missing.length === 0,
+		missing,
+		pub,
+		bucket: (process.env.R2_MODELS_BUCKET || DEFAULT_MODELS_BUCKET).trim(),
+		cacheControl: 'public, max-age=86400, stale-while-revalidate=604800'
 	};
 }
 
@@ -95,8 +129,8 @@ async function putBytes(cfg, objectKey, body) {
 	const service = 's3';
 	const payloadHash = sha256(body);
 	const canonicalUri = `/${encodeURIComponent(cfg.bucket)}/${encodedKey(objectKey)}`;
-	const contentType = objectKey.endsWith('.png') ? 'image/png' : 'image/jpeg';
-	const cacheControl = 'public, max-age=86400';
+	const contentType = TYPES[path.extname(objectKey).toLowerCase()] ?? 'application/octet-stream';
+	const cacheControl = cfg.cacheControl ?? 'public, max-age=86400';
 	const canonicalHeaders = [
 		`cache-control:${cacheControl}`,
 		`content-type:${contentType}`,
@@ -251,8 +285,33 @@ if (isMain) {
 		}
 		if (!cfg.ready) process.exit(0);
 		for (const key of keys) await deleteObject(key);
+	} else if (cmd === 'models') {
+		const mcfg = modelsConfig();
+		if (!mcfg.ready) {
+			console.error(`missing ${mcfg.missing.join(', ')}`);
+			process.exit(1);
+		}
+		const root = path.join(process.cwd(), 'static', 'models');
+		const start = path.join(root, process.argv[3] ?? '');
+		/** @param {string} dir @returns {string[]} */
+		const walk = (dir) =>
+			fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+				const p = path.join(dir, e.name);
+				if (e.isDirectory()) return walk(p);
+				return TYPES[path.extname(e.name).toLowerCase()] ? [p] : [];
+			});
+		let bytes = 0;
+		const files = walk(start);
+		for (const f of files) {
+			const key = `models/${path.relative(root, f).split(path.sep).join('/')}`;
+			const body = fs.readFileSync(f);
+			bytes += body.length;
+			await putBytes(mcfg, key, body);
+			process.stdout.write(`${mcfg.pub}/${key}\n`);
+		}
+		console.error(`${files.length} files, ${(bytes / 1048576).toFixed(1)} MB`);
 	} else {
-		console.error('usage: node scripts/r2.mjs status | put <object-key> <file> | del <object-key>...');
+		console.error('usage: node scripts/r2.mjs status | put <object-key> <file> | del <object-key>... | models [subfolder]');
 		process.exit(2);
 	}
 }

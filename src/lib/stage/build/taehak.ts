@@ -237,7 +237,7 @@ function twinHall(b: Builder, x: number, y: number, z: number): number {
 }
 
 /** A target board (과녁): white face, a red heart, dark edge, on two legs, leaning back a little. */
-function target(b: Builder, x: number, y: number, z: number, rot: number): void {
+export function target(b: Builder, x: number, y: number, z: number, rot: number): void {
 	const m = at(x, y, z, rot);
 	box(b, 'wood', m, -0.8, 0.9, 0.3, 0.14, 1.8, 0.14);
 	box(b, 'wood', m, 0.8, 0.9, 0.3, 0.14, 1.8, 0.14);
@@ -249,13 +249,13 @@ function target(b: Builder, x: number, y: number, z: number, rot: number): void 
 }
 
 /** A straw-wrapped cutting post (짚 기둥) for sword practice. */
-function pell(b: Builder, x: number, y: number, z: number): void {
+export function pell(b: Builder, x: number, y: number, z: number): void {
 	cylinder(b, 'wood', at(x, y, z), 0, 0.9, 0, 0.12, 0.14, 1.8, 7);
 	cylinder(b, 'thatch', at(x, y, z), 0, 1.15, 0, 0.22, 0.24, 1.1, 8);
 }
 
 /** A wooden horse on a frame (목마), for learning to vault into the saddle in armour. */
-function woodenHorse(b: Builder, x: number, y: number, z: number, rot: number): void {
+export function woodenHorse(b: Builder, x: number, y: number, z: number, rot: number): void {
 	const m = at(x, y, z, rot);
 	for (const [dx, dz] of [
 		[-0.9, -0.3],
@@ -270,7 +270,7 @@ function woodenHorse(b: Builder, x: number, y: number, z: number, rot: number): 
 }
 
 /** A rack of spears and glaives. */
-function weaponRack(b: Builder, x: number, y: number, z: number, rot: number): void {
+export function weaponRack(b: Builder, x: number, y: number, z: number, rot: number): void {
 	const m = at(x, y, z, rot);
 	box(b, 'wood', m, -1.6, 0.6, 0, 0.12, 1.2, 0.12);
 	box(b, 'wood', m, 1.6, 0.6, 0, 0.12, 1.2, 0.12);
@@ -286,7 +286,7 @@ function weaponRack(b: Builder, x: number, y: number, z: number, rot: number): v
  * The dueling square (비무대): a raised square of pale stone flags in a grid, battered sides, a flight of
  * steps on each side and a tall stone post with a red pennant at every corner. Out of the square is out of the fight.
  */
-function duelSquare(b: Builder, x: number, y: number, z: number): void {
+export function duelSquare(b: Builder, x: number, y: number, z: number): void {
 	const side = 30;
 	const h = 1.4;
 	// the plinth, a little wider at the foot

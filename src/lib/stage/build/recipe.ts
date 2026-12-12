@@ -1,7 +1,7 @@
 import { fbm, noise, smoothstep, distanceToPath, chaikin, resample, type Bounds, type P2 } from './geo';
 import { at, hall, tower, court, ribbon, flat, stoneWall, rampart, gateOnWall, type Builder, type HallSpec, type Mat, type PaletteOptions, type TreeKind } from './kit';
 import type { Ground } from './terrain';
-import { lerp, mountainField, pick, riverStrip, startSite, assemble, bankCover, scatterCover, scatterTrees, Footprints, type Mountain, type RangeOpts, type AssembleOpts, type SiteFrame } from './common';
+import { lerp, mountainField, pick, riverStrip, startSite, assemble, bankCover, scatterCover, scatterTrees, Footprints, type Mountain, type MythLayer, type RangeOpts, type AssembleOpts, type SiteFrame } from './common';
 import { crag, munru, banners, wallBanners, wallTorches, outwardOf, hamlet, type MunruSpec } from './fortress';
 import type { MistLayer } from './nature';
 import type { LifeSpec } from './life';
@@ -16,7 +16,25 @@ import type { EraRange, Realm, SiteBuild, View, Weather } from './types';
  * makes it itself through `extra`.
  */
 
-export type Hill = { x: number; z: number; rx: number; rz: number; h: number; seed?: number; power?: number; /** Levels the hill into a yard at this height above the plain. */ top?: number };
+export type Hill = {
+	x: number;
+	z: number;
+	rx: number;
+	rz: number;
+	h: number;
+	seed?: number;
+	power?: number;
+	/** Levels the hill into a yard at this height above the plain. */
+	top?: number;
+	/**
+	 * A wooded pedestal the hill stands on: `h` metres under the whole hill, falling away outside it to
+	 * nothing at `out` times its radius, in spurs. A cliff-ringed mesa sits on its foot this way.
+	 */
+	foot?: { h: number; out: number; power?: number };
+};
+
+/** Height of a levelled hill's yard above the plain, its foot included. */
+const yardOf = (h: Hill) => (h.top ?? Infinity) + (h.foot?.h ?? 0);
 
 /** Path runs downstream (the water shader flows along it). */
 export type River = { path: P2[]; half: number; water: number; bed: number; /** Painted water colour (needs `water.painted`). */ color?: string };
@@ -124,6 +142,8 @@ export type Recipe = {
 	crowns?: (c: RecipeCtx) => AssembleOpts['crowns'];
 	/** Opening year for era layers; defaults inside assemble. */
 	year?: number;
+	/** The myth over the place, behind the Myth switch. */
+	myth?: (c: RecipeCtx) => MythLayer;
 };
 
 /** Guards along every wall walk of a recipe site, `top` metres up on stone walls. */
@@ -136,7 +156,15 @@ export function garrison(c: RecipeCtx, folk: Folk, top: number, every: number): 
 
 function hillAt(h: Hill, x: number, z: number): number {
 	const y = crag(x, z, h.x, h.z, h.rx, h.rz, h.h, h.seed ?? 1, h.power ?? 0.75);
-	return h.top !== undefined && y > h.top ? h.top + (y - h.top) * 0.06 : y;
+	const hill = h.top !== undefined && y > h.top ? h.top + (y - h.top) * 0.06 : y;
+	if (!h.foot) return hill;
+	const d = Math.hypot((x - h.x) / h.rx, (z - h.z) / h.rz);
+	if (d <= 1) return hill + h.foot.h;
+	// spurs and gullies run down the foot: the edge where it meets the plain wanders
+	const out = h.foot.out * (0.92 + 0.16 * fbm(x / 260 + (h.seed ?? 1), z / 260 - (h.seed ?? 1)));
+	if (d >= out) return hill;
+	const k = 1 - smoothstep(1, out, d);
+	return hill + h.foot.h * Math.pow(k, h.foot.power ?? 1.4);
 }
 
 /** A walled court with a main hall on its axis and side halls facing the yard. */
@@ -182,7 +210,7 @@ export function buildRecipe(r: Recipe): SiteBuild {
 		if (r.sea && r.sea.mask(x, z) > -0.08 && y < r.sea.level + 2.5) return L.sand ?? L.bank;
 		if (riverD(x, z) < 18 && y < r.plain - 1) return rivers.some((rv) => y < rv.water) ? L.bed : L.bank;
 		const up = rise(x, z);
-		if (L.top && hills.some((h) => h.top !== undefined && hillAt(h, x, z) > h.top - 0.5)) return L.top;
+		if (L.top && hills.some((h) => h.top !== undefined && hillAt(h, x, z) > yardOf(h) - 0.5)) return L.top;
 		if (up > 5) return slope > 0.55 ? L.rock : pick(L.forest, (n + 1) / 2);
 		if (slope < 0.06) {
 			const cx = Math.floor((x + 13) / 48);
@@ -194,7 +222,7 @@ export function buildRecipe(r: Recipe): SiteBuild {
 	const coverK = L.canopy ?? 1;
 	const cover = (x: number, z: number, _y: number, slope: number) => {
 		const up = rise(x, z);
-		if (up < 5 || hills.some((h) => h.top !== undefined && hillAt(h, x, z) > h.top - 4)) return 0;
+		if (up < 5 || hills.some((h) => h.top !== undefined && hillAt(h, x, z) > yardOf(h) - 4)) return 0;
 		return (slope > 0.55 ? 0.2 : smoothstep(5, 30, up)) * coverK;
 	};
 	const g: Ground = { height, color, cover };
@@ -350,6 +378,7 @@ export function buildRecipe(r: Recipe): SiteBuild {
 		weather: r.weather,
 		life: r.life?.(ctx),
 		wardrobe: dress,
-		crowns: crownRow
+		crowns: crownRow,
+		myth: r.myth?.(ctx)
 	});
 }

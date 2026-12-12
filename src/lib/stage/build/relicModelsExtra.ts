@@ -850,39 +850,38 @@ export function wrapWings(
 }
 
 /**
- * The crown of King Geunchogo. The record (Old Book of Tang 199; Samguk Sagi 24) says the Baekje king
- * wore a cap of black gauze (烏羅冠) ornamented with gold flowers (金花). The Hanseong-period caps dug up
- * at Suchon-ri, Bujang-ri, Ipjeom-ri and Gildu-ri, thought to be the king's gifts to the lords of his
- * provinces, show what such a crown was like in his day: a peaked cap of two openwork gilt-bronze side
- * plates over a cloth cap, a gilt ridge band running front to back, a tall ornament standing at the
- * front, and a tube at the back of the crown ending in a cup. So: black gauze under a gilt openwork
- * shell of hexagonal cells, each with a four-petalled flower; a riveted ridge; a gold flower spray at
- * the front; the tube and cup behind.
+ * The gilt-bronze cap of Hanseong Baekje (백제 금동관모), after the caps of Gongju Suchon-ri, Seosan
+ * Bujang-ri and Iksan Ipjeom-ri. RECORD (excavated): two half-round side plates of gilt bronze meet
+ * along a ridge band riveted from brow to nape, so the cap is a pointed arch from the front and a round
+ * hood from the side; the plates are cut through, at Bujang-ri in a lattice of hexagons with a bird or
+ * a dragon in each; an ornament stands at the front and another at the back; and from the back of the
+ * crown a long tube rises to a hemispherical cup. The cap was lined (birch bark and cloth were found
+ * inside); the lining here is dark silk, so the openwork reads. The exact figure in each cell is ours.
  */
-export function geunchogoWingCap(mats: RelicMats): THREE.Group {
+export function baekjeGiltHood(mats: RelicMats): THREE.Group {
 	const g = new THREE.Group();
-	g.name = 'crown-geunchogo';
-	const RX = 0.05;
-	const RZ = 0.066;
-	const H = 0.15;
+	g.name = 'crown-baekje-hat';
+	const RX = 0.062;
+	const RZ = 0.092;
+	const H = 0.175;
 	const Y0 = 0.004;
-	const gauze = cached(mats, 'gauze:black', () => {
-		const m = new THREE.MeshPhysicalMaterial({ color: '#141216', roughness: 0.72, sheen: 1, sheenColor: new THREE.Color('#6d6676'), sheenRoughness: 0.5, transparent: true, opacity: 0.9 });
+	const lining = cached(mats, 'gauze:hood-lining', () => {
+		const m = new THREE.MeshPhysicalMaterial({ color: '#191317', roughness: 0.8, sheen: 0.6, sheenColor: new THREE.Color('#4a3f4a') });
 		m.userData.owned = true;
 		return m;
 	});
-	const inner = new THREE.Mesh(peakedCapGeo(RX * 0.975, RZ * 0.975, H * 0.975, Y0), gauze);
-	inner.castShadow = true;
+	const inner = new THREE.Mesh(peakedCapGeo(RX * 0.965, RZ * 0.975, H * 0.975, Y0), lining);
 	g.add(inner);
-	const openwork = patterned(mats, 'hanseong-openwork', '#d2a64a', 0.82, (c, W, Hh) => {
-		// a lattice of hexagonal cells, each holding a four-petalled flower; solid along the foot
-		c.lineWidth = 7;
-		const r = 26;
+	const openwork = patterned(mats, 'baekje-hood-openwork', '#c9a04c', 0.86, (c, W, Hh) => {
+		// a lattice of hexagons; in each a small bird: a body, a turned head and a raised wing
+		const r = 46;
 		const w = Math.sqrt(3) * r;
+		c.lineJoin = 'round';
 		for (let row = -1; row * r * 1.5 < Hh + r; row++)
 			for (let col = -1; col * w < W + w; col++) {
 				const cx = col * w + (row % 2 ? w / 2 : 0);
 				const cy = row * r * 1.5;
+				c.lineWidth = 9;
 				c.beginPath();
 				for (let k = 0; k <= 6; k++) {
 					const a = Math.PI / 6 + (k * Math.PI) / 3;
@@ -892,85 +891,323 @@ export function geunchogoWingCap(mats: RelicMats): THREE.Group {
 					else c.moveTo(x, y);
 				}
 				c.stroke();
-				for (let k = 0; k < 4; k++) {
-					c.beginPath();
-					c.ellipse(cx + Math.cos((k * Math.PI) / 2) * 7, cy + Math.sin((k * Math.PI) / 2) * 7, 6, 3.4, (k * Math.PI) / 2, 0, Math.PI * 2);
-					c.fill();
-				}
+				const flip = (row + col) % 2 ? -1 : 1;
+				c.lineWidth = 6;
+				c.beginPath();
+				c.ellipse(cx, cy + 6, 15, 8, flip * 0.3, 0, Math.PI * 2);
+				c.fill();
+				c.beginPath();
+				c.arc(cx + flip * 15, cy - 8, 6, 0, Math.PI * 2);
+				c.fill();
+				c.beginPath();
+				c.moveTo(cx - flip * 4, cy);
+				c.quadraticCurveTo(cx - flip * 20, cy - 26, cx - flip * 30, cy - 12);
+				c.stroke();
+				c.beginPath();
+				c.moveTo(cx - flip * 10, cy + 10);
+				c.quadraticCurveTo(cx - flip * 26, cy + 22, cx - flip * 32, cy + 12);
+				c.stroke();
 			}
-		c.fillRect(0, Hh - 40, W, 40);
-		for (const u of [0, 0.5, 1]) c.fillRect(u * W - 18, 0, 36, Hh);
+		// solid along the foot and up the two seams
+		c.fillRect(0, Hh - 46, W, 46);
+		for (const u of [0, 0.5, 1]) c.fillRect(u * W - 16, 0, 32, Hh);
 	});
+	openwork.normalMap = mats.kit.hammeredN;
+	openwork.normalScale = new THREE.Vector2(0.25, 0.25);
 	const shell = new THREE.Mesh(peakedCapGeo(RX, RZ, H, Y0), openwork);
 	shell.castShadow = true;
 	g.add(shell);
-	// the ridge band, riveted
-	const ridge = peakRidge(RZ, H, Y0, 0.002);
-	g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridge), 80, 0.0034, 8, false), mats.gold));
-	ridge.forEach((p, i) => {
-		if (i % 3 !== 1) return;
-		const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.0026, 8, 6), mats.gold);
-		rivet.position.copy(p).add(new THREE.Vector3(0, 0, Math.sign(p.z) * 0.002));
-		g.add(rivet);
-	});
-	const band = bandMesh(RX + 0.001, RX + 0.0045, 0.012, mats.gold);
-	band.position.y = Y0 + 0.006;
+	// the ridge band: a flat strap from brow over the crown to the nape, with a rivet every centimetre
+	const ridge = peakRidge(RZ, H, Y0, 0.0012);
+	const strap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ridge), 120, 0.005, 10, false), mats.giltBronze);
+	strap.scale.x = 1.5;
+	strap.castShadow = true;
+	g.add(strap);
+	const curve = new THREE.CatmullRomCurve3(ridge);
+	for (let i = 1; i < 44; i++) {
+		const p = curve.getPoint(i / 44);
+		const out = new THREE.Vector3(0, p.y - Y0 - H * 0.35, p.z).normalize();
+		for (const sx of [-1, 1]) {
+			const rivet = new THREE.Mesh(new THREE.SphereGeometry(0.0017, 8, 6), mats.gold);
+			rivet.position.copy(p).addScaledVector(out, 0.0042).add(new THREE.Vector3(sx * 0.0042, 0, 0));
+			g.add(rivet);
+		}
+	}
+	// the foot band, with a punched row of dots along each edge
+	const band = bandMesh(RX + 0.0008, RX + 0.004, 0.016, mats.giltBronze);
+	band.position.y = Y0 + 0.008;
 	band.scale.set(1, 1, RZ / RX);
 	g.add(band);
-	// the gold flowers at the front: a flame bud on a stem, a curling leaf and a flower to each side
-	const spray = new THREE.Group();
-	const bud = new THREE.Shape();
-	bud.moveTo(-0.005, 0);
-	bud.lineTo(-0.005, 0.062);
-	bud.bezierCurveTo(-0.02, 0.074, -0.02, 0.1, 0, 0.14);
-	bud.bezierCurveTo(0.02, 0.1, 0.02, 0.074, 0.005, 0.062);
-	bud.lineTo(0.005, 0);
-	bud.closePath();
-	for (const [x, y] of [
-		[0, 0.08],
-		[0, 0.097],
-		[0, 0.112]
-	]) {
-		const hole = new THREE.Path();
-		hole.absarc(x, y, 0.0028, 0, Math.PI * 2, true);
-		bud.holes.push(hole);
-	}
-	spray.add(new THREE.Mesh(sheet(bud, 0.001, 14), mats.gold));
-	for (const s of [1, -1]) {
-		const leaf = new THREE.Shape();
-		leaf.moveTo(0, 0.026);
-		leaf.bezierCurveTo(s * 0.02, 0.03, s * 0.04, 0.05, s * 0.036, 0.08);
-		leaf.bezierCurveTo(s * 0.03, 0.07, s * 0.016, 0.05, 0, 0.042);
-		leaf.closePath();
-		spray.add(new THREE.Mesh(sheet(leaf, 0.001, 12), mats.gold));
-		const flower = new THREE.Shape();
-		for (let k = 0; k <= 40; k++) {
-			const a = (k / 40) * Math.PI * 2;
-			const rr = 0.0085 * (0.62 + 0.38 * Math.abs(Math.cos(a * 2.5)));
-			const x = s * 0.036 + Math.cos(a) * rr;
-			const y = 0.088 + Math.sin(a) * rr;
-			if (k) flower.lineTo(x, y);
-			else flower.moveTo(x, y);
+	for (let i = 0; i < 60; i++) {
+		const a = (i / 60) * Math.PI * 2;
+		for (const y of [0.003, 0.013]) {
+			const dot = new THREE.Mesh(new THREE.SphereGeometry(0.0012, 6, 5), mats.gold);
+			dot.position.set(Math.sin(a) * (RX + 0.0042), Y0 + y, Math.cos(a) * (RZ * (1 + 0.0042 / RX)));
+			g.add(dot);
 		}
-		spray.add(new THREE.Mesh(sheet(flower, 0.001, 8), mats.gold));
 	}
-	const discs: OrientedPt[] = [];
-	const rand = rng(347);
-	for (let k = 0; k < 16; k++) discs.push({ at: new THREE.Vector3((rand() - 0.5) * 0.06, 0.04 + rand() * 0.07, 0.003), s: 0.8 + rand() * 0.3 });
-	hang(spray, discs, mats.gold, 0.003, 348);
-	spray.position.set(0, Y0 + 0.006, RZ + 0.004);
-	spray.rotation.x = -0.16;
-	spray.traverse((o) => (o.castShadow = true));
-	g.add(spray);
-	// the tube at the back of the crown and the cup at its end
-	const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0048, 0.07, 12), mats.gold);
-	const foot = new THREE.Vector3(0, Y0 + H * 0.72, -RZ * peakAt(0.72).kz);
-	tube.position.copy(foot).add(new THREE.Vector3(0, 0.03, -0.018));
-	tube.rotation.x = -0.55;
+	/** A standing ornament: a stem that opens into three flame leaves, the middle one tallest, each pierced. */
+	const trefoil = (h: number, w: number): THREE.Mesh => {
+		const sh = new THREE.Shape();
+		sh.moveTo(-w * 0.16, 0);
+		sh.lineTo(-w * 0.14, h * 0.34);
+		sh.bezierCurveTo(-w * 0.62, h * 0.36, -w * 0.56, h * 0.62, -w * 0.42, h * 0.74);
+		sh.bezierCurveTo(-w * 0.36, h * 0.6, -w * 0.3, h * 0.52, -w * 0.15, h * 0.5);
+		sh.bezierCurveTo(-w * 0.3, h * 0.68, -w * 0.16, h * 0.86, 0, h);
+		sh.bezierCurveTo(w * 0.16, h * 0.86, w * 0.3, h * 0.68, w * 0.15, h * 0.5);
+		sh.bezierCurveTo(w * 0.3, h * 0.52, w * 0.36, h * 0.6, w * 0.42, h * 0.74);
+		sh.bezierCurveTo(w * 0.56, h * 0.62, w * 0.62, h * 0.36, w * 0.14, h * 0.34);
+		sh.lineTo(w * 0.16, 0);
+		sh.closePath();
+		for (const [x, y, rx, ry, rot] of [
+			[0, h * 0.72, w * 0.07, h * 0.1, 0],
+			[-w * 0.36, h * 0.52, w * 0.06, h * 0.07, 0.5],
+			[w * 0.36, h * 0.52, w * 0.06, h * 0.07, -0.5],
+			[0, h * 0.2, w * 0.05, h * 0.07, 0]
+		] as const) {
+			const hole = new THREE.Path();
+			hole.absellipse(x, y, rx, ry, 0, Math.PI * 2, true, rot);
+			sh.holes.push(hole);
+		}
+		const mesh = new THREE.Mesh(sheet(sh, 0.0011, 12), mats.giltBronze);
+		mesh.castShadow = true;
+		return mesh;
+	};
+	const front = trefoil(0.125, 0.085);
+	front.position.set(0, Y0 + 0.012, RZ + 0.004);
+	front.rotation.x = -0.05;
+	g.add(front);
+	const back = trefoil(0.085, 0.056);
+	back.position.set(0, Y0 + 0.012, -RZ - 0.004);
+	back.rotation.set(0.05, Math.PI, 0);
+	g.add(back);
+	// the tube and cup: from the back of the crown a long slender tube curves up and back to an open bowl
+	const tubeFoot = new THREE.Vector3(0, Y0 + H * 0.62, -RZ * peakAt(0.62).kz);
+	const tubeLine = new THREE.CatmullRomCurve3([tubeFoot, tubeFoot.clone().add(new THREE.Vector3(0, 0.035, -0.026)), tubeFoot.clone().add(new THREE.Vector3(0, 0.085, -0.04)), tubeFoot.clone().add(new THREE.Vector3(0, 0.135, -0.04))]);
+	const tube = new THREE.Mesh(new THREE.TubeGeometry(tubeLine, 40, 0.0036, 12, false), mats.giltBronze);
+	tube.castShadow = true;
 	g.add(tube);
-	const cup = new THREE.Mesh(new THREE.SphereGeometry(0.014, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mats.gold);
-	cup.position.copy(foot).add(new THREE.Vector3(0, 0.064, -0.038));
+	const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0018, 8, 20), mats.gold);
+	collarRing.position.copy(tubeFoot);
+	collarRing.rotation.x = Math.PI / 2 - 0.6;
+	g.add(collarRing);
+	const cupProfile = [new THREE.Vector2(0.0036, 0), new THREE.Vector2(0.008, 0.002), new THREE.Vector2(0.019, 0.012), new THREE.Vector2(0.023, 0.024), new THREE.Vector2(0.0215, 0.0245), new THREE.Vector2(0.0175, 0.013), new THREE.Vector2(0.007, 0.0035), new THREE.Vector2(0.001, 0.003)];
+	const cup = new THREE.Mesh(new THREE.LatheGeometry(cupProfile, 36), mats.giltBronze);
+	cup.position.copy(tubeLine.getPoint(1));
+	cup.castShadow = true;
 	g.add(cup);
+	// spangles wired to the side plates
+	const discs: OrientedPt[] = [];
+	const rand = rng(295);
+	for (let i = 0; i < 46; i++) {
+		const t = 0.14 + rand() * 0.6;
+		const a = (0.25 + rand() * 0.5) * Math.PI * (i % 2 ? 1 : -1);
+		const { kx, kz } = peakAt(t);
+		discs.push({ at: new THREE.Vector3(Math.sin(a) * (RX * kx + 0.0025), Y0 + H * t, Math.cos(a) * (RZ * kz + 0.0025)), yaw: a, s: 0.8 + rand() * 0.3 });
+	}
+	hang(g, discs, mats.gold, 0.0032, 296);
+	return g;
+}
+
+/**
+ * King Geunchogo's crown. RECORD: the Baekje king wears a cap of black gauze ornamented with gold
+ * flowers (烏羅冠 飾以金花, Old Book of Tang 199; Samguk Sagi 24). No crown of his survives. The form
+ * here is the chronicle's reading of that line, made to be known from across a field: a tall black
+ * gauze cap drawn to a point over the topknot, a collar of gilt openwork round its foot, a gold flame
+ * standing at each side cut through like the flame ornaments of King Muryeong's tomb, and a flared
+ * gold crest rising behind the point. Each plate is cut through for real (its holes are holes), dished
+ * a little like beaten sheet, and hung with spangles.
+ */
+export function geunchogoWingCap(mats: RelicMats): THREE.Group {
+	const g = new THREE.Group();
+	g.name = 'crown-geunchogo';
+	const RX = 0.05;
+	const RZ = 0.062;
+	const Y0 = 0.004;
+	const COLLAR = 0.03; // where the collar's foot is
+	const CH = 0.05; // and how tall it is
+	const gauze = cached(mats, 'gauze:black-king', () => {
+		const m = new THREE.MeshPhysicalMaterial({ color: '#0e0d11', roughness: 0.62, sheen: 1, sheenColor: new THREE.Color('#5a5670'), sheenRoughness: 0.42 });
+		m.userData.owned = true;
+		return m;
+	});
+	// the cap: a low swell that sits on the hair, then the long point
+	const foot = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), gauze);
+	foot.scale.set(RX * 1.12, COLLAR * 1.5, RZ * 1.12);
+	foot.position.y = Y0;
+	foot.castShadow = true;
+	g.add(foot);
+	const point = new THREE.Mesh(peakedCapGeo(RX * 0.8, RZ * 0.8, 0.215, Y0 + COLLAR), gauze);
+	point.castShadow = true;
+	g.add(point);
+	// the collar: gilt openwork of a running vine between two beaded rims, black showing through
+	const vine = patterned(mats, 'geunchogo-collar', '#d6a94a', 0.9, (c, W, Hh) => {
+		c.lineWidth = 16;
+		c.lineCap = 'round';
+		const n = 12;
+		const w = W / n;
+		for (let k = 0; k < n; k++) {
+			const x = k * w;
+			// an S of vine and a curled bud in each bay, turned over in every other one
+			const up = k % 2 === 0;
+			const y0 = up ? Hh * 0.82 : Hh * 0.18;
+			const y1 = up ? Hh * 0.18 : Hh * 0.82;
+			c.beginPath();
+			c.moveTo(x, y0);
+			c.bezierCurveTo(x + w * 0.5, y0, x + w * 0.5, y1, x + w, y1);
+			c.stroke();
+			c.beginPath();
+			c.arc(x + w * 0.5, Hh * 0.5 + (up ? -1 : 1) * Hh * 0.2, Hh * 0.13, 0, Math.PI * 1.6, !up);
+			c.stroke();
+			c.beginPath();
+			c.arc(x + w * 0.5, Hh * 0.5 + (up ? 1 : -1) * Hh * 0.24, Hh * 0.055, 0, Math.PI * 2);
+			c.fill();
+		}
+		c.fillRect(0, 0, W, Hh * 0.1);
+		c.fillRect(0, Hh * 0.9, W, Hh * 0.1);
+	});
+	const collar = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.06, CH, 72, 1, true), vine);
+	collar.scale.set(RX * 0.93, 1, RZ * 0.93);
+	collar.position.y = Y0 + COLLAR + CH / 2;
+	collar.castShadow = true;
+	g.add(collar);
+	const lining = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.06, CH, 48, 1, true), gauze);
+	lining.scale.set(RX * 0.9, 1, RZ * 0.9);
+	lining.position.copy(collar.position);
+	g.add(lining);
+	for (const [y, k] of [
+		[COLLAR, 1.06],
+		[COLLAR + CH, 1]
+	] as const) {
+		const rim = bandMesh(RX * 0.93 * k, RX * 0.93 * k + 0.0028, 0.0045, mats.gold);
+		rim.position.y = Y0 + y;
+		rim.scale.set(1, 1, RZ / RX);
+		g.add(rim);
+		// a row of beaded rivets on each rim
+		for (let i = 0; i < 36; i++) {
+			const a = (i / 36) * Math.PI * 2;
+			const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 8, 6), mats.gold);
+			bead.position.set(Math.sin(a) * (RX * 0.93 * k + 0.003), Y0 + y, Math.cos(a) * (RZ * 0.93 * k + 0.003));
+			g.add(bead);
+		}
+	}
+	// a gold flower on the collar's front, the record's 金花, with a jade heart
+	const flower = new THREE.Shape();
+	for (let k = 0; k <= 60; k++) {
+		const a = (k / 60) * Math.PI * 2;
+		const rr = 0.015 * (0.55 + 0.45 * Math.abs(Math.cos(a * 3)));
+		if (k) flower.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+		else flower.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+	}
+	const bloom = new THREE.Mesh(sheet(flower, 0.0012, 10), mats.gold);
+	bloom.position.set(0, Y0 + COLLAR + CH / 2, RZ * 0.96 + 0.002);
+	g.add(bloom);
+	const heart = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 14, 10), mats.jadeGreen);
+	heart.position.copy(bloom.position).add(new THREE.Vector3(0, 0, 0.002));
+	heart.scale.z = 0.5;
+	g.add(heart);
+
+	/** A flame of beaten gold sheet, `h` tall and `w` across at its widest, cut through in paired commas up a solid rib. */
+	const flame = (h: number, w: number, tongues: number, seed: number): THREE.Group => {
+		const out = new THREE.Group();
+		const half = (t: number) => w * 0.5 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 1.15) * (1 - 0.3 * t);
+		const lick = (t: number) => 1 + 0.26 * (1 - Math.abs(((t * tongues) % 1) - 0.25) * 1.33) * (0.5 + 0.5 * t);
+		const shape = new THREE.Shape();
+		const N = 90;
+		for (let i = 0; i <= N; i++) {
+			const t = i / N;
+			const x = Math.max(0.0035, half(t) * lick(t));
+			if (i) shape.lineTo(x, t * h);
+			else shape.moveTo(x, 0);
+		}
+		for (let i = N; i >= 0; i--) {
+			const t = i / N;
+			shape.lineTo(-Math.max(0.0035, half(t) * lick(t)), t * h);
+		}
+		shape.closePath();
+		// the openwork: two columns of commas to each side of the rib, growing and shrinking with the flame
+		const rows = 17;
+		for (let r = 0; r < rows; r++) {
+			const t = 0.08 + (r / (rows - 1)) * 0.76;
+			const hw = half(t);
+			if (hw < 0.006) continue;
+			for (const sx of [1, -1]) {
+				const inner = new THREE.Path();
+				inner.absellipse(sx * hw * 0.3, t * h, hw * 0.15, Math.min(0.0034, h * 0.014), 0, Math.PI * 2, true, sx * 0.9);
+				shape.holes.push(inner);
+				if (hw < 0.012) continue;
+				const outer = new THREE.Path();
+				outer.absellipse(sx * hw * 0.68, t * h + h * 0.012, hw * 0.13, Math.min(0.003, h * 0.012), 0, Math.PI * 2, true, sx * 0.5);
+				shape.holes.push(outer);
+			}
+		}
+		const geo = sheet(shape, 0.0011, 4);
+		// beaten, not flat: dished across, and the tip leaning forward a little
+		const pos = geo.getAttribute('position');
+		for (let i = 0; i < pos.count; i++) {
+			const x = pos.getX(i);
+			const y = pos.getY(i);
+			pos.setZ(i, pos.getZ(i) - (x * x) / (w * 2.6) + Math.pow(Math.max(0, y) / h, 2.4) * h * 0.06);
+		}
+		geo.computeVertexNormals();
+		const plate = new THREE.Mesh(geo, mats.gold);
+		plate.castShadow = true;
+		out.add(plate);
+		// the rib, raised, and a bud at its head
+		const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.0011, 0.0019, h * 0.86, 6), mats.gold);
+		rib.position.set(0, h * 0.44, 0.0012);
+		out.add(rib);
+		const discs: OrientedPt[] = [];
+		const rand = rng(seed);
+		for (let r = 0; r < 9; r++) {
+			const t = 0.14 + r * 0.075;
+			for (const sx of [1, -1]) discs.push({ at: new THREE.Vector3(sx * half(t) * 0.82, t * h, 0.0026), s: 0.75 + rand() * 0.3 });
+		}
+		hang(out, discs, mats.gold, 0.0026, seed + 1);
+		return out;
+	};
+	for (const s of [1, -1]) {
+		const wing = flame(0.24, 0.062, 9, 351 + s);
+		wing.position.set(s * RX * 0.9, Y0 + COLLAR + 0.006, 0.004);
+		wing.rotation.set(0, s * -0.22, s * -0.24, 'YXZ');
+		g.add(wing);
+		// the socket that holds it to the collar
+		const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0055, 0.026, 10), mats.gold);
+		socket.position.set(s * RX * 0.93, Y0 + COLLAR + 0.02, 0.004);
+		socket.rotation.z = s * -0.27;
+		g.add(socket);
+	}
+	// the crest behind the point: a stem that opens into a fan with a cut head
+	const crest = new THREE.Shape();
+	const CHt = 0.235;
+	const stem = 0.0075;
+	const fan = 0.03;
+	crest.moveTo(-stem, 0);
+	crest.lineTo(-stem, CHt * 0.52);
+	crest.bezierCurveTo(-stem, CHt * 0.7, -fan * 0.8, CHt * 0.78, -fan, CHt * 0.9);
+	const teeth = 5;
+	for (let k = 0; k <= teeth * 2; k++) {
+		const u = -1 + k / teeth;
+		crest.lineTo(u * fan, CHt * (k % 2 ? 1 : 0.93) - Math.abs(u) * CHt * 0.03);
+	}
+	crest.bezierCurveTo(fan * 0.8, CHt * 0.78, stem, CHt * 0.7, stem, CHt * 0.52);
+	crest.lineTo(stem, 0);
+	crest.closePath();
+	for (let k = 0; k < 4; k++) {
+		const hole = new THREE.Path();
+		hole.absellipse(0, CHt * (0.14 + k * 0.1), 0.003, 0.0058, 0, Math.PI * 2, true, 0);
+		crest.holes.push(hole);
+	}
+	for (let k = -2; k <= 2; k++) {
+		const hole = new THREE.Path();
+		hole.absellipse(k * 0.0098, CHt * 0.84 - Math.abs(k) * 0.004, 0.0028, 0.011, 0, Math.PI * 2, true, -k * 0.17);
+		crest.holes.push(hole);
+	}
+	const crestMesh = new THREE.Mesh(sheet(crest, 0.0012, 10), mats.gold);
+	crestMesh.position.set(0, Y0 + COLLAR + 0.004, -RZ * 0.9);
+	crestMesh.rotation.x = -0.1;
+	crestMesh.castShadow = true;
+	g.add(crestMesh);
 	return g;
 }
 

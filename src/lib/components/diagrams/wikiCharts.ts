@@ -14,6 +14,18 @@ export type WikiChartSpec = {
 };
 
 const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
+	rankcolours: [
+		{ diagram: 'court-layout', step: 'silla', title: 'Silla · 신라 조원전', caption: 'Colour follows bone: only True Bone reaches purple, and yellow is a tier no other court has. Nobody is recorded beside the throne. The king’s red and the Council’s white overcoat are ours.', ko: '빛깔은 뼈를 따른다. 자색은 진골만, 황색은 신라에만 있다. 옥좌 곁에 앉은 이는 기록에 없다.' },
+		{ diagram: 'court-government', step: 'silla', title: 'Silla: the Council checks the king · 화백', caption: 'The Harmony Council meets away from the king, under the High Councillor, and one dissent stops a matter. The Chancellery of 651 is the throne’s answer.', ko: '화백은 왕과 떨어져 상대등 아래 모이고, 한 사람이 달리하면 그친다. 651년의 집사부는 왕의 대답이다.' },
+		{ diagram: 'court-layout', step: 'baekje', title: 'Baekje · 백제 남당', caption: 'Read Baekje by the belt and the flower: purple robes with a silver flower to rank six, then scarlet robes told apart by belts of purple, black, red, blue and yellow, then blue robes with white belts.', ko: '백제는 띠와 꽃으로 읽는다. 6품까지 자색에 은꽃, 그 아래 비색은 띠 빛깔로, 맨 아래는 청색에 흰 띠.' },
+		{ diagram: 'court-government', step: 'baekje', title: 'Baekje: the king and six ministers · 육좌평', caption: 'Six jwapyeong, each with a charge, over the inner and outer offices and five provinces.', ko: '여섯 좌평이 저마다 일을 맡고, 그 아래 내관·외관과 오방.' },
+		{ diagram: 'court-layout', step: 'goguryeo', title: 'Goguryeo · 고구려', caption: 'Goguryeo has no robe colours at all. The cap is the code: white gauze for the king, blue for the great ministers, crimson with two feathers, the purple soggol, the peaked jeolpung.', ko: '고구려에는 옷 빛깔의 등급이 없다. 관이 곧 등급이다: 왕의 백라관, 대신의 청라관, 깃 둘 꽂은 강라관, 자라 소골, 절풍.' },
+		{ diagram: 'court-government', step: 'goguryeo', title: 'Goguryeo: the strongest lord rules · 대대로', caption: 'The first minister holds the state for three years, or for as long as he can win the fight for it, while the king shuts his palace.', ko: '대대로는 삼 년, 또는 싸워 이기는 동안 나라를 쥔다. 그동안 왕은 궁문을 닫는다.' },
+		{ diagram: 'court-layout', step: 'tang', title: 'Tang · 당 태극전', caption: 'The emperor is up in the hall with guards and fans at his sides, and no one sits by him. Everyone else stands in the courtyard: civil east, military west, the eastern envoys at the east edge.', ko: '황제는 전 위에, 곁에는 호위와 부채뿐. 나머지는 뜰에 선다. 문관은 동, 무관은 서, 동방 사신은 동쪽 끝.' },
+		{ diagram: 'court-government', step: 'tang', title: 'Tang: the emperor alone · 삼성육부', caption: 'Three departments draft, review and carry out his edicts through six ministries. Nothing checks him the way Silla’s Council checks its king.', ko: '삼성이 조서를 짓고 살피고 행하며, 육부가 받든다. 신라의 화백 같은 견제는 없다.' },
+		{ diagram: 'court-layout', step: 'yamato', title: 'Yamato · 왜 오하리다궁', caption: 'The sovereign is behind the great gate and is never seen. The ministers sit in halls east and west; envoys stand in the yard, and their letter is laid on a table before the gate.', ko: '대왕은 대문 뒤에 있어 보이지 않는다. 대부는 동서의 청에 앉고, 사신은 뜰에 서며, 국서는 문 앞 상에 올린다.' },
+		{ diagram: 'court-government', step: 'yamato', title: 'Yamato: the great house · 대신', caption: 'The Great Minister of the Soga wears the purple cap, gives the ranks and holds none, and hears the envoys himself.', ko: '소가의 대신은 자관을 쓰고, 관위를 주되 받지 않으며, 사신의 말을 몸소 듣는다.' }
+	],
 	'nation-silla': [
 		{
 			diagram: 'silla-government',

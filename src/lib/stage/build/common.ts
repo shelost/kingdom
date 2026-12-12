@@ -435,6 +435,18 @@ export type AssembleOpts = {
 	weather?: Weather;
 	/** A site whose ground and air change the hour's light. */
 	air?: Air;
+	/** The myth over a real place: figures the Myth switch fades in and out. */
+	myth?: MythLayer;
+};
+
+/**
+ * A myth layer: its own group, ticked every frame with the wind (0 still, 1 blowing) and how far
+ * the Myth switch has faded it in (0 gone, 1 shown).
+ */
+export type MythLayer = {
+	group: THREE.Object3D;
+	tick(t: number, dt: number, wind: number, shown: number): void;
+	dispose?(): void;
 };
 
 function tintWater(root: THREE.Object3D, tint: NonNullable<AssembleOpts['water']>): void {
@@ -499,6 +511,8 @@ export function assemble(o: AssembleOpts): SiteBuild {
 	if (o.water) tintWater(root, o.water);
 	const life = o.life ? buildLife(o.life) : null;
 	if (life) root.add(life.group);
+	const myth = o.myth ?? null;
+	if (myth) root.add(myth.group);
 
 	// the objects each layer switch shows and hides, found once
 	const layered: { obj: THREE.Object3D; layer: keyof Layers }[] = [];
@@ -515,11 +529,11 @@ export function assemble(o: AssembleOpts): SiteBuild {
 	});
 
 	// every switch fades: `to` is the switch, `at` eases toward it each tick
-	const FADES = ['nature', 'wind', 'mist', 'lamps', 'water'] as const;
+	const FADES = ['nature', 'wind', 'mist', 'lamps', 'water', 'myth'] as const;
 	type Fade = (typeof FADES)[number];
-	const at: Record<Fade, number> = { nature: 1, wind: 1, mist: 1, lamps: 1, water: 1 };
+	const at: Record<Fade, number> = { nature: 1, wind: 1, mist: 1, lamps: 1, water: 1, myth: 1 };
 	const to: Record<Fade, number> = { ...at };
-	const RATE: Record<Fade, number> = { nature: 1 / 1.8, wind: 1 / 1.2, mist: 1 / 1.4, lamps: 1 / 0.8, water: 1 / 1.5 };
+	const RATE: Record<Fade, number> = { nature: 1 / 1.8, wind: 1 / 1.2, mist: 1 / 1.4, lamps: 1 / 0.8, water: 1 / 1.5, myth: 1 / 1.6 };
 	const ERA_RATE = 1 / 1.6;
 	let shown: Layers | null = null;
 	let light: LightMix = { a: 'day', b: 'day', t: 0 };
@@ -630,6 +644,7 @@ export function assemble(o: AssembleOpts): SiteBuild {
 		air: o.air,
 		height: ground,
 		water,
+		myth: !!myth,
 		get rising() {
 			return rising > 0 || eraMoving > 0;
 		},
@@ -718,8 +733,15 @@ export function assemble(o: AssembleOpts): SiteBuild {
 			}
 			life?.tick(t, d);
 			dressed?.tick(t, d);
+			if (myth) {
+				// the myth waits for the land to stand before it comes
+				const shown = at.myth * (rising > 0 ? Math.max(0, p.rise.uRise.value * 2 - 1) : 1);
+				myth.group.visible = shown > 0.002;
+				if (myth.group.visible) myth.tick(t, d, at.wind, shown);
+			}
 		},
 		dispose() {
+			myth?.dispose?.();
 			disposeTree(root);
 			if (mist) for (const m of mist.mats) m.map?.dispose(), m.dispose();
 			p.dispose();

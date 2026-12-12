@@ -520,6 +520,8 @@ export interface CanvasProps {
 	reduced: boolean;
 	zoom?: Zoom;
 	onready?: (ready: boolean) => void;
+	/** A heavy full-box scene (the map): the fast GPU, and a pixel ratio capped at 1.5. */
+	heavy?: boolean;
 }
 
 let canvasModule: Promise<Component<CanvasProps>> | undefined;

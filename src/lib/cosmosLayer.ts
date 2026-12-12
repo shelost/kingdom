@@ -8,8 +8,10 @@
  */
 import { AFRICA_LANDS, CIV_SPHERES, COSMOS_FRAME, COSMOS_LABELS, DEAD_DISC, DESERT_LANDS, HALF_DISC, LAND_ADDS, LIVING_DISC, MYTH_LABELS, ONE_NAME, SNOW_LANDS, STEPPE_LANDS, EAST_MIST_ARC, EAST_MYTH_LANDS, HIMALAYA_LANDS, PASSES_RANGE, BLACK_SEA_FILL, CASPIAN_FILL, PANGAEA_ISLANDS, originDisc, pangaeaAt, pangaeaRing, TEN_HELLS, UNKNOWN_LANDS, WATER_CUTS, WEST_LANDS, GULF_LAND, TYRRHENIAN_LAND, discsAt, ANSEO_NAME, PROTECTORATE_NAME, REGION_COLOR, SAMHAN_ISLES, SAMHAN_POLITIES, clipsFor, cosmosProject, cosmosSplitOf, fishEye, fishPathData, fishScale, hellAt, fieldRivers, layoutSpots, lensPoint, pondIsland, lensTips, meadow, projectionVer, regionOf, sheetRing, tangProtectorates, viewDiscs, type CosmosClip, type CosmosLabel, type CosmosLayout, type CosmosRegion, type CosmosScope, type Disc, type SheetBox } from '$lib/cosmos';
 import { loadDetailDem } from '$lib/detailDem';
-import { MAP_TERRAIN_DETAIL, type MapPalette } from '$lib/mapTerrain';
-import type { ReliefField } from '$lib/worldRelief';
+import { paintTribeWashes } from '$lib/tribeWash';
+import { MAP_TERRAIN_DETAIL, riverHalf, riverWide, type MapPalette } from '$lib/mapTerrain';
+import type { ReliefField, Season } from '$lib/worldRelief';
+import { TURK_TURQUOISE } from '$lib/steppe';
 import {
 	BORDER_SITES,
 	borderLinesAt,
@@ -25,6 +27,8 @@ import {
 	type MapColorMode,
 	type PolityId
 } from '$lib/borders';
+import { paintDistrictSpots } from '$lib/districts';
+import { paintPopulation } from '$lib/population';
 import { MAP_VIEWBOX, RIVERS } from '$lib/places';
 import { chineseCourts, worldLoaded } from '$lib/worldLayer.svelte';
 import { realmKeeper, realmRuler, type RealmRuler } from '$lib/realmRulers';
@@ -631,6 +635,104 @@ const LAND_MASK_VER = 24;
 /** Sheet units the western land's edge is widened by, so no sliver of sea survives along the old coast. */
 const WEST_SEAM = 70;
 /** The land, white on transparent, per frame and canvas width, under the live fish-eye. */
+/** The rivers' water when a sheet has no mouth in it to read the sea from: [dark, light], the last one found. */
+const riverSea: [string, string] = ['#1f5f86', '#cdebf1'];
+
+/**
+ * The painted sea's colour just offshore of the rivers' mouths, averaged: each course (fish-eyed sheet points,
+ * source → mouth) is followed on past its mouth until the land mask gives way to sea, and a little farther,
+ * out of the shore's own tint. Null when no mouth on this sheet reaches sea (a tributary ends on its river).
+ */
+/** The river water's colour per sheet: it follows the sea, not the year, so a year step never reads it again. */
+const mouthSea = new Map<string, string | null>();
+/** A tiny canvas the few pixels a read needs are copied into, so a read never pulls a whole sheet off the GPU. */
+let probeCanvas: HTMLCanvasElement | null = null;
+/** One read of the given pixels of `src` (sheet pixel coordinates), as RGBA in the order given. */
+function readPixels(src: HTMLCanvasElement, at: [number, number][]): Uint8ClampedArray {
+	probeCanvas ??= document.createElement('canvas');
+	const c = probeCanvas;
+	const cols = Math.min(256, at.length);
+	c.width = cols;
+	c.height = Math.ceil(at.length / cols);
+	const pc = c.getContext('2d')!;
+	pc.clearRect(0, 0, c.width, c.height);
+	at.forEach(([i, j], n) => pc.drawImage(src, i, j, 1, 1, n % cols, Math.floor(n / cols), 1, 1));
+	const data = pc.getImageData(0, 0, c.width, c.height).data;
+	const out = new Uint8ClampedArray(at.length * 4);
+	at.forEach((_, n) => {
+		const q = ((Math.floor(n / cols) * c.width) + (n % cols)) * 4;
+		out.set(data.subarray(q, q + 4), n * 4);
+	});
+	return out;
+}
+function seaAtMouths(ctx: CanvasRenderingContext2D, mask: HTMLCanvasElement, course: [number, number][][], k: number, w: number, h: number, light: boolean): string | null {
+	const key = `${w}x${h}|${F.x},${F.y},${F.w},${F.h}|${light}|${projectionVer()}|${course.map((c) => c.at(-1)?.map((v) => v.toFixed(1)).join(',')).join(';')}`;
+	if (mouthSea.has(key)) return mouthSea.get(key)!;
+	if (mouthSea.size > 12) mouthSea.clear();
+	/*
+	 * Every read of a drawn canvas stalls the GPU. So the walk off each mouth is laid out first and read
+	 * in one go from the land mask, then the 3×3 patches offshore in one go from the painted sheet:
+	 * two small reads in all, where a read per pixel (up to ~40 a river) was most of a repaint.
+	 */
+	const px = (x: number, y: number): [number, number] => [Math.round((x - F.x) * k), Math.round((y - F.y) * k)];
+	const inside = ([i, j]: [number, number]) => i >= 1 && j >= 1 && i < w - 1 && j < h - 1;
+	type Walk = { at: [number, number]; out: [number, number] }[];
+	const walks: Walk[] = [];
+	const probes: [number, number][] = [];
+	for (const pts of course) {
+		if (pts.length < 3) continue;
+		const [mx, my] = pts[pts.length - 1];
+		const [ax, ay] = pts[Math.max(0, pts.length - 4)];
+		const len = Math.hypot(mx - ax, my - ay) || 1;
+		const dx = (mx - ax) / len;
+		const dy = (my - ay) / len;
+		const walk: Walk = [];
+		for (let s = 0; s <= 8; s += 0.4) {
+			const at = px(mx + dx * s, my + dy * s);
+			if (!inside(at)) break;
+			const out = px(mx + dx * (s + 1.2), my + dy * (s + 1.2));
+			walk.push({ at, out });
+			probes.push(at, out);
+		}
+		walks.push(walk);
+	}
+	const landA = probes.length ? readPixels(mask, probes) : new Uint8ClampedArray(0);
+	let p = 0;
+	const onLand = () => landA[p++ * 4 + 3] > 8;
+	const outs: [number, number][] = [];
+	for (const walk of walks) {
+		let found: [number, number] | null = null;
+		let done = false;
+		for (const { out } of walk) {
+			const atLand = onLand();
+			const outLand = onLand();
+			if (done || atLand) continue;
+			done = true;
+			if (inside(out) && !outLand) found = out;
+		}
+		if (found) outs.push(found);
+	}
+	let body: string | null = null;
+	if (outs.length) {
+		const patch: [number, number][] = [];
+		for (const [i, j] of outs) for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) patch.push([i + u, j + v]);
+		const c = readPixels(ctx.canvas as HTMLCanvasElement, patch);
+		let r = 0;
+		let g = 0;
+		let b = 0;
+		const n = patch.length;
+		for (let q = 0; q < n * 4; q += 4) {
+			r += c[q];
+			g += c[q + 1];
+			b += c[q + 2];
+		}
+		const hex = (v: number) => Math.round(v / n).toString(16).padStart(2, '0');
+		body = `#${hex(r)}${hex(g)}${hex(b)}`;
+	}
+	mouthSea.set(key, body);
+	return body;
+}
+
 function landMask(d: CosmosData, w: number, h: number): HTMLCanvasElement {
 	const key = `${LAND_MASK_VER}|${projectionVer()}|${F.x},${F.y},${F.w},${F.h}|${w}|${d.land.length}`;
 	let m = lands.get(key);
@@ -1925,7 +2027,25 @@ export const paintHeight = (frame: SheetBox, w: number) => Math.round((w * frame
 export const paintWidth = (frame: SheetBox, long: number) => (frame.w >= frame.h ? long : Math.round((long * frame.w) / frame.h));
 
 /** The relief's own rasters over the frame (worldRelief.ts `reliefPaint`). */
-export type ReliefLayers = { key: string; tint: HTMLCanvasElement; shade: HTMLCanvasElement };
+/** `lift`: land lightened by its height, laid over the washes and the hillshade (Topography's elevation read). */
+export type ReliefLayers = {
+	key: string;
+	/**
+	 * The sheet box the rasters sample (corner samples on its edges). A relief need not cover the frame it
+	 * is painted into: a close 3D patch hands its whole-patch relief to the Samhan window cut out of it, so
+	 * the rasters are drawn at their own box, never stretched over the frame.
+	 */
+	box?: SheetBox;
+	tint: HTMLCanvasElement;
+	shade: HTMLCanvasElement;
+	lift?: HTMLCanvasElement;
+	/** The land's cover near the peninsula: forests, paddies, alpine rock, beaches and tidal flats (with Natural on). */
+	cover?: HTMLCanvasElement;
+	/** The season's snow (Natural), laid over the nations' colours: the white is on the land, whoever holds it. */
+	snow?: HTMLCanvasElement;
+	/** The sacred summits' gold (the Mythical layer's): painted like snow, on the gods' mountains. */
+	gold?: HTMLCanvasElement;
+};
 
 export interface CosmosPaint {
 	year: number;
@@ -1941,6 +2061,8 @@ export interface CosmosPaint {
 	relief?: ReliefLayers | null;
 	/** Hillshade strength: full on the flat map, softer on a lit mesh. */
 	shade?: number;
+	/** Elevation: the relief's height tint, hillshade and lift. Off keeps only its land cover (with `nature`). */
+	elevation?: boolean;
 	/** Samhan: the sheet's rivers. */
 	rivers?: boolean;
 	/**
@@ -1952,6 +2074,8 @@ export interface CosmosPaint {
 	peoples?: boolean;
 	nature?: boolean;
 	mythic?: boolean;
+	/** The gods' mountains' golden summits (the Mythical layer on). */
+	gold?: boolean;
 	/**
 	 * 0 = HEK's Beginning (one circle, Pangaea); 1 = the split cosmos.
 	 * Defaults to the live `cosmosSplitOf()` so a tween can drive every paint.
@@ -1963,6 +2087,10 @@ export interface CosmosPaint {
 	 * stay thin while the coast is drawn sharp.
 	 */
 	styleK?: number;
+	/** Natural's season: where the herders camp (the steppe peoples walk north in summer). */
+	season?: Season;
+	/** The nomads' camps walk in 3D over the paint: paint only their grounds, faint. */
+	campsWalk?: boolean;
 }
 
 /**
@@ -1975,6 +2103,9 @@ export interface CosmosPaint {
  * Samhan one red, civilization washes — no myth fringe.
  * Cosmos: both discs, Ten Peoples ring, rivers, hells, path dots, myth fringe.
  */
+/** How much of the nations' colour lies over the land's own colours (see the draw of the nations' layer). */
+const NATION_OVERLAY = 0.95;
+
 export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPaint): boolean {
 	const {
 		year,
@@ -1986,13 +2117,17 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		frame,
 		relief = null,
 		shade = 1,
+		elevation = true,
 		rivers = false,
 		washes = true,
 		peoples = true,
 		nature = true,
 		mythic = true,
+		gold = false,
 		split: splitOpt,
-		styleK
+		styleK,
+		season = 'summer',
+		campsWalk = false
 	} = o;
 	const split = splitOpt ?? cosmosSplitOf();
 	const { living: liveDisc, dead: deadDisc } = discsAt(split);
@@ -2013,12 +2148,15 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		light,
 		relief?.key ?? '',
 		shade,
+		elevation,
 		rivers,
 		washes,
 		peoples,
 		nature,
 		mythic,
 		styleK ?? '',
+		season,
+		campsWalk,
 		standing.map((r) => r[0]).join(',')
 	].join('|');
 	if (painted.get(sheet) === key) return false;
@@ -2030,6 +2168,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 	}
 	const k = w / F.w;
 	paintStyle = styleK ?? k;
+	/** A relief raster laid where its own samples stand on the sheet (see `ReliefLayers.box`). */
+	const reliefAt = (c: HTMLCanvasElement) => {
+		const b = relief?.box;
+		if (!b) return ctx.drawImage(c, 0, 0, w, h);
+		const sx = b.w / Math.max(1, c.width - 1);
+		const sy = b.h / Math.max(1, c.height - 1);
+		ctx.drawImage(c, (b.x - sx / 2 - F.x) * k, (b.y - sy / 2 - F.y) * k, c.width * sx * k, c.height * sy * k);
+	};
 	/** Hairlines keep the wide sheet's pixel weight; fills use this canvas's density. */
 	const hair = paintStyle / k;
 	const mask = landMask(d, w, h);
@@ -2142,7 +2288,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			const region = regionOf(n.r);
 			if (siteJapan && region === 'wa') continue;
 			if (courtsOwnChina && region === 'hwa') continue;
-			const base = REGION_COLOR[region];
+			/* the Göktürks in their own turquoise: the Kök Türk, one people under one khagan */
+			const base = n.g === 'turks' ? TURK_TURQUOISE : REGION_COLOR[region];
 			/** Courts of one civilization side by side get their own shades: China's, Japan's, and the steppe's khaganates. */
 			const splitNation = (region === 'hwa' || region === 'wa' || region === 'nomads') && !ONE_NAME.has(region);
 			const idx = peerOf.get(region)?.get(r[0]) ?? 0;
@@ -2241,7 +2388,12 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = light ? 0.9 : 0.8;
-		ctx.drawImage(relief.tint, 0, 0, w, h);
+		if (elevation) reliefAt(relief.tint);
+		/** The land's own cover under the nations' colours: green where the forests stood, sand and mud on the shores. */
+		if (nature && relief.cover) {
+			ctx.globalAlpha = 1;
+			reliefAt(relief.cover);
+		}
 		ctx.restore();
 	}
 
@@ -2309,6 +2461,13 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			if (cmd) ec.restore();
 			else if (!(senior && hold.polity === senior)) ec.stroke(path2d(site.d));
 		});
+		/** In the story's years, each kingdom's inner divisions as soft spots of light and shadow in its own colour. */
+		if (scope === 'samhan' && !oneSamhan) paintDistrictSpots(ec, holdings, year, path2d, light);
+		/** Where the people lived: each nation's colour deepens round its crowded plains and capitals and thins on empty ground. */
+		if (everySite && !oneSamhan) {
+			paintPopulation(edge, { year, w, h, k, light, sheet: (c) => toSheet(c, k), scratch });
+			toSheet(ec, k);
+		}
 		if (!oneSamhan) {
 			const samhanColors = new Set<string>([
 				...[...fillPolities].map((id) => mapColor(id as PolityId, colorMode)),
@@ -2367,11 +2526,22 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ec.globalCompositeOperation = 'destination-in';
 		ec.drawImage(mask, 0, 0);
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
-		ctx.globalAlpha = 1;
+		/*
+		 * The nations' colours are an overlay, not the ground (Heewon, 2026-12-10: "place the nation colors
+		 * as an overlay or slightly secondary so that we can actually see more of the geography colors,
+		 * white mountains, green plains, brown ground"). Where the land's own relief or cover is drawn, the
+		 * colours lie over it at about two-thirds; with both off they stand at full strength as before.
+		 */
+		ctx.globalAlpha = everySite && (elevation || nature) ? NATION_OVERLAY : 1;
 		ctx.drawImage(edge, 0, 0);
+		ctx.globalAlpha = 1;
+		/** The Khitan and the Malgal: no border, a soft wash of their own colour on the land no kingdom paints. */
+		if (everySite && !oneSamhan) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, campsWalk });
+		else if (!everySite) paintTribeWashes(ctx, { year, w, h, k, light, painted: edge, land: mask, sheet: (c) => toSheet(c, k), path: path2d, scratch, season, realmsOnly: true });
 		/**
-		 * The senior crown radiates outward. One silhouette, blurred past its
-		 * own edge, then the nation punched back out so nothing glows inside.
+		 * The senior crown radiates outward. One silhouette, blurred past its own edge, then all
+		 * land punched back out: the glow lies on the sea and never tints a kingdom's surface,
+		 * its own or a neighbour's (Heewon, 2026-12-10).
 		 */
 		if (senior) {
 			const glow = mapColor(senior, colorMode);
@@ -2407,13 +2577,14 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			};
 			hc.setTransform(1, 0, 0, 1, 0, 0);
 			hc.clearRect(0, 0, w, h);
-			bloom(Math.max(28, w * 0.032), 0.72);
-			bloom(Math.max(12, w * 0.012), 1);
+			bloom(Math.max(24, w * 0.027), 0.55);
+			bloom(Math.max(10, w * 0.01), 0.8);
 			hc.globalCompositeOperation = 'source-in';
 			hc.fillStyle = glow;
 			hc.fillRect(0, 0, w, h);
 			hc.globalCompositeOperation = 'destination-out';
 			hc.drawImage(nation, 0, 0);
+			hc.drawImage(mask, 0, 0);
 			hegemonHalo = halo;
 		}
 	}
@@ -2445,7 +2616,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		}
 		if (washes && mythic && mythFade > 0.2) paintPathDots(ctx, layout);
 		/** The death disc's fill covers the tint. Lay the depth shade back on, outside the lens. */
-		if (relief && mythFade > 0.05) {
+		if (relief && elevation && mythFade > 0.05) {
 			toSheet(ctx, k);
 			ctx.save();
 			const hole = new Path2D();
@@ -2454,7 +2625,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			ctx.clip(hole, 'evenodd');
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			ctx.globalAlpha = mythFade;
-			ctx.drawImage(relief.tint, 0, 0, w, h);
+			reliefAt(relief.tint);
 			ctx.restore();
 		}
 		/** After the death veil, so the island and its black pool stay readable on the lip. */
@@ -2466,14 +2637,40 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			ctx.restore();
 		}
 	}
+	/** The season's snow, over the nations' colours and under the hillshade, so the hills still read through it. */
+	if (relief?.snow && nature) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		reliefAt(relief.snow);
+		ctx.restore();
+	}
+	if (relief?.gold && gold) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		reliefAt(relief.gold);
+		ctx.restore();
+	}
 	/** The hillshade lies over everything, as the light would. The hegemony aura is drawn after it so the light does not swallow the bloom. */
-	if (relief && shade > 0) {
+	if (relief && elevation && shade > 0) {
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.save();
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = 'high';
 		ctx.globalAlpha = Math.min(1, shade);
-		ctx.drawImage(relief.shade, 0, 0, w, h);
+		reliefAt(relief.shade);
+		ctx.restore();
+	}
+	/** Higher ground lighter, over the nations' colours: the height of the land at a glance. */
+	if (relief?.lift && elevation) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.save();
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		reliefAt(relief.lift);
 		ctx.restore();
 	}
 	if (hegemonHalo) {
@@ -2490,21 +2687,42 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		ctx.save();
 		ctx.lineJoin = 'round';
 		ctx.lineCap = 'round';
-		for (const r of RIVERS) {
-			ctx.beginPath();
-			r.points.forEach(([x, y], n) => {
-				const [fx, fy] = fishEye(x, y);
-				if (n) ctx.lineTo(fx, fy);
-				else ctx.moveTo(fx, fy);
-			});
-			ctx.globalAlpha = light ? 0.62 : 0.75;
-			ctx.strokeStyle = pal.river;
-			ctx.lineWidth = 4.4 * hair;
-			ctx.stroke();
-			ctx.globalAlpha = light ? 0.95 : 0.98;
-			ctx.strokeStyle = light ? '#3d8ec9' : '#8ec4ea';
-			ctx.lineWidth = 2.2 * hair;
-			ctx.stroke();
+		/*
+		 * Rivers as water, not ink: the sea's own blue, a thread at the source widening to an estuary at the
+		 * mouth, so a river reads as the sea reaching inland. Each width has a floor in real units, so close
+		 * in a lower course is as wide as the water was, not a hairline.
+		 */
+		/*
+		 * The water is the sea itself: its colour is read off this sheet just offshore of the rivers' mouths, so
+		 * where a river meets the sea there is no seam, only one water running inland. A window with no mouth in
+		 * it takes the colour the last sheet found. The ground under it is carved (worldRelief's carveRiver).
+		 */
+		const course = RIVERS.map((r) => r.points.map(([x, y]) => fishEye(x, y)));
+		const body = seaAtMouths(ctx, mask, course, k, w, h, light) ?? riverSea[light ? 1 : 0];
+		riverSea[light ? 1 : 0] = body;
+		/* the deep water down the channel's middle, as the sea darkens off its shore */
+		const deep = shadeColor(body, -0.28);
+		for (const pts of course) {
+			const along: number[] = [0];
+			for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
+			const total = along[along.length - 1] || 1;
+			/* the water fills the carved channel floor, wall to wall; from far off, a hairline at least */
+			const wide = riverWide(RIVERS[course.indexOf(pts)].points);
+			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t) * wide);
+			for (const [color, share, alpha] of [
+				[body, 1, 1],
+				[deep, 0.42, 0.55]
+			] as const) {
+				ctx.strokeStyle = color;
+				ctx.globalAlpha = alpha;
+				for (let n = 1; n < pts.length; n++) {
+					ctx.beginPath();
+					ctx.moveTo(pts[n - 1][0], pts[n - 1][1]);
+					ctx.lineTo(pts[n][0], pts[n][1]);
+					ctx.lineWidth = widthAt(along[n] / total) * share;
+					ctx.stroke();
+				}
+			}
 		}
 		ctx.restore();
 	}

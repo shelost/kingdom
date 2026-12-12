@@ -44,6 +44,7 @@ function hatch(g: CanvasRenderingContext2D, a: Pt, b: Pt, c: Pt, pitch: number):
  * a half-round rim, and two knobs set off-centre for a cord. Shown back outward, facing +Z.
  */
 export function fineLineMirror(mats: RelicMats): THREE.Group {
+	const cast = mats.patina === mats.bronze;
 	const g = new THREE.Group();
 	g.name = 'crown-mirror';
 	const R = 0.106;
@@ -93,23 +94,25 @@ export function fineLineMirror(mats: RelicMats): THREE.Group {
 	const r = relief(mats.kit, S, S, {
 		strength: 2.4,
 		height: (c) => lines(c, '#f6f6f6'),
-		// an even dark patina with the raised lines rubbed bright, so the pattern reads from across the hall
+		// as found: an even dark patina with the raised lines rubbed bright, so the pattern reads from across the hall.
+		// as cast (the hall hands the builder bright bronze for its patina): pale tin bronze, the cut lines in shadow
 		color: (c) => {
 			const rand = rng(141);
-			c.fillStyle = '#33463c';
+			c.fillStyle = cast ? '#d9c08a' : '#33463c';
 			c.fillRect(0, 0, S, S);
 			for (let i = 0; i < 420; i++) {
-				c.fillStyle = rand() < 0.5 ? `rgba(70, 128, 104, ${0.05 + rand() * 0.1})` : `rgba(22, 28, 24, ${0.06 + rand() * 0.12})`;
+				if (cast) c.fillStyle = rand() < 0.5 ? `rgba(255, 240, 200, ${0.03 + rand() * 0.05})` : `rgba(120, 90, 40, ${0.03 + rand() * 0.05})`;
+				else c.fillStyle = rand() < 0.5 ? `rgba(70, 128, 104, ${0.05 + rand() * 0.1})` : `rgba(22, 28, 24, ${0.06 + rand() * 0.12})`;
 				c.beginPath();
 				c.arc(rand() * S, rand() * S, 12 + rand() * 90, 0, Math.PI * 2);
 				c.fill();
 			}
-			lines(c, 'rgba(176, 196, 150, 0.8)');
+			lines(c, cast ? 'rgba(255, 246, 214, 0.75)' : 'rgba(176, 196, 150, 0.8)');
 		}
 	});
 	const back = chased(mats.patina, r, 0.75);
-	back.roughness = 0.5;
-	back.metalness = 0.75;
+	back.roughness = cast ? 0.3 : 0.5;
+	back.metalness = cast ? 0.9 : 0.75;
 
 	// the disc: a thin plate with a half-round rim standing 5 mm off the patterned back
 	const profile: THREE.Vector2[] = [new THREE.Vector2(0, 0.0034), new THREE.Vector2(0.094, 0.0034)];

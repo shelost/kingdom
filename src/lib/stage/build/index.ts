@@ -15,6 +15,8 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	daeya: () => import('./daeya').then((m) => m.buildDaeya),
 	pyongyang: () => import('./pyongyang').then((m) => m.buildPyongyang),
 	taehak: () => import('./taehak').then((m) => m.buildTaehak),
+	gongbang: () => import('./gongbang').then((m) => m.buildGongbang),
+	hwarang: () => import('./hwarang').then((m) => m.buildHwarang),
 	ansi: () => import('./ansi').then((m) => m.buildAnsi),
 	chek: () => import('./chek').then((m) => m.buildChek),
 	wirye: () => import('./wirye').then((m) => m.buildWirye),
@@ -33,7 +35,9 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	threefold: () => import('./west').then((m) => m.buildThreefold),
 	paektu: () => import('./paektu').then((m) => m.buildPaektu),
 	crowns: () => import('./crownHall').then((m) => m.buildCrowns),
+	vehicles: () => import('./vehicleHall').then((m) => m.buildVehicles),
 	attire: () => import('./attireHall').then((m) => m.buildAttire),
+	bodies: () => import('./bodyHall').then((m) => m.buildBodies),
 	hallakgungi: () => import('./cast').then((m) => m.buildHallakgungi),
 	museum: () => import('./museum').then((m) => m.buildMuseum)
 };
@@ -58,13 +62,13 @@ export function loadBuilder(id: StageSiteId): Promise<void> {
 
 /**
  * Whatever a site must fetch before it can be built: its builder, and for some sites models
- * too. The hall of dress stands its clothes on modelled bodies; a cast figure has fitted arms and hands.
+ * too. The hall of dress stands its clothes on modelled bodies, and the hall of bodies shows them bare; a cast figure has fitted arms and hands.
  */
 export function prepareSite(id: StageSiteId): Promise<unknown> {
 	const assets =
 		id === 'hallakgungi' || id === 'paektu'
 			? import('../character/rig').then((m) => m.loadSkin())
-			: id === 'attire'
+			: id === 'attire' || id === 'bodies'
 				? import('./attireBody').then((m) => m.loadBodies())
 				: null;
 	return Promise.all([loadBuilder(id), assets]);
@@ -75,7 +79,9 @@ export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: 
 	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
 		['attire', await import('./attireHall')],
 		['crowns', await import('./crownHall')],
-		['flowers', await import('./flowerHall')]
+		['vehicles', await import('./vehicleHall')],
+		['flowers', await import('./flowerHall')],
+		['bodies', await import('./bodyHall')]
 	];
 	return halls.flatMap(([site, hall]) => hall.exhibitNames().map((x) => ({ site, ...x })));
 }
@@ -86,5 +92,5 @@ export function buildSite(id: StageSiteId, opts: BuildOptions): SiteBuild | null
 	return build ? withBuildDetail(opts.detail ?? 'full', () => build(opts)) : null;
 }
 
-export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset, FigureControls } from './types';
+export type { SiteBuild, Label, View, LightPreset, LightMix, Realm, Weather, LabelStatus, StageApi, StageDrive, StageCast, CastFactory, Layers, Gallery, GalleryGroup, GalleryItem, GallerySort, HallLayout, HallPlan, StageBuilt, StageInset, FigureControls } from './types';
 export { DEFAULT_LAYERS, LIGHT_MARKS, blend, weight, blendColor, lightBucket } from './types';

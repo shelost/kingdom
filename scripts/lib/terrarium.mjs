@@ -123,6 +123,84 @@ async function heightAt(z, gx, gy) {
 	return t.px[i] * 256 + t.px[i + 1] + t.px[i + 2] / 256 - 32768;
 }
 
+/** Tile pixel coordinates of lon/lat at zoom `z`. */
+function tilePx(lon, lat, z) {
+	const n = 2 ** z;
+	const r = (lat * Math.PI) / 180;
+	return [((lon + 180) / 360) * n * 256, ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n * 256];
+}
+
+/** Decoded tiles held for `elevationSync`, by `z_x_y`. */
+const ready = new Map();
+
+/**
+ * Downloads (or reads from the cache) every zoom-`z` tile over a lon/lat box and keeps them decoded,
+ * so `elevationSync` can sample millions of points without a promise each. `limit` downloads at once.
+ */
+export async function preloadTiles(z, lon0, lon1, lat0, lat1, limit = 12) {
+	const [ax, ay] = tilePx(lon0, lat1, z);
+	const [bx, by] = tilePx(lon1, lat0, z);
+	const keys = [];
+	for (let ty = Math.floor(ay / 256) - 1; ty <= Math.floor(by / 256) + 1; ty++)
+		for (let tx = Math.floor(ax / 256) - 1; tx <= Math.floor(bx / 256) + 1; tx++) keys.push([tx, ty]);
+	let done = 0;
+	const queue = [...keys];
+	await Promise.all(
+		Array.from({ length: limit }, async () => {
+			while (queue.length) {
+				const [tx, ty] = queue.shift();
+				ready.set(`${z}_${tx}_${ty}`, await tile(z, tx, ty));
+				if (++done % 50 === 0) console.log(`tiles ${done}/${keys.length}`);
+			}
+		})
+	);
+	return keys.length;
+}
+
+function pxSync(z, gx, gy) {
+	const tx = Math.floor(gx / 256);
+	const ty = Math.floor(gy / 256);
+	const t = ready.get(`${z}_${tx}_${ty}`);
+	if (!t) throw new Error(`tile ${z}_${tx}_${ty} not preloaded`);
+	const x = Math.max(0, Math.min(255, Math.floor(gx - tx * 256)));
+	const y = Math.max(0, Math.min(255, Math.floor(gy - ty * 256)));
+	const i = (y * t.w + x) * t.channels;
+	return t.px[i] * 256 + t.px[i + 1] + t.px[i + 2] / 256 - 32768;
+}
+
+/** `elevation` without the await, over tiles `preloadTiles` holds. */
+export function elevationSync(lon, lat, z) {
+	const [gx, gy] = tilePx(lon, lat, z);
+	const x0 = Math.floor(gx - 0.5);
+	const y0 = Math.floor(gy - 0.5);
+	const fx = gx - 0.5 - x0;
+	const fy = gy - 0.5 - y0;
+	const a = pxSync(z, x0, y0);
+	const c = pxSync(z, x0 + 1, y0);
+	const d = pxSync(z, x0, y0 + 1);
+	const e = pxSync(z, x0 + 1, y0 + 1);
+	return (a * (1 - fx) + c * fx) * (1 - fy) + (d * (1 - fx) + e * fx) * fy;
+}
+
+/** `unproject` from a nearby guess: a few Newton steps instead of thirty. */
+export function unprojectNear(x, y, guess) {
+	let { lon, lat } = guess;
+	for (let k = 0; k < 4; k++) {
+		const [px, py] = project(lon, lat);
+		const e = 1e-4;
+		const [ax, ay] = project(lon + e, lat);
+		const [bx, by] = project(lon, lat + e);
+		const j = [(ax - px) / e, (bx - px) / e, (ay - py) / e, (by - py) / e];
+		const det = j[0] * j[3] - j[1] * j[2];
+		const dx = x - px;
+		const dy = y - py;
+		lon += (j[3] * dx - j[1] * dy) / det;
+		lat += (-j[2] * dx + j[0] * dy) / det;
+		if (Math.abs(dx) + Math.abs(dy) < 1e-7) break;
+	}
+	return { lon, lat };
+}
+
 /** Metres above sea at lon/lat, bilinear over the zoom-`z` tile pixels. */
 export async function elevation(lon, lat, z) {
 	const n = 2 ** z;

@@ -3,9 +3,11 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Lifespan from '$lib/components/Lifespan.svelte';
+	import { ordinalSuffix } from '$lib/names';
 	import { HISTORICAL_TAG, tieTrail } from '$lib/relations';
 	import {
 		byId,
+		regnalOf,
 		avatarOf,
 		nameOf,
 		titleOf,
@@ -91,10 +93,14 @@
 		instrumentsOf,
 		clothingOf,
 		relicsOf,
+		worksOf,
+		makersOf,
 		membersByKingdom,
 		chronological,
 		isSpoilerProfile,
-		type MemberBand
+		type MemberBand,
+		cultureOriginTag,
+		shelfKind
 	} from '$lib/wiki';
 	import { buildChatPrompt, isChatPersona } from '$lib/chatPrompt';
 	import { birthNameOf, groupMonarchCard, royalNameOf } from '$lib/givenNames';
@@ -102,6 +108,12 @@
 	import StarBadge from './StarBadge.svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import WikiText from '$lib/components/WikiText.svelte';
+	import ModelThumb from './ModelThumb.svelte';
+	import { IDENT, TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
+	import { TOMB_TEXT } from '$lib/tombText';
+	import { groundOf } from '$lib/placeGround';
+	import PlaceGround from './PlaceGround.svelte';
+	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -180,6 +192,26 @@
 	let birth = $derived(birthNameOf(entry));
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
+	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
+	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
+	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
+	/** A thing on the Culture shelf the halls have built leads with the model; its stills go to the gallery. */
+	let heroModel = $derived(shelfKind(entry) === 'culture' || entry.model?.startsWith('tomb:') ? entry.model : undefined);
+	/** A tomb's own page (Heewon, 2026-12-11): the tomb, who lies there, and how sure we are. */
+	let tomb = $derived(entry.id.startsWith('tomb-') ? TOMBS.find((t) => tombWiki(t.id) === entry.id) : undefined);
+	let tombText = $derived(tomb ? TOMB_TEXT[tomb.id] : undefined);
+	/** Photographs of the real site today, its official websites and sources (Heewon, 2026-12-11). */
+	let ground = $derived(groundOf(entry.id));
+	/** The regnal number of a king or queen who lies in a tomb: their own page's seat, or the one the tomb gives. */
+	const seatOf = (b: { id?: string; n?: number }): number | undefined => b.n ?? (b.id && byId.get(b.id) ? regnalOf(byId.get(b.id)!) : undefined);
+	/** Where this person lies, or is said to. */
+	let liesIn = $derived(TOMBS_OF.get(entry.id) ?? []);
+	const SURE_LABEL: Record<string, { en: string; ko: string }> = {
+		record: { en: 'Record', ko: '기록' },
+		reading: { en: 'A reading', ko: '추정' },
+		legend: { en: 'Legend', ko: '전설' },
+		unknown: { en: 'Unknown', ko: '미상' }
+	};
 	let ko = $derived(birth?.korean ?? koreanOf(entry, null, previewLook));
 	let stagedName = $derived(resolveStage(entry, null, previewLook));
 	let hanja = $derived(birth?.hanja ?? stagedName?.hanja ?? entry.hanja);
@@ -235,6 +267,7 @@
 			kind === 'animal' ||
 			kind === 'flower' ||
 			kind === 'object' ||
+			kind === 'culture' ||
 			kind === 'relationship' ||
 			kind === 'place' ||
 			kind === 'city' ||
@@ -299,6 +332,21 @@
 					title: who,
 					alt: `${who} — profile poster`,
 					art: posterArt,
+					episodeId: '',
+					nsfw: false
+				});
+			}
+		}
+		if (heroModel) {
+			for (const [i, art] of [heroArt, swordArt, objectArt].entries()) {
+				if (!art || isPlaceholderArt(art)) continue;
+				const path = art.split('?')[0] ?? art;
+				if (seenPaths.includes(path) || extras.some((s) => (s.art.split('?')[0] ?? s.art) === path)) continue;
+				extras.push({
+					id: `board_${entry.id}_${i}`,
+					title: who,
+					alt: `${who} — ${['board', 'pommel', 'object'][i]}`,
+					art,
 					episodeId: '',
 					nsfw: false
 				});
@@ -416,6 +464,9 @@
 				].filter((row) => row.items.length)
 			: []
 	);
+	/** A piece's makers (guild first), and what a guild or a maker made. */
+	let makers = $derived(makersOf(entry));
+	let works = $derived(worksOf(entry.id));
 	let isHwarang = $derived(entry.id === 'hwarang');
 	let orgRoster = $derived(isHwarang ? sortHwarangMembers(orgMembers) : orgMembers);
 	/** A group whose whole roster sits a throne: birth name, reign title, numbered seat. */
@@ -567,8 +618,8 @@
 
 		<div class="expo">
 			{#snippet identity()}
-				<div class="hero-id" class:text-only={!heroArt && !photo}>
-					{#if !heroArt && !photo}
+				<div class="hero-id" class:text-only={!heroArt && !photo && !heroModel}>
+					{#if !heroArt && !photo && !heroModel}
 						<span
 							class={['initial', { seal: !!entry.seal, long: (entry.seal?.length ?? 0) > 1 }]}
 							aria-hidden="true">{hangulInitial(entry)}</span>
@@ -639,7 +690,14 @@
 				</div>
 			{/snippet}
 
-			{#if (isPortraitHero || isSquareHero) && heroArt}
+			{#if heroModel}
+				<div class="hero portrait square model-hero">
+					{@render identity()}
+					<figure class="hero-art model-art" aria-label={koMode ? '3D 모형: 끌어서 돌려 보기' : '3D model: drag to turn'}>
+						<ModelThumb id={heroModel} fallback={heroArt ?? undefined} interactive />
+					</figure>
+				</div>
+			{:else if (isPortraitHero || isSquareHero) && heroArt}
 				<div class="hero portrait" class:square={isSquareHero}>
 					{@render identity()}
 					<figure
@@ -973,6 +1031,28 @@
 					</dd>
 				</div>
 			{/if}
+			{#if originTag}
+				<div>
+					<dt>{koMode ? '유래' : 'Origin'}</dt>
+					<dd>
+						<span class="pill" style:--pill={originTag.color}>
+							{#if originTag.flag}<img class="pill-flag" src={originTag.flag} alt="" />{/if}
+							{originTag.label}
+						</span>
+					</dd>
+				</div>
+			{/if}
+			{#if truth}
+				<div>
+					<dt>{koMode ? '진위' : 'Truth'}</dt>
+					<dd>
+						<span class="truth-tag" class:fiction={!truth.fact} class:myth={truth.myth}>
+							<span class="truth-a">{truth.label.split(' › ')[0]}</span>
+							<span class="truth-b">{truth.label.split(' › ')[1]}</span>
+						</span>
+					</dd>
+				</div>
+			{/if}
 			{#if showPolityRow && !civilization}
 				<div>
 					<dt>{ui(polityLabel)}</dt>
@@ -1039,7 +1119,7 @@
 				<div class={{ 'prop-art': swordArt }}>
 					<dt>Blade</dt>
 					<dd class={{ 'prop-art-row': swordArt }}>
-						{#if swordArt}
+						{#if swordArt && !heroModel}
 							<img class="prop-art-fig" {...storyImg(swordArt, { kind: 'hero', alt: '', sizes: '36rem' })} />
 						{/if}
 						{#if isSword && entry.tagline}
@@ -1068,6 +1148,18 @@
 					</dd>
 				</div>
 			{/if}
+			{#each [{ label: 'Made by', items: makers }, { label: 'Works', items: works }].filter((r) => r.items.length) as row (row.label)}
+				<div>
+					<dt>{row.label}</dt>
+					<dd class="pill-row">
+						{#each row.items as made (made.id)}
+							<button type="button" class="pill link-pill" style:--pill={colorOf(made)} onclick={() => onOpen(made.id)}>
+								{nameOf(made)}{#if made.korean}<span class="realm-ko"> · {made.korean}</span>{/if}
+							</button>
+						{/each}
+					</dd>
+				</div>
+			{/each}
 			{#each personOwned as row (row.label)}
 				<div>
 					<dt>{row.label}</dt>
@@ -1106,11 +1198,11 @@
 					</dd>
 				</div>
 			{/if}
-			{#if entry.object || objectArt}
-				<div class={{ 'prop-art': objectArt }}>
+			{#if entry.object || (objectArt && !heroModel)}
+				<div class={{ 'prop-art': objectArt && !heroModel }}>
 					<dt>{isAnimal ? 'Coat' : isInstrument ? 'Build' : 'Object'}</dt>
-					<dd class={{ 'prop-art-row': objectArt }}>
-						{#if objectArt}
+					<dd class={{ 'prop-art-row': objectArt && !heroModel }}>
+						{#if objectArt && !heroModel}
 							<img class="prop-art-fig" {...storyImg(objectArt, { kind: 'hero', alt: '', sizes: '36rem' })} />
 						{/if}
 						{#if entry.object}
@@ -1880,10 +1972,111 @@
 			</section>
 		{/if}
 
+		{#if tomb && tombText}
+			<section>
+				<h2>{koMode ? '무덤' : 'The tomb'}</h2>
+				<p class="prose"><WikiText text={tombText.look} selfId={entry.id} {onOpen} /></p>
+				<dl class="props tomb-props">
+					<div>
+						<dt>{koMode ? '신원' : 'Whose'}</dt>
+						<dd><span class="tomb-ident" style:--ident={IDENT[tombText.ident].color}>{koMode ? IDENT[tombText.ident].ko : IDENT[tombText.ident].en}</span> <span class="tomb-note-inline">{IDENT[tombText.ident].hint}</span></dd>
+					</div>
+					<div>
+						<dt>{koMode ? '형태' : 'Kind'}</dt>
+						<dd>{tombKind(tomb)}</dd>
+					</div>
+					<div>
+						<dt>{koMode ? '조성' : 'Raised'}</dt>
+						<dd>{tomb.from < 0 ? `c. ${-tomb.from} BCE` : `c. ${tomb.from}`}</dd>
+					</div>
+					<div>
+						<dt>{koMode ? '위치' : 'Site'}</dt>
+						<dd>{tomb.lat.toFixed(3)}°N {tomb.lon.toFixed(3)}°E{tomb.sure === 'approx' && /approximate/.test(tomb.note) ? (koMode ? ' (대략)' : ' (approximate)') : ''}</dd>
+					</div>
+				</dl>
+			</section>
+			<section>
+				<h2>{koMode ? '묻힌 이' : 'Who lies here'}</h2>
+				<ul class="tomb-dead">
+					{#each tombText.buried as b (b.en)}
+						{@const seat = seatOf(b)}
+						<li>
+							{#if b.id && byId.has(b.id)}
+								{@const target = b.id}
+								<button type="button" class="tomb-name link" onclick={() => onOpen(target)}>{koMode ? b.ko : b.en}</button>
+							{:else}
+								<span class="tomb-name">{koMode ? b.ko : b.en}</span>
+							{/if}
+							{#if seat != null}<span class="tomb-seat">{koMode ? `제${seat}대` : `${seat}${ordinalSuffix(seat)} sovereign`}</span>{/if}
+							<span class="tomb-sure" data-sure={b.sure}>{koMode ? SURE_LABEL[b.sure].ko : SURE_LABEL[b.sure].en}</span>
+							{#if b.note}<span class="tomb-note"><WikiText text={b.note} selfId={entry.id} {onOpen} /></span>{/if}
+						</li>
+					{/each}
+				</ul>
+			</section>
+			<section>
+				<h2>{koMode ? '기록과 추정' : 'What is record, what is reading'}</h2>
+				<p class="prose"><WikiText text={tombText.known} selfId={entry.id} {onOpen} /></p>
+			</section>
+		{/if}
+
+		{#if liesIn.length}
+			<section>
+				<h2>{koMode ? '무덤' : 'Tomb'}</h2>
+				<ul class="tomb-dead">
+					{#each liesIn as l (l.tomb.id)}
+						{@const target = tombWiki(l.tomb.id)}
+						<li>
+							<button type="button" class="tomb-name link" onclick={() => onOpen(target)}>{koMode ? l.tomb.ko : l.tomb.en}</button>
+							<span class="tomb-sure" data-sure={l.b.sure}>{koMode ? SURE_LABEL[l.b.sure].ko : SURE_LABEL[l.b.sure].en}</span>
+							<span class="tomb-note">{tombKind(l.tomb)}{l.b.note ? `. ${l.b.note}` : ''}</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
 		{#if entry.nature}
 			<section>
 				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
 				<p class="prose"><WikiText text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} /></p>
+			</section>
+		{/if}
+
+		{#if entry.examples?.length}
+			<section>
+				<h2>{koMode ? '실례' : 'Examples'}</h2>
+				<ul class="examples">
+					{#each entry.examples as ex (ex.name)}
+						<li>
+							{#snippet exampleBody()}
+								<span class="example-art">
+									{#if ex.model}<ModelThumb id={ex.model} />{/if}
+								</span>
+								<span class="example-text">
+									<span class="example-name">{koMode && ex.ko ? ex.ko : ex.name}</span>
+									{#if ex.ko && !koMode}<span class="example-ko" lang="ko">{ex.ko}</span>{/if}
+									{#if ex.id && byId.has(ex.id)}
+										{@const exTruth = truthTag(byId.get(ex.id)!, koMode ? 'ko' : 'en')}
+										{#if exTruth}
+											<span class="truth-tag small" class:fiction={!exTruth.fact} class:myth={exTruth.myth}>
+												<span class="truth-a">{exTruth.label.split(' › ')[0]}</span>
+												<span class="truth-b">{exTruth.label.split(' › ')[1]}</span>
+											</span>
+										{/if}
+									{/if}
+									<span class="example-note">{ex.note}</span>
+								</span>
+							{/snippet}
+							{#if ex.id}
+								{@const target = ex.id}
+								<button type="button" class="example link" onclick={() => onOpen(target)}>{@render exampleBody()}</button>
+							{:else}
+								<div class="example">{@render exampleBody()}</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
 			</section>
 		{/if}
 
@@ -1984,6 +2177,11 @@
 		{#if entry.character}
 			<section>
 				<h2>{ui('Character')}</h2>
+				{#if entry.character.traits?.length}
+					<ul class="house-traits">
+						{#each entry.character.traits as trait (trait)}<li>{trait}</li>{/each}
+					</ul>
+				{/if}
 				<p class="prose">{entry.character.temper}</p>
 				<dl class="props">
 					<div>
@@ -2077,6 +2275,10 @@
 					{/each}
 				</ol>
 			</section>
+		{/if}
+
+		{#if ground}
+			<PlaceGround {ground} {koMode} />
 		{/if}
 
 		{#if entry.aliases.length}
@@ -2524,6 +2726,18 @@
 		object-position: center top;
 	}
 
+	.hero.portrait.square .hero-art.model-art {
+		width: 17rem;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
+		border-radius: 6px;
+		background: none;
+	}
+
+	.detail.expanded .hero.portrait.square .hero-art.model-art {
+		width: 20rem;
+	}
+
 	.hero.portrait.square .hero-art img {
 		object-fit: contain;
 		object-position: center;
@@ -2810,6 +3024,23 @@
 
 	/* Infobox: a bordered fact table, label column on the left. */
 
+	.house-traits {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		list-style: none;
+		margin: 0 0 0.75rem;
+		padding: 0;
+	}
+	.house-traits li {
+		padding: 0.2rem 0.7rem;
+		border: 1px solid color-mix(in srgb, var(--k, currentColor) 55%, transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--k, currentColor) 12%, transparent);
+		font-size: 0.78rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
 	.props {
 		display: grid;
 		gap: 0;
@@ -3011,6 +3242,44 @@
 			border-color: color-mix(in srgb, var(--k) 65%, transparent);
 			background: color-mix(in srgb, var(--k) 22%, transparent);
 			transform: translateY(-1px);
+		}
+	}
+
+	/* Fact or fiction › mythical or historical: two halves of one tag. Fact is ink, fiction is red; mythical is gold, historical is stone. */
+	.truth-tag {
+		display: inline-flex;
+		align-items: stretch;
+		border-radius: 999px;
+		overflow: hidden;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+		& > span {
+			padding: 0.12rem 0.55rem;
+		}
+		& .truth-a {
+			background: #1f2a44;
+			color: #f3efe6;
+		}
+		&.fiction .truth-a {
+			background: #a3262a;
+		}
+		& .truth-b {
+			background: #e9e4da;
+			color: #3a3630;
+		}
+		&.myth .truth-b {
+			background: #e8c35a;
+			color: #3a2a08;
+		}
+		&.small {
+			font-size: 0.66rem;
+			margin: 0.15rem 0 0.2rem;
+			align-self: flex-start;
+			& > span {
+				padding: 0.05rem 0.4rem;
+			}
 		}
 	}
 
@@ -4135,4 +4404,139 @@
 		padding: 0.5rem 0.5rem 1rem;
 	}
 
+
+	/* a tomb's dead, and a person's tomb: the name, how sure, and a line */
+	.tomb-dead {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.7em;
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0.2em 0.6em;
+		}
+	}
+	.tomb-name {
+		font-weight: 650;
+		font-size: 1.02em;
+		color: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+		font-family: inherit;
+		&.link {
+			cursor: pointer;
+			text-decoration: underline;
+			text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+			text-underline-offset: 0.18em;
+			&:hover {
+				text-decoration-color: currentColor;
+			}
+		}
+	}
+	.tomb-sure {
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.08em 0.5em;
+		border-radius: 999px;
+		border: 1px solid currentColor;
+		opacity: 0.8;
+		&[data-sure='record'] {
+			color: #3f7d4a;
+		}
+		&[data-sure='reading'] {
+			color: #9a6b1f;
+		}
+		&[data-sure='legend'] {
+			color: #8a4fa0;
+		}
+		&[data-sure='unknown'] {
+			color: #7a7a7a;
+		}
+	}
+	.tomb-ident {
+		display: inline-block;
+		padding: 0.08em 0.55em;
+		border-radius: 999px;
+		background: var(--ident);
+		color: #fff;
+		font-size: 0.74em;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.tomb-note-inline {
+		font-size: 0.9em;
+		opacity: 0.8;
+	}
+	.tomb-seat {
+		font-size: 0.8em;
+		font-weight: 650;
+		opacity: 0.85;
+	}
+	.tomb-note {
+		flex-basis: 100%;
+		font-size: 0.92em;
+		opacity: 0.85;
+	}
+	.examples {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.7rem;
+	}
+	.example {
+		display: flex;
+		gap: 0.75rem;
+		align-items: stretch;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		text-align: left;
+		font: inherit;
+		color: inherit;
+		background: var(--surface, transparent);
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius);
+		overflow: hidden;
+		&.link {
+			cursor: pointer;
+			&:hover {
+				border-color: var(--gold);
+			}
+		}
+	}
+	.example-art {
+		flex: 0 0 5.2rem;
+		min-height: 8.4rem;
+		background: #1b1815;
+	}
+	.example-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.6rem 0.7rem 0.6rem 0;
+		min-width: 0;
+	}
+	.example-name {
+		font-family: var(--serif);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+	.example-ko {
+		font-size: 0.8rem;
+		color: var(--fg-dim);
+	}
+	.example-note {
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--fg-dim);
+	}
 </style>

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
-import { cached, cloth, dotted } from './attireCloth';
+import { cached, cloth, dotted, lighten } from './attireCloth';
+import { silkMaterial } from './relicSurface';
 import { loft, lump, type Sec } from './attireShape';
 import { hwarangJougwanParts } from './relicModelsExtra';
 
@@ -303,6 +304,70 @@ export const falconHat =
 		return g;
 	};
 
+/** The line a flopped crown follows, from the bowl up, over and down to its hanging tip. */
+const FLOP = new THREE.CatmullRomCurve3([
+	new THREE.Vector3(0, 0.012, -0.008),
+	new THREE.Vector3(0, 0.1, -0.02),
+	new THREE.Vector3(0, 0.168, -0.004),
+	new THREE.Vector3(0, 0.196, 0.046),
+	new THREE.Vector3(0, 0.176, 0.098),
+	new THREE.Vector3(0, 0.128, 0.122),
+	new THREE.Vector3(0, 0.092, 0.118)
+]);
+
+/**
+ * A silk crown that cannot stand: a tapering sock that rises, folds forward and hangs, creased where it
+ * folds, flattened a little by its own weight where it hangs, and free to swing from the fold to the tip.
+ */
+function flopGeo(): THREE.BufferGeometry {
+	const N = 56;
+	const R = 40;
+	const pos: number[] = [];
+	const sway: number[] = [];
+	const uv: number[] = [];
+	const idx: number[] = [];
+	const X = new THREE.Vector3(1, 0, 0);
+	for (let i = 0; i <= N; i++) {
+		const t = i / N;
+		const p = FLOP.getPoint(t);
+		const T = FLOP.getTangent(t);
+		const Nn = new THREE.Vector3().crossVectors(T, X).normalize();
+		// full at the bowl, slimming steadily, with a small soft knob of a tip
+		const r = (0.079 - 0.058 * Math.pow(t, 0.75)) * (t > 0.94 ? Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.94) / 0.06, 2))) * 0.9 + 0.1 : 1);
+		// how hard the cloth is folding here, and how far along the hanging part it is
+		const fold = Math.exp(-Math.pow((t - 0.5) / 0.16, 2));
+		const hang = THREE.MathUtils.smoothstep(t, 0.5, 1);
+		for (let k = 0; k <= R; k++) {
+			const a = (k / R) * Math.PI * 2;
+			// creases: on the inside of the fold (toward the brow) the cloth bunches; a seam's slight ridge runs up the back
+			const inner = Math.max(0, -Math.sin(a));
+			const crease = 1 + fold * inner * 0.16 * Math.sin(a * 7 + t * 9) - fold * inner * 0.12 + 0.025 * Math.sin(a * 3 + t * 14) * (0.3 + hang);
+			const rx = r * crease * (1 + 0.1 * hang);
+			const rn = r * crease * (1 - 0.14 * hang) * (1 + 0.26 * Math.max(0, 1 - t / 0.3));
+			const v = p.clone().addScaledVector(X, Math.cos(a) * rx).addScaledVector(Nn, Math.sin(a) * rn);
+			pos.push(v.x, v.y, v.z);
+			// the hanging end swings; the standing part does not
+			const sw = hang * hang;
+			sway.push(0.02 * sw, 0, 0.014 * sw);
+			uv.push(k / R, t);
+		}
+	}
+	for (let i = 0; i < N; i++)
+		for (let k = 0; k < R; k++) {
+			const a0 = i * (R + 1) + k;
+			const b0 = a0 + R + 1;
+			idx.push(a0, a0 + 1, b0, a0 + 1, b0 + 1, b0);
+		}
+	const geo = new THREE.BufferGeometry();
+	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+	geo.setAttribute('sway', new THREE.Float32BufferAttribute(sway, 3));
+	geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+	geo.setIndex(idx);
+	geo.computeVertexNormals();
+	return geo;
+}
+
+
 /**
  * A soft cap of black cloth whose tall crown leans and folds forward over the brow, with a small
  * round button at the front of the band: the Goguryeo-style cap the chronicle calls bokbalgun (복발건).
@@ -313,27 +378,49 @@ export const foldedCap =
 	(color = '#17151a', button: string | null = '#c9c4b8'): HatMaker =>
 	(m) => {
 		const g = new THREE.Group();
-		const silk = cloth(m, color);
+		// soft silk worn matt: black stays black, with only a low sheen where the light skims a fold
+		const silk = cached(m, `cloth:flop:${color}`, () => {
+			const mat = silkMaterial(m.kit, color, lighten(color, 0.22), { damask: false, roughness: 0.82 });
+			mat.sheen = 0.45;
+			mat.sheenRoughness = 0.6;
+			return mat;
+		});
 		// the band and the bowl over the skull
 		g.add(loft(dome(-0.02, 0.08, 0.008, 1.08), silk, { seg: 36 }));
-		// the crown: a soft tube rising off the bowl, bending forward and falling toward the brow
-		const spine = new THREE.CatmullRomCurve3([
-			new THREE.Vector3(0, 0.05, -0.012),
-			new THREE.Vector3(0, 0.12, -0.012),
-			new THREE.Vector3(0, 0.17, 0.02),
-			new THREE.Vector3(0, 0.175, 0.07),
-			new THREE.Vector3(0, 0.15, 0.105)
-		]);
-		const N = 22;
-		for (let i = 0; i <= N; i++) {
-			const t = i / N;
-			const p = spine.getPoint(t);
-			const r = 0.066 - 0.046 * Math.pow(t, 0.9);
-			g.add(lump(silk, r * 1.02, r, r * 0.96, p.x, p.y, p.z));
-		}
+		// the crown: one soft sock of silk rising off the bowl, folding over and hanging before the brow
+		const crown = new THREE.Mesh(flopGeo(), silk);
+		crown.castShadow = true;
+		g.add(crown);
 		if (button) g.add(lump(cloth(m, button, { rough: 0.35 }), 0.011, 0.011, 0.005, 0, 0.022, (HEAD_RZ + 0.008) * 0.98 + HEAD_CZ));
 		return g;
 	};
+
+/**
+ * The Invisibility Cap of the Dokkaebi (도깨비감투): a bokbalgun like any other, in a black worn soft
+ * and brownish, and one square of red cloth patched onto the side of its crown where an ember once
+ * burned through. The folk tale's patch is what gives the thief away; the chronicle keeps it.
+ */
+export const dokkaebiGamtu: HatMaker = (m) => {
+	const g = foldedCap('#221d1c', null)(m);
+	g.name = 'crown-dokkaebi-gamtu';
+	const red = cloth(m, '#b3201c', { rough: 0.8 });
+	// the patch, on his right side of the crown where it leans forward, with its four stitched edges
+	const patch = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.034, 0.03), red);
+	patch.position.set(-0.041, 0.176, 0.03);
+	patch.rotation.set(0, 0.35, 0.12);
+	patch.castShadow = true;
+	g.add(patch);
+	const thread = cloth(m, '#e9dcc0', { rough: 0.9 });
+	for (const [dy, dz] of [
+		[0.016, 0],
+		[-0.016, 0],
+		[0, 0.015],
+		[0, -0.015]
+	] as const) {
+		g.add(lump(thread, 0.0012, dy ? 0.0012 : 0.015, dz ? 0.0012 : 0.013, -0.0455, 0.176 + dy, 0.03 + dz, [0, 0.35, 0.12]));
+	}
+	return g;
+};
 
 /**
  * A hwarang's jougwan in his own colour: the small silk cap over the topknot with two slim feathers,

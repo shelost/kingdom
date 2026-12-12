@@ -68,6 +68,8 @@ interface RelicDef {
 	/** Person ids who kept, wore, or proved themselves on this object. */
 	owners?: string[];
 	ownersLabel?: string;
+	/** Guild and/or maker ids, guild first. */
+	madeBy?: string[];
 	events?: LifeEvent[];
 }
 
@@ -313,6 +315,26 @@ const RELIC_DEFS: RelicDef[] = [
 		]
 	},
 	{
+		id: 'jumong-broken-sword',
+		object: 'Broken Sword',
+		of: 'Jumong',
+		ko: '주몽의 부러진 칼',
+		hanja: '斷劍',
+		altNames: ['Broken Sword of Jumong', '부러진 칼', '斷劍', 'the half sword', 'Yuri’s token'],
+		kingdom: 'goguryeo',
+		color: '#6b6f73',
+		title: 'Half a sword under a pine on seven-ridged stone',
+		build: 'A plain Buyeo sword of the founder’s age: a short, broad two-edged iron blade with a raised rib and a bronze crossbar, snapped across the middle. The two halves fit.',
+		tagline: 'He left half a sword for a son he would never see. The son brought it back.',
+		arc: 'RECORD (Samguk Sagi 13): when Jumong fled Buyeo he told his wife that their son should look for a token under a pine on a stone of seven ridges. The boy Yuri found half a sword under a pillar of the house, brought it to Jolbon, and his father joined it to the half he kept, and made him crown prince. The chronicle keeps the two halves together after that, and the sword is never mended.',
+		owners: ['yuri', 'jumong'],
+		ownersLabel: 'Kept by',
+		events: [
+			{ where: 'Buyeo', label: 'Broken in two. Jumong takes one half south and hides the other.' },
+			{ where: 'Jolbon', label: 'Yuri brings his half. The pieces fit, and he is named heir.' }
+		]
+	},
+	{
 		id: 'kangrim-red-string',
 		object: 'Red String',
 		of: 'Kangrim',
@@ -383,9 +405,212 @@ const RELIC_DEFS: RelicDef[] = [
 		arc: 'After Pyongyang’s wall takes a stray arrow, Geunchogo sends a sword east that no other Samhan court can match: 칠지도, six living branches off one spine, gold letters down both faces. Wa receives it as friendship. The chronicle keeps it as proof — Baekje at high tide could give away a national treasure and still look rich. The forge still smells of that gift. The branches do not fight. They declare.',
 		owners: ['geunchogo'],
 		ownersLabel: 'Sent by',
+		madeBy: ['guild-sword'],
 		events: [
 			{ year: 371, where: 'Pyongyang', label: 'Gogugwon dies by a stray arrow. The south still has wealth to spend.' },
 			{ year: 372, where: 'Baekje, then Wa', label: 'The Seven-Branched Sword goes east with the embassy. Wa keeps the steel.' }
+		]
+	},
+	{
+		id: 'hyukgose-golden-ruler',
+		object: 'Golden Ruler',
+		of: 'Hyukgosé',
+		koOf: '혁거세',
+		koObject: '금척',
+		hanjaOf: '赫居世',
+		hanjaObject: '金尺',
+		altNames: ['금척', '金尺', 'Geumcheok', 'the Golden Ruler', 'Golden Ruler', 'Gold Ruler of Hyukgose', '혁거세의 금척', '금자'],
+		kingdom: 'silla',
+		color: '#d4a640',
+		title: 'The gold measure that gave back the dead',
+		build: 'One Tang foot (about 30 cm) of beaten gold, its ten inches marked by studs, a small gold flower with a jade heart at the half, a red silk cord through the ring at its head. (The legend gives no form: this one is the chronicle’s.)',
+		tagline: 'It measured a life and gave it back. The founder buried it rather than hand it to an emperor.',
+		arc: 'Legend, not record: the story is told at Geoncheon in Gyeongju, not in the Samguk Sagi or the Samguk Yusa. A spirit puts a ruler of gold into Hyukgosé’s hands in a dream. Laid along the sick it heals them; laid along the dead it brings them back. Word reaches the emperor in the west, and he sends for it. The Egg King does not refuse. He buries it, and raises mound after mound over the plain of Geoncheon so that no one can say which grave holds it. The village there is still called Geumcheok-ri, Golden Ruler village, and its forty-odd mounds are real Silla graves of the fifth and sixth centuries. No one has found the ruler. In the chronicle it is the first of Silla’s refusals: the treasure the kingdom will not give an empire, as Gu Jincheon’s crossbow will be the last. It is also the first of its longings. Silla has a ruler that can measure out a life and return it, and it keeps it in the dark, and its founder still dies.',
+		owners: ['hyukgose'],
+		ownersLabel: 'Given to',
+		events: [
+			{ where: 'A dream, Surabol', label: 'A spirit puts the ruler in his hands. The sick it is laid along get up; so do the dead.' },
+			{ where: 'Geoncheon, west of Surabol', label: 'The emperor sends for it. The king buries it and raises many mounds over it. None can say which.' }
+		]
+	},
+	{
+		id: 'jinpyung-jade-belt',
+		object: 'Jade Belt',
+		of: 'Jinpyeong',
+		koOf: '진평',
+		koObject: '천사옥대',
+		hanja: '天賜玉帶',
+		altNames: ['천사옥대', '天賜玉帶', 'Heaven-sent Jade Belt', 'Cheonsa Okdae', 'Jade Belt of King Jinpyeong', 'Jinpyeong’s jade belt', '진평왕의 옥대', '성대', '聖帶', 'the jade belt'],
+		kingdom: 'silla',
+		color: '#5fae8a',
+		title: 'The belt heaven sent down to Silla',
+		build: 'A band of dark leather set with sixty-two square jade plaques in thin gold frames, a gold buckle, and hanging pendants on gold chains: comma-shaped jades, a fish, a leaf. (The record gives the count; the form follows Silla’s excavated gold belts.)',
+		tagline: 'An angel brought it. The last king of Silla gave it away.',
+		arc: 'Record (Samguk Yusa 1, 天賜玉帶): in the first year of King Jinpyeong, 579, an angel comes down into the palace and tells the king that the Lord on High (上皇) sends him a jade belt. The king kneels to take it, and the angel goes back up. From then on he wears it at the great rites, to Heaven and in the ancestral temple. Silla counts it among its three treasures, with Hwangnyongsa’s great Buddha and its nine-storey pagoda; Goguryeo, the story goes, gave up a war on Silla when it heard of them. Jinpyeong is the father of Seondeok, the first queen, and the belt is the sign under which the women of his house rule. At the very end, in 937, King Gyeongsun hands it to Wang Geon with the kingdom (Samguk Sagi 12). In the chronicle it is heaven’s gift that keeps changing hands, and the question it leaves open is the one the whole story asks: which Lord on High sent it, and to whom it was really meant to go.',
+		owners: ['jinpyung', 'sunduk', 'gyeongsun', 'wanggun'],
+		ownersLabel: 'Worn by',
+		events: [
+			{ year: 579, where: 'The palace, Surabol', label: 'An angel brings it down from the Lord on High. The king kneels for it.' },
+			{ where: 'The rites of Heaven, the ancestral temple', label: 'Worn only at the great rites. One of Silla’s three treasures.' },
+			{ year: 937, where: 'Songak', label: 'Gyeongsun gives it to Wang Geon. Silla’s gift from heaven goes with the kingdom.' }
+		]
+	},
+	{
+		id: 'jumong-jade-whip',
+		object: 'Jade Whip',
+		of: 'Jumong',
+		koOf: '주몽',
+		koObject: '옥편',
+		hanjaOf: '朱蒙',
+		hanjaObject: '玉鞭',
+		altNames: ['옥편', '玉鞭', 'Okpyeon', 'Jade Whip of Jumong', 'Jumong’s whip', '동명왕의 옥편', '주몽의 채찍'],
+		kingdom: 'goguryeo',
+		color: '#8fc9a8',
+		title: 'The whip that drew a line on the flood',
+		build: 'A rider’s whip: a grip of pale green jade carved in bamboo joints, gold ferrules, a gold ring at the butt with a red silk cord and tassel, and a lash of braided rawhide. (The form is the chronicle’s.)',
+		tagline: 'He drew a line on the water. The water went down.',
+		arc: 'Record, as myth (Yi Gyu-bo, Lay of King Dongmyeong, 1193, quoting the lost old Samguk-sa): Songyang of Biryu will not yield to the newcomer from Buyeo. Jumong catches a white deer, hangs it upside down, and tells it to cry to heaven until heaven floods Songyang’s city. It rains seven days. The people of Biryu, up to their necks, hold a rope across the water. Jumong draws a line on the flood with his jade whip (以玉鞭畫水), and the water goes down. In the next month Songyang surrenders. In the chronicle the whip is the founder’s hand on the world: not a sword, not a seal, the thing a horseman holds. The bow proves him; the whip rules.',
+		owners: ['jumong'],
+		ownersLabel: 'Held by',
+		events: [
+			{ year: -36, where: 'Biryu, Songyang’s city', label: 'Seven days of rain. He draws a line on the water with the jade whip, and the flood falls. Songyang yields.' }
+		]
+	},
+	{
+		id: 'heo-pasa-pagoda',
+		object: 'Stone Pagoda',
+		of: 'Heo Hwang-ok',
+		koOf: '허황옥',
+		koObject: '파사석탑',
+		hanja: '婆娑石塔',
+		altNames: ['파사석탑', '婆娑石塔', 'Pasa Seoktap', 'Pasa stone pagoda', 'the queen’s pagoda', '허왕후 파사석탑', 'Heo Hwang-ok’s pagoda'],
+		kingdom: 'gaya',
+		color: '#a8705e',
+		title: 'The stone that made the sea lie down',
+		build: 'Four-sided, five storeys, about a metre: reddish stone flecked pale, each storey a body stone and a flat roof stone stepping in, on a broad base. (Record gives the form; the worn remains stand at her tomb.)',
+		tagline: 'The sea would not let her cross until she loaded it.',
+		arc: 'Record (Samguk Yusa 3, 金官城婆娑石塔): when the princess of Ayuta sets out for Gaya in AD 48, the sea will not let her ship pass. She goes back and tells her father, and he has her load this stone pagoda. Then the crossing is calm. It is four-sided and five storeys, the record says, of a strange faintly red stone not found in this country. She marries Suro, the king out of the golden egg, and bears him ten sons. The pagoda stands now at her tomb in Gimhae, worn down and broken, and people still come to look at its colour. In the chronicle it belongs with the ships of Hall V: what she carried, not what carried her.',
+		owners: ['heohwangok', 'suro'],
+		ownersLabel: 'Brought by',
+		events: [
+			{ year: 48, where: 'The sea from Ayuta', label: 'The waves turn her back. She loads the pagoda. The sea lies down.' },
+			{ where: 'Her tomb, Gimhae', label: 'It stands there still, worn and broken.' }
+		]
+	},
+	{
+		id: 'chunbono',
+		name: 'Thousand-Pace Crossbow',
+		ko: '천보노',
+		hanja: '千步弩',
+		altNames: ['Chunbono', 'Cheonbono', '천보노', '千步弩', 'Thousand Pace Crossbow', 'the Silla crossbow', '신라 쇠뇌', '신라노', 'Gu Jincheon’s crossbow', '구진천의 쇠뇌'],
+		kingdom: 'silla',
+		color: '#7a5a34',
+		title: 'The crossbow Silla would not give its ally',
+		build: 'A heavy crossbow on a trestle: a composite bow of wood, horn and sinew about 1.4 m across with black horn ears, a metre-long stock, a bronze lock with two teeth and a hanging trigger, a long square-headed bolt. (The record gives only its range; the form is drawn from the heavy crossbows of the age.)',
+		tagline: 'A thousand paces in Silla. Thirty in Chang’an.',
+		arc: 'Record: in the winter of 669 a Tang envoy arrives with an order and goes home with Silla’s crossbow master, Gu Jincheon. In Chang’an the emperor has him make a crossbow. It shoots thirty paces. “I hear that in your country the crossbows you make shoot a thousand paces. Why only thirty?” The wood is poor, says Gu; with wood from Silla he could do it. The emperor sends for the wood, and Silla sends it. The new crossbow shoots sixty paces. Gu says he cannot tell why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and Gu never shows him what he can do. (Samguk Sagi 6.) The name 천보노 is a modern one made from the record’s words. In the chronicle it is the weapon in the shadow of the alliance: Silla is fighting beside the Tang against Goguryeo and already making ready to fight the Tang, and the crossbow’s range is the secret it keeps. Seven years later the Tang are driven out of the peninsula, at Maeso and at Gibeolpo.',
+		madeBy: ['gujincheon'],
+		events: [
+			{ year: 669, where: 'Surabol, then Chang’an', label: 'The Tang emperor sends for the crossbow master. A thousand paces at home; thirty in Chang’an.' },
+			{ year: 669, where: 'Chang’an', label: 'Silla wood is sent. Sixty paces. The damp of the sea, says Gu. He is threatened, and keeps the secret.' },
+			{ year: 676, where: 'Gibeolpo', label: 'The last battle of the war with the Tang. The record does not say which crossbows were there.' }
+		]
+	},	{
+		id: 'sansumunjeon',
+		name: 'Landscape Brick',
+		ko: '산수문전',
+		hanja: '山水文塼',
+		altNames: ['Sansumunjeon', 'landscape brick', 'Baekje landscape tile', '백제 산수문전', '산수문 벽돌', 'Oe-ri landscape brick'],
+		kingdom: 'baekje',
+		color: '#8c8a80',
+		title: 'A whole country of mountains in a square of grey clay',
+		build: 'A square brick of grey fired clay, about 29 cm a side and 4 cm thick, with a raised beaded border. Inside, three rows of rounded peaks with pines on their crests rise over a band of rocks and water; clouds drift above; a small pavilion stands at the foot of the hills and a monk walks toward it.',
+		tagline: 'Baekje’s idea of paradise is a quiet mountain with one man walking home.',
+		arc: 'Record: in 1937 eight kinds of patterned brick were dug up at a temple site at Oe-ri, Gyuam-myeon, Buyeo, among them this one, the landscape (산수문전). It is of the seventh century, Treasure 343, in the Buyeo National Museum, and it is one of the first landscape pictures in Korean art: rounded peaks, pines, rocks, water, clouds, a building and a walking figure, all pressed from a mould. Invention: the chronicle gives it to the Tile Masters under Manamun, and lays it in the floors of Sabi where Euija walks.',
+		madeBy: ['guild-tile', 'manamun'],
+		events: [
+			{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' },
+			{ year: 660, where: 'Sabi', label: 'The temple falls; the bricks lie under ash until 1937.' }
+		]
+	},
+	{
+		id: 'banryongmunjeon',
+		name: 'Coiled-Dragon Brick',
+		ko: '반룡문전',
+		hanja: '蟠龍文塼',
+		altNames: ['Banryongmunjeon', 'coiled dragon brick', 'Baekje dragon brick', '백제 반룡문전', '용무늬 벽돌', 'Oe-ri dragon brick'],
+		kingdom: 'baekje',
+		color: '#7d8590',
+		title: 'A dragon wound in a ring, inside a ring of pearls',
+		build: 'A square brick of grey fired clay, about 29 cm a side, with a beaded border at its corners and a large beaded roundel in the middle. Inside the roundel a dragon coils on itself, head turned back over its shoulder, mouth open, legs flung out, flames trailing from its limbs.',
+		tagline: 'Underfoot in Sabi, a dragon chases its own tail for ever.',
+		arc: 'Record: from the same find of 1937 at Oe-ri, Buyeo: the coiled dragon (반룡문전), a dragon wound into a pearl-bordered roundel, pressed from a mould and fired grey. Seventh century, Buyeo National Museum. Invention: the Tile Masters’ work under Manamun, and its place in the chronicle as the floor of a royal temple.',
+		madeBy: ['guild-tile', 'manamun'],
+		events: [{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' }]
+	},
+
+	{
+		id: 'haemosu-five-dragon-chariot',
+		object: 'Five-Dragon Chariot',
+		of: 'Haemosu',
+		koOf: '해모수',
+		koObject: '오룡거',
+		hanja: '五龍車',
+		altNames: ['오룡거', '五龍車', 'Oryonggeo', 'Five Dragon Chariot', 'the sun’s chariot', 'sun chariot', 'Haemosu’s chariot', '해모수의 오룡거', 'chariot of five dragons'],
+		kingdom: 'goguryeo',
+		color: '#e0b030',
+		title: 'The sun’s car, drawn by five dragons',
+		board: '/obj_haemosu_chariot.png',
+		build: 'A gold car on two spoked wheels, crimson-floored, open at the back, its sides cut through with cloud windows and sweeping up to a prow with the sun on it; a single curved crimson pole to a yoke for five; reins in the five dragons’ colours: jade, azure, crimson, gold, white.',
+		tagline: 'He drove it every day of his life and stopped it exactly once.',
+		arc: 'Legend, in the record: the Samguk Yusa says the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons, set up his capital and called himself Haemosu. Yi Gyubo’s Lay of King Dongmyeong (1193), quoting the lost Old History of the Three Kingdoms, has him come down every morning in it with a hundred followers on white swans, music in the coloured clouds, and go back up every evening: the people called him the Son of Heaven. Neither says what the car looked like. In the chronicle it is the sun’s own chariot, the same vehicle forever: gold, two wheels, the five dragons jade, azure, crimson, gold and white. He drives it across the sky every day, and he stops it once, over the Amnok, for Yuhwa. That once is enough. It does not stop twice; when he must leave her, the heat walks south as a fox. The hall shows the car alone, its five saddles empty.',
+		owners: ['haemosu'],
+		ownersLabel: 'Driven by',
+		events: [
+			{ year: -59, where: 'Heulseunggol', label: 'In the Samguk Yusa, the Lord of Heaven comes down in it and founds Northern Buyeo.' },
+			{ where: 'The sky, every day', label: 'Down at morning, up at evening, with a hundred followers on swans.' },
+			{ where: 'The Amnok', label: 'He stops it once, for Yuhwa. It cannot stop twice.' }
+		]
+	},
+	{
+		id: 'kangrim-crimson-warrant',
+		object: 'Crimson Warrant',
+		of: 'Kangrim',
+		koOf: '강림',
+		koObject: '적패지',
+		hanja: '赤牌旨',
+		altNames: ['적패지', '赤牌旨', 'Jeokpaeji', 'the Crimson Warrant', 'Crimson Warrant', 'red name warrant', 'red warrant', '강림의 적패지', 'Kangrim’s warrant'],
+		kingdom: 'underworld',
+		color: '#c8201a',
+		title: 'The wooden warrant where the next name rises in red',
+		build: 'A tablet of dark wood about 34 cm tall, rounded at the head, a red cord through it, 赤牌 cut into the head and filled with cinnabar; below, a sunk black panel where a name stands in red ink that moves. He carries it at his belt.',
+		tagline: 'Nobody writes the name. It comes up red, and he goes.',
+		arc: 'Legend: in the Chasa bonpuri of Jeju the death-messenger is sent out with a red warrant, 적패지, bearing the name of the one he is to bring, and he calls that name three times. The songs make it red cloth or paper. The chronicle makes it a tablet of dark wood, and nobody writes on it. When Yumla’s court sends for someone the name rises in the panel in red ink, stroke by stroke from the top, and while Kangrim walks the ink will not keep still. When the soul is fetched it drains away from the bottom, and the panel is black until the next. He opens it, says the name three times, cuts the cord. He does not choose. He has looked at it more than once on a road and wished it said something else. The gat on his head is any chasa’s; this is how the dead know which one has come.',
+		owners: ['kangrim'],
+		ownersLabel: 'Carried by',
+		events: [
+			{ where: 'Yumla’s court, the Land of the Dead', label: 'Given to him when he is seated as chasa. The first name rises before he is out of the hall.' },
+			{ where: 'Every road in Samhan', label: 'A name comes up red. He goes. It drains away when the soul is fetched.' }
+		]
+	},
+	{
+		id: 'dokkaebi-gamtu',
+		object: 'Invisibility Cap',
+		of: 'the Dokkaebi',
+		ko: '도깨비감투',
+		altNames: ['도깨비감투', 'Dokkaebi Gamtu', 'Dokkebi Gamtu', 'Invisibility Cap of the Dokkebi', 'the goblin’s cap', 'goblin cap', 'invisibility cap', '감투', 'Bihyung’s cap'],
+		kingdom: 'silla',
+		color: '#b3201c',
+		title: 'The goblins’ cap that hides whatever is under it',
+		build: 'A bokbalgun (복발건): the soft black cap whose crown leans and falls forward over the brow, worn soft and brownish, one square of red cloth stitched onto the side of the crown where an ember once burned through it.',
+		tagline: 'Nobody can see what is under it. Everybody can see the patch.',
+		arc: 'Folk tale: a man is given a dokkaebi’s cap, and whoever wears it cannot be seen. He uses it to steal. One day an ember burns a hole in it and his wife patches it with red cloth, and the town watches a red patch going about the market on its own, and catches him. The chronicle gives the cap to Bihyung. In the song of Bihyung the goblins of the reeds give it to the madman, and when Suulbu’s riders come down with torches to count the ghosts he holds it over the ghost children, and the riders find nothing all night but a madman holding his hat, and a red patch drifting about the reeds that nobody thinks to ask about. In the true story of Kim Yongsu there was no cap. There was a post. From the morning he became the king’s own attendant, every suspicion in Surabol had to come to the king’s door, and he was standing in it; nobody searches a storehouse the king’s man has written up as empty, and nobody accuses the king’s attendant without accusing the king. The Ghost Children lived under that for twenty years. In Korean a gamtu is also an office: to put one on is to take a post. And the red patch everybody watched was him, the madman, so that nobody looked under.',
+		owners: ['yongsu', 'gildal'],
+		ownersLabel: 'Held by',
+		events: [
+			{ year: 595, where: 'The reeds of the Hwangchun', label: 'In the song, the goblins give it to the madman.' },
+			{ where: 'The reeds, at night', label: 'In the song, Suulbu’s riders search till dawn. The ghost children are under the cap. The riders see only the red patch.' },
+			{ where: 'The king’s door, the Moon Palace', label: 'In the true story, the cap is the post: the king’s attendant, whom no one can accuse without accusing the king.' }
 		]
 	}
 ];
@@ -413,7 +638,9 @@ const STILLS: Record<string, string[]> = {
 		'/temp/yushin-treasure-tomb.jpg',
 		'/temp/saingeom-board-alt.png'
 	],
-	chiljido: ['/temp/chiljido-forge.jpg', '/temp/chiljido.jpg']
+	chiljido: ['/temp/chiljido-forge.jpg', '/temp/chiljido.jpg'],
+	'yearning-stone': ['/pl_yearning_stone.png', '/research/silla-chisullyeong-mangbuseok.jpg', '/research/silla-chisul-lady-statue.jpg'],
+	chunbono: ['/ch_gujincheon.png']
 };
 
 const PLATES = new Map<string, RelicPlates>();
@@ -473,6 +700,7 @@ function toRelicPerson(def: RelicDef): Person {
 		events: def.events,
 		owners: def.owners,
 		ownersLabel: def.ownersLabel ?? (def.owners?.length ? 'Keepers' : undefined),
+		madeBy: def.madeBy,
 		avatar: def.board,
 		objectImage: def.board,
 		stills: STILLS[def.id],

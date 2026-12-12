@@ -1,0 +1,38 @@
+---
+title: Ships: scale, storeys and finery
+korean: 나라마다의 배
+eyebrow: Who builds how big, how high and how fine
+order: 16
+---
+
+**CANON** (Heewon, 2026-12-09). Three rules fix every ship in the stills, the stage and the games.
+
+1. **Tang's ships are by far the largest.** Nothing the Samhan float comes near a Tang tower ship.
+2. **The Samhan build one storey on a ship, or none.** Only Tang stacks storeys.
+3. **Baekje's ship is the largest and the most ornate of the Samhan's.** It should look premium: gilt, lacquer, silk.
+
+| Ship | Length × beam | On deck | Reads as |
+|---|---|---|---|
+| Tang tower ship (樓船) | 54 × 13 m | Three fighting storeys, a tiled hall and a stone-thrower on top | A walled fort afloat |
+| Tang fighting ship (鬥艦) | 32 × 8 m | One fighting storey amidships, a parapet on the bulwark | The ordinary ship of the line |
+| Baekje | 28 × 6.8 m | One pavilion aft: red posts, green lintels, gilt chimi, a veranda | The finest thing on the sea |
+| Goguryeo | 25 × 6 m | One castle aft, shields along the rail | A warship, black and red |
+| Silla | 20 × 5 m | One low tiled cabin | Plain, a trader as much as a warship |
+| Ayuta (Heo Hwang-ok) | 18 × 4.4 m | One cabin and a silk canopy | The one red sail |
+| Yamato | 15 × 3 m | A board hut | Low, white, rowed |
+| Tamla | 10 × 2.8 m | Nothing | An island boat |
+
+**RECORD.**
+- Du You's *Tongdian* (801) describes the tower ship: three storeys on the deck, parapets and fighting screens, flags, crossbow windows and spear holes, stone-throwers, "in form like a walled fort". It describes the fighting ship as a parapet on the bulwark with the oar holes under it and a raised deck inboard with a second parapet.
+- The *Book of Sui* gives Yang Su's great ships of the 580s five decks and 800 men.
+- Korean hulls are flat-floored and square-ended, their planks lapped. The Yeongheungdo wreck (Unified Silla) is the oldest seagoing one found.
+- Baekje and Silla set great chimi on the ridges of their halls (Mireuksa, Hwangnyongsa). The phoenix is the one on the Baekje Gilt-bronze Incense Burner.
+
+**INVENTION.**
+- Every length in the table. No 7th-century hull of any of these kingdoms survives whole and no text gives a length. The sizes are read back from the storeys and the crews the records give.
+- The houses on the Samhan ships, and all of Baekje's ornament on a ship (each piece is taken from real Baekje art on land).
+- Not yet checked against the text: the *Nihon Shoki* entry for 650 that has Yamato build two "Baekje ships".
+
+**In the stage.** `boatModel` in `src/lib/stage/build/boats.ts` builds each ship as a rig: the hull in its stuffs (timber, lacquer, tile, gilt, silk, matting, in `shipSurface.ts`), and every working part separate. `group.userData.rig` (`ShipRig`) holds the oars on their tholes, the sails (`furl` 0 to 1 lowers them), the rudder (`helm`), the crew and the hands who walk the deck, and `deckY(x, z)` for anyone else who walks it. In the Vehicles hall the Wind switch lowers the sails.
+
+**On the map.** The 3D map's sea roads sail the same ships, simplified by `mapShipGeometry` in `boats.ts`: the hull, the houses and the battened sails at their true lengths, with no crew, oars, rigging lines or fittings under a thirtieth of the hull's length. The sail cloth is drawn white and takes the sending kingdom's colour, so the map still says whose ship it is.

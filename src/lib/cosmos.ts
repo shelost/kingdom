@@ -1173,6 +1173,7 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 			['turks-east', '東突厥', '동돌궐', 'Eastern Turks', 'khaganate', '카간국', [106, 46.6], [603, 630]],
 			['turks-west', '西突厥', '서돌궐', 'Western Turks', 'khaganate', '카간국', [74, 45], [603, 657]],
 			['xueyantuo', '薛延陀', '설연타', 'Xueyantuo', 'khaganate', '카간국', [104, 48.2], [629, 646]],
+			['turks-simo', '阿史那思摩', '아사나사마', 'Turks under Ashina Simo', 'Tang’s shield khaganate', '당의 방패 카간국', [111, 41.3], [639, 644]],
 			['turks-second', '後突厥', '후돌궐', 'Second Turkic Khaganate', 'the Orkhon khagans', '오르혼의 카간', [104, 47.6], [682, 744]],
 			['turgesh', '突騎施', '돌기시', 'Türgesh', 'khaganate', '카간국', [76, 44.2], [699, 766]],
 			['uyghur', '回紇', '위구르', 'Uyghur Khaganate', 'the Orkhon khagans', '오르혼의 카간', [103, 48.4], [744, 840]],
@@ -1199,6 +1200,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '거란',
 		en: 'Khitan',
 		epithet: { en: 'steppe tribes', ko: '초원 부족' },
+		/** Kitan in Mongolian script: a Mongolic people. INVENTION for the age (the script is from 1204). */
+		native: '\u182c\u1822\u1832\u1820\u1828',
 		people: true,
 		at: [120, 44.5],
 		scopes: ['sphere']
@@ -1211,6 +1214,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '말갈',
 		en: 'Malgal',
 		epithet: { en: 'river tribes', ko: '강 부족' },
+		/** Mohe in Manchu script: the Jurchen and the Manchu are their heirs. INVENTION for the age (the script is from 1599). */
+		native: '\u182e\u1823\u1865\u185d',
 		people: true,
 		at: [130, 45.5],
 		years: [480, 697],
@@ -1225,6 +1230,8 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		ko: '흑수말갈',
 		en: 'Black River Malgal',
 		epithet: { en: 'river tribes', ko: '강 부족' },
+		/** Sahaliyan Ula, the Manchu name of the Amur: the Black River. */
+		native: '\u1830\u1820\u1865\u1820\u182f\u1873\u1836\u1820\u1828 \u1860\u182f\u1820',
 		people: true,
 		at: [132.6, 47.7],
 		years: [698, 926],
@@ -1324,7 +1331,9 @@ export const COSMOS_LABELS: CosmosLabel[] = [
 		at: [112, 4],
 		scopes: ['world', 'cosmos']
 	},
-	{ id: 'yizhou', region: 'sea', han: '', ko: '이주', en: 'Yizhou', native: 'इयु', at: [121.1, 23.7], sub: true, scopes: ['sphere'] },
+	/* Wu's Yizhou (夷州, 230); the Sui Shu's Liuqiu (流求), raided in 607 and 610, is most often read as Taiwan (some read the Ryukyus) */
+	{ id: 'yizhou', region: 'sea', han: '夷州', ko: '이주', en: 'Yizhou', native: 'इयु', at: [121.1, 23.7], sub: true, years: [-300, 606], scopes: ['sphere'] },
+	{ id: 'liuqiu', region: 'sea', han: '流求', ko: '유구', en: 'Liuqiu', at: [121.1, 23.7], sub: true, years: [607, 1400], scopes: ['sphere'] },
 	{ id: 'funan', region: 'sea', han: '', ko: '부남', en: 'Funan', native: 'फुनान', at: [105.4, 11], sub: true, scopes: ['sphere'] },
 	{ id: 'champa', region: 'sea', han: '', ko: '임읍', en: 'Champa', native: 'चम्पा', at: [108.8, 14.4], sub: true, scopes: ['sphere'] },
 	{ id: 'chenla', region: 'sea', han: '', ko: '진랍', en: 'Chenla', native: 'ចេនឡា', at: [104.2, 13], sub: true, scopes: ['sphere'] },
@@ -2160,15 +2169,16 @@ export function cameraBox(scope: CosmosScope, beginning = false): SheetBox {
 
 /** The camera's tilt per scope: farther out → more from above. Keep the ecumene flatter than before so East Asia doesn't fish-eye. */
 export const SCOPE_VIEW: Record<CosmosScope, { az: number; el: number }> = {
-	samhan: { az: 0, el: 0.84 },
+	/** From the south, well tilted: the peninsula runs up the screen to Manchuria (Heewon's default, 2026-12-09). */
+	samhan: { az: 0, el: 0.64 },
 	sphere: { az: 0, el: 0.72 },
 	/** Flat enough that 이승's circle reads round, not as a tipped ellipse. */
 	world: { az: 0, el: 0.62 },
 	cosmos: { az: 0, el: 0.6 }
 };
 
-/** Named cameras for the 3D cosmos. Above is the scope's own tilt. */
-export type CosmosGaze = 'above' | 'journey' | 'hells';
+/** Named cameras: for the 3D cosmos, and for the peninsula. Above is the scope's own tilt. */
+export type CosmosGaze = 'above' | 'journey' | 'hells' | 'surabol' | 'sabi' | 'pyongyang' | 'tamla';
 
 export const COSMOS_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] = [
 	{ id: 'above', en: 'Above', ko: '위', az: 0, el: 0.6 },
@@ -2177,6 +2187,27 @@ export const COSMOS_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az
 	/** The death disc from its own side, low enough that the bowl reads. */
 	{ id: 'hells', en: 'Hells', ko: '지옥', az: -0.9, el: 0.38 }
 ];
+
+/**
+ * The peninsula seen from each capital (Heewon, 2026-12-09): the camera stands off on that city's side
+ * and looks across the whole of Korea. `az` turns the camera from the south (0) toward the east (+).
+ */
+export const SAMHAN_GAZES: readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] = [
+	{ id: 'above', en: 'South', ko: '남쪽', az: 0, el: 0.64 },
+	/** Silla's capital, in the south-east: across the Sobaek and the Han to Goguryeo. */
+	{ id: 'surabol', en: 'Surabol', ko: '서라벌', az: 0.72, el: 0.5 },
+	/** Baekje's capital, in the south-west: over the Geum plain toward the Sobaek and Silla. */
+	{ id: 'sabi', en: 'Sabi', ko: '사비', az: -0.62, el: 0.5 },
+	/** Goguryeo's capital, from the north-west: down the peninsula, with the Yalu at the viewer's back. */
+	{ id: 'pyongyang', en: 'Pyongyang', ko: '평양', az: -2.55, el: 0.5 },
+	/** Tamla, low from the southern sea: the whole peninsula rising beyond the strait. */
+	{ id: 'tamla', en: 'Tamla', ko: '탐라', az: 0.08, el: 0.34 }
+];
+
+/** The named cameras a scope offers in 3D, if any. */
+export function gazesFor(scope: CosmosScope): readonly { id: CosmosGaze; en: string; ko: string; az: number; el: number }[] {
+	return scope === 'cosmos' ? COSMOS_GAZES : scope === 'samhan' ? SAMHAN_GAZES : [];
+}
 
 /* —————————————— a court's land and its reach —————————————— */
 

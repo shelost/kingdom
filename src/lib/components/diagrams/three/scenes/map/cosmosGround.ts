@@ -12,6 +12,8 @@ export type CosmosGround = {
 	setPangaea: (tex: CanvasTexture | null) => void;
 	/** Dark theme: deepen the paint so the land reads as ground at night, not as a pale print. */
 	setNight: (on: boolean) => void;
+	/** World units the sea sinks under the land (the land shelf); 0 leaves the coast as it is. */
+	setShelf: (h: number) => void;
 };
 
 export function cosmosGroundMaterial(): CosmosGround {
@@ -30,7 +32,8 @@ export function cosmosGroundMaterial(): CosmosGround {
 		uRadius: { value: living.r },
 		uLip: { value: 88 },
 		uLipW: { value: 88 / 50 },
-		uNight: { value: 0 }
+		uNight: { value: 0 },
+		uShelf: { value: 0 }
 	};
 	mat.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, uniforms);
@@ -43,6 +46,8 @@ export function cosmosGroundMaterial(): CosmosGround {
 				attribute vec2 sheet;
 				attribute vec2 morphSheet;
 				attribute vec2 morphUv;
+				attribute float shelf;
+				uniform float uShelf;
 				varying vec2 vSheet;
 				varying vec2 vMorphUv;
 				uniform float uSplit;
@@ -62,6 +67,7 @@ export function cosmosGroundMaterial(): CosmosGround {
 				float splitNow = clamp(uSplit, 0.0, 1.0);
 				vSheet = mix(morphSheet, sheet, splitNow);
 				vMorphUv = morphUv;
+				transformed.y -= (1.0 - shelf) * uShelf;
 				float moving = smoothstep(0.0, 0.08, uSplit) * (1.0 - smoothstep(0.92, 1.0, uSplit));
 				vec2 liveC = uMid + vec2(uHalf * uSplit, 0.0);
 				vec2 deadC = uMid - vec2(uHalf * uSplit, 0.0);
@@ -116,7 +122,7 @@ export function cosmosGroundMaterial(): CosmosGround {
 				diffuseColor.a *= uSplit > 0.999 ? 1.0 : smoothstep(-8.0, 16.0, sd);`
 			);
 	};
-	mat.customProgramCacheKey = () => 'cosmos-ground-v5';
+	mat.customProgramCacheKey = () => 'cosmos-ground-v6';
 	return {
 		mat,
 		setSplit(t: number) {
@@ -127,6 +133,9 @@ export function cosmosGroundMaterial(): CosmosGround {
 		},
 		setNight(on: boolean) {
 			uniforms.uNight.value = on ? 1 : 0;
+		},
+		setShelf(h: number) {
+			uniforms.uShelf.value = h;
 		}
 	};
 }

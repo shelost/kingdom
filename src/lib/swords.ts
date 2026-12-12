@@ -36,6 +36,8 @@ export interface SwordDef {
 	arc?: string;
 	events?: LifeEvent[];
 	aliases?: string[];
+	/** Guild and/or maker ids, guild first. */
+	madeBy?: string[];
 }
 
 export const SWORD_DEFS: SwordDef[] = [
@@ -63,17 +65,17 @@ export const SWORD_DEFS: SwordDef[] = [
 		aliases: ['Dragon sword', '용검', '龍劍', 'Imugi court sword', '이무기검']
 	},
 	{
-		id: 'sword-munmu',
-		name: 'Sea-dragon sword',
-		korean: '해룡검',
-		hanja: '海龍劍',
+		id: 'sword-bupmin',
+		name: 'Three-ring sword of Bupmin',
+		korean: '삼루환두대도',
+		hanja: '三累環頭大刀',
 		owners: ['munmu'],
 		kingdom: 'silla',
-		swordImage: '/sword_dragon.png',
-		tagline: 'Ring-pommel sea-dragon sword — forged for a king who asked to become a dragon in the strait.',
-		arc: 'Munmu’s 해룡검. Not his father’s 용검, not Yushin’s fish, not Tang’s Blue Dragon banner, not a Goguryeo crow. Forged for the king who asked to become a dragon in the East Sea strait. As the prince Bupmin he carries the old Silla three-ring sword; the sea dragon is the king’s. INVENTION: the sword is the chronicle’s; the sea burial is in Samguk Sagi 7.',
-		aliases: ['Sea-dragon sword', '해룡검', '海龍劍']
+		tagline: 'Silla three-ring sword — three rings joined as a clover at the butt, a silver grip punched into scales.',
+		arc: 'The old royal form of Gyeongju, three rings joined at the butt and a silver grip punched like fish scales, given by the chronicle to Chunchu’s eldest son. He carries it as the prince Bupmin and keeps it as King Munmu: one sword, prince to king. RECORD: the form is from the highest Gyeongju tombs (Hwangnam Daechong, Cheonmachong, Geumgwanchong). INVENTION: no sword of Bupmin is recorded; that this one was his is the chronicle’s.',
+		aliases: ['Three-ring sword', '삼루환두대도', 'Bupmin’s sword', 'Munmu’s sword']
 	},
+
 	{
 		id: 'sword-gesomun',
 		name: 'Eastern Crow Blade',
@@ -164,32 +166,15 @@ export const SWORD_DEFS: SwordDef[] = [
 		name: 'Phoenix blade',
 		korean: '봉검',
 		owners: ['gyebek'],
+		madeBy: ['guild-sword', 'gwangmo'],
 		kingdom: 'baekje',
 		swordImage: '/sword_lotus.png',
 		tagline: 'Single-edged phoenix blade — straight, held backwards along the forearm, phoenix on the ring pommel; one side only, as he is.',
-		arc: 'Gyebek’s phoenix blade — single-edged, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages. INVENTION: no sword of Gyebek survives. In the relic hall it is modelled on the dragon-and-phoenix ring sword buried with King Muryeong in 525, a royal blade of the old kings handed down to the last general.',
+		arc: 'Gyebek’s phoenix blade — single-edged, one side only as he is. The five thousand at Yellow Mountain carry the type into later ages. INVENTION: no sword of Gyebek survives. In the relic hall it is modelled on the dragon-and-phoenix ring sword buried with King Muryeong in 525, a royal blade of the old kings handed down to the last general. The Sword Guild made it; its master Gwangmo re-hilts it for Gyebek before Hwangsan.',
 		aliases: ['Gyebek’s sword', '계백의 검']
 	},
-	{
-		id: 'sword-seongchung',
-		name: 'Tide-table ring',
-		korean: '물때환두',
-		owners: ['seongchung'],
-		kingdom: 'baekje',
-		swordImage: '/sword_lotus.png',
-		tagline: 'Baekje court 환두대도 — hollow ring that hangs on a prison post after the belt is taken.',
-		arc: 'Sunchung’s office blade. In the hall it catches the lamp at his hip while he remonstrates the wine. In the cell it hangs on timber; the memorial is written underneath it.'
-	},
-	{
-		id: 'sword-heungsu',
-		name: 'Posting ring',
-		korean: '유배환두',
-		owners: ['heungsu'],
-		kingdom: 'baekje',
-		swordImage: '/sword_lotus.png',
-		tagline: 'Baekje court 환두대도 — hollow ring worn smooth on a posting road.',
-		arc: 'Hungsu’s belt-ring at Gomamiji. The courier sees it before he hears the answer. Same hollow circle Sunchung wore; a different road.'
-	},
+
+
 	{
 		id: 'sword-xuerengui',
 		name: 'Fangtian ji',
@@ -342,10 +327,41 @@ export function toSwordPerson(s: SwordDef): Person {
 		arc: s.arc,
 		events: s.events,
 		owners: s.owners,
+		madeBy: s.madeBy,
 		swordImage: s.swordImage,
 		avatar: s.swordImage,
 		aliases: [...new Set(aliases)]
 	};
 }
 
-export const SWORDS: Person[] = SWORD_DEFS.map(toSwordPerson);
+/**
+ * Yeon Gesomun's five crow blades are one wiki entry, `sword-gesomun` (Heewon, 2026-12-07).
+ * The four others stay in `SWORD_DEFS` for the image prompts (`scripts/visual-canon.mjs`
+ * picks the blade by year) and resolve to the one entry through `byId`.
+ */
+export const CROW_BLADE_IDS = ['sword-gesomun', 'sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-westcmd'] as const;
+const FOLDED_INTO_FIVE = new Set<string>(CROW_BLADE_IDS.slice(1));
+
+function fiveCrowBlades(): Person {
+	const defs = CROW_BLADE_IDS.map((id) => SWORD_DEFS.find((d) => d.id === id)!);
+	const base = toSwordPerson(defs[0]);
+	return {
+		...base,
+		name: 'The Five Crow Blades',
+		korean: '오도',
+		hanja: '五刀',
+		title: 'Yeon Gesomun’s five ring-pommel swords',
+		tagline: 'Four crow blades in a fan on his back and one at his hip: the swords of the four commanders and the Grand Commander, all on one man after 642.',
+		arc: [
+			'RECORD: Yeon Gesomun “wore five swords on his body, and none about him dared look up” (身佩五刀，左右莫敢仰視, Old Book of Tang 199; Samguk Sagi 49). INVENTION: whose the five were.',
+			...defs.map((d) => `${d.name} (${d.korean}): ${d.arc ?? d.tagline}`)
+		].join('\n\n'),
+		events: defs.flatMap((d) => d.events ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+		owners: [...new Set(defs.flatMap((d) => d.owners))],
+		aliases: [...new Set(defs.flatMap((d) => toSwordPerson(d).aliases ?? []).concat(['Five Crow Blades', 'Five swords', '오도', '五刀', '身佩五刀']))]
+	};
+}
+
+export const SWORDS: Person[] = SWORD_DEFS.filter((d) => !FOLDED_INTO_FIVE.has(d.id)).map((d) =>
+	d.id === 'sword-gesomun' ? fiveCrowBlades() : toSwordPerson(d)
+);

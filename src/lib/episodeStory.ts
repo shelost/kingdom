@@ -69,7 +69,8 @@ const SKIP_ENTITY = new Set([
 	'concept',
 	'sword',
 	'instrument',
-	'clothing'
+	'clothing',
+	'culture'
 ]);
 
 const HUES = [12, 28, 42, 58, 78, 98, 132, 162, 188, 204, 222, 248, 268, 292, 318, 338];

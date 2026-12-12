@@ -504,7 +504,8 @@ export function buildBuyeo(opts: BuildOptions): SiteBuild {
 
 /* ------------------------------------------------------------------ Jolbon (Onyeosan) */
 
-const JB = { plain: 30, water: 24, bed: 17, top: 210 };
+/** The summit stands `top` over the plain: a wooded foot `foot` high, and the cliff band above it. */
+const JB = { plain: 30, water: 24, bed: 17, top: 330, foot: 120 };
 /** Jumong is voted king. Before this the ground is Tabal's: four thatched quarters and no palace. */
 const FOUNDING = -37;
 /**
@@ -579,6 +580,10 @@ function quarterHouses(
 		}
 	}
 }
+/** The cliff band's beds: tan, ochre and buff sandstone, darker where water runs down. */
+const CLIFF = ['#b59a6e', '#a88b60', '#c2a678', '#9a8058', '#b8a07a', '#a6926e', '#8f7a58'];
+const FOREST = ['#3d5e33', '#476a3a', '#36552f', '#517341', '#2f4c2a'];
+
 const HUN: P2[] = [
 	[2600, -3000],
 	[1500, -1500],
@@ -593,27 +598,58 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 	return buildRecipe({
 		name: 'jolbon',
 		seed: 37,
-		near: { minX: -1800, maxX: 2200, minZ: -2200, maxZ: 2400 },
-		cell: 7,
+		near: { minX: -2200, maxX: 2600, minZ: -2700, maxZ: 2700 },
+		cell: 8,
 		plain: JB.plain,
 		roll: 3,
+		/*
+		 * What stands round the real mountain (survey photographs, 2026-12-09): forested ridge after
+		 * forested ridge close in on the north, east and west, the peaks joined to the mountain on the
+		 * north and east, the Hun cutting through them in a gorge, and the farmed Huanren basin opening
+		 * to the south-west. The flat between the cliffs and the river is kept for the four ka.
+		 */
 		mountains: [
-			{ x: -2600, z: -1400, rx: 1600, rz: 1800, h: 640, seed: 1.3 },
-			{ x: 3200, z: -2200, rx: 1500, rz: 1500, h: 700, seed: 2.6 },
-			{ x: 3400, z: 1800, rx: 1600, rz: 1400, h: 560, seed: 3.4 },
-			{ x: -2400, z: 3400, rx: 2000, rz: 1300, h: 520, seed: 4.8 }
+			// north: the ridges the mountain is joined to
+			{ x: -200, z: -2500, rx: 1900, rz: 1000, h: 430, seed: 1.3 },
+			{ x: 1700, z: -2700, rx: 1300, rz: 1200, h: 540, seed: 2.1 },
+			// east, over the river: the Hun comes down through these in a gorge
+			{ x: 2450, z: -400, rx: 1150, rz: 2100, h: 470, seed: 2.6 },
+			{ x: 2200, z: 1900, rx: 950, rz: 900, h: 380, seed: 3.4 },
+			// west: a long wooded ridge, and higher ground behind it
+			{ x: -1750, z: -500, rx: 950, rz: 1700, h: 390, seed: 4.1 },
+			{ x: -3400, z: -1200, rx: 1400, rz: 2000, h: 560, seed: 4.8 },
+			// south, across the river
+			{ x: 700, z: 3100, rx: 1500, rz: 850, h: 330, seed: 5.5 },
+			// far round the basin: the next ranges, in layers
+			{ x: -4200, z: 3600, rx: 1600, rz: 1300, h: 520, seed: 6.2 },
+			{ x: 4200, z: -3200, rx: 1800, rz: 1600, h: 640, seed: 6.9 },
+			{ x: 4300, z: 2600, rx: 1500, rz: 1500, h: 560, seed: 7.4 },
+			{ x: -600, z: -4600, rx: 2200, rz: 1300, h: 620, seed: 8.6 }
 		],
-		range: { horizon: { x: 0, z: 0, r: 5000, h: 520 } },
+		range: { horizon: { x: -800, z: 600, r: 4800, h: 640 } },
 		// the flat-topped mountain: cliffs all round, the plateau long north–south
-		hills: [{ x: 0, z: -200, rx: 300, rz: 760, h: 520, seed: 8.2, power: 0.6, top: JB.top }],
+		// on its wooded foot, the cliffs go up near sheer, two hundred metres and more
+		hills: [{ x: 0, z: -200, rx: 300, rz: 760, h: 520, seed: 8.2, power: 0.3, top: JB.top - JB.foot, foot: { h: JB.foot, out: 1.34, power: 1.3 } }],
 		rivers: [{ path: HUN, half: 110, water: JB.water, bed: JB.bed }],
 		look: {
-			fields: ['#8fac58', '#9bb562', '#86a554', '#a4b96a'],
-			forest: ['#466839', '#517341', '#3f6036', '#5a7a46'],
-			rock: '#8a7f70',
+			fields: ['#8fac58', '#9bb562', '#86a554', '#a4b96a', '#b4b06a', '#7e9c4e'],
+			forest: ['#3d5e33', '#476a3a', '#36552f', '#517341', '#2f4c2a'],
+			rock: '#8d8474',
 			bed: '#827c62',
 			bank: '#d2c7a0',
-			top: '#8f9a5c'
+			top: '#8f9a5c',
+			// the cliffs are a band of tan and ochre sandstone over the wooded foot, laid in level beds
+			paint: (x, z, y, slope, n) => {
+				const md = mesaD(x, z);
+				if (md > 1.45 || y < JB.plain + 6) return null;
+				if (slope > 0.62 && md < 1.06 && y > JB.plain + JB.foot - 14) {
+					const bed = Math.floor(y / 7 + n * 0.6);
+					return CLIFF[Math.abs(Math.floor(Math.sin(bed * 12.9898) * 43758.5453)) % CLIFF.length];
+				}
+				// the foot is wood all the way up to the rock, steep or not
+				if (y < JB.plain + JB.foot + 4 && md > 0.9) return FOREST[Math.floor(((n + 1) / 2) * FOREST.length) % FOREST.length];
+				return null;
+			}
 		},
 		walls: (c) => [
 			{
@@ -663,7 +699,7 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 				label: { id: 'approach', en: 'The south court', ko: '남쪽 뜰', status: 'placed', era: { from: FOUNDING }, note: 'The yard between the rim gate and the palace. The offices of the new kingdom face it' }
 			}
 		],
-		trees: { n: 12000, kinds: ['pine', 'broad', 'maple', 'pine'], min: 10, skip: (x, z) => mesaD(x, z) < 0.8 },
+		trees: { n: 22000, kinds: ['pine', 'broad', 'maple', 'pine', 'broad', 'zelkova'], min: 10, skip: (x, z) => mesaD(x, z) < 0.8 },
 		grass: { n: 8000, box: { minX: -220, maxX: 220, minZ: -700, maxZ: 500 } },
 		extra: (c) => {
 			c.road(
@@ -674,26 +710,26 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 				],
 				5
 			);
-			for (const k of KA) c.road([quarterAt(k.q, 1.28), [0, 900]], 4);
-			// Tabal: four equal quarters of thatched huts on the flat against the cliff
+			for (const k of KA) c.road([quarterAt(k.q, 1.55), [0, 900]], 4);
+			// Tabal: four equal quarters of thatched huts on the flat beyond the wooded foot
 			c.town.setEra(undefined, FOUNDING);
 			const early = new Footprints();
 			for (const k of KA) {
-				quarterHouses(c, k.q, 1.05, 1.5, 3, 6, 80, 1, 18, early, false);
-				const [x, z] = quarterAt(k.q, 1.28);
+				quarterHouses(c, k.q, 1.38, 1.82, 3, 6, 80, 1, 18, early, false);
+				const [x, z] = quarterAt(k.q, 1.58);
 				c.labels.push({ id: k.id, en: k.en, ko: k.ko, at: [x, c.g.height(x, z) + 16, z], status: 'fictional', era: { to: FOUNDING }, note: k.note });
 			}
-			// Goguryeo: the same quarters take tile and spread, and a denser band sits under the cliff
+			// Goguryeo: the same quarters take tile and spread, and a band of hamlets rings the foot
 			c.town.setEra(FOUNDING);
 			const later = new Footprints();
 			for (const k of KA) {
-				quarterHouses(c, k.q, 1.03, 1.78, 4, 7, 88, 0.35, 40, later);
-				const [x, z] = quarterAt(k.q, 1.22);
+				quarterHouses(c, k.q, 1.36, 1.98, 4, 7, 88, 0.35, 40, later);
+				const [x, z] = quarterAt(k.q, 1.55);
 				c.labels.push({ id: `${k.id}-town`, en: k.en, ko: k.ko, at: [x, c.g.height(x, z) + 18, z], status: 'fictional', era: { from: FOUNDING }, note: `${k.note}. Under Jumong the quarter takes tile roofs and fills in against the cliff` });
 			}
 			for (let i = 0; i < 20; i++) {
 				const a = (i / 20) * Math.PI * 2 + 0.08;
-				const d = i % 2 === 0 ? 1.04 : 1.16;
+				const d = i % 2 === 0 ? 1.42 : 1.58;
 				const x = Math.cos(a) * 300 * d;
 				const z = -200 + Math.sin(a) * 760 * d;
 				hamlet(c.town, c.forest, c.g, c.rand, {
@@ -706,7 +742,7 @@ export function buildJolbon(_opts: BuildOptions): SiteBuild {
 					taken: later,
 					ok: (px, pz) => {
 						const md = mesaD(px, pz);
-						return md > 1.01 && md < 1.22 && c.g.height(px, pz) < JB.plain + 42 && c.clear(px, pz, 2);
+						return md > 1.34 && md < 1.7 && c.g.height(px, pz) < JB.plain + 42 && c.clear(px, pz, 2);
 					}
 				});
 			}

@@ -1311,7 +1311,7 @@ export const RELATIONSHIPS: Person[] = [
 		between: ['euija', 'sunhwa'],
 		title: 'Mother and the late crown prince',
 		tagline: 'A Silla princess’s son — the houses never forgot.',
-		arc: 'Princess Sunhwa of Silla is Euija’s mother. That foreign sleeve is why the eight houses prefer Queen Satek’s younger Gyogi, and why Euija only becomes crown prince at forty.',
+		arc: 'Princess Sunhwa of Silla is Euija’s mother. That foreign sleeve is why the eight houses prefer Queen Satek’s younger Gyogi, and why Euija only becomes crown prince at thirty.',
 		events: [{ year: 600, label: 'Born of Sunhwa; the Satek sleeve will not prefer him.' }],
 		aliases: ['Euija & Sunhwa', 'Sunhwa & Euija', 'Euija & Princess Sunhwa']
 	},
@@ -1329,7 +1329,7 @@ export const RELATIONSHIPS: Person[] = [
 		tagline: 'Younger, purer Baekje blood — until the islands.',
 		arc: 'Gyogi has Queen Satek and Kimi. Euija has Sunhwa’s foreign shadow and a late seal. While they scheme hunting accidents and delayed marks, Euija writes a condolence guest list and buys only the breath after the vote. When Queen Satek dies he names Gyogi chief envoy to Yamato — exile under silk banners, islands first, no order to return.',
 		events: [
-			{ year: 640, label: 'Euija finally named crown prince; writes the Yamato condolence list with Gyogi first.' },
+			{ year: 632, label: 'Euija finally named crown prince; writes the Yamato condolence list with Gyogi first.' },
 			{ year: 642, label: '“Embassy” exile — Gyogi and Kimi leave for the islands under mourning silk.' }
 		],
 		aliases: ['Euija & Gyogi', 'Gyogi & Euija', 'Euija & Prince Gyogi']
@@ -1718,6 +1718,25 @@ export const RELATIONSHIPS: Person[] = [
 		arc: 'On Gunhae attends the Tang embassy and, on the Yellow Sea, wears Chunchu’s high cap and great coat so the Goguryeo patrol takes the wrong man. Chunchu reaches Silla in a small boat. Jinduk posthumously names Gunhae a Deachan.',
 		events: [{ year: 649, label: 'The patrol ship; the decoy; the small boat.' }],
 		aliases: ['Chunchu & On Gunhae', 'On Gunhae & Chunchu']
+	},
+	{
+		id: 'rel-chunchu-gujincheon',
+		placeId: 'surabol',
+		summary: { en: 'The King’s Armourer', ko: '왕의 장인' },
+		name: 'Chunchu & Gu Jincheon',
+		korean: '춘추 · 구진천',
+		entity: 'relationship',
+		kingdom: 'silla',
+		bond: 'sworn',
+		between: ['chunchu', 'gujincheon'],
+		title: 'A bow the West cannot copy',
+		tagline: 'One talks in verse. One answers in wood.',
+		arc: 'The chronicle’s. They have known each other since Chunchu was a prince nobody wanted and Gu a smith’s boy with a burnt face. Chunchu trusts him with the house’s weapons and its secrets; Gu is the one man at court who never flatters him. In 661 Chunchu asks him for a bow the West cannot copy. Eight years later, before the Tang emperor, Gu keeps that secret for a king who is already dead.',
+		events: [
+			{ year: 661, label: 'Chunchu orders the Thousand-Pace Crossbow.' },
+			{ year: 669, label: 'In Chang’an, Gu keeps the secret.' }
+		],
+		aliases: ['Chunchu & Gu Jincheon', 'Gu Jincheon & Chunchu']
 	},
 	{
 		id: 'rel-kingmu-euija',

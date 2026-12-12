@@ -13,6 +13,7 @@
 	let {
 		selectedId,
 		expanded = false,
+		docked = false,
 		onBack,
 		onOpen,
 		onExpand,
@@ -21,6 +22,8 @@
 	}: {
 		selectedId: string | null;
 		expanded?: boolean;
+		/** Beside a live scene (the 3D halls): no scrim, a narrower panel, the scene still takes the pointer. */
+		docked?: boolean;
 		onBack: () => void;
 		onOpen: (id: string) => void;
 		onExpand: () => void;
@@ -41,14 +44,17 @@
 </script>
 
 {#if selected}
-	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-	<div class="scrim" class:full={expanded} onclick={onBack}></div>
+	{#if !docked || expanded}
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="scrim" class:full={expanded} onclick={onBack}></div>
+	{/if}
 	<div
 		class="peek"
 		class:full={expanded}
+		class:docked
 		style:--k={colorOf(selected)}
 		role="dialog"
-		aria-modal="true"
+		aria-modal={docked && !expanded ? 'false' : 'true'}
 		aria-label="{profileNameOf(selected)} wiki entry"
 	>
 		{#if peopleDetail.ready}
@@ -171,6 +177,16 @@
 		}
 		& :global(.detail) {
 			height: 100%;
+		}
+		&.docked:not(.full) {
+			top: 4.4rem;
+			width: min(32rem, 44vw);
+			box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.25);
+			/* a phone: the lower half, the scene above it */
+			@media (max-width: 760px) {
+				top: 46vh;
+				width: calc(100vw - 1.7rem);
+			}
 		}
 	}
 

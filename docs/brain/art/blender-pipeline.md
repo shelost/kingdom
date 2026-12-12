@@ -1,0 +1,53 @@
+---
+title: Buildings modelled in Blender, rendered on the web
+korean: 블렌더로 짓고 웹에서 그리기
+eyebrow: The pilot hall, why it exists, and how a building goes from a Blender script to the stage
+order: 3
+---
+
+**Why.** On 2026-12-11 Heewon asked why our 3D looks simple and cartoonish beside an offline Blender render (Sutro Baths, made by another model). The answer we reached together: most of our scenes build their models in code out of boxes, cylinders and cones (128 source files did on that day, against 4 that load a glTF). Threlte can render far more than that; what limits the look is how the models are made. **The split** we are trying: Blender makes the models (real shapes, bevels, curved roofs, texture), bakes the costly shading into textures, and exports a glTF; Threlte only renders and keeps the interaction.
+
+**What cannot come across.** An offline render spends seconds to minutes a frame on path tracing. A live scene in a phone browser has about 16 ms. Baking closes much of that gap for buildings (soft occlusion in every crevice, worn edges, grime), not all of it: no true reflections or bounce light that moves with the sun.
+
+## The pilot (2026-12-11)
+
+- **Page:** `/stage/pilot` (`?item=hall|gate|ship|sword`, `&view=both|code|blender|close`): each piece twice at the same size, left as the stage builds it in code, right the Blender one. Four pieces so far: Anhak palace's main hall, Ansi's east gate (a stage), the Goguryeo warship (a vehicle), King Muryeong's sword (a relic).
+- **Shared helpers:** `scripts/blender/bkit.py` (geometry per material, procedural materials, bake, Draco export). The hall script predates it and keeps its own copy.
+- **Scripts:** `goguryeo-hall.py`, `ansi-gate.py`, `goguryeo-ship.py`, `muryeong-sword.py` in `scripts/blender/`, each run headless, e.g.:
+  `/Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/goguryeo-hall.py -- static/models/buildings/goguryeo-hall.glb [--preview <png>] [--quick]`.
+  `--quick` skips the bake and only renders three preview angles, for checking shape fast.
+- **Output:** `static/models/{buildings,stages,vehicles,relics}/*.glb`, Draco geometry (decoder in `static/draco/`), textures inside as WebP. Sizes on 2026-12-11: hall 5.3 MB, gate 1.8 MB, ship 1.0 MB, sword 1.2 MB.
+- **Bake:** each material's procedural colour (noise, grain, stains, worn edges) is baked to a picture and multiplied by baked ambient occlusion. The web material is then one texture and a roughness value. The first Cycles run on a machine compiles the Metal kernels and takes minutes.
+
+## Record, reading, invention in the pilot
+
+- **RECORD:** Anhak palace's halls stood on stone platforms; red-brown tiles, lotus roof-end tiles and a chimi about 2.1 m tall were dug up there. Goguryeo tomb murals (Ssangyeongchong, Anak no. 3) draw red columns, bracket sets of one step, and inverted-V struts (人字形 화반) between columns. The pilot shows all of these.
+- **READING:** the rise of the eave corners and the fanned corner rafters follow later Korean practice; for Goguryeo they are a reading.
+- **INVENTION:** the hall's exact proportions (taken from the code-built hall), the green-blue paint on the brackets, the ringed rafter ends, the 띠살 lattice doors.
+
+## Open questions
+
+- Whether this look or the painted house style wins for buildings (see [[painted-look-after-rodin]]). Baked textures can be painted instead of realistic; that is a choice still to make.
+- File size: the pilot is one hall. A site of hundreds needs cheap far versions and the detailed model only up close.
+
+## Weight and speed
+
+- A baked model is **heavier to download** than a code-built one (code ships a few kB of script; the hall glb is 5.3 MB) and **heavier to draw** (the hall is about 400k triangles against 5k). One hall on a desktop is no trouble; a site of hundreds would be. The answer is levels of detail: the code-built piece, or a decimated bake, far away, and the full model only near the camera.
+- It is **lighter on the CPU at load**: nothing to generate, the browser decodes and uploads.
+- The models are static files, so they can leave the app's deploy for R2 the way the stills do (`scripts/r2.mjs` takes `R2_BUCKET`, so a second bucket for models needs its own public URL, and the script must learn to send `model/gltf-binary` for `.glb`; today it labels every upload PNG or JPEG). Done 2026-12-11: see the models bucket below.
+
+## The map (checked 2026-12-11)
+
+A subagent tried Blender on the Samhan map's terrain (`scripts/blender/map-terrain.py`, uncommitted prototype output in the session's scratchpad). Finding: the map shades its relief live in `reliefPaint` (`src/lib/worldRelief.ts`) with a one-sun, per-cell hillshade, so ridges cast no shadows and valleys get no sky occlusion. A bake adds both, but the same light layer can be computed in a node bake script (horizon occlusion plus a soft cast shadow, about 60 lines of array maths), with no Blender in the loop. Bake only a greyscale light layer and multiply it over the live colour, so seasons and themes keep working. Blender earns its place on the map only for sculpted landmark patches (Taebek's crater, fortress mountains, gorges), erosion, painted-look experiments, and offline stills. Useful references: Daniel Huffman's Blender relief method and "Towards less Blender-y relief"; BlenderGIS (GPL-3); Poly Haven and ambientCG textures (CC0).
+
+## Tomb sites (second use of the pipeline)
+
+`scripts/blender/tomb-sites.py` bakes a whole site per tomb from `scripts/dump-tombs.mjs`'s spec (the TOMBS shapes), `tomb-textures.py` makes the shared textures with numpy inside Blender (tileable FFT noise, Voronoi, normal maps), and the glbs carry **geometry only**: a mesh per surface, UVs in metres over the tile size, ambient occlusion by ray casting into a vertex colour, Draco. The browser dresses them (`src/lib/stage/build/tombSites.ts`). The tile sizes in the script and the loader must match. A tomb takes about a minute to bake, with previews; `--only id1,id2` for a few, `--quick` to skip export.
+
+## The models bucket (made 2026-12-11)
+
+- R2 bucket `kingforall-models` (Eastern North America), public dev URL `https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev`, CORS GET/HEAD from any origin, max age a day.
+- Keys mirror the repo: `static/models/people/lady.glb` is `models/people/lady.glb` in the bucket. `node scripts/r2.mjs models [subfolder]` uploads with `model/gltf-binary` and a day's cache (files keep their names, so not immutable).
+- The same R2 keys as the stills bucket upload here; Heewon makes the token, agents never handle it.
+- Code loads models through `modelUrl()` (`src/lib/stage/modelUrl.ts`). Unset `VITE_MODELS_BASE` = local `static/models`; set it to the public URL only after the upload. The pilot uses it; the other `/models/` paths move over as each one is uploaded.
+- The r2.dev URL is rate-limited; a custom domain is the production step.

@@ -54,6 +54,7 @@ import {
 	wearsJougwanPortrait
 } from '$lib/people';
 import { GRADE_TITLES, godCardOf, gradeOf, tierOfGrade } from '$lib/godRanks';
+import { staticAsset } from '$lib/staticAsset.svelte';
 import confirmedPortraits from '$lib/data/confirmed-portraits.json';
 import { CHART_NODES, TIE_META, tieOf, tieStages } from '$lib/relations';
 import { flowerKindOf } from '$lib/flowers';
@@ -80,6 +81,7 @@ export type WikiKind =
 	| 'nation'
 	| 'concept'
 	| 'object'
+	| 'culture'
 	| 'animal'
 	| 'flower'
 	| 'organization'
@@ -110,6 +112,7 @@ export const WIKI_KINDS: {
 	{ id: 'clan', label: 'Clan', plural: 'Clans' },
 	{ id: 'concept', label: 'Concept', plural: 'Concepts' },
 	{ id: 'object', label: 'Object', plural: 'Objects' },
+	{ id: 'culture', label: 'Culture', plural: 'Culture' },
 	{ id: 'relationship', label: 'Relationship', plural: 'Relationships' },
 	{ id: 'other', label: 'Other', plural: 'Other' },
 	{ id: 'event', label: 'Event', plural: 'Events' }
@@ -123,13 +126,19 @@ export function shelfKind(p: Person): WikiKind {
 	const k = kindOf(p);
 	if (k === 'city' || k === 'room') return 'place';
 	if (k === 'tribe') return 'people';
+	// Objects, concepts and culture are one shelf (Heewon, 2026-12-07).
+	if (k === 'object' || k === 'concept') return 'culture';
 	return k;
 }
+
+/** Old `?type=sword|instrument|clothing` links land on the culture shelf's section. */
+export const LEGACY_OBJECT_SHELF: Record<string, string> = { sword: 'arms', instrument: 'music', clothing: 'dress', relic: 'relic' };
 
 /** Old `?type=city|room|tribe` links. */
 export function foldWikiKind(kind: string): { kind: WikiKind; sub?: string } | null {
 	if (kind === 'city' || kind === 'room') return { kind: 'place', sub: kind };
 	if (kind === 'tribe') return { kind: 'people' };
+	if (kind === 'object' || kind === 'concept') return { kind: 'culture' };
 	return null;
 }
 
@@ -165,6 +174,7 @@ export function kindOf(p: Person): WikiKind {
 	if (p.entity === 'concept') return 'concept';
 	if (p.entity === 'sword' || p.entity === 'instrument' || p.entity === 'clothing' || p.entity === 'relic')
 		return 'object';
+	if (p.entity === 'culture') return 'culture';
 	if (p.entity === 'animal') return 'animal';
 	if (p.entity === 'flower') return 'flower';
 	if (p.entity === 'relationship') return 'relationship';
@@ -185,7 +195,7 @@ export function objectKindOf(p: Person): ObjectKind | null {
 }
 
 /** Secondary chip under a category — only some kinds publish a row. */
-export type WikiSubSpec = { id: string; en: string; ko: string; icon?: string };
+export type WikiSubSpec = { id: string; en: string; ko: string; icon?: string; /** A picture in place of the icon (a flag). */ img?: string };
 
 const GENERAL_RE =
 	/\b(General|Marshal|Commander|Admiral|Guardian|대장군|장군|대막리지|막리지|도독|병마|원수|총관)\b/i;
@@ -296,6 +306,8 @@ export function conceptKindOf(p: Person): ConceptKindId {
 
 /** Alliance / idiom stay in the data for story links; the wiki index hides them. */
 export function isWikiHiddenConcept(p: Person): boolean {
+	// Named blades live inside their kind's entry (Gorikal, Dao, Jian…) as 3D examples.
+	if (p.entity === 'sword') return true;
 	if (p.entity !== 'concept') return false;
 	const kind = conceptKindOf(p);
 	return kind === 'alliance' || kind === 'idiom';
@@ -384,6 +396,28 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'clothing', en: 'Clothing', ko: '옷과 관', icon: 'checkroom' },
 		{ id: 'relic', en: 'Relics', ko: '유물', icon: 'diamond' }
 	],
+	culture: [
+		{ id: 'hair', en: 'Hair & body', ko: '머리와 몸', icon: 'face' },
+		{ id: 'dress', en: 'Dress', ko: '옷차림', icon: 'checkroom' },
+		{ id: 'arms', en: 'Arms', ko: '무기', icon: 'swords' },
+		{ id: 'role', en: 'Callings', ko: '직분', icon: 'military_tech' },
+		{ id: 'rite', en: 'Rites', ko: '제의', icon: 'candle' },
+		{ id: 'myth', en: 'Myths', ko: '신화', icon: 'egg' },
+		{ id: 'site', en: 'Sacred ground', ko: '성소', icon: 'landscape' },
+		{ id: 'custom', en: 'Customs', ko: '풍속', icon: 'diversity_1' },
+		{ id: 'home', en: 'House & table', ko: '살림', icon: 'cottage' },
+		{ id: 'music', en: 'Music', ko: '악기', icon: 'music_note' },
+		{ id: 'relic', en: 'Relics', ko: '유물', icon: 'diamond' },
+		{ id: 'belief', en: 'Beliefs', ko: '신앙', icon: 'temple_buddhist' },
+		{ id: 'game', en: 'Games', ko: '놀이', icon: 'casino' },
+		{ id: 'idea', en: 'Ideas', ko: '제도·사상', icon: 'lightbulb' },
+		{ id: 'era', en: 'Eras', ko: '시대', icon: 'history' },
+		{ id: 'figure', en: 'Figures', ko: '인물', icon: 'person_pin' },
+		{ id: 'slogan', en: 'Slogans', ko: '구호', icon: 'campaign' },
+		{ id: 'origin-korea', en: 'Korean', ko: '한국', img: '/crest_musok.svg' },
+		{ id: 'origin-china', en: 'Chinese', ko: '중국', img: '/flag_tang.svg' },
+		{ id: 'origin-japan', en: 'Japanese', ko: '일본', img: '/flag_wa.svg' }
+	],
 	flower: [
 		{ id: 'revive', en: 'Resurrection', ko: '환생', icon: 'spa' },
 		{ id: 'curse', en: 'Curse blooms', ko: '주화', icon: 'local_fire_department' },
@@ -466,6 +500,10 @@ export const WIKI_SORTS: Partial<Record<WikiKind | 'all', readonly WikiSortSpec[
 		SORT_NATION
 	],
 	object: [
+		{ id: 'default', en: 'Kind', ko: '종류' },
+		SORT_NATION
+	],
+	culture: [
 		{ id: 'default', en: 'Kind', ko: '종류' },
 		SORT_NATION
 	],
@@ -675,6 +713,9 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 			return true;
 		case 'object':
 			return objectKindOf(p) === sub;
+		case 'culture':
+			if (sub.startsWith('origin-')) return cultureOriginOf(p)?.origin === sub.slice(7);
+			return cultureShelfOf(p) === sub;
 		case 'flower':
 			return flowerKindOf(p) === sub;
 		case 'tribe':
@@ -745,8 +786,10 @@ export function groupConceptShelf(
 }
 
 export function kindLabel(p: Person): string {
-	const k = kindOf(p);
-	if (k === 'relationship') return TIE_META[tieOf(p)].label;
+	const raw = kindOf(p);
+	if (raw === 'relationship') return TIE_META[tieOf(p)].label;
+	// Objects and concepts sit on the Culture shelf now, so they wear its label.
+	const k = raw === 'object' || raw === 'concept' ? 'culture' : raw;
 	return WIKI_KINDS.find((w) => w.id === k)?.label ?? 'Entry';
 }
 
@@ -1005,15 +1048,12 @@ export function parentPlaceOf(p: Person): Person | undefined {
 	return parent;
 }
 
-/** Non-city, non-room places that list this id as `cityId` (city or containing realm). */
+/**
+ * Non-room places that list this id as `cityId` (city or containing realm): its sites, and the
+ * fortresses that belong to it (Radiance Fortress to Surabol).
+ */
 export function placesInCity(cityId: string): Person[] {
-	return PROFILES.filter(
-		(p) =>
-			p.entity === 'place' &&
-			p.placeKind !== 'city' &&
-			p.placeKind !== 'room' &&
-			p.cityId === cityId
-	).sort(compareWikiEntries);
+	return PROFILES.filter((p) => p.entity === 'place' && p.placeKind !== 'room' && p.cityId === cityId).sort(compareWikiEntries);
 }
 
 /** Interiors (`placeKind: 'room'`) nested under a city. */
@@ -2067,6 +2107,185 @@ const OBJECT_KIND_LABEL: Record<ObjectKind, { en: string; ko: string }> = {
 	relic: { en: 'Relics', ko: '장승·유물' }
 };
 
+const ORIGIN_LABEL = {
+	korea: { en: 'Korean', ko: '한국', color: '#2f5fb3', flag: '/crest_musok.svg' },
+	china: { en: 'Chinese', ko: '중국', color: '#b8322a', flag: '/flag_tang.svg' },
+	japan: { en: 'Japanese', ko: '일본', color: '#8a3f8f', flag: '/flag_wa.svg' }
+} as const;
+export type CultureOrigin = keyof typeof ORIGIN_LABEL;
+type CultureRegion = NonNullable<Person['region']>;
+
+const REGION_LABEL: Record<CultureRegion, { en: string; ko: string }> = {
+	north: { en: 'Northern', ko: '북방' },
+	south: { en: 'Southern', ko: '남방' },
+	silla: { en: 'Silla', ko: '신라' },
+	baekje: { en: 'Baekje', ko: '백제' },
+	goguryeo: { en: 'Goguryeo', ko: '고구려' },
+	gaya: { en: 'Gaya', ko: '가야' },
+	buyeo: { en: 'Buyeo', ko: '부여' },
+	tamla: { en: 'Tamla', ko: '탐라' }
+};
+
+/** An object's kingdom says where it is from, when the entry does not. */
+const ORIGIN_OF_KINGDOM: Partial<Record<Person['kingdom'], { origin: CultureOrigin; region?: CultureRegion }>> = {
+	silla: { origin: 'korea', region: 'silla' },
+	baekje: { origin: 'korea', region: 'baekje' },
+	goguryeo: { origin: 'korea', region: 'goguryeo' },
+	gaya: { origin: 'korea', region: 'gaya' },
+	buyeo: { origin: 'korea', region: 'buyeo' },
+	tamla: { origin: 'korea', region: 'tamla' },
+	joseon: { origin: 'korea' },
+	tang: { origin: 'china' },
+	yamato: { origin: 'japan' }
+};
+
+/** Concepts and objects of no kingdom whose origin is still plain. */
+const ORIGIN_OF_ID: Record<string, { origin: CultureOrigin; region?: CultureRegion }> = {
+	'clothing-jougwan': { origin: 'korea' },
+	'instrument-haegeum': { origin: 'china' },
+	musok: { origin: 'korea' },
+	gut: { origin: 'korea' },
+	gap: { origin: 'korea' },
+	cheongun: { origin: 'korea', region: 'south' },
+	sinji: { origin: 'korea', region: 'south' },
+	hanrites: { origin: 'korea', region: 'south' },
+	threehan: { origin: 'korea', region: 'south' },
+	byeonhaniron: { origin: 'korea', region: 'south' },
+	ropeyouths: { origin: 'korea', region: 'south' },
+	yemaek: { origin: 'korea', region: 'north' },
+	namhan: { origin: 'korea', region: 'south' },
+	daoism: { origin: 'china' },
+	confucianism: { origin: 'china' },
+	baduk: { origin: 'china' },
+	janggi: { origin: 'korea' }
+};
+
+/** Concept entries that read better on a culture shelf than among the ideas. */
+const SHELF_OF_ID: Record<string, CultureShelf> = {
+	cheongun: 'role',
+	sinji: 'role',
+	hanrites: 'rite',
+	gut: 'rite',
+	ropeyouths: 'custom',
+	incenseburner: 'relic',
+	wheelcup: 'relic',
+	gyerimdagger: 'relic'
+};
+
+/**
+ * Where a culture-shelf entry is from: one people, and a finer region when known. Culture
+ * entries say so themselves; objects follow their kingdom; a few concepts are named above.
+ */
+export function cultureOriginOf(p: Person): { origin: CultureOrigin; region?: CultureRegion } | undefined {
+	if (p.origin) return { origin: p.origin, region: p.region };
+	if (ORIGIN_OF_ID[p.id]) return ORIGIN_OF_ID[p.id];
+	if (p.entity === 'culture' || objectKindOf(p)) return ORIGIN_OF_KINGDOM[p.kingdom];
+	return undefined;
+}
+
+/** The tag a culture card wears: a flag (the musok crest for Korea) and "Korean › Northern". */
+export function cultureOriginTag(
+	p: Person,
+	lang: 'en' | 'ko' = 'en'
+): { label: string; color: string; flag?: string } | undefined {
+	const o = cultureOriginOf(p);
+	if (!o) return undefined;
+	const base = ORIGIN_LABEL[o.origin];
+	const parts = [base[lang], ...(o.region ? [REGION_LABEL[o.region][lang]] : [])];
+	return { label: parts.join(' › '), color: base.color, flag: staticAsset(base.flag) ?? base.flag };
+}
+
+/** Kept for old callers: the origin, or nothing. */
+export function cultureSphereOf(p: Person): CultureOrigin | undefined {
+	return cultureOriginOf(p)?.origin;
+}
+export const cultureSphereTag = cultureOriginTag;
+
+export type CultureKind = NonNullable<Person['cultureKind']>;
+export type CultureShelf =
+	| CultureKind
+	| 'music'
+	| 'relic'
+	| 'belief'
+	| 'game'
+	| 'idea'
+	| 'era'
+	| 'figure'
+	| 'slogan';
+
+const CULTURE_SHELF_ORDER: CultureShelf[] = [
+	'hair',
+	'dress',
+	'arms',
+	'role',
+	'rite',
+	'myth',
+	'site',
+	'custom',
+	'home',
+	'music',
+	'relic',
+	'belief',
+	'game',
+	'idea',
+	'era',
+	'figure',
+	'slogan'
+];
+const CULTURE_SHELF_LABEL: Record<CultureShelf, { en: string; ko: string; sub: string }> = {
+	hair: { en: 'Hair & body', ko: '머리와 몸', sub: 'How a head of hair or a face says where a man is from' },
+	dress: { en: 'Dress', ko: '옷차림', sub: 'White for the people, dye for rank, the crowns and caps, and what the neighbours wore' },
+	arms: { en: 'Arms', ko: '무기', sub: 'The blades and bows of the four shores. Named swords live inside their kind' },
+	role: { en: 'Callings', ko: '직분', sub: 'Who a man could be: the armoured rider, the priest of Heaven, the shaman' },
+	rite: { en: 'Rites', ko: '제의', sub: 'Heaven, the dead, and the offerings' },
+	myth: { en: 'Myths', ko: '신화', sub: 'How the first kings came' },
+	site: { en: 'Sacred ground', ko: '성소', sub: 'Where the spirits are kept: the asylum, the bird pole, the great stones' },
+	custom: { en: 'Customs', ko: '풍속', sub: 'Marriage, kin, play and the ancestral home' },
+	home: { en: 'House & table', ko: '살림', sub: 'The warm floor, the storehouse and the crock' },
+	music: { en: 'Music', ko: '악기', sub: 'The zithers, lutes and flutes of the courts' },
+	relic: { en: 'Relics', ko: '유물', sub: 'The one-of-a-kind things, most of them in the relic hall' },
+	belief: { en: 'Beliefs', ko: '신앙', sub: 'Musok, the sutras, the Way, the classics, Chundo, a Quaker' },
+	game: { en: 'Games', ko: '놀이', sub: 'Gyuku, Baduk, Janggi' },
+	idea: { en: 'Ideas', ko: '제도·사상', sub: 'The institutions and thoughts the chronicle turns on' },
+	era: { en: 'Eras', ko: '시대', sub: 'Hegemonies and the centuries' },
+	figure: { en: 'Figures', ko: '인물', sub: 'The ones the prophecy is waiting on' },
+	slogan: { en: 'Slogans', ko: '구호', sub: 'The watchwords of our own age, in seventh-century dress' }
+};
+
+const OBJECT_SHELF: Record<ObjectKind, CultureShelf> = {
+	sword: 'arms',
+	instrument: 'music',
+	clothing: 'dress',
+	relic: 'relic'
+};
+
+/** Which section of the one culture shelf an entry sits in. */
+export function cultureShelfOf(p: Person): CultureShelf | undefined {
+	if (SHELF_OF_ID[p.id]) return SHELF_OF_ID[p.id];
+	if (p.cultureKind) return p.cultureKind;
+	const ok = objectKindOf(p);
+	if (ok) return OBJECT_SHELF[ok];
+	if (p.entity === 'concept') {
+		const ck = conceptKindOf(p);
+		if (ck === 'alliance' || ck === 'idiom') return undefined;
+		return ck as CultureShelf;
+	}
+	return undefined;
+}
+
+/** The culture shelf under its section headers. */
+export function groupByCultureKind(
+	entries: Person[]
+): { key: CultureShelf; title: string; titleKo: string; sub: string; items: Person[] }[] {
+	return CULTURE_SHELF_ORDER.map((k) => ({
+		key: k,
+		title: CULTURE_SHELF_LABEL[k].en,
+		titleKo: CULTURE_SHELF_LABEL[k].ko,
+		sub: CULTURE_SHELF_LABEL[k].sub,
+		items: entries.filter((p) => cultureShelfOf(p) === k)
+	})).filter((s) => s.items.length > 0);
+}
+
 /** Objects page — swords / instruments / clothing as separate section headers. */
 export function groupByObjectKind(
 	entries: Person[]
@@ -2197,6 +2416,8 @@ export function hasOwnerRoster(p: Person): boolean {
  * flags ~3:2). Used for wiki cards so compressed tiles don’t force one ratio.
  */
 export function wikiThumbRatio(p: Person): number {
+	/* a tomb's card is a landscape plate with room for the mound and its pines */
+	if (p.tags?.includes('tomb')) return 3 / 2;
 	const ok = objectKindOf(p);
 	if (ok === 'sword' || ok === 'clothing') return 1;
 	if (ok === 'relic') {
@@ -2244,7 +2465,8 @@ export const WIKI_WIDE_THUMB_KINDS: WikiKind[] = [
 	'people',
 	'nation',
 	'animal',
-	'object'
+	'object',
+	'culture'
 ];
 
 /** People listed in a profile's `owners` — a sword's wielders, an animal's rider or guided, an instrument's players. */
@@ -2267,6 +2489,16 @@ function ownedProfilesOf(personId: string, entity: Person['entity']): Person[] {
 	return PROFILES.filter(
 		(p) => p.entity === entity && (p.owners ?? []).includes(personId)
 	).sort(compareWikiEntries);
+}
+
+/** Things a guild or a maker made: every profile whose `madeBy` names this id, and, for a guild, its masters' work too. */
+export function worksOf(makerId: string): Person[] {
+	return PROFILES.filter((p) => (p.madeBy ?? []).includes(makerId)).sort(compareWikiEntries);
+}
+
+/** The makers a piece names, guilds first. */
+export function makersOf(entry: Person): Person[] {
+	return (entry.madeBy ?? []).map((id) => byId.get(id)).filter((p): p is Person => !!p);
 }
 
 /** Sword encyclopedia entries linked to a person (via `owners`). */

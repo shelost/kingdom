@@ -7,10 +7,12 @@ import { cloth } from './attireCloth';
 import { lump } from './attireShape';
 import { dressFigure, Y, type ArmHold, type Dir3, type Figure, type Outfit, type Stance } from './attire';
 import { relic } from './crownHall';
+import { pairedSwords } from './relicChina';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
 import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
+import { castGroups, castKin } from './hallKin';
 
 /**
  * The hall of armour and dress: what each kingdom wore, by rank and by trade, and what the chronicle's
@@ -97,6 +99,25 @@ const stoodBeside = (relicId: string): Carry => ({
 		return pole;
 	}
 });
+
+/** A pole arm held upright in one hand, its butt on the floor beside the foot and the shaft through the palm: the grip of a general who stands at ease. */
+const heldPole = (relicId: string, side: 'left' | 'right' = 'right'): Carry => ({
+	relic: relicId,
+	place: (pole, fig) => {
+		pole.position.set(fig.palms[side].at.x, 0, fig.palms[side].at.z + 0.02);
+		return pole;
+	}
+});
+
+/** One of the paired swords (the Red Fowl's), the other left out: the relic is made as a pair, standing side by side. */
+const oneOfPair = (which: 0 | 1) => (m: RelicMats): THREE.Group => {
+	const both = pairedSwords(m);
+	const one = both.children[which] as THREE.Group;
+	one.position.x = 0;
+	const g = new THREE.Group();
+	g.add(one);
+	return g;
+};
 
 /** Jumong's strung bow held upright in the left hand, the string toward the body: the relic's stave without its case. */
 const bowInHand = (): Carry => ({
@@ -683,7 +704,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: WHITE,
 			trousers: { color: '#1b3f86', wide: 0.105 },
 			robe: { color: SILLA_BLUE, hem: 0.44, flare: 0.07, collar: 'right', trim: '#173a7c', sleeve: 0.06 },
-			armor: { kind: 'lamellar', look: 'blue', cord: '#16264a', skirt: 0.62, shoulders: true, arms: true },
+			armor: { kind: 'lamellar', look: 'blue', cord: '#16264a', skirt: 0.62, shoulders: true, officer: true, arms: true },
 			belt: { kind: 'sash', color: '#6a2a6e', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
 			carry: [atHip('saingeom', 1.14)],
@@ -715,7 +736,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: WHITE,
 			trousers: { color: '#1b3f86', wide: 0.105 },
 			robe: { color: '#3f79b4', hem: 0.4, flare: 0.07, collar: 'right', trim: '#2a5a8c', sleeve: 0.065 },
-			armor: { kind: 'lamellar', look: 'steel', cord: '#2a3a52', skirt: 0.6, shoulders: true, arms: true },
+			armor: { kind: 'lamellar', look: 'steel', cord: '#2a3a52', skirt: 0.6, shoulders: true, officer: true, arms: true },
 			belt: { kind: 'sash', color: '#5aa0d0', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
 			carry: [atHip('hwandudaedo', 1.14)]
@@ -790,7 +811,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '626–681; r. 661–681',
 		size: 'Figure 1.76 m; crown 32.5 cm',
 		where: 'The chronicle’s board, over the Cheonmachong crown; Samguk Sagi 6–7; Samguk Yusa 2, Manpasikjeok',
-		note: 'Crimson silk with a gold dragon climbing each sleeve, gold key-fret bands at the collar, and the blue yoke of Silla over the shoulders, the same yoke his aunt Sunduk wears. The robe is the chronicle’s. The crown is the excavated one, and the dragon is his by record: he asked to be burned and buried in the East Sea so that he could guard the coast as a dragon, and the rock of Daewangam off Gampo is still called his tomb. At his hip hangs the sea-dragon sword from the relic hall.',
+		note: 'Crimson silk with a gold dragon climbing each sleeve, gold key-fret bands at the collar, and the blue yoke of Silla over the shoulders, the same yoke his aunt Sunduk wears. The robe is the chronicle’s. The crown is the excavated one, and the dragon is his by record: he asked to be burned and buried in the East Sea so that he could guard the coast as a dragon, and the rock of Daewangam off Gampo is still called his tomb. At his hip hangs the three-ring sword he has carried since he was the prince Bupmin.',
 		look: ['A dragon in gold on each sleeve, head up', 'A sea dragon coiled in the ring of his sword', 'The blue yoke: the queen’s, a generation on'],
 		story: 'Bupmin, son of Chunchu and Munhee. He fights at Sabi in 660, takes the throne in 661, takes Pyongyang with Tang in 668 and then drives Tang out by 676. In 664 he orders the women of Silla into Tang dress.',
 		board: '/ch_munmu.png',
@@ -804,7 +825,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'gold', color: '#d9aa3a' },
 			shoes: { color: BLACK, toe: true },
 			pose: 'rest',
-			carry: [atHip('sea-dragon-sword', 1.12)]
+			carry: [atHip('three-ring-sword', 1.12)]
 		})
 	},
 	{
@@ -1258,7 +1279,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: WHITE,
 			trousers: { color: '#8f2a26', wide: 0.11 },
 			robe: { color: '#9b2a26', hem: 0.44, flare: 0.07, collar: 'right', trim: '#5e1a18', sleeve: 0.075 },
-			armor: { kind: 'lamellar', look: 'steel', cord: '#a01c20', skirt: 0.6, shoulders: true, arms: true },
+			armor: { kind: 'lamellar', look: 'steel', cord: '#a01c20', skirt: 0.6, shoulders: true, officer: true, arms: true },
 			belt: { kind: 'sash', color: '#a01c20', tails: 2 },
 			shoes: { color: BLACK, boot: 0.34 },
 			carry: [atHip('muryeong-sword', 1.12)],
@@ -1513,8 +1534,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '4th–6th century',
 		size: 'Figure 1.76 m; lamellae 3–29 cm long',
 		where: 'Murals of Anak 3 (357), Deokheung-ri (408), Yaksu-ri and Ssangyeongchong; iron lamellae from Goguryeo forts on the Imjin and Han',
-		note: 'The gaemamusa is armoured from crown to ankle and rides an armoured horse. The murals show the same kit for two centuries: a helmet of iron plates with a neck guard, a red wing at each temple and a plume, a round collar of lamellae standing closed round the neck, a lamellar coat with separate skirts at waist and hip, and lamellar trousers to the ankle. He carries a lance more than three metres long, couched in both hands. Excavated lamellae run from three centimetres for the joints to twenty-nine for the collar.',
-		look: ['Armoured trousers: rows of plates down each leg to the ankle', 'The round collar (경갑) stands closed round the neck to the jaw', 'Red wings at the temples and a black plume: Goguryeo’s common helmet'],
+		note: 'The gaemamusa is armoured from crown to ankle and rides an armoured horse. The murals show the same kit for two centuries: a helmet of iron plates with a neck guard, a red wing at each temple and a plume, a neck guard of long upright plates standing round the neck (경갑), a lamellar coat with separate skirts at waist and hip, and lamellar trousers to the ankle. He carries a lance more than three metres long, couched in both hands. Excavated lamellae run from three centimetres for the joints to twenty-nine for the collar.',
+		look: ['Armoured trousers: rows of plates down each leg to the ankle', 'The neck guard (경갑) stands to the jaw under the helmet and ties at the throat', 'Red wings at the temples and a black plume: Goguryeo’s common helmet'],
 		board: '/ref_gaemamusa.png',
 		yaw: 0.34,
 		...fig({
@@ -1540,8 +1561,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: 'd. 666',
 		size: 'Figure 1.86 m; swords 86 and 92 cm',
 		where: 'The chronicle’s board; Old Book of Tang 199: 身佩五刀, 左右莫敢仰視',
-		note: 'Black lamellae edged and laced in red over a charcoal coat and trousers, a red leather belt, and a red cape to the calf. The histories say he wore five blades on his body and that no one near him dared look up. In the chronicle they ride fanned across his back, hilts above the shoulders: the four Crow Blades of the marches and the Grand Commander’s own in the middle, the longest. They are the five in the relic hall’s rack, and there is no sixth.',
-		look: ['Walk round him: five hilts, each ring holding the three-legged crow', 'The middle sword is longer and carries a beast mask under its ring', 'The cape is the only cloth in the hall that reaches the calf at the back and leaves the front open'],
+		note: 'Black lamellae edged and laced in red over a charcoal coat and trousers, a red leather belt, and a red cape to the calf. Round his neck stands the neck guard (경갑): long upright plates riveted into a trumpet that opens as it rises, highest behind the head and tied at the throat. Neck guards of iron plate were dug with the helmets and cuirasses of the fifth century (Bokcheon-dong tomb 38 held all three together) and the Goguryeo murals show one standing round the soldier’s neck; that his rises to the ear and opens so wide is the chronicle’s, and so are the bossed shoulder plates and the black lacquer. The histories say he wore five blades on his body and that no one near him dared look up. In the chronicle they ride fanned across his back, hilts above the shoulders: the four Crow Blades of the marches and the Grand Commander’s own in the middle, the longest. They are the five in the relic hall’s rack, and there is no sixth.',
+		look: ['The neck guard: count the upright plates and the gilt rivets that hold them', 'Walk round him: five hilts, each ring holding the three-legged crow', 'The middle sword is longer and carries a beast mask under its ring', 'The cape is the only cloth in the hall that reaches the calf at the back and leaves the front open'],
 		story: 'In 642 he kills King Yeongnyu and the ministers at a banquet, sets Bojang on the throne and rules as Dae Mangniji. He holds off Taizong’s invasion in 645 and every Tang army after it until his death.',
 		yaw: 0.5,
 		board: '/ch_yeon_gesomun.png',
@@ -1551,7 +1572,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			hair: 'topknot',
 			trousers: { color: CHARCOAL, wide: 0.11 },
 			robe: { color: CHARCOAL, hem: 0.42, flare: 0.07, collar: 'right', trim: GOGURYEO_RED, trimW: 0.04, sleeve: 0.075 },
-			armor: { kind: 'lamellar', look: 'black', cord: '#a01c20', skirt: 0.5, shoulders: true, arms: true },
+			armor: { kind: 'lamellar', look: 'black', cord: '#a01c20', skirt: 0.5, collar: true, shoulders: true, officer: true, arms: true },
 			belt: { kind: 'leather', color: '#8d1217' },
 			cape: { kind: 'cape', color: '#9b161b', hem: 0.3 },
 			shoes: { color: BLACK, boot: 0.36 },
@@ -1621,7 +1642,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: WHITE,
 			trousers: { color: '#3a1a1c', wide: 0.1 },
 			robe: { color: '#7a1a1c', hem: 0.5, flare: 0.06, collar: 'right', trim: '#4a1012', sleeve: 0.06 },
-			armor: { kind: 'lamellar', look: 'black', cord: '#a01c20', skirt: 0.56, collar: true, shoulders: true, legs: true, arms: true },
+			armor: { kind: 'lamellar', look: 'black', cord: '#a01c20', skirt: 0.56, collar: true, shoulders: true, officer: true, legs: true, arms: true },
 			belt: { kind: 'leather', color: '#6a2a1a' },
 			cape: { kind: 'cape', color: '#9b161b', hem: 0.34 },
 			shoes: { color: BLACK, boot: 0.2 },
@@ -1727,8 +1748,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–6th century',
 		size: 'Figure 1.70 m',
 		where: 'Mural of Samsilchong, Ji’an; iron lamellae and helmet plates from the Achasan forts, Seoul',
-		note: 'The commonest Goguryeo soldier in the murals: a peaked iron helmet with a red wing at each temple, a round collar of plates standing closed round the neck to the jaw (경갑), and a coat of lamellae to the knee over red. In Samsilchong one of them fights with a ring-pommel sword drawn. The colours are the mural’s; the plates are after the ones dug from the forts on Mount Acha.',
-		look: ['Red wings at the temples: the helmet that says Goguryeo', 'The round collar of plates, closed all round', 'The ring-pommel sword at the hip'],
+		note: 'The commonest Goguryeo soldier in the murals: a peaked iron helmet with a red wing at each temple, a neck guard of upright plates standing round the neck to the jaw (경갑), and a coat of lamellae to the knee over red. In Samsilchong one of them fights with a ring-pommel sword drawn. The colours are the mural’s; the plates are after the ones dug from the forts on Mount Acha.',
+		look: ['Red wings at the temples: the helmet that says Goguryeo', 'The neck guard of upright plates, tied at the throat', 'The ring-pommel sword at the hip'],
 		board: '/research/goguryeo-armoured-cavalry-mural.jpg',
 		...fig({
 			height: 1.7,
@@ -1780,8 +1801,8 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '4th–5th century',
 		size: 'Figure 1.74 m',
 		where: 'Procession mural of Anak tomb 3 (357); Deokheung-ri (408)',
-		note: 'In the great procession of Anak tomb 3 the armoured foot march beside the lord’s carriage in long coats of lamellae, their helmets crested in red with black plumes standing up behind. This one wears the winged helmet and the round collar over black-lacquered plates laced in red, the colours of the guard, and holds a glaive. The lacquer is a placement: the murals do not say what the plates were finished with.',
-		look: ['Black plates laced red, to the knee', 'Wing helmet and round collar, as on the soldier beside him', 'A glaive stood at his side'],
+		note: 'In the great procession of Anak tomb 3 the armoured foot march beside the lord’s carriage in long coats of lamellae, their helmets crested in red with black plumes standing up behind. This one wears the winged helmet and the neck guard over black-lacquered plates laced in red, the colours of the guard, and holds a glaive. The lacquer is a placement: the murals do not say what the plates were finished with.',
+		look: ['Black plates laced red, to the knee', 'Wing helmet and neck guard, as on the soldier beside him', 'A glaive stood at his side'],
 		board: '/ref_gaemamusa.png',
 		...fig({
 			height: 1.74,
@@ -1905,7 +1926,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: WHITE,
 			trousers: { color: '#2a1f5a', wide: 0.105 },
 			robe: { color: '#3a2a7a', hem: 0.44, flare: 0.07, collar: 'right', trim: '#241a52', sleeve: 0.065 },
-			armor: { kind: 'lamellar', look: 'blue', cord: '#5a2aa0', skirt: 0.58, collar: true, shoulders: true, arms: true, greaves: true },
+			armor: { kind: 'lamellar', look: 'blue', cord: '#5a2aa0', skirt: 0.58, collar: true, shoulders: true, officer: true, arms: true, greaves: true },
 			belt: { kind: 'leather', color: '#3a2218' },
 			cape: { kind: 'cape', color: '#5a2ab0', hem: 0.4 },
 			shoes: { color: BLACK, boot: 0.2 },
@@ -2097,6 +2118,266 @@ const EXHIBITS: ExhibitSpec[] = [
 			belt: { kind: 'sash', color: '#b3201f', tails: 2 },
 			shoes: { color: BLACK, boot: 0.36 },
 			carry: [stoodBeside('fangtian-ji')]
+		})
+	},
+	/* -------------------------------------------------- Tang: Taizong's Four Dragons (645) and Gaozong's Four Beasts (661) */
+	{
+		id: 'qibiheli',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Qibi Heli, the White Dragon',
+		ko: '계필하력 (백룡)',
+		status: 'fictional',
+		date: 'White Dragon in 645; d. 677',
+		size: 'Figure 1.80 m; spear 2.57 m',
+		where: 'The chronicle’s board; Old Book of Tang 109, Biography of Qibi Heli; the Tang armoured figures of the 7th century',
+		note: 'A Tiele chieftain of the steppe who has served the Tang court since the 630s, so the body is a Turk’s and the dress is the Tang general’s: bright-light armour over a round-collared robe, the plates polished to silver, a white cloud collar bound in black, a helm with a white plume of yak tail, a veil of mail over the face, a plaque belt, black boots. Everything that is not steel or black is white, the White Dragon’s colour. The Tang histories say he took a spear through the waist in the Liaodong war and rode out again.',
+		look: ['White and grey only: silver plates, a white cloud collar bound in black, white silk, a white plume', 'A veil of mail over the face below the eyes', 'The spear’s shaft is held at the palm, its butt on the floor', 'A Turk’s face under a Tang helm'],
+		story: 'Qibi Heli, the White Dragon, a Tiele chieftain in Tang service. At Begam in 645 a Goguryeo spear goes into his waist; he has the wound bound and rides out again with the White Dragon’s spear.',
+		yaw: 0.34,
+		...fig({
+			people: 'turk',
+			build: 'mighty',
+			height: 1.8,
+			beard: 0.06,
+			head: { relic: 'tang-helm-white' },
+			mask: { kind: 'mail', color: '#2a2a2e', metal: 'steel' },
+			inner: WHITE,
+			trousers: { color: '#7d8086', wide: 0.105 },
+			robe: { color: '#f1ede2', hem: 0.38, flare: 0.08, collar: 'round', trim: '#2a2a2e', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'white', cord: '#d9d3c2', leather: '#ece8de', edge: '#2a2a2e', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#2a2a2e' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('dragon-spear')]
+		})
+	},
+	{
+		id: 'ashinasheer',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Ashina She’er, the Red Dragon',
+		ko: '아사나사이 (적룡)',
+		status: 'fictional',
+		date: 'Red Dragon in 645; d. 655',
+		size: 'Figure 1.78 m; sabre 95 cm',
+		where: 'The chronicle’s board; Old Book of Tang 109, Biography of Ashina She’er; the Tang armoured figures of the 7th century',
+		note: 'A prince of the Turkic royal house who submitted to Tang and married into the imperial family. He wears the Tang dress and the Tang rank, a vermilion round-collared robe under black-lacquered bright-light armour with a red cloud collar, a red-lacquered helm with a red plume, a black demon mask, and keeps the one thing that marks him: he is the only dragon who carries a curved sabre, a blade of the steppe. Vermilion is the Red Dragon’s colour; the cord, the collar and the sash follow it, and the rest is black.',
+		look: ['Red and black: black-lacquered plates, a red cloud collar, vermilion silk, a red plume', 'A black demon mask over the face', 'Red cord at every lacing and a red sash', 'The sabre, drawn: a dragon in gold down the flat of the blade'],
+		story: 'Ashina She’er, the Red Dragon, a prince of the Turkic royal house who rides for the Heavenly Qaghan. When Taizong dies in 649 he asks to follow him into the tomb, and is refused.',
+		yaw: 0.34,
+		...fig({
+			people: 'turk',
+			build: 'heroic',
+			height: 1.78,
+			head: { relic: 'tang-helm-red' },
+			mask: { kind: 'demon', color: '#8a1512', metal: 'black' },
+			inner: WHITE,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#b3201f', hem: 0.38, flare: 0.08, collar: 'round', trim: '#141215', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'black', cord: '#8a1512', leather: '#a3171a', edge: '#141215', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'sash', color: '#8a1512', tails: 2 },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [inHand('dragon-sabre', 'right', outward('right', [0.2, 0.9, 0.6]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'lishiji',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Li Shiji, the Blue Dragon',
+		ko: '이세적 (청룡)',
+		status: 'fictional',
+		date: 'Blue Dragon in 645; 594–669',
+		size: 'Figure 1.76 m; staff 1.92 m',
+		where: 'The chronicle’s board; Old Book of Tang 67, Biography of Li Ji (Xu Shiji); the Tang armoured figures of the 7th century',
+		note: 'The oldest dragon, fifty-one at Liaodong and the Anvil at Stallion Mountain. He is in bright-light armour of blue-steel plate over a blue silk round-collared robe, a blue cloud collar, a blue-lacquered helm with a blue plume, a veil of mail, a plaque belt and black boots, and holds the oldest weapon of the four, a plain staff of blue lacquer with a gold dragon. The imperial surname Li, given him by Gaozu, is why a Xu is called Li. In 661 he stands again in the hall as the Blue Dragon of the Four Beasts, older and with another weapon.',
+		look: ['Blue-steel plate and blue silk: the Blue Dragon’s colour', 'The staff, the one weapon of the four with no edge and no point', 'The same man stands again as the Blue Dragon of the beasts, with a beard gone white'],
+		story: 'Li Shiji, born Xu, the Blue Dragon, who sits both the muster of 645 and the muster of 661. At Stallion Mountain he is the anvil on which the hammer of Zhangsun Wuji falls.',
+		yaw: 0.34,
+		...fig({
+			build: 'average',
+			height: 1.76,
+			beard: 0.08,
+			head: { relic: 'tang-helm-blue' },
+			mask: { kind: 'mail', color: '#123a78', metal: 'steel' },
+			inner: WHITE,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#1f4c9e', hem: 0.38, flare: 0.08, collar: 'round', trim: '#141215', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'blue', cord: '#123a78', leather: '#1f4c9e', edge: '#141215', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#141215' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('dragon-staff')]
+		})
+	},
+	{
+		id: 'zhangsunwuji',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Zhangsun Wuji, the Black Dragon',
+		ko: '장손무기 (흑룡)',
+		status: 'fictional',
+		date: 'Black Dragon in 645; 594–659',
+		size: 'Figure 1.74 m; straight sword 1 m',
+		where: 'The chronicle’s board; Old Book of Tang 65, Biography of Zhangsun Wuji; the Tang armoured figures of the 7th century',
+		note: 'The one dragon who is a minister before he is a soldier. At court he would wear the purple of the third rank; in the hall he stands as he rode out of the gorge behind Stallion Mountain, in black-lacquered bright-light armour over a black silk robe, a black cloud collar edged in grey, a black helm with a black plume and a veil of black mail, and in the hand the sword of a gentleman, the straight, two-edged jian. Everything on him is black or grey: the Black Dragon’s colour.',
+		look: ['Black and grey only: black-lacquered plates, a black collar edged in grey, black silk, a black plume', 'A veil of black mail over the face', 'The jian drawn: the only double-edged blade among the four'],
+		story: 'Zhangsun Wuji, the Black Dragon, the empress’s brother and the emperor’s oldest friend. He argued against the war, then came out of the gorge behind Stallion Mountain with eleven thousand men.',
+		yaw: 0.3,
+		...fig({
+			build: 'average',
+			height: 1.74,
+			beard: 0.07,
+			head: { relic: 'tang-helm-black' },
+			mask: { kind: 'mail', color: '#2a2a30', metal: 'black' },
+			inner: WHITE,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#1d1b22', damask: true, hem: 0.38, flare: 0.08, collar: 'round', trim: '#7d8086', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'black', cord: '#2a2a30', leather: '#1d1b22', edge: '#7d8086', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: BLACK },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [inHand('dragon-jian', 'right', outward('right', [0.15, 0.95, 0.5]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'pangxiaotai',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Pang Xiaotai, the White Tiger',
+		ko: '방효태 (백호)',
+		status: 'fictional',
+		date: 'White Tiger 661–662; d. 662',
+		size: 'Figure 1.84 m; mace 89 cm',
+		where: 'The chronicle’s board; Old Book of Tang 83, Biography of Su Dingfang (the Snake River, 662); the Tang armoured figures of the 7th century',
+		note: 'The heaviest of the eight: a broad man in bright-light armour of polished steel over a white silk round-collared robe, a white cloud collar, a helm with a white plume, a silver demon mask, a plaque belt and black boots. The mace in his hand is iron in eleven joints with a grip striped like a tiger. No edge, no point: it breaks men in armour. The white is the White Tiger’s colour, but it is a plainer white than Xue Rengui’s, who stands in it after him.',
+		look: ['A broad figure in grey steel under a white collar, a white plume and a silver demon mask', 'The mace, eleven iron joints and a tiger-striped grip', 'The White Tiger’s first holder: Xue Rengui’s coat is whiter and his sash is red'],
+		story: 'Pang Xiaotai, the White Tiger. In the second month of 662 he drives a southern host into the Snake River, and Yeon Gesomun kills him there with all thirteen of his sons. Xue Rengui is named White Tiger after him.',
+		yaw: 0.34,
+		...fig({
+			build: 'mighty',
+			height: 1.84,
+			beard: 0.06,
+			head: { relic: 'tang-helm-white' },
+			mask: { kind: 'demon', color: '#2a2a2e', metal: 'silver' },
+			inner: WHITE,
+			trousers: { color: '#7d8086', wide: 0.105 },
+			robe: { color: '#e9e3d3', hem: 0.38, flare: 0.08, collar: 'round', trim: '#2a2a2e', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#d9d3c2', leather: '#ece8de', edge: '#2a2a2e', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#2a2a2e' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [inHand('iron-mace', 'right', outward('right', [0.1, 1, 0.35]), undefined, 0.1)]
+		})
+	},
+	{
+		id: 'sudingfang',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Su Dingfang, the Red Fowl',
+		ko: '소정방 (주작)',
+		status: 'fictional',
+		date: 'Red Fowl 661–667; 592–667',
+		size: 'Figure 1.80 m; each sword 89 cm',
+		where: 'The chronicle’s board; Old Book of Tang 83, Biography of Su Dingfang; Samguk Sagi, the Baekje Annals (660)',
+		note: 'Sixty-eight when he lands at Deokmul Island, and the lord of the Baekje war. Grey bright-light armour over a vermilion round-collared robe, a red cloud collar, the red cord at every lacing, a red-lacquered helm with a red plume, a veil of mail, a plaque belt and black boots. In each hand a sword of the pair that lie in one scabbard, Liu Bei’s paired swords of the novel, the Red Fowl’s. Vermilion is the colour of the southern bird.',
+		look: ['Grey steel plates under a red collar, red silk and a red plume: the Red Dragon wears black plate, the Red Fowl grey', 'A sword in each hand: the pair is cut as one, each with half a guard', 'An older man’s face under the helm'],
+		story: 'Su Dingfang, the Red Fowl, who took three kingdoms’ capitals in one career and ended Baekje in a single season in 660. Gaozong’s Red Fowl is not Taizong’s Red Dragon.',
+		yaw: 0.34,
+		...fig({
+			build: 'stout',
+			height: 1.8,
+			beard: 0.09,
+			head: { relic: 'tang-helm-red' },
+			mask: { kind: 'mail', color: '#8a1512', metal: 'steel' },
+			inner: WHITE,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#b3201f', hem: 0.38, flare: 0.08, collar: 'round', trim: '#141215', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#8a1512', leather: '#b3201f', edge: '#141215', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#141215' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [
+				inHand('paired-swords', 'left', outward('left', [0.25, 0.8, 0.55]), oneOfPair(1), 0.1),
+				inHand('paired-swords', 'right', outward('right', [0.25, 0.8, 0.55]), oneOfPair(0), 0.1)
+			],
+			signature: {
+				stance: both(ARMS.lowGuard),
+				carry: [
+					inHand('paired-swords', 'left', outward('left', [0.3, -0.36, 0.88]), oneOfPair(1), 0.1),
+					inHand('paired-swords', 'right', outward('right', [0.3, -0.36, 0.88]), oneOfPair(0), 0.1)
+				]
+			}
+		})
+	},
+	{
+		id: 'lishiji-beast',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Li Shiji, the Blue Dragon of the Four Beasts',
+		ko: '이세적 (사신의 청룡)',
+		status: 'fictional',
+		date: 'Blue Dragon 661–668; 594–669',
+		size: 'Figure 1.74 m; crescent blade 2.37 m',
+		where: 'The chronicle’s board; Old Book of Tang 67, Biography of Li Ji; Samguk Sagi (668, the fall of Pyongyang)',
+		note: 'The same man seventeen years on, sixty-seven at the Four Beasts and seventy-four at Pyongyang: the beard has gone white and the shoulders have settled. The dress is the Tang general’s again, grey bright-light armour over a blue silk round-collared robe, the blue collar, the blue helm and plume, a veil of mail, a plaque belt, black boots, but he has laid down the staff of the dragons and taken the Green Dragon crescent blade, the weapon of the novel’s Guan Yu.',
+		look: ['A white beard; grey plates now, under the same blue collar and silk', 'The crescent blade, its edge held in a gilt dragon’s jaws', 'The staff of the dragons is the one he laid down; the blade is the one he picked up'],
+		story: 'Li Shiji, the Blue Dragon, under the Third Emperor. He commands the last campaign, and Pyongyang falls to him in 668.',
+		yaw: 0.34,
+		...fig({
+			build: 'elder',
+			height: 1.74,
+			beard: 0.14,
+			head: { relic: 'tang-helm-blue' },
+			mask: { kind: 'mail', color: '#123a78', metal: 'steel' },
+			inner: WHITE,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#1f4c9e', hem: 0.38, flare: 0.08, collar: 'round', trim: '#141215', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#123a78', leather: '#1f4c9e', edge: '#141215', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: '#141215' },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('crescent-blade')]
+		})
+	},
+	{
+		id: 'liurengui',
+		unique: true,
+		nation: 'tang',
+		category: 'armour',
+		mount: 'mannequin',
+		en: 'Liu Rengui, the Black Tortoise',
+		ko: '유인궤 (현무)',
+		status: 'fictional',
+		date: 'Black Tortoise 661–668; 601–685',
+		size: 'Figure 1.82 m; serpent spear 3.15 m',
+		where: 'The chronicle’s board; Old Book of Tang 84, Biography of Liu Rengui (the White River, 663); the Tang armoured figures of the 7th century',
+		note: 'A civil officer who learns the war: he wears grey bright-light armour over a black silk round-collared robe, a black cloud collar edged in grey, a black helm with a black plume, a steel demon mask, a plaque belt of black leather and black boots, and carries the longest weapon in the hall, the serpent spear whose blade waves like a snake. The Black Tortoise of the north is drawn with a serpent round it, so the serpent is on his shaft. The black is the banner’s colour.',
+		look: ['Grey plate under a black collar edged in grey, black silk, a black plume, a steel demon mask: the Black Dragon wears black plate, the Black Tortoise grey', 'The serpent spear, taller than the hall’s other pole arms', 'The shaft’s beast has no legs: a serpent, not a dragon'],
+		story: 'Liu Rengui, the Black Tortoise, who holds Baekje after it falls and burns four hundred ships at the White River in 663.',
+		yaw: 0.34,
+		...fig({
+			build: 'average',
+			height: 1.82,
+			beard: 0.08,
+			head: { relic: 'tang-helm-black' },
+			mask: { kind: 'demon', color: '#2a2a30', metal: 'steel' },
+			inner: BLACK,
+			trousers: { color: '#3d3f44', wide: 0.105 },
+			robe: { color: '#1d1b22', hem: 0.38, flare: 0.08, collar: 'round', trim: '#7d8086', sleeve: 0.075 },
+			armor: { kind: 'mingguang', look: 'steel', cord: '#2a2a30', leather: '#1d1b22', edge: '#7d8086', skirt: 0.54, arms: true, greaves: true },
+			belt: { kind: 'plaque', color: BLACK },
+			shoes: { color: BLACK, boot: 0.36 },
+			carry: [heldPole('serpent-spear')]
 		})
 	},
 	{
@@ -2616,6 +2897,31 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
+		id: 'utae',
+		unique: true,
+		nation: 'myth',
+		category: 'founders',
+		mount: 'mannequin',
+		en: 'Utae, Biryu’s father',
+		ko: '우태',
+		status: 'fictional',
+		date: 'Trad. 1st century BCE',
+		size: 'Figure 1.76 m',
+		where: 'The chronicle’s board; Samguk Sagi 23, Annals of Baekje (Biryu’s father, a grandson of King Haebuyeo of North Buyeo)',
+		note: 'A placeholder: the dress has not been designed yet. The figure stands in a plain hemp coat with a dark sash and a topknot. The record gives him one line: Sosuno’s first husband, a grandson of Haeburu of North Buyeo, and the father of Biryu. His own parents are not named; the chronicle leaves them unnamed too.',
+		look: ['A plain hemp coat and a dark sash', 'A placeholder: no dress of his own yet'],
+		story: 'Sosuno’s first husband, who dies young and leaves her a son, Biryu, and a name that is not quite her own.',
+		...fig({
+			height: 1.76,
+			hair: 'topknot',
+			inner: WHITE,
+			trousers: { color: '#d9d2c0', wide: 0.1 },
+			robe: { color: '#e2dccb', hem: 0.3, flare: 0.1, collar: 'right', trim: '#cfc8b3', trimW: 0.04, sleeve: 0.14 },
+			belt: { kind: 'sash', color: '#3b3a40', tails: 2 },
+			shoes: { color: '#2a2e32', toe: true }
+		})
+	},
+	{
 		id: 'yuhwa',
 		unique: true,
 		nation: 'myth',
@@ -3027,6 +3333,33 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	/* -------------------------------------------------- Buyeo */
+	{
+		id: 'haeburu',
+		unique: true,
+		nation: 'buyeo',
+		category: 'court',
+		mount: 'mannequin',
+		en: 'Hae Buru, king of Buyeo',
+		ko: '해부루',
+		status: 'fictional',
+		date: 'Legend; 1st century BC',
+		size: 'Figure 1.74 m',
+		where: 'The chronicle’s board; Samguk Sagi 13 and Samguk Yusa 1 (Haebuyeo, who moved Buyeo’s court east to Gaseopwon and found Gumwa under the weeping rock)',
+		note: 'A placeholder: the dress has not been designed yet. The figure stands in undyed hemp, long and plain, as the record says Buyeo dressed at home, with grey hair in a topknot and a short grey beard. The record knows him: the old king who prays at the mountain streams for an heir and takes in the golden-frog child he finds under a weeping rock. That he is Haemosu’s son, and Gumwa’s father by birth, is the chronicle’s own.',
+		look: ['Undyed white hemp, as Buyeo wore at home', 'A placeholder: no dress of his own yet'],
+		story: 'He prays at the mountain streams for a son, finds a child shaped like a golden frog under a rock that weeps, and names him Geumwa.',
+		...fig({
+			height: 1.74,
+			hair: 'topknot',
+			hairColor: '#9a9894',
+			beard: 0.07,
+			inner: WHITE,
+			trousers: { color: WHITE, wide: 0.11 },
+			robe: { color: '#e6e0d0', hem: 0.07, flare: 0.14, collar: 'right', trim: '#d8d1be', trimW: 0.045, sleeve: 0.26 },
+			belt: { kind: 'sash', color: '#cfc7b2', tails: 2 },
+			shoes: { color: '#e0dac8', toe: true }
+		})
+	},
 	{
 		id: 'geumwa',
 		unique: true,
@@ -3988,38 +4321,6 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 	{
-		id: 'pungudosa',
-		unique: true,
-		nation: 'myth',
-		category: 'gods',
-		mount: 'mannequin',
-		en: 'Pung-Woo, the wind sage',
-		ko: '풍우도사',
-		status: 'fictional',
-		date: 'The chronicle’s',
-		size: 'Figure 1.60 m',
-		where: 'The chronicle’s board; Samguk Yusa 1 (the Lord of Wind, Master of Rain and Master of Clouds who come down with Hwanung)',
-		note: 'A bald old man in white that the wind never stops moving: a white robe, a gauze scarf streaming off the shoulders, a long white beard and a sash of dark blue. On the board a blue-black tattoo curls over his scalp. He is the chronicle’s: a sage of the heavenly assault, not one of the Three Divine Warriors. The wind, rain and clouds that come down with Hwanung in the Samguk Yusa are Hwanung’s own three ministers, who have their own figures.',
-		look: ['White, and moving: the scarf is always in the wind', 'Dark blue only at the sash'],
-		story: 'He is the weather the beasts cannot stand in. He does not touch the roofs.',
-		board: '/ch_wind_sage.png',
-		...fig({
-			build: 'elder',
-			height: 1.6,
-			hair: 'none',
-			hairColor: '#ece8e0',
-			beard: 0.26,
-			inner: WHITE,
-			trousers: { color: '#f3efe6', wide: 0.12 },
-			robe: { color: '#f3efe6', hem: 0.06, flare: 0.16, collar: 'right', trim: '#dfe7ea', trimW: 0.04, sleeve: 0.26, loose: true },
-			belt: { kind: 'sash', color: '#1f2f6a', tails: 2 },
-			cape: { kind: 'shawl', color: '#e8f0f4', hem: 0.4 },
-			shoes: { color: '#efe7d2', toe: true },
-			// both arms flung up: the wind and the rain called down
-			signature: { stance: both(ARMS.reachUp) }
-		})
-	},
-	{
 		id: 'beongae',
 		unique: true,
 		nation: 'myth',
@@ -4140,6 +4441,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A lean old man in sky-grey whose long white scarf is always in the wind. The Samguk Yusa names the Earl of the Wind (風伯) first of the three who come down with Hwanung to Mount Taebek; that is all the record gives. His face and dress are the chronicle’s, made to stand beside Hwanung’s palest blue: grey over white, a white scarf, a sash of slate.',
 		look: ['Sky-grey to the knee over white', 'A white scarf streaming off both shoulders'],
 		story: 'He goes down first, so the mountain knows who is coming.',
+		board: '/ch_wind_sage.png',
 		...fig({
 			build: 'elder',
 			height: 2,
@@ -4486,6 +4788,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		...fig({
 			build: 'child',
 			height: 1.26,
+			eyeCut: 'fox',
 			hair: 'braid',
 			ribbon: '#c8281e',
 			pose: 'rest',
@@ -4817,7 +5120,7 @@ const EXHIBITS: ExhibitSpec[] = [
 			inner: '#a8191f',
 			trousers: { color: '#8d1217', wide: 0.11 },
 			robe: { color: '#8d1217', hem: 0.36, flare: 0.07, collar: 'right', trim: '#6a1014', sleeve: 0.08 },
-			armor: { kind: 'lamellar', look: 'steel', cord: '#a8191f', skirt: 0.52, shoulders: true, arms: true },
+			armor: { kind: 'lamellar', look: 'steel', cord: '#a8191f', skirt: 0.52, shoulders: true, officer: true, arms: true },
 			belt: { kind: 'sash', color: '#b3201f', tails: 2 },
 			shoes: { color: BLACK, boot: 0.36 },
 			carry: [atHip('hwandudaedo', 1.14)]
@@ -4889,10 +5192,12 @@ const NOW = [
 	'chunchu', 'munhee', 'munmu', 'sunduk', 'jinduk', 'yongsu', 'chunmyung', 'gotaso', 'bidam', 'alchun', 'yushin', 'seohyeon', 'gwanchang', 'sona', 'pumsuk', 'jukji',
 	'gesomun', 'namseng', 'bojang', 'yeongnyu', 'gyebek', 'euija',
 	'taizong', 'gaozong', 'wu-zetian', 'xue-rengui',
+	// Taizong's Four Dragons (645), then Gaozong's Four Beasts (661); Xue Rengui, named White Tiger after Pang, stands before them
+	'qibiheli', 'ashinasheer', 'lishiji', 'zhangsunwuji', 'pangxiaotai', 'sudingfang', 'lishiji-beast', 'liurengui',
 	'saimei', 'tenji', 'kotoku', 'takutsu', 'abe', 'hayato-chief', 'hayato-spear', 'emishi',
 	'wonhyo', 'uisang', 'dochim', 'gukmu', 'yuridora', 'taizong-mian', 'tibetan-envoy', 'persian-envoy'
 ];
-const THEN = ['jinpyung', 'kingmu', 'gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
+const THEN = ['jinpyung', 'kingmu', 'gwanggeto', 'gunchogo', 'momal', 'mishil', 'jinheung-monk', 'sadaham', 'ulbul', 'muryuk', 'haeburu', 'geumwa', 'daeso', 'galsa', 'buyeojashin', 'ladyye',
 	// the North, each people together
 	'malgal-chief', 'malgal-warrior', 'sushen', 'khitan-chief', 'khitan-warrior'
 ];
@@ -4910,9 +5215,9 @@ const MYTH = [
 	'dragonking', 'rabbitking',
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
-	'dangun', 'jumong', 'sosuno', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
+	'dangun', 'jumong', 'sosuno', 'utae', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
 	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
-	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin', 'pungudosa'
+	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin'
 ];
 for (const ex of EXHIBITS) {
 	const at = [NOW, THEN, MYTH].map((list) => list.indexOf(ex.id));
@@ -4942,23 +5247,26 @@ const OTHER = ['afrasiyab-envoy', 'joseon-man', 'tibetan-envoy', 'persian-envoy'
  * its first member would stand, with its name on the floor before it. The royal clans are named as
  * the wiki names them; a house is a mother or father and their own.
  */
-const FAMILIES: Record<string, { en: string; ko: string }> = {
+const FAMILIES: Record<string, { en: string; ko: string; in?: string }> = {
+	// Silla's royal Kim: Gaya's Kim line and Mishil's house are parts of it
 	'gyeongju-kim': { en: 'Surabol Kim', ko: '경주 김씨' },
-	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨' },
-	mishil: { en: 'Mishil’s House', ko: '미실 일가' },
+	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨', in: 'gyeongju-kim' },
+	mishil: { en: 'Mishil’s House', ko: '미실 일가', in: 'gyeongju-kim' },
 	park: { en: 'Park', ko: '박씨' },
 	seok: { en: 'Seok', ko: '석씨' },
-	buyeo: { en: 'Buyeo', ko: '부여씨' },
-	go: { en: 'Go', ko: '고씨' },
+	// Haemosu's house: the Go of Goguryeo are a part of it, and Baekje's Buyeo a part of the Go; Gumwa's Buyeo are Haemosu's by his other son
+	haemosu: { en: 'House of Haemosu', ko: '해모수 일가' },
+	geumwa: { en: 'House of Geumwa', ko: '금와 일가', in: 'haemosu' },
+	go: { en: 'Go', ko: '고씨', in: 'haemosu' },
+	buyeo: { en: 'Buyeo', ko: '부여씨', in: 'go' },
 	yeon: { en: 'Yeon', ko: '연씨' },
-	geumwa: { en: 'House of Geumwa', ko: '금와 일가' },
 	li: { en: 'House of Li', ko: '당 황실' },
 	yamato: { en: 'Yamato House', ko: '왜 왕실' },
-	jumong: { en: 'House of Jumong', ko: '주몽 일가' },
 	dangun: { en: 'House of Dangun', ko: '단군 일가' },
-	'three-clans': { en: 'The Three Clans', ko: '삼성' },
-	habek: { en: 'House of Habek', ko: '하백 일가' }
+	'three-clans': { en: 'The Three Clans', ko: '삼성' }
 };
+/** Under the sort by clan, kindred houses stand side by side: the founders' houses, then the royal houses of Goguryeo, Silla's three surnames in the order they reigned, Tamla, and last the houses abroad. */
+const CLAN_ORDER = ['dangun', 'haemosu', 'yeon', 'park', 'seok', 'gyeongju-kim', 'three-clans', 'li', 'yamato'];
 const FAMILY_OF: Record<string, string> = {
 	// Silla's royal Kim, from the boy in the gold box to Munmu; Pumsuk and Jukji are of the same blood
 	alji: 'gyeongju-kim', jinpyung: 'gyeongju-kim', sunduk: 'gyeongju-kim', jinduk: 'gyeongju-kim', chunmyung: 'gyeongju-kim', yongsu: 'gyeongju-kim',
@@ -4976,10 +5284,11 @@ const FAMILY_OF: Record<string, string> = {
 	geumwa: 'geumwa', daeso: 'geumwa', galsa: 'geumwa',
 	taizong: 'li', 'taizong-mian': 'li', gaozong: 'li', 'wu-zetian': 'li',
 	saimei: 'yamato', tenji: 'yamato', kotoku: 'yamato',
-	jumong: 'jumong', sosuno: 'jumong', onjo: 'jumong', biryu: 'jumong',
+	// Haemosu's house: his own, his wife's father's, and Haeburu's line down to Utae and Biryu; Jumong and Sosuno are the Go, Onjo the Buyeo
+	haemosu: 'haemosu', haewonmek: 'haemosu', habek: 'haemosu', yuhwa: 'haemosu', hwahye: 'haemosu', wihye: 'haemosu', haeburu: 'haemosu', utae: 'haemosu', biryu: 'haemosu',
+	jumong: 'go', sosuno: 'go', ladyye: 'go', ulbul: 'go', onjo: 'buyeo',
 	ungnyeo: 'dangun', dangun: 'dangun',
 	'go-eulna': 'three-clans', 'yang-eulna': 'three-clans', 'bu-eulna': 'three-clans',
-	habek: 'habek', yuhwa: 'habek', hwahye: 'habek', wihye: 'habek'
 };
 /** Silla stands in two rows; these stand in the other one than their dress would put them, so a family keeps to one row: Munhee beside her brother, Momal with the hwarang. */
 const SILLA_ROW: Record<string, string> = { munhee: 'armour', momal: 'daily' };
@@ -5009,6 +5318,7 @@ const ATTIRE: HallSpec = {
 		envoys: { en: 'Envoys', ko: '사신', sign: { en: 'Envoys', ko: '사신' } }
 	},
 	families: FAMILIES,
+	clanOrder: CLAN_ORDER,
 	nationRows: [
 		{ nations: ['silla'], categories: ['royal', 'court', 'women'], en: 'Silla', ko: '신라' },
 		{ nations: ['silla'], categories: ['hwarang'], en: 'Hwarang', ko: '화랑' },
@@ -5131,7 +5441,9 @@ export function castIds(): string[] {
 }
 
 export function buildAttire(opts: BuildOptions): SiteBuild {
-	return buildHall(ATTIRE, opts);
+	// the wiki's groups and each profile's kin, read when the hall is built: the sorts by group and by clan stand on them
+	const ids = EXHIBITS.map((e) => e.id);
+	return buildHall({ ...ATTIRE, casts: castGroups(ids), kin: castKin(ids) }, opts);
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */

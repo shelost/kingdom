@@ -182,3 +182,21 @@ export function featherInset(canvas: HTMLCanvasElement, margin = 0.22) {
 	m.width = 0;
 	m.height = 0;
 }
+
+/**
+ * How big the things standing on the 3D map are (forts, ports and hubs, towns, trees, ships, figures,
+ * plaques): sized to the land, not to the screen (Heewon, 2026-12-09: "more attached to the actual scene
+ * instead so that the zoomed-out view is not too crowded"). Their size on the ground is fixed at what a
+ * view of the south of the peninsula shows (zoom `SCENE_K`), so the whole-peninsula view shows them
+ * small. Past that zoom they shrink on the ground a little, so a close view does not fill with one fort.
+ * The factor multiplies a size given as a share of the frame.
+ */
+export const SCENE_K = 2.5;
+export function sceneSize(k: number): number {
+	const z = Math.max(1, k);
+	return z <= SCENE_K ? 1 / SCENE_K : (1 / SCENE_K) * (SCENE_K / z) ** 0.4;
+}
+/** `sceneSize` in eighths of a doubling of the zoom, for what is costly to lay again (towns, trees). */
+export function sceneSizeStep(k: number): number {
+	return sceneSize(2 ** (Math.round(Math.log2(Math.max(1, k)) * 8) / 8));
+}

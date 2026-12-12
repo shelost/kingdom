@@ -66,7 +66,9 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 	//
 	// At the two ends of the row stand the tailored builds (tailor-human.py): the MakeHuman body in
 	// garments cut for it as clean sheets, one under the sculpt's head and one under a MakeHuman head.
-	// The three share his skeleton, so the page's moves, faces and dress work them together.
+	// Beyond them, the same garments cut for other bodies moved onto his skeleton (transfer-body.py):
+	// Quaternius's base body (CC0) at the left, the young man of the hall of bodies at the right. The five
+	// share his skeleton, so the page's moves, faces and dress work them together.
 	let gone = false;
 	const ask: { move: MoveId; face: FaceId; holding: boolean; dress: DressLevel } = { move: 'idle', face: 'calm', holding: true, dress: 'full' };
 	type Stand = { kind: SculptKind; x: number; holder: THREE.Group; sculpt: Sculpt | null };
@@ -74,7 +76,9 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		[
 			['layered', 0],
 			['tailored', -4.6],
-			['tailored-human', 4.6]
+			['tailored-human', 4.6],
+			['tailored-quaternius', -6.9],
+			['tailored-hall', 6.9]
 		] as [SculptKind, number][]
 	).map(([kind, x]) => {
 		const holder = x === 0 ? group : new THREE.Group();
@@ -160,14 +164,14 @@ export function buildHallakgungi(_opts: BuildOptions): SiteBuild {
 		{ id: 'profile', en: 'Side', ko: '옆', pos: [3.9, midY + 0.22, 0.4], target: [0, midY, 0], fov: 28 },
 		{ id: 'back', en: 'Back', ko: '뒤', pos: [-0.9, midY + 0.3, -4.2], target: [0, midY, 0], fov: 28 },
 		{ id: 'flowers', en: 'Basket', ko: '꽃바구니', pos: [-1.05, PLINTH + 1.75, -0.75], target: [-0.23, PLINTH + 1.22, -0.14], fov: 30 },
-		{ id: 'compare', en: 'Compare', ko: '비교', pos: [0, midY + 0.5, 13.2], target: [0, midY, 0], fov: 38 }
+		{ id: 'compare', en: 'Compare', ko: '비교', pos: [0, midY + 0.5, 15.5], target: [0, midY, 0], fov: 38 }
 	];
 
 	const site = assemble({
 		...s,
 		views,
 		center: [0, 0],
-		radius: 9,
+		radius: 10,
 		haze: '#e6e0d4',
 		weather: { petals: true },
 		realm: {

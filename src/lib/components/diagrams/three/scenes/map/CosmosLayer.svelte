@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshBasicMaterial, type MeshLambertMaterial } from 'three';
 	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
@@ -29,8 +29,9 @@
 	} from '$lib/cosmos';
 	import { forgetPaint, shoreMask, samhanBox, labelOn, labelsAt, paintCosmos, paintPangaea, paintSamhanLine, paintWidth, uncrowded, type CosmosData, type CosmosShown } from '$lib/cosmosLayer';
 	import { featherInset } from '$lib/mapLod';
+	import { loadModernAreas, paintModern, type ModernArea } from '$lib/modernMap';
 	import { settledYear } from '$lib/borders';
-	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type WorldDem } from '$lib/worldRelief';
+	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type Season, type WorldDem } from '$lib/worldRelief';
 	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, WATER_Y, waterDepth, waterfallGeometry, waterGeometry, waterNear, waterShore } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
@@ -38,6 +39,7 @@
 	import CosmosClouds from './CosmosClouds.svelte';
 	import { ambientBeat } from './ambient';
 	import CosmosName from './CosmosName.svelte';
+	import { scrub } from '$lib/scrub.svelte';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
 	import { getKit, type Vec3 } from '../../kit.svelte';
 	import KitLabel from '../../KitLabel.svelte';
@@ -64,8 +66,13 @@
 		fish = 'mid',
 		terrain = true,
 		washes = true,
+		modern = false,
 		peoples = true,
 		nature = true,
+		gold: giltPeaks = false,
+		season = 'summer',
+		campsWalk = false,
+		shelf = 0,
 		mythic = true,
 		split = 1,
 		realmsOnly = false,
@@ -110,9 +117,18 @@
 		terrain?: boolean;
 		/** Civilization / Ten Peoples / Ten Hells colour washes. */
 		washes?: boolean;
+		/** Today's countries painted on the land in place of the chronicle's (the map's Modern switch). */
+		modern?: boolean;
 		/** Cosmos sheets. Ignored on the nearer frames, where they stay on. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Gild the gods' summits (the Mythical layer on). */
+		gold?: boolean;
+		season?: Season;
+		/** The nomads' camps walk in 3D: the paint keeps only their grounds, faint. */
+		campsWalk?: boolean;
+		/** World units the sea sits under the land, so the land reads as a thin slab at every zoom. */
+		shelf?: number;
 		mythic?: boolean;
 		/** 0 = Pangaea (one circle), 1 = the split cosmos. Drives the shader only. */
 		split?: number;
@@ -169,6 +185,12 @@
 	const prevSheet = document.createElement('canvas');
 	const mixSheet = document.createElement('canvas');
 	let peninsulaOnSheet = false;
+	/** Today's countries, fetched the first time Modern is switched on. */
+	let modernAreas = $state.raw<ModernArea[]>([]);
+	$effect(() => {
+		if (modern && !modernAreas.length) void loadModernAreas().then((a) => (modernAreas = a));
+	});
+	let modernPainted = false;
 	let texture = $state.raw<CanvasTexture | null>(null);
 	let pangaeaTex = $state.raw<CanvasTexture | null>(null);
 	let mixTex = $state.raw<CanvasTexture | null>(null);
@@ -226,6 +248,12 @@
 		setFishEye(fish);
 		setCosmosSplit(1);
 		if (!data || !field) return;
+		/*
+		 * While the timeline is scrubbed or played the wide sheet waits (the close relief carries the
+		 * borders in view), and nothing cross-fades: each fade re-uploads two big canvases a frame. It paints
+		 * once when the knob rests.
+		 */
+		if (scrub.active && sheet.width > 0) return;
 		const frame = field.box;
 		const settled = settledYear(year);
 		const handoff =
@@ -244,7 +272,14 @@
 		const stampSamhan = scope === 'samhan' && dem != null;
 		const stampSphere = (scope === 'sphere' || scope === 'samhan') && dem != null;
 		const stamp = stampSamhan || stampSphere;
-		if (stamp || peninsulaOnSheet) forgetPaint(sheet);
+		const mod = modern && modernAreas.length ? modernAreas : null;
+		/* the modern paint goes over the cached sheets, so they are painted afresh while it is on, and once after */
+		const modernTurn = !!mod || modernPainted;
+		if (stamp || peninsulaOnSheet || modernTurn) forgetPaint(sheet);
+		if (modernTurn) {
+			forgetPaint(sphereSheet);
+			forgetPaint(penSheet);
+		}
 		const changed = paintCosmos(sheet, data, {
 			year,
 			pal,
@@ -253,15 +288,20 @@
 			layout,
 			scope: 'cosmos',
 			frame,
-			relief: terrain ? reliefPaint(field, kit.palette.light) : null,
+			relief: terrain || nature || giltPeaks ? reliefPaint(field, kit.palette.light, season) : null,
 			shade: 0.7,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples,
 			nature,
+			gold: giltPeaks,
 			mythic,
-			split: 1
+			split: 1,
+			season,
+			campsWalk
 		});
+		if (mod) paintModern(sheet, frame, mod, kit.palette.light);
 		const stampOn = (src: HTMLCanvasElement, pen: { x: number; y: number; w: number; h: number }) => {
 			const ctx = sheet.getContext('2d')!;
 			const k = sheet.width / frame.w;
@@ -271,7 +311,7 @@
 		};
 		if (stampSphere && dem) {
 			const pen = scopeFrame('sphere').frame;
-			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
+			const relief = terrain || nature || giltPeaks ? reliefWindow(data, dem, 'cosmos', pen, 320, layout) : null;
 			paintCosmos(sphereSheet, data, {
 				year,
 				pal,
@@ -280,22 +320,27 @@
 				layout,
 				scope: 'sphere',
 				frame: pen,
-				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
+				relief: relief ? reliefPaint(relief, kit.palette.light, season) : null,
 				shade: 0.7,
+			elevation: terrain,
 				rivers: false,
 				washes,
 				peoples,
 				nature,
+				gold: giltPeaks,
 				mythic: false,
-				split: 1
+				split: 1,
+				season,
+				campsWalk
 			});
+			if (mod) paintModern(sphereSheet, pen, mod, kit.palette.light);
 			/* a tilted Samhan sees past the Ecumene's frame: melt its edge into the wide paint, never a straight wall */
 			featherInset(sphereSheet, 0.08);
 			stampOn(sphereSheet, pen);
 		}
 		if (stampSamhan && dem) {
 			const pen = scopeFrame('samhan').frame;
-			const relief = terrain ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
+			const relief = terrain || nature || giltPeaks ? reliefWindow(data, dem, 'cosmos', pen, 640, layout) : null;
 			paintCosmos(penSheet, data, {
 				year,
 				pal,
@@ -304,15 +349,20 @@
 				layout,
 				scope: 'samhan',
 				frame: pen,
-				relief: relief ? reliefPaint(relief, kit.palette.light) : null,
+				relief: relief ? reliefPaint(relief, kit.palette.light, season) : null,
 				shade: 0.7,
+			elevation: terrain,
 				rivers,
 				washes,
 				peoples,
 				nature,
+				gold: giltPeaks,
 				mythic: false,
-				split: 1
+				split: 1,
+				season,
+				campsWalk
 			});
+			if (mod) paintModern(penSheet, pen, mod, kit.palette.light);
 			featherInset(penSheet, 0.05);
 			stampOn(penSheet, pen);
 		}
@@ -324,7 +374,8 @@
 			blend.set(0, { duration: 0 });
 			blend.set(1, { duration: 520 });
 		} else fading = false;
-		if (!changed && !stamp) return;
+		modernPainted = !!mod;
+		if (!changed && !stamp && !modernTurn) return;
 		const size = `${sheet.width}x${sheet.height}`;
 		const old = untrack(() => texture);
 		if (old && size === textureSize) old.needsUpdate = true;
@@ -421,23 +472,38 @@
 	 * they follow the borders as they settle.
 	 */
 	const rimYear = $derived(field?.inside ? 0 : settledYear(year));
+	/*
+	 * Each rim is read only when what it reads has changed (the paint's texture, the settled year, the
+	 * fish-eye, the box), and never while the year is scrubbed: then the walls keep their last colours
+	 * and catch up when the knob is let go. Letting go on a year whose borders did not move reads nothing.
+	 */
+	let rimRead: unknown[] = [];
+	const fresh = (was: unknown[], now: unknown[]) => now.length !== was.length || now.some((v, i) => v !== was[i]);
 	$effect(() => {
-		void texture;
-		void rimYear;
+		const now = [texture, rimYear, fish, field?.box, sheet.width];
 		setFishEye(fish);
+		if (scrub.active && rimBuf) return;
 		if (!sheet.width || !field) {
 			rimBuf = null;
+			rimRead = [];
 			return;
 		}
+		if (rimBuf && !fresh(rimRead, now)) return;
+		rimRead = now;
 		rimBuf = { ...shrunk(sheet), frame: field.box };
 	});
 	let panRim = $state.raw<{ w: number; h: number; data: Uint8ClampedArray; frame: { x: number; y: number; w: number; h: number } } | null>(null);
+	let panRead: unknown[] = [];
 	$effect(() => {
-		void pangaeaTex;
+		const now = [pangaeaTex, pangaea?.box, pangaeaSheet.width];
+		if (scrub.active && panRim) return;
 		if (!pangaeaSheet.width || !pangaea) {
 			panRim = null;
+			panRead = [];
 			return;
 		}
+		if (panRim && !fresh(panRead, now)) return;
+		panRead = now;
 		panRim = { ...shrunk(pangaeaSheet), frame: pangaea.box };
 	});
 	const colorOf = (buf: typeof rimBuf, x: number, y: number): [number, number, number] => {
@@ -518,6 +584,48 @@
 		groundMat.setNight(!kit.palette.light);
 		invalidate();
 	});
+	/** The land shelf: the sea floor and the water sink under the land by `shelf` (vertex attribute `shelf`, reliefMesh). */
+	const shelfU = { value: 0 };
+	$effect(() => {
+		groundMat.setShelf(shelf);
+		shelfU.value = shelf;
+		invalidate();
+	});
+	const shelved = (mat: MeshLambertMaterial) => {
+		mat.onBeforeCompile = (shader) => {
+			shader.uniforms.uShelf = shelfU;
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute float shelf;\nuniform float uShelf;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y -= (1.0 - shelf) * uShelf;');
+		};
+		mat.customProgramCacheKey = () => 'close-shelf-v1';
+	};
+	/**
+	 * The depth-only pass of the close relief (see its mesh): it follows the paint's shelf, and it leaves out
+	 * everything at or below the sea, so the water's surface (drawn after the opaque pass and depth-tested)
+	 * is never hidden by the sea floor the close mesh also covers. Without that cut the animated sea vanished
+	 * in the close view (Heewon, 2026-12-10: what happened to the animated water).
+	 */
+	const depthOnly = (mat: MeshBasicMaterial) => {
+		mat.onBeforeCompile = (shader) => {
+			shader.uniforms.uShelf = shelfU;
+			shader.uniforms.uSea = { value: 0 };
+			seaCut = shader.uniforms.uSea;
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute float shelf;\nuniform float uShelf;\nvarying float vLevel;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y -= (1.0 - shelf) * uShelf;\nvLevel = transformed.y;');
+			shader.fragmentShader = shader.fragmentShader
+				.replace('#include <common>', '#include <common>\nvarying float vLevel;\nuniform float uSea;')
+				.replace('void main() {', 'void main() {\n\tif (vLevel < uSea) discard;');
+		};
+		mat.customProgramCacheKey = () => 'close-depth-v1';
+	};
+	let seaCut: { value: number } | null = null;
+	$effect(() => {
+		const level = fitWidth * 0.0004;
+		if (seaCut) seaCut.value = level;
+		invalidate();
+	});
 	/** Open ocean below about 3 km; a wave is a small slice of the frame. */
 	$effect(() => {
 		sea.setScale(3000, fitWidth * 0.006);
@@ -572,6 +680,7 @@
 	let mixInsetTex = $state.raw<CanvasTexture | null>(null);
 	let insetFace = $state.raw<CanvasTexture | null>(null);
 	let insetSettled = Number.NaN;
+	let insetModern = false;
 	onDestroy(() => {
 		untrack(() => insetTex)?.dispose();
 		untrack(() => mixInsetTex)?.dispose();
@@ -580,7 +689,7 @@
 		setFishEye(fish);
 		if (!data || !inset || !field) return;
 		const settled = settledYear(year);
-		const handoff = Number.isFinite(insetSettled) && settled !== insetSettled && insetSheet.width > 0 && !kit.instant;
+		const handoff = Number.isFinite(insetSettled) && settled !== insetSettled && insetSheet.width > 0 && !kit.instant && !scrub.active;
 		if (handoff) blit(insetSheet, prevInset);
 		insetSettled = settled;
 		const frame = inset.box;
@@ -604,7 +713,14 @@
 		 */
 		const inside = frame.x >= pen.x && frame.y >= pen.y && frame.x + frame.w <= pen.x + pen.w && frame.y + frame.h <= pen.y + pen.h;
 		const outer = closeScope === 'samhan' && !inside ? 'sphere' : closeScope;
-		const relief = terrain ? reliefPaint(inset, kit.palette.light) : null;
+		const relief = terrain || nature || giltPeaks ? reliefPaint(inset, kit.palette.light, season) : null;
+		const insetMod = modern && modernAreas.length ? modernAreas : null;
+		const insetTurn = !!insetMod || insetModern;
+		if (insetTurn) {
+			forgetPaint(insetSheet);
+			forgetPaint(insetPen);
+		}
+		insetModern = !!insetMod;
 		const changed = paintCosmos(insetSheet, data, {
 			year,
 			pal,
@@ -615,14 +731,19 @@
 			frame,
 			relief,
 			shade: 0.7,
+			elevation: terrain,
 			rivers: rivers && outer === 'samhan',
 			washes,
 			peoples,
 			nature,
+			gold: giltPeaks,
 			mythic: outer === 'cosmos' && mythic,
-			styleK: outer === 'samhan' ? styleK : wideK
+			styleK: outer === 'samhan' ? styleK : wideK,
+			season,
+			campsWalk
 		});
-		if (!changed) return;
+		if (!changed && !insetTurn) return;
+		if (insetMod) paintModern(insetSheet, frame, insetMod, kit.palette.light);
 		if (outer !== closeScope) {
 			const x0 = Math.max(frame.x, pen.x);
 			const y0 = Math.max(frame.y, pen.y);
@@ -640,13 +761,18 @@
 					frame: win,
 					relief,
 					shade: 0.7,
+					elevation: terrain,
 					rivers,
 					washes,
 					peoples,
 					nature,
+					gold: giltPeaks,
 					mythic: false,
-					styleK
+					styleK,
+					season,
+					campsWalk
 				});
+				if (insetMod) paintModern(insetPen, win, insetMod, kit.palette.light);
 				featherInset(insetPen, 0.05);
 				const c = insetSheet.getContext('2d')!;
 				const k = insetSheet.width / frame.w;
@@ -897,7 +1023,7 @@
 			<T.Mesh geometry={ground.falls} material={falls.mat} renderOrder={1} />
 		{/if}
 		{#if ground.water && split > 0.35}
-			<T.Mesh geometry={ground.water} material={sea.mat} position.y={fitWidth * 0.0004} renderOrder={1} />
+			<T.Mesh geometry={ground.water} material={sea.mat} position.y={shelf > 0 ? -WATER_Y - shelf * 0.6 : fitWidth * 0.0004} renderOrder={1} />
 		{/if}
 		{#if field && !beginning}
 			<CosmosClouds
@@ -912,9 +1038,20 @@
 			<!-- The cosmos sheet paints Samhan as one colour and its relief sits in front of this grid. On Samhan the kingdom map is drawn over it. -->
 			<!-- The cosmos relief stands taller than this grid, so a depth test hides the sharp paint under the coarse sheet. Draw the paint on top. -->
 			<!-- Lit as the ground under it is: unlit, the close relief read flat from any tilt, the hills shaded only by the paint. -->
+			<!-- Depth only (Heewon, 2026-12-10: people seen through mountains): the close relief paints without a depth test, so its ridges were not in the depth buffer and whatever stood behind one showed through. This pass writes the ridges' depth and no colour, a hair back so things standing on the ground do not fight it. -->
+			{#if insetAlpha > 0.5}
+				<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={2}>
+					<T.MeshBasicMaterial oncreate={depthOnly} colorWrite={false} depthWrite depthTest polygonOffset polygonOffsetFactor={1.5} polygonOffsetUnits={1.5} side={DoubleSide} />
+				</T.Mesh>
+			{/if}
 			<T.Mesh geometry={insetGeo} position.y={fitWidth * 0.0006} renderOrder={3}>
+				<!-- the paint already holds the hillshade: a share of it glows on its own, so the light does not shade the hills twice -->
 				<T.MeshLambertMaterial
+					oncreate={shelved}
 					map={insetFace ?? insetTex}
+					emissiveMap={insetFace ?? insetTex}
+					emissive="#ffffff"
+					emissiveIntensity={0.42}
 					transparent
 					opacity={fade.current * insetAlpha * split}
 					alphaTest={0.04}

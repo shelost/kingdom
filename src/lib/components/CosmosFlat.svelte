@@ -48,10 +48,10 @@
 		showRiver
 	} from '$lib/mapLod';
 	import { MAP_TERRAIN, mapPalette } from '$lib/mapTerrain';
-	import { MAP_MARKERS, RIVERS, capitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
+	import { MAP_MARKERS, RIVERS, capitalIn, secondCapitalIn, mapLabel, standsIn, type Place, type PlaceKind } from '$lib/places';
 	import { pillLabel, stagePills } from '$lib/stage/placeStage';
 	import { siteFlag } from '$lib/stage/sites';
-	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type WorldDem } from '$lib/worldRelief';
+	import { loadWorldDem, reliefFor, reliefPaint, reliefWindow, type Season, type WorldDem } from '$lib/worldRelief';
 	import CosmosName from '$lib/components/diagrams/three/scenes/map/CosmosName.svelte';
 	import { openProfile } from '$lib/profiles.svelte';
 	import { byId } from '$lib/people';
@@ -81,6 +81,8 @@
 		washes = true,
 		peoples = true,
 		nature = true,
+		gold: giltPeaks = false,
+		season = 'summer',
 		mythic = true,
 		split = 1,
 		onwiki,
@@ -127,6 +129,10 @@
 		/** Cosmos sheets. */
 		peoples?: boolean;
 		nature?: boolean;
+		/** Gild the gods' summits (the Mythical layer on). */
+		gold?: boolean;
+		/** Natural's season: cover colours and snow. */
+		season?: Season;
 		mythic?: boolean;
 		/** 0 = HEK's Beginning (one circle), 1 = the split cosmos. Animated by the page. */
 		split?: number;
@@ -280,12 +286,14 @@
 			layout,
 			scope,
 			frame,
-			relief: terrain && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink) : null,
+			relief: (terrain || nature || giltPeaks) && dem ? reliefPaint(reliefFor(data, dem, scope, layout), ink, season) : null,
 			shade: 1,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples: scope === 'cosmos' ? peoples : true,
-			nature: scope === 'cosmos' ? nature : true,
+			nature,
+			gold: giltPeaks,
 			/** Myth fringe (five eastern lands, approach, path dots) is cosmos-only. */
 			mythic: scope === 'cosmos' ? mythic : false,
 			split
@@ -343,12 +351,14 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: terrain ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink) : null,
+			relief: terrain || nature || giltPeaks ? reliefPaint(reliefWindow(data, dem, 'samhan', frame, Math.min(1792, long), layout), ink, season) : null,
 			shade: 0.9,
+			elevation: terrain,
 			rivers,
 			washes,
 			peoples: true,
-			nature: true,
+			nature,
+			gold: giltPeaks,
 			mythic: false,
 			split
 		});
@@ -403,10 +413,13 @@
 			layout,
 			scope: 'samhan',
 			frame,
-			relief: terrain && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink) : null,
+			relief: (terrain || nature || giltPeaks) && dem ? reliefPaint(reliefFor(data, dem, 'samhan', layout), ink, season) : null,
 			shade: 1,
+			elevation: terrain,
 			rivers,
-			washes
+			washes,
+			nature,
+			gold: giltPeaks
 		});
 		if (changed) featherInset(closeup);
 	});
@@ -487,7 +500,7 @@
 			}
 		}
 		for (const { p, xy } of near.places) {
-			const cap = capitalIn(p.id, year);
+			const cap = capitalIn(p.id, year) || secondCapitalIn(p.id, year);
 			if (!showPlace(scope, span, cap)) continue;
 			const piled = pillsOn && pillIds.has(p.id);
 			const lord = near.hojok.some((h) => h.sites.includes(p.id));
@@ -810,6 +823,14 @@
 			{/if}
 		{/each}
 
+		<!-- China's dynasty of the year and Wa (later Japan), large in the characters of the records -->
+		{#each near.realms as r (r.key)}
+			{@const at = hostAt(...r.xy)}
+			{#if scope === 'samhan' && r.han && !r.minor && realmsOn && onScreen(at)}
+				<span class="at realm-han" lang="zh-Hant" style:left="{at[0]}px" style:top="{at[1]}px" style:--c={r.color} title="{r.label} · {r.korean}">{r.han}</span>
+			{/if}
+		{/each}
+
 		{#each near.hojok as h (h.id)}
 			{@const at = hostAt(...h.xy)}
 			{#if realmsOn && room.has(`hojok:${h.id}`)}
@@ -824,7 +845,7 @@
 			{#if tribesOn && onScreen(at)}
 				<button
 					type="button"
-					class="at tribe"
+					class={['at', 'tribe', { scripted: !!t.native }]}
 					style:left="{at[0]}px"
 					style:top="{at[1]}px"
 					title={ko ? t.epithet.ko : t.epithet.en}
@@ -833,8 +854,14 @@
 						if (byId.has(t.id)) openLabel(t.id);
 					}}
 				>
-					<span class="name">{ko ? t.ko : t.en}</span>
-					<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+					{#if t.native}
+						<!-- the people's name in the script of their heirs' tongue, top to bottom -->
+						<span class="script" lang={t.native.lang} title={t.native.latin}>{t.native.text}</span>
+					{/if}
+					<span class="words">
+						<span class="name">{ko ? t.ko : t.en}</span>
+						<span class="epi">{ko ? t.epithet.ko : t.epithet.en}</span>
+					</span>
 				</button>
 			{/if}
 		{/each}
@@ -878,7 +905,7 @@
 			{#if room.has(p.id)}
 				<button
 					type="button"
-					class={['place', { capital: capitalIn(p.id, year), on: hovered?.id === p.id }]}
+					class={['place', { capital: capitalIn(p.id, year), second: !capitalIn(p.id, year) && secondCapitalIn(p.id, year), on: hovered?.id === p.id }]}
 					style:left="{at[0]}px"
 					style:top="{at[1]}px"
 					title={name}
@@ -1141,6 +1168,25 @@
 		}
 	}
 
+	/* a realm's name in the records' own characters, set large over its land, above the realm's own name */
+	.realm-han {
+		transform: translate(-50%, -128%);
+		font-family: 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
+		font-size: 4.2em;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+		color: #fff6e2;
+		opacity: 0.94;
+		text-shadow: 0 0 0.16em var(--c, #b45309), 0 0 0.5em var(--c, #b45309), 0 2px 6px rgb(0 0 0 / 0.85);
+		pointer-events: none;
+		:global(html[data-theme='light']) & {
+			color: #1a140c;
+			text-shadow: 0 0 0.12em #fff, 0 0 0.4em #fff;
+		}
+	}
+
 	.tribe {
 		display: flex;
 		flex-direction: column;
@@ -1165,6 +1211,26 @@
 			letter-spacing: 0.02em;
 			opacity: 0.72;
 			text-transform: lowercase;
+		}
+		& .words {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.05em;
+		}
+		&.scripted {
+			flex-direction: row;
+			gap: 0.4em;
+			padding-left: 0.4em;
+		}
+		/* Mongolian and Manchu run top to bottom, columns left to right */
+		& .script {
+			writing-mode: vertical-lr;
+			font-family: 'Noto Sans Mongolian', 'Mongolian Baiti', serif;
+			font-size: 1.3em;
+			font-weight: 400;
+			line-height: 1;
+			letter-spacing: 0;
 		}
 		:global(html[data-theme='light']) & {
 			background: rgb(255 252 246 / 0.88);
@@ -1236,6 +1302,14 @@
 			& i {
 				background: var(--gold);
 				box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 2.5px var(--gold);
+			}
+		}
+		/* late Goguryeo's second capitals (Gungnae, Hanseong): the capital's ring, hollow */
+		&.second {
+			font-weight: 600;
+			& i {
+				background: var(--bg);
+				box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 2.5px var(--bg);
 			}
 		}
 		&:hover,

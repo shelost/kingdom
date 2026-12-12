@@ -87,7 +87,7 @@ class Figure {
 	}
 }
 
-export type Emblem = 'crow' | 'phoenix' | 'fish' | 'dragon' | 'horse' | 'lotus';
+export type Emblem = 'crow' | 'phoenix' | 'fish' | 'dragon' | 'horse' | 'lotus' | 'leaf';
 
 /**
  * The figure inside a ring, `R` being the ring's inner radius. All face the viewer's left with the
@@ -399,6 +399,13 @@ export function emblem(kind: Emblem, R: number, thick: number, mat: THREE.Materi
 			f.stroke(pts, [0.012, 0.02, 0.02, 0.012], 0.6, 0.5);
 		}
 		f.eye(-0.44, 0.5, eye, 0.035);
+	} else if (kind === 'leaf') {
+		// the three-leaf ring (삼엽문) of Silla and Gaya: three broad leaves spring from one stem on the band,
+		// the middle one standing up the ring, the outer two bent out along it, a bead where they meet
+		f.flame(0, -0.88, 0.42, 1.6, 0, 1.15);
+		f.flame(-0.1, -0.86, 0.34, 0.92, 0.95, 1.1);
+		f.flame(0.1, -0.86, 0.34, 0.92, -0.95, 1.1);
+		f.boss(0, -0.78, 0.13, 0.1, 0, 1.3);
 	} else {
 		// Baekje's lotus: a bud between four opening petals, and a curl of flame rising from it
 		for (const [x, turn, w, h] of [
@@ -737,6 +744,11 @@ export function threeRingSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, { name: 'crown-three-ring', emblem: 'three', metal: mats.giltBronze, grip: scaleSheath(mats, mats.silver), length: 0.88, ringR: 0.0245 });
 }
 
+/** The three-leaf ring sword (삼엽환두대도) of Silla and Gaya: three leaves in a plain gilt ring, black cord over gold. */
+export function threeLeafSword(mats: RelicMats): THREE.Group {
+	return ringSword(mats, { name: 'crown-three-leaf', emblem: 'leaf', ring: 'plain', metal: mats.giltBronze, grip: cordGrip(mats, '#141318', '#c89b3c'), length: 0.86, ringR: 0.028 });
+}
+
 /* ------------------------------------------------------------------ scabbards and colours */
 
 const LACQUERS = new WeakMap<RelicMats, Map<string, THREE.MeshPhysicalMaterial>>();
@@ -855,58 +867,9 @@ const horseSpec = (mats: RelicMats): RingSwordSpec => ({
 	ends: mats.gold,
 	wrap: { color: '#f6f3ec', sheen: '#ffffff' }
 });
-const seaDragonSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-dragon',
-	emblem: 'dragon',
-	ring: 'plain',
-	metal: mats.gold,
-	grip: cordGrip(mats, '#12203a', '#c89b3c'),
-	length: 0.9,
-	ringR: 0.03,
-	wrap: { color: '#1a6aa6', sheen: '#9fe0ff' },
-	fuller: mats.glassBlue
-});
-const tideSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-tide',
-	emblem: 'lotus',
-	ring: 'beaded',
-	metal: mats.giltBronze,
-	grip: cordGrip(mats, '#141318', '#c89b3c'),
-	wrap: { color: '#c9861c', sheen: '#ffe08a' },
-	fuller: mats.glassBlue
-});
-const postingSpec = (mats: RelicMats): RingSwordSpec => ({
-	name: 'sword-posting',
-	emblem: 'lotus',
-	ring: 'plain',
-	metal: mats.silver,
-	grip: cordGrip(mats, '#3a2a1c', '#8a7a5a'),
-	length: 0.84
-});
-
 /** Bidam's heavenly-horse sword (천마검): a rearing horse in a plain silver ring, a white grip wound in white silk. */
 export function heavenlyHorseSword(mats: RelicMats): THREE.Group {
 	return ringSword(mats, horseSpec(mats));
-}
-
-/** Munmu's sea-dragon sword (해룡검): a dragon in a plain ring, sea-blue silk, blue glass let into the fuller. */
-export function seaDragonSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, seaDragonSpec(mats));
-}
-
-/** Seongchung's tide-table ring (물때환두): a lotus in a beaded gilt-bronze ring, amber silk, a blue line in the fuller. */
-export function tideRingSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, tideSpec(mats));
-}
-
-/** Heungsu's posting ring (유배환두): the same lotus in a plain silver ring, a brown cord worn smooth, no silk. */
-export function postingRingSword(mats: RelicMats): THREE.Group {
-	return ringSword(mats, postingSpec(mats));
-}
-
-/** The lotus-ring sword of the Baekje court, as Baekje's officials wear it. */
-export function lotusSword(mats: RelicMats): THREE.Group {
-	return tideRingSword(mats);
 }
 
 /**
@@ -1115,7 +1078,8 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 	}
 	g.add(guard);
 
-	const LEN = 0.6;
+	// a long sword of state: 78 cm of blade, as long as the Tang jian beside it in the hall
+	const LEN = 0.78;
 	const Y0 = guardY + 0.03;
 	const blade = new THREE.Mesh(bladeGeo({ len: LEN, half: 0.017, thick: 0.0078, tip: 0.06, kind: 'diamond', taper: 0.86 }), mats.bluedSteel);
 	blade.position.y = Y0;
@@ -1212,8 +1176,8 @@ export function treasureSword(mats: RelicMats): THREE.Group {
 		inlay.polygonOffsetFactor = -2;
 		inlay.polygonOffsetUnits = -2;
 		inlay.side = THREE.FrontSide;
-		const face = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.44), inlay);
-		face.position.set(0, Y0 + 0.285, (i ? -1 : 1) * 0.0041);
+		const face = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.59), inlay);
+		face.position.set(0, Y0 + 0.365, (i ? -1 : 1) * 0.0041);
 		if (i) face.rotation.y = Math.PI;
 		g.add(face);
 	});
@@ -1271,16 +1235,24 @@ function chiljidoOutline(): Pt[] {
  * the front, 27 on the back. The original is a bare 74.9 cm with a tang and no fitting; the chronicle
  * gives it a short black lacquer hilt with a gold collar and cap.
  */
-export function sevenBranchedSword(mats: RelicMats): THREE.Group {
+export function sevenBranchedSword(mats: RelicMats, found = false): THREE.Group {
 	const g = new THREE.Group();
-	g.name = 'crown-chiljido';
+	g.name = found ? 'crown-chiljido-found' : 'crown-chiljido';
 	const THICK = 0.0054;
-	const iron = mats.greyIron.clone();
-	// satin, not mirror: a flat plate of pure metal shows only the dark of the room, so some of its light is its own
-	iron.color.set('#dfe3e7');
-	iron.metalness = 0.58;
-	iron.roughness = 0.38;
-	iron.normalScale.multiplyScalar(0.5);
+	const iron = (found ? mats.rustIron : mats.greyIron).clone();
+	if (found) {
+		// sixteen centuries in a shrine's store: black-brown rust, scaled and pitted, no edge left
+		iron.color.set('#3b2c24');
+		iron.metalness = 0.35;
+		iron.roughness = 0.94;
+		iron.normalScale.multiplyScalar(1.5);
+	} else {
+		// satin, not mirror: new-ground iron, grey with a soft light of its own so the flat plate is not a black mirror
+		iron.color.set('#b4bbc2');
+		iron.metalness = 0.7;
+		iron.roughness = 0.36;
+		iron.normalScale.multiplyScalar(0.5);
+	}
 	iron.userData.owned = true;
 
 	const geo = edgedPlate(poly(chiljidoOutline()), THICK, 0.0034, 6);
@@ -1321,7 +1293,12 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 		});
 		const wire = chased(mats.gold, r, 0);
 		wire.emissive = new THREE.Color('#7a5410');
-		wire.emissiveIntensity = 0.5;
+		wire.emissiveIntensity = found ? 0.12 : 0.5;
+		if (found) {
+			// most of the gold is still in its grooves, dulled, and lost where the rust has lifted
+			wire.color.set('#9a7a3a');
+			wire.roughness = 0.7;
+		}
 		wire.side = THREE.FrontSide;
 		wire.polygonOffset = true;
 		wire.polygonOffsetFactor = -2;
@@ -1332,6 +1309,19 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 		g.add(inlay);
 	});
 
+	if (found) {
+		// what survives has no fitting: a bare tang, rusted like the rest, with its one peg hole
+		const tang = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.085, THICK * 0.8), iron);
+		tang.position.y = -0.04;
+		tang.castShadow = true;
+		g.add(tang);
+		const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, THICK, 10), new THREE.MeshBasicMaterial({ color: '#0a0807' }));
+		peg.material.userData.owned = true;
+		peg.rotation.x = Math.PI / 2;
+		peg.position.y = -0.05;
+		g.add(peg);
+		return g;
+	}
 	// the chronicle's hilt: black lacquer, a gold collar at the blade and a gold cap
 	const SX = 1.25;
 	const SZ = 0.66;
@@ -1373,3 +1363,6 @@ export function sevenBranchedSword(mats: RelicMats): THREE.Group {
 	}
 	return g;
 }
+
+/** The Seven-Branched Sword as it survives at Isonokami: rusted dark, its gold dulled, a bare tang and no hilt. */
+export const sevenBranchedSwordFound = (mats: RelicMats): THREE.Group => sevenBranchedSword(mats, true);

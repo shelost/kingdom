@@ -24,6 +24,8 @@ The split is their politics, heard from an English ear:
 
 A person’s `voice` note overrides the kingdom default. Tang and Yamato mouths are not in this split.
 
+**Each people has a virtue and a tragic flaw** (Heewon, 2026-12-09; full note in `docs/brain/story/peoples-virtue-and-flaw.md`): Koreans fierce and stubborn, prone to extremism and solipsism; Chinese ancient and wise, prone to subservience to evil emperors and fanaticism; Japanese brave and disciplined, prone to violence and sadism. The flaw is the shadow of the virtue. Show it in what a crowd or court does under pressure, never as a slur, and let it surface as passing lines of gossip, boast or joke (one or two an episode, each with a speaker, a reason and a record anchor; the bank is in the note). The page never names a modern thing; the modern rhyme is for the reader to feel.
+
 **Blocks** (see `src/lib/story.ts`): `p` (`html` EN + `ko`), `dialogue` (`lines[]` Korean + `en[]` English, index-for-index; `person` id), `quote` (verbatim record), `day`, `flashback`, `diagram`/`table`. Cinema plays array order; only `kind: "flashback"` reads as memory.
 
 Every new `p` / `dialogue` is bilingual. Korean matches the speaker (존댓말 vs 반말) and should sound **said aloud**, not a calque of the English. If you rewrite English, rewrite Korean in the same pass. If the old English was an image `at` fragment, update that slot or the stack will detach.
@@ -86,7 +88,7 @@ GOOD (storyteller): “Ask anyone in Surabol about the Cloud King and they’ll 
 
 ## Short and memorable (the house standard)
 
-If the reader’s eyes glaze, the sentence failed. Most narration sentences are **under twelve words**. One idea per sentence. No stacked clauses, no semicolons chaining facts, no appositive strings (“X, the Y of Z, who…”). Wit comes from rhythm and the one surprising word, not from density.
+If the reader’s eyes glaze, the sentence failed. Short means **easy to follow**, not chopped: a sentence runs as long as the spoken thought, joined with “and”, “but”, “so”, the way Heewon writes (see `docs/brain/story/heewon-voice.md`). Never a run of fragments or clipped verdicts trying to sound smart. No stacked clauses, no semicolons chaining facts, no appositive strings (“X, the Y of Z, who…”). Wit comes from rhythm and the one surprising word, not from density.
 
 **Name budget.** A first-time reader meets **at most two proper nouns per sentence and three per paragraph**, and only names that matter to the scene. Replace the rest with what the reader can see or feel: “the river”, “the old capital”, “the emperor’s best general”, “the wall”. Never introduce a person, a place and an office in one breath. A name the reader will not meet again does not get said.
 
