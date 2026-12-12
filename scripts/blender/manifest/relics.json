@@ -388,5 +388,125 @@
     "invention": "The counts of strips, rivets and lamellae.",
     "preview": "scripts/blender/previews/relics/goguryeo-iron-helm.jpg",
     "kb": 612
+  },
+  {
+    "id": "tang-helm-white",
+    "title": "Tang general's helmet, white",
+    "glb": "/models/relics/tang-helm-white.glb",
+    "script": "scripts/blender/tang-helm.py --variant tang-helm-white",
+    "triangles": 39800,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: tangGeneralHelm",
+      "call": "tangGeneralHelm('white')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'tang-helm-white' (make: tangGeneralHelm('white'), mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As tang-helm: Tang tomb guardians and Dunhuang Heavenly Kings for the type; the developed phoenix-wing helmet (鳳翅盔) for the form.",
+    "reading": "The phoenix-wing helmet in the general's colour (white; worn by Qibi Heli, Pang Xiaotai).",
+    "invention": "The colour for each general is the chronicle's.",
+    "preview": "scripts/blender/previews/relics/tang-helm-white.jpg",
+    "kb": 1322
+  },
+  {
+    "id": "tang-helm-red",
+    "title": "Tang general's helmet, red",
+    "glb": "/models/relics/tang-helm-red.glb",
+    "script": "scripts/blender/tang-helm.py --variant tang-helm-red",
+    "triangles": 39800,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: tangGeneralHelm",
+      "call": "tangGeneralHelm('red')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'tang-helm-red' (make: tangGeneralHelm('red'), mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As tang-helm: Tang tomb guardians and Dunhuang Heavenly Kings for the type; the developed phoenix-wing helmet (鳳翅盔) for the form.",
+    "reading": "The phoenix-wing helmet in the general's colour (red; worn by Ashina She'er, Su Dingfang).",
+    "invention": "The colour for each general is the chronicle's.",
+    "preview": "scripts/blender/previews/relics/tang-helm-red.jpg",
+    "kb": 1270
+  },
+  {
+    "id": "tang-helm-blue",
+    "title": "Tang general's helmet, blue",
+    "glb": "/models/relics/tang-helm-blue.glb",
+    "script": "scripts/blender/tang-helm.py --variant tang-helm-blue",
+    "triangles": 39800,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: tangGeneralHelm",
+      "call": "tangGeneralHelm('blue')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'tang-helm-blue' (make: tangGeneralHelm('blue'), mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As tang-helm: Tang tomb guardians and Dunhuang Heavenly Kings for the type; the developed phoenix-wing helmet (鳳翅盔) for the form.",
+    "reading": "The phoenix-wing helmet in the general's colour (blue; worn by Li Shiji).",
+    "invention": "The colour for each general is the chronicle's.",
+    "preview": "scripts/blender/previews/relics/tang-helm-blue.jpg",
+    "kb": 1256
+  },
+  {
+    "id": "tang-helm-black",
+    "title": "Tang general's helmet, black",
+    "glb": "/models/relics/tang-helm-black.glb",
+    "script": "scripts/blender/tang-helm.py --variant tang-helm-black",
+    "triangles": 39800,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: tangGeneralHelm",
+      "call": "tangGeneralHelm('black')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'tang-helm-black' (make: tangGeneralHelm('black'), mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As tang-helm: Tang tomb guardians and Dunhuang Heavenly Kings for the type; the developed phoenix-wing helmet (鳳翅盔) for the form.",
+    "reading": "The phoenix-wing helmet in the general's colour (black; worn by Zhangsun Wuji, Liu Rengui).",
+    "invention": "The colour for each general is the chronicle's.",
+    "preview": "scripts/blender/previews/relics/tang-helm-black.jpg",
+    "kb": 1195
   }
 ]
