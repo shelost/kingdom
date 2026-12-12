@@ -201,6 +201,29 @@ def regrid(obs, job, n):
             hit = bvh.ray_cast(Vector((x0 + cell * i, y0 + cell * j, top)), Vector((0, 0, -1)))[0]
             if hit is not None:
                 pts[(i, j)] = bm.verts.new(hit)
+    # where the site's own ground ends before the fade does (a walled precinct, a small park), the grid would
+    # stop at a hard, stepped edge: fade the last few cells toward any point the ground does not reach
+    reach = {k: 0 for k in alpha if k not in pts and alpha[k] > 0}
+    for i in range(-1, nx + 2):
+        for j in (-1, ny + 1):
+            reach[(i, j)] = 0
+    for j in range(-1, ny + 2):
+        for i in (-1, nx + 1):
+            reach[(i, j)] = 0
+    front = list(reach)
+    for step in range(1, 5):
+        nxt = []
+        for (i, j) in front:
+            for k in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1), (i + 1, j + 1), (i - 1, j - 1), (i + 1, j - 1), (i - 1, j + 1)):
+                if k in pts and k not in reach:
+                    reach[k] = step
+                    nxt.append(k)
+        front = nxt
+    for k in pts:
+        d = reach.get(k)
+        if d is not None:
+            t = (d - 1) / 3.0
+            alpha[k] *= t * t * (3 - 2 * t)
     order = list(pts.keys())
     for j in range(ny):
         for i in range(nx):
