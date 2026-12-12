@@ -176,7 +176,7 @@ def wire(name, a, b, r=0.00028):
     bmesh.ops.recalc_face_normals(bm, faces=fs)
 
 
-def spangle(name, M, u, v, w, r=0.0038, drop=0.0015, rnd=None, seg=12, wire_=True, shape='round'):
+def spangle(name, M, u, v, w, r=0.0038, drop=0.0015, rnd=None, seg=10, wire_=True, shape='round'):
     """A gold spangle hung on a twist of wire from a plate's face at (u, v): the wire stands out of
     the face and the disc hangs under it, never quite flat."""
     rnd = rnd or random
@@ -225,12 +225,12 @@ def gogok(name, M, u, v, w, length=0.026, flip=False, rnd=None, turn=0.0, seg=8,
         px, py = math.cos(a) * R - ax0[0], math.sin(a) * R - ax0[1]
         # the head a ball, a slight waist, then a tail that stays plump and ends blunt
         head = math.sin(min(t / 0.3, 1.0) * math.pi / 2) ** 0.6
-        tail = 1 - max(0.0, (t - 0.28) / 0.72) ** 1.15 * 0.7
+        tail = 1 - max(0.0, (t - 0.3) / 0.7) ** 1.6 * 0.45
         rad = length * 0.235 * head * tail
         if i == 0:
             rad = length * 0.035
         if i == rings:
-            rad *= 0.35
+            rad *= 0.55
         nx, ny = math.cos(a), math.sin(a)
         loop = []
         for k in range(seg):
@@ -300,10 +300,20 @@ SILVER = (0.9, 0.89, 0.86)
 IRON = (0.3, 0.29, 0.28)
 
 
-def metal(M, name, base, rough, scale=120.0, vary=0.12, wear=None, wear_dist=0.002, grime=None, grime_amt=0.0):
-    """A metal: its colour clouded a little, lighter on worn edges, darker where dirt stays."""
+def metal(M, name, base, rough, scale=120.0, vary=0.12, wear=None, wear_dist=0.002, grime=None, grime_amt=0.0,
+          hammer=None, rough_var=None):
+    """A metal: its colour clouded a little, lighter on worn edges, darker where dirt stays.
+    hammer=(scale, strength): the shallow dents of sheet beaten out by hand, baked to a normal map
+    (finish pbr). rough_var=(lo, hi): roughness wandering between two values, baked likewise."""
     nt, b = make(M, name, rough, 1.0)
     c = coord(nt)
+    if hammer is not None:
+        hs, hk = hammer
+        dents = bkit.voronoi(nt, hs, c, 'SMOOTH_F1', 'Distance', 1.0) if hasattr(bkit, 'voronoi') else noise(nt, hs, 2, c)
+        bkit.bump(nt, b, dents, hk, 0.003)
+        bkit.bump(nt, b, noise(nt, hs * 3, 4, c, 0.5), hk * 0.4, 0.0012)
+    if rough_var is not None:
+        bkit.rough_map(nt, b, noise(nt, scale * 0.5, 4, c, 0.6), rough_var[0], rough_var[1])
     col = ramp(nt, noise(nt, scale, 6, c), [(0.3, tuple(x * (1 - vary) for x in base)), (0.7, base)])
     if grime is not None:
         g = ramp(nt, noise(nt, scale * 0.35, 8, c, 0.7), [(0.45, (0, 0, 0)), (0.75, (1, 1, 1))])
@@ -499,14 +509,63 @@ def gilt_bronze(M, name, rough=0.36, gilt=GILT, patina=(0.1, 0.07, 0.04), cavity
     return nt, b
 
 
-def quick_on_cpu(quick):
-    """Shape previews (--quick) render on the CPU, so they do not wait behind other sessions' GPU bakes."""
-    if not quick:
-        return
+def studio_world(top=1.6, horizon=0.35, floor=0.05, box=6.0):
+    """A photographer's studio for the previews: a dark floor, a bright sky overhead and one broad
+    softbox to the front left, so metal has light and dark to reflect and gold reads as gold.
+    Only the previews see it: the bake takes colour and occlusion, never the world."""
+    w = bkit.scene.world
+    nt = w.node_tree
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
+    sky = ramp(nt, sep.outputs['Z'], [(0.42, (floor, floor, floor)), (0.5, (horizon, horizon * 0.97, horizon * 0.92)), (0.85, (top, top, top))])
+    # the softbox: a patch of the sky toward -Y, -X, a little above the horizon
+    dirv = nt.nodes.new('ShaderNodeVectorMath')
+    dirv.operation = 'DOT_PRODUCT'
+    dirv.inputs[1].default_value = Vector((-0.55, -0.7, 0.45)).normalized()
+    nt.links.new(tc.outputs['Generated'], dirv.inputs[0])
+    soft = ramp(nt, dirv.outputs['Value'], [(0.86, (0, 0, 0)), (0.93, (box, box * 0.98, box * 0.94))])
+    add = nt.nodes.new('ShaderNodeMix')
+    add.data_type = 'RGBA'
+    add.blend_type = 'ADD'
+    add.inputs['Factor'].default_value = 1.0
+    ins = [q for q in add.inputs if q.type == 'RGBA']
+    link(nt, sky, ins[0])
+    link(nt, soft, ins[1])
+    bg = nt.nodes['Background']
+    nt.links.new([q for q in add.outputs if q.type == 'RGBA'][0], bg.inputs['Color'])
+
+
+def quick_on_cpu(quick=False):
+    """Previews render on the CPU (this Linux box has no GPU Cycles can use) and in the studio world."""
     orig = bkit.cycles
+    if getattr(orig, '_relic', False):
+        return
 
     def cpu(samples=64):
         orig(samples)
         bkit.scene.cycles.device = 'CPU'
+        studio_world()
+        # the preview's own sun is kept but dimmed by the caller's sun_energy
 
+    cpu._relic = True
     bkit.cycles = cpu
+
+
+def _pack_before_colorspace():
+    """bkit.finish sets 'Non-Color' on its freshly baked roughness and normal pictures; in Blender 5.3 that
+    throws away a generated picture's pixels (they come back flat). Packing first keeps them. Until bkit
+    (builder 1's) packs them itself, run a copy of finish with that one step added, so bkit stays untouched."""
+    import inspect
+    import textwrap
+    src = textwrap.dedent(inspect.getsource(bkit.finish))
+    fixed = src
+    for v in ('ot', 'nt_'):
+        fixed = fixed.replace(f"{v}.image.colorspace_settings.name = 'Non-Color'",
+                              f"{v}.image.pack()\n            {v}.image.colorspace_settings.name = 'Non-Color'")
+    if fixed == src or '.pack()' in src:
+        return
+    exec(compile(fixed, bkit.__file__, 'exec'), vars(bkit))
+
+
+_pack_before_colorspace()
