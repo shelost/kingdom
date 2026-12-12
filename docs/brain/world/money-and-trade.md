@@ -22,7 +22,7 @@ order: 31
    - RECORD: Goguryeo's spring-loan law of 194, the *jindae* (진대법) under King Gogukcheon. The state lends grain in spring and is repaid at harvest.
 4. **Foreign coin and weighed metal.**
    - Chinese bronze coins, the round coin with a square hole, came in with the Han commanderies: the *wuzhu* (오수전 五銖錢) and Wang Mang's coins. RECORD: they are dug at Nangnang, at Daho-ri (Changwon) and in Jeju.
-   - Liang dynasty *wuzhu* lay on the tablet of King Muryeong's tomb (525). RECORD: they paid the earth gods for the grave's ground, as its land-purchase tablet (매지권) says. The count of coins is to verify.
+   - Liang dynasty *wuzhu* lay on the tablet of King Muryeong's tomb (525). RECORD: they paid the earth gods for the grave's ground, as its land-purchase tablet (매지권) says. RECORD: about ninety iron coins (Liang's iron wuzhu, about 2.4 cm), rusted into one string on the stones; the stones are 41.5 × 35.2 × 5 cm.
    - The Tang *kaiyuan tongbao* (개원통보 開元通寶, from 621) reaches the peninsula in the chronicle's last decades. READING: rare, and held by envoys and merchants more than spent.
    - Gold and silver change hands by weight, as ingots, leaf and cut pieces, between the great and abroad. READING.
 
@@ -46,7 +46,10 @@ The six layers ([the six layers](six-layers.md)) put money among the forces movi
 
 ## Where it shows
 
-- The 3D pieces planned for it are listed in the living-world catalogue (`docs/living-world-catalogue.md`), under "Money and measures".
-- In the code (to come): a `currency` row in the relic hall, and wiki culture entries `ironmoney`, `clothmoney`, `wuzhu` and `eastmarket`.
+- The 3D pieces are listed in the living-world catalogue (`docs/living-world-catalogue.md`), under "Money and measures" and "Writing, office and learning". The Blender ones are in `static/models/props/`, logged in `scripts/blender/manifest/props-money.json`; each script's docstring marks what is RECORD, READING and INVENTION.
+- The relic hall (`/stage?site=crowns`, sort by category) has two rows for them: **Money and Measures** (iron ingots, wuzhu, the Muryeong tablet with its coins, hemp and ramie bolts, grain with *seok* and *du*, the pan balance, the kaiyuan string) and **Writing and the Office** (tags and tallies, a mokgan bundle, the many-footed inkstone with brush, ink stick and knife). `src/lib/stage/build/relicProps.ts` loads them.
+- No steelyard is dug from the period in Korea, so the weighing piece is a pan balance with Daho-ri's bronze ring weights; do not draw a steelyard in a Samhan market.
+- No kaiyuan tongbao is confirmed from a Korean site of the chronicle's years: show it with envoys and Tang hands, not in a Silla market.
+- Wiki culture entries: `ironmoney`, `clothmoney`, `wuzhu` and `mokgan`. `ironmoney` is the object; the older `byeonhaniron` ("Iron as money") is the record of Byeonhan's iron trade, and the two link. `eastmarket` is still to come.
 
 INVENTION, where we use it: the prices a scene names, the market's stalls and the people in it.
