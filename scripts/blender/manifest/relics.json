@@ -208,5 +208,65 @@
     "invention": "The chronicle's own: the three-legged crow in its sun on the plate over the brow, the colours.",
     "preview": "scripts/blender/previews/relics/gesomun-helm.jpg",
     "kb": 708
+  },
+  {
+    "id": "baekje-helm",
+    "title": "Baekje visored helmet (차양주), Gyebek's",
+    "glb": "/models/relics/baekje-helm.glb",
+    "script": "scripts/blender/baekje-helm.py",
+    "triangles": 23258,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: baekjeRoundHelm",
+      "call": "baekjeRoundHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'baekje-helm' (make: baekjeRoundHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Visored helmets (차양주; Japan's 眉庇付冑) from 5th-century tombs of the Baekje and Mahan south-west (the Gildu-ri Andong tomb, Goheung, with a Baekje gilt-bronze crown, helmet and armour) and of Gaya, as from the kofun of Japan: a bowl of bands and small plates riveted together, a cup at the crown, a broad flat visor round the front, a neck guard of several flaring bands of plate (see static/research/gaya-iron-helmet.jpg).",
+    "reading": "Baekje keeps this helmet into the 7th century in the chronicle; the visor's edge in openwork gilt bronze; the neck guard laced in red; three pheasant tail feathers in the cup (the code's). No great U-shaped crest: that is Japan's, and later.",
+    "invention": "The counts of plates and rivets; the openwork's pattern.",
+    "preview": "scripts/blender/previews/relics/baekje-helm.jpg",
+    "kb": 578
+  },
+  {
+    "id": "baekje-lacquer-helm",
+    "title": "Baekje lacquered visored helmet",
+    "glb": "/models/relics/baekje-lacquer-helm.glb",
+    "script": "scripts/blender/baekje-helm.py --variant baekje-lacquer-helm",
+    "triangles": 20922,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: baekjeLacquerHelm",
+      "call": "baekjeLacquerHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'baekje-lacquer-helm' (make: baekjeLacquerHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As baekje-helm for the shape; the lacquered hide armour of the Gongsanseong reservoir (Gongju), black and glossy, for the finish.",
+    "reading": "The visored helmet done in black lacquer, its neck guard laced in yellow, a gilt knob in the cup and gilt rims, to go with the Gongsanseong armour.",
+    "invention": "A placement, not a find: no lacquered helmet of this shape is recorded.",
+    "preview": "scripts/blender/previews/relics/baekje-lacquer-helm.jpg",
+    "kb": 408
   }
 ]
