@@ -136,9 +136,11 @@
 		tabindex={scriptUi.inScript ? 0 : -1}
 		aria-haspopup="dialog"
 		aria-controls="hud-settings"
+		aria-label="Settings"
 		onclick={openSettings}
 	>
-		Settings{#if showKo}<span class="hud-kicker-ko">설정</span>{/if}
+		<span class="wide">Settings{#if showKo}<span class="hud-kicker-ko">설정</span>{/if}</span>
+		<span class="narrow material-symbols-outlined" aria-hidden="true">tune</span>
 	</button>
 </div>
 
@@ -691,6 +693,17 @@
 			border-radius: var(--radius-pill);
 			background: var(--panel);
 			box-shadow: var(--shadow-soft);
+		}
+		/* The word gives way to its icon, so the episode pill has the middle of the bar. */
+		.settings-text {
+			display: inline-grid;
+			place-items: center;
+			min-width: 2.75rem;
+			padding: 0 0.7rem;
+			& .material-symbols-outlined {
+				font-size: 1.15rem;
+				font-variation-settings: 'wght' 500;
+			}
 		}
 	}
 </style>
