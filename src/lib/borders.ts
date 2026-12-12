@@ -2373,7 +2373,9 @@ const CHANGE_YEARS = [
 	...new Set([
 		...SITE_DEFS.flatMap((s) => s.h.map(([from]) => from)),
 		...SITE_DEFS.flatMap((s) => (s.groups ?? []).map(([from]) => from)),
-		404
+		404,
+		/* the Chinese frontier changes dynasty, so its name must settle on that year (the bar runs on past 943, where no border moves) */
+		...CHINA_ERAS.map(([from]) => from)
 	])
 ].sort(
 	(a, b) => a - b
