@@ -10,6 +10,8 @@ const HOST = 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev';
 export const GET: RequestHandler = async ({ params }) => {
 	const rel = params.path;
 	if (!rel || rel.includes('..')) return new Response('bad path', { status: 400 });
+	/* Covers only: this is not a door to the rest of the bucket. */
+	if (!/^posters\/alts\/[^/]+\/[^/]+\.(jpe?g|png|webp)$/i.test(rel)) return new Response('not a cover', { status: 404 });
 
 	const upstream = await fetch(`${HOST}/${rel}`);
 	if (upstream.ok && upstream.body) {
