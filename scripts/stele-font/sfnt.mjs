@@ -104,10 +104,10 @@ function cmapTable(codes) {
 
 /**
  * Build a TrueType font.
- * @param {{ glyphs: Map<number, number[][]>, names: Record<number,string> }} font
+ * @param {{ glyphs: Map<number, number[][]>, names: Record<number,string>, weight?: number, bold?: boolean }} font
  *   glyphs: code point -> contours (flat point arrays, font units, any winding: they are put right here).
  */
-export function buildTTF({ glyphs, names }) {
+export function buildTTF({ glyphs, names, weight = 400, bold = false }) {
 	const codes = [...glyphs.keys()].sort((a, b) => a - b);
 	// The page traces with the ink on the right in screen space; flipping y puts it on the left,
 	// so every contour is reversed to give TrueType's clockwise outer contours.
@@ -155,11 +155,11 @@ export function buildTTF({ glyphs, names }) {
 		u16(0), u16(0), u16(2), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0)
 	]);
 	const os2 = Buffer.concat([
-		u16(4), i16(UPM), u16(400), u16(5), u16(0),
+		u16(4), i16(UPM), u16(weight), u16(5), u16(0),
 		i16(650), i16(600), i16(0), i16(75), i16(650), i16(600), i16(0), i16(350),
 		i16(50), i16(300), i16(0), Buffer.alloc(10),
 		u32(0), u32(0), u32(1 << 27), u32(0), // ulUnicodeRange3 bit 59: CJK Unified Ideographs
-		Buffer.from('NONE'), u16(0x40 | 0x80),
+		Buffer.from('NONE'), u16((bold ? 0x20 : 0x40) | 0x80),
 		u16(Math.min(codes[0], 0xffff)), u16(Math.min(codes[codes.length - 1], 0xffff)),
 		i16(ASCENT), i16(DESCENT), i16(0), u16(Math.max(ASCENT, yMax)), u16(Math.max(-DESCENT, -yMin)),
 		u32((1 << 19) | (1 << 20)), u32(0), // code pages: Korean Wansung, Chinese Traditional
