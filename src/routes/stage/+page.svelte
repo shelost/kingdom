@@ -5,11 +5,10 @@
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import BattleMap from '$lib/components/BattleMap.svelte';
-	import StageAtlas from '$lib/components/stage/StageAtlas.svelte';
+	import StageIndex from '$lib/components/stage/StageIndex.svelte';
 	import PlacesHome from '$lib/components/stage/PlacesHome.svelte';
-	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, siteThumb, type StageSite, type StageSiteId } from '$lib/stage/sites';
+	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
-	import { storyImg } from '$lib/img';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
 	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryGroup, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
 	import { STAGE_LOOKS, type StageStyle } from '$lib/stage/post';
@@ -22,7 +21,6 @@
 
 	type StageCanvasComponent = typeof import('$lib/components/stage/StageCanvas.svelte').default;
 	type WikiPeekComponent = typeof import('$lib/components/WikiPeek.svelte').default;
-	type Shelf = (typeof SITE_SHELVES)[number]['id'];
 
 	/** The Nature switch carries every living layer of the world at once; the wind has a switch of its own. */
 	const NATURE: (keyof Layers)[] = ['nature', 'clouds', 'mist', 'birds', 'water'];
@@ -40,13 +38,6 @@
 	];
 
 	const HOUR_OF: Record<LightPreset, number> = { dawn: 6, day: 11, golden: 17, night: 21 };
-
-	/** One short word for how much of a site stands on record; the long note rides in the tooltip. */
-	const BASIS_SHORT: Record<StageSite['basis']['kind'], { en: string; ko: string }> = {
-		historical: { en: 'Record', ko: '기록' },
-		mixed: { en: 'Record + placed', ko: '기록 + 추정' },
-		fictional: { en: 'Invented', ko: '창작' }
-	};
 
 	const VIEW_ICON: Record<string, string> = {
 		board: 'landscape',
@@ -133,7 +124,17 @@
 	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group)).sort(
 		(a, b) => (a.id === 'museum' ? -1 : b.id === 'museum' ? 1 : (HALL_ORDER.indexOf(a.hall?.no ?? 'VI') + 1 || 9) - (HALL_ORDER.indexOf(b.hall?.no ?? 'VI') + 1 || 9))
 	);
-	const MUSEUM = STAGE_SITES.find((s) => s.id === 'museum');
+	/** Every row of every hall, for the search: a row is found by its name and opened with its pieces in view. */
+	const ROW_INDEX = $derived.by(() => {
+		const rows = new Map<string, { site: StageSiteId; id: string; en: string; ko: string; count: number }>();
+		for (const x of HALL_INDEX) {
+			const key = `${x.site}|${x.row.id}`;
+			const row = rows.get(key);
+			if (row) row.count += 1;
+			else rows.set(key, { site: x.site, id: x.row.id, en: x.row.en, ko: x.row.ko, count: 1 });
+		}
+		return [...rows.values()];
+	});
 
 	function viewIcon(id: string) {
 		// a figure's first camera is the figure, not a landscape
@@ -379,8 +380,13 @@
 
 	/** The floating site panel: slides in on desktop once the page is up; a closed sheet on phones so the scene keeps the first screen. */
 	let panelOpen = $state(false);
-	/** Which shelf the panel shows: grounds to stand on, or halls of things. Follows the open site. */
-	let shelf = $state<Shelf>('places');
+	/** What the panel shows: the index of the whole stage, or the open hall's rows and pieces. Follows the open site. */
+	let page = $state<'index' | 'hall'>('index');
+	/** The hall rows the visitor has unfolded, by hall, sort and row. */
+	let openRows = $state<string[]>([]);
+	/** A row named by the search (or tapped before its hall stands), brought into view once the hall is built. */
+	let linkedRow: { site: StageSiteId; row: string } | null = null;
+	let sideBody = $state<HTMLElement | null>(null);
 	/** The Places home is up: the map of model towns over the whole stage. */
 	let placesHome = $state(false);
 
@@ -442,12 +448,13 @@
 
 	/* ---------------------------------------------------------- the one search */
 
+	const HIT_GROUP_KO: Record<string, string> = { Sites: '장소·전시관', Rows: '전시 줄', 'In the halls': '다른 전시관', 'Battles here': '이곳의 전투', Cameras: '시점' };
 	type Hit = { key: string; group: string; icon: string; en: string; ko: string; sub?: string; go: () => void };
 	let q = $state('');
-	let searching = $state(false);
 	let hitAt = $state(0);
 	let searchEl = $state<HTMLInputElement | null>(null);
 
+	let ko = $derived(reading.lang === 'ko');
 	let current = $derived(STAGE_SITES.find((s) => s.id === site) ?? STAGE_SITES[0]);
 	let scenes = $derived(scenesFor(site));
 	let playing = $derived(scenes.find((s) => s.id === scene) ?? null);
@@ -540,17 +547,22 @@
 				.map((y) => y.x);
 		const out: Hit[] = [];
 		const here = gallery ? current.en : '';
-		for (const x of take(items, 6))
+		for (const x of take(items, 8))
 			out.push({ key: `i:${x.id}`, group: here, icon: 'center_focus_strong', en: x.en, ko: x.ko, sub: x.category.en, go: () => findItem(x) });
 		for (const s of take(STAGE_SITES.filter((s) => s.ready && s.id !== site), 6))
 			out.push({ key: `s:${s.id}`, group: 'Sites', icon: shelfOf(s) === 'halls' ? 'museum' : 'castle', en: s.en, ko: s.ko, sub: s.years, go: () => pick(s) });
-		for (const x of take(HALL_INDEX.filter((x) => x.site !== site || !gallery), 6)) {
+		for (const r of take(ROW_INDEX, 6)) {
+			const hall = STAGE_SITES.find((s) => s.id === r.site);
+			if (hall) out.push({ key: `r:${r.site}:${r.id}`, group: 'Rows', icon: 'view_agenda', en: r.en, ko: r.ko, sub: `${hall.hall?.en ?? hall.en} · ${r.count}`, go: () => openRow(hall, r.id) });
+		}
+		for (const x of take(HALL_INDEX.filter((x) => x.site !== site || !gallery), 12)) {
 			const hall = STAGE_SITES.find((s) => s.id === x.site);
-			if (hall) out.push({ key: `h:${x.id}`, group: 'In the halls', icon: 'museum', en: x.en, ko: x.ko, sub: hall.en, go: () => openIn(hall, x.id) });
+			if (hall) out.push({ key: `h:${x.site}:${x.id}`, group: 'In the halls', icon: 'museum', en: x.en, ko: x.ko, sub: `${hall.hall?.en ?? hall.en} · ${x.row.en}`, go: () => openIn(hall, x.id) });
 		}
 		for (const s of take(scenes, 4)) out.push({ key: `b:${s.id}`, group: 'Battles here', icon: 'swords', en: s.en, ko: s.ko, go: () => play(s) });
 		for (const v of take(
-			views.filter((v) => v.en),
+			// a hall's row cameras are already found as its rows
+			views.filter((v) => v.en && !out.some((h) => h.en === v.en)),
 			4
 		))
 			out.push({ key: `v:${v.id}`, group: 'Cameras', icon: viewIcon(v.id), en: v.en, ko: v.ko || '', go: () => pickView(v.id) });
@@ -566,8 +578,9 @@
 		if (!h) return;
 		h.go();
 		q = '';
-		searching = false;
 		searchEl?.blur();
+		// a phone's sheet gets out of the way of what was found
+		if (narrow) panelOpen = false;
 	}
 
 	function onSearchKey(e: KeyboardEvent) {
@@ -583,6 +596,7 @@
 			e.stopPropagation();
 			if (q) q = '';
 			else searchEl?.blur();
+			e.preventDefault();
 		}
 	}
 
@@ -691,6 +705,81 @@
 		return plan.rooms.map((r) => ({ ...r, list: r.ids.map((id) => byId.get(id)).filter((x): x is GalleryItem => !!x) }));
 	});
 
+	/** The open hall has pieces to list (the museum's court is only doors to the halls). */
+	let hallPaged = $derived(gallery && (items.length > 0 || !!HALL_COUNT[site]));
+	type HallRow = { key: string; en: string; ko: string; count: number; view: string | null; list: { id: string; en: string; ko: string; color: string }[] };
+	/** The rows of the open hall: as it stands once built (they follow the sort), else from the index while its walls rise. */
+	let hallRows = $derived.by((): HallRow[] => {
+		if (plan && items.length) {
+			// a long row the hall splits in two ("Helmets · 2") is one row in the list, flying to its first part
+			const rows: HallRow[] = [];
+			for (const r of guideRooms) {
+				const en = r.en.replace(/ · \d+$/, '');
+				const list = r.list.map((x) => ({ id: x.id, en: x.en, ko: x.ko, color: x.nation.color }));
+				const same = rows.find((x) => x.en === en);
+				if (same) {
+					same.count += r.count;
+					same.list.push(...list);
+				} else rows.push({ key: r.view, en, ko: r.ko.replace(/ · \d+$/, ''), count: r.count, view: r.view, list });
+			}
+			return rows;
+		}
+		const rows = new Map<string, HallRow & { at: number }>();
+		for (const x of HALL_INDEX) {
+			if (x.site !== site) continue;
+			let row = rows.get(x.row.id);
+			if (!row) rows.set(x.row.id, (row = { key: x.row.id, en: x.row.en, ko: x.row.ko, count: 0, view: null, list: [], at: x.row.at }));
+			row.count += 1;
+			row.list.push({ id: x.id, en: x.en, ko: x.ko, color: x.color });
+		}
+		return [...rows.values()].sort((a, b) => a.at - b.at);
+	});
+	const rowKey = (key: string) => `${site}|${plan && items.length ? sort : 'index'}|${key}`;
+	function rowOpen(r: HallRow) {
+		return openRows.includes(rowKey(r.key)) || (!!selected && r.list.some((x) => x.id === selected));
+	}
+	/** A row's head: unfold it and fly to it, or fold it away. */
+	function toggleRow(r: HallRow) {
+		const k = rowKey(r.key);
+		if (rowOpen(r)) {
+			openRows = openRows.filter((x) => x !== k);
+			if (selected && r.list.some((x) => x.id === selected)) choose(null);
+			return;
+		}
+		openRows = [...openRows, k];
+		if (r.view) pickView(r.view);
+		else linkedRow = { site, row: r.key };
+	}
+	/** A piece in the panel's list: brought forward now, or once its hall stands. */
+	function pickPiece(id: string) {
+		const x = items.find((i) => i.id === id);
+		if (x) findItem(x);
+		else linkedItem = id;
+	}
+	/** Open a hall at one of its rows (the category it names), its pieces in view. */
+	function openRow(hall: StageSite, row: string) {
+		linkedRow = { site: hall.id, row };
+		page = 'hall';
+		if (hall.id !== site) return pick(hall);
+		applyRow();
+	}
+	/** Fly to the row the search asked for, once the hall stands under the sort that names it. */
+	function applyRow() {
+		if (!linkedRow || linkedRow.site !== site || !plan || !items.length) return;
+		const want = linkedRow.row;
+		if (sort !== 'category' && offered.includes('category')) {
+			pickSort('category');
+			return;
+		}
+		linkedRow = null;
+		const room = plan.rooms.find((r) => r.ids.some((id) => items.find((x) => x.id === id)?.category.id === want));
+		if (!room) return;
+		choose(null);
+		openRows = [...openRows, rowKey(room.view)];
+		if (view === room.view) refocus += 1;
+		else view = room.view;
+	}
+
 	/** A new sort sets the picked piece down first: its row is about to move under it. */
 	function pickSort(id: GallerySort) {
 		if (id === sort) return;
@@ -702,6 +791,14 @@
 
 	function statusOf(item: GalleryItem) {
 		return STATUS_LEGEND.find((s) => s.id === item.status)?.en ?? item.status;
+	}
+
+	/** The search lives at the head of the panel: open it, and put the caret there. */
+	async function openSearch() {
+		if (!panelOpen) setPanel(true);
+		await tick();
+		searchEl?.focus({ preventScroll: true });
+		searchEl?.select();
 	}
 
 	function setPanel(open: boolean) {
@@ -718,8 +815,7 @@
 		// ⌘K or / goes to the search from anywhere on the stage
 		if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing(e.target))) {
 			e.preventDefault();
-			searchEl?.focus();
-			searchEl?.select();
+			void openSearch();
 			return;
 		}
 		if (e.key === 'Escape') {
@@ -792,22 +888,13 @@
 
 	function show(s: StageSite) {
 		site = s.id;
-		shelf = shelfOf(s);
+		page = s.flag === 'gallery' && s.id !== 'museum' ? 'hall' : 'index';
 		year = defaultYear(s);
 		view = 'board';
 		scene = null;
 		simMode = 'grounds';
 		hour = HOUR_OF[s.light ?? 'day'];
 		selected = null;
-	}
-
-	/** A shelf tab: the Halls shelf opens on the museum court when no hall is open yet. */
-	function pickShelf(id: (typeof SITE_SHELVES)[number]['id']) {
-		shelf = id;
-		if (id === 'halls' && shelfOf(current) !== 'halls' && MUSEUM) pick(MUSEUM);
-		// the Places tab, from a hall, comes home to the map
-		if (id === 'places' && shelfOf(current) !== 'places') placesHome = true;
-		if (id === 'halls') placesHome = false;
 	}
 
 	/** A door in the scene (a museum hall, a city on the map) opens its site. */
@@ -1011,6 +1098,7 @@
 						more = false;
 					}
 					if (playing) preferGroundCamera();
+					if (linkedRow) untrack(() => void tick().then(applyRow));
 				}}
 				onapi={(a) => (api = a)}
 				ongo={go}
@@ -1098,133 +1186,12 @@
 
 	<div class="bar top" bind:this={barEl} bind:clientHeight={barH}>
 		<div class="group">
-			<div class={['search', { open: searching && !!q.trim() }]}>
-				<label class="pill find" title="Search sites, halls, figures, relics and battles (/ or ⌘K)">
-					<span class="material-symbols-outlined" aria-hidden="true">search</span>
-					<input
-						bind:this={searchEl}
-						type="search"
-						placeholder={reading.lang === 'ko' ? '무대·전시·인물 찾기' : 'Search the stage'}
-						autocomplete="off"
-						spellcheck="false"
-						role="combobox"
-						aria-expanded={searching && hits.length > 0}
-						aria-controls="stage-hits"
-						aria-activedescendant={hits.length ? `hit-${hitAt}` : undefined}
-						aria-label="Search sites, halls, figures, relics and battles"
-						bind:value={q}
-						onfocus={() => (searching = true)}
-						onblur={() => setTimeout(() => (searching = false), 120)}
-						onkeydown={onSearchKey}
-					/>
-					{#if !q}<kbd aria-hidden="true">/</kbd>{/if}
-				</label>
-				{#if searching && q.trim()}
-					<div class="hits" id="stage-hits" role="listbox" aria-label="Results">
-						{#if hits.length}
-							{#each hits as h, i (h.key)}
-								{#if i === 0 || hits[i - 1].group !== h.group}
-									<p class="hits-group" role="presentation">{h.group || current.en}</p>
-								{/if}
-								<button
-									type="button"
-									id={`hit-${i}`}
-									role="option"
-									aria-selected={i === hitAt}
-									class={{ on: i === hitAt }}
-									onpointerdown={(e) => e.preventDefault()}
-									onpointerenter={() => (hitAt = i)}
-									onclick={() => runHit(h)}
-								>
-									<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>
-									<span class="name"><span class="ko">{h.ko}</span><span class="en">{h.en}</span></span>
-									{#if h.sub}<span class="sub">{h.sub}</span>{/if}
-								</button>
-							{/each}
-						{:else}
-							<p class="none">Nothing on the stage by that name.</p>
-						{/if}
-					</div>
-				{/if}
-			</div>
-
 			{#if current.eras.length > 1}
 				<div class="pill seg eras" role="group" aria-label="Era">
 					{#each current.eras as e (e.year)}
 						<button type="button" class={{ on: !playing && eraOf(current, year).year === e.year }} aria-pressed={!playing && eraOf(current, year).year === e.year} title={e.ko} onclick={() => pickEra(e.year)}>{e.en}</button>
 					{/each}
 				</div>
-			{/if}
-			{#if gallery}
-				<div class="pill seg sort" role="group" aria-label="How the hall stands">
-					{#each LAYOUTS as l (l.id)}
-						<button type="button" class={{ on: layout === l.id }} aria-pressed={layout === l.id} title={l.title} onclick={() => pickLayout(l.id)}>
-							<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>
-							<span class="lbl">{l.en}</span>
-						</button>
-					{/each}
-				</div>
-				<div class="pill seg sort" role="group" aria-label="Sort the exhibits">
-					{#each sorts as s (s.id)}
-						<button type="button" class={{ on: sort === s.id }} aria-pressed={sort === s.id} title={`By ${s.en.toLowerCase()} · ${s.ko}`} onclick={() => pickSort(s.id)}>
-							<span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span>
-							<span class="lbl">{s.en}</span>
-						</button>
-					{/each}
-				</div>
-				{#if sort === 'group' && hallGroups.length}
-					<div class="look" bind:this={groupsEl}>
-						<button
-							type="button"
-							class={['pill', 'pick', { live: pickedGroups.length > 0 }]}
-							aria-haspopup="listbox"
-							aria-expanded={openMenu === 'groups'}
-							onclick={() => toggleMenu('groups')}
-							title="Choose which groups stand · 볼 무리 고르기"
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
-							<span class="lbl">{pickedGroups.length === 0 ? 'All groups' : pickedGroups.length === 1 ? (hallGroups.find((g) => g.id === pickedGroups[0])?.en ?? '1 group') : `${pickedGroups.length} groups`}</span>
-							<span class="material-symbols-outlined chev" aria-hidden="true">expand_more</span>
-						</button>
-						{#if openMenu === 'groups'}
-							<div class="menu groups" role="listbox" aria-multiselectable="true" aria-label="Groups">
-								<button type="button" role="option" aria-selected={pickedGroups.length === 0} class={{ on: pickedGroups.length === 0 }} onclick={() => (choose(null), (pickedGroups = []))}>
-									<span class="material-symbols-outlined" aria-hidden="true">groups</span>
-									<span class="name">All groups<small>모든 무리 · 한 사람은 한 무리에만 선다</small></span>
-									{#if pickedGroups.length === 0}<span class="material-symbols-outlined tick" aria-hidden="true">check</span>{/if}
-								</button>
-								{#each hallGroups as g (g.id)}
-									{@const on = pickedGroups.includes(g.id)}
-									<button type="button" role="option" aria-selected={on} class={{ on }} onclick={() => toggleGroup(g.id)}>
-										<span class="material-symbols-outlined" aria-hidden="true">{on ? 'check_box' : 'check_box_outline_blank'}</span>
-										<span class="name">{g.en}<small>{g.ko} · {g.count}</small></span>
-									</button>
-								{/each}
-							</div>
-						{/if}
-					</div>
-				{/if}
-				{#if uniqueMark}
-					<div class="pill seg sort only" role="group" aria-label="Which exhibits stand">
-						<button type="button" class={{ on: !only }} aria-pressed={!only} title="Every exhibit · 전체" onclick={() => (only = false)}>
-							<span class="material-symbols-outlined" aria-hidden="true">apps</span>
-							<span class="lbl">All</span>
-						</button>
-						<button
-							type="button"
-							class={{ on: only }}
-							aria-pressed={only}
-							title={tiered ? 'Only the relics and the items that are one person’s own · 유물·소지품만' : `Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
-							onclick={() => {
-								only = true;
-								if (shown && !shown.unique) choose(null);
-							}}
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">{uniqueMark.en === 'Character' ? 'person' : 'diamond'}</span>
-							<span class="lbl">{tiered ? 'Relics & items' : `${uniqueMark.en}s`}</span>
-						</button>
-					</div>
-				{/if}
 			{/if}
 			{#if scenes.length}
 				<div class="look" bind:this={simEl}>
@@ -1333,17 +1300,12 @@
 					<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
 				</button>
 			{/if}
-			<button
-				type="button"
-				class={['pill', 'round', 'panel-toggle', { on: panelOpen }]}
-				aria-pressed={panelOpen}
-				aria-controls="stage-side"
-				onclick={() => setPanel(!panelOpen)}
-				aria-label={panelOpen ? 'Hide the sites' : 'Show the sites'}
-				title={panelOpen ? 'Hide the sites' : 'Sites and halls'}
-			>
-				<span class="material-symbols-outlined" aria-hidden="true">{narrow ? 'apps' : panelOpen ? 'right_panel_close' : 'right_panel_open'}</span>
-			</button>
+			{#if !panelOpen}
+				<button type="button" class="pill panel-toggle" aria-expanded="false" aria-controls="stage-side" onclick={openSearch} title="Every hall, place and piece (/ or ⌘K)">
+					<span class="material-symbols-outlined" aria-hidden="true">search</span>
+					<span class="lbl">{ko ? '찾기' : 'Find'}</span>
+				</button>
+			{/if}
 		</div>
 	</div>
 
@@ -1387,64 +1349,7 @@
 		</div>
 	{/if}
 
-	{#if showGrounds && gallery && plan && mapBox}
-		<section class={['guide', 'glass', { open: guideOpen }]} aria-label="Guide to the hall">
-			<header>
-				<button type="button" class="guide-toggle" aria-expanded={guideOpen} onclick={() => (guideOpen = !guideOpen)} title={guideOpen ? 'Fold the guide away' : 'Open the guide: a plan of the hall and every piece in it'}>
-					<span class="material-symbols-outlined" aria-hidden="true">map</span>
-					<span class="lbl">Guide</span>
-					<span class="n">{plan.items.length}</span>
-					<span class="material-symbols-outlined chev" aria-hidden="true">{guideOpen ? 'expand_more' : 'expand_less'}</span>
-				</button>
-				{#if guideOpen}
-					<div class="cams">
-						{#each views.filter((v) => v.id === 'board' || v.id === 'outside') as v (v.id)}
-							<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
-								<span class="material-symbols-outlined" aria-hidden="true">{v.id === 'outside' ? 'account_balance' : 'zoom_out_map'}</span>
-								<span class="lbl">{v.id === 'outside' ? 'Outside' : 'Whole hall'}</span>
-							</button>
-						{/each}
-					</div>
-				{/if}
-			</header>
-			{#if guideOpen}
-				<svg class="minimap" viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`} role="img" aria-label="Plan of the hall">
-					<rect class="floor" x={plan.bounds.x} y={plan.bounds.z} width={plan.bounds.w} height={plan.bounds.d} />
-					<line class="door" x1={-1.6} x2={1.6} y1={plan.bounds.z + plan.bounds.d} y2={plan.bounds.z + plan.bounds.d} />
-					{#each plan.rooms as r (r.view)}
-						<!-- svelte-ignore a11y_click_events_have_key_events -->
-						<rect class={['room', { on: view === r.view && !selected }]} x={r.x} y={r.z} width={r.w} height={r.d} role="button" tabindex="-1" onclick={() => pickView(r.view)}>
-							<title>{r.en} · {r.ko} ({r.count})</title>
-						</rect>
-					{/each}
-					{#each plan.items as it (it.id)}
-						<!-- svelte-ignore a11y_click_events_have_key_events -->
-						<circle class={['dot', { on: selected === it.id }]} cx={it.x} cy={it.z} r={selected === it.id ? 0.55 : 0.32} fill={it.color} role="button" tabindex="-1" onclick={() => choose(it.id)}>
-							<title>{items.find((x) => x.id === it.id)?.en ?? it.id}</title>
-						</circle>
-					{/each}
-				</svg>
-				<div class="guide-list">
-					{#each guideRooms as r (r.view)}
-						<button type="button" class={['room-head', { on: view === r.view && !selected }]} onclick={() => pickView(r.view)}>
-							<span>{reading.lang === 'ko' ? r.ko : r.en}</span><span class="n">{r.count}</span>
-						</button>
-						<ul>
-							{#each r.list as x (x.id)}
-								<li>
-									<button type="button" class={{ on: selected === x.id }} onclick={() => choose(x.id)} title={`${x.en} · ${x.ko}`}>
-										<i style:--c={x.nation.color} aria-hidden="true"></i>
-										<span class="ko">{x.ko}</span>
-										<span class="en">{x.en}</span>
-									</button>
-								</li>
-							{/each}
-						</ul>
-					{/each}
-				</div>
-			{/if}
-		</section>
-	{:else if showGrounds && views.length}
+	{#if showGrounds && !gallery && views.length}
 		<div class="bar bottom">
 			<div class="pill seg views" role="group" aria-label="Camera">
 				{#each views as v (v.id)}
@@ -1462,64 +1367,197 @@
 	<aside
 		id="stage-side"
 		class={['side', 'glass', { open: sideShown }]}
-		aria-label="Sites"
+		aria-label="Index of the stage"
 		aria-hidden={sideShown ? undefined : 'true'}
 		inert={!sideShown}
 		bind:clientWidth={sideW}
 		bind:clientHeight={sideH}
 	>
 		<header class="side-head">
-			<div class="shelves" role="tablist" aria-label="Shelf">
-				{#each SITE_SHELVES as sh (sh.id)}
-					<button type="button" role="tab" aria-selected={shelf === sh.id} class={{ on: shelf === sh.id }} onclick={() => pickShelf(sh.id)}>
-						<span class="material-symbols-outlined" aria-hidden="true">{sh.icon}</span>
-						{reading.lang === 'ko' ? sh.ko : sh.en}
+			<label class="find" title="Search every hall, place and piece (/ or ⌘K)">
+				<span class="material-symbols-outlined" aria-hidden="true">search</span>
+				<input
+					bind:this={searchEl}
+					type="search"
+					placeholder={ko ? '전시관·장소·유물 찾기' : 'Find a hall, place or piece'}
+					autocomplete="off"
+					spellcheck="false"
+					enterkeyhint="go"
+					role="combobox"
+					aria-expanded={!!q.trim() && hits.length > 0}
+					aria-controls="stage-hits"
+					aria-activedescendant={q.trim() && hits.length ? `hit-${hitAt}` : undefined}
+					aria-label="Search every hall, place and piece, in English or Korean"
+					bind:value={q}
+					onkeydown={onSearchKey}
+				/>
+				{#if q}
+					<button type="button" class="clear" onclick={() => ((q = ''), searchEl?.focus())} aria-label="Clear the search">
+						<span class="material-symbols-outlined" aria-hidden="true">cancel</span>
 					</button>
-				{/each}
-			</div>
-			<button type="button" class="x" onclick={() => setPanel(false)} aria-label="Hide the sites" title="Hide">
+				{:else if !narrow}
+					<kbd aria-hidden="true">/</kbd>
+				{/if}
+			</label>
+			<button type="button" class="x" onclick={() => setPanel(false)} aria-label="Hide the index" title="Hide">
 				<span class="material-symbols-outlined" aria-hidden="true">{narrow ? 'expand_more' : 'close'}</span>
 			</button>
 		</header>
 
-		<div class="side-body">
-			{#if shelf === 'places'}
-				<button type="button" class={['home-map', { on: placesHome }]} aria-pressed={placesHome} onclick={() => (placesHome = !placesHome)}>
-					<span class="material-symbols-outlined" aria-hidden="true">travel_explore</span>
-					<span>{reading.lang === 'ko' ? '지도로 들어가기' : 'The map of towns'}</span>
-					<span class="hint">{reading.lang === 'ko' ? '큰 마을 모형' : 'model towns, full screen'}</span>
+		{#if hallPaged && !q.trim()}
+			<div class="tabs" role="tablist" aria-label="Show">
+				<button type="button" role="tab" aria-selected={page === 'index'} class={{ on: page === 'index' }} onclick={() => (page = 'index')}>
+					{ko ? '전체' : 'Everything'}
 				</button>
-				<StageAtlas {site} year={mapYear} ko={reading.lang === 'ko'} groups={SHELF_OF_PLACES.groups} growable={false} onpick={pick} />
-			{:else}
-				<nav class="halls" aria-label="Halls">
-					{#each HALLS as h (h.id)}
-						{@const thumb = siteThumb(h)}
-						<button type="button" class={{ on: site === h.id, court: h.id === 'museum' }} aria-current={site === h.id ? 'true' : undefined} onclick={() => pick(h)}>
-							<span class="tile">
-								{#if thumb}<img {...storyImg(thumb, { kind: 'place', widths: [256, 384], sizes: '10rem' })} />{:else}<span class="material-symbols-outlined glyph" aria-hidden="true">museum</span>{/if}
-							</span>
-							<span class="placard">
-								<span class="no">{h.hall ? `제${HALL_ORDER.indexOf(h.hall.no) + 1}전시실 · Hall ${h.hall.no}` : '정문 · The court'}</span>
-								<span class="ko">{h.hall ? `${h.hall.ko}관` : h.ko}</span>
-								<span class="en">{h.hall?.en ?? h.en}</span>
-								<span class="count">{HALL_COUNT[h.id] ? `${HALL_COUNT[h.id]} pieces` : h.studio ? 'Figures that move' : h.id === 'museum' ? 'Five halls round a court' : ''}</span>
-							</span>
+				<button type="button" role="tab" aria-selected={page === 'hall'} class={{ on: page === 'hall' }} onclick={() => (page = 'hall')}>
+					{ko ? `${current.hall?.ko ?? current.ko}관` : `${current.hall?.en ?? current.en} hall`}
+				</button>
+			</div>
+		{/if}
+
+		<div class="side-body" bind:this={sideBody}>
+			{#if q.trim()}
+				<div class="hits" id="stage-hits" role="listbox" aria-label="Results">
+					{#each hits as h, i (h.key)}
+						{#if i === 0 || hits[i - 1].group !== h.group}
+							<p class="hits-group" role="presentation">{ko ? (HIT_GROUP_KO[h.group] ?? (current.hall ? `${current.hall.ko}관` : current.ko)) : h.group || current.en}</p>
+						{/if}
+						<button
+							type="button"
+							id={`hit-${i}`}
+							role="option"
+							aria-selected={i === hitAt}
+							class={{ on: i === hitAt }}
+							onpointerenter={() => (hitAt = i)}
+							onclick={() => runHit(h)}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>
+							<span class="name"><span class="ko">{h.ko}</span><span class="en">{h.en}</span></span>
+							{#if h.sub}<span class="sub">{h.sub}</span>{/if}
 						</button>
+					{:else}
+						<p class="none">{ko ? '그런 이름은 무대에 없습니다.' : 'Nothing on the stage by that name. Try the Korean or English name of a hall, place or piece.'}</p>
 					{/each}
-				</nav>
+				</div>
+			{:else if page === 'hall' && hallPaged}
+				<div class="hall">
+					<header class="hall-head">
+						<h1>{current.hall ? `${current.hall.ko}관` : current.ko}<span>{current.hall?.en ?? current.en}</span></h1>
+						<p class="meta">
+							{ko ? `${HALL_COUNT[site] ?? items.length}점` : `${HALL_COUNT[site] ?? items.length} pieces`}, {current.years}
+							<span class={['basis', current.basis.kind]} title={`${BASIS_LABEL[current.basis.kind].en}: ${current.basis.note}`}>{ko ? BASIS_LABEL[current.basis.kind].ko : BASIS_LABEL[current.basis.kind].en}</span>
+						</p>
+						{#if current.credit}<p class="credit" title={current.credit}>{current.credit}</p>{/if}
+						{#if views.some((v) => v.id === 'board' || v.id === 'outside')}
+							<div class="cams">
+								{#each views.filter((v) => v.id === 'board' || v.id === 'outside') as v (v.id)}
+									<button type="button" class={{ on: view === v.id && !selected }} onclick={() => pickView(v.id)} title={v.ko || v.en}>
+										<span class="material-symbols-outlined" aria-hidden="true">{v.id === 'outside' ? 'account_balance' : 'zoom_out_map'}</span>
+										{v.id === 'outside' ? (ko ? '바깥' : 'Outside') : ko ? '전시관 전체' : 'Whole hall'}
+									</button>
+								{/each}
+							</div>
+						{/if}
+					</header>
+
+					<div class="arrange" role="group" aria-label="Arrange the hall">
+						<label class="select" title="Arrange the pieces by…">
+							<span class="material-symbols-outlined" aria-hidden="true">{sorts.find((x) => x.id === sort)?.icon ?? 'sort'}</span>
+							<span class="sr">Arrange by</span>
+							<select value={sort} onchange={(e) => pickSort(e.currentTarget.value as GallerySort)}>
+								{#each sorts as so (so.id)}
+									<option value={so.id}>{ko ? so.ko : `By ${so.en.toLowerCase()}`}</option>
+								{/each}
+							</select>
+							<span class="material-symbols-outlined chev" aria-hidden="true">unfold_more</span>
+						</label>
+						<div class="seg2" role="group" aria-label="How the hall stands">
+							{#each LAYOUTS as l (l.id)}
+								<button type="button" class={{ on: layout === l.id }} aria-pressed={layout === l.id} title={l.title} aria-label={l.en} onclick={() => pickLayout(l.id)}>
+									<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>
+								</button>
+							{/each}
+						</div>
+					</div>
+					{#if uniqueMark}
+						<div class="seg2 wide" role="group" aria-label="Which pieces stand">
+							<button type="button" class={{ on: !only }} aria-pressed={!only} onclick={() => (only = false)}>{ko ? '전체' : 'All'}</button>
+							<button
+								type="button"
+								class={{ on: only }}
+								aria-pressed={only}
+								title={tiered ? 'Only the relics and the items that are one person’s own · 유물·소지품만' : `Only the ${uniqueMark.en.toLowerCase()}s · ${uniqueMark.ko}만`}
+								onclick={() => {
+									only = true;
+									if (shown && !shown.unique) choose(null);
+								}}>{tiered ? (ko ? '유물·소지품' : 'Relics and items') : ko ? uniqueMark.ko : `${uniqueMark.en}s`}</button
+							>
+						</div>
+					{/if}
+					{#if sort === 'group' && hallGroups.length}
+						<div class="chips" role="group" aria-label="Which groups stand">
+							<button type="button" aria-pressed={pickedGroups.length === 0} class={{ on: pickedGroups.length === 0 }} onclick={() => (choose(null), (pickedGroups = []))}>{ko ? '모든 무리' : 'All groups'}</button>
+							{#each hallGroups as g (g.id)}
+								{@const on = pickedGroups.includes(g.id)}
+								<button type="button" aria-pressed={on} class={{ on }} onclick={() => toggleGroup(g.id)} title={`${g.ko} · ${g.count}`}>{ko ? g.ko : g.en}</button>
+							{/each}
+						</div>
+					{/if}
+
+					{#if plan && mapBox && items.length}
+						<svg class="minimap" viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`} role="img" aria-label="Plan of the hall">
+							<rect class="floor" x={plan.bounds.x} y={plan.bounds.z} width={plan.bounds.w} height={plan.bounds.d} />
+							<line class="door" x1={-1.6} x2={1.6} y1={plan.bounds.z + plan.bounds.d} y2={plan.bounds.z + plan.bounds.d} />
+							{#each plan.rooms as r (r.view)}
+								<!-- svelte-ignore a11y_click_events_have_key_events -->
+								<rect class={['room', { on: view === r.view && !selected }]} x={r.x} y={r.z} width={r.w} height={r.d} role="button" tabindex="-1" onclick={() => pickView(r.view)}>
+									<title>{r.en} · {r.ko} ({r.count})</title>
+								</rect>
+							{/each}
+							{#each plan.items as it (it.id)}
+								<!-- svelte-ignore a11y_click_events_have_key_events -->
+								<circle class={['dot', { on: selected === it.id }]} cx={it.x} cy={it.z} r={selected === it.id ? 0.55 : 0.32} fill={it.color} role="button" tabindex="-1" onclick={() => choose(it.id)}>
+									<title>{items.find((x) => x.id === it.id)?.en ?? it.id}</title>
+								</circle>
+							{/each}
+						</svg>
+					{/if}
+
+					<ul class="hall-rows">
+						{#each hallRows as r (r.key)}
+							{@const open = rowOpen(r)}
+							<li>
+								<button type="button" class={['row-head', { on: !!r.view && view === r.view && !selected }]} aria-expanded={open} onclick={() => toggleRow(r)}>
+									<span class="material-symbols-outlined chev" aria-hidden="true">{open ? 'expand_more' : 'chevron_right'}</span>
+									<span class="row-name"><span class="ko">{r.ko}</span><span class="en">{r.en}</span></span>
+									{#if !open}
+										<span class="swatch" aria-hidden="true">
+											{#each r.list.slice(0, 8) as x (x.id)}<i style:--c={x.color}></i>{/each}
+										</span>
+									{/if}
+									<span class="n">{r.count}</span>
+								</button>
+								{#if open}
+									<ul class="pieces">
+										{#each r.list as x (x.id)}
+											<li>
+												<button type="button" class={{ on: selected === x.id }} aria-current={selected === x.id ? 'true' : undefined} onclick={() => pickPiece(x.id)} title={`${x.en} · ${x.ko}`}>
+													<i style:--c={x.color} aria-hidden="true"></i>
+													<span class="ko">{x.ko}</span>
+													<span class="en">{x.en}</span>
+												</button>
+											</li>
+										{/each}
+									</ul>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{:else}
+				<StageIndex {site} year={mapYear} {ko} halls={HALLS} counts={HALL_COUNT} mapOpen={placesHome} onpick={pick} onmap={() => (placesHome = !placesHome)} />
 			{/if}
 		</div>
-
-		<footer class="here">
-			<h1>{current.ko}<span>{current.en}</span></h1>
-			<p class="meta">
-				<span>{playing ? playing.en : current.years}</span>
-				<span class={['basis', current.basis.kind]} title={`${BASIS_LABEL[current.basis.kind].en}: ${current.basis.note}`}>
-					{reading.lang === 'ko' ? BASIS_SHORT[current.basis.kind].ko : BASIS_SHORT[current.basis.kind].en}
-				</span>
-			</p>
-			{#if current.credit}<p class="credit" title={current.credit}>{current.credit}</p>{/if}
-		</footer>
 	</aside>
 
 	<!-- ———————————————————————————— the exhibit card: floats up beside the piece ———————————————————————————— -->
@@ -1703,6 +1741,11 @@
 		&:active {
 			transform: scale(0.97);
 		}
+	}
+	/* the panel takes the right edge: the button steps left of it */
+	.side-open .explore-fab,
+	.carding .explore-fab {
+		right: calc(var(--side-w) + var(--gap) * 2 + 0.5rem);
 	}
 	.explore-pad {
 		position: absolute;
@@ -1899,6 +1942,12 @@
 		--glass-hover: color-mix(in srgb, var(--fg) 8%, transparent);
 		--glass-blur: blur(16px) saturate(1.35);
 		--spring: cubic-bezier(0.22, 1, 0.36, 1);
+		/* one type scale for everything that floats over the scene */
+		--t-title: 1.25rem;
+		--t-name: 0.92rem;
+		--t-piece: 0.86rem;
+		--t-ui: 0.8rem;
+		--t-meta: 0.7rem;
 		position: fixed;
 		inset: 0;
 		overflow: hidden;
@@ -1977,198 +2026,6 @@
 		-webkit-backdrop-filter: var(--glass-blur);
 		border: 1px solid var(--glass-line);
 		box-shadow: var(--shadow-float), 0 24px 60px -24px rgb(0 0 0 / 0.5);
-	}
-
-	/* ---------------------------------------------------------- the guide: minimap and list, folded into the corner */
-
-	.guide {
-		position: absolute;
-		left: var(--gap);
-		bottom: calc(var(--gap) + var(--tabbar-space, 0px));
-		z-index: 4;
-		display: flex;
-		flex-direction: column;
-		width: auto;
-		max-height: min(36rem, calc(100% - var(--top) - 9rem));
-		border-radius: 18px;
-		overflow: hidden;
-		transition: width 0.35s var(--spring);
-		&.open {
-			width: min(19rem, calc(100vw - var(--gap) * 2));
-		}
-		& header {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.3rem;
-			padding: 0.35rem;
-		}
-		& button {
-			font: inherit;
-			color: inherit;
-			background: transparent;
-			border: 0;
-			cursor: pointer;
-		}
-		& .guide-toggle {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.4rem;
-			padding: 0.4rem 0.6rem;
-			border-radius: 999px;
-			font-size: 0.82rem;
-			font-weight: 600;
-			&:hover {
-				background: var(--glass-hover);
-			}
-			& .n {
-				font-size: 0.68rem;
-				font-weight: 500;
-				color: var(--glass-dim);
-			}
-			& .material-symbols-outlined {
-				font-size: 1.05rem;
-			}
-			& .chev {
-				color: var(--glass-dim);
-			}
-		}
-		& .cams {
-			display: flex;
-			gap: 0.2rem;
-			margin-left: auto;
-			& button {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.25rem;
-				padding: 0.32rem 0.55rem;
-				border-radius: 999px;
-				font-size: 0.72rem;
-				color: var(--glass-dim);
-				&:hover {
-					background: var(--glass-hover);
-					color: var(--glass-ink);
-				}
-				&.on {
-					background: color-mix(in srgb, var(--gold) 18%, transparent);
-					color: var(--glass-ink);
-				}
-				& .material-symbols-outlined {
-					font-size: 0.95rem;
-				}
-			}
-		}
-	}
-
-	.minimap {
-		display: block;
-		flex: none;
-		width: calc(100% - 0.9rem);
-		max-height: 11rem;
-		margin: 0 0.45rem 0.4rem;
-		border-radius: 12px;
-		background: rgb(0 0 0 / 0.18);
-		& .floor {
-			fill: #c9c7c2;
-			stroke: #f4f1ea;
-			stroke-width: 0.5;
-		}
-		& .door {
-			stroke: var(--gold);
-			stroke-width: 0.7;
-		}
-		& .room {
-			fill: #9da0a5;
-			stroke: #6e7277;
-			stroke-width: 0.16;
-			cursor: pointer;
-			transition: fill 0.2s;
-			&:hover {
-				fill: #b3b6bb;
-			}
-			&.on {
-				fill: color-mix(in srgb, var(--gold) 45%, #b3b6bb);
-			}
-		}
-		& .dot {
-			stroke: rgb(0 0 0 / 0.55);
-			stroke-width: 0.08;
-			cursor: pointer;
-			&.on {
-				stroke: #fff;
-				stroke-width: 0.2;
-			}
-		}
-	}
-
-	.guide-list {
-		overflow: auto;
-		padding: 0 0.45rem 0.5rem;
-		overscroll-behavior: contain;
-		& .room-head {
-			position: sticky;
-			top: 0;
-			z-index: 1;
-			display: flex;
-			justify-content: space-between;
-			width: 100%;
-			margin-top: 0.3rem;
-			padding: 0.35rem 0.5rem;
-			border-radius: 8px;
-			background: var(--glass-strong);
-			font-size: 0.7rem;
-			font-weight: 650;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			color: var(--glass-dim);
-			&:hover,
-			&.on {
-				color: var(--glass-ink);
-			}
-			& .n {
-				font-weight: 500;
-			}
-		}
-		& ul {
-			list-style: none;
-			margin: 0;
-			padding: 0;
-		}
-		& li button {
-			display: grid;
-			grid-template-columns: auto auto 1fr;
-			align-items: baseline;
-			gap: 0.4rem;
-			width: 100%;
-			padding: 0.28rem 0.5rem;
-			border-radius: 8px;
-			text-align: left;
-			&:hover {
-				background: var(--glass-hover);
-			}
-			&.on {
-				background: color-mix(in srgb, var(--gold) 16%, transparent);
-			}
-			& i {
-				width: 0.5rem;
-				height: 0.5rem;
-				border-radius: 50%;
-				background: var(--c);
-				box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
-			}
-			& .ko {
-				font-family: var(--serif);
-				font-size: 0.84rem;
-				white-space: nowrap;
-			}
-			& .en {
-				overflow: hidden;
-				font-size: 0.7rem;
-				white-space: nowrap;
-				text-overflow: ellipsis;
-				color: var(--glass-dim);
-			}
-		}
 	}
 
 	/* ---------------------------------------------------------- the bars */
@@ -2292,6 +2149,18 @@
 		}
 	}
 
+	/* opens the index with the caret in its search */
+	.panel-toggle {
+		gap: 0.35rem;
+		padding: 0 0.95rem 0 0.75rem;
+		font-size: var(--t-ui);
+		font-weight: 620;
+		cursor: pointer;
+		&:hover {
+			background: var(--glass-strong);
+		}
+	}
+
 	.pill.round {
 		justify-content: center;
 		width: 2.3rem;
@@ -2323,142 +2192,6 @@
 			font-size: 0.78rem;
 			padding: 0 0.8rem;
 			min-height: 2.05rem;
-		}
-	}
-
-	/* ---------------------------------------------------------- the search */
-
-	.search {
-		position: relative;
-		pointer-events: auto;
-	}
-
-	.find {
-		gap: 0.4rem;
-		padding: 0 0.55rem 0 0.75rem;
-		color: var(--glass-dim);
-		cursor: text;
-		& .material-symbols-outlined {
-			font-size: 1.1rem;
-		}
-		& input {
-			width: 11.5rem;
-			min-width: 0;
-			border: 0;
-			outline: 0;
-			background: transparent;
-			color: var(--glass-ink);
-			font: inherit;
-			font-size: 0.8rem;
-			font-weight: 520;
-			transition: width 0.4s var(--spring);
-			&::placeholder {
-				color: var(--glass-dim);
-			}
-			&::-webkit-search-cancel-button {
-				display: none;
-			}
-			&:focus {
-				width: 15rem;
-			}
-		}
-		& kbd {
-			display: grid;
-			place-items: center;
-			min-width: 1.3rem;
-			height: 1.3rem;
-			border-radius: 5px;
-			border: 1px solid var(--glass-line);
-			font: inherit;
-			font-size: 0.68rem;
-			color: var(--glass-dim);
-		}
-		&:focus-within {
-			border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-			background: var(--glass-strong);
-		}
-	}
-
-	.hits {
-		position: absolute;
-		z-index: 40;
-		top: calc(100% + 0.45rem);
-		left: 0;
-		width: min(24rem, calc(100vw - 2rem));
-		max-height: min(62svh, 30rem);
-		overflow: auto;
-		overscroll-behavior: contain;
-		padding: 0.35rem;
-		border-radius: 16px;
-		border: 1px solid var(--glass-line);
-		background: var(--glass-strong);
-		backdrop-filter: var(--glass-blur);
-		-webkit-backdrop-filter: var(--glass-blur);
-		box-shadow: var(--shadow-float), 0 24px 60px -18px rgb(0 0 0 / 0.55);
-		transform-origin: top left;
-		animation: pop-in 0.28s var(--spring) both;
-		& .hits-group {
-			margin: 0.45rem 0.55rem 0.2rem;
-			font-size: 0.64rem;
-			font-weight: 650;
-			letter-spacing: 0.06em;
-			text-transform: uppercase;
-			color: var(--fg-faint);
-		}
-		& button {
-			display: flex;
-			align-items: center;
-			gap: 0.6rem;
-			width: 100%;
-			padding: 0.42rem 0.55rem;
-			border: 0;
-			border-radius: 10px;
-			background: transparent;
-			color: var(--glass-ink);
-			font: inherit;
-			text-align: left;
-			cursor: pointer;
-			& > .material-symbols-outlined {
-				color: var(--glass-dim);
-				font-size: 1.05rem;
-			}
-			&.on {
-				background: var(--glass-on);
-			}
-		}
-		& .name {
-			flex: 1;
-			min-width: 0;
-			display: flex;
-			align-items: baseline;
-			gap: 0.45rem;
-			overflow: hidden;
-			white-space: nowrap;
-			text-overflow: ellipsis;
-		}
-		& .ko {
-			font-family: var(--serif);
-			font-size: 0.92rem;
-		}
-		& .en {
-			font-size: 0.74rem;
-			color: var(--glass-dim);
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-		& .sub {
-			flex: none;
-			max-width: 8rem;
-			overflow: hidden;
-			white-space: nowrap;
-			text-overflow: ellipsis;
-			font-size: 0.66rem;
-			color: var(--fg-faint);
-		}
-		& .none {
-			margin: 0.6rem 0.7rem;
-			font-size: 0.8rem;
-			color: var(--glass-dim);
 		}
 	}
 
@@ -2588,18 +2321,6 @@
 	}
 
 	/* the groups of a hall of people: a long list, each name over its Korean and its count */
-	.menu.groups {
-		min-width: 17rem;
-		max-height: min(60svh, 26rem);
-		overflow: auto;
-		grid-auto-rows: max-content;
-		& .name {
-			display: grid;
-			gap: 0.05rem;
-			white-space: nowrap;
-		}
-	}
-
 	.menu.start {
 		right: auto;
 		left: 0;
@@ -2668,8 +2389,8 @@
 		right: var(--gap);
 		bottom: var(--foot);
 		width: var(--side-w);
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr) auto;
+		display: flex;
+		flex-direction: column;
 		border-radius: 20px;
 		overflow: hidden;
 		/* closed: off to the side and out of the tab order; only transform and opacity animate */
@@ -2689,44 +2410,74 @@
 	.side-head {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.6rem 0.6rem 0.45rem 0.7rem;
+		gap: 0.45rem;
+		padding: 0.6rem 0.6rem 0.5rem;
 	}
 
-	.shelves {
+	/* the one search, at the head of the index */
+	.find {
 		flex: 1;
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 2px;
-		padding: 3px;
-		border-radius: 999px;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		height: 2.35rem;
+		padding: 0 0.4rem 0 0.7rem;
+		border-radius: 12px;
 		background: color-mix(in srgb, var(--fg) 6%, transparent);
-		& button {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			gap: 0.35rem;
-			min-height: 1.95rem;
+		color: var(--glass-dim);
+		cursor: text;
+		transition: background 0.2s, box-shadow 0.2s;
+		& > .material-symbols-outlined {
+			font-size: 1.15rem;
+		}
+		& input {
+			flex: 1;
+			min-width: 0;
 			border: 0;
-			border-radius: 999px;
+			outline: 0;
 			background: transparent;
-			color: var(--glass-dim);
+			color: var(--glass-ink);
 			font: inherit;
-			font-size: 0.78rem;
-			font-weight: 600;
+			font-size: var(--t-ui);
+			font-weight: 520;
+			&::placeholder {
+				color: var(--glass-dim);
+			}
+			&::-webkit-search-cancel-button {
+				display: none;
+			}
+		}
+		& kbd {
+			display: grid;
+			place-items: center;
+			min-width: 1.35rem;
+			height: 1.35rem;
+			border-radius: 5px;
+			border: 1px solid var(--glass-line);
+			font: inherit;
+			font-size: var(--t-meta);
+			color: var(--glass-dim);
+		}
+		& .clear {
+			display: grid;
+			place-items: center;
+			width: 1.7rem;
+			height: 1.7rem;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: transparent;
+			color: var(--fg-faint);
 			cursor: pointer;
-			transition: background 0.25s, color 0.25s, box-shadow 0.25s;
 			& .material-symbols-outlined {
-				font-size: 1rem;
+				font-size: 1.05rem;
+				font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
 			}
-			&:hover {
-				color: var(--glass-ink);
-			}
-			&.on {
-				color: var(--glass-ink);
-				background: var(--panel);
-				box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
-			}
+		}
+		&:focus-within {
+			background: var(--panel);
+			box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold) 70%, transparent);
 		}
 	}
 
@@ -2751,192 +2502,535 @@
 		}
 	}
 
+	/* the whole stage, or the open hall */
+	.tabs {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+		margin: 0 0.6rem 0.45rem;
+		padding: 2px;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
+		& button {
+			min-width: 0;
+			min-height: 1.85rem;
+			overflow: hidden;
+			padding: 0 0.5rem;
+			border: 0;
+			border-radius: 8px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: var(--t-ui);
+			font-weight: 600;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			cursor: pointer;
+			transition: background 0.2s, color 0.2s;
+			&:hover {
+				color: var(--glass-ink);
+			}
+			&.on {
+				color: var(--glass-ink);
+				background: var(--panel);
+				box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+			}
+		}
+	}
+
 	.side-body {
+		flex: 1;
 		min-height: 0;
 		overflow: auto;
 		overscroll-behavior: contain;
 		scrollbar-width: thin;
-		padding: 0 0.7rem 0.5rem;
-		animation: fade-in 0.35s var(--spring) both;
+		padding: 0 0.5rem 0.75rem;
+		/* the list fades under the head instead of meeting a rule */
+		mask-image: linear-gradient(to bottom, transparent 0, #000 0.6rem);
 	}
 
-	.home-map {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-		width: 100%;
-		margin-bottom: 0.5rem;
-		padding: 0.5rem 0.7rem;
-		border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
-		border-radius: 12px;
-		background: color-mix(in srgb, var(--gold) 8%, transparent);
-		color: inherit;
-		font: inherit;
-		font-size: 0.85rem;
-		cursor: pointer;
-		& .hint {
-			margin-left: auto;
-			font-size: 0.68rem;
+	/* ---------------------------------------------------------- search results, in the panel */
+
+	.hits {
+		padding-top: 0.2rem;
+		& .hits-group {
+			margin: 0.65rem 0.45rem 0.2rem;
+			font-size: var(--t-meta);
+			font-weight: 640;
 			color: var(--glass-dim);
 		}
-		&.on,
-		&:hover {
-			background: color-mix(in srgb, var(--gold) 18%, transparent);
-		}
-	}
-
-	/* full-bleed cards, as the wiki's compressed tiles: the board fills the card, its museum placard on a shade at the foot */
-	.halls {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.55rem;
-		padding-top: 0.15rem;
 		& button {
-			position: relative;
-			display: block;
-			aspect-ratio: 3 / 4;
-			overflow: hidden;
-			padding: 0;
-			border: 1px solid var(--glass-line);
-			border-radius: 14px;
-			background: var(--panel-sunken);
-			color: #f4efe6;
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+			width: 100%;
+			min-height: 2.6rem;
+			padding: 0.35rem 0.5rem;
+			border: 0;
+			border-radius: 10px;
+			background: transparent;
+			color: var(--glass-ink);
 			font: inherit;
 			text-align: left;
 			cursor: pointer;
-			transition: border-color 0.25s, box-shadow 0.25s, transform 0.35s var(--spring);
-			&:hover {
-				transform: translateY(-2px);
+			& > .material-symbols-outlined {
+				color: var(--glass-dim);
+				font-size: 1.05rem;
 			}
 			&.on {
-				border-color: color-mix(in srgb, var(--gold) 80%, transparent);
-				box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent);
+				background: var(--glass-on);
 			}
 		}
-		/* the court spans the row: it is the way in to all the others */
-		& button.court {
-			grid-column: 1 / -1;
-			aspect-ratio: 16 / 8;
-		}
-		& .tile {
-			position: absolute;
-			inset: 0;
-			& img {
-				display: block;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				filter: saturate(0.9) brightness(0.92);
-				transition: filter 0.3s, transform 0.6s var(--spring);
-			}
-		}
-		& button:hover img,
-		& button.on img {
-			filter: none;
-			transform: scale(1.04);
-		}
-		& .glyph {
+		& .name {
+			flex: 1;
+			min-width: 0;
 			display: grid;
-			place-items: center;
-			height: 100%;
-			font-size: 2.6rem;
-			color: color-mix(in srgb, var(--gold) 70%, transparent);
-		}
-		/* the wall label, laid over the foot of the picture */
-		& .placard {
-			position: absolute;
-			inset: auto 0 0;
-			display: grid;
-			padding: 2.4rem 0.6rem 0.55rem;
-			background: linear-gradient(to top, rgb(8 8 10 / 0.92) 0%, rgb(8 8 10 / 0.62) 58%, transparent 100%);
-			pointer-events: none;
-		}
-		& .no {
-			font-size: 0.56rem;
-			letter-spacing: 0.12em;
-			text-transform: uppercase;
-			color: color-mix(in srgb, var(--gold) 85%, #fff);
 		}
 		& .ko {
+			overflow: hidden;
 			font-family: var(--serif);
-			font-size: 1.05rem;
+			font-size: var(--t-name);
 			font-weight: 600;
-			color: #fbf6ec;
-			text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+			white-space: nowrap;
+			text-overflow: ellipsis;
 		}
 		& .en {
-			font-family: var(--serif);
-			font-style: italic;
-			font-size: 0.74rem;
-			color: rgb(244 239 230 / 0.82);
+			overflow: hidden;
+			font-size: var(--t-meta);
+			color: var(--glass-dim);
+			white-space: nowrap;
+			text-overflow: ellipsis;
 		}
-		& .count {
-			margin-top: 0.15rem;
-			font-size: 0.64rem;
-			color: rgb(244 239 230 / 0.6);
+		& .sub {
+			flex: none;
+			max-width: 8.5rem;
+			overflow: hidden;
+			font-size: var(--t-meta);
+			text-align: right;
+			color: var(--fg-faint);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		& .none {
+			margin: 1rem 0.6rem;
+			font-size: var(--t-ui);
+			line-height: 1.5;
+			color: var(--glass-dim);
 		}
 	}
 
-	.here {
-		padding: 0.65rem 0.95rem 0.8rem;
-		border-top: 1px solid var(--glass-line);
+	/* ---------------------------------------------------------- the open hall: its rows and pieces */
+
+	.hall-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+		gap: 0 0.5rem;
+		padding: 0.3rem 0.4rem 0.6rem;
 		& h1 {
-			margin: 0;
 			display: flex;
-			align-items: baseline;
 			flex-wrap: wrap;
-			gap: 0 0.55rem;
+			align-items: baseline;
+			gap: 0 0.5rem;
+			margin: 0;
 			font-family: var(--serif);
-			font-size: 1.35rem;
+			font-size: var(--t-title);
 			font-weight: 600;
 			line-height: 1.15;
+			letter-spacing: -0.01em;
 			& span {
-				font-size: 0.82rem;
+				font-size: var(--t-ui);
 				font-weight: 500;
+				font-style: italic;
 				color: var(--glass-dim);
 			}
 		}
 		& .meta {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 0.5rem;
-			margin: 0.3rem 0 0;
-			font-size: 0.76rem;
+			grid-column: 1;
+			margin: 0.2rem 0 0;
+			font-size: var(--t-meta);
 			color: var(--glass-dim);
 		}
-		& .credit {
-			margin: 0.3rem 0 0;
-			font-size: 0.62rem;
-			color: var(--fg-faint);
-			display: -webkit-box;
-			-webkit-line-clamp: 2;
-			line-clamp: 2;
-			-webkit-box-orient: vertical;
-			overflow: hidden;
+		& .cams {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: 0.25rem;
+			& button {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.3rem;
+				min-height: 1.75rem;
+				padding: 0 0.6rem 0 0.45rem;
+				border: 1px solid var(--glass-line);
+				border-radius: 999px;
+				background: transparent;
+				color: var(--glass-dim);
+				font: inherit;
+				font-size: var(--t-meta);
+				font-weight: 600;
+				cursor: pointer;
+				&:hover {
+					color: var(--glass-ink);
+					background: var(--glass-hover);
+				}
+				&.on {
+					color: var(--glass-ink);
+					border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+					background: color-mix(in srgb, var(--gold) 14%, transparent);
+				}
+				& .material-symbols-outlined {
+					font-size: 0.95rem;
+				}
+			}
 		}
 	}
 
+	.hall-head .credit {
+		grid-column: 1 / -1;
+		margin: 0.35rem 0 0;
+		overflow: hidden;
+		font-size: 0.62rem;
+		line-height: 1.4;
+		color: var(--fg-faint);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+
+	/* how much stands on record: the reader learns history here */
 	.basis {
-		flex: none;
-		padding: 0.12rem 0.55rem;
-		border-radius: 999px;
+		display: inline-block;
+		margin-left: 0.3rem;
+		padding: 0.05rem 0.45rem;
 		border: 1px solid var(--glass-line);
-		font-size: 0.66rem;
+		border-radius: 999px;
+		font-size: 0.62rem;
 		font-weight: 650;
-		letter-spacing: 0.02em;
+		vertical-align: 0.05em;
 		cursor: help;
 		&.historical {
 			border-color: color-mix(in srgb, #8fb06a 60%, transparent);
-			color: color-mix(in srgb, #8fb06a 80%, var(--fg));
+			color: color-mix(in srgb, #6f9a48 85%, var(--fg));
 		}
 		&.mixed {
 			border-color: color-mix(in srgb, #d8b46a 60%, transparent);
-			color: color-mix(in srgb, #d8b46a 80%, var(--fg));
+			color: color-mix(in srgb, #b8903a 85%, var(--fg));
 		}
 		&.fictional {
 			border-color: color-mix(in srgb, #b28fcc 65%, transparent);
-			color: color-mix(in srgb, #b28fcc 85%, var(--fg));
+			color: color-mix(in srgb, #9a70b8 85%, var(--fg));
+		}
+	}
+
+	.arrange {
+		display: flex;
+		gap: 0.35rem;
+		margin: 0 0.4rem 0.35rem;
+	}
+
+	.select {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		height: 2rem;
+		border-radius: 9px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
+		color: var(--glass-ink);
+		& .material-symbols-outlined {
+			position: absolute;
+			left: 0.5rem;
+			font-size: 1rem;
+			color: var(--glass-dim);
+			pointer-events: none;
+			&.chev {
+				left: auto;
+				right: 0.4rem;
+			}
+		}
+		& select {
+			width: 100%;
+			height: 100%;
+			padding: 0 1.8rem 0 1.9rem;
+			border: 0;
+			border-radius: inherit;
+			appearance: none;
+			-webkit-appearance: none;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			font-size: var(--t-ui);
+			font-weight: 600;
+			cursor: pointer;
+			&:focus-visible {
+				outline: 2px solid color-mix(in srgb, var(--gold) 80%, var(--fg));
+				outline-offset: 1px;
+			}
+		}
+		& option {
+			color: initial;
+		}
+	}
+
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	/* a small segmented control: stairs or museum, all or the one-of-a-kind */
+	.seg2 {
+		display: flex;
+		gap: 2px;
+		padding: 2px;
+		border-radius: 9px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
+		& button {
+			flex: 1;
+			display: grid;
+			place-items: center;
+			min-width: 1.9rem;
+			min-height: 1.75rem;
+			padding: 0 0.55rem;
+			border: 0;
+			border-radius: 7px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: var(--t-ui);
+			font-weight: 600;
+			cursor: pointer;
+			&:hover {
+				color: var(--glass-ink);
+			}
+			&.on {
+				color: var(--glass-ink);
+				background: var(--panel);
+				box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+			}
+			& .material-symbols-outlined {
+				font-size: 1rem;
+			}
+		}
+		&.wide {
+			margin: 0 0.4rem 0.35rem;
+		}
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin: 0.1rem 0.4rem 0.45rem;
+		& button {
+			min-height: 1.6rem;
+			padding: 0 0.55rem;
+			border: 1px solid var(--glass-line);
+			border-radius: 999px;
+			background: transparent;
+			color: var(--glass-dim);
+			font: inherit;
+			font-size: var(--t-meta);
+			font-weight: 600;
+			cursor: pointer;
+			&.on {
+				color: var(--glass-ink);
+				border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+				background: color-mix(in srgb, var(--gold) 14%, transparent);
+			}
+		}
+	}
+
+	.minimap {
+		display: block;
+		width: calc(100% - 0.8rem);
+		max-height: 7.5rem;
+		margin: 0.2rem 0.4rem 0.4rem;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--fg) 7%, transparent);
+		& .floor {
+			fill: #c9c7c2;
+			stroke: #f4f1ea;
+			stroke-width: 0.5;
+		}
+		& .door {
+			stroke: var(--gold);
+			stroke-width: 0.7;
+		}
+		& .room {
+			fill: #9da0a5;
+			stroke: #6e7277;
+			stroke-width: 0.16;
+			cursor: pointer;
+			transition: fill 0.2s;
+			&:hover {
+				fill: #b3b6bb;
+			}
+			&.on {
+				fill: color-mix(in srgb, var(--gold) 45%, #b3b6bb);
+			}
+		}
+		& .dot {
+			stroke: rgb(0 0 0 / 0.55);
+			stroke-width: 0.08;
+			cursor: pointer;
+			&.on {
+				stroke: #fff;
+				stroke-width: 0.2;
+			}
+		}
+	}
+
+	.hall-rows,
+	.pieces {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hall-rows > li + li {
+		border-top: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
+	}
+
+	.row-head {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		width: 100%;
+		min-height: 2.6rem;
+		padding: 0.3rem 0.45rem 0.3rem 0.2rem;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: var(--glass-ink);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		&[aria-expanded='true'] {
+			background: var(--glass-strong);
+		}
+		&:hover {
+			background: var(--glass-hover);
+		}
+		&.on .row-name .ko {
+			color: color-mix(in srgb, var(--gold) 60%, var(--fg));
+		}
+		&:focus-visible {
+			outline: 2px solid color-mix(in srgb, var(--gold) 80%, var(--fg));
+			outline-offset: -2px;
+		}
+		& .chev {
+			flex: none;
+			font-size: 1.1rem;
+			color: var(--glass-dim);
+		}
+		& .row-name {
+			flex: 1;
+			min-width: 0;
+			display: grid;
+			& .ko {
+				overflow: hidden;
+				font-family: var(--serif);
+				font-size: var(--t-name);
+				font-weight: 600;
+				line-height: 1.25;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+			& .en {
+				overflow: hidden;
+				font-size: var(--t-meta);
+				color: var(--glass-dim);
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+		}
+		/* the nations in the row, one dot each, before it is opened */
+		& .swatch {
+			flex: none;
+			display: flex;
+			& i {
+				width: 0.45rem;
+				height: 0.45rem;
+				margin-left: -0.12rem;
+				border-radius: 50%;
+				background: var(--c);
+				box-shadow: 0 0 0 1.5px var(--panel);
+			}
+		}
+		& .n {
+			flex: none;
+			min-width: 1.4rem;
+			font-size: var(--t-meta);
+			font-variant-numeric: tabular-nums;
+			text-align: right;
+			color: var(--fg-faint);
+		}
+	}
+
+	.pieces {
+		padding: 0.1rem 0 0.4rem 1.5rem;
+		& button {
+			display: flex;
+			align-items: baseline;
+			gap: 0.45rem;
+			width: 100%;
+			min-height: 2rem;
+			padding: 0.3rem 0.5rem;
+			border: 0;
+			border-radius: 8px;
+			background: transparent;
+			color: var(--glass-ink);
+			font: inherit;
+			text-align: left;
+			cursor: pointer;
+			&:hover {
+				background: var(--glass-hover);
+			}
+			&.on {
+				background: color-mix(in srgb, var(--gold) 16%, transparent);
+			}
+			&:focus-visible {
+				outline: 2px solid color-mix(in srgb, var(--gold) 80%, var(--fg));
+				outline-offset: -2px;
+			}
+			& i {
+				flex: none;
+				align-self: center;
+				width: 0.45rem;
+				height: 0.45rem;
+				border-radius: 50%;
+				background: var(--c);
+				box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+			}
+			& .ko {
+				flex: none;
+				max-width: 60%;
+				overflow: hidden;
+				font-family: var(--serif);
+				font-size: var(--t-piece);
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+			& .en {
+				min-width: 0;
+				overflow: hidden;
+				font-size: var(--t-meta);
+				color: var(--glass-dim);
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
 		}
 	}
 
@@ -3268,9 +3362,7 @@
 		}
 		.card .sheet,
 		.card .more,
-		.hits,
-		.menu,
-		.side-body {
+		.menu {
 			animation: none;
 		}
 	}
@@ -3331,12 +3423,9 @@
 		.pill.round {
 			width: 2.5rem;
 		}
-		.find input,
-		.find input:focus {
-			width: 8.5rem;
-		}
-		.find kbd {
-			display: none;
+		/* 16px keeps a phone from zooming the page when the search takes the caret */
+		.find input {
+			font-size: 16px;
 		}
 		.hour input {
 			--h: 2.15rem;
@@ -3344,7 +3433,6 @@
 		}
 		/* icon-only toggles, sorts, looks and cameras */
 		.show .lbl,
-		.sort .lbl,
 		.pick .lbl,
 		.pick .chev,
 		.views .lbl {
@@ -3359,7 +3447,6 @@
 			border: 0;
 		}
 		.show button,
-		.sort button,
 		.views button {
 			position: relative;
 			padding: 0 0.55rem;
@@ -3389,15 +3476,17 @@
 			border-radius: 20px;
 		}
 		.side {
-			height: min(62svh, 34rem);
+			height: min(70svh, 38rem);
 			transform: translate3d(0, calc(100% + 2rem), 0);
 		}
 		.card {
 			max-height: 56svh;
 			transform: translate3d(0, calc(100% + 2rem), 0);
 		}
-		.halls {
-			grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+		.side-open .explore-fab,
+		.carding .explore-fab {
+			opacity: 0;
+			pointer-events: none;
 		}
 	}
 </style>

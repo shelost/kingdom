@@ -7,6 +7,8 @@ order: 3
 
 **CANON** (Heewon, 2026-12-06). Blood, ancestry and land run through the whole chronicle. People are named by whose blood they carry, kings count their ancestors back fifteen generations, and the land is something to be kept clean. Do not water these themes down. They are told at full strength, like the gods.
 
+See also: [뿌리, the rootless are incomplete](roots-ppuri.md) for what the lack of roots takes, and [불사이군](bulsa-igun.md) for the self that cannot be split.
+
 ## Where they already speak
 
 All in the Munmu episode (Silla–Tang War, 673):

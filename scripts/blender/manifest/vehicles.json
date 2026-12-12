@@ -34,8 +34,8 @@
     "title": "Baekje sea-going ship",
     "glb": "/models/vehicles/baekje-ship.glb",
     "script": "scripts/blender/baekje-ship.py",
-    "triangles": 50222,
-    "kb": 1481,
+    "triangles": 54142,
+    "kb": 1571,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('baekje', 'baekje', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -55,7 +55,7 @@
       ]
     },
     "record": "Baekje kept the sea lanes to the Southern Dynasties and Yamato for two centuries (Nihon Shoki). The phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri, 1993); the eight-petalled lotus roundels are those of Baekje roof-end tiles. No Baekje hull survives.",
-    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship. From the museum models (Heewon, 2026-12-12): the sides swept up high to the stern over a deck that climbs far less, dark oiled timber, sails of ochre-dyed woven mat with many battens.",
     "invention": "The canon's board and the hall's note: golden timber, a vermilion band of gilt lotus roundels, a red rail with gilt lotus-bud finials, the one-storey stern pavilion (red posts, green lintels, grey tile, gilt chimi, veranda, lotus lanterns), the gilt parasol over the envoys' dais, cream sails and a yellow foresail, yellow pennants and banners.",
     "preview": "scripts/blender/previews/vehicles/baekje-ship.jpg"
   },
@@ -120,12 +120,42 @@
     "preview": "scripts/blender/previews/vehicles/tang-ship.jpg"
   },
   {
+    "id": "goguryeo-ship",
+    "title": "Goguryeo warship",
+    "glb": "/models/vehicles/goguryeo-ship.glb",
+    "script": "scripts/blender/goguryeo-ship.py",
+    "triangles": 41174,
+    "kb": 1092,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('goguryeo', 'goguryeo', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-goguryeo', make: ship('goguryeo', 'goguryeo')), and every stage that moors or sails a 'goguryeo' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (25 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -20,
+        8.5,
+        25
+      ],
+      "target": [
+        0,
+        4,
+        0
+      ]
+    },
+    "record": "Goguryeo had a navy: Gwanggaeto's stele records a fleet sent against Baekje in 396. No Goguryeo hull survives.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams, flat raked transoms, a deep rudder. From the museum models (Heewon, 2026-12-12): the sides swept up high to the stern over a deck that climbs far less, dark oiled timber, sails of woven mat with many battens.",
+    "invention": "The canon's board: a black top strake under a red rail, round red and black shields along the waist, one storey of castle aft on a raised after deck (dark red posts, lattice, grey tile, gilt chimi), a drum, red banners and pennant, the brown of the mat sails.",
+    "preview": "scripts/blender/previews/vehicles/goguryeo-ship.jpg"
+  },
+  {
     "id": "silla-ship",
     "title": "Silla ship",
     "glb": "/models/vehicles/silla-ship.glb",
     "script": "scripts/blender/silla-ship.py",
-    "triangles": 25994,
-    "kb": 852,
+    "triangles": 29606,
+    "kb": 896,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('silla', 'silla', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -145,8 +175,8 @@
       ]
     },
     "record": "Silla's envoys and merchants sailed for Tang from Danghang-seong (Samguk Sagi); its grey stoneware went abroad by sea. No Silla hull survives.",
-    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
-    "invention": "The canon's board: a plain broad hull, one pale strake under a blue rail, a low board cabin under grey tile, two cream sails, bales and stoneware jars on the foredeck, a blue pennant and banner.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship. From the museum models (Heewon, 2026-12-12): the sides swept up high to the stern over a deck that climbs far less, dark oiled timber, sails of ochre-dyed woven mat with many battens.",
+    "invention": "The canon's board: a plain broad hull, one pale strake under a blue rail, a low board cabin under grey tile, bales and stoneware jars on the foredeck, a blue pennant and banner.",
     "preview": "scripts/blender/previews/vehicles/silla-ship.jpg"
   },
   {
@@ -154,8 +184,8 @@
     "title": "Heo Hwang-ok's Ayuta ship",
     "glb": "/models/vehicles/ayuta-ship.glb",
     "script": "scripts/blender/ayuta-ship.py",
-    "triangles": 27878,
-    "kb": 705,
+    "triangles": 43692,
+    "kb": 1073,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('ayuta', 'gaya', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -164,19 +194,19 @@
     "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
     "camera": {
       "both": [
-        -16,
-        6.5,
-        19
+        -17,
+        7,
+        20
       ],
       "target": [
         0,
-        3.2,
+        3.4,
         0
       ]
     },
-    "record": "Of the legend: Samguk Yusa, Garakguk-gi: the princess of Ayuta came to King Suro under a red sail with a red flag.",
-    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
-    "invention": "Everything else, after the canon's board and the hall's note: the red-lacquered hull, gold band and gilt lotus roundels, the cabin under red tile, the red silk canopy on gilt posts with lanterns, the crimson sail.",
+    "record": "Of the legend: Samguk Yusa, Garakguk-gi: the princess of Ayuta came to King Suro under a red sail with a red flag; Samguk Yusa 3: she brought a five-storey stone pagoda on the ship to still the waves. Of Indian ships: planks sewn with coir and no nails (the Periplus of the Erythraean Sea, 1st century); two masts (the ship coins of the Satavahana kings, 2nd century); high stem and stern, tall oblong sails, steering oars at the quarters (the ship of Ajanta cave 2, 5th-6th century).",
+    "reading": "Ayuta read as Ayodhya, so India. The hull double-ended and round-bilged, as the coins and the mural draw it; no Indian hull of her age has been dug up. Lime wash below the water, the later practice of the same coast.",
+    "invention": "The ornament, after the art of her age (Sanchi, Bharhut, Amaravati, Karle): the gilt makara at the stem and the scroll at the stern, vermilion sheer strakes with gilt lotus medallions and a painted eye, the stupa railing, the barrel-vaulted cabin with horseshoe gables on pot-and-bell pillars, the white parasol over the seat, the twin fish at the quarters. The model's deck is the code ship's own (boats.ts, kind 'ayuta'), so its crew stand on it; the round the hands walk is kept clear.",
     "preview": "scripts/blender/previews/vehicles/ayuta-ship.jpg"
   },
   {

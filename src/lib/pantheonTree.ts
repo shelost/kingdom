@@ -181,7 +181,7 @@ export function pantheonNodes(focus: PantheonFocus | null, step = 'courts'): Pan
 
 /** The note under the chart. */
 export function pantheonFoot(focus: PantheonFocus | null): { ko: string; en: string } {
-	if (focus === 'heaven') return { ko: '하늘', en: 'Heaven · the mandate line' };
+	if (focus === 'heaven') return { ko: '하늘', en: 'Sky · the mandate line' };
 	if (focus === 'tamla') return { ko: '탐라', en: 'Tamla · under the Life Realm' };
 	if (focus === 'underworld') return { ko: '저승', en: 'Death Realm' };
 	if (focus === 'living') return { ko: '이승', en: 'Life Realm' };
