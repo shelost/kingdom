@@ -2837,6 +2837,32 @@ export const PLACES: Record<string, Place> = {
 		],
 		aliases: ['Hwarang Yard', 'Hwarang yard', '화랑 연무장', '연무장', 'dueling grounds']
 	},
+	east_market: {
+		id: 'east_market',
+		// the ward, not the market: the names "East Market", 東市 and 동시(東市) belong to the wiki entry
+		// `eastmarket` (culture.ts), which carries the record, so prose links there and not here
+		name: 'East Market ward',
+		korean: '동시 방',
+		x: 391,
+		y: 628,
+		kind: 'building',
+		side: 'silla',
+		cityId: 'surabol',
+		offMap: true,
+		founded: 509,
+		avatar: '/pl_silla_mansion.png',
+		title: 'The market ward east of the palace',
+		blurb: 'The ward of the East Market, Surabol’s one great market in the chronicle’s years: a walled block of thatched rows where cloth, grain, salt, fish, stoneware, lacquer, iron and horse gear change hands by weight and measure. The annals give the market its year and its office; this ward, its place and everything in it are ours.',
+		arc: 'Shops open in the capital in 490 (Samguk Sagi). In 509 the East Market is set up; its office, the Dongsijeon, is in the book of offices a year earlier. That the market grew from those shops, on this ground, is a reading. In 631 Chilsuk dies here (Samguk Sagi). In 651 the city laughs here at a prince in a foreign robe (the chronicle’s).',
+		events: [
+			{ year: 490, label: 'Shops first open in the capital (Samguk Sagi).' },
+			{ year: 508, label: 'The Dongsijeon is set up (Samguk Sagi, book of offices).' },
+			{ year: 509, label: 'The East Market is set up (Samguk Sagi).' },
+			{ year: 631, label: 'Chilsuk is beheaded in the East Market (Samguk Sagi).' },
+			{ year: 651, label: 'The storyteller’s joke (the chronicle’s).' }
+		],
+		aliases: ['the East Market ward', 'market ward of Surabol']
+	},
 	hwarang_gate: {
 		id: 'hwarang_gate',
 		name: 'Hwarang Gate',

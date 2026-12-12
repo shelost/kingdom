@@ -94,7 +94,10 @@ const ARRIVE: Record<string, number> = {
 	donggung: 60,
 	imhae: 18,
 	'hwarang-yard': 40,
-	'ghost-bridge': 30
+	'ghost-bridge': 30,
+	'east-market': 41,
+	sisa: 15,
+	dongsijeon: 19
 };
 /** Past this the camera stops minding walls and starts to climb instead. */
 const FAR = 14;

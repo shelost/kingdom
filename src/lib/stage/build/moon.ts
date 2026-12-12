@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { placeGlb, groundGlb } from '../glbSwap';
+import { placeGlb, groundGlb, loadGlb } from '../glbSwap';
 import { WOLSEONG_PLAN } from '../data/wolseong-plan';
 import { buildPalace, type PlanItem } from '../../walk/palace';
 import { fieldOf, makeLand } from '../../walk/land';
@@ -55,11 +55,13 @@ import {
 	TEMPLE,
 	BUNHWANG,
 	YARD,
+	MARKET_CELL,
 	reserved,
 	makeMoonGround,
 	sunkUnder,
 	type MoonGround
 } from './moonGround';
+import { eastMarket } from './moonMarket';
 
 /**
  * Wolseong, the Moon Palace: one world for the stage and for the walk. The land is `moonGround`; the
@@ -75,6 +77,8 @@ const iljeong = (() => {
 })();
 
 const HWARANG_YEAR = 576;
+/** The baked ground (scripts/blender/wolseong-ground.py), in the stage's own metres. */
+const GROUND_GLB = '/models/scenes/wolseong-ground.glb';
 
 /** Materials some build of this site has given the rise to, so that a later build does not give it twice. */
 const risen = new WeakSet<THREE.Material>();
@@ -232,12 +236,22 @@ function city(g: MoonGround, town: Town, forest: Forest): void {
 		for (let j = -5; j < 6; j++) {
 			const bx = GRID.x0 + i * GRID.pitch + GRID.pitch / 2;
 			const bz = GRID.z0 + j * GRID.pitch + GRID.pitch / 2;
+			const market = i === MARKET_CELL.i && j === MARKET_CELL.j;
+			// the market's block is ordinary houses until the shops open in 490
+			if (market) {
+				town.setEra(undefined, 490);
+				forest.setEra(undefined, 490);
+			}
 			townBlock(town, g.height, rand, bx, bz, size, size, 0, (x, z) => cityAt(x, z) && !reserved(x, z, 10), {
 				density,
 				thatch: 1 - tileShare,
 				forest,
 				plot: [15, 38]
 			});
+			if (market) {
+				town.setEra();
+				forest.setEra();
+			}
 		}
 	}
 	// hamlets south of the river
@@ -998,7 +1012,7 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 		const groundExtras = groundCode.build(p);
 		root.add(groundExtras);
 		// the stage's own water stays (its material, and the walk's wading); the glb's dated banks, walls and islands go in by era
-		groundGlb(root, core, '/models/scenes/wolseong-ground.glb', { hides: [lid, isles, groundExtras], eras: [{ to: POND_YEAR }, { from: POND_YEAR }] });
+		groundGlb(root, core, GROUND_GLB, { hides: [lid, isles, groundExtras], eras: [{ to: POND_YEAR }, { from: POND_YEAR }] });
 	}
 	b.setEra(760);
 	woljeonggyo(b, labels);
@@ -1023,6 +1037,14 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 	b.setEra();
 	city(g, town, forest);
 	plant(g, forest);
+	// after the city and the trees: the market draws from the town's and the forest's own dice, and
+	// built last it leaves every other house's shade and every other tree's turn as they were
+	const market = eastMarket(b, g, p, town, forest, labels, root);
+	// the baked ground was made before the ward was levelled, so where it stands in for the code
+	// ground the market lays its own floor over it (see `marketFloor`)
+	void loadGlb(GROUND_GLB).then((scene) => {
+		market.floor.visible = scene !== null;
+	});
 
 	// the palace's own places, in the years they can be pointed at
 	for (const lm of walk.landmarks) labels.push({ id: LABEL_ID[lm.id] ?? lm.id, en: lm.en, ko: lm.ko, at: lm.at, status: lm.basis, note: lm.note.en, noteKo: lm.note.ko, era: lm.years });
@@ -1056,7 +1078,8 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 	const extra: View[] = [
 		{ id: 'radiance', en: 'Radiance Fortress', ko: '명활성', pos: [eye[0], g.height(eye[0], eye[1]) + 3, eye[1]], target: [fort.gate[0], fort.y + fort.ridge * 0.6, fort.gate[1]], fov: 42 },
 		{ id: 'ghost', en: 'Ghost Bridge', ko: '귀교', pos: [gx, g.height(gx, gz) + 3, gz], target: [gh.at[0] - ux * south * 20, 4.5, gh.at[1] - uz * south * 20], fov: 50, era: { from: 612 } },
-		{ id: 'hwarang', en: 'Hwarang yard', ko: '화랑 연무장', pos: [YARD.x + 70, yardY + 22, YARD.z + 80], target: [YARD.x, yardY + 2, YARD.z - 6], fov: 44, era: { from: HWARANG_YEAR } }
+		{ id: 'hwarang', en: 'Hwarang yard', ko: '화랑 연무장', pos: [YARD.x + 70, yardY + 22, YARD.z + 80], target: [YARD.x, yardY + 2, YARD.z - 6], fov: 44, era: { from: HWARANG_YEAR } },
+		...market.views
 	];
 
 	// the court and the gate guards are the palace's own people; the crowd here is the country round it
@@ -1098,6 +1121,7 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 		haze: '#cdd9de',
 		water: { color: '#7eae98', roughness: 0.18, metalness: 0.03, minSpan: 500 },
 		life: {
+			bands: market.bands,
 			kingdom: 'silla',
 			walk: spine(),
 			river: reach(river, 80, 40, 480),

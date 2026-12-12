@@ -30,7 +30,10 @@ order: 31
 
 - **Silla's capital.** RECORD, *Samguk Sagi*:
   - In 490 (Soji 12) markets are first opened in the capital, to trade goods from all quarters.
-  - In 509 (Jijeung 10) the East Market (동시 東市) is set up, with an office to oversee it, the Dongsijeon (동시전).
+  - In 509 (Jijeung 10) the East Market (동시 東市) is set up. Its office, the Dongsijeon (동시전), is entered a year earlier, under 508 (Jikgwanji).
+  - In 631 the rebel Chilsuk is beheaded in the East Market. RECORD.
+  - A bolt (필) is ten fathoms (심) until 665. RECORD.
+  - Where the market stood is not known. READING: the model sets it in the ward east of Wolseong at the end of the east-gate road (`src/lib/stage/build/moonMarket.ts`). INVENTION: its gates, sheds, awnings and drum.
   - The West and South Markets follow in 695, after the chronicle ends.
   - So in the chronicle's years Gyeongju has **one** great market, the East Market. Our Diagon Alley stands there.
 - **Post and roads.** RECORD, *Samguk Sagi*: in 487 Silla sets up post stations on the roads in four directions (사방우역 四方郵驛) and repairs the official roads. The same year it builds an ice house (505: the officials are ordered to store ice).
@@ -50,6 +53,6 @@ The six layers ([the six layers](six-layers.md)) put money among the forces movi
 - The relic hall (`/stage?site=crowns`, sort by category) has two rows for them: **Money and Measures** (iron ingots, wuzhu, the Muryeong tablet with its coins, hemp and ramie bolts, grain with *seok* and *du*, the pan balance, the kaiyuan string) and **Writing and the Office** (tags and tallies, a mokgan bundle, the many-footed inkstone with brush, ink stick and knife). `src/lib/stage/build/relicProps.ts` loads them.
 - No steelyard is dug from the period in Korea, so the weighing piece is a pan balance with Daho-ri's bronze ring weights; do not draw a steelyard in a Samhan market.
 - No kaiyuan tongbao is confirmed from a Korean site of the chronicle's years: show it with envoys and Tang hands, not in a Silla market.
-- Wiki culture entries: `ironmoney`, `clothmoney`, `wuzhu` and `mokgan`. `ironmoney` is the object; the older `byeonhaniron` ("Iron as money") is the record of Byeonhan's iron trade, and the two link. `eastmarket` is still to come.
+- Wiki culture entries: `ironmoney`, `clothmoney`, `wuzhu` and `mokgan`. `ironmoney` is the object; the older `byeonhaniron` ("Iron as money") is the record of Byeonhan's iron trade, and the two link. `eastmarket` is built (`src/lib/culture.ts`), with the place `east_market` and the market ward in the Wolseong scene (`src/lib/stage/build/moonMarket.ts`, wares in `marketGoods.ts`). Its stalls hang no steelyard and show no coin; the weighing is the office's pan balance.
 
 INVENTION, where we use it: the prices a scene names, the market's stalls and the people in it.
