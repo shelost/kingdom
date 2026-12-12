@@ -849,7 +849,7 @@ export const PEOPLE: Person[] = [
 		gender: 'm',
 		kingdom: 'joseon',
 		title: 'Creator · Lord of Heaven · King of Kings',
-		realm: { en: 'Heaven · above the Three Realms', ko: '하늘나라 · 삼계 위' },
+		realm: { en: 'Sky · above the Three Realms', ko: '하늘나라 · 삼계 위' },
 		tagline: 'Class S — the Creator. The Big Man Upstairs. In charge of the universe; the Three Realms answer beneath him.',
 		quote: 'Heaven rules by sending. Earth rules by staying.',
 		nature:
@@ -12349,7 +12349,7 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'other',
 		color: '#d8b24a',
 		title: 'The Father — first person of the Trinity',
-		realm: { en: 'Heaven', ko: '하늘' },
+		realm: { en: 'Sky', ko: '하늘' },
 		tagline: 'Class S — the Father. Not Hannim under another name; the Christian God Breaking hears.',
 		nature:
 			'The Father of the Christian Trinity. Hannim of the Samhan pantheon carries Christian overtones without forcing this Name. When Breaking’s mouths say God, this is who they mean — a late arrival on the peninsula, punished while the Confucian seal still holds.',
@@ -12380,7 +12380,7 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'other',
 		color: '#c4a868',
 		title: 'The Spirit — third person of the Trinity',
-		realm: { en: 'Heaven', ko: '하늘' },
+		realm: { en: 'Sky', ko: '하늘' },
 		tagline: 'Class S — the Spirit. The breath the Quaker waits on.',
 		nature:
 			'The Holy Spirit of the Christian Trinity. Equal with the Father and the Son. Seed’s man will wait on this voice at a desk with no pulpit — the Friends’ reading of the same Name.',
@@ -14598,7 +14598,7 @@ export const CONCEPTS: Person[] = [
 			'사계',
 			'네 세계',
 			'하늘나라 조정',
-			'Heaven court',
+			'Sky court',
 			'cosmology',
 			'worldview'
 		]
@@ -14790,7 +14790,7 @@ export const GROUPS: Person[] = [
 		hanja: '天神',
 		entity: 'group',
 		kingdom: 'other',
-		title: 'Heaven’s court, ranked',
+		title: 'The Sky’s court, ranked',
 		tagline: 'Hannim above. Three realms beneath him. The sun stops once.',
 		arc: 'A later hall hangs them the way Greece hung Olympus and the Slavs hung Perun: one picture, every office visible. Hannim sits above the Three Realms. Sobyul keeps the warm side, Daebyul the minutes of the dead, Hallakgungi the western flowers. Heaven–Earth King once held all three desks and retired. Under the living court, Haemosu drives the sun’s chariot and still carries the bow. The painting is the hierarchy. The gods would not sit for it.',
 		stills: [
@@ -14824,7 +14824,7 @@ export const GROUPS: Person[] = [
 		kingdom: 'other',
 		title: 'Class I — one court each of the Three Realms',
 		tagline: 'Hallakgungi, Daebyul, Sobyul — the three Class I gods who keep 서천꽃밭, 저승, and 이승.',
-		arc: 'Beneath Hannim’s heaven, three keepers split the world: Sobyul rules the living, Daebyul the dead, and Hallakgungi keeps the Western Flower Field between them. One court each of 삼계 — heaven’s ruler stays above, not among them.',
+		arc: 'Beneath Hannim’s sky, three keepers split the world: Sobyul rules the living, Daebyul the dead, and Hallakgungi keeps the Western Flower Field between them. One court each of 삼계 — the sky’s ruler stays above, not among them.',
 		aliases: ['Three Realm Gods', 'The Three Realm Gods', '삼계제신']
 	},
 	{

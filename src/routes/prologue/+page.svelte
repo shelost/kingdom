@@ -186,7 +186,7 @@
 		<p class="lede">
 			{ko
 				? '같은 이야기, 같은 문장을 다섯 가지 매체로 옮겼다. 하늘에서 내려온 사람, 첫 나라, 침략, 세 나라, 그리고 일곱 감정.'
-				: 'The same tale and the same sentences, staged in five mediums: the man heaven sent down, the first kingdom, the invasion, the three kingdoms, and the seven emotions.'}
+				: 'The same tale and the same sentences, staged in five mediums: the man the sky sent down, the first kingdom, the invasion, the three kingdoms, and the seven emotions.'}
 		</p>
 	</header>
 

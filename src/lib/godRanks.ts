@@ -22,7 +22,7 @@ export const GOD_DEPARTMENTS: Record<
 	GodDepartment,
 	{ en: string; ko: string; hanja: string; color: string; ink: string }
 > = {
-	hanul: { en: 'Heaven', ko: '하늘', hanja: '天', color: '#f6e7a6', ink: '#3a3216' },
+	hanul: { en: 'Sky', ko: '하늘', hanja: '天', color: '#f6e7a6', ink: '#3a3216' },
 	seochun: { en: 'Garden', ko: '서천', hanja: '苑', color: '#2f7d5b', ink: '#ffffff' },
 	isung: { en: 'Life Realm', ko: '이승', hanja: '生', color: '#b8372f', ink: '#ffffff' },
 	jeosung: { en: 'Death Realm', ko: '저승', hanja: '死', color: '#2c4f8f', ink: '#ffffff' }

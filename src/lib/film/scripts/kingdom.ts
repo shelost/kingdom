@@ -141,7 +141,7 @@ export const PAPER_KINGDOM: FilmScript = {
 			beats: [snd({ ...title('Back when tigers used to smoke...', '호랑이 담배 피우던 시절…', BLACK, 3.4), small: true }, 'bell', 'myth')]
 		},
 		{
-			label: 'Heaven',
+			label: 'Sky',
 			ko: '하늘',
 			enter: 'fade',
 			set: { kind: 'stage', site: 'skypalace', year: 600, hour: 17, look: 'inkcolor', people: false, shots: [{ view: 'highest', dolly: 0.12, orbit: 16, rise: 0.1 }] },
@@ -150,7 +150,7 @@ export const PAPER_KINGDOM: FilmScript = {
 				snd(card('', '', cam('skypalace', 'highest', 600, 17, { dolly: 0.14, orbit: 16, rise: 0.1, fov: 46 }, false), 3.6, [{ id: 'stars', amount: 1 }]), 'gong', 'myth'),
 				card('', '', cam('skypalace', 'isles', 600, 17, { dolly: 0.2, orbit: -16, fov: 50 }, false), 2.8, undefined, 'fly'),
 				// the drum is the mountain
-				snd(card('Heaven sent down a man to the earth.', '하늘이 사람 하나를 땅으로 내려보냈다.', { kind: 'descent' }, 10.5, [{ id: 'motes', amount: 0.35, color: '#ffe2a0' }], 'fade'), 'drum', 'fall', 8.75)
+				snd(card('The sky sent down a man to the earth.', '하늘이 사람 하나를 땅으로 내려보냈다.', { kind: 'descent' }, 10.5, [{ id: 'motes', amount: 0.35, color: '#ffe2a0' }], 'fade'), 'drum', 'fall', 8.75)
 			]
 		},
 		{
