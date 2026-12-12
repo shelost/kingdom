@@ -43,6 +43,9 @@ export type StageSiteId =
 	| 'kiln'
 	| 'yeok'
 	| 'farmstead'
+	| 'harbour'
+	| 'sodo'
+	| 'tamla'
 	| 'gongbang'
 	| 'hwarang';
 
@@ -391,6 +394,69 @@ export const STAGE_SITES: StageSite[] = [
 			'Invention: every size (the murals draw at the scale of rank, not of life), the plan of the yard, the wattle fence, the hooks, the counts of jars, the fields and the people at work.'
 		],
 		eras: [{ year: 357, en: '357 · the year of the Anak tomb', ko: '357 · 안악3호분의 해' }]
+	},
+	{
+		id: 'harbour',
+		ready: true,
+		flag: 'gaya',
+		group: 'kingdoms',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'The landing stage on plank footings, the revetment, the raised buildings in rows, the shell midden, the rampart and the ironworking are dug at Bonghwang-dong; every size, the plan and the tide are ours, and the Gaya ship is the Silla hull standing in.' },
+		en: 'The harbour of Golden Gaya',
+		ko: '금관가야의 항구',
+		place: 'Bonghwang-dong, Gimhae, on the old shore of Gimhae Bay',
+		years: 'The 5th century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30 (Byeonjin): “the country produces iron; Han, Ye and Wa all come to take it; in all their markets they buy with iron, as China uses coin, and they supply it to the two commanderies.”',
+			'Measured (Bonghwang-dong, some seventy seasons of digging): docking works, revetment stones along the old shore, raised buildings in rows, a rampart about 1.5 km round, ironworking, and the Hoehyeon-ri shell midden, 130 by 30 m and 6–7 m high. The landing stage dug in 2002 set its posts on wooden planks as footings.',
+			'Measured and read: a hull plank of camphor and a fitting of Japanese cedar, read as from a ship built in Japan (Lee and Kim 2015). Gaya stoneware is found across Japan, and Wa pottery at Bonghwang-dong.',
+			'Reading: the bay came up to the foot of the hill; flat-bottomed hulls took the ground on the mud at low water and floated off on the flood.',
+			'Invention: the stage’s 36 m and its posts every 2 m, the bank’s height, the five stores and their size, the cargo’s arrangement, the steelyard, the ships’ places, the tide. The modern reconstruction on the site is not followed.'
+		],
+		eras: [{ year: 450, en: '450 · Golden Gaya trading with Wa', ko: '450 · 왜와 교역하는 금관가야' }]
+	},
+	{
+		id: 'sodo',
+		ready: true,
+		flag: 'baekje',
+		group: 'kingdoms',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'The great tree with bells and a drum, the refuge, the Heaven Lord and the mound houses are in the Records of the Three Kingdoms; the rings of ditches follow Iksan Yeongdeung-dong as Lee Jong-cheol reads it; the bronzes and the instrument are dug; the sizes and the plan are ours.' },
+		en: 'A Mahan sodo',
+		ko: '마한의 소도',
+		place: 'The plain near Iksan, after the Yeongdeung-dong rings',
+		years: 'The 3rd century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30 (Han): “Each country has a separate town, called a sodo. They set up a great tree, hang bells and a drum on it, and serve the spirits. All who flee into it are not returned.” In each capital one person, the Heaven Lord (天君), presides over the offerings to the god of Heaven.',
+			'Record, the same chapter: they live in thatched earth houses “shaped like grave mounds, with the door at the top”, and value beads, not gold or silver.',
+			'Measured: an eight-bell rattle 14.3 cm across and a pole-top bell 14.9 cm (Yesan Deoksan); a rattle 12.3 cm and a fine-line mirror 14.6 cm (Hwasun Daegok-ri); a ten-string instrument 77.2 × 28.2 cm, a willow drum, bells, lacquered vessels and wooden birds in the Gwangju Sinchang-dong wetland (1st c. BCE).',
+			'Reading: the rings of ditches round a pit where a great tree stood at Iksan Yeongdeung-dong (2nd–3rd c.) and the ringed post at Hongseong Seoktaek-ri are sodo (Lee Jong-cheol 2023); the forked pole with birds follows the Daejeon bronze.',
+			'Invention: the ring’s size, the pole’s 9 m, the crossbar and the bells’ hanging, the bird poles, the mat, the village. Left out as later or unsourced: a stone cairn, a straw rope round the tree, Joseon duck poles, a shrine.'
+		],
+		eras: [{ year: 250, en: '250 · the Mahan countries', ko: '250 · 마한 소국' }]
+	},
+	{
+		id: 'tamla',
+		ready: true,
+		flag: 'tamla',
+		group: 'kingdoms',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'Round pit houses, raised stores and graves apart are dug at Samyang-dong and Yongdam-dong; the cattle, pigs, leather and boats are in the Records of the Three Kingdoms; every size and the plan are ours, and the later Jeju of stone walls, rafts and divers is left out.' },
+		en: 'A Tamla shore village',
+		ko: '탐라의 바닷가 마을',
+		place: 'Samyang-dong, on Jeju’s north shore east of Jeju City',
+		years: 'The 2nd–3rd century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30, on Juho (州胡), the island off Mahan: small people who shave their heads, dress in leather, a top and nothing below, raise cattle and pigs, and come and go by boat to trade in the Han markets.',
+			'Measured: Samyang-dong, 236 round pit houses (10th c. BCE–2nd c. CE) over 18,363 m², raised stores, glass beads and a glass ring, charred grain, graves apart; Yongdam-dong, 52 more houses, raised stores, graves with iron long swords; Sanjihang, Han wuzhu and eleven Wang Mang coins.',
+			'Record, later: the Book of Sui (many deer; a dependency of Baekje) and the New Book of Tang (pigskin, hide houses in summer, caves in winter, iron-toothed rakes, no ox plough) describe the Tamla of the 600s.',
+			'Later, left out: the stone-walled house with roped thatch, the batdam field walls (about 1234), the teu raft (1530), the divers (1629), the Mongol horse ranches (1276), the stone grandfathers, the orange groves.',
+			'Invention: the houses’ size, the yards, the stores, the boat’s form (a dugout with added side planks), the nets, the pens and the counts.'
+		],
+		eras: [{ year: 220, en: '220 · Juho trading with the Han', ko: '220 · 한과 교역하는 주호' }]
 	},
 	{
 		id: 'ansi',
