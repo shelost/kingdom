@@ -111,6 +111,8 @@
 	import ModelThumb from './ModelThumb.svelte';
 	import { IDENT, TOMBS, TOMBS_OF, tombKind, tombWiki } from '$lib/tombs';
 	import { TOMB_TEXT } from '$lib/tombText';
+	import { groundOf } from '$lib/placeGround';
+	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
@@ -198,6 +200,8 @@
 	/** A tomb's own page (Heewon, 2026-12-11): the tomb, who lies there, and how sure we are. */
 	let tomb = $derived(entry.id.startsWith('tomb-') ? TOMBS.find((t) => tombWiki(t.id) === entry.id) : undefined);
 	let tombText = $derived(tomb ? TOMB_TEXT[tomb.id] : undefined);
+	/** Photographs of the real site today, its official websites and sources (Heewon, 2026-12-11). */
+	let ground = $derived(groundOf(entry.id));
 	/** The regnal number of a king or queen who lies in a tomb: their own page's seat, or the one the tomb gives. */
 	const seatOf = (b: { id?: string; n?: number }): number | undefined => b.n ?? (b.id && byId.get(b.id) ? regnalOf(byId.get(b.id)!) : undefined);
 	/** Where this person lies, or is said to. */
@@ -2271,6 +2275,10 @@
 					{/each}
 				</ol>
 			</section>
+		{/if}
+
+		{#if ground}
+			<PlaceGround {ground} {koMode} />
 		{/if}
 
 		{#if entry.aliases.length}
