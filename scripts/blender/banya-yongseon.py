@@ -422,7 +422,7 @@ for nm, lo, hi in (('streamerBlue', (0.03, 0.1, 0.35), (0.08, 0.2, 0.55)), ('str
 M = shipkit.used(M)
 
 VIEWS = (((13.0, -12.0, 6.0), (0, -0.5, 2.6), 36), ((-9.0, -10.5, 5.5), (0, -5.0, 3.6), 40), ((10.0, 9.0, 5.0), (0, 2.0, 2.4), 38), ((4.5, -5.0, 3.8), (0, 0.2, 2.6), 36))
-SIZES = {'hull': 0.5, 'flank': 1, 'red': 0.5, 'lining': 0.25, 'deck': 0.5, 'gold': 1, 'gilt': 0.125, 'horn': 0.25, 'dragon': 1, 'mane': 0.5, 'lacquer': 0.25, 'dancheong': 0.25,
+SIZES = {'hull': 0.5, 'flank': 0.5, 'red': 0.5, 'lining': 0.25, 'deck': 0.5, 'gold': 0.5, 'gilt': 0.125, 'horn': 0.25, 'dragon': 0.5, 'mane': 0.25, 'lacquer': 0.25, 'dancheong': 0.25,
          'tile': 0.5, 'tileRoof': 0.25, 'ridge': 0.125, 'lotus': 0.25, 'calyx': 0.06, 'tassel': 0.06, 'silk': 0.06, 'rope': 0.06,
          'ivory': 0.125, 'tongue': 0.06, 'gem': 0.06, 'pearl': 0.125}
 for nm in STREAMERS:
