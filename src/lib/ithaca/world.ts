@@ -469,8 +469,8 @@ export class IthacaWorld {
 					mat.compose(p, q, s);
 					const mesh = meshes[kind]!;
 					mesh.setMatrixAt(at[kind], mat);
-					if (kind) col.setHSL(0.36 + rnd * 0.03, 0.34, 0.2 + rnd * 0.05);
-					else col.setHSL(0.26 + rnd * 0.07, 0.42 + rnd * 0.1, 0.24 + ((rnd * 7) % 1) * 0.09);
+					if (kind) col.setHSL(0.36 + rnd * 0.03, 0.3, 0.17 + rnd * 0.04);
+					else col.setHSL(0.25 + rnd * 0.07, 0.34 + rnd * 0.08, 0.2 + ((rnd * 7) % 1) * 0.07);
 					mesh.setColorAt(at[kind]++, col);
 				}
 				for (const mesh of meshes) {
@@ -720,8 +720,9 @@ export class IthacaWorld {
 		return this.man?.places.map((p) => p.name) ?? [];
 	}
 
-	goTo(name: string) {
-		const place = this.man.places.find((p) => p.name === name);
+	/** Travel to a named place: a glide when flying (or at once, if asked), a step when walking. */
+	goTo(name: string, atOnce = false) {
+		const place = this.man.places.find((p) => p.name.toLowerCase() === name.toLowerCase());
 		if (!place) return;
 		const to = this.at(place);
 		if (this.mode === 'walk') {
@@ -733,6 +734,12 @@ export class IthacaWorld {
 		const d0 = dir.length();
 		dir.normalize();
 		if (dir.y < 0.42) dir.setY(0.42).normalize();
+		if (atOnce) {
+			this.flight = null;
+			this.controls.target.copy(to);
+			this.camera.position.copy(to).addScaledVector(dir, 420);
+			return;
+		}
 		this.flight = { from: this.controls.target.clone(), to, dir, d0, d1: 420, t: 0 };
 	}
 
@@ -981,13 +988,21 @@ export class IthacaWorld {
 		const v = new THREE.Vector3();
 		const w = this.canvas.clientWidth;
 		const h = this.canvas.clientHeight;
-		for (const { el, p } of this.labelEls) {
+		const taken: { x: number; y: number; half: number }[] = [];
+		// nearest first, and a name gives way where a nearer one already stands
+		const order = this.labelEls.map((l) => ({ l, d: l.p.distanceTo(this.camera.position) })).sort((a, b) => a.d - b.d);
+		for (const { l, d } of order) {
+			const { el, p } = l;
 			v.copy(p).project(this.camera);
-			const d = p.distanceTo(this.camera.position);
-			const show = this.names && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < 7000;
+			let show = this.names && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < 7000;
+			const x = ((v.x + 1) / 2) * w;
+			const y = ((1 - v.y) / 2) * h;
+			const half = (el.textContent?.length ?? 8) * 3.6 + 12;
+			if (show && taken.some((t) => Math.abs(t.y - y) < 24 && Math.abs(t.x - x) < t.half + half)) show = false;
 			el.style.display = show ? '' : 'none';
 			if (show) {
-				el.style.transform = `translate(-50%, -100%) translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px)`;
+				taken.push({ x, y, half });
+				el.style.transform = `translate(-50%, -100%) translate(${x}px, ${y}px)`;
 				el.style.opacity = String(d > 5000 ? 1 - (d - 5000) / 2000 : 1);
 			}
 		}

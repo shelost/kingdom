@@ -5,6 +5,7 @@
 	 */
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import type { IthacaWorld, Status } from '$lib/ithaca/world';
 	import '$lib/regionMaps/mapChrome.scss';
 
@@ -41,6 +42,13 @@
 				made = new IthacaWorld(canvas, { base: `${base}/ithaca`, labels, status: (s) => (status = s) });
 				await made.load();
 				if (gone) return;
+				/* A link can open on a place, a way of moving and an hour: /ithaca?at=Beebe Lake&mode=walk&hour=19.5 */
+				const q = page.url.searchParams;
+				const at = q.get('at');
+				if (at) made.goTo(at, true);
+				const h = Number(q.get('hour'));
+				if (q.has('hour') && h >= 0 && h <= 24) hour = h;
+				if (q.get('mode') === 'walk') mode = 'walk';
 				world = made;
 				places = made.places();
 			} catch (e) {
