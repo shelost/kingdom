@@ -38,6 +38,7 @@ export type StageSiteId =
 	| 'hallakgungi'
 	| 'museum'
 	| 'taehak'
+	| 'suhyeol'
 	| 'gongbang'
 	| 'hwarang';
 
@@ -281,6 +282,27 @@ export const STAGE_SITES: StageSite[] = [
 			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
 		],
 		eras: [{ year: 640, en: '640 · Yeongnyu', ko: '640 · 영류왕' }]
+	},
+	{
+		id: 'suhyeol',
+		ready: true,
+		flag: 'goguryeo',
+		group: 'goguryeo',
+		light: 'golden',
+		basis: { kind: 'mixed', note: 'The two caves are measured (Ji’an County survey, 1983) and the rite is in the record; the heights, the path, the riverside seat and how the rite is set out are ours.' },
+		en: 'Gukdong Daehyeol',
+		ko: '국동대혈',
+		place: 'The great caves east of Gungnae, above the Yalu at Shangjiefang, 17 km east of Ji’an',
+		years: 'The Dongmaeng, in the tenth month',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30: “East of the country is a great cave called Suhyeol (隧穴). In the tenth month, at the great gathering of the realm, they welcome the god Su (隧神) and return to the east of the capital to sacrifice to him, and set a wooden su (木隧) on the god’s seat.” The Hanyuan, quoting the Weilüe, puts the sacrifice “on the water” (水上). The festival is the Dongmaeng (東盟), Goguryeo’s offering to Heaven after the harvest.',
+			'Measured (Ji’an County survey, May 1983): two caves on the mountainside above Shangjiefang village, the Yalu about 400 m below. The lower, great cave is 25 m wide, 10 m high and 20 m deep, its mouth to the south-east over a terrace of about 600 m² that ends at a cliff. Tongcheondong (通天洞), up the path to the west, is 20 m wide, 6 m high and 16 m deep, flat-floored, its mouth at 216° and a second opening through to the north-east; inside, in the south-east, a natural stone platform about 2 m square.',
+			'Argued: no finds have been made at either cave, and scholars differ on which was the Suhyeol. Who the god Su was is argued too: most read Yuhwa, the founder’s mother (a water god for No Tae-don, an earth mother for Seo Yeong-dae); Mishina Akihide read a grain mother. The wooden su may have been an image of the god, a sheaf of grain on a post, or a sacred pole.',
+			'Record, Book of Zhou 49: Goguryeo kept a shrine to the god of Buyeo, “carved of wood in the image of a woman”, said to be the founder’s mother. Samguk Sagi: the pig kept for the suburban sacrifice (郊豕) runs off and is chased (Yuri 19 and 21).',
+			'Reading and invention here: the wooden su as a carved woman riding a litter down to the river, the seat as an earth platform under a white awning at the water’s edge, the offerings, the pine-knot torches, the path and its line, the village. The heights of the caves above the river (84 and 118 m) and the lean of the slope are not recorded.'
+		],
+		eras: [{ year: 640, en: '640 · the tenth month', ko: '640 · 시월 동맹' }]
 	},
 	{
 		id: 'ansi',
