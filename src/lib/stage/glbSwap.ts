@@ -131,6 +131,8 @@ export function groundGlb(root: THREE.Object3D, code: THREE.Object3D, path: stri
 		g.add(model);
 		const dated: THREE.Object3D[] = [];
 		model.traverse((n) => {
+			// ground takes shadows and casts none, as the code ground does
+			n.castShadow = false;
 			if (n.userData.water && !o.keepWater) n.visible = false;
 			if (n.userData.era) dated.push(n);
 		});
