@@ -1,8 +1,11 @@
+import * as THREE from 'three';
 import { fbm, noise, ridged, smoothstep, distanceToPath, rect, type P2, type Bounds } from './geo';
-import { at, hall, stoneWall, tents, gateOnWall } from './kit';
+import { at, hall, stoneWall, tents, gateOnWall, wallRuns, Builder } from './kit';
 import { bump, type Ground } from './terrain';
-import { mountainField, pick, startSite, assemble, scatterTrees, scatterCover } from './common';
-import { munru, wallBanners, banners, bastions, crag, cloudSea, outwardOf, redKeep, crestRing, hamlet, camp } from './fortress';
+import { mountainField, pick, startSite, assemble, scatterTrees, scatterCover, Footprints } from './common';
+import { munru, wallBanners, banners, bastions, crag, cloudSea, outwardOf, redKeep, crestRing, hamlet, camp, wallStations } from './fortress';
+import { glbLine, wallPieces, chiPieces, glbHouses } from '../glbWall';
+import { placeGlb } from '../glbSwap';
 import type { BuildOptions, SiteBuild, View } from './types';
 
 /*
@@ -167,9 +170,15 @@ export function buildAnsi(_opts: BuildOptions): SiteBuild {
 	const summitC: P2 = [SUMMIT.x, SUMMIT.z];
 	const nearSummit = (x: number, z: number) => outsideSummit(x, z) < 26;
 	const nearGate = (x: number, z: number) => Math.hypot(x - east[0], z - east[1]) < 20;
-	stoneWall(b, CREST, g.height, { h: WALL_H, t: 3.5, closed: true, outward: out, gaps: [{ at: summitC, half: 46 }, { at: east, half: 9 }], step: 4 });
+	// the walls and their bastions are built apart: far off they are this code, up close Blender's 12 m
+	// wall piece and square bastion (scripts/blender/goguryeo-wall.py), laid along the same line
+	const walls = new Builder();
+	walls.ground = b.ground;
+	const crestGaps = [{ at: summitC, half: 46 }, { at: east, half: 9 }];
+	stoneWall(walls, CREST, g.height, { h: WALL_H, t: 3.5, closed: true, outward: out, gaps: crestGaps, step: 4 });
 	// square bastions (치) at long intervals and no towers on them: a Goguryeo wall, not a Ming one
-	bastions(b, CREST, g.height, 120, { h: WALL_H, closed: true, outward: out, size: 6, t: 3.5, skip: (x, z) => nearSummit(x, z) || nearGate(x, z) || Math.hypot(x - MOUND.wall[0], z - MOUND.wall[1]) < 30 });
+	const chiLine = { h: WALL_H, closed: true, outward: out, size: 6, t: 3.5, skip: (x: number, z: number) => nearSummit(x, z) || nearGate(x, z) || Math.hypot(x - MOUND.wall[0], z - MOUND.wall[1]) < 30 };
+	bastions(walls, CREST, g.height, 120, chiLine);
 	wallBanners(b, CREST, g.height, 'wallRed', 70, { h: WALL_H, closed: true, outward: out, skip: (x, z) => nearSummit(x, z) || nearGate(x, z) });
 
 	// the valley gate, across the mouth of the horseshoe
@@ -181,8 +190,27 @@ export function buildAnsi(_opts: BuildOptions): SiteBuild {
 	// the summit citadel of the board
 	const ring = rect(SUMMIT.x, SUMMIT.z, SUMMIT.w, SUMMIT.d);
 	const rOut = outwardOf(ring);
-	stoneWall(b, ring, g.height, { h: WALL_H - 1, t: 3, closed: true, outward: rOut, gaps: [{ at: [SUMMIT.x + SUMMIT.w / 2, SUMMIT.z], half: 5 }], step: 3 });
-	bastions(b, ring, g.height, 40, { h: WALL_H - 1, closed: true, outward: rOut, size: 5, t: 3 });
+	const ringGaps = [{ at: [SUMMIT.x + SUMMIT.w / 2, SUMMIT.z] as P2, half: 5 }];
+	stoneWall(walls, ring, g.height, { h: WALL_H - 1, t: 3, closed: true, outward: rOut, gaps: ringGaps, step: 3 });
+	bastions(walls, ring, g.height, 40, { h: WALL_H - 1, closed: true, outward: rOut, size: 5, t: 3 });
+	{
+		const lowY = (WALL_H - 1) / WALL_H;
+		root.add(
+			glbLine(walls.build(p), [
+				{
+					path: '/models/stages/goguryeo-wall.glb',
+					at: [
+						...wallPieces(wallRuns(CREST, { closed: true, step: 4, gaps: crestGaps }), g.height, { outward: out }),
+						...wallPieces(wallRuns(ring, { closed: true, step: 3, gaps: ringGaps }), g.height, { outward: rOut, scaleY: lowY, scaleZ: 3 / 3.5 })
+					]
+				},
+				{
+					path: '/models/stages/goguryeo-wall-chi.glb',
+					at: [...chiPieces(wallStations(CREST, 120, chiLine), g.height), ...chiPieces(wallStations(ring, 40, { h: WALL_H - 1, closed: true, outward: rOut }), g.height, { scaleXZ: 5 / 6, scaleY: lowY })]
+				}
+			])
+		);
+	}
 	const keep = redKeep(b, SUMMIT.x, SUMMIT_Y, SUMMIT.z - 6, [
 		[-22, -2, Math.PI / 2],
 		[22, -3, -Math.PI / 2]
@@ -198,7 +226,26 @@ export function buildAnsi(_opts: BuildOptions): SiteBuild {
 
 	// the town inside the valley, its granaries, and the forest on the slopes
 	const inValley = (x: number, z: number) => Math.hypot(x - 50, z) < R - 140 && hills(x, z) < 50;
-	hamlet(town, forest, g, rand, { x: 50, z: 15, r: 130, n: 55, thatch: 0.55, ok: inValley });
+	// the hamlet's wells (scripts/blender/goguryeo-well.py, after Anak Tomb No. 3), each on an open square kept clear of the yards
+	const taken = new Footprints();
+	for (const [wx, wz] of [[50, 15], [-10, 70], [110, -40]] as P2[]) {
+		if (!inValley(wx, wz)) continue;
+		taken.add(wx, wz, 10, 10);
+		placeGlb(root, '/models/stages/goguryeo-well.glb', wx, g.height(wx, wz), wz, { yaw: wx * 0.07 });
+	}
+	hamlet(town, forest, g, rand, { x: 50, z: 15, r: 130, n: 55, thatch: 0.55, ok: inValley, taken });
+	// up close the thatched houses and the storehouses on posts are Blender's (scripts/blender/goguryeo-house.py,
+	// goguryeo-bugyeong.py); the town's own blocks stand in for them far off
+	root.add(
+		glbHouses(
+			town.takeOut(['thatch', 'store']),
+			{
+				thatch: { path: '/models/stages/goguryeo-house.glb', scale: (w, _h, d) => new THREE.Vector3(w / 7.6, d / 4.4, d / 4.4) },
+				store: { path: '/models/stages/goguryeo-bugyeong.glb', scale: (w) => new THREE.Vector3(w / 3.6, w / 3.6, w / 3.6) }
+			},
+			(t) => t.build(p)
+		)
+	);
 	for (let k = 0; k < 4; k++) {
 		const x = -90 + k * 20;
 		const z = -100;
