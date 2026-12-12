@@ -174,7 +174,7 @@ link(nt, mn(nt, 'MAXIMUM', 0.1, rough), b.inputs['Roughness'])
 bkit.bump(nt, b, lum, 0.35, 0.0006)
 rk.gold(M, 'gold', 0.3, scale=160, vary=0.12, wear=(1.0, 0.8, 0.44), wear_dist=0.001, hammer=(700, 0.04), rough_var=(0.22, 0.38))
 
-VIEWS = (((0.0, -0.75, 0.18), (0, 0, 0.18), 50), ((-0.45, -0.55, 0.3), (0, 0, 0.18), 50), ((0.05, -0.3, 0.27), (0.02, 0, 0.25), 50))
+VIEWS = (((0.0, -1.15, 0.18), (0, 0, 0.18), 50), ((-0.75, -0.8, 0.35), (0, 0, 0.18), 50), ((0.12, -0.32, 0.24), (0.015, 0, 0.21), 50))
 objs = bkit.finish(OUT, M, {'face': 1.0, 'gold': 0.25}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.01,
                    ground=None, keep_uv=('face',), pbr=('face', 'gold'), pbr_scale=0.5)
 print('[dagger] triangles', rk.tri_count(objs), {o.name: rk.tri_count([o]) for o in objs})
