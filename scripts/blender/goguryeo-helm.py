@@ -6,7 +6,8 @@ Goguryeo's winged and horned helmet, modelled in Blender for the relic hall and 
 Variants (one glb each, the same bowl): goguryeo-helm (iron, red wings, gilt horns, red plume; the
 default), gesomun-helm (black iron, red wings rimmed in gilt, the three-legged crow over the brow,
 crimson plume), goguryeo-wing-helm (iron, silver wings, white plume, no horns), goguryeo-iron-helm
-(plain iron wings, black plume, no horns).
+(plain iron wings, black plume, no horns), eulji-helm (Eulji Mundeok's: no wings, an ox's great horns
+in gilt sockets, black plume, dark lacing).
 
 RECORD: the armoured foot and riders of Goguryeo's tomb murals (Anak tomb 3, 357; Samsilchong and
 Tonggou tomb 12, 5th century) wear a tall, peaked helmet with a knob and a plume at the crown and,
@@ -41,6 +42,7 @@ V = {
     'gesomun-helm': dict(bowl='black', wings='red', horns=True, plume=(0.38, 0.01, 0.02), frontal='crow', cord=(0.42, 0.03, 0.03)),
     'goguryeo-wing-helm': dict(bowl='iron', wings='silver', horns=False, plume=(0.85, 0.83, 0.78), frontal='flame', cord=(0.05, 0.05, 0.06)),
     'goguryeo-iron-helm': dict(bowl='iron', wings='iron', horns=False, plume=(0.03, 0.028, 0.03), frontal=None, cord=(0.42, 0.03, 0.03)),
+    'eulji-helm': dict(bowl='iron', wings=None, horns='great', plume=(0.025, 0.022, 0.026), frontal=None, cord=(0.035, 0.035, 0.04)),
 }[VARIANT]
 bkit.reset()
 rk.quick_on_cpu(QUICK)
@@ -118,7 +120,7 @@ for i in range(40):
 # ------------------------------------------------------------------ the wings: a cheek plate at each temple, hinged at the brow and swung up and out
 WH = 0.16      # the wing's height
 WW = 0.085     # its width at the widest
-for s in (1, -1):
+for s in ((1, -1) if V['wings'] else ()):
     a_root = s * 1.18
     R = at(a_root, B1 - 0.004, 0.009)
     N = out(a_root, 0)
@@ -146,8 +148,13 @@ if V['horns']:
         base = at(a0, 0.045, 0.004)
         n0 = out(a0, 0.045)
         side = Vector((s, 0, 0))
-        pts = [base + n0 * (0.004 + 0.02 * t) + side * (0.03 * t * t) + Z * (0.085 * t - 0.01 * t ** 3) for t in [i / 14 for i in range(15)]]
-        rk.tube('horn', pts, lambda t: 0.0105 * (1 - t) ** 0.85 + 0.0006, seg=10)
+        if V['horns'] == 'great':
+            # an ox's horns: out to the side, then up and a little forward at the points
+            pts = [base + n0 * (0.004 + 0.02 * t) + side * (0.14 * t - 0.02 * t ** 3) + Z * (0.11 * t ** 1.6) - Vector((0, 0.03 * t ** 2, 0)) for t in [i / 14 for i in range(15)]]
+            rk.tube('horn', pts, lambda t: 0.0135 * (1 - t) ** 0.8 + 0.0007, seg=12)
+        else:
+            pts = [base + n0 * (0.004 + 0.02 * t) + side * (0.03 * t * t) + Z * (0.085 * t - 0.01 * t ** 3) for t in [i / 14 for i in range(15)]]
+            rk.tube('horn', pts, lambda t: 0.0105 * (1 - t) ** 0.85 + 0.0006, seg=10)
         rk.revolve('gilt', [(0.0125, -0.002), (0.0132, 0.004), (0.012, 0.009)], seg=16, at=tuple(base + n0 * 0.002))
         # three rings round the root
         for j, t in enumerate((0.12, 0.22)):
@@ -209,8 +216,17 @@ iron_mat('bowl', BOWL, 0.36 if V['bowl'] == 'iron' else 0.28)
 iron_mat('band', BOWL, 0.34)
 iron_mat('rivet', tuple(x * 1.3 for x in BOWL), 0.3, 0.05)
 rk.gilt_bronze(M, 'gilt', 0.3, cavity=0.003, worn=0.2, scale=60)
-rk.gilt_bronze(M, 'horn', 0.26, gilt=(1.0, 0.72, 0.3), cavity=0.004, worn=0.15, scale=40)
-rk.gilt_bronze(M, 'wingrim', 0.3, cavity=0.003, worn=0.2, scale=60) if V['wings'] != 'silver' else rk.metal(M, 'wingrim', rk.SILVER, 0.26, wear=(1, 1, 1))
+if V['horns'] == 'great':
+    nt, b = make(M, 'horn', 0.3)
+    hz = bkit.height_grime(nt, 0.03, 0.15)
+    link(nt, ramp(nt, hz, [(0.0, (0.03, 0.025, 0.02)), (0.6, (0.16, 0.12, 0.08)), (1.0, (0.42, 0.36, 0.26))]), b.inputs['Base Color'])
+    b.inputs['Coat Weight'].default_value = 0.6
+elif V['horns']:
+    rk.gilt_bronze(M, 'horn', 0.26, gilt=(1.0, 0.72, 0.3), cavity=0.004, worn=0.15, scale=40)
+if V['wings'] == 'silver':
+    rk.metal(M, 'wingrim', rk.SILVER, 0.26, wear=(1, 1, 1))
+elif V['wings']:
+    rk.gilt_bronze(M, 'wingrim', 0.3, cavity=0.003, worn=0.2, scale=60)
 
 
 def wing_mat():
@@ -241,7 +257,8 @@ def wing_mat():
         bkit.rough_map(nt, b, h, 0.22, 0.32)
 
 
-wing_mat()
+if V['wings']:
+    wing_mat()
 
 
 def frontal_mat():

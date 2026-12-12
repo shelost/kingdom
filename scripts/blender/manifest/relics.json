@@ -298,5 +298,35 @@
     "invention": "The red tuft at the crown (the chronicle's); the counts of rivets and lamellae.",
     "preview": "scripts/blender/previews/relics/silla-helm.jpg",
     "kb": 790
+  },
+  {
+    "id": "eulji-helm",
+    "title": "Eulji Mundeok's horned helmet",
+    "glb": "/models/relics/eulji-helm.glb",
+    "script": "scripts/blender/goguryeo-helm.py --variant eulji-helm",
+    "triangles": 23270,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: euljiHornHelm",
+      "call": "euljiHornHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'eulji-helm' (make: euljiHornHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Goguryeo tomb murals (Anak tomb 3, Samsilchong, Tonggou tomb 12): a tall peaked helmet, knob and plume at the crown, a plate standing up and out at each temple; the Achasan fort helmets: bowls of narrow iron strips riveted edge to edge, lamellar neck and cheek guards.",
+    "reading": "The Goguryeo bowl without wings, an ox's great horns in gilt sockets, black plume and dark lacing (the chronicle's board).",
+    "invention": "The chronicle's own: no helmet of Eulji's is recorded; the great horns are after the horned helms of the murals.",
+    "preview": "scripts/blender/previews/relics/eulji-helm.jpg",
+    "kb": 514
   }
 ]
