@@ -35,6 +35,7 @@
 		let made: IthacaWorld | undefined;
 		touch = matchMedia('(pointer: coarse)').matches;
 		shadows = !touch;
+		if (innerWidth < 720) folded = true;
 		void (async () => {
 			try {
 				const { IthacaWorld } = await import('$lib/ithaca/world');

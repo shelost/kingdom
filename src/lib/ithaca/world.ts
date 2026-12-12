@@ -994,7 +994,7 @@ export class IthacaWorld {
 		for (const { l, d } of order) {
 			const { el, p } = l;
 			v.copy(p).project(this.camera);
-			let show = this.names && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < 7000;
+			let show = this.names && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && d < (this.mode === 'walk' ? 700 : 7000);
 			const x = ((v.x + 1) / 2) * w;
 			const y = ((1 - v.y) / 2) * h;
 			const half = (el.textContent?.length ?? 8) * 3.6 + 12;
