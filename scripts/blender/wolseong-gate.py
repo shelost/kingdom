@@ -144,7 +144,6 @@ for y in (YS[0] - 0.0, YS[-1]):
     box('lacquer', 0, y, BR + 0.93, PW + 1.6, 0.22, 0.22)
 for x in (XS[0], XS[-1]):
     box('lacquer', x, 0, BR + 0.93, 0.22, PD + 1.6, 0.22)
-box('lacquer', 0, 0, BR + 1.7, PW + 0.6, 0.3, 0.3)               # 종보 / ridge beam carrier
 for x in XS:
     beam_between('lacquer', (x, -0.0, BR + 1.05), (x, 0.0, BR + 1.55), 0.12, 0.12, 8)
 
@@ -203,6 +202,7 @@ EAVE = BR + 1.0
 RH = 2.9
 GABLE_D = 0.5 * EHD
 XG = EHW - GABLE_D
+box('lacquer', 0, 0, BR + 1.7, 2 * XG - 0.6, 0.3, 0.3)          # 종보 / ridge beam carrier, inside the gables
 
 
 def rh(x, y, d):
