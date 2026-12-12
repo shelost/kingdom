@@ -10,9 +10,14 @@ RECORD: Records of the Three Kingdoms 30 (Byeonjin): 國出鐵 韓濊倭皆從�
 coin). The ingots themselves are dug from Gaya and Silla tombs, above all the Daeseong-dong mounds of
 Gimhae and Bokcheon-dong of Busan (Gimhae and Bokcheon Museums), and by the hundred in Hwangnam
 Daechong, Gyeongju: flat plates of forged iron, waisted in the middle and flared to both ends like a
-double axe blade, in graded sizes from palm length to about 40 cm, laid in sets of ten.
-READING: the three sizes chosen here (36, 25 and 15 cm long) and their thickness (5, 4 and 3 mm);
-that the ends thin a little like a blade; the slight warp of each plate.
+double axe blade, in graded sizes, laid in fives and tens. The Dictionary of Korean Archaeology
+(portal.nrich.go.kr) sorts them as large (31-60 cm), middle (11-30 cm) and small (7-11 cm); Gyeongju's
+are 3 to 7 mm thick (encykorea). Hwangnam Daechong's south mound held 86 large (50-60 cm) and 1,246
+middle (24-32 cm); Bokcheon-dong 38 two bundles of ten, 33.5-36.6 cm; at Bokcheon-dong 22 twenty large
+plates lay in two rows on the floor with the coffin set on them.
+READING: one bundle of each grade (36, 25 and 10 cm long) and their thickness (5, 4 and 3 mm); the
+waist at about half the end's width (no source gives it); that the ends thin a little like a blade;
+the slight warp of each plate.
 INVENTION: the hemp cords round each bundle (none survive; the plates are found stacked).
 
 The plates are shown as they come from the ground, under brown and orange rust: forged iron was
@@ -80,7 +85,7 @@ def ingot(cx, cy, cz, L, end_w, waist_w, t, yaw, bend, nu=16, nv=4):
 SIZES = (
     (0.36, 0.105, 0.05, 0.005, 0.0, 0.1),
     (0.25, 0.075, 0.036, 0.004, -0.02, 0.0),
-    (0.15, 0.05, 0.024, 0.003, 0.03, -0.078),
+    (0.10, 0.042, 0.02, 0.003, 0.03, -0.075),
 )
 for (L, ew, ww, t, x0, y0) in SIZES:
     # the bundle lies at a small angle, as if set down by hand

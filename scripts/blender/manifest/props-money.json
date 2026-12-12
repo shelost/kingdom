@@ -1,45 +1,15 @@
 [
  {
-  "id": "byeonjin-iron-ingots",
-  "title": "Byeonjin iron ingots, three bundles of ten (덩이쇠 鐵鋌)",
-  "glb": "/models/props/byeonjin-iron-ingots.glb",
-  "script": "scripts/blender/byeonjin-iron-ingots.py",
-  "triangles": 13752,
-  "code": {
-   "import": "$lib/stage/build/relicSamhan: ironIngots",
-   "call": "ironIngots(m)"
-  },
-  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id iron-ingots, category money, mount vessel. The glb replaces the whole code group (one 30 cm bundle) with three bundles of 36, 25 and 15 cm, so it is wider: about 45 x 30 cm on the floor. Scale 1, no rotation. Also for market stalls and Gaya houses.",
-  "up": "glTF Y-up. Bundles lie flat, length along X, large at the back (-Z), small in front (+Z). Origin on the floor at the middle bundle; top of the large bundle about 6 cm up.",
-  "camera": {
-   "both": [
-    0.4,
-    0.4,
-    0.6
-   ],
-   "target": [
-    0,
-    0.02,
-    0
-   ]
-  },
-  "record": "Records of the Three Kingdoms 30 (Byeonjin): the land makes iron, Han, Ye and Wa take it, every market buys with iron as China uses coin. Flat waisted iron plates (덩이쇠) in graded sizes, laid in tens, from the Daeseong-dong mounds (Gimhae), Bokcheon-dong (Busan) and Hwangnam Daechong (Gyeongju).",
-  "reading": "The three sizes (36, 25, 15 cm) and thicknesses (5, 4, 3 mm); the ends thinning like a blade; the warp of each plate.",
-  "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
-  "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
-  "kb": 325
- },
- {
   "id": "wuzhu-coins",
   "title": "Han wuzhu coins: two loose and a string of sixty (오수전 五銖錢)",
   "glb": "/models/props/wuzhu-coins.glb",
   "script": "scripts/blender/wuzhu-coins.py",
   "triangles": 13188,
   "code": {
-   "import": "none (new exhibit)",
-   "call": "none"
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('wuzhu')"
   },
-  "where": "Relic hall (src/lib/stage/build/crownHall.ts), new EXHIBITS id wuzhu, category money, nation hans, mount vessel; placed with placeProp (an empty group the glb fills). About 17 x 9 cm on the floor.",
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), new EXHIBITS id wuzhu, category money, nation hans, mount vessel; placed with prop('wuzhu') (an invisible bounds box until the glb fills the group). About 17 x 9 cm on the floor.",
   "up": "glTF Y-up. The string lies in a soft S across the front (+Z), the loose coins behind it. Origin on the floor at the middle; the string stands 2.6 cm high.",
   "camera": {
    "both": [
@@ -58,5 +28,65 @@
   "invention": "None intended; shown as dug under green crust.",
   "preview": "scripts/blender/previews/props/wuzhu-coins.jpg",
   "kb": 333
+ },
+ {
+  "id": "byeonjin-iron-ingots",
+  "title": "Byeonjin iron ingots, three bundles of ten (덩이쇠 鐵鋌)",
+  "glb": "/models/props/byeonjin-iron-ingots.glb",
+  "script": "scripts/blender/byeonjin-iron-ingots.py",
+  "triangles": 13752,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('ingots', ironIngots(m))"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id iron-ingots, category money, mount vessel: prop('ingots') keeps the code bundle until the glb arrives. About 39 x 26 cm on the floor. Scale 1, no rotation. Also for market stalls and Gaya houses.",
+  "up": "glTF Y-up. Bundles lie flat, length along X, large at the back (-Z), small in front (+Z). Origin on the floor at the middle bundle; top of the large bundle about 6 cm up.",
+  "camera": {
+   "both": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Records of the Three Kingdoms 30 (Byeonjin): the land makes iron, Han, Ye and Wa take it, every market buys with iron as China uses coin. Flat waisted iron plates (덩이쇠) in graded sizes, laid in tens, from the Daeseong-dong mounds (Gimhae), Bokcheon-dong (Busan) and Hwangnam Daechong (Gyeongju).",
+  "reading": "The three sizes (36, 25 and 10 cm, one of each of the dictionary's large, middle and small grades: 31-60, 11-30 and 7-11 cm) and thicknesses (5, 4, 3 mm); the ends thinning like a blade; the warp of each plate.",
+  "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
+  "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
+  "kb": 319
+ },
+ {
+  "id": "kaiyuan-tongbao",
+  "title": "Kaiyuan tongbao: two loose coins and a string of fifty (개원통보 開元通寶)",
+  "glb": "/models/props/kaiyuan-tongbao.glb",
+  "script": "scripts/blender/kaiyuan-tongbao.py",
+  "triangles": 13712,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('kaiyuan', kaiyuanString(m))"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id kaiyuan-string, category money: prop('kaiyuan') keeps the code string until the glb arrives. Also for Tang envoys, a Tang camp's pay chest and a Silla merchant late in the wars.",
+  "up": "glTF Y-up. The string lies in a soft curve across the front (+Z), one coin face up and one back up behind it. Origin on the floor at the middle.",
+  "camera": {
+   "both": [
+    0.14,
+    0.15,
+    0.22
+   ],
+   "target": [
+    0,
+    0.006,
+    0
+   ]
+  },
+  "record": "Old Book of Tang, treatise on food and money: cast from 621, ten to the liang, legend by Ouyang Xun; about 2.4 cm, square hole, raised rims on both faces; 開 above, 元 below, 通 right, 寶 left; many backs carry a crescent; a thousand to the string.",
+  "reading": "That the coin reached the peninsula with envoys and merchants in the chronicle's last decades (no Korean find of the period is confirmed); the string of fifty; the patina.",
+  "invention": "None intended; the legend is set in a modern even-stroked face, not Ouyang Xun's clerical hand.",
+  "preview": "scripts/blender/previews/props/kaiyuan-tongbao.jpg",
+  "kb": 295
  }
 ]
