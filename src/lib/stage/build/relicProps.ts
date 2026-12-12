@@ -12,18 +12,21 @@ import { swapGlb } from '../glbSwap';
  * inside the same bounds, so the stand is built for the model and not for the sketch.
  */
 
-/** Each model's bounds in its glTF frame (metres, Y up, front +Z): min x, max x, min y, max y, min z, max z. */
+/**
+ * Each model's bounds in its glTF frame (metres, Y up, front +Z): min x, max x, min y, max y, min z, max z,
+ * measured from the baked glbs (min y floored at 0). Measure again after a rebake that changes the shape.
+ */
 const BOUNDS = {
 	'byeonjin-iron-ingots': [-0.193, 0.192, 0, 0.059, -0.159, 0.102],
 	'wuzhu-coins': [-0.082, 0.082, 0, 0.026, -0.049, 0.057],
 	'kaiyuan-tongbao': [-0.082, 0.082, 0, 0.025, -0.046, 0.05],
-	'muryeong-land-tablet': [-0.208, 0.208, 0, 0.075, -0.176, 0.176],
-	'hemp-bolt': [-0.17, 0.17, 0, 0.065, -0.14, 0.14],
-	'ramie-bolt': [-0.17, 0.17, 0, 0.045, -0.14, 0.14],
-	'grain-measures': [-0.3, 0.3, 0, 0.69, -0.3, 0.3],
-	'balance-and-weights': [-0.17, 0.17, 0, 0.37, -0.13, 0.08],
+	'muryeong-land-tablet': [-0.207, 0.207, 0, 0.072, -0.176, 0.176],
+	'hemp-bolt': [-0.17, 0.214, 0, 0.064, -0.137, 0.136],
+	'ramie-bolt': [-0.169, 0.242, 0, 0.046, -0.137, 0.136],
+	'grain-measures': [-0.367, 0.333, 0, 0.7, -0.381, 0.299],
+	'balance-and-weights': [-0.181, 0.181, 0, 0.37, -0.09, 0.109],
 	'tally-and-tags': [-0.12, 0.12, 0, 0.009, -0.123, 0.107],
-	'mokgan-bundle': [-0.135, 0.135, 0, 0.035, -0.11, 0.11],
+	'mokgan-bundle': [-0.13, 0.13, 0, 0.031, -0.129, 0.066],
 	'inkstone-set': [-0.146, 0.146, 0, 0.071, -0.173, 0.148]
 } satisfies Record<string, [number, number, number, number, number, number]>;
 

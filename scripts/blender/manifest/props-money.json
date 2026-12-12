@@ -268,5 +268,65 @@
   "invention": "None intended.",
   "preview": "scripts/blender/previews/props/muryeong-land-tablet.jpg",
   "kb": 266
+ },
+ {
+  "id": "grain-measures",
+  "title": "Grain money: a straw sack of millet with its cargo tag, and the seok and du measures (곡식과 섬·말)",
+  "glb": "/models/props/grain-measures.glb",
+  "script": "scripts/blender/grain-measures.py",
+  "triangles": 4093,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('grain-measures')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id grain-measures, category money, nation samhan, mount floor. Also for granaries (the bugyeong), a fort's tax yard and the spring-loan office.",
+  "up": "glTF Y-up. The sack stands at the back left, the seok box front right with the strickle across it, the du box beside it. Origin on the floor at the middle; the sack 70 cm high.",
+  "camera": {
+   "both": [
+    0.9,
+    0.9,
+    1.4
+   ],
+   "target": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  "record": "Book of Sui 81 (Goguryeo): five seok of grain a household a year; Goguryeo's spring loans of 194. Haman Seongsan tags (6th century) went with sacks of grain, many ending 稗石. Han and Tang count 10 dou to the shi. A Baekje square wooden box from Ssangbuk-ri, Buyeo, about 29.5 cm a side, served as ruler and measure.",
+  "reading": "The seok box as a square measure of ten du (about 20 litres, Han scale), the du box a tenth; their plank build; the sack as a straw bag (섬) of about one seok; the heaped grain.",
+  "invention": "The words on the tag (after the tags' formula of place, village, man, grain and measure).",
+  "preview": "scripts/blender/previews/props/grain-measures.jpg",
+  "kb": 297
+ },
+ {
+  "id": "ramie-bolt",
+  "title": "A bolt of ramie, folded and tied (모시 한 필 紵布)",
+  "glb": "/models/props/ramie-bolt.glb",
+  "script": "scripts/blender/cloth-bolt.py --kind ramie",
+  "triangles": 14512,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('ramie-bolt')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id ramie-bolt, category money, nation samhan, mount vessel. Also for tribute and gifts between courts, a southern market and a summer wardrobe chest.",
+  "up": "glTF Y-up. The pack lies flat, its folds along X, fold-ends at -X and +X, two ties across. Origin on the floor under its centre; about 4.5 cm high.",
+  "camera": {
+   "both": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Records of the Three Kingdoms 30: the Han grow hemp and weave fine cloth. Cloth by the bolt is tax and gift (Book of Sui 81, Book of Zhou). Tang law measures cloth by the 匹 and 端.",
+  "reading": "The bolt's width and folds as for the hemp; ramie finer, paler, with a dull sheen, undyed.",
+  "invention": "The ties; the number of folds.",
+  "preview": "scripts/blender/previews/props/ramie-bolt.jpg",
+  "kb": 230
  }
 ]

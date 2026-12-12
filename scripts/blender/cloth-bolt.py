@@ -102,10 +102,12 @@ if KIND == 'hemp':
     pk.fibre(M, 'cloth', (0.2, 0.165, 0.105), (0.33, 0.28, 0.19), axis='X', scale=2.5, rough=0.97, weave=900)
     pk.fibre(M, 'tie', (0.12, 0.09, 0.055), (0.22, 0.17, 0.1), axis='X', scale=3, weave=900)
 else:
-    pk.fibre(M, 'cloth', (0.4, 0.4, 0.32), (0.56, 0.55, 0.45), axis='X', scale=1.5, rough=0.72, weave=1500)
+    # no weave bump: at 1500 threads a metre it glints like brushed metal; ramie's sheen is dull
+    pk.fibre(M, 'cloth', (0.37, 0.35, 0.26), (0.5, 0.47, 0.36), axis='X', scale=1.5, rough=0.9, weave=0)
     pk.fibre(M, 'tie', (0.2, 0.16, 0.1), (0.32, 0.26, 0.17), axis='X', scale=2, rough=0.75, weave=1500)
 
 VIEWS = pk.views_round((0.0, 0.0, 0.02), 0.75, 0.42, lens=50)
 objs = bkit.finish(OUT, M, {'cloth': 0.5, 'tie': 0.25}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS,
-                   ao_distance=0.01, ground=0.0, pbr=('cloth',), pbr_scale=0.5)
+                   # pale ramie shows every baked shadow of the inner block as a metallic streak: short AO, no normal map
+                   ao_distance=0.01 if KIND == 'hemp' else 0.003, ground=0.0, pbr=('cloth',) if KIND == 'hemp' else False, pbr_scale=0.5)
 print('[bolt]', KIND, 'triangles', rk.tri_count(objs), {o.name: rk.tri_count([o]) for o in objs})
