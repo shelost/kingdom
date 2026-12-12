@@ -1754,7 +1754,8 @@ const SHIP_GLB: Partial<Record<BoatKind, string>> = {
 	silla: '/models/vehicles/silla-ship.glb',
 	tang: '/models/vehicles/tang-ship.glb',
 	tangTower: '/models/vehicles/tang-tower.glb',
-	ayuta: '/models/vehicles/ayuta-ship.glb'
+	ayuta: '/models/vehicles/ayuta-ship.glb',
+	yamato: '/models/vehicles/yamato-ship.glb'
 };
 
 export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row?: boolean; afloat?: boolean; state?: ShipState } = {}): THREE.Group {

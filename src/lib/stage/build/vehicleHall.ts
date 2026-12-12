@@ -259,7 +259,21 @@ function banyaYongseon(): THREE.Group {
 		const streamer = add(new THREE.PlaneGeometry(0.22, 3.4 - i * 0.25), mat(c, { side: THREE.DoubleSide, roughness: 0.8 }), -3.2 - 0.25 - i * 0.02, D + 4.4 - i * 0.12, (i - 2) * 0.16);
 		streamer.rotation.set(0, Math.PI / 2, -0.35 - i * 0.06);
 	});
-	return g;
+	// Blender's boat (scripts/blender/banya-yongseon.py) in the same frame, once it loads
+	return swapGlb(g, '/models/vehicles/banya-yongseon.glb');
+}
+
+/**
+ * The Goguryeo ox-cart (우차, 牛車) with its ox, from Blender (scripts/blender/ox-cart.py): true size, the
+ * wheels on y 0 and the ox to +z. Nothing in code builds one, so an unseen box of its size holds its place
+ * in the row until the model arrives.
+ */
+function oxCart(): THREE.Group {
+	const g = new THREE.Group();
+	const hold = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.5, 5.5).translate(0, 1.25, 1.35), new THREE.MeshBasicMaterial({ visible: false }));
+	hold.userData.owned = true;
+	g.add(hold);
+	return swapGlb(g, '/models/vehicles/ox-cart.glb');
 }
 
 const EXHIBITS: ExhibitSpec[] = [
@@ -275,10 +289,10 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '해모수의 오룡거 (五龍車)',
 		status: 'fictional',
 		date: 'The founding myth',
-		size: 'The car 2.1 m long and 1.3 m wide; four wheels 0.96 m high',
+		size: 'The car about 3.3 m long and 2.6 m over the wheels; two wheels 1.4 m high, the breastwork 2.3 m over the ground',
 		where: 'Samguk Yusa, Northern Buyeo: the Lord of Heaven came down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo’s Lay of King Dongmyeong (1193), from the lost Old History of the Three Kingdoms: he came down every morning with a hundred followers on white swans and went back up at evening. The records give no form; this one is the chronicle’s board',
-		note: 'The car alone, as it rides the air over the river: gold, boat-shaped, on four spoked wheels, crimson-floored and open at the back. Its sides are cut through with cloud windows in two registers over a crimson lining and carved with cloud scrolls; the prow rises into a curling cloud with the sun on its face. Gold ribbons stream up from the back. The dragons are not here.',
-		look: ['A gold car shaped like a boat, on four wheels', 'Cloud openwork down both sides', 'The sun on the prow under a curling cloud, and on each hub'],
+		note: 'The car alone, as it rides the air over the river: white lacquer and gold, high in front and open at the back, on two many-spoked wheels. The five dragons are carved into the breastwork, their heads in relief across its face; gold rings, scroll bands and cloud windows run along its sides, and ribbons stream from the back. White is Buyeo’s colour.',
+		look: ['White lacquer and gold, on two great wheels', 'Five dragon heads carved across the breastwork', 'Cloud windows and gold ribbons down the sides'],
 		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
 		board: '/obj_haemosu_chariot.png',
 		yaw: 0.7,
@@ -381,6 +395,25 @@ const EXHIBITS: ExhibitSpec[] = [
 		board: '/ref_gaemamusa.png',
 		yaw: 0.7,
 		make: gaemaHorse
+	},
+	{
+		id: 'ox-cart',
+		nation: 'goguryeo',
+		category: 'land',
+		// a cart stands on land, beside the gaema on the near bank
+		mount: 'ground',
+		rank: 2,
+		en: 'Ox-cart',
+		ko: '고구려 우차 (牛車)',
+		status: 'recorded',
+		date: '4th–7th century',
+		size: 'Wheels 1.5 m high; 5.4 m from the ox’s nose to the back of the roof',
+		where: 'RECORD: ox-carts stand in the stables and roll in the processions of the Goguryeo tomb murals: Anak tomb 3 (357), Deokheung-ri (408), Ssangyeongchong, Muyongchong and Yaksu-ri. Silla and Gaya cart-shaped stoneware shows the same two wheels, boarded box and paired shafts; iron axle caps and linchpins come from Goguryeo forts (Achasan, Guui-dong). READING: the sizes, against the figures beside them in the murals, and sixteen spokes after Deokheung-ri. INVENTION: the colours, the window lattice and the floor mat',
+		note: 'How a noble household travelled: a box body on two tall wheels of sixteen spokes, under a barrel roof that overhangs far in front, red curtains at the windows and the door, a black-lacquered frame, and two long shafts to a yoke on one yellow-brown ox.',
+		look: ['Two tall wheels of many spokes', 'A barrel roof reaching far over the ox', 'One ox at the yoke, not a horse'],
+		story: 'The murals put the lady of the house in the ox-cart and the lord on horseback beside it: the cart is the household on the move, slow and stately.',
+		yaw: 0.7,
+		make: oxCart
 	},
 	{
 		id: 'ship-baekje',
@@ -506,7 +539,7 @@ const VEHICLES: HallSpec = {
 	categories: {
 		war: { en: 'Warships', ko: '전선', floor: '#22262c' },
 		sea: { en: 'Sea-going Ships', ko: '바다 배', sign: { en: 'Ships', ko: '배' }, floor: '#232a2e' },
-		land: { en: 'Horses', ko: '말', sign: { en: 'Horses', ko: '말' }, floor: '#2b2722' },
+		land: { en: 'Horses and Carts', ko: '말과 수레', sign: { en: 'Land', ko: '뭍' }, floor: '#2b2722' },
 		craft: { en: 'Rafts and River Craft', ko: '뗏목·강배', sign: { en: 'Craft', ko: '강배' }, floor: '#2a2822' },
 		// the gods' at the back, behind every kingdom's hulls
 		gods: { en: 'The Gods’ Vehicles', ko: '신들의 탈것', sign: { en: 'Gods', ko: '신' }, floor: '#26232c' },

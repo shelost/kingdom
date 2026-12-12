@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { RelicMats } from './relicModels';
+import { swapGlb } from '../glbSwap';
 
 /**
  * Things of the gods of the living world, at true size (metres).
@@ -280,5 +281,7 @@ export function fiveDragonChariot(mats: RelicMats): THREE.Group {
 		}
 		g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, 0.06, 2, false), gold));
 	}
-	return g;
+	// Blender's chariot (scripts/blender/five-dragon-chariot.py) in its place once it loads: white lacquer
+	// and gold on two wheels 1.4 m high, the five heads carved in its breastwork. This one stands in until then.
+	return swapGlb(g, '/models/vehicles/five-dragon-chariot.glb');
 }

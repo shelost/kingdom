@@ -19,6 +19,6 @@ order: 12
 
 - **The hall is a river, not a building.** `HallSpec.river` gives the banks; there is no shell.
 - **Ships** (mount `dock`) float in their rows, waterline on the water, heaving a little. Bari's Banya Yongseon is a boat, so it floats too.
-- **What goes on land** (mount `ground`: the gaema now, the ox-cart when its glb lands) leaves the river rows. It stands in one line along the near bank, where the visitor stands (`toBank` in `hall.ts`). A row left empty is dropped.
+- **What goes on land** (mount `ground`: the gaema and the ox-cart) leaves the river rows. It stands in one line along the near bank, where the visitor stands (`toBank` in `hall.ts`). A row left empty is dropped.
 - **What rides the air** gets a high `seat`. Haemosu's chariot rides 11 m over the water on a small cloud (`onCloud` in `vehicleHall.ts`, an **INVENTION** of the stage after the clouds gods ride in musok painting). Its click box covers only where it flies.
 - **The water is Blender's.** `scripts/blender/water-normals.py` takes Blender's Ocean (an FFT wind-wave field that repeats exactly) and writes a seamless 24 m tile of wave slopes: red and green are the slope, blue is the crests. It goes to `static/models/halls/water-normal.webp`. `riverWater.ts` lays that tile twice at two sizes, drifting two ways. It shades sand and weed in the shallows and deep green-blue in the channel, and mirrors the sky by Fresnel. Keep anything you need out of the alpha channel: a lossy WebP throws away the colour wherever alpha is 0.
