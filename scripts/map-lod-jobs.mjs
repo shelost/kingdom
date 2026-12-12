@@ -66,7 +66,10 @@ if (!what || what === 'tombs') {
 		const keep = keepDiscs(t.shape, t.fp);
 		const big = Math.max(...keep.map((d) => d[2]));
 		const m0 = 3 + 0.2 * big;
-		jobs.push({ in: src, out: `static/models/map/tombs/${t.id}.glb`, tris: 20000, tex: 1024, surfaces: 'static/models/tombs/tex', clip: +siteReach(t.fp).toFixed(2), keep, fade: [+m0.toFixed(2), +(m0 + 4 + 0.3 * big).toFixed(2)], cage: 0.8, ...(preview ? { preview: join(preview, `tomb-${t.id}.png`) } : {}) });
+		const m1 = m0 + 4 + 0.3 * big;
+		// the cut holds every kept disc and its fade (a tomb's far companions stand outside its own footprint)
+		const clip = Math.max(siteReach(t.fp), ...keep.map(([x, y, r]) => Math.hypot(x, y) + r + m1));
+		jobs.push({ in: src, out: `static/models/map/tombs/${t.id}.glb`, tris: 20000, tex: 1024, surfaces: 'static/models/tombs/tex', clip: +clip.toFixed(2), keep, fade: [+m0.toFixed(2), +m1.toFixed(2)], cage: 0.8, ...(preview ? { preview: join(preview, `tomb-${t.id}.png`) } : {}) });
 	}
 	rmSync(dir, { recursive: true, force: true });
 }
