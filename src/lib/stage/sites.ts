@@ -612,7 +612,7 @@ export const STAGE_SITES: StageSite[] = [
 		timeless: true,
 		basis: {
 			kind: 'mixed',
-			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull; their high-swept sides, dark oiled timber and ochre mat sails follow the museum reconstructions of Baekje, Silla and Goguryeo ships, under the boards’ paint. The Jeju teu is the log raft the island still builds. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened mat sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
 		},
 		en: 'Vehicles',
 		ko: '탈것',
