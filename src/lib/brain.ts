@@ -37,9 +37,10 @@ export type Brain = {
 const FOLDER_NAMES: Record<string, { label: string; korean?: string; order: number }> = {
 	world: { label: 'World', korean: '세계', order: 1 },
 	story: { label: 'Story', korean: '이야기', order: 2 },
-	dress: { label: 'Dress', korean: '복식', order: 3 },
-	art: { label: 'Art', korean: '그림', order: 4 },
-	working: { label: 'Working', korean: '작업', order: 5 }
+	devices: { label: 'Devices', korean: '장치', order: 3 },
+	dress: { label: 'Dress', korean: '복식', order: 4 },
+	art: { label: 'Art', korean: '그림', order: 5 },
+	working: { label: 'Working', korean: '작업', order: 6 }
 };
 
 const ROOT = /^.*?docs\/brain\//;

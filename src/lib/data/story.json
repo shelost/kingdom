@@ -118342,7 +118342,7 @@
 					},
 					{
 						"id": "faraway-daesik",
-						"at": "Our Shahanshah is dead",
+						"at": "The Daesik came up out of a desert",
 						"alt": "Close dutch: Persian refugee half-lit, ash-quiet; magenta sleeve listening",
 						"ratio": 2,
 						"time": "night",
@@ -118410,7 +118410,7 @@
 					},
 					{
 						"id": "faraway-daesik2",
-						"at": "Our Shahanshah is dead",
+						"at": "The Daesik came up out of a desert",
 						"alt": "Persian face owns frame (ch_persian: green hat, pearl roundels, pointed beard). Ash-quiet. Magenta sleeve + Chunchu prof",
 						"ratio": 2,
 						"time": "night",
@@ -118479,7 +118479,7 @@
 					},
 					{
 						"id": "faraway-table-daesik",
-						"at": "Our Shahanshah is dead",
+						"at": "The Daesik came up out of a desert",
 						"alt": "Across table: Persian with green hat speaking; ambassador Chunchu listening",
 						"ratio": 2,
 						"time": "night",
@@ -119198,13 +119198,13 @@
 					{
 						"kind": "card",
 						"person": "persian-envoy",
-						"caption": "A refugee who still says Shahanshah for a man already ash.",
-						"ko": "이미 재가 된 사람을 아직도 샤한샤라 부르는 망명자."
+						"caption": "An envoy whose king still has the title and fewer roads every season.",
+						"ko": "왕에게는 아직 칭호가 있고, 철마다 길은 줄어드는 사신."
 					},
 					{
 						"kind": "p",
-						"html": "Chunchu sits in the white envoy silk with the magenta bands — the dress he wore to ask a Huangdi how one realm becomes one. The question is already answered twice across this table: once rising, once gone.",
-						"ko": "춘추는 자홍 띠 흰 사신 비단을 입고 앉는다 — 황제에게 어떻게 한 나라가 하나가 되는지 물으러 온 그 옷. 그 답이 이 탁자 건너에 이미 두 번 있다. 한 번은 일어서고, 한 번은 사라졌다."
+						"html": "Chunchu sits in the white envoy silk with the magenta bands. Nobody at this table needs anything from him, which he finds restful and a little suspicious.",
+						"ko": "춘추는 자홍 띠 흰 사신 비단을 입고 앉는다. 이 탁자에는 그에게 바랄 것이 있는 사람이 하나도 없다. 마음 편하고, 조금 수상하다."
 					},
 					{
 						"kind": "dialogue",
@@ -119237,14 +119237,117 @@
 					},
 					{
 						"kind": "dialogue",
-						"person": "persian-envoy",
+						"person": "chunchu",
 						"lines": [
-							"나는 도망쳐 왔소.",
-							"우리 샤한샤는 죽었소. 대식의 군대가 나라를 삼켰지. 이 동쪽 끝까지 달려와도 — 집은 이미 재요."
+							"혼자 하신 일은 아니겠지요. 고원을 혼자 모으는 사람은 없습니다."
 						],
 						"en": [
-							"I came as a refugee.",
-							"Our Shahanshah is dead. The armies of Daesik swallowed the realm. I ran as far east as the road goes — and the house is already ash."
+							"You didn’t do it alone. Nobody gathers a plateau alone."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"그렇소. 우리 임금은 모두에게 청했소. 남쪽에서 신부가 왔지.",
+							"황제의 집안에서도 한 사람이 왔소. 두 번 청한 뒤에. 두 번째에는 청하는 일을 거들 말을 끌고 갔소."
+						],
+						"en": [
+							"No. He asked everyone. The south sent him a bride.",
+							"The emperor’s own house sent another, after he asked twice. The second time he brought horse to do the asking."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그래서 황제가 응했군요."
+						],
+						"en": [
+							"And the emperor said yes."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"황제도 도리를 아는 사람이오. 물음 뒤에 말이 넉넉히 서 있으면.",
+							"돌아가서 끝내시오. 더 좋은 해를 기다리는 왕들을 많이 봤소. 그 해는 끝내 오지 않았소."
+						],
+						"en": [
+							"Emperors are reasonable men, with enough horse behind the question.",
+							"Go home and finish it. I have watched kings wait for a better year, and the better year never came."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"고원을 아주 믿으시는군요."
+						],
+						"en": [
+							"You are very sure of the plateau."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"고원이 두려워할 군대는 없소.",
+							"하나 보내 보시오. 우리가 세어 주지."
+						],
+						"en": [
+							"There is no army the plateau fears.",
+							"Send one. We will count it."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Nobody at the table argues. At the edge of the lamplight the Persian smiles into his cup.",
+						"ko": "탁자에서 아무도 반박하지 않는다. 등불 가장자리에서 파사 사람이 잔 속으로 웃는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그대는요? 한마디도 안 하시는군요."
+						],
+						"en": [
+							"And you, sir? You haven’t said a word."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"연습하는 중입니다. 이 황실은 침묵에 아주 능하십니다.",
+							"우리 임금께서 열 해 전에 병사를 청하는 편지를 들려 저를 보내셨습니다. 황제께서는 아직 생각 중이십니다."
+						],
+						"en": [
+							"I am practising. The emperor’s court is fluent in silence.",
+							"My king sent me here ten winters ago with a letter asking for soldiers. The emperor is still thinking about it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"임금께서는 어떻게 지내십니까?"
+						],
+						"en": [
+							"And your king, sir?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"살아 계십니다. 그리고 자주 옮겨 다니십니다. 대식은 아무도 지킬 생각을 하지 않은 사막에서 올라왔습니다.",
+							"우리에게는 세상에서 가장 훌륭한 군대가 있었습니다. 그 군대를 어찌나 믿었는지, 사막이 어떤지 보러 갈 생각도 하지 않았습니다."
+						],
+						"en": [
+							"He lives, and he moves a good deal. The Daesik came up out of a desert nobody had thought to guard.",
+							"We had the finest army in the world. We were so sure of it that we never went to look at the desert."
 						]
 					},
 					{
@@ -119261,13 +119364,610 @@
 					},
 					{
 						"kind": "p",
-						"html": "He laughs once, quiet, hand on the table edge. Chang’an was the end of the world. It is a middle. Across three cups: a civilization rising, a civilization gone — and he files both for a boy who is not yet king.",
-						"ko": "탁자 가장자리에 손을 얹고 짧게 웃는다. 장안이 세계의 끝인 줄 알았다. 가운데였다. 잔 셋 너머로 일어나는 문명과 사라진 문명이 있고, 그는 아직 왕이 아닌 아들을 위해 둘 다 적어 둔다."
+						"html": "He laughs once, quiet, hand on the table edge. Then the door opens without a knock, and a broad man in a long dark coat comes in, gold at the collar, beard trimmed like a legal argument. He has the face of someone who has been shown to three wrong halls and one wrong seat.",
+						"ko": "탁자 가장자리에 손을 얹고 짧게 웃는다. 그때 기척도 없이 문이 열리고, 길고 검은 외투를 입은 떡 벌어진 사내가 들어온다. 깃에는 금실, 수염은 변론문처럼 다듬었다. 엉뚱한 전각 셋과 엉뚱한 자리 하나를 거쳐 온 사람의 얼굴이다."
+					},
+					{
+						"kind": "card",
+						"person": "roman-envoy",
+						"caption": "Rome’s envoy. Half his country is in other hands, and he has opinions about whose.",
+						"ko": "로마의 사신. 나라의 절반이 남의 손에 있고, 그 손들에 대해 할 말이 많다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"아니.",
+							"그럼 그렇지. 또 그대로군."
+						],
+						"en": [
+							"No.",
+							"Of course. Of course it’s you."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"어서 오십시오. 늦으셨습니다."
+						],
+						"en": [
+							"Good evening. You are late."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"서기 말이, 불름에서 온 사람은 첸포 쪽 사람들과 같이 앉는다더군.",
+							"나는 불름 사람이 아니라고 했소. 로마 사람이오."
+						],
+						"en": [
+							"A clerk told me the men from Fulin sit with the Tsenpo’s people.",
+							"I told him I am not from Fulin. I am from Rome."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"…장부에는 불름이라고 적혀 있습니다만."
+						],
+						"en": [
+							"…The register says Fulin."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"그럼 장부가 거짓말을 한 것이오. 이 도성은 모든 것을 아주 좋은 종이에 적어 두니."
+						],
+						"en": [
+							"Then the register is a liar. Everything in this city is written on very good paper."
+						]
 					},
 					{
 						"kind": "p",
-						"html": "Wait for the thing nobody put on the board, he will say later. A bird from off the map. Turn the board when it lands.",
-						"ko": "나중에 말할 것이다. 판 위에 없는 것을 기다려라. 지도 밖에서 오는 새. 그것이 내리면 판을 뒤집어라."
+						"html": "A servant slides a fourth cup in front of him. The Roman turns it in the lamplight first, like a man checking a coin.",
+						"ko": "하인이 넷째 잔을 그의 앞에 밀어 놓는다. 로마 사람은 먼저 잔을 등불에 돌려 본다. 동전을 살피는 사람처럼."
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"신라라. 세 나라를 하나로 만들고 있다더군.",
+							"그리고 동맹을 하나 얻었다고."
+						],
+						"en": [
+							"Silla. They tell me you are making three kingdoms into one.",
+							"And that you have found yourself an ally."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"오늘 아침 기준으로는, 그렇다고 믿습니다."
+						],
+						"en": [
+							"As of this morning, I believe."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"동맹이라.",
+							"내 할아버지도 식탁에서 그 말을 쓰셨소. 말할 때 그대와 같은 웃음을 지으셨지."
+						],
+						"en": [
+							"An ally.",
+							"My grandfather used that word at dinner. He had your smile when he said it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그 동맹은 어떻게 되었습니까?"
+						],
+						"en": [
+							"What became of the ally?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"로마는 두 쪽이오. 나는 아직 우리 것인 쪽에서 왔소.",
+							"나머지 한쪽은 고트와 프랑크의 것이오. 야만인들. 글도 모르고 씻지도 않는 한심한 족속들이 우리 대리석 궁에서 손으로 밥을 먹고, 우리 책을 태워 몸을 녹이오."
+						],
+						"en": [
+							"Rome has two halves. I come from the one we still own.",
+							"The other half belongs to Goths and Franks. Savages. Illiterate, unwashed, pathetic little tribes, eating in our marble halls with their fingers and burning our books for warmth."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"그런 자들에게 나라가 반이나 어떻게 넘어가오?"
+						],
+						"en": [
+							"How does half a country go to men like that?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"우리가 불렀소.",
+							"변경을 지킬 창 몇천 자루. 살 땅. 저들이 청하기에 저들의 우두머리도 그대로 두었소."
+						],
+						"en": [
+							"We invited them.",
+							"A few thousand spears for the frontier. Land to live on. Their own captains, because they asked."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그럴듯하게 들립니다."
+						],
+						"en": [
+							"It sounds reasonable."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"그럴듯했소. 아주 그럴듯한 한 세기였지.",
+							"우리 할아버지들은 돈을 주면 내 사람이 되는 줄 알았소."
+						],
+						"en": [
+							"It was reasonable. It was a very reasonable century.",
+							"Our grandfathers thought a man you pay is a man who is yours."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"그래서?"
+						],
+						"en": [
+							"And then?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"우두머리들은 제 우두머리를 따로 두었소. 한 세대가 지나자 군대는 저들 것이 되었고, 황제는 저들이 앉아도 좋다고 허락한 사내가 되었지.",
+							"조약을 깬 적은 없소. 한 번 읽어 주었더니 '우리 것'이라고 적혀 있었을 뿐이오."
+						],
+						"en": [
+							"The captains kept their own captains. By the next generation the army was theirs, and the emperor was a man they allowed to sit down.",
+							"They never broke a treaty, you understand. They had it read to them once. It said ‘ours.’"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그럼 아무도 믿지 않으시는군요."
+						],
+						"en": [
+							"So you trust no one."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"나는 동맹을 그의 다음 허기까지만 믿소.",
+							"서명하는 날 아침에 손가락으로 그날을 세어 두시오. 그리고 하루 전에 대비하시오."
+						],
+						"en": [
+							"I trust an ally exactly as far as his next hunger.",
+							"Count the day on your fingers the morning you sign. Then be ready the day before."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"제 동맹은 이곳 황제입니다."
+						],
+						"en": [
+							"My ally is the emperor here."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"그럼 문 가까이에서 주무시오."
+						],
+						"en": [
+							"Then sleep near a door."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"무너진 건 그대 쪽 문이오. 고원에는 지킬 문이 없소."
+						],
+						"en": [
+							"Your gate fell. The plateau has no gate to hold."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"문은 누구에게나 있소, 산사람. 그대 것은 그저 아주 높을 뿐이지.",
+							"우리도 로마를 두고 그렇게 말했소. 남은 쪽은 지금도 그렇게 말하오. 나도 그쪽 사람이고."
+						],
+						"en": [
+							"Everybody has a gate, mountain-man. Yours is just very high.",
+							"We said the same of Rome. The half that is left still says it, and I come from that half."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The Tibetan decides this is funny. It visibly costs him.",
+						"ko": "토번 사람은 이것이 우스운 일이라고 마음먹는다. 그 결심이 얼굴에 드러나게 힘들어 보인다."
+					},
+					{
+						"kind": "p",
+						"html": "The Persian has been turning something over in his sleeve. It comes out as a strip of woven cloth no longer than a forearm, red and blue, soft with handling, with a border of small blue hooks on red.",
+						"ko": "파사 사람은 소매 속에서 무언가를 만지작거리고 있었다. 꺼내 보니 팔뚝만 한 직물 조각이다. 붉고 푸르고, 손때로 부드러워졌고, 붉은 바탕에 작은 푸른 갈고리 무늬 테두리가 둘려 있다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"실례하겠습니다. 두 분 다 옳으신 것 같고, 저는 그 두 쪽을 다 해 보았습니다."
+						],
+						"en": [
+							"Forgive me. I think you are both right, and I have been both."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"두 쪽 다요?"
+						],
+						"en": [
+							"Both?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"우리 임금께서는 두 가지를 믿으셨습니다. 군대는 질 수 없다는 것. 그리고 군대가 지자, 세상이 끝났다는 것.",
+							"그 하나하나가 우리에게 없던 한 해씩을 앗아 갔습니다."
+						],
+						"en": [
+							"My king believed two things. That his army could not lose. Then, when it lost, that the world had ended.",
+							"Each one cost us a year we did not have."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그럼 무엇이 참입니까?"
+						],
+						"en": [
+							"Then what is true?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"땅 위의 모든 것은 빌린 것이라는 것. 군대, 길, 왕좌.",
+							"빌려 주신 분은 모질지 않습니다. 돌려받고 싶으실 뿐입니다."
+						],
+						"en": [
+							"That everything on earth is lent. Armies, roads, thrones.",
+							"The lender is not unkind. He wants it back, that is all."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He lays the strip on the table between the cups. Chunchu, who cannot see cloth without reading it, runs a thumb along the border and stops.",
+						"ko": "그가 직물 조각을 잔 사이에 펴 놓는다. 천을 보면 읽지 않고는 못 배기는 춘추가 엄지로 테두리를 따라가다 멈춘다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"하나가 틀렸습니다. 붉어야 할 자리에 푸른 실이 들어갔군요."
+						],
+						"en": [
+							"One hook is wrong. The blue is where the red belongs."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"예. 어머니께서 일부러 그리하셨습니다."
+						],
+						"en": [
+							"Yes. My mother did that on purpose."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그렇게 솜씨 좋은 분이 말입니까?"
+						],
+						"en": [
+							"A weaver that good?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"그렇게 좋은 분이셨습니다. 흠 없는 물건은 하늘에 일이 끝났다고 알리는 셈인데, 하늘은 그런 말을 듣기 좋아하지 않으십니다.",
+							"흠 없는 것은 하늘만이 만듭니다."
+						],
+						"en": [
+							"That good. A thing with no flaw tells heaven the work is finished, and heaven does not like to be told.",
+							"Only heaven makes a perfect thing."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"틀린 실이라. 우리 임금이었다면 짜는 사람을 바꿨을 것이오."
+						],
+						"en": [
+							"A wrong thread. Our lord would have replaced the weaver."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"예. 차이는 그것인 듯합니다.",
+							"할 수 있는 만큼 잘 지으십시오. 그런 다음 실 한 가닥은 틀리게 두십시오. 마음대로 할 수 없는 구석 하나, 계획하지 않은 시간 하나를."
+						],
+						"en": [
+							"Yes. I think that is the difference.",
+							"Build it as well as you can. Then leave one thread wrong: one corner you do not command, one hour you did not plan."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"그럼 제 판에는 아무도 올려놓지 않은 것을 위한 자리를 남기겠습니다.",
+							"지도 밖에서 오는 새 한 마리. 그것이 내려앉으면 저는 판을 뒤집습니다."
+						],
+						"en": [
+							"Then on my board I will leave room for what nobody has put on it.",
+							"A bird from off the map. When it lands, I turn the board."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"흠을 일부러 남긴다니.",
+							"부주의를 종교로 삼는 건 파사 사람뿐이오."
+						],
+						"en": [
+							"A flaw on purpose.",
+							"Only a Persian would turn carelessness into a religion."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"그것을 부주의라 부르는 건 로마 사람뿐입니다. 아홉 주 내내 그 말씀을 하셨습니다."
+						],
+						"en": [
+							"Only a Roman would call it carelessness. You have been saying that for nine weeks."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"이 사람과 한 대상 행렬에서 아홉 주를 보냈소. 불에 절하고, 콧노래를 하오."
+						],
+						"en": [
+							"Nine weeks in one caravan with this man. He prays to a fire and he hums."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"이분은 잠꼬대를 하십니다. 성인들께 그리스 말로, 길게."
+						],
+						"en": [
+							"He talks in his sleep. To his saints, in Greek, at length."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "A servant brings a jug of warm yellow rice wine, fills the four small cups, and leaves before anyone can object. The Roman sniffs his.",
+						"ko": "하인이 데운 누런 쌀술 한 병을 가져와 작은 잔 넷을 채우고, 누가 불평하기 전에 물러간다. 로마 사람이 자기 잔의 냄새를 맡는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"이것은 포도주가 아니오."
+						],
+						"en": [
+							"This is not wine."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"아닙니다. 그래도 따뜻하고, 있는 건 이것뿐입니다."
+						],
+						"en": [
+							"No. But it is warm, and it is what there is."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"파사 사람과 한 탁자에 앉게 되리라고는 생각도 못 했소."
+						],
+						"en": [
+							"I never thought I would sit at one table with a Persian."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"저도 그렇습니다. 창을 들지 않은 로마 사람과는요."
+						],
+						"en": [
+							"Nor I, with a Roman who was not holding a spear at it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"나는 잔을 들고 있소. 이 도성에서는 같은 물건이오."
+						],
+						"en": [
+							"I am holding a cup. In this city it is the same thing."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"두 분이 칠백 년을 싸웠다고 들었소.",
+							"그런데 지금은 등을 같이 쓰는구려."
+						],
+						"en": [
+							"You two fought for seven hundred years, I am told.",
+							"And now you share a lamp."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "“Don’t,” say the Roman and the Persian, together. They look at each other with deep suspicion.",
+						"ko": "“그만.” 로마 사람과 파사 사람이 동시에 말한다. 둘은 깊은 의심을 담아 서로를 쳐다본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"야만인이라고 하시지만요. 이탈리아에서 가장 훌륭한 기병은 훈족이었던 걸로 압니다."
+						],
+						"en": [
+							"You say savages, you know. Your best horsemen in Italy were Huns."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"그건 달랐소. 우리는 제때 지불했으니."
+						],
+						"en": [
+							"That was different. We paid them on time."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "persian-envoy",
+						"lines": [
+							"할아버님께서도 고트에 대해 같은 말씀을 하셨겠지요."
+						],
+						"en": [
+							"So your grandfather said of the Goths."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"…따르시오."
+						],
+						"en": [
+							"…Pour."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Chunchu has said nothing for a while. He stands.",
+						"ko": "춘추는 한동안 아무 말이 없다. 그가 일어선다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"여러분. 저는 이 도성에 한 사람에게 군대를 청하러 왔습니다.",
+							"떠날 때는 더 큰 지도와 친구 셋을 얻었습니다. 장부에는 둘 중 어느 것을 적을 칸도 없습니다."
+						],
+						"en": [
+							"Gentlemen. I came to this city to ask one man for an army.",
+							"I am leaving with a larger map and three friends. The register has no column for either."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "roman-envoy",
+						"lines": [
+							"가시오, 신라 사람. 내가 그대를 좋아하기로 마음먹기 전에."
+						],
+						"en": [
+							"Go, Silla. Before I decide to like you."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "tibetan-envoy",
+						"lines": [
+							"끝내시오."
+						],
+						"en": [
+							"Finish it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "chunchu",
+						"lines": [
+							"…고맙습니다. 세 분 모두. 오늘 아침까지 제 세상은 아주 작았습니다."
+						],
+						"en": [
+							"…Thank you. All of you. I had a very small world this morning."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The Persian lifts his cup an inch. Chunchu bows to the three of them, lower than he bowed in the audience hall. By the time the door shuts, the Roman and the Persian are arguing over whose turn it is to pour.",
+						"ko": "파사 사람이 잔을 한 치쯤 들어 올린다. 춘추는 알현전에서 했던 절보다 깊이 세 사람에게 절한다. 문이 닫힐 즈음, 로마 사람과 파사 사람은 누가 따를 차례냐를 두고 다투고 있다."
 					},
 					{
 						"kind": "p",

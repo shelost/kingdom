@@ -5851,8 +5851,13 @@ export const PEOPLE: Person[] = [
 		tagline: 'Speaks for a Tsenpo who finished gathering the plateau.',
 		quote: 'Gather the water first.',
 		voice:
-			'Plain, dry, weather-report sentences. No poetry. He explains unification the way a drover explains a pass: first the herd, then the spears. Korean: blunt 하오체.',
-		events: [{ year: 648, label: 'In Chang’an, tells Chunchu how the Tsenpo united the plateau.' }],
+			'Plain, dry, weather-report sentences. No poetry. He explains unification the way a drover explains a pass: first the herd, then the spears. Proud and triumphant without boasting, because he sees no one to boast to: his lord has just finished the work, and he cannot imagine the plateau being the one surprised. Encourages Chunchu warmly. Korean: blunt 하오체.',
+		events: [
+			{
+				year: 648,
+				label: 'In Chang’an, tells Chunchu how the Tsenpo united the plateau and won a bride from the emperor’s own house, and that no army frightens the plateau.'
+			}
+		],
 		aliases: ['Tibetan Envoy', '토번 사신', 'Tubo envoy']
 	},
 	{
@@ -5862,12 +5867,35 @@ export const PEOPLE: Person[] = [
 		name: 'Persian Envoy',
 		korean: '파사 사신',
 		kingdom: 'other',
-		tagline: 'A refugee who still says Shahanshah.',
-		quote: 'The house is already ash.',
+		tagline: 'Carries a letter ten winters old, and a strip of his mother’s carpet.',
+		quote: 'Leave one thread wrong.',
 		voice:
-			'Quiet, unfinished, the politeness of a court that no longer exists. He says Daesik without drama and lets the ash do the work. Korean: careful 하십시오체 that frays.',
-		events: [{ year: 648, label: 'In Chang’an, tells Chunchu the Shahanshah is dead and Daesik has the realm.' }],
+			'Quiet, unfinished, the politeness of a court that is running out of road. The wisest of the three at the table and the one who says least: he warns against pride and against despair in the same breath, and teaches with an object (the carpet strip with its one wrong thread), never a speech. Dry about his own misfortune, gently dry about the Roman. Korean: careful 하십시오체 that frays.',
+		events: [
+			{
+				year: 648,
+				label: 'In Chang’an, tells Chunchu that nothing on earth is finished, and shows him the one wrong thread in his mother’s carpet.'
+			}
+		],
 		aliases: ['Persian Envoy', '파사 사신', 'Sasanian envoy']
+	},
+	{
+		id: 'roman-envoy',
+		gender: 'm',
+		name: 'Roman Envoy',
+		korean: '로마 사신',
+		kingdom: 'other',
+		tagline: 'Speaks for the half of Rome that is still Rome, and will tell you about the other half.',
+		quote: 'Sleep near a door.',
+		voice:
+			'Grand, exact and contemptuous: a man who has been shown to the wrong seat all his life and has a reason for each. Full sentences, legal in their symmetry, with a cold joke at the end of each. He despises the peoples who took the old half of Rome (savage, illiterate, pathetic) and is blind to how his own pride rhymes with theirs. His one lesson is that an ally is a man who has not yet found it profitable to turn; he says it as a fact of weather. Korean: clipped, haughty 하오체.',
+		events: [
+			{
+				year: 648,
+				label: 'In Chang’an, tells Chunchu how Rome hired its barbarians and lost half a country, and to trust no ally all the way.'
+			}
+		],
+		aliases: ['Roman Envoy', '로마 사신', 'Fulin envoy', 'Eastern Roman envoy', '불름 사신']
 	},
 	{
 		id: 'hayato-chief',
