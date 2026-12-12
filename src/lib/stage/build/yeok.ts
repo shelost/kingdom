@@ -121,7 +121,7 @@ export function buildYeok(_opts: BuildOptions): SiteBuild {
 	const keep = (x: number, z: number) => inCompound(x, z) < 6 || Math.abs(z - roadZ(x)) < 6;
 	scatterTrees(forest, g, NEAR, 5600, rand, (x, z) => height(x, z) > 14 && !keep(x, z), (r) => (r > 0.4 ? 'pine' : 'broad'), [9, 15]);
 	scatterTrees(forest, g, NEAR, 240, rand, (x, z) => Math.abs(Math.abs(z - streamZ(x)) - 7) < 3, () => 'willow', [7, 11]);
-	forest.add('zelkova', 9, height(9, 19.5), 19.5, 17);
+	forest.add('zelkova', 13, height(13, 21.5), 21.5, 10);
 	scatterCover(cover, g, NEAR, 5000, rand, (x, z) => !keep(x, z), 1);
 
 	/* the people: a courier riding in, another riding out, the grooms, the clerk, travellers on the road */
@@ -152,7 +152,7 @@ export function buildYeok(_opts: BuildOptions): SiteBuild {
 		radius: 120,
 		haze: '#d8d2c2',
 		water: { color: '#56706a', roughness: 0.25 },
-		wardrobe: { dress: 'silla', x: -8, z: 24, y: height(-8, 24), note: 'Silla on the road: the courier in a riding jacket and trousers, the clerk in his cap of office' },
+		wardrobe: { dress: 'silla', x: -44, z: -4, y: height(-44, -4), note: 'Silla on the road: the courier in a riding jacket and trousers, the clerk in his cap of office' },
 		life: { kingdom: 'silla', people: 0, height, folk, seed: 487 }
 	});
 }
