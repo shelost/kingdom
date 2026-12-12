@@ -12,7 +12,7 @@ bud. The edges of every plate are lined with dots punched from behind. 58 comma-
 and several hundred round gold spangles hang on twisted gold wire, so the crown trembles. Two pendants
 (수하식) hang from the band: a ring, a cord thick with small leaves, a pen-nib leaf at the end.
 See static/research/silla-cheonmachong-gold-crown.jpg and silla-hwangnam-gold-crown.jpg.
-READING: the exact count and place of each spangle (382 here) and jade; the wave line between the
+READING: the exact count and place of each spangle (500 here) and jade; the wave line between the
 band's dotted borders; the antlers' curve (they are bent in the ground).
 INVENTION: none intended. The jades are shown clean and the gold bright, as worn, not as found.
 
@@ -117,7 +117,10 @@ def hang_points_tree():
         xc = SW + (GAP + AW) * kx - AW / 2
         for s in (-1, 1):
             sp += [(s * (SW + GAP * 0.5), y + AW * 0.5), (s * xc, y + AW * 0.55), (s * xc, y + RISE * 0.62),
-                   (s * (xc + 0.004), y + RISE + BUD[1] * 0.3), (s * (xc - 0.004), y + RISE + BUD[1] * 0.55)]
+                   (s * (xc + 0.004), y + RISE + BUD[1] * 0.3), (s * (xc - 0.004), y + RISE + BUD[1] * 0.55),
+                   # more on the arm's outer edge and along the stem's sides: the real crown is thick with them
+                   (s * (xc + AW * 0.42), y + RISE * 0.25), (s * (xc + AW * 0.45), y + RISE * 0.9),
+                   (s * (SW * 0.75), y + RISE * 0.75), (s * (SW + GAP * 0.5), y - 0.012)]
             jd.append((s * xc, y + RISE + BUD[1] * 0.42, 0.027 - i * 0.0015, s < 0))
         jd.append((0, y + 0.036, 0.03 - i * 0.002, i % 2 == 1))
     for (u, v) in ((-0.014, STEM_TOP + 0.02), (0.014, STEM_TOP + 0.02), (-0.008, STEM_TOP + 0.034), (0.009, STEM_TOP + 0.036), (0, STEM_TOP + 0.008)):
@@ -129,15 +132,15 @@ def hang_points_tree():
 n_sp = 0
 n_jd = 0
 for ang in (0.0, 1.5, -1.5):
-    M = rk.ring_frame(ang, BAND_R - T - 0.0003, TOP, flare=0.1)
+    M = rk.ring_frame(ang, BAND_R - T - 0.0003, TOP, flare=0.19)
     rk.plate('gold', TREE, T, M, -T)
     rk.dots('gold', M, TREE_DOTS, 0.0)
     sp, jd = hang_points_tree()
     for (u, v) in sp:
-        rk.spangle('spangle', M, u, v, 0.0, r=0.0037 + rnd.random() * 0.0006, rnd=rnd)
+        rk.spangle('spangle', M, u, v, 0.0, r=0.0037 + rnd.random() * 0.0006, rnd=rnd, seg=10)
         n_sp += 1
     for (u, v, L, flip) in jd:
-        rk.gogok('jade', M, u, v, 0.0, L, flip, rnd)
+        rk.gogok('jade', M, u, v, 0.0, L, flip, rnd, rings=9)
         n_jd += 1
     # the two rivets that hold the upright to the band, seen from outside
     Mo = rk.ring_frame(ang, BAND_R, 0)
@@ -152,7 +155,7 @@ def bez(p0, p1, p2, n=10):
 
 for sign in (1, -1):
     ang = sign * 2.36
-    M = rk.ring_frame(ang, BAND_R - T - 0.0003, TOP, flare=0.12)
+    M = rk.ring_frame(ang, BAND_R - T - 0.0003, TOP, flare=0.22)
     # the beam: it climbs leaning toward the back of the head and sways as an antler does
     spine = []
     for i in range(25):
@@ -179,10 +182,10 @@ for sign in (1, -1):
         jd.append((ex, ey + 0.012, 0.024, d < 0))
     jd.append((spine[-1][0], spine[-1][1] + 0.012, 0.024, sign < 0))
     for (u, v) in sp:
-        rk.spangle('spangle', M, u, v, T * 0.8, r=0.0037 + rnd.random() * 0.0006, rnd=rnd)
+        rk.spangle('spangle', M, u, v, T * 0.8, r=0.0037 + rnd.random() * 0.0006, rnd=rnd, seg=10)
         n_sp += 1
     for (u, v, L, flip) in jd:
-        rk.gogok('jade', M, u, v, T * 0.8, L, flip, rnd)
+        rk.gogok('jade', M, u, v, T * 0.8, L, flip, rnd, rings=9)
         n_jd += 1
     Mo = rk.ring_frame(ang, BAND_R, 0)
     for u in (-0.004, 0.004):
@@ -193,16 +196,16 @@ jades_band = 58 - n_jd
 for i in range(jades_band):
     a = -1.95 + i / (jades_band - 1) * 3.9
     M = rk.ring_frame(a, BAND_R, 0)
-    rk.gogok('jade', M, 0, 0.012, 0.0, 0.033 - abs(a) * 0.002, i % 2 == 0, rnd)
+    rk.gogok('jade', M, 0, 0.012, 0.0, 0.033 - abs(a) * 0.002, i % 2 == 0, rnd, rings=9)
     n_jd += 1
-band_sp = 382 - n_sp
+band_sp = 500 - n_sp
 per = max(band_sp // 2, 1)
 for row, v in ((0, 0.006), (1, -0.011)):
     cnt = per if row == 0 else band_sp - per
     for i in range(cnt):
         a = -2.9 + (i + 0.5 * row) / cnt * 5.8
         M = rk.ring_frame(a, BAND_R, 0)
-        rk.spangle('spangle', M, 0, v, 0.0, r=0.0038 + rnd.random() * 0.0006, rnd=rnd)
+        rk.spangle('spangle', M, 0, v, 0.0, r=0.0038 + rnd.random() * 0.0006, rnd=rnd, seg=10)
         n_sp += 1
 print(f'[crown] {n_sp} spangles, {n_jd} jades')
 
@@ -242,11 +245,12 @@ for s in (1, -1):
 
 # ------------------------------------------------------------------ materials
 M_ = {}
-rk.gold(M_, 'gold', 0.27, scale=90, vary=0.1, wear=(1.0, 0.8, 0.42), wear_dist=0.0012)
+rk.gold(M_, 'gold', 0.27, scale=90, vary=0.1, wear=(1.0, 0.8, 0.42), wear_dist=0.0012, hammer=(260, 0.22), rough_var=(0.18, 0.36))
 rk.gold(M_, 'spangle', 0.22, scale=200, vary=0.14)
-rk.jade(M_, 'jade', 0.2)
+# Cheonmachong's jades are milky, nearly white, clouded with pale green
+rk.jade(M_, 'jade', 0.18, pale=(0.64, 0.75, 0.63), deep=(0.18, 0.43, 0.3))
 
 VIEWS = (((0.0, -1.5, 0.12), (0, 0, 0.03), 50), ((0.75, -0.75, 0.42), (0, 0, 0.1), 50), ((0.05, -0.36, 0.2), (0, -0.09, 0.14), 60))
 objs = bkit.finish(OUT, M_, {'gold': 0.5, 'spangle': 0.25, 'jade': 0.25}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS,
-                   ao_distance=0.012, ground=None)
-print('[crown] triangles', rk.tri_count(objs))
+                   ao_distance=0.012, ground=None, pbr=('gold',), pbr_scale=1.0)
+print('[crown] triangles', rk.tri_count(objs), {o.name: rk.tri_count([o]) for o in objs})
