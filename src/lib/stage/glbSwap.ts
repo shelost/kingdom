@@ -20,10 +20,28 @@ function getLoader(): GLTFLoader {
 	return loader;
 }
 
+let recording: Promise<unknown>[] | null = null;
+
+/** Run `build` and return the glb loads it asked for, so a caller that draws once can wait for them. */
+export function loadsDuring(build: () => void): Promise<unknown>[] {
+	const outer = recording;
+	const mine: Promise<unknown>[] = [];
+	recording = mine;
+	try {
+		build();
+	} finally {
+		recording = outer;
+	}
+	return mine;
+}
+
 /** The glb at `path` (a `/models/...` path), fetched once; null if it cannot be had. */
 export function loadGlb(path: string): Promise<THREE.Group | null> {
 	let p = cache.get(path);
-	if (p) return p;
+	if (p) {
+		recording?.push(p);
+		return p;
+	}
 	p = new Promise<THREE.Group | null>((resolve) => {
 		if (typeof window === 'undefined') return resolve(null);
 		getLoader().load(
@@ -46,6 +64,7 @@ export function loadGlb(path: string): Promise<THREE.Group | null> {
 		);
 	});
 	cache.set(path, p);
+	recording?.push(p);
 	return p;
 }
 

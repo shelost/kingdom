@@ -20,6 +20,7 @@ import { surfaceKit } from '$lib/stage/build/relicSurface';
 import { TOMBS } from '$lib/tombs';
 import { RAISE, buildTomb, footprint } from '$lib/stage/build/tombModels';
 import { loadSite, siteOf } from '$lib/stage/build/tombSites';
+import { loadsDuring } from '$lib/stage/glbSwap';
 
 let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
@@ -125,10 +126,14 @@ function piece(id: string): { group: THREE.Group; radius: number; half: number; 
 	return out;
 }
 
-/** Bring in what piece `id` needs before it can be made: a bust of the hall of bodies needs the bodies' files. */
+/**
+ * Bring in what piece `id` needs before it can be drawn: a bust of the hall of bodies needs the bodies' files;
+ * a Blender prop (`relicProps.ts`) needs its glb, or the card is drawn once with the empty stand-in box.
+ */
 export async function ready(id: string): Promise<void> {
 	if (bodyPiece(id)) await loadBodies();
-	if (id.startsWith('tomb:')) await loadSite(id.slice(5));
+	else if (id.startsWith('tomb:')) await loadSite(id.slice(5));
+	else if (setup()) await Promise.all(loadsDuring(() => piece(id)));
 }
 
 /** Whether a hall has a piece by this id. */
