@@ -118,5 +118,35 @@
     "reading": "The paved apron of flat stones, the stone weight tied in a rope net, the measures.",
     "invention": "The gourd dipper on the curb; where the things stand.",
     "preview": "scripts/blender/previews/stages/goguryeo-well.jpg"
+  },
+  {
+    "id": "goguryeo-house",
+    "title": "Goguryeo commoner's thatched house with its ondol flue and chimney (초가)",
+    "glb": "/models/stages/goguryeo-house.glb",
+    "script": "scripts/blender/goguryeo-house.py",
+    "triangles": 16512,
+    "kb": 1728,
+    "code": {
+      "import": "$lib/stage/build/kit: Town (HouseKind 'thatch', houseGeometry('#c9a86c', '#e2d4b6', true)), placed by compound() in $lib/stage/build/common",
+      "call": "put(house, mu, mv, 0, mw, md, (o.rich ? 4.6 : 4) + rand() * 0.8)   // house = 'thatch' when !o.rich"
+    },
+    "where": "The thatched main houses and wings of every compound() yard (Ansi's valley hamlet, ansi.ts about line 201; Daeya's and Asuka's hamlets; the Goguryeo town wards). Town instances the unit 'thatch' geometry scaled to [mw, h, md] (mw 7.5 to 16, md 5.2 to 6.4). As the near LOD put the glb at each 'thatch' item, origin on the ground at the footprint's middle, front (+Z here) toward the yard, scaled uniformly by md / 4.4 (or by mw / 7.6 for long houses, and then stretch x only). The yard earth patch is part of the model (12.6 x 9.2 m), so it covers the yard round the house.",
+    "up": "glTF Y-up. The front with the doors faces +Z; the long side runs along X (7.6 m between post lines, 9.2 m over the thatch); the chimney stands off the +X end. Origin at the middle of the footprint on the ground; the ridge is about 4.3 m up.",
+    "camera": {
+      "both": [
+        -8.5,
+        4.2,
+        10.5
+      ],
+      "target": [
+        0.4,
+        1.7,
+        0
+      ]
+    },
+    "record": "The Old Book of Tang: Goguryeo commoners roof their houses with thatch (only temples, shrines, the palace and offices use tile), and the poor dig long pits (長坑) under which they burn a fire to keep warm in winter. Digs (Dongdaeja at Ji'an, the Achasan forts, Jeongneungsa) found that flue: an L-shaped bench of stone and clay (쪽구들) from the hearth along the walls, out through the wall to a chimney standing apart from the house. In Anak No. 3's mural the kitchen sits under the same roof as the rooms.",
+    "reading": "Timber posts with wattle-and-clay walls on a footing of field stones, the hipped shape of the thatch, the barred window, the plank door.",
+    "invention": "The measures (7.6 by 4.4 m, three bays: kitchen and two rooms), the firewood, the jars, the straw ropes over the roof.",
+    "preview": "scripts/blender/previews/stages/goguryeo-house.jpg"
   }
 ]
