@@ -22,13 +22,13 @@ const BOUNDS: Record<string, [number, number, number, number, number, number]> =
 	querns: [-0.71, 0.7, 0, 0.42, -0.34, 0.34],
 	// the stage builder's well (static/models/stages): its shaft runs 2.6 m below y = 0, hidden under the dais
 	'goguryeo-well': [-4.32, 3.2, 0, 4.09, -3.2, 3.2],
-	'clay-lamp': [-0.08, 0.08, 0, 0.26, -0.08, 0.08],
-	'wick-scissors': [-0.16, 0.1, 0, 0.02, -0.03, 0.03],
+	'clay-lamp': [-0.077, 0.077, 0, 0.254, -0.077, 0.077],
+	'wick-scissors': [-0.138, 0.075, 0, 0.012, -0.028, 0.028],
 	'lacquer-table': [-0.301, 0.834, 0, 0.378, -0.214, 0.214],
-	'bronze-mirror': [-0.15, 0.15, 0, 0.37, -0.1, 0.1],
-	'farm-tools': [-0.75, 0.75, 0, 0.06, -0.48, 0.48],
+	'bronze-mirror': [-0.15, 0.15, 0, 0.365, -0.1, 0.06],
+	'farm-tools': [-0.751, 0.753, 0, 0.067, -0.475, 0.475],
 	juryeonggu: [-0.024, 0.024, 0, 0.048, -0.024, 0.024],
-	'lotus-end-tiles': [-0.46, 0.45, 0, 0.17, -0.1, 0.32],
+	'lotus-end-tiles': [-0.457, 0.441, 0, 0.164, -0.325, 0.024],
 	loom: [-0.834, 0.835, 0, 0.54, -0.29, 0.51]
 };
 

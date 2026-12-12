@@ -1,0 +1,452 @@
+[
+  {
+    "id": "goguryeo-stove",
+    "title": "A Goguryeo clay stove with its chimney (부뚜막), an iron cauldron in its pot hole and a siru steaming on top:",
+    "glb": "/models/props/goguryeo-stove.glb",
+    "script": "scripts/blender/goguryeo-stove.py",
+    "triangles": 7187,
+    "kb": 129,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('goguryeo-stove')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'goguryeo-stove' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the stove's foot is at z = 0, its long axis on X, the fire mouth to -X, the chimney to +X.",
+    "bounds": {
+      "min": [
+        -0.661,
+        0.0,
+        -0.205
+      ],
+      "max": [
+        0.39,
+        0.82,
+        0.205
+      ]
+    },
+    "record": "Goguryeo tombs give stoves in miniature: the iron stove from Unsan Yongho-dong tomb 1 (National Museum of Korea) and clay stoves from the Ji'an tombs. They share one plan: a long box with the fire mouth at one end, a raised plate standing over that mouth, one round hole on top for the cauldron, and the flue running out of the far end into a chimney. Full-size stoves of the same plan, built of stone slabs and clay, were dug with their iron cauldrons in the Goguryeo forts on the Han (Guui-dong, Achasan). The Anak tomb 3 kitchen paints a cook at such a stove with a steamer on it, a second woman feeding the fire.",
+    "reading": "the measures (a portable stove 78 cm long); the plate's height; the chimney's round section and height; the Goguryeo buff ware of the siru, with its strap handles and many holes.",
+    "invention": "the firewood and the ash.",
+    "preview": "scripts/blender/previews/props/goguryeo-stove.jpg"
+  },
+  {
+    "id": "siru",
+    "title": "A siru (시루), the earthenware steamer of the Three Kingdoms, in the grey stoneware of Silla and Baekje.",
+    "glb": "/models/props/siru.glb",
+    "script": "scripts/blender/siru.py",
+    "triangles": 2568,
+    "kb": 61,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('siru')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'siru' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the foot's centre is at the origin, the handles along X.",
+    "bounds": {
+      "min": [
+        -0.228,
+        0.0,
+        -0.204
+      ],
+      "max": [
+        0.228,
+        0.305,
+        0.204
+      ]
+    },
+    "record": "siru are among the commonest pots dug from Three Kingdoms houses, forts and kilns, in every kingdom: a wide-mouthed pot whose flat floor is pierced with steam holes, set over a cauldron or a pot on the stove so the steam rises through grain or rice cake. The southern ones carry two bull-horn handles (우각형 파수) at the sides; Baekje's often have one round hole in the middle and a ring of holes round it. Grey stoneware fired hard in tunnel kilns is the Silla and Gaya ware. The Anak tomb 3 kitchen (357) paints a steamer standing on the stove.",
+    "reading": "this one's measures (30 cm tall, 38 cm across the mouth) and its nine holes, a common southern pattern among several; the two incised lines round the shoulder.",
+    "invention": "none intended.",
+    "preview": "scripts/blender/previews/props/siru.jpg"
+  },
+  {
+    "id": "iron-cauldron",
+    "title": "The iron cauldron (솥, 鐵釜) of the Three Kingdoms, with its wooden lid.",
+    "glb": "/models/props/iron-cauldron.glb",
+    "script": "scripts/blender/iron-cauldron.py",
+    "triangles": 2633,
+    "kb": 49,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('iron-cauldron')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'iron-cauldron' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the bottom of the belly at the origin.",
+    "bounds": {
+      "min": [
+        -0.217,
+        0.0,
+        -0.217
+      ],
+      "max": [
+        0.217,
+        0.263,
+        0.217
+      ]
+    },
+    "record": "cast-iron cauldrons with a broad flange (전) round the shoulder are dug from Goguryeo forts on the Han river (the Guui-dong and Achasan forts, where one still sat in its stove) and from Silla and Gaya tombs; the flange is what hangs the pot in the stove's hole, the round belly in the fire. The iron is cast, not forged: the mould's seam runs round under the flange.",
+    "reading": "the measures (33 cm across the belly, 43 across the flange); the lid of boards, which does not survive and is read from later use.",
+    "invention": "none intended beyond the lid's joinery.",
+    "preview": "scripts/blender/previews/props/iron-cauldron.jpg"
+  },
+  {
+    "id": "storage-jars",
+    "title": "Storage jars (항아리) of the three kingdoms, side by side: a great Silla stoneware jar on its straw ring,",
+    "glb": "/models/props/storage-jars.glb",
+    "script": "scripts/blender/storage-jars.py",
+    "triangles": 8896,
+    "kb": 153,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('storage-jars')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'storage-jars' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the ground at z = 0. Silla's jar at the origin, Goguryeo's to +X, Baekje's to -X.",
+    "bounds": {
+      "min": [
+        -0.775,
+        0.0,
+        -0.275
+      ],
+      "max": [
+        0.835,
+        0.732,
+        0.275
+      ]
+    },
+    "record": "grain, water, salt, wine and the fermented pastes (Records of the Three Kingdoms 30 says Goguryeo is good at brewing and storing, 善藏釀) were kept in jars. The great round-bottomed jars (대호) of Silla and Gaya are hard grey stoneware, their necks combed with wave bands (파상문) and their shoulders often flecked with natural ash glaze; a round-bottomed jar stands on a ring. Goguryeo's jars are fine buff or grey earthenware, flat-based, with four horizontal strap handles on the shoulder (네귀 달린 항아리). Baekje's short-necked jars (단경호) are grey, round-bodied, beaten with a paddle so a lattice shows.",
+    "reading": "each jar's measures and the number of wave bands; the paddle lattice as a faint texture.",
+    "invention": "the rope tied round the Silla jar's neck; the board lid on the Goguryeo jar.",
+    "preview": "scripts/blender/previews/props/storage-jars.jpg"
+  },
+  {
+    "id": "treadmill-pestle",
+    "title": "The treadmill pestle (디딜방아) and its stone mortar, as the Anak tomb 3 mural (357) paints the mill-house.",
+    "glb": "/models/props/treadmill-pestle.glb",
+    "script": "scripts/blender/treadmill-pestle.py",
+    "triangles": 1310,
+    "kb": 58,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('treadmill-pestle')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'treadmill-pestle' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the ground at z = 0. The beam runs along X: the mortar and pestle to +X, the treader's end to -X.",
+    "bounds": {
+      "min": [
+        -1.6,
+        -0.12,
+        -1.1
+      ],
+      "max": [
+        2.4,
+        1.15,
+        1.1
+      ]
+    },
+    "record": "the east side chamber of Anak tomb 3 paints a mill-house: a woman treads the end of a single long beam that pivots on an axle between two posts, the pestle at the far end drops into a mortar in the floor, and a second woman winnows beside it. The Korean Studies wiki notes the same single-beam type at the Goguryeo forts on Mount Acha, where stone mortars were dug. This is the one-legged pestle (외다리방아); the forked two-legged pestle of later Korea is not shown.",
+    "reading": "the beam's length (2.7 m) and the pivot's place; the handhold rail the treader grips; the granite block of the mortar set half in the ground; the hulled grain in it.",
+    "invention": "none beyond the measures.",
+    "preview": "scripts/blender/previews/props/treadmill-pestle.jpg"
+  },
+  {
+    "id": "querns",
+    "title": "Querns: the saddle quern with its rubbing stone (갈판과 갈돌), and a rotary quern (맷돌).",
+    "glb": "/models/props/querns.glb",
+    "script": "scripts/blender/querns.py",
+    "triangles": 2314,
+    "kb": 106,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('querns')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'querns' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the ground at z = 0. The saddle quern to -X, the rotary quern to +X.",
+    "bounds": {
+      "min": [
+        -0.71,
+        0.0,
+        -0.34
+      ],
+      "max": [
+        0.7,
+        0.42,
+        0.34
+      ]
+    },
+    "record": "saddle querns, a long slab worn hollow and a stone rubbed to and fro on it, are dug from the peninsula's village sites from the Neolithic on, and stay in use into the first centuries AD. Rotary querns, an upper stone turned on a lower one with grain fed through a hole, were in use in Han China and its commanderies.",
+    "reading": "that the households of the Three Kingdoms ground with rotary querns as well; this is assumed, and the date of the rotary quern's spread on the peninsula is still TO VERIFY. The upper stone's wooden handle, the feed hole and the spindle follow later Korean maetdol.",
+    "invention": "the flour and the grain on the stones.",
+    "preview": "scripts/blender/previews/props/querns.jpg"
+  },
+  {
+    "id": "clay-lamp",
+    "title": "A clay oil lamp (등잔): a shallow stoneware dish with its wick, set on a footed stand, as dug at Wolji.",
+    "glb": "/models/props/clay-lamp.glb",
+    "script": "scripts/blender/clay-lamp.py",
+    "triangles": 3940,
+    "kb": 56,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('clay-lamp')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'clay-lamp' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the stand's foot at z = 0.",
+    "bounds": {
+      "min": [
+        -0.077,
+        0.0,
+        -0.077
+      ],
+      "max": [
+        0.077,
+        0.254,
+        0.077
+      ]
+    },
+    "record": "the lamps of the Three Kingdoms are small open dishes of fired clay holding oil, the wick laid in the oil with its end over the rim; their rims are blackened by the flame. Many were dug from Wolji, the palace pond of Silla at Gyeongju, together with the gilt-bronze wick scissors that trimmed them.",
+    "reading": "the dish's measures (11 cm across) and the pinched spout for the wick; the footed stand under it, after Silla's pedestal dishes with their cut-out windows.",
+    "invention": "the oil's level; the wick of twisted hemp.",
+    "preview": "scripts/blender/previews/props/clay-lamp.jpg"
+  },
+  {
+    "id": "wick-scissors",
+    "title": "The gilt-bronze wick scissors of Wolji (경주 동궁과 월지 출토 금동가위), for trimming lamp and candle wicks.",
+    "glb": "/models/props/wick-scissors.glb",
+    "script": "scripts/blender/wick-scissors.py",
+    "triangles": 1450,
+    "kb": 64,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('wick-scissors')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'wick-scissors' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up and the scissors lie flat, slightly open, the pivot at the origin, the blades toward +X.",
+    "bounds": {
+      "min": [
+        -0.138,
+        -0.001,
+        -0.028
+      ],
+      "max": [
+        0.075,
+        0.012,
+        0.028
+      ]
+    },
+    "record": "found in 1975 in the palace pond Wolji (Anapji), Gyeongju; Gyeongju National Museum; 25.5 cm long; Unified Silla, 7th to 8th century; gilt bronze, most of the gilding now gone; a Treasure (numbered 1844 in a wiki listing, to confirm). Each blade carries a raised half-round rim along its outer edge, so that when the blades close the two rims make a little box and the cut wick falls into it instead of onto the table. The handle arms are chased with vine scrolls on a ground of punched rings (어자문, fish roe).",
+    "reading": "the loop handles' size, the open angle, the depth of the rims; the chasing as a pattern in the metal's relief rather than modelled cut by cut.",
+    "invention": "none intended. The gilding is shown worn through, as it is now.",
+    "preview": "scripts/blender/previews/props/wick-scissors.jpg"
+  },
+  {
+    "id": "lacquer-table",
+    "title": "A low lacquered dining table laid for one, as the Goguryeo murals set them before their diners, with a round tray.",
+    "glb": "/models/props/lacquer-table.glb",
+    "script": "scripts/blender/lacquer-table.py",
+    "triangles": 7687,
+    "kb": 107,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('lacquer-table')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'lacquer-table' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the floor at z = 0. The table's long side along X, the diner's side toward -Y. The tray to +X.",
+    "bounds": {
+      "min": [
+        -0.301,
+        0.0,
+        -0.214
+      ],
+      "max": [
+        0.834,
+        0.378,
+        0.214
+      ]
+    },
+    "record": "the Muyongchong mural shows the master receiving monks, each seated before his own small table on legs, high-footed dishes on it; Gakjeochong shows the master on a platform bed with his wives, small tables before them. Each diner has a table of his own. Lacquered wood, black outside and red inside, comes from Silla tombs (Hwangnam Daechong) and from Wolji; King Muryeong's tomb held bronze spoons and chopsticks (the oldest chopsticks dug in Korea).",
+    "reading": "the table's measures (60 × 40 cm, 26 cm high) and its four splayed legs, after the murals; black lacquer with a red rim; the round tray with a low wall. The dishes follow Silla stoneware: a lidded footed bowl, a high-footed cup, and a lacquer bowl.",
+    "invention": "the arrangement; the food (rice in the lacquer bowl).",
+    "preview": "scripts/blender/previews/props/lacquer-table.jpg"
+  },
+  {
+    "id": "bronze-mirror",
+    "title": "A bronze mirror on its stand: the beast-band mirror of King Muryeong's tomb (의자손수대경, 宜子孫獸帶鏡).",
+    "glb": "/models/props/bronze-mirror.glb",
+    "script": "scripts/blender/bronze-mirror.py",
+    "triangles": 4152,
+    "kb": 115,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('bronze-mirror')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'bronze-mirror' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the stand's foot at z = 0. The mirror's back faces -Y (toward the viewer), its polished face +Y.",
+    "bounds": {
+      "min": [
+        -0.15,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        0.15,
+        0.365,
+        0.06
+      ]
+    },
+    "record": "King Muryeong's tomb (opened 1971; Gongju National Museum) held three bronze mirrors, among them the beast-band mirror with the wish 宜子孫 (\"may it profit sons and grandsons\"), 23.2 cm across: a round cast plate polished bright on its face, its back carrying a central knob for the cord, a ring of small bosses (乳) round the knob, a band of beasts in low relief between them, and a broad rim with a sawtooth band. Bronze mirrors come from the tombs of every kingdom.",
+    "reading": "the profile and heights of the bands; the beasts as a relief texture, not modelled one by one; the green-brown patina of the back with the face kept bright, as in use.",
+    "invention": "the stand. No stand of the period survives on the peninsula; this one, a black lacquer frame with a crossbar and a red silk cord through the knob, is the chronicle's, after Han and Tang mirror stands.",
+    "preview": "scripts/blender/previews/props/bronze-mirror.jpg"
+  },
+  {
+    "id": "farm-tools",
+    "title": "Iron farm tools of the Three Kingdoms laid on a straw mat: a spade with its U-shaped iron edge, a plough",
+    "glb": "/models/props/farm-tools.glb",
+    "script": "scripts/blender/farm-tools.py",
+    "triangles": 974,
+    "kb": 56,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('farm-tools')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'farm-tools' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the ground at z = 0. The tools lie along X on the mat.",
+    "bounds": {
+      "min": [
+        -0.751,
+        0.0,
+        -0.475
+      ],
+      "max": [
+        0.753,
+        0.067,
+        0.475
+      ]
+    },
+    "record": "iron tools are dug from Gaya, Silla and Goguryeo graves and forts: U-shaped iron edges (U자형 쇠날) that shod the end of a wooden spade or hoe, V-shaped plough shares (보습) and share-guards, iron hoes, three-pronged rakes (쇠스랑) and flat-bladed sickles (쇠낫) whose tang is bent to be hafted. The iron went on only where the earth wears the tool; the rest is wood. The Samguk Sagi has Silla's King Jijeung order ox-ploughing in 502 (始用牛耕).",
+    "reading": "the hafts and their lengths (they do not survive); the wooden blades the U-edges shod; how the pieces lie.",
+    "invention": "the straw mat.",
+    "preview": "scripts/blender/previews/props/farm-tools.jpg"
+  },
+  {
+    "id": "loom",
+    "title": "A backstrap loom (허리틀) set up with cloth half woven, a spindle with its clay whorl, and a dish of whorls.",
+    "glb": "/models/props/loom.glb",
+    "script": "scripts/blender/loom.py",
+    "triangles": 4052,
+    "kb": 58,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('loom')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'loom' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the floor at z = 0. The warp runs along X: the stakes at -X, the breast beam and strap at +X,",
+    "bounds": {
+      "min": [
+        -0.834,
+        -0.05,
+        -0.29
+      ],
+      "max": [
+        0.835,
+        0.54,
+        0.51
+      ]
+    },
+    "record": "spindle whorls (가락바퀴) of fired clay and stone are among the commonest finds of every Three Kingdoms village; the records say the Samhan grew hemp and silk (Records of the Three Kingdoms 30: they know sericulture and make cloth of silk and hemp), and Silla's queens set the women of the capital to spinning contests (the gabae of Samguk Sagi 1, under King Yuri).",
+    "reading": "the loom itself. No loom of the period survives; the backstrap loom, the weaver's body keeping the warp taut by a strap round her back, is the oldest kind and is read here after the loom parts of later Korean and Japanese finds. Its warp beam lashed to two stakes, the shed rod, the heddle rod with its leashes, the sword beater and the breast beam, follow that type. The whorls' shapes (a truncated cone, a disc, a drum) are the kinds dug.",
+    "invention": "the hemp's colour; the cloth's length.",
+    "preview": "scripts/blender/previews/props/loom.jpg"
+  },
+  {
+    "id": "lotus-end-tiles",
+    "title": "Lotus end-tiles (연화문 수막새) of the three kingdoms side by side, and Silla's smiling face tile.",
+    "glb": "/models/props/lotus-end-tiles.glb",
+    "script": "scripts/blender/lotus-end-tiles.py",
+    "triangles": 14248,
+    "kb": 179,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('lotus-end-tiles')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'lotus-end-tiles' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the tiles stand faces to -Y on their bottom edges at z = 0, along X: Goguryeo, Baekje, Silla, the face.",
+    "bounds": {
+      "min": [
+        -0.457,
+        0.0,
+        -0.325
+      ],
+      "max": [
+        0.441,
+        0.164,
+        0.024
+      ]
+    },
+    "record": "the round end-tile capped the lowest convex tile of each row at the eaves, moulded with a lotus once Buddhism came. Each kingdom's lotus is its own and is how archaeologists date a site: Goguryeo: sharp, narrow, ridged petals (often six or eight) split by raised dividing lines, a big round boss at the centre; red-brown or grey. Baekje: eight broad, soft petals whose tips turn up in a little curl, small dots between them, a boss set with seed dots; the gentlest of the three (the Buyeo and Gongju sites). Silla: first taken from Baekje and Goguryeo, then its own; by the seventh century eight petals with a central ridge, a ring of beads (연주문) round the edge. The face tile (얼굴무늬 수막새) from the Yeongmyosa temple site, Gyeongju, 7th century, Gyeongju National Museum (Treasure 2010): a moulded face with a soft smile, called \"the smile of Silla\"; part of its lower right side is broken off.",
+    "reading": "the measures (about 14–16 cm across) and the counts of petals and dots in each; the relief's height; the face's features, modelled after photographs, not cast from the tile.",
+    "invention": "none intended.",
+    "preview": "scripts/blender/previews/props/lotus-end-tiles.jpg"
+  },
+  {
+    "id": "go-board",
+    "title": "The go board of the Shōsōin (木画紫檀棊局), the board tradition says Baekje's King Uija sent to Yamato, with its",
+    "glb": "/models/props/go-board.glb",
+    "script": "scripts/blender/go-board.py",
+    "triangles": 8620,
+    "kb": 140,
+    "code": {
+      "import": "$lib/stage/build/relicCulture: badukBoard",
+      "call": "badukBoard(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'baduk-board' (the code board stands in until the glb loads)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the floor at z = 0, the board's centre over the origin, its drawers to -Y and +Y.",
+    "bounds": {
+      "min": [
+        -0.421,
+        0.0,
+        -0.246
+      ],
+      "max": [
+        0.441,
+        0.133,
+        0.304
+      ]
+    },
+    "record": "the Shōsōin at Nara keeps a go board of red sandalwood (zitan) with inlay, about 49 cm square and 13 cm high: nineteen lines each way inlaid in ivory, seventeen flower-shaped star points, sides of inlaid panels, a pedestal cut with arched openings, and a drawer on each of two sides that opens with the other. With it are stones of dyed ivory, red (紅牙撥鏤棊子) and dark blue (紺牙撥鏤棊子), engraved with birds. The Shōsōin inventory of 756 lists a red-lacquered cabinet as the gift of 義慈, king of Baekje, to the Inner Minister (Fujiwara no Kamatari); the board is traditionally held to have come with it. Samguk Sagi says Baekje's King Gaero loved go (the monk Dorim's game, 475).",
+    "reading": "that the board itself is Baekje's (some hold it Tang); the arrangement of the seventeen star points (four more than the nine of today, here set symmetrically); the side panels as plain ivory-framed fields; the stones' birds left out; the boxes as black lacquer with silver inlay bands.",
+    "invention": "the game in play.",
+    "preview": "scripts/blender/previews/props/go-board.jpg"
+  },
+  {
+    "id": "juryeonggu",
+    "title": "Juryeonggu (주령구, 酒令具), Silla's fourteen-sided drinking die from Wolji, with its fourteen forfeits.",
+    "glb": "/models/props/juryeonggu.glb",
+    "script": "scripts/blender/juryeonggu.py",
+    "triangles": 332,
+    "kb": 55,
+    "code": {
+      "import": "$lib/stage/build/dailyLife: prop",
+      "call": "prop('juryeonggu')(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), Daily life row, exhibit 'juryeonggu' (DAILY_LIFE in dailyLife.ts)",
+    "up": "glTF Y-up, front +Z (Blender -Y). Z is up; the die rests on a square face at z = 0, centred on the origin.",
+    "bounds": {
+      "min": [
+        -0.024,
+        0.0,
+        -0.024
+      ],
+      "max": [
+        0.024,
+        0.048,
+        0.024
+      ]
+    },
+    "record": "found in 1975 in the mud of Wolji (Anapji), the pond of the Silla palace at Gyeongju; a die of oak with six square faces and eight six-sided faces, cut so that the faces are near equal in area and each comes up about as often. On each face a forfeit for the drinker who broke the rules of the feast: 禁聲作舞 dance without a sound 衆人打鼻 let everyone flick your nose 飮盡大笑 drain the cup and laugh aloud 三盞一去 three cups at one go 有犯空過 sit still whatever they do 自唱自飮 sing alone and drink alone 曲臂則盡 arms linked, drain it 弄面孔過 sit still while your face is played with 任意請歌 call on anyone to sing 月鏡一曲 sing \"Wolgyeong\", the moon mirror 空詠詩過 recite a poem 兩盞則放 two cups and you are let off 醜物莫放 hold still under the dirty thing 自唱怪來晩 sing \"Goeraeman\" yourself The original burned in a drying oven during conservation; it had been measured and photographed first, and the copy in the Gyeongju National Museum was made from those records.",
+    "reading": "its size (about 4.8 cm; to confirm against the report); which forfeit sits on which face and the arrangement of the characters on each (here in two columns, read right to left); the oak shown new.",
+    "invention": "none intended.",
+    "preview": "scripts/blender/previews/props/juryeonggu.jpg"
+  }
+]
