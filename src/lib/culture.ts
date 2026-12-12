@@ -663,7 +663,102 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD: Records of the Three Kingdoms 30 says the people of Goguryeo “are good at storing and fermenting” (善藏釀). The Samguk Sagi lists the wedding gifts King Sinmun sent in 683: rice, wine, oil, honey, jang (醬), fermented soybeans (豉), dried meat and salted fish, by the cartload. FINDS: the Anak No. 3 tomb mural (357) shows a kitchen and storehouse with women at the fire and great jars. NOT THE SAMHAN’S ALONE: China fermented too; the soybean crock at the centre of every house is the peninsula’s mark. INVENTION: the chronicle’s scenes. Kimchi as it is known now, with red pepper, is a thousand years later; the age salted and pickled vegetables.',
 		arc: 'Every house in the chronicle has its yard of crocks, and the crocks are its wealth and its memory. A woman who runs a house knows each jar’s year. When an army marches through, the first thing taken is the jang, and a family that has lost its crocks has lost its winter. In a wedding the jang goes with the bride.',
+		examples: [
+			{ name: 'Crocks of the jang yard', ko: '장독', note: 'Placed.', model: 'jang-crocks' },
+			{ name: 'Storage jars of the three kingdoms', ko: '삼국의 저장 항아리', note: 'Excavated kinds.', model: 'storage-jars' }
+		],
 		aliases: ['Jang', '장', '醬', 'soy paste', 'fermented soybean', '豉', 'crock', '장독', 'fermenting', '善藏釀']
+	}),
+	// ── Added 2026-12-12: the hearth, the table and the room (the Daily life row of the relic hall) ──
+	c('home', {
+		id: 'siru',
+		origin: 'korea',
+		name: 'The Siru and the Hearth',
+		korean: '시루',
+		hanja: '甑',
+		kingdom: 'other',
+		color: '#6e6a62',
+		title: 'Steam, not the frying pan: how the Samhan cook grain',
+		tagline: 'A pot with holes in its floor, set over a cauldron on a clay stove. Rice cake begins here.',
+		nature:
+			'FINDS: the siru, an earthenware steamer whose floor is pierced with steam holes, is among the commonest pots in Three Kingdoms houses, forts and kilns, in every kingdom; the southern ones carry two bull-horn handles. Goguryeo sites give clay stoves with a fire mouth, a pot hole and a chimney at the back, and the iron stove from Unsan Yongho-dong tomb 1 copies one in metal. FINDS: the Anak tomb 3 mural (357) paints a kitchen with a woman at the stove and a steamer on it; its east side chamber shows a mill-house with a treadmill pestle and the well with its sweep. Hand querns (saddle stones) come down from the Neolithic. NOT THE SAMHAN’S ALONE: China steamed in a zeng (甑) too; the peninsula kept steaming grain and rice cake (떡) at the centre of its table. READING: the date when the rotary quern reached the peninsula; the measures of each hall piece. INVENTION: none in the forms.',
+		arc: 'In the chronicle every house has its stove against the wall, and the smoke runs under the floor before it leaves. Steamed grain is what a soldier dreams of on a long march, and rice cake is what a family makes for a feast and for the dead. The women of a house are judged by their stove; a bride’s first siru of tteok is watched by her mother-in-law.',
+		examples: [
+			{ name: 'Siru steamer', ko: '시루', note: 'Excavated kind.', model: 'siru' },
+			{ name: 'Iron cauldron', ko: '쇠솥', note: 'Excavated kind.', model: 'iron-cauldron' },
+			{ name: 'Goguryeo clay stove', ko: '고구려 부뚜막', note: 'Excavated kind; the mural shows it in use.', model: 'goguryeo-stove' },
+			{ name: 'Querns', ko: '갈돌과 맷돌', note: 'Excavated kinds.', model: 'querns' },
+			{ name: 'Treadmill pestle', ko: '디딜방아', note: 'In the Anak tomb 3 mural.', model: 'treadmill-pestle' },
+			{ name: 'Well with its sweep', ko: '두레박 우물', note: 'In the Anak tomb 3 mural.', model: 'goguryeo-well' }
+		],
+		aliases: ['Siru', '시루', '甑', 'steamer', 'rice steamer', 'tteok', '떡', 'stove', '부뚜막', 'hearth', 'cauldron', '솥', 'quern', '맷돌', 'treadmill pestle', '디딜방아']
+	}),
+	c('home', {
+		id: 'maekjeok',
+		origin: 'korea', region: 'north',
+		name: 'Maekjeok',
+		korean: '맥적',
+		hanja: '貊炙',
+		kingdom: 'other',
+		color: '#8a3a22',
+		title: 'The Maek roast',
+		tagline: 'Meat seasoned before it meets the fire, and each man cuts his own with his own knife.',
+		nature:
+			'RECORD: the Shiming (釋名, about 200) says of maekjeok: “the whole beast is roasted, and each cuts it with his own knife; it comes from the Hu and the Maek” (貊炙 全體炙之 各自以刀割 出於胡貊之爲也). The Soushen ji (搜神記, 4th century) lists “the Qiang stew and the Maek roast” among the foreign foods that the Jin court took up from the Taishi years (265–274). READING: that the Maek (貊) here are the Buyeo–Goguryeo people, and that the roast was seasoned before cooking, the root later writers give for neobiani and bulgogi; neither is in the old texts. INVENTION: the chronicle’s feasts.',
+		arc: 'In the chronicle maekjeok is the northern feast: a carcass over the fire in a Goguryeo hall, every man with a knife at his belt, the host carving first. Southerners find it barbarous and eat it anyway. It is what Tang envoys remember when they write home about Pyongyang.',
+		aliases: ['Maekjeok', '맥적', '貊炙', 'Maek roast', 'bulgogi', '불고기', 'neobiani', '너비아니', '羌煮貊炙']
+	}),
+	c('custom', {
+		id: 'juryeonggu',
+		origin: 'korea', region: 'silla',
+		name: 'Juryeonggu',
+		korean: '주령구',
+		hanja: '酒令具',
+		kingdom: 'silla',
+		color: '#9a6a3a',
+		title: 'Silla’s fourteen-sided drinking die',
+		tagline: 'Throw it, and do what the face says: dance without a sound, or let everyone flick your nose.',
+		nature:
+			'RECORD: found in 1975 in the mud of Wolji (Anapji), the pond of the Silla palace in Gyeongju: an oak die with six square and eight six-sided faces, cut so that each face comes up about as often. On each face is a forfeit: 禁聲作舞 dance without a sound, 衆人打鼻 let everyone flick your nose, 飮盡大笑 drain the cup and laugh aloud, 三盞一去 three cups at one go, 自唱自飮 sing alone and drink alone, 曲臂則盡 arms linked, drain it, 月鏡一曲 sing “Wolgyeong”, 醜物莫放 hold still under the dirty thing, and six more. The die burned in a drying oven during conservation; the copy in the Gyeongju National Museum was made from the photographs and measurements. READING: its size (about 4.8 cm) and the order of the faces. INVENTION: who throws it in the chronicle.',
+		arc: 'Wolji was dug in 674, after the wars, and Munmu’s court feasts beside it. The die belongs to the peace: men who fought Baekje and Tang now lose at dice and have their noses flicked. In the chronicle it is thrown at the feast where the old generals are told the war is over, and the forfeit that comes up is never the one anyone wanted.',
+		examples: [{ name: 'Juryeonggu of Wolji', ko: '월지 주령구', note: 'Excavated; the original is lost.', model: 'juryeonggu' }],
+		aliases: ['Juryeonggu', '주령구', '酒令具', 'drinking die', 'Silla dice', 'Wolji die', 'Anapji die', '14-sided die']
+	}),
+	c('home', {
+		id: 'tiles',
+		origin: 'korea',
+		name: 'Roof Tiles',
+		korean: '기와',
+		hanja: '瓦',
+		kingdom: 'other',
+		color: '#5c5a56',
+		title: 'The lotus at the eaves',
+		tagline: 'Each kingdom moulds its own lotus on the round tile at the end of each row, and the tiles date the ruins.',
+		nature:
+			'FINDS: palaces, temples and great houses of all three kingdoms were roofed in fired tile: broad concave tiles below, half-round tiles over the joints, and at the eaves a round end-tile (수막새) moulded with a lotus once Buddhism came. Goguryeo’s petals are sharp and ridged, Baekje’s broad and soft with upturned tips, Silla’s by the seventh century framed in a ring of beads. The face tile from the Yeongmyosa site in Gyeongju (7th century, Treasure 2010) is the “smile of Silla”. RECORD: the Samguk Sagi says that at Silla’s height in 880 the houses of the capital were roofed with tile, not thatch (Heongang 6). READING: the petal counts and measures of the hall’s four. INVENTION: none.',
+		arc: 'A roof of tile is a claim: a temple, a palace, a rich man. The common people live under thatch. In the chronicle a burning city is seen from far off by its tile roofs falling in, and an archaeologist’s rule of thumb runs through the wiki: tell me the lotus and I will tell you the kingdom.',
+		examples: [{ name: 'Lotus end-tiles of the three kingdoms', ko: '삼국의 연화문 수막새', note: 'Excavated kinds; the face tile is one piece.', model: 'lotus-end-tiles' }],
+		aliases: ['Roof tiles', '기와', '瓦', 'end-tile', '수막새', 'lotus tile', '연화문 수막새', 'smile of Silla', '신라의 미소', '얼굴무늬 수막새']
+	}),
+	c('home', {
+		id: 'innerroom',
+		origin: 'korea',
+		name: 'Lamp, Table and Mirror',
+		korean: '등잔·소반·거울',
+		kingdom: 'other',
+		color: '#3a2a22',
+		title: 'The things of the inner room',
+		tagline: 'A clay lamp, gilt scissors to trim its wick, a low lacquer table, a bronze mirror on its stand.',
+		nature:
+			'FINDS: clay oil lamps on tall pierced stands come from Silla and Gaya tombs. The gilt-bronze wick scissors from Wolji (Silla, 7th–8th century), about 25.5 cm long with half-round walls on the blades to catch the burnt wick, are the finest of their kind. Lacquer bowls, plates and fragments of low tables come from Silla, Baekje and Gaya tombs and from Wolji. King Muryeong’s tomb (Baekje, 525) gave bronze mirrors with a band of beasts round the back. Seated life on the warm floor means low tables, not high ones. READING: the table’s form, built after later soban and the lacquer finds; the mirror’s stand. INVENTION: none intended.',
+		arc: 'The inner room is where the chronicle’s women hold court: the lamp trimmed with gilt scissors, a lacquer table set for one guest, the mirror that shows a queen her face the morning of a coup. Lamplight is costly; to keep a lamp burning late is a sign of rank or of trouble.',
+		examples: [
+			{ name: 'Clay lamp on its stand', ko: '토기 등잔', note: 'Excavated kind.', model: 'clay-lamp' },
+			{ name: 'Gilt-bronze wick scissors of Wolji', ko: '월지 금동가위', note: 'Excavated.', model: 'wick-scissors' },
+			{ name: 'Low lacquer table, set', ko: '옻칠 소반', note: 'Placed.', model: 'lacquer-table' },
+			{ name: 'Bronze mirror of King Muryeong', ko: '무령왕릉 청동거울', note: 'Excavated; the stand is ours.', model: 'bronze-mirror' }
+		],
+		aliases: ['lamp', '등잔', 'wick scissors', '금동가위', 'lacquer', '옻칠', 'soban', '소반', 'bronze mirror', '청동거울']
 	}),
 	// ── Added 2026-12-07: more of each kingdom's own ─────────────────────────────
 	c('role', {
@@ -905,6 +1000,10 @@ export const CULTURE: Person[] = [
 		nature:
 			'RECORD (with a legendary date): King Yuri divides the women of the six quarters into two teams under two princesses; from the sixteenth of the seventh month they spin hemp every day until late at night, and on the fifteenth of the eighth the losing side provides wine and food for the winners, with songs, dances and games, “and this was called gabae”. A woman of the losing side dances and sighs “hoeso, hoeso”, and the song made from it is the Hoesogok (Samguk Sagi 1, Yuri 9). The Book of Sui says that on the fifteenth of the eighth month Silla’s king holds music and has his officials shoot for prizes. INVENTION: the chronicle’s gabae of its own years.',
 		arc: 'The full moon of the eighth month is Silla’s night. The chronicle puts its lovers and its plots in the crowd: the losing team’s laughter, the princesses keeping score, a girl singing hoeso, hoeso while a man she will never marry watches her.',
+		examples: [
+			{ name: 'Hemp of the gabae', ko: '가배의 삼', note: 'Placed.', model: 'gabae-hemp' },
+			{ name: 'Backstrap loom and spindle', ko: '허리베틀과 가락바퀴', note: 'Excavated parts; the loom’s form is a reading.', model: 'loom' }
+		],
 		aliases: ['Gabae', '가배', '嘉俳', 'Hoesogok', '회소곡', '會蘇曲', 'Hangawi', '한가위', 'Chuseok', 'weaving contest']
 	}),
 	c('custom', {
