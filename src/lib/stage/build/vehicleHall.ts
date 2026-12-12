@@ -430,9 +430,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		status: 'fictional',
 		date: 'The founding of Gaya, 48 by the legend',
 		size: '18 m long, 4.4 m in the beam',
-		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag at the stern. The ship’s form is the chronicle’s',
-		note: 'The only red sail on the southern sea: a hull lacquered red with a gold band at the gunwale and gilt lotus roundels down its sides, a red-posted cabin aft, a red silk canopy with lanterns over the princess’s seat, and one great crimson battened sail.',
-		look: ['A red hull, a gold band, gilt lotus roundels', 'A crimson sail, as the legend gives it', 'A red silk canopy over the princess'],
+		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag flying, and (book 3) with a stone pagoda aboard to still the waves. The hull is India’s of her age: sewn planks (the Periplus, 1st century), two masts (the Satavahana ship coins, 2nd century), high ends and steering oars (Ajanta, cave 2). The ornament is ours, after Sanchi and Amaravati',
+		note: 'The only red sail on the southern sea, and the only foreign hull in the hall: an Indian ship, double-ended, its teak planks sewn edge to edge with coir cord and no nail in them. A gilt makara rears at the stem; the sheer strakes are vermilion with gilt lotus medallions; a stupa railing runs round the deck; the cabin is a barrel-vaulted hall with horseshoe gables; the white parasol of a king’s daughter stands over her seat. Two masts carry tall crimson sails, two steering oars hang at the quarters, and the Pasa stone pagoda rides the foredeck.',
+		look: ['Sewn teak planks, a gilt makara at the stem', 'Two crimson sails, as the legend gives the colour', 'A white parasol over the princess, the stone pagoda forward'],
 		board: '/ship_ayuta.png',
 		yaw: 0.5,
 		make: ship('ayuta', 'gaya')

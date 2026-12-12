@@ -1319,7 +1319,6 @@ const TANG_HALL: HallLook = { post: '#7a1a14', lintel: '#2a4a3e', panel: '#6b463
 const GOGURYEO_HALL: HallLook = { post: '#6e1612', lintel: '#1f1a18', panel: '#8a5a36', lattice: '#1e130c', tile: '#4a4440', rafter: '#6e1612', ridge: 'chimi', over: 0.8 };
 const SILLA_HALL: HallLook = { post: '#8a5a30', lintel: '#24477f', panel: '#b08458', lattice: '#3a2a1e', tile: '#6c6a64', rafter: '#8a5a30', ridge: 'plain', over: 0.6 };
 const BAEKJE_HALL: HallLook = { post: '#a3231e', lintel: '#2f6a58', panel: '#c99a52', lattice: '#3a2418', tile: '#5e6066', rafter: '#2f6a58', ridge: 'chimi', veranda: 0.4, over: 0.95 };
-const AYUTA_HALL: HallLook = { post: '#a3231e', lintel: '#d4a640', panel: '#7a1a16', lattice: '#2a1210', tile: '#7a1a16', rafter: '#d4a640', ridge: 'plain', over: 0.55 };
 
 /** One boat's merged parts; river craft carry folk in the site's own dress. */
 function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
@@ -1580,37 +1579,49 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		return { parts: p, L: 10, B: 2.8, draft: 0.7, bob: 0.11, walk: { from: 0.3, to: 0.8, inset: 0.4, hands: 1, dress: 'tamla' } };
 	}
 	if (kind === 'ayuta') {
-		const h : HullSpec = { L: 18, B: 4.4, D: 1.9, draft: 1, sheerBow: 1.2, sheerStern: 1.4, bowW: 0.45, sternW: 0.7, bowRake: 1.6, sternRake: 1, bulwark: 0.8, strake: 0.5, lacquer: true, deck: '#8a5a3a', rail: '#d4a640', paint: strakes('#a3231e', '#6e1612', { L: 18, strake: 0.5, band: ['#d4a640', 2.65] }) };
+		// An Indian sea-going ship of the first century (docs/brain/world/ships.md): double-ended, two masts under
+		// tall oblong red sails, a vaulted cabin aft, the white parasol over the princess. The Blender model
+		// (scripts/blender/ayuta-ship.py) is the ship seen close. This is the same ship from afar, and the deck
+		// its crew stand on: the model's deck is this one's (D, bulwark and the two sheers), and the model keeps
+		// the round the hands walk clear, so change the two together.
+		const h: HullSpec = { L: 18, B: 4.4, D: 1.9, draft: 1, sheerBow: 1.5, sheerStern: 1.6, bowW: 0.2, sternW: 0.2, bowRake: 0.6, sternRake: 0.6, bulwark: 0.8, strake: 0.5, deck: '#8a5a3a', rail: '#d4a640', paint: strakes('#6b4426', '#4e3019', { L: 18, strake: 0.5, band: ['#a8261c', 1.3], bottom: '#b9b4a2' }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
-		pavilion(p, 2.8, 3.2, 1.8, 0, deckAt(h, 0.19), -5.6, AYUTA_HALL);
-		fit(p, h, { wood: '#5a2a1a', masts: [3.6] });
+		fit(p, h, { wood: '#4a2c18', masts: [1.26, 5.22] });
+		// her seat amidships: a low dais (0.27 m, as the model's), the white parasol of a royal person over it
+		const dc = deckAt(h, 0.4);
+		const cz = -1.9;
+		of('lacquer', () => block(p, 2.4, 0.27, 2.2, 0, dc, -1.8, '#8a1d18'));
+		of('silk', () => parasol(p, 0, dc + 0.27, cz - 0.7, 1.4, '#ece6d8'));
+		crew(p, [['woman', 'gaya', 0, dc + 0.27, cz, 0, '#c0302a']]);
+		// the cabin aft: red posts under a barrel vault with horseshoe gables
+		const cy = deckAt(h, 0.157) + 0.06;
+		of('lacquer', () => block(p, 2.2, 1.55, 2.8, 0, cy, -4.77, windows('#7a1a16', '#3a120e', cy, 1.55)));
+		const vault = new THREE.CylinderGeometry(1.4, 1.4, 3.5, 14, 1, false, -Math.PI / 2, Math.PI);
+		vault.rotateX(-Math.PI / 2);
+		vault.scale(1, 0.8, 1);
+		vault.translate(0, cy + 1.6, -4.77);
+		p.push(piece(vault, '#8a6a34', { grad: 0.3 }));
+		// the gilt makara at the stem, the scroll at the stern, the red flag (茜旗) under it
+		p.push(piece(rod(0.14, [0, sheer(h, 1) - 0.4, 9.4], [0, sheer(h, 1) + 1.6, 10], 6), GILT, { grad: 0 }));
+		p.push(piece(blob(0.24, 0.26, 0.5, 0, sheer(h, 1) + 1.8, 10.3, 8), GILT, { grad: 0 }));
+		p.push(piece(rod(0.13, [0, sheer(h, 0) - 0.4, -9.4], [0, sheer(h, 0) + 1.4, -9.5], 6), GILT, { grad: 0 }));
+		p.push(piece(blob(0.12, 0.42, 0.42, 0, sheer(h, 0) + 1.6, -9.2, 8), GILT, { grad: 0 }));
+		banner(p, 0, sheer(h, 0.03), -8.2, 3.6, '#c01818');
 		if (FINE) {
-			banner(p, 0, sheer(h, 0.02), -8.8, 3.2, '#c01818');
-			// a red silk canopy over the princess's seat amidships, lanterns at its corners
-			const dc = deckAt(h, 0.4);
-			const cz = -1.9;
-			for (const sx of [1, -1]) for (const sz of [1, -1]) p.push(piece(rod(0.05, [sx * 1.3, dc, cz + sz * 1.2], [sx * 1.3, dc + 2.2, cz + sz * 1.2], 6), GILT, { grad: 0 }));
-			of('silk', () => {
-				// the canopy sags between its posts, a deep valance round it
-				const top = new THREE.PlaneGeometry(2.9, 2.7, 10, 10);
-				top.rotateX(-Math.PI / 2);
-				const tp = top.getAttribute('position');
-				for (let i = 0; i < tp.count; i++) tp.setY(i, -0.16 * Math.cos((tp.getX(i) / 2.9) * Math.PI) * Math.cos((tp.getZ(i) / 2.7) * Math.PI));
-				top.translate(0, dc + 2.34, cz);
-				p.push(piece(top, '#b01e1e', { grad: 0 }));
-				for (const f of faces(2.9, 2.7, 0, cz)) p.push(piece(slab(f, 0, dc + 2.12, f.len, 0.34, 0.02), '#8e1616', { grad: 0.3 }));
-				for (const sx of [1, -1]) for (const sz of [1, -1]) p.push(piece(blob(0.16, 0.2, 0.16, sx * 1.45, dc + 1.8, cz + sz * 1.35, 8), '#f0b040', { grad: 0 }));
-			});
-			crew(p, [['woman', 'gaya', 0, dc, cz, 0, '#c0302a']]);
-			for (let i = 0; i < 8; i++) {
-				const u = 0.25 + (0.55 * (i + 0.5)) / 8;
-				for (const sx of [1, -1]) lotus(p, sidePt(h, u, 0.4, sx), sx, 0.2);
+			// lotus medallions down the sheer strakes
+			for (let i = 0; i < 9; i++) {
+				const u = 0.24 + (0.52 * (i + 0.5)) / 9;
+				for (const sx of [1, -1]) lotus(p, sidePt(h, u, 0.4, sx), sx, 0.17);
 			}
 		}
-		hands(p, h, 'gaya', 'man', [0.62, 0.86, 0.05]);
-		sail(p, { z: 3.6, foot: deckAt(h, 0.7) + 1.1, height: 9.4, width: 6, color: '#b01e1e', battens: 7, peak: 0.9, deck: deckAt(h, 0.7) });
-		return { parts: p, L: 18, B: 4.4, draft: 1, bob: 0.08, walk: { from: 0.56, to: 0.9, inset: 0.5, hands: 2, dress: 'gaya' } };
+		// a hand at the main mast, a lookout in the bows, a helmsman at the steering oars
+		hands(p, h, 'gaya', 'man', [0.62, 0.95]);
+		hands(p, h, 'gaya', 'man', [0.1], 0.45);
+		// two masts (the Satavahana ship coins), each a tall oblong sail on a yard, set square with the wind astern
+		sail(p, { z: 1.26, foot: deckAt(h, 0.57) + 2.1, height: 6.9, width: 5.4, fore: 0.5, color: '#b01e1e', batten: '#5e3a20', battens: 1, billow: 0.5, trim: -1.4 });
+		sail(p, { z: 5.22, foot: deckAt(h, 0.79) + 2.1, height: 5, width: 3.9, fore: 0.5, color: '#b01e1e', batten: '#5e3a20', battens: 1, billow: 0.4, trim: -1.4 });
+		return { parts: p, L: 18, B: 4.4, draft: 1, bob: 0.08, walk: { from: 0.5, to: 0.84, inset: 0.6, hands: 2, dress: 'gaya' } };
 	}
 	if (kind === 'ferry') {
 		const h : HullSpec = { L: 8, B: 2.6, D: 0.6, draft: 0.35, sheerBow: 0.35, sheerStern: 0.3, bowW: 0.62, sternW: 0.72, bowRake: 0.7, sternRake: 0.5, bulwark: 0.32, deck: '#b8925e', rail: '#6a4a2c', paint: strakes('#9a7048', '#6e4c2e', { L: 8, strake: 0.3 }) };
