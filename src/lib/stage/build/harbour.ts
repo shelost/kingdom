@@ -52,7 +52,7 @@ const SMITHY: P2 = [70, -95];
 function seabed(x: number, z: number): number {
 	// the channel by the stage, the bay deepening to the south, the mudflat to the east standing above mid-tide
 	const deep = channel(z) - Math.max(0, z - 60) * 0.015;
-	const flat = 0.45 - Math.max(0, z - 1.2) * 0.022 - Math.max(0, z - 60) * 0.02;
+	const flat = 0.95 - Math.max(0, z - 1.2) * 0.02 - Math.max(0, z - 60) * 0.02;
 	const east = smoothstep(14, 30, x) * (1 - smoothstep(110, 150, x));
 	return lerp(deep, flat, east) + fbm(x / 30, z / 30, 3) * 0.12 * smoothstep(4, 20, z);
 }
