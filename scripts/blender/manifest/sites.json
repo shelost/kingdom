@@ -118,5 +118,35 @@
     "reading": "Storeys 4-7 (sources say seven or nine; the stage builds seven, so this does, carrying the lower three's taper upward); the first storey's exact width and height (6.6 m and 3.3 m by eye from photographs); the count of stepping courses; the finial (dew basin, lotus and jewel, after the granite lotus that sits on top today).",
     "invention": "The lions' and guardians' poses beyond 'seated lion' and 'guardian in a fighting stance'.",
     "preview": "scripts/blender/previews/sites/bunhwangsa-pagoda.jpg"
+  },
+  {
+    "id": "hwangnyongsa-hall",
+    "title": "The central golden hall of Hwangnyongsa (황룡사 중금당)",
+    "glb": "/models/sites/hwangnyongsa-hall.glb",
+    "script": "scripts/blender/hwangnyongsa-hall.py",
+    "triangles": 43212,
+    "kb": 1551,
+    "code": {
+      "import": "$lib/stage/build/kit: hall",
+      "call": "hall(b, at(x, y, z - 40), { bays: [4.4, 4.6, 4.6, 4.8, 5.4, 4.8, 4.6, 4.6, 4.4], depth: [4.2, 4.6, 4.6, 4.2], colH: 6.2, base: 1.9, tiers: 2, steps: ['s'], roof: { chimi: true } })"
+    },
+    "where": "src/lib/stage/build/moon.ts, hwangnyongsa(): the `main` hall at at(x, y, z - 40). Load the glb at (x, y, z - 40), rotation 0 (front and stairs to +z as the code's steps: ['s']), scale 1; main.ridge for the label is about 17.8. The two side golden halls (hall(...) at x ± 52, seven bays) and the lecture hall keep the code version for now; scaled copies of this glb would be a reading. Also src/lib/stage/build/minis.ts, the Gyeongju piece 'Hwangnyongsa, Yellow Dragon Temple: its golden hall' (hallLite(b, M(0, -60), { w: 48, d: 26, base: 2.6, roofH: 13 })): place at (0, 0, -60) in the piece's frame, scale 1.",
+    "up": "glTF Y-up, metres, real size: 42.8 m by 17.6 m between column centres, a two-tier platform 1.9 m high (49.2 m by 24.0 m at the foot), the ridge at 17.1 m and the chimi's tips at about 19.5 m. The origin is on the ground at the centre of the platform; the front (doors and three flights of stairs) faces +Z.",
+    "camera": {
+      "both": [
+        38,
+        12,
+        62
+      ],
+      "target": [
+        0,
+        7.5,
+        0
+      ]
+    },
+    "record": "Samguk Sagi and Samguk Yusa: the temple begun in 553, the golden hall finished in 584, the sixteen-foot Buddha cast in 574. The excavation: three golden halls side by side behind the pagoda, the middle the largest, on stone platforms with rows of column stones; a chimi 1.82 m tall (the largest known in East Asia) with stepped feather ribs down its outer edge and lotus faces near its foot; grey tiles and lotus roof-end tiles.",
+    "reading": "The size is the stage's own hall (nine bays of 4.4-5.4 m by four of 4.2-4.6 m, 6.2 m columns, a 1.9 m two-tier platform); the hip-and-gable roof after the Tamamushi shrine and Horyu-ji's golden hall, built by Baekje-trained builders in the same century; doors across the front and high lattice windows elsewhere; inverted-V struts between the bracket sets (as in Goguryeo tomb murals and the Asuka halls); the colours (red-ochre columns, green brackets, white walls, grey tile).",
+    "invention": "The door leaves and lattices, the stairs' stringers, the chimi's exact profile.",
+    "preview": "scripts/blender/previews/sites/hwangnyongsa-hall.jpg"
   }
 ]
