@@ -58,5 +58,35 @@
     "reading": "The notched parapet round the three outer sides (as on the wall), the deeper plinth (five steps against the wall's four), the sockets set round the bastion's top.",
     "invention": "The exact size (from the stage's size: 6), the notch spacing, the stone tint.",
     "preview": "scripts/blender/previews/stages/goguryeo-wall-chi.jpg"
+  },
+  {
+    "id": "goguryeo-bugyeong",
+    "title": "Bugyeong (부경, 桴京), the Goguryeo household storehouse on posts",
+    "glb": "/models/stages/goguryeo-bugyeong.glb",
+    "script": "scripts/blender/goguryeo-bugyeong.py",
+    "triangles": 10062,
+    "kb": 2656,
+    "code": {
+      "import": "$lib/stage/build/kit: Town (HouseKind 'store', storeGeometry), placed by compound() in $lib/stage/build/common",
+      "call": "put('store', -wingSide * (w / 2 - s / 2 - 1.2), d / 2 - s / 2 - 2.2, rand() > 0.5 ? 0 : Math.PI / 2, s, s * 0.9, 4.8 + rand() * 1.2)"
+    },
+    "where": "Every Goguryeo hamlet and town yard that compound() builds (Ansi's valley hamlet, ansi.ts about line 201 via hamlet(); Daeya; Pyongyang's wards): Town instances the unit 'store' geometry scaled to [s, h, s * 0.9] with s 3.4 to 5. As the near LOD, put the glb at each 'store' item's position and rotation, origin on the ground at the footprint's middle, scaled uniformly by s / 3.6 (this model is 3.6 x 2.7 m on the log centre lines, about 4.8 m wide over the eaves, 4.4 m tall). Keep the instanced code version far away. Also suits the crown hall's culture case (relicCulture.ts bugyeong(), a 1:4 model) at scale 0.25.",
+    "up": "glTF Y-up. The door and the notched-log ladder face +Z; the long side runs along X. Origin at the middle of the footprint on the ground (y = 0); the floor is about 1.75 m up, the ridge about 4.4 m.",
+    "camera": {
+      "both": [
+        -5.2,
+        3.0,
+        6.6
+      ],
+      "target": [
+        0,
+        1.9,
+        0
+      ]
+    },
+    "record": "The Sanguozhi (Wei, Dongyi) says Goguryeo had no great granaries; every household had its own small store, called the bugyeong. The Deokheung-ri (408) and Maxian'gou No. 1 (Ji'an) murals paint a store raised on posts; the Maxian'gou one has walls of logs crossed at the corners (귀틀) under a gable roof. Raised maize cribs of the same shape still stand round Ji'an.",
+    "reading": "Thatch on the roof (the Old Book of Tang gives tile only to temples, shrines, the palace and offices), the notched-log ladder, pad stones under the posts, weight poles and straw ropes over the thatch.",
+    "invention": "The measures (3.6 by 2.7 m, the floor about 1.75 m up), the plank door and its bolt, the sacks under the floor.",
+    "preview": "scripts/blender/previews/stages/goguryeo-bugyeong.jpg"
   }
 ]
