@@ -1,0 +1,5810 @@
+[
+	{
+		"id": "mat-body",
+		"key": "body",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.body"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.body"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.body"
+			},
+			{
+				"glb": "/models/sites/jeongnimsa-pagoda.glb",
+				"material": "body_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.55,
+		"map": "/models/materials/23348d495e.webp",
+		"color": [
+			0.7333,
+			0.4941,
+			0.3608
+		],
+		"family": "body",
+		"en": "Body",
+		"ko": "몸"
+	},
+	{
+		"id": "mat-body-lod",
+		"key": "body_lod",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/ships/baekje.glb",
+				"material": "body_lod"
+			},
+			{
+				"glb": "/models/map/ships/goguryeo.glb",
+				"material": "body_lod"
+			},
+			{
+				"glb": "/models/map/ships/silla.glb",
+				"material": "body_lod"
+			},
+			{
+				"glb": "/models/map/ships/tang.glb",
+				"material": "body_lod"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/ab00e8382a.webp",
+		"color": [
+			0.3843,
+			0.2902,
+			0.1961
+		],
+		"family": "body",
+		"en": "Body lod",
+		"ko": "몸"
+	},
+	{
+		"id": "mat-braid",
+		"key": "braid",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.braid01"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/a23370e7e3.webp",
+		"color": [
+			0.0314,
+			0.0314,
+			0.0314
+		],
+		"family": "body",
+		"en": "Braid",
+		"ko": "땋은 머리"
+	},
+	{
+		"id": "mat-eye",
+		"key": "eye",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "eye.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "eye.001"
+			},
+			{
+				"glb": "/models/mh/boy.glb",
+				"material": "Eye"
+			},
+			{
+				"glb": "/models/mh/girl.glb",
+				"material": "Eye"
+			},
+			{
+				"glb": "/models/mh/man.glb",
+				"material": "Eye"
+			},
+			{
+				"glb": "/models/mh/woman.glb",
+				"material": "Eye"
+			},
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "eye_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.15,
+		"map": "/models/materials/7cb643d90d.webp",
+		"color": [
+			0.7608,
+			0.7255,
+			0.698
+		],
+		"family": "body",
+		"en": "Eye",
+		"ko": "눈"
+	},
+	{
+		"id": "mat-eyebrow",
+		"key": "eyebrow",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.eyebrow002"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.eyebrow001"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.eyebrow001"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.eyebrow010"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/a9036cd08e.webp",
+		"color": [
+			0.0118,
+			0.0078,
+			0.0078
+		],
+		"normal": "/models/materials/a9036cd08e-n.webp",
+		"family": "body",
+		"en": "Eyebrow",
+		"ko": "눈썹"
+	},
+	{
+		"id": "mat-eyelashes",
+		"key": "eyelashes",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.eyelashes01"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.eyelashes01"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.eyelashes01"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/c3bdc0d039.webp",
+		"color": [
+			0.0078,
+			0.0039,
+			0.0039
+		],
+		"family": "body",
+		"en": "Eyelashes",
+		"ko": "눈"
+	},
+	{
+		"id": "mat-hair",
+		"key": "Hair",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/mh/boy.glb",
+				"material": "Hair"
+			},
+			{
+				"glb": "/models/mh/girl.glb",
+				"material": "Hair"
+			},
+			{
+				"glb": "/models/mh/man.glb",
+				"material": "Hair"
+			},
+			{
+				"glb": "/models/mh/woman.glb",
+				"material": "Hair"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.hair"
+			}
+		],
+		"metal": 0,
+		"rough": 0.4,
+		"color": [
+			0.007,
+			0.0075,
+			0.011
+		],
+		"family": "body",
+		"en": "Hair",
+		"ko": "머리카락"
+	},
+	{
+		"id": "mat-horse",
+		"key": "horse",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "horse_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.62,
+		"map": "/models/materials/9a0403e18f.webp",
+		"color": [
+			0.1098,
+			0.0784,
+			0.0549
+		],
+		"family": "body",
+		"en": "Horse",
+		"ko": "말"
+	},
+	{
+		"id": "mat-lash",
+		"key": "lash",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "lash.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "lash.001"
+			}
+		],
+		"metal": 0,
+		"rough": 0.8,
+		"color": [
+			0.0021,
+			0.0011,
+			0.0008
+		],
+		"family": "body",
+		"en": "Lash",
+		"ko": "속눈썹"
+	},
+	{
+		"id": "mat-mane",
+		"key": "mane",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "mane_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/801a7e49ec.webp",
+		"color": [
+			0.0784,
+			0.0706,
+			0.0627
+		],
+		"family": "body",
+		"en": "Mane",
+		"ko": "갈기"
+	},
+	{
+		"id": "mat-neck",
+		"key": "neck",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "neck"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "neck"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "neck"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"color": [
+			0.7529,
+			0.4179,
+			0.2346
+		],
+		"family": "body",
+		"en": "Neck",
+		"ko": "목"
+	},
+	{
+		"id": "mat-short",
+		"key": "short",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.short04"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.short02"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/083f0ce9ba.webp",
+		"color": [
+			0.0314,
+			0.0314,
+			0.0314
+		],
+		"family": "body",
+		"en": "Short",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-skin",
+		"key": "skin",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "skin.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "skin.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "skin-hall"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "skin.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "skin-q"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "skin.001"
+			},
+			{
+				"glb": "/models/mh/boy.glb",
+				"material": "Skin"
+			},
+			{
+				"glb": "/models/mh/girl.glb",
+				"material": "Skin"
+			},
+			{
+				"glb": "/models/mh/man.glb",
+				"material": "Skin"
+			},
+			{
+				"glb": "/models/mh/woman.glb",
+				"material": "Skin"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.skin"
+			}
+		],
+		"metal": 0,
+		"rough": 0.62,
+		"map": "/models/materials/ba69e566fa.webp",
+		"color": [
+			0.8078,
+			0.6667,
+			0.5647
+		],
+		"family": "body",
+		"en": "Skin",
+		"ko": "피부"
+	},
+	{
+		"id": "mat-teeth",
+		"key": "teeth",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "teeth.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "teeth.001"
+			}
+		],
+		"metal": 0,
+		"rough": 0.4,
+		"color": [
+			0.8933,
+			0.8524,
+			0.7549
+		],
+		"family": "body",
+		"en": "Teeth",
+		"ko": "이"
+	},
+	{
+		"id": "mat-tongue",
+		"key": "tongue",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "tongue.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "tongue.001"
+			}
+		],
+		"metal": 0,
+		"rough": 0.5,
+		"color": [
+			0.5789,
+			0.1726,
+			0.1562
+		],
+		"family": "body",
+		"en": "Tongue",
+		"ko": "혀"
+	},
+	{
+		"id": "mat-baji",
+		"key": "baji",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "baji"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "baji"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/3fb532a147.webp",
+		"color": [
+			0.1725,
+			0.2941,
+			0.2667
+		],
+		"family": "cloth",
+		"en": "Baji",
+		"ko": "바지"
+	},
+	{
+		"id": "mat-bale",
+		"key": "bale",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "bale_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/822da9592c.webp",
+		"color": [
+			0.4118,
+			0.3804,
+			0.2902
+		],
+		"family": "cloth",
+		"en": "Bale",
+		"ko": "짐"
+	},
+	{
+		"id": "mat-banner",
+		"key": "banner",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "banner_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "banner_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "banner_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "banner_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "banner_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "banner_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/3fdf893a2b.webp",
+		"color": [
+			0.3451,
+			0.0392,
+			0.0392
+		],
+		"family": "cloth",
+		"en": "Banner",
+		"ko": "깃발"
+	},
+	{
+		"id": "mat-belt",
+		"key": "belt",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.belt"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.belt"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.belt"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"color": [
+			0.3419,
+			0.0137,
+			0.0176
+		],
+		"family": "cloth",
+		"en": "Belt",
+		"ko": "띠"
+	},
+	{
+		"id": "mat-boots",
+		"key": "boots",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.boots"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.boots"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.boots"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.boots"
+			}
+		],
+		"metal": 0,
+		"rough": 0.5,
+		"color": [
+			0.0103,
+			0.0075,
+			0.0065
+		],
+		"family": "cloth",
+		"en": "Boots",
+		"ko": "신"
+	},
+	{
+		"id": "mat-cap",
+		"key": "cap",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.cap"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall-chi.glb",
+				"material": "cap_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "cap_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.82,
+		"color": [
+			0.3804,
+			0.3725,
+			0.3529
+		],
+		"map": "/models/materials/f438263b0d.webp",
+		"normal": "/models/materials/04d5f53cad-n.webp",
+		"family": "cloth",
+		"en": "Cap",
+		"ko": "모자"
+	},
+	{
+		"id": "mat-cloth-baji",
+		"key": "cloth-baji",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-baji"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-baji"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-baji"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-baji"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/039667860e.webp",
+		"color": [
+			0.1216,
+			0.3451,
+			0.2863
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth baji",
+		"ko": "바지"
+	},
+	{
+		"id": "mat-cloth-cuff",
+		"key": "cloth-cuff",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-cuff"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-cuff"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-cuff"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-cuff"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/0953c20d48.webp",
+		"color": [
+			0.1137,
+			0.1098,
+			0.1294
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth cuff",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-cloth-git",
+		"key": "cloth-git",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-git"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-git"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-git"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-git"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/35a7f3c718.webp",
+		"color": [
+			0.102,
+			0.2392,
+			0.349
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth git",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-cloth-inner",
+		"key": "cloth-inner",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-inner"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-inner"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-inner"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-inner"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/5ee076b33e.webp",
+		"color": [
+			0.9412,
+			0.9098,
+			0.8275
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth inner",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-cloth-po",
+		"key": "cloth-po",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-po"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-po"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-po"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-po"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/9da5568235.webp",
+		"color": [
+			0.3765,
+			0.4902,
+			0.3176
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth po",
+		"ko": "포"
+	},
+	{
+		"id": "mat-cloth-white",
+		"key": "cloth-white",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "cloth-white"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "cloth-white"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "cloth-white"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "cloth-white"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/537e3428ad.webp",
+		"color": [
+			0.9569,
+			0.9412,
+			0.8941
+		],
+		"normal": "/models/materials/bcbe5d5d05-n.webp",
+		"family": "cloth",
+		"en": "Cloth white",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-cord",
+		"key": "cord",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "cord_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.698,
+		"map": "/models/materials/f37dfdbf9f.webp",
+		"color": [
+			0.0941,
+			0.0863,
+			0.098
+		],
+		"normal": "/models/materials/196de8621c-n.webp",
+		"family": "cloth",
+		"en": "Cord",
+		"ko": "끈"
+	},
+	{
+		"id": "mat-crimson",
+		"key": "crimson",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.crimson"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.3663,
+			0.0176,
+			0.0137
+		],
+		"family": "cloth",
+		"en": "Crimson",
+		"ko": "진홍"
+	},
+	{
+		"id": "mat-drumhead",
+		"key": "drumHead",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "drumHead_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "drumHead_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/b836681245.webp",
+		"color": [
+			0.3333,
+			0.3098,
+			0.2627
+		],
+		"family": "cloth",
+		"en": "Drum head",
+		"ko": "북"
+	},
+	{
+		"id": "mat-edging",
+		"key": "edging",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "edging_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.8,
+		"map": "/models/materials/b590e6a89f.webp",
+		"color": [
+			0.2706,
+			0.0902,
+			0.0784
+		],
+		"family": "cloth",
+		"en": "Edging",
+		"ko": "가선"
+	},
+	{
+		"id": "mat-gauze",
+		"key": "gauze",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-diadem.glb",
+				"material": "gauze_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.82,
+		"map": "/models/materials/2c8b82aa7c.webp",
+		"color": [
+			0.051,
+			0.051,
+			0.0588
+		],
+		"family": "cloth",
+		"en": "Gauze",
+		"ko": "사(紗)"
+	},
+	{
+		"id": "mat-hallakgungi",
+		"key": "hallakgungi",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-sculpt.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "hallakgungi.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "hallakgungi.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "hallakgungi"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "hallakgungi.001"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/6c02ecb496.webp",
+		"color": [
+			0.3647,
+			0.3647,
+			0.2588
+		],
+		"family": "cloth",
+		"en": "Hallakgungi",
+		"ko": "할락궁이"
+	},
+	{
+		"id": "mat-headband",
+		"key": "headband",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "headband"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "headband"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "headband.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "headband"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "headband.001"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "headband.001"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"color": [
+			0.0041,
+			0.0041,
+			0.0055
+		],
+		"family": "cloth",
+		"en": "Headband",
+		"ko": "머리띠"
+	},
+	{
+		"id": "mat-high-poly",
+		"key": "high-poly",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.high-poly"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.high-poly"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.high-poly"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.high-poly"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/b8e9c3f26c.webp",
+		"color": [
+			0.6078,
+			0.5843,
+			0.5647
+		],
+		"family": "cloth",
+		"en": "High poly",
+		"ko": "포"
+	},
+	{
+		"id": "mat-inner-robe",
+		"key": "inner-robe",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "inner-robe"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "inner-robe"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.7969,
+			0.7445,
+			0.632
+		],
+		"family": "cloth",
+		"en": "Inner robe",
+		"ko": "포"
+	},
+	{
+		"id": "mat-jacket",
+		"key": "jacket",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.jacket"
+			},
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.jacket"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.jacket"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.jacket"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.6939,
+			0.3813,
+			0.0513
+		],
+		"family": "cloth",
+		"en": "Jacket",
+		"ko": "저고리"
+	},
+	{
+		"id": "mat-knot",
+		"key": "knot",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.knot"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.knot"
+			}
+		],
+		"metal": 0,
+		"rough": 0.45,
+		"color": [
+			0.0048,
+			0.0037,
+			0.0033
+		],
+		"family": "cloth",
+		"en": "Knot",
+		"ko": "매듭"
+	},
+	{
+		"id": "mat-leather",
+		"key": "leather",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "leather_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/e018201b52.webp",
+		"color": [
+			0.1176,
+			0.0941,
+			0.0706
+		],
+		"family": "cloth",
+		"en": "Leather",
+		"ko": "가죽"
+	},
+	{
+		"id": "mat-mat",
+		"key": "mat",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "mat_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "mat_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/a65b83d090.webp",
+		"color": [
+			0.2902,
+			0.2627,
+			0.1882
+		],
+		"family": "cloth",
+		"en": "Mat",
+		"ko": "자리"
+	},
+	{
+		"id": "mat-pad",
+		"key": "pad",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "pad_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "pad_baked"
+			},
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "pad_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.808,
+		"map": "/models/materials/c6982d34cc.webp",
+		"color": [
+			0.4235,
+			0.4118,
+			0.3843
+		],
+		"normal": "/models/materials/a421dd9403-n.webp",
+		"family": "cloth",
+		"en": "Pad",
+		"ko": "깔개"
+	},
+	{
+		"id": "mat-pants",
+		"key": "pants",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.pants"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.pants"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.8148,
+			0.7682,
+			0.6584
+		],
+		"family": "cloth",
+		"en": "Pants",
+		"ko": "바지"
+	},
+	{
+		"id": "mat-paper",
+		"key": "paper",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "paper_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/68fb7719ea.webp",
+		"color": [
+			0.4784,
+			0.4667,
+			0.4353
+		],
+		"family": "cloth",
+		"en": "Paper",
+		"ko": "종이"
+	},
+	{
+		"id": "mat-parasol",
+		"key": "parasol",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "parasol_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/c7f6eb41a5.webp",
+		"color": [
+			0.0784,
+			0.0667,
+			0.0314
+		],
+		"family": "cloth",
+		"en": "Parasol",
+		"ko": "일산"
+	},
+	{
+		"id": "mat-pennant",
+		"key": "pennant",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "pennant_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/d068c09be1.webp",
+		"color": [
+			0.5216,
+			0.4275,
+			0.1373
+		],
+		"family": "cloth",
+		"en": "Pennant",
+		"ko": "깃발"
+	},
+	{
+		"id": "mat-plume",
+		"key": "plume",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "plume_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/9cece40129.webp",
+		"color": [
+			0.1255,
+			0.1216,
+			0.1137
+		],
+		"family": "cloth",
+		"en": "Plume",
+		"ko": "깃털 장식"
+	},
+	{
+		"id": "mat-po",
+		"key": "po",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "po"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/4e3ac85669.webp",
+		"color": [
+			0.4745,
+			0.5843,
+			0.4118
+		],
+		"family": "cloth",
+		"en": "Po",
+		"ko": "포"
+	},
+	{
+		"id": "mat-po-skirt",
+		"key": "po-skirt",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "po-skirt"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/1af4c9a2f4.webp",
+		"color": [
+			0.4078,
+			0.5176,
+			0.3569
+		],
+		"family": "cloth",
+		"en": "Po skirt",
+		"ko": "포 치마"
+	},
+	{
+		"id": "mat-pole",
+		"key": "pole",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "pole_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "pole_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.735,
+		"map": "/models/materials/027b91d29e.webp",
+		"color": [
+			0.102,
+			0.0863,
+			0.0745
+		],
+		"family": "cloth",
+		"en": "Pole",
+		"ko": "포"
+	},
+	{
+		"id": "mat-post",
+		"key": "post",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "post_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "post_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "post_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.631,
+		"map": "/models/materials/86d94e2f3c.webp",
+		"color": [
+			0.3647,
+			0.3098,
+			0.2588
+		],
+		"normal": "/models/materials/0fb512b603-n.webp",
+		"family": "cloth",
+		"en": "Post",
+		"ko": "포"
+	},
+	{
+		"id": "mat-pot",
+		"key": "pot",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "pot_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "pot_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.51,
+		"map": "/models/materials/052c36e59c.webp",
+		"color": [
+			0.2392,
+			0.2353,
+			0.2275
+		],
+		"family": "cloth",
+		"en": "Pot",
+		"ko": "포"
+	},
+	{
+		"id": "mat-rope",
+		"key": "rope",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "rope_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "rope_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/c965adba7a.webp",
+		"color": [
+			0.1804,
+			0.1608,
+			0.1216
+		],
+		"family": "cloth",
+		"en": "Rope",
+		"ko": "밧줄"
+	},
+	{
+		"id": "mat-saddle",
+		"key": "saddle",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "saddle_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.4,
+		"map": "/models/materials/578a1cc061.webp",
+		"color": [
+			0.1255,
+			0.0706,
+			0.0627
+		],
+		"family": "cloth",
+		"en": "Saddle",
+		"ko": "안장"
+	},
+	{
+		"id": "mat-sail",
+		"key": "sail",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "sail_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "sail_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/a36dee6d93.webp",
+		"color": [
+			0.3882,
+			0.0627,
+			0.0588
+		],
+		"family": "cloth",
+		"en": "Sail",
+		"ko": "돛"
+	},
+	{
+		"id": "mat-sailyellow",
+		"key": "sailYellow",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "sailYellow_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/b2b7cbc859.webp",
+		"color": [
+			0.5412,
+			0.4588,
+			0.2157
+		],
+		"family": "cloth",
+		"en": "Sail yellow",
+		"ko": "돛"
+	},
+	{
+		"id": "mat-shieldblack",
+		"key": "shieldBlack",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "shieldBlack_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.65,
+		"map": "/models/materials/7552e941cb.webp",
+		"color": [
+			0.1176,
+			0.1098,
+			0.0941
+		],
+		"family": "cloth",
+		"en": "Shield black",
+		"ko": "방패"
+	},
+	{
+		"id": "mat-shieldred",
+		"key": "shieldRed",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "shieldRed_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.65,
+		"map": "/models/materials/e56ee6d87d.webp",
+		"color": [
+			0.2196,
+			0.1098,
+			0.0902
+		],
+		"family": "cloth",
+		"en": "Shield red",
+		"ko": "방패"
+	},
+	{
+		"id": "mat-silk",
+		"key": "silk",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "silk_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "silk_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.424,
+		"map": "/models/materials/d0c3d5e872.webp",
+		"color": [
+			0.3647,
+			0.1255,
+			0.1373
+		],
+		"family": "cloth",
+		"en": "Silk",
+		"ko": "비단"
+	},
+	{
+		"id": "mat-skirta",
+		"key": "skirtA",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.skirtA"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.4621,
+			0.0222,
+			0.0252
+		],
+		"family": "cloth",
+		"en": "Skirt a",
+		"ko": "치마"
+	},
+	{
+		"id": "mat-skirtb",
+		"key": "skirtB",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.skirtB"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.8632,
+			0.7913,
+			0.6445
+		],
+		"family": "cloth",
+		"en": "Skirt b",
+		"ko": "치마"
+	},
+	{
+		"id": "mat-trim",
+		"key": "trim",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/elder.glb",
+				"material": "elder.trim"
+			},
+			{
+				"glb": "/models/people/hwarang.glb",
+				"material": "hwarang.trim"
+			},
+			{
+				"glb": "/models/people/lady.glb",
+				"material": "lady.trim"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.3419,
+			0.0137,
+			0.0176
+		],
+		"family": "cloth",
+		"en": "Trim",
+		"ko": "선단"
+	},
+	{
+		"id": "mat-trousers",
+		"key": "trousers",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.trousers"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.2623,
+			0.1095,
+			0.0176
+		],
+		"family": "cloth",
+		"en": "Trousers",
+		"ko": "바지"
+	},
+	{
+		"id": "mat-underwear",
+		"key": "underwear",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "underwear"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "underwear"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "underwear"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "underwear"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"color": [
+			0.8913,
+			0.8671,
+			0.7969
+		],
+		"family": "cloth",
+		"en": "Underwear",
+		"ko": "속옷"
+	},
+	{
+		"id": "mat-wraps",
+		"key": "wraps",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.wraps"
+			}
+		],
+		"metal": 0,
+		"rough": 0.8,
+		"map": "/models/materials/cdf9c54116.webp",
+		"color": [
+			0.251,
+			0.1804,
+			0.1333
+		],
+		"family": "cloth",
+		"en": "Wraps",
+		"ko": "감발"
+	},
+	{
+		"id": "mat-band",
+		"key": "band",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-diadem.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "band_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "band_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/0220c3ebf2.webp",
+		"color": [
+			0.0941,
+			0.0863,
+			0.098
+		],
+		"family": "lacquer",
+		"en": "Band",
+		"ko": "띠 칠"
+	},
+	{
+		"id": "mat-dancheong",
+		"key": "dancheong",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "dancheong_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.675,
+		"map": "/models/materials/ff5e045b23.webp",
+		"color": [
+			0.3059,
+			0.2588,
+			0.2314
+		],
+		"normal": "/models/materials/201b096976-n.webp",
+		"family": "lacquer",
+		"en": "Dancheong",
+		"ko": "단청"
+	},
+	{
+		"id": "mat-dark",
+		"key": "dark",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall-chi.glb",
+				"material": "dark_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "dark_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/4ddbf5e670.webp",
+		"color": [
+			0.0471,
+			0.0471,
+			0.0431
+		],
+		"family": "lacquer",
+		"en": "Dark",
+		"ko": "검은 칠"
+	},
+	{
+		"id": "mat-deckdark",
+		"key": "deckDark",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "deckDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "deckDark_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/c736f419ac.webp",
+		"color": [
+			0.0118,
+			0.0118,
+			0.0078
+		],
+		"family": "lacquer",
+		"en": "Deck dark",
+		"ko": "갑판 검은 칠"
+	},
+	{
+		"id": "mat-greenlac",
+		"key": "greenlac",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "greenlac_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.549,
+		"map": "/models/materials/912bbd7707.webp",
+		"color": [
+			0.2353,
+			0.3451,
+			0.3098
+		],
+		"normal": "/models/materials/82fa1c8ced-n.webp",
+		"family": "lacquer",
+		"en": "Greenlac",
+		"ko": "녹색 칠"
+	},
+	{
+		"id": "mat-hulldark",
+		"key": "hullDark",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "hullDark_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "hullDark_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/5333f39cbe.webp",
+		"color": [
+			0.0824,
+			0.0118,
+			0.0118
+		],
+		"family": "lacquer",
+		"en": "Hull dark",
+		"ko": "선체 검은 칠"
+	},
+	{
+		"id": "mat-lacquer",
+		"key": "lacquer",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "lacquer_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "lacquer_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.5,
+		"map": "/models/materials/ba4a05f95f.webp",
+		"color": [
+			0.2078,
+			0.1098,
+			0.0863
+		],
+		"family": "lacquer",
+		"en": "Lacquer",
+		"ko": "옻칠"
+	},
+	{
+		"id": "mat-paint",
+		"key": "paint",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "paint_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "paint_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "paint_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "paint_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "paint_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "paint_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.62,
+		"map": "/models/materials/8d0b121da5.webp",
+		"color": [
+			0.0314,
+			0.0431,
+			0.0431
+		],
+		"family": "lacquer",
+		"en": "Paint",
+		"ko": "채색"
+	},
+	{
+		"id": "mat-redlac",
+		"key": "redlac",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "redlac_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.337,
+		"map": "/models/materials/8c7143936b.webp",
+		"color": [
+			0.2863,
+			0.1255,
+			0.098
+		],
+		"normal": "/models/materials/2f1a0c3ccd-n.webp",
+		"family": "lacquer",
+		"en": "Redlac",
+		"ko": "붉은 칠"
+	},
+	{
+		"id": "mat-redwall",
+		"key": "redwall",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "redwall_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/cb2294301a.webp",
+		"color": [
+			0.4078,
+			0.2157,
+			0.1529
+		],
+		"family": "lacquer",
+		"en": "Redwall",
+		"ko": "붉은 벽"
+	},
+	{
+		"id": "mat-sculpt-paint",
+		"key": "sculpt-paint",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "sculpt-paint"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "sculpt-paint"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "sculpt-paint"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "sculpt-paint"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "sculpt-paint"
+			}
+		],
+		"metal": 0,
+		"rough": 0.5,
+		"map": "/models/materials/6c02ecb496.webp",
+		"color": [
+			0.3647,
+			0.3647,
+			0.2588
+		],
+		"family": "lacquer",
+		"en": "Sculpt paint",
+		"ko": "채색"
+	},
+	{
+		"id": "mat-tiledark",
+		"key": "tileDark",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "tileDark_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.72,
+		"map": "/models/materials/60b483559f.webp",
+		"color": [
+			0.1922,
+			0.1216,
+			0.098
+		],
+		"family": "lacquer",
+		"en": "Tile dark",
+		"ko": "전돌·기와 검은 칠"
+	},
+	{
+		"id": "mat-blade",
+		"key": "blade",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "blade_baked"
+			},
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "blade_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.22,
+		"map": "/models/materials/568e84e41b.webp",
+		"color": [
+			0.0902,
+			0.0902,
+			0.0902
+		],
+		"family": "metal",
+		"en": "Blade",
+		"ko": "칼날"
+	},
+	{
+		"id": "mat-bronze",
+		"key": "bronze",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "bronze_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.4,
+		"map": "/models/materials/e0c818d611.webp",
+		"color": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"family": "metal",
+		"en": "Bronze",
+		"ko": "청동"
+	},
+	{
+		"id": "mat-chamfron",
+		"key": "chamfron",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "chamfron_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 1,
+		"map": "/models/materials/20ae5589c2.webp",
+		"color": [
+			0.1059,
+			0.1059,
+			0.1059
+		],
+		"normal": "/models/materials/370645632d-n.webp",
+		"family": "metal",
+		"en": "Chamfron",
+		"ko": "말머리 가리개"
+	},
+	{
+		"id": "mat-gilt",
+		"key": "gilt",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/baekje-incense-burner.glb",
+				"material": "gilt_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "gilt_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "gilt_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "gilt_baked"
+			},
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "gilt_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "gilt_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.36,
+		"map": "/models/materials/7472123730.webp",
+		"color": [
+			0.2588,
+			0.2235,
+			0.1529
+		],
+		"family": "metal",
+		"en": "Gilt",
+		"ko": "금동"
+	},
+	{
+		"id": "mat-gold",
+		"key": "gold",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-diadem.glb",
+				"material": "gold_baked"
+			},
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "gold_baked"
+			},
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "gold_baked"
+			},
+			{
+				"glb": "/models/relics/silla-gold-crown.glb",
+				"material": "gold_baked"
+			}
+		],
+		"metal": 0.996,
+		"rough": 0.231,
+		"map": "/models/materials/d2b5638ef8.webp",
+		"color": [
+			0.7765,
+			0.702,
+			0.5255
+		],
+		"normal": "/models/materials/e9d2065051-n.webp",
+		"family": "metal",
+		"en": "Gold",
+		"ko": "금"
+	},
+	{
+		"id": "mat-goldhead",
+		"key": "goldHead",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "goldHead_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.3,
+		"map": "/models/materials/dcd1bb1894.webp",
+		"color": [
+			0.6863,
+			0.6039,
+			0.4157
+		],
+		"family": "metal",
+		"en": "Gold head",
+		"ko": "금"
+	},
+	{
+		"id": "mat-goldsleeve",
+		"key": "goldSleeve",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "goldSleeve_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.3,
+		"map": "/models/materials/281d91fdd0.webp",
+		"color": [
+			0.3451,
+			0.298,
+			0.2
+		],
+		"family": "metal",
+		"en": "Gold sleeve",
+		"ko": "금"
+	},
+	{
+		"id": "mat-iron",
+		"key": "iron",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "iron_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "iron_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "iron_baked"
+			},
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "iron_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "iron_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.5,
+		"map": "/models/materials/723ec0ffaa.webp",
+		"color": [
+			0.2549,
+			0.2157,
+			0.1843
+		],
+		"family": "metal",
+		"en": "Iron",
+		"ko": "쇠"
+	},
+	{
+		"id": "mat-lamellar",
+		"key": "lamellar",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/people/gyebek.glb",
+				"material": "gyebek.lamellar"
+			}
+		],
+		"metal": 0,
+		"rough": 0.45,
+		"map": "/models/materials/33a7fc4b2a.webp",
+		"color": [
+			0.1765,
+			0.2157,
+			0.2549
+		],
+		"family": "metal",
+		"en": "Lamellar",
+		"ko": "찰갑"
+	},
+	{
+		"id": "mat-lanterngold",
+		"key": "lanternGold",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "lanternGold_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/519630cae4.webp",
+		"color": [
+			0.7843,
+			0.5765,
+			0.2078
+		],
+		"family": "metal",
+		"en": "Lantern gold",
+		"ko": "등 금"
+	},
+	{
+		"id": "mat-pommel",
+		"key": "pommel",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "pommel_baked"
+			}
+		],
+		"metal": 0.996,
+		"rough": 0.259,
+		"map": "/models/materials/bc153cb175.webp",
+		"color": [
+			0.4118,
+			0.3569,
+			0.2431
+		],
+		"normal": "/models/materials/1a1c83d1ff-n.webp",
+		"family": "metal",
+		"en": "Pommel",
+		"ko": "포"
+	},
+	{
+		"id": "mat-pommelrim",
+		"key": "pommelRim",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/ring-sword.glb",
+				"material": "pommelRim_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.26,
+		"map": "/models/materials/a86f1669a8.webp",
+		"color": [
+			0.7333,
+			0.6471,
+			0.4549
+		],
+		"family": "metal",
+		"en": "Pommel rim",
+		"ko": "포"
+	},
+	{
+		"id": "mat-ringplate",
+		"key": "ringPlate",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "ringPlate_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.3,
+		"map": "/models/materials/ac9510d4f3.webp",
+		"color": [
+			0.3412,
+			0.298,
+			0.2039
+		],
+		"family": "metal",
+		"en": "Ring plate",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-ringrelief",
+		"key": "ringRelief",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "ringRelief_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.26,
+		"map": "/models/materials/eab762c019.webp",
+		"color": [
+			0.3882,
+			0.3451,
+			0.251
+		],
+		"family": "metal",
+		"en": "Ring relief",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-silver",
+		"key": "silver",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "silver_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.32,
+		"map": "/models/materials/b508abf1a5.webp",
+		"color": [
+			0.451,
+			0.451,
+			0.4471
+		],
+		"family": "metal",
+		"en": "Silver",
+		"ko": "은"
+	},
+	{
+		"id": "mat-spangle",
+		"key": "spangle",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/muryeong-diadem.glb",
+				"material": "spangle_baked"
+			},
+			{
+				"glb": "/models/relics/silla-gold-crown.glb",
+				"material": "spangle_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 0.22,
+		"map": "/models/materials/8b8813464f.webp",
+		"color": [
+			0.702,
+			0.6078,
+			0.4039
+		],
+		"family": "metal",
+		"en": "Spangle",
+		"ko": "영락"
+	},
+	{
+		"id": "mat-tackiron",
+		"key": "tackIron",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/gaema-horse.glb",
+				"material": "tackIron_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 1,
+		"map": "/models/materials/e7947b1170.webp",
+		"color": [
+			0.2,
+			0.2,
+			0.1961
+		],
+		"normal": "/models/materials/370645632d-n.webp",
+		"family": "metal",
+		"en": "Tack iron",
+		"ko": "쇠"
+	},
+	{
+		"id": "mat-bloom",
+		"key": "bloom",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-boy.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-dressed.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-sculpt.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-hall.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-human.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored-quaternius.glb",
+				"material": "bloom"
+			},
+			{
+				"glb": "/models/cast/hallakgungi-tailored.glb",
+				"material": "bloom"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/6c02ecb496.webp",
+		"color": [
+			0.3647,
+			0.3647,
+			0.2588
+		],
+		"family": "nature",
+		"en": "Bloom",
+		"ko": "꽃"
+	},
+	{
+		"id": "mat-water",
+		"key": "water",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "water_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "water_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.15,
+		"map": "/models/materials/3892702dc5.webp",
+		"color": [
+			0.0745,
+			0.1216,
+			0.1294
+		],
+		"family": "nature",
+		"en": "Water",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-wolseong-water",
+		"key": "wolseong-water",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/scenes/wolseong-ground.glb",
+				"material": "wolseong-water"
+			}
+		],
+		"metal": 0,
+		"rough": 0.06,
+		"color": [
+			0.045,
+			0.075,
+			0.07
+		],
+		"family": "nature",
+		"en": "Wolseong water",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-bark",
+		"key": "bark",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "bark_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.735,
+		"map": "/models/materials/8bed7ce643.webp",
+		"color": [
+			0.3373,
+			0.251,
+			0.2
+		],
+		"family": "other",
+		"en": "Bark",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-beamx",
+		"key": "beamx",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "beamx_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "beamx_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.18,
+		"map": "/models/materials/d473c3ce7b.webp",
+		"color": [
+			0.0627,
+			0.0549,
+			0.0431
+		],
+		"normal": "/models/materials/87aa5f3267-n.webp",
+		"family": "other",
+		"en": "Beamx",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-beamy",
+		"key": "beamy",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "beamy_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "beamy_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.404,
+		"map": "/models/materials/959ef9413b.webp",
+		"color": [
+			0.2,
+			0.1725,
+			0.1412
+		],
+		"normal": "/models/materials/a3d19b1835-n.webp",
+		"family": "other",
+		"en": "Beamy",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-bucket",
+		"key": "bucket",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "bucket_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.58,
+		"map": "/models/materials/baf2ed1f8a.webp",
+		"color": [
+			0.3529,
+			0.298,
+			0.2353
+		],
+		"normal": "/models/materials/f2a6eab21e-n.webp",
+		"family": "other",
+		"en": "Bucket",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-chimney",
+		"key": "chimney",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "chimney_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.718,
+		"map": "/models/materials/3907963eaa.webp",
+		"color": [
+			0.3804,
+			0.349,
+			0.298
+		],
+		"normal": "/models/materials/82d5d362f6-n.webp",
+		"family": "other",
+		"en": "Chimney",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-clay",
+		"key": "clay",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "clay_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.78,
+		"map": "/models/materials/ea220f5f9d.webp",
+		"color": [
+			0.4392,
+			0.4,
+			0.3294
+		],
+		"normal": "/models/materials/6c08cb071e-n.webp",
+		"family": "other",
+		"en": "Clay",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-field",
+		"key": "field",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "field_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.839,
+		"map": "/models/materials/e93009a0af.webp",
+		"color": [
+			0.2039,
+			0.2,
+			0.1843
+		],
+		"normal": "/models/materials/6c34592cb9-n.webp",
+		"family": "other",
+		"en": "Field",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-firewood",
+		"key": "firewood",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "firewood_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.706,
+		"map": "/models/materials/f6b5cd5ff5.webp",
+		"color": [
+			0.2078,
+			0.1804,
+			0.1451
+		],
+		"normal": "/models/materials/a0a15e9dfe-n.webp",
+		"family": "other",
+		"en": "Firewood",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-floor",
+		"key": "floor",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "floor_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.735,
+		"map": "/models/materials/422ce458f2.webp",
+		"color": [
+			0.2941,
+			0.2549,
+			0.2078
+		],
+		"family": "other",
+		"en": "Floor",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-frame",
+		"key": "frame",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "frame_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.714,
+		"map": "/models/materials/af75709190.webp",
+		"color": [
+			0.2824,
+			0.2392,
+			0.1922
+		],
+		"normal": "/models/materials/068295d43e-n.webp",
+		"family": "other",
+		"en": "Frame",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-gourd",
+		"key": "gourd",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "gourd_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/7bb15d42b3.webp",
+		"color": [
+			0.6275,
+			0.5569,
+			0.4
+		],
+		"family": "other",
+		"en": "Gourd",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-joint",
+		"key": "joint",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-wall-chi.glb",
+				"material": "joint_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "joint_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/5f95d0b552.webp",
+		"color": [
+			0.0784,
+			0.0745,
+			0.0667
+		],
+		"family": "other",
+		"en": "Joint",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-ladder",
+		"key": "ladder",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "ladder_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.275,
+		"map": "/models/materials/f9b33e71d2.webp",
+		"color": [
+			0.149,
+			0.1255,
+			0.1059
+		],
+		"normal": "/models/materials/bbaff2b0d4-n.webp",
+		"family": "other",
+		"en": "Ladder",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-logx",
+		"key": "logx",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "logx_baked"
+			}
+		],
+		"metal": 0.008,
+		"rough": 0.635,
+		"map": "/models/materials/b71b5f19e0.webp",
+		"color": [
+			0.2902,
+			0.2471,
+			0.2039
+		],
+		"normal": "/models/materials/876632d100-n.webp",
+		"family": "other",
+		"en": "Logx",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-logy",
+		"key": "logy",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "logy_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.663,
+		"map": "/models/materials/e8a40d8dde.webp",
+		"color": [
+			0.3137,
+			0.2667,
+			0.2196
+		],
+		"normal": "/models/materials/92611154a0-n.webp",
+		"family": "other",
+		"en": "Logy",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-mud",
+		"key": "mud",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "mud_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/4c87f829d6.webp",
+		"color": [
+			0.0667,
+			0.0588,
+			0.051
+		],
+		"family": "other",
+		"en": "Mud",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-mudtop",
+		"key": "mudtop",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "mudtop_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.855,
+		"map": "/models/materials/87707353f1.webp",
+		"color": [
+			0.4,
+			0.3647,
+			0.3059
+		],
+		"normal": "/models/materials/98e7fcf426-n.webp",
+		"family": "other",
+		"en": "Mudtop",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-notch",
+		"key": "notch",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "notch_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/f820aef45e.webp",
+		"color": [
+			0.2118,
+			0.1765,
+			0.1294
+		],
+		"family": "other",
+		"en": "Notch",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-path",
+		"key": "path",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "path_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/15004986ad.webp",
+		"color": [
+			0.3647,
+			0.3333,
+			0.2784
+		],
+		"family": "other",
+		"en": "Path",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-pine",
+		"key": "pine",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "pine_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/eb74cbd2bc.webp",
+		"color": [
+			0.1961,
+			0.298,
+			0.1922
+		],
+		"family": "other",
+		"en": "Pine",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-plank",
+		"key": "plank",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "plank_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.735,
+		"map": "/models/materials/07b61c7ac3.webp",
+		"color": [
+			0.2784,
+			0.2353,
+			0.1922
+		],
+		"family": "other",
+		"en": "Plank",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-plankx",
+		"key": "plankx",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "plankx_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.455,
+		"map": "/models/materials/76bcaf4272.webp",
+		"color": [
+			0.2471,
+			0.2118,
+			0.1725
+		],
+		"normal": "/models/materials/cec2759a4f-n.webp",
+		"family": "other",
+		"en": "Plankx",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-rim",
+		"key": "rim",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "rim_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.831,
+		"map": "/models/materials/6a4d3e419e.webp",
+		"color": [
+			0.2353,
+			0.2275,
+			0.2118
+		],
+		"normal": "/models/materials/1827216c06-n.webp",
+		"family": "other",
+		"en": "Rim",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-rodin",
+		"key": "rodin",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/cast/hallakgungi-rodin.glb",
+				"material": "rodin"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/6c02ecb496.webp",
+		"color": [
+			0.3647,
+			0.3647,
+			0.2588
+		],
+		"normal": "/models/materials/858da9eff0-n.webp",
+		"family": "other",
+		"en": "Rodin",
+		"ko": "조소 재질"
+	},
+	{
+		"id": "mat-sack",
+		"key": "sack",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "sack_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/79f17e8758.webp",
+		"color": [
+			0.4706,
+			0.4275,
+			0.3412
+		],
+		"normal": "/models/materials/184cdc5707-n.webp",
+		"family": "other",
+		"en": "Sack",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-shaftback",
+		"key": "shaftback",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "shaftback_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/fd32b2a051.webp",
+		"color": [
+			0.1098,
+			0.1137,
+			0.1059
+		],
+		"family": "other",
+		"en": "Shaftback",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-thatch",
+		"key": "thatch",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "thatch_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "thatch_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.569,
+		"map": "/models/materials/1d8672d621.webp",
+		"color": [
+			0.2196,
+			0.2,
+			0.1569
+		],
+		"normal": "/models/materials/ba21e2722f-n.webp",
+		"family": "other",
+		"en": "Thatch",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-tint-lod",
+		"key": "tint_lod",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/ships/baekje.glb",
+				"material": "tint_lod"
+			},
+			{
+				"glb": "/models/map/ships/goguryeo.glb",
+				"material": "tint_lod"
+			},
+			{
+				"glb": "/models/map/ships/silla.glb",
+				"material": "tint_lod"
+			},
+			{
+				"glb": "/models/map/ships/tang.glb",
+				"material": "tint_lod"
+			}
+		],
+		"metal": 0,
+		"rough": 0.85,
+		"map": "/models/materials/11e512f59d.webp",
+		"color": [
+			0.7294,
+			0.7294,
+			0.7294
+		],
+		"family": "other",
+		"en": "Tint lod",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-trough",
+		"key": "trough",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "trough_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.824,
+		"map": "/models/materials/dde1aab9ef.webp",
+		"color": [
+			0.2235,
+			0.2196,
+			0.2039
+		],
+		"normal": "/models/materials/6799ccd4df-n.webp",
+		"family": "other",
+		"en": "Trough",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-walk",
+		"key": "walk",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-wall-chi.glb",
+				"material": "walk_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "walk_baked"
+			}
+		],
+		"metal": 0.0,
+		"rough": 0.851,
+		"map": "/models/materials/4d0cd3fa7e.webp",
+		"color": [
+			0.4196,
+			0.3882,
+			0.3294
+		],
+		"normal": "/models/materials/fa6489dfdf-n.webp",
+		"family": "other",
+		"en": "Walk",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-weight",
+		"key": "weight",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "weight_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.678,
+		"map": "/models/materials/8041e0e454.webp",
+		"color": [
+			0.3373,
+			0.3294,
+			0.3176
+		],
+		"normal": "/models/materials/f636be88e1-n.webp",
+		"family": "other",
+		"en": "Weight",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-wolseong-turf",
+		"key": "wolseong-turf",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/scenes/wolseong-ground.glb",
+				"material": "wolseong-turf"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/c2e7f492a8.webp",
+		"color": [
+			0.3412,
+			0.4039,
+			0.1882
+		],
+		"normal": "/models/materials/1b2b5231e0-n.webp",
+		"family": "other",
+		"en": "Wolseong turf",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-base",
+		"key": "base",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/cheomseongdae.glb",
+				"material": "base_baked"
+			},
+			{
+				"glb": "/models/sites/jeongnimsa-pagoda.glb",
+				"material": "base_baked"
+			}
+		],
+		"metal": 0.008,
+		"rough": 0.565,
+		"map": "/models/materials/d280cd1e04.webp",
+		"color": [
+			0.2157,
+			0.2078,
+			0.1922
+		],
+		"normal": "/models/materials/d677005ee0-n.webp",
+		"family": "stone",
+		"en": "Base",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-brick",
+		"key": "brick",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "brick_baked"
+			}
+		],
+		"metal": 0.008,
+		"rough": 0.776,
+		"map": "/models/materials/5798d61fc2.webp",
+		"color": [
+			0.1294,
+			0.1255,
+			0.1176
+		],
+		"normal": "/models/materials/a4be540c8c-n.webp",
+		"family": "stone",
+		"en": "Brick",
+		"ko": "벽돌"
+	},
+	{
+		"id": "mat-chimi",
+		"key": "chimi",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "chimi_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "chimi_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "chimi_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "chimi_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "chimi_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/b0a05f5610.webp",
+		"color": [
+			0.1804,
+			0.1333,
+			0.1098
+		],
+		"family": "stone",
+		"en": "Chimi",
+		"ko": "치미"
+	},
+	{
+		"id": "mat-core",
+		"key": "core",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/relics/muryeong-sword.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/sites/jeongnimsa-pagoda.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "core_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "core_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.86,
+		"map": "/models/materials/d4ed89b432.webp",
+		"color": [
+			0.1686,
+			0.1647,
+			0.1529
+		],
+		"family": "stone",
+		"en": "Core",
+		"ko": "심"
+	},
+	{
+		"id": "mat-earth",
+		"key": "earth",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "earth_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "earth_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "earth_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.97,
+		"map": "/models/materials/ded0b5f467.webp",
+		"color": [
+			0.3098,
+			0.2902,
+			0.2431
+		],
+		"family": "stone",
+		"en": "Earth",
+		"ko": "흙"
+	},
+	{
+		"id": "mat-endtile",
+		"key": "endTile",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "endTile_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "endTile_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "endTile_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "endTile_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/64ee966d04.webp",
+		"color": [
+			0.2588,
+			0.1451,
+			0.102
+		],
+		"family": "stone",
+		"en": "End tile",
+		"ko": "전돌·기와"
+	},
+	{
+		"id": "mat-fortwall",
+		"key": "fortWall",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "fortWall_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "fortWall_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/abfddcaaba.webp",
+		"color": [
+			0.2588,
+			0.1686,
+			0.1137
+		],
+		"family": "stone",
+		"en": "Fort wall",
+		"ko": "벽"
+	},
+	{
+		"id": "mat-granite",
+		"key": "granite",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "granite_baked"
+			},
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "granite_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.475,
+		"map": "/models/materials/013c4f3361.webp",
+		"color": [
+			0.2627,
+			0.2549,
+			0.2431
+		],
+		"normal": "/models/materials/6122483362-n.webp",
+		"family": "stone",
+		"en": "Granite",
+		"ko": "화강암"
+	},
+	{
+		"id": "mat-ground",
+		"key": "ground",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "ground_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "ground_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 1,
+		"map": "/models/materials/b714ce00f4.webp",
+		"color": [
+			0.4078,
+			0.4235,
+			0.3294
+		],
+		"normal": "/models/materials/b9c520665b-n.webp",
+		"family": "stone",
+		"en": "Ground",
+		"ko": "땅"
+	},
+	{
+		"id": "mat-hole",
+		"key": "hole",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "hole_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "hole_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/a9fc76aaf3.webp",
+		"color": [
+			0.0431,
+			0.0314,
+			0.0235
+		],
+		"family": "stone",
+		"en": "Hole",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-inside",
+		"key": "inside",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/cheomseongdae.glb",
+				"material": "inside_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 1,
+		"map": "/models/materials/d82f267fae.webp",
+		"color": [
+			0.051,
+			0.051,
+			0.0471
+		],
+		"family": "stone",
+		"en": "Inside",
+		"ko": "재질"
+	},
+	{
+		"id": "mat-jade",
+		"key": "jade",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/relics/silla-gold-crown.glb",
+				"material": "jade_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.18,
+		"map": "/models/materials/cbb6bd5968.webp",
+		"color": [
+			0.5608,
+			0.6627,
+			0.5961
+		],
+		"family": "stone",
+		"en": "Jade",
+		"ko": "옥"
+	},
+	{
+		"id": "mat-lantern",
+		"key": "lantern",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "lantern_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "lantern_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/83ddb0a5e8.webp",
+		"color": [
+			0.651,
+			0.4784,
+			0.1725
+		],
+		"family": "stone",
+		"en": "Lantern",
+		"ko": "등"
+	},
+	{
+		"id": "mat-lime",
+		"key": "lime",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "lime_baked"
+			}
+		],
+		"metal": 0.004,
+		"rough": 0.812,
+		"map": "/models/materials/fde97620e9.webp",
+		"color": [
+			0.6235,
+			0.6157,
+			0.5922
+		],
+		"normal": "/models/materials/93604d2389-n.webp",
+		"family": "stone",
+		"en": "Lime",
+		"ko": "석회벽"
+	},
+	{
+		"id": "mat-mortar",
+		"key": "mortar",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "mortar_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "mortar_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "mortar_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "mortar_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/4f1b900b54.webp",
+		"color": [
+			0.1569,
+			0.1608,
+			0.149
+		],
+		"family": "stone",
+		"en": "Mortar",
+		"ko": "회반죽"
+	},
+	{
+		"id": "mat-pave",
+		"key": "pave",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "pave_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/49d08af872.webp",
+		"color": [
+			0.0824,
+			0.0784,
+			0.0706
+		],
+		"family": "stone",
+		"en": "Pave",
+		"ko": "포석"
+	},
+	{
+		"id": "mat-paving",
+		"key": "paving",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "paving_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "paving_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "paving_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "paving_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.86,
+		"map": "/models/materials/1f8b224066.webp",
+		"color": [
+			0.0627,
+			0.0627,
+			0.0588
+		],
+		"family": "stone",
+		"en": "Paving",
+		"ko": "포석"
+	},
+	{
+		"id": "mat-pearl",
+		"key": "pearl",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "pearl_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.2,
+		"map": "/models/materials/b0296f0ffe.webp",
+		"color": [
+			0.7098,
+			0.6863,
+			0.6314
+		],
+		"family": "stone",
+		"en": "Pearl",
+		"ko": "진주"
+	},
+	{
+		"id": "mat-plaster",
+		"key": "plaster",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "plaster_baked"
+			},
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "plaster_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "plaster_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "plaster_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.92,
+		"map": "/models/materials/9472dc3926.webp",
+		"color": [
+			0.4863,
+			0.4784,
+			0.4588
+		],
+		"family": "stone",
+		"en": "Plaster",
+		"ko": "회벽"
+	},
+	{
+		"id": "mat-ridge",
+		"key": "ridge",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "ridge_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "ridge_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/bc9b9d9f7b.webp",
+		"color": [
+			0.2353,
+			0.2314,
+			0.2275
+		],
+		"family": "stone",
+		"en": "Ridge",
+		"ko": "용마루"
+	},
+	{
+		"id": "mat-ridgetile",
+		"key": "ridgeTile",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "ridgeTile_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.72,
+		"map": "/models/materials/7533ffcdba.webp",
+		"color": [
+			0.1176,
+			0.0745,
+			0.0627
+		],
+		"family": "stone",
+		"en": "Ridge tile",
+		"ko": "용마루 전돌·기와"
+	},
+	{
+		"id": "mat-roof",
+		"key": "roof",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/jeongnimsa-pagoda.glb",
+				"material": "roof_baked"
+			}
+		],
+		"metal": 0.008,
+		"rough": 0.71,
+		"map": "/models/materials/5613c16121.webp",
+		"color": [
+			0.2392,
+			0.2314,
+			0.2118
+		],
+		"normal": "/models/materials/7e31ceabc1-n.webp",
+		"family": "stone",
+		"en": "Roof",
+		"ko": "지붕"
+	},
+	{
+		"id": "mat-roofrib",
+		"key": "roofRib",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/jeongnimsa-pagoda.glb",
+				"material": "roofRib_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/0ac05183bb.webp",
+		"color": [
+			0.2471,
+			0.2392,
+			0.2196
+		],
+		"family": "stone",
+		"en": "Roof rib",
+		"ko": "지붕"
+	},
+	{
+		"id": "mat-roofsurface",
+		"key": "roofSurface",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "roofSurface_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "roofSurface_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "roofSurface_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "roofSurface_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.72,
+		"map": "/models/materials/94ea12a87d.webp",
+		"color": [
+			0.1647,
+			0.102,
+			0.0824
+		],
+		"family": "stone",
+		"en": "Roof surface",
+		"ko": "지붕"
+	},
+	{
+		"id": "mat-rubble",
+		"key": "rubble",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/bunhwangsa-pagoda.glb",
+				"material": "rubble_baked"
+			}
+		],
+		"metal": 0.008,
+		"rough": 0.804,
+		"map": "/models/materials/e4dbb50b19.webp",
+		"color": [
+			0.2235,
+			0.2118,
+			0.2
+		],
+		"normal": "/models/materials/c471d0d17f-n.webp",
+		"family": "stone",
+		"en": "Rubble",
+		"ko": "잡석"
+	},
+	{
+		"id": "mat-soffit",
+		"key": "soffit",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "soffit_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "soffit_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "soffit_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "soffit_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "soffit_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "soffit_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.8,
+		"map": "/models/materials/473174e0ae.webp",
+		"color": [
+			0.051,
+			0.0471,
+			0.0392
+		],
+		"family": "stone",
+		"en": "Soffit",
+		"ko": "처마 밑"
+	},
+	{
+		"id": "mat-stone",
+		"key": "stone",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "stone2_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "stone2_baked"
+			},
+			{
+				"glb": "/models/sites/cheomseongdae.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "stone2_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall-chi.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-wall.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-well.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "stone_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "stone_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.86,
+		"map": "/models/materials/8bf70dcb4d.webp",
+		"color": [
+			0.0588,
+			0.0588,
+			0.0549
+		],
+		"family": "stone",
+		"en": "Stone",
+		"ko": "돌"
+	},
+	{
+		"id": "mat-stoneware",
+		"key": "stoneware",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "stoneware_baked"
+			}
+		],
+		"metal": 1,
+		"rough": 1,
+		"map": "/models/materials/402be78fa7.webp",
+		"color": [
+			0.2745,
+			0.2824,
+			0.2549
+		],
+		"family": "stone",
+		"en": "Stoneware",
+		"ko": "경질토기"
+	},
+	{
+		"id": "mat-tile",
+		"key": "tile",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/halls/hall-attire.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "tile_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "tile_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.72,
+		"map": "/models/materials/e9c14e4f96.webp",
+		"color": [
+			0.0824,
+			0.051,
+			0.0431
+		],
+		"family": "stone",
+		"en": "Tile",
+		"ko": "전돌·기와"
+	},
+	{
+		"id": "mat-tileroof",
+		"key": "tileRoof",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "tileRoof_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "tileRoof_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/b2e265f041.webp",
+		"color": [
+			0.1608,
+			0.0314,
+			0.0275
+		],
+		"family": "stone",
+		"en": "Tile roof",
+		"ko": "지붕 기와"
+	},
+	{
+		"id": "mat-wall",
+		"key": "wall",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "wall_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "wall_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.93,
+		"map": "/models/materials/2ee7768942.webp",
+		"color": [
+			0.2863,
+			0.2824,
+			0.2706
+		],
+		"family": "stone",
+		"en": "Wall",
+		"ko": "벽"
+	},
+	{
+		"id": "mat-wolseong-ground",
+		"key": "wolseong-ground",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/scenes/wolseong-ground.glb",
+				"material": "wolseong-ground"
+			},
+			{
+				"glb": "/models/scenes/wolseong-ground.glb",
+				"material": "wolseong-ground"
+			}
+		],
+		"metal": 0,
+		"rough": 0.95,
+		"map": "/models/materials/efb11ab3d6.webp",
+		"color": [
+			0.3725,
+			0.4078,
+			0.2196
+		],
+		"normal": "/models/materials/1b2b5231e0-n.webp",
+		"family": "stone",
+		"en": "Wolseong ground",
+		"ko": "땅"
+	},
+	{
+		"id": "mat-wolseong-moat-stone",
+		"key": "wolseong-moat-stone",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/scenes/wolseong-ground.glb",
+				"material": "wolseong-moat-stone"
+			}
+		],
+		"metal": 0,
+		"rough": 0.88,
+		"map": "/models/materials/a2010657c0.webp",
+		"color": [
+			0.4549,
+			0.4157,
+			0.3412
+		],
+		"normal": "/models/materials/362394cb24-n.webp",
+		"family": "stone",
+		"en": "Wolseong moat stone",
+		"ko": "돌"
+	},
+	{
+		"id": "mat-batten",
+		"key": "batten",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "batten_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "batten_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/01cf63927d.webp",
+		"color": [
+			0.3882,
+			0.3412,
+			0.2588
+		],
+		"family": "wood",
+		"en": "Batten",
+		"ko": "살"
+	},
+	{
+		"id": "mat-bracket",
+		"key": "bracket",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "bracket_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.62,
+		"map": "/models/materials/9172210887.webp",
+		"color": [
+			0.1176,
+			0.1569,
+			0.1333
+		],
+		"family": "wood",
+		"en": "Bracket",
+		"ko": "공포"
+	},
+	{
+		"id": "mat-column",
+		"key": "column",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "column_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "column_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.62,
+		"map": "/models/materials/6eab93a5d2.webp",
+		"color": [
+			0.2745,
+			0.149,
+			0.1137
+		],
+		"family": "wood",
+		"en": "Column",
+		"ko": "기둥"
+	},
+	{
+		"id": "mat-deck",
+		"key": "deck",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "deck_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "deck_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/027eef4b7e.webp",
+		"color": [
+			0.0745,
+			0.051,
+			0.0314
+		],
+		"family": "wood",
+		"en": "Deck",
+		"ko": "갑판"
+	},
+	{
+		"id": "mat-door",
+		"key": "door",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "door_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "door_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.55,
+		"map": "/models/materials/c54d9b9390.webp",
+		"color": [
+			0.2157,
+			0.1686,
+			0.1294
+		],
+		"family": "wood",
+		"en": "Door",
+		"ko": "문"
+	},
+	{
+		"id": "mat-gable",
+		"key": "gable",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "gable_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.93,
+		"map": "/models/materials/fb7eed8a51.webp",
+		"color": [
+			0.2941,
+			0.2902,
+			0.2784
+		],
+		"family": "wood",
+		"en": "Gable",
+		"ko": "박공"
+	},
+	{
+		"id": "mat-hull",
+		"key": "hull",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "hull_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "hull_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/1308991269.webp",
+		"color": [
+			0.102,
+			0.0196,
+			0.0157
+		],
+		"family": "wood",
+		"en": "Hull",
+		"ko": "선체"
+	},
+	{
+		"id": "mat-lattice",
+		"key": "lattice",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "lattice_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "lattice_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/c8b9e02fbd.webp",
+		"color": [
+			0.1216,
+			0.0824,
+			0.0667
+		],
+		"family": "wood",
+		"en": "Lattice",
+		"ko": "창살"
+	},
+	{
+		"id": "mat-lintel",
+		"key": "lintel",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "lintel_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "lintel_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.9,
+		"map": "/models/materials/2229c9350c.webp",
+		"color": [
+			0.3098,
+			0.298,
+			0.2784
+		],
+		"family": "wood",
+		"en": "Lintel",
+		"ko": "창방"
+	},
+	{
+		"id": "mat-mast",
+		"key": "mast",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "mast_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "mast_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/ff22f39765.webp",
+		"color": [
+			0.051,
+			0.0431,
+			0.0314
+		],
+		"family": "wood",
+		"en": "Mast",
+		"ko": "돛대"
+	},
+	{
+		"id": "mat-oar",
+		"key": "oar",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "oar_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "oar_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "oar_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "oar_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "oar_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.75,
+		"map": "/models/materials/5653de877b.webp",
+		"color": [
+			0.5569,
+			0.4784,
+			0.3647
+		],
+		"family": "wood",
+		"en": "Oar",
+		"ko": "노"
+	},
+	{
+		"id": "mat-panel",
+		"key": "panel",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "panel_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "panel_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.7,
+		"map": "/models/materials/2211d080b5.webp",
+		"color": [
+			0.3098,
+			0.0667,
+			0.0549
+		],
+		"family": "wood",
+		"en": "Panel",
+		"ko": "판벽"
+	},
+	{
+		"id": "mat-rafter",
+		"key": "rafter",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-east.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/scenes/wolseong-gate-west.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-hall.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/sites/hwangnyongsa-pagoda.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/stages/ansi-gate.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-bugyeong.glb",
+				"material": "rafter_baked"
+			},
+			{
+				"glb": "/models/stages/goguryeo-house.glb",
+				"material": "rafter_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.6,
+		"map": "/models/materials/240a95671e.webp",
+		"color": [
+			0.0745,
+			0.0392,
+			0.0314
+		],
+		"family": "wood",
+		"en": "Rafter",
+		"ko": "서까래"
+	},
+	{
+		"id": "mat-rafterend",
+		"key": "rafterEnd",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/buildings/goguryeo-hall.glb",
+				"material": "rafterEnd_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.55,
+		"map": "/models/materials/c82d2c4251.webp",
+		"color": [
+			0.4,
+			0.4196,
+			0.3608
+		],
+		"family": "wood",
+		"en": "Rafter end",
+		"ko": "서까래"
+	},
+	{
+		"id": "mat-rail",
+		"key": "rail",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "rail_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "rail_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.45,
+		"map": "/models/materials/ef1cf8f470.webp",
+		"color": [
+			0.098,
+			0.0784,
+			0.0314
+		],
+		"family": "wood",
+		"en": "Rail",
+		"ko": "난간"
+	},
+	{
+		"id": "mat-timber",
+		"key": "timber",
+		"baked": true,
+		"models": [
+			{
+				"glb": "/models/map/fort.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/ayuta-ship.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/baekje-ship.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/goguryeo-ship.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/silla-ship.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-ship.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/tang-tower.glb",
+				"material": "timber_baked"
+			},
+			{
+				"glb": "/models/vehicles/yamato-ship.glb",
+				"material": "timber_baked"
+			}
+		],
+		"metal": 0,
+		"rough": 0.735,
+		"map": "/models/materials/6527dcffe2.webp",
+		"color": [
+			0.3843,
+			0.2118,
+			0.1686
+		],
+		"family": "wood",
+		"en": "Timber",
+		"ko": "목재"
+	},
+	{
+		"id": "code-gold",
+		"key": "gold",
+		"baked": false,
+		"family": "metal",
+		"en": "Gold",
+		"ko": "금",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-gilt-bronze",
+		"key": "giltBronze",
+		"baked": false,
+		"family": "metal",
+		"en": "Gilt bronze",
+		"ko": "금동",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-jade",
+		"key": "jade",
+		"baked": false,
+		"family": "stone",
+		"en": "Jade",
+		"ko": "옥",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-jade-green",
+		"key": "jadeGreen",
+		"baked": false,
+		"family": "stone",
+		"en": "Jade green",
+		"ko": "옥",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-jade-blue",
+		"key": "jadeBlue",
+		"baked": false,
+		"family": "stone",
+		"en": "Jade blue",
+		"ko": "옥",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-silk",
+		"key": "silk",
+		"baked": false,
+		"family": "cloth",
+		"en": "Silk",
+		"ko": "비단",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-velvet",
+		"key": "velvet",
+		"baked": false,
+		"family": "cloth",
+		"en": "Velvet",
+		"ko": "벨벳",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/crownModels.ts"
+	},
+	{
+		"id": "code-silver",
+		"key": "silver",
+		"baked": false,
+		"family": "metal",
+		"en": "Silver",
+		"ko": "은",
+		"note": "Burnished silver sheet (Baekje cap ornaments).",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-rust-iron",
+		"key": "rustIron",
+		"baked": false,
+		"family": "metal",
+		"en": "Rust iron",
+		"ko": "녹슨 쇠 쇠",
+		"note": "Excavated iron: dark, pitted, rust-brown.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-vermilion",
+		"key": "vermilion",
+		"baked": false,
+		"family": "lacquer",
+		"en": "Vermilion",
+		"ko": "주칠",
+		"note": "Red-lacquered wood (Tang polearm shafts).",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-feather-crow",
+		"key": "featherCrow",
+		"baked": false,
+		"family": "cloth",
+		"en": "Feather crow",
+		"ko": "깃털",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-feather-crimson",
+		"key": "featherCrimson",
+		"baked": false,
+		"family": "cloth",
+		"en": "Feather crimson",
+		"ko": "깃털 진홍",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-quill",
+		"key": "quill",
+		"baked": false,
+		"family": "cloth",
+		"en": "Quill",
+		"ko": "깃대",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-quill-dark",
+		"key": "quillDark",
+		"baked": false,
+		"family": "lacquer",
+		"en": "Quill dark",
+		"ko": "깃대 검은 칠",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-steel",
+		"key": "steel",
+		"baked": false,
+		"family": "metal",
+		"en": "Steel",
+		"ko": "강철",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-blued-steel",
+		"key": "bluedSteel",
+		"baked": false,
+		"family": "metal",
+		"en": "Blued steel",
+		"ko": "청강 강철",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-dark-iron",
+		"key": "darkIron",
+		"baked": false,
+		"family": "metal",
+		"en": "Dark iron",
+		"ko": "검은 칠 쇠",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-bronze",
+		"key": "bronze",
+		"baked": false,
+		"family": "metal",
+		"en": "Bronze",
+		"ko": "청동",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-verdigris",
+		"key": "verdigris",
+		"baked": false,
+		"family": "metal",
+		"en": "Verdigris",
+		"ko": "녹청",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-lacquer",
+		"key": "lacquer",
+		"baked": false,
+		"family": "lacquer",
+		"en": "Lacquer",
+		"ko": "옻칠",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-wood",
+		"key": "wood",
+		"baked": false,
+		"family": "wood",
+		"en": "Wood",
+		"ko": "나무",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-crimson-leather",
+		"key": "crimsonLeather",
+		"baked": false,
+		"family": "cloth",
+		"en": "Crimson leather",
+		"ko": "진홍 가죽",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-crimson-silk",
+		"key": "crimsonSilk",
+		"baked": false,
+		"family": "cloth",
+		"en": "Crimson silk",
+		"ko": "진홍 비단",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-gaya-plume",
+		"key": "gayaPlume",
+		"baked": false,
+		"family": "cloth",
+		"en": "Gaya plume",
+		"ko": "깃털 장식",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-silla-blue-silk",
+		"key": "sillaBlueSilk",
+		"baked": false,
+		"family": "cloth",
+		"en": "Silla blue silk",
+		"ko": "비단",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-copper-feather",
+		"key": "copperFeather",
+		"baked": false,
+		"family": "cloth",
+		"en": "Copper feather",
+		"ko": "깃털",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-yamato-plum",
+		"key": "yamatoPlum",
+		"baked": false,
+		"family": "cloth",
+		"en": "Yamato plum",
+		"ko": "자줏빛 깃털",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-pheasant-mat",
+		"key": "pheasantMat",
+		"baked": false,
+		"family": "cloth",
+		"en": "Pheasant mat",
+		"ko": "꿩 깃털 자리",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-diamond-grip-mat",
+		"key": "diamondGripMat",
+		"baked": false,
+		"family": "cloth",
+		"en": "Diamond grip mat",
+		"ko": "손잡이 감개 자리",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-paljuryeong-mat",
+		"key": "paljuryeongMat",
+		"baked": false,
+		"family": "cloth",
+		"en": "Paljuryeong mat",
+		"ko": "팔주령 자리",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-quiver-mat",
+		"key": "quiverMat",
+		"baked": false,
+		"family": "wood",
+		"en": "Quiver mat",
+		"ko": "전통 자리",
+		"note": "",
+		"type": "MeshStandardMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-grey-iron",
+		"key": "greyIron",
+		"baked": false,
+		"family": "metal",
+		"en": "Grey iron",
+		"ko": "쇠 쇠",
+		"note": "Plain forged iron kept bright: grey, a little pitted, never blued.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-blade",
+		"key": "blade",
+		"baked": false,
+		"family": "metal",
+		"en": "Blade",
+		"ko": "칼날",
+		"note": "A polished blade: the stone's strokes run its length.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-patina",
+		"key": "patina",
+		"baked": false,
+		"family": "metal",
+		"en": "Patina",
+		"ko": "녹청",
+		"note": "Bronze from the ground: malachite green over dark metal.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-gilt-worn",
+		"key": "giltWorn",
+		"baked": false,
+		"family": "metal",
+		"en": "Gilt worn",
+		"ko": "금동",
+		"note": "Gilt bronze as excavated: bright gold on the high places, bronze and green in the hollows.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-stoneware",
+		"key": "stoneware",
+		"baked": false,
+		"family": "stone",
+		"en": "Stoneware",
+		"ko": "경질토기",
+		"note": "High-fired grey Gaya stoneware.",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-feather-rooster",
+		"key": "featherRooster",
+		"baked": false,
+		"family": "cloth",
+		"en": "Feather rooster",
+		"ko": "깃털 닭 깃털",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-garnet",
+		"key": "garnet",
+		"baked": false,
+		"family": "metal",
+		"en": "Garnet",
+		"ko": "석류석",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	},
+	{
+		"id": "code-glass-blue",
+		"key": "glassBlue",
+		"baked": false,
+		"family": "stone",
+		"en": "Glass blue",
+		"ko": "유리",
+		"note": "",
+		"type": "MeshPhysicalMaterial",
+		"file": "src/lib/stage/build/relicModels.ts"
+	}
+]

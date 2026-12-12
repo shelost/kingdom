@@ -23,6 +23,7 @@ import {
 } from '$lib/speech';
 import type { RequestHandler } from './$types';
 import { rateLimiter } from '$lib/server/rateLimit';
+import { fromAnotherSite } from '$lib/server/guard';
 
 /** Overridable so an OpenAI-compatible gateway (or a test stub) can stand in. */
 const ENDPOINT = env.OPENAI_TTS_ENDPOINT?.trim() || 'https://api.openai.com/v1/audio/speech';
@@ -74,7 +75,7 @@ function remember(key: string, clip: Clip) {
  * Cache misses only: a reader re-hearing a scene is free, but nobody gets to
  * drive our key as an open synthesis proxy either.
  */
-const overspending = rateLimiter(60);
+const overspending = rateLimiter(30);
 
 /* ————— synthesis ————— */
 
@@ -174,6 +175,7 @@ function respond(clip: Clip, fresh: boolean, ifNoneMatch: string | null): Respon
 }
 
 export const GET: RequestHandler = async ({ url, request, getClientAddress }) => {
+	if (fromAnotherSite(request)) error(403, 'The voice reads on this site only');
 	const apiKey = env.OPENAI_API_KEY?.trim();
 	if (!apiKey) error(503, 'No OPENAI_API_KEY on the server — dialogue has no voice yet');
 

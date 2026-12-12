@@ -1,0 +1,32 @@
+[
+ {
+  "id": "byeonjin-iron-ingots",
+  "title": "Byeonjin iron ingots, three bundles of ten (덩이쇠 鐵鋌)",
+  "glb": "/models/props/byeonjin-iron-ingots.glb",
+  "script": "scripts/blender/byeonjin-iron-ingots.py",
+  "triangles": 13752,
+  "code": {
+   "import": "$lib/stage/build/relicSamhan: ironIngots",
+   "call": "ironIngots(m)"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id iron-ingots, category money, mount vessel. The glb replaces the whole code group (one 30 cm bundle) with three bundles of 36, 25 and 15 cm, so it is wider: about 45 x 30 cm on the floor. Scale 1, no rotation. Also for market stalls and Gaya houses.",
+  "up": "glTF Y-up. Bundles lie flat, length along X, large at the back (-Z), small in front (+Z). Origin on the floor at the middle bundle; top of the large bundle about 6 cm up.",
+  "camera": {
+   "both": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Records of the Three Kingdoms 30 (Byeonjin): the land makes iron, Han, Ye and Wa take it, every market buys with iron as China uses coin. Flat waisted iron plates (덩이쇠) in graded sizes, laid in tens, from the Daeseong-dong mounds (Gimhae), Bokcheon-dong (Busan) and Hwangnam Daechong (Gyeongju).",
+  "reading": "The three sizes (36, 25, 15 cm) and thicknesses (5, 4, 3 mm); the ends thinning like a blade; the warp of each plate.",
+  "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
+  "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
+  "kb": 325
+ }
+]

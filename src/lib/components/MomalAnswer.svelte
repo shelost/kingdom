@@ -4,7 +4,7 @@
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { reading } from '$lib/readingState.svelte';
-	import { askMarkdown } from '$lib/askMarkdown';
+	import { modelMarkdown } from '$lib/askMarkdown';
 	import { momalRefs } from '$lib/momalRefs.svelte';
 	import { MOMAL_LAYERS } from '$lib/momal';
 	import { parseMomal } from '$lib/momalTypes';
@@ -60,8 +60,8 @@
 			{#each parsed.segments as seg, i (i)}
 				{#if seg.kind === 'text'}
 					<div class="md" class:live={live && i === lastText}>
-						<!-- eslint-disable-next-line svelte/no-at-html-tags -- askMarkdown escapes the model text -->
-						{@html askMarkdown(seg.text)}
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- modelMarkdown shows the model's raw HTML as text -->
+						{@html modelMarkdown(seg.text)}
 					</div>
 				{:else}
 					{#await widgetModule() then { default: MomalWidget }}

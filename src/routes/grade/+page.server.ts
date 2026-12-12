@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { error } from '@sveltejs/kit';
+import { dev } from '$app/environment';
 import type { PageServerLoad } from './$types';
 
 type Slot = { id?: string; prompt?: string };
@@ -11,6 +13,8 @@ type Chapter = { entries?: Entry[] };
  * needs the Midjourney text — read it from disk here only.
  */
 export const load: PageServerLoad = async () => {
+	/* Grading reads and writes files on disk; a deployed build has neither. */
+	if (!dev) error(404, 'Not Found');
 	const file = path.resolve('src/lib/data/story.json');
 	const chapters = JSON.parse(fs.readFileSync(file, 'utf8')) as Chapter[];
 	const prompts: Record<string, string> = {};
