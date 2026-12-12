@@ -76,3 +76,21 @@ export function swapGlb<T extends THREE.Object3D>(group: T, path: string, opts: 
 	});
 	return group;
 }
+
+/**
+ * A whole Blender building or monument set down on a stage: an empty group at (x, y, z) that the glb
+ * fills when it arrives. `era` shows it only in those years, as the stage's own era layers do.
+ */
+export function placeGlb(parent: THREE.Object3D, path: string, x: number, y: number, z: number, o: { yaw?: number; scale?: number; era?: { from?: number; to?: number } } = {}): THREE.Group {
+	const g = new THREE.Group();
+	g.name = `place:${path}`;
+	g.position.set(x, y, z);
+	g.rotation.y = o.yaw ?? 0;
+	g.scale.setScalar(o.scale ?? 1);
+	if (o.era) g.userData.era = o.era;
+	parent.add(g);
+	void loadGlb(path).then((scene) => {
+		if (scene) g.add(scene.clone(true));
+	});
+	return g;
+}
