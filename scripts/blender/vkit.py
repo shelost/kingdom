@@ -119,4 +119,34 @@ def finish(out, M, sizes, thin=(), solid=(), bevel_segments=1, **kw):
         bkit.bevel = bevel1
     if kw.get('quick'):
         return quick_preview(M, kw.get('preview') or 'preview.png', kw.get('views', ()), ground=kw.get('ground', 0.0), bevels=kw.get('bevels'))
-    return bkit.finish(out, M, sizes, **kw)
+    real = bkit.bpy
+    bkit.bpy = _PackingBpy()
+    try:
+        return bkit.finish(out, M, sizes, **kw)
+    finally:
+        bkit.bpy = real
+
+
+class _PackingExport:
+    def gltf(self, **kw):
+        # bkit makes the roughness/metal and normal pictures in memory and does not pack them; the glTF exporter
+        # then writes them out black (all zero: a mirror finish, no metal). Pack every picture before export.
+        for img in bpy.data.images:
+            if img.source == 'GENERATED' and img.size[0] > 0 and img.packed_file is None:
+                img.pack()
+        return bpy.ops.export_scene.gltf(**kw)
+
+
+class _PackingOps:
+    export_scene = _PackingExport()
+
+    def __getattr__(self, name):
+        return getattr(bpy.ops, name)
+
+
+class _PackingBpy:
+    """bpy as bkit sees it during finish(), with the export packing its pictures first."""
+    ops = _PackingOps()
+
+    def __getattr__(self, name):
+        return getattr(bpy, name)
