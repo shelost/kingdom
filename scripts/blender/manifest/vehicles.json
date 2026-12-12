@@ -5,7 +5,7 @@
     "glb": "/models/vehicles/gaema-horse.glb",
     "script": "scripts/blender/gaema-horse.py",
     "triangles": 36854,
-    "kb": 888,
+    "kb": 1075,
     "code": {
       "import": "import { figureGeometry } from '$lib/stage/build/people'",
       "call": "figureGeometry('cavalry', 'goguryeo')"
@@ -275,7 +275,7 @@
     "glb": "/models/vehicles/five-dragon-chariot.glb",
     "script": "scripts/blender/five-dragon-chariot.py",
     "triangles": 59885,
-    "kb": 1920,
+    "kb": 1923,
     "code": {
       "import": "import { fiveDragonChariot } from './relicHeaven' (src/lib/stage/build/relicHeaven.ts), used by vehicleHall.ts",
       "call": "fiveDragonChariot(mats)"
