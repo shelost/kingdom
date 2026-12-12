@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gaema-horse",
+    "title": "Goguryeo armoured horse (gaema 개마)",
+    "glb": "/models/vehicles/gaema-horse.glb",
+    "script": "scripts/blender/gaema-horse.py",
+    "triangles": 36854,
+    "kb": 889,
+    "code": {
+      "import": "import { figureGeometry } from '$lib/stage/build/people'",
+      "call": "figureGeometry('cavalry', 'goguryeo')"
+    },
+    "where": "The horse of the armoured rider (role 'cavalry', riderParts with armour in src/lib/stage/build/people.ts:838): the folk knots of cavalry in kingdoms.ts (around lines 195 and 468) and pyongyang.ts (line 251), and the wardrobe's 'Armoured cavalry (gaemamusa)'. The glb is the horse alone with its bard, chamfron, saddle and plume-holder, no rider. Its scale is true (1.35 m at the withers, hooves at y 0, the head toward +z as the code horse's): place it at the rider's origin with no rotation. The code rider sits at about y 1.42 on the saddle; the glb's seat is at about y 1.40, so the code's torso, head and helm (and later a Blender rider) sit on it unchanged. Instanced crowds should keep the code horse far off and use the glb near the camera.",
+    "up": "glTF Y-up. Hooves on y = 0, the head toward +z, the origin on the ground under the belly (the girth).",
+    "camera": {
+      "both": [
+        3.4,
+        1.6,
+        3.4
+      ],
+      "target": [
+        0,
+        0.95,
+        0.2
+      ]
+    },
+    "record": "Anak Tomb no. 3 (357), Deokheung-ri (408), Ssangyeongchong and the Tonggou tombs paint armoured horses: an iron face plate (마주) and a bard of small plates (마갑) hanging to the knees in rows, edged in red, a plume-holder (기생) off the croup, the tail knotted. Iron horse bards were dug from Haman Marisan (1992) and Gyeongju Jjoksaem C10 (2009, about 740 plates in neck, chest, body and crupper sections); chamfrons from Hapcheon Okjeon, Gimhae Daeseong-dong and Gyeongju Sara-ri; hard saddles with upright bows, ring stirrups and plate-cheeked bits from all three kingdoms.",
+    "reading": "No complete Goguryeo bard survives: the cut of the sections follows Jjoksaem and Haman and the murals' outline. The plates are blackened iron, oiled dark as new, worn bright at the edges. The horse is the small, deep-chested northern type, about 13 hands.",
+    "invention": "The bay coat, the plate count and size (about 6 by 11 cm), the red of the pad and bindings, the black plume.",
+    "preview": "scripts/blender/previews/vehicles/gaema-horse.jpg"
+  },
+  {
+    "id": "baekje-ship",
+    "title": "Baekje sea-going ship",
+    "glb": "/models/vehicles/baekje-ship.glb",
+    "script": "scripts/blender/baekje-ship.py",
+    "triangles": 50222,
+    "kb": 1482,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('baekje', 'baekje', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-baekje', make: ship('baekje', 'baekje')), and every stage that moors or sails a 'baekje' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (28 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -24,
+        9,
+        28
+      ],
+      "target": [
+        0,
+        4.5,
+        0
+      ]
+    },
+    "record": "Baekje kept the sea lanes to the Southern Dynasties and Yamato for two centuries (Nihon Shoki). The phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri, 1993); the eight-petalled lotus roundels are those of Baekje roof-end tiles. No Baekje hull survives.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
+    "invention": "The canon's board and the hall's note: golden timber, a vermilion band of gilt lotus roundels, a red rail with gilt lotus-bud finials, the one-storey stern pavilion (red posts, green lintels, grey tile, gilt chimi, veranda, lotus lanterns), the gilt parasol over the envoys' dais, cream sails and a yellow foresail, yellow pennants and banners.",
+    "preview": "scripts/blender/previews/vehicles/baekje-ship.jpg"
+  },
+  {
+    "id": "tang-tower",
+    "title": "Tang tower ship (louchuan 樓船)",
+    "glb": "/models/vehicles/tang-tower.glb",
+    "script": "scripts/blender/tang-tower.py",
+    "triangles": 51564,
+    "kb": 1324,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('tangTower', 'tang', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-tang-tower', make: ship('tangTower', 'tang')), and every stage that moors or sails a 'tangTower' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (54 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -46,
+        18,
+        54
+      ],
+      "target": [
+        0,
+        8,
+        0
+      ]
+    },
+    "record": "Tongdian (801): three storeys on the deck with parapets, flags, crossbow windows and spear holes, stone-throwers, \"in form like a walled fort\". The Book of Sui gives Yang Su's ships five decks and 800 men.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship. The flat floor and bulkheads are also those of the Tang ship dug up at Rugao (1973). The stone-thrower is the traction kind.",
+    "invention": "The 54 m length (no text gives one), every colour (the canon's board), the hall on the top deck.",
+    "preview": "scripts/blender/previews/vehicles/tang-tower.jpg"
+  },
+  {
+    "id": "tang-ship",
+    "title": "Tang fighting ship (鬥艦)",
+    "glb": "/models/vehicles/tang-ship.glb",
+    "script": "scripts/blender/tang-ship.py",
+    "triangles": 41188,
+    "kb": 879,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('tang', 'tang', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-tang', make: ship('tang', 'tang')), and every stage that moors or sails a 'tang' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (32 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -27,
+        11,
+        32
+      ],
+      "target": [
+        0,
+        5,
+        0
+      ]
+    },
+    "record": "Tongdian (801): a parapet on the bulwark over the oar holes, and inboard a raised fighting deck with a parapet of its own, so the men fight in two ranks. Su Dingfang's fleet crossed to Baekje in 660.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship. The flat floor is also that of the Rugao Tang ship.",
+    "invention": "The size, set between the tower ship and the Samhan hulls; the colours of the canon's board; the helmsman's house.",
+    "preview": "scripts/blender/previews/vehicles/tang-ship.jpg"
+  },
+  {
+    "id": "silla-ship",
+    "title": "Silla ship",
+    "glb": "/models/vehicles/silla-ship.glb",
+    "script": "scripts/blender/silla-ship.py",
+    "triangles": 25994,
+    "kb": 853,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('silla', 'silla', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-silla', make: ship('silla', 'silla')), and every stage that moors or sails a 'silla' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (20 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -18,
+        7.5,
+        21
+      ],
+      "target": [
+        0,
+        3.5,
+        0
+      ]
+    },
+    "record": "Silla's envoys and merchants sailed for Tang from Danghang-seong (Samguk Sagi); its grey stoneware went abroad by sea. No Silla hull survives.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
+    "invention": "The canon's board: a plain broad hull, one pale strake under a blue rail, a low board cabin under grey tile, two cream sails, bales and stoneware jars on the foredeck, a blue pennant and banner.",
+    "preview": "scripts/blender/previews/vehicles/silla-ship.jpg"
+  }
+]
