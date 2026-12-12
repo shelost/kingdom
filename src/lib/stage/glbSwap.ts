@@ -94,3 +94,53 @@ export function placeGlb(parent: THREE.Object3D, path: string, x: number, y: num
 	});
 	return g;
 }
+
+export type GroundGlbOptions = {
+	/** Code objects the glb stands in for, beside the ground mesh itself: hidden once it is in. */
+	hides?: THREE.Object3D[];
+	/**
+	 * The era ranges the glb's nodes carry (glTF extras.era). The stage finds its era layers once, when
+	 * it is assembled, so a group per range is made now and each dated node is moved into its range's
+	 * group when the glb arrives.
+	 */
+	eras?: { from?: number; to?: number }[];
+	/** Keep the glb's water nodes (userData.water): by default they hide, and the stage's own water stays. */
+	keepWater?: boolean;
+};
+
+/**
+ * A site's baked ground (scripts/blender/manifest/scenes.json): the glb is in the stage's own metres, so
+ * it goes in at the origin. Until it arrives, and if it never does, the code ground `code` shows; once it
+ * is in, `code` and `hides` are hidden. The code ground keeps its sampler (the walk's physics read it).
+ */
+export function groundGlb(root: THREE.Object3D, code: THREE.Object3D, path: string, o: GroundGlbOptions = {}): THREE.Group {
+	const g = new THREE.Group();
+	g.name = `ground:${path}`;
+	root.add(g);
+	const slots = (o.eras ?? []).map((range) => {
+		const s = new THREE.Group();
+		s.name = `ground-era:${range.from ?? ''}-${range.to ?? ''}`;
+		s.userData.era = range;
+		root.add(s);
+		return { range, s };
+	});
+	void loadGlb(path).then((scene) => {
+		if (!scene) return;
+		const model = scene.clone(true);
+		model.name = `glb:${path}`;
+		g.add(model);
+		const dated: THREE.Object3D[] = [];
+		model.traverse((n) => {
+			if (n.userData.water && !o.keepWater) n.visible = false;
+			if (n.userData.era) dated.push(n);
+		});
+		for (const n of dated) {
+			const r = n.userData.era as { from?: number; to?: number };
+			const slot = slots.find((x) => x.range.from === r.from && x.range.to === r.to);
+			if (slot) slot.s.attach(n);
+		}
+		code.visible = false;
+		for (const h of o.hides ?? []) h.visible = false;
+	});
+	return g;
+}

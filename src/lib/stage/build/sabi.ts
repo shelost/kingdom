@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { placeGlb } from '../glbSwap';
+import { placeGlb, groundGlb } from '../glbSwap';
 import { Region, rng, fbm, noise, smoothstep, distanceToPath, chaikin, resample, blob, centroid, type P2, type Bounds } from './geo';
 import {
 	Builder,
@@ -186,7 +186,7 @@ function reserved(x: number, z: number, pad: number): boolean {
 
 /* ------------------------------------------------------------------ palace */
 
-function palace(b: Builder, g: Ground, labels: Label[], forest: Forest, rand: () => number): void {
+function palace(b: Builder, g: Ground, labels: Label[], forest: Forest, rand: () => number, root: THREE.Group): void {
 	const { x, z, w, d } = PALACE;
 	const yf = terrace(FRONT);
 
@@ -230,7 +230,9 @@ function palace(b: Builder, g: Ground, labels: Label[], forest: Forest, rand: ()
 	fence(b, [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2]], () => terrace(z - d / 2), 2.6);
 
 	// the great hall on its two-tier platform, and the halls of the upper terraces
-	const main = hall(b, at(x, yf, -30), { bays: [4.6, 4.8, 5, 5.6, 5, 4.8, 4.6], depth: [4.2, 5, 5, 4.2], colH: 5.8, base: 2, tiers: 2, steps: ['s', 'e', 'w'], roof: { chimi: true } });
+	// the great hall is Blender's (scripts/blender/sabi-hall.py), on the code hall's footprint: 15.4 m to the ridge
+	placeGlb(root, '/models/scenes/sabi-hall.glb', x, yf, -30);
+	const main = { ridge: 15.4 };
 	hall(b, at(x, terrace(-90), -88), { bays: Array(7).fill(3.8), depth: [3.4, 3.8, 3.4], colH: 4.4, base: 1.2, roof: { chimi: true } });
 	hall(b, at(x, terrace(-130), -132), { bays: Array(9).fill(3.4), depth: [3.2, 3.2], colH: 3.8, base: 0.9 });
 	for (const sx of [1, -1]) {
@@ -304,10 +306,11 @@ function jeongnimsa(b: Builder, g: Ground, labels: Label[], root: THREE.Group): 
 
 /* ------------------------------------------------------------------ Gungnamji */
 
-function gungnamji(b: Builder, g: Ground, forest: Forest, labels: Label[], rand: () => number): void {
+function gungnamji(b: Builder, g: Ground, forest: Forest, labels: Label[], rand: () => number, ground: Builder): void {
 	b.push('water', flat(gungnamOutline, PLAIN - 1.1));
-	b.push('courses', skirt(gungnamIsland, PLAIN - 2.8, PLAIN + 0.4));
-	b.push('lawn', flat(gungnamIsland, PLAIN + 0.4));
+	// the island's bank and turf are in the baked ground too: these show only until it arrives
+	ground.push('courses', skirt(gungnamIsland, PLAIN - 2.8, PLAIN + 0.4));
+	ground.push('lawn', flat(gungnamIsland, PLAIN + 0.4));
 	const c = centroid(gungnamIsland);
 	hall(b, at(c[0], PLAIN + 0.4, c[1]), { bays: [3, 3, 3], depth: [3, 3, 3], colH: 3.2, base: 0.7, front: 'open', back: 'open', sides: 'open', rail: true, roof: { kind: 'pyramid', h: 3.4 } });
 	const shore: P2 = [GUNGNAM.x + 10, GUNGNAM.z + 122];
@@ -533,13 +536,15 @@ export function buildSabi(opts: BuildOptions): SiteBuild {
 	const near = nearGround(p, g, NEAR, 7);
 	b.ground = near.userData.sample;
 	root.add(near);
+	// what the baked ground (scripts/blender/sabi-ground.py) paints in itself, hidden with the code ground once it is in
+	const groundCode = new Builder();
 	root.add(farGround(p, g, NEAR, 22000, 120, 0, 500));
 
 	riverStrip(b, RIVER, RIVER_HALF * 2 + 60, WATER);
-	palace(b, g, labels, forest, rand);
+	palace(b, g, labels, forest, rand, root);
 	b.push('path', ribbon([[0, FRONT + 20], [0, 1300]], 12, (x, z) => g.height(x, z) + 0.1));
 	jeongnimsa(b, g, labels, root);
-	gungnamji(b, g, forest, labels, rand);
+	gungnamji(b, g, forest, labels, rand, groundCode);
 	busosanseong(b, g, labels, forest, rand);
 	naseong(b, g, labels);
 	gridTown(town, g.height, rand, { minX: -820, maxX: 980, minZ: 170, maxZ: 1650 }, 110, (x, z) => cityAt(x, z) && !reserved(x, z, 8), { density: 0.72, thatch: 0.45 });
@@ -556,6 +561,10 @@ export function buildSabi(opts: BuildOptions): SiteBuild {
 
 	const cover = new Cover();
 	meadow(g, cover, rand);
+
+	const groundExtras = groundCode.build(p);
+	root.add(groundExtras);
+	groundGlb(root, near, '/models/scenes/sabi-ground.glb', { hides: [groundExtras] });
 
 	return assemble({
 		p,

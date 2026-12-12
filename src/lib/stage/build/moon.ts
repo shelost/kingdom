@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { placeGlb } from '../glbSwap';
+import { placeGlb, groundGlb } from '../glbSwap';
 import { WOLSEONG_PLAN } from '../data/wolseong-plan';
 import { buildPalace, type PlanItem } from '../../walk/palace';
 import { fieldOf, makeLand } from '../../walk/land';
@@ -357,11 +357,14 @@ function crestWalk(b: Builder, g: Ground): void {
 
 /* ------------------------------------------------------------------ moats */
 
-function moatWork(b: Builder, labels: Label[]): void {
+function moatWork(b: Builder, labels: Label[], ground: Builder): void {
 	b.setEra(undefined, POND_YEAR);
 	for (const m of plan.moats) b.push('water', flat(m, MOAT_WATER));
 	b.setEra(POND_YEAR);
-	b.push('courses', skirt(plan.stoneMoat, -2.3, 0.35));
+	// the stone moat's wall is in the baked ground too: this one shows only until it arrives
+	ground.setEra(POND_YEAR);
+	ground.push('courses', skirt(plan.stoneMoat, -2.3, 0.35));
+	ground.setEra();
 	b.push('water', flat(plan.stoneMoat, STONE_MOAT_WATER));
 	const stone = centroid(plan.stoneMoat);
 	labels.push({ id: 'stone-moat', en: 'Stone moat', ko: '석축해자', at: [stone[0], 7, stone[1]], status: 'excavated', note: 'Dressed-stone moat that replaced the ponds', noteKo: '못 해자를 메우고 다듬은 돌로 쌓은 해자', era: { from: POND_YEAR } });
@@ -968,10 +971,12 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 		forest.speck = 420;
 	}
 
+	// what the baked ground (scripts/blender/wolseong-ground.py) paints or builds in itself: shown only until it arrives
+	const groundCode = new Builder();
 	riverWater(b);
 	eraHalls(b, g, taken, labels);
-	crestWalk(b, g);
-	moatWork(b, labels);
+	crestWalk(groundCode, g);
+	moatWork(b, labels, groundCode);
 
 	{
 		// until the pond is dug a meadow lies over its hollow, and once it is dug the islands stand in
@@ -990,6 +995,10 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 		isles.userData.era = { from: POND_YEAR };
 		for (const isl of islands) isles.add(turf(islandCap(g, isl.pts)));
 		root.add(lid, isles);
+		const groundExtras = groundCode.build(p);
+		root.add(groundExtras);
+		// the stage's own water stays (its material, and the walk's wading); the glb's dated banks, walls and islands go in by era
+		groundGlb(root, core, '/models/scenes/wolseong-ground.glb', { hides: [lid, isles, groundExtras], eras: [{ to: POND_YEAR }, { from: POND_YEAR }] });
 	}
 	b.setEra(760);
 	woljeonggyo(b, labels);
