@@ -173,9 +173,11 @@ def main():
 			k = kind_of(mat.get('name'), folder)
 			pbr = mat.get('pbrMetallicRoughness', {})
 			model = {'glb': '/' + rel, 'material': mat.get('name')}
-			e = kinds.get(k)
+			# one kind per id: names that differ only in case or punctuation (Eye, eye) are one material
+			kid = 'mat-' + re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')
+			e = kinds.get(kid)
 			if e is None:
-				e = kinds[k] = {'id': 'mat-' + re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-'), 'key': k, 'baked': True, 'models': []}
+				e = kinds[kid] = {'id': kid, 'key': k, 'baked': True, 'models': []}
 			e['models'].append(model)
 			if 'map' in e:
 				continue
@@ -190,6 +192,17 @@ def main():
 				except Exception as err:  # an image PIL cannot read stays a flat colour
 					print('[materials] no swatch for', k, err)
 			e['color'] = [round(c, 4) for c in col[:3]]
+			# the bake's roughness (G) and metalness (B) maps, averaged into the factors they scale
+			mr = image_bytes(j, bin_, pbr.get('metallicRoughnessTexture', {}).get('index'))
+			if mr:
+				try:
+					px = Image.open(io.BytesIO(mr)).convert('RGB').resize((1, 1), Image.BOX).getpixel((0, 0))
+					# an all-black map is a bake that came out empty (bkit's Non-Color bug), not a mirror: keep the factors
+					if px[1] > 3:
+						e['rough'] = round(e['rough'] * px[1] / 255, 3)
+						e['metal'] = round(e['metal'] * px[2] / 255, 3)
+				except Exception:
+					pass
 			ndata = image_bytes(j, bin_, mat.get('normalTexture', {}).get('index'))
 			if ndata:
 				try:
@@ -198,7 +211,8 @@ def main():
 					pass
 			e['emissive'] = mat.get('emissiveFactor') if any(mat.get('emissiveFactor', [0, 0, 0])) else None
 	out = []
-	for k, e in sorted(kinds.items(), key=lambda kv: (family(kv[0]), kv[0].lower())):
+	for e in sorted(kinds.values(), key=lambda e: (family(e['key']), e['key'].lower())):
+		k = e['key']
 		e['family'] = family(k)
 		e['en'] = title(k)
 		e['ko'] = korean(k)

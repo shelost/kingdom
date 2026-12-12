@@ -131,7 +131,7 @@ const MATERIALS: HallSpec = {
 		{ en: 'Baked in Blender', ko: '블렌더에서 구운 것', unique: true, categories: FAMILIES },
 		{ en: 'Made in code', ko: '코드로 만든 것', unique: false, categories: FAMILIES }
 	],
-	marks: { unique: { en: 'Baked in Blender', ko: '블렌더', seal: '烘' }, common: { en: 'Made in code', ko: '코드' } },
+	marks: { unique: { en: 'Blender bake', ko: '블렌더', seal: '烘' }, common: { en: 'Made in code', ko: '코드' } },
 	sorts: ['category', 'kind'],
 	start: { sort: 'category' }
 };
