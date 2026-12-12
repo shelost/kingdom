@@ -18,7 +18,11 @@ import bkit
 import relic_kit as rk
 from bkit import part, make, link, noise, ramp, coord, mix_rgb, edge_mask, math_node, rough_map, bump, scaled
 
-SONGTI = '/System/Library/Fonts/Supplemental/Songti.ttc'
+SONGTI = '/System/Library/Fonts/Supplemental/Songti.ttc'   # its first face is Simplified only: many traditional characters fall to tofu
+# Hiragino Sans GB holds every traditional character these props write, with light outlines: the default
+# STHeiti covers every character the props need; Hiragino Sans GB does too, but its overlapping strokes
+# leave holes when filled (萬, 足, 大將), and Songti's face 0 is Simplified only.
+HEI = '/System/Library/Fonts/STHeiti Medium.ttc'
 
 
 def setup():
@@ -190,10 +194,12 @@ ZHU = [
 ]
 
 
-def text_mesh(name, text, size, M, depth=0.0002, font=SONGTI, vertical=True, spacing=1.05, z=0.0):
+def text_mesh(name, text, size, M, depth=0.0002, font=HEI, vertical=True, spacing=1.05, z=0.0, res=2, relief=False):
     """Characters as a thin mesh (ink on wood, or cut letters) laid in M's XY plane, reading top to
     bottom when vertical (the first character at the origin, the column running down -Y), else left to
-    right. Each character is `size` tall. Adds to part `name`."""
+    right. Each character is `size` tall; `res` is the curve resolution. The glyphs are a flat fill lifted
+    `depth` off the surface: no side walls, so half the triangles of extruded type and no mangled overlaps; with relief=True they are
+    extruded `depth` tall instead (raised characters on a coin). Adds to part `name`."""
     fnt = bpy.data.fonts.load(font, check_existing=True)
     bm = part(name).bm
     for k, ch in enumerate(text):
@@ -203,15 +209,17 @@ def text_mesh(name, text, size, M, depth=0.0002, font=SONGTI, vertical=True, spa
         cu.body = ch
         cu.font = fnt
         cu.size = size
-        cu.extrude = depth / 2
-        cu.resolution_u = 3
+        cu.extrude = depth / 2 if relief else 0.0
+        cu.fill_mode = 'BOTH'
+        lift = depth / 2 if relief else depth
+        cu.resolution_u = res
         cu.align_x = 'CENTER'
         cu.align_y = 'CENTER'
         ob = bpy.data.objects.new('t', cu)
         bkit.scene.collection.objects.link(ob)
         dg = bpy.context.evaluated_depsgraph_get()
         me = ob.evaluated_get(dg).to_mesh()
-        off = Vector((0, -k * size * spacing, z + depth / 2)) if vertical else Vector((k * size * spacing, 0, z + depth / 2))
+        off = Vector((0, -k * size * spacing, z + lift)) if vertical else Vector((k * size * spacing, 0, z + lift))
         T = M @ Matrix.Translation(off)
         tmp = bmesh.new()
         tmp.from_mesh(me)
@@ -343,7 +351,7 @@ def stoneware(M, name, lo=(0.2, 0.2, 0.2), hi=(0.32, 0.32, 0.31), rough=0.8, sca
     c = coord(nt)
     col = ramp(nt, noise(nt, scale * 0.08, 6, c), [(0.3, lo), (0.7, hi)])
     grit = ramp(nt, noise(nt, scale * 6, 3, c, 0.5), [(0.66, (0, 0, 0)), (0.72, (1, 1, 1))])
-    col = mix_rgb(nt, math_node(nt, 'MULTIPLY', grit, 0.6), col, (0.55, 0.53, 0.5))
+    col = mix_rgb(nt, math_node(nt, 'MULTIPLY', grit, 0.35), col, (0.32, 0.31, 0.29))
     col = mix_rgb(nt, ramp(nt, noise(nt, scale * 0.3, 6, c), [(0.55, (0, 0, 0)), (0.75, (0.5, 0.5, 0.5))]), col, tuple(x * 0.6 for x in lo))
     if ash:
         col = mix_rgb(nt, ash, col, (0.26, 0.28, 0.2))
