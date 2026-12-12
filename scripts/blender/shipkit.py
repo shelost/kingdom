@@ -65,6 +65,31 @@ class Hull:
         return Vector((side * (self.half_beam(u, z0) + out), self.y_of(u, z0), z0 + self.BW + lift))
 
 
+class CodeHull(Hull):
+    """The hull of a code-built twin cut to its measures in boats.ts (`HullSpec`, `sheer`, `deckAt`): the rail at
+    the code's gunwale, the deck at the code's deck, so the code's crew stand on this deck when the hall swaps the
+    model in. As there: the gunwale is D + sheer_stern (1-u)^2.5 + sheer_bow u^2.5 above the waterline, and the
+    deck follows only `deck_rise` of that climb, so the sides sweep up high over a deck that rises far less
+    (the museum models of the Hanseong Baekje Museum and of Jang Bogo's trade ships all have it)."""
+
+    POW = 2.5
+
+    def __init__(self, L, B, D, draft, sheer_bow, sheer_stern, bow_w, stern_w, bow_rake, stern_rake, bulwark, deck_rise=1.0, strakes=7):
+        self.code_D, self.code_bw, self.rise = D, bulwark, deck_rise
+        # the hull side stops a hand above the deck midships; the bulwark carries it on to the gunwale
+        bw = bulwark - 0.15
+        super().__init__(L, B, D - bw + draft, draft, sheer_bow, sheer_stern, bow_w, stern_w, bow_rake, stern_rake, bw, strakes)
+
+    def gunwale(self, u):
+        return self.code_D + self.sheer_stern * (1 - u) ** self.POW + self.sheer_bow * u ** self.POW
+
+    def sheer(self, u):
+        return self.gunwale(u) - self.BW
+
+    def deck_z(self, u):
+        return self.code_D - self.code_bw + self.rise * (self.gunwale(u) - self.code_D)
+
+
 def hull_shell(h, beams=11, beam_levels=None, band_strakes=1, band='band'):
     """Strakes stepped one over the next, the flat bottom, planked transoms, through-beams."""
     S = h.strakes
@@ -153,6 +178,11 @@ def bulwark(h, band='band', rail='rail', stanchions=24, close_ends=True):
             y = h.y_of(u, z0)
             box(band, 0, y, z0 + BW / 2, 2 * hb, 0.1, BW)
             box(rail, 0, y, z0 + BW + 0.06, 2 * hb + 0.24, 0.24, 0.16)
+            foot = h.deck_z(u)
+            if foot < z0 - 0.1:
+                # where the deck lies below the side's top, a board inside the raked transom closes the end down to it
+                yi = h.y_of(u, foot) + (0.12 if u > 0.5 else -0.12)
+                box(band, 0, yi, (foot + z0) / 2, 2 * h.half_beam(u, foot), 0.1, z0 - foot)
 
 
 def oars(h, n, u0, u1, reach, dz=0.25, port=True):
@@ -241,6 +271,18 @@ def tiled_roof(cx, cy, rz0, CW, CL, RO=0.8, RH=1.5, chimi=True, lift=0.35, rafte
                 z = croof(cx + sx * rw, y, 0)
                 beam_between(rafters, (cx + sx * CW / 2, y, rz0 + 0.1), (cx + sx * (rw - 0.05), y, z - 0.12), 0.05, 0.05, 6)
     return rtop
+
+
+def poop(h, u, CW, CL, name='deck'):
+    """The level floor a stern house stands on, built up from the deck as it climbs aft (as `poop` in boats.ts).
+    The house is centred at length fraction u; returns (y, floor height)."""
+    cy = h.y_of(u, h.deck_z(u))
+    u_aft = max(0.0, u - CL / 2 / h.L)
+    u_fore = min(1.0, u + CL / 2 / h.L)
+    top = h.deck_z(u_aft) + 0.06
+    low = h.deck_z(u_fore) - 0.05
+    box(name, 0, cy, (top + low) / 2, CW + 0.4, CL + 0.3, top - low)
+    return cy, top
 
 
 def pavilion(cx, cy, cz, CW, CL, CH, RO=0.8, RH=1.5, chimi=True, veranda=0.0, door='bow', boards=False, lantern=None):
@@ -444,6 +486,29 @@ def cloth(M, name, lo, hi, stain=(0.6, 0.55, 0.42), rough=0.9):
     link(nt, mix_rgb(nt, st, weave, stain), b.inputs['Base Color'])
 
 
+def mat_sail(M, name, base, rough=0.92):
+    """A woven mat sail (돗자리 돛), ochre-dyed as the museum models' (황포돛): narrow upright mats laced edge to
+    edge, each woven of reeds across, weathered darker in patches. `base` is the sRGB hex the code ship uses."""
+    lo, hi = hx(base, 0.62), hx(base, 0.95)
+    nt, b = make(M, name, rough)
+    c = coord(nt)
+    reeds = nt.nodes.new('ShaderNodeTexWave')
+    reeds.bands_direction = 'Z'
+    reeds.inputs['Scale'].default_value = 6.0
+    reeds.inputs['Distortion'].default_value = 0.6
+    link(nt, c, reeds.inputs['Vector'])
+    col = ramp(nt, reeds.outputs['Fac'], [(0.15, lo), (0.85, hi)])
+    mats = nt.nodes.new('ShaderNodeTexWave')
+    mats.bands_direction = 'X'
+    mats.wave_profile = 'SAW'
+    mats.inputs['Scale'].default_value = 1.4
+    link(nt, c, mats.inputs['Vector'])
+    lace = ramp(nt, mats.outputs['Fac'], [(0.0, (1, 1, 1)), (0.1, (0, 0, 0))])
+    col = mix_rgb(nt, lace, col, tuple(x * 0.45 for x in lo))
+    st = ramp(nt, noise(nt, 1.2, 6, c), [(0.45, (0, 0, 0)), (0.85, (0.75, 0.75, 0.75))])
+    link(nt, mix_rgb(nt, st, col, tuple(x * 0.6 for x in lo)), b.inputs['Base Color'])
+
+
 def plain(M, name, lo, hi, rough=0.7, scale=4, metal=0.0, wear=None):
     nt, b = make(M, name, rough, metal)
     col = ramp(nt, noise(nt, scale, 5, coord(nt)), [(0.35, lo), (0.65, hi)])
@@ -464,8 +529,13 @@ DEFAULTS = {
 ROUGH = {'band': 0.6, 'rail': 0.45, 'lacquer': 0.45, 'lintel': 0.5, 'panel': 0.7, 'lattice': 0.6, 'batten': 0.6}
 
 
-def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_c=((0.42, 0.0, 0.0), (0.55, 0.02, 0.01)), tile=(0.08, 0.075, 0.07), sail_stain=None):
-    """The materials every ship shares; `colors` overrides a wood's (dark, light) pair by name."""
+# the bamboo battens and the timber of a mat sail, dark with tar (as the code ships' `MAT.batten`)
+MAT_BATTEN = ((0.05, 0.03, 0.015), (0.09, 0.055, 0.028))
+
+
+def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_c=((0.42, 0.0, 0.0), (0.55, 0.02, 0.01)), tile=(0.08, 0.075, 0.07), sail_stain=None, mat=None):
+    """The materials every ship shares; `colors` overrides a wood's (dark, light) pair by name. `mat`, an sRGB
+    hex, makes the sail woven matting in that colour instead of cloth."""
     M = {}
     pal = dict(DEFAULTS)
     pal.update(colors or {})
@@ -475,7 +545,10 @@ def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_
     link(nt, ramp(nt, noise(nt, 20, 4, coord(nt)), [(0.4, (0.75, 0.52, 0.2)), (0.6, (0.95, 0.72, 0.32))]), b.inputs['Base Color'])
     plain(M, 'rope', (0.25, 0.2, 0.13), (0.35, 0.28, 0.18), 0.9, 30)
     # weather stains: a darker shade of the cloth itself (pale stains on red cloth read pink)
-    cloth(M, 'sail', sail[0], sail[1], stain=sail_stain or tuple(x * 0.72 for x in sail[0]))
+    if mat:
+        mat_sail(M, 'sail', mat)
+    else:
+        cloth(M, 'sail', sail[0], sail[1], stain=sail_stain or tuple(x * 0.72 for x in sail[0]))
     plain(M, 'banner', banner_c[0], banner_c[1], 0.7, 4)
     for nm, k in (('tile', 1.0), ('tileRoof', 0.75), ('ridge', 0.62)):
         base = tuple(x * k for x in tile)

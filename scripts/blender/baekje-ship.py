@@ -11,13 +11,15 @@ carried monks, builders, scribes and the Seven-Branched Sword to Yamato (Nihon S
 survives. The phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri, 1993):
 a long-necked bird standing tall, wings half raised, tail sweeping up behind, a pearl under its chin. The
 eight-petalled lotus roundels are those of Baekje's roof-end tiles (Buyeo, Gongju).
-READING: the hull is the flat-bottomed Korean type that does survive (Yeongheungdo, 8th century; Wando and
+READING (Heewon, 2026-12-12, from the Hanseong Baekje Museum's model of a Baekje trade ship): a deep hull of
+warm oiled timber, the sides swept up to a high stern over a deck that climbs far less, tall sails of
+ochre-dyed woven mat (황포돛) with many battens. The hull is the flat-bottomed Korean type that does survive (Yeongheungdo, 8th century; Wando and
 Taean, 11th-12th): thick strakes stepped one over the next, through-beams, flat transoms, a deep rudder.
 Battened mat sails as on every later East Asian ship.
-INVENTION: the canon's board (static/ship_baekje.png) and the hall's note: a golden timber hull, a
+INVENTION: the canon's board (static/ship_baekje.png) and the hall's note: a
 vermilion band of gilt lotus roundels, a red rail on gilt posts, a one-storey stern pavilion (red posts,
-green lintels, grey tile, gilt chimi, a balustraded veranda, lotus lanterns), a gilt parasol over the
-envoys' dais, two cream sails and a yellow foresail, yellow pennants and banners. No crew.
+green lintels, grey tile, gilt chimi, a balustraded veranda, lotus lanterns) on a raised after deck, a gilt
+parasol over the envoys' dais, a yellow foresail, yellow pennants and banners. No crew.
 
 Z is up, the bow to -Y, the waterline at z = 0 (three.js: y up, the bow to +z, as the code ship).
 """
@@ -35,7 +37,7 @@ from bkit import box, lathe, beam_between, square_between, make, link, noise, ra
 OUT, PREVIEW, QUICK, TEX = bkit.args()
 bkit.reset()
 
-h = sk.Hull(L=28, B=6.8, D=2.4, draft=1.3, sheer_bow=2.4, sheer_stern=1.7, bow_w=0.42, stern_w=0.86, bow_rake=2.8, stern_rake=1.2, bulwark=0.9, strakes=8)
+h = sk.CodeHull(L=28, B=6.8, D=2.6, draft=1.3, sheer_bow=2.4, sheer_stern=3.1, bow_w=0.42, stern_w=0.86, bow_rake=2.8, stern_rake=1.9, bulwark=0.9, deck_rise=0.4, strakes=9)
 sk.hull_shell(h, beams=12, band_strakes=2)
 sk.deck(h, planks=14)
 sk.bulwark(h, band='hull', stanchions=28)
@@ -55,9 +57,7 @@ for i in range(25):
         lathe('gilt', [(0.0, 0.0), (0.06, 0.0), (0.075, 0.05), (0.06, 0.12), (0.03, 0.17), (0.0, 0.2)], p.x, p.y, p.z, 10)
 
 # the stern pavilion: one storey, the finest on the sea
-pu = 0.143
-pz = h.deck_z(pu) + 0.05
-py = h.y_of(pu, pz)
+py, pz = sk.poop(h, 0.143, 4.6, 6.0)
 sk.pavilion(0, py, pz, 4.6, 6.0, 2.6, RO=0.95, RH=1.55, chimi=True, veranda=0.4, lantern='lantern')
 
 # the envoys' dais forward of it under a gilt parasol of yellow silk
@@ -82,14 +82,14 @@ lathe('gilt', [(0.0, 0.0), (0.09, 0.0), (0.12, 0.1), (0.08, 0.2), (0.0, 0.32)], 
 
 # masts: two great cream sails and a yellow foresail; yellow pennants at the mastheads
 my, mz, top = sk.mast(h, 0.64, 13, foot_h=1.3, r=0.22)
-rows = sk.lug_sail(my, mz + 1.3, 13, 9.5, 9, peak=1.1)
+rows = sk.lug_sail(my, mz + 1.3, 13, 9.5, 15, peak=1.1)
 sk.sheets(rows, h, 0.34, 1)
 sk.pennant(0, my, top + 0.1, 5, name='pennant', w=0.6)
 my2, mz2, top2 = sk.mast(h, 0.87, 8, foot_h=1.1, r=0.17)
-rows2 = sk.lug_sail(my2, mz2 + 1.1, 8, 5.6, 6, peak=0.7)
+rows2 = sk.lug_sail(my2, mz2 + 1.1, 8, 5.6, 9, peak=0.7)
 sk.pennant(0, my2, top2 + 0.1, 3.6, name='pennant', w=0.45)
 my3, mz3, top3 = sk.mast(h, 0.955, 5.2, foot_h=0.9, r=0.1, shroud_n=1, stay=False)
-sk.lug_sail(my3, mz3 + 0.9, 5.2, 1.9, 3, peak=0.2, name='sailYellow', taper=0.05, lean=0.1, belly=0.2)
+sk.lug_sail(my3, mz3 + 0.9, 5.2, 1.9, 4, peak=0.2, name='sailYellow', taper=0.05, lean=0.1, belly=0.2)
 sk.rudder(h, blade=(1.6, 1.9, 2.4, 2.6), tiller=3.6)
 for x in (1.3, -1.3):
     sk.banner(x, h.y_of(0.0, h.sheer(0.0)) - 0.4, h.sheer(0.0) + h.BW, 6.4, name='pennant', w=1.2, drop=2.2)
@@ -144,11 +144,11 @@ for k in range(5):
 
 # ------------------------------------------------------------------ materials: the board's colours
 M = sk.materials(colors={
-    'hull': sk.pair('#c99a52', 0.5, 0.78), 'hullDark': sk.pair('#9a6e34', 0.5, 0.78), 'band': sk.pair('#8e2a1c', 0.7, 0.95),
-    'deck': sk.pair('#d2aa6a', 0.55, 0.85), 'rail': sk.pair('#7a1a14', 0.8, 1.05), 'lacquer': sk.pair('#a3231e', 0.65, 0.9),
-    'lintel': sk.pair('#2f6a58', 0.7, 1.0), 'panel': sk.pair('#c99a52', 0.6, 0.85), 'lattice': sk.pair('#3a2418', 0.7, 1.0),
-    'timber': sk.pair('#7a5428', 0.6, 0.9),
-}, tile=sk.hx('#5e6066', 0.5))
+    'hull': sk.pair('#9a6a38', 0.5, 0.78), 'hullDark': sk.pair('#6e4824', 0.5, 0.78), 'band': sk.pair('#8e2a1c', 0.7, 0.95),
+    'deck': sk.pair('#b88f5a', 0.55, 0.85), 'rail': sk.pair('#7a1a14', 0.8, 1.05), 'lacquer': sk.pair('#a3231e', 0.65, 0.9),
+    'lintel': sk.pair('#2f6a58', 0.7, 1.0), 'panel': sk.pair('#b08850', 0.6, 0.85), 'lattice': sk.pair('#3a2418', 0.7, 1.0),
+    'timber': sk.pair('#6e4824', 0.6, 0.9), 'batten': sk.MAT_BATTEN,
+}, tile=sk.hx('#5e6066', 0.5), mat='#c08a3c')
 sk.cloth(M, 'sailYellow', sk.hx('#e2bd4e', 0.7), sk.hx('#e2bd4e', 0.9), stain=(0.45, 0.35, 0.15))
 sk.cloth(M, 'parasol', sk.hx('#e2bd4e', 0.7), sk.hx('#e2bd4e', 0.95), stain=(0.5, 0.38, 0.15), rough=0.75)
 sk.plain(M, 'pennant', sk.hx('#d9b13a', 0.7), sk.hx('#d9b13a', 0.95), 0.75, 4)
