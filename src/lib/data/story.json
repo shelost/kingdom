@@ -44560,14 +44560,14 @@
 						"kind": "dialogue",
 						"chip": "#d4a94e",
 						"lines": [
-							"지금 신라왕은 군대를 통솔하지 못하는 여인이며,",
-							"그 나라 안에서도 민심이 확실치 않은 것으로 압니다.",
-							"이 틈을 타 신라 변방의 성을 치신다면, 대업을 이루시기 어렵지 않을 것입니다."
+							"신라 왕좌에는 지금 군대를 이끌어 본 적 없는 여인이 앉아 있다 들었사옵니다.",
+							"백성의 잠자리도 그리 편치는 않은 모양이고요.",
+							"이런 때 변방의 성 하나쯤은 아주 헐거워져 있을 법하옵니다, 폐하."
 						],
 						"en": [
-							"The present king of Silla is a woman who cannot command an army,",
-							"and even within her country, the people’s hearts are unsettled.",
-							"Seize this opening, take a border fortress, and the great work will be within reach."
+							"Silla’s throne is held, I am told, by a woman who has never led an army.",
+							"And her people, I hear, are not sleeping easy either.",
+							"A border fortress or two might sit very loose just now, Majesty."
 						],
 						"person": "chunbok"
 					},
@@ -143051,10 +143051,10 @@
 						"kind": "dialogue",
 						"chip": "#d4a94e",
 						"lines": [
-							"백제는 걱정 마십시오."
+							"백제는 심려치 마십시오, 폐하. 아주 오래된 집이지요."
 						],
 						"en": [
-							"Do not trouble yourself over Baekje."
+							"Do not trouble yourself over Baekje, Majesty. It is a very old house."
 						],
 						"person": "chunbok"
 					},
@@ -143080,14 +143080,14 @@
 						"kind": "dialogue",
 						"chip": "#d4a94e",
 						"lines": [
-							"백제는 스스로 쓰러집니다.",
+							"오래된 집은 참고 기다리면 저절로 내려앉는 법입니다.",
 							"혈연이 강하면, 국력은 약해집니다.",
-							"백제 족속들은 가문 싸움을 좋아해서, 서로 시기하다가 망할 것입니다."
+							"백제 가문들은 서로의 살림에 퍽 관심이 많습니다. 시간만 주시면 서로 시기하다 강물에 빠질 것입니다."
 						],
 						"en": [
-							"Baekje will fall on its own.",
+							"Old houses tend to fall in on themselves, if one is patient.",
 							"Where blood ties are strong, the state grows weak.",
-							"The Baekje clans love a family feud — they will envy each other into ruin."
+							"The Baekje clans are very fond of one another’s business. Give it time, and they will envy each other into the river."
 						],
 						"person": "chunbok"
 					},
@@ -143113,11 +143113,11 @@
 						"kind": "dialogue",
 						"chip": "#d4a94e",
 						"lines": [
-							"아무리 약해도, 한 번의 충격은 줘야죠.",
+							"무너지는 집이라도 한 번쯤 밀어 드리는 게 예의지요, 폐하.",
 							"서군이 쳐들어온다고 하면, 그 소문만으로도 나라의 기세가 기울어질 것입니다."
 						],
 						"en": [
-							"However weak it is, it still needs one shock.",
+							"Even a falling house likes a little push, Majesty. Out of courtesy.",
 							"Say the Western army is coming — the rumour alone will tip the country’s spirit."
 						],
 						"person": "chunbok"
@@ -170484,10 +170484,10 @@
 					{
 						"kind": "dialogue",
 						"en": [
-							"Half what we loosed, General. The left camp shot wide on purpose."
+							"Half what we loosed, General. The left camp says it was aiming."
 						],
 						"lines": [
-							"쏜 것의 절반이 남았습니다, 장군. 왼쪽 진영은 일부러 헛쐈습니다."
+							"쏜 것의 절반이 남았습니다, 장군. 왼쪽 진영은 맞추려던 거라고 합니다만."
 						]
 					},
 					{
@@ -175594,12 +175594,12 @@
 						"chip": "#a8781f",
 						"person": "boksin",
 						"lines": [
-							"귀실복신. 나라가 쓰러졌을 때 한 번 일으켰고, 두 번 쓰러지면 두 번 일으킬 사람이오.",
+							"귀실복신. 나라가 쓰러졌을 때 한 번 일으켜 세웠소. 나라란 게 무거운 물건이라, 두 번째는 오히려 가벼울 것이오.",
 							"선왕께서 바라신 일입니다, 전하. 장안에서, 마지막에. 저희도 들었습니다.",
 							"돌아오신 걸 환영합니다. 전하의 군대입니다."
 						],
 						"en": [
-							"Gwishil Boksin. I raised this country once when it fell, and if it falls twice I’ll raise it twice.",
+							"Gwishil Boksin. I picked this country up once when it fell. A heavy thing, a country. It lifts easier the second time, I expect.",
 							"Your father asked for this, Majesty. In Chang’an, at the end. We heard.",
 							"Welcome home. Your army."
 						]
