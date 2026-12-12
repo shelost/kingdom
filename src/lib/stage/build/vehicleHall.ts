@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, hallNames, type HallEntry } from './hall';
 import { stoneLantern } from './kit';
 import type { HallGrounds } from './hall';
 import { fiveDragonChariot } from './relicHeaven';
@@ -356,7 +356,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–7th century',
 		size: '25 m long, 6 m in the beam; about sixty men',
 		where: 'Goguryeo’s navy is in the record (Gwanggaeto’s stele: the king led a fleet against Baekje in 396), its ships are not. Flat-bottomed like every Korean hull that survives; the rest is the canon’s board',
-		note: 'A long, high-sided timber hull with a black top strake under a red rail, round hide shields hung along it over ten oars a side. At the stern one storey of castle: a hall of dark red posts and lattice under grey tile, gilt chimi on its ridge. Two masts of cream battened sails, red banners at the stern.',
+		note: 'A long hull of dark oiled timber, its sides sweeping up to a tall stern and a raked bow, a black top strake under a red rail, round hide shields hung along it over ten oars a side. At the stern, on a raised after deck, one storey of castle: a hall of dark red posts and lattice under grey tile, gilt chimi on its ridge. Two masts of tall brown sails of woven mat, a dozen battens across the main, red banners at the stern.',
 		look: ['One storey of castle aft, red posts under grey tile', 'Shields along the rail, red and black', 'Two masts, cream sails'],
 		board: '/ship_goguryeo.png',
 		yaw: 0.5,
@@ -394,7 +394,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '4th–7th century',
 		size: '28 m long, 6.8 m in the beam; about eighty men, rowers among them',
 		where: 'RECORD: Baekje’s ships carried monks, builders, scribes and the Seven-Branched Sword to Yamato (Nihon Shoki), and Baekje kept the sea lane to the Southern Dynasties open for two centuries. The Nihon Shoki names “Baekje ships” (百濟舶) as a type Yamato had built for itself, under Hakuchi 1 (650); that entry is from memory and not yet checked against the text. No Baekje hull survives. The flat floor and square transoms are those of every Korean hull dug up, from the 8th-century Yeongheungdo wreck on. INVENTION: the size, and every ornament: the phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri), the lotus roundels are those of Baekje roof tiles, the chimi those of its halls',
-		note: 'The finest ship on the southern sea and the largest of Samhan’s: a golden timber hull 28 m long, flat-floored and square-ended, its prow swept high. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft stands a one-storey red pavilion, lattice-walled, under grey tile with gilt chimi on its ridge, a balustraded veranda round it and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great cream sails and a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
+		note: 'The finest ship on the southern sea and the largest of Samhan’s: a deep hull of warm oiled timber 28 m long, flat-floored and square-ended, its sides sweeping up to the highest stern and prow of the Samhan’s ships. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft, on a raised after deck, stands a one-storey red pavilion, lattice-walled, under grey tile with gilt chimi on its ridge, a balustraded veranda round it and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great sails of ochre-dyed woven mat (황포돛) ribbed with fifteen battens, a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
 		look: ['A gilt phoenix over the bow', 'Gilt lotus roundels on a vermilion band', 'One storey of pavilion aft, gilt chimi on its ridge', 'A gilt parasol over the envoys'],
 		board: '/ship_baekje.png',
 		yaw: 0.5,
@@ -412,7 +412,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '6th–8th century',
 		size: '20 m long, 5 m in the beam; forty to fifty men',
 		where: 'Silla’s ships to Tang left from Danghang (Samguk Sagi); the hull is the flat-bottomed Korean type of the Yeongheungdo wreck. The rest is the canon’s board',
-		note: 'A plain, broad, flat-bottomed timber hull with one pale strake under a blue rail, a low tiled cabin between two masts of cream battened square sails, bales of cargo on the foredeck and a blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
+		note: 'A plain, broad, flat-bottomed hull of dark oiled timber, its sides swept up to a high stern under a blue rail, a low tiled cabin between two masts of tan woven-mat sails ribbed with battens, bales of cargo on the foredeck and a blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
 		look: ['Broad and plain, a low cabin', 'Two masts of square cream sails', 'A blue pennant'],
 		board: '/ship_silla.png',
 		yaw: 0.5,
@@ -449,7 +449,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–7th century',
 		size: '10 m long; a dozen men',
 		where: 'Tamla sent envoys to Baekje, Silla, Tang and Yamato (Samguk Sagi, Nihon Shoki); the boat is the canon’s board',
-		note: 'A small single-mast island boat in golden timber, flat-floored, under one cream lug sail.',
+		note: 'A small single-mast island boat of weathered brown timber, flat-floored, its ends lifting, under one woven-mat lug sail.',
 		board: '/ship_tamla.png',
 		yaw: 0.5,
 		make: ship('tamla', 'tamla')
@@ -464,9 +464,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '테우',
 		status: 'recorded',
 		date: 'Still built on Jeju',
-		size: 'About 5 m long, 2.4 m wide',
+		size: 'About 5 m long, 2.6 m wide',
 		where: 'The teu is Jeju’s own: logs of Korean pine pegged side by side, still made for the island’s festivals',
-		note: 'Seven or more logs side by side, the thick ends at the stern, a short mast and a sail; it rides over the reef where a hull would break.',
+		note: 'Nine logs of fir pegged side by side under three cross-yokes, the thick butts at the stern and the tops drawn together and lifting at the bow; a raised bench aft for working the net, tholes for the sculling oar, the divers’ gourd floats, a short mast and a small mat sail. It rides over the reef where a hull would break.',
 		yaw: 0.5,
 		make: ship('teu', 'tamla')
 	},
@@ -547,4 +547,4 @@ export function buildVehicles(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(VEHICLES);

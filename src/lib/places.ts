@@ -643,6 +643,21 @@ export const PLACES: Record<string, Place> = {
 		],
 		aliases: ['Gungnae', 'Gungnae Fortress', '국내성', '國內城', 'Ji’an', 'Guonei']
 	},
+	suhyeol: {
+		id: 'suhyeol',
+		name: 'Gukdong Daehyeol',
+		korean: '국동대혈',
+		hanja: '國東大穴',
+		x: 282,
+		y: 347,
+		kind: 'cave',
+		side: 'goguryeo',
+		cityId: 'gungnae',
+		title: 'The cave of the god Su',
+		blurb: 'The great caves east of Gungnae above the Yalu, where each tenth month Goguryeo fetched the god Su for the Dongmaeng and set a wooden su on the god’s seat.',
+		arc: 'Record (Records of the Three Kingdoms 30): east of the country is a great cave called Suhyeol; in the tenth month, at the great gathering, they welcome the god Su, sacrifice to him east of the capital and set a wooden su on the god’s seat. Measured (1983): two caves above Shangjiefang, 17 km east of Ji’an, the great cave 25 m wide, 10 high and 20 deep, Tongcheondong above it open front and back. Which was the Suhyeol, and who the god Su was (most read Yuhwa), is argued; no finds have been made there.',
+		aliases: ['Suhyeol', '수혈', '隧穴', 'Gukdong Daehyeol', '국동대혈', 'Tongcheondong', '통천동', '通天洞', 'Dongmaeng cave']
+	},
 	hanseong_gg: {
 		id: 'hanseong_gg',
 		name: 'Hanseong (Jaeryeong)',
@@ -1946,7 +1961,7 @@ export const PLACES: Record<string, Place> = {
 
 	heaven: {
 		id: 'heaven',
-		name: 'Heaven',
+		name: 'Sky',
 		korean: '하늘나라',
 		hanja: '天界',
 		x: 298,
@@ -1958,11 +1973,14 @@ export const PLACES: Record<string, Place> = {
 		title: 'Court of the Creator',
 		blurb: 'Hannim’s seat above 삼계 — not a peer of the three courts below.',
 		arc: '하늘나라 is the Creator’s own court, not a fourth Samhan kingdom and not a fourth peer of 삼계. Sons and seals go down from here; Living, Dead, and Western Flower Field keep house below. The yearly 정자 does not need Hannim present for the meeting to count.',
-		sobriquets: ['하늘나라', 'Heaven’s Court', 'Court of the Creator'],
+		sobriquets: ['하늘나라', 'Sky’s Court', 'Court of the Creator'],
 		aliases: [
+			'Sky',
+			'the sky',
 			'Heaven',
 			'the heavens',
 			'하늘나라',
+			'Sky’s Court',
 			'Heaven’s Court',
 			"Heaven's Court",
 			'Court of Heaven',

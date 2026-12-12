@@ -88,7 +88,7 @@ export const TIGERS: FilmScript = {
 			beats: [{ ...title('Back when tigers used to smoke...', '호랑이 담배 피우던 시절…', BLACK, 3.4), small: true }]
 		},
 		{
-			label: 'Heaven',
+			label: 'Sky',
 			ko: '하늘',
 			enter: 'fade',
 			set: SKY,
@@ -97,7 +97,7 @@ export const TIGERS: FilmScript = {
 				card('', '', cam('skypalace', 'highest', 600, 17, { dolly: 0.14, orbit: 16, rise: 0.1, fov: 46 }), 3.6, [{ id: 'stars', amount: 1 }]),
 				card('', '', cam('skypalace', 'isles', 600, 17, { dolly: 0.2, orbit: -16, fov: 50 }), 2.8, undefined, 'fly'),
 				card(
-					'Heaven sent down a man to the earth.',
+					'The sky sent down a man to the earth.',
 					'하늘이 사람 하나를 땅으로 내려보냈다.',
 					{ kind: 'descent' },
 					10.5,

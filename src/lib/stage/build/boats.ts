@@ -81,6 +81,12 @@ type HullSpec = {
 	sternRake: number;
 	/** Bulwark height above the deck. */
 	bulwark: number;
+	/**
+	 * How much of the sheer's rise toward the ends the deck follows (default 1, all of it). A Korean hull's
+	 * sides sweep up high at stern and bow over a deck that rises far less, so the bulwark stands tall there:
+	 * the museum models of the Hanseong Baekje Museum and the Jang Bogo trade ship all have it.
+	 */
+	deckRise?: number;
 	/** Hull colour by length fraction (0 stern, 1 bow) and height. */
 	paint: (u: number, y: number) => THREE.Color;
 	deck: string;
@@ -204,7 +210,7 @@ function hull(p: Parts, h: HullSpec): void {
 			[-b, yt]
 		];
 		rows.push(sec.map(([x, y]) => new THREE.Vector3(x, y, z0 + rake * ((y - yb) / (yt - yb || 1)))));
-		const yd = yt - h.bulwark;
+		const yd = deckAt(h, u);
 		const kd = (yd - yb) / (yt - yb || 1);
 		deckRows.push([new THREE.Vector3(b * 0.97, yd, z0 + rake * kd), new THREE.Vector3(-b * 0.97, yd, z0 + rake * kd)]);
 	}
@@ -280,7 +286,7 @@ function lappedHull(p: Parts, h: HullSpec): void {
 		put(-bb * 0.45, yb, c);
 		for (let k = NS - 1; k >= 0; k--) strake(k, -1);
 		rows.push(row);
-		const yd = yt - h.bulwark;
+		const yd = deckAt(h, u);
 		const kd = (yd - yb) / (yt - yb || 1);
 		const across = Math.max(2, Math.round((h.B * 0.97) / 0.1));
 		const drow: THREE.Vector3[] = [];
@@ -322,10 +328,10 @@ function lappedHull(p: Parts, h: HullSpec): void {
 		for (let i = 1; i < ns; i++) {
 			const u = 0.04 + (0.92 * i) / ns;
 			const { z0, b, yt, yb, rake } = station(h, u);
-			const yd = yt - h.bulwark;
+			const yd = deckAt(h, u);
 			for (const s of [1, -1]) {
-				const g = new THREE.BoxGeometry(0.1, h.bulwark, 0.13);
-				g.translate(s * (b * 0.985 - 0.07), yd + h.bulwark / 2, z0 + rake * ((yd - yb) / (yt - yb || 1)));
+				const g = new THREE.BoxGeometry(0.1, yt - yd, 0.13);
+				g.translate(s * (b * 0.985 - 0.07), (yd + yt) / 2, z0 + rake * ((yd - yb) / (yt - yb || 1)));
 				p.push(piece(g, h.rail, { grad: 0.15 }));
 			}
 		}
@@ -334,7 +340,7 @@ function lappedHull(p: Parts, h: HullSpec): void {
 
 /** Deck height (top of the deck planks) at a length fraction. */
 function deckAt(h: HullSpec, u: number): number {
-	return sheer(h, u) - h.bulwark;
+	return h.D - h.bulwark + (h.deckRise ?? 1) * (sheer(h, u) - h.D);
 }
 
 /** A point on the hull's side: `f` 0 at the gunwale, 1 a third of the way down to the floor; `s` the side. */
@@ -1019,6 +1025,24 @@ function block(p: Parts, w: number, ht: number, d: number, x: number, y: number,
 	p.push(piece(g, paint, { grad: 0.2 }));
 }
 
+/**
+ * The raised after deck a stern house stands on: the deck climbs toward the stern, so the house gets a
+ * level floor at the height of the deck under its after wall, built up from the deck under its fore wall.
+ * Returns that floor's height.
+ */
+function poop(p: Parts, h: HullSpec, w: number, d: number, z: number, color: string): number {
+	const uAft = Math.max(0, (z - d / 2 + h.L / 2) / h.L);
+	const uFore = Math.min(1, (z + d / 2 + h.L / 2) / h.L);
+	const top = deckAt(h, uAft) + 0.06;
+	const low = deckAt(h, uFore) - 0.05;
+	block(p, w + 0.4, top - low, d + 0.3, 0, low, z, color);
+	MOVING?.floors.push({ x0: -w / 2 - 0.2, x1: w / 2 + 0.2, z0: z - d / 2 - 0.15, z1: z + d / 2 + 0.15, y: top });
+	return top;
+}
+
+/** The sail colours of the Samhan's woven mat sails (황포돛): ochre-dyed, as on the museum models. */
+const MAT = { baekje: '#c08a3c', goguryeo: '#9a7650', silla: '#a8916a', tamla: '#b49c70', batten: '#4a3420' };
+
 /** A curved hip roof (eaves swept up) over a w × d plan at height y. */
 function roof(p: Parts, w: number, d: number, ht: number, x: number, y: number, z: number, color: string): void {
 	const r = Math.SQRT1_2;
@@ -1058,6 +1082,8 @@ type SailOpts = {
 	mast?: number;
 	/** Deck height under the sail: when set, the sheets fan from the battens' after ends down to it. */
 	deck?: number;
+	/** Woven matting (돗자리 돛) rather than sewn cloth: narrow upright mats laced edge to edge, each its own shade. */
+	mat?: boolean;
 };
 
 /** A battened lug sail on its mast, with the battens as real slats. */
@@ -1159,11 +1185,14 @@ function riggedSail(p: Parts, o0: SailOpts): void {
 	const dn = grid(0);
 	const cloth = col(o.color);
 	const seamC = cloth.clone().multiplyScalar(0.78);
-	// sewn in upright cloths about 60 cm wide: the seams are darker, and each cloth weathers its own way
-	const seams: Paint = (x, _y, z, out) => {
-		const along = Math.abs((z - o.z) * cs + (x - x0) * sn + 40) / 0.6;
+	// sewn in upright cloths about 60 cm wide: the seams are darker, and each cloth weathers its own way.
+	// A mat sail is woven in narrower mats, laced edge to edge, and darkens toward the foot where it is handled
+	const width_ = o.mat ? 0.45 : 0.6;
+	const seams: Paint = (x, y, z, out) => {
+		const along = Math.abs((z - o.z) * cs + (x - x0) * sn + 40) / width_;
 		const n = Math.floor(along);
-		out.copy(along - n < 0.09 ? seamC : cloth).multiplyScalar(0.93 + ((n * 5) % 7) * 0.02);
+		out.copy(along - n < (o.mat ? 0.14 : 0.09) ? seamC : cloth).multiplyScalar(0.93 + ((n * 5) % 7) * (o.mat ? 0.03 : 0.02));
+		if (o.mat) out.multiplyScalar(0.82 + 0.18 * Math.min(1, Math.max(0, (y - o.foot) / (o.height * 0.5))));
 	};
 	const zero = up.map((row) => row.map(() => [0, 0] as [number, number]));
 	const cg = of('cloth', () => piece(surface(up, zero, new THREE.Vector3(1, 0, 0)), seams, { grad: 0.1 }));
@@ -1399,11 +1428,12 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	if (kind === 'goguryeo') {
 		const L = 25;
 		const B = 6;
-		const h: HullSpec = { L, B, D: 2.5, draft: 1.3, sheerBow: 0.9, sheerStern: 1.6, bowW: 0.48, sternW: 0.8, bowRake: 1.8, sternRake: 1.1, bulwark: 0.95, deck: '#a07a52', rail: '#7a1a14', lacquer: true, paint: strakes('#9a643a', '#6a4024', { L, band: ['#2a2420', 2.25] }) };
+		// the sides sweep up high to a tall stern and a raked bow over a deck that climbs far less
+		const h: HullSpec = { L, B, D: 2.6, draft: 1.3, sheerBow: 1.7, sheerStern: 2.9, deckRise: 0.4, bowW: 0.48, sternW: 0.8, bowRake: 2, sternRake: 1.7, bulwark: 0.95, deck: '#8e6a44', rail: '#7a1a14', lacquer: true, paint: strakes('#7a4e2e', '#4e301c', { L, band: ['#2a2420', 2.35] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
-		const d = deckAt(h, 0.14);
-		// one storey of castle at the stern, no more: a hall of dark red posts under grey tile
+		// one storey of castle at the stern, no more: a hall of dark red posts under grey tile, on a raised after deck
+		const d = poop(p, h, 4, 5.2, -8.8, '#5a3820');
 		pavilion(p, 4, 5.2, 2.3, 0, d, -8.8, GOGURYEO_HALL);
 		shields(p, h, ['#7a1a14', '#2a2420'], 0.3, 0.8);
 		drum(p, 0, deckAt(h, 0.36), -3.6);
@@ -1411,8 +1441,8 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		fit(p, h, { wood: '#5a3820', wales: [0.15, 0.95], masts: [0.8, 7.5] });
 		hatch(p, 0, deckAt(h, 0.67), 4.2, 1.4, 1.5);
 		oars(p, h, 10, 0.34, 0.84, 4.2);
-		sail(p, { z: 0.8, foot: deckAt(h, 0.53) + 1.2, height: 10.5, width: 7, color: '#efe6d2', battens: 8, peak: 1, deck: deckAt(h, 0.53) });
-		sail(p, { z: 7.5, foot: deckAt(h, 0.8) + 1.1, height: 7.5, width: 5.2, color: '#efe6d2', battens: 6, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.8) });
+		sail(p, { z: 0.8, foot: deckAt(h, 0.53) + 1.2, height: 10.5, width: 7, color: MAT.goguryeo, batten: MAT.batten, mat: true, battens: 12, peak: 1, deck: deckAt(h, 0.53) });
+		sail(p, { z: 7.5, foot: deckAt(h, 0.8) + 1.1, height: 7.5, width: 5.2, color: MAT.goguryeo, batten: MAT.batten, mat: true, battens: 9, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.8) });
 		shrouds(p, 0.8, deckAt(h, 0.53) + 12.5, 2.8, deckAt(h, 0.53));
 		banner(p, 1.5, sheer(h, 0.02), -12.2, 5.2, '#C30000');
 		banner(p, -1.5, sheer(h, 0.02), -12.2, 4.6, '#C30000');
@@ -1428,17 +1458,18 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 	if (kind === 'silla') {
 		const L = 20;
 		const B = 5;
-		const h: HullSpec = { L, B, D: 2, draft: 1.1, sheerBow: 0.8, sheerStern: 1.1, bowW: 0.5, sternW: 0.72, bowRake: 1.3, sternRake: 0.9, bulwark: 0.8, deck: '#c9a476', rail: '#24477f', lacquer: true, paint: strakes('#bd8f5c', '#8a6238', { L, band: ['#e9dfc8', 1.75] }) };
+		// oiled dark timber, the sides swept up to a high stern; the blue rail is Silla's one colour
+		const h: HullSpec = { L, B, D: 2.2, draft: 1.1, sheerBow: 1.4, sheerStern: 2.3, deckRise: 0.45, bowW: 0.5, sternW: 0.72, bowRake: 1.7, sternRake: 1.4, bulwark: 0.8, deck: '#a08058', rail: '#24477f', lacquer: true, paint: strakes('#6e4b2e', '#4a3220', { L, band: ['#5e4630', 1.95] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
-		pavilion(p, 3, 3.6, 1.75, 0, deckAt(h, 0.33), -3.4, SILLA_HALL);
+		pavilion(p, 3, 3.6, 1.75, 0, poop(p, h, 3, 3.6, -3.4, '#6a4a2c'), -3.4, SILLA_HALL);
 		fit(p, h, { wood: '#6a4a2c', masts: [3.4, -7.6] });
 		// Silla's ships went to Tang as much for trade as for war: cargo on the deck forward of the mast
 		cargo(p, 0, deckAt(h, 0.76), 4.6, 3, 3);
 		hands(p, h, 'silla', 'man', [0.62, 0.74, 0.86]);
 		if (FINE) pennant(p, 0, deckAt(h, 0.67) + 10.2, 3.4, 2.6, '#2A5FB8');
-		sail(p, { z: 3.4, foot: deckAt(h, 0.67) + 1.2, height: 8.6, width: 6.4, color: '#efe6d2', battens: 5, peak: 0.3, fore: 0.45, deck: deckAt(h, 0.67) });
-		sail(p, { z: -7.6, foot: deckAt(h, 0.12) + 1, height: 5.8, width: 4.2, color: '#efe6d2', battens: 4, peak: 0.3, fore: 0.45, trim: 0.4, deck: deckAt(h, 0.12) });
+		sail(p, { z: 3.4, foot: deckAt(h, 0.67) + 1.2, height: 8.6, width: 6.4, color: MAT.silla, batten: MAT.batten, mat: true, battens: 11, peak: 0.3, fore: 0.45, deck: deckAt(h, 0.67) });
+		sail(p, { z: -7.6, foot: deckAt(h, 0.12) + 1, height: 5.8, width: 4.2, color: MAT.silla, batten: MAT.batten, mat: true, battens: 7, peak: 0.3, fore: 0.45, trim: 0.4, deck: deckAt(h, 0.12) });
 		banner(p, 0, sheer(h, 0.02), -10.2, 3.4, '#2A5FB8');
 		crew(p, [
 			['man', 'silla', 1.6, deckAt(h, 0.55), 1, 1.57],
@@ -1451,11 +1482,12 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		// the great ship of the sea lanes, the finest afloat: longer than any other Samhan hull, and still half a Tang tower ship
 		const L = 28;
 		const B = 6.8;
-		const h: HullSpec = { L, B, D: 2.4, draft: 1.3, sheerBow: 2.4, sheerStern: 1.7, bowW: 0.42, sternW: 0.86, bowRake: 2.8, sternRake: 1.2, bulwark: 0.9, deck: '#d2aa6a', rail: '#7a1a14', lacquer: true, paint: strakes('#c99a52', '#9a6e34', { L, band: ['#8e2a1c', 2.2] }) };
+		// a deep hull, the sides swept up to the highest stern of the Samhan's, in warm oiled timber under the vermilion band
+		const h: HullSpec = { L, B, D: 2.6, draft: 1.3, sheerBow: 2.4, sheerStern: 3.1, deckRise: 0.4, bowW: 0.42, sternW: 0.86, bowRake: 2.8, sternRake: 1.9, bulwark: 0.9, deck: '#b88f5a', rail: '#7a1a14', lacquer: true, paint: strakes('#9a6a38', '#6e4824', { L, band: ['#8e2a1c', 2.4] }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
-		fit(p, h, { wood: '#7a5428', wales: [0.2, 1.1], masts: [4, 10.5], jars: 2, tiller: 4 });
-		const ds = deckAt(h, 0.14);
+		fit(p, h, { wood: '#6e4824', wales: [0.2, 1.1], masts: [4, 10.5], jars: 2, tiller: 4 });
+		const ds = poop(p, h, 4.6, 6, -10, '#6e4824');
 		// the stern pavilion: one storey, the finest on the sea. Red posts and green lintels under grey tile,
 		// gilt chimi on its ridge, a veranda with a lotus-bud balustrade, lotus lanterns at the eaves
 		pavilion(p, 4.6, 6, 2.6, 0, ds, -10, BAEKJE_HALL);
@@ -1492,9 +1524,9 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 			hatch(p, 0, deckAt(h, 0.78), 7.6, 1.5, 1.6);
 		}
 		oars(p, h, FINE ? 9 : 0, 0.36, 0.8, 4.2);
-		sail(p, { z: 4, foot: deckAt(h, 0.64) + 1.3, height: 13, width: 9.5, color: '#efe6d2', batten: '#5a3b26', battens: 9, peak: 1.1, deck: deckAt(h, 0.64) });
-		sail(p, { z: 10.5, foot: deckAt(h, 0.87) + 1.1, height: 8, width: 5.6, color: '#efe6d2', batten: '#5a3b26', battens: 6, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.87) });
-		sail(p, { z: 13, foot: deckAt(h, 0.96) + 0.9, height: 5.2, width: 1.9, color: '#e2bd4e', battens: 2, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.96) });
+		sail(p, { z: 4, foot: deckAt(h, 0.64) + 1.3, height: 13, width: 9.5, color: MAT.baekje, batten: MAT.batten, mat: true, battens: 15, peak: 1.1, deck: deckAt(h, 0.64) });
+		sail(p, { z: 10.5, foot: deckAt(h, 0.87) + 1.1, height: 8, width: 5.6, color: MAT.baekje, batten: MAT.batten, mat: true, battens: 9, peak: 0.7, trim: 0.36, deck: deckAt(h, 0.87) });
+		sail(p, { z: 13, foot: deckAt(h, 0.96) + 0.9, height: 5.2, width: 1.9, color: '#e2bd4e', battens: 4, fore: 0.1, trim: 0.1, billow: 0.1, deck: deckAt(h, 0.96) });
 		pennant(p, 0, deckAt(h, 0.64) + 15, 4, 5, '#e2bd4e');
 		pennant(p, 0, deckAt(h, 0.87) + 9.8, 10.5, 3.6, '#e2bd4e');
 		banner(p, 1.3, sheer(h, 0), -15, 6.4, '#d9b13a');
@@ -1562,10 +1594,10 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		return { parts: p, L: 15, B: 3, draft: 0.6, bob: 0.1 };
 	}
 	if (kind === 'tamla') {
-		const h : HullSpec = { L: 10, B: 2.8, D: 1.1, draft: 0.7, sheerBow: 0.7, sheerStern: 0.5, bowW: 0.45, sternW: 0.72, bowRake: 0.9, sternRake: 0.5, bulwark: 0.55, strake: 0.36, deck: '#d2aa6a', rail: '#7a5428', paint: strakes('#c99a52', '#9a6e34', { L: 10, strake: 0.36 }) };
+		const h : HullSpec = { L: 10, B: 2.8, D: 1.15, draft: 0.7, sheerBow: 0.9, sheerStern: 0.8, deckRise: 0.5, bowW: 0.45, sternW: 0.72, bowRake: 1, sternRake: 0.7, bulwark: 0.55, strake: 0.36, deck: '#a8865a', rail: '#5a3c24', paint: strakes('#8a6238', '#5e4028', { L: 10, strake: 0.36 }) };
 		hull(p, h);
 		if (MOVING) MOVING.hull = h;
-		sail(p, { z: 0.8, foot: deckAt(h, 0.56) + 0.7, height: 5, width: 3.6, color: '#efe6d2', battens: 4, peak: 0.5, fore: 0.25, deck: deckAt(h, 0.56) });
+		sail(p, { z: 0.8, foot: deckAt(h, 0.56) + 0.7, height: 5, width: 3.6, color: MAT.tamla, batten: MAT.batten, mat: true, battens: 7, peak: 0.5, fore: 0.25, deck: deckAt(h, 0.56) });
 		fit(p, h, { wood: '#7a5428', wales: [0.4], beams: 3, masts: [0.8], jars: 1, tiller: 1.6 });
 		// a catch in baskets, and the divers' gourd floats (테왁) hung at the rail
 		cargo(p, 0, deckAt(h, 0.3), -2.6, 2, 2);
@@ -1644,30 +1676,44 @@ function buildBoat(kind: BoatKind, dress: Dress): BoatDef {
 		crew(p, [['man', dress, 0, d, -1.1, 0.3, '#e9e2d0']]);
 		return { parts: p, L: 5, B: 1.4, draft: 0.25, bob: 0.13 };
 	}
-	// teu: Jeju log raft, nine logs lashed side by side, the bow ends sweeping up, a straw-mat sail
+	// teu: the Jeju log raft (테우), as the island still builds it. Nine logs of Korean fir side by side, thick
+	// ends aft, drawn together and swept up at the bow; three yokes (멍에) pegged across; the raised fishing
+	// bench (상자리) aft, where the net is worked; tholes (뇌좃) for the sculling oar; a mat sail on a short mast
 	const logs = 9;
-	const r = 0.13;
+	const r = 0.14;
+	const LOG = ['#7a5a38', '#8a6a44', '#6e5032'];
 	for (let i = 0; i < logs; i++) {
 		const x = (i - (logs - 1) / 2) * r * 2;
-		p.push(piece(rod(r, [x, 0.05, -2.4], [x, 0.05, 1.4], 7), i % 2 ? '#8a6a44' : '#9a7a50', { grad: 0.2 }));
-		p.push(piece(rod(r * 0.92, [x, 0.05, 1.4], [x * 0.85, 0.5, 2.6], 7), i % 2 ? '#8a6a44' : '#9a7a50', { grad: 0.2 }));
+		// the logs taper from butt to top: the thick butts make the stern, the tops gather into the bow
+		const rr = r * (0.92 + ((i * 7) % 3) * 0.05);
+		p.push(piece(rod(rr, [x, 0.06, -2.5], [x * 0.92, 0.06, 1.2], 7), LOG[i % 3], { grad: 0.2 }));
+		p.push(piece(rod(rr * 0.88, [x * 0.92, 0.06, 1.2], [x * 0.62, 0.62, 2.7], 7), LOG[i % 3], { grad: 0.2 }));
 	}
-	for (const z of [-1.8, 0, 1.2]) p.push(piece(rod(0.04, [-1.25, 0.2, z], [1.25, 0.2, z], 4), '#5a3c24', { grad: 0 }));
+	const W = logs * r;
+	for (const z of [-2.1, -0.6, 0.9]) p.push(piece(rod(0.075, [-W - 0.12, 0.26, z], [W + 0.12, 0.26, z], 6), '#5a3c24', { grad: 0.1 }));
 	if (FINE) {
-		// the yokes (멍에) pegged across the logs, a plank deck (덕판) at the stern, and the sculling oar (노) over the stern
-		for (const z of [-2.1, -0.9, 0.5]) p.push(piece(rod(0.07, [-1.3, 0.24, z], [1.3, 0.24, z], 6), '#6a4a2c', { grad: 0.1 }));
-		const deck = new THREE.BoxGeometry(1.6, 0.06, 0.9);
-		deck.translate(0, 0.3, -1.9);
-		p.push(piece(deck, '#a88a5c', { grad: 0 }));
-		p.push(piece(rod(0.04, [0.3, 0.6, -2.3], [0.5, -0.25, -4.2], 5), '#7a5236', { grad: 0 }));
-		p.push(piece(blob(0.04, 0.18, 0.45, 0.5, -0.3, -4.3, 6), '#7a5236', { grad: 0 }));
+		// the fishing bench: four legs and a slatted top a man's knee high, over the after logs
+		const bz = -1.55;
+		for (const sx of [1, -1]) for (const sz of [1, -1]) p.push(piece(rod(0.05, [sx * 0.6, 0.28, bz + sz * 0.42], [sx * 0.6, 0.86, bz + sz * 0.42], 5), '#6a4a2c', { grad: 0 }));
+		for (let k = 0; k < 6; k++) {
+			const slat = new THREE.BoxGeometry(1.4, 0.05, 0.14);
+			slat.translate(0, 0.88, bz - 0.4 + k * 0.16);
+			p.push(piece(slat, '#a0805a', { grad: 0 }));
+		}
+		// tholes at the stern for the long sculling oar, and the oar itself trailing
+		for (const sx of [1, -1]) p.push(piece(rod(0.035, [sx * 0.3, 0.26, -2.35], [sx * 0.3, 0.6, -2.35], 4), '#5a3c24', { grad: 0 }));
+		p.push(piece(rod(0.045, [0.25, 0.95, -1.3], [0.55, -0.25, -4.3], 5), '#7a5236', { grad: 0 }));
+		p.push(piece(blob(0.04, 0.2, 0.5, 0.56, -0.3, -4.4, 6), '#7a5236', { grad: 0 }));
+		// the divers' gourd floats (테왁) and a coil of net on the bench
+		for (let i = 0; i < 3; i++) p.push(piece(blob(0.17, 0.15, 0.17, -0.9 + i * 0.12, 0.42, 0.2 + i * 0.36, 8), '#e2bc6a', { grad: 0 }));
+		p.push(piece(blob(0.42, 0.14, 0.32, 0.1, 0.98, bz, 8), '#8a7a5a', { grad: 0.2 }));
 	}
-	sail(p, { z: 0.4, foot: 1, height: 2.6, width: 1.8, color: '#c9ad74', batten: '#7a5a34', battens: 3, peak: 0.2, fore: 0.4, billow: 0.12 });
+	sail(p, { z: 0.35, foot: 0.85, height: 3, width: 2, color: MAT.tamla, batten: MAT.batten, mat: true, battens: 5, peak: 0.2, fore: 0.4, billow: 0.12 });
 	crew(p, [
-		['man', 'tamla', 0.4, 0.18, -1.6, 0.4, '#e8dfcb'],
-		['man', 'tamla', -0.4, 0.18, 0.9, -2.2, '#ddd0b4']
+		['man', 'tamla', 0.4, 0.9, -1.6, 0.4, '#e8dfcb'],
+		['man', 'tamla', -0.4, 0.3, 0.6, -2.2, '#ddd0b4']
 	]);
-	return { parts: p, L: 5, B: 2.4, draft: 0.2, bob: 0.14 };
+	return { parts: p, L: 5.2, B: 2.6, draft: 0.2, bob: 0.14 };
 }
 
 /* ------------------------------------------------------------------ one ship, on its own */

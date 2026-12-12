@@ -8,7 +8,7 @@ import { dressFigure, type Hair, type Outfit } from './attire';
 import { bodyPosed, bodyShapeOf, restAim, skinTexture, type BodyKind, type BodyPose, type BuildName, type FaceType, type People } from './attireBody';
 import { MOOD_EYES, PEOPLE_DRAWN, STYLE, faceMeshes, skinMaterial, type EyeType, type Mood } from './bodyFace';
 import { forecourt } from './hallGrounds';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, hallNames, type HallEntry } from './hall';
 
 /**
  * The hall of bodies: the four figures every dressed figure in the stage stands on (a man, a woman, a
@@ -758,4 +758,4 @@ export function buildBodies(opts: BuildOptions): SiteBuild {
 /** A piece of this hall by its id: the wiki's cards draw the busts as their pictures (`three/exhibitThumb.ts`). */
 export const bodyPiece = (id: string): ExhibitSpec | undefined => EXHIBITS.find((ex) => ex.id === id);
 
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(BODY_HALL);

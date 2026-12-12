@@ -58,6 +58,16 @@ A subagent tried Blender on the Samhan map's terrain (`scripts/blender/map-terra
 
 `scripts/blender/tomb-sites.py` bakes a whole site per tomb from `scripts/dump-tombs.mjs`'s spec (the TOMBS shapes), `tomb-textures.py` makes the shared textures with numpy inside Blender (tileable FFT noise, Voronoi, normal maps), and the glbs carry **geometry only**: a mesh per surface, UVs in metres over the tile size, ambient occlusion by ray casting into a vertex colour, Draco. The browser dresses them (`src/lib/stage/build/tombSites.ts`). The tile sizes in the script and the loader must match. A tomb takes about a minute to bake, with previews; `--only id1,id2` for a few, `--quick` to skip export.
 
+## Sites cut into a hillside (2026-12-12)
+
+The first is Gukdong Daehyeol (`/stage?site=suhyeol`). A cave, a crag, an overhang can't be made from the stage's heightfield, and a Blender ground laid over the stage's ground fights it at the seam. The way that works:
+
+- **One slope, two copies.** Near the site the stage's ground is an exact plane (`hill` in `src/lib/stage/build/suhyeol.ts`, its noise faded to nothing within 55 m of the caves). The Blender script (`scripts/blender/suhyeol-cave.py`) uses the same plane. **Keep the two the same**, or the patch's edge floats or sinks.
+- **A patch per feature.** The script builds a 90 m square of that slope as a closed solid, shapes the crag and the terrace into it, cuts the hollows out with booleans, voxel-remeshes it, roughens it (big noise, then ledges along the bedding), and lets the relief die away toward the edge. The edge stays exactly on the plane. It deletes what can never show (the walls and the underside) and thins the patch to about 100k triangles.
+- **The stage's ground sinks under it** (`Ground.sink`, the hook the Taebek caldera uses). It sinks below the caves' floors, so the cave's inside never meets the stage's ground.
+- **Things stand on the patch's own heights.** `--heights` writes the patch's top surface on a 2 m grid into `suhyeol-patches.json`, with the floor, the mouth and the way out. The builder places paths, torches and people with them. The cave floors are flat at the recorded floor height.
+- **What gave trouble.** A crag function that never reaches zero away from its knoll leaves a long step (a stray rock band) across the slope. A heightfield flat-topped mesa reads as a table: use a dome and warp its outline with noise. Smooth the remeshed faces, or the rock looks like crumpled paper.
+
 ## The models bucket (made 2026-12-11)
 
 - R2 bucket `kingforall-models` (Eastern North America), public dev URL `https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev`, CORS GET/HEAD from any origin, max age a day.

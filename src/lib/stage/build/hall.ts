@@ -402,6 +402,20 @@ type StandMats = {
 /** A nation's colour on dark ground: the black of all Samhan is drawn in grey. */
 const nationColor = (n: Nation) => (n === 'samhan' ? '#8a8a96' : NATIONS[n].silk);
 
+/** One piece of a hall as the stage's index lists it: its name, the row it stands in under the category sort, and its nation's colour. */
+export type HallEntry = { id: string; en: string; ko: string; row: { id: string; en: string; ko: string; at: number }; color: string };
+
+/** The hall's pieces by name and row, for the stage's index and search: no model is made. A new category is a new row here with no other change. */
+export function hallNames(cfg: HallSpec): HallEntry[] {
+	const order = Object.keys(cfg.categories);
+	return cfg.exhibits
+		.filter((ex) => !ex.figure)
+		.map((ex) => {
+			const c = cfg.categories[ex.category];
+			return { id: ex.id, en: ex.en, ko: ex.ko, row: { id: ex.category, en: c?.en ?? ex.category, ko: c?.ko ?? '', at: order.indexOf(ex.category) }, color: nationColor(ex.nation) };
+		});
+}
+
 /** Text that shrinks until it fits. */
 function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, size: number, font: (px: number) => string): void {
 	let px = size;
