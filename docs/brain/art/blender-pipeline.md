@@ -74,3 +74,14 @@ The first is Gukdong Daehyeol (`/stage?site=suhyeol`). A cave, a crag, an overha
 - The same R2 keys as the stills bucket upload here; Heewon makes the token, agents never handle it.
 - Code loads models through `modelUrl()` (`src/lib/stage/modelUrl.ts`). Unset `VITE_MODELS_BASE` = local `static/models`; set it to the public URL only after the upload. The pilot uses it; the other `/models/` paths move over as each one is uploaded.
 - The r2.dev URL is rate-limited; a custom domain is the production step.
+
+## Wiring the baked models into stages and halls (2026-12-12)
+
+Every builder writes a manifest (`scripts/blender/manifest/*.json`) saying which code object its glb stands for. The ways they go in, so the next model needs no guessing:
+
+- **One piece in place of a code group:** `swapGlb(group, path)` (`src/lib/stage/glbSwap.ts`). The code group shows until the file arrives and stays if it never does. Helmets swap inside `helmet()` by the code helmet's name (`HELM_GLB` in `relicHelms.ts`), so the relic hall and the figures that wear them both get the model.
+- **A building set down:** `placeGlb(parent, path, x, y, z, { yaw, era })`. Its group is there at once, so the stage's era layers find it.
+- **A site's whole ground** (Wolseong, Sabi): `groundGlb(root, codeGround, path, { hides, eras })`. The code ground keeps its sampler (the walk's physics and everything placed on it read it) and is hidden when the glb is in. The stage keeps its own water (its material, and `water()` for wading); the glb's water nodes are hidden. The stage finds era layers once, when it is assembled, so `eras` makes a group per range up front and each dated node of the glb moves into it on arrival. Pieces the glb paints or builds in itself (the crest walk, the stone moat's wall, Gungnamji's island) are built into their own `Builder` and hidden with the ground.
+- **A long line or many houses** (Ansi's walls, bastions, thatched houses and storehouses): `glbLine`, `glbHouses` (`src/lib/stage/glbWall.ts`). The code version is cut into square cells and stays as the far version; within a few hundred metres a cell shows the Blender pieces instead, instanced. A site's whole wall at full detail would be millions of triangles, so the near swap is not optional.
+- **A hall's inside:** `HallSpec.setting` (a glb from `hall-setting.py`) lays the kit's bays, posts, frieze, swags, floor and ceiling round whatever floor the sort needs (`src/lib/stage/hallSetting.ts`). Only the attire hall has its kit baked so far.
+- **Something with no code version** (the ox-cart, the Goguryeo well): an exhibit or a `placeGlb`. In a hall, give the group an unseen box of the model's size, because the hall measures the piece when it builds and the glb comes later.

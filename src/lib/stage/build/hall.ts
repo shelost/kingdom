@@ -1,6 +1,7 @@
 import { riverWater, type RiverWater } from './riverWater';
 import * as THREE from 'three';
 import { at, box, flat, roof, Builder } from './kit';
+import { settingInto } from '../hallSetting';
 import { startSite, assemble } from './common';
 import type { BuildOptions, Gallery, GalleryItem, GallerySort, HallLayout, HallPlan, LabelStatus, SiteBuild, View } from './types';
 import { crownMaterials } from './crownModels';
@@ -162,6 +163,11 @@ export type HallSpec = {
 	 * (mount 'ground'), the rows `pitch` apart. A hall of whole sites, as the tombs are.
 	 */
 	open?: boolean;
+	/**
+	 * The room's inside from the halls builder's kit (scripts/blender/hall-setting.py), a glb path: posts,
+	 * painted frieze, silk swags, tiled floor and coffered ceiling in place of the plaster walls and marble.
+	 */
+	setting?: string;
 	/** Width of a section when the hall stands on one open floor, metres. */
 	roomW?: number;
 	/** What stands outside the building, so it looks like what it holds: a garden, figures by the door, a great crown. */
@@ -2411,6 +2417,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	partitions.name = 'sections';
 	group.add(partitions);
 	let roofGroup: THREE.Group | null = null;
+	/** Which raising of the shell a loading setting belongs to: a later raising makes an earlier one stale. */
+	let settingToken = 0;
 	/** The room the camera keeps to: the inside of the walls, under the ceiling. */
 	let room: { min: [number, number, number]; max: [number, number, number] } | null = null;
 
@@ -2445,7 +2453,11 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	function clear(parent: THREE.Object3D): void {
 		for (const c of [...parent.children]) {
 			parent.remove(c);
-			c.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+			// a Blender kit's geometry is shared by every raising (glbSwap marks it kept)
+			c.traverse((o) => {
+				const geo = (o as THREE.Mesh).geometry;
+				if (geo && !geo.userData.keep) geo.dispose();
+			});
 		}
 	}
 
@@ -2655,7 +2667,16 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const T = 0.5;
 		// a white stylobate, the polished floor on it: slabs a metre and a half square
 		slab(shell, marble, cx, -0.12, cz, W + 2 * T + 2.4, 0.3, D + 2 * T + 2.4);
+		// what the hall's setting stands in for, once its kit has loaded
+		const inside: THREE.Object3D[] = [];
+		const mark = () => shell.children.length;
+		let from = mark();
+		const keep = () => {
+			inside.push(...shell.children.slice(from));
+			from = mark();
+		};
 		tileUV(slab(shell, floorMat, cx, -0.02, cz, W, 0.16, D), 3);
+		keep();
 		for (let i = 0; i < 3; i++) slab(shell, marble, cx, -0.2 + i * 0.07, f.z1 + T + 1.2 + (3 - i) * 0.45, 9, 0.14, 0.45);
 		// walls: marble outside; inside, plaster over a stone dado with a brass rail, marble pilasters and a cornice
 		const DADO = 1.05;
@@ -2667,9 +2688,11 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			slab(shell, marble, x, wallH - 0.3, z, w + (w > d ? 0 : 0.16), 0.6, d + (d > w ? 0 : 0.16));
 		};
 		slab(shell, marble, cx, wallH / 2, f.z0 - T / 2, W + 2 * T, wallH, T);
+		from = mark();
 		inner(cx, f.z0 + 0.03, W, 0.06);
 		const pil = (n: number) => Math.max(2, Math.round(n / 6.5));
 		for (let i = 0, n = pil(W); i <= n; i++) slab(shell, marble, f.x0 + (i * W) / n, wallH / 2, f.z0 + 0.14, 0.72, wallH, 0.22);
+		keep();
 		for (const [x, sgn] of [
 			[f.x0, -1],
 			[f.x1, 1]
@@ -2677,8 +2700,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			if (cfg.glassSides) glazed(shell, f.z0, f.z1, x + (sgn * T) / 2, wallH, 'z', false);
 			else {
 				slab(shell, marble, x + (sgn * T) / 2, wallH / 2, cz, T, wallH, D);
+				from = mark();
 				inner(x - sgn * 0.03, cz, 0.06, D);
 				for (let i = 0, n = pil(D); i <= n; i++) slab(shell, marble, x - sgn * 0.14, wallH / 2, f.z0 + (i * D) / n, 0.22, wallH, 0.72);
+				keep();
 			}
 		}
 		// the front: marble columns, glass between, the doors open in the middle
@@ -2689,10 +2714,16 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		slab(shell, marble, f.x0 - T / 2, wallH + 0.25, cz, T, 0.5, D);
 		slab(shell, marble, f.x1 + T / 2, wallH + 0.25, cz, T, 0.5, D);
 		// the ceiling: lit coffers two metres square, with deep beams across the room
+		from = mark();
 		const lid = tileUV(slab(shell, ceilMat, cx, wallH + 0.03, cz, W, 0.06, D), 2);
 		lid.receiveShadow = false;
 		for (let i = 1, n = Math.max(2, Math.round(D / 6)); i < n; i++) slab(shell, beamMat, cx, wallH - 0.22, f.z0 + (i * D) / n, W, 0.44, 0.34).receiveShadow = false;
 		for (let i = 1, n = Math.max(2, Math.round(W / 8)); i < n; i++) slab(shell, beamMat, f.x0 + (i * W) / n, wallH - 0.16, cz, 0.3, 0.32, D).receiveShadow = false;
+		keep();
+		if (cfg.setting) {
+			const token = ++settingToken;
+			settingInto(shell, cfg.setting, f, wallH, inside, () => token === settingToken);
+		}
 		// the hall's name on the back wall, above the dado
 		wallSign(shell, cx, Math.min(wallH - 2.2, Math.max(4.4, wallH * 0.62)), f.z0 + 0.075, Math.min(13, W * 0.4));
 		// benches in the lobby, either side of the way in, and along the side aisles
