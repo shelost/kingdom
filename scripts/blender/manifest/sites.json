@@ -1,0 +1,21 @@
+[
+  {
+    "id": "cheomseongdae",
+    "title": "Cheomseongdae, the star-watching tower (첨성대)",
+    "glb": "/models/sites/cheomseongdae.glb",
+    "script": "scripts/blender/cheomseongdae.py",
+    "triangles": 37643,
+    "kb": 2033,
+    "code": {
+      "import": "$lib/stage/build/kit: cheomseongdae",
+      "call": "cheomseongdae(b, ID)"
+    },
+    "where": "Three places build it in code today. (1) src/lib/stage/build/minis.ts, the Gyeongju (Seorabeol) mini-site piece 'Cheomseongdae, the star-watching tower' at [129.219, 35.8347], make: (b) => cheomseongdae(b, ID), scale 3: load the glb at the piece's origin, rotation 0, scale 1 times the piece's scale. (2) src/lib/stage/build/moon.ts places the tower at plan.cheomseongdae (the swept ground box round its foot stays); load it at (cx, g.height(cx, cz), cz), rotation 0, scale 1, window to +z as the code has it. (3) src/lib/walk/palace.ts, during({ from: 647 }, 'cheomseongdae'): replaces the granite box, the 'courses' lathe, the four top boxes and the black window box; place at (cx, land.height(cx, cz), cz), rotation 0, scale 1; keep world.cyl and the landmark.",
+    "up": "glTF Y-up, metres, real size (9.17 m to the top of the 井 frame). The origin is on the ground at the centre of the base; the base's lower tier sinks 0.25 m below it. The window faces +Z (south, as kit.ts and walk/palace.ts place it).",
+    "camera": { "both": [8.5, 3.2, 17.0], "target": [0, 4.7, 0] },
+    "record": "Gyeongju, Queen Seondeok's reign (632-647, Samguk Yusa); the 1962-63 survey: 9.17 m; a two-tier square base (5.36 m and 5.18 m a side); 27 round courses of dressed granite about 30 cm high, 4.93 m across at the foot and 2.85 m at the top, drawing in on a curve to about the 20th course; a window about 0.95 m square through courses 13-15 facing south, earth fill inside up to the 12th course; long tie stones crossing inside at courses 19-20 and 25-26 whose ends show on the face; a 井 frame of two tiers of four 3.06 m stones on top.",
+    "reading": "How many stones each course holds (the survey's total of about 362 is kept, the split per course is ours); how far the tie-stone ends stand proud; the half-lapped joints of the 井 frame; the weathering (grey granite going buff and rust-brown, dark crustose lichen, black rain streaks).",
+    "invention": "None.",
+    "preview": "scripts/blender/previews/sites/cheomseongdae.jpg"
+  }
+]

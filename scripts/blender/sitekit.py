@@ -235,10 +235,12 @@ def math_node(nt, op, a, b=None):
 
 
 def granite(M, name, base=(0.46, 0.42, 0.355), rough=0.9, lichen=0.5, grime=(-0.3, 1.2), streaks=0.5, vary=0.2,
-            warm=(0.50, 0.37, 0.24), dark=(0.10, 0.095, 0.085), edge=0.03, speck=0.4, crevice=0.55):
+            warm=(0.50, 0.37, 0.24), dark=(0.10, 0.095, 0.085), edge=0.03, speck=0.4, crevice=0.55, relief=1.0,
+            lichen_pale=(0.66, 0.65, 0.58)):
     """Dressed, weathered stone: each stone its own shade, cloudy mottling, a speckle of dark grains, warm
     iron staining in patches, rain streaks running down, lichen blotches, pale worn arrises, and splash
-    grime near the ground."""
+    grime near the ground. `relief` scales the pitted, tooled surface (a bump, baked to a normal map by
+    finish(pbr=...)); roughness runs a little lower on the worn arrises and higher in lichen."""
     nt, b = make(M, name, rough)
     c = coord(nt)
     lo = (base[0] * (1 - vary), base[1] * (1 - vary), base[2] * (1 - vary * 0.8))
@@ -258,7 +260,15 @@ def granite(M, name, base=(0.46, 0.42, 0.355), rough=0.9, lichen=0.5, grime=(-0.
         li = ramp(nt, noise(nt, 4.5, 7, c), [(0.53, (0, 0, 0)), (0.66, (lichen, lichen, lichen))])
         col = mix_rgb(nt, li, col, (0.27, 0.28, 0.20))
         li2 = ramp(nt, noise(nt, 13, 5, c), [(0.61, (0, 0, 0)), (0.67, (lichen * 0.9, lichen * 0.9, lichen * 0.9))])
-        col = mix_rgb(nt, li2, col, (0.66, 0.65, 0.58))
+        col = mix_rgb(nt, li2, col, lichen_pale)
+    if relief > 0:
+        # (a baked bump keeps only a fraction of what it shows live: these strengths are set by test bakes)
+        pit = noise(nt, 15, 4, c, 0.7)
+        bkit.bump(nt, b, pit, strength=0.9 * relief, distance=0.12)
+        swell = noise(nt, 4.0, 3, c, 0.5)
+        bkit.bump(nt, b, swell, strength=0.6 * relief, distance=0.3)
+        rf = mix_rgb(nt, edge_mask(nt, edge * 1.5), noise(nt, 6, 4, c), (0.0, 0.0, 0.0))
+        bkit.rough_map(nt, b, rf, rough - 0.12, min(1.0, rough + 0.06))
     if edge > 0:
         col = mix_rgb(nt, edge_mask(nt, edge), col, tuple(min(1, x * 1.25) for x in base))
     if crevice > 0:
@@ -445,10 +455,16 @@ def _unwrap_stones(me, angle, big_at=500):
 
 
 def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_distance=1.0, ground=0.0, sun_energy=2.6,
-           angle=66.0, margin=0.002, ao_floor=0.15, quality=85):
+           angle=66.0, margin=0.002, ao_floor=0.15, quality=85, pbr=(), pbr_scale=0.5, normal_strength=1.0):
     """As bkit.finish, for models laid stone by stone: islands are cut only at edges sharper than `angle`
     (so a stone's face keeps its chamfers) and packed tight, with a margin that follows each texture's
-    size. Bakes colour times ambient occlusion per part and writes a Draco glTF with WebP textures."""
+    size. Bakes colour times ambient occlusion per part and writes a Draco glTF with WebP textures.
+
+    pbr: part names whose material drives Roughness (bkit.rough_map) or Normal (bkit.bump): their
+    roughness is baked into the glTF metallic-roughness picture and their relief into a tangent-space
+    normal map, each at pbr_scale of the colour picture's size.
+
+    The environment variable SK_FAST=1 renders the --quick previews small and noisy, for shape checks."""
     import bpy
     import os
     import numpy as np
@@ -461,8 +477,10 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         scene.view_settings.view_transform = 'Standard'
     except Exception:
         pass
+    fast = os.environ.get('SK_FAST') == '1'
     if quick:
-        bkit.render_preview(preview or 'preview.png', views, ground=ground, sun_energy=sun_energy)
+        bkit.render_preview(preview or 'preview.png', views, ground=ground, sun_energy=sun_energy,
+                            res=(800, 450) if fast else (1600, 900), samples=12 if fast else 48)
         return objs
     for ob in objs:
         me = ob.data
@@ -485,7 +503,7 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         except TypeError:
             bpy.ops.uv.pack_islands(margin=mg)
         bpy.ops.object.mode_set(mode='OBJECT')
-    baked = {}
+    baked, ORM, NORMAL = {}, {}, {}
     for ob in objs:
         size = max(64, int(tex * sizes.get(ob.name, 0.5)))
         m, nt, bsdf = M[ob.name]
@@ -533,6 +551,35 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         img.pixels.foreach_set(a.ravel())
         baked[ob.name] = img
         print(f'[sitekit] baked {ob.name} at {size}')
+        if ob.name in pbr:
+            psize = max(64, int(size * pbr_scale))
+            ppx = max(1, px * psize // size)
+            if bsdf.inputs['Roughness'].is_linked:
+                rimg = bpy.data.images.new(ob.name + '_rough', psize, psize, alpha=False, is_data=True)
+                node.image = rimg
+                scene.cycles.samples = 8
+                bpy.ops.object.bake(type='ROUGHNESS', margin=ppx, use_clear=True)
+                r = np.empty(psize * psize * 4, dtype=np.float32)
+                rimg.pixels.foreach_get(r)
+                r = r.reshape(-1, 4)
+                orm = np.ones((psize * psize, 4), dtype=np.float32)
+                orm[:, 1] = np.clip(r[:, 0], 0.04, 1)
+                orm[:, 2] = bkit.METAL.get(ob.name, 0.0)
+                oimg = bpy.data.images.new(ob.name + '_orm', psize, psize, alpha=False, is_data=True)
+                oimg.pixels.foreach_set(orm.ravel())
+                # packed, or the exporter (which splits channels) reads an empty file and writes black
+                oimg.pack()
+                ORM[ob.name] = oimg
+                print(f'[sitekit] baked {ob.name} roughness at {psize}')
+            if bsdf.inputs['Normal'].is_linked:
+                nimg = bpy.data.images.new(ob.name + '_normal', psize, psize, alpha=False, is_data=True)
+                nimg.generated_color = (0.5, 0.5, 1.0, 1.0)
+                node.image = nimg
+                scene.cycles.samples = 8
+                bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', margin=ppx, use_clear=True)
+                nimg.pack()
+                NORMAL[ob.name] = nimg
+                print(f'[sitekit] baked {ob.name} normal at {psize}')
     for ob in objs:
         me = ob.data
         m = bpy.data.materials.new(ob.name + '_baked')
@@ -544,6 +591,24 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         nt.links.new(t.outputs['Color'], bsdf.inputs['Base Color'])
         bsdf.inputs['Roughness'].default_value = bkit.ROUGH.get(ob.name, 0.8)
         bsdf.inputs['Metallic'].default_value = bkit.METAL.get(ob.name, 0.0)
+        if ob.name in ORM:
+            # the glTF exporter reads G as roughness and B as metal from one picture
+            ot = nt.nodes.new('ShaderNodeTexImage')
+            ot.image = ORM[ob.name]
+            ot.image.colorspace_settings.name = 'Non-Color'
+            sep = nt.nodes.new('ShaderNodeSeparateColor')
+            nt.links.new(ot.outputs['Color'], sep.inputs['Color'])
+            nt.links.new(sep.outputs['Green'], bsdf.inputs['Roughness'])
+            nt.links.new(sep.outputs['Blue'], bsdf.inputs['Metallic'])
+        if ob.name in NORMAL:
+            tn = nt.nodes.new('ShaderNodeTexImage')
+            tn.image = NORMAL[ob.name]
+            tn.image.colorspace_settings.name = 'Non-Color'
+            nm = nt.nodes.new('ShaderNodeNormalMap')
+            nm.uv_map = 'bake'
+            nm.inputs['Strength'].default_value = normal_strength
+            nt.links.new(tn.outputs['Color'], nm.inputs['Color'])
+            nt.links.new(nm.outputs['Normal'], bsdf.inputs['Normal'])
         me.materials.clear()
         me.materials.append(m)
         for uvl in list(me.uv_layers):
@@ -559,7 +624,8 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
                               export_draco_texcoord_quantization=12)
     print('[sitekit] wrote', out, os.path.getsize(os.path.abspath(out)) // 1024, 'KB')
     if preview:
-        bkit.render_preview(preview, views, ground=ground, sun_energy=sun_energy)
+        bkit.render_preview(preview, views, ground=ground, sun_energy=sun_energy,
+                            res=(800, 450) if fast else (1600, 900), samples=12 if fast else 48)
     return objs
 
 
@@ -611,4 +677,9 @@ def brick(M, name, z0, row=0.075, width=0.36, c1=(0.105, 0.098, 0.09), c2=(0.2, 
         col = mix_rgb(nt, ramp(nt, noise(nt, 15, 5, c), [(0.62, (0, 0, 0)), (0.68, (lichen * 0.8, lichen * 0.8, lichen * 0.8))]), col, (0.5, 0.5, 0.44))
     col = mix_rgb(nt, edge_mask(nt, 0.02), col, tuple(min(1, x * 1.5) for x in c2))
     link(nt, col, b.inputs['Base Color'])
+    # relief: the joints sunk, each block's face a little rough (baked to a normal map by finish(pbr=...))
+    face = math_node(nt, 'SUBTRACT', 1.0, br.outputs['Fac'])
+    bkit.bump(nt, b, face, strength=0.8, distance=0.15)
+    bkit.bump(nt, b, noise(nt, 30, 4, c, 0.7), strength=0.6, distance=0.1)
+    bkit.rough_map(nt, b, noise(nt, 5, 4, c), rough - 0.1, min(1.0, rough + 0.06))
     return nt, b
