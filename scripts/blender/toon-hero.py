@@ -423,7 +423,7 @@ def dress(rig, body, eyes, spec, name='gyebek'):
             p, nrm = hit[1], hit[2]
         return p + nrm * off
 
-    for k, (sx, x0, x1, drop) in enumerate(((-1, 0.01, 0.03, 0.085), (-1, 0.03, 0.058, 0.11), (1, 0.014, 0.036, 0.1), (1, 0.036, 0.062, 0.075))):
+    for k, (sx, x0, x1, drop) in enumerate(((-1, 0.012, 0.03, 0.06), (-1, 0.04, 0.066, 0.1), (1, 0.045, 0.07, 0.09))):
         pts = []
         for i in range(6):
             t = i / 5

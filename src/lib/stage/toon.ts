@@ -10,7 +10,7 @@ let ramp: THREE.DataTexture | null = null;
 /** Three hard bands of light: shadow, half-light, light. */
 function gradient(): THREE.DataTexture {
 	if (ramp) return ramp;
-	const px = new Uint8Array([120, 120, 120, 255, 196, 196, 196, 255, 255, 255, 255, 255]);
+	const px = new Uint8Array([150, 150, 150, 255, 212, 212, 212, 255, 255, 255, 255, 255]);
 	ramp = new THREE.DataTexture(px, 3, 1, THREE.RGBAFormat);
 	ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
 	ramp.generateMipmaps = false;
@@ -55,6 +55,10 @@ export function toonify(root: THREE.Object3D, o: ToonOpts = {}): () => void {
 			map: old.map,
 			gradientMap: gradient(),
 			alphaTest: cut ? Math.max(old.alphaTest, 0.5) : 0,
+			// toon shading takes no light from the sky map, so each colour carries a little of itself: flat, bright
+			// fields of colour, as the drawings have, not murky ones
+			emissive: old.color.clone().multiplyScalar(0.32),
+			emissiveMap: old.map,
 			side: old.side
 		});
 		t.name = old.name;

@@ -147,7 +147,7 @@
 				both: { pos: [0, 1.25, 4.6], target: [0, 0.95, 0] },
 				code: { pos: [-g, 1.3, 2.8], target: [-g, 0.95, 0] },
 				blender: { pos: [g + 0.6, 1.35, 2.6], target: [g, 0.98, 0] },
-				close: { pos: [g + 0.12, 1.66, 0.62], target: [g, 1.62, 0] }
+				close: { pos: [g + 0.18, 1.8, 0.95], target: [g, 1.72, 0] }
 			})
 		},
 		sword: {
