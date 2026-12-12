@@ -18,3 +18,16 @@ order: 30
 - The objects to model, with sources and priorities, are in the living-world catalogue (`docs/living-world-catalogue.md`). That catalogue also maps the Wizarding World's needs to the period's answers.
 - Money has its own note: [money and trade](money-and-trade.md).
 - New objects become culture entries (see [the culture shelf](culture-shelf.md)) and 3D pieces in the halls, one entry per kind with its pieces inside.
+
+## Places, Things, Culture
+
+**CANON** (Heewon, 2026-12-12). The 3D stage is browsed under three broad categories:
+
+- **Places**: the sites and stages, such as Wolseong, Sabi and Ansi.
+- **Things**: the object halls, holding relics, crowns, swords, attire, vehicles, bodies and the prop rows.
+- **Culture**: scenes of how people lived, and the systems behind them.
+  - Daily life: the kitchen and cooking, the sodo, Tamla's own customs.
+  - The economy: the granaries, the market, money and finance, the port.
+  - Work and travel: the crafts, the rites, the post roads.
+
+Culture is where the lived-in world is shown, not only listed. Each of its scenes is built from the props in Things, and each carries wiki-grade notes.
