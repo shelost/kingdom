@@ -5306,7 +5306,7 @@ const ATTIRE: HallSpec = {
 	categories: {
 		royal: { en: 'Thrones', ko: '왕과 여왕', sign: { en: 'Thrones', ko: '왕' } },
 		founders: { en: 'Founders & the First Age', ko: '시조와 첫 세상', sign: { en: 'Founders', ko: '건국' } },
-		gods: { en: 'The Heavens', ko: '하늘', sign: { en: 'Heaven', ko: '하늘' } },
+		gods: { en: 'The Sky', ko: '하늘', sign: { en: 'Sky', ko: '하늘' } },
 		spirits: { en: 'The Living World', ko: '이승', sign: { en: 'The Living', ko: '이승' } },
 		underworld: { en: 'The Dead & the Flower Field', ko: '저승과 서천꽃밭', sign: { en: 'The Dead', ko: '저승' } },
 		faith: { en: 'Monks & Shamans', ko: '승려와 무당', sign: { en: 'Faith', ko: '승려·무당' } },
@@ -5334,14 +5334,14 @@ const ATTIRE: HallSpec = {
 		{ nations: ['myth'], categories: ['underworld'], en: 'The Dead', ko: '저승' },
 		{ nations: ['myth'], categories: ['spirits'], en: 'The Living', ko: '이승' },
 		{ nations: ['myth'], categories: ['founders'], en: 'Founders', ko: '건국' },
-		{ nations: ['myth'], categories: ['gods'], en: 'Heaven', ko: '하늘' }
+		{ nations: ['myth'], categories: ['gods'], en: 'Sky', ko: '하늘' }
 	],
 	kindRows: [
 		{ en: 'Thrones', ko: '왕', unique: true, categories: ['royal'] },
 		{ en: 'Founders', ko: '건국', unique: true, categories: ['founders'] },
 		{ en: 'The Dead', ko: '저승', unique: true, categories: ['underworld'] },
 		{ en: 'The Living', ko: '이승', unique: true, categories: ['spirits'] },
-		{ en: 'Heaven', ko: '하늘', unique: true, categories: ['gods'] },
+		{ en: 'Sky', ko: '하늘', unique: true, categories: ['gods'] },
 		{ en: 'Faith · Envoys', ko: '승려·사신', unique: true, categories: ['faith', 'envoys'] },
 		{ en: 'Hwarang', ko: '화랑', unique: true, categories: ['hwarang'] },
 		{ en: 'Court · Daily', ko: '조정·평민', unique: true, categories: ['court', 'women', 'daily'] },
@@ -5351,11 +5351,11 @@ const ATTIRE: HallSpec = {
 		{ en: 'Types · Envoys', ko: '유형·사신', unique: false, categories: ['envoys', 'faith'] }
 	],
 	genderRows: [
-		{ en: 'Women · Heaven', ko: '여·하늘', gender: 'f', categories: ['royal', 'founders', 'gods'] },
+		{ en: 'Women · Sky', ko: '여·하늘', gender: 'f', categories: ['royal', 'founders', 'gods'] },
 		{ en: 'Women · Myth', ko: '여·이승·저승', gender: 'f', categories: ['spirits', 'underworld'] },
 		{ en: 'Women · Court', ko: '여·조정', gender: 'f', categories: ['court', 'women', 'daily', 'faith', 'armour', 'envoys'] },
 		{ en: 'Men · Thrones', ko: '남·왕', gender: 'm', categories: ['royal'] },
-		{ en: 'Men · Heaven', ko: '남·건국·하늘', gender: 'm', categories: ['founders', 'gods'] },
+		{ en: 'Men · Sky', ko: '남·건국·하늘', gender: 'm', categories: ['founders', 'gods'] },
 		{ en: 'Men · Myth', ko: '남·이승·저승', gender: 'm', categories: ['spirits', 'underworld'] },
 		{ en: 'Men · Faith', ko: '남·승려·사신', gender: 'm', categories: ['faith', 'envoys'] },
 		{ en: 'Men · Court', ko: '남·조정', gender: 'm', categories: ['court', 'women'] },
