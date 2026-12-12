@@ -4,6 +4,7 @@
 	 * town, measured (see docs/brain/world/ithaca.md). The panel wears the maps' chrome.
 	 */
 	import { onMount } from 'svelte';
+	import { dev } from '$app/environment';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import type { IthacaWorld, Status } from '$lib/ithaca/world';
@@ -50,6 +51,7 @@
 				const h = Number(q.get('hour'));
 				if (q.has('hour') && h >= 0 && h <= 24) hour = h;
 				if (q.get('mode') === 'walk') mode = 'walk';
+				if (dev) (window as unknown as { __ithaca?: IthacaWorld }).__ithaca = made; // for checks driven from outside
 				world = made;
 				places = made.places();
 			} catch (e) {

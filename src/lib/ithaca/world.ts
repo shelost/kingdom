@@ -50,6 +50,8 @@ export type Options = { base: string; labels: HTMLElement; status: (s: Status) =
 
 const TEX_PX = [256, 512, 1024];
 const EYE = 1.7;
+const BODY = 0.45;
+const DOWN = new THREE.Vector3(0, -1, 0);
 const D2R = Math.PI / 180;
 const LIN = new Float32Array(256).map((_, i) => Math.pow(i / 255, 2.2));
 const smooth = (a: number, b: number, x: number) => {
@@ -119,6 +121,10 @@ export class IthacaWorld {
 	private ro: ResizeObserver;
 	private off: (() => void)[] = [];
 	private loader = new THREE.TextureLoader();
+	/** Where buildings stand, a bit a square metre, kept by 500 m tile and filled as each tile's roofs arrive. */
+	private solid = new Map<number, Uint8Array>();
+	private decks?: THREE.Mesh;
+	private ray = new THREE.Raycaster();
 
 	constructor(
 		private canvas: HTMLCanvasElement,
@@ -390,7 +396,10 @@ export class IthacaWorld {
 		geo.computeVertexNormals();
 		const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
 		mesh.castShadow = mesh.receiveShadow = true;
+		geo.computeBoundingSphere();
+		geo.computeBoundingBox();
 		this.scene.add(mesh);
+		this.decks = mesh;
 	}
 
 	/* ------------------------------------------------------------------ trees */
@@ -490,6 +499,87 @@ export class IthacaWorld {
 
 	/* ------------------------------------------------------------------ buildings */
 
+	/* ------------------------------------------------------------------ what stops a walker */
+
+	/** Mark the ground under one roof triangle as built on (scene x and z). */
+	private stamp(ax: number, az: number, bx: number, bz: number, cx: number, cz: number) {
+		const m = this.man;
+		const e = (x: number) => x + m.ox - m.x0;
+		const n = (z: number) => -z + m.oy - m.y0;
+		const x1 = e(ax), y1 = n(az), x2 = e(bx), y2 = n(bz), x3 = e(cx), y3 = n(cz);
+		const i0 = Math.max(0, Math.floor(Math.min(x1, x2, x3)));
+		const i1 = Math.min(m.cols * m.tile - 1, Math.floor(Math.max(x1, x2, x3)));
+		const j0 = Math.max(0, Math.floor(Math.min(y1, y2, y3)));
+		const j1 = Math.min(m.rows * m.tile - 1, Math.floor(Math.max(y1, y2, y3)));
+		const area = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);
+		if (Math.abs(area) < 1e-6) return;
+		for (let j = j0; j <= j1; j++)
+			for (let i = i0; i <= i1; i++) {
+				const px = i + 0.5;
+				const py = j + 0.5;
+				const a = ((x2 - x1) * (py - y1) - (y2 - y1) * (px - x1)) / area;
+				const b = ((x3 - x2) * (py - y2) - (y3 - y2) * (px - x2)) / area;
+				const c = ((x1 - x3) * (py - y3) - (y1 - y3) * (px - x3)) / area;
+				if (a < -0.02 || b < -0.02 || c < -0.02) continue;
+				const key = Math.floor(j / m.tile) * m.cols + Math.floor(i / m.tile);
+				let bits = this.solid.get(key);
+				if (!bits) this.solid.set(key, (bits = new Uint8Array((m.tile * m.tile) >> 3)));
+				const at = (j % m.tile) * m.tile + (i % m.tile);
+				bits[at >> 3] |= 1 << (at & 7);
+			}
+	}
+
+	/** Is this point of the ground under a building? */
+	solidAt(x: number, z: number) {
+		const m = this.man;
+		const i = Math.floor(x + m.ox - m.x0);
+		const j = Math.floor(-z + m.oy - m.y0);
+		if (i < 0 || j < 0 || i >= m.cols * m.tile || j >= m.rows * m.tile) return false;
+		const bits = this.solid.get(Math.floor(j / m.tile) * m.cols + Math.floor(i / m.tile));
+		if (!bits) return false;
+		const at = (j % m.tile) * m.tile + (i % m.tile);
+		return (bits[at >> 3] & (1 << (at & 7))) !== 0;
+	}
+
+	/** Would a walker (a body 0.45 m round) touch a wall standing here? */
+	private touches(x: number, z: number) {
+		if (this.solidAt(x, z)) return true;
+		for (let a = 0; a < 8; a++) if (this.solidAt(x + Math.cos(a * 0.7854) * BODY, z + Math.sin(a * 0.7854) * BODY)) return true;
+		return false;
+	}
+
+	/** One short step on foot: stopped by walls, sliding along them. Someone set down inside a building may walk out. */
+	private step(dx: number, dz: number) {
+		const p = this.camera.position;
+		if (this.solidAt(p.x, p.z) || !this.touches(p.x + dx, p.z + dz)) {
+			p.x += dx;
+			p.z += dz;
+		} else if (dx && !this.touches(p.x + dx, p.z)) p.x += dx;
+		else if (dz && !this.touches(p.x, p.z + dz)) p.z += dz;
+	}
+
+	/** The nearest open ground to a point (a named place is often the middle of a building). */
+	private openNear(x: number, z: number) {
+		if (!this.touches(x, z)) return { x, z };
+		for (let r = 1.5; r < 140; r += 1.5)
+			for (let a = 0; a < 24; a++) {
+				const px = x + Math.cos(a * 0.2618) * r;
+				const pz = z + Math.sin(a * 0.2618) * r;
+				if (!this.touches(px, pz)) return { x: px, z: pz };
+			}
+		return { x, z };
+	}
+
+	/** What a walker stands on: the ground, or a bridge deck when one is at their feet (not one far overhead). */
+	private footing(x: number, z: number, from: number) {
+		const g = this.groundAt(x, z);
+		if (!this.decks) return g;
+		this.ray.set(new THREE.Vector3(x, from + 2.2, z), DOWN);
+		this.ray.far = 6;
+		const hit = this.ray.intersectObject(this.decks, false)[0];
+		return hit && hit.point.y > g ? hit.point.y : g;
+	}
+
 	/** Walls carry their own measure (metres along the wall from its middle, metres up, the wall's length, its top),
 	    and the shader cuts rows of windows from it. At night some are lit. The pattern is a reading, not the real windows. */
 	private windows() {
@@ -568,10 +658,18 @@ export class IthacaWorld {
 			};
 			if (ro) {
 				const geo = new THREE.BufferGeometry();
-				geo.setAttribute('position', new THREE.BufferAttribute(place(ro), 3));
+				const pos = place(ro);
+				geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 				geo.setAttribute('color', new THREE.BufferAttribute(colour(ro, 1.12), 3));
-				geo.setIndex(new THREE.BufferAttribute(index(ro, ri), 1));
+				const tri = index(ro, ri);
+				geo.setIndex(new THREE.BufferAttribute(tri, 1));
 				add(geo, this.roofMat);
+				for (let i = 0; i < ri; i += 3) {
+					const a = tri[i] * 3;
+					const b = tri[i + 1] * 3;
+					const c = tri[i + 2] * 3;
+					this.stamp(pos[a], pos[a + 2], pos[b], pos[b + 2], pos[c], pos[c + 2]);
+				}
 			}
 			if (wo) {
 				const geo = new THREE.BufferGeometry();
@@ -633,6 +731,10 @@ export class IthacaWorld {
 		g.position.set(t.x, t.z, -t.y);
 		g.rotation.y = t.ang;
 		this.scene.add(g);
+		const corner = (sx: number, sz: number) => new THREE.Vector3((sx * w) / 2, 0, (sz * w) / 2).applyAxisAngle(new THREE.Vector3(0, 1, 0), t.ang).add(g.position);
+		const [a, b, c, d] = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+		this.stamp(a.x, a.z, b.x, b.z, c.x, c.z);
+		this.stamp(a.x, a.z, c.x, c.z, d.x, d.z);
 	}
 
 	/* ------------------------------------------------------------------ sky and sun */
@@ -726,8 +828,10 @@ export class IthacaWorld {
 		if (!place) return;
 		const to = this.at(place);
 		if (this.mode === 'walk') {
-			this.camera.position.set(to.x, to.y + EYE, to.z);
-			this.walkY = to.y;
+			const open = this.openNear(to.x, to.z);
+			this.walkY = this.groundAt(open.x, open.z);
+			this.camera.position.set(open.x, this.walkY + EYE, open.z);
+			if (open.x !== to.x || open.z !== to.z) this.yaw = Math.atan2(-(to.x - open.x), -(to.z - open.z));
 			return;
 		}
 		const dir = this.camera.position.clone().sub(this.controls.target);
@@ -753,8 +857,9 @@ export class IthacaWorld {
 			const look = t.clone().sub(this.camera.position);
 			this.yaw = Math.atan2(-look.x, -look.z);
 			this.pitch = 0;
-			this.walkY = this.groundAt(t.x, t.z);
-			this.camera.position.set(t.x, this.walkY + EYE, t.z);
+			const open = this.openNear(t.x, t.z);
+			this.walkY = this.groundAt(open.x, open.z);
+			this.camera.position.set(open.x, this.walkY + EYE, open.z);
 			this.controls.enabled = false;
 		} else {
 			if (document.pointerLockElement === this.canvas) document.exitPointerLock();
@@ -842,12 +947,14 @@ export class IthacaWorld {
 			const speed = (k.has('shift') ? 28 : 5.5) * dt;
 			const sin = Math.sin(this.yaw);
 			const cos = Math.cos(this.yaw);
-			cam.position.x += (-sin * fwd + cos * side) * speed;
-			cam.position.z += (-cos * fwd - sin * side) * speed;
+			const dx = (-sin * fwd + cos * side) * speed;
+			const dz = (-cos * fwd - sin * side) * speed;
+			const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.3));
+			for (let i = 0; i < steps; i++) this.step(dx / steps, dz / steps);
 			const m = this.man;
 			cam.position.x = Math.max(m.x0 - m.ox + 5, Math.min(m.x1 - m.ox - 5, cam.position.x));
 			cam.position.z = Math.max(-(m.y1 - m.oy) + 5, Math.min(-(m.y0 - m.oy) - 5, cam.position.z));
-			const g = this.groundAt(cam.position.x, cam.position.z);
+			const g = this.footing(cam.position.x, cam.position.z, this.walkY);
 			this.walkY += (g - this.walkY) * Math.min(1, dt * 12);
 			cam.position.y = this.walkY + EYE;
 			cam.rotation.set(this.pitch, this.yaw, 0, 'YXZ');

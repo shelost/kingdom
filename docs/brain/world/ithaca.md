@@ -16,4 +16,4 @@ order: 41
 
 **No one's house is named.** The page can be public, so the pin in that neighbourhood is called "Seven Mile Drive" and stands on the road. Keep it so; do not add a "Home" pin or an address to the page or its data.
 
-**Moving.** Fly (drag, turn, zoom, W A S D) and Walk (eye height 1.7 m on the ground, mouse look). Walking passes through walls: there is no collision yet.
+**Moving.** Fly (drag, turn, zoom, W A S D) and Walk (eye height 1.7 m on the ground, mouse look). A walker is stopped by building walls and slides along them (a 1 m mask of where roofs stand, filled as each tile's buildings arrive, so a tile still loading does not stop anyone), and crosses the gorges on the bridge decks. A place button that names a building sets the walker down at the nearest open ground, facing it. Trees and water stop no one.
