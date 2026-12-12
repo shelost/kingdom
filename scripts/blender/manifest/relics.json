@@ -118,5 +118,35 @@
     "invention": "The blade shown bright, as made, not as dug up; the blade's exact cross-section.",
     "preview": "scripts/blender/previews/relics/ring-sword.jpg",
     "kb": 606
+  },
+  {
+    "id": "tang-helm",
+    "title": "Tang general's phoenix-wing helmet (鳳翅盔)",
+    "glb": "/models/relics/tang-helm.glb",
+    "script": "scripts/blender/tang-helm.py",
+    "triangles": 39800,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: tangHelm",
+      "call": "tangHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'tang-helm' (make: tangHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet. The finial and plume rise to about y 0.2; the neck guard and chin cords hang to about y -0.2.",
+    "camera": {
+      "both": [
+        -0.55,
+        0.22,
+        0.85
+      ],
+      "target": [
+        0,
+        0.02,
+        0
+      ]
+    },
+    "record": "Tang tomb guardians (late 7th-early 8th c., sancai and painted pottery) and the Heavenly Kings of the Dunhuang murals wear a round helmet with a finial and tassel, a brow frame, a neck guard and ear guards cut like birds' wings. The developed phoenix-wing helmet (鳳翅盔), wings laid on the bowl and hanging over the ears, is its Song-to-Ming descendant.",
+    "reading": "The chronicle gives the Tang generals the developed phoenix-wing helmet, after the author's reference pictures: black ray-skin bowl, gilt straps and lobed crown collar, a brow frame arched over the eyes and pointed at the nose with a beast mask, a gilt wing on each side of the bowl, feathered ear wings ending in a curl, a lotus finial with a long red horsehair plume, a neck guard of red felt with lacquered scales and gilt studs, red chin cords. A reading carried back from later helmets, not a Tang find.",
+    "invention": "The mask's features; the counts of feathers and scales.",
+    "preview": "scripts/blender/previews/relics/tang-helm.jpg",
+    "kb": 1247
   }
 ]
