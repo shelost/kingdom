@@ -818,3 +818,143 @@ def in_sheet(loops, x, y):
         if inside(lp, x, y):
             c = not c
     return c
+
+
+# ------------------------------------------------------------------ helmets
+# A helmet's origin is on the brow line, as the code's (src/lib/stage/build/helmKit.ts): the head's
+# oval there is HX across and HY front to back. Z is up and the front is -Y (glTF +Z).
+
+HX = 0.099
+HY = HX * 1.17
+
+
+def on_head(a, k=1.0, z=0.0, d=0.0):
+    """A point on the head's oval: `a` radians round from the front (-Y) toward +X, at `k` of the
+    brow's radius, height z, and `d` metres out along the oval's normal (as helmKit.onOval)."""
+    sx, cy = math.sin(a), math.cos(a)
+    nx, ny = sx / HX, cy / HY
+    ln = math.hypot(nx, ny) or 1.0
+    return Vector((sx * HX * k + nx / ln * d, -(cy * HY * k + ny / ln * d), z))
+
+
+def _normal(fn, u, v, eps=1e-4):
+    p = fn(u, v)
+    du = fn(min(1, u + eps), v) - fn(max(0, u - eps), v)
+    dv = fn(u, min(1, v + eps)) - fn(u, max(0, v - eps))
+    n = du.cross(dv)
+    return n.normalized() if n.length > 1e-12 else Vector((0, 0, 1))
+
+
+def skin(name, fn, nu, nv, thick, close_u=False, flip=False, uv=None, walls=True, nfn=None):
+    """A plate of metal `thick` deep: fn(u, v) -> Vector on its outer face, u and v in 0..1. The inner
+    face lies `thick` inward along the surface normal (du x dv, or its reverse with flip). The UV is
+    (u, v) scaled by `uv` (a pair) and written to 'UVMap' so a material can draw on the plate."""
+    bm = part(name).bm
+    uvl = bm.loops.layers.uv['UVMap']
+    su, sv = uv or (1.0, 1.0)
+    cols = nu if close_u else nu + 1
+    O, I, UV = [], [], []
+    for j in range(nv + 1):
+        v = j / nv
+        ro, ri, ru = [], [], []
+        for i in range(cols):
+            u = i / nu
+            p = fn(u, v)
+            n = nfn(u, v) if nfn else _normal(fn, u, v)
+            if flip:
+                n = -n
+            ro.append(bm.verts.new(p))
+            ri.append(bm.verts.new(p - n * thick))
+            ru.append((u * su, v * sv))
+        O.append(ro); I.append(ri); UV.append(ru)
+
+    def quad(vs, uvs):
+        try:
+            f = bm.faces.new(vs)
+        except ValueError:
+            return None
+        f.smooth = True
+        for l, t in zip(f.loops, uvs):
+            l[uvl].uv = t
+        return f
+
+    faces = []
+    span = nu if close_u else nu
+    for j in range(nv):
+        for i in range(span):
+            i2 = (i + 1) % cols
+            uvq = [UV[j][i], (UV[j][i][0] + su / nu, UV[j][i][1]), (UV[j][i][0] + su / nu, UV[j + 1][i][1]), UV[j + 1][i]]
+            a = (O[j][i], O[j][i2], O[j + 1][i2], O[j + 1][i])
+            b = (I[j + 1][i], I[j + 1][i2], I[j][i2], I[j][i])
+            if flip:
+                a, b = tuple(reversed(a)), tuple(reversed(b))
+                faces.append(quad(a, list(reversed(uvq))))
+                faces.append(quad(b, [uvq[3], uvq[2], uvq[1], uvq[0]][::-1]))
+            else:
+                faces.append(quad(a, uvq))
+                faces.append(quad(b, [uvq[3], uvq[2], uvq[1], uvq[0]]))
+    if walls:
+        edges = []
+        for i in range(span):
+            i2 = (i + 1) % cols
+            edges.append((0, i, 0, i2))
+            edges.append((nv, i2, nv, i))
+        if not close_u:
+            for j in range(nv):
+                edges.append((j + 1, 0, j, 0))
+                edges.append((j, nu, j + 1, nu))
+        for (j0, i0, j1, i1) in edges:
+            vs = (O[j0][i0], O[j1][i1], I[j1][i1], I[j0][i0])
+            if flip:
+                vs = tuple(reversed(vs))
+            t0, t1 = UV[j0][i0], UV[j1][i1]
+            faces.append(quad(vs, [t0, t1, t1, t0]))
+    faces = [f for f in faces if f is not None]
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    return O
+
+
+def rivets(name, pts, r=0.0022, h=0.0013, seg=6):
+    """Domed rivet heads: each (point, outward normal) gets a low dome."""
+    bm = part(name).bm
+    for (p, n) in pts:
+        n = Vector(n).normalized()
+        t = n.orthogonal().normalized()
+        b = n.cross(t)
+        rings = []
+        for k, (rr, hh) in enumerate(((r, -0.0004), (r * 0.92, h * 0.45), (r * 0.6, h * 0.88))):
+            rings.append([bm.verts.new(p + n * hh + (t * math.cos(2 * math.pi * i / seg) + b * math.sin(2 * math.pi * i / seg)) * rr) for i in range(seg)])
+        top = bm.verts.new(p + n * h)
+        for j in range(2):
+            for i in range(seg):
+                i2 = (i + 1) % seg
+                f = bm.faces.new((rings[j][i], rings[j][i2], rings[j + 1][i2], rings[j + 1][i]))
+                f.smooth = True
+        for i in range(seg):
+            f = bm.faces.new((rings[2][i], rings[2][(i + 1) % seg], top))
+            f.smooth = True
+
+
+def feather(name, mapping, start, direction, length, width, lift, nu=4, nv=9, thick=0.0009, curl=0.0, tip=0.35):
+    """One feather of plate laid on a wing: in the wing's own flat plan (metres) from `start` along the
+    unit `direction`, `length` long and `width` across, its tip rounded; mapping(x, y, w) -> Vector puts
+    a plan point `w` metres off the wing. The UV runs u across the vane, v from the quill's root to the
+    tip, so a material can chase the barbs. `curl` bends the tip off the wing."""
+    dx, dy = direction
+    px, py = -dy, dx
+
+    def w_at(v):
+        if v < 0.12:
+            return width * (0.55 + 0.45 * v / 0.12)
+        t = (v - (1 - tip)) / tip if v > 1 - tip else 0.0
+        return width * math.sqrt(max(0.0, 1 - t * t)) if t > 0 else width
+
+    def fn(u, v):
+        s = (u - 0.5) * 2
+        w = w_at(v) * 0.5
+        x = start[0] + dx * v * length + px * s * w
+        y = start[1] + dy * v * length + py * s * w
+        arch = 0.00045 * (1 - s * s)
+        return mapping(x, y, lift + arch + curl * v ** 2.2)
+
+    skin(name, fn, nu, nv, thick, uv=(1.0, 1.0), flip=True)
