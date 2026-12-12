@@ -12,10 +12,51 @@
     },
     "where": "Three places build it in code today. (1) src/lib/stage/build/minis.ts, the Gyeongju (Seorabeol) mini-site piece 'Cheomseongdae, the star-watching tower' at [129.219, 35.8347], make: (b) => cheomseongdae(b, ID), scale 3: load the glb at the piece's origin, rotation 0, scale 1 times the piece's scale. (2) src/lib/stage/build/moon.ts places the tower at plan.cheomseongdae (the swept ground box round its foot stays); load it at (cx, g.height(cx, cz), cz), rotation 0, scale 1, window to +z as the code has it. (3) src/lib/walk/palace.ts, during({ from: 647 }, 'cheomseongdae'): replaces the granite box, the 'courses' lathe, the four top boxes and the black window box; place at (cx, land.height(cx, cz), cz), rotation 0, scale 1; keep world.cyl and the landmark.",
     "up": "glTF Y-up, metres, real size (9.17 m to the top of the 井 frame). The origin is on the ground at the centre of the base; the base's lower tier sinks 0.25 m below it. The window faces +Z (south, as kit.ts and walk/palace.ts place it).",
-    "camera": { "both": [8.5, 3.2, 17.0], "target": [0, 4.7, 0] },
+    "camera": {
+      "both": [
+        8.5,
+        3.2,
+        17.0
+      ],
+      "target": [
+        0,
+        4.7,
+        0
+      ]
+    },
     "record": "Gyeongju, Queen Seondeok's reign (632-647, Samguk Yusa); the 1962-63 survey: 9.17 m; a two-tier square base (5.36 m and 5.18 m a side); 27 round courses of dressed granite about 30 cm high, 4.93 m across at the foot and 2.85 m at the top, drawing in on a curve to about the 20th course; a window about 0.95 m square through courses 13-15 facing south, earth fill inside up to the 12th course; long tie stones crossing inside at courses 19-20 and 25-26 whose ends show on the face; a 井 frame of two tiers of four 3.06 m stones on top.",
     "reading": "How many stones each course holds (the survey's total of about 362 is kept, the split per course is ours); how far the tie-stone ends stand proud; the half-lapped joints of the 井 frame; the weathering (grey granite going buff and rust-brown, dark crustose lichen, black rain streaks).",
     "invention": "None.",
     "preview": "scripts/blender/previews/sites/cheomseongdae.jpg"
+  },
+  {
+    "id": "hwangnyongsa-pagoda",
+    "title": "Hwangnyongsa's nine-storey wooden pagoda (황룡사 구층목탑)",
+    "glb": "/models/sites/hwangnyongsa-pagoda.glb",
+    "script": "scripts/blender/hwangnyongsa-pagoda.py",
+    "triangles": 117874,
+    "kb": 2440,
+    "code": {
+      "import": "$lib/stage/build/kit: woodPagoda",
+      "call": "woodPagoda(b, at(x, y, z + 18), 22, 9, 7)"
+    },
+    "where": "src/lib/stage/build/moon.ts, hwangnyongsa(): const top = woodPagoda(b, at(x, y, z + 18), 22, 9, 7) with b.setEra(645). Load the glb at (x, y, z + 18) (y = g.height(x, z) + 0.3), rotation 0, scale 1; its platform's top is 1.5 m above the origin, so drop it 1.2 m to keep the code's ground line if wanted. The label's height `top` becomes about 80 (use top = 80). Also src/lib/stage/build/minis.ts, the Gyeongju piece 'Hwangnyongsa's nine-storey wooden pagoda' (make: (b) => woodPagoda(b, ID, 16, 9, 7.4)): place at the piece's origin at scale 1 times the piece's scale (the code used a 16 m side; the model's platform is 22.2 m, the excavated size). Other woodPagoda calls (asuka.ts, gongbang.ts) are not Hwangnyongsa and should keep the code version.",
+    "up": "glTF Y-up, metres, real size: platform 22.2 m square and 1.5 m high, the top roof's peak at 63 m, the finial's jewel at 80 m. The origin is on the ground at the centre of the platform. Doors on all four faces; the stairs are on all four sides, so any rotation by 90 degrees fits.",
+    "camera": {
+      "both": [
+        80,
+        26,
+        150
+      ],
+      "target": [
+        0,
+        39,
+        0
+      ]
+    },
+    "record": "Samguk Yusa and the 872 sarira-pillar record (찰주본기): raised 645 (Queen Seondeok 14) at Jajang's urging by the Baekje master Abiji with 200 craftsmen; nine storeys; 225 feet in all, 42 for the finial and 183 below (about 80 m with the Goguryeo foot). The excavation (1976-83): a platform about 22 m a side, a plan of seven bays by seven on 8 x 8 column stones, the great central pillar stone. Burnt by the Mongols in 1238.",
+    "reading": "Everything above the platform: no drawing survives. Storeys after the nearest standing relatives, the 7th-century pagodas Baekje-trained builders raised in Japan (Horyu-ji): square storeys narrowing upward, deep tiled roofs on bracket sets, plastered walls between red columns, a door in each face's middle bay, a gilt-bronze finial (dew basin, inverted bowl, upturned flower, nine rings, water flame, jewel) with chains to the corners. Bays narrowing from 7 to 5 to 3; Korean corner lift; red ochre, green and white paint.",
+    "invention": "Storey heights and overhangs (set to reach 63 m at the top roof and 80 m at the jewel), the bracket sets' exact shape, the door leaves, the stairs' form.",
+    "preview": "scripts/blender/previews/sites/hwangnyongsa-pagoda.jpg"
   }
 ]
