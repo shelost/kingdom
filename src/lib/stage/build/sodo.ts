@@ -133,7 +133,7 @@ export function buildSodo(_opts: BuildOptions): SiteBuild {
 		radius: 70,
 		haze: '#d8d6c6',
 		water: { color: '#5a6c5e', roughness: 0.25 },
-		wardrobe: { dress: 'baekje', x: 26, z: 8, y: height(26, 8), note: 'Mahan dress: the record has hemp and silk, leather shoes, and beads sewn on clothes or hung from the ears and neck; Baekje dress stands in' },
+		wardrobe: { dress: 'baekje', x: 30, z: -30, y: height(30, -30), note: 'Mahan dress: the record has hemp and silk, leather shoes, and beads sewn on clothes or hung from the ears and neck; Baekje dress stands in' },
 		life: { kingdom: 'baekje', people: 0, height, folk, seed: 280, river: STREAM, bank: 10, waterY: PLAIN - 1.2, boats: 0 }
 	});
 }
