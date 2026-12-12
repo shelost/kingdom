@@ -204,7 +204,7 @@ rnd = random.Random(154)
 SPOTS = []
 NTRI = []
 for sgn, (crop, foot, ppm) in zip((1, -1), PIECES):
-    f, mask = rk.photo_field(REF, crop, blur=2)
+    f, mask = rk.photo_field(REF, crop, blur=2, encode=True)
     loops = rk.trace(f, 0.5)
     to_m = lambda x, y: ((x + crop[0] - foot[0]) / ppm, (foot[1] - (y + crop[1])) / ppm)
     loops = [[to_m(x, y) for (x, y) in rk.rdp(lp, 0.7)] for lp in loops]

@@ -577,7 +577,7 @@ _pack_before_colorspace()
 # ------------------------------------------------------------------ sheets traced from a museum photograph
 
 
-def photo_field(path, crop, gold=True, blur=1, down=1):
+def photo_field(path, crop, gold=True, blur=1, down=1, test='gold', pinhole=60, encode=False):
     """A 0..1 field of where the object is, read off a photograph on a dark ground: crop = (x0, y0, x1, y1)
     in pixels. Bright, warm pixels count (gold); a box blur `blur` pixels wide softens the staircase so the
     traced line runs smooth. Row 0 is the top of the picture."""
@@ -590,11 +590,17 @@ def photo_field(path, crop, gold=True, blur=1, down=1):
     a = a.reshape(h, w, 4)[::-1, :, :3]                 # Blender's rows run bottom up
     x0, y0, x1, y1 = crop
     a = a[y0:y1, x0:x1]
-    # back to display values, then the same test a person would make: bright and warm
-    a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(np.clip(a, 0, 1), 1 / 2.4) - 0.055)
+    # Blender gives a JPEG's pixels as they are stored (display values). encode=True brightens them once
+    # more with the sRGB curve, which loosens the tests: the King Muryeong ornaments were traced that way.
+    if encode:
+        a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(np.clip(a, 0, 1), 1 / 2.4) - 0.055)
     lum = 0.3 * a[..., 0] + 0.59 * a[..., 1] + 0.11 * a[..., 2]
-    m = (lum > 55 / 255) & ((a[..., 0] - a[..., 2] > 15 / 255) if gold else True)
-    m = clean_mask(m)
+    if test == 'saturated':
+        # gilding and verdigris against a grey wall: anything coloured, or very dark (shadowed metal)
+        m = (a.max(-1) - a.min(-1) > 38 / 255) | (a.max(-1) < 70 / 255)
+    else:
+        m = (lum > 55 / 255) & ((a[..., 0] - a[..., 2] > 15 / 255) if gold else True)
+    m = clean_mask(m, pinhole=pinhole)
     f = m.astype(np.float32)
     if down > 1:
         hh, ww = (f.shape[0] // down) * down, (f.shape[1] // down) * down
@@ -790,3 +796,25 @@ def traced_sheet(name, loops, thick, xform, min_area=0.0):
                 pass
     tmp.free()
     return n
+
+
+def smooth_loop(loop, window=7, passes=2):
+    """A running mean round a closed loop: takes the pixel noise out of a traced edge before it is simplified."""
+    import numpy as np
+    P = np.asarray(loop, dtype=np.float64)
+    n = len(P)
+    if n < window * 2:
+        return loop
+    k = window // 2
+    for _ in range(passes):
+        P = sum(np.roll(P, s, axis=0) for s in range(-k, k + 1)) / (2 * k + 1)
+    return [tuple(p) for p in P]
+
+
+def in_sheet(loops, x, y):
+    """Even-odd: is (x, y) inside the sheet the loops cut?"""
+    c = False
+    for lp in loops:
+        if inside(lp, x, y):
+            c = not c
+    return c
