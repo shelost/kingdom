@@ -127,7 +127,7 @@
 	const yr = (y: number) => formatYear(y, ko);
 
 	/* ————— the span the slider covers ————— */
-	type RangeId = 'all' | 'c7' | 'story' | 'later' | 'custom';
+	type RangeId = 'all' | 'three' | 'c7' | 'story' | 'later' | 'custom';
 	const RANGES: {
 		id: Exclude<RangeId, 'custom'>;
 		en: string;
@@ -138,8 +138,11 @@
 		play?: boolean;
 	}[] = [
 		{ id: 'all', en: 'All', ko: '전체', from: YEAR_MIN, to: YEAR_MAX },
-		{ id: 'c7', en: '7th century', ko: '7세기', from: 600, to: 700 },
-		{ id: 'story', en: '3 Kingdoms', ko: '삼국', from: STORY_SPAN.from, to: STORY_SPAN.to },
+		/* the three kingdoms' age, year by year (Heewon, 2026-12-11) */
+		{ id: 'three', en: '3 Kingdoms', ko: '삼국', from: 300, to: 700 },
+		{ id: 'c7', en: '600s', ko: '600년대', from: 600, to: 700 },
+		/* the story's own span, month by month: the wars that unify the peninsula */
+		{ id: 'story', en: 'Unification', ko: '통일', from: STORY_SPAN.from, to: STORY_SPAN.to },
 		{ id: 'later', en: 'Later 3 Kingdoms', ko: '후삼국', from: LATER_SPAN.from, to: LATER_SPAN.to }
 	];
 	let rangeId = $state<RangeId>('all');
@@ -821,11 +824,16 @@
 		&.grad {
 			background: var(--grad);
 		}
-		/* the unification war, where our story is: a bright rim and a glow, so the eye finds it first */
+		/*
+		 * the unification wars, where our story is: a glow, not an outline, so the eye finds it first. The
+		 * hairline clip that parts the bands would cut a glow off, so this band's clip is left wide.
+		 */
 		&.hot {
+			clip-path: inset(-24px -24px -24px -24px round 5px);
+			border-radius: 5px;
 			box-shadow:
-				inset 0 0 0 1.5px rgb(255 214 150 / 0.95),
-				0 0 14px 1px rgb(255 120 60 / 0.55);
+				0 0 10px 1px rgb(255 140 70 / 0.85),
+				0 0 26px 5px rgb(255 90 40 / 0.45);
 			z-index: 1;
 		}
 		&.hot span {

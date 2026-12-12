@@ -112,7 +112,7 @@ const CAPITAL_YEARS: Record<string, [number, number]> = {
 	surabol: [-57, 935],
 	geumgwan: [42, 399],
 	daegaya: [400, 562],
-	mugun: [-100, 943],
+	mugun: [-100, 1000],
 	buyeo_north: [-200, 494]
 };
 
