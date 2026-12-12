@@ -170,7 +170,7 @@ for a, b in zip(cuts, cuts[1:]):
             holes.append(petal_hole(c, wall_h(c) - 0.13, 0.042))
     n_ = max(2, round((b - a) / 0.04))
     outline = [(a + (b - a) * i / n_, -0.03) for i in range(n_ + 1)] + [(b - (b - a) * i / n_, wall_h(b - (b - a) * i / n_)) for i in range(n_ + 1)]
-    plate('white', outline, holes, 0.024, wall_xf, max_edge=0.05)
+    plate('white', outline, holes, 0.024, wall_xf, max_edge=0.07)
     holes_all += holes
 # raised gold frames round every window, on the outer face
 for hole in holes_all:
@@ -193,15 +193,13 @@ grid_surface('gilt', inner)
 # the rim: a rolled gold bead along the top of the wall
 rim = [wall_xf(LTOT * i / NW, wall_h(LTOT * i / NW) + 0.006, -0.012) for i in range(NW + 1)]
 sweep('gold', rim, lambda i: plan(LTOT * i / NW)[1], [(math.cos(q * math.pi / 3) * 0.03, math.sin(q * math.pi / 3) * 0.022) for q in range(7)], caps=True)
-# a gold band along the foot, studded, and a row of small studs under the rim down the sides
+# a gold band along the foot, studded
 foot = [wall_xf(LTOT * i / NW, 0.0, 0.016) for i in range(NW + 1)]
 sweep('gold', foot, lambda i: plan(LTOT * i / NW)[1], [(-0.006, -0.035), (0.006, -0.035), (0.006, 0.035), (-0.006, 0.035), (-0.006, -0.035)], smooth=False)
 for i in range(30):
     s = LTOT * (i + 0.5) / 30
     p, n = plan(s)
     stud('gilt', p + n * 0.024 + Vector((0, 0, FLOOR)), n, 0.015, 6)
-    if 0.2 < s < LTOT - 0.2 and abs(s - FRONT_S) > FRONT:
-        stud('gilt', p + n * 0.016 + Vector((0, 0, FLOOR + wall_h(s) - 0.045)), n, 0.01, 6)
 # cloud scrolls in gold relief beside each lower window
 for a, b in zip(cuts, cuts[1:]):
     c = (a + b) / 2
@@ -218,8 +216,8 @@ for a, b in zip(cuts, cuts[1:]):
 # a band of gold cloud-scroll across the breastwork under the dragons, the length of the front
 band = [wall_xf(FRONT_S + q, 0.38 + 0.03 * math.sin(q * 40), 0.016) for q in [(-FRONT + 2 * FRONT * i / 80) for i in range(81)]]
 ttube('gold', band, [0.012] * 81, 5, close_tip=False)
-for k in range(17):
-    c = FRONT_S - FRONT + 0.06 + k * (2 * FRONT - 0.12) / 16
+for k in range(15):
+    c = FRONT_S - FRONT + 0.06 + k * (2 * FRONT - 0.12) / 14
     pts = []
     for i in range(17):
         t = i / 16
@@ -279,7 +277,7 @@ for i, (ang, v, K) in enumerate(HEADS):
     neck = [O - n * 0.16 + n * 0.04 * k for k in range(5)]
     rad = [K * 0.24] * 5
     before = {k: len(part(k).bm.verts) for k in ('dragon', 'gold', 'gilt', 'ivory', 'pearl')}
-    dk.dragon('dragon', 'gold', neck, rad, F, K, faces=1250, pearl=False, spines=None, plates=None, horn='gold', whisker='gold',
+    dk.dragon('dragon', 'gold', neck, rad, F, K, faces=1100, pearl=False, spines=None, plates=None, horn='gold', whisker='gold',
               teeth='ivory', tongue='gilt', eye='gilt', manes=4, relief=-0.03 * K / 0.42, whiskers=False, mane_len=0.5)
     # press the whole head back into the wall, as a sculptor cuts relief: depth over the wall's face is squashed
     Wp = p + Vector((0, 0, FLOOR + v))
