@@ -88,5 +88,35 @@
     "reading": "Thatch on the roof (the Old Book of Tang gives tile only to temples, shrines, the palace and offices), the notched-log ladder, pad stones under the posts, weight poles and straw ropes over the thatch.",
     "invention": "The measures (3.6 by 2.7 m, the floor about 1.75 m up), the plank door and its bolt, the sacks under the floor.",
     "preview": "scripts/blender/previews/stages/goguryeo-bugyeong.jpg"
+  },
+  {
+    "id": "goguryeo-well",
+    "title": "Goguryeo well with its sweep, after Anak Tomb No. 3 (우물)",
+    "glb": "/models/stages/goguryeo-well.glb",
+    "script": "scripts/blender/goguryeo-well.py",
+    "triangles": 9592,
+    "kb": 2161,
+    "code": {
+      "import": "none: no stage builds a well in code today",
+      "call": "none"
+    },
+    "where": "New: no code object to replace. Suits the yard of a rich compound or a village square on the Goguryeo stages (Ansi's valley hamlet, ansi.ts about line 201; Pyongyang's wards); put it on open ground, origin at the shaft, no scale. The paved apron is about 4 m across.",
+    "up": "glTF Y-up. The shaft is at the origin with the ground at y = 0; the sweep's forked post stands toward -X, its arm reaching over the shaft; the trough lies toward +Z, the jars toward -Z.",
+    "camera": {
+      "both": [
+        4.6,
+        2.9,
+        5.4
+      ],
+      "target": [
+        -0.6,
+        1.3,
+        0
+      ]
+    },
+    "record": "The Anak No. 3 mural (357) paints a well with a square curb of crossed timbers (井), a sweep (a long pole on a forked post, weighted at the tail) lifting the bucket, a trough and jars beside it, and women drawing water. Goguryeo wells dug up round Pyongyang are shafts lined with stone. Goguryeo pots are flat-based, dark grey or yellow-brown, with band handles and four-lugged jars.",
+    "reading": "The paved apron of flat stones, the stone weight tied in a rope net, the measures.",
+    "invention": "The gourd dipper on the curb; where the things stand.",
+    "preview": "scripts/blender/previews/stages/goguryeo-well.jpg"
   }
 ]
