@@ -1,3 +1,4 @@
+import { riverWater, type RiverWater } from './riverWater';
 import * as THREE from 'three';
 import { at, box, flat, roof, Builder } from './kit';
 import { startSite, assemble } from './common';
@@ -368,6 +369,8 @@ function standSize(mount: MountKind, fit: THREE.Vector3): { w: number; d: number
 const SLAB = 0.05;
 /** How high a dock's cradles hold a hull's bottom off the floor. */
 const DOCK_LIFT = 0.32;
+/** On a river, how far up the near bank the pieces that go on land stand, metres from the water's edge. */
+const BANK_IN = 9;
 /** On a river, how far the water lies below a row's floor: the jetty's deck stands this much above it. */
 const WATER_DROP = 0.3;
 /** The silk pad on a pedestal's top. */
@@ -1101,8 +1104,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 		const { w, d } = standSize(ex.mount, fit);
 		const top = pBox.max.y + 0.04;
-		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top, Math.max(d, size.z) + 0.06), proxyMat);
-		proxy.position.y = top / 2;
+		// what rides high in the air is picked where it flies, not by the empty air under it
+		const bottom = (ex.seat ?? 0) > 3 ? Math.max(0, pBox.min.y - 0.1) : 0;
+		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top - bottom, Math.max(d, size.z) + 0.06), proxyMat);
+		proxy.position.y = (top + bottom) / 2;
 		proxy.userData.exhibit = ex.id;
 		unit.add(proxy);
 		// a mannequin beside its owner's things is there to be seen, not picked
@@ -2285,31 +2290,50 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const figuresOff = new Set<Unit>();
 	let disposed = false;
 
+	/**
+	 * On a river what goes on land does not stand on the water: a piece on the ground (a horse, a cart)
+	 * leaves its row for the near bank, where the visitor stands, all of them in one line along the
+	 * shore in their rows' order. Ships stay afloat in their rows, and what rides the air flies over them.
+	 */
+	function toBank(land: Unit[], slots: Map<Unit, THREE.Vector3>): void {
+		if (!river || !land.length) return;
+		const GAP = 4;
+		const total = land.reduce((sum, u) => sum + u.width, 0) + GAP * (land.length - 1);
+		let x = -total / 2;
+		const z = river.front + BANK_IN;
+		for (const u of land) {
+			const at = x + u.width / 2;
+			slots.set(u, new THREE.Vector3(at, g.height(at, z), z));
+			x += u.width + GAP;
+		}
+	}
+
 	function arrange(next: GallerySort, jump = false): void {
 		sort = next;
 		if (next === 'owner') askFigures();
-		const rows = rowsFor(next);
+		const all = rowsFor(next);
+		// on a river what goes on land leaves the rows for the bank, and a row left empty is no row
+		const land = river ? all.flatMap((row) => row.units).filter((u) => u.ex.mount === 'ground') : [];
+		const rows = land.length ? all.map((row) => ({ ...row, units: row.units.filter((u) => !land.includes(u)) })).filter((row) => row.units.length) : all;
 		const P = layout === 'museum' ? placeFloor(rows, next) : placeStairs(rows, next);
 		placed = P;
 		placedRows = rows;
-		let order = 0;
-		rows.forEach((row) => {
-			row.units.forEach((u) => {
-				u.slot.copy(P.slots.get(u)!);
-				if (jump) {
-					u.group.position.copy(u.slot);
-					u.from.copy(u.slot);
-					u.to.copy(u.slot);
-					u.t = 1;
-				} else glide(u, u.slot, order * 0.028);
-				order++;
-			});
+		toBank(land, P.slots);
+		const stood = [...rows.flatMap((row) => row.units), ...land];
+		stood.forEach((u, order) => {
+			u.slot.copy(P.slots.get(u)!);
+			if (jump) {
+				u.group.position.copy(u.slot);
+				u.from.copy(u.slot);
+				u.to.copy(u.slot);
+				u.t = 1;
+			} else glide(u, u.slot, order * 0.028);
 		});
 		laySections(P.sections);
 		layLines(P.lines ?? []);
 		const widths = P.widths;
 		// the rest sink under the floor where they stand, and come up again in their new places
-		const standing = new Set(rows.flatMap((row) => row.units));
+		const standing = new Set(stood);
 		for (const u of units) {
 			const gone = !standing.has(u);
 			if (gone && u === selected) {
@@ -2568,7 +2592,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				],
 				y
 			),
-			s.p.mats.water
+			(riverMat ??= riverWater(river.front, river.back)).material
 		);
 		water.receiveShadow = true;
 		water.raycast = () => {};
@@ -2594,6 +2618,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		room = null;
 	}
 	let jettyWood: THREE.MeshStandardMaterial | null = null;
+	/** The river's own water, Blender's ocean waves drifting on it (riverWater.ts). */
+	let riverMat: RiverWater | null = null;
 
 	/** Raise the building round the floor this layout needs. */
 	function raiseShell(f: Foot, wallH: number): void {
@@ -2944,6 +2970,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		baseTick(t, dt);
 		// the site rises out of the ground when it opens; the roof comes up through the room, so it waits until the walls stand
 		if (roofGroup) roofGroup.visible = s.p.rise.uRise.value >= 1;
+		if (riverMat) riverMat.time.value = t;
 		if (river)
 			// the ships ride the river: a slow heave, a little roll
 			units.forEach((u, i) => {

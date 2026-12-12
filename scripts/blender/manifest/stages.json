@@ -1,0 +1,152 @@
+[
+  {
+    "id": "goguryeo-wall",
+    "title": "Goguryeo stone fortress wall, a 12 m stretch (석성)",
+    "glb": "/models/stages/goguryeo-wall.glb",
+    "script": "scripts/blender/goguryeo-wall.py",
+    "triangles": 26736,
+    "kb": 2269,
+    "code": {
+      "import": "$lib/stage/build/kit: stoneWall",
+      "call": "stoneWall(b, CREST, g.height, { h: WALL_H, t: 3.5, closed: true, outward: out, gaps: [{ at: summitC, half: 46 }, { at: east, half: 9 }], step: 4 })"
+    },
+    "where": "Ansi (src/lib/stage/build/ansi.ts, the crest wall, about line 170; WALL_H = 5.5). The piece is built at exactly that measure (5.5 m to the walk, 3.5 m thick, a 1.6 m footing below grade). Lay copies end to end along each straight run of CREST from wallRuns(): each copy's x axis along the run, its +z (the outer face) along the run's outward normal, origin on the wall's centre line at ground height, one copy per 12 m (scale x by run length / 12 / round(run length / 12) so a run takes whole copies). The footing hides small slope changes; on steep runs step each copy to ground(x, z) at its middle. Keep the code wall as the far LOD. Also fits the summit ring (h 4.5, t 3: scale y by 4.5/5.5, z by 3/3.5), Chek (h 7 at t 4.4) and the other Goguryeo walls by the same non-uniform scale.",
+    "up": "glTF Y-up. The wall runs along X (12 m, x = -6..6); its outer, battered face is +Z (the side the enemy sees), the inner face -Z. Origin on the wall's centre line at ground level; the walk is at y = 5.5, the merlon tops at 6.65, the footing reaches y = -1.6.",
+    "camera": {
+      "both": [
+        -11,
+        5.2,
+        15
+      ],
+      "target": [
+        0,
+        2.8,
+        0
+      ]
+    },
+    "record": "Goguryeo mountain walls (Baegam, Hwando, Onyeo, Daeseong) are faced with wedge-shaped stones dressed to a rectangular front some 20 to 30 cm high, in level courses with broken joints over a rubble core; the lowest courses step out as a plinth and each course above sits a little back (the batter of the lower wall at Baegam). Square stone sockets (돌구멍) about 20 to 30 cm across run along the wall top about 1 m in from the outer face, about 2 m apart (Hwando, Paewang, Heukgu). A low parapet (여장) survives at Hwando and Onyeo.",
+    "reading": "The notched parapet top (surviving parapets are stumps; the fortress pictures in the Yodongseong and Yaksu-ri murals draw notched tops), the coping slabs, the walk of packed earth with a kerb of flat stones on the inner edge.",
+    "invention": "The exact measures, which follow the Ansi stage rather than a survey; the grey limestone tint and the lichen; the notch spacing (2.4 m).",
+    "preview": "scripts/blender/previews/stages/goguryeo-wall.jpg"
+  },
+  {
+    "id": "goguryeo-wall-chi",
+    "title": "Goguryeo square bastion (치) on the stone wall",
+    "glb": "/models/stages/goguryeo-wall-chi.glb",
+    "script": "scripts/blender/goguryeo-wall.py (--piece chi)",
+    "triangles": 25698,
+    "kb": 2170,
+    "code": {
+      "import": "$lib/stage/build/fortress: bastions",
+      "call": "bastions(b, CREST, g.height, 120, { h: WALL_H, closed: true, outward: out, size: 6, t: 3.5, skip: (x, z) => nearSummit(x, z) || nearGate(x, z) || Math.hypot(x - MOUND.wall[0], z - MOUND.wall[1]) < 30 })"
+    },
+    "where": "Ansi (src/lib/stage/build/ansi.ts, about line 172): one copy per station that bastions() places (wallStations(CREST, 120, ...)). Put the glb's origin at the station point (s.x, ground(s.x, s.z), s.z), on the wall's centre line, rotated by Math.atan2(s.nx, s.nz) so its +Z is the wall's outward normal; no scale. It stands in for the code's box at out = t/2 + size/2 - 0.5 = 4.25 m, which is exactly where this bastion's body sits (6 m square, from 1.25 to 7.25 m out). Its back is open and tucks 0.5 m into the wall, so it needs the wall (or goguryeo-wall.glb) behind it. For the summit ring (size 5, h 4.5, t 3) scale x and z by 5/6 and y by 4.5/5.5.",
+    "up": "glTF Y-up. Origin on the wall's centre line at ground level; the bastion juts out along +Z (from z = 1.25 to 7.25), 6 m wide along X. Walk at y = 5.5, parapet tops at 6.65, footing to y = -1.6. The back (toward -Z) is open: it sits inside the wall.",
+    "camera": {
+      "both": [
+        -10,
+        5.5,
+        15
+      ],
+      "target": [
+        0,
+        2.6,
+        3.5
+      ]
+    },
+    "record": "Goguryeo walls carry square bastions (치) jutting from the outer face at intervals; Baegam's stand some 5 to 6 m out, with the same coursed, wedge-stone facing and stepped plinth as the wall. Square stone sockets run along the top behind the parapet.",
+    "reading": "The notched parapet round the three outer sides (as on the wall), the deeper plinth (five steps against the wall's four), the sockets set round the bastion's top.",
+    "invention": "The exact size (from the stage's size: 6), the notch spacing, the stone tint.",
+    "preview": "scripts/blender/previews/stages/goguryeo-wall-chi.jpg"
+  },
+  {
+    "id": "goguryeo-bugyeong",
+    "title": "Bugyeong (부경, 桴京), the Goguryeo household storehouse on posts",
+    "glb": "/models/stages/goguryeo-bugyeong.glb",
+    "script": "scripts/blender/goguryeo-bugyeong.py",
+    "triangles": 10062,
+    "kb": 2656,
+    "code": {
+      "import": "$lib/stage/build/kit: Town (HouseKind 'store', storeGeometry), placed by compound() in $lib/stage/build/common",
+      "call": "put('store', -wingSide * (w / 2 - s / 2 - 1.2), d / 2 - s / 2 - 2.2, rand() > 0.5 ? 0 : Math.PI / 2, s, s * 0.9, 4.8 + rand() * 1.2)"
+    },
+    "where": "Every Goguryeo hamlet and town yard that compound() builds (Ansi's valley hamlet, ansi.ts about line 201 via hamlet(); Daeya; Pyongyang's wards): Town instances the unit 'store' geometry scaled to [s, h, s * 0.9] with s 3.4 to 5. As the near LOD, put the glb at each 'store' item's position and rotation, origin on the ground at the footprint's middle, scaled uniformly by s / 3.6 (this model is 3.6 x 2.7 m on the log centre lines, about 4.8 m wide over the eaves, 4.4 m tall). Keep the instanced code version far away. Also suits the crown hall's culture case (relicCulture.ts bugyeong(), a 1:4 model) at scale 0.25.",
+    "up": "glTF Y-up. The door and the notched-log ladder face +Z; the long side runs along X. Origin at the middle of the footprint on the ground (y = 0); the floor is about 1.75 m up, the ridge about 4.4 m.",
+    "camera": {
+      "both": [
+        -5.2,
+        3.0,
+        6.6
+      ],
+      "target": [
+        0,
+        1.9,
+        0
+      ]
+    },
+    "record": "The Sanguozhi (Wei, Dongyi) says Goguryeo had no great granaries; every household had its own small store, called the bugyeong. The Deokheung-ri (408) and Maxian'gou No. 1 (Ji'an) murals paint a store raised on posts; the Maxian'gou one has walls of logs crossed at the corners (귀틀) under a gable roof. Raised maize cribs of the same shape still stand round Ji'an.",
+    "reading": "Thatch on the roof (the Old Book of Tang gives tile only to temples, shrines, the palace and offices), the notched-log ladder, pad stones under the posts, weight poles and straw ropes over the thatch.",
+    "invention": "The measures (3.6 by 2.7 m, the floor about 1.75 m up), the plank door and its bolt, the sacks under the floor.",
+    "preview": "scripts/blender/previews/stages/goguryeo-bugyeong.jpg"
+  },
+  {
+    "id": "goguryeo-well",
+    "title": "Goguryeo well with its sweep, after Anak Tomb No. 3 (우물)",
+    "glb": "/models/stages/goguryeo-well.glb",
+    "script": "scripts/blender/goguryeo-well.py",
+    "triangles": 9592,
+    "kb": 2161,
+    "code": {
+      "import": "none: no stage builds a well in code today",
+      "call": "none"
+    },
+    "where": "New: no code object to replace. Suits the yard of a rich compound or a village square on the Goguryeo stages (Ansi's valley hamlet, ansi.ts about line 201; Pyongyang's wards); put it on open ground, origin at the shaft, no scale. The paved apron is about 4 m across.",
+    "up": "glTF Y-up. The shaft is at the origin with the ground at y = 0; the sweep's forked post stands toward -X, its arm reaching over the shaft; the trough lies toward +Z, the jars toward -Z.",
+    "camera": {
+      "both": [
+        4.6,
+        2.9,
+        5.4
+      ],
+      "target": [
+        -0.6,
+        1.3,
+        0
+      ]
+    },
+    "record": "The Anak No. 3 mural (357) paints a well with a square curb of crossed timbers (井), a sweep (a long pole on a forked post, weighted at the tail) lifting the bucket, a trough and jars beside it, and women drawing water. Goguryeo wells dug up round Pyongyang are shafts lined with stone. Goguryeo pots are flat-based, dark grey or yellow-brown, with band handles and four-lugged jars.",
+    "reading": "The paved apron of flat stones, the stone weight tied in a rope net, the measures.",
+    "invention": "The gourd dipper on the curb; where the things stand.",
+    "preview": "scripts/blender/previews/stages/goguryeo-well.jpg"
+  },
+  {
+    "id": "goguryeo-house",
+    "title": "Goguryeo commoner's thatched house with its ondol flue and chimney (초가)",
+    "glb": "/models/stages/goguryeo-house.glb",
+    "script": "scripts/blender/goguryeo-house.py",
+    "triangles": 16512,
+    "kb": 1728,
+    "code": {
+      "import": "$lib/stage/build/kit: Town (HouseKind 'thatch', houseGeometry('#c9a86c', '#e2d4b6', true)), placed by compound() in $lib/stage/build/common",
+      "call": "put(house, mu, mv, 0, mw, md, (o.rich ? 4.6 : 4) + rand() * 0.8)   // house = 'thatch' when !o.rich"
+    },
+    "where": "The thatched main houses and wings of every compound() yard (Ansi's valley hamlet, ansi.ts about line 201; Daeya's and Asuka's hamlets; the Goguryeo town wards). Town instances the unit 'thatch' geometry scaled to [mw, h, md] (mw 7.5 to 16, md 5.2 to 6.4). As the near LOD put the glb at each 'thatch' item, origin on the ground at the footprint's middle, front (+Z here) toward the yard, scaled uniformly by md / 4.4 (or by mw / 7.6 for long houses, and then stretch x only). The yard earth patch is part of the model (12.6 x 9.2 m), so it covers the yard round the house.",
+    "up": "glTF Y-up. The front with the doors faces +Z; the long side runs along X (7.6 m between post lines, 9.2 m over the thatch); the chimney stands off the +X end. Origin at the middle of the footprint on the ground; the ridge is about 4.3 m up.",
+    "camera": {
+      "both": [
+        -8.5,
+        4.2,
+        10.5
+      ],
+      "target": [
+        0.4,
+        1.7,
+        0
+      ]
+    },
+    "record": "The Old Book of Tang: Goguryeo commoners roof their houses with thatch (only temples, shrines, the palace and offices use tile), and the poor dig long pits (長坑) under which they burn a fire to keep warm in winter. Digs (Dongdaeja at Ji'an, the Achasan forts, Jeongneungsa) found that flue: an L-shaped bench of stone and clay (쪽구들) from the hearth along the walls, out through the wall to a chimney standing apart from the house. In Anak No. 3's mural the kitchen sits under the same roof as the rooms.",
+    "reading": "Timber posts with wattle-and-clay walls on a footing of field stones, the hipped shape of the thatch, the barred window, the plank door.",
+    "invention": "The measures (7.6 by 4.4 m, three bays: kitchen and two rooms), the firewood, the jars, the straw ropes over the roof.",
+    "preview": "scripts/blender/previews/stages/goguryeo-house.jpg"
+  }
+]
