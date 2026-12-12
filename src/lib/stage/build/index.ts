@@ -1,3 +1,4 @@
+import type { HallEntry } from './hall';
 import type { StageSiteId } from '../sites';
 import type { BuildOptions, SiteBuild } from './types';
 import { withBuildDetail } from './detail';
@@ -15,6 +16,7 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	daeya: () => import('./daeya').then((m) => m.buildDaeya),
 	pyongyang: () => import('./pyongyang').then((m) => m.buildPyongyang),
 	taehak: () => import('./taehak').then((m) => m.buildTaehak),
+	suhyeol: () => import('./suhyeol').then((m) => m.buildSuhyeol),
 	gongbang: () => import('./gongbang').then((m) => m.buildGongbang),
 	hwarang: () => import('./hwarang').then((m) => m.buildHwarang),
 	ansi: () => import('./ansi').then((m) => m.buildAnsi),
@@ -36,6 +38,8 @@ const LOADERS: Record<StageSiteId, () => Promise<Builder>> = {
 	paektu: () => import('./paektu').then((m) => m.buildPaektu),
 	crowns: () => import('./crownHall').then((m) => m.buildCrowns),
 	vehicles: () => import('./vehicleHall').then((m) => m.buildVehicles),
+	tombs: () => import('./tombHall').then((m) => m.buildTombs),
+	materials: () => import('./materialHall').then((m) => m.buildMaterials),
 	attire: () => import('./attireHall').then((m) => m.buildAttire),
 	bodies: () => import('./bodyHall').then((m) => m.buildBodies),
 	hallakgungi: () => import('./cast').then((m) => m.buildHallakgungi),
@@ -74,12 +78,14 @@ export function prepareSite(id: StageSiteId): Promise<unknown> {
 	return Promise.all([loadBuilder(id), assets]);
 }
 
-/** Every hall's pieces by name, for the stage's one search box. Nothing is modelled. The server reads it for the page. */
-export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: string; ko: string }[]> {
-	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
+/** Every hall's pieces by name and row, for the stage's index and its one search box. Nothing is modelled. The server reads it for the page. */
+export async function hallIndex(): Promise<({ site: StageSiteId } & HallEntry)[]> {
+	const halls: [StageSiteId, { exhibitNames: () => HallEntry[] }][] = [
 		['attire', await import('./attireHall')],
 		['crowns', await import('./crownHall')],
 		['vehicles', await import('./vehicleHall')],
+		['tombs', await import('./tombHall')],
+		['materials', await import('./materialHall')],
 		['flowers', await import('./flowerHall')],
 		['bodies', await import('./bodyHall')]
 	];

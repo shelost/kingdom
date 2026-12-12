@@ -1,5 +1,5 @@
 /**
- * Border timeline: who held which ground, year by year, 400 BCE – 943 CE.
+ * Border timeline: who held which ground, year by year, 400 BCE – 1000 CE.
  *
  * Borders here are not drawn. They are *derived*: every site below is a real
  * fortress, capital or valley with a dated list of holders, and each year the
@@ -154,7 +154,8 @@ export function polityName(id: PolityId, year: number): { label: string; korean:
 
 /** The earliest record: the Guanzi names Joseon as a trading partner of Qi. */
 export const YEAR_MIN = -400;
-export const YEAR_MAX = 943;
+/** The bar runs to the year 1000 (Heewon, 2026-12-11); after 943, when Wang Geon dies, the map holds Goryeo's borders. */
+export const YEAR_MAX = 1000;
 
 /** The Later Three Kingdoms: Silla cracks, three crowns, then one. */
 export const LATER_SPAN = { from: 889, to: 938 };
@@ -183,13 +184,14 @@ export function storyPhaseAt(year: number): BorderEra | null {
 /**
  * The Later Three Kingdoms split into the same kind of phases as the story (Heewon, 2026-12-11: "add more
  * detail to the later 3 kingdoms period like we did for the 3 kingdoms unification wars"). Each takes the
- * same width on the bar in that view.
+ * same width on the bar in that view. They run Hojok, Later 3 Kingdoms, Reunification, Goryeo (Heewon,
+ * 2026-12-11); the Hojok age shows only here, and is part of the Later 3 Kingdoms on the whole bar.
  */
 export const LATER_PHASES: BorderEra[] = [
-	{ from: 889, to: 900, en: 'Hojok era', ko: '호족 시대', color: '#c4a574' },
-	{ from: 900, to: 918, en: 'Three Crowns', ko: '삼국 쟁패', color: '#e6b325' },
-	{ from: 918, to: 936, en: 'Goryeo’s Unification War', ko: '고려의 통일 전쟁', color: '#9b2c2c' },
-	{ from: 936, to: 943, en: 'One Crown', ko: '하나의 왕관', color: '#9b2c2c' }
+	{ from: 889, to: 900, en: 'Hojok', ko: '호족', color: '#c4a574' },
+	{ from: 900, to: 918, en: 'Later 3 Kingdoms', ko: '후삼국', color: '#e6b325' },
+	{ from: 918, to: 936, en: 'Reunification', ko: '후삼국 통일', color: '#9b2c2c' },
+	{ from: 936, to: 943, en: 'Goryeo', ko: '고려', color: '#7a2222' }
 ];
 
 /** The later phase a year falls in; the last keeps its closing year. */
@@ -272,7 +274,7 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 123.8,
 		lat: 44.25,
 		from: 388,
-		to: 944,
+		to: YEAR_MAX + 1,
 		band: 'north'
 	},
 	{
@@ -357,7 +359,7 @@ export const NORTHERN_TRIBES: MapTribe[] = [
 		lon: 140.8,
 		lat: 39.6,
 		from: -400,
-		to: 943,
+		to: YEAR_MAX + 1,
 		band: 'wa'
 	},
 	{
@@ -1311,7 +1313,11 @@ export const BORDER_EVENTS: BorderEvent[] = [
 	{ year: 935, en: 'The last Silla king walks out with the seals.', ko: '신라의 마지막 왕이 도장을 들고 걸어 나온다.' },
 	{ year: 936, en: 'The morning of Illicheon. Later Baekje still holds the southwest.', ko: '일리천 아침. 후백제는 아직 서남을 쥐고 있다.' },
 	{ year: 937, en: 'The river is over. One crown.', ko: '강이 끝났다. 왕관은 하나.' },
-	{ year: 938, en: 'Tamla’s prince comes to court. The island takes the colour.', ko: '탐라의 태자가 입조한다. 섬이 색을 입는다.' }
+	{ year: 938, en: 'Tamla’s prince comes to court. The island takes the colour.', ko: '탐라의 태자가 입조한다. 섬이 색을 입는다.' },
+	/* after the story: Goryeo's early kings (Goryeosa); no border moves on this map until the year 1000 */
+	{ year: 956, en: 'Gwangjong frees the people the great houses held as slaves, and the hojok lose their hands.', ko: '광종이 호족이 거느린 노비를 풀어 주고, 호족은 손발을 잃는다.' },
+	{ year: 958, en: 'The first civil-service examination: the court starts choosing men by what they know, not by whose son they are.', ko: '첫 과거 시험: 조정이 누구의 아들인지가 아니라 무엇을 아는지로 사람을 뽑기 시작한다.' },
+	{ year: 993, en: 'Liao’s army comes down. Seo Hui talks it back across the river, and Goryeo wins the land up to the Amnok.', ko: '거란이 내려온다. 서희가 담판으로 돌려보내고, 고려는 압록강까지의 땅을 얻는다.' }
 ];
 
 /** A kingdom at its height: drawn as a coloured mark under the slider. */
@@ -1364,13 +1370,18 @@ export const BORDER_ERAS: BorderEra[] = [
 	{ from: -400, to: -108, en: 'Early Age', ko: '상고', color: '#2f7f8f' },
 	/** Lelang’s founding through the proto kingdoms, up to Geunchogo’s hegemony. */
 	{ from: -108, to: 346, en: 'Proto-Samhan', ko: '원삼국', color: '#c9a25f' },
-	/** Geunchogo 346–375; the chip runs to Gwanggaeto so the bar has no hole. */
-	{ from: 346, to: 391, en: 'Baekje hegemony', ko: '백제 패권', color: '#ffb900', senior: 'baekje' },
-	/** Gwanggaeto’s accession through Jangsu’s death. */
-	{ from: 391, to: 491, en: 'Goguryeo hegemony', ko: '고구려 패권', color: '#e94949', senior: 'goguryeo' },
 	/**
-	 * Between the two hegemonies, from Jangsu’s death until Jinheung takes the Han, Gaya flowers a second
-	 * time round Daegaya at Goryeong (Heewon, 2026-12-10). The name is ours (INVENTION); historians speak
+	 * The ages of the three crowns are cut at turning points so each runs fifty years or so, and none towers
+	 * on the bar (Heewon, 2026-12-11: the Goguryeo and Gaya ages were too long, the Silla one too short).
+	 * Geunchogo 346–375; the chip runs to 396, when Gwanggaeto takes fifty-eight walled towns and Asin kneels
+	 * (the Gwanggaeto Stele), so the bar has no hole.
+	 */
+	{ from: 346, to: 396, en: 'Baekje hegemony', ko: '백제 패권', color: '#ffb900', senior: 'baekje' },
+	/** Gwanggaeto’s conquests and Jangsu’s reign, to 475, when Jangsu takes Hanseong and Baekje flees to Ungjin. */
+	{ from: 396, to: 475, en: 'Goguryeo hegemony', ko: '고구려 패권', color: '#e94949', senior: 'goguryeo' },
+	/**
+	 * Between the two hegemonies, from the fall of Hanseong (475) until Geumgwan Gaya yields to Silla (532),
+	 * Gaya flowers a second time round Daegaya at Goryeong (Heewon, 2026-12-10). The name is ours (INVENTION); historians speak
 	 * of the late Gaya league (후기 가야 연맹) and Daegaya’s height. RECORD for what fills it: Haji of Gara’s
 	 * embassy to Southern Qi and its title in 479 (Nan Qi shu); Gaya troops beside Baekje’s against Goguryeo
 	 * in 481 (Samguk Sagi); the marriage with Silla in 522 (Samguk Sagi, Beopheung 9); King Gasil’s gayageum
@@ -1378,24 +1389,24 @@ export const BORDER_ERAS: BorderEra[] = [
 	 * west of the Nakdong and over the Sobaek into Namwon and Jangsu; the great mounds of Jisan-dong (Tomb 44
 	 * and its thirty-odd sacrificial burials), one of the Gaya Tumuli inscribed by UNESCO in 2023.
 	 */
-	{ from: 491, to: 551, en: 'Gaya Renaissance', ko: '가야 중흥', color: '#8b5cf6' },
-	/** Jinheung: the Han river in 551 through his death in 576. */
-	{ from: 551, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
+	{ from: 475, to: 532, en: 'Gaya Renaissance', ko: '가야 중흥', color: '#8b5cf6' },
+	/** Silla’s rise: Geumgwan Gaya yields (532), Jinheung crowned (540), the Han river (551), to his death in 576. */
+	{ from: 532, to: 576, en: 'Silla hegemony', ko: '신라 패권', color: '#3e79e4', senior: 'silla' },
 	/** Peers again, until Queen Seondeok takes the throne and the story opens. */
 	{ from: 576, to: 632, en: 'Three Kingdoms', ko: '삼국 시대', color: '#d4a24a', grad: ['#e94949', '#ffb900', '#3e79e4'] },
 	/** The whole of the story (Heewon, 2026-12-10): from Seondeok’s accession in 632, through Daeya, the Tang wars and the fall of two kingdoms, to Gibeolpo in 676. */
 	{ from: 632, to: 676, en: 'Unification Wars', ko: '통일 전쟁', color: '#c41e3a', hot: true },
 	/** After the war. Balhae is founded in 698, inside this age. */
 	{ from: 676, to: 889, en: 'Northern and Southern', ko: '남북국', color: '#4f8a7e', grad: ['#3e79e4', '#6b8e23'] },
-	/** Wonjong and Aeno, then a countryside of local lords. Silla keeps the southeast. */
-	/** Silla cracks: Wonjong and Aeno, then a countryside of local lords (호족). Silla keeps the southeast. */
-	{ from: 889, to: 900, en: 'Hojok era', ko: '호족 시대', color: '#c4a574', grad: ['#d8c39a', '#8a6a3e'] },
 	/**
-	 * Later Baekje, Taebong (Gung Ye's Later Goguryeo, Majin, Taebong) and the Silla remnant, until Goryeo
-	 * takes the north at Cheorwon, the seals and the river at Illicheon (936) (Heewon, 2026-12-11: merged).
+	 * Silla cracks (889: Wonjong and Aeno, then a countryside of local lords, the hojok), then Later Baekje,
+	 * Taebong (Gung Ye's Later Goguryeo, Majin, Taebong) and the Silla remnant, until Goryeo takes the north
+	 * at Cheorwon, the seals and the river at Illicheon (936) (Heewon, 2026-12-11: the Hojok age is part of
+	 * this one and shows by itself only in the Later 3 Kingdoms view, `LATER_PHASES`).
 	 */
-	{ from: 900, to: 936, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a', grad: ['#e6b325', '#4a3d7a', '#9b2c2c'] },
-	{ from: 936, to: 943, en: 'Goryeo', ko: '고려', color: '#9b2c2c', senior: 'goryeo' }
+	{ from: 889, to: 936, en: 'Later Three Kingdoms', ko: '후삼국', color: '#d4a24a', grad: ['#e6b325', '#4a3d7a', '#9b2c2c'] },
+	/** Wang Geon’s Goryeo, to the end of the bar in the year 1000. */
+	{ from: 936, to: YEAR_MAX, en: 'Goryeo', ko: '고려', color: '#9b2c2c', senior: 'goryeo' }
 ];
 
 /** Hegemonies and the peer ages after them share one visual width on the timeline. */
@@ -1407,7 +1418,6 @@ export const EQUAL_ERAS = new Set([
 	'Three Kingdoms',
 	'Unification Wars',
 	'Northern and Southern',
-	'Hojok era',
 	'Later Three Kingdoms',
 	'Goryeo'
 ]);
@@ -2363,7 +2373,9 @@ const CHANGE_YEARS = [
 	...new Set([
 		...SITE_DEFS.flatMap((s) => s.h.map(([from]) => from)),
 		...SITE_DEFS.flatMap((s) => (s.groups ?? []).map(([from]) => from)),
-		404
+		404,
+		/* the Chinese frontier changes dynasty, so its name must settle on that year (the bar runs on past 943, where no border moves) */
+		...CHINA_ERAS.map(([from]) => from)
 	])
 ].sort(
 	(a, b) => a - b

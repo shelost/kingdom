@@ -43,6 +43,7 @@
 		reading,
 		episodes,
 		PROLOGUE_EPISODE_ID,
+		episodeNavLabel,
 		findStoryHeading,
 		isInlineArt,
 		isStageMode,
@@ -84,6 +85,12 @@
 	);
 	let currentEp = $derived(episodes[episodeIndex]);
 	let onPrologue = $derived(episodesMode && currentEp?.kind === 'prologue');
+	/** The tab and the history entry name the episode that is open (`1 · Queen Sunduk`). */
+	let headTitle = $derived(
+		episodesMode && currentEp && currentEp.kind !== 'prologue'
+			? `${episodeNavLabel(currentEp)} · King for All`
+			: 'King for All 삼한왕검'
+	);
 
 	/* Fetch what the view reads: the episode on the page, or the whole script for the full
 	   scroll and for editing (an edit may reach into any episode). */
@@ -412,12 +419,9 @@
 	};
 </script>
 
+<!-- The description, share card and canonical address of each episode come from $lib/server/share. -->
 <svelte:head>
-	<title>King for All 삼한왕검</title>
-	<meta
-		name="description"
-		content="King for All (삼한왕검) by Heewon Ahn — a three-generation chronicle of 7th-century Samhan, at the end of the Three Kingdoms Period."
-	/>
+	<title>{headTitle}</title>
 </svelte:head>
 
 <main>
@@ -1947,6 +1951,15 @@
 		.title-pill {
 			transition: opacity 200ms ease;
 			transform: translate3d(-50%, 0, 0);
+		}
+	}
+
+	/* A phone's bar: the pill sits between the contents button and Settings (see EpisodeSwitch). */
+	@media (max-width: 700px) {
+		.title-pill {
+			top: max(0.45rem, env(safe-area-inset-top, 0px));
+			left: calc(50% - 1.8rem);
+			max-width: calc(100vw - 10.6rem);
 		}
 	}
 

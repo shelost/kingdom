@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, hallNames, type HallEntry } from './hall';
 import { stoneLantern } from './kit';
 import type { HallGrounds } from './hall';
 import { fiveDragonChariot } from './relicHeaven';
 import { boatModel, type BoatKind, type ShipState } from './boats';
 import type { Dress } from './people';
 import type { RigUniforms } from './rig';
+import { figureGeometry } from './people';
+import { swapGlb } from '../glbSwap';
 
 /**
  * The hall of vehicles: the gods' cars and boats, and the ships of every kingdom on the sea, each at
@@ -26,8 +28,58 @@ function ship(kind: BoatKind, dress: Dress, row = false): () => THREE.Group {
 	return () => boatModel(kind, dress, RIG, { row, afloat: true, state: SHIPS });
 }
 
+/**
+ * The gaema, Goguryeo's armoured warhorse, from Blender (scripts/blender/gaema-horse.py): the horse alone
+ * in its bard, true size, head to +z. Until it loads, the stage's own armoured rider stands in for it.
+ */
+function gaemaHorse(): THREE.Group {
+	const g = new THREE.Group();
+	const stand = new THREE.Mesh(figureGeometry('cavalry', 'goguryeo', { still: true }), new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 0.8 }));
+	stand.castShadow = true;
+	g.add(stand);
+	return swapGlb(g, '/models/vehicles/gaema-horse.glb');
+}
+
+/** How high over the water the gods' car rides, metres to its floor. */
+const SKY = 11;
+
+let cloudMat: THREE.MeshStandardMaterial | null = null;
+/**
+ * A car of the sky on its own small cloud: soft white puffs under and round its wheels, so it reads as
+ * riding the air and not hung on a wire. INVENTION of the stage; the musok paintings carry gods on clouds.
+ */
+function onCloud(car: THREE.Group): THREE.Group {
+	const g = new THREE.Group();
+	g.add(car);
+	const box = new THREE.Box3().setFromObject(car);
+	const size = box.getSize(new THREE.Vector3());
+	const mat = (cloudMat ??= new THREE.MeshStandardMaterial({ color: '#fbfaf6', roughness: 1, emissive: '#e8eef5', emissiveIntensity: 0.18 }));
+	const puff = new THREE.IcosahedronGeometry(1, 3);
+	let seed = 11;
+	const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+	const n = 16;
+	for (let i = 0; i < n; i++) {
+		const a = (i / n) * Math.PI * 2 + rand() * 0.4;
+		const rx = size.x * (0.35 + rand() * 0.35);
+		const rz = size.z * (0.35 + rand() * 0.35);
+		const r = 0.45 + rand() * 0.5;
+		const m = new THREE.Mesh(puff, mat);
+		m.scale.set(r * 1.5, r * 0.75, r * 1.3);
+		m.position.set((box.min.x + box.max.x) / 2 + Math.cos(a) * rx, box.min.y + r * 0.1, (box.min.z + box.max.z) / 2 + Math.sin(a) * rz);
+		g.add(m);
+	}
+	for (let i = 0; i < 5; i++) {
+		const m = new THREE.Mesh(puff, mat);
+		const r = 0.8 + rand() * 0.4;
+		m.scale.set(r * 1.6, r * 0.6, r * 1.4);
+		m.position.set((box.min.x + box.max.x) / 2 + (rand() - 0.5) * size.x * 0.6, box.min.y - 0.25, (box.min.z + box.max.z) / 2 + (rand() - 0.5) * size.z * 0.6);
+		g.add(m);
+	}
+	return g;
+}
+
 /** The river the hall's ships ride, bank to bank across the rows (metres, +z the near bank). */
-const RIVER = { front: 18, back: -120 };
+const RIVER = { front: 18, back: -150 };
 
 /**
  * Both banks of the river: willows leaning over the water and pines behind them, stone lanterns at the
@@ -230,9 +282,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		story: 'The sun’s car. Haemosu drives it every day of his life and stops it exactly once, at the Amnok, for Yuhwa. Founding myths belong to no one kingdom, so it stands with the myths.',
 		board: '/obj_haemosu_chariot.png',
 		yaw: 0.7,
-		// the sun's car does not swim: it rides the air over the river
-		seat: 2.1,
-		make: fiveDragonChariot
+		// the sun's car does not swim: it rides the air high over the river, on its own cloud
+		seat: SKY,
+		make: (m) => onCloud(fiveDragonChariot(m))
 	},
 	{
 		id: 'banya-yongseon',
@@ -304,11 +356,31 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–7th century',
 		size: '25 m long, 6 m in the beam; about sixty men',
 		where: 'Goguryeo’s navy is in the record (Gwanggaeto’s stele: the king led a fleet against Baekje in 396), its ships are not. Flat-bottomed like every Korean hull that survives; the rest is the canon’s board',
-		note: 'A long, high-sided timber hull with a black top strake under a red rail, round hide shields hung along it over ten oars a side. At the stern one storey of castle: a hall of dark red posts and lattice under grey tile, gilt chimi on its ridge. Two masts of cream battened sails, red banners at the stern.',
+		note: 'A long hull of dark oiled timber, its sides sweeping up to a tall stern and a raked bow, a black top strake under a red rail, round hide shields hung along it over ten oars a side. At the stern, on a raised after deck, one storey of castle: a hall of dark red posts and lattice under grey tile, gilt chimi on its ridge. Two masts of tall brown sails of woven mat, a dozen battens across the main, red banners at the stern.',
 		look: ['One storey of castle aft, red posts under grey tile', 'Shields along the rail, red and black', 'Two masts, cream sails'],
 		board: '/ship_goguryeo.png',
 		yaw: 0.5,
 		make: ship('goguryeo', 'goguryeo', true)
+	},
+	{
+		id: 'gaema',
+		nation: 'goguryeo',
+		category: 'land',
+		// a horse stands on land: the hall walks it up onto the near bank
+		mount: 'ground',
+		rank: 1,
+		en: 'Gaema, the armoured warhorse',
+		ko: '고구려 개마 (鎧馬)',
+		status: 'recorded',
+		date: '4th–7th century',
+		size: 'About 1.35 m at the withers',
+		where: 'RECORD: the armoured horses of the Goguryeo tomb murals (Anak tomb 3, 357; Samsilchong; Ssangyeongchong), and the horse armour and chamfrons dug from the Gaya mounds at Okjeon and Haman. The fit of each plate is a READING of both',
+		note: 'A small, deep-chested steppe horse armoured from ears to hocks: an iron chamfron over the face, a crinet of long plates down the neck, and a bard of lamellae laced in rows that hangs to the knees. A high-fronted saddle, and a holder rising behind it for the rider’s plume.',
+		look: ['Iron plates from the ears to the knees', 'A chamfron over the face', 'The rider sat on it with a lance more than three metres long'],
+		story: 'The gaema musa, the armoured horseman on the armoured horse, was Goguryeo’s hammer: the murals show them riding in column for two hundred years.',
+		board: '/ref_gaemamusa.png',
+		yaw: 0.7,
+		make: gaemaHorse
 	},
 	{
 		id: 'ship-baekje',
@@ -322,7 +394,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '4th–7th century',
 		size: '28 m long, 6.8 m in the beam; about eighty men, rowers among them',
 		where: 'RECORD: Baekje’s ships carried monks, builders, scribes and the Seven-Branched Sword to Yamato (Nihon Shoki), and Baekje kept the sea lane to the Southern Dynasties open for two centuries. The Nihon Shoki names “Baekje ships” (百濟舶) as a type Yamato had built for itself, under Hakuchi 1 (650); that entry is from memory and not yet checked against the text. No Baekje hull survives. The flat floor and square transoms are those of every Korean hull dug up, from the 8th-century Yeongheungdo wreck on. INVENTION: the size, and every ornament: the phoenix is the one that crowns the Gilt-bronze Incense Burner of Baekje (Neungsan-ri), the lotus roundels are those of Baekje roof tiles, the chimi those of its halls',
-		note: 'The finest ship on the southern sea and the largest of Samhan’s: a golden timber hull 28 m long, flat-floored and square-ended, its prow swept high. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft stands a one-storey red pavilion, lattice-walled, under grey tile with gilt chimi on its ridge, a balustraded veranda round it and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great cream sails and a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
+		note: 'The finest ship on the southern sea and the largest of Samhan’s: a deep hull of warm oiled timber 28 m long, flat-floored and square-ended, its sides sweeping up to the highest stern and prow of the Samhan’s ships. A gilt phoenix stands on a carved post over the bow. Down both sides a vermilion band carries gilt lotus roundels under a red rail on gilt posts. Aft, on a raised after deck, stands a one-storey red pavilion, lattice-walled, under grey tile with gilt chimi on its ridge, a balustraded veranda round it and lotus lanterns at its eaves; forward of it a gilt parasol shades the envoys’ dais. Two great sails of ochre-dyed woven mat (황포돛) ribbed with fifteen battens, a yellow foresail, yellow pennants at the mastheads, yellow banners at the stern, and oars out for the harbours.',
 		look: ['A gilt phoenix over the bow', 'Gilt lotus roundels on a vermilion band', 'One storey of pavilion aft, gilt chimi on its ridge', 'A gilt parasol over the envoys'],
 		board: '/ship_baekje.png',
 		yaw: 0.5,
@@ -340,7 +412,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '6th–8th century',
 		size: '20 m long, 5 m in the beam; forty to fifty men',
 		where: 'Silla’s ships to Tang left from Danghang (Samguk Sagi); the hull is the flat-bottomed Korean type of the Yeongheungdo wreck. The rest is the canon’s board',
-		note: 'A plain, broad, flat-bottomed timber hull with one pale strake under a blue rail, a low tiled cabin between two masts of cream battened square sails, bales of cargo on the foredeck and a blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
+		note: 'A plain, broad, flat-bottomed hull of dark oiled timber, its sides swept up to a high stern under a blue rail, a low tiled cabin between two masts of tan woven-mat sails ribbed with battens, bales of cargo on the foredeck and a blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships.',
 		look: ['Broad and plain, a low cabin', 'Two masts of square cream sails', 'A blue pennant'],
 		board: '/ship_silla.png',
 		yaw: 0.5,
@@ -358,9 +430,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		status: 'fictional',
 		date: 'The founding of Gaya, 48 by the legend',
 		size: '18 m long, 4.4 m in the beam',
-		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag at the stern. The ship’s form is the chronicle’s',
-		note: 'The only red sail on the southern sea: a hull lacquered red with a gold band at the gunwale and gilt lotus roundels down its sides, a red-posted cabin aft, a red silk canopy with lanterns over the princess’s seat, and one great crimson battened sail.',
-		look: ['A red hull, a gold band, gilt lotus roundels', 'A crimson sail, as the legend gives it', 'A red silk canopy over the princess'],
+		where: 'Samguk Yusa, Garak-guk gi: the princess of Ayuta came over the sea to Suro under a red sail, with a red flag flying, and (book 3) with a stone pagoda aboard to still the waves. The hull is India’s of her age: sewn planks (the Periplus, 1st century), two masts (the Satavahana ship coins, 2nd century), high ends and steering oars (Ajanta, cave 2). The ornament is ours, after Sanchi and Amaravati',
+		note: 'The only red sail on the southern sea, and the only foreign hull in the hall: an Indian ship, double-ended, its teak planks sewn edge to edge with coir cord and no nail in them. A gilt makara rears at the stem; the sheer strakes are vermilion with gilt lotus medallions; a stupa railing runs round the deck; the cabin is a barrel-vaulted hall with horseshoe gables; the white parasol of a king’s daughter stands over her seat. Two masts carry tall crimson sails, two steering oars hang at the quarters, and the Pasa stone pagoda rides the foredeck.',
+		look: ['Sewn teak planks, a gilt makara at the stem', 'Two crimson sails, as the legend gives the colour', 'A white parasol over the princess, the stone pagoda forward'],
 		board: '/ship_ayuta.png',
 		yaw: 0.5,
 		make: ship('ayuta', 'gaya')
@@ -377,7 +449,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		date: '5th–7th century',
 		size: '10 m long; a dozen men',
 		where: 'Tamla sent envoys to Baekje, Silla, Tang and Yamato (Samguk Sagi, Nihon Shoki); the boat is the canon’s board',
-		note: 'A small single-mast island boat in golden timber, flat-floored, under one cream lug sail.',
+		note: 'A small single-mast island boat of weathered brown timber, flat-floored, its ends lifting, under one woven-mat lug sail.',
 		board: '/ship_tamla.png',
 		yaw: 0.5,
 		make: ship('tamla', 'tamla')
@@ -392,9 +464,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		ko: '테우',
 		status: 'recorded',
 		date: 'Still built on Jeju',
-		size: 'About 5 m long, 2.4 m wide',
+		size: 'About 5 m long, 2.6 m wide',
 		where: 'The teu is Jeju’s own: logs of Korean pine pegged side by side, still made for the island’s festivals',
-		note: 'Seven or more logs side by side, the thick ends at the stern, a short mast and a sail; it rides over the reef where a hull would break.',
+		note: 'Nine logs of fir pegged side by side under three cross-yokes, the thick butts at the stern and the tops drawn together and lifting at the bow; a raised bench aft for working the net, tholes for the sculling oar, the divers’ gourd floats, a short mast and a small mat sail. It rides over the reef where a hull would break.',
 		yaw: 0.5,
 		make: ship('teu', 'tamla')
 	},
@@ -434,6 +506,7 @@ const VEHICLES: HallSpec = {
 	categories: {
 		war: { en: 'Warships', ko: '전선', floor: '#22262c' },
 		sea: { en: 'Sea-going Ships', ko: '바다 배', sign: { en: 'Ships', ko: '배' }, floor: '#232a2e' },
+		land: { en: 'Horses', ko: '말', sign: { en: 'Horses', ko: '말' }, floor: '#2b2722' },
 		craft: { en: 'Rafts and River Craft', ko: '뗏목·강배', sign: { en: 'Craft', ko: '강배' }, floor: '#2a2822' },
 		// the gods' at the back, behind every kingdom's hulls
 		gods: { en: 'The Gods’ Vehicles', ko: '신들의 탈것', sign: { en: 'Gods', ko: '신' }, floor: '#26232c' },
@@ -441,7 +514,7 @@ const VEHICLES: HallSpec = {
 	// each sea's ships by their kingdom; Tang's hulls stand beside the peninsula's so the sizes compare, and the gods' at the back
 	nationRows: [['goguryeo', 'baekje', 'silla'], ['gaya', 'tamla', 'yamato'], ['tang'], ['myth']],
 	kindRows: [
-		{ en: 'Types of ship', ko: '배의 유형', unique: false, categories: ['war', 'sea', 'craft'] },
+		{ en: 'Types of ship', ko: '배의 유형', unique: false, categories: ['war', 'sea', 'craft', 'land'] },
 		{ en: 'One of a kind', ko: '단 하나', unique: true, categories: ['sea', 'gods'] }
 	],
 	marks: { unique: { en: 'Named vehicle', ko: '이름난 탈것', seal: '乘' }, common: { en: 'Type', ko: '유형' } },
@@ -474,4 +547,4 @@ export function buildVehicles(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(VEHICLES);

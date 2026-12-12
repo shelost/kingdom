@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { placeGlb } from '../glbSwap';
 import { WOLSEONG_PLAN } from '../data/wolseong-plan';
 import { buildPalace, type PlanItem } from '../../walk/palace';
 import { fieldOf, makeLand } from '../../walk/land';
@@ -703,27 +704,32 @@ function woljiWorks(b: Builder, g: Ground, forest: Forest, labels: Label[], rand
 
 /* ------------------------------------------------------------------ temples and monuments */
 
-function hwangnyongsa(b: Builder, g: Ground, labels: Label[]): void {
+function hwangnyongsa(b: Builder, g: Ground, labels: Label[], root: THREE.Group): void {
 	const { x, z, w, d } = TEMPLE;
 	const y = g.height(x, z) + 0.3;
 	b.setEra(569);
 	cloister(b, x, z, w, d, y, { gate: { bays: [3.6, 4.4, 4.4, 4.4, 3.6], depth: [3.4, 3.4], colH: 4.6, twoStorey: true }, width: 5.6, colH: 3.8 });
-	const main = hall(b, at(x, y, z - 40), { bays: [4.4, 4.6, 4.6, 4.8, 5.4, 4.8, 4.6, 4.6, 4.4], depth: [4.2, 4.6, 4.6, 4.2], colH: 6.2, base: 1.9, tiers: 2, steps: ['s'], roof: { chimi: true } });
+	// the central golden hall and the pagoda are Blender's (scripts/blender/hwangnyongsa-*.py), true size, front to +z
+	placeGlb(root, '/models/sites/hwangnyongsa-hall.glb', x, y, z - 40, { era: { from: 569 } });
+	const main = { ridge: 17.8 };
 	for (const sx of [1, -1]) hall(b, at(x + sx * 52, y, z - 40), { bays: bays(7, 3.8, 4.2), depth: [3.6, 4, 3.6], colH: 5, base: 1.4, roof: { chimi: true } });
 	hall(b, at(x, y, z - d / 2 + 14), { bays: bays(9, 4), depth: [3.6, 4, 3.6], colH: 4.8, base: 1.1 });
 	gate(b, at(x, y, z + d / 2 + 34), [3.4, 4, 3.4], [3, 3], 4.2, { roof: { chimi: true } });
 	labels.push({ id: 'hwangnyongsa', en: 'Hwangnyongsa', ko: '황룡사', at: [x, y + main.ridge + 6, z - 40], status: 'excavated', note: 'One pagoda, three golden halls', noteKo: '탑 하나에 금당 셋', era: { from: 569 } });
 	b.setEra(645);
-	const top = woodPagoda(b, at(x, y, z + 18), 22, 9, 7);
+	placeGlb(root, '/models/sites/hwangnyongsa-pagoda.glb', x, y - 1.2, z + 18, { era: { from: 645 } });
+	const top = 80;
 	labels.push({ id: 'hwangnyong-pagoda', en: 'Nine-storey pagoda', ko: '구층목탑', at: [x, y + top + 6, z + 18], status: 'excavated', note: 'Raised 645 on a 22 m base, about 80 m tall', noteKo: '645년 한 변 22m의 기단 위에 세웠다. 높이 약 80m', era: { from: 645 } });
 	b.setEra();
 }
 
-function bunhwangsa(b: Builder, g: Ground, labels: Label[]): void {
+function bunhwangsa(b: Builder, g: Ground, labels: Label[], root: THREE.Group): void {
 	const { x, z } = BUNHWANG;
 	const y = g.height(x, z) + 0.3;
 	cloister(b, x, z - 8, 104, 96, y, { width: 4.8, colH: 3.4 });
-	const top = stonePagoda(b, at(x, y, z + 6), 7, 6.4, 3.4, 'brick');
+	// the pagoda, its rubble platform and its four lions are Blender's (scripts/blender/bunhwangsa-pagoda.py)
+	placeGlb(root, '/models/sites/bunhwangsa-pagoda.glb', x, y, z + 6, { era: { from: 634 } });
+	const top = 14.9;
 	hall(b, at(x, y, z - 34), { bays: bays(7, 3.6, 4), depth: [3.4, 3.8, 3.4], colH: 4.6, base: 1.2, roof: { chimi: true } });
 	for (const sx of [1, -1]) hall(b, at(x + sx * 32, y, z - 22, sx > 0 ? -Math.PI / 2 : Math.PI / 2), { bays: bays(5, 3.4), depth: [3.2, 3.2], colH: 4, base: 1 });
 	labels.push({ id: 'bunhwangsa', en: 'Bunhwangsa', ko: '분황사', at: [x, y + top + 6, z + 6], status: 'standing', note: 'Brick-cut stone pagoda of 634; three storeys stand, the rest is a guess', noteKo: '634년의 모전석탑. 세 층이 남았고 그 위는 추정이다', era: { from: 634 } });
@@ -1000,9 +1006,9 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 	ghostBridge(b, g, forest, labels, rand);
 	b.setEra();
 	const fort = radiance(b, g, forest, cover, labels, rand);
-	hwangnyongsa(b, g, labels);
+	hwangnyongsa(b, g, labels, root);
 	b.setEra(634);
-	bunhwangsa(b, g, labels);
+	bunhwangsa(b, g, labels, root);
 	b.setEra(HWARANG_YEAR);
 	const yardY = hwarangYard(b, g, labels);
 	b.setEra();

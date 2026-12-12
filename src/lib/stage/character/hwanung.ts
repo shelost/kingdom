@@ -3,7 +3,7 @@ import { CEL, brushTexture, celMaterial, celSync, inkMaterial, type CelOpts, typ
 import { capsule, cone, creases, ellipsoid, noise3, sculpt, sculptGeometry, smax, smin, sphere, type Field, type V3 } from './field';
 
 /**
- * The man heaven sent down, after the prologue's paintings of him: tall, in layered white robes
+ * The man the sky sent down, after the prologue's paintings of him: tall, in layered white robes
  * with wide sleeves and a grey sash, a pale fur stole over both shoulders and down the front, long
  * loose black hair and a full black beard. He is sculpted as soft volumes and painted with the same
  * cel tones and inked line as Hallakgungi, so the two stand in one picture.

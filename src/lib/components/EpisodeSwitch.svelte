@@ -850,9 +850,16 @@
 		color: color-mix(in srgb, var(--kind, transparent) 45%, #14140f);
 	}
 
-	@media (max-width: 420px) {
+	/* A phone's bar: contents on the left, theme and Settings on the right. The pill takes the
+	room between them and is centred in that room, not in the screen. */
+	@media (max-width: 700px) {
 		.switch {
-			max-width: calc(100vw - 6.5rem);
+			top: max(0.3rem, env(safe-area-inset-top, 0px));
+			left: calc(50% - 1.8rem);
+			max-width: calc(100vw - 10.6rem);
+			&.open {
+				max-width: min(19rem, calc(100vw - 4.4rem));
+			}
 		}
 	}
 

@@ -31,11 +31,14 @@ export type StageSiteId =
 	| 'paektu'
 	| 'crowns'
 	| 'vehicles'
+	| 'tombs'
+	| 'materials'
 	| 'attire'
 	| 'bodies'
 	| 'hallakgungi'
 	| 'museum'
 	| 'taehak'
+	| 'suhyeol'
 	| 'gongbang'
 	| 'hwarang';
 
@@ -85,7 +88,7 @@ const REALM_COLORS = {
 	underworld: { color: '#c7b4dc', en: 'The Gateway' },
 	gallery: { color: '#d4a640', en: 'The Museum' },
 	realms: { color: '#7d6bd6', en: 'The Three Realms' },
-	heaven: { color: '#f2c14e', en: 'Heaven' },
+	heaven: { color: '#f2c14e', en: 'Sky' },
 	flowers: { color: '#8fbf8a', en: 'The Western Flower Field' },
 	west: { color: '#bff0ff', en: 'The road west' },
 	han: { color: '#6b5a3a', en: 'Han commandery' }
@@ -279,6 +282,27 @@ export const STAGE_SITES: StageSite[] = [
 			'Style: the chronicle’s board walls the academy like a fortress. Grey dressed stone, battered terraces, red block towers at the corners and a red two-storey gate; red-walled halls under dark tiles with a slate-blue cast.'
 		],
 		eras: [{ year: 640, en: '640 · Yeongnyu', ko: '640 · 영류왕' }]
+	},
+	{
+		id: 'suhyeol',
+		ready: true,
+		flag: 'goguryeo',
+		group: 'goguryeo',
+		light: 'golden',
+		basis: { kind: 'mixed', note: 'The two caves are measured (Ji’an County survey, 1983) and the rite is in the record; the heights, the path, the riverside seat and how the rite is set out are ours.' },
+		en: 'Gukdong Daehyeol',
+		ko: '국동대혈',
+		place: 'The great caves east of Gungnae, above the Yalu at Shangjiefang, 17 km east of Ji’an',
+		years: 'The Dongmaeng, in the tenth month',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30: “East of the country is a great cave called Suhyeol (隧穴). In the tenth month, at the great gathering of the realm, they welcome the god Su (隧神) and return to the east of the capital to sacrifice to him, and set a wooden su (木隧) on the god’s seat.” The Hanyuan, quoting the Weilüe, puts the sacrifice “on the water” (水上). The festival is the Dongmaeng (東盟), Goguryeo’s offering to Heaven after the harvest.',
+			'Measured (Ji’an County survey, May 1983): two caves on the mountainside above Shangjiefang village, the Yalu about 400 m below. The lower, great cave is 25 m wide, 10 m high and 20 m deep, its mouth to the south-east over a terrace of about 600 m² that ends at a cliff. Tongcheondong (通天洞), up the path to the west, is 20 m wide, 6 m high and 16 m deep, flat-floored, its mouth at 216° and a second opening through to the north-east; inside, in the south-east, a natural stone platform about 2 m square.',
+			'Argued: no finds have been made at either cave, and scholars differ on which was the Suhyeol. Who the god Su was is argued too: most read Yuhwa, the founder’s mother (a water god for No Tae-don, an earth mother for Seo Yeong-dae); Mishina Akihide read a grain mother. The wooden su may have been an image of the god, a sheaf of grain on a post, or a sacred pole.',
+			'Record, Book of Zhou 49: Goguryeo kept a shrine to the god of Buyeo, “carved of wood in the image of a woman”, said to be the founder’s mother. Samguk Sagi: the pig kept for the suburban sacrifice (郊豕) runs off and is chased (Yuri 19 and 21).',
+			'Reading and invention here: the wooden su as a carved woman riding a litter down to the river, the seat as an earth platform under a white awning at the water’s edge, the offerings, the pine-knot torches, the path and its line, the village. The heights of the caves above the river (84 and 118 m) and the lean of the slope are not recorded.'
+		],
+		eras: [{ year: 640, en: '640 · the tenth month', ko: '640 · 시월 동맹' }]
 	},
 	{
 		id: 'ansi',
@@ -588,7 +612,7 @@ export const STAGE_SITES: StageSite[] = [
 		timeless: true,
 		basis: {
 			kind: 'mixed',
-			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull, their rigs and colours are the boards’. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
+			note: 'The ships are the chronicle’s boards at the real sizes of 7th-century hulls; their flat bottoms and transoms follow every excavated Korean hull; their high-swept sides, dark oiled timber and ochre mat sails follow the museum reconstructions of Baekje, Silla and Goguryeo ships, under the boards’ paint. The Jeju teu is the log raft the island still builds. Shown alone they carry their fittings: rudder and tiller, the crossbeams through the hull, windlass and wooden anchor, the sheets of the battened mat sails. The gods’ chariot and dragon boat are the chronicle’s own. Click one to bring it forward.'
 		},
 		en: 'Vehicles',
 		ko: '탈것',
@@ -611,6 +635,51 @@ export const STAGE_SITES: StageSite[] = [
 			'Across the river ride the gods’ vehicles: Haemosu’s gold chariot, the car alone, in the air over the water, and Bari’s dragon boat, which turns land and sky to water under it.'
 		],
 		eras: [{ year: 600, en: 'The river', ko: '강' }]
+	},
+	{
+		id: 'tombs',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'historical',
+			note: 'Every tomb of the wiki at true size on one open lawn: the measures are the surveys’, and each card says whether who lies there is confirmed, a speculation, a legend or unknown. The ground, pines, gates and halls round each tomb are the bake’s invention. Click a tomb to go to it.'
+		},
+		en: 'Tombs',
+		ko: '무덤',
+		hall: { en: 'Tombs', ko: '무덤', no: 'VI' },
+		place: 'An open lawn under the sky: the tombs of Goguryeo, Baekje and Mahan, Silla, Gaya and the dolmen age, each on its own ground at true size',
+		years: 'The dolmen age through the Unification',
+		refs: [],
+		facts: [
+			'Everything stands at true size, so the sizes argue: the Tomb of the General is 31.6 m a side in dressed granite, the Great King’s Tomb twice that; Hwangnam Daechong’s double mound runs some 120 m, and a dolmen beside them is a few metres of stone.',
+			'Sort by kingdom or by kind: Goguryeo’s stepped stone pyramids, the square earth mounds over painted chambers, the round mounds of Silla and Gaya, the double and keyhole mounds, the dolmens, and Munmu’s rock in the sea.',
+			'Each tomb is the whole site baked in Blender: the mound and its kerb, the stele, the offering table and lanterns, the gate, the hall and the pines. A tomb shows its plain mound until its site has loaded.'
+		],
+		eras: [{ year: 600, en: 'The tombs', ko: '무덤' }]
+	},
+	{
+		id: 'materials',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'A working hall, not a museum of the past: every material the stage is made of, one ball each. The baked ones are cut from the Blender models’ own maps; the rest are the materials the hand-built relics share. Click a ball to see which models use it.'
+		},
+		en: 'Materials',
+		ko: '재질',
+		hall: { en: 'Materials', ko: '재질', no: 'VII' },
+		place: 'Every surface of the stage side by side: metals, lacquer and paint, timber, stone and tile, silk and hemp, skin and hair',
+		years: 'The whole chronicle',
+		refs: [],
+		facts: [
+			'Each ball is one material. Those baked in Blender carry the colour and normal maps of the bake they come from, and the card lists every model that uses them.',
+			'Sort by family (metal, paint, timber, stone, cloth, body) or by how each was made: baked in Blender, or built in code for the relics, crowns and swords.'
+		],
+		eras: [{ year: 600, en: 'Materials', ko: '재질' }]
 	},
 	{
 		id: 'flowers',
@@ -815,7 +884,7 @@ export const STAGE_SITES: StageSite[] = [
 			'Envoys stand as the scrolls painted them. The Tang scroll of envoys sets Silla, Baekje and Goguryeo side by side: Silla’s man with long loose hair under a small black cap, Baekje’s in green banded red, Goguryeo’s in red with two feathers in his cap. The Liang scroll adds the barefoot envoy of Wa. The Samarkand mural’s two men with feathered caps and ring swords are usually read as Goguryeo’s and sometimes as Silla’s, so they stand in the row of Other, with the man of Old Joseon and the chronicle’s Tibetan and Persian envoys, who talk to Kim Chunchu in Chang’an in 648: the figures no one kingdom can claim.',
 			'Buyeo, Tamla and Gaya share a row: Gaya’s plate armour and Kim Muryuk; King Gumwa in red brocade and sable, as the record says Buyeo’s great men dressed abroad, his sons Deso in blue and Galsa in green, Lady Ye; the man of Juho in leather, an island woman in persimmon-dyed garot, and the Tamla shaman with her drum. Behind them stands the North, each people known by its hair: the Malgal chief in white fur and his warrior, whom the chronicle draws like their Khitan neighbours, the head shaved but for a plait at each temple; the Sushen hunter in pigskin with a spear of stone, as the Records of the Three Kingdoms describe the Yilou, and the long queue of the Jurchen who came of them; and the Khitan chief in his white fur cap beside a warrior shaved but for two plaits at the temples.',
 			'Monks wear the kasaya, the patched outer robe, over the left shoulder: Wonhyo in red with his staff, Uisang in green under a blue kasaya, King Jinheung as the monk Beopun, and Dochim, who raised Baekje again in 660. The Goguryeo state shaman stands veiled in white with fan and bells.',
-			'The gods stand by realm, four rows of them, and the realms have colours. Heaven wears white, and whatever colour a god of Heaven adds is laid over it: the Heaven–Earth King beside the Lady of Wisdom, Hwanung beside the Bear Woman, Haemosu in white and gold with one shoulder and his breast bare under the crow-feather cap, Gaya’s sky god Ibiga in soft blue-violet worn open over white, Samsin, the grandmother of births, in blue and red with white at the collar, the cuffs and the hem, and the Three Divine Warriors, each in a white robe with an open sleeveless coat of one colour over it, gold for lightning, blue for thunder, red for fire. The Founders stand in the order of their kingdoms: Dangun, Jumong and Sosuno, her son Biryu and Onjo, Hyukgose and Lady Alyoung, Suro and Heo Hwangok, and the three divine men of Tamla in orange, yellow and red with Seolmundae Halmang, who made their island, in a yellow jacket over an orange skirt. The Living World and the Founders are every colour, all round, with Dangun alone in white. Its gods stand with their own: Sobyul in his twin’s robe turned crimson and gold beside the rich man Sumyung in wine red; Habek in aquamarine with his three daughters, Yuhwa in river blue, Hwonhwa in violet and Wihwa in violet pink; the three mountain goddesses, each jacket a paler shade of her skirt; the Dragon King and the Rabbit King; and the goddess of Mount Gaya. A border round a god’s stand is the colour of the nation the god belongs to: the Buyeo of Habek’s house in white, Silla’s mountains and sea in blue, Gaya’s mountain in purple. The Land of the Dead and the Flower Field wear black: Daebyul and Yumla with the two messengers, Kangrim with a black band over his eyes and Haewonmek with a black cloth over his mouth; Princess Bari; Gusamsin, the most beautiful of the dead; the old pair at the river; and, in a corner of their own, the Western Flower Field: Mujangsung, whose tattooed left arm is bare and whose one sleeve and sash are green, Sara in turquoise beside his son Hallakgungi in the field’s green. No record describes how any of them dressed, so their dress is the chronicle’s, and each caption says so. In every row the chronicle’s present stands first, the most important nearest the banner, kin and company side by side, then its flashbacks, then the types.',
+			'The gods stand by realm, four rows of them, and the realms have colours. The Sky wears white, and whatever colour a god of the Sky adds is laid over it: the Heaven–Earth King beside the Lady of Wisdom, Hwanung beside the Bear Woman, Haemosu in white and gold with one shoulder and his breast bare under the crow-feather cap, Gaya’s sky god Ibiga in soft blue-violet worn open over white, Samsin, the grandmother of births, in blue and red with white at the collar, the cuffs and the hem, and the Three Divine Warriors, each in a white robe with an open sleeveless coat of one colour over it, gold for lightning, blue for thunder, red for fire. The Founders stand in the order of their kingdoms: Dangun, Jumong and Sosuno, her son Biryu and Onjo, Hyukgose and Lady Alyoung, Suro and Heo Hwangok, and the three divine men of Tamla in orange, yellow and red with Seolmundae Halmang, who made their island, in a yellow jacket over an orange skirt. The Living World and the Founders are every colour, all round, with Dangun alone in white. Its gods stand with their own: Sobyul in his twin’s robe turned crimson and gold beside the rich man Sumyung in wine red; Habek in aquamarine with his three daughters, Yuhwa in river blue, Hwonhwa in violet and Wihwa in violet pink; the three mountain goddesses, each jacket a paler shade of her skirt; the Dragon King and the Rabbit King; and the goddess of Mount Gaya. A border round a god’s stand is the colour of the nation the god belongs to: the Buyeo of Habek’s house in white, Silla’s mountains and sea in blue, Gaya’s mountain in purple. The Land of the Dead and the Flower Field wear black: Daebyul and Yumla with the two messengers, Kangrim with a black band over his eyes and Haewonmek with a black cloth over his mouth; Princess Bari; Gusamsin, the most beautiful of the dead; the old pair at the river; and, in a corner of their own, the Western Flower Field: Mujangsung, whose tattooed left arm is bare and whose one sleeve and sash are green, Sara in turquoise beside his son Hallakgungi in the field’s green. No record describes how any of them dressed, so their dress is the chronicle’s, and each caption says so. In every row the chronicle’s present stands first, the most important nearest the banner, kin and company side by side, then its flashbacks, then the types.',
 			'The common cut of all Samhan is a jacket or long coat closed across the front with a band of a second colour at collar, cuff and hem, over wide trousers for men and a pleated skirt for women. The murals show it closing to the left as often as to the right. Rank shows in the colour, the width of the sleeve and what is on the head.',
 			'Colour is rank. Silla’s law of 520: purple for ranks one to five, crimson six to nine, blue ten and eleven, yellow below. Baekje: purple with a silver flower for the first six ranks, crimson for seven to eleven, blue for twelve to sixteen. Goguryeo: a blue gauze cap for the highest, crimson next, two feathers in it. Tang: purple, crimson, green, blue.',
 			'Silla changes its dress inside the story. The men put on the Tang round-collared coat and futou in 649, a year after Kim Chunchu’s embassy; the women follow by royal order in 664. Both are here beside the older dress.',

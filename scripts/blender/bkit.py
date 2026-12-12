@@ -981,6 +981,7 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
                 orm[:, 2] = METAL.get(ob.name, 0.0)
                 oimg = bpy.data.images.new(ob.name + '_orm', psize, psize, alpha=False, is_data=True)
                 oimg.pixels.foreach_set(orm.ravel())
+                oimg.pack()     # a generated picture that is not packed can be regenerated blank
                 ORM[ob.name] = oimg
                 print(f'[bkit] baked {ob.name} roughness at {psize}')
             if bsdf.inputs['Normal'].is_linked:
@@ -989,6 +990,7 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
                 node.image = nimg
                 scene.cycles.samples = 16
                 bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', margin=6, use_clear=True)
+                nimg.pack()
                 NORMAL[ob.name] = nimg
                 print(f'[bkit] baked {ob.name} normal at {psize}')
             scene.cycles.samples = 64
@@ -1036,8 +1038,7 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         if ob.name in ORM:
             # the glTF exporter reads G as roughness and B as metal from one picture
             ot = nt.nodes.new('ShaderNodeTexImage')
-            ot.image = ORM[ob.name]
-            ot.image.colorspace_settings.name = 'Non-Color'
+            ot.image = ORM[ob.name]     # made Non-Color (is_data); renaming the colour space here would drop its pixels
             sep = nt.nodes.new('ShaderNodeSeparateColor')
             nt.links.new(ot.outputs['Color'], sep.inputs['Color'])
             nt.links.new(sep.outputs['Green'], bsdf.inputs['Roughness'])
@@ -1045,7 +1046,6 @@ def finish(out, M, sizes, tex=2048, preview=None, quick=False, views=(), ao_dist
         if ob.name in NORMAL:
             nt_ = nt.nodes.new('ShaderNodeTexImage')
             nt_.image = NORMAL[ob.name]
-            nt_.image.colorspace_settings.name = 'Non-Color'
             nm = nt.nodes.new('ShaderNodeNormalMap')
             nm.uv_map = 'bake'
             nm.inputs['Strength'].default_value = normal_strength

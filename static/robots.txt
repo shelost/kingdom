@@ -1,3 +1,11 @@
-# allow crawling everything by default
+# Everything a reader can open may be crawled. The author's tools and the server's endpoints may not.
 User-agent: *
-Disallow:
+Disallow: /api/
+Disallow: /edit
+Disallow: /grade
+Disallow: /dashboard
+Disallow: /widgets
+Disallow: /directory
+Disallow: /lab
+
+Sitemap: https://www.kingforall.com/sitemap.xml

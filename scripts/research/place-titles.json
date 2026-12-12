@@ -1,0 +1,407 @@
+{
+ "pyongyang": {
+  "en": "Pyongyang",
+  "ko": "평양성"
+ },
+ "yodong": {
+  "en": "Liaoyang",
+  "ko": "요동성"
+ },
+ "sinseong": {
+  "en": "Fushun",
+  "ko": "신성 (고구려)"
+ },
+ "bisa": {
+  "en": "Dalian",
+  "ko": "비사성"
+ },
+ "baegam": {
+  "ko": "백암성"
+ },
+ "hwando": {
+  "en": "Hwando",
+  "ko": "환도산성"
+ },
+ "gungnae": {
+  "en": "Gungnae",
+  "ko": "국내성"
+ },
+ "ansi": {
+  "en": "Siege of Ansi",
+  "ko": "안시성"
+ },
+ "liao": {
+  "en": "Liao River",
+  "ko": "요하"
+ },
+ "amnok": {
+  "en": "Yalu River",
+  "ko": "압록강"
+ },
+ "duman": {
+  "en": "Tumen River",
+  "ko": "두만강"
+ },
+ "amur": {
+  "en": "Amur River",
+  "ko": "아무르강"
+ },
+ "daedong": {
+  "en": "Taedong River",
+  "ko": "대동강"
+ },
+ "imjin": {
+  "en": "Imjin River",
+  "ko": "임진강"
+ },
+ "han": {
+  "en": "Han River (Korea)",
+  "ko": "한강"
+ },
+ "salsu": {
+  "en": "Chongchon River",
+  "ko": "청천강"
+ },
+ "nakdong": {
+  "en": "Nakdong River",
+  "ko": "낙동강"
+ },
+ "baekgang": {
+  "en": "Geum River",
+  "ko": "금강 (한국)"
+ },
+ "paektu": {
+  "en": "Baekdu Mountain",
+  "ko": "백두산"
+ },
+ "jolbon": {
+  "en": "Cholbon",
+  "ko": "졸본성"
+ },
+ "anhak_palace": {
+  "en": "Anhak Palace",
+  "ko": "안학궁"
+ },
+ "geumgangsa": {
+  "ko": "금강사 (평양)"
+ },
+ "jeongneungsa": {
+  "ko": "정릉사"
+ },
+ "nakrang": {
+  "en": "Lelang Commandery",
+  "ko": "낙랑군"
+ },
+ "okjeo": {
+  "en": "Okjeo",
+  "ko": "옥저"
+ },
+ "dongye": {
+  "en": "Dongye",
+  "ko": "동예"
+ },
+ "surabol": {
+  "en": "Gyeongju",
+  "ko": "경주시"
+ },
+ "usan": {
+  "en": "Ulleungdo",
+  "ko": "울릉도"
+ },
+ "chisullyeong": {
+  "ko": "치술령"
+ },
+ "geumsansa": {
+  "en": "Geumsansa",
+  "ko": "금산사"
+ },
+ "radiance": {
+  "ko": "명활산성"
+ },
+ "maeso": {
+  "ko": "매소성"
+ },
+ "wirye": {
+  "en": "Pungnap Toseong",
+  "ko": "풍납토성"
+ },
+ "danghang": {
+  "ko": "당항성"
+ },
+ "daeya": {
+  "ko": "대야성"
+ },
+ "sabi": {
+  "en": "Buyeo County",
+  "ko": "사비성"
+ },
+ "iksan": {
+  "en": "Iksan",
+  "ko": "익산 왕궁리 유적"
+ },
+ "gudeurae": {
+  "ko": "구드래"
+ },
+ "virtuous_flowers": {
+  "en": "Nakhwaam",
+  "ko": "낙화암"
+ },
+ "hwangsan": {
+  "en": "Battle of Hwangsanbeol",
+  "ko": "황산벌 전투"
+ },
+ "ungjin": {
+  "en": "Gongju",
+  "ko": "공산성"
+ },
+ "juryu": {
+  "ko": "주류성"
+ },
+ "imjon": {
+  "ko": "임존성"
+ },
+ "gwansan": {
+  "ko": "관산성 전투"
+ },
+ "michuhol": {
+  "en": "Incheon",
+  "ko": "미추홀"
+ },
+ "geumgwan": {
+  "en": "Gimhae",
+  "ko": "금관가야"
+ },
+ "daegaya": {
+  "en": "Daegaya",
+  "ko": "대가야"
+ },
+ "ara": {
+  "en": "Ara Gaya",
+  "ko": "아라가야"
+ },
+ "seongsan": {
+  "en": "Seongju County",
+  "ko": "성산가야"
+ },
+ "sogaya": {
+  "en": "Sogaya",
+  "ko": "소가야"
+ },
+ "mugun": {
+  "en": "Jeju Island",
+  "ko": "탐라국"
+ },
+ "ilchulbong": {
+  "en": "Seongsan Ilchulbong",
+  "ko": "성산 일출봉"
+ },
+ "halla": {
+  "en": "Hallasan",
+  "ko": "한라산"
+ },
+ "samseonghyeol": {
+  "en": "Samseonghyeol",
+  "ko": "삼성혈"
+ },
+ "asadal": {
+  "en": "Asadal",
+  "ko": "아사달"
+ },
+ "western_wall": {
+  "en": "Cheolli Jangseong",
+  "ko": "천리장성"
+ },
+ "changan": {
+  "en": "Chang'an",
+  "ko": "장안"
+ },
+ "laizhou": {
+  "en": "Laizhou",
+  "ko": "내주"
+ },
+ "dengzhou": {
+  "en": "Penglai District",
+  "ko": "펑라이구"
+ },
+ "deokmul": {
+  "en": "Deokjeokdo",
+  "ko": "덕적도"
+ },
+ "geumdol": {
+  "ko": "금돌성"
+ },
+ "gyejoksan": {
+  "ko": "대전 계족산성"
+ },
+ "yuseong": {
+  "en": "Yuseong District",
+  "ko": "유성온천"
+ },
+ "tsukushi": {
+  "en": "Hakata-ku, Fukuoka",
+  "ko": "하카타"
+ },
+ "cheomseongdae": {
+  "en": "Cheomseongdae",
+  "ko": "경주 첨성대"
+ },
+ "alyoung_well": {
+  "ko": "나정 (경주)"
+ },
+ "deer_rock": {
+  "ko": "정사암"
+ },
+ "moon_palace": {
+  "en": "Wolseong",
+  "ko": "월성 (경주)"
+ },
+ "asuka": {
+  "en": "Asuka, Nara",
+  "ko": "아스카촌"
+ },
+ "tsushima": {
+  "en": "Tsushima Island",
+  "ko": "쓰시마섬"
+ },
+ "wolji": {
+  "en": "Donggung Palace and Wolji Pond",
+  "ko": "동궁과 월지"
+ },
+ "mannogun": {
+  "en": "Jincheon County",
+  "ko": "만노군"
+ },
+ "janggunchong": {
+  "en": "Tomb of the General",
+  "ko": "장군총"
+ },
+ "taewangneung": {
+  "en": "Taewangneung",
+  "ko": "태왕릉"
+ },
+ "dongmyeongneung": {
+  "en": "Tomb of King Tongmyong",
+  "ko": "동명왕릉"
+ },
+ "gangseodaemyo": {
+  "en": "Gangseo Three Tombs",
+  "ko": "강서대묘"
+ },
+ "cheonchugchong": {
+  "ko": "천추총"
+ },
+ "muyongchong": {
+  "en": "Tomb of the Dancers",
+  "ko": "무용총"
+ },
+ "gakjeochong": {
+  "ko": "각저총"
+ },
+ "anak3": {
+  "en": "Anak Tomb No. 3",
+  "ko": "안악 3호분"
+ },
+ "seokchon3": {
+  "ko": "서울 석촌동 고분군"
+ },
+ "oneung": {
+  "ko": "경주 오릉"
+ },
+ "michuneung": {
+  "ko": "경주 미추왕릉"
+ },
+ "noseori": {
+  "ko": "경주 노서동 고분군"
+ },
+ "muryeongneung": {
+  "en": "Tomb of King Muryeong",
+  "ko": "무령왕릉"
+ },
+ "neungsanri": {
+  "en": "Neungsan-ri Tombs",
+  "ko": "부여 능산리 고분군"
+ },
+ "ssangneung": {
+  "ko": "익산 쌍릉"
+ },
+ "bannam": {
+  "ko": "나주 반남 고분군"
+ },
+ "janggobong": {
+  "ko": "고흥 방산리 장고분"
+ },
+ "daereungwon": {
+  "en": "Daereungwon Tomb Complex",
+  "ko": "대릉원"
+ },
+ "muyeolneung": {
+  "en": "Tomb of King Muyeol",
+  "ko": "경주 무열왕릉"
+ },
+ "kimyushinmyo": {
+  "ko": "김유신 묘"
+ },
+ "seondeokneung": {
+  "ko": "경주 선덕여왕릉"
+ },
+ "daewangam": {
+  "en": "Daewangam",
+  "ko": "대왕암"
+ },
+ "jisandong": {
+  "en": "Gaya Tumuli",
+  "ko": "고령 지산동 고분군"
+ },
+ "malisan": {
+  "ko": "함안 말이산 고분군"
+ },
+ "daeseongdong": {
+  "ko": "김해 대성동 고분군"
+ },
+ "songhakdong": {
+  "ko": "고성 송학동 고분군"
+ },
+ "gyodong": {
+  "ko": "창녕 교동과 송현동 고분군"
+ },
+ "okjeon": {
+  "ko": "합천 옥전 고분군"
+ },
+ "suroneung": {
+  "en": "Kim Suro",
+  "ko": "김해 수로왕릉"
+ },
+ "heohwangokneung": {
+  "en": "Heo Hwang-ok",
+  "ko": "김해 수로왕비릉"
+ },
+ "ganghwadolmen": {
+  "en": "Ganghwa dolmen",
+  "ko": "강화 부근리 지석묘"
+ },
+ "gochangdolmen": {
+  "en": "Gochang, Hwasun and Ganghwa Dolmen Sites",
+  "ko": "고창 고인돌 유적"
+ },
+ "jinpyeongneung": {
+  "ko": "경주 진평왕릉"
+ },
+ "jindeokneung": {
+  "ko": "경주 진덕여왕릉"
+ },
+ "jinheungneung": {
+  "ko": "경주 진흥왕릉"
+ },
+ "jinjineung": {
+  "ko": "경주 진지왕릉"
+ },
+ "beopheungneung": {
+  "ko": "경주 법흥왕릉"
+ },
+ "kiminmunmyo": {
+  "ko": "김인문 묘"
+ },
+ "gyebaekmyo": {
+  "ko": "계백 장군 묘"
+ }
+}

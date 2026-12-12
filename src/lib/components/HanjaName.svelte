@@ -97,7 +97,7 @@
 
 	.gloss {
 		margin-top: 0.3rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--stele);
 		font-size: 0.95rem;
 		font-weight: 600;
 		color: var(--sumi);

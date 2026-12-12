@@ -31,7 +31,10 @@ describe('canon names', () => {
 	it('the mountain of the descent is only ever Mount Taebek', () => {
 		const found: string[] = [];
 		for (const file of files()) {
-			const text = readFileSync(file, 'utf8');
+			let text = readFileSync(file, 'utf8');
+			// place-ground.json links to other people's pages, whose titles and addresses name the mountain their own way;
+			// our captions and credits in the same file stay under the rule
+			if (file.endsWith('place-ground.json')) text = text.replace(/"(url|label)": "[^"\n]*"/g, '"$1": ""');
 			for (const { say, rx } of BANNED) {
 				for (const m of text.matchAll(rx)) {
 					const line = text.slice(0, m.index).split('\n').length;

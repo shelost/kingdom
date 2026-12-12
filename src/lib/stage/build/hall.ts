@@ -1,3 +1,4 @@
+import { riverWater, type RiverWater } from './riverWater';
 import * as THREE from 'three';
 import { at, box, flat, roof, Builder } from './kit';
 import { startSite, assemble } from './common';
@@ -19,7 +20,7 @@ import { CEL, VEIL_ORDER } from '../character/cel';
  */
 
 export type Nation = 'silla' | 'baekje' | 'goguryeo' | 'gaya' | 'buyeo' | 'hans' | 'samhan' | 'tang' | 'yamato' | 'joseon' | 'tamla' | 'abroad' | 'north' | 'myth';
-export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'blade' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor' | 'dock';
+export type MountKind = 'crown' | 'cap' | 'helm' | 'sword' | 'blade' | 'bow' | 'bell' | 'pole' | 'easel' | 'vessel' | 'hang' | 'rack' | 'mannequin' | 'floor' | 'dock' | 'ground';
 
 /** A hall's three shelves: a relic of the chronicle's wiki, one person's own item, or an object of its time. */
 export type Tier = 'relic' | 'item' | 'object';
@@ -156,6 +157,11 @@ export type HallSpec = {
 	 * the visitor stands) to bank `back`. A piece on a dock floats with its waterline (its own y 0) on the water.
 	 */
 	river?: { front: number; back: number };
+	/**
+	 * No building and no water: the pieces stand on an open lawn under the sky, each on its own ground
+	 * (mount 'ground'), the rows `pitch` apart. A hall of whole sites, as the tombs are.
+	 */
+	open?: boolean;
 	/** Width of a section when the hall stands on one open floor, metres. */
 	roomW?: number;
 	/** What stands outside the building, so it looks like what it holds: a garden, figures by the door, a great crown. */
@@ -348,18 +354,23 @@ const STAND: Record<MountKind, { w: number; d: number; h: number }> = {
 	mannequin: { w: 0.8, d: 0.8, h: 0.2 },
 	floor: { w: 0.9, d: 0.9, h: 0.16 },
 	/** A ship or a car on timber cradles: the least it takes; the dock grows to what stands on it (`dockSize`). */
-	dock: { w: 2, d: 2, h: 0.08 }
+	dock: { w: 2, d: 2, h: 0.08 },
+	/** A whole site on the open ground (a tomb with its precinct): no stand, it takes what its own ground takes. */
+	ground: { w: 1, d: 1, h: 0 }
 };
 
 /** A dock's footprint: the piece's own, with a walk round it. Every other stand keeps its table size. */
 function standSize(mount: MountKind, fit: THREE.Vector3): { w: number; d: number; h: number } {
 	const s = STAND[mount];
+	if (mount === 'ground') return { ...s, w: Math.max(s.w, fit.x), d: Math.max(s.d, fit.z) };
 	return mount === 'dock' ? { ...s, w: Math.max(s.w, fit.x + 1.4), d: Math.max(s.d, fit.z + 1.2) } : s;
 }
 
 const SLAB = 0.05;
 /** How high a dock's cradles hold a hull's bottom off the floor. */
 const DOCK_LIFT = 0.32;
+/** On a river, how far up the near bank the pieces that go on land stand, metres from the water's edge. */
+const BANK_IN = 9;
 /** On a river, how far the water lies below a row's floor: the jetty's deck stands this much above it. */
 const WATER_DROP = 0.3;
 /** The silk pad on a pedestal's top. */
@@ -390,6 +401,20 @@ type StandMats = {
 
 /** A nation's colour on dark ground: the black of all Samhan is drawn in grey. */
 const nationColor = (n: Nation) => (n === 'samhan' ? '#8a8a96' : NATIONS[n].silk);
+
+/** One piece of a hall as the stage's index lists it: its name, the row it stands in under the category sort, and its nation's colour. */
+export type HallEntry = { id: string; en: string; ko: string; row: { id: string; en: string; ko: string; at: number }; color: string };
+
+/** The hall's pieces by name and row, for the stage's index and search: no model is made. A new category is a new row here with no other change. */
+export function hallNames(cfg: HallSpec): HallEntry[] {
+	const order = Object.keys(cfg.categories);
+	return cfg.exhibits
+		.filter((ex) => !ex.figure)
+		.map((ex) => {
+			const c = cfg.categories[ex.category];
+			return { id: ex.id, en: ex.en, ko: ex.ko, row: { id: ex.category, en: c?.en ?? ex.category, ko: c?.ko ?? '', at: order.indexOf(ex.category) }, color: nationColor(ex.nation) };
+		});
+}
 
 /** Text that shrinks until it fits. */
 function fitText(g: CanvasRenderingContext2D, text: string, x: number, y: number, max: number, size: number, font: (px: number) => string): void {
@@ -893,6 +918,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 	// the building stands on a pale stone plaza in a lawn; its own floor covers the plaza inside
 	const river = cfg.river;
+	/** No building: the river, or the open lawn. */
+	const outdoor = !!river || !!cfg.open;
 	/** How far inside the river's banks a point is, metres (negative on land). */
 	const inRiver = (z: number) => (river ? Math.min(z - river.back, river.front - z) : -1);
 	const g = river
@@ -913,15 +940,16 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			}
 		: {
 				height: () => 0,
-				color: (x: number, z: number) => (Math.abs(x) < 10 && z > 6 && z < 42 ? '#d9d6cf' : (Math.floor(x / 3) + Math.floor(z / 3)) % 2 ? '#7c9a58' : '#78965a'),
+				color: (x: number, z: number) => (!cfg.open && Math.abs(x) < 10 && z > 6 && z < 42 ? '#d9d6cf' : (Math.floor(x / 3) + Math.floor(z / 3)) % 2 ? '#7c9a58' : '#78965a'),
 				cover: () => 0
 			};
 
+	// an open field of whole sites runs to the horizon: a wide, coarse lawn
 	const s = startSite(cfg.id, g, {
-		near: { minX: -44, maxX: 44, minZ: -90, maxZ: 40 },
-		cell: 2,
-		far: 160,
-		farCell: 8,
+		near: cfg.open ? { minX: -520, maxX: 520, minZ: -2400, maxZ: 260 } : { minX: -44, maxX: 44, minZ: -90, maxZ: 40 },
+		cell: cfg.open ? 10 : 2,
+		far: cfg.open ? 3600 : 160,
+		farCell: cfg.open ? 60 : 8,
 		center: [0, -3.4],
 		seed: 3
 	});
@@ -1069,7 +1097,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		unit.name = `exhibit-${ex.id}`;
 		// on a river a ship has no stand: its waterline sits on the water, which lies WATER_DROP under the row
 		const { group: standGroup, mountY } =
-			river && ex.mount === 'dock' ? { group: new THREE.Group(), mountY: -WATER_DROP } : buildStand(ex, { ...stand, silk: silkByNation[ex.nation], rim: ex.tie ? rimFor(ex.tie) : undefined }, sealOf(ex), swordLength, fit);
+			river && ex.mount === 'dock' ? { group: new THREE.Group(), mountY: -WATER_DROP } : ex.mount === 'ground' ? { group: new THREE.Group(), mountY: 0 } : buildStand(ex, { ...stand, silk: silkByNation[ex.nation], rim: ex.tie ? rimFor(ex.tie) : undefined }, sealOf(ex), swordLength, fit);
 		unit.add(standGroup);
 
 		// the piece hangs from a pivot at its own centre, so it can lift and turn in place
@@ -1090,8 +1118,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 		const { w, d } = standSize(ex.mount, fit);
 		const top = pBox.max.y + 0.04;
-		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top, Math.max(d, size.z) + 0.06), proxyMat);
-		proxy.position.y = top / 2;
+		// what rides high in the air is picked where it flies, not by the empty air under it
+		const bottom = (ex.seat ?? 0) > 3 ? Math.max(0, pBox.min.y - 0.1) : 0;
+		const proxy = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, size.x) + 0.06, top - bottom, Math.max(d, size.z) + 0.06), proxyMat);
+		proxy.position.y = (top + bottom) / 2;
 		proxy.userData.exhibit = ex.id;
 		unit.add(proxy);
 		// a mannequin beside its owner's things is there to be seen, not picked
@@ -1101,7 +1131,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 
 		group.add(unit);
 		const base = mountY + (ex.seat ?? 0);
-		const made: Unit = { ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: LIFT, gone: false, holder, piece, base, home0: home.clone(), size0: size.clone(), top0: top, proxy, sheath };
+		const made: Unit = { ex, group: unit, pivot, home, size, width: w, slot: new THREE.Vector3(), from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, delay: 0, lift: 0, spin: 0, rise: ex.mount === 'ground' ? 0 : LIFT, gone: false, holder, piece, base, home0: home.clone(), size0: size.clone(), top0: top, proxy, sheath };
 		units.push(made);
 		return made;
 	}
@@ -1407,7 +1437,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	}
 	const terraces = terraceB.build(s.p);
 	terraces.name = 'terraces';
-	terraces.visible = !river;
+	terraces.visible = !outdoor;
 	group.add(terraces);
 
 
@@ -1589,9 +1619,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			v.ko = row.ko;
 			const tall = row.units.some((u) => u.ex.mount === 'pole' || u.ex.mount === 'mannequin');
 			// stand a little above the pieces and look along the row, not down on the cloths
-			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, 15);
+			// on the open ground a row is a line of whole sites: stand back as far as it needs, and higher
+			const dist = THREE.MathUtils.clamp((widths[r] / 2 + 0.45) / 0.5, tall ? 5.2 : 3.2, cfg.open ? 1600 : 15);
 			const aimY = ROW_Y[r] + (tall ? 1.55 : 1.16);
-			v.pos = [0, aimY + dist * 0.17, ROW_Z[r] + dist * 0.985];
+			v.pos = [0, aimY + dist * (cfg.open ? 0.42 : 0.17), ROW_Z[r] + dist * (cfg.open ? 0.9 : 0.985)];
 			v.target = [0, aimY, ROW_Z[r]];
 		});
 	}
@@ -2273,31 +2304,50 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	const figuresOff = new Set<Unit>();
 	let disposed = false;
 
+	/**
+	 * On a river what goes on land does not stand on the water: a piece on the ground (a horse, a cart)
+	 * leaves its row for the near bank, where the visitor stands, all of them in one line along the
+	 * shore in their rows' order. Ships stay afloat in their rows, and what rides the air flies over them.
+	 */
+	function toBank(land: Unit[], slots: Map<Unit, THREE.Vector3>): void {
+		if (!river || !land.length) return;
+		const GAP = 4;
+		const total = land.reduce((sum, u) => sum + u.width, 0) + GAP * (land.length - 1);
+		let x = -total / 2;
+		const z = river.front + BANK_IN;
+		for (const u of land) {
+			const at = x + u.width / 2;
+			slots.set(u, new THREE.Vector3(at, g.height(at, z), z));
+			x += u.width + GAP;
+		}
+	}
+
 	function arrange(next: GallerySort, jump = false): void {
 		sort = next;
 		if (next === 'owner') askFigures();
-		const rows = rowsFor(next);
+		const all = rowsFor(next);
+		// on a river what goes on land leaves the rows for the bank, and a row left empty is no row
+		const land = river ? all.flatMap((row) => row.units).filter((u) => u.ex.mount === 'ground') : [];
+		const rows = land.length ? all.map((row) => ({ ...row, units: row.units.filter((u) => !land.includes(u)) })).filter((row) => row.units.length) : all;
 		const P = layout === 'museum' ? placeFloor(rows, next) : placeStairs(rows, next);
 		placed = P;
 		placedRows = rows;
-		let order = 0;
-		rows.forEach((row) => {
-			row.units.forEach((u) => {
-				u.slot.copy(P.slots.get(u)!);
-				if (jump) {
-					u.group.position.copy(u.slot);
-					u.from.copy(u.slot);
-					u.to.copy(u.slot);
-					u.t = 1;
-				} else glide(u, u.slot, order * 0.028);
-				order++;
-			});
+		toBank(land, P.slots);
+		const stood = [...rows.flatMap((row) => row.units), ...land];
+		stood.forEach((u, order) => {
+			u.slot.copy(P.slots.get(u)!);
+			if (jump) {
+				u.group.position.copy(u.slot);
+				u.from.copy(u.slot);
+				u.to.copy(u.slot);
+				u.t = 1;
+			} else glide(u, u.slot, order * 0.028);
 		});
 		laySections(P.sections);
 		layLines(P.lines ?? []);
 		const widths = P.widths;
 		// the rest sink under the floor where they stand, and come up again in their new places
-		const standing = new Set(rows.flatMap((row) => row.units));
+		const standing = new Set(stood);
 		for (const u of units) {
 			const gone = !standing.has(u);
 			if (gone && u === selected) {
@@ -2415,7 +2465,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	}
 	function laySections(sections: Section[]): void {
 		clear(partitions);
-		if (river) return;
+		if (outdoor) return;
 		const y = ROW_Y[0];
 		for (const [x, z, w, d, color] of sections) {
 			slab(partitions, sectionMat(color), x + w / 2, y + 0.004, z + d / 2, w, 0.012, d);
@@ -2434,7 +2484,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 	let wedMat: THREE.MeshStandardMaterial | null = null;
 	let houseMat: THREE.MeshStandardMaterial | null = null;
 	function layLines(lines: Line[]): void {
-		if (!lines.length || river) return;
+		if (!lines.length || outdoor) return;
 		wedMat ??= new THREE.MeshStandardMaterial({ color: '#b3202a', roughness: 0.35, metalness: 0.2 });
 		wedMat.userData.owned = true;
 		// a house's outline is pale stone-white, to read apart from the brass of descent and the red of marriage
@@ -2556,7 +2606,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				],
 				y
 			),
-			s.p.mats.water
+			(riverMat ??= riverWater(river.front, river.back)).material
 		);
 		water.receiveShadow = true;
 		water.raycast = () => {};
@@ -2582,6 +2632,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		room = null;
 	}
 	let jettyWood: THREE.MeshStandardMaterial | null = null;
+	/** The river's own water, Blender's ocean waves drifting on it (riverWater.ts). */
+	let riverMat: RiverWater | null = null;
 
 	/** Raise the building round the floor this layout needs. */
 	function raiseShell(f: Foot, wallH: number): void {
@@ -2592,6 +2644,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			roofGroup = null;
 		}
 		if (river) return layRiver(f);
+		if (cfg.open) {
+			room = null;
+			return;
+		}
 		const W = f.x1 - f.x0;
 		const D = f.z1 - f.z0;
 		const cx = (f.x0 + f.x1) / 2;
@@ -2669,7 +2725,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		const f = FEET[layout];
 		const D = f.z1 - f.z0;
 		const H = wallFor(layout);
-		if (layout === 'stairs' || river) {
+		if (layout === 'stairs' || outdoor) {
 			v.pos = [...STAIRS_BOARD.pos];
 			v.target = [...STAIRS_BOARD.target];
 			v.fov = STAIRS_BOARD.fov;
@@ -2772,7 +2828,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				selected = null;
 			}
 			layout = next;
-			terraces.visible = next === 'stairs' && !river;
+			terraces.visible = next === 'stairs' && !outdoor;
 			raiseShell(FEET[next], wallFor(next));
 			arrange(sort);
 		},
@@ -2884,10 +2940,10 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		views,
 		center: [(outer.x0 + outer.x1) / 2, (outer.z0 + outer.z1) / 2],
 		radius: Math.max(15, Math.hypot(outer.x1 - outer.x0, outer.z1 - outer.z0) / 2 + 6),
-		haze: river ? '#c3dcf0' : '#e0e6ea',
+		haze: outdoor ? '#c3dcf0' : '#e0e6ea',
 		// on a river the pieces stand under a clear blue sky: deep overhead, pale at the horizon, the air far-seeing
-		realm: river
-			? { top: '#3273cc', bottom: '#a9cdee', fog: '#c3dcf0', fogNear: 320, fogFar: 1600, sun: '#fff6e6', sunI: 2.1, hemi: '#dcebf7', ground: '#7d8f62', hemiI: 0.4, env: 1, exposure: 0.9, bloom: 0.08, light: 'day' }
+		realm: outdoor
+			? { top: '#3273cc', bottom: '#a9cdee', fog: '#c3dcf0', fogNear: cfg.open ? 900 : 320, fogFar: cfg.open ? 4200 : 1600, sun: '#fff6e6', sunI: 2.1, hemi: '#dcebf7', ground: '#7d8f62', hemiI: 0.4, env: 1, exposure: 0.9, bloom: 0.08, light: 'day' }
 			: {
 			// A clear, cool day over the museum's lawn; metals still mirror a lit studio room rather than this gradient
 			top: '#dbe6f0',
@@ -2928,6 +2984,7 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 		baseTick(t, dt);
 		// the site rises out of the ground when it opens; the roof comes up through the room, so it waits until the walls stand
 		if (roofGroup) roofGroup.visible = s.p.rise.uRise.value >= 1;
+		if (riverMat) riverMat.time.value = t;
 		if (river)
 			// the ships ride the river: a slow heave, a little roll
 			units.forEach((u, i) => {
@@ -2958,7 +3015,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 			}
 			moving = busy;
 		}
-		const veilWant = selected ? 1 : 0;
+		// on the open lawn a picked site is a place to go to, not a piece to set apart: nothing dims
+		const veilWant = selected && !cfg.open ? 1 : 0;
 		const veilMoving = veilK !== veilWant;
 		if (veilMoving) {
 			veilK += (veilWant - veilK) * Math.min(1, d * 3.4);
@@ -2988,7 +3046,8 @@ export function buildHall(cfg: HallSpec, _opts: BuildOptions): SiteBuild {
 				u.lift += (want - u.lift) * Math.min(1, d * 5);
 				if (Math.abs(want - u.lift) < 0.0015) u.lift = want;
 			}
-			if (u === selected) u.spin += d * (TAU / 14) * u.lift;
+			// a whole site on the ground is looked at where it lies: it does not turn
+			if (u === selected && u.ex.mount !== 'ground') u.spin += d * (TAU / 14) * u.lift;
 			else if (u.spin !== 0) {
 				const rest = Math.round(u.spin / TAU) * TAU;
 				u.spin += (rest - u.spin) * Math.min(1, d * 4.5);

@@ -1,0 +1,3679 @@
+{
+ "pyongyang": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Pyongyang",
+    "url": "https://en.wikipedia.org/wiki/Pyongyang"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 평양성",
+    "url": "https://ko.wikipedia.org/wiki/%ED%8F%89%EC%96%91%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Pyongyang",
+    "url": "https://commons.wikimedia.org/wiki/Category:Pyongyang"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q18808",
+    "url": "https://www.wikidata.org/wiki/Q18808"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q4873114",
+    "url": "https://www.wikidata.org/wiki/Q4873114"
+   }
+  ]
+ },
+ "yodong": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "liaoyang.gov.cn",
+    "url": "http://www.liaoyang.gov.cn/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Liaoyang",
+    "url": "https://en.wikipedia.org/wiki/Liaoyang"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 요동성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9A%94%EB%8F%99%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Liaoyang",
+    "url": "https://commons.wikimedia.org/wiki/Category:Liaoyang"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q75203",
+    "url": "https://www.wikidata.org/wiki/Q75203"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q15908921",
+    "url": "https://www.wikidata.org/wiki/Q15908921"
+   }
+  ]
+ },
+ "sinseong": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "fushun.gov.cn",
+    "url": "http://www.fushun.gov.cn/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Fushun",
+    "url": "https://en.wikipedia.org/wiki/Fushun"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 신성 (고구려)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%84%B1_(%EA%B3%A0%EA%B5%AC%EB%A0%A4)"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Fushun, Liaoning",
+    "url": "https://commons.wikimedia.org/wiki/Category:Fushun,_Liaoning"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q75026",
+    "url": "https://www.wikidata.org/wiki/Q75026"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q128199923",
+    "url": "https://www.wikidata.org/wiki/Q128199923"
+   }
+  ]
+ },
+ "bisa": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "dl.gov.cn",
+    "url": "https://dl.gov.cn"
+   },
+   {
+    "kind": "official",
+    "label": "dlhitech.gov.cn/yqgk/index.html",
+    "url": "https://www.dlhitech.gov.cn/yqgk/index.html"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Dalian",
+    "url": "https://en.wikipedia.org/wiki/Dalian"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 비사성",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B9%84%EC%82%AC%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Dalian",
+    "url": "https://commons.wikimedia.org/wiki/Category:Dalian"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q74881",
+    "url": "https://www.wikidata.org/wiki/Q74881"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12599428",
+    "url": "https://www.wikidata.org/wiki/Q12599428"
+   }
+  ]
+ },
+ "baegam": {
+  "photos": [
+   {
+    "src": "/places/baegam-1.webp",
+    "w": 800,
+    "h": 362,
+    "kind": "today",
+    "caption": "The north-facing walls of Yanzhoucheng, the fortress held to be Baegam.",
+    "credit": "Gabor-Shenyang",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:C-IMG_0224.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 백암성",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%95%94%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q8049009",
+    "url": "https://www.wikidata.org/wiki/Q8049009"
+   }
+  ]
+ },
+ "hwando": {
+  "photos": [
+   {
+    "src": "/places/hwando-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "The entrance of Hwando Mountain Fortress.",
+    "credit": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Hwando_Mountain_Fortress.jpg"
+   },
+   {
+    "src": "/places/hwando-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "ruin",
+    "caption": "The remains of Hwando.",
+    "credit": "Bart0278",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hwando_Mountain_Fortress_2.jpg"
+   },
+   {
+    "src": "/places/hwando-3.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Hwando today.",
+    "credit": "Sohan Dsouza",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hwando_Mountain_Fortress_Entrance.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Hwando",
+    "url": "https://en.wikipedia.org/wiki/Hwando"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 위나암성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9C%84%EB%82%98%EC%95%94%EC%84%B1"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1135-003"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Hwando Mountain Fortress",
+    "url": "https://commons.wikimedia.org/wiki/Category:Hwando_Mountain_Fortress"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q5371879",
+    "url": "https://www.wikidata.org/wiki/Q5371879"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Goguryeo annals (Dongcheon 20, 244: sacked by Wei)"
+   }
+  ]
+ },
+ "gungnae": {
+  "photos": [
+   {
+    "src": "/places/gungnae-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Gungnae Fortress today.",
+    "credit": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Koguryo_Remains_Park_1.jpg"
+   },
+   {
+    "src": "/places/gungnae-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Gungnae Fortress today.",
+    "credit": "DsouzaSohan",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Corner_of_Gungnae_Fortress_(GuoNei_Fortress).JPG"
+   },
+   {
+    "src": "/places/gungnae-3.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "ruin",
+    "caption": "The remains of Gungnae Fortress.",
+    "credit": "DsouzaSohan",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stretch_of_Gungnae_Fortress_Wall_(GuoNei_Fortress).JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gungnae",
+    "url": "https://en.wikipedia.org/wiki/Gungnae"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 국내성",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%82%B4%EC%84%B1"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1135-002"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gungnae Fortress",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gungnae_Fortress"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q711386",
+    "url": "https://www.wikidata.org/wiki/Q711386"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Goguryeo annals (Yuri 22; Dongcheon 20, 244: Hwando sacked by Wei)"
+   }
+  ]
+ },
+ "ansi": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Siege of Ansi",
+    "url": "https://en.wikipedia.org/wiki/Siege_of_Ansi"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 안시성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%8B%9C%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12605729",
+    "url": "https://www.wikidata.org/wiki/Q12605729"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q4770687",
+    "url": "https://www.wikidata.org/wiki/Q4770687"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Goguryeo annals (Bojang 4, 645): the siege of Ansi"
+   },
+   {
+    "kind": "text",
+    "label": "Old Book of Tang (舊唐書), Goguryeo"
+   }
+  ]
+ },
+ "liao": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Liao River",
+    "url": "https://en.wikipedia.org/wiki/Liao_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 랴오허",
+    "url": "https://ko.wikipedia.org/wiki/%EB%9E%B4%EC%98%A4%ED%97%88"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Liao River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Liao_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q559661",
+    "url": "https://www.wikidata.org/wiki/Q559661"
+   }
+  ]
+ },
+ "amnok": {
+  "photos": [
+   {
+    "src": "/places/amnok-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Amnok today.",
+    "credit": "Ffggss",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%95%95%EB%A1%9D%EA%B0%95.jpg"
+   },
+   {
+    "src": "/places/amnok-2.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Amnok today.",
+    "credit": "xue siyang (df45086)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%B7%A1%E9%81%93%E5%B7%A5%E5%87%BA%E5%93%81_photo_by_Xundaogong_-_panoramio_(106).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Yalu River",
+    "url": "https://en.wikipedia.org/wiki/Yalu_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 압록강",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%95%EB%A1%9D%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Yalu River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Yalu_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q55498",
+    "url": "https://www.wikidata.org/wiki/Q55498"
+   }
+  ]
+ },
+ "duman": {
+  "photos": [
+   {
+    "src": "/places/duman-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "The Tumen River near Songhak-ri.",
+    "credit": "冥想",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tumen_River_near_Songhak-ri.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tumen River",
+    "url": "https://en.wikipedia.org/wiki/Tumen_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 두만강",
+    "url": "https://ko.wikipedia.org/wiki/%EB%91%90%EB%A7%8C%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tumen River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tumen_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q55499",
+    "url": "https://www.wikidata.org/wiki/Q55499"
+   }
+  ]
+ },
+ "amur": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Amur",
+    "url": "https://en.wikipedia.org/wiki/Amur"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 아무르강",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%AC%B4%EB%A5%B4%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Amur River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Amur_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q6862",
+    "url": "https://www.wikidata.org/wiki/Q6862"
+   }
+  ]
+ },
+ "daedong": {
+  "photos": [
+   {
+    "src": "/places/daedong-1.webp",
+    "w": 800,
+    "h": 558,
+    "kind": "today",
+    "caption": "Paesu today.",
+    "credit": "Nicor",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Taedong_Bridge_01.jpg"
+   },
+   {
+    "src": "/places/daedong-2.webp",
+    "w": 800,
+    "h": 598,
+    "kind": "aerial",
+    "caption": "Paesu from above.",
+    "credit": "NASA",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Namp%27o_125.39169E_38.73185N.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Taedong River",
+    "url": "https://en.wikipedia.org/wiki/Taedong_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 대동강",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EB%8F%99%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Taedong River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Taedong_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q330618",
+    "url": "https://www.wikidata.org/wiki/Q330618"
+   }
+  ]
+ },
+ "imjin": {
+  "photos": [
+   {
+    "src": "/places/imjin-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "The Imjin River at Freedom Bridge, near the border.",
+    "credit": "Andrew Currie",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Imjin_River-01.jpg"
+   },
+   {
+    "src": "/places/imjin-2.webp",
+    "w": 800,
+    "h": 279,
+    "kind": "today",
+    "caption": "Imjin today.",
+    "credit": "G43",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Imjingang_20080810.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Imjin River",
+    "url": "https://en.wikipedia.org/wiki/Imjin_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 임진강",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%A7%84%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Imjin River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Imjin_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q495534",
+    "url": "https://www.wikidata.org/wiki/Q495534"
+   }
+  ]
+ },
+ "han": {
+  "photos": [
+   {
+    "src": "/places/han-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Hangaram today.",
+    "credit": "d'n'c",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seoul-Han.River.at.night-01.jpg"
+   },
+   {
+    "src": "/places/han-2.webp",
+    "w": 800,
+    "h": 568,
+    "kind": "today",
+    "caption": "Hangaram today.",
+    "credit": "YaMaDa",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Floods_in_Han_river_20220810_(2).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Han River (Korea)",
+    "url": "https://en.wikipedia.org/wiki/Han_River_(Korea)"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 한강",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Han River (Korea)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Han_River_(Korea)"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q55500",
+    "url": "https://www.wikidata.org/wiki/Q55500"
+   }
+  ]
+ },
+ "salsu": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Chongchon River",
+    "url": "https://en.wikipedia.org/wiki/Chongchon_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 청천강",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B2%AD%EC%B2%9C%EA%B0%95"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q499266",
+    "url": "https://www.wikidata.org/wiki/Q499266"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Goguryeo annals (Yeongyang 23, 612) and the biography of Ulchi Mundeok"
+   },
+   {
+    "kind": "text",
+    "label": "History of the Sui (隋書), on the 612 campaign"
+   }
+  ]
+ },
+ "nakdong": {
+  "photos": [
+   {
+    "src": "/places/nakdong-1.webp",
+    "w": 800,
+    "h": 531,
+    "kind": "today",
+    "caption": "Nakdong today.",
+    "credit": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Andong_Bridge.jpg"
+   },
+   {
+    "src": "/places/nakdong-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Nakdong today.",
+    "credit": "Julie",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Andong-Nakdong_River-03.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Nakdong River",
+    "url": "https://en.wikipedia.org/wiki/Nakdong_River"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 낙동강",
+    "url": "https://ko.wikipedia.org/wiki/%EB%82%99%EB%8F%99%EA%B0%95"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Nakdong River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Nakdong_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q55501",
+    "url": "https://www.wikidata.org/wiki/Q55501"
+   }
+  ]
+ },
+ "baekgang": {
+  "photos": [
+   {
+    "src": "/places/baekgang-1.webp",
+    "w": 800,
+    "h": 535,
+    "kind": "today",
+    "caption": "White River today.",
+    "credit": "Yoo Chung",
+    "license": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Daecheong_Dam.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Geum River",
+    "url": "https://en.wikipedia.org/wiki/Geum_River"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Geum River",
+    "url": "https://commons.wikimedia.org/wiki/Category:Geum_River"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q489139",
+    "url": "https://www.wikidata.org/wiki/Q489139"
+   }
+  ]
+ },
+ "paektu": {
+  "photos": [
+   {
+    "src": "/places/paektu-1.webp",
+    "w": 779,
+    "h": 563,
+    "kind": "today",
+    "caption": "The crater lake of Mt. Taebek (Heaven Lake), on the China–Korea border.",
+    "credit": "Bdpmax",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baitou_Mountain_Tianchi.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Mount Paektu",
+    "url": "https://en.wikipedia.org/wiki/Mount_Paektu"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 백두산",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%91%90%EC%82%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Mount Changbai / Paektu",
+    "url": "https://commons.wikimedia.org/wiki/Category:Mount_Changbai_/_Paektu"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q107635",
+    "url": "https://www.wikidata.org/wiki/Q107635"
+   }
+  ]
+ },
+ "jolbon": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Cholbon",
+    "url": "https://en.wikipedia.org/wiki/Cholbon"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 졸본",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A1%B8%EB%B3%B8"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q715385",
+    "url": "https://www.wikidata.org/wiki/Q715385"
+   }
+  ]
+ },
+ "anhak_palace": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Anhakkung",
+    "url": "https://en.wikipedia.org/wiki/Anhakkung"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 안학궁",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%88%ED%95%99%EA%B6%81"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q3361202",
+    "url": "https://www.wikidata.org/wiki/Q3361202"
+   },
+   {
+    "kind": "text",
+    "label": "North Korean excavation reports on the Anhak palace site (1950s–70s). That it is the palace of Jangsu's move to Pyongyang in 427 is a reading, not a proof"
+   }
+  ]
+ },
+ "jeongneungsa": {
+  "photos": [
+   {
+    "src": "/places/jeongneungsa-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "reconstruction",
+    "caption": "Jeongneung Temple near the Tomb of King Dongmyeong, Pyongyang: a rebuilt temple on the old Goguryeo site.",
+    "credit": "David Clayton Ellsworth",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chongrung_Buddhist_temple_near_the_King_Tongmyong%27s_Mausoleum_-_01.jpg"
+   },
+   {
+    "src": "/places/jeongneungsa-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "reconstruction",
+    "caption": "Jeongneung Temple near the Tomb of King Dongmyeong, Pyongyang: the rebuilt eight-sided pagoda and halls.",
+    "credit": "Sgnpkd",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chongrung_Temple.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 정릉사",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%A6%89%EC%82%AC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Chongrungsa",
+    "url": "https://commons.wikimedia.org/wiki/Category:Chongrungsa"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q61092905",
+    "url": "https://www.wikidata.org/wiki/Q61092905"
+   }
+  ]
+ },
+ "nakrang": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Lelang Commandery",
+    "url": "https://en.wikipedia.org/wiki/Lelang_Commandery"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 낙랑군",
+    "url": "https://ko.wikipedia.org/wiki/%EB%82%99%EB%9E%91%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Lelang Commandery",
+    "url": "https://commons.wikimedia.org/wiki/Category:Lelang_Commandery"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q701376",
+    "url": "https://www.wikidata.org/wiki/Q701376"
+   }
+  ]
+ },
+ "okjeo": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Okjeo",
+    "url": "https://en.wikipedia.org/wiki/Okjeo"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 옥저",
+    "url": "https://ko.wikipedia.org/wiki/%EC%98%A5%EC%A0%80"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q713393",
+    "url": "https://www.wikidata.org/wiki/Q713393"
+   }
+  ]
+ },
+ "dongye": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Dongye",
+    "url": "https://en.wikipedia.org/wiki/Dongye"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 동예",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%98%88"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q105946539",
+    "url": "https://www.wikidata.org/wiki/Q105946539"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q713397",
+    "url": "https://www.wikidata.org/wiki/Q713397"
+   }
+  ]
+ },
+ "surabol": {
+  "photos": [
+   {
+    "src": "/places/surabol-1.webp",
+    "w": 800,
+    "h": 426,
+    "kind": "today",
+    "caption": "The tomb of King Naemul, one of the great mounds of Gyeongju, once Surabol.",
+    "credit": "JeongAhn",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:RoyalTombKingNaemul061224.jpg"
+   },
+   {
+    "src": "/places/surabol-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "replica",
+    "caption": "A replica of Surabol.",
+    "credit": "ChunjaeGirl (a flickr user)",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Gyeongju.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "gyeongju.go.kr/eng/main/index.asp",
+    "url": "http://www.gyeongju.go.kr/eng/main/index.asp"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gyeongju",
+    "url": "https://en.wikipedia.org/wiki/Gyeongju"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주시",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC%EC%8B%9C"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gyeongju",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gyeongju"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q42097",
+    "url": "https://www.wikidata.org/wiki/Q42097"
+   }
+  ]
+ },
+ "usan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Ulleungdo",
+    "url": "https://en.wikipedia.org/wiki/Ulleungdo"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 울릉도",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EB%A6%89%EB%8F%84"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Ulleung Island",
+    "url": "https://commons.wikimedia.org/wiki/Category:Ulleung_Island"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q41172",
+    "url": "https://www.wikidata.org/wiki/Q41172"
+   }
+  ]
+ },
+ "chisullyeong": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 치술령",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B9%98%EC%88%A0%EB%A0%B9"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q28699145",
+    "url": "https://www.wikidata.org/wiki/Q28699145"
+   }
+  ]
+ },
+ "geumsansa": {
+  "photos": [
+   {
+    "src": "/places/geumsansa-1.webp",
+    "w": 800,
+    "h": 274,
+    "kind": "today",
+    "caption": "Golden Mountain Temple today.",
+    "credit": "Steve46814",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Gimje-Geumsansa_Temple_Grounds_4160%261%262-07.jpg"
+   },
+   {
+    "src": "/places/geumsansa-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "reconstruction",
+    "caption": "Golden Mountain Temple: a modern reconstruction.",
+    "credit": "Steve46814",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Gimje-Geumsansa_Daejangjeon_4124-07.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Geumsansa",
+    "url": "https://en.wikipedia.org/wiki/Geumsansa"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 금산사",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%82%B0%EC%82%AC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Geumsansa",
+    "url": "https://commons.wikimedia.org/wiki/Category:Geumsansa"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q489528",
+    "url": "https://www.wikidata.org/wiki/Q489528"
+   }
+  ]
+ },
+ "radiance": {
+  "photos": [
+   {
+    "src": "/places/radiance-1.webp",
+    "w": 750,
+    "h": 486,
+    "kind": "today",
+    "caption": "Wall of Myeonghwal Fortress, Gyeongju.",
+    "credit": "문화재청 (공공누리 제1유형)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%A3%BC_%EB%AA%85%ED%99%9C%EC%84%B1.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 명활성",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EB%AA%85%ED%99%9C%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Myeonghwalseong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Myeonghwalseong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16092219",
+    "url": "https://www.wikidata.org/wiki/Q16092219"
+   }
+  ]
+ },
+ "maeso": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 매소성",
+    "url": "https://ko.wikipedia.org/wiki/%EB%A7%A4%EC%86%8C%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12594926",
+    "url": "https://www.wikidata.org/wiki/Q12594926"
+   }
+  ]
+ },
+ "wirye": {
+  "photos": [
+   {
+    "src": "/places/wirye-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Pungnap Toseong, Seoul: the earthen wall of the fortress held to be Wirye, Baekje’s first capital.",
+    "credit": "Hahyejin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%ED%92%8D%EB%82%A9%ED%86%A0%EC%84%B1.jpg"
+   },
+   {
+    "src": "/places/wirye-2.webp",
+    "w": 800,
+    "h": 537,
+    "kind": "today",
+    "caption": "Pungnap Toseong, Seoul: the surviving earthen rampart, with the modern city behind.",
+    "credit": "Asfreeas",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pungnap_Toseong_winter.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): P'ungnapt'osŏng",
+    "url": "https://en.wikipedia.org/wiki/P%27ungnapt%27os%C5%8Fng"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 풍납토성",
+    "url": "https://ko.wikipedia.org/wiki/%ED%92%8D%EB%82%A9%ED%86%A0%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Seoul Pungnap-dong Toseong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Seoul_Pungnap-dong_Toseong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q11282530",
+    "url": "https://www.wikidata.org/wiki/Q11282530"
+   }
+  ]
+ },
+ "danghang": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 화성 당성",
+    "url": "https://ko.wikipedia.org/wiki/%ED%99%94%EC%84%B1_%EB%8B%B9%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16096194",
+    "url": "https://www.wikidata.org/wiki/Q16096194"
+   }
+  ]
+ },
+ "daeya": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 합천 대야성",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%A9%EC%B2%9C_%EB%8C%80%EC%95%BC%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20445624",
+    "url": "https://www.wikidata.org/wiki/Q20445624"
+   }
+  ]
+ },
+ "sabi": {
+  "photos": [
+   {
+    "src": "/places/sabi-1.webp",
+    "w": 800,
+    "h": 534,
+    "kind": "replica",
+    "caption": "Baekje Cultural Land, Buyeo: a modern replica of Sabi-era palace buildings.",
+    "credit": "travel oriented from Seoul, South Korea",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baekje_Cultural_Land_007_(9706835400).jpg"
+   },
+   {
+    "src": "/places/sabi-2.webp",
+    "w": 800,
+    "h": 534,
+    "kind": "replica",
+    "caption": "Baekje Cultural Land, Buyeo: a modern replica of Sabi-era buildings and a five-storey pagoda.",
+    "credit": "travel oriented from Seoul, South Korea",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baekje_Cultural_Land_009_(9703599649).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "buyeo.go.kr/new_buyeo/datas/sall.htm",
+    "url": "http://www.buyeo.go.kr/new_buyeo/datas/sall.htm"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Buyeo County",
+    "url": "https://en.wikipedia.org/wiki/Buyeo_County"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 부여 부소산성",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%97%AC_%EB%B6%80%EC%86%8C%EC%82%B0%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Buyeo",
+    "url": "https://commons.wikimedia.org/wiki/Category:Buyeo"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q50247",
+    "url": "https://www.wikidata.org/wiki/Q50247"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Busosanseong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Busosanseong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12598898",
+    "url": "https://www.wikidata.org/wiki/Q12598898"
+   }
+  ]
+ },
+ "iksan": {
+  "photos": [
+   {
+    "src": "/places/iksan-1.webp",
+    "w": 800,
+    "h": 457,
+    "kind": "reconstruction",
+    "caption": "Mireuksa site, Iksan: the replica east stone pagoda, built in the 1990s.",
+    "credit": "Republic of Korea from Seoul, Republic of Korea",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Iksan_City_76_(17043094408).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "iksan.go.kr",
+    "url": "http://www.iksan.go.kr"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Iksan",
+    "url": "https://en.wikipedia.org/wiki/Iksan"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 익산 왕궁리 유적",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B5%EC%82%B0_%EC%99%95%EA%B6%81%EB%A6%AC_%EC%9C%A0%EC%A0%81"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Iksan",
+    "url": "https://commons.wikimedia.org/wiki/Category:Iksan"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q42137",
+    "url": "https://www.wikidata.org/wiki/Q42137"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1477-007"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Archaeological Site in Wanggung-ri",
+    "url": "https://commons.wikimedia.org/wiki/Category:Archaeological_Site_in_Wanggung-ri"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q18142167",
+    "url": "https://www.wikidata.org/wiki/Q18142167"
+   }
+  ]
+ },
+ "gudeurae": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 구드래",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EB%93%9C%EB%9E%98"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16092334",
+    "url": "https://www.wikidata.org/wiki/Q16092334"
+   }
+  ]
+ },
+ "virtuous_flowers": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 낙화암",
+    "url": "https://ko.wikipedia.org/wiki/%EB%82%99%ED%99%94%EC%95%94"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Nakhwaam Rock",
+    "url": "https://commons.wikimedia.org/wiki/Category:Nakhwaam_Rock"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12589721",
+    "url": "https://www.wikidata.org/wiki/Q12589721"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Baekje annals: the fall of Sabi, 660. The tale of three thousand court ladies is later tradition, not the record"
+   }
+  ]
+ },
+ "hwangsan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Battle of Hwangsanbeol",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Hwangsanbeol"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 황산벌 전투",
+    "url": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%82%B0%EB%B2%8C_%EC%A0%84%ED%88%AC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q1036636",
+    "url": "https://www.wikidata.org/wiki/Q1036636"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Baekje annals (Uija 20, 660) and the biography of Gyebaek"
+   }
+  ]
+ },
+ "ungjin": {
+  "photos": [
+   {
+    "src": "/places/ungjin-1.webp",
+    "w": 800,
+    "h": 451,
+    "kind": "today",
+    "caption": "The wall of Gongsanseong, the Ungjin fortress, at Gongju.",
+    "credit": "Ashy Minivet",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Geumseoru_Gate_Pavilion_of_Gongsanseong_Fortress_(2).jpg"
+   },
+   {
+    "src": "/places/ungjin-2.webp",
+    "w": 800,
+    "h": 986,
+    "kind": "ruin",
+    "caption": "The remains of Bear Fortress.",
+    "credit": "Kyle Magnuson from Los Angeles, United States",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baekje_Historic_Areas_Seonganmaeul.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "gongju.go.kr/english/index.html",
+    "url": "http://www.gongju.go.kr/english/index.html"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gongju",
+    "url": "https://en.wikipedia.org/wiki/Gongju"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 공주 공산성",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B3%B5%EC%A3%BC_%EA%B3%B5%EC%82%B0%EC%84%B1"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gongju",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gongju"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q42062",
+    "url": "https://www.wikidata.org/wiki/Q42062"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1477-001"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gongsanseong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gongsanseong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12584692",
+    "url": "https://www.wikidata.org/wiki/Q12584692"
+   }
+  ]
+ },
+ "juryu": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 주류성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EB%A5%98%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q11416926",
+    "url": "https://www.wikidata.org/wiki/Q11416926"
+   }
+  ]
+ },
+ "imjon": {
+  "photos": [
+   {
+    "src": "/places/imjon-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "The southern wall of Imjon Fortress.",
+    "credit": "올리브 가지",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Imjonseong_Fortress_1.jpg"
+   },
+   {
+    "src": "/places/imjon-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Imjon Fortress today.",
+    "credit": "올리브 가지",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Imjonseong_Fortress_2.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 예산 임존성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%98%88%EC%82%B0_%EC%9E%84%EC%A1%B4%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16094443",
+    "url": "https://www.wikidata.org/wiki/Q16094443"
+   }
+  ]
+ },
+ "gwansan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 관산성 전투",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B4%80%EC%82%B0%EC%84%B1_%EC%A0%84%ED%88%AC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12584915",
+    "url": "https://www.wikidata.org/wiki/Q12584915"
+   }
+  ]
+ },
+ "michuhol": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "incheon.go.kr",
+    "url": "https://www.incheon.go.kr/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Incheon",
+    "url": "https://en.wikipedia.org/wiki/Incheon"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 미추홀",
+    "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%B6%94%ED%99%80"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Incheon",
+    "url": "https://commons.wikimedia.org/wiki/Category:Incheon"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20934",
+    "url": "https://www.wikidata.org/wiki/Q20934"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16171566",
+    "url": "https://www.wikidata.org/wiki/Q16171566"
+   }
+  ]
+ },
+ "geumgwan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "gimhae.go.kr/main.web",
+    "url": "https://www.gimhae.go.kr/main.web"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gimhae",
+    "url": "https://en.wikipedia.org/wiki/Gimhae"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 금관가야",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EA%B4%80%EA%B0%80%EC%95%BC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gimhae",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gimhae"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q42082",
+    "url": "https://www.wikidata.org/wiki/Q42082"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q715210",
+    "url": "https://www.wikidata.org/wiki/Q715210"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Yusa (三國遺事), 'Record of the Garak Kingdom' (Garakguk-gi)"
+   }
+  ]
+ },
+ "daegaya": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Daegaya",
+    "url": "https://en.wikipedia.org/wiki/Daegaya"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 대가야",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EA%B0%80%EC%95%BC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q1157054",
+    "url": "https://www.wikidata.org/wiki/Q1157054"
+   }
+  ]
+ },
+ "ara": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Ara Gaya",
+    "url": "https://en.wikipedia.org/wiki/Ara_Gaya"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 아라가야",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%9D%BC%EA%B0%80%EC%95%BC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q909650",
+    "url": "https://www.wikidata.org/wiki/Q909650"
+   }
+  ]
+ },
+ "seongsan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "seongju.go.kr/english/index.jsp",
+    "url": "http://www.seongju.go.kr/english/index.jsp"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Seongju County",
+    "url": "https://en.wikipedia.org/wiki/Seongju_County"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 성산가야",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%82%B0%EA%B0%80%EC%95%BC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Seongju",
+    "url": "https://commons.wikimedia.org/wiki/Category:Seongju"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q50250",
+    "url": "https://www.wikidata.org/wiki/Q50250"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q4428846",
+    "url": "https://www.wikidata.org/wiki/Q4428846"
+   }
+  ]
+ },
+ "sogaya": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 소가야",
+    "url": "https://ko.wikipedia.org/wiki/%EC%86%8C%EA%B0%80%EC%95%BC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q4426901",
+    "url": "https://www.wikidata.org/wiki/Q4426901"
+   }
+  ]
+ },
+ "mugun": {
+  "photos": [
+   {
+    "src": "/places/mugun-1.webp",
+    "w": 800,
+    "h": 365,
+    "kind": "today",
+    "caption": "Mugun today.",
+    "credit": "강동희",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Geomunoreum.jpg"
+   },
+   {
+    "src": "/places/mugun-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Mugun today.",
+    "credit": "Jeong seolah",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju_island.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Jeju Island",
+    "url": "https://en.wikipedia.org/wiki/Jeju_Island"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 탐라",
+    "url": "https://ko.wikipedia.org/wiki/%ED%83%90%EB%9D%BC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Jeju Island",
+    "url": "https://commons.wikimedia.org/wiki/Category:Jeju_Island"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q29151",
+    "url": "https://www.wikidata.org/wiki/Q29151"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q28057",
+    "url": "https://www.wikidata.org/wiki/Q28057"
+   }
+  ]
+ },
+ "ilchulbong": {
+  "photos": [
+   {
+    "src": "/places/ilchulbong-1.webp",
+    "w": 800,
+    "h": 521,
+    "kind": "today",
+    "caption": "Seongsan Ilchulbong from the air.",
+    "credit": "Korea.net / Korean Culture and Information Service",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg"
+   },
+   {
+    "src": "/places/ilchulbong-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Sunrise Peak today.",
+    "credit": "Korea Heritage Service",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89_%EC%B2%9C%EC%97%B0%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD_2019%EB%85%84_%EC%B4%AC%EC%98%81(%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4).jpg"
+   },
+   {
+    "src": "/places/ilchulbong-3.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Sunrise Peak today.",
+    "credit": "Justin De La Ornellas from China Town, Hawaii",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seongsan_Jeju_Island_%EC%A0%9C%EC%A3%BC%EB%8F%84.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Seongsan Ilchulbong",
+    "url": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 성산일출봉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1264bis-007"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Seongsan Ilchulbong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Seongsan_Ilchulbong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q122225",
+    "url": "https://www.wikidata.org/wiki/Q122225"
+   }
+  ]
+ },
+ "halla": {
+  "photos": [
+   {
+    "src": "/places/halla-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Mount Halla today.",
+    "credit": "Wikimedia Commons contributor",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Hallasan_2.jpg"
+   },
+   {
+    "src": "/places/halla-2.webp",
+    "w": 800,
+    "h": 535,
+    "kind": "today",
+    "caption": "Mount Halla today.",
+    "credit": "Korea.net / Korean Culture and Information Service",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:KOCIS_Halla_Mountain_in_Jeju-do_(6387785543).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Hallasan",
+    "url": "https://en.wikipedia.org/wiki/Hallasan"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 한라산",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%9D%BC%EC%82%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Hallasan",
+    "url": "https://commons.wikimedia.org/wiki/Category:Hallasan"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q494645",
+    "url": "https://www.wikidata.org/wiki/Q494645"
+   }
+  ]
+ },
+ "samseonghyeol": {
+  "photos": [
+   {
+    "src": "/places/samseonghyeol-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Samseonghyeol, the three holes from which Tamla’s founders rose (LEGEND).",
+    "credit": "Ryuch",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Three_sacred_holes_in_Jeju.JPG"
+   },
+   {
+    "src": "/places/samseonghyeol-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Three Princes’ Well today.",
+    "credit": "Abasaa",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Samseonghyeol_02.JPG"
+   },
+   {
+    "src": "/places/samseonghyeol-3.webp",
+    "w": 800,
+    "h": 536,
+    "kind": "today",
+    "caption": "Three Princes’ Well today.",
+    "credit": "ja:User2:Gutoku2",
+    "license": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Samseonghyeol-a.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "samsunghyeol.or.kr",
+    "url": "http://www.samsunghyeol.or.kr"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Samseonghyeol",
+    "url": "https://en.wikipedia.org/wiki/Samseonghyeol"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 삼성혈",
+    "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1%ED%98%88"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Samseonghyeol",
+    "url": "https://commons.wikimedia.org/wiki/Category:Samseonghyeol"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q7410332",
+    "url": "https://www.wikidata.org/wiki/Q7410332"
+   },
+   {
+    "kind": "text",
+    "label": "Goryeosa (高麗史), Treatise on Geography: Tamna (LEGEND: the three founders rising from the holes)"
+   }
+  ]
+ },
+ "asadal": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Asadal",
+    "url": "https://en.wikipedia.org/wiki/Asadal"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 아사달",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%82%AC%EB%8B%AC"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q704133",
+    "url": "https://www.wikidata.org/wiki/Q704133"
+   }
+  ]
+ },
+ "western_wall": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Ch'ŏlli changsŏng",
+    "url": "https://en.wikipedia.org/wiki/Ch%27%C5%8Flli_changs%C5%8Fng"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 천리장성",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EB%A6%AC%EC%9E%A5%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q4518466",
+    "url": "https://www.wikidata.org/wiki/Q4518466"
+   }
+  ]
+ },
+ "changan": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Chang'an",
+    "url": "https://en.wikipedia.org/wiki/Chang%27an"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 장안",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%95%88"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: History of Xi'an",
+    "url": "https://commons.wikimedia.org/wiki/Category:History_of_Xi'an"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q6501000",
+    "url": "https://www.wikidata.org/wiki/Q6501000"
+   }
+  ]
+ },
+ "laizhou": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "laizhou.gov.cn",
+    "url": "http://www.laizhou.gov.cn"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Laizhou",
+    "url": "https://en.wikipedia.org/wiki/Laizhou"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 내주",
+    "url": "https://ko.wikipedia.org/wiki/%EB%82%B4%EC%A3%BC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Laizhou",
+    "url": "https://commons.wikimedia.org/wiki/Category:Laizhou"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q666700",
+    "url": "https://www.wikidata.org/wiki/Q666700"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q11099934",
+    "url": "https://www.wikidata.org/wiki/Q11099934"
+   }
+  ]
+ },
+ "dengzhou": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "penglai.gov.cn",
+    "url": "http://www.penglai.gov.cn/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Penglai, Yantai",
+    "url": "https://en.wikipedia.org/wiki/Penglai,_Yantai"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 펑라이구",
+    "url": "https://ko.wikipedia.org/wiki/%ED%8E%91%EB%9D%BC%EC%9D%B4%EA%B5%AC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Penglai",
+    "url": "https://commons.wikimedia.org/wiki/Category:Penglai"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q1357774",
+    "url": "https://www.wikidata.org/wiki/Q1357774"
+   }
+  ]
+ },
+ "deokmul": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Deokjeokdo",
+    "url": "https://en.wikipedia.org/wiki/Deokjeokdo"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 덕적도",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8D%95%EC%A0%81%EB%8F%84"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Deokjeok Island",
+    "url": "https://commons.wikimedia.org/wiki/Category:Deokjeok_Island"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q486992",
+    "url": "https://www.wikidata.org/wiki/Q486992"
+   }
+  ]
+ },
+ "geumdol": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 금돌성",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EB%8F%8C%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q18604894",
+    "url": "https://www.wikidata.org/wiki/Q18604894"
+   }
+  ]
+ },
+ "gyejoksan": {
+  "photos": [
+   {
+    "src": "/places/gyejoksan-1.webp",
+    "w": 800,
+    "h": 535,
+    "kind": "today",
+    "caption": "Gyejoksanseong, Daejeon: the stone wall of the Baekje fortress.",
+    "credit": "Yoo Chung",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gyejoksan_Fortress.jpg"
+   },
+   {
+    "src": "/places/gyejoksan-2.webp",
+    "w": 800,
+    "h": 450,
+    "kind": "today",
+    "caption": "Gyejoksanseong, Daejeon: a gate gap in the rebuilt stone wall.",
+    "credit": "Ryuch",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Main_gate_of_Gyejok_mountain_fortress.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 대전 계족산성",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%A0%84_%EA%B3%84%EC%A1%B1%EC%82%B0%EC%84%B1"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12584031",
+    "url": "https://www.wikidata.org/wiki/Q12584031"
+   }
+  ]
+ },
+ "yuseong": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "yuseong.go.kr",
+    "url": "http://www.yuseong.go.kr/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Yuseong District",
+    "url": "https://en.wikipedia.org/wiki/Yuseong_District"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 유성온천",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%84%B1%EC%98%A8%EC%B2%9C"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Yuseong-gu, Daejeon",
+    "url": "https://commons.wikimedia.org/wiki/Category:Yuseong-gu,_Daejeon"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q50431",
+    "url": "https://www.wikidata.org/wiki/Q50431"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q624171",
+    "url": "https://www.wikidata.org/wiki/Q624171"
+   }
+  ]
+ },
+ "tsukushi": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "city.fukuoka.lg.jp/hakata",
+    "url": "https://www.city.fukuoka.lg.jp/hakata/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Hakata-ku",
+    "url": "https://en.wikipedia.org/wiki/Hakata-ku"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 하카타",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%98%EC%B9%B4%ED%83%80"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Hakata-ku, Fukuoka",
+    "url": "https://commons.wikimedia.org/wiki/Category:Hakata-ku,_Fukuoka"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q1330839",
+    "url": "https://www.wikidata.org/wiki/Q1330839"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Hakata Old Town",
+    "url": "https://commons.wikimedia.org/wiki/Category:Hakata_Old_Town"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q11284628",
+    "url": "https://www.wikidata.org/wiki/Q11284628"
+   }
+  ]
+ },
+ "cheomseongdae": {
+  "photos": [
+   {
+    "src": "/places/cheomseongdae-1.webp",
+    "w": 800,
+    "h": 1068,
+    "kind": "today",
+    "caption": "Chumsungdae today.",
+    "credit": "Zsinj",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cheomseongdae-1.jpg"
+   },
+   {
+    "src": "/places/cheomseongdae-2.webp",
+    "w": 800,
+    "h": 535,
+    "kind": "today",
+    "caption": "Chumsungdae today.",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Field_of_Iceland_poppies_in_the_flower_garden_near_Cheomseongdae_Observatory_in_Gyeongju_South_Korea.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Cheomseongdae",
+    "url": "https://en.wikipedia.org/wiki/Cheomseongdae"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 첨성대",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B2%A8%EC%84%B1%EB%8C%80"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Cheomseongdae",
+    "url": "https://commons.wikimedia.org/wiki/Category:Cheomseongdae"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q562765",
+    "url": "https://www.wikidata.org/wiki/Q562765"
+   }
+  ]
+ },
+ "alyoung_well": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "text",
+    "label": "Samguk Yusa (三國遺事), 'Silla's founder Hyeokgeose'; Samguk Sagi (三國史記), Silla annals"
+   }
+  ]
+ },
+ "deer_rock": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 정사암",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%82%AC%EC%95%94"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16175999",
+    "url": "https://www.wikidata.org/wiki/Q16175999"
+   }
+  ]
+ },
+ "moon_palace": {
+  "photos": [
+   {
+    "src": "/places/moon_palace-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Moon Palace today.",
+    "credit": "螺钉",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Banwolseong.jpg"
+   },
+   {
+    "src": "/places/moon_palace-2.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "ruin",
+    "caption": "The remains of Moon Palace.",
+    "credit": "Brian Yap (?) from Marrickville, Australia",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Banwolseong-Moat-01.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Wolseong",
+    "url": "https://en.wikipedia.org/wiki/Wolseong"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Banwolseong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Banwolseong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q471292",
+    "url": "https://www.wikidata.org/wiki/Q471292"
+   }
+  ]
+ },
+ "asuka": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "asukamura.jp",
+    "url": "https://asukamura.jp/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Asuka, Nara",
+    "url": "https://en.wikipedia.org/wiki/Asuka,_Nara"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 아스카촌",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%8A%A4%EC%B9%B4%EC%B4%8C"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Asuka, Nara",
+    "url": "https://commons.wikimedia.org/wiki/Category:Asuka,_Nara"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q752397",
+    "url": "https://www.wikidata.org/wiki/Q752397"
+   }
+  ]
+ },
+ "tsushima": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tsushima Island",
+    "url": "https://en.wikipedia.org/wiki/Tsushima_Island"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 쓰시마섬",
+    "url": "https://ko.wikipedia.org/wiki/%EC%93%B0%EC%8B%9C%EB%A7%88%EC%84%AC"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tsushima Island",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tsushima_Island"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q52051",
+    "url": "https://www.wikidata.org/wiki/Q52051"
+   }
+  ]
+ },
+ "wolji": {
+  "photos": [
+   {
+    "src": "/places/wolji-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "reconstruction",
+    "caption": "Wolji pond, Gyeongju: the pavilions are modern reconstructions on excavated foundations.",
+    "credit": "riNux from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Anapji_Pond-Gyeongju-Korea-2006-09.jpg"
+   },
+   {
+    "src": "/places/wolji-2.webp",
+    "w": 800,
+    "h": 534,
+    "kind": "reconstruction",
+    "caption": "Wolji pond, Gyeongju: a reconstructed pavilion on the pond’s shore.",
+    "credit": "Korea Heritage Service",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Donggung Palace and Wolji Pond",
+    "url": "https://en.wikipedia.org/wiki/Donggung_Palace_and_Wolji_Pond"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 동궁과 월지",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Donggung Palace and Wolji Pond",
+    "url": "https://commons.wikimedia.org/wiki/Category:Donggung_Palace_and_Wolji_Pond"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q496454",
+    "url": "https://www.wikidata.org/wiki/Q496454"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Silla annals (Munmu 14, 674): the pond dug and hills raised at the Eastern Palace"
+   }
+  ]
+ },
+ "mannogun": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "official",
+    "label": "jc.go.kr/english",
+    "url": "http://www.jc.go.kr/english/"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Jincheon County",
+    "url": "https://en.wikipedia.org/wiki/Jincheon_County"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 진천군",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%B2%9C%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Jincheon",
+    "url": "https://commons.wikimedia.org/wiki/Category:Jincheon"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q50327",
+    "url": "https://www.wikidata.org/wiki/Q50327"
+   }
+  ]
+ },
+ "janggunchong": {
+  "photos": [
+   {
+    "src": "/places/janggunchong-1.webp",
+    "w": 800,
+    "h": 639,
+    "kind": "today",
+    "caption": "Tomb of the General today.",
+    "credit": "Prcshaw",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Southeast_of_Tomb_of_the_General.jpg"
+   },
+   {
+    "src": "/places/janggunchong-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of the General today.",
+    "credit": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Jangsu_2.jpg"
+   },
+   {
+    "src": "/places/janggunchong-3.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of the General today.",
+    "credit": "kevsunblush (a flickr user)",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kevsunblush2.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tomb of the General",
+    "url": "https://en.wikipedia.org/wiki/Tomb_of_the_General"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 장군총",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EA%B5%B0%EC%B4%9D"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Jangsu",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Jangsu"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q840771",
+    "url": "https://www.wikidata.org/wiki/Q840771"
+   }
+  ]
+ },
+ "taewangneung": {
+  "photos": [
+   {
+    "src": "/places/taewangneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of the Great King today.",
+    "credit": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Koguryo_Folk_Park_2.jpg"
+   },
+   {
+    "src": "/places/taewangneung-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of the Great King today.",
+    "credit": "Yumeto",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:20230605_Mausoleum_of_Gwanggaeto.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 태왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%ED%83%9C%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Gwanggaeto",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Gwanggaeto"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12584966",
+    "url": "https://www.wikidata.org/wiki/Q12584966"
+   }
+  ]
+ },
+ "dongmyeongneung": {
+  "photos": [
+   {
+    "src": "/places/dongmyeongneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "reconstruction",
+    "caption": "The rebuilt shrine hall of the Tomb of King Dongmyeong, near Pyongyang.",
+    "credit": "Kok Leng Yeo",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Tongmyong,_Pyongyang,_North_Korea-1.jpg"
+   },
+   {
+    "src": "/places/dongmyeongneung-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of King Dongmyeong today.",
+    "credit": "Sgnpkd",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Tongmyong.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tomb of King Tongmyong",
+    "url": "https://en.wikipedia.org/wiki/Tomb_of_King_Tongmyong"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 동명왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EB%AA%85%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1091-001"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Tongmyong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Tongmyong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q710524",
+    "url": "https://www.wikidata.org/wiki/Q710524"
+   }
+  ]
+ },
+ "gangseodaemyo": {
+  "photos": [
+   {
+    "src": "/places/gangseodaemyo-1.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "The entrance of the Gangseo Great Tomb, a Goguryeo painted tomb.",
+    "credit": "Uri Tours",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:One_of_the_Three_Mausoleums_at_Kangso_(10104282095).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 강서대묘",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%84%9C%EB%8C%80%EB%AC%98"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1091-004"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16256171",
+    "url": "https://www.wikidata.org/wiki/Q16256171"
+   }
+  ]
+ },
+ "muyongchong": {
+  "photos": [
+   {
+    "src": "/places/muyongchong-1.webp",
+    "w": 800,
+    "h": 606,
+    "kind": "today",
+    "caption": "Hunting mural from the Dancing Tomb (Muyongchong), Goguryeo.",
+    "credit": "Unknown author",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Horse_back_archery_AD_4C.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tomb of the Dancers",
+    "url": "https://en.wikipedia.org/wiki/Tomb_of_the_Dancers"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 무용총",
+    "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%9A%A9%EC%B4%9D"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of the Dancers",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_the_Dancers"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q25038119",
+    "url": "https://www.wikidata.org/wiki/Q25038119"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12595598",
+    "url": "https://www.wikidata.org/wiki/Q12595598"
+   }
+  ]
+ },
+ "gakjeochong": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 각저총",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%81%EC%A0%80%EC%B4%9D"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q137838681",
+    "url": "https://www.wikidata.org/wiki/Q137838681"
+   }
+  ]
+ },
+ "anak3": {
+  "photos": [
+   {
+    "src": "/places/anak3-1.webp",
+    "w": 700,
+    "h": 642,
+    "kind": "today",
+    "caption": "Mural in Anak Tomb No. 3. An inscription is dated 357; whose tomb it is remains disputed.",
+    "credit": "Unknown author",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Man_-_Anak_Tomb_No._3.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Anak Tomb No. 3",
+    "url": "https://en.wikipedia.org/wiki/Anak_Tomb_No._3"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 안악 3호분",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%95%85_3%ED%98%B8%EB%B6%84"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Anak Tomb No.3",
+    "url": "https://commons.wikimedia.org/wiki/Category:Anak_Tomb_No.3"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q3849580",
+    "url": "https://www.wikidata.org/wiki/Q3849580"
+   }
+  ]
+ },
+ "seokchon3": {
+  "photos": [
+   {
+    "src": "/places/seokchon3-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Seokchon-dong Tomb No. 3 today.",
+    "credit": "Paulsbgo",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%84%9D%EC%B4%8C%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0_%EC%86%A1%ED%8C%8C%EA%B5%AC_%EC%84%9C%EC%9A%B8_%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD.jpg"
+   },
+   {
+    "src": "/places/seokchon3-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Seokchon-dong Tomb No. 3 today.",
+    "credit": "InSapphoWeTrust from Los Angeles, California, USA",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seokchon_Tombs_%EC%84%9D%EC%B4%8C%EB%8F%99%EB%B0%B1%EC%A0%9C%EA%B3%A0%EB%B6%84%EA%B5%B0_%E7%9F%B3%E6%9D%91%E6%B4%9E%E7%99%BE%E6%BF%9F%E5%8F%A4%E5%A2%B3%E7%BE%A4_(5597367888).jpg"
+   },
+   {
+    "src": "/places/seokchon3-3.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Seokchon-dong Tomb No. 3 today.",
+    "credit": "Saigen Jiro",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seoul_Seokchon-dong_Gobungun-2.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 서울 석촌동 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8_%EC%84%9D%EC%B4%8C%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Seoul Seokchon-dong Gobungun",
+    "url": "https://commons.wikimedia.org/wiki/Category:Seoul_Seokchon-dong_Gobungun"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12601105",
+    "url": "https://www.wikidata.org/wiki/Q12601105"
+   }
+  ]
+ },
+ "oneung": {
+  "photos": [
+   {
+    "src": "/places/oneung-1.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Oneung: the Five Tombs of Hyukgose today.",
+    "credit": "Minquddyd",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%A3%BC%EC%9D%98_%EC%98%A4%EB%A6%89.jpg"
+   },
+   {
+    "src": "/places/oneung-2.webp",
+    "w": 800,
+    "h": 534,
+    "kind": "today",
+    "caption": "Oneung: the Five Tombs of Hyukgose today.",
+    "credit": "Korea Heritage Service",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%A3%BC_%EC%98%A4%EB%A6%89.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 오릉",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EC%98%A4%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Oreung",
+    "url": "https://commons.wikimedia.org/wiki/Category:Oreung"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16094174",
+    "url": "https://www.wikidata.org/wiki/Q16094174"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Sagi (三國史記), Silla annals (Hyeokgeose); Samguk Yusa (三國遺事), 'Silla's founder Hyeokgeose': the five-part burial and the serpent (LEGEND)"
+   }
+  ]
+ },
+ "michuneung": {
+  "photos": [
+   {
+    "src": "/places/michuneung-1.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Tomb of King Michu today.",
+    "credit": "riNux from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Daeneungwon-Gyeongju-Korea-2006-11.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 미추왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%B6%94%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16093047",
+    "url": "https://www.wikidata.org/wiki/Q16093047"
+   }
+  ]
+ },
+ "noseori": {
+  "photos": [
+   {
+    "src": "/places/noseori-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Noseo-ri Crown Tombs today.",
+    "credit": "Abasaa",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Seobongchong_01.JPG"
+   }
+  ],
+  "links": []
+ },
+ "muryeongneung": {
+  "photos": [
+   {
+    "src": "/places/muryeongneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of King Muryeong today.",
+    "credit": "Ryuch",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Muryeong_of_Baekje.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tomb of King Muryeong",
+    "url": "https://en.wikipedia.org/wiki/Tomb_of_King_Muryeong"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 무령왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EB%A0%B9%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Muryeong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Muryeong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q7818619",
+    "url": "https://www.wikidata.org/wiki/Q7818619"
+   },
+   {
+    "kind": "text",
+    "label": "Excavation report of the Tomb of King Muryeong (武寧王陵), Office of Cultural Properties, 1973"
+   },
+   {
+    "kind": "text",
+    "label": "The epitaph and land-purchase stones, Gongju National Museum"
+   }
+  ]
+ },
+ "neungsanri": {
+  "photos": [
+   {
+    "src": "/places/neungsanri-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Neungsan-ri Royal Tombs today.",
+    "credit": "Ryuch",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tombs_in_Neungsan-ri,_Buyeo,_Korea.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 부여 왕릉원",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%97%AC_%EC%99%95%EB%A6%89%EC%9B%90"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1477-005"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Royal Tombs in Neungsan-ri",
+    "url": "https://commons.wikimedia.org/wiki/Category:Royal_Tombs_in_Neungsan-ri"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12598929",
+    "url": "https://www.wikidata.org/wiki/Q12598929"
+   }
+  ]
+ },
+ "ssangneung": {
+  "photos": [
+   {
+    "src": "/places/ssangneung-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Iksan Twin Tombs today.",
+    "credit": "Amlou2518",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Amlou2518_%EC%8C%8D%EB%A6%89.jpg"
+   },
+   {
+    "src": "/places/ssangneung-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Iksan Twin Tombs today.",
+    "credit": "Amlou2518",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Amlou2518_%EC%8C%8D%EB%A6%891.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 익산 쌍릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B5%EC%82%B0_%EC%8C%8D%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Twin Tombs, Iksan",
+    "url": "https://commons.wikimedia.org/wiki/Category:Twin_Tombs,_Iksan"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q21710352",
+    "url": "https://www.wikidata.org/wiki/Q21710352"
+   }
+  ]
+ },
+ "bannam": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 나주 반남 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EB%82%98%EC%A3%BC_%EB%B0%98%EB%82%A8_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q18328718",
+    "url": "https://www.wikidata.org/wiki/Q18328718"
+   }
+  ]
+ },
+ "daereungwon": {
+  "photos": [
+   {
+    "src": "/places/daereungwon-1.webp",
+    "w": 800,
+    "h": 534,
+    "kind": "today",
+    "caption": "Daereungwon: Hwangnam Great Tomb today.",
+    "credit": "손묵광",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EB%A6%89%EC%9B%90.jpg"
+   },
+   {
+    "src": "/places/daereungwon-2.webp",
+    "w": 800,
+    "h": 487,
+    "kind": "aerial",
+    "caption": "Daereungwon: Hwangnam Great Tomb from above.",
+    "credit": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_Tumuli_Park_in_Gyeongju_Historic_Site_Wolseong_District_South_Korea.jpg"
+   },
+   {
+    "src": "/places/daereungwon-3.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Daereungwon: Hwangnam Great Tomb today.",
+    "credit": "Heera7",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EB%A6%89%EC%9B%902.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 대릉원",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EB%A6%89%EC%9B%90"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Daereungwon",
+    "url": "https://commons.wikimedia.org/wiki/Category:Daereungwon"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q17278215",
+    "url": "https://www.wikidata.org/wiki/Q17278215"
+   }
+  ]
+ },
+ "muyeolneung": {
+  "photos": [
+   {
+    "src": "/places/muyeolneung-1.webp",
+    "w": 800,
+    "h": 1067,
+    "kind": "today",
+    "caption": "Tomb of King Muyeol today.",
+    "credit": "저자",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:King_Tae-Jong%27s_Tomb_01.jpg"
+   },
+   {
+    "src": "/places/muyeolneung-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Tomb of King Muyeol today.",
+    "credit": "Maria Teresa Dayo",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%ED%83%9C%EC%A2%85%EB%AC%B4%EC%97%B4%EC%99%95%EB%A6%89%EB%B9%84_NT-25_with_photographer.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Tomb of King Muyeol",
+    "url": "https://en.wikipedia.org/wiki/Tomb_of_King_Muyeol"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 무열왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%97%B4%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Muyeol",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Muyeol"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16092975",
+    "url": "https://www.wikidata.org/wiki/Q16092975"
+   }
+  ]
+ },
+ "kimyushinmyo": {
+  "photos": [
+   {
+    "src": "/places/kimyushinmyo-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Kim Yushin today.",
+    "credit": "Alain Seguin from Ottawa, Canada",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Tomb_of_General_Kim_Yusin-02A.jpg"
+   },
+   {
+    "src": "/places/kimyushinmyo-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Kim Yushin today.",
+    "credit": "J. Patrick Fischer",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kim_Yushin.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 김유신묘",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EA%B9%80%EC%9C%A0%EC%8B%A0%EB%AC%98"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of Kim Yu-sin",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_Kim_Yu-sin"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q6680259",
+    "url": "https://www.wikidata.org/wiki/Q6680259"
+   }
+  ]
+ },
+ "seondeokneung": {
+  "photos": [
+   {
+    "src": "/places/seondeokneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Queen Sunduk today.",
+    "credit": "Posiguy",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%84%A0%EB%8D%95%EC%97%AC%EC%99%95%EB%A6%8901.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 선덕여왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%A0%EB%8D%95%EC%97%AC%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q24861394",
+    "url": "https://www.wikidata.org/wiki/Q24861394"
+   }
+  ]
+ },
+ "daewangam": {
+  "photos": [
+   {
+    "src": "/places/daewangam-1.webp",
+    "w": 800,
+    "h": 530,
+    "kind": "today",
+    "caption": "Daewangam: King Munmu’s Underwater Tomb today.",
+    "credit": "vatar/편성재",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Underwater_Tomb_of_King_Munmu.jpeg"
+   },
+   {
+    "src": "/places/daewangam-2.webp",
+    "w": 800,
+    "h": 509,
+    "kind": "today",
+    "caption": "Daewangam: King Munmu’s Underwater Tomb today.",
+    "credit": "손묵광",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%9A%B4%ED%95%B4%EC%86%8D%EC%9D%98_%EB%AC%B8%EB%AC%B4%EB%8C%80%EC%99%95%EB%A6%89.jpg"
+   },
+   {
+    "src": "/places/daewangam-3.webp",
+    "w": 800,
+    "h": 532,
+    "kind": "today",
+    "caption": "Daewangam: King Munmu’s Underwater Tomb today.",
+    "credit": "손묵광",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EC%9B%94%EB%8C%80%EB%B3%B4%EB%A6%84%EC%9D%98_%EB%AC%B8%EB%AC%B4%EB%8C%80%EC%99%95%EB%A6%89.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 문무대왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EB%AC%B8%EB%AC%B4%EB%8C%80%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Munmuwangreung",
+    "url": "https://commons.wikimedia.org/wiki/Category:Munmuwangreung"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16094759",
+    "url": "https://www.wikidata.org/wiki/Q16094759"
+   }
+  ]
+ },
+ "jisandong": {
+  "photos": [
+   {
+    "src": "/places/jisandong-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Jisan-dong Tombs (Daegaya) today.",
+    "credit": "고령대가야박물관(http://www.daegaya.net/main/)",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Gaya_Royal_tomb_exhibition_site.jpg"
+   },
+   {
+    "src": "/places/jisandong-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Jisan-dong Tombs (Daegaya) today.",
+    "credit": "최옥석",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%A7%80%EC%82%B0%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0_(_6_).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gaya Tumuli",
+    "url": "https://en.wikipedia.org/wiki/Gaya_Tumuli"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 고령 지산동 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%A0%B9_%EC%A7%80%EC%82%B0%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/1666"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gaya Tumuli",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gaya_Tumuli"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q66201394",
+    "url": "https://www.wikidata.org/wiki/Q66201394"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Ancient Tombs in Jisan-dong, Goryeong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Ancient_Tombs_in_Jisan-dong,_Goryeong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12584187",
+    "url": "https://www.wikidata.org/wiki/Q12584187"
+   }
+  ]
+ },
+ "malisan": {
+  "photos": [
+   {
+    "src": "/places/malisan-1.webp",
+    "w": 800,
+    "h": 488,
+    "kind": "today",
+    "caption": "Malisan Tombs (Ara Gaya) today.",
+    "credit": "Trainholic",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Maisan(Mt)_in_Haman,_Gyeongsang-Namdo.jpg"
+   },
+   {
+    "src": "/places/malisan-2.webp",
+    "w": 800,
+    "h": 421,
+    "kind": "today",
+    "caption": "Malisan Tombs (Ara Gaya) today.",
+    "credit": "Republic of Korea from Seoul, Republic of Korea",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hamangun-County_43_(16808307419).jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 함안 말이산 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%A8%EC%95%88_%EB%A7%90%EC%9D%B4%EC%82%B0_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Haman Marisan Tumuli",
+    "url": "https://commons.wikimedia.org/wiki/Category:Haman_Marisan_Tumuli"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20445617",
+    "url": "https://www.wikidata.org/wiki/Q20445617"
+   }
+  ]
+ },
+ "daeseongdong": {
+  "photos": [
+   {
+    "src": "/places/daeseongdong-1.webp",
+    "w": 800,
+    "h": 417,
+    "kind": "today",
+    "caption": "Daeseong-dong Tombs (Geumgwan Gaya) today.",
+    "credit": "HappyMidnight",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EA%B9%80%ED%95%B4_%EB%8C%80%EC%84%B1%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0Ancient_Tombs_in_Daeseong-dong,_Gimhae_01.JPG"
+   },
+   {
+    "src": "/places/daeseongdong-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "ruin",
+    "caption": "The remains of Daeseong-dong Tombs (Geumgwan Gaya).",
+    "credit": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Daeseong-dong_Tumuli.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 김해 대성동 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%B4_%EB%8C%80%EC%84%B1%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Daeseong-dong tumuli",
+    "url": "https://commons.wikimedia.org/wiki/Category:Daeseong-dong_tumuli"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20445148",
+    "url": "https://www.wikidata.org/wiki/Q20445148"
+   }
+  ]
+ },
+ "songhakdong": {
+  "photos": [
+   {
+    "src": "/places/songhakdong-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Songhak-dong Tombs (Sogaya) today.",
+    "credit": "hyolee2",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Goseong_Seonghak_Tomb_01.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 고성 송학동 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1_%EC%86%A1%ED%95%99%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16092258",
+    "url": "https://www.wikidata.org/wiki/Q16092258"
+   }
+  ]
+ },
+ "gyodong": {
+  "photos": [
+   {
+    "src": "/places/gyodong-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Gyo-dong and Songhyeon-dong Tombs (Bihwa Gaya) today.",
+    "credit": "Timothyvail",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Changnyeong_royal_graves.JPG"
+   },
+   {
+    "src": "/places/gyodong-2.webp",
+    "w": 800,
+    "h": 445,
+    "kind": "today",
+    "caption": "Gyo-dong and Songhyeon-dong Tombs (Bihwa Gaya) today.",
+    "credit": "Taken by Visviva and released into the public domain.",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Changnyeong_tombs_below.jpg"
+   },
+   {
+    "src": "/places/gyodong-3.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Gyo-dong and Songhyeon-dong Tombs (Bihwa Gaya) today.",
+    "credit": "문화재청 (공공누리 제1유형)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%B0%BD%EB%85%95_%EA%B3%84%EC%84%B1_%EA%B3%A0%EB%B6%84%EA%B5%B0.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 창녕 교동과 송현동 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B0%BD%EB%85%95_%EA%B5%90%EB%8F%99%EA%B3%BC_%EC%86%A1%ED%98%84%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gaya Tumuli in Changnyeong",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gaya_Tumuli_in_Changnyeong"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20445103",
+    "url": "https://www.wikidata.org/wiki/Q20445103"
+   }
+  ]
+ },
+ "okjeon": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 합천 옥전 고분군",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%A9%EC%B2%9C_%EC%98%A5%EC%A0%84_%EA%B3%A0%EB%B6%84%EA%B5%B0"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Ancient Tombs in Okjeon, Hapcheon",
+    "url": "https://commons.wikimedia.org/wiki/Category:Ancient_Tombs_in_Okjeon,_Hapcheon"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q20445626",
+    "url": "https://www.wikidata.org/wiki/Q20445626"
+   }
+  ]
+ },
+ "suroneung": {
+  "photos": [
+   {
+    "src": "/places/suroneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of King Suro today.",
+    "credit": "This file is a Work of Kwj2772",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Suro_Tomb.JPG"
+   },
+   {
+    "src": "/places/suroneung-2.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Tomb of King Suro today.",
+    "credit": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Royal_Tomb_of_King_Suro.jpg"
+   },
+   {
+    "src": "/places/suroneung-3.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Tomb of King Suro today.",
+    "credit": "xiquinhosilva",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Royal_Tomb_of_King_Suro_-_55330526837.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "official",
+    "label": "kimsuro.sidushq.com",
+    "url": "http://kimsuro.sidushq.com"
+   },
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Kim Soo-ro",
+    "url": "https://en.wikipedia.org/wiki/Kim_Soo-ro"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 수로왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%A1%9C%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Kim Soo-ro",
+    "url": "https://commons.wikimedia.org/wiki/Category:Kim_Soo-ro"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q490389",
+    "url": "https://www.wikidata.org/wiki/Q490389"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of King Suro",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_King_Suro"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12603151",
+    "url": "https://www.wikidata.org/wiki/Q12603151"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Yusa (三國遺事), 'Record of the Garak Kingdom' (Garakguk-gi)"
+   }
+  ]
+ },
+ "heohwangokneung": {
+  "photos": [
+   {
+    "src": "/places/heohwangokneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Queen Hu (Heo Hwang-ok) today.",
+    "credit": "hyolee2",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Queen_Suro_Tomb1.JPG"
+   },
+   {
+    "src": "/places/heohwangokneung-2.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Queen Hu (Heo Hwang-ok) today.",
+    "credit": "Rémi Cormier",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Queen_Suro_Tomb.jpg"
+   },
+   {
+    "src": "/places/heohwangokneung-3.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Queen Hu (Heo Hwang-ok) today.",
+    "credit": "hyolee2",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Queen_Suro_Tomb3.JPG"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Heo Hwang-ok",
+    "url": "https://en.wikipedia.org/wiki/Heo_Hwang-ok"
+   },
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 수로왕비릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%A1%9C%EC%99%95%EB%B9%84%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Heo Hwang-ok",
+    "url": "https://commons.wikimedia.org/wiki/Category:Heo_Hwang-ok"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q496574",
+    "url": "https://www.wikidata.org/wiki/Q496574"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of Queen Consort of King Suro",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_Queen_Consort_of_King_Suro"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12603148",
+    "url": "https://www.wikidata.org/wiki/Q12603148"
+   },
+   {
+    "kind": "text",
+    "label": "Samguk Yusa (三國遺事), 'Record of the Garak Kingdom' (Garakguk-gi)"
+   }
+  ]
+ },
+ "ganghwadolmen": {
+  "photos": [
+   {
+    "src": "/places/ganghwadolmen-1.webp",
+    "w": 800,
+    "h": 1067,
+    "kind": "today",
+    "caption": "Ganghwa Dolmens today.",
+    "credit": "ChongDae",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ganghwa_Bugeun-ri_dolmen.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 강화 부근리 지석묘",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%99%94_%EB%B6%80%EA%B7%BC%EB%A6%AC_%EC%A7%80%EC%84%9D%EB%AC%98"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q22973965",
+    "url": "https://www.wikidata.org/wiki/Q22973965"
+   }
+  ]
+ },
+ "gochangdolmen": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia",
+    "label": "Wikipedia (English): Gochang, Hwasun and Ganghwa Dolmen Sites",
+    "url": "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"
+   },
+   {
+    "kind": "unesco",
+    "label": "UNESCO World Heritage List",
+    "url": "https://whc.unesco.org/en/list/977"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Gochang, Hwasun and Ganghwa Dolmen Sites",
+    "url": "https://commons.wikimedia.org/wiki/Category:Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q495286",
+    "url": "https://www.wikidata.org/wiki/Q495286"
+   }
+  ]
+ },
+ "jinpyeongneung": {
+  "photos": [
+   {
+    "src": "/places/jinpyeongneung-1.webp",
+    "w": 800,
+    "h": 533,
+    "kind": "today",
+    "caption": "Tomb of King Jinpyung today.",
+    "credit": "Ronnie Dayo",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%EC%A7%84%ED%8F%89%EC%99%95%EB%A6%89_Historical_Site-180.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 진평왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%ED%8F%89%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q24857091",
+    "url": "https://www.wikidata.org/wiki/Q24857091"
+   }
+  ]
+ },
+ "jindeokneung": {
+  "photos": [
+   {
+    "src": "/places/jindeokneung-1.webp",
+    "w": 800,
+    "h": 600,
+    "kind": "today",
+    "caption": "Tomb of Queen Jinduk today.",
+    "credit": "Asta",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Royal_Tomb_of_Queen_Jindeok.jpg"
+   }
+  ],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 진덕여왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EB%8D%95%EC%97%AC%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "commons",
+    "label": "Wikimedia Commons: Tomb of Queen Jindeok",
+    "url": "https://commons.wikimedia.org/wiki/Category:Tomb_of_Queen_Jindeok"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16095078",
+    "url": "https://www.wikidata.org/wiki/Q16095078"
+   }
+  ]
+ },
+ "jinheungneung": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 진흥왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%ED%9D%A5%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q12618413",
+    "url": "https://www.wikidata.org/wiki/Q12618413"
+   }
+  ]
+ },
+ "jinjineung": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 진지왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EC%A7%84%EC%A7%80%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q18381337",
+    "url": "https://www.wikidata.org/wiki/Q18381337"
+   }
+  ]
+ },
+ "beopheungneung": {
+  "photos": [],
+  "links": [
+   {
+    "kind": "wikipedia-ko",
+    "label": "Wikipedia (한국어): 경주 법흥왕릉",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EC%A3%BC_%EB%B2%95%ED%9D%A5%EC%99%95%EB%A6%89"
+   },
+   {
+    "kind": "wikidata",
+    "label": "Wikidata Q16093183",
+    "url": "https://www.wikidata.org/wiki/Q16093183"
+   }
+  ]
+ }
+}
