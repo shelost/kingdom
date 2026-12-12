@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { STAGE_SITES, type StageSite } from '$lib/stage/sites';
+	import { CULTURE_TOPICS, STAGE_SITES, categoryOf, type StageCategory, type StageSite } from '$lib/stage/sites';
 
 	/** How the places are shelved: by the kingdom whose banner flies over them, then abroad, then the realms of myth. */
 	const KIN: { id: string; en: string; ko: string; color: string; has: (s: StageSite) => boolean }[] = [
@@ -18,8 +18,9 @@
 
 <script lang="ts">
 	/**
-	 * The stage's index: every hall, then every place by kingdom and age, in one quiet list.
-	 * A new site or hall shows here from `sites.ts` alone; a hall's count from its pieces.
+	 * The stage's index, one category at a time: the places by kingdom and age, the things in their
+	 * halls, and the scenes of how people lived by topic. A new site, hall or scene shows here from
+	 * `sites.ts` alone (its `category`, else its `group`); a hall's count comes from its pieces.
 	 */
 	import StageAtlas from './StageAtlas.svelte';
 	import { storyImg } from '$lib/img';
@@ -27,6 +28,7 @@
 	import { BASIS_LABEL, siteThumb, type StageSiteId } from '$lib/stage/sites';
 
 	let {
+		show,
 		site,
 		year,
 		ko = false,
@@ -36,6 +38,8 @@
 		onpick,
 		onmap
 	}: {
+		/** Which of the three categories to list. */
+		show: StageCategory;
 		site: StageSiteId;
 		year: number;
 		ko?: boolean;
@@ -61,7 +65,7 @@
 
 	const placeGroups = $derived.by(() => {
 		const hallIds = new Set(halls.map((h) => h.id));
-		const left = STAGE_SITES.filter((s) => s.ready && !hallIds.has(s.id) && s.group !== 'halls' && s.group !== 'cast');
+		const left = STAGE_SITES.filter((s) => s.ready && !hallIds.has(s.id) && categoryOf(s) === 'places');
 		const taken = new Set<string>();
 		const out = KIN.map((k) => {
 			const sites = left.filter((s) => !taken.has(s.id) && k.has(s)).sort((a, b) => firstYear(a) - firstYear(b));
@@ -75,6 +79,15 @@
 	});
 
 	const placeCount = $derived(placeGroups.reduce((n, g) => n + g.sites.length, 0));
+
+	/** The scenes of daily life, by topic; a topic no list names yet still shows, under Other. */
+	const cultureGroups = $derived.by(() => {
+		const scenes = STAGE_SITES.filter((s) => s.ready && categoryOf(s) === 'culture').sort((a, b) => firstYear(a) - firstYear(b));
+		const named = CULTURE_TOPICS.map((t) => ({ ...t, sites: scenes.filter((s) => s.topic === t.id) as StageSite[] }));
+		const rest = scenes.filter((s) => !CULTURE_TOPICS.some((t) => t.id === s.topic));
+		if (rest.length) named.push({ id: 'food', en: 'Other', ko: '기타', sites: rest });
+		return named.filter((g) => g.sites.length);
+	});
 	const HALL_NO = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 
 	function hallSub(h: StageSite) {
@@ -98,6 +111,7 @@
 	</span>
 {/snippet}
 
+{#if show === 'things'}
 <section class="shelf" aria-labelledby="ix-halls">
 	<h2 id="ix-halls"><span>{ko ? '전시관' : 'Halls'}</span><span class="n">{halls.length}</span></h2>
 	<ul class="rows">
@@ -120,6 +134,7 @@
 	</ul>
 </section>
 
+{:else if show === 'places'}
 <section class="shelf" aria-labelledby="ix-places">
 	<h2 id="ix-places">
 		<span>{ko ? '장소' : 'Places'}</span><span class="n">{placeCount}</span>
@@ -160,14 +175,45 @@
 		{/each}
 	{/if}
 </section>
+{:else}
+<section class="shelf" aria-labelledby="ix-culture">
+	<h2 id="ix-culture"><span>{ko ? '사람 사는 모습' : 'How people lived'}</span><span class="n">{cultureGroups.reduce((n, g) => n + g.sites.length, 0)}</span></h2>
+	{#each cultureGroups as g (g.en)}
+		<h3 style:--c="#b8903a"><i aria-hidden="true"></i>{ko ? g.ko : g.en}<span class="n">{g.sites.length}</span></h3>
+		<ul class="rows">
+			{#each g.sites as s (s.id)}
+				{@const on = site === s.id}
+				<li>
+					<button type="button" class={['row', { on }]} aria-current={on ? 'true' : undefined} onclick={() => onpick(s)} {@attach nearest(on)}>
+						{@render thumbOf(s, '#b8903a')}
+						<span class="name">
+							<span class="ko">{s.ko}</span>
+							<span class="en">{s.en}</span>
+							<span class="years">{s.years}</span>
+						</span>
+					</button>
+				</li>
+			{/each}
+		</ul>
+	{/each}
+	<p class="coming">
+		{ko
+			? '부엌과 음식, 소도, 탐라의 풍속, 창고와 곡식, 시장과 돈, 항구, 공방, 제사, 역참이 하나씩 지어지는 대로 여기에 섭니다.'
+			: 'The kitchen, the sodo, Tamla’s customs, the granaries, the market and money, the port, the crafts, the rites and the post roads stand here as each is built.'}
+	</p>
+</section>
+{/if}
 
 <style lang="scss">
+	.coming {
+		margin: 0.8rem 0.4rem 0.2rem;
+		font-size: var(--t-meta, 0.7rem);
+		line-height: 1.5;
+		color: var(--fg-faint);
+	}
+
 	.shelf {
 		padding: 0.25rem 0 0.6rem;
-		& + .shelf {
-			border-top: 1px solid var(--glass-line);
-			padding-top: 0.6rem;
-		}
 	}
 
 	h2,
