@@ -35,7 +35,7 @@
     "glb": "/models/vehicles/baekje-ship.glb",
     "script": "scripts/blender/baekje-ship.py",
     "triangles": 50222,
-    "kb": 1481,
+    "kb": 1496,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('baekje', 'baekje', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -245,7 +245,7 @@
     "glb": "/models/vehicles/five-dragon-chariot.glb",
     "script": "scripts/blender/five-dragon-chariot.py",
     "triangles": 59885,
-    "kb": 1920,
+    "kb": 1923,
     "code": {
       "import": "import { fiveDragonChariot } from './relicHeaven' (src/lib/stage/build/relicHeaven.ts), used by vehicleHall.ts",
       "call": "fiveDragonChariot(mats)"
