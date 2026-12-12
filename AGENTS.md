@@ -9,7 +9,7 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 ## The goals, all at once
 
 1. **Raise Korean myth to the prestige of the Greco-Roman canon.** The musok pantheon should feel as grand, beautiful and human as Olympus, and be painted with the weight of the Renaissance.
-2. **Teach what is distinctly Korean.** Not Chinese, not Japanese: musok, the hwarang, the jougwan, the hwandu daedo, the gaema musa, and the real history of the Samhan.
+2. **Teach what is distinctly Korean.** Not Chinese, not Japanese: musok, the hwarang, the jougwan, the hwandu daedo, the gaema musa, and the real history of the Samhan. Native names, institutions and designs come first; see `docs/brain/world/native-korea-first.md`.
 3. **Tell a great character drama**, on the scale of *Romance of the Three Kingdoms*: Chunchu, Yeon Gesomun, Yushin, Gyebek and the rest, striking and unforgettable.
 4. **Carry raw emotion and real sex appeal.** Lust, love, rage, grief, at a heat most historical Asian settings never allow.
 5. **Show a new way to tell a story.** Wiki, chronicle, animation, interactive 3D and game mechanics as one experience, not a book with extras.
