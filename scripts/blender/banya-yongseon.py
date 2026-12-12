@@ -221,7 +221,7 @@ ctrl = [root + Vector((0, 0.5, -0.1)), root, root + Vector((0, -0.55, 1.0)), roo
 neck = curve_pts(ctrl, 56)
 K = 1.65
 rad = [0.62 - 0.3 * (i / 56) ** 0.7 for i in range(57)]
-L, F, S, U = dk.dragon('dragon', 'mane', neck, rad, Vector((0, -1, -0.12)), K, faces=11000, pearl=True, lean=(0, 1, 0))
+L, F, S, U = dk.dragon('dragon', 'mane', neck, rad, Vector((0, -1, -0.12)), K, faces=7000, pearl=True, lean=(0, 1, 0))
 # a beard of flames down the front of the neck, and fins at the throat
 for i in range(10, 44, 4):
     p = neck[i]

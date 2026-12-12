@@ -1,7 +1,7 @@
 """
 The Five-Dragon Chariot of Haemosu (오룡거, 五龍車), modelled in Blender: the sun's car, two-wheeled, white
 lacquer and gold, its high breastwork carved with the five dragons' heads coming out of it side by side,
-the middle one highest and holding the flaming pearl. The car 1.4 m wide and 1.45 m deep, the wheels
+the middle one largest, each in a gold ring. The car 1.4 m wide and 1.45 m deep, the wheels
 1.4 m high, the breastwork 2.3 m over the ground.
 
     ~/blender/blender -b --python scripts/blender/five-dragon-chariot.py -- \
@@ -16,8 +16,8 @@ fittings are those of Goguryeo and Gaya horse gear and the Silla crowns, the whe
 the Deokheung-ri murals. White is the colour of Buyeo and of the sun at noon, as the chronicle dresses
 Haemosu himself.
 INVENTION: everything else. The record gives the chariot no form. Here the five dragons are not harnessed
-to it but carved into it: five heads come out of the breastwork in high relief, as faces out of a cliff,
-white as the car with gold horns, manes and whiskers. The cloud windows down the sides and the streaming
+to it but carved into it: five heads come out of the breastwork in relief, as faces out of a cliff,
+white as the car, each ringed in gold with gold horns and a short gold mane pressed flat on the wall. The cloud windows down the sides and the streaming
 gold ribbons are the chronicle's.
 
 Z is up, the car faces -Y, the wheels stand on z = 0, the origin under the axle (three.js: y up, the car to +z).
