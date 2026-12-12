@@ -268,5 +268,35 @@
     "invention": "A placement, not a find: no lacquered helmet of this shape is recorded.",
     "preview": "scripts/blender/previews/relics/baekje-lacquer-helm.jpg",
     "kb": 408
+  },
+  {
+    "id": "silla-helm",
+    "title": "Silla and Gaya helmet of upright plates (종장판주)",
+    "glb": "/models/relics/silla-helm.glb",
+    "script": "scripts/blender/silla-helm.py",
+    "triangles": 26348,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: sillaPlateHelm",
+      "call": "sillaPlateHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'silla-helm' (make: sillaPlateHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Iron helmets of the 4th-5th centuries from Gyeongju (Sara-ri, Jjokssaem), Bokcheon-dong (Busan) and Gaya (Daeseong-dong, Jisan-dong): a tall bell of long bowed strips riveted edge over edge, one rivet line to a strip, a small domed cap with a crest tube, cheek and neck guards of lamellae laced in rows, each row outside the one above (static/research/silla-sara-ri-armor.jpg).",
+    "reading": "The slight forward lean at the crown; red lacing; the iron as made, oiled and dark.",
+    "invention": "The red tuft at the crown (the chronicle's); the counts of rivets and lamellae.",
+    "preview": "scripts/blender/previews/relics/silla-helm.jpg",
+    "kb": 790
   }
 ]
