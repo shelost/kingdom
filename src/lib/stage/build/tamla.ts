@@ -1,5 +1,5 @@
 import { fbm, noise, smoothstep, chaikin, type P2, type Bounds } from './geo';
-import { ribbon } from './kit';
+import { ribbon, flat } from './kit';
 import { type Ground } from './terrain';
 import { lerp, mountainField, pick, startSite, assemble, scatterTrees, scatterCover } from './common';
 import { Folk } from './people';
@@ -103,6 +103,8 @@ export function buildTamla(_opts: BuildOptions): SiteBuild {
 	/* paths: between the yards, down to the shore, up to the fields and the graves */
 	const lane = chaikin([[-6, -SHORE + 4], [-8, -18], [-18, -4], [-4, 2], [6, -10], [8, 2], [16, 12], [6, 30], [2, 44], [0, 70]] as P2[], 2, false);
 	b.push('path', ribbon(lane, 1.5, (x, z) => height(x, z) + 0.05));
+	// the sea to the north: one sheet at sea level, the shore's ground hiding its landward edge
+	b.push('water', flat([[-9000, -30], [9000, -30], [9000, -9000], [-9000, -9000]] as P2[], 0));
 
 	/* trees: few; scrub and low broadleaf on the lava, pines up the slope */
 	const nearLane = (x: number, z: number) => lane.some(([px, pz]) => Math.abs(px - x) < 4 && Math.abs(pz - z) < 4);
@@ -136,7 +138,7 @@ export function buildTamla(_opts: BuildOptions): SiteBuild {
 		radius: 80,
 		haze: '#d3d8d8',
 		water: { color: '#3f5f66', roughness: 0.15 },
-		wardrobe: { dress: 'tamla', x: 24, z: -4, y: Y0, note: 'Tamla dress as the stage draws it. The record has shaved heads and leather: a top and nothing below' },
+		wardrobe: { dress: 'tamla', x: 46, z: 8, y: height(46, 8), note: 'Tamla dress as the stage draws it. The record has shaved heads and leather: a top and nothing below' },
 		life: { kingdom: 'tamla', people: 0, height, folk, seed: 250, river: SEA, bank: 60, waterY: 0, boats: 2 }
 	});
 	const tick = site.tick.bind(site);

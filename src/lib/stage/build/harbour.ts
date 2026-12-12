@@ -1,5 +1,5 @@
 import { fbm, noise, smoothstep, chaikin, type P2, type Bounds } from './geo';
-import { ribbon } from './kit';
+import { ribbon, flat } from './kit';
 import { type Ground } from './terrain';
 import { lerp, mountainField, pick, startSite, assemble, scatterTrees, scatterCover } from './common';
 import { Folk } from './people';
@@ -165,6 +165,8 @@ export function buildHarbour(_opts: BuildOptions): SiteBuild {
 	/* the road up from the stage, between the stores, through the rampart */
 	const road = chaikin([[0, -1], [1, -10], [2, -24], [3, -45], [2, -80], [0, HILL[1] + RAMPART_R - 20], [-10, -120]] as P2[], 2, false);
 	b.push('path', ribbon(road, 3.2, (x, z) => height(x, z) + 0.08));
+	// the bay: one sheet at mid-tide level, the bank and the mudflat's ground hiding its landward edge
+	b.push('water', flat([[-9000, 0.6], [9000, 0.6], [9000, 9000], [-9000, 9000]] as P2[], 0));
 	const quay = chaikin([[-46, -2.5], [0, -2.2], [46, -2.6]] as P2[], 1, false);
 	b.push('path', ribbon(quay, 4.5, (x, z) => height(x, z) + 0.06));
 
@@ -206,7 +208,7 @@ export function buildHarbour(_opts: BuildOptions): SiteBuild {
 		radius: 110,
 		haze: '#d5d6cd',
 		water: { color: '#56685f', roughness: 0.18 },
-		wardrobe: { dress: 'gaya', x: 14, z: -6, y: BANK, note: 'Gaya working dress: hemp jacket and trousers, the hair bound up' },
+		wardrobe: { dress: 'gaya', x: 32, z: -7, y: BANK, note: 'Gaya working dress: hemp jacket and trousers, the hair bound up' },
 		life: { kingdom: 'gaya', people: 0, height: stand, folk, seed: 450, river: BAY, bank: 40, waterY: 0, boats: 3 }
 	});
 	const tick = site.tick.bind(site);
