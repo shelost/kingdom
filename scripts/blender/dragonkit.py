@@ -65,17 +65,22 @@ def add_mesh(name, me, xf=None, smooth=True):
     """Copy a mesh datablock into a part, each vertex through xf."""
     bm = part(name).bm
     vs = [bm.verts.new(xf(v.co) if xf else v.co.copy()) for v in me.vertices]
+    faces = []
     for p in me.polygons:
         try:
             f = bm.faces.new([vs[i] for i in p.vertices])
             f.smooth = smooth
+            faces.append(f)
         except ValueError:
             pass
+    return faces
 
 
-def plate(name, outline, holes, thick, xf, smooth=False):
+def plate(name, outline, holes, thick, xf, smooth=False, max_edge=None):
     """A flat plate cut through with holes (all [(s, v)] closed outlines), `thick` deep, filled by a 2D
-    curve and bent into place by xf(s, v, w), w across the plate from -thick/2 to thick/2."""
+    curve and bent into place by xf(s, v, w), w across the plate from -thick/2 to thick/2. A plate that
+    bends (round a car, along a hull) wants max_edge: the fill's long thin triangles are cut until no
+    edge runs further than that along s, so none spans the bend as a chord."""
     cu = bpy.data.curves.new('plate', 'CURVE')
     cu.dimensions = '2D'
     cu.fill_mode = 'BOTH'
@@ -89,7 +94,21 @@ def plate(name, outline, holes, thick, xf, smooth=False):
     ob = bpy.data.objects.new('plate', cu)
     bkit.scene.collection.objects.link(ob)
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    add_mesh(name, me, lambda c: xf(c.x, c.y, c.z), smooth)
+    if max_edge:
+        # cut the long edges of the fill, a few rounds; each cut is at most halved again
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        for _ in range(4):
+            long = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > max_edge]
+            if not long:
+                break
+            bmesh.ops.subdivide_edges(bm, edges=long, cuts=1, use_grid_fill=False)
+            bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3], quad_method='SHORT_EDGE', ngon_method='BEAUTY')
+        bm.to_mesh(me)
+        bm.free()
+    faces = add_mesh(name, me, lambda c: xf(c.x, c.y, c.z), smooth)
+    # the bend into place can mirror the slab: turn its faces out again
+    bmesh.ops.recalc_face_normals(part(name).bm, faces=faces)
     bpy.data.objects.remove(ob)
     bpy.data.curves.remove(cu)
     bpy.data.meshes.remove(me)
@@ -109,7 +128,7 @@ def petal_hole(cs, cv, r, n=24, lobes=8):
     return [(cs + math.cos(TAU * i / n) * r * (1 + 0.12 * math.cos(lobes * TAU * i / n)), cv + math.sin(TAU * i / n) * r * (1 + 0.12 * math.cos(lobes * TAU * i / n))) for i in range(n)]
 
 
-def stud(name, c, nrm, r, seg=8):
+def stud(name, c, nrm, r, seg=6):
     """A domed stud on a surface: a half sphere pressed flat, looking along nrm."""
     nrm = Vector(nrm).normalized()
     q = nrm.to_track_quat('Z', 'Y').to_matrix().to_4x4()
@@ -146,12 +165,15 @@ def frame(F, U):
 
 
 def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', plates='gold', horn='horn', whisker='gold',
-           teeth='ivory', tongue='tongue', eye='gem', pearl_part='pearl', lean=None):
+           teeth='ivory', tongue='tongue', eye='gem', pearl_part='pearl', lean=None, manes=13, relief=None,
+           whiskers=True, mane_len=1.0):
     """A dragon's head on its neck. neck: points from the root to the back of the skull, rad: the neck's
     radius at each; F: the way the head looks; K: the head's length (m). The head and neck are one
     surface (swellings remeshed and smoothed, then cut down to about `faces`), in part `body`; the mane
     in part `mane`; horns, whiskers, spines, throat plates, teeth, tongue and eyes in their own parts.
-    `lean` is the way the crest of spines leans (default: back, away from F)."""
+    `lean` is the way the crest of spines leans (default: back, away from F). relief: carve the head out of
+    a wall instead: horns, mane and whiskers that would reach back behind the head are pressed flat onto
+    the wall's face, `relief` metres in front of the head's origin, as a sculptor would cut them."""
     up = Vector((0, 0, 1))
     neck = [Vector(p) for p in neck]
     m = len(neck) - 1
@@ -160,9 +182,14 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
     Fh = Vector((F.x, F.y, 0)).normalized()
     tmp = bmesh.new()
     rings = []
+    t0 = (neck[1] - neck[0]).normalized()
+    u = (Fh - t0 * Fh.dot(t0))
+    if u.length < 1e-3:
+        u = Vector((1, 0, 0)) - t0 * t0.x
+    u.normalize()
     for i, p in enumerate(neck):
         t = (neck[min(i + 1, m)] - neck[max(i - 1, 0)]).normalized()
-        u = (up - t * up.dot(t)).normalized() if abs(t.dot(up)) < 0.98 else Fh.copy()
+        u = (u - t * u.dot(t)).normalized()
         v = t.cross(u).normalized()
         rings.append([p + (u * math.cos(TAU * k / 16) + v * math.sin(TAU * k / 16)) * rad[i] for k in range(16)])
     vs = [[tmp.verts.new(q) for q in r] for r in rings]
@@ -170,7 +197,18 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
         for k in range(16):
             tmp.faces.new((vs[j][k], vs[j][(k + 1) % 16], vs[j + 1][(k + 1) % 16], vs[j + 1][k]))
     tmp.faces.new(vs[0])
+    tmp.faces.new(list(reversed(vs[-1])))
+    bmesh.ops.recalc_face_normals(tmp, faces=tmp.faces[:])
     L = lambda f, s, u: O + F * f * K + S * s * K + U * u * K  # noqa: E731
+
+    def flat(pts):
+        if relief is None:
+            return pts
+        out = []
+        for p in pts:
+            d = (p - O).dot(F)
+            out.append(p + F * (relief - d) if d < relief else p)
+        return out
     E = lambda c, r, pitch=0.0: ellipsoid_into(tmp, L(*c), (F * math.cos(pitch) + U * math.sin(pitch), S, U * math.cos(pitch) - F * math.sin(pitch)), [x * K for x in r], 18)  # noqa: E731
     E((0.18, 0, 0.06), (0.3, 0.24, 0.22))                 # the skull
     E((0.62, 0, 0.06), (0.36, 0.15, 0.1), -0.06)          # the upper jaw
@@ -201,7 +239,7 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
 
     # the eyes: gems in the sockets under the brows
     for s2 in (-1, 1):
-        stud(eye, L(0.4, s2 * 0.165, 0.12), S * s2 + F * 0.4 + U * 0.2, 0.055 * K, 14)
+        stud(eye, L(0.4, s2 * 0.165, 0.12), S * s2 + F * 0.4 + U * 0.2, 0.055 * K, 10)
     # teeth along both jaws, fangs at the front
     for i in range(6):
         f = 0.42 + i * 0.09
@@ -215,24 +253,24 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
     ttube(tongue, tg, [K * 0.05 * (1 - 0.6 * i / 14) for i in range(15)], 8, flat=0.35, ref=U)
     # horns: antlers swept back and up, each with one tine
     for s2 in (-1, 1):
-        hp = curve_pts([L(0.12, s2 * 0.1, 0.22), L(-0.15, s2 * 0.18, 0.42), L(-0.45, s2 * 0.24, 0.55), L(-0.78, s2 * 0.26, 0.72)], 16)
-        ttube(horn, hp, [K * (0.06 - 0.05 * i / 16) for i in range(17)], 8)
-        tp = curve_pts([hp[7], hp[7] + (U * 0.2 + S * s2 * 0.05) * K, hp[7] + (U * 0.32 - F * 0.04 + S * s2 * 0.08) * K], 6)
-        ttube(horn, tp, [K * (0.03 - 0.025 * i / 6) for i in range(7)], 6)
+        hp = flat(curve_pts([L(0.12, s2 * 0.1, 0.22), L(-0.15, s2 * 0.18, 0.42), L(-0.45, s2 * 0.24, 0.55), L(-0.78, s2 * 0.26, 0.72)], 16))
+        ttube(horn, hp, [K * (0.06 - 0.05 * i / 16) for i in range(17)], 6)
+        tp = flat(curve_pts([hp[7], hp[7] + (U * 0.2 + S * s2 * 0.05) * K, hp[7] + (U * 0.32 - F * 0.04 + S * s2 * 0.08) * K], 6))
+        ttube(horn, tp, [K * (0.03 - 0.025 * i / 6) for i in range(7)], 5)
     # whiskers from the nose, long and curling back
-    for s2 in (-1, 1):
-        wp = curve_pts([L(0.96, s2 * 0.14, 0.04), L(0.9, s2 * 0.5, -0.1), L(0.5, s2 * 0.85, -0.3), L(0.0, s2 * 1.0, -0.15), L(-0.35, s2 * 0.95, 0.1), L(-0.45, s2 * 0.8, 0.25)], 30)
-        ttube(whisker, wp, [K * (0.022 - 0.017 * i / 30) for i in range(31)], 5)
+    for s2 in ((-1, 1) if whiskers else ()):
+        wp = flat(curve_pts([L(0.96, s2 * 0.14, 0.04), L(0.9, s2 * 0.5, -0.1), L(0.5, s2 * 0.85, -0.3), L(0.0, s2 * 1.0, -0.15), L(-0.35, s2 * 0.95, 0.1), L(-0.45, s2 * 0.8, 0.25)], 20))
+        ttube(whisker, wp, [K * (0.022 - 0.017 * i / 20) for i in range(21)], 5)
     # the mane: flames off the back of the head, and a beard under the jaw
-    for j in range(13):
-        a = -1.25 + j * (2.5 / 12)
+    for j in range(manes):
+        a = -1.25 + j * (2.5 / (manes - 1))
         for s2 in ((-1, 1) if j else (1,)):
             aa = a if s2 > 0 else -a
             d0 = U.copy() if j == 0 else (U * math.cos(aa) + S * math.sin(aa))
             root = L(0.05, 0, 0.0) + d0 * K * 0.2
-            ln = K * (0.75 - 0.2 * abs(a))
-            mp = curve_pts([root, root + d0 * ln * 0.25 - F * ln * 0.3, root + d0 * ln * 0.6 - F * ln * 0.7, root + d0 * ln * 0.75 - F * ln * 1.05 + U * ln * 0.15], 12)
-            ttube(mane, mp, [K * 0.07 * math.sin(math.pi * min(1, (i / 12) * 0.9 + 0.12)) + 0.002 for i in range(13)], 6, flat=0.3, ref=d0.cross(F))
+            ln = K * (0.75 - 0.2 * abs(a)) * mane_len
+            mp = flat(curve_pts([root, root + d0 * ln * 0.25 - F * ln * 0.3, root + d0 * ln * 0.6 - F * ln * 0.7, root + d0 * ln * 0.75 - F * ln * 1.05 + U * ln * 0.15], 12))
+            ttube(mane, mp, [K * 0.08 * math.sin(math.pi * min(1, (i / 12) * 0.9 + 0.12)) + 0.002 for i in range(13)], 5, flat=0.3, ref=d0.cross(F))
     for i in range(5):
         a = (i - 2) * 0.35
         root = L(0.45 - i * 0.05, a * 0.1, -0.3)
@@ -251,7 +289,7 @@ def dragon(body, mane, neck, rad, F, K, faces=5200, pearl=False, spines='gold', 
             a = TAU * k2 / 7
             d = (U * math.cos(a) + S * math.sin(a))
             fp = [pc + d * r * 1.2, pc + d * r * 1.9 - F * r * 0.8 + U * r * 0.4, pc + d * r * 2.3 - F * r * 1.9 + U * r * 1.0]
-            ttube(spines, fp, [r * 0.24, r * 0.16, 0.002], 5, flat=0.35, ref=F)
+            ttube(spines or mane, fp, [r * 0.24, r * 0.16, 0.002], 5, flat=0.35, ref=F)
     return L, F, S, U
 
 
@@ -270,7 +308,8 @@ def crest(path, rad, spines, plates, K, lean, start=2, stop=None, step=2, size=1
         back.normalize()
         b0 = p + back * rad[i] * 0.85
         h = K * 0.16 * size * (0.5 + 0.5 * rad[i] / max(rad))
-        ttube(spines, [b0, b0 + back * h * 0.6 - t * h * 0.25, b0 + back * h - t * h * 0.6], [K * 0.04 * size, K * 0.025 * size, 0.002], 5, flat=0.3, ref=t.cross(back))
+        if spines:
+            ttube(spines, [b0, b0 + back * h * 0.6 - t * h * 0.25, b0 + back * h - t * h * 0.6], [K * 0.04 * size, K * 0.025 * size, 0.002], 5, flat=0.3, ref=t.cross(back))
         if plates:
             front = -back
             side = t.cross(front).normalized()
