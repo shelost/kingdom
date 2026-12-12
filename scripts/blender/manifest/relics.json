@@ -88,5 +88,35 @@
     "invention": "None intended. Shown with the gilding worn and the bronze dark in the hollows, as in use in the last years of Sabi.",
     "preview": "scripts/blender/previews/relics/baekje-incense-burner.jpg",
     "kb": 1037
+  },
+  {
+    "id": "ring-sword",
+    "title": "Gorikal, the phoenix ring-pommel sword (삼한 고리칼, 환두대도)",
+    "glb": "/models/relics/ring-sword.glb",
+    "script": "scripts/blender/ring-sword.py",
+    "triangles": 25862,
+    "code": {
+      "import": "$lib/stage/build/relicSwords: ringPommelSword",
+      "call": "ringPommelSword(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'hwandudaedo' (make: ringPommelSword, mount 'blade', yaw 0.08). The glb replaces the group ringPommelSword returns, not the scabbard (namedRingSheath stays code). Same origin, true-size metres, same orientation; scale 1, no rotation.",
+    "up": "glTF Y-up, as the code builds it: origin at the bottom of the ring on the sword's axis, the blade rising along +Y to the point at y 0.86; the ring's flat faces toward +Z and -Z. The phoenix is upside down in this pose, as in the code; the hall turns the sword point down.",
+    "camera": {
+      "both": [
+        0.0,
+        0.12,
+        0.32
+      ],
+      "target": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    "record": "Ring-pommel swords from tombs of Silla, Baekje, Gaya and Goguryeo (3rd-7th c.), about 86 cm, straight and single-edged, handle a quarter of the length, no guard. The pommel is a flat cast plate: an oval ring squared at the foot with a phoenix head in profile inside it. The ring and the opening are fitted to, and the head traced from, static/research/silla-ring-pommel-phoenix.jpg.",
+    "reading": "The rims and the row of beads round the ring (from the hall's own description; the photographed ring has worn dragons there); the black cord crossed over a gold grip; the tongues on the band and collar; the fuller along the back. The phoenix faces right, as in the photograph; the hall's text says left, so either flip the text or mirror the glb.",
+    "invention": "The blade shown bright, as made, not as dug up; the blade's exact cross-section.",
+    "preview": "scripts/blender/previews/relics/ring-sword.jpg",
+    "kb": 606
   }
 ]
