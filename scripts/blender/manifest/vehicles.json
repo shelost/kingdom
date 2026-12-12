@@ -5,7 +5,7 @@
     "glb": "/models/vehicles/gaema-horse.glb",
     "script": "scripts/blender/gaema-horse.py",
     "triangles": 36854,
-    "kb": 888,
+    "kb": 1075,
     "code": {
       "import": "import { figureGeometry } from '$lib/stage/build/people'",
       "call": "figureGeometry('cavalry', 'goguryeo')"
@@ -125,7 +125,7 @@
     "glb": "/models/vehicles/silla-ship.glb",
     "script": "scripts/blender/silla-ship.py",
     "triangles": 25994,
-    "kb": 852,
+    "kb": 853,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('silla', 'silla', RIG, { row: false, afloat: true, state: SHIPS })"
