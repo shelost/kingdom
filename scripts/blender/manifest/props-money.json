@@ -148,5 +148,35 @@
   "invention": "The ties (a strip of the same cloth); the number of folds.",
   "preview": "scripts/blender/previews/props/hemp-bolt.jpg",
   "kb": 249
+ },
+ {
+  "id": "tally-and-tags",
+  "title": "A split tally and three Haman cargo tags (각목·함안 성산산성 하찰)",
+  "glb": "/models/props/tally-and-tags.glb",
+  "script": "scripts/blender/tally-and-tags.py",
+  "triangles": 4189,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('tally-and-tags')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id tally-and-tags, category writing, nation silla, mount vessel. Also for a fort's granary, a tax cart and a clerk's table.",
+  "up": "glTF Y-up. The tally's halves lie at the back (-Z) along X, the three tags fan out in front. Origin on the floor at the middle; a few millimetres high.",
+  "camera": {
+   "both": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ]
+  },
+  "record": "Book of Liang 54 on Silla: 無文字 刻木爲信. Haman Seongsan fort (about 561-592): 309 wooden tablets, most cargo tags sent with grain: average 16.3 x 2.3 x 0.6 cm, V notches or a hole for the string, some pointed, mostly pine; they name place, village, man, grain and measure (…稗石).",
+  "reading": "The tally's length, notch pattern and wood; the tags' exact outlines.",
+  "invention": "The wording of each tag, made on the tags' formula: 仇利伐, 古阤 and 甘文城 are real place names on the tags; the villages and men are ours.",
+  "preview": "scripts/blender/previews/props/tally-and-tags.jpg",
+  "kb": 168
  }
 ]
