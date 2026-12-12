@@ -178,5 +178,35 @@
   "invention": "The wording of each tag, made on the tags' formula: 仇利伐, 古阤 and 甘文城 are real place names on the tags; the villages and men are ours.",
   "preview": "scripts/blender/previews/props/tally-and-tags.jpg",
   "kb": 168
+ },
+ {
+  "id": "mokgan-bundle",
+  "title": "Mokgan: a tied bundle of ten tablets and the Wolseong four-sided letter (목간 木簡)",
+  "glb": "/models/props/mokgan-bundle.glb",
+  "script": "scripts/blender/mokgan-bundle.py",
+  "triangles": 8477,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('mokgan-bundle')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id mokgan-bundle, category writing, nation silla, mount vessel; the wiki's mokgan entry points here. Also for an office shelf, a granary clerk and a messenger's pouch.",
+  "up": "glTF Y-up. The bundle lies along X at the back (-Z), the four-sided tablet in front, one written face up and one toward the viewer. Origin on the floor at the middle.",
+  "camera": {
+   "both": [
+    0.22,
+    0.22,
+    0.32
+   ],
+   "target": [
+    0,
+    0.01,
+    0
+   ]
+  },
+  "record": "Wolseong moat, Gyeongju (late 5th to early 7th century): about 130 tablets and more since 2016, some four-sided; one is a letter to a superior, 大烏知郞足下, asking leave to buy paper for a sutra. Neungsan-ri, Buyeo: tablets 7.8-46 cm long, 1.5-3.7 cm wide; Buyeo's 支藥兒食米記 is four-sided and over 44 cm.",
+  "reading": "The tablets at 25 x 3 x 0.6 cm; the bundle of ten and its cord; the four-sided tablet at 26 cm, 2.4 cm square; the letter's text as given in the 2017 readings, set in a modern face.",
+  "invention": "The rice issue written on the bundle's top tablet, on the formula of the Buyeo ration tablet.",
+  "preview": "scripts/blender/previews/props/mokgan-bundle.jpg",
+  "kb": 259
  }
 ]
