@@ -124,6 +124,8 @@ export function buildHarbour(_opts: BuildOptions): SiteBuild {
 	placeGlb(root, '/models/sites/gaya-harbour.glb', 0, BANK, 0);
 
 	/* the ships: a Wa ship and a Gaya one at the stage, afloat; another hull on the mudflat */
+	// the money builder's pan balance with Daho-ri's bronze ring weights, on the weighing mat
+	placeGlb(root, '/models/props/balance-and-weights.glb', 0.8, BANK + 0.02, -4.6, { yaw: 0.4 });
 	placeGlb(root, '/models/vehicles/yamato-ship.glb', -3.3, 0, 21);
 	placeGlb(root, '/models/vehicles/silla-ship.glb', 4.4, 0, 22);
 	const BEACH: P2 = [44, 14];
