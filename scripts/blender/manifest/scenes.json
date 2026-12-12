@@ -13,7 +13,18 @@
 		},
 		"where": "Stage site 'moon' (src/lib/stage/build/moon.ts, buildMoon) and the walk (src/routes/stage/walk). Add the glb's scene to `root` at the origin, unrotated, unscaled: it is in the stage's own metres (+x east, +y up, +z south). It stands in for the `core` mesh (keep building `core` for its userData.sample and userData.grid, which the walk's physics and the halls read, but do not add it to the scene, or set it visible = false). The heights are the same function sampled every 2.5 m, so everything the code places on `ground(x, z)` still stands on it. It also stands in for: riverWater(b) (node water-namcheon), the water and 'courses' skirt in moatWork(b) (nodes water-pit-moat-0..5, water-stone-moat, stone-moat-wall, stone-moat-bank), crestWalk(b) (the crest walk is painted into the ground picture), and the 'wolji-meadow' / 'wolji-islands' groups (nodes wolji-meadow, wolji-island-0..2). Era: nodes that change with the year carry glTF extras.era = {from?, to?} (from inclusive, to exclusive), which GLTFLoader puts in userData.era, the stage's own convention for era layers: pit-moat water and stone-moat-bank and wolji-meadow to 680; stone-moat-wall, water-stone-moat, water-wolji and the islands from 680. Water nodes also carry userData.water = true: swap their material for the stage's water material (p.water) if wanted. The ground material is one 4096 × 3160 colour picture on UV 0 (sky occlusion baked in) and a tiling normal map on UV 1 (4 m); with the stage's grass (walk.mats.ground) the code may set the normal map's repeat as it likes. The near tile (NEAR, sunkUnder) still sinks under the core as before.",
 		"up": "glTF Y-up, in the stage's frame exactly: origin is the stage origin (survey origin), +X east, +Z south, Y metres above the site datum. Covers CORE: x −700…700, z −560…520.",
-		"camera": { "both": [560, 470, 900], "target": [-10, 0, -10] },
+		"camera": {
+			"both": [
+				560,
+				470,
+				900
+			],
+			"target": [
+				-10,
+				0,
+				-10
+			]
+		},
 		"record": "The crescent of earthen rampart, ~890 m east–west and ~260 m north–south, its south side over the Namcheon (survey outline from OpenStreetMap as the stage has it). Heaped and rammed earth on a stone-filled footing (west wall, reported 2021: begun mid-4th century, finished early 5th). North of the wall a chain of dug pond-moats (수혈해자), 4th–7th century, with mud beds; replaced after unification by stone-lined moats (석축해자) of river stone and split granite in rough courses. Wolji dug in 674 east of the crescent, three islands. Gyerim grove; the Daereungwon tombs to the north-west. (Gyeongju National Research Institute of Cultural Heritage, Wolseong excavations 2014–.)",
 		"reading": "Decomposed-granite soil (pale buff, 마사토) on courts and trodden ways; pale granite gravel in the stream; summer turf on the rampart and the fields; leaf litter under the grove; rice, millet and stubble fields on the Namcheon floodplain; a grassed rampart with a trodden walk along its crest.",
 		"invention": "The fine pattern of the ground; the layout of the fields and bunds; the coursing of the stone moat's wall and the batter of its face; everything the stage's plan marks as placed (the courts and offices inside the crescent, the hwarang drill yard). At the stone moat 69 ground posts are lifted to the lip behind them so the wall shows clean; elsewhere the heights are the stage's.",
@@ -26,15 +37,35 @@
 		"glb": "/models/scenes/wolseong-gate-east.glb",
 		"script": "scripts/blender/wolseong-gate.py --variant east",
 		"triangles": 44488,
-		"kb": 980,
+		"kb": 978,
 		"code": {
 			"import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
 			"call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [4.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: 'door', n: 'open', e: 'wall', w: 'wall' }, steps: [] }, 'gate-east') for gt = GATES[2] (id 'east')"
 		},
 		"where": "Wolseong (stage 'moon' and the walk), the east gate in the rampart. Place at the stage position (290.3, 6.55, -153.3) (GATES[2].at, y = INNER + 0.05) with rotation.y = 2.774382870531916 (GATES[2].yaw), scale 1. It replaces the walk's hall 'gate-east'; keep that hall's solids (collision) and its landmark, braziers and guards.",
-		"place": [{ "at": [290.3, 6.55, -153.3], "yaw": 2.774382870531916 }],
+		"place": [
+			{
+				"at": [
+					290.3,
+					6.55,
+					-153.3
+				],
+				"yaw": 2.774382870531916
+			}
+		],
 		"up": "glTF Y-up. Origin at the middle of the stone platform's foot. The gate's outer face (doors' outside, the hall spec's 's' face) is toward +Z, as the code hall's front before it is turned.",
-		"camera": { "both": [9, 4.5, 12], "target": [0, 3.6, 0] },
+		"camera": {
+			"both": [
+				9,
+				4.5,
+				12
+			],
+			"target": [
+				0,
+				3.6,
+				0
+			]
+		},
 		"record": "The east gate site, dug 1979–80: one bay across the front and two bays deep, with a moat outside. Silla building of the 6th–7th century (Hwangnyongsa, Bunhwangsa, the Wolji halls, Gameunsa): frame-type stone platform (지대석, 면석 with posts, 갑석), round-topped foundation stones, grey fired tiles with lotus end tiles (수막새), chimi at the ridge ends.",
 		"reading": "Doors hung on the middle row of columns; plastered walls along the flanks; one-step bracket sets (주두, 첨차, 소로) and inverted-V struts between columns; swelling columns (배흘림); iron-oxide red on the timber, restrained green on the brackets.",
 		"invention": "The roof's pitch and overhang, the door studs and bands, the timber sizes, the shades of the colours.",
@@ -46,19 +77,44 @@
 		"title": "Wolseong's west and river gate pavilions (3 bays × 2 bays)",
 		"glb": "/models/scenes/wolseong-gate-west.glb",
 		"script": "scripts/blender/wolseong-gate.py --variant west",
-		"triangles": 0,
-		"kb": 0,
+		"triangles": 70680,
+		"kb": 1298,
 		"code": {
 			"import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
 			"call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [3.4, 4.4, 3.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: ['wall', 'door', 'wall'], n: 'open', e: 'wall', w: 'wall' }, steps: [] }, `gate-${gt.id}`) for gt = GATES[0] ('west') and GATES[1] ('south')"
 		},
 		"where": "Wolseong (stage 'moon' and the walk): the west gate and the river (south) gate, the same model twice. West at (-439.4, 6.55, 127.5), rotation.y = -1.7754381366246683; river gate at (-409.2019978492025, 6.55, 182.60444229608817), rotation.y = -1.4522216146917968 (GATES[0], GATES[1]; y = INNER + 0.05). Replaces the walk's halls 'gate-west' and 'gate-south'; keep their solids, landmarks, braziers and guards.",
 		"place": [
-			{ "at": [-439.4, 6.55, 127.5], "yaw": -1.7754381366246683 },
-			{ "at": [-409.2019978492025, 6.55, 182.60444229608817], "yaw": -1.4522216146917968 }
+			{
+				"at": [
+					-439.4,
+					6.55,
+					127.5
+				],
+				"yaw": -1.7754381366246683
+			},
+			{
+				"at": [
+					-409.2019978492025,
+					6.55,
+					182.60444229608817
+				],
+				"yaw": -1.4522216146917968
+			}
 		],
 		"up": "glTF Y-up. Origin at the middle of the stone platform's foot. Outer face (doors' outside) toward +Z.",
-		"camera": { "both": [12, 4.5, 15], "target": [0, 3.6, 0] },
+		"camera": {
+			"both": [
+				12,
+				4.5,
+				15
+			],
+			"target": [
+				0,
+				3.6,
+				0
+			]
+		},
 		"record": "A gate site in the west wall is known from the 2015– digs (with the sacrifice in the footing beside it); its plan is not published as bays, so the three-bay form is the code's. Silla building language as for the east gate.",
 		"reading": "As for the east gate; the side bays of the middle row walled in plaster, the doors in the middle bay.",
 		"invention": "The three-bay plan of the west gate; the river gate's place (the stage marks it placed); the roof, studs, sizes and shades.",
