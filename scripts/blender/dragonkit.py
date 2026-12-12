@@ -95,15 +95,23 @@ def plate(name, outline, holes, thick, xf, smooth=False, max_edge=None):
     bkit.scene.collection.objects.link(ob)
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     if max_edge:
-        # cut the long edges of the fill, a few rounds; each cut is at most halved again
+        # cut the long edges of the fill (along s, so none spans the bend as a chord; and any edge longer
+        # than twice that, so the faces stop being slivers), then even the triangles out on each face of
+        # the slab: slivers bake with dark streaks (the light's rays start inside the plate)
         bm = bmesh.new()
         bm.from_mesh(me)
-        for _ in range(4):
-            long = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > max_edge]
+        for _ in range(5):
+            long = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > max_edge
+                    or (e.verts[0].co.xy - e.verts[1].co.xy).length > 2.5 * max_edge]
             if not long:
                 break
             bmesh.ops.subdivide_edges(bm, edges=long, cuts=1, use_grid_fill=False)
             bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3], quad_method='SHORT_EDGE', ngon_method='BEAUTY')
+        bm.normal_update()
+        caps = [f for f in bm.faces if abs(f.normal.z) > 0.99]
+        inner = [e for e in bm.edges if not e.is_boundary and all(abs(g.normal.z) > 0.99 for g in e.link_faces)
+                 and abs(e.link_faces[0].normal.z - e.link_faces[1].normal.z) < 0.01]
+        bmesh.ops.beautify_fill(bm, faces=caps, edges=inner)
         bm.to_mesh(me)
         bm.free()
     faces = add_mesh(name, me, lambda c: xf(c.x, c.y, c.z), smooth)
