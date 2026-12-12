@@ -148,5 +148,65 @@
     "invention": "The mask's features; the counts of feathers and scales.",
     "preview": "scripts/blender/previews/relics/tang-helm.jpg",
     "kb": 1247
+  },
+  {
+    "id": "goguryeo-helm",
+    "title": "Goguryeo winged and horned helmet",
+    "glb": "/models/relics/goguryeo-helm.glb",
+    "script": "scripts/blender/goguryeo-helm.py",
+    "triangles": 26858,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: goguryeoHornHelm",
+      "call": "goguryeoHornHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'goguryeo-helm' (make: goguryeoHornHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet. The bowl and plume rise to about y 0.3; the wings to y 0.16; the neck guard hangs to about y -0.1.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Goguryeo tomb murals (Anak tomb 3, 357; Samsilchong, Tonggou tomb 12): a tall peaked helmet with a knob and plume at the crown and a red plate standing up and out at each temple (static/research/goguryeo-armoured-cavalry-mural.jpg). The Achasan fort helmets: bowls of long narrow iron strips riveted edge to edge, lamellar neck and cheek guards.",
+    "reading": "The red wings as cheek plates hinged at the brow and swung up, lacquered red over iron, rimmed in gilt; the short gilt horns at the brow (the code's goguryeoHornHelm has horns and no wings; at the author's word this model has both); the flame plate over the brow.",
+    "invention": "The counts of strips, rivets and lamellae; the veining on the wings.",
+    "preview": "scripts/blender/previews/relics/goguryeo-helm.jpg",
+    "kb": 749
+  },
+  {
+    "id": "gesomun-helm",
+    "title": "Yeon Gesomun's winged helmet",
+    "glb": "/models/relics/gesomun-helm.glb",
+    "script": "scripts/blender/goguryeo-helm.py --variant gesomun-helm",
+    "triangles": 26858,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: gesomunWingHelm",
+      "call": "gesomunWingHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'gesomun-helm' (make: gesomunWingHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet. The bowl and plume rise to about y 0.3; the wings to y 0.16; the neck guard hangs to about y -0.1.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "As goguryeo-helm: the mural helmets of Goguryeo and the iron strip bowls of the Achasan forts.",
+    "reading": "The same helmet in Yeon's house black iron, its wings red lacquer rimmed in gilt, gilt horns, a crimson plume.",
+    "invention": "The chronicle's own: the three-legged crow in its sun on the plate over the brow, the colours.",
+    "preview": "scripts/blender/previews/relics/gesomun-helm.jpg",
+    "kb": 708
   }
 ]
