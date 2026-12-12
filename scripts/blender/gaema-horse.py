@@ -519,7 +519,9 @@ def wrap(f, a0, a1, n, lift=0.0, zc=1.02):
 rows = [wrap(S0 - 0.07 + (S1 - S0 + 0.14) * i / 10, math.radians(-62), math.radians(62), 16, 0.0) for i in range(11)]
 grid_surface('pad', rows)
 grid_surface('pad', [list(reversed(r)) for r in rows])
-for sx in (-1, 1):
+# the flaps hang only on the bare horse: on the armoured one the bard covers the flanks, and the murals
+# show the rider's legs and stirrups straight over the plates
+for sx in ((-1, 1) if BARE else ()):
     rows = []
     for i in range(7):
         f = S0 + 0.03 + (S1 - S0 - 0.06) * i / 6
@@ -654,22 +656,29 @@ nt, b = make(M, 'eye', 0.15)
 b.inputs['Base Color'].default_value = (0.01, 0.006, 0.004, 1)
 
 
-def iron(name, rough, lo, hi, rust):
+def iron(name, rough, lo, hi, rust, worn):
+    """Blackened forged iron (the finds are rust now; new, the plates were dark and oiled): a little
+    rust in patches, rougher than the bare metal, and the edges worn bright where they rub."""
     nt, b = make(M, name, rough, 1.0)
     c = coord(nt)
     base = ramp(nt, noise(nt, 55, 3, c), [(0.3, lo), (0.7, hi)])
-    r = ramp(nt, noise(nt, 9, 6, c), [(0.55, (0, 0, 0)), (0.75, (1, 1, 1))])
+    r = ramp(nt, noise(nt, 9, 6, c), [(0.6, (0, 0, 0)), (0.78, (1, 1, 1))])
     col = mix_rgb(nt, r, base, rust)
-    col = mix_rgb(nt, edge_mask(nt, 0.012), col, tuple(min(1, x * 1.5) for x in hi))
+    wear = edge_mask(nt, 0.01)
+    col = mix_rgb(nt, wear, col, worn)
     link(nt, col, b.inputs['Base Color'])
+    bkit.rough_map(nt, b, bkit.math_node(nt, 'SUBTRACT', bkit.math_node(nt, 'MAXIMUM', r, 0.0), bkit.math_node(nt, 'MULTIPLY', wear, 0.5)), rough, 0.85)
+    bkit.bump(nt, b, noise(nt, 140, 4, c), 0.25, 0.002)
 
 
-iron('iron', 0.42, (0.2, 0.2, 0.21), (0.36, 0.36, 0.38), (0.2, 0.14, 0.1))
-iron('chamfron', 0.4, (0.2, 0.2, 0.21), (0.34, 0.34, 0.36), (0.2, 0.14, 0.1))
-iron('tackIron', 0.5, (0.12, 0.12, 0.125), (0.2, 0.2, 0.21), (0.14, 0.1, 0.08))
+iron('iron', 0.5, (0.07, 0.07, 0.072), (0.13, 0.13, 0.135), (0.17, 0.1, 0.06), (0.36, 0.35, 0.34))
+iron('chamfron', 0.45, (0.08, 0.08, 0.082), (0.14, 0.14, 0.145), (0.17, 0.1, 0.06), (0.4, 0.39, 0.38))
+iron('tackIron', 0.55, (0.06, 0.06, 0.062), (0.11, 0.11, 0.115), (0.15, 0.09, 0.05), (0.3, 0.29, 0.28))
 nt, b = make(M, 'gilt', 0.32, 1.0)
 col = ramp(nt, noise(nt, 30, 4, coord(nt)), [(0.4, (0.72, 0.5, 0.2)), (0.6, (0.93, 0.7, 0.3))])
-link(nt, mix_rgb(nt, ramp(nt, noise(nt, 6, 5, coord(nt)), [(0.6, (0, 0, 0)), (0.8, (1, 1, 1))]), col, (0.3, 0.24, 0.12)), b.inputs['Base Color'])
+tarn = ramp(nt, noise(nt, 6, 5, coord(nt)), [(0.6, (0, 0, 0)), (0.8, (1, 1, 1))])
+link(nt, mix_rgb(nt, tarn, col, (0.3, 0.24, 0.12)), b.inputs['Base Color'])
+bkit.rough_map(nt, b, tarn, 0.28, 0.7)
 for nm, lo, hi, rg in (('edging', (0.3, 0.02, 0.015), (0.42, 0.04, 0.03), 0.8), ('pad', (0.26, 0.03, 0.02), (0.36, 0.05, 0.035), 0.9),
                        ('leather', (0.05, 0.03, 0.018), (0.09, 0.055, 0.03), 0.6), ('saddle', (0.035, 0.012, 0.01), (0.06, 0.02, 0.015), 0.4),
                        ('plume', (0.01, 0.009, 0.008), (0.035, 0.03, 0.028), 0.7)):
@@ -682,4 +691,6 @@ M = {k: v for k, v in M.items() if k in bkit.PARTS}
 VIEWS = (((3.4, -3.4, 1.6), (0, -0.2, 0.95), 40), ((3.6, -0.3, 1.1), (0, -0.25, 0.95), 40), ((-3.0, 2.8, 1.8), (0, -0.1, 0.9), 40), ((1.0, -2.6, 1.6), (0, -1.0, 1.35), 50))
 vkit.finish(OUT, M, {'horse': 0.5, 'iron': 1, 'chamfron': 0.25, 'mane': 0.25, 'eye': 0.03, 'edging': 0.25, 'pad': 0.25, 'leather': 0.25,
                      'saddle': 0.25, 'gilt': 0.25, 'tackIron': 0.25, 'plume': 0.25},
-            tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.25, ground=0.0)
+            tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.25, ground=0.0,
+            pbr=('iron', 'chamfron', 'tackIron', 'gilt'), pbr_scale=0.5,
+            thin=('pad', 'saddle', 'leather', 'plume', 'eye'), solid=('edging', 'tackIron'))
