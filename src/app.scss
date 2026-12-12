@@ -101,6 +101,9 @@ hairlines instead of boxes, small radii, almost no shadow. */
 	--ink: #111111;
 	--rule: #111111;
 	--brush: 'Nanum Brush Script', 'Noto Serif KR', serif;
+	/* Korean hanja: Stele, our square stone-cut face (docs/brain/art/stele-font.md). It holds only hanja,
+	   so Hangul and Latin in the same run fall through to Noto Serif KR. Tang and Yamato writing keep their own faces. */
+	--stele: 'Stele', 'Noto Serif KR', serif;
 	/* Platypi for titles, subtitles and years; the chronicle itself reads in Inter */
 	--serif: 'Platypi', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
 	--sans: 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

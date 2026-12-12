@@ -31,3 +31,6 @@ static/biyam/
 
 # raw image-to-3D exports (hundreds of MB): kept on disk, never in git or the deploy
 /static/3d/
+
+# Stele font: glyphs already drawn, reused by scripts/stele-font/build.mjs
+scripts/.cache/stele-font/

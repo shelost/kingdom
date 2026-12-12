@@ -1,0 +1,370 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Stele glyphs</title>
+<!--
+	Draws Stele glyphs and writes their outlines as JSON into the #out element.
+	build.mjs opens this page in headless Chrome: glyphs.html?chars=<characters>.
+
+	Stele is the average of four open (OFL) fonts, each character stretched to fill its square,
+	its outline smoothed where it bends (round corners), and its edge lightly worn.
+	The four fonts come from Google Fonts; nothing of theirs is saved, only Stele's outlines.
+-->
+<link
+	rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Stick&family=Shippori+Antique+B1&family=Kiwi+Maru:wght@500&family=Chiron+GoRound+TC:wght@500&display=block"
+/>
+<pre id="out"></pre>
+<script>
+	// ——— The recipe. Change it here and rebuild (pnpm stele-font). ———
+	const FONTS = [
+		{ name: 'Stick', weight: 400 },
+		{ name: 'Shippori Antique B1', weight: 400 },
+		{ name: 'Kiwi Maru', weight: 500 },
+		{ name: 'Chiron GoRound TC', weight: 500 }
+	];
+	const RECIPE = {
+		clamp: 9, // distances past this many pixels count the same when averaging
+		soften: 2, // box-blur radius over the averaged field
+		round: 10, // corner-rounding steps; busy characters get fewer
+		bias: -1.3, // pixels added to the edge (negative: a little lighter)
+		wear: 0.9 // depth of the worn edge
+	};
+
+	const N = 240; // working canvas, pixels
+	const EM = 196; // em square on the canvas
+	const INF = 1e10;
+	const UPM = 1000;
+	const ASCENT = 880;
+
+	const work = document.createElement('canvas');
+	work.width = work.height = N;
+	const ctx = work.getContext('2d', { willReadFrequently: true });
+
+	/** Alpha of one character drawn on the canvas, optionally through a transform. */
+	function alpha(ch, font, transform) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, N, N);
+		if (transform) ctx.setTransform(transform[0], 0, 0, transform[1], transform[2], transform[3]);
+		ctx.font = font;
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'alphabetic';
+		ctx.fillStyle = '#000';
+		ctx.fillText(ch, N / 2, (N - EM) / 2 + EM * 0.88);
+		const data = ctx.getImageData(0, 0, N, N).data;
+		const a = new Uint8Array(N * N);
+		for (let i = 0; i < N * N; i++) a[i] = data[i * 4 + 3];
+		return a;
+	}
+
+	function same(a, b) {
+		for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+		return true;
+	}
+
+	/** Squared Euclidean distance transform, in place (Felzenszwalb and Huttenlocher). */
+	function edt(f) {
+		const d = new Float64Array(N), v = new Int32Array(N), z = new Float64Array(N + 1), col = new Float64Array(N);
+		const run = (get, set) => {
+			for (let q = 0; q < N; q++) col[q] = get(q);
+			let k = 0;
+			v[0] = 0; z[0] = -INF; z[1] = INF;
+			for (let q = 1; q < N; q++) {
+				let s;
+				for (;;) {
+					const p = v[k];
+					s = (col[q] + q * q - (col[p] + p * p)) / (2 * q - 2 * p);
+					if (s <= z[k]) k--;
+					else break;
+				}
+				k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+			}
+			k = 0;
+			for (let q = 0; q < N; q++) {
+				while (z[k + 1] < q) k++;
+				const p = v[k];
+				d[q] = (q - p) * (q - p) + col[p];
+			}
+			for (let q = 0; q < N; q++) set(q, d[q]);
+		};
+		for (let x = 0; x < N; x++) run((y) => f[y * N + x], (y, val) => (f[y * N + x] = val));
+		for (let y = 0; y < N; y++) run((x) => f[y * N + x], (x, val) => (f[y * N + x] = val));
+		return f;
+	}
+
+	/** Signed distance field of an alpha mask: positive inside, in pixels. */
+	function sdf(a) {
+		const inside = new Float64Array(N * N), outside = new Float64Array(N * N);
+		for (let i = 0; i < N * N; i++) {
+			const on = a[i] > 127;
+			outside[i] = on ? 0 : INF;
+			inside[i] = on ? INF : 0;
+		}
+		edt(outside);
+		edt(inside);
+		const s = new Float32Array(N * N);
+		for (let i = 0; i < N * N; i++) s[i] = Math.sqrt(inside[i]) - Math.sqrt(outside[i]) + (a[i] - 127.5) / 255;
+		return s;
+	}
+
+	/** One font's character, stretched to fill 90% of the square, as a distance field; null if the font lacks it. */
+	function field(ch, font) {
+		const css = `${font.weight} ${EM}px "${font.name}", Courier`;
+		const a0 = alpha(ch, css);
+		if (same(a0, alpha(ch, `${font.weight} ${EM}px Courier`))) return null;
+		let x0 = N, x1 = 0, y0 = N, y1 = 0;
+		for (let y = 0; y < N; y++)
+			for (let x = 0; x < N; x++)
+				if (a0[y * N + x] > 127) {
+					if (x < x0) x0 = x;
+					if (x > x1) x1 = x;
+					if (y < y0) y0 = y;
+					if (y > y1) y1 = y;
+				}
+		const bw = x1 - x0 + 1, bh = y1 - y0 + 1, target = EM * 0.9;
+		const clampScale = (v) => Math.max(0.9, Math.min(1.25, v));
+		const sx = bw > EM * 0.45 ? clampScale(target / bw) : 1;
+		const sy = bh > EM * 0.45 ? clampScale(target / bh) : 1;
+		const cx = (x0 + x1 + 1) / 2, cy = (y0 + y1 + 1) / 2;
+		return sdf(alpha(ch, css, [sx, sy, N / 2 - sx * cx, N / 2 - sy * cy]));
+	}
+
+	function hash(x, y, s) {
+		let h = (x * 374761393 + y * 668265263 + s * 982451653) | 0;
+		h = ((h ^ (h >>> 13)) * 1274126177) | 0;
+		return ((h ^ (h >>> 16)) >>> 0) / 4294967295 - 0.5;
+	}
+
+	function noise(x, y, scale, seed) {
+		const fx = x / scale, fy = y / scale, ix = Math.floor(fx), iy = Math.floor(fy);
+		const u = fx - ix, v = fy - iy, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+		return (
+			(hash(ix, iy, seed) * (1 - su) + hash(ix + 1, iy, seed) * su) * (1 - sv) +
+			(hash(ix, iy + 1, seed) * (1 - su) + hash(ix + 1, iy + 1, seed) * su) * sv
+		);
+	}
+
+	/** Two passes of a box blur of radius r. */
+	function blur(f, r) {
+		const o = new Float32Array(N * N), t = new Float32Array(N * N);
+		for (let pass = 0; pass < 2; pass++) {
+			for (let y = 0; y < N; y++)
+				for (let x = 0; x < N; x++) {
+					let s = 0, c = 0;
+					for (let k = -r; k <= r; k++) {
+						const xx = x + k;
+						if (xx >= 0 && xx < N) { s += f[y * N + xx]; c++; }
+					}
+					t[y * N + x] = s / c;
+				}
+			for (let y = 0; y < N; y++)
+				for (let x = 0; x < N; x++) {
+					let s = 0, c = 0;
+					for (let k = -r; k <= r; k++) {
+						const yy = y + k;
+						if (yy >= 0 && yy < N) { s += t[yy * N + x]; c++; }
+					}
+					o[y * N + x] = s / c;
+				}
+			f = o.slice();
+		}
+		return f;
+	}
+
+	function mask(F) {
+		const a = new Uint8Array(N * N);
+		for (let k = 0; k < N * N; k++) a[k] = Math.max(0, Math.min(255, (F[k] + 0.5) * 255));
+		return a;
+	}
+
+	/**
+	 * Round the corners: smooth the outline a little at a time, re-measuring the distance after each
+	 * step, so bends round over while straight strokes keep their width. A dot or short stroke that
+	 * would shrink away is put back as it was.
+	 */
+	function roundCorners(F0, steps) {
+		let F = F0;
+		for (let i = 0; i < steps; i++) {
+			const G = new Float32Array(N * N);
+			for (let k = 0; k < N * N; k++) G[k] = Math.max(-8, Math.min(8, F[k]));
+			F = sdf(mask(blur(G, 2)));
+		}
+		const label = new Int32Array(N * N).fill(-1), stack = [], out = F.slice();
+		let n = 0;
+		for (let k0 = 0; k0 < N * N; k0++) {
+			if (F0[k0] <= 0 || label[k0] >= 0) continue;
+			const pixels = [];
+			label[k0] = n;
+			stack.push(k0);
+			while (stack.length) {
+				const k = stack.pop();
+				pixels.push(k);
+				const x = k % N, y = (k / N) | 0;
+				for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+					const xx = x + dx, yy = y + dy;
+					if (xx < 0 || yy < 0 || xx >= N || yy >= N) continue;
+					const j = yy * N + xx;
+					if (F0[j] > 0 && label[j] < 0) { label[j] = n; stack.push(j); }
+				}
+			}
+			let kept = 0;
+			for (const k of pixels) if (F[k] > 0) kept++;
+			if (kept < 0.7 * pixels.length)
+				for (const k of pixels)
+					for (let dy = -3; dy <= 3; dy++)
+						for (let dx = -3; dx <= 3; dx++) {
+							const x = (k % N) + dx, y = ((k / N) | 0) + dy;
+							if (x >= 0 && y >= 0 && x < N && y < N) out[y * N + x] = Math.max(out[y * N + x], F0[y * N + x]);
+						}
+			n++;
+		}
+		return out;
+	}
+
+	/** The final Stele field for one character: inside where it is above zero. */
+	function stele(ch) {
+		let F = new Float32Array(N * N), count = 0;
+		for (const font of FONTS) {
+			const s = field(ch, font);
+			if (!s) continue;
+			count++;
+			for (let k = 0; k < N * N; k++) F[k] += Math.max(-RECIPE.clamp, Math.min(RECIPE.clamp, s[k]));
+		}
+		if (!count) return null;
+		for (let k = 0; k < N * N; k++) F[k] /= count;
+		F = blur(F, RECIPE.soften);
+		let ink = 0;
+		for (let k = 0; k < N * N; k++) if (F[k] > 0) ink++;
+		ink /= N * N;
+		const busy = Math.max(0.15, Math.min(1, (0.33 - ink) / (0.33 - 0.19)));
+		F = roundCorners(F, Math.max(1, Math.round(RECIPE.round * busy)));
+		const seed = ch.codePointAt(0);
+		for (let y = 0; y < N; y++)
+			for (let x = 0; x < N; x++)
+				F[y * N + x] += RECIPE.bias + RECIPE.wear * (noise(x, y, 13, seed) * 2.6 + noise(x, y, 5, seed + 7) * 1.3);
+		return F;
+	}
+
+	/** Closed outlines of F > 0 by marching squares, in canvas pixels. */
+	function trace(F) {
+		const M = N + 2; // a one-pixel border of outside all round
+		const v = (x, y) => (x < 0 || y < 0 || x >= N || y >= N ? -1 : F[y * N + x]);
+		const point = new Map(); // edge key -> [x, y]
+		const next = new Map(); // edge key -> next edge key
+		const edgePoint = (x0, y0, x1, y1) => {
+			const a = v(x0, y0), b = v(x1, y1), t = a / (a - b);
+			return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+		};
+		// Edge keys: horizontal edge from (x,y) to (x+1,y) is 2*(y*M+x); vertical from (x,y) to (x,y+1) is that +1.
+		const H = (x, y) => 2 * ((y + 1) * M + (x + 1));
+		const V = (x, y) => 2 * ((y + 1) * M + (x + 1)) + 1;
+		const link = (from, to, pf, pt) => {
+			point.set(from, pf);
+			point.set(to, pt);
+			next.set(from, to);
+		};
+		for (let y = -1; y < N; y++)
+			for (let x = -1; x < N; x++) {
+				const tl = v(x, y) > 0, tr = v(x + 1, y) > 0, br = v(x + 1, y + 1) > 0, bl = v(x, y + 1) > 0;
+				const c = (tl ? 8 : 0) | (tr ? 4 : 0) | (br ? 2 : 0) | (bl ? 1 : 0);
+				if (c === 0 || c === 15) continue;
+				const top = [H(x, y), () => edgePoint(x, y, x + 1, y)];
+				const bottom = [H(x, y + 1), () => edgePoint(x, y + 1, x + 1, y + 1)];
+				const left = [V(x, y), () => edgePoint(x, y, x, y + 1)];
+				const right = [V(x + 1, y), () => edgePoint(x + 1, y, x + 1, y + 1)];
+				// Each segment runs with the inside on its right (screen coordinates, y down).
+				const seg = (a, b) => link(a[0], b[0], a[1](), b[1]());
+				const centre = (v(x, y) + v(x + 1, y) + v(x + 1, y + 1) + v(x, y + 1)) / 4 > 0;
+				switch (c) {
+					case 1: seg(left, bottom); break;
+					case 2: seg(bottom, right); break;
+					case 3: seg(left, right); break;
+					case 4: seg(right, top); break;
+					case 5: if (centre) { seg(left, top); seg(right, bottom); } else { seg(left, bottom); seg(right, top); } break;
+					case 6: seg(bottom, top); break;
+					case 7: seg(left, top); break;
+					case 8: seg(top, left); break;
+					case 9: seg(top, bottom); break;
+					case 10: if (centre) { seg(top, right); seg(bottom, left); } else { seg(top, left); seg(bottom, right); } break;
+					case 11: seg(top, right); break;
+					case 12: seg(right, left); break;
+					case 13: seg(right, bottom); break;
+					case 14: seg(bottom, left); break;
+				}
+			}
+		const loops = [], seen = new Set();
+		for (const start of next.keys()) {
+			if (seen.has(start)) continue;
+			const loop = [];
+			let k = start;
+			while (k !== undefined && !seen.has(k)) {
+				seen.add(k);
+				loop.push(point.get(k));
+				k = next.get(k);
+			}
+			if (loop.length >= 3) loops.push(loop);
+		}
+		return loops;
+	}
+
+	/** Ramer–Douglas–Peucker on a closed loop. */
+	function simplify(loop, tol) {
+		// Split the loop at its two farthest-apart points and simplify each half.
+		let far = 0, best = 0;
+		for (let i = 1; i < loop.length; i++) {
+			const d = (loop[i][0] - loop[0][0]) ** 2 + (loop[i][1] - loop[0][1]) ** 2;
+			if (d > best) { best = d; far = i; }
+		}
+		const rdp = (pts) => {
+			if (pts.length < 3) return pts;
+			const [ax, ay] = pts[0], [bx, by] = pts[pts.length - 1];
+			const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+			let idx = 0, max = 0;
+			for (let i = 1; i < pts.length - 1; i++) {
+				const d = Math.abs((pts[i][0] - ax) * dy - (pts[i][1] - ay) * dx) / len;
+				if (d > max) { max = d; idx = i; }
+			}
+			if (max <= tol) return [pts[0], pts[pts.length - 1]];
+			const left = rdp(pts.slice(0, idx + 1)), right = rdp(pts.slice(idx));
+			return left.slice(0, -1).concat(right);
+		};
+		const a = rdp(loop.slice(0, far + 1)), b = rdp(loop.slice(far).concat([loop[0]]));
+		return a.slice(0, -1).concat(b.slice(0, -1));
+	}
+
+	/** Canvas pixels to font units (y up, em square from -120 to 880), drawn at 94% so lines breathe. */
+	function toUnits([x, y]) {
+		const s = (UPM / EM) * 0.94;
+		return [Math.round(500 + (x - N / 2) * s), Math.round(ASCENT - 500 + (N / 2 - y) * s)];
+	}
+
+	function outline(ch) {
+		const F = stele(ch);
+		if (!F) return null;
+		const contours = [];
+		for (const loop of trace(F)) {
+			const pts = simplify(loop, 0.7).map(toUnits);
+			const clean = pts.filter((p, i) => {
+				const q = pts[(i + pts.length - 1) % pts.length];
+				return p[0] !== q[0] || p[1] !== q[1];
+			});
+			let area = 0;
+			for (let i = 0; i < clean.length; i++) {
+				const [x0, y0] = clean[i], [x1, y1] = clean[(i + 1) % clean.length];
+				area += x0 * y1 - x1 * y0;
+			}
+			if (clean.length >= 3 && Math.abs(area) > 2 * 60) contours.push(clean.flat());
+		}
+		return contours;
+	}
+
+	(async () => {
+		const chars = [...new URLSearchParams(location.search).get('chars') ?? ''];
+		const text = chars.join('');
+		await Promise.all(FONTS.map((f) => document.fonts.load(`${f.weight} 40px "${f.name}"`, text).catch(() => null)));
+		await document.fonts.ready;
+		const out = {};
+		for (const ch of chars) out[ch] = outline(ch);
+		document.getElementById('out').textContent = JSON.stringify(out);
+		document.title = 'done';
+	})();
+</script>
