@@ -315,10 +315,14 @@ export function buildSuhyeol(_opts: BuildOptions): SiteBuild {
 		for (const path of [up, down]) for (const [px, pz] of path) if (Math.abs(px - x) < 7 && Math.abs(pz - z) < 7) return true;
 		return false;
 	};
-	const clear = (x: number, z: number) => nearCaves(x, z) < 47 || nearWay(x, z) || Math.hypot(x - SEAT.x, z - SEAT.z) < 30;
-	scatterTrees(forest, g, NEAR, 7000, rand, (x, z) => foot(x, z) > 6 && !clear(x, z), (r) => (r > 0.4 ? 'broad' : r > 0.12 ? 'pine' : 'maple'), [9, 16]);
+	// the woods run on over the patches' outer soil, so no square clearing shows round the caves; trees
+	// there stand on the patch's own heights, and keep off the crags, the terraces and anything steep
+	const onPatch: Ground = { ...g, height: stand };
+	const steep = (x: number, z: number) => Math.abs(stand(x + 2, z) - stand(x - 2, z)) + Math.abs(stand(x, z + 2) - stand(x, z - 2)) > 3.2;
+	const clear = (x: number, z: number) => nearCaves(x, z) < 31 || (nearCaves(x, z) < 47 && steep(x, z)) || nearWay(x, z) || Math.hypot(x - SEAT.x, z - SEAT.z) < 30;
+	scatterTrees(forest, onPatch, NEAR, 7000, rand, (x, z) => foot(x, z) > 6 && !clear(x, z), (r) => (r > 0.4 ? 'broad' : r > 0.12 ? 'pine' : 'maple'), [9, 16]);
 	scatterTrees(forest, g, { minX: -700, maxX: 700, minZ: 560, maxZ: 800 }, 1500, rand, (x, z) => z - riverZ(x) > RIVER_HALF + 40, (r) => (r > 0.5 ? 'broad' : 'pine'), [9, 15]);
-	scatterCover(cover, g, NEAR, 9000, rand, (x, z) => !clear(x, z) && Math.abs(z - riverZ(x)) > RIVER_HALF + 6, 1);
+	scatterCover(cover, onPatch, NEAR, 9000, rand, (x, z) => !clear(x, z) && Math.abs(z - riverZ(x)) > RIVER_HALF + 6, 1);
 
 	/* the people: the procession on the way, the gathering at the water, the bearers, the shaman at the mouth */
 	const folk = new Folk('goguryeo', stand, 1983);
