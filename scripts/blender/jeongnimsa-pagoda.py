@@ -1,7 +1,7 @@
 """
 The five-storey stone pagoda of Jeongnimsa (정림사지 오층석탑), in Baekje's last capital Sabi, stone by stone.
 
-    /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/jeongnimsa-pagoda.py -- \
+    ~/blender/blender -b --python scripts/blender/jeongnimsa-pagoda.py -- \
         static/models/sites/jeongnimsa-pagoda.glb [--preview <png>] [--quick]
 
 RECORD (it stands in Buyeo; Encyclopedia of Korean Culture, 부여 정림사지 오층석탑): granite, 8.33 m, 149 stones.
@@ -168,17 +168,19 @@ print('[jeongnimsa] height', round(z, 3))
 sk.chamfer('base', 0.014)
 sk.chamfer('body', 0.012)
 sk.chamfer('roof', 0.010)
-sk.cull_hidden(0.02, skip=('core',))
+sk.cull_hidden(0.02, skip=('core', 'roof', 'roofRib'))
 print('[jeongnimsa] triangles', sk.tris())
 
 # ------------------------------------------------------------------ materials
 M = {}
-sk.granite(M, 'base', base=(0.40, 0.365, 0.31), grime=(-0.1, 0.9), lichen=0.6, streaks=0.3)
-sk.granite(M, 'body', base=(0.45, 0.41, 0.345), grime=None, lichen=0.4, streaks=0.5)
-sk.granite(M, 'roof', base=(0.42, 0.385, 0.33), grime=None, lichen=0.65, streaks=0.35)
+# Buyeo granite as it stands: warm grey, black streaks under every roof's eave, grey-green and pale lichen
+PALE = (0.55, 0.55, 0.5)
+sk.granite(M, 'base', base=(0.40, 0.365, 0.31), grime=(-0.1, 0.9), lichen=0.6, streaks=0.3, lichen_pale=PALE)
+sk.granite(M, 'body', base=(0.45, 0.41, 0.345), grime=None, lichen=0.4, streaks=0.6, lichen_pale=PALE)
+sk.granite(M, 'roof', base=(0.42, 0.385, 0.33), grime=None, lichen=0.65, streaks=0.35, lichen_pale=PALE)
 sk.granite(M, 'roofRib', base=(0.42, 0.385, 0.33), grime=None, lichen=0.5, streaks=0.0, edge=0.0, vary=0.0)
 sk.flat(M, 'core', (0.05, 0.045, 0.04), 1.0)
 
 VIEWS = (((7.0, -13.0, 2.6), (0, 0, 4.3), 35), ((3.2, -5.2, 1.7), (0, 0, 2.7), 35), ((4.6, -6.0, 9.0), (0, 0, 5.6), 40))
 sk.finish(OUT, M, {'base': 0.5, 'body': 1, 'roof': 1, 'roofRib': 0.125, 'core': 0.0625}, tex=TEX, preview=PREVIEW, quick=QUICK,
-            views=VIEWS, ao_distance=0.5, ground=0.0)
+            views=VIEWS, ao_distance=0.5, ground=0.0, pbr=('base', 'body', 'roof'))

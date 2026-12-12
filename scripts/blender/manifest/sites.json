@@ -1,0 +1,152 @@
+[
+  {
+    "id": "cheomseongdae",
+    "title": "Cheomseongdae, the star-watching tower (첨성대)",
+    "glb": "/models/sites/cheomseongdae.glb",
+    "script": "scripts/blender/cheomseongdae.py",
+    "triangles": 37643,
+    "kb": 2033,
+    "code": {
+      "import": "$lib/stage/build/kit: cheomseongdae",
+      "call": "cheomseongdae(b, ID)"
+    },
+    "where": "Three places build it in code today. (1) src/lib/stage/build/minis.ts, the Gyeongju (Seorabeol) mini-site piece 'Cheomseongdae, the star-watching tower' at [129.219, 35.8347], make: (b) => cheomseongdae(b, ID), scale 3: load the glb at the piece's origin, rotation 0, scale 1 times the piece's scale. (2) src/lib/stage/build/moon.ts places the tower at plan.cheomseongdae (the swept ground box round its foot stays); load it at (cx, g.height(cx, cz), cz), rotation 0, scale 1, window to +z as the code has it. (3) src/lib/walk/palace.ts, during({ from: 647 }, 'cheomseongdae'): replaces the granite box, the 'courses' lathe, the four top boxes and the black window box; place at (cx, land.height(cx, cz), cz), rotation 0, scale 1; keep world.cyl and the landmark.",
+    "up": "glTF Y-up, metres, real size (9.17 m to the top of the 井 frame). The origin is on the ground at the centre of the base; the base's lower tier sinks 0.25 m below it. The window faces +Z (south, as kit.ts and walk/palace.ts place it).",
+    "camera": {
+      "both": [
+        8.5,
+        3.2,
+        17.0
+      ],
+      "target": [
+        0,
+        4.7,
+        0
+      ]
+    },
+    "record": "Gyeongju, Queen Seondeok's reign (632-647, Samguk Yusa); the 1962-63 survey: 9.17 m; a two-tier square base (5.36 m and 5.18 m a side); 27 round courses of dressed granite about 30 cm high, 4.93 m across at the foot and 2.85 m at the top, drawing in on a curve to about the 20th course; a window about 0.95 m square through courses 13-15 facing south, earth fill inside up to the 12th course; long tie stones crossing inside at courses 19-20 and 25-26 whose ends show on the face; a 井 frame of two tiers of four 3.06 m stones on top.",
+    "reading": "How many stones each course holds (the survey's total of about 362 is kept, the split per course is ours); how far the tie-stone ends stand proud; the half-lapped joints of the 井 frame; the weathering (grey granite going buff and rust-brown, dark crustose lichen, black rain streaks).",
+    "invention": "None.",
+    "preview": "scripts/blender/previews/sites/cheomseongdae.jpg"
+  },
+  {
+    "id": "hwangnyongsa-pagoda",
+    "title": "Hwangnyongsa's nine-storey wooden pagoda (황룡사 구층목탑)",
+    "glb": "/models/sites/hwangnyongsa-pagoda.glb",
+    "script": "scripts/blender/hwangnyongsa-pagoda.py",
+    "triangles": 117874,
+    "kb": 2440,
+    "code": {
+      "import": "$lib/stage/build/kit: woodPagoda",
+      "call": "woodPagoda(b, at(x, y, z + 18), 22, 9, 7)"
+    },
+    "where": "src/lib/stage/build/moon.ts, hwangnyongsa(): const top = woodPagoda(b, at(x, y, z + 18), 22, 9, 7) with b.setEra(645). Load the glb at (x, y, z + 18) (y = g.height(x, z) + 0.3), rotation 0, scale 1; its platform's top is 1.5 m above the origin, so drop it 1.2 m to keep the code's ground line if wanted. The label's height `top` becomes about 80 (use top = 80). Also src/lib/stage/build/minis.ts, the Gyeongju piece 'Hwangnyongsa's nine-storey wooden pagoda' (make: (b) => woodPagoda(b, ID, 16, 9, 7.4)): place at the piece's origin at scale 1 times the piece's scale (the code used a 16 m side; the model's platform is 22.2 m, the excavated size). Other woodPagoda calls (asuka.ts, gongbang.ts) are not Hwangnyongsa and should keep the code version.",
+    "up": "glTF Y-up, metres, real size: platform 22.2 m square and 1.5 m high, the top roof's peak at 63 m, the finial's jewel at 80 m. The origin is on the ground at the centre of the platform. Doors on all four faces; the stairs are on all four sides, so any rotation by 90 degrees fits.",
+    "camera": {
+      "both": [
+        80,
+        26,
+        150
+      ],
+      "target": [
+        0,
+        39,
+        0
+      ]
+    },
+    "record": "Samguk Yusa and the 872 sarira-pillar record (찰주본기): raised 645 (Queen Seondeok 14) at Jajang's urging by the Baekje master Abiji with 200 craftsmen; nine storeys; 225 feet in all, 42 for the finial and 183 below (about 80 m with the Goguryeo foot). The excavation (1976-83): a platform about 22 m a side, a plan of seven bays by seven on 8 x 8 column stones, the great central pillar stone. Burnt by the Mongols in 1238.",
+    "reading": "Everything above the platform: no drawing survives. Storeys after the nearest standing relatives, the 7th-century pagodas Baekje-trained builders raised in Japan (Horyu-ji): square storeys narrowing upward, deep tiled roofs on bracket sets, plastered walls between red columns, a door in each face's middle bay, a gilt-bronze finial (dew basin, inverted bowl, upturned flower, nine rings, water flame, jewel) with chains to the corners. Bays narrowing from 7 to 5 to 3; Korean corner lift; red ochre, green and white paint.",
+    "invention": "Storey heights and overhangs (set to reach 63 m at the top roof and 80 m at the jewel), the bracket sets' exact shape, the door leaves, the stairs' form.",
+    "preview": "scripts/blender/previews/sites/hwangnyongsa-pagoda.jpg"
+  },
+  {
+    "id": "jeongnimsa-pagoda",
+    "title": "The five-storey stone pagoda of Jeongnimsa (정림사지 오층석탑)",
+    "glb": "/models/sites/jeongnimsa-pagoda.glb",
+    "script": "scripts/blender/jeongnimsa-pagoda.py",
+    "triangles": 18560,
+    "kb": 2910,
+    "code": {
+      "import": "$lib/stage/build/kit: stonePagoda",
+      "call": "stonePagoda(b, at(x, y, z + 18), 5, 2.6, 1.6, 'courses')"
+    },
+    "where": "src/lib/stage/build/sabi.ts, jeongnimsa(): const top = stonePagoda(b, at(x, y, z + 18), 5, 2.6, 1.6, 'courses'). Load the glb at (x, y, z + 18) with y = g.height(x, z) + 0.3, rotation 0, scale 1; set top = 8.33 for the label. Also src/lib/stage/build/minis.ts, the Sabi piece 'Jeongnimsa's five-storey stone pagoda' (make: (b) => stonePagoda(b, ID, 5, 2.4, 2.2), scale 2.6): place at the piece's origin, scale 1 times the piece's scale. The other stonePagoda calls (realms.ts, gongbang.ts, moon.ts' Bunhwangsa) are not this pagoda.",
+    "up": "glTF Y-up, metres, real size (8.33 m to the top of the dew basin). The origin is on the ground at the centre; the ground stones sink 0.2 m below it. The faces look along the axes and are alike on all four sides.",
+    "camera": {
+      "both": [
+        7.0,
+        2.6,
+        13.0
+      ],
+      "target": [
+        0,
+        4.3,
+        0
+      ]
+    },
+    "record": "Buyeo, Baekje's last capital Sabi (Encyclopedia of Korean Culture, 부여 정림사지 오층석탑): granite, 8.33 m, 149 stones; eight long ground stones; a low single-tier base of 16 face stones with corner and middle posts under a capstone of 8 pieces; a first storey of 12 stones, corner pillars with entasis and two panels a face; storeys 2-5 of 4, 4, 2 and 1 stones, far lower than the first; under every roof two stepped support courses standing in for timber brackets; thin wide roof stones of several slabs with slightly lifted corners and hip ridges, a separate rest stone under each body above; of the finial only the dew basin remains. Not shown: the Tang inscription of 660 on the first storey (this is the pagoda before the fall).",
+    "reading": "Every width and height not named in the record (set from photographs and scaled to 8.33 m), how the roof slabs are divided, the weathering.",
+    "invention": "None.",
+    "preview": "scripts/blender/previews/sites/jeongnimsa-pagoda.jpg"
+  },
+  {
+    "id": "bunhwangsa-pagoda",
+    "title": "The brick-cut stone pagoda of Bunhwangsa (분황사 모전석탑)",
+    "glb": "/models/sites/bunhwangsa-pagoda.glb",
+    "script": "scripts/blender/bunhwangsa-pagoda.py",
+    "triangles": 55100,
+    "kb": 2529,
+    "code": {
+      "import": "$lib/stage/build/kit: stonePagoda",
+      "call": "stonePagoda(b, at(x, y, z + 6), 7, 6.4, 3.4, 'brick')"
+    },
+    "where": "src/lib/stage/build/moon.ts, bunhwangsa(): const top = stonePagoda(b, at(x, y, z + 6), 7, 6.4, 3.4, 'brick'). Load the glb at (x, y, z + 6) with y = g.height(x, z) + 0.3, rotation 0, scale 1; set top = 14.9 for the label. The model brings its own 13 m rubble platform and the four lions, so nothing else of the code pagoda is needed; the cloister and halls round it stay code.",
+    "up": "glTF Y-up, metres, real size: platform 13 m square and 1.06 m high (rising 0.36 m toward the tower), seven storeys to 14.9 m with the finial (the three that stand today end near 9.7 m). The origin is on the ground at the centre of the platform. A doorway with guardians on each of the four faces; lions on the four corners looking out.",
+    "camera": {
+      "both": [
+        15.0,
+        7.0,
+        27.0
+      ],
+      "target": [
+        0,
+        8.2,
+        0
+      ]
+    },
+    "record": "Gyeongju (Encyclopedia of Korean Culture, 경주 분황사 모전석탑; Samguk Sagi dates the temple to 634, Queen Seondeok's third year): a single platform of rough stones about 13 m a side and 1.06 m high, its top rising another 36 cm toward the tower; a granite lion on each corner; storeys of dark andesite cut small like brick; a first storey far larger than the rest, with a doorway in each face: granite frame, two stone door leaves, and a guardian (인왕) in relief on a granite slab either side; roofs stepping out below and back above, course by course. Three storeys stand, about 9.3 m.",
+    "reading": "Storeys 4-7 (sources say seven or nine; the stage builds seven, so this does, carrying the lower three's taper upward); the first storey's exact width and height (6.6 m and 3.3 m by eye from photographs); the count of stepping courses; the finial (dew basin, lotus and jewel, after the granite lotus that sits on top today).",
+    "invention": "The lions' and guardians' poses beyond 'seated lion' and 'guardian in a fighting stance'.",
+    "preview": "scripts/blender/previews/sites/bunhwangsa-pagoda.jpg"
+  },
+  {
+    "id": "hwangnyongsa-hall",
+    "title": "The central golden hall of Hwangnyongsa (황룡사 중금당)",
+    "glb": "/models/sites/hwangnyongsa-hall.glb",
+    "script": "scripts/blender/hwangnyongsa-hall.py",
+    "triangles": 43212,
+    "kb": 1551,
+    "code": {
+      "import": "$lib/stage/build/kit: hall",
+      "call": "hall(b, at(x, y, z - 40), { bays: [4.4, 4.6, 4.6, 4.8, 5.4, 4.8, 4.6, 4.6, 4.4], depth: [4.2, 4.6, 4.6, 4.2], colH: 6.2, base: 1.9, tiers: 2, steps: ['s'], roof: { chimi: true } })"
+    },
+    "where": "src/lib/stage/build/moon.ts, hwangnyongsa(): the `main` hall at at(x, y, z - 40). Load the glb at (x, y, z - 40), rotation 0 (front and stairs to +z as the code's steps: ['s']), scale 1; main.ridge for the label is about 17.8. The two side golden halls (hall(...) at x ± 52, seven bays) and the lecture hall keep the code version for now; scaled copies of this glb would be a reading. Also src/lib/stage/build/minis.ts, the Gyeongju piece 'Hwangnyongsa, Yellow Dragon Temple: its golden hall' (hallLite(b, M(0, -60), { w: 48, d: 26, base: 2.6, roofH: 13 })): place at (0, 0, -60) in the piece's frame, scale 1.",
+    "up": "glTF Y-up, metres, real size: 42.8 m by 17.6 m between column centres, a two-tier platform 1.9 m high (49.2 m by 24.0 m at the foot), the ridge at 17.1 m and the chimi's tips at about 19.5 m. The origin is on the ground at the centre of the platform; the front (doors and three flights of stairs) faces +Z.",
+    "camera": {
+      "both": [
+        38,
+        12,
+        62
+      ],
+      "target": [
+        0,
+        7.5,
+        0
+      ]
+    },
+    "record": "Samguk Sagi and Samguk Yusa: the temple begun in 553, the golden hall finished in 584, the sixteen-foot Buddha cast in 574. The excavation: three golden halls side by side behind the pagoda, the middle the largest, on stone platforms with rows of column stones; a chimi 1.82 m tall (the largest known in East Asia) with stepped feather ribs down its outer edge and lotus faces near its foot; grey tiles and lotus roof-end tiles.",
+    "reading": "The size is the stage's own hall (nine bays of 4.4-5.4 m by four of 4.2-4.6 m, 6.2 m columns, a 1.9 m two-tier platform); the hip-and-gable roof after the Tamamushi shrine and Horyu-ji's golden hall, built by Baekje-trained builders in the same century; doors across the front and high lattice windows elsewhere; inverted-V struts between the bracket sets (as in Goguryeo tomb murals and the Asuka halls); the colours (red-ochre columns, green brackets, white walls, grey tile).",
+    "invention": "The door leaves and lattices, the stairs' stringers, the chimi's exact profile.",
+    "preview": "scripts/blender/previews/sites/hwangnyongsa-hall.jpg"
+  }
+]
