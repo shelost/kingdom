@@ -211,7 +211,6 @@ def waters(mat):
     for o in obs:
         sk.assign(o, mat)
         o['water'] = True
-    obs[-1]['era'] = {'from': 634}
     return obs
 
 
