@@ -5,7 +5,7 @@
     "glb": "/models/vehicles/gaema-horse.glb",
     "script": "scripts/blender/gaema-horse.py",
     "triangles": 36854,
-    "kb": 889,
+    "kb": 888,
     "code": {
       "import": "import { figureGeometry } from '$lib/stage/build/people'",
       "call": "figureGeometry('cavalry', 'goguryeo')"
@@ -35,7 +35,7 @@
     "glb": "/models/vehicles/baekje-ship.glb",
     "script": "scripts/blender/baekje-ship.py",
     "triangles": 50222,
-    "kb": 1482,
+    "kb": 1481,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('baekje', 'baekje', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -65,7 +65,7 @@
     "glb": "/models/vehicles/tang-tower.glb",
     "script": "scripts/blender/tang-tower.py",
     "triangles": 51564,
-    "kb": 1324,
+    "kb": 1323,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('tangTower', 'tang', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -125,7 +125,7 @@
     "glb": "/models/vehicles/silla-ship.glb",
     "script": "scripts/blender/silla-ship.py",
     "triangles": 25994,
-    "kb": 853,
+    "kb": 852,
     "code": {
       "import": "import { boatModel } from '$lib/stage/build/boats'",
       "call": "boatModel('silla', 'silla', RIG, { row: false, afloat: true, state: SHIPS })"
@@ -178,5 +178,65 @@
     "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
     "invention": "Everything else, after the canon's board and the hall's note: the red-lacquered hull, gold band and gilt lotus roundels, the cabin under red tile, the red silk canopy on gilt posts with lanterns, the crimson sail.",
     "preview": "scripts/blender/previews/vehicles/ayuta-ship.jpg"
+  },
+  {
+    "id": "yamato-ship",
+    "title": "Yamato ship",
+    "glb": "/models/vehicles/yamato-ship.glb",
+    "script": "scripts/blender/yamato-ship.py",
+    "triangles": 18762,
+    "kb": 726,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('yamato', 'yamato', RIG, { row: true, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-yamato', make: ship('yamato', 'yamato', true)), and every stage that moors or sails a 'yamato' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (15 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -13,
+        5,
+        15
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ]
+    },
+    "record": "Yamato's fleet was lost at the White River in 663 (Nihon Shoki; Old Book of Tang). The ship-shaped haniwa of the Kofun age (Takamawari tomb 2, Osaka; Saitobaru) show tall boards rising off bow and stern and oar pins on the gunwale.",
+    "reading": "The long low hull, the end boards and the steering oar follow the haniwa; the stepped strakes are the shipkit hull.",
+    "invention": "The canon's board: white paint, a red band, a pale-yellow sail, a bare mizzen pole, the hut under bark shingle.",
+    "preview": "scripts/blender/previews/vehicles/yamato-ship.jpg"
+  },
+  {
+    "id": "five-dragon-chariot",
+    "title": "Five-Dragon Chariot of Haemosu (오룡거 五龍車)",
+    "glb": "/models/vehicles/five-dragon-chariot.glb",
+    "script": "scripts/blender/five-dragon-chariot.py",
+    "triangles": 59885,
+    "kb": 1920,
+    "code": {
+      "import": "import { fiveDragonChariot } from './relicHeaven' (src/lib/stage/build/relicHeaven.ts), used by vehicleHall.ts",
+      "call": "fiveDragonChariot(mats)"
+    },
+    "where": "Replaces fiveDragonChariot() in the vehicle hall exhibit five-dragon-chariot (seat 2.1: it rides the air) and the crown relic in relicHeaven.ts; hallModels.ts already maps descentfromheaven to it. The design is new and differs from the exhibit text: two wheels, not four; white lacquer and gold, not crimson; the five heads carved into the breastwork. The exhibit size, note and look lines need rewriting to match. True scale: the wheels 1.4 m high, the breastwork 2.3 m over the ground.",
+    "up": "glTF Y-up. The wheels stand on y = 0, the car faces +z, the origin on the ground under the axle.",
+    "camera": {
+      "both": [
+        3.6,
+        2.0,
+        4.2
+      ],
+      "target": [
+        0,
+        1.2,
+        0.2
+      ]
+    },
+    "record": "Samguk Yusa (Northern Buyeo): the Lord of Heaven comes down at Heulseunggol riding a chariot of five dragons (乘五龍車). Yi Gyubo's Lay of King Dongmyeong (1193): Haemosu comes down in it every morning with a hundred followers on white swans.",
+    "reading": "Two many-spoked wheels after the Deokheung-ri murals; studs and openwork after Goguryeo and Gaya gilt-bronze horse gear; white as the colour of Buyeo.",
+    "invention": "The form entire: the car high in front and open at the back, the five dragon heads carved in relief into the breastwork, the gold rings, scroll bands, cloud windows and streaming ribbons.",
+    "preview": "scripts/blender/previews/vehicles/five-dragon-chariot.jpg"
   }
 ]
