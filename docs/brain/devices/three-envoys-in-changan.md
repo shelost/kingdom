@@ -13,11 +13,24 @@ The scene keeps these lines word for word from the earlier draft: Chunchu's "I m
 
 | Envoy | What he is for | The lesson he gives | What Chunchu does with it | Status |
 |---|---|---|---|---|
-| **Tibetan** | Rise. Proud, newly unified, sure of himself. | Gather the water first, then the spears. His lord sought alliance with everyone, and the emperor's own house sent a princess to the plateau. *Go home and finish it.* His pride: "There is no army the plateau fears." | Chunchu forges the Silla–Tang alliance and goes home to finish what he began. | **Spent** in the alliance itself (the end of Tang: he leaves "with the alliance sealed"). |
+| **Tibetan** | Rise. Proud, newly unified, sure of himself. | Gather the water first, then the spears. His lord asked everyone for allies, and the emperor's own house sent a princess after being asked twice: "The second time he brought horse." Go home and finish it; "I have watched kings wait for a better year, and the year never came." His pride: "There is nothing left on earth that frightens it." | Chunchu forges the Silla–Tang alliance and goes home to finish what he began. | **Spent** in the alliance itself (the end of Tang: he leaves "with the alliance sealed"). |
 | **Roman** | Fall, and the bitter kind. Half his country lost to men he despises. | Never trust an ally all the way. Rome hired the Goths and Franks to hold the frontier, paid them, gave them their own captains, and a generation later the army was theirs. "Sleep near a door." Also: the half that is left still believes it cannot fall. | Chunchu takes the Tang alliance and never fully trusts it. He makes plans against the day Tang turns, and leaves them to Bupmin. | **Owed.** The plans left to Bupmin are not on the page. Two lines in *Munmu* rhyme with it (Munmu: "Father would have written it and not meant a word"; a letter that promises "a door in the wall of Surabol") but neither shows the plan being made or handed over. |
-| **Persian** | The middle, and the wisest. His empire is the one under threat now. | Pride says nothing can happen; despair says it already has. Both cost a year. Everything on earth is lent. Only heaven makes a perfect thing, so leave one thread wrong: one corner you do not command, one hour you did not plan. | Chunchu leaves room for what cannot be planned. He says it aloud in the scene: "A bird from off the map. When it lands, I turn the board." | **Spent** in *Xue Rengui*: the courier says the plateau has moved, Xue is pulled west, and Munmu hears his father: "A bird from off the map. That is when you turn the board." The narrator: "The plateau is the bird." |
+| **Persian** | The middle, and the wisest. His empire is the one under threat now. | Pride and despair are "the same lazy thing": each says it is finished. Nothing under heaven is, the bad as well as the good, and that is "no reason to sit down in the road." His mother left one thread wrong in her carpet, because "only heaven makes a perfect thing, and she did not like to compete." So build it as well as you can and leave one corner you do not command. | Chunchu leaves room for what cannot be planned. He says it in the scene: "A bird from off the map. When it lands, you turn the board." | **Spent** in *Xue Rengui*: the courier says the plateau has moved, Xue is pulled west, and Munmu hears his father: "A bird from off the map. That is when you turn the board." The narrator: "The plateau is the bird." |
 
 The irony is arranged on purpose. The proud one, the Tibetan, is the bird. Nobody at the table knows it, and the Persian smiles into his cup.
+
+## What each man wants in the room
+
+The lessons are not speeches. Each one leaks out of something the man wants from this table, which is why the scene reads as people talking and not as three lectures. If the scene is rewritten, keep the wants and change the words.
+
+| | Wants | How the lesson comes out |
+|---|---|---|
+| **Tibetan** | To find out what the emperor gave Silla, and to be admired. He fishes ("What did the emperor give you?") and boasts. | As a boast that is also a tip: his lord's brides, the horse behind the second asking, the plateau that nothing frightens. |
+| **Roman** | Rank. He has waited since the plum rains and been answered with a sealed letter and silk, "what no looks like when it has been properly raised," while a small kingdom got in within the week. | As bitterness. The warning about allies is real, and so is the envy, and Chunchu can hear both. |
+| **Persian** | Nothing from the table except to keep the other two from drawing blood. | As dry jokes and one object. He never makes a speech; the carpet makes it. |
+| **Chunchu** | To learn what Tang will really do, without saying so. He probes ("The emperor here keeps his word, I'm told") and the Roman's answer is the one he needed. | He turns each lesson into a picture. The bird is his; nobody else says it. |
+
+Keep the four voices apart. The Tibetan is short and flat, boasts as facts. The Roman builds long sentences with a cold joke at the end of each. The Persian is soft, trails off, and is funny about his own misfortune. Chunchu is quick and asks the question that costs the other man something.
 
 ## Chunchu's Tamla
 
@@ -44,7 +57,7 @@ He despises the Goths and Franks ("savage, illiterate, pathetic") and cannot see
 
 ## The wine, and why they are friends
 
-The Roman and the Persian are the oldest rivals at the table. They have just crossed the world in one caravan (nine weeks) and are now sharing a lamp and a jug of warm Chinese rice wine, which neither will admit is wine. The banter is how the scene says that a long enough road makes friends of anyone. Chunchu's exit line calls back to the register in the first scene, where Silla's eleven men are counted by number: "The register has no column for either." He leaves them arguing over whose turn it is to pour.
+The Roman and the Persian are the oldest rivals at the table. They have just crossed the world in one caravan (nine weeks) and are now sharing a lamp and a jug of warm Chinese rice wine, which neither will admit is wine. The banter is how the scene says that a long enough road makes friends of anyone. Chunchu's exit line calls back to the register in the first scene, where Silla's eleven men are counted by number: "The register has no column for either." The last thing he hears through the door is the Roman, back on the silk.
 
 ## What is real
 
