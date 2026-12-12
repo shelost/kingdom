@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildHall, type ExhibitSpec, type HallSpec, type HallGrounds } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, type HallGrounds, hallNames, type HallEntry } from './hall';
 import { at, box, stoneLantern } from './kit';
 import { forecourt, seat } from './hallGrounds';
 import { WIND } from './relicSurface';
@@ -293,4 +293,4 @@ export function buildFlowers(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(FLOWER_HALL);
