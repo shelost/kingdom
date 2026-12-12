@@ -302,7 +302,8 @@
 			transition:
 				left 0.46s cubic-bezier(0.32, 0.72, 0, 1),
 				max-width 0.46s cubic-bezier(0.32, 0.72, 0, 1),
-				transform 0.46s cubic-bezier(0.32, 0.72, 0, 1);
+				transform 0.46s cubic-bezier(0.32, 0.72, 0, 1),
+				opacity 0.24s var(--ease);
 			overflow-x: auto;
 			scrollbar-width: none;
 		}
@@ -333,6 +334,17 @@
 			transform: none;
 			max-width: calc(100vw - var(--app-push, 0px) - 15.4rem);
 		}
+	}
+
+	/* While the script is under the reading line the chronicle's own bar is up: contents, the
+	episode pill and Settings, which holds this nav inline. The floating pill gives them the room. */
+	:global(html.is-in-script) .site-nav:not(.inline) {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition:
+			opacity 0.24s var(--ease),
+			visibility 0s linear 0.24s;
 	}
 
 	.site-nav.inline {

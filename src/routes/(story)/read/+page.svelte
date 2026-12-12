@@ -1954,6 +1954,15 @@
 		}
 	}
 
+	/* A phone's bar: the pill sits between the contents button and Settings (see EpisodeSwitch). */
+	@media (max-width: 700px) {
+		.title-pill {
+			top: max(0.45rem, env(safe-area-inset-top, 0px));
+			left: calc(50% - 1.8rem);
+			max-width: calc(100vw - 10.6rem);
+		}
+	}
+
 	@media (min-width: 821px) {
 		.script.episodes .entry-head-main {
 			padding-top: 4.5rem;

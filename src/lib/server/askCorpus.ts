@@ -347,12 +347,17 @@ function scoreHay(hay: string, toks: string[]): number {
 
 export function pageFocus(page: string): { personId?: string; episode?: PackedEpisode; path: string } {
 	const pack = corpus();
-	let path = page || '';
+	let path = '';
 	try {
 		const u = new URL(page, 'http://local.invalid');
-		path = `${u.pathname}${u.search}`;
 		const id = u.searchParams.get('id');
 		const ep = u.searchParams.get('ep');
+		/* The path goes into the model's prompt. Only the two parameters we read go with it, so a
+		   crafted link cannot carry instructions in its query. */
+		const kept = new URLSearchParams();
+		if (ep) kept.set('ep', ep.slice(0, 80));
+		if (id) kept.set('id', id.slice(0, 80));
+		path = `${u.pathname.slice(0, 120)}${kept.size ? `?${kept}` : ''}`;
 		const personId = id && pack.people.some((p) => p.id === id) ? id : undefined;
 		const episode = ep ? pack.byQuery.get(ep) ?? pack.byQuery.get(norm(ep)) : undefined;
 		return { personId, episode, path };

@@ -46,7 +46,7 @@ The six layers ([the six layers](six-layers.md)) put money among the forces movi
 
 ## Where it shows
 
-- The 3D pieces planned for it are listed in [the living-world catalogue](../../living-world-catalogue.md), under "Money and measures".
+- The 3D pieces planned for it are listed in the living-world catalogue (`docs/living-world-catalogue.md`), under "Money and measures".
 - In the code (to come): a `currency` row in the relic hall, and wiki culture entries `ironmoney`, `clothmoney`, `wuzhu` and `eastmarket`.
 
 INVENTION, where we use it: the prices a scene names, the market's stalls and the people in it.

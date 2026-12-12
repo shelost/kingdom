@@ -17,7 +17,7 @@ import { dragonBrick, landscapeBrick } from './relicBaekjeTiles';
 import { jadeBelt, jadeWhip, pasaPagoda } from './relicTreasures';
 import { crimsonWarrant } from './relicUnderworld';
 import { dokkaebiGamtu } from './attireHats';
-import { buildHall, type ExhibitSpec, type HallSpec, type Tier } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, type Tier, hallNames, type HallEntry } from './hall';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { flowerBasket, flowerStepper, gudeok } from './flowerModels';
 import type { WindField } from './flowerKit';
@@ -2674,4 +2674,4 @@ export function buildCrowns(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(CROWNS);

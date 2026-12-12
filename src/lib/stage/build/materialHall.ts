@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild } from './types';
-import { buildHall, type ExhibitSpec, type HallSpec } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, hallNames, type HallEntry } from './hall';
 import type { RelicMats } from './relicModels';
 import data from '$lib/data/materials.json';
 
@@ -141,4 +141,4 @@ export function buildMaterials(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(MATERIALS);

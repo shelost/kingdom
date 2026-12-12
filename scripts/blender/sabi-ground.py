@@ -72,7 +72,7 @@ PAL = {
     MUD: (0.33, 0.33, 0.24),
     WOOD: (0.21, 0.27, 0.13),
     ROCK: (0.46, 0.44, 0.40),
-    TERRACE: (0.66, 0.60, 0.48),
+    TERRACE: (0.58, 0.53, 0.42),
     FIELD: (0.33, 0.42, 0.17),
 }
 TH = 4096 if not QUICK else 2048
@@ -106,19 +106,37 @@ def paint():
     rock = wt[ROCK]
     rgb *= (1 + 0.12 * rock * sk.fnoise(0, 0.8, 55, lo=0.02, hi=0.4, shape=(TH, TW)))[..., None]
 
-    # paddies between bunds on the flats, a few in millet or fallow (layout INVENTION)
+    # paddies between bunds on the flats, a few in millet or fallow (layout INVENTION). Rows of uneven depth,
+    # plots of uneven length staggered row to row, the lines a little bent, as fields follow the old ground
     ang = -0.08
-    u = XX * math.cos(ang) + ZZ * math.sin(ang)
-    w = -XX * math.sin(ang) + ZZ * math.cos(ang)
-    cu, cw = np.floor(u / 42.0), np.floor(w / 19.0)
-    hsh = np.abs(np.sin(cu * 12.9898 + cw * 78.233) * 43758.5453) % 1
-    rice = np.array((0.31, 0.41, 0.16), np.float32)
-    millet = np.array((0.42, 0.43, 0.21), np.float32)
-    stubble = np.array((0.47, 0.44, 0.30), np.float32)
-    crop = np.where((hsh < 0.72)[..., None], rice, np.where((hsh < 0.92)[..., None], millet, stubble))
-    crop = crop * (0.95 + 0.1 * (hsh * 7 % 1))[..., None] * (1 + 0.05 * n_mid)[..., None]
-    bund = 1 - sk.smooth(np.minimum(np.abs(u / 42.0 - np.round(u / 42.0)) * 42.0, np.abs(w / 19.0 - np.round(w / 19.0)) * 19.0), 0.3, 0.9)
-    field = crop * (1 - 0.7 * bund[..., None]) + np.array((0.45, 0.44, 0.28), np.float32) * 0.7 * bund[..., None]
+    warp_u = sk.fnoise(0, 2.0, 57, hi=0.01, shape=(TH, TW)) * 9.0
+    warp_w = sk.fnoise(0, 2.0, 58, hi=0.01, shape=(TH, TW)) * 6.0
+    u = XX * math.cos(ang) + ZZ * math.sin(ang) + warp_u
+    w = -XX * math.sin(ang) + ZZ * math.cos(ang) + warp_w
+
+    def hash2(a_, b_, k_=0.0):
+        return np.abs(np.sin(a_ * 12.9898 + b_ * 78.233 + k_ * 37.719) * 43758.5453) % 1
+    # rows: a 23 m pitch cut at a jittered line, so depths run 14-32 m
+    rw = np.floor(w / 23.0)
+    cut = 23.0 * (0.2 + 0.6 * hash2(rw, 0.5, 1))
+    wrow = np.where(w - rw * 23.0 < cut, rw * 2, rw * 2 + 1)
+    wlo = np.where(w - rw * 23.0 < cut, rw * 23.0, rw * 23.0 + cut)
+    whi = np.where(w - rw * 23.0 < cut, rw * 23.0 + cut, rw * 23.0 + 23.0)
+    # plots along each row: a length from 28 to 70 m and an offset of its own
+    plen = 28.0 + 42.0 * hash2(wrow, 3.1, 2)
+    uu = u + plen * hash2(wrow, 7.7, 3)
+    cu = np.floor(uu / plen)
+    hsh = hash2(cu, wrow, 4)
+    rice = np.array((0.31, 0.40, 0.16), np.float32)
+    rice2 = np.array((0.27, 0.37, 0.15), np.float32)
+    millet = np.array((0.40, 0.42, 0.21), np.float32)
+    stubble = np.array((0.44, 0.42, 0.29), np.float32)
+    crop = np.where((hsh < 0.42)[..., None], rice, np.where((hsh < 0.8)[..., None], rice2, np.where((hsh < 0.94)[..., None], millet, stubble)))
+    crop = crop * (0.96 + 0.08 * hash2(cu, wrow, 5))[..., None] * (1 + 0.07 * n_mid + 0.04 * n_fine)[..., None]
+    du = np.minimum(uu - cu * plen, (cu + 1) * plen - uu)
+    dw = np.minimum(w - wlo, whi - w)
+    bund = 1 - sk.smooth(np.minimum(du, dw), 0.25, 0.85)
+    field = crop * (1 - 0.45 * bund[..., None]) + np.array((0.43, 0.43, 0.27), np.float32) * 0.45 * bund[..., None]
     fw = wt[FIELD]
     rgb = rgb * (1 - fw[..., None]) + field * fw[..., None]
 
@@ -131,7 +149,11 @@ def paint():
     road *= ~((XX > fc['minX']) & (XX < fc['maxX']) & (ZZ < fc['maxZ']))
     way = (1 - sk.smooth(np.abs(XX), 5.6, 6.6)) * (ZZ > P['front'] + 20) * (ZZ < 1300)
     road = np.maximum(road, way)
-    rgb = rgb * (1 - road[..., None]) + np.array(PAL[EARTH], np.float32) * (1 + 0.05 * n_fine)[..., None] * road[..., None]
+    # worn earth, wheel ruts and grass creeping in at the verges
+    fray = sk.smooth(sk.fnoise(0, 0.9, 59, lo=0.05, hi=0.5, shape=(TH, TW)), -0.6, 0.9)
+    road = road * (0.55 + 0.45 * fray) * (0.85 + 0.15 * way)
+    tone = np.array((0.53, 0.49, 0.38), np.float32) * (1 + 0.08 * n_fine + 0.05 * n_mid)[..., None]
+    rgb = rgb * (1 - road[..., None]) + tone * road[..., None]
     # house plots in the wards: trodden earth round where the stage's houses stand, kitchen gardens
     plot = city * (1 - road) * sk.smooth(sk.fnoise(0, 1.0, 56, lo=0.01, hi=0.2, shape=(TH, TW)), 0.3, 1.4)
     rgb = rgb * (1 - 0.35 * plot[..., None]) + np.array((0.50, 0.46, 0.33), np.float32) * 0.35 * plot[..., None]
@@ -161,9 +183,10 @@ def ground():
     ob = sk.grid_mesh('sabi-ground', H.astype(np.float32), X0, Z0, CELL)
     n0 = len(ob.data.polygons) * 2
     if not QUICK:
-        sk.decimate(ob, ratio=None, planar_deg=0.3)
-        tris = sk.tri_count([ob])
-        target = 220000
+        # straight to a quadric collapse: a planar dissolve over ~900k quads stalls for half an hour,
+        # and the collapse keeps the flats (river, plain, terraces) exact anyway
+        tris = n0
+        target = 178000   # the site budget is 300k: this and the great hall (~118k)
         if tris > target:
             sk.decimate(ob, ratio=target / tris)
     sk.remove_loose(ob)
@@ -188,7 +211,6 @@ def waters(mat):
     for o in obs:
         sk.assign(o, mat)
         o['water'] = True
-    obs[-1]['era'] = {'from': 634}
     return obs
 
 

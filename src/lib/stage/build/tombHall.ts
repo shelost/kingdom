@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BuildOptions, SiteBuild, LabelStatus } from './types';
-import { buildHall, type ExhibitSpec, type HallGrounds, type HallSpec, type Nation } from './hall';
+import { buildHall, type ExhibitSpec, type HallGrounds, type HallSpec, type Nation, hallNames, type HallEntry } from './hall';
 import { stoneLantern } from './kit';
 import { buildTomb, footprint } from './tombModels';
 import { loadSite, siteOf } from './tombSites';
@@ -188,4 +188,4 @@ export function buildTombs(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's tombs by name, for the stage's search: nothing is modelled. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(TOMB_HALL);

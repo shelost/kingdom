@@ -15,6 +15,6 @@ order: 30
 **Why.** Goal 2 in AGENTS.md is to teach what is distinctly Korean. Readers learn a world through its small things faster than through its kings. A reader who has seen iron money, the East Market and the post roads of 487 knows the Samhan are not a Chinese backdrop. The gods are glorious because the ground under them is real.
 
 **Where it shows:**
-- The objects to model, with sources and priorities, are in [the living-world catalogue](../../living-world-catalogue.md). That catalogue also maps the Wizarding World's needs to the period's answers.
+- The objects to model, with sources and priorities, are in the living-world catalogue (`docs/living-world-catalogue.md`). That catalogue also maps the Wizarding World's needs to the period's answers.
 - Money has its own note: [money and trade](money-and-trade.md).
 - New objects become culture entries (see [the culture shelf](culture-shelf.md)) and 3D pieces in the halls, one entry per kind with its pieces inside.

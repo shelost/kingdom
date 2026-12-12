@@ -240,6 +240,36 @@
     "preview": "scripts/blender/previews/vehicles/yamato-ship.jpg"
   },
   {
+    "id": "ox-cart",
+    "title": "Goguryeo ox-cart (우차 牛車) with its ox",
+    "glb": "/models/vehicles/ox-cart.glb",
+    "script": "scripts/blender/ox-cart.py",
+    "triangles": 32810,
+    "kb": 639,
+    "code": {
+      "import": "none: no stage or hall builds an ox-cart in code today",
+      "call": "none"
+    },
+    "where": "New: nothing in code to replace. It belongs in the vehicle hall (a land category beside the ships, mount \"floor\") and on the palace and market stages (Pyongyang, Gungnae, Anhak) wherever a noble's household moves, as the murals' processions show. True scale: the wheels 1.5 m high, the whole 5.4 m from the ox's nose to the tail of the roof. Load at scale 1 with the wheels on the ground and turn it to face the road.",
+    "up": "glTF Y-up. The wheels stand on y = 0, the ox faces +z, the origin on the ground under the axle.",
+    "camera": {
+      "both": [
+        5.2,
+        2.6,
+        6.2
+      ],
+      "target": [
+        0,
+        1.2,
+        1.2
+      ]
+    },
+    "record": "Ox-carts stand in the stables and roll in the processions of Anak Tomb no. 3 (357), Deokheung-ri (408), Ssangyeongchong, Muyongchong and the Yaksu-ri tomb: two large many-spoked wheels, a box body, a barrel roof overhanging far in front, curtains, two long shafts and a yoke on one ox. Silla and Gaya cart-shaped stoneware (Gyeongju, Haman) shows the same two wheels, boarded box and paired shafts. Iron axle caps and linchpins come from Goguryeo forts (Achasan, Guui-dong).",
+    "reading": "Sizes read off the murals against the figures beside them; sixteen spokes after the Deokheung-ri wheels; the yellow-brown native ox (한우).",
+    "invention": "The colours (black lacquer frame, red curtains and fringe, a tan oiled cover), the window lattice, the floor mat.",
+    "preview": "scripts/blender/previews/vehicles/ox-cart.jpg"
+  },
+  {
     "id": "five-dragon-chariot",
     "title": "Five-Dragon Chariot of Haemosu (오룡거 五龍車)",
     "glb": "/models/vehicles/five-dragon-chariot.glb",
@@ -268,5 +298,35 @@
     "reading": "Two many-spoked wheels after the Deokheung-ri murals; studs and openwork after Goguryeo and Gaya gilt-bronze horse gear; white as the colour of Buyeo.",
     "invention": "The form entire: the car high in front and open at the back, the five dragon heads carved in relief into the breastwork, the gold rings, scroll bands, cloud windows and streaming ribbons.",
     "preview": "scripts/blender/previews/vehicles/five-dragon-chariot.jpg"
+  },
+  {
+    "id": "banya-yongseon",
+    "title": "The Soul Dragon Boat of Bari (반야용선 般若龍船)",
+    "glb": "/models/vehicles/banya-yongseon.glb",
+    "script": "scripts/blender/banya-yongseon.py",
+    "triangles": 59722,
+    "kb": 1785,
+    "code": {
+      "import": "banyaYongseon() inside src/lib/stage/build/vehicleHall.ts (not exported); a smaller one in godEffects.ts",
+      "call": "banyaYongseon()"
+    },
+    "where": "Replaces banyaYongseon() in the vehicle hall exhibit banya-yongseon (seat -0.97, the keel 0.27 m under the floor), and can stand in for the hull godEffects.ts builds for Bari's crossing. True scale: about 14 m from tail to snout.",
+    "up": "glTF Y-up. The keel at y = 0.27 (the code seats it at -0.97, so the waterline sits near y = 0.97); the dragon's head (the bow) to +z; the origin on the centreline amidships. 4.7 m wide, 16.2 m from tail to snout, the mast top 8.35 m.",
+    "camera": {
+      "both": [
+        14.0,
+        6.0,
+        16.0
+      ],
+      "target": [
+        0,
+        3.0,
+        0.8
+      ]
+    },
+    "record": "The dragon ship of wisdom ferrying the dead to the Pure Land is painted on Korean temple walls (Tongdosa Geungnak-jeon) and sung in the musok rites for the dead (the Bari-gongju narrative).",
+    "reading": "The temple paintings give the dragon prow and tail, the pavilion and the souls aboard; the five-colour streamers follow musok obangsaek.",
+    "invention": "Every measurement, the scaled flanks, the lotus lanterns, the lotus seat and flame halo, the tiled roof and its colours.",
+    "preview": "scripts/blender/previews/vehicles/banya-yongseon.jpg"
   }
 ]

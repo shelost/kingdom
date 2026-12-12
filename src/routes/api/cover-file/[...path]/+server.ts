@@ -10,6 +10,8 @@ const HOST = 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev';
 export const GET: RequestHandler = async ({ params }) => {
 	const rel = params.path;
 	if (!rel || rel.includes('..')) return new Response('bad path', { status: 400 });
+	/* Covers only: this is not a door to the rest of the bucket. */
+	if (!/^posters\/alts\/[^/]+\/[^/]+\.(jpe?g|png|webp)$/i.test(rel)) return new Response('not a cover', { status: 404 });
 
 	const upstream = await fetch(`${HOST}/${rel}`);
 	if (upstream.ok && upstream.body) {
@@ -28,7 +30,15 @@ export const GET: RequestHandler = async ({ params }) => {
 	try {
 		await access(local, constants.R_OK);
 	} catch {
-		return new Response('missing', { status: upstream.status || 404 });
+		/* A deployed build has no `static/` on disk, but the host serves those files at their own
+		   address. Covers kept in the repo and never uploaded to the bucket are found there. */
+		return new Response(null, {
+			status: 302,
+			headers: {
+				location: `/${rel.split('/').map(encodeURIComponent).join('/')}`,
+				'cache-control': 'public, max-age=3600'
+			}
+		});
 	}
 	const stream = Readable.toWeb(createReadStream(local)) as ReadableStream;
 	const contentType = local.endsWith('.png')
