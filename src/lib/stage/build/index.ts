@@ -1,3 +1,4 @@
+import type { HallEntry } from './hall';
 import type { StageSiteId } from '../sites';
 import type { BuildOptions, SiteBuild } from './types';
 import { withBuildDetail } from './detail';
@@ -76,9 +77,9 @@ export function prepareSite(id: StageSiteId): Promise<unknown> {
 	return Promise.all([loadBuilder(id), assets]);
 }
 
-/** Every hall's pieces by name, for the stage's one search box. Nothing is modelled. The server reads it for the page. */
-export async function hallIndex(): Promise<{ site: StageSiteId; id: string; en: string; ko: string }[]> {
-	const halls: [StageSiteId, { exhibitNames: () => { id: string; en: string; ko: string }[] }][] = [
+/** Every hall's pieces by name and row, for the stage's index and its one search box. Nothing is modelled. The server reads it for the page. */
+export async function hallIndex(): Promise<({ site: StageSiteId } & HallEntry)[]> {
+	const halls: [StageSiteId, { exhibitNames: () => HallEntry[] }][] = [
 		['attire', await import('./attireHall')],
 		['crowns', await import('./crownHall')],
 		['vehicles', await import('./vehicleHall')],

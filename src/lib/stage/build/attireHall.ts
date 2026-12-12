@@ -11,7 +11,7 @@ import { pairedSwords } from './relicChina';
 import { forecourt, plinth, seat } from './hallGrounds';
 import { asukaCap, clothCap, falconHat, feltCap, foldedCap, furHat, headWrap, hood, hwarangCap, peakedHat, roundGat, tridentHelm, type HatMaker } from './attireHats';
 import { basket, bolt, book, browBead, drum, fanAndBells, flowers, glaive, gourd, hayatoShield, hornBow, pouch, rabbit, spear, staff } from './attireProps';
-import { buildHall, type ExhibitSpec, type HallSpec, type Nation } from './hall';
+import { buildHall, type ExhibitSpec, type HallSpec, type Nation, hallNames, type HallEntry } from './hall';
 import { castGroups, castKin } from './hallKin';
 
 /**
@@ -5447,4 +5447,4 @@ export function buildAttire(opts: BuildOptions): SiteBuild {
 }
 
 /** The hall's pieces by name, for the stage's search: no model is made. */
-export const exhibitNames = (): { id: string; en: string; ko: string }[] => EXHIBITS.map(({ id, en, ko }) => ({ id, en, ko }));
+export const exhibitNames = (): HallEntry[] => hallNames(ATTIRE);
