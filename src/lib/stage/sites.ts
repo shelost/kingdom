@@ -32,6 +32,7 @@ export type StageSiteId =
 	| 'crowns'
 	| 'vehicles'
 	| 'tombs'
+	| 'materials'
 	| 'attire'
 	| 'bodies'
 	| 'hallakgungi'
@@ -657,6 +658,28 @@ export const STAGE_SITES: StageSite[] = [
 			'Each tomb is the whole site baked in Blender: the mound and its kerb, the stele, the offering table and lanterns, the gate, the hall and the pines. A tomb shows its plain mound until its site has loaded.'
 		],
 		eras: [{ year: 600, en: 'The tombs', ko: '무덤' }]
+	},
+	{
+		id: 'materials',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'fictional',
+			note: 'A working hall, not a museum of the past: every material the stage is made of, one ball each. The baked ones are cut from the Blender models’ own maps; the rest are the materials the hand-built relics share. Click a ball to see which models use it.'
+		},
+		en: 'Materials',
+		ko: '재질',
+		hall: { en: 'Materials', ko: '재질', no: 'VII' },
+		place: 'Every surface of the stage side by side: metals, lacquer and paint, timber, stone and tile, silk and hemp, skin and hair',
+		years: 'The whole chronicle',
+		refs: [],
+		facts: [
+			'Each ball is one material. Those baked in Blender carry the colour and normal maps of the bake they come from, and the card lists every model that uses them.',
+			'Sort by family (metal, paint, timber, stone, cloth, body) or by how each was made: baked in Blender, or built in code for the relics, crowns and swords.'
+		],
+		eras: [{ year: 600, en: 'Materials', ko: '재질' }]
 	},
 	{
 		id: 'flowers',

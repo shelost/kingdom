@@ -187,8 +187,8 @@ for j in range(NF + 1):
     f = RB + (RF - RB) * j / NF
     top.append([Vector((RW * (2 * i / NX - 1), -f, roof_z(RW * (2 * i / NX - 1) * 0.985, f) + 0.035)) for i in range(NX + 1)])
     under.append([Vector((RW * (2 * i / NX - 1), -f, roof_z(RW * (2 * i / NX - 1) * 0.985, f))) for i in range(NX + 1)])
-grid_surface('cover', top)
-grid_surface('coverIn', [list(reversed(r)) for r in under])
+grid_surface('cover', [list(reversed(r)) for r in top])   # facing up and out
+grid_surface('coverIn', under)                             # facing down into the car
 # the lacquered rim round the roof, and the ribs under it
 edge = [top[0][i] for i in range(NX + 1)] + [top[j][NX] for j in range(1, NF + 1)] + [top[NF][i] for i in range(NX - 1, -1, -1)] + [top[j][0] for j in range(NF - 1, -1, -1)]
 edge = [p - Vector((0, 0, 0.018)) for p in edge]
@@ -346,7 +346,7 @@ yk = []
 for i in range(21):
     a = math.pi * i / 20
     yk.append(Vector((0.46 * math.cos(a), -(OX + 0.2), 1.02 + 0.36 * math.sin(a) ** 0.7)))
-sweep('frame', yk, (0, 1, 0), [(math.cos(q * math.pi / 4) * 0.05, math.sin(q * math.pi / 4) * 0.04) for q in range(9)], caps=True)
+sweep('frame', yk, (0, 1, 0), [(math.cos(q * math.pi / 4) * 0.05, math.sin(q * math.pi / 4) * 0.04) for q in range(8, -1, -1)], caps=True)
 for sx in (-1, 1):
     tip = SHAFT_TIP.copy()
     tip.x = sx * abs(tip.x)
@@ -444,5 +444,5 @@ VIEWS = (((5.2, -6.2, 2.6), (0, -1.2, 1.2), 40), ((3.0, 2.6, 1.9), (0, -0.2, 1.3
 vkit.finish(OUT, M, {'ox': 0.5, 'frame': 0.5, 'wheel': 0.5, 'spoke': 0.25, 'cover': 0.5, 'coverIn': 0.25, 'panel': 0.25, 'board': 0.25, 'curtain': 0.25,
                      'lattice': 0.125, 'wheelDark': 0.06, 'mat': 0.125, 'cord': 0.125, 'horn': 0.06, 'eye': 0.03, 'iron': 0.25, 'tyre': 0.25},
             tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.4, ground=0.0,
-            bevels={'frame': 0.008, 'panel': 0.004, 'board': 0.004}, thin=('curtain', 'eye'), solid=('cord',),
+            bevels={'frame': 0.008, 'panel': 0.004, 'board': 0.004}, thin=('curtain', 'eye'), solid=('cord',), shells=('frame', 'iron', 'wheel', 'tyre', 'spoke'),
             pbr=('wheel', 'spoke', 'frame', 'iron', 'tyre'), pbr_scale=0.5)

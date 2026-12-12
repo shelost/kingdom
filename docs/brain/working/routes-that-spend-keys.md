@@ -14,6 +14,7 @@ order: 11
 - **Cap what goes in and what comes out.** `/api/ask`: 24 messages, 4,000 characters each, 12,000 in all (the oldest go first), an answer of 1,500 tokens, 12 questions a minute from one address. `/api/tts`: 1,000 characters a line, 30 new clips a minute from one address.
 - **Nothing from the address bar goes into a prompt as it stands.** Momal is told which page the reader is on. `pageFocus` (`$lib/server/askCorpus.ts`) keeps the path and the two parameters it reads (`ep`, `id`) and drops the rest, so a crafted link cannot carry instructions.
 - **What a model writes is not ours.** A question, a link or an outside record (Wikipedia, Namuwiki) can steer it. Momal's answers go through `modelMarkdown` (`$lib/askMarkdown.ts`): raw HTML is shown as text and links go only to the web or to our own pages. `askMarkdown` is for text we wrote (these notes, the document) and keeps its HTML. Never put model text through `askMarkdown`.
+- **A proxy passes one kind of file.** `/api/cover-file` exists so the book mesh can use a cover as a texture (the bucket sends no CORS header). It passes `posters/alts/<id>/<file>` and nothing else. A cover that is in the repo but not on the bucket is sent on to its own address on the site, since a deployed build has no `static/` folder to read from. On 2026-12-12 all 22 covers under `static/posters/alts/` were missing from the bucket and answered 404 on the live site until this was added.
 
 ## What the code cannot do
 
