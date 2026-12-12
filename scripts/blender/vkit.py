@@ -92,11 +92,31 @@ def outward(names):
             bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
 
 
-def finish(out, M, sizes, thin=(), solid=(), **kw):
+def bevel1(objs, names, width, angle=50):
+    """bkit.bevel with one segment instead of two: the edge still catches the light, at half the
+    triangles (a ship's timbers are thousands of small boxes)."""
+    for ob in objs:
+        if ob.name not in names:
+            continue
+        bv = ob.modifiers.new('bevel', 'BEVEL')
+        bv.width = width
+        bv.segments = 1
+        bv.limit_method = 'ANGLE'
+        bv.angle_limit = math.radians(angle)
+        bv.harden_normals = True
+        bpy.context.view_layer.objects.active = ob
+        ob.select_set(True)
+        bpy.ops.object.modifier_apply(modifier='bevel')
+        ob.select_set(False)
+
+
+def finish(out, M, sizes, thin=(), solid=(), bevel_segments=1, **kw):
     """bkit.finish, except that --quick goes to the EEVEE preview. `thin` names two-sided sheets to part
     (see part_apart), `solid` names closed trim whose normals to recalculate (see outward)."""
     outward(solid)
     part_apart(thin)
+    if bevel_segments == 1:
+        bkit.bevel = bevel1
     if kw.get('quick'):
         return quick_preview(M, kw.get('preview') or 'preview.png', kw.get('views', ()), ground=kw.get('ground', 0.0), bevels=kw.get('bevels'))
     return bkit.finish(out, M, sizes, **kw)
