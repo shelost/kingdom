@@ -328,5 +328,65 @@
     "invention": "The chronicle's own: no helmet of Eulji's is recorded; the great horns are after the horned helms of the murals.",
     "preview": "scripts/blender/previews/relics/eulji-helm.jpg",
     "kb": 514
+  },
+  {
+    "id": "goguryeo-wing-helm",
+    "title": "Winged helmet of the palace guard",
+    "glb": "/models/relics/goguryeo-wing-helm.glb",
+    "script": "scripts/blender/goguryeo-helm.py --variant goguryeo-wing-helm",
+    "triangles": 25610,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: goguryeoWingHelm",
+      "call": "goguryeoWingHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'goguryeo-wing-helm' (make: goguryeoWingHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Goguryeo tomb murals (Anak tomb 3, Samsilchong, Tonggou tomb 12): a tall peaked helmet, knob and plume at the crown, a plate standing up and out at each temple; the Achasan fort helmets: bowls of narrow iron strips riveted edge to edge, lamellar neck and cheek guards.",
+    "reading": "The wings in silver, rimmed in silver; white plume, dark lacing; no horns.",
+    "invention": "The silver is the chronicle's mark for the guard.",
+    "preview": "scripts/blender/previews/relics/goguryeo-wing-helm.jpg",
+    "kb": 768
+  },
+  {
+    "id": "goguryeo-iron-helm",
+    "title": "Goguryeo winged helmet, iron",
+    "glb": "/models/relics/goguryeo-iron-helm.glb",
+    "script": "scripts/blender/goguryeo-helm.py --variant goguryeo-iron-helm",
+    "triangles": 24406,
+    "code": {
+      "import": "$lib/stage/build/relicHelms: goguryeoIronWingHelm",
+      "call": "goguryeoIronWingHelm(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'goguryeo-iron-helm' (make: goguryeoIronWingHelm, mount 'helm'); the figures of the hall of dress wear the same model. Same origin and true-size metres as the code's helmets; scale 1, no rotation.",
+    "up": "glTF Y-up; the front faces +Z. Origin on the brow line, 8.3 cm below the top of the head (helmKit RX 0.099, RZ 0.116), as every code-built helmet.",
+    "camera": {
+      "both": [
+        -0.6,
+        0.25,
+        0.85
+      ],
+      "target": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    "record": "Goguryeo tomb murals (Anak tomb 3, Samsilchong, Tonggou tomb 12): a tall peaked helmet, knob and plume at the crown, a plate standing up and out at each temple; the Achasan fort helmets: bowls of narrow iron strips riveted edge to edge, lamellar neck and cheek guards.",
+    "reading": "The riders' and the foot's helmet all in iron, iron wings with gilt rims, black plume, no horns.",
+    "invention": "The counts of strips, rivets and lamellae.",
+    "preview": "scripts/blender/previews/relics/goguryeo-iron-helm.jpg",
+    "kb": 612
   }
 ]
