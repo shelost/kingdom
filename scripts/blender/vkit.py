@@ -119,4 +119,57 @@ def finish(out, M, sizes, thin=(), solid=(), bevel_segments=1, **kw):
         bkit.bevel = bevel1
     if kw.get('quick'):
         return quick_preview(M, kw.get('preview') or 'preview.png', kw.get('views', ()), ground=kw.get('ground', 0.0), bevels=kw.get('bevels'))
-    return bkit.finish(out, M, sizes, **kw)
+    real = bkit.bpy
+    bkit.bpy = _PackingBpy()
+    try:
+        return bkit.finish(out, M, sizes, **kw)
+    finally:
+        bkit.bpy = real
+
+
+def _pack_maps(normals=False):
+    """Pack the roughness/metal and normal pictures bkit has filled. bkit keeps them only in memory and later
+    sets their colour space, which throws an unsaved picture back to its generated colour (black for the
+    roughness/metal, flat blue for the normals): the glTF then carries no roughness, no metal and no relief."""
+    for img in bpy.data.images:
+        if img.packed_file is not None:
+            continue
+        if (img.name.endswith('_orm') and img.is_dirty) or (normals and img.name.endswith('_normal')):
+            img.pack()
+
+
+class _PackingObjectOps:
+    def bake(self, *a, **kw):
+        _pack_maps()
+        r = bpy.ops.object.bake(*a, **kw)
+        _pack_maps(normals=kw.get('type') == 'NORMAL')
+        return r
+
+    def __getattr__(self, name):
+        return getattr(bpy.ops.object, name)
+
+
+class _PackingOps:
+    object = _PackingObjectOps()
+
+    def __getattr__(self, name):
+        return getattr(bpy.ops, name)
+
+
+class _PackingData:
+    @property
+    def materials(self):
+        _pack_maps()           # bkit's baked materials are made just after the last bake
+        return bpy.data.materials
+
+    def __getattr__(self, name):
+        return getattr(bpy.data, name)
+
+
+class _PackingBpy:
+    """bpy as bkit sees it during finish(): the maps packed as soon as they are made."""
+    ops = _PackingOps()
+    data = _PackingData()
+
+    def __getattr__(self, name):
+        return getattr(bpy, name)
