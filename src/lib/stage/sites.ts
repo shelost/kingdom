@@ -31,6 +31,7 @@ export type StageSiteId =
 	| 'paektu'
 	| 'crowns'
 	| 'vehicles'
+	| 'tombs'
 	| 'attire'
 	| 'bodies'
 	| 'hallakgungi'
@@ -611,6 +612,29 @@ export const STAGE_SITES: StageSite[] = [
 			'Across the river ride the gods’ vehicles: Haemosu’s gold chariot, the car alone, in the air over the water, and Bari’s dragon boat, which turns land and sky to water under it.'
 		],
 		eras: [{ year: 600, en: 'The river', ko: '강' }]
+	},
+	{
+		id: 'tombs',
+		ready: true,
+		flag: 'gallery',
+		group: 'halls',
+		timeless: true,
+		basis: {
+			kind: 'historical',
+			note: 'Every tomb of the wiki at true size on one open lawn: the measures are the surveys’, and each card says whether who lies there is confirmed, a speculation, a legend or unknown. The ground, pines, gates and halls round each tomb are the bake’s invention. Click a tomb to go to it.'
+		},
+		en: 'Tombs',
+		ko: '무덤',
+		hall: { en: 'Tombs', ko: '무덤', no: 'VI' },
+		place: 'An open lawn under the sky: the tombs of Goguryeo, Baekje and Mahan, Silla, Gaya and the dolmen age, each on its own ground at true size',
+		years: 'The dolmen age through the Unification',
+		refs: [],
+		facts: [
+			'Everything stands at true size, so the sizes argue: the Tomb of the General is 31.6 m a side in dressed granite, the Great King’s Tomb twice that; Hwangnam Daechong’s double mound runs some 120 m, and a dolmen beside them is a few metres of stone.',
+			'Sort by kingdom or by kind: Goguryeo’s stepped stone pyramids, the square earth mounds over painted chambers, the round mounds of Silla and Gaya, the double and keyhole mounds, the dolmens, and Munmu’s rock in the sea.',
+			'Each tomb is the whole site baked in Blender: the mound and its kerb, the stele, the offering table and lanterns, the gate, the hall and the pines. A tomb shows its plain mound until its site has loaded.'
+		],
+		eras: [{ year: 600, en: 'The tombs', ko: '무덤' }]
 	},
 	{
 		id: 'flowers',
