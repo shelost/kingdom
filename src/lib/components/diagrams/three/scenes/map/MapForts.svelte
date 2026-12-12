@@ -7,6 +7,11 @@
 	 * Like the gods, they are a sign, not a survey: from afar each is drawn far larger than the real
 	 * walls, and coming in close they shrink on the ground (growing a little on screen), so they never
 	 * bury the cities. One instanced mesh for every wall and one for every flag: two draw calls.
+	 *
+	 * The toy stands only until the Blender fort arrives (`static/models/map/fort.glb`, made by
+	 * `scripts/blender/map-fort.py`): a mountain fort as the Samhan built them, a stone wall round a summit
+	 * with its towers, gate tower, command post, barracks and rain pool. It is drawn the same way, one
+	 * instanced mesh per baked surface, and the flag flies from its pole.
 	 */
 	import { T, useThrelte } from '@threlte/core';
 	import { onDestroy } from 'svelte';
@@ -131,6 +136,54 @@
 	flags.frustumCulled = false;
 	flags.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3);
 
+	/* ---- the Blender fort ---- */
+	/** How wide the whole model (hill and all) is drawn, in the toy's units: its wall then stands about where the toy's did. */
+	const ACROSS = 1.5;
+	/** The top of the model's flagpole, in its own metres (printed by map-fort.py). */
+	const FLAG: Vec3 = [0, 34.454, -5.5];
+	type Baked = { parts: THREE.InstancedMesh[]; flags: THREE.InstancedMesh; free: () => void };
+	let baked = $state.raw<Baked | null>(null);
+	let gone = false;
+	const loadFort = async () => (await import('$lib/stage/glbSwap')).loadGlb('/models/map/fort.glb');
+	void loadFort().then((scene) => {
+		if (!scene || gone) return;
+		scene.updateMatrixWorld(true);
+		const box = new THREE.Box3().setFromObject(scene);
+		const k = ACROSS / Math.max(box.max.x - box.min.x, box.max.z - box.min.z);
+		const fit = new THREE.Matrix4().makeScale(k, k, k);
+		const parts: THREE.InstancedMesh[] = [];
+		const own: { dispose: () => void }[] = [];
+		scene.traverse((o) => {
+			const src = o as THREE.Mesh;
+			if (!src.isMesh) return;
+			const g = src.geometry.clone();
+			g.applyMatrix4(src.matrixWorld).applyMatrix4(fit);
+			/* its own copy of the material, for the map's see-through pass; the pictures stay the model's */
+			const mat = (src.material as THREE.MeshStandardMaterial).clone();
+			mat.transparent = true;
+			mat.side = THREE.DoubleSide;
+			const im = new THREE.InstancedMesh(g, mat, MAX);
+			im.renderOrder = 5;
+			im.frustumCulled = false;
+			im.count = 0;
+			parts.push(im);
+			own.push(g, mat, im);
+		});
+		/* the flag, hung from the top of the model's pole */
+		const fg = new THREE.PlaneGeometry(0.3, 0.19, 3, 1);
+		const p = fg.getAttribute('position');
+		for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) + 0.15) * 14) * 0.02);
+		fg.translate(FLAG[0] * k + 0.155, FLAG[1] * k - 0.1, FLAG[2] * k);
+		fg.computeVertexNormals();
+		const fl = new THREE.InstancedMesh(fg, flagMat, MAX);
+		fl.renderOrder = 5;
+		fl.frustumCulled = false;
+		fl.count = 0;
+		fl.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3);
+		own.push(fg, fl);
+		baked = { parts, flags: fl, free: () => own.forEach((x) => x.dispose()) };
+	});
+
 	const SCALE = { 1: 1, 2: 0.8, 3: 0.65 } as const;
 	const seed = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7) / 997;
 	const m = new THREE.Matrix4();
@@ -139,23 +192,27 @@
 	const c = new THREE.Color();
 	$effect(() => {
 		const list = forts.slice(0, MAX);
+		const b = baked;
+		const all = b ? [...b.parts, b.flags] : [walls, flags];
+		const fl = b ? b.flags : flags;
 		list.forEach((f, i) => {
 			const s = size * SCALE[f.rank];
 			/* each turned a little its own way, the gate kept toward the viewer's side */
 			q.setFromAxisAngle(up, (seed(f.id) - 0.5) * 1.1);
 			m.compose(new THREE.Vector3(...f.at), q, new THREE.Vector3(s, s, s));
-			walls.setMatrixAt(i, m);
-			flags.setMatrixAt(i, m);
-			flags.setColorAt(i, c.set(f.color));
+			for (const im of all) im.setMatrixAt(i, m);
+			fl.setColorAt(i, c.set(f.color));
 		});
-		walls.count = list.length;
-		flags.count = list.length;
-		walls.instanceMatrix.needsUpdate = true;
-		flags.instanceMatrix.needsUpdate = true;
-		if (flags.instanceColor) flags.instanceColor.needsUpdate = true;
+		for (const im of all) {
+			im.count = list.length;
+			im.instanceMatrix.needsUpdate = true;
+		}
+		if (fl.instanceColor) fl.instanceColor.needsUpdate = true;
 		invalidate();
 	});
 	onDestroy(() => {
+		gone = true;
+		baked?.free();
 		castleGeo.dispose();
 		flagGeo.dispose();
 		wallMat.dispose();
@@ -165,5 +222,12 @@
 	});
 </script>
 
-<T is={walls} />
-<T is={flags} />
+{#if baked}
+	{#each baked.parts as part (part)}
+		<T is={part} />
+	{/each}
+	<T is={baked.flags} />
+{:else}
+	<T is={walls} />
+	<T is={flags} />
+{/if}

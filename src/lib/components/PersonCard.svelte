@@ -299,6 +299,7 @@
 {:else if person && throne}
 	<figure
 		class="person-card ink-plate emperor"
+		data-culture={culture}
 		class:live={done}
 		class:seen={step >= 1}
 		class:inked={done && (hanDone || !plate.han)}
@@ -339,6 +340,7 @@
 {:else if person}
 	<figure
 		class="person-card ink-plate being-{being} culture-{culture}"
+		data-culture={culture}
 		class:evolves
 		class:live={done}
 		class:seen={step >= 1}
@@ -844,11 +846,21 @@
 		line-height: 1;
 	}
 
+	/* Hanja on a Samhan card are cut in Stele; Tang and Yamato cards keep the printed face. */
+	.person-card {
+		--han-face: var(--stele);
+	}
+
+	.person-card[data-culture='tang'],
+	.person-card[data-culture='yamato'] {
+		--han-face: 'Noto Serif KR', var(--serif);
+	}
+
 	.sub-line {
 		display: block;
 		padding-top: 0.3rem;
 		border-top: 1px solid color-mix(in srgb, var(--sumi) 16%, transparent);
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--han-face);
 		font-size: 0.95rem;
 		font-weight: 600;
 		color: var(--ink);
@@ -920,7 +932,7 @@
 	}
 
 	.alias-han {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--han-face);
 		font-weight: 600;
 		font-size: 0.72rem;
 		opacity: 0.8;
@@ -933,7 +945,7 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.1rem 0.45rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--han-face);
 		font-size: 0.84rem;
 		font-weight: 600;
 		line-height: 1.25;
@@ -1269,7 +1281,7 @@
 		min-width: 1.9rem;
 		padding: 0.2rem 0.24rem;
 		border-radius: 3px;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--han-face);
 		font-size: 0.82rem;
 		font-weight: 900;
 		line-height: 1;

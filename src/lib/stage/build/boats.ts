@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { swapGlb } from '../glbSwap';
 import { rng, type P2 } from './geo';
 import { bevelGeometry, surface } from './kit';
 import { figureGeometry, commonCloth, course, along, type Course, type Dress, type Role } from './people';
@@ -1700,6 +1701,16 @@ export type ShipState = { furl: { value: number } };
  * or its waterline when `afloat`; its length lies along x. `u` drives the flags; the rest is the rig's
  * (`group.userData.rig`), which the model ticks itself whenever it is drawn.
  */
+/** The ships baked in Blender (scripts/blender/manifest/vehicles.json), by kind. */
+const SHIP_GLB: Partial<Record<BoatKind, string>> = {
+	goguryeo: '/models/vehicles/goguryeo-ship.glb',
+	baekje: '/models/vehicles/baekje-ship.glb',
+	silla: '/models/vehicles/silla-ship.glb',
+	tang: '/models/vehicles/tang-ship.glb',
+	tangTower: '/models/vehicles/tang-tower.glb',
+	ayuta: '/models/vehicles/ayuta-ship.glb'
+};
+
 export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row?: boolean; afloat?: boolean; state?: ShipState } = {}): THREE.Group {
 	FINE = true;
 	const moving: Moving = { oars: [], sails: [], crew: [], rudder: null, hull: null, floors: [] };
@@ -1928,6 +1939,19 @@ export function boatModel(kind: BoatKind, dress: Dress, u: RigUniforms, o: { row
 	furlSet = furlNow;
 	// the model keeps its own time: whenever it is drawn, its parts move to the rig's clock
 	if (first) first.onBeforeRender = () => rig.tick(u.time.value);
+	// the Blender hull, where one is baked: hull, deck, rig and fittings in the code body's own frame; the
+	// code's crew and oars stay, and the rig's clock moves to the model once the code hull is hidden
+	const glb = SHIP_GLB[kind];
+	if (glb)
+		swapGlb(g, glb, {
+			into: body,
+			replaces: (m) => /^(hull-|sail-|rudder-blade)/.test(m.name),
+			done: (model) => {
+				let tick: THREE.Mesh | null = null;
+				model.traverse((m) => (tick ??= (m as THREE.Mesh).isMesh ? (m as THREE.Mesh) : null));
+				if (tick) (tick as THREE.Mesh).onBeforeRender = () => rig.tick(u.time.value);
+			}
+		});
 	g.userData.draft = def.draft;
 	g.userData.rig = rig;
 	return g;

@@ -140,6 +140,8 @@
 		group: THREE.Group;
 		material: THREE.MeshStandardMaterial;
 		shade: THREE.MeshBasicMaterial;
+		/** The materials of the pieces that have a Blender model: they fade with the site. */
+		baked: THREE.Material[];
 		parts: Part[];
 		/** Pieces still to build. */
 		todo: MiniPiece[];
@@ -174,7 +176,7 @@
 		const group = new THREE.Group();
 		group.visible = false;
 		root.add(group);
-		l = { id: a.site.id, group, material, shade, parts: [], todo: [...a.site.pieces], fade: 0, on: false, seen: performance.now() };
+		l = { id: a.site.id, group, material, shade, baked: [], parts: [], todo: [...a.site.pieces], fade: 0, on: false, seen: performance.now() };
 		live.set(a.site.id, l);
 		return l;
 	}
@@ -187,6 +189,7 @@
 		}
 		l.material.dispose();
 		l.shade.dispose();
+		for (const m of l.baked) m.dispose();
 		live.delete(l.id);
 		version++;
 	}
@@ -291,6 +294,42 @@
 		}
 	}
 
+	/**
+	 * A piece's Blender model, once it arrives: it takes the code piece's place at the code piece's own
+	 * height and footing (the two are built to the same survey, so the fit only settles small differences),
+	 * with a material of its own that fades with the site.
+	 */
+	function bake(l: Live, part: Part, path: string) {
+		void import('$lib/stage/glbSwap')
+			.then(({ loadGlb }) => loadGlb(path))
+			.then((scene) => {
+				const src = scene?.getObjectByName('body') as THREE.Mesh | undefined;
+				if (gone || !scene || !src?.isMesh || live.get(l.id) !== l || !l.parts.includes(part)) return;
+				scene.updateMatrixWorld(true);
+				const old = part.mesh.geometry;
+				const was = old.boundingBox;
+				const g = src.geometry.clone().applyMatrix4(src.matrixWorld);
+				g.computeBoundingBox();
+				const now = g.boundingBox;
+				if (!was || !now) return;
+				const k = (was.max.y - was.min.y) / (now.max.y - now.min.y);
+				g.translate(-(now.min.x + now.max.x) / 2, -now.min.y, -(now.min.z + now.max.z) / 2);
+				g.scale(k, k, k);
+				g.translate((was.min.x + was.max.x) / 2, was.min.y, (was.min.z + was.max.z) / 2);
+				g.computeBoundingBox();
+				g.computeBoundingSphere();
+				const m = (src.material as THREE.MeshStandardMaterial).clone();
+				m.transparent = true;
+				m.opacity = l.material.opacity;
+				l.baked.push(m);
+				part.mesh.geometry = g;
+				part.mesh.material = m;
+				old.dispose();
+				version++;
+				invalidate();
+			});
+	}
+
 	/* —————————————— building in idle time —————————————— */
 
 	const idle: (fn: () => void) => void =
@@ -329,6 +368,7 @@
 					mesh.visible = mod.inEra(piece.era, year);
 					if (shadow) shadow.visible = mesh.visible;
 					place(next, a, [part]);
+					if (piece.glb && piece.lay === 'model') bake(next, part, piece.glb);
 					version++;
 					invalidate();
 				}
@@ -355,6 +395,7 @@
 				}
 				const e = 1 - (1 - l.fade) ** 3;
 				l.material.opacity = e;
+				for (const m of l.baked) m.opacity = e;
 				l.shade.opacity = e * 0.42;
 				l.group.visible = l.fade > 0.001;
 				const a = anchors.find((x) => x.site.id === l.id);

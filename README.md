@@ -43,6 +43,10 @@ The app has to stay usable on a weak connection and a small device. What holds t
 - **The service worker** (`src/service-worker.ts`) keeps what a reader has already opened, so a page read once still opens on a dropped line. It is off in dev.
 - **Timing marks** (`$lib/perf.ts`): `__perf.table()` in the console lists page hops and 3D builds.
 
+## Sharing and search
+
+Every page carries a title, a line, a share card and one address to keep, written into its head on the server (`src/hooks.server.ts`, from `src/lib/server/share.ts`). Cards are drawn at `/og/…` (for example `/og/episode/three-kingdoms-queen-sunduk.jpg`, `/og/wiki/haemosu.jpg`, `/og/site.jpg`), and `/sitemap.xml` lists every episode and wiki profile. The rules for what a card may show are in `docs/brain/working/share-cards.md`. A new kind of page that should speak for itself gets a case in `shareFor` and `cardPlan`; any other page uses its own `<title>` and description.
+
 ## Environment
 
 Copy `.env.example` to `.env.local` (git-ignored) and fill in what you need:

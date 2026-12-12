@@ -37,6 +37,7 @@ export const SITE_LINKS = [
 	{ href: '/momal', label: 'Momal', ko: '모말', icon: 'forum', tab: false, group: 'explore' },
 	{ href: '/about', label: 'About', ko: '소개', icon: 'info', tab: false, group: 'explore' },
 	{ href: '/guide', label: 'Guide', ko: '안내', icon: 'article', tab: false, group: 'explore' },
+	{ href: '/font', label: 'Stele font', ko: '비석체', icon: 'font_download', tab: false, group: 'explore' },
 	{ href: '/inspo', label: 'Inspirations', ko: '영감', icon: 'palette', tab: false, group: 'explore' },
 	{ href: '/document', label: 'Document', ko: '논문', icon: 'school', tab: false, group: 'explore' },
 	{ href: '/research', label: 'Research', ko: '사료 연구', icon: 'museum', tab: false, group: 'explore' },

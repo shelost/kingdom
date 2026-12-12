@@ -70,7 +70,7 @@
 	.part-second,
 	.part-hanja {
 		margin: 0;
-		font-family: 'Noto Serif KR', serif;
+		font-family: var(--stele);
 		font-weight: 500;
 		line-height: 1.25;
 	}

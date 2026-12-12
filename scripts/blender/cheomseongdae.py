@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bkit  # noqa: E402
 import sitekit as sk  # noqa: E402
 from bkit import box, lathe, grid_surface  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 OUT, PREVIEW, QUICK, TEX = bkit.args()
 bkit.reset()
@@ -88,7 +89,7 @@ for k in range(1, COURSES + 1):
     rm = (r0 + r1) / 2
     n = max(9, round(2 * math.pi * rm / 0.874))
     if k in WIN_COURSES:
-        half = math.asin((WIN_W / 2 + JAMB) / rm)
+        half = math.asin((WIN_W / 2) / rm)
         start, span = WIN_A + half, 2 * math.pi - 2 * half
         n -= 1
     else:
@@ -106,20 +107,27 @@ for k in range(1, COURSES + 1):
         a += da
         count += 1
     if k in TIES:
-        # two long stones cross the inside; their ends stand a little proud of the face
+        # two long stones cross the inside; their squared ends stand a hand proud of the face
         ang = TIES[k]
-        off = rm * 0.4
+        off = rm * 0.36
+        ax = Vector((math.cos(ang), math.sin(ang), 0))
+        nx = Vector((-math.sin(ang), math.cos(ang), 0))
         for s in (-1, 1):
-            L = 2 * math.sqrt(rm * rm - off * off) + 0.07
-            cx, cy = -math.sin(ang) * off * s, math.cos(ang) * off * s
-            sk.block('stone', cx, cy, (z0 + z1) / 2, L, 0.3, CH - 0.012, rz=ang)
+            corners = []
+            for zz in (z0 + 0.008, z1 - 0.008):
+                ring = []
+                for e, w in ((-1, -0.15), (1, -0.15), (1, 0.15), (-1, 0.15)):
+                    o = off * s + w
+                    rr = (r0 if zz < (z0 + z1) / 2 else r1) + 0.07
+                    L = math.sqrt(max(rr * rr - o * o, 0.01))
+                    ring.append(tuple(ax * (e * L) + nx * o + Vector((0, 0, zz))))
+                corners += ring
+            sk.hexa('stone', corners)
 print('[cheomseongdae] ring stones', count)
 
 TOP = Z2 + COURSES * CH
-# the window's two jamb stones, the sill of the fill behind, and the dark inside
+# the window: the course stones simply stop at its sides; the 12th course is its sill, the fill behind it
 rw = radius(13.5 * CH)
-for s in (-1, 1):
-    sk.block('stone', s * (WIN_W / 2 + JAMB / 2), -rw + 0.45, Z2 + 13.5 * CH, JAMB - 0.01, 0.6, 3 * CH - 0.012)
 lathe('inside', [(radius(12 * CH) - DEPTH + 0.02, 0.0), (0.0, 0.0)], 0, 0, Z2 + 12 * CH - 0.02, 20)
 # a dark core behind the lower courses and under the base, so the joints read dark
 lathe('inside', [(radius(0) - 0.12, 0.0)] + [(radius(k * CH) - 0.12, k * CH) for k in range(1, 13)] + [(0.0, 12 * CH)], 0, 0, Z2, 24)
@@ -134,23 +142,41 @@ sk.block('stone', 0.0, 0.42, TOP - CH - 0.06, 2 * (1.425 - DEPTH) + 0.3, 1.0, 0.
 
 # ------------------------------------------------------------------ the 井 on top: two tiers of four long stones
 LJ = 3.06
+B = 0.33
 for t in range(2):
     z = TOP + 0.15 + t * 0.30
+    # each tier's two pairs are half-lapped where they cross: one pair runs through, the other is cut at the
+    # crossing (seen from outside, the through stone shows; the lap hides inside). The tiers alternate.
+    first, second = (0, 1) if t == 0 else (1, 0)
     for s in (-1, 1):
-        sk.block('stone', 0, s * 1.26, z, LJ + random.uniform(-0.03, 0.03), 0.33, 0.29)
-        sk.block('stone', s * 1.26, 0, z + 0.004, 0.33, LJ + random.uniform(-0.03, 0.03), 0.29)
+        L = LJ + random.uniform(-0.03, 0.03)
+        if first == 0:
+            sk.block('stone', 0, s * 1.26, z, L, B, 0.29)
+        else:
+            sk.block('stone', s * 1.26, 0, z, B, L, 0.29)
+    for s in (-1, 1):
+        L = LJ + random.uniform(-0.03, 0.03)
+        cuts = [-L / 2, -1.26 - B / 2, -1.26 + B / 2, 1.26 - B / 2, 1.26 + B / 2, L / 2]
+        for a0, a1 in ((cuts[0], cuts[1]), (cuts[2], cuts[3]), (cuts[4], cuts[5])):
+            c, w = (a0 + a1) / 2, a1 - a0 - 0.004
+            if second == 1:
+                sk.block('stone', s * 1.26, c, z, B, w, 0.29, drop=())
+            else:
+                sk.block('stone', c, s * 1.26, z, w, B, 0.29, drop=())
 
-sk.chamfer('stone', 0.016)
-sk.chamfer('base', 0.016)
+sk.chamfer('stone', 0.024, segments=2)
+sk.chamfer('base', 0.024, segments=2)
 sk.cull_hidden(0.02, skip=('inside',))
 print('[cheomseongdae] triangles', sk.tris())
 
 # ------------------------------------------------------------------ materials
 M = {}
-sk.granite(M, 'stone', grime=(0.25, 1.5), lichen=0.45, streaks=0.5)
-sk.granite(M, 'base', base=(0.42, 0.38, 0.31), grime=(-0.1, 0.5), lichen=0.6, streaks=0.2)
+# Gyeongju granite as it stands now: grey going buff and rust-brown where iron weathers out, dark grey-green
+# crustose lichen, black streaks down from the joints
+sk.granite(M, 'stone', base=(0.40, 0.37, 0.32), grime=(0.25, 1.5), lichen=0.55, streaks=0.6, lichen_pale=(0.52, 0.52, 0.47))
+sk.granite(M, 'base', base=(0.38, 0.35, 0.30), grime=(-0.1, 0.5), lichen=0.6, streaks=0.2, lichen_pale=(0.5, 0.5, 0.45))
 sk.flat(M, 'inside', (0.05, 0.045, 0.04), 1.0)
 
 VIEWS = (((8.5, -17.0, 3.2), (0, 0, 4.7), 35), ((2.6, -7.0, 5.0), (0, -1.0, 4.4), 45), ((5.5, -5.5, 13.5), (0, 0, 8.4), 45))
 sk.finish(OUT, M, {'stone': 1, 'base': 0.5, 'inside': 0.0625}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS,
-            ao_distance=0.6, ground=0.0)
+            ao_distance=0.6, ground=0.0, pbr=('stone', 'base'))

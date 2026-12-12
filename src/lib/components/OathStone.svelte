@@ -176,7 +176,7 @@
 	.back-carve {
 		max-height: calc(var(--h) - 3.4em);
 		writing-mode: vertical-rl;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--stele);
 		font-size: 0.86em;
 		font-weight: 700;
 		line-height: 1.3;
@@ -186,7 +186,7 @@
 	}
 
 	.back-mark {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: var(--stele);
 		font-size: 2.6em;
 		font-weight: 900;
 		color: rgb(44 42 38 / 0.25);

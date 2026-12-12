@@ -103,7 +103,7 @@ def faced(origin, along, normal, length, z0, z1, plinth=PLINTH, setback=SETBACK,
         big = k < plinth
         e0, e1 = (out if corners[0] else 0), (out if corners[1] else 0)
         stone_face('stone', O + N * out - A * e0 + Vector((0, 0, z - O.z)), A, N, length + e0 + e1, ch,
-                   course=ch, stone=(stone[0] * (1.25 if big else 1), stone[1] * (1.3 if big else 1)), rng=rng, back='joint', rough=0.016, chamfer=0.024, bulge=0.035, skew=0.018,
+                   course=ch, stone=(stone[0] * (1.25 if big else 1), stone[1] * (1.3 if big else 1)), rng=rng, back='joint', rough=0.02, chamfer=0.012, bulge=0.03, skew=0.005, joint=0.008,
                    variants=VARIANTS[0] * VARIANTS[1], shade=shade)
         if ledge:
             # the top of the course where the next one sits back: a narrow ledge of the same stone
@@ -130,7 +130,7 @@ def parapet(x0, x1, y_out, z, axis='x', sign=-1, notch_every=2.4, solid_ends=Fal
 
     def face(a0, a1, o, n, z0, hgt):
         stone_face('stone', P(a0, o, z0), A, N * n, a1 - a0, hgt, course=0.2, stone=(0.24, 0.46), rng=rng, back='joint',
-                   rough=0.012, chamfer=0.022, depth=0.05, bulge=0.02, skew=0.012, variants=VARIANTS[0] * VARIANTS[1], shade=shade)
+                   rough=0.014, chamfer=0.011, depth=0.05, bulge=0.02, skew=0.004, joint=0.008, variants=VARIANTS[0] * VARIANTS[1], shade=shade)
 
     face(x0, x1, o_out, 1, z, PAR_LOW)
     face(x0, x1, o_in, -1, z, PAR_LOW)
@@ -144,7 +144,7 @@ def parapet(x0, x1, y_out, z, axis='x', sign=-1, notch_every=2.4, solid_ends=Fal
         for (a, d) in ((a0, -1), (a1, 1)):
             # the cheeks of the notch
             stone_face('stone', P(a, o_out, z + PAR_LOW), (P(a, o_in, 0) - P(a, o_out, 0)).normalized(), A * d, PAR_T, PAR_H - PAR_LOW - 0.14,
-                       course=0.2, stone=(0.3, 0.5), rng=rng, back='joint', rough=0.008, chamfer=0.022, depth=0.05, bulge=0.015,
+                       course=0.2, stone=(0.3, 0.5), rng=rng, back='joint', rough=0.01, chamfer=0.011, depth=0.05, bulge=0.015, joint=0.008,
                        variants=VARIANTS[0] * VARIANTS[1], shade=shade)
         # coping slabs on the merlon and the sill stones in the notch
         m = (a0 + a1) / 2
@@ -228,8 +228,8 @@ else:
 
 # ------------------------------------------------------------------ materials
 M = {}
-bkit.dressed_stone(M, 'stone', (0.34, 0.31, 0.265), grime=None)
-bkit.dressed_stone(M, 'cap', (0.36, 0.335, 0.29), pieces=False, grime=None)
+bkit.dressed_stone(M, 'stone', (0.3, 0.29, 0.265), grime=None, lichen=1.3)
+bkit.dressed_stone(M, 'cap', (0.32, 0.31, 0.28), pieces=False, grime=None, lichen=1.3)
 nt, b = make(M, 'joint', 1.0)
 link(nt, ramp(nt, noise(nt, 20, 4, coord(nt)), [(0.3, (0.035, 0.032, 0.028)), (0.7, (0.07, 0.062, 0.05))]), b.inputs['Base Color'])
 nt, b = make(M, 'dark', 1.0)

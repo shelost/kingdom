@@ -6,6 +6,11 @@
 	 * keeps its true length beside the others; its sails carry the colour of the kingdom (or court) that
 	 * sent it. The busier the road, the more ships (`ROUTE_TRAFFIC`), so Baekje's seas are the crowded
 	 * ones. They sail on the map's shared beat; with Motion off they lie where they are.
+	 *
+	 * Where a kingdom's ship has been modelled in Blender, a light copy of that model takes the code hull's
+	 * place once it arrives (`static/models/map/ships/<kind>.glb`, thinned and baked to one picture by
+	 * `scripts/blender/map-lod.py`): the same hull, houses, rails and rigging as the hall's ship, its sails
+	 * baked grey so they still take the sender's colour.
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import * as THREE from 'three';
@@ -46,6 +51,32 @@
 		if (!g) geos.set(k, (g = make(k)));
 		return g;
 	};
+	/* the Blender ships' light copies, as each arrives: geometry turned bow to +x like the code ships, and
+	   materials of the map's own (see-through pass) over the model's pictures */
+	type Baked = { body: THREE.BufferGeometry; sails: THREE.BufferGeometry | null; bodyMat: THREE.Material; sailMat: THREE.Material | null };
+	const BAKED: MapShipKind[] = ['baekje', 'silla', 'goguryeo', 'tang'];
+	let baked = $state.raw<Partial<Record<MapShipKind, Baked>>>({});
+	void import('$lib/stage/glbSwap').then(({ loadGlb }) => {
+		for (const kind of BAKED)
+			void loadGlb(`/models/map/ships/${kind}.glb`).then((scene) => {
+				if (!scene || gone) return;
+				scene.updateMatrixWorld(true);
+				const take = (name: string) => {
+					const src = scene.getObjectByName(name) as THREE.Mesh | undefined;
+					if (!src?.isMesh) return null;
+					const g = src.geometry.clone();
+					g.applyMatrix4(src.matrixWorld).rotateY(Math.PI / 2);
+					const mat = (src.material as THREE.MeshStandardMaterial).clone();
+					mat.transparent = true;
+					mat.side = THREE.DoubleSide;
+					return { g, mat };
+				};
+				const body = take('body');
+				const tint = take('tint');
+				if (!body) return;
+				baked = { ...baked, [kind]: { body: body.g, sails: tint?.g ?? null, bodyMat: body.mat, sailMat: tint?.mat ?? null } };
+			});
+	});
 	/* drawn after the roads' light (transparent passes run last), so a road's glow never paints over a hull */
 	const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, transparent: true, side: THREE.DoubleSide });
 	const sailMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, transparent: true });
@@ -64,9 +95,10 @@
 			})
 	);
 	/** Per kingdom: its body and sail meshes, and which road's ships they hold, in order. */
-	type Fleet = { kind: MapShipKind; body: THREE.InstancedMesh; sails: THREE.InstancedMesh; list: { r: Run; s: Ship }[] };
+	type Fleet = { kind: MapShipKind; body: THREE.InstancedMesh; sails: THREE.InstancedMesh | null; list: { r: Run; s: Ship }[] };
 	const meshes = $derived.by((): Fleet[] => {
 		const make = build;
+		const lod = baked;
 		if (!make) return [];
 		const by = new Map<MapShipKind, { r: Run; s: Ship }[]>();
 		for (const r of runs)
@@ -78,11 +110,13 @@
 		const col = new THREE.Color();
 		const out: Fleet[] = [];
 		for (const [kind, list] of by) {
-			const g = geoOf(make, kind);
-			const body = new THREE.InstancedMesh(g.body, bodyMat, list.length);
-			const sails = new THREE.InstancedMesh(g.sails, sailMat, list.length);
-			list.forEach(({ s }, i) => sails.setColorAt(i, col.set(s.color)));
+			const b = lod[kind];
+			const g = b ? null : geoOf(make, kind);
+			const body = new THREE.InstancedMesh(b ? b.body : g!.body, b ? b.bodyMat : bodyMat, list.length);
+			const sails = b ? (b.sails && b.sailMat ? new THREE.InstancedMesh(b.sails, b.sailMat, list.length) : null) : new THREE.InstancedMesh(g!.sails, sailMat, list.length);
+			if (sails) list.forEach(({ s }, i) => sails.setColorAt(i, col.set(s.color)));
 			for (const m of [body, sails]) {
+				if (!m) continue;
 				m.frustumCulled = false;
 				m.renderOrder = 7;
 			}
@@ -117,10 +151,10 @@
 			S.setScalar(k);
 			M.compose(P, Q, S);
 			f.body.setMatrixAt(i, M);
-			f.sails.setMatrixAt(i, M);
+			f.sails?.setMatrixAt(i, M);
 		});
 		f.body.instanceMatrix.needsUpdate = true;
-		f.sails.instanceMatrix.needsUpdate = true;
+		if (f.sails) f.sails.instanceMatrix.needsUpdate = true;
 	}
 
 	const beat = ambientBeat();
@@ -146,7 +180,7 @@
 		return () => {
 			for (const f of m) {
 				f.body.dispose();
-				f.sails.dispose();
+				f.sails?.dispose();
 			}
 		};
 	});
@@ -158,10 +192,16 @@
 		}
 		bodyMat.dispose();
 		sailMat.dispose();
+		for (const b of Object.values(baked)) {
+			b.body.dispose();
+			b.sails?.dispose();
+			b.bodyMat.dispose();
+			b.sailMat?.dispose();
+		}
 	});
 </script>
 
 {#each meshes as f (f)}
-	<T is={f.body} />
-	<T is={f.sails} />
+	<T is={f.body} dispose={false} />
+	{#if f.sails}<T is={f.sails} dispose={false} />{/if}
 {/each}
