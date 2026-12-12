@@ -13,9 +13,14 @@ at the foot, each with a flower and a spike. The two are not the same and neithe
 127 small round spangles hang from each on twisted gold wire. The tang at the foot is bent to go into
 the cap. The Old Book of Tang says the king of Baekje wore a black silk cap dressed with gold flowers
 (烏羅冠 金花爲飾). See static/research/baekje-muryeong-king-diadem.jpg.
+The outline of each sheet, every vine, petal, flame and the openings between them, is traced from the
+museum's photograph of the pair (the picture above; 870 px to 30.7 cm and 847 px to 29.2 cm), so the
+two differ as the real two do.
 READING: the cap itself (no cloth survived): a tall rounded cap of black gauze with a band, and the
-ornaments standing at its two sides, as the hall has shown them. Each tendril's exact course.
-INVENTION: none intended.
+ornaments standing at its two sides, as the hall has shown them. Where the 127 spangles of each sit
+(spread over the wider gold; the photograph shows them but not one by one). The sheet is cut flat:
+the repoussé and punched lines inside the outline are left to the hammered surface and the spangles.
+INVENTION: none intended. The tarnish is a light purplish bloom, as on the pieces today.
 
 Z is up, the cap's front faces -Y (glTF +Z). The origin is the centre of the cap's foot, as in the
 code-built crown (src/lib/stage/build/baekjeHats.ts, baekjeCrown).
@@ -187,40 +192,64 @@ for i in range(8):
     rk.tube('band', pts, 0.0011, 4, caps=False)
 
 # ------------------------------------------------------------------ the two ornaments at its sides
+# Each is cut from the outline of the real one, traced off the museum's photograph of the pair (the
+# left one in the picture is 30.7 cm tall, the right 29.2 cm; both stand on their tangs).
+REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'static', 'research', 'baekje-muryeong-king-diadem.jpg')
+PIECES = (
+    # crop (x0, y0, x1, y1), the tang's foot (x, y) in the picture, pixels per metre
+    ((190, 110, 670, 1005), (437, 866), 870 / 0.307),
+    ((735, 125, 1205, 1000), (967, 850), 847 / 0.292),
+)
 rnd = random.Random(154)
 SPOTS = []
-for sgn, variant, scale in ((1, 0, 1.0), (-1, 1, 29.2 / 30.7)):
-    s = ornament(variant)
-    # 127 spangles on each: over the blossoms first, then along the tongues
-    extra = []
-    for outline in s.shapes[4:11]:
-        n = len(outline)
-        for q in (0.22, 0.4, 0.58):
-            i = int(n / 2 * q)
-            a, b = outline[i], outline[n - 1 - i]
-            extra.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
-    s.spots += extra
-    while len(s.spots) < 127:
-        bx, by = s.spots[rnd.randrange(60)]
-        s.spots.append((bx + (rnd.random() - 0.5) * 0.012, by + (rnd.random() - 0.5) * 0.012))
-    s.spots = s.spots[:127]
+NTRI = []
+for sgn, (crop, foot, ppm) in zip((1, -1), PIECES):
+    f, mask = rk.photo_field(REF, crop, blur=2, encode=True)
+    loops = rk.trace(f, 0.5)
+    to_m = lambda x, y: ((x + crop[0] - foot[0]) / ppm, (foot[1] - (y + crop[1])) / ppm)
+    loops = [[to_m(x, y) for (x, y) in rk.rdp(lp, 0.7)] for lp in loops]
     up = Vector((sgn * math.sin(0.07), 0, math.cos(0.07)))
     out = Vector((sgn * math.cos(0.07), 0, -math.sin(0.07)))
-    # the tang's top sits at the band; the sheet's own origin is the tang's foot
-    M = rk.frame((sgn * 0.1165, -0.004, 0.012 - 0.036 * scale), (0, sgn, 0), up, out)
-    s.build(M, rnd, scale)
+    # the tang goes down into the band; the sheet's origin is the tang's foot
+    tang = (foot[1] - 772) / ppm
+    M = rk.frame((sgn * 0.1165, -0.004, 0.058 - tang), (0, sgn, 0), up, out)
+
+    def bend(p):
+        # sprung a little round the cap and leaning back toward the top
+        return Vector((p.x, p.y, p.z - 1.5 * p.x * p.x + 0.16 * p.y * p.y))
+
+    NTRI.append(rk.traced_sheet('gold', loops, T, lambda p: M @ bend(p), min_area=(1.5 / ppm) ** 2 * 8))
+    # 127 spangles on each, wired through the sheet where the gold is wide enough to take a hole
+    import numpy as np
+    er = mask.copy()
+    for _ in range(4):
+        er = er & np.roll(er, 1, 0) & np.roll(er, -1, 0) & np.roll(er, 1, 1) & np.roll(er, -1, 1)
+    ys, xs = np.nonzero(er)
+    pick = []
+    order = list(range(len(xs)))
+    rnd.shuffle(order)
+    for i in order:
+        x, y = xs[i], ys[i]
+        if all((x - a) ** 2 + (y - b_) ** 2 > 18 ** 2 for (a, b_) in pick):
+            pick.append((x, y))
+        if len(pick) == 127:
+            break
+    for (x, y) in pick:
+        u, v = to_m(x, y)
+        Ml = M @ Matrix.Translation(bend(Vector((u, v, T))))
+        rk.spangle('spangle', Ml, 0, 0, 0, r=0.0026 + rnd.random() * 0.0005, drop=0.0006, rnd=rnd, seg=10)
+    SPOTS.append(len(pick))
     # the gold socket on the band that takes the tang
     bkit.box('gold', sgn * 0.1150, -0.004, 0.026, 0.004, 0.032, 0.03)
-    SPOTS.append(len(s.spots))
-print('[diadem] spangles', SPOTS)
+print('[diadem] spangles', SPOTS, 'sheet triangles', NTRI)
 
 M_ = {}
-rk.gold(M_, 'gold', 0.26, scale=110, vary=0.1, wear=(1.0, 0.8, 0.42), wear_dist=0.001)
+rk.gold(M_, 'gold', 0.26, scale=110, vary=0.1, wear=(1.0, 0.8, 0.42), wear_dist=0.001, hammer=(300, 0.12), rough_var=(0.18, 0.36), grime=(0.3, 0.13, 0.08), grime_amt=0.35)
 rk.gold(M_, 'spangle', 0.22, scale=200, vary=0.14)
 nt, b = rk.plain(M_, 'gauze', (0.012, 0.011, 0.013), 0.82, scale=900, vary=0.5)
 rk.plain(M_, 'band', (0.016, 0.014, 0.016), 0.7, scale=400, vary=0.4)
 
-VIEWS = (((0.95, -0.75, 0.3), (0, 0, 0.14), 50), ((1.25, 0.0, 0.16), (0.1, 0, 0.14), 50), ((0.0, -1.3, 0.2), (0, 0, 0.14), 50))
+VIEWS = (((0.95, -0.75, 0.3), (0, 0, 0.14), 50), ((0.95, -0.06, 0.17), (0.11, 0, 0.15), 50), ((0.36, -0.1, 0.2), (0.11, 0, 0.17), 50))
 objs = bkit.finish(OUT, M_, {'gold': 0.5, 'spangle': 0.125, 'gauze': 0.25, 'band': 0.125}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS,
-                   ao_distance=0.01, ground=None)
+                   ao_distance=0.01, ground=None, pbr=('gold',), pbr_scale=1.0)
 print('[diadem] triangles', rk.tri_count(objs))

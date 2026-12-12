@@ -1,0 +1,122 @@
+[
+  {
+    "id": "silla-gold-crown",
+    "title": "Silla gold crown of Cheonmachong (천마총 금관, National Treasure 188)",
+    "glb": "/models/relics/silla-gold-crown.glb",
+    "script": "scripts/blender/silla-gold-crown.py",
+    "triangles": 39068,
+    "code": {
+      "import": "$lib/stage/build/crownModels: sillaCrown",
+      "call": "sillaCrown(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'silla' (make: (m) => sillaCrown(m), mount 'crown', seat 0.023). The glb replaces the whole group sillaCrown returns: same origin (centre of the band), same true-size metres, same facing (front +Z); scale 1, no rotation. The two pendants hang below the band to about -0.27 m, as in the code version.",
+    "up": "glTF Y-up. The crown's front faces +Z. Origin at the centre of the band (band from y -0.0225 to +0.0225); the uprights rise to about y 0.29, the pendants hang to about y -0.27.",
+    "camera": {
+      "both": [
+        0.55,
+        0.32,
+        0.55
+      ],
+      "target": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    "record": "Cheonmachong (Hwangnam-dong tomb 155, dug 1973), Gyeongju National Museum: 32.5 cm tall, band about 20 cm across, thin sheet gold. Three 出 tree uprights of four tiers (front and both sides) and two antler uprights at the back, every arm ending in an onion bud; dot-punched borders on every plate; 58 comma jades (gogok) and several hundred round spangles on twisted gold wire; two long pendants (수하식) of a ring, a cord thick with small leaves and a pen-nib leaf. Gold is hammered sheet, so it is shown with shallow hammer dents and roughness that wanders.",
+    "reading": "The exact place and count of each spangle (500 here) and jade; the wave of dots between the band's borders; the antlers' curve (bent in the ground); how far the uprights splay; the jades' milky pale green.",
+    "invention": "None intended. The gold is shown bright and worn as when worn, not as found.",
+    "preview": "scripts/blender/previews/relics/silla-gold-crown.jpg",
+    "kb": 1029
+  },
+  {
+    "id": "muryeong-diadem",
+    "title": "King Muryeong's gold cap ornaments on the black silk cap (무령왕 금제 관식, National Treasure 154)",
+    "glb": "/models/relics/muryeong-diadem.glb",
+    "script": "scripts/blender/muryeong-diadem.py",
+    "triangles": 23682,
+    "code": {
+      "import": "$lib/stage/build/baekjeHats: baekjeCrown",
+      "call": "baekjeCrown(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'baekje' ('Baekje flame crown', make: (m) => baekjeCrown(m), mount 'cap', yaw 0.5). The glb replaces the whole group baekjeCrown returns, cap and ornaments together: origin at the centre of the cap's foot, true size in metres, front +Z; scale 1, no rotation (the hall's yaw still applies).",
+    "up": "glTF Y-up. The cap's front faces +Z; the two ornaments stand flat on its left and right sides (±X), their faces outward. Origin at the centre of the cap's foot; the cap rises to y 0.22, the flame tips to about y 0.32.",
+    "camera": {
+      "both": [
+        0.55,
+        0.25,
+        0.6
+      ],
+      "target": [
+        0,
+        0.14,
+        0
+      ]
+    },
+    "record": "Tomb of King Muryeong (opened 1971), Gongju National Museum: a pair of thin gold sheets, 30.7 and 29.2 cm tall, honeysuckle vines and palmettes rising like flame from a tang, two drooping branches at the foot, 127 small spangles on twisted wire on each; the two differ and neither is symmetrical. The outline of each is traced from the museum's photograph. Old Book of Tang: the king of Baekje wore a black silk cap dressed with gold flowers (烏羅冠 金花爲飾).",
+    "reading": "The cap (no cloth survived): a tall rounded black gauze cap with a band, the ornaments at its two sides as the hall shows them. Where each spangle sits. The repoussé lines inside the outline are given only by a hammered surface.",
+    "invention": "None intended.",
+    "preview": "scripts/blender/previews/relics/muryeong-diadem.jpg",
+    "kb": 483
+  },
+  {
+    "id": "baekje-incense-burner",
+    "title": "Baekje gilt-bronze incense burner (백제 금동대향로, National Treasure 287)",
+    "glb": "/models/relics/baekje-incense-burner.glb",
+    "script": "scripts/blender/baekje-incense-burner.py",
+    "triangles": 36739,
+    "code": {
+      "import": "$lib/stage/build/relicBronze: incenseBurner",
+      "call": "incenseBurner(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'incense-burner' (make: incenseBurner, mount 'vessel', yaw 0.3). The glb replaces the group incenseBurner returns: origin at the centre of the foot on the ground, true size (61.8 cm tall), scale 1, no rotation (the hall's yaw still applies).",
+    "up": "glTF Y-up. Origin at the centre of the foot, on the ground; the phoenix's crest is near y 0.62. Front +Z; the phoenix faces -X with its tail to +X, as in the museum's own photograph.",
+    "camera": {
+      "both": [
+        0.55,
+        0.45,
+        0.9
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    "record": "Neungsan-ri temple site, Buyeo, found 1993 in a workshop tank; Buyeo National Museum. 61.8 cm, 11.8 kg, cast bronze gilded. A dragon foot with the bowl's stem in its jaws and one foreleg raised; a lotus-bud bowl of three rows of eight petals with small creatures on them; a lid that is the mountain of the immortals, 74 peaks in five tiers, five musicians and five birds near the summit; a phoenix on a pearl at the top; bands of running cloud at the rims.",
+    "reading": "Each peak's place, each musician's pose and the petal creatures, given by kind; the dragon's coil (one turn) and its flame wisps (fewer); the lid built as one dome pushed out by the 74 peaks; trees and waterfalls between the peaks left out.",
+    "invention": "None intended. Shown with the gilding worn and the bronze dark in the hollows, as in use in the last years of Sabi.",
+    "preview": "scripts/blender/previews/relics/baekje-incense-burner.jpg",
+    "kb": 1037
+  },
+  {
+    "id": "ring-sword",
+    "title": "Gorikal, the phoenix ring-pommel sword (삼한 고리칼, 환두대도)",
+    "glb": "/models/relics/ring-sword.glb",
+    "script": "scripts/blender/ring-sword.py",
+    "triangles": 25862,
+    "code": {
+      "import": "$lib/stage/build/relicSwords: ringPommelSword",
+      "call": "ringPommelSword(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'hwandudaedo' (make: ringPommelSword, mount 'blade', yaw 0.08). The glb replaces the group ringPommelSword returns, not the scabbard (namedRingSheath stays code). Same origin, true-size metres, same orientation; scale 1, no rotation.",
+    "up": "glTF Y-up, as the code builds it: origin at the bottom of the ring on the sword's axis, the blade rising along +Y to the point at y 0.86; the ring's flat faces toward +Z and -Z. The phoenix is upside down in this pose, as in the code; the hall turns the sword point down.",
+    "camera": {
+      "both": [
+        0.0,
+        0.12,
+        0.32
+      ],
+      "target": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    "record": "Ring-pommel swords from tombs of Silla, Baekje, Gaya and Goguryeo (3rd-7th c.), about 86 cm, straight and single-edged, handle a quarter of the length, no guard. The pommel is a flat cast plate: an oval ring squared at the foot with a phoenix head in profile inside it. The ring and the opening are fitted to, and the head traced from, static/research/silla-ring-pommel-phoenix.jpg.",
+    "reading": "The rims and the row of beads round the ring (from the hall's own description; the photographed ring has worn dragons there); the black cord crossed over a gold grip; the tongues on the band and collar; the fuller along the back. The phoenix faces right, as in the photograph; the hall's text says left, so either flip the text or mirror the glb.",
+    "invention": "The blade shown bright, as made, not as dug up; the blade's exact cross-section.",
+    "preview": "scripts/blender/previews/relics/ring-sword.jpg",
+    "kb": 606
+  }
+]

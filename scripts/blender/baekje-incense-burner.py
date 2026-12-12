@@ -14,7 +14,10 @@ birds on the five summit peaks, smoke holes hidden behind the ridges; and a phoe
 pearl on the summit, a pearl under its beak, wings half raised and a long tail swept up behind.
 A flat band of running cloud closes each of the bowl's and the lid's rims.
 READING: the placing of each peak, the pose of each musician and the creatures on the petals are
-simplified to their kinds; the dragon's coil is one turn here and its flame wisps are fewer.
+simplified to their kinds; the dragon's coil is one turn here and its flame wisps are fewer. The lid is
+one dome pushed out by the 74 peaks (five staggered tiers, each peak a rounded mountain with shoulders
+and ridged contours, the nearer standing over the farther), not 74 separate castings. The trees and
+waterfalls between the peaks are left out; a few beasts stand on ledges.
 INVENTION: none intended. Shown with its gilding worn and bronze dark in the hollows, as in use in the
 last years of Sabi, not as the green-brown it came out of the mud.
 
@@ -138,62 +141,112 @@ rk.revolve(G, [(RIM + 0.001, B0 + BH + BAND_H), (RIM + 0.001, B0 + BH + BAND_H +
 
 
 # ------------------------------------------------------------------ the lid: the mountain
+# One dome pushed out by 74 peaks in five staggered tiers. Each peak is a rounded mountain drawn up to a
+# soft point; where peaks overlap the nearer one wins, so the lid reads as ranges standing behind ranges,
+# and each peak carries two or three ridged contours (the cast hatching of the real one's rims).
 def lid(t):
     k = min(1.0, max(0.0, t))
     return 0.02 + (RIM - 0.001 - 0.02) * math.cos(k * math.pi / 2) ** 0.6, L0 + LH * k
 
 
-rk.revolve(G, [lid(i / 14) for i in range(15)], 48, cap_top=True)
-# a low collar where the lid's own band meets the first peaks
-rk.revolve(G, [(RIM + 0.0026, L0 - 0.0005), (RIM - 0.001, L0 + 0.004)], 64)
-
-
-def peak_w(v):
-    # a broad foot with two shoulders, drawn up to a point
-    return max(0.0, 1 - v ** 2.0) ** 0.62 * (1 + 0.14 * math.sin(v * math.pi * 3.2) * (1 - v))
-
-
-def peak_lift(u, v):
-    return 0.0018 + 0.0065 * (1 - u * u) ** 0.8 * math.sin(min(1.0, v * 1.25) * math.pi) ** 0.8 + 0.0022 * math.exp(-((abs(u) - 0.86) / 0.12) ** 2) \
-        + 0.004 * v + 0.016 * v ** 3
-
-
 TIERS = (16, 16, 15, 14, 13)
-PEAKS = 0
-SUMMITS = []
+PK = []           # (angle, t of the foot, half width in radians, height in t, outward push)
 for i, n in enumerate(TIERS):
-    t0 = 0.0 + i * 0.165
-    t1 = t0 + 0.34 - i * 0.012
     off = (i % 2) * (math.pi / n) + i * 0.21
     for k in range(n):
-        a_c = off + k * 2 * math.pi / n
-        jig = 1 + (rnd.random() - 0.5) * 0.34
-        a_c += (rnd.random() - 0.5) * 0.5 * math.pi / n
-        at = surf_patch(lid, t0, t0 + (t1 - t0) * jig, a_c, math.pi / n * (1.45 + rnd.random() * 0.3), peak_w, peak_lift, 6, 7, back_from=0.42)
-        PEAKS += 1
-        # the hatched rim of the peak: short slanting strokes down both edges (every other peak, lower tiers)
-        if i < 3 and k % 2 == 0:
-            for s in (-1, 1):
-                for q in range(5):
-                    v = 0.18 + q * 0.14
-                    a_ = at(s * 0.93, v, 0.0012)
-                    b_ = at(s * 0.7, v + 0.07, 0.0012)
-                    rk.wire(G, a_, b_, 0.0007)
-        # a smaller ridge standing in front of the peak's foot, so the mountain reads in layers
-        if i < 4 and k % 2 == 1:
-            def fore(u, v, at=at):
-                return at(u * 0.5 + 0.35 * (1 if k % 4 == 1 else -1), v * 0.5, 0.0035 * (1 - u * u) * math.sin(min(1.0, v * 1.2) * math.pi) + 0.0015 + 0.004 * v ** 2)
-            rk.patch(G, lambda u, v: fore(u * max(0.0, 1 - v ** 1.8) ** 0.7, v), 4, 5)
-        if i == 4:
-            SUMMITS.append((a_c, at(0, 1.0, 0.0)))
+        a_c = off + k * 2 * math.pi / n + (rnd.random() - 0.5) * 0.45 * math.pi / n
+        t0 = i * 0.165 - 0.02 + (rnd.random() - 0.5) * 0.03
+        ht = (0.34 - i * 0.012) * (1 + (rnd.random() - 0.5) * 0.3)
+        PK.append((a_c, t0, math.pi / n * (0.98 + rnd.random() * 0.22), ht, (0.017 - i * 0.0016) * (1 + (rnd.random() - 0.5) * 0.25)))
+PEAKS = len(PK)
+
+
+def peak_push(a, t):
+    """How far the mountain stands out of the dome at angle a, height t; and which peak it is."""
+    best, who = 0.0, -1
+    for j, (a_c, t0, hw, ht, A) in enumerate(PK):
+        x = (a - a_c + math.pi) % (2 * math.pi) - math.pi
+        y = (t - t0) / ht
+        if y < -0.25 or y > 1.05 or abs(x) > hw * 1.2:
+            continue
+        # the outline: a broad foot narrowing to a rounded point
+        half = hw * max(0.0, 1 - max(y, 0.0)) ** 0.7 * (1 + 0.16 * math.sin(max(y, 0.0) * math.pi * 2.6))   # shoulders on the way up
+        if half <= 0:
+            continue
+        rx = x / half
+        ry = (y - 0.3) / (0.7 if y > 0.3 else 0.55)
+        r2 = rx * rx + ry * ry
+        if r2 >= 1:
+            continue
+        # steep at the outline, then a full rounded shoulder: a mountain, not a dimple
+        m = A * (1 - r2 ** 1.6) ** 0.45
+        m *= 1 + 0.13 * math.sin(math.sqrt(r2) * math.pi * 3.5)      # the ridged contours
+        if m > best:
+            best, who = m, j
+    return best, who
+
+
+NU, NV = 150, 52
+grid = []
+for j in range(NV + 1):
+    t = j / NV
+    r, z = lid(t)
+    # the outward normal of the dome at this height
+    r0, z0 = lid(t - 0.01)
+    r1, z1 = lid(t + 0.01)
+    d = math.hypot(r1 - r0, z1 - z0) or 1
+    nr, nz = (z1 - z0) / d, -(r1 - r0) / d
+    row = []
+    for i in range(NU):
+        a = 2 * math.pi * i / NU
+        h, _ = peak_push(a, t) if t < 0.985 else (0.0, -1)
+        row.append(polar(r + nr * h, a, z + nz * h))
+    grid.append(row)
+bm = bkit.part(G).bm
+V = [[bm.verts.new(p) for p in row] for row in grid]
+for j in range(NV):
+    for i in range(NU):
+        i2 = (i + 1) % NU
+        f = bm.faces.new((V[j][i], V[j][i2], V[j + 1][i2], V[j + 1][i]))
+        f.smooth = True
+top = bm.verts.new(Vector((0, 0, L0 + LH)))
+for i in range(NU):
+    bm.faces.new((V[NV][i], V[NV][(i + 1) % NU], top)).smooth = True
+
+
+def on_lid(a, t, lift=0.0):
+    """A point on the mountain's face, `lift` out of it."""
+    r, z = lid(t)
+    h, _ = peak_push(a, t)
+    return polar(r + h + lift, a, z)
+
+
+# a low collar where the lid's own band meets the first peaks
+rk.revolve(G, [(RIM + 0.0026, L0 - 0.0005), (RIM - 0.001, L0 + 0.004)], 64)
+# trees and a few creatures in the valleys between the lower peaks: a trunk and a round crown
+for k in range(9):
+    a = rnd.random() * 2 * math.pi
+    t = 0.08 + rnd.random() * 0.5
+    base = on_lid(a, t, 0.001)
+    out = polar(1, a, 0)
+    upv = Vector((0, 0, 1))
+    if False:
+        pass
+    else:
+        # a beast on a ledge: body, head
+        sd = polar(1, a + math.pi / 2, 0)
+        rk.tube(G, [base + out * 0.002 - sd * 0.006, base + out * 0.003 + sd * 0.004 + upv * 0.002], lambda t_: 0.0028 * (0.6 + 0.4 * math.sin(t_ * math.pi)), 6, 0.8, side=upv)
+        rk.ball(G, base + out * 0.003 + sd * 0.0065 + upv * 0.004, 0.0022, 6, 4)
+SUMMITS = []
+for j, (a_c, t0, hw, ht, A) in enumerate(PK[-13:]):
+    SUMMITS.append((a_c, on_lid(a_c, min(t0 + ht * 0.85, 0.97))))
 print(f'[burner] {PEAKS} peaks, {CREATURES} creatures')
 
 # ------------------------------------------------------------------ five musicians and five birds
 INSTR = ('pipe', 'lute', 'drum', 'zither', 'panpipes')
 for i in range(5):
     a = i * 2 * math.pi / 5 + 0.2
-    r, z = lid(0.775)
-    base = polar(r + 0.009, a, z + 0.002)
+    base = on_lid(a, 0.74, 0.004)
     out = polar(1, a, 0)
     sd = polar(1, a + math.pi / 2, 0)
     upv = Vector((0, 0, 1))
@@ -284,16 +337,16 @@ for k in range(15):
     r = 0.088 - 0.012 * t
     ctrl.append(polar(r, a, 0.013 + 0.012 * t + 0.006 * math.sin(t * math.pi * 3)))
 a_end = math.radians(205 - 330)
-ctrl += [polar(0.062, a_end - 0.45, 0.05), polar(0.046, a_end - 0.85, 0.09), polar(0.03, a_end - 1.2, 0.128), polar(0.008, a_end - 1.3, 0.158), Vector((0, 0, 0.176)), Vector((0, 0, 0.19))]
+ctrl += [polar(0.062, a_end - 0.45, 0.05), polar(0.046, a_end - 0.85, 0.09), polar(0.03, a_end - 1.2, 0.128), polar(0.012, a_end - 1.3, 0.13), Vector((0, 0, 0.142)), Vector((0, 0, 0.15))]
 body = rk.spline(ctrl, 64)
 
 
 def dragon_r(t):
     if t < 0.12:
-        return 0.0035 + 0.0095 * (t / 0.12) ** 0.7
+        return 0.004 + 0.012 * (t / 0.12) ** 0.7
     if t < 0.9:
-        return 0.013 + 0.004 * math.sin((t - 0.12) / 0.78 * math.pi)
-    return 0.013 + 0.007 * math.sin((t - 0.9) / 0.1 * math.pi * 0.6)
+        return 0.016 + 0.004 * math.sin((t - 0.12) / 0.78 * math.pi)
+    return 0.016 + 0.004 * math.sin((t - 0.9) / 0.1 * math.pi * 0.6)
 
 
 rk.tube(G, body, dragon_r, 10, 1.0, side=(0, 0, 1))
@@ -305,22 +358,54 @@ for k in range(4, 52, 3):
     upv.normalize()
     r = dragon_r(k / 64)
     rk.tube(G, [p + upv * r * 0.8, p + upv * (r + 0.007) - tng * 0.004, p + upv * (r + 0.012) - tng * 0.011], lambda t: 0.0055 * (1 - t * 0.85), 4, 0.3, side=tng)
-# the head: the jaws wide open upward round the stem, horns back, the whiskers curling
-rk.revolve(G, [(0.0085, 0.19), (0.0095, 0.2), (0.012, B0 - 0.002), (0.016, B0 + 0.001), (0.019, B0 + 0.006)], 16)   # the stem
-hd = Vector((0, 0, 0.19))
-fw = polar(1, a_end - 1.3, 0)          # the way the head faces before it is thrown up
+# the head: thrown straight up, the jaws open round the stem of the bowl, horns swept back, a mane behind
+rk.revolve(G, [(0.0085, 0.17), (0.0095, 0.19), (0.012, B0 - 0.002), (0.016, B0 + 0.001), (0.019, B0 + 0.006)], 16)   # the stem
+fw = polar(1, a_end - 1.3, 0)          # the way the face looks before the head is thrown up
 sdv = polar(1, a_end - 1.3 + math.pi / 2, 0)
-for s, ln in ((1, 0.03), (-1, 0.024)):
-    rk.tube(G, [hd + fw * s * 0.006 - Vector((0, 0, 0.006)), hd + fw * s * 0.017 + Vector((0, 0, 0.008)), hd + fw * s * 0.021 + Vector((0, 0, ln))],
-            lambda t: 0.0105 * (1 - t * 0.6), 8, 0.62, side=sdv)
-    for q in (-1, 1):       # fangs
-        rk.tube(G, [hd + fw * s * 0.018 + sdv * q * 0.005 + Vector((0, 0, ln * 0.7)), hd + fw * s * 0.012 + sdv * q * 0.005 + Vector((0, 0, ln * 0.7 + 0.004))], lambda t: 0.0016 * (1 - t * 0.8), 4)
+UP = Vector((0, 0, 1))
+hd = Vector((0, 0, 0.152))
+HEAD_V0 = len(bkit.part(G).bm.verts)
+# the skull, broad and heavy over the cheeks
+rk.tube(G, [hd - UP * 0.016 - fw * 0.004, hd - fw * 0.002, hd + UP * 0.016 + fw * 0.002], lambda t: 0.0175 * math.sin(0.35 + t * 2.4) ** 0.6, 12, 0.78, side=sdv)
+# upper jaw and snout, up and forward of the stem; the lower jaw behind it; the stem between
+snout_tip = hd + fw * 0.024 + UP * 0.05
+rk.tube(G, rk.spline([hd + fw * 0.008 + UP * 0.008, hd + fw * 0.016 + UP * 0.03, snout_tip], 8), lambda t: 0.0115 * (1 - 0.35 * t), 10, 0.75, side=sdv)
+rk.ball(G, snout_tip + fw * 0.002, 0.0085, 10, 6)                      # the bulb of the nose
 for q in (-1, 1):
-    rk.ball(G, hd + fw * 0.016 + sdv * q * 0.0085 + Vector((0, 0, 0.004)), 0.0028, 6, 4)       # eyes
-    rk.tube(G, rk.spline([hd + fw * 0.012 + sdv * q * 0.008 - Vector((0, 0, 0.004)), hd + fw * 0.028 + sdv * q * 0.014 - Vector((0, 0, 0.014)), hd + fw * 0.036 + sdv * q * 0.012 - Vector((0, 0, 0.03))], 8),
-            lambda t: 0.0034 * (1 - t * 0.75), 5)      # horns laid back down the neck
-    rk.tube(G, rk.spline([hd - fw * 0.014 + sdv * q * 0.006, hd - fw * 0.03 + sdv * q * 0.014 + Vector((0, 0, 0.004)), hd - fw * 0.036 + sdv * q * 0.02 - Vector((0, 0, 0.008)), hd - fw * 0.03 + sdv * q * 0.022 - Vector((0, 0, 0.014))], 10),
-            lambda t: 0.0022 * (1 - t * 0.6), 4)       # whiskers
+    rk.ball(G, snout_tip + fw * 0.006 + sdv * q * 0.0045 + UP * 0.002, 0.003, 6, 4)   # nostrils
+jaw_tip = hd - fw * 0.02 + UP * 0.046
+rk.tube(G, rk.spline([hd - fw * 0.008 + UP * 0.004, hd - fw * 0.016 + UP * 0.026, jaw_tip], 8), lambda t: 0.009 * (1 - 0.45 * t), 9, 0.7, side=sdv)
+for k in range(4):                      # fangs on both jaws, turned in toward the stem
+    t = 0.45 + k * 0.17
+    for (p0, p1, d) in ((hd + fw * 0.008 + UP * 0.008, snout_tip, -1), (hd - fw * 0.008 + UP * 0.004, jaw_tip, 1)):
+        base = p0.lerp(p1, t)
+        for q in (-1, 1):
+            b_ = base + sdv * q * 0.006
+            rk.tube(G, [b_, b_ + fw * d * 0.007 + UP * 0.002], lambda t_: 0.0018 * (1 - t_ * 0.9), 4)
+for q in (-1, 1):
+    eye = hd + sdv * q * 0.0135 + UP * 0.016 + fw * 0.004
+    rk.ball(G, eye, 0.0046, 8, 6)                                      # the eye, bulging
+    rk.tube(G, [eye - fw * 0.006 + UP * 0.002, eye + UP * 0.006, eye + fw * 0.006 + UP * 0.003], lambda t: 0.0024 * math.sin(t * math.pi) + 0.0008, 5)   # the brow
+    # the two horns: back from the crown, up and curling over at the ends
+    h0 = hd + sdv * q * 0.008 - fw * 0.008 + UP * 0.02
+    rk.tube(G, rk.spline([h0, h0 - fw * 0.02 + UP * 0.016 + sdv * q * 0.006, h0 - fw * 0.042 + UP * 0.022 + sdv * q * 0.01, h0 - fw * 0.052 + UP * 0.012 + sdv * q * 0.011], 12),
+            lambda t: 0.0048 * (1 - t * 0.7), 6)
+    # the whiskers from the snout's sides, sweeping back
+    w0 = hd + fw * 0.016 + UP * 0.034 + sdv * q * 0.007
+    rk.tube(G, rk.spline([w0, w0 + sdv * q * 0.018 - fw * 0.006 - UP * 0.004, w0 + sdv * q * 0.026 - fw * 0.022 - UP * 0.016, w0 + sdv * q * 0.022 - fw * 0.03 - UP * 0.03], 12),
+            lambda t: 0.0021 * (1 - t * 0.6), 4)
+    # the jowl and the ear-fin
+    rk.tube(G, [hd + sdv * q * 0.013 - fw * 0.004 - UP * 0.004, hd + sdv * q * 0.026 - fw * 0.014 + UP * 0.004, hd + sdv * q * 0.03 - fw * 0.024 + UP * 0.012], lambda t: 0.006 * (1 - t * 0.8), 5, 0.3, side=fw)
+# the mane: flames of hair down the back of the neck
+for k in range(6):
+    p = hd - fw * 0.012 - UP * (0.004 + k * 0.012)
+    rk.tube(G, rk.spline([p, p - fw * 0.016 + UP * 0.006, p - fw * 0.026 + UP * 0.016, p - fw * 0.022 + UP * 0.024], 8),
+            lambda t: 0.007 * (1 - t * 0.85), 5, 0.35, side=sdv)
+# the head is worked at a smaller size above; the real one is big for the body, so scale it up about its centre
+_bm = bkit.part(G).bm
+_bm.verts.ensure_lookup_table()
+for v in _bm.verts[HEAD_V0:]:
+    v.co = hd + (v.co - hd) * 1.45
 
 
 def leg(k, reach, raise_=0.0, spread=0.0):
@@ -330,12 +415,12 @@ def leg(k, reach, raise_=0.0, spread=0.0):
     r0 = math.hypot(p.x, p.y)
     knee = polar(r0 + reach * 0.5, a, p.z + 0.03 + raise_ * 0.5)
     foot = polar(r0 + reach, a + 0.12, 0.004 + raise_)
-    rk.tube(G, rk.spline([p, knee, foot], 8), lambda t: 0.0098 * (1 - t * 0.5), 7)
+    rk.tube(G, rk.spline([p, knee, foot], 8), lambda t: 0.012 * (1 - t * 0.45), 8)
     rk.tube(G, [knee, knee + polar(0.012, a, 0.012), knee + polar(0.02, a, 0.008)], lambda t: 0.004 * (1 - t * 0.8), 4, 0.4)
     for q in (-1, 0, 1):
         tip = polar(r0 + reach + 0.016, a + 0.12 + q * 0.14, raise_ + (0.0 if raise_ == 0 else 0.012 + abs(q) * -0.004))
         mid = (foot + tip) / 2 + Vector((0, 0, 0.007))
-        rk.tube(G, [foot, mid, tip], lambda t: 0.0038 * (1 - t * 0.8), 5)
+        rk.tube(G, [foot, mid, tip], lambda t: 0.0045 * (1 - t * 0.85), 5)
 
 
 leg(14, 0.03)
@@ -346,7 +431,7 @@ p = body[53]
 a = math.atan2(p.x, -p.y)
 sh = polar(0.082, a + 0.8, 0.1)
 paw = polar(0.1, a + 1.0, 0.142)
-rk.tube(G, rk.spline([p, sh, paw], 10), lambda t: 0.0095 * (1 - t * 0.45), 7)
+rk.tube(G, rk.spline([p, sh, paw], 10), lambda t: 0.0125 * (1 - t * 0.4), 8)
 for q in (-1, 0, 1):
     rk.tube(G, [paw, paw + polar(0.012, a + 1.05 + q * 0.5, 0.006), paw + polar(0.016, a + 1.05 + q * 0.7, -0.004)], lambda t: 0.003 * (1 - t * 0.8), 4)
 # flame wisps (the dragon's breath of cloud) rising off the coil between the legs, each curled at its end
@@ -364,6 +449,6 @@ rk.revolve(G, [(0.058, 0.0), (0.098, 0.0), (0.1, 0.004), (0.094, 0.009), (0.064,
 M_ = {}
 rk.gilt_bronze(M_, G, 0.36)
 
-VIEWS = (((0.0, -1.75, 0.34), (0, 0, 0.31), 50), ((0.5, -0.75, 0.66), (0, 0, 0.4), 50), ((-0.3, -0.55, 0.22), (0, 0, 0.1), 50), ((0.0, -0.5, 0.58), (0.02, 0, 0.56), 60))
+VIEWS = (((0.0, -1.75, 0.34), (0, 0, 0.31), 50), ((0.5, -0.75, 0.66), (0, 0, 0.4), 50), ((-0.3, -0.55, 0.24), (0, 0, 0.13), 50), ((0.0, -0.5, 0.58), (0.02, 0, 0.56), 60))
 objs = bkit.finish(OUT, M_, {G: 1}, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.02, ground=0.0)
 print('[burner] triangles', rk.tri_count(objs))
