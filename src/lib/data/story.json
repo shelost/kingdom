@@ -102834,8 +102834,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He keeps the oath. For the rest of his life he rides north and west for Silla, and wherever the border itches, it stops. He does it well, and he does it without hope. He doesn’t marry. Why give Silla one more Gaya boy to look down on? He never takes off the helm. One night, twenty-two years on, a king of Baekje will ride into his ditch. You have seen that night already. You just didn’t know whose ditch it was.",
-						"ko": "그는 맹세를 지킨다. 평생 신라를 위해 북으로 서로 달리고, 국경이 근질거리는 곳마다 그게 멎는다. 잘 해낸다. 그리고 아무 희망 없이 해낸다. 장가는 들지 않는다. 신라에게 깔볼 가야 사내아이를 하나 더 줄 까닭이 있나? 투구는 끝내 벗지 않는다. 스물두 해 뒤 어느 밤, 백제의 임금이 그의 도랑으로 말을 몰아 들어올 것이다. 그 밤은 이미 보았다. 누구의 도랑인지 몰랐을 뿐."
+						"html": "He keeps the oath. For the rest of his life he rides north and west for Silla, and wherever the border itches, it stops. He does it well, and he does it without hope. He doesn’t marry. Why give Silla one more Gaya boy to look down on? He doesn’t take off the helm either. It will take a baby to make him. One night, twenty-two years on, a king of Baekje will ride into his ditch. You have seen that night already. You just didn’t know whose ditch it was.",
+						"ko": "그는 맹세를 지킨다. 평생 신라를 위해 북으로 서로 달리고, 국경이 근질거리는 곳마다 그게 멎는다. 잘 해낸다. 그리고 아무 희망 없이 해낸다. 장가는 들지 않는다. 신라에게 깔볼 가야 사내아이를 하나 더 줄 까닭이 있나? 투구도 벗지 않는다. 벗기려면 갓난아이 하나는 있어야 할 것이다. 스물두 해 뒤 어느 밤, 백제의 임금이 그의 도랑으로 말을 몰아 들어올 것이다. 그 밤은 이미 보았다. 누구의 도랑인지 몰랐을 뿐."
 					},
 					{
 						"kind": "story",
@@ -103064,6 +103064,38 @@
 						"lines": [
 							"처음 십 년은 춥심더.",
 							"그라다 손주가 생기는데, 그 아아들은 추웠던 거 기억 몬 합니더."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "An old lord of Great Gaya",
+						"lines": [
+							"신라 손주 아이가."
+						],
+						"en": [
+							"Silla grandchildren, then."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "muryuk",
+						"lines": [
+							"둘 다 아입니꺼. 피는 가야고, 벼슬은 신라고예.",
+							"지는 가야 사람이면서 신라 사람입니더. 아직까지는 아무도 고르라 카지 않았심더."
+						],
+						"en": [
+							"Both, my lord. Gaya by blood, Silla by commission.",
+							"I’m a Gayan and a Sillan, and so far nobody’s made me pick."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "An old lord of Great Gaya",
+						"lines": [
+							"아직까지는."
+						],
+						"en": [
+							"So far."
 						]
 					},
 					{
@@ -103350,6 +103382,11 @@
 						"ko": "전부다. 다들 어머니 말씨로 말하니까. 아무도 아니다. 오늘 오후 전각에서 한 노인에게 제 입으로 그렇게 말했으니까."
 					},
 					{
+						"kind": "p",
+						"html": "This afternoon, in the hall, he said both, and it sounded fine. A man can stand with a foot on each bank for thirty years, so long as the river stays low. Tonight there are three hundred people on a rope, and the river is up. He eats the boy’s rice with his face turned to the dark. Something runs down into it. He eats that too, and the boy, who has never been tactful in his life, is tactful.",
+						"ko": "오늘 오후 전각에서 그는 ‘둘 다’라고 했고, 그때는 그럴듯하게 들렸다. 강물이 낮은 동안은 사내가 서른 해쯤 양쪽 둑에 발을 하나씩 걸치고 서 있을 수 있다. 오늘 밤엔 밧줄에 묶인 삼백 명이 있고, 강물이 불었다. 그는 어둠 쪽으로 얼굴을 돌린 채 아이의 밥을 먹는다. 무언가 밥 속으로 떨어진다. 그것도 먹는다. 평생 눈치라고는 몰랐던 아이가, 이번만은 눈치가 있다."
+					},
+					{
 						"kind": "dialogue",
 						"person": "muryuk",
 						"chip": "#8B5CF6",
@@ -103604,6 +103641,40 @@
 						"kind": "p",
 						"html": "He is fifty-five. He will hold this boy’s son once, for one breath, in a county house at the top of the Goguryeo road. That is for later.",
 						"ko": "그는 쉰다섯이다. 이 아이의 아들을 그는 딱 한 번, 한 숨 동안 안게 된다. 고구려 길 꼭대기의 어느 고을 관아에서. 그건 나중 이야기다."
+					},
+					{
+						"kind": "p",
+						"html": "That night, when the house is asleep, he takes the helm off its stand and carries it to the back room. The grain chest is heavy to open. He lays the cone at the bottom, spreads the winter bedding over it, and sits on the lid until his knees remind him how old he is.",
+						"ko": "그날 밤 집이 잠들자, 그는 받침대에서 투구를 내려 뒷방으로 들고 간다. 곡식 궤는 뚜껑이 무겁다. 맨 밑에 투구를 누이고 겨울 이불을 덮은 뒤, 무릎이 제 나이를 일깨워 줄 때까지 뚜껑 위에 앉아 있는다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7f96b5",
+						"speaker": "Muryuk’s wife",
+						"gender": "f",
+						"lines": [
+							"혼례 때도 그걸 쓰고 온 사람이."
+						],
+						"en": [
+							"You wore that to our wedding."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "muryuk",
+						"lines": [
+							"그랬제.",
+							"이 아는 안 쓸 끼다."
+						],
+						"en": [
+							"So I did.",
+							"He won’t."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Silla first, and Silla only. It is the one thing he has never managed to be, and he is fifty-five, and he means to start tonight.",
+						"ko": "신라가 먼저, 그리고 신라만. 평생 한 번도 해 보지 못한 일이다. 그의 나이 쉰다섯, 오늘 밤부터 해 보기로 한다."
 					},
 					{
 						"kind": "story",
@@ -107969,8 +108040,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "His father eats the way soldiers eat, fast and without talking. Every morning he still wears the helm out of the gate. Indoors it sits on a stand by the door and watches the room.",
-						"ko": "아버지는 군인처럼 먹는다. 빠르게, 말없이. 아침마다 여전히 그 투구를 쓰고 대문을 나선다. 집 안에선 문 옆 받침대에 올라앉아 방을 지켜본다."
+						"html": "His father eats the way soldiers eat, fast and without talking. He goes out of the gate every morning in a plain Silla cap, like every other man on the lane. The stand by the door is empty. Nobody has ever said where its helm went.",
+						"ko": "아버지는 군인처럼 먹는다. 빠르게, 말없이. 아침마다 골목의 다른 사내들처럼 평범한 신라 모자를 쓰고 대문을 나선다. 문 옆 받침대는 비어 있다. 거기 있던 투구가 어디로 갔는지 말해 주는 사람은 없다."
 					},
 					{
 						"kind": "dialogue",
@@ -107984,8 +108055,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The chopsticks stop. His mother looks at his father. His father looks at the helm.",
-						"ko": "젓가락이 멈춘다. 어머니가 아버지를 본다. 아버지는 투구를 본다."
+						"html": "The chopsticks stop. His mother looks at his father. His father looks at the empty stand.",
+						"ko": "젓가락이 멈춘다. 어머니가 아버지를 본다. 아버지는 빈 받침대를 본다."
 					},
 					{
 						"kind": "dialogue",
@@ -108097,6 +108168,107 @@
 						"ko": "그래서 서현은 서라벌 말씨로 자란다. 아버지는 해마다 저녁상에서 말이 조금씩 준다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Grain Chest",
+						"ko": "곡식 궤"
+					},
+					{
+						"kind": "p",
+						"html": "On wet days the children of the lane play a game called finding Seohyun, and he is very good at it being hard. This afternoon he has gone to ground in the back room, in the grain chest, under the winter bedding.",
+						"ko": "비 오는 날이면 골목 아이들은 서현 찾기 놀이를 하고, 서현은 찾기 어렵게 숨는 데 아주 능하다. 오늘 오후엔 뒷방 곡식 궤 속, 겨울 이불 밑으로 숨어들었다."
+					},
+					{
+						"kind": "p",
+						"html": "Under the bedding, where the rice should be, his hands find something cold. It has plates. It has a plume gone stiff with years. It is the biggest hat he has ever seen, and he puts it on, because he is seven.",
+						"ko": "이불 밑, 쌀이 있어야 할 자리에서 그의 손이 무언가 차가운 것을 짚는다. 쇠 판이 붙어 있다. 오랜 세월에 뻣뻣해진 깃털 술이 달려 있다. 본 중에 가장 큰 모자다. 그는 그걸 쓴다. 일곱 살이니까."
+					},
+					{
+						"kind": "p",
+						"html": "It comes down over his eyes.",
+						"ko": "투구가 눈 위까지 내려온다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "seohyeon",
+						"lines": [
+							"아무것도 안 보여."
+						],
+						"en": [
+							"I can’t see anything."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The lid goes up. Lamplight, and a shape in the door that says nothing for so long that the boy gets the helm off by himself, which is not easy, because the strap has caught his ear.",
+						"ko": "궤 뚜껑이 열린다. 등불, 그리고 문간의 그림자. 그림자가 한참 말이 없어서, 아이는 혼자 투구를 벗어낸다. 쉽지 않다. 턱끈이 귀에 걸렸다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "muryuk",
+						"lines": [
+							"크믄 맞—",
+							"……아이다."
+						],
+						"en": [
+							"You’ll gr—",
+							"…No."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He takes the helm from the boy with both hands, the way you lift a sleeping child off the floor, and holds it a moment before he decides where it goes.",
+						"ko": "그는 잠든 아이를 바닥에서 안아 올리듯 두 손으로 아이에게서 투구를 받아 들고, 어디에 둘지 정할 때까지 잠시 그대로 든다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "seohyeon",
+						"lines": [
+							"이게 가야예요?"
+						],
+						"en": [
+							"Is that Gaya?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "muryuk",
+						"lines": [
+							"……모자다.",
+							"느그 할배 거다. 임금이 쓰던 기라.",
+							"이불은 있던 대로 덮어 놓아라."
+						],
+						"en": [
+							"…It’s a hat.",
+							"Your grandfather’s. A king wore it once.",
+							"Put the bedding back how it was."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "seohyeon",
+						"lines": [
+							"왜 궤 속에 있어요?"
+						],
+						"en": [
+							"Why is it in the chest?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "muryuk",
+						"lines": [
+							"……궤는 두고두고 간직할 걸 넣는 데다."
+						],
+						"en": [
+							"…A chest is where you put what you mean to keep."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Seohyun kneels to straighten the bedding. The helm was not thrown out. It was put away, which is a different thing, and he is seven, and he knows exactly how different.",
+						"ko": "서현은 무릎을 꿇고 이불을 편다. 투구는 버려진 게 아니다. 치워진 것이다. 그건 다른 일이고, 그는 일곱 살이고, 얼마나 다른 일인지 정확히 안다."
+					},
+					{
 						"kind": "flashback",
 						"year": "554",
 						"title": "The Gwansan road",
@@ -108169,8 +108341,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Ten thousand heads, says the record, and makes him a hero. Twenty years on, the lane is still saying it. The day it reaches the Gaya house, his father sets the helm on its stand and does not eat for two days.",
-						"ko": "만 급이라고 기록은 말하고, 그를 영웅으로 만든다. 스무 해가 지나도 골목은 여전히 그 얘기다. 그 얘기가 가야 집 대문까지 닿은 날, 아버지는 투구를 받침대에 올려놓고 이틀을 먹지 않는다."
+						"html": "Ten thousand heads, says the record, and makes him a hero. Twenty years on, the lane is still saying it. The day it reaches the Gaya house, his father goes to the back room, takes the helm out of the chest, sets it on its stand by the door, and does not eat for two days.",
+						"ko": "만 급이라고 기록은 말하고, 그를 영웅으로 만든다. 스무 해가 지나도 골목은 여전히 그 얘기다. 그 얘기가 가야 집 대문까지 닿은 날, 아버지는 뒷방으로 가 궤에서 투구를 꺼내 문 옆 받침대에 올려놓고 이틀을 먹지 않는다."
 					},
 					{
 						"kind": "dialogue",
