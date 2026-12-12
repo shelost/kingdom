@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { placeGlb } from '$lib/stage/glbSwap';
 import { distanceToPath, nearestOnPath, resample, chaikin, rng, type P2 } from '../stage/build/geo';
 import { eraActive, type EraRange } from '../stage/build/types';
 import { palaceGrounds, waterAt } from '../stage/build/moonGround';
@@ -777,18 +778,8 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 	during({ from: 647 }, 'cheomseongdae', () => {
 		const [cx, cz] = SURVEY.cheomseongdae;
 		const y = land.height(cx, cz);
-		cur.props.box('granite', 5.35, 0.36, 5.35, xf(cx, y, cz), 1.2);
-		const prof: THREE.Vector2[] = [];
-		for (let k = 0; k <= 27; k++) {
-			const t = k / 27;
-			prof.push(new THREE.Vector2(2.47 - (2.47 - 1.43) * Math.min(1, t / 0.7) ** 1.15, t * 8.1));
-		}
-		const body = new THREE.LatheGeometry(prof, 28);
-		const uv = body.attributes.uv;
-		for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6, uv.getY(i) * 6.75);
-		cur.props.add('courses', body, xf(cx, y + 0.36, cz));
-		for (let t = 0; t < 2; t++) for (let s = 0; s < 4; s++) cur.props.box('granite', 3.1, 0.3, 0.32, xf(cx + Math.cos((s * Math.PI) / 2) * 1.38, y + 8.46 + t * 0.3, cz + Math.sin((s * Math.PI) / 2) * 1.38, (s * Math.PI) / 2 + Math.PI / 2));
-		cur.props.box('black', 0.95, 0.95, 0.3, xf(cx, y + 0.36 + 3.75, cz + 1.95));
+		// the Blender tower (scripts/blender/cheomseongdae.py): true size, window to +z (south), origin on the ground at its centre
+		placeGlb(cur.group, '/models/sites/cheomseongdae.glb', cx, y, cz);
 		world.cyl(cx, cz, 2.55, y, y + 9);
 		cur.landmarks.push({ id: 'cheomseongdae', en: 'Cheomseongdae', ko: '첨성대', at: [cx, y + 12, cz], basis: 'standing', note: L('Still standing where it was built in Queen Seondeok’s reign (632–647): 27 courses, about 9.2 m, a window facing south. Four years old in 651.', '선덕왕 때(632–647) 세운 자리에 지금도 서 있다. 27단, 높이 약 9.2m, 남쪽으로 창이 났다. 651년에는 지은 지 네댓 해.') });
 	});

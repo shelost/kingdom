@@ -41,7 +41,7 @@ The author now wants **all the 3D stages and objects remade in Blender**, with p
   files, AGENTS.md, or the brain. The lead session (on the author's Mac) integrates.
 - **Git:** work on a branch named `blender-<category>`. Commit as you finish each model (so nothing is lost if you
   stop), push the branch, and open one pull request to main titled "Blender <category>: ..." with your report and
-  the preview list in its description. Never push to main, never merge, never force-push.
+  the preview list in its description. When the task is done, merge that PR into main on GitHub yourself (a normal merge; the author's standing rule), never force-push.
 - Only builder 1 may edit `scripts/blender/bkit.py`, and only by adding backward-compatible options.
 - Besides Blender, do not download or install add-ons or programs. You may view reference pictures from museum,
   Wikimedia or encyclopedia pages to understand an object; keep any you fetch under /tmp/refs/ and never commit them.

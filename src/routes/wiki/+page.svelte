@@ -986,10 +986,13 @@
 	<title
 		>{selected ? `${profileNameOf(selected)} · Wiki` : 'Wiki · King for All'}</title
 	>
-	<meta
-		name="description"
-		content="Wiki of every profile in the chronicle — characters, gods, animals, flowers, places, nations, clans, organizations, concepts, and relationships."
-	/>
+	<!-- An open profile describes itself ($lib/server/share): its own line, its portrait on the share card. -->
+	{#if !selected}
+		<meta
+			name="description"
+			content="Wiki of every profile in the chronicle — characters, gods, animals, flowers, places, nations, clans, organizations, concepts, and relationships."
+		/>
+	{/if}
 </svelte:head>
 
 <svelte:window onkeydown={onKey} onpopstate={onPopState} onpagehide={onPageHide} />
