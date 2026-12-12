@@ -48,7 +48,7 @@ describe('god ranks', () => {
 	});
 
 	it('uses the plain realm names', () => {
-		expect(Object.values(GOD_DEPARTMENTS).map((d) => d.en)).toEqual(['Heaven', 'Garden', 'Life Realm', 'Death Realm']);
+		expect(Object.values(GOD_DEPARTMENTS).map((d) => d.en)).toEqual(['Sky', 'Garden', 'Life Realm', 'Death Realm']);
 	});
 
 	it('draws a QR code with finder patterns', () => {

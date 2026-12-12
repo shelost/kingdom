@@ -244,7 +244,7 @@ export const EMOTION: Record<EmotionId, Emotion> = Object.fromEntries(EMOTIONS.m
 /** The book's sentences, by beat. */
 export const LINES = {
 	tigers: { en: 'Back when tigers used to smoke…', ko: '호랑이 담배 피우던 시절…' },
-	heaven: { en: 'Heaven sent down a man to the earth.', ko: '하늘이 사람 하나를 땅으로 내려보냈다.' },
+	heaven: { en: 'The sky sent down a man to the earth.', ko: '하늘이 사람 하나를 땅으로 내려보냈다.' },
 	love: {
 		en: 'He fell in love with a woman and produced a son, who established the first kingdom.',
 		ko: '그는 한 여인과 사랑에 빠져 아들을 낳았고, 그 아들이 첫 나라를 세웠다.'

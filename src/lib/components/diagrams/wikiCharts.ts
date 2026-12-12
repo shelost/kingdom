@@ -189,7 +189,7 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			diagram: 'pantheon',
 			step: 'courts',
 			realm: 'heaven',
-			title: 'Heaven · 하늘나라',
+			title: 'Sky · 하늘나라',
 			caption:
 				'Hannim’s court above 삼계 — Creator, not a peer realm. Mandate descends Hwanung → Dangun.',
 			ko: '삼계 위 한님의 조정 — 창조주이지 네 번째 계가 아니다. 명이 환웅에서 단군으로 내려간다.'
@@ -223,7 +223,7 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			step: 'courts',
 			title: 'The Three Realms · 삼계',
 			caption:
-				'Hannim above, with no card of his own. Under him his office, Heaven, and the Three Realms: the Garden (Hallakgungi), the Life Realm (Little Star), the Death Realm (Big Star). Each god carries a grade from 1급 down to 9급.',
+				'Hannim above, with no card of his own. Under him his office, the Sky, and the Three Realms: the Garden (Hallakgungi), the Life Realm (Little Star), the Death Realm (Big Star). Each god carries a grade from 1급 down to 9급.',
 			ko: '한님은 맨 위에 있고 신분증이 없다. 그 아래 그의 관청 하늘과 삼계, 서천(할락궁이)·이승(소별왕)·저승(대별왕). 모든 신은 1급에서 9급까지 직급을 가진다.'
 		}
 	],

@@ -11,7 +11,7 @@ The realm a god belongs to sets the colour **under** the god's own iconic colour
 
 | Realm | Ground | What it looks like |
 |---|---|---|
-| **Heaven** (하늘, Hanul): the sky gods | White | Primarily white. A white robe underneath, and the god's colour laid over it as an addition: an open or sleeveless coat over the white robe, white cuffs, collar and hem. |
+| **Sky** (하늘, Hanul; English "Sky", not "Heaven", see [Hanul is the sky](../world/hanul-the-sky.md)): the sky gods | White | Primarily white. A white robe underneath, and the god's colour laid over it as an addition: an open or sleeveless coat over the white robe, white cuffs, collar and hem. |
 | **The Dead** (저승): the death gods | Black | Primarily black. A black ground, the god's colour on top. |
 | **The Living World** (이승): the life and nature gods | Colour | Bright and saturated all round. No white and no black ground. |
 | **The Founders** (건국) | Colour | The same as the living: colourful all round. |

@@ -28,5 +28,35 @@
   "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
   "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
   "kb": 325
+ },
+ {
+  "id": "wuzhu-coins",
+  "title": "Han wuzhu coins: two loose and a string of sixty (오수전 五銖錢)",
+  "glb": "/models/props/wuzhu-coins.glb",
+  "script": "scripts/blender/wuzhu-coins.py",
+  "triangles": 13188,
+  "code": {
+   "import": "none (new exhibit)",
+   "call": "none"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), new EXHIBITS id wuzhu, category money, nation hans, mount vessel; placed with placeProp (an empty group the glb fills). About 17 x 9 cm on the floor.",
+  "up": "glTF Y-up. The string lies in a soft S across the front (+Z), the loose coins behind it. Origin on the floor at the middle; the string stands 2.6 cm high.",
+  "camera": {
+   "both": [
+    0.16,
+    0.17,
+    0.26
+   ],
+   "target": [
+    0,
+    0.006,
+    0
+   ]
+  },
+  "record": "Round cast bronze, about 2.5 cm (Daho-ri tomb 1: 2.5-2.55 cm, 2.9-3.8 g), square hole about 1 cm, raised rim on both faces and round the hole on the back; 五 right, 銖 left. Dug at Nangnang, Daho-ri (Changwon), Sanji harbour (Jeju).",
+  "reading": "The seal-hand strokes drawn by hand after Western Han coins; the bar over the hole; the string of sixty (texts count cash a thousand to the string; no string survives).",
+  "invention": "None intended; shown as dug under green crust.",
+  "preview": "scripts/blender/previews/props/wuzhu-coins.jpg",
+  "kb": 333
  }
 ]

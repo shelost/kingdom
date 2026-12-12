@@ -22,14 +22,25 @@ order: 16
 | Yamato | 15 × 3 m | A board hut | Low, white, rowed |
 | Tamla | 10 × 2.8 m | Nothing | An island boat |
 
+**CANON** (Heewon, 2026-12-12, after the museum models). The Samhan ships look like the reconstructions in Korean museums: the Hanseong Baekje Museum's Baekje trade ship, the models of Jang Bogo's Silla trade ships, the Goguryeo fleet of the war museums. Paint stays (Baekje's vermilion band and gilt, Goguryeo's black and red, Silla's blue rail), but over that:
+
+- **Dark, oiled timber.** Warm brown for Baekje, darker for Goguryeo and Silla, weathered for Tamla. No pale or golden hulls.
+- **The sides sweep up high to the stern and the bow, over a deck that climbs far less.** In code: `deckRise` in a `HullSpec` (about 0.4); the stern house stands on a raised after deck (`poop`).
+- **Sails of woven mat, dyed ochre or tan (황포돛), ribbed with many battens** (Baekje's main has fifteen). No cream cloth. In code: `sail({ mat: true })` and the colours in `MAT`; in Blender `shipkit.mat_sail`.
+- **The teu (테우) is Jeju's log raft as it is still built:** about nine logs, thick butts aft, the tops drawn together and lifting at the bow, cross-yokes (멍에), a raised bench aft (상자리), tholes for the sculling oar, gourd floats (테왁), a short mast and a small sail.
+
+The Blender ships are cut to the code ships' lines (`shipkit.CodeHull` follows `sheer` and `deckAt` in `boats.ts`), so the code crew stand on the baked deck in the hall.
+
 **RECORD.**
 - Du You's *Tongdian* (801) describes the tower ship: three storeys on the deck, parapets and fighting screens, flags, crossbow windows and spear holes, stone-throwers, "in form like a walled fort". It describes the fighting ship as a parapet on the bulwark with the oar holes under it and a raised deck inboard with a second parapet.
 - The *Book of Sui* gives Yang Su's great ships of the 580s five decks and 800 men.
 - Korean hulls are flat-floored and square-ended, their planks lapped. The Yeongheungdo wreck (Unified Silla) is the oldest seagoing one found.
+- The teu is a living craft: Jeju fishermen and divers used it into the 20th century, and it is still built for the island's festivals. Its form here is the surviving one; that the 7th-century Tamla used the same raft is a reading.
 - Baekje and Silla set great chimi on the ridges of their halls (Mireuksa, Hwangnyongsa). The phoenix is the one on the Baekje Gilt-bronze Incense Burner.
 
 **INVENTION.**
 - Every length in the table. No 7th-century hull of any of these kingdoms survives whole and no text gives a length. The sizes are read back from the storeys and the crews the records give.
+- The museum models themselves are reconstructions; the mat sails, the high sheer and the colours follow them and later Korean craft, not a 7th-century hull.
 - The houses on the Samhan ships, and all of Baekje's ornament on a ship (each piece is taken from real Baekje art on land).
 - Not yet checked against the text: the *Nihon Shoki* entry for 650 that has Yamato build two "Baekje ships".
 
