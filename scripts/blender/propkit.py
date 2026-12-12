@@ -22,7 +22,7 @@ SONGTI = '/System/Library/Fonts/Supplemental/Songti.ttc'
 
 
 def setup():
-    """Reset the scene; previews render in relic_kit's studio world, on the GPU where there is one."""
+    """Reset the scene; previews render in relic_kit's studio world, on the CPU (PROPS_GPU=1 for the GPU)."""
     bkit.reset()
     orig = bkit.cycles
     if getattr(orig, '_prop', False):
@@ -30,6 +30,10 @@ def setup():
 
     def studio(samples=64):
         orig(samples)
+        # the CPU: on the author's Mac several sessions' Blenders queue for the one GPU, and a prop's
+        # small pictures bake as fast on the cores
+        if os.environ.get('PROPS_GPU') != '1':
+            bkit.scene.cycles.device = 'CPU'
         rk.studio_world()
 
     studio._prop = True
@@ -138,38 +142,21 @@ def coin_lo(name, M, R=0.0125, hole=0.0035, t=0.0013, seg=16):
 
 def strokes(name, M, lines, width, height, z=0.0, scale=1.0):
     """Raised strokes (the characters cast on a coin, or cut in stone): each line a list of (x, y) in
-    M's plane, scaled by `scale`; a strip `width` wide standing `height` above z, ends square."""
-    for pts in lines:
-        bm = bmesh.new()
+    M's plane, scaled by `scale`; every segment a small box `width` wide standing `height` above z,
+    a little longer than the segment so the joints close."""
+    bm = part(name).bm
+    for li, pts in enumerate(lines):
         pts = [(x * scale, y * scale) for (x, y) in pts]
-        if len(pts) < 2:
-            continue
-        L, Rr = [], []
-        for i, (x, y) in enumerate(pts):
-            if i == 0:
-                dx, dy = pts[1][0] - x, pts[1][1] - y
-            elif i == len(pts) - 1:
-                dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
-            else:
-                dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
-            d = math.hypot(dx, dy) or 1.0
-            nx, ny = -dy / d * width / 2, dx / d * width / 2
-            L.append((x + nx, y + ny))
-            Rr.append((x - nx, y - ny))
-        lt = [bm.verts.new(M @ Vector((x, y, z + height))) for (x, y) in L]
-        rt = [bm.verts.new(M @ Vector((x, y, z + height))) for (x, y) in Rr]
-        lb = [bm.verts.new(M @ Vector((x, y, z - height * 0.3))) for (x, y) in L]
-        rb = [bm.verts.new(M @ Vector((x, y, z - height * 0.3))) for (x, y) in Rr]
-        m = len(pts)
-        for i in range(m - 1):
-            bm.faces.new((lt[i], rt[i], rt[i + 1], lt[i + 1]))
-            bm.faces.new((lb[i], lt[i], lt[i + 1], lb[i + 1]))
-            bm.faces.new((rt[i], rb[i], rb[i + 1], rt[i + 1]))
-        bm.faces.new((lb[0], rb[0], rt[0], lt[0]))
-        bm.faces.new((lt[-1], rt[-1], rb[-1], lb[-1]))
-        for i in range(m - 1):
-            bm.faces.new((rb[i], lb[i], lb[i + 1], rb[i + 1]))
-        merge(name, bm)
+        for k, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 1e-9:
+                continue
+            ang = math.atan2(y1 - y0, x1 - x0)
+            # each segment a hair taller than the last, so where two meet one top wins cleanly
+            h = height * (1.3 + 0.05 * ((k + li) % 5))
+            T = (M @ Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, z - height * 0.3 + h / 2)) @ Matrix.Rotation(ang, 4, 'Z')
+                 @ Matrix.Diagonal((L + width * 0.9, width, h, 1)))
+            bmesh.ops.create_cube(bm, size=1.0, matrix=T, calc_uvs=True)
 
 
 def arc(cx, cy, r, a0, a1, n=8):
@@ -279,15 +266,15 @@ def bronze_found(M, name, rough=0.55, green=0.6, scale=220.0):
     pale blue azurite, thickest in the hollows (baked occlusion), rubbed bright on the high rims."""
     nt, b = make(M, name, rough, 0.0)
     c = coord(nt)
-    metal = ramp(nt, noise(nt, scale, 6, c, 0.6), [(0.3, (0.12, 0.075, 0.04)), (0.7, (0.24, 0.15, 0.08))])
-    crust = ramp(nt, noise(nt, scale * 0.6, 8, c, 0.7), [(0.35, (0.16, 0.3, 0.2)), (0.55, (0.3, 0.46, 0.34)), (0.75, (0.5, 0.6, 0.5))])
+    metal = ramp(nt, noise(nt, scale, 6, c, 0.6), [(0.3, (0.05, 0.035, 0.022)), (0.7, (0.13, 0.08, 0.045))])
+    crust = ramp(nt, noise(nt, scale * 0.6, 8, c, 0.7), [(0.35, (0.05, 0.11, 0.07)), (0.55, (0.11, 0.2, 0.13)), (0.75, (0.2, 0.3, 0.24))])
     ao = nt.nodes.new('ShaderNodeAmbientOcclusion')
     ao.inputs['Distance'].default_value = 0.0015
     hollow = ramp(nt, ao.outputs['AO'], [(0.5, (1, 1, 1)), (0.95, (0, 0, 0))])
     patch_ = ramp(nt, noise(nt, scale * 0.25, 6, c, 0.65), [(0.42, (0, 0, 0)), (0.6, (1, 1, 1))])
     amt = math_node(nt, 'MAXIMUM', hollow, math_node(nt, 'MULTIPLY', patch_, green))
     col = mix_rgb(nt, amt, metal, crust)
-    col = mix_rgb(nt, math_node(nt, 'MULTIPLY', edge_mask(nt, 0.0004), 0.6), col, (0.4, 0.26, 0.13))
+    col = mix_rgb(nt, math_node(nt, 'MULTIPLY', edge_mask(nt, 0.0004), 0.5), col, (0.26, 0.17, 0.09))
     link(nt, col, b.inputs['Base Color'])
     rough_map(nt, b, noise(nt, scale, 4, c), rough - 0.15, min(1, rough + 0.3))
     bump(nt, b, noise(nt, scale * 2, 6, c, 0.7), 0.25, 0.0003)
@@ -382,3 +369,34 @@ def views_round(target, dist, h, lens=60, n=3, a0=-0.55):
     for k, (a, d, hh) in enumerate(((a0, dist, h), (0.0, dist * 1.05, h * 0.45), (0.5, dist * 0.6, h * 1.6))[:n]):
         out.append(((tx + math.sin(a) * d, ty - math.cos(a) * d, tz + hh), target, lens))
     return out
+
+
+def coin_string(name, cord_name, N, R, hole, t, path, rnd, seg=16, gap=0.00042, z=None, knot=True, cord_r=0.0016):
+    """N cast coins strung on a cord, standing on edge along `path(s)` (s in -0.5..0.5 -> (x, y)), their
+    faces across the path, each a little tipped; the cord runs through the holes and is knotted at both
+    ends with short tails. Returns the cord's points."""
+    pitch = t + gap
+    L = N * pitch
+    P = [Vector((*path(i / max(1, N - 1) - 0.5, L), 0)) for i in range(N)]
+    zc = R + 0.0004 if z is None else z
+    for i in range(N):
+        p = P[i]
+        tng = (P[min(i + 1, N - 1)] - P[max(i - 1, 0)]).normalized()
+        yaw = math.atan2(tng.y, tng.x)
+        tilt = rnd.uniform(-0.12, 0.12) + 0.18 * math.sin(i * 0.7)
+        lean = rnd.uniform(-0.05, 0.05)
+        Mi = (Matrix.Translation((p.x, p.y, zc)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Rotation(math.pi / 2 + lean, 4, 'Y')
+              @ Matrix.Rotation(tilt, 4, 'Z') @ Matrix.Rotation(rnd.uniform(-0.04, 0.04), 4, 'X'))
+        coin(name, Mi, R * rnd.uniform(0.985, 1.01), hole, t, seg=seg, rims=False)
+    d0 = (P[0] - P[1]).normalized() if N > 1 else Vector((-1, 0, 0))
+    d1 = (P[-1] - P[-2]).normalized() if N > 1 else Vector((1, 0, 0))
+    cp = [P[0] + d0 * 0.012 + Vector((0, 0, 0.003))] + [Vector((p.x, p.y, zc)) for p in P[::3]] + [P[-1] + d1 * 0.012 + Vector((0, 0, 0.003))]
+    rk.tube(cord_name, cp, cord_r, seg=6)
+    if knot:
+        for end, d in ((cp[0], d0), (cp[-1], d1)):
+            side = Vector((-d.y, d.x, 0))
+            rk.ball(cord_name, tuple(end), cord_r * 2, seg=8, rings=5)
+            for sgn in (-1, 1):
+                rk.tube(cord_name, [end, end + d * 0.011 + side * sgn * 0.006 + Vector((0, 0, -0.002)),
+                                    end + d * 0.02 + side * sgn * 0.011 + Vector((0, 0, -0.0025))], cord_r * 0.8, seg=5)
+    return cp
