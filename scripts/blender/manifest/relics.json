@@ -58,5 +58,35 @@
     "invention": "None intended.",
     "preview": "scripts/blender/previews/relics/muryeong-diadem.jpg",
     "kb": 483
+  },
+  {
+    "id": "baekje-incense-burner",
+    "title": "Baekje gilt-bronze incense burner (백제 금동대향로, National Treasure 287)",
+    "glb": "/models/relics/baekje-incense-burner.glb",
+    "script": "scripts/blender/baekje-incense-burner.py",
+    "triangles": 36739,
+    "code": {
+      "import": "$lib/stage/build/relicBronze: incenseBurner",
+      "call": "incenseBurner(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'incense-burner' (make: incenseBurner, mount 'vessel', yaw 0.3). The glb replaces the group incenseBurner returns: origin at the centre of the foot on the ground, true size (61.8 cm tall), scale 1, no rotation (the hall's yaw still applies).",
+    "up": "glTF Y-up. Origin at the centre of the foot, on the ground; the phoenix's crest is near y 0.62. Front +Z; the phoenix faces -X with its tail to +X, as in the museum's own photograph.",
+    "camera": {
+      "both": [
+        0.55,
+        0.45,
+        0.9
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    "record": "Neungsan-ri temple site, Buyeo, found 1993 in a workshop tank; Buyeo National Museum. 61.8 cm, 11.8 kg, cast bronze gilded. A dragon foot with the bowl's stem in its jaws and one foreleg raised; a lotus-bud bowl of three rows of eight petals with small creatures on them; a lid that is the mountain of the immortals, 74 peaks in five tiers, five musicians and five birds near the summit; a phoenix on a pearl at the top; bands of running cloud at the rims.",
+    "reading": "Each peak's place, each musician's pose and the petal creatures, given by kind; the dragon's coil (one turn) and its flame wisps (fewer); the lid built as one dome pushed out by the 74 peaks; trees and waterfalls between the peaks left out.",
+    "invention": "None intended. Shown with the gilding worn and the bronze dark in the hollows, as in use in the last years of Sabi.",
+    "preview": "scripts/blender/previews/relics/baekje-incense-burner.jpg",
+    "kb": 1037
   }
 ]
