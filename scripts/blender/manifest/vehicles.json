@@ -148,5 +148,35 @@
     "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
     "invention": "The canon's board: a plain broad hull, one pale strake under a blue rail, a low board cabin under grey tile, two cream sails, bales and stoneware jars on the foredeck, a blue pennant and banner.",
     "preview": "scripts/blender/previews/vehicles/silla-ship.jpg"
+  },
+  {
+    "id": "ayuta-ship",
+    "title": "Heo Hwang-ok's Ayuta ship",
+    "glb": "/models/vehicles/ayuta-ship.glb",
+    "script": "scripts/blender/ayuta-ship.py",
+    "triangles": 27878,
+    "kb": 705,
+    "code": {
+      "import": "import { boatModel } from '$lib/stage/build/boats'",
+      "call": "boatModel('ayuta', 'gaya', RIG, { row: false, afloat: true, state: SHIPS })"
+    },
+    "where": "The vehicle hall (src/lib/stage/build/vehicleHall.ts, exhibit 'ship-ayuta', make: ship('ayuta', 'gaya')), and every stage that moors or sails a 'ayuta' through boats.ts (moor/drift). boatModel turns its body by rotation.y = PI / 2 so the length lies along x (bow to +x) and, afloat, puts the waterline at the group's y 0: load the glb into a group with rotation.y = PI / 2, position 0, scale 1, and it stands exactly where the code body does. It is the hull, deck, rig and fittings only (18 m long): the code ship's crew, moving oars and wind-driven sails (the hall furls them when the wind is off) are not in it, so keep the code crew or drop them, and show the glb's sails set.",
+    "up": "glTF Y-up. The bow points to +z, the stern to -z, beam along x, the waterline at y = 0 and the origin on the waterline amidships (the code ship's own frame before boatModel turns it).",
+    "camera": {
+      "both": [
+        -16,
+        6.5,
+        19
+      ],
+      "target": [
+        0,
+        3.2,
+        0
+      ]
+    },
+    "record": "Of the legend: Samguk Yusa, Garakguk-gi: the princess of Ayuta came to King Suro under a red sail with a red flag.",
+    "reading": "The hull is the flat-bottomed Korean type that survives (Yeongheungdo, 8th century; Wando and Taean, 11th-12th): thick strakes stepped one over the next, through-beams whose squared ends show on the sides, flat raked transoms, a deep rudder through the stern; battened mat sails as on every later East Asian ship.",
+    "invention": "Everything else, after the canon's board and the hall's note: the red-lacquered hull, gold band and gilt lotus roundels, the cabin under red tile, the red silk canopy on gilt posts with lanterns, the crimson sail.",
+    "preview": "scripts/blender/previews/vehicles/ayuta-ship.jpg"
   }
 ]
