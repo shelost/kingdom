@@ -58,5 +58,35 @@
   "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
   "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
   "kb": 319
+ },
+ {
+  "id": "kaiyuan-tongbao",
+  "title": "Kaiyuan tongbao: two loose coins and a string of fifty (개원통보 開元通寶)",
+  "glb": "/models/props/kaiyuan-tongbao.glb",
+  "script": "scripts/blender/kaiyuan-tongbao.py",
+  "triangles": 13712,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('kaiyuan', kaiyuanString(m))"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id kaiyuan-string, category money: prop('kaiyuan') keeps the code string until the glb arrives. Also for Tang envoys, a Tang camp's pay chest and a Silla merchant late in the wars.",
+  "up": "glTF Y-up. The string lies in a soft curve across the front (+Z), one coin face up and one back up behind it. Origin on the floor at the middle.",
+  "camera": {
+   "both": [
+    0.14,
+    0.15,
+    0.22
+   ],
+   "target": [
+    0,
+    0.006,
+    0
+   ]
+  },
+  "record": "Old Book of Tang, treatise on food and money: cast from 621, ten to the liang, legend by Ouyang Xun; about 2.4 cm, square hole, raised rims on both faces; 開 above, 元 below, 通 right, 寶 left; many backs carry a crescent; a thousand to the string.",
+  "reading": "That the coin reached the peninsula with envoys and merchants in the chronicle's last decades (no Korean find of the period is confirmed); the string of fifty; the patina.",
+  "invention": "None intended; the legend is set in a modern even-stroked face, not Ouyang Xun's clerical hand.",
+  "preview": "scripts/blender/previews/props/kaiyuan-tongbao.jpg",
+  "kb": 295
  }
 ]

@@ -73,6 +73,14 @@ The first is Gukdong Daehyeol (`/stage?site=suhyeol`). A cave, a crag, an overha
 
 The iron works, the Gaya kiln yard, the Silla post station and the Goguryeo farmstead (`/stage?site=ironworks`, `kiln`, `yeok`, `farmstead`) are each **one yard glb of objects only, no ground** (`scripts/blender/silla-ironworks.py`, `gaya-kiln.py`, `silla-post-station.py`, `goguryeo-farmstead.py`), its origin on the yard's ground. The stage's ground is flat (or, for the kiln, an exact plane at 17°, `plane` in `kiln.ts` = `gz` in the script) inside the yard's box and noise only fades in outside it, so nothing floats. Separate models the yard needs are placed beside it, never copied into it: the Goguryeo house, well and bugyeong, the ox-cart, and `goguryeo-ox.py` (the ox-cart's ox alone: it runs `ox-cart.py` unchanged and keeps only the ox's parts) and `post-horse.glb` (`gaema-horse.py --bare`). Smoke is `smokes()` in `ironworks.ts`: grey balls that rise and swell on a loop. Every yard script's docstring marks RECORD / READING / INVENTION; the post station is almost all invention, because no Silla station has been dug.
 
+## House props: the Daily life row (2026-12-12)
+
+The hearth, the table and the workshop (catalogue sections 3, 4, 5 and 7) are Blender props in `static/models/props/`, manifest `scripts/blender/manifest/props-house.json`, shown in the relic hall's **Daily life** row (`src/lib/stage/build/dailyLife.ts`).
+- **No code version.** Each exhibit is a faint box of the model's true bounds until the glb arrives (`prop(id)`); the hall measures and places the box. When a model is rebaked, update its line in `BOUNDS` from the glb (accessor min and max).
+- **`housekit.py`** is the shared kit for these props (thrown pots, siru, cauldron, clay, bronze, gilt, lacquer, stone) and **forces Cycles onto the CPU**. With many Blender bakes running at once, Metal renders hang in `Session::wait()` at 0% CPU; the CPU is slower but finishes.
+- **What gave trouble.** `edge_mask` and `timber(wear=…)` take a distance in metres: on a thin haft a wear of 0.03 paints the whole thing pale. Keep wear below the part's radius. A baked normal map on small props shows diagonal seams; most props bake colour and AO only. Colour that depends on the normal (a polished face, a patinated back) belongs in two parts, not a normal test in the shader.
+- **Who owns what.** The well with its sweep is the stage builder's (`static/models/stages/goguryeo-well.glb`); the row shows it at 1 : 6.
+
 ## The models bucket (made 2026-12-11)
 
 - R2 bucket `kingforall-models` (Eastern North America), public dev URL `https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev`, CORS GET/HEAD from any origin, max age a day.

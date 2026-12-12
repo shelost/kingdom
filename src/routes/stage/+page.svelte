@@ -7,7 +7,7 @@
 	import BattleMap from '$lib/components/BattleMap.svelte';
 	import StageIndex from '$lib/components/stage/StageIndex.svelte';
 	import PlacesHome from '$lib/components/stage/PlacesHome.svelte';
-	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STATUS_LEGEND, eraOf, shelfOf, type StageSite, type StageSiteId } from '$lib/stage/sites';
+	import { STAGE_SITES, BASIS_LABEL, SITE_ALIASES, SITE_SHELVES, STAGE_CATEGORIES, STATUS_LEGEND, categoryOf, eraOf, type StageCategory, type StageSite, type StageSiteId } from '$lib/stage/sites';
 	import { reading } from '$lib/reading.svelte';
 	import { scenesFor, type StageScene } from '$lib/stage/scenes';
 	import { DEFAULT_LAYERS, lightBucket, type CastFactory, type GalleryGroup, type GalleryItem, type GallerySort, type HallLayout, type HallPlan, type Layers, type LightPreset, type StageApi, type StageInset, type View, type FigureControls } from '$lib/stage/build';
@@ -117,11 +117,10 @@
 	let { data }: PageProps = $props();
 	const HALL_INDEX = $derived(data.halls);
 	const HALL_COUNT = $derived(HALL_INDEX.reduce<Partial<Record<StageSiteId, number>>>((n, x) => ((n[x.site] = (n[x.site] ?? 0) + 1), n), {}));
-	const SHELF_OF_HALLS = SITE_SHELVES.find((s) => s.id === 'halls')!;
 	const SHELF_OF_PLACES = SITE_SHELVES.find((s) => s.id === 'places')!;
 	const HALL_ORDER = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 	/** The halls in the museum's own order: the museum court first, then its numbered halls. */
-	const HALLS = STAGE_SITES.filter((s) => s.ready && SHELF_OF_HALLS.groups.includes(s.group)).sort(
+	const HALLS = STAGE_SITES.filter((s) => s.ready && categoryOf(s) === 'things').sort(
 		(a, b) => (a.id === 'museum' ? -1 : b.id === 'museum' ? 1 : (HALL_ORDER.indexOf(a.hall?.no ?? 'VI') + 1 || 9) - (HALL_ORDER.indexOf(b.hall?.no ?? 'VI') + 1 || 9))
 	);
 	/** Every row of every hall, for the search: a row is found by its name and opened with its pieces in view. */
@@ -381,7 +380,7 @@
 	/** The floating site panel: slides in on desktop once the page is up; a closed sheet on phones so the scene keeps the first screen. */
 	let panelOpen = $state(false);
 	/** What the panel shows: the index of the whole stage, or the open hall's rows and pieces. Follows the open site. */
-	let page = $state<'index' | 'hall'>('index');
+	let page = $state<StageCategory | 'hall'>('places');
 	/** The hall rows the visitor has unfolded, by hall, sort and row. */
 	let openRows = $state<string[]>([]);
 	/** A row named by the search (or tapped before its hall stands), brought into view once the hall is built. */
@@ -448,7 +447,8 @@
 
 	/* ---------------------------------------------------------- the one search */
 
-	const HIT_GROUP_KO: Record<string, string> = { Sites: '장소·전시관', Rows: '전시 줄', 'In the halls': '다른 전시관', 'Battles here': '이곳의 전투', Cameras: '시점' };
+	const CATEGORY_OF_HIT: Record<StageCategory, string> = { places: 'Places', things: 'Halls', culture: 'Culture' };
+	const HIT_GROUP_KO: Record<string, string> = { Places: '장소', Halls: '전시관', Culture: '문화', Rows: '전시 줄', 'In the halls': '다른 전시관', 'Battles here': '이곳의 전투', Cameras: '시점' };
 	type Hit = { key: string; group: string; icon: string; en: string; ko: string; sub?: string; go: () => void };
 	let q = $state('');
 	let hitAt = $state(0);
@@ -549,8 +549,9 @@
 		const here = gallery ? current.en : '';
 		for (const x of take(items, 8))
 			out.push({ key: `i:${x.id}`, group: here, icon: 'center_focus_strong', en: x.en, ko: x.ko, sub: x.category.en, go: () => findItem(x) });
-		for (const s of take(STAGE_SITES.filter((s) => s.ready && s.id !== site), 6))
-			out.push({ key: `s:${s.id}`, group: 'Sites', icon: shelfOf(s) === 'halls' ? 'museum' : 'castle', en: s.en, ko: s.ko, sub: s.years, go: () => pick(s) });
+		const CAT_ORDER: StageCategory[] = ['places', 'things', 'culture'];
+		for (const s of take(STAGE_SITES.filter((s) => s.ready && s.id !== site), 8).sort((a, b) => CAT_ORDER.indexOf(categoryOf(a)) - CAT_ORDER.indexOf(categoryOf(b))))
+			out.push({ key: `s:${s.id}`, group: CATEGORY_OF_HIT[categoryOf(s)], icon: STAGE_CATEGORIES.find((c) => c.id === categoryOf(s))?.icon ?? 'castle', en: s.en, ko: s.ko, sub: s.years, go: () => pick(s) });
 		for (const r of take(ROW_INDEX, 6)) {
 			const hall = STAGE_SITES.find((s) => s.id === r.site);
 			if (hall) out.push({ key: `r:${r.site}:${r.id}`, group: 'Rows', icon: 'view_agenda', en: r.en, ko: r.ko, sub: `${hall.hall?.en ?? hall.en} · ${r.count}`, go: () => openRow(hall, r.id) });
@@ -888,13 +889,19 @@
 
 	function show(s: StageSite) {
 		site = s.id;
-		page = s.flag === 'gallery' && s.id !== 'museum' ? 'hall' : 'index';
+		page = s.flag === 'gallery' && s.id !== 'museum' ? 'hall' : categoryOf(s);
 		year = defaultYear(s);
 		view = 'board';
 		scene = null;
 		simMode = 'grounds';
 		hour = HOUR_OF[s.light ?? 'day'];
 		selected = null;
+	}
+
+	/** A row of the index: the hall already open goes back to its own page; anything else opens. */
+	function openSite(s: StageSite) {
+		if (s.id === site && hallPaged) page = 'hall';
+		else pick(s);
 	}
 
 	/** A door in the scene (a museum hall, a city on the map) opens its site. */
@@ -1404,14 +1411,12 @@
 			</button>
 		</header>
 
-		{#if hallPaged && !q.trim()}
-			<div class="tabs" role="tablist" aria-label="Show">
-				<button type="button" role="tab" aria-selected={page === 'index'} class={{ on: page === 'index' }} onclick={() => (page = 'index')}>
-					{ko ? '전체' : 'Everything'}
-				</button>
-				<button type="button" role="tab" aria-selected={page === 'hall'} class={{ on: page === 'hall' }} onclick={() => (page = 'hall')}>
-					{ko ? `${current.hall?.ko ?? current.ko}관` : `${current.hall?.en ?? current.en} hall`}
-				</button>
+		{#if !q.trim()}
+			<div class="tabs" role="tablist" aria-label="Browse">
+				{#each STAGE_CATEGORIES as c (c.id)}
+					{@const on = page === c.id || (page === 'hall' && c.id === 'things')}
+					<button type="button" role="tab" aria-selected={on} class={{ on }} onclick={() => (page = c.id)}>{ko ? c.ko : c.en}</button>
+				{/each}
 			</div>
 		{/if}
 
@@ -1441,6 +1446,9 @@
 				</div>
 			{:else if page === 'hall' && hallPaged}
 				<div class="hall">
+					<button type="button" class="back" onclick={() => (page = 'things')}>
+						<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>{ko ? '모든 전시관' : 'All halls'}
+					</button>
 					<header class="hall-head">
 						<h1>{current.hall ? `${current.hall.ko}관` : current.ko}<span>{current.hall?.en ?? current.en}</span></h1>
 						<p class="meta">
@@ -1555,7 +1563,7 @@
 					</ul>
 				</div>
 			{:else}
-				<StageIndex {site} year={mapYear} {ko} halls={HALLS} counts={HALL_COUNT} mapOpen={placesHome} onpick={pick} onmap={() => (placesHome = !placesHome)} />
+				<StageIndex show={page === 'hall' ? 'things' : page} {site} year={mapYear} {ko} halls={HALLS} counts={HALL_COUNT} mapOpen={placesHome} onpick={openSite} onmap={() => (placesHome = !placesHome)} />
 			{/if}
 		</div>
 	</aside>
@@ -2505,7 +2513,7 @@
 	/* the whole stage, or the open hall */
 	.tabs {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(3, 1fr);
 		gap: 2px;
 		margin: 0 0.6rem 0.45rem;
 		padding: 2px;
@@ -2620,6 +2628,29 @@
 	}
 
 	/* ---------------------------------------------------------- the open hall: its rows and pieces */
+
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.1rem;
+		min-height: 1.8rem;
+		margin: 0 0 0.1rem;
+		padding: 0 0.6rem 0 0.15rem;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: color-mix(in srgb, var(--gold) 70%, var(--fg));
+		font: inherit;
+		font-size: var(--t-ui);
+		font-weight: 600;
+		cursor: pointer;
+		&:hover {
+			background: var(--glass-hover);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.15rem;
+		}
+	}
 
 	.hall-head {
 		display: grid;

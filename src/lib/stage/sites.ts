@@ -59,6 +59,10 @@ export type StageSite = {
 	flag: SiteFlagId;
 	/** Sidebar group: grounds by where they stand, or a hall of exhibits, or one figure's studio. */
 	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'halls' | 'cast';
+	/** Which of the stage's three categories it is browsed under, where `group` does not say: see `categoryOf`. */
+	category?: StageCategory;
+	/** A Culture scene's subject, which groups it in the panel. */
+	topic?: CultureTopic;
 	/** A studio for one figure: no townsfolk, boats or lamps to switch, and its own light. */
 	studio?: boolean;
 	/** A myth place with no hour: the time-of-day slider is off and the scene keeps the realm's own light. */
@@ -133,6 +137,29 @@ export const SITE_GROUPS: { id: StageSite['group']; en: string; ko: string }[] =
 	{ id: 'halls', en: 'Halls', ko: '전시관' },
 	{ id: 'cast', en: 'Characters', ko: '인물' }
 ];
+
+/** The stage's three categories (CANON, Heewon 2026-12-12): places to stand in, things in halls, and how people lived. */
+export type StageCategory = 'places' | 'things' | 'culture';
+export const STAGE_CATEGORIES: { id: StageCategory; en: string; ko: string; icon: string }[] = [
+	{ id: 'places', en: 'Places', ko: '장소', icon: 'castle' },
+	{ id: 'things', en: 'Things', ko: '물건', icon: 'museum' },
+	{ id: 'culture', en: 'Culture', ko: '문화', icon: 'diversity_3' }
+];
+
+/** What a Culture scene is about, in the order the panel lists them. A topic not named here still shows, under Other. */
+export type CultureTopic = 'food' | 'faith' | 'work' | 'trade' | 'travel' | 'tamla' | 'stores';
+export const CULTURE_TOPICS: { id: CultureTopic; en: string; ko: string }[] = [
+	{ id: 'food', en: 'Food and the kitchen', ko: '음식·부엌' },
+	{ id: 'faith', en: 'Rites and sacred places', ko: '제사·신성한 곳' },
+	{ id: 'work', en: 'Crafts and work', ko: '공방·일' },
+	{ id: 'trade', en: 'Markets, money and the port', ko: '시장·돈·항구' },
+	{ id: 'stores', en: 'Granaries and stores', ko: '창고·곡식' },
+	{ id: 'travel', en: 'Roads and the post', ko: '길·역참' },
+	{ id: 'tamla', en: 'Tamla’s own ways', ko: '탐라의 풍속' }
+];
+
+/** The category a site is browsed under: its own, else the halls and studios are Things and every other ground a Place. */
+export const categoryOf = (s: StageSite): StageCategory => s.category ?? (s.group === 'halls' || s.group === 'cast' ? 'things' : 'places');
 
 /** The stage's two shelves: grounds you can stand on, and halls of things to look at. */
 export const SITE_SHELVES: { id: 'places' | 'halls'; en: string; ko: string; icon: string; groups: StageSite['group'][] }[] = [
@@ -210,6 +237,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'baekje',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		basis: { kind: 'mixed', note: 'The plan is the Wanggung-ri palace at Iksan as excavated: its wall, terraces, great hall, pagoda, rear garden and the workshops by the west wall. That those workshops are six Royal Guilds, and every building in their yards, are ours.' },
 		en: 'The Royal Guilds',
 		ko: '궁중공방',
@@ -295,6 +324,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'goguryeo',
 		group: 'goguryeo',
+		category: 'culture',
+		topic: 'faith',
 		light: 'golden',
 		basis: { kind: 'mixed', note: 'The two caves are measured (Ji’an County survey, 1983) and the rite is in the record; the heights, the path, the riverside seat and how the rite is set out are ours.' },
 		en: 'Gukdong Daehyeol',
@@ -316,6 +347,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'silla',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		light: 'golden',
 		basis: { kind: 'mixed', note: 'The furnaces, the melting furnace, the smithies, the ingots and the layout of works, settlement and tombs follow the digs at Hwangseong-dong and Miryang Sachon; the sheds, the bellows, the charcoal kiln and the yard’s plan are ours.' },
 		en: 'A Silla iron works',
@@ -337,6 +370,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'gaya',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		light: 'day',
 		basis: { kind: 'mixed', note: 'The kilns’ length, width, height and slope, the ash dump and the wares follow the digs at Changnyeong Yeocho-ri and Haman Myosa-ri; the shelters, the workshop’s size, the racks, the woodpiles and the yard’s plan are ours.' },
 		en: 'A Gaya kiln yard',
@@ -358,6 +393,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'silla',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'travel',
 		light: 'day',
 		basis: { kind: 'fictional', note: 'The founding of the post stations in 487 is record; no Silla station has been dug, so the compound, its buildings and its horses are ours, after the period’s building and the later road at Bongmu-dong.' },
 		en: 'A Silla post station',
@@ -379,6 +416,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'goguryeo',
 		group: 'goguryeo',
+		category: 'culture',
+		topic: 'food',
 		light: 'day',
 		basis: { kind: 'mixed', note: 'What the yard holds (kitchen, meat store, carriage shed, well, mill, byre, stable) is painted in Anak Tomb no. 3, and the bugyeong is in the Records of the Three Kingdoms; every size, the plan and the thatch are ours.' },
 		en: 'A Goguryeo farmstead',
