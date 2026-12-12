@@ -45,6 +45,11 @@ export type MiniPiece = {
 	what: string;
 	/** Wiki entry for this piece, where it has its own; else the site's. */
 	wiki?: string;
+	/**
+	 * A Blender model of this piece, for the map (`/models/map/sites/...`, a light copy made by
+	 * `scripts/blender/map-lod.py`). The code piece stands until it arrives, and gives it its size and place.
+	 */
+	glb?: string;
 	make: (b: Builder) => void;
 };
 
@@ -533,6 +538,7 @@ export const MINI_SITES: MiniSite[] = [
 				scale: 3,
 				era: { from: 640 },
 				what: 'Cheomseongdae, the star-watching tower, from Queen Seondeok’s reign',
+				glb: '/models/map/sites/cheomseongdae.glb',
 				make: (b) => cheomseongdae(b, ID)
 			},
 			{
@@ -614,6 +620,7 @@ export const MINI_SITES: MiniSite[] = [
 				scale: 2.6,
 				era: { from: 600 },
 				what: 'Jeongnimsa’s five-storey stone pagoda, the one building of Sabi still standing',
+				glb: '/models/map/sites/jeongnimsa-pagoda.glb',
 				make: (b) => stonePagoda(b, ID, 5, 2.4, 2.2)
 			},
 			{
