@@ -70,8 +70,53 @@ def quick_preview(M, path, views, ground=0.0, res=(1280, 720), bevels=None, sun=
     return objs
 
 
-def finish(out, M, sizes, **kw):
-    """bkit.finish, except that --quick goes to the EEVEE preview."""
+def part_apart(names, d=0.003):
+    """Two-sided sheets (sails, flags, pads, feathers) are built as two windings in one place; a bake's
+    occlusion rays then start inside the other face and the sheet bakes black. Move every vertex a little
+    along its own normal, so the windings stand apart, back to back, each looking out into the open."""
+    for name in names:
+        p = bkit.PARTS.get(name)
+        if p is None:
+            continue
+        p.bm.normal_update()
+        moves = [(v, v.normal.copy()) for v in p.bm.verts]
+        for v, n in moves:
+            v.co += n * d
+
+
+def outward(names):
+    """Make the faces of closed trim (bindings, rims, rods) point out, so the bake looks out of them."""
+    for name in names:
+        p = bkit.PARTS.get(name)
+        if p is not None:
+            bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
+
+
+def bevel1(objs, names, width, angle=50):
+    """bkit.bevel with one segment instead of two: the edge still catches the light, at half the
+    triangles (a ship's timbers are thousands of small boxes)."""
+    for ob in objs:
+        if ob.name not in names:
+            continue
+        bv = ob.modifiers.new('bevel', 'BEVEL')
+        bv.width = width
+        bv.segments = 1
+        bv.limit_method = 'ANGLE'
+        bv.angle_limit = math.radians(angle)
+        bv.harden_normals = True
+        bpy.context.view_layer.objects.active = ob
+        ob.select_set(True)
+        bpy.ops.object.modifier_apply(modifier='bevel')
+        ob.select_set(False)
+
+
+def finish(out, M, sizes, thin=(), solid=(), bevel_segments=1, **kw):
+    """bkit.finish, except that --quick goes to the EEVEE preview. `thin` names two-sided sheets to part
+    (see part_apart), `solid` names closed trim whose normals to recalculate (see outward)."""
+    outward(solid)
+    part_apart(thin)
+    if bevel_segments == 1:
+        bkit.bevel = bevel1
     if kw.get('quick'):
         return quick_preview(M, kw.get('preview') or 'preview.png', kw.get('views', ()), ground=kw.get('ground', 0.0), bevels=kw.get('bevels'))
     return bkit.finish(out, M, sizes, **kw)

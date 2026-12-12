@@ -130,7 +130,7 @@ def bulwark(h, band='band', rail='rail', stanchions=24, close_ends=True):
     for side in (1, -1):
         low, high, rail_pts = [], [], []
         for i in range(NU + 1):
-            u = 0.005 + 0.99 * i / NU
+            u = i / NU   # end to end, so the bulwark rakes with the transoms
             z0 = h.sheer(u)
             hb = h.half_beam(u, z0)
             low.append((side * hb, h.y_of(u, z0), z0))
@@ -147,7 +147,7 @@ def bulwark(h, band='band', rail='rail', stanchions=24, close_ends=True):
             hb = h.half_beam(u, z0)
             box('timber', side * (hb - 0.14), h.y_of(u, z0), z0 + BW / 2, 0.12, 0.14, BW - 0.05)
     if close_ends:
-        for u in (0.005, 0.995):
+        for u in (0.0, 1.0):
             z0 = h.sheer(u)
             hb = h.half_beam(u, z0) + 0.04
             y = h.y_of(u, z0)
@@ -315,7 +315,9 @@ def lug_sail(cy, foot, height, width, battens, peak=1.0, name='sail', taper=0.18
             x = x0 - w / 2 + w * s_ + off
             row.append((x, cy - 0.15 - 0.25 * math.sin(math.pi * s_) * belly / 0.35, z))
         rows.append(row)
-        square_between('batten', Vector(row[0]) + Vector((-0.12, -0.02, 0)), Vector(row[-1]) + Vector((0.12, -0.02, 0)), 0.07, 0.07)
+        # the batten follows the cloth's curve on its fore face, a hand past each edge
+        pts = [Vector(row[0]) + Vector((-0.12, 0, 0))] + [Vector(q) for q in row] + [Vector(row[-1]) + Vector((0.12, 0, 0))]
+        sweep('batten', [q + Vector((0, -0.05, 0)) for q in pts], (0, 0, 1), [(-0.04, -0.035), (0.04, -0.035), (0.04, 0.035), (-0.04, 0.035), (-0.04, -0.035)], smooth=False, caps=True)
     # between the battens the cloth bags forward
     fine = []
     for j in range(battens):
@@ -462,7 +464,7 @@ DEFAULTS = {
 ROUGH = {'band': 0.6, 'rail': 0.45, 'lacquer': 0.45, 'lintel': 0.5, 'panel': 0.7, 'lattice': 0.6, 'batten': 0.6}
 
 
-def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_c=((0.42, 0.0, 0.0), (0.55, 0.02, 0.01)), tile=(0.08, 0.075, 0.07)):
+def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_c=((0.42, 0.0, 0.0), (0.55, 0.02, 0.01)), tile=(0.08, 0.075, 0.07), sail_stain=None):
     """The materials every ship shares; `colors` overrides a wood's (dark, light) pair by name."""
     M = {}
     pal = dict(DEFAULTS)
@@ -472,7 +474,8 @@ def materials(colors=None, sail=((0.72, 0.68, 0.58), (0.82, 0.79, 0.7)), banner_
     nt, b = make(M, 'gilt', 0.35, 1.0)
     link(nt, ramp(nt, noise(nt, 20, 4, coord(nt)), [(0.4, (0.75, 0.52, 0.2)), (0.6, (0.95, 0.72, 0.32))]), b.inputs['Base Color'])
     plain(M, 'rope', (0.25, 0.2, 0.13), (0.35, 0.28, 0.18), 0.9, 30)
-    cloth(M, 'sail', sail[0], sail[1])
+    # weather stains: a darker shade of the cloth itself (pale stains on red cloth read pink)
+    cloth(M, 'sail', sail[0], sail[1], stain=sail_stain or tuple(x * 0.72 for x in sail[0]))
     plain(M, 'banner', banner_c[0], banner_c[1], 0.7, 4)
     for nm, k in (('tile', 1.0), ('tileRoof', 0.75), ('ridge', 0.62)):
         base = tuple(x * k for x in tile)
@@ -595,3 +598,97 @@ def lotus(h, u, zf, side, r=0.26, name='gilt'):
         a = 2 * math.pi * k / 8
         d = t1 * math.cos(a) + t2 * math.sin(a)
         beam_between(name, p + n * 0.035 + d * r * 0.36, p + n * 0.05 + d * r * 0.9, r * 0.2, r * 0.07, 5)
+
+
+# ------------------------------------------------------------------ the Tang fort: storeys of plank wall and parapets (tang-ship.py, tang-tower.py)
+
+
+def merlons(a, b, z, ht=0.7, w=0.5, gap=0.35, t=0.14, name='fortWall', cap='lacquer'):
+    """A crenellated parapet from a to b (points at its foot): a low wall, merlons standing on it."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    ln = d.length
+    if ln < 0.2:
+        return
+    rz = math.atan2(d.y, d.x)
+    mid = (a + b) / 2
+    box(name, mid.x, mid.y, z + ht * 0.3, ln, t, ht * 0.6, rz=rz)
+    box(cap, mid.x, mid.y, z + ht * 0.6 + 0.03, ln + 0.04, t + 0.06, 0.06, rz=rz)
+    n = max(1, int((ln + gap) / (w + gap)))
+    for i in range(n):
+        p = a + d * ((i + 0.5) / n)
+        box(name, p.x, p.y, z + ht * 0.6 + 0.06 + ht * 0.2, w, t, ht * 0.4, rz=rz)
+
+
+def fort_storey(cx, cy, z, w, d, ht, door=True, parapet=0.75):
+    """One storey of the Tang castle (樓): plank walls with wales and studs, crossbow windows under
+    propped shutters, spear holes, a door in the fore wall, the deck over it with its joist ends showing,
+    and a crenellated parapet round that deck. The fore wall faces -Y. Returns the deck's height."""
+    faces = (  # (centre, along, outward normal, length)
+        (Vector((cx, cy - d / 2, 0)), Vector((1, 0, 0)), Vector((0, -1, 0)), w),
+        (Vector((cx, cy + d / 2, 0)), Vector((1, 0, 0)), Vector((0, 1, 0)), w),
+        (Vector((cx + w / 2, cy, 0)), Vector((0, 1, 0)), Vector((1, 0, 0)), d),
+        (Vector((cx - w / 2, cy, 0)), Vector((0, 1, 0)), Vector((-1, 0, 0)), d),
+    )
+    for fi, (c, al, nrm, ln) in enumerate(faces):
+        rz = math.atan2(al.y, al.x)
+        box('fortWall', c.x, c.y, z + ht / 2, ln, 0.14, ht, rz=rz)
+        for zz in (0.14, ht - 0.14):
+            q = c + nrm * 0.08
+            box('lacquer', q.x, q.y, z + zz, ln + 0.16, 0.08, 0.16, rz=rz)
+        studs = max(2, round(ln / 1.25))
+        for i in range(studs + 1):
+            q = c + al * (-ln / 2 + i * ln / studs) + nrm * 0.085
+            box('lintel', q.x, q.y, z + ht / 2, 0.11, 0.05, ht - 0.3, rz=rz)
+        n = max(1, round(ln / 2.5))
+        for i in range(n):
+            t = -ln / 2 + (i + 0.5) * ln / n
+            q = c + al * t + nrm * 0.075
+            if door and fi == 0 and i == n // 2:
+                box('hole', q.x, q.y, z + 0.95, 0.9, 0.03, 1.75, rz=rz)
+                for sg in (1, -1):
+                    r = q + al * sg * 0.5 + nrm * 0.02
+                    box('lacquer', r.x, r.y, z + 0.95, 0.1, 0.06, 1.85, rz=rz)
+                box('lacquer', q.x + nrm.x * 0.02, q.y + nrm.y * 0.02, z + 1.88, 1.1, 0.06, 0.1, rz=rz)
+                continue
+            wz = z + ht * 0.6
+            box('hole', q.x, q.y, wz, 0.62, 0.03, 0.4, rz=rz)
+            box('lacquer', q.x + nrm.x * 0.02, q.y + nrm.y * 0.02, wz - 0.24, 0.78, 0.06, 0.07, rz=rz)
+            for sg in (1, -1):
+                r = q + al * sg * 0.35 + nrm * 0.02
+                box('lacquer', r.x, r.y, wz, 0.07, 0.06, 0.48, rz=rz)
+            # the shutter, hinged at its head and propped out
+            ang = 0.55
+            r0 = q + nrm * 0.03
+            a0 = r0 - al * 0.35
+            a1 = r0 + al * 0.35
+            off = nrm * (0.46 * math.sin(ang))
+            dz_ = 0.46 * math.cos(ang)
+            grid_surface('fortWall', [[a0 + Vector((0, 0, wz + 0.26 - dz_)) + off, a1 + Vector((0, 0, wz + 0.26 - dz_)) + off],
+                                      [a0 + Vector((0, 0, wz + 0.26)), a1 + Vector((0, 0, wz + 0.26))]], smooth=False)
+            grid_surface('fortWall', [[a1 + Vector((0, 0, wz + 0.26 - dz_)) + off, a0 + Vector((0, 0, wz + 0.26 - dz_)) + off],
+                                      [a1 + Vector((0, 0, wz + 0.26)), a0 + Vector((0, 0, wz + 0.26))]], smooth=False)
+            sp = c + al * (t + ln / n / 2 - 0.1) + nrm * 0.075
+            box('hole', sp.x, sp.y, z + ht * 0.34, 0.13, 0.03, 0.13, rz=rz)
+    top = z + ht + 0.16
+    box('deck', cx, cy, z + ht + 0.08, w + 0.5, d + 0.5, 0.16)
+    for i in range(max(2, round(d / 0.8)) + 1):
+        y = cy - d / 2 + i * d / max(2, round(d / 0.8))
+        for sx in (-1, 1):
+            box('timber', cx + sx * (w / 2 + 0.2), y, z + ht - 0.04, 0.3, 0.14, 0.14)
+    if parapet:
+        x0, x1, y0, y1 = cx - w / 2 - 0.18, cx + w / 2 + 0.18, cy - d / 2 - 0.18, cy + d / 2 + 0.18
+        for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+            merlons((a[0], a[1], 0), (b[0], b[1], 0), top, ht=parapet)
+    return top
+
+
+def bulwark_merlons(h, u0=0.06, u1=0.94, n=26, ht=0.6):
+    """Merlons on the bulwark's rail all along the waist (the Tongdian's 女牆 on the fighting ship)."""
+    for side in (1, -1):
+        for i in range(n):
+            u = u0 + (u1 - u0) * (i + 0.5) / n
+            p = h.rail_pt(u, side, out=0.04, lift=0.08)
+            q = h.rail_pt(u + 0.3 / h.L, side, out=0.04, lift=0.08)
+            rz = math.atan2(q.y - p.y, q.x - p.x)
+            box('fortWall', p.x, p.y, p.z + ht / 2, 0.55, 0.12, ht, rz=rz)

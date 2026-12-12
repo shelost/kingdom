@@ -378,9 +378,14 @@ def wood(name, lo, hi, rough=0.75, grain=(0.6, 0.05, 6), wear=1.3, dist=0.03):
     mp = nt.nodes.new('ShaderNodeMapping')
     mp.inputs['Scale'].default_value = grain
     link(nt, c, mp.inputs['Vector'])
-    col = ramp(nt, noise(nt, 6, 8, mp.outputs['Vector']), [(0.3, lo), (0.7, hi)])
-    col = mix_rgb(nt, edge_mask(nt, dist), col, tuple(min(1, x * wear) for x in hi))
+    grain = noise(nt, 6, 8, mp.outputs['Vector'])
+    col = ramp(nt, grain, [(0.3, lo), (0.7, hi)])
+    em = edge_mask(nt, dist)
+    col = mix_rgb(nt, em, col, tuple(min(1, x * wear) for x in hi))
     link(nt, col, b.inputs['Base Color'])
+    # hands and harness rub the edges smooth; the grain stands in low relief
+    bkit.rough_map(nt, b, em, rough, rough * 0.7)
+    bkit.bump(nt, b, grain, 0.3, 0.004)
     return nt, b
 
 
@@ -405,7 +410,9 @@ for nm in ('iron', 'tyre'):
     nt, b = make(M, nm, 0.55, 1.0)
     c = coord(nt)
     col = ramp(nt, noise(nt, 40, 4, c), [(0.3, (0.1, 0.1, 0.105)), (0.7, (0.2, 0.2, 0.21))])
-    col = mix_rgb(nt, ramp(nt, noise(nt, 7, 6, c), [(0.5, (0, 0, 0)), (0.75, (1, 1, 1))]), col, (0.16, 0.1, 0.07))
+    rust = ramp(nt, noise(nt, 7, 6, c), [(0.5, (0, 0, 0)), (0.75, (1, 1, 1))])
+    col = mix_rgb(nt, rust, col, (0.16, 0.1, 0.07))
+    bkit.rough_map(nt, b, rust, 0.5, 0.85)
     link(nt, mix_rgb(nt, edge_mask(nt, 0.015), col, (0.4, 0.4, 0.42)), b.inputs['Base Color'])
 # the cover: tan oiled cloth over woven bamboo, weathered along the crown
 for nm, lo, hi in (('cover', (0.36, 0.26, 0.13), (0.5, 0.38, 0.2)), ('coverIn', (0.2, 0.15, 0.08), (0.3, 0.22, 0.12))):
@@ -421,8 +428,8 @@ for nm, lo, hi in (('cover', (0.36, 0.26, 0.13), (0.5, 0.38, 0.2)), ('coverIn', 
 # the ox: the yellow-brown coat of the native ox, paler under the belly and round the muzzle, slate hooves
 nt, b = make(M, 'ox', 0.65)
 c = coord(nt)
-coat = ramp(nt, noise(nt, 4, 6, c), [(0.3, (0.3, 0.15, 0.06)), (0.7, (0.42, 0.23, 0.1))])
-col = mix_rgb(nt, bkit.height_grime(nt, 0.55, 0.85), (0.5, 0.33, 0.17), coat)
+coat = ramp(nt, noise(nt, 4, 6, c), [(0.3, (0.2, 0.095, 0.035)), (0.7, (0.3, 0.16, 0.065))])
+col = mix_rgb(nt, bkit.height_grime(nt, 0.55, 0.85), (0.36, 0.24, 0.12), coat)
 col = mix_rgb(nt, bkit.height_grime(nt, 0.05, 0.065), (0.07, 0.065, 0.06), col)
 sep = nt.nodes.new('ShaderNodeSeparateXYZ')
 link(nt, c, sep.inputs[0])
@@ -437,4 +444,5 @@ VIEWS = (((5.2, -6.2, 2.6), (0, -1.2, 1.2), 40), ((3.0, 2.6, 1.9), (0, -0.2, 1.3
 vkit.finish(OUT, M, {'ox': 0.5, 'frame': 0.5, 'wheel': 0.5, 'spoke': 0.25, 'cover': 0.5, 'coverIn': 0.25, 'panel': 0.25, 'board': 0.25, 'curtain': 0.25,
                      'lattice': 0.125, 'wheelDark': 0.06, 'mat': 0.125, 'cord': 0.125, 'horn': 0.06, 'eye': 0.03, 'iron': 0.25, 'tyre': 0.25},
             tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.4, ground=0.0,
-            bevels={'frame': 0.008, 'panel': 0.004, 'board': 0.004})
+            bevels={'frame': 0.008, 'panel': 0.004, 'board': 0.004}, thin=('curtain', 'eye'), solid=('cord',),
+            pbr=('wheel', 'spoke', 'frame', 'iron', 'tyre'), pbr_scale=0.5)
