@@ -77,6 +77,10 @@ export const HALL_MODEL: Record<string, string> = {
 	'sword-lishiji': 'crescent-blade',
 	'sword-liurengui': 'serpent-spear',
 	byeonhaniron: 'iron-ingots',
+	ironmoney: 'iron-ingots',
+	clothmoney: 'hemp-bolt',
+	wuzhu: 'wuzhu',
+	mokgan: 'mokgan-bundle',
 
 	// Crowns, caps and helms
 	'clothing-tree-crown': 'silla',

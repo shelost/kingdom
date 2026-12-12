@@ -1237,5 +1237,81 @@ export const CULTURE: Person[] = [
 			'FINDS: found in 1973 in tomb 14 on Gyerim-ro, Gyeongju: a short dagger in a gold scabbard set with garnets in cloisonné cells, 36 cm long. Treasure 635. NOT CLEAN: it was not made in Silla or China; its goldwork matches pieces from Kazakhstan and the Black Sea, and it came east along the steppe. It is filed here with no origin flag because none of the three fits.',
 		arc: 'The chronicle uses it as proof that Silla’s gold road ran far past Chang’an.',
 		aliases: ['Gyerim-ro dagger', '계림로 보검', '鷄林路寶劍', 'jewelled dagger']
+	}),
+	c('custom', {
+		id: 'ironmoney',
+		origin: 'korea', region: 'south',
+		name: 'Iron Money',
+		korean: '덩이쇠',
+		hanja: '鐵鋌',
+		kingdom: 'gaya',
+		color: '#6b3a22',
+		title: 'Plates of iron that markets counted like coin',
+		tagline: 'Flat, waisted plates of forged iron, in three sizes, laid in tens: the south’s money and its raw metal at once.',
+		nature:
+			'RECORD: Records of the Three Kingdoms 30 on the Byeonjin: “in every market they buy with iron, as in China they use coin” (諸市買皆用鐵 如中國用錢), and they supply it to the two commanderies. FINDS: the plates (덩이쇠, 鐵鋌), waisted in the middle and flared at both ends, in Gaya and Silla tombs from the 3rd to the 6th century: Daeseong-dong (Gimhae), Bokcheon-dong (Busan), Hwangnam Daechong and Geumgwanchong (Gyeongju). They come in graded sizes, sorted as large (31 to 60 cm), middle (11 to 30) and small (7 to 11), in bundles of five or ten. Hwangnam Daechong’s south mound held 86 large and 1,246 middle plates, about half a tonne. At Bokcheon-dong 22 twenty large plates lay in two rows on the tomb floor with the coffin set on them, and at Geumgwanchong about seven hundred lined the space round the coffin. READING: that the graded sizes worked as values, as coins of different weights do. Where the iron came from, and why it made Gaya, is told under The Iron of Byeonhan.',
+		arc: 'In the chronicle a Gaya house shows its wealth the way a Silla house shows gold: a stack of iron plates by the wall, counted in tens. A bride-price, a fine, a ship’s cargo to Wa are named in plates. The dead lie on them. When Gaya falls, Silla’s tombs fill with them, and the reader sees where the iron went.',
+		examples: [
+			{ name: 'Three bundles of ten', ko: '덩이쇠 묶음', note: 'Large, middle and small, after Daeseong-dong, Bokcheon-dong and Hwangnam Daechong. The cords are the hall’s.', model: 'iron-ingots' }
+		],
+		aliases: ['Iron money', 'iron ingots', 'deongisoe', '덩이쇠', '鐵鋌', '철정', 'iron plates', '판상철부']
+	}),
+	c('custom', {
+		id: 'clothmoney',
+		origin: 'korea',
+		name: 'Cloth Money',
+		korean: '베와 모시',
+		hanja: '布',
+		kingdom: 'other',
+		color: '#b8ab8c',
+		title: 'Tax, pay and price, counted in bolts',
+		tagline: 'Hemp for everyone, ramie for the fine, silk for the court: a bolt of cloth was a sum of money.',
+		nature:
+			'RECORD: Book of Sui 81 on Goguryeo: a household pays five bolts of cloth and five seok of grain a year; wanderers pay once in three years, ten of them sharing one bolt of fine cloth. Book of Zhou on Baekje: taxes in cloth, silk, silk thread, hemp and rice. Records of the Three Kingdoms 30: the Han grow hemp and weave cloth, and a Goguryeo groom leaves “money and silk” at the bride’s house. Tang law (唐六典 3) measures silk by the 匹 of four zhang and hemp by the 端 of five. READING: the Samhan kingdoms’ own bolt length and width are not recorded; the hall follows Tang’s, about 53 cm wide and twelve metres long. The fold is ours.',
+		arc: 'The people wear their money. A farmer’s white jacket and the bolts he owes the state are the same hemp, and the white of the Samhan begins as tax cloth bleached in the sun. In the chronicle the clerk at the fort counts bolts against his tablet, a widow pays her husband’s debt in ramie, and Silla’s envoys carry bolts to Chang’an as gifts.',
+		examples: [
+			{ name: 'A bolt of hemp', ko: '베 한 필', note: 'Coarse and grey-beige, folded and tied. Length and fold after Tang.', model: 'hemp-bolt' },
+			{ name: 'A bolt of ramie', ko: '모시 한 필', note: 'Finer, paler, with a sheen.', model: 'ramie-bolt' }
+		],
+		aliases: ['Cloth money', 'bolt of cloth', 'hemp', 'ramie', '베', '모시', '麻布', '紵布', '필', '匹', 'cloth tax']
+	}),
+	c('custom', {
+		id: 'wuzhu',
+		origin: 'china',
+		name: 'Wuzhu',
+		korean: '오수전',
+		hanja: '五銖錢',
+		kingdom: 'other',
+		color: '#4f6b55',
+		title: 'The coin that came with the commanderies',
+		tagline: 'Round bronze, a square hole, five zhu by weight: the first coin the Samhan held, and never their own.',
+		nature:
+			'RECORD: first cast in 118 BC under Han Wudi and kept, through many issues, until the 7th century; about 2.5 cm across, a square hole about 1 cm wide, a raised rim on both faces and round the hole on the back; 五 to the right of the hole and 銖 to the left, its weight. FINDS in Korea: Nangnang (Pyongyang); Daho-ri tomb 1, Changwon (three coins, with brushes, a scraping knife and balance weights, 1st century BC); Sanji harbour, Jeju (four, with Wang Mang’s coins); and the Liang iron wuzhu (cast from 523) laid as the price of the ground on King Muryeong’s land deed of 525. RECORD (money and trade): no kingdom of the Samhan struck coin of its own; Korea’s first is Goryeo’s, after 996. READING: that in the south the coin was a prized foreign token more than a day’s money.',
+		arc: 'The chronicle never shows a Samhan coin, because there was none. It shows the wuzhu in the hands of traders and the dead: a Byeonhan chief buried with three beside his brushes, and a Baekje king paying the gods of the earth in Liang coin for his grave.',
+		examples: [
+			{ name: 'Han wuzhu, loose and strung', ko: '오수전', note: 'After the coins of Daho-ri and Nangnang, shown as dug.', model: 'wuzhu' },
+			{ name: 'Liang iron wuzhu on Muryeong’s deed', ko: '무령왕릉 매지권과 오수전', note: 'About ninety, laid on the land deed of 525.', model: 'muryeong-land-tablet' }
+		],
+		aliases: ['Wuzhu', 'Wu Zhu', '오수전', '五銖錢', '五銖', 'Han coin', 'cash coin']
+	}),
+	c('custom', {
+		id: 'mokgan',
+		origin: 'korea',
+		name: 'Mokgan',
+		korean: '목간',
+		hanja: '木簡',
+		kingdom: 'other',
+		color: '#a68a5c',
+		title: 'Writing on wood, and what the Haman tags tell',
+		tagline: 'Slips of pine written with brush and ink, scraped clean and written again: the files, labels and letters of the kingdoms.',
+		nature:
+			'RECORD: Book of Liang 54 says Silla had no writing and cut notches in wood as its pledge (無文字 刻木爲信). FINDS: by the 6th century the offices wrote on wood. Haman Seongsan fort (about 561–592) gave 309 tablets, 250 with ink, most of them cargo tags tied to sacks of grain: on average 16.3 × 2.3 × 0.6 cm, of pine, with a pair of V notches or a hole for the string, naming a place, a village, a man, the grain and the measure (稗石, one seok of barnyard millet; 稗發, one pack-load). The Wolseong moat in Gyeongju gave about 130 tablets in 1985–86 and more since: documents, tags, writing practice, some four-sided, among them a letter asking leave to buy paper. Baekje’s Neungsan-ri temple site gave 24, from 7.8 to 46 cm, and Buyeo a four-sided ration tablet (支藥兒食米記). The brush is older: Daho-ri tomb 1 (1st century BC) held five lacquered brushes with a scraping knife.',
+		arc: 'Mokgan show a state learning to count itself: who paid, how much, from which village, to which fort. Their grammar is half Korean, written in Chinese characters bent to Silla words, the seed of idu. The chronicle’s clerks write on them, scrape them and write again, and the tags on the sacks are how the reader follows the grain from a village to a siege.',
+		examples: [
+			{ name: 'Tally stick and Haman cargo tags', ko: '각목과 하찰목간', note: 'The notched tally before writing; the tags after it. The places on the tags are real, the villages and men ours.', model: 'tally-and-tags' },
+			{ name: 'A bundle of tablets and the four-sided letter', ko: '목간 묶음과 사면목간', note: 'After the Wolseong moat tablets.', model: 'mokgan-bundle' },
+			{ name: 'Inkstone, brush and scraping knife', ko: '다족벼루·붓·삭도', note: 'Baekje’s many-footed inkstone; Daho-ri’s double-ended brush and knife.', model: 'inkstone-set' }
+		],
+		aliases: ['Mokgan', '목간', '木簡', 'wooden tablets', 'wooden slips', 'cargo tags', '하찰', 'Haman tablets', 'Wolseong tablets']
 	})
 ];

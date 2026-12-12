@@ -731,6 +731,46 @@ export const PLACES: Record<string, Place> = {
 		arc: 'Record: the east side chamber of Anak Tomb no. 3 (357) paints a household at work: a kitchen with its great steamer, a meat store of deer, pig and dog, ox-carts in their shed, a well with a sweep, a woman at the pestle, three cattle and the horses. The Records of the Three Kingdoms say each Goguryeo house had its own small store, the bugyeong. The farm as shown, its sizes and its plan, is ours.',
 		aliases: ['Anak farmstead', 'Anak Tomb no. 3 household', '안악3호분', 'bugyeong', '부경', 'Goguryeo farm', '고구려 농가']
 	},
+	bonghwang_harbour: {
+		id: 'bonghwang_harbour',
+		name: 'The Harbour of Golden Gaya',
+		korean: '봉황동 항구',
+		x: 384,
+		y: 652,
+		kind: 'building',
+		side: 'gaya',
+		cityId: 'geumgwan',
+		title: 'Where the iron went out to Wa',
+		blurb: 'The harbour below Bonghwang hill at Gimhae: a stone-faced bank, a landing stage on posts, raised warehouses, and iron, jars, cloth and grain on the quay for the ships of Wa.',
+		arc: 'Record: the Records of the Three Kingdoms say Han, Ye and Wa all came to Byeonjin for its iron, and its markets paid in iron. Measured: Bonghwang-dong has docking works, revetment stones, raised buildings in rows, a landing stage on plank footings (dug 2002), ship timbers of camphor and cedar, the Hoehyeon-ri shell midden and an earthen rampart. The harbour as shown, its sizes and its ships, is ours.',
+		aliases: ['Bonghwang-dong', '봉황동 유적', 'Gimhae harbour', 'Gaya port', '가야 항구', 'Hoehyeon-ri shell midden', '회현리 패총', 'Bonghwang toseong', '봉황토성']
+	},
+	mahan_sodo: {
+		id: 'mahan_sodo',
+		name: 'A Mahan Sodo',
+		korean: '마한의 소도',
+		x: 311,
+		y: 612,
+		kind: 'building',
+		side: 'baekje',
+		title: 'The ground a chief may not enter',
+		blurb: 'A sanctuary on the plain near Iksan: a low rise ringed by ditches, a great tree hung with bells and a drum, and the village of earth houses outside.',
+		arc: 'Record: the Records of the Three Kingdoms say each Mahan country had a separate town called sodo, where a great tree hung with bells and a drum served the spirits, and fugitives who reached it were not given back. Reading: the rings of ditches round a tree pit at Iksan Yeongdeung-dong are taken as one. The sanctuary as shown is ours.',
+		aliases: ['Sodo sanctuary', '소도', '蘇塗', 'Yeongdeung-dong', '영등동 유적', 'great tree', '입대목']
+	},
+	samyang_village: {
+		id: 'samyang_village',
+		name: 'Samyang-dong',
+		korean: '삼양동 마을',
+		x: 290.5,
+		y: 741,
+		kind: 'building',
+		side: 'tamla',
+		title: 'A shore village of the Juho',
+		blurb: 'The village of round houses on Jeju’s north shore whose people kept cattle and pigs, shaved their heads, and sailed to trade with the Han.',
+		arc: 'Measured: Samyang-dong has 236 round pit houses, raised stores, glass beads and graves kept apart. Record: the Records of the Three Kingdoms describe the islanders, the Juho, as short, shaven-headed, in leather, raising cattle and pigs and trading by boat. The village as shown is ours.',
+		aliases: ['Samyang-dong site', '삼양동 유적', 'Juho', '주호', '州胡', 'Tamla village']
+	},
 	anhak_palace: {
 		id: 'anhak_palace',
 		name: 'Anhak Palace',

@@ -67,8 +67,8 @@ export function buildFarmstead(_opts: BuildOptions): SiteBuild {
 	placeGlb(root, '/models/stages/goguryeo-well.glb', -3, Y, 5);
 	placeGlb(root, '/models/stages/goguryeo-bugyeong.glb', 7.5, Y, -8.5);
 	placeGlb(root, '/models/vehicles/ox-cart.glb', 8, Y, -3.5, { yaw: 0.15 });
-	for (const z of [-0.3, 1.5, 3.3]) placeGlb(root, '/models/sites/goguryeo-ox.glb', 12.7, Y, z, { yaw: Math.PI / 2 });
-	for (const z of [7.6, 9.4]) placeGlb(root, '/models/sites/post-horse.glb', 12.8, Y, z, { yaw: Math.PI / 2 });
+	for (const z of [0, 1.8, 3.6]) placeGlb(root, '/models/sites/goguryeo-ox.glb', 12.7, Y, z, { yaw: Math.PI / 2 });
+	for (const z of [8.1, 9.9]) placeGlb(root, '/models/sites/post-horse.glb', 12.8, Y, z, { yaw: Math.PI / 2 });
 
 	labels.push({
 		id: 'kitchen',
@@ -82,8 +82,8 @@ export function buildFarmstead(_opts: BuildOptions): SiteBuild {
 	});
 	labels.push({ id: 'meat', en: 'The meat store', ko: '고깃간', at: [-11, Y + 4.4, 0], status: 'recorded', size: 5, note: 'In the mural the carcasses of a roe deer, a pig and a dog hang from hooks on a beam' });
 	labels.push({ id: 'cart', en: 'The carriage shed and the ox-cart', ko: '차고', at: [12, Y + 5, -6], status: 'recorded', size: 7, note: 'The mural’s shed holds ox-carts; here one stands yoked in the yard and the other bay is empty' });
-	labels.push({ id: 'byre', en: 'The byre', ko: '외양간', at: [13, Y + 4.4, 1.5], status: 'recorded', size: 6, note: 'Three cattle at a trough in the mural, black, yellow and brindled, with red horns and nose rings; here all three are the yellow native ox' });
-	labels.push({ id: 'stable', en: 'The stable', ko: '마구간', at: [13, Y + 4.4, 8.5], status: 'recorded', size: 5, note: 'Horses of several coats at their trough, their manes finely drawn (mural); how many is not clear' });
+	labels.push({ id: 'byre', en: 'The byre', ko: '외양간', at: [13, Y + 4.4, 1.2], status: 'recorded', size: 6, note: 'Three cattle at a trough in the mural, black, yellow and brindled, with red horns and nose rings; here all three are the yellow native ox' });
+	labels.push({ id: 'stable', en: 'The stable', ko: '마구간', at: [13, Y + 4.4, 9], status: 'recorded', size: 5, note: 'Horses of several coats at their trough, their manes finely drawn (mural); how many is not clear' });
 	labels.push({ id: 'mill', en: 'The mill', ko: '방앗간', at: [-10.5, Y + 4.2, 7.5], status: 'recorded', size: 5, note: 'A woman treads the pestle while another winnows. Read here as the treadle pestle (디딜방아), as most do; some see a hand pestle' });
 	labels.push({ id: 'well', en: 'The well', ko: '우물', at: [-3, Y + 4.5, 5], status: 'recorded', size: 5, note: 'A square curb of crossed timbers and a sweep with a counterweight, water jars of many shapes and troughs round it (mural)' });
 	labels.push({ id: 'bugyeong', en: 'The bugyeong', ko: '부경', at: [7.5, Y + 6, -8.5], status: 'recorded', size: 5, note: 'Records of the Three Kingdoms 30: Goguryeo had no great granaries; “each house has its own small store, called bugyeong (桴京)”. Its form here, raised on posts, is a reading' });
