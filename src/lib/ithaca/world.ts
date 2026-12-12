@@ -236,6 +236,11 @@ export class IthacaWorld {
 	private makeGround() {
 		const m = this.man;
 		const group = new THREE.Group();
+		// every tile's heights first, so a tile's edge can read its neighbour's ground for its slope
+		for (const [key, info] of Object.entries(m.tiles)) {
+			const [tx, ty] = key.split('_').map(Number);
+			this.grid[((ty - m.y0) / m.tile) * m.cols + (tx - m.x0) / m.tile] = info as Tile;
+		}
 		for (const [key, info] of Object.entries(m.tiles)) {
 			const [tx, ty] = key.split('_').map(Number);
 			const col = (tx - m.x0) / m.tile;
