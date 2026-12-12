@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.scss';
+	import '$lib/styles/stele-font.css';
 	import '$lib/components/diagrams/orgChartTheme.scss';
 	import { dev } from '$app/environment';
 	import { afterNavigate, beforeNavigate, goto, preloadCode } from '$app/navigation';

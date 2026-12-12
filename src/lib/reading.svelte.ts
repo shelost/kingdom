@@ -414,7 +414,9 @@ const UNIQUE_TITLE_SLUGS = (() => {
  */
 export function episodeQueryId(ep: EpisodeRef): string {
 	const slug = episodeTitleSlug(ep);
-	return UNIQUE_TITLE_SLUGS.has(slug) ? slug : ep.id;
+	// a slug that an old address already owns (`?ep=jumong` opens Haemosu, where that story begins)
+	// would send this episode's own link somewhere else: it keeps its whole id instead
+	return UNIQUE_TITLE_SLUGS.has(slug) && !(slug in EPISODE_HASH_ALIASES) ? slug : ep.id;
 }
 
 const LAST_EPISODE_KEY = 'kingdom:last-episode';
