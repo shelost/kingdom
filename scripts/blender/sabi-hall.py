@@ -36,7 +36,7 @@ front = ['window', 'window', 'doors', 'doors', 'doors', 'window', 'window']
 side = ['wall', 'doors', 'doors', 'wall']
 dims = hk.hall(BAYS, DEPTH, colh=5.8, base=2.0, tiers=2, platform=('tile', 'frame'), steps_on='sew',
                faces={'s': front, 'n': ['wall', 'wall', 'wall', 'doors', 'wall', 'wall', 'wall'], 'e': side, 'w': side},
-               col_r=0.37, roof_kw={'over': 2.4, 'chimi_h': 1.3, 'rh': 6.4})
+               col_r=0.37, inner_cols=False, roof_kw={'over': 2.4, 'chimi_h': 1.3, 'rh': 6.4})
 print('[sabi-hall]', dims)
 M = hk.materials('baekje')
 bkit.finish(OUT, M, hk.SIZES, tex=TEX, preview=PREVIEW, quick=QUICK, ao_distance=1.2, bevels=hk.BEVELS,

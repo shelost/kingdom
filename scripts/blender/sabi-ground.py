@@ -186,7 +186,7 @@ def ground():
         # straight to a quadric collapse: a planar dissolve over ~900k quads stalls for half an hour,
         # and the collapse keeps the flats (river, plain, terraces) exact anyway
         tris = n0
-        target = 220000
+        target = 178000   # the site budget is 300k: this and the great hall (~118k)
         if tris > target:
             sk.decimate(ob, ratio=target / tris)
     sk.remove_loose(ob)

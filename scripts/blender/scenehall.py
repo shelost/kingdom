@@ -32,7 +32,7 @@ from bkit import box, sweep, make, link, noise, ramp, coord, mix_rgb, edge_mask,
 SIZES = {'stone': 0.5, 'stone2': 0.5, 'paving': 0.5, 'core': 0.125, 'tileStack': 0.5, 'tile': 0.5, 'roofSurface': 0.5, 'rafter': 0.5,
          'lacquer': 0.5, 'paint': 0.25, 'door': 0.25, 'iron': 0.125, 'soffit': 0.25, 'endTile': 0.25, 'plaster': 0.25,
          'ridge': 0.25, 'chimi': 0.125, 'mortar': 0.0625, 'lattice': 0.25}
-BEVELS = {'stone': 0.025, 'stone2': 0.02, 'lacquer': 0.012, 'paint': 0.01, 'door': 0.008}
+BEVELS = {'stone': 0.025, 'stone2': 0.02, 'lacquer': 0.012, 'door': 0.008}
 
 
 # ------------------------------------------------------------------ platforms
@@ -96,7 +96,9 @@ def paving(bx, by, z, rnd):
             w = rnd.uniform(0.55, 0.95)
             a, b_ = max(x, -bx + 0.25), min(x + w, bx - 0.25)
             if b_ - a > 0.15:
-                box('paving', (a + b_) / 2, y + 0.3, z + 0.005, b_ - a - 0.025, 0.575, 0.03)
+                # top faces only (the core's top shows dark in the joints): 2 triangles a slab, not 12
+                y0, y1, x0, x1, zz = y + 0.0125, y + 0.5875, a + 0.0125, b_ - 0.0125, z + 0.02
+                grid_surface('paving', [[(x0, y0, zz), (x1, y0, zz)], [(x0, y1, zz), (x1, y1, zz)]], smooth=False)
             x += w
 
 
@@ -128,13 +130,13 @@ def steps(side, bx, by, z0, h, width):
 # ------------------------------------------------------------------ frame
 
 def column(x, y, fl, colh, r):
-    lathe('stone', [(0.0, fl), (r * 2.0, fl), (r * 2.0, fl + 0.04), (r * 1.45, fl + 0.08), (r * 1.3, fl + 0.18), (0.0, fl + 0.18)], x, y, 0, seg=20)
+    lathe('paving', [(0.0, fl), (r * 2.0, fl), (r * 2.0, fl + 0.04), (r * 1.45, fl + 0.08), (r * 1.3, fl + 0.18), (0.0, fl + 0.18)], x, y, 0, seg=12)
     prof = []
-    for i in range(9):
-        t = i / 8
+    for i in range(6):
+        t = i / 5
         rr = r * (1.0 + 0.07 * math.sin(math.pi * min(1, t / 0.66) * 0.5) - 0.12 * max(0, t - 0.33))
         prof.append((rr, fl + 0.18 + colh * t))
-    lathe('lacquer', [(0.0, fl + 0.18)] + prof + [(0.0, fl + 0.18 + colh)], x, y, 0, seg=16)
+    lathe('lacquer', [(0.0, fl + 0.18)] + prof + [(0.0, fl + 0.18 + colh)], x, y, 0, seg=12)
 
 
 def bracket(x, y, br, s=1.0):
@@ -204,7 +206,7 @@ def face_fill(kind, a, b_, line, axis, fl, ct, rnd):
 
 # ------------------------------------------------------------------ roof
 
-def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.55, chimi_h=1.0, kind='hipgable'):
+def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0, kind='hipgable'):
     """Hip-and-gable (팔작) roof over a pw × pd frame whose bracket tops are at br. Returns the ridge height."""
     HW, HD = pw / 2, pd / 2
     EHW, EHD = HW + over, HD + over
@@ -245,14 +247,13 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.55, chimi_h=1.0
             rows.append([(x, -(EHD - d) + 2 * (EHD - d) * a / 20, rh_(x, -(EHD - d) + 2 * (EHD - d) * a / 20, d)) for a in range(21)])
         grid_surface('roofSurface', rows if sx > 0 else [list(reversed(r)) for r in rows])
 
-    half = [(math.cos(math.pi * q / 4) * 0.085, math.sin(math.pi * q / 4) * 0.08) for q in range(5)]
+    half = [(math.cos(math.pi * q / 3) * 0.085, math.sin(math.pi * q / 3) * 0.08) for q in range(4)]
 
     def row_down(pts, lateral, out):
         sweep('tile', pts, lateral, half)
         o = Vector(out).normalized()
         base = pts[0] + o * 0.03 + Vector((0, 0, 0.03))
-        beam_between('endTile', base, base + o * 0.05, 0.085, 0.085, 12)
-        beam_between('endTile', base + o * 0.05, base + o * 0.07, 0.03, 0.025, 6)
+        beam_between('endTile', base, base + o * 0.06, 0.085, 0.08, 8)
 
     for sy in (-1, 1):
         n = int(2 * EHW / tp)
@@ -416,7 +417,7 @@ def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s'
 
 def materials(style='silla'):
     M = {}
-    stone = (0.46, 0.43, 0.38) if style == 'silla' else (0.48, 0.46, 0.42)
+    stone = (0.30, 0.28, 0.25) if style == 'silla' else (0.31, 0.30, 0.27)
     for nm, tint in (('stone', stone), ('stone2', tuple(min(1, t * 1.08) for t in stone)), ('paving', tuple(t * 0.92 for t in stone)), ('core', (0.3, 0.28, 0.25))):
         nt, b = make(M, nm, 0.86)
         c = coord(nt)
@@ -429,9 +430,9 @@ def materials(style='silla'):
     # 와적기단: grey and buff tile sherds laid flat, ~3 cm a course, dark mortar between, a little green at the foot
     nt, b = make(M, 'tileStack', 0.85)
     c = coord(nt)
-    bands = bkit.wave(nt, 32.0, 1.2, 2.0, c, 'Z')
-    sherd = ramp(nt, noise(nt, 9, 4, c), [(0.3, (0.16, 0.155, 0.15)), (0.5, (0.27, 0.26, 0.24)), (0.7, (0.38, 0.33, 0.27))])
-    col = mix_rgb(nt, ramp(nt, bands, [(0.15, (1, 1, 1)), (0.3, (0, 0, 0))]), sherd, (0.07, 0.065, 0.06))
+    bands = bkit.wave(nt, 9.0, 0.6, 1.0, c, 'Z')   # ~3.5 cm courses
+    sherd = ramp(nt, noise(nt, 14, 3, c), [(0.35, (0.10, 0.10, 0.10)), (0.5, (0.22, 0.21, 0.20)), (0.65, (0.34, 0.27, 0.19))])
+    col = mix_rgb(nt, ramp(nt, bands, [(0.2, (1, 1, 1)), (0.4, (0, 0, 0))]), sherd, (0.035, 0.032, 0.03))
     col = mix_rgb(nt, bkit.height_grime(nt, 0.0, 0.8), (0.16, 0.17, 0.12), col)
     link(nt, col, b.inputs['Base Color'])
     for nm, lo, hi, r in (('lacquer', (0.30, 0.085, 0.05), (0.37, 0.11, 0.065), 0.62), ('rafter', (0.29, 0.085, 0.05), (0.36, 0.11, 0.065), 0.66),
