@@ -508,5 +508,35 @@
     "invention": "The colour for each general is the chronicle's.",
     "preview": "scripts/blender/previews/relics/tang-helm-black.jpg",
     "kb": 1195
+  },
+  {
+    "id": "gyerim-dagger",
+    "title": "The Gyerim-ro jewelled dagger (경주 계림로 보검, Treasure 635)",
+    "glb": "/models/relics/gyerim-dagger.glb",
+    "script": "scripts/blender/gyerim-dagger.py",
+    "triangles": 4472,
+    "code": {
+      "import": "$lib/stage/build/relicArms: gyerimDagger",
+      "call": "gyerimDagger(m)"
+    },
+    "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS entry id 'gyerim-dagger' (make: gyerimDagger, mount 'easel', yaw 0.12). Same origin, true-size metres, same orientation; scale 1, no rotation.",
+    "up": "glTF Y-up, as the code builds it: the dagger stands in the XY plane, pommel up, the foot's bottom at y 0 on the sheath's axis, 36 cm tall; the photographed face looks toward +Z, the plain gold back toward -Z.",
+    "camera": {
+      "both": [
+        0.0,
+        0.18,
+        0.75
+      ],
+      "target": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    "record": "Found in 1973 in tomb 14 on Gyerim-ro, Gyeongju (5th-6th c.); 36 cm; sheet gold over wood, set in cells with garnet and glass, edged with gold granules; half-round pommel, mouth plate with a P-shaped mount, lower lug, flared foot with three settings. The outline is traced from static/research/silla-gyerim-ro-dagger.jpg and that photograph is the front's colour, so every cell and stone is the real one.",
+    "reading": "The 1.2 cm thickness and the slight swell of the front; the plain gold back and edge (the back is not photographed); gold, garnet and wood told apart by the photograph's colours for their shine and relief.",
+    "invention": "None intended. The light baked into the photograph comes with it.",
+    "preview": "scripts/blender/previews/relics/gyerim-dagger.jpg",
+    "kb": 286
   }
 ]
