@@ -39,6 +39,10 @@ export type StageSiteId =
 	| 'museum'
 	| 'taehak'
 	| 'suhyeol'
+	| 'ironworks'
+	| 'kiln'
+	| 'yeok'
+	| 'farmstead'
 	| 'gongbang'
 	| 'hwarang';
 
@@ -334,6 +338,90 @@ export const STAGE_SITES: StageSite[] = [
 			'Reading and invention here: the wooden su as a carved woman riding a litter down to the river, the seat as an earth platform under a white awning at the water’s edge, the offerings, the pine-knot torches, the path and its line, the village. The heights of the caves above the river (84 and 118 m) and the lean of the slope are not recorded.'
 		],
 		eras: [{ year: 640, en: '640 · the tenth month', ko: '640 · 시월 동맹' }]
+	},
+	{
+		id: 'ironworks',
+		ready: true,
+		flag: 'silla',
+		group: 'kingdoms',
+		light: 'golden',
+		basis: { kind: 'mixed', note: 'The furnaces, the melting furnace, the smithies, the ingots and the layout of works, settlement and tombs follow the digs at Hwangseong-dong and Miryang Sachon; the sheds, the bellows, the charcoal kiln and the yard’s plan are ours.' },
+		en: 'A Silla iron works',
+		ko: '신라 제철 공방',
+		place: 'Hwangseong-dong, on the east bank of the Hyeongsan River north-west of Wolseong, Gyeongju',
+		years: 'The 6th century',
+		refs: [],
+		facts: [
+			'Record (excavation, Gyeongju Hwangseong-dong, eleven campaigns): a works in use from about the 1st century BCE into Silla, south-west of its settlement, the tombs north-east of it. At least 28 melting furnaces, 21 smithies, 8 refining hearths and 7 steelmaking furnaces were found.',
+			'Record: melting furnace no. 3 at Hwangseong-dong is a cylinder of straw-tempered clay 55 cm across inside, the wall 8–10 cm; iron axe-heads were cast there in two-part moulds with a core. At Miryang Sachon (6th–7th c.) seven round smelting furnaces about 1.2 m across stand over oval tapping pits about 2 m long, the waste up to 2.45 m deep.',
+			'Record: iron ingots (덩이쇠), waisted plates 21–25 cm long, turn up in bundles in Silla and Gaya tombs (forty at Tangeumdae). Records of the Three Kingdoms 30, of the Byeonjin: “the country makes iron, and Han, Ye and Wa all come to take it; in trade they use iron as the Chinese use coin.”',
+			'Reading: skin-bag bellows worked by hand (no bellows survives), curved clay nozzles into the furnace and straight tuyeres 13–18 cm across back to the bellows (Yangsan Mulgeum), the stacks about 1.9 m high, charcoal from trench kilns with side holes, open thatched sheds over the furnaces where only post holes survive.',
+			'Invention: the plan of the yard, the sheds, the racks and the trough, the counts of things, where the river runs, the roads, the village’s houses and the people at work.'
+		],
+		eras: [{ year: 560, en: '560 · the works at Hwangseong', ko: '560 · 황성동 제철' }]
+	},
+	{
+		id: 'kiln',
+		ready: true,
+		flag: 'gaya',
+		group: 'kingdoms',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'The kilns’ length, width, height and slope, the ash dump and the wares follow the digs at Changnyeong Yeocho-ri and Haman Myosa-ri; the shelters, the workshop’s size, the racks, the woodpiles and the yard’s plan are ours.' },
+		en: 'A Gaya kiln yard',
+		ko: '가야 가마터',
+		place: 'A hillside above a stream to the Nam River, in Ara Gaya (Haman), as at Myosa-ri',
+		years: 'About 400',
+		refs: [],
+		facts: [
+			'Record (excavation, Changnyeong Yeocho-ri A, late 4th c.): a tunnel kiln surviving 13.0 m long, 1.6 m wide and 1.2 m high, without steps, a sharp drop at the firebox, the chamber floor at about 18°, narrowing and rising to the flue; the walls mended at least three times. The ash dump begins about 5 m from the firebox and spreads 25 by 10 m. Found with it: a potter’s anvil, kiln stands, big jars, steamers, stemmed cups and lids.',
+			'Record (Haman Myosa-ri, Ara Gaya, late 4th c.): at least five kilns cut into the weathered shale; kiln 2’s chamber 6.5 by 1.55 m at about 15°, some 16 m long with its dump. The excavators read the group as linked to the Nakdong by water. The largest Gaya kiln, at Changnyeong Toecheon-ri, is 15.7 m long under a roof of clay 1.3 m thick.',
+			'Record (Jincheon Samnyong-ri, Baekje): thirteen kilns and six workshop pit-houses together, so the potters worked beside their kilns.',
+			'Reading: the pots were coiled, beaten with anvil and paddle and finished on a turntable, then fired reducing to the hard blue-grey of Gaya stoneware, the kiln’s ash falling as a green glaze on the shoulders. The long-necked jar on its tall stand and the stemmed cup with windows cut in the foot are Gaya’s own forms.',
+			'Invention: the stoke-pad shelters, the flue, the workshop’s size, the drying racks, the woodpiles, the clay pit, the stream and its landing, and the people at work.'
+		],
+		eras: [{ year: 400, en: '400 · the kilns of Ara', ko: '400 · 아라가야 가마' }]
+	},
+	{
+		id: 'yeok',
+		ready: true,
+		flag: 'silla',
+		group: 'kingdoms',
+		light: 'day',
+		basis: { kind: 'fictional', note: 'The founding of the post stations in 487 is record; no Silla station has been dug, so the compound, its buildings and its horses are ours, after the period’s building and the later road at Bongmu-dong.' },
+		en: 'A Silla post station',
+		ko: '신라 우역',
+		place: 'On an official road in the hills west of the capital',
+		years: 'The 6th century',
+		refs: [],
+		facts: [
+			'Record, Samguk Sagi 3, King Soji 9 (487): “for the first time post stations were set up in the four directions, and the office in charge was ordered to repair the official roads” (始置四方郵驛 命所司修理官道). The same year a shrine was raised at Naeul; in 490 the capital’s first markets opened.',
+			'Record: in 584 King Jinpyeong set up the Seungbu (乘府), the office of carriages and horses. In 668 King Munmu halted at Yokdol station (褥突驛) near Chungju and was feasted there. Under King Gyeongdeok (742–765) a capital station office had its own staff; the five great routes and their gate stations are Unified Silla, later than this.',
+			'Unknown: no Silla station building has been dug or identified, and the number of horses a station kept is not recorded. Later convention put a station every 30 li; that is not Silla’s own record.',
+			'Measured, later: a road of late Silla to Goryeo at Daegu Bongmu-dong, 143 m dug, 3.0–5.2 m wide, with two cart ruts about 2.0 m apart. The road here follows it.',
+			'Record of the material: Silla wrote on wooden slips (목간), as in the mid-6th-century tablets of Haman Seongsan Sanseong, some 20 cm long. The mapae, the horse tally, is Joseon (1414) and is not shown. Invention: the palisade, the hall, the stable and its six stalls, the raised store, the well, the drum, the hamlet and the people.'
+		],
+		eras: [{ year: 520, en: '520 · a station on the west road', ko: '520 · 서쪽 길의 우역' }]
+	},
+	{
+		id: 'farmstead',
+		ready: true,
+		flag: 'goguryeo',
+		group: 'goguryeo',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'What the yard holds (kitchen, meat store, carriage shed, well, mill, byre, stable) is painted in Anak Tomb no. 3, and the bugyeong is in the Records of the Three Kingdoms; every size, the plan and the thatch are ours.' },
+		en: 'A Goguryeo farmstead',
+		ko: '고구려 농가',
+		place: 'The Anak plain, Hwanghae, after the household murals of Anak Tomb no. 3',
+		years: 'The 4th century',
+		refs: [],
+		facts: [
+			'Record (Anak Tomb no. 3, 357, the east side chamber): a kitchen where one woman works at a great steamer set on a cauldron over the stove, another feeds the fire and a third sets out dishes; a meat store where the carcasses of a roe deer, a pig and a dog hang from a beam; a carriage shed with ox-carts; a well with a sweep, water jars and troughs; a mill where a woman treads a pestle and another winnows; a byre of three cattle, black, yellow and brindled, at a trough; a stable.',
+			'Record, Records of the Three Kingdoms 30: Goguryeo “has no great storehouses; each house has its own small store, called bugyeong (桴京)”. Its raised form here is the usual reading, after the raised buildings of the Deokheung-ri and Maseon-gu murals and the corn stores of Ji’an farms today.',
+			'Measured (excavation): commoners’ houses heated by a one- or L-shaped flue along one or two walls (쪽구들), fired at one end with a chimney at the other, as at Ji’an Dongdaezi and Omae-ri; it warmed part of the floor only.',
+			'Reading: the treadle pestle (디딜방아) in the mill, which some read as a hand pestle; the kitchen’s flue run sideways to its chimney. The tomb’s owner was a great lord with tiled roofs; this farm is a lesser household’s, thatched.',
+			'Invention: every size (the murals draw at the scale of rank, not of life), the plan of the yard, the wattle fence, the hooks, the counts of jars, the fields and the people at work.'
+		],
+		eras: [{ year: 357, en: '357 · the year of the Anak tomb', ko: '357 · 안악3호분의 해' }]
 	},
 	{
 		id: 'ansi',
