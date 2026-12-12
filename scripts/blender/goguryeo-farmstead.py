@@ -140,11 +140,11 @@ box('stump', MX + 0.6, MY - 0.6, 0.35, 0.7, 0.45, 0.7)          # the butcher's 
 # ------------------------------------------------------------------ the carriage shed (two bays, one cart out), the byre, the stable
 CX, CY = 13.0, 6.0
 shed(CX, CY, 4.4, 7.0, 2.6, 4.0, 3, rz=-math.pi / 2, back_wall=True, side_walls=False)
-BX, BY = 13.0, -1.5
+BX, BY = 13.0, -1.2
 shed(BX, BY, 6.0, 4.0, 2.2, 3.6, 3, rz=-math.pi / 2)
 trough(BX + 1.4, BY, 5.2, rz=math.pi / 2)
 box('straw', BX, BY, 0.03, 3.6, 5.6, 0.06)
-SX_, SY_ = 13.0, -8.5
+SX_, SY_ = 13.0, -9.0
 shed(SX_, SY_, 5.0, 4.0, 2.2, 3.6, 3, rz=-math.pi / 2)
 trough(SX_ + 1.4, SY_, 4.2, rz=math.pi / 2)
 box('straw', SX_, SY_, 0.03, 3.6, 4.6, 0.06)

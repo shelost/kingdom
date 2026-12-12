@@ -5302,6 +5302,8 @@ for (const ex of EXHIBITS) {
 
 const ATTIRE: HallSpec = {
 	id: 'attire',
+	// a royal hall seen from inside: red posts, painted frieze, crimson silk (scripts/blender/hall-setting.py --style attire)
+	setting: '/models/halls/hall-attire.glb',
 	exhibits: EXHIBITS,
 	categories: {
 		royal: { en: 'Thrones', ko: '왕과 여왕', sign: { en: 'Thrones', ko: '왕' } },

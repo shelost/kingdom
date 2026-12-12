@@ -77,6 +77,10 @@ export const HALL_MODEL: Record<string, string> = {
 	'sword-lishiji': 'crescent-blade',
 	'sword-liurengui': 'serpent-spear',
 	byeonhaniron: 'iron-ingots',
+	ironmoney: 'iron-ingots',
+	clothmoney: 'hemp-bolt',
+	wuzhu: 'wuzhu',
+	mokgan: 'mokgan-bundle',
 
 	// Crowns, caps and helms
 	'clothing-tree-crown': 'silla',
@@ -139,6 +143,10 @@ export const HALL_MODEL: Record<string, string> = {
 	tenson: 'three-regalia',
 	misogi: 'onusa',
 	gabae: 'gabae-hemp',
+	siru: 'siru',
+	juryeonggu: 'juryeonggu',
+	tiles: 'lotus-end-tiles',
+	innerroom: 'bronze-mirror',
 	pyeondu: 'pressing-stone',
 	ropeyouths: 'rope-pole',
 	hyangga: 'hyangga-scroll',

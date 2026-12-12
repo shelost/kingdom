@@ -2878,6 +2878,20 @@ export class Town {
 		list.push({ m, c });
 	}
 
+	/**
+	 * Take every house of these kinds out of the town (the shared town, not its era layers) and hand them
+	 * back, each as its placing matrix (scaled to [w, h, d]) and shade, for a site that stands Blender's
+	 * models in for them up close.
+	 */
+	takeOut(kinds: HouseKind[]): { kind: HouseKind; m: THREE.Matrix4; c: THREE.Color }[] {
+		const out: { kind: HouseKind; m: THREE.Matrix4; c: THREE.Color }[] = [];
+		for (const kind of kinds) {
+			for (const it of this.items.get(kind) ?? []) out.push({ kind, ...it });
+			this.items.delete(kind);
+		}
+		return out;
+	}
+
 	get count(): number {
 		let n = 0;
 		for (const l of this.items.values()) n += l.length;

@@ -1,45 +1,15 @@
 [
  {
-  "id": "byeonjin-iron-ingots",
-  "title": "Byeonjin iron ingots, three bundles of ten (덩이쇠 鐵鋌)",
-  "glb": "/models/props/byeonjin-iron-ingots.glb",
-  "script": "scripts/blender/byeonjin-iron-ingots.py",
-  "triangles": 13752,
-  "code": {
-   "import": "$lib/stage/build/relicSamhan: ironIngots",
-   "call": "ironIngots(m)"
-  },
-  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id iron-ingots, category money, mount vessel. The glb replaces the whole code group (one 30 cm bundle) with three bundles of 36, 25 and 15 cm, so it is wider: about 45 x 30 cm on the floor. Scale 1, no rotation. Also for market stalls and Gaya houses.",
-  "up": "glTF Y-up. Bundles lie flat, length along X, large at the back (-Z), small in front (+Z). Origin on the floor at the middle bundle; top of the large bundle about 6 cm up.",
-  "camera": {
-   "both": [
-    0.4,
-    0.4,
-    0.6
-   ],
-   "target": [
-    0,
-    0.02,
-    0
-   ]
-  },
-  "record": "Records of the Three Kingdoms 30 (Byeonjin): the land makes iron, Han, Ye and Wa take it, every market buys with iron as China uses coin. Flat waisted iron plates (덩이쇠) in graded sizes, laid in tens, from the Daeseong-dong mounds (Gimhae), Bokcheon-dong (Busan) and Hwangnam Daechong (Gyeongju).",
-  "reading": "The three sizes (36, 25, 15 cm) and thicknesses (5, 4, 3 mm); the ends thinning like a blade; the warp of each plate.",
-  "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
-  "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
-  "kb": 325
- },
- {
   "id": "wuzhu-coins",
   "title": "Han wuzhu coins: two loose and a string of sixty (오수전 五銖錢)",
   "glb": "/models/props/wuzhu-coins.glb",
   "script": "scripts/blender/wuzhu-coins.py",
   "triangles": 13188,
   "code": {
-   "import": "none (new exhibit)",
-   "call": "none"
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('wuzhu')"
   },
-  "where": "Relic hall (src/lib/stage/build/crownHall.ts), new EXHIBITS id wuzhu, category money, nation hans, mount vessel; placed with placeProp (an empty group the glb fills). About 17 x 9 cm on the floor.",
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), new EXHIBITS id wuzhu, category money, nation hans, mount vessel; placed with prop('wuzhu') (an invisible bounds box until the glb fills the group). About 17 x 9 cm on the floor.",
   "up": "glTF Y-up. The string lies in a soft S across the front (+Z), the loose coins behind it. Origin on the floor at the middle; the string stands 2.6 cm high.",
   "camera": {
    "both": [
@@ -58,5 +28,305 @@
   "invention": "None intended; shown as dug under green crust.",
   "preview": "scripts/blender/previews/props/wuzhu-coins.jpg",
   "kb": 333
+ },
+ {
+  "id": "byeonjin-iron-ingots",
+  "title": "Byeonjin iron ingots, three bundles of ten (덩이쇠 鐵鋌)",
+  "glb": "/models/props/byeonjin-iron-ingots.glb",
+  "script": "scripts/blender/byeonjin-iron-ingots.py",
+  "triangles": 13752,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('ingots', ironIngots(m))"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id iron-ingots, category money, mount vessel: prop('ingots') keeps the code bundle until the glb arrives. About 39 x 26 cm on the floor. Scale 1, no rotation. Also for market stalls and Gaya houses.",
+  "up": "glTF Y-up. Bundles lie flat, length along X, large at the back (-Z), small in front (+Z). Origin on the floor at the middle bundle; top of the large bundle about 6 cm up.",
+  "camera": {
+   "both": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Records of the Three Kingdoms 30 (Byeonjin): the land makes iron, Han, Ye and Wa take it, every market buys with iron as China uses coin. Flat waisted iron plates (덩이쇠) in graded sizes, laid in tens, from the Daeseong-dong mounds (Gimhae), Bokcheon-dong (Busan) and Hwangnam Daechong (Gyeongju).",
+  "reading": "The three sizes (36, 25 and 10 cm, one of each of the dictionary's large, middle and small grades: 31-60, 11-30 and 7-11 cm) and thicknesses (5, 4, 3 mm); the ends thinning like a blade; the warp of each plate.",
+  "invention": "The hemp cords round each bundle; the plates are found stacked, not tied.",
+  "preview": "scripts/blender/previews/props/byeonjin-iron-ingots.jpg",
+  "kb": 319
+ },
+ {
+  "id": "kaiyuan-tongbao",
+  "title": "Kaiyuan tongbao: two loose coins and a string of fifty (개원통보 開元通寶)",
+  "glb": "/models/props/kaiyuan-tongbao.glb",
+  "script": "scripts/blender/kaiyuan-tongbao.py",
+  "triangles": 13712,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('kaiyuan', kaiyuanString(m))"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id kaiyuan-string, category money: prop('kaiyuan') keeps the code string until the glb arrives. Also for Tang envoys, a Tang camp's pay chest and a Silla merchant late in the wars.",
+  "up": "glTF Y-up. The string lies in a soft curve across the front (+Z), one coin face up and one back up behind it. Origin on the floor at the middle.",
+  "camera": {
+   "both": [
+    0.14,
+    0.15,
+    0.22
+   ],
+   "target": [
+    0,
+    0.006,
+    0
+   ]
+  },
+  "record": "Old Book of Tang, treatise on food and money: cast from 621, ten to the liang, legend by Ouyang Xun; about 2.4 cm, square hole, raised rims on both faces; 開 above, 元 below, 通 right, 寶 left; many backs carry a crescent; a thousand to the string.",
+  "reading": "That the coin reached the peninsula with envoys and merchants in the chronicle's last decades (no Korean find of the period is confirmed); the string of fifty; the patina.",
+  "invention": "None intended; the legend is set in a modern even-stroked face, not Ouyang Xun's clerical hand.",
+  "preview": "scripts/blender/previews/props/kaiyuan-tongbao.jpg",
+  "kb": 295
+ },
+ {
+  "id": "inkstone-set",
+  "title": "The scribe's things: Baekje many-footed inkstone, Daho-ri brush, ink stick and scraping knife (다족벼루·붓·먹·서도)",
+  "glb": "/models/props/inkstone-set.glb",
+  "script": "scripts/blender/inkstone-set.py",
+  "triangles": 3624,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('inkstone')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id inkstone-set, category writing, nation baekje, mount vessel. Also for a Baekje or Silla office desk, a monastery scriptorium and a scribe's corner in a fort.",
+  "up": "glTF Y-up. The inkstone stands at the back (-Z), the brush, ink stick and knife lie in front along X. Origin on the floor at the middle; the inkstone 7.1 cm high.",
+  "camera": {
+   "both": [
+    0.22,
+    0.3,
+    0.36
+   ],
+   "target": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  "record": "National Museum of Korea Baekje inkstone: grey stoneware, 22.2 cm across, 7.1 cm high, thirteen feet; many-footed inkstones from Buyeo (Gungnamji, Gwanbuk-ri) and Wolji. Daho-ri tomb 1 (Changwon, 1st century BC): lacquered double-ended brushes of 23 cm with holes through the shaft, a ring-pommelled scraping knife, laid with wuzhu coins and balance weights.",
+  "reading": "The raised grinding face and moat, the feet joined by a ring; the knife's 21 cm and blade; the ink stick (none reported from Daho-ri; pine soot and glue after Han examples).",
+  "invention": "None intended; the inkstone's lid is left off to show the face.",
+  "preview": "scripts/blender/previews/props/inkstone-set.jpg",
+  "kb": 129
+ },
+ {
+  "id": "hemp-bolt",
+  "title": "A bolt of hemp cloth, folded and tied (베 한 필 麻布)",
+  "glb": "/models/props/hemp-bolt.glb",
+  "script": "scripts/blender/cloth-bolt.py --kind hemp",
+  "triangles": 13966,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('hemp-bolt')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id hemp-bolt, category money, nation samhan, mount vessel. Also for a tax storeroom, a market stall, a bride-price and a household's autumn dues.",
+  "up": "glTF Y-up. The pack lies flat, its folds along X, fold-ends at -X and +X, two ties across. Origin on the floor under its centre; about 6 cm high.",
+  "camera": {
+   "both": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Book of Sui 81 (Goguryeo): five bolts of cloth and five seok of grain a household a year. Book of Zhou (Baekje): taxes in cloth, silk, thread, hemp and rice. Records of the Three Kingdoms 30: the Mahan and Byeonjin grow hemp and weave cloth. Tang law measures silk by the 匹 of four zhang and hemp by the 端 of five.",
+  "reading": "A bolt about 53 cm wide (after the Tang tax statute as reconstructed), doubled and folded into 33 cm folds; the kingdoms' own standards are not recorded; hemp coarse and undyed grey-beige.",
+  "invention": "The ties (a strip of the same cloth); the number of folds.",
+  "preview": "scripts/blender/previews/props/hemp-bolt.jpg",
+  "kb": 249
+ },
+ {
+  "id": "tally-and-tags",
+  "title": "A split tally and three Haman cargo tags (각목·함안 성산산성 하찰)",
+  "glb": "/models/props/tally-and-tags.glb",
+  "script": "scripts/blender/tally-and-tags.py",
+  "triangles": 4189,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('tally-and-tags')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id tally-and-tags, category writing, nation silla, mount vessel. Also for a fort's granary, a tax cart and a clerk's table.",
+  "up": "glTF Y-up. The tally's halves lie at the back (-Z) along X, the three tags fan out in front. Origin on the floor at the middle; a few millimetres high.",
+  "camera": {
+   "both": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ]
+  },
+  "record": "Book of Liang 54 on Silla: 無文字 刻木爲信. Haman Seongsan fort (about 561-592): 309 wooden tablets, most cargo tags sent with grain: average 16.3 x 2.3 x 0.6 cm, V notches or a hole for the string, some pointed, mostly pine; they name place, village, man, grain and measure (…稗石).",
+  "reading": "The tally's length, notch pattern and wood; the tags' exact outlines.",
+  "invention": "The wording of each tag, made on the tags' formula: 仇利伐, 古阤 and 甘文城 are real place names on the tags; the villages and men are ours.",
+  "preview": "scripts/blender/previews/props/tally-and-tags.jpg",
+  "kb": 168
+ },
+ {
+  "id": "mokgan-bundle",
+  "title": "Mokgan: a tied bundle of ten tablets and the Wolseong four-sided letter (목간 木簡)",
+  "glb": "/models/props/mokgan-bundle.glb",
+  "script": "scripts/blender/mokgan-bundle.py",
+  "triangles": 8477,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('mokgan-bundle')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id mokgan-bundle, category writing, nation silla, mount vessel; the wiki's mokgan entry points here. Also for an office shelf, a granary clerk and a messenger's pouch.",
+  "up": "glTF Y-up. The bundle lies along X at the back (-Z), the four-sided tablet in front, one written face up and one toward the viewer. Origin on the floor at the middle.",
+  "camera": {
+   "both": [
+    0.22,
+    0.22,
+    0.32
+   ],
+   "target": [
+    0,
+    0.01,
+    0
+   ]
+  },
+  "record": "Wolseong moat, Gyeongju (late 5th to early 7th century): about 130 tablets and more since 2016, some four-sided; one is a letter to a superior, 大烏知郞足下, asking leave to buy paper for a sutra. Neungsan-ri, Buyeo: tablets 7.8-46 cm long, 1.5-3.7 cm wide; Buyeo's 支藥兒食米記 is four-sided and over 44 cm.",
+  "reading": "The tablets at 25 x 3 x 0.6 cm; the bundle of ten and its cord; the four-sided tablet at 26 cm, 2.4 cm square; the letter's text as given in the 2017 readings, set in a modern face.",
+  "invention": "The rice issue written on the bundle's top tablet, on the formula of the Buyeo ration tablet.",
+  "preview": "scripts/blender/previews/props/mokgan-bundle.jpg",
+  "kb": 259
+ },
+ {
+  "id": "balance-and-weights",
+  "title": "A pan balance with the Daho-ri ring weights and a Baekje stone weight (천평과 환권·돌추)",
+  "glb": "/models/props/balance-and-weights.glb",
+  "script": "scripts/blender/balance-and-weights.py",
+  "triangles": 3292,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('balance-and-weights')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id balance-weights, category money, nation hans, mount vessel. Also for a silver dealer's stall in the East Market, a goldsmith and a tax office.",
+  "up": "glTF Y-up. The stand's foot is centred on the origin, the beam runs along X 30 cm up, the four rings and the stone weight lie in front (+Z).",
+  "camera": {
+   "both": [
+    0.45,
+    0.35,
+    0.7
+   ],
+   "target": [
+    0,
+    0.15,
+    0
+   ]
+  },
+  "record": "Daho-ri tomb 1 (Changwon, 1st century BC): four bronze rings read as Han balance weights of 5.25, 10.25, 11.55 and 22.73 g, with brushes, a scraping knife and wuzhu coins. Baekje stone weights from Gwanbuk-ri, Buyeo, 51 to 680 g. Ring weights go with the Han pan balance (天平).",
+  "reading": "The balance itself (no beam or pan of the period is dug in Korea; it follows Han balances): a 27 cm lacquered beam, 9 cm bronze pans on three cords; the rings' sizes from their weights; the stone weight's shape and size. No steelyard is recorded for the period, so none is shown.",
+  "invention": "The stand.",
+  "preview": "scripts/blender/previews/props/balance-and-weights.jpg",
+  "kb": 114
+ },
+ {
+  "id": "muryeong-land-tablet",
+  "title": "King Muryeong's land deed with the iron coins that paid for the grave (무령왕릉 매지권과 오수전)",
+  "glb": "/models/props/muryeong-land-tablet.glb",
+  "script": "scripts/blender/muryeong-land-tablet.py",
+  "triangles": 14815,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('muryeong-land-tablet')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id muryeong-land-tablet, unique, category money, nation baekje, mount vessel; the wiki's wuzhu entry points here. Also for Muryeong's tomb passage on the stage.",
+  "up": "glTF Y-up. The stone lies flat, the deed's columns running front to back and right to left, the fused string of coins across its middle. Origin on the floor under its centre; the stone 4.8 cm thick.",
+  "camera": {
+   "both": [
+    0.35,
+    0.4,
+    0.5
+   ],
+   "target": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  "record": "Tomb of King Muryeong, Gongju (dug 1971): two stone tablets, 41.5 x 35.2 x 5 cm, in the passage, and on them about ninety iron coins (Liang's iron wuzhu, about 2.4 cm) rusted into one string. The queen's stone carries the deed: ten thousand coins, dated 乙巳 (525), buying the ground from the earth gods for the king's grave.",
+  "reading": "The deed's columns after the published transcription (王/主 and 上/土 are disputed), set in a modern face; the ruled frame; the coins strung and lying on the deed; their count (90) and how the rust has fused them.",
+  "invention": "None intended.",
+  "preview": "scripts/blender/previews/props/muryeong-land-tablet.jpg",
+  "kb": 266
+ },
+ {
+  "id": "grain-measures",
+  "title": "Grain money: a straw sack of millet with its cargo tag, and the seok and du measures (곡식과 섬·말)",
+  "glb": "/models/props/grain-measures.glb",
+  "script": "scripts/blender/grain-measures.py",
+  "triangles": 4093,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('grain-measures')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id grain-measures, category money, nation samhan, mount floor. Also for granaries (the bugyeong), a fort's tax yard and the spring-loan office.",
+  "up": "glTF Y-up. The sack stands at the back left, the seok box front right with the strickle across it, the du box beside it. Origin on the floor at the middle; the sack 70 cm high.",
+  "camera": {
+   "both": [
+    0.9,
+    0.9,
+    1.4
+   ],
+   "target": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  "record": "Book of Sui 81 (Goguryeo): five seok of grain a household a year; Goguryeo's spring loans of 194. Haman Seongsan tags (6th century) went with sacks of grain, many ending 稗石. Han and Tang count 10 dou to the shi. A Baekje square wooden box from Ssangbuk-ri, Buyeo, about 29.5 cm a side, served as ruler and measure.",
+  "reading": "The seok box as a square measure of ten du (about 20 litres, Han scale), the du box a tenth; their plank build; the sack as a straw bag (섬) of about one seok; the heaped grain.",
+  "invention": "The words on the tag (after the tags' formula of place, village, man, grain and measure).",
+  "preview": "scripts/blender/previews/props/grain-measures.jpg",
+  "kb": 297
+ },
+ {
+  "id": "ramie-bolt",
+  "title": "A bolt of ramie, folded and tied (모시 한 필 紵布)",
+  "glb": "/models/props/ramie-bolt.glb",
+  "script": "scripts/blender/cloth-bolt.py --kind ramie",
+  "triangles": 14512,
+  "code": {
+   "import": "$lib/stage/build/relicProps: prop",
+   "call": "prop('ramie-bolt')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), EXHIBITS id ramie-bolt, category money, nation samhan, mount vessel. Also for tribute and gifts between courts, a southern market and a summer wardrobe chest.",
+  "up": "glTF Y-up. The pack lies flat, its folds along X, fold-ends at -X and +X, two ties across. Origin on the floor under its centre; about 4.5 cm high.",
+  "camera": {
+   "both": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "target": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "record": "Records of the Three Kingdoms 30: the Han grow hemp and weave fine cloth. Cloth by the bolt is tax and gift (Book of Sui 81, Book of Zhou). Tang law measures cloth by the 匹 and 端.",
+  "reading": "The bolt's width and folds as for the hemp; ramie finer, paler, with a dull sheen, undyed.",
+  "invention": "The ties; the number of folds.",
+  "preview": "scripts/blender/previews/props/ramie-bolt.jpg",
+  "kb": 230
  }
 ]

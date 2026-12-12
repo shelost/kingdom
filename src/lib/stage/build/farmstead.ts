@@ -67,8 +67,14 @@ export function buildFarmstead(_opts: BuildOptions): SiteBuild {
 	placeGlb(root, '/models/stages/goguryeo-well.glb', -3, Y, 5);
 	placeGlb(root, '/models/stages/goguryeo-bugyeong.glb', 7.5, Y, -8.5);
 	placeGlb(root, '/models/vehicles/ox-cart.glb', 8, Y, -3.5, { yaw: 0.15 });
-	for (const z of [-0.3, 1.5, 3.3]) placeGlb(root, '/models/sites/goguryeo-ox.glb', 12.7, Y, z, { yaw: Math.PI / 2 });
-	for (const z of [7.6, 9.4]) placeGlb(root, '/models/sites/post-horse.glb', 12.8, Y, z, { yaw: Math.PI / 2 });
+	// the house prop builder's pieces (static/models/props, true size): jars by the kitchen, querns by the
+	// mill, a woman's loom before the house, the iron tools racked in the carriage shed
+	placeGlb(root, '/models/props/storage-jars.glb', -7.6, Y, -4.2, { yaw: Math.PI / 2 });
+	placeGlb(root, '/models/props/querns.glb', -7.2, Y, 8.6, { yaw: 0.3 });
+	placeGlb(root, '/models/props/loom.glb', 4.6, Y, -2.6, { yaw: -0.2 });
+	placeGlb(root, '/models/props/farm-tools.glb', 15.4, Y, -5.4, { yaw: -Math.PI / 2 });
+	for (const z of [0, 1.8, 3.6]) placeGlb(root, '/models/sites/goguryeo-ox.glb', 12.7, Y, z, { yaw: Math.PI / 2 });
+	for (const z of [8.1, 9.9]) placeGlb(root, '/models/sites/post-horse.glb', 12.8, Y, z, { yaw: Math.PI / 2 });
 
 	labels.push({
 		id: 'kitchen',
@@ -82,10 +88,12 @@ export function buildFarmstead(_opts: BuildOptions): SiteBuild {
 	});
 	labels.push({ id: 'meat', en: 'The meat store', ko: '고깃간', at: [-11, Y + 4.4, 0], status: 'recorded', size: 5, note: 'In the mural the carcasses of a roe deer, a pig and a dog hang from hooks on a beam' });
 	labels.push({ id: 'cart', en: 'The carriage shed and the ox-cart', ko: '차고', at: [12, Y + 5, -6], status: 'recorded', size: 7, note: 'The mural’s shed holds ox-carts; here one stands yoked in the yard and the other bay is empty' });
-	labels.push({ id: 'byre', en: 'The byre', ko: '외양간', at: [13, Y + 4.4, 1.5], status: 'recorded', size: 6, note: 'Three cattle at a trough in the mural, black, yellow and brindled, with red horns and nose rings; here all three are the yellow native ox' });
-	labels.push({ id: 'stable', en: 'The stable', ko: '마구간', at: [13, Y + 4.4, 8.5], status: 'recorded', size: 5, note: 'Horses of several coats at their trough, their manes finely drawn (mural); how many is not clear' });
+	labels.push({ id: 'byre', en: 'The byre', ko: '외양간', at: [13, Y + 4.4, 1.2], status: 'recorded', size: 6, note: 'Three cattle at a trough in the mural, black, yellow and brindled, with red horns and nose rings; here all three are the yellow native ox' });
+	labels.push({ id: 'stable', en: 'The stable', ko: '마구간', at: [13, Y + 4.4, 9], status: 'recorded', size: 5, note: 'Horses of several coats at their trough, their manes finely drawn (mural); how many is not clear' });
 	labels.push({ id: 'mill', en: 'The mill', ko: '방앗간', at: [-10.5, Y + 4.2, 7.5], status: 'recorded', size: 5, note: 'A woman treads the pestle while another winnows. Read here as the treadle pestle (디딜방아), as most do; some see a hand pestle' });
 	labels.push({ id: 'well', en: 'The well', ko: '우물', at: [-3, Y + 4.5, 5], status: 'recorded', size: 5, note: 'A square curb of crossed timbers and a sweep with a counterweight, water jars of many shapes and troughs round it (mural)' });
+	labels.push({ id: 'loom', en: 'The loom', ko: '베틀', at: [4.6, Y + 2.2, -2.6], status: 'placed', size: 4, note: 'A backstrap loom with its spindle and whorls, from the house prop builder. Cloth was tax and money: Book of Sui 81 has a Goguryeo household paying five bolts a year' });
+	labels.push({ id: 'querns', en: 'Querns', ko: '갈돌과 맷돌', at: [-7.2, Y + 1.8, 8.6], status: 'placed', size: 4, note: 'A saddle quern and a rotary quern; the rotary quern this early is a reading' });
 	labels.push({ id: 'bugyeong', en: 'The bugyeong', ko: '부경', at: [7.5, Y + 6, -8.5], status: 'recorded', size: 5, note: 'Records of the Three Kingdoms 30: Goguryeo had no great granaries; “each house has its own small store, called bugyeong (桴京)”. Its form here, raised on posts, is a reading' });
 	labels.push({ id: 'house', en: 'The house', ko: '살림집', at: [0, Y + 7, -7], status: 'placed', size: 8, note: 'Thatched, its walls of clay on posts, the L-shaped flue of the ondol (쪽구들) along two walls from the hearth; the noble of Anak no. 3 had tile, a farm thatch' });
 
@@ -123,6 +131,8 @@ export function buildFarmstead(_opts: BuildOptions): SiteBuild {
 	folk.knot(['man'], 9.4, -0.2, 0.1, 1, { face: [8, -1] });
 	folk.knot(['woman', 'man'], -2, 6.4, 1.2, 2, { face: [-3, 5] });
 	folk.knot(['noble', 'lady'], 0, -3.6, 1.2, 2, { face: [0, 4] });
+	folk.knot(['woman'], 3.6, -2.2, 0.1, 1, { face: [4.6, -2.6] });
+	folk.knot(['woman'], -7.2, 9.5, 0.1, 1, { face: [-7.2, 8.6] });
 	folk.walk(['man', 'woman', 'man'], LANE, 5, { lane: 0.6, speed: 0.45 });
 
 	const views: View[] = [

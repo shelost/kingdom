@@ -43,6 +43,9 @@ export type StageSiteId =
 	| 'kiln'
 	| 'yeok'
 	| 'farmstead'
+	| 'harbour'
+	| 'sodo'
+	| 'tamla'
 	| 'gongbang'
 	| 'hwarang';
 
@@ -56,6 +59,10 @@ export type StageSite = {
 	flag: SiteFlagId;
 	/** Sidebar group: grounds by where they stand, or a hall of exhibits, or one figure's studio. */
 	group: 'goguryeo' | 'kingdoms' | 'abroad' | 'realms' | 'halls' | 'cast';
+	/** Which of the stage's three categories it is browsed under, where `group` does not say: see `categoryOf`. */
+	category?: StageCategory;
+	/** A Culture scene's subject, which groups it in the panel. */
+	topic?: CultureTopic;
 	/** A studio for one figure: no townsfolk, boats or lamps to switch, and its own light. */
 	studio?: boolean;
 	/** A myth place with no hour: the time-of-day slider is off and the scene keeps the realm's own light. */
@@ -130,6 +137,29 @@ export const SITE_GROUPS: { id: StageSite['group']; en: string; ko: string }[] =
 	{ id: 'halls', en: 'Halls', ko: '전시관' },
 	{ id: 'cast', en: 'Characters', ko: '인물' }
 ];
+
+/** The stage's three categories (CANON, Heewon 2026-12-12): places to stand in, things in halls, and how people lived. */
+export type StageCategory = 'places' | 'things' | 'culture';
+export const STAGE_CATEGORIES: { id: StageCategory; en: string; ko: string; icon: string }[] = [
+	{ id: 'places', en: 'Places', ko: '장소', icon: 'castle' },
+	{ id: 'things', en: 'Things', ko: '물건', icon: 'museum' },
+	{ id: 'culture', en: 'Culture', ko: '문화', icon: 'diversity_3' }
+];
+
+/** What a Culture scene is about, in the order the panel lists them. A topic not named here still shows, under Other. */
+export type CultureTopic = 'food' | 'faith' | 'work' | 'trade' | 'travel' | 'tamla' | 'stores';
+export const CULTURE_TOPICS: { id: CultureTopic; en: string; ko: string }[] = [
+	{ id: 'food', en: 'Food and the kitchen', ko: '음식·부엌' },
+	{ id: 'faith', en: 'Rites and sacred places', ko: '제사·신성한 곳' },
+	{ id: 'work', en: 'Crafts and work', ko: '공방·일' },
+	{ id: 'trade', en: 'Markets, money and the port', ko: '시장·돈·항구' },
+	{ id: 'stores', en: 'Granaries and stores', ko: '창고·곡식' },
+	{ id: 'travel', en: 'Roads and the post', ko: '길·역참' },
+	{ id: 'tamla', en: 'Tamla’s own ways', ko: '탐라의 풍속' }
+];
+
+/** The category a site is browsed under: its own, else the halls and studios are Things and every other ground a Place. */
+export const categoryOf = (s: StageSite): StageCategory => s.category ?? (s.group === 'halls' || s.group === 'cast' ? 'things' : 'places');
 
 /** The stage's two shelves: grounds you can stand on, and halls of things to look at. */
 export const SITE_SHELVES: { id: 'places' | 'halls'; en: string; ko: string; icon: string; groups: StageSite['group'][] }[] = [
@@ -207,6 +237,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'baekje',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		basis: { kind: 'mixed', note: 'The plan is the Wanggung-ri palace at Iksan as excavated: its wall, terraces, great hall, pagoda, rear garden and the workshops by the west wall. That those workshops are six Royal Guilds, and every building in their yards, are ours.' },
 		en: 'The Royal Guilds',
 		ko: '궁중공방',
@@ -292,6 +324,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'goguryeo',
 		group: 'goguryeo',
+		category: 'culture',
+		topic: 'faith',
 		light: 'golden',
 		basis: { kind: 'mixed', note: 'The two caves are measured (Ji’an County survey, 1983) and the rite is in the record; the heights, the path, the riverside seat and how the rite is set out are ours.' },
 		en: 'Gukdong Daehyeol',
@@ -313,6 +347,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'silla',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		light: 'golden',
 		basis: { kind: 'mixed', note: 'The furnaces, the melting furnace, the smithies, the ingots and the layout of works, settlement and tombs follow the digs at Hwangseong-dong and Miryang Sachon; the sheds, the bellows, the charcoal kiln and the yard’s plan are ours.' },
 		en: 'A Silla iron works',
@@ -334,6 +370,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'gaya',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'work',
 		light: 'day',
 		basis: { kind: 'mixed', note: 'The kilns’ length, width, height and slope, the ash dump and the wares follow the digs at Changnyeong Yeocho-ri and Haman Myosa-ri; the shelters, the workshop’s size, the racks, the woodpiles and the yard’s plan are ours.' },
 		en: 'A Gaya kiln yard',
@@ -355,6 +393,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'silla',
 		group: 'kingdoms',
+		category: 'culture',
+		topic: 'travel',
 		light: 'day',
 		basis: { kind: 'fictional', note: 'The founding of the post stations in 487 is record; no Silla station has been dug, so the compound, its buildings and its horses are ours, after the period’s building and the later road at Bongmu-dong.' },
 		en: 'A Silla post station',
@@ -376,6 +416,8 @@ export const STAGE_SITES: StageSite[] = [
 		ready: true,
 		flag: 'goguryeo',
 		group: 'goguryeo',
+		category: 'culture',
+		topic: 'food',
 		light: 'day',
 		basis: { kind: 'mixed', note: 'What the yard holds (kitchen, meat store, carriage shed, well, mill, byre, stable) is painted in Anak Tomb no. 3, and the bugyeong is in the Records of the Three Kingdoms; every size, the plan and the thatch are ours.' },
 		en: 'A Goguryeo farmstead',
@@ -391,6 +433,75 @@ export const STAGE_SITES: StageSite[] = [
 			'Invention: every size (the murals draw at the scale of rank, not of life), the plan of the yard, the wattle fence, the hooks, the counts of jars, the fields and the people at work.'
 		],
 		eras: [{ year: 357, en: '357 · the year of the Anak tomb', ko: '357 · 안악3호분의 해' }]
+	},
+	{
+		id: 'harbour',
+		ready: true,
+		flag: 'gaya',
+		group: 'kingdoms',
+		category: 'culture',
+		topic: 'trade',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'The landing stage on plank footings, the revetment, the raised buildings in rows, the shell midden, the rampart and the ironworking are dug at Bonghwang-dong; every size, the plan and the tide are ours, and the Gaya ship is the Silla hull standing in.' },
+		en: 'The harbour of Golden Gaya',
+		ko: '금관가야의 항구',
+		place: 'Bonghwang-dong, Gimhae, on the old shore of Gimhae Bay',
+		years: 'The 5th century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30 (Byeonjin): “the country produces iron; Han, Ye and Wa all come to take it; in all their markets they buy with iron, as China uses coin, and they supply it to the two commanderies.”',
+			'Measured (Bonghwang-dong, some seventy seasons of digging): docking works, revetment stones along the old shore, raised buildings in rows, a rampart about 1.5 km round, ironworking, and the Hoehyeon-ri shell midden, 130 by 30 m and 6–7 m high. The landing stage dug in 2002 set its posts on wooden planks as footings.',
+			'Measured and read: a hull plank of camphor and a fitting of Japanese cedar, read as from a ship built in Japan (Lee and Kim 2015). Gaya stoneware is found across Japan, and Wa pottery at Bonghwang-dong.',
+			'Reading: the bay came up to the foot of the hill; flat-bottomed hulls took the ground on the mud at low water and floated off on the flood.',
+			'Invention: the stage’s 36 m and its posts every 2 m, the bank’s height, the five stores and their size, the cargo’s arrangement, the weighing mat, the ships’ places, the tide. The modern reconstruction on the site is not followed.'
+		],
+		eras: [{ year: 450, en: '450 · Golden Gaya trading with Wa', ko: '450 · 왜와 교역하는 금관가야' }]
+	},
+	{
+		id: 'sodo',
+		ready: true,
+		flag: 'baekje',
+		group: 'kingdoms',
+		category: 'culture',
+		topic: 'faith',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'The great tree with bells and a drum, the refuge, the Heaven Lord and the mound houses are in the Records of the Three Kingdoms; the rings of ditches follow Iksan Yeongdeung-dong as Lee Jong-cheol reads it; the bronzes and the instrument are dug; the sizes and the plan are ours.' },
+		en: 'A Mahan sodo',
+		ko: '마한의 소도',
+		place: 'The plain near Iksan, after the Yeongdeung-dong rings',
+		years: 'The 3rd century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30 (Han): “Each country has a separate town, called a sodo. They set up a great tree, hang bells and a drum on it, and serve the spirits. All who flee into it are not returned.” In each capital one person, the Heaven Lord (天君), presides over the offerings to the god of Heaven.',
+			'Record, the same chapter: they live in thatched earth houses “shaped like grave mounds, with the door at the top”, and value beads, not gold or silver.',
+			'Measured: an eight-bell rattle 14.3 cm across and a pole-top bell 14.9 cm (Yesan Deoksan); a rattle 12.3 cm and a fine-line mirror 14.6 cm (Hwasun Daegok-ri); a ten-string instrument 77.2 × 28.2 cm, a willow drum, bells, lacquered vessels and wooden birds in the Gwangju Sinchang-dong wetland (1st c. BCE).',
+			'Reading: the rings of ditches round a pit where a great tree stood at Iksan Yeongdeung-dong (2nd–3rd c.) and the ringed post at Hongseong Seoktaek-ri are sodo (Lee Jong-cheol 2023); the forked pole with birds follows the Daejeon bronze.',
+			'Invention: the ring’s size, the pole’s 9 m, the crossbar and the bells’ hanging, the bird poles, the mat, the village. Left out as later or unsourced: a stone cairn, a straw rope round the tree, Joseon duck poles, a shrine.'
+		],
+		eras: [{ year: 250, en: '250 · the Mahan countries', ko: '250 · 마한 소국' }]
+	},
+	{
+		id: 'tamla',
+		ready: true,
+		flag: 'tamla',
+		group: 'kingdoms',
+		category: 'culture',
+		topic: 'tamla',
+		light: 'day',
+		basis: { kind: 'mixed', note: 'Round pit houses, raised stores and graves apart are dug at Samyang-dong and Yongdam-dong; the cattle, pigs, leather and boats are in the Records of the Three Kingdoms; every size and the plan are ours, and the later Jeju of stone walls, rafts and divers is left out.' },
+		en: 'A Tamla shore village',
+		ko: '탐라의 바닷가 마을',
+		place: 'Samyang-dong, on Jeju’s north shore east of Jeju City',
+		years: 'The 2nd–3rd century',
+		refs: [],
+		facts: [
+			'Record, Records of the Three Kingdoms 30, on Juho (州胡), the island off Mahan: small people who shave their heads, dress in leather, a top and nothing below, raise cattle and pigs, and come and go by boat to trade in the Han markets.',
+			'Measured: Samyang-dong, 236 round pit houses (10th c. BCE–2nd c. CE) over 18,363 m², raised stores, glass beads and a glass ring, charred grain, graves apart; Yongdam-dong, 52 more houses, raised stores, graves with iron long swords; Sanjihang, Han wuzhu and eleven Wang Mang coins.',
+			'Record, later: the Book of Sui (many deer; a dependency of Baekje) and the New Book of Tang (pigskin, hide houses in summer, caves in winter, iron-toothed rakes, no ox plough) describe the Tamla of the 600s.',
+			'Later, left out: the stone-walled house with roped thatch, the batdam field walls (about 1234), the teu raft (1530), the divers (1629), the Mongol horse ranches (1276), the stone grandfathers, the orange groves.',
+			'Invention: the houses’ size, the yards, the stores, the boat’s form (a dugout with added side planks), the nets, the pens and the counts.'
+		],
+		eras: [{ year: 220, en: '220 · Juho trading with the Han', ko: '220 · 한과 교역하는 주호' }]
 	},
 	{
 		id: 'ansi',

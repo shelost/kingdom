@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { placeGlb } from '$lib/stage/glbSwap';
+import { placeGlb, swapGlb } from '$lib/stage/glbSwap';
 import { distanceToPath, nearestOnPath, resample, chaikin, rng, type P2 } from '../stage/build/geo';
 import { eraActive, type EraRange } from '../stage/build/types';
 import { palaceGrounds, waterAt } from '../stage/build/moonGround';
@@ -689,6 +689,14 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 			},
 			`gate-${gt.id}`
 		);
+		// the gatehouse is Blender's (scripts/blender/wolseong-gate.py, the west model serves the river gate too);
+		// the code hall keeps its solids, doors and place on the map, and shows until the glb arrives
+		swapGlb(h.group, `/models/scenes/wolseong-gate-${east ? 'east' : 'west'}.glb`, {
+			done: (m) => {
+				m.position.set(gt.at[0], y, gt.at[1]);
+				m.rotation.y = gt.yaw;
+			}
+		});
 		const ox = Math.sin(gt.yaw);
 		const oz = Math.cos(gt.yaw);
 		for (const s of [-1, 1]) {

@@ -72,18 +72,18 @@ What makes Rowling's world live is that every need of daily life has its own loc
 | Object | Source | Builder |
 |---|---|---|
 | Goguryeo kitchen, after the murals: a cook at the stove, a steamer on it | M: Anak tomb 3, east chamber | scenes |
-| Clay stove with chimney (부뚜막) and its portable iron and clay models | R: Goguryeo tomb models, to verify which tomb | props |
-| Siru steamer (시루), the perforated earthen pot: the period's rice-cake maker | R: everywhere | props |
-| Cauldron (솥), iron and bronze | R | props |
-| Storage jars (항아리) and jang crocks | R (jang is built) | props |
-| Treadmill pestle (디딜방아) and stone mortar | M: Anak 3 and others, to verify; R: mortars dug | props |
-| Quern and saddle quern (갈돌) | R | props |
-| Well with a sweep or a pulley | M: Anak 3, to verify | props |
+| Clay stove with chimney (부뚜막) and its portable iron and clay models | R: the iron stove from Unsan Yongho-dong tomb 1 and the clay stove models from the Ji'an tombs (Goguryeo). Built: `goguryeo-stove` | props |
+| Siru steamer (시루), the perforated earthen pot: the period's rice-cake maker | R: everywhere. Built: `siru` | props |
+| Cauldron (솥), iron and bronze | R. Built: `iron-cauldron` | props |
+| Storage jars (항아리) and jang crocks | R (jang is built). Built: `storage-jars` | props |
+| Treadmill pestle (디딜방아) and stone mortar | M: Anak 3, east side chamber, the mill-house (confirmed); R: mortars dug. Built: `treadmill-pestle` | props |
+| Quern and saddle quern (갈돌) | R for the saddle quern; the rotary quern's arrival is still to date. Built: `querns` | props |
+| Well with a sweep or a pulley | M: Anak 3 (the well with its sweep is in the mural; which chamber not confirmed). Built: `goguryeo-well` | props |
 | Meat larder with hooks (육고) | M: Anak 3 | scenes |
-| Lamp: a clay dish, and Wolji's gilt-bronze wick scissors | R: Wolji | props, relics |
+| Lamp: a clay dish, and Wolji's gilt-bronze wick scissors | R: Wolji. Built: `clay-lamp`, `wick-scissors` | props, relics |
 | Brazier and charcoal | D | props |
-| Lacquered tables and trays, low dining tables; Goguryeo murals show diners on platform beds at small tables | M: Muyongchong, Gakjeochong | props |
-| Bronze mirror with its stand | R | props |
+| Lacquered tables and trays, low dining tables; Goguryeo murals show diners on platform beds at small tables | M: Muyongchong, Gakjeochong. Built: `lacquer-table` | props |
+| Bronze mirror with its stand | R: King Muryeong's beast-band mirror. Built: `bronze-mirror` | props |
 | Combs, hairpins, tweezers, an ear-spoon | R: Silla tombs | props |
 | Bed platforms and screens; Goguryeo curtains hung from hooks | M | halls |
 | Ondol flue house (built, culture entry) | R | stages |
@@ -91,24 +91,24 @@ What makes Rowling's world live is that every need of daily life has its own loc
 ## 4. Food and drink ★★
 
 - Rice, millet, beans, barley and buckwheat in baskets and jars. R, by region.
-- *Maekjeok*, skewered marinated meat. R: the *Soushen ji* names 貊炙 as a dish of the northern barbarians, and it is read as Goguryeo's. The grill and the skewers. D.
+- *Maekjeok*. R: the *Shiming* (about 200) describes 貊炙 as a whole beast roasted, each cutting his own; the *Soushen ji* lists it among the foreign foods the Jin court took up. That the Maek are Goguryeo's people and the meat was marinated is a reading. The grill and the skewers. D. Wiki: `maekjeok`.
 - Fish drying racks; dried seaweed; salt in baskets. R: Ulbul, King Micheon, sold salt (built as a relic).
 - Rice wine in jars, and wine cups: the horn cups and the stemmed cups of Silla and Gaya. R.
 - Honey and malt sweets. D.
-- Tea is a late arrival. RECORD to verify: it comes in under Queen Seondeok's reign. Keep it rare and courtly.
+- Tea is a late arrival. RECORD (confirmed): the *Samguk Sagi* says under King Heungdeok (828) that tea had been known since Queen Seondeok's time, and that the envoy Daeryeom brought seed from Tang that year, planted on Jirisan. Keep it rare and courtly.
 
 ## 5. Work and craft ★★
 
 | Object | Source | Builder |
 |---|---|---|
-| Iron plough share, U-shaped spade tips, sickles, hoes | R: Gaya, Silla, Goguryeo | props |
+| Iron plough share, U-shaped spade tips, sickles, hoes | R: Gaya, Silla, Goguryeo. Built: `farm-tools` | props |
 | A forge: bloomery furnace, bellows, tongs, anvil | R: furnace sites (Jincheon Seokjang-ri, Baekje); D for the bellows | scenes |
 | A kiln: the climbing kiln for grey stoneware | R: Gaya and Silla kiln sites | scenes |
 | Potter's wheel; stamped stoneware, unfired and fired | R | props |
-| Loom (the backstrap and frame types), spindle whorls, the silk cycle (mulberry, cocoons, reeling) | R: whorls; D for the looms | props |
+| Loom (the backstrap and frame types), spindle whorls, the silk cycle (mulberry, cocoons, reeling) | R: whorls; D for the looms. Built: `loom` (backstrap) | props |
 | Fishing: net sinkers, hooks, the dugout | R | props |
 | Carpenter's tools; the Baekje tile-makers that built Asuka-dera | R: Nihon Shoki 588 | props |
-| Roof tiles: lotus end-tiles of each kingdom (Baekje's soft petals, Goguryeo's sharp, Silla's later), the Baekje landscape tiles of Oe-ri, Buyeo | R | props |
+| Roof tiles: lotus end-tiles of each kingdom (Baekje's soft petals, Goguryeo's sharp, Silla's later), the Baekje landscape tiles of Oe-ri, Buyeo | R. Built: `lotus-end-tiles` (with the Yeongmyosa face tile); Oe-ri still to do | props |
 | Goldsmith's bench: punches, wire, granulation; the Silla crown workshop | D | scenes |
 
 ## 6. Faith and rite ★★
@@ -125,10 +125,10 @@ What makes Rowling's world live is that every need of daily life has its own loc
 
 ## 7. Play, music, feast ★★
 
-- Go board and stones. R: Shōsōin board, tradition linking it to Uija.
-- Silla's 14-sided drinking die (주령구). R: Wolji, its faces writing drinking forfeits. It burned in conservation, and only the copy survives.
+- Go board and stones. R: Shōsōin board, tradition linking it to Uija. Built: `go-board`, shown as the hall's `baduk-board`.
+- Silla's 14-sided drinking die (주령구). R: Wolji, its faces writing drinking forfeits. It burned in conservation, and only the copy survives. Built: `juryeonggu`.
 - Yut sticks and board. D, later attestation, mark it.
-- Pitch-pot (투호). D, to verify for the period.
+- Pitch-pot (투호). R (confirmed): the *Book of Zhou* lists pitch-pot among Baekje's games, and the *Old Book of Tang* says Goguryeo loves go and pitch-pot.
 - Wrestling ring. M: Gakjeochong.
 - The archery butt and the bow yard. M: Deokheung-ri mounted archery.
 - Instruments: the gayageum and geomungo are built. Still to add:

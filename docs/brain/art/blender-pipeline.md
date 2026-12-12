@@ -73,6 +73,14 @@ The first is Gukdong Daehyeol (`/stage?site=suhyeol`). A cave, a crag, an overha
 
 The iron works, the Gaya kiln yard, the Silla post station and the Goguryeo farmstead (`/stage?site=ironworks`, `kiln`, `yeok`, `farmstead`) are each **one yard glb of objects only, no ground** (`scripts/blender/silla-ironworks.py`, `gaya-kiln.py`, `silla-post-station.py`, `goguryeo-farmstead.py`), its origin on the yard's ground. The stage's ground is flat (or, for the kiln, an exact plane at 17°, `plane` in `kiln.ts` = `gz` in the script) inside the yard's box and noise only fades in outside it, so nothing floats. Separate models the yard needs are placed beside it, never copied into it: the Goguryeo house, well and bugyeong, the ox-cart, and `goguryeo-ox.py` (the ox-cart's ox alone: it runs `ox-cart.py` unchanged and keeps only the ox's parts) and `post-horse.glb` (`gaema-horse.py --bare`). Smoke is `smokes()` in `ironworks.ts`: grey balls that rise and swell on a loop. Every yard script's docstring marks RECORD / READING / INVENTION; the post station is almost all invention, because no Silla station has been dug.
 
+## House props: the Daily life row (2026-12-12)
+
+The hearth, the table and the workshop (catalogue sections 3, 4, 5 and 7) are Blender props in `static/models/props/`, manifest `scripts/blender/manifest/props-house.json`, shown in the relic hall's **Daily life** row (`src/lib/stage/build/dailyLife.ts`).
+- **No code version.** Each exhibit is a faint box of the model's true bounds until the glb arrives (`prop(id)`); the hall measures and places the box. When a model is rebaked, update its line in `BOUNDS` from the glb (accessor min and max).
+- **`housekit.py`** is the shared kit for these props (thrown pots, siru, cauldron, clay, bronze, gilt, lacquer, stone) and **forces Cycles onto the CPU**. With many Blender bakes running at once, Metal renders hang in `Session::wait()` at 0% CPU; the CPU is slower but finishes.
+- **What gave trouble.** `edge_mask` and `timber(wear=…)` take a distance in metres: on a thin haft a wear of 0.03 paints the whole thing pale. Keep wear below the part's radius. A baked normal map on small props shows diagonal seams; most props bake colour and AO only. Colour that depends on the normal (a polished face, a patinated back) belongs in two parts, not a normal test in the shader.
+- **Who owns what.** The well with its sweep is the stage builder's (`static/models/stages/goguryeo-well.glb`); the row shows it at 1 : 6.
+
 ## The models bucket (made 2026-12-11)
 
 - R2 bucket `kingforall-models` (Eastern North America), public dev URL `https://pub-3d25971ceb7b4ec7b2567f7c0768e21f.r2.dev`, CORS GET/HEAD from any origin, max age a day.
@@ -80,3 +88,14 @@ The iron works, the Gaya kiln yard, the Silla post station and the Goguryeo farm
 - The same R2 keys as the stills bucket upload here; Heewon makes the token, agents never handle it.
 - Code loads models through `modelUrl()` (`src/lib/stage/modelUrl.ts`). Unset `VITE_MODELS_BASE` = local `static/models`; set it to the public URL only after the upload. The pilot uses it; the other `/models/` paths move over as each one is uploaded.
 - The r2.dev URL is rate-limited; a custom domain is the production step.
+
+## Wiring the baked models into stages and halls (2026-12-12)
+
+Every builder writes a manifest (`scripts/blender/manifest/*.json`) saying which code object its glb stands for. The ways they go in, so the next model needs no guessing:
+
+- **One piece in place of a code group:** `swapGlb(group, path)` (`src/lib/stage/glbSwap.ts`). The code group shows until the file arrives and stays if it never does. Helmets swap inside `helmet()` by the code helmet's name (`HELM_GLB` in `relicHelms.ts`), so the relic hall and the figures that wear them both get the model.
+- **A building set down:** `placeGlb(parent, path, x, y, z, { yaw, era })`. Its group is there at once, so the stage's era layers find it.
+- **A site's whole ground** (Wolseong, Sabi): `groundGlb(root, codeGround, path, { hides, eras })`. The code ground keeps its sampler (the walk's physics and everything placed on it read it) and is hidden when the glb is in. The stage keeps its own water (its material, and `water()` for wading); the glb's water nodes are hidden. The stage finds era layers once, when it is assembled, so `eras` makes a group per range up front and each dated node of the glb moves into it on arrival. Pieces the glb paints or builds in itself (the crest walk, the stone moat's wall, Gungnamji's island) are built into their own `Builder` and hidden with the ground.
+- **A long line or many houses** (Ansi's walls, bastions, thatched houses and storehouses): `glbLine`, `glbHouses` (`src/lib/stage/glbWall.ts`). The code version is cut into square cells and stays as the far version; within a few hundred metres a cell shows the Blender pieces instead, instanced. A site's whole wall at full detail would be millions of triangles, so the near swap is not optional.
+- **A hall's inside:** `HallSpec.setting` (a glb from `hall-setting.py`) lays the kit's bays, posts, frieze, swags, floor and ceiling round whatever floor the sort needs (`src/lib/stage/hallSetting.ts`). Only the attire hall has its kit baked so far.
+- **Something with no code version** (the ox-cart, the Goguryeo well): an exhibit or a `placeGlb`. In a hall, give the group an unseen box of the model's size, because the hall measures the piece when it builds and the glb comes later.
