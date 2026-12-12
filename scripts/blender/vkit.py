@@ -92,6 +92,47 @@ def outward(names):
             bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
 
 
+def orient(names):
+    """Turn every connected piece of these parts outward as a whole: a piece whose faces enclose a negative
+    volume (summed over its faces, from its own centre) is inside out, so all its faces are flipped.
+    recalc_face_normals cannot do this for open tubes, plates with T-junctions or flattened swept profiles;
+    this can, as long as each piece's own faces agree with each other (which the sweeps guarantee)."""
+    for name in names:
+        p = bkit.PARTS.get(name)
+        if p is None:
+            continue
+        bm = p.bm
+        bm.faces.ensure_lookup_table()
+        seen = set()
+        flipped = 0
+        for f0 in bm.faces:
+            if f0.index in seen:
+                continue
+            island, stack = [], [f0]
+            seen.add(f0.index)
+            while stack:
+                f = stack.pop()
+                island.append(f)
+                for e in f.edges:
+                    for g in e.link_faces:
+                        if g.index not in seen:
+                            seen.add(g.index)
+                            stack.append(g)
+            vs = {v for f in island for v in f.verts}
+            c = sum((v.co for v in vs), Vector()) / len(vs)
+            vol = 0.0
+            for f in island:
+                q = [v.co - c for v in f.verts]
+                for i in range(1, len(q) - 1):
+                    vol += q[0].dot(q[i].cross(q[i + 1]))
+            if vol < 0:
+                for f in island:
+                    f.normal_flip()
+                flipped += len(island)
+        bm.normal_update()
+        print(f'[vkit] orient {name}: {flipped} faces turned out')
+
+
 def bevel1(objs, names, width, angle=50):
     """bkit.bevel with one segment instead of two: the edge still catches the light, at half the
     triangles (a ship's timbers are thousands of small boxes)."""
@@ -110,10 +151,11 @@ def bevel1(objs, names, width, angle=50):
         ob.select_set(False)
 
 
-def finish(out, M, sizes, thin=(), solid=(), bevel_segments=1, **kw):
+def finish(out, M, sizes, thin=(), solid=(), shells=(), bevel_segments=1, **kw):
     """bkit.finish, except that --quick goes to the EEVEE preview. `thin` names two-sided sheets to part
     (see part_apart), `solid` names closed trim whose normals to recalculate (see outward)."""
     outward(solid)
+    orient(shells)
     part_apart(thin)
     if bevel_segments == 1:
         bkit.bevel = bevel1

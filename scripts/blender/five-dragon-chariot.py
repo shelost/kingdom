@@ -333,5 +333,5 @@ M = {k: v for k, v in M.items() if k in bkit.PARTS}
 VIEWS = (((4.6, -5.4, 2.4), (0, -0.4, 1.5), 38), ((-1.8, -4.4, 2.2), (0, -0.9, 1.85), 42), ((4.6, 2.6, 1.9), (0, 0, 1.3), 38), ((0.5, -2.4, 1.9), (0, -0.9, 1.9), 40))
 SIZES = {'gold': 0.75, 'gilt': 0.5, 'white': 0.5, 'dragon': 0.5, 'silk': 0.25, 'ribbon': 0.25, 'ivory': 0.125, 'pearl': 0.06, 'iron': 0.06}
 vkit.finish(OUT, M, SIZES, tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.35, ground=0.0,
-            thin=('ribbon',), solid=('gilt',),
+            thin=('ribbon',), solid=('gilt',), shells=('gold', 'gilt', 'dragon', 'ivory', 'iron'),
             pbr=('gold', 'gilt', 'white', 'dragon'), pbr_scale=0.5)
