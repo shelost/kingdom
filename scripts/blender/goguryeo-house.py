@@ -207,4 +207,4 @@ bkit.bump(nt, b, noise(nt, 14, 7, c, 0.7), 0.5, 0.02)
 VIEWS = (((-8.5, -10.5, 4.2), (0.4, 0, 1.7), 35), ((3.2, -6.0, 1.6), (1.4, -1, 1.5), 30), ((10.5, 6.5, 5.5), (0.5, 0, 1.6), 35))
 bkit.finish(OUT, M, {'thatch': 1, 'clay': 1, 'field': 0.5, 'earth': 0.5, 'post': 0.25, 'beamx': 0.25, 'beamy': 0.25, 'frame': 0.5, 'door': 0.25, 'rafter': 0.25,
                      'chimney': 0.5, 'pad': 0.25, 'firewood': 0.25, 'pot': 0.25, 'rope': 0.125, 'mudtop': 0.125, 'mud': 0.03125, 'soffit': 0.0625, 'dark': 0.03125},
-            tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.6, bevels={'frame': 0.008, 'door': 0.006, 'clay': 0.012, 'pad': 0.03}, pbr=True)
+            tex=TEX, preview=PREVIEW, quick=QUICK, views=VIEWS, ao_distance=0.6, ground=-0.03, bevels={'frame': 0.008, 'door': 0.006, 'clay': 0.012, 'pad': 0.03}, pbr=True)
