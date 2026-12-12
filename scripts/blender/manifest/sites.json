@@ -58,5 +58,35 @@
     "reading": "Everything above the platform: no drawing survives. Storeys after the nearest standing relatives, the 7th-century pagodas Baekje-trained builders raised in Japan (Horyu-ji): square storeys narrowing upward, deep tiled roofs on bracket sets, plastered walls between red columns, a door in each face's middle bay, a gilt-bronze finial (dew basin, inverted bowl, upturned flower, nine rings, water flame, jewel) with chains to the corners. Bays narrowing from 7 to 5 to 3; Korean corner lift; red ochre, green and white paint.",
     "invention": "Storey heights and overhangs (set to reach 63 m at the top roof and 80 m at the jewel), the bracket sets' exact shape, the door leaves, the stairs' form.",
     "preview": "scripts/blender/previews/sites/hwangnyongsa-pagoda.jpg"
+  },
+  {
+    "id": "jeongnimsa-pagoda",
+    "title": "The five-storey stone pagoda of Jeongnimsa (정림사지 오층석탑)",
+    "glb": "/models/sites/jeongnimsa-pagoda.glb",
+    "script": "scripts/blender/jeongnimsa-pagoda.py",
+    "triangles": 18560,
+    "kb": 2910,
+    "code": {
+      "import": "$lib/stage/build/kit: stonePagoda",
+      "call": "stonePagoda(b, at(x, y, z + 18), 5, 2.6, 1.6, 'courses')"
+    },
+    "where": "src/lib/stage/build/sabi.ts, jeongnimsa(): const top = stonePagoda(b, at(x, y, z + 18), 5, 2.6, 1.6, 'courses'). Load the glb at (x, y, z + 18) with y = g.height(x, z) + 0.3, rotation 0, scale 1; set top = 8.33 for the label. Also src/lib/stage/build/minis.ts, the Sabi piece 'Jeongnimsa's five-storey stone pagoda' (make: (b) => stonePagoda(b, ID, 5, 2.4, 2.2), scale 2.6): place at the piece's origin, scale 1 times the piece's scale. The other stonePagoda calls (realms.ts, gongbang.ts, moon.ts' Bunhwangsa) are not this pagoda.",
+    "up": "glTF Y-up, metres, real size (8.33 m to the top of the dew basin). The origin is on the ground at the centre; the ground stones sink 0.2 m below it. The faces look along the axes and are alike on all four sides.",
+    "camera": {
+      "both": [
+        7.0,
+        2.6,
+        13.0
+      ],
+      "target": [
+        0,
+        4.3,
+        0
+      ]
+    },
+    "record": "Buyeo, Baekje's last capital Sabi (Encyclopedia of Korean Culture, 부여 정림사지 오층석탑): granite, 8.33 m, 149 stones; eight long ground stones; a low single-tier base of 16 face stones with corner and middle posts under a capstone of 8 pieces; a first storey of 12 stones, corner pillars with entasis and two panels a face; storeys 2-5 of 4, 4, 2 and 1 stones, far lower than the first; under every roof two stepped support courses standing in for timber brackets; thin wide roof stones of several slabs with slightly lifted corners and hip ridges, a separate rest stone under each body above; of the finial only the dew basin remains. Not shown: the Tang inscription of 660 on the first storey (this is the pagoda before the fall).",
+    "reading": "Every width and height not named in the record (set from photographs and scaled to 8.33 m), how the roof slabs are divided, the weathering.",
+    "invention": "None.",
+    "preview": "scripts/blender/previews/sites/jeongnimsa-pagoda.jpg"
   }
 ]

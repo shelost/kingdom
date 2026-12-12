@@ -264,7 +264,7 @@ def granite(M, name, base=(0.46, 0.42, 0.355), rough=0.9, lichen=0.5, grime=(-0.
     if relief > 0:
         # (a baked bump keeps only a fraction of what it shows live: these strengths are set by test bakes)
         pit = noise(nt, 15, 4, c, 0.7)
-        bkit.bump(nt, b, pit, strength=0.9 * relief, distance=0.12)
+        bkit.bump(nt, b, pit, strength=0.6 * relief, distance=0.1)
         swell = noise(nt, 4.0, 3, c, 0.5)
         bkit.bump(nt, b, swell, strength=0.6 * relief, distance=0.3)
         rf = mix_rgb(nt, edge_mask(nt, edge * 1.5), noise(nt, 6, 4, c), (0.0, 0.0, 0.0))
