@@ -15662,6 +15662,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-satek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_satek.jpg?v=1794205155076',
+		crest: '/crests/baekje-clans/satek-crest.png',
 		name: 'Satek',
 		korean: '사택',
 		hanja: '沙宅',
@@ -15674,6 +15675,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-yunbi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yunbi.jpg?v=1794205157115',
+		crest: '/crests/baekje-clans/yunbi-crest.png',
 		name: 'Yunbi',
 		korean: '연비',
 		hanja: '燕比',
@@ -15686,6 +15688,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-jinmo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_jinmo.jpg?v=1794205155086',
+		crest: '/crests/baekje-clans/jinmo-crest.png',
 		name: 'Jinmo',
 		korean: '진모',
 		hanja: '眞牟',
@@ -15698,6 +15701,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-mokli', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_mokli.jpg?v=1794205155192',
+		crest: '/crests/baekje-clans/mokli-crest.png',
 		name: 'Mokli',
 		korean: '목리',
 		hanja: '木刕',
@@ -15710,6 +15714,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-hae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_hae.jpg?v=1794205154988',
+		crest: '/crests/baekje-clans/hae-crest.png',
 		name: 'Hae',
 		korean: '해',
 		hanja: '解',
@@ -15722,6 +15727,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-baek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_baek.jpg?v=1794205153460',
+		crest: '/crests/baekje-clans/baek-crest.png',
 		name: 'Bek',
 		korean: '백',
 		hanja: '苩',
@@ -15734,6 +15740,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-guk', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_guk.jpg?v=1794205153449',
+		crest: '/crests/baekje-clans/guk-crest.png',
 		name: 'Guk',
 		korean: '국',
 		hanja: '國',
@@ -15746,6 +15753,7 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-ahn', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_ahn.jpg?v=1794205153561',
+		crest: '/crests/baekje-clans/ahn-crest.png',
 		name: 'Ahn',
 		korean: '안',
 		hanja: '安',

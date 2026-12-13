@@ -1,0 +1,702 @@
+// Baekje tile motifs as one-colour vectors, and the Eight Great Clans' crests and banners built from them.
+//   static/motifs/baekje/*.svg + *.png (1024)            the motifs, one colour on a transparent ground
+//   static/crests/baekje-clans/<clan>-crest.svg + .png    round, like an end-tile (1000 px PNG, as the other crests)
+//   static/crests/baekje-clans/<clan>-flag.svg + .png     a 3:4 banner (768×1024 PNG)
+//   static/crests/baekje-clans/sheet.svg + .png           everything side by side
+// The motifs are RECORD (each after a named tile); the crests and banners are INVENTION.
+// See docs/brain/world/baekje-clan-crests.md.
+// CLI: node scripts/baekje-clan-crests.mjs
+//
+// Every motif is drawn in a 1000×1000 box in `currentColor`. Incised lines and the gaps that
+// separate one raised part from another are cut with a mask, so a motif stays one colour on
+// any ground. Ids are prefixed per use so motifs can be dropped into one file many times.
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
+
+const STATIC = fileURLToPath(new URL('../static/', import.meta.url));
+const MOTIF_DIR = STATIC + 'motifs/baekje/';
+const CREST_DIR = STATIC + 'crests/baekje-clans/';
+const INK = '#2a2420';
+
+const f = (n) => +n.toFixed(1);
+const rad = (deg) => (deg * Math.PI) / 180;
+const polar = (r, deg, cx = 500, cy = 500) => [f(cx + r * Math.sin(rad(deg))), f(cy - r * Math.cos(rad(deg)))];
+
+/** A leaf-shaped blade from `a` to `b`, `w` wide at its belly, bowed by `bend` (fraction of length). */
+function blade([x1, y1], [x2, y2], w, bend = 0) {
+	const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+	const nx = -dy / L, ny = dx / L;
+	const mx = x1 + dx / 2 + nx * bend * L, my = y1 + dy / 2 + ny * bend * L;
+	const p = (s) => [f(mx + nx * s * w), f(my + ny * s * w)];
+	const [ax, ay] = p(1), [bx, by] = p(-1);
+	return `M${x1} ${y1} Q${ax} ${ay} ${x2} ${y2} Q${bx} ${by} ${x1} ${y1}Z`;
+}
+
+/**
+ * One-colour relief. `parts` are painted in order: each is { d } (a filled path),
+ * { d, gap } (filled, with a gap of `gap` px cut around it so it reads over what is behind),
+ * or { stroke, w } (a stroked line). `cuts` are lines/areas carved out afterwards
+ * ({ d, w } stroked, or { fill } filled); `keep` are painted back in after the cuts.
+ */
+function relief(id, parts, cuts = [], keep = []) {
+	let mask = `<rect x="-200" y="-200" width="1400" height="1400" fill="#fff"/>`;
+	let body = '';
+	for (const p of parts) {
+		if (p.stroke) {
+			const cap = p.cap ?? 'round';
+			if (p.gap) mask += `<path d="${p.stroke}" fill="none" stroke="#000" stroke-width="${p.w + 2 * p.gap}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+			mask += `<path d="${p.stroke}" fill="none" stroke="#fff" stroke-width="${p.w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+			body += `<path d="${p.stroke}" fill="none" stroke="currentColor" stroke-width="${p.w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+		} else {
+			if (p.gap) mask += `<path d="${p.d}" fill="#fff" stroke="#000" stroke-width="${2 * p.gap}" stroke-linejoin="round"/>`;
+			mask += `<path d="${p.d}" fill="#fff" fill-rule="${p.rule ?? 'nonzero'}"/>`;
+			body += `<path d="${p.d}" fill-rule="${p.rule ?? 'nonzero'}"/>`;
+		}
+	}
+	for (const c of cuts) {
+		if (c.fill) mask += `<path d="${c.fill}" fill="#000"/>`;
+		else mask += `<path d="${c.d}" fill="none" stroke="#000" stroke-width="${c.w ?? 8}" stroke-linecap="${c.dash ? 'butt' : 'round'}" stroke-linejoin="round"${c.dash ? ` stroke-dasharray="${c.dash}"` : ''}/>`;
+	}
+	for (const k of keep) {
+		if (k.stroke) mask += `<path d="${k.stroke}" fill="none" stroke="#fff" stroke-width="${k.w}" stroke-linecap="round"/>`;
+		else mask += `<path d="${k.d}" fill="#fff"/>`;
+		body += k.stroke ? `<path d="${k.stroke}" fill="none" stroke="currentColor" stroke-width="${k.w}" stroke-linecap="round"/>` : `<path d="${k.d}"/>`;
+	}
+	return `<mask id="${id}-cut" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1400">${mask}</mask><g mask="url(#${id}-cut)" fill="currentColor">${body}</g>`;
+}
+
+/** A circle as four cubic curves, so every path here is plain absolute points that can be turned, flipped and scaled. */
+function circle(cx, cy, r) {
+	const k = r * 0.5523;
+	return `M${f(cx)} ${f(cy - r)}C${f(cx + k)} ${f(cy - r)} ${f(cx + r)} ${f(cy - k)} ${f(cx + r)} ${f(cy)}C${f(cx + r)} ${f(cy + k)} ${f(cx + k)} ${f(cy + r)} ${f(cx)} ${f(cy + r)}C${f(cx - k)} ${f(cy + r)} ${f(cx - r)} ${f(cy + k)} ${f(cx - r)} ${f(cy)}C${f(cx - r)} ${f(cy - k)} ${f(cx - k)} ${f(cy - r)} ${f(cx)} ${f(cy - r)}Z`;
+}
+
+/** Turn a path's points about (cx, cy): good enough for the absolute M/L/C/Q paths drawn here. */
+function turn(d, deg, cx = 500, cy = 500) {
+	const c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+	return d.replace(/(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => {
+		const X = +x - cx, Y = +y - cy;
+		return `${f(cx + X * c - Y * s)} ${f(cy + X * s + Y * c)}`;
+	});
+}
+const turnAll = (n, d, start = 0) => Array.from({ length: n }, (_, i) => turn(d, start + (360 / n) * i)).join('');
+const flipX = (d) => d.replace(/(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => `${f(1000 - +x)} ${y}`);
+const both = (d) => d + flipX(d);
+
+// ── Lotus end-tiles (연화문 수막새) ───────────────────────────────────────────
+
+/** Sabi palace type, 판단원형돌기식: eight broad petals, a round knob at each tip, wedges between, 1+8 seeds. */
+function lotusSabi(id) {
+	const petal = 'M500 382C462 374 410 302 406 222C402 152 450 100 500 92C550 100 598 152 594 222C590 302 538 374 500 382Z';
+	const wedge = 'M496 378L496 150L482 118L518 118L504 150L504 378Z';
+	const knobs = Array.from({ length: 8 }, (_, i) => polar(372, 45 * i));
+	return relief(
+		id,
+		[
+			{ stroke: circle(500, 500, 470), w: 34 },
+			{ d: turnAll(8, petal) },
+			{ d: turnAll(8, wedge, 22.5) },
+			{ d: circle(500, 500, 112) }
+		],
+		[
+			{ d: circle(500, 500, 92), w: 10 },
+			...knobs.map(([x, y]) => ({ d: circle(x, y, 24), w: 7 })),
+			...[[500, 500], ...Array.from({ length: 8 }, (_, i) => polar(58, 45 * i + 22.5))].map(([x, y]) => ({ fill: circle(x, y, 17) }))
+		],
+		[...[[500, 500], ...Array.from({ length: 8 }, (_, i) => polar(58, 45 * i + 22.5))].map(([x, y]) => ({ d: circle(x, y, 10) }))]
+	);
+}
+
+/** Ungjin type, 판단첨형: eight slimmer petals with sharp, upturned tips, hollowed inside, 1+6 seeds. */
+function lotusUngjin(id) {
+	const petal = 'M500 392C468 382 430 300 432 232C434 168 468 128 500 70C532 128 566 168 568 232C570 300 532 382 500 392Z';
+	const hollow = 'M500 360C478 350 456 296 458 240C460 192 480 164 500 130C520 164 540 192 542 240C544 296 522 350 500 360Z';
+	const line = 'M500 380L500 150';
+	return relief(
+		id,
+		[
+			{ stroke: circle(500, 500, 470), w: 30 },
+			{ d: turnAll(8, petal) },
+			{ d: turnAll(8, 'M497 386L497 170L503 170L503 386Z', 22.5) },
+			...Array.from({ length: 8 }, (_, i) => ({ d: circle(...polar(330, 45 * i + 22.5), 13) })),
+			{ d: circle(500, 500, 98) }
+		],
+		[
+			{ fill: turnAll(8, hollow) },
+			{ d: circle(500, 500, 80), w: 8 },
+			...[[500, 500], ...Array.from({ length: 6 }, (_, i) => polar(48, 60 * i))].map(([x, y]) => ({ fill: circle(x, y, 15) }))
+		],
+		[
+			{ d: turnAll(8, 'M500 120C516 150 528 176 532 210C520 190 508 170 500 160C492 170 480 190 468 210C472 176 484 150 500 120Z') },
+			...[[500, 500], ...Array.from({ length: 6 }, (_, i) => polar(48, 60 * i))].map(([x, y]) => ({ d: circle(x, y, 9) }))
+		]
+	);
+}
+
+/** Sabi temple type, 판단융기식: a raised ridge splits each petal; small triangles between; 1+4+8 seeds. */
+function lotusRidged(id) {
+	const petal = 'M500 380C458 370 414 300 412 226C410 160 452 108 500 80C548 108 590 160 588 226C586 300 542 370 500 380Z';
+	const seeds = [[500, 500], ...Array.from({ length: 4 }, (_, i) => polar(40, 90 * i + 45)), ...Array.from({ length: 8 }, (_, i) => polar(78, 45 * i))];
+	return relief(
+		id,
+		[
+			{ stroke: circle(500, 500, 470), w: 30 },
+			{ d: turnAll(8, petal) },
+			{ d: turnAll(8, 'M500 392L476 352L524 352Z', 22.5) },
+			{ d: circle(500, 500, 118) }
+		],
+		[
+			{ d: turnAll(8, 'M500 368C478 330 470 270 474 210C478 160 490 130 500 108'), w: 9 },
+			{ d: turnAll(8, 'M500 368C522 330 530 270 526 210C522 160 510 130 500 108'), w: 9 },
+			{ d: circle(500, 500, 104), w: 8 },
+			...seeds.map(([x, y]) => ({ fill: circle(x, y, 14) }))
+		],
+		seeds.map(([x, y]) => ({ d: circle(x, y, 8) }))
+	);
+}
+
+/** Hanseong type (풍납토성): the face parted by double lines into four, two jewel-shaped petals in each, a ringed centre. */
+function lotusHanseong(id) {
+	const bud = 'M500 380C470 370 452 320 460 270C466 230 486 196 500 170C514 196 534 230 540 270C548 320 530 370 500 380Z';
+	return relief(
+		id,
+		[
+			{ stroke: circle(500, 500, 470), w: 34 },
+			{ d: turnAll(4, turn(bud, 22.5)) + turnAll(4, turn(bud, -22.5)) },
+			{ d: turnAll(4, 'M486 400L486 40L514 40L514 400Z') },
+			{ d: circle(500, 500, 100) }
+		],
+		[
+			{ d: turnAll(4, 'M500 396L500 40'), w: 8 },
+			{ d: [22.5, -22.5].map((a) => turnAll(4, turn('M500 360C484 340 476 300 482 268C486 240 494 220 500 206', a))).join(''), w: 7 }, // the bud's own line
+			{ d: circle(500, 500, 70), w: 9 },
+			{ fill: circle(500, 500, 30) }
+		],
+		[{ d: circle(500, 500, 18) }]
+	);
+}
+
+/** Oe-ri lotus tile (연화문전): ten plump petals around a broad seed disc, inside a ring of beads. */
+function oeriLotus(id, frame = true) {
+	const petal = 'M500 370C456 362 420 318 420 268C420 214 460 178 500 178C540 178 580 214 580 268C580 318 544 362 500 370Z';
+	const seeds = [[500, 500], ...Array.from({ length: 6 }, (_, i) => polar(60, 60 * i)), ...Array.from({ length: 12 }, (_, i) => polar(104, 30 * i + 15))];
+	return relief(
+		id,
+		[
+			...(frame ? [{ stroke: circle(500, 500, 452), w: 10 }] : []),
+			{ d: turnAll(10, petal) },
+			{ d: circle(500, 500, 150) }
+		],
+		[
+			{ d: turnAll(10, 'M500 336C470 322 462 290 474 262C486 238 512 238 520 258C526 276 512 290 498 284'), w: 9 },
+			{ d: circle(500, 500, 134), w: 8 },
+			...seeds.map(([x, y]) => ({ fill: circle(x, y, 13) }))
+		],
+		[...seeds.map(([x, y]) => ({ d: circle(x, y, 7) })), ...(frame ? [{ d: beadPath(420, 44, 11) }] : [])]
+	);
+}
+function beadPath(R, n, r) {
+	return Array.from({ length: n }, (_, i) => circle(...polar(R, (360 / n) * i), r)).join('');
+}
+
+// ── Oe-ri patterned tiles (부여 외리 문양전, Treasure 343) ─────────────────────
+
+const roundel = (frame) => (frame ? [{ stroke: circle(500, 500, 452), w: 9 }, { stroke: circle(500, 500, 388), w: 6 }] : []);
+const roundelBeads = (frame) => (frame ? [{ d: beadPath(420, 46, 12) }] : []);
+
+/** Cloud-scroll tile (와운문전): a small lotus at the heart, eight whirling clouds around it. */
+function cloudScroll(id, frame = true) {
+	const cloud = 'M500 372C486 318 506 262 556 238C606 214 664 236 674 286C684 334 646 364 612 352C584 342 580 306 606 296';
+	const tail = 'M524 380C540 330 572 300 610 292';
+	const curl = 'M560 232C540 196 548 160 578 150C602 142 618 160 606 176';
+	const lotus = turnAll(8, 'M500 470C488 466 476 446 476 428C476 412 488 402 500 400C512 402 524 412 524 428C524 446 512 466 500 470Z');
+	return relief(
+		id,
+		[
+			...roundel(frame),
+			{ stroke: turnAll(8, cloud), w: 30 },
+			{ stroke: turnAll(8, tail), w: 13 },
+			{ stroke: turnAll(8, curl), w: 12 },
+			{ d: circle(500, 500, 112) },
+			{ d: lotus }
+		],
+		[{ d: circle(500, 500, 104), w: 10 }, { fill: circle(500, 500, 34) }, { d: turnAll(8, 'M500 466L500 412'), w: 4 }],
+		[{ d: circle(500, 500, 20) }, ...roundelBeads(frame)]
+	);
+}
+
+/** Phoenix tile (봉황문전): a phoenix in profile, wing raised, tail plumes curling, in a ring of beads. */
+function phoenix(id, frame = true) {
+	const body = 'M432 586C424 526 486 486 552 496C620 506 660 560 640 620C620 676 548 700 488 680C452 668 436 630 432 586Z';
+	const neck = 'M552 506C514 470 484 420 494 366C502 322 530 296 562 286L588 318C568 330 556 350 556 380C556 414 586 452 614 500Z';
+	const head = 'M538 300C534 262 562 236 594 240C622 244 640 262 646 282L700 300L644 312C632 332 604 342 578 334C556 328 540 316 538 300Z';
+	const crest = 'M548 252C520 200 470 168 420 178C392 184 392 214 414 216';
+	const crest2 = 'M566 244C552 210 524 194 494 198';
+	const wing = [
+		blade([500, 540], [300, 250], 34, 0.06),
+		blade([492, 556], [262, 340], 32, 0.05),
+		blade([488, 574], [246, 432], 30, 0.04),
+		blade([488, 592], [262, 520], 26, 0.03)
+	].join('');
+	const plumes = [
+		'M620 640C700 650 760 600 756 520C752 450 690 430 664 470C644 502 676 530 700 512',
+		'M600 668C690 720 770 700 790 630C804 576 764 548 738 572',
+		'M640 596C736 556 790 450 772 360C758 296 704 284 692 322C684 350 714 362 728 344'
+	];
+	const legs = 'M520 690L506 780M560 690L566 780';
+	const feet = 'M470 790L506 780L530 800M534 792L566 780L598 792';
+	const eye = circle(592, 278, 11);
+	return relief(
+		id,
+		[
+			...roundel(frame),
+			{ d: wing },
+			{ stroke: plumes.join(''), w: 26 },
+			{ d: body, gap: 10 },
+			{ d: neck, gap: 8 },
+			{ d: head },
+			{ stroke: crest, w: 16 },
+			{ stroke: crest2, w: 13 },
+			{ stroke: legs, w: 16 },
+			{ stroke: feet, w: 11 }
+		],
+		[
+			{ fill: eye },
+			{ d: 'M520 560C560 548 600 560 620 590M500 600C550 590 600 600 624 630', w: 7 },
+			{ d: 'M560 400C566 430 590 460 610 486', w: 6 },
+			{ d: 'M300 250L500 540M262 340L492 556M246 432L488 574M262 520L488 592', w: 5 }
+		],
+		[{ d: circle(592, 278, 5) }, ...roundelBeads(frame)]
+	);
+}
+
+/** Coiled-dragon tile (반룡문전): a dragon twisted in an S, head up and turned, inside a ring of beads. */
+function dragon(id, frame = true) {
+	const spine = 'M560 340C490 336 420 372 396 450C372 530 410 620 490 650C570 680 650 640 660 570C668 512 620 480 576 500';
+	const tail = 'M576 500C540 516 530 560 556 588C576 608 604 596 600 574';
+	// upper jaw with the snout turned up, the mouth open, the lower jaw
+	const head = 'M536 330C532 290 562 258 608 252C646 248 686 258 712 246C728 240 744 248 742 262C740 278 722 286 700 290L640 304L726 322C736 334 726 350 704 348L618 356C578 358 540 352 536 330Z';
+	const horn = 'M584 262C560 222 530 200 490 196M560 226C548 206 530 196 508 200';
+	const mane = 'M540 316C496 286 452 292 436 324M540 344C494 346 466 372 468 410M556 362C530 392 530 428 552 452';
+	const beard = 'M596 354C590 396 612 420 640 408';
+	const spikes = [0.08, 0.2, 0.32, 0.44, 0.56].map((t) => {
+		// fins on the outer side of the body's big curve, after the tile's back-flames
+		const a = 200 + t * 230;
+		const [x, y] = polar(148, a, 528, 510);
+		const [x2, y2] = polar(212, a + 8, 528, 510);
+		return blade([x, y], [x2, y2], 22, 0.12);
+	}).join('');
+	const foreleg = 'M432 410C392 376 356 352 318 354';
+	const claws = 'M318 354C300 336 286 336 276 346M318 354C296 356 284 368 284 384M318 354C312 376 316 392 330 400';
+	const hindleg = 'M470 642C430 690 384 714 344 708';
+	const hclaws = 'M344 708C326 690 310 690 300 702M344 708C322 714 314 730 318 744M344 708C344 730 354 744 370 748';
+	const flames = 'M410 386C380 352 384 318 412 306M452 668C436 710 450 742 480 746';
+	const wisps = ['M700 420C730 400 760 418 752 446C746 466 722 464 722 448', 'M268 560C244 540 252 508 280 506C300 506 304 528 288 534', 'M712 690C732 718 716 746 690 742'].join('');
+	const fig = relief(
+		id + '-fig',
+		[
+			{ stroke: wisps, w: 12 },
+			{ d: spikes },
+			{ stroke: foreleg, w: 34 },
+			{ stroke: claws, w: 11 },
+			{ stroke: hindleg, w: 34 },
+			{ stroke: hclaws, w: 11 },
+			{ stroke: flames, w: 13 },
+			{ stroke: spine, w: 64, gap: 9 },
+			{ stroke: tail, w: 32, gap: 8 },
+			{ stroke: mane, w: 16 },
+			{ stroke: beard, w: 11 },
+			{ stroke: horn, w: 15 },
+			{ d: head, gap: 8 }
+		],
+		[
+			{ d: spine, w: 34, dash: '6 22' },
+			{ fill: circle(612, 286, 13) },
+			{ d: 'M560 306C580 296 600 294 620 300', w: 6 }
+		],
+		[{ d: circle(612, 286, 6) }, { d: 'M690 292L700 314L708 290Z' }]
+	);
+	return (frame ? relief(id, roundel(true), [], roundelBeads(true)) : '') + `<g transform="matrix(1.14 0 0 1.14 -84 -60)">${fig}</g>`;
+}
+
+/** The monster of the two 귀형문전: a frontal figure, mane flaring, belt studded, an apron hanging between bent legs. */
+function monsterFigure() {
+	// left half; mirrored for the right
+	const mane = [
+		'M420 174C398 134 356 112 320 120C298 126 300 150 320 150',
+		'M384 198C340 162 288 152 256 174C236 188 246 212 266 206',
+		'M366 242C316 224 262 232 240 264C228 284 246 300 262 290',
+		'M364 294C318 292 274 312 264 346C258 368 278 378 290 364',
+		'M382 340C348 356 324 388 328 420C330 440 352 442 356 426'
+	].join('');
+	const horn = 'M452 170C436 130 440 96 466 72C458 104 466 132 486 162Z';
+	const face = 'M500 158C440 158 380 166 360 206C342 246 346 316 376 352C404 384 456 394 500 394';
+	const shoulders = 'M500 386C430 386 352 404 316 446C292 474 296 520 318 548L500 548Z';
+	const belt = 'M310 548L500 548L500 600L318 600C306 584 304 564 310 548Z';
+	const thigh = 'M330 600C306 630 290 664 300 700C306 726 330 744 356 752L404 752C392 724 392 690 412 660C428 636 450 616 470 600Z';
+	const arm = 'M330 452C280 430 240 400 236 356C234 330 254 312 276 320C292 326 292 346 278 352';
+	const armLeaf = blade([300, 470], [220, 500], 18, 0.1);
+	const claw = 'M340 752L316 784M362 754L352 788M384 754L392 786';
+	return {
+		parts: [
+			{ stroke: both(mane), w: 24 },
+			{ d: both(horn) },
+			{ stroke: both(arm), w: 30 },
+			{ d: both(armLeaf) },
+			{ d: both(shoulders), gap: 8 },
+			{ d: both(face + 'Z'), gap: 9 },
+			{ d: both(belt), gap: 6 },
+			{ d: both(thigh), gap: 6 },
+			{ stroke: both(claw), w: 12 },
+			{ d: 'M472 600L528 600L540 800L460 800Z', gap: 7 }
+		],
+		cuts: [
+			// brows, eyes, nose, the mouth's open dark
+			{ d: both('M390 212C410 188 456 184 484 206'), w: 12 },
+			{ d: both(circle(440, 248, 33)), w: 10 },
+			{ d: both('M468 304C454 294 458 270 480 266C490 264 496 268 500 268'), w: 8 },
+			{ fill: 'M392 318C430 308 466 312 500 314C534 312 570 308 608 318C604 352 570 382 500 384C430 382 396 352 392 318Z' },
+			{ d: both('M330 470C380 460 440 456 500 456'), w: 6 },
+			...Array.from({ length: 6 }, (_, i) => ({ d: circle(340 + i * 64, 574, 12), w: 6 })),
+			{ d: circle(500, 630, 16), w: 7 },
+			{ d: 'M500 650L500 790', w: 6 }
+		],
+		keep: [
+			{ d: both(circle(440, 248, 14)) },
+			// teeth: an upper row, fangs down from the corners and up from the jaw
+			{ d: both('M426 316L442 316L440 336L428 336ZM448 315L464 315L462 336L450 336ZM470 315L486 315L484 336L472 336ZM490 315L500 315L500 336L492 336Z') },
+			{ d: both('M398 318L422 316L412 366Z') },
+			{ d: both('M438 380L458 382L450 348Z') }
+		]
+	};
+}
+
+/** Monster-on-lotus tile (연대귀문전): the figure stands on a spreading lotus, a jewel at its foot. */
+function monsterLotus(id, frame = true) {
+	const m = monsterFigure();
+	const petals = Array.from({ length: 11 }, (_, i) => {
+		const a = -80 + i * 16;
+		const [x, y] = polar(250, a, 500, 930);
+		return blade([500 + (x - 500) * 0.4, 930 + (y - 930) * 0.4], [x, y], 40, 0.14);
+	}).join('');
+	return relief(
+		id,
+		[
+			...(frame ? [{ stroke: 'M60 60H940V940H60Z', w: 10, cap: 'square' }] : []),
+			{ d: petals },
+			...m.parts,
+			{ d: circle(500, 860, 48), gap: 8 }
+		],
+		[...m.cuts, { d: 'M470 840C480 826 496 822 510 826', w: 6 }],
+		m.keep
+	);
+}
+
+/** Monster-on-rocks tile (산수귀문전): the same figure over crags and running water. */
+function monsterRocks(id, frame = true) {
+	const m = monsterFigure();
+	const crags = both('M150 820L170 700L196 640L226 700L240 620L270 600L296 690L300 820ZM250 830L262 760L288 730L312 780L318 830Z');
+	const water = 'M120 850C170 830 220 870 270 850C320 830 370 870 420 850C470 830 530 870 580 850C630 830 680 870 730 850C780 830 830 870 880 850';
+	const water2 = water.replace(/(\d+) (\d+)/g, (_, x, y) => `${x} ${+y + 50}`);
+	return relief(
+		id,
+		[
+			...(frame ? [{ stroke: 'M60 60H940V940H60Z', w: 10, cap: 'square' }] : []),
+			{ d: crags },
+			{ stroke: water + water2, w: 16 },
+			...m.parts
+		],
+		[...m.cuts, { d: both('M196 650L210 760M270 610L262 740'), w: 6 }],
+		m.keep
+	);
+}
+
+/** Landscape tile (산경문전): rows of round-topped peaks in threes, trees on the crowns, crags, ground in steps. */
+function landscape(id, frame = true) {
+	const dome = (x, base, top, w) => `M${x - w} ${base}L${x - w} ${f(top + w * 0.9)}C${x - w} ${f(top - w * 0.3)} ${x + w} ${f(top - w * 0.3)} ${x + w} ${f(top + w * 0.9)}L${x + w} ${base}Z`;
+	const pine = (x, y, s = 1) => `M${x} ${y}L${x} ${f(y - 34 * s)}M${f(x - 14 * s)} ${f(y - 10 * s)}L${x} ${f(y - 24 * s)}L${f(x + 14 * s)} ${f(y - 10 * s)}M${f(x - 10 * s)} ${f(y - 22 * s)}L${x} ${f(y - 34 * s)}L${f(x + 10 * s)} ${f(y - 22 * s)}`;
+	const crag = (x, base, h, w) => `M${x - w} ${base}L${x - w} ${base - h + w}L${x} ${base - h}L${x + w} ${base - h + w}L${x + w} ${base}Z`;
+	const back = [dome(320, 560, 300, 66), dome(500, 560, 230, 74), dome(680, 560, 300, 66)];
+	const mid = [dome(410, 700, 420, 62), dome(590, 700, 420, 62), dome(230, 700, 470, 56), dome(770, 700, 470, 56)];
+	const front = [crag(150, 790, 300, 34), crag(850, 790, 300, 34), crag(320, 790, 150, 30), crag(500, 790, 200, 34), crag(680, 790, 150, 30), crag(410, 790, 110, 26), crag(590, 790, 110, 26)];
+	const pines = [
+		pine(320, 250), pine(290, 262, 0.8), pine(350, 262, 0.8),
+		pine(500, 172), pine(468, 186, 0.8), pine(532, 186, 0.8),
+		pine(680, 250), pine(650, 262, 0.8), pine(710, 262, 0.8),
+		pine(410, 372, 0.8), pine(590, 372, 0.8), pine(230, 426, 0.7), pine(770, 426, 0.7)
+	].join('');
+	const ground = 'M90 800H910V830H860V850H640V830H360V850H140V830H90Z';
+	const ground2 = 'M110 862H890V890H110Z';
+	const clouds = 'M190 140C210 110 250 112 252 140C254 158 234 162 228 150M748 140C768 110 808 112 810 140C812 158 792 162 786 150';
+	return relief(
+		id,
+		[
+			...(frame ? [{ stroke: 'M60 60H940V940H60Z', w: 10, cap: 'square' }] : []),
+			{ stroke: clouds, w: 12 },
+			{ stroke: pines, w: 7 },
+			...back.map((d) => ({ d })),
+			...mid.map((d) => ({ d, gap: 9 })),
+			...front.map((d) => ({ d, gap: 8 })),
+			{ d: ground, gap: 8 },
+			{ d: ground2 }
+		],
+		[
+			...back.concat(mid).map((d) => {
+				const m = d.match(/M(\d+) (\d+)L\d+ ([\d.]+)/);
+				const x = +m[1], base = +m[2];
+				return { d: `M${x + 22} ${base - 10}L${x + 22} ${f(+m[3] + 20)}`, w: 6 };
+			}),
+			{ d: 'M120 815H880', w: 5 }
+		]
+	);
+}
+
+/** Ghost face (귀면): the Oe-ri monster's head, set on a ridge-end tile with the notch for the ridge. */
+function ghostFace(id, frame = true) {
+	const m = monsterFigure();
+	const headParts = m.parts.slice(0, 2).concat(m.parts.slice(5, 6));
+	const tile = 'M130 940L130 360C130 160 300 60 500 60C700 60 870 160 870 360L870 940L620 940C620 860 570 810 500 810C430 810 380 860 380 940Z';
+	const inner = 'M170 900L170 370C170 190 320 100 500 100C680 100 830 190 830 370L830 900L656 900C646 820 584 770 500 770C416 770 354 820 344 900Z';
+	return relief(
+		id,
+		[
+			...(frame ? [{ d: tile + inner, rule: 'evenodd' }] : []),
+			...headParts.map((p) => ({ ...p, d: scaleD(p.d, 1.45, 500, 260, 500, 430) }))
+		],
+		m.cuts.slice(0, 4).map((c) => (c.fill ? { fill: scaleD(c.fill, 1.45, 500, 260, 500, 430) } : { ...c, d: scaleD(c.d, 1.45, 500, 260, 500, 430), w: (c.w ?? 8) * 1.4 })),
+		m.keep.map((k) => ({ d: scaleD(k.d, 1.45, 500, 260, 500, 430) }))
+	);
+}
+/** Scale a path about (cx, cy) by s and move that point to (tx, ty); handles absolute coords and the `a` arcs of `circle`. */
+function scaleD(d, s, cx, cy, tx, ty) {
+	if (!d) return d;
+	return d
+		.replace(/(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => `${f(tx + (+x - cx) * s)} ${f(ty + (+y - cy) * s)}`);
+}
+
+// ── King Muryeong's tomb (무령왕릉) and its neighbour, Songsan-ri Tomb 6 ─────────
+
+/** Lotus brick: a lotus in a circle, set between panels of lattice (사격자문), as the bricks are laid in the wall. */
+function muryeongLotus(id) {
+	const petal = 'M500 450C484 446 466 420 466 396C466 372 484 356 500 352C516 356 534 372 534 396C534 420 516 446 500 450Z';
+	const lattice = (x0, x1) => {
+		let d = '';
+		for (let k = -6; k <= 12; k++) {
+			const a = x0 + k * 44;
+			d += `M${a} 330L${a + 340} 670M${a + 340} 330L${a} 670`;
+		}
+		return { d, x0, x1 };
+	};
+	const L = lattice(110, 300), R = lattice(700, 890);
+	const clipL = `<clipPath id="${id}-l"><rect x="110" y="330" width="210" height="340"/></clipPath>`;
+	const clipR = `<clipPath id="${id}-r"><rect x="680" y="330" width="210" height="340"/></clipPath>`;
+	const lotusOnly = relief(
+		id,
+		[{ stroke: 'M80 300H920V700H80Z', w: 18, cap: 'square' }, { d: circle(500, 500, 170) }],
+		[{ d: circle(500, 500, 150), w: 8 }, { fill: turnAll(8, 'M500 470C480 462 458 420 460 380C462 350 482 334 500 330C518 334 538 350 540 380C542 420 520 462 500 470Z') }],
+		[{ d: turnAll(8, 'M500 462C486 454 470 420 472 386C474 360 488 346 500 342C512 346 526 360 528 386C530 420 514 454 500 462Z') }, { d: circle(500, 500, 34) }]
+	);
+	return `<defs>${clipL}${clipR}</defs>${lotusOnly}<g fill="none" stroke="currentColor" stroke-width="9"><path clip-path="url(#${id}-l)" d="${L.d}"/><path clip-path="url(#${id}-r)" d="${R.d}"/><path d="M330 300V700M670 300V700" stroke-width="12"/></g>`;
+}
+
+/** Coin pattern (오수전문): a wuzhu coin, square hole, four lines out from its corners (四出), 五 and 銖. */
+function muryeongCoin(id) {
+	const wu = 'M396 418H452M424 418L414 582M392 500H448L444 582M384 582H462'; // 五
+	const zhu = 'M560 410L540 452L580 452M548 474H578M563 452V584M546 512L556 540M580 512L570 540M540 584H586' + // 金
+		'M600 440H656M628 412V584M598 480H660M628 486L600 540M628 486L656 540'; // 朱
+	return relief(
+		id,
+		[{ stroke: circle(500, 500, 400), w: 60 }, { stroke: circle(500, 500, 320), w: 14 }, { stroke: 'M410 410H590V590H410Z', w: 34, cap: 'square' }],
+		[]
+	) + `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M393 393L270 270M607 393L730 270M607 607L730 730M393 607L270 730" stroke-width="16"/><path transform="translate(-90 0)" d="${wu}" stroke-width="14"/><path transform="translate(110 0)" d="${zhu}" stroke-width="12"/></g>`;
+}
+
+// ── Chimi (치미), the ridge-end finial ────────────────────────────────────────
+
+/** After the Baekje chimi from Busosan and the Wangheungsa site: a body with a great tail-fin curled at the top, feathered in rows. */
+function chimi(id) {
+	const outline = 'M300 920C262 760 250 560 300 400C342 262 420 150 520 96C580 64 650 70 676 112C694 142 676 176 644 176C620 176 604 158 612 140C580 150 556 186 550 236C544 300 566 360 612 400C660 440 712 470 740 540C762 600 766 760 760 920Z';
+	const grooves = [
+		'M330 900C300 740 294 560 336 420C372 300 440 200 530 140',
+		'M370 900C346 740 342 580 378 450C410 340 466 250 548 196',
+		'M412 900C392 760 392 610 424 490C450 400 494 324 552 270'
+	];
+	const steps = Array.from({ length: 14 }, (_, i) => {
+		const t = i / 13;
+		const y = 880 - t * 640, x = 300 + Math.sin(t * 1.9) * 60 - (t > 0.6 ? (t - 0.6) * 80 : 0);
+		return `M${f(x - 20)} ${f(y)}L${f(x + 34)} ${f(y - 30)}`;
+	}).join('');
+	return relief(
+		id,
+		[{ d: outline }],
+		[
+			{ d: grooves.join(''), w: 10 },
+			{ d: steps, w: 8 },
+			{ d: 'M560 300C590 380 650 430 700 500C730 540 740 620 740 700', w: 9 },
+			{ d: 'M470 900L470 640C470 560 500 500 560 470', w: 9 },
+			{ d: 'M500 900H740', w: 0.1 },
+			{ d: Array.from({ length: 7 }, (_, i) => `M${490 + i * 36} 900L${510 + i * 34} ${640 + i * 6}`).join(''), w: 6 }
+		],
+		[{ d: 'M250 920H790V940H250Z' }]
+	);
+}
+
+// ── The set ─────────────────────────────────────────────────────────────────
+
+export const MOTIFS = {
+	'lotus-sabi': { draw: lotusSabi, en: 'Lotus, Sabi palace type', ko: '연화문 수막새 · 사비 원형돌기식', src: 'End-tiles from the Sabi palace and Busosan (Buyeo), 6th–7th c.; Buyeo National Museum' },
+	'lotus-ridged': { draw: lotusRidged, en: 'Lotus, ridged petals', ko: '연화문 수막새 · 판단융기식', src: 'Ungjin–Sabi end-tiles with a raised ridge on the petal (Daetongsa, Gongju; Buyeo temples)' },
+	'lotus-ungjin': { draw: lotusUngjin, en: 'Lotus, Ungjin pointed type', ko: '연화문 수막새 · 웅진 첨형', src: 'Pointed-petal end-tiles of the Ungjin years (Gongju), 475–538; Gongju National Museum' },
+	'lotus-hanseong': { draw: lotusHanseong, en: 'Lotus, Hanseong quartered type', ko: '연화문 수막새 · 한성 구획선', src: 'Quartered end-tiles from Pungnap-toseong (Seoul), 4th–5th c.' },
+	'oeri-lotus': { draw: oeriLotus, en: 'Oe-ri lotus', ko: '외리 연화문전', src: 'Oe-ri patterned tiles (Treasure 343), Buyeo, early 7th c.; National Museum of Korea' },
+	'cloud-scroll': { draw: cloudScroll, en: 'Oe-ri cloud scrolls', ko: '외리 와운문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'oeri-phoenix': { draw: phoenix, en: 'Oe-ri phoenix', ko: '외리 봉황문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'oeri-dragon': { draw: dragon, en: 'Oe-ri coiled dragon', ko: '외리 반룡문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'oeri-monster': { draw: monsterLotus, en: 'Oe-ri monster on a lotus', ko: '외리 연대귀문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'oeri-monster-rocks': { draw: monsterRocks, en: 'Oe-ri monster on rocks', ko: '외리 산수귀문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'oeri-landscape': { draw: landscape, en: 'Oe-ri landscape', ko: '외리 산수문전', src: 'Oe-ri patterned tiles (Treasure 343)' },
+	'ghost-face': { draw: ghostFace, en: 'Ghost face', ko: '귀면', src: 'The Oe-ri monster’s head on a ridge-end tile outline' },
+	'muryeong-lotus': { draw: muryeongLotus, en: 'Muryeong lotus brick', ko: '무령왕릉 연화문전', src: 'Bricks of King Muryeong’s tomb (Gongju), 520s; Gongju National Museum' },
+	'muryeong-coin': { draw: muryeongCoin, en: 'Wuzhu coin pattern', ko: '오수전문', src: 'Coin-pattern bricks of Songsan-ri Tomb 6, beside Muryeong’s; the wuzhu coins on Muryeong’s land deed' },
+	chimi: { draw: chimi, en: 'Chimi', ko: '치미', src: 'Baekje chimi from Busosan and the Wangheungsa site (Buyeo); Buyeo National Museum' }
+};
+
+/** The motif as it goes on a crest or banner: the Oe-ri roundels without their own bead ring (the crest has one). */
+const figure = (key, id) => {
+	const m = MOTIFS[key];
+	return m.draw(id, false);
+};
+
+// ── The Eight Great Clans (대성팔족) ─────────────────────────────────────────
+
+const GOLD = '#d9b45f', SILVER = '#dcd8cb', BRONZE = '#c48c52', CREAM = '#efe4c8';
+export const CLANS = [
+	{ id: 'clan-satek', slug: 'satek', en: 'Satek', ko: '사택', hanja: '沙宅', motif: 'oeri-phoenix', field: '#4a2560', metal: GOLD,
+		why: 'The queen’s house and the Prime Minister’s chair, seated in Sabi itself: the royal bird, purple for the first rank.' },
+	{ id: 'clan-yunbi', slug: 'yunbi', en: 'Yunbi', ko: '연비', hanja: '燕比', motif: 'cloud-scroll', field: '#1e5562', metal: SILVER,
+		why: 'Harbour arithmetic and berths: eight eddies turning round a still centre, sea-green.' },
+	{ id: 'clan-jinmo', slug: 'jinmo', en: 'Jinmo', ko: '진모', hanja: '眞牟', motif: 'lotus-sabi', field: '#9a2b22', metal: GOLD,
+		why: 'The prestige house, seated at Yeongi by the Buddhist stele of 673: the Sabi lotus on scarlet, the second rank.' },
+	{ id: 'clan-mokli', slug: 'mokli', en: 'Mokli', ko: '목리', hanja: '木刕', motif: 'oeri-landscape', field: '#2e5233', metal: CREAM,
+		why: '木, timber: wooded peaks on pine green, the hills that build the eastern ships.' },
+	{ id: 'clan-hae', slug: 'hae', en: 'Hae', ko: '해', hanja: '解', motif: 'oeri-dragon', field: '#1c3768', metal: SILVER,
+		why: 'Coast salt and fleets, and the oldest name of the eight (the Buyeo 解): the dragon of the waters, deep blue.' },
+	{ id: 'clan-baek', slug: 'baek', en: 'Bek', ko: '백', hanja: '苩', motif: 'muryeong-coin', field: '#b9872c', metal: '#3a2414',
+		why: 'Seated at Ungjin, where Muryeong was buried with wuzhu coins and a deed for ten thousand cash: the coin on ochre.' },
+	{ id: 'clan-guk', slug: 'guk', en: 'Guk', ko: '국', hanja: '國', motif: 'chimi', field: '#1d1b1a', metal: GOLD,
+		why: '國, the state: the chimi that crowns the ridge of every hall of state, gold on black, as the house that ends in 655.' },
+	{ id: 'clan-ahn', slug: 'ahn', en: 'Ahn', ko: '안', hanja: '安', motif: 'oeri-monster-rocks', field: '#6a3b22', metal: BRONZE,
+		why: '安, peace, kept at Hanbat on the road to the Charcoal Pass: the guardian on the rocks, bronze on earth red.' }
+];
+
+/** The roundel figures drawn smaller in their box get a little more room. */
+const GROW = { 'oeri-phoenix': 1.2, 'oeri-dragon': 1.14, 'cloud-scroll': 1.1 };
+
+function crestSVG(c, size = 500) {
+	const id = `${c.slug}-crest`;
+	const s = 0.37 * (GROW[c.motif] ?? 1);
+	return `<svg width="${size}" height="${size}" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${c.en} ${c.ko} ${c.hanja}: crest (invention, after the ${MOTIFS[c.motif].en})</title>
+<g id="field"><circle cx="250" cy="250" r="244" fill="${c.field}"/></g>
+<g id="border" fill="${c.metal}" stroke="${c.metal}">
+<circle cx="250" cy="250" r="236" fill="none" stroke-width="16"/>
+<circle cx="250" cy="250" r="198" fill="none" stroke-width="4"/>
+<g stroke="none">${Array.from({ length: 40 }, (_, i) => { const [x, y] = polar(214, 9 * i, 250, 250); return `<circle cx="${x}" cy="${y}" r="7"/>`; }).join('')}</g>
+</g>
+<g id="motif" color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${figure(c.motif, id)}</g>
+</svg>
+`;
+}
+
+function flagSVG(c) {
+	const id = `${c.slug}-flag`;
+	const s = 0.46 * (GROW[c.motif] ?? 1);
+	const corner = (x, y, deg) => `<path transform="translate(${x} ${y}) rotate(${deg})" d="M0 0L54 0C54 22 40 34 22 30C30 46 22 58 0 54Z"/>`;
+	const beadsAlong = () => {
+		let out = '';
+		for (let x = 72; x <= 528; x += 24) out += `<circle cx="${x}" cy="60" r="6"/><circle cx="${x}" cy="740" r="6"/>`;
+		for (let y = 84; y <= 716; y += 24) out += `<circle cx="60" cy="${y}" r="6"/><circle cx="540" cy="${y}" r="6"/>`;
+		return out;
+	};
+	return `<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${c.en} ${c.ko} ${c.hanja}: banner (invention, after the ${MOTIFS[c.motif].en})</title>
+<g id="field"><rect width="600" height="800" fill="${c.field}"/></g>
+<g id="border" fill="${c.metal}">
+<rect x="18" y="18" width="564" height="764" fill="none" stroke="${c.metal}" stroke-width="12"/>
+<rect x="80" y="80" width="440" height="640" fill="none" stroke="${c.metal}" stroke-width="4"/>
+${beadsAlong()}
+${corner(86, 86, 0)}${corner(514, 86, 90)}${corner(514, 714, 180)}${corner(86, 714, 270)}
+</g>
+<g id="motif" color="${c.metal}" fill="${c.metal}" transform="translate(${f(300 - 500 * s)} ${f(400 - 500 * s)}) scale(${s})">${figure(c.motif, id)}</g>
+</svg>
+`;
+}
+
+function motifSVG(key) {
+	const m = MOTIFS[key];
+	return `<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${m.en} ${m.ko}: after ${m.src}</title>
+<g id="${key}" color="${INK}" fill="${INK}">${m.draw(key)}</g>
+</svg>
+`;
+}
+
+function sheetSVG() {
+	const keys = Object.keys(MOTIFS);
+	const W = 2400, cell = 280, pad = 60;
+	const motifRows = Math.ceil(keys.length / 8);
+	const H = 190 + motifRows * (cell + 70) + 60 + cell + 30 + cell * 0.75 * 1.333 + 110;
+	let out = `<svg width="${W}" height="${f(H)}" viewBox="0 0 ${W} ${f(H)}" xmlns="http://www.w3.org/2000/svg" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<rect width="${W}" height="${f(H)}" fill="#f3ecdd"/>
+<text x="${pad}" y="90" font-size="54" font-weight="700" fill="#2a2420">Baekje tile motifs and the Eight Great Clans · 백제 기와 문양과 대성팔족</text>
+<text x="${pad}" y="140" font-size="26" fill="#5b5048">Motifs: RECORD, each after a named tile. Crests and banners: INVENTION; no Baekje clan heraldry is known. docs/brain/world/baekje-clan-crests.md</text>
+`;
+	let y = 190;
+	keys.forEach((k, i) => {
+		const col = i % 8, row = Math.floor(i / 8);
+		const x = pad + col * ((W - 2 * pad) / 8);
+		const yy = y + row * (cell + 70);
+		out += `<g transform="translate(${f(x)} ${yy}) scale(${cell / 1000})" color="${INK}" fill="${INK}">${MOTIFS[k].draw('sheet-' + k)}</g>`;
+		out += `<text x="${f(x + cell / 2)}" y="${yy + cell + 30}" font-size="22" text-anchor="middle" fill="#2a2420">${MOTIFS[k].en}</text>`;
+		out += `<text x="${f(x + cell / 2)}" y="${yy + cell + 56}" font-size="19" text-anchor="middle" fill="#6b6058">${k}.svg</text>`;
+	});
+	y += motifRows * (cell + 70) + 60;
+	const colW = (W - 2 * pad) / 8;
+	CLANS.forEach((c, i) => {
+		const x = pad + i * colW + (colW - cell) / 2;
+		out += `<g transform="translate(${f(x)} ${y}) scale(${cell / 500})">${crestSVG(c).replace(/<\?xml[^>]*>|<svg[^>]*>|<\/svg>|<title>.*?<\/title>/g, '').replaceAll(`${c.slug}-crest`, `sheet-${c.slug}-crest`)}</g>`;
+		const fy = y + cell + 30;
+		const fw = cell * 0.75;
+		out += `<g transform="translate(${f(x + (cell - fw) / 2)} ${fy}) scale(${fw / 600})">${flagSVG(c).replace(/<svg[^>]*>|<\/svg>|<title>.*?<\/title>/g, '').replaceAll(`${c.slug}-flag`, `sheet-${c.slug}-flag`)}</g>`;
+		const ty = fy + fw * 1.333 + 46;
+		out += `<text x="${f(x + cell / 2)}" y="${f(ty)}" font-size="34" font-weight="700" text-anchor="middle" fill="#2a2420">${c.ko} ${c.hanja}</text>`;
+		out += `<text x="${f(x + cell / 2)}" y="${f(ty + 34)}" font-size="22" text-anchor="middle" fill="#5b5048">${c.en} · ${MOTIFS[c.motif].en}</text>`;
+	});
+	return out + '</svg>\n';
+}
+
+function png(svg, file, width) {
+	const r = new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true, defaultFontFamily: 'Apple SD Gothic Neo' } });
+	fs.writeFileSync(file, r.render().asPng());
+}
+
+fs.mkdirSync(MOTIF_DIR, { recursive: true });
+fs.mkdirSync(CREST_DIR, { recursive: true });
+for (const key of Object.keys(MOTIFS)) {
+	const svg = motifSVG(key);
+	fs.writeFileSync(MOTIF_DIR + key + '.svg', svg);
+	png(svg, MOTIF_DIR + key + '.png', 1024);
+}
+for (const c of CLANS) {
+	const crest = crestSVG(c);
+	fs.writeFileSync(CREST_DIR + `${c.slug}-crest.svg`, crest);
+	png(crest, CREST_DIR + `${c.slug}-crest.png`, 1000);
+	const flag = flagSVG(c);
+	fs.writeFileSync(CREST_DIR + `${c.slug}-flag.svg`, flag);
+	png(flag, CREST_DIR + `${c.slug}-flag.png`, 768);
+}
+const sheet = sheetSVG();
+fs.writeFileSync(CREST_DIR + 'sheet.svg', sheet);
+png(sheet, CREST_DIR + 'sheet.png', 2400);
+console.log(`wrote ${Object.keys(MOTIFS).length} motifs, ${CLANS.length} crests and banners, and the sheet`);
