@@ -200387,5 +200387,502 @@
 				"weather": "snow"
 			}
 		]
+	},
+	{
+		"id": "tales",
+		"part": "Tales",
+		"partTitle": "Tales from the Margins",
+		"partKorean": "변방의 이야기",
+		"partHanja": "邊方說話",
+		"tone": "folk tale",
+		"toneNote": "Small stories from the edges of the map. Told lightly and a little funny, with the record, the legend and the invention kept apart.",
+		"title": "Tales",
+		"korean": "이야기",
+		"range": "",
+		"entries": [
+			{
+				"year": "−218",
+				"tone": "folk tale",
+				"subtitle": "창해역사",
+				"tagline": "Strongman of the Blue Sea",
+				"taglineKo": "푸른 바다의 장사",
+				"logline": {
+					"en": "A black egg floats down a river on the Ye coast in a well-bucket. The boy who hatches from it has never crossed a ridge, and a man in a ruined coat has come about a very large door.",
+					"ko": "예 땅 바닷가 강에 검은 알이 두레박을 타고 떠내려온다. 거기서 나온 사내는 고개 하나 넘어 본 적이 없는데, 해진 옷을 입은 나그네가 아주 큰 문 하나 때문에 찾아온다."
+				},
+				"badges": [],
+				"title": "Changhae Yeoksa",
+				"place": "dongye",
+				"kinds": [
+					"myth",
+					"person"
+				],
+				"images": [],
+				"blocks": [
+					{
+						"kind": "section",
+						"label": "Yeoksa",
+						"ko": "창해역사"
+					},
+					{
+						"kind": "scene",
+						"label": "The Bucket",
+						"ko": "두레박"
+					},
+					{
+						"kind": "p",
+						"html": "Samhan is the kind of country where an unreasonable number of people start out as eggs, so when an old woman washing greens in the river on the Ye coast saw a well-bucket drifting down toward her with something round in the bottom, her first thought was whose bucket it was, and only her second was what was in it, which turned out to be an egg the size of a pumpkin, black as a wet river stone, and warm.",
+						"ko": "삼한은 알에서 나온 사람이 터무니없이 많은 나라라서, 예 땅 바닷가 강에서 푸성귀를 씻던 할멈이 우물 두레박 하나가 둥근 무언가를 싣고 떠내려오는 걸 보았을 때도 처음 든 생각은 ‘누구네 두레박이지’였고, 그 안에 든 게 뭔지는 그다음에야 보였다. 호박만 한 알이었다. 젖은 강돌처럼 검은데 손을 대 보니 따뜻했다."
+					},
+					{
+						"kind": "p",
+						"html": "She carried it home on her hip and set it by the hearth on the theory that whoever lost it would come looking. Nobody came. On the fourth day it split down the middle with a noise like a pot dropped on stone, and out sat a boy with a dark face and such a look of deep offence at the draught that she put the bucket in his hands, mostly to give him something to hold.",
+						"ko": "할멈은 알을 허리에 끼고 집으로 돌아와 화덕 곁에 놓아두었다. 잃어버린 사람이 찾으러 오겠거니 했던 것이다. 아무도 오지 않았고, 나흘째 되는 날 알은 돌바닥에 솥을 떨어뜨린 듯한 소리를 내며 반으로 갈라졌다. 안에는 얼굴이 거무스름한 사내아이가 앉아 있었는데, 외풍이 어지간히 못마땅한 낯이어서 할멈은 두레박부터 손에 쥐여 주었다. 뭐라도 들고 있어야 할 것 같았다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa-granny",
+						"lines": [
+							"이름은 나중에 짓고, 일단 먹어."
+						],
+						"en": [
+							"We’ll find you a name later. Eat first."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He grew the way a landslide grows, all at once and mostly at night. By ten he could carry a calf over the ridge under one arm, and by fifteen the village had stopped asking him to help with the boats, because it made the other men feel they were being helped by the weather. The old woman called him Yeo, which is the plain word for the black of his face, and when the neighbours asked what kind of name that was, she said it was the kind you give a boy who arrives in a bucket.",
+						"ko": "아이는 산사태가 번지듯 컸다. 한꺼번에, 그것도 주로 밤사이에. 열 살에 송아지를 한 팔에 끼고 고개를 넘었고, 열다섯이 되자 마을에서는 배 끄는 일에 그를 부르지 않았다. 도와줄수록 다른 장정들이 날씨한테 도움받는 기분이 든다는 것이었다. 할멈은 얼굴이 검다고 ‘여’라고 불렀다. 무슨 이름이 그러냐고 이웃이 물으면 두레박으로 온 아이한테 붙이는 이름이 그렇지, 하고 대꾸했다."
+					},
+					{
+						"kind": "p",
+						"html": "There was one thing he had never done, and it was cross the ridge. The Ye were strict about their hills. Every village kept its own mountains and valleys, and if you wandered into a neighbour’s you owed them a fine in cattle, or in people if you’d been rude about it (the Chinese who wrote about the Ye found this fascinating and put it in the Sanguozhi, so at least that part is on the record). Yeo was the one man on the coast who could have crossed any ridge he liked, and every village on the far side would have discovered it was a holiday, so he never did. In the evenings he sat on the last crest and looked at where the sun went, and the tigers, whom the Ye bowed to every tenth month and avoided the rest of the year, looked at him looking.",
+						"ko": "그가 한 번도 해 보지 못한 일이 하나 있었으니 고개를 넘는 일이었다. 예 사람들은 제 산천에 엄격했다. 마을마다 제 산과 골짜기가 따로 있어서 남의 땅에 들어서면 소나 말로 물어야 했고, 무례하게 굴었으면 사람으로 물기도 했다(예를 적은 중국 사람들이 이게 신기해서 『삼국지』에 적어 놓았으니 적어도 이 대목은 기록에 있다). 여는 어느 고개든 마음대로 넘을 수 있는 해안의 유일한 사내였고, 건너편 마을들은 그날이 하필 잔칫날이었다고 하게 되었을 테니, 그래서 더더욱 넘지 않았다. 저녁이면 마지막 능선에 앉아 해가 지는 쪽을 바라보았고, 시월마다 절을 받고 나머지 철에는 피해 다니는 호랑이들이 그가 바라보는 모습을 바라보았다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Man in the Old Coat",
+						"ko": "해진 옷의 나그네"
+					},
+					{
+						"kind": "p",
+						"html": "Zhang Liang came down the east coast in a coat that had once been very good. He was from Han, the small country Qin swallowed first (the same character as the Han in Samhan, a coincidence he thought was funny later, when it mattered less), and he had spent his family’s fortune and most of a decade on one idea, which was to find a man strong enough to settle the question of the First Emperor in person. The Shiji says he went east and called on a lord named Canghai. It doesn’t say where that was. Gangneung has always said it knows.",
+						"ko": "장량은 한때 아주 좋았던 두루마기를 입고 동쪽 해안을 내려왔다. 그는 진이 제일 먼저 삼킨 작은 나라 한(韓) 사람이었고(삼한의 한과 같은 글자인데, 이 우연이 우스워진 건 훗날 아무 상관도 없어진 뒤였다), 집안의 재산과 십 년 가까운 세월을 한 가지 생각에 썼다. 시황제 문제를 직접 끝내 줄 만큼 힘센 사람을 찾는 것이었다. 『사기』에는 그가 동쪽으로 가서 창해군이라는 군장을 만났다고 되어 있다. 그곳이 어디였는지는 적혀 있지 않다. 강릉은 예부터 자기가 안다고 말해 왔다."
+					},
+					{
+						"kind": "quote",
+						"hanja": "東見倉海君。得力士，為鐵椎重百二十斤。",
+						"html": "He went east and saw Lord Canghai. He found a strongman and had an iron mallet made, a hundred and twenty jin in weight.",
+						"ko": "동쪽으로 가서 창해군을 만났다. 힘센 장사를 얻어 무게 백이십 근의 철퇴를 만들게 했다.",
+						"source": "Shiji (史記) ch. 55, Hereditary House of the Marquis of Liu (留侯世家)"
+					},
+					{
+						"kind": "p",
+						"html": "Yeo was hauling a fishing boat up the shingle by himself while seven men stood around it giving advice, which is how Zhang Liang first saw him, and he stopped walking.",
+						"ko": "여는 자갈밭으로 고깃배를 혼자 끌어올리고 있었고, 그 둘레에 사내 일곱이 서서 훈수를 두고 있었다. 장량이 처음 그를 본 건 그 모습이었고, 그는 걸음을 멈췄다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"저 배는 몇 사람 몫이오?"
+						],
+						"en": [
+							"How many men is that boat?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"여덟이요. 지금은 일곱이고요. 막 아재가 장마철에 강에 들어갔는데 배한테는 아무도 말을 안 해 줬어요."
+						],
+						"en": [
+							"Eight. Seven now. Uncle Mak went into the river in the plum rains and nobody’s told the boat."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"삼촌 일은 안타깝게 됐소."
+						],
+						"en": [
+							"I’m sorry for your uncle."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"우리 삼촌은 아니에요. 다들한테 빚만 졌어요."
+						],
+						"en": [
+							"He isn’t mine. He just owed everyone."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Zhang Liang asked for a drink of water, and the boy fetched it in the bucket, the same one, which the old woman had never been able to bring herself to put back down a well.",
+						"ko": "장량이 물 한 모금을 청하자 아이는 두레박으로 떠 왔다. 바로 그 두레박이었다. 할멈은 끝내 그것을 다시 우물에 내릴 마음이 들지 않았던 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"좋은 두레박이오. 이런 건 어디서 사오?",
+							"두레박치고는 퍽 무겁군."
+						],
+						"en": [
+							"That’s a fine bucket. Where does a man buy one like it?",
+							"It’s very heavy for a bucket."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"사는 게 아니에요. 저랑 같이 왔어요.",
+							"뭘 싣고 있었으니까요."
+						],
+						"en": [
+							"You don’t. It came with me.",
+							"It was carrying something."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He told the story of the egg the way you’d mention you were left-handed, and Zhang Liang listened to all of it without once looking surprised, which a man who has spent ten years looking for the impossible has had time to practise.",
+						"ko": "여는 알 이야기를 왼손잡이라는 말이라도 하듯 담담하게 했고, 장량은 놀라는 기색 한 번 없이 끝까지 들었다. 십 년 동안 불가능한 것을 찾아 헤맨 사람이라 그 정도 연습은 되어 있었다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"그런데 고개 너머는 한 번도 가 보지 않았다고?"
+						],
+						"en": [
+							"And you’ve never been over the ridge."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"벌이 있어요."
+						],
+						"en": [
+							"There’s a fine."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"내가 물겠소."
+						],
+						"en": [
+							"I’ll pay it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"소로 물어요. 아니면 사람으로요."
+						],
+						"en": [
+							"It’s cattle. Or people."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"그럼 소로 합시다.",
+							"고개 너머에 문이 하나 있소. 아주 큰 문이고, 그 뒤의 사내가 안에서 잠가 버렸소."
+						],
+						"en": [
+							"Then we’ll say cattle.",
+							"There’s a door on the other side of it. A very big one, and the man behind it has shut it from the inside."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"두드려 보면 되잖아요."
+						],
+						"en": [
+							"You could knock."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"십 년을 두드렸소."
+						],
+						"en": [
+							"I did. For ten years."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "They had the Ye smith make it in the hot weeks, out of three cart axles, a ploughshare and the last of Zhang Liang’s bronze, and the smith asked what a hundred and twenty jin of iron was for, and Zhang Liang said a door. The smith, who was Ye and had no love for other people’s doors, made the head round so it wouldn’t catch going in. (In the Shiji the mallet weighs a hundred and twenty jin, about the weight of a heavy calf, and that is plenty. By the time Gangneung has been telling it for two thousand years it weighs a thousand, which is how mountains tell things.)",
+						"ko": "그해 더운 철에 예의 대장장이가 그것을 만들었다. 수레 굴대 셋과 쟁기날 하나, 장량에게 남은 마지막 청동이 들어갔다. 백스무 근 쇠를 어디다 쓰느냐고 대장장이가 묻자 장량은 문이라고 했다. 예 사람이라 남의 문이 탐탁지 않았던 대장장이는 들어갈 때 걸리지 않도록 머리를 둥글게 빚었다. (『사기』에서는 철퇴가 백이십 근이다. 다 자란 송아지 무게쯤 되니 그만해도 충분하다. 강릉에서 이천 년을 전하다 보니 천 근이 되었는데, 산이 이야기를 전하는 방식이 그렇다.)"
+					},
+					{
+						"kind": "p",
+						"html": "The old woman packed his bag herself. She did not ask where he was going or with whom, and he understood much later that this was how she stayed out of it.",
+						"ko": "할멈은 짐을 손수 쌌다. 어디로 가는지, 누구와 가는지 묻지 않았다. 여는 한참 뒤에야 그것이 할멈이 이 일에서 한 발 비켜서는 방식이었다는 걸 알았다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa-granny",
+						"lines": [
+							"짚신 세 켤레다. 한 켤레는 가는 길에, 한 켤레는 오는 길에, 한 켤레는 돌아올 때 몸이 달라졌을까 봐.",
+							"그런 얼굴 하지 마라. 내가 고개 너머로 보낸 사람은 죄다 몸이 달라져서 돌아왔다."
+						],
+						"en": [
+							"Three pair. One for going, one for coming back, and one for if you’ve come back a different size.",
+							"Don’t make that face. Everyone I’ve sent over a hill came back a different size."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"저는 안 달라져요."
+						],
+						"en": [
+							"I won’t be a different size."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa-granny",
+						"lines": [
+							"세 켤레 다 가져가."
+						],
+						"en": [
+							"Take the three."
+						]
+					},
+					{
+						"kind": "scene",
+						"label": "Bolangsha",
+						"ko": "박랑사"
+					},
+					{
+						"kind": "p",
+						"html": "Bolangsha is a stretch of dune on a bend of the Yellow River, and in the year we call 218 BC the First Emperor’s road ran straight through it on his tour of the east, behind a procession of carriages so alike that a man with a mallet would have to guess. That was the point. The First Emperor had already had one man come at him with a dagger, he liked it less every year, and he had taken to owning more than one of everything.",
+						"ko": "박랑사는 황하가 굽이도는 곳의 모래언덕이다. 훗날 우리가 기원전 218년이라 부르는 해에 시황제는 동쪽 순행길에 이곳을 지나갔는데, 수레가 한결같이 닮아서 철퇴를 든 사람이라도 어림으로 때려야 할 행렬이었다. 그게 노린 바였다. 시황제는 이미 비수를 든 사내를 한 번 겪었고 해가 갈수록 그런 일이 더 싫어져서, 무엇이든 하나 이상씩 두는 버릇이 들어 있었다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"가운데 것이다. 지붕에 금칠한 큰 수레."
+						],
+						"en": [
+							"The one in the middle. The big one, with gold on the roof."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"저 앞의 말들은 아무도 안 보는 것처럼 걷는데요."
+						],
+						"en": [
+							"The horses in front of it are walking like nobody’s watching them."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"그러니 아무도 안 탔다는 말이오?"
+						],
+						"en": [
+							"Which means nobody’s in it?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"말은 임금 앞에서는 더 꼿꼿하게 서요."
+						],
+						"en": [
+							"Horses stand up straighter in front of an emperor."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"말은 그대가 알고 황제는 내가 아오. 그런 자는 금 수레를 타는 법이오."
+						],
+						"en": [
+							"You know horses and I know emperors. A man like that rides in the gold."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"그 사람도 당신이 그렇게 생각할 줄 알지 않을까요?"
+						],
+						"en": [
+							"Wouldn’t he know you’d think that?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"그대는 황제를 만나 본 적이 없지 않소."
+						],
+						"en": [
+							"You’ve never met one."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"없죠."
+						],
+						"en": [
+							"No."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"그러니 금 수레를 치시오."
+						],
+						"en": [
+							"Then take the gold."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Yeo stood up out of the sand the way you stand up out of a wave, and the mallet went out of his hands in the long flat arc he’d used all his life on boat prows, and it went through the roof of the gilded carriage with a sound like a bell dropped down a well.",
+						"ko": "여는 파도에서 일어나듯 모래 속에서 일어섰고, 철퇴는 평생 뱃머리에 쓰던 길고 납작한 호를 그리며 손을 떠나, 금칠한 수레 지붕을 우물에 종을 떨어뜨린 듯한 소리와 함께 뚫고 들어갔다."
+					},
+					{
+						"kind": "p",
+						"html": "The gilded carriage held a very surprised official. The First Emperor was in a plain one, three back, with the curtain down, and he did not lift it. The Shiji says only that the mallet hit a spare carriage by mistake, that the emperor was furious, and that he ordered the biggest search under heaven for ten days, all on account of Zhang Liang. It doesn’t say who swung.",
+						"ko": "금칠한 수레에는 몹시 놀란 관리가 타고 있었다. 시황제는 세 대 뒤의 수수한 수레에서 휘장을 내린 채 앉아 있었고, 그것을 걷어 올리지도 않았다. 『사기』는 철퇴가 잘못해서 부거(副車)를 맞혔다는 것, 황제가 크게 노해 열흘 동안 천하를 샅샅이 뒤지게 했다는 것, 그 모두가 장량 때문이었다는 것만 적고 있다. 누가 휘둘렀는지는 적지 않았다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"수레는 내가 틀렸소."
+						],
+						"en": [
+							"I was wrong about the carriage."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"말들이 이상하게 걷더라니까요."
+						],
+						"en": [
+							"The horses were walking wrong."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"들었소.",
+							"가시오. 길로는 말고."
+						],
+						"en": [
+							"I heard you.",
+							"Go. Not by the road."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"돌아가는 길은 몰라요. 여기 오는 길만 알아요."
+						],
+						"en": [
+							"I don’t know the way home. I only know the way here."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "zhangliang",
+						"lines": [
+							"해를 등지고 가시오. 오던 길이 그럴 거요."
+						],
+						"en": [
+							"Keep the sun on your back and it will be the way you came."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The Gangneung telling has Yeo run thirty ri through the sand without drawing breath, and the Shiji has Zhang Liang change his name and vanish into Xiapi, and after that neither of them has anything more to say about the strongman. Some of the Korean tales have him caught within the ten days, and others have the sand simply close over him, and the ones that give him a name give him two, Yeo and Bak, depending on which village is telling. It’s the sort of silence where legends tend to move in.",
+						"ko": "강릉에 전하는 이야기에서 여는 숨 한 번 쉬지 않고 모래밭을 삼십 리 달렸고, 『사기』에서 장량은 이름을 바꾸고 하비로 사라졌으며, 그 뒤로는 어느 쪽도 이 장사에 대해 더 말하지 않는다. 우리 쪽 설화 가운데는 열흘 안에 붙잡혔다는 것도 있고 모래가 그냥 덮어 버렸다는 것도 있으며, 이름을 붙여 주는 이야기에서는 어느 마을이 말하느냐에 따라 여 씨이기도 하고 박 씨이기도 하다. 전설이 슬그머니 들어앉기 좋은 종류의 침묵이다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Third Pair",
+						"ko": "세 번째 짚신"
+					},
+					{
+						"kind": "p",
+						"html": "This version has him go home, which takes eleven years because he won’t ask the way and goes round every ridge, the habit of his whole life being that you go round things. He wore the first pair out before the sand ended and the second out on the road north of the Liao, which is ground that will be Goguryeo’s one day, and he carried the third the entire way unworn, tucked in his belt, since the old woman had said what she’d said and he didn’t care to be proved wrong by a sandal.",
+						"ko": "우리가 하는 이야기에서는 그가 집으로 돌아가는데, 길을 묻지도 않고 고개마다 돌아서 가느라 십일 년이 걸린다. 평생의 버릇이 무엇이든 돌아서 가는 것이었다. 첫 번째 짚신은 모래밭이 끝나기도 전에 닳았고 두 번째는 요수 북쪽 길에서 닳았는데, 그곳은 훗날 고구려 땅이 될 곳이다. 세 번째 짚신은 허리춤에 끼운 채 내내 신지 않았다. 할멈이 한 말이 있었고, 짚신 한 켤레한테 틀렸다는 소리를 듣고 싶지는 않았던 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "The old woman was dead by then. The house belonged to somebody else, but the bucket still hung in the yard on its hook, being a bucket, and the neighbours knew him at once, because only one man on that coast ever had to duck to get through a door.",
+						"ko": "할멈은 그때 이미 세상에 없었다. 집은 남의 것이 되어 있었지만 두레박은 마당 갈고리에 그대로 걸려서 두레박 노릇을 하고 있었고, 이웃들은 단박에 그를 알아보았다. 그 바닷가에서 문을 지날 때 고개를 숙여야 하는 사내는 하나뿐이었으니까."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa",
+						"lines": [
+							"돌아서 왔어요."
+						],
+						"en": [
+							"I took the long way round."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeoksa-granny",
+						"lines": [
+							"살아 계실 때 그러셨지, 몸이 달라져서 올 거라고."
+						],
+						"en": [
+							"She said you’d come back a different size."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He sat down on the step and put on the third pair, and they were too small. He laughed, which nobody on that coast had heard him do before, and kept laughing until the neighbour went to find him some rice wine.",
+						"ko": "그는 툇마루에 앉아 세 번째 짚신을 신었는데 작았다. 그는 웃었고, 그 바닷가에서 아무도 그가 웃는 걸 본 적이 없었는데, 이웃이 막걸리를 가지러 갈 때까지 계속 웃었다."
+					},
+					{
+						"kind": "p",
+						"html": "They hung the mallet in the hall beside the tiger’s skull, where the Ye hung whatever was too big for a house, and it stayed there for most of eight hundred years, which on that coast was not unusual, since the Ye kept things. When Goguryeo finally came down the coast it took most of what was on the walls and wrote down the rest, and the mallet went north with the first load. What happened to it after that belongs to another episode, if it belongs anywhere.",
+						"ko": "그들은 철퇴를 호랑이 머리뼈 곁에 걸었다. 예 사람들은 집에 들이기엔 너무 큰 것을 모두 그 대청에 걸었다. 철퇴는 거기서 팔백 년 가까이 있었는데, 예 사람들은 물건을 간직하는 사람들이라 그 바닷가에서는 별일도 아니었다. 고구려가 마침내 해안으로 내려왔을 때 벽에 걸린 것은 대부분 가져가고 나머지는 적어 갔으며, 철퇴는 첫 짐수레에 실려 북으로 갔다. 그 뒤의 일은 다른 이야기에 속한다. 어디엔가 속한다면."
+					}
+				]
+			}
+		]
 	}
 ]

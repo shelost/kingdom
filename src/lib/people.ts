@@ -14731,6 +14731,52 @@ export const CONCEPTS: Person[] = [
 		family: [{ id: 'ondal', role: 'Son' }],
 		aliases: ["Ondal's Mother", '온달의 어머니']
 	},
+	// Tales from the Margins (docs/brain/story/tales-from-the-margins.md)
+	{
+		id: 'yeoksa',
+		gender: 'm',
+		name: 'Changhae Yeoksa',
+		korean: '창해역사',
+		hanja: '滄海力士',
+		title: 'Strongman of the Blue Sea · Yeo Yongsa of Gangneung',
+		kingdom: 'other',
+		tagline: 'Born in a bucket, and swung the mallet that missed the First Emperor.',
+		quote: 'The horses were walking wrong.',
+		voice:
+			'Slow, plain, and unbothered by what other people find strange. Says what he sees and defers to the clever man who paid for the iron. Korean: 해요체 to strangers, 반말 only with Granny.',
+		arc: 'Egg in a well-bucket on the Ye coast (Gangneung telling, with the egg our own); raised by an old woman; never crossed a ridge. Went west with Zhang Liang, struck the wrong carriage at Bolangsha in 218 BC (Shiji, where he has no name), and then the record falls silent. Our telling sends him home on foot with the mallet, which the Ye hang in the tiger hall.',
+		family: [{ id: 'yeoksa-granny', role: 'Foster mother' }],
+		aliases: ['Changhae Yeoksa', '창해역사', '滄海力士', 'Yeo Yongsa', '여용사', 'Strongman of the Blue Sea']
+	},
+	{
+		id: 'yeoksa-granny',
+		gender: 'f',
+		name: 'Yeoksa’s Granny',
+		korean: '역사의 할멈',
+		kingdom: 'other',
+		tagline: 'Washed greens in the river, and kept what came down it.',
+		quote: 'Everyone I’ve sent over a hill came back a different size.',
+		voice: 'Blunt, practical, loves by packing bags. 반말. Asks nothing she would rather not be told.',
+		arc: 'The old woman of the Ye coast who lifts the bucket out of the river. Gives the boy three pairs of sandals and no instructions.',
+		family: [{ id: 'yeoksa', role: 'Foster son' }],
+		aliases: ['Yeoksa’s Granny', '역사의 할멈']
+	},
+	{
+		id: 'zhangliang',
+		gender: 'm',
+		name: 'Zhang Liang',
+		korean: '장량',
+		hanja: '張良',
+		title: 'Marquis of Liu · Zifang (子房)',
+		kingdom: 'other',
+		died: -186,
+		tagline: 'A nobleman of Han who knocked on the First Emperor’s door for ten years.',
+		quote: 'I was wrong about the carriage.',
+		voice:
+			'Courteous, ruined, exact. Speaks in doors and debts and lets the other man work out the rest. Sure of what emperors do; wrong once, and says so. Korean: 하오체.',
+		arc: 'Shiji, Hereditary House of the Marquis of Liu: his family served Han for five generations; Qin ended it; he spent the fortune on finding a strongman and had a 120-jin iron mallet made. At Bolangsha, 218 BC, it hit a spare carriage. He took another name and hid in Xiapi, and later became Gaozu’s counsellor. The Korean tales place the meeting with the strongman at Gangneung.',
+		aliases: ['Zhang Liang', '장량', '張良', 'Jang Ryang', '장자방', 'Zifang']
+	},
 	// the south before the kingdoms: sodo, the Heaven Lord, iron, beads (samhanCulture.ts)
 	...SAMHAN_CULTURE
 ];
