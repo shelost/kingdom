@@ -36,3 +36,4 @@ __pycache__/
 
 # Stele font: glyphs already drawn, reused by scripts/stele-font/build.mjs
 scripts/.cache/stele-font/
+scripts/.cache/clan-crests/

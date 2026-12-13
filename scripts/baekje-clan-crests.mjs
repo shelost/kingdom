@@ -1,8 +1,10 @@
 // Baekje tile motifs as one-colour vectors, and the Eight Great Clans' crests and banners built from them.
 //   static/motifs/baekje/*.svg + *.png (1024)            the motifs, one colour on a transparent ground
 //   static/crests/baekje-clans/<clan>-crest.svg + .png    round, like an end-tile (1000 px PNG, as the other crests)
-//   static/crests/baekje-clans/<clan>-flag.svg + .png     a 3:4 banner (768×1024 PNG)
-//   static/crests/baekje-clans/sheet.svg + .png           everything side by side
+//   static/motifs/baekje/simple/*.svg + *.png (512)      the simplified motifs: tile silhouettes, and motifs drawn from the clan names
+//   static/crests/baekje-clans/<clan>-crest-alt.svg/.png  the same crest with the house's other motif
+//   static/crests/baekje-clans/<clan>-banner.svg + .png   a 600×1700 swallowtail banner: crest, name in Stele, Hangul beneath (PNG through headless Chrome)
+//   static/crests/baekje-clans/sheet.svg + .png           every crest, banner and name column; static/motifs/baekje/sheet.png the tile motifs
 // The motifs are RECORD (each after a named tile); the crests and banners are INVENTION.
 // See docs/brain/world/baekje-clan-crests.md.
 // CLI: node scripts/baekje-clan-crests.mjs
@@ -11,6 +13,7 @@
 // separate one raised part from another are cut with a mask, so a motif stays one colour on
 // any ground. Ids are prefixed per use so motifs can be dropped into one file many times.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 
@@ -568,67 +571,279 @@ const figure = (key, id) => {
 	return m.draw(id, false);
 };
 
+// ── Simplified motifs (heraldic: few bold shapes, legible at 32 px) ─────────
+// Two kinds. `tile`: a tile motif above, cut down to its silhouette (still RECORD in what it
+// follows, INVENTION in the drawing). `name`: drawn from what the clan's character means or is
+// built from (see the brain note for which readings are the dictionary's and which are guesses).
+
+const wave = (x1, x2, y, amp, n) => {
+	const step = (x2 - x1) / n;
+	let d = `M${x1} ${y}`;
+	for (let i = 0; i < n; i++) {
+		const xa = x1 + step * i;
+		d += `C${f(xa + step / 3)} ${f(y - amp * (i % 2 ? -1 : 1))} ${f(xa + (2 * step) / 3)} ${f(y - amp * (i % 2 ? -1 : 1))} ${f(xa + step)} ${y}`;
+	}
+	return d;
+};
+const roof = 'M110 470L500 170L890 470L820 500L500 262L180 500Z';
+
+function sLotus(id) {
+	const petal = 'M500 400C452 372 398 290 404 214C410 150 456 112 500 104C544 112 590 150 596 214C602 290 548 372 500 400Z';
+	const tips = Array.from({ length: 8 }, (_, i) => polar(345, 45 * i));
+	return relief(id, [{ d: turnAll(8, petal, 0) }, { d: circle(500, 500, 118), gap: 20 }], [
+		...tips.map(([x, y]) => ({ fill: circle(x, y, 26) })),
+		{ d: circle(500, 500, 80), w: 18 }
+	]);
+}
+function sCloud(id) {
+	const arm = 'M462 392C410 300 420 186 520 150C612 118 676 196 636 262C604 314 532 300 540 246';
+	return relief(id, [{ stroke: turnAll(4, arm, 0), w: 62 }, { d: circle(500, 500, 92), gap: 18 }], [{ fill: circle(500, 500, 34) }]);
+}
+function sPhoenix(id) {
+	const body = 'M360 640C352 520 450 450 560 462C650 474 680 560 640 630C600 700 440 724 360 640Z';
+	return relief(
+		id,
+		[
+			{ d: blade([420, 600], [150, 210], 52, -0.14) + blade([410, 620], [110, 380], 46, -0.1) + blade([400, 640], [120, 540], 40, -0.06) },
+			{ d: body, gap: 16 },
+			{ stroke: 'M590 486C650 400 560 340 612 262', w: 62 },
+			{ d: circle(626, 240, 58) },
+			{ d: 'M672 222L768 250L674 268Z' },
+			{ stroke: 'M600 186C572 110 652 74 676 128', w: 28 },
+			{ stroke: 'M520 700L500 850M490 850H540M580 700L596 850M586 850H636', w: 24 }
+		],
+		[{ d: 'M420 600C470 540 560 530 620 580', w: 18 }, { fill: circle(636, 236, 14) }]
+	);
+}
+function sMountains(id) {
+	const peak = (x1, x2, top) => `M${x1} 830V${top + (x2 - x1) / 2}C${x1} ${top - 20} ${x2} ${top - 20} ${x2} ${top + (x2 - x1) / 2}V830Z`;
+	return relief(id, [
+		{ d: peak(170, 390, 420) + peak(610, 830, 420) },
+		{ d: peak(360, 640, 200), gap: 20 },
+		{ d: 'M120 850H880V900H120Z' }
+	]);
+}
+function sDragon(id) {
+	const pts = [];
+	for (let i = 0; i <= 70; i++) {
+		const t = i / 70;
+		pts.push(polar(70 + t * 250, -330 + t * 360));
+	}
+	const spiral = 'M' + pts.map(([x, y]) => `${x} ${y}`).join('L');
+	const [hx, hy] = polar(320, 30);
+	return relief(
+		id,
+		[
+			{ stroke: spiral, w: 100 },
+			{ d: circle(hx + 40, hy - 20, 104), gap: 16 },
+			{ d: blade([hx + 70, hy - 50], [hx + 230, hy - 10], 30, 0.05) + blade([hx + 70, hy + 10], [hx + 210, hy + 50], 24, -0.05) },
+			{ stroke: `M${hx + 20} ${hy - 110}C${hx} ${hy - 190} ${hx - 60} ${hy - 210} ${hx - 100} ${hy - 190}`, w: 34 }
+		],
+		[{ d: spiral, w: 12, dash: '30 24' }, { fill: circle(hx + 66, hy - 40, 18) }]
+	);
+}
+function sCoin(id) {
+	return relief(id, [{ d: circle(500, 500, 400) }], [{ fill: 'M410 410H590V590H410Z' }, { d: circle(500, 500, 330), w: 20 }, { d: 'M370 370H630V630H370Z', w: 20 }]);
+}
+function sChimi(id) {
+	const body = 'M340 860C340 610 360 380 460 230C530 128 620 84 690 112C716 124 712 160 682 164C610 172 568 236 566 340C562 520 604 720 660 860Z';
+	return relief(id, [{ d: body }, { d: 'M280 868H720V918H280Z' }], [
+		{ d: 'M410 840C410 620 430 420 520 270', w: 16 },
+		{ d: 'M480 840C478 640 492 460 560 330', w: 16 },
+		{ d: 'M550 840C546 680 548 540 572 440', w: 16 }
+	]);
+}
+function sFace(id) {
+	const mane = Array.from({ length: 16 }, (_, i) => polar(318, 22.5 * i, 500, 520)).map(([x, y]) => circle(x, y, 64)).join('');
+	return relief(
+		id,
+		[{ d: mane }, { d: circle(500, 520, 300), gap: 18 }, { d: blade([400, 250], [300, 70], 40, 0.12) + blade([600, 250], [700, 70], 40, -0.12), gap: 14 }],
+		[
+			{ fill: circle(400, 470, 62) + circle(600, 470, 62) },
+			{ d: 'M330 380C370 350 420 352 450 380M550 380C580 352 630 350 670 380', w: 22 },
+			{ fill: 'M360 620H640V690C570 740 430 740 360 690Z' }
+		],
+		[{ d: circle(408, 476, 26) + circle(592, 476, 26) }, { d: 'M392 618L426 700L460 618Z' }, { d: 'M540 618L574 700L608 618Z' }]
+	);
+}
+
+// Name motifs.
+function nSandHouse(id) {
+	return relief(id, [
+		{ d: roof },
+		{ d: 'M470 150H530V250H470Z' },
+		{ stroke: wave(200, 800, 610, 36, 4) + wave(200, 800, 720, 36, 4) + wave(200, 800, 830, 36, 4), w: 40 }
+	]);
+}
+function nSwallow(id) {
+	const body = 'M500 160C546 170 556 260 546 370C538 470 522 560 500 610C478 560 462 470 454 370C444 260 454 170 500 160Z';
+	const wing = 'M470 330C370 336 220 410 100 580C250 500 370 462 474 446Z';
+	return relief(id, [{ d: both(wing) }, { d: 'M476 580L396 880L500 666L604 880L524 580Z' }, { d: body, gap: 14 }], [{ fill: circle(484, 214, 12) + circle(516, 214, 12) }]);
+}
+function nTree(id) {
+	return relief(id, [
+		{ stroke: 'M500 870V130', w: 64 },
+		{ stroke: 'M500 290L340 400M500 290L660 400M500 470L290 610M500 470L710 610M500 650L230 820M500 650L770 820', w: 52 },
+		{ d: circle(500, 130, 50) }
+	]);
+}
+function nBlades(id) {
+	return relief(id, [{ d: turnAll(3, blade([500, 470], [500, 70], 110, 0.2)) }, { d: circle(500, 500, 96), gap: 22 }], [{ fill: circle(500, 500, 36) }]);
+}
+function nSun(id) {
+	const ray = 'M470 236L500 80L530 236Z';
+	return relief(id, [{ d: turnAll(12, ray) }, { d: circle(500, 500, 230) }], [{ d: circle(500, 500, 176), w: 20 }]);
+}
+function nHorns(id) {
+	const horn = 'M460 840C250 780 150 520 220 140C260 420 360 620 480 720Z';
+	return relief(id, [{ d: both(horn) }, { d: blade([500, 760], [500, 280], 44), gap: 18 }, { d: 'M440 760H560V800H440Z' }]);
+}
+function nBarley(id) {
+	let grains = '', awns = '';
+	for (let i = 0; i < 5; i++) {
+		const y = 560 - i * 90;
+		for (const s of [-1, 1]) {
+			grains += blade([500, y + 40], [500 + s * 80, y - 50], 34, s * 0.05);
+			awns += `M${500 + s * 80} ${y - 50}L${500 + s * 220} ${y - 220}`;
+		}
+	}
+	return relief(id, [{ stroke: 'M500 900C500 760 520 640 500 140', w: 30 }, { d: grains }, { stroke: awns + 'M500 150L500 40', w: 10 }]);
+}
+function nGrass(id) {
+	const sprout = (x) => blade([x, 420], [x - 110, 150], 44, -0.12) + blade([x, 420], [x + 110, 150], 44, 0.12);
+	return relief(id, [{ d: sprout(340) + sprout(660) }, { stroke: 'M120 450H880', w: 40 }, { d: circle(500, 690, 170) }], [{ fill: 'M470 520L500 600L530 520Z' }]);
+}
+function nWallsAxe(id) {
+	return relief(
+		id,
+		[
+			{ d: 'M140 140H860V860H140ZM220 220V780H780V220Z', rule: 'evenodd' },
+			{ stroke: 'M330 720L660 300', w: 40 },
+			{ d: blade([560, 250], [770, 380], 48, 0.06), gap: 14 },
+			{ d: 'M300 380H460V500H300Z' }
+		],
+		[...[260, 420, 580, 740].map((x) => ({ fill: `M${x - 30} 130H${x + 30}V170H${x - 30}Z` })), { fill: 'M334 412H426V468H334Z' }]
+	);
+}
+function nRoofWoman(id) {
+	return relief(id, [{ d: roof }, { d: 'M470 150H530V250H470Z' }, { d: circle(500, 470, 82) }, { d: 'M500 570C400 584 350 760 280 880H720C650 760 600 584 500 570Z' }], [{ d: 'M390 700C450 740 550 740 610 700', w: 22 }]);
+}
+
+export const SIMPLE = {
+	'lotus': { draw: sLotus, en: 'Lotus', ko: '연화', kind: 'tile', after: 'lotus-sabi' },
+	'cloud': { draw: sCloud, en: 'Cloud scrolls', ko: '운문', kind: 'tile', after: 'cloud-scroll' },
+	'phoenix': { draw: sPhoenix, en: 'Phoenix', ko: '봉황', kind: 'tile', after: 'oeri-phoenix' },
+	'peaks': { draw: sMountains, en: 'Three peaks', ko: '삼산', kind: 'tile', after: 'oeri-landscape' },
+	'dragon': { draw: sDragon, en: 'Coiled dragon', ko: '반룡', kind: 'tile', after: 'oeri-dragon' },
+	'coin': { draw: sCoin, en: 'Coin', ko: '오수전', kind: 'tile', after: 'muryeong-coin' },
+	'chimi': { draw: sChimi, en: 'Chimi', ko: '치미', kind: 'tile', after: 'chimi' },
+	'face': { draw: sFace, en: 'Guardian face', ko: '귀면', kind: 'tile', after: 'ghost-face' },
+	'sand-house': { draw: nSandHouse, en: 'House on the sand', ko: '沙宅', kind: 'name', reads: '沙 sand (water over scattered stones) + 宅 dwelling' },
+	'swallow': { draw: nSwallow, en: 'Swallow', ko: '燕', kind: 'name', reads: '燕 is a swallow; the character is a drawing of one' },
+	'tree': { draw: nTree, en: 'Tree', ko: '木', kind: 'name', reads: '木 is a tree, drawn with branches and roots' },
+	'three-blades': { draw: nBlades, en: 'Three blades', ko: '刕', kind: 'name', reads: '刕 is three 刀 knives; the record’s other spelling 劦 is three 力, joined strength' },
+	'sun': { draw: nSun, en: 'Sun', ko: '解 = 해', kind: 'name', reads: '解 read as a spelling of native 해, the sun, as in Haemosu (a reading, not settled)' },
+	'horns': { draw: nHorns, en: 'Horns and knife', ko: '解', kind: 'name', reads: '解 is 角 horn + 刀 knife + 牛 ox: cutting the horn from an ox (Shuowen)' },
+	'barley': { draw: nBarley, en: 'Barley', ko: '牟', kind: 'name', reads: '牟 stands for barley in 來牟, wheat and barley (Book of Songs)' },
+	'grass': { draw: nGrass, en: 'Grass on white', ko: '苩', kind: 'name', reads: '苩 is 艹 grass over 白 white' },
+	'walls-axe': { draw: nWallsAxe, en: 'Walls and axe', ko: '國', kind: 'name', reads: '國 is walls 囗 round 或: a dagger-axe 戈 guarding a town 口 (Shuowen)' },
+	'roof-woman': { draw: nRoofWoman, en: 'Under the roof', ko: '安', kind: 'name', reads: '安 is 女 a woman under 宀 a roof: peace (Shuowen)' }
+};
+
 // ── The Eight Great Clans (대성팔족) ─────────────────────────────────────────
 
 const GOLD = '#d9b45f', SILVER = '#dcd8cb', BRONZE = '#c48c52', CREAM = '#efe4c8';
+// `mon`: the motif on the crest (one of SIMPLE). `alt`: the other one offered for the house.
 export const CLANS = [
-	{ id: 'clan-satek', slug: 'satek', en: 'Satek', ko: '사택', hanja: '沙宅', motif: 'oeri-phoenix', field: '#4a2560', metal: GOLD,
-		why: 'The queen’s house and the Prime Minister’s chair, seated in Sabi itself: the royal bird, purple for the first rank.' },
-	{ id: 'clan-yunbi', slug: 'yunbi', en: 'Yunbi', ko: '연비', hanja: '燕比', motif: 'cloud-scroll', field: '#1e5562', metal: SILVER,
-		why: 'Harbour arithmetic and berths: eight eddies turning round a still centre, sea-green.' },
-	{ id: 'clan-jinmo', slug: 'jinmo', en: 'Jinmo', ko: '진모', hanja: '眞牟', motif: 'lotus-sabi', field: '#9a2b22', metal: GOLD,
+	{ id: 'clan-satek', slug: 'satek', en: 'Satek', ko: '사택', hanja: '沙宅', mon: 'phoenix', alt: 'sand-house', field: '#4a2560', metal: GOLD,
+		why: 'The queen’s house and the Prime Minister’s chair, seated in Sabi: the royal bird, purple for the first rank.' },
+	{ id: 'clan-yunbi', slug: 'yunbi', en: 'Yunbi', ko: '연비', hanja: '燕比', mon: 'swallow', alt: 'cloud', field: '#1e5562', metal: SILVER,
+		why: '燕 is the swallow: a harbour house, quick between the berths, silver on sea green.' },
+	{ id: 'clan-jinmo', slug: 'jinmo', en: 'Jinmo', ko: '진모', hanja: '眞牟', mon: 'lotus', alt: 'barley', field: '#9a2b22', metal: GOLD,
 		why: 'The prestige house, seated at Yeongi by the Buddhist stele of 673: the Sabi lotus on scarlet, the second rank.' },
-	{ id: 'clan-mokli', slug: 'mokli', en: 'Mokli', ko: '목리', hanja: '木刕', motif: 'oeri-landscape', field: '#2e5233', metal: CREAM,
-		why: '木, timber: wooded peaks on pine green, the hills that build the eastern ships.' },
-	{ id: 'clan-hae', slug: 'hae', en: 'Hae', ko: '해', hanja: '解', motif: 'oeri-dragon', field: '#1c3768', metal: SILVER,
-		why: 'Coast salt and fleets, and the oldest name of the eight (the Buyeo 解): the dragon of the waters, deep blue.' },
-	{ id: 'clan-baek', slug: 'baek', en: 'Bek', ko: '백', hanja: '苩', motif: 'muryeong-coin', field: '#b9872c', metal: '#3a2414',
+	{ id: 'clan-mokli', slug: 'mokli', en: 'Mokli', ko: '목리', hanja: '木刕', mon: 'tree', alt: 'three-blades', field: '#2e5233', metal: CREAM,
+		why: '木 is a tree: the timber of the hills that build the eastern ships, on pine green.' },
+	{ id: 'clan-hae', slug: 'hae', en: 'Hae', ko: '해', hanja: '解', mon: 'sun', alt: 'dragon', field: '#1c3768', metal: GOLD,
+		why: '解 read as 해, the sun, the oldest name of the eight (the Buyeo 解, Haemosu’s line): gold sun on deep blue.' },
+	{ id: 'clan-baek', slug: 'baek', en: 'Bek', ko: '백', hanja: '苩', mon: 'coin', alt: 'grass', field: '#b9872c', metal: '#3a2414',
 		why: 'Seated at Ungjin, where Muryeong was buried with wuzhu coins and a deed for ten thousand cash: the coin on ochre.' },
-	{ id: 'clan-guk', slug: 'guk', en: 'Guk', ko: '국', hanja: '國', motif: 'chimi', field: '#1d1b1a', metal: GOLD,
-		why: '國, the state: the chimi that crowns the ridge of every hall of state, gold on black, as the house that ends in 655.' },
-	{ id: 'clan-ahn', slug: 'ahn', en: 'Ahn', ko: '안', hanja: '安', motif: 'oeri-monster-rocks', field: '#6a3b22', metal: BRONZE,
-		why: '安, peace, kept at Hanbat on the road to the Charcoal Pass: the guardian on the rocks, bronze on earth red.' }
+	{ id: 'clan-guk', slug: 'guk', en: 'Guk', ko: '국', hanja: '國', mon: 'chimi', alt: 'walls-axe', field: '#1d1b1a', metal: GOLD,
+		why: '國, the state: the chimi that crowns every hall of state, gold on black, for the house that ends in 655.' },
+	{ id: 'clan-ahn', slug: 'ahn', en: 'Ahn', ko: '안', hanja: '安', mon: 'face', alt: 'roof-woman', field: '#6a3b22', metal: BRONZE,
+		why: '安, peace, kept at Hanbat on the road to the Charcoal Pass: the guardian face, bronze on earth red.' }
 ];
 
-/** The roundel figures drawn smaller in their box get a little more room. */
-const GROW = { 'oeri-phoenix': 1.2, 'oeri-dragon': 1.14, 'cloud-scroll': 1.1 };
+// ── Lettering: Stele for the hanja; Noto Sans KR ExtraBold, rounded by a filter, for the Hangul ──
+// Stele holds hanja only (docs/brain/art/stele-font.md). Noto Sans KR is the Hangul the site already
+// loads; at ExtraBold its strokes are even like Stele's, and the filter rounds its corners the same way.
+const STELE_FILES = fs.readdirSync(STATIC + 'fonts/stele').filter((n) => n.endsWith('.woff')).sort();
+const fontCSS = (base) =>
+	STELE_FILES.map((n, i) => `@font-face{font-family:'Stele${i}';src:url('${base}${n}') format('woff');}`).join('');
+const HANJA_FACE = STELE_FILES.map((_, i) => `'Stele${i}'`).join(',') + `,'Noto Serif KR',serif`;
+const HANGUL_FACE = `'Noto Sans KR',sans-serif" font-weight="800`;
+const IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@800&display=block');`;
+const SOFTEN = (id) =>
+	`<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/><feComponentTransfer><feFuncA type="linear" slope="10" intercept="-4.5"/></feComponentTransfer></filter>`;
 
-function crestSVG(c, size = 500) {
-	const id = `${c.slug}-crest`;
-	const s = 0.37 * (GROW[c.motif] ?? 1);
-	return `<svg width="${size}" height="${size}" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-<title>${c.en} ${c.ko} ${c.hanja}: crest (invention, after the ${MOTIFS[c.motif].en})</title>
-<g id="field"><circle cx="250" cy="250" r="244" fill="${c.field}"/></g>
-<g id="border" fill="${c.metal}" stroke="${c.metal}">
+/** A vertical column of characters, centred on x, starting at y (top of the first character). */
+function column(text, x, y, size, face, color, gap = 0.08, filter = '') {
+	return [...text]
+		.map((ch, i) => `<text x="${x}" y="${f(y + size * (i * (1 + gap) + 0.86))}" font-size="${size}" text-anchor="middle" font-family="${face}" fill="${color}"${filter ? ` filter="url(#${filter})"` : ''}>${ch}</text>`)
+		.join('');
+}
+
+function crestInner(c, id, mon = c.mon) {
+	const s = 0.4;
+	return `<circle cx="250" cy="250" r="244" fill="${c.field}"/>
+<g fill="${c.metal}" stroke="${c.metal}">
 <circle cx="250" cy="250" r="236" fill="none" stroke-width="16"/>
 <circle cx="250" cy="250" r="198" fill="none" stroke-width="4"/>
 <g stroke="none">${Array.from({ length: 40 }, (_, i) => { const [x, y] = polar(214, 9 * i, 250, 250); return `<circle cx="${x}" cy="${y}" r="7"/>`; }).join('')}</g>
 </g>
-<g id="motif" color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${figure(c.motif, id)}</g>
+<g color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${SIMPLE[mon].draw(id)}</g>`;
+}
+
+function crestSVG(c, mon = c.mon) {
+	return `<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${c.en} ${c.ko} ${c.hanja}: crest (invention), ${SIMPLE[mon].en}</title>
+${crestInner(c, `${c.slug}-${mon}`, mon)}
 </svg>
 `;
 }
 
-function flagSVG(c) {
-	const id = `${c.slug}-flag`;
-	const s = 0.46 * (GROW[c.motif] ?? 1);
-	const corner = (x, y, deg) => `<path transform="translate(${x} ${y}) rotate(${deg})" d="M0 0L54 0C54 22 40 34 22 30C30 46 22 58 0 54Z"/>`;
-	const beadsAlong = () => {
-		let out = '';
-		for (let x = 72; x <= 528; x += 24) out += `<circle cx="${x}" cy="60" r="6"/><circle cx="${x}" cy="740" r="6"/>`;
-		for (let y = 84; y <= 716; y += 24) out += `<circle cx="60" cy="${y}" r="6"/><circle cx="540" cy="${y}" r="6"/>`;
-		return out;
-	};
-	return `<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-<title>${c.en} ${c.ko} ${c.hanja}: banner (invention, after the ${MOTIFS[c.motif].en})</title>
-<g id="field"><rect width="600" height="800" fill="${c.field}"/></g>
-<g id="border" fill="${c.metal}">
-<rect x="18" y="18" width="564" height="764" fill="none" stroke="${c.metal}" stroke-width="12"/>
-<rect x="80" y="80" width="440" height="640" fill="none" stroke="${c.metal}" stroke-width="4"/>
-${beadsAlong()}
-${corner(86, 86, 0)}${corner(514, 86, 90)}${corner(514, 714, 180)}${corner(86, 714, 270)}
+/** The banner: 600 × 1700, swallowtail foot, the crest at the head, the name in Stele down the middle, Hangul beneath. */
+const BW = 600, BH = 1700;
+function bannerInner(c, id) {
+	const m = c.metal;
+	const n = [...c.hanja].length;
+	const hs = n === 1 ? 330 : 250; // hanja size
+	const ks = 118; // hangul size
+	const hBlock = hs * (n + (n - 1) * 0.08);
+	const kBlock = ks * ([...c.ko].length * 1.08 - 0.08);
+	const top = 590, bottom = 1400;
+	const gapMid = 60;
+	const y0 = f(top + (bottom - top - hBlock - gapMid - kBlock) / 2);
+	const yK = f(y0 + hBlock + gapMid);
+	const beads = [];
+	for (let y = 120; y <= 1500; y += 30) beads.push(`<circle cx="62" cy="${y}" r="6"/><circle cx="538" cy="${y}" r="6"/>`);
+	return `<defs>${SOFTEN(id + '-soft')}<clipPath id="${id}-clip"><path d="M0 0H${BW}V${BH}L${BW / 2} 1560L0 ${BH}Z"/></clipPath></defs>
+<path d="M0 0H${BW}V${BH}L${BW / 2} 1560L0 ${BH}Z" fill="${c.field}"/>
+<g clip-path="url(#${id}-clip)" fill="none" stroke="${m}">
+<path d="M24 24H${BW - 24}V${BH - 36}L${BW / 2} 1536L24 ${BH - 36}Z" stroke-width="14" stroke-linejoin="round"/>
+<path d="M86 92H${BW - 86}V1468L${BW / 2} 1420L86 1468Z" stroke-width="4" stroke-linejoin="round"/>
 </g>
-<g id="motif" color="${c.metal}" fill="${c.metal}" transform="translate(${f(300 - 500 * s)} ${f(400 - 500 * s)}) scale(${s})">${figure(c.motif, id)}</g>
+<g fill="${m}">${beads.join('')}</g>
+<rect x="0" y="0" width="${BW}" height="20" fill="${m}"/>
+<g transform="translate(${f(BW / 2 - 210)} 100) scale(0.84)">${crestInner(c, id + '-c')}</g>
+<g fill="${m}"><path d="M300 ${f(y0 - 44)}l16 16l-16 16l-16 -16z"/><path d="M300 ${f(yK - 52)}l12 12l-12 12l-12 -12z"/></g>
+${column(c.hanja, BW / 2, y0, hs, HANJA_FACE, m)}
+${column(c.ko, BW / 2, yK, ks, HANGUL_FACE, m, 0.08, id + '-soft')}`;
+}
+function bannerSVG(c, fontBase = '/fonts/stele/') {
+	return `<svg width="${BW}" height="${BH}" viewBox="0 0 ${BW} ${BH}" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${c.en} ${c.ko} ${c.hanja}: banner (invention)</title>
+<style>${IMPORT}${fontCSS(fontBase)}</style>
+${bannerInner(c, c.slug + '-banner')}
 </svg>
 `;
 }
@@ -641,37 +856,72 @@ function motifSVG(key) {
 </svg>
 `;
 }
+function simpleSVG(key) {
+	const m = SIMPLE[key];
+	const note = m.kind === 'tile' ? `simplified after ${MOTIFS[m.after].en}` : `from the character: ${m.reads}`;
+	return `<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>${m.en} ${m.ko}: ${note}</title>
+<g id="${key}" color="${INK}" fill="${INK}">${m.draw(key)}</g>
+</svg>
+`;
+}
 
-function sheetSVG() {
+/** The detailed tile motifs on their own sheet (resvg: no lettering beyond labels). */
+function motifSheetSVG() {
 	const keys = Object.keys(MOTIFS);
 	const W = 2400, cell = 280, pad = 60;
-	const motifRows = Math.ceil(keys.length / 8);
-	const H = 190 + motifRows * (cell + 70) + 60 + cell + 30 + cell * 0.75 * 1.333 + 110;
-	let out = `<svg width="${W}" height="${f(H)}" viewBox="0 0 ${W} ${f(H)}" xmlns="http://www.w3.org/2000/svg" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
-<rect width="${W}" height="${f(H)}" fill="#f3ecdd"/>
-<text x="${pad}" y="90" font-size="54" font-weight="700" fill="#2a2420">Baekje tile motifs and the Eight Great Clans · 백제 기와 문양과 대성팔족</text>
-<text x="${pad}" y="140" font-size="26" fill="#5b5048">Motifs: RECORD, each after a named tile. Crests and banners: INVENTION; no Baekje clan heraldry is known. docs/brain/world/baekje-clan-crests.md</text>
-`;
-	let y = 190;
+	const rows = Math.ceil(keys.length / 8);
+	const H = 190 + rows * (cell + 70) + 20;
+	let out = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<rect width="${W}" height="${H}" fill="#f3ecdd"/>
+<text x="${pad}" y="90" font-size="54" font-weight="700" fill="${INK}">Baekje tile motifs · 백제 기와 문양</text>
+<text x="${pad}" y="140" font-size="26" fill="#5b5048">RECORD: each after a named tile, traced and simplified to one colour. docs/brain/world/baekje-clan-crests.md</text>`;
 	keys.forEach((k, i) => {
-		const col = i % 8, row = Math.floor(i / 8);
-		const x = pad + col * ((W - 2 * pad) / 8);
-		const yy = y + row * (cell + 70);
-		out += `<g transform="translate(${f(x)} ${yy}) scale(${cell / 1000})" color="${INK}" fill="${INK}">${MOTIFS[k].draw('sheet-' + k)}</g>`;
-		out += `<text x="${f(x + cell / 2)}" y="${yy + cell + 30}" font-size="22" text-anchor="middle" fill="#2a2420">${MOTIFS[k].en}</text>`;
-		out += `<text x="${f(x + cell / 2)}" y="${yy + cell + 56}" font-size="19" text-anchor="middle" fill="#6b6058">${k}.svg</text>`;
+		const x = pad + (i % 8) * ((W - 2 * pad) / 8), y = 190 + Math.floor(i / 8) * (cell + 70);
+		out += `<g transform="translate(${f(x)} ${y}) scale(${cell / 1000})" color="${INK}" fill="${INK}">${MOTIFS[k].draw('ms-' + k)}</g>`;
+		out += `<text x="${f(x + cell / 2)}" y="${y + cell + 30}" font-size="22" text-anchor="middle" fill="${INK}">${MOTIFS[k].en}</text>`;
+		out += `<text x="${f(x + cell / 2)}" y="${y + cell + 56}" font-size="19" text-anchor="middle" fill="#6b6058">${k}.svg</text>`;
 	});
-	y += motifRows * (cell + 70) + 60;
-	const colW = (W - 2 * pad) / 8;
+	return out + '</svg>\n';
+}
+
+/** Everything for the clans on one page: the simplified motifs, then per house the crest, the banner, the name columns and the other motif. */
+function clanSheetSVG(fontBase) {
+	const W = 2640, pad = 60, col = (W - 2 * pad) / 8;
+	const keys = Object.keys(SIMPLE);
+	const mc = 120; // simplified motif cell
+	const perRow = 18;
+	const yMotifs = 200;
+	const yCrest = yMotifs + mc + 120;
+	const crest = 250, bw = 230, bh = bw * (BH / BW);
+	const yBanner = yCrest + crest + 40;
+	const yNames = yBanner + bh + 50;
+	const yAlt = yNames + 330;
+	const H = yAlt + 210;
+	const paper = '#f3ecdd';
+	let out = `<svg width="${W}" height="${f(H)}" viewBox="0 0 ${W} ${f(H)}" xmlns="http://www.w3.org/2000/svg" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<style>${IMPORT}${fontCSS(fontBase)}</style>
+<defs>${SOFTEN('sheet-soft')}</defs>
+<rect width="${W}" height="${f(H)}" fill="${paper}"/>
+<text x="${pad}" y="88" font-size="54" font-weight="700" fill="${INK}">The Eight Great Clans of Baekje · 백제 대성팔족</text>
+<text x="${pad}" y="134" font-size="25" fill="#5b5048">The eight houses are RECORD (Book of Sui). Crests, banners and colours are INVENTION: no Baekje clan heraldry is known. Hanja in Stele; Hangul in Noto Sans KR ExtraBold, rounded to match.</text>`;
+	keys.forEach((k, i) => {
+		const x = pad + i * ((W - 2 * pad) / perRow) + ((W - 2 * pad) / perRow - mc) / 2;
+		out += `<g transform="translate(${f(x)} ${yMotifs}) scale(${mc / 1000})" color="${INK}" fill="${INK}">${SIMPLE[k].draw('sm-' + k)}</g>`;
+		out += `<text x="${f(x + mc / 2)}" y="${yMotifs + mc + 30}" font-size="17" text-anchor="middle" fill="${SIMPLE[k].kind === 'name' ? '#8a3a22' : '#5b5048'}">${SIMPLE[k].en}</text>`;
+	});
+	out += `<text x="${pad}" y="${yMotifs - 22}" font-size="20" fill="#5b5048">Simplified motifs (simple/*.svg): grey = cut down from a tile; red = drawn from what a clan’s character means</text>`;
 	CLANS.forEach((c, i) => {
-		const x = pad + i * colW + (colW - cell) / 2;
-		out += `<g transform="translate(${f(x)} ${y}) scale(${cell / 500})">${crestSVG(c).replace(/<\?xml[^>]*>|<svg[^>]*>|<\/svg>|<title>.*?<\/title>/g, '').replaceAll(`${c.slug}-crest`, `sheet-${c.slug}-crest`)}</g>`;
-		const fy = y + cell + 30;
-		const fw = cell * 0.75;
-		out += `<g transform="translate(${f(x + (cell - fw) / 2)} ${fy}) scale(${fw / 600})">${flagSVG(c).replace(/<svg[^>]*>|<\/svg>|<title>.*?<\/title>/g, '').replaceAll(`${c.slug}-flag`, `sheet-${c.slug}-flag`)}</g>`;
-		const ty = fy + fw * 1.333 + 46;
-		out += `<text x="${f(x + cell / 2)}" y="${f(ty)}" font-size="34" font-weight="700" text-anchor="middle" fill="#2a2420">${c.ko} ${c.hanja}</text>`;
-		out += `<text x="${f(x + cell / 2)}" y="${f(ty + 34)}" font-size="22" text-anchor="middle" fill="#5b5048">${c.en} · ${MOTIFS[c.motif].en}</text>`;
+		const cx = pad + i * col + col / 2;
+		out += `<g transform="translate(${f(cx - crest / 2)} ${yCrest}) scale(${crest / 500})">${crestInner(c, 'sh-' + c.slug)}</g>`;
+		out += `<g transform="translate(${f(cx - bw / 2)} ${yBanner}) scale(${bw / BW})">${bannerInner(c, 'shb-' + c.slug)}</g>`;
+		// the names alone, in ink: hanja and hangul columns side by side
+		const n = [...c.hanja].length, hs = n === 1 ? 120 : 100, ks = 72;
+		out += column(c.hanja, f(cx - 50), yNames, hs, HANJA_FACE, INK);
+		out += column(c.ko, f(cx + 62), yNames + 10, ks, HANGUL_FACE, INK, 0.12, 'sheet-soft');
+		out += `<text x="${f(cx)}" y="${yAlt - 40}" font-size="24" font-weight="700" text-anchor="middle" fill="${INK}">${c.en} · ${SIMPLE[c.mon].en}</text>`;
+		out += `<g transform="translate(${f(cx - 60)} ${yAlt}) scale(0.24)">${crestInner(c, 'sha-' + c.slug, c.alt)}</g>`;
+		out += `<text x="${f(cx)}" y="${yAlt + 160}" font-size="19" text-anchor="middle" fill="#6b6058">or: ${SIMPLE[c.alt].en}</text>`;
 	});
 	return out + '</svg>\n';
 }
@@ -681,22 +931,46 @@ function png(svg, file, width) {
 	fs.writeFileSync(file, r.render().asPng());
 }
 
-fs.mkdirSync(MOTIF_DIR, { recursive: true });
+/** Lettered pages go through headless Chrome, which loads Stele and the Hangul face. */
+const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const TMP = fileURLToPath(new URL('./.cache/clan-crests/', import.meta.url));
+function chromePNG(svg, file, w, h, scale = 1) {
+	fs.mkdirSync(TMP, { recursive: true });
+	const html = TMP + 'page.html';
+	fs.writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style>${svg}`);
+	const r = spawnSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--force-device-scale-factor=${scale}`, '--default-background-color=00000000', `--window-size=${w},${h}`, '--virtual-time-budget=15000', `--screenshot=${file}`, 'file://' + html], { stdio: 'ignore' });
+	if (r.status !== 0 || !fs.existsSync(file)) throw new Error('Chrome did not write ' + file);
+}
+
+const SIMPLE_DIR = MOTIF_DIR + 'simple/';
+const LOCAL_FONTS = 'file://' + STATIC + 'fonts/stele/';
+fs.mkdirSync(SIMPLE_DIR, { recursive: true });
 fs.mkdirSync(CREST_DIR, { recursive: true });
 for (const key of Object.keys(MOTIFS)) {
 	const svg = motifSVG(key);
 	fs.writeFileSync(MOTIF_DIR + key + '.svg', svg);
 	png(svg, MOTIF_DIR + key + '.png', 1024);
 }
+for (const key of Object.keys(SIMPLE)) {
+	const svg = simpleSVG(key);
+	fs.writeFileSync(SIMPLE_DIR + key + '.svg', svg);
+	png(svg, SIMPLE_DIR + key + '.png', 512);
+}
 for (const c of CLANS) {
 	const crest = crestSVG(c);
 	fs.writeFileSync(CREST_DIR + `${c.slug}-crest.svg`, crest);
 	png(crest, CREST_DIR + `${c.slug}-crest.png`, 1000);
-	const flag = flagSVG(c);
-	fs.writeFileSync(CREST_DIR + `${c.slug}-flag.svg`, flag);
-	png(flag, CREST_DIR + `${c.slug}-flag.png`, 768);
+	const alt = crestSVG(c, c.alt);
+	fs.writeFileSync(CREST_DIR + `${c.slug}-crest-alt.svg`, alt);
+	png(alt, CREST_DIR + `${c.slug}-crest-alt.png`, 500);
+	fs.writeFileSync(CREST_DIR + `${c.slug}-banner.svg`, bannerSVG(c));
+	chromePNG(bannerSVG(c, LOCAL_FONTS), CREST_DIR + `${c.slug}-banner.png`, BW, BH);
 }
-const sheet = sheetSVG();
-fs.writeFileSync(CREST_DIR + 'sheet.svg', sheet);
-png(sheet, CREST_DIR + 'sheet.png', 2400);
-console.log(`wrote ${Object.keys(MOTIFS).length} motifs, ${CLANS.length} crests and banners, and the sheet`);
+const ms = motifSheetSVG();
+fs.writeFileSync(MOTIF_DIR + 'sheet.svg', ms);
+png(ms, MOTIF_DIR + 'sheet.png', 2400);
+fs.writeFileSync(CREST_DIR + 'sheet.svg', clanSheetSVG('/fonts/stele/'));
+const sheet = clanSheetSVG(LOCAL_FONTS);
+const H = +sheet.match(/height="([\d.]+)"/)[1];
+chromePNG(sheet, CREST_DIR + 'sheet.png', 2640, Math.ceil(H));
+console.log(`wrote ${Object.keys(MOTIFS).length} tile motifs, ${Object.keys(SIMPLE).length} simplified motifs, ${CLANS.length} crests, alternates and banners, and the sheets`);
