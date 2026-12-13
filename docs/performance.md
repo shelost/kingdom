@@ -169,7 +169,8 @@ on programs. The warm-up helps most there, but that case could not be timed twic
   drawing on its first read, not the number of reads; reading the mask once or per mouth was no
   faster.
 - **The Baekje tiles' height paint (relicBaekjeTiles.ts), ~1.8 s in the crowns hall:** a canvas blur
-  over many shapes. Blurring once instead would change the pixels.
+  over many shapes. Blurring once instead would change the pixels. (Gone 2026-12-12: the two bricks are
+  now baked glbs in the Baekje tiles row, `baekjeTiles.ts`, and the code version was removed.)
 - **`reliefPaint`'s per-pixel loop:** hoisting the image arrays gave identical pixels and no
   measurable time; not landed.
 - **The crow-cap normal map per figure** (brain: long runs and known leaks) still waits for the

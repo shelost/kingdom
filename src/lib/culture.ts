@@ -737,8 +737,49 @@ export const CULTURE: Person[] = [
 		nature:
 			'FINDS: palaces, temples and great houses of all three kingdoms were roofed in fired tile: broad concave tiles below, half-round tiles over the joints, and at the eaves a round end-tile (수막새) moulded with a lotus once Buddhism came. Goguryeo’s petals are sharp and ridged, Baekje’s broad and soft with upturned tips, Silla’s by the seventh century framed in a ring of beads. The face tile from the Yeongmyosa site in Gyeongju (7th century, Treasure 2010) is the “smile of Silla”. RECORD: the Samguk Sagi says that at Silla’s height in 880 the houses of the capital were roofed with tile, not thatch (Heongang 6). READING: the petal counts and measures of the hall’s four. INVENTION: none.',
 		arc: 'A roof of tile is a claim: a temple, a palace, a rich man. The common people live under thatch. In the chronicle a burning city is seen from far off by its tile roofs falling in, and an archaeologist’s rule of thumb runs through the wiki: tell me the lotus and I will tell you the kingdom.',
-		examples: [{ name: 'Lotus end-tiles of the three kingdoms', ko: '삼국의 연화문 수막새', note: 'Excavated kinds; the face tile is one piece.', model: 'lotus-end-tiles' }],
+		examples: [
+			{ name: 'Lotus end-tiles of the three kingdoms', ko: '삼국의 연화문 수막새', note: 'Excavated kinds; the face tile is one piece.', model: 'lotus-end-tiles' },
+			{ name: 'Every kind of Baekje tile', ko: '백제의 기와와 전돌', note: 'See Baekje Tiles and Bricks.', model: 'baekje-end-tiles-sabi' }
+		],
 		aliases: ['Roof tiles', '기와', '瓦', 'end-tile', '수막새', 'lotus tile', '연화문 수막새', 'smile of Silla', '신라의 미소', '얼굴무늬 수막새']
+	}),
+	c('home', {
+		id: 'baekjetiles',
+		origin: 'korea',
+		region: 'baekje',
+		name: 'Baekje Tiles and Bricks',
+		korean: '백제의 기와와 전돌',
+		hanja: '百濟 瓦塼',
+		kingdom: 'baekje',
+		color: '#6e6c68',
+		title: 'The softest lotus, and a landscape underfoot',
+		tagline: 'Baekje taught Japan to roof a temple, and its bricks hold the first landscapes in Korean art.',
+		nature:
+			'FINDS, by capital. HANSEONG (Seoul, to 475): round end-tiles (수막새) only at Pungnap-toseong, Mongchon-toseong and Seokchon-dong; the commonest is the coin pattern (전문, 錢文), a cross of doubled lines dividing four fields, found in Baekje and nowhere else; also a beast face (수면문, Pungnap 2008, compared with Eastern Jin) and the first lotus, drawn in outline inside the cross; flat tiles beaten with cord and lattice paddles. UNGJIN (Gongju, 475–538): eight broad single petals round a pod of seeds; scholars sort them by the petal’s tip, a round knob (원형돌기식), a small point (삼각돌기식) or a pointed willow leaf (판단첨형식); the Daetongsa site alone has 13 types; the brick tombs of the kings: Muryeong’s (525), built of more than 28 kinds of moulded brick, lotus in a diagonal lattice on the long faces and half a lotus on the ends, two ends making one flower; Songsan-ri tomb 6, built of coin-pattern bricks, one brick of its blocking cut 梁官瓦爲師矣 (reading disputed), and the sealing bricks of Muryeong’s tomb, one incised …士壬辰年作 (512). SABI (Buyeo, 538–660): the round-knob lotus of the palace and the temples, the lifted point, the ridged and the split petal, the whorl; stamped tiles (인각와) with the ward and grade (上部甲瓦, 前部乙瓦), a year (丁巳, 己丑) or 首府, most from Gwanbuk-ri and Busosanseong; the eight patterned bricks of Oe-ri (Treasure 343, dug 1937, National Museum of Korea): landscape, phoenix on the landscape, ghost on the landscape, ghost on a lotus, coiled dragon, phoenix, lotus and whorled cloud, each about 29 cm square and 4 cm thick; ridge-end chimi of the Busosan temple site (91.4 cm) and of Wangheungsa (123 cm, the oldest known, a temple founded in 577). IKSAN (7th century): Mireuksa’s six-petal tile (14 cm, with its round tile 39.4 cm), the seven-seed tile with traces of vermilion, the stamen-and-child-leaf type of Wanggung-ri and Mireuksa, green-glazed rafter tiles, the Mireuksa chimi (99 cm, made in two halves), and the ghost-face eave tile with honeysuckle (Jeseoksa, Mireuksa), the first patterned Baekje eave-end flat tile. RECORD: Nihon Shoki, Sushun 1 (588): Baekje sends tile-makers (瓦博士) with monks and temple carpenters to build Asuka-dera. READING: the diameters and brick sizes the sources do not give, every stroke of the moulded pictures, which edge each fragment lost. INVENTION: the Tile Masters under Manamun, in the chronicle.',
+		arc: 'Baekje is the kingdom of the soft lotus and the walked-on landscape. In the chronicle its tile-makers are a guild with its own kilns and marks, the stamps are how a reader learns which ward built what, and the bricks of Oe-ri are the floor of a royal temple in Sabi. The four-brick flower that only appears when the bricks are laid together is the chronicle’s figure for Baekje itself: whole only in its joins. When Sabi burns in 660 its roofs come down in exactly these pieces, and the archaeologists of 1937 pick them up.',
+		examples: [
+			{ name: 'End-tiles of Hanseong', ko: '한성기 수막새', note: 'Excavated kinds; the faces drawn after the type.', model: 'baekje-end-tiles-hanseong' },
+			{ name: 'Lotus end-tiles of Ungjin', ko: '웅진기 연화문 수막새', note: 'Excavated kinds, by the shape of the petal’s tip.', model: 'baekje-end-tiles-ungjin' },
+			{ name: 'Lotus end-tiles of Sabi', ko: '사비기 연화문 수막새', note: 'Excavated kinds.', model: 'baekje-end-tiles-sabi' },
+			{ name: 'End-tiles of Iksan', ko: '익산 수막새', note: 'Two measured pieces of Mireuksa, and kinds.', model: 'baekje-end-tiles-iksan' },
+			{ name: 'Landscape brick of Oe-ri', ko: '외리 산경문전', note: 'Treasure 343.', model: 'sansumunjeon' },
+			{ name: 'Phoenix on the landscape', ko: '산수봉황문전', note: 'Treasure 343.', model: 'sansubonghwangmunjeon' },
+			{ name: 'Ghost on the landscape', ko: '산수귀형문전', note: 'Treasure 343.', model: 'sansugwihyeongmunjeon' },
+			{ name: 'Ghost on a lotus', ko: '연화귀형문전', note: 'Treasure 343.', model: 'yeonhwagwihyeongmunjeon' },
+			{ name: 'Coiled-dragon brick', ko: '반룡문전', note: 'Treasure 343.', model: 'banryongmunjeon' },
+			{ name: 'Phoenix brick', ko: '봉황문전', note: 'Treasure 343.', model: 'bonghwangmunjeon' },
+			{ name: 'Lotus brick', ko: '연화문전', note: 'Treasure 343.', model: 'yeonhwamunjeon' },
+			{ name: 'Whorled-cloud brick', ko: '와운문전', note: 'Treasure 343.', model: 'waunmunjeon' },
+			{ name: 'Lotus bricks of Muryeong’s tomb', ko: '무령왕릉 연화문 전돌', note: 'Excavated; the size is our reading.', model: 'muryeong-bricks' },
+			{ name: 'Coin and written bricks of Gongju', ko: '전문전과 명문전', note: 'Excavated; the hand is ours.', model: 'gongju-inscribed-bricks' },
+			{ name: 'Stamped tiles', ko: '인각와', note: 'Excavated readings; the hand is ours.', model: 'baekje-stamped-tiles' },
+			{ name: 'Flat and round tiles', ko: '암키와·수키와', note: 'Excavated kinds.', model: 'baekje-roof-tiles' },
+			{ name: 'Ghost-face tiles', ko: '귀면와', note: 'Excavated kinds; the faces drawn after the type.', model: 'baekje-ghost-tiles' },
+			{ name: 'Chimi of the Busosan temple', ko: '부소산 절터 치미', note: 'Measured; the profile read from photographs.', model: 'chimi-busosan' },
+			{ name: 'Chimi of Mireuksa', ko: '미륵사지 치미', note: 'Measured.', model: 'chimi-mireuksa' },
+			{ name: 'Chimi of Wangheungsa', ko: '왕흥사지 치미', note: 'Measured; the patterns placed by us.', model: 'chimi-wangheungsa' }
+		],
+		aliases: ['Baekje tiles', 'Baekje bricks', '백제 기와', '백제 와당', '백제 전돌', '문양전', '외리 문양전', 'Oe-ri bricks', '인각와', 'stamped tiles', '치미', 'chimi', '전문 수막새', '무령왕릉 전돌', '梁官瓦爲師矣', '와박사', '瓦博士']
 	}),
 	c('home', {
 		id: 'innerroom',

@@ -146,6 +146,7 @@ export const HALL_MODEL: Record<string, string> = {
 	siru: 'siru',
 	juryeonggu: 'juryeonggu',
 	tiles: 'lotus-end-tiles',
+	baekjetiles: 'baekje-end-tiles-sabi',
 	innerroom: 'bronze-mirror',
 	pyeondu: 'pressing-stone',
 	ropeyouths: 'rope-pole',

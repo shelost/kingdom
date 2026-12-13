@@ -524,9 +524,9 @@ const RELIC_DEFS: RelicDef[] = [
 		kingdom: 'baekje',
 		color: '#8c8a80',
 		title: 'A whole country of mountains in a square of grey clay',
-		build: 'A square brick of grey fired clay, about 29 cm a side and 4 cm thick, with a raised beaded border. Inside, three rows of rounded peaks with pines on their crests rise over a band of rocks and water; clouds drift above; a small pavilion stands at the foot of the hills and a monk walks toward it.',
+		build: 'A square brick of grey fired clay, 29.6 × 28.8 cm and 4.5 cm thick, with a plain raised frame. Inside, three rows of rounded peaks with pines on their crests rise over a band of rocks and water; clouds drift above; a small pavilion stands at the foot of the hills and a monk walks toward it.',
 		tagline: 'Baekje’s idea of paradise is a quiet mountain with one man walking home.',
-		arc: 'Record: in 1937 eight kinds of patterned brick were dug up at a temple site at Oe-ri, Gyuam-myeon, Buyeo, among them this one, the landscape (산수문전). It is of the seventh century, Treasure 343, in the Buyeo National Museum, and it is one of the first landscape pictures in Korean art: rounded peaks, pines, rocks, water, clouds, a building and a walking figure, all pressed from a mould. Invention: the chronicle gives it to the Tile Masters under Manamun, and lays it in the floors of Sabi where Euija walks.',
+		arc: 'Record: in 1937 eight kinds of patterned brick were dug up at a temple site at Oe-ri, Gyuam-myeon, Buyeo, among them this one, the landscape (산수문전). It is of the early seventh century, one of the eight bricks designated together as Treasure 343, in the National Museum of Korea, and it is one of the first landscape pictures in Korean art: rounded peaks, pines, rocks, water, clouds, a building and a walking figure, all pressed from a mould. Invention: the chronicle gives it to the Tile Masters under Manamun, and lays it in the floors of Sabi where Euija walks.',
 		madeBy: ['guild-tile', 'manamun'],
 		events: [
 			{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' },
@@ -544,7 +544,7 @@ const RELIC_DEFS: RelicDef[] = [
 		title: 'A dragon wound in a ring, inside a ring of pearls',
 		build: 'A square brick of grey fired clay, about 29 cm a side, with a beaded border at its corners and a large beaded roundel in the middle. Inside the roundel a dragon coils on itself, head turned back over its shoulder, mouth open, legs flung out, flames trailing from its limbs.',
 		tagline: 'Underfoot in Sabi, a dragon chases its own tail for ever.',
-		arc: 'Record: from the same find of 1937 at Oe-ri, Buyeo: the coiled dragon (반룡문전), a dragon wound into a pearl-bordered roundel, pressed from a mould and fired grey. Seventh century, Buyeo National Museum. Invention: the Tile Masters’ work under Manamun, and its place in the chronicle as the floor of a royal temple.',
+		arc: 'Record: from the same find of 1937 at Oe-ri, Buyeo: the coiled dragon (반룡문전), a dragon wound into a pearl-bordered roundel, pressed from a mould and fired grey. Early seventh century, Treasure 343 (with the other seven), National Museum of Korea. Invention: the Tile Masters’ work under Manamun, and its place in the chronicle as the floor of a royal temple.',
 		madeBy: ['guild-tile', 'manamun'],
 		events: [{ year: 650, where: 'Sabi', label: 'Pressed and fired in the Tile Masters’ kilns.' }]
 	},
