@@ -206,6 +206,15 @@
 	const seatOf = (b: { id?: string; n?: number }): number | undefined => b.n ?? (b.id && byId.get(b.id) ? regnalOf(byId.get(b.id)!) : undefined);
 	/** Where this person lies, or is said to. */
 	let liesIn = $derived(TOMBS_OF.get(entry.id) ?? []);
+	const LANG_EVIDENCE = {
+		attested: { en: 'Written record', ko: '글이 남음' },
+		fragments: { en: 'Fragments only', ko: '조각만 남음' },
+		unknown: { en: 'Unknown', ko: '알 수 없음' }
+	};
+	const LANG_DECISION = {
+		canon: { en: 'Chosen by Heewon', ko: 'Heewon이 정함' },
+		proposed: { en: 'Proposed, not yet chosen', ko: '제안, 아직 정하지 않음' }
+	};
 	const SURE_LABEL: Record<string, { en: string; ko: string }> = {
 		record: { en: 'Record', ko: '기록' },
 		reading: { en: 'A reading', ko: '추정' },
@@ -2036,6 +2045,49 @@
 			</section>
 		{/if}
 
+		{#if entry.language}
+			{@const lg = entry.language}
+			<section class="lang">
+				<h2>{koMode ? '말의 세 겹' : 'Three layers'}</h2>
+				<p class="lang-badges">
+					<span class="lang-badge" data-evidence={lg.evidence}>{koMode ? LANG_EVIDENCE[lg.evidence].ko : LANG_EVIDENCE[lg.evidence].en}</span>
+					<span class="lang-badge fam">{koMode ? lg.familyKo : lg.family}</span>
+					{#if lg.decision}
+						<span class="lang-badge" data-decision={lg.decision}>{koMode ? LANG_DECISION[lg.decision].ko : LANG_DECISION[lg.decision].en}</span>
+					{/if}
+				</p>
+				<dl class="lang-layers">
+					<div class="lang-layer">
+						<dt>{koMode ? '실제 (기록)' : 'What they really spoke'}</dt>
+						<dd>{koMode ? lg.realKo : lg.real}</dd>
+					</div>
+					<div class="lang-layer story">
+						<dt>{koMode ? '이야기의 입 (지어낸 것)' : 'The story’s mouth (invention)'}</dt>
+						<dd>{koMode ? lg.mouthKo : lg.mouth}</dd>
+					</div>
+					<div class="lang-layer">
+						<dt>{koMode ? '오늘의 말' : 'Heard today'}</dt>
+						<dd>{koMode ? lg.modernKo : lg.modern}</dd>
+					</div>
+				</dl>
+				{#if lg.variants?.length}
+					<h3 class="lang-sub">{koMode ? '땅으로 보면' : 'On today’s map'}</h3>
+					<ul class="lang-variants">
+						{#each lg.variants as v (v.place)}
+							<li>
+								<span class="lang-place">{koMode ? v.placeKo : v.place}</span>
+								<span class="lang-arrow" aria-hidden="true">→</span>
+								<span class="lang-modern">{koMode ? v.modernKo : v.modern}</span>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if lg.script}
+					<p class="lang-script"><strong>{koMode ? '글자' : 'Script'}.</strong> {koMode ? (lg.scriptKo ?? lg.script) : lg.script}</p>
+				{/if}
+			</section>
+		{/if}
+
 		{#if entry.nature}
 			<section>
 				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
@@ -2045,7 +2097,7 @@
 
 		{#if entry.examples?.length}
 			<section>
-				<h2>{koMode ? '실례' : 'Examples'}</h2>
+				<h2>{entry.language ? (koMode ? '낱말' : 'Words') : koMode ? '실례' : 'Examples'}</h2>
 				<ul class="examples">
 					{#each entry.examples as ex (ex.name)}
 						<li>
@@ -4482,6 +4534,95 @@
 	.tomb-note {
 		flex-basis: 100%;
 		font-size: 0.92em;
+		opacity: 0.85;
+	}
+	.lang-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0 0 0.9rem;
+	}
+	.lang-badge {
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.12em 0.6em;
+		border-radius: 999px;
+		border: 1px solid currentColor;
+		opacity: 0.85;
+		&[data-evidence='attested'] {
+			color: #3f7d4a;
+		}
+		&[data-evidence='fragments'] {
+			color: #9a6b1f;
+		}
+		&[data-evidence='unknown'] {
+			color: #7a7a7a;
+		}
+		&[data-decision='canon'] {
+			color: #2a5fb8;
+		}
+		&[data-decision='proposed'] {
+			color: #8a4fa0;
+		}
+		&.fam {
+			text-transform: none;
+			color: inherit;
+			opacity: 0.7;
+		}
+	}
+	.lang-layers {
+		display: grid;
+		gap: 0.7rem;
+		margin: 0;
+	}
+	.lang-layer {
+		padding: 0.7rem 0.9rem;
+		border-left: 3px solid currentColor;
+		border-radius: 0 0.5rem 0.5rem 0;
+		background: color-mix(in srgb, currentColor 5%, transparent);
+		dt {
+			font-size: 0.74em;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			opacity: 0.7;
+			margin-bottom: 0.25rem;
+		}
+		dd {
+			margin: 0;
+			line-height: 1.55;
+		}
+		&.story {
+			border-left-color: #8a4fa0;
+		}
+	}
+	.lang-sub {
+		margin: 1.1rem 0 0.4rem;
+		font-size: 0.95em;
+	}
+	.lang-variants {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			align-items: baseline;
+		}
+	}
+	.lang-place {
+		font-weight: 650;
+	}
+	.lang-arrow {
+		opacity: 0.5;
+	}
+	.lang-script {
+		margin: 0.9rem 0 0;
 		opacity: 0.85;
 	}
 	.examples {

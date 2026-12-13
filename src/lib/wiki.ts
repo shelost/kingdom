@@ -70,6 +70,7 @@ import {
 	type CivilizationId,
 	type Famous
 } from '$lib/civilizations';
+import { LANGUAGE_SHELVES } from '$lib/languages';
 import { HOJOK_LORD_IDS } from './hojokCast';
 export type WikiKind =
 	| 'character'
@@ -78,6 +79,7 @@ export type WikiKind =
 	| 'place'
 	| 'room'
 	| 'people'
+	| 'language'
 	| 'nation'
 	| 'concept'
 	| 'object'
@@ -106,6 +108,7 @@ export const WIKI_KINDS: {
 	{ id: 'flower', label: 'Flower', plural: 'Flowers' },
 	{ id: 'place', label: 'Place', plural: 'Places' },
 	{ id: 'people', label: 'Peoples', plural: 'Peoples' },
+	{ id: 'language', label: 'Language', plural: 'Languages' },
 	{ id: 'nation', label: 'Nation', plural: 'Nations' },
 	{ id: 'organization', label: 'Organization', plural: 'Organizations' },
 	{ id: 'group', label: 'Group', plural: 'Groups' },
@@ -179,6 +182,7 @@ export function kindOf(p: Person): WikiKind {
 	if (p.entity === 'flower') return 'flower';
 	if (p.entity === 'relationship') return 'relationship';
 	if (p.entity === 'event') return 'event';
+	if (p.entity === 'language') return 'language';
 	return 'other';
 }
 
@@ -350,6 +354,7 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'monk', en: 'Monks', ko: '승려', icon: 'self_improvement' },
 		{ id: 'other', en: 'Others', ko: '그 밖', icon: 'person' }
 	],
+	language: LANGUAGE_SHELVES.map((l) => ({ id: l.id, en: l.en, ko: l.ko, icon: l.icon })),
 	god: [
 		{ id: 'S', en: 'Tier S', ko: 'S', icon: 'star' },
 		{ id: 'I', en: 'Tier I', ko: 'I', icon: 'star' },
@@ -699,6 +704,8 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 			return rankTierOf(p) === sub;
 		case 'people':
 			return peopleShelfOf(p) === sub;
+		case 'language':
+			return p.language?.shelf === sub;
 		case 'concept':
 			if (sub === 'idea-kfa') return isKfaIdea(p);
 			return conceptKindOf(p) === sub;
@@ -2066,6 +2073,16 @@ export function groupPlaces(entries: Person[], ko: boolean) {
 	})).filter((s) => s.items.length > 0);
 }
 
+/** Languages by shelf (Koreanic first), each shelf in the order the profiles are written. */
+export function groupLanguages(entries: Person[], ko: boolean) {
+	return LANGUAGE_SHELVES.map((s) => ({
+		key: s.id,
+		title: ko ? s.ko : s.en,
+		subtitle: ko ? s.subKo : s.sub,
+		items: entries.filter((p) => p.language?.shelf === s.id)
+	})).filter((s) => s.items.length > 0);
+}
+
 /** Ten Peoples in civilization order; tribes by kingdom, the way monarchs sort. */
 export function groupPeoples(entries: Person[], ko: boolean) {
 	const civ = new Map<string, number>(CIVILIZATION_IDS.map((id, i) => [id, i]));
@@ -2437,6 +2454,7 @@ export function wikiThumbRatio(p: Person): number {
 		case 'room':
 		case 'relationship':
 		case 'concept':
+		case 'language':
 			return 2;
 		case 'clan':
 		case 'animal':
@@ -2463,6 +2481,7 @@ export const WIKI_WIDE_THUMB_KINDS: WikiKind[] = [
 	'group',
 	'clan',
 	'people',
+	'language',
 	'nation',
 	'animal',
 	'object',
