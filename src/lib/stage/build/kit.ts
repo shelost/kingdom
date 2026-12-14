@@ -1684,8 +1684,29 @@ export function corridor(b: Builder, a: P2, c: P2, y: number, o: CorridorOpts = 
 	if (L < 1) return;
 	const ang = Math.atan2(c[1] - a[1], c[0] - a[0]);
 	const m = at((a[0] + c[0]) / 2, y, (a[1] + c[1]) / 2, facing(ang));
-	box(b, 'stone', m, 0, (base - 0.5) / 2, 0, L + 0.6, base + 0.5, width + 1.1, { bevel: 0.12 });
 	const n = Math.max(1, Math.round(L / (o.bay ?? 3.6)));
+	// Blender's gallery bay and wall panels (scripts/blender/corridor.py: a 3.6 m bay, 5.2 m between the column
+	// rows, 3.3 m columns on a 0.45 m platform) laid bay by bay and fitted to this run; the code then only
+	// reports footprints
+	const modelled = !b.ghost && !b.paint && !o.tile && !simpleBuild() && hallModels.has('corridor');
+	if (modelled) {
+		const fit = new THREE.Matrix4().makeScale(L / n / 3.6, (base + colH + 0.52) / 4.27, width / 5.2);
+		for (let k = 0; k < n; k++) {
+			const x = -L / 2 + (L * (k + 0.5)) / n;
+			b.piece('/models/scenes/corridor-bay.glb', m.clone().multiply(at(x, 0, 0)).multiply(fit));
+			if (o.wall) b.piece(`/models/scenes/corridor-${k % 3 === 1 ? 'window' : 'wall'}.glb`, m.clone().multiply(at(x, 0, 0, o.wall === 1 ? 0 : Math.PI)).multiply(fit));
+		}
+		b.ghost = true;
+	}
+	try {
+		codeCorridor(b, m, L, n, width, colH, base, o);
+	} finally {
+		if (modelled) b.ghost = false;
+	}
+}
+
+function codeCorridor(b: Builder, m: THREE.Matrix4, L: number, n: number, width: number, colH: number, base: number, o: CorridorOpts): void {
+	box(b, 'stone', m, 0, (base - 0.5) / 2, 0, L + 0.6, base + 0.5, width + 1.1, { bevel: 0.12 });
 	const r = 0.17;
 	for (let k = 0; k <= n; k++) {
 		const x = -L / 2 + (L * k) / n;
