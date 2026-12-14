@@ -1,195 +1,357 @@
 [
-  {
-    "id": "wolseong-ground",
-    "site": "moon",
-    "title": "Wolseong, the Moon Palace: the ground of the site (crescent rampart, moats, Namcheon, Wolji, courts, wards)",
-    "glb": "/models/scenes/wolseong-ground.glb",
-    "script": "scripts/blender/wolseong-ground.py (data from scripts/blender/dump-wolseong.mjs)",
-    "triangles": 76275,
-    "kb": 1267,
-    "code": {
-      "import": "$lib/stage/build/terrain nearGround; $lib/stage/build/moonGround makeMoonGround, CORE, CORE_CELL",
-      "call": "nearGround(p, g, CORE, CORE_CELL) in buildMoon (src/lib/stage/build/moon.ts), with g = makeMoonGround()"
-    },
-    "where": "Stage site 'moon' (src/lib/stage/build/moon.ts, buildMoon) and the walk (src/routes/stage/walk). Add the glb's scene to `root` at the origin, unrotated, unscaled: it is in the stage's own metres (+x east, +y up, +z south). It stands in for the `core` mesh (keep building `core` for its userData.sample and userData.grid, which the walk's physics and the halls read, but do not add it to the scene, or set it visible = false). The heights are the same function sampled every 2.5 m, so everything the code places on `ground(x, z)` still stands on it. It also stands in for: riverWater(b) (node water-namcheon), the water and 'courses' skirt in moatWork(b) (nodes water-pit-moat-0..5, water-stone-moat, stone-moat-wall, stone-moat-bank), crestWalk(b) (the crest walk is painted into the ground picture), and the 'wolji-meadow' / 'wolji-islands' groups (nodes wolji-meadow, wolji-island-0..2). Era: nodes that change with the year carry glTF extras.era = {from?, to?} (from inclusive, to exclusive), which GLTFLoader puts in userData.era, the stage's own convention for era layers: pit-moat water and stone-moat-bank and wolji-meadow to 680; stone-moat-wall, water-stone-moat, water-wolji and the islands from 680. Water nodes also carry userData.water = true: swap their material for the stage's water material (p.water) if wanted. The ground material is one 4096 × 3160 colour picture on UV 0 (sky occlusion baked in) and a tiling normal map on UV 1 (4 m); with the stage's grass (walk.mats.ground) the code may set the normal map's repeat as it likes. The near tile (NEAR, sunkUnder) still sinks under the core as before.",
-    "up": "glTF Y-up, in the stage's frame exactly: origin is the stage origin (survey origin), +X east, +Z south, Y metres above the site datum. Covers CORE: x −700…700, z −560…520.",
-    "camera": {
-      "both": [
-        560,
-        470,
-        900
-      ],
-      "target": [
-        -10,
-        0,
-        -10
-      ]
-    },
-    "record": "The crescent of earthen rampart, ~890 m east–west and ~260 m north–south, its south side over the Namcheon (survey outline from OpenStreetMap as the stage has it). Heaped and rammed earth on a stone-filled footing (west wall, reported 2021: begun mid-4th century, finished early 5th). North of the wall a chain of dug pond-moats (수혈해자), 4th–7th century, with mud beds; replaced after unification by stone-lined moats (석축해자) of river stone and split granite in rough courses. Wolji dug in 674 east of the crescent, three islands. Gyerim grove; the Daereungwon tombs to the north-west. (Gyeongju National Research Institute of Cultural Heritage, Wolseong excavations 2014–.)",
-    "reading": "Decomposed-granite soil (pale buff, 마사토) on courts and trodden ways; pale granite gravel in the stream; summer turf on the rampart and the fields; leaf litter under the grove; rice, millet and stubble fields on the Namcheon floodplain; a grassed rampart with a trodden walk along its crest.",
-    "invention": "The fine pattern of the ground; the layout of the fields and bunds; the coursing of the stone moat's wall and the batter of its face; everything the stage's plan marks as placed (the courts and offices inside the crescent, the hwarang drill yard). At the stone moat 69 ground posts are lifted to the lip behind them so the wall shows clean; elsewhere the heights are the stage's.",
-    "preview": "scripts/blender/previews/scenes/wolseong-ground.jpg"
+ {
+  "id": "wolseong-ground",
+  "site": "moon",
+  "title": "Wolseong, the Moon Palace: the ground of the site (crescent rampart, moats, Namcheon, Wolji, courts, wards)",
+  "glb": "/models/scenes/wolseong-ground.glb",
+  "script": "scripts/blender/wolseong-ground.py (data from scripts/blender/dump-wolseong.mjs)",
+  "triangles": 76275,
+  "kb": 1267,
+  "code": {
+   "import": "$lib/stage/build/terrain nearGround; $lib/stage/build/moonGround makeMoonGround, CORE, CORE_CELL",
+   "call": "nearGround(p, g, CORE, CORE_CELL) in buildMoon (src/lib/stage/build/moon.ts), with g = makeMoonGround()"
   },
-  {
-    "id": "wolseong-gate-east",
-    "site": "moon",
-    "title": "Wolseong's east gate pavilion (1 bay × 2 bays, as excavated)",
-    "glb": "/models/scenes/wolseong-gate-east.glb",
-    "script": "scripts/blender/wolseong-gate.py --variant east",
-    "triangles": 44488,
-    "kb": 978,
-    "code": {
-      "import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
-      "call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [4.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: 'door', n: 'open', e: 'wall', w: 'wall' }, steps: [] }, 'gate-east') for gt = GATES[2] (id 'east')"
-    },
-    "where": "Wolseong (stage 'moon' and the walk), the east gate in the rampart. Place at the stage position (290.3, 6.55, -153.3) (GATES[2].at, y = INNER + 0.05) with rotation.y = 2.774382870531916 (GATES[2].yaw), scale 1. It replaces the walk's hall 'gate-east'; keep that hall's solids (collision) and its landmark, braziers and guards.",
-    "place": [
-      {
-        "at": [
-          290.3,
-          6.55,
-          -153.3
-        ],
-        "yaw": 2.774382870531916
-      }
+  "where": "Stage site 'moon' (src/lib/stage/build/moon.ts, buildMoon) and the walk (src/routes/stage/walk). Add the glb's scene to `root` at the origin, unrotated, unscaled: it is in the stage's own metres (+x east, +y up, +z south). It stands in for the `core` mesh (keep building `core` for its userData.sample and userData.grid, which the walk's physics and the halls read, but do not add it to the scene, or set it visible = false). The heights are the same function sampled every 2.5 m, so everything the code places on `ground(x, z)` still stands on it. It also stands in for: riverWater(b) (node water-namcheon), the water and 'courses' skirt in moatWork(b) (nodes water-pit-moat-0..5, water-stone-moat, stone-moat-wall, stone-moat-bank), crestWalk(b) (the crest walk is painted into the ground picture), and the 'wolji-meadow' / 'wolji-islands' groups (nodes wolji-meadow, wolji-island-0..2). Era: nodes that change with the year carry glTF extras.era = {from?, to?} (from inclusive, to exclusive), which GLTFLoader puts in userData.era, the stage's own convention for era layers: pit-moat water and stone-moat-bank and wolji-meadow to 680; stone-moat-wall, water-stone-moat, water-wolji and the islands from 680. Water nodes also carry userData.water = true: swap their material for the stage's water material (p.water) if wanted. The ground material is one 4096 × 3160 colour picture on UV 0 (sky occlusion baked in) and a tiling normal map on UV 1 (4 m); with the stage's grass (walk.mats.ground) the code may set the normal map's repeat as it likes. The near tile (NEAR, sunkUnder) still sinks under the core as before.",
+  "up": "glTF Y-up, in the stage's frame exactly: origin is the stage origin (survey origin), +X east, +Z south, Y metres above the site datum. Covers CORE: x −700…700, z −560…520.",
+  "camera": {
+   "both": [
+    560,
+    470,
+    900
+   ],
+   "target": [
+    -10,
+    0,
+    -10
+   ]
+  },
+  "record": "The crescent of earthen rampart, ~890 m east–west and ~260 m north–south, its south side over the Namcheon (survey outline from OpenStreetMap as the stage has it). Heaped and rammed earth on a stone-filled footing (west wall, reported 2021: begun mid-4th century, finished early 5th). North of the wall a chain of dug pond-moats (수혈해자), 4th–7th century, with mud beds; replaced after unification by stone-lined moats (석축해자) of river stone and split granite in rough courses. Wolji dug in 674 east of the crescent, three islands. Gyerim grove; the Daereungwon tombs to the north-west. (Gyeongju National Research Institute of Cultural Heritage, Wolseong excavations 2014–.)",
+  "reading": "Decomposed-granite soil (pale buff, 마사토) on courts and trodden ways; pale granite gravel in the stream; summer turf on the rampart and the fields; leaf litter under the grove; rice, millet and stubble fields on the Namcheon floodplain; a grassed rampart with a trodden walk along its crest.",
+  "invention": "The fine pattern of the ground; the layout of the fields and bunds; the coursing of the stone moat's wall and the batter of its face; everything the stage's plan marks as placed (the courts and offices inside the crescent, the hwarang drill yard). At the stone moat 69 ground posts are lifted to the lip behind them so the wall shows clean; elsewhere the heights are the stage's.",
+  "preview": "scripts/blender/previews/scenes/wolseong-ground.jpg"
+ },
+ {
+  "id": "wolseong-gate-east",
+  "site": "moon",
+  "title": "Wolseong's east gate pavilion (1 bay × 2 bays, as excavated)",
+  "glb": "/models/scenes/wolseong-gate-east.glb",
+  "script": "scripts/blender/wolseong-gate.py --variant east",
+  "triangles": 44488,
+  "kb": 978,
+  "code": {
+   "import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
+   "call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [4.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: 'door', n: 'open', e: 'wall', w: 'wall' }, steps: [] }, 'gate-east') for gt = GATES[2] (id 'east')"
+  },
+  "where": "Wolseong (stage 'moon' and the walk), the east gate in the rampart. Place at the stage position (290.3, 6.55, -153.3) (GATES[2].at, y = INNER + 0.05) with rotation.y = 2.774382870531916 (GATES[2].yaw), scale 1. It replaces the walk's hall 'gate-east'; keep that hall's solids (collision) and its landmark, braziers and guards.",
+  "place": [
+   {
+    "at": [
+     290.3,
+     6.55,
+     -153.3
     ],
-    "up": "glTF Y-up. Origin at the middle of the stone platform's foot. The gate's outer face (doors' outside, the hall spec's 's' face) is toward +Z, as the code hall's front before it is turned.",
-    "camera": {
-      "both": [
-        9,
-        4.5,
-        12
-      ],
-      "target": [
-        0,
-        3.6,
-        0
-      ]
-    },
-    "record": "The east gate site, dug 1979–80: one bay across the front and two bays deep, with a moat outside. Silla building of the 6th–7th century (Hwangnyongsa, Bunhwangsa, the Wolji halls, Gameunsa): frame-type stone platform (지대석, 면석 with posts, 갑석), round-topped foundation stones, grey fired tiles with lotus end tiles (수막새), chimi at the ridge ends.",
-    "reading": "Doors hung on the middle row of columns; plastered walls along the flanks; one-step bracket sets (주두, 첨차, 소로) and inverted-V struts between columns; swelling columns (배흘림); iron-oxide red on the timber, restrained green on the brackets.",
-    "invention": "The roof's pitch and overhang, the door studs and bands, the timber sizes, the shades of the colours.",
-    "preview": "scripts/blender/previews/scenes/wolseong-gate-east.jpg"
+    "yaw": 2.774382870531916
+   }
+  ],
+  "up": "glTF Y-up. Origin at the middle of the stone platform's foot. The gate's outer face (doors' outside, the hall spec's 's' face) is toward +Z, as the code hall's front before it is turned.",
+  "camera": {
+   "both": [
+    9,
+    4.5,
+    12
+   ],
+   "target": [
+    0,
+    3.6,
+    0
+   ]
   },
-  {
-    "id": "wolseong-gate-west",
-    "site": "moon",
-    "title": "Wolseong's west and river gate pavilions (3 bays × 2 bays)",
-    "glb": "/models/scenes/wolseong-gate-west.glb",
-    "script": "scripts/blender/wolseong-gate.py --variant west",
-    "triangles": 70680,
-    "kb": 1298,
-    "code": {
-      "import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
-      "call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [3.4, 4.4, 3.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: ['wall', 'door', 'wall'], n: 'open', e: 'wall', w: 'wall' }, steps: [] }, `gate-${gt.id}`) for gt = GATES[0] ('west') and GATES[1] ('south')"
-    },
-    "where": "Wolseong (stage 'moon' and the walk): the west gate and the river (south) gate, the same model twice. West at (-439.4, 6.55, 127.5), rotation.y = -1.7754381366246683; river gate at (-409.2019978492025, 6.55, 182.60444229608817), rotation.y = -1.4522216146917968 (GATES[0], GATES[1]; y = INNER + 0.05). Replaces the walk's halls 'gate-west' and 'gate-south'; keep their solids, landmarks, braziers and guards.",
-    "place": [
-      {
-        "at": [
-          -439.4,
-          6.55,
-          127.5
-        ],
-        "yaw": -1.7754381366246683
-      },
-      {
-        "at": [
-          -409.2019978492025,
-          6.55,
-          182.60444229608817
-        ],
-        "yaw": -1.4522216146917968
-      }
+  "record": "The east gate site, dug 1979–80: one bay across the front and two bays deep, with a moat outside. Silla building of the 6th–7th century (Hwangnyongsa, Bunhwangsa, the Wolji halls, Gameunsa): frame-type stone platform (지대석, 면석 with posts, 갑석), round-topped foundation stones, grey fired tiles with lotus end tiles (수막새), chimi at the ridge ends.",
+  "reading": "Doors hung on the middle row of columns; plastered walls along the flanks; one-step bracket sets (주두, 첨차, 소로) and inverted-V struts between columns; swelling columns (배흘림); iron-oxide red on the timber, restrained green on the brackets.",
+  "invention": "The roof's pitch and overhang, the door studs and bands, the timber sizes, the shades of the colours.",
+  "preview": "scripts/blender/previews/scenes/wolseong-gate-east.jpg"
+ },
+ {
+  "id": "wolseong-gate-west",
+  "site": "moon",
+  "title": "Wolseong's west and river gate pavilions (3 bays × 2 bays)",
+  "glb": "/models/scenes/wolseong-gate-west.glb",
+  "script": "scripts/blender/wolseong-gate.py --variant west",
+  "triangles": 70680,
+  "kb": 1298,
+  "code": {
+   "import": "$lib/walk/palace buildPalace (its local hall(...) under 'gates in the rampart')",
+   "call": "hall(gt.at[0], INNER + 0.05, gt.at[1], gt.yaw, { bays: [3.4, 4.4, 3.4], depth: [3, 3], colH: 4.2, base: 0.4, rank: 'office', roof: 'hipgable', chimi: true, faces: { s: ['wall', 'door', 'wall'], n: 'open', e: 'wall', w: 'wall' }, steps: [] }, `gate-${gt.id}`) for gt = GATES[0] ('west') and GATES[1] ('south')"
+  },
+  "where": "Wolseong (stage 'moon' and the walk): the west gate and the river (south) gate, the same model twice. West at (-439.4, 6.55, 127.5), rotation.y = -1.7754381366246683; river gate at (-409.2019978492025, 6.55, 182.60444229608817), rotation.y = -1.4522216146917968 (GATES[0], GATES[1]; y = INNER + 0.05). Replaces the walk's halls 'gate-west' and 'gate-south'; keep their solids, landmarks, braziers and guards.",
+  "place": [
+   {
+    "at": [
+     -439.4,
+     6.55,
+     127.5
     ],
-    "up": "glTF Y-up. Origin at the middle of the stone platform's foot. Outer face (doors' outside) toward +Z.",
-    "camera": {
-      "both": [
-        12,
-        4.5,
-        15
-      ],
-      "target": [
-        0,
-        3.6,
-        0
-      ]
-    },
-    "record": "A gate site in the west wall is known from the 2015– digs (with the sacrifice in the footing beside it); its plan is not published as bays, so the three-bay form is the code's. Silla building language as for the east gate.",
-    "reading": "As for the east gate; the side bays of the middle row walled in plaster, the doors in the middle bay.",
-    "invention": "The three-bay plan of the west gate; the river gate's place (the stage marks it placed); the roof, studs, sizes and shades.",
-    "preview": "scripts/blender/previews/scenes/wolseong-gate-west.jpg"
-  },
-  {
-    "id": "sabi-ground",
-    "site": "sabi",
-    "title": "Sabi (Buyeo), Baekje's last capital: the ground of the site (Baengma bend, Busosan, palace terraces, wards, paddies, Gungnamji)",
-    "glb": "/models/scenes/sabi-ground.glb",
-    "script": "scripts/blender/sabi-ground.py (data from scripts/blender/dump-sabi.mjs)",
-    "triangles": 178204,
-    "kb": 1609,
-    "code": {
-      "import": "$lib/stage/build/terrain nearGround; makeGround, NEAR in src/lib/stage/build/sabi.ts",
-      "call": "nearGround(p, g, NEAR, 7) in buildSabi (src/lib/stage/build/sabi.ts)"
-    },
-    "where": "Stage site 'sabi' (src/lib/stage/build/sabi.ts, buildSabi). Add the glb's scene to `root` at the origin, unrotated, unscaled: it is in the stage's own metres (+x east, +y up, +z south). It stands in for the `near` mesh: keep building `near` for its userData.sample (b.ground, the walk's physics), but do not add it to root (or set visible = false). The heights are makeGround()'s height sampled every 3.5 m and thinned where flat, so everything placed on g.height(x, z) still stands on it (max error 0.2 m on the hill slopes, ~0 on the flats). farGround stays as it is. It also stands in for riverStrip(b, RIVER, RIVER_HALF * 2 + 60, WATER) (node water-baengma, a 340 m ribbon at y = 0) and the water flat in gungnamji() (b.push('water', flat(gungnamOutline, PLAIN - 1.1)); node water-gungnamji). Water nodes carry userData.water = true: swap their material for the stage's water material if wanted. The ward roads, the royal way, the paddies and the palace terraces' paving are painted into the ground picture; the 'path' ribbon from the gate to 1300 can stay or go. Ground material: one colour picture on UV 0 (≈0.9 m a pixel, sky occlusion baked in) and a tiling 4 m detail normal map on UV 1.",
-    "up": "glTF Y-up, in the stage's frame exactly: origin is the stage origin, +X east, +Z south, Y metres. Covers NEAR: x −1500…1600, z −1350…2300.",
-    "camera": {
-      "both": [
-        1400,
-        1100,
-        2600
-      ],
-      "target": [
-        0,
-        20,
-        300
-      ]
-    },
-    "record": "Buyeo, the capital Sabi from 538 to 660: the Baengma (Geum) river's bend round the west and north; Busosan with its mountain fortress over the river and the cliff of Nakhwaam; the palace site at Gwanbuk-ri on the hill's southern foot (platforms, roads, a pond and storehouses excavated); the Naseong outer wall on the east; a city of wards on a grid of roads; Jeongnimsa in the middle of it; Gungnamji, the pond King Mu dug south of the palace in 634 with an island (Samguk Sagi, Mu 35).",
-    "reading": "The ward roads at the stage's 110 m pitch, 7 m wide, of trodden earth; a royal way from the palace gate south; sand and gravel banks along the river; rice paddies in rows on the floodplain, a few in millet or fallow; wooded hills; the palace terraces in pale trodden earth.",
-    "invention": "The exact course of the roads and the plots, the paddies' layout, all colours.",
-    "preview": "scripts/blender/previews/scenes/sabi-ground.jpg"
-  },
-  {
-    "id": "sabi-hall",
-    "site": "sabi",
-    "title": "Sabi's great hall at Gwanbuk-ri (7 × 4 bays on a two-tier platform, its lower tier faced with stacked tiles)",
-    "glb": "/models/scenes/sabi-hall.glb",
-    "script": "scripts/blender/sabi-hall.py (kit: scripts/blender/scenehall.py)",
-    "triangles": 117898,
-    "kb": 1913,
-    "code": {
-      "import": "hall from src/lib/stage/build/kit.ts, in palace() of src/lib/stage/build/sabi.ts",
-      "call": "const main = hall(b, at(x, yf, -30), { bays: [4.6, 4.8, 5, 5.6, 5, 4.8, 4.6], depth: [4.2, 5, 5, 4.2], colH: 5.8, base: 2, tiers: 2, steps: ['s', 'e', 'w'], roof: { chimi: true } })"
-    },
-    "where": "Stage site 'sabi', palace(). Place at (0, 7, -30) (x = PALACE.x, y = yf = terrace(FRONT) = 7, z = -30), rotation 0, scale 1; add to root. It replaces that hall(...) call; the call's result is only used for main.ridge in the 'palace' label, which is 15.4 for this glb (ridge top above the platform's foot), so the label goes at [x, yf + 15.4 + 6, -30]. Same footprint as the code: 34.4 × 18.4 m between column centres, platform 37.4 × 21.4 m (lower tier 39 × 23 m, 0.9 m high; upper tier to 2 m), stairs on the south, east and west.",
-    "place": [
-      {
-        "at": [
-          0,
-          7,
-          -30
-        ],
-        "yaw": 0
-      }
+    "yaw": -1.7754381366246683
+   },
+   {
+    "at": [
+     -409.2019978492025,
+     6.55,
+     182.60444229608817
     ],
-    "up": "glTF Y-up. Origin at the middle of the platform's foot. The front (three doors, the south stair) is toward +Z, as the code hall faces.",
-    "camera": {
-      "both": [
-        -34,
-        9,
-        44
-      ],
-      "target": [
-        0,
-        7,
-        0
-      ]
-    },
-    "record": "Gwanbuk-ri, Buyeo (부여 관북리 유적): a large building of seven bays by four, about 35 × 18.5 m, on a two-tier platform, the largest building found in the Sabi palace quarter. Tile-stacked platform facing (와적기단) is a Baekje form found in the palace quarter and at Sabi's temples (Gunsu-ri, Jeongnimsa). Baekje lotus end tiles and chimi (Wanggungni's is about 1 m tall).",
-    "reading": "The lower tier faced with tiles laid flat in courses, the upper with frame-type dressed stone; round foundation stones; swelling red columns; one-step bracket sets with inverted-V struts; a hip-and-gable roof; plank doors with iron studs in the three middle bays, bar windows either side, doors in the ends for the side stairs.",
-    "invention": "The roof's height and overhang, the timber sizes and colours, which bays hold doors.",
-    "preview": "scripts/blender/previews/scenes/sabi-hall.jpg"
-  }
+    "yaw": -1.4522216146917968
+   }
+  ],
+  "up": "glTF Y-up. Origin at the middle of the stone platform's foot. Outer face (doors' outside) toward +Z.",
+  "camera": {
+   "both": [
+    12,
+    4.5,
+    15
+   ],
+   "target": [
+    0,
+    3.6,
+    0
+   ]
+  },
+  "record": "A gate site in the west wall is known from the 2015– digs (with the sacrifice in the footing beside it); its plan is not published as bays, so the three-bay form is the code's. Silla building language as for the east gate.",
+  "reading": "As for the east gate; the side bays of the middle row walled in plaster, the doors in the middle bay.",
+  "invention": "The three-bay plan of the west gate; the river gate's place (the stage marks it placed); the roof, studs, sizes and shades.",
+  "preview": "scripts/blender/previews/scenes/wolseong-gate-west.jpg"
+ },
+ {
+  "id": "sabi-ground",
+  "site": "sabi",
+  "title": "Sabi (Buyeo), Baekje's last capital: the ground of the site (Baengma bend, Busosan, palace terraces, wards, paddies, Gungnamji)",
+  "glb": "/models/scenes/sabi-ground.glb",
+  "script": "scripts/blender/sabi-ground.py (data from scripts/blender/dump-sabi.mjs)",
+  "triangles": 178204,
+  "kb": 1609,
+  "code": {
+   "import": "$lib/stage/build/terrain nearGround; makeGround, NEAR in src/lib/stage/build/sabi.ts",
+   "call": "nearGround(p, g, NEAR, 7) in buildSabi (src/lib/stage/build/sabi.ts)"
+  },
+  "where": "Stage site 'sabi' (src/lib/stage/build/sabi.ts, buildSabi). Add the glb's scene to `root` at the origin, unrotated, unscaled: it is in the stage's own metres (+x east, +y up, +z south). It stands in for the `near` mesh: keep building `near` for its userData.sample (b.ground, the walk's physics), but do not add it to root (or set visible = false). The heights are makeGround()'s height sampled every 3.5 m and thinned where flat, so everything placed on g.height(x, z) still stands on it (max error 0.2 m on the hill slopes, ~0 on the flats). farGround stays as it is. It also stands in for riverStrip(b, RIVER, RIVER_HALF * 2 + 60, WATER) (node water-baengma, a 340 m ribbon at y = 0) and the water flat in gungnamji() (b.push('water', flat(gungnamOutline, PLAIN - 1.1)); node water-gungnamji). Water nodes carry userData.water = true: swap their material for the stage's water material if wanted. The ward roads, the royal way, the paddies and the palace terraces' paving are painted into the ground picture; the 'path' ribbon from the gate to 1300 can stay or go. Ground material: one colour picture on UV 0 (≈0.9 m a pixel, sky occlusion baked in) and a tiling 4 m detail normal map on UV 1.",
+  "up": "glTF Y-up, in the stage's frame exactly: origin is the stage origin, +X east, +Z south, Y metres. Covers NEAR: x −1500…1600, z −1350…2300.",
+  "camera": {
+   "both": [
+    1400,
+    1100,
+    2600
+   ],
+   "target": [
+    0,
+    20,
+    300
+   ]
+  },
+  "record": "Buyeo, the capital Sabi from 538 to 660: the Baengma (Geum) river's bend round the west and north; Busosan with its mountain fortress over the river and the cliff of Nakhwaam; the palace site at Gwanbuk-ri on the hill's southern foot (platforms, roads, a pond and storehouses excavated); the Naseong outer wall on the east; a city of wards on a grid of roads; Jeongnimsa in the middle of it; Gungnamji, the pond King Mu dug south of the palace in 634 with an island (Samguk Sagi, Mu 35).",
+  "reading": "The ward roads at the stage's 110 m pitch, 7 m wide, of trodden earth; a royal way from the palace gate south; sand and gravel banks along the river; rice paddies in rows on the floodplain, a few in millet or fallow; wooded hills; the palace terraces in pale trodden earth.",
+  "invention": "The exact course of the roads and the plots, the paddies' layout, all colours.",
+  "preview": "scripts/blender/previews/scenes/sabi-ground.jpg"
+ },
+ {
+  "id": "sabi-hall",
+  "site": "sabi",
+  "title": "Sabi's great hall at Gwanbuk-ri (7 × 4 bays on a two-tier platform, its lower tier faced with stacked tiles)",
+  "glb": "/models/scenes/sabi-hall.glb",
+  "script": "scripts/blender/sabi-hall.py (kit: scripts/blender/scenehall.py)",
+  "triangles": 117898,
+  "kb": 1913,
+  "code": {
+   "import": "hall from src/lib/stage/build/kit.ts, in palace() of src/lib/stage/build/sabi.ts",
+   "call": "const main = hall(b, at(x, yf, -30), { bays: [4.6, 4.8, 5, 5.6, 5, 4.8, 4.6], depth: [4.2, 5, 5, 4.2], colH: 5.8, base: 2, tiers: 2, steps: ['s', 'e', 'w'], roof: { chimi: true } })"
+  },
+  "where": "Stage site 'sabi', palace(). Place at (0, 7, -30) (x = PALACE.x, y = yf = terrace(FRONT) = 7, z = -30), rotation 0, scale 1; add to root. It replaces that hall(...) call; the call's result is only used for main.ridge in the 'palace' label, which is 15.4 for this glb (ridge top above the platform's foot), so the label goes at [x, yf + 15.4 + 6, -30]. Same footprint as the code: 34.4 × 18.4 m between column centres, platform 37.4 × 21.4 m (lower tier 39 × 23 m, 0.9 m high; upper tier to 2 m), stairs on the south, east and west.",
+  "place": [
+   {
+    "at": [
+     0,
+     7,
+     -30
+    ],
+    "yaw": 0
+   }
+  ],
+  "up": "glTF Y-up. Origin at the middle of the platform's foot. The front (three doors, the south stair) is toward +Z, as the code hall faces.",
+  "camera": {
+   "both": [
+    -34,
+    9,
+    44
+   ],
+   "target": [
+    0,
+    7,
+    0
+   ]
+  },
+  "record": "Gwanbuk-ri, Buyeo (부여 관북리 유적): a large building of seven bays by four, about 35 × 18.5 m, on a two-tier platform, the largest building found in the Sabi palace quarter. Tile-stacked platform facing (와적기단) is a Baekje form found in the palace quarter and at Sabi's temples (Gunsu-ri, Jeongnimsa). Baekje lotus end tiles and chimi (Wanggungni's is about 1 m tall).",
+  "reading": "The lower tier faced with tiles laid flat in courses, the upper with frame-type dressed stone; round foundation stones; swelling red columns; one-step bracket sets with inverted-V struts; a hip-and-gable roof; plank doors with iron studs in the three middle bays, bar windows either side, doors in the ends for the side stairs.",
+  "invention": "The roof's height and overhang, the timber sizes and colours, which bays hold doors.",
+  "preview": "scripts/blender/previews/scenes/sabi-hall.jpg"
+ },
+ {
+  "id": "trees",
+  "site": "every site (the Forest instancer)",
+  "title": "The tree library: pine, broadleaf, willow, zelkova, citrus, cherry and maple, leaf by leaf",
+  "glb": "/models/scenes/trees.glb",
+  "script": "scripts/blender/scene-trees.py",
+  "triangles": {
+   "near crown": "732-1416 a kind",
+   "far crown": "32-60 a kind",
+   "trunk": "266-320 a kind"
+  },
+  "kb": 600,
+  "code": {
+   "import": "Forest from src/lib/stage/build/kit.ts",
+   "call": "Forest.build(p): crownGeometry(kind) lumps, crownGeometry(kind, true) far lumps and the unit trunk cylinder"
+  },
+  "where": "Wired in Forest.build (kit.ts). Nodes crown-<kind>, crown-<kind>-far, trunk-<kind>, each in the Forest's unit frame (foot at y = 0, top at y = 1, the crown about 0.6 wide), so the crown's own instance matrix (w, h, w) places all three; the trunk takes the crown's matrix, or zero scale where the tree has no stem. Leaves and bark share one 2048 x 1024 atlas; the leaf material is the stage's foliage material (wind, snow, growth) with the atlas as map, alphaTest 0.5, both sides, and normals not flipped on back faces. Near crowns swap to the far cards past 130 m x detail. A simple build keeps the code lumps; so does a failed fetch.",
+  "up": "glTF Y-up, unit frame as above.",
+  "record": "The kinds are the trees the stage already plants for the Three Kingdoms' landscape: Korean red pine (소나무) with flat needle pads on a red trunk, zelkova (느티나무), willow (버드나무), cherry, maple, citrus for Tamna.",
+  "reading": "Each tree's habit (limb angles, crown shape) follows the living species.",
+  "invention": "The single specimen of each kind, repeated with its own turn, size and tint."
+ },
+ {
+  "id": "silla-house-tile",
+  "site": "wolseong, sabi (any Town)",
+  "title": "A tiled town house of the capital (기와집): stone platform, bare timber, bar windows, plank doors, a low hip-and-gable roof",
+  "glb": "/models/scenes/silla-house-tile.glb",
+  "script": "scripts/blender/silla-house.py (kit: scripts/blender/scenehall.py)",
+  "triangles": 22650,
+  "kb": 329,
+  "code": {
+   "import": "Town from src/lib/stage/build/kit.ts",
+   "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+  },
+  "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+  "up": "glTF Y-up.",
+  "record": "Samguk Sagi, Miscellaneous Treatises (屋舍): house rules by bone rank forbid Tang tiles, flying eaves, carved ridge ornaments and coloured paint below the royal house, so no brackets, no chimi, bare timber. Samguk Yusa (Heongang): no thatched house within the capital. House-shaped vessels (가형토기) show such roofs and plank doors.",
+  "reading": "The stone platform, square posts on pad stones, plaster walls with a waist rail, bar windows.",
+  "invention": "The three-bay plan, timber sizes, colours. Sabi borrows it until Baekje has its own.",
+  "preview": "scripts/blender/previews/scenes/silla-house-tile.jpg"
+ },
+ {
+  "id": "silla-house-thatch",
+  "site": "wolseong, sabi (any Town)",
+  "title": "A thatched house (초가): clay walls on a rubble footing, a hipped roof of straw in courses, firewood and jars",
+  "glb": "/models/scenes/silla-house-thatch.glb",
+  "script": "scripts/blender/silla-house.py --thatch",
+  "triangles": 20876,
+  "kb": 376,
+  "code": {
+   "import": "Town from src/lib/stage/build/kit.ts",
+   "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+  },
+  "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+  "up": "glTF Y-up.",
+  "record": "Thatch for the villages outside the capital's walls and for the early years (Samguk Yusa's remark on Heongang's capital implies thatch was the common roof before).",
+  "reading": "Clay walls with posts showing, one plank door, small bar windows, a straw roll on the ridge.",
+  "invention": "The plan, the firewood stack and jars, colours.",
+  "preview": "scripts/blender/previews/scenes/silla-house-thatch.jpg"
+ },
+ {
+  "id": "halls",
+  "site": "wolseong, sabi",
+  "title": "The palace halls, each made to the spec the stage's hall() is called with",
+  "glb": "/models/scenes/halls/<key>.glb",
+  "script": "scripts/blender/scene-halls.py (specs from scripts/blender/dump-halls.cjs; kit: scripts/blender/scenehall.py)",
+  "keys": "src/lib/stage/build/hallModels.json lists the halls baked so far",
+  "code": {
+   "import": "hall from src/lib/stage/build/kit.ts",
+   "call": "hall(b, m, spec): any call whose spec's hallKey is listed"
+  },
+  "where": "Wired in hall() (kit.ts): a listed spec's model is placed in the hall's own matrix and the code only reports footprints and sizes. Origin at the middle of the platform's foot, front toward +Z, platform and ridge at the code's sizes. A simple build or a repainted hall keeps the code's. Not made yet: gate lines, upper and roofless storeys, raised floors, railed pavilions, hip, gable, pyramid and thatched roofs.",
+  "up": "glTF Y-up.",
+  "record": "As scenehall.py: frame-type stone platforms, round foundation stones, grey tile with lotus end tiles, chimi.",
+  "reading": "Swelling red columns, one-step brackets with inverted-V struts, hip-and-gable roofs; doors in the middle bays and bar windows at the ends of a wide front.",
+  "invention": "Roof proportions, timber sizes, colours.",
+  "preview": "scripts/blender/previews/scenes/hall-cb9d97e2.jpg"
+ },
+ {
+  "id": "court-wall",
+  "site": "every site (fence() in kit.ts)",
+  "title": "A length of palace court wall (담장): dressed-stone footing, plastered body, tiled coping; a 4 m module that tiles end to end",
+  "glb": "/models/scenes/court-wall.glb",
+  "script": "scripts/blender/court-wall.py",
+  "triangles": 2324,
+  "kb": 62,
+  "code": {
+   "import": "fence from src/lib/stage/build/kit.ts",
+   "call": "fence(b, path, y, h, t): each run's stone, plaster and gable-roof boxes"
+  },
+  "where": "Wired in fence(): the module is instanced end to end along each run (Builder.piece), stretched to fit the run, scaled y by h / 2.4 and across by t / 0.55. X along the wall (-2..2), origin on the ground under the middle; the footing runs 0.4 m below ground. A simple build or a repainted wall keeps the code's.",
+  "up": "glTF Y-up.",
+  "record": "Tile-capped precinct walls are known from footings and fallen tiles at Wolseong, Donggung and Hwangnyongsa.",
+  "reading": "The plastered body; the coping as a small two-slope tile roof with round end tiles.",
+  "invention": "Height, the footing's courses, colours.",
+  "preview": "scripts/blender/previews/scenes/court-wall.jpg"
+ },
+ {
+  "id": "corridor",
+  "site": "every site (corridor() and cloister() in kit.ts)",
+  "title": "A bay of palace gallery (회랑) and its wall and bar-window panels",
+  "glb": "/models/scenes/corridor-bay.glb, corridor-wall.glb, corridor-window.glb",
+  "script": "scripts/blender/corridor.py --part bay|wall|window",
+  "triangles": {
+   "bay": 3004,
+   "wall": 240,
+   "window": 612
+  },
+  "kb": {
+   "bay": 100,
+   "wall": 16,
+   "window": 35
+  },
+  "code": {
+   "import": "corridor from src/lib/stage/build/kit.ts",
+   "call": "corridor(b, a, c, y, opts) and, through it, cloister()"
+  },
+  "where": "Wired in corridor(): one bay module a bay, instanced (Builder.piece), scaled x by bay / 3.6, y by (base + colH + 0.52) / 4.27, across by width / 5.2; a wall or window panel a bay on the walled side (every third a window, as the code). X along the gallery, origin on the ground under the middle. A gallery with its own tile (thatch, red), a repainted one, or a simple build keeps the code's.",
+  "up": "glTF Y-up.",
+  "record": "Galleries on stone platforms with rows of round column pads enclose the courts at Hwangnyongsa, Donggung and Gwanbuk-ri.",
+  "reading": "Red columns, tie beam and block brackets, a two-slope tiled roof, plastered panels with bar windows.",
+  "invention": "Sizes above the pads, colours.",
+  "preview": "scripts/blender/previews/scenes/corridor-bay.jpg"
+ },
+ {
+  "id": "silla-house-tile-far",
+  "site": "wolseong, sabi (any Town)",
+  "title": "Silla tiled house, far",
+  "glb": "/models/scenes/silla-house-tile-far.glb",
+  "script": "scripts/blender/silla-house.py (kit: scripts/blender/scenehall.py)",
+  "triangles": null,
+  "kb": 25,
+  "code": {
+   "import": "Town from src/lib/stage/build/kit.ts",
+   "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+  },
+  "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+  "up": "glTF Y-up.",
+  "record": "Samguk Sagi, Miscellaneous Treatises (屋舍): house rules by bone rank forbid Tang tiles, flying eaves, carved ridge ornaments and coloured paint below the royal house, so no brackets, no chimi, bare timber. Samguk Yusa (Heongang): no thatched house within the capital. House-shaped vessels (가형토기) show such roofs and plank doors.",
+  "reading": "The stone platform, square posts on pad stones, plaster walls with a waist rail, bar windows.",
+  "invention": "The three-bay plan, timber sizes, colours. Sabi borrows it until Baekje has its own.",
+  "preview": "scripts/blender/previews/scenes/silla-house-far.jpg"
+ },
+ {
+  "id": "silla-house-thatch-far",
+  "site": "wolseong, sabi (any Town)",
+  "title": "Silla thatched house, far",
+  "glb": "/models/scenes/silla-house-thatch-far.glb",
+  "script": "scripts/blender/silla-house.py (kit: scripts/blender/scenehall.py)",
+  "triangles": null,
+  "kb": 18,
+  "code": {
+   "import": "Town from src/lib/stage/build/kit.ts",
+   "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+  },
+  "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+  "up": "glTF Y-up.",
+  "record": "Samguk Sagi, Miscellaneous Treatises (屋舍): house rules by bone rank forbid Tang tiles, flying eaves, carved ridge ornaments and coloured paint below the royal house, so no brackets, no chimi, bare timber. Samguk Yusa (Heongang): no thatched house within the capital. House-shaped vessels (가형토기) show such roofs and plank doors.",
+  "reading": "The stone platform, square posts on pad stones, plaster walls with a waist rail, bar windows.",
+  "invention": "The three-bay plan, timber sizes, colours. Sabi borrows it until Baekje has its own.",
+  "preview": "scripts/blender/previews/scenes/silla-house-far.jpg"
+ }
 ]
