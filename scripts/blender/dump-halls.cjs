@@ -5,7 +5,8 @@
  *   pnpm exec vite dev --port 5199 &
  *   node scripts/blender/dump-halls.cjs http://localhost:5199 /tmp/scenes/halls/specs.json moon sabi
  *
- * The page's hall() fills globalThis.__hallSpecs when it exists (src/lib/stage/build/kit.ts).
+ * The page's hall() fills globalThis.__hallSpecs when it exists, and storeyed() __towerSpecs
+ * (src/lib/stage/build/kit.ts); a storeyed hall is stored under its tower- key as { tower: { lower, uppers } }.
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -18,6 +19,7 @@ const fs = require('fs');
 		const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
 		await page.addInitScript(() => {
 			globalThis.__hallSpecs = new Map();
+			globalThis.__towerSpecs = new Map();
 		});
 		await page.goto(`${base}/stage?site=${site}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
 		let n = -1;
@@ -32,7 +34,12 @@ const fs = require('fs');
 			all[key] = all[key] || { spec, sites: [] };
 			if (!all[key].sites.includes(site)) all[key].sites.push(site);
 		}
-		console.log(site, specs.length, 'halls');
+		const towers = await page.evaluate(() => [...globalThis.__towerSpecs.entries()]);
+		for (const [key, tower] of towers) {
+			all[key] = all[key] || { tower, sites: [] };
+			if (!all[key].sites.includes(site)) all[key].sites.push(site);
+		}
+		console.log(site, specs.length, 'halls', towers.length, 'storeyed');
 		await page.close();
 	}
 	fs.writeFileSync(out, JSON.stringify(all, null, 1));

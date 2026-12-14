@@ -1448,9 +1448,20 @@ function panel(b: Builder, m: THREE.Matrix4, face: Face, x: number, z: number, w
 export function hallKey(s: HallSpec): string {
 	const roof = s.roof === false ? false : Object.entries(s.roof ?? {}).sort(([a], [c]) => (a < c ? -1 : 1));
 	const text = JSON.stringify([s.bays, s.depth, s.colH, s.r ?? null, s.base ?? 1, s.tiers ?? 1, s.pad ?? null, s.bracket ?? null, s.front ?? null, s.back ?? null, s.sides ?? null, s.steps ?? null, !!s.rail, s.posts ?? 0, roof, s.gateLine ?? null]);
+	return `hall-${fnv(text)}`;
+}
+
+function fnv(text: string): string {
 	let h = 0x811c9dc5;
 	for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
-	return `hall-${(h >>> 0).toString(16).padStart(8, '0')}`;
+	return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+type UpperSpec = Omit<HallSpec, 'base'> & { inset?: number };
+
+/** The name a storeyed hall goes by among the Blender halls: its storeys' own names, hashed together. */
+export function towerKey(lower: HallSpec, uppers: UpperSpec[]): string {
+	return `tower-${fnv([hallKey(lower), ...uppers.map((u) => hallKey({ ...u, base: 0, rail: u.rail ?? true }))].join('+'))}`;
 }
 
 const hallModels = new Set<string>(HALL_MODELS as string[]);
@@ -1623,7 +1634,22 @@ export function tower(
  * A storeyed hall (중층 / 삼층 누각): every storey but the last wears a pent skirt and carries the
  * next on its plate; the top storey takes the roof. `tower` is the two-storey case.
  */
-export function storeyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: (Omit<HallSpec, 'base'> & { inset?: number })[]): HallResult {
+export function storeyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: UpperSpec[]): HallResult {
+	if (!uppers.length) return hall(b, m, lower);
+	const key = towerKey(lower, uppers);
+	const seen = (globalThis as { __towerSpecs?: Map<string, unknown> }).__towerSpecs;
+	if (seen && !seen.has(key)) seen.set(key, { lower, uppers });
+	if (b.ghost || b.paint || simpleBuild() || !hallModels.has(key)) return codeStoreyed(b, m, lower, uppers);
+	b.models.push({ path: `/models/scenes/halls/${key}.glb`, m: m.clone(), era: b.eraNow });
+	b.ghost = true;
+	try {
+		return codeStoreyed(b, m, lower, uppers);
+	} finally {
+		b.ghost = false;
+	}
+}
+
+function codeStoreyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: UpperSpec[]): HallResult {
 	const specs: HallSpec[] = [lower, ...uppers.map((u) => ({ ...u, base: 0, rail: u.rail ?? true }))];
 	const first = hall(b, m, { ...lower, roof: uppers.length ? false : lower.roof });
 	let res = first;
