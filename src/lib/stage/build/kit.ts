@@ -28,6 +28,7 @@ import { isRecordingGround, type DistanceDetail } from './terrain';
 import type { EraRange } from './types';
 import { simpleBuild } from './detail';
 import { loadGlb } from '../glbSwap';
+import HALL_MODELS from './hallModels.json';
 
 /* ------------------------------------------------------------------ textures */
 
@@ -574,6 +575,10 @@ export class Builder {
 	paint: Partial<Record<Mat, THREE.Color>> | null = null;
 	/** Set by a site that is also walked: every box and cylinder built then reports its footprint here. */
 	solid: ((s: KitSolid) => void) | null = null;
+	/** While set, geometry pushed is dropped (footprints still report): a Blender model stands where it would have. */
+	ghost = false;
+	/** Blender models standing in for code-built parts, each in the frame the code would have built in. */
+	readonly models: { path: string; m: THREE.Matrix4; era: EraRange | null }[] = [];
 
 	/** The years the geometry now being pushed belongs to, or null for every year. */
 	get eraNow(): EraRange | null {
@@ -617,6 +622,7 @@ export class Builder {
 	}
 
 	push(mat: Mat, geo: THREE.BufferGeometry, m?: THREE.Matrix4, flag = false, color?: THREE.Color): void {
+		if (this.ghost) return;
 		const paint = color || flag ? undefined : this.paint?.[mat];
 		if (paint && mat !== 'tile' && mat !== 'tileRed') mat = 'plaster';
 		let g = geo.index ? geo.toNonIndexed() : geo;
@@ -710,6 +716,17 @@ export class Builder {
 		}
 		this.eraParts.clear();
 		this.era = null;
+		// the Blender models that stand in for code-built halls, each filled in when its glb arrives
+		for (const { path, m, era } of this.models.splice(0)) {
+			const slot = new THREE.Group();
+			slot.name = `place:${path}`;
+			slot.applyMatrix4(m);
+			if (era) slot.userData.era = era;
+			group.add(slot);
+			void loadGlb(path).then((scene) => {
+				if (scene) slot.add(scene.clone(true));
+			});
+		}
 		return group;
 	}
 }
@@ -1395,8 +1412,37 @@ function panel(b: Builder, m: THREE.Matrix4, face: Face, x: number, z: number, w
 	}
 }
 
-/** A timber hall on a stone stylobate: columns, doors, bracket band and roof. */
+/** The name a hall's spec goes by among the Blender halls (scripts/blender/scene-halls.py bakes one glb a name). */
+export function hallKey(s: HallSpec): string {
+	const roof = s.roof === false ? false : Object.entries(s.roof ?? {}).sort(([a], [c]) => (a < c ? -1 : 1));
+	const text = JSON.stringify([s.bays, s.depth, s.colH, s.r ?? null, s.base ?? 1, s.tiers ?? 1, s.pad ?? null, s.bracket ?? null, s.front ?? null, s.back ?? null, s.sides ?? null, s.steps ?? null, !!s.rail, s.posts ?? 0, roof, s.gateLine ?? null]);
+	let h = 0x811c9dc5;
+	for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+	return `hall-${(h >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+const hallModels = new Set<string>(HALL_MODELS as string[]);
+
+/**
+ * A timber hall on a stone stylobate: columns, doors, bracket band and roof. Where Blender has made a
+ * hall to this very spec (its key is listed in hallModels.json), that model stands here instead and the
+ * code only reports the hall's footprints and sizes; a simple build, or a repainted hall, keeps the code's.
+ */
 export function hall(b: Builder, m: THREE.Matrix4, s: HallSpec): HallResult {
+	const key = hallKey(s);
+	const seen = (globalThis as { __hallSpecs?: Map<string, HallSpec> }).__hallSpecs;
+	if (seen && !seen.has(key)) seen.set(key, s);
+	if (b.ghost || b.paint || simpleBuild() || !hallModels.has(key)) return codeHall(b, m, s);
+	b.models.push({ path: `/models/scenes/halls/${key}.glb`, m: m.clone(), era: b.eraNow });
+	b.ghost = true;
+	try {
+		return codeHall(b, m, s);
+	} finally {
+		b.ghost = false;
+	}
+}
+
+function codeHall(b: Builder, m: THREE.Matrix4, s: HallSpec): HallResult {
 	const xs = nodes(s.bays);
 	const zs = nodes(s.depth);
 	const W = xs[xs.length - 1] - xs[0];
@@ -2897,6 +2943,8 @@ export class Town {
 	 * × detail is drawn as plain blocks. Left at 0, each kind is one batch and keeps every bevel.
 	 */
 	cell = 0;
+	/** Stand every building as its few plain blocks at any distance: for a town whose near houses are Blender models. */
+	plain = false;
 
 	/**
 	 * Route following houses into an era layer (`from` inclusive, `to` exclusive). Call with no
@@ -2978,7 +3026,7 @@ export class Town {
 			return mesh;
 		};
 		// a simple build stands every town building as its few plain blocks, near or far: no bevels, ridges or kicked-up ends
-		const plain = simpleBuild();
+		const plain = this.plain || simpleBuild();
 		const nearGeometry = (kind: HouseKind) =>
 			plain ? keptGeometry(`house:${kind}:far`, FAR_HOUSE_GEOMETRY[kind]) : keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]);
 		for (const [kind, list] of items) {
