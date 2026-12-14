@@ -1,10 +1,11 @@
 /**
  * Write the job list for `scripts/blender/map-lod.py`: the light copies the map draws of the Blender models.
- *   node scripts/map-lod-jobs.mjs <jobs.json> [ships|sites|tombs] [--only id,id] [--preview <dir>]
+ *   node scripts/map-lod-jobs.mjs <jobs.json> [ships|sites|gods|tombs] [--only id,id] [--preview <dir>]
  *   /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/blender/map-lod.py -- --jobs <jobs.json>
  *
  * Ships: static/models/vehicles/<kind>-ship.glb -> static/models/map/ships/<kind>.glb (sails apart, for the sender's colour).
  * Sites: static/models/sites/<id>.glb -> static/models/map/sites/<id>.glb (the landmarks the map's miniature cities hold).
+ * Gods: static/models/vehicles/<id>.glb -> static/models/map/gods/<id>.glb (what a god rides on the Mythical layer: Haemosu's chariot, Bari's boat).
  * Tombs: static/models/tombs/<id>.glb (the wiki's whole site) -> static/models/map/tombs/<id>.glb: the ground kept
  * round the mounds only and faded out beyond (`keepDiscs`), painted from the shared tiles in static/models/tombs/tex.
  */
@@ -18,7 +19,7 @@ const [out, what] = process.argv.slice(2);
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
 const only = arg('--only')?.split(',');
 const preview = arg('--preview');
-if (!out) throw new Error('usage: node scripts/map-lod-jobs.mjs <jobs.json> [ships|sites|tombs] [--only id,id] [--preview dir]');
+if (!out) throw new Error('usage: node scripts/map-lod-jobs.mjs <jobs.json> [ships|sites|gods|tombs] [--only id,id] [--preview dir]');
 
 /** How far from its middle a site is cut at all, in metres: the tomb's own extent and a margin. */
 const siteReach = (fp) => fp * 0.65 + 3;
@@ -54,6 +55,11 @@ if (!what || what === 'sites')
 	for (const id of ['cheomseongdae', 'jeongnimsa-pagoda']) {
 		if (only && !only.includes(id)) continue;
 		jobs.push({ in: `static/models/sites/${id}.glb`, out: `static/models/map/sites/${id}.glb`, tris: 4000, tex: 512, cage: 0.03, ...(preview ? { preview: join(preview, `site-${id}.png`) } : {}) });
+	}
+if (!what || what === 'gods')
+	for (const id of ['five-dragon-chariot', 'banya-yongseon']) {
+		if (only && !only.includes(id)) continue;
+		jobs.push({ in: `static/models/vehicles/${id}.glb`, out: `static/models/map/gods/${id}.glb`, tris: 10000, tex: 1024, cage: 0.03, ...(preview ? { preview: join(preview, `god-${id}.png`) } : {}) });
 	}
 if (!what || what === 'tombs') {
 	const dir = mkdtempSync(join(tmpdir(), 'tombs-'));
