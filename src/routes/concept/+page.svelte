@@ -4,6 +4,10 @@
 	import { reading } from '$lib/readingState.svelte';
 	import { byId } from '$lib/people';
 	import { wikiIdQuery } from '$lib/lifeArcView';
+	import { chapters } from '$lib/story';
+	import { READ_PATH } from '$lib/siteLinks';
+	import { EP_QUERY } from '$lib/readingState.svelte';
+	import { episodes, episodeTitleSlug } from '$lib/reading.svelte';
 	import { CONCEPT_ART, CONCEPT_KINDS, CONCEPT_LIKES, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
 
 	type Tab = 'all' | ConceptKind;
@@ -13,7 +17,49 @@
 	let dialog = $state<HTMLDialogElement | null>(null);
 	const ko = $derived(reading.lang === 'ko');
 
-	const shown = $derived(tab === 'all' ? CONCEPT_ART : CONCEPT_ART.filter((a) => a.kind === tab));
+	type Order = 'added' | 'time' | 'episode';
+	const ORDERS: { id: Order; en: string; ko: string }[] = [
+		{ id: 'added', en: 'As added', ko: '추가한 순서' },
+		{ id: 'time', en: 'Story order', ko: '이야기 순서' },
+		{ id: 'episode', en: 'By episode', ko: '회차별' }
+	];
+	let order = $state<Order>('added');
+
+	/** Every chronicle episode by its English title: where it sits in the book, and how to open it. */
+	const EPISODE = new Map(
+		episodes.flatMap((ref, at) => {
+			if (ref.kind !== 'entry') return [];
+			const e = chapters[ref.chapterIndex]?.entries[ref.entryIndex];
+			return e ? [[e.title, { at, title: e.title, ko: e.subtitle, year: e.year, slug: episodeTitleSlug(ref) }] as const] : [];
+		})
+	);
+	const LAST = Number.MAX_SAFE_INTEGER;
+	const yearOf = (a: ConceptArt) => a.year ?? LAST;
+	const placeOf = (a: ConceptArt) => (a.episode ? (EPISODE.get(a.episode)?.at ?? LAST) : LAST);
+	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
+
+	const picked = $derived(tab === 'all' ? CONCEPT_ART : CONCEPT_ART.filter((a) => a.kind === tab));
+	/** The pictures in the chosen order. Ones with no year, or no episode, go last and keep the order they were added in. */
+	const shown = $derived(
+		order === 'time'
+			? picked.toSorted((a, b) => yearOf(a) - yearOf(b))
+			: order === 'episode'
+				? picked.toSorted((a, b) => placeOf(a) - placeOf(b) || yearOf(a) - yearOf(b))
+				: picked
+	);
+	/** One group per episode in reading order, when grouping by episode; otherwise a single group with no heading. */
+	const groups = $derived.by(() => {
+		if (order !== 'episode') return [{ key: 'all', ep: null, none: false, items: shown }];
+		const out: { key: string; ep: ReturnType<typeof EPISODE.get> | null; none: boolean; items: ConceptArt[] }[] = [];
+		for (const a of shown) {
+			const ep = a.episode ? EPISODE.get(a.episode) : undefined;
+			const key = ep?.title ?? '';
+			const last = out.at(-1);
+			if (last && last.key === key) last.items.push(a);
+			else out.push({ key, ep: ep ?? null, none: !ep, items: [a] });
+		}
+		return out;
+	});
 	const countOf = (k: ConceptKind) => CONCEPT_ART.filter((a) => a.kind === k).length;
 
 	const titleOf = (a: ConceptArt) => (ko && a.ko ? a.ko : a.title);
@@ -70,6 +116,12 @@
 						{ko ? k.ko : k.en} <span class="n">{countOf(k.id)}</span>
 					</button>
 				{/each}
+				<span class="gap"></span>
+				{#each ORDERS as o (o.id)}
+					<button type="button" class="order" aria-pressed={order === o.id} onclick={() => (order = o.id)}>
+						{ko ? o.ko : o.en}
+					</button>
+				{/each}
 			</div>
 		{/if}
 	</header>
@@ -97,24 +149,37 @@
 	{:else if !shown.length}
 		<p class="none">{ko ? '이 갈래에는 아직 그림이 없다.' : 'Nothing under this heading yet.'}</p>
 	{:else}
-		<ul class="grid">
-			{#each shown as a (a.id)}
-				{@const src = conceptSrc(a)}
-				<li>
-					<button type="button" class="tile" onclick={() => show(a)}>
-						{#if src}
-							<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
-						{:else}
-							<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
-						{/if}
-						<span class="cap">
-							<span class="title">{titleOf(a)}</span>
-							<span class="subject">{a.subject}</span>
-						</span>
-					</button>
-				</li>
-			{/each}
-		</ul>
+		{#each groups as g (g.key)}
+			{#if order === 'episode'}
+				<h2 class="ep">
+					{#if g.ep}
+						<a href={`${resolve(READ_PATH)}?${EP_QUERY}=${g.ep.slug}`}>{ko && g.ep.ko ? g.ep.ko : g.ep.title}</a>
+						<span class="ep-year">{g.ep.year}</span>
+					{:else}
+						{ko ? '회차 미정' : 'No episode yet'}
+					{/if}
+				</h2>
+			{/if}
+			<ul class="grid">
+				{#each g.items as a (a.id)}
+					{@const src = conceptSrc(a)}
+					<li>
+						<button type="button" class="tile" onclick={() => show(a)}>
+							{#if src}
+								<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
+							{:else}
+								<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
+							{/if}
+							<span class="cap">
+								<span class="title">{titleOf(a)}</span>
+								<span class="subject">{a.subject}</span>
+								{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
+							</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/each}
 	{/if}
 </main>
 
@@ -194,6 +259,44 @@
 	.tabs button[aria-selected='true'] {
 		border-color: var(--fg-strong);
 		color: var(--fg-strong);
+	}
+
+	.tabs .gap {
+		flex: 1 1 1.5rem;
+	}
+
+	.tabs .order[aria-pressed='true'] {
+		border-color: var(--fg-strong);
+		color: var(--fg-strong);
+	}
+
+	.ep {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 2.25rem 0 -1rem;
+		font-family: var(--serif);
+		font-size: 1.25rem;
+		font-weight: 500;
+		color: var(--fg-strong);
+	}
+
+	.ep a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.ep a:hover {
+		text-decoration: underline;
+	}
+
+	.ep-year,
+	.when {
+		font-family: var(--ui);
+		font-size: 0.76rem;
+		font-weight: 400;
+		color: var(--fg-dim);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.tabs .n {
