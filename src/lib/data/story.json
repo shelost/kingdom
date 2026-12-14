@@ -32666,13 +32666,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>“Dear… have you already forgotten how we met?” Munhee hasn’t. It starts with a boy’s shoes in a pond, and ends with a coat torn on purpose…!</b>",
-						"ko": "<b>“여보… 우리가 어떻게 만났는지는 벌써 까먹었나?” 문희는 잊지 않았다. 연못에 빠진 소년의 신발로 시작해서, 일부러 찢긴 저고리로 끝나는 이야기…!</b>"
+						"html": "Chunchu learns the ugly half of apathy: you can ignore the world. The world does not return the favour.",
+						"ko": "춘추는 무관심의 더러운 반쪽을 배운다. 세상을 무시할 수는 있다. 세상이 그걸 되돌려주진 않는다."
 					},
 					{
 						"kind": "p",
-						"html": "Chunchu learns the ugly half of apathy: you can ignore the world. The world does not return the favour.",
-						"ko": "춘추는 무관심의 더러운 반쪽을 배운다. 세상을 무시할 수는 있다. 세상이 그걸 되돌려주진 않는다."
+						"html": "<b>“Dear… have you already forgotten how we met?” Munhee hasn’t. It starts with a boy’s shoes in a pond, and ends with a coat torn on purpose…!</b>",
+						"ko": "<b>“여보… 우리가 어떻게 만났는지는 벌써 까먹었나?” 문희는 잊지 않았다. 연못에 빠진 소년의 신발로 시작해서, 일부러 찢긴 저고리로 끝나는 이야기…!</b>"
 					}
 				],
 				"place": "surabol",
@@ -180261,8 +180261,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>In the south, a restoration still has a name, and a fortress that will not keep it…!</b>",
-						"ko": "<b>남쪽에서는, 부흥에 아직 이름이 있고, 그 이름을 지키지 못할 성이 있다…!</b>"
+						"html": "<b>In the south, Baekje still has a hill fort, and Silla has named nineteen generals to take it. One of them has just come down with a fever…!</b>",
+						"ko": "<b>남쪽에서 백제는 아직 산성 하나를 쥐고 있고, 신라는 그걸 치라고 장군 열아홉을 뽑았다. 그 가운데 하나가 막 열병에 걸렸다…!</b>"
 					}
 				],
 				"place": "sasu",
@@ -183706,8 +183706,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The man he sends is caught at the Pyongyang gate within the week. Namgun reads the orders found on him twice, and the second time he reads them as a confession.",
-						"ko": "그가 보낸 자는 한 주 만에 평양 성문에서 붙잡힌다. 남건은 그 몸에서 나온 지시를 두 번 읽고, 두 번째에는 자백으로 읽는다."
+						"html": "The man Namseng sent to listen at supper is caught at the Pyongyang gate within the week. Namgun reads the orders found on him twice, and the second time he reads them as a confession.",
+						"ko": "남생이 저녁 자리를 엿들으라고 보낸 자는 한 주 만에 평양 성문에서 붙잡힌다. 남건은 그 몸에서 나온 지시를 두 번 읽고, 두 번째에는 자백으로 읽는다."
 					},
 					{
 						"kind": "dialogue",
@@ -190312,8 +190312,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>The White Tiger goes west for a winter. When he comes back, the chase begins…!</b>",
-						"ko": "<b>백호는 한 겨울 서쪽으로 간다. 그가 돌아오면, 추격이 시작된다…!</b>"
+						"html": "<b>The White Tiger goes west for a winter. When he comes back he’ll want to know why a king of Goguryeo is living in Silla. It starts with a young man on an island, mending a net…!</b>",
+						"ko": "<b>백호는 한 겨울 서쪽으로 간다. 돌아오면 그는 어째서 신라 땅에 고구려 왕이 살고 있는지 따져 물을 것이다. 그 이야기는 섬에서 그물을 깁던 젊은이 하나에게서 시작된다…!</b>"
 					}
 				],
 				"place": "danghang"
@@ -190540,9 +190540,9 @@
 				],
 				"blocks": [
 					{
-						"kind": "scene",
-						"label": "The Protectorate",
-						"ko": "안동도호부"
+						"kind": "p",
+						"html": "Every revival needs two things: a flag and a royal. Gum Mojam has the flag.",
+						"ko": "부흥엔 두 가지가 필요하다. 깃발과 왕족. 검모잠에게는 깃발이 있다."
 					},
 					{
 						"kind": "section",
@@ -190553,11 +190553,6 @@
 						"kind": "scene",
 						"label": "South of the Pae",
 						"ko": "패강 남쪽"
-					},
-					{
-						"kind": "p",
-						"html": "Every revival needs two things: a flag and a royal. Gum Mojam has the flag.",
-						"ko": "부흥엔 두 가지가 필요하다. 깃발과 왕족. 검모잠에게는 깃발이 있다."
 					},
 					{
 						"kind": "p",
@@ -190615,6 +190610,76 @@
 						]
 					},
 					{
+						"kind": "p",
+						"html": "Ansung goes on with the net for a while, because the knot he’s on is a hard one and he would like to finish something today.",
+						"ko": "안승은 한동안 그물을 계속 깁는다. 지금 잡은 매듭이 까다로운 놈이고, 오늘 뭐 하나는 끝내고 싶기 때문이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"장군을 따라 남으로 온 사람이 몇이오."
+						],
+						"en": [
+							"How many came south with you?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"여기까지 노 저어 올 만큼은 되오."
+						],
+						"en": [
+							"Enough to row here."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"그건 숫자가 아니오."
+						],
+						"en": [
+							"That wasn’t a number."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"아이들까지 이천이오. 데 서기들이 세고 다니는 동안은 날마다 늘 거요."
+						],
+						"en": [
+							"Two thousand, with the bairns. More every day the clerks go on counting."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"내가 싫다 하면, 배를 돌려 다른 사람을 찾으러 가갓디요."
+						],
+						"en": [
+							"And if I say no, you’ll row off and find another one."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"다른 사람은 없소. 찾아봤소."
+						],
+						"en": [
+							"There isn’t another one. I looked."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "It’s honest enough that Ansung puts the net down. He folds it first, though, and Mojam notices and doesn’t like it, because a man who folds his net means to come back to it.",
+						"ko": "그 말이 하도 정직해서 안승은 그물을 내려놓는다. 다만 내려놓기 전에 먼저 갠다. 검모잠은 그걸 보고 마음에 들지 않는다. 그물을 개어 두는 사내는 돌아올 생각이 있는 사내이기 때문이다."
+					},
+					{
 						"kind": "scene",
 						"label": "Hanseong",
 						"ko": "한성"
@@ -190623,6 +190688,51 @@
 						"kind": "p",
 						"html": "They crown him at Hanseong — the old name on a river bank the clerks still mispronounce. Four thousand households camp along the water by the next spring. Mojam drills. Ansung learns how to sit so men will look at him.",
 						"ko": "한성에서 관을 씌운다 — 서기들이 아직도 잘못 읽는 강가의 옛 이름. 이듬해 봄이면 사천 호가 물을 따라 진을 친다. 검모잠은 훈련한다. 안승은 사람들이 보게끔 앉는 법을 배운다."
+					},
+					{
+						"kind": "p",
+						"html": "It’s an odd sort of court. The throne is a saddle on a rice chest, and the king’s first order is about latrines, because four thousand households on one river bank will have a plague long before they have a country. The women at the water say he’s the first king they ever saw carry a bucket.",
+						"ko": "좀 별난 조정이다. 옥좌는 쌀궤 위에 얹은 안장이고, 임금의 첫 명은 뒷간에 관한 것이다. 강가 한 곳에 사천 호가 모이면 나라보다 돌림병이 먼저 생기기 때문이다. 물가의 아낙들은 물동이 지는 임금은 처음 본다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"임금은 도랑을 안 파오."
+						],
+						"en": [
+							"A king doesn’t dig ditches."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"이 임금은 파오. 장군은 창을 세시오. 나는 내일 먹어야 할 사람들을 세갓소."
+						],
+						"en": [
+							"This one does. You count the spears, General, and I’ll count the folk who have to eat tomorrow."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"백성이 성을 되찾아 주진 않소."
+						],
+						"en": [
+							"Folk don’t win back a city."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"그렇디요. 그래도 장군이 되찾았을 때 몇은 남아 있었으면 하오."
+						],
+						"en": [
+							"No. But I’d like some of them left over when you’ve won it."
+						]
 					},
 					{
 						"kind": "p",
@@ -190724,8 +190834,30 @@
 					},
 					{
 						"kind": "p",
+						"html": "He means it, and that’s the trouble. Mojam is right that a king who walks away from his fathers’ graves isn’t much of a king, and he has just told four thousand households, out loud, that they can choose between the two of them. By morning they will have chosen, and a good half will stay to die on a river for a city that already fell once with better walls. Ansung sits up late with the net he brought from the island, which he hasn’t touched in two years, and works out how many that is.",
+						"ko": "진심이고, 그래서 탈이다. 조상의 무덤을 두고 떠나는 임금은 임금이랄 것도 없다는 검모잠의 말은 옳다. 그리고 그는 방금 사천 호 앞에서, 큰 소리로, 둘 가운데 하나를 고르라고 해 버렸다. 아침이면 다들 골라 놓았을 것이고, 넉넉잡아 절반은 강가에 남아서, 더 나은 성벽을 두고도 이미 한 번 떨어진 성을 위해 죽을 것이다. 안승은 섬에서 들고 온 그물을, 두 해 동안 손도 안 댄 그 그물을 무릎에 놓고 늦도록 앉아서 그게 몇 사람인지 셈한다."
+					},
+					{
+						"kind": "p",
 						"html": "That night Ansung has him killed in his tent. It is the first Goguryeo blood the revival spills, and it is spilled by Goguryeo.",
 						"ko": "그날 밤 안승은 그를 장막 안에서 죽인다. 부흥군이 흘린 첫 고구려 피이고, 그것을 흘린 것도 고구려다."
+					},
+					{
+						"kind": "p",
+						"html": "Mojam is awake when they come in. He looks at the men, and then past them at the tent flap, where nobody is standing.",
+						"ko": "그들이 들어설 때 검모잠은 깨어 있다. 그는 사내들을 보고, 그 너머 장막 자락을 본다. 거기엔 아무도 서 있지 않다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"제 발로는 못 왔구만.",
+							"…가서 전하라. 남쪽 길이 멀다고. 아이들은 가운데 세우라고."
+						],
+						"en": [
+							"Couldn’t come himself, eh.",
+							"…Tell him it’s a long walk south. Keep the bairns in the middle."
+						]
 					},
 					{
 						"kind": "p",
@@ -190785,8 +190917,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>The emperor hears there is a king of Goguryeo in Silla. His general reaches for a brush instead of a sword…!</b>",
-						"ko": "<b>황제가 신라 안에 고구려 왕이 있다는 말을 듣는다. 그의 장수는 칼 대신 붓을 집어 든다…!</b>"
+						"html": "<b>A king of Goguryeo, crowned by Silla, on ground Silla once swore never to take. That oath is still hanging on a temple wall, and the king has to walk past it…!</b>",
+						"ko": "<b>신라가 세운 고구려 왕이, 신라가 결코 갖지 않겠다고 맹세했던 땅 위에 앉았다. 그 맹세는 아직 종묘 벽에 걸려 있고, 왕은 그 앞을 지나다녀야 한다…!</b>"
 					},
 					{
 						"kind": "story",
@@ -191169,8 +191301,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>To find the first king of this land, we have to go back before there were kingdoms… to a bear in a cave…!</b>",
-						"ko": "<b>이 땅의 첫 임금을 찾으려면, 나라가 생기기도 전으로 거슬러 올라가야 한다. 동굴 속 곰 한 마리에게로…!</b>"
+						"html": "<b>The bear has waited a long time, and it can wait a little longer. The White Tiger is on his way back, and Silla’s army is about to win a battle, which is where the trouble starts…!</b>",
+						"ko": "<b>곰은 오래 기다렸으니 조금 더 기다려 줄 것이다. 백호가 돌아오는 중이고, 신라군은 곧 싸움 하나를 이긴다. 탈은 거기서부터 난다…!</b>"
 					}
 				],
 				"place": "pyongyang"
