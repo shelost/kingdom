@@ -12589,6 +12589,49 @@
 					},
 					{
 						"kind": "p",
+						"html": "The fishing boat reaches the bend where the White River goes pale over the old gold, and the king watches it go round the way he watches everything now, as though he were making a list.",
+						"ko": "고깃배가 백마강이 옛 금붙이 위에서 허옇게 도는 굽이에 닿는다. 임금은 요즘 무엇이든 보는 방식대로, 무얼 헤아려 두려는 사람처럼 그 배가 도는 걸 지켜본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"When I go, I’m going in there.",
+							"Not drowned, mind. Turned. A fish-dragon, a big white one, lying under Sabi with one eye open and keeping Baekje for a thousand years. The eight houses might behave, for once, in front of a witness."
+						],
+						"lines": [
+							"내가 가면 저기루 들어갈 거다.",
+							"빠져 죽는다는 얘기가 아니구, 변헌다는 거지. 어룡이 되어서 말이다. 허연 놈으루, 사비 밑에 한 눈을 뜨구 누워서 백제를 천 년 지키는 거다. 여덟 가문두 증인이 있으면 한 번쯤은 얌전허게 굴겄지."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Fish-dragons aren’t real, Father.",
+							"Fish are real. The court paints dragons on the ceiling so the ceiling looks expensive."
+						],
+						"lines": [
+							"어룡은 없사옵니다, 아바마마.",
+							"물고기는 있사옵니다. 용은 궁에서 천장이 비싸 보이도록 그려 두는 것이옵니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Ha! I know they’re not.",
+							"I wish they were. It would have saved me thirty-two years of ministers.",
+							"Pour the dregs in the river when I’m gone. If I’m in there I’ll drink it, and if I’m not the fish will."
+						],
+						"lines": [
+							"하하! 없는 거야 안다.",
+							"있었으면 좋겠다는 거지. 그랬으면 신하들한테 시달린 서른두 해가 줄었을 거구먼.",
+							"내가 가거든 술찌끼는 강에 부어라. 내가 거기 있으면 마실 거구, 없으면 고기들이 마시겄지."
+						]
+					},
+					{
+						"kind": "p",
 						"html": "The king rubs his knee and does not look at his son.",
 						"ko": "임금은 무릎을 문지르며 아들을 보지 않는다."
 					},
@@ -69809,8 +69852,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Inside the walls there is a shrine to the Holy King. Ask the town who he was and they say Jumong, as if that settles it. A coat of chain mail hangs in it, and a long sharp spear, and the town will tell you both came down from the sky. By the eighth day stones are coming over the parapet. The elders choose a girl from the town, wash her, paint her, dress her in red silk and a bride’s crown, and walk her up to the shrine to be given to the god.",
-						"ko": "성안에는 성왕의 사당이 있다. 성 사람들에게 그가 누구냐고 물으면 주몽이라고 한다. 그거면 다 설명된다는 듯이. 사당에는 쇠사슬 갑옷 한 벌과 날 선 긴 창이 걸려 있는데, 성 사람들은 둘 다 하늘에서 내려온 것이라고 말한다. 여드레째가 되자 성가퀴 너머로 돌이 날아든다. 어른들은 성안에서 처녀 하나를 골라 씻기고, 단장시키고, 붉은 비단과 신부의 관을 입혀, 신에게 바치러 사당으로 데려간다."
+						"html": "Inside the walls there is a shrine to the Holy King. Ask the town who he was and they say Jumong, as if that settles it. A coat of chain mail hangs in it, and a long sharp spear, and the town will tell you both came down from the sky. In the corner stands an iron mallet with a round head that nobody can lift with one hand, and the town says nothing about it at all, the way a town does about a relic it knows belongs to somebody else. By the eighth day stones are coming over the parapet. The elders choose a girl from the town, wash her, paint her, dress her in red silk and a bride’s crown, and walk her up to the shrine to be given to the god.",
+						"ko": "성안에는 성왕의 사당이 있다. 성 사람들에게 그가 누구냐고 물으면 주몽이라고 한다. 그거면 다 설명된다는 듯이. 사당에는 쇠사슬 갑옷 한 벌과 날 선 긴 창이 걸려 있는데, 성 사람들은 둘 다 하늘에서 내려온 것이라고 말한다. 구석에는 둥근 머리가 달린 쇠 철퇴가 서 있어서 한 손으로는 아무도 들지 못하는데, 성 사람들은 그것에 대해서는 아무 말도 하지 않는다. 남의 것인 줄 아는 유물을 대하는 마을이 흔히 그렇듯이. 여드레째가 되자 성가퀴 너머로 돌이 날아든다. 어른들은 성안에서 처녀 하나를 골라 씻기고, 단장시키고, 붉은 비단과 신부의 관을 입혀, 신에게 바치러 사당으로 데려간다."
 					},
 					{
 						"kind": "dialogue",
@@ -69842,6 +69885,244 @@
 						"kind": "p",
 						"html": "They close the shrine door on her. The town sleeps better that night. She doesn’t.",
 						"ko": "그들은 아이를 들여보내고 사당 문을 닫는다. 그날 밤 성은 조금 편히 잔다. 아이는 못 잔다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Mallet",
+						"ko": "철퇴"
+					},
+					{
+						"kind": "p",
+						"html": "On the ninth night a Goguryeo officer named Yeo Gang goes into the shrine alone, which nobody has done since the bride went in, and finds her sitting under the chain mail with the god’s spear across her knees. He is a long, slow-handed man from the east coast, and he has come for the iron mallet in the corner.",
+						"ko": "아흐레째 밤, 여강이라는 고구려 장수가 홀로 사당에 들어선다. 신부가 들어간 뒤로 아무도 그러지 않았다. 그녀는 쇠사슬 갑옷 아래 앉아 성왕의 창을 무릎에 걸치고 있다. 여강은 동쪽 바닷가 출신의 키 크고 손 느린 사내이고, 구석에 있는 쇠 철퇴를 가지러 왔다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "👰",
+						"chip": "#d98a8a",
+						"lines": [
+							"그분이 싫어하지 않으실까요?"
+						],
+						"en": [
+							"Won’t he mind?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"별로 아끼지 않으셨소. 동쪽에서 온 물건이고, 그분은 창 쓰는 분이니."
+						],
+						"en": [
+							"He never cared for it. It came from the east, and he was a spear man."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "👰",
+						"chip": "#d98a8a",
+						"lines": [
+							"동쪽 어디요?"
+						],
+						"en": [
+							"Where in the east?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"바닷가요. 우리 강 사람이 아주 오래전에 황제에게 휘둘렀는데, 수레를 잘못 짚었소.",
+							"다시 불려 나갈 날을 기다리고 있었소."
+						],
+						"en": [
+							"The coast. A man from our river swung it at an emperor a very long time ago and hit the wrong carriage.",
+							"It has been waiting to be asked again."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "👰",
+						"chip": "#d98a8a",
+						"lines": [
+							"많이 무거워요?"
+						],
+						"en": [
+							"Is it very heavy?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"송아지 한 마리만큼이오. 이야기에서는 천 근이라지만."
+						],
+						"en": [
+							"About a calf. The tales say a thousand jin."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "👰",
+						"chip": "#d98a8a",
+						"lines": [
+							"그래도 이 옷이 더 무거워요."
+						],
+						"en": [
+							"The dress is still heavier."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"대개 그렇소."
+						],
+						"en": [
+							"It usually is."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He wraps the mallet in a grain sack, packs earth into the mouth of it, and leaves by the old drain on the marsh side, which a man with a coast man’s patience can crawl through in an hour. By dawn he is one more labourer in the long line that carries earth to the moat, and in an army of a hundred thousand nobody wants the name of a man with a sack.",
+						"ko": "그는 철퇴를 곡식 자루에 싸고 자루 아가리에 흙을 채운 뒤, 늪 쪽의 오래된 배수구로 빠져나간다. 바닷가 사람의 끈기라면 한 시진쯤 기어서 지날 수 있는 구멍이다. 동틀 무렵에는 해자로 흙을 나르는 긴 줄에 일꾼 하나가 더 늘어 있고, 십만 대군 속에서 자루 멘 사내의 이름을 알고 싶어 하는 사람은 없다."
+					},
+					{
+						"kind": "p",
+						"html": "At the head of the line the emperor works in a plain brown coat, since nobody in the army will carry earth in yellow. He has done it every morning for six days, and this morning he notices that the old sergeant beside him is shaking in the wet. Over the brown he wears a quilted yellow cloak, the only warm thing within a mile and the one thing in the army nobody else may put on.",
+						"ko": "줄 맨 앞에서 황제는 수수한 갈색 옷을 입고 일한다. 누런 옷을 입고 흙을 나르려는 사람은 군에 없으니까. 엿새째 아침마다 그러고 있는데, 오늘은 옆의 늙은 오장이 젖은 몸으로 떨고 있는 게 눈에 들어온다. 갈색 옷 위에는 누빈 황색 겉옷을 걸치고 있다. 십 리 안에서 유일하게 따뜻한 물건이자, 군 안에서 누구도 입어서는 안 되는 유일한 물건이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"자. 해가 뜰 때까지 입고 있어라."
+						],
+						"en": [
+							"Here. Keep it until the sun is up."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "🪖",
+						"chip": "#8d8d95",
+						"lines": [
+							"폐하, 폐하의 것입니다."
+						],
+						"en": [
+							"Majesty, it’s yours."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"젖었다. 누가 쓰든 쓰는 게 낫지."
+						],
+						"en": [
+							"It’s wet. Somebody might as well get some use of it."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Yeo Gang sees a back in yellow, five paces off, bent over the earth. He has been carrying this moment for nine nights and he doesn’t look at the face. The mallet comes out of the sack in the long flat arc his people use on boat prows, and the sound it makes going in is the one the golden carriage made on a dune by the Yellow River almost nine hundred years ago, which is a bell being dropped down a well.",
+						"ko": "여강의 눈에 다섯 걸음 앞에서 흙 위로 허리를 숙인 누런 등이 들어온다. 그는 이 순간을 아흐레 밤 동안 지고 다녔고, 얼굴은 보지 않는다. 철퇴는 그의 고향 사람들이 뱃머리에 쓰던 길고 납작한 호를 그리며 자루에서 나온다. 들어갈 때 나는 소리는 구백 년 가까이 전 황하 가의 모래언덕에서 금칠한 수레가 냈던 소리, 우물에 종을 떨어뜨리는 소리와 같다."
+					},
+					{
+						"kind": "p",
+						"html": "The emperor turns at the sound. For about the length of one breath he looks at the man in his yellow cloak, who is not a man any more, and then at the man with the mallet, who is looking at the cloak as though it had lied to him.",
+						"ko": "황제는 소리에 돌아본다. 숨 한 번 쉴 동안 누런 겉옷을 입은 사람, 이제는 사람이 아닌 것을 보고, 그다음에는 철퇴를 든 사내를 본다. 사내는 겉옷에 속기라도 했다는 듯 그것을 쳐다보고 있다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"…사람을 잘못 쳤구나."
+						],
+						"en": [
+							"…The wrong man."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"그렇다. 내가 옷을 주었다. 추워하기에."
+						],
+						"en": [
+							"Yes. I gave him my coat. He was cold."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The guards pin Gang before he has let go. The emperor takes the mallet himself, a big man lifting it with both hands, and does not put it down, and every clerk in the line who has read what he has read can watch him do the sum: an iron head, a round face, a hundred and twenty jin that grew to a thousand in the telling.",
+						"ko": "호위병들이 놓기도 전에 여강을 눌러 붙든다. 황제는 철퇴를 직접 받아 든다. 덩치 큰 사내가 두 손으로 들어 올리고는 내려놓지 않는다. 그가 읽은 것을 읽은 서기들은 그가 셈하는 것을 지켜볼 수 있다. 쇠 머리, 둥근 얼굴, 이야기하는 사이 천 근이 된 백스무 근."
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"사기에는 철퇴가 수레를 잘못 쳤다고 하고, 휘두른 자가 어찌 되었는지는 적혀 있지 않다.",
+							"두 번 읽었다. 그것을 간직하는 자가 있으리라고는 한 번도 생각하지 못했다."
+						],
+						"en": [
+							"The Shiji says the mallet hit the wrong carriage, and doesn’t say what became of the man who swung it.",
+							"I have read it twice. It never once occurred to me that somebody might keep the thing."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yeogang",
+						"lines": [
+							"구백 년이오. 우리 바닷가는 물건을 간직하오."
+						],
+						"en": [
+							"Nine hundred years. We keep things, on the coast."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"풀어 줘라."
+						],
+						"en": [
+							"Untie him."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "🪖",
+						"chip": "#8d8d95",
+						"lines": [
+							"폐하…"
+						],
+						"en": [
+							"Majesty…"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "taizong",
+						"chip": "#c97a2e",
+						"lines": [
+							"그는 짐을 죽이는 줄 알았다. 조정의 절반보다 짐을 높이 본 셈이다.",
+							"두 오장에게는 무덤이 필요하고, 그건 내가 챙긴다. 철퇴는 흙과 함께 해자에 넣어라."
+						],
+						"en": [
+							"He thought he was killing me. That is more respect than half my court pays.",
+							"Sergeant Du will want a grave and I will see he has one. The mallet goes in with the earth."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The moat takes it with a sound like a held breath, and four days of sacks go in on top, the emperor’s among them, so that the iron which missed the First Emperor lies under the Second’s earth in a ditch outside a fortress his own historians will never get round to describing properly. Yeo Gang isn’t hanged. He walks back round the walls to the east gate, where a man who has just failed to kill an emperor is not expected, and the gate opens for him anyway, because the sentries saw all of it from the wall and would rather open than explain. On the twelfth day the fire takes the record office, so neither side keeps his name.",
+						"ko": "해자는 숨을 참는 듯한 소리를 내며 그것을 삼키고, 그 위로 나흘 치 흙 자루가 쌓인다. 황제가 던진 것도 그 속에 있다. 첫 황제를 비껴간 쇠가 둘째 황제의 흙 밑에, 그의 사관들이 끝내 제대로 적지 못할 성 밖 도랑 속에 누워 있게 된 것이다. 여강은 목이 매이지 않는다. 그는 성을 돌아 동문으로 걸어간다. 황제를 죽이는 데 실패한 사람이 올 곳이 아닌데도 문은 열린다. 성벽 위 보초들이 전부 지켜보았고, 설명하느니 여는 쪽이 낫다고 보았기 때문이다. 열이틀째 날 불이 기록청을 삼켜서, 어느 쪽도 그의 이름을 남기지 못한다."
 					},
 					{
 						"kind": "p",
@@ -105465,6 +105746,229 @@
 					},
 					{
 						"kind": "scene",
+						"label": "The Spool",
+						"ko": "얼레"
+					},
+					{
+						"kind": "p",
+						"html": "By midnight the kite is a rumour and the spool is a mess. Gu Jincheon sits on the palace wall with the empty reel across his knees, picking fishing line out of his beard and counting under his breath the hooks the kitchens no longer have, and from the way he counts you can tell he feels worse about the hooks than about the star.",
+						"ko": "한밤이 되자 연은 소문이 되었고 얼레는 엉망이 되었다. 구진천은 빈 얼레를 무릎에 걸치고 성벽에 앉아 수염에 감긴 낚싯줄을 뜯어내며, 이제 수라간에 남지 않은 낚싯바늘을 혼잣말로 세고 있다. 세는 꼴을 보면 별보다 바늘 쪽이 더 마음에 걸리는 모양이다."
+					},
+					{
+						"kind": "p",
+						"html": "The old mudang of the Moon Palace comes up the wall stairs one step at a time, which takes a while, since she is eighty, has been paid by four kings, and does not intend to hurry for a fifth. She carries a bowl of rice wine in both hands and sets it on the stone beside the reel as if the reel had asked for it.",
+						"ko": "월성의 늙은 무당이 성벽 계단을 한 칸씩 올라온다. 오래 걸린다. 여든이고, 임금 넷에게 삯을 받았고, 다섯째 임금 때문에 서두를 생각은 없는 사람이다. 두 손으로 쌀술 한 사발을 받쳐 들고 와서, 얼레가 달라고 했다는 듯 그 옆 돌 위에 내려놓는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"그건 내 몫이오, 할멈?"
+						],
+						"en": [
+							"Is that for me, grandmother?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"줄 몫이다."
+						],
+						"en": [
+							"It’s for the line."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"낚싯줄이오."
+						],
+						"en": [
+							"It’s fishing line."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"갈 데까지 갔다 온 줄이야. 그걸 도로 부엌으로 가져가면 못 쓴다."
+						],
+						"en": [
+							"It’s been where it’s been. You don’t take that back to a kitchen."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"좋은 줄이 백 길이오. 수라간 숙수는 벌써 세기 시작했고."
+						],
+						"en": [
+							"It’s a hundred fathoms of good line, and the cook has already started counting."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"거기다 뭘 올렸냐."
+						],
+						"en": [
+							"What did you put up there?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"대나무에 겉옷을 꿰고 등잔기름을 먹였소."
+						],
+						"en": [
+							"A coat, on bamboo, soaked in lamp oil."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"그건 네가 만든 거고. 내가 물은 건 올린 거다."
+						],
+						"en": [
+							"That’s what you made. I asked what you put up."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"불빛이오. 불빛이 있던 자리에."
+						],
+						"en": [
+							"A light. Where a light had been."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"먼젓것은 서쪽 성벽에 떨어져서 누울 만한 자국을 남겼고, 아무도 끈 사람이 없다. 그러니 이제 둘이다. 죽은 이들은 어느 쪽을 보고 있을 것 같으냐."
+						],
+						"en": [
+							"The old one came down on the west wall and left a smear you could lie down in, and nobody put it out. So now there are two. Which one do you suppose the dead are looking at?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"먼젓것은 돌이었소, 할멈.",
+							"도성 가까이 떨어진 걸 셋 쪼개 봤소. 거의 쇠였소. 솥처럼 검고, 크기에 비해 아주 무겁고.",
+							"하나는 좋은 칼이 되었고."
+						],
+						"en": [
+							"The first one was a stone, grandmother.",
+							"I’ve split three open that came down near the city. Iron, mostly. Black as a pot and very heavy for its size.",
+							"One of them made a good knife."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"누구 칼이냐."
+						],
+						"en": [
+							"Whose knife?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"내 것이오. 날이 잘 서오."
+						],
+						"en": [
+							"Mine. It holds an edge."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "She looks at the knife on his belt for a while, the way you look at a guest who has walked into the house with a sword on.",
+						"ko": "할멈은 한동안 그의 허리춤의 칼을 본다. 칼을 찬 손님이 집 안으로 걸어 들어왔을 때 보는 눈이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"할멈네 신들이 싫은 건 아니오. 느린 것 같을 뿐이지.",
+							"사람이 성벽에서 떨어졌으면 성벽을 잘못 쌓은 거요. 어느 귀신 비위를 건드렸는지 알아보려고 기다리느니 가서 바로 쌓겠소."
+						],
+						"en": [
+							"I don’t mind your gods. I find them slow.",
+							"A man falls off a wall, the wall was built wrong. I would sooner go and build it right than wait to find out which spirit it offended."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"바로 쌓았는데도 떨어지면?"
+						],
+						"en": [
+							"And when you’ve built it right and he falls anyway?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"그럼 그 사람에 대해 하나 배운 거요."
+						],
+						"en": [
+							"Then I’ll have learned something about the man."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"그럼 또 쌓아라. 우린 여기 있을 테니.",
+							"저 땅값은 누군가 치러야 한다. 너는 아닐 게다. 바쁠 테니까."
+						],
+						"en": [
+							"Build it again, then. We’ll be around.",
+							"Somebody has to settle up for that ground. Not you, I’d guess. You’ll be busy."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"그럼 누가 되든 묻지도 않은 사람이겠소."
+						],
+						"en": [
+							"Then it will be somebody who wasn’t asked."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wolseong-mudang",
+						"lines": [
+							"대개 그렇더라."
+						],
+						"en": [
+							"Usually is."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "She goes down the stairs the way she came up, a step at a time. Gu looks at the bowl for a long while and does not drink it, being a man who doesn’t drink what he can’t account for, and by dawn it’s empty, which he puts down to the wind.",
+						"ko": "할멈은 올라온 대로 한 칸씩 계단을 내려간다. 구진천은 사발을 오래 들여다보지만 마시지는 않는다. 설명되지 않는 것은 마시지 않는 사람이니까. 새벽이 되자 사발은 비어 있고, 그는 그것을 바람 탓으로 돌린다."
+					},
+					{
+						"kind": "scene",
 						"label": "The Stables",
 						"ko": "마구간"
 					},
@@ -122637,6 +123141,192 @@
 						"kind": "p",
 						"html": "They split on the wet road. One walks toward the harbour. One walks toward Surabol, still tasting sweet water he will never drink again.",
 						"ko": "젖은 길에서 갈라진다. 하나는 항구로 걷는다. 하나는 서라벌로 걷는다. 다시는 마시지 못할 단물의 맛이 아직 입에 있다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Workshop",
+						"ko": "공방"
+					},
+					{
+						"kind": "p",
+						"html": "The first door Wonhyo reaches in Surabol belongs to the one man in town who leaves his open, since the forge needs the draught, and Gu Jincheon looks up from a half-finished crossbow lock to find a hwarang standing wet to the knee. He asks nothing about the road, which Wonhyo takes as the first real courtesy since the harbour, and hands him a bowl of water and a rag.",
+						"ko": "서라벌에서 원효가 처음 닿은 문은 문을 열어 두는 유일한 사내의 것이다. 대장간은 바람이 통해야 하니까. 구진천은 반쯤 만든 쇠뇌 방아쇠틀에서 고개를 들어 무릎까지 젖은 화랑 하나를 본다. 길에 대해서는 아무것도 묻지 않는다. 원효는 포구를 떠난 뒤 처음 받는 제대로 된 예의라고 생각하고, 물 한 사발과 헝겊을 받아 든다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"이거, 달까?"
+						],
+						"en": [
+							"Is it sweet?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"끓인 물이오. 물이오."
+						],
+						"en": [
+							"It’s boiled. It’s water."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So Wonhyo tells him about the hole in the bank, the bowl in the dark, and the dawn, and Gu listens to the whole of it with the lock turning over in his fingers.",
+						"ko": "그래서 원효는 둑의 구멍과 어둠 속의 사발과 새벽 이야기를 하고, 구진천은 방아쇠틀을 손가락으로 굴리며 끝까지 듣는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"비는 얼마나 왔소?"
+						],
+						"en": [
+							"How long had it rained?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"포구에서부터. 하루 낮 하룻밤."
+						],
+						"en": [
+							"Since the harbour. A day, a night."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"뼈에 고인 빗물이오. 뼈에서 석회가 조금 우러나고, 석회는 혀에 달소.",
+							"기다리시오."
+						],
+						"en": [
+							"Rainwater in a bone. Bone gives up a little lime, and lime is sweet on the tongue.",
+							"Wait."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He burns a pinch of oyster shell on the forge, grinds it in the dark corner where the lamp doesn’t reach, and stirs it into a fresh bowl. Wonhyo drinks.",
+						"ko": "그는 대장간 불에 굴 껍데기 한 줌을 구워, 등불이 닿지 않는 구석에서 갈아 새 사발에 푼다. 원효가 마신다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"달다."
+						],
+						"en": [
+							"Sweet."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"그건 껍데기요. 마음이 아니라."
+						],
+						"en": [
+							"That’s the shell. It isn’t your mind."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"껍데기 맞아. 자네 말이 맞고, 고맙네.",
+							"그래도 마신 건 나라네."
+						],
+						"en": [
+							"It’s the shell. You’re quite right, and I thank you.",
+							"And I’m still the one who drank it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"나와 같은 말을 하면서 당신한테는 달라지는 게 없소?"
+						],
+						"en": [
+							"You agree with me and it changes nothing for you."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"어제까지는 거기가 중요한 대목인 줄 몰랐지."
+						],
+						"en": [
+							"Yesterday I didn’t know that was the part that mattered."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The talk goes round the workshop like a draught. Gu is drawing a hull on a plank, one that won’t need a monk’s prayers to live through a storm, and says it will be ready in ten years and the sea will be a third as long.",
+						"ko": "이야기는 공방 안을 바람처럼 돈다. 구진천은 널빤지에 선체를 그리고 있다. 승려의 기도 없이도 폭풍을 견딜 배다. 십 년이면 된다고, 그러면 바다가 삼분의 일로 줄어든다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"건너편에 가면?"
+						],
+						"en": [
+							"And on the other side?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"바다 삼분의 일."
+						],
+						"en": [
+							"A third of the sea."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"그럼 내 물음을 삼분의 일 시간에 물어볼 수 있겠군."
+						],
+						"en": [
+							"Then I can ask my question in a third of the time."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gujincheon",
+						"lines": [
+							"내가 다들 붙들고 하는 말이 그거요. 모든 게 빨라진다고."
+						],
+						"en": [
+							"That’s what I have been telling everyone. Everything gets quicker."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"그럼 빠르게 해 주게. 답을 서두르는 건 아니니까.",
+							"배 한 척 때문에 기다리게 되는 건 싫을 뿐이야."
+						],
+						"en": [
+							"Then make it quicker. I’m in no hurry for the answer.",
+							"I’d only hate for it to wait on a boat."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "When he is gone Gu writes on the plank, under the hull, the weight of the lime, the time of day, and that the water was sweet, and then, because he’s honest, a second line saying that he had a mouthful of it himself and so was it. He looks at that for some time without writing what he thinks it means.",
+						"ko": "원효가 떠난 뒤 구진천은 선체 그림 밑에 널빤지 한 귀퉁이에다 석회의 무게와 시각과 물이 달았다는 것을 적고, 정직한 사람이라 한 줄을 더 쓴다. 자기도 한 모금 마셨고 달더라고. 그는 그 줄을 한참 바라보지만 그게 무슨 뜻인지는 적지 않는다."
 					},
 					{
 						"kind": "p",
@@ -189105,6 +189795,28 @@
 						]
 					},
 					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"구진천에게 물었을 텐데 말이오. 지금은 서쪽에서 서른 보 나가는 활을 만들어 주고 있소."
+						],
+						"en": [
+							"I would have asked Gu Jincheon. He is in the West, building them a bow that shoots thirty paces."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Myeongnang",
+						"chip": "#9a7fb8",
+						"lines": [
+							"그렇다면 비단이 하는 일보다 그 사람이 하는 일이 더 큽니다, 전하."
+						],
+						"en": [
+							"Then he is doing more for us than the silk is, Majesty."
+						]
+					},
+					{
 						"kind": "p",
 						"html": "So they build a temple out of laundry. Cloth walls, grass gods at the five corners, twelve monks in a row, and a chant that sounds, from the road, like a kettle coming to the boil. Surabol decides the king has had a long summer.",
 						"ko": "그래서 빨래로 절을 짓는다. 천 벽, 다섯 모서리에 앉은 풀 신들, 줄지어 선 열두 스님, 길에서 들으면 물 끓는 주전자 같은 염불. 서라벌은 왕이 긴 여름을 보냈다고 결론짓는다."
@@ -201420,8 +202132,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "They hung the mallet in the hall beside the tiger’s skull, where the Ye hung whatever was too big for a house, and it stayed there for most of eight hundred years, which on that coast was not unusual, since the Ye kept things. When Goguryeo finally came down the coast it took most of what was on the walls and wrote down the rest, and the mallet went north with the first load. What happened to it after that belongs to another episode, if it belongs anywhere.",
-						"ko": "그들은 철퇴를 호랑이 머리뼈 곁에 걸었다. 예 사람들은 집에 들이기엔 너무 큰 것을 모두 그 대청에 걸었다. 철퇴는 거기서 팔백 년 가까이 있었는데, 예 사람들은 물건을 간직하는 사람들이라 그 바닷가에서는 별일도 아니었다. 고구려가 마침내 해안으로 내려왔을 때 벽에 걸린 것은 대부분 가져가고 나머지는 적어 갔으며, 철퇴는 첫 짐수레에 실려 북으로 갔다. 그 뒤의 일은 다른 이야기에 속한다. 어디엔가 속한다면."
+						"html": "They hung the mallet in the hall beside the tiger’s skull, where the Ye hung whatever was too big for a house, and it stayed there for most of eight hundred years, which on that coast was not unusual, since the Ye kept things. When Goguryeo finally came down the coast it took most of what was on the walls and wrote down the rest, and the mallet went north with the first load, to the Holy King’s shrine at Yodong, where Goguryeo hung whatever it couldn’t explain. What happened to it after that belongs to another episode, if it belongs anywhere.",
+						"ko": "그들은 철퇴를 호랑이 머리뼈 곁에 걸었다. 예 사람들은 집에 들이기엔 너무 큰 것을 모두 그 대청에 걸었다. 철퇴는 거기서 팔백 년 가까이 있었는데, 예 사람들은 물건을 간직하는 사람들이라 그 바닷가에서는 별일도 아니었다. 고구려가 마침내 해안으로 내려왔을 때 벽에 걸린 것은 대부분 가져가고 나머지는 적어 갔으며, 철퇴는 첫 짐수레에 실려 북으로 가서, 고구려가 설명하지 못하는 물건을 걸어 두던 요동의 성왕 사당에 이르렀다. 그 뒤의 일은 다른 이야기에 속한다. 어디엔가 속한다면."
 					}
 				]
 			}
