@@ -191,5 +191,27 @@
     "reading": "The lower tier faced with tiles laid flat in courses, the upper with frame-type dressed stone; round foundation stones; swelling red columns; one-step bracket sets with inverted-V struts; a hip-and-gable roof; plank doors with iron studs in the three middle bays, bar windows either side, doors in the ends for the side stairs.",
     "invention": "The roof's height and overhang, the timber sizes and colours, which bays hold doors.",
     "preview": "scripts/blender/previews/scenes/sabi-hall.jpg"
+  },
+  {
+    "id": "trees",
+    "site": "every site (the Forest instancer)",
+    "title": "The tree library: pine, broadleaf, willow, zelkova, citrus, cherry and maple, leaf by leaf",
+    "glb": "/models/scenes/trees.glb",
+    "script": "scripts/blender/scene-trees.py",
+    "triangles": {
+      "near crown": "732-1416 a kind",
+      "far crown": "32-60 a kind",
+      "trunk": "266-320 a kind"
+    },
+    "kb": 600,
+    "code": {
+      "import": "Forest from src/lib/stage/build/kit.ts",
+      "call": "Forest.build(p): crownGeometry(kind) lumps, crownGeometry(kind, true) far lumps and the unit trunk cylinder"
+    },
+    "where": "Wired in Forest.build (kit.ts). Nodes crown-<kind>, crown-<kind>-far, trunk-<kind>, each in the Forest's unit frame (foot at y = 0, top at y = 1, the crown about 0.6 wide), so the crown's own instance matrix (w, h, w) places all three; the trunk takes the crown's matrix, or zero scale where the tree has no stem. Leaves and bark share one 2048 x 1024 atlas; the leaf material is the stage's foliage material (wind, snow, growth) with the atlas as map, alphaTest 0.5, both sides, and normals not flipped on back faces. Near crowns swap to the far cards past 130 m x detail. A simple build keeps the code lumps; so does a failed fetch.",
+    "up": "glTF Y-up, unit frame as above.",
+    "record": "The kinds are the trees the stage already plants for the Three Kingdoms' landscape: Korean red pine (소나무) with flat needle pads on a red trunk, zelkova (느티나무), willow (버드나무), cherry, maple, citrus for Tamna.",
+    "reading": "Each tree's habit (limb angles, crown shape) follows the living species.",
+    "invention": "The single specimen of each kind, repeated with its own turn, size and tint."
   }
 ]
