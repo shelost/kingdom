@@ -18,8 +18,8 @@ RECORD / READING / INVENTION: as scripts/blender/scenehall.py (frame-type stone 
 stones, swelling red columns, one-step brackets with inverted-V struts, hip-and-gable tiled roofs, chimi on
 the halls the code crowns with them). READING here: a hall the code gives doors across its whole front has
 them in its middle bays and bar windows in the bays at either end when it is five bays or wider.
-Not yet made (the code's version stays): gate lines, upper storeys (base 0), roofless lower storeys, raised
-floors on posts, railed pavilions, and hip, gable, pyramid or thatched roofs.
+Not yet made (the code's version stays): upper storeys (base 0), roofless lower storeys, raised floors on
+posts, and hip, gable, pyramid or thatched roofs.
 """
 import json
 import os
@@ -39,7 +39,7 @@ INDEX = os.path.join(ROOT, 'src/lib/stage/build/hallModels.json')
 
 def can_make(s):
     roof = s.get('roof', {})
-    if roof is False or 'gateLine' in s or s.get('posts') or s.get('rail') or not s.get('base', 1):
+    if roof is False or s.get('posts') or not s.get('base', 1):
         return False
     return roof.get('kind', 'hipgable') == 'hipgable' and 'tile' not in roof and 'tint' not in roof
 
@@ -76,7 +76,7 @@ big = bool(roof.get('chimi'))
 bkit.reset()
 dims = hk.hall(bays, depth, colh=s['colH'], base=base, tiers=s.get('tiers', 1), platform='frame',
                steps_on=''.join(s.get('steps', ['s'])), margin=(pad + 0.12, pad + 0.12), col_r=r,
-               inner_cols='open' in (front, back, sides),
+               inner_cols='open' in (front, back, sides) and 'gateLine' not in s, gate_line=s.get('gateLine'), rail=bool(s.get('rail')),
                faces={'s': row(front, len(bays)), 'n': row(back, len(bays)), 'e': row(sides, len(depth)), 'w': row(sides, len(depth))},
                roof_kw={'over': over, 'rh': h + 0.64 + bk - 1.18, 'chimi_h': (0.8 + 0.012 * W) if big else 0.28,
                         'tp': 0.3 if big else 0.36, 'seg': 0.9 if big else 1.3})

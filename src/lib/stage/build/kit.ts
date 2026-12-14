@@ -579,6 +579,16 @@ export class Builder {
 	ghost = false;
 	/** Blender models standing in for code-built parts, each in the frame the code would have built in. */
 	readonly models: { path: string; m: THREE.Matrix4; era: EraRange | null }[] = [];
+	/** Blender pieces set down many times over (lengths of wall), drawn as one instanced batch a piece and era. */
+	private pieces = new Map<string, { path: string; era: EraRange | null; at: THREE.Matrix4[] }>();
+
+	/** Set the Blender piece at `path` down in the frame `m`, in the years now being built. */
+	piece(path: string, m: THREE.Matrix4): void {
+		const key = `${path}|${this.era ? eraSlotKey(this.era) : ''}`;
+		let set = this.pieces.get(key);
+		if (!set) this.pieces.set(key, (set = { path, era: this.eraNow, at: [] }));
+		set.at.push(m);
+	}
 
 	/** The years the geometry now being pushed belongs to, or null for every year. */
 	get eraNow(): EraRange | null {
@@ -727,6 +737,28 @@ export class Builder {
 				if (scene) slot.add(scene.clone(true));
 			});
 		}
+		for (const { path, era, at } of this.pieces.values()) {
+			const slot = new THREE.Group();
+			slot.name = `pieces:${path}`;
+			if (era) slot.userData.era = era;
+			group.add(slot);
+			void loadGlb(path).then((scene) => {
+				if (!scene) return;
+				scene.updateMatrixWorld(true);
+				const tmp = new THREE.Matrix4();
+				scene.traverse((o) => {
+					const part = o as THREE.Mesh;
+					if (!part.isMesh) return;
+					const batch = new THREE.InstancedMesh(part.geometry, part.material, at.length);
+					at.forEach((m, i) => batch.setMatrixAt(i, tmp.multiplyMatrices(m, part.matrixWorld)));
+					batch.castShadow = true;
+					batch.receiveShadow = true;
+					batch.computeBoundingSphere();
+					slot.add(batch);
+				});
+			});
+		}
+		this.pieces.clear();
 		return group;
 	}
 }
@@ -1739,9 +1771,23 @@ export function fence(b: Builder, path: P2[], y: (x: number, z: number) => numbe
 		const mx = (a[0] + c[0]) / 2;
 		const mz = (a[1] + c[1]) / 2;
 		const m = at(mx, y(mx, mz), mz, facing(ang));
-		box(b, 'stone', m, 0, 0.1, 0, L + t, 1, t + 0.2, { bevel: 0.1 });
-		box(b, 'plaster', m, 0, 0.6 + (h - 0.6) / 2, 0, L + t, h - 0.6, t);
-		gableRoof(b, m, { kind: 'gable', w: L + t, d: t, over: 0.35, y0: h, h: 0.42, ends: false });
+		// Blender's wall module (scripts/blender/court-wall.py: 4 m long, 2.4 m to the eave, 0.55 m thick) laid end
+		// to end and fitted to this run; the code's boxes then only report the wall's footprint
+		const modelled = !b.ghost && !b.paint && !simpleBuild() && hallModels.has('court-wall');
+		if (modelled) {
+			const n = Math.max(1, Math.round((L + t) / 4));
+			const each = (L + t) / n;
+			const fit = new THREE.Matrix4().makeScale(each / 4, h / 2.4, t / 0.55);
+			for (let k = 0; k < n; k++) b.piece('/models/scenes/court-wall.glb', m.clone().multiply(at(-(L + t) / 2 + (k + 0.5) * each, 0, 0)).multiply(fit));
+			b.ghost = true;
+		}
+		try {
+			box(b, 'stone', m, 0, 0.1, 0, L + t, 1, t + 0.2, { bevel: 0.1 });
+			box(b, 'plaster', m, 0, 0.6 + (h - 0.6) / 2, 0, L + t, h - 0.6, t);
+			gableRoof(b, m, { kind: 'gable', w: L + t, d: t, over: 0.35, y0: h, h: 0.42, ends: false });
+		} finally {
+			if (modelled) b.ghost = false;
+		}
 	}
 }
 
