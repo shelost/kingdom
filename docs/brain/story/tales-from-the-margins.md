@@ -23,22 +23,35 @@ First tale: **Changhae Yeoksa** (창해역사, "Strongman of the Blue Sea"), the
 | The name **Yeo Yongsa** (여용사) | **INVENTION** as a name | Heewon's wording for the Gangneung tale. The sources give Yeo as a surname, not "Yongsa". It sits in the aliases. |
 | Granny, the **three pairs of sandals**, the ridge he never crossed, Zhang Liang's "door", the smith's round head, the **wrong-carriage argument** | **INVENTION** | Story texture. The argument matters: Yeoksa read the horses right and deferred, so the miss is Zhang Liang's. |
 | **Chaekhwa** (책화): the Ye fined a villager who crossed into another village's hills, in cattle or in people; the Ye bowed to the tiger in the tenth month (Mucheon) | **RECORD** | Sanguozhi, Wei shu, Dongyi zhuan, "Ye". |
-| He **walks home in eleven years**, the Ye hang the mace in the tiger hall, and **Goguryeo later carries it north** | **INVENTION** | The tales say he disappeared. The return is ours so the mace can survive to the Tang war. |
+| He **walks home in eleven years**, the Ye hang the mace in the tiger hall, and **Goguryeo later carries it north to the shrine at Yodong** | **INVENTION** | The tales say he disappeared. The return is ours so the mace can survive to the Tang war. |
 
 Narration rule for tales: the narrator says out loud which part is the Shiji and which part is Gangneung ("the Shiji says only…", "the Gangneung telling has…"), the way the **Bihyung** episode does with the Samguk Yusa. That keeps the real/legend/invented line in the reading itself, not only in this note.
 
-## How it plugs into the war (ideas, not yet written)
+## The mace in the war (written 2026-12-14)
 
-The mace hangs in the Ye tiger hall for most of eight hundred years, then goes north with Goguryeo. Dongye was a Goguryeo dependency by the time of the Tang war, and the Gangneung coast is old Goguryeo land (Haseora) until Silla takes it in the sixth century. That gives several threads:
+Heewon's design: the mallet is kept at **Yodong Fortress**, which holds a holy shrine full of relics, and at some point a Goguryeo general slips into the Tang army and tries to use it by creeping up behind the emperor, "but it turned out to be the wrong person", as at Bolangsha. It is in the **Yodong** entry (645), scene *The Mallet*, placed between the bride going into the shrine and the fire.
 
-1. **The mace at Ansi, 645.** A Goguryeo general of Ye blood carries the mallet toward Li Shimin (Taizong) during the Goguryeo–Tang war. Taizong has read the Shiji and compares himself to Qin and Han in the Tang episode, so a Tang officer calling it "the Qin mallet" is something he would recognise. The mace has now missed one emperor and is meant to meet the second.
-2. **Right horses, this time.** At Bolangsha Zhang Liang overruled the man who read the horses. The general reads them right and nobody overrules him, or he reads them right and the mace still misses (the Persian's "only heaven is perfect"). Either way it answers the *Wrong carriage* beat from the first tale.
-3. **The third pair of sandals.** A pair that is the wrong size as a motif for what returns changed. A Ye soldier who carries a pair of straw sandals in his belt into the siege is the whole echo; no one needs to explain it.
-4. **Taizong's eye.** Tradition has Taizong wounded in the eye at Ansi (RECORD that the legend exists; the Samguk Sagi does not say so). A mace that "missed" and did something else instead is a possible way to connect the two.
-5. **Gangneung and Silla.** Gangneung's festival gods in the real tradition are **Kim Yushin** (the Daegwallyeong mountain god) and the monk **Beomil** (the national master). If the mallet is not carried north, Silla could inherit the Ye hall instead, and it would be waiting when Yushin walks through Gangneung.
-6. **The chronicle's eggs.** "Samhan is the kind of country where an unreasonable number of people start out as eggs" is a running line. It can return, lightly, whenever another egg-born founder walks in.
+| Beat | Label | Note |
+|---|---|---|
+| Yodong holds a shrine to the Holy King (Jumong) with chain mail and a long spear; a girl is dressed as the god's bride | **RECORD** | Already in the entry. The mallet is a third relic in the corner, and the town "says nothing about it". |
+| Taizong carries sacks of earth to the moat himself, and his officers carry two | **RECORD** | Already in the entry (Zizhi Tongjian). |
+| Tang imperial yellow; nobody else may wear it | **RECORD** that yellow was the emperor's colour | The cloak scene is ours. |
+| **Yeo Gang**, an officer of Ye blood, steals the mallet from the shrine and crawls out by the marsh drain into the earth line | **INVENTION** | He is named Yeo for the Ye surname in the Gangneung tale. |
+| Taizong gives his quilted cloak to a shivering old sergeant, and Gang strikes the man in yellow: **the wrong man** | **INVENTION** | The beat rhymes with Bolangsha. The kindness is what kills Sergeant Du. |
+| Taizong has read the Shiji twice and lets Gang go, because a man who tried to kill him is paying him more respect than half his court | **INVENTION** | In keeping with his sparing the 700 men at Gasi and the shrine bride. |
+| The mallet goes into the moat under the Second Emperor's earth; the records burn on the twelfth day | **INVENTION** | It stays lost and findable. |
 
-A tie-in must not make the Goguryeo general a copy of Yeon Gesomun or the Lord of Ansi. A third man with a very old hammer is the point.
+What remains open: the mallet lies under the Tang mound at Yodong. It can be found again (a Tang engineer, a Silla digger at the fall of Goguryeo, a Balhae smith), or stay buried. Gang's name was never kept.
+
+Other threads still open, none written:
+
+1. **Taizong's eye.** Tradition has Taizong wounded in the eye at Ansi (the Samguk Sagi does not say so). Taizong already "knows" the mace; the tale could be the reason he walks round Ansi with such care.
+2. **Right horses.** At Bolangsha Zhang Liang overruled the man who read the horses. At Yodong nobody read anything; the emperor simply gave his coat away. The two misses are a pair.
+3. **The third pair of sandals.** The wrong-size sandals can come back on a Ye soldier in a later war.
+4. **Gangneung and Silla.** The real Gangneung festival gods are **Kim Yushin** (mountain god) and the monk **Beomil** (national master). Silla could inherit another Ye relic, and Yushin walks through Gangneung.
+5. **The chronicle's eggs.** "An unreasonable number of people start out as eggs" is a running line.
+
+A tie-in must not make a Goguryeo man a copy of Yeon Gesomun or the Lord of Ansi.
 
 ## Tales found, and whether the chronicle has them
 

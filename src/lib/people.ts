@@ -2462,11 +2462,13 @@ export const PEOPLE: Person[] = [
 		arc: 'Record (Samguk Sagi 6, King Munmu, year 9): in the winter of 669 a Tang envoy brings an order and takes Gu Jincheon, crossbow master, of the rank of sachan, back with him. The emperor has him make a wooden crossbow, and it shoots thirty paces. In Silla, the emperor says, your crossbows shoot a thousand. Why thirty? The wood is poor, says Gu; Silla wood would do it. Silla sends wood with the official Bokhan. The new crossbow shoots sixty paces. Gu says he does not know why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and to the end Gu does not show him all he can do. What became of him is not written.\n\nThe chronicle’s: before the alliance turns, he is the workshop behind the Silla army, the one Yushin and Munmu go to when they need something no one has made. A trusted friend of Chunchu and the royal house, he makes and invents all their weapons: the burning kite Yushin flies in 647, the bronze lock Chunchu asks him for in 661, the Thousand-Pace Crossbow. Where Baekje has royal guilds of hundreds, Silla has one man with a hammer and a mask over half his face. He sees the turn coming before the generals do. The Thousand-Pace Crossbow is the secret Silla keeps from its ally, and he is the secret’s keeper.',
 		events: [
 			{ year: 647, where: 'Surabol', label: 'Builds Yushin the burning kite that brings the star back up over Wolseong (the chronicle’s).' },
+			{ year: 647, where: 'Wolseong wall', label: 'The palace mudang brings a bowl for the spool and says somebody must settle up for the ground. He has split three fallen stars and made a knife from one (the chronicle’s).' },
+			{ year: 650, where: 'Surabol', label: 'Wonhyo comes in wet from the road. Gu makes the sweet water again with burnt shell, and promises a sea a third as long (the chronicle’s).' },
 			{ year: 661, where: 'Surabol', label: 'Chunchu asks him for a bow the West cannot copy. The Thousand-Pace Crossbow (the chronicle’s).' },
 			{ year: 669, where: 'Surabol, then Chang’an', label: 'Sent to the Tang court at the emperor’s order. His crossbow shoots thirty paces.' },
 			{ year: 669, where: 'Chang’an', label: 'With Silla wood, sixty. He blames the sea air, is threatened, and keeps the secret.' }
 		],
-		aliases: ['Gu Jincheon', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
+		aliases: ['Gu Jincheon', 'Gu Jinchun', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
 	},
 	{
 		id: 'gwangmo',
@@ -14730,6 +14732,33 @@ export const CONCEPTS: Person[] = [
 		arc: 'Ondal’s mother. She is the one who tells him to open the door.',
 		family: [{ id: 'ondal', role: 'Son' }],
 		aliases: ["Ondal's Mother", '온달의 어머니']
+	},
+	{
+		id: 'wolseong-mudang',
+		gender: 'f',
+		name: 'The Mudang of the Moon Palace',
+		korean: '월성의 무당',
+		kingdom: 'silla',
+		tagline: 'Eighty, paid by four kings, and in no hurry for a fifth.',
+		quote: 'Build it again, then. We’ll be around.',
+		voice: 'Slow, dry, asks the question under the question. 반말. Never explains a rite; sets a bowl down and lets it be asked about.',
+		arc: 'The Moon Palace’s old shaman (the chronicle’s). The night the kite puts the star back up she climbs the wall to Gu Jincheon with a bowl of rice wine for the spool, asks him what he put up there, and says somebody will have to settle up for the ground the star came down on. By morning it is Hangyul.',
+		family: [],
+		aliases: ['The Mudang of the Moon Palace', '월성의 무당', 'the old mudang']
+	},
+	{
+		id: 'yeogang',
+		gender: 'm',
+		name: 'Yeo Gang',
+		korean: '여강',
+		hanja: '黎剛',
+		kingdom: 'goguryeo',
+		title: 'Officer of Yodong, of Ye blood',
+		tagline: 'Carried the mallet that missed one emperor, and hit the wrong man for the second.',
+		quote: 'The wrong man.',
+		voice: 'Long, slow, coast-bred patience. Few words, an object in every sentence. 하오체 with strangers; the east-coast habit of keeping things.',
+		arc: 'The chronicle’s. An officer of the Yodong garrison from the old Ye coast, who takes the Qin mallet down from the Holy King’s shrine and walks it into the Tang earth-carrying line at dawn. He swings at the man in the imperial yellow, who is an old sergeant wearing the emperor’s cloak. Taizong lets him go. The fire takes the records on the twelfth day.',
+		aliases: ['Yeo Gang', '여강', '黎剛', 'the Ye officer']
 	},
 	// Tales from the Margins (docs/brain/story/tales-from-the-margins.md)
 	{
