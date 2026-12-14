@@ -4,7 +4,7 @@
 	import { reading } from '$lib/readingState.svelte';
 	import { byId } from '$lib/people';
 	import { wikiIdQuery } from '$lib/lifeArcView';
-	import { CONCEPT_ART, CONCEPT_KINDS, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
+	import { CONCEPT_ART, CONCEPT_KINDS, CONCEPT_LIKES, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
 
 	type Tab = 'all' | ConceptKind;
 
@@ -17,9 +17,9 @@
 	const countOf = (k: ConceptKind) => CONCEPT_ART.filter((a) => a.kind === k).length;
 
 	const titleOf = (a: ConceptArt) => (ko && a.ko ? a.ko : a.title);
-	function subjectOf(a: ConceptArt) {
+	function personOf(a: ConceptArt) {
 		const p = a.person ? byId.get(a.person) : undefined;
-		return p ? (ko ? p.korean : p.name) : a.subject;
+		return p ? (ko ? p.korean : p.name) : null;
 	}
 
 	function show(a: ConceptArt) {
@@ -74,6 +74,17 @@
 		{/if}
 	</header>
 
+	{#if CONCEPT_ART.length}
+		<section class="likes">
+			<h2>{ko ? '내가 좋아하는 것' : 'What I like'}</h2>
+			<ul>
+				{#each CONCEPT_LIKES as l (l.en)}
+					<li>{ko ? l.ko : l.en}</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
 	{#if !CONCEPT_ART.length}
 		<section class="empty">
 			<p>{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}</p>
@@ -98,7 +109,7 @@
 						{/if}
 						<span class="cap">
 							<span class="title">{titleOf(a)}</span>
-							<span class="subject">{subjectOf(a)}</span>
+							<span class="subject">{a.subject}</span>
 						</span>
 					</button>
 				</li>
@@ -121,10 +132,9 @@
 			{#if src}<img {src} alt={titleOf(open)} />{/if}
 			<figcaption>
 				<span class="title">{titleOf(open)}</span>
-				{#if open.person && byId.has(open.person)}
-					<a class="subject" href={`${resolve('/wiki')}?${wikiIdQuery(open.person)}`}>{subjectOf(open)}</a>
-				{:else}
-					<span class="subject">{subjectOf(open)}</span>
+				<span class="subject">{open.subject}</span>
+				{#if personOf(open)}
+					<a class="subject" href={`${resolve('/wiki')}?${wikiIdQuery(open.person!)}`}>{personOf(open)}</a>
 				{/if}
 				<span class="made">Midjourney</span>
 			</figcaption>
@@ -190,6 +200,30 @@
 		margin-left: 0.25rem;
 		opacity: 0.6;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.likes {
+		max-width: 44rem;
+		margin-top: 2rem;
+	}
+
+	.likes h2 {
+		margin: 0 0 0.5rem;
+		font-family: var(--ui);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--fg-dim);
+	}
+
+	.likes ul {
+		margin: 0;
+		padding-left: 1.1rem;
+		font-family: var(--serif);
+		font-size: 0.98rem;
+		line-height: 1.55;
+		color: var(--fg);
 	}
 
 	.grid {
