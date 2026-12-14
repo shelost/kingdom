@@ -46,46 +46,60 @@ The eighth Oe-ri tile, the landscape with a phoenix (산수봉황문전), is not
 
 ## Simplified motifs (`static/motifs/baekje/simple/`, SVG + 512 px PNG)
 
-**Asked by Heewon, 2026-12-13:** simpler motifs for the crests, more of them, and some drawn from what the clan names mean.
+**Asked by Heewon, 2026-12-13 and 12-14:** simpler motifs, more of them, some drawn from the clan names, and all of them **Baekje and Korean, after real objects, not Japanese mon or Chinese badges.**
 
-Heraldic cuts: a few bold shapes that still read at 32 px. Two kinds:
+Three kinds:
 
-- **Cut down from a tile** (the drawing is INVENTION; what it follows is RECORD): `lotus` (Sabi lotus), `cloud`, `phoenix`, `peaks` (Oe-ri landscape), `dragon`, `coin`, `chimi`, `face` (the guardian).
-- **Drawn from the character.** The make-up and dictionary sense of each character are RECORD (Shuowen, the classics). Reading a clan name through them is INVENTION, and the 解 = 해 reading is a guess:
+- **After a Baekje object** (what it follows is RECORD; the drawing is INVENTION):
+  - `censer-phoenix`: the phoenix on the Gilt-bronze Incense Burner (Neungsan-ri, Buyeo)
+  - `censer`: the burner itself
+  - `silver-flower`: the silver flower cap ornament (은화관식). The Samguk Sagi says officials of Nasol (6th rank) and up wore silver flowers on the cap; pieces survive from Sabi tombs
+  - `guardian-beast`: the stone guardian (진묘수) of King Muryeong's tomb, with one iron horn and flame wings on its flanks
+  - `honeysuckle` and `tortoise`: the queen's crown ornaments and her painted pillow, both from Muryeong's tomb
+  - `chiljido`: the Seven-Branched Sword
+  - `flame-sun`: a sun ringed with the flames of Baekje mandorlas
+- **Cut down from a tile:** `lotus`, `cloud`, `phoenix`, `peaks`, `dragon`, `coin`, `chimi`, `face`.
+- **Drawn from the character.** What each character is made of is RECORD (Shuowen, the classics). Reading a clan name through it is INVENTION:
 
 | Motif | Character | What it rests on |
 |---|---|---|
 | `sand-house` | 沙宅 | 沙 sand (Shuowen: stones scattered by water) + 宅 dwelling |
-| `swallow` | 燕 | 燕 is a swallow; the character draws one |
+| `swallow` | 燕 | 燕 is a swallow |
 | `tree` | 木 | 木 is a tree |
-| `three-blades` | 刕 / 劦 | 刕 is three 刀 knives; 劦 three 力, joined strength (Shuowen 同力也) |
-| `sun` | 解 | **READING:** 解 as a spelling of native 해, sun, as in 解慕漱 Haemosu. Common, not settled |
-| `horns` | 解 | Shuowen 判也, 从刀判牛角: a knife cutting the horn from an ox |
-| `barley` | 牟 | 牟 for barley in 來牟 (Book of Songs, 思文). The 牟 of Jinmo is itself a reading (above) |
-| `grass` | 苩 | 苩 is 艹 grass over 白 white |
-| `walls-axe` | 國 | 囗 walls round 或, a dagger-axe 戈 guarding 口 a town (Shuowen 或: 从口从戈以守一) |
-| `roof-woman` | 安 | 女 a woman under 宀 a roof (Shuowen 安, 靜也). Ahn itself is INVENTION |
+| `three-blades` | 刕 / 劦 | 刕 three 刀 knives; 劦 three 力, joined strength (Shuowen 同力也) |
+| `sun` | 解 | **READING:** 解 as a spelling of native 해, sun, as in 解慕漱. Common, not settled |
+| `horns` | 解 | Shuowen 判也, 从刀判牛角 |
+| `barley` | 牟 | 牟 for barley in 來牟 (Book of Songs) |
+| `grass` | 苩 | 艹 grass over 白 white |
+| `walls-axe` | 國 | 囗 walls round 或, a dagger-axe guarding a town (Shuowen) |
+| `roof-woman` | 安 | 女 under 宀 (Shuowen 安, 靜也) |
 
-## The crests and banners (`static/crests/baekje-clans/`)
+## The crests, seals and banners (`static/crests/baekje-clans/`)
 
-- `<clan>-crest` is a round end-tile: field, a metal rim, a bead ring (연주문), the house's simplified motif. `<clan>-crest-alt` is the same with the house's other motif, offered in case Heewon prefers it.
-- `<clan>-banner` is a tall swallowtail banner (600 × 1700): the crest at the head, the name down the middle in **Stele** ([the stele face](../art/stele-font.md)), the Hangul beneath. Stele has no Hangul, so the Hangul is Noto Sans KR ExtraBold with its corners rounded by a filter to sit with Stele.
-- `sheet.png` shows every simplified motif, then per house the crest, the banner, the name alone as vertical hanja and Hangul columns in ink, and the alternate crest. The detailed tile motifs have their own sheet, `static/motifs/baekje/sheet.png`.
+**CANON in form** (Heewon, 2026-12-14: banners rectangular with no Hangul, the hanja inside the crest, more yellow).
 
-| House | Crest | Other | Field / metal | Why |
-|---|---|---|---|---|
-| Satek | phoenix | house on the sand | purple / gold | The queen's house and the Prime Minister's chair, in Sabi: the royal bird, purple for the first rank |
-| Yunbi | **swallow** (燕) | cloud scrolls | sea green / silver | 燕 is the swallow: a harbour house, quick between berths |
-| Jinmo | lotus | barley (牟) | scarlet / gold | The prestige house, tied to the Buddhist stele at Yeongi; the second rank's colour |
-| Mokli | **tree** (木) | three blades (刕) | pine green / cream | Timber of the hills that build the eastern ships |
-| Hae | **sun** (解 = 해) | coiled dragon | deep blue / gold | The oldest name, the Buyeo 解 and Haemosu's line. The metal went from silver to gold for the sun |
-| Bek | coin | grass on white (苩) | ochre / dark brown | Seated at Ungjin, where Muryeong lies with coins and a deed for ten thousand cash |
-| Guk | chimi | walls and axe (國) | black / gold | The finial on every hall of state, for the house that ends in 655 |
-| Ahn | guardian face | under the roof (安) | earth red / bronze | Peace kept at Hanbat on the road to the Charcoal Pass |
+- **`<clan>-crest`** is laid out like a Baekje bronze mirror: a rim, then an inscription band (as on the mirrors of Muryeong's tomb) carrying the house's name in Stele at the top and again at the foot, beads in the rest of the band, the motif inside. `<clan>-crest-alt` is the same crest with the house's other motif.
+- **`<clan>-seal`** is the name alone in a ring, after the round stamps pressed into Sabi roof tiles (인각와). Such stamps are RECORD (Buyeo, Iksan, 6th–7th c.). That a house had one is INVENTION.
+- **`<clan>-banner`** is a plain rectangle (600 × 1600): the crest at its head, the name in Stele down the middle, **no Hangul**.
+- **`sheet.png`** shows all the motifs, then per house the crest, banner, name columns (hanja and Hangul, in ink), seal and alternate crest.
 
-Bold = the crest now comes from the name, not a tile. All of it is INVENTION (CANON only once Heewon approves it).
+**Colours by standing.** Court colours mark how high each house stood in the 640s–650s. Purple is for the first rank and scarlet for the second. **Yellow** is the belt colour of the 11th–12th ranks in the Book of Zhou's list of Baekje belts (READING of the list; check before teaching), and the three lesser houses get it. Heewon praised tying the colours to prominence.
+
+| House | Crest | Other | Field / metal |
+|---|---|---|---|
+| Satek 沙宅 | censer phoenix | house on the sand | purple / gold |
+| Jinmo 眞牟 | lotus | barley | scarlet / gold |
+| Yunbi 燕比 | swallow | cloud scrolls | sea green / silver |
+| Mokli 木刕 | silver flower (a budding tree, for 木) | tree | pine green / cream |
+| Hae 解 | flame sun (解 = 해) | coiled dragon | deep blue / gold |
+| Bek 苩 | coin | grass on white | yellow / ink |
+| Guk 國 | chimi | walls and axe | yellow / cinnabar |
+| Ahn 安 | tomb guardian | under the roof | ochre-yellow / indigo |
+
+All of it is INVENTION.
 
 ## Where it lives
 
-- `scripts/baekje-clan-crests.mjs` draws everything. Motifs and crests go through resvg; the banners and the clan sheet go through headless Chrome, which loads Stele from `static/fonts/stele/` and Noto Sans KR from Google Fonts. The banner SVGs point at `/fonts/stele/`, so they letter correctly only on the site; use the PNGs elsewhere. Each motif is plain paths in `currentColor`; incised lines are cut with a mask, so a motif stays one colour on any ground.
-- The eight clan entries in `src/lib/people.ts` carry `crest: '/crests/baekje-clans/<clan>-crest.png'`; the wiki shows it on the clan's page and card.
+- `scripts/baekje-clan-crests.mjs` draws everything. Motifs go through resvg. Crests, seals, banners and the clan sheet go through headless Chrome, which loads Stele from `static/fonts/stele/` (and Noto Sans KR ExtraBold, rounded by a filter, for the Hangul name columns on the sheet). The SVGs point at `/fonts/stele/`, so they letter correctly only on the site; use the PNGs elsewhere.
+- The eight clan entries in `src/lib/people.ts` carry `crest: '/crests/baekje-clans/<clan>-crest.png'`.
+- **Weakest drawings:** the censer phoenix still reads a little like a rooster, and the tomb guardian is simplified hard. Redraw both from photographs if they matter.
