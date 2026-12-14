@@ -78,7 +78,7 @@ Three kinds:
 
 **CANON in form** (Heewon, 2026-12-14: banners rectangular with no Hangul, the hanja inside the crest, more yellow).
 
-- **`<clan>-crest`** is laid out like a Baekje bronze mirror: a rim, then an inscription band (as on the mirrors of Muryeong's tomb), the motif inside. **The band is the name** (Heewon, 2026-12-14: "morph the characters around the design to form a rough circle"). The house's characters, outlines taken from Stele (`scripts/baekje-clan-glyphs.json`), are bent round the ring head to the rim and stretched to fill their cells (10 for a one-character house, 12 for two), with a bead between each. The characters at the foot read upside down, as inscriptions do on a mirror. The first attempt, a drawn calligram in which each character became the emblem itself (swallow, tree, walled state), was set aside: the motifs above are the keepers. `<clan>-crest-alt` is the same crest with the house's other motif.
+- **`<clan>-crest`** is laid out like a Baekje bronze mirror: a rim, then an inscription band (as on the mirrors of Muryeong's tomb), the motif inside. **The band is the name** (Heewon, 2026-12-14: "morph the characters around the design to form a rough circle"). The ring is thin and deliberately deformed (Heewon, 2026-12-14, after Chinese circle-character art and modern calligram logos): the house's characters, outlines taken from Stele (`scripts/baekje-clan-glyphs.json`), are bent round the circle, sheared in alternate directions, narrowed at the foot, stretched to fill their cells (12 for a one-character house, 14 for two), eroded at the edge, and every second gap carries a small worm-script curl. They no longer need to be legible at a glance. The characters at the foot read upside down, as inscriptions do on a mirror. The first attempt, a drawn calligram in which each character became the emblem itself (swallow, tree, walled state), was set aside: the motifs above are the keepers. `<clan>-crest-alt` is the same crest with the house's other motif.
 - **Under every crest lies a samtaegeuk (삼태극)** (Heewon, 2026-12-14: a musok-style three-swirl under all eight, the way Japanese mon share a style): three lobes turning round one point, tone-on-tone with the field, behind the motif. **LEGEND / INVENTION.** Interlocking-swirl (태극형) motifs are on the record for the Three Kingdoms (the Silla sword ornament from Michu's tomb, Baekje pieces from Bogam-ri at Naju), and the three-lobed form is a living Korean sign, used in Joseon on royal tombs and palace tiles. That the Samhan used the *three*-lobed form, or that it was musok, is **not confirmed**: one study (Woo Sil-ha, 2006) argues the three-swirl comes from the swirling sun of north-east Asian shamanism, and another (Kim Myeong-hui, 2012) warns that the 'heaven, earth, humanity' reading is loose. Teach it as the chronicle's, not as Baekje's.
 - **`<clan>-seal`** is the name alone in a ring, after the round stamps pressed into Sabi roof tiles (인각와). Such stamps are RECORD (Buyeo, Iksan, 6th–7th c.). That a house had one is INVENTION.
 - **`<clan>-banner`** is a plain rectangle (600 × 1600): the crest at its head, the name in Stele down the middle, **no Hangul**.
@@ -88,14 +88,14 @@ Three kinds:
 
 | House | Crest | Other | Field / metal |
 |---|---|---|---|
-| Satek 沙宅 | censer phoenix | house on the sand | purple / gold |
+| Satek 沙宅 | censer phoenix (redrawn with layered wing and tail feathers) | house on the sand | purple / gold |
 | Jinmo 眞牟 | lotus | barley | scarlet / gold |
 | Yunbi 燕比 | swallow | cloud scrolls | sea green / silver |
-| Mokli 木刕 | silver flower (a budding tree, for 木) | tree | pine green / cream |
+| Mokli 木刕 | silver crown ornament (flame-shaped openwork with scrolls, after 은화관식) | tree | pine green / cream |
 | Hae 解 | flame sun (解 = 해) | coiled dragon | deep blue / gold |
 | Bek 苩 | coin | grass on white | yellow / ink |
 | Guk 國 | chimi | walls and axe | yellow / cinnabar |
-| Ahn 安 | tomb guardian | under the roof | ochre-yellow / indigo |
+| Ahn 安 | guardian-face tile, facing the viewer (귀면) | tomb guardian | ochre-yellow / indigo |
 
 All of it is INVENTION.
 

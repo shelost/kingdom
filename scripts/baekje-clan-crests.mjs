@@ -677,9 +677,18 @@ function nSandHouse(id) {
 	]);
 }
 function nSwallow(id) {
-	const body = 'M500 160C546 170 556 260 546 370C538 470 522 560 500 610C478 560 462 470 454 370C444 260 454 170 500 160Z';
-	const wing = 'M470 330C370 336 220 410 100 580C250 500 370 462 474 446Z';
-	return relief(id, [{ d: both(wing) }, { d: 'M476 580L396 880L500 666L604 880L524 580Z' }, { d: body, gap: 14 }], [{ fill: circle(484, 214, 12) + circle(516, 214, 12) }]);
+	// A swallow in flight seen from above: a swept wing of layered primaries, a long forked tail with streamers, a small head.
+	const prim = Array.from({ length: 7 }, (_, i) => blade([470, 350], [[80, 500], [120, 570], [170, 630], [225, 680], [290, 720], [360, 745], [425, 740]][i], 30 - i * 1.5, 0.07)).join('');
+	const cov = Array.from({ length: 4 }, (_, i) => blade([472, 352], [[190, 440], [240, 480], [290, 525], [340, 565]][i], 30, 0.06)).join('');
+	const tail = [blade([490, 600], [380, 920], 20, 0.05), blade([495, 600], [440, 800], 28), blade([500, 600], [500, 760], 28), blade([505, 600], [560, 800], 28), blade([510, 600], [620, 920], 20, -0.05)].join('');
+	return relief(id, [
+		{ d: both(prim), gap: 6 },
+		{ d: both(cov), gap: 6 },
+		{ d: tail, gap: 6 },
+		{ d: 'M500 176C540 186 556 270 548 380C542 470 524 560 500 640C476 560 458 470 452 380C444 270 460 186 500 176Z', gap: 12 },
+		{ d: circle(500, 214, 44), gap: 8 },
+		{ d: 'M488 178L500 130L512 178Z' }
+	]);
 }
 function nTree(id) {
 	return relief(id, [
@@ -735,39 +744,63 @@ function nRoofWoman(id) {
 
 /** The phoenix on the lid of the Gilt-bronze Incense Burner (Neungsan-ri, Buyeo): wings up, tail raised, standing on a pearl. */
 function aPhoenix(id) {
+	// After the phoenix on the Gilt-bronze Incense Burner: it stands on the peak of the lid, chest out, neck in an S, a pearl under its throat,
+	// the wing fanned back in layered feathers, the long tail flowing down in plumes that end in curls, three feathers in the crest.
+	const tail = [
+		blade([430, 650], [130, 880], 34, 0.16), blade([440, 660], [200, 800], 30, 0.12), blade([450, 668], [120, 760], 28, 0.1),
+		blade([440, 640], [250, 900], 30, 0.2), blade([455, 670], [310, 880], 26, 0.12)
+	].join('');
+	const primaries = Array.from({ length: 6 }, (_, i) => blade([560, 540], [170 + i * 28, 330 + i * 62], 40, 0.1 - i * 0.012)).join('');
+	const coverts = Array.from({ length: 5 }, (_, i) => blade([575, 560], [300 + i * 36, 410 + i * 48], 34, 0.08)).join('');
+	const chest = Array.from({ length: 4 }, (_, i) => blade([640 - i * 22, 520 + i * 40], [662 - i * 26, 590 + i * 40], 22, 0.15)).join('');
 	return relief(
 		id,
 		[
-			{ stroke: 'M400 650C270 650 190 560 210 440C226 340 320 296 368 356C400 400 360 456 314 432', w: 62 },
-			{ stroke: 'M400 620C320 560 300 470 340 400M410 680C300 720 200 700 150 620', w: 30 },
-			{ d: 'M380 640C380 540 460 480 560 490C640 500 680 570 650 640C620 710 540 740 470 730C420 720 382 690 380 640Z', gap: 16 },
-			{ d: blade([590, 540], [500, 220], 70, 0.12) + blade([570, 560], [430, 280], 56, 0.12), gap: 14 },
-			{ stroke: 'M600 520C650 440 600 380 636 290', w: 66, gap: 12 },
-			{ d: circle(654, 262, 60) },
-			{ d: 'M704 244L796 272L706 290Z' },
-			{ d: circle(734, 340, 30), gap: 10 },
-			{ stroke: 'M640 206C616 140 664 100 708 128', w: 28 },
-			{ stroke: 'M480 720L486 790M560 712L552 790', w: 30 },
-			{ d: circle(520, 850, 64), gap: 12 }
+			{ d: 'M300 920L450 840L510 862L600 830L730 920Z' },
+			{ stroke: 'M505 700L492 826M565 700L586 826', w: 24, gap: 6 },
+			{ stroke: 'M492 826L452 850M492 826L482 856M586 826L552 850M586 826L626 846', w: 13 },
+			{ d: tail, gap: 8 },
+			{ d: 'M390 610C390 520 470 470 560 478C650 486 700 546 670 626C640 700 550 736 470 726C418 716 392 674 390 610Z', gap: 12 },
+			{ d: primaries, gap: 7 },
+			{ d: coverts, gap: 6 },
+			{ stroke: 'M610 500C700 450 600 390 652 322', w: 70, gap: 10 },
+			{ d: circle(664, 284, 42), gap: 8 },
+			{ d: 'M700 274L780 300L704 316Z' },
+			{ d: blade([640, 244], [560, 120], 20, -0.22) + blade([650, 238], [610, 90], 18, -0.15) + blade([634, 258], [520, 170], 18, -0.25) },
+			{ d: circle(704, 396, 38), gap: 8 }
 		],
 		[
-			{ d: 'M440 640C480 600 540 590 600 610', w: 14 },
-			{ fill: circle(664, 254, 15) }
-		]
+			{ d: chest, w: 5 },
+			{ fill: circle(676, 278, 12) },
+			{ d: 'M470 640C500 600 560 590 610 612M450 680C490 650 560 650 620 670', w: 8 }
+		],
+		[{ d: circle(696, 388, 14) }]
 	);
 }
 
 /** The silver flower cap ornament (은화관식), worn by officials of the sixth rank (Nasol) and up: a stem, paired budding branches, a bud on top. */
 function aSilverFlower(id) {
-	const bud = (x, y, deg, s = 1) => turn(blade([x, y + 70 * s], [x, y - 80 * s], 52 * s), deg, x, y);
-	return relief(id, [
-		{ stroke: 'M500 900V250', w: 52 },
-		{ stroke: both('M500 640C420 620 330 560 300 430') + both('M500 470C440 450 390 400 380 330') + both('M500 800C450 800 400 830 390 880'), w: 40 },
-		{ d: bud(500, 170, 0, 1.4) },
-		{ d: bud(300, 400, -20, 1.1) + bud(700, 400, 20, 1.1) },
-		{ d: bud(380, 290, -12) + bud(620, 290, 12) },
-		{ d: circle(390, 890, 26) + circle(610, 890, 26) }
-	], [{ d: 'M500 220V140', w: 12 }]);
+	// After the silver cap ornaments of Baekje officials (은화관식): a flat openwork spray, flame-shaped (an ogive), set on a small foot;
+	// inside the flame a central stem, vine scrolls that curl into spirals, and a bud at the tip, with small spangles hung from the edge.
+	/** A vine arm that leaves the stem at (x, y), swings out to the left and curls into a spiral of one and a half turns, as absolute points (so it can be mirrored). */
+	const spiral = (x, y, r) => {
+		const C = [x - r * 1.5, y - r * 0.9], R0 = r * 0.95, a0 = 95;
+		const lead = Array.from({ length: 8 }, (_, k) => { const t = k / 8; return [f(x + (C[0] + R0 * Math.cos(rad(a0)) - x) * t), f(y + (C[1] + R0 * Math.sin(rad(a0)) - y) * t + Math.sin(t * Math.PI) * r * 0.25)]; });
+		const turns = Array.from({ length: 30 }, (_, k) => { const t = k / 29, a = a0 + t * 520, rr = R0 * (1 - 0.72 * t); return [f(C[0] + rr * Math.cos(rad(a))), f(C[1] + rr * Math.sin(rad(a)))]; });
+		return 'M' + [...lead, ...turns].map((q) => q.join(' ')).join('L');
+	};
+	return relief(
+		id,
+		[
+			{ stroke: 'M360 900C280 720 320 480 500 90C680 480 720 720 640 900', w: 26 },
+			{ d: 'M330 900C340 850 420 830 500 830C580 830 660 850 670 900Z' },
+			{ stroke: 'M500 840V240', w: 28 },
+			{ stroke: both(spiral(500, 770, 70)) + both(spiral(500, 620, 58)) + both(spiral(500, 480, 46)), w: 22 },
+			{ d: blade([500, 330], [500, 130], 36) + both(blade([470, 360], [420, 270], 22, 0.2)), gap: 6 },
+			{ d: [[318, 840, 12], [682, 840, 12], [345, 720, 12], [655, 720, 12], [380, 580, 12], [620, 580, 12], [420, 400, 12], [580, 400, 12]].map(([x, y, r]) => circle(x, y, r + 1)).join('') }
+		],
+		[{ d: 'M500 330V160', w: 7 }]
+	);
 }
 
 /** The sun as a flame-ringed disc, the flames after the mandorla flames of the Seosan triad and the Muryeong crown ornaments. */
@@ -899,8 +932,8 @@ export const CLANS = [
 		why: 'Seated at Ungjin, where Muryeong lies with wuzhu coins and a deed for ten thousand cash: the coin in ink on yellow.' },
 	{ id: 'clan-guk', slug: 'guk', en: 'Guk', ko: '국', hanja: '國', mon: 'chimi', alt: 'walls-axe', field: '#e0b63e', metal: '#6e1f16',
 		why: '國, the state: the chimi that crowns every hall of state, in cinnabar on yellow, for the house that ends in 655.' },
-	{ id: 'clan-ahn', slug: 'ahn', en: 'Ahn', ko: '안', hanja: '安', mon: 'guardian-beast', alt: 'roof-woman', field: '#c99a36', metal: '#1f3350',
-		why: '安, peace, kept at Hanbat on the road to the Charcoal Pass: Muryeong’s tomb guardian, in indigo on yellow.' }
+	{ id: 'clan-ahn', slug: 'ahn', en: 'Ahn', ko: '안', hanja: '安', mon: 'face', alt: 'guardian-beast', field: '#c99a36', metal: '#1f3350',
+		why: '安, peace, kept at Hanbat on the road to the Charcoal Pass: the guardian-face tile that keeps a hall from harm, facing the viewer, in indigo on yellow.' }
 ];
 
 // ── Lettering ──
@@ -930,14 +963,21 @@ const GLYPHS = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./baekje-clan-g
  * One character bent into the ring: its width is laid along an arc of `span` degrees centred on `aMid`, its height runs
  * from radius `r0` (foot) outward to `r1` (head), as inscriptions are bent round a Baekje mirror. The glyph is stretched to fill the cell.
  */
-function ringGlyph(ch, aMid, span, r0, r1, swell = 0) {
+function ringGlyph(ch, aMid, span, r0, r1, shear = 0, taper = 0) {
 	const g = GLYPHS[ch];
 	const d = g.contours.map((pts) => 'M' + pts.map(([u, v]) => {
-		const ang = aMid + (u - 0.5) * span;
-		const r = r0 + (r1 - r0) * v + swell * Math.sin(u * Math.PI);
+		// shear leans the character along the ring, taper narrows its foot so the strokes pull toward the rim
+		const w = 1 - taper * (1 - v);
+		const ang = aMid + (u - 0.5) * span * w + shear * (v - 0.5) * span;
+		const r = r0 + (r1 - r0) * v;
 		return polar(r, ang, 250, 250).join(' ');
 	}).join('L') + 'Z').join('');
-	return `<path d="${d}" fill-rule="nonzero" stroke="none"/>`;
+	return `<path d="${d}" fill-rule="nonzero"/>`;
+}
+/** A small worm-script curl (a spiral of one and a half turns) set between two characters. */
+function curl(cx, cy, deg, r = 8) {
+	const pts = Array.from({ length: 20 }, (_, i) => { const t = i / 19, a = deg + t * 520, rr = r * (1 - 0.7 * t); return [f(cx + rr * Math.cos(rad(a))), f(cy + rr * Math.sin(rad(a)))]; });
+	return `<path d="M${pts.map((p) => p.join(' ')).join('L')}" fill="none" stroke-width="3.4" stroke-linecap="round"/>`;
 }
 
 /** Mix a hex colour toward white (t > 0) or black (t < 0). */
@@ -968,21 +1008,24 @@ function samtaegeuk(cx, cy, R, turn, tints, edge) {
  * another, with a bead between each, so the name makes the ring (as a calligram bends writing into the shape of a thing).
  */
 function crestInner(c, id, mon = c.mon) {
-	const s = 0.355, chars = [...c.hanja];
-	const cells = chars.length === 1 ? 10 : 12; // characters in the ring
-	const step = 360 / cells, span = step * 0.8, r0 = 158, r1 = 226;
+	const s = 0.4, chars = [...c.hanja];
+	const cells = chars.length === 1 ? 12 : 14; // characters in the ring
+	const step = 360 / cells, r0 = 191, r1 = 230;
 	const ring = Array.from({ length: cells }, (_, i) => {
-		const a = i * step;
+		const a = i * step, lean = i % 2 ? 0.1 : -0.1;
+		const hi = r1 + (i % 3 === 0 ? 2 : -1), lo = r0 + (i % 2 ? 1 : -1);
 		const [bx, by] = polar((r0 + r1) / 2, a + step / 2, 250, 250);
-		return ringGlyph(chars[i % chars.length], a, span, r0, r1, (i % 2 ? 1 : -1) * 1.5) + `<circle cx="${bx}" cy="${by}" r="4.5" stroke="none"/>`;
+		// the glyph, then its own outline stroked in the field colour: the strokes come out thinner and the edges rougher
+		const gl = ringGlyph(chars[i % chars.length], a, step * 1.02, lo, hi, lean, 0.18);
+		return `<g>${gl}</g><g fill="none" stroke="${c.field}" stroke-width="1" stroke-linejoin="round">${gl.replace('fill-rule="nonzero"', '')}</g>${i % 2 ? curl(bx, by, i * 40, 7) : ''}`;
 	}).join('');
 	return `<circle cx="250" cy="250" r="244" fill="${c.field}"/>
 <g fill="${c.metal}" stroke="${c.metal}">
-<circle cx="250" cy="250" r="237" fill="none" stroke-width="14"/>
-<circle cx="250" cy="250" r="150" fill="none" stroke-width="4"/>
+<circle cx="250" cy="250" r="237" fill="none" stroke-width="12"/>
+<circle cx="250" cy="250" r="188" fill="none" stroke-width="3"/>
 ${ring}
 </g>
-<g>${samtaegeuk(250, 250, 148, 170, [tint(c.field, 0.3), tint(c.field, -0.3), tint(c.field, 0.12)], c.metal)}</g>
+<g>${samtaegeuk(250, 250, 184, 170, [tint(c.field, 0.3), tint(c.field, -0.3), tint(c.field, 0.12)], c.metal)}</g>
 <g color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${SIMPLE[mon].draw(id)}</g>`;
 }
 function crestSVG(c, mon = c.mon, base = '/fonts/stele/') {
