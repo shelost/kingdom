@@ -27,6 +27,7 @@ import {
 import { isRecordingGround, type DistanceDetail } from './terrain';
 import type { EraRange } from './types';
 import { simpleBuild } from './detail';
+import { loadGlb } from '../glbSwap';
 
 /* ------------------------------------------------------------------ textures */
 
@@ -2220,6 +2221,34 @@ export type TreeKind = 'pine' | 'broad' | 'willow' | 'zelkova' | 'citrus' | 'che
 
 /** Metres from the camera (at detail 1) where a tree swaps to its bare far crown. */
 const FAR_TREE = 240;
+/** The same for the Blender trees, whose near crown is leaf by leaf and whose far crown is a few leaf cards. */
+const FAR_TREE_MODEL = 130;
+/** The tree library made in Blender (scripts/blender/scene-trees.py): crown-<kind>, crown-<kind>-far, trunk-<kind>. */
+const TREE_MODELS = '/models/scenes/trees.glb';
+
+/**
+ * A stage material made over for the Blender trees: the same wind, snow and growth patches, drawn through
+ * the library's leaf-and-bark atlas. Leaves are cut out and seen from both sides, and a card keeps its
+ * crown-outward normal on its back face, so a crown shades as one mass.
+ */
+function treeMaterial(from: THREE.MeshStandardMaterial, map: THREE.Texture, leaves: boolean): THREE.MeshStandardMaterial {
+	const m = from.clone();
+	m.map = map;
+	m.color.set('#ffffff');
+	const patch = from.onBeforeCompile;
+	const key = from.customProgramCacheKey;
+	if (leaves) {
+		m.alphaTest = 0.5;
+		m.side = THREE.DoubleSide;
+		m.shadowSide = THREE.DoubleSide;
+	}
+	m.onBeforeCompile = (shader, renderer) => {
+		patch.call(from, shader, renderer);
+		if (leaves) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', '#undef DOUBLE_SIDED\n#include <normal_fragment_begin>');
+	};
+	m.customProgramCacheKey = () => `${key.call(from)}|tree-model:${leaves ? 'leaf' : 'bark'}`;
+	return m;
+}
 
 const TREE_COLORS: Record<TreeKind, string[]> = {
 	pine: ['#3f7342', '#4a804a', '#386a3c', '#558a50'],
@@ -2398,6 +2427,9 @@ export class Forest {
 			speck: THREE.InstancedMesh | null;
 			stem: THREE.InstancedMesh;
 			stems: Float32Array | null;
+			kind: TreeKind;
+			/** Where each trunk of the Blender library stands: its crown's own frame, or nothing where there is no stem. */
+			rooted: Float32Array;
 			at: Float32Array;
 			matrix: Float32Array;
 			color: Float32Array;
@@ -2422,10 +2454,12 @@ export class Forest {
 			const stem = new THREE.InstancedMesh(trunk, p.bark, n);
 			const trunkShare = kind === 'pine' ? 0.72 : kind === 'willow' ? 0.4 : 0.48;
 			const at = new Float32Array(n * 3);
+			const rooted = new Float32Array(n * 16);
 			list.forEach((t, i) => {
 				const w = kind === 'pine' ? t.h * 0.85 : kind === 'zelkova' ? t.h * 1.15 : t.h * 0.9;
 				m.compose(new THREE.Vector3(t.x, t.y, t.z), new THREE.Quaternion().setFromAxisAngle(Y, t.rot), new THREE.Vector3(w, t.h, w));
 				near.setMatrixAt(i, m);
+				if (t.stem) rooted.set(m.elements, i * 16);
 				const palette = TREE_COLORS[kind];
 				color.set(palette[t.c % palette.length]);
 				near.setColorAt(i, color);
@@ -2456,15 +2490,43 @@ export class Forest {
 				speck.count = 0;
 				into.add(speck);
 			}
-			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, at, matrix, color: tint });
+			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, kind, rooted, at, matrix, color: tint });
 			into.add(near, far, stem);
 		}
 
 		// trees past `FAR_TREE` × detail metres swap to the bare crown; re-sorted only when the camera has moved
 		const last = new THREE.Vector3(Infinity, 0, 0);
 		let lastDetail = 0;
+		let farAt = FAR_TREE;
+		// the Blender trees take the lumps' place once they arrive; a simple build keeps the lumps
+		if (!simpleBuild() && sets.length)
+			void loadGlb(TREE_MODELS).then((glb) => {
+				if (!glb) return;
+				const part = (name: string) => glb.getObjectByName(name) as THREE.Mesh | undefined;
+				const atlas = (part('trunk-pine')?.material as THREE.MeshStandardMaterial | undefined)?.map;
+				if (!atlas) return;
+				const leaves = treeMaterial(p.foliage as THREE.MeshStandardMaterial, atlas, true);
+				const bark = treeMaterial(p.bark as THREE.MeshStandardMaterial, atlas, false);
+				for (const s of sets) {
+					const crown = part(`crown-${s.kind}`);
+					const crownFar = part(`crown-${s.kind}-far`);
+					const stem = part(`trunk-${s.kind}`);
+					if (!crown || !crownFar || !stem) continue;
+					s.near.geometry = crown.geometry;
+					s.near.material = leaves;
+					s.far.geometry = crownFar.geometry;
+					s.far.material = leaves;
+					s.stem.geometry = stem.geometry;
+					s.stem.material = bark;
+					(s.stem.instanceMatrix.array as Float32Array).set(s.rooted);
+					s.stem.instanceMatrix.needsUpdate = true;
+					if (s.stems) s.stems = s.rooted;
+				}
+				farAt = FAR_TREE_MODEL;
+				last.set(Infinity, 0, 0);
+			});
 		const lod: DistanceDetail = (camera, detail) => {
-			const reach = FAR_TREE * detail;
+			const reach = farAt * detail;
 			if (detail === lastDetail && last.distanceToSquared(camera) < (reach * 0.06) ** 2) return;
 			last.copy(camera);
 			lastDetail = detail;
