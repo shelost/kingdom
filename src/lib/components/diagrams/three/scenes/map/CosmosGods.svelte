@@ -169,11 +169,6 @@
 		haemosu: { glb: '/models/map/gods/five-dragon-chariot.glb', scale: 0.85, deck: 0.86, fore: 0.2, turn: 0.6 },
 		bari: { glb: '/models/map/gods/banya-yongseon.glb', scale: 0.45, deck: 1.17, fore: 2.3, turn: -1.0, hides: 'banya-yongseon', rock: 0.03 }
 	};
-	/** Writes the vehicle's depth before its colour, so its glass shows one layer and not its own inside. */
-	const rideDepth = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
-	onDestroy(() => rideDepth.dispose());
-	/** How much of a vehicle shows through it: a little of the gods' glass, its paint still plain. */
-	const RIDE_GLASS = 0.88;
 	function mount(group: THREE.Group, ride: Ride, tall: number, dead: () => boolean) {
 		group.rotation.y += ride.turn;
 		void import('$lib/stage/glbSwap')
@@ -187,24 +182,21 @@
 				const geo = src.geometry.clone().applyMatrix4(src.matrixWorld);
 				geo.translate(0, -ride.deck, -ride.fore);
 				geo.scale(k, k, k);
+				/*
+				 * Solid and unlined, unlike the god in it: a gold shell round every rail and lantern buried the
+				 * model, and glass washed its paint out. Its own copy of the material joins the see-through pass
+				 * (so it draws after the relief) but still writes depth, and it is drawn before the figure, so
+				 * the god stands behind the breastwork and in front of the car's back.
+				 */
 				const mat = (src.material as THREE.MeshStandardMaterial).clone();
 				mat.transparent = true;
-				mat.opacity = RIDE_GLASS;
-				mat.depthWrite = false;
-				if (mat.emissive) {
-					mat.emissive.lerp(new THREE.Color('#c99a2a'), 0.35);
-					mat.emissiveIntensity = Math.max(mat.emissiveIntensity ?? 0, 0.25);
-				}
 				mat.userData.godOwn = true;
 				const body = new THREE.Mesh(geo, mat);
 				body.renderOrder = 4.5;
-				const depth = new THREE.Mesh(geo, rideDepth);
-				depth.renderOrder = 4.4;
+				body.raycast = () => {};
 				const holder = new THREE.Group();
 				holder.name = 'ride';
-				holder.add(depth, body);
-				for (const o of [body, depth]) o.raycast = () => {};
-				shellOf(body);
+				holder.add(body);
 				if (ride.rock && !still) {
 					const roll = ride.rock;
 					body.onBeforeRender = () => {
