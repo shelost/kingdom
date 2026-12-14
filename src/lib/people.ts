@@ -9,6 +9,7 @@
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
 import { ECONOMY_PROFILES } from '$lib/economyProfiles';
+import { LANGUAGE_PROFILES, type LanguageSpec } from '$lib/languages';
 import { TOMB_PROFILES } from '$lib/tombs';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
@@ -196,7 +197,10 @@ export interface Person {
 		| 'clothing'
 		| 'relic'
 		| 'culture'
+		| 'language'
 		| 'event';
+	/** A language profile’s three layers (what they spoke, the story’s mouth, today’s equivalent); see languages.ts. */
+	language?: LanguageSpec;
 	/**
 	 * Offensive record. `battle` is one clash, `phase` is one of the five fronts,
 	 * `phases` is the war as a set. The place is the name; the prefix (“Siege of”) is the light half.
@@ -18338,7 +18342,8 @@ export const PROFILES: Person[] = [
 	...CULTURE,
 	...EVENT_PROFILES,
 	...ECONOMY_PROFILES,
-	...TOMB_PROFILES
+	...TOMB_PROFILES,
+	...LANGUAGE_PROFILES
 ].map(withProfileMeta);
 
 /** The identifying colour for a profile (Person.color → COLOR table → kingdom). */

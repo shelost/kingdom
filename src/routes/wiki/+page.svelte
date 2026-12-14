@@ -64,6 +64,7 @@
 		cultureOriginTag,
 		groupPlaces,
 		groupPeoples,
+		groupLanguages,
 		foldWikiKind,
 		LEGACY_OBJECT_SHELF,
 		godTierLabel,
@@ -268,6 +269,7 @@
 		'object',
 		'culture',
 		'people',
+		'language',
 		'event'
 	]);
 	let showKingdomFilter = $derived(KINGDOM_FILTER_KINDS.has(kind));
@@ -405,6 +407,10 @@
 		}
 		if (kind === 'people' && sub === 'all') {
 			return groupPeoples(filtered, reading.lang === 'ko');
+		}
+		/** Languages: Koreanic, Written, Sinitic, North & steppe, Japonic, Far lands. */
+		if (kind === 'language' && sub === 'all') {
+			return groupLanguages(filtered, reading.lang === 'ko');
 		}
 		/** Groups split into the people, the myths, and the offices. */
 		if (kind === 'group') {
@@ -1203,7 +1209,7 @@
 									? '· by members'
 									: kind === 'character'
 										? '· by episodes'
-										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'culture' || kind === 'people'
+										: kind === 'group' || kind === 'concept' || kind === 'place' || kind === 'object' || kind === 'culture' || kind === 'people' || kind === 'language'
 											? '· by shelf'
 											: '· by relevance'}</span
 				>
@@ -1342,7 +1348,7 @@
 									: undefined}
 							{@const isGroupStill = !!groupStillArt}
 							{@const stages = cardKind === 'relationship' ? tieStages(p) : []}
-							{@const isConceptCard = cardKind === 'concept'}
+							{@const isConceptCard = cardKind === 'concept' || cardKind === 'language'}
 							{@const isShowcase =
 								cardKind === 'place' ||
 								cardKind === 'city' ||

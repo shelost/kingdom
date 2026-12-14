@@ -47,6 +47,7 @@ export const WIKI_BOOKS: WikiBookSpec[] = [
 	book('flower', 'Flowers', '꽃', '#c45a8c', 8.4, BOOK_RATIO, 0.105, '花', 'local_florist'),
 	book('place', 'Places', '땅', '#3d6b4a', 7.6, 0.86, 0.1, '地', 'terrain'),
 	book('people', 'Peoples', '겨레', '#1a4d6d', 9.8, 0.66, 0.16, '族', 'public'),
+	book('language', 'Languages', '말', '#7a3f5c', 8.0, 0.68, 0.1, '言', 'translate'),
 	book('nation', 'Nations', '나라', '#C41E3A', 9.4, 0.62, 0.15, '國', 'flag'),
 	book('organization', 'Organizations', '조직', '#5C4A8C', 8.2, 0.74, 0.125, '制', 'account_tree'),
 	book('group', 'Groups', '무리', '#7EB8F0', 7.2, 0.72, 0.1, '衆', 'groups'),
