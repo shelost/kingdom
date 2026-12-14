@@ -32756,13 +32756,13 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>“Dear… have you already forgotten how we met?” Munhee hasn’t. It starts with a boy’s shoes in a pond, and ends with a coat torn on purpose…!</b>",
-						"ko": "<b>“여보… 우리가 어떻게 만났는지는 벌써 까먹었나?” 문희는 잊지 않았다. 연못에 빠진 소년의 신발로 시작해서, 일부러 찢긴 저고리로 끝나는 이야기…!</b>"
+						"html": "Chunchu learns the ugly half of apathy: you can ignore the world. The world does not return the favour.",
+						"ko": "춘추는 무관심의 더러운 반쪽을 배운다. 세상을 무시할 수는 있다. 세상이 그걸 되돌려주진 않는다."
 					},
 					{
 						"kind": "p",
-						"html": "Chunchu learns the ugly half of apathy: you can ignore the world. The world does not return the favour.",
-						"ko": "춘추는 무관심의 더러운 반쪽을 배운다. 세상을 무시할 수는 있다. 세상이 그걸 되돌려주진 않는다."
+						"html": "<b>“Dear… have you already forgotten how we met?” Munhee hasn’t. It starts with a boy’s shoes in a pond, and ends with a coat torn on purpose…!</b>",
+						"ko": "<b>“여보… 우리가 어떻게 만났는지는 벌써 까먹었나?” 문희는 잊지 않았다. 연못에 빠진 소년의 신발로 시작해서, 일부러 찢긴 저고리로 끝나는 이야기…!</b>"
 					}
 				],
 				"place": "surabol",
@@ -44222,6 +44222,162 @@
 						"ko": "장수는 대왕의 아들이다. 어깨는 물려받았다. 서두름은 아니다. 남으로 올 때, 먼저 편지를 보내지 않는다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Board",
+						"ko": "바둑판"
+					},
+					{
+						"kind": "p",
+						"html": "He sends a monk instead. The monk’s name is Dorim, and he turns up at the old capital one winter with a story about a crime in the north, nowhere to go, and a go board under his arm.",
+						"ko": "대신 승려 하나를 보낸다. 이름은 도림. 어느 겨울 북쪽에서 죄를 짓고 갈 데가 없다는 사연을 들고, 옆구리에 바둑판 하나를 끼고 옛 도읍에 나타난다."
+					},
+					{
+						"kind": "p",
+						"html": "The king of Baekje loves go the way other kings love hunting. He is good at it, too, which is the problem, because nobody at his court will play him properly. They lose on purpose, and they lose badly.",
+						"ko": "백제의 임금은 다른 임금들이 사냥을 좋아하듯 바둑을 좋아한다. 잘 두기도 하는데, 그게 문제다. 조정에 그와 제대로 두어 주는 사람이 없기 때문이다. 다들 일부러 지고, 그것도 서툴게 진다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gaero",
+						"lines": [
+							"내 귀를 가져갔구려.",
+							"내 귀는 아무도 안 가져가오. 울타리라도 쳐 놓은 듯 빙 돌아서들 가지."
+						],
+						"en": [
+							"You’ve taken my corner.",
+							"Nobody takes my corner. They walk around it, as if it had a fence."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dorim",
+						"chip": "#8a7a5a",
+						"lines": [
+							"도로 내어 드릴까요, 마마."
+						],
+						"en": [
+							"Shall I give it back, Majesty?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gaero",
+						"lines": [
+							"그러기만 해 보시오.",
+							"…내일 또 앉으시오."
+						],
+						"en": [
+							"Don’t you dare.",
+							"…Sit down again tomorrow."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He sits down again tomorrow, and the day after, and he goes on sitting down for years. He wins about one game in three, which takes more skill than winning all of them. Between games, he looks around.",
+						"ko": "그는 내일도 앉고, 모레도 앉고, 그렇게 여러 해를 앉는다. 세 판에 한 판쯤 이기는데, 그건 다 이기는 것보다 솜씨가 더 드는 일이다. 그리고 판과 판 사이에 그는 둘러본다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dorim",
+						"chip": "#8a7a5a",
+						"lines": [
+							"좋은 판이었습니다, 마마. 방이 좀 아쉽습니다만."
+						],
+						"en": [
+							"A fine game, Majesty. A pity about the room."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gaero",
+						"lines": [
+							"과인의 방이 어떻다는 게요."
+						],
+						"en": [
+							"What is the matter with my room?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dorim",
+						"chip": "#8a7a5a",
+						"lines": [
+							"아닙니다, 아무것도. 북쪽에서 기둥이 한 아름이 넘는 전각을 본 적이 있어서요. 이렇게 두시는 임금이라면, 하고 생각했을 뿐입니다.",
+							"그리고 선왕께서는 아직도 맨땅에 누워 계신다던데, 정말입니까. 까닭이 있으시겠지요."
+						],
+						"en": [
+							"Nothing, nothing. In the north I once saw a hall with pillars a man couldn’t get his arms around. I only thought, a king who plays like this…",
+							"And is it true your late father still lies in the open ground? I’m sure there is a reason."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Baekje talks sideways, and here is a northerner who has learned to do it better than the natives. So the king builds. He builds a palace, and towers, and a stone tomb for his father, and a dyke along the river from the east wall to the hills. Every stone is carried by a farmer who ought to be in his field, and the granaries go down like a tide. Then one morning the monk isn’t at the board, and nobody in the old capital has seen him, and the king is most of the way through a game against himself before he understands where the man has gone.",
+						"ko": "백제는 말을 에둘러 하는데, 여기 그걸 본토박이보다 잘 배운 북쪽 사람이 있다. 그래서 임금은 짓는다. 궁을 짓고, 누각을 짓고, 선왕의 돌무덤을 짓고, 동쪽 성벽에서 산자락까지 강을 따라 둑을 쌓는다. 돌 하나하나를 제 밭에 있어야 할 농부가 나르고, 곳간은 썰물처럼 빠진다. 그러던 어느 아침 승려가 바둑판 앞에 없고, 옛 도읍의 누구도 그를 보지 못했고, 임금은 혼자 한 판을 거의 다 두고서야 그 사내가 어디로 갔는지 깨닫는다."
+					},
+					{
+						"kind": "p",
+						"html": "In the north, Jangsu listens to the whole report without interrupting.",
+						"ko": "북쪽에서 장수는 보고를 끝까지 끊지 않고 듣는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "jangsu",
+						"lines": [
+							"비었는가."
+						],
+						"en": [
+							"Empty?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dorim",
+						"chip": "#8a7a5a",
+						"lines": [
+							"곳간과 창고와 백성의 인내가 비었습니다, 대왕. 그 순서대로."
+						],
+						"en": [
+							"The granaries, the treasury and the patience of the folk, Great King. In that order."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "jangsu",
+						"lines": [
+							"임금은."
+						],
+						"en": [
+							"And the king?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dorim",
+						"chip": "#8a7a5a",
+						"lines": [
+							"…귀는 잘 둡니다."
+						],
+						"en": [
+							"…Plays a good corner."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "jangsu",
+						"lines": [
+							"그럼 예를 갖춰서, 가져오세."
+						],
+						"en": [
+							"Then we will be courteous, and take it from him."
+						]
+					},
+					{
+						"kind": "scene",
+						"label": "The Old Capital",
+						"ko": "옛 도읍"
+					},
+					{
 						"kind": "place",
 						"place": "wirye",
 						"html": "The old capital on the river. Baekje has lived in it since a first king nobody in this story is going to explain.",
@@ -44253,7 +44409,26 @@
 						"lines": [
 							"북쪽이 꽉 찼습니다, 마마.",
 							"세는 일이 기도입니다."
+						],
+						"speaker": "Scout",
+						"chip": "#8d8d95"
+					},
+					{
+						"kind": "dialogue",
+						"person": "gaero",
+						"lines": [
+							"그 중.",
+							"그 많은 판을… 돌을 센 게 아니었구려. 그렇지."
+						],
+						"en": [
+							"The monk.",
+							"All those games. It wasn’t the stones he was counting, was it."
 						]
+					},
+					{
+						"kind": "p",
+						"html": "Nobody in the room is brave enough to say yes.",
+						"ko": "방 안에 그렇다고 대답할 만큼 용감한 사람은 없다."
 					},
 					{
 						"kind": "p",
@@ -123133,32 +123308,52 @@
 					},
 					{
 						"kind": "dialogue",
-						"person": "uisang",
+						"person": "wonhyo",
 						"lines": [
-							"배만 타면 돼.",
-							"질문은 저쪽에서."
+							"가서 말이야. 장안의 스승들이 우릴 앉혀 놓고 책을 편다 치자.",
+							"거기 뭐가 있겠어, 여기 없는 게."
 						],
 						"en": [
-							"We just have to get on the boat.",
-							"Ask on the other side."
+							"Say we get there. Say the masters in Chang’an sit us down and open the book.",
+							"What’s in it that isn’t already here?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "uisang",
+						"chip": "#6b7280",
+						"lines": [
+							"책의 나머지."
+						],
+						"en": [
+							"The rest of the book."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "wonhyo",
 						"lines": [
-							"저쪽도 물이긴 한데.",
-							"물이 답을 아나."
+							"아니, 진짜로 묻는 거야. 물 이쪽이나 저쪽이나 마음이 같은 마음이면, 배가 뭘 보태 주는데."
 						],
 						"en": [
-							"The other side is still water.",
-							"Does water know the answer."
+							"No, I mean it. If the mind is the same mind on both sides of the water, what does the boat add?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "uisang",
+						"chip": "#6b7280",
+						"lines": [
+							"스승. 빨리 걸어, 비 오겠다."
+						],
+						"en": [
+							"A teacher. Walk faster, it’s going to rain."
 						]
 					},
 					{
 						"kind": "p",
-						"html": "The rain starts before the harbour. They leave the road for a hole in a bank. It is dry. That is all they ask of it.",
-						"ko": "항구 전에 비가 시작한다. 길가 언덕의 구멍으로 들어간다. 마른다. 그들이 구멍에 바라는 건 그뿐이다."
+						"html": "The rain starts before the harbour, the kind that comes in sideways. They leave the road for a hole in a bank. It is dry inside, and that is all they ask of it.",
+						"ko": "항구에 닿기도 전에 비가 시작된다. 옆으로 들이치는 비다. 둘은 길을 벗어나 둑에 난 구멍으로 들어간다. 안은 말라 있고, 그들이 구멍에 바라는 건 그뿐이다."
 					},
 					{
 						"kind": "scene",
@@ -123167,31 +123362,40 @@
 					},
 					{
 						"kind": "p",
-						"html": "Night. Wonhyo is thirsty. His hand finds a bowl in the dark. He drinks.",
-						"ko": "밤. 원효가 목마르다. 손이 어둠 속에서 그릇을 찾는다. 마신다."
+						"html": "Some time in the night Wonhyo wakes up thirsty, the way you do after walking all day in the wet without drinking any of it. He feels around in the dark and his hand finds a bowl, a round one, with rain in it. He drinks.",
+						"ko": "밤중에 원효는 목이 말라 깬다. 종일 빗속을 걷고도 물은 한 모금 못 마신 날이면 그렇게 된다. 어둠 속을 더듬는데 손에 그릇 하나가 잡힌다. 둥근 그릇이고, 빗물이 고여 있다. 그는 마신다."
 					},
 					{
 						"kind": "dialogue",
 						"person": "wonhyo",
 						"lines": [
-							"달다.",
-							"한 모금 더 있어도 돼."
+							"아, 좋다. 달다.",
+							"의상아. 누가 여기 그릇을 두고 갔어. 너도 마셔."
 						],
 						"en": [
-							"Sweet.",
-							"There could be another mouthful."
+							"Oh, that’s good. That’s sweet.",
+							"Uisang. Somebody left a bowl in here. Have some."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "uisang",
+						"chip": "#6b7280",
 						"lines": [
-							"자.",
-							"내일 배다."
+							"자. 내일 배야."
 						],
 						"en": [
-							"Sleep.",
-							"The boat is tomorrow."
+							"Sleep. The boat’s tomorrow."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"내 평생 제일 맛있는 물인데 넌 그걸 자느라 놓친다."
+						],
+						"en": [
+							"It’s the best water I’ve ever had, and you’re sleeping through it."
 						]
 					},
 					{
@@ -123201,8 +123405,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Dawn puts a shape on the bowl. It is a skull. The hole is a tomb. The water has not changed. Wonhyo has.",
-						"ko": "새벽이 그릇에 모양을 준다. 해골이다. 구멍은 무덤이다. 물은 그대로다. 변한 건 원효다."
+						"html": "Dawn comes in grey through the roots and puts a shape on the bowl. It’s a skull. The hole is a tomb, an old one with its side fallen in, and the two of them have slept the night with their heads against its owner.",
+						"ko": "새벽빛이 나무뿌리 사이로 뿌옇게 들어와 그릇에 모양을 준다. 해골이다. 구멍은 한쪽이 무너진 오래된 무덤이고, 둘은 무덤 주인을 베고 하룻밤을 잔 것이다."
 					},
 					{
 						"kind": "p",
@@ -123213,48 +123417,71 @@
 						"kind": "dialogue",
 						"person": "wonhyo",
 						"lines": [
-							"어제 밤엔 달았네.",
-							"마음이 달게 했지. 물이 아니야."
+							"달았어. 어젯밤엔 내 평생 제일 단 물이었다고.",
+							"같은 물이야, 의상아. 그릇 안은 하나도 안 변했어. 내가 그릇이 뭔지 알았을 뿐이지.",
+							"그럼 단맛은 어디 있었던 거야. 지금 이 더러움은 어디 있고. 물에는 처음부터 없었어."
 						],
 						"en": [
-							"It was sweet last night.",
-							"The mind did that. Not the water."
+							"It was sweet. Last night it was the sweetest water I ever drank.",
+							"It’s the same water, Uisang. Nothing in the bowl changed. I only found out what the bowl was.",
+							"So where was the sweetness? Where is the filth now? It was never in the water."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "uisang",
+						"chip": "#6b7280",
 						"lines": [
-							"그래서.",
-							"배가 기다린다."
+							"…입 닦아. 배는 안 기다려."
 						],
 						"en": [
-							"So.",
-							"The boat is waiting."
+							"…Wipe your mouth. The boat won’t wait."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "wonhyo",
 						"lines": [
-							"난 돌아간다.",
-							"당이 이걸 더 잘 말해주진 않아."
+							"난 안 가.",
+							"마음이 어디 있는지 물으려고 바다를 건너려던 건데, 그게 내내 둑 구멍 안에서 토하고 있었네.",
+							"장안이라고 이걸 더 잘 말해 주진 못해."
 						],
 						"en": [
-							"I’m going back.",
-							"The Tang won’t say this any better."
+							"I’m not going.",
+							"I was about to cross a sea to ask where the mind is, and it was in a hole in a bank the whole time, being sick.",
+							"Chang’an can’t tell me that any better."
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "uisang",
+						"chip": "#6b7280",
 						"lines": [
-							"난 가.",
-							"너 질문, 나 배."
+							"난 그래도 책이 필요해."
 						],
 						"en": [
-							"I’m going.",
-							"You ask. I take the boat."
+							"I still want the book."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonhyo",
+						"lines": [
+							"알아. 가져와. 나도 그 책하고 좀 따져 보게."
+						],
+						"en": [
+							"I know you do. Bring it back. I’ll want to argue with it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "uisang",
+						"chip": "#6b7280",
+						"lines": [
+							"…아무 데서나 마시지 마."
+						],
+						"en": [
+							"…Don’t drink out of anything else."
 						]
 					},
 					{
@@ -180164,8 +180391,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>In the south, a restoration still has a name, and a fortress that will not keep it…!</b>",
-						"ko": "<b>남쪽에서는, 부흥에 아직 이름이 있고, 그 이름을 지키지 못할 성이 있다…!</b>"
+						"html": "<b>In the south, Baekje still has a hill fort, and Silla has named nineteen generals to take it. One of them has just come down with a fever…!</b>",
+						"ko": "<b>남쪽에서 백제는 아직 산성 하나를 쥐고 있고, 신라는 그걸 치라고 장군 열아홉을 뽑았다. 그 가운데 하나가 막 열병에 걸렸다…!</b>"
 					}
 				],
 				"place": "sasu",
@@ -181104,11 +181331,6 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>Four banners. One river mouth. The West, Samhan and the East meet on a single tide…!</b>",
-						"ko": "<b>깃발 넷. 하구 하나. 서쪽과 삼한과 동쪽이, 한 물때 위에서 만난다…!</b>"
-					},
-					{
-						"kind": "p",
 						"html": "Four banners come to one river mouth. Only the tide has been here before.",
 						"ko": "네 개의 깃발이 한 강어귀로 모여든다. 이곳에 와 본 것은 밀물뿐이다."
 					},
@@ -181242,6 +181464,11 @@
 						"kind": "p",
 						"html": "So the armies split. Most of the generals take the land road. The Black Tortoise takes the water: a hundred and seventy warships, heading for the river mouth. On his deck stands Buyeo Yung.",
 						"ko": "그래서 군은 갈라진다. 장수들 대부분은 뭍길을 탄다. 현무는 물을 맡는다. 전선 백칠십 척이 하구를 향해 내려간다. 그 갑판 위에 부여융이 서 있다."
+					},
+					{
+						"kind": "p",
+						"html": "<b>Four banners. One river mouth. The West, Samhan and the East meet on a single tide…!</b>",
+						"ko": "<b>깃발 넷. 하구 하나. 서쪽과 삼한과 동쪽이, 한 물때 위에서 만난다…!</b>"
 					}
 				],
 				"place": "juryu",
@@ -182807,6 +183034,148 @@
 					},
 					{
 						"kind": "p",
+						"html": "He sends the boys out. It takes three tries, because each of them is waiting for the other two to leave first. Gulgul doesn’t move from the wall. Nobody has ever managed to send Gulgul out of anything.",
+						"ko": "그는 아들들을 내보낸다. 세 번을 말해야 하는데, 셋 다 나머지 둘이 먼저 나가기를 기다리기 때문이다. 걸걸은 벽에서 움직이지 않는다. 걸걸을 어디서든 내보내는 데 성공한 사람은 여태 없다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"넌 말구. 넌 있으라우.",
+							"…춥네?"
+						],
+						"en": [
+							"Not you. You stay.",
+							"…Cold?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gulgul",
+						"chip": "#8b3a3a",
+						"lines": [
+							"아닙네다."
+						],
+						"en": [
+							"No, sir."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"거짓말. 방이 가마솥이디. 저것들이 바쁜 척하느라 이레째 내 장작을 때구 있어."
+						],
+						"en": [
+							"Liar. It’s an oven in here. They’ve been burning my firewood for a week to look busy."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "It is the oldest joke the two of them have. Gulgul nearly smiles, which on him is a small movement of one ear.",
+						"ko": "둘 사이에서 제일 오래된 농담이다. 걸걸은 거의 웃는데, 그에게 웃음이란 한쪽 귀가 조금 움직이는 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"저 셋. 누가 쥐갔네."
+						],
+						"en": [
+							"Those three. Which of them holds it?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gulgul",
+						"chip": "#8b3a3a",
+						"lines": [
+							"…인장은 맏이께 있습네다."
+						],
+						"en": [
+							"…The eldest has the seal."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"누가 인장 갖구 있나 물었네, 이 말갈 돌덩이야. 누가 쥐갔냐구 물었디."
+						],
+						"en": [
+							"I didn’t ask who has the seal, you Mohe rock. I asked who holds it."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Gulgul looks at the door the three of them went out by, and takes his time, and doesn’t answer. In thirty years he has lied to this man about one thing, the cold, and he isn’t going to start on a second.",
+						"ko": "걸걸은 셋이 나간 문을 보고, 한참 뜸을 들이고, 대답하지 않는다. 서른 해 동안 이 사내에게 거짓말한 것은 추위 하나뿐이고, 이제 와서 두 번째를 보탤 생각은 없다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"하. 기래. 나두 기렇게 본다.",
+							"기럼 들으라우. 북쪽은 네 거다. 국경두, 성두, 아직 네 말 알아듣는 말 타는 족속두. 저것들 거 아니다. 네 거디."
+						],
+						"en": [
+							"Hah. Aye. That’s what I reckon too.",
+							"Then hear me. The north is yours. The marches, the holds, the horse-folk who still know your tongue. Not theirs. Yours."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gulgul",
+						"chip": "#8b3a3a",
+						"lines": [
+							"대막리지. 저는 말갈입네다."
+						],
+						"en": [
+							"Sir. I’m Mohe."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"이 집에서 문간에 서 본 놈은 너 하나디.",
+							"이 집이 무너지거든, 무너질 거디, 저 밖에서 서루 점잖게 구는 소리 좀 들어 보라우, 넌 담벼락 붙들구 죽디 말라. 들 수 있는 거 들구 북으루 가라우."
+						],
+						"en": [
+							"You’re the only one in this house who ever stood in a doorway.",
+							"When this house comes down, and it will, listen to them out there being polite to each other, don’t you die for a wall. Take what can be carried and go north."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gulgul",
+						"chip": "#8b3a3a",
+						"lines": [
+							"뭘 듭네까."
+						],
+						"en": [
+							"Carry what, sir?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gesomun",
+						"chip": "#d0362f",
+						"lines": [
+							"바닥에 떨어져 있으문 알 거다."
+						],
+						"en": [
+							"You’ll know it when you see it on the floor."
+						]
+					},
+					{
+						"kind": "p",
 						"html": "Then he does something nobody in the room expects. He sits up.",
 						"ko": "그때 그는 방 안의 누구도 예상하지 못한 일을 한다. 몸을 일으킨다."
 					},
@@ -183467,8 +183836,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "The man he sends is caught at the Pyongyang gate within the week. Namgun reads the orders found on him twice, and the second time he reads them as a confession.",
-						"ko": "그가 보낸 자는 한 주 만에 평양 성문에서 붙잡힌다. 남건은 그 몸에서 나온 지시를 두 번 읽고, 두 번째에는 자백으로 읽는다."
+						"html": "The man Namseng sent to listen at supper is caught at the Pyongyang gate within the week. Namgun reads the orders found on him twice, and the second time he reads them as a confession.",
+						"ko": "남생이 저녁 자리를 엿들으라고 보낸 자는 한 주 만에 평양 성문에서 붙잡힌다. 남건은 그 몸에서 나온 지시를 두 번 읽고, 두 번째에는 자백으로 읽는다."
 					},
 					{
 						"kind": "dialogue",
@@ -189124,6 +189493,11 @@
 						"ko": "실직의 아닐간. 곧으니까 제 줄이라 한다."
 					},
 					{
+						"kind": "p",
+						"html": "This is Silla when it was still six villages and a wall, and its neighbours were kings of one valley each. Two of them have fallen out over a strip of ground between their fields. It is about as wide as a cart, and both of them are ready to go to war for it.",
+						"ko": "신라가 아직 여섯 마을과 담 하나이던 시절이고, 이웃들은 저마다 골짜기 하나씩을 가진 왕이다. 그 가운데 둘이 밭과 밭 사이의 땅 한 줄을 두고 틀어졌다. 수레 한 대 지나갈 너비인데, 둘 다 그걸 놓고 싸울 채비가 되어 있다."
+					},
+					{
 						"kind": "dialogue",
 						"person": "soundking",
 						"lines": [
@@ -189170,6 +189544,11 @@
 							"Judges are for neighbours. I live next door.",
 							"Suro of the Gold Hall is old, and knows a great deal. I’ll call him."
 						]
+					},
+					{
+						"kind": "p",
+						"html": "It’s a neat trick. If the old king of the harbour counts it wrong, he is the one they’ll hate, and he lives a long way off.",
+						"ko": "영리한 수다. 바닷가의 늙은 왕이 잘못 세면 원망은 그가 듣고, 그는 아주 멀리 산다."
 					},
 					{
 						"kind": "card",
@@ -189245,6 +189624,11 @@
 						"kind": "p",
 						"html": "Pasa tells the six clans to feast Suro. Five send a high man. Hangibu sends a low one.",
 						"ko": "파사가 여섯 부에 명하여 수로를 먹이라 한다. 다섯은 높은 사람을 보낸다. 한기부만 낮은 사람을 보낸다."
+					},
+					{
+						"kind": "p",
+						"html": "In those days you could read a feast like a letter. Who sat where and who poured said everything, and sending a low man to host a king says something very clear.",
+						"ko": "그 시절에는 잔치를 편지처럼 읽을 수 있었다. 누가 어디 앉고 누가 술을 따르는지가 할 말을 다 했고, 임금을 대접하라고 낮은 사람을 보낸다는 건 아주 또렷한 말이다."
 					},
 					{
 						"kind": "dialogue",
@@ -189329,6 +189713,11 @@
 						"ko": "수로는 돌아간다. 탐하리는 안 돌아간다. 방금 줄을 받은 지붕으로 달린다."
 					},
 					{
+						"kind": "p",
+						"html": "He has good reason. A servant who kills a Silla chief on a guest’s order is the one who pays for it, once the guest has gone home.",
+						"ko": "그럴 만도 하다. 손님의 명으로 신라의 우두머리를 죽인 종은, 손님이 돌아가고 나면 혼자 그 값을 치르게 된다."
+					},
+					{
 						"kind": "scene",
 						"label": "Tachu Kan’s Door",
 						"ko": "타추간의 문"
@@ -189405,6 +189794,11 @@
 					},
 					{
 						"kind": "p",
+						"html": "Pasa has been waiting for a reason, and a kan who shelters a killer is a very good one. Before the week is out his army is on the north road.",
+						"ko": "파사는 구실을 기다려 왔고, 살인자를 숨겨 주는 간은 아주 좋은 구실이다. 그 주가 가기 전에 군사가 북쪽 길로 올라간다."
+					},
+					{
+						"kind": "p",
 						"html": "Pasa does not come to the gate. He sends the roof over it. Tachu Kan bows with his people. Anil Kan looks at the empty hall.",
 						"ko": "파사는 문에 오지 않는다. 지붕을 문 너머로 보낸다. 타추간이 무리와 함께 절한다. 아닐간이 빈 대청을 본다."
 					},
@@ -189424,6 +189818,11 @@
 						"kind": "p",
 						"html": "Straight Vale bows. Held Watch bows. Silla is larger in the morning. The banquet is not.",
 						"ko": "실직이 절한다. 압독이 절한다. 아침의 신라는 더 크다. 잔치는 아니다."
+					},
+					{
+						"kind": "p",
+						"html": "That is how Silla grows for the next four hundred years. Somebody is always asked to count a strip of dirt, and somebody always ends up bowing.",
+						"ko": "신라는 그 뒤로 사백 년을 그렇게 자란다. 누군가는 늘 흙 한 줄을 세어 달라는 부탁을 받고, 누군가는 늘 끝에 가서 절을 한다."
 					},
 					{
 						"kind": "scene",
@@ -189450,6 +189849,11 @@
 						"place": "usan",
 						"html": "Cliffs. Sea. A chief who has never had to bow.",
 						"ko": "벼랑. 바다. 한 번도 절할 일 없던 추장."
+					},
+					{
+						"kind": "p",
+						"html": "Usan is an island so far out that on most days you can’t see it from the shore, and its people have a simple view of the mainland, which is that it can’t climb.",
+						"ko": "우산은 웬만한 날에는 뭍에서 보이지도 않을 만큼 먼 섬이고, 그곳 사람들은 뭍에 대해 간단한 생각을 갖고 있다. 뭍은 벼랑을 못 오른다는 것이다."
 					},
 					{
 						"kind": "card",
@@ -190108,8 +190512,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>The White Tiger goes west for a winter. When he comes back, the chase begins…!</b>",
-						"ko": "<b>백호는 한 겨울 서쪽으로 간다. 그가 돌아오면, 추격이 시작된다…!</b>"
+						"html": "<b>The White Tiger goes west for a winter. When he comes back he’ll want to know why a king of Goguryeo is living in Silla. It starts with a young man on an island, mending a net…!</b>",
+						"ko": "<b>백호는 한 겨울 서쪽으로 간다. 돌아오면 그는 어째서 신라 땅에 고구려 왕이 살고 있는지 따져 물을 것이다. 그 이야기는 섬에서 그물을 깁던 젊은이 하나에게서 시작된다…!</b>"
 					}
 				],
 				"place": "danghang"
@@ -190336,9 +190740,9 @@
 				],
 				"blocks": [
 					{
-						"kind": "scene",
-						"label": "The Protectorate",
-						"ko": "안동도호부"
+						"kind": "p",
+						"html": "Every revival needs two things: a flag and a royal. Gum Mojam has the flag.",
+						"ko": "부흥엔 두 가지가 필요하다. 깃발과 왕족. 검모잠에게는 깃발이 있다."
 					},
 					{
 						"kind": "section",
@@ -190349,11 +190753,6 @@
 						"kind": "scene",
 						"label": "South of the Pae",
 						"ko": "패강 남쪽"
-					},
-					{
-						"kind": "p",
-						"html": "Every revival needs two things: a flag and a royal. Gum Mojam has the flag.",
-						"ko": "부흥엔 두 가지가 필요하다. 깃발과 왕족. 검모잠에게는 깃발이 있다."
 					},
 					{
 						"kind": "p",
@@ -190411,6 +190810,76 @@
 						]
 					},
 					{
+						"kind": "p",
+						"html": "Ansung goes on with the net for a while, because the knot he’s on is a hard one and he would like to finish something today.",
+						"ko": "안승은 한동안 그물을 계속 깁는다. 지금 잡은 매듭이 까다로운 놈이고, 오늘 뭐 하나는 끝내고 싶기 때문이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"장군을 따라 남으로 온 사람이 몇이오."
+						],
+						"en": [
+							"How many came south with you?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"여기까지 노 저어 올 만큼은 되오."
+						],
+						"en": [
+							"Enough to row here."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"그건 숫자가 아니오."
+						],
+						"en": [
+							"That wasn’t a number."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"아이들까지 이천이오. 데 서기들이 세고 다니는 동안은 날마다 늘 거요."
+						],
+						"en": [
+							"Two thousand, with the bairns. More every day the clerks go on counting."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"내가 싫다 하면, 배를 돌려 다른 사람을 찾으러 가갓디요."
+						],
+						"en": [
+							"And if I say no, you’ll row off and find another one."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"다른 사람은 없소. 찾아봤소."
+						],
+						"en": [
+							"There isn’t another one. I looked."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "It’s honest enough that Ansung puts the net down. He folds it first, though, and Mojam notices and doesn’t like it, because a man who folds his net means to come back to it.",
+						"ko": "그 말이 하도 정직해서 안승은 그물을 내려놓는다. 다만 내려놓기 전에 먼저 갠다. 검모잠은 그걸 보고 마음에 들지 않는다. 그물을 개어 두는 사내는 돌아올 생각이 있는 사내이기 때문이다."
+					},
+					{
 						"kind": "scene",
 						"label": "Hanseong",
 						"ko": "한성"
@@ -190419,6 +190888,51 @@
 						"kind": "p",
 						"html": "They crown him at Hanseong — the old name on a river bank the clerks still mispronounce. Four thousand households camp along the water by the next spring. Mojam drills. Ansung learns how to sit so men will look at him.",
 						"ko": "한성에서 관을 씌운다 — 서기들이 아직도 잘못 읽는 강가의 옛 이름. 이듬해 봄이면 사천 호가 물을 따라 진을 친다. 검모잠은 훈련한다. 안승은 사람들이 보게끔 앉는 법을 배운다."
+					},
+					{
+						"kind": "p",
+						"html": "It’s an odd sort of court. The throne is a saddle on a rice chest, and the king’s first order is about latrines, because four thousand households on one river bank will have a plague long before they have a country. The women at the water say he’s the first king they ever saw carry a bucket.",
+						"ko": "좀 별난 조정이다. 옥좌는 쌀궤 위에 얹은 안장이고, 임금의 첫 명은 뒷간에 관한 것이다. 강가 한 곳에 사천 호가 모이면 나라보다 돌림병이 먼저 생기기 때문이다. 물가의 아낙들은 물동이 지는 임금은 처음 본다고 한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"임금은 도랑을 안 파오."
+						],
+						"en": [
+							"A king doesn’t dig ditches."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"이 임금은 파오. 장군은 창을 세시오. 나는 내일 먹어야 할 사람들을 세갓소."
+						],
+						"en": [
+							"This one does. You count the spears, General, and I’ll count the folk who have to eat tomorrow."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"백성이 성을 되찾아 주진 않소."
+						],
+						"en": [
+							"Folk don’t win back a city."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "ansung",
+						"lines": [
+							"그렇디요. 그래도 장군이 되찾았을 때 몇은 남아 있었으면 하오."
+						],
+						"en": [
+							"No. But I’d like some of them left over when you’ve won it."
+						]
 					},
 					{
 						"kind": "p",
@@ -190520,8 +191034,30 @@
 					},
 					{
 						"kind": "p",
+						"html": "He means it, and that’s the trouble. Mojam is right that a king who walks away from his fathers’ graves isn’t much of a king, and he has just told four thousand households, out loud, that they can choose between the two of them. By morning they will have chosen, and a good half will stay to die on a river for a city that already fell once with better walls. Ansung sits up late with the net he brought from the island, which he hasn’t touched in two years, and works out how many that is.",
+						"ko": "진심이고, 그래서 탈이다. 조상의 무덤을 두고 떠나는 임금은 임금이랄 것도 없다는 검모잠의 말은 옳다. 그리고 그는 방금 사천 호 앞에서, 큰 소리로, 둘 가운데 하나를 고르라고 해 버렸다. 아침이면 다들 골라 놓았을 것이고, 넉넉잡아 절반은 강가에 남아서, 더 나은 성벽을 두고도 이미 한 번 떨어진 성을 위해 죽을 것이다. 안승은 섬에서 들고 온 그물을, 두 해 동안 손도 안 댄 그 그물을 무릎에 놓고 늦도록 앉아서 그게 몇 사람인지 셈한다."
+					},
+					{
+						"kind": "p",
 						"html": "That night Ansung has him killed in his tent. It is the first Goguryeo blood the revival spills, and it is spilled by Goguryeo.",
 						"ko": "그날 밤 안승은 그를 장막 안에서 죽인다. 부흥군이 흘린 첫 고구려 피이고, 그것을 흘린 것도 고구려다."
+					},
+					{
+						"kind": "p",
+						"html": "Mojam is awake when they come in. He looks at the men, and then past them at the tent flap, where nobody is standing.",
+						"ko": "그들이 들어설 때 검모잠은 깨어 있다. 그는 사내들을 보고, 그 너머 장막 자락을 본다. 거기엔 아무도 서 있지 않다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "mojam",
+						"lines": [
+							"제 발로는 못 왔구만.",
+							"…가서 전하라. 남쪽 길이 멀다고. 아이들은 가운데 세우라고."
+						],
+						"en": [
+							"Couldn’t come himself, eh.",
+							"…Tell him it’s a long walk south. Keep the bairns in the middle."
+						]
 					},
 					{
 						"kind": "p",
@@ -190581,8 +191117,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>The emperor hears there is a king of Goguryeo in Silla. His general reaches for a brush instead of a sword…!</b>",
-						"ko": "<b>황제가 신라 안에 고구려 왕이 있다는 말을 듣는다. 그의 장수는 칼 대신 붓을 집어 든다…!</b>"
+						"html": "<b>A king of Goguryeo, crowned by Silla, on ground Silla once swore never to take. That oath is still hanging on a temple wall, and the king has to walk past it…!</b>",
+						"ko": "<b>신라가 세운 고구려 왕이, 신라가 결코 갖지 않겠다고 맹세했던 땅 위에 앉았다. 그 맹세는 아직 종묘 벽에 걸려 있고, 왕은 그 앞을 지나다녀야 한다…!</b>"
 					},
 					{
 						"kind": "story",
@@ -190965,8 +191501,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>To find the first king of this land, we have to go back before there were kingdoms… to a bear in a cave…!</b>",
-						"ko": "<b>이 땅의 첫 임금을 찾으려면, 나라가 생기기도 전으로 거슬러 올라가야 한다. 동굴 속 곰 한 마리에게로…!</b>"
+						"html": "<b>The bear has waited a long time, and it can wait a little longer. The White Tiger is on his way back, and Silla’s army is about to win a battle, which is where the trouble starts…!</b>",
+						"ko": "<b>곰은 오래 기다렸으니 조금 더 기다려 줄 것이다. 백호가 돌아오는 중이고, 신라군은 곧 싸움 하나를 이긴다. 탈은 거기서부터 난다…!</b>"
 					}
 				],
 				"place": "pyongyang"
@@ -191121,6 +191657,62 @@
 						"kind": "p",
 						"html": "Every banner wants its own three thousand prisoners, so every banner rides off to find them. Nobody watches the Mohe horse leave the road.",
 						"ko": "깃발마다 포로 삼천을 제 몫으로 챙기고 싶어서, 깃발마다 따로 흩어져 찾아 나선다. 말갈 기병이 길을 벗어나는 것은 아무도 보지 않는다."
+					},
+					{
+						"kind": "p",
+						"html": "One old general does watch. He has been chasing people since before Wonsul’s father had a beard, and he sits his horse in the middle of the road like a man waiting for a ferry.",
+						"ko": "지켜보는 늙은 장군이 하나 있기는 하다. 원술의 아버지가 수염도 나기 전부터 남의 뒤를 쫓아 본 사람인데, 나룻배 기다리는 사람처럼 길 한가운데 말을 세우고 앉아 있다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Old general",
+						"chip": "#4f7fbf",
+						"lines": [
+							"비장! 니 누 집 아들— 아이다, 안다. 니 군사 여 세워라."
+						],
+						"en": [
+							"Lieutenant! Whose boy are you— no, I know whose. Hold your men here."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"장군, 저놈들 다 달아납니더!"
+						],
+						"en": [
+							"General, they’re getting away!"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Old general",
+						"chip": "#4f7fbf",
+						"lines": [
+							"달아나는 기 참 느리다. 안 그렇나.",
+							"이만 명이 짐수레 하나를 몬 따돌린다 카는 기 말이 되나."
+						],
+						"en": [
+							"They’re getting away very slowly. Have you noticed?",
+							"Twenty thousand men, and they can’t outrun a baggage cart."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"그라믄 더 빨리 잡겠네예!"
+						],
+						"en": [
+							"Then we’ll catch them all the sooner!"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "And he’s gone, with his borrowed horse and everyone young enough to keep up. The old general says something short about fathers and follows him. One man can’t hold a road by himself, and where the banners go the generals have to go too.",
+						"ko": "그러고는 가 버린다. 빌린 말도, 따라붙을 만큼 젊은 놈들도 다 같이. 늙은 장군은 아비들에 대해 짧게 한마디 하고는 뒤따른다. 혼자서 길을 지킬 수는 없고, 깃발이 가는 곳에는 장수도 가야 하니까."
 					},
 					{
 						"kind": "battle",
@@ -191289,6 +191881,85 @@
 							}
 						],
 						"note": "Seven named commanders died at Seokmun. Silla stopped attacking after it, and spent three years building walls instead."
+					},
+					{
+						"kind": "scene",
+						"label": "The River",
+						"ko": "강가"
+					},
+					{
+						"kind": "p",
+						"html": "They stop when the horse does, some time after dark, at a river Wonsul couldn’t name. Dannung still has the bridle. His hands have set around it, and it takes him a while to get them open.",
+						"ko": "말이 서는 데서 그들도 선다. 날이 저물고 한참 뒤, 원술로서는 이름도 모르는 어느 강가다. 담릉은 아직도 고삐를 쥐고 있다. 손이 그 모양대로 굳어서, 펴는 데 한참이 걸린다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"놔뒀어야지."
+						],
+						"en": [
+							"You should have let me."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"예, 비장님."
+						],
+						"en": [
+							"Yes, Lieutenant."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"맞다 카지 마라!",
+							"…다들 어데 갔노. 그 영감 장군은, 바로 우리 앞에 계셨는데—"
+						],
+						"en": [
+							"Don’t agree with me!",
+							"…Where is everyone? The old general was right in front of us, he was—"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Dannung washes his hands in the river and doesn’t say.",
+						"ko": "담릉은 강물에 손을 씻을 뿐 대답하지 않는다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"집에 간다. 파발이 엉뚱하게 아뢰기 전에 내 입으로 아버지께 말씀드릴 끼다.",
+							"아버지는 내를 우째야 할지 아실 끼다."
+						],
+						"en": [
+							"I’m going home. I’ll tell my father myself, before some courier tells him wrong.",
+							"He’ll know what to do with me."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"지는 그기 걱정입니더, 비장님."
+						],
+						"en": [
+							"That’s what worries me, Lieutenant."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "But he comes along. Somebody has to hold the horse.",
+						"ko": "그래도 따라나선다. 누군가는 말을 잡아 줘야 하니까."
 					},
 					{
 						"kind": "scene",
@@ -191594,6 +192265,101 @@
 					},
 					{
 						"kind": "scene",
+						"label": "The Gate",
+						"ko": "대문"
+					},
+					{
+						"kind": "p",
+						"html": "He has had the whole road to work out what to say, and what he has worked out is a report. The eighth month, the chase, the valley, seven generals. He has said it to the horse so many times that the horse could give it for him.",
+						"ko": "오는 길 내내 무슨 말을 할지 궁리했는데, 궁리 끝에 나온 것은 보고다. 팔월, 추격, 골짜기, 장수 일곱. 말한테 하도 여러 번 읊어서 이제는 말이 대신 아뢰어도 될 지경이다."
+					},
+					{
+						"kind": "p",
+						"html": "Dannung is still with him. Neither of them has mentioned the bridle since the river, and Dannung holds it now the ordinary way, in one hand, like any groom.",
+						"ko": "담릉은 아직 곁에 있다. 강가를 떠난 뒤로 둘 다 고삐 이야기는 꺼내지 않았고, 담릉은 이제 고삐를 여느 마부처럼 한 손으로 쥐고 있다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"두드리이소, 비장님.",
+							"비장님 댁 아입니꺼."
+						],
+						"en": [
+							"Knock, Lieutenant.",
+							"It’s your house."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"아버지 집이다."
+						],
+						"en": [
+							"It’s his house."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He knocks anyway. The little door in the gate opens about the width of an eye, and the eye belongs to the old steward, who put him on his first horse.",
+						"ko": "그래도 두드린다. 대문에 난 쪽문이 눈 하나만큼 열리는데, 그 눈은 어릴 적 그를 처음 말에 앉혀 준 늙은 청지기의 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"도련님! 아이고, 꼴이 이기 뭡니꺼— 가만 계시소, 빗장부터—"
+						],
+						"en": [
+							"Young master! Oh, heavens, look at the state of— wait there, I’ll get the bar—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"열지 마라. 아직. 먼저 아뢰라.",
+							"비장 원술이 석문에서 돌아와 대문에 섰으며, 보고 올릴 허락을 청한다고."
+						],
+						"en": [
+							"Don’t. Not yet. Tell him first.",
+							"Tell the Marshal that Lieutenant Wonsul is at the gate, back from Sukmun, and asks leave to report."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"…허락예? 도련님, 여가 도련님 댁인데—"
+						],
+						"en": [
+							"…Asks leave? Young master, this is your own—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"그대로 전해라. 한 자도 바꾸지 말고."
+						],
+						"en": [
+							"Say it like that. Those words."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The steward goes. Wonsul stands very straight for the benefit of an empty yard. He doesn’t look up at the lamp, because if he looks at it he’ll be twelve.",
+						"ko": "청지기가 들어간다. 원술은 빈 마당을 앞에 두고 꼿꼿이 선다. 대문 위 등불은 쳐다보지 않는다. 쳐다보면 열두 살이 될 것 같아서다."
+					},
+					{
+						"kind": "scene",
 						"label": "Father's House",
 						"ko": "아버지의 집"
 					},
@@ -191612,6 +192378,55 @@
 						"lines": [
 							"나리. 작은 도련님이십니더. 다치신 거 같심더. 말이—"
 						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"누가 같이 왔나."
+						],
+						"en": [
+							"Who is with him?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"한 사람입니더, 나리. 말을 잡고 있심더."
+						],
+						"en": [
+							"One man, my lord. Holding the horse."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"깃발은. 다른 비장들은."
+						],
+						"en": [
+							"And the banners? The other lieutenants?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"…그 한 사람뿐입니더."
+						],
+						"en": [
+							"…Just the one man."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Yushin has come home from sixty years of battles, and never once a day ahead of the army. He doesn’t need to hear the rest.",
+						"ko": "유신은 예순 해 동안 싸움터에서 집으로 돌아왔지만, 군대보다 하루 먼저 온 적은 한 번도 없다. 나머지는 들을 필요가 없다."
 					},
 					{
 						"kind": "dialogue",
@@ -191639,6 +192454,133 @@
 							"Another man’s son may retreat. / Mine may not."
 						],
 						"person": "yushin"
+					},
+					{
+						"kind": "p",
+						"html": "The steward comes back to the little door and can’t get it out. He doesn’t have to. Wonsul has watched that face carry bad news to his father’s officers all his life. He just never expected to see it from this side of the gate.",
+						"ko": "청지기가 쪽문으로 돌아오기는 했는데 말이 입 밖으로 나오지 않는다. 나올 필요도 없다. 원술은 저 얼굴이 아버지의 부하들에게 나쁜 소식을 전하는 것을 평생 보아 왔다. 대문 이쪽에서 그 얼굴을 보게 될 줄 몰랐을 뿐이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"뭐라 하시더노."
+						],
+						"en": [
+							"What did he say?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"도련님… 오늘 밤만 넘기시소. 날 밝으믄 지가 다시 한번—"
+						],
+						"en": [
+							"Young master… give it the night. In the morning I’ll try him again—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"뭐라 하시더노."
+						],
+						"en": [
+							"What did he say."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Steward",
+						"chip": "#8d8d95",
+						"lines": [
+							"…대문에 온 아들은 없다 카십니더."
+						],
+						"en": [
+							"…That he has no son at the gate."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So much for the report. He tries the other thing, the one he hasn’t used since he was small, and he has to raise his voice to get it over the wall.",
+						"ko": "보고는 그걸로 끝이다. 그래서 그는 다른 것을 꺼낸다. 어릴 적 이후로 써 본 적 없는 말인데, 담을 넘기려니 목청을 돋워야 한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"아버지!",
+							"아버지, 접니더. 돌아갈라 캤심더. 말머리를 돌렸는데 담릉이 두 손으로 고삐를 잡고— 담릉한테 물어보이소!",
+							"저는 거기서 죽을라 캤심더! 가르치신 대로 했다 아입니꺼!"
+						],
+						"en": [
+							"Father!",
+							"Father, it’s me. I was going back in. I had the horse turned, and Dannung had the bridle in both hands, ask him—",
+							"I wanted to die there! I did what you taught us!"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Nothing comes back over the wall. A dog barks somewhere. Dannung looks at his boots.",
+						"ko": "담 너머에서는 아무것도 돌아오지 않는다. 어디선가 개가 짖는다. 담릉은 제 신발만 내려다본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"화랑은 물러서지 않는다.",
+							"압니더. 다섯 개 다 압니더. 거꾸로도 욉니더."
+						],
+						"en": [
+							"A Hwarang does not retreat.",
+							"I know it. I know all five. I can say them backwards."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"비장님. 고마 가입시더."
+						],
+						"en": [
+							"Lieutenant. Come away."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"니가 그랬제. 도랑에서 죽으믄 아무것도 몬 산다고.",
+							"그라믄 이거는 뭘 사노."
+						],
+						"en": [
+							"You said a ditch buys nothing.",
+							"What does this buy?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"…모르겠심더. 지는 도랑밖에 몰랐심더."
+						],
+						"en": [
+							"…I don’t know. I only knew about the ditch."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The lamp burns all night. He sits under it against the gatepost until the sky goes grey, and nobody in the house sleeps either, and nobody comes down. In the morning his father’s horse is led out by the side gate, saddled for the palace.",
+						"ko": "등불은 밤새 탄다. 그는 하늘이 뿌옇게 밝을 때까지 그 아래 문설주에 기대앉아 있고, 집 안에서도 아무도 자지 않고, 아무도 내려오지 않는다. 아침에 옆문으로 아버지의 말이 끌려 나온다. 궁에 갈 안장을 얹고서."
 					},
 					{
 						"kind": "scene",
@@ -191762,6 +192704,24 @@
 							"…Not a good one."
 						],
 						"person": "wonsul"
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Farmer",
+						"chip": "#9cb380",
+						"lines": [
+							"좋은 군인이 이 산골까지 올 일이 있나.",
+							"밥부터 묵고. 그라고 저 고랑 다시 해라. 이번엔 좀 파래이, 니는 지금 땅을 간지럽히고 있다."
+						],
+						"en": [
+							"Good ones don’t end up on this hill.",
+							"Eat first. Then do that row again, and dig it this time. You’re only tickling it."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So he eats, and he does the row again. He learns the hoe the way he learned the sword, by being told he’s holding it wrong, and after a while the farmer stops telling him. Nobody up here asks his name. He would give it if they did, and he is a little afraid of how it would sound.",
+						"ko": "그래서 그는 밥을 먹고, 그 고랑을 다시 판다. 칼을 배울 때처럼 괭이도 잘못 쥐었다는 소리를 들어 가며 배우는데, 얼마 지나자 농부도 더는 말하지 않는다. 여기서는 아무도 그의 이름을 묻지 않는다. 물으면 대답할 텐데, 그 이름이 제 입에서 어떻게 들릴지가 조금 무섭다."
 					},
 					{
 						"kind": "p",
@@ -198815,6 +199775,92 @@
 					},
 					{
 						"kind": "p",
+						"html": "The commander looks at him a moment longer than the name needs, and gives him the stretch under the walls. One other man steps out of the line to go with him, an aide with old rope scars across both palms. Nobody asked him to.",
+						"ko": "장수는 그 이름에 필요한 것보다 조금 더 오래 그를 보다가, 성벽 아래 자리를 내준다. 대열에서 한 사람이 더 걸어 나와 그를 따른다. 두 손바닥에 묵은 밧줄 자국이 가로로 난 보좌인데, 부른 사람은 없다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"내는 니 안 불렀다."
+						],
+						"en": [
+							"I didn’t send for you."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"예, 비장님. 불러 주실 때까지 삼 년을 기다렸심더."
+						],
+						"en": [
+							"No, Lieutenant. I’ve waited three years for you to."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "They go in on their bellies after the moon sets. The Mohe tie their horses the way the steppe does, a long rope pegged at both ends with every halter knotted to it, so one cut frees thirty. Wonsul cuts. A horse steps on his hand. He cuts the next one.",
+						"ko": "달이 지고 나서 둘은 배를 깔고 기어 들어간다. 말갈은 초원에서 하던 대로 말을 맨다. 긴 밧줄 양 끝에 말뚝을 박고 굴레를 줄줄이 거기 묶어 두니, 한 번 끊으면 서른 필이 풀린다. 원술이 끊는다. 말 한 마리가 그의 손을 밟는다. 그는 다음 줄을 끊는다."
+					},
+					{
+						"kind": "p",
+						"html": "Somewhere around the ninth rope the wall wakes up. A torch comes over, and then arrows, the lazy kind first, from men shooting at a noise.",
+						"ko": "아홉째 줄쯤에서 성벽이 깬다. 횃불 하나가 넘어오고, 이어서 화살이 온다. 처음에는 소리 난 쪽에 대고 쏘는 느긋한 화살이다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"비장님—"
+						],
+						"en": [
+							"Lieutenant—"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"여가 도랑이가?"
+						],
+						"en": [
+							"Is this a ditch?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Dannung looks at the ropes still pegged, and the grey shapes shifting behind them, and the whole plain breathing.",
+						"ko": "담릉은 아직 말뚝에 매인 밧줄들을, 그 뒤에서 꿈틀대는 잿빛 덩어리들을, 숨 쉬는 들판 전체를 본다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Dannung",
+						"chip": "#8d8d95",
+						"lines": [
+							"…아입니더, 비장님. 여는 뭘 좀 삽니더."
+						],
+						"en": [
+							"…No, Lieutenant. This one buys something."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"그라믄 내 고삐에서 손 떼고, 끊어라."
+						],
+						"en": [
+							"Then keep your hands off my bridle, and cut."
+						]
+					},
+					{
+						"kind": "p",
 						"html": "Before dawn the herd moves all at once, and not toward the fortress.",
 						"ko": "동트기 전, 말 떼가 한꺼번에 움직인다. 성 쪽이 아니다.",
 						"art": "Wordless. Knives at the picket ropes in the dark; then the whole herd streaming across the flats toward the Silla lines."
@@ -198885,6 +199931,33 @@
 							"아버지라면 제가 한나절을 빚졌다 하셨을 겁니다, 전하. 아직 다 못 갚았습니다."
 						],
 						"person": "wonsul"
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"말 삼만 필인데, 아직 빚이 남았소?"
+						],
+						"en": [
+							"Thirty thousand horses, and you still owe?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "wonsul",
+						"chip": "#5b7fc4",
+						"lines": [
+							"셈은 아버지께서 하셨습니다, 전하. 제가 한 것이 아니라."
+						],
+						"en": [
+							"He kept the count, Majesty. I didn’t."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Munmu is stubborn, so he offers the rank twice more, and his nephew is stubborn too, so it is refused twice more. Wonsul goes back up to the hill farms. The record says he never took an office for the rest of his life. It doesn’t say whether the hoe got any better.",
+						"ko": "문무는 고집이 세서 벼슬을 두 번 더 내밀고, 조카도 고집이 세서 두 번 더 사양한다. 원술은 산골 밭으로 돌아간다. 기록은 그가 평생 벼슬에 나아가지 않았다고 적는다. 괭이질이 좀 나아졌는지는 적지 않는다."
 					},
 					{
 						"kind": "scene",
@@ -199258,6 +200331,11 @@
 						"kind": "p",
 						"html": "The Silla ships belong to <b>Siduk</b>, the captain who has never won anything. He takes them out on the ebb and loses.",
 						"ko": "신라의 배는 한 번도 이겨 본 적 없는 선장 <b>시득</b>이 맡고 있다. 그는 썰물에 배를 몰고 나가, 진다."
+					},
+					{
+						"kind": "p",
+						"html": "It isn’t close. The tower-ships just sit there, as high as a temple gate, and drop stones and fire from the top, and his boats can’t get near enough to throw anything back. He brings home fewer than he took out. On the way in, though, he watches one of the big hulls start to follow him over the bar, think better of it, and back water with every oar it has.",
+						"ko": "아슬아슬하지도 않다. 누선들은 절 문루만 한 높이로 그냥 떠 있으면서 꼭대기에서 돌과 불을 떨구고, 그의 배들은 뭘 되던져 볼 만큼 다가가지도 못한다. 데리고 나간 것보다 적게 데리고 돌아온다. 그런데 들어오는 길에 그는 큰 배 한 척이 모래톱 너머로 자기를 쫓아오려다가, 생각을 고쳐먹고 노라는 노는 다 저어 물러나는 것을 본다."
 					},
 					{
 						"kind": "dialogue",

@@ -32,6 +32,7 @@ export const SITE_LINKS = [
 	{ href: '/tree', label: 'Family tree', ko: '가계도', icon: 'account_tree', tab: false, group: 'explore' },
 	{ href: '/wiki', label: 'Wiki', ko: '위키', icon: 'menu_book', tab: true, group: 'explore' },
 	{ href: '/images', label: 'Images', ko: '그림', icon: 'photo_library', tab: true, group: 'media' },
+	{ href: '/concept', label: 'Concept', ko: '콘셉트 아트', icon: 'brush', tab: false, group: 'media' },
 	{ href: '/comic', label: 'Comic', ko: '만화', icon: 'view_quilt', tab: false, group: 'read' },
 	{ href: '/quotes', label: 'Quotes', ko: '명언', icon: 'format_quote', tab: false, group: 'read' },
 	{ href: '/momal', label: 'Momal', ko: '모말', icon: 'forum', tab: false, group: 'explore' },
