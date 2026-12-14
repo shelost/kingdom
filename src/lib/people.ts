@@ -407,6 +407,10 @@ export interface Person {
 	avatar?: string; // profile picture, e.g. "/ch_chunchu.png"
 	/** Organization seal (`/crest_*.png`). Drawn on the org thumbnail and on its members. */
 	crest?: string;
+	/** A clan crest: what it follows, and what is real and what invented (shown in the wiki infobox). */
+	crestNote?: string;
+	/** Korean of `crestNote`. */
+	crestNoteKo?: string;
 	/**
 	 * Iconic profile poster (not the `ch_*.png` bust). Wiki gallery pins this
 	 * still first — e.g. `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yushin_sword_vertical.png?v=1794204532445`, `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_gesomun.jpg?v=1794202203423`.
@@ -15598,6 +15602,9 @@ export const GROUPS: Person[] = [
 export const CLANS: Person[] = [
 	{
 		id: 'clan-yeon', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yeon.jpg?v=1794205157026',
+		crest: '/crests/clans/yeon.png',
+		crestNote: 'A crow in the ring of a ring-pommel sword (환두대도), for the salt, the iron and the crow-stamped blades of the Yeon. Salt white and ink. The crest is the chronicle’s invention. Modern Yeon crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '환두대도 고리 안의 까마귀. 소금과 쇠, 까마귀를 새긴 칼의 연씨다. 소금빛과 먹빛. 문장은 연대기가 지어낸 것이다. 오늘날 연씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Yeon',
 		korean: '연씨',
 		hanja: '淵氏',
@@ -15610,6 +15617,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-gyeongju-kim', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_gyeongju_kim.jpg?v=1794205154705',
+		crest: '/crests/clans/gyeongju-kim.png',
+		crestNote: 'The Silla gold crown: tree-shaped uprights and antlers, as on the crowns of Hwangnam-daechong and Cheonmachong. Crimson and gold, after the king’s red. The crest is the chronicle’s invention. Modern Gyeongju Kim crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '신라 금관. 출(出)자 모양 가지와 사슴뿔을 본떴다(황남대총, 천마총). 붉은 바탕에 금은 임금의 붉은 옷에서. 문장은 연대기가 지어낸 것이다. 오늘날 경주 김씨의 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Kim',
 		korean: '경주 김씨',
 		hanja: '徐羅伐 金氏',
@@ -15637,6 +15647,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-lee', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_lee.jpg?v=1794205156192',
+		crest: '/crests/clans/surabol-lee.png',
+		crestNote: 'Mount Yang above the Alcheon stream: Alchun Yangsan-chon. Ivory, Silla’s court white, with indigo. The crest is the chronicle’s invention. Modern Lee crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '알천 위의 양산. 알천 양산촌이다. 상아빛은 신라 조정의 흰색, 남색과 함께. 문장은 연대기가 지어낸 것이다. 오늘날 이씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Lee',
 		korean: '경주 이씨',
 		hanja: '徐羅伐 李氏',
@@ -15649,6 +15662,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-choi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_choi.jpg?v=1794205156003',
+		crest: '/crests/clans/surabol-choi.png',
+		crestNote: 'A tiger’s face, after the tiger guardians of the Silla zodiac and the tiger that won Alchun his Council mat: Dolsan Goheo-chon. The crest is the chronicle’s invention. Modern Choi crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '호랑이 얼굴. 신라 십이지 수호상의 호랑이와, 알천이 화백 자리를 얻게 한 호랑이를 따랐다. 돌산 고허촌이다. 문장은 연대기가 지어낸 것이다. 오늘날 최씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Choi',
 		korean: '경주 최씨',
 		hanja: '徐羅伐 崔氏',
@@ -15661,6 +15677,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-jeong', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_jeong.jpg?v=1794205156171',
+		crest: '/crests/clans/surabol-jeong.png',
+		crestNote: 'A bundle of wooden slips (목간), after the writing slips found at Anapji and Hamanseong: Bonpi-bu keeps the registers. The crest is the chronicle’s invention. Modern Jeong crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '묶은 목간. 안압지와 함안 성산산성에서 나온 글씨 나무쪽을 따랐다. 본피부는 호적을 맡는다. 문장은 연대기가 지어낸 것이다. 오늘날 정씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Jung',
 		korean: '경주 정씨',
 		hanja: '徐羅伐 鄭氏',
@@ -15673,6 +15692,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-son', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_son.jpg?v=1794205156652',
+		crest: '/crests/clans/surabol-son.png',
+		crestNote: 'A great tree: Musan Daesu-chon, the Great Tree village. The crest is the chronicle’s invention. Modern Son crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '큰 나무. 무산 대수촌, 곧 큰 나무 마을이다. 문장은 연대기가 지어낸 것이다. 오늘날 손씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Son',
 		korean: '경주 손씨',
 		hanja: '徐羅伐 孫氏',
@@ -15685,6 +15707,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-bae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_bae.jpg?v=1794205155953',
+		crest: '/crests/clans/surabol-bae.png',
+		crestNote: 'A gold mountain and the wall of its hill fort: Gumsan Gari-chon. The crest is the chronicle’s invention. Modern Bae crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '금빛 산과 산성의 담. 금산 가리촌이다. 문장은 연대기가 지어낸 것이다. 오늘날 배씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Bae',
 		korean: '경주 배씨',
 		hanja: '徐羅伐 裴氏',
@@ -15697,6 +15722,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-seol', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_seol.jpg?v=1794205156480',
+		crest: '/crests/clans/surabol-seol.png',
+		crestNote: 'A long-necked Silla jar and the one smoke of the house’s six hearths: Myeonghwalsan Goya-chon. The crest is the chronicle’s invention. Modern Seol crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '긴 목 항아리와 여섯 아궁이가 나누는 연기 한 줄기. 명활산 고야촌이다. 문장은 연대기가 지어낸 것이다. 오늘날 설씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Surabol Sul',
 		korean: '경주 설씨',
 		hanja: '徐羅伐 薛氏',
@@ -15709,6 +15737,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-geumgwan-kim', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_geumgwan_kim.jpg?v=1794205153544',
+		crest: '/crests/clans/geumgwan-kim.png',
+		crestNote: 'Twin fish over an iron ingot (덩이쇠). Ingots are found by the hundred in Gaya tombs. The twin fish is the old sign of Gimhae, but nobody can date it to Suro’s time. Iron grey and silver. The crest is the chronicle’s invention. Modern Gimhae Kim crests are recent; this one is drawn from the Gaya age.',
+		crestNoteKo: '덩이쇠 위의 쌍어. 덩이쇠는 가야 무덤에서 수없이 나온다. 쌍어는 김해의 오랜 표지지만 수로왕 때까지 거슬러 오른다고 말할 수는 없다. 쇳빛과 은빛. 문장은 연대기가 지어낸 것이다. 오늘날 김해 김씨 문장은 근래 것이고, 이것은 가야 때에서 길어 왔다.',
 		name: 'Gaya Kim',
 		korean: '김해 김씨 · 금관 김씨',
 		hanja: '加耶 金氏',
@@ -15729,6 +15760,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-buyeo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_buyeo.jpg?v=1794205153572',
+		crest: '/crests/clans/buyeo.png',
+		crestNote: 'The Seven-Branched Sword, Baekje’s gift to Wa (Isonokami Shrine). Black and gold, after the king’s gauze cap with gold flowers. The crest is the chronicle’s invention.',
+		crestNoteKo: '칠지도. 백제가 왜에 보낸 칼이다(이소노카미 신궁). 검정과 금은 금꽃 얹은 왕의 사모에서. 문장은 연대기가 지어낸 것이다.',
 		name: 'Buyeo',
 		korean: '부여',
 		hanja: '扶餘',
@@ -15741,7 +15775,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-satek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_satek.jpg?v=1794205155076',
-		crest: '/crests/baekje-clans/satek-crest.png',
+		crest: '/crests/clans/satek.png',
+		crestNote: 'A censer phoenix, after the phoenix on the Gilt-bronze Incense Burner of Neungsan-ri. Purple for the first rank. The crest is the chronicle’s invention; the burner is real.',
+		crestNoteKo: '대향로의 봉황. 능산리 금동대향로 꼭대기의 봉황을 본떴다. 자줏빛은 첫째 품계. 문장은 연대기가 지어낸 것이고, 향로는 실제 유물이다.',
 		name: 'Satek',
 		korean: '사택',
 		hanja: '沙宅',
@@ -15754,7 +15790,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-yunbi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yunbi.jpg?v=1794205157115',
-		crest: '/crests/baekje-clans/yunbi-crest.png',
+		crest: '/crests/clans/yunbi.png',
+		crestNote: 'A swallow: 燕 is the swallow. Sea green, for a harbour house. The crest is the chronicle’s invention.',
+		crestNoteKo: '제비. 燕은 제비다. 포구의 가문이라 바다빛 초록. 문장은 연대기가 지어낸 것이다.',
 		name: 'Yunbi',
 		korean: '연비',
 		hanja: '燕比',
@@ -15767,7 +15805,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-jinmo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_jinmo.jpg?v=1794205155086',
-		crest: '/crests/baekje-clans/jinmo-crest.png',
+		crest: '/crests/clans/jinmo.png',
+		crestNote: 'The end-tile lotus of Sabi, after the roof tiles of the palace and Busosan. Scarlet for the second rank. The crest is the chronicle’s invention; the tiles are real.',
+		crestNoteKo: '사비 막새의 연꽃. 궁과 부소산 기와를 본떴다. 붉은빛은 둘째 품계. 문장은 연대기가 지어낸 것이고, 기와는 실제 유물이다.',
 		name: 'Jinmo',
 		korean: '진모',
 		hanja: '眞牟',
@@ -15780,7 +15820,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-mokli', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_mokli.jpg?v=1794205155192',
-		crest: '/crests/baekje-clans/mokli-crest.png',
+		crest: '/crests/clans/mokli.png',
+		crestNote: 'The silver cap flower (은화관식), which Baekje officials of the sixth rank and up wore (Samguk Sagi). It is also a budding tree, 木. The crest is the chronicle’s invention.',
+		crestNoteKo: '은화관식. 사비의 6품 이상 관리가 관에 꽂았다(삼국사기). 싹트는 나무, 곧 木이기도 하다. 문장은 연대기가 지어낸 것이다.',
 		name: 'Mokli',
 		korean: '목리',
 		hanja: '木刕',
@@ -15793,7 +15835,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-hae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_hae.jpg?v=1794205154988',
-		crest: '/crests/baekje-clans/hae-crest.png',
+		crest: '/crests/clans/hae.png',
+		crestNote: 'A sun ringed with flames, for 解 read as the native 해, sun (a reading, not settled). Deep blue. The crest is the chronicle’s invention.',
+		crestNoteKo: '불꽃에 둘러싸인 해. 解를 토박이말 해로 읽은 것이다(정설은 아니다). 짙은 남빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Hae',
 		korean: '해',
 		hanja: '解',
@@ -15806,7 +15850,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-baek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_baek.jpg?v=1794205153460',
-		crest: '/crests/baekje-clans/baek-crest.png',
+		crest: '/crests/clans/baek.png',
+		crestNote: 'The coin pattern, after the wuzhu bricks of Songsan-ri and the coins on King Muryeong’s land deed. Yellow, the colour of the lesser ranks. The crest is the chronicle’s invention.',
+		crestNoteKo: '오수전 무늬. 송산리 벽돌과 무령왕 매지권의 동전을 본떴다. 노랑은 낮은 품계의 빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Bek',
 		korean: '백',
 		hanja: '苩',
@@ -15819,7 +15865,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-guk', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_guk.jpg?v=1794205153449',
-		crest: '/crests/baekje-clans/guk-crest.png',
+		crest: '/crests/clans/guk.png',
+		crestNote: 'The chimi, the roof ornament of halls of state, after the pieces from Busosan; 國 is the state. Cinnabar on yellow. The crest is the chronicle’s invention.',
+		crestNoteKo: '치미. 부소산에서 나온 관청 지붕 장식을 본떴다. 國은 나라다. 노랑 바탕에 주홍. 문장은 연대기가 지어낸 것이다.',
 		name: 'Guk',
 		korean: '국',
 		hanja: '國',
@@ -15832,7 +15880,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-ahn', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_ahn.jpg?v=1794205153561',
-		crest: '/crests/baekje-clans/ahn-crest.png',
+		crest: '/crests/clans/ahn.png',
+		crestNote: 'A guardian-face tile, facing the viewer, to keep a hall from harm. Indigo on yellow. Ahn itself is the chronicle’s invention, and so is the crest.',
+		crestNoteKo: '정면을 보는 귀면와. 집을 지키는 얼굴이다. 노랑 바탕에 쪽빛. 안씨도 문장도 연대기가 지어낸 것이다.',
 		name: 'Ahn',
 		korean: '안',
 		hanja: '安',
@@ -15845,6 +15895,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-gwishil', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_gwishil.jpg?v=1794205154986',
+		crest: '/crests/clans/gwishil.png',
+		crestNote: 'A hill-fort wall with a beacon fire (봉수), for the house that raised the Restoration Army. Earth brown. The crest is the chronicle’s invention. Gwishil has no surviving Korean lineage.',
+		crestNoteKo: '산성 담과 봉수의 불꽃. 부흥군을 일으킨 집안이라서다. 흙빛. 문장은 연대기가 지어낸 것이다. 귀실씨는 한국에 이어진 본관이 없다.',
 		name: 'Gwishil',
 		korean: '귀실',
 		hanja: '鬼室',
@@ -15857,6 +15910,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-go', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_go.jpg?v=1794205153605',
+		crest: '/crests/clans/go.png',
+		crestNote: 'The sun and its three-legged crow (삼족오), as on the tomb murals of Goguryeo. Blue and silver. The crest is the chronicle’s invention. Modern Go crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '해와 삼족오. 고구려 고분벽화에서 본떴다. 푸른 바탕에 은빛. 문장은 연대기가 지어낸 것이다. 오늘날 고씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Go',
 		korean: '횡성 고씨 · 橫城 高氏',
 		hanja: '高氏',

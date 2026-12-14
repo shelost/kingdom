@@ -436,12 +436,13 @@
 	let bondA = $derived(accents[0] ?? k.color);
 	let bondB = $derived(accents[1] ?? accents[0] ?? k.color);
 	let memberships = $derived(isOrg || isGroup || isClan || isBond || hasOwners ? [] : orgsOf(entry));
+	/** The seals of the organisations a person belongs to, then the crest of each blood house (a Satek, a Yeon). */
 	let crests = $derived(
 		entry.crest
 			? [{ id: entry.id, src: entry.crest, name: nameOf(entry) }]
-			: memberships.flatMap((org) =>
-					org.crest ? [{ id: org.id, src: org.crest, name: nameOf(org) }] : []
-				)
+			: [...memberships, ...(isOrg || isGroup || isBond || isPlace || hasOwners ? [] : clanEntriesOf(entry))]
+					.flatMap((org) => (org.crest ? [{ id: org.id, src: org.crest, name: nameOf(org) }] : []))
+					.slice(0, 3)
 	);
 	let groupMemberships = $derived(
 		isOrg || isGroup || isClan || isBond || hasOwners ? [] : groupsOf(entry)
@@ -1123,6 +1124,9 @@
 			{/if}
 			{#if entry.entity === 'nation' && k.icons}
 				<div><dt>Signs</dt><dd class="icons">{k.icons}</dd></div>
+			{/if}
+			{#if isClan && entry.crestNote}
+				<div><dt>{koMode ? '문장' : 'Crest'}</dt><dd>{koMode && entry.crestNoteKo ? entry.crestNoteKo : entry.crestNote}</dd></div>
 			{/if}
 			{#if entry.blade || swordArt || (isSword && entry.tagline)}
 				<div class={{ 'prop-art': swordArt }}>

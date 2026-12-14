@@ -14823,6 +14823,96 @@
 						"ko": "그 언덕 가운데 여덟은 아직 사비에 있다. 대문 위 이름도 그대로다. 나머지 둘이 어떻게 됐는지는 아무도 모른다."
 					},
 					{
+						"kind": "term",
+						"hanja": "扶餘",
+						"reading": "부여",
+						"term": "Buyeo",
+						"html": "The royal house sits above them. Its sign is the seven-branched sword, the kind Baekje sends to friends it would like to keep. Black and gold, like the king’s cap.",
+						"ko": "왕실 부여씨는 그 위에 앉는다. 표지는 칠지도, 백제가 곁에 두고 싶은 벗에게 보내는 칼이다. 임금의 사모처럼 검정과 금.",
+						"image": "/crests/clans/buyeo.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "沙宅",
+						"reading": "사택",
+						"term": "Satek",
+						"html": "Purple, for the first rank, and the phoenix off the great incense burner. They hung it over their gate before anyone had asked what a gate was for.",
+						"ko": "첫째 품계의 자줏빛에, 대향로의 봉황. 문이 무엇에 쓰이는지 누가 묻기도 전에 문 위에 걸었다.",
+						"image": "/crests/clans/satek.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "燕比",
+						"reading": "연비",
+						"term": "Yunbi",
+						"html": "A swallow on sea green. 燕 is the swallow. Yunbi is quick between the berths and is usually gone before the argument starts.",
+						"ko": "바다빛 초록 위의 제비. 燕은 제비다. 연비는 부두 사이를 재빠르게 오가고, 말다툼이 시작되기 전에 대개 떠나 있다.",
+						"image": "/crests/clans/yunbi.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "眞牟",
+						"reading": "진모",
+						"term": "Jinmo",
+						"html": "A lotus off the end-tiles of the Sabi roofs, on scarlet. Jinmo will tell you the roofs came after the lotus.",
+						"ko": "붉은 바탕에 사비 지붕 막새의 연꽃. 진모는 지붕이 연꽃보다 나중이라고 말할 것이다.",
+						"image": "/crests/clans/jinmo.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "木刕",
+						"reading": "목리",
+						"term": "Mokli",
+						"html": "A silver cap-flower, the kind officials of the sixth rank and above pin to the cap. It is also a tree starting to bud, and 木 is the tree. Pine green and cream.",
+						"ko": "은화관식. 6품 이상 벼슬아치가 관에 꽂는 은꽃이다. 싹이 트는 나무이기도 하고, 木이 나무다. 솔빛 초록에 상아빛.",
+						"image": "/crests/clans/mokli.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "解",
+						"reading": "해",
+						"term": "Hae",
+						"html": "The sun with its flames, on deep blue. 解 can be read as 해, the sun, and Hae does not listen to the other readings.",
+						"ko": "남빛 바탕에 불꽃 두른 해. 解는 해라고 읽을 수 있고, 해씨는 다른 읽기를 들으려 하지 않는다.",
+						"image": "/crests/clans/hae.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "苩",
+						"reading": "백",
+						"term": "Bek",
+						"html": "A coin, in ink on yellow. Bek keeps Ungjin, where the old king lies with coins on his land deed, and nobody has seen Bek leave one on a table.",
+						"ko": "노랑 위의 먹빛 동전. 백은 웅진을 지킨다. 옛 임금이 땅 문서에 동전을 얹고 누운 곳이고, 백이 식탁에 동전을 두고 가는 걸 본 사람은 없다.",
+						"image": "/crests/clans/baek.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "國",
+						"reading": "국",
+						"term": "Guk",
+						"html": "The chimi that crowns the ridge of every hall of state, in cinnabar on yellow. 國 is the state. Guk has never hidden that it likes the roof.",
+						"ko": "관청 용마루 끝에 올라앉은 치미, 노랑 바탕에 주홍. 國은 나라다. 국씨는 지붕을 좋아한다는 걸 숨긴 적이 없다.",
+						"image": "/crests/clans/guk.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "安",
+						"reading": "안",
+						"term": "Ahn",
+						"html": "A guardian face off a roof tile, looking straight at you, indigo on yellow. Ahn keeps the road to the Charcoal Pass and does not blink.",
+						"ko": "기와의 귀면, 정면으로 쏘아보는 얼굴, 노랑 바탕에 쪽빛. 안씨는 숯고개로 가는 길을 지키고, 눈을 깜박이지 않는다.",
+						"image": "/crests/clans/ahn.png",
+						"tab": "clan"
+					},
+					{
 						"kind": "dialogue",
 						"speaker": "🗣",
 						"chip": "#8a8a94",
@@ -88491,6 +88581,16 @@
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/intro/yeontabal--jolbon.jpg?v=1794205301103"
 					},
 					{
+						"kind": "term",
+						"hanja": "淵",
+						"reading": "연",
+						"term": "Yeon",
+						"html": "A crow inside the ring of a sword pommel. Salt, iron, and a crow stamped on every blade that goes out. Tabal sells all three and lends nothing.",
+						"ko": "칼자루 고리 안의 까마귀. 소금, 쇠, 그리고 나가는 칼마다 찍힌 까마귀. 타발은 셋 다 팔고, 빌려주는 건 없다.",
+						"image": "/crests/clans/yeon.png",
+						"tab": "clan"
+					},
+					{
 						"kind": "p",
 						"html": "Inside, the hall is torches and a man who has not offered a mat. They put Jumong on his knees, packed earth in the weave of his red silk. He tries a grin. It does not survive the torches.",
 						"ko": "안으로 들어가면 대청은 횃불뿐이고, 자리를 내주지 않은 남자가 있다. 그들이 주몽을 무릎 꿇린다. 붉은 비단 결에 다진 흙이 밴다. 웃어 본다. 웃음은 횃불 앞에서 살아남지 못한다."
@@ -90660,6 +90760,16 @@
 							"this roof looks like a Buyeo branch office.",
 							"Go. High. A new start."
 						]
+					},
+					{
+						"kind": "term",
+						"hanja": "高",
+						"reading": "고",
+						"term": "Go",
+						"html": "Go means high. The crest is the sun and its three-legged crow, on blue, the bird the northern tomb painters will love best.",
+						"ko": "고는 높다는 뜻이다. 문장은 해와 삼족오, 푸른 바탕. 북쪽 무덤 화공들이 훗날 가장 아낄 새다.",
+						"image": "/crests/clans/go.png",
+						"tab": "clan"
 					},
 					{
 						"kind": "p",
@@ -96821,6 +96931,16 @@
 						"caption": "King Suro. Born from a golden egg, and in no hurry to marry anyone local.",
 						"ko": "수로왕. 황금알에서 났고, 동네 처녀와 혼인할 생각은 없다.",
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/intro/suro--suro.jpg?v=1794205297825"
+					},
+					{
+						"kind": "term",
+						"hanja": "金官",
+						"reading": "금관",
+						"term": "Geumgwan Kim",
+						"html": "Two fish over an iron ingot. The ingot is what Gaya sells. The fish are what the house says it has always had, and nobody can say how long that is.",
+						"ko": "덩이쇠 위의 물고기 두 마리. 덩이쇠는 가야가 파는 것이다. 물고기는 집안이 늘 가졌다고 하는 것이고, 그게 얼마나 오래인지는 아무도 모른다.",
+						"image": "/crests/clans/geumgwan-kim.png",
+						"tab": "clan"
 					},
 					{
 						"kind": "quote",
@@ -177135,6 +177255,16 @@
 						"ko": "그리고 목간을 쓴 <b>귀실복신</b>이 모두의 앞으로 나와 붉은 자루를 자갈에 꽂고, 연습한 그대로 팔 동작을 해 보인다."
 					},
 					{
+						"kind": "term",
+						"hanja": "鬼室",
+						"reading": "귀실",
+						"term": "Gwishil",
+						"html": "A hill-fort wall and a beacon fire. Gwishil is not one of the eight. It is the house that turned up with a plan after the eight had run out of them.",
+						"ko": "산성 담과 봉화. 귀실은 여덟 가문이 아니다. 여덟이 계책을 다 쓰고 나서야 계책을 들고 나타난 집안이다.",
+						"image": "/crests/clans/gwishil.png",
+						"tab": "clan"
+					},
+					{
 						"kind": "dialogue",
 						"chip": "#a8781f",
 						"person": "boksin",
@@ -185165,6 +185295,66 @@
 						"ko": "엄밀히 말하면 성은 나중에, 고마워한 어느 임금이 내려 준 것이다. 여섯 집안은 원래부터 있었다고 할 것이다."
 					},
 					{
+						"kind": "term",
+						"hanja": "李",
+						"reading": "이",
+						"term": "Lee",
+						"html": "Mount Yang above the Alcheon stream. Alpyung talks first, so the mountain is Lee’s.",
+						"ko": "알천 위의 양산. 알평이 먼저 말하니, 산은 이씨 것이다.",
+						"image": "/crests/clans/surabol-lee.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "崔",
+						"reading": "최",
+						"term": "Choi",
+						"html": "A tiger’s face, for Dolsan, the rock mountain. Sobuldori asks the question nobody wants asked, and the tiger sits behind him.",
+						"ko": "돌산의 호랑이 얼굴. 소벌도리는 아무도 묻고 싶지 않은 걸 묻고, 호랑이는 그의 뒤에 앉아 있다.",
+						"image": "/crests/clans/surabol-choi.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "鄭",
+						"reading": "정",
+						"term": "Jung",
+						"html": "Wooden slips tied in a bundle. Jibekho keeps the register, so he knows who brought the wine and who says they did.",
+						"ko": "묶어 놓은 나무쪽. 지백호가 장부를 쥐고 있어서, 누가 술을 가져왔고 누가 가져왔다고 하는지 안다.",
+						"image": "/crests/clans/surabol-jeong.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "孫",
+						"reading": "손",
+						"term": "Son",
+						"html": "A great tree, for Musan, the Great Tree village. Gurema says almost nothing, and the tree has been listened to longer.",
+						"ko": "무산 대수촌, 곧 큰 나무 마을의 나무. 구례마는 말이 거의 없고, 나무는 그보다 오래 귀 기울여 들어 왔다.",
+						"image": "/crests/clans/surabol-son.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "裵",
+						"reading": "배",
+						"term": "Bae",
+						"html": "A gold mountain behind a fort wall. Jita counts everything twice, once for the mountain and once for the wall.",
+						"ko": "성벽 뒤의 금빛 산. 지타는 뭐든 두 번 센다. 산을 한 번, 성벽을 한 번.",
+						"image": "/crests/clans/surabol-bae.png",
+						"tab": "clan"
+					},
+					{
+						"kind": "term",
+						"hanja": "薛",
+						"reading": "설",
+						"term": "Sul",
+						"html": "A long-necked jar and one thread of smoke. Six hearths, one smoke. Hojin came the farthest and will tell you so over the jar.",
+						"ko": "긴 목 항아리와 연기 한 줄기. 아궁이 여섯에 연기 하나. 호진은 제일 멀리서 왔고, 항아리를 앞에 두고 그 얘기를 할 것이다.",
+						"image": "/crests/clans/surabol-seol.png",
+						"tab": "clan"
+					},
+					{
 						"kind": "scene",
 						"label": "The Ridge of Mount Yang",
 						"ko": "양산 능선"
@@ -188213,6 +188403,16 @@
 						"kind": "p",
 						"html": "Because he came out of a golden box, he is given the surname <b>Kim</b>, gold. Because he is a child, he is called <b>Alji</b>. The wood where the rooster crowed is renamed Gyerim, Rooster Wood, and for a while the whole country goes by that name.",
 						"ko": "금빛 궤짝에서 나왔으니 성은 <b>김</b>, 금이다. 아이이니 이름은 <b>알지</b>다. 닭이 울던 숲은 계림, 닭의 숲으로 이름이 바뀌고, 한동안은 나라 전체가 그 이름으로 불린다."
+					},
+					{
+						"kind": "term",
+						"hanja": "金",
+						"reading": "김",
+						"term": "Kim",
+						"html": "Kim, gold. Crimson, and the gold crown with its tree-shaped uprights and antlers. Nobody in the house will wear one for about four hundred years.",
+						"ko": "김, 금. 붉은 바탕에, 출(出)자 가지와 사슴뿔을 단 금관. 집안에서 그걸 쓰는 사람이 나오기까지는 사백 년쯤 걸린다.",
+						"image": "/crests/clans/gyeongju-kim.png",
+						"tab": "clan"
 					},
 					{
 						"kind": "p",

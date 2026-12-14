@@ -15,7 +15,7 @@
 // any ground. Ids are prefixed per use so motifs can be dropped into one file many times.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 
 const STATIC = fileURLToPath(new URL('../static/', import.meta.url));
@@ -1178,6 +1178,9 @@ function chromePNG(svg, file, w, h, scale = 1) {
 
 const SIMPLE_DIR = MOTIF_DIR + 'simple/';
 const LOCAL = 'file://' + STATIC + 'fonts/stele/';
+export { f, rad, polar, blade, relief, circle, turn, turnAll, flipX, both, tint, ringGlyph, curl, samtaegeuk, png, chromePNG, styleTag, glyph, column, STATIC, INK, LOCAL, GOLD, SILVER, CREAM, HANJA_FACE, GLYPHS };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 fs.mkdirSync(SIMPLE_DIR, { recursive: true });
 fs.mkdirSync(CREST_DIR, { recursive: true });
 for (const key of Object.keys(MOTIFS)) {
@@ -1207,3 +1210,4 @@ fs.writeFileSync(CREST_DIR + 'sheet.svg', clanSheetSVG('/fonts/stele/'));
 const sheet = clanSheetSVG(LOCAL);
 chromePNG(sheet, CREST_DIR + 'sheet.png', 2640, Math.ceil(+sheet.match(/height="([\d.]+)"/)[1]));
 console.log(`wrote ${Object.keys(MOTIFS).length} tile motifs, ${Object.keys(SIMPLE).length} simplified motifs, and ${CLANS.length} crests, alternates, seals and banners, and the sheets`);
+}
