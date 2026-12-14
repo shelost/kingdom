@@ -461,7 +461,7 @@
 	 * downstream, Ungnyeo on Taebek, the sea kings off the two coasts, Sulmun wading off
 	 * Jeju, the Lady of the Right View on Mount Gaya, the three mountain goddesses each
 	 * on her own mountain, Talhae on Mt. Toham, and Haemosu flying
-	 * over Buyeo in his sun-chariot. The wider the frame, the fewer stay, so they do not
+	 * in his Five-Dragon Chariot (over Heulseunggol in Samhan, over Buyeo in the wider frames). The wider the frame, the fewer stay, so they do not
 	 * pile on one peninsula.
 	 */
 	const EARTH_GODS: Record<Exclude<CosmosScope, 'cosmos'>, string[]> = {
@@ -513,7 +513,13 @@
 			const [sx, sy] = summitAt(lon, lat);
 			return placed(sx, sy, 0);
 		};
-		put('haemosu', at(126.5, 43.6, 0, 0, h * 2.4), { fly: true });
+		/*
+		 * Haemosu in the Five-Dragon Chariot. In Samhan, Buyeo lies at the frame's top and a god flying over
+		 * it is cut off, chariot and all, so here he comes down where the record has the chariot come down:
+		 * Heulseunggol (Samguk Yusa, Northern Buyeo: 天帝降于訖升骨城 乘五龍車), read as Jolbon, today's Huanren.
+		 * In the wider frames he flies over Buyeo as before.
+		 */
+		put('haemosu', scope === 'samhan' ? at(125.35, 41.27, 0, 0, h * 1.7) : at(126.5, 43.6, 0, 0, h * 2.4), { fly: true });
 		/* the river's father up the Amnok toward its spring on Taebek; his three daughters bathing downstream */
 		put('habek', at(127.55, 41.62));
 		put('hwahye', at(125.4, 40.4, -h * 0.34, -h * 0.04));
