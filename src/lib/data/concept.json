@@ -1,1 +1,16 @@
-[]
+[
+	{
+		"id": "swordsman-silver-sword-01",
+		"title": "Swordsman with the silver sword",
+		"kind": "character",
+		"subject": "A topknot swordsman in a pale robe with a long blue-silver sword, turnaround on white",
+		"url": "https://cdn.midjourney.com/cdb1c18d-8ba2-4abe-a531-54f4f03dfcd0/0_0.png"
+	},
+	{
+		"id": "five-dragon-chariot-01",
+		"title": "Five-dragon golden chariot",
+		"kind": "scene",
+		"subject": "A flying golden chariot pulled by five coloured dragons",
+		"url": "https://cdn.midjourney.com/8350db1e-73a8-4162-af3b-f8fb83207d0f/0_2.png"
+	}
+]
