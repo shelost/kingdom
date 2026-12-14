@@ -68,30 +68,17 @@
 		{ to: 668, span: '648 – 668', en: 'Two kingdoms fall', ko: '두 나라가 무너지다', line: 'The armada crosses. Five thousand stand at Hwangsan. The ships burn on the White River.', lineKo: '바다 건너 군함이 온다. 황산벌에 오천이 선다. 백강에서 배들이 탄다.' },
 		{ to: 9999, span: '669 – 698', en: 'The last war, and a cave', ko: '마지막 싸움, 그리고 굴', line: 'Silla turns on the West at Maeso. In the north, something begins again.', lineKo: '신라가 매소에서 서쪽 나라와 맞선다. 북쪽에서는 무언가 다시 시작된다.' }
 	];
-	const stem = (a: ConceptArt) => a.id.replace(/-\d\d$/, '');
-	type Moment = { key: string; lead: ConceptArt; more: ConceptArt[] };
-	/** The journey: dated pictures by age, each scene once with its variants beside it; undated ones in a last room. */
+	/** Story order: one masonry wall per age, undated pictures in a last one. */
 	const journey = $derived.by(() => {
-		const rooms: { key: string; era: (typeof ERAS)[number] | null; moments: Moment[] }[] = [];
+		const rooms: { key: string; era: (typeof ERAS)[number] | null; items: ConceptArt[] }[] = [];
 		for (const a of shown) {
 			const era = a.year == null ? null : ERAS.find((e) => a.year! <= e.to)!;
-			let room = rooms.at(-1);
-			if (!room || room.era !== era) rooms.push((room = { key: era?.en ?? 'undated', era, moments: [] }));
-			const m = room.moments.find((x) => x.key === stem(a));
-			if (m) m.more.push(a);
-			else room.moments.push({ key: stem(a), lead: a, more: [] });
+			const room = rooms.at(-1);
+			if (room && room.era === era) room.items.push(a);
+			else rooms.push({ key: era?.en ?? 'undated', era, items: [a] });
 		}
 		return rooms;
 	});
-	const epOf = (a: ConceptArt) => (a.episode ? EPISODE.get(a.episode) : undefined);
-	const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-	/** A picture is painted in once, when it first comes into view. */
-	function paint(node: HTMLElement) {
-		if (reduce || typeof IntersectionObserver !== 'function') { node.classList.add('done'); return; }
-		const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { node.classList.add('done'); io.disconnect(); } }, { threshold: 0.35 });
-		io.observe(node);
-		return { destroy: () => io.disconnect() };
-	}
 
 	const countOf = (k: ConceptKind) => CONCEPT_ART.filter((a) => a.kind === k).length;
 
@@ -127,6 +114,28 @@
 			: 'Concept art made in Midjourney: studies of the characters and scenes.'}
 	/>
 </svelte:head>
+
+{#snippet wall(items: ConceptArt[])}
+	<ul class="grid">
+		{#each items as a (a.id)}
+			{@const src = conceptSrc(a)}
+			<li>
+				<button type="button" class="tile" onclick={() => show(a)}>
+					{#if src}
+						<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
+					{:else}
+						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
+					{/if}
+					<span class="cap">
+						<span class="title">{titleOf(a)}</span>
+						<span class="subject">{a.subject}</span>
+						{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
+					</span>
+				</button>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
 
 <main class="concept">
 	<SiteNavSpace />
@@ -171,53 +180,17 @@
 	{:else if !shown.length}
 		<p class="none">{ko ? '이 갈래에는 아직 그림이 없다.' : 'Nothing under this heading yet.'}</p>
 	{:else if order === 'time'}
-		<div class="journey">
-			{#each journey as room (room.key)}
-				<section class="room">
-					<header class="era">
-						{#if room.era}
-							<p class="span">{room.era.span}</p>
-							<h2>{ko ? room.era.ko : room.era.en}</h2>
-							<p class="line">{ko ? room.era.lineKo : room.era.line}</p>
-						{:else}
-							<h2>{ko ? '때를 모르는 그림' : 'Not yet placed'}</h2>
-						{/if}
-					</header>
-					{#each room.moments as m (m.key)}
-						{@const a = m.lead}
-						{@const src = conceptSrc(a)}
-						{@const ep = epOf(a)}
-						<article class="moment" class:tall={(a.ratio ?? 1) < 1}>
-							<p class="year">{a.year != null ? yearLabel(a.year) : ''}</p>
-							<div class="body">
-								<button type="button" class="canvas" use:paint onclick={() => show(a)} style:aspect-ratio={a.ratio} aria-label={titleOf(a)}>
-									{#if src}
-										<img class="under" {src} alt="" loading="lazy" decoding="async" />
-										<img class="colour" {src} alt={titleOf(a)} loading="lazy" decoding="async" />
-									{/if}
-								</button>
-								<h3>{titleOf(a)}</h3>
-								<p class="what">
-									{a.subject}{#if ep}. <a href={`${resolve(READ_PATH)}?${EP_QUERY}=${ep.slug}`}>{ko ? '읽기' : 'Read'}: {ko && ep.ko ? ep.ko : ep.title}</a>{/if}
-								</p>
-								{#if m.more.length}
-									<ul class="more">
-										{#each m.more as v (v.id)}
-											{@const vs = conceptSrc(v)}
-											<li>
-												<button type="button" onclick={() => show(v)} aria-label={titleOf(v)}>
-													{#if vs}<img src={vs} alt={titleOf(v)} loading="lazy" decoding="async" style:aspect-ratio={v.ratio} />{/if}
-												</button>
-											</li>
-										{/each}
-									</ul>
-								{/if}
-							</div>
-						</article>
-					{/each}
-				</section>
-			{/each}
-		</div>
+		{#each journey as room (room.key)}
+			<h2 class="ep age">
+				{#if room.era}
+					{ko ? room.era.ko : room.era.en}
+					<span class="ep-year">{room.era.span}</span>
+				{:else}
+					{ko ? '때를 모르는 그림' : 'Not yet placed'}
+				{/if}
+			</h2>
+			{@render wall(room.items)}
+		{/each}
 	{:else}
 		{#each groups as g (g.key)}
 			{#if order === 'episode'}
@@ -230,25 +203,7 @@
 					{/if}
 				</h2>
 			{/if}
-			<ul class="grid">
-				{#each g.items as a (a.id)}
-					{@const src = conceptSrc(a)}
-					<li>
-						<button type="button" class="tile" onclick={() => show(a)}>
-							{#if src}
-								<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
-							{:else}
-								<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
-							{/if}
-							<span class="cap">
-								<span class="title">{titleOf(a)}</span>
-								<span class="subject">{a.subject}</span>
-								{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
-							</span>
-						</button>
-					</li>
-				{/each}
-			</ul>
+			{@render wall(g.items)}
 		{/each}
 	{/if}
 </main>
@@ -283,7 +238,7 @@
 <style>
 	.concept {
 		min-height: 100dvh;
-		padding: 0 clamp(1rem, 3vw, 2.5rem) 6rem;
+		padding: 0 clamp(0.4rem, 0.8vw, 0.75rem) 4rem;
 	}
 
 	.head {
@@ -291,9 +246,9 @@
 	}
 
 	h1 {
-		margin: 3rem 0 0.6rem;
+		margin: 1.5rem 0 0.3rem;
 		font-family: var(--serif);
-		font-size: clamp(2rem, 4vw, 2.6rem);
+		font-size: 1.35rem;
 		font-weight: 500;
 		line-height: 1.05;
 		letter-spacing: var(--tracking-display);
@@ -303,7 +258,7 @@
 	.lede {
 		margin: 0;
 		font-family: var(--serif);
-		font-size: 1.05rem;
+		font-size: 0.86rem;
 		line-height: 1.55;
 		color: var(--fg-dim);
 	}
@@ -312,209 +267,23 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem;
-		margin-top: 1.5rem;
+		margin-top: 0.8rem;
 	}
 
 	.tabs button {
-		padding: 0.35rem 0.8rem;
+		padding: 0.22rem 0.6rem;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius-pill);
 		background: none;
 		color: var(--fg-dim);
 		font-family: var(--ui);
-		font-size: 0.8rem;
+		font-size: 0.7rem;
 		cursor: pointer;
 	}
 
 	.tabs button[aria-selected='true'] {
 		border-color: var(--fg-strong);
 		color: var(--fg-strong);
-	}
-
-	.journey {
-		--ink: color-mix(in srgb, var(--fg-strong) 22%, transparent);
-		max-width: 68rem;
-		margin: 3rem auto 0;
-	}
-
-	.era {
-		margin: 7rem 0 3.5rem;
-		padding-left: clamp(0rem, 9vw, 8.5rem);
-	}
-
-	.room:first-child .era {
-		margin-top: 1rem;
-	}
-
-	.era .span {
-		margin: 0;
-		font-family: var(--serif);
-		font-size: clamp(2.6rem, 7vw, 5.5rem);
-		font-weight: 500;
-		line-height: 1;
-		letter-spacing: -0.03em;
-		color: var(--ink);
-		font-variant-numeric: lining-nums;
-	}
-
-	.era h2 {
-		margin: 0.9rem 0 0;
-		font-family: var(--serif);
-		font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-		font-weight: 600;
-		color: var(--fg-strong);
-	}
-
-	.era .line {
-		margin: 0.5rem 0 0;
-		max-width: 38rem;
-		font-family: var(--serif);
-		font-size: 1.08rem;
-		line-height: 1.55;
-		color: var(--fg-dim);
-	}
-
-	.moment {
-		display: grid;
-		grid-template-columns: clamp(3.5rem, 9vw, 8.5rem) minmax(0, 1fr);
-		margin-bottom: 4.5rem;
-	}
-
-	.moment .year {
-		position: sticky;
-		top: 5.5rem;
-		align-self: start;
-		margin: 0;
-		padding-right: 1.1rem;
-		text-align: right;
-		font-family: var(--serif);
-		font-size: clamp(1rem, 1.7vw, 1.4rem);
-		color: var(--fg-dim);
-		font-variant-numeric: tabular-nums;
-		border-right: 1px solid var(--hairline);
-		height: 100%;
-	}
-
-	.moment .body {
-		padding-left: 1.4rem;
-		min-width: 0;
-	}
-
-	.moment.tall .body {
-		max-width: 34rem;
-	}
-
-	.canvas {
-		position: relative;
-		display: block;
-		width: 100%;
-		padding: 0;
-		border: 0;
-		border-radius: 3px;
-		overflow: hidden;
-		background: color-mix(in srgb, var(--fg) 6%, transparent);
-		cursor: zoom-in;
-	}
-
-	.canvas img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	/* the underdrawing: the same picture as a pale brown wash, there before the colour comes */
-	.canvas .under {
-		filter: grayscale(1) sepia(0.55) contrast(0.8) brightness(1.25);
-		opacity: 0.45;
-	}
-
-	@property --wet {
-		syntax: '<percentage>';
-		inherits: false;
-		initial-value: -30%;
-	}
-
-	.canvas .colour {
-		--wet: -30%;
-		mask-image: linear-gradient(102deg, #000 var(--wet), transparent calc(var(--wet) + 30%));
-		transition: --wet 2.4s cubic-bezier(0.3, 0.1, 0.2, 1);
-	}
-
-	.canvas:global(.done) .colour {
-		--wet: 100%;
-	}
-
-	.canvas:focus-visible {
-		outline: 2px solid var(--fg-strong);
-		outline-offset: 3px;
-	}
-
-	.moment h3 {
-		margin: 0.9rem 0 0;
-		font-family: var(--serif);
-		font-size: 1.3rem;
-		font-weight: 600;
-		color: var(--fg-strong);
-	}
-
-	.moment .what {
-		margin: 0.25rem 0 0;
-		max-width: 40rem;
-		font-family: var(--serif);
-		font-size: 1rem;
-		line-height: 1.5;
-		color: var(--fg-dim);
-	}
-
-	.moment .what a {
-		color: var(--fg);
-	}
-
-	.more {
-		display: flex;
-		gap: 0.6rem;
-		margin: 0.9rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.more button {
-		display: block;
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: zoom-in;
-	}
-
-	.more img {
-		display: block;
-		height: clamp(5rem, 11vw, 8.5rem);
-		width: auto;
-		border-radius: 2px;
-	}
-
-	@media (max-width: 640px) {
-		.moment {
-			grid-template-columns: 1fr;
-		}
-
-		.moment .year {
-			position: static;
-			height: auto;
-			border: 0;
-			text-align: left;
-			padding: 0 0 0.4rem;
-		}
-
-		.moment .body {
-			padding-left: 0;
-		}
-
-		.era {
-			padding-left: 0;
-		}
 	}
 
 	.tabs .gap {
@@ -530,9 +299,9 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.6rem;
-		margin: 2.25rem 0 -1rem;
+		margin: 1.6rem 0 -0.4rem;
 		font-family: var(--serif);
-		font-size: 1.25rem;
+		font-size: 0.95rem;
 		font-weight: 500;
 		color: var(--fg-strong);
 	}
@@ -549,7 +318,7 @@
 	.ep-year,
 	.when {
 		font-family: var(--ui);
-		font-size: 0.76rem;
+		font-size: 0.68rem;
 		font-weight: 400;
 		color: var(--fg-dim);
 		font-variant-numeric: tabular-nums;
@@ -565,16 +334,16 @@
 
 
 	.grid {
-		columns: 4 16rem;
-		column-gap: 1rem;
-		margin: 2rem 0 0;
+		columns: 5 17rem;
+		column-gap: 0.4rem;
+		margin: 0.9rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.grid li {
 		break-inside: avoid;
-		margin-bottom: 1rem;
+		margin-bottom: 0.4rem;
 	}
 
 	.tile {
@@ -601,19 +370,19 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.1rem;
-		padding: 0.5rem 0.1rem 0;
+		padding: 0.3rem 0.15rem 0.35rem;
 	}
 
 	.title {
 		font-family: var(--serif);
-		font-size: 0.98rem;
+		font-size: 0.78rem;
 		color: var(--fg-strong);
 	}
 
 	.subject,
 	.made {
 		font-family: var(--ui);
-		font-size: 0.76rem;
+		font-size: 0.68rem;
 		color: var(--fg-dim);
 	}
 
@@ -626,13 +395,13 @@
 		columns: 4 9rem;
 		column-gap: 1rem;
 		max-width: 44rem;
-		margin-top: 1.5rem;
+		margin-top: 0.8rem;
 	}
 
 	.ghosts span {
 		display: block;
 		break-inside: avoid;
-		margin-bottom: 1rem;
+		margin-bottom: 0.4rem;
 		border: 1px dashed var(--hairline);
 		border-radius: 6px;
 	}
