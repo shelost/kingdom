@@ -288,5 +288,32 @@
     "reading": "The plastered body; the coping as a small two-slope tile roof with round end tiles.",
     "invention": "Height, the footing's courses, colours.",
     "preview": "scripts/blender/previews/scenes/court-wall.jpg"
+  },
+  {
+    "id": "corridor",
+    "site": "every site (corridor() and cloister() in kit.ts)",
+    "title": "A bay of palace gallery (회랑) and its wall and bar-window panels",
+    "glb": "/models/scenes/corridor-bay.glb, corridor-wall.glb, corridor-window.glb",
+    "script": "scripts/blender/corridor.py --part bay|wall|window",
+    "triangles": {
+      "bay": 3004,
+      "wall": 240,
+      "window": 612
+    },
+    "kb": {
+      "bay": 100,
+      "wall": 16,
+      "window": 35
+    },
+    "code": {
+      "import": "corridor from src/lib/stage/build/kit.ts",
+      "call": "corridor(b, a, c, y, opts) and, through it, cloister()"
+    },
+    "where": "Wired in corridor(): one bay module a bay, instanced (Builder.piece), scaled x by bay / 3.6, y by (base + colH + 0.52) / 4.27, across by width / 5.2; a wall or window panel a bay on the walled side (every third a window, as the code). X along the gallery, origin on the ground under the middle. A gallery with its own tile (thatch, red), a repainted one, or a simple build keeps the code's.",
+    "up": "glTF Y-up.",
+    "record": "Galleries on stone platforms with rows of round column pads enclose the courts at Hwangnyongsa, Donggung and Gwanbuk-ri.",
+    "reading": "Red columns, tie beam and block brackets, a two-slope tiled roof, plastered panels with bar windows.",
+    "invention": "Sizes above the pads, colours.",
+    "preview": "scripts/blender/previews/scenes/corridor-bay.jpg"
   }
 ]
