@@ -12589,6 +12589,49 @@
 					},
 					{
 						"kind": "p",
+						"html": "The fishing boat reaches the bend where the White River goes pale over the old gold, and the king watches it go round the way he watches everything now, as though he were making a list.",
+						"ko": "고깃배가 백마강이 옛 금붙이 위에서 허옇게 도는 굽이에 닿는다. 임금은 요즘 무엇이든 보는 방식대로, 무얼 헤아려 두려는 사람처럼 그 배가 도는 걸 지켜본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"When I go, I’m going in there.",
+							"Not drowned, mind. Turned. A fish-dragon, a big white one, lying under Sabi with one eye open and keeping Baekje for a thousand years. The eight houses might behave, for once, in front of a witness."
+						],
+						"lines": [
+							"내가 가면 저기루 들어갈 거다.",
+							"빠져 죽는다는 얘기가 아니구, 변헌다는 거지. 어룡이 되어서 말이다. 허연 놈으루, 사비 밑에 한 눈을 뜨구 누워서 백제를 천 년 지키는 거다. 여덟 가문두 증인이 있으면 한 번쯤은 얌전허게 굴겄지."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Fish-dragons aren’t real, Father.",
+							"Fish are real. The court paints dragons on the ceiling so the ceiling looks expensive."
+						],
+						"lines": [
+							"어룡은 없사옵니다, 아바마마.",
+							"물고기는 있사옵니다. 용은 궁에서 천장이 비싸 보이도록 그려 두는 것이옵니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "kingmu",
+						"en": [
+							"Ha! I know they’re not.",
+							"I wish they were. It would have saved me thirty-two years of ministers.",
+							"Pour the dregs in the river when I’m gone. If I’m in there I’ll drink it, and if I’m not the fish will."
+						],
+						"lines": [
+							"하하! 없는 거야 안다.",
+							"있었으면 좋겠다는 거지. 그랬으면 신하들한테 시달린 서른두 해가 줄었을 거구먼.",
+							"내가 가거든 술찌끼는 강에 부어라. 내가 거기 있으면 마실 거구, 없으면 고기들이 마시겄지."
+						]
+					},
+					{
+						"kind": "p",
 						"html": "The king rubs his knee and does not look at his son.",
 						"ko": "임금은 무릎을 문지르며 아들을 보지 않는다."
 					},

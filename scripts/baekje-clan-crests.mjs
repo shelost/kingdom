@@ -924,32 +924,42 @@ function column(text, x, y, size, face, color, gap = 0.08, filter = '') {
 /** One character set upright at a point (its centre). */
 const glyph = (ch, x, y, size, color) => `<text x="${f(x)}" y="${f(y + size * 0.36)}" font-size="${size}" text-anchor="middle" font-family="${HANJA_FACE}" fill="${color}">${ch}</text>`;
 
+/** The clan characters as flattened Stele outlines (u across, v up, both 0–1 of the glyph's own box), from `baekje-clan-glyphs.json`. */
+const GLYPHS = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./baekje-clan-glyphs.json', import.meta.url)), 'utf8'));
 /**
- * The crest, after a Baekje bronze mirror: a rim, an inscription band (as on the mirrors of Muryeong's tomb)
- * carrying the house's name at the top and again at the foot, beads in the rest of the band, the motif inside.
+ * One character bent into the ring: its width is laid along an arc of `span` degrees centred on `aMid`, its height runs
+ * from radius `r0` (foot) outward to `r1` (head), as inscriptions are bent round a Baekje mirror. The glyph is stretched to fill the cell.
+ */
+function ringGlyph(ch, aMid, span, r0, r1, swell = 0) {
+	const g = GLYPHS[ch];
+	const d = g.contours.map((pts) => 'M' + pts.map(([u, v]) => {
+		const ang = aMid + (u - 0.5) * span;
+		const r = r0 + (r1 - r0) * v + swell * Math.sin(u * Math.PI);
+		return polar(r, ang, 250, 250).join(' ');
+	}).join('L') + 'Z').join('');
+	return `<path d="${d}" fill-rule="nonzero" stroke="none"/>`;
+}
+
+/**
+ * The crest, after a Baekje bronze mirror: a rim, an inscription band (as on the mirrors of Muryeong's tomb) and the
+ * motif inside. The house's name is the band: its characters are bent round the circle, head to the rim, one after
+ * another, with a bead between each, so the name makes the ring (as a calligram bends writing into the shape of a thing).
  */
 function crestInner(c, id, mon = c.mon) {
-	const s = 0.355, R = 207, chars = [...c.hanja];
-	const step = 15; // degrees between two characters
-	const slots = (base) => chars.map((_, i) => base + (i - (chars.length - 1) / 2) * step);
-	const top = slots(0), foot = slots(180);
-	const clear = chars.length * step / 2 + 9;
-	const beads = [];
-	for (let a = 0; a < 360; a += 7.5) {
-		const d0 = Math.min(Math.abs(a), Math.abs(360 - a)), d1 = Math.abs(a - 180);
-		if (d0 < clear || d1 < clear) continue;
-		const [x, y] = polar(R, a, 250, 250);
-		beads.push(`<circle cx="${x}" cy="${y}" r="7"/>`);
-	}
-	const letters = [...top.map((a, i) => [a, chars[i]]), ...foot.map((a, i) => [a, chars[chars.length - 1 - i]])]
-		.map(([a, ch]) => { const [x, y] = polar(R, a, 250, 250); return glyph(ch, x, y, 50, c.metal); }).join('');
+	const s = 0.355, chars = [...c.hanja];
+	const cells = chars.length === 1 ? 10 : 12; // characters in the ring
+	const step = 360 / cells, span = step * 0.8, r0 = 158, r1 = 226;
+	const ring = Array.from({ length: cells }, (_, i) => {
+		const a = i * step;
+		const [bx, by] = polar((r0 + r1) / 2, a + step / 2, 250, 250);
+		return ringGlyph(chars[i % chars.length], a, span, r0, r1, (i % 2 ? 1 : -1) * 1.5) + `<circle cx="${bx}" cy="${by}" r="4.5" stroke="none"/>`;
+	}).join('');
 	return `<circle cx="250" cy="250" r="244" fill="${c.field}"/>
 <g fill="${c.metal}" stroke="${c.metal}">
 <circle cx="250" cy="250" r="237" fill="none" stroke-width="14"/>
-<circle cx="250" cy="250" r="178" fill="none" stroke-width="5"/>
-<g stroke="none">${beads.join('')}</g>
+<circle cx="250" cy="250" r="150" fill="none" stroke-width="4"/>
+${ring}
 </g>
-${letters}
 <g color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${SIMPLE[mon].draw(id)}</g>`;
 }
 function crestSVG(c, mon = c.mon, base = '/fonts/stele/') {

@@ -78,7 +78,7 @@ Three kinds:
 
 **CANON in form** (Heewon, 2026-12-14: banners rectangular with no Hangul, the hanja inside the crest, more yellow).
 
-- **`<clan>-crest`** is laid out like a Baekje bronze mirror: a rim, then an inscription band (as on the mirrors of Muryeong's tomb) carrying the house's name in Stele at the top and again at the foot, beads in the rest of the band, the motif inside. `<clan>-crest-alt` is the same crest with the house's other motif.
+- **`<clan>-crest`** is laid out like a Baekje bronze mirror: a rim, then an inscription band (as on the mirrors of Muryeong's tomb), the motif inside. **The band is the name** (Heewon, 2026-12-14: "morph the characters around the design to form a rough circle"). The house's characters, outlines taken from Stele (`scripts/baekje-clan-glyphs.json`), are bent round the ring head to the rim and stretched to fill their cells (10 for a one-character house, 12 for two), with a bead between each. The characters at the foot read upside down, as inscriptions do on a mirror. The first attempt, a drawn calligram in which each character became the emblem itself (swallow, tree, walled state), was set aside: the motifs above are the keepers. `<clan>-crest-alt` is the same crest with the house's other motif.
 - **`<clan>-seal`** is the name alone in a ring, after the round stamps pressed into Sabi roof tiles (인각와). Such stamps are RECORD (Buyeo, Iksan, 6th–7th c.). That a house had one is INVENTION.
 - **`<clan>-banner`** is a plain rectangle (600 × 1600): the crest at its head, the name in Stele down the middle, **no Hangul**.
 - **`sheet.png`** shows all the motifs, then per house the crest, banner, name columns (hanja and Hangul, in ink), seal and alternate crest.
