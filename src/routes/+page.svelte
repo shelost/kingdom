@@ -309,12 +309,12 @@
 </script>
 
 <svelte:head>
-	<title>King for All 삼한왕검</title>
+	<title>Samhan: The Mythic History of the Three Kingdoms</title>
 	<meta
 		name="description"
 		content={ko
 			? '삼한왕검 — 신화에서 시작해 삼국의 끝까지, 한 세계로 지은 서사. 연대기, 위키, 지도, 장면, 음악.'
-			: 'King for All — an epic of Samhan from its founding myths to the fall of the Three Kingdoms. One universe: the chronicle, a wiki, maps, stills and music.'}
+			: 'Samhan: The Mythic History of the Three Kingdoms — an epic from its founding myths to the fall of the Three Kingdoms. One universe: the chronicle, a wiki, maps, stills and music.'}
 	/>
 </svelte:head>
 
@@ -348,11 +348,11 @@
 	<section class="intro" aria-labelledby="home-title">
 		<SiteNavSpace />
 		<img class="seal" src="/samhan_logo.png" alt="" width="160" height="160" />
-		<p class="kicker">{ko ? '신화에서 삼국의 끝까지' : 'From the founding myths to the last of the Three Kingdoms'}</p>
 		<h1 id="home-title">
-			<span class="title-en">King for All</span>
+			<span class="title-en">Samhan</span>
 			<span class="title-ko" lang="ko">삼한왕검</span>
 		</h1>
+		<p class="subtitle">{ko ? '삼국의 신화적 역사' : 'The Mythic History of the Three Kingdoms'}</p>
 		<p class="premise">
 			{ko
 				? '하늘에서 내려온 신의 아들에서 시작해, 고구려·백제·신라가 한 왕을 두고 칼을 겨루기까지.'
@@ -533,6 +533,14 @@
 		font-size: clamp(2.6rem, 5.4vw, 4.6rem);
 		letter-spacing: -0.03em;
 		color: var(--fg-strong);
+	}
+
+	.subtitle {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+		font-style: italic;
+		color: var(--fg-dim);
 	}
 
 	.title-ko {
