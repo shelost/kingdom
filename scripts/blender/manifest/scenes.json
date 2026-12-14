@@ -269,5 +269,24 @@
     "reading": "Swelling red columns, one-step brackets with inverted-V struts, hip-and-gable roofs; doors in the middle bays and bar windows at the ends of a wide front.",
     "invention": "Roof proportions, timber sizes, colours.",
     "preview": "scripts/blender/previews/scenes/hall-cb9d97e2.jpg"
+  },
+  {
+    "id": "court-wall",
+    "site": "every site (fence() in kit.ts)",
+    "title": "A length of palace court wall (담장): dressed-stone footing, plastered body, tiled coping; a 4 m module that tiles end to end",
+    "glb": "/models/scenes/court-wall.glb",
+    "script": "scripts/blender/court-wall.py",
+    "triangles": 2324,
+    "kb": 62,
+    "code": {
+      "import": "fence from src/lib/stage/build/kit.ts",
+      "call": "fence(b, path, y, h, t): each run's stone, plaster and gable-roof boxes"
+    },
+    "where": "Wired in fence(): the module is instanced end to end along each run (Builder.piece), stretched to fit the run, scaled y by h / 2.4 and across by t / 0.55. X along the wall (-2..2), origin on the ground under the middle; the footing runs 0.4 m below ground. A simple build or a repainted wall keeps the code's.",
+    "up": "glTF Y-up.",
+    "record": "Tile-capped precinct walls are known from footings and fallen tiles at Wolseong, Donggung and Hwangnyongsa.",
+    "reading": "The plastered body; the coping as a small two-slope tile roof with round end tiles.",
+    "invention": "Height, the footing's courses, colours.",
+    "preview": "scripts/blender/previews/scenes/court-wall.jpg"
   }
 ]

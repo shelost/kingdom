@@ -352,8 +352,29 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
 
 # ------------------------------------------------------------------ the whole hall
 
+def railing(pw, pd, fl, steps_on='', gap=2.4):
+    """A balustrade round the floor, 0.7 m out from the column lines, open where a stair lands."""
+    hw, hd = pw / 2 + 0.7, pd / 2 + 0.7
+    box('door', 0, 0, fl - 0.07, 2 * hw + 0.2, 2 * hd + 0.2, 0.14)
+    for side, (ax, line, half) in {'s': ('x', -hd, hw), 'n': ('x', hd, hw), 'w': ('y', -hw, hd), 'e': ('y', hw, hd)}.items():
+        runs = [(-half, -gap / 2), (gap / 2, half)] if side in steps_on else [(-half, half)]
+        for a, b_ in runs:
+            m, ln = (a + b_) / 2, b_ - a
+            for z, t in ((fl + 0.85, 0.12), (fl + 0.4, 0.07)):
+                if ax == 'x':
+                    box('lacquer', m, line, z, ln, t, t)
+                else:
+                    box('lacquer', line, m, z, t, ln, t)
+            n = max(1, round(ln / 1.3))
+            for i in range(n + 1):
+                u = a + ln * i / n
+                x, y = (u, line) if ax == 'x' else (line, u)
+                box('lacquer', x, y, fl + 0.46, 0.13, 0.13, 0.92)
+                box('paint', x, y, fl + 0.96, 0.17, 0.17, 0.08)
+
+
 def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s', margin=(1.48, 1.48), seed=7, roof_kw=None,
-         col_r=None, inner_cols=True):
+         col_r=None, inner_cols=True, gate_line=None, rail=False):
     """Lay out a whole hall. faces: {'s','n','e','w'} → kind or list of kinds per bay. Returns sizes for cameras."""
     rnd = random.Random(seed)
     random.seed(seed)
@@ -408,6 +429,16 @@ def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s'
         kinds = spec if isinstance(spec, list) else [spec] * n
         for k, (a, b_) in enumerate(zip(cuts, cuts[1:])):
             face_fill(kinds[k], a, b_, line, axis, FL, CT, rnd)
+    if gate_line is not None:
+        # a gate: a wall across this column line (counted from the back, as the stage's depth runs), leaves in the middle
+        gy = YS[len(YS) - 1 - gate_line]
+        mid = len(bays) // 2
+        for k, (a, b_) in enumerate(zip(XS, XS[1:])):
+            face_fill('door' if abs(k - mid) <= (1 if len(bays) >= 5 else 0) else 'wall', a, b_, gy, 'x', FL, CT, rnd)
+        for x in XS[1:-1]:
+            column(x, gy, FL, colh, r)
+    if rail:
+        railing(PW, PD, FL, steps_on, max(2.2, 0.85 * bays[len(bays) // 2]))
     kw = dict(roof_kw or {})
     ridge = roof(PW, PD, BR, **kw)
     return {'PW': PW, 'PD': PD, 'BX': BX, 'BY': BY, 'FL': FL, 'CT': CT, 'ridge': ridge}
