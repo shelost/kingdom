@@ -940,6 +940,28 @@ function ringGlyph(ch, aMid, span, r0, r1, swell = 0) {
 	return `<path d="${d}" fill-rule="nonzero" stroke="none"/>`;
 }
 
+/** Mix a hex colour toward white (t > 0) or black (t < 0). */
+function tint(hex, t) {
+	const n = parseInt(hex.slice(1), 16), to = t < 0 ? 0 : 255, k = Math.abs(t);
+	const ch = (v) => Math.round(v + (to - v) * k).toString(16).padStart(2, '0');
+	return '#' + ch(n >> 16) + ch((n >> 8) & 255) + ch(n & 255);
+}
+/**
+ * The samtaegeuk (삼태극): three swirling lobes round one point, laid under the motif as a tone-on-tone ground.
+ * Each lobe is bounded by two spiral arms, so the three turn together like a pinwheel of flame.
+ * `R` is the radius, `turn` the twist in degrees from centre to rim.
+ */
+function samtaegeuk(cx, cy, R, turn, tints, edge) {
+	const arm = (a0) => Array.from({ length: 25 }, (_, i) => { const t = i / 24; return polar(R * t, a0 + turn * t, cx, cy); });
+	return [0, 1, 2].map((i) => {
+		const a0 = i * 120, a1 = a0 + 120;
+		const e0 = arm(a0), e1 = arm(a1).reverse();
+		const rim = Array.from({ length: 13 }, (_, k) => polar(R, a0 + turn + 120 * (1 - k / 12) * -1 + 120, cx, cy));
+		const d = 'M' + [...e0, ...rim, ...e1].map((p) => p.join(' ')).join('L') + 'Z';
+		return `<path d="${d}" fill="${tints[i]}" stroke="${edge}" stroke-opacity="0.55" stroke-width="3" stroke-linejoin="round"/>`;
+	}).join('');
+}
+
 /**
  * The crest, after a Baekje bronze mirror: a rim, an inscription band (as on the mirrors of Muryeong's tomb) and the
  * motif inside. The house's name is the band: its characters are bent round the circle, head to the rim, one after
@@ -960,6 +982,7 @@ function crestInner(c, id, mon = c.mon) {
 <circle cx="250" cy="250" r="150" fill="none" stroke-width="4"/>
 ${ring}
 </g>
+<g>${samtaegeuk(250, 250, 148, 170, [tint(c.field, 0.3), tint(c.field, -0.3), tint(c.field, 0.12)], c.metal)}</g>
 <g color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${SIMPLE[mon].draw(id)}</g>`;
 }
 function crestSVG(c, mon = c.mon, base = '/fonts/stele/') {
