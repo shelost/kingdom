@@ -213,5 +213,61 @@
     "record": "The kinds are the trees the stage already plants for the Three Kingdoms' landscape: Korean red pine (소나무) with flat needle pads on a red trunk, zelkova (느티나무), willow (버드나무), cherry, maple, citrus for Tamna.",
     "reading": "Each tree's habit (limb angles, crown shape) follows the living species.",
     "invention": "The single specimen of each kind, repeated with its own turn, size and tint."
+  },
+  {
+    "id": "silla-house-tile",
+    "site": "wolseong, sabi (any Town)",
+    "title": "A tiled town house of the capital (기와집): stone platform, bare timber, bar windows, plank doors, a low hip-and-gable roof",
+    "glb": "/models/scenes/silla-house-tile.glb",
+    "script": "scripts/blender/silla-house.py (kit: scripts/blender/scenehall.py)",
+    "triangles": 22650,
+    "kb": 329,
+    "code": {
+      "import": "Town from src/lib/stage/build/kit.ts",
+      "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+    },
+    "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+    "up": "glTF Y-up.",
+    "record": "Samguk Sagi, Miscellaneous Treatises (屋舍): house rules by bone rank forbid Tang tiles, flying eaves, carved ridge ornaments and coloured paint below the royal house, so no brackets, no chimi, bare timber. Samguk Yusa (Heongang): no thatched house within the capital. House-shaped vessels (가형토기) show such roofs and plank doors.",
+    "reading": "The stone platform, square posts on pad stones, plaster walls with a waist rail, bar windows.",
+    "invention": "The three-bay plan, timber sizes, colours. Sabi borrows it until Baekje has its own.",
+    "preview": "scripts/blender/previews/scenes/silla-house-tile.jpg"
+  },
+  {
+    "id": "silla-house-thatch",
+    "site": "wolseong, sabi (any Town)",
+    "title": "A thatched house (초가): clay walls on a rubble footing, a hipped roof of straw in courses, firewood and jars",
+    "glb": "/models/scenes/silla-house-thatch.glb",
+    "script": "scripts/blender/silla-house.py --thatch",
+    "triangles": 20876,
+    "kb": 376,
+    "code": {
+      "import": "Town from src/lib/stage/build/kit.ts",
+      "call": "town.add(x, y, z, rot, w, d, h, thatched) / town.put('tile' | 'thatch', ...)"
+    },
+    "where": "Wired by townHouses(town, p) in src/lib/stage/build/houses.ts (Wolseong and Sabi call it before assemble): the town's tiled and thatched houses are taken out and drawn as this model within 120 m of the camera, as the town's plain blocks beyond. Scale (w / 11.5, h / 4.2, d / 6.5) on the town's own matrix; origin at the middle of the footprint on the ground, the door toward +Z; the footing runs 1.4 m below ground for slopes. Houses in era layers stay code.",
+    "up": "glTF Y-up.",
+    "record": "Thatch for the villages outside the capital's walls and for the early years (Samguk Yusa's remark on Heongang's capital implies thatch was the common roof before).",
+    "reading": "Clay walls with posts showing, one plank door, small bar windows, a straw roll on the ridge.",
+    "invention": "The plan, the firewood stack and jars, colours.",
+    "preview": "scripts/blender/previews/scenes/silla-house-thatch.jpg"
+  },
+  {
+    "id": "halls",
+    "site": "wolseong, sabi",
+    "title": "The palace halls, each made to the spec the stage's hall() is called with",
+    "glb": "/models/scenes/halls/<key>.glb",
+    "script": "scripts/blender/scene-halls.py (specs from scripts/blender/dump-halls.cjs; kit: scripts/blender/scenehall.py)",
+    "keys": "src/lib/stage/build/hallModels.json lists the halls baked so far",
+    "code": {
+      "import": "hall from src/lib/stage/build/kit.ts",
+      "call": "hall(b, m, spec): any call whose spec's hallKey is listed"
+    },
+    "where": "Wired in hall() (kit.ts): a listed spec's model is placed in the hall's own matrix and the code only reports footprints and sizes. Origin at the middle of the platform's foot, front toward +Z, platform and ridge at the code's sizes. A simple build or a repainted hall keeps the code's. Not made yet: gate lines, upper and roofless storeys, raised floors, railed pavilions, hip, gable, pyramid and thatched roofs.",
+    "up": "glTF Y-up.",
+    "record": "As scenehall.py: frame-type stone platforms, round foundation stones, grey tile with lotus end tiles, chimi.",
+    "reading": "Swelling red columns, one-step brackets with inverted-V struts, hip-and-gable roofs; doors in the middle bays and bar windows at the ends of a wide front.",
+    "invention": "Roof proportions, timber sizes, colours.",
+    "preview": "scripts/blender/previews/scenes/hall-cb9d97e2.jpg"
   }
 ]
