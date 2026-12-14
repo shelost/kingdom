@@ -21,14 +21,6 @@ order: 20
 
 ## What the likes have in common
 
-Read off the 42 kingdom images Heewon had liked in Midjourney on 2026-12-14 (Queen Sunduk seven times, Kim Yushin six). This is a **reading of the picks, not a rule Heewon stated**, except that Heewon asked on that day for it to be used in future generations. The page shows the first six lines (`CONCEPT_LIKES` in `src/lib/concept.ts`).
-
-- A person in a quiet, loaded moment (kneeling, praying, glancing back, unmasking someone), not an empty place or an object.
-- One strong light the eye goes to: a low sun, the moon, a light shaft, a lantern, a glowing blade.
-- A small figure in a wide frame, with a lot of sky, mist or darkness.
-- Cold teal or night blue against a red or gold costume, or warm gold backlight with red.
-- Clean anime shading with haze, snow or embers and film grain; rougher painted stills are welcome too.
-- A relic reveal works when it is darkest, lit by the relic's own light.
-- Not liked: relics or buildings that look like 3D renders, letterboxed frames, collages, empty landscapes.
+Moved to [image-preferences.md](image-preferences.md) on 2026-12-14, at Heewon's word: it is a working note for whoever makes pictures, not something for the gallery page.
 
 Titles in `concept.json` use the house names from `src/lib/people.ts` (Sunduk, Euija, Gyebek, the White River, the Second Emperor), whatever the Midjourney prompt called them.

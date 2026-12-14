@@ -50,6 +50,7 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 - **Musok is never a leftover.** Musok and Buddhism are both living faiths through the wars (see the worldbuilding rule).
 - **Mark what is real.** Readers will learn history from this. Keep clear, in the wiki and in your own work, what is record (Samguk Sagi, Samguk Yusa), what is legend, and what is invention.
 - **Heat has a place.** Explicit material sits behind the Intimate toggle. The default experience stays something you could show anyone.
+- **Heewon's taste in pictures** is written down in `docs/brain/art/image-preferences.md` (a person in a quiet, loaded moment; one strong light; a small figure in a wide frame). Read it before prompting any image generator.
 - **Starred images** (`src/lib/data/image-stars.json`) are never deleted or overwritten.
 
 ## The brain: read it, and feed it

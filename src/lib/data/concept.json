@@ -4,7 +4,9 @@
 		"title": "Swordsman with the silver sword",
 		"kind": "character",
 		"subject": "A topknot swordsman in a pale robe with a long blue-silver sword, turnaround on white",
-		"url": "https://cdn.midjourney.com/cdb1c18d-8ba2-4abe-a531-54f4f03dfcd0/0_0.png"
+		"file": "swordsman-silver-sword-01.jpg",
+		"url": "https://cdn.midjourney.com/cdb1c18d-8ba2-4abe-a531-54f4f03dfcd0/0_0.png",
+		"ratio": 0.667
 	},
 	{
 		"id": "five-dragon-chariot-01",
@@ -13,7 +15,9 @@
 		"subject": "A flying golden chariot pulled by five coloured dragons",
 		"year": -59,
 		"episode": "Haemosu",
-		"url": "https://cdn.midjourney.com/8350db1e-73a8-4162-af3b-f8fb83207d0f/0_2.png"
+		"file": "five-dragon-chariot-01.jpg",
+		"url": "https://cdn.midjourney.com/8350db1e-73a8-4162-af3b-f8fb83207d0f/0_2.png",
+		"ratio": 1.5
 	},
 	{
 		"id": "sun-crow-eyes-01",
@@ -22,7 +26,9 @@
 		"subject": "Samjogo, the three-legged sun crow, over a red field",
 		"year": -59,
 		"episode": "Haemosu",
-		"url": "https://cdn.midjourney.com/dda2f20e-a2cf-4bbb-afad-583245b75b0e/0_1.png"
+		"file": "sun-crow-eyes-01.jpg",
+		"url": "https://cdn.midjourney.com/dda2f20e-a2cf-4bbb-afad-583245b75b0e/0_1.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "nakrang-drum-01",
@@ -31,7 +37,9 @@
 		"subject": "The princess of Nakrang before the drum, in a ring of red fire",
 		"year": 32,
 		"episode": "Hodong",
-		"url": "https://cdn.midjourney.com/fbb0e184-b5c9-4ba0-9d73-c72b029e4419/0_1.png"
+		"file": "nakrang-drum-01.jpg",
+		"url": "https://cdn.midjourney.com/fbb0e184-b5c9-4ba0-9d73-c72b029e4419/0_1.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "jumong-bow-dark-01",
@@ -41,7 +49,9 @@
 		"person": "jumong",
 		"year": -37,
 		"episode": "Jumong",
-		"url": "https://cdn.midjourney.com/4bdba5d8-d656-4c0e-8727-77737cf16d9d/0_2.png"
+		"file": "jumong-bow-dark-01.jpg",
+		"url": "https://cdn.midjourney.com/4bdba5d8-d656-4c0e-8727-77737cf16d9d/0_2.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "yushin-sword-stars-01",
@@ -51,7 +61,9 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"url": "https://cdn.midjourney.com/217fe6e9-fae5-4d21-8657-a0cbb67525f8/0_2.png"
+		"file": "yushin-sword-stars-01.jpg",
+		"url": "https://cdn.midjourney.com/217fe6e9-fae5-4d21-8657-a0cbb67525f8/0_2.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "euija-sabi-hall-01",
@@ -61,7 +73,9 @@
 		"person": "euija",
 		"year": 641,
 		"episode": "King Euija",
-		"url": "https://cdn.midjourney.com/320cf60b-aaae-41fe-9795-1241a199e822/0_0.png"
+		"file": "euija-sabi-hall-01.jpg",
+		"url": "https://cdn.midjourney.com/320cf60b-aaae-41fe-9795-1241a199e822/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "maeso-charge-01",
@@ -70,7 +84,9 @@
 		"subject": "Silla heavy cavalry against the low sun",
 		"year": 675,
 		"episode": "Maeso",
-		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_1.png"
+		"file": "maeso-charge-01.jpg",
+		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_1.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "maeso-charge-02",
@@ -79,7 +95,9 @@
 		"subject": "Silla cavalry under a sunburst",
 		"year": 675,
 		"episode": "Maeso",
-		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_3.png"
+		"file": "maeso-charge-02.jpg",
+		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_3.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "white-river-burning-ships-01",
@@ -88,7 +106,9 @@
 		"subject": "A lone figure facing burning warships at dusk",
 		"year": 663,
 		"episode": "White River",
-		"url": "https://cdn.midjourney.com/8c2a4fc8-f72d-4b92-8b08-a03e2812a963/0_0.png"
+		"file": "white-river-burning-ships-01.jpg",
+		"url": "https://cdn.midjourney.com/8c2a4fc8-f72d-4b92-8b08-a03e2812a963/0_0.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "western-armada-01",
@@ -97,7 +117,9 @@
 		"subject": "War junks crossing the Yellow Sea",
 		"year": 660,
 		"episode": "Sunchung",
-		"url": "https://cdn.midjourney.com/e6af5401-b0b7-4e0c-ac19-cd4acfaa9dbd/0_2.png"
+		"file": "western-armada-01.jpg",
+		"url": "https://cdn.midjourney.com/e6af5401-b0b7-4e0c-ac19-cd4acfaa9dbd/0_2.png",
+		"ratio": 2.335
 	},
 	{
 		"id": "munhee-buys-dream-01",
@@ -107,7 +129,9 @@
 		"person": "munhee",
 		"year": 625,
 		"episode": "Munhee",
-		"url": "https://cdn.midjourney.com/17dd85ed-cc45-4fcf-acf2-3d5f9716fa98/0_1.png"
+		"file": "munhee-buys-dream-01.jpg",
+		"url": "https://cdn.midjourney.com/17dd85ed-cc45-4fcf-acf2-3d5f9716fa98/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-white-frogs-01",
@@ -117,7 +141,9 @@
 		"person": "sunduk",
 		"year": 636,
 		"episode": "Jade Gate Valley",
-		"url": "https://cdn.midjourney.com/6bc39eb5-ab69-47e6-b9fc-baf6d3494d5e/0_1.png"
+		"file": "sunduk-white-frogs-01.jpg",
+		"url": "https://cdn.midjourney.com/6bc39eb5-ab69-47e6-b9fc-baf6d3494d5e/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-courtyard-01",
@@ -127,7 +153,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_1.png"
+		"file": "sunduk-courtyard-01.jpg",
+		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-courtyard-02",
@@ -137,7 +165,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_2.png"
+		"file": "sunduk-courtyard-02.jpg",
+		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-courtyard-03",
@@ -147,7 +177,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_3.png"
+		"file": "sunduk-courtyard-03.jpg",
+		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gyebek-unmasks-gwanchang-01",
@@ -157,7 +189,9 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_0.png"
+		"file": "gyebek-unmasks-gwanchang-01.jpg",
+		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gyebek-unmasks-gwanchang-02",
@@ -167,7 +201,9 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_3.png"
+		"file": "gyebek-unmasks-gwanchang-02.jpg",
+		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-star-tower-01",
@@ -177,7 +213,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/48051878-2b44-4669-a28f-f0faddbf2c39/0_2.png"
+		"file": "sunduk-star-tower-01.jpg",
+		"url": "https://cdn.midjourney.com/48051878-2b44-4669-a28f-f0faddbf2c39/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "euija-pours-wine-01",
@@ -187,7 +225,9 @@
 		"person": "euija",
 		"year": 660,
 		"episode": "Buyeo Euija",
-		"url": "https://cdn.midjourney.com/ac2fafb2-4fd4-42f8-b711-b2ddffe81ccc/0_1.png"
+		"file": "euija-pours-wine-01.jpg",
+		"url": "https://cdn.midjourney.com/ac2fafb2-4fd4-42f8-b711-b2ddffe81ccc/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "yushin-mountain-cave-01",
@@ -197,7 +237,9 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_0.png"
+		"file": "yushin-mountain-cave-01.jpg",
+		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "yushin-mountain-cave-02",
@@ -207,7 +249,9 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_2.png"
+		"file": "yushin-mountain-cave-02.jpg",
+		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gesomun-five-swords-01",
@@ -217,7 +261,9 @@
 		"person": "gesomun",
 		"year": 634,
 		"episode": "Commander Yeon",
-		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_1.png"
+		"file": "gesomun-five-swords-01.jpg",
+		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gesomun-five-swords-02",
@@ -227,7 +273,9 @@
 		"person": "gesomun",
 		"year": 634,
 		"episode": "Commander Yeon",
-		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_3.png"
+		"file": "gesomun-five-swords-02.jpg",
+		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "soldier-full-of-arrows-01",
@@ -235,7 +283,9 @@
 		"kind": "scene",
 		"subject": "A soldier at Adal fortress with arrows in his back, teal mist",
 		"year": 675,
-		"url": "https://cdn.midjourney.com/9d672d23-cd17-476f-bb53-435a829708a2/0_2.png"
+		"file": "soldier-full-of-arrows-01.jpg",
+		"url": "https://cdn.midjourney.com/9d672d23-cd17-476f-bb53-435a829708a2/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "bidam-forest-duel-01",
@@ -245,7 +295,9 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_0.png"
+		"file": "bidam-forest-duel-01.jpg",
+		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "bidam-forest-duel-02",
@@ -255,7 +307,9 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_1.png"
+		"file": "bidam-forest-duel-02.jpg",
+		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "bidam-forest-duel-03",
@@ -265,7 +319,9 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_3.png"
+		"file": "bidam-forest-duel-03.jpg",
+		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gwanchang-from-below-01",
@@ -275,7 +331,9 @@
 		"person": "gwanchang",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/e13e45cc-924d-4c1d-8287-907226dfb478/0_2.png"
+		"file": "gwanchang-from-below-01.jpg",
+		"url": "https://cdn.midjourney.com/e13e45cc-924d-4c1d-8287-907226dfb478/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "yushin-shore-dawn-01",
@@ -283,7 +341,11 @@
 		"kind": "character",
 		"subject": "Kim Yushin in a gilt helmet on a misty shore",
 		"person": "yushin",
-		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_2.png"
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"file": "yushin-shore-dawn-01.jpg",
+		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "yushin-shore-dawn-02",
@@ -291,7 +353,11 @@
 		"kind": "character",
 		"subject": "A sun flare, with troops in the haze",
 		"person": "yushin",
-		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_3.png"
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"file": "yushin-shore-dawn-02.jpg",
+		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-golden-hour-01",
@@ -301,7 +367,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_2.png"
+		"file": "sunduk-golden-hour-01.jpg",
+		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "sunduk-golden-hour-02",
@@ -311,7 +379,9 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_3.png"
+		"file": "sunduk-golden-hour-02.jpg",
+		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "second-emperor-audience-01",
@@ -321,7 +391,9 @@
 		"person": "taizong",
 		"year": 643,
 		"episode": "Emperor",
-		"url": "https://cdn.midjourney.com/652e8de2-4992-4c1a-a350-9429758e4e2f/0_3.png"
+		"file": "second-emperor-audience-01.jpg",
+		"url": "https://cdn.midjourney.com/652e8de2-4992-4c1a-a350-9429758e4e2f/0_3.png",
+		"ratio": 2
 	},
 	{
 		"id": "yushin-newborn-seven-stars-01",
@@ -331,7 +403,9 @@
 		"person": "yushin",
 		"year": 595,
 		"episode": "Seohyun",
-		"url": "https://cdn.midjourney.com/98fe9e7b-6513-46ed-afca-96b923d35d8d/0_1.png"
+		"file": "yushin-newborn-seven-stars-01.jpg",
+		"url": "https://cdn.midjourney.com/98fe9e7b-6513-46ed-afca-96b923d35d8d/0_1.png",
+		"ratio": 2
 	},
 	{
 		"id": "hwangsan-field-01",
@@ -340,7 +414,9 @@
 		"subject": "The Baekje army under a stormy teal sky",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/b4731336-d085-4b7d-b0cd-b55a22d40bb4/0_0.png"
+		"file": "hwangsan-field-01.jpg",
+		"url": "https://cdn.midjourney.com/b4731336-d085-4b7d-b0cd-b55a22d40bb4/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "balhae-cave-01",
@@ -349,7 +425,9 @@
 		"subject": "A Mohe soldier by a fire in a mountain cave",
 		"year": 668,
 		"episode": "Balhae",
-		"url": "https://cdn.midjourney.com/116bff91-dff5-49c6-8fb2-897d8a41add2/0_1.png"
+		"file": "balhae-cave-01.jpg",
+		"url": "https://cdn.midjourney.com/116bff91-dff5-49c6-8fb2-897d8a41add2/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "wonsul-at-the-gate-01",
@@ -359,7 +437,9 @@
 		"person": "wonsul",
 		"year": 672,
 		"episode": "Wonsul",
-		"url": "https://cdn.midjourney.com/4effa8ea-f43d-477f-b695-7c44dbc82c28/0_1.png"
+		"file": "wonsul-at-the-gate-01.jpg",
+		"url": "https://cdn.midjourney.com/4effa8ea-f43d-477f-b695-7c44dbc82c28/0_1.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "hwangsan-field-b-01",
@@ -368,7 +448,9 @@
 		"subject": "Baekje cavalry on a smoking hillside",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_0.png"
+		"file": "hwangsan-field-b-01.jpg",
+		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_0.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "hwangsan-field-b-02",
@@ -377,7 +459,9 @@
 		"subject": "The Baekje army advancing with banners",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_2.png"
+		"file": "hwangsan-field-b-02.jpg",
+		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_2.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "gyebek-farewell-01",
@@ -387,7 +471,9 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Gyebek",
-		"url": "https://cdn.midjourney.com/a1e842d4-1a6a-47e6-82ab-899bb53f6bae/0_3.png"
+		"file": "gyebek-farewell-01.jpg",
+		"url": "https://cdn.midjourney.com/a1e842d4-1a6a-47e6-82ab-899bb53f6bae/0_3.png",
+		"ratio": 1.786
 	},
 	{
 		"id": "undersea-white-dragon-01",
@@ -396,6 +482,92 @@
 		"subject": "A giant white dragon with a jewel, coiling round a small figure in deep blue water",
 		"year": 632,
 		"episode": "Prince Euija",
-		"url": "https://cdn.midjourney.com/848c9962-a404-4cb2-b0ef-c19e18985f6d/0_1.png"
+		"file": "undersea-white-dragon-01.jpg",
+		"url": "https://cdn.midjourney.com/848c9962-a404-4cb2-b0ef-c19e18985f6d/0_1.png",
+		"ratio": 0.753
+	},
+	{
+		"id": "jumong-bow-dark-02",
+		"title": "Jumong’s bow in the dark (variant)",
+		"kind": "character",
+		"subject": "Jumong drawing his bow in darkness",
+		"person": "jumong",
+		"year": -37,
+		"episode": "Jumong",
+		"file": "jumong-bow-dark-02.jpg",
+		"url": "https://cdn.midjourney.com/4bdba5d8-d656-4c0e-8727-77737cf16d9d/0_3.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "yushin-snow-gate-01",
+		"title": "Young Yushin in the snow outside the gate",
+		"kind": "character",
+		"subject": "The young hwarang Yushin in falling snow before a lantern-lit gate",
+		"person": "yushin",
+		"year": 612,
+		"episode": "Jeon",
+		"file": "yushin-snow-gate-01.jpg",
+		"url": "https://cdn.midjourney.com/4d7c9a13-414a-4cf2-b67c-dc49ab533a37/0_1.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "gesomun-draws-sword-01",
+		"title": "Gesomun draws one of the five swords",
+		"kind": "character",
+		"subject": "Yeon Gesomun drawing a sword out of darkness",
+		"person": "gesomun",
+		"year": 642,
+		"episode": "The Revolt",
+		"file": "gesomun-draws-sword-01.jpg",
+		"url": "https://cdn.midjourney.com/25d609de-707b-4f29-b9c3-b4a257c029f9/0_1.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "bidam-falling-star-01",
+		"title": "Bidam under the falling star",
+		"kind": "scene",
+		"subject": "Bidam on a dark hill with his rebels as a star falls",
+		"person": "bidam",
+		"year": 647,
+		"episode": "Gyul",
+		"file": "bidam-falling-star-01.jpg",
+		"url": "https://cdn.midjourney.com/9458a7d7-343b-4d30-81b0-e92a79dd0ec9/0_3.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "sunduk-deathbed-01",
+		"title": "Sunduk’s deathbed by one candle",
+		"kind": "scene",
+		"subject": "Queen Sunduk old and tired in a dark palace room",
+		"person": "sunduk",
+		"year": 647,
+		"episode": "Gyul",
+		"file": "sunduk-deathbed-01.jpg",
+		"url": "https://cdn.midjourney.com/1da46261-1ac7-400c-bd4f-9240850a8b71/0_0.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "sunduk-deathbed-02",
+		"title": "Sunduk’s deathbed by one candle (variant)",
+		"kind": "scene",
+		"subject": "Queen Sunduk old and tired in a dark palace room",
+		"person": "sunduk",
+		"year": 647,
+		"episode": "Gyul",
+		"file": "sunduk-deathbed-02.jpg",
+		"url": "https://cdn.midjourney.com/1da46261-1ac7-400c-bd4f-9240850a8b71/0_1.png",
+		"ratio": 2.335
+	},
+	{
+		"id": "gwanchang-walks-back-01",
+		"title": "Gwanchang walks back to the charge",
+		"kind": "character",
+		"subject": "The boy hwarang Gwanchang walking alone toward the Baekje line",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"file": "gwanchang-walks-back-01.jpg",
+		"url": "https://cdn.midjourney.com/c13a8f03-1bb5-4aa1-baaa-acd82eab6b06/0_3.png",
+		"ratio": 2.335
 	}
 ]
