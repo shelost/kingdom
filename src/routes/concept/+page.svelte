@@ -70,11 +70,14 @@
 	});
 	/** The ages the story passes through, for the journey's chapter marks. */
 	const ERAS: { to: number; span: string; en: string; ko: string; line: string; lineKo: string }[] = [
-		{ to: 100, span: '59 BC – AD 32', en: 'The gods come down', ko: '신들이 내려오다', line: 'A chariot of five dragons, a bow in the dark, a drum that beats by itself.', lineKo: '다섯 용의 수레, 어둠 속의 활, 저절로 우는 북.' },
+		{ to: -1000, span: '2333 BC', en: 'The first king', ko: '첫 임금', line: 'A god’s son comes down on Mount Taebaek. His son sets a throne at Asadal.', lineKo: '하늘의 아들이 태백산에 내려오고, 그 아들이 아사달에 나라를 연다.' },
+		{ to: 100, span: '69 BC – AD 48', en: 'The gods come down', ko: '신들이 내려오다', line: 'A chariot of five dragons, a bow in the dark, a drum that beats by itself.', lineKo: '다섯 용의 수레, 어둠 속의 활, 저절로 우는 북.' },
+		{ to: 594, span: '400 – 590', en: 'The old kings and the first hwarang', ko: '옛 임금들과 첫 화랑', line: 'Gwanggeto rides the frozen north. Sadaham fasts by a grave. Two lovers run.', lineKo: '광개토가 얼어붙은 북쪽을 달린다. 사다함은 무덤 곁에서 곡기를 끊는다. 두 연인이 달아난다.' },
 		{ to: 631, span: '595 – 631', en: 'The boy and the stars', ko: '소년과 별', line: 'Yushin is born under seven stars and prays in a cave for a sword.', lineKo: '유신은 일곱 별 아래 태어나, 굴에서 칼을 빈다.' },
 		{ to: 647, span: '632 – 647', en: 'The queen’s sixteen years', ko: '여왕의 열여섯 해', line: 'Sunduk takes the crown; Gesomun takes the north; Euija takes forty forts.', lineKo: '선덕이 왕관을 쓰고, 개소문이 북쪽을 쥐고, 의자가 마흔 성을 빼앗는다.' },
 		{ to: 668, span: '648 – 668', en: 'Two kingdoms fall', ko: '두 나라가 무너지다', line: 'The armada crosses. Five thousand stand at Hwangsan. The ships burn on the White River.', lineKo: '바다 건너 군함이 온다. 황산벌에 오천이 선다. 백강에서 배들이 탄다.' },
-		{ to: 9999, span: '669 – 698', en: 'The last war, and a cave', ko: '마지막 싸움, 그리고 굴', line: 'Silla turns on the West at Maeso. In the north, something begins again.', lineKo: '신라가 매소에서 서쪽 나라와 맞선다. 북쪽에서는 무언가 다시 시작된다.' }
+		{ to: 700, span: '669 – 698', en: 'The last war, and a cave', ko: '마지막 싸움, 그리고 굴', line: 'Silla turns on the West at Maeso. In the north, something begins again.', lineKo: '신라가 매소에서 서쪽 나라와 맞선다. 북쪽에서는 무언가 다시 시작된다.' },
+		{ to: 9999, span: '896 – 918', en: 'After the kingdoms', ko: '세 나라가 진 뒤', line: 'Two hundred years on, a monk calls himself the Buddha to come, and his general takes the throne.', lineKo: '이백 년 뒤, 한 승려가 스스로 미륵이라 하고, 그의 장수가 왕위에 오른다.' }
 	];
 	/** Story order: one masonry wall per age, undated pictures in a last one. */
 	const journey = $derived.by(() => {

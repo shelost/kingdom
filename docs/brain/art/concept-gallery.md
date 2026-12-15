@@ -31,4 +31,11 @@ CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the p
 
 - The grade is the `grade` field of the entry in `src/lib/data/concept.json`; a removed picture keeps its entry with `hidden: true` and keeps its file. The page saves through `POST /api/concept` (`{ id, grade | hidden }`), which works only in dev.
 - **Agents: read the grades before prompting.** A 5 is the look to aim for; pair it with `docs/brain/art/image-preferences.md`. Treat `hidden` as a no. Never delete a hidden entry or its file; Heewon can undo a removal.
-- The first 5s (2026-12-14): Yushin in the cave as starlight hits his sword, the Nakrang princess before the drum in a ring of fire, Sunduk in golden grass at sunset, the Silla cavalry at Maeso in 675. A fifth, Yushin releasing the burning kite (Midjourney job `8d6e6cc7-0850-47b6-939f-46e696f713bb`, image 3), is graded 5 by Heewon but is not on the page yet: its file has not been downloaded.
+- The first 5s (2026-12-14): Yushin in the cave as starlight hits his sword, the Nakrang princess before the drum in a ring of fire, Sunduk in golden grass at sunset, the Silla cavalry at Maeso in 675. A fifth, Yushin releasing the burning kite (`yushin-burning-kite-01`), joined them the same day.
+
+## The second batch, by URL
+
+64 more likes were added on 2026-12-14 with a `url` and no `file`: Midjourney's CDN answers a script with 403, so only a browser can fetch them. To save one, open its `url` in a browser, save it as `static/concept/<id>.jpg` (long edge 2048 px at most) and set `file`.
+
+- The four Gung Ye and two Wang Geon pictures (896 to 918) and the blade of white-gold light have no `episode`: the chronicle has no episode for them yet.
+- Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
