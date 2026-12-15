@@ -69,84 +69,76 @@ function mCrown(id) {
 	], [{ fill: Array.from({ length: 9 }, (_, i) => circle(230 + i * 67, 830, 11)).join('') }]);
 }
 
-/** Surabol Lee: Mount Yang and the Alcheon stream below it (알천 양산촌). */
+// The six village houses of Silla share one device: a solid disc with the emblem cut out of it in white, the way modern Korean
+// and Japanese crests are drawn (a heavy flat shape, symmetrical, few details), and one detail put back in colour.
+const disc = (id, cuts, keep = [], r = 420) => relief(id, [{ d: circle(500, 500, r) }], cuts, keep);
+/** Turn an absolute path of M/L points by `deg` about (cx, cy). */
+const rot = (d, deg, cx, cy) => {
+	const a = (deg * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a);
+	return d.replace(/(-?[\d.]+)[ ,](-?[\d.]+)/g, (_, x, y) => `${f(cx + (+x - cx) * co - (+y - cy) * si)} ${f(cy + (+x - cx) * si + (+y - cy) * co)}`);
+};
+
+/** Surabol Lee: Mount Yang, three peaks, above the Alcheon (알천 양산촌), three bands of water. */
 function mStream(id) {
-	return relief(id, [
-		{ d: 'M110 560C290 520 390 260 500 150C610 260 710 520 890 560Z' },
-		{ stroke: wave(120, 880, 660, 30, 4), w: 38 },
-		{ stroke: wave(120, 880, 780, 30, 4), w: 38 },
-		{ stroke: wave(120, 880, 900, 30, 4), w: 38 }
-	], [{ d: 'M500 330C470 400 440 450 400 500M500 330C530 400 560 450 600 500', w: 14 }]);
+	return disc(id, [
+		{ fill: 'M215 590L325 385L420 500L500 262L580 500L675 385L785 590Z' },
+		{ d: wave(235, 765, 665, 26, 4), w: 40 },
+		{ d: wave(262, 738, 750, 24, 4), w: 40 },
+		{ d: wave(330, 670, 835, 20, 3), w: 40 }
+	]);
 }
 
-/** Surabol Choi: a tiger's face, after the tiger of the Silla zodiac guardians and the tiger that gave Alcheon his seat. */
+/** Surabol Choi: a tiger's face, flat and symmetrical, the 王 of the brow (Silla zodiac tiger; Alchun's tiger; Dolsan Goheo-chon). */
 function mTiger(id) {
-	return relief(id, [
-		{ d: circle(262, 270, 96) },
-		{ d: circle(738, 270, 96) },
-		{ d: oval(500, 560, 345, 300) }
+	return disc(id, [
+		{ fill: circle(285, 262, 86) }, { fill: circle(715, 262, 86) },
+		{ fill: oval(500, 545, 300, 280) }
 	], [
-		{ fill: circle(262, 276, 44) }, { fill: circle(738, 276, 44) },
-		{ d: 'M500 310V440M430 330C432 370 440 410 450 440M570 330C568 370 560 410 550 440', w: 20 },
-		{ d: 'M170 510L300 540M180 600L305 600M210 690L315 650M830 510L700 540M820 600L695 600M790 690L685 650', w: 20 },
-		{ fill: 'M330 520C370 490 430 500 440 540C400 560 350 555 330 520Z' },
-		{ fill: 'M670 520C630 490 570 500 560 540C600 560 650 555 670 520Z' },
-		{ fill: oval(500, 725, 135, 90) }
-	], [
-		{ d: 'M450 640H550L500 705Z' },
-		{ stroke: 'M500 705V765M500 765C470 800 430 800 405 770M500 765C530 800 570 800 595 770', w: 16 },
-		{ d: circle(385, 522, 14) }, { d: circle(615, 522, 14) }
+		{ d: circle(285, 268, 38) }, { d: circle(715, 268, 38) },
+		{ stroke: 'M395 318H605M410 388H590M385 458H615M500 318V458', w: 34, cap: 'butt' },
+		{ stroke: 'M232 470L335 505M228 560L330 575M768 470L665 505M772 560L670 575', w: 24 },
+		{ d: 'M300 545L410 505L425 570Z' }, { d: 'M700 545L590 505L575 570Z' },
+		{ d: 'M440 640H560L500 705Z' },
+		{ stroke: 'M500 705V755M500 755C470 800 425 800 395 760M500 755C530 800 575 800 605 760', w: 24 },
+		{ d: circle(335, 655, 15) + circle(385, 690, 15) + circle(665, 655, 15) + circle(615, 690, 15) }
 	]);
 }
 
-/** Surabol Jeong: a bundle of wooden slips tied with cord, after the wooden documents (목간) of Anapji and Hamanseong; the house keeps the registers (본피부). */
+/** Surabol Jeong: wooden slips (목간) fanned from one cord; Bonpi-bu keeps the registers. */
 function mSlips(id) {
-	const xs = [250, 375, 500, 625, 750];
-	const slips = xs.map((x, i) => {
-		const top = i === 2 ? 150 : i % 2 ? 230 : 200;
-		return `M${x - 52} 850V${top + 50}Q${x - 52} ${top} ${x} ${top}Q${x + 52} ${top} ${x + 52} ${top + 50}V850Z`;
-	}).join('');
-	return relief(id, [
-		{ d: slips },
-		{ stroke: 'M170 400H830', w: 30, gap: 7, cap: 'butt' },
-		{ stroke: 'M170 690H830', w: 30, gap: 7, cap: 'butt' }
-	], [
-		...xs.map((x) => ({ d: `M${x} 290V360M${x} 440V650M${x} 730V820`, w: 12, dash: '14 22' }))
-	]);
+	const slip = (w) => `M${500 - w} 770L${500 - w} 380L500 330L${500 + w} 380L${500 + w} 770Z`;
+	const fan = [-48, -24, 0, 24, 48].map((a) => rot(slip(40), a, 500, 800)).join('');
+	return disc(id, [{ fill: fan }], [{ stroke: `M${f(500 - 300 * Math.sin(0.77))} ${f(800 - 300 * Math.cos(0.77))}A300 300 0 0 1 ${f(500 + 300 * Math.sin(0.77))} ${f(800 - 300 * Math.cos(0.77))}`, w: 34, cap: 'butt' }]);
 }
 
-/** Surabol Son: Daesu-chon, the Great Tree village: a broad crown on a stout trunk. */
+/** Surabol Son: Musan Daesu-chon, the Great Tree village: a round crown on a stout trunk, over the ground. */
 function mGreatTree(id) {
-	return relief(id, [
-		{ d: circle(500, 290, 200) + circle(320, 420, 150) + circle(680, 420, 150) + circle(250, 330, 90) + circle(750, 330, 90) },
-		{ d: 'M435 520H565L600 790H400Z' },
-		{ stroke: 'M410 780C340 790 280 820 230 880M590 780C660 790 720 820 770 880', w: 40 },
-		{ stroke: 'M120 890H880', w: 34 }
-	], [
-		{ d: 'M360 300C400 250 470 250 510 290M560 200C610 210 650 250 660 300M330 430C370 400 420 410 440 440', w: 14 }
-	]);
+	return disc(id, [
+		{ fill: circle(500, 360, 160) + circle(365, 470, 115) + circle(635, 470, 115) },
+		{ fill: 'M452 520L548 520L566 745L434 745Z' },
+		{ fill: 'M400 745L600 745L690 800L310 800Z' }
+	], [{ stroke: 'M390 360C420 310 480 300 520 330M440 470C470 440 520 440 545 470', w: 18 }]);
 }
 
-/** Surabol Bae: Gumsan Gari-chon, the Gold Mountain and the wall of its hill fort. */
+/** Surabol Bae: Gumsan Gari-chon, the Gold Mountain, its fort wall below and the gold sun over it. */
 function mGoldPeak(id) {
-	const wall = `M70 870V690${crenel(70, 930, 740, 55, 7)}L930 870Z`;
-	return relief(id, [
-		{ d: 'M90 720L370 310L490 450L650 220L910 720Z' },
-		{ d: circle(780, 200, 70) },
-		{ d: wall, gap: 12 }
-	], [{ fill: 'M440 870V800C440 750 560 750 560 800V870Z' }]);
+	const wall = `M245 800L245 700${crenel(245, 755, 705, 48, 5)}L755 800Z`;
+	return disc(id, [
+		{ fill: 'M165 700L350 350L500 530L650 350L835 700Z' },
+		{ fill: circle(500, 320, 58) },
+		{ fill: wall }
+	], [{ d: 'M450 800V752C450 715 550 715 550 752V800Z' }]);
 }
 
-/** Surabol Seol: Myeonghwalsan Goya-chon: a long-necked Silla jar, and the one smoke the six hearths of the house share. */
+/** Surabol Seol: Myeonghwalsan Goya-chon: a long-necked jar, and the one smoke of the six hearths they share. */
 function mJar(id) {
-	const half = 'M380 250H500V850H420C330 850 270 790 245 720C215 640 235 570 290 510C340 455 385 400 380 330Z';
-	return relief(id, [
-		{ d: half + flipX(half) },
-		{ d: 'M390 862H610V905H390Z' },
-		{ stroke: 'M500 190C430 150 570 100 500 40', w: 30 },
-		{ stroke: 'M400 200C350 170 360 120 410 110M600 200C650 170 640 120 590 110', w: 22 }
+	return disc(id, [
+		{ fill: 'M418 215H582V250H552V330C552 385 650 420 692 520C735 625 690 745 615 785H385C310 745 265 625 308 520C350 420 448 385 448 330V250H418Z' },
+		{ fill: 'M395 790H605L592 835H408Z' },
+		{ d: 'M500 188C470 165 530 140 500 112', w: 22 }
 	], [
-		{ d: 'M262 560C390 610 610 610 738 560M250 680C390 730 610 730 750 680', w: 14 }
+		{ stroke: 'M322 600C440 645 560 645 678 600', w: 18 },
+		{ stroke: 'M335 705C450 745 550 745 665 705', w: 18 }
 	]);
 }
 
