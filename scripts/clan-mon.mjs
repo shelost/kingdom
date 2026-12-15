@@ -159,8 +159,11 @@ function mFishPair(id) {
 	].join('');
 	return relief(id, [
 		{ d: fish + flipX(fish) },
+		{ d: circle(500, 480, 64) },
 		{ d: 'M200 810L380 840H620L800 810V910L620 880H380L200 910Z' }
 	], [
+		{ d: 'M500 428V532M448 480H552M463 443L537 517M537 443L463 517', w: 13 },
+		{ fill: circle(500, 480, 13) },
 		{ fill: circle(342, 262, 15) + circle(658, 262, 15) },
 		{ d: 'M290 380C330 400 370 380 380 350M290 460C330 480 370 460 380 430M290 540C330 560 370 540 380 510M710 380C670 400 630 380 620 350M710 460C670 480 630 460 620 430M710 540C670 560 630 540 620 510', w: 10 }
 	]);
@@ -264,41 +267,42 @@ function bChiljido(id) {
 // ── the houses ───────────────────────────────────────────────────────────────
 
 const INKY = '#2a2420';
+const PAPER = '#f6f1e4';
 /** `motif`: a draw function (own) or a key of SIMPLE (Baekje's own). `ring`: the characters round the rim. */
 const MON = [
 	// Silla
-	{ slug: 'gyeongju-kim', id: 'clan-gyeongju-kim', en: 'Surabol Kim', ko: '경주 김씨', ring: '金', motif: mCrown, field: '#7d1f2b', metal: GOLD, nation: 'silla', live: true,
+	{ slug: 'gyeongju-kim', id: 'clan-gyeongju-kim', en: 'Surabol Kim', ko: '경주 김씨', ring: '金', motif: mCrown, field: PAPER, metal: '#8a2230', nation: 'silla', live: true,
 		why: 'The gold crown of Silla: tree-shaped uprights and antlers, as on the crowns of Hwangnam-daechong and Cheonmachong.' },
-	{ slug: 'surabol-lee', id: 'clan-surabol-lee', en: 'Surabol Lee', ko: '경주 이씨', ring: '李', motif: mStream, field: '#ece4d2', metal: '#2c3e6b', nation: 'silla', live: true,
+	{ slug: 'surabol-lee', id: 'clan-surabol-lee', en: 'Surabol Lee', ko: '경주 이씨', ring: '李', motif: mStream, field: PAPER, metal: '#2c3e6b', nation: 'silla', live: true,
 		why: 'Alchun Yangsan-chon: Mount Yang above the Alcheon stream.' },
-	{ slug: 'surabol-choi', id: 'clan-surabol-choi', en: 'Surabol Choi', ko: '경주 최씨', ring: '崔', motif: mTiger, field: '#ece4d2', metal: '#8a4b1c', nation: 'silla', live: true,
+	{ slug: 'surabol-choi', id: 'clan-surabol-choi', en: 'Surabol Choi', ko: '경주 최씨', ring: '崔', motif: mTiger, field: PAPER, metal: '#8a4b1c', nation: 'silla', live: true,
 		why: 'The tiger of the Silla zodiac guardians, and the tiger that gave Alchun his mat on the Council. Dolsan Goheo-chon.' },
-	{ slug: 'surabol-jeong', id: 'clan-surabol-jeong', en: 'Surabol Jeong', ko: '경주 정씨', ring: '鄭', motif: mSlips, field: '#ece4d2', metal: '#8c2a2a', nation: 'silla', live: true,
+	{ slug: 'surabol-jeong', id: 'clan-surabol-jeong', en: 'Surabol Jeong', ko: '경주 정씨', ring: '鄭', motif: mSlips, field: PAPER, metal: '#8c2a2a', nation: 'silla', live: true,
 		why: 'A bundle of wooden slips: the house of Bonpi-bu keeps the registers.' },
-	{ slug: 'surabol-son', id: 'clan-surabol-son', en: 'Surabol Son', ko: '경주 손씨', ring: '孫', motif: mGreatTree, field: '#ece4d2', metal: '#2f5a3c', nation: 'silla', live: true,
+	{ slug: 'surabol-son', id: 'clan-surabol-son', en: 'Surabol Son', ko: '경주 손씨', ring: '孫', motif: mGreatTree, field: PAPER, metal: '#2f5a3c', nation: 'silla', live: true,
 		why: 'Musan Daesu-chon, the Great Tree village.' },
-	{ slug: 'surabol-bae', id: 'clan-surabol-bae', en: 'Surabol Bae', ko: '경주 배씨', ring: '裵', motif: mGoldPeak, field: '#ece4d2', metal: '#35575a', nation: 'silla', live: true,
+	{ slug: 'surabol-bae', id: 'clan-surabol-bae', en: 'Surabol Bae', ko: '경주 배씨', ring: '裵', motif: mGoldPeak, field: PAPER, metal: '#35575a', nation: 'silla', live: true,
 		why: 'Gumsan Gari-chon, the Gold Mountain, with the wall of its hill fort.' },
-	{ slug: 'surabol-seol', id: 'clan-surabol-seol', en: 'Surabol Seol', ko: '경주 설씨', ring: '薛', motif: mJar, field: '#ece4d2', metal: '#5a2f58', nation: 'silla', live: true,
+	{ slug: 'surabol-seol', id: 'clan-surabol-seol', en: 'Surabol Seol', ko: '경주 설씨', ring: '薛', motif: mJar, field: PAPER, metal: '#5a2f58', nation: 'silla', live: true,
 		why: 'Myeonghwalsan Goya-chon: a long-necked jar, and the one smoke of six hearths.' },
 	// Gaya
-	{ slug: 'geumgwan-kim', id: 'clan-geumgwan-kim', en: 'Geumgwan Kim', ko: '금관 김씨', ring: '金官', motif: mFishPair, field: '#2b3036', metal: '#d2d6d8', nation: 'gaya', live: true,
+	{ slug: 'geumgwan-kim', id: 'clan-geumgwan-kim', en: 'Geumgwan Kim', ko: '금관 김씨', ring: '金官', motif: mFishPair, field: PAPER, metal: '#2b3036', nation: 'gaya', live: true,
 		why: 'The twin fish of Gaya over an iron ingot, the metal Golden Gaya traded.' },
 	// Goguryeo
-	{ slug: 'go', id: 'clan-go', en: 'Go', ko: '고씨', ring: '高', motif: mSunCrow, field: '#22407a', metal: '#e6e6ea', nation: 'goguryeo', live: true,
+	{ slug: 'go', id: 'clan-go', en: 'Go', ko: '고씨', ring: '高', motif: mSunCrow, field: PAPER, metal: '#22407a', nation: 'goguryeo', live: true,
 		why: 'The sun and its three-legged crow, Goguryeo’s sign on its tomb walls.' },
-	{ slug: 'yeon', id: 'clan-yeon', en: 'Yeon', ko: '연씨', ring: '淵', motif: mRingCrow, field: '#e7e3d9', metal: '#1c1c20', nation: 'goguryeo', live: true,
+	{ slug: 'yeon', id: 'clan-yeon', en: 'Yeon', ko: '연씨', ring: '淵', motif: mRingCrow, field: PAPER, metal: '#1c1c20', nation: 'goguryeo', live: true,
 		why: 'A crow in the ring of a ring-pommel sword: salt, iron, and blades stamped with the crow.' },
 	// Baekje
-	{ slug: 'buyeo', id: 'clan-buyeo', en: 'Buyeo', ko: '부여', ring: '扶餘', motif: bChiljido, field: '#1d1b22', metal: GOLD, nation: 'baekje', live: true,
+	{ slug: 'buyeo', id: 'clan-buyeo', en: 'Buyeo', ko: '부여', ring: '扶餘', motif: bChiljido, field: PAPER, metal: '#1d1b22', nation: 'baekje', live: true,
 		why: 'The Seven-Branched Sword, Baekje’s royal gift to Wa; black and gold, the king’s gauze cap with gold flowers.' },
-	{ slug: 'gwishil', id: 'clan-gwishil', en: 'Gwishil', ko: '귀실', ring: '鬼室', motif: mBeacon, field: '#4b3f2a', metal: '#ead08a', nation: 'baekje', live: false,
+	{ slug: 'gwishil', id: 'clan-gwishil', en: 'Gwishil', ko: '귀실', ring: '鬼室', motif: mBeacon, field: PAPER, metal: '#5a4524', nation: 'baekje', live: false,
 		why: 'A hill fort and its beacon: the house that raised the Restoration Army.' }
 ];
 // The Eight Great Clans, with the motifs Baekje's great crests use, three of them cut bolder
 const BOLD = { 'censer-phoenix': bPhoenix, 'silver-flower': bSilver, swallow: bSwallow, chiljido: bChiljido };
 for (const c of BAEKJE_EIGHT) {
-	MON.push({ slug: c.slug, id: c.id, en: c.en, ko: c.ko, ring: c.hanja, motif: BOLD[c.mon] ?? c.mon, field: c.field, metal: c.metal, nation: 'baekje', live: false, why: c.why });
+	MON.push({ slug: c.slug, id: c.id, en: c.en, ko: c.ko, ring: c.hanja, motif: BOLD[c.mon] ?? c.mon, field: c.field, metal: c.metal, nation: 'baekje', eight: true, live: false, why: c.why });
 }
 
 // ── the roundel ──────────────────────────────────────────────────────────────
@@ -317,10 +321,59 @@ ${ring}
 </g>
 <g color="${c.metal}" fill="${c.metal}" transform="translate(${f(250 - 500 * s)} ${f(250 - 500 * s)}) scale(${s})">${body}</g>`;
 }
+/**
+ * The twelve houses that are not among the Eight Great Clans: a plain white field, one colour, no ring of characters and no
+ * swirl, and a frame that belongs to the house's land. Baekje (Buyeo, Gwishil) keep the circle; Silla takes the four-lobed cloud
+ * cross of the modern Gyeongju Kim crest; Gaya the scalloped sun disc of the modern Gimhae Kim crest; Goguryeo a pentagon shield.
+ */
+function plainInner(c, uid) {
+	const m = c.metal, P = c.field;
+	const circ = (cx, cy, r) => (a) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" ${a}/>`;
+	const at = (deg, r) => { const a = (deg * Math.PI) / 180; return [250 + r * Math.sin(a), 250 - r * Math.cos(a)]; };
+	let els = [], thin = '', k = 0.4, cx = 250, cy = 250, extra = '';
+	if (c.nation === 'goguryeo') {
+		const d = 'M48 44H452V252L250 468L48 252Z', d2 = 'M70 66H430V244L250 438L70 244Z';
+		els = [(a) => `<path d="${d}" ${a}/>`];
+		thin = `<path d="${d2}" fill="none" stroke="${m}" stroke-width="3" stroke-linejoin="round"/>`;
+		k = c.slug === 'yeon' ? 0.42 : 0.36; cy = c.slug === 'yeon' ? 232 : 205;
+	} else if (c.nation === 'silla') {
+		els = [circ(250, 250, 128)];
+		for (const a of [0, 90, 180, 270]) {
+			const [x, y] = at(a, 152), [kx, ky] = at(a, 228);
+			els.push(circ(x, y, 72), circ(kx, ky, 11));
+			const t = (a + 90) * Math.PI / 180;
+			for (const sd of [-1, 1]) { const [sx, sy] = at(a, 134); els.push(circ(sx + sd * 56 * Math.cos(a * Math.PI / 180), sy + sd * 56 * Math.sin(a * Math.PI / 180), 50)); void t; }
+		}
+		thin = `<circle cx="250" cy="250" r="118" fill="none" stroke="${m}" stroke-width="3"/>`;
+		k = 0.25;
+		if (c.slug === 'gyeongju-kim') {
+			// the royal house: a small gold tree (出) in each lobe, as on the crown
+			const tree = 'M0 -42V44M-26 -20V-2H26V-20M-26 14V30H26V14';
+			extra = [0, 90, 180, 270].map((a) => { const [x, y] = at(a, 170); return `<path transform="translate(${f(x)} ${f(y)}) rotate(${a})" d="${tree}" fill="none" stroke="${m}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+		}
+	} else if (c.nation === 'gaya') {
+		els = [circ(250, 250, 208)];
+		for (let i = 0; i < 16; i++) { const [x, y] = at(i * 22.5, 206); els.push(circ(x, y, 30)); }
+		thin = `<circle cx="250" cy="250" r="170" fill="none" stroke="${m}" stroke-width="3"/>`;
+		k = 0.34;
+	} else {
+		els = [circ(250, 250, 238)];
+		thin = `<circle cx="250" cy="250" r="214" fill="none" stroke="${m}" stroke-width="3"/>`;
+		k = 0.4;
+	}
+	const sw = 'stroke-linejoin="round"';
+	const outline = els.map((e) => e(`fill="${m}" stroke="${m}" stroke-width="22" ${sw}`)).join('');
+	const fill = els.map((e) => e(`fill="${P}"`)).join('');
+	const body = typeof c.motif === 'function' ? c.motif(uid) : SIMPLE[c.motif].draw(uid);
+	return `${outline}${fill}${thin}${extra}
+<g color="${m}" fill="${m}" transform="translate(${f(cx - 500 * k)} ${f(cy - 500 * k)}) scale(${k})">${body}</g>`;
+}
+const inner = (c, uid) => (c.eight ? monInner(c, uid) : plainInner(c, uid));
+
 export function monSVG(c) {
 	return `<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
 <title>${c.en} ${c.ko}: the chronicle’s crest (invention). ${c.why}</title>
-${monInner(c, c.slug)}
+${inner(c, c.slug)}
 </svg>
 `;
 }
@@ -331,7 +384,7 @@ function sheetSVG() {
 	const W = cols * cell + pad * 2, H = rows * (cell + 60) + head + pad;
 	const items = MON.map((c, i) => {
 		const x = pad + (i % cols) * cell + 15, y = head + Math.floor(i / cols) * (cell + 60);
-		return `<g transform="translate(${x} ${y})"><g transform="scale(0.6)">${monInner(c, 's' + i)}</g><text x="150" y="${300 + 28}" text-anchor="middle" font-size="22" font-weight="700" fill="#f2e9d8" font-family="Apple SD Gothic Neo, sans-serif">${c.ko}  ${c.en}</text></g>`;
+		return `<g transform="translate(${x} ${y})"><g transform="scale(0.6)">${inner(c, 's' + i)}</g><text x="150" y="${300 + 28}" text-anchor="middle" font-size="22" font-weight="700" fill="#f2e9d8" font-family="Apple SD Gothic Neo, sans-serif">${c.ko}  ${c.en}</text></g>`;
 	}).join('');
 	return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#17130f"/><text x="${pad}" y="64" font-size="34" font-weight="800" fill="#f2e9d8" font-family="Apple SD Gothic Neo, sans-serif">The houses of the chronicle · 가문 문장 (invention)</text>${items}</svg>`;
 }
