@@ -16,7 +16,7 @@ order: 43
 
 ## The roundel (`scripts/clan-mon.mjs` → `static/crests/clans/<slug>.svg` + `.png`, 640 px)
 
-The simpler cousin of the great crests in [`baekje-clan-crests.md`](baekje-clan-crests.md). One bold motif on a field in one metal colour, a thin rim, a ring of the house's characters from Stele (`scripts/baekje-clan-glyphs.json`), and a faint samtaegeuk (삼태극) ground. No curls, no sheared strokes, no seal or banner. The samtaegeuk stays the chronicle's own device (LEGEND / INVENTION; see the other note). `static/crests/clans/sheet.png` shows all twenty. The great Baekje crests stay in `static/crests/baekje-clans/` for the clan sheet.
+The simpler cousin of the great crests in [`baekje-clan-crests.md`](baekje-clan-crests.md). One bold motif on a field in one metal colour, a thin rim, a ring of the house's characters from Stele (`scripts/baekje-clan-glyphs.json`), and a faint samtaegeuk (삼태극) ground. No curls, no sheared strokes, no seal or banner. The samtaegeuk stays the chronicle's own device (LEGEND / INVENTION; see the other note). `static/crests/clans/sheet.png` shows all twenty. The great Baekje crests stay in `static/crests/baekje-clans/`; the eight Baekje clan profiles show them too, as a "Great crest" row under the simple crest (`greatCrest` in `people.ts`).
 
 ## The twenty
 

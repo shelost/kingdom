@@ -102,5 +102,5 @@ All of it is INVENTION.
 ## Where it lives
 
 - `scripts/baekje-clan-crests.mjs` draws everything. Motifs go through resvg. Crests, seals, banners and the clan sheet go through headless Chrome, which loads Stele from `static/fonts/stele/` (and Noto Sans KR ExtraBold, rounded by a filter, for the Hangul name columns on the sheet). The SVGs point at `/fonts/stele/`, so they letter correctly only on the site; use the PNGs elsewhere.
-- The eight clan entries in `src/lib/people.ts` carry the simple crest `crest: '/crests/clans/<clan>.png'` (see [crests of every house](clan-crests.md)). The great crests, seals and banners in this folder stay for the clan sheet and for big display.
+- The eight clan entries in `src/lib/people.ts` carry the simple crest `crest: '/crests/clans/<clan>.png'` (see [crests of every house](clan-crests.md)). Each also carries `greatCrest: '/crests/baekje-clans/<clan>-crest.png'`, shown as a "Great crest" row (대문장) in the wiki infobox under the simple crest. The seals and banners stay for the clan sheet and for big display.
 - **Weakest drawings:** the censer phoenix still reads a little like a rooster, and the tomb guardian is simplified hard. Redraw both from photographs if they matter.

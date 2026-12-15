@@ -407,6 +407,8 @@ export interface Person {
 	avatar?: string; // profile picture, e.g. "/ch_chunchu.png"
 	/** Organization seal (`/crest_*.png`). Drawn on the org thumbnail and on its members. */
 	crest?: string;
+	/** The great crest of a Baekje house: the full device with the deformed ring of its name (`/crests/baekje-clans/<slug>-crest.png`). */
+	greatCrest?: string;
 	/** A clan crest: what it follows, and what is real and what invented (shown in the wiki infobox). */
 	crestNote?: string;
 	/** Korean of `crestNote`. */
@@ -15776,6 +15778,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-satek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_satek.jpg?v=1794205155076',
 		crest: '/crests/clans/satek.png',
+		greatCrest: '/crests/baekje-clans/satek-crest.png',
 		crestNote: 'A censer phoenix, after the phoenix on the Gilt-bronze Incense Burner of Neungsan-ri. Purple for the first rank. The crest is the chronicle’s invention; the burner is real.',
 		crestNoteKo: '대향로의 봉황. 능산리 금동대향로 꼭대기의 봉황을 본떴다. 자줏빛은 첫째 품계. 문장은 연대기가 지어낸 것이고, 향로는 실제 유물이다.',
 		name: 'Satek',
@@ -15791,6 +15794,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-yunbi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yunbi.jpg?v=1794205157115',
 		crest: '/crests/clans/yunbi.png',
+		greatCrest: '/crests/baekje-clans/yunbi-crest.png',
 		crestNote: 'A swallow: 燕 is the swallow. Sea green, for a harbour house. The crest is the chronicle’s invention.',
 		crestNoteKo: '제비. 燕은 제비다. 포구의 가문이라 바다빛 초록. 문장은 연대기가 지어낸 것이다.',
 		name: 'Yunbi',
@@ -15806,6 +15810,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-jinmo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_jinmo.jpg?v=1794205155086',
 		crest: '/crests/clans/jinmo.png',
+		greatCrest: '/crests/baekje-clans/jinmo-crest.png',
 		crestNote: 'The end-tile lotus of Sabi, after the roof tiles of the palace and Busosan. Scarlet for the second rank. The crest is the chronicle’s invention; the tiles are real.',
 		crestNoteKo: '사비 막새의 연꽃. 궁과 부소산 기와를 본떴다. 붉은빛은 둘째 품계. 문장은 연대기가 지어낸 것이고, 기와는 실제 유물이다.',
 		name: 'Jinmo',
@@ -15821,6 +15826,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-mokli', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_mokli.jpg?v=1794205155192',
 		crest: '/crests/clans/mokli.png',
+		greatCrest: '/crests/baekje-clans/mokli-crest.png',
 		crestNote: 'The silver cap flower (은화관식), which Baekje officials of the sixth rank and up wore (Samguk Sagi). It is also a budding tree, 木. The crest is the chronicle’s invention.',
 		crestNoteKo: '은화관식. 사비의 6품 이상 관리가 관에 꽂았다(삼국사기). 싹트는 나무, 곧 木이기도 하다. 문장은 연대기가 지어낸 것이다.',
 		name: 'Mokli',
@@ -15836,6 +15842,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-hae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_hae.jpg?v=1794205154988',
 		crest: '/crests/clans/hae.png',
+		greatCrest: '/crests/baekje-clans/hae-crest.png',
 		crestNote: 'A sun ringed with flames, for 解 read as the native 해, sun (a reading, not settled). Deep blue. The crest is the chronicle’s invention.',
 		crestNoteKo: '불꽃에 둘러싸인 해. 解를 토박이말 해로 읽은 것이다(정설은 아니다). 짙은 남빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Hae',
@@ -15851,6 +15858,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-baek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_baek.jpg?v=1794205153460',
 		crest: '/crests/clans/baek.png',
+		greatCrest: '/crests/baekje-clans/baek-crest.png',
 		crestNote: 'The coin pattern, after the wuzhu bricks of Songsan-ri and the coins on King Muryeong’s land deed. Yellow, the colour of the lesser ranks. The crest is the chronicle’s invention.',
 		crestNoteKo: '오수전 무늬. 송산리 벽돌과 무령왕 매지권의 동전을 본떴다. 노랑은 낮은 품계의 빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Bek',
@@ -15866,6 +15874,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-guk', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_guk.jpg?v=1794205153449',
 		crest: '/crests/clans/guk.png',
+		greatCrest: '/crests/baekje-clans/guk-crest.png',
 		crestNote: 'The chimi, the roof ornament of halls of state, after the pieces from Busosan; 國 is the state. Cinnabar on yellow. The crest is the chronicle’s invention.',
 		crestNoteKo: '치미. 부소산에서 나온 관청 지붕 장식을 본떴다. 國은 나라다. 노랑 바탕에 주홍. 문장은 연대기가 지어낸 것이다.',
 		name: 'Guk',
@@ -15881,6 +15890,7 @@ export const CLANS: Person[] = [
 	{
 		id: 'clan-ahn', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_ahn.jpg?v=1794205153561',
 		crest: '/crests/clans/ahn.png',
+		greatCrest: '/crests/baekje-clans/ahn-crest.png',
 		crestNote: 'A guardian-face tile, facing the viewer, to keep a hall from harm. Indigo on yellow. Ahn itself is the chronicle’s invention, and so is the crest.',
 		crestNoteKo: '정면을 보는 귀면와. 집을 지키는 얼굴이다. 노랑 바탕에 쪽빛. 안씨도 문장도 연대기가 지어낸 것이다.',
 		name: 'Ahn',

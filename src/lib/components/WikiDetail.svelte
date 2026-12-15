@@ -1128,6 +1128,12 @@
 			{#if isClan && entry.crestNote}
 				<div><dt>{koMode ? '문장' : 'Crest'}</dt><dd>{koMode && entry.crestNoteKo ? entry.crestNoteKo : entry.crestNote}</dd></div>
 			{/if}
+			{#if isClan && entry.greatCrest}
+				<div>
+					<dt>{koMode ? '대문장' : 'Great crest'}</dt>
+					<dd><img class="great-crest" src={entry.greatCrest} alt="" loading="lazy" /></dd>
+				</div>
+			{/if}
 			{#if entry.blade || swordArt || (isSword && entry.tagline)}
 				<div class={{ 'prop-art': swordArt }}>
 					<dt>Blade</dt>
@@ -2620,6 +2626,12 @@
 		border-bottom: 1px solid var(--hairline);
 	}
 
+	.great-crest {
+		display: block;
+		width: min(100%, 13rem);
+		height: auto;
+		filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.4));
+	}
 	.crest-stack {
 		position: absolute;
 		z-index: 3;
