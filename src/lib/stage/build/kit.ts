@@ -27,6 +27,8 @@ import {
 import { isRecordingGround, type DistanceDetail } from './terrain';
 import type { EraRange } from './types';
 import { simpleBuild } from './detail';
+import { loadGlb } from '../glbSwap';
+import HALL_MODELS from './hallModels.json';
 
 /* ------------------------------------------------------------------ textures */
 
@@ -573,6 +575,20 @@ export class Builder {
 	paint: Partial<Record<Mat, THREE.Color>> | null = null;
 	/** Set by a site that is also walked: every box and cylinder built then reports its footprint here. */
 	solid: ((s: KitSolid) => void) | null = null;
+	/** While set, geometry pushed is dropped (footprints still report): a Blender model stands where it would have. */
+	ghost = false;
+	/** Blender models standing in for code-built parts, each in the frame the code would have built in. */
+	readonly models: { path: string; m: THREE.Matrix4; era: EraRange | null }[] = [];
+	/** Blender pieces set down many times over (lengths of wall), drawn as one instanced batch a piece and era. */
+	private pieces = new Map<string, { path: string; era: EraRange | null; at: THREE.Matrix4[] }>();
+
+	/** Set the Blender piece at `path` down in the frame `m`, in the years now being built. */
+	piece(path: string, m: THREE.Matrix4): void {
+		const key = `${path}|${this.era ? eraSlotKey(this.era) : ''}`;
+		let set = this.pieces.get(key);
+		if (!set) this.pieces.set(key, (set = { path, era: this.eraNow, at: [] }));
+		set.at.push(m);
+	}
 
 	/** The years the geometry now being pushed belongs to, or null for every year. */
 	get eraNow(): EraRange | null {
@@ -616,6 +632,7 @@ export class Builder {
 	}
 
 	push(mat: Mat, geo: THREE.BufferGeometry, m?: THREE.Matrix4, flag = false, color?: THREE.Color): void {
+		if (this.ghost) return;
 		const paint = color || flag ? undefined : this.paint?.[mat];
 		if (paint && mat !== 'tile' && mat !== 'tileRed') mat = 'plaster';
 		let g = geo.index ? geo.toNonIndexed() : geo;
@@ -709,6 +726,39 @@ export class Builder {
 		}
 		this.eraParts.clear();
 		this.era = null;
+		// the Blender models that stand in for code-built halls, each filled in when its glb arrives
+		for (const { path, m, era } of this.models.splice(0)) {
+			const slot = new THREE.Group();
+			slot.name = `place:${path}`;
+			slot.applyMatrix4(m);
+			if (era) slot.userData.era = era;
+			group.add(slot);
+			void loadGlb(path).then((scene) => {
+				if (scene) slot.add(scene.clone(true));
+			});
+		}
+		for (const { path, era, at } of this.pieces.values()) {
+			const slot = new THREE.Group();
+			slot.name = `pieces:${path}`;
+			if (era) slot.userData.era = era;
+			group.add(slot);
+			void loadGlb(path).then((scene) => {
+				if (!scene) return;
+				scene.updateMatrixWorld(true);
+				const tmp = new THREE.Matrix4();
+				scene.traverse((o) => {
+					const part = o as THREE.Mesh;
+					if (!part.isMesh) return;
+					const batch = new THREE.InstancedMesh(part.geometry, part.material, at.length);
+					at.forEach((m, i) => batch.setMatrixAt(i, tmp.multiplyMatrices(m, part.matrixWorld)));
+					batch.castShadow = true;
+					batch.receiveShadow = true;
+					batch.computeBoundingSphere();
+					slot.add(batch);
+				});
+			});
+		}
+		this.pieces.clear();
 		return group;
 	}
 }
@@ -1394,8 +1444,48 @@ function panel(b: Builder, m: THREE.Matrix4, face: Face, x: number, z: number, w
 	}
 }
 
-/** A timber hall on a stone stylobate: columns, doors, bracket band and roof. */
+/** The name a hall's spec goes by among the Blender halls (scripts/blender/scene-halls.py bakes one glb a name). */
+export function hallKey(s: HallSpec): string {
+	const roof = s.roof === false ? false : Object.entries(s.roof ?? {}).sort(([a], [c]) => (a < c ? -1 : 1));
+	const text = JSON.stringify([s.bays, s.depth, s.colH, s.r ?? null, s.base ?? 1, s.tiers ?? 1, s.pad ?? null, s.bracket ?? null, s.front ?? null, s.back ?? null, s.sides ?? null, s.steps ?? null, !!s.rail, s.posts ?? 0, roof, s.gateLine ?? null]);
+	return `hall-${fnv(text)}`;
+}
+
+function fnv(text: string): string {
+	let h = 0x811c9dc5;
+	for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+	return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+type UpperSpec = Omit<HallSpec, 'base'> & { inset?: number };
+
+/** The name a storeyed hall goes by among the Blender halls: its storeys' own names, hashed together. */
+export function towerKey(lower: HallSpec, uppers: UpperSpec[]): string {
+	return `tower-${fnv([hallKey(lower), ...uppers.map((u) => hallKey({ ...u, base: 0, rail: u.rail ?? true }))].join('+'))}`;
+}
+
+const hallModels = new Set<string>(HALL_MODELS as string[]);
+
+/**
+ * A timber hall on a stone stylobate: columns, doors, bracket band and roof. Where Blender has made a
+ * hall to this very spec (its key is listed in hallModels.json), that model stands here instead and the
+ * code only reports the hall's footprints and sizes; a simple build, or a repainted hall, keeps the code's.
+ */
 export function hall(b: Builder, m: THREE.Matrix4, s: HallSpec): HallResult {
+	const key = hallKey(s);
+	const seen = (globalThis as { __hallSpecs?: Map<string, HallSpec> }).__hallSpecs;
+	if (seen && !seen.has(key)) seen.set(key, s);
+	if (b.ghost || b.paint || simpleBuild() || !hallModels.has(key)) return codeHall(b, m, s);
+	b.models.push({ path: `/models/scenes/halls/${key}.glb`, m: m.clone(), era: b.eraNow });
+	b.ghost = true;
+	try {
+		return codeHall(b, m, s);
+	} finally {
+		b.ghost = false;
+	}
+}
+
+function codeHall(b: Builder, m: THREE.Matrix4, s: HallSpec): HallResult {
 	const xs = nodes(s.bays);
 	const zs = nodes(s.depth);
 	const W = xs[xs.length - 1] - xs[0];
@@ -1544,7 +1634,22 @@ export function tower(
  * A storeyed hall (중층 / 삼층 누각): every storey but the last wears a pent skirt and carries the
  * next on its plate; the top storey takes the roof. `tower` is the two-storey case.
  */
-export function storeyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: (Omit<HallSpec, 'base'> & { inset?: number })[]): HallResult {
+export function storeyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: UpperSpec[]): HallResult {
+	if (!uppers.length) return hall(b, m, lower);
+	const key = towerKey(lower, uppers);
+	const seen = (globalThis as { __towerSpecs?: Map<string, unknown> }).__towerSpecs;
+	if (seen && !seen.has(key)) seen.set(key, { lower, uppers });
+	if (b.ghost || b.paint || simpleBuild() || !hallModels.has(key)) return codeStoreyed(b, m, lower, uppers);
+	b.models.push({ path: `/models/scenes/halls/${key}.glb`, m: m.clone(), era: b.eraNow });
+	b.ghost = true;
+	try {
+		return codeStoreyed(b, m, lower, uppers);
+	} finally {
+		b.ghost = false;
+	}
+}
+
+function codeStoreyed(b: Builder, m: THREE.Matrix4, lower: HallSpec, uppers: UpperSpec[]): HallResult {
 	const specs: HallSpec[] = [lower, ...uppers.map((u) => ({ ...u, base: 0, rail: u.rail ?? true }))];
 	const first = hall(b, m, { ...lower, roof: uppers.length ? false : lower.roof });
 	let res = first;
@@ -1605,8 +1710,29 @@ export function corridor(b: Builder, a: P2, c: P2, y: number, o: CorridorOpts = 
 	if (L < 1) return;
 	const ang = Math.atan2(c[1] - a[1], c[0] - a[0]);
 	const m = at((a[0] + c[0]) / 2, y, (a[1] + c[1]) / 2, facing(ang));
-	box(b, 'stone', m, 0, (base - 0.5) / 2, 0, L + 0.6, base + 0.5, width + 1.1, { bevel: 0.12 });
 	const n = Math.max(1, Math.round(L / (o.bay ?? 3.6)));
+	// Blender's gallery bay and wall panels (scripts/blender/corridor.py: a 3.6 m bay, 5.2 m between the column
+	// rows, 3.3 m columns on a 0.45 m platform) laid bay by bay and fitted to this run; the code then only
+	// reports footprints
+	const modelled = !b.ghost && !b.paint && !o.tile && !simpleBuild() && hallModels.has('corridor');
+	if (modelled) {
+		const fit = new THREE.Matrix4().makeScale(L / n / 3.6, (base + colH + 0.52) / 4.27, width / 5.2);
+		for (let k = 0; k < n; k++) {
+			const x = -L / 2 + (L * (k + 0.5)) / n;
+			b.piece('/models/scenes/corridor-bay.glb', m.clone().multiply(at(x, 0, 0)).multiply(fit));
+			if (o.wall) b.piece(`/models/scenes/corridor-${k % 3 === 1 ? 'window' : 'wall'}.glb`, m.clone().multiply(at(x, 0, 0, o.wall === 1 ? 0 : Math.PI)).multiply(fit));
+		}
+		b.ghost = true;
+	}
+	try {
+		codeCorridor(b, m, L, n, width, colH, base, o);
+	} finally {
+		if (modelled) b.ghost = false;
+	}
+}
+
+function codeCorridor(b: Builder, m: THREE.Matrix4, L: number, n: number, width: number, colH: number, base: number, o: CorridorOpts): void {
+	box(b, 'stone', m, 0, (base - 0.5) / 2, 0, L + 0.6, base + 0.5, width + 1.1, { bevel: 0.12 });
 	const r = 0.17;
 	for (let k = 0; k <= n; k++) {
 		const x = -L / 2 + (L * k) / n;
@@ -1692,9 +1818,23 @@ export function fence(b: Builder, path: P2[], y: (x: number, z: number) => numbe
 		const mx = (a[0] + c[0]) / 2;
 		const mz = (a[1] + c[1]) / 2;
 		const m = at(mx, y(mx, mz), mz, facing(ang));
-		box(b, 'stone', m, 0, 0.1, 0, L + t, 1, t + 0.2, { bevel: 0.1 });
-		box(b, 'plaster', m, 0, 0.6 + (h - 0.6) / 2, 0, L + t, h - 0.6, t);
-		gableRoof(b, m, { kind: 'gable', w: L + t, d: t, over: 0.35, y0: h, h: 0.42, ends: false });
+		// Blender's wall module (scripts/blender/court-wall.py: 4 m long, 2.4 m to the eave, 0.55 m thick) laid end
+		// to end and fitted to this run; the code's boxes then only report the wall's footprint
+		const modelled = !b.ghost && !b.paint && !simpleBuild() && hallModels.has('court-wall');
+		if (modelled) {
+			const n = Math.max(1, Math.round((L + t) / 4));
+			const each = (L + t) / n;
+			const fit = new THREE.Matrix4().makeScale(each / 4, h / 2.4, t / 0.55);
+			for (let k = 0; k < n; k++) b.piece('/models/scenes/court-wall.glb', m.clone().multiply(at(-(L + t) / 2 + (k + 0.5) * each, 0, 0)).multiply(fit));
+			b.ghost = true;
+		}
+		try {
+			box(b, 'stone', m, 0, 0.1, 0, L + t, 1, t + 0.2, { bevel: 0.1 });
+			box(b, 'plaster', m, 0, 0.6 + (h - 0.6) / 2, 0, L + t, h - 0.6, t);
+			gableRoof(b, m, { kind: 'gable', w: L + t, d: t, over: 0.35, y0: h, h: 0.42, ends: false });
+		} finally {
+			if (modelled) b.ghost = false;
+		}
 	}
 }
 
@@ -2220,6 +2360,34 @@ export type TreeKind = 'pine' | 'broad' | 'willow' | 'zelkova' | 'citrus' | 'che
 
 /** Metres from the camera (at detail 1) where a tree swaps to its bare far crown. */
 const FAR_TREE = 240;
+/** The same for the Blender trees, whose near crown is leaf by leaf and whose far crown is a few leaf cards. */
+const FAR_TREE_MODEL = 130;
+/** The tree library made in Blender (scripts/blender/scene-trees.py): crown-<kind>, crown-<kind>-far, trunk-<kind>. */
+const TREE_MODELS = '/models/scenes/trees.glb';
+
+/**
+ * A stage material made over for the Blender trees: the same wind, snow and growth patches, drawn through
+ * the library's leaf-and-bark atlas. Leaves are cut out and seen from both sides, and a card keeps its
+ * crown-outward normal on its back face, so a crown shades as one mass.
+ */
+function treeMaterial(from: THREE.MeshStandardMaterial, map: THREE.Texture, leaves: boolean): THREE.MeshStandardMaterial {
+	const m = from.clone();
+	m.map = map;
+	m.color.set('#ffffff');
+	const patch = from.onBeforeCompile;
+	const key = from.customProgramCacheKey;
+	if (leaves) {
+		m.alphaTest = 0.5;
+		m.side = THREE.DoubleSide;
+		m.shadowSide = THREE.DoubleSide;
+	}
+	m.onBeforeCompile = (shader, renderer) => {
+		patch.call(from, shader, renderer);
+		if (leaves) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', '#undef DOUBLE_SIDED\n#include <normal_fragment_begin>');
+	};
+	m.customProgramCacheKey = () => `${key.call(from)}|tree-model:${leaves ? 'leaf' : 'bark'}`;
+	return m;
+}
 
 const TREE_COLORS: Record<TreeKind, string[]> = {
 	pine: ['#3f7342', '#4a804a', '#386a3c', '#558a50'],
@@ -2398,6 +2566,9 @@ export class Forest {
 			speck: THREE.InstancedMesh | null;
 			stem: THREE.InstancedMesh;
 			stems: Float32Array | null;
+			kind: TreeKind;
+			/** Where each trunk of the Blender library stands: its crown's own frame, or nothing where there is no stem. */
+			rooted: Float32Array;
 			at: Float32Array;
 			matrix: Float32Array;
 			color: Float32Array;
@@ -2422,10 +2593,12 @@ export class Forest {
 			const stem = new THREE.InstancedMesh(trunk, p.bark, n);
 			const trunkShare = kind === 'pine' ? 0.72 : kind === 'willow' ? 0.4 : 0.48;
 			const at = new Float32Array(n * 3);
+			const rooted = new Float32Array(n * 16);
 			list.forEach((t, i) => {
 				const w = kind === 'pine' ? t.h * 0.85 : kind === 'zelkova' ? t.h * 1.15 : t.h * 0.9;
 				m.compose(new THREE.Vector3(t.x, t.y, t.z), new THREE.Quaternion().setFromAxisAngle(Y, t.rot), new THREE.Vector3(w, t.h, w));
 				near.setMatrixAt(i, m);
+				if (t.stem) rooted.set(m.elements, i * 16);
 				const palette = TREE_COLORS[kind];
 				color.set(palette[t.c % palette.length]);
 				near.setColorAt(i, color);
@@ -2456,15 +2629,43 @@ export class Forest {
 				speck.count = 0;
 				into.add(speck);
 			}
-			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, at, matrix, color: tint });
+			sets.push({ near, far, speck, stem, stems: speck ? (stem.instanceMatrix.array as Float32Array).slice() : null, kind, rooted, at, matrix, color: tint });
 			into.add(near, far, stem);
 		}
 
 		// trees past `FAR_TREE` × detail metres swap to the bare crown; re-sorted only when the camera has moved
 		const last = new THREE.Vector3(Infinity, 0, 0);
 		let lastDetail = 0;
+		let farAt = FAR_TREE;
+		// the Blender trees take the lumps' place once they arrive; a simple build keeps the lumps
+		if (!simpleBuild() && sets.length)
+			void loadGlb(TREE_MODELS).then((glb) => {
+				if (!glb) return;
+				const part = (name: string) => glb.getObjectByName(name) as THREE.Mesh | undefined;
+				const atlas = (part('trunk-pine')?.material as THREE.MeshStandardMaterial | undefined)?.map;
+				if (!atlas) return;
+				const leaves = treeMaterial(p.foliage as THREE.MeshStandardMaterial, atlas, true);
+				const bark = treeMaterial(p.bark as THREE.MeshStandardMaterial, atlas, false);
+				for (const s of sets) {
+					const crown = part(`crown-${s.kind}`);
+					const crownFar = part(`crown-${s.kind}-far`);
+					const stem = part(`trunk-${s.kind}`);
+					if (!crown || !crownFar || !stem) continue;
+					s.near.geometry = crown.geometry;
+					s.near.material = leaves;
+					s.far.geometry = crownFar.geometry;
+					s.far.material = leaves;
+					s.stem.geometry = stem.geometry;
+					s.stem.material = bark;
+					(s.stem.instanceMatrix.array as Float32Array).set(s.rooted);
+					s.stem.instanceMatrix.needsUpdate = true;
+					if (s.stems) s.stems = s.rooted;
+				}
+				farAt = FAR_TREE_MODEL;
+				last.set(Infinity, 0, 0);
+			});
 		const lod: DistanceDetail = (camera, detail) => {
-			const reach = FAR_TREE * detail;
+			const reach = farAt * detail;
 			if (detail === lastDetail && last.distanceToSquared(camera) < (reach * 0.06) ** 2) return;
 			last.copy(camera);
 			lastDetail = detail;
@@ -2835,6 +3036,8 @@ export class Town {
 	 * × detail is drawn as plain blocks. Left at 0, each kind is one batch and keeps every bevel.
 	 */
 	cell = 0;
+	/** Stand every building as its few plain blocks at any distance: for a town whose near houses are Blender models. */
+	plain = false;
 
 	/**
 	 * Route following houses into an era layer (`from` inclusive, `to` exclusive). Call with no
@@ -2916,7 +3119,7 @@ export class Town {
 			return mesh;
 		};
 		// a simple build stands every town building as its few plain blocks, near or far: no bevels, ridges or kicked-up ends
-		const plain = simpleBuild();
+		const plain = this.plain || simpleBuild();
 		const nearGeometry = (kind: HouseKind) =>
 			plain ? keptGeometry(`house:${kind}:far`, FAR_HOUSE_GEOMETRY[kind]) : keptGeometry(`house:${kind}`, HOUSE_GEOMETRY[kind]);
 		for (const [kind, list] of items) {

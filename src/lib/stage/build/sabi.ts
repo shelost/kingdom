@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { placeGlb, groundGlb } from '../glbSwap';
+import { townHouses } from './houses';
 import { Region, rng, fbm, noise, smoothstep, distanceToPath, chaikin, resample, blob, centroid, type P2, type Bounds } from './geo';
 import {
 	Builder,
@@ -563,6 +564,8 @@ export function buildSabi(opts: BuildOptions): SiteBuild {
 	meadow(g, cover, rand);
 
 	const groundExtras = groundCode.build(p);
+	// the wards' houses are Blender's up close (scripts/blender/silla-house.py); the town's own blocks stand in far off
+	root.add(townHouses(town, p));
 	root.add(groundExtras);
 	groundGlb(root, near, '/models/scenes/sabi-ground.glb', { hides: [groundExtras] });
 

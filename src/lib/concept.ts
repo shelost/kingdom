@@ -17,6 +17,10 @@ export type ConceptArt = {
 	subject: string;
 	/** For a character: the id in `src/lib/people.ts`, when there is one. */
 	person?: string;
+	/** The story year the picture shows (negative for BC). Left out when it is not known. */
+	year?: number;
+	/** The chronicle episode it belongs to, by its English title in story.json: "Hwangsan Field". */
+	episode?: string;
 	/** File name inside `static/concept/`, once the image is saved there: `yushin-oath-01.jpg`. */
 	file?: string;
 	/** The public image URL it came from. Shown as it is until `file` is set, then kept as the source. */

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { placeGlb, groundGlb, loadGlb } from '../glbSwap';
+import { townHouses } from './houses';
 import { WOLSEONG_PLAN } from '../data/wolseong-plan';
 import { buildPalace, type PlanItem } from '../../walk/palace';
 import { fieldOf, makeLand } from '../../walk/land';
@@ -1089,6 +1090,8 @@ export function buildMoon(opts: BuildOptions): SiteBuild {
 	folk.knot(['hwarang', 'hwarang', 'archer', 'hwarang'], YARD.x, YARD.z + 12, 10, 6, { y: yardY, face: [YARD.x, YARD.z - YARD.d / 2] });
 	folk.knot(['hwarang', 'guard', 'hwarang'], YARD.x - 26, YARD.z - 4, 8, 4, { y: yardY });
 	const fleet = new Fleet(POND_WATER + 0.05, 'silla', 101);
+	// the wards' houses are Blender's up close (scripts/blender/silla-house.py); the town's own blocks stand in far off
+	root.add(townHouses(town, p));
 	const [wx, wz] = centroid(plan.wolji.outer);
 	fleet.moor('skiff', wx, wz, 0.7);
 

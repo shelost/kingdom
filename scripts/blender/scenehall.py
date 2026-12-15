@@ -207,13 +207,16 @@ def face_fill(kind, a, b_, line, axis, fl, ct, rnd):
 # ------------------------------------------------------------------ roof
 
 def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0, kind='hipgable'):
-    """Hip-and-gable (팔작) roof over a pw × pd frame whose bracket tops are at br. Returns the ridge height."""
+    """A tiled roof over a pw × pd frame whose bracket tops are at br: hip-and-gable (팔작), 'hip' (우진각),
+    'pyramid' (사모) or 'gable' (맞배). Returns the ridge height."""
+    gable = {'hip': 1.0, 'pyramid': 1.0, 'gable': 0.0}.get(kind, gable)
     HW, HD = pw / 2, pd / 2
     EHW, EHD = HW + over, HD + over
     EAVE = br + 1.0
     RH = rh if rh is not None else 0.42 * EHD + 1.0
     GABLE_D = gable * EHD
-    XG = EHW - GABLE_D
+    XG = max(0.0, EHW - GABLE_D)
+    HIPS, FLAT = GABLE_D > 0.05, XG > 0.05   # are there hipped ends; is there a level ridge
 
     def rh_(x, y, d):
         u = max(0.0, min(1.0, d / EHD))
@@ -221,7 +224,7 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
         return EAVE + RH * u ** 1.3 + 0.5 * c ** 3 * (1 - u) ** 0.5
 
     nx = max(12, int(2 * XG / 1.0))
-    for sy in (-1, 1):
+    for sy in (-1, 1) if FLAT else ():
         rows = []
         nd = int(EHD / 0.4) + 1
         for j in range(nd + 1):
@@ -229,7 +232,7 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
             y = sy * (EHD - d)
             rows.append([(-XG + 2 * XG * i / nx, y, rh_(-XG + 2 * XG * i / nx, y, d)) for i in range(nx + 1)])
         grid_surface('roofSurface', rows if sy < 0 else [list(reversed(r)) for r in rows])
-    for sx in (-1, 1):
+    for sx in (-1, 1) if HIPS else ():
         for sy in (-1, 1):
             rows = []
             nd = int(GABLE_D / 0.4) + 1
@@ -273,7 +276,7 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
                 continue
             k = max(2, int(dmax / seg))
             row_down([Vector((sx * (EHW - dmax * j / k), y, rh_(sx * (EHW - dmax * j / k), y, dmax * j / k))) for j in range(k + 1)], (0, 1, 0), Vector((sx, 0, 0)))
-    for sx in (-1, 1):
+    for sx in (-1, 1) if EHD - GABLE_D > 0.05 else ():
         x = sx * (XG - 0.25)
         yb = EHD - GABLE_D
         top, bot = [], []
@@ -288,17 +291,30 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
     w = 0.2 + 0.006 * pw
     prof = [(-w, 0), (w, 0), (w, 2 * w + 0.02), (-w, 2 * w + 0.02), (-w, 0)]
     rtop = EAVE + RH
-    sweep('ridge', [Vector((-XG + 2 * XG * t, 0, rtop - 0.08)) for t in [i / 10 for i in range(11)]], (0, 1, 0), prof, smooth=False, caps=True)
-    sweep('mortar', [Vector((-XG + 2 * XG * t, 0, rtop + 0.03)) for t in [i / 10 for i in range(11)]], (0, 1, 0), [(-w - 0.015, 0), (w + 0.015, 0), (w + 0.015, 0.05), (-w - 0.015, 0.05), (-w - 0.015, 0)], smooth=False, caps=True)
+    if FLAT:
+        sweep('ridge', [Vector((-XG + 2 * XG * t, 0, rtop - 0.08)) for t in [i / 10 for i in range(11)]], (0, 1, 0), prof, smooth=False, caps=True)
+        sweep('mortar', [Vector((-XG + 2 * XG * t, 0, rtop + 0.03)) for t in [i / 10 for i in range(11)]], (0, 1, 0), [(-w - 0.015, 0), (w + 0.015, 0), (w + 0.015, 0.05), (-w - 0.015, 0.05), (-w - 0.015, 0)], smooth=False, caps=True)
+    else:
+        # a pyramid's point: a dew basin, a jewel and a spike of fired clay (절병통)
+        f = 0.75 + 0.03 * pw
+        lathe('ridge', [(0.02, -0.1), (0.62 * f, -0.1), (0.5 * f, 0.34 * f), (0.3 * f, 0.42 * f), (0.44 * f, 0.62 * f), (0.44 * f, 0.9 * f), (0.2 * f, 1.12 * f),
+                        (0.13 * f, 1.2 * f), (0.1 * f, 1.75 * f), (0.02, 1.8 * f)], 0, 0, rtop - 0.12, 14)
     hw = 0.13 + 0.003 * pw
     hp = [(-hw, 0), (hw, 0), (hw, 2 * hw), (-hw, 2 * hw), (-hw, 0)]
     for sx in (-1, 1):
         for sy in (-1, 1):
             yb = EHD - GABLE_D
-            down = [Vector((sx * (XG + 0.05), sy * (0.3 + (yb - 0.3) * t), rh_(sx * XG, sy * (0.3 + (yb - 0.3) * t), EHD - (0.3 + (yb - 0.3) * t)) - 0.04)) for t in [i / 8 for i in range(9)]]
-            sweep('ridge', down, (1, 0, 0), hp, smooth=False, caps=True)
+            if yb < 0.4:
+                down = []
+            else:
+              down = [Vector((sx * (XG + 0.05), sy * (0.3 + (yb - 0.3) * t), rh_(sx * XG, sy * (0.3 + (yb - 0.3) * t), EHD - (0.3 + (yb - 0.3) * t)) - 0.04)) for t in [i / 8 for i in range(9)]]
+              sweep('ridge', down, (1, 0, 0), hp, smooth=False, caps=True)
+            if not HIPS:
+                continue
             hip = [Vector((sx * (EHW - GABLE_D * (1 - t)), sy * (EHD - GABLE_D * (1 - t)), rh_(sx * (EHW - GABLE_D * (1 - t)), sy * (EHD - GABLE_D * (1 - t)), GABLE_D * (1 - t)) - 0.03)) for t in [i / 10 for i in range(11)]]
             sweep('ridge', hip, (sy, -sx, 0), hp, smooth=False, caps=True)
+        if not FLAT or chimi_h <= 0:
+            continue
         # chimi: a tall fin at the ridge end, its outer edge in feather steps
         CH = chimi_h
         pts = [(1.0 - 0.55 * (i / 10) ** 1.8 + 0.15 * math.sin(i / 10 * math.pi), CH * i / 10) for i in range(11)]
@@ -319,7 +335,7 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
             sx_ = max(-HW, min(HW, x * 0.85))
             e = Vector((x, sy * EHD, rh_(x, sy * EHD, 0)))
             beam_between('rafter', (sx_, sy * HD, br + 1.0), (e.x, e.y - sy * 0.3, e.z - 0.28), 0.075, 0.07, 6)
-    for sx in (-1, 1):
+    for sx in (-1, 1) if HIPS else ():
         n = int(2 * EHD / 0.36)
         for i in range(n + 1):
             y = -EHD + 0.3 + i * (2 * EHD - 0.6) / n
@@ -346,14 +362,107 @@ def roof(pw, pd, br, over=1.7, rh=None, gable=0.5, tp=0.3, seg=0.9, chimi_h=1.0,
             low.append((o[0], o[1], h - 0.25))
         grid_surface('soffit', [outer, inner], smooth=False)
         grid_surface('rafter', [low, top], smooth=False)
-    box('lacquer', 0, 0, br + 1.7, 2 * XG - 0.6, 0.34, 0.34)
-    return rtop
+    if XG > 0.5:
+        box('lacquer', 0, 0, br + 1.7, 2 * XG - 0.6, 0.34, 0.34)
+    return rtop if FLAT else rtop + 1.3 * (0.75 + 0.03 * pw)
+
+
+def skirt(pw, pd, br, over, iw, idp, zi, tp=0.33, seg=1.0):
+    """The pent roof round a lower storey (a pw × pd frame, bracket tops at br): four tiled slopes rising
+    from the eave to the upper storey's foot, an iw × idp rectangle at height zi, with a hip ridge at each corner."""
+    HW, HD = pw / 2, pd / 2
+    EHW, EHD = HW + over, HD + over
+    IW, ID = iw / 2, idp / 2
+    EAVE = br + 1.0
+
+    def half(side, t):   # (half length along the side, distance out from the middle) at t: 0 the eave, 1 the top
+        a, o = EHW + (IW - EHW) * t, EHD + (ID - EHD) * t
+        return (a, o) if side < 2 else (o, a)
+
+    def at_(side, u, t):  # a point on the slope: u metres along the side from its middle
+        a, o = half(side, t)
+        sg = -1 if side in (0, 2) else 1
+        z = EAVE + (zi - EAVE) * t ** 1.25 + 0.5 * min(1.0, abs(u) / a) ** 3 * (1 - t) ** 0.5
+        return (u, sg * o, z) if side < 2 else (sg * o, u, z)
+
+    half_tile = [(math.cos(math.pi * q / 3) * 0.085, math.sin(math.pi * q / 3) * 0.08) for q in range(4)]
+    for side in range(4):
+        E, I = (EHW, IW) if side < 2 else (EHD, ID)
+        depth = (EHD - ID) if side < 2 else (EHW - IW)
+        nt, ns = max(3, int(depth / 0.4) + 1), max(12, int(2 * E))
+        rows = [[at_(side, (-1 + 2 * i / ns) * half(side, j / nt)[0], j / nt) for i in range(ns + 1)] for j in range(nt + 1)]
+        grid_surface('roofSurface', rows if side in (0, 3) else [list(reversed(r)) for r in rows])
+        sg = -1 if side in (0, 2) else 1
+        lat, out = ((1, 0, 0), Vector((0, sg, 0))) if side < 2 else ((0, 1, 0), Vector((sg, 0, 0)))
+        n = int(2 * E / tp)
+        for i in range(n):
+            u = -E + (i + 0.5) * 2 * E / n
+            tmax = 1.0 if abs(u) <= I else (E - abs(u)) / (E - I) - 0.04
+            if tmax * depth < 0.3:
+                continue
+            k = max(2, int(tmax * depth / seg))
+            pts = [Vector(at_(side, u, tmax * j / k)) for j in range(k + 1)]
+            sweep('tile', pts, lat, half_tile)
+            b0 = pts[0] + out * 0.03 + Vector((0, 0, 0.03))
+            beam_between('endTile', b0, b0 + out * 0.06, 0.085, 0.08, 8)
+        # rafters, the eave board and the soffit
+        nr = int(2 * E / 0.36)
+        for i in range(nr + 1):
+            u = -E + 0.3 + i * (2 * E - 0.6) / nr
+            e = Vector(at_(side, u, 0))
+            wall = max(-(HW if side < 2 else HD), min(HW if side < 2 else HD, u * 0.85))
+            foot = (wall, sg * HD, br + 1.0) if side < 2 else (sg * HW, wall, br + 1.0)
+            beam_between('rafter', foot, tuple(e - out * 0.3 - Vector((0, 0, 0.28))), 0.075, 0.07, 6)
+        outer, inner, top, low = [], [], [], []
+        for i in range(41):
+            f = -1 + 2 * i / 40
+            if side in (1, 2):
+                f = -f
+            e = at_(side, f * E, 0)
+            w_ = (f * HW, sg * HD) if side < 2 else (sg * HW, f * HD)
+            outer.append((e[0], e[1], e[2] - 0.2))
+            inner.append((w_[0], w_[1], br + 1.1))
+            top.append((e[0], e[1], e[2] + 0.02))
+            low.append((e[0], e[1], e[2] - 0.25))
+        grid_surface('soffit', [outer, inner], smooth=False)
+        grid_surface('rafter', [low, top], smooth=False)
+    hw = 0.13 + 0.003 * pw
+    hp = [(-hw, 0), (hw, 0), (hw, 2 * hw), (-hw, 2 * hw), (-hw, 0)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            hip = [Vector((sx * (EHW + (IW - EHW) * t), sy * (EHD + (ID - EHD) * t), EAVE + (zi - EAVE) * t ** 1.25 + 0.5 * (1 - t) ** 0.5 - 0.03)) for t in [i / 10 for i in range(11)]]
+            sweep('ridge', hip, (sy, -sx, 0), hp, smooth=False, caps=True)
+    for y in (-ID, ID):
+        box('ridge', 0, y, zi + 0.06, iw + 0.5, 0.3, 0.3)
+    for x in (-IW, IW):
+        box('ridge', x, 0, zi + 0.06, 0.3, idp + 0.5, 0.3)
 
 
 # ------------------------------------------------------------------ the whole hall
 
+def railing(pw, pd, fl, steps_on='', gap=2.4):
+    """A balustrade round the floor, 0.7 m out from the column lines, open where a stair lands."""
+    hw, hd = pw / 2 + 0.7, pd / 2 + 0.7
+    box('door', 0, 0, fl - 0.07, 2 * hw + 0.2, 2 * hd + 0.2, 0.14)
+    for side, (ax, line, half) in {'s': ('x', -hd, hw), 'n': ('x', hd, hw), 'w': ('y', -hw, hd), 'e': ('y', hw, hd)}.items():
+        runs = [(-half, -gap / 2), (gap / 2, half)] if side in steps_on else [(-half, half)]
+        for a, b_ in runs:
+            m, ln = (a + b_) / 2, b_ - a
+            for z, t in ((fl + 0.85, 0.12), (fl + 0.4, 0.07)):
+                if ax == 'x':
+                    box('lacquer', m, line, z, ln, t, t)
+                else:
+                    box('lacquer', line, m, z, t, ln, t)
+            n = max(1, round(ln / 1.3))
+            for i in range(n + 1):
+                u = a + ln * i / n
+                x, y = (u, line) if ax == 'x' else (line, u)
+                box('lacquer', x, y, fl + 0.46, 0.13, 0.13, 0.92)
+                box('paint', x, y, fl + 0.96, 0.17, 0.17, 0.08)
+
+
 def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s', margin=(1.48, 1.48), seed=7, roof_kw=None,
-         col_r=None, inner_cols=True):
+         col_r=None, inner_cols=True, gate_line=None, rail=False, roof_on=True, posts=0.0, z0=0.0):
     """Lay out a whole hall. faces: {'s','n','e','w'} → kind or list of kinds per bay. Returns sizes for cameras."""
     rnd = random.Random(seed)
     random.seed(seed)
@@ -363,18 +472,29 @@ def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s'
     BX, BY = PW / 2 + margin[0], PD / 2 + margin[1]
     kinds = platform if isinstance(platform, (tuple, list)) else (platform, platform)
     plat = [platform_tile if k == 'tile' else platform_frame for k in kinds]
-    LO = base * 0.45
-    if tiers == 2:
-        plat[0](BX + 0.8, BY + 0.8, 0.0, LO)
-        plat[1](BX, BY, LO, base - LO)
-    else:
-        plat[1](BX, BY, 0.0, base)
-    FL = base
-    paving(BX, BY, FL, rnd)
-    for s in steps_on:
-        w = max(2.2, 0.85 * (bays[len(bays) // 2] if s in 'sn' else depth[len(depth) // 2]))
-        steps(s, BX, BY, 0.0, base, w)   # one flight from the ground, through the lower tier, as the code's hall()
     r = col_r or max(0.2, colh * 0.05)
+    FL = z0 + base + posts
+    if base > 0:
+        LO = base * 0.45
+        if tiers == 2:
+            plat[0](BX + 0.8, BY + 0.8, 0.0, LO)
+            plat[1](BX, BY, LO, base - LO)
+        else:
+            plat[1](BX, BY, 0.0, base)
+        paving(BX, BY, base, rnd)
+        for s in steps_on:
+            w = max(2.2, 0.85 * (bays[len(bays) // 2] if s in 'sn' else depth[len(depth) // 2]))
+            steps(s, BX, BY, 0.0, base, w)   # one flight from the ground, through the lower tier, as the code's hall()
+    if posts > 0:
+        # a floor raised on posts (storehouses, waterside pavilions): short posts on the stones, a plank deck over them
+        for x in XS:
+            for y in YS:
+                lathe('lacquer', [(r * 0.95, 0.0), (r * 0.85, posts - 0.3)], x, y, z0 + base, 10)
+                lathe('stone2', [(r * 1.7, -0.02), (r * 1.6, 0.1), (r * 1.15, 0.14)], x, y, z0 + base, 12)
+        for x in XS:
+            box('lacquer', x, 0, FL - 0.42, 0.22, PD + 0.7, 0.24)
+    if posts > 0 or base <= 0:
+        box('door', 0, 0, FL - 0.15, PW + 0.7, PD + 0.7, 0.3)
     CT = FL + 0.18 + colh
     for i, x in enumerate(XS):
         for j, y in enumerate(YS):
@@ -408,8 +528,18 @@ def hall(bays, depth, colh, base, faces, tiers=1, platform='frame', steps_on='s'
         kinds = spec if isinstance(spec, list) else [spec] * n
         for k, (a, b_) in enumerate(zip(cuts, cuts[1:])):
             face_fill(kinds[k], a, b_, line, axis, FL, CT, rnd)
+    if gate_line is not None:
+        # a gate: a wall across this column line (counted from the back, as the stage's depth runs), leaves in the middle
+        gy = YS[len(YS) - 1 - gate_line]
+        mid = len(bays) // 2
+        for k, (a, b_) in enumerate(zip(XS, XS[1:])):
+            face_fill('door' if abs(k - mid) <= (1 if len(bays) >= 5 else 0) else 'wall', a, b_, gy, 'x', FL, CT, rnd)
+        for x in XS[1:-1]:
+            column(x, gy, FL, colh, r)
+    if rail:
+        railing(PW, PD, FL, steps_on if base > 0 else '', max(2.2, 0.85 * bays[len(bays) // 2]))
     kw = dict(roof_kw or {})
-    ridge = roof(PW, PD, BR, **kw)
+    ridge = roof(PW, PD, BR, **kw) if roof_on else BR + 1.0
     return {'PW': PW, 'PD': PD, 'BX': BX, 'BY': BY, 'FL': FL, 'CT': CT, 'ridge': ridge}
 
 
