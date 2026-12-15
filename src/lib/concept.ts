@@ -27,6 +27,10 @@ export type ConceptArt = {
 	url?: string;
 	/** `width / height`, so the grid holds the tile's shape before the image loads. */
 	ratio?: number;
+	/** Heewon's grade, 1 (weak) to 5 (the look to aim for). Set on the page by right-click; agents read it here. */
+	grade?: 1 | 2 | 3 | 4 | 5;
+	/** Removed from the page by Heewon. The entry and its file are kept, so the choice can be undone. */
+	hidden?: boolean;
 };
 
 export const CONCEPT_KINDS: { id: ConceptKind; en: string; ko: string }[] = [

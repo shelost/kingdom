@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { dev } from '$app/environment';
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { reading } from '$lib/readingState.svelte';
@@ -17,11 +19,12 @@
 	let dialog = $state<HTMLDialogElement | null>(null);
 	const ko = $derived(reading.lang === 'ko');
 
-	type Order = 'added' | 'time' | 'episode';
+	type Order = 'added' | 'time' | 'episode' | 'grade';
 	const ORDERS: { id: Order; en: string; ko: string }[] = [
 		{ id: 'time', en: 'Story order', ko: '이야기 순서' },
 		{ id: 'added', en: 'As added', ko: '추가한 순서' },
-		{ id: 'episode', en: 'By episode', ko: '회차별' }
+		{ id: 'episode', en: 'By episode', ko: '회차별' },
+		{ id: 'grade', en: 'By grade', ko: '점수순' }
 	];
 	let order = $state<Order>('time');
 
@@ -38,14 +41,19 @@
 	const placeOf = (a: ConceptArt) => (a.episode ? (EPISODE.get(a.episode)?.at ?? LAST) : LAST);
 	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
 
-	const picked = $derived(tab === 'all' ? CONCEPT_ART : CONCEPT_ART.filter((a) => a.kind === tab));
+	/** The list as the page holds it: grades and removals change here at once, and are saved to concept.json in dev. */
+	let art = $state<ConceptArt[]>(CONCEPT_ART.map((a) => ({ ...a })));
+	const hung = $derived(art.filter((a) => !a.hidden));
+	const picked = $derived(tab === 'all' ? hung : hung.filter((a) => a.kind === tab));
 	/** The pictures in the chosen order. Ones with no year, or no episode, go last and keep the order they were added in. */
 	const shown = $derived(
 		order === 'time'
 			? picked.toSorted((a, b) => yearOf(a) - yearOf(b))
 			: order === 'episode'
 				? picked.toSorted((a, b) => placeOf(a) - placeOf(b) || yearOf(a) - yearOf(b))
-				: picked
+				: order === 'grade'
+					? picked.toSorted((a, b) => (b.grade ?? 0) - (a.grade ?? 0) || yearOf(a) - yearOf(b))
+					: picked
 	);
 	/** One group per episode in reading order, when grouping by episode; otherwise a single group with no heading. */
 	const groups = $derived.by(() => {
@@ -80,7 +88,7 @@
 		return rooms;
 	});
 
-	const countOf = (k: ConceptKind) => CONCEPT_ART.filter((a) => a.kind === k).length;
+	const countOf = (k: ConceptKind) => hung.filter((a) => a.kind === k).length;
 
 	const titleOf = (a: ConceptArt) => (ko && a.ko ? a.ko : a.title);
 	function personOf(a: ConceptArt) {
@@ -88,7 +96,163 @@
 		return p ? (ko ? p.korean : p.name) : null;
 	}
 
+	/*
+	 * Grading (dev only, where the list can be written): right-click a picture, or hold a finger on it,
+	 * for a small menu that grades it 1 to 5 or takes it off the page. Keys 1 to 5 grade, 0 clears.
+	 */
+	const GRADES = [1, 2, 3, 4, 5] as const;
+	type Grade = (typeof GRADES)[number];
+	let menu = $state<{ art: ConceptArt; x: number; y: number; ox: string; oy: string } | null>(null);
+	let menuEl = $state<HTMLElement | null>(null);
+	let hot = $state<number | null>(null);
+	let just = $state<string | null>(null);
+	let leaving = $state<string | null>(null);
+	let note = $state<{ text: string; undo?: () => void } | null>(null);
+	let noteTimer: ReturnType<typeof setTimeout> | undefined;
+	let hold: ReturnType<typeof setTimeout> | undefined;
+	let held = false;
+	/** False while the finger that opened the menu is still down: its release must not press what appeared under it. */
+	let armed = true;
+	let downAt = { x: 0, y: 0 };
+
+	function say(text: string, undo?: () => void) {
+		clearTimeout(noteTimer);
+		note = { text, undo };
+		noteTimer = setTimeout(() => (note = null), undo ? 7000 : 3500);
+	}
+
+	async function save(a: ConceptArt, change: { grade?: Grade | null; hidden?: boolean }): Promise<boolean> {
+		try {
+			const res = await fetch(resolve('/api/concept'), {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ id: a.id, ...change })
+			});
+			if (!res.ok) throw new Error(String(res.status));
+			return true;
+		} catch {
+			say(ko ? '저장하지 못했다.' : 'Could not save that.');
+			return false;
+		}
+	}
+
+	function openMenu(a: ConceptArt, x: number, y: number) {
+		const w = 216;
+		const h = 150;
+		const left = Math.max(8, Math.min(x, innerWidth - w - 8));
+		const top = Math.max(8, Math.min(y, innerHeight - h - 8));
+		hot = null;
+		menu = { art: a, x: left, y: top, ox: `${x - left}px`, oy: `${y - top}px` };
+		requestAnimationFrame(() => menuEl?.focus());
+	}
+
+	const closeMenu = () => {
+		if (armed) menu = null;
+	};
+
+	async function setGrade(a: ConceptArt, g: Grade | null) {
+		if (!armed) return;
+		const before = a.grade;
+		closeMenu();
+		if (before === (g ?? undefined)) return;
+		a.grade = g ?? undefined;
+		just = a.id;
+		setTimeout(() => just === a.id && (just = null), 700);
+		if (!(await save(a, { grade: g }))) a.grade = before;
+	}
+
+	async function remove(a: ConceptArt) {
+		if (!armed) return;
+		closeMenu();
+		leaving = a.id;
+		try {
+			// before the save: the reload it causes can come back sooner than its answer
+			sessionStorage.setItem(UNDO_KEY, JSON.stringify({ id: a.id, at: Date.now() }));
+		} catch {
+			/* private mode: the offer just does not outlive a reload */
+		}
+		const saved = save(a, { hidden: true });
+		await new Promise((r) => setTimeout(r, 280));
+		a.hidden = true;
+		leaving = null;
+		if (!(await saved)) {
+			a.hidden = false;
+			sessionStorage.removeItem(UNDO_KEY);
+			return;
+		}
+		offerUndo(a.id);
+	}
+
+	/* Saving rewrites concept.json, and in dev that reloads this page's code under it. The offer to
+	   undo a removal is kept for a few seconds outside the component, so it is still there after. */
+	const UNDO_KEY = 'kingdom:concept-undo';
+	function offerUndo(id: string) {
+		const a = art.find((x) => x.id === id);
+		if (!a) return;
+		say(ko ? `“${titleOf(a)}” 내렸다.` : `Removed “${titleOf(a)}”.`, async () => {
+			note = null;
+			sessionStorage.removeItem(UNDO_KEY);
+			a.hidden = false;
+			if (!(await save(a, { hidden: false }))) a.hidden = true;
+		});
+	}
+	onMount(() => {
+		try {
+			const kept = JSON.parse(sessionStorage.getItem(UNDO_KEY) ?? 'null') as { id: string; at: number } | null;
+			if (kept && Date.now() - kept.at < 6000) offerUndo(kept.id);
+		} catch {
+			/* nothing kept */
+		}
+	});
+
+	function oncontext(e: MouseEvent, a: ConceptArt) {
+		if (!dev) return;
+		e.preventDefault();
+		if (!menu) openMenu(a, e.clientX, e.clientY);
+	}
+
+	/** A finger held still on a picture opens the same menu (iOS sends no contextmenu). */
+	function ondown(e: PointerEvent, a: ConceptArt) {
+		if (!dev || e.pointerType === 'mouse') return;
+		held = false;
+		downAt = { x: e.clientX, y: e.clientY };
+		clearTimeout(hold);
+		hold = setTimeout(() => {
+			held = true;
+			armed = false;
+			navigator.vibrate?.(8);
+			// above the finger, so the hand does not cover it
+			openMenu(a, downAt.x - 108, downAt.y - 170);
+		}, 480);
+	}
+	function onmove(e: PointerEvent) {
+		if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 10) clearTimeout(hold);
+	}
+	const onup = () => {
+		clearTimeout(hold);
+		if (!armed) setTimeout(() => (armed = true), 350);
+	};
+
+	function menuKey(e: KeyboardEvent) {
+		if (!menu) return;
+		if (e.key === 'Escape') closeMenu();
+		else if (/^[1-5]$/.test(e.key)) void setGrade(menu.art, Number(e.key) as Grade);
+		else if (e.key === '0') void setGrade(menu.art, null);
+		else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			const items = [...(menuEl?.querySelectorAll<HTMLElement>('button') ?? [])];
+			const at = items.indexOf(document.activeElement as HTMLElement);
+			const by = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+			items[(at + by + items.length) % items.length]?.focus();
+		} else return;
+		e.preventDefault();
+		e.stopPropagation();
+	}
+
 	function show(a: ConceptArt) {
+		if (held) {
+			held = false;
+			return;
+		}
 		open = a;
 		dialog?.showModal();
 	}
@@ -105,6 +269,8 @@
 	}
 </script>
 
+<svelte:window onpointerup={onup} onpointercancel={onup} />
+
 <svelte:head>
 	<title>{ko ? '콘셉트 아트' : 'Concept'} · King for All</title>
 	<meta
@@ -120,7 +286,19 @@
 		{#each items as a (a.id)}
 			{@const src = conceptSrc(a)}
 			<li>
-				<button type="button" class="tile" onclick={() => show(a)}>
+				<button
+					type="button"
+					class="tile"
+					class:gradable={dev}
+					class:leaving={leaving === a.id}
+					class:picked={menu?.art === a}
+					onclick={() => show(a)}
+					oncontextmenu={(e) => oncontext(e, a)}
+					onpointerdown={(e) => ondown(e, a)}
+					onpointermove={onmove}
+					onpointerup={onup}
+					onpointercancel={onup}
+				>
 					{#if src}
 						<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
 					{:else}
@@ -129,7 +307,14 @@
 					<span class="cap">
 						<span class="title">{titleOf(a)}</span>
 						<span class="subject">{a.subject}</span>
-						{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
+						<span class="meta">
+							{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
+							{#if a.grade}
+								<span class="pips" class:pop={just === a.id} role="img" aria-label={ko ? `점수 ${a.grade}` : `Grade ${a.grade} of 5`}>
+									{#each GRADES as n (n)}<i class:on={n <= a.grade}></i>{/each}
+								</span>
+							{/if}
+						</span>
 					</span>
 				</button>
 			</li>
@@ -148,10 +333,10 @@
 				: 'From the day a chariot came down the sky to the last night in a northern cave, in the order it happened. These are studies made in Midjourney, not the story’s finished stills.'}
 		</p>
 
-		{#if CONCEPT_ART.length}
+		{#if hung.length}
 			<div class="tabs" role="tablist">
 				<button type="button" role="tab" aria-selected={tab === 'all'} onclick={() => (tab = 'all')}>
-					{ko ? '전체' : 'All'} <span class="n">{CONCEPT_ART.length}</span>
+					{ko ? '전체' : 'All'} <span class="n">{hung.length}</span>
 				</button>
 				{#each CONCEPT_KINDS as k (k.id)}
 					<button type="button" role="tab" aria-selected={tab === k.id} onclick={() => (tab = k.id)}>
@@ -168,7 +353,7 @@
 		{/if}
 	</header>
 
-	{#if !CONCEPT_ART.length}
+	{#if !hung.length}
 		<section class="empty">
 			<p>{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}</p>
 			<div class="ghosts" aria-hidden="true">
@@ -207,6 +392,58 @@
 		{/each}
 	{/if}
 </main>
+
+{#if menu}
+	{@const a = menu.art}
+	<div class="scrim" role="presentation" onpointerdown={closeMenu} oncontextmenu={(e) => (e.preventDefault(), closeMenu())}></div>
+	<div
+		class="menu"
+		role="menu"
+		tabindex="-1"
+		aria-label={ko ? '그림 점수' : 'Grade this picture'}
+		bind:this={menuEl}
+		style:left="{menu.x}px"
+		style:top="{menu.y}px"
+		style:transform-origin="{menu.ox} {menu.oy}"
+		onkeydown={menuKey}
+	>
+		<p class="menu-title">{titleOf(a)}</p>
+		<div class="grades" role="group" onpointerleave={() => (hot = null)}>
+			{#each GRADES as n (n)}
+				<button
+					type="button"
+					role="menuitemradio"
+					aria-checked={a.grade === n}
+					aria-label={ko ? `${n}점` : `Grade ${n}`}
+					class:lit={n <= (hot ?? a.grade ?? 0)}
+					style:--i={n}
+					onpointerenter={() => (hot = n)}
+					onfocus={() => (hot = n)}
+					onclick={() => setGrade(a, n)}
+				>
+					{n}
+				</button>
+			{/each}
+		</div>
+		{#if a.grade}
+			<button type="button" role="menuitem" class="row" onclick={() => setGrade(a, null)}>
+				<span class="material-symbols-outlined" aria-hidden="true">backspace</span>
+				{ko ? '점수 지우기' : 'Clear grade'}
+			</button>
+		{/if}
+		<button type="button" role="menuitem" class="row danger" onclick={() => remove(a)}>
+			<span class="material-symbols-outlined" aria-hidden="true">delete</span>
+			{ko ? '이 그림 내리기' : 'Remove from the page'}
+		</button>
+	</div>
+{/if}
+
+{#if note}
+	<div class="note" role="status">
+		{note.text}
+		{#if note.undo}<button type="button" onclick={note.undo}>{ko ? '되돌리기' : 'Undo'}</button>{/if}
+	</div>
+{/if}
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <dialog
@@ -384,6 +621,256 @@
 		font-family: var(--ui);
 		font-size: 0.68rem;
 		color: var(--fg-dim);
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 0.8rem;
+	}
+
+	/* The grade: five small dots under the caption, as many filled as the grade. */
+	.pips {
+		display: inline-flex;
+		gap: 3px;
+	}
+
+	.pips i {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--fg-dim) 28%, transparent);
+	}
+
+	.pips i.on {
+		background: var(--grade);
+	}
+
+	.pips.pop i.on {
+		animation: pip 520ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+	}
+
+	.pips.pop i:nth-child(2) {
+		animation-delay: 50ms;
+	}
+	.pips.pop i:nth-child(3) {
+		animation-delay: 100ms;
+	}
+	.pips.pop i:nth-child(4) {
+		animation-delay: 150ms;
+	}
+	.pips.pop i:nth-child(5) {
+		animation-delay: 200ms;
+	}
+
+	@keyframes pip {
+		from {
+			scale: 0;
+		}
+		60% {
+			scale: 2.4;
+		}
+	}
+
+	.concept,
+	.menu {
+		--grade: #c8962e;
+	}
+
+	.tile.gradable {
+		-webkit-touch-callout: none;
+		user-select: none;
+	}
+
+	.tile img {
+		transition:
+			scale 260ms cubic-bezier(0.2, 0.8, 0.3, 1),
+			box-shadow 260ms ease;
+	}
+
+	.tile.picked img {
+		scale: 0.97;
+		box-shadow: 0 0 0 2px var(--grade);
+	}
+
+	.tile.leaving {
+		opacity: 0;
+		scale: 0.9;
+		filter: blur(6px);
+		transition:
+			opacity 260ms ease,
+			scale 260ms ease,
+			filter 260ms ease;
+	}
+
+	/* The menu grows out of the point that was pressed; its numbers arrive one after another. */
+	.scrim {
+		position: fixed;
+		inset: 0;
+		z-index: 60;
+	}
+
+	.menu {
+		position: fixed;
+		z-index: 61;
+		width: 216px;
+		padding: 0.45rem;
+		border: 1px solid var(--hairline);
+		border-radius: 14px;
+		background: color-mix(in srgb, var(--bg, #fff) 86%, transparent);
+		backdrop-filter: blur(18px) saturate(1.4);
+		box-shadow:
+			0 18px 50px rgb(0 0 0 / 0.28),
+			0 2px 6px rgb(0 0 0 / 0.12);
+		outline: none;
+		animation: menu-in 240ms cubic-bezier(0.2, 1.1, 0.3, 1);
+	}
+
+	@keyframes menu-in {
+		from {
+			opacity: 0;
+			scale: 0.6;
+		}
+	}
+
+	.menu-title {
+		margin: 0.1rem 0.35rem 0.4rem;
+		overflow: hidden;
+		font-family: var(--serif);
+		font-size: 0.74rem;
+		color: var(--fg-dim);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.grades {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 4px;
+		margin-bottom: 0.35rem;
+	}
+
+	.grades button {
+		aspect-ratio: 1;
+		border: 1px solid var(--hairline);
+		border-radius: 50%;
+		background: none;
+		color: var(--fg-dim);
+		font-family: var(--serif);
+		font-size: 0.86rem;
+		font-variant-numeric: lining-nums;
+		cursor: pointer;
+		animation: grade-in 320ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+		animation-delay: calc(var(--i) * 28ms + 40ms);
+		transition:
+			background-color 140ms ease,
+			border-color 140ms ease,
+			color 140ms ease,
+			scale 200ms cubic-bezier(0.3, 1.5, 0.5, 1);
+	}
+
+	@keyframes grade-in {
+		from {
+			opacity: 0;
+			scale: 0.3;
+			translate: 0 6px;
+		}
+	}
+
+	.grades button.lit {
+		border-color: var(--grade);
+		background: var(--grade);
+		color: #fff;
+	}
+
+	.grades button:hover,
+	.grades button:focus-visible {
+		scale: 1.12;
+		outline: none;
+	}
+
+	.grades button[aria-checked='true'] {
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--grade) 35%, transparent);
+	}
+
+	.menu .row {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		width: 100%;
+		padding: 0.4rem 0.45rem;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		color: var(--fg);
+		font-family: var(--ui);
+		font-size: 0.76rem;
+		text-align: left;
+		cursor: pointer;
+		animation: grade-in 300ms 200ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+	}
+
+	.menu .row .material-symbols-outlined {
+		font-size: 1rem;
+		opacity: 0.7;
+	}
+
+	.menu .row:hover,
+	.menu .row:focus-visible {
+		background: color-mix(in srgb, var(--fg-dim) 14%, transparent);
+		outline: none;
+	}
+
+	.menu .row.danger:hover,
+	.menu .row.danger:focus-visible {
+		background: color-mix(in srgb, #c0392b 14%, transparent);
+		color: #c0392b;
+	}
+
+	.note {
+		position: fixed;
+		bottom: 1.25rem;
+		left: 50%;
+		z-index: 62;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.5rem 0.9rem;
+		border-radius: 999px;
+		background: #1c1b19;
+		color: #f4f1ea;
+		font-family: var(--ui);
+		font-size: 0.76rem;
+		translate: -50% 0;
+		animation: note-in 260ms cubic-bezier(0.2, 1, 0.3, 1);
+	}
+
+	@keyframes note-in {
+		from {
+			opacity: 0;
+			translate: -50% 12px;
+		}
+	}
+
+	.note button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #e7b95a;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu,
+		.grades button,
+		.menu .row,
+		.note,
+		.pips.pop i.on {
+			animation: none;
+		}
 	}
 
 	.empty,

@@ -39,7 +39,8 @@
 		"episode": "Hodong",
 		"file": "nakrang-drum-01.jpg",
 		"url": "https://cdn.midjourney.com/fbb0e184-b5c9-4ba0-9d73-c72b029e4419/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"grade": 5
 	},
 	{
 		"id": "jumong-bow-dark-01",
@@ -63,7 +64,8 @@
 		"episode": "Jeon",
 		"file": "yushin-sword-stars-01.jpg",
 		"url": "https://cdn.midjourney.com/217fe6e9-fae5-4d21-8657-a0cbb67525f8/0_2.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"grade": 5
 	},
 	{
 		"id": "euija-sabi-hall-01",
@@ -97,7 +99,8 @@
 		"episode": "Maeso",
 		"file": "maeso-charge-02.jpg",
 		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_3.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"grade": 5
 	},
 	{
 		"id": "white-river-burning-ships-01",
@@ -381,7 +384,8 @@
 		"episode": "Queen Sunduk",
 		"file": "sunduk-golden-hour-02.jpg",
 		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"grade": 5
 	},
 	{
 		"id": "second-emperor-audience-01",
