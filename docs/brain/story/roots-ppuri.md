@@ -22,7 +22,7 @@ Read [Blood, ancestry and land](blood-ancestry-land.md) first. That note is what
 - At the end he goes home: "Word has gone round that he was born there. He was. He has not been back since he was a boy." A few hundred walk in from Hanbat (see [Hanbat](../world/hanbat.md)).
 - Euija, at the fall: "…That name was one I made up. When I was a prince on a mudbank."
 
-**2. Struck from the rolls: the ghost children** (Bihyung and Kim Yongsu episodes). Suulbu's purge writes "Jinji's man" beside a name, and then beside the children's.
+**2. Struck from the rolls: the ghost children** (Bihyung and Kim Yongsu episodes). Suul's purge writes "Jinji's man" beside a name, and then beside the children's.
 - "The older ones were simply left: no parents, no house, no name."
 - "In Silla a person with no name can't marry, can't hold a field, can't stand in the market without someone asking whose they are. So they live like ghosts. At some point they started calling themselves that. It was funnier than the alternative."
 - A father with one eye: "She's got no name. She can't even be buried properly. Give her back a name. That's all."
@@ -35,7 +35,7 @@ Read [Blood, ancestry and land](blood-ancestry-land.md) first. That note is what
 
 - **A name is owed to someone.** It is a debt, not an ornament. Gyebek pays his for the rest of his life.
 - **Ancestors are not a museum.** The dead are in the ground of your house and they hear (see [The tombs of the ancestors](../world/tombs.md)).
-- **The rootless are never the villains.** The story is on their side; it is the people who ask "whose are you?" as a weapon (Suulbu) who come out worst.
+- **The rootless are never the villains.** The story is on their side; it is the people who ask "whose are you?" as a weapon (Suul) who come out worst.
 - **What heals it is a root, not a rank.** Gyebek is not saved by title but by a word, a given name and his birthplace.
 
 ## Proposed (not canon until Heewon says so): the Christian answer

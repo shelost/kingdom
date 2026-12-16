@@ -1518,7 +1518,7 @@
 				}
 			],
 			"flagged": [
-				"Suulbu is a year younger and already sitting as if the chair next to the chair were his.",
+				"Suul is a year younger and already sitting as if the chair next to the chair were his.",
 				"Then one girl kills the other, and that is the end of that experiment."
 			],
 			"metrics": {
@@ -3697,10 +3697,10 @@
 								},
 								{
 									"kind": "scene",
-									"label": "Isabu's Order",
+									"label": "Isa's Order",
 									"words": 745,
 									"at": 602,
-									"ko": "이사부의 향도"
+									"ko": "이사의 향도"
 								},
 								{
 									"kind": "scene",
@@ -12021,7 +12021,7 @@
 									"label": "Family Dinner",
 									"words": 148,
 									"at": 1700,
-									"ko": "수을부의 저녁상"
+									"ko": "수을의 저녁상"
 								},
 								{
 									"kind": "scene",
@@ -12032,10 +12032,10 @@
 								},
 								{
 									"kind": "scene",
-									"label": "Suulbu's Hall",
+									"label": "Suul's Hall",
 									"words": 255,
 									"at": 2166,
-									"ko": "수을부의 대청"
+									"ko": "수을의 대청"
 								},
 								{
 									"kind": "scene",
@@ -12088,10 +12088,10 @@
 								},
 								{
 									"kind": "scene",
-									"label": "Suulbu's Fury",
+									"label": "Suul's Fury",
 									"words": 86,
 									"at": 3431,
-									"ko": "수을부의 분노"
+									"ko": "수을의 분노"
 								},
 								{
 									"kind": "scene",
@@ -13793,7 +13793,7 @@
 									"label": "Family Dinner",
 									"words": 197,
 									"at": 2849,
-									"ko": "수을부의 저녁상"
+									"ko": "수을의 저녁상"
 								},
 								{
 									"kind": "scene",

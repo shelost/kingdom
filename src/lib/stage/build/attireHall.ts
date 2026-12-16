@@ -981,7 +981,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'The chronicle’s board; Samguk Sagi 44, Biography of Sadaham',
 		note: 'A sky-blue coat, dark splinted guards on the forearms, a cuirass of grey iron lamellae with shoulder rows, a dark blue band tied round the brow and a crimson sash knotted in front, its ends to the knee. The armour is the lamellar coat Silla’s riders wore in his century. He is fifteen or sixteen when he wears it.',
 		look: ['A crimson sash over grey iron', 'Blue at the brow and in the coat', 'A head shorter than the generals: he is a boy', 'The crimson jougwan over the crescent headband'],
-		story: 'In 562 he begs leave to ride with Isabu against Daegaya, and is first through the gate with five thousand horse. He frees the three hundred captives given him as his reward, takes only poor land by the river, and dies at seventeen of grief for his friend Mugwan.',
+		story: 'In 562 he begs leave to ride with Isa against Daegaya, and is first through the gate with five thousand horse. He frees the three hundred captives given him as his reward, takes only poor land by the river, and dies at seventeen of grief for his friend Mugwan.',
 		board: '/ch_sadaham_armor.png',
 		...fig({
 			build: 'youth',

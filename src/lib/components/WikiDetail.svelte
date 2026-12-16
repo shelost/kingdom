@@ -114,6 +114,7 @@
 	import { groundOf } from '$lib/placeGround';
 	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
+	import { LAYER_LABEL, TRUTH_LABEL, namesOf } from '$lib/personNames';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -192,6 +193,10 @@
 	let birth = $derived(birthNameOf(entry));
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
+	/** Every name the person went by (`$lib/personNames`). */
+	let nameRows = $derived(hasHumanAge(entry) ? namesOf(entry) : []);
+	/** The entry whose late-revealed names the reader asked to see. */
+	let namesRevealedFor = $state<string | null>(null);
 	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
 	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
@@ -1556,6 +1561,57 @@
 		</div><!-- info -->
 
 		<div class="text expo">
+		{#if nameRows.length}
+			{@const hidden = nameRows.filter((r) => r.spoiler).length}
+			{@const showAll = namesRevealedFor === entry.id}
+			<section class="names">
+				<h2>{koMode ? '이름' : 'Names'} <span class="h2-ko">{koMode ? 'Names' : '이름'}</span></h2>
+				<table class="name-table">
+					<thead>
+						<tr>
+							<th>{koMode ? '이름' : 'Name'}</th>
+							<th>{koMode ? '뜻과 내력' : 'Meaning and origin'}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each nameRows as row, i (`${row.name}-${i}`)}
+							{#if !row.spoiler || showAll}
+								<tr class:spoiled={row.spoiler}>
+									<th scope="row" class="name-cell">
+										<span class="name-kind">{koMode ? row.kindKo : row.kind}</span>
+										{#if koMode && row.korean}
+											<span class="name-main">{row.korean}</span>
+											{#if row.name !== row.korean}<span class="name-sub">{row.name}</span>{/if}
+										{:else}
+											<span class="name-main">{row.name}</span>
+											{#if row.korean}<span class="name-sub">{row.korean}</span>{/if}
+										{/if}
+										{#if row.hanja}<span class="name-hanja">{row.hanja}</span>{/if}
+										{#if row.layer || row.truth}
+											<span class="name-tags">
+												{#if row.layer}<span class="name-layer layer-{row.layer}">{LAYER_LABEL[row.layer][koMode ? 'ko' : 'en']}</span>{/if}
+												{#if row.truth}<span class="name-truth truth-{row.truth}">{TRUTH_LABEL[row.truth][koMode ? 'ko' : 'en']}</span>{/if}
+											</span>
+										{/if}
+									</th>
+									<td class="name-why">
+										{#if koMode ? row.meaningKo : row.meaning}<span class="name-meaning">{koMode ? row.meaningKo : row.meaning}</span>{/if}
+										{#if koMode ? row.fromKo : row.from}<span class="name-from">{koMode ? row.fromKo : row.from}</span>{/if}
+										{#if koMode ? row.noteKo : row.note}<span class="name-note">{koMode ? row.noteKo : row.note}</span>{/if}
+									</td>
+								</tr>
+							{/if}
+						{/each}
+					</tbody>
+				</table>
+				{#if hidden && !showAll}
+					<button type="button" class="linkish names-reveal" onclick={() => (namesRevealedFor = entry.id)}>
+						{koMode ? `이야기 끝에 밝혀지는 이름 ${hidden}개 보기` : `Show ${hidden === 1 ? 'the name' : `${hidden} names`} the story reveals late`}
+					</button>
+				{/if}
+			</section>
+		{/if}
+
 		{#if entry.career?.length}
 			<section class="cv">
 				<h2>CV <span class="h2-ko">이력</span></h2>
@@ -3806,6 +3862,115 @@
 			border-radius: var(--radius-pill);
 			font-size: 0.8rem;
 			color: var(--fg-dim);
+		}
+	}
+
+	.name-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.85rem;
+		& thead th {
+			text-align: left;
+			font-weight: 500;
+			font-size: 0.72rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			padding: 0 0.6rem 0.4rem 0;
+			border-bottom: 1px solid var(--hairline);
+		}
+		& tbody th,
+		& td {
+			vertical-align: top;
+			text-align: left;
+			padding: 0.6rem 0.6rem 0.6rem 0;
+			border-bottom: 1px solid var(--hairline);
+		}
+	}
+	.name-cell {
+		width: 38%;
+		font-weight: 400;
+		& .name-kind {
+			display: block;
+			font-size: 0.7rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			margin-bottom: 0.2rem;
+		}
+		& .name-main {
+			display: block;
+			font-weight: 600;
+			color: var(--fg);
+		}
+		& .name-sub,
+		& .name-hanja {
+			display: block;
+			color: var(--fg-dim);
+		}
+	}
+	.name-why {
+		& span {
+			display: block;
+		}
+		& .name-meaning {
+			color: var(--fg);
+		}
+		& .name-from {
+			color: var(--fg-dim);
+			margin-top: 0.15rem;
+		}
+		& .name-note {
+			color: var(--fg-dim);
+			font-size: 0.78rem;
+			font-style: italic;
+			margin-top: 0.25rem;
+		}
+	}
+	.name-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin-top: 0.4rem;
+		& span {
+			white-space: nowrap;
+			padding: 0.05rem 0.45rem;
+			border: 1px solid var(--hairline);
+			border-radius: var(--radius-pill);
+			font-size: 0.7rem;
+			color: var(--fg-dim);
+		}
+		& .truth-record {
+			border-color: color-mix(in srgb, var(--fg) 35%, var(--hairline));
+			color: var(--fg);
+		}
+		& .truth-invention {
+			border-color: color-mix(in srgb, var(--invented-year, #e2709e) 50%, var(--hairline));
+			color: var(--invented-year, #e2709e);
+		}
+	}
+	tr.spoiled .name-main {
+		color: var(--k, var(--fg));
+	}
+	.names-reveal {
+		margin-top: 0.6rem;
+		font-size: 0.8rem;
+	}
+	@media (max-width: 520px) {
+		.name-table thead {
+			display: none;
+		}
+		.name-table tr {
+			display: block;
+			padding: 0.5rem 0;
+			border-bottom: 1px solid var(--hairline);
+		}
+		.name-table tbody th,
+		.name-table td {
+			display: block;
+			width: auto;
+			border: 0;
+			padding: 0.15rem 0;
 		}
 	}
 

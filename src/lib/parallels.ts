@@ -315,28 +315,28 @@ export const RHYMES: Rhyme[] = [
 		later: 'Yumjong',
 		move: 'escalation',
 		pattern:
-			'The loyal second. Suulbu takes Duduri and has him killed, and Gildal goes out after the body. Chunchu takes Yumjong, has the slogan beaten out of him once, and lets him go. Yumjong walks back up the hill. On the eighth night he disobeys Bidam, dies on Yushin’s sword in the outer ditch, and the hill is not the same rebellion after that. Suulbu spends the man. Chunchu spends him and still gets the use of him.'
+			'The loyal second. Suul takes Duduri and has him killed, and Gildal goes out after the body. Chunchu takes Yumjong, has the slogan beaten out of him once, and lets him go. Yumjong walks back up the hill. On the eighth night he disobeys Bidam, dies on Yushin’s sword in the outer ditch, and the hill is not the same rebellion after that. Suul spends the man. Chunchu spends him and still gets the use of him.'
 	},
 	{
-		earlier: 'Suulbu',
+		earlier: 'Suul',
 		later: 'Chunchu',
 		move: 'escalation',
 		pattern:
-			'The cunning mastermind. The stone-cold operator. Suulbu runs the purge, writes “Jinji’s man” beside the names he dislikes, and makes the king send the madman to fetch Gildal. Chunchu does not hold the knife. He sits in a radish cellar with one cup of tea, hears “a woman cannot rule well,” nods at the guard, and sends the second back with a sentence about a dying father. The cruelty is the courtesy afterward.'
+			'The cunning mastermind. The stone-cold operator. Suul runs the purge, writes “Jinji’s man” beside the names he dislikes, and makes the king send the madman to fetch Gildal. Chunchu does not hold the knife. He sits in a radish cellar with one cup of tea, hears “a woman cannot rule well,” nods at the guard, and sends the second back with a sentence about a dying father. The cruelty is the courtesy afterward.'
 	},
 	{
 		earlier: 'The Song of Bihyung, the Ghost Child',
 		later: 'Bidam’s banner',
 		move: 'pattern',
 		pattern:
-			'The winter he takes the High Councillor’s chair, the key comes with it. Supum never opened Suulbu’s chest. Bidam does, looking for a precedent, and finds a dusty book, 귀자 비형랑의 노래: a madman, forty masks, a bridge in a night, a second who is taken. He reads until the incense dies and locks it back up. The chronicle does not say the banner came out of the song.'
+			'The winter he takes the High Councillor’s chair, the key comes with it. Supum never opened Suul’s chest. Bidam does, looking for a precedent, and finds a dusty book, 귀자 비형랑의 노래: a madman, forty masks, a bridge in a night, a second who is taken. He reads until the incense dies and locks it back up. The chronicle does not say the banner came out of the song.'
 	},
 	{
 		earlier: 'Jinpyung',
 		later: 'Sunduk',
 		move: 'pattern',
 		pattern:
-			'The king who is not the target. The Ghost Children sit under Jinpyung’s city and want the Council, and Suulbu, undone. Bidam’s banner says a woman cannot govern, and the man he spends the ten days talking to is Yushin. The slogan names the throne. The war is with the favorite.'
+			'The king who is not the target. The Ghost Children sit under Jinpyung’s city and want the Council, and Suul, undone. Bidam’s banner says a woman cannot govern, and the man he spends the ten days talking to is Yushin. The slogan names the throne. The war is with the favorite.'
 	},
 	{
 		earlier: '귀자 (鬼子)',

@@ -5160,7 +5160,7 @@ export const PEOPLE: Person[] = [
 			}
 		],
 		events: [
-			{ year: 560, label: 'First Class hunt: ignores Isabu’s plan, takes a bear head-on, passes out standing.' },
+			{ year: 560, label: 'First Class hunt: ignores Isa’s plan, takes a bear head-on, passes out standing.' },
 			{ year: 562, label: 'Leads the vanguard that takes Great Gaya.' },
 			{ year: 564, label: 'Dies mourning his sworn friend Mugwan.' }
 		],
@@ -6448,7 +6448,7 @@ export const PEOPLE: Person[] = [
 		quote: "A kingdom is a ledger. Keep it balanced.",
 		voice:
 			'Dry, watchful, amused; asks short questions and listens to the whole answer; never raises his voice, because he learned at eleven that the room would rather he didn’t. Korean: royal 하게체, plain 반말 to boys and family.',
-		arc: 'Son of Dongnyun, who died when he was four; raised by his uncle Saryun, who tied back his sleeves at night so he would not trip. Crowned at eleven in his uncle’s place because a boy is easier to steer, with Saryun brought in under guard to watch. Longest reign in Silla’s annals. At twenty-six, told by an old palace maid what his uncle did to Dohwa, he went looking for her and found her dying beside his cousin Yongsu; they made up the river-bank story together and he took the boy into the palace, told him in a small room that they were cousins, and gave the palace his mother’s nickname, Bihyung, so nobody would hear the sutra name. At family suppers he threatened to marry Chunmyung to the madman to make her eat her fish; in 602 he did it, as a quiet rehabilitation of his uncle’s line (“I can’t give it back a crown. I can give it a princess”). When Suulbu objected, he asked after Suulbu’s own daughter and “that Gaya boy,” and the High Councillor lost a sentence. Never told of the Ghost Children, he sent Bihyung after Gildal at the Council’s demand and hugged him in front of the hall when the madman rode the body through the city. Afterwards, when Yongsu tried to confess, he stopped him and asked only whether he would serve for life and whether he loved Chunmyung: “That’s all a clerk needs.” He died old, in his own house, with his name, as his daughter had made Yongsu promise. Kept the peninsula quiet while bone rank hardened into law; when he died without a son, the Harmony Council had to invent a queen rather than admit the covenant was broken.',
+		arc: 'Son of Dongnyun, who died when he was four; raised by his uncle Saryun, who tied back his sleeves at night so he would not trip. Crowned at eleven in his uncle’s place because a boy is easier to steer, with Saryun brought in under guard to watch. Longest reign in Silla’s annals. At twenty-six, told by an old palace maid what his uncle did to Dohwa, he went looking for her and found her dying beside his cousin Yongsu; they made up the river-bank story together and he took the boy into the palace, told him in a small room that they were cousins, and gave the palace his mother’s nickname, Bihyung, so nobody would hear the sutra name. At family suppers he threatened to marry Chunmyung to the madman to make her eat her fish; in 602 he did it, as a quiet rehabilitation of his uncle’s line (“I can’t give it back a crown. I can give it a princess”). When Suul objected, he asked after Suul’s own daughter and “that Gaya boy,” and the High Councillor lost a sentence. Never told of the Ghost Children, he sent Bihyung after Gildal at the Council’s demand and hugged him in front of the hall when the madman rode the body through the city. Afterwards, when Yongsu tried to confess, he stopped him and asked only whether he would serve for life and whether he loved Chunmyung: “That’s all a clerk needs.” He died old, in his own house, with his name, as his daughter had made Yongsu promise. Kept the peninsula quiet while bone rank hardened into law; when he died without a son, the Harmony Council had to invent a queen rather than admit the covenant was broken.',
 		stages: [
 			{
 				id: 'prince',
@@ -6464,7 +6464,7 @@ export const PEOPLE: Person[] = [
 			{ year: 572, label: 'His father Dongnyun dies; his uncle Saryun raises him.' },
 			{ year: 579, label: 'Ascends the throne at eleven, the morning after his uncle is carried out.' },
 			{ year: 594, label: 'Finds the dying Dohwa and her son Yongsu; brings the boy to the palace and tells him they are cousins.' },
-			{ year: 602, label: 'Arranges Chunmyung’s marriage to Bihyung; silences Suulbu with “that Gaya boy.”' },
+			{ year: 602, label: 'Arranges Chunmyung’s marriage to Bihyung; silences Suul with “that Gaya boy.”' },
 			{ year: 632, label: 'Dies after fifty-three years; Sunduk succeeds.' }
 		],
 		career: [
@@ -8010,7 +8010,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'True Bone (진골)',
 		tagline: 'Harmony Councillor — counted among the six when Sungman’s name circled the room.',
 		quote: 'Unanimity is a roof. One hole is rain.',
-		arc: 'Takes the bridge builder Gildal into his house as an adopted son at King Jinpyung’s request, and when Gildal’s gate is empty he writes to the Council within the hour. He rides at the back of the forty that run Gildal down, hears the dying man shout a name from the top of Suulbu’s list, the one never crossed off, and says nothing for fifty years. Survives everything after by bowing to everybody. Half a century later Chunchu, very politely, asks him in open Council whatever became of that son, and his sleeve goes up first for the bill that takes the houses’ riders.',
+		arc: 'Takes the bridge builder Gildal into his house as an adopted son at King Jinpyung’s request, and when Gildal’s gate is empty he writes to the Council within the hour. He rides at the back of the forty that run Gildal down, hears the dying man shout a name from the top of Suul’s list, the one never crossed off, and says nothing for fifty years. Survives everything after by bowing to everybody. Half a century later Chunchu, very politely, asks him in open Council whatever became of that son, and his sleeve goes up first for the bill that takes the houses’ riders.',
 		events: [
 			{ year: 602, label: 'Adopts Gildal at the king’s request.' },
 			{ year: 602, label: 'Rides behind Bihyung to run Gildal down; hears the name Yongsu and keeps it.' },
@@ -9127,8 +9127,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'noribu',
 		gender: 'm',
-		name: 'Kim Noribu',
-		korean: '김노리부',
+		name: 'Kim Nori',
+		korean: '김노리',
 		kingdom: 'gaya',
 		clan: 'clan-geumgwan-kim',
 		boneRank: 'True Bone (진골)',
@@ -9141,7 +9141,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'muduk', role: 'Brother' },
 			{ id: 'muryuk', role: 'Brother' }
 		],
-		aliases: ['Kim Noribu', 'Noribu', 'Nojong', 'Kim Nojong', '노리부', '노종']
+		aliases: ['Kim Nori', 'Nori', 'Noribu', 'Kim Noribu', 'Nojong', 'Kim Nojong', '김노리', '노리부', '노종', '奴宗']
 	},
 	{
 		id: 'muduk',
@@ -9153,7 +9153,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'True Bone (진골)',
 		tagline: 'Second son of the last Gaya king — learned the Surabol accent first.',
 		voice: 'The middle brother: wants what the eldest wants, teases the youngest, corrects everyone’s vowels. Korean: Gaya dialect 반말, sliding into Surabol speech.',
-		arc: 'Second of King Guhae’s three sons. Follows Noribu in everything, learns the Silla accent before anyone, and corrects Muryuk’s vowels during his own wedding speech.',
+		arc: 'Second of King Guhae’s three sons. Follows Nori in everything, learns the Silla accent before anyone, and corrects Muryuk’s vowels during his own wedding speech.',
 		family: [
 			{ id: 'guhae', role: 'Father' },
 			{ id: 'noribu', role: 'Brother' },
@@ -9257,9 +9257,9 @@ export const PEOPLE: Person[] = [
 		id: 'sukhuljong',
 		avatar: '/ch_sulkhuljong.png',
 		gender: 'm',
-		name: 'Prince Suulbu',
-		korean: '수을부',
-		hanja: '首乙夫',
+		name: 'Prince Suul',
+		korean: '수을',
+		hanja: '首乙',
 		kingdom: 'silla',
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'True Bone (진골)',
@@ -9284,7 +9284,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'manho', role: 'Sister' },
 			{ id: 'manmyung', role: 'Daughter' }
 		],
-		aliases: ['Suulbu', 'Prince Suulbu', '수을부', '首乙夫', 'Sukhuljong', 'Prince Sukhuljong', '숙흘종', '肅訖宗'],
+		aliases: ['Suul', 'Prince Suul', '수을', '首乙', 'Suulbu', 'Prince Suulbu', '수을부', '首乙夫', 'Sukhuljong', 'Prince Sukhuljong', '숙흘종', '肅訖宗'],
 		born: 535,
 		bornInvented: true,
 		bornApprox: true,
@@ -9511,9 +9511,9 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'isabu',
 		gender: 'm',
-		name: 'Isabu',
-		korean: '이사부',
-		hanja: '異斯夫',
+		name: 'Isa',
+		korean: '이사',
+		hanja: '異斯',
 		title: 'General of Silla',
 		kingdom: 'silla',
 		tagline: 'Took an island with wooden lions, and Gaya with a white banner.',
@@ -9526,7 +9526,7 @@ export const PEOPLE: Person[] = [
 			{ year: 560, label: 'Walks First Class into the forest hunt; Sadaham does not read the plan.' },
 			{ year: 562, label: 'Commands the Gaya campaign; Sadaham rides first.' }
 		],
-		aliases: ['Isabu', '이사부', '異斯夫', 'Taejong Isabu']
+		aliases: ['Isa', 'General Isa', 'Isabu', '이사부', '異斯夫', 'Taejong', '태종', '苔宗']
 	},
 	{
 		id: 'usanchief',
@@ -9538,8 +9538,8 @@ export const PEOPLE: Person[] = [
 		quote: 'Those are not alive. Tell me they are not alive.',
 		nature: 'Island-proud. Folds when the story is bigger than the cliff.',
 		voice: 'Loud, then small. Korean: 반말.',
-		arc: 'Holds Usan by sea and cliff. Isabu beaches wooden lions. He surrenders. Tribute every year after.',
-		events: [{ year: 512, label: 'Bows to Isabu’s wooden lions.' }],
+		arc: 'Holds Usan by sea and cliff. Isa beaches wooden lions. He surrenders. Tribute every year after.',
+		events: [{ year: 512, label: 'Bows to Isa’s wooden lions.' }],
 		aliases: ['Usan Chief', '우산국주', 'King of Usan']
 	},
 	{
@@ -9747,9 +9747,9 @@ export const PEOPLE: Person[] = [
 		id: 'jinheung',
 		gender: 'm',
 		avatar: '/ch_jinheung.png',
-		name: 'Kim Sumekbu',
-		korean: '김심맥부',
-		hanja: '金深麥夫',
+		name: 'Kim Sumek',
+		korean: '김심맥',
+		hanja: '金深麥',
 		title: '24th sovereign of Silla',
 		epithet: 'The Cloud King',
 		kingdom: 'silla',
@@ -9757,15 +9757,15 @@ export const PEOPLE: Person[] = [
 		died: 576,
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'Sacred Bone (성골)',
-		tagline: 'Sumekbu of the Sukhuljong house — the Cloud King who loved a Baekje girl, then ordered her father killed.',
+		tagline: 'Sumek of the Sukhuljong house — the Cloud King who loved a Baekje girl, then ordered her father killed.',
 		quote: "I was with her. I wasn’t even looking at the river.",
 		voice:
 			'Imperious and practical until he isn’t; he makes a cruelty sound like procedure, except once, in a ditch, when the procedure is a friend. Korean: royal 반말 and 하게체, slipping to 해요체 with Buyeo.',
-		arc: 'Personal name Sumekbu (심맥부), of the Sukhuljong house, same as his brother Suulbu. Temple name Jinhung. Crowned at six in a crown that did not fit. His brother kept the house; he kept the border. After Bald Mountain, King Sung gave him a daughter. He spent a year in her rooms and called it peace. Then Baekje marched, and he read the gift as a trick, and he made a slave cut the man who had been his friend. He finished Gaya afterward, because that is what he was for. When his eldest son died he shaved his head so the crown would have somewhere else to sit, and took the monk-name Dharma Cloud. The court kept calling him Majesty. He kept answering to the other thing.',
+		arc: 'Personal name Sumek (심맥), of the Sukhuljong house, same as his brother Suul. Temple name Jinhung. Crowned at six in a crown that did not fit. His brother kept the house; he kept the border. After Bald Mountain, King Sung gave him a daughter. He spent a year in her rooms and called it peace. Then Baekje marched, and he read the gift as a trick, and he made a slave cut the man who had been his friend. He finished Gaya afterward, because that is what he was for. When his eldest son died he shaved his head so the crown would have somewhere else to sit, and took the monk-name Dharma Cloud. The court kept calling him Majesty. He kept answering to the other thing.',
 		events: [
 			{ year: 540, label: 'Crowned at six. The crown is too big.' },
 			{ year: 551, label: 'Bald Mountain with King Sung; takes the Han; marries Sung’s daughter.' },
-			{ year: 552, label: 'A soft year. Suulbu keeps the house. And the river.' },
+			{ year: 552, label: 'A soft year. Suul keeps the house. And the river.' },
 			{ year: 554, label: 'Baekje marches. He orders King Sung killed, and does not watch it dry-eyed.' },
 			{ year: 562, label: 'Takes Great Gaya. Sadaham cuts the ropes.' },
 			{ year: 568, label: 'The four stones.' },
@@ -9791,8 +9791,8 @@ export const PEOPLE: Person[] = [
 			{
 				id: 'boy',
 				until: 540,
-				name: 'Sumekbu',
-				korean: '심맥부',
+				name: 'Sumek',
+				korean: '심맥',
 				title: 'Ipjong’s son',
 				label: 'Before the crown',
 				avatar: '/ch_jinheung_young.png'
@@ -9844,11 +9844,15 @@ export const PEOPLE: Person[] = [
 			'King Jinhung',
 			'Jinhung',
 			'Jinheung',
+			'Sumek',
 			'Sumekbu',
 			'Kim Sumekbu',
-			'Sammaekjong',
 			'심맥부',
 			'김심맥부',
+			'Kim Sumek',
+			'Sammaekjong',
+			'심맥',
+			'김심맥',
 			'삼맥종',
 			'숙흘종',
 			'the Cloud King',
@@ -9950,7 +9954,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Beopheung’s brother — the father who never wore the crown his sons would.',
 		voice: 'Quiet, household. Korean: 하오체.',
-		arc: 'Second son of King Jijeung, brother of King Beopheung. The records also call him Sabuji. He dies three years before Beopheung, so the crown skips him and sits on his seven-year-old, Sumekbu. The house still counts from him: Sukhuljong, the Galmunwang title, the sister who marries the next generation.',
+		arc: 'Second son of King Jijeung, brother of King Beopheung. The records also call him Sabuji. He dies three years before Beopheung, so the crown skips him and sits on his seven-year-old, Sumek. The house still counts from him: Sukhuljong, the Galmunwang title, the sister who marries the next generation.',
 		family: [
 			{ id: 'jijeung', role: 'Father' },
 			{ id: 'beopheung', role: 'Brother' },
@@ -9974,7 +9978,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Beopheung’s daughter; she held the crown until her boy’s head fit it.',
 		voice: 'Low, patient, a mother who has already decided. Korean: 하게체.',
-		arc: 'Daughter of King Beopheung, wife of his brother Ipjong — Sacred Bone counting as the house counts. When Beopheung dies without a son she puts the crown on six-year-old Sumekbu and rules as queen dowager until he is old enough to look at a map. Consort and regent, never a queen regnant. Mother of Sumekbu, Suulbu, and Lady Manho.',
+		arc: 'Daughter of King Beopheung, wife of his brother Ipjong — Sacred Bone counting as the house counts. When Beopheung dies without a son she puts the crown on six-year-old Sumek and rules as queen dowager until he is old enough to look at a map. Consort and regent, never a queen regnant. Mother of Sumek, Suul, and Lady Manho.',
 		family: [
 			{ id: 'beopheung', role: 'Father' },
 			{ id: 'ipjong', role: 'Husband' },
@@ -9996,7 +10000,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Ipjong’s daughter, Dongnyun’s wife — mother of the three brothers who split a generation.',
 		voice: 'Quiet court 해요체.',
-		arc: 'Daughter of Galmunwang Ipjong, sister of Sumekbu and Suulbu. She marries Crown Prince Dongnyun and bears Baekjung, Baekban, and Gukban. The annals also call her Manneyong. After Dongnyun dies young she is the mother the three brothers still have.',
+		arc: 'Daughter of Galmunwang Ipjong, sister of Sumek and Suul. She marries Crown Prince Dongnyun and bears Baekjung, Baekban, and Gukban. The annals also call her Manneyong. After Dongnyun dies young she is the mother the three brothers still have.',
 		family: [
 			{ id: 'ipjong', role: 'Father' },
 			{ id: 'jiso', role: 'Mother' },
@@ -10106,8 +10110,8 @@ export const PEOPLE: Person[] = [
 		died: 572,
 		tagline: 'The eldest. The chair was his. Then it wasn’t.',
 		quote: 'Tell the boy I tied his sleeve.',
-		voice: 'Quiet, household, a little shy of his father. Korean: 해요체 to Sumekbu, 반말 to Saryun.',
-		arc: 'Eldest son of Sumekbu. Married Lady Manho, his father’s sister, the way Sacred Bone counts. He dies while the four stones are still new, leaving a four-year-old Baekjung and a brother who will sit the chair instead. The robe comes after him.',
+		voice: 'Quiet, household, a little shy of his father. Korean: 해요체 to Sumek, 반말 to Saryun.',
+		arc: 'Eldest son of Sumek. Married Lady Manho, his father’s sister, the way Sacred Bone counts. He dies while the four stones are still new, leaving a four-year-old Baekjung and a brother who will sit the chair instead. The robe comes after him.',
 		events: [{ year: 572, label: 'Dies. Baekjung is four. Saryun is next.' }],
 		family: [
 			{ id: 'jinheung', role: 'Father' },
@@ -10228,28 +10232,30 @@ export const PEOPLE: Person[] = [
 		died: 653,
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'True Bone (진골)',
-		tagline: 'Yongsu for Silla, Bihyung for the hut; played the madman for forty years so nobody would count his house.',
+		tagline: 'Yongsu for Silla, Kogasi for the lane, Bihyung for the palace, Yongchun for himself; played the madman for forty years so nobody would count his house.',
 		quote: 'That room eats the men who amuse it. Stay out of that room.',
 		nature:
 			'Brilliant and strange. Up past midnight in the reeds with things nobody else can see, and loud about it, so the night watch can hear. Faster at a ledger than any clerk; useless at being looked at. Loves his boy in a sideways, distracted, total way.',
 		voice:
 			'In public the madman: chatty, cheerful, talking to rafters, streams and pillars, laughing a beat late. In private plain, quiet, a little dry, and always counting; he says the hard thing once and doesn’t repeat it. Korean: soft 반말 to his son, half to himself; childlike 해요체 to the king in public, plain speech to Jinpyung alone.',
-		arc: 'The record: Dohwa keeps her word to the dead King Jinji’s ghost, and the child of seven nights of coloured cloud is Bihyung, who hears the dead. At fifteen he grabs King Jinpyung’s bridle on a river bank that then falls into the river, and the king brings the fatherless boy to the palace as a servant. The pages salt his shoes and throw him in the pond in a sack; he comes up laughing and passes on a message from their grandfather. He runs with the goblins in the Hwangchun reeds, who call themselves the ghost’s children, plays the madman when the sonless court starts counting heirs, builds the Ghost Bridge in one night, brings the goblin Gildal to court and has him killed when he runs as a fox. Princess Chunmyung catches him doing the masons’ sums on the bridge, courts him there for a month, and proposes because her feet are cold; Chunchu grows up ashamed of him, and thinks him a madman. After Gildal he still vanishes into the woods for days to feed the remaining Ghost Children; he never tells the boy, so the boy can be free of the story. Queen Sunduk, having ordered the truth out of Chunmyung by royal decree, brings him out of the reeds in 632, restores the name Yongsu, makes him Chief Architect of Silla and sets the old Ghost Children and their descendants over her building; asked whether Chunchu knows, he says “No. Only the stories.” The truth, which he tells his son on a bluff above the river on the night of Gotaso’s lotuses in 642: he is Jinji’s living son, born in 579 in his mother’s hut after the king kept her in the palace against her will; her husband left. An old palace maid brought the name Yongsu, the sutra name Jinji had meant for his first son (“it belongs to Silla”); Dohwa took it grudgingly and called him Bihyung at home for his nose. She told him he had no father. Jinpyung, told by the same maid, found them in 594 with Dohwa dying (“be strange; nobody kills the strange boy”), and in a small room told the boy they were cousins and that the Council was still erasing Jinji’s line; he gave the palace the nickname so nobody would hear the sutra name. At seventeen Gildal found him on the river bank and called him Majesty, and led him through the culvert under the west wall to the Ghost Children (귀자): orphans of High Councillor Suulbu’s purge of “Jinji’s men,” living nameless, in dokkaebi masks, who wanted his blood restored so their own could be. The Restoration Faction against the Council Faction. He loved his cousin and told them “not yet” for years, while their masked hands built the bridge and worked his miracles and Gildal came to court as the goblin “turned into a man.” When the red-mask boy was caught and blurted the Restoration and Gildal’s name, Gildal left his gate to break him out; the Council made Jinpyung order Bihyung to bring him back dead, and called refusal a confession. On the south road Yongsu weeps and offers to storm the Moon Palace that night; Gildal, also in tears, forbids it — stay in the king’s good graces, prove a good son does not pay for a bad father, carry the mission from inside the palace — then sets the knife himself (“It was an honour… we’ll meet again, up there; I won’t be late”) and shouts that the bloodline of Kim Yongsu will be restored; only Imjong understood. Yongsu cut his throat, then rode the body through every ward of Surabol screaming “Long live King Jinpyung,” clearing himself and telling the masks to stand down from the plot. The song says that is why the ghosts fear the name Bihyung; the truth is he kept going to them in the woods. He tried to tell Jinpyung; the king stopped him and asked only whether he would serve for life and whether he loved Chunmyung. The ghost-whisperer act and every miracle were his own design. In the record he is the handsome, charming servant who makes the princess Dukman eat her radish; in 602 Jinpyung arranges his marriage to Chunmyung, who follows him down the culvert, finds the plot, and keeps it for a promise. At his son’s wedding in 625 the ninety-year-old Suulbu stops his chair and asks if he was ever mad; he answers “Ask the fox.” Gildal’s death mirrors On Gunhae’s for Chunchu: the loyal man takes the cost, the clever master weeps and accepts (“I’ll make sure your name is remembered for all time”), and the Samguk Yusa keeps Gildal’s name. He tells the true stories to his grandson Bupmin as dreams. Chunmyung knew before she married him; Sunduk ordered the rest out of her sister by royal decree, and wrote the ghost story with Yongsu that winter. His credo, “I have no such thing as pride, only my goal,” becomes Chunchu’s. He and Chunmyung die side by side in 653, the afternoon the Council names Chunchu heir. Kangrim takes him and Haewonmek takes her; Kangrim’s question is “Who is Bihyung?”, and he answers it a year later on the Ghost Bridge while his son is crowned: “A story. Better than me.”',
+		arc: 'The record: Dohwa keeps her word to the dead King Jinji’s ghost, and the child of seven nights of coloured cloud is Bihyung, who hears the dead. At fifteen he grabs King Jinpyung’s bridle on a river bank that then falls into the river, and the king brings the fatherless boy to the palace as a servant. The pages salt his shoes and throw him in the pond in a sack; he comes up laughing and passes on a message from their grandfather. He runs with the goblins in the Hwangchun reeds, who call themselves the ghost’s children, plays the madman when the sonless court starts counting heirs, builds the Ghost Bridge in one night, brings the goblin Gildal to court and has him killed when he runs as a fox. Princess Chunmyung catches him doing the masons’ sums on the bridge, courts him there for a month, and proposes because her feet are cold; Chunchu grows up ashamed of him, and thinks him a madman. After Gildal he still vanishes into the woods for days to feed the remaining Ghost Children; he never tells the boy, so the boy can be free of the story. Queen Sunduk, having ordered the truth out of Chunmyung by royal decree, brings him out of the reeds in 632, restores the name Yongsu, makes him Chief Architect of Silla and sets the old Ghost Children and their descendants over her building; asked whether Chunchu knows, he says “No. Only the stories.” The truth, which he tells his son on a bluff above the river on the night of Gotaso’s lotuses in 642: he is Jinji’s living son, born in 579 in his mother’s hut after the king kept her in the palace against her will; her husband left. An old palace maid brought the name Yongsu, the sutra name Jinji had meant for his first son (“it belongs to Silla”); Dohwa took it grudgingly and at home called him Kkotgassi, flower child (꽃갓이): even from a rotten seed, let him bloom. The lane heard Kogasi, nose-thorn (코가시), and made it about his nose; nobody learns otherwise until Kangrim reads the name from the register of the dead. She told him he had no father. Jinpyung, told by the same maid, found them in 594 with Dohwa dying (“be strange; nobody kills the strange boy”), and in a small room told the boy they were cousins and that the Council was still erasing Jinji’s line; he put the street name Kogasi into characters by meaning, 鼻荊, Bihyung, and gave the palace that, so nobody would hear the sutra name. In 602 he shows Chunmyung the Spring and Autumn Annals, a world where a man rises by what he does and not by his bone, and takes a name of his own out of it: Yongchun, Dragon Spring. A year later he names his son from the same book. At seventeen Gildal found him on the river bank and called him Majesty, and led him through the culvert under the west wall to the Ghost Children (귀자): orphans of High Councillor Suul’s purge of “Jinji’s men,” living nameless, in dokkaebi masks, who wanted his blood restored so their own could be. The Restoration Faction against the Council Faction. He loved his cousin and told them “not yet” for years, while their masked hands built the bridge and worked his miracles and Gildal came to court as the goblin “turned into a man.” When the red-mask boy was caught and blurted the Restoration and Gildal’s name, Gildal left his gate to break him out; the Council made Jinpyung order Bihyung to bring him back dead, and called refusal a confession. On the south road Yongsu weeps and offers to storm the Moon Palace that night; Gildal, also in tears, forbids it — stay in the king’s good graces, prove a good son does not pay for a bad father, carry the mission from inside the palace — then sets the knife himself (“It was an honour… we’ll meet again, up there; I won’t be late”) and shouts that the bloodline of Kim Yongsu will be restored; only Imjong understood. Yongsu cut his throat, then rode the body through every ward of Surabol screaming “Long live King Jinpyung,” clearing himself and telling the masks to stand down from the plot. The song says that is why the ghosts fear the name Bihyung; the truth is he kept going to them in the woods. He tried to tell Jinpyung; the king stopped him and asked only whether he would serve for life and whether he loved Chunmyung. The ghost-whisperer act and every miracle were his own design. In the record he is the handsome, charming servant who makes the princess Dukman eat her radish; in 602 Jinpyung arranges his marriage to Chunmyung, who follows him down the culvert, finds the plot, and keeps it for a promise. At his son’s wedding in 625 the ninety-year-old Suul stops his chair and asks if he was ever mad; he answers “Ask the fox.” Gildal’s death mirrors On Gunhae’s for Chunchu: the loyal man takes the cost, the clever master weeps and accepts (“I’ll make sure your name is remembered for all time”), and the Samguk Yusa keeps Gildal’s name. He tells the true stories to his grandson Bupmin as dreams. Chunmyung knew before she married him; Sunduk ordered the rest out of her sister by royal decree, and wrote the ghost story with Yongsu that winter. His credo, “I have no such thing as pride, only my goal,” becomes Chunchu’s. He and Chunmyung die side by side in 653, the afternoon the Council names Chunchu heir. Kangrim takes him and Haewonmek takes her; Kangrim’s question is “Who is Bihyung?”, and he answers it a year later on the Ghost Bridge while his son is crowned: “A story. Better than me.”',
 		events: [
 			{ year: 579, label: 'Born in his mother’s hut in Saryang ward, the summer the Council takes his father’s crown. The record makes him a ghost’s son.' },
 			{ year: 594, label: 'Fifteen. Jinpyung finds him at his dying mother’s side; the river-bank “chance meeting” is agreed on the walk back. Palace servant.' },
-			{ year: 594, label: 'Jinpyung tells him in a small room that they are cousins, and gives the palace his mother’s nickname, Bihyung.' },
+			{ year: 594, label: 'Jinpyung tells him in a small room that they are cousins, and puts the street name Kogasi into characters for the palace: 鼻荊, Bihyung.' },
+			{ year: 602, label: 'Reads the Spring and Autumn Annals to Chunmyung on the bridge and names himself Yongchun, Dragon Spring.' },
 			{ year: 596, label: 'Gildal calls him Majesty on the river bank and takes him under the west wall to the Ghost Children.' },
 			{ year: 602, label: 'The Ghost Bridge in one night, built by the masks; Gildal comes to court “turned into a man”; Princess Chunmyung chooses him, knowing.' },
 			{ year: 603, label: 'Father of Kim Chunchu.' },
 			{ year: 612, label: 'The night stones — “Stay out of that room.”' },
-			{ year: 625, label: 'At Chunchu’s wedding, Suulbu asks if he was ever mad: “Ask the fox, my lord.”' },
+			{ year: 625, label: 'At Chunchu’s wedding, Suul asks if he was ever mad: “Ask the fox, my lord.”' },
 			{ year: 618, label: 'Madman — walks Chunchu to the Hwarang gate, Class 59; the boy calls him the steward.' },
 			{ year: 602, label: 'Ordered to bring back Gildal dead; Gildal forbids a rising and sets the knife; Yongsu rides the body through Surabol crying “Long live King Jinpyung.” Jinpyung stops his confession and asks only two questions.' },
 			{ year: 632, label: 'Queen Sunduk, having ordered the truth from Chunmyung, restores the name Yongsu and makes him Chief Architect; the Ghost Children and their descendants become the builders.' },
 			{ year: 642, label: 'The night of Gotaso’s lotuses: tells Chunchu the truth on the bluff above the river (told in full on the morning of Chunchu’s coronation).' },
 			{ year: 645, label: 'Oversees the two hundred workmen raising the nine-storey pagoda of Hwangnyong Temple.' },
-			{ year: 653, label: 'Dies beside Chunmyung the afternoon the Council names Chunchu heir. Kangrim asks: “Who is Bihyung?”' }
+			{ year: 653, label: 'Dies beside Chunmyung the afternoon the Council names Chunchu heir. Kangrim asks: “Who is Bihyung?”' },
+			{ year: 654, label: 'On the Ghost Bridge Kangrim reads him the name his mother gave: Kkotgassi, flower child.' }
 		],
 		family: [
 			{ id: 'jinji', role: 'Father' },
@@ -10271,8 +10277,20 @@ export const PEOPLE: Person[] = [
 			'비형',
 			'비형랑',
 			'鼻荊',
-			'鼻荊郞'
-		]
+			'鼻荊郞',
+			'Kogasi',
+			'코가시',
+			'Yongchun',
+			'Kim Yongchun',
+			'용춘',
+			'김용춘',
+			'龍春',
+			'Kkotgassi',
+			'꽃갓이',
+			'Chunmyungbu',
+			'천명부'
+		],
+		sobriquets: ['The Ghost Child', '귀자', 'The Madman of Surabol', 'The man with a thousand names', 'Chunmyungbu', '천명부']
 	},
 	{
 		id: 'dohwa',
@@ -10291,7 +10309,7 @@ export const PEOPLE: Person[] = [
 			'A commoner of Saryang ward, famously beautiful, more famously stubborn. Not afraid of a king, not afraid of a ghost; afraid only of breaking her word.',
 		voice:
 			'Plain, steady, never raises her voice; every answer is shorter than the question. Korean: polite 해요체 that does not bend.',
-		arc: 'The Samguk Yusa’s Dohwa-nyeo, “the peach-blossom girl.” In the record King Jinji summons her in 578; she refuses because she has a husband, he laughs and lets her go home, and after both men are dead the king’s ghost comes to her door and she bears his child in seven days of coloured cloud. The truth, kept by the family: the king did not let her go home. She walked back to her hut months later already carrying his son, her husband could not look at her and left, and she bore Yongsu alone in 579 and raised him selling charcoal. An old maid from the back rooms of the palace brought the name Yongsu, the one Jinji had meant for his first son; Dohwa refused it until the maid said it belonged to Silla, then took it and called him Bihyung at home, for his nose. She told him he had no father. The ghost was the kindest explanation anyone could offer for the baby. She was dying in 594 when King Jinpyung came looking for them, and made both of them promise: “Be strange. Nobody kills the strange boy.”',
+		arc: 'The Samguk Yusa’s Dohwa-nyeo, “the peach-blossom girl.” In the record King Jinji summons her in 578; she refuses because she has a husband, he laughs and lets her go home, and after both men are dead the king’s ghost comes to her door and she bears his child in seven days of coloured cloud. The truth, kept by the family: the king did not let her go home. She walked back to her hut months later already carrying his son, her husband could not look at her and left, and she bore Yongsu alone in 579 and raised him selling charcoal. An old maid from the back rooms of the palace brought the name Yongsu, the one Jinji had meant for his first son; Dohwa refused it until the maid said it belonged to Silla, then took it, and at home called him Kkotgassi, flower child: even from a rotten seed, let him bloom. The lane heard Kogasi, nose-thorn, and decided it was his nose; she let them. She told him he had no father. The ghost was the kindest explanation anyone could offer for the baby. She was dying in 594 when King Jinpyung came looking for them, and made both of them promise: “Be strange. Nobody kills the strange boy.”',
 		died: 594,
 		diedInvented: true,
 		events: [
@@ -10344,7 +10362,7 @@ export const PEOPLE: Person[] = [
 		lastLine: { en: "We'll meet again, up there. I won't be late.", ko: '위에서 다시 만나리다. 안 늦겠소.' },
 		nature: 'Punctual, upright, faintly too good at paperwork. Sleeps on top of the gate he built. Nobody ever sees him eat.',
 		voice: 'Precise and courteous, like a clerk reading a ledger aloud. Korean: crisp 하오체.',
-		arc: 'The record: one of the goblins Bihyung runs with. When King Jinpyung asks for a ghost who can help govern, Bihyung brings Gildal, who serves as a clerk without equal for loyalty. The councillor Imjong adopts him as heir; Gildal builds a gate tower south of Heungnyun temple and sleeps on top of it every night. One day he turns into a fox and runs, and Bihyung has the goblins kill him. The truth: the most loyal of the Ghost Children (귀자), six when Suulbu hanged his father with the rest of Jinji’s guards, raised in the Hwangchun reeds, self-taught as the best bridge builder in Silla. At twenty-three he found Yongsu on the river bank, called him Majesty, and led him under the west wall to the masks. His forty raised the Ghost Bridge in a night; he took no coin, because a king’s bridge should not be paid for. He came out of hiding as Imjong’s clerk and adopted son, the goblin Bihyung claimed to have “turned into a man.” When the red-mask boy was caught, he left his gate to carry him out of the Council’s cellar. Sent to bring him back dead, Yongsu could not, and in tears offered to storm the Moon Palace that night; Gildal, also in tears, forbade it — stay in the king’s good graces; a good son does not pay for a bad father; the children look up to you; I hated this country until you came; carry the mission from inside the palace — then set the knife himself (“It was an honour, young lord. We’ll meet again, up there. I won’t be late.”) and shouted “The bloodline of Kim Yongsu will be restored!” to forty riders who had never heard the name. One of Silla’s Three Loyalists (신라 삼충신) with Park Jesang and On Gunhae — the three who stayed so someone else could go.',
+		arc: 'The record: one of the goblins Bihyung runs with. When King Jinpyung asks for a ghost who can help govern, Bihyung brings Gildal, who serves as a clerk without equal for loyalty. The councillor Imjong adopts him as heir; Gildal builds a gate tower south of Heungnyun temple and sleeps on top of it every night. One day he turns into a fox and runs, and Bihyung has the goblins kill him. The truth: the most loyal of the Ghost Children (귀자), six when Suul hanged his father with the rest of Jinji’s guards, raised in the Hwangchun reeds, self-taught as the best bridge builder in Silla. At twenty-three he found Yongsu on the river bank, called him Majesty, and led him under the west wall to the masks. His forty raised the Ghost Bridge in a night; he took no coin, because a king’s bridge should not be paid for. He came out of hiding as Imjong’s clerk and adopted son, the goblin Bihyung claimed to have “turned into a man.” When the red-mask boy was caught, he left his gate to carry him out of the Council’s cellar. Sent to bring him back dead, Yongsu could not, and in tears offered to storm the Moon Palace that night; Gildal, also in tears, forbade it — stay in the king’s good graces; a good son does not pay for a bad father; the children look up to you; I hated this country until you came; carry the mission from inside the palace — then set the knife himself (“It was an honour, young lord. We’ll meet again, up there. I won’t be late.”) and shouted “The bloodline of Kim Yongsu will be restored!” to forty riders who had never heard the name. One of Silla’s Three Loyalists (신라 삼충신) with Park Jesang and On Gunhae — the three who stayed so someone else could go.',
 		events: [
 			{ year: 596, label: 'Finds Yongsu on the river bank and calls him Majesty.' },
 			{ year: 602, label: 'Builds the Ghost Bridge with the masks; comes to court; builds the Gildal Gate.' },
@@ -10375,10 +10393,10 @@ export const PEOPLE: Person[] = [
 		name: "The One-Eyed Elder",
 		korean: "외눈 노인",
 		kingdom: "silla",
-		tagline: "The old tree spirit of the reeds; in truth a palace door guard whose eye Suulbu’s men put out on the night of the purge.",
+		tagline: "The old tree spirit of the reeds; in truth a palace door guard whose eye Suul’s men put out on the night of the purge.",
 		quote: "I’d stood at his door. That was the whole charge.",
 		voice: "Slow, dry, unbothered by kings. Korean: old man’s 하오체.",
-		arc: "In the song he is the Old Man Tree, the oldest of the goblins, who bows the reeds when Bihyung walks past. In the truth he stood guard at King Jinji’s door the night the Council carried the king out barefoot. Suulbu’s men put out his eye for having seen whose hands did it, then hanged his sons for their field. He keeps the Ghost Children’s count and their patience, and it is his reeds the masked children bend flat for the miracle.",
+		arc: "In the song he is the Old Man Tree, the oldest of the goblins, who bows the reeds when Bihyung walks past. In the truth he stood guard at King Jinji’s door the night the Council carried the king out barefoot. Suul’s men put out his eye for having seen whose hands did it, then hanged his sons for their field. He keeps the Ghost Children’s count and their patience, and it is his reeds the masked children bend flat for the miracle.",
 		family: [{id: "gildal",role: "Fellow Ghost Child"},{id: "yongsu",role: "The prince he waits for"},{id: "sukhuljong",role: "The man who took his eye"}],
 		aliases: ["One-Eyed Elder","Old Man Tree","외눈 노인"]
 	},
@@ -10397,10 +10415,10 @@ export const PEOPLE: Person[] = [
 		name: "The Mother in the Reeds",
 		korean: "갈대밭 어미",
 		kingdom: "silla",
-		tagline: "The rock lady of the goblin song; in truth a mother whose three elder children Suulbu listed as Jinji’s men and killed.",
+		tagline: "The rock lady of the goblin song; in truth a mother whose three elder children Suul listed as Jinji’s men and killed.",
 		quote: "Give her back a name. That’s all.",
 		voice: "Flat and tired until her children come up, then sharp. Korean: 해요체, breaking into 반말.",
-		arc: "In the song she is the Rock Lady, who sits on the bridge stone and will not move. In the truth Suulbu wrote “Jinji’s man” beside her husband’s name, and then beside her children’s: fourteen, twelve and nine. Only the baby on her back is left, and the baby has no name, because a child of the list cannot be registered or buried. She asks Yongsu for the plainest thing the Restoration can give.",
+		arc: "In the song she is the Rock Lady, who sits on the bridge stone and will not move. In the truth Suul wrote “Jinji’s man” beside her husband’s name, and then beside her children’s: fourteen, twelve and nine. Only the baby on her back is left, and the baby has no name, because a child of the list cannot be registered or buried. She asks Yongsu for the plainest thing the Restoration can give.",
 		family: [{id: "gildal",role: "Fellow Ghost Child"},{id: "yongsu",role: "The prince she asks for a name"},{id: "sukhuljong",role: "The man who listed her children"}],
 		aliases: ["Mother in the Reeds","Rock Lady","갈대밭 어미"]
 	},
@@ -10438,11 +10456,11 @@ export const PEOPLE: Person[] = [
 		bornApprox: true,
 		died: 602,
 		diedInvented: true,
-		tagline: 'Gildal’s second. Suulbu takes him, and the killing is what sends the forty out.',
+		tagline: 'Gildal’s second. Suul takes him, and the killing is what sends the forty out.',
 		quote: 'If they take me, you stay with him.',
 		voice: 'The quieter of the two, and the one who keeps the count when Gildal is on the gate. Korean: 하오체, short, no speech.',
-		arc: 'Second of the Ghost Children under Gildal, the man the forty already obeyed before they had a prince. Suulbu’s men take him and kill him. That is the death that puts Gildal on the south road. The same night the watch has the red-mask boy in the cellar. Gildal goes out for them and dies in Bihyung’s arms. The king on the throne is Jinpyung. The man they are furious at is the one who ordered the rope.',
-		events: [{ year: 602, label: 'Captured by Suulbu and killed. Gildal comes for him and does not come back.' }],
+		arc: 'Second of the Ghost Children under Gildal, the man the forty already obeyed before they had a prince. Suul’s men take him and kill him. That is the death that puts Gildal on the south road. The same night the watch has the red-mask boy in the cellar. Gildal goes out for them and dies in Bihyung’s arms. The king on the throne is Jinpyung. The man they are furious at is the one who ordered the rope.',
+		events: [{ year: 602, label: 'Captured by Suul and killed. Gildal comes for him and does not come back.' }],
 		family: [
 			{ id: 'gildal', role: 'The leader he seconds' },
 			{ id: 'yongsu', role: 'The prince he told Gildal to stay with' },
@@ -10514,9 +10532,9 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'geochilbu',
 		gender: 'm',
-		name: 'Geochilbu',
-		korean: '거칠부',
-		hanja: '居柒夫',
+		name: 'Geochil',
+		korean: '거칠',
+		hanja: '居柒',
 		kingdom: 'silla',
 		born: 502,
 		died: 579,
@@ -10527,7 +10545,7 @@ export const PEOPLE: Person[] = [
 		voice: 'Blunt old soldier; short sentences, no flattery. Korean: 하오체.',
 		arc: 'Wrote Silla’s first history and took ten commanderies on the Han for King Jinhung. In the year Jinji is crowned he takes the first chair of the Harmony Council. Three summers later they carry him in, dying, to count the vote that unmakes that king. He is dead before the leaves turn.',
 		career: [{ title: 'High Councillor', korean: '상대등', hanja: '上大等', org: 'harmonycouncil', from: 576, to: 579 }],
-		aliases: ['Geochilbu', '거칠부', '居柒夫']
+		aliases: ['Geochil', 'Geochilbu', '거칠부', '居柒夫', 'Hwangjong', '황종', '荒宗']
 	},
 	{
 		id: 'jinsung',
@@ -14333,18 +14351,18 @@ export const CONCEPTS: Person[] = [
 		ideology: 'Restoration of a deposed line',
 		ideologyNote: 'Not a rebellion with a programme: a list of names the Council crossed out, and the one prince who might write them back in.',
 		nature: 'The song calls them goblins: the Old Man Tree, the Rock Lady, three rascal brothers, and Gildal who took human shape. The truth is a culvert choked with reeds where the stream goes in below the west wall, and a storehouse full of people the purge left behind. Fifty men watch the top of the wall; nobody looks at the bottom. They wear masks because a child of the list cannot be registered, buried or seen. They keep a count and a patience, and they do their miracles a season at a time.',
-		arc: 'When the Harmony Council deposes King Jinji, Suulbu runs the purge: first the king’s guards, then the men who voted against, then anyone with “Jinji’s man” written beside his name. Their orphans and widows go into the Hwangchun reeds. Gildal, six when his father was hanged, grows up to be the best bridge builder in Silla and finds Jinji’s son Yongsu on a river bank at fifteen. He calls him Majesty and takes him under the wall. Duduri is his second. The forty raise the Ghost Bridge in one night and take no coin for it. Chunmyung follows Yongsu down the culvert, means to tell her father, and does not. Suulbu takes Duduri and has him killed. When the red-mask boy is caught and says too much in the Council’s cellar, Gildal leaves his gate to carry him out and dies in Bihyung’s arms on the south road. Up in the city a madman screams a king’s name, and under the bridges the masks understand: stay down.',
+		arc: 'When the Harmony Council deposes King Jinji, Suul runs the purge: first the king’s guards, then the men who voted against, then anyone with “Jinji’s man” written beside his name. Their orphans and widows go into the Hwangchun reeds. Gildal, six when his father was hanged, grows up to be the best bridge builder in Silla and finds Jinji’s son Yongsu on a river bank at fifteen. He calls him Majesty and takes him under the wall. Duduri is his second. The forty raise the Ghost Bridge in one night and take no coin for it. Chunmyung follows Yongsu down the culvert, means to tell her father, and does not. Suul takes Duduri and has him killed. When the red-mask boy is caught and says too much in the Council’s cellar, Gildal leaves his gate to carry him out and dies in Bihyung’s arms on the south road. Up in the city a madman screams a king’s name, and under the bridges the masks understand: stay down.',
 		events: [
-			{ year: 579, label: 'Jinji is deposed; Suulbu’s purge hangs his guards and lists their families.' },
+			{ year: 579, label: 'Jinji is deposed; Suul’s purge hangs his guards and lists their families.' },
 			{ year: 596, label: 'Gildal finds Yongsu on the river bank and brings him under the west wall.' },
 			{ year: 602, label: 'The forty raise the Ghost Bridge in a night; Chunmyung comes down the culvert and keeps the secret.' },
-			{ year: 602, label: 'Suulbu takes Duduri, Gildal’s second, and has him killed.' },
+			{ year: 602, label: 'Suul takes Duduri, Gildal’s second, and has him killed.' },
 			{ year: 602, label: 'The red-mask boy is caught; Gildal carries him out and dies on the south road in Bihyung’s arms.' }
 		],
 		orgChart: [
 			{ id: 'yongsu', role: 'The prince they wait for · Jinji’s son', reportsTo: null },
 			{ id: 'gildal', role: 'Bridge builder · leads the forty', reportsTo: 'yongsu' },
-			{ id: 'duduri', role: 'Second · the one Suulbu takes', reportsTo: 'gildal' },
+			{ id: 'duduri', role: 'Second · the one Suul takes', reportsTo: 'gildal' },
 			{ id: 'gwija_elder', role: 'Keeps the count · Jinji’s door guard', reportsTo: 'yongsu' },
 			{ id: 'gwija_mother', role: 'The Mother in the Reeds', reportsTo: 'gwija_elder' },
 			{ id: '_gwija-fox', role: '여우탈 · Fox mask · the miracles', reportsTo: 'gwija_elder' },
@@ -15312,7 +15330,7 @@ export const GROUPS: Person[] = [
 		kingdom: 'silla',
 		title: 'First chair of the Harmony Council',
 		tagline: 'The sleeve that opens the vote — from Guhae’s long chair to Gaewon after the war.',
-		arc: '상대등. One chair, a line of men: Guhae, Geochilbu, Suulbu, Eulje, Supum, Bidam, Alchun, Yushin, Gaewon. The Council is unanimous or it is nothing. The chair keeps the tea and names the count. After the Secretariat, the chair is still there. The consequences have moved.',
+		arc: '상대등. One chair, a line of men: Guhae, Geochil, Suul, Eulje, Supum, Bidam, Alchun, Yushin, Gaewon. The Council is unanimous or it is nothing. The chair keeps the tea and names the count. After the Secretariat, the chair is still there. The consequences have moved.',
 		aliases: ['High Councillors', 'The High Councillors', '상대등', '上大等']
 	},
 	{
