@@ -34,8 +34,8 @@ export type NameLayer =
 	/** What people called them. */
 	| 'epithet';
 
-/** Record (the histories), legend (the histories' own wonders, or the song), reading (a scholar's reconstruction), or invention (ours). */
-export type NameTruth = 'record' | 'legend' | 'reading' | 'invention';
+/** Record (the histories), legend (the histories' own wonders, or the song), reading (a scholar's reconstruction), late (a clan genealogy or folk list, no early source), or invention (ours). */
+export type NameTruth = 'record' | 'legend' | 'reading' | 'late' | 'invention';
 
 export interface PersonName {
 	/** What kind of name: Birth name, Childhood name, Court name… */
@@ -55,14 +55,16 @@ export interface PersonName {
 	/** What is record and what is ours, when the row mixes them. */
 	note?: string;
 	noteKo?: string;
+	/** The person's own wiki entry, when there is one: the name links to it. */
+	id?: string;
 	/** Revealed late in the story: the table hides it until the reader asks. */
 	spoiler?: boolean;
 }
 
 export const LAYER_LABEL: Record<NameLayer, { en: string; ko: string }> = {
 	native: { en: 'Native Korean', ko: '고유어' },
-	meaning: { en: 'Native, put into hanja by meaning', ko: '고유어 · 뜻으로 옮긴 한자' },
-	sound: { en: 'Native, put into hanja by sound', ko: '고유어 · 소리로 옮긴 한자' },
+	meaning: { en: 'Native, by meaning', ko: '훈차' },
+	sound: { en: 'Native, by sound', ko: '음차' },
 	sinic: { en: 'Chinese-style', ko: '한자 이름' },
 	buddhist: { en: 'Buddhist', ko: '불교' },
 	confucian: { en: 'Confucian', ko: '유교' },
@@ -75,6 +77,7 @@ export const TRUTH_LABEL: Record<NameTruth, { en: string; ko: string }> = {
 	record: { en: 'Record', ko: '기록' },
 	legend: { en: 'Legend', ko: '전승' },
 	reading: { en: 'Reading', ko: '해석' },
+	late: { en: 'Late tradition', ko: '후대 전승' },
 	invention: { en: 'Ours', ko: '창작' }
 };
 
@@ -838,10 +841,268 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	]
 };
 
+const YUSA = 'Samguk Yusa';
+
+/**
+ * Groups: one row per member, by name, for founding circles whose members mostly have no entry
+ * of their own. Sources checked against the Samguk Yusa text (2026-12-16).
+ */
+export const GROUP_NAMES: Record<string, PersonName[]> = {
+	nineheadmen: (
+		[
+			['Ado', '아도간', '我刀干', '아궁 我躬'],
+			['Yeodo', '여도간', '汝刀干', '여해 汝諧'],
+			['Pido', '피도간', '彼刀干', '피장 彼藏'],
+			['Odo', '오도간', '五刀干', '오상 五常'],
+			['Yusu', '유수간', '留水干', '유공 留功'],
+			['Yucheon', '유천간', '留天干', '유덕 留德'],
+			['Sincheon', '신천간', '神天干', '신도 神道'],
+			['Ocheon', '오천간', '五天干', '오능 五能'],
+			['Singwi', '신귀간', '神鬼干', '신귀 臣貴, same sound, new characters']
+		] as const
+	).map(([name, korean, hanja, renamed], i) => ({
+		kind: `Headman ${i + 1}`,
+		kindKo: `${i + 1}간`,
+		name: `${name}-gan`,
+		korean,
+		hanja,
+		layer: 'sound' as const,
+		from: `-gan (干) is the headman's title. After his marriage Suro renamed him ${renamed}.`,
+		fromKo: `-간(干)은 우두머리의 칭호. 혼인 뒤 수로가 고쳐 준 이름: ${renamed.split(',')[0]}.`,
+		truth: 'legend' as const,
+		note: `${YUSA}, Garakgukgi (駕洛國記): all nine names and their renaming are in the text.`,
+		noteKo: '삼국유사 가락국기. 아홉 이름과 고친 이름이 모두 본문에 있다.'
+	})),
+
+	sixgayakings: [
+		{
+			kind: 'Geumgwan Gaya · Gimhae',
+			kindKo: '금관가야 · 김해',
+			name: 'King Suro',
+			korean: '수로왕',
+			hanja: '首露王',
+			id: 'suro',
+			layer: 'sound',
+			from: 'The first of six golden eggs to hatch on Gujibong. Also called Noejil Cheongye (惱窒靑裔).',
+			fromKo: '구지봉 황금알 여섯 가운데 처음 깬 이. 뇌질청예(惱窒靑裔)라고도 한다.',
+			truth: 'legend',
+			note: 'Garakgukgi in the Samguk Yusa. Noejil Cheongye is from Choe Chiwon’s lost life of Iijeong, quoted in the Sinjeung Dongguk Yeoji Seungnam (1530).',
+			noteKo: '삼국유사 가락국기. 뇌질청예는 최치원의 『석이정전』(전하지 않음)을 인용한 『신증동국여지승람』에 있다.'
+		},
+		{
+			kind: 'Great Gaya · Goryeong',
+			kindKo: '대가야 · 고령',
+			name: 'King Ijinasi',
+			korean: '이진아시왕',
+			hanja: '伊珍阿豉王',
+			id: 'ijinasi',
+			layer: 'sound',
+			from: 'Also Naejin Juji (內珍朱智) and Noejil Juil (惱窒朱日). In Choe Chiwon’s telling, Suro’s elder brother, both sons of the mountain goddess Jeonggyeon Moju (正見母主) and the sky god Ibigaji (夷毗訶之).',
+			fromKo: '내진주지(內珍朱智), 뇌질주일(惱窒朱日)이라고도 한다. 최치원의 이야기에선 수로의 형으로, 가야산신 정견모주(正見母主)와 하늘신 이비가지(夷毗訶之)의 아들.',
+			truth: 'record',
+			note: 'Ijinasi and Naejin Juji: Samguk Sagi, geography of Goryeong, “sixteen reigns, 520 years”. The goddess story: Sinjeung Dongguk Yeoji Seungnam quoting the lost Seogijeongjeon.',
+			noteKo: '이진아시와 내진주지는 삼국사기 지리지 고령군조(“16대 520년”). 산신 이야기는 『석이정전』을 인용한 『신증동국여지승람』.'
+		},
+		{
+			kind: 'Ara Gaya · Haman',
+			kindKo: '아라가야 · 함안',
+			name: 'King Aro',
+			korean: '아로왕',
+			hanja: '阿露王',
+			layer: 'sound',
+			truth: 'late',
+			note: 'The Garakgukgi says only that the other five “went to be lords of the five Gaya”, unnamed. No early source names Aro; the name follows the -ro of Suro.',
+			noteKo: '가락국기는 나머지 다섯이 “다섯 가야의 임금이 되었다”고만 하고 이름은 적지 않는다. 아로는 이른 기록에 없고, 수로의 -로를 따른 이름이다.'
+		},
+		{
+			kind: 'Little Gaya · Goseong',
+			kindKo: '소가야 · 고성',
+			name: 'King Malro',
+			korean: '말로왕',
+			hanja: '末露王',
+			layer: 'sound',
+			truth: 'late',
+			note: 'From the Goseong Kim clan genealogy, not an early history.',
+			noteKo: '고성 김씨 족보에서 나온 이름. 이른 역사서에는 없다.'
+		},
+		{
+			kind: 'Star Gaya · Seongju',
+			kindKo: '성산가야 · 성주',
+			name: 'King Byeokro',
+			korean: '벽로왕',
+			hanja: '碧露王',
+			layer: 'sound',
+			truth: 'late',
+			note: 'No early source. 碧 is from Byeokjin (碧珍), the other name of Seongsan Gaya.',
+			noteKo: '이른 기록에 없다. 碧은 성산가야의 다른 이름 벽진(碧珍)에서 왔다.'
+		},
+		{
+			kind: 'Old Peace Gaya · Hamchang',
+			kindKo: '고령가야 · 함창',
+			name: 'King Goro',
+			korean: '고로왕',
+			hanja: '古露王',
+			layer: 'sound',
+			truth: 'late',
+			note: 'No early source. 古 is from Goryeong (古寧), the state’s name.',
+			noteKo: '이른 기록에 없다. 古는 나라 이름 고령(古寧)에서 왔다.'
+		}
+	],
+
+	foundingsix: (
+		[
+			['alpyung', 'Alpyung', '알평', '謁平', 'Yangsan village at Alcheon', '알천 양산촌', 'Pyoam Peak', '표암봉', 'Geupryang', '급량부', 'Lee', '이', null],
+			['sobuldori', 'Sobuldori', '소벌도리', '蘇伐都利', 'Goheo village at Dolsan', '돌산 고허촌', 'Hyeongsan', '형산', 'Saryang', '사량부', 'Jeong', '정', 'Choi in the Samguk Sagi'],
+			['gurema', 'Gurema', '구례마', '俱禮馬', 'Daesu village at Musan', '무산 대수촌', 'Isan', '이산', 'Jeomnyang (Moryang)', '점량부(모량부)', 'Son', '손', null],
+			['jibekho', 'Jibekho', '지백호', '智伯虎', 'Jinji village at Chwisan', '취산 진지촌', 'Hwasan', '화산', 'Bonpi', '본피부', 'Choi', '최', 'Jeong in the Samguk Sagi'],
+			['jita', 'Jita', '지타', '祇沱', 'Gari village at Geumsan', '금산 가리촌', 'Myeonghwal Mountain', '명활산', 'Hangi', '한기부', 'Bae', '배', null],
+			['hojin', 'Hojin', '호진', '虎珍', 'Goya village at Myeonghwal Mountain', '명활산 고야촌', 'Geumgang Mountain', '금강산', 'Seupbi', '습비부', 'Seol', '설', null]
+		] as const
+	).map(([id, name, korean, hanja, village, villageKo, peak, peakKo, bu, buKo, clan, clanKo, differs]) => ({
+		kind: village,
+		kindKo: villageKo,
+		name,
+		korean,
+		hanja,
+		id,
+		layer: 'sound' as const,
+		from: `Came down from the sky onto ${peak}. His village became the ${bu} department, and his line the ${clan} clan.`,
+		fromKo: `하늘에서 ${peakKo}에 내려왔다. 그의 마을은 ${buKo}가 되고, 그 핏줄은 ${clanKo}씨가 되었다.`,
+		truth: 'legend' as const,
+		note: `Samguk Yusa, on Hyeokgeose. The Samguk Sagi names none of the six chiefs, only their villages.${differs ? ` It gives this department to the ${differs.replace(' in the Samguk Sagi', '')}.` : ''}`,
+		noteKo: `삼국유사 혁거세왕조. 삼국사기는 여섯 촌장의 이름 없이 마을만 적는다.${differs ? ` 삼국사기는 이 부를 ${differs.startsWith('Choi') ? '최' : '정'}씨로 적는다.` : ''}`
+	})),
+
+	tenattendants: [
+		{
+			kind: 'Attendant',
+			kindKo: '신하',
+			name: 'Ogan',
+			korean: '오간',
+			hanja: '烏干',
+			id: 'ogan',
+			layer: 'sound',
+			truth: 'record',
+			note: 'Samguk Sagi, Onjo: “with Ogan, Maryeo and the rest, ten retainers, he went south.”',
+			noteKo: '삼국사기 온조왕조. “오간·마려 등 열 신하와 함께 남쪽으로 갔다.”'
+		},
+		{
+			kind: 'Attendant',
+			kindKo: '신하',
+			name: 'Maryeo',
+			korean: '마려',
+			hanja: '馬黎',
+			id: 'maryeo',
+			layer: 'sound',
+			truth: 'record',
+			note: 'Same passage.',
+			noteKo: '같은 대목.'
+		},
+		{
+			kind: 'The other eight',
+			kindKo: '나머지 여덟',
+			name: 'Not recorded',
+			korean: '기록 없음',
+			layer: 'title',
+			from: 'No source names them. Any fuller list of ten is invention.',
+			fromKo: '어떤 기록도 이름을 적지 않는다. 열 명을 다 채운 명단은 모두 지어낸 것이다.',
+			truth: 'record'
+		},
+		{
+			kind: 'Not of the ten · Right Minister',
+			kindKo: '열 신하 아님 · 우보',
+			name: 'Eureum',
+			korean: '을음',
+			hanja: '乙音',
+			layer: 'sound',
+			from: 'Onjo’s kinsman of his father’s generation, made Right Minister (右輔) in the second year of the reign.',
+			fromKo: '온조의 족부(族父). 즉위 2년에 우보(右輔)가 되었다.',
+			truth: 'record',
+			note: 'Samguk Sagi. Not said to be one of the ten.',
+			noteKo: '삼국사기. 열 신하 가운데 하나라고 적혀 있지는 않다.'
+		},
+		{
+			kind: 'Not of the ten · Right Minister',
+			kindKo: '열 신하 아님 · 우보',
+			name: 'Haeru',
+			korean: '해루',
+			hanja: '解婁',
+			layer: 'sound',
+			from: 'A Buyeo man of the North Department, Right Minister after Eureum died, in the forty-first year.',
+			fromKo: '북부 사람으로 본디 부여 출신. 41년, 을음이 죽자 우보가 되었다.',
+			truth: 'record',
+			note: 'Samguk Sagi. Not said to be one of the ten.',
+			noteKo: '삼국사기. 열 신하 가운데 하나라고 적혀 있지는 않다.'
+		}
+	],
+
+	fivechieftains: (
+		[
+			['Sono', '소노부', '消奴部 · 涓奴部', 'Biryu (沸流)', 'The first royal house, before Gyeru; Song Yang’s people.'],
+			['Jeolno', '절노부', '絶奴部', 'Yeonna (椽那)', 'The queens’ house: kings took wives from it.'],
+			['Sunno', '순노부', '順奴部', 'Hwanna (桓那)', null],
+			['Gwanno', '관노부', '灌奴部', 'Gwanna (貫那)', null],
+			['Gyeru', '계루부', '桂婁部', '—', 'Jumong’s own house, the royal one.']
+		] as const
+	).map(([name, korean, hanja, sagi, from]) => ({
+		kind: 'Department',
+		kindKo: '부',
+		name: `${name} department`,
+		korean,
+		hanja,
+		layer: 'sound' as const,
+		from: from ?? undefined,
+		truth: 'record' as const,
+		note: `Records of the Three Kingdoms (三國志), on Goguryeo; the Book of the Later Han writes 消奴 for 涓奴. The Samguk Sagi’s own name: ${sagi}. No source names the chiefs at the founding; the animal titles (마가, 우가) are Buyeo’s.`,
+		noteKo: `『삼국지』 고구려전. 『후한서』는 연노를 소노로 적는다. 삼국사기의 이름은 ${sagi}. 건국 때 족장들의 이름은 어디에도 없고, 마가·우가 같은 짐승 칭호는 부여의 것이다.`
+	})),
+
+	jumongcompanions: [
+		...(
+			[
+				['oi', 'Oi', '오이', '烏伊'],
+				['mari', 'Mari', '마리', '摩離'],
+				['hyupbo', 'Hyupbo', '협보', '陜父']
+			] as const
+		).map(([id, name, korean, hanja]) => ({
+			kind: 'Fled Buyeo with him',
+			kindKo: '부여에서 함께 달아난 이',
+			name,
+			korean,
+			hanja,
+			id,
+			layer: 'sound' as const,
+			truth: 'record' as const,
+			note: 'Samguk Sagi, King Dongmyeong.',
+			noteKo: '삼국사기 동명성왕조.'
+		})),
+		...(
+			[
+				['Jaesa', '재사', '再思', 'a hemp robe', '삼베옷', 'Geuk (克)', '극'],
+				['Mugol', '무골', '武骨', 'a patched robe', '누더기', 'Jungsil (仲室)', '중실'],
+				['Mukgeo', '묵거', '默居', 'a waterweed robe', '마름옷', 'Sosil (少室)', '소실']
+			] as const
+		).map(([name, korean, hanja, robe, robeKo, clan, clanKo]) => ({
+			kind: 'Met at Motun valley',
+			kindKo: '모둔곡에서 만난 이',
+			name,
+			korean,
+			hanja,
+			layer: 'sinic' as const,
+			from: `Found wearing ${robe}; Jumong gave him the surname ${clan}.`,
+			fromKo: `${robeKo}을 입고 있었다. 주몽이 ${clanKo}씨 성을 내렸다.`,
+			truth: 'record' as const,
+			note: 'Samguk Sagi, King Dongmyeong.',
+			noteKo: '삼국사기 동명성왕조.'
+		}))
+	]
+};
+
 /** A row from what the person record already holds, for people with no hand-written table. */
 export function namesOf(p: Person): PersonName[] {
-	const hand = PERSON_NAMES[p.id];
+	const hand = PERSON_NAMES[p.id] ?? GROUP_NAMES[p.id];
 	if (hand) return hand;
+	if (p.entity != null && p.entity !== 'god') return [];
 	const rows: PersonName[] = [];
 	const seen = new Set<string>();
 	const push = (r: PersonName) => {

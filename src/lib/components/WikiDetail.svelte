@@ -114,7 +114,8 @@
 	import { groundOf } from '$lib/placeGround';
 	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
-	import { LAYER_LABEL, TRUTH_LABEL, namesOf } from '$lib/personNames';
+	import { GROUP_NAMES, LAYER_LABEL, PERSON_NAMES, TRUTH_LABEL, namesOf } from '$lib/personNames';
+	import Brief from './Brief.svelte';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -194,9 +195,15 @@
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
 	/** Every name the person went by (`$lib/personNames`). */
-	let nameRows = $derived(hasHumanAge(entry) ? namesOf(entry) : []);
+	let nameRows = $derived(hasHumanAge(entry) || GROUP_NAMES[entry.id] ? namesOf(entry) : []);
 	/** The entry whose late-revealed names the reader asked to see. */
 	let namesRevealedFor = $state<string | null>(null);
+	/** The entry whose name sources the reader opened. */
+	let namesSourcesFor = $state<string | null>(null);
+	/** The entry whose full event list the reader opened. */
+	let eventsOpenFor = $state<string | null>(null);
+	/** Key events shown before "All events". */
+	const EVENTS_SHOWN = 6;
 	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
 	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
@@ -1564,12 +1571,14 @@
 		{#if nameRows.length}
 			{@const hidden = nameRows.filter((r) => r.spoiler).length}
 			{@const showAll = namesRevealedFor === entry.id}
+			{@const showSources = namesSourcesFor === entry.id}
+			{@const hasNotes = nameRows.some((r) => r.note)}
 			<section class="names">
-				<h2>{koMode ? '이름' : 'Names'} <span class="h2-ko">{koMode ? 'Names' : '이름'}</span></h2>
+				<h2>{GROUP_NAMES[entry.id] ? (koMode ? '이름으로 본 구성원' : 'Members by name') : koMode ? '이름' : 'Names'}</h2>
 				<table class="name-table">
 					<thead>
 						<tr>
-							<th>{koMode ? '이름' : 'Name'}</th>
+							<th>{GROUP_NAMES[entry.id] ? (koMode ? '구성원' : 'Member') : koMode ? '이름' : 'Name'}</th>
 							<th>{koMode ? '뜻과 내력' : 'Meaning and origin'}</th>
 						</tr>
 					</thead>
@@ -1579,7 +1588,11 @@
 								<tr class:spoiled={row.spoiler}>
 									<th scope="row" class="name-cell">
 										<span class="name-kind">{koMode ? row.kindKo : row.kind}</span>
-										{#if koMode && row.korean}
+										{#if row.id && byId.has(row.id)}
+											{@const target = row.id}
+											<button type="button" class="name-main name-link" onclick={() => onOpen(target)}>{koMode && row.korean ? row.korean : row.name}</button>
+											{#if koMode ? row.name !== row.korean : row.korean}<span class="name-sub">{koMode ? row.name : row.korean}</span>{/if}
+										{:else if koMode && row.korean}
 											<span class="name-main">{row.korean}</span>
 											{#if row.name !== row.korean}<span class="name-sub">{row.name}</span>{/if}
 										{:else}
@@ -1596,18 +1609,31 @@
 									</th>
 									<td class="name-why">
 										{#if koMode ? row.meaningKo : row.meaning}<span class="name-meaning">{koMode ? row.meaningKo : row.meaning}</span>{/if}
-										{#if koMode ? row.fromKo : row.from}<span class="name-from">{koMode ? row.fromKo : row.from}</span>{/if}
-										{#if koMode ? row.noteKo : row.note}<span class="name-note">{koMode ? row.noteKo : row.note}</span>{/if}
+										{#if koMode ? row.fromKo : row.from}<span class="name-from"
+												>{#if showSources}{koMode ? row.fromKo : row.from}{:else}<Brief text={(koMode ? row.fromKo : row.from) ?? ''} limit={110} ko={koMode} />{/if}</span
+											>{/if}
+										{#if (koMode ? row.noteKo : row.note) && (showSources || !(koMode ? row.fromKo : row.from))}<span class="name-note"
+												>{#if showSources}{koMode ? row.noteKo : row.note}{:else}<Brief text={(koMode ? row.noteKo : row.note) ?? ''} limit={110} ko={koMode} />{/if}</span
+											>{/if}
 									</td>
 								</tr>
 							{/if}
 						{/each}
 					</tbody>
 				</table>
-				{#if hidden && !showAll}
-					<button type="button" class="linkish names-reveal" onclick={() => (namesRevealedFor = entry.id)}>
-						{koMode ? `이야기 끝에 밝혀지는 이름 ${hidden}개 보기` : `Show ${hidden === 1 ? 'the name' : `${hidden} names`} the story reveals late`}
-					</button>
+				{#if hasNotes || (hidden && !showAll)}
+					<p class="names-actions">
+						{#if hasNotes}
+							<button type="button" class="linkish" onclick={() => (namesSourcesFor = showSources ? null : entry.id)}>
+								{showSources ? (koMode ? '출처 접기' : 'Hide sources') : koMode ? '출처와 기록 여부' : 'Sources: what is record'}
+							</button>
+						{/if}
+						{#if hidden && !showAll}
+							<button type="button" class="linkish" onclick={() => (namesRevealedFor = entry.id)}>
+								{koMode ? `이야기 끝에 밝혀지는 이름 ${hidden}개 보기` : `Show ${hidden === 1 ? 'the name' : `${hidden} names`} the story reveals late`}
+							</button>
+						{/if}
+					</p>
 				{/if}
 			</section>
 		{/if}
@@ -2023,7 +2049,7 @@
 			</section>
 		{/if}
 
-		{#if entry.sobriquets?.length}
+		{#if entry.sobriquets?.length && !PERSON_NAMES[entry.id]}
 			<section>
 				<h2>Sobriquets</h2>
 				<ul class="aliases sobriquets">
@@ -2157,7 +2183,7 @@
 		{#if entry.nature}
 			<section>
 				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
-				<p class="prose"><WikiText text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} /></p>
+				<p class="prose"><Brief text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} ko={koMode} /></p>
 			</section>
 		{/if}
 
@@ -2212,7 +2238,7 @@
 		{#if entry.voice}
 			<section>
 				<h2>Voice</h2>
-				<p class="prose">{entry.voice}</p>
+				<p class="prose"><Brief text={entry.voice} limit={160} ko={koMode} /></p>
 			</section>
 		{/if}
 
@@ -2247,7 +2273,7 @@
 			<section>
 				<h2>{ui('Character arc')}</h2>
 				{#if entry.arc}
-					<p class="arc-blurb">{koMode ? (entry.arcKo ?? entry.arc) : entry.arc}</p>
+					<p class="arc-blurb"><Brief text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} limit={200} selfId={entry.id} {onOpen} ko={koMode} /></p>
 				{/if}
 				<LifeArc personId={entry.id} steps={entry.lifeArc} />
 			</section>
@@ -2288,7 +2314,7 @@
 																	: 'Character arc'
 					)}
 				</h2>
-				<p class="prose"><WikiText text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} selfId={entry.id} {onOpen} /></p>
+				<p class="prose"><Brief text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} limit={300} selfId={entry.id} {onOpen} ko={koMode} /></p>
 			</section>
 		{/if}
 
@@ -2367,10 +2393,12 @@
 		{/if}
 
 		{#if entry.events?.length}
+			{@const allEvents = chronological(entry.events)}
+			{@const eventsOpen = eventsOpenFor === entry.id}
 			<section>
 				<h2>{ui('Key events')}</h2>
 				<ol class="timeline">
-					{#each chronological(entry.events) as ev, i (i)}
+					{#each eventsOpen ? allEvents : allEvents.slice(0, EVENTS_SHOWN) as ev, i (i)}
 						<li>
 							<span class="tl-dot" aria-hidden="true"></span>
 							<div class="tl-body">
@@ -2392,6 +2420,11 @@
 						</li>
 					{/each}
 				</ol>
+				{#if allEvents.length > EVENTS_SHOWN}
+					<button type="button" class="linkish events-more" onclick={() => (eventsOpenFor = eventsOpen ? null : entry.id)}>
+						{eventsOpen ? (koMode ? '접기' : 'Fewer') : koMode ? `전체 ${allEvents.length}개` : `All ${allEvents.length} events`}
+					</button>
+				{/if}
 			</section>
 		{/if}
 
@@ -2400,14 +2433,19 @@
 		{/if}
 
 		{#if entry.aliases.length}
-			<section>
-				<h2>Also known as</h2>
-				<ul class="aliases">
-					{#each [...new Set(entry.aliases)] as a (a)}
-						<li>{a}</li>
-					{/each}
-				</ul>
-			</section>
+			{@const akas = [...new Set(entry.aliases)].filter((a) => a !== entry.name && a !== entry.korean)}
+			{#if akas.length}
+				<section>
+					<details class="aka">
+						<summary><h2>{koMode ? '다른 표기' : 'Also known as'} <span class="aka-count">{akas.length}</span></h2></summary>
+						<ul class="aliases">
+							{#each akas as a (a)}
+								<li>{a}</li>
+							{/each}
+						</ul>
+					</details>
+				</section>
+			{/if}
 		{/if}
 
 		{#if relatedBonds.length}
@@ -3898,15 +3936,37 @@
 			color: var(--fg-dim);
 			margin-bottom: 0.2rem;
 		}
-		& .name-main {
-			display: block;
-			font-weight: 600;
-			color: var(--fg);
-		}
+		/* Stele holds the hanja; Hangul and Latin fall through to Noto Serif KR in the same stack. */
+		& .name-main,
 		& .name-sub,
 		& .name-hanja {
 			display: block;
+			font-family: var(--stele);
+			line-height: 1.25;
+		}
+		& .name-link {
+			padding: 0;
+			border: 0;
+			background: none;
+			text-align: left;
+			cursor: pointer;
+			text-decoration: underline;
+			text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
+			text-underline-offset: 0.2em;
+		}
+		& .name-main {
+			font-size: 1.2rem;
+			font-weight: 600;
+			color: var(--fg-strong, var(--fg));
+		}
+		& .name-sub {
+			font-size: 1rem;
 			color: var(--fg-dim);
+		}
+		& .name-hanja {
+			font-size: 1.3rem;
+			margin-top: 0.1rem;
+			color: var(--fg);
 		}
 	}
 	.name-why {
@@ -3952,8 +4012,29 @@
 	tr.spoiled .name-main {
 		color: var(--k, var(--fg));
 	}
-	.names-reveal {
-		margin-top: 0.6rem;
+	.events-more {
+		margin-top: 0.5rem;
+		font-size: 0.8rem;
+	}
+	.aka > summary {
+		cursor: pointer;
+		list-style: none;
+		&::-webkit-details-marker {
+			display: none;
+		}
+		& h2 {
+			display: inline;
+		}
+		& .aka-count {
+			font-weight: 400;
+			color: var(--fg-faint);
+		}
+	}
+	.names-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.2rem;
+		margin: 0.6rem 0 0;
 		font-size: 0.8rem;
 	}
 	@media (max-width: 520px) {

@@ -1302,6 +1302,7 @@
 						class:thumbs-wide={compressed &&
 							(kind === 'concept' ||
 								kind === 'group' ||
+								kind === 'clan' ||
 								WIDE_THUMB_KIND.has(section.key))}
 					>
 					{#each section.subgroups ?? [{ key: 'all', title: '', items: section.items }] as block, bi (block.key)}

@@ -5249,7 +5249,7 @@ const OTHER = ['afrasiyab-envoy', 'joseon-man', 'tibetan-envoy', 'persian-envoy'
  */
 const FAMILIES: Record<string, { en: string; ko: string; in?: string }> = {
 	// Silla's royal Kim: Gaya's Kim line and Mishil's house are parts of it
-	'gyeongju-kim': { en: 'Surabol Kim', ko: '경주 김씨' },
+	'gyeongju-kim': { en: 'Silla Kim', ko: '신라 김씨' },
 	'gaya-kim': { en: 'Gaya Kim', ko: '금관 김씨', in: 'gyeongju-kim' },
 	mishil: { en: 'Mishil’s House', ko: '미실 일가', in: 'gyeongju-kim' },
 	park: { en: 'Park', ko: '박씨' },

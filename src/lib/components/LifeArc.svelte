@@ -64,8 +64,8 @@
 						{...storyImg(beat.scene.art, {
 							kind: 'cue',
 							alt: '',
-							sizes: '(min-width: 56rem) 28vw, 90vw',
-							widths: [640, 828, 1200]
+							sizes: '5.5rem',
+							widths: [256]
 						})}
 					/>
 				</button>
@@ -99,8 +99,10 @@
 	.beat {
 		position: relative;
 		display: grid;
-		gap: 0.55rem;
-		padding: 0 0 1.45rem 1.15rem;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 0.9rem;
+		row-gap: 0.3rem;
+		padding: 0 0 1rem 1.15rem;
 		border-left: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
 		&:last-child {
 			padding-bottom: 0;
@@ -130,12 +132,13 @@
 
 	.copy {
 		min-width: 0;
+		grid-column: 1;
 	}
 
 	h3 {
 		margin: 0;
 		font-family: var(--serif);
-		font-size: 1.15rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: -0.02em;
 		line-height: 1.25;
@@ -151,7 +154,10 @@
 
 	.still {
 		display: block;
-		width: 100%;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
+		width: 5.5rem;
 		padding: 0;
 		margin: 0.15rem 0 0;
 		border: none;
@@ -163,13 +169,14 @@
 		& img {
 			display: block;
 			width: 100%;
-			aspect-ratio: 2 / 1;
+			aspect-ratio: 4 / 3;
 			object-fit: cover;
 			object-position: center;
 		}
 	}
 
 	.turn {
+		grid-column: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;

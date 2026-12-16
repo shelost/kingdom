@@ -33,3 +33,16 @@ Kept as they are: **Ipjong** (the root is one syllable), and **Imjong, Suljong, 
 4. **Kim Yongchun 金龍春**: Confucian, taken by himself in 602 after reading the Spring and Autumn Annals to Chunmyung on the Ghost Bridge, longing for a world without bone rank. He names Chunchu out of the same book ("I said I was saving it"). RECORD name; the reason is INVENTION.
 5. **Kkotgassi 꽃갓이**: "flower child", what Dohwa really whispered at his birth: even from a rotten seed, bloom. The midwife heard Kogasi. Kangrim reads it out of the register of the dead in 654. INVENTION, and a late reveal: the wiki hides the row until the reader asks.
 6. **The Ghost Child 귀자** (legend), **the Madman of Surabol**, and **Chunmyungbu 천명부**: a pun on 千名 "a thousand names" and 天明 + 夫 "Chunmyung's husband". Chunmyung coins it on the Ghost Bridge. INVENTION.
+
+## Groups list their members by name
+
+**CANON** (Heewon, 2026-12-16): founding circles show every member's name in a "Members by name" table (`GROUP_NAMES` in `personNames.ts`), with the source for each.
+
+- **Nine Headmen of Gaya** (九干): all nine names and Suro's later renaming are in the Garakgukgi (Samguk Yusa). RECORD (legend in a record). The old note that "the annal never writes who they were" was wrong.
+- **Six Kings of Gaya**: only Suro (Garakgukgi) and Ijinasi 伊珍阿豉 (Samguk Sagi, geography of Goryeong; aliases 內珍朱智, 惱窒朱日) have early sources. Aro, Malro, Byeokro and Goro come from clan genealogies or later lists: tagged **Late tradition**, never taught as record.
+- **Six Elders of Silla**: names, peaks, departments and clans from the Samguk Yusa; the Samguk Sagi names none of the chiefs and swaps Choi and Jeong between Saryang and Bonpi.
+- **Ten Attendants of Baekje**: only Ogan 烏干 and Maryeo 馬黎 are named. Eureum and Haeru, Onjo's Right Ministers, are listed but marked as not of the ten.
+- **Jumong's Companions** (new group): Oi, Mari, Hyupbo out of Buyeo; Jaesa, Mugol, Mukgeo at Motun valley, with the surnames he gave them (Samguk Sagi).
+- **Five Chieftains of Goguryeo**: the five departments by their Chinese-record names; no source names their chiefs at the founding.
+
+Royal houses lead every clan list (`compareWikiEntries`), and the royal Kim house is **Silla Kim** (신라 김씨); "Surabol Kim" stays as an alias and in period dialogue.
