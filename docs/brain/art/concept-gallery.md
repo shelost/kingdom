@@ -39,3 +39,5 @@ CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the p
 
 - The four Gung Ye and two Wang Geon pictures (896 to 918) and the blade of white-gold light have no `episode`: the chronicle has no episode for them yet.
 - Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
+
+To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, writes `static/concept/<id>.jpg` at 2048 px and sets `file` and `ratio`. Until an entry is saved, its tile says so instead of showing a broken image.

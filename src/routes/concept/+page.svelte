@@ -12,6 +12,9 @@
 	import { episodes, episodeTitleSlug } from '$lib/reading.svelte';
 	import { CONCEPT_ART, CONCEPT_KINDS, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
 
+	/** Entries whose image the browser could not load (Midjourney's CDN refuses other sites). */
+	let blocked = $state(new Set<string>());
+
 	type Tab = 'all' | ConceptKind;
 
 	let tab = $state<Tab>('all');
@@ -302,10 +305,19 @@
 					onpointerup={onup}
 					onpointercancel={onup}
 				>
-					{#if src}
-						<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
+					{#if src && !blocked.has(a.id)}
+						<img
+							{src}
+							alt={titleOf(a)}
+							loading="lazy"
+							decoding="async"
+							style:aspect-ratio={a.ratio}
+							onerror={() => (blocked = new Set(blocked).add(a.id))}
+						/>
 					{:else}
-						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
+						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
+							{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
+						</span>
 					{/if}
 					<span class="cap">
 						<span class="title">{titleOf(a)}</span>
@@ -599,11 +611,20 @@
 
 	.tile img,
 	.missing {
-		display: block;
+		display: grid;
+		place-items: center;
+		padding: 0.75rem;
+		text-align: center;
 		width: 100%;
 		height: auto;
 		border-radius: 6px;
 		background: color-mix(in srgb, var(--fg-dim) 12%, transparent);
+	}
+
+	.missing-note {
+		font-size: 0.7rem;
+		line-height: 1.35;
+		color: var(--fg-dim);
 	}
 
 	.cap {
