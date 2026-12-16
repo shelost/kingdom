@@ -9,7 +9,17 @@
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import type { WikiScene } from '$lib/wikiScenes';
 
-	let { personId, steps }: { personId: string; steps: LifeArcStep[] } = $props();
+	let { personId, steps, born }: { personId: string; steps: LifeArcStep[]; born?: number } = $props();
+
+	/** "579–594", "594–", "–632" or "": the years a beat covers, from the turns around it. */
+	function spanOf(i: number): string {
+		const from = i === 0 ? born : steps[i - 1]?.year;
+		const to = steps[i]?.turn ? steps[i].year : undefined;
+		const y = (n: number) => (n < 0 ? `${-n} BC` : String(n));
+		if (from == null && to == null) return '';
+		if (from != null && to != null) return from === to ? y(from) : `${y(from)}–${y(to)}`;
+		return from != null ? `${y(from)}–` : `–${y(to!)}`;
+	}
 
 	let ko = $derived(reading.lang === 'ko');
 	let beats = $derived(stillsForArc(personId, steps));
@@ -50,7 +60,10 @@
 		<li class="beat">
 			<p class="num" aria-hidden="true">{n(i)}</p>
 			<div class="copy">
-				<h3>{ko ? beat.step.titleKo : beat.step.title}</h3>
+				<h3>
+					{ko ? beat.step.titleKo : beat.step.title}
+					{#if spanOf(i)}<span class="span">{spanOf(i)}</span>{/if}
+				</h3>
 				<p class="summary">{ko ? beat.step.summaryKo : beat.step.summary}</p>
 			</div>
 			{#if beat.scene}
@@ -72,6 +85,7 @@
 			{/if}
 			{#if beat.step.turn && steps[i + 1]}
 				<p class="turn">
+					{#if beat.step.year != null}<span class="turn-year">{beat.step.year < 0 ? `${-beat.step.year} BC` : beat.step.year}</span>{/if}
 					<span class="event">{ko ? (beat.step.turnKo ?? beat.step.turn) : beat.step.turn}</span>
 					{#if beat.step.episode}
 						{@const href = readHref(beat.step.episode)}
@@ -189,6 +203,23 @@
 
 	.event {
 		font-style: italic;
+	}
+
+	.span {
+		margin-left: 0.5rem;
+		font-family: var(--ui);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg-faint);
+	}
+
+	.turn-year {
+		font-family: var(--ui);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg);
 	}
 
 	.ep {

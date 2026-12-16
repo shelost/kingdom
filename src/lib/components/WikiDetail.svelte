@@ -114,7 +114,8 @@
 	import { groundOf } from '$lib/placeGround';
 	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
-	import { GROUP_NAMES, LAYER_LABEL, PERSON_NAMES, TRUTH_LABEL, namesOf } from '$lib/personNames';
+	import { GROUP_NAMES, PERSON_NAMES, namesOf } from '$lib/personNames';
+	import NameList from './NameList.svelte';
 	import Brief from './Brief.svelte';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
@@ -196,10 +197,6 @@
 	let koMode = $derived(reading.lang === 'ko');
 	/** Every name the person went by (`$lib/personNames`). */
 	let nameRows = $derived(hasHumanAge(entry) || GROUP_NAMES[entry.id] ? namesOf(entry) : []);
-	/** The entry whose late-revealed names the reader asked to see. */
-	let namesRevealedFor = $state<string | null>(null);
-	/** The entry whose name sources the reader opened. */
-	let namesSourcesFor = $state<string | null>(null);
 	/** The entry whose full event list the reader opened. */
 	let eventsOpenFor = $state<string | null>(null);
 	/** Key events shown before "All events". */
@@ -1569,73 +1566,7 @@
 
 		<div class="text expo">
 		{#if nameRows.length}
-			{@const hidden = nameRows.filter((r) => r.spoiler).length}
-			{@const showAll = namesRevealedFor === entry.id}
-			{@const showSources = namesSourcesFor === entry.id}
-			{@const hasNotes = nameRows.some((r) => r.note)}
-			<section class="names">
-				<h2>{GROUP_NAMES[entry.id] ? (koMode ? '이름으로 본 구성원' : 'Members by name') : koMode ? '이름' : 'Names'}</h2>
-				<table class="name-table">
-					<thead>
-						<tr>
-							<th>{GROUP_NAMES[entry.id] ? (koMode ? '구성원' : 'Member') : koMode ? '이름' : 'Name'}</th>
-							<th>{koMode ? '뜻과 내력' : 'Meaning and origin'}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each nameRows as row, i (`${row.name}-${i}`)}
-							{#if !row.spoiler || showAll}
-								<tr class:spoiled={row.spoiler}>
-									<th scope="row" class="name-cell">
-										<span class="name-kind">{koMode ? row.kindKo : row.kind}</span>
-										{#if row.id && byId.has(row.id)}
-											{@const target = row.id}
-											<button type="button" class="name-main name-link" onclick={() => onOpen(target)}>{koMode && row.korean ? row.korean : row.name}</button>
-											{#if koMode ? row.name !== row.korean : row.korean}<span class="name-sub">{koMode ? row.name : row.korean}</span>{/if}
-										{:else if koMode && row.korean}
-											<span class="name-main">{row.korean}</span>
-											{#if row.name !== row.korean}<span class="name-sub">{row.name}</span>{/if}
-										{:else}
-											<span class="name-main">{row.name}</span>
-											{#if row.korean}<span class="name-sub">{row.korean}</span>{/if}
-										{/if}
-										{#if row.hanja}<span class="name-hanja">{row.hanja}</span>{/if}
-										{#if row.layer || row.truth}
-											<span class="name-tags">
-												{#if row.layer}<span class="name-layer layer-{row.layer}">{LAYER_LABEL[row.layer][koMode ? 'ko' : 'en']}</span>{/if}
-												{#if row.truth}<span class="name-truth truth-{row.truth}">{TRUTH_LABEL[row.truth][koMode ? 'ko' : 'en']}</span>{/if}
-											</span>
-										{/if}
-									</th>
-									<td class="name-why">
-										{#if koMode ? row.meaningKo : row.meaning}<span class="name-meaning">{koMode ? row.meaningKo : row.meaning}</span>{/if}
-										{#if koMode ? row.fromKo : row.from}<span class="name-from"
-												>{#if showSources}{koMode ? row.fromKo : row.from}{:else}<Brief text={(koMode ? row.fromKo : row.from) ?? ''} limit={110} ko={koMode} />{/if}</span
-											>{/if}
-										{#if (koMode ? row.noteKo : row.note) && (showSources || !(koMode ? row.fromKo : row.from))}<span class="name-note"
-												>{#if showSources}{koMode ? row.noteKo : row.note}{:else}<Brief text={(koMode ? row.noteKo : row.note) ?? ''} limit={110} ko={koMode} />{/if}</span
-											>{/if}
-									</td>
-								</tr>
-							{/if}
-						{/each}
-					</tbody>
-				</table>
-				{#if hasNotes || (hidden && !showAll)}
-					<p class="names-actions">
-						{#if hasNotes}
-							<button type="button" class="linkish" onclick={() => (namesSourcesFor = showSources ? null : entry.id)}>
-								{showSources ? (koMode ? '출처 접기' : 'Hide sources') : koMode ? '출처와 기록 여부' : 'Sources: what is record'}
-							</button>
-						{/if}
-						{#if hidden && !showAll}
-							<button type="button" class="linkish" onclick={() => (namesRevealedFor = entry.id)}>
-								{koMode ? `이야기 끝에 밝혀지는 이름 ${hidden}개 보기` : `Show ${hidden === 1 ? 'the name' : `${hidden} names`} the story reveals late`}
-							</button>
-						{/if}
-					</p>
-				{/if}
-			</section>
+			<NameList rows={nameRows} ko={koMode} members={!!GROUP_NAMES[entry.id]} entryId={entry.id} {onOpen} />
 		{/if}
 
 		{#if entry.career?.length}
@@ -2275,7 +2206,7 @@
 				{#if entry.arc}
 					<p class="arc-blurb"><Brief text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} limit={200} selfId={entry.id} {onOpen} ko={koMode} /></p>
 				{/if}
-				<LifeArc personId={entry.id} steps={entry.lifeArc} />
+				<LifeArc personId={entry.id} steps={entry.lifeArc} born={entry.born ?? undefined} />
 			</section>
 			{#if effectsOnPerson(entry.id).length}
 				<section>
@@ -3903,115 +3834,6 @@
 		}
 	}
 
-	.name-table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.85rem;
-		& thead th {
-			text-align: left;
-			font-weight: 500;
-			font-size: 0.72rem;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			color: var(--fg-dim);
-			padding: 0 0.6rem 0.4rem 0;
-			border-bottom: 1px solid var(--hairline);
-		}
-		& tbody th,
-		& td {
-			vertical-align: top;
-			text-align: left;
-			padding: 0.6rem 0.6rem 0.6rem 0;
-			border-bottom: 1px solid var(--hairline);
-		}
-	}
-	.name-cell {
-		width: 38%;
-		font-weight: 400;
-		& .name-kind {
-			display: block;
-			font-size: 0.7rem;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			color: var(--fg-dim);
-			margin-bottom: 0.2rem;
-		}
-		/* Stele holds the hanja; Hangul and Latin fall through to Noto Serif KR in the same stack. */
-		& .name-main,
-		& .name-sub,
-		& .name-hanja {
-			display: block;
-			font-family: var(--stele);
-			line-height: 1.25;
-		}
-		& .name-link {
-			padding: 0;
-			border: 0;
-			background: none;
-			text-align: left;
-			cursor: pointer;
-			text-decoration: underline;
-			text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
-			text-underline-offset: 0.2em;
-		}
-		& .name-main {
-			font-size: 1.2rem;
-			font-weight: 600;
-			color: var(--fg-strong, var(--fg));
-		}
-		& .name-sub {
-			font-size: 1rem;
-			color: var(--fg-dim);
-		}
-		& .name-hanja {
-			font-size: 1.3rem;
-			margin-top: 0.1rem;
-			color: var(--fg);
-		}
-	}
-	.name-why {
-		& span {
-			display: block;
-		}
-		& .name-meaning {
-			color: var(--fg);
-		}
-		& .name-from {
-			color: var(--fg-dim);
-			margin-top: 0.15rem;
-		}
-		& .name-note {
-			color: var(--fg-dim);
-			font-size: 0.78rem;
-			font-style: italic;
-			margin-top: 0.25rem;
-		}
-	}
-	.name-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem;
-		margin-top: 0.4rem;
-		& span {
-			white-space: nowrap;
-			padding: 0.05rem 0.45rem;
-			border: 1px solid var(--hairline);
-			border-radius: var(--radius-pill);
-			font-size: 0.7rem;
-			color: var(--fg-dim);
-		}
-		& .truth-record {
-			border-color: color-mix(in srgb, var(--fg) 35%, var(--hairline));
-			color: var(--fg);
-		}
-		& .truth-invention {
-			border-color: color-mix(in srgb, var(--invented-year, #e2709e) 50%, var(--hairline));
-			color: var(--invented-year, #e2709e);
-		}
-	}
-	tr.spoiled .name-main {
-		color: var(--k, var(--fg));
-	}
 	.events-more {
 		margin-top: 0.5rem;
 		font-size: 0.8rem;
@@ -4030,31 +3852,6 @@
 			color: var(--fg-faint);
 		}
 	}
-	.names-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem 1.2rem;
-		margin: 0.6rem 0 0;
-		font-size: 0.8rem;
-	}
-	@media (max-width: 520px) {
-		.name-table thead {
-			display: none;
-		}
-		.name-table tr {
-			display: block;
-			padding: 0.5rem 0;
-			border-bottom: 1px solid var(--hairline);
-		}
-		.name-table tbody th,
-		.name-table td {
-			display: block;
-			width: auto;
-			border: 0;
-			padding: 0.15rem 0;
-		}
-	}
-
 	.sobriquets li {
 		border-color: color-mix(in srgb, var(--k) 45%, var(--hairline));
 		color: var(--fg);

@@ -46,3 +46,14 @@ Kept as they are: **Ipjong** (the root is one syllable), and **Imjong, Suljong, 
 - **Five Chieftains of Goguryeo**: the five departments by their Chinese-record names; no source names their chiefs at the founding.
 
 Royal houses lead every clan list (`compareWikiEntries`), and the royal Kim house is **Silla Kim** (신라 김씨); "Surabol Kim" stays as an alias and in period dialogue.
+
+## How the Names section looks
+
+**CANON** (Heewon, 2026-12-16), drawn by `NameList.svelte`:
+
+- The name is the largest thing: romanized in the title serif, hanja in Stele, Hangul in Jua (Stele draws no Hangul; Jua is its stand-in, round and even). Tang and Yamato hanja stay in the printed face.
+- Three groups: **Names** (birth, childhood, chosen, religious, other), **Titles** (reign, posthumous, temple, rank), **Epithets**. Each kind has its own colour and icon.
+- Origin shows as an icon: the musok crest for Korean, the Buddhist and Confucian crests for those faiths, a Stele character for the rest (字 hanja, 音 hanja for sound, 漢 Chinese, 和 Japanese, 突 Turkic).
+- Truth is a seal by the name: 記 solid red for the record, outlines for 傳 legend, 解 reading, 後 late tradition, 創 ours.
+- Foreign names give their own reading (Naka no Ōe, なかのおおえ) and the Korean reading of the hanja (중대형). A title such as Naka no Ōe is listed as a title, not a name.
+- Origin, source and notes open on a tap; by default a row shows only the name, its reading and a few words of meaning.
