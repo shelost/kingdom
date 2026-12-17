@@ -10,8 +10,10 @@
  *
  * Each entry's url names a job id and an image index (`/<job>/0_<index>.png`). The script finds
  * the file in the folder (searched deeply) whose name holds that job id, and the right index when
- * a job has several; writes `static/concept/<id>.jpg`, long edge 2048, JPEG about 85 (macOS sips);
- * and sets `file` and `ratio` on the entry. It reports what it could not match. Nothing is deleted.
+ * a job has several; makes `<id>.jpg`, long edge 2048, JPEG about 85 (macOS sips); uploads it to the
+ * R2 bucket `kingforall-concept` with wrangler (sign in once with `npx wrangler login`); and sets `file`
+ * and `ratio` on the entry. The pictures are not kept in the repo. It reports what it could not match
+ * or upload; an entry whose upload failed is left without `file`, so the next run tries it again.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +27,9 @@ if (!dir || !fs.existsSync(dir)) {
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const JSON_PATH = path.join(ROOT, 'src/lib/data/concept.json');
-const OUT = path.join(ROOT, 'static/concept');
+const OUT = path.join(ROOT, 'scripts/.cache/concept');
+const BUCKET = 'kingforall-concept';
+fs.mkdirSync(OUT, { recursive: true });
 const entries = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
 
 function* walk(d) {
@@ -58,6 +62,17 @@ for (const a of entries) {
 	const info = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', out], { encoding: 'utf8' });
 	const w = Number(info.match(/pixelWidth: (\d+)/)?.[1]);
 	const h = Number(info.match(/pixelHeight: (\d+)/)?.[1]);
+	try {
+		execFileSync(
+			'npx',
+			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${a.id}.jpg`, '--file', out, '--remote', '--content-type', 'image/jpeg', '--cache-control', 'public, max-age=604800, stale-while-revalidate=2592000'],
+			{ stdio: 'ignore' }
+		);
+	} catch {
+		missing.push(`${a.id}  (made ${path.relative(ROOT, out)}, but the upload to ${BUCKET} failed: is wrangler signed in?)`);
+		continue;
+	}
+	fs.rmSync(out);
 	a.file = `${a.id}.jpg`;
 	if (w && h) a.ratio = Math.round((w / h) * 1000) / 1000;
 	saved++;
@@ -65,4 +80,4 @@ for (const a of entries) {
 
 fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');
 console.log(`Saved ${saved}.`);
-if (missing.length) console.log(`Not found (${missing.length}):\n  ${missing.join('\n  ')}`);
+if (missing.length) console.log(`Not done (${missing.length}):\n  ${missing.join('\n  ')}`);

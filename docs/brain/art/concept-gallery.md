@@ -15,7 +15,7 @@ order: 20
 ## Where things live
 
 - The list: `src/lib/data/concept.json`, an array read through `src/lib/concept.ts` (the type is there).
-- The files: `static/concept/<id>.jpg` (or `.webp`, `.png`), long edge 2048 px at most. `static/concept/README.md` repeats this.
+- The files: one object per picture, `<id>.jpg`, long edge 2048 px at most, in the R2 bucket `kingforall-concept` (CANON, Heewon 2026-12-17: the pictures are kept in the cloud, not in the repo). See "Where the pictures are kept" below.
 - An entry with a `url` and no `file` is shown from that public URL; once the file is saved, set `file` and keep `url` as the source.
 - Heewon keeps the list of starred images (URL, title, character or scene) in `kingdom-concept-starred.md` in the kingdom Duet channel; it is turned into `concept.json` entries by hand or by an agent.
 
@@ -35,12 +35,12 @@ CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the p
 
 ## The second batch, by URL
 
-64 more likes were added on 2026-12-14 with a `url` and no `file`; all 64 were saved to `static/concept/` on 2026-12-16 (fetched in a signed-in Chrome tab on midjourney.com, since the CDN answers anything else with 403). Every entry now has a `file`; keep it that way, since a bare Midjourney URL never shows on the site. To save one, open its `url` in a browser, save it as `static/concept/<id>.jpg` (long edge 2048 px at most) and set `file`.
+64 more likes were added on 2026-12-14 with a `url` and no `file`; all 64 were saved to `static/concept/` on 2026-12-16 (fetched in a signed-in Chrome tab on midjourney.com, since the CDN answers anything else with 403). Every entry now has a `file`; keep it that way, since a bare Midjourney URL never shows on the site. To save one, open its `url` in a browser, save it as `<id>.jpg` (long edge 2048 px at most), upload it to the bucket and set `file`.
 
 - The four Gung Ye and two Wang Geon pictures (896 to 918) and the blade of white-gold light have no `episode`: the chronicle has no episode for them yet.
 - Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
 
-To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, writes `static/concept/<id>.jpg` at 2048 px and sets `file` and `ratio`. Until an entry is saved, its tile says so instead of showing a broken image.
+To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, makes `<id>.jpg` at 2048 px, uploads it to the bucket and sets `file` and `ratio`; nothing is left in the repo. Until an entry is saved, its tile says so instead of showing a broken image.
 
 ## Story order: twelve ages, with sub-eras
 
@@ -63,3 +63,13 @@ CANON (Heewon, 2026-12-17): every concept picture carries tags that are never pr
 - `themes` (ids in `CONCEPT_THEMES`: gods, war, love, death, court, rite, founding, training, omen, sea, foreign, family, place), `nations` (ids in `CONCEPT_NATIONS`), and `people` (cast ids of everyone named in the picture; `person` is the main one). All three live on the entry in `concept.json`.
 - The page offers By theme, By nation and By character as orders (a picture hangs under every tag it has), and three filters beside them.
 - Tag a picture when you hang it. The theme list is an agent's (INVENTION); add a theme to `CONCEPT_THEMES` rather than leaving a picture untagged. The first tagging was done by rule from titles and prompts, so single tags may be off; correct them in the data.
+
+## Where the pictures are kept
+
+CANON (Heewon, 2026-12-17): "create a new cloudflare bucket for these concept images to offload them to the cloud instead of keeping them locally."
+
+- Bucket `kingforall-concept` (R2, Eastern North America, same Cloudflare account as `kingforall` and `kingforall-models`). Public host `https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev`, CORS GET/HEAD from any origin. Object name = the entry's `file`.
+- `conceptSrc` in `src/lib/concept.ts` builds the address. In dev it is the bucket host; in a build it is `/r2c/<file>`, which `vercel.json` proxies to the bucket, because some networks sink `r2.dev` in DNS (the same reason `/r2/` exists for the stills).
+- Uploads go through wrangler, signed in once per machine with `npx wrangler login`: `npx wrangler r2 object put kingforall-concept/<id>.jpg --file <path> --remote --content-type image/jpeg`. `scripts/concept-import.mjs` does this for a whole folder. There are no S3 keys for this bucket in `.env`.
+- New liked batches go straight to the bucket. `static/concept/*.jpg` is in `.gitignore`, so a picture left there is not committed.
+- Renaming an entry's `file` means renaming the object too (put the new name, then delete the old).

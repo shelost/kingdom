@@ -2,7 +2,7 @@ import raw from '$lib/data/concept.json';
 
 /**
  * Concept art made in Midjourney: the images Heewon starred there, shown at `/concept`.
- * The list is `src/lib/data/concept.json`; the files are `static/concept/<file>`.
+ * The list is `src/lib/data/concept.json`; the files are in the R2 bucket `kingforall-concept`, one object per `file`.
  * These are studies, not canon stills: nothing here feeds the chronicle or the wiki.
  */
 export type ConceptKind = 'character' | 'scene';
@@ -31,7 +31,7 @@ export type ConceptArt = {
 	people?: string[];
 	/** The chronicle episode it belongs to, by its English title in story.json: "Hwangsan Field". */
 	episode?: string;
-	/** File name inside `static/concept/`, once the image is saved there: `yushin-oath-01.jpg`. */
+	/** Object name in the concept bucket, once the image is saved there: `yushin-oath-01.jpg`. */
 	file?: string;
 	/** The public image URL it came from. Shown as it is until `file` is set, then kept as the source. */
 	url?: string;
@@ -50,9 +50,17 @@ export const CONCEPT_KINDS: { id: ConceptKind; en: string; ko: string }[] = [
 
 export const CONCEPT_ART = raw as ConceptArt[];
 
-/** Where an entry's image is served from: the saved file if there is one, else its public URL. */
+/** The concept bucket's public host (R2 `kingforall-concept`, made 2026-12-17). The pictures are not in the repo. */
+export const CONCEPT_BUCKET = 'https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev';
+/**
+ * In a build the pictures come through our own origin (`/r2c/…`, proxied to the bucket in `vercel.json`),
+ * because some networks sink `r2.dev` in DNS. In dev they come straight from the bucket.
+ */
+const CONCEPT_BASE = import.meta.env?.DEV ? CONCEPT_BUCKET : '/r2c';
+
+/** Where an entry's image is served from: the bucket if it is saved there, else its public URL. */
 export function conceptSrc(a: ConceptArt): string | null {
-	if (a.file) return `/concept/${a.file}`;
+	if (a.file) return `${CONCEPT_BASE}/${a.file}`;
 	return a.url ?? null;
 }
 
