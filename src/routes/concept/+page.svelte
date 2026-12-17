@@ -10,7 +10,17 @@
 	import { READ_PATH } from '$lib/siteLinks';
 	import { EP_QUERY } from '$lib/readingState.svelte';
 	import { episodes, episodeTitleSlug } from '$lib/reading.svelte';
-	import { CONCEPT_ART, CONCEPT_KINDS, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
+	import {
+		CONCEPT_ART,
+		CONCEPT_ERAS,
+		CONCEPT_KINDS,
+		conceptPlace,
+		conceptSrc,
+		type ConceptArt,
+		type ConceptEra,
+		type ConceptKind,
+		type ConceptSub
+	} from '$lib/concept';
 
 	/** Entries whose image the browser could not load (Midjourney's CDN refuses other sites). */
 	let blocked = $state(new Set<string>());
@@ -42,6 +52,11 @@
 	const LAST = Number.MAX_SAFE_INTEGER;
 	const yearOf = (a: ConceptArt) => a.year ?? LAST;
 	const placeOf = (a: ConceptArt) => (a.episode ? (EPISODE.get(a.episode)?.at ?? LAST) : LAST);
+	/** Place in story order: age, then sub-era (pictures of an age with no sub-era come first). Unplaced last. */
+	function orderOf(a: ConceptArt) {
+		const at = conceptPlace(a);
+		return at.era < 0 ? LAST : at.era * 100 + at.sub + 1;
+	}
 	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
 
 	/** The list as the page holds it: grades and removals change here at once, and are saved to concept.json in dev. */
@@ -51,7 +66,7 @@
 	/** The pictures in the chosen order. Ones with no year, or no episode, go last and keep the order they were added in. */
 	const shown = $derived(
 		order === 'time'
-			? picked.toSorted((a, b) => yearOf(a) - yearOf(b))
+			? picked.toSorted((a, b) => orderOf(a) - orderOf(b) || yearOf(a) - yearOf(b))
 			: order === 'episode'
 				? picked.toSorted((a, b) => placeOf(a) - placeOf(b) || yearOf(a) - yearOf(b))
 				: order === 'grade'
@@ -71,27 +86,23 @@
 		}
 		return out;
 	});
-	/** The ages the story passes through, for the journey's chapter marks. */
-	const ERAS: { to: number; span: string; en: string; ko: string; line: string; lineKo: string }[] = [
-		{ to: -1000, span: '2333 BC', en: 'The first king', ko: '첫 임금', line: 'A god’s son comes down on Mount Taebaek. His son sets a throne at Asadal.', lineKo: '하늘의 아들이 태백산에 내려오고, 그 아들이 아사달에 나라를 연다.' },
-		{ to: 100, span: '69 BC – AD 48', en: 'The gods come down', ko: '신들이 내려오다', line: 'A chariot of five dragons, a bow in the dark, a drum that beats by itself.', lineKo: '다섯 용의 수레, 어둠 속의 활, 저절로 우는 북.' },
-		{ to: 594, span: '400 – 590', en: 'The old kings and the first hwarang', ko: '옛 임금들과 첫 화랑', line: 'Gwanggeto rides the frozen north. Sadaham fasts by a grave. Two lovers run.', lineKo: '광개토가 얼어붙은 북쪽을 달린다. 사다함은 무덤 곁에서 곡기를 끊는다. 두 연인이 달아난다.' },
-		{ to: 631, span: '595 – 631', en: 'The boy and the stars', ko: '소년과 별', line: 'Yushin is born under seven stars and prays in a cave for a sword.', lineKo: '유신은 일곱 별 아래 태어나, 굴에서 칼을 빈다.' },
-		{ to: 647, span: '632 – 647', en: 'The queen’s sixteen years', ko: '여왕의 열여섯 해', line: 'Sunduk takes the crown; Gesomun takes the north; Euija takes forty forts.', lineKo: '선덕이 왕관을 쓰고, 개소문이 북쪽을 쥐고, 의자가 마흔 성을 빼앗는다.' },
-		{ to: 668, span: '648 – 668', en: 'Two kingdoms fall', ko: '두 나라가 무너지다', line: 'The armada crosses. Five thousand stand at Hwangsan. The ships burn on the White River.', lineKo: '바다 건너 군함이 온다. 황산벌에 오천이 선다. 백강에서 배들이 탄다.' },
-		{ to: 700, span: '669 – 698', en: 'The last war, and a cave', ko: '마지막 싸움, 그리고 굴', line: 'Silla turns on the West at Maeso. In the north, something begins again.', lineKo: '신라가 매소에서 서쪽 나라와 맞선다. 북쪽에서는 무언가 다시 시작된다.' },
-		{ to: 9999, span: '896 – 918', en: 'After the kingdoms', ko: '세 나라가 진 뒤', line: 'Two hundred years on, a monk calls himself the Buddha to come, and his general takes the throne.', lineKo: '이백 년 뒤, 한 승려가 스스로 미륵이라 하고, 그의 장수가 왕위에 오른다.' }
-	];
-	/** Story order: one masonry wall per age, undated pictures in a last one. */
+	/** Story order: one hall per age, and inside it one wall per sub-era. Unplaced pictures hang last. */
+	type Wall = { key: string; sub: ConceptSub | null; items: ConceptArt[] };
+	type Hall = { key: string; era: ConceptEra | null; count: number; walls: Wall[] };
 	const journey = $derived.by(() => {
-		const rooms: { key: string; era: (typeof ERAS)[number] | null; items: ConceptArt[] }[] = [];
+		const halls: Hall[] = [];
 		for (const a of shown) {
-			const era = a.year == null ? null : ERAS.find((e) => a.year! <= e.to)!;
-			const room = rooms.at(-1);
-			if (room && room.era === era) room.items.push(a);
-			else rooms.push({ key: era?.en ?? 'undated', era, items: [a] });
+			const at = conceptPlace(a);
+			const era = at.era < 0 ? null : CONCEPT_ERAS[at.era];
+			const sub = era && at.sub >= 0 ? era.subs![at.sub] : null;
+			let hall = halls.at(-1);
+			if (!hall || hall.era !== era) halls.push((hall = { key: era?.id ?? 'unplaced', era, count: 0, walls: [] }));
+			let wall = hall.walls.at(-1);
+			if (!wall || wall.sub !== sub) hall.walls.push((wall = { key: `${hall.key}/${sub?.id ?? 'all'}`, sub, items: [] }));
+			wall.items.push(a);
+			hall.count++;
 		}
-		return rooms;
+		return halls;
 	});
 
 	const countOf = (k: ConceptKind) => hung.filter((a) => a.kind === k).length;
@@ -344,8 +355,8 @@
 		<h1>{ko ? '콘셉트 아트' : 'Concept'}</h1>
 		<p class="lede">
 			{ko
-				? '하늘에서 수레가 내려온 날부터 북쪽 굴의 마지막 밤까지, 그림이 찾아낸 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
-				: 'From the day a chariot came down the sky to the last night in a northern cave, in the order it happened. These are studies made in Midjourney, not the story’s finished stills.'}
+				? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
+				: 'From the opening of heaven and earth to the last night in a northern cave, in the order it happened. These are studies made in Midjourney, not the story’s finished stills.'}
 		</p>
 
 		{#if hung.length}
@@ -380,16 +391,28 @@
 	{:else if !shown.length}
 		<p class="none">{ko ? '이 갈래에는 아직 그림이 없다.' : 'Nothing under this heading yet.'}</p>
 	{:else if order === 'time'}
-		{#each journey as room (room.key)}
-			<h2 class="ep age">
-				{#if room.era}
-					{ko ? room.era.ko : room.era.en}
-					<span class="ep-year">{room.era.span}</span>
-				{:else}
-					{ko ? '때를 모르는 그림' : 'Not yet placed'}
-				{/if}
-			</h2>
-			{@render wall(room.items)}
+		{#each journey as hall (hall.key)}
+			<section class="hall">
+				<header class="age">
+					{#if hall.era}
+						<p class="cycle">{ko ? hall.era.cycleKo : hall.era.cycle}</p>
+						<h2>
+							{ko ? hall.era.ko : hall.era.en}
+							<span class="ep-year">{hall.era.span}</span>
+							<span class="ep-year">{hall.count}</span>
+						</h2>
+						<p class="age-line">{ko ? hall.era.lineKo : hall.era.line}</p>
+					{:else}
+						<h2>{ko ? '때를 모르는 그림' : 'Not yet placed'} <span class="ep-year">{hall.count}</span></h2>
+					{/if}
+				</header>
+				{#each hall.walls as w (w.key)}
+					{#if w.sub}
+						<h3 class="sub">{ko ? w.sub.ko : w.sub.en}</h3>
+					{/if}
+					{@render wall(w.items)}
+				{/each}
+			</section>
 		{/each}
 	{:else}
 		{#each groups as g (g.key)}
@@ -554,6 +577,46 @@
 		margin: 1.6rem 0 -0.4rem;
 		font-family: var(--serif);
 		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--fg-strong);
+	}
+
+	.hall {
+		margin-top: 2.6rem;
+	}
+
+	.age h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 1.35rem;
+		font-weight: 500;
+		color: var(--fg-strong);
+	}
+
+	.cycle {
+		margin: 0 0 0.15rem;
+		font-family: var(--ui);
+		font-size: 0.66rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--fg-dim);
+	}
+
+	.age-line {
+		max-width: 46rem;
+		margin: 0.2rem 0 0;
+		font-family: var(--serif);
+		font-size: 0.85rem;
+		color: var(--fg-dim);
+	}
+
+	.sub {
+		margin: 1.3rem 0 -0.4rem;
+		font-family: var(--serif);
+		font-size: 0.92rem;
 		font-weight: 500;
 		color: var(--fg-strong);
 	}

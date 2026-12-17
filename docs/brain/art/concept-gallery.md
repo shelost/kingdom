@@ -41,3 +41,17 @@ CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the p
 - Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
 
 To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, writes `static/concept/<id>.jpg` at 2048 px and sets `file` and `ratio`. Until an entry is saved, its tile says so instead of showing a broken image.
+
+## Story order: twelve ages, with sub-eras
+
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages, each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+
+- The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
+- A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).
+- Folk Tales is a shelf, not a period, as in the Cycle: Kangrim, Samsin, Ibiga and the Dano rites hang there whatever the year.
+
+## Labels come from the prompt
+
+CANON (Heewon, 2026-12-16): the title and the person of a picture come from the prompt that made it, since the prompt says who everyone is. Do not title a picture from what it looks like when the prompt is known. Use the house names from `src/lib/people.ts` (the Blue Dragon for Li Shiji, Ulchi Munduk, the Eastern Empress, Queen Hu, Seorabeol for Gyeongju). The `subject` line still describes what is in the frame.
+
+The 93 likes of 2026-12-16 were labelled this way from the Midjourney thread's list. Two of them have no age yet (`royal-funeral-seorabeol-01`, `autumn-bluff-seorabeol-01`): the prompt does not say when.
