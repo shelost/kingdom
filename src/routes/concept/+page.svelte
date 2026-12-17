@@ -478,7 +478,15 @@
 <style>
 	.concept {
 		min-height: 100dvh;
-		padding: 0 clamp(0.4rem, 0.8vw, 0.75rem) 4rem;
+		padding: 0 0 0;
+	}
+
+	/* Everything but the wall keeps a margin; the pictures run edge to edge. */
+	.head,
+	.ep,
+	.none,
+	.empty {
+		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
 	}
 
 	.head {
@@ -539,7 +547,8 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.6rem;
-		margin: 1.6rem 0 -0.4rem;
+		margin-top: 2.2rem;
+		margin-bottom: 0.6rem;
 		font-family: var(--serif);
 		font-size: 0.95rem;
 		font-weight: 500;
@@ -573,17 +582,23 @@
 
 
 
+	/* One unbroken wall: no gutters, no corners. The captions live on the pictures. */
 	.grid {
 		columns: 5 17rem;
-		column-gap: 0.4rem;
+		column-gap: 0;
 		margin: 0.9rem 0 0;
 		padding: 0;
 		list-style: none;
+		background: #000;
 	}
 
 	.grid li {
+		position: relative;
+		overflow: hidden;
 		break-inside: avoid;
-		margin-bottom: 0.4rem;
+		margin: 0;
+		/* a hair of overlap hides the sub-pixel seam between rows */
+		margin-bottom: -0.5px;
 	}
 
 	.tile {
@@ -602,28 +617,97 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		border-radius: 6px;
 		background: color-mix(in srgb, var(--fg-dim) 12%, transparent);
 	}
 
+	/* The caption sits on the picture's foot and rises into view with the pointer. */
+	.tile {
+		position: relative;
+		overflow: hidden;
+	}
+
 	.cap {
+		position: absolute;
+		inset: auto 0 0 0;
 		display: flex;
 		flex-direction: column;
 		gap: 0.1rem;
-		padding: 0.3rem 0.15rem 0.35rem;
+		padding: 2.4rem 0.8rem 0.6rem;
+		background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 55%, transparent);
+		pointer-events: none;
+	}
+
+	.title,
+	.subject {
+		opacity: 0;
+		translate: 0 6px;
+		transition:
+			opacity 240ms ease,
+			translate 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
+	}
+
+	.subject {
+		transition-delay: 40ms;
 	}
 
 	.title {
 		font-family: var(--serif);
-		font-size: 0.78rem;
-		color: var(--fg-strong);
+		font-size: 0.82rem;
+		color: #fff;
 	}
 
 	.subject,
 	.made {
 		font-family: var(--ui);
 		font-size: 0.68rem;
-		color: var(--fg-dim);
+		color: rgb(255 255 255 / 0.72);
+	}
+
+	@media (hover: hover) {
+		.tile:hover .title,
+		.tile:hover .subject,
+		.tile:focus-visible .title,
+		.tile:focus-visible .subject {
+			opacity: 1;
+			translate: 0;
+		}
+
+		/* The pointer picks one picture out of the wall; the rest sink back. */
+		.grid:has(.tile:hover) .tile:not(:hover) img {
+			filter: brightness(0.55) saturate(0.85);
+		}
+
+		.tile:hover img {
+			scale: 1.025;
+		}
+	}
+
+	@media (hover: none) {
+		.title {
+			opacity: 1;
+			translate: 0;
+		}
+		.subject {
+			display: none;
+		}
+	}
+
+	/* Pictures rise and fade in as the wall scrolls into view (where the browser can scope it). */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.grid li {
+				animation: rise linear both;
+				animation-timeline: view();
+				animation-range: entry 0% entry 35%;
+			}
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 22px;
+		}
 	}
 
 	.meta {
@@ -631,6 +715,11 @@
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 0.8rem;
+		color: rgb(255 255 255 / 0.72);
+	}
+
+	.meta .when {
+		color: inherit;
 	}
 
 	/* The grade: five small dots under the caption, as many filled as the grade. */
@@ -688,13 +777,14 @@
 
 	.tile img {
 		transition:
-			scale 260ms cubic-bezier(0.2, 0.8, 0.3, 1),
+			scale 700ms cubic-bezier(0.2, 0.8, 0.3, 1),
+			filter 400ms ease,
 			box-shadow 260ms ease;
 	}
 
 	.tile.picked img {
 		scale: 0.97;
-		box-shadow: 0 0 0 2px var(--grade);
+		box-shadow: inset 0 0 0 2px var(--grade);
 	}
 
 	.tile.leaving {
